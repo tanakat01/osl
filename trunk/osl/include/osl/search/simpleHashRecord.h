@@ -154,6 +154,7 @@ namespace osl
       template <bool PreferLowerBound>
       void makeConsistent(Player P)
       {
+	assert(hasLowerBound(0) && hasUpperBound(0));
 	if (! eval::betterThan(P, lowerBound, upperBound))
 	  return;
 	if ((upperLimit < lowerLimit)
