@@ -78,9 +78,7 @@ namespace osl
 	if ((getCapturePtype(lastMove) == PAWN)
 	    && (directionTable.nextPosition(alt(P),getFrom(lastMove),U)
 		== getTo(lastMove))
-#if 0
 	    && isOnBoard(directionTable.nextPosition(P, to, U))
-#endif
 	    && canPromotePosition(P, directionTable.nextPosition(P, to, U))
 	    && env.state->hasOffBoard(P, PAWN)
 	    && (env.state->getPieceOnBoard(to) == PIECE_EMPTY)
