@@ -36,7 +36,8 @@ namespace osl
       const CheckHashRecord *findDisproofOracle(const SimpleState&, 
 						PieceStand black_stand,
 						unsigned short& oracle_age) const;
-      size_t size() const;
+      size_t totalSize() const;
+      size_t keySize() const;
     };
 
   } // namespace checkmate

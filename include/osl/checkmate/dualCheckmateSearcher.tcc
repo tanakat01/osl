@@ -9,10 +9,33 @@
 
 template <class State,class Table,class HEstimator,class CostEstimator>
 osl::checkmate::DualCheckmateSearcher<State,Table,HEstimator,CostEstimator>::
-DualCheckmateSearcher(size_t totalNodeCount, bool verboseDestructor)
-  : black(BLACK, totalNodeCount, verboseDestructor), 
-    white(WHITE, totalNodeCount, verboseDestructor),
-    proofByOracle(0), unknownByOracle(0),
+CheckmatorWithOracle::
+CheckmatorWithOracle(Player attacker, 
+		     size_t total_nodecount, bool verbose_destructor)
+  : table(attacker), 
+    searcher(attacker, table, total_nodecount, verbose_destructor),
+    prover(table), disprover(table), oracles(attacker), oracles_last_move(attacker),
+    oracles_after_attack(attacker)
+{
+}
+
+template <class State,class Table,class HEstimator,class CostEstimator>
+void osl::checkmate::DualCheckmateSearcher<State,Table,HEstimator,CostEstimator>::
+CheckmatorWithOracle::showOracleStatus() const
+{
+  std::cerr << oracles.keySize() << ":"
+	    << oracles.totalSize() << " "
+	    << oracles_after_attack.keySize() << ":"
+	    << oracles_after_attack.totalSize();
+}
+
+/* ------------------------------------------------------------------------- */
+template <class State,class Table,class HEstimator,class CostEstimator>
+osl::checkmate::DualCheckmateSearcher<State,Table,HEstimator,CostEstimator>::
+DualCheckmateSearcher(size_t total_nodecount, bool verbose_destructor)
+  : black(BLACK, total_nodecount, verbose_destructor), 
+    white(WHITE, total_nodecount, verbose_destructor),
+    proofByOracle(0), unknownByOracle(0), disproofByOracle(0),
     proofBySearch(0), unknownBySearch(0), disproofBySearch(0)
 {
 }
@@ -20,17 +43,19 @@ template <class State,class Table,class HEstimator,class CostEstimator>
 osl::checkmate::DualCheckmateSearcher<State,Table,HEstimator,CostEstimator>::
 ~DualCheckmateSearcher()
 {
-  if (get(BLACK).searcher.verbose() && (get(BLACK).oracles.size() > 1))
+  if (get(BLACK).searcher.verbose() && (get(BLACK).oracles.keySize() > 1))
   {
     std::cerr << "oracle p " << std::setw(5) << proofByOracle 
-	      << " u " << std::setw(5) << unknownByOracle << "\n";
+	      << " u " << std::setw(5) << unknownByOracle
+	      << " d " << std::setw(5) << disproofByOracle << "\n";
     std::cerr << "search p " << std::setw(5) << proofBySearch
 	      << " u " << std::setw(5) << unknownBySearch 
 	      << " d " << std::setw(5) << disproofBySearch << "\n";
-    std::cerr << "oracles " << get(BLACK).oracles.size() << " "
-	      << get(BLACK).oracles_after_attack.size() << " "
-	      << get(WHITE).oracles.size() << " "
-	      << get(WHITE).oracles_after_attack.size() << "\n";
+    std::cerr << "oracles ";
+    get(BLACK).showOracleStatus();
+    std::cerr << " ";
+    get(WHITE).showOracleStatus();
+    std::cerr << "\n";
   }
 }
 
@@ -57,6 +82,7 @@ isLosingStateSlow(int nodeLimit, State& state, const PathEncoding& path,
 }
 
 #endif /* _DUALCHECKMATESEARCHER_TCC */
+/* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
