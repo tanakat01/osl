@@ -48,8 +48,8 @@ namespace osl
       void tableHitLowerBound(Player p, int val, int lastF, int limit) const {}
       void tableHitUpperBound(Player p, int val, int lastF, int limit) const {}
 
-      void tableStoreLowerBound(Player p, const MoveLogProb&, int val, int lastF, int limit) const {}
-      void tableStoreUpperBound(Player p, const MoveLogProb&, int val, int lastF, int limit) const {}
+      void tableStoreLowerBound(Player p, const MoveLogProb&, int val, int limit) const {}
+      void tableStoreUpperBound(Player p, const MoveLogProb&, int val, int limit) const {}
     
       void checkMateStatus(int nodeCount) const {}
 
