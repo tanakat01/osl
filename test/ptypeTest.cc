@@ -4,9 +4,9 @@ using namespace osl;
 
 void ptypeTest::testIsPromoted(){
   CPPUNIT_ASSERT( isPromoted(PPAWN) == true);
-  CPPUNIT_ASSERT( isPromoted(PRUKE) == true);
+  CPPUNIT_ASSERT( isPromoted(PROOK) == true);
   CPPUNIT_ASSERT( isPromoted(KING) == false);
-  CPPUNIT_ASSERT( isPromoted(RUKE) == false);
+  CPPUNIT_ASSERT( isPromoted(ROOK) == false);
 }
 static void checkCanPromote(Ptype ptype){
   if(isPromoted(ptype) || ptype==GOLD || ptype==KING){
@@ -21,13 +21,13 @@ void ptypeTest::testCanPromote(){
 }
 void ptypeTest::testPromote(){
   CPPUNIT_ASSERT( promote(PAWN) == PPAWN);
-  CPPUNIT_ASSERT( promote(RUKE) == PRUKE);
+  CPPUNIT_ASSERT( promote(ROOK) == PROOK);
 }
 void ptypeTest::testUnpromote(){
   CPPUNIT_ASSERT( unpromote(PPAWN) == PAWN);
-  CPPUNIT_ASSERT( unpromote(PRUKE) == RUKE);
+  CPPUNIT_ASSERT( unpromote(PROOK) == ROOK);
   CPPUNIT_ASSERT( unpromote(KING) == KING);
-  CPPUNIT_ASSERT( unpromote(RUKE) == RUKE);
+  CPPUNIT_ASSERT( unpromote(ROOK) == ROOK);
 }
 // promote可能なら
 static void checkPromoteUnpromote(Ptype ptype){

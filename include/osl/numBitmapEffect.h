@@ -93,8 +93,8 @@ namespace osl {
       case NEW_PTYPEO(WHITE,GOLD): xorEffectBy<WHITE,GOLD>(pos,num); break;
       case NEW_PTYPEO(WHITE,BISHOP): xorEffectBy<WHITE,BISHOP>(pos,num); break;
       case NEW_PTYPEO(WHITE,PBISHOP): xorEffectBy<WHITE,PBISHOP>(pos,num); break;
-      case NEW_PTYPEO(WHITE,RUKE): xorEffectBy<WHITE,RUKE>(pos,num); break;
-      case NEW_PTYPEO(WHITE,PRUKE): xorEffectBy<WHITE,PRUKE>(pos,num); break;
+      case NEW_PTYPEO(WHITE,ROOK): xorEffectBy<WHITE,ROOK>(pos,num); break;
+      case NEW_PTYPEO(WHITE,PROOK): xorEffectBy<WHITE,PROOK>(pos,num); break;
       case NEW_PTYPEO(WHITE,KING): xorEffectBy<WHITE,KING>(pos,num); break;
       case NEW_PTYPEO(BLACK,PAWN): xorEffectBy<BLACK,PAWN>(pos,num); break;
       case NEW_PTYPEO(BLACK,LANCE): xorEffectBy<BLACK,LANCE>(pos,num); break;
@@ -107,8 +107,8 @@ namespace osl {
       case NEW_PTYPEO(BLACK,GOLD): xorEffectBy<BLACK,GOLD>(pos,num); break;
       case NEW_PTYPEO(BLACK,BISHOP): xorEffectBy<BLACK,BISHOP>(pos,num); break;
       case NEW_PTYPEO(BLACK,PBISHOP): xorEffectBy<BLACK,PBISHOP>(pos,num); break;
-      case NEW_PTYPEO(BLACK,RUKE): xorEffectBy<BLACK,RUKE>(pos,num); break;
-      case NEW_PTYPEO(BLACK,PRUKE): xorEffectBy<BLACK,PRUKE>(pos,num); break;
+      case NEW_PTYPEO(BLACK,ROOK): xorEffectBy<BLACK,ROOK>(pos,num); break;
+      case NEW_PTYPEO(BLACK,PROOK): xorEffectBy<BLACK,PROOK>(pos,num); break;
       case NEW_PTYPEO(BLACK,KING): xorEffectBy<BLACK,KING>(pos,num); break;
       default: assert(0);
       }
@@ -490,7 +490,20 @@ namespace osl {
 	action.doAction(*this,getPieceOf(num),pos);
       }
     }
+    //速度重視ではなく，実装時間重視
+    template<Player P,class Action>
+    void forSortedEffect(Position pos,Action & action){
+      forEachEffect<P,PAWN,Action>(pos,action);
+      forEachEffect<P,LANCE,Action>(pos,action);
+      forEachEffect<P,KNIGHT,Action>(pos,action);
+      forEachEffect<P,SILVER,Action>(pos,action);
+      forEachEffect<P,GOLD,Action>(pos,action);
+      forEachEffect<P,BISHOP,Action>(pos,action);
+      forEachEffect<P,ROOK,Action>(pos,action);
+      forEachEffect<P,KING,Action>(pos,action);
+    }
   };
+#if 0
   template<class State,Player P,Ptype Type,class A>
   void forEachEffect(State& state,Position pos,A & a){
   }
@@ -499,6 +512,7 @@ namespace osl {
   void forEachEffect(EffectState<Parent,NumBitmapEffectTable<Parent> >& state,Position pos,A & a){
     abort();
   }
+#endif
 
 
 
@@ -566,8 +580,8 @@ namespace osl {
       case NEW_PTYPEO(WHITE,GOLD): xorEffectBy<WHITE,GOLD>(state,pos,num); break;
       case NEW_PTYPEO(WHITE,BISHOP): xorEffectBy<WHITE,BISHOP>(state,pos,num); break;
       case NEW_PTYPEO(WHITE,PBISHOP): xorEffectBy<WHITE,PBISHOP>(state,pos,num); break;
-      case NEW_PTYPEO(WHITE,RUKE): xorEffectBy<WHITE,RUKE>(state,pos,num); break;
-      case NEW_PTYPEO(WHITE,PRUKE): xorEffectBy<WHITE,PRUKE>(state,pos,num); break;
+      case NEW_PTYPEO(WHITE,ROOK): xorEffectBy<WHITE,ROOK>(state,pos,num); break;
+      case NEW_PTYPEO(WHITE,PROOK): xorEffectBy<WHITE,PROOK>(state,pos,num); break;
       case NEW_PTYPEO(WHITE,KING): xorEffectBy<WHITE,KING>(state,pos,num); break;
       case NEW_PTYPEO(BLACK,PAWN): xorEffectBy<BLACK,PAWN>(state,pos,num); break;
       case NEW_PTYPEO(BLACK,LANCE): xorEffectBy<BLACK,LANCE>(state,pos,num); break;
@@ -580,8 +594,8 @@ namespace osl {
       case NEW_PTYPEO(BLACK,GOLD): xorEffectBy<BLACK,GOLD>(state,pos,num); break;
       case NEW_PTYPEO(BLACK,BISHOP): xorEffectBy<BLACK,BISHOP>(state,pos,num); break;
       case NEW_PTYPEO(BLACK,PBISHOP): xorEffectBy<BLACK,PBISHOP>(state,pos,num); break;
-      case NEW_PTYPEO(BLACK,RUKE): xorEffectBy<BLACK,RUKE>(state,pos,num); break;
-      case NEW_PTYPEO(BLACK,PRUKE): xorEffectBy<BLACK,PRUKE>(state,pos,num); break;
+      case NEW_PTYPEO(BLACK,ROOK): xorEffectBy<BLACK,ROOK>(state,pos,num); break;
+      case NEW_PTYPEO(BLACK,PROOK): xorEffectBy<BLACK,PROOK>(state,pos,num); break;
       case NEW_PTYPEO(BLACK,KING): xorEffectBy<BLACK,KING>(state,pos,num); break;
       default: assert(0);
       }

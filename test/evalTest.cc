@@ -1,12 +1,35 @@
 #include <osl/record.h>
 #include <osl/csa.h>
+#include <osl/hash.h>
 #include <fstream>
 #include "evalTest.h"
 using namespace osl;
 void evalTest::setUp(){
+#if __GNUC__==2
+  std::istrstream 
+#else
+  std::istringstream 
+#endif
+  iss1(
+"P1-KY-KE-GI-KI *  * -HI-KE-KY\n"
+"P2 * -HI *  * -KA-OU *  *  * \n"
+"P3-FU * -FU-FU-FU * -GI-FU-FU\n"
+"P4 *  *  *  *  * -FU *  *  * \n"
+"P5 * -FU * +KA *  *  *  *  * \n"
+"P6 *  * +FU *  *  * +FU * +FU\n"
+"P7+FU+FU * +FU+FU+FU+KE *  * \n"
+"P8 * +GI+KI *  *  * +GI *  * \n"
+"P9+KY+KE *  * +OU+KI *  * +KY\n"
+"P+00FU\n"
+"P+00FU\n"
+"P+00KI\n"
+"+\n");
+  ICsaRecordStream irs1(iss1);
+  Record rec1;
+  irs1.load(&rec1);
+  state=irs1.getState();
 }
 
-typedef EvalState<BitSimpleState,PieceEval<BitSimpleState> > SimpleEvalState;
 static void testFileShow(std::string const& fileName){
   std::cout << "testFileShow(" << fileName << ")" << std::endl;
   std::ifstream ifs(fileName.c_str());
@@ -14,7 +37,8 @@ static void testFileShow(std::string const& fileName){
   Record rec;
   irs.load(&rec);
   BitSimpleState state=rec.getInitialState();
-  SimpleEvalState eState(state);
+  SimpleHashState hState(state);
+  SimpleEvalState eState(hState);
   std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     Move move=moves[i];
@@ -42,7 +66,8 @@ static void testFileConsistent(std::string const& fileName){
   Record rec;
   irs.load(&rec);
   BitSimpleState state=rec.getInitialState();
-  SimpleEvalState eState(state);
+  SimpleHashState hState(state);
+  SimpleEvalState eState(hState);
   std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     Move move=moves[i];
@@ -67,3 +92,17 @@ void evalTest::testConsistent(){
 }
 
 
+void evalTest::testSimpleEval(){
+  SimpleHashState hState(state);
+  SimpleEvalState eState(hState);
+  int ret=eState.getVal();
+  CPPUNIT_ASSERT(-500==ret ||(std::cout << "ret\t" << ret << std::endl,0));
+}
+
+
+void evalTest::testSoma(){
+  SimpleHashState hState(state);
+  SimpleEvalState eState(hState);
+  int ret=eState.template getValWithMove<BLACK>( newMove(newPosition(6,5),newPosition(2,1),PBISHOP,KNIGHT,true,BLACK) );
+  CPPUNIT_ASSERT(-1300==ret ||(std::cout << "ret\t" << ret << std::endl,0));
+}

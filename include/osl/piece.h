@@ -222,7 +222,7 @@ class NumTable{
     initPtype<GOLD>();
     initPtype<KING>();
     initPtype<BISHOP>();
-    initPtype<RUKE>();
+    initPtype<ROOK>();
   }
   Ptype getPtype(int num) const{
     assert(validNum(num));
@@ -255,7 +255,7 @@ class NumToPtypeTable{
     initPtype<GOLD>();
     initPtype<KING>();
     initPtype<BISHOP>();
-    initPtype<RUKE>();
+    initPtype<ROOK>();
   }
   const Ptype& operator[](int num) const{
     assert(validNum(num));
@@ -281,7 +281,7 @@ class NumToMaskLowTable{
     initPtype<GOLD>();
     initPtype<KING>();
     initPtype<BISHOP>();
-    initPtype<RUKE>();
+    initPtype<ROOK>();
   }
   const unsigned int& operator[](int num) const{
     assert(validNum(num));

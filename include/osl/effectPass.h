@@ -32,7 +32,7 @@ namespace osl{
       for(int pl= -1;pl<=0;pl++){
 	Player player=static_cast<Player>(pl);
 	int plIndex=playerToIndex(player);
-	for(int i=static_cast<int>(PPAWN);i<=static_cast<int>(RUKE);i++){
+	for(int i=static_cast<int>(PPAWN);i<=static_cast<int>(ROOK);i++){
 	  Ptype ptype=static_cast<Ptype>(i);
 	  PtypeO ptypeO=newPtypeO(player,ptype);
 #if 0

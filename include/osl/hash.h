@@ -201,6 +201,8 @@ namespace osl{
       return true;
     }
   };
+
+  typedef HashState<BitSimpleState,HashKey> SimpleHashState;
 }
 #if __GNUG__ >= 3
 using namespace __gnu_cxx;

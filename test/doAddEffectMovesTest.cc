@@ -99,11 +99,11 @@ void doAddEffectMovesTest::testPut(){
   CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
 			   newPut(newPosition(2,2),GOLD,BLACK))!=moves.end());
   CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
-			   newPut(newPosition(4,1),RUKE,BLACK))!=moves.end());
+			   newPut(newPosition(4,1),ROOK,BLACK))!=moves.end());
   CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
-			   newPut(newPosition(7,1),RUKE,BLACK))!=moves.end());
+			   newPut(newPosition(7,1),ROOK,BLACK))!=moves.end());
   CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
-			   newPut(newPosition(4,4),RUKE,BLACK))==moves.end());
+			   newPut(newPosition(4,4),ROOK,BLACK))==moves.end());
   for(size_t i=0;i<moves.size();i++)
     CPPUNIT_ASSERT(eState.isAlmostValidMove(moves[i]) ||
 		   (std::cout << eState << moves[i] << std::endl,0));
