@@ -256,7 +256,7 @@ void dfpnNtesukiTest::testRecognizeAttackBack0()
 
 void dfpnNtesukiTest::testRecognizeAttackBack1()
 {
-  CsaFile file("../data/grimbergen_testset/test12.csa");
+  CsaFile file(OSL_DATADIR "grimbergen_testset/test12.csa");
   SimpleState state = file.getInitialState ();
   const osl::vector<Move> moves=file.getRecord().getMoves();
   HashEffectState hState(state);

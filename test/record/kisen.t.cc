@@ -8,7 +8,7 @@ extern bool isShortTest;
 void kisenTest::setUp(){
 }
 
-const char *filename = "../data/kisen/01.kif";
+const char *filename = OSL_DATADIR "kisen/01.kif";
 
 void kisenTest::testShow(){
   KisenFile kisenFile(filename);
