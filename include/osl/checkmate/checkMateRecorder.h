@@ -48,7 +48,7 @@ namespace osl
 			       unsigned int continuousNoExpandLoop);
       /** attack/defense に入る時記録 */
       static void enter(int depth, const char *name, 
-			const CheckHashRecord *record, 
+			CheckHashRecord *& record, 
 			unsigned int proofLimit, unsigned int disProofLimit);
       /** attack/defense から帰る時記録 */
       static void leave(int depth, const char *name, 

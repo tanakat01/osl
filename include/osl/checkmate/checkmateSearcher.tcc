@@ -357,7 +357,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     check_assert(! (getDisProof(record->proofDisProof) >= disProofLimit));
   }
   check_assert(record);
-  check_assert(! record->moves.empty());
+  check_assert(! record->needMoveGeneration());
   check_assert(! record->isVisited);
   record->isVisited = true;
   /**
@@ -718,7 +718,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     check_assert(! (getDisProof(record->proofDisProof)>disProofLimit));
   }
   check_assert(record);
-  check_assert(! record->moves.empty());
+  check_assert(! record->needMoveGeneration());
   check_assert(! record->isVisited);
   record->isVisited = true;
   /**

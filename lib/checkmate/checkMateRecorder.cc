@@ -36,35 +36,39 @@ namespace osl
       Move move;
       int depth;
       const char *name;
-      const CheckHashRecord *record;
+      CheckHashRecord * const *recordPtr;
       unsigned int proofLimit, disProofLimit;
       CheckStackEntry(const CheckMove *nextMove,
 		      int depth, const char *name, 
-		      const CheckHashRecord *record, 
+		      CheckHashRecord *&r, 
 		      unsigned int proofLimit, 
 		      unsigned int disProofLimit)
 	: move(nextMove ? nextMove->move : MOVE_INVALID),
-	  depth(depth), name(name), record(record), 
+	  depth(depth), name(name), recordPtr(&r), 
 	  proofLimit(proofLimit), disProofLimit(disProofLimit)
       {
+      }
+      const CheckHashRecord *record() const
+      {
+	return *recordPtr;
       }
     };
     std::ostream& operator<<(std::ostream& os, const CheckStackEntry& e)
     {
       os << e.depth << " ";
       csaShow(os, e.move);
-      os << " " << e.name << " " << e.record 
+      os << " " << e.name << " " << e.record()
 	 << " " << e.proofLimit << " " << e.disProofLimit;
-      if (e.record)
+      if (e.record())
       {
-	os // << " " << e.record->proofDisProof
-	   << " m " << e.record->moves.size()
-	   << " s " << e.record->solvedMoves.size()
-	   << " u " << e.record->upwardMoves.size();
-	if (e.record->interposeMoves.size())
-	  os << " i " << e.record->interposeMoves.size();
-	if (e.record->noPromoteMoves.size())
-	  os << " n " << e.record->noPromoteMoves.size();
+	os // << " " << e.record()->proofDisProof
+	   << " m " << e.record()->moves.size()
+	   << " s " << e.record()->solvedMoves.size()
+	   << " u " << e.record()->upwardMoves.size();
+	if (e.record()->interposeMoves.size())
+	  os << " i " << e.record()->interposeMoves.size();
+	if (e.record()->noPromoteMoves.size())
+	  os << " n " << e.record()->noPromoteMoves.size();
       }
       return os;
     }
@@ -153,9 +157,10 @@ void osl::checkmate::CheckMateRecorder::stat(const char *msg, Player P,
 	    << totalNodeCount << "/" << totalNodeLimit << std::endl;
 }
 
-void osl::checkmate::CheckMateRecorder::enter(int depth, const char *name, 
-			      const CheckHashRecord *record, 
-			      unsigned int proofLimit, unsigned int disProofLimit)
+void osl::checkmate::
+CheckMateRecorder::enter(int depth, const char *name, 
+			 CheckHashRecord *&record, 
+			 unsigned int proofLimit, unsigned int disProofLimit)
 {
   checkStack.push_back(CheckStackEntry(nextMove, depth, name, record, proofLimit, disProofLimit));
 
