@@ -503,16 +503,16 @@ namespace osl
   } // checkmate
 } // namespace osl
 
-void osl::checkmate::CheckHashRecord::dump(int dumpDepth) const
+void osl::checkmate::CheckHashRecord::dump(int dump_depth) const
 {
-  dump(std::cerr, dumpDepth);
+  dump(std::cerr, dump_depth);
 }
 
-void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dumpDepth) const
+void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dump_depth) const
 {
-  if (dumpDepth <= 0)
+  if (dump_depth <= 0)
     return;
-  os << "+ CheckHashRecord::dump(" << dumpDepth << ") "
+  os << "+ CheckHashRecord::dump(" << dump_depth << ") "
      << this << " distance " << distance << " ";
   os << proofDisProof << " " << filter;
   if (isFinal(proofDisProof))
@@ -547,9 +547,9 @@ void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dumpDepth) cons
   printTwins(os, twins);
   if (bestMove)
   {
-    os << "depth " << dumpDepth << " " << bestMove->record << "\n";
-    if ((dumpDepth > 0) && (bestMove->record))
-      bestMove->record->dump(os, dumpDepth-1);
+    os << "depth " << dump_depth << " " << bestMove->record << "\n";
+    if ((dump_depth > 0) && (bestMove->record))
+      bestMove->record->dump(os, dump_depth-1);
   }
 }
 
