@@ -62,9 +62,10 @@ OBJS = 	generateAddEffectMoves.o generateDropMoves.o generateAllMoves.o generate
 	dualCheckMateSearcher.o pieceStand.o \
 	captureEscapeMoveGen.o otherMoveGen.o tableAnalyzer.o  \
 	boardEffectState.o pieceVector.o proofDisProof.o otherProbTable.o \
-	$(patsubst %.o,ppair/%.o,$(PPAIR_OBJS))
-# 対戦では使わないので libosl からは分けるべき?
+	$(patsubst %.o,ppair/%.o,$(PPAIR_OBJS)) \
+	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS))
 PPAIR_OBJS = probability.o table.o pairDifference.o
+CATEGORY_OBJS = standardMoveGenerator.o
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
 -include $(patsubst %.cc,.deps/%.d,$(SRCS))
