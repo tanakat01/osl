@@ -79,15 +79,25 @@ namespace osl
 	  const Piece target = state->getPieceAt(pos);
 	  if (isPiece(target) && (getOwner(target) == alt(state->getTurn())))
 	  {
-	    // FIXME: slow checking of "can promote", "must promote"
-	    const Move m1 = newMove(attackFrom, pos, attackerPtype,
-				    getPtype(target), false, state->getTurn());
-	    if (state->isAlmostValidMove(m1, false))
+	    if (isBasic(attackerPtype) && canPromote(attackerPtype)
+		&& (canPromotePosition(state->getTurn(), pos)
+		    || canPromotePosition(state->getTurn(), attackFrom)))
+	    {
+	      // promotion move
+	      const Move m1 = 
+		newMove(attackFrom, pos, promote(attackerPtype),
+			getPtype(target), true, state->getTurn());
 	      out->push_back(m1);
-	    const Move m2 = newMove(attackFrom, pos, attackerPtype,
-				    getPtype(target), true, state->getTurn());
-	    if (state->isAlmostValidMove(m2, false))
+	    }
+	    if ((! isBasic(attackerPtype))
+		|| canDropTo(state->getTurn(), attackerPtype, pos))
+	    {
+	      // no promotion move
+	      const Move m2 = 
+		newMove(attackFrom, pos, attackerPtype,
+			getPtype(target), false, state->getTurn());
 	      out->push_back(m2);
+	    }
 	  }
 	}
       };
