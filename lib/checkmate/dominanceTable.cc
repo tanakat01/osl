@@ -3,6 +3,7 @@
 #include "osl/checkmate/dominanceTable.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/sameBoardList.h"
+#include "osl/stat/histogram.h"
 #include "osl/hashKey.h"
 #include <algorithm>
 #if __GNUG__ >= 3
@@ -64,6 +65,17 @@ DominanceTable::~DominanceTable()
 {
 #ifdef CHECKMATE_DEBUG
   confirmNoVisitedRecords();
+#endif
+#ifdef DOMINANCETABLE_SHOW_STAT
+  if (! table->empty())
+  {
+    stat::Histogram h(1,100);
+    for (Table::iterator p=table->begin(); p!=table->end(); ++p)
+    {
+      h.add(p->second.size());
+    }
+    h.show(std::cerr);
+  }
 #endif
 }
 

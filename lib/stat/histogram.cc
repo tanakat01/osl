@@ -39,7 +39,7 @@ Histogram::show(std::ostream& os) const
       os << value+(int)width;
     else
       os << " ";
-    os << std::setw(8) << data[i] << "\n";
+    os << " " << std::setw(8) << data[i] << "\n";
   }
 }
 

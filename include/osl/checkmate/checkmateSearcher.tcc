@@ -15,7 +15,12 @@
 #include "osl/move_action/store.h"
 #include "osl/moveVector.h"
 #include "osl/applyMove.h"
+#ifdef CHECKMATE_DEBUG
+#  include "osl/stat/ratio.h"
+#endif
 #include <algorithm>
+
+
 /** root で未展開のままだったら打切る閾値 */
 #define ROOT_NOEXPAND_TOL 100u
 /** root で打切る証明数の閾値 */
@@ -716,15 +721,22 @@ template<osl::Player P>
 bool osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
 proofBySimulation(const CheckHashRecord *record, const CheckMove& move)
 {
+#ifdef CHECKMATE_DEBUG
+  static stat::Ratio oracleFound("proofBySimulation:oracle found"), 
+    proven("proofBySimulation:proven");
+#endif
   CheckMoveList::const_iterator p=record->solvedMoves.begin();
   for (; p!=record->solvedMoves.end(); ++p)
   {
     if (getTo(p->move) == getTo(move.move))
       break;
   }
+#ifdef CHECKMATE_DEBUG
+  oracleFound.add(p != record->solvedMoves.end());
+#endif    
   if (p == record->solvedMoves.end())
     return false;
-
+  
   ProofOracleAttack oracle(p->record);
   assert(oracle.isValid());
   if (!oracle.isValid())
@@ -734,6 +746,9 @@ proofBySimulation(const CheckHashRecord *record, const CheckMove& move)
   bool result;
   CallProver<prover_t,P> helper(&result, &prover, state, oracle, record->distance);
   ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(*state, move.move, helper);
+#ifdef CHECKMATE_DEBUG
+  proven.add(result);
+#endif
   return result;
 }
 

@@ -1,10 +1,16 @@
 #include "osl/checkmate/checkHashTable.h"
+// #include "osl/checkmate/dominanceTable.h"
+// #include "osl/checkmate/arrayCheckHashTable.h"
+// #include "osl/checkmate/simpleCheckHashTable.h"
 #include "osl/hashKey.h"
 #include "osl/perfmon.h"
 #include <boost/scoped_ptr.hpp>
 #include <iostream>
 
+#define CHECK_HASH_TABLE CheckHashTable
+
 using namespace osl;
+using namespace osl::checkmate;
 
 inline HashKey makeKey(size_t i)
 {
@@ -15,7 +21,7 @@ template <bool findAfter, bool findAgain>
 void test(size_t n)
 {
   // stack に置くには大きすぎる
-  boost::scoped_ptr<CheckHashTable> table(new CheckHashTable(BLACK));
+  boost::scoped_ptr<CHECK_HASH_TABLE> table(new CHECK_HASH_TABLE(BLACK));
   clock_start();
   for (size_t i=0; i<n; ++i)
   {
