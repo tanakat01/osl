@@ -31,6 +31,7 @@ namespace osl
     void insert(typename base_t::iterator hint, const std::pair<int,MoveLogProb>&);
     void erase(typename base_t::iterator first, typename base_t::iterator last);
     void clear();
+    void swap(MtdfMoveSorter& o);
     /**
      * @param showElements 表示する要素の数 0 なら全部
      */

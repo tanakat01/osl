@@ -18,7 +18,7 @@ namespace osl
     struct ShouldPromoteCut
     {
       /**
-       * TODO: あと，2段目への香は必ず成る
+       * TODO: あと，2段目への香は必ず成るチェックをいれる
        */
       template <Player P>
       static bool canIgnore(Ptype ptype, Position to)
@@ -34,6 +34,9 @@ namespace osl
 	else
 	  return canIgnore<WHITE>(ptype, to);
       }
+      /**
+       * drop は通すチェック有り
+       */
       static bool canIgnore(Move move)
       {
 	return (! isOffBoard(getFrom(move)))

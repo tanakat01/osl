@@ -5,7 +5,6 @@
 
 #include "osl/category/categoryListUtil.h"
 #include "osl/category/categoryUtil.h"
-#include "osl/search/shouldPromoteCut.h"
 #include "osl/moveLogProbSet.h"
 
 namespace osl
@@ -26,8 +25,7 @@ namespace osl
 	for(MoveLogProbVector::const_iterator p=moves.begin(); 
 	    p!=moves.end(); ++p)
 	{
-	  if (! search::ShouldPromoteCut::canIgnore(p->getMove()))
-	    out->assignIfBetter(*p);
+	  out->assignIfBetter(*p);
 	}
 	return true;
       }

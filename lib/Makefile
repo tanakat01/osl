@@ -96,7 +96,7 @@ SRCS = $(patsubst %.o,%.cc,$(OBJS))
 -include $(patsubst %.cc,.deps/%.d,$(SRCS))
 
 phony-mkdir:
-	-mkdir record search checkmate category stat ppair
+	-mkdir record search checkmate category stat ppair > /dev/null 2>&1 
 libosl.a : $(OBJS)
 	-rm $@
 	$(ARC) $@ $(OBJS)
