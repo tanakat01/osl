@@ -21,6 +21,8 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
 	generateMoves(env.state->getTurn(),*env.state, store);
     for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
     {
+	// TODO: ここで分類/確率を調べるコードを効率化したい
+	// 例えば，drop moveではCaptureやPromoteはないなど
 	const int max = env.limit+1;
 	const int prob = getMinProb(SubCategories(), env, *p, max);
 	assert(prob);
@@ -29,7 +31,6 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
     }
 }
       
-/** 最初に見付かったカテゴリの最小値を返す */
 template <class SubCategories>
 template <class Head, class Tail>
 int osl::category::Classify<SubCategories>::

@@ -19,6 +19,8 @@ namespace osl
        */
       static const bool cutIfGenerate = false;
     };
+
+    /** カテゴリの確率に関する種類 */
     enum ProbabilityType {
       /** 固定確率 */
       FIXED,
@@ -31,6 +33,9 @@ namespace osl
       SPECIAL,
     };
 
+    /**
+     * Category の最小(もっとも指されやすい)確率を調べる
+     */
     template <class Category> 
     struct MinProb
     {

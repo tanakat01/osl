@@ -37,6 +37,11 @@ namespace osl
 	return Category::getProbIf(env, m);
       }
     public:
+      /**
+       * 指手 m が Category に含まれているかどうかと，含まれている場合の
+       * 確率を同時に調べる．
+       * 同時に調べるのは一部のカテゴリでの計算を効率化するため
+       */
       static std::pair<bool,int> getProbIf(const CategoryEnv& env, Move m)
       {
 	return getProbIf(env, m, Int2Type<Category::probType>());
@@ -66,8 +71,12 @@ namespace osl
 	{
 	  out.push_back(*p, Category::fixedProb());
 	}
+	// no need to sort here
       }
     public:
+      /**
+       * カテゴリ Category に指手を生成させる
+       */
       static void generate(const CategoryEnv& env, MoveLogProbVector& out)
       {
 	generate(env, out, Int2Type<Category::probType>());

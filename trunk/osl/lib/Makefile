@@ -78,7 +78,7 @@ libosl.a : $(OBJS)
 
 
 clean: 
-	rm -f core *.o $(PROGNAME) nohup.out
+	-rm -f core *.o $(OBJS) $(PROGNAME) nohup.out
 	-rm -rf .deps
 distclean: clean 
 	rm -f *~
