@@ -9,10 +9,83 @@
 #include "osl/storePieceVector.h"
 namespace osl 
 {
+  struct TakeBackValue
+  {
+    /** effectTo に利きのある駒を全て集める */
+    template <class State, Player P>
+    static void findEffectPieces(const State& state, Position effectTo,
+				 PieceVector& myPieces, 
+				 PieceVector& opponentPieces)
+    {
+      StorePieceVector myPiecesStore(&myPieces), 
+	opponentPiecesStore(&opponentPieces);
+      state.template forEachEffect<P,StorePieceVector>
+	(effectTo, myPiecesStore);
+      state.template forEachEffect<PlayerTraits<P>::opponent,StorePieceVector>
+	(effectTo, opponentPiecesStore);
+    }
+    /**
+     * PieceVector をもとに取り返し値を計算する
+     * 
+     * @param P alt(P) からの取り返し
+     * @param target ここに関する取り返し
+     * @param ptypeo target にあると想定される駒
+     */
+    template <Player P>
+    static int computeValue(Position target, PtypeO ptypeO, 
+			    const PieceVector& myPieces, 
+			    const PieceVector& opponentPieces)
+    {
+      int val = 0;
+      int vals[PIECE_SIZE];
+      const Player Opponent = PlayerTraits<P>::opponent;
+      size_t i;
+      for (i=0;i<opponentPieces.size();i++)
+      {
+	vals[i*2]=val;
+	// opponentMove
+	val+=ptypeEvalTable.getCaptureVal(ptypeO);
+	Piece oppPiece=(opponentPieces)[i];
+	ptypeO=getPtypeO(oppPiece);
+	if (canPromote(ptypeO) 
+	    && (canPromotePosition<Opponent>(target) 
+		|| canPromotePosition<Opponent>(getPosition(oppPiece))))
+	{
+	  ptypeO=promote(ptypeO);
+	  val+=ptypeEvalTable.getPromoteVal(ptypeO);
+	}
+	/**
+	 * 相手の利きを伸ばすべき
+	 */
+	vals[i*2+1]=val;
+	// myMove
+	if (i>=myPieces.size()){
+	  break;
+	}
+	val+=ptypeEvalTable.getCaptureVal(ptypeO);
+	Piece myPiece=(myPieces)[i];
+	ptypeO=getPtypeO(myPiece);
+	if (canPromote(ptypeO) 
+	    && (canPromotePosition<P>(target) 
+		|| canPromotePosition<P>(getPosition(myPiece))))
+	{
+	  ptypeO=promote(ptypeO);
+	  val+=ptypeEvalTable.getPromoteVal(ptypeO);
+	}
+      }
+      for (int j=i-1;j>=0;j--)
+      {
+	val=EvalTraits<P>::max(val,vals[j*2+1]);
+	val=EvalTraits<Opponent>::max(val,vals[j*2]);
+      }
+      return val;
+    }
+  };
 
   template<class State,Player P>
   int PieceEval::computeDiffAfterMoveForRPAbs(const State& state,Move move)
   {
+    /** getTo(move) に利きのある駒を集める */
     PieceVector myPieces,opponentPieces;
     /**
      * moveの結果, 延びる効きがあるか
@@ -23,14 +96,15 @@ namespace osl
     /**
      * 現状で自分を除くすべての駒
      */
-    StorePieceVector myPiecesStore(&myPieces), opponentPiecesStore(&opponentPieces);
-    if (isOffBoard(from)){ // drop moveは簡単
-      state.template forEachEffect<P,StorePieceVector>
-	(to, myPiecesStore);
-      state.template forEachEffect<PlayerTraits<P>::opponent,StorePieceVector>
-	(to, opponentPiecesStore);
+    StorePieceVector myPiecesStore(&myPieces), 
+      opponentPiecesStore(&opponentPieces);
+    if (isOffBoard(from)) // drop moveは簡単
+    {
+      TakeBackValue::findEffectPieces<State,P>(state, to, 
+					       myPieces, opponentPieces);
     }
-    else{
+    else
+    {
       val+=diffWithMove(state,move);
       {
 	// moveの結果目的のマスの利きが変わるのを調節
@@ -71,48 +145,8 @@ namespace osl
     myPieces.sort();
     opponentPieces.sort();
 
-    int vals[PIECE_SIZE];
-    PtypeO ptypeO=getPtypeO(move);
-    size_t i;
-    for (i=0;i<opponentPieces.size();i++)
-    {
-      vals[i*2]=val;
-      // opponentMove
-      val+=ptypeEvalTable.getCaptureVal(ptypeO);
-      Piece oppPiece=(opponentPieces)[i];
-      ptypeO=getPtypeO(oppPiece);
-      if (canPromote(ptypeO) 
-	  && (canPromotePosition<PlayerTraits<P>::opponent>(to) 
-	      || canPromotePosition<PlayerTraits<P>::opponent>(getPosition(oppPiece))))
-      {
-	ptypeO=promote(ptypeO);
-	val+=ptypeEvalTable.getPromoteVal(ptypeO);
-      }
-      /**
-       * 相手の利きを伸ばすべき
-       */
-      vals[i*2+1]=val;
-      // myMove
-      if (i>=myPieces.size()){
-	break;
-      }
-      val+=ptypeEvalTable.getCaptureVal(ptypeO);
-      Piece myPiece=(myPieces)[i];
-      ptypeO=getPtypeO(myPiece);
-      if (canPromote(ptypeO) 
-	  && (canPromotePosition<P>(to) 
-	      || canPromotePosition<P>(getPosition(myPiece))))
-      {
-	ptypeO=promote(ptypeO);
-	val+=ptypeEvalTable.getPromoteVal(ptypeO);
-      }
-    }
-    for (int j=i-1;j>=0;j--)
-    {
-      val=EvalTraits<P>::max(val,vals[j*2+1]);
-      val=EvalTraits<PlayerTraits<P>::opponent>::max(val,vals[j*2]);
-    }
-    return val;
+    return val + TakeBackValue::
+      computeValue<P>(to,getPtypeO(move), myPieces, opponentPieces);
   }
 
 } // namespace osl
