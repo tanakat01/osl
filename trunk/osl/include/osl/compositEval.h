@@ -35,7 +35,7 @@ namespace osl
      * SOMA は pieceEval に任せる方針
      */
     template<class State,Player P>
-    int computeValWithMove(State& state,Move move) const
+    int computeValWithMove(const State& state,Move move) const
     {
       const int valEv = ev.computeValWithMove<State,P>(state,move);
       // 自玉に王手なら pairEv の方は計算する必要がない
@@ -47,7 +47,7 @@ namespace osl
     }
     /** 実現確率探索用 */
     template<class State,Player P>
-    int computeDiffAfterMoveForRPAbs(State& state,Move move) const
+    int computeDiffAfterMoveForRPAbs(const State& state,Move move) const
     {
       // pieceEval に任せる． composeValue してはいけない
       return ev.computeDiffAfterMoveForRPAbs<State,P>(state,move);

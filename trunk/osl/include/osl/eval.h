@@ -103,11 +103,13 @@ namespace osl
      * の場合は特別処理が実装されている。
      */
     template<Player P>
-    int computeDiffAfterMoveForRP(Move move) {
+    int computeDiffAfterMoveForRP(Move move) const
+    {
       const int diff = ev.template computeDiffAfterMoveForRPAbs<EvalState<State,EvalT>,P>(*this,move);
       return (P==BLACK) ? diff : -diff;
     }
-    int computeDiffAfterMoveForRP(Player p, Move move) {
+    int computeDiffAfterMoveForRP(Player p, Move move) const
+    {
       if (p==BLACK)
 	return computeDiffAfterMoveForRP<BLACK>(move);
       else

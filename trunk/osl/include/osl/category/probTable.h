@@ -4,6 +4,8 @@
 #define _PROBTABLE_H
 
 #include "osl/carray.h"
+#include "osl/moveVector.h"
+#include "osl/moveLogProbVector.h"
 namespace osl
 {
   namespace category
@@ -26,6 +28,21 @@ namespace osl
 	  return prob32[index];
 	}
       }
+      template <class State>
+      void addProbability(State& state, 
+			  const MoveVector& rawMoves, int limit,
+			  MoveLogProbVector& out) const
+      {
+	for (MoveVector::const_iterator p=rawMoves.begin(); 
+	     p!=rawMoves.end(); ++p)
+	{
+	  const int diff = state.computeDiffAfterMoveForRP(state.getTurn(),*p);
+	  const int moveProb = getProb(diff);
+	  if (moveProb <= limit) 
+	    out.add(*p, moveProb);
+	}
+      }
+      
     };
   } // namespace category
 } // osl
