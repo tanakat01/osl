@@ -355,8 +355,6 @@ selectBestDefenseMoveMain(unsigned int& childBestDisProofNumber,
 
 void osl::checkmate::CheckHashRecord::propagateCheckMateRecursive()
 {
-#ifdef CHECK_PROPAGATE_BY_DOMINANCE
-  // std::cerr << "prop check " << this << "\n";
   for (CheckHashRecordList::iterator p=moreProvableStates.begin();
        p!=moreProvableStates.end(); ++p)
   {
@@ -364,26 +362,22 @@ void osl::checkmate::CheckHashRecord::propagateCheckMateRecursive()
     {
       (*p)->finalByDominance = this;
       (*p)->bestMove = bestMove;
-      (*p)->propagateCheckMate(proofDisProof);
+      (*p)->proofDisProof = proofDisProof;
     }
   }
-  // std::cerr << "prop check done\n";
-#endif
 }
 
 void osl::checkmate::CheckHashRecord::propagateNoCheckMateRecursive()
 {
-#ifdef CHECK_PROPAGATE_BY_DOMINANCE
   for (CheckHashRecordList::iterator p=lessProvableStates.begin();
        p!=lessProvableStates.end(); ++p)
   {
     if (getDisProof((*p)->proofDisProof))
     {
       (*p)->finalByDominance = this;
-      (*p)->propagateNoCheckMate(proofDisProof);
+      (*p)->proofDisProof = proofDisProof;
     }
   }
-#endif
 }
 
 void osl::checkmate::CheckHashRecord::propagateProof(unsigned int proof)

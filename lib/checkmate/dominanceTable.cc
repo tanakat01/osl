@@ -80,7 +80,12 @@ osl::checkmate::CheckHashRecord * osl::checkmate::
 DominanceTable::allocate(const HashKey& key)
 {
   size_t newlyAllocated = 0;
-  return (*table)[key].allocate(attacker, key.blackStand(), newlyAllocated);
+#ifdef CHECK_PROPAGATE_BY_DOMINANCE
+  const bool prop = true;
+#else
+  const bool prop = false;
+#endif
+  return (*table)[key].allocate<prop>(attacker, key.blackStand(), newlyAllocated);
 }
 
 void osl::checkmate::  
