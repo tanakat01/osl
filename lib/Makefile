@@ -68,7 +68,7 @@ GXX=g++
 	if [ ! -d .deps ]; then mkdir .deps; fi; \
 	set -e; $(GXX) -MM $(CXXFLAGS) $< \
 		| sed 's/\($$*\)\.o[ :]*/\1.o $(subst /,\/,$@) : /g' > $@; \
-		  [ -s $@ ] || rm -f $@
+		  sync; [ -s $@ ] || rm -f $@
 
 -include $(patsubst %.cc,.deps/%.d,$(SRCS))
 
