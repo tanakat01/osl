@@ -43,19 +43,21 @@ namespace osl
 	 */
 	size_t proofTreeSize(const CheckHashRecord *record, 
 			     const PathEncoding& path, 
-			     bool orNode) const;
+			     bool orNode, size_t *leaf_size=0) const;
 	/**
 	 * record の反証するのに必要な局面の数を調べる
 	 */
 	size_t disproofTreeSize(const CheckHashRecord *record, 
 				const PathEncoding& path, 
-				bool orNode, bool isPartialStack=false) const;
+				bool orNode, bool isPartialStack=false,
+				size_t *leaf_size=0) const;
 	/**
 	 * @return state が 詰みでも不詰でもなければ 0 が帰る
 	 */
 	size_t proofOrDisproofTreeSize(const CheckHashRecord *record, 
 				       const PathEncoding& path, 
-				       bool orNode, bool isPartialStack=false) const;
+				       bool orNode, bool isPartialStack=false,
+				       size_t *leaf_size=0) const;
 
 	/**
 	 * テーブルの中でstate の証明するのに必要な木を表示する
@@ -63,7 +65,8 @@ namespace osl
 	size_t showProofTree(const CheckHashRecord *record, 
 			     const PathEncoding& path, 
 			     bool orNode, std::ostream& os,
-			     bool isPartialStack=false) const;
+			     bool isPartialStack=false,
+			     size_t *leaf_size=0) const;
       };
     } // namespace analyzer
   } // namespace checkmate

@@ -229,9 +229,11 @@ void testWinOrLose(const char *curFilename,
       if (lose)
       {
 	++numCheckMate;
-	const size_t treeSize = analyzer.proofTreeSize(record,path,false);
+	size_t leaf_size;
+	const size_t treeSize = analyzer.proofTreeSize(record,path,false,&leaf_size);
 	std::cerr << "lose\n";
-	std::cerr << "proof tree " << treeSize << "\n";
+	std::cerr << "proof tree " << treeSize 
+		  << " leaf " << leaf_size << "\n";
 	if (treeSizeOut)
 	{
 	  *treeSizeOut << treeSize << " " << table.size() << "\n";
@@ -249,9 +251,12 @@ void testWinOrLose(const char *curFilename,
 	    || record->findLoop(path))
 	{
 	  ++numEscape;
-	  const size_t treeSize = analyzer.disproofTreeSize(record,path,true);
+	  size_t leaf_size;
+	  const size_t treeSize = analyzer.disproofTreeSize(record,path,true,
+							    false, &leaf_size);
 	  std::cerr << "escape\n";
-	  std::cerr << "disproof tree " << treeSize << "\n";
+	  std::cerr << "disproof tree " << treeSize 
+		    << " leaf " << leaf_size << "\n";
 	  if (treeSizeOut)
 	    *treeSizeOut << treeSize << " " << table.size() << "\n";
 
@@ -292,9 +297,12 @@ void testWinOrLose(const char *curFilename,
       if (win)
       {
 	++numCheckMate;
-	const size_t treeSize = analyzer.proofTreeSize(record,path,true);
+	size_t leaf_size;
+	const size_t treeSize = analyzer.proofTreeSize(record,path,true,
+						       &leaf_size);
 	std::cerr << "win by " << checkMateMove << "\n";
-	std::cerr << "proof tree " << treeSize << "\n";
+	std::cerr << "proof tree " << treeSize 
+		  << " leaf " << leaf_size << "\n";
 	if (treeSizeOut)
 	  *treeSizeOut << treeSize << " " << table.size() << "\n";
 	if (showProofTree)
@@ -308,9 +316,12 @@ void testWinOrLose(const char *curFilename,
 	    || record->findLoop(path))
 	{
 	  ++numEscape;
-	  const size_t treeSize = analyzer.disproofTreeSize(record,path,false);
+	  size_t leaf_size;
+	  const size_t treeSize = analyzer.disproofTreeSize(record,path,false,
+							    false, &leaf_size);
 	  std::cerr << "no checkmate\n";
-	  std::cerr << "disproof tree " << treeSize << "\n";
+	  std::cerr << "disproof tree " << treeSize 
+		    << " leaf " << leaf_size << "\n";
 	  if (treeSizeOut)
 	    *treeSizeOut << treeSize << " " << table.size() << "\n";
 	  if (showProofTree)
