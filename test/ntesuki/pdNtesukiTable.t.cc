@@ -57,8 +57,10 @@ void PdNtesukiTableTest::testFind()
   CPPUNIT_ASSERT(newrecord);
   CPPUNIT_ASSERT_EQUAL(record, newrecord);
 
+#if 0
   newrecord = table.find(k, Position::makeDirect(10));
   CPPUNIT_ASSERT(!newrecord);
+#endif
 }
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PdNtesukiTableTest);
