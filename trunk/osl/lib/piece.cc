@@ -1,6 +1,7 @@
 #include <iostream>
 #include "piece.h"
 
+#if 0
 const Ptype numToPtype[40]={
   PAWN,PAWN,PAWN,PAWN,PAWN,PAWN,PAWN,PAWN,PAWN,
   PAWN,PAWN,PAWN,PAWN,PAWN,PAWN,PAWN,PAWN,PAWN,
@@ -8,6 +9,9 @@ const Ptype numToPtype[40]={
   GOLD,GOLD,GOLD,GOLD,KING,KING,
   LANCE,LANCE,LANCE,LANCE,BISHOP,BISHOP,RUKE,RUKE,
 };
+#else
+const NumToPtypeTable numToPtype;
+#endif
 
 // 本当は singleton patternを使って書くべきだが
 const unsigned int numToMaskLow[40]={
