@@ -97,6 +97,14 @@ namespace osl{
     const PieceMask& getOnBoardMask(int index) const {return onBoardMask[index];}
     const PieceMask& getOffBoardMask(int index) const {return offBoardMask[index];}
     const PieceMask& getUsedMask() const {return usedMask;}
+    bool isOnBoard(int num) const{
+      return getOnBoardMask(0).isSet(num) ||
+	getOnBoardMask(1).isSet(num);
+    }
+    bool isOffBoard(int num) const{
+      return getOffBoardMask(0).isSet(num) ||
+	getOffBoardMask(1).isSet(num);
+    }
     void setPiece(Player player,Position pos,Ptype ptype);
     void setPieceAll(Player player);
     void setTurn(Player player);
