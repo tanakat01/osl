@@ -7,8 +7,9 @@
 
 namespace osl{
   boost::mt11213b mtRandom;
-  PtypeTable ptypeTable;
   DirectionTable directionTable;
+  // ptypeTable depends on directionTable
+  PtypeTable ptypeTable;
 // ptypeTable -> ptypeOToEffectPass
   PtypeOToEffectPass ptypeOToEffectPass;
 // ptypeTable,directionTable -> addEffectTable
