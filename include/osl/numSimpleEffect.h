@@ -452,17 +452,17 @@ namespace osl
 
     if (promoteMask!=0 && num < PtypeTraits<PAWN>::indexLimit)
       {
-	s.clearPawn(s.getTurn(),from);
-	s.setTurn(alt(s.getTurn()));
+	s.clearPawn(P,from);
+	s.changeTurn();
 	func(to);
-	s.setTurn(alt(s.getTurn()));
-	s.setPawn(s.getTurn(),from);
+	s.changeTurn();
+	s.setPawn(P,from);
       }
     else
       {
-	s.setTurn(alt(s.getTurn()));
+	s.changeTurn();
 	func(to);
-	s.setTurn(alt(s.getTurn()));
+	s.changeTurn();
       }
 
     epilogue(s, from, to, oldPiece, num, oldPtypeO, newPtypeO);
@@ -482,7 +482,7 @@ namespace osl
     {
       numIndex=ptypeTable.getIndex(ptype);
       const unsigned int ownMochigoma=
-	s.getOffBoardMask(s.getTurn()).getMask(numIndex) & ptypeTable.getMaskLow(ptype);
+	s.getOffBoardMask(P).getMask(numIndex) & ptypeTable.getMaskLow(ptype);
       assert(ownMochigoma!=0);
       numLow = bsf(ownMochigoma);
       num = numLow|(numIndex<<5);
@@ -494,16 +494,16 @@ namespace osl
       s.effects.xorEffect(s,ptypeO,to,num);
       s.setBoard(to,newPiece);
       s.effects.xorBlockAt(s,to,ptypeO);
-      s.getOffBoardMaskRef(s.getTurn()).xorMask(numIndex,1<<numLow);
-      s.getOnBoardMaskRef(s.getTurn()).xorMask(numIndex,1<<numLow);
+      s.getOffBoardMaskRef(P).xorMask(numIndex,1<<numLow);
+      s.getOnBoardMaskRef(P).xorMask(numIndex,1<<numLow);
     }
 
     static 
     void epilogue(state_t& s, Position to, Piece oldPiece, 
 		  int num, PtypeO ptypeO, int numIndex, int numLow)
     {
-      s.getOffBoardMaskRef(s.getTurn()).xorMask(numIndex,1<<numLow);
-      s.getOnBoardMaskRef(s.getTurn()).xorMask(numIndex,1<<numLow);
+      s.getOffBoardMaskRef(P).xorMask(numIndex,1<<numLow);
+      s.getOnBoardMaskRef(P).xorMask(numIndex,1<<numLow);
       s.setBoard(to,PIECE_EMPTY);
       s.effects.xorEffect(s,ptypeO,to,num);
       s.effects.xorBlockAt(s,to,ptypeO);
@@ -524,17 +524,17 @@ namespace osl
 
     if (ptype==PAWN)
       {
-	s.setPawn(s.getTurn(),to);
-	s.setTurn(alt(s.getTurn()));
+	s.setPawn(P,to);
+	s.changeTurn();
 	func(to);
-	s.setTurn(alt(s.getTurn()));
-	s.clearPawn(s.getTurn(),to);
+	s.changeTurn();
+	s.clearPawn(P,to);
       }
     else
       {
-	s.setTurn(alt(s.getTurn()));
+	s.changeTurn();
 	func(to);
-	s.setTurn(alt(s.getTurn()));
+	s.changeTurn();
       }
     epilogue(s, to, oldPiece, num, ptypeO, numIndex, numLow);
     
@@ -557,8 +557,8 @@ namespace osl
       num1=getNum(target);
       num1Index=numToIndex(num1);
       num1Mask=numToMask(num1);
-      s.getOnBoardMaskRef(alt(s.getTurn())).xorMask(num1Index,num1Mask);
-      s.getOffBoardMaskRef(s.getTurn()).xorMask(num1Index,num1Mask);
+      s.getOnBoardMaskRef(PlayerTraits<P>::opponent).xorMask(num1Index,num1Mask);
+      s.getOffBoardMaskRef(P).xorMask(num1Index,num1Mask);
       oldPiece=s.getPieceAt(from);
       Piece newPiece=promoteWithMask(oldPiece,promoteMask);
       newPiece+=(to-from);
@@ -584,8 +584,8 @@ namespace osl
 		  PtypeO newPtypeO, int num0, int num1, 
 		  int num1Index, int num1Mask)
     {
-      s.getOffBoardMaskRef(s.getTurn()).xorMask(num1Index,num1Mask);
-      s.getOnBoardMaskRef(alt(s.getTurn())).xorMask(num1Index,num1Mask);
+      s.getOffBoardMaskRef(P).xorMask(num1Index,num1Mask);
+      s.getOnBoardMaskRef(PlayerTraits<P>::opponent).xorMask(num1Index,num1Mask);
       s.setPieceOf(num0,oldPiece);
       s.setPieceOf(num1,target);
       s.effects.xorEffect(s,newPtypeO,to,num0);
@@ -612,34 +612,34 @@ namespace osl
     prologue(s, from, to, target, promoteMask, oldPiece, oldPtypeO, 
 	     capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask);
 
-    s.setTurn(alt(s.getTurn()));
+    s.changeTurn();
     const Ptype capturePtype=getPtype(target);
     if (capturePtype==PAWN)
       {
-	s.clearPawn(s.getTurn(),to);
+	s.clearPawn(PlayerTraits<P>::opponent,to);
 	if (promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit)
 	  {
-	    s.clearPawn(alt(s.getTurn()),from);
+	    s.clearPawn(P,from);
 	    func(to);
-	    s.setPawn(alt(s.getTurn()),from);
+	    s.setPawn(P,from);
 	  }
 	else
 	  {
 	    func(to);
 	  }
-	s.setPawn(s.getTurn(),to);
+	s.setPawn(PlayerTraits<P>::opponent,to);
       }
     else if (promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit)
       {
-	s.clearPawn(alt(s.getTurn()),from);
+	s.clearPawn(P,from);
 	func(to);
-	s.setPawn(alt(s.getTurn()),from);
+	s.setPawn(P,from);
       }
     else
       {
 	func(to);
       }
-    s.setTurn(alt(s.getTurn()));
+    s.changeTurn();
 
     epilogue(s, from, to, target, oldPiece, oldPtypeO, capturePtypeO, newPtypeO, 
 	     num0, num1, num1Index,num1Mask);
