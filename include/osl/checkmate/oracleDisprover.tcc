@@ -244,6 +244,7 @@ examine_moves:
     }
     if (isCheckmateFail(p->record->proofDisProof))
     {
+      check_assert(p->record->proofDisProof != LoopDetection);
       record->addToSolvedInAttack(*p, p->record->proofDisProof);
       continue;
     }
