@@ -53,7 +53,7 @@ namespace osl{
 	      }
 	      mask=newMask;
 	    }
-	    std::cout << "mask of " << ptypeO << "=" << std::hex << mask << std::endl;
+	    std::cout << "mask of " << ptypeO << "=" << std::setbase(16) << mask << std::endl << std::setbase(10);
 	    masks[static_cast<int>(ptypeO)-PTYPEO_MIN]=
 	      static_cast<EffectPass>((((mask>>LONG_UL)&0xff)|((mask&0xff)<<8))<<(16*plIndex));
 	  }

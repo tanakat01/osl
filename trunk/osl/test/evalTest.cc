@@ -6,7 +6,7 @@ using namespace osl;
 void evalTest::setUp(){
 }
 
-typedef EvalState<BitSimpleState,PieceEval> SimpleEvalState;
+typedef EvalState<BitSimpleState,PieceEval<BitSimpleState> > SimpleEvalState;
 static void testFileShow(std::string const& fileName){
   std::cout << "testFileShow(" << fileName << ")" << std::endl;
   std::ifstream ifs(fileName.c_str());

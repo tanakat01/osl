@@ -105,27 +105,70 @@ namespace osl{
       return ptypeO2Val[ptypeo-PTYPEO_MIN];
     }
   };
-  extern PtypeEvalTable ptypeEvalTable;
+  extern const PtypeEvalTable ptypeEvalTable;
 
   // 駒の価値ベースの評価関数
   // 必ず偶数
   // 先手有利 +, 後手有利 -
   // 歩100点
+  template<class State>
   class PieceEval{
     int val;
   public:
-    PieceEval(BitSimpleState const& state);
+    PieceEval(State const& state){
+      int ret=0;
+      for(int num=0;num<PIECE_SIZE;num++){
+	if(state.getOffBoardMask(playerToIndex(BLACK)).isSet(num)){
+	  ret+=ptypeEvalTable.getVal(newPtypeO(BLACK,numTable.getPtype(num)));
+	}
+	else if(state.getOffBoardMask(playerToIndex(WHITE)).isSet(num)){
+	  ret+=ptypeEvalTable.getVal(newPtypeO(WHITE,numTable.getPtype(num)));
+	}
+	else{
+	  assert(state.isOnBoardNum(num));
+	  Piece p=state.getPieceOf(num);
+	  ret+=ptypeEvalTable.getVal(getPtypeO(p));
+	}
+      }
+      val=ret;
+    }
     int getVal() const{ return val; }
     void addVal(int d) { val+=d; }
     // 駒の増減はなし
     // しかし，promote時は有効
+    void doSimpleMove(State const& state,Position from, Position to, int promoteMask){
+      Piece p0=state.getPieceAt(from);
+      Piece newPiece=promoteWithMask(p0,promoteMask);
+      addVal(ptypeEvalTable.getVal(getPtypeO(newPiece))-ptypeEvalTable.getVal(getPtypeO(p0)));
+    }
+    void undoSimpleMove(State const& state,Position from, Position to, int promoteMask){
+      Piece p0=state.getPieceAt(to);
+      Piece oldPiece=unpromoteWithMask(p0,promoteMask);
+      addVal(ptypeEvalTable.getVal(getPtypeO(oldPiece))-ptypeEvalTable.getVal(getPtypeO(p0)));
+    }
+    void doPutMove(State const& state,Position to,Ptype ptype){
+    }
+    void undoPutMove(State const& state,Position to,Ptype ptype){
+    }
+    void doCaptureMove(State const& state,Position from, Position to, Piece p1,int promoteMask){
+      Piece p0=state.getPieceAt(from);
+      Piece newPiece=promoteWithMask(p0,promoteMask);
+      PtypeO capturePtypeO=getPtypeO(p1);
+      addVal(ptypeEvalTable.getVal(getPtypeO(newPiece))-
+	     ptypeEvalTable.getVal(getPtypeO(p0))+
+	     ptypeEvalTable.getVal(captured(capturePtypeO))-
+	     ptypeEvalTable.getVal(capturePtypeO));
+    }
+    void undoCaptureMove(State const& state,Position from, Position to, Ptype capturePtype,int promoteMask){
+      Piece p0=state.getPieceAt(to);
+      Piece oldPiece=unpromoteWithMask(p0,promoteMask);
+      PtypeO capturePtypeO=newPtypeO(alt(state.getTurn()),capturePtype);
+      addVal(ptypeEvalTable.getVal(getPtypeO(oldPiece))-
+	     ptypeEvalTable.getVal(getPtypeO(p0))+
+	     ptypeEvalTable.getVal(capturePtypeO)-
+	     ptypeEvalTable.getVal(captured(capturePtypeO)));
+    }
   };
-  
-  template<class State>
-  int capEval(State const& state,Move move){
-    // 
-    return 0;
-  }
 
   // ゲームの進行度
 
@@ -233,7 +276,7 @@ namespace osl{
       return pos2Val[ptypeo-PTYPEO_MIN][pos];
     }
   };
-  extern PtypeProgressTable ptypeProgressTable;
+  extern const PtypeProgressTable ptypeProgressTable;
 
   class Progress{
     int val;
@@ -244,105 +287,45 @@ namespace osl{
   };
 
   // 
-  template<class State,class EvalT>
+  template<typename State,typename EvalT>
   class EvalState : public State{
   private:
     EvalT ev;
   public:
     explicit EvalState(State const& state) :State(state),ev(state){
     }
-    void doSimpleMove(Position from, Position to, int promoteMask);
-    void undoSimpleMove(Position from, Position to, int promoteMask);
-    void doPutMove(Position to,Ptype ptype);
-    void undoPutMove(Position to,Ptype ptype);
-    void doCaptureMove(Position from, Position to, Piece p1,int promoteMask);
-    void undoCaptureMove(Position from, Position to, Ptype capturePtype,int promoteMask);
-  };
-  // 
-  template<class State>
-  class EvalState<State,PieceEval> : public State{
-  private:
-    PieceEval ev;
-  public:
-    explicit EvalState(State const& state) :State(state),ev(state){
-    }
+    virtual ~EvalState(){}
     void doSimpleMove(Position from, Position to, int promoteMask){
-      Piece p0=getPieceAt(from);
-      Piece newPiece=promoteWithMask(p0,promoteMask);
-      ev.addVal(ptypeEvalTable.getVal(getPtypeO(newPiece))-ptypeEvalTable.getVal(getPtypeO(p0)));
+      ev.doSimpleMove(*this,from,to,promoteMask);
       State::doSimpleMove(from,to,promoteMask);
     }
     void undoSimpleMove(Position from, Position to, int promoteMask){
-      Piece p0=getPieceAt(to);
-      Piece oldPiece=unpromoteWithMask(p0,promoteMask);
-      ev.addVal(ptypeEvalTable.getVal(getPtypeO(oldPiece))-ptypeEvalTable.getVal(getPtypeO(p0)));
+      ev.undoSimpleMove(*this,from,to,promoteMask);
       State::undoSimpleMove(from,to,promoteMask);
     }
     void doPutMove(Position to,Ptype ptype){
+      ev.doPutMove(*this,to,ptype);
       State::doPutMove(to,ptype);
     }
     void undoPutMove(Position to,Ptype ptype){
+      ev.undoPutMove(*this,to,ptype);
       State::undoPutMove(to,ptype);
     }
     void doCaptureMove(Position from, Position to, Piece p1,int promoteMask){
-      Piece p0=getPieceAt(from);
-      Piece newPiece=promoteWithMask(p0,promoteMask);
-      PtypeO capturePtypeO=getPtypeO(p1);
-      ev.addVal(ptypeEvalTable.getVal(getPtypeO(newPiece))-
-		ptypeEvalTable.getVal(getPtypeO(p0))+
-		ptypeEvalTable.getVal(captured(capturePtypeO))-
-		ptypeEvalTable.getVal(capturePtypeO));
+      ev.doCaptureMove(*this,from,to,p1,promoteMask);
       State::doCaptureMove(from,to,p1,promoteMask);
     }
     void undoCaptureMove(Position from, Position to, Ptype capturePtype,int promoteMask){
-      Piece p0=getPieceAt(to);
-      Piece oldPiece=unpromoteWithMask(p0,promoteMask);
-      PtypeO capturePtypeO=newPtypeO(alt(getTurn()),capturePtype);
-      ev.addVal(ptypeEvalTable.getVal(getPtypeO(oldPiece))-
-		ptypeEvalTable.getVal(getPtypeO(p0))+
-		ptypeEvalTable.getVal(capturePtypeO)-
-		ptypeEvalTable.getVal(captured(capturePtypeO)));
+      ev.undoCaptureMove(*this,from,to,capturePtype,promoteMask);
       State::undoCaptureMove(from,to,capturePtype,promoteMask);
     }
-    void doMove(Move move){
-      Position from=getFrom(move);
-      Position to=getTo(move);
-      if(from==OFFBOARD){
-	doPutMove(to,getPtype(move));
-      }
-      else{
-	Piece p1=getPieceAt(to);
-	if(p1 != PIECE_EMPTY){
-	  doCaptureMove(from,to,p1,getPromoteMask(move));
-	}
-	else{
-	  doSimpleMove(from,to,getPromoteMask(move));
-	}
-      }
-      setTurn(alt(getTurn()));
-    }
-    void undoMove(Move move){
-      setTurn(alt(getTurn()));
-      Position from=getFrom(move);
-      Position to=getTo(move);
-      if(from==OFFBOARD){
-	undoPutMove(to,getPtype(move));
-      }
-      else{
-	Ptype capturePtype=getCapturePtype(move);
-	if(capturePtype!=PTYPE_EMPTY){
-	  undoCaptureMove(from,to,capturePtype,getPromoteMask(move));
-	}
-	else{
-	  undoSimpleMove(from,to,getPromoteMask(move));
-	}
-      }
-    }
+    void doMove(Move move){ doMoveFun(*this,move);  }
+    void undoMove(Move move){ undoMoveFun(*this,move);  }
     bool isConsistent(bool showError=true) const{
       if(!State::isConsistent(showError)) return false;
-      if(ev.getVal() != PieceEval(*this).getVal()){
+      if(ev.getVal() != EvalT(*this).getVal()){
 	if(showError) std::cout << "eval missmatch " << ev.getVal() <<
-			" != " << PieceEval(*this).getVal() << std::endl <<
+			" != " << EvalT(*this).getVal() << std::endl <<
 			*this << std::endl;
 	return false;
       }

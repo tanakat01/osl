@@ -445,40 +445,8 @@ namespace osl {
       effects.xorBlockAt(*this,to,capturePtypeO);
       effects.xorEffect(oldPtypeO,from,num0);
     }
-    void doMove(Move move){
-      Position from=getFrom(move);
-      Position to=getTo(move);
-      if(from==OFFBOARD){
-	doPutMove(to,getPtype(move));
-      }
-      else{
-	Piece p1=getPieceAt(to);
-	if(p1 != PIECE_EMPTY){
-	  doCaptureMove(from,to,p1,getPromoteMask(move));
-	}
-	else{
-	  doSimpleMove(from,to,getPromoteMask(move));
-	}
-      }
-      setTurn(alt(getTurn()));
-    }
-    void undoMove(Move move){
-      setTurn(alt(getTurn()));
-      Position from=getFrom(move);
-      Position to=getTo(move);
-      if(from==OFFBOARD){
-	undoPutMove(to,getPtype(move));
-      }
-      else{
-	Ptype capturePtype=getCapturePtype(move);
-	if(capturePtype!=PTYPE_EMPTY){
-	  undoCaptureMove(from,to,capturePtype,getPromoteMask(move));
-	}
-	else{
-	  undoSimpleMove(from,to,getPromoteMask(move));
-	}
-      }
-    }
+    void doMove(Move move){ doMoveFun(*this,move);  }
+    void undoMove(Move move){ undoMoveFun(*this,move);  }
     bool hasEffectBy(Player player,Position p){
       const PieceMask& onBoardMask=getOnBoardMask(playerToIndex(player));
       unsigned int mask0=onBoardMask.getMask(0);
@@ -884,40 +852,8 @@ namespace osl {
       effects.xorBlockAt(*this,to,capturePtypeO);
       effects.xorEffect(*this,oldPtypeO,from,num0);
     }
-    void doMove(Move move){
-      Position from=getFrom(move);
-      Position to=getTo(move);
-      if(from==OFFBOARD){
-	doPutMove(to,getPtype(move));
-      }
-      else{
-	Piece p1=getPieceAt(to);
-	if(p1 != PIECE_EMPTY){
-	  doCaptureMove(from,to,p1,getPromoteMask(move));
-	}
-	else{
-	  doSimpleMove(from,to,getPromoteMask(move));
-	}
-      }
-      setTurn(alt(getTurn()));
-    }
-    void undoMove(Move move){
-      setTurn(alt(getTurn()));
-      Position from=getFrom(move);
-      Position to=getTo(move);
-      if(from==OFFBOARD){
-	undoPutMove(to,getPtype(move));
-      }
-      else{
-	Ptype capturePtype=getCapturePtype(move);
-	if(capturePtype!=PTYPE_EMPTY){
-	  undoCaptureMove(from,to,capturePtype,getPromoteMask(move));
-	}
-	else{
-	  undoSimpleMove(from,to,getPromoteMask(move));
-	}
-      }
-    }
+    void doMove(Move move){ doMoveFun(*this,move);  }
+    void undoMove(Move move){ undoMoveFun(*this,move);  }
     bool hasEffectBy(Player player,Position p){
       const PieceMask& onBoardMask=getOnBoardMask(playerToIndex(player));
       unsigned int mask0=onBoardMask.getMask(0);

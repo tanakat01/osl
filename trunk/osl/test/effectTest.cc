@@ -68,11 +68,11 @@ void effectTest::testShow(){
   // std::cout << "maskTable= " << std::endl;
   //  std::cout << maskTable;
   std::cout << "Ruke Mask=0x" << std::setbase(16) << PtypeTraits<RUKE>::moveMask << std::endl;
-  std::cout << "Ruke Mask=0x" << std::setbase(16) << ptypeTable.getMoveMask(RUKE)<< std::endl;
+  std::cout << "Ruke Mask=0x" << std::setbase(16) << ptypeTable.getMoveMask(RUKE)<< std::setbase(10) << std::endl;
   for(int i=PTYPEO_MIN;i<=PTYPEO_MAX;i++){
     PtypeO ptypeO=static_cast<PtypeO>(i);
     std::cout << ptypeO << ",0x" << std::setbase(16) <<
-      ptypeOToEffectPass.getEffectPass(ptypeO) << std::endl;
+      ptypeOToEffectPass.getEffectPass(ptypeO) << std::setbase(10) << std::endl;
   }
 }
 
