@@ -3,8 +3,9 @@
 #ifndef _QUIESCENCESEARCH_TCC
 #define _QUIESCENCESEARCH_TCC
 
-#include "osl/search/searchTable.h"
 #include "osl/search/quiescenceSearch.h"
+#include "osl/search/quiescenceLog.h"
+#include "osl/search/searchTable.h"
 #include "osl/search/shouldPromoteCut.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/move_generator/capture.h"
@@ -120,7 +121,7 @@ namespace osl
 	  assert(moves.empty());
 	  searcher->template generateCaptureMoves<P>(targetPiece, moves);
 	  SortCaptureMoves::sortByMovingPiece(moves);
-	  result = searcher->template examineTakeBack2<P,false>
+	  result = searcher->template examineTakeBack2<P,false,true>
 	    (moves, threat2, threat1, beta1, beta2, ev);
 	  moves.clear();
 	}
@@ -263,11 +264,16 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
     if ((move_type == PROMOTE)
 	|| ((move_type == UNKNOWN) && (move.capturePtype() == PTYPE_EMPTY)))
     {
-      if (state.countEffect2(alt(P),to) >= state.countEffect2(P,to))
-	continue;		// 成りでは乱暴な手はささない
+      const int defense = state.countEffect(alt(P),to);
+      const int offense = state.countEffect(P,to);
+      if (defense > offense)
+	continue;		// 成りではあまり乱暴な手は指さない
+      if ((defense == offense)
+	  && (unpromote(move.ptype()) != PAWN))
+	continue;		// TODO: 追加利きを判定
     }
 #ifdef QSEARCH_DEBUG
-    QSearchLog::pushMove(depth(), move);
+    QuiescenceLog::pushMove(depth(), move);
 #endif
     int result;
     QSearchNextMove<QuiescenceSearch,P> 
@@ -382,6 +388,10 @@ template <osl::Player P>
 int osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 search(int alpha, int beta, eval_t ev, Move last_move)
 {
+#ifdef QSEARCH_DEBUG
+  if (depthFromRoot() == 0)
+    QuiescenceLog::enter(state);
+#endif
   ++node_count;
   assert(alpha % 2);
   assert(beta % 2);
@@ -398,7 +408,7 @@ search(int alpha, int beta, eval_t ev, Move last_move)
   else
     result = searchMain<P,false>(0, alpha, beta, ev, last_move);
 #ifdef QSEARCH_DEBUG
-  QSearchLog::node(depth(), alpha, beta, result);
+  QuiescenceLog::node(depth(), alpha, beta, result);
 #endif
   return result;
 }
@@ -523,6 +533,9 @@ searchMain(QuiescenceRecord *record,
     return takeBackValue<P>(alpha, beta, ev, last_move);
   // 王手でなければパスを認めるので最初に静的評価値を求める
   const int static_value = staticValue<P,has_record>(ev, alpha, record);
+#ifdef QSEARCH_DEBUG
+  QuiescenceLog::staticValue(depth(), static_value);
+#endif
   if (EvalTraits<P>::notLessThan(static_value, cur_val))
   {
     cur_val = static_value;
@@ -656,6 +669,9 @@ examineTakeBack(const MoveVector& moves,
     if (ShouldPromoteCut::canIgnore<P>(p->ptype(), p->to()))
       continue;
 
+#ifdef QSEARCH_DEBUG
+    QuiescenceLog::pushMove(depth(), *p);
+#endif
     eval_t new_ev = ev;
     ApplyMoveOfTurn::doMove(new_ev, state, *p);
     if (! EvalTraits<P>::notLessThan(new_ev.value(), cur_val))
@@ -680,7 +696,7 @@ examineTakeBack(const MoveVector& moves,
 }
 
 template <class State, class EvalT, class Checkmate>
-template <osl::Player P, bool calm_move_only>
+template <osl::Player P, bool calm_move_only, bool first_nolmal_move_only>
 bool osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 examineTakeBack2(const MoveVector& moves,
 		 int& threat2, int& threat1, int beta1, int beta2, eval_t ev)
@@ -698,9 +714,11 @@ examineTakeBack2(const MoveVector& moves,
     if (ShouldPromoteCut::canIgnore<P>(p->ptype(), to))
       continue;
     if (calm_move_only 
-	&& state.countKingEffect(alt(P),to) >= state.countEffect2(P,to))
+	&& (state.countEffect(alt(P),to) > state.countEffect(P,to)))
       continue;
-
+#ifdef QSEARCH_DEBUG
+    QuiescenceLog::pushMove(depth(), *p);
+#endif
     eval_t new_ev = ev;
     ApplyMoveOfTurn::doMove(new_ev, state, *p);
     if (! EvalTraits<P>::betterThan(new_ev.value(), best_value))
@@ -718,23 +736,30 @@ examineTakeBack2(const MoveVector& moves,
       continue;
 
     // 終了処理
+    if (! first_nolmal_move_only)
+    {
+      if (EvalTraits<P>::betterThan(result, best_value))
+	best_value = result;
+      continue;
+    }
+    
     if (! EvalTraits<P>::notLessThan(result, best_value))
       return false;
-
     best_value = result;
-    if (EvalTraits<P>::notLessThan(best_value, threat1))
-    {
-      threat2 = threat1;
-      threat1 = best_value;
-      return EvalTraits<P>::betterThan(threat1, beta1)
-	|| EvalTraits<P>::betterThan(threat2, beta2);
-    } 
-    else 
-    {
-      assert(EvalTraits<P>::notLessThan(best_value, threat2));
-      threat2 = best_value;
-      return EvalTraits<P>::betterThan(threat2, beta2);
-    }
+    break;
+  }
+  if (EvalTraits<P>::notLessThan(best_value, threat1))
+  {
+    threat2 = threat1;
+    threat1 = best_value;
+    return EvalTraits<P>::betterThan(threat1, beta1)
+      || EvalTraits<P>::betterThan(threat2, beta2);
+  } 
+  else 
+  {
+    assert(EvalTraits<P>::notLessThan(best_value, threat2));
+    threat2 = best_value;
+    return EvalTraits<P>::betterThan(threat2, beta2);
   }
   // まともな手が無かった場合
   return false;
@@ -850,11 +875,11 @@ staticValueWithThreat(eval_t ev, int alpha)
 
   const int o_beta1
     = (EvalTraits<O>::min(base_t::winByCheckmate(O),
-			 static_value - FirstThreat*(static_value - alpha))
+			  static_value - FirstThreat*(static_value - alpha))
        - EvalTraits<O>::delta);
   const int o_beta2
     = (EvalTraits<O>::min(base_t::winByCheckmate(O),
-			 static_value - SecondThreat*(static_value - alpha))
+			  static_value - SecondThreat*(static_value - alpha))
        - EvalTraits<O>::delta);
 
   int threat1 = static_value;
@@ -885,15 +910,15 @@ staticValueWithThreat(eval_t ev, int alpha)
 
   // 成る手は飛車と角と歩だけ
   generatePromotionPtype<O,ROOK>(moves);
-  if (examineTakeBack2<O,true>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+  if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
   moves.clear();
   generatePromotionPtype<O,BISHOP>(moves);
-  if (examineTakeBack2<O,true>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+  if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
   moves.clear();
   generatePromotionPtype<O,PAWN>(moves);
-  if (examineTakeBack2<O,true>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+  if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
   moves.clear();
 
@@ -905,7 +930,7 @@ finish:
 
   const int result1 = (static_value - (static_value - threat1)/FirstThreat);
   const int result2 = (static_value - (static_value - threat2)/SecondThreat);
-  
+
   const int result = EvalTraits<O>::max(result1, result2) & (~0x1);
   return result;
 }

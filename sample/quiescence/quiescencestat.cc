@@ -102,7 +102,7 @@ void qsearch(const char *filename)
       {
 	const char *logfile = "/tmp/q-w-table.log";
 	unlink(logfile);
-	QSearchLog::init(logfile);
+	QuiescenceLog::init(logfile);
       }
       PerfMon clock;
       const int val = qs.search(state.getTurn(), ev, last_move);
@@ -111,7 +111,7 @@ void qsearch(const char *filename)
       {
 	const char *logfile = "/tmp/q-wo-table.log";
 	unlink(logfile);
-	QSearchLog::init(logfile);
+	QuiescenceLog::init(logfile);
       }
       const int valnull = qsnull.search(state.getTurn(), ev, last_move);
       if (verbose || (valnull != val))

@@ -28,6 +28,10 @@ SimpleHashRecord::dump(std::ostream& os) const
     os << "*";
   os << "\n";
   moves().dump(os);
+  os << "q " << qrecord.lowerBound()
+     << " (" << qrecord.lowerDepth() << ")"
+     << " < " << qrecord.upperBound()
+     << " (" << qrecord.upperDepth() << ")" << "\n";
 }
 
 /* ------------------------------------------------------------------------- */

@@ -17,6 +17,7 @@
 class QuiescenceSearchTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(QuiescenceSearchTest);
+  CPPUNIT_TEST(testLose2);
   CPPUNIT_TEST(testLose);
   CPPUNIT_TEST(testForcedEscape);
   CPPUNIT_TEST(testNoCapture);
@@ -30,6 +31,7 @@ class QuiescenceSearchTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testCompare);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testLose2();
   void testLose();
   void testForcedEscape();
   void testNoCapture();
@@ -69,6 +71,30 @@ const int Pbishop = PtypeEvalTraits<PBISHOP>::val;
 
 typedef HashEffectState state_t;
 typedef QuiescenceSearch<state_t,PieceEval> qsearch_t;
+
+void QuiescenceSearchTest::testLose2()
+{
+  // -8889TO が先に生成されると，負けを認識できないバグが以前あった
+  // -0097FU から作った局面とは駒番号が違う?
+  state_t state(CsaString(
+		  "P1 *  *  *  *  *  * -KI-KE-OU\n"
+		  "P2 *  *  *  *  *  * -KI-GI-KY\n"
+		  "P3 *  *  *  *  *  * -FU-FU-FU\n"
+		  "P4 *  *  *  *  *  *  *  *  * \n"
+		  "P5 *  *  *  *  *  *  *  *  * \n"
+		  "P6 *  *  *  *  *  *  *  *  * \n"
+		  "P7-FU-GI *  *  *  *  *  *  * \n"
+		  "P8 * -FU *  *  *  *  *  *  * \n"
+		  "P9+OU *  *  *  *  *  *  *  * \n"
+		  "P+00AL\n"
+		  "+\n").getInitialState());
+  SimpleHashTable table(1000,-6);
+  qsearch_t searcher(state, table);
+  PieceEval ev(state);
+  const int result = searcher.search<BLACK>(7487, 7615, ev, 
+					    Move(Position(9,7),PAWN,WHITE));
+  CPPUNIT_ASSERT(result < -100000);
+}
 
 void QuiescenceSearchTest::testLose()
 {

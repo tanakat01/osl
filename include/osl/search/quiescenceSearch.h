@@ -39,18 +39,6 @@ namespace osl
       }
     };
 
-    /**
-     * 取り合い探索の記録をとる.
-     * init しない限り記録は残らない
-     */
-    struct QSearchLog
-    {
-      static void pushMove(int depth, Move m);
-      static void node(int depth, int alpha, int beta, int result);
-      static void init(const char *filename);
-      static void close();
-    };
-
     struct QSearchTraits
     {
       enum { MaxDepth = 8 };
@@ -221,7 +209,7 @@ namespace osl
        * @param calm_move_only 相手の利きがあるマスにはいかない
        * @param king_attack_piece P に王手をかけている駒(のうちの一つ)
        */
-      template <Player P, bool calm_move_only>
+      template <Player P, bool calm_move_only, bool first_nolmal_move_only>
       bool examineTakeBack2(const MoveVector& moves,
 			    int& threat2, int& threat1, int beta, int beta2, eval_t ev);
       /** 末端の取り返し用.
