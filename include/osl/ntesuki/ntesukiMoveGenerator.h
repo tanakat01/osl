@@ -675,6 +675,59 @@ namespace osl {
 	}
       }  
     };
+    /**
+     * IJCAI2005 に向けて
+     * - 実装済み
+     * -- 取り返し
+     * -- 玉を動かす
+     * - 未実装
+     * -- 玉のまわり 8近傍に駒を打つ
+     * -- 玉のまわり 8近傍の駒を取る
+     * -- 玉のまわり 25近傍の駒を取る(8近傍に利きをつけている駒)
+     * -- 玉のまわり 8近傍に(守りの)利きをつけるによる defense
+     * -- 最後に動かした大駒から八近傍へ利きがある場合、
+     *   その利きの途中のマスで、自分が利きがあるところに駒を打つ
+     */
+    struct
+    RichDefenseMove
+    {
+      bool verbose;
+      RichDefenseMove(bool verbose = false)
+	: verbose(verbose) {}
+
+      typedef move_action::Store action_t;
+
+      template <Player P>
+      void generate(const ntesuki_ng_state_t& state,
+		    MoveVector& moves,
+		    Position lastTo)
+      {
+	assert (state.getTurn() == P);
+
+	MoveVector moveCandidates;
+	move_action::Store store(moveCandidates);
+
+	move_generator::KingWalk<P>::generate(static_cast<const SimpleState &>(state),
+					      store);
+	if (!lastTo.isPieceStand())
+	{
+	  move_generator::Capture<P>::generate(static_cast<const NumEffectState &>(state), 
+					       lastTo, store);
+	}
+
+	using namespace osl::move_classifier;
+
+	for (unsigned int i = 0; i < moveCandidates.size(); ++i)
+	{
+	  const Move m = moveCandidates[i];
+
+	  if (PlayerMoveAdaptor<SafeMove>::isMember(state, m))
+	  {
+	    moves.push_back(m);
+	  }
+	}
+      }  
+    };
   } //ntesuki
 } //osl
 #endif /* _NTEUSKI_MOVE_GENERATOR_H */
