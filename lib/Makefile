@@ -78,7 +78,7 @@ CHECKMATE_OBJS = \
 	simpleCheckHashTable.o arrayCheckHashTable.o \
 	checkmateSearcher.o checkMateRecorder.o \
 	checkHashRecord.o checkMoveGenerator.o oraclePool.o oracleProver.o \
-	dualCheckMateSearcher.o proofDisProof.o \
+	dualCheckMateSearcher.o proofDisProof.o dominanceTable.o \
 	checkTableAnalyzer.o limitToCheckCount.o checkStack.o sameBoardList.o
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \

@@ -7,7 +7,7 @@
 
 #include "osl/checkmate/checkTableAnalyzer.h"
 #include "osl/checkmate/simpleCheckHashTable.h"
-#include "osl/checkmate/arrayCheckHashTable.h"
+#include "osl/checkmate/dominanceTable.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csa.h"
@@ -96,7 +96,7 @@ int main(int argc, char **argv)
       if (verbose)
 	std::cerr << "\nsolving " << argv[i] << "\n";
       if (useDominanceRelation)
-	search<checkmate::ArrayCheckHashTable>(argv[i]);
+	search<checkmate::DominanceTable>(argv[i]);
       else
 	search<checkmate::SimpleCheckHashTable>(argv[i]);
       totalCycles = 0;

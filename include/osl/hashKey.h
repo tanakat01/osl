@@ -15,17 +15,15 @@
 namespace osl
 {
   /**
-   * 局面(手番，持駒含む)を不可逆圧縮して符号化する
+   * 局面(手番，持駒含む)を不可逆圧縮して符号化する.
+   * 盤上の駒の zoblist hash
+   * v[0] の下位一ビットは手番用途に用いる 
+   * v[2] は 先手の持駒として使用する
+   * (駒落戦の情報がテーブルに混じらない限り，後手の持駒の管理は冗長) 
    */
   class HashKey
   {
   private:
-    /**
-     * 盤上の駒の zoblist hash
-     * v[0] の下位一ビットは手番用途に用いる 
-     * v[2] は 先手の持駒として使用する
-     * (駒落戦の情報がテーブルに混じらない限り，後手の持駒の管理は冗長) 
-     */
 #ifdef HASH_KEY_128_BIT
     unsigned int v[4];
 #else
@@ -170,10 +168,8 @@ namespace osl
 
 
 #if __GNUG__ >= 3
-using namespace __gnu_cxx;
 namespace __gnu_cxx
 #else
-using namespace std;
 namespace std
 #endif
 {

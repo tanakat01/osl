@@ -7,6 +7,9 @@ osl::checkmate::ArrayCheckHashTable::ArrayCheckHashTable(Player a)
 }
 osl::checkmate::ArrayCheckHashTable::~ArrayCheckHashTable()
 {
+#ifdef CHECKMATE_DEBUG
+  confirmNoVisitedRecords();
+#endif
 }
 
 void osl::checkmate::ArrayCheckHashTable::clear()
@@ -26,24 +29,24 @@ void osl::checkmate::ArrayCheckHashTable::confirmNoVisitedRecords() const
   for (unsigned int i=0; i<bucketSize; ++i)
   {
     const ElementList& e = buckets[i];
+    visited += e.elem.colleagues.confirmNoVisitedRecords();
     for (list_t::const_iterator p=e.list.begin(); p!=e.list.end(); ++p)
     {
       const BoardEntry& b = *p;
-      visited += b.colleagues.confirmNoVisitedRecords();
-      if (visited)
+      int curVisited = b.colleagues.confirmNoVisitedRecords();
+      if (curVisited)
 	std::cerr << b.v0 
 #ifdef HASH_KEY_128_BIT
 		  << " " << b.v3 
 #endif
 		  << "\n";
-
+      visited += curVisited;
     }
   }
   if (visited)
   {
     std::cerr << "ArrayCheckHashTable::confirmNoVisitedRecords " 
 	      << visited << " visited nodes found\n";
-    abort();
   }
 }
 

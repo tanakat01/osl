@@ -582,9 +582,6 @@ hasCheckmateMove(State& s, size_t searchNodeLimit, Move& bestMove, int distance)
       }
       check_assert((proofNumber != 0) || (record->hasBestMove() && isValid(bestMove)));
       clearNodeCount();
-#ifdef CHECKMATE_DEBUG
-      table.confirmNoVisitedRecords();
-#endif
       return record->proofDisProof;
     }
     if (nodeSizeAtRoot == table.size())
@@ -646,9 +643,6 @@ hasEscapeMove(State& s, size_t searchNodeLimit, Move lastMove, int distance)
 	|| exceedRootTolerance(proofNumber, disProofNumber, continuousNoExpandLoop))
     {
       clearNodeCount();
-#ifdef CHECKMATE_DEBUG
-      table.confirmNoVisitedRecords();
-#endif
       return record->proofDisProof;
     }
     if (nodeSizeAtRoot == table.size())
