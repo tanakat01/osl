@@ -38,7 +38,7 @@ CXXFLAGS =  $(PROF) $(INCLUDES)
 
 all : libosl.a
 
-O_FILES = ptype.o player.o board.o piece.o state.o record.o csa.o move.o direction.o makeAllMoves.o doAllMoves.o doAddEffectMoves.o effect.o
+O_FILES = ptype.o player.o board.o piece.o state.o record.o csa.o move.o direction.o makeAllMoves.o doAllMoves.o doAddEffectMoves.o effect.o hash.o
 
 ptype.o : $(OSL_INCLUDE_DIR)/ptype.h
 
@@ -63,6 +63,8 @@ doAddEffectMoves.o : $(OSL_INCLUDE_DIR)/doAddEffectMoves.h $(OSL_INCLUDE_DIR)/st
 effect.o : $(OSL_INCLUDE_DIR)/effect.h
 
 csa.o : $(OSL_INCLUDE_DIR)/csa.h $(OSL_INCLUDE_DIR)/record.h
+
+hash.o : $(OSL_INCLUDE_DIR)/hash.h 
 
 libosl.a : $(O_FILES)
 	$(ARC) libosl.a $(O_FILES)
