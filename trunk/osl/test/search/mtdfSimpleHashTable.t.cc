@@ -51,7 +51,8 @@ testProblems(SearchRecorder& recorder,
     recorder.setLogMargin(100);
     HashEffectState eState((CsaString(problems[i].state).getInitialState()));
     SimpleHashTable table(100000,-4,verbose());
-    Mtdf mtdfSearcher(eState, table, recorder);
+    Mtdf::checkmate_t checkmate;
+    Mtdf mtdfSearcher(eState, checkmate, table, recorder);
 
     recorder.stream() << "\nfile " << i << " limit " << depth << "\n";
     recorder.stream() << eState;

@@ -6,11 +6,13 @@
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/timeControl.h"
 #include "osl/search/searchEvalBase.h"
+#include "osl/checkmate/checkmateSearcher.h"
 
 osl::game_playing::
 SearchPlayer::SearchPlayer()
   : limit(1200), node_limit(200000), table_size(1000000),
     table_record_limit(-5), initial_limit(600), deepening_step(200),
+    total_checkmate_limit(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT),
     verbose(false),
     recorder_ptr(new SearchRecorder("/dev/null"))
 {

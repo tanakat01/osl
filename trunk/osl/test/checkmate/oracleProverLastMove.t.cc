@@ -31,7 +31,8 @@ static bool isCheckmate(const char *orginal_str, Move last_move,
 {
   HashEffectState original(CsaString(orginal_str).getInitialState());
 
-  DualCheckmateSearcher<HashEffectState> checker(limit, ! isShortTest);
+  DualCheckmateSearcher<HashEffectState> checker(limit);
+  checker.setVerbose(!isShortTest);
   CheckHashTable& table = checker.getTable(original.getTurn());
   Move check_move;
   PathEncoding path(original.getTurn());

@@ -10,10 +10,9 @@
 template <class State,class Table,class HEstimator,class CostEstimator>
 osl::checkmate::DualCheckmateSearcher<State,Table,HEstimator,CostEstimator>::
 CheckmatorWithOracle::
-CheckmatorWithOracle(Player attacker, 
-		     size_t total_nodecount, bool verbose_destructor)
+CheckmatorWithOracle(Player attacker, size_t total_nodecount)
   : table(attacker), 
-    searcher(attacker, table, total_nodecount, verbose_destructor),
+    searcher(attacker, table, total_nodecount),
     prover(table), disprover(table), oracles(attacker), oracles_last_move(attacker),
     oracles_after_attack(attacker)
 {
@@ -32,11 +31,11 @@ CheckmatorWithOracle::showOracleStatus() const
 /* ------------------------------------------------------------------------- */
 template <class State,class Table,class HEstimator,class CostEstimator>
 osl::checkmate::DualCheckmateSearcher<State,Table,HEstimator,CostEstimator>::
-DualCheckmateSearcher(size_t total_nodecount, bool verbose_destructor)
-  : black(BLACK, total_nodecount, verbose_destructor), 
-    white(WHITE, total_nodecount, verbose_destructor),
-    proofByOracle(0), unknownByOracle(0), disproofByOracle(0),
-    proofBySearch(0), unknownBySearch(0), disproofBySearch(0)
+DualCheckmateSearcher(size_t total_nodecount)
+  : black(BLACK, total_nodecount), 
+    white(WHITE, total_nodecount),
+    proof_by_oracle(0), unknown_by_oracle(0), disproof_by_oracle(0),
+    proof_by_search(0), unknown_by_search(0), disproof_by_search(0)
 {
 }
 template <class State,class Table,class HEstimator,class CostEstimator>
@@ -45,12 +44,12 @@ osl::checkmate::DualCheckmateSearcher<State,Table,HEstimator,CostEstimator>::
 {
   if (get(BLACK).searcher.verbose() && (get(BLACK).oracles.keySize() > 1))
   {
-    std::cerr << "oracle p " << std::setw(5) << proofByOracle 
-	      << " u " << std::setw(5) << unknownByOracle
-	      << " d " << std::setw(5) << disproofByOracle << "\n";
-    std::cerr << "search p " << std::setw(5) << proofBySearch
-	      << " u " << std::setw(5) << unknownBySearch 
-	      << " d " << std::setw(5) << disproofBySearch << "\n";
+    std::cerr << "oracle p " << std::setw(5) << proof_by_oracle 
+	      << " u " << std::setw(5) << unknown_by_oracle
+	      << " d " << std::setw(5) << disproof_by_oracle << "\n";
+    std::cerr << "search p " << std::setw(5) << proof_by_search
+	      << " u " << std::setw(5) << unknown_by_search 
+	      << " d " << std::setw(5) << disproof_by_search << "\n";
     std::cerr << "oracles ";
     get(BLACK).showOracleStatus();
     std::cerr << " ";
