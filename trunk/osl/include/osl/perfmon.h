@@ -4,9 +4,9 @@
 #define HAVE_TSC 1
 #endif
 #ifndef HAVE_TSC
-#include <sys/time.h>
 #include <sys/resource.h>
 #endif
+#include <sys/time.h>
 namespace osl
 {
   struct PerfMon
@@ -52,6 +52,37 @@ namespace osl
     clock_message(cycles, message, loop);
   }
 
+  class MeasureTimeLock
+  {
+    timeval start;
+    std::ostream& os;
+    char const* message;
+  public:
+    MeasureTimeLock (std::ostream& os, char const* message)
+      : os (os), message (message)
+    {
+      assert (0 == gettimeofday(&start, NULL));
+    }
+
+    ~MeasureTimeLock ()
+    {
+      timeval end;
+      assert (0 == gettimeofday(&end, NULL));
+
+      end.tv_usec -= start.tv_usec;
+
+      if (end.tv_usec < 0)
+	{
+	  end.tv_usec += 1000000;
+	  --end.tv_sec;
+	}
+      end.tv_sec -= start.tv_sec;
+
+      os << message << "\t"
+	 << end.tv_sec << ":" << end.tv_usec
+	 << std::endl;
+    }
+  };
 }
 
 
