@@ -7,5 +7,7 @@
 namespace osl
 {
     template Piece 
-    EffectUtil::cheapestEffectPiece(Player, const NumEffectState&, Position);
+    EffectUtil::cheapestPiece(Player, const NumEffectState&, Position);
+    template Piece 
+    EffectUtil::promotablePiece(Player, const NumEffectState&, Position);
 }

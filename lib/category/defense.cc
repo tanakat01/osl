@@ -2,6 +2,7 @@
  */
 #include "osl/category/defense.h"
 #include "osl/pieceEval.h"
+#include "osl/effectUtil.h"
 
 namespace osl
 {
@@ -30,8 +31,8 @@ struct osl::category::AddSupport::Test
     if (state->hasEffectBy(opponent, target)
 	&& state->hasEffectFromTo(ptypeo, supportFrom, target))
     {
-      // 複数の駒の効きがある場合は運次第
-      const Piece attacker = state->hasEffectPiece(opponent, target);
+      const Piece attacker 
+	= EffectUtil::cheapestPiece(opponent, *state, target);
       if (ptypeEvalTable.getVal(getPtype(attacker)) 
 	  >= ptypeEvalTable.getVal(getPtype(p)))
 	*result = true;
@@ -141,12 +142,12 @@ isInCategory(const CategoryEnv& env, Move move)
       assert(canPromotePosition(opponent, focus));
       
       if ((env.state->getPieceOnBoard(focus) == PIECE_EMPTY)
-	  && env.state->hasEffectBy(opponent, focus)
 	  && (! env.state->hasEffectBy(alt(opponent), focus)))
       {
-	// 全部の piece を得るには?
-	const Piece promoter = env.state->hasEffectPiece(opponent, focus); 
-	if (canPromote(getPtype(promoter))
+	const Piece promoter = 
+	  EffectUtil::promotablePiece(opponent, *env.state, focus); 
+	if (isPiece(promoter) 
+	    && canPromote(getPtype(promoter))
 	    && env.state->hasEffectFromTo(getPtypeO(move), getTo(move),
 					  focus))
 	return true;

@@ -65,14 +65,14 @@ static void testFile(std::string const& fileName)
     // std::cerr << "order " << order << " " << category << "\n";
     orderAverage.add(order.order);
 
-    if ((! isShortTest) && (found.getLogProb() > 1500))
+    if ((! isShortTest) && (found.getLogProb() > 1000))
     {
       std::cerr << state << found << "\n";
       ProbOfEachCategory a(env, move, &reporter);
       a.analyze(StandardMoveGenerator());
       std::cerr << "\n";
     }
-    CPPUNIT_ASSERT(found.getLogProb() < 1500);
+    CPPUNIT_ASSERT(found.getLogProb() < 1200);
 
     state.doMove(move);
     history.push(move);
@@ -82,7 +82,7 @@ static void testFile(std::string const& fileName)
     std::cout << "average order " << orderAverage.getAverage() << "\n";
     stat.show(std::cout);
   }
-  CPPUNIT_ASSERT(orderAverage.getAverage() < 24);
+  CPPUNIT_ASSERT(orderAverage.getAverage() < 20);
 }
 
 void StandardMoveGeneratorTest::testCover()

@@ -16,13 +16,24 @@ namespace osl
   struct EffectUtil
   {
     /**
-     * pos に利きのあるもっとも安い駒を探す
-     * @return 駒または，利きが無ければ PIECE_EMPTY を返す
+     * effectTarget に利きのあるもっとも安い駒を探す
+     * @return 該当する駒または，無ければ PIECE_EMPTY を返す
      * @param P 探す対象の駒の所有者
-     * @param pos on board であること
+     * @param effectTarget on board であること
      */
     template <class EffectState>
-    static Piece cheapestEffectPiece(Player P, const EffectState&, Position pos);
+    static Piece cheapestPiece(Player P, const EffectState&, 
+			       Position effectTarget);
+    /**
+     * pos に利きのある promote 可能な ptype を持つ駒を探す
+     * pos が promote 可能なマスかどうかは検査しない
+     * @return 該当する駒または，無ければ PIECE_EMPTY を返す
+     * @param P 探す対象の駒の所有者
+     * @param effectTarget on board であること
+     */
+    template <class EffectState>
+    static Piece promotablePiece(Player P, const EffectState&, 
+				 Position effectTarget);
     /**
      * forEachEffect の Player のtemplate 引数を通常の引数にしたバージョン
      * @param P 探す対象の駒の所有者
@@ -38,6 +49,7 @@ namespace osl
 	state.template forEachEffect<WHITE>(pos,a);
     }
     struct SelectCheapest;
+    struct SelectPromotable;
   };
 
   

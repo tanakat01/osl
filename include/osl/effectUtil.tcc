@@ -24,7 +24,7 @@ struct osl::EffectUtil::SelectCheapest
 
 template <class EffectState>
 osl::Piece osl::EffectUtil::
-cheapestEffectPiece(Player P, const EffectState& state, Position pos)
+cheapestPiece(Player P, const EffectState& state, Position pos)
 {
   assert(isOnBoard(pos));
   SelectCheapest selector;
@@ -32,6 +32,30 @@ cheapestEffectPiece(Player P, const EffectState& state, Position pos)
   return selector.result;
 }
 
+struct osl::EffectUtil::SelectPromotable
+{
+  Piece result;
+  SelectPromotable() : result(PIECE_EMPTY)
+  {
+  }
+  template <Player P>
+  void doAction(Piece cur, Position)
+  {
+    if (canPromote(getPtype(cur)))
+      result = cur;
+  }
+};
+
+template <class EffectState>
+osl::Piece osl::EffectUtil::
+promotablePiece(Player P, const EffectState& state, 
+		Position effectTarget)
+{
+  assert(isOnBoard(effectTarget));
+  SelectPromotable selector;
+  forEachEffect(P, state, effectTarget, selector);
+  return selector.result;
+}
 
 #endif /* _EFFECTUTIL_TCC */
 // ;;; Local Variables:
