@@ -367,7 +367,10 @@ namespace osl
     /** T は isBasic でなくても動くが unpromote(T) の結果と同じ */ 
     template<Player P,Ptype T,typename F>
     void forEachOnBoard(F & func) const {
-      for(int num=PtypeTraits<T>::indexMin;num<PtypeTraits<T>::indexLimit;num++){
+      const int first = PtypeTraits<T>::indexMin;
+      const int last  = PtypeTraits<T>::indexLimit;
+      for (int num=first; num<last; ++num)
+      {
 	Piece p=getPieceOf(num);
 	if (isOnBoardBy<P>(p)){
 	  func(p);
@@ -518,16 +521,9 @@ namespace osl
 
     template<Player P,class Action>
     void forEachEffectPtypeDirection(Position pos,Action & action,Direction dir,Ptype ptype,Int2Type<true> canMove) const{
-#if 0
-            std::cerr << "forEachEffectPtypeDirection<" << P << ">(" <<
-      	pos << "," << dir << "," << ptype << ")"  << std::endl;
-#endif
       Position pos1=pos-directionTable.template getOffset<P>(dir);
       Piece p=getPieceAt(pos1);
       PtypeO ptypeo=getPtypeO(p);
-#if 0
-      std::cerr << "p=" << p << ",ptypeo=" << ptypeo << "shortMoveMask=" << ptypeTable.getShortMoveMask(P,ptypeo,dir) << std::endl;
-#endif      
       if(ptypeTable.getShortMoveMask(P,ptypeo,dir)!=0 && unpromote(getPtype(ptypeo))==ptype){
 	action.template doAction<P>(p,pos);
       }
@@ -609,10 +605,6 @@ namespace osl
   template<Player P,Ptype Type,class Action>
   void SimpleState::forEachEffectPtype(Position pos,Action & action) const
   {
-#if 0
-    std::cerr << "forEachEffectPtype<" << P << "," << Type << ">(" <<
-      pos << ")"  << std::endl;
-#endif
     forEachEffectPtypeDirection<P,Type,UL,Action>(pos,action);
     forEachEffectPtypeDirection<P,Type,UR,Action>(pos,action);
     forEachEffectPtypeDirection<P,Type,L,Action>(pos,action);

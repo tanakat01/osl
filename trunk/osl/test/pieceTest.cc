@@ -119,8 +119,9 @@ void pieceTest::testPieceMask(){
 #ifdef FAST_INT64
   CPPUNIT_ASSERT_EQUAL((mask_t)0xffc000001fuLL,pm.getMask(0));
 #else
-  CPPUNIT_ASSERT_EQUAL((mask_int_t)0xc000001f,(mask_int_t)pm.getMask(0));
-  CPPUNIT_ASSERT_EQUAL((mask_int_t)0xff,(mask_int_t)pm.getMask(1));
+  std::cerr << std::hex << (mask_t)0xc000001f << "\n";
+  CPPUNIT_ASSERT_EQUAL((mask_t)0xc000001f,pm.getMask(0));
+  CPPUNIT_ASSERT_EQUAL((mask_t)0xff,pm.getMask(1));
 #endif
   for(int i=0;i<5;i++)
     CPPUNIT_ASSERT(pm.isSet(i));

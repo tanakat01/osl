@@ -53,7 +53,7 @@ void liberty8Test::testShortMaskTable(){
       liberty8Table.getShortMask<WHITE>(PROOK,newPosition(4,3),
 					newPosition(5,5));
     CPPUNIT_ASSERT_EQUAL(0xff & ~(DirectionTraits<D>::mask),nearMask);
-    // DL$B$O?-$P$;$k$N$G=|30$9$k(B
+    // DL¤Ï¿­¤Ð¤»¤ë¤Î¤Ç½ü³°¤¹¤ë
   }
 }
 
@@ -89,7 +89,7 @@ void liberty8Test::testLongEffectTable(){
       liberty8Table.getLongEffect<WHITE>(LANCE,newPosition(1,6),
 					 newPosition(1,8));
     //    std::cout << longEffect << std::endl;
-    // D$B$O(Bdirect
+    // D¤Ïdirect
     CPPUNIT_ASSERT_EQUAL(newOffset(0,1),
 			 longEffect.getOffset());
     CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<D>::mask,
@@ -104,7 +104,7 @@ void liberty8Test::testLongEffectTable(){
       liberty8Table.getLongEffect<BLACK>(PROOK,newPosition(3,1),
 					 newPosition(6,2));
     //    std::cout << longEffect << std::endl;
-    // D$B$O(Bdirect
+    // D¤Ïdirect
     CPPUNIT_ASSERT_EQUAL(newOffset(-1,-1),
 			 longEffect.getOffset());
     CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<UR>::mask,
@@ -230,7 +230,7 @@ void liberty8Test::testBasic(){
 		   );
   }
   {
-    // $BN5$,(B2$BJ}8~$KD9$$Mx$-$r;}$DDA$7$$Nc(B
+    // Îµ¤¬2Êý¸þ¤ËÄ¹¤¤Íø¤­¤ò»ý¤ÄÄÁ¤·¤¤Îã
     SimpleState state=CsaString(
 "P1+RY *  *  *  *  * -KA-KE-KY\n"
 "P2 *  *  *  * +TO * -KI * -OU\n"

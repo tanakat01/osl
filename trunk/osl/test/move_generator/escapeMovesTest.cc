@@ -75,22 +75,13 @@ void EscapeMovesTest::testBug()
     "+\n").getInitialState();
   test_state_t eState(state);
   const Position kingPosition = newPosition(8,6);
-  Liberty8<BLACK> liberty(state, kingPosition);
-  CPPUNIT_ASSERT_EQUAL(2, liberty.count());
   {
-    NearMask nearMask=liberty.getMask();
-    /*
-     * 以下のルーチンは8個の条件文の方が速いかもしれない
-     */
-    while (nearMask!=0)
-    {
-      int i=bsf(nearMask);
-      nearMask&=~(1<<i);
-      Direction dir=static_cast<Direction>(i);
-      Offset offset=directionTable.getOffset<BLACK>(dir);
-      if (!isShortTest)
-	std::cerr << kingPosition - offset << "\n";
-    }
+    Liberty8<BLACK> liberty(eState, kingPosition);
+    CPPUNIT_ASSERT_EQUAL(2, liberty.count());
+  }
+  {
+    Liberty8<BLACK> liberty(state, kingPosition);
+    CPPUNIT_ASSERT_EQUAL(2, liberty.count());
   }
   
   MoveVector moves;

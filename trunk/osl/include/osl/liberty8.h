@@ -20,14 +20,16 @@ namespace osl{
     const Position target;
     const NearMask nearMask;
   public:
-    AddMaskAction(Liberty& liberty,State const& state,Position target,NearMask nearMask) :liberty(liberty),state(state),target(target),nearMask(nearMask){}
+    AddMaskAction(Liberty& l,State const& s,Position t,NearMask n) 
+      : liberty(l), state(s), target(t), nearMask(n)
+    {
+    }
     void operator()(Piece p){
 #if 1
-      Position from=getPosition(p);
-      liberty.andMask(liberty8Table.
-		      getShortMask<PlayerTraits<P>::opponent>(getPtype(p),
-							      from,
-							      target));
+      const Position from=getPosition(p);
+      const NearMask shortMask = liberty8Table.
+	getShortMask<PlayerTraits<P>::opponent>(getPtype(p), from, target);
+      liberty.andMask(shortMask);
       if(PtypeFuns<T>::hasLongMove &&
 	 (T!=LANCE || !isPromoted(p))){
 	LongEffect8 longEffect8=
@@ -100,7 +102,8 @@ namespace osl{
    * それだったら王限定でも良いかも
    */
   template<Player P>
-  class Liberty8{
+  class Liberty8
+  {
     /**
      * Pからみて, Direction Dに敵の利きがある時に
      * DirectionTraits<D>::mask のビットが立っている
