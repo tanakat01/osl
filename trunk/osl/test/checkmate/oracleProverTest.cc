@@ -130,7 +130,6 @@ void OracleProverTest::testCheckLong()
 		   "P+00KE\n"
 		   "P-00AL\n"
 		   "+\n"));
-#if 0
   CPPUNIT_ASSERT(isCheckmate(
 		   "P1-KY-KE+GI *  *  *  *  * -KY\n"
 		   "P2-OU-KE-GI * -KI *  *  *  * \n"
@@ -156,7 +155,6 @@ void OracleProverTest::testCheckLong()
 		   "P+00FU00FU00FU00FU00FU00GI00HI\n"
 		   "P-00FU00FU00KI00HI\n"
 		   "+\n"));
-#endif
   CPPUNIT_ASSERT(isCheckmate(
 		   "P1 *  *  *  * -KI *  *  * -KY\n"
 		   "P2 * +NG+TO *  * -KI-OU *  * \n"

@@ -209,7 +209,7 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
       check_assert(record->bestMove->record->hasProofPieces());
       record->setProofPieces(ProofPieces::attack(record->bestMove->move, 
 						 record->bestMove->record->proofPieces()));
-      record->proofDisproof = Checkmate;
+      record->propagateCheckmate<P>(Checkmate);
       return;
     }
   }
@@ -256,6 +256,7 @@ defense(CheckHashRecord *record, ProofOracleDefense<P> oracle)
   }
   record->proofDisproof = makeProofDisproof(record->moves.size(), 1);
 examine_moves:
+  int proved = 0, failed = 0;
   for (CheckMoveList::iterator p=record->moves.begin(); 
        p!=record->moves.end(); ++p)
   {
@@ -294,11 +295,21 @@ examine_moves:
     if (! isCheckmateSuccess(pdp))
     {
       record->bestMove = &*p;
-      CheckmateRecorder::setLeaveReason("no checkmate found");
-      return;
+      if (isCheckmateFail(pdp))
+	return;
+      ++failed;
+      continue;
     }
+    ++proved;
     record->addToSolvedInDefense(*p, p->record->proofDisproof);
   }
+  if (failed && (proved == 0))
+  {
+    CheckmateRecorder::setLeaveReason("no checkmate found");
+    return;
+  }
+  if (failed)
+    goto examine_moves;
   if (! record->filter.isTarget(MoveFlags::BlockingBySacrifice))
   {
     record->filter.addTarget(MoveFlags::BlockingBySacrifice);
@@ -312,7 +323,7 @@ examine_moves:
   }
 
   record->setProofPieces(ProofPieces::defense(record->moves, *state));
-  record->proofDisproof = record->bestResultInSolved;
+  record->template propagateCheckmate<P>(record->bestResultInSolved);
   check_assert(isCheckmateSuccess(record->proofDisproof));
   return;
 }
