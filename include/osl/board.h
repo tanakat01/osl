@@ -132,6 +132,19 @@ namespace osl {
     return 10-y;
   }
   
+  inline int reverseX(int x){
+    return 10-x;
+  }
+
+  /** 
+   * 後手の場合は盤面を引っくり返す
+   * 速度は無視した実装 
+   */
+  inline Position positionForBlack(const Position pos,const Player pl){
+    if(pl==BLACK) return pos;
+    else return newPosition(reverseX(getX(pos)),reverseY(getY(pos)));
+  }
+
   static inline Position onBoardMax(){ return newPosition(9,9);}
   static inline Position onBoardMin(){return newPosition(1,1);}
   

@@ -88,7 +88,7 @@ namespace osl{
     /** 打ち歩詰を除いて考えると promoteは常に得 */
     static const bool betterToPromote=false;
     static const char *name(){ return "PTYPE_EMPTY";}
-    static const char *csaName(){ return "";}
+    static const char *csaName(){ return "..";}
     static const int moveMask=0;
   };
   
@@ -98,7 +98,7 @@ namespace osl{
     static const bool canPromote=false;
     static const bool betterToPromote=false;
     static const char *name(){ return "PTYPE_EDGE";}
-    static const char *csaName(){ return "";}
+    static const char *csaName(){ return "XX";}
     static const int moveMask=0;
   };
   
