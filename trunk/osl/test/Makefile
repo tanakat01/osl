@@ -50,32 +50,14 @@ SRCS = $(patsubst %.o,%.cc,$(OBJS))
 		| sed 's/\($$*\)\.o[ :]*/\1.o $(subst /,\/,$@) : /g' > $@; \
 		  [ -s $@ ] || rm -f $@
 
+%: %.o
+	$(CXX) $(CXXFLAGS) -D_TESTHEADER_=\"$@.h\" -D_TESTCLASS_=$@ -o $@ fileTest.cc $< $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
+	 
+
 -include $(patsubst %.cc,.deps/%.d,$(SRCS))
 
 mytest: $(OBJS) $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(L_FLAGS) -o mytest $(OBJS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
-
-#	$(CXX) $(L_FLAGS) -o mytest $(OBJS) $(L_POSTFLAGS) -losl -lcppunit
-
-stateTest: stateTest.cc
-	$(CXX) $(CXXFLAGS) -DMAIN -o $@ stateTest.cc $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
-
-hashTest: hashTest.cc ../lib/libosl.a
-	$(CXX) $(CXXFLAGS) -DMAIN -o $@ hashTest.cc $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
-
-evalTest: evalTest.cc ../lib/libosl.a
-	$(CXX) $(CXXFLAGS) -DMAIN -o $@ evalTest.cc $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
-
-doAllMovesTest: doAllMovesTest.cc ../lib/libosl.a
-	$(CXX) $(CXXFLAGS) -DMAIN -o $@ doAllMovesTest.cc $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
-
-
-mtdfTest: mtdfTest.cc
-	$(CXX) $(CXXFLAGS) -DMAIN -o $@ mtdfTest.cc $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
-
-rpMoveGenTest: rpMoveGenTest.cc
-	$(CXX) $(CXXFLAGS) -DMAIN -o $@ rpMoveGenTest.cc $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
-
 
 clean: 
 	rm -f core *.o $(PROGNAME) nohup.out
