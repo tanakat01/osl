@@ -99,7 +99,7 @@ PlainMtdfPlayer::selectBestMove(const GameState& gs, int seconds)
 
   setUpTable(gs, mtdf_t::winValue(BLACK), 0, mtdf_t::winValue(WHITE));
   mtdf_t searcher(gs.state(), *table_ptr, *recorder_ptr);  
-  return search(gs, searcher, seconds);
+  return searchWithTotalTimeLeft(gs, searcher, seconds);
 }
 
 /* ------------------------------------------------------------------------- */
@@ -124,7 +124,7 @@ PairMtdfPlayer::selectBestMove(const GameState& gs, int seconds)
   setUpTable(gs, mtdf_t::winValue(BLACK), 0, mtdf_t::winValue(WHITE));
 
   mtdf_t searcher(gs.state(), *table_ptr, *recorder_ptr);
-  return search(gs, searcher, seconds);
+  return searchWithTotalTimeLeft(gs, searcher, seconds);
 }
 
 /* ------------------------------------------------------------------------- */
