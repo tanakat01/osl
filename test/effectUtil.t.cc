@@ -73,7 +73,7 @@ void EffectUtilTest::testForEachEffectOfMove()
   const Move m2726 = newMove(newPosition(2,7),newPosition(2,6),
 			     PAWN,PTYPE_EMPTY,false,BLACK);
   EffectUtil::forEachEffectPositionOfMove(state, m2726, store);
-  CPPUNIT_ASSERT_EQUAL(1ul, result.size());
+  CPPUNIT_ASSERT_EQUAL((size_t)1, result.size());
   CPPUNIT_ASSERT_EQUAL(newPosition(2,5), result[0]);
   
   // validMove でなくても動くので手抜き
@@ -81,25 +81,25 @@ void EffectUtilTest::testForEachEffectOfMove()
 			     PAWN,PTYPE_EMPTY,false,WHITE);
   result.clear();
   EffectUtil::forEachEffectPositionOfMove(state, m3334, store);
-  CPPUNIT_ASSERT_EQUAL(1ul, result.size());
+  CPPUNIT_ASSERT_EQUAL((size_t)1, result.size());
   CPPUNIT_ASSERT_EQUAL(newPosition(3,5), result[0]);
 
   const Move m55gin = newDrop(newPosition(5,5), SILVER, BLACK);
   result.clear();
   EffectUtil::forEachEffectPositionOfMove(state, m55gin, store);
-  CPPUNIT_ASSERT_EQUAL(5ul, result.size());
+  CPPUNIT_ASSERT_EQUAL((size_t)5, result.size());
 
   const Move m15ryu = newMove(newPosition(1,4), newPosition(1,5), 
 			      PROOK, PTYPE_EMPTY, false, WHITE);
   result.clear();
   EffectUtil::forEachEffectPositionOfMove(state, m15ryu, store);
-  CPPUNIT_ASSERT_EQUAL(14ul, result.size());
+  CPPUNIT_ASSERT_EQUAL((size_t)14, result.size());
 
   const Move m37ke = newMove(newPosition(2,9), newPosition(3,7), 
 			     KNIGHT, PTYPE_EMPTY, false, BLACK);
   result.clear();
   EffectUtil::forEachEffectPositionOfMove(state, m37ke, store);
-  CPPUNIT_ASSERT_EQUAL(2ul, result.size());
+  CPPUNIT_ASSERT_EQUAL((size_t)2, result.size());
   CPPUNIT_ASSERT_EQUAL(newPosition(4,5), result[0]);
   CPPUNIT_ASSERT_EQUAL(newPosition(2,5), result[1]);
 }
