@@ -26,7 +26,7 @@
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 SearchFramework(const HashEffectState& s, checkmate_t& c, MoveStack& h,
-		Table *t, const Recorder& r)
+		Table *t, Recorder& r)
   : base_t(r, t), SearchState(s, c, h), eval(s)
 {
 }
@@ -115,7 +115,7 @@ searchWithMove(const SearchMove& search_move, Helper& helper)
   int result;
   helper.setResultAddress(&result);
 
-  base_t::recorder.countNode(curLimit());
+  base_t::recorder.addNodeCount();
 
   pushBeforeApply(move, &search_move.record);
   
@@ -527,8 +527,8 @@ move_generation_failure:
       last_move = Move::PASS(alt(P));
     max_val = qs.template search<P>
       (policy.window(), eval, last_move);
+    base_t::recorder.addQuiescenceCount(qs.nodeCount());
   }
-  base_t::recorder.recordTerminal(max_val, curLimit());
   if (record_memorize)
   {
     // TODO: 取り合いの指手も登録しておくと次のiterationで得?

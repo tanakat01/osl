@@ -55,7 +55,7 @@ namespace osl
     public:
       explicit MTDF(const HashEffectState& s, 
 		    DualCheckmateSearcher<HashEffectState>& c,
-		    Table& t, const Recorder& r=Recorder());
+		    Table& t, Recorder& r);
       ~MTDF();
 
       /**

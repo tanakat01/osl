@@ -53,7 +53,7 @@ namespace osl
     public:
       explicit AlphaBeta(const HashEffectState& s, 
 			 typename framework_t::checkmate_t& checker,
-			 Table *t, const Recorder& r=Recorder());
+			 Table *t, Recorder& r);
       ~AlphaBeta();
 
       void setHistory(const MoveStack& history)

@@ -19,14 +19,23 @@ const char *checkmateFileName = "currentCheck.csa";
 /** 以下を定義すると詰将棋に入った時の局面を別ファイルに保存する */
 // #define CHECKMATE_SEARCHER_DEBUG
 
+osl::search::NullRecorder::NullRecorder()
+  : node_count(0), quiescence_count(0), checkmate_count(0)
+{
+}
+
 osl::search::NullRecorder::~NullRecorder()
 {
+}
+
+void osl::search::NullRecorder::resetNodeCount()
+{
+  node_count = quiescence_count = checkmate_count = 0;
 }
 
 /* ------------------------------------------------------------------------- */
 
 osl::search::CountRecorder::CountRecorder()
-  : numTerminalNodes(0), numTotalNodes(0)
 {
 }
 
@@ -39,14 +48,17 @@ CountRecorder::finishSearch(const MoveLogProb& /*best_move*/,
 			    int /* last_f */,
 			    bool verbose) const
 {
-#if 0
-  // iterative deepening をするとちょっとうるさい
-  std::cerr << "search finished\t" << best_move << "\t" << last_f << "\n";
-  std::cerr << "  terminal: " << numTerminalNodes << "\n";
-  std::cerr << "     total: " << numTotalNodes << "\n";
-#endif
-  if (verbose)
-    std::cerr << "total number of nodes: " << numTotalNodes << "\n";
+  if (! verbose)
+    return;
+  reportCount(std::cerr);
+}
+
+void osl::search::
+CountRecorder::reportCount(std::ostream& os) const
+{
+  os << "#normal    : " << nodeCount() << "\n";
+  os << "#quiescence: " << quiescenceCount() << "\n";
+  os << "#checkmate : " << checkmateCount() << "\n";
 }
 
 /* ------------------------------------------------------------------------- */
@@ -248,15 +260,13 @@ void osl::search::
 SearchRecorder::recordTopLevelLowFail(const MoveLogProb& /* best */, int last_f) const
 {
   stream() << "low fail,  last_f=" << last_f << "\n";
-  stream() << "       terminal: " << numTerminalNodes << "\n";
-  stream() << "          total: " << numTotalNodes << "\n";
+  reportCount(stream());
 }
 void osl::search::
 SearchRecorder::recordTopLevelHighFail(const MoveLogProb& best_move, int last_f) const
 {
   stream() << "high fail, last_f=" << last_f << " " << best_move << "\n";
-  stream() << "       terminal: " << numTerminalNodes << "\n";
-  stream() << "          total: " << numTotalNodes << "\n";
+  reportCount(stream());
 }
 
 void osl::search::
@@ -271,8 +281,6 @@ SearchRecorder::finishSearch(const MoveLogProb& best_move, int last_f,
 			     bool verbose) const
 {
   stream() << "search finished\t" << best_move << "\t" << last_f << "\n";
-  stream() << "  terminal: " << numTerminalNodes << "\n";
-  stream() << "     total: " << numTotalNodes << "\n";
   CountRecorder::finishSearch(best_move, last_f, verbose);
 }
 
@@ -301,12 +309,6 @@ SearchRecorder::backFromCheckmateSearch() const
   std::ofstream os(checkmateFileName, std::ios::app);
   os << "done\n";
 #endif
-}
-
-void osl::search::
-SearchRecorder::checkmateStatus(int nodeCount) const
-{
-  stream() << "checkmateStatus\t" << nodeCount << "\n";
 }
 
 std::ostream& osl::search::

@@ -14,10 +14,8 @@
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
-MTDF(const HashEffectState& s, checkmate_t& c,
-     Table& t, const Recorder& r) 
-  : base_t(r, &t), state(s), 
-    checkmate_searcher(c),
+MTDF(const HashEffectState& s, checkmate_t& c, Table& t, Recorder& r) 
+  : base_t(r, &t), state(s), checkmate_searcher(c),
     memory_tester(s, checkmate_searcher, history, &t, r),
     timer(60)
 {
@@ -71,15 +69,11 @@ computeBestMoveIteratively(int limit, const int step,
       best_move = computeBestMove(limit_iterative, timer);
       if (base_t::table->isVerbose())
 	std::cerr << "selected " << record::csa::show(best_move) << "\n";
-#ifndef DONT_USE_CHECKMATE
-      base_t::recorder.checkmateStatus(checkmate_searcher.searcher(BLACK).getTotalNodeCount());
-      base_t::recorder.checkmateStatus(checkmate_searcher.searcher(WHITE).getTotalNodeCount());
-#endif
       if (best_move.isNormal())
       {
 	// depth を 200 増やすと8倍くらいになるだろうという読み
 	// 終盤は20倍になることもある
-	if ((base_t::recorder.currentNodeCount() *8 > node_limit)
+	if ((base_t::recorder.nodeCount() *8 > node_limit)
 	    || (timer.getTimeLeftApprox() <= 1))
 	{
 	  if (base_t::table->isVerbose())
@@ -337,10 +331,6 @@ examineMoves(const char *category_name,
     }
   }
   assert(higher_moves.isValidAll());
-#ifndef DONT_USE_CHECKMATE
-  base_t::recorder.checkmateStatus(checkmate_searcher.searcher(BLACK).getTotalNodeCount());
-  base_t::recorder.checkmateStatus(checkmate_searcher.searcher(WHITE).getTotalNodeCount());
-#endif
 }
   
 /**
@@ -392,6 +382,9 @@ retryByLowerF(SimpleHashRecord *record, int limit,
   assert(limit >= 0);
   if (record)
     base_t::recordLowerBound(P, record, limit, *best_move, val);
+
+  base_t::recorder.addCheckmateCount(checkmate_searcher.searcher(BLACK).getTotalNodeCount());
+  base_t::recorder.addCheckmateCount(checkmate_searcher.searcher(WHITE).getTotalNodeCount());
   base_t::recorder.finishSearch(best_move->moveLogProb(), 
 				val, base_t::table->isVerbose());
 
@@ -476,6 +469,9 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
     base_t::recordLowerBound(P, record, limit, *best_move, bestValue);
     assert(record->bestMove().getMove() == best_move->getMove());
   }
+
+  base_t::recorder.addCheckmateCount(checkmate_searcher.searcher(BLACK).getTotalNodeCount());
+  base_t::recorder.addCheckmateCount(checkmate_searcher.searcher(WHITE).getTotalNodeCount());
   base_t::recorder.finishSearch(best_move->moveLogProb(), 
 				bestValue, base_t::table->isVerbose());
   // thresholdはこのまま: 最善手を振りわけたものを保存
