@@ -590,7 +590,11 @@ hasEscapeMove(State& s, size_t searchNodeLimit, Move lastMove, int distance)
   if (record)
   {
     if (isFinal(record->proofDisProof))
+    {
+      if (isPawnDropFoul(record->proofDisProof, lastMove))
+	  return PawnCheckMate;
       return record->proofDisProof;
+    }
   }
   else				// ! record
   {
@@ -626,6 +630,8 @@ hasEscapeMove(State& s, size_t searchNodeLimit, Move lastMove, int distance)
 	|| exceedRootTolerance(proofNumber, disProofNumber, continuousNoExpandLoop))
     {
       clearNodeCount();
+      if (isPawnDropFoul(record->proofDisProof, lastMove))
+	return PawnCheckMate;
       return record->proofDisProof;
     }
     if (nodeSizeAtRoot == table.size())
