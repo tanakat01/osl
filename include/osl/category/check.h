@@ -16,11 +16,10 @@ namespace osl
     /**
      * ²¦¼ê
      */
-    struct Check
+    struct Check : public StandardProbabilityCategory
     {
-      static const ProbabilityType probType = STANDARD;
       static size_t minProb() { return 0; }
-      static const ProbTable probTable;
+      static const PieceValueTable probTable;
       static const char *getName() { return "Check"; }
 #if 0
       static bool isInCategory(const CategoryEnv& env, Move move)

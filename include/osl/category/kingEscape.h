@@ -15,11 +15,12 @@ namespace osl
     /**
      * 既に王手がかかっているときに逃げる手を生成する
      */
-    struct KingEscape
+    struct KingEscape : public FixedProbabilityCategory
     {
       static const ProbabilityType probType = FIXED;
       static int fixedProb() { return 200; }
-      static const char *getName() { return "Check"; }
+      static const char *getName() { return "KingEscape"; }
+      static const bool cutIfGenerate = true;
 #if 0
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
@@ -43,17 +44,11 @@ namespace osl
       }
     };
 
-    struct CategoryTraits<KingEscape>
-    {
-      static const bool cutIfGenerate = true;
-    };
-
     /**
      * 入玉
      */
-    struct EnteringKing
+    struct EnteringKing : public FixedProbabilityCategory
     {
-      static const ProbabilityType probType = FIXED;
       static int fixedProb() { return 700; } // いくつか分からないが PtypePosition に任せると 2000 になるので
       static const char *getName() { return "EnteringKing"; }
 
@@ -68,7 +63,7 @@ namespace osl
      * 動いた(drop含む)後の場所から動いた駒が自玉の8近傍に利く
      * もしくは8近傍を固める
      */
-    struct DirectDefenseToKing8
+    struct DirectDefenseToKing8 : public FixedProbabilityCategory
     {
       static const ProbabilityType probType = FIXED;
       // DirectAttackToPtypeAroundKing8 が 660-900 だったので適当に

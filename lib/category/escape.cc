@@ -5,11 +5,11 @@
 #include "osl/generateEscapeMoves.h"
 #include "osl/pieceEval.h"
 
-// const osl::category::ProbTable& osl::category::AddSupport::probTable
+// const osl::category::PieceValueTable& osl::category::AddSupport::probTable
 // (osl::category::Escape::probTable);
-const osl::category::ProbTable& osl::category::ImmediateEscape::probTable
+const osl::category::PieceValueTable& osl::category::ImmediateEscape::probTable
 (osl::category::Escape::probTable);
-const osl::category::ProbTable& osl::category::AddEffectToLastEffect::probTable
+const osl::category::PieceValueTable& osl::category::AddEffectToLastEffect::probTable
 (osl::category::Escape::probTable);
 
 struct osl::category::Escape::Generator
@@ -211,7 +211,7 @@ isInCategory(const CategoryEnv& env, Move move)
   return result;
 }
 
-const osl::category::ProbTable osl::category::Escape::probTable={{
+const osl::category::PieceValueTable osl::category::Escape::probTable={{
   1500, // -2750 0/1007
   1500, // -2718 0/1007
   1537, // -2686 1/42613

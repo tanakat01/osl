@@ -13,9 +13,8 @@ namespace osl
     /**
      * Á´ÉýÃµº÷ÍÑ
      */
-    struct FullWidth
+    struct FullWidth : public FixedProbabilityCategory
     {
-      static const ProbabilityType probType = FIXED;
       static const char *getName() { return "FullWidth"; }
       static const int fixedProb() { return 500; }
       static bool isInCategory(const CategoryEnv&, Move)

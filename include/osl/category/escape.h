@@ -18,10 +18,9 @@ namespace osl
      * FIX: 
      * - isInCategory では相駒や攻撃駒を取る手はチェックしていない
      */
-    struct Escape
+    struct Escape : public StandardProbabilityCategory
     {
-      static const ProbabilityType probType = STANDARD;
-      static const ProbTable probTable;
+      static const PieceValueTable probTable;
       static const char *getName() { return "Escape"; }
       static const int minProb() { return 292; }
       static bool isInCategory(const CategoryEnv& env, Move move)
@@ -48,11 +47,10 @@ namespace osl
      * - 取り返し値を使いたいが escape の表だと確率が高すぎて逆効果
      * - 攻撃駒の価値と守備駒の価値の差を加えるべき
      */
-    struct AddSupport
+    struct AddSupport : public FixedProbabilityCategory
     {
-      static const ProbabilityType probType = FIXED;
       static const int fixedProb() { return 850; }
-      // static const ProbTable& probTable;
+      // static const PieceValueTable& probTable;
       // static const int minProb() { return 292; }
       static const char *getName() { return "AddSupport"; }
       struct Test;
@@ -68,10 +66,9 @@ namespace osl
      * - 本当は直前の攻撃が深刻かどうかを取り返し値を見て評価すべき
      * - とりあえず Escape の表を借りている
      */
-    struct ImmediateEscape
+    struct ImmediateEscape : public StandardProbabilityCategory
     {
-      static const ProbabilityType probType = STANDARD;
-      static const ProbTable& probTable;
+      static const PieceValueTable& probTable;
       static const int minProb() { return Escape::minProb(); }
       // static int fixedProb() { return 437; }
       static const char *getName() { return "Escape!"; }
@@ -93,10 +90,9 @@ namespace osl
      * 利きをつけて守る手
      * 確率は escape を借りる もっと低くて良いか
      */
-    struct AddEffectToLastEffect 
+    struct AddEffectToLastEffect : public StandardProbabilityCategory
     {
-      static const ProbabilityType probType = STANDARD;
-      static const ProbTable& probTable;
+      static const PieceValueTable& probTable;
       static const int minProb() { return Escape::minProb(); }
       static const char *getName() { return "AddEffectToLastEffect"; }
       struct CheckEffect;

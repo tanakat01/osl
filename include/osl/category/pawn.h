@@ -15,9 +15,8 @@ namespace osl
      * 継ぎ歩 
      * 継ぎ歩は相手が歩だけの様な気もするが連続する叩きもかねて
      */
-    struct JoiningPawns
+    struct JoiningPawns : public FixedProbabilityCategory
     {
-      static const ProbabilityType probType = FIXED;
       static int fixedProb() { return 263; } //0.161904
       static const char *getName() { return "JoiningPawns"; }
       static bool isInCategory(const CategoryEnv& env, Move move)
@@ -50,9 +49,8 @@ namespace osl
     /**
      * 相手の歩を動かした後の歩打
      */
-    struct DropAfterOpposingPawn
+    struct DropAfterOpposingPawn : public FixedProbabilityCategory
     {
-      static const ProbabilityType probType = FIXED;
       static int fixedProb() { return 385; } // 0.0692099
       static const char *getName() { return "DropAfterOpposingPawn"; }
       static bool isInCategory(const CategoryEnv& env, Move move)
@@ -93,9 +91,8 @@ namespace osl
      * 垂れ歩を受ける
      * 垂れ歩の先に駒があっても気にしない方が性能が良いらしい
      */
-    struct ImmediateAntiPawnPromotion
+    struct ImmediateAntiPawnPromotion : public FixedProbabilityCategory
     {
-      static const ProbabilityType probType = FIXED;
       static int fixedProb() { return 350; } // 適当
       static const char *getName() { return "AntiPawnPromotion!"; }
       static bool isInCategory(const CategoryEnv& env, Move move)

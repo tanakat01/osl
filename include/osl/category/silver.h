@@ -12,9 +12,8 @@ namespace osl
     /**
      * 割打ち
      */
-    struct StabInTheBack
+    struct StabInTheBack : public FixedProbabilityCategory
     {
-      static const ProbabilityType probType = FIXED;
       static int fixedProb() { return 274; } // 0.149371
       static const char *getName() { return "StabInTheBack"; }
       static bool isInCategory(const CategoryEnv& env, Move move)
@@ -42,9 +41,8 @@ namespace osl
     /**
      * 桂先の銀
      */
-    struct SilverHeadOfKnight
+    struct SilverHeadOfKnight : public FixedProbabilityCategory
     {
-      static const ProbabilityType probType = FIXED;
       static int fixedProb() { return 808; } 
       static const char *getName() { return "SilverHeadOfKnight"; }
 
@@ -65,9 +63,8 @@ namespace osl
     /**
      * 直後の桂先の銀
      */
-    struct SilverHeadOfLastKnight
+    struct SilverHeadOfLastKnight : public FixedProbabilityCategory
     {
-      static const ProbabilityType probType = FIXED;
       static int fixedProb() { return 389; } 
       static const char *getName() { return "SilverHeadOfKnight!"; }
 

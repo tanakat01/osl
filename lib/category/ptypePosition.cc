@@ -2,9 +2,9 @@
  */
 #include "osl/category/ptypePosition.h"
 
-const short osl::category::PtypePositionTable::prob[32*256*256]={
+const osl::CArray<short,32*256*256> osl::category::PtypePositionTable::prob={{
 #include "../lib/category/ptypePositionTable.txt"
-};
+}};
 
 
 /* ------------------------------------------------------------------------- */

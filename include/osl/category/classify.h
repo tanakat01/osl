@@ -16,28 +16,31 @@ namespace osl
      * 一度全ての指手を作ってから分類する
      */
     template <class SubCategories>
-    struct Classify
+    struct Classify : public SpecialProbabilityCategory
     {
       BOOST_STATIC_ASSERT(IsCategoryList<SubCategories>::isCategoryList);
 
-      static const ProbabilityType probType = SPECIAL;
       static int minProb() { return 0; }
       static const char *getName() { return "*classify*"; }
       static void generate(const CategoryEnv& env, MoveLogProbVector& out);
       /** 最初に該当したカテゴリの値を返す */
       template <class Head, class Tail>
       static int getProb(CategoryList<Head,Tail>, 
-			 const CategoryEnv& env, Move m, int cur);
+			 const CategoryEnv& env, Move m, int pieceValue,
+			 int cur);
       template <class Head>
       static int getProb(CategoryList<Head,NullCategory>, 
-			 const CategoryEnv& env, Move m, int cur);
+			 const CategoryEnv& env, Move m, int pieceValue,
+			 int cur);
       /** 全てのカテゴリの中の最小値を返す */
       template <class Head, class Tail>
       static int getMinProb(CategoryList<Head,Tail>, 
-			    const CategoryEnv& env, Move m, int cur);
+			    const CategoryEnv& env, Move m, int pieceValue,
+			    int cur);
       template <class Head>
       static int getMinProb(CategoryList<Head,NullCategory>, 
-			    const CategoryEnv& env, Move m, int cur);
+			    const CategoryEnv& env, Move m, int pieceValue,
+			    int cur);
     };
   }
 }

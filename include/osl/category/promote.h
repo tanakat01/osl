@@ -15,10 +15,9 @@ namespace osl
      * 普通の promote
      * capture の後で確率をはかっているので，移動先は空白が前提
      */
-    struct Promote
+    struct Promote : public StandardProbabilityCategory
     {
-      static const ProbabilityType probType = STANDARD;
-      static const ProbTable probTable;
+      static const PieceValueTable probTable;
       static const char *getName() { return "Promote"; }
       static const int minProb() { return 296; }
       static bool isInCategory(const CategoryEnv& env, Move move)

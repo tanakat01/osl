@@ -65,26 +65,29 @@ namespace osl
       template <typename SubCategories>
       const char *getCategoryName(Classify<SubCategories>, MoveLogProb move)
       {
-	return getNameInClassify(SubCategories(), move);
+	const int diff = PieceEval::
+	  computeDiffAfterMoveForRP(*env.state, env.state->getTurn(), 
+				    move.getMove());
+	return getNameInClassify(SubCategories(), move, diff);
       }
-      template <typename Head, typename Tail>
-      const char* getNameInClassify(CategoryList<Head,Tail>, MoveLogProb move)
-      {
-	const std::pair<bool,int> r = 
-	  CategoryUtil<Head>::getProbIf(env, move.getMove());
-	if (r.first && (r.second == move.getLogProb()))
-	  return Head::getName();
-	return getNameInClassify(Tail(), move);
-      }
-      const char *getNameInClassify(NullCategory, MoveLogProb)
-      {
-	return "null?!";
-      }
-
       template <typename T>
       const char *getCategoryName(T, MoveLogProb)
       {
 	return T::getName();
+      }
+      template <typename Head, typename Tail>
+      const char* getNameInClassify(CategoryList<Head,Tail>, MoveLogProb move,
+				    int pieceValue)
+      {
+	const std::pair<bool,int> r = 
+	  CategoryUtil<Head>::getProbIf(env, move.getMove(), pieceValue);
+	if (r.first && (r.second == move.getLogProb()))
+	  return Head::getName();
+	return getNameInClassify(Tail(), move, pieceValue);
+      }
+      const char *getNameInClassify(NullCategory, MoveLogProb, int)
+      {
+	return "null?!";
       }
     };
 
