@@ -1,0 +1,390 @@
+#ifndef _SEARCH_FRAMEWORK_TCC
+#define _SEARCH_FRAMEWORK_TCC
+
+#include "osl/search/searchFramework.h"
+#include "osl/search/searchTable.h"
+#include "osl/search/simpleHashRecord.h"
+#include "osl/search/quiescenceSearch.h"
+#include "osl/search/shouldPromoteCut.h"
+#include "osl/moveStack.h"
+#include "osl/moveLogProbSet.h"
+#include "osl/moveLogProbVector.h"
+#include "osl/effectUtil.h"
+#include "osl/category/categoryListUtil.h"
+
+/* ------------------------------------------------------------------------- */
+/*	Constructors							     */
+/* ------------------------------------------------------------------------- */
+
+template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>::
+SearchFramework(const State& s, checkmate_t& c, MoveStack& h,
+		Table *t, const Recorder& r)
+  : base_t(r, t), state(s), 
+    rootDepth(0), rootLimit(0), curLimit(0),
+    checkmateSearcher(c), history(h)
+{
+}
+  
+template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>::
+~SearchFramework()
+{
+}
+
+template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+void osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>::
+setState(const State& s)
+{
+  state = s;
+  killerMoves.clear();
+}
+
+template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+int osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>::
+curDepth() const
+{
+  return history.size() - rootDepth;
+}
+
+
+namespace osl
+{
+  namespace search
+  {
+    namespace framework
+    {
+      /**
+       * category 毎に手を生成し
+       * examineMoves を呼ぶためのhelper
+       * @param Policy examineMoves の中で実行するコード
+       */
+      template <typename SearchFramework, Player P, class Policy,
+		bool hasRecord>
+      struct CategoryHelper
+      {
+	const Policy& policy;
+	MoveLogProb *bestMove;
+	int *maxVal;
+	MoveLogProbSet *tried;
+	CategoryHelper(const Policy& h, MoveLogProb *b, int *m,
+		       MoveLogProbSet *t=0)
+	  : policy(h), bestMove(b), maxVal(m), tried(t)
+	{
+	}
+	template <bool isKingEscape>
+	bool operator()(const char *categoryName, MoveLogProbVector& moves)
+	{
+	  if (hasRecord)
+	  {
+	    assert(tried);
+	    return (*policy.searcher).template examineMoves<P,Policy,isKingEscape>
+	      (categoryName, moves, policy, *bestMove, *maxVal, *tried);
+	  }
+	  else
+	  {
+	    return (*policy.searcher).template examineMoves<P,Policy>
+	      (categoryName, moves, policy, *bestMove, *maxVal);
+	  }
+	}
+      };
+    } // namespace framework
+  } // namespace search
+} // namespace osl
+
+template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <osl::Player P, class Helper>
+void osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>::
+searchWithMove(const MoveLogProb& ml, Helper& helper)
+{
+  const Move move = ml.getMove();
+  recorder.countNode(curLimit);
+
+  history.push(move);
+  ApplyMove<P>::doUndoMove(state, move, helper);
+  history.pop();
+}
+
+template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <osl::Player P, class Policy, bool isKingEscape>
+bool osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>::
+examineMoves(const char *categoryName, const MoveLogProbVector& moves, 
+	     const Policy& policy,
+	     MoveLogProb& bestMove, int& maxVal, MoveLogProbSet& triedMoves)
+{
+  assert(P == state.getTurn());
+  recorder.newCategory(categoryName, curLimit);
+  for(MoveLogProbVector::const_iterator p=moves.begin(); p!=moves.end(); p++)
+  {
+    if (! isKingEscape)
+    {
+      if (! triedMoves.assignIfBetter(*p, reSearchLimitMargin))
+	continue;
+    }
+    else
+    {
+      // 王手から逃げる時は全部の手を試さないと勝敗を誤る
+      if (! triedMoves.assignIfBetter(*p, 0))
+	continue;
+    }
+    if (ShouldPromoteCut::canIgnore(p->getMove()))
+      continue;
+      
+    if (policy.searchWithMove(*p, maxVal, bestMove))
+      return false;
+  }
+  return true;
+}
+
+template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <osl::Player P, class Policy>
+inline 
+bool osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>::
+examineMoves(const char *categoryName, const MoveLogProbVector& moves, 
+	     const Policy& policy, MoveLogProb& bestMove, int& maxVal)
+{
+  assert(P == state.getTurn());
+  recorder.newCategory(categoryName, curLimit);
+  for(MoveLogProbVector::const_iterator p=moves.begin(); p!=moves.end(); p++)
+  {
+    if (ShouldPromoteCut::canIgnore(p->getMove()))
+      continue;
+    if (policy.searchWithMove(*p, maxVal, bestMove))
+      return false;
+  }
+  return true;
+}
+
+template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <osl::Player P, class Policy>
+int osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>::
+searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
+{
+  int maxVal=minusInfty(P);
+  const Player Opponent = PlayerTraits<P>::opponent;
+  // 自分の番で相手の王に利きがある => 直前の相手の手が非合法手 => 勝ち
+  if (EffectUtil::isKingInCheck(Opponent,state)) {
+    maxVal = winValue(P);
+    recorder.recordLeaf(maxVal, curLimit);
+    return maxVal;
+  }
+
+  // テーブルにある値を調べる
+  const MoveLogProb *bestMoveInTable=0;
+  SimpleHashRecord *record = table->find(state.getHash());
+  if (record)
+  {
+    if (isOutOfWindow(P, *record, curLimit, policy.window(), maxVal, 
+		      Policy::isBestMoveExtension))
+      return maxVal;
+      
+    assert(maxVal == minusInfty(P));
+    bestMoveInTable = &(record->bestMove);
+  }
+
+  /** 詰将棋に渡す深さ root の下だけ大きめに．あまり深い時はoracle だけ */
+
+  int checkMateMax
+    = (record && (curDepth() == 1))
+    ? checkmate::limitToCheckCount(3500)
+    : (((curDepth() <= 2) 
+	|| (/*Policy::isBestMoveExtension
+	      &&*/ ((rootLimit - curLimit) <= 500)
+	    && (curDepth() <= 5)))
+       ? checkmate::limitToCheckCount(curLimit)
+       : 1);
+
+  bestMove = MoveLogProb();	// invalidate
+
+  if (curLimit < 100)
+  {
+    // 手を生成できそうにないが，王手とテーブルのチェックだけはした
+    goto move_generation_failure;
+  }
+
+  // テーブルにある手を試す
+  if (bestMoveInTable && validTableMove(state, *bestMoveInTable, curLimit))
+  {
+    MoveLogProb tryingMove=*bestMoveInTable;
+    assert(tryingMove.getLogProb() >= Probabilities_t::tableMove);
+    // tryingMove.setLogProbAtMost(Probabilities_t::tableMove);
+    if (Policy::isBestMoveExtension)
+      tryingMove.setLogProbAtMost(Probabilities_t::reSearch);
+
+    MoveLogProbVector moves;
+    moves.push_back(tryingMove);
+    const bool tryNext = examineMoves<P,Policy>
+      ("table", moves, policy, bestMove, maxVal);
+    if ((! tryNext)
+	|| (Policy::isBestMoveExtension && bestMove.validMove()))
+    {
+      assert(bestMove.validMove());
+      goto register_table;
+    }
+  }
+
+  // killer move を試す
+  {
+    MoveLogProb killerMove = killerMoves[curDepth()];
+    if (killerMove.validMove())
+    {
+      assert(getPlayer(killerMove.getMove()) == state.getTurn());
+      assert(getPlayer(killerMove.getMove()) == P);
+      assert(killerMove.getLogProb() >= Probabilities_t::killerMove);
+      if (Policy::isBestMoveExtension && (! bestMove.validMove()))
+	killerMove.setLogProbAtMost(Probabilities_t::reSearch);
+      if (state.template isAlmostValidMove<false>(killerMove.getMove())
+	  && (curLimit>=killerMove.getLogProb()))
+      {
+	MoveLogProbVector moves;
+	moves.push_back(killerMove);
+	const bool tryNext = examineMoves<P,Policy>
+	  ("killer move", moves, policy, bestMove, maxVal);
+	if (! tryNext)
+	{
+	  assert(bestMove.validMove());
+	  goto register_table;
+	}
+      }
+    }
+  }
+    
+#ifndef DONT_USE_CHECKMATE
+  if ((! record) && (checkMateMax > 1))
+      record = table->allocate(state.getHash(), curLimit);
+  if (record)
+  {
+    // 詰将棋はある程度深さが増えたときだけ呼ぶ
+    // oracle は試しても良いかもしれないがただではないので試してから
+    checkMateMax -= record->checkMateNodes;
+    if (checkMateMax <= 0)
+      goto check_mate_done;
+    record->checkMateNodes += checkMateMax;
+  }
+  else
+  {
+    checkMateMax /= 2;		// for safety against multiple calls
+  }
+  
+  // 相手を詰ますことを考える 
+  {
+    PathEncoding path(state.getTurn(), history.size()); // TODO: path 管理
+    Move checkMateMove=MOVE_INVALID;
+    recorder.gotoCheckMateSearch(state, checkMateMax);
+    const bool win = checkmateSearcher.template isWinningState<P>
+      (checkMateMax, state, path, checkMateMove);
+    recorder.backFromCheckMateSearch();
+    if (win)
+    {
+      assert(checkMateMove);
+      assert(isValid(checkMateMove));
+      maxVal= winValue(P);
+      if (! record)
+	record = table->allocate(state.getHash(), curLimit);
+      if (record)
+	recordWinByCheckMate(P, record, checkMateMove);
+      const MoveLogProb bestMove = MoveLogProb(checkMateMove,100);
+      killerMoves.setMove(curDepth(), bestMove, Probabilities_t::killerMove);
+      return maxVal;
+    }
+  }
+check_mate_done:
+#endif
+
+  // 既にテーブルに登録された手を試す
+  if (record)
+  {
+    MoveLogProbVector moves;
+    for (MoveLogProbSet::const_iterator p=record->moves.begin(); 
+	 p!=record->moves.end(); ++p)
+    {
+      if (p->getLogProb() <= curLimit)
+	moves.push_back(*p);
+    }
+    // 本当は評価値順に並べたいところ
+    moves.sortByProbability();
+    const bool tryNext = examineMoves<P,Policy>
+      ("recorded", moves, policy, bestMove, maxVal);
+    if ((! tryNext)
+	|| (Policy::isBestMoveExtension && bestMove.validMove()))
+    {
+      assert(bestMove.validMove());
+      goto register_table;
+    }
+  }
+
+  // カテゴリを順に試す
+  {
+    if (! record) // 初出の局面で，詰将棋で確保されなかった場合
+      record = table->allocate(state.getHash(), curLimit);
+
+    const category::CategoryEnv env(&state, curLimit, &history);
+    bool cutOccured;
+    if (record) 
+    {
+      if (record->limitOfMoves + reSearchLimitMargin < curLimit)
+	record->usedCategories.clear();
+      cutOccured = CategoryListUtil::forEachCategory
+	(MoveGenerator(), env,
+	 framework::CategoryHelper<SearchFramework,P,Policy,true>
+	 (policy, &bestMove, &maxVal, &record->moves),
+	 record->usedCategories);
+      record->limitOfMoves = curLimit;
+    }
+    else
+    {
+      cutOccured = CategoryListUtil::forEachCategory
+	(MoveGenerator(), env,
+	 framework::CategoryHelper<SearchFramework,P,Policy,false>
+	 (policy, &bestMove, &maxVal));
+    }
+      
+    if (! bestMove.validMove())
+    {
+      assert(! cutOccured);
+      // cutOccured でも以下の場合はここに来る
+      // (1) 王手がかかっていて，
+      // (2) よそで作った kingEscapeMoves が存在
+      // (3) reSearchLimitMargin 以内で今回作ったものが無駄になった
+      //     9/26 対策
+      goto move_generation_failure;
+    }
+  }
+register_table:
+  assert(bestMove.validMove());
+  assert(eval_t::isEvalValueConsistent(maxVal));
+
+  if (! record) // killer move から飛んでくることがあるので．あとで整理
+    record = table->allocate(state.getHash(), curLimit);
+  if (record)
+    recordToTable(P, record, curLimit, policy.window(), bestMove, maxVal);
+
+  killerMoves.setMove(curDepth(), bestMove, Probabilities_t::killerMove);
+  return maxVal;
+move_generation_failure:
+  // 手を生成できなかった
+  // limit が 100 未満だった場合と，以上だったが move generator が limit 以下の手を生成できなかった場合ここに来る
+#if DONT_USE_QUIESCENCESEARCH
+  maxVal = state.template computeValWithTakeBack<Opponent>
+    (getTo(history.lastMove())); 
+#else
+  typedef QuiescenceSearch<effect_state_t,eval_t> qsearcher_t;
+  qsearcher_t qs(state);
+  maxVal = qs.template search<P>(policy.window(), 
+				 state.getEval(), getTo(history.lastMove()));
+#endif
+  recorder.recordTerminal(maxVal, curLimit);
+  if (record)
+    recordToTable(P, record, curLimit, policy.window(), MoveLogProb(), maxVal);
+  assert(eval_t::isEvalValueConsistent(maxVal)
+	 || (std::cerr << maxVal << " " << policy.window().alpha() << "\n",0));
+  return maxVal;
+}
+
+/* ------------------------------------------------------------------------- */
+
+#endif /* _SEARCH_FRAMEWORK_TCC */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

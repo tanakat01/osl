@@ -1,12 +1,10 @@
 #ifndef _MTDF_H
 #define _MTDF_H
 
-/** 詰将棋ルーチンを呼ぶかどうか */
-#define USE_CHECKMATE 1
-
 #include "osl/search/searchTable.h"
 #include "osl/search/searchBase.h"
-#include "osl/search/alphaBeta.h"
+#include "osl/search/searchFramework.h"
+#include "osl/search/nullWindowSearch.h"
 #include "osl/checkmate/dualCheckMateSearcher.h"
 #include "osl/moveLogProbVector.h"
 #include "osl/evalTraits.h"
@@ -49,13 +47,13 @@ namespace osl
       typedef SearchBase<State,MoveGenerator,Table,Recorder,RealizationProbability> base_t;
     public:
       typedef MTDF<State,MoveGenerator,Table,Recorder,Probabilities> mtdf_t;
-      typedef AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities> alpha_beta_t;
+      typedef NullWindowSearch<State,MoveGenerator,Table,Recorder,Probabilities> tester_t;
     private:
       State state;
       int lastF;
       DualCheckMateSearcher<typename State::hash_state_t> checkmateSearcher;
       MoveStack history;
-      alpha_beta_t alphaBetaSearcher;
+      tester_t moveTester;
     public:
       explicit MTDF(State const& s, Table& t,
 		    const Recorder& r=Recorder());
