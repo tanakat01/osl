@@ -31,6 +31,16 @@ namespace osl
       const Move selectBestMove(const GameState&, int seconds);
     };
 
+    /**
+     * CompositEval を使うもの
+     */
+    class CompositMtdfPlayer : public SearchPlayer
+    {
+    public:
+      CompositMtdfPlayer();
+      ~CompositMtdfPlayer();
+      const Move selectBestMove(const GameState&, int seconds);
+    };
   } // namespace game_playing
 } // namespace osl
 
