@@ -208,7 +208,7 @@ namespace osl
 	return true;
       }
 
-      void dump() const;
+      void dump(std::ostream&) const;
     };
   } // namespace search
 

@@ -4,9 +4,26 @@
 #include <iostream>
 
 void osl::search::
-QuiescenceRecord::dump() const
+QuiescenceRecord::dump(std::ostream& os) const
 {
-  std::cerr << "QuiescenceRecord " << this << "\n";
+  os << "QuiescenceRecord " << this << "\n";
+}
+
+const char *osl::search::
+QuiescenceRecord::toString(StaticValueType type)
+{
+  switch (type)
+  {
+  case UNKOWN:
+    return "*";
+  case UPPER_BOUND:
+    return ">";
+  case EXACT:
+    return "=";
+  default:
+    assert(0);
+  }
+  return "?";			// should not occur
 }
 
 /* ------------------------------------------------------------------------- */

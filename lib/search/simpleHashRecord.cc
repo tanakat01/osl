@@ -4,9 +4,9 @@
 #include <iostream>
 
 void osl::search::
-SimpleHashRecord::dump() const
+SimpleHashRecord::dump(std::ostream& os) const
 {
-  std::cerr << "SimpleHashRecord " << this << "\n";
+  os << "SimpleHashRecord " << this << "\n";
 }
 
 /* ------------------------------------------------------------------------- */
