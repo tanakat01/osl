@@ -24,18 +24,20 @@ namespace osl
 	TreeWriter& writer;
 	RecordSet visited;
 	CheckStack analyzerStack;
-	unsigned int leaves;
+	RecordSet leaves;
 	/**
 	 * @see CheckTableAnalyzer::proofTreeSize
 	 */
-	unsigned int fake;
+	RecordSet fake_leaves;
+	unsigned int fake_count;
 	bool count_fakes;
       public:
 	explicit TreeTraverser(TreeWriter&);
 
 	const RecordSet& getVisited() const { return visited; }
-	unsigned int getLeaves() const { return leaves; }
-	unsigned int getFake() const { return fake; }
+	const RecordSet& getLeaveSet() const { return leaves; }
+	unsigned int getLeaves() const { return leaves.size(); }
+	unsigned int getFake() const { return fake_leaves.size() + fake_count; }
 
 	void traverseOrNode(Move lastMove, const CheckHashRecord *record,
 			    const PathEncoding& path, bool count_fakes);

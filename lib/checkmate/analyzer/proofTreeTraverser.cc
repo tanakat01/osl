@@ -33,8 +33,8 @@ ProofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
   // 指手がない時は信用
   if (record->moves.empty())
   {
-    ++leaves;
-    ++fake;
+    leaves.insert(record);
+    fake_leaves.insert(record);
     return;	// isProof で，前の手が逃げる手になっていなかった時とか
   }
   
@@ -45,6 +45,7 @@ ProofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
       writer.writeln("UNRECOGNIZED confluence!");
     return;
   }
+
   if (record->finalByDominance)
   {
     writer.writeln("finalByDominance");
@@ -78,14 +79,15 @@ ProofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
     else if (count_fakes && p->record)
     {
       if (! isFinal(p->record->proofDisProof))
-	fake += getDisProof(p->record->proofDisProof);
+	fake_count += getDisProof(p->record->proofDisProof);
       else if (isCheckmateFail(p->record->proofDisProof)
 	       || p->record->findLoop(newPath)) // Checkmate や NoEscapeは除外
       {
 	TreeWriter writer;
 	DisproofTreeTraverser traverser(writer, true);
 	traverser.traverseOrNode(MOVE_INVALID, p->record, newPath, false);
-	fake += traverser.getFake();
+	fake_leaves.insert(traverser.getLeaveSet().begin(),
+			   traverser.getLeaveSet().end());
       }
     }
   }
@@ -125,8 +127,8 @@ ProofTreeTraverser::andNode(Move, const CheckHashRecord *record,
 
   if (record->finalByDominance)
   {
-    ++leaves;
-    ++fake;
+    leaves.insert(record);
+    fake_leaves.insert(record);
     writer.writeln("finalByDominance");
     return;
   }  
@@ -134,8 +136,8 @@ ProofTreeTraverser::andNode(Move, const CheckHashRecord *record,
   const CheckMoveList& l = record->moves;
   if (l.empty())
   {
-    ++leaves;
-    ++fake;
+    leaves.insert(record);
+    fake_leaves.insert(record);
     return;
   }
   

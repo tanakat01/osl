@@ -6,7 +6,7 @@
 
 osl::checkmate::analyzer::
 TreeTraverser::TreeTraverser(TreeWriter& w) 
-  : writer(w), leaves(0), fake(0), count_fakes(false)
+  : writer(w), fake_count(0), count_fakes(false)
 {
 }
 
