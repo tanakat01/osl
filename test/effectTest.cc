@@ -408,3 +408,52 @@ void effectTest::testHasEffectDir(){
   CPPUNIT_ASSERT( (neState.template hasEffectDir<LONG_UL,BLACK>(newPosition(7,7))));
   CPPUNIT_ASSERT( (!neState.template hasEffectDir<LONG_UL,BLACK>(newPosition(4,8))));
 }
+
+template <Player P>
+bool kingCanBeCaptured(NumSimpleState& s)
+{
+  const int kingIndex=ptypeTable.getKingIndex(P);
+  const Position kingPosition=getPosition(s.getPieceOf(kingIndex));
+  return s.hasEffectBy(PlayerTraits<P>::opponent, kingPosition);
+}
+bool kingCanBeCaptured(Player P, NumSimpleState& s)
+{
+  if (P==BLACK)
+    return kingCanBeCaptured<BLACK>(s);
+  else
+    return kingCanBeCaptured<WHITE>(s);
+}
+
+void effectTest::testKingCanBeCaptured()
+{
+  BitSimpleState state=CsaString(
+    "P1+NY+TO *  *  *  * -OU-KE-KY\n"
+    "P2 *  *  *  *  * -GI-KI *  *\n"
+    "P3 * +RY *  * +UM * -KI-FU-FU\n"
+    "P4 *  * +FU-FU *  *  *  *  *\n"
+    "P5 *  * -KE * +FU *  * +FU *\n"
+    "P6-KE *  * +FU+GI-FU *  * +FU\n"
+    "P7 *  * -UM *  *  *  *  *  *\n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 * +OU * -GI *  *  *  * -NG\n"
+    "P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
+    "P-00KI00KY00FU00FU\n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  NumSimpleState neState(state);
+  CPPUNIT_ASSERT(! kingCanBeCaptured(BLACK,neState));
+  CPPUNIT_ASSERT(! kingCanBeCaptured(WHITE,neState));
+  neState.doMove(newMove(newPosition(8,1),newPosition(7,1),PPAWN,PTYPE_EMPTY,false,BLACK));
+  CPPUNIT_ASSERT(! kingCanBeCaptured(BLACK,neState));
+  CPPUNIT_ASSERT(! kingCanBeCaptured(WHITE,neState));
+  neState.doMove(newMove(OFFBOARD,newPosition(8,8),PAWN,PTYPE_EMPTY,false,WHITE));
+  CPPUNIT_ASSERT(kingCanBeCaptured(BLACK,neState));
+  CPPUNIT_ASSERT(! kingCanBeCaptured(WHITE,neState));
+  neState.doMove(newMove(newPosition(7,1),newPosition(8,1),PPAWN,PTYPE_EMPTY,false,BLACK));
+  CPPUNIT_ASSERT(kingCanBeCaptured(BLACK,neState));
+  CPPUNIT_ASSERT(! kingCanBeCaptured(WHITE,neState));
+}
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

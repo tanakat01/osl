@@ -276,6 +276,10 @@ namespace osl {
       assert(0<=num && num<40);
       return getPieceOf(num);
     }
+    /**
+     * @param P ¹¶·âÂ¦
+     * @param Type ¹¶·â¶ð
+     */
     template<class ActualState,Player P,Ptype Type,class Action>
     void forEachEffect(Position pos,Action & action){
       unsigned int mask=getEffect(pos).getMask(PtypeFuns<Type>::indexNum);
