@@ -41,15 +41,16 @@ computeBestMoveIteratively(int limit, const int step,
   this->timer = timer;
   base_t::recorder.resetNodeCount();
   int limit_iterative = initial_limit;
-  MoveLogProb best_move;
+  MoveLogProb last_best_move;
 
   try
   {
+    MoveLogProb search_move;
     while (limit_iterative < limit)
     {
       base_t::recorder.startSearch(limit_iterative);
-      const int bestValue = alphaBetaSearch(best_move, limit_iterative);
-      base_t::recorder.finishSearch(best_move, bestValue, base_t::table->isVerbose());
+      const int best_value = alphaBetaSearch(search_move, limit_iterative);
+      base_t::recorder.finishSearch(search_move, best_value, base_t::table->isVerbose());
 #ifndef DONT_USE_CHECKMATE
       base_t::recorder.checkmateStatus(base_t::checkmateSearcher.searcher(BLACK).getTotalNodeCount());
       base_t::recorder.checkmateStatus(base_t::checkmateSearcher.searcher(WHITE).getTotalNodeCount());
@@ -58,15 +59,17 @@ computeBestMoveIteratively(int limit, const int step,
       {
 	if (base_t::table->isVerbose())
 	  std::cerr << "iteration stop\n";
-	return best_move.getMove();
+	return search_move.getMove();
       }
       limit_iterative += step;
+      last_best_move = search_move; // copy
     }
     if (base_t::table->isVerbose())
       std::cerr << "go to final iteration\n";
     base_t::recorder.startSearch(limit_iterative);
-    const int bestValue = alphaBetaSearch(best_move, limit_iterative);
-    base_t::recorder.finishSearch(best_move, bestValue, base_t::table->isVerbose());
+    const int best_value = alphaBetaSearch(search_move, limit_iterative);
+    base_t::recorder.finishSearch(search_move, best_value, base_t::table->isVerbose());
+    last_best_move = search_move; // copy
   }
   catch (std::exception& e)
   {
@@ -76,7 +79,7 @@ computeBestMoveIteratively(int limit, const int step,
   {
     std::cerr << "unkown exception\n";
   }
-  return best_move.getMove();
+  return last_best_move.getMove();
 }
 
 namespace osl
