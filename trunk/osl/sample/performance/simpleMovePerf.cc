@@ -166,21 +166,22 @@ int main(int argc,char **argv){
     EvalHashEffectState eState(hState);
     
     if(directMode){
-      std::cerr << directMode << std::endl;
-      nextMovesDirect<BLACK,EvalHashEffectState,true>(eState,0);
+      std::cerr << "directMode" << std::endl;
+      std::cerr << "is not implemented yet" << std::endl;
+      //      nextMovesDirect<BLACK,EvalHashEffectState,true>(eState,0);
     }
     else{
       nextMoves<BLACK,EvalHashEffectState,true>(eState,0);
     }
   }
   else if(evalMode){
-    std::cerr << evalMode << std::endl;
+    std::cerr << "evalMode" << std::endl;
     NumEffectState neState(state);
     HashEffectState hState(neState);
     EvalHashEffectState eState(hState);
     
     if(directMode){
-      std::cerr << directMode << std::endl;
+      std::cerr << "directMode" << std::endl;
       nextMovesDirect<BLACK,EvalHashEffectState,false>(eState,0);
     }
     else{
@@ -188,12 +189,12 @@ int main(int argc,char **argv){
     }
   }
   else if(hashMode){
-    std::cerr << hashMode << std::endl;
+    std::cerr << "hashMode" << std::endl;
     NumEffectState neState(state);
     HashEffectState hState(neState);
     
     if(directMode){
-      std::cerr << directMode << std::endl;
+      std::cerr << "directMode" << std::endl;
       nextMovesDirect<BLACK,HashEffectState,false>(hState,0);
     }
     else{
@@ -201,11 +202,11 @@ int main(int argc,char **argv){
     }
   }
   else if(effectMode){
-    std::cerr << effectMode << std::endl;
+    std::cerr << "effectMode" << std::endl;
     NumEffectState neState(state);
     
     if(directMode){
-      std::cerr << directMode << std::endl;
+      std::cerr << "directMode" << std::endl;
       nextMovesDirect<BLACK,NumEffectState,false>(neState,0);
     }
     else{
@@ -213,7 +214,7 @@ int main(int argc,char **argv){
     }
   }
   else if(directMode){
-    std::cerr << directMode << std::endl;
+    std::cerr << "directMode" << std::endl;
     nextMovesDirect<BLACK,BitSimpleState,false>(state,0);
   }
   else{
