@@ -26,6 +26,7 @@ void usage(const char *prog)
 void processKifu (osl::vector<Move> const& moves)
 {
   NumEffectState state((SimpleState(HIRATE)));
+  std::cout << state << std::endl;
   for (size_t i=0; i<moves.size (); ++i)
     {
       if (EffectUtil::isKingInCheck(alt(state.getTurn()), state))
@@ -34,8 +35,8 @@ void processKifu (osl::vector<Move> const& moves)
 	std::cerr << "e"; // state;
 	break;
       }
-      std::cout << state << std::endl;
       state.doMove(moves[i]);
+      std::cout << state << std::endl;
     }
   std::cout << state << std::endl;
 }
