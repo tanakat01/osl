@@ -57,7 +57,8 @@ namespace osl
     static unsigned int positionIndexOf(Position pos)
     {
       const int positionIndex = positionToIndex[pos];
-      assert(positionToIndex >= 0);
+      assert(positionIndex >= 0);
+      assert(static_cast<unsigned int>(positionIndex) < maxPositionIndex);
       return positionIndex;
     }
     static unsigned int ptypeOIndexOf(PtypeO ptypeo)
