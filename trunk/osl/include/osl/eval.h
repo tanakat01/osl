@@ -64,6 +64,9 @@ namespace osl{
     int getVal() const{
       return ev.getVal();
     }
+    int pawnValue() const{
+      return ev.pawnValue();
+    }
 
     /** 
      * Player P の王に利きがあるかどうか
