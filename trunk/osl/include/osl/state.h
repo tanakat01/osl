@@ -572,7 +572,7 @@ bool SimpleState<Xmask>::hasEffectPosBoard(Position pos){
   unsigned int shortMask=0;
   for(int i=0;i<=SHORT_DIRECTION_MAX;i++){
     Direction dir=static_cast<Direction>(i);
-    Position pos1=pos-static_cast<Offset>(directionTable.getOffset(dir)*PlayerTraits<P>::offsetMul);
+    Position pos1=pos-static_cast<Offset>(DirectionTable::getOffset(dir)*PlayerTraits<P>::offsetMul);
     PtypeO ptypeo=getPtypeO(getPieceAt(pos1));
     shortMask|=ptypeTable.getShortMoveMask(P,ptypeo,dir);
   }

@@ -1,6 +1,5 @@
 #include <osl/direction.h>
 namespace osl{
-DirectionTable directionTable;
 
 std::ostream& operator<<(std::ostream& os,Direction d){
   static char* names[]={
