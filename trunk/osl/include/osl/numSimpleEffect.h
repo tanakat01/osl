@@ -306,7 +306,7 @@ namespace osl {
    * 
    * 
    */
-#if 1
+#if 0
   template<typename State>
   struct ApplyDoUndoSimpleMove<EffectState<State,NumSimpleEffectTable<State> > >
   {

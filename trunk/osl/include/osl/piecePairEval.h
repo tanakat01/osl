@@ -56,6 +56,8 @@ namespace osl
     }
     static unsigned int playerPtypeIndexOf(Player player, Ptype ptype)
     {
+      // newPtypeO(player,ptype) + 15 を使うと良いかもとも思ったが
+      // テーブルがちょっと大きくなる
       const int playerBias = (player == BLACK) ? 0 : (PTYPE_MAX-1);
       return ptype-2 + playerBias;
     }
@@ -104,7 +106,7 @@ namespace osl
      * SimpleState は id が onboard にないと，getPieceOf(id) が無効なので workaround
      */
     template <class State>
-    static unsigned int getIndexOf(State& s, int id)
+    static unsigned int getIndexOfPieceNum(State& s, int id)
     {
       const PieceMask& blackPieces = s.getOffBoardMask(BLACK);
       if (blackPieces.isSet(id))
@@ -148,11 +150,13 @@ namespace osl
     void adjustPairs(const State& state, unsigned int indexOld, unsigned int indexNew)
     {
       for(int i=0;i<PIECE_SIZE;i++) {
-	const unsigned int target = PiecePairEvalTable::indexOf(state.getPieceOf(i));
-	if (target != indexOld)
-	  val += piecePairEvalTable.valueOf(target, indexNew);
+	const unsigned int target = 
+	  PiecePairEvalTable::getIndexOfPieceNum(state, i);
 	val -= piecePairEvalTable.valueOf(target, indexOld);
+	// 以下は target==indexOld で1回以上(駒台)マッチ
+	val += piecePairEvalTable.valueOf(target, indexNew);
       }
+      val -= piecePairEvalTable.valueOf(indexOld, indexNew); // 足しすぎた分
       val += piecePairEvalTable.valueOf(indexNew, indexNew);
     }
     template<class State>
@@ -161,15 +165,20 @@ namespace osl
 		     unsigned int indexNew, unsigned int indexNew2)
     {
       for(int i=0;i<PIECE_SIZE;i++) {
-	const unsigned int target = PiecePairEvalTable::indexOf(state.getPieceOf(i));
-	if ((target != indexOld) && (target != indexOld2))
-	{
-	  val += piecePairEvalTable.valueOf(target, indexNew);
-	  val += piecePairEvalTable.valueOf(target, indexNew2);
-	}
+	const unsigned int target = 
+	  PiecePairEvalTable::getIndexOfPieceNum(state, i);
+	val += piecePairEvalTable.valueOf(target, indexNew);
+	val += piecePairEvalTable.valueOf(target, indexNew2);
 	val -= piecePairEvalTable.valueOf(target, indexOld);
 	val -= piecePairEvalTable.valueOf(target, indexOld2);
       }
+
+      val -= piecePairEvalTable.valueOf(indexOld, indexNew);
+      val -= piecePairEvalTable.valueOf(indexOld, indexNew2);
+      val -= piecePairEvalTable.valueOf(indexOld2, indexNew);
+      val -= piecePairEvalTable.valueOf(indexOld2, indexNew2);
+      val += piecePairEvalTable.valueOf(indexOld, indexOld2);
+
       val += piecePairEvalTable.valueOf(indexNew, indexNew);
       val += piecePairEvalTable.valueOf(indexNew, indexNew2);
       val += piecePairEvalTable.valueOf(indexNew2, indexNew2);
@@ -249,7 +258,7 @@ namespace osl
       const unsigned int indexOld = PiecePairEvalTable::indexOf(oldPiece);
       const unsigned int indexNew = PiecePairEvalTable::indexOf(player, from, newPtype);
 
-      const unsigned int indexDiscarded = PiecePairEvalTable::indexOf(player, OFFBOARD, capturePtype);
+      const unsigned int indexDiscarded = PiecePairEvalTable::indexOf(player, OFFBOARD, unpromote(capturePtype));
       const unsigned int indexRevived = PiecePairEvalTable::indexOf(alt(player), to, capturePtype);
       adjustPairs(state, indexOld, indexDiscarded, indexNew, indexRevived);
     }
