@@ -71,7 +71,7 @@ EFFECT_UTIL_OBJS = pin.t.o additionalEffect.t.o unblockableCheck.t.o \
 SEARCH_OBJS = mtdf.t.o problems.o simpleHashRecord.t.o \
 	searchRecorder.t.o simpleHashTable.t.o searchMoveSorter.t.o \
 	mtdfSimpleHashTable.t.o mtdfIterativeDeepening.t.o \
-	mtdfRpID.t.o mtdfdebug.o compositMtdfRpID.t.o \
+	mtdfRpID.t.o mtdfdebug.o compositMtdfRpID.t.o threatmateState.t.o \
 	quiescenceSearch.t.o quiescenceRecord.t.o dominanceCheck.t.o \
 	analyzer/dotAnalyzer.t.o analyzer/dotAnalyzerProof.t.o \
 	analyzer/tableAnalyzer.t.o 
