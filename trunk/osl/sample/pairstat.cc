@@ -1,8 +1,6 @@
 /* pairstat.cc
  */
 
-// 配っても良いと思うけど相談してないのでとりあえずここに
-
 #include "osl/piecePairEval.h"
 #include "osl/record/csaString.h"
 #include "osl/pawnMaskState.h"
