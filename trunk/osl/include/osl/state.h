@@ -423,8 +423,11 @@ namespace osl{
     Piece newPiece=promoteWithMask(p0,promoteMask);
     newPiece+=(to-from);
     int num0=getNum(p0);
+    trail.push(&board[from]);
     setBoard(from,PIECE_EMPTY);
+    trail.push(&board[to]);
     setBoard(to,newPiece);
+    trail.push(&pieces[num0]);
     setPieceOf(num0,newPiece);
   }
   template<typename Xmask, typename Trail>
@@ -484,12 +487,18 @@ namespace osl{
     int numLow=bsf(ownMochigoma);
     int num=numLow|(numIndex<<5);
     Piece p=newPiece(turn,ptype,num,to);
+    trail.push(&board[to]);
     setBoard(to,p);
+    trail.push(&piece[num]);
     setPieceOf(num,p);
+    trail.push(&offBoardMask[playerToIndex(turn)].mask[numIndex]);
     offBoardMask[playerToIndex(turn)].xorMask(numIndex,1<<numLow);
+    trail.push(&onBoardMask[playerToIndex(turn)].mask[numIndex]);
     onBoardMask[playerToIndex(turn)].xorMask(numIndex,1<<numLow);
-    if(ptype==PAWN)
+    if(ptype==PAWN){
+      trail.push(addr(pawnMask[playerToIndex(turn)],to));
       setPos(pawnMask[playerToIndex(turn)],to);
+    }
   }
   
   template<typename Xmask, typename Trail>
@@ -510,19 +519,26 @@ namespace osl{
   template<typename Xmask, typename Trail>
     inline void SimpleState<Xmask,Trail>::doCaptureMove(Position from, Position to, Piece p1,int promoteMask){
     Ptype capturePtype=getPtype(p1);
-    if(capturePtype==PAWN)
+    if(capturePtype==PAWN){
+      trail.push(addr(pawnMask[playerToIndex(alt(turn))],to));
       clearPos(pawnMask[playerToIndex(alt(turn))],to);
+    }
     int num1=getNum(p1);
     int num1Index=numToIndex(num1);
     int num1Mask=numToMask(num1);
+    trail.push(onBoardMask[playerToIndex(alt(turn))].mask[num1Index]);
     onBoardMask[playerToIndex(alt(turn))].xorMask(num1Index,num1Mask);
+    trail.push(offBoardMask[playerToIndex(turn)].mask[num1Index]);
     offBoardMask[playerToIndex(turn)].xorMask(num1Index,num1Mask);
     Piece p0=getPieceAt(from);
     Piece newPiece=promoteWithMask(p0,promoteMask);
     newPiece+=(to-from);
     int num0=getNum(p0);
+    trail.push(&board[from]);
     setBoard(from,PIECE_EMPTY);
+    trail.push(&pieces[num0]);
     setPieceOf(num0,newPiece);
+    trail.push(&board[to]);
     setBoard(to,newPiece);
   }
   

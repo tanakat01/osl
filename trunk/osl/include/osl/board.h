@@ -198,6 +198,10 @@ inline void set(BitXmask& mask,const int x){
   mask=static_cast<BitXmask>(static_cast<int>(mask)|(1<<x));
 }
 
+inline unsigned int *addr(BitXmask& mask,const int x){
+  return static_cast<unsigned int *>(&mask);
+}
+
 inline void clear(BitXmask& mask,const int x){
   mask=static_cast<BitXmask>(static_cast<int>(mask)& ~(1<<x));
 }
@@ -217,6 +221,10 @@ inline void set(BitXmask1& mask,const int x){
   mask=static_cast<BitXmask1>(static_cast<int>(mask)|(1<<x));
 }
 
+inline unsigned int *addr(BitXmask1& mask,const int x){
+  return static_cast<unsigned int *>(&mask);
+}
+
 inline void clear(BitXmask1& mask,const int x){
   mask=static_cast<BitXmask1>(static_cast<int>(mask)& ~(1<<x));
 }
@@ -229,6 +237,7 @@ template<typename Xmask>
 inline void setPos(Xmask& mask,const Position pos){
   set(mask,getX(pos));
 }
+
 
 template<typename Xmask>
 inline void clearPos(Xmask& mask,const Position pos){
@@ -250,6 +259,10 @@ class WordXmask{
     assert(0<= index && index<10);
     mask[index]=value;
   }
+  unsigned int *addr(int index,int value){ 
+    assert(0<= index && index<10);
+    return static_cast<unsigned int *>(&mask[index]);
+  }
 };
 
 inline void clearAll(WordXmask& mask){
@@ -259,6 +272,10 @@ inline void clearAll(WordXmask& mask){
 
 inline void set(WordXmask& mask,const int x){
   mask.set(x,1);
+}
+
+inline unsigned int *addr(WordXmask& mask,const int x){
+  return mask.addr(x);
 }
 
 inline void clear(WordXmask& mask,const int x){
@@ -281,6 +298,10 @@ class ByteXmask{
     assert(0<= index && index<10);
     mask[index]=value;
   }
+  unsigned int *addr(int index,char value){ 
+    assert(0<= index && index<10);
+    return static_cast<unsigned int *>(static_cast<unsigned int>(&mask[index])& ~3);
+  }
 };
 
 inline void clearAll(ByteXmask& mask){
@@ -290,6 +311,10 @@ inline void clearAll(ByteXmask& mask){
 
 inline void set(ByteXmask& mask,const int x){
   mask.set(x,1);
+}
+
+inline unsigned int *addr(WordXmask& mask,const int x){
+  return mask.addr(x);
 }
 
 inline void clear(ByteXmask& mask,const int x){
