@@ -252,7 +252,7 @@ examineMoves(const char *categoryName,
       if ((moves.size() > 30) && base_t::table->isVerbose())
       {
 	std::cerr << currentVal << " ";
-	csaString(std::cerr, p->getMove());
+	csaShow(std::cerr, p->getMove());
 	std::cerr << "\n";
       }
     }
