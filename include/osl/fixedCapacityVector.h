@@ -44,6 +44,13 @@ namespace osl
       assert(i < Capacity);
       return elements[i];
     }
+    /**
+     * この操作をおこなうとuniqueではなくなる
+     */
+    void replace(size_t i,T const& element){
+      assert(i < Capacity);
+      elements[i]=element;
+    }
 
     typedef const T* const_iterator;
     const_iterator begin() const { return &elements[0]; }
