@@ -83,18 +83,20 @@ void qsearch(const char *filename)
   HashEffectState state(rec.getInitialState());
   const vector<osl::Move> moves=rec.getMoves();
 
-  typedef QuiescenceSearch<HashEffectState,PieceEval> qsearch_t;
+  typedef QuiescenceSearch<PieceEval> qsearch_t;
 
   SimpleHashTable table(100000,depth,verbose);
   SimpleHashTable nulltable(0,0,false);
+  SearchStateCore::checkmate_t  checkmate_searcher;
+  SearchStateCore core(state, checkmate_searcher);
   PieceEval ev(state);
   size_t i=0;
   while (true)
   {
     if (i >= skip_first)
     {
-      qsearch_t qs(state, table);
-      qsearch_t qsnull(state, nulltable);
+      qsearch_t qs(core, table);
+      qsearch_t qsnull(core, nulltable);
       const Move last_move = (i > 0) ? moves[i-1] : Move::PASS(alt(moves[0].player()));
       if (verbose)
 	std::cerr << i << " " << last_move << "\n";
