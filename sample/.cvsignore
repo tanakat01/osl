@@ -1,3 +1,6 @@
 checkstat
 generatorstat
 pairstat
+quiescencestat
+quiescencestat.dot
+timer

@@ -2,6 +2,7 @@
 #define _MTDF_TCC
 #include "osl/search/shouldPromoteCut.h"
 #include "osl/category/categoryListUtil.h"
+#include <stdexcept>
 #include <iostream>
 /* ------------------------------------------------------------------------- */
 /*	Constructors							     */
@@ -13,7 +14,8 @@ MTDF(State const& s, Table& t, const Recorder& r)
   : base_t(r, &t), state(s), 
     checkmateSearcher(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, 
 		      base_t::table->isVerbose()),
-    moveTester(s, checkmateSearcher, history, &t, r)
+    moveTester(s, checkmateSearcher, history, &t, r),
+    timer(60)
 {
   setInitialGuess();
 }
@@ -30,32 +32,55 @@ osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 osl::Move osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
 computeBestMoveIteratively(int limit, Move lastMove, const int step, 
-			   const int initialLimit, int nodeLimit)
+			   const int initialLimit, int nodeLimit, 
+			   const RealTime& timer)
 {
+  this->timer = timer;
   base_t::recorder.resetNodeCount();
   int limitIterative=initialLimit;
-  while (limitIterative < limit)
+  Move bestMove = MOVE_INVALID;
+  try
   {
-    if (base_t::table->isVerbose())
-      std::cerr << "iteration " << limitIterative << "\n";
-    const Move bestMove = computeBestMove(limitIterative,lastMove);
-#ifndef DONT_USE_CHECKMATE
-    base_t::recorder.checkMateStatus(checkmateSearcher.black().getTotalNodeCount());
-    base_t::recorder.checkMateStatus(checkmateSearcher.white().getTotalNodeCount());
-#endif
-    // depth を 200 増やすと8倍くらいになるだろうという読み
-    // 終盤は20倍になることもある
-    if (base_t::recorder.currentNodeCount() *8 > nodeLimit)
+    while (limitIterative < limit)
     {
       if (base_t::table->isVerbose())
-	std::cerr << "iteration stop\n";
-      return bestMove;
+	std::cerr << "iteration " << limitIterative 
+		  << " " << timer.getTimeLeftApprox() << " left\n";
+      bestMove = computeBestMove(limitIterative,lastMove,timer);
+#ifndef DONT_USE_CHECKMATE
+      base_t::recorder.checkMateStatus(checkmateSearcher.black().getTotalNodeCount());
+      base_t::recorder.checkMateStatus(checkmateSearcher.white().getTotalNodeCount());
+#endif
+      // depth を 200 増やすと8倍くらいになるだろうという読み
+      // 終盤は20倍になることもある
+      if (base_t::recorder.currentNodeCount() *8 > nodeLimit)
+      {
+	if (base_t::table->isVerbose())
+	  std::cerr << "iteration stop\n";
+	return bestMove;
+      }
+      limitIterative += step;
     }
-    limitIterative += step;
+    if (base_t::table->isVerbose())
+      std::cerr << "final iteration " << limit
+		<< " " << timer.getTimeLeftApprox() << " left\n";
+    return computeBestMove(limit,lastMove,timer);
   }
-  if (base_t::table->isVerbose())
-    std::cerr << "go to final iteration\n";
-  return computeBestMove(limit,lastMove);
+  catch (NoMoreTime&)
+  {
+    std::cerr << "time limit over\n";
+    return bestMove;
+  }
+  catch (std::exception& e)
+  {
+    std::cerr << "std exception " << e.what() << "\n";
+    return bestMove;
+  }
+  catch (...)
+  {
+    std::cerr << "unkown exception\n";
+    return bestMove;
+  }
 }
 
 /**
@@ -361,6 +386,9 @@ testMove(const MoveLogProb& move, int& val,
   assert(P == state.getTurn());
   assert(betterThan(P, lastF,maxVal));
   assert(lastF % 2);
+
+  if (! timer.timeLeft())
+    throw NoMoreTime();
 
   val = moveTester.template nullWindowSearch<P>(lastF, move, limit);
   if (betterThan(P, val,maxVal))

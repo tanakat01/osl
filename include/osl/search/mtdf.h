@@ -14,6 +14,7 @@
 #include "osl/category/categoryList.h"
 #include "osl/moveLogProbSet.h"
 #include "osl/moveStack.h"
+#include "osl/real_time.h"
 
 // for ptypeEvalTable in setInitialGuess()
 #include "osl/pieceEval.h"
@@ -54,6 +55,7 @@ namespace osl
       DualCheckMateSearcher<typename State::hash_state_t> checkmateSearcher;
       MoveStack history;
       tester_t moveTester;
+      RealTime timer;
     public:
       explicit MTDF(State const& s, Table& t,
 		    const Recorder& r=Recorder());
@@ -78,8 +80,10 @@ namespace osl
        * 通常呼ばれるメソッド
        * @param limit 1400で最大14手先まで読む
        */
-      Move computeBestMove(int limit,Move lastMove=MOVE_INVALID)
+      Move computeBestMove(int limit,Move lastMove=MOVE_INVALID,
+			   const RealTime& timer=RealTime(60))
       {
+	this->timer = timer;
 	if (lastMove)
 	  history.push(lastMove);
 	Move bestMove;
@@ -102,7 +106,8 @@ namespace osl
 				      Move lastMove=MOVE_INVALID,
 				      const int step=100, 
 				      const int initialLimit=600,
-				      int nodeLimit=1600000);
+				      int nodeLimit=1600000,
+				      const RealTime& timer=RealTime(60));
 
     private:
       // トップレベルの大きな関数
