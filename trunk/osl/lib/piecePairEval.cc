@@ -2,7 +2,12 @@
  */
 #include "osl/piecePairEval.h"
 #include <algorithm>
-#include <fstream>
+#define USE_STDIO
+#ifdef USE_STDIO
+#  include <cstdio>
+#else
+#  include <fstream>
+#endif
 
 namespace osl
 {
@@ -20,6 +25,18 @@ osl::PiecePairEvalTable::~PiecePairEvalTable()
 
 void osl::PiecePairEvalTable::writeInTextFile(const char *filename) const
 {
+#ifdef USE_STDIO
+  assert(maxPairIndex % 2 == 0);
+  FILE *fp = fopen(filename,"w");
+  for (unsigned int i=0; i<maxPairIndex; i+=2)
+  {
+    fprintf(fp, "%d %d ", values[i], values[i+1]);
+    
+    if ((i+1) % 82 == 81)
+      fprintf(fp, "\n");
+  }
+  fclose(fp);
+#else
   std::ofstream os(filename);
   for (unsigned int i=0; i<maxPairIndex; ++i)
   {
@@ -27,6 +44,7 @@ void osl::PiecePairEvalTable::writeInTextFile(const char *filename) const
     if (i % 82 == 81)
       os << '\n';
   }
+#endif
 }
 
 void osl::PiecePairEvalTable::loadFromTextFile(const char *filename) const
@@ -36,16 +54,36 @@ void osl::PiecePairEvalTable::loadFromTextFile(const char *filename) const
   int nonZeroEntries = 0;
   int overTwentyEntries = 10;
   std::cerr << "PiecePairEvalTable loading  " << filename << "\n";
+#ifdef USE_STDIO
+  FILE *fp = fopen(filename,"r");
+  assert(maxPairIndex % 4 == 0);
+  for (unsigned int i=0; i<maxPairIndex; i+=4)
+  {
+    fscanf(fp, "%d %d %d %d",&values[i], &values[i+1], &values[i+2], &values[i+3]);
+  }
+  fclose(fp);
+#else
   std::ifstream is(filename);
   for (unsigned int i=0; i<maxPairIndex; ++i)
   {
     is >> values[i];
+  }
+  if (! is)
+  {
+    std::cerr << "PiecePairEvalTable read error\n";
+    abort();
+  }
+#endif
+
+  for (unsigned int i=0; i<maxPairIndex; ++i)
+  {
     if (values[i])
     {
       int sign = (values[i] >= 0) ? 1 : -1;
       values[i] = sign*std::max(1, static_cast<int>(log(abs(values[i])))); 
     }
     // スケーリングのための統計情報 avarage は必要ないが参考に
+    // piecePairStat に移すべき
     const int absVal = abs(values[i]);
     if (absMax < absVal)
       absMax = absVal;
@@ -58,11 +96,7 @@ void osl::PiecePairEvalTable::loadFromTextFile(const char *filename) const
 	++overTwentyEntries;
     }
   }
-  if (! is)
-  {
-    std::cerr << "PiecePairEvalTable read error\n";
-    abort();
-  }
+
   std::cerr << "absolute max " << absMax << "\n";
   std::cerr << "     average " << average << "\n";
   std::cerr << "   non-zeros " << nonZeroEntries 
