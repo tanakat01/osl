@@ -36,17 +36,30 @@ namespace osl{
    * 2003.4.29 едцФ
    */
   static inline HashKey newHashWithMove(HashKey const& hash,Move move){
+#if 0
+    std::cerr << "hash=" << hash << std::endl;
+#endif
     HashKey ret(hash);
+#if 0
+    std::cerr << "ret=" << ret << std::endl;
+#endif
     Position from=getFrom(move);
     Position to=getTo(move);
     Ptype capturePtype=getCapturePtype(move);
     PtypeO ptypeO=getPtypeO(move);
     PtypeO oldPtypeO=getOldPtypeO(move) ;
-
-    if(capturePtype==PTYPE_EMPTY){
+#if 0
+    std::cerr << "move= " << move << ",from=" << from <<
+      ",to=" << to << ",capturePtype=" << capturePtype << ",ptypeO="
+	      << ptypeO << ",oldPtypeO="<<oldPtypeO << std::endl;
+#endif
+    if(capturePtype!=PTYPE_EMPTY){
       PtypeO capturePtypeO=newPtypeO(alt(getPlayer(move)),capturePtype);
       PtypeO capturedPtypeO=captured(capturePtypeO);
-      
+#if 0      
+      std::cerr << "capturePtypeO= " << capturePtypeO << 
+	",capturedPtypeO=" << capturedPtypeO << std::endl;
+#endif
       hashGenTable.subHashKey(ret,to,capturePtypeO);
       hashGenTable.addHashKey(ret,OFFBOARD,capturedPtypeO);
 
@@ -58,6 +71,9 @@ namespace osl{
       hashGenTable.addHashKey(ret,to,ptypeO);
     }
     ret.xorPlayer();
+#if 0
+    std::cerr << "final ret=" << ret << std::endl;
+#endif
     return ret;
   }
   
