@@ -24,7 +24,75 @@ namespace osl
        */
       class AttackDefense
       {
+	int current_value;
       public:
+	explicit AttackDefense(const SimpleState&);
+	int value() const { return current_value; }
+	void doSimpleMove(const SimpleState& state,
+			  Position from, Position to, int promote_mask)
+	{
+	  const Piece old_piece = state.getPieceOnBoard(from);
+	  if (old_piece.ptype() == KING)
+	  {
+	    updateKingMove(state, from, to);
+	    return;
+	  }
+	  
+	  const PtypeO new_ptypeo 
+	    = promoteWithMask(old_piece.ptypeO(), promote_mask);
+	  const Piece black_king = state.getKingPiece<BLACK>();
+	  const Piece white_king = state.getKingPiece<WHITE>();
+	    
+	  const int inc = valueOf(black_king, white_king, 
+				  new_ptypeo, to);
+	  const int dec = valueOf(black_king, white_king, 
+				  old_piece.ptypeO(), from);
+	  current_value += inc - dec;
+	}
+	void doDropMove(const SimpleState& state, Position to, Ptype ptype)
+	{
+	  assert(ptype != KING);
+	  const Piece black_king = state.getKingPiece<BLACK>();
+	  const Piece white_king = state.getKingPiece<WHITE>();
+	  const PtypeO ptypeo = newPtypeO(state.getTurn(), ptype);
+	  const int inc = valueOf(black_king, white_king, ptypeo, to);
+	  const int dec = valueOf(black_king, white_king, ptypeo, 
+				  Position::STAND());
+	  current_value += inc - dec;
+	}
+	void doCaptureMove(const SimpleState& state, Position from, 
+			   Position to, Piece target, int promote_mask)
+	{
+	  const Piece old_piece = state.getPieceOnBoard(from);
+	  if (old_piece.ptype() == KING)
+	  {
+	    updateKingMove(state, from, to, target);
+	    return;
+	  }
+
+	  const Piece black_king = state.getKingPiece<BLACK>();
+	  const Piece white_king = state.getKingPiece<WHITE>();
+	  const int inc_capture
+	    = valueOf(black_king, white_king, captured(target.ptypeO()), 
+		      Position::STAND());
+	  const int dec_capture
+	    = valueOf(black_king, white_king, target.ptypeO(), to);
+	  current_value += inc_capture - dec_capture;
+
+	  const PtypeO new_ptypeo 
+	    = promoteWithMask(old_piece.ptypeO(), promote_mask);
+	  const int inc 
+	    = valueOf(black_king, white_king, new_ptypeo, to);
+	  const int dec 
+	    = valueOf(black_king, white_king, old_piece.ptypeO(), from);
+	  current_value += inc - dec;
+	}
+      private:
+	void updateKingMove(const SimpleState&, Position from, Position to);
+	void updateKingMove(const SimpleState&, Position from, Position to,
+			    Piece target);
+      public:
+
 	static int valueOf(Piece black_king, Piece white_king,
 			   Piece attacker)
 	{
