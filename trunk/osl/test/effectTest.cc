@@ -43,7 +43,7 @@ void effectTest::testShow(){
   }
 }
 void effectTest::testMove(){
-  EffectState<BitXmask,NumBitmapEffectTable> eState(state);
+  EffectState<BitSimpleState,NumBitmapEffectTable> eState(state);
   std::cout << eState;
   // まずは，simple moveを
   // 先手玉を動かす
@@ -99,7 +99,7 @@ static void testFile(const std::string& fileName){
   Record rec;
   irs.load(&rec);
   BitSimpleState state=rec.getInitialState();
-  EffectState<BitXmask,NumBitmapEffectTable> eState(state);
+  EffectState<BitSimpleState,NumBitmapEffectTable> eState(state);
   std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     Move move=moves[i];
@@ -131,7 +131,9 @@ static void testFileSpeed(const std::string& fileName){
   Record rec;
   irs.load(&rec);
   BitSimpleState state=rec.getInitialState();
-  EffectState<BitXmask,NumBitmapEffectTable> eState(state);
+  EffectState<BitSimpleState,RotBitmap> rState(state);
+  std::cout << rState;
+  EffectState<BitSimpleState,NumBitmapEffectTable> eState(state);
   std::vector<osl::Move> moves=rec.getMoves();
   clock_start();
   for(unsigned int i=0;i<moves.size();i++){
@@ -143,6 +145,7 @@ static void testFileSpeed(const std::string& fileName){
     eState.undoMove(move);
   }
   clock_stop("effect",moves.size()*2);
+
 
   long long dummy[81];
   long long dummy1[81];
