@@ -24,44 +24,44 @@ namespace osl
   public:
     PieceMask() {}
     PieceMask(const PieceMaskBase& base) : PieceMaskBase(base) {}
-    static mask_t numToMask(int num){ 
+    static mask_t numToMask(int num) { 
       return static_cast<mask_t>
 	(static_cast<mask_int_t>(1)<<PieceMask::numToOffset(num)); 
     }
-    void setMask(int index,mask_t val){
+    void setMask(int index,mask_t val) {
       getMask(index)=val;
     }
-    mask_t& getMaskNum(int num){
+    mask_t& getMaskNum(int num) {
       return getMask(numToIndex(num));
     }
-    const mask_t& getMaskNum(int num) const{
+    const mask_t& getMaskNum(int num) const {
       return getMask(numToIndex(num));
     }
-    void xorMask(int index,mask_t val){
+    void xorMask(int index,mask_t val) {
       getMask(index)^=val;
     }
-    bool isSet(int num) const{
+    bool isSet(int num) const {
       return (getMaskNum(num)&numToMask(num))!=(mask_t)0;
     }
-    void setNum(int num){
+    void setNum(int num) {
       getMaskNum(num)|=numToMask(num);
     }
-    void setNum0(int num){
+    void setNum0(int num) {
       getMaskNum(0)|=numToMask(num);
     }
-    void setNum1(int num){
+    void setNum1(int num) {
       getMaskNum(1)|=numToMask(num);
     }
-    void xorNum(int num){
+    void xorNum(int num) {
       getMaskNum(num)^=numToMask(num);
     }
-    void xorNum0(int num){
+    void xorNum0(int num) {
       getMaskNum(0)^=numToMask(num);
     }
-    void xorNum1(int num){
+    void xorNum1(int num) {
       getMaskNum(1)^=numToMask(num);
     }
-    void clearNum(int num){
+    void clearNum(int num) {
       getMaskNum(num)&= ~numToMask(num);
     }
   };

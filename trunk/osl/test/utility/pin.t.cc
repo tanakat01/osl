@@ -1,0 +1,126 @@
+#include "osl/utility/pin.h"
+#include "osl/record/csaString.h"
+
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+
+using namespace osl;
+using namespace osl::utility;
+
+class TemplateTest : public CppUnit::TestFixture 
+{
+  CPPUNIT_TEST_SUITE(TemplateTest);
+  CPPUNIT_TEST(testNoPin);
+  CPPUNIT_TEST(testUp);
+  CPPUNIT_TEST(testDown);
+  CPPUNIT_TEST(testDiagonal);
+  CPPUNIT_TEST_SUITE_END();
+public:
+  void testNoPin() 
+  {
+    {
+      SimpleState state(HIRATE);
+      const PieceMask pins = Pin::make(state, BLACK);
+      CPPUNIT_ASSERT(pins.isEmpty());
+    }
+    {
+      SimpleState state(CsaString(
+			  "P1-KY-KE-GI * +OU * -GI-KE * \n"
+			  "P2 * -HI-KI *  *  * -KI-KA * \n"
+			  "P3-FU-FU-FU-FU+FU-FU-FU-FU-FU\n"
+			  "P4 *  *  *  *  *  *  *  *  * \n"
+			  "P5 *  *  *  * -KY *  *  *  * \n"
+			  "P6 *  *  *  *  *  *  *  *  * \n"
+			  "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+			  "P8 * +KA+KI *  *  * +KI+HI * \n"
+			  "P9+KY+KE+GI * -OU * +GI+KE+KY\n"
+			  "+\n").getInitialState());
+      const PieceMask pins = Pin::make(state, BLACK);
+      CPPUNIT_ASSERT(pins.isEmpty());
+    }
+  }
+  void testUp()
+  {
+    {
+      SimpleState state(CsaString(	
+			  "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+			  "P2 *  *  *  *  *  *  * -KA * \n"
+			  "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+			  "P4 *  *  *  *  *  *  *  *  * \n"
+			  "P5 *  *  *  * -HI *  *  *  * \n"
+			  "P6 *  *  *  *  *  *  *  *  * \n"
+			  "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+			  "P8 * +KA *  *  *  *  * +HI * \n"
+			  "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+			  "+\n").getInitialState());
+      const PieceMask pins = Pin::make(state, BLACK);
+      CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
+      const Piece p57fu = state.getPieceOnBoard(newPosition(5,7));
+      CPPUNIT_ASSERT(pins.isSet(getNum(p57fu)));
+    }
+    {
+      SimpleState state(CsaString(	
+			  "P1-KY-KE-GI-KI-OU-KI-GI-KE * \n"
+			  "P2 * -HI *  *  *  *  * -KA * \n"
+			  "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+			  "P4 *  *  *  *  *  *  *  *  * \n"
+			  "P5 *  *  *  * -KY *  *  *  * \n"
+			  "P6 *  *  *  *  *  *  *  *  * \n"
+			  "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+			  "P8 * +KA *  *  *  *  * +HI * \n"
+			  "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+			  "+\n").getInitialState());
+      const PieceMask pins = Pin::make(state, BLACK);
+      CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
+      const Piece p57fu = state.getPieceOnBoard(newPosition(5,7));
+      CPPUNIT_ASSERT(pins.isSet(getNum(p57fu)));
+    }
+  }
+  void testDown()
+  {
+    {
+      SimpleState state(CsaString(
+			  "P1-KY-KE-GI * +OU * -GI-KE-KY\n"
+			  "P2 *  * -KI *  *  * -KI-KA * \n"
+			  "P3-FU-FU-FU-FU+FU-FU-FU-FU-FU\n"
+			  "P4 *  *  *  *  *  *  *  *  * \n"
+			  "P5 *  *  *  * -HI *  *  *  * \n"
+			  "P6 *  *  *  *  *  *  *  *  * \n"
+			  "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+			  "P8 * +KA+KI *  *  * +KI+HI * \n"
+			  "P9+KY+KE+GI * -OU * +GI+KE+KY\n"
+			  "+\n").getInitialState());
+      const PieceMask pins = Pin::make(state, BLACK);
+      CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
+      const Piece p53fu = state.getPieceOnBoard(newPosition(5,3));
+      CPPUNIT_ASSERT(pins.isSet(getNum(p53fu)));
+    }
+  }
+  void testDiagonal()
+  {
+    {
+      SimpleState state(CsaString(
+			  "P1-KY-KE-GI * -OU * -GI-KE-KY\n"
+			  "P2 * -HI-KI *  *  * -KI-KA * \n"
+			  "P3-FU-FU-FU-FU+FU-FU * -FU-FU\n"
+			  "P4 *  *  *  *  *  * -FU *  * \n"
+			  "P5 *  *  *  *  *  *  *  *  * \n"
+			  "P6 *  *  *  *  *  *  *  *  * \n"
+			  "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+			  "P8 * +OU+KI *  *  * +KI+HI * \n"
+			  "P9+KY+KE+GI * +KA * +GI+KE+KY\n"
+			  "+\n").getInitialState());
+      const PieceMask pins = Pin::make(state, BLACK);
+      CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
+      const Piece pin = state.getPieceOnBoard(newPosition(7,7));
+      CPPUNIT_ASSERT(pins.isSet(getNum(pin)));
+    }
+  }
+};
+
+CPPUNIT_TEST_SUITE_REGISTRATION(TemplateTest);
+
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
