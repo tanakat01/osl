@@ -1,8 +1,8 @@
 #ifndef _PIECE_H
 #define _PIECE_H
 #include "osl/bitOp.h"
-#include "osl/board.h"
 #include "osl/player.h"
+#include "osl/position.h"
 #include "osl/ptype.h"
 #include "osl/loki.h"
 

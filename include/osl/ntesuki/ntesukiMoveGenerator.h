@@ -587,7 +587,7 @@ namespace osl {
 	    {
 	      for (int y = 2; y <= 9; ++y)
 	      {
-		Position pos = newPosition(x,y);
+		Position pos(x,y);
 		Piece p = state.getPieceAt(pos);
 		if (p == Piece::EMPTY())
 		{

@@ -1,8 +1,6 @@
 #ifndef _DIRECTION_H
 #define _DIRECTION_H
-#include "osl/player.h"
-#include "osl/board.h"
-#include "osl/carray.h"
+#include <cassert>
 #include <iosfwd>
 
 namespace osl

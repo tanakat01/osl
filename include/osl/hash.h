@@ -2,7 +2,6 @@
 #define _HASH_H
 
 #include "osl/hashKey.h"
-#include "osl/board.h"
 #include "osl/ptype.h"
 #include "osl/piece.h"
 #include "osl/move.h"

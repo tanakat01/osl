@@ -85,7 +85,7 @@ strToPos(const std::string& str)
   assert(str.size() == 2);
   const int x = str[0] - '0';
   const int y = str[1] - 'a' + 1;
-  return newPosition(x, y);
+  return Position(x, y);
 }
 
 osl::Ptype osl::record::psn::

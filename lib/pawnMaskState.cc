@@ -140,8 +140,8 @@ bool osl::operator==(const PawnMaskState& st1,const PawnMaskState& st2){
   if (st1.pawnMask[1]!=st2.pawnMask[1]) return false;
   for (int y=1;y<=9;y++)
     for (int x=9;x>0;x--){
-      Piece p1=st1.getPieceOnBoard(newPosition(x,y));
-      Piece p2=st2.getPieceOnBoard(newPosition(x,y));
+      Piece p1=st1.getPieceOnBoard(Position(x,y));
+      Piece p2=st2.getPieceOnBoard(Position(x,y));
       if (p1.ptypeO()!=p2.ptypeO()) return false;
     }
   return true;

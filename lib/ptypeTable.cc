@@ -12,7 +12,7 @@ osl::PtypeTable::PtypeTable()
     assert(&effect(newPtypeO(WHITE,ROOK), Offset32(2,8))
 	   == &getEffect(newPtypeO(WHITE,ROOK), Offset32(2,8)));
     assert(getEffect(newPtypeO(BLACK,PPAWN),
-		     Offset32(newPosition(7,1),newPosition(8,1)))
+		     Offset32(Position(7,1),Position(8,1)))
 	   == EffectContent::DIRECT());
   }
 }
@@ -77,7 +77,7 @@ void osl::PtypeTable::init()
   BOOST_STATIC_ASSERT(sizeof(EffectContent) == 4);
   assert(&effect(newPtypeO(WHITE,ROOK), Offset32(2,8))
  	 == &getEffect(newPtypeO(WHITE,ROOK), Offset32(2,8)));
-  assert(getEffect(newPtypeO(BLACK,ROOK), Offset32(-1,8)) == EffectContent::ZERO());
+  assert(! getEffect(newPtypeO(BLACK,ROOK), Offset32(-1,8)).hasEffect());
 
   for(int ptype=PTYPE_MIN;ptype<=PTYPE_MAX;ptype++){
     for(int j=DIRECTION_MIN;j<=DIRECTION_MAX;j++){
@@ -112,7 +112,7 @@ void osl::PtypeTable::init()
 	  effectTable[ptype-PTYPEO_MIN][offset32.index()]=EffectContent::DIRECT();
 	  effectTable[ptype-16-PTYPEO_MIN][(-offset32).index()]=EffectContent::DIRECT();
 
-	  assert(getEffect(newPtypeO(BLACK,ROOK),Offset32(-1,8)) == EffectContent::ZERO());
+	  assert(! getEffect(newPtypeO(BLACK,ROOK),Offset32(-1,8)).hasEffect());
 	}
       }
     }

@@ -11,6 +11,7 @@
 #include "osl/position.h"
 #include "osl/carray.h"
 #include "osl/carray2d.h"
+#include "osl/offset32.h"
 
 namespace osl
 {

@@ -1,17 +1,13 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* bitXmask.cc
  */
 #include "osl/bitXmask.h"
-#include "osl/board.h"
 #include <iostream>
 
 osl::BoardTable::BoardTable(){
   setMask.fill();
   for(int x=9;x>0;x--)
     for(int y=1;y<=9;y++){
-      Position pos=newPosition(x,y);
+      const Position pos(x,y);
       setMask[pos.index()]=1<<x;
     }
 }
@@ -26,3 +22,7 @@ std::ostream& osl::operator<<(std::ostream& os,const BitXmask mask){
 }
 
 /* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

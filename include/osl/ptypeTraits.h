@@ -5,6 +5,7 @@
 
 #include "osl/ptype.h"
 #include "osl/directionTraits.h"
+#include "osl/position.h"
 #include "osl/loki.h"
 #include "osl/mask.h"
 

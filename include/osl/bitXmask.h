@@ -3,7 +3,7 @@
 #ifndef _BITXMASK_H
 #define _BITXMASK_H
 
-#include "osl/board.h"
+#include "osl/position.h"
 #include "osl/carray.h"
 #include <iosfwd>
 

@@ -115,28 +115,28 @@ namespace osl
 	  const Position king = env.state->getKingPosition<WHITE>();
 	  if ((king.x() >= 8) && (king.y() <= 3))
 	  {
-	    if (move.from() == newPosition(9,5))
+	    if (move.from() == Position(9,5))
 	    {
-	      return env.state->getPieceOnBoard(newPosition(9,3)).ptype()
+	      return env.state->getPieceOnBoard(Position(9,3)).ptype()
 		== PAWN;
 	    }
-	    if (move.from() == newPosition(9,6))
+	    if (move.from() == Position(9,6))
 	    {
-	      return env.state->getPieceOnBoard(newPosition(9,4)).ptype()
+	      return env.state->getPieceOnBoard(Position(9,4)).ptype()
 		== PAWN;
 	    }
 	    return false;
 	  }
 	  if ((king.x() <= 2) && (king.y() <= 3))
 	  {
-	    if (move.from() == newPosition(1,5))
+	    if (move.from() == Position(1,5))
 	    {
-	      return env.state->getPieceOnBoard(newPosition(1,3)).ptype()
+	      return env.state->getPieceOnBoard(Position(1,3)).ptype()
 		== PAWN;
 	    }
-	    if (move.from() == newPosition(1,6))
+	    if (move.from() == Position(1,6))
 	    {
-	      return env.state->getPieceOnBoard(newPosition(1,4)).ptype()
+	      return env.state->getPieceOnBoard(Position(1,4)).ptype()
 		== PAWN;
 	    }
 	    return false;
@@ -149,28 +149,28 @@ namespace osl
 	  const Position king = env.state->getKingPosition<BLACK>();
 	  if ((king.x() >= 8) && (king.y() >= 7))
 	  {
-	    if (move.from() == newPosition(9,5))
+	    if (move.from() == Position(9,5))
 	    {
-	      return env.state->getPieceOnBoard(newPosition(9,7)).ptype()
+	      return env.state->getPieceOnBoard(Position(9,7)).ptype()
 		== PAWN;
 	    }
-	    if (move.from() == newPosition(9,4))
+	    if (move.from() == Position(9,4))
 	    {
-	      return env.state->getPieceOnBoard(newPosition(9,6)).ptype()
+	      return env.state->getPieceOnBoard(Position(9,6)).ptype()
 		== PAWN;
 	    }
 	    return false;
 	  }
 	  if ((king.x() <= 2) && (king.y() >= 7))
 	  {
-	    if (move.from() == newPosition(1,5))
+	    if (move.from() == Position(1,5))
 	    {
-	      return env.state->getPieceOnBoard(newPosition(1,7)).ptype()
+	      return env.state->getPieceOnBoard(Position(1,7)).ptype()
 		== PAWN;
 	    }
-	    if (move.from() == newPosition(1,4))
+	    if (move.from() == Position(1,4))
 	    {
-	      return env.state->getPieceOnBoard(newPosition(1,6)).ptype()
+	      return env.state->getPieceOnBoard(Position(1,6)).ptype()
 		== PAWN;
 	    }
 	    return false;

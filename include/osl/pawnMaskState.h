@@ -5,7 +5,6 @@
 
 #include "osl/bitXmask.h"
 #include "osl/direction.h"
-#include "osl/board.h"
 #include "osl/ptype.h"
 #include "osl/piece.h"
 #include "osl/mask.h"

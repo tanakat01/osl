@@ -13,7 +13,7 @@ namespace record
   Position KisenUtils::convertPosition( int pos ){
     assert(1<=pos && pos<=0x51);
     int y=((pos-1)/9)+1, x=((pos-1)%9)+1;
-    return newPosition(x,y);
+    return Position(x,y);
   }
 
   Move KisenUtils::convertMove(SimpleState const& state,int c0,int c1){

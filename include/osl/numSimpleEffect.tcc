@@ -101,7 +101,7 @@ namespace osl
   bool operator==(const NumSimpleEffectTable<State>& et1,const NumSimpleEffectTable<State>& et2){
     for(int y=1;y<=9;y++)
       for(int x=9;x>0;x--){
-	Position pos=newPosition(x,y);
+	Position pos(x,y);
 	if (!(et1.getEffect(pos)==et2.getEffect(pos))) return false;
       }
     return true;
@@ -112,7 +112,7 @@ namespace osl
     os << "EffectPass" << std::endl;
     for(int y=1;y<=9;y++){
       for(int x=9;x>0;x--){
-	Position pos=newPosition(x,y);
+	Position pos(x,y);
 	os << static_cast<unsigned int>(effectTable.getEffectPass(pos)) << " ";
       }
       os << std::endl;
@@ -120,7 +120,7 @@ namespace osl
     os << "Effect" << std::endl;
     for(int y=1;y<=9;y++){
       for(int x=9;x>0;x--){
-	Position pos=newPosition(x,y);
+	Position pos(x,y);
 	os << effectTable.getEffect(pos) << " ";
       }
       os << std::endl;
@@ -237,7 +237,7 @@ namespace osl
 	for(int y=1;y<=9;y++)
 	  for(int x=9;x>0;x--)
 	  {
-	    Position pos=newPosition(x,y);
+	    Position pos(x,y);
 	    if (!(effects1.getEffect(pos)==effects.getEffect(pos)))
 	    {
 	      std::cerr << pos << ",real=" << effects.getEffect(pos) << ",ideal=" << effects1.getEffect(pos) << std::endl;
@@ -256,7 +256,7 @@ namespace osl
     for(int y=1;y<=9;y++){
       os << 'P' << y;  
       for(int x=9;x>0;x--){
-	Position pos=newPosition(x,y);
+	Position pos(x,y);
 	os << record::csa::show(state.getPieceAt(pos)) << state.getEffect(pos);
       }
       os << std::endl;

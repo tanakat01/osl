@@ -1,10 +1,7 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* positionCompressor.cc
  */
 #include "osl/positionCompressor.h"
-#include "osl/board.h"
+#include "osl/position.h"
 #include <algorithm>
 namespace osl
 {
@@ -22,7 +19,7 @@ namespace osl
       {
 	for (int y=1; y<=9; ++y)
 	{
-	  positionToIndex[newPosition(x,y).index()] = cur++;
+	  positionToIndex[Position(x,y).index()] = cur++;
 	}
       }
       assert(cur == 82);

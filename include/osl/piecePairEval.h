@@ -4,7 +4,6 @@
 #define _PIECE_PAIR_EVAL_H
 
 #include "osl/piece.h"
-#include "osl/board.h"
 #include "osl/move.h"
 #include "osl/evalTraits.h"
 #include "osl/positionCompressor.h"
@@ -288,7 +287,7 @@ void osl::PiecePairEvalTable::forEachRelation(F f)
   {
     for (int y=1; y<=9; ++y)
     {
-      const Position pos1 = newPosition(x,y);
+      const Position pos1(x,y);
       for (int ptype=PPAWN; ptype<=PTYPE_MAX; ++ptype)
       {
 	const Ptype p1 = static_cast<Ptype>(ptype);
@@ -303,7 +302,7 @@ void osl::PiecePairEvalTable::forEachRelation(F f)
 	{
 	  for (int y2=((x2 == x) ? y+1 : 1); y2<=9; ++y2)
 	  {
-	    const Position pos2 = newPosition(x2,y2);
+	    const Position pos2(x2,y2);
 	    
 	    for (int ptype2=PPAWN; ptype2<=PTYPE_MAX; ++ptype2)
 	    {
