@@ -33,7 +33,6 @@ namespace osl{
     };
     return os << names[static_cast<int>(d)];
   }
-
 }
 
 void osl::DirectionTable::setDirections(Offset offset,Direction dir){
@@ -76,3 +75,4 @@ void osl::DirectionTable::init(){
 osl::DirectionTable::DirectionTable(){
     init();
 }
+

@@ -50,6 +50,7 @@ CXXFLAGS =  $(PROF) $(INCLUDES)
 all : testBoard testSearch testAll
 
 BOARD_OBJS = generateAllMovesTest.o generateAddEffectMovesTest.o \
+	generateAddEffectMovesWithoutEffectTest.o \
 	generateEscapeMovesTest.o boardTest.o ptypeTest.o \
 	moveSorterTest.o playerTest.o pieceTest.o \
 	mtdfRecorderTest.o simpleHashTableTest.o tableUtilTest.o \

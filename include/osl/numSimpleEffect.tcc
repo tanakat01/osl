@@ -18,7 +18,7 @@ namespace osl
       assert(getPtype(p1)!=PPAWN);
       Position pos1=getPosition(p1);
       Direction dir0=directionTable.getLongDirection(pos-pos1);
-      Offset offset0=DirectionTable::getOffset(dir0);
+      Offset offset0=directionTable.getOffsetForBlack(dir0);
       assert(offset0!=0);
       int mask4Long=(1<<(num32+8));
       Position pos2=pos+offset0;

@@ -322,10 +322,13 @@ namespace osl {
     /**
      * 利きがある時に1つだけpieceを返す
      * ない時はPIECE_EMPTYを返す
+     * @param P(template) 攻撃側
+     * @param p ターゲットの位置
      */
-    Piece hasEffectPiece(Player player,Position p) const{
-      assert(hasEffectBy(player,p));
-      const PieceMask& onBoardMask=getOnBoardMask(player);
+    template<Player P> 
+    Piece hasEffectPiece(Position p) const{
+      assert(hasEffectBy(P,p));
+      const PieceMask& onBoardMask=getOnBoardMask(P);
       unsigned int mask0=onBoardMask.getMask(0);
       NumBitmapEffect effect=effects.getEffect(p);
       mask0&=effect.getMask(0);
@@ -345,6 +348,10 @@ namespace osl {
 	  return PIECE_EMPTY;
 	}
       }
+    }
+    Piece hasEffectPiece(Player pl,Position pos) const{
+      if(pl==BLACK) return hasEffectPiece<BLACK>(pos);
+      else return hasEffectPiece<WHITE>(pos);
     }
     /**
      * @param P 攻撃側
