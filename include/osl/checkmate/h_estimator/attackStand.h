@@ -3,6 +3,7 @@
 #ifndef _CHECKMATE_ATTACKSTAND_H
 #define _CHECKMATE_ATTACKSTAND_H
 
+#include "osl/checkmate/h_estimator/functions.h"
 #include "osl/pieceStand.h"
 #include "osl/move.h"
 #include <iosfwd>
@@ -20,12 +21,12 @@ namespace osl
 	double weights[PTYPE_MAX];
 	StandWeight();
 	void readText(std::istream&);
-	double value(Ptype ptype, PieceStand stand)
+	double value(Ptype ptype, PieceStand stand) const
 	{
 	  assert(isBasic(ptype));
 	  return weights[ptype] * stand.get(ptype);
 	}
-	double eval(PieceStand stand)
+	double eval(PieceStand stand) const
 	{
 	  double result = 0;
 	  result += value(GOLD, stand);
@@ -68,35 +69,35 @@ namespace osl
 	}
       };
       /**
-       * 1枚目の持駒にボーナスのある重み.
+       * 有無のみを評価
        */
-      struct StandWeightFirstPieceBonus
+      struct StandBinaryWeight
       {
-	StandWeight normalWeights;
-	double firstPieceBonus[PTYPE_MAX];
-	StandWeightFirstPieceBonus();
+	double weights[PTYPE_MAX];
+	StandBinaryWeight();
 	void readText(std::istream&);
-	double bonus(Ptype ptype, PieceStand stand)
+	double value(Ptype ptype, PieceStand stand)
 	{
 	  assert(isBasic(ptype));
-	  return stand.get(ptype) ? firstPieceBonus[ptype] : 0.0;
+	  return stand.get(ptype) ? weights[ptype] : 0.0;
 	}
 	double eval(PieceStand stand)
 	{
-	  double result = normalWeights.eval(stand);
-	  result += bonus(GOLD, stand);
-	  result += bonus(PAWN, stand);
-	  result += bonus(LANCE, stand);
-	  result += bonus(KNIGHT, stand);
-	  result += bonus(SILVER, stand);
-	  result += bonus(BISHOP, stand);
-	  result += bonus(ROOK, stand);
+	  double result = 0.0;
+	  result += value(GOLD, stand);
+	  result += value(PAWN, stand);
+	  result += value(LANCE, stand);
+	  result += value(KNIGHT, stand);
+	  result += value(SILVER, stand);
+	  result += value(BISHOP, stand);
+	  result += value(ROOK, stand);
 	  return result;
 	}
       };
 
       /**
        * 攻方の持駒による予想用template.
+       * AttackStand と AttackStandFirstPieceImportance の共通部分.
        * TODO: 持駒はstateと一緒にincremental に更新するほうが速いだろう．
        */
       template <class Weight>
@@ -123,6 +124,14 @@ namespace osl
 	  proofNumber = proofWeights.eval(stand);
 	  disProofNumber = disproofWeights.eval(stand);
 	}
+	static void readProof(std::istream& is)
+	{
+	  proofWeights.readText(is);
+	}
+	static void readDisproof(std::istream& is)
+	{
+	  disproofWeights.readText(is);
+	}
       };
       template <class Weight> Weight StandEval<Weight>::proofWeights;
       template <class Weight> Weight StandEval<Weight>::disproofWeights;
@@ -133,9 +142,14 @@ namespace osl
       typedef StandEval<StandWeight> AttackStand;
 
       /**
+       * 攻方の持駒の有無による予想.
+       */
+      typedef StandEval<StandBinaryWeight> AttackBinaryStand;
+
+      /**
        * 攻方の持駒の枚数とあるかないかを重視した予想.
        */
-      typedef StandEval<StandWeightFirstPieceBonus>
+      typedef Sum<AttackBinaryStand, AttackStand> 
       AttackStandFirstPieceImportance;
     } // namespace h_estimator
   } // namespace checkmate
