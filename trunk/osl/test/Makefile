@@ -51,7 +51,7 @@ OBJS = testAll.o generateAllMovesTest.o boardTest.o ptypeTest.o playerTest.o pie
 	moveSorterTest.o \
 	captureCheckMoveGenTest.o mtdfCaptureCheckTest.o mtdfCaptureCheckTableTest.o \
 	mtdfCaptureCheckIDTest.o kingEscapeMovesTest.o piecePairEvalTest.o
-
+# piecePairMtdfIDTest.o
 # checkmateSearcherTest.o 
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))

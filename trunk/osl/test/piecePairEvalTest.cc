@@ -1,5 +1,6 @@
 /* piecePairEvalTest.cc
  */
+#include "recursiveDoUndoMove.h"
 #include "osl/piecePairEval.h"
 #include "osl/piecePairEval.tcc"
 #include "osl/csaString.h"
@@ -16,9 +17,10 @@ class piecePairEvalTest : public CppUnit::TestFixture {
   CPPUNIT_TEST(testUniqIndex);
   CPPUNIT_TEST(testIndex);
   CPPUNIT_TEST(testLoad);
-  // testEval は testLoad の後にテストすること
+  // testEval 以降は testLoad の後にテストすること
   CPPUNIT_TEST(testEval);
   CPPUNIT_TEST(testConsistent);
+  CPPUNIT_TEST(testDoUndoMove);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testUniqIndex();
@@ -26,43 +28,13 @@ public:
   void testLoad();
   void testEval();
   void testConsistent();
+  void testDoUndoMove();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(piecePairEvalTest);
 
 using namespace osl;
 
-
-void piecePairEvalTest::testConsistent(){
-  extern bool isShortTest;
-  std::ifstream ifs("./kifdat/FILES");
-  std::string fileName;
-  for(int i=0;i<(isShortTest ? 100 : 10) && (ifs >> fileName) ; i++){
-    if(fileName == "") 
-      break;
-    fileName = "./kifdat/" + fileName;
-
-    Record rec=CsaFile(fileName).getRecord();
-    BitSimpleState state=rec.getInitialState();
-    NumEffectState neState(state);
-    HashEffectState hState(neState);
-    PairEvalHashEffectState eState(hState);
-    std::vector<osl::Move> moves=rec.getMoves();
-    for(unsigned int i=0;i<moves.size();i++){
-      Move move=moves[i];
-      eState.doMove(move);
-      CPPUNIT_ASSERT( eState.isConsistent(true) 
-		      || (std::cout << eState << move << std::endl,0)
-	);
-    }
-    for(int i=(int)(moves.size()-1);i>=0;i--){
-      Move move=moves[i];
-      eState.undoMove(move);
-      CPPUNIT_ASSERT(eState.isConsistent() 
-		     || (std::cout << eState << move << std::endl,0));
-    }
-  }
-}
 
 void piecePairEvalTest::testEval()
 {
@@ -284,6 +256,68 @@ void piecePairEvalTest::testIndex()
 #endif
 }
 
+
+
+void piecePairEvalTest::testConsistent(){
+  extern bool isShortTest;
+  std::ifstream ifs("./kifdat/FILES");
+  std::string fileName;
+  for(int i=0;i<(isShortTest ? 100 : 10) && (ifs >> fileName) ; i++){
+    if(fileName == "") 
+      break;
+    fileName = "./kifdat/" + fileName;
+
+    Record rec=CsaFile(fileName).getRecord();
+    BitSimpleState state=rec.getInitialState();
+    NumEffectState neState(state);
+    HashEffectState hState(neState);
+    PairEvalHashEffectState eState(hState);
+    std::vector<osl::Move> moves=rec.getMoves();
+    for(unsigned int i=0;i<moves.size();i++){
+      Move move=moves[i];
+      eState.doMove(move);
+      CPPUNIT_ASSERT( eState.isConsistent(true) 
+		      || (std::cout << eState << move << std::endl,0)
+	);
+    }
+    for(int i=(int)(moves.size()-1);i>=0;i--){
+      Move move=moves[i];
+      eState.undoMove(move);
+      CPPUNIT_ASSERT(eState.isConsistent() 
+		     || (std::cout << eState << move << std::endl,0));
+    }
+  }
+}
+
+void piecePairEvalTest::testDoUndoMove(){
+  extern bool isShortTest;
+  std::ifstream ifs("./kifdat/FILES");
+  int i=0;
+  int count=100;
+  if (isShortTest)
+    count=10;
+  std::string fileName;
+  while((ifs >> fileName) && (++i<count)) {
+    if(fileName == "") 
+      break;
+    if (! isShortTest)
+      std::cerr << fileName << " ";
+
+    CsaFile file("./kifdat/"+fileName);
+    Record rec=file.getRecord();
+    BitSimpleState state=rec.getInitialState();
+    NumEffectState neState(state);
+    HashEffectState hState(neState);
+    PairEvalHashEffectState eState(hState);
+
+    std::vector<osl::Move> moves=rec.getMoves();
+  
+    size_t depth=0;
+    RecursiveDoUndoMove func(&*moves.begin(), &*moves.end(), &depth);
+    ApplyMove::doUndoMove(eState, *moves.begin(), func);
+    CPPUNIT_ASSERT_EQUAL(moves.size(), depth);
+  }
+}
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

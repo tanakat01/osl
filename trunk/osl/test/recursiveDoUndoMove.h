@@ -6,6 +6,7 @@
 #include "osl/position.h"
 #include "osl/applyMove.h"
 #include "osl/move.h"
+#include <cppunit/extensions/HelperMacros.h>
 #include <cstddef>
 namespace osl
 {
