@@ -5,7 +5,7 @@
 
 namespace osl
 {
-  BOOST_STATIC_ASSERT(sizeof(HashKey) >= sizeof(int)*4);
+  BOOST_STATIC_ASSERT(sizeof(HashKey) >= sizeof(int)*6);
   static boost::mt11213b mtRandom;
   const HashGenTable hashGenTable;
 
