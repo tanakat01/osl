@@ -121,7 +121,12 @@ static inline Piece checkUnpromote(Piece piece,int promotep){
   return unpromoteWithMask(piece,promotep<<19);
 }
 
+  /**
+   * promote可能な種類の駒がpromoteしているかどうかをチェックする
+   * @param piece - チェックする駒(金, 王以外)
+   */
 static inline bool isPromoted(Piece piece){
+  assert(getPtype(piece)!=KING && getPtype(piece)!=GOLD);
   return (static_cast<int>(piece)&(1<<19))==0;
 }
 
