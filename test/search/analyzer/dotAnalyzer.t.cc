@@ -22,16 +22,16 @@ public:
   {
     SimpleHashTable table(10,1,false);
     std::stringstream ss;
-    DotAnalyzer analyzer(table,ss);
+    DotAnalyzerAll analyzer(table,ss);
   }
   void testEmpty()
   {
     SimpleHashTable table(10,1,false);
     std::stringstream ss;
     {
-      DotAnalyzer analyzer(table,ss);
+      DotAnalyzerAll analyzer(table,ss);
       HashKey key;
-      analyzer.analyze(key);
+      analyzer.analyze(key,100);
     }
     CPPUNIT_ASSERT_EQUAL(ss.str(),
 			 std::string("digraph OSL_DotAnalyzer {\n}\n"));
