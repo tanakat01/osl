@@ -4,8 +4,8 @@
 #define _PROOFORACLE_H
 
 #include "osl/checkmate/checkHashRecord.h"
+#include "osl/checkmate/checkAssert.h"
 #include <cstddef>
-#include <cassert>
 namespace osl
 {
   namespace checkmate
@@ -21,11 +21,11 @@ namespace osl
       const CheckHashRecord *guide;
       explicit ProofOracleAttack(const CheckHashRecord *g=0) : guide(g)
       {
-	assert((!guide) || isCheckmateSuccess(guide->proofDisProof));
+	check_assert((!guide) || isCheckmateSuccess(guide->proofDisProof));
       }
       Move oracle() 
       {
-	assert(guide);
+	check_assert(guide);
 	return (guide->hasBestMove() ? guide->bestMove->move : MOVE_INVALID);
       }
       inline ProofOracleDefense expandOracle();
@@ -41,13 +41,13 @@ namespace osl
       const CheckHashRecord *guide;
       explicit ProofOracleDefense(const CheckHashRecord *g=0) : guide(g)
       {
-	assert((!guide) || isCheckmateSuccess(guide->proofDisProof));
+	check_assert((!guide) || isCheckmateSuccess(guide->proofDisProof));
       }
       
       /** bestMove の後に受方が defense をしたときのoracle */
       ProofOracleAttack expandOracle(Move defense)
       {
-	assert(guide);
+	check_assert(guide);
 	for (CheckMoveList::const_iterator p=guide->solvedMoves.begin();
 	     p!=guide->solvedMoves.end(); ++p)
 	{
@@ -65,7 +65,7 @@ namespace osl
 
     inline ProofOracleDefense ProofOracleAttack::expandOracle()
     {
-      assert(guide);
+      check_assert(guide);
       return ProofOracleDefense(guide->bestMove->record);
     }
   } // namespace checkmate

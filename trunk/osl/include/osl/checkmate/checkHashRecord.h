@@ -6,6 +6,7 @@
 #include "osl/checkmate/proofDisProof.h"
 #include "osl/checkmate/checkMoveList.h"
 #include "osl/checkmate/checkHashRecordList.h"
+#include "osl/checkmate/checkAssert.h"
 #include "osl/move.h"
 
 /** 定義すると局面の優越関係を記憶し，詰/不詰を伝播させる */
@@ -94,8 +95,8 @@ namespace osl
       unsigned int add(unsigned int a, unsigned int b)
       {
 	const unsigned int result = (useMaxInsteadOfSum) ? std::max(a,b) : a+b;
-	assert(result >= a);
-	assert(result >= b);
+	check_assert(result >= a);
+	check_assert(result >= b);
 	return result;
       }
     private:
@@ -106,7 +107,7 @@ namespace osl
       template <bool Propagate>
       void propagateCheckMate(ProofDisProof pdp)
       {
-	assert(getProof(pdp)==0);
+	check_assert(getProof(pdp)==0);
 	proofDisProof = pdp;
 	if (Propagate && (! moreProvableStates.empty()))
 	  propagateCheckMateRecursive();
@@ -124,7 +125,7 @@ namespace osl
       template <bool Propagate>
       void propagateNoCheckMate(ProofDisProof pdp)
       {
-	assert(getDisProof(pdp)==0);
+	check_assert(getDisProof(pdp)==0);
 	proofDisProof = pdp;
 	if (Propagate && (! lessProvableStates.empty()))
 	  propagateNoCheckMateRecursive();
@@ -142,8 +143,8 @@ namespace osl
       void propagateDisProof(unsigned int disProof);
       void propagateProofDisProof(unsigned int proof, unsigned int disProof)
       {
-	assert(proof < PROOF_LIMIT);
-	assert(disProof < DISPROOF_LIMIT);
+	check_assert(proof < PROOF_LIMIT);
+	check_assert(disProof < DISPROOF_LIMIT);
 	
 	proofDisProof = makeProofDisProof(proof, disProof);
 #ifdef CHECK_PROPAGATE_BY_DOMINANCE
@@ -168,7 +169,7 @@ namespace osl
       /** 親が等しいことを確認 */
       void confirmParent(CheckHashRecord *parent, bool isAttackNode)
       {
-	assert(this->parent && parent);
+	check_assert(this->parent && parent);
 	if (this->parent != parent)
 	{
 	  isConfluence = true;

@@ -111,8 +111,6 @@ namespace osl
   } // namespace checkmate
 } // namespace osl
 
-#define check_assert(x) assert((x) || (CheckMateRecorder::dumpStack(),0))
-
 #endif /* _CHECKMATERECORDER_H */
 // ;;; Local Variables:
 // ;;; mode:c++

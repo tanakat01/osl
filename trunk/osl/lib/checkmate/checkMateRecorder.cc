@@ -178,6 +178,11 @@ void osl::checkmate::CheckMateRecorder::leave(int depth, const char *name,
   stream() << " " << record << "\n" << std::flush;
 }
 
+void osl::checkmate::checkAbort()
+{
+  CheckMateRecorder::dumpStack();
+}
+
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++
