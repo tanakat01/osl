@@ -4,7 +4,8 @@
 #include <sstream>
 #include <iostream>
 
-const osl::Problem osl::problems1[] = {
+const osl::Problem osl::problems1[] = 
+{
   {
     "P1-KY-KE-GI-KI-OU * -GI-KE-KY\n"
     "P2 * -HI *  *  *  * -KI-KA * \n"
@@ -63,6 +64,30 @@ const osl::Problem osl::problems1[] = {
   },
 };
 const int osl::numProblems1 = sizeof(osl::problems1)/sizeof(osl::Problem);
+
+const osl::Problem osl::problems3[] = 
+{
+  {
+    // 無駄な王手をかけずに潔良く投了する
+    // 3手読みが必要
+    "P1 *  *  *  *  *  * -KI-KE-OU\n"
+    "P2 *  *  *  *  *  * -KI-GI-KY\n"
+    "P3 *  *  *  *  *  * -FU * -FU\n"
+    "P4 *  *  *  *  *  *  * -FU * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7-KI-GI *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9+OU *  *  *  *  *  *  *  * \n"
+    "P+00KE\n"
+    "P-00KI00GI00KE00KY\n"
+    "P+00AL\n"
+    "+\n",
+    { "%TORYO", }
+  },
+};
+const int osl::numProblems3 = sizeof(osl::problems3)/sizeof(osl::Problem);
+
 
 //	"P1 *  *  *  *  *  *  *  *  * \n"
 //	"P2 *  *  *  *  *  *  *  *  * \n"

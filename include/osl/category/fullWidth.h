@@ -17,7 +17,7 @@ namespace osl
     {
       static const char *getName() { return "FullWidth"; }
       static const FixedValueTable probTable; // 500;
-      static bool isInCategory(const CategoryEnv&, Move)
+      static bool isInCategory(const CategoryEnv& env, Move)
       {
 	return true;
       }

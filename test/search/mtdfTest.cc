@@ -20,10 +20,7 @@ class MtdfTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testMoveLogProb);
   CPPUNIT_TEST(testProblems1);
   CPPUNIT_TEST(testProblems2);
-#if 0
-  // 取り合いを強化したら重くなったので保留
   CPPUNIT_TEST(testProblems3);
-#endif
   CPPUNIT_TEST_SUITE_END();
 
   void testProblems(SearchRecorder& recorder,
@@ -80,7 +77,6 @@ void MtdfTest::testProblems(SearchRecorder& recorder,
 {
   for (int i=0; i<numProblems; ++i)
   {
-    recorder.setLogMargin(100);
     EvalHashEffectState eState((CsaString(problems[i].state).getInitialState()));
     SimpleHashTable nullTable(0,0,verbose());
     Mtdf mtdfSearcher(eState, nullTable, recorder);
@@ -97,17 +93,24 @@ void MtdfTest::testProblems(SearchRecorder& recorder,
 void MtdfTest::testProblems1()
 {
   osl::SearchRecorder recorder("MtdfTest.testProblems500");
+  recorder.setLogMargin(100);
   testProblems(recorder, problems1, numProblems1, 500);
 }
 void MtdfTest::testProblems2()
 {
   osl::SearchRecorder recorder("MtdfTest.testProblems1000");
+  recorder.setLogMargin(100);
   testProblems(recorder, problems1, numProblems1, 1000);
 }
 void MtdfTest::testProblems3()
 {
   osl::SearchRecorder recorder("MtdfTest.testProblems1500");
+  recorder.setLogMargin(100);
+#if 0
+  // 取り合いを強化したら重くなったので保留
   testProblems(recorder, problems1, numProblems1, 1500);
+#endif
+  testProblems(recorder, problems3, numProblems3, 1500);
 }
 
 

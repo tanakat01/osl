@@ -15,13 +15,14 @@ ifdef DEBUG
 PROF = -w1 -O0  -DDEBUG
 else
 PROF = -w1 -O2 -ipo_c -ipo_obj -unroll8 -DNDEBUG
-# -prof_use
 endif
 LDFLAGS +=  -L/opt/intel/compiler70/ia32/lib
 INCLUDES += -I /usr/local/include
 else
 # gcc
+ifeq ($(USE_GCH),yes)
 GCH_INCLUDES = -I../lib/.gch -Winvalid-pch
+endif
 ifdef DEBUG
 CXXOPTFLAGS ?=  -O0
 PROF = -pipe -Wall $(CPUOPTION) $(CXXOPTFLAGS) -g -DDEBUG 

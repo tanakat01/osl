@@ -20,6 +20,8 @@ namespace osl
   extern const int numProblems1;
 
   // 3手で解けると思われる問題 ...
+  extern const Problem problems3[];
+  extern const int numProblems3;
 }
 
 #endif /* _PROBLEMS_H */

@@ -14,7 +14,6 @@
 
 #include "osl/carray.h"
 #include <cassert>
-
 /** ORACLE を最初に試す */
 #define USE_ORACLE
 
@@ -22,7 +21,8 @@ namespace osl
 {
   namespace checkmate
   {
-    inline size_t limitToCheckCount(size_t limit){
+    inline size_t limitToCheckCount(int limit){
+      assert(limit >= 0);
       extern CArray<size_t,32> limitToCheckCountTable;
       return limitToCheckCountTable[limit>>7];
     }

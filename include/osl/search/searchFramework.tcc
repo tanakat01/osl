@@ -177,6 +177,7 @@ template <osl::Player P, class Policy>
 int osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>::
 searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
 {
+  assert(curLimit < 4096);
   int maxVal=base_t::minusInfty(P);
   const Player Opponent = PlayerTraits<P>::opponent;
   // 自分の番で相手の王に利きがある => 直前の相手の手が非合法手 => 勝ち
@@ -217,8 +218,12 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
     checkMateMax = 1000;
   else if (record && (curDepth() == 3))
     checkMateMax = 200;
-  else if (((rootLimit - curLimit) <= 600) || (curDepth() <= 5))
+  else if ((curLimit > 0) 	// maybe negative here
+	   && (((rootLimit - curLimit) <= 600) || (curDepth() <= 5)))
+  {
+    assert(static_cast<unsigned int>(curLimit) < 4096);
     checkMateMax = checkmate::limitToCheckCount(curLimit);
+  }
 #endif
   bestMove = MoveLogProb();	// invalidate
 

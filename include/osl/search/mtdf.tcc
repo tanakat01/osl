@@ -190,7 +190,6 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
   }
 
   // 全てのカテゴリの手を集める
-  typedef typename State::effect_state_t effect_state_t;
   MoveLogProbSet moveSet;
   const category::CategoryEnv env(&state, limit, &history);
   CategoryListUtil::gatherAllMoves<MoveGenerator>(env, moveSet);
