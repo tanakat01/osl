@@ -135,7 +135,6 @@ void QuiescenceGeneratorTest::testCheck()
 			   "P-00KA00GI00FU00FU00FU00FU00FU00KE\n"
 			   "+\n").getInitialState());
     MoveVector moves;
-    std::cerr << moves;
     QuiescenceGenerator<BLACK>::check(state, moves);
     // 74桂は指してね
     CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size());
