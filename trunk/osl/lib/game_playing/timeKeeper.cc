@@ -11,19 +11,26 @@ struct osl::game_playing::TimeKeeper::Stack
 osl::game_playing::
 TimeKeeper::TimeKeeper() : seconds(new Stack())
 {
-  seconds->push(std::make_pair(1500, 1500));
+  reset(1500, 1500); // default: 25 min
 }
 
 osl::game_playing::
 TimeKeeper::TimeKeeper(int black_time, int white_time) 
   : seconds(new Stack())
 {
-  seconds->push(std::make_pair(black_time, white_time));
+  reset(black_time, white_time);
 }
 
 osl::game_playing::
 TimeKeeper::~TimeKeeper()
 {
+}
+
+void osl::game_playing::
+TimeKeeper::reset(int black_time, int white_time)
+{
+  // clear するまでもないかと
+  seconds->push(std::make_pair(black_time, white_time));
 }
 
 void osl::game_playing::

@@ -3,7 +3,6 @@
 #ifndef GAMEPLAYING_GAMEMANAGER_H
 #define GAMEPLAYING_GAMEMANAGER_H
 #include "osl/move.h"
-#include "osl/csa_time.h"
 #include "osl/carray.h"
 // Sennichite only
 #include "osl/repetitionCounter.h" 
@@ -24,8 +23,6 @@ namespace osl
       CArray<bool,2> computers;
       boost::scoped_ptr<GameState> state;
       CsaLogger& logger;
-      /** 後でTimeKeeperに統合予定 */
-      CsaTime csa_time;
       TimeKeeper time_keeper;
       
       ComputerPlayer *player(Player turn) const
@@ -40,6 +37,7 @@ namespace osl
       GameManager(ComputerPlayer *black, ComputerPlayer *white, CsaLogger& l);
       virtual ~GameManager();
       void load(const char *csa_filename, bool verbose=false);
+      void setTimeLeft(int black_time, int white_time);
 
       void setComputerPlayer(Player turn, bool is_computer)
       {

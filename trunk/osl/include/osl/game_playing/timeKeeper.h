@@ -18,6 +18,8 @@ namespace osl
       TimeKeeper(int black_time, int white_time);
       ~TimeKeeper();
 
+      void reset(int black_time, int white_time);
+
       void pushMove(Player, int seconds);
       void popMove();
       int timeLeft(Player) const;
