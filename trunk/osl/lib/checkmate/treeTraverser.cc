@@ -193,7 +193,7 @@ ProofTreeTraverser::andNode(Move, const CheckHashRecord *record,
       writer.writeln("UNEXAMINED move!");
       writer.showMove(record, *p);
       writer.writeln("possible BUG\n");
-      throw CorruptCheckTable(record, "unexamined move in and-node");
+      throw CorruptCheckTable(record, "unexamined move in proof and-node");
     }
 
     const TwinEntry *loopInNextMove = p->findLoop(path);
@@ -378,10 +378,12 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
 	csaShow(std::cerr, p->move);
 	std::cerr << "\nUnexamined move?\n";
 	record->dump();
+	if (p->record)
+	  p->record->dump();
 	writer.writeln("UNEXAMINED move!");
 	writer.showMove(record, *p);
 	writer.writeln("possible BUG\n");
-	throw CorruptCheckTable(record, "unexamined move in and-node");
+	throw CorruptCheckTable(record, "unexamined move in disproof and-node");
       }
     }
 
