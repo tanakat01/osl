@@ -77,7 +77,7 @@ namespace osl
 	  return false;
 	// 玉以外の駒で取れない
 	if (state.hasMultipleEffectBy(Opponent, to))
-	  return false;
+	  return false;		// BUG!: 他の駒で取れても，玉が素抜きになればだめ
 	// どこにも逃げられない
 	if (canEscape(state, kingPosition, UL, to))
 	  return false;
