@@ -97,7 +97,7 @@ namespace osl
       /** (private) */
       template <Player P>
       bool alphaBetaSearch(const SearchMove& move, AlphaBetaWindow& window, 
-			   int& baseVal, SearchMove& best_move);
+			   int& base_value, SearchMove& best_move);
       /** (private) 
        * 注意: nullWindow は破壊される
        */

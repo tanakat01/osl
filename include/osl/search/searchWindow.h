@@ -79,7 +79,7 @@ namespace osl
       int beta()  const { return value; }
     };
 
-    template <Player P, class EvalBase, bool bestMoveExtension=false>
+    template <Player P, class EvalBase, bool best_move_extension>
     struct NullWindowUtil
     {
       typedef typename EvalBase::eval_t eval_t;
@@ -87,7 +87,7 @@ namespace osl
        * Record と比べて cut できるかどうかを判定する.
        * @return cut できるかどうか
        * @param val cut 出来る場合は upper/lower bound が入る
-       * @param bestMoveExtension 真の場合，window を越えていても
+       * @param best_move_extension 真の場合，window を越えていても
        *   かなり深く読んだ結果でないと cut しない．一度同じ深さで探索した手を，
        *   これから読む手の確率を高くとることで延長する時に使用するため
        */
@@ -97,7 +97,7 @@ namespace osl
 			 NullWindow w,
 			 int& val, const Recorder& recorder)
       {
-	const int lookUpLimit = (bestMoveExtension ? limit + 200 : limit);
+	const int lookUpLimit = (best_move_extension ? limit + 200 : limit);
 	int table_value;
 	if (record.template hasGreaterLowerBound<P>
 	    (lookUpLimit, w.beta(), table_value))

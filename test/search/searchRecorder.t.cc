@@ -19,6 +19,9 @@ using namespace osl;
 
 void SearchRecorderTest::testWrite()
 {
+  extern bool isShortTest;
+  const bool verbose = ! isShortTest;
+
   SearchRecorder recorder("SearchRecorderTest.log");
   MoveLogProb m(Move(Position(6,5),Position(2,1),PBISHOP,KNIGHT,true,BLACK),
 		7777777);
@@ -27,7 +30,7 @@ void SearchRecorderTest::testWrite()
   recorder.recordTopLevelLowFail(m, 333);
   recorder.recordTopLevelHighFail(m, 444);
   recorder.startSearch(555);
-  recorder.finishSearch(m.getMove(), 1.0, true);
+  recorder.finishSearch(m.getMove(), 1.0, verbose);
 }
 
 // ;;; Local Variables:
