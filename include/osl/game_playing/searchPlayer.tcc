@@ -2,6 +2,7 @@
  */
 #ifndef GAMEPLAYING_SEARCHPLAYER_TCC
 #define GAMEPLAYING_SEARCHPLAYER_TCC
+#include "osl/category/bigramPosition.h"
 #include "osl/game_playing/mtdfPlayer.h"
 #include "osl/game_playing/gameState.h"
 #include "osl/container/moveStack.h"
@@ -17,6 +18,9 @@ SearchPlayer::searchWithSecondsForThisMove(const GameState& state, Searcher& sea
     throw std::runtime_error("evaluation function not initialized");
   
   const MoveStack& history = state.moveHistory();
+
+  category::BigramHistory::setupTable(state.getInitialState(),
+				      state.state(), history);
   searcher.setHistory(history);
 #ifdef GLOBAL_BIGRAMKILLERMOVE
   searcher.setBigramKillerMove(*bigram_ptr);

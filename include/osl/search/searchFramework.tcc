@@ -473,7 +473,7 @@ checkmate_done:
   // ¥«¥Æ¥´¥ê¤ò½ç¤Ë»î¤¹
   {
     const category::CategoryEnv env(&state(), curLimit(), &history(),
-				    record);
+				    record, curDepth());
     bool cut_occurred;
     category::CategoryFlags& category_cache = 
       record->prepareGenerate(curLimit(), ReSearchLimitMargin);
