@@ -846,8 +846,8 @@ bool osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
 proofBySimulation(const CheckHashRecord *record, const CheckMove& move)
 {
 #ifdef CHECKMATE_DEBUG
-  static stat::Ratio oracleFound("nopromote proof:oracle found"), 
-    proven("nopromote proof:sim success");
+  static stat::Ratio oracleFound("interpose proof:oracle found"), 
+    proven("interpose proof:sim success");
 #endif
   CheckMoveList::const_iterator p=record->moves.begin();
   for (; p!=record->moves.end(); ++p)
