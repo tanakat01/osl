@@ -71,8 +71,8 @@ namespace osl
 			  int limit);
       static const AlphaBetaWindow fullWindow(Player P)
       {
-	return AlphaBetaWindow(base_t::windowMax(alt(P)), 
-			       base_t::windowMax(P));
+	return AlphaBetaWindow(base_t::winThreshold(alt(P)), 
+			       base_t::winThreshold(P));
       }
       int alphaBetaSearch(MoveLogProb& best_move, int limit)
       {
@@ -99,7 +99,7 @@ namespace osl
       bool alphaBetaSearch(const SearchMove& move, AlphaBetaWindow& window, 
 			   int& base_value, SearchMove& best_move);
       /** (private) 
-       * 注意: nullWindow は破壊される
+       * 注意: this->null_window は破壊される
        */
       template <Player P>
       int alphaBetaSearchAfterMove(const SearchMove& move, 

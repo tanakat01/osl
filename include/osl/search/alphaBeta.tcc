@@ -112,9 +112,9 @@ namespace osl
       struct AlphaBetaSearchPolicy
       {
 	AlphaBeta *searcher;
-	mutable AlphaBetaWindow abWindow;	
+	mutable AlphaBetaWindow ab_window;	
 	AlphaBetaSearchPolicy(AlphaBeta *s, AlphaBetaWindow w) 
-	  : searcher(s), abWindow(w) 
+	  : searcher(s), ab_window(w) 
 	{
 	}
 	/** @return cut できるか */
@@ -122,17 +122,17 @@ namespace osl
 			    SearchMove& best_move) const
 	{
 	  return (*searcher).template
-	    alphaBetaSearch<P>(ml, abWindow, max_value, best_move);
+	    alphaBetaSearch<P>(ml, ab_window, max_value, best_move);
 	}
 	static const bool isBestMoveExtension = false;
-	AlphaBetaWindow& window() const { return abWindow; }
+	AlphaBetaWindow& window() const { return ab_window; }
 	template <class Recorder>
 	TableHit isOutOfWindow(Player p, const SimpleHashRecord& record, 
-			   int limit, int& val, const Recorder& recorder) const
+			       int limit, int& val, const Recorder& recorder) const
 	{
 	  assert(P == p);
 	  return AlphaBetaWindowUtil<P,AlphaBeta>::
-	    isOutOfWindow(record, limit, abWindow, val, recorder);
+	    isOutOfWindow(record, limit, ab_window, val, recorder);
 	}
 	void recordToTable(Player p, SimpleHashRecord *record, int limit, 
 			   const SearchMove& best_move, int val) const
@@ -140,11 +140,11 @@ namespace osl
 	  assert(P == p);
 	  assert(record);
 	  assert(limit >= 0);
-	  if (EvalTraits<P>::betterThan(abWindow.beta(), val))
+	  if (EvalTraits<P>::betterThan(ab_window.beta(), val))
 	  {
 	    searcher->recordUpperBound(P, record, limit, best_move, val);
 	  }
-	  if (EvalTraits<P>::betterThan(abWindow.alpha(), val))
+	  if (EvalTraits<P>::betterThan(ab_window.alpha(), val))
 	  {
 	    searcher->recordLowerBound(P, record, limit, best_move, val);
 	  }
@@ -192,8 +192,8 @@ int osl::search::AlphaBeta<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move, int limit)
 {
   assert(P == base_t::state.getTurn());
-  assert(window.alpha() % 2 == 0);
-  assert(window.beta() % 2 == 0);
+  assert(window.alpha() % 2);
+  assert(window.beta() % 2);
   base_t::setRoot(limit);
   assert(base_t::curDepth() == 0);
 
@@ -300,13 +300,13 @@ alphaBetaSearch(const SearchMove& move,
 		AlphaBetaWindow& w, int& base_value, SearchMove& best_move)
 {
   // 引数のbase_value は，low fail の場合でもそれらしい最善手を求めるために必要
-  assert(w.alpha() % 2 == 0);
-  assert(w.beta() % 2 == 0);
+  assert(w.alpha() % 2);
+  assert(w.beta() % 2);
   assert(P == move.getMove().player());
   assert(P == base_t::state.getTurn());
   // std::cerr << P << " " << w.beta() << " " << w.alpha() << "\n";
-  assert(eval::betterThan(P, w.beta(), w.alpha()));
-  assert(! eval::betterThan(P, base_value, w.alpha()));
+  assert(eval::notLessThan(P, w.beta(), w.alpha()));
+  assert(eval::betterThan(P, w.alpha(), base_value));
 
   if (! timer.timeLeft())
     throw misc::NoMoreTime();
@@ -322,8 +322,8 @@ alphaBetaSearch(const SearchMove& move,
     best_move = move;
     if (eval::betterThan(P, value, w.alpha()))
     {
-      w.alpha() = value;
-      if (eval::notLessThan(P, value, w.beta()))
+      w.alpha() = value + EvalTraits<P>::delta;
+      if (eval::betterThan(P, value, w.beta()))
 	return true;
     }
   }
@@ -336,11 +336,11 @@ int osl::search::AlphaBeta<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 alphaBetaSearchAfterMove(const SearchMove& moved, AlphaBetaWindow w,
 			 SearchMove& best_move)
 {
-  assert(w.alpha() % 2 == 0);
-  assert(w.beta() % 2 == 0);
+  assert(w.alpha() % 2);
+  assert(w.beta() % 2);
   assert(alt(P) == base_t::state.getTurn());
   assert(P == moved.getMove().player());
-  assert(eval::betterThan(P, w.beta(), w.alpha()));
+  assert(eval::notLessThan(P, w.beta(), w.alpha()));
 
   const Player Turn = PlayerTraits<P>::opponent;
   typedef null_window::NullWindowSearchPolicy<AlphaBeta,Turn,false>
@@ -348,7 +348,7 @@ alphaBetaSearchAfterMove(const SearchMove& moved, AlphaBetaWindow w,
   typedef alpha_beta::AlphaBetaSearchPolicy<AlphaBeta,Turn>
     ab_policy_t;
 
-  base_t::null_window.alpha() = w.alpha() + eval::delta(P);
+  base_t::null_window.alpha() = w.alpha();
   assert(base_t::null_window.alpha() % 2);
   // null window search
   base_t::recorder.tryMove(moved.moveLogProb(),

@@ -11,15 +11,17 @@ namespace osl
     enum TableHit { NO_HIT, LOWER_HIT, UPPER_HIT };
     struct AlphaBetaWindow
     {
-      int alphaValue, betaValue;
-      explicit AlphaBetaWindow(int a, int b) : alphaValue(a), betaValue(b)
+      int alpha_value, beta_value;
+      explicit AlphaBetaWindow(int a, int b) : alpha_value(a), beta_value(b)
       {
+	assert(a % 2);
+	assert(b % 2);
       }
-      int& alpha() { return alphaValue; }
-      int& beta()  { return betaValue; }
-      int alpha() const { return alphaValue; }
-      int beta()  const { return betaValue; }
-      AlphaBetaWindow flipPlayer() const
+      int& alpha() { return alpha_value; }
+      int& beta()  { return beta_value; }
+      int alpha() const { return alpha_value; }
+      int beta()  const { return beta_value; }
+      const AlphaBetaWindow flipPlayer() const
       {
 	return AlphaBetaWindow(beta(), alpha());
       }
@@ -35,15 +37,16 @@ namespace osl
       template <class Recorder>
       static
       TableHit isOutOfWindow(const SimpleHashRecord& record, int limit, 
-			 AlphaBetaWindow& w, int& val,
-			 const Recorder& recorder) 
+			     AlphaBetaWindow& w, int& val,
+			     const Recorder& recorder) 
       {
 	int table_value;
-	if (record.template hasGreaterLowerBound<P>(limit, w.alpha(), table_value))
+	if (record.template hasGreaterLowerBound<P>(limit, w.alpha(), 
+						    table_value))
 	{
 	  assert(eval::isConsistentValue(table_value));
-	  w.alpha() = table_value;
-	  if (EvalTraits<P>::notLessThan(table_value, w.beta()))
+	  w.alpha() = table_value + EvalTraits<P>::delta;
+	  if (EvalTraits<P>::betterThan(table_value, w.beta()))
 	  {
 	    recorder.tableHitLowerBound(P, table_value, w.beta(), limit);
 	    val = table_value;
@@ -53,8 +56,8 @@ namespace osl
 	if (record.template hasLesserUpperBound<P>(limit, w.beta(), table_value))
 	{
 	  assert(eval::isConsistentValue(table_value));
-	  w.beta() = table_value;
-	  if (EvalTraits<P>::notLessThan(w.alpha(), table_value))
+	  w.beta() = table_value - EvalTraits<P>::delta;
+	  if (EvalTraits<P>::betterThan(w.alpha(), table_value))
 	  {
 	    recorder.tableHitUpperBound(P, table_value, w.alpha(), limit);
 	    val = table_value;
@@ -94,8 +97,8 @@ namespace osl
       template <class Recorder>
       static
       TableHit isOutOfWindow(const SimpleHashRecord& record, int limit, 
-			 NullWindow w,
-			 int& val, const Recorder& recorder)
+			     NullWindow w,
+			     int& val, const Recorder& recorder)
       {
 	const int lookUpLimit = (best_move_extension ? limit + 200 : limit);
 	int table_value;
