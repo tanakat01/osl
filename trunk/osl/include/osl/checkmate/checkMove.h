@@ -20,7 +20,7 @@ namespace osl
 	NoPromote=4,
 	Upward=8,
       };
-      CheckMoveFlags() : flags(0) {}
+      MoveFlags() : flags(0) {}
     };
     struct MoveSelector
     {
@@ -30,7 +30,7 @@ namespace osl
       }
       bool isTarget(MoveFlags flags) const
       {
-	return (mask & flags) == 0;
+	return (mask & flags.flags) == 0;
       }
     };
     
