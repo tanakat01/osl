@@ -159,6 +159,7 @@ namespace osl
 	int getBlackWinCount(int stateIndex);
 	SimpleState getBoard(int stateIndex);
 	int getTotalState() const { return nStates; }
+	int getStartState() const { return startState; }
 	void validate();
       private:
 	void seek(int offset);
