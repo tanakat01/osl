@@ -66,6 +66,10 @@ hashTest: hashTest.cc ../lib/libosl.a
 evalTest: evalTest.cc ../lib/libosl.a
 	$(CXX) $(CXXFLAGS) -DMAIN -o $@ evalTest.cc $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
 
+doAllMovesTest: doAllMovesTest.cc ../lib/libosl.a
+	$(CXX) $(CXXFLAGS) -DMAIN -o $@ doAllMovesTest.cc $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
+
+
 mtdfTest: mtdfTest.cc
 	$(CXX) $(CXXFLAGS) -DMAIN -o $@ mtdfTest.cc $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
 
