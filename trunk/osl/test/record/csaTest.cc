@@ -5,6 +5,7 @@
 #include "osl/doUndoMoveLock.h"
 #include <fstream>
 using namespace osl;
+using namespace osl::record;
 
 CPPUNIT_TEST_SUITE_REGISTRATION(csaTest);
 
@@ -27,6 +28,7 @@ struct posToInt {
     return 1;
   }
 };
+
 
 inline void myStateTest(BitSimpleState& state){
   // std::cout << state << std::endl;

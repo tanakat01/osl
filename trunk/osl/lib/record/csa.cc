@@ -5,7 +5,10 @@
 #include <stdexcept>
 #include <cassert>
 
-namespace osl{
+namespace osl
+{
+  namespace record
+  {
   Player csaCharToPlayer(char c){
     if(c=='+') 
       return BLACK;
@@ -181,7 +184,8 @@ namespace osl{
     return rec.getInitialState();
   }
 
-}
+} // namespace record
+} // namespace osl
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

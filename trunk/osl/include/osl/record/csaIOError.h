@@ -8,13 +8,16 @@
 
 namespace osl
 {
-  struct CsaIOError : public std::runtime_error
+  namespace record
   {
-    CsaIOError(const std::string& w) : std::runtime_error(w)
+    struct CsaIOError : public std::runtime_error
     {
-    }
-  };
-
+      CsaIOError(const std::string& w) : std::runtime_error(w)
+      {
+      }
+    };
+  } // namespace record
+  using record::CsaIOError;
 } // namespace osl
 
 #endif /* _CSAIOERROR_H */

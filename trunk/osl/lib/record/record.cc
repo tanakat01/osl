@@ -4,7 +4,10 @@
 #include <stack>
 #include <iostream>
 
-namespace osl{
+namespace osl
+{
+namespace record
+{
 
   IRecordStream::~IRecordStream(){}
   
@@ -155,6 +158,7 @@ namespace osl{
     return moves;
   }
   
+} // namespace record
 } // namespace osl
 // ;;; Local Variables:
 // ;;; mode:c++

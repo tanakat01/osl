@@ -1,4 +1,4 @@
-#include "osl/record/checkHashTable.h"
+#include "osl/checkmate/checkHashTable.h"
 #include "osl/hashKey.h"
 #include "osl/perfmon.h"
 #include <boost/scoped_ptr.hpp>

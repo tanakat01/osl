@@ -1,7 +1,10 @@
 #include "osl/record/kisen.h"
 #include <iostream>
 
-namespace osl{
+namespace osl
+{
+namespace record
+{
   Position KisenUtils::convertPosition( int pos ){
     assert(1<=pos && pos<=0x51);
     int y=((pos-1)/9)+1, x=((pos-1)%9)+1;
@@ -89,4 +92,5 @@ namespace osl{
     }
     return moves;
   }
-}
+} // namespace record
+} // namespace osl

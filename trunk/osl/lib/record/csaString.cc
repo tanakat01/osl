@@ -9,7 +9,10 @@
 #include <sstream>
 #endif
 
-namespace osl{
+namespace osl
+{
+namespace record
+{
   CsaString::CsaString(const char *recordString) : rec(new Record) {
 #if __GNUC__==2
     std::istrstream 
@@ -31,7 +34,8 @@ namespace osl{
   }
 
 
-}
+} // namespace record
+} // namespace osl
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
