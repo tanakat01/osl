@@ -189,7 +189,9 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
       if (ShouldPromoteCut::canIgnore<P>(ptype, to))
 	continue;
     }
-    
+#ifdef QSEARCH_DEBUG
+    QSearchLog::pushMove(depth, move);
+#endif
     int result;
     QSearchNextMove<QuiescenceSearch,P> 
       helper(result, this, alpha, beta, depth, newEv);
@@ -284,13 +286,18 @@ search(int alpha, int beta, int depth, eval_t ev, Position last_to)
     cur_val = base_t::winValue(alt(P));
   }
 
-  QuiescenceRecord *record = qallocate(table, state, depth-maxDepth);
+  QuiescenceRecord *record = qallocate(table, state, depth-QSearchTraits::MaxDepth);
+  int result;
   if (record)
-    return searchMain<P,true>(record, isKingInCheck, cur_val,
-			      alpha, beta, depth, ev, last_to);
+    result = searchMain<P,true>(record, isKingInCheck, cur_val,
+				alpha, beta, depth, ev, last_to);
   else
-    return searchMain<P,false>(0, isKingInCheck, cur_val,
-			       alpha, beta, depth, ev, last_to);
+    result = searchMain<P,false>(0, isKingInCheck, cur_val,
+				 alpha, beta, depth, ev, last_to);
+#ifdef QSEARCH_DEBUG
+  QSearchLog::node(depth, cur_val, alpha, beta, result);
+#endif
+  return result;
 }
 
 template <class State, class EvalT, class Checkmate>
@@ -355,7 +362,6 @@ searchMain(QuiescenceRecord *record, bool isKingInCheck, int cur_val,
     ratio.add(false);
 #endif
   }
-
   MoveVector moves;
   if (isKingInCheck)
   {
@@ -383,7 +389,7 @@ searchMain(QuiescenceRecord *record, bool isKingInCheck, int cur_val,
     }
     if (has_record)
     {
-      if (EvalTraits<P>::notLessThan(beta, cur_val))
+      if (EvalTraits<P>::betterThan(beta, cur_val))
 	record->setUpperBound(depth, cur_val);
     }
     return cur_val;
@@ -486,7 +492,7 @@ searchMain(QuiescenceRecord *record, bool isKingInCheck, int cur_val,
 
   if (has_record)
   {
-    if (EvalTraits<P>::notLessThan(beta, cur_val))
+    if (EvalTraits<P>::betterThan(beta, cur_val))
       record->setUpperBound(depth, cur_val);
   }
   return cur_val;
@@ -614,7 +620,7 @@ staticValueWithThreat(eval_t ev)
   path.popMove(MOVE_INVALID);
   state.changeTurn();
 
-  const int MonoThreat = 2;
+  const int MonoThreat = 20; //6;
   const int result = (static_value - (static_value - threat1)/MonoThreat);
 
   return result & (~0x1);

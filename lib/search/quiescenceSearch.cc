@@ -2,12 +2,49 @@
 #include "osl/search/quiescenceSearch.tcc"
 #include "osl/checkmate/dualCheckMateSearcher.h"
 #include "osl/compositEval.h"
+#include <fstream>
+#include <iostream>
+#include <boost/scoped_ptr.hpp>
 
 namespace osl
 {
   template class search::QuiescenceSearch<HashEffectState,PieceEval,DualCheckMateSearcher<HashEffectState> >;
   template class search::QuiescenceSearch<HashEffectState,CompositEval,DualCheckMateSearcher<HashEffectState> >;
 }
+
+namespace 
+{
+  boost::scoped_ptr<std::ofstream> os;
+} // anonymous namespace
+
+void osl::search::QSearchLog::
+init(const char *filename)
+{
+  os.reset(new std::ofstream(filename));
+}
+
+void osl::search::QSearchLog::
+close()
+{
+  os.reset();
+}
+
+void osl::search::QSearchLog::
+pushMove(int depth, Move move)
+{
+  if (os)
+    *os << std::string(1+std::max(0,QSearchTraits::MaxDepth-depth), '*') << move << "\n";
+}
+
+void osl::search::QSearchLog::
+node(int depth, int cur_val, int alpha, int beta, int result)
+{
+  if (os)
+    *os << std::string(1+std::max(0,QSearchTraits::MaxDepth-depth), '*')
+	<< cur_val << " " << alpha << " " << beta << " => " << result << "\n";
+};
+
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

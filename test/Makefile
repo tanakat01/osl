@@ -75,7 +75,7 @@ CHECKMATE_OBJS = dualCheckMateSearcherTest.o proofDisProofTest.o \
 	checkmateSearcherPlain.t.o checkmateSearcherDominanceTable.t.o
 # hashBoardEffectCheckmate.t.o
 CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
-	standardMoveGenerator.t.o
+	standardMoveGenerator.t.o defense.t.o
 
 # qualified objects
 Q_SEARCH_OBJS = $(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \

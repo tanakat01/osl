@@ -11,7 +11,7 @@
 #include <iostream>
 #include <cstdio>
 
-template <size_t IndexMax>
+template <int IndexMax>
 osl::category::ProbTable<IndexMax>::
 ProbTable(const char *oslHome, const char *name)
 {
@@ -23,7 +23,7 @@ ProbTable(const char *oslHome, const char *name)
   init(path.c_str());
 }
 
-template <size_t IndexMax>
+template <int IndexMax>
 osl::category::ProbTable<IndexMax>::
 ProbTable()
 {
@@ -31,7 +31,7 @@ ProbTable()
   std::fill(prob.begin(), prob.end(), CategoryTraits::maxProb());
 }
 
-template <size_t IndexMax>
+template <int IndexMax>
 osl::category::ProbTable<IndexMax>::
 ~ProbTable()
 {
@@ -42,7 +42,7 @@ osl::category::ProbTable<IndexMax>::
   }
 }
 
-template <size_t IndexMax>
+template <int IndexMax>
 void osl::category::ProbTable<IndexMax>::
 interpolate()
 {
@@ -56,7 +56,7 @@ interpolate()
   }
 }
 
-template <size_t IndexMax>
+template <int IndexMax>
 void osl::category::ProbTable<IndexMax>::
 init(const char *filename)
 {

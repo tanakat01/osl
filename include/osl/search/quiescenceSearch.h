@@ -26,7 +26,23 @@ namespace osl
 	return std::make_pair(false,false);
       }
     };
-    
+
+    /**
+     * 取り合い探索の記録をとる.
+     * init しない限り記録は残らない
+     */
+    struct QSearchLog
+    {
+      static void pushMove(int depth, Move m);
+      static void node(int depth, int cur_val, int alpha, int beta, int result);
+      static void init(const char *filename);
+      static void close();
+    };
+
+    struct QSearchTraits
+    {
+      enum { MaxDepth = 8 };
+    };
 
     /**
      * 取り合い探索
@@ -47,7 +63,6 @@ namespace osl
       Checkmate *checkmateSearcher;
       PathEncoding path;
     public:
-      static const int maxDepth = 8;
       typedef typename base_t::eval_t eval_t;
       using base_t::isWinValue;
     
@@ -92,7 +107,7 @@ namespace osl
       template <Player P>
       int search(int alpha, int beta, eval_t ev, Position lastTo)
       {
-	return search<P>(alpha, beta, maxDepth, ev, lastTo);
+	return search<P>(alpha, beta, QSearchTraits::MaxDepth, ev, lastTo);
       }
       template <Player P>
       int search(int alpha, int beta, int depth, eval_t ev, Position lastTo);

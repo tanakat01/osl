@@ -95,14 +95,31 @@ void qsearch(const char *filename)
       : state.getKingPosition(alt(state.getTurn()));
     std::cerr << i << " " << lastTo << "\n";
     clock_start();
+    if (verbose)
+    {
+      const char *logfile = "/tmp/q-w-table.log";
+      unlink(logfile);
+      QSearchLog::init(logfile);
+    }
     const int val = qs.search(state.getTurn(), ev, lastTo);
+    if (verbose)
+    {
+      const char *logfile = "/tmp/q-wo-table.log";
+      unlink(logfile);
+      QSearchLog::init(logfile);
+    }
     const int valnull = qsnull.search(state.getTurn(), ev, lastTo);
     totalCycles += clock_stop();
     if (verbose || (valnull != val))
     {
       std::cerr << state << "\n";
-      std::cerr << ev.getVal() << " " << val << " " << valnull << "\n";
-      break;
+      std::cerr << ev.getVal() << " " ;
+      if (! EffectUtil::isKingInCheck(state.getTurn(), state))
+	std::cerr  << ((state.getTurn() == BLACK)
+		       ? qs.staticValueWithThreat<BLACK>(ev) 
+		       : qs.staticValueWithThreat<WHITE>(ev)) << " ";
+      std::cerr << val << " " << valnull << "\n";
+      // break;
     }
     if (i >= moves.size())
       break;
