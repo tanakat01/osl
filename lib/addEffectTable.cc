@@ -121,7 +121,9 @@ namespace osl{
     /**
      * 中で使うテーブルを初期化
      */
+#if 0
     directionTable.init();
+#endif
     /** 
      * まずはクリア
      * carrayでは不要? */
@@ -149,8 +151,6 @@ namespace osl{
       }
     }
   }
-  DirectionTable directionTable;
-  AddEffectTable addEffectTable;
 }
 
 // ;;; Local Variables:

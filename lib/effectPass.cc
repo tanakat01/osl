@@ -1,10 +1,6 @@
 #include "osl/effectPass.h"
 #include <iostream>
 #include <iomanip>
-namespace osl{
-  PtypeOToEffectPass ptypeOToEffectPass;
-}
-
 void osl::PtypeOToEffectPass::init(){
 #if 0
   std::fill(masks.begin(), masks.end(), static_cast<EffectPass>(0));
@@ -12,7 +8,9 @@ void osl::PtypeOToEffectPass::init(){
   masks.clear();
 
   masks[PTYPEO_EMPTY-PTYPEO_MIN]=EFFECT_PASS_EMPTY;
+#if 0
   ptypeTable.init();
+#endif
   for(int pl= -1;pl<=0;pl++){
     Player player=static_cast<Player>(pl);
     int plIndex=playerToIndex(player);

@@ -3,8 +3,6 @@
 
 namespace osl{
 
-  PtypeTable ptypeTable;
-
   std::ostream& operator<<(std::ostream& os,const Ptype ptype){
     return os << ptypeTable.getName(ptype);
   }
