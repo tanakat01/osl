@@ -71,3 +71,64 @@ SparseRegressionMultiplier::dim() const
 }
 
 /* ------------------------------------------------------------------------- */
+// CREATORS
+osl::stat::
+BinarySparseRegressionMultiplier::BinarySparseRegressionMultiplier(size_t dimA)
+    : m_dimA(dimA)
+{
+}
+
+osl::stat::
+BinarySparseRegressionMultiplier::~BinarySparseRegressionMultiplier()
+{
+}
+
+// MANIPULATORS
+// ACCESSORS
+void osl::stat::
+BinarySparseRegressionMultiplier::newIteration() const
+{
+}
+
+void osl::stat::
+BinarySparseRegressionMultiplier::prod(const double *x, double *out) const
+{
+    newIteration();
+    std::fill(&out[0], &out[m_dimA], 0.0);
+
+    boost::scoped_array<size_t> indices(new size_t[m_dimA]);
+    size_t non_zeros;
+    while (getVectorX(non_zeros, &indices[0]))
+    {
+	addProduct(non_zeros, &indices[0], x, out);
+    }
+}
+
+void osl::stat::
+BinarySparseRegressionMultiplier::addProduct(size_t non_zeros,
+				       const size_t *indices, 
+				       const double *x, double *out) const
+{
+    assert(non_zeros <= m_dimA);
+    for (size_t ip=0; ip<non_zeros; ++ip)
+    {
+	const size_t p = indices[ip];
+	// assert(p < m_dimA);
+	out[p] += x[p];
+	for (size_t iq=ip+1; iq<non_zeros; ++iq)
+	{
+	    const size_t q = indices[iq];
+	    // assert(q < m_dimA);
+	    out[p] += x[q];
+	    out[q] += x[p];
+	}
+    }
+}
+
+size_t osl::stat::
+BinarySparseRegressionMultiplier::dim() const
+{
+    return m_dimA;
+}
+
+/* ------------------------------------------------------------------------- */
