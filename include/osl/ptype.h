@@ -439,9 +439,6 @@ namespace osl{
     return static_cast<PtypeO>(static_cast<int>(ptype)-(16&static_cast<int>(player)));
   }
   
-  static inline Player getOwner(PtypeO ptypeO){
-    return static_cast<Player>(static_cast<int>(ptypeO)>>31);
-  }
   
   static inline Ptype getPtype(PtypeO ptypeO){
     return static_cast<Ptype>(static_cast<int>(ptypeO)& 15);
@@ -497,6 +494,11 @@ namespace osl{
   inline bool isPiece(PtypeO ptypeO) {
     assert(isValid(ptypeO));
     return isPiece(getPtype(ptypeO));
+  }
+
+  static inline Player getOwner(PtypeO ptypeO){
+    assert(isPiece(ptypeO));
+    return static_cast<Player>(static_cast<int>(ptypeO)>>31);
   }
   
 
