@@ -88,19 +88,8 @@ namespace osl
       static void generateOpenAttack(const State& state,Position from,Piece p,Action& action,Position to);
 
       template<Player P>
-      static void generateOpenAttack(const State& state,Position from,Piece p,Action& action,Position to,Direction dir){
-	switch(dir){
-	case UL: generateOpenAttack<P,UL>(state,from,p,action,to); break;
-	case U: generateOpenAttack<P,U>(state,from,p,action,to); break;
-	case UR: generateOpenAttack<P,UR>(state,from,p,action,to); break;
-	case L: generateOpenAttack<P,L>(state,from,p,action,to); break;
-	case R: generateOpenAttack<P,L>(state,from,p,action,to); break;
-	case DL: generateOpenAttack<P,UR>(state,from,p,action,to); break;
-	case D: generateOpenAttack<P,U>(state,from,p,action,to); break;
-	case DR: generateOpenAttack<P,UL>(state,from,p,action,to); break;
-	default: assert(0);
-	}
-      }
+      static void generateOpenAttack(const State& state,Position from,Piece p,Action& action,Position to,Direction dir);
+      
       static void 
       generateOpenAttack(Player pl,const State& state,Position from,Piece p,
 			 Action& action,Position to,Direction dir);
