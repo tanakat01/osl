@@ -30,7 +30,9 @@ namespace osl
   int PieceEval::computeValWithMove(State& state,Move move) const{
     Position to=getTo(move);
     if(!state.hasEffectBy(alt(P),to)){
-      return getVal()+diffWithMove(move);
+      const int val = getVal()+diffWithMove(move);
+      assert(isEvalValueConsistent(val));
+      return val;
     }
     state.doMove(move);
     SortedPieces<State> myPieces,opponentPieces;
@@ -73,6 +75,7 @@ namespace osl
       val=betterBy<PlayerTraits<P>::opponent>(val,vals[j*2]);
     }
     state.undoMove(move);
+    assert(isEvalValueConsistent(val));
     return val;
   }
 

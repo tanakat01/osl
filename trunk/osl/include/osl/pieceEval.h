@@ -6,8 +6,10 @@
 #include "osl/piece.h"
 #include "osl/ptype.h"
 #include "osl/move.h"
+#include "osl/evalTraits.h"
 #include <cassert>
 
+// see also pieceEval.tcc
 namespace osl
 {
   template<Ptype T>
@@ -135,7 +137,7 @@ namespace osl
   public:
     template<class State>
     PieceEval(State const& state);
-    int getVal() const{ return val; }
+    int getVal() const{ assert(isEvalValueConsistent(val)); return val; }
     int diffWithMove(Move move) const{
       PtypeO capturePtypeO=newPtypeO(alt(getPlayer(move)),
 				     getCapturePtype(move));
