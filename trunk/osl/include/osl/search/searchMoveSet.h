@@ -13,6 +13,7 @@ namespace osl
     struct SearchMoveSet : public LinearMoveMap<search::SearchMove>
     {
       typedef search::SearchMove SearchMove;
+      ~SearchMoveSet();
       /** 
        * 未登録だったり，実現確率がより高かったら登録する
        * @return 登録したかどうか. 
@@ -28,11 +29,12 @@ namespace osl
 	  if (recorded_move->moveLogProb().getLogProb() 
 	      <= (move.getLogProb() + margin))
 	    return 0;
-	  *recorded_move = SearchMove(move);
+	  *recorded_move = SearchMove(move, recorded_move->record);
 	  return recorded_move;
 	}
 	return insertNoCheck(SearchMove(move));
       }
+      bool isValidAll() const;
     };
 
   } // namespace search

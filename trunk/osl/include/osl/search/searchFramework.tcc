@@ -356,6 +356,7 @@ checkmate_done:
   if (record)
   {
     SearchMoveVector moves;
+    assert(record->moves.isValidAll());
     for (SearchMoveSet::const_iterator p=record->moves.begin(); 
 	 p!=record->moves.end(); ++p)
     {

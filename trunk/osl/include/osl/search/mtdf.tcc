@@ -218,8 +218,8 @@ computeBestMoveOfPlayer(int limit)
   if (best_move_in_table 
       && base_t::validTableMove(state, best_move_in_table->moveLogProb(), limit))
   {
-    SearchMove trying_move=*best_move_in_table;
-    trying_move.setLogProbAtMost(Probabilities::tableMove);
+    SearchMove trying_move = *best_move_in_table;
+    trying_move.setLogProbAtMost(Probabilities::tableMove+3);
 
     int val = base_t::minusInfty(P);
     assert(! eval::isConsistentValue<eval_t>(val));
@@ -227,8 +227,9 @@ computeBestMoveOfPlayer(int limit)
     if (testMove<P>(trying_move, val, currentVal, limit))
     {
       threshold = currentVal + eval::delta(P);
-      assert(! best_move_in_table->getMove().isPass());
-      higher_moves.insert(std::make_pair(currentVal, best_move_in_table));
+      // 千日手対策がまだなのでrecord->bestMoveは上書きされる可能性がある
+      SearchMove *stored_move = move_set.find(trying_move.getMove());
+      higher_moves.insert(std::make_pair(currentVal, stored_move));
     }
     else if (! base_t::isWinValue(alt(P), val))
     {
@@ -257,7 +258,6 @@ computeBestMoveOfPlayer(int limit)
     return retryByLowerF<P>(record, limit, lower_moves, higher_moves);
   }
   // high fail: loop 先頭での threshold の値以上の手を複数確認
-  assert(higher_moves.isValidAll());
   return selectBestMoveByHigherF<P>(record, limit, lower_moves, higher_moves);
 }
 
@@ -283,9 +283,7 @@ examineMoves(const char *category_name,
     if (testMove<P>(**p, val, currentVal, limit))
     {
       threshold = currentVal + eval::delta(P);
-      assert(! (*p)->getMove().isPass());
       higher_moves.insert(std::make_pair(currentVal, *p));
-      assert(higher_moves.isValidAll());
       if ((moves.size() > 30) && base_t::table->isVerbose())
       {
 	std::cerr << currentVal << " ";
@@ -391,10 +389,8 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
   // 効果不明
   triageMovesSpeculatively<P>(higher_moves, limit);
 #endif  
-  assert(higher_moves.isValidAll());
   while (higher_moves.size() > 1)
   {
-    assert(higher_moves.isValidAll());
     if (base_t::table->isVerbose())
       higher_moves.dump(5);
     typename SearchMoveSorter<P>::iterator p = higher_moves.begin();
@@ -412,7 +408,6 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
       threshold = bestValue + eval::delta(P);
 
       const SearchMove *target = p->second;
-      assert(! target->getMove().isPass());
       SearchMove move_to_try = *target;
       if (higher_moves.size() <= 3)
 	move_to_try.setLogProbAtMost(Probabilities::reSearch);
@@ -421,7 +416,6 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
       if (testMove<P>(move_to_try, val, maxVal, limit))
       {
 	bestValue = val;
-	assert(! target->getMove().isPass());
 	next_jobs.insert(std::make_pair(val, target)); // トップ交替
 	if (base_t::isWinValue(P, bestValue))
 	{
@@ -435,7 +429,6 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
   if (base_t::table->isVerbose())
     higher_moves.dump(1);
   const SearchMove *best_move = higher_moves.begin()->second;
-  assert(! best_move->getMove().isPass());
   const int bestValue = higher_moves.begin()->first;
   if (record)
   {

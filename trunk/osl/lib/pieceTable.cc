@@ -1,4 +1,4 @@
-/* piece.cc
+/* pieceTable.cc
  */
 #include "osl/pieceTable.h"
 #include "osl/ptypeTraits.h"

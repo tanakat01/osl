@@ -73,10 +73,10 @@ void moveMapTest::testIteration()
   map.assign(m6261hi100);
   p = map.begin();
   CPPUNIT_ASSERT(p != map.end());
-  CPPUNIT_ASSERT_EQUAL(m61hi200, *p);
+  CPPUNIT_ASSERT_EQUAL(m6261hi100, *p);
   ++p;
   CPPUNIT_ASSERT(p != map.end());
-  CPPUNIT_ASSERT_EQUAL(m6261hi100, *p);
+  CPPUNIT_ASSERT_EQUAL(m61hi200, *p);
   ++p;
   CPPUNIT_ASSERT(p == map.end());
 }

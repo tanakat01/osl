@@ -11,9 +11,9 @@ namespace osl
     {
       enum {
 	defaultProb = 1,
-	reSearch    = 100,
+	reSearch    = 105,
 	killerMove  = 200,
-	tableMove   = 100,
+	tableMove   = 106,
       };
     };
 
