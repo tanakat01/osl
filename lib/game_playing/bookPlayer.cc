@@ -10,6 +10,7 @@ BookPlayer(OpeningBookTracer *b, ComputerPlayer *s)
   : book(b), searcher(s)
 {
 }
+
 osl::game_playing::
 BookPlayer::~BookPlayer()
 {

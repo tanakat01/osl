@@ -21,8 +21,9 @@ namespace osl
     private:
       const moves_t moves;
       stack<int> state_index;
+      bool verbose;
     public:
-      explicit RecordTracer(const moves_t& moves);
+      explicit RecordTracer(const moves_t& moves, bool verbose=false);
       ~RecordTracer();
       void update(Move);
       const Move selectMove() const;
@@ -30,6 +31,10 @@ namespace osl
       int stateIndex() const { return state_index.top(); }
       bool isOutOfBook() const;
       void popMove();
+
+      static const RecordTracer kisenRecord(const char *filename, int id,
+					    unsigned int num_moves,
+					    bool verbose);
     };
   } // namespace game_playing
 } // namespace osl
