@@ -29,6 +29,7 @@ namespace osl
     static void doUndoMove(State& state, Move move, Func f)
     {
       assert(state.getTurn() == getPlayer(move));
+      assert(move && isValid(move));
       Position from=getFrom(move);
       Position to=getTo(move);
       if(from==OFFBOARD){
