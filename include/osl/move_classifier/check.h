@@ -13,10 +13,11 @@ namespace osl
     template <Player P>
     struct Check
     {
-      template<class State>
-      static bool isOpenCheck(const State& state, 
-			      Ptype ptype,Position from,Position to){
-	return KingOpenMove<PlayerTraits<P>::opponent>::isKingOpenMove(state,ptype,from,to);
+      static bool isOpenCheck(const SimpleState& state, 
+			      Ptype ptype,Position from,Position to)
+      {
+	return KingOpenMove<PlayerTraits<P>::opponent>::isKingOpenMove
+	  (state,ptype,from,to);
       }
       /**
        * promote move の時 ptypeはpromote後のもの

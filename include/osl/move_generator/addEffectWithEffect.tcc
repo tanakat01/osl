@@ -87,8 +87,8 @@ namespace osl
 	  if (state.template hasEffectDir<DirectionTraits<Dir>::longDir,P>(from))
 	  {
 	    typedef typename State::simple_board_t simple_board_t;
-	    Open<simple_board_t,Action>::template
-	      generateOpenAttack<P,DirectionTraitsGen<Dir>::primDir>
+	    Open<P>::template
+	      generateOpenAttack<simple_board_t,Action,DirectionTraitsGen<Dir>::primDir>
 	      (state,from,p,action,to);
 	  }
 	}
@@ -113,8 +113,8 @@ namespace osl
 	if (state.template hasEffectDir<DirectionTraits<Dir>::longDir,P>(from))
 	{
 	  typedef typename State::simple_board_t simple_board_t;
-	  Open<simple_board_t,Action>::template 
-	    generateOpenAttack<P,DirectionTraitsGen<Dir>::primDir>
+	  Open<P>::template 
+	    generateOpenAttack<simple_board_t,Action,DirectionTraitsGen<Dir>::primDir>
 	    (state,from,p,action,to);
 	}
       }

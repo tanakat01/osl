@@ -107,8 +107,7 @@ namespace osl
 	for(;isEmpty(p1=state.getPieceAt(pos2));pos2-=o1) ;
 	if(pos2==from){
 	  if(isOnBoardBy<P>(p)){ 
-	    Open<typename State::simple_board_t,Action>::
-	      template generateOpenAttack<P>
+	    Open<P>::generate
 	      (state,from,p,action,target,
 	       longToShort(directionTable.getLongDirection<BLACK>(makeBlackOffset32<P>(positionDiff(target,from)))));
 	    /** open attack */
