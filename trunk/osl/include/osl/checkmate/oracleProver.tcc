@@ -326,9 +326,12 @@ examine_moves:
       record->bestMove = &*p;
       if (pdp.isCheckmateFail())
       {
-	assert(! pdp.isLoopDetection());
-	record->setDisproofPiecesDefense(alt(P));
-	record->template propagateNoCheckmate<P>(pdp);
+	if (! record->proofDisproof().isCheckmateFail())
+	{
+	  assert(! pdp.isLoopDetection());
+	  record->setDisproofPiecesDefense(alt(P));
+	  record->template propagateNoCheckmate<P>(pdp);
+	}
 	return;
       }
       if (const TwinEntry *loop = p->findLoop(path, table.getTwinTable()))
