@@ -79,6 +79,8 @@ namespace osl{
   struct PtypeTraits<PTYPE_EMPTY>{
     static const bool isBasic=false;
     static const bool canPromote=false;
+    /** 打ち歩詰を除いて考えると promoteは常に得 */
+    static const bool betterToPromote=false;
     static const char *name(){ return "PTYPE_EMPTY";}
     static const char *csaName(){ return "";}
     static const int moveMask=0;
@@ -88,6 +90,7 @@ namespace osl{
   struct PtypeTraits<PTYPE_EDGE>{
     static const bool isBasic=false;
     static const bool canPromote=false;
+    static const bool betterToPromote=false;
     static const char *name(){ return "PTYPE_EDGE";}
     static const char *csaName(){ return "";}
     static const int moveMask=0;
@@ -97,6 +100,7 @@ namespace osl{
   struct PtypeTraits<GOLD>{
     static const bool isBasic=true;
     static const bool canPromote=false;
+    static const bool betterToPromote=false;
     static const Ptype moveType=GOLD;
     static const char *name(){ return "GOLD";}
     static const char *csaName(){ return "KI";}
@@ -114,6 +118,7 @@ namespace osl{
   struct PtypeTraits<PAWN>{
     static const bool isBasic=true;
     static const bool canPromote=true;
+    static const bool betterToPromote=true;
     static const Ptype moveType=PAWN;
     static const char *name(){ return "PAWN";}
     static const char *csaName(){ return "FU";}
@@ -128,6 +133,7 @@ namespace osl{
   struct PtypeTraits<PPAWN>{
     static const bool isBasic=false;
     static const bool canPromote=false;
+    static const bool betterToPromote=true;
     static const Ptype moveType=GOLD;
     static const char *name(){ return "PPAWN";}
     static const char *csaName(){ return "TO";}
@@ -140,6 +146,7 @@ namespace osl{
   struct PtypeTraits<LANCE>{
     static const bool isBasic=true;
     static const bool canPromote=true;
+    static const bool betterToPromote=false;
     static const Ptype moveType=LANCE;
     static const char *name(){ return "LANCE";}
     static const char *csaName(){ return "KY";}
@@ -154,6 +161,7 @@ namespace osl{
   struct PtypeTraits<PLANCE>{
     static const bool isBasic=false;
     static const bool canPromote=false;
+    static const bool betterToPromote=false;
     static const Ptype moveType=GOLD;
     static const char *name(){ return "PLANCE";}
     static const char *csaName(){ return "NY";}
@@ -166,6 +174,7 @@ namespace osl{
   struct PtypeTraits<KNIGHT>{
     static const bool isBasic=true;
     static const bool canPromote=true;
+    static const bool betterToPromote=false;
     static const Ptype moveType=KNIGHT;
     static const char *name(){ return "KNIGHT";}
     static const char *csaName(){ return "KE";}
@@ -180,6 +189,7 @@ namespace osl{
   struct PtypeTraits<PKNIGHT>{
     static const bool isBasic=false;
     static const bool canPromote=false;
+    static const bool betterToPromote=false;
     static const Ptype moveType=GOLD;
     static const char *name(){ return "PKNIGHT";}
     static const char *csaName(){ return "NK";}
@@ -192,6 +202,7 @@ namespace osl{
   struct PtypeTraits<SILVER>{
     static const bool isBasic=true;
     static const bool canPromote=true;
+    static const bool betterToPromote=false;
     static const Ptype moveType=SILVER;
     static const char *name(){ return "SILVER";}
     static const char *csaName(){ return "GI";}
@@ -209,6 +220,7 @@ namespace osl{
   struct PtypeTraits<PSILVER>{
     static const bool isBasic=false;
     static const bool canPromote=false;
+    static const bool betterToPromote=false;
     static const Ptype moveType=GOLD;
     static const char *name(){ return "PSILVER";}
     static const char *csaName(){ return "NG";}
@@ -221,6 +233,7 @@ namespace osl{
   struct PtypeTraits<BISHOP>{
     static const bool isBasic=true;
     static const bool canPromote=true;
+    static const bool betterToPromote=true;
     static const Ptype moveType=BISHOP;
     static const char *name(){ return "BISHOP";}
     static const char *csaName(){ return "KA";}
@@ -237,6 +250,7 @@ namespace osl{
   struct PtypeTraits<PBISHOP>{
     static const bool isBasic=false;
     static const bool canPromote=false;
+    static const bool betterToPromote=true;
     static const Ptype moveType=PBISHOP;
     static const char *name(){ return "PBISHOP";}
     static const char *csaName(){ return "UM";}
@@ -253,6 +267,7 @@ namespace osl{
   struct PtypeTraits<ROOK>{
     static const bool isBasic=true;
     static const bool canPromote=true;
+    static const bool betterToPromote=true;
     static const Ptype moveType=ROOK;
     static const char *name(){ return "ROOK";}
     static const char *csaName(){ return "HI";}
@@ -269,6 +284,7 @@ namespace osl{
   struct PtypeTraits<PROOK>{
     static const bool isBasic=false;
     static const bool canPromote=false;
+    static const bool betterToPromote=true;
     static const Ptype moveType=PROOK;
     static const char *name(){ return "PROOK";}
     static const char *csaName(){ return "RY";}
@@ -286,6 +302,7 @@ namespace osl{
   struct PtypeTraits<KING>{
     static const bool isBasic=true;
     static const bool canPromote=false;
+    static const bool betterToPromote=false;
     static const Ptype moveType=KING;
     static const char *name(){ return "KING";}
     static const char *csaName(){ return "OU";}
@@ -515,6 +532,7 @@ namespace osl{
     int numIndices[PTYPE_SIZE];
     const char *names[PTYPE_SIZE];
     const char *csaNames[PTYPE_SIZE];
+    bool betterToPromote[PTYPE_SIZE];
     int moveMasks[PTYPE_SIZE];
     Position canPutLimit[2][PTYPE_SIZE];
     // これらの2次元配列は2^nにそろえておいた方が速い．
@@ -525,13 +543,14 @@ namespace osl{
     template<Ptype T,class C>
     void initPtype(C);
     template<Ptype T>
-    void initPtypeSub(Int2Type<false>){
+    void initPtypeSub(Int2Type<false> isBasic){
       names[static_cast<int>(T)]=PtypeTraits<T>::name();
       csaNames[static_cast<int>(T)]=PtypeTraits<T>::csaName();
       moveMasks[static_cast<int>(T)]=PtypeTraits<T>::moveMask;
+      betterToPromote[static_cast<int>(T)]=PtypeTraits<T>::betterToPromote;
     }
     template<Ptype T>
-    void initPtypeSub(Int2Type<true>){
+    void initPtypeSub(Int2Type<true> isBasic){
       initPtypeSub<T>(Int2Type<false>());
       numMaskLows[static_cast<int>(T)]=PtypeFuns<T>::indexMask;
       numIndices[static_cast<int>(T)]=PtypeFuns<T>::indexNum;
@@ -563,6 +582,9 @@ namespace osl{
     }
     bool hasLongMove(Ptype ptype) const{
       return getIndex(ptype)==1;
+    }
+    bool isBetterToPromote(Ptype ptype) const{
+      return betterToPromote[ptype];
     }
     int getCanPutLimit(Player player,Ptype ptype) const{
       assert(isValid(ptype) && !isPromoted(ptype));
