@@ -32,19 +32,22 @@ namespace osl
       {
 	if (guide)
 	{
-	  TwinList::const_iterator p = guide->twins.find(path);
-	  if (p != guide->twins.end()) // LoopDetection
-	  {
-	    nextGuide = p->move.record;
-	    check_assert(nextGuide);
-	    bestMove = p->move.move;
-	  }
-	  else if (guide->hasBestMove() 
-		   && guide->getBestMove()->record 
-		   && isCheckmateFail(guide->getBestMove()->record->proofDisProof))
+	  if (guide->hasBestMove() 
+	      && guide->getBestMove()->record 
+	      && isCheckmateFail(guide->getBestMove()->record->proofDisProof))
 	  {
 	    nextGuide = guide->getBestMove()->record;
 	    bestMove = guide->getBestMove()->move;
+	  }
+	  else
+	  {
+	    TwinList::const_iterator p = guide->twins.find(path);
+	    if (p != guide->twins.end()) // LoopDetection
+	    {
+	      nextGuide = p->move.record;
+	      check_assert(nextGuide);
+	      bestMove = p->move.move;
+	    }
 	  }
 	  check_assert((isCheckmateFail(guide->proofDisProof)
 			&& guide->hasBestMove() 

@@ -131,6 +131,8 @@ proofLose(State& state, const PathEncoding& rootPath,
     root->distance = path.getDepth()-1;
     CheckTableUtil::allocateRecord(record, table, state.getHash(), root);
   }
+  if (record->isLoopDetection(path))
+    return false;
   if (! isFinal(record->proofDisProof))
   {
     const bool visitedBeforeDefense = record->isVisited;
@@ -173,30 +175,23 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
   if (! (*state).template isAlmostValidMove<false>(checkMove))
     return;
 
-  bool addOneMove = false;
   if (record->moves.empty())
+    CheckMoveGenerator<P>::generateAttack(*state, record->moves);
+
+  record->bestMove = 0;
+  for (CheckMoveList::iterator p=record->moves.begin();
+       p!=record->moves.end(); ++p)
   {
-    record->moves.push_back(CheckMove(checkMove));
-    record->bestMove = &*record->moves.begin();
-    addOneMove = true;
-    record->partialMoves = true;
-  }
-  else
-  {
-    record->bestMove = 0;
-    for (CheckMoveList::iterator p=record->moves.begin();
-	 p!=record->moves.end(); ++p)
+    if (p->move == checkMove)
     {
-      if (p->move == checkMove)
-      {
-	if (! p->flags.isSet(MoveFlags::Solved))
-	  record->bestMove = &*p;
-	break;
-      }
+      if (! p->flags.isSet(MoveFlags::Solved))
+	record->bestMove = &*p;
+      break;
     }
-    if (! record->hasBestMove()) // 合法な王手でなかった場合など
-      return;
   }
+  if (! record->hasBestMove()) // 合法な王手でなかった場合など
+    return;
+
   check_assert(record->hasBestMove()
 	       && (record->getBestMove()->move == checkMove));
   if (! record->getBestMove()->record)
@@ -206,7 +201,8 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
     CheckTableUtil::allocateRecord(record->getBestMove()->record, table, newKey, record);
   }
 
-  if (! record->getBestMove()->record->isVisited)
+  if ((! record->getBestMove()->record->isVisited)
+      && (! record->getBestMove()->isLoopDetection(path)))
   {
     const ProofDisProof& pdp = record->getBestMove()->record->proofDisProof;
     if (! isFinal(pdp))
@@ -222,8 +218,6 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
       return;
     }
   }
-  if (addOneMove)
-    record->moves.clear();	// TODO: CheckmateSearcher での再利用 pdp だけでも?
   record->bestMove = 0;
   return;
 }
@@ -254,7 +248,7 @@ defense(CheckHashRecord *record, ProofOracleDefense<P> oracle)
     return;
   }
 
-  if (record->moves.empty())
+  if (record->needMoveGeneration())
   {
     CheckMoveGenerator<P>::generateEscape(*state, record->moves);
     if (record->moves.empty()) 

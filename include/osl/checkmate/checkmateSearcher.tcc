@@ -135,11 +135,6 @@ bool osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
 setUpAttackNode(CheckHashRecord *record)
 {
   check_assert(record->needMoveGeneration()); // 初めて訪れる局面    
-  if (record->partialMoves)
-  {
-    record->partialMoves = false;
-    record->moves.clear();
-  }
   const Position opKingPosition
     =(*state).template getKingPosition<PlayerTraits<P>::opponent>();
   check_assert(! state->hasEffectBy(P,opKingPosition)); // 逃げる手になっていなかった
@@ -357,11 +352,6 @@ bool osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
 setUpDefenseNode(CheckHashRecord *record)
 {
   check_assert(record->needMoveGeneration()); // 初めて訪れる局面
-  if (record->partialMoves)
-  {
-    record->partialMoves = false;
-    record->moves.clear();
-  }
 #ifdef CHECKMATE_DEBUG
   const Position opKingPosition=(*state).template getKingPosition<P>();
   // 王手をかけたら自玉が取られる状態

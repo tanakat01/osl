@@ -52,7 +52,7 @@ setAttackCost(Player attacker, const State& state, CheckMove& move)
 	    && (! state.hasEffectNotBy(attacker,state.getPieceOnBoard(from),to))))
     {
       const Ptype ptype = getPtype(move.move);
-      move.costProof = sacrificeCost[ptype]*8;
+      move.costProof = sacrificeCost[ptype] /* *8 */;
     }
   }
 }

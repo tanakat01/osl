@@ -55,7 +55,19 @@ TreeStreamWriter::showMove(const CheckMove& m)
   csaShow(*os, m.move);
   (*os) << " ";
   if (m.record)
+  {
     (*os) << m.record->proofDisProof;
+    if (! m.record->twins.empty())
+    {
+      (*os) << " twins " << m.record->twins.size();
+      for (TwinList::const_iterator p=m.record->twins.begin(); 
+	   p!=m.record->twins.end(); ++p)
+      {
+	(*os) << " " << p->path << " ";
+	csaShow(*os, p->move.move);
+      }
+    }
+  }
   (*os) << "\n";
 }
 
@@ -72,6 +84,8 @@ TreeStreamWriter::showMoveAndRecord(Move m, const CheckHashRecord *record)
   if (record->useMaxInsteadOfSum)
     (*os) << " (sum/max)";
   (*os) << ' ' << record << " up " << record->parent << " ";
+  if (! record->twins.empty())
+    (*os) << " twins " << record->twins.size();
   if (record->hasBestMove() && record->bestMove->move)
   {
     (*os) << " best move ";
