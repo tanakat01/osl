@@ -7,6 +7,7 @@
 #include "osl/move_action/noEffectFilter.h"
 #include "osl/move_action/concept.h"
 #include "osl/move.h"
+#include "osl/liberty8.h"
 // EscapeMoves<NumEffectState, StoreMoveAction> 以外の組み合わせで使うときは
 // generateEscapeMoves.tcc もinclude すること (但しコンパイル時間がかかるので推奨しない)
 
@@ -31,14 +32,44 @@ namespace osl
       static void generateCapture(const State& state,Piece p,Position target,Action& action) {
 	Capture<State,Action>::template generateMovesNotBy<P>(state,target,p,action);
       }
+      template<Ptype Type>
+      static void generateEscape(const State& state,Piece p,Action& action,Int2Type<Type>);
       /**
        * @param p 逃げ出す駒
        */
       template<Ptype Type>
       static void generateEscape(const State& state,Piece p,Action& action){
-	typedef move_action::NoEffectFilter<P,State,Action> CheckAction;
-	CheckAction checkAction(state,action,getPosition(p));
-	PieceOnBoard<simple_board_t,CheckAction>::template generateMoves<P,Type>(state,p,checkAction);
+	/**
+	 * @param 王の場合だけ特別扱いできる
+	 */
+#if 1
+	if(Type==KING){
+	  assert(getOwner(p)==P && getPtype(p)==KING);
+	  Position from=getPosition(p);
+	  Liberty8<P> libertyKing(state,from);
+	  NearMask nearMask=libertyKing.getMask();
+	  /*
+	   * 以下のルーチンは8個の条件文の方が速いかもしれない
+	   */
+	  while(nearMask!=0){
+	    int i=bsf(nearMask);
+	    nearMask&=~(1<<i);
+	    assert(0<=i && i<=7);
+	    Direction dir=static_cast<Direction>(i);
+	    Offset offset=directionTable.getOffset<P>(dir);
+	    // ここで得られるdirは, dirの動きをすればfromに届く点なので
+	    // -offsetする
+	    Position to=from-offset;
+	    action.unknownMove(from,to,state.getPieceAt(to),KING,false,P);
+	  }
+	}
+	else
+#endif
+	  {
+	  typedef move_action::NoEffectFilter<P,State,Action> CheckAction;
+	  CheckAction checkAction(state,action,getPosition(p));
+	  PieceOnBoard<simple_board_t,CheckAction>::template generateMoves<P,Type>(state,p,checkAction);
+	}
       }
 
       template<Ptype Type>
