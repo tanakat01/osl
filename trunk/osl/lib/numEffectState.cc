@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* numEffectState.cc
  */
 #include "osl/numEffectState.h"

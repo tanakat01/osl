@@ -52,7 +52,7 @@ namespace osl
     }
     bool hasMultipleBit() const
     {
-      if (isEmpty()) 
+      if (none()) 
 	return false;
       if (! mask[0].any()) 
 	return mask[1].hasMultipleBit();
@@ -66,7 +66,7 @@ namespace osl
      */
     int countBit2() const 
     {
-      if (isEmpty()) 
+      if (none()) 
 	return 0;
       if (! mask[0].any()) 
 	return mask[1].countBit2();
