@@ -18,7 +18,7 @@ namespace osl
     public:
       PlainAlphaBetaPlayer();
       ~PlainAlphaBetaPlayer();
-      const Move selectBestMove(const GameState&, int seconds);
+      const Move searchWithSecondsForThisMove(const GameState&, int seconds);
     };
 
     /**
@@ -29,7 +29,7 @@ namespace osl
     public:
       PairAlphaBetaPlayer();
       ~PairAlphaBetaPlayer();
-      const Move selectBestMove(const GameState&, int seconds);
+      const Move searchWithSecondsForThisMove(const GameState&, int seconds);
     };
 
   } // namespace game_playing

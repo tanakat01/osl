@@ -24,14 +24,14 @@ PlainMtdfPlayer::~PlainMtdfPlayer()
 }
 
 const osl::Move osl::game_playing::
-PlainMtdfPlayer::selectBestMove(const GameState& gs, int seconds)
+PlainMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 {
   typedef MTDF<PieceEval,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
 
   setUpTable(gs, mtdf_t::winValue(BLACK), 0, mtdf_t::winValue(WHITE));
   mtdf_t searcher(gs.state(), *table_ptr, *recorder_ptr);  
-  return searchWithTotalTimeLeft(gs, searcher, seconds);
+  return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
 }
 
 /* ------------------------------------------------------------------------- */
@@ -48,7 +48,7 @@ PairMtdfPlayer::~PairMtdfPlayer()
 
 
 const osl::Move osl::game_playing::
-PairMtdfPlayer::selectBestMove(const GameState& gs, int seconds)
+PairMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 {
   typedef MTDF<eval::PiecePairPieceEval,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
@@ -56,7 +56,7 @@ PairMtdfPlayer::selectBestMove(const GameState& gs, int seconds)
   setUpTable(gs, mtdf_t::winValue(BLACK), 0, mtdf_t::winValue(WHITE));
 
   mtdf_t searcher(gs.state(), *table_ptr, *recorder_ptr);
-  return searchWithTotalTimeLeft(gs, searcher, seconds);
+  return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
 }
 
 /* ------------------------------------------------------------------------- */
@@ -73,7 +73,7 @@ CompositMtdfPlayer::~CompositMtdfPlayer()
 
 
 const osl::Move osl::game_playing::
-CompositMtdfPlayer::selectBestMove(const GameState& gs, int seconds)
+CompositMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 {
   typedef MTDF<eval::CompositEval,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
@@ -81,7 +81,7 @@ CompositMtdfPlayer::selectBestMove(const GameState& gs, int seconds)
   setUpTable(gs, mtdf_t::winValue(BLACK), 0, mtdf_t::winValue(WHITE));
 
   mtdf_t searcher(gs.state(), *table_ptr, *recorder_ptr);
-  return searchWithTotalTimeLeft(gs, searcher, seconds);
+  return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
 }
 
 /* ------------------------------------------------------------------------- */

@@ -72,6 +72,8 @@ namespace osl
     public:
       explicit PieceEval(const SimpleState& state);
       explicit PieceEval(int v) : val(v) {}
+      static bool initialized() { return true; }
+
       int value() const
       { 
 	assert(isConsistentValue<PieceEval>(val)); 

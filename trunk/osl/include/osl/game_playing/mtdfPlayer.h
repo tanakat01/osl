@@ -17,7 +17,7 @@ namespace osl
     public:
       PlainMtdfPlayer();
       ~PlainMtdfPlayer();
-      const Move selectBestMove(const GameState&, int seconds);
+      const Move searchWithSecondsForThisMove(const GameState&, int seconds);
     };
 
     /**
@@ -28,7 +28,7 @@ namespace osl
     public:
       PairMtdfPlayer();
       ~PairMtdfPlayer();
-      const Move selectBestMove(const GameState&, int seconds);
+      const Move searchWithSecondsForThisMove(const GameState&, int seconds);
     };
 
     /**
@@ -39,7 +39,7 @@ namespace osl
     public:
       CompositMtdfPlayer();
       ~CompositMtdfPlayer();
-      const Move selectBestMove(const GameState&, int seconds);
+      const Move searchWithSecondsForThisMove(const GameState&, int seconds);
     };
   } // namespace game_playing
 } // namespace osl

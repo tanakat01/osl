@@ -32,6 +32,17 @@ namespace osl
       {
       }
 
+      static bool initialized() 
+      { 
+	return opening_eval_t::initialized() 
+	  && endgame_eval_t::initialized();
+      } 
+      static bool setUp(const char *filename)
+      {
+	return opening_eval_t::setUp(filename)
+	  && endgame_eval_t::setUp(filename);
+      }
+
       static int composeValue(int value_opening, int value_endgame, 
 			      int progress16)
       {

@@ -23,7 +23,7 @@ PlainAlphaBetaPlayer::~PlainAlphaBetaPlayer()
 }
 
 const osl::Move osl::game_playing::
-PlainAlphaBetaPlayer::selectBestMove(const GameState& gs, int seconds)
+PlainAlphaBetaPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 {
   typedef AlphaBeta<PieceEval,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> searcher_t;
@@ -32,7 +32,7 @@ PlainAlphaBetaPlayer::selectBestMove(const GameState& gs, int seconds)
 
   DualCheckmateSearcher<HashEffectState> checker;
   searcher_t searcher(gs.state(), checker, table_ptr.get(), *recorder_ptr);  
-  return searchWithTotalTimeLeft(gs, searcher, seconds);
+  return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
 }
 
 /* ------------------------------------------------------------------------- */
@@ -49,7 +49,7 @@ PairAlphaBetaPlayer::~PairAlphaBetaPlayer()
 
 
 const osl::Move osl::game_playing::
-PairAlphaBetaPlayer::selectBestMove(const GameState& gs, int seconds)
+PairAlphaBetaPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 {
   typedef AlphaBeta<eval::PiecePairPieceEval,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> searcher_t;
@@ -59,7 +59,7 @@ PairAlphaBetaPlayer::selectBestMove(const GameState& gs, int seconds)
   DualCheckmateSearcher<HashEffectState> checker;
   searcher_t searcher(gs.state(), checker, 
 		      table_ptr.get(), *recorder_ptr);
-  return searchWithTotalTimeLeft(gs, searcher, seconds);
+  return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
 }
 
 /* ------------------------------------------------------------------------- */

@@ -44,12 +44,17 @@ namespace osl
 
       const search::SimpleHashTable* table() const { return table_ptr.get(); }
       const search::SearchRecorder& recorder() const { return *recorder_ptr; }
+
+      /**
+       * searchWithSecondsForThisMove を呼び出す
+       */
+      const Move selectBestMove(const GameState&, int);
     protected:
       void setUpTable(const GameState&, int black_win, int draw, int white_win);
       template <class Searcher>
       const Move searchWithSecondsForThisMove(const GameState&, Searcher&, int);
-      template <class Searcher>
-      const Move searchWithTotalTimeLeft(const GameState&, Searcher&, int);
+    public:
+      virtual const Move searchWithSecondsForThisMove(const GameState&, int)=0;
     };
 
   } // namespace game_playing
