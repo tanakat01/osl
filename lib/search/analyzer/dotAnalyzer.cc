@@ -48,7 +48,7 @@ visit(const HashKey& key, int limit,
   {
     assert(key.isPlayerOfTurn(BLACK)
 	   == (getPlayer(p->getMove()) == BLACK));
-    const HashKey& newKey = key.newHashWithMove(p->getMove());
+    const HashKey newKey = key.newHashWithMove(p->getMove());
     if (p->getMove() == bestMove.getMove())
       visit(newKey, limit, record, bestMove);
     else
@@ -66,13 +66,37 @@ analyze(const HashKey& key, int limit) const
 void osl::search::analyzer::DotAnalyzer::
 analyze(const HashKey& root, int limit, const Move *first, const Move *last) const
 {
+  const SimpleHashRecord *record = table.find(root);
+  if (! record) 
+    return;
+  showNode(root.isPlayerOfTurn(BLACK), record, limit, "blue");
+  HashKey key = root;
+  for (; first != last; ++first) 
+  {
+    key = key.newHashWithMove(*first);
+    const SimpleHashRecord *nextRecord = table.find(key);
+    if (! nextRecord) 
+      break;
+    MoveLogProb ml(*first, -1);
+    const MoveLogProbSet& moves = record->moves;
+    for (MoveLogProbSet::const_iterator p=moves.begin();
+	 p!=moves.end(); ++p)
+    {
+      if (p->getMove() == *first)
+	ml = *p;
+    }
+    showArc(record, nextRecord, ml, "blue");
+    record = nextRecord;
+    showNode(key.isPlayerOfTurn(BLACK), record, limit, "blue");
+  }
+
   analyze(root, limit);
 }
 
 
 void osl::search::analyzer::DotAnalyzer::
 showNode(bool blackTurn, const SimpleHashRecord *record,
-	 int limit) const
+	 int limit, const char *color) const
 {
   assert(record);
   std::stringstream range;
@@ -97,22 +121,29 @@ showNode(bool blackTurn, const SimpleHashRecord *record,
     ++bound;
     range << (boost::format("%d(%d)") % upperBound % upperLimit);
   }
+  if (! color) 
+  {
+    color = (bound == 2) ? "red" : "black";
+  }
   os << (boost::format("N%x [label=\"l=%d\\n%s\",color=%s,shape=box]\n")
 	 % record % limit % range.str() 
-	 % ((bound == 2) ? "red" : "black"));
+	 % color);
 }
 
 void osl::search::analyzer::DotAnalyzer::
 showArc(const SimpleHashRecord *from, const SimpleHashRecord *to,
-	const MoveLogProb& move) const
+	const MoveLogProb& move, const char *color) const
 {
   assert(from);
   assert(to);
   std::stringstream move_string;
   csaShow(move_string, move.getMove());
+  if (! color) 
+  {
+    color = (move.getLogProb() <= 100) ? "red" : "black";
+  }
   os << (boost::format("N%x -> N%x [label=\"%s (%d)\", color=%s, style=bold]\n")
-	 % from % to % move_string.str() % move.getLogProb()
-	 % ((move.getLogProb() <= 100) ? "red" : "black"));
+	 % from % to % move_string.str() % move.getLogProb() % color);
 }
 
 /* ------------------------------------------------------------------------- */

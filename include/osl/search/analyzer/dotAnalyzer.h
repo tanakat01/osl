@@ -41,11 +41,11 @@ namespace osl
 	void visit(const HashKey&, int limit,
 		   const SimpleHashRecord *from, 
 		   const MoveLogProb& move) const;
-	void showNode(bool blackTurn,
-		      const SimpleHashRecord *record, int limit) const;
+	void showNode(bool blackTurn, const SimpleHashRecord *record, 
+		      int limit, const char *color=0) const;
 	void showArc(const SimpleHashRecord *from,
 		     const SimpleHashRecord *to,
-		     const MoveLogProb& move) const;
+		     const MoveLogProb& move, const char *color=0) const;
       };
     } // namespace analyzer
   } // namespace search
