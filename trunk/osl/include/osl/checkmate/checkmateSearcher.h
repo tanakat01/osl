@@ -28,12 +28,13 @@ namespace osl
      *   - more pieces -> less proof number (Kishimoto)
      * @param State EffectStateで、かつHashStateである必要はあるが、EvalStateで
      * ある必要はない
+     * @param Table SimpleCheckHashTable とか ArrayCheckHashTable など
      * @param P 攻撃側プレイヤー
      */
-    template<Player P,typename State>
+    template<Player P,typename State,class Table=CheckHashTable>
     class CheckmateSearcher{
       State *state;		// acquaintance, delete しないこと
-      CheckHashTable& table;
+      Table& table;
       size_t nodeCount;
       size_t totalNodeCount;
       const size_t totalNodeLimit;
@@ -46,7 +47,7 @@ namespace osl
        * とりあえずpublic にする．*/
       int distance;
     public:
-      explicit CheckmateSearcher(CheckHashTable& t,
+      explicit CheckmateSearcher(Table& t,
 				 size_t limit=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT,
 				 bool verboseDestructor=true);
       ~CheckmateSearcher();
