@@ -143,7 +143,7 @@ namespace osl
      * SimpleStateのdoCaptureMoveを使いたくても，
      * captureのnumが得られないので駄目
      */
-    void doCaptureMove(Position from, Position to, Piece p1,int promoteMask);
+    void doCaptureMove(Position from, Position to, Piece target,int promoteMask);
     void doMove(Move move){ doMoveFun(*this,move); }
     /**
      * あるマスにあるDirectionでの長い利きがあるかどうか
@@ -601,8 +601,8 @@ namespace osl
   {
     typedef NumSimpleEffect<BaseState> state_t;
     template <typename F>
-    static void doUndoCaptureMove(state_t& s,
-				  Position from,Position to, Piece p1, int promoteMask,F func);
+    static void doUndoCaptureMove(state_t& s, Position from,Position to, 
+				  Piece target, int promoteMask,F func);
     static
     void prologue(state_t& s, Position from, Position to, Piece target, 
 		  int promoteMask,
@@ -659,8 +659,8 @@ namespace osl
   template<Player P,typename BaseState>
   template <typename F>
   void ApplyDoUndoCaptureMove<P,NumSimpleEffect<BaseState> >::
-  doUndoCaptureMove(state_t& s,
-		    Position from,Position to, Piece target, int promoteMask,F func)
+  doUndoCaptureMove(state_t& s, Position from,Position to, Piece target, 
+		    int promoteMask,F func)
   {
     Piece oldPiece;
     PtypeO oldPtypeO, capturePtypeO, newPtypeO;

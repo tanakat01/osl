@@ -55,7 +55,7 @@ namespace osl
     // move methods
     void doSimpleMove(Position from, Position to, int promoteMask);
     void doDropMove(Position to,Ptype ptype);
-    void doCaptureMove(Position from, Position to, Piece p1,int promoteMask);
+    void doCaptureMove(Position from, Position to, Piece target,int promoteMask);
     void doMove(Move move);
     HashKey const& getHash() const{ return hash;}
     bool isConsistent(bool showError=true) const;

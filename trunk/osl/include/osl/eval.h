@@ -47,10 +47,10 @@ namespace osl
       ev.doDropMove(*this,to,ptype);
       State::doDropMove(to,ptype);
     }
-    void doCaptureMove(Position from, Position to, Piece p1,int promoteMask)
+    void doCaptureMove(Position from, Position to, Piece target, int promoteMask)
     {
-      ev.doCaptureMove(*this,from,to,p1,promoteMask);
-      State::doCaptureMove(from,to,p1,promoteMask);
+      ev.doCaptureMove(*this,from,to,target,promoteMask);
+      State::doCaptureMove(from,to,target,promoteMask);
     }
     void doMove(Move move){ doMoveFun(*this,move); }
     bool isConsistent(bool showError=true) const;
@@ -145,12 +145,12 @@ namespace osl
     typedef EvalState<Base,EvalT> state_t;
     template <typename F>
     static void doUndoCaptureMove(state_t& s, 
-				  Position from, Position to, Piece p1, int promoteMask, F func)
+				  Position from, Position to, Piece target, int promoteMask, F func)
     {
       EvalT oldEval = s.ev;
-      s.ev.doCaptureMove(s, from, to, p1, promoteMask);
+      s.ev.doCaptureMove(s, from, to, target, promoteMask);
       ApplyDoUndoCaptureMove<P,Base>::template doUndoCaptureMove<F>
-	(s, from, to, p1, promoteMask, func);
+	(s, from, to, target, promoteMask, func);
       s.ev = oldEval;
     }
   };

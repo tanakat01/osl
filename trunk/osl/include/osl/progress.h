@@ -4,6 +4,7 @@
 #define _PROGRESS_H
 
 #include "osl/ptype.h"
+#include "osl/bitSimpleState.h"
 namespace osl
 {
   /** ゲームの進行度を測る駒の種類別の係数 */
@@ -91,7 +92,8 @@ namespace osl
   extern const PtypeProgressTable ptypeProgressTable;
 
   class BitSimpleState;
-  class Progress{
+  class Progress
+  {
     int val;
   public:
     Progress(BitSimpleState const& state);
@@ -102,6 +104,32 @@ namespace osl
     {
       const Progress progress(state);
       return progress.getVal();
+    }
+    void doSimpleMove(const BitSimpleState& state,Position from, Position to, 
+		      int promoteMask)
+    {
+      const Piece moving = state.getPieceOnBoard(from);
+      const PtypeO ptypeo = getPtypeO(moving); // 現在 promote は値に影響しない
+      val += ptypeProgressTable.getVal(ptypeo,from)
+	- ptypeProgressTable.getVal(ptypeo,to);
+    }
+    void doDropMove(const BitSimpleState& state,Position to,Ptype ptype)
+    {
+      PtypeO ptypeo = newPtypeO(state.getTurn(), ptype);
+      val += ptypeProgressTable.getVal(ptypeo,OFFBOARD)
+	- ptypeProgressTable.getVal(ptypeo,to);
+    }
+    void doCaptureMove(const BitSimpleState& state,Position from, Position to, 
+		       Piece target,int promoteMask)
+    {
+      const Piece moving = state.getPieceOnBoard(from);
+      const PtypeO ptypeo = getPtypeO(moving); // 現在 promote は値に影響しない
+      const PtypeO capturePtypeO = getPtypeO(target);
+
+      val += ptypeProgressTable.getVal(capturePtypeO, OFFBOARD)
+	- ptypeProgressTable.getVal(capturePtypeO, from)
+	+ ptypeProgressTable.getVal(ptypeo, to)
+	- ptypeProgressTable.getVal(ptypeo, from);
     }
   };
   
