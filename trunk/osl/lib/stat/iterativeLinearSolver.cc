@@ -101,7 +101,8 @@ IterativeLinearSolver::solve_by_CG(const valarray_t& b, valarray_t& x,
     std::cerr << "IterativeLinearSolver: size mismatch between A and b\n";
     return 2;
   }
-  x.resize(m_dim);
+  if (x.size() != m_dim)
+    x.resize(m_dim);
 
   MatrixAdoptor A_proxy(m_dim, *m_A);
   const Preconditioner *preconditioner = m_M;
