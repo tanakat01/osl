@@ -65,6 +65,7 @@ namespace osl
       typedef DualCheckMateSearcher<typename State::hash_state_t> checkmate_t;
       checkmate_t& checkmateSearcher;
       MoveStack& history;
+      PathEncoding path;
       KillerMoveTable killerMoves;
     public:
       int curDepth() const;

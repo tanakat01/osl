@@ -52,10 +52,14 @@ namespace osl
       ~DualCheckMateSearcher();
     
     private:
+      /**
+       * @return pair(詰かどうか, oracleが見つかったかどうか)
+       */
       template <Player P>
-      bool isWinningStateByOracle(State& state, const PathEncoding& path,
-				  Move& bestMove, 
-				  prover_t& prover, OraclePool& oracles)
+      std::pair<bool,bool>
+      isWinningStateByOracle(State& state, const PathEncoding& path,
+			     Move& bestMove, 
+			     prover_t& prover, OraclePool& oracles)
       {
 	const CheckHashRecord *guide = oracles.findOracle(state);
 	ProofOracleAttack<P> oracle(guide);
@@ -66,11 +70,12 @@ namespace osl
 	    ++proofByOracle;
 	    assert(bestMove);
 	    isValid(bestMove);
-	    return true;
+	    return std::make_pair(true,true);
 	  }
 	  ++unknownByOracle;
+	  return std::make_pair(false,true);
 	}
-	return false;
+	return std::make_pair(false,false);
       }
       template <Player P>
       bool isWinningState(State& state, const PathEncoding& path,
@@ -79,7 +84,8 @@ namespace osl
 			  prover_t& prover, OraclePool& oracles)
       {
 #ifdef USE_ORACLE
-	if (isWinningStateByOracle<P>(state, path, bestMove, prover, oracles))
+	if (isWinningStateByOracle<P>(state, path, bestMove, prover, oracles)
+	    .first)
 	  return true;
 #endif
 	const ProofDisProof proofDisProof = searcher.template hasCheckmateMove
@@ -104,6 +110,26 @@ namespace osl
 	return false;
       }
     public:
+      /**
+       * @return pair(詰かどうか, oracleが見つかったかどうか)
+       */
+      template <Player P>
+      std::pair<bool,bool>
+      isWinningStateByOracle(State& state, 
+			     const PathEncoding& path, Move& bestMove)
+      {
+	assert(state.getTurn() == P);
+	if (P == BLACK)
+	{
+	  return isWinningStateByOracle<P>(state, path, bestMove, proverBlack, 
+					   blackOracles);
+	}
+	else
+	{
+	  return isWinningStateByOracle<P>(state, path, bestMove, proverWhite, 
+					   whiteOracles);
+	}
+      }
       /**
        * @return 相手玉が詰み
        */

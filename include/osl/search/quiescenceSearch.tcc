@@ -16,6 +16,7 @@
 #include "osl/effectUtil.h"
 #include "osl/neighboring8.h"
 #include "osl/moveOrder.h"
+#include "osl/applyMoveWithPath.h"
 
 #include "osl/hashEffectState.h"
 #include "osl/stat/ratio.h"
@@ -76,10 +77,10 @@ namespace osl
   } // namespace search
 } // namespace osl
 
-template <class State, class EvalT>
+template <class State, class EvalT, class Checkmate>
 template <osl::Player P, osl::Ptype PTYPE, bool checkExceptFor> 
 inline
-void osl::search::QuiescenceSearch<State,EvalT>::
+void osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 generateCaptureMoves(MoveVector& moves, Piece exceptFor) const
 {
   if (checkExceptFor && isPiece(exceptFor) && (getPtype(exceptFor) == PTYPE))
@@ -98,10 +99,10 @@ generateCaptureMoves(MoveVector& moves, Piece exceptFor) const
   }
 }
 
-template <class State, class EvalT>
+template <class State, class EvalT, class Checkmate>
 template <osl::Player P> 
 inline
-void osl::search::QuiescenceSearch<State,EvalT>::
+void osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 generateCaptureMoves(Piece target, MoveVector& moves) const
 {
   using namespace move_action;
@@ -110,10 +111,10 @@ generateCaptureMoves(Piece target, MoveVector& moves) const
     (static_cast<const NumEffectState&>(state), getPosition(target), store);
 }
 
-template <class State, class EvalT>
+template <class State, class EvalT, class Checkmate>
 template <osl::Player P, osl::Ptype PTYPE, bool hasRecord> 
 inline
-bool osl::search::QuiescenceSearch<State,EvalT>::
+bool osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 examineCapture(QuiescenceRecord *record,
 	       int& curVal, MoveVector& moves, int& alpha, int beta, 
 	       int depth, eval_t ev, Piece lastMovePiece)
@@ -135,10 +136,10 @@ examineCapture(QuiescenceRecord *record,
   return false;
 }
 
-template <class State, class EvalT>
+template <class State, class EvalT, class Checkmate>
 template <osl::Player P, bool allowCut, bool hasRecord, bool checkExceptFor> 
 inline
-bool osl::search::QuiescenceSearch<State,EvalT>::
+bool osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 examineMoves(QuiescenceRecord *record, int& curVal, 
 	     const Move *first, const Move *last, 
 	     int& alpha, int beta, int depth, eval_t ev,
@@ -185,7 +186,7 @@ examineMoves(QuiescenceRecord *record, int& curVal,
     int result;
     QSearchNextMove<QuiescenceSearch,P> 
       helper(result, this, alpha, beta, depth, newEv);
-    ApplyMove<P>::doUndoMove(state, move, helper);
+    ApplyMoveWithPath<P>::doUndoMove(state, path, move, helper);
     if (EvalTraits<P>::betterThan(result, curVal))
     {
       curVal = result;
@@ -223,9 +224,9 @@ namespace osl
   }
 }
 
-template <class State, class EvalT>
+template <class State, class EvalT, class Checkmate>
 template <osl::Player P>
-int osl::search::QuiescenceSearch<State,EvalT>::
+int osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 search(int alpha, int beta, int depth, eval_t ev, Position lastTo)
 {
   assert((alpha % 2) ==0);
@@ -260,9 +261,9 @@ search(int alpha, int beta, int depth, eval_t ev, Position lastTo)
 			       alpha, beta, depth, ev, lastTo);
 }
 
-template <class State, class EvalT>
+template <class State, class EvalT, class Checkmate>
 template <bool hasRecord, class MOVE_TYPE> 
-void osl::search::QuiescenceSearch<State,EvalT>::
+void osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 recordGeneration(QuiescenceRecord *record, MOVE_TYPE type, 
 		 const MoveVector& moves)
 {
@@ -276,9 +277,9 @@ recordGeneration(QuiescenceRecord *record, MOVE_TYPE type,
   }
 }
 
-template <class State, class EvalT>
+template <class State, class EvalT, class Checkmate>
 template <osl::Player P, bool hasRecord>
-int osl::search::QuiescenceSearch<State,EvalT>::
+int osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 searchMain(QuiescenceRecord *record, bool isKingInCheck, int curVal,
 	   int alpha, int beta, int depth, eval_t ev, Position lastTo)
 {
@@ -425,6 +426,31 @@ searchMain(QuiescenceRecord *record, bool isKingInCheck, int curVal,
   }
   // cut しなかった
   assert(EvalTraits<P>::notLessThan(beta, curVal));
+
+  // しょうがないので詰将棋 (シミュレーションのみ) を呼ぶ
+#ifndef DONT_USE_CHECKMATE
+  {
+    Move checkMateMove=MOVE_INVALID;
+    const std::pair<bool,bool> winfoundPair
+      = checkmateSearcher->template isWinningStateByOracle<P>
+      (state, path, checkMateMove);
+    if (winfoundPair.first)
+    {
+      const int result = base_t::winValue(P);
+      assert(checkMateMove);
+      assert(isValid(checkMateMove));
+      if (! hasRecord)
+      {
+	record = qallocate(table, state, 0);
+	if (record)
+	  record->setLowerBound(SearchTable::CheckMateSpecialDepth, 
+				result, checkMateMove);
+      }
+      return result;
+    }
+  }
+#endif
+
   if (hasRecord)
     record->setUpperBound(depth, curVal);
   return curVal;

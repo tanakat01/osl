@@ -7,6 +7,7 @@
 #include "osl/search/searchWindow.h"
 #include "osl/search/quiescenceRecord.h"
 #include "osl/pieceEval.h"
+#include "osl/pathEncoding.h"
 namespace osl
 {
   class MoveVector;
@@ -14,6 +15,19 @@ namespace osl
   namespace search
   {
     class SimpleHashTable;
+
+    template <class State>
+    struct NullCheckMater
+    {
+      template <Player P>
+      std::pair<bool,bool>
+      isWinningStateByOracle(State&, PathEncoding, Move&)
+      {
+	return std::make_pair(false,false);
+      }
+    };
+    
+
     /**
      * 取り合い探索
      *
@@ -24,18 +38,26 @@ namespace osl
      *
      * @param State 現在は HashEffectState が標準
      */
-    template <class State, class EvalT>
+    template <class State, class EvalT, class Checkmate=NullCheckMater<State> >
     class QuiescenceSearch : protected SearchEvalBase<EvalT>
     {
       typedef SearchEvalBase<EvalT> base_t;
       State& state;
       SimpleHashTable& table;
+      Checkmate *checkmateSearcher;
+      PathEncoding path;
     public:
       static const int maxDepth = 8;
       typedef typename base_t::eval_t eval_t;
       using base_t::isWinValue;
     
-      QuiescenceSearch(State& s, SimpleHashTable& t) : state(s), table(t)
+      QuiescenceSearch(State& s, SimpleHashTable& t, Checkmate *c=0)
+	: state(s), table(t), checkmateSearcher(c), path(s.getTurn())
+      {
+      }
+      QuiescenceSearch(const PathEncoding& p,
+		       State& s, SimpleHashTable& t, Checkmate *c=0)
+	: state(s), table(t), checkmateSearcher(c), path(p)
       {
       }
       template <Player P>
@@ -43,7 +65,7 @@ namespace osl
       {
 	assert(getOwner(state.getPieceOnBoard(lastTo)) == alt(P));
 	return search<P>(base_t::winValue(alt(P)), base_t::winValue(P), 
-			 ev, lastTo);
+			       ev, lastTo);
       }
       int search(Player P, eval_t ev, Position lastTo)
       {
