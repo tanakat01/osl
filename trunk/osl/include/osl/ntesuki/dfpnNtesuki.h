@@ -70,7 +70,7 @@ if (!(assertion))\
       PdNtesukiResult result;
       PdNtesukiTable table;
 #if NTESUKI_CHECK_FOR_CHECKMATES_BY_OPPONENT
-      //DualCheckmateSearcher<State ,DominanceTable> checkmate_searcher;
+      DualCheckmateSearcher<State ,DominanceTable> checkmate_searcher;
 #endif
     public:
       static const int NtesukiNotFound = -1;
@@ -87,7 +87,7 @@ if (!(assertion))\
 	  maxPass(maxPass),  verbose(verbose),
 	  path(state.getTurn()), table(table_limit, verbose)
 #if NTESUKI_CHECK_FOR_CHECKMATES_BY_OPPONENT
-	//,checkmate_searcher(10000, verbose)
+	,checkmate_searcher(10000, verbose)
 #endif
       {
       }
@@ -425,22 +425,6 @@ if (!(assertion))\
 	    
 	  if ((*record)[passLeft - 1].isCheckmateSuccess())
 	  {
-#if 0 //NTESUKI_CHECK_FOR_CHECKMATES_BY_OPPONENT
-	    DualCheckmateSearcher<State ,DominanceTable> checkmate_searcher(10000, false);
-	    /*
-	     * ここで、受け方が反撃の即詰がないか調べる
-	     */
-	    Move attack_back;
-	    bool checkmate = checkmate_searcher.
-	      //template isWinningState<P>(100000, state, path, attack_back, record->distance);
-	      template isWinningStateSlow(100000, state, path, attack_back);
-	    if (checkmate)
-	    {
-	      result = ProofDisproof::AttackBack();
-	      (*record)[passLeft] = result;
-	      return;
-	    }
-#endif  /* NTESUKI_CHECK_FOR_CHECKMATES_BY_OPPONENT */
 	    result = (*record)[passLeft - 1];
 	    (*record)[passLeft] = result;
 	    ntesuki_assert (record->isVisited());
@@ -492,6 +476,22 @@ if (!(assertion))\
 	  }
 	  else //パスをしてみる
 	  {
+#if NTESUKI_CHECK_FOR_CHECKMATES_BY_OPPONENT
+	    /*
+	     * ここで、受け方が反撃の即詰がないか調べる
+	     */
+	    Move attack_back;
+	    unsigned short oracle_age = 0;
+	    bool checkmate = checkmate_searcher.
+	      template isWinningState<P>(1000, state, path,
+					 attack_back, oracle_age);
+	    if (checkmate)
+	    {
+	      result = ProofDisproof::AttackBack();
+	      (*record)[passLeft] = result;
+	      return;
+	    }
+#endif  /* NTESUKI_CHECK_FOR_CHECKMATES_BY_OPPONENT */
 	    state.changeTurn();
 	    /* ループを見つける
 	     */
@@ -541,19 +541,11 @@ if (!(assertion))\
 	    /*
 	     * ここで、受け方が反撃の即詰がないか調べる
 	     */
-	    DualCheckmateSearcher<State ,DominanceTable> checkmate_searcher(10000, false);
 	    Move attack_back;
+	    unsigned short oracle_age = 0;
 	    bool checkmate = checkmate_searcher.
-	      //template isWinningState<P>(100000, state, path, attack_back, record->distance);
-	      template isWinningStateSlow(100000, state, path, attack_back);
-	    //DEBUG-------------------->
-	    if (0 && (distance == 1 || record->distance == 1))
-	    {
-	      std::cerr << "\n" << distance << "\t" << record->distance << "\n"
-			<< state
-			<< "result\t" << checkmate;
-	    }
-	    //<--------------------DEBUG
+	      template isWinningState<P>(100000, state, path,
+					 attack_back, oracle_age);
 	    if (checkmate)
 	    {
 	      result = ProofDisproof::AttackBack();
@@ -663,17 +655,10 @@ if (!(assertion))\
 	     */
 	    DualCheckmateSearcher<State ,DominanceTable> checkmate_searcher(10000, false);
 	    Move attack_back;
+	    unsigned short oracle_age = 0;
 	    bool checkmate = checkmate_searcher.
-	      template isWinningStateSlow(100000, state, path, attack_back);
-	    //template isWinningState<P>(100000, state, path, attack_back, record->distance);
-	    //DEBUG-------------------->
-	    if (0 &&(distance == 1 || record->distance == 1))
-	    {
-	      std::cerr << "\n" << distance << "\t" << record->distance << "\n"
-			<< state
-			<< "result\t" << checkmate;
-	    }
-	    //<--------------------DEBUG
+	      template isWinningState<P>(100000, state, path,
+					 attack_back, oracle_age);
 	    if (checkmate)
 	    {
 	      result = ProofDisproof::AttackBack();

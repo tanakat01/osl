@@ -51,6 +51,7 @@ extern bool isShortTest;
 const size_t limit = 40000;
 
 typedef  GetMultipleAttackMoves attack_t;
+typedef  GetAttackMoves less_attack_t;
 typedef  GetNoMoves defense_t;
 
 void dfpnNtesukiTest::test0tesuki0()
@@ -256,8 +257,12 @@ void dfpnNtesukiTest::testRecognizeAttackBack1()
   SimpleState state = file.getInitialState ();
   const osl::vector<Move> moves=file.getRecord().getMoves();
   HashEffectState hState(state);
+  HashKey key = hState.getHash().
+    newHashWithMove(Move(Position(6,2), BISHOP, BLACK));
 
-  DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t> searcher (hState, 1000000, !isShortTest);
+  DfpnNtesukiSearcher<HashEffectState, less_attack_t, defense_t>
+    searcher(hState, 1000000, !isShortTest);
+
   try
   {
     const int ntesuki_num = searcher.searchSlow(hState.getTurn());
@@ -267,12 +272,14 @@ void dfpnNtesukiTest::testRecognizeAttackBack1()
   {
     if (!isShortTest) std::cerr << "ReadNodeLimit\n";
     const PdNtesukiTable& table = searcher.getTable();
-    HashKey key = hState.getHash().newHashWithMove(Move(Position(6,2), BISHOP, BLACK));
-
     const PdNtesukiRecord *record = table.find(key, Position(6, 2));
     if (record)
     {
       CPPUNIT_ASSERT_EQUAL(checkmate::ProofDisproof::AttackBack(), (*record)[1]);
+    }
+    else
+    {
+      std::cerr << "node not seached\n";
     }
   }
  

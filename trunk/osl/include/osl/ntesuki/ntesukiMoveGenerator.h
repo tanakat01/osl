@@ -683,6 +683,7 @@ namespace osl {
      * -- 玉を動かす
      * -- 玉のまわり 8近傍に駒を打つ
      * - 未実装
+     * -- 玉の逃げ道を空ける     
      * -- 玉のまわり 25近傍の駒を取る(8近傍に利きをつけている駒)
      * -- 玉のまわり 8近傍の駒を取る
      * -- 玉のまわり 8近傍に(守りの)利きをつけるによる defense
@@ -690,10 +691,10 @@ namespace osl {
      *    その利きの途中のマスで、自分が利きがあるところに駒を打つ
      */
     struct
-    RichDefenseMove
+    GetRichDefenseMoves
     {
       bool verbose;
-      RichDefenseMove(bool verbose = false)
+      GetRichDefenseMoves(bool verbose = false)
 	: verbose(verbose) {}
 
       typedef move_action::Store action_t;
@@ -705,30 +706,38 @@ namespace osl {
       {
 	assert (state.getTurn() == P);
 
-	MoveVector moveCandidates;
-	move_action::Store store(moveCandidates);
+	MoveVector move_candidates;
+	move_action::Store store_candidates(move_candidates);
 
 	move_generator::KingWalk<P>::
-	  generate(static_cast<const SimpleState &>(state), store);
-	move_generator::DropAroundKing8<P>::
-	  generate(static_cast<const SimpleState &>(state), store);
-
+	  generate(static_cast<const SimpleState &>(state),
+		   store_candidates);
 	if (!lastTo.isPieceStand())
 	{
 	  move_generator::Capture<P>::
-	    generate(static_cast<const NumEffectState &>(state), lastTo, store);
+	    generate(static_cast<const NumEffectState &>(state), lastTo,
+		     store_candidates);
 	}
-
+	
+	//these are non drop moves that could be 'non safe moves'
 	using namespace osl::move_classifier;
-	for (unsigned int i = 0; i < moveCandidates.size(); ++i)
+	for (unsigned int i = 0; i < move_candidates.size(); ++i)
 	{
-	  const Move m = moveCandidates[i];
+	  const Move m = move_candidates[i];
 
 	  if (PlayerMoveAdaptor<SafeMove>::isMember(state, m))
 	  {
 	    moves.push_back(m);
 	  }
 	}
+
+	
+	move_action::Store store(moves);
+	//drop moves that are always safe
+	move_generator::DropAroundKing8<P>::
+	  generate(static_cast<const SimpleState &>(state), store);
+
+
       }  
     };
   } //ntesuki
