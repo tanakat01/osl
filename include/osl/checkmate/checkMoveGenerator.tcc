@@ -78,7 +78,8 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
       // 自殺手はfilter済み
       // 本来はSafeMoveは王手のかかった状況でしか使えないはずだが，
       // たまたま正しく動くはず
-      assert ((move_classifier::SafeMove<P>::isSafeMove(state, ptype, from, to)));
+      check_assert((move_classifier::SafeMove<P>::
+		    isSafeMove(state, ptype, from, to)));
 #ifdef PAWN_CHECKMATE_SENSITIVE
       if (PawnCheckmateMoves::effectiveOnlyIfPawnCheckmate<P>(ptype, from, to))
       {

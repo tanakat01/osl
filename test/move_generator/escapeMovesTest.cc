@@ -1,6 +1,7 @@
 #include "osl/move_generator/escape.h"
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
+#include "osl/move_classifier/safeMove.h"
 #include "osl/record/csa.h"
 #include "osl/record/csaString.h"
 #include "osl/moveVector.h"
@@ -16,18 +17,21 @@ typedef osl::NumEffectState test_state_t;
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
-class generateEscapeMovesTest : public CppUnit::TestFixture {
-  CPPUNIT_TEST_SUITE( generateEscapeMovesTest );
-  CPPUNIT_TEST( testValid );
-  CPPUNIT_TEST( testCapture );
-  CPPUNIT_TEST( testEscape );
-  CPPUNIT_TEST( testBlocking );
-  CPPUNIT_TEST( testMoveMember );
+class EscapeMovesTest : public CppUnit::TestFixture 
+{
+  CPPUNIT_TEST_SUITE( EscapeMovesTest );
+  CPPUNIT_TEST(testBug);
+  CPPUNIT_TEST(testValid);
+  CPPUNIT_TEST(testCapture);
+  CPPUNIT_TEST(testEscape);
+  CPPUNIT_TEST(testBlocking);
+  CPPUNIT_TEST(testMoveMember);
   CPPUNIT_TEST_SUITE_END();
 private:
   osl::SimpleState state;
 public:
   void setUp();
+  void testBug();
   void testValid();
   void testCapture();
   void testEscape();
@@ -35,13 +39,45 @@ public:
   void testMoveMember();
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(generateEscapeMovesTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(EscapeMovesTest);
 
 using namespace osl;
 using namespace osl::move_action;
 using namespace osl::move_generator;
+extern bool isShortTest;
+void EscapeMovesTest::testBug()
+{
+  SimpleState state = CsaString(
+    "P1-KY *  *  *  *  *  *  * +UM\n"
+    "P2 * +KI *  * +HI *  *  * -KY\n"
+    "P3 *  * -KE *  *  *  *  *  * \n"
+    "P4-FU-OU *  * -KI *  * -FU-FU\n"
+    "P5 * +KE-GI-FU *  *  * +KE * \n"
+    "P6+FU+OU *  * +FU+FU *  * +FU\n"
+    "P7 *  *  *  * +GI *  *  *  * \n"
+    "P8 *  *  *  *  *  *  * +HI * \n"
+    "P9+KY *  * -UM *  *  *  * +KY\n"
+    "P+00FU00FU00FU00FU00FU00FU00FU00FU00KI\n"
+    "P-00FU00FU00KE00GI00GI00KI\n"
+    "+\n").getInitialState();
+  test_state_t eState(state);
+  MoveVector moves;
+  Store store(moves);
+  Escape<BLACK,test_state_t::effect_state_t,Store>::
+    generateKingEscape(eState,MOVE_INVALID,store);
+  if (! isShortTest)
+    std::cerr << moves;
+  for (size_t i=0; i<moves.size(); ++i)
+  {
+    CPPUNIT_ASSERT((move_classifier::SafeMove<BLACK>::isSafeMove
+		    (state, getPtype(moves[i]), getFrom(moves[i]),
+		     getTo(moves[i]))));
+  }
+  CPPUNIT_ASSERT_EQUAL((size_t)2, moves.size());
+}
 
-void generateEscapeMovesTest::setUp(){
+
+void EscapeMovesTest::setUp(){
   state=CsaString(
 "P1+NY *  *  *  *  * -OU * -KY\n"
 "P2 * +TO *  *  * -GI-KI *  *\n"
@@ -145,7 +181,7 @@ static void testValid(SimpleState& state){
   // 本当に escape になっているかはチェックしない
 }
 
-void generateEscapeMovesTest::testValid(){
+void EscapeMovesTest::testValid(){
   ::testValid<test_state_t>(state);
 }
 
@@ -169,7 +205,7 @@ static void testCapture(SimpleState& state){
   CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(8,2),newPosition(8,3),PPAWN,PROOK,false,BLACK)));
 }
 
-void generateEscapeMovesTest::testCapture(){
+void EscapeMovesTest::testCapture(){
   ::testCapture<test_state_t>(state);
 }
 
@@ -201,7 +237,7 @@ static void testEscape(SimpleState& state){
   CPPUNIT_ASSERT(!moves.isMember(newMove(newPosition(8,9),newPosition(7,8),KING,PTYPE_EMPTY,false,BLACK)));
 }
 
-void generateEscapeMovesTest::testEscape(){
+void EscapeMovesTest::testEscape(){
   ::testEscape<test_state_t>(state);
 }
 
@@ -276,7 +312,7 @@ static void testBlocking(SimpleState& state){
   }
 }
 // 
-void generateEscapeMovesTest::testBlocking(){
+void EscapeMovesTest::testBlocking(){
   ::testBlocking<test_state_t>(state);
 }
 
@@ -355,7 +391,7 @@ static void testMoveFile(const std::string& fileName){
   }
 }
 
-void generateEscapeMovesTest::testMoveMember(){
+void EscapeMovesTest::testMoveMember(){
   extern bool isShortTest;
   std::ifstream ifs("../data/kifdat/FILES");
   CPPUNIT_ASSERT(ifs);

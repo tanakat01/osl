@@ -1,7 +1,7 @@
 #ifndef _NUM_SIMPLE_EFFECT_TCC
 #define _NUM_SIMPLE_EFFECT_TCC
 
-#include "numSimpleEffect.h"
+#include "osl/numSimpleEffect.h"
 #include <iostream>
 namespace osl
 {

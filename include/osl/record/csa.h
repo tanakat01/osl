@@ -1,7 +1,7 @@
 #ifndef _CSA_H
 #define _CSA_H
 
-#include "record.h"
+#include "osl/record/record.h"
 #include <iosfwd>
 #include <string>
 namespace osl
