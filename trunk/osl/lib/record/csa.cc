@@ -14,6 +14,7 @@ namespace osl
       return BLACK;
     if(c=='-') 
       return WHITE;
+    std::cerr << "oops " << (int)c << "\n";
     throw CsaIOError("not a csa PlayerCharacter "+std::string(1,c));
   }
 
@@ -159,11 +160,15 @@ namespace osl
     state.init();
     rv.setState(&state);
     rv.setRecord(rec);
-    std::string s;
-    while (std::getline(is,s)) 
+    std::string line;
+    while (std::getline(is, line)) 
     {
       //    std::cout << "Read: " << s << std::endl;
-      csaParseLine(rv,s);
+      // quick hack for \r
+      if ((! line.empty())
+	  && (line[line.size()-1] == 13))
+	line.erase(line.size()-1);
+      csaParseLine(rv, line);
     }
   }
 

@@ -286,7 +286,9 @@ namespace osl
 	  if (p->blackStand == record.blackStand)
 	  {
 	    check_assert(&*p == &record);
+#ifdef CHECKMATE_DEBUG
 	    foundMySelf = true;
+#endif
 	    continue;
 	  }
 	  if (p->distance < record.distance)
