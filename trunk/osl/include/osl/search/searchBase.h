@@ -65,7 +65,7 @@ namespace osl
 	if (! valid)
 	{
 	  // 本来ここに来てはいけない
-	  recorder.recordInvalidMoveInTable(move, limit);
+	  recorder.recordInvalidMoveInTable(state, move, limit);
 	  throw hash::HashCollision();
 	}
 	return valid;
