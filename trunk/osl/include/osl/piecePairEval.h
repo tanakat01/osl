@@ -5,6 +5,8 @@
 
 #include "osl/piece.h"
 #include "osl/board.h"
+#include "osl/move.h"
+#include "osl/evalTraits.h"
 #include <cassert>
 namespace osl
 {
@@ -113,7 +115,7 @@ namespace osl
     {
       for(int i=0;i<PIECE_SIZE;i++) {
 	const unsigned int target = PiecePairEvalTable::indexOf(state.getPieceOf(i));
-	if ((target != indexOld) && (target != indexOld2)
+	if ((target != indexOld) && (target != indexOld2))
 	{
 	  val += piecePairEvalTable.valueOf(target, indexNew);
 	  val += piecePairEvalTable.valueOf(target, indexNew2);
