@@ -198,7 +198,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move, int limit)
   assert(base_t::curDepth() == 0);
 
   // まずテーブルを牽く
-  SimpleHashRecord *record = base_t::table->find(base_t::state().getHash());
+  SimpleHashRecord *record = base_t::table->find(base_t::currentHash());
   if (record)
   {
     int table_value;

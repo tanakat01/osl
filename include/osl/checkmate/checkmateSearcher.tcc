@@ -108,8 +108,8 @@ namespace osl
   } // namespace checkmate
 } // namespace osl
 
-template<typename State,class Table,class HEstimator,class CostEstimator>
-osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
+template <class Table,class HEstimator,class CostEstimator>
+osl::checkmate::CheckmateSearcher<Table,HEstimator,CostEstimator>::
 CheckmateSearcher(Player a, Table& t, size_t limit)
   : state(0), table(t), node_count(0), search_node_limit(0), 
     total_node_count(0), total_node_limit(limit), verbose_destructor(false),
@@ -118,8 +118,8 @@ CheckmateSearcher(Player a, Table& t, size_t limit)
   check_assert(t.getAttacker() == attacker);
 }
 
-template<typename State,class Table,class HEstimator,class CostEstimator>
-osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
+template <class Table,class HEstimator,class CostEstimator>
+osl::checkmate::CheckmateSearcher<Table,HEstimator,CostEstimator>::
 ~CheckmateSearcher()
 {
   clearNodeCount();
@@ -128,18 +128,18 @@ osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
 			    total_node_count, total_node_limit);
 }
 
-template<typename State,class Table,class HEstimator,class CostEstimator>
+template <class Table,class HEstimator,class CostEstimator>
 inline
-bool osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
+bool osl::checkmate::CheckmateSearcher<Table,HEstimator,CostEstimator>::
 exceedNodeCount(unsigned int future_cost) const
 {
   return (node_count + future_cost > search_node_limit) 
     || (node_count > search_node_limit);
 }
 
-template<typename State,class Table,class HEstimator,class CostEstimator>
+template <class Table,class HEstimator,class CostEstimator>
 template<osl::Player P>
-bool osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
+bool osl::checkmate::CheckmateSearcher<Table,HEstimator,CostEstimator>::
 setUpAttackNode(CheckHashRecord *record)
 {
   check_assert(record->needMoveGeneration()); // 初めて訪れる局面    
@@ -171,14 +171,14 @@ setUpAttackNode(CheckHashRecord *record)
   return false;
 }
 
-template<typename State,class Table,class HEstimator,class CostEstimator>
+template <class Table,class HEstimator,class CostEstimator>
 template<osl::Player P>
-void osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
+void osl::checkmate::CheckmateSearcher<Table,HEstimator,CostEstimator>::
 attack(unsigned int proof_limit, unsigned int disproof_limit, 
        CheckHashRecord *parent, CheckHashRecord *record)
 {
 #ifndef NDEBUG
-  CheckmateRecorder::Tracer tracer("attack ", record, state->getHash(), path,
+  CheckmateRecorder::Tracer tracer("attack ", record, key, path,
 				   proof_limit, disproof_limit);
 #endif
   node_count++;
@@ -198,7 +198,7 @@ attack(unsigned int proof_limit, unsigned int disproof_limit,
   {
     const CheckHashRecord *loop = 
       (*record->sameBoards).template
-      findIneffectiveDropLoop<P>(state->getHash().blackStand());
+      findIneffectiveDropLoop<P>(key.blackStand());
     if (loop)
     {
       record->setLoopDetection(path, loop);
@@ -229,9 +229,10 @@ attack(unsigned int proof_limit, unsigned int disproof_limit,
 #    endif      
       DisproofOracleAttack<P> oracle(record, p->path);
       assert(oracle.isValid());
-      typedef OracleDisprover<State,Table> disprover_t;
+      typedef OracleDisprover<Table> disprover_t;
       disprover_t disprover(table);
-      const bool disproved = disprover.proofNoCheckmate(*state, path, oracle);
+      const bool disproved = disprover.proofNoCheckmate(*state, key,
+							path, oracle);
 #    ifdef CHECKMATE_DEBUG
       ratio.add(disproved);
 #    endif      
@@ -255,7 +256,7 @@ attack(unsigned int proof_limit, unsigned int disproof_limit,
     check_assert(! record->findLoop(path, table.getTwinTable()));
     unsigned int child_best_proof_number, child_second_best_proof_number;
     unsigned int current_disproof_number, child_best_disproof_number;
-    CheckMove *bestMove;
+    CheckMove *best_move;
     ProofDisproof bestResultInSolved;
 #ifdef CHECK_EXTRA_LIMIT_PROOF
     const unsigned int proof_average =
@@ -264,8 +265,8 @@ attack(unsigned int proof_limit, unsigned int disproof_limit,
 				   child_best_proof_number,
 				   child_second_best_proof_number,
 				   current_disproof_number, child_best_disproof_number,
-				   bestResultInSolved, bestMove);
-    if (! bestMove)
+				   bestResultInSolved, best_move);
+    if (! best_move)
     {
       if (! bestResultInSolved.isLoopDetection())
       {
@@ -281,35 +282,37 @@ attack(unsigned int proof_limit, unsigned int disproof_limit,
 	return;
       }
     }
-    check_assert(bestMove);
-    record->bestMove = bestMove;
+    check_assert(best_move);
+    record->bestMove = best_move;
 
-    if (! bestMove->record)
+    HashKey new_key = key.newHashWithMove(best_move->move);
+    PathEncoding new_path = PathEncoding(path, best_move->move);
+    if (! best_move->record)
     {
-      CheckTableUtil::allocateNext(bestMove->move, bestMove->record, table,
-				   state->getHash(), path, record);
-      if (bestMove->record->isVisited
-	  || bestMove->findLoop(path, table.getTwinTable())
-	  || bestMove->record->proofDisproof().isPawnDropFoul(bestMove->move)
-	  || (bestMove->record->proof()
-	      && ((bestMove->record->proofDisproof()
+      CheckTableUtil::allocate(best_move->move, best_move->record, table,
+			       new_key, new_path, record);
+      if (best_move->record->isVisited
+	  || best_move->findLoop(path, table.getTwinTable())
+	  || best_move->record->proofDisproof().isPawnDropFoul(best_move->move)
+	  || (best_move->record->proof()
+	      && ((best_move->record->proofDisproof()
 		   != CheckHashRecord::initialProofDisproof())
-		  || (bestMove->record->distance <= record->distance))))
+		  || (best_move->record->distance <= record->distance))))
 	continue; // confluence or something found by using dominance, so perform selection again
     }
 
-    check_assert(bestMove->record);
-    check_assert(! bestMove->record->isVisited);
-    check_assert(! bestMove->findLoop(path, table.getTwinTable()));
-    check_assert(bestMove->record->isConsistent());
-    if (bestMove->record->proof()==0)
+    check_assert(best_move->record);
+    check_assert(! best_move->record->isVisited);
+    check_assert(! best_move->findLoop(path, table.getTwinTable()));
+    check_assert(best_move->record->isConsistent());
+    if (best_move->record->proof()==0)
     {
-      check_assert(! (bestMove->record->proofDisproof()
-		      .isPawnDropFoul(bestMove->move)));
+      check_assert(! (best_move->record->proofDisproof()
+		      .isPawnDropFoul(best_move->move)));
       if (record->bestMove == 0)
-	record->bestMove = bestMove;
-      check_assert(bestMove == record->bestMove);
-      check_assert(bestMove->record->hasProofPieces());
+	record->bestMove = best_move;
+      check_assert(best_move == record->bestMove);
+      check_assert(best_move->record->hasProofPieces());
       record->setProofPiecesAttack(P);
       record->propagateCheckmate<P>(ProofDisproof::Checkmate());
       CheckmateRecorder::setLeaveReason("checkmate found");
@@ -329,88 +332,98 @@ attack(unsigned int proof_limit, unsigned int disproof_limit,
       return;
     }
 
-    const ProofDisproof& pdp = bestMove->record->proofDisproof();
+    const ProofDisproof& pdp = best_move->record->proofDisproof();
     check_assert(! pdp.isFinal());
     check_assert(record->useMaxInsteadOfSum
-		 || (bestMove->record->distance > record->distance));
+		 || (best_move->record->distance > record->distance));
 #ifdef CHECK_EXTRA_LIMIT_PROOF
     const unsigned int next_proof_limit
       = addWithSaturation(proof_limit, child_second_best_proof_number, proof_average)
-      - bestMove->cost_proof;
+      - best_move->cost_proof;
 #else
     const unsigned int next_proof_limit
       = ((proof_limit <= child_second_best_proof_number)
 	 ? proof_limit
 	 : child_second_best_proof_number +1)
-      - bestMove->cost_proof;
+      - best_move->cost_proof;
 #endif
     const unsigned int next_disproof_limit
       = disproof_limit-current_disproof_number+child_best_disproof_number;
     ChildDefenseHelper<P,CheckmateSearcher>
       helper(*this, next_proof_limit, next_disproof_limit, 
-	     record, bestMove->record);
-    CheckmateRecorder::setNextMove(&*bestMove);
-    ApplyMoveWithPath<P>::doUndoMove(*state,path,bestMove->move,helper);
-    check_assert(bestMove->record->isConfluence
-		 || (bestMove->record->parent == record));
+	     record, best_move->record);
+    CheckmateRecorder::setNextMove(&*best_move);
+
+    std::swap(key, new_key);
+    std::swap(path, new_path);
+
+    ApplyMove<P>::doUndoMove(*state, best_move->move, helper);
+
+    key = new_key;
+    path = new_path;
+
+    check_assert(best_move->record->isConfluence
+		 || (best_move->record->parent == record));
     if (record->proofDisproof().isFinal())
       return;
     if (pdp.proof() == 0)
     {
-      if (! pdp.isPawnDropFoul(bestMove->move))
+      if (! pdp.isPawnDropFoul(best_move->move))
       {
 	if (record->bestMove == 0) // TODO: 2057:72
-	  record->bestMove = bestMove;
-	check_assert(bestMove == record->bestMove);
-	check_assert(bestMove->record->hasProofPieces());
+	  record->bestMove = best_move;
+	check_assert(best_move == record->bestMove);
+	check_assert(best_move->record->hasProofPieces());
 	record->setProofPiecesAttack(P);
 	record->propagateCheckmate<P>(ProofDisproof::Checkmate()); // Checkmate instead of NoEscape
 	CheckmateRecorder::setLeaveReason("checkmate found after move");
 	return; // 詰み
       }
       // 打歩詰め
-      record->addToSolvedInAttack(*bestMove, ProofDisproof::PawnCheckmate());
+      record->addToSolvedInAttack(*best_move, ProofDisproof::PawnCheckmate());
       record->filter.addTarget(MoveFlags::NoPromote);
     }
     else if (pdp.disproof() == 0) // 不詰
     {
       check_assert(! pdp.isLoopDetection());
-      record->addToSolvedInAttack(*bestMove, pdp);
+      record->addToSolvedInAttack(*best_move, pdp);
 #ifdef DISPROOF_SIMULATION
-      assert(bestMove->move.isValid());
-      if (bestMove->move.isDrop())
+      assert(best_move->move.isValid());
+      if (best_move->move.isDrop())
       {
-	const Ptype ptype = bestMove->move.ptype();
+	const Ptype ptype = best_move->move.ptype();
 	if ((ptype == ROOK) || (ptype == BISHOP))
 	{
 	  DefenseSimulation<P>::disproofDropSibling
-	    (*state, path, record, table, *bestMove, node_count);
+	    (*state, key, path, record, table, *best_move, node_count);
 	}
       }
 #endif
     }
 #ifdef PAWN_CHECKMATE_SENSITIVE
-    const TwinEntry *loopDetected = bestMove->findLoop(path, table.getTwinTable());
+    const TwinEntry *loopDetected = best_move->findLoop(path, table.getTwinTable());
     if (((pdp == ProofDisproof::PawnCheckmate()) 
 	 || (loopDetected && loopDetected->move.record
 	     && (loopDetected->move.record->bestResultInSolved
 		 == ProofDisproof::PawnCheckmate())))
-	&& PawnCheckmateMoves::hasParingNoPromote(bestMove->move))
+	&& PawnCheckmateMoves::hasParingNoPromote(best_move->move))
     {
-      const Move tryNoPromote = bestMove->move.noPromote();
+      const Move try_nopromote = best_move->move.noPromote();
       for (CheckMoveList::iterator p=record->moves.begin(); 
 	   p!=record->moves.end(); ++p)
       {
-	if (p->move == tryNoPromote)
+	if (p->move == try_nopromote)
 	{
 	  if (! p->record)
 	  {
 	    p->flags.unset(MoveFlags::NoPromote); // 一つだけ候補に加える
-	    CheckTableUtil::allocateNext
-	      (p->move, p->record, table, state->getHash(), path, record);
+	    const HashKey new_key = key.newHashWithMove(try_nopromote);
+	    const PathEncoding new_path(path, try_nopromote);
+	    CheckTableUtil::allocate
+	      (p->move, p->record, table, new_key, new_path, record);
 #ifdef DISPROOF_SIMULATION
 	    DefenseSimulation<P>::disproofNoPromote
-	      (*state, path, record, table, *p, *bestMove, node_count);
+	      (*state, new_key, new_path, record, table, *p, *best_move, node_count);
 #endif	    
 	  }
 	  break;
@@ -421,9 +434,9 @@ attack(unsigned int proof_limit, unsigned int disproof_limit,
   }
 }
 
-template<typename State,class Table,class HEstimator,class CostEstimator>
+template <class Table,class HEstimator,class CostEstimator>
 template<osl::Player P>
-bool osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
+bool osl::checkmate::CheckmateSearcher<Table,HEstimator,CostEstimator>::
 setUpDefenseNode(CheckHashRecord *record)
 {
   check_assert(record->needMoveGeneration()); // 初めて訪れる局面
@@ -465,14 +478,14 @@ setUpDefenseNode(CheckHashRecord *record)
   return false;
 }
   
-template<typename State,class Table,class HEstimator,class CostEstimator>
+template <class Table,class HEstimator,class CostEstimator>
 template<osl::Player P>
-void osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
+void osl::checkmate::CheckmateSearcher<Table,HEstimator,CostEstimator>::
 defense(unsigned int proof_limit, unsigned int disproof_limit, 
 	CheckHashRecord *parent, CheckHashRecord *record)
 {
 #ifndef NDEBUG
-  CheckmateRecorder::Tracer tracer("defense", record, state->getHash(), path,
+  CheckmateRecorder::Tracer tracer("defense", record, key, path,
 				   proof_limit, disproof_limit);
 #endif
   node_count++;
@@ -492,7 +505,7 @@ defense(unsigned int proof_limit, unsigned int disproof_limit,
   {
     const CheckHashRecord *loop = 
       (*record->sameBoards).template
-      findIneffectiveDropLoop<P>(state->getHash().blackStand());
+      findIneffectiveDropLoop<P>(key.blackStand());
     if (loop)
     {
       record->setLoopDetection(path, loop);
@@ -520,11 +533,12 @@ defense(unsigned int proof_limit, unsigned int disproof_limit,
     {
       DisproofOracleDefense<P> oracle(record, p->path);
       assert(oracle.isValid());
-      typedef OracleDisprover<State,Table> disprover_t;
+      typedef OracleDisprover<Table> disprover_t;
       disprover_t prover(table);
       Move escapeMove;
-      const bool disproved = prover.proofEscape(*state, path, oracle, escapeMove, 
-						record->parent->bestMove->move);
+      const bool disproved
+	= prover.proofEscape(*state, key, path, oracle, escapeMove, 
+			     record->parent->bestMove->move);
 #    ifdef CHECKMATE_DEBUG
       ratio.add(disproved);
 #    endif      
@@ -548,7 +562,7 @@ defense(unsigned int proof_limit, unsigned int disproof_limit,
     unsigned int child_best_disproof_number, child_second_best_disproof_number;
     unsigned int current_proof_number, child_best_proof_number;
     ProofDisproof bestResultInSolved;
-    CheckMove *bestMove;
+    CheckMove *best_move;
 #ifdef CHECK_EXTRA_LIMIT_DISPROOF
     const unsigned int disproof_average =
 #endif
@@ -556,8 +570,8 @@ defense(unsigned int proof_limit, unsigned int disproof_limit,
 				    child_best_disproof_number,
 				    child_second_best_disproof_number,
 				    current_proof_number, child_best_proof_number,
-				    bestResultInSolved, bestMove);
-    if (! bestMove)
+				    bestResultInSolved, best_move);
+    if (! best_move)
     {
       if (! record->filter.isTarget(MoveFlags::BlockingBySacrifice))
       {
@@ -567,28 +581,30 @@ defense(unsigned int proof_limit, unsigned int disproof_limit,
 	{
 	  if (p->flags.isSet(MoveFlags::BlockingBySacrifice))
 	  {
+	    const HashKey new_key = key.newHashWithMove(p->move);
+	    const PathEncoding new_path(path, p->move);
 	    if (! p->record)
 	    {
-	      CheckTableUtil::allocateNext
-		(p->move, p->record, table, state->getHash(), path, record);
+	      CheckTableUtil::allocate
+		(p->move, p->record, table, new_key, new_path, record);
 	    }
 #ifdef PROOF_SIMULATION
-	    if (BlockingSimulation<P>::proof(*state, path, record, table, *p,
-					     node_count))
+	    if (BlockingSimulation<P>::proof(*state, new_key, new_path, 
+					     record, table, *p, node_count))
 	      p->flags = MoveFlags::Solved;
 	    else
 #endif
-	      bestMove = &*p;
+	      best_move = &*p;
 	  }
 	}
       }
-      if ((! bestMove) && (! record->filter.isTarget(MoveFlags::Upward)))
+      if ((! best_move) && (! record->filter.isTarget(MoveFlags::Upward)))
       {
 	record->filter.addTarget(MoveFlags::Upward);
 	record->useMaxInsteadOfSum = true;
 	continue;
       }
-      if (! bestMove)
+      if (! best_move)
       {
 	CheckmateRecorder::setLeaveReason("no unsolved moves");
 	check_assert(record->bestResultInSolved.proof() == 0);
@@ -599,41 +615,43 @@ defense(unsigned int proof_limit, unsigned int disproof_limit,
       }
       continue;
     }
-    check_assert(bestMove);
-    record->bestMove = &*bestMove;
+    check_assert(best_move);
+    record->bestMove = &*best_move;
 
-    if (! bestMove->record)
+    HashKey new_key = key.newHashWithMove(best_move->move);
+    PathEncoding new_path(path, best_move->move);
+    if (! best_move->record)
     {
-      CheckTableUtil::allocateNext(bestMove->move, bestMove->record, table,
-				   state->getHash(), path, record);
-      if ((! bestMove->record->isVisited)
-	  && (! bestMove->findLoop(path, table.getTwinTable()))
-	  && bestMove->record->disproof()
-	  && ((bestMove->record->proofDisproof() 
+      CheckTableUtil::allocate(best_move->move, best_move->record, table,
+			       new_key, new_path, record);
+      if ((! best_move->record->isVisited)
+	  && (! best_move->findLoop(path, table.getTwinTable()))
+	  && best_move->record->disproof()
+	  && ((best_move->record->proofDisproof() 
 	       != CheckHashRecord::initialProofDisproof())
-	      || (bestMove->record->distance <= record->distance)))
+	      || (best_move->record->distance <= record->distance)))
 	continue; // confluence or something found by using dominance, so perform selection again
     }
 
-    check_assert(bestMove->record);
-    if (bestMove->record->disproof()==0)
+    check_assert(best_move->record);
+    if (best_move->record->disproof()==0)
     {
       record->setDisproofPiecesDefense(alt(P));
       record->twins.clear();
-      record->propagateNoCheckmate<P>(bestMove->record->proofDisproof());
+      record->propagateNoCheckmate<P>(best_move->record->proofDisproof());
       CheckmateRecorder::setLeaveReason("no checkmate found");
       return;
     }
-    if (bestMove->record->isVisited)
+    if (best_move->record->isVisited)
     {
-      record->setLoopDetection(path, *bestMove, bestMove->record);
+      record->setLoopDetection(path, *best_move, best_move->record);
       CheckmateRecorder::setLeaveReason("loop to visited");
       return;
     }
-    if (const TwinEntry *loop = bestMove->findLoop(path, table.getTwinTable()))
+    if (const TwinEntry *loop = best_move->findLoop(path, table.getTwinTable()))
     {
       record->setLoopDetectionTryMerge<P>
-	(path, *bestMove, loop->loopTo);
+	(path, *best_move, loop->loopTo);
       CheckmateRecorder::setLeaveReason("loop found");
       return;
     }
@@ -649,56 +667,62 @@ defense(unsigned int proof_limit, unsigned int disproof_limit,
       CheckmateRecorder::setLeaveReason("limit over");
       return;
     }
-    check_assert(bestMove->record && (! bestMove->record->isVisited)
-		 && (! bestMove->findLoop(path, table.getTwinTable())));
-    check_assert(! bestMove->record->proofDisproof().isFinal());
+    check_assert(best_move->record && (! best_move->record->isVisited)
+		 && (! best_move->findLoop(path, table.getTwinTable())));
+    check_assert(! best_move->record->proofDisproof().isFinal());
     const unsigned int next_proof_limit
       = proof_limit-current_proof_number+child_best_proof_number;
 #ifdef CHECK_EXTRA_LIMIT_DISPROOF
     const unsigned int next_disproof_limit
       = addWithSaturation(disproof_limit, 
 			  child_second_best_disproof_number, disproof_average)
-      - bestMove->cost_disproof;
+      - best_move->cost_disproof;
 #else
     const unsigned int next_disproof_limit
       = ((disproof_limit <= child_second_best_disproof_number)
 	 ? disproof_limit 
 	 : child_second_best_disproof_number +1)
-      - bestMove->cost_disproof;
+      - best_move->cost_disproof;
 #endif
     ChildAttackHelper<P,CheckmateSearcher> 
       helper(*this, next_proof_limit, next_disproof_limit, 
-	     record, bestMove->record);
-    CheckmateRecorder::setNextMove(&*bestMove);
-    ApplyMoveWithPath<PlayerTraits<P>::opponent>::doUndoMove
-      (*state,path,bestMove->move,helper);
-    check_assert(bestMove->record->isConfluence
-		 || (bestMove->record->parent == record)
+	     record, best_move->record);
+    CheckmateRecorder::setNextMove(&*best_move);
+
+    std::swap(key, new_key);
+    std::swap(path, new_path);
+    ApplyMove<PlayerTraits<P>::opponent>
+      ::doUndoMove(*state,best_move->move,helper);
+    key = new_key;
+    path = new_path;
+
+    check_assert(best_move->record->isConfluence
+		 || (best_move->record->parent == record)
 		 || record->finalByDominance());
     if (record->proofDisproof().isFinal())
       return;
-    if (bestMove->record->disproof()==0)
+    if (best_move->record->disproof()==0)
     {
       record->setDisproofPiecesDefense(alt(P));
       record->twins.clear();
-      record->propagateNoCheckmate<P>(bestMove->record->proofDisproof());
+      record->propagateNoCheckmate<P>(best_move->record->proofDisproof());
       CheckmateRecorder::setLeaveReason("no checkmate after move");
       return; // 不詰
     }
 #ifdef PROOF_SIMULATION
-    if ((bestMove->record->proof()==0)
-	&& bestMove->move.isDrop())
+    if ((best_move->record->proof()==0)
+	&& best_move->move.isDrop())
     {
-      BlockingSimulation<P>::proofSibling(*state, path, record, table, 
-					  *bestMove, node_count);
+      BlockingSimulation<P>::proofSibling(*state, key, path, record, table, 
+					  *best_move, node_count);
     }
 #endif
   }
 }
 
-template<typename State,class Table,class HEstimator,class CostEstimator>
+template <class Table,class HEstimator,class CostEstimator>
 inline
-bool osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
+bool osl::checkmate::CheckmateSearcher<Table,HEstimator,CostEstimator>::
 exceedRootTolerance(unsigned int proof_number, unsigned int disproof_number,
 		    unsigned int continuousNoExpandLoop)
 {
@@ -707,35 +731,36 @@ exceedRootTolerance(unsigned int proof_number, unsigned int disproof_number,
     || (continuousNoExpandLoop >= ROOT_NOEXPAND_TOL);
 }
 
-template<typename State,class Table,class HEstimator,class CostEstimator>
+template <class Table,class HEstimator,class CostEstimator>
 template<osl::Player P>
-osl::checkmate::ProofDisproof osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
-hasCheckmateMove(State& s, const PathEncoding& rootPath, 
-		 size_t search_node_limit, Move& bestMove)
+const osl::checkmate::ProofDisproof osl::checkmate::CheckmateSearcher<Table,HEstimator,CostEstimator>::
+hasCheckmateMove(state_t& s, const HashKey& root_key,
+		 const PathEncoding& root_path, 
+		 size_t search_node_limit, Move& best_move)
 {
   assert(P == attacker);
   check_assert(s.getTurn()==P);
   assert(node_count == 0);
   state = &s;
-  path = rootPath;
+  path = root_path;
+  key = root_key;
   CheckmateRecorder::setState(state);
 
-  CheckHashRecord *record = table.find(state->getHash());
+  CheckHashRecord *record = table.find(key);
   if (! record)
   {
     const PieceStand white_stand(WHITE, *state);
 
     CheckHashRecord *root = table.root();
     root->distance = path.getDepth()-1;
-    CheckTableUtil::allocate(record, table, state->getHash(), white_stand,
-			     path, root);
+    CheckTableUtil::allocate(record, table, key, white_stand, path, root);
   }
   if (record->proofDisproof().isFinal())
   {
     if (record->hasBestMove())
-      bestMove = record->bestMove->move;
+      best_move = record->bestMove->move;
     check_assert((record->proof() != 0) || 
-		 (record->hasBestMove() && bestMove.isValid()));
+		 (record->hasBestMove() && best_move.isValid()));
     return record->proofDisproof();
   }
   assert(record->parent);
@@ -753,7 +778,7 @@ hasCheckmateMove(State& s, const PathEncoding& rootPath,
   check_assert(! record->isVisited);
   for (;;)
   {
-    assert(path == rootPath);
+    assert(path == root_path);
     const size_t nodeSizeAtRoot = table.size();
     CheckmateRecorder::setNextMove(0);
     attack<P>(ROOT_PROOF_TOL, ROOT_DISPROOF_TOL, record->parent, record);
@@ -772,10 +797,10 @@ hasCheckmateMove(State& s, const PathEncoding& rootPath,
     {
       if (record->hasBestMove())
       {
-	bestMove = record->bestMove->move;
-	check_assert((disproof_number == 0) || bestMove.isValid());
+	best_move = record->bestMove->move;
+	check_assert((disproof_number == 0) || best_move.isValid());
       }
-      check_assert((proof_number != 0) || (record->hasBestMove() && bestMove.isValid()));
+      check_assert((proof_number != 0) || (record->hasBestMove() && best_move.isValid()));
       clearNodeCount();
       return record->proofDisproof();
     }
@@ -787,21 +812,22 @@ hasCheckmateMove(State& s, const PathEncoding& rootPath,
   }
 }
 
-template<typename State,class Table,class HEstimator,class CostEstimator>
+template <class Table,class HEstimator,class CostEstimator>
 template<osl::Player P>
-osl::checkmate::ProofDisproof osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
-hasEscapeMove(State& s, const PathEncoding& rootPath, 
+const osl::checkmate::ProofDisproof osl::checkmate::CheckmateSearcher<Table,HEstimator,CostEstimator>::
+hasEscapeMove(state_t& s, const HashKey& root_key, const PathEncoding& root_path,
 	      size_t search_node_limit, Move last_move)
 {
   assert(P == attacker);
   assert(s.getTurn()==alt(P));
   assert(node_count == 0);
   state = &s;
-  path = rootPath;
+  path = root_path;
+  key = root_key;
   CheckmateRecorder::setState(state);
   check_assert(state->hasEffectBy(P,(*state).template getKingPosition<PlayerTraits<P>::opponent>()));
 
-  CheckHashRecord *record = table.find(state->getHash());
+  CheckHashRecord *record = table.find(key);
   if (! record)
   {
     const PieceStand white_stand(WHITE, *state);
@@ -810,8 +836,7 @@ hasEscapeMove(State& s, const PathEncoding& rootPath,
     root->moves.clear();
     root->moves.push_back(CheckMove(last_move));
     root->bestMove = &*root->moves.begin();
-    CheckTableUtil::allocate(record, table, state->getHash(), white_stand,
-			     path, root);
+    CheckTableUtil::allocate(record, table, key, white_stand, path, root);
   }
   if (record->proofDisproof().isFinal())
   {
@@ -835,7 +860,7 @@ hasEscapeMove(State& s, const PathEncoding& rootPath,
   for (;;)
   {
     const size_t nodeSizeAtRoot = table.size();
-    check_assert(path == rootPath);
+    check_assert(path == root_path);
     CheckmateRecorder::setNextMove(0);
     defense<P>(ROOT_PROOF_TOL, ROOT_DISPROOF_TOL, record->parent, record);
     record->isVisited = false;

@@ -53,6 +53,21 @@ namespace osl
       }
 
       /**
+       * white_stand を作ってからrecordを確保する
+       */
+      template <class Table>
+      static
+      void allocate(Move last_move, CheckHashRecord*& record, Table& table, 
+		    const HashKey& key, const PathEncoding& path,
+		    CheckHashRecord *parent)
+      {
+	assert(parent);
+	const PieceStand white_stand = nextStand(WHITE, parent->stand(WHITE),
+						 last_move);
+	allocate(record, table, key, white_stand, path, parent);
+      }
+
+      /**
        * keyBefore と pathBefore に nextMove を指した後のものにしてから
        * record を確保する
        */

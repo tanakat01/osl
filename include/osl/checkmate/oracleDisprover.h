@@ -4,6 +4,8 @@
 #define _ORACLEDISPROVER_H
 
 #include "osl/checkmate/disproofOracle.h"
+#include "osl/state/numEffectState.h"
+#include "osl/hash/hashKey.h"
 #include "osl/player.h"
 #include "osl/pathEncoding.h"
 namespace osl
@@ -14,20 +16,21 @@ namespace osl
      * Simulationによる不詰の確認.
      * 受方は類似局面で不詰となる手のみを試す．
      */
-    template <class State, class Table>
+    template <class Table>
     class OracleDisprover
     {
     public:
-      typedef State state_t;
+      typedef NumEffectState state_t;
     private:
       Table& table;
-      State *state;
+      state_t *state;
+      HashKey key;
       PathEncoding path;
       Player attacker;
       int node_count;
     public:
-      explicit OracleDisprover(Table& t) : table(t), attacker(t.getAttacker()),
-					   node_count(0)
+      explicit OracleDisprover(Table& t) 
+	: table(t), attacker(t.getAttacker()), node_count(0)
       {
       }
       /** 
@@ -35,7 +38,8 @@ namespace osl
        * 手番は攻方
        */
       template <Player Attacker>
-      bool proofNoCheckmate(State& state, const PathEncoding& path,
+      bool proofNoCheckmate(state_t& state, 
+			    const HashKey& key, const PathEncoding& path,
 			    const DisproofOracleAttack<Attacker>& oracle);
       /** 
        * oracle に基づき詰んでいないかどうかを判定する.
@@ -44,7 +48,8 @@ namespace osl
        * @param state に alt(Attacker) に対して王手がかかっていること
        */
       template <Player Attacker>
-      bool proofEscape(State& state, const PathEncoding& path,
+      bool proofEscape(state_t& state, 
+		       const HashKey& key, const PathEncoding& path,
 		       const DisproofOracleDefense<Attacker>& oracle,
 		       Move& best_move, Move last_move=Move::INVALID());
 
@@ -57,9 +62,9 @@ namespace osl
       void defense(CheckHashRecord *record, const DisproofOracleDefense<P>& oracle);
 
       // テスト兼用template instantiation 用
-      bool proofNoCheckmate(State& state,  const PathEncoding& path,
+      bool proofNoCheckmate(state_t& state,  const PathEncoding& path,
 			    const CheckHashRecord *oracle, const PathEncoding&);
-      bool proofEscape(State& state, const PathEncoding& path,
+      bool proofEscape(state_t& state, const PathEncoding& path,
 		       CheckHashRecord *oracle, const PathEncoding&,
 		       Move&, Move last_move=Move::INVALID());
     private:

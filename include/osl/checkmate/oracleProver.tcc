@@ -62,25 +62,26 @@ namespace osl
   } // namespace checkmate
 } // namespace osl
 
-template <class State, class Table>
+template <class Table>
 template <osl::Player P>
-bool osl::checkmate::OracleProver<State,Table>::
-proofWin(State& state, const PathEncoding& rootPath, 
+bool osl::checkmate::OracleProver<Table>::
+proofWin(state_t& state, const HashKey& key, const PathEncoding& root_path, 
 	 ProofOracleAttack<P> oracle, Move& best_move)
 {
   check_assert(oracle.isValid());
   check_assert(state.getTurn() == P);
-  path = rootPath;
+  path = root_path;
   this->state = &state;
   CheckmateRecorder::setState(&state);
-  CheckHashRecord *record = table.find(state.getHash());
+  this->key = key;
+
+  CheckHashRecord *record = table.find(key);
   if (! record)
   {
     const PieceStand white_stand(WHITE, state);
     CheckHashRecord *root = table.root();
     root->distance = path.getDepth()-1;
-    CheckTableUtil::allocate(record, table, state.getHash(), 
-			     white_stand, path, root);
+    CheckTableUtil::allocate(record, table, key, white_stand, path, root);
   }
   if (! record->proofDisproof().isFinal()
       && (! record->findLoop(path, table.getTwinTable())))
@@ -102,25 +103,26 @@ proofWin(State& state, const PathEncoding& rootPath,
   return false;
 }
 
-template <class State, class Table>
+template <class Table>
 template <osl::Player P>
-bool osl::checkmate::OracleProver<State,Table>::
-proofLose(State& state, const PathEncoding& rootPath, 
+bool osl::checkmate::OracleProver<Table>::
+proofLose(state_t& state, const HashKey& key, const PathEncoding& root_path, 
 	  ProofOracleDefense<P> oracle, Move last_move)
 {
   check_assert(oracle.isValid());
   check_assert(state.getTurn() == alt(P));
-  path = rootPath;
+  path = root_path;
   this->state = &state;
   CheckmateRecorder::setState(&state);
-  CheckHashRecord *record = table.find(state.getHash());
+  this->key = key;
+
+  CheckHashRecord *record = table.find(key);
   if (! record)
   {
     const PieceStand white_stand(WHITE, state);
     CheckHashRecord *root = table.root();
     root->distance = path.getDepth()-1;
-    CheckTableUtil::allocate(record, table, state.getHash(), white_stand,
-			     path, root);
+    CheckTableUtil::allocate(record, table, key, white_stand, path, root);
   }
   if (record->findLoop(path, table.getTwinTable()))
     return false;
@@ -137,15 +139,15 @@ proofLose(State& state, const PathEncoding& rootPath,
   return record->proofDisproof().isCheckmateSuccess();
 }
 
-template <class State, class Table>
+template <class Table>
 template <osl::Player P>
-void osl::checkmate::OracleProver<State,Table>::
+void osl::checkmate::OracleProver<Table>::
 attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
 {
   ++node_count;
 #ifndef NDEBUG
   CheckmateRecorder::Tracer tracer("oracle attack ", record, 
-				   state->getHash(), path, 0, 0);
+				   key, path, 0, 0);
 #endif
   check_assert(oracle.isValid());
   check_assert(state->getTurn() == P);
@@ -159,8 +161,8 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
     =(*state).template getKingPosition<PlayerTraits<P>::opponent>();
   check_assert(! state->hasEffectBy(P,targetKingPosition)); // 逃げる手になっていなかった
 #endif
-  ProofOracleDefense<P> newOracle = oracle.expandOracle();
-  if (! newOracle.isValid())
+  ProofOracleDefense<P> new_oracle = oracle.expandOracle();
+  if (! new_oracle.isValid())
     return;
   Move check_move = oracle.oracle();
   check_assert(check_move.player() == P);
@@ -191,15 +193,21 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
   }
   unsigned int best_move_proof = 1;
   unsigned int best_move_disproof = 1;
+  HashKey new_key;
+  PathEncoding new_path;
+
   if (! record->hasBestMove()) // 合法な王手でなかった場合など
     goto failure_end;
 
   check_assert(record->hasBestMove()
 	       && (record->getBestMove()->move == check_move));
+  new_key = key.newHashWithMove(check_move);
+  new_path = PathEncoding(path, check_move);
+  
   if (! record->getBestMove()->record)
   {
-    CheckTableUtil::allocateNext(check_move, record->getBestMove()->record, 
-				 table, state->getHash(), path, record);
+    CheckTableUtil::allocate(check_move, record->getBestMove()->record, table,
+			     new_key, new_path, record);
     if (record->proofDisproof().isFinal())
     {
       if (record->proofDisproof().isCheckmateSuccess())
@@ -215,9 +223,17 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
     if (! pdp.isFinal())
     {
       OracleProverDefense<P,OracleProver> 
-	oracleProver(this, record->getBestMove()->record, newOracle);
+	oracle_prover(this, record->getBestMove()->record, new_oracle);
       CheckmateRecorder::setNextMove(&*record->getBestMove());
-      ApplyMoveWithPath<P>::doUndoMove(*state, path, check_move, oracleProver);
+
+      std::swap(key, new_key);
+      std::swap(path, new_path);
+      
+      ApplyMove<P>::doUndoMove(*state, check_move, oracle_prover);
+
+      key = new_key;
+      path = new_path;
+
       if (record->proofDisproof().isFinal())
       {
 	if (record->proofDisproof().isCheckmateSuccess())
@@ -264,15 +280,15 @@ failure_end:
   return;
 }
 
-template <class State, class Table>
+template <class Table>
 template <osl::Player P>
-void osl::checkmate::OracleProver<State,Table>::
+void osl::checkmate::OracleProver<Table>::
 defense(CheckHashRecord *record, ProofOracleDefense<P> oracle)
 {
   ++node_count;
 #ifndef NDEBUG
   CheckmateRecorder::Tracer tracer("oracle defense", record, 
-				   state->getHash(), path, 0, 0);
+				   key, path, 0, 0);
 #endif
   check_assert(oracle.isValid());
   check_assert(record);
@@ -311,10 +327,13 @@ examine_moves:
     check_assert(p->move.player() == alt(P));
     if (! record->filter.isTarget(p->flags)) // 中合など
       continue;
+
+    HashKey new_key = key.newHashWithMove(p->move);
+    PathEncoding new_path(path, p->move);
     if (! p->record)
     {
-      CheckTableUtil::allocateNext(p->move, p->record, table, 
-				   state->getHash(), path, record);
+      CheckTableUtil::allocate(p->move, p->record, table, 
+			       new_key, new_path, record);
     }
     if (p->record->isVisited)
     {
@@ -331,14 +350,21 @@ examine_moves:
     const ProofDisproof& pdp = p->record->proofDisproof();
     if (! pdp.isFinal())
     {
-      ProofOracleAttack<P> newOracle = oracle.expandOracle(p->move);
-      if (! newOracle.isValid())
+      ProofOracleAttack<P> new_oracle = oracle.expandOracle(p->move);
+      if (! new_oracle.isValid())
 	return;
       OracleProverAttack<P,OracleProver> 
-	oracleProver(this, p->record, newOracle);
+	oracle_prover(this, p->record, new_oracle);
       CheckmateRecorder::setNextMove(&*p);
-      ApplyMoveWithPath<PlayerTraits<P>::opponent>::
-	doUndoMove(*state, path, p->move, oracleProver);
+
+      std::swap(key, new_key);
+      std::swap(path, new_path);
+
+      ApplyMove<PlayerTraits<P>::opponent>::
+	doUndoMove(*state, p->move, oracle_prover);
+
+      key = new_key;
+      path = new_path;
     }
     if (! pdp.isCheckmateSuccess())
     {
@@ -398,37 +424,39 @@ examine_moves:
   return;
 }
 
-template <class State, class Table>
-bool osl::checkmate::OracleProver<State,Table>::
-proofWin(State& state, const PathEncoding& path,
+template <class Table>
+bool osl::checkmate::OracleProver<Table>::
+proofWin(state_t& state, const PathEncoding& path,
 	 const CheckHashRecord *record, Move& best_move)
 {
+  const HashKey key = HashKey::calcHash(state);
   if (state.getTurn() == BLACK)
   {
     ProofOracleAttack<BLACK> oracle(record);
-    return proofWin(state, path, oracle, best_move);
+    return proofWin(state, key, path, oracle, best_move);
   }
   else
   {
     ProofOracleAttack<WHITE> oracle(record);
-    return proofWin(state, path, oracle, best_move);
+    return proofWin(state, key, path, oracle, best_move);
   }
 }
 
-template <class State, class Table>
-bool osl::checkmate::OracleProver<State,Table>::
-proofLose(State& state, const PathEncoding& path,
-	  const CheckHashRecord *record, Move last_move=Move::INVALID())
+template <class Table>
+bool osl::checkmate::OracleProver<Table>::
+proofLose(state_t& state, const PathEncoding& path,
+	  const CheckHashRecord *record, Move last_move)
 {
+  const HashKey key = HashKey::calcHash(state);
   if (state.getTurn() == BLACK)
   {
     ProofOracleDefense<WHITE> oracle(record);
-    return proofLose(state, path, oracle, last_move);
+    return proofLose(state, key, path, oracle, last_move);
   }
   else
   {
     ProofOracleDefense<BLACK> oracle(record);
-    return proofLose(state, path, oracle, last_move);
+    return proofLose(state, key, path, oracle, last_move);
   }
 }
 

@@ -7,7 +7,7 @@
 #include "osl/checkmate/nullCost.h"
 
 typedef HashEffectState state_t;
-typedef CheckmateSearcher<state_t,SimpleCheckHashTable,NullEstimator,NullCost> 
+typedef CheckmateSearcher<SimpleCheckHashTable,NullEstimator,NullCost> 
 searcher_t;
 
 #ifdef __APPLE__

@@ -38,9 +38,9 @@ namespace osl
     {
     public:
       typedef Table table_t;
-      typedef CheckmateSearcher<State, table_t, HEstimator, CostEstimator> checkmate_t;
-      typedef OracleProver<State,table_t> prover_t;
-      typedef OracleDisprover<State,table_t> disprover_t;
+      typedef CheckmateSearcher<table_t, HEstimator, CostEstimator> checkmate_t;
+      typedef OracleProver<table_t> prover_t;
+      typedef OracleDisprover<table_t> disprover_t;
       struct CheckmatorWithOracle
       {
 	table_t table;
@@ -87,7 +87,8 @@ namespace osl
       {
 	if (oracle.isValid())
 	{
-	  if (get(P).prover.proofWin(state, path, oracle, best_move))
+	  if (get(P).prover.proofWin(state, state.getHash(), path, 
+				     oracle, best_move))
 	  {
 	    ++proof_by_oracle;
 	    assert(best_move.isValid());
@@ -104,7 +105,8 @@ namespace osl
       {
 	if (oracle.isValid())
 	{
-	  if (get(P).disprover.proofNoCheckmate(state, path, oracle))
+	  if (get(P).disprover.proofNoCheckmate(state, state.getHash(),
+						path, oracle))
 	  {
 	    ++disproof_by_oracle;
 	    return true;
@@ -213,7 +215,8 @@ namespace osl
 	}
 #endif
 	const ProofDisproof proof_disproof 
-	  = get(P).searcher.template hasCheckmateMove<P>(state, path, node_limit, best_move);
+	  = get(P).searcher.template hasCheckmateMove<P>
+	  (state, state.getHash(), path, node_limit, best_move);
 	if (proof_disproof.isCheckmateSuccess())
 	{
 	  assert(best_move.isValid());
@@ -281,7 +284,8 @@ namespace osl
 	ProofOracleDefense<attacker> oracle(guide);
 	if (oracle.isValid())
 	{
-	  if (get(attacker).prover.proofLose(state, path, oracle, last_move))
+	  if (get(attacker).prover.proofLose(state, state.getHash(),
+					     path, oracle, last_move))
 	  {
 	    ++proof_by_oracle;
 	    return true;
@@ -290,7 +294,8 @@ namespace osl
 	}
 #endif
 	const ProofDisproof proof_disproof = get(attacker).searcher.template 
-	  hasEscapeMove<attacker>(state, path, node_limit, last_move);
+	  hasEscapeMove<attacker>(state, state.getHash(), path, 
+				  node_limit, last_move);
 	if (proof_disproof.isCheckmateSuccess())
 	{
 	  ++proof_by_search;

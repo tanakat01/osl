@@ -3,6 +3,8 @@
 #include "osl/checkmate/proofDisproof.h"
 #include "osl/checkmate/checkHashTable.h"
 #include "osl/checkmate/checkHashRecord.h"
+#include "osl/state/numEffectState.h"
+#include "osl/hash/hashKey.h"
 #include "osl/pathEncoding.h"
 #include "osl/move.h"
 #include <cstddef>
@@ -27,19 +29,19 @@ namespace osl
      *   - decrease ratio of re-extension of interior nodes
      * - evaluation functions
      *   - more pieces -> less proof number (Kishimoto)
-     * @param State EffectStateで、かつHashStateである必要はあるが、EvalStateで
-     * ある必要はない
      * @param Table SimpleCheckHashTable とか ArrayCheckHashTable など
      */
-    template<typename State, class Table=CheckHashTable, class HEstimator=LibertyEstimator, class CostEstimator=PieceCost>
+    template<class Table=CheckHashTable, 
+	     class HEstimator=LibertyEstimator, class CostEstimator=PieceCost>
     class CheckmateSearcher
     {
     public:
-      typedef State state_t;
+      typedef NumEffectState state_t;
       typedef Table table_t;
     private:
-      State *state;		// acquaintance, delete しないこと
+      state_t *state;		// acquaintance, delete しないこと
       Table& table;
+      HashKey key;
       PathEncoding path;
       int depth;
       /** 現在の探索で消費したノード数 */
@@ -67,18 +69,21 @@ namespace osl
        * stateがPから詰む局面かを返す.
        * stateの手番はPと一致しているという前提
        * @param search_node_limit 探索するnode数の目安
-       * Successの時はbestMoveにその手を
+       * Successの時はbest_moveにその手を
        */
       template <Player P>
-      ProofDisproof hasCheckmateMove(State & state, const PathEncoding& path, 
-				     size_t search_node_limit, Move& bestMove);
-      ProofDisproof hasCheckmateMove
-      (State & state, const PathEncoding& path, size_t limit, Move& bestMove)
+      const ProofDisproof
+      hasCheckmateMove(state_t& state, 
+		       const HashKey& key, const PathEncoding& path, 
+		       size_t search_node_limit, Move& best_move);
+      const ProofDisproof 
+      hasCheckmateMove(state_t& state, const HashKey& key,
+		       const PathEncoding& path, size_t limit, Move& best_move)
       {
 	if (attacker == BLACK)
-	  return hasCheckmateMove<BLACK>(state, path, limit, bestMove);
+	  return hasCheckmateMove<BLACK>(state, key, path, limit, best_move);
 	else
-	  return hasCheckmateMove<WHITE>(state, path, limit, bestMove);
+	  return hasCheckmateMove<WHITE>(state, key, path, limit, best_move);
       }
       /**
        * stateがPによって詰んでいる局面かを返す
@@ -87,18 +92,21 @@ namespace osl
        * stateの手番はalt(P)と一致しているという前提
        * stateはPによって王手がかかっているという前提
        * @param search_node_limit 探索するnode数の目安
-       * @param lastMove 打ち歩詰めの判定に必要
+       * @param last_move 打ち歩詰めの判定に必要
        */
       template <Player P>
-      ProofDisproof hasEscapeMove(State & state, const PathEncoding& path, 
-				  size_t search_node_limit, Move lastMove);
-      ProofDisproof hasEscapeMove(State & state, const PathEncoding& path, 
-				  size_t limit, Move lastMove)
+      const ProofDisproof
+      hasEscapeMove(state_t& state, const HashKey&, const PathEncoding& path, 
+		    size_t search_node_limit, Move last_move);
+      const ProofDisproof
+      hasEscapeMove(state_t& state, 
+		    const HashKey& key, const PathEncoding& path, 
+		    size_t limit, Move last_move)
       {
 	if (attacker == BLACK)
-	  return hasEscapeMove<BLACK>(state, path, limit, lastMove);
+	  return hasEscapeMove<BLACK>(state, key, path, limit, last_move);
 	else
-	  return hasEscapeMove<WHITE>(state, path, limit, lastMove);
+	  return hasEscapeMove<WHITE>(state, key, path, limit, last_move);
       }
       /**
        * attack側

@@ -309,7 +309,7 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
 #ifdef QSEARCH_DEBUG
     QuiescenceLog::pushMove(depth(), move, record);
 #endif
-    const HashKey new_hash = state.state().getHash().newHashWithMove(move);
+    const HashKey new_hash = state.currentHash().newHashWithMove(move);
     int result;
     // 千日手確認
     const Sennichite next_sennichite
@@ -328,7 +328,7 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
       typedef QSearchNextMove<QuiescenceSearch,P> helper_t;
       helper_t helper(result, this, alpha, beta, new_ev, move);
       SimpleHashRecord *dummy=0;	// TODO: 有効活用
-      state.doUndoMoveOrPass<P,helper_t>(move, &dummy, helper);
+      state.doUndoMoveOrPass<P,helper_t>(new_hash, move, &dummy, helper);
     }
     if (EvalTraits<P>::betterThan(result, cur_val))
     {

@@ -23,51 +23,55 @@ namespace osl
       bool *result;
       Disprover *prover;
       state_t *state;
+      const HashKey& new_key;
+      const PathEncoding& new_path;
       DisproofOracleDefense<P> oracle;
-      const PathEncoding& path;
-      Move lastMove;
+      Move last_move;
       CallDisprover(bool *r, Disprover *p, state_t *s, 
-		    DisproofOracleDefense<P> o, const PathEncoding& pa,
-		    Move last)
-	: result(r), prover(p), state(s), oracle(o), path(pa), lastMove(last)
+		    const HashKey& k, const PathEncoding& pa,
+		    DisproofOracleDefense<P> o, Move last)
+	: result(r), prover(p), state(s), new_key(k), new_path(pa), 
+	  oracle(o), last_move(last)
       {
       }
       void operator()(Position)
       {
-	Move escapeMove; // 本当は不要 interface 増やす?
+	Move escape_move; // 本当は不要 interface 増やす?
 	*result = (*prover).template proofEscape<P>
-	  (*state, path, oracle, escapeMove, lastMove);
+	  (*state, new_key, new_path, oracle, escape_move, last_move);
       }
     };
   } // namespace checkmate
 } // namespace osl
 
-template<osl::Player P>
-template<typename State,class Table>
+template <osl::Player P>
+template <class Table>
 inline
 bool osl::checkmate::DefenseSimulation<P>::
-disproof(State& state, PathEncoding& path, Table& table, 
+disproof(NumEffectState& state, 
+	 const HashKey& new_key, const PathEncoding& new_path, Table& table, 
 	 const CheckMove& target, CheckHashRecord *guide, size_t& node_count)
 {
   check_assert(target.record);
   check_assert(state.getTurn() == P);
   DisproofOracleDefense<P> oracle(guide);
   check_assert(oracle.isValid());
-  typedef OracleDisprover<State,Table> disprover_t;
+  typedef OracleDisprover<Table> disprover_t;
   disprover_t disprover(table);
   bool result;
   CallDisprover<disprover_t,P> 
-    helper(&result, &disprover, &state, oracle, path, target.move);
-  ApplyMoveWithPath<P>::doUndoMove
-    (state, path, target.move, helper);
+    helper(&result, &disprover, &state, new_key, new_path, oracle, target.move);
+  ApplyMove<P>::doUndoMove(state, target.move, helper);
   node_count += disprover.nodeCount();
   return result;
 }
 
-template<osl::Player P>
-template<class State, class Table>
+template <osl::Player P>
+template <class Table>
 bool osl::checkmate::DefenseSimulation<P>::
-disproofNoPromote(State& state, PathEncoding& path, 
+disproofNoPromote(NumEffectState& state, 
+		  const HashKey& new_key, 
+		  const PathEncoding& new_path,
 		  CheckHashRecord *record, Table& table, 
 		  CheckMove& target, const CheckMove& guide,
 		  size_t& node_count)
@@ -76,14 +80,14 @@ disproofNoPromote(State& state, PathEncoding& path,
   static stat::Ratio disproven("defense disproof:nopromote");
 #endif
   check_assert(guide.move.noPromote() == target.move);
-  const bool result = disproof(state, path, table, target, guide.record,
-			       node_count);
+  const bool result = disproof(state, new_key, new_path, table, target, 
+			       guide.record, node_count);
   if (result)
   {
     if (target.record->proofDisproof().isCheckmateFail())
       record->addToSolvedInAttack(target, target.record->proofDisproof());
     else
-      check_assert(target.findLoop(path, table.getTwinTable()));
+      check_assert(target.record->findLoop(new_path, table.getTwinTable()));
   }
 #ifdef CHECKMATE_DEBUG
   disproven.add(result);
@@ -91,10 +95,12 @@ disproofNoPromote(State& state, PathEncoding& path,
   return result;
 }
 
-template<osl::Player P>
-template<typename State,class Table>
+template <osl::Player P>
+template <class Table>
 void osl::checkmate::DefenseSimulation<P>::
-disproofDropSibling(State& state, PathEncoding& path, CheckHashRecord *record, 
+disproofDropSibling(NumEffectState& state, 
+		    const HashKey& key, const PathEncoding& path,
+		    CheckHashRecord *record, 
 		    Table& table, const CheckMove& guide, size_t& node_count)
 {
 #ifdef CHECKMATE_DEBUG
@@ -109,15 +115,18 @@ disproofDropSibling(State& state, PathEncoding& path, CheckHashRecord *record,
       continue;
     if (! p->move.isDrop())
       continue;
+
+    const HashKey new_key = key.newHashWithMove(p->move);
+    const PathEncoding new_path(path, p->move);
     if (p->move.ptype() == ptype)
     {
       if (! p->record)
       {
-	CheckTableUtil::allocateNext
-	  (p->move, p->record, table, state.getHash(), path, record);
+	CheckTableUtil::allocate
+	  (p->move, p->record, table, new_key, new_path, record);
       }
       const bool result =
-	disproof(state, path, table, *p, guide.record, node_count);
+	disproof(state, new_key, new_path, table, *p, guide.record, node_count);
       if (result)
       {
 	if (p->record->proofDisproof().isCheckmateFail())
