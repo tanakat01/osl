@@ -227,7 +227,7 @@ void testWinOrLose(const char *curFilename,
     {
       const table_t& table = searcher.getTable(alt(P));
       const CheckHashRecord *record = table.find(key);
-      CheckTableAnalyzer analyzer(useOutlineFormat);
+      CheckTableAnalyzer analyzer(table.getTwinTable(), useOutlineFormat);
       dumpTree(analyzer, record);
       if (lose)
       {
@@ -255,7 +255,7 @@ void testWinOrLose(const char *curFilename,
 	if (showEscapeFilename)
 	  std::cerr << curFilename << "\n";
 	if (isCheckmateFail(record->proofDisproof)
-	    || record->findLoop(path))
+	    || record->findLoop(path, table.getTwinTable()))
 	{
 	  ++numEscape;
 	  size_t leaf_size;
@@ -296,7 +296,7 @@ void testWinOrLose(const char *curFilename,
     {
       const table_t& table = searcher.getTable(P);
       const CheckHashRecord *record = table.find(state.getHash());
-      CheckTableAnalyzer analyzer(useOutlineFormat);
+      CheckTableAnalyzer analyzer(table.getTwinTable(), useOutlineFormat);
       if ((record->proofDisproof != Checkmate)
 	  && (record->proofDisproof != NoCheckmate))
 	std::cerr << record->proofDisproof << "\n";
@@ -324,7 +324,7 @@ void testWinOrLose(const char *curFilename,
       {
 	assert(record);
 	if (isFinal(record->proofDisproof)
-	    || record->findLoop(path))
+	    || record->findLoop(path, table.getTwinTable()))
 	{
 	  ++numEscape;
 	  size_t leaf_size;

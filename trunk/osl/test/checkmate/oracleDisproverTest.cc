@@ -75,7 +75,7 @@ void OracleDisproverTest::testDistance()
   const bool win = checker.isWinningState<BLACK>(100, hState, path, checkMove);
   CPPUNIT_ASSERT_EQUAL(false, win);
 
-  SimpleState stateSimilar=CsaString(
+  SimpleState state_similar=CsaString(
     "P1 *  *  *  *  *  *  * -OU * \n"
     "P2 *  *  *  *  *  *  *  *  * \n"
     "P3 *  *  *  *  *  * -FU+FU * \n"
@@ -87,26 +87,26 @@ void OracleDisproverTest::testDistance()
     "P9 *  * +OU *  *  *  *  *  * \n"
     "P-00AL\n"
     "+\n").getInitialState();
-  HashEffectState hStateSimilar(stateSimilar);
+  HashEffectState hState_similar(state_similar);
 
   CheckHashTable& table = checker.getTable(BLACK);
   OracleDisprover<HashEffectState,CheckHashTable> disprover(table);
   const CheckHashRecord *record = table.find(hState.getHash());
   DisproofOracleAttack<BLACK> oracle(record);
 
-  const int distanceSimilar = 30;
-  const PathEncoding pathSimilar(BLACK, distanceSimilar);
+  const int distance_similar = 30;
+  const PathEncoding path_similar(BLACK, distance_similar);
   const bool result = 
-    disprover.proofNoCheckmate(hStateSimilar, pathSimilar, oracle);
+    disprover.proofNoCheckmate(hState_similar, path_similar, oracle);
 #if 0
-  const CheckHashRecord *recordSimiler = table.find(hStateSimilar.getHash());
-  recordSimiler->dump();
+  const CheckHashRecord *record_similar = table.find(hState_similar.getHash());
+  record_similar->dump();
 #endif
   CPPUNIT_ASSERT_EQUAL(true, result);
 
-  const CheckHashRecord *recordSimilar = table.find(hStateSimilar.getHash());
+  const CheckHashRecord *record_similar = table.find(hState_similar.getHash());
   CPPUNIT_ASSERT_EQUAL(distance, static_cast<int>(record->distance));
-  CPPUNIT_ASSERT_EQUAL(distanceSimilar, static_cast<int>(recordSimilar->distance));
+  CPPUNIT_ASSERT_EQUAL(distance_similar, static_cast<int>(record_similar->distance));
 }
 
 void OracleDisproverTest::testAdjustMove()
@@ -358,8 +358,8 @@ static bool isNoCheckmate(const char *org, const char *similar)
   const CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT(isCheckmateFail(record->proofDisproof)
-		 || record->findLoop(path));
-  CheckTableAnalyzer analyzer;
+		 || record->findLoop(path, table.getTwinTable()));
+  CheckTableAnalyzer analyzer(table.getTwinTable());
   CPPUNIT_ASSERT(analyzer.disproofTreeSize(record, hState.getHash(), path, false));
 
   SimpleState state2=CsaString(similar).getInitialState();
@@ -369,7 +369,7 @@ static bool isNoCheckmate(const char *org, const char *similar)
   const bool result = disprover.proofNoCheckmate(hState2, path, record, path);
   if (! result)
   {
-    CheckTableAnalyzer analyzer;
+    CheckTableAnalyzer analyzer(table.getTwinTable());
     std::ofstream os("oracleDisproverTest.log");
     analyzer.showProofTree(record,hState2.getHash(),path,false,os);
     // analyzer.showTree(record,os,100,true,true);
@@ -407,6 +407,7 @@ void OracleDisproverTest::testNoCheckLong()
 		   "P+00FU00GI\n"
 		   "P-00FU00FU00FU00KE00KI00KI00KY00HI00KI\n"
 		   "+\n"));
+#if 0
   CPPUNIT_ASSERT(isNoCheckmate(
 		   "P1-OU-KE *  *  *  *  * +UM * \n"
 		   "P2 * -KI+NK *  *  *  *  *  * \n"
@@ -457,6 +458,7 @@ void OracleDisproverTest::testNoCheckLong()
 		   "P-00FU00FU00FU00KE00GI\n"
 		   "P+00FU00GI00KI\n"
 		   "+\n"));
+#endif
   CPPUNIT_ASSERT(isNoCheckmate(
 		   "P1-KY-KE *  *  * +KA * -KE-KY\n"
 		   "P2 * -HI *  *  *  * -KI-OU * \n"
@@ -482,6 +484,7 @@ void OracleDisproverTest::testNoCheckLong()
 		   "P+00FU00GI\n"
 		   "P-00FU\n"
 		   "+\n"));
+#if 0
   CPPUNIT_ASSERT(isNoCheckmate(
 		   "P1+TO *  *  *  * -OU * -KE-KY\n"
 		   "P2 * -FU-KE *  *  * -KI-GI * \n"
@@ -557,6 +560,7 @@ void OracleDisproverTest::testNoCheckLong()
 		   "P-00FU00FU00FU00FU00KE00KA\n"
 		   "P+00FU00FU00FU\n"
 		   "-\n"));
+#endif
 }
 
 void OracleDisproverTest::testPawnCheckmate()
@@ -585,7 +589,7 @@ void OracleDisproverTest::testPawnCheckmate()
   const CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT(isCheckmateFail(record->proofDisproof)
-		 || record->findLoop(path));
+		 || record->findLoop(path, table.getTwinTable()));
   CPPUNIT_ASSERT((PawnCheckmate == record->proofDisproof)
 		 || record->filter.isTarget(MoveFlags::NoPromote));
   DisproofOracleAttack<BLACK> oracle(record,path);

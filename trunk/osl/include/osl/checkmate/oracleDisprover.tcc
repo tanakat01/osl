@@ -86,7 +86,7 @@ proofNoCheckmate(State& state, const PathEncoding& rootPath,
   }
 
   if ((! isFinal(record->proofDisproof))
-      && (! record->findLoop(path)))
+      && (! record->findLoop(path, table.getTwinTable())))
   {
     const bool visitedBeforeAttack = record->isVisited;
     CheckmateRecorder::setNextMove(0);
@@ -95,7 +95,7 @@ proofNoCheckmate(State& state, const PathEncoding& rootPath,
     record->isVisited = visitedBeforeAttack;
   }
   if (isCheckmateFail(record->proofDisproof)
-      || record->findLoop(path))
+      || record->findLoop(path, table.getTwinTable()))
     return true;
 
   return false;
@@ -111,10 +111,10 @@ proofEscape(State& state, const PathEncoding& rootPath,
   check_assert(state.getTurn() == alt(P));
 #ifdef CHECKMATE_DEBUG
   check_assert(isCheckmateFail(oracle.guide->proofDisproof)
-	       || oracle.guide->findLoop(oracle.path)
+	       || oracle.guide->findLoop(oracle.path, table.getTwinTable())
 	       || ((! oracle.guide->twins.empty())
 		   && oracle.guide->hasBestMove()
-		   && oracle.guide->getBestMove()->findLoop(oracle.path))
+		   && oracle.guide->getBestMove()->findLoop(oracle.path, table.getTwinTable()))
 	       || oracle.guide->proofDisproof == NoEscape
 	       || (oracle.guide->dump(), 0));
 #endif
@@ -130,7 +130,7 @@ proofEscape(State& state, const PathEncoding& rootPath,
   }
 
   if ((! isFinal(record->proofDisproof))
-      && (! record->findLoop(path)))
+      && (! record->findLoop(path, table.getTwinTable())))
   {
     const bool visitedBeforeDefense = record->isVisited;
     CheckmateRecorder::setNextMove(0);
@@ -139,7 +139,7 @@ proofEscape(State& state, const PathEncoding& rootPath,
     record->isVisited = visitedBeforeDefense;
   }
   if (isCheckmateFail(record->proofDisproof)
-      || record->findLoop(path))
+      || record->findLoop(path, table.getTwinTable()))
   {
     if (record->hasBestMove())
     {
@@ -149,7 +149,7 @@ proofEscape(State& state, const PathEncoding& rootPath,
     }
     else
     {
-      check_assert(record->findLoop(path));
+      check_assert(record->findLoop(path, table.getTwinTable()));
     }
     return true;
   }
@@ -171,7 +171,7 @@ attack(CheckHashRecord *record, DisproofOracleAttack<P> oracle)
   check_assert(state->getTurn() == P);
   check_assert(record);
   check_assert(! record->isVisited);
-  check_assert(! record->findLoop(path));
+  check_assert(! record->findLoop(path, table.getTwinTable()));
   record->isVisited = true;
   check_assert(! isFinal(record->proofDisproof));
 
@@ -223,13 +223,14 @@ examine_moves:
       CheckTableUtil::allocateRecord(p->move, p->record, table, 
 				     state->getHash(), path, record);
     }
-    const TwinEntry *loopDetected = p->findLoop(path);
-    if (loopDetected)
+    
+    if (const TwinEntry *loop 
+	= p->findLoop(path, table.getTwinTable()))
     {
 #ifdef PAWN_CHECKMATE_SENSITIVE
       if ((record->bestResultInSolved != PawnCheckmate)
-	  && loopDetected->move.record
-	  && (loopDetected->move.record->bestResultInSolved == PawnCheckmate))
+	  && loop->move.record
+	  && (loop->move.record->bestResultInSolved == PawnCheckmate))
       {
 	record->bestResultInSolved 
 	  = betterForAttack(record->bestResultInSolved, PawnCheckmate);
@@ -276,7 +277,7 @@ examine_moves:
       record->addToSolvedInAttack(*p, PawnCheckmate);
       continue;
     }
-    if (p->findLoop(path))
+    if (p->findLoop(path, table.getTwinTable()))
     {
       bestResultInSolved = betterForAttack(bestResultInSolved, LoopDetection);
       continue;
@@ -317,7 +318,18 @@ examine_moves:
 				       record->bestResultInSolved);
   check_assert(isCheckmateFail(bestResultInSolved));
   if (bestResultInSolved == LoopDetection)
-    record->template setLoopDetectionInAttack<P>(path);
+  {
+    if (oracle.guide == record)
+    {
+      // twin simulation
+      assert(! record->twins.empty());
+      table.addLoopDetection(path);
+    }
+    else
+    {
+      record->template setLoopDetectionInAttack<P>(path);
+    }
+  }
   else
   {
     record->proofDisproof = record->bestResultInSolved;
@@ -401,7 +413,7 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
   check_assert(! record->isVisited);
   record->isVisited = true;
   check_assert(! isFinal(record->proofDisproof));
-  check_assert(! record->findLoop(path));
+  check_assert(! record->findLoop(path, table.getTwinTable()));
 #ifdef CHECKMATE_DEBUG
   const Position attackKingPosition=(*state).template getKingPosition<P>();
   const Position defenseKingPosition=(*state).template getKingPosition<PlayerTraits<P>::opponent>();
@@ -417,11 +429,20 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
   if (record->sameBoards)
   {
     const CheckHashRecord *loop = 
-       (*record->sameBoards).template
+      (*record->sameBoards).template
       findIneffectiveDropLoop<P>(state->getHash().blackStand());
     if (loop)
     {
-      record->setLoopDetection(path, loop);
+      if (oracle.guide == record)
+      {
+	// twin simulation
+	assert(! record->twins.empty());
+	table.addLoopDetection(path, loop);
+      }
+      else
+      {
+	record->setLoopDetection(path, loop);
+      }
       CheckmateRecorder::setLeaveReason("loop confirmation (drop)");
       return;
     }
@@ -476,15 +497,34 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
 
   if (record->getBestMove()->record->isVisited)
   {
-    record->setLoopDetection(path, *record->getBestMove(), 
-			     record->getBestMove()->record);
+    if (oracle.guide == record)
+    {
+      // twin simulation
+      assert(! record->twins.empty());
+      table.addLoopDetection(path, 
+			     *record->getBestMove(), record->getBestMove()->record);
+    }
+    else
+    {
+      record->setLoopDetection(path, *record->getBestMove(), 
+			       record->getBestMove()->record);
+    }
     CheckmateRecorder::setLeaveReason("loop confirmation");
     return;
   }
-  if (const TwinEntry *loop = record->getBestMove()->findLoop(path))
+  if (const TwinEntry *loop = record->getBestMove()->findLoop(path, table.getTwinTable()))
   {
-    record->template setLoopDetectionTryMerge<P>
-      (path, *record->getBestMove(), loop->loopTo);
+    if (oracle.guide == record)
+    {
+      // twin simulation
+      assert(! record->twins.empty());
+      table.addLoopDetection(path, *record->getBestMove(), loop->loopTo);
+    }
+    else
+    {
+      record->template setLoopDetectionTryMerge<P>
+	(path, *record->getBestMove(), loop->loopTo);
+    }
     CheckmateRecorder::setLeaveReason("loop confirmation");
     return;
   }
@@ -509,10 +549,20 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
     record->twins.clear();
     return;
   }
-  if (const TwinEntry *loop = record->getBestMove()->findLoop(path))
+  if (const TwinEntry *loop
+      = record->getBestMove()->findLoop(path, table.getTwinTable()))
   {
-    record->template
-      setLoopDetectionTryMerge<P>(path, *record->getBestMove(), loop->loopTo);
+    if (oracle.guide == record)
+    {
+      // twin simulation
+      assert(! record->twins.empty());
+      table.addLoopDetection(path, *record->getBestMove(), loop->loopTo);
+    }
+    else
+    {
+      record->template
+	setLoopDetectionTryMerge<P>(path, *record->getBestMove(), loop->loopTo);
+    }
     CheckmateRecorder::setLeaveReason("loop confirmation after move");
     return;
   }

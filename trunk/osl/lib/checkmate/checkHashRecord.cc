@@ -10,6 +10,12 @@ OSL_TRACE;
 #ifdef CHECKMATE_DEBUG
 #  include "osl/stat/ratio.h"
 #endif
+
+// #define TWINLIST_STAT
+
+#ifdef TWINLIST_STAT
+#  include "osl/stat/histogram.h"
+#endif
 #include <iostream>
 
 /** ÄêµÁ¤¹¤ë¤È¶ÉÌÌ¤ÎÍ¥±Û´Ø·¸¤òµ­²±¤·¡¤µÍ/ÉÔµÍ¤À¤±¤Ç¤Ê¤¯¾ÚÌÀ¿ô¤òÅÁÇÅ¤µ¤»¤ë */
@@ -44,10 +50,16 @@ osl::checkmate::CheckHashRecord::
     assert(final_by_dominance->final_by_dominance == 0);
 #endif
   assert(proofDisproof != LoopDetection);
+
+#ifdef TWINLIST_STAT
+  static stat::Histogram t_hist(1,300,0,true);
+  t_hist.add(twins.size());
+#endif
 }
 
 unsigned int osl::checkmate::CheckHashRecord::
 selectBestAttackMove(const PathEncoding& path,
+		     const TwinTable& table,
 		     unsigned int& childBestProofNumber,
 		     unsigned int& childSecondBestProofNumber,
 		     unsigned int& currentDisproofNumber,
@@ -63,7 +75,7 @@ selectBestAttackMove(const PathEncoding& path,
   while (true)
   {
     const unsigned int result = 
-      selectBestAttackMoveMain(path, childBestProofNumber,
+      selectBestAttackMoveMain(path, table, childBestProofNumber,
 			       childSecondBestProofNumber,
 			       currentDisproofNumber,
 			       childBestDisproofNumber, 
@@ -95,7 +107,7 @@ selectBestAttackMove(const PathEncoding& path,
     else
     {
       if (bestChild->record)
-	check_assert(! bestChild->findLoop(path));
+	check_assert(! bestChild->findLoop(path, table));
     }
     return result;
   }
@@ -103,6 +115,7 @@ selectBestAttackMove(const PathEncoding& path,
 
 unsigned int osl::checkmate::CheckHashRecord::
 selectBestAttackMoveMain(const PathEncoding& path,
+			 const TwinTable& table,
 			 unsigned int& childBestProofNumber,
 			 unsigned int& childSecondBestProofNumber,
 			 unsigned int& currentDisproofNumber,
@@ -150,11 +163,11 @@ selectBestAttackMoveMain(const PathEncoding& path,
     {
 #ifdef PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
       if (p->record->sameBoards && (! isFinal(p->record->proofDisproof))
-	  && (! p->record->isVisited) && (! p->findLoop(path)))
+	  && (! p->record->isVisited) && (! p->findLoop(path, table)))
 	p->record->sameBoards->updateSlow<false>(getPlayer(p->move), *p->record, 
 						 PathEncoding(path, p->move));
 #endif      
-      const TwinEntry *loopDetected = p->findLoop(path);
+      const TwinEntry *loopDetected = p->findLoop(path, table);
       if (loopDetected)
       {
 #ifdef PAWN_CHECKMATE_SENSITIVE
@@ -268,6 +281,7 @@ selectBestAttackMoveMain(const PathEncoding& path,
 
 unsigned int osl::checkmate::CheckHashRecord::
 selectBestDefenseMove(const PathEncoding& path,
+		      const TwinTable& table,
 		      unsigned int& childBestDisproofNumber,
 		      unsigned int& childSecondBestDisproofNumber,
 		      unsigned int& currentProofNumber,
@@ -293,7 +307,7 @@ selectBestDefenseMove(const PathEncoding& path,
       check_assert(p->record);
       const ProofDisproof& pdp = p->record->proofDisproof;
       if ((getDisproof(pdp)==0) || p->record->isVisited // ÉÔµÍ
-	  || p->findLoop(path))
+	  || p->findLoop(path, table))
       {
 	bestChild = &*p;
 	return 0;
@@ -309,7 +323,7 @@ selectBestDefenseMove(const PathEncoding& path,
     {
 #ifdef PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
       if (p->record->sameBoards && (! isFinal(p->record->proofDisproof))
-	  && (! p->record->isVisited) && (! p->findLoop(path)))
+	  && (! p->record->isVisited) && (! p->findLoop(path, table)))
       {
 	p->record->sameBoards->updateSlow<true>(alt(getPlayer(p->move)), *p->record, 
 						PathEncoding(path, p->move));
@@ -323,7 +337,7 @@ selectBestDefenseMove(const PathEncoding& path,
       child_disproof=getDisproof(child_proofDisproof);
 
       if ((child_disproof==0) || p->record->isVisited // ÉÔµÍ
-	  || p->findLoop(path))
+	  || p->findLoop(path, table))
       {
 	bestChild = &*p;
 	return 0;

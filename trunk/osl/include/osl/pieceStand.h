@@ -159,6 +159,24 @@ namespace osl
       // my_mask が1のptypeの数は自分から，0のptypeはotherのところの値を
       return PieceStand((flags&my_mask)|(other.flags&~my_mask));
     }     
+    /**
+     * 種類毎に this と other の持駒の多い方を取る (max のalternative)
+     */
+    const PieceStand PieceStand::max2(PieceStand other) const
+    {
+      // other以上の数持っているptypeに対応するcarryが1になる．
+      const unsigned int diff0=((flags|carryMask)-other.flags);
+      const unsigned int mask0=diff0&carryMask;
+
+      // ROOK BISHOP KING GOLD SILVER KNIGHT LANCE用のMASKを作る
+      const unsigned int mask02=(mask0&0x40000024u)+(mask0&0x48022224u);
+      unsigned int my_mask=mask0-(mask02>>3);
+
+      // PAWN用のMASKのみ残す
+      my_mask -= (mask0&0x00800000)>>5;
+      // my_mask が1のptypeの数は自分から，0のptypeはotherのところの値を
+      return PieceStand((other.flags+(diff0&my_mask))&~carryMask);
+    }     
   };
 
   inline bool operator==(PieceStand l, PieceStand r)

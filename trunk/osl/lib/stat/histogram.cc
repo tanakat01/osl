@@ -8,14 +8,17 @@ OSL_TRACE;
 #include <iomanip>
 
 osl::stat::
-Histogram::Histogram(size_t w, size_t len, int s)
-  : data(new size_t[len]), length(len), width(w), start(s)
+Histogram::Histogram(size_t w, size_t len, int s, bool sd)
+  : data(new size_t[len]), length(len), width(w), start(s),
+    show_on_destruct(sd)
 {
   std::fill(&data[0], &data[0]+length, 0);
 }
 osl::stat::
 Histogram::~Histogram()
 {
+  if (show_on_destruct)
+    show(std::cerr);
 }
 void osl::stat::
 Histogram::merge(const Histogram& o)

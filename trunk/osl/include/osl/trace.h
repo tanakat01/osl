@@ -3,6 +3,8 @@
 #ifndef _TRACE_H
 #define _TRACE_H
 
+// #define OSL_STATIC_INITIALIZER_TRACE
+
 #ifdef OSL_STATIC_INITIALIZER_TRACE
 #  include <iostream>
 #endif

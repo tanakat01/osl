@@ -91,7 +91,7 @@ static bool isCheckmate(const char *org, const char *similar)
   const bool result = prover.proofWin(hState2, path, record, bestMove);
   if (! result)
   {
-    CheckTableAnalyzer analyzer;
+    CheckTableAnalyzer analyzer(table.getTwinTable());
     std::ofstream os("oracleProverTest.log");
     analyzer.showProofTree(record,hState.getHash(),path,true,os);
 

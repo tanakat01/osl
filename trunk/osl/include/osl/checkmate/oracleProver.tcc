@@ -80,7 +80,7 @@ proofWin(State& state, const PathEncoding& rootPath,
     CheckTableUtil::allocateRecord(record, table, state.getHash(), path, root);
   }
   if (! isFinal(record->proofDisproof)
-      && (! record->findLoop(path)))
+      && (! record->findLoop(path, table.getTwinTable())))
   {
     const bool visitedBeforeAttack = record->isVisited;
     CheckmateRecorder::setNextMove(0);
@@ -117,7 +117,7 @@ proofLose(State& state, const PathEncoding& rootPath,
     root->distance = path.getDepth()-1;
     CheckTableUtil::allocateRecord(record, table, state.getHash(), path, root);
   }
-  if (record->findLoop(path))
+  if (record->findLoop(path, table.getTwinTable()))
     return false;
   if (! isFinal(record->proofDisproof))
   {
@@ -145,7 +145,7 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
   check_assert(state->getTurn() == P);
   check_assert(record);
   check_assert(! isFinal(record->proofDisproof));
-  check_assert(! record->findLoop(path));
+  check_assert(! record->findLoop(path, table.getTwinTable()));
   check_assert(! record->isVisited);
   record->isVisited = true;
 #ifdef CHECKMATE_DEBUG
@@ -189,7 +189,7 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
   }
 
   if ((! record->getBestMove()->record->isVisited)
-      && (! record->getBestMove()->findLoop(path)))
+      && (! record->getBestMove()->findLoop(path, table.getTwinTable())))
   {
     const ProofDisproof& pdp = record->getBestMove()->record->proofDisproof;
     if (! isFinal(pdp))
@@ -220,7 +220,7 @@ defense(CheckHashRecord *record, ProofOracleDefense<P> oracle)
 #endif
   check_assert(oracle.isValid());
   check_assert(record);
-  check_assert(! record->findLoop(path));
+  check_assert(! record->findLoop(path, table.getTwinTable()));
   check_assert(! isFinal(record->proofDisproof));
   check_assert(! record->isVisited);
   record->isVisited = true;
@@ -264,7 +264,7 @@ examine_moves:
       record->setLoopDetection(path, *p, p->record);
       return;
     }
-    if (const TwinEntry *loop = p->findLoop(path))
+    if (const TwinEntry *loop = p->findLoop(path, table.getTwinTable()))
     {
       record->bestMove = &*p;
       record->template setLoopDetectionTryMerge<P>(path, *p, loop->loopTo);

@@ -762,6 +762,11 @@ namespace osl
     {
       assert(isValidPtypeO(ptypeo));
       return effectTable[ptypeo-PTYPEO_MIN][offset32-OFFSET32_MIN];
+#if 0
+      const int i1 = ptypeo-PTYPEO_MIN;
+      const int i2 = offset32-OFFSET32_MIN;
+      return effectTable[i1][i2];
+#endif
     }
     EffectContent& effect(PtypeO ptypeo,Offset32 offset32)
     {

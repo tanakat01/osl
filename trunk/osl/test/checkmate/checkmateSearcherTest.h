@@ -56,7 +56,6 @@ osl::CArray<int,2> CheckmateSearcherTest<Searcher>::numSolved = { 0 };
 template <class Searcher>
 void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
 {
-  CheckTableAnalyzer analyzer;
   {
     SimpleState state=CsaString(
       "P1 *  *  *  *  *  *  * -KE-OU\n"
@@ -101,6 +100,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
     ProofDisproof pdp=searcher.hasCheckmateMoveSlow(hState,path,1500,bestMove);
     const HashKey& key = hState.getHash();
     const CheckHashRecord *record = table.find(key);
+    CheckTableAnalyzer analyzer(table.getTwinTable());
     CPPUNIT_ASSERT(analyzer.proofOrDisproofTreeSize(record,key,path,false));
     CPPUNIT_ASSERT(isCheckmateFail(pdp));
     CPPUNIT_ASSERT_EQUAL(PawnCheckmate,record->bestResultInSolved);
@@ -120,6 +120,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
       "+\n").getInitialState();
     state_t hState(state);
     table_t table(BLACK);
+    CheckTableAnalyzer analyzer(table.getTwinTable());
     const PathEncoding path(BLACK);
     Searcher searcher(BLACK,table,total_node_limit,! isShortTest);
     Move checkMove=MOVE_INVALID;
@@ -127,7 +128,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
     if (! isCheckmateSuccess(proofDisproof))
     {
       std::cerr << proofDisproof << "\n";
-      CheckTableAnalyzer analyzer;
+      CheckTableAnalyzer analyzer(table.getTwinTable());
       const CheckHashRecord *record = table.find(hState.getHash());
       std::ofstream os("CheckmateSearcherTest.log");
       analyzer.showTree(record, os, 100, true, true);
@@ -152,6 +153,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
       "-\n").getInitialState();
     state_t hState(state);
     table_t table(BLACK);
+    CheckTableAnalyzer analyzer(table.getTwinTable());
     const PathEncoding path(WHITE);
     Searcher searcher(BLACK,table,total_node_limit,! isShortTest);
     Move lastMove=newMove(newPosition(2,4),newPosition(2,3),PPAWN,PAWN,true,BLACK);
@@ -162,7 +164,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
       const HashKey& key = hState.getHash();
       const CheckHashRecord *record = table.find(key);
       CPPUNIT_ASSERT(analyzer.proofOrDisproofTreeSize(record,key,path,true));
-      const TwinEntry *loop = record->findLoop(path);
+      const TwinEntry *loop = record->findLoop(path, table.getTwinTable());
       CPPUNIT_ASSERT(loop && loop->move.record);
       CPPUNIT_ASSERT_EQUAL(PawnCheckmate, loop->move.record->bestResultInSolved);
     }
@@ -184,6 +186,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
     state_t hState(state);
     const PathEncoding path(BLACK);
     table_t table(BLACK);
+    CheckTableAnalyzer analyzer(table.getTwinTable());
     Searcher searcher(BLACK,table,total_node_limit,! isShortTest);
     Move checkMove=MOVE_INVALID;
     ProofDisproof pdp=searcher.hasCheckmateMoveSlow(hState,path,1000,checkMove);
@@ -221,6 +224,7 @@ void CheckmateSearcherTest<Searcher>::testNoCheck()
 "-\n").getInitialState();
     state_t hState(state);
     table_t table(WHITE);
+    CheckTableAnalyzer analyzer(table.getTwinTable());
     const PathEncoding path(WHITE);
     Searcher searcher(WHITE,table,total_node_limit,! isShortTest);
     Move checkMove=MOVE_INVALID;
@@ -244,6 +248,7 @@ void CheckmateSearcherTest<Searcher>::testNoCheck()
     state_t hState(state);
     const PathEncoding path(BLACK);
     table_t table(BLACK);
+    CheckTableAnalyzer analyzer(table.getTwinTable());
     Searcher searcher(BLACK,table,total_node_limit,! isShortTest);
     Move checkMove=MOVE_INVALID;
     CPPUNIT_ASSERT(isCheckmateFail(searcher.hasCheckmateMoveSlow(hState,path,1000,checkMove)));
@@ -288,6 +293,7 @@ void CheckmateSearcherTest<Searcher>::testLimit()
   const PathEncoding path(BLACK);
 
   table_t table(BLACK);
+  CheckTableAnalyzer analyzer(table.getTwinTable());
   Searcher searcher(BLACK,table,100,! isShortTest);
   /* すぐに詰まないことがわかる局面を読む */
   {
@@ -351,7 +357,7 @@ void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
   }
   if (isFinal(proofDisproof))
   {
-    CheckTableAnalyzer analyzer;
+    CheckTableAnalyzer analyzer(table.getTwinTable());
     ++numSolved[isCheck];
     if (isCheck)
     {
@@ -374,7 +380,7 @@ void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
     else
     {
       CPPUNIT_ASSERT(isCheckmateFail(proofDisproof));
-      CheckTableAnalyzer analyzer;
+      CheckTableAnalyzer analyzer(table.getTwinTable());
       const HashKey& key = hState.getHash();
       const CheckHashRecord *record = table.find(key);
       const size_t proofSize = analyzer.proofOrDisproofTreeSize(record, key, path, isDefense);

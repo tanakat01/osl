@@ -49,7 +49,7 @@ static bool isCheckmate(const char *orginal_str, Move last_move,
 					     last_move_similar);
   if (! result)
   {
-    CheckTableAnalyzer analyzer;
+    CheckTableAnalyzer analyzer(table.getTwinTable());
     std::ofstream os("oracleProverLastMove.t.log");
     analyzer.showProofTree(record,similar.getHash(),path,true,os);
   }

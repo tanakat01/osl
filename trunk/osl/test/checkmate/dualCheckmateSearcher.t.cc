@@ -119,8 +119,8 @@ void DualCheckmateSearcherTest::testCheck()
     const bool win = checker.isWinningState<WHITE>(70, hState, path, checkmateMove);
     CPPUNIT_ASSERT(win);
     CPPUNIT_ASSERT(checkmateMove);
-    CheckTableAnalyzer analyzer;
     const CheckHashTable& table = checker.getTable(WHITE);
+    CheckTableAnalyzer analyzer(table.getTwinTable());
     const HashKey& key = hState.getHash();
     const CheckHashRecord *record = table.find(key);
     rootTreeSize = analyzer.treeSize(record);
@@ -141,7 +141,7 @@ void DualCheckmateSearcherTest::testCheck()
     const bool lose = checker.isLosingState<BLACK>(10, hState, path);
     CPPUNIT_ASSERT(lose);
     const CheckHashTable& table = checker.getTable(WHITE);
-    CheckTableAnalyzer analyzer;
+    CheckTableAnalyzer analyzer(table.getTwinTable());
     const HashKey& key = hState.getHash();
     const CheckHashRecord *record = table.find(key);
     CPPUNIT_ASSERT(analyzer.treeSize(record) < rootTreeSize);

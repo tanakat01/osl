@@ -71,10 +71,14 @@ testMaxRecursive(PieceStand stand, unsigned int ptype_index)
 			    random() % 5, random() % 5, random() % 3, 
 			    random() % 3, random() % 3);
     const PieceStand ml = stand.max(target);
+    const PieceStand ml2 = stand.max2(target);
     CPPUNIT_ASSERT(isMax(stand, target, ml));
+    CPPUNIT_ASSERT(isMax(stand, target, ml2));
     
     const PieceStand mr = target.max(stand);
+    const PieceStand mr2 = target.max2(stand);
     CPPUNIT_ASSERT(isMax(stand, target, mr));
+    CPPUNIT_ASSERT(isMax(stand, target, mr2));
   }
   // SLOOOW!!
   // testMaxRecursive2(stand, empty_stand, 0);

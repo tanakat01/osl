@@ -13,19 +13,11 @@ namespace osl{
    */
   static bool hasShortMove(Ptype ptype,int dx, int dy,int dx0, int dy0){
     if(dx<-8 || 8<dx || dy<-8 || 8<dy) return false;
-
-    // std::cerr << ptype << " " << dx << " " << dy << " " << dx0 << " " << dy0 << "\n";   
     // 1マス離れたところにも利きを持ちうるか?
     const Offset32 long_offset = newOffset32(dx,dy);
     EffectContent effectContent=ptypeTable.getEffect(newPtypeO(BLACK,ptype),
 						     long_offset);
     Offset offset=directionTable.getShortOffset(long_offset);
-    if (dx == -1 && dy == 8 && dx0 == -2 && dy0 == 7 && ptype == ROOK)
-    {
-      std::cerr << ptype << " " << dx << " " << dy << " "
-		<< dx0 << " " << dy0 << " " << offset << " "
-		<< long_offset << " " << effectContent << "\n";
-    }
     if (hasUnblockableEffect(effectContent)) {
       assert(offset!=OFFSET_ZERO);
       int dx1=dx+getDx(offset);
@@ -40,10 +32,6 @@ namespace osl{
     }
     else if (hasBlockableEffect(effectContent))
     {
-      if (! offset)
-	std::cerr << ptype << " " << dx << " " << dy << " " 
-		  << dx0 << " " << dy0 << " " << offset << " " 
-		  << long_offset << " " << effectContent << "\n";
       assert(offset);
       if (dx0==getDx(offset) && dy0==getDy(offset))
 	return true;
@@ -90,6 +78,7 @@ namespace osl{
    */
   static unsigned int directionOf(int dx, int dy){
     Direction dir=directionTable.getLongDirection<BLACK>(newOffset32(-dx,-dy));
+    assert(isLong(dir));
     return 1<<(longToShort(dir));
   }
   /**

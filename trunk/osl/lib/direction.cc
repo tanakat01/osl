@@ -71,9 +71,6 @@ namespace osl{
     DirectionTraits<static_cast<Direction>(17)>::blackDy
   } };
 
-  // やむをえない事情で addEffectTable.cc に移動
-  //  DirectionTable directionTable;
-
   std::ostream& operator<<(std::ostream& os,const Direction d){
     static char* names[]={
       "UL","U","UR","L","R","DL","D","DR","UUL","UUR","LONG_UL",
@@ -119,6 +116,7 @@ namespace osl{
     setKnightDirections<UUL>();
     setKnightDirections<UUR>();
   }
+
   DirectionTable::DirectionTable(){
 #ifndef NDEBUG
     std::cerr << "DirectionTable" << OSL_WORDSIZE << "\n";

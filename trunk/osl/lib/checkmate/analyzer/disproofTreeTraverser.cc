@@ -12,8 +12,9 @@ OSL_TRACE;
 #include <iostream>
 
 osl::checkmate::analyzer::
-DisproofTreeTraverser::DisproofTreeTraverser(TreeWriter& w, bool partial)
-  : TreeTraverser(w), isPartialStack(partial)
+DisproofTreeTraverser::DisproofTreeTraverser(TreeWriter& w, const TwinTable& t,
+					     bool partial)
+  : TreeTraverser(w, t), isPartialStack(partial)
 {
 }
 osl::checkmate::analyzer::
@@ -58,7 +59,7 @@ DisproofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
     }
   }
 
-  const bool loopFound = record->findLoop(path);
+  const bool loopFound = record->findLoop(path, table);
   const bool loopToStackFound = findLoopToStack(record->twins);
   if ((! isCheckmateFail(record->proofDisproof))
       && (! loopFound) && (! loopToStackFound)
@@ -80,7 +81,7 @@ DisproofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
       continue;
     const PathEncoding newPath(path, p->move);
     if (isCheckmateFail(p->record->proofDisproof)
-	|| p->findLoop(path)
+	|| p->findLoop(path, table)
 	|| p->record->isVisited
 	|| findLoopToStack(p->record->twins)
 	|| analyzerStack.findNotLast(p->record))
@@ -137,7 +138,7 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
 
   assert(isCheckmateFail(record->proofDisproof)
 	 || findLoopToStack(record->twins)
-	 || record->findLoop(path));
+	 || record->findLoop(path, table));
 
   if (record->finalByDominance())
   {
@@ -201,7 +202,7 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
       }
     }
 
-    const TwinEntry *loopInNextMove = p->findLoop(path);
+    const TwinEntry *loopInNextMove = p->findLoop(path, table);
     // isCheckmateFail だったら子供もそうあるべき
     if (isCheckmateFail(p->record->proofDisproof))
     {

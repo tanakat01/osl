@@ -8,8 +8,8 @@ OSL_TRACE;
 #include <iostream>
 
 osl::checkmate::analyzer::
-TreeTraverser::TreeTraverser(TreeWriter& w) 
-  : writer(w)
+TreeTraverser::TreeTraverser(TreeWriter& w, const TwinTable& t) 
+  : writer(w), table(t)
 {
 }
 
