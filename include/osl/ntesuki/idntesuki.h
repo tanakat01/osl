@@ -7,6 +7,7 @@
 #include "osl/moveVector.h"
 #include "osl/move_generator/escape.h"
 #include "osl/applyMoveWithPath.h"
+#include "osl/doUndoMoveLock.h"
 
 //Table 等の使い方に関しては oracle prover が参考になりそう
 //ApplyMove 系は quiescenceSearch が参考になりそう
