@@ -141,6 +141,22 @@ namespace record
     if(pl==WHITE)startIndex=0326;
     return cbuf[startIndex]+256*cbuf[startIndex+1];
   }
+  const std::string KisenIpxFile::getTitle(size_t index,Player pl)
+  {
+    assert(index<size());
+    vector<Move> moves;
+    if (index == 172518) 	// 不良データ
+	return std::string("");
+    ifs.seekg(index*256,std::ios::beg);
+    CArray<unsigned char, 256> cbuf;
+    ifs.read(reinterpret_cast<char *>(&cbuf[0]),256);
+    int startIndex=28;
+    if(pl==WHITE)startIndex+=8;
+    char buf[9];
+    buf[8]='\0';
+    strncpy(&buf[0],reinterpret_cast<char *>(&cbuf[startIndex]),8);
+    return std::string(buf);
+  }
 
 } // namespace record
 } // namespace osl
