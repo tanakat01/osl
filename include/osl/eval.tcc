@@ -16,7 +16,7 @@ namespace osl
   bool EvalState<State,EvalT>::isConsistent(bool showError) const{
     if(!State::isConsistent(showError)) return false;
     if(ev.getVal() != EvalT(*this).getVal()){
-      if(showError) std::cout << "eval missmatch " << ev.getVal() <<
+      if(showError) std::cerr << "eval missmatch " << ev.getVal() <<
 		      " != " << EvalT(*this).getVal() << std::endl <<
 		      *this << std::endl;
       return false;

@@ -124,14 +124,14 @@ bool canMoveOn(Piece p);
 
 template<>
 inline bool canMoveOn<BLACK>(Piece p){
-  // std::cout << "canMoveOn<BLACK>" << static_cast<unsigned int>(PIECE_EDGE) 
+  // std::cerr << "canMoveOn<BLACK>" << static_cast<unsigned int>(PIECE_EDGE) 
   //	  << "," <<  (static_cast<unsigned int>(p)-1) << std::endl;
   return static_cast<unsigned int>(PIECE_EDGE)<(static_cast<unsigned int>(p)-1);
 }
 
 template<>
 inline bool canMoveOn<WHITE>(Piece p){
-  //std::cout << "canMoveOn<WHITE>" << static_cast<int>(PIECE_EMPTY) 
+  //std::cerr << "canMoveOn<WHITE>" << static_cast<int>(PIECE_EMPTY) 
   //	  << "," <<  static_cast<int>(p) << std::endl;
   return static_cast<int>(PIECE_EMPTY)<=static_cast<int>(p);
 }

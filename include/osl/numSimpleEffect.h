@@ -150,7 +150,7 @@ namespace osl {
       int numIndex=ptypeTable.getIndex(ptype);
       unsigned int ownMochigoma=
 	getOffBoardMask(getTurn()).getMask(numIndex) & ptypeTable.getMaskLow(ptype);
-      assert(ownMochigoma!=0 || (std::cout << *this << std::endl, 0));
+      assert(ownMochigoma!=0 || (std::cerr << *this << std::endl, 0));
       int numLow=bsf(ownMochigoma);
       int num=numLow|(numIndex<<5);
       Piece p=newPiece(getTurn(),ptype,num,to);
