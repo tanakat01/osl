@@ -155,15 +155,8 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
 	= add(childDisProof, currentDisProofNumber);
       continue;
     }
-#if 0
-    // 見込みの少ない合流ノードは軽視する
-    if (p->record && (this != p->record->parent))
-      currentDisProofNumber 
-	= add(childDisProof, currentDisProofNumber/2);
-    else
-#endif
-      currentDisProofNumber 
-	= add(childDisProof, currentDisProofNumber);
+    currentDisProofNumber 
+      = add(childDisProof, currentDisProofNumber);
   }
 
   for (CheckMoveList::iterator p=upwardMoves.begin(); 
@@ -319,12 +312,7 @@ selectBestDefenseMoveMain(unsigned int& childBestDisProofNumber,
     }
     else 
     {
-#if 0
-      if (p->record && (this != p->record->parent))
-	currentProofNumber = add(currentProofNumber, childProof/2);
-      else
-#endif
-	currentProofNumber = add(currentProofNumber, childProof);
+      currentProofNumber = add(currentProofNumber, childProof);
     }
   }
 
@@ -383,13 +371,14 @@ void osl::checkmate::CheckHashRecord::propagateProof(unsigned int proof)
   for (CheckHashRecordList::iterator p=lessProvableStates.begin();
        p!=lessProvableStates.end(); ++p)
   {
+    if ((*p)->isVisited)
+      continue;
     const unsigned int pp = getProof((*p)->proofDisProof);
-    if (pp && (pp < proof))
     {
-      if (! (*p)->isVisited)
+      check_assert(pp);
+      if (pp < proof)
 	(*p)->proofDisProof 
 	  = makeProofDisProof(proof, getDisProof((*p)->proofDisProof));
-      (*p)->propagateProof(proof);
     }
   }
 #endif
@@ -401,13 +390,19 @@ void osl::checkmate::CheckHashRecord::propagateDisProof(unsigned int disProof)
   for (CheckHashRecordList::iterator p=moreProvableStates.begin();
        p!=moreProvableStates.end(); ++p)
   {
-    const unsigned int pd = getDisProof((*p)->proofDisProof);
-    if (pd && (pd < disProof))
+    if ((*p)->isVisited)
+      continue;
+    const ProofDisProof& pdp = (*p)->proofDisProof;
+    const unsigned int pd = getDisProof(pdp);
+    if (pd == 0)
     {
-      if (! (*p)->isVisited)
-	(*p)->proofDisProof 
-	  = makeProofDisProof(getProof((*p)->proofDisProof), disProof);
-      (*p)->propagateDisProof(disProof);
+      check_assert(pdp == LoopDetection);
+      continue;
+    }
+    if (pd < disProof)
+    {
+      (*p)->proofDisProof 
+	= makeProofDisProof(getProof((*p)->proofDisProof), disProof);
     }
   }
 #endif

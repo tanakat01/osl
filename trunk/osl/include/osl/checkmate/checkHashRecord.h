@@ -152,26 +152,11 @@ namespace osl
       void propagateDisProof(unsigned int disProof);
       void propagateProofDisProof(unsigned int proof, unsigned int disProof)
       {
-	check_assert(proof < PROOF_LIMIT);
-	check_assert(disProof < DISPROOF_LIMIT);
-	
+	check_assert(proof && disProof);
 	proofDisProof = makeProofDisProof(proof, disProof);
-#ifdef CHECK_PROPAGATE_BY_DOMINANCE
-	if (proof == 0)
-	{
-	  propagateCheckMate(proofDisProof);
-	}
-	else if (disProof == 0)
-	{
-	  propagateNoCheckMate(proofDisProof);
-	}
-#  ifdef PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
-	else
-	{
-	  propagateProof(proof);
-	  propagateDisProof(disProof);
-	}
-#  endif
+#ifdef PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
+	propagateProof(proof);
+	propagateDisProof(disProof);
 #endif
       }
     public:
