@@ -3,7 +3,6 @@
  */
 
 #include "osl/record/csaRecord.h"
-#include "osl/record/kisen.h"
 #include "osl/state/numEffectState.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/apply_move/applyMove.h"
@@ -17,9 +16,9 @@ using namespace osl;
 void usage(const char *prog)
 {
   using namespace std;
-  cerr << "Usage: " << prog << " [-N atmost-N-games] [-k kisenFileName] csa-filenames "
+  cerr << "Usage: " << prog << " [-N atmost-N-games] csa-filenames "
        << endl;
-  // kisenファイル と csaファイル を再生
+  // csaファイル を再生
   exit(1);
 }
 
@@ -46,7 +45,6 @@ int main(int argc, char **argv)
   const char *program_name = argv[0];
   bool error_flag = false;
   bool verbose = false;
-  const char *kisenFilename = 0;
   
   extern char *optarg;
   extern int optind;
@@ -56,8 +54,6 @@ int main(int argc, char **argv)
     {
       switch(c)
 	{
-	case 'k': kisenFilename = optarg;
-	  break;
 	case 'N': num_records = atoi(optarg);
 	  break;
 	case 'v': verbose = true;
@@ -76,19 +72,6 @@ int main(int argc, char **argv)
       nice(20);
       size_t record_processed = 0;
       
-      //最初は Kisenファイルを処理
-      if (kisenFilename)
-	{
-	  KisenFile kisenFile(kisenFilename);
-	  
-	  for (size_t i=0; i<kisenFile.size(); i++)
-	    {
-	      if (++record_processed > num_records)
-		break;
-	      const vector<Move> moves=kisenFile.getMoves(i);
-	      processKifu (moves);
-	    }
-	}
 
       //次に CSAファイルを処理
       for (int i=0; i<argc; ++i)

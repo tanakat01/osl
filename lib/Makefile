@@ -78,7 +78,7 @@ OBJS = 	\
 MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \
 	pieceOnBoard.o capture.o promote.o addEffectTable.o legalMoves.o 
 MOVE_CLASSIFIER_OBJS = check.o safeMove.o kingOpenMove.o canAttackInNMoves.o
-RECORD_OBJS = record.o csa.o csaString.o kisen.o opening/openingBook.o psn.o \
+RECORD_OBJS = record.o csa.o csaString.o opening/openingBook.o psn.o \
 	csaRecord.o compactBoard.o kanjiPrint.o 
 SEARCH_OBJS = killerMoveTable.o searchRecorder.o moveSorter.o \
 	simpleHashTable.o  quiescenceSearch.o validMove.o timeControl.o \
