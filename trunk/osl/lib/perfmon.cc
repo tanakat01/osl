@@ -27,6 +27,24 @@ void osl::clock_message(unsigned long long cycles,
   std::cerr << std::endl;
 }
 
+osl::MeasureTimeLock::~MeasureTimeLock ()
+{
+  timeval end;
+  assert (0 == gettimeofday(&end, NULL));
+
+  end.tv_usec -= start.tv_usec;
+
+  if (end.tv_usec < 0)
+  {
+    end.tv_usec += 1000000;
+    --end.tv_sec;
+  }
+  end.tv_sec -= start.tv_sec;
+
+  os << message << "\t"
+     << end.tv_sec << ":" << end.tv_usec
+     << std::endl;
+}
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

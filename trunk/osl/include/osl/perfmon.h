@@ -7,7 +7,7 @@
 #include <sys/resource.h>
 #endif
 #include <sys/time.h>
-#include <iostream>
+#include <iosfwd>
 #include <cassert>
 namespace osl
 {
@@ -66,24 +66,7 @@ namespace osl
       assert (0 == gettimeofday(&start, NULL));
     }
 
-    ~MeasureTimeLock ()
-    {
-      timeval end;
-      assert (0 == gettimeofday(&end, NULL));
-
-      end.tv_usec -= start.tv_usec;
-
-      if (end.tv_usec < 0)
-	{
-	  end.tv_usec += 1000000;
-	  --end.tv_sec;
-	}
-      end.tv_sec -= start.tv_sec;
-
-      os << message << "\t"
-	 << end.tv_sec << ":" << end.tv_usec
-	 << std::endl;
-    }
+    ~MeasureTimeLock();
   };
 }
 

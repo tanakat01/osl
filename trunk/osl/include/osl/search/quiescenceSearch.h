@@ -116,6 +116,8 @@ namespace osl
       bool examineCapture(QuiescenceRecord *record,
 			  int& curVal, MoveVector& working, int& alpha, 
 			  int beta, int depth, eval_t ev, Piece lastPiece);
+      template <Player P>
+      int staticValue(int depth, eval_t ev);
     public:
       /**
        * @return cut できるか
@@ -138,6 +140,18 @@ namespace osl
        */
       template <Player P>
       void generateCaptureMoves(Piece target, MoveVector& moves) const;
+      /**
+       * 単純な取り返しの探索.
+       * PieceEval::computeDiffAfterMoveForRP と異なり，盤面を動かす．
+       * 王手を正確に判定し，利きも伸びる
+       */
+      template <Player P>
+      int takeBackValue(int alpha, int beta, eval_t ev, Position last_to);
+      template <Player P>
+      bool examineTakeBack(const MoveVector& moves,
+			   int& cur_val, int& alpha, int beta, eval_t ev);
+      template <Player P>
+      int staticValueWithThreat(eval_t ev);
     };
   } // namespace search
   using search::QuiescenceSearch;

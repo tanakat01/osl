@@ -51,9 +51,21 @@ int main(int argc, char **argv)
     usage(program_name);
 
   std::cerr << "using table record depth " << depth << "\n";
-  for (int i=0; i<argc; ++i)
+  try
   {
-    qsearch(argv[i]);
+    for (int i=0; i<argc; ++i)
+    {
+      qsearch(argv[i]);
+    }
+  }
+  catch (std::exception& e)
+  {
+    std::cerr << e.what() << "\n";
+    return 1;
+  }
+  catch (...)
+  {
+    throw;
   }
 }
 
@@ -93,6 +105,7 @@ void qsearch(const char *filename)
     ApplyMoveOfTurn::doMove(ev, state, move);
     ApplyMoveOfTurn::doMove(state, move);
   } 
+  ++i;
   std::cerr << totalCycles << " / " << i << " /2 " 
 	    << (double)totalCycles/i/2 << "\n";
   std::ofstream os("quiescencestat.dot");
