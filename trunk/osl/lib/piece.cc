@@ -6,7 +6,7 @@ ostream& operator<<(ostream& os,const Piece piece){
 	       << ",position=" << getPosition(piece) << ')';
 }
 
-ostream& csaShow(ostream& os, Piece piece){
+ostream& csaShow(ostream& os, const Piece piece){
   if(isEdge(piece)){
     return os << "   ";
   }
