@@ -8,6 +8,7 @@
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryFlags.h"
 #include "osl/moveLogProbVector.h"
+#include "osl/effectUtil.h"
 #include "osl/loki.h"
 
 namespace osl
@@ -24,7 +25,7 @@ namespace osl
     public:
       /**
        * 複数のカテゴリを順に試す dispatcher
-       * @return cut が起こった(もしくは王手回避)かどうか
+       * @return cut が起こったかどうか
        * @param State 標準的なカテゴリでは effect_state が必要 eval, hash は不要
        */
       template <typename Head, typename Tail, typename Function>
@@ -69,16 +70,14 @@ namespace osl
       {
 	if (category::MinProb<Category>::minProb() >= env.limit)
 	  return true;
+
 	MoveLogProbVector moves;
 	generate<Category>(env, moves);
-	if (moves.size() == 0)
-	  return true;
       
-	const bool tryNext 
-	  = f.template operator()<Category::isKingEscape>(Category::getName(), moves);
-	// もし王手がかかっていたら他のカテゴリーは試してもしょうがない
-	return (! Category::isKingEscape) 
-	  && tryNext;
+	const bool tryNext = f.template operator()<Category::isKingEscape>
+	  (Category::getName(), moves);
+
+	return tryNext;
       }
       /** 
        * Generator を使って out に指手を作る。
@@ -95,6 +94,10 @@ namespace osl
 	useOneCategory<Head,Function>(env, f);
       if (! tryNext)
 	return true;
+      // もし王手がかかっていたら他のカテゴリーは試してもしょうがない
+      if (Head::isKingEscape 
+	  && EffectUtil::isKingInCheck(env.state->getTurn(), *env.state))
+	return false;
       
       return forEachCategory(Tail(), env, f);
     }
@@ -112,6 +115,12 @@ namespace osl
 	if (! tryNext)
 	  return true;
       }
+
+      // もし王手がかかっていたら他のカテゴリーは試してもしょうがない
+      if (Head::isKingEscape
+	  && EffectUtil::isKingInCheck(env.state->getTurn(), *env.state))
+	return false;
+
       return forEachCategory(Tail(), env, f, flags, cur+1);
     }
     

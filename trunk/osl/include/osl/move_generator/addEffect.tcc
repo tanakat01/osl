@@ -2,6 +2,7 @@
 #define _MOVE_GENERATOR_ADD_EFFECT_TCC
 
 #include "osl/move_generator/addEffect.h"
+#include "osl/move_action/safeFilter.h"
 namespace osl
 {
   namespace move_generator
@@ -442,6 +443,25 @@ generate(const State& state,Position target,Action& action)
     generateKing(state,target,action,nearMask);
   AddEffectLong<P,BISHOP,isAttackToKing>::generate(state,target,action,nearMask);
   AddEffectLong<P,ROOK,isAttackToKing>::generate(state,target,action,nearMask);
+}
+
+template<bool isAttackToKing>
+template<class State>
+void osl::move_generator::GenerateAddEffect<isAttackToKing>::
+generate(Player player, const State& state, Position target, 
+	 move_action::Store& store)
+{
+  using namespace osl::move_action;
+  if(player==BLACK)
+  {
+    SafeFilter<BLACK,State,Store> filter(state, store);
+    AddEffect<BLACK,isAttackToKing>::generate(state,target,filter);
+  }
+  else
+  {
+    SafeFilter<WHITE,State,Store> filter(state, store);
+    AddEffect<WHITE,isAttackToKing>::generate(state,target,filter);
+  }
 }
 
 #endif /* _MOVE_GENERATOR_ADD_EFFECT_TCC */

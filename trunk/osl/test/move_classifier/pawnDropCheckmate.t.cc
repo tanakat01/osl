@@ -1,26 +1,69 @@
 /* pawnDropCheckmate.t.cc
  */
 #include "osl/move_classifier/pawnDropCheckmate.h"
+#include "osl/checkmate/checkmateSearcher.h"
+#include "osl/checkmate/checkHashTable.h"
+#include "osl/record/record.h"
+#include "osl/record/csa.h"
 #include "osl/record/csaString.h"
 #include "osl/numEffectState.h"
+#include "osl/hashEffectState.h"
+#include "osl/moveVector.h"
+#include "osl/effectUtil.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+#include <string>
+#include <iostream>
+#include <fstream>
 
 class PawnDropCheckmateTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(PawnDropCheckmateTest);
   CPPUNIT_TEST(testOne);
   CPPUNIT_TEST(testBlock);
+  CPPUNIT_TEST(testFile);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testOne();
   void testBlock();
+  void testFile(const std::string& filename);
+  void testFile();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PawnDropCheckmateTest);
 
 using namespace osl;
 using namespace osl::move_classifier;
+
+static
+bool isPawnCheckMate(const SimpleState& state, Move m)
+{
+  using namespace osl::checkmate;
+  // m は王手であること
+  HashEffectState hState(state);
+  ApplyMoveOfTurn::doMove(hState, m);
+
+  CheckHashTable table(getPlayer(m));
+  const PathEncoding path(alt(getPlayer(m)));
+  typedef CheckmateSearcher<HashEffectState,DominanceTable> searcher_t;
+  searcher_t searcher(getPlayer(m),table,3,false);
+  ProofDisProof pdp=searcher.hasEscapeMoveSlow(hState,path,1500,m);
+  return (pdp == PawnCheckMate);
+}
+
+static
+bool isPawnCheckMateTest(const SimpleState& state, Move m)
+{
+  const Ptype ptype = getPtype(m);
+  const Position from = getFrom(m);
+  const Position to = getTo(m);
+  if (getPlayer(m) == BLACK)
+    return PawnDropCheckmate<BLACK>::
+      isMember(state, ptype, from, to);
+  else
+    return PawnDropCheckmate<WHITE>::
+      isMember(state, ptype, from, to);
+}
 
 void PawnDropCheckmateTest::testBlock()
 {
@@ -39,8 +82,11 @@ void PawnDropCheckmateTest::testBlock()
     "+\n";
   NumEffectState state((CsaString(problem).getInitialState()));
   // 62 に歩を打っても飛車の利きが消えるため打歩詰ではない
+  const Position target = newPosition(6,2);
   CPPUNIT_ASSERT((! PawnDropCheckmate<BLACK>::
-		  isMember(state, PAWN, OFFBOARD, newPosition(6,2))));
+		  isMember(state, PAWN, OFFBOARD, target)));
+  const Move m = newDrop(target, PAWN, BLACK);
+  CPPUNIT_ASSERT(! isPawnCheckMate(state, m));
 }
 
 void PawnDropCheckmateTest::testOne()
@@ -61,6 +107,8 @@ void PawnDropCheckmateTest::testOne()
   NumEffectState state((CsaString(problem).getInitialState()));
   CPPUNIT_ASSERT((PawnDropCheckmate<BLACK>::
 		  isMember(state, PAWN, OFFBOARD, newPosition(1,3))));
+  const Move m13fu = newDrop(newPosition(1,3), PAWN, BLACK);
+  CPPUNIT_ASSERT(isPawnCheckMate(state, m13fu));
   CPPUNIT_ASSERT((! PawnDropCheckmate<BLACK>::
 		  isMember(state, LANCE, OFFBOARD, newPosition(1,3))));
   CPPUNIT_ASSERT((! PawnDropCheckmate<WHITE>::
@@ -72,6 +120,51 @@ void PawnDropCheckmateTest::testOne()
 		  isMember(state, LANCE, OFFBOARD, newPosition(6,7))));
   CPPUNIT_ASSERT((! PawnDropCheckmate<BLACK>::
 		  isMember(state, PAWN, OFFBOARD, newPosition(6,7))));
+}
+
+void PawnDropCheckmateTest::testFile(const std::string& filename)
+{
+  Record rec=CsaFile(filename).getRecord();
+  NumEffectState state((SimpleState(rec.getInitialState())));
+  std::vector<osl::Move> moves = rec.getMoves();
+  for (size_t i=0; i<moves.size(); i++)
+  {
+    state.doMove(moves[i]);
+    const Player turn = state.getTurn();
+    if (EffectUtil::isKingInCheck(turn, state))
+      break;
+
+    const Position target = state.getKingPosition(alt(turn));
+    const Position dropTo 
+      = directionTable.nextPosition(turn, target, D);
+    const Move m = newDrop(dropTo, PAWN, turn);
+    if (state.isAlmostValidMove<false>(m))
+    {
+      CPPUNIT_ASSERT_EQUAL(isPawnCheckMate(state, m),
+			   isPawnCheckMateTest(state, m));
+    }
+  }
+}
+
+void PawnDropCheckmateTest::testFile()
+{
+  extern bool isShortTest;
+  std::ifstream ifs("../data/kifdat/FILES");
+  CPPUNIT_ASSERT(ifs);
+  int i=0;
+  int count=1000;
+  if (isShortTest) 
+    count=5;
+  std::string fileName;
+  while((ifs >> fileName) && (++i<count))
+  {
+    if(fileName == "") 
+      break;
+    if (! isShortTest)
+      std::cerr << fileName << " ";
+    testFile("../data/kifdat/" + fileName);
+    std::cerr << '.';
+  }
 }
 
 /* ------------------------------------------------------------------------- */

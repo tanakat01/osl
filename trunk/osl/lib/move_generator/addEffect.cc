@@ -5,13 +5,17 @@
 #ifdef RELEASE
 #include "osl/move_generator/open.tcc"
 #endif
-#include "osl/move_action/safeFilter.h"
 
 namespace osl{
   // explicit template instantiation
   namespace move_generator
   {
     typedef move_action::Store store_t;
+    template void GenerateAddEffect<true>::generate
+    (Player, const NumEffectState&, Position, store_t&);
+    template void GenerateAddEffect<false>::generate
+    (Player, const NumEffectState&, Position, store_t&);
+
     typedef move_action::SafeFilter<BLACK,NumEffectState,store_t> safe_black_t;
     typedef move_action::SafeFilter<WHITE,NumEffectState,store_t> safe_white_t;
 
@@ -21,11 +25,6 @@ namespace osl{
     template void AddEffect<WHITE,false>::generate(const NumEffectState&, Position, 
 						   store_t&);
 
-    template void AddEffect<BLACK,true>::generate(const NumEffectState&, Position,
-						  safe_black_t&);
-    template void AddEffect<WHITE,true>::generate(const NumEffectState&, Position, 
-						  safe_white_t&);
-    
   } // namespace move_generator
 } // namespace osl
 // ;;; Local Variables:

@@ -8,6 +8,7 @@
 #include "osl/category/categoryTraits.h"
 #include "osl/move_generator/addEffect.h"
 #include "osl/move_action/store.h"
+#include "osl/effectUtil.h"
 
 namespace osl
 {
@@ -22,10 +23,12 @@ namespace osl
       static const char *getName() { return "Check"; }
       static void generate(const CategoryEnv& env, MoveVector& out)
       {
+	assert((! EffectUtil::isKingInCheck(env.state->getTurn(), *env.state))
+	       || (env.state->dump(), 0));
 	move_action::Store store(out);
 	const Position target = 
 	  env.state->getKingPosition(alt(env.state->getTurn()));
-	move_generator::GenerateAddEffect<false>::
+	move_generator::GenerateAddEffect<true>::
 	  generate(env.state->getTurn(), *env.state, target, store);
       }
     };

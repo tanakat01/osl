@@ -6,7 +6,6 @@
 #include "osl/category/categoryListUtil.h"
 #include "osl/category/categoryUtil.h"
 #include "osl/moveLogProbSet.h"
-
 namespace osl
 {
   namespace category
@@ -19,11 +18,11 @@ namespace osl
       {
       }
       template <bool isKingEscape>
-      bool operator()(const char */*categoryName*/,
+      bool operator()(const char *categoryName,
 		      const MoveLogProbVector& moves)
       {
-	for(MoveLogProbVector::const_iterator p=moves.begin(); 
-	    p!=moves.end(); ++p)
+	for (MoveLogProbVector::const_iterator p=moves.begin(); 
+	     p!=moves.end(); ++p)
 	{
 	  out->assignIfBetter(*p);
 	}

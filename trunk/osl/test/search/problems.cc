@@ -21,9 +21,9 @@ const osl::Problem osl::problems1[] = {
   },
   {
     "P1-KY-KE-GI-KI-OU * -GI-KE-KY\n"
-    "P2 * -HI *  *  *  * -KI-KA * \n"
-    "P3-FU * -FU-FU-FU-FU-FU * -FU\n"
-    "P4 * -FU *  *  *  *  * +FU * \n"
+    "P2 * -HI *  *  *  * -KI *  * \n"
+    "P3-FU * -FU-FU-FU-FU-KA * -FU\n"
+    "P4 * -FU *  *  *  * -FU+FU * \n"
     "P5 *  *  *  *  *  *  *  *  * \n"
     "P6 *  *  *  *  *  *  *  *  * \n"
     "P7+FU+FU+FU+FU+FU+FU+FU * +FU\n"

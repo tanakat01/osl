@@ -133,7 +133,7 @@ namespace osl
       bool examineMoves(const char *categoryName, const MoveLogProbVector& moves,
 			const Helper&,
 			MoveLogProb& bestMove, int& maxVal, MoveLogProbSet& tried);
-      template<Player P, class Helper>
+      template<Player P, class Helper, bool isKingEscape>
       bool examineMoves(const char *categoryName, const MoveLogProbVector& moves,
 			const Helper&, MoveLogProb& bestMove, int& maxVal);
     }; // class AlphaBeta

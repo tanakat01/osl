@@ -8,6 +8,10 @@
 
 namespace osl
 {
+  namespace move_action
+  {
+    class Store;
+  }
   namespace move_generator
   {
     /**
@@ -76,17 +80,13 @@ namespace osl
     struct GenerateAddEffect
     {
       /**
-       * 対象とするマスに利きを付ける手を生成する
-       * Note: Action がPlayerで型付けされていると，無駄がある
+       * 対象とするマスに利きを付ける手を生成する.
+       * 内部でSafeFilter をかける．
+       * Note: Action がPlayerで型付けされていると，無駄があるのでStore限定に
        */
-      template<class State,class Action>
-      static inline void generate(Player player, const State& state, Position target, Action& action)
-      {
-	if(player==BLACK)
-	  AddEffect<BLACK,isAttackToKing>::generate(state,target,action);
-	else
-	  AddEffect<WHITE,isAttackToKing>::generate(state,target,action);
-      }
+      template<class State>
+      static void generate(Player player, const State& state, Position target, 
+			   move_action::Store& store);
     };
   } // namespace move_generator
 } // namespace osl

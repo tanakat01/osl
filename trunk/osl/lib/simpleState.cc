@@ -448,7 +448,7 @@ namespace osl
     return isAlmostValidMove(move,showError);
   }
   
-  bool SimpleState::dump()
+  bool SimpleState::dump() const
   {
     return std::cerr << *this << "\n";
   }

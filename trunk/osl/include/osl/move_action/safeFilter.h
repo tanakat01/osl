@@ -7,7 +7,6 @@
 #include "osl/ptype.h"
 #include "osl/move_action/concept.h"
 #include "osl/move_classifier/safeMove.h"
-
 namespace osl
 {
   namespace move_action
@@ -26,9 +25,10 @@ namespace osl
     public:
       SafeFilter(const State& s, OrigAction & action) 
 	: state(s), action(action) {
-	assert(!state.template 
-	       hasEffectBy<PlayerTraits<P>::opponent>(state.template
-						      getKingPosition<P>()));
+	assert((!state.template 
+		hasEffectBy<PlayerTraits<P>::opponent>(state.template
+						       getKingPosition<P>()))
+	       || (state.dump(), 0));
       }
       bool isSafeMove(Ptype ptype,Position from,Position to)
       {
