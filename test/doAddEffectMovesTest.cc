@@ -10,12 +10,7 @@
 using namespace osl;
 
 void doAddEffectMovesTest::setUp(){
-#if __GNUC__==2
-  std::istrstream 
-#else
-  std::istringstream 
-#endif
-  iss(
+  state=CsaString(
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -29,11 +24,7 @@ void doAddEffectMovesTest::setUp(){
 "P-00KI00KY00FU00FU\n"
 "P-00AL\n"
 "+\n"
-);
-  ICsaRecordStream irs(iss);
-  Record rec;
-  irs.load(&rec);
-  state=irs.getState();
+).getInitialState();
 }
 
 
@@ -148,10 +139,7 @@ static bool isAddEffectMove(State& state,Position pos,Move move){
 }
 
 static void testMoveFile(const std::string& fileName){
-  std::ifstream ifs(fileName.c_str());
-  ICsaRecordStream irs(ifs);
-  Record rec;
-  irs.load(&rec);
+  Record rec=CsaFile(fileName).getRecord();
   BitSimpleState state=rec.getInitialState();
   NumEffectState eState(state);
   std::vector<osl::Move> moves=rec.getMoves();

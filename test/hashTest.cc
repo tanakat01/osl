@@ -17,10 +17,7 @@ void hashTest::testShow(){
 
 //typedef HashState<BitSimpleState,HashKey> SimpleHashState;
 static void testDiffFile(const std::string& fileName){
-  std::ifstream ifs(fileName.c_str());
-  ICsaRecordStream irs(ifs);
-  Record rec;
-  irs.load(&rec);
+  Record rec=CsaFile(fileName).getRecord();
   SimpleHashState hState(rec.getInitialState());
   std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){

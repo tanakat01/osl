@@ -8,12 +8,7 @@
 using namespace osl;
 
 void doAllMovesTest::setUp(){
-#if __GNUC__==2
-  std::istrstream 
-#else
-  std::istringstream 
-#endif
-  iss(
+  state=CsaString(
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -26,11 +21,7 @@ void doAllMovesTest::setUp(){
 "P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
 "P-00KI00KY00FU00FU\n"
 "P-00AL\n"
-"+\n");
-  ICsaRecordStream irs(iss);
-  Record rec;
-  irs.load(&rec);
-  state=irs.getState();
+"+\n").getInitialState();
 }
 
 template<class State>
@@ -185,10 +176,7 @@ void doAllMovesTest::testMoveGen(){
 }
 
 static void testMoveFile(const std::string& fileName){
-  std::ifstream ifs(fileName.c_str());
-  ICsaRecordStream irs(ifs);
-  Record rec;
-  irs.load(&rec);
+  Record rec=CsaFile(fileName).getRecord();
   BitSimpleState state=rec.getInitialState();
   std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
