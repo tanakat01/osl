@@ -1,0 +1,46 @@
+/* dotAnalyzer.t.cc
+ */
+#include "osl/search/dotAnalyzer.h"
+#include "osl/search/simpleHashTable.h"
+#include "osl/hashKey.h"
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+#include <sstream>
+
+using namespace osl;
+using namespace osl::search;
+
+class DotAnalyzerTest : public CppUnit::TestFixture 
+{
+  CPPUNIT_TEST_SUITE(DotAnalyzerTest);
+  CPPUNIT_TEST(testCreation);
+  CPPUNIT_TEST(testEmpty);
+  CPPUNIT_TEST_SUITE_END();
+public:
+  void testCreation()
+  {
+    SimpleHashTable table(10,1,false);
+    std::stringstream ss;
+    DotAnalyzer analyzer(table,ss);
+  }
+  void testEmpty()
+  {
+    SimpleHashTable table(10,1,false);
+    std::stringstream ss;
+    {
+      DotAnalyzer analyzer(table,ss);
+      HashKey key;
+      analyzer.analyze(key);
+    }
+    CPPUNIT_ASSERT_EQUAL(ss.str(),
+			 std::string("digraph OSL_DotAnalyzer {\n}\n"));
+  }
+};
+
+CPPUNIT_TEST_SUITE_REGISTRATION(DotAnalyzerTest);
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

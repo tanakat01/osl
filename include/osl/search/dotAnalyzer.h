@@ -1,0 +1,44 @@
+/* dotAnalyzer.h
+ */
+#ifndef _DOTANALYZER_H
+#define _DOTANALYZER_H
+
+#include <iosfwd>
+
+namespace osl
+{
+  class HashKey;
+  class MoveLogProb;
+  namespace search
+  {
+    class SimpleHashTable;
+    class SimpleHashRecord;
+    /**
+     * 探索後のテーブルの分析.
+     * dot (www.graphviz.org) 用.
+     */
+    class DotAnalyzer
+    {
+      const SimpleHashTable& table;
+      std::ostream & os;
+    public:
+      DotAnalyzer(const SimpleHashTable&, std::ostream&);
+      ~DotAnalyzer();
+
+      void analyze(const HashKey&, int depth=1) const;
+      void visit(const HashKey&, int depth,
+		 const SimpleHashRecord *from, 
+		 const MoveLogProb& move) const;
+      void showNode(const SimpleHashRecord *record, int depth) const;
+      void showArc(const SimpleHashRecord *from,
+		   const SimpleHashRecord *to,
+		   const MoveLogProb& move) const;
+    };
+  } // namespace search
+} // namespace osl
+
+#endif /* _DOTANALYZER_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
