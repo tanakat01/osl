@@ -1,5 +1,5 @@
-#ifndef _NTESUKI_RESULT_H
-#define _NTESUKI_RESULT_H
+#ifndef _ID_NTESUKI_RESULT_H
+#define _ID_NTESUKI_RESULT_H
 #include <cassert>
 #include <iosfwd>
 
@@ -12,7 +12,7 @@ namespace osl{
      * - それ以外は NTESUKI_UNKNOWN(d) で，ここから深さ d の
      *   探索を行った結果，n手すきの有無を判別できなかった場合
      */
-    enum NtesukiResult
+    enum IdNtesukiResult
     {
       NTESUKI_YES = 999,
       NTESUKI_NO = 1000,
@@ -26,19 +26,19 @@ namespace osl{
      * @param depth - 深さ
      * @return - NTESUKI_UNKNOWN(depth)
      */
-    inline NtesukiResult newNtesukiUnknown (int depth)
+    inline IdNtesukiResult newIdNtesukiUnknown (int depth)
     {
       assert(depth >= 0);
       assert(depth <= (NTESUKI_UNKNOWN_MAX - NTESUKI_UNKNOWN_MIN));
 
-      return static_cast<NtesukiResult>(depth + NTESUKI_UNKNOWN_MIN);
+      return static_cast<IdNtesukiResult>(depth + NTESUKI_UNKNOWN_MIN);
     }
 
     /**
      * NTESUKI_YES を返す
      * @return - NTESUKI_UNKNOWN(depth)
      */
-    inline NtesukiResult newNtesukiSucceed ()
+    inline IdNtesukiResult newIdNtesukiSuccess ()
     {
       return NTESUKI_YES;
     }
@@ -47,17 +47,17 @@ namespace osl{
      * NTESUKI_NO を返す
      * @return - NTESUKI_UNKNOWN(depth)
      */
-    inline NtesukiResult newNtesukiFail ()
+    inline IdNtesukiResult newIdNtesukiFail ()
     {
       return NTESUKI_NO;
     }
 
     /**
-     * 与えられた NtesukiResult が成功であるかを判別する
-     * @param nr - 判別したい NtesukiResult
+     * 与えられた IdNtesukiResult が成功であるかを判別する
+     * @param nr - 判別したい IdNtesukiResult
      * @return - 判別の結果
      */
-    inline bool isSucceed (NtesukiResult nr)
+    inline bool isSucceed (IdNtesukiResult nr)
     {
       assert(nr <= NTESUKI_MAX);
 
@@ -65,11 +65,11 @@ namespace osl{
     }
 
     /**
-     * 与えられた NtesukiResult が失敗であるかを判別する
-     * @param nr - 判別したい NtesukiResult
+     * 与えられた IdNtesukiResult が失敗であるかを判別する
+     * @param nr - 判別したい IdNtesukiResult
      * @return - 判別の結果
      */
-    inline bool isFail (NtesukiResult nr)
+    inline bool isFail (IdNtesukiResult nr)
     {
       assert(nr <= NTESUKI_MAX);
 
@@ -77,11 +77,11 @@ namespace osl{
     }
 
     /**
-     * 与えられた NtesukiResult が NTESUKI_UNKNOWN であるかを判別する
-     * @param nr - 判別したい NtesukiResult
+     * 与えられた IdNtesukiResult が NTESUKI_UNKNOWN であるかを判別する
+     * @param nr - 判別したい IdNtesukiResult
      * @return - 判別の結果
      */
-    inline bool isUnknown (NtesukiResult nr)
+    inline bool isUnknown (IdNtesukiResult nr)
     {
       assert(nr <= NTESUKI_MAX);
       //return nr >= NTESUKI_UNKNOWN_MIN && nr <= NTESUKI_UNKNOWN_MAX;
@@ -98,22 +98,22 @@ namespace osl{
      * @param nr - NTESUKI_UNKNOWN(d)
      * @return - d
      */
-    inline int getDepth (NtesukiResult nr)
+    inline int getDepth (IdNtesukiResult nr)
     {
       assert(isUnknown(nr));
       return nr - NTESUKI_UNKNOWN_MIN;
     }
 
     /**
-     * NtesukiResult を出力する
+     * IdNtesukiResult を出力する
      * @param os - 出力したい stream
-     * @param nr - 出力したい NtesukiResult
+     * @param nr - 出力したい IdNtesukiResult
      * @return - os を返す
      */
-    std::ostream& operator<<(std::ostream& os, NtesukiResult nr);
+    std::ostream& operator<<(std::ostream& os, IdNtesukiResult nr);
   }
 }
-#endif /* _NTESUKI_RESULT_H */
+#endif /* _ID_NTESUKI_RESULT_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

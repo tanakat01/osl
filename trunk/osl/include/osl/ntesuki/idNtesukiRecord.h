@@ -1,6 +1,6 @@
-#ifndef _NTESUKI_NTESUKI_RECORD_H
-#define _NTESUKI_NTESUKI_RECORD_H
-#include "osl/ntesuki/ntesukiResult.h"
+#ifndef _NTESUKI_ID_NTESUKI_RECORD_H
+#define _NTESUKI_ID_NTESUKI_RECORD_H
+#include "osl/ntesuki/idNtesukiResult.h"
 #include "osl/carray.h"
 
 namespace osl
@@ -11,23 +11,23 @@ namespace osl
      * ある局面について，その局面を n手すきで探索した場合の
      * 結果を保持しておくクラス
      */
-    class NtesukiRecord
+    class IdNtesukiRecord
     {
     public:
       static const int SIZE = 5;
 
     private:
-      CArray<NtesukiResult, SIZE> elements;
+      CArray<IdNtesukiResult, SIZE> elements;
 
     public:
-      NtesukiRecord();
+      IdNtesukiRecord();
 
-      NtesukiResult& operator[](int i)
+      IdNtesukiResult& operator[](int i)
       {
 	return elements[i];
       }
 
-      NtesukiResult operator[](int i) const
+      IdNtesukiResult operator[](int i) const
       {
 	return elements[i];
       }
@@ -35,7 +35,7 @@ namespace osl
   }
 }
 
-#endif /* _NTESUKI_NTESUKI_RECORD_H */
+#endif /* _NTESUKI_ID_NTESUKI_RECORD_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

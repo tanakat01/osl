@@ -1,4 +1,4 @@
-#include "osl/ntesuki/ntesukiRecord.h"
+#include "osl/ntesuki/idNtesukiRecord.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -6,33 +6,33 @@
 using namespace osl;
 using namespace osl::ntesuki;
 
-class NtesukiRecordTest : public CppUnit::TestFixture
+class IdNtesukiRecordTest : public CppUnit::TestFixture
 {
-  CPPUNIT_TEST_SUITE(NtesukiRecordTest);
+  CPPUNIT_TEST_SUITE(IdNtesukiRecordTest);
   CPPUNIT_TEST(testGenerate);
   CPPUNIT_TEST(testModify);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testGenerate()
   {
-    NtesukiRecord nr;
+    IdNtesukiRecord nr;
 
-    for (int i = 0; i < NtesukiRecord::SIZE; ++i)
+    for (int i = 0; i < IdNtesukiRecord::SIZE; ++i)
     {
-      CPPUNIT_ASSERT_EQUAL(newNtesukiUnknown(0), nr[i]);
+      CPPUNIT_ASSERT_EQUAL(newIdNtesukiUnknown(0), nr[i]);
     }
   }
 
   void testModify()
   {
-    NtesukiRecord nr;
-    const NtesukiRecord& nrc = nr;
+    IdNtesukiRecord nr;
+    const IdNtesukiRecord& nrc = nr;
 
     nr[0] = NTESUKI_NO;
     CPPUNIT_ASSERT_EQUAL(NTESUKI_NO, nrc[0]);
 
-    nr[1] = newNtesukiUnknown(10);
-    CPPUNIT_ASSERT_EQUAL(newNtesukiUnknown(10), nrc[1]);
+    nr[1] = newIdNtesukiUnknown(10);
+    CPPUNIT_ASSERT_EQUAL(newIdNtesukiUnknown(10), nrc[1]);
 
     nr[2] = NTESUKI_YES;
     CPPUNIT_ASSERT_EQUAL(NTESUKI_YES, nrc[2]);
@@ -40,7 +40,7 @@ public:
 
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(NtesukiRecordTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(IdNtesukiRecordTest);
 
 // ;;; Local Variables:
 // ;;; mode:c++

@@ -2,8 +2,8 @@
  */
 #include "osl/hashEffectState.h"
 
-#include "osl/ntesuki/ntesukiTable.h"
-#include "osl/ntesuki/ntesukiRecord.h"
+#include "osl/ntesuki/idNtesukiTable.h"
+#include "osl/ntesuki/idNtesukiRecord.h"
 #include "osl/moveVector.h"
 #include "osl/move_generator/escape.h"
 #include "osl/applyMoveWithPath.h"
@@ -42,8 +42,8 @@ namespace osl
       bool verbose;
       
       PathEncoding path;
-      NtesukiResult result;
-      NtesukiTable table;
+      IdNtesukiResult result;
+      IdNtesukiTable table;
 
 #if USE_CHECKMATER
       DualCheckMateSearcher<State> checkmater;
@@ -99,7 +99,7 @@ namespace osl
 	assert(P == state.getTurn());
 	++nodeCount;
 
-	NtesukiRecord *record = table.find(state.getHash());
+	IdNtesukiRecord *record = table.find(state.getHash());
 	if (! record)
 	{
 	  record = table.allocate(state.getHash());
@@ -107,7 +107,7 @@ namespace osl
 
 	//look up table
 	if ((! isUnknown((*record)[passLeft]))
-	    || (*record)[passLeft] >= newNtesukiUnknown(depthLeft))
+	    || (*record)[passLeft] >= newIdNtesukiUnknown(depthLeft))
 	{
 	  result = (*record)[passLeft];
 	  return;
@@ -116,7 +116,7 @@ namespace osl
 
 	if (0 > depthLeft)
 	{
-	  result = newNtesukiUnknown(0);
+	  result = newIdNtesukiUnknown(0);
 	  return;
 	}
 
@@ -125,14 +125,14 @@ namespace osl
 	{
 	  //Â¿½ÅÈ¿Éü¿¼²½
 	  if (isUnknown((*record)[passLeft - 1]) &&
-	      (*record)[passLeft - 1] < newNtesukiUnknown(depthLeft))
+	      (*record)[passLeft - 1] < newIdNtesukiUnknown(depthLeft))
 	  {
 	    attack<P>(depthLeft, passLeft - 1);
 	  }
 
 	  if (isSucceed((*record)[passLeft - 1]))
 	  {
-	    result = newNtesukiSucceed();
+	    result = newIdNtesukiSuccess();
 	    //result = NTESUKI_YES;
 	    (*record)[passLeft] = result;
 	    return;
@@ -141,11 +141,11 @@ namespace osl
 
 #if USE_CHECKMATER
 	Move checkmatemove;
-	if ((*record)[passLeft] != newNtesukiUnknown(0))
+	if ((*record)[passLeft] != newIdNtesukiUnknown(0))
 	{
 	  if (checkmater.template isWinningState<P>(20, state, path, checkmatemove))
 	  {
-	    result = newNtesukiSucceed();
+	    result = newIdNtesukiSuccess();
 	    //result = NTESUKI_YES;
 	    return;
 	  }
@@ -158,7 +158,7 @@ namespace osl
 	/* ¹¶¤á¼ê¤¬¤Ê¤¯¤Ê¤ë¢ª¼ºÇÔ */
 	if (moves.empty())
 	{
-	  result = newNtesukiFail();
+	  result = newIdNtesukiFail();
 	  //result = NTESUKI_NO;
 	  (*record)[passLeft] = result;
 	  return;
@@ -180,7 +180,7 @@ namespace osl
 	/* Á´¤Æ¤Î¹¶¤á¼ê¤¬¼ºÇÔ */
 	if (unknown)
 	{
-	  result = newNtesukiUnknown (depthLeft);
+	  result = newIdNtesukiUnknown (depthLeft);
 	  (*record)[passLeft] = result;
 	}
 	else
@@ -197,7 +197,7 @@ namespace osl
 	assert(P == state.getTurn());
 	++nodeCount;
 
-	NtesukiRecord *record = table.find(state.getHash());
+	IdNtesukiRecord *record = table.find(state.getHash());
 	if (! record)
 	{
 	  record = table.allocate(state.getHash());
@@ -205,7 +205,7 @@ namespace osl
 
 	//look up table
 	if ((! isUnknown((*record)[passLeft]))
-	    || (*record)[passLeft] >= newNtesukiUnknown(depthLeft))
+	    || (*record)[passLeft] >= newIdNtesukiUnknown(depthLeft))
 	{
 	  result = (*record)[passLeft];
 	  return;
@@ -214,7 +214,7 @@ namespace osl
 
 	if (0 > depthLeft)
 	{
-	  result = newNtesukiUnknown(0);
+	  result = newIdNtesukiUnknown(0);
 	  return;
 	}
 
@@ -223,14 +223,14 @@ namespace osl
 	{
 	  //Â¿½ÅÈ¿Éü¿¼²½
 	  if (isUnknown((*record)[passLeft - 1]) &&
-	      (*record)[passLeft - 1] < newNtesukiUnknown(depthLeft))
+	      (*record)[passLeft - 1] < newIdNtesukiUnknown(depthLeft))
 	  {
 	    defense<P>(depthLeft, passLeft - 1);
 	  }
 
 	  if (isSucceed((*record)[passLeft - 1]))
 	  {
-	    result = newNtesukiSucceed();
+	    result = newIdNtesukiSuccess();
 	    //result = NTESUKI_YES;
 	    (*record)[passLeft] = result;
 	    return;
@@ -258,7 +258,7 @@ namespace osl
 
 	  if (moves.empty())
 	  {
-	    result = newNtesukiSucceed();
+	    result = newIdNtesukiSuccess();
 	    //result = NTESUKI_YES;
 	    (*record)[passLeft] = result;
 	    return;
@@ -273,7 +273,7 @@ namespace osl
 #if USE_CHECKMATER
 	    if(underAttack)
 	    {
-	      result = newNtesukiFail();
+	      result = newIdNtesukiFail();
 	      //result = NTESUKI_NO;
 	      (*record)[passLeft] = result;
 	      return;
@@ -283,7 +283,7 @@ namespace osl
 	    if (0 == passLeft)
 	    {
 	      //¥Ñ¥¹¤Ç¤­¤Ê¤¤! ¢ª ¹¶·â¤Ï¼ºÇÔ
-	      result = newNtesukiFail();
+	      result = newIdNtesukiFail();
 	      //result = NTESUKI_NO;
 	      (*record)[passLeft] = result;
 	      return;
@@ -319,7 +319,7 @@ namespace osl
 	  }
 	  assert(isSucceed(result));
 	}
-	if (unknown) result = newNtesukiUnknown(depthLeft);
+	if (unknown) result = newIdNtesukiUnknown(depthLeft);
 	else assert(isSucceed(result));
       }
       
@@ -327,12 +327,12 @@ namespace osl
       int
       search()
       {
-	result = newNtesukiUnknown(0);
+	result = newIdNtesukiUnknown(0);
 	for (passLimit = 0; !isSucceed(result); ++passLimit)
 	{
 	  //if (verbose) std::cerr << "\npass"<< passLimit;
 
-	  result = newNtesukiUnknown(0);
+	  result = newIdNtesukiUnknown(0);
 	  for (depthLimit = 0; isUnknown(result); ++depthLimit)
 	  {
 	    //if (verbose) std::cerr << "\ndepth"<< depthLimit;
