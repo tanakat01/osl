@@ -47,12 +47,24 @@ namespace osl
     template <class EffectState>
     static bool isKingInCheck(Player P, const EffectState& state)
     {
-      const Position kingPosition=state.getKingPosition(P);
-      /**
-       * 詰将棋では自玉がないこともある．
-       */
-      if(isOffBoard(kingPosition)) return false;
-      return state.hasEffectBy(alt(P), kingPosition);
+      const Position king_position=state.getKingPosition(P);
+      // 詰将棋では自玉がないこともある．
+      if (isOffBoard(king_position)) 
+	return false;
+      return state.hasEffectBy(alt(P), king_position);
+    }
+    /** 
+     * Player P の王に利きのある敵の駒を調べる
+     * @return 利きが無ければ PIECE_EMPTY を返す
+     */
+    template <class EffectState>
+    static Piece kingAttackPiece(Player P, const EffectState& state)
+    {
+      const Position king_position = state.getKingPosition(P);
+      // 詰将棋では自玉がないこともある．
+      if (isOffBoard(king_position)) 
+	return PIECE_EMPTY;
+      return state.hasEffectPiece(alt(P), king_position);
     }
     /** 
      * target にある利きを全て表示する
