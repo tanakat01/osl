@@ -55,7 +55,7 @@ OBJS = 	\
 	move.o direction.o  positionCompressor.o pieceMask.o \
 	effectPass.o numBitmapEffect.o kanjiPrint.o moveSorter.o \
 	hash.o pieceEval.o \
-	progress.o \
+	progress.o csa_time.o \
 	moveLogProb.o pawnMaskState.o evalHashEffectState.o \
 	moveStack.o \
 	numEffectState.o hashEffectState.o \
