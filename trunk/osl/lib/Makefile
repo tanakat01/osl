@@ -90,7 +90,8 @@ MOVE_CLASSIFIER_OBJS = check.o safeMove.o kingOpenMove.o canAttackInNMoves.o \
 RECORD_OBJS = record.o csa.o csaString.o kisen.o opening/openingBook.o psn.o \
 	csaRecord.o compactBoard.o kanjiPrint.o 
 SEARCH_OBJS = killerMoveTable.o searchRecorder.o searchMoveSorter.o \
-	simpleHashTable.o  quiescenceSearch.o validMove.o timeControl.o \
+	simpleHashTable.o  quiescenceSearch.o quiescenceLog.o \
+	validMove.o timeControl.o \
 	searchMoveSet.o threatmateState.o recordStack.o searchState.o \
 	simpleHashRecord.o quiescenceRecord.o searchMoveVector.o \
 	mtdf.o alphaBeta.o nullWindowSearch.o \
