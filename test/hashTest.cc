@@ -31,6 +31,7 @@ class HashTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testDiff);
   CPPUNIT_TEST(testHashUniqueness);
   CPPUNIT_TEST(testDoUndoMove);
+  CPPUNIT_TEST(testMoveInvalid);
   CPPUNIT_TEST_SUITE_END();
  public:
   void testIsPlayerOfTurn();
@@ -38,6 +39,7 @@ class HashTest : public CppUnit::TestFixture
   void testDiff();
   void testHashUniqueness();
   void testDoUndoMove();
+  void testMoveInvalid();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(HashTest);
@@ -222,6 +224,17 @@ void HashTest::testDoUndoMove(){
     }
     CPPUNIT_ASSERT_EQUAL(moves.size(), depth);
   }
+}
+
+void HashTest::testMoveInvalid(){
+  SimpleHashState hState((SimpleState(HIRATE)));
+
+  hState.changeTurn();
+
+  HashKey moveInvalidKey = hState.getHash().newHashWithMove(MOVE_INVALID);
+  hState.changeTurn();
+  HashKey changeTurnKey = hState.getHash();
+  CPPUNIT_ASSERT_EQUAL(moveInvalidKey, changeTurnKey);
 }
 
 // ;;; Local Variables:

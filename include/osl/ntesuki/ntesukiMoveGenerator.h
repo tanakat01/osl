@@ -5,6 +5,8 @@
 
 #include "osl/utility/legalMoves.h"
 #include "osl/utility/noMoves.h"
+#include "osl/neighboring8.h"
+#include "osl/neighboring25.h"
 #include "osl/move_generator/escape.h"
 #include "osl/move_classifier/canAttackInNMoves.h"
 #include "osl/move_classifier/safeMove.h"
@@ -174,11 +176,10 @@ namespace osl {
 	   */
 	  const Position from = getFrom (m);
       
-	  if (move_classifier::canAttackInThreeMoves (state.getTurn (),
-							   getPtype (m),
-							   getTo (m),
-							   opKingPosition
-							   ))
+	  if (Neighboring25::hasEffectToNeighboring25(state,
+						      getPtypeO(m),
+						      getTo(m),
+						      opKingPosition))
 	  {
 	    ++reducedMovesCount;
 	    moves.push_back(m);
@@ -203,7 +204,78 @@ namespace osl {
 	}//for each move in all_moves
       }//generate
     };
-    
+
+    /**
+     * 通常使う関数より僅かに少ない手を生成する
+     */
+    template <typename state_t>
+    struct
+    GetLimitedAttackMoves
+    {
+      static unsigned int allMovesCount, reducedMovesCount;
+
+      static void generate(const state_t& state,
+			   osl::MoveVector& moves,
+			   osl::Position lastTo,
+			   int passLeft
+			   )
+      {
+	if (0 == passLeft)
+	{
+	  getCheckMoves (state, moves);
+	  return;
+	}
+
+	MoveVector all_moves;
+	utility::LegalMoves::generate(state, all_moves);
+
+	allMovesCount += all_moves.size();
+
+	const Position opKingPosition =
+	  state.getKingPosition (alt(state.getTurn ()));
+
+	for (unsigned int i=0; i<all_moves.size(); ++i)
+	{
+	  const Move m = all_moves[i];
+      
+	  /*
+	   * 次の手を生成する
+	   *  - 打つ手
+	   *  - 王に迫る可能性のある手
+	   *  - 角道・飛車道を空ける手 (CHECK)
+	   *  - 取る手
+	   */
+	  const Position from = getFrom (m);
+      
+	  if (Neighboring8::hasEffectFromNeighboring8(state,
+						      getPtypeO(m),
+						      getTo(m),
+						      opKingPosition))
+	  {
+	    ++reducedMovesCount;
+	    moves.push_back(m);
+	  }
+	  else if (hasEffectByBigPieces (state, state.getTurn (), from))
+	  {
+	    ++reducedMovesCount;
+	    moves.push_back(m);
+	  }
+	  else
+	  {
+	    const Position to = getTo (m);
+	    const Piece atTo = state.getPieceOnBoard (to);
+	    
+	    if ((isPiece (atTo))
+		&& (getOwner (atTo) == alt (state.getTurn ())))
+	    {
+	      ++reducedMovesCount;
+	      moves.push_back(m);
+	    }
+	  }
+	}//for each move in all_moves
+      }//generate
+    };
+
     /* ----------------------------------------------------------------------
      * DEFENSE
      * ----------------------------------------------------------------------
@@ -236,6 +308,56 @@ namespace osl {
       {
 	utility::LegalMoves::generate(state, moves);
       }
+    };
+
+    /**
+     * 標準的な防御のための手生成
+     * - 取り返す手
+     * - 自玉付近に利きをつける手
+     */
+    template <typename state_t>
+    struct
+    GetDefenseMoves
+    {
+      static void generate(const state_t& state,
+			   MoveVector& moves,
+			   Position lastTo)
+      {
+	if (isOffBoard(lastTo)) return;
+	
+	MoveVector moveCandidates;
+	move_action::Store store(moveCandidates);
+	move_generator::GenerateCapture::
+	  generate<NumEffectState>(state.getTurn(),
+				   static_cast<const NumEffectState &>(state), 
+				   lastTo, store);
+	
+	using namespace osl::move_classifier;
+	for (unsigned int i = 0; i < moveCandidates.size(); ++i)
+	{
+	  const Move m = moveCandidates[i];
+	  if (PlayerMoveAdaptor<SafeMove>::isMember(state, m))
+	    moves.push_back(m);
+	}
+
+	MoveVector all_moves;
+	utility::LegalMoves::generate(state, all_moves);
+	
+	for (unsigned int i=0; i<all_moves.size(); ++i)
+	{
+	  const Move m = all_moves[i];
+	  
+	  const Position myKingPosition =
+	    state.getKingPosition (state.getTurn ());
+	  if (Neighboring25::hasEffectToNeighboring25(state,
+						      getPtypeO(m),
+						      getTo(m),
+						      myKingPosition))
+	  {
+	    moves.push_back(m);
+	  }
+	}
+      } 
     };
 
     /**
