@@ -132,6 +132,11 @@ void effectTest::testMove(){
 #endif
 }
 
+static int dummy(const BitSimpleState& state){
+  // only for break point
+  RotEager<BitSimpleState> r(state);
+  return 0;
+}
 
 static void testFile(const std::string& fileName){
   //  std::cout << "testFile(" << fileName << ")" << std::endl;
@@ -153,10 +158,13 @@ static void testFile(const std::string& fileName){
     CPPUNIT_ASSERT(eState.isConsistent(true) || (std::cout << eState << std::endl, 0));
     CPPUNIT_ASSERT(!state.hasEffectBy(state.getTurn(),getPosition(state.getPieceOf(KingTraits<BLACK>::index+playerToIndex(alt(state.getTurn()))))) || 
 	   (std::cout << state,0));
+    RotEager<BitSimpleState> r(state);
     //    std::cout << state;
     for(int y=1;y<=9;y++)
       for(int x=1;x<=9;x++){
 	Position pos=newPosition(x,y);
+	CPPUNIT_ASSERT(r.hasEffectBy(BLACK,x,y) == state.hasEffectBy(BLACK,pos) || (std::cout << state << dummy(state) << r << pos << "," << move << "," << BLACK << std::endl,0));
+	CPPUNIT_ASSERT(r.hasEffectBy(WHITE,x,y) == state.hasEffectBy(WHITE,pos) || (std::cout << state << dummy(state) << r << pos << "," << move << "," << WHITE <<std::endl,0));
 	CPPUNIT_ASSERT(eState.hasEffectBy(BLACK,pos) == state.hasEffectBy(BLACK,pos) || (std::cout << state << eState << pos << "," << move << "," << BLACK << std::endl,0));
 	CPPUNIT_ASSERT(eState.hasEffectBy(WHITE,pos) == state.hasEffectBy(WHITE,pos) || (std::cout << state << eState << pos << "," << move << "," << WHITE <<std::endl,0));
 	CPPUNIT_ASSERT(rState.hasEffectBy(BLACK,pos) == state.hasEffectBy(BLACK,pos) || (std::cout << state << rState << pos << "," << move << "," << BLACK <<std::endl,0));
