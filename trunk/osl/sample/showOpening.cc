@@ -1,0 +1,133 @@
+#include "osl/record/openingBook.h"
+#include "osl/record/psn.h"
+
+#include <iostream>
+
+using namespace osl;
+using namespace osl::record;
+
+void printStats(OpeningBook& book, int index)
+{
+  std::cout << "Win: " << book.getWinCount(index)
+	    << "\t"
+	    << "Lose: " << book.getLoseCount(index)
+	    << std::endl;
+}
+
+void printNextMoves(OpeningBook& book, OpeningBookTracer& tracer,
+		    SimpleState* state)
+{
+  std::cout << "<moves>" << std::endl;
+  vector<OBMove> moves = book.getMoves(tracer.getStateIndex());
+  if (moves.size() == 0)
+    {
+      std::cout << "No more moves in the book" << std::endl;
+    }
+
+  for (size_t i = 0; i < moves.size(); i++)
+    {
+      std::cout << "<move>" << std::endl;
+      std::cout << psn::show(moves[i].getMove()) << std::endl;
+      printStats(book, moves[i].getStateIndex());
+
+      if (state != NULL)
+	{
+	  SimpleState newState = *state;
+	  newState.doMove(moves[i].getMove());
+	  std::cout << "<board>" << std::endl;
+	  std::cout << newState << std::endl;
+	  std::cout << "</board>" << std::endl;
+	}
+      std::cout << "</move>" << std::endl;
+    }
+  std::cout << "</moves>" << std::endl;
+}
+
+int main(int argc, char **argv)
+{
+  std::string bookFilename = "../data/joseki.dat";
+  OpeningBook book(bookFilename.c_str());
+  OpeningBookTracer tracer(book);
+  SimpleState state(HIRATE);
+
+  char *programName = argv[0];
+  bool showNextMoves = false;
+  bool showBoards = false;
+  bool trace = false;
+  bool unknownOption = false;
+
+  char c;
+  while ((c = getopt(argc, argv, "nst")) != EOF)
+    {
+      switch(c)
+	{
+	case 'n':
+	  showNextMoves = true;
+	  break;
+	case 's':
+	  showBoards = true;
+	  break;
+	case 't':
+	  trace = true;
+	  break;
+	default:
+	  unknownOption = true;
+	}
+    }
+
+  argc -= optind;
+  argv += optind;
+
+  if (unknownOption)
+    {
+      std::cerr << "Usage: " << programName << " [-n] [-s] [-t]" << std::endl
+		<< "[-n show next moves] "
+		<< "[-s show boards] "
+		<< "[-t show next moves for every move]"
+		<< std::endl;
+      return 1;
+    }
+
+  std::string line;
+
+  // When in trace mode, show the candidates for the first move, too.
+  if (trace)
+    {
+      printNextMoves(book, tracer, showBoards ? &state : NULL);
+    }
+
+  while (!std::getline(std::cin, line).eof())
+    {
+      Move move = psn::strToMove(line, state);
+      tracer.update(move);
+      state.doMove(move);
+
+      if (trace)
+	{
+	  printNextMoves(book, tracer, showBoards ? &state : NULL);
+	}
+
+      if (tracer.isOutOfBook())
+	{
+	  std::cout << "Out of Book" << std::endl;
+	  return 0;
+	}
+    }
+
+  std::cout << "<total>" << std::endl;
+  printStats(book, tracer.getStateIndex());
+  if (showBoards)
+    {
+      std::cout << "<board>" << std::endl;
+      std::cout << state << std::endl;
+      std::cout << "</board>" << std::endl;
+    }
+  std::cout << "</total>" << std::endl;
+
+  if (showNextMoves && !trace)
+    {
+      printNextMoves(book, tracer, showBoards ? &state : NULL);
+    }
+
+  return 0;
+}
