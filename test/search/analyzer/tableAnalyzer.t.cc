@@ -1,4 +1,4 @@
-/* tableAnalyzerTest.cc
+/* tableAnalyzer.t.cc
  */
 #include "osl/search/analyzer/tableAnalyzer.h"
 
