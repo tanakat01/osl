@@ -56,7 +56,10 @@ newHashWithMove(Move move) const
 }
   
 static long myRandom(){
-#if 1
+#if 0
+  // !!!!!DANGER!!!!!
+  // This function causes hash collision in Opteron.
+  // (test/checkmate/oracleProverTest)
   long ret=0u;
   for(int i=0;i<32;i++)
     ret^=(long)(osl::mtRandom()<<i);
