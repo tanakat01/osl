@@ -11,23 +11,60 @@
 
 namespace osl
 {
+  namespace stl
+  {
+    template <>
+    struct hash<Position>{
+      unsigned long operator()(const Position& p) const
+      {
+	return p.uintValue();
+      }
+    };
+  }
+
   namespace ntesuki
   {
+    /**
+     * An exception to throw when the table is full.
+     */
     struct TableFull : std::runtime_error
     {
       TableFull() : std::runtime_error("table full")
       {
       }
     };
-
+    /**
+     * A table to hold pdNtesukiRecord.
+     */
     class PdNtesukiTable
     {
+    public:
+      typedef hash_map<Position, PdNtesukiRecord> RecordList;
+    private:
+      typedef hash_map<HashKey, RecordList> ntesuki_hash_map;
 
-      class Table : public hash_map<HashKey, PdNtesukiRecord>
+#if 0
+      struct CompareEntryAndPosition
+      {
+	Position position;
+	CompareEntryAndPosition(Position const& position)
+	  : position(position)
+	{
+	}
+
+	bool operator()(RecordListEntry const& entry)
+	{
+	  return entry.first == position;
+	}
+      };
+#endif
+
+    public:
+      class Table : public ntesuki_hash_map
       {
       public:
 	unsigned int capacity, numCacheHit, numRecordAfterFull;
-	Table(unsigned int c) : hash_map<HashKey, PdNtesukiRecord>(c), capacity(c), 
+	Table(unsigned int c) : ntesuki_hash_map(c), capacity(c), 
 				numCacheHit(0), numRecordAfterFull(0)
 	{
 	}
@@ -35,18 +72,38 @@ namespace osl
 	{
 	}
 
-	PdNtesukiRecord *allocate(const HashKey& key)
+	/**
+	 * @c key と @c last_to に対応する Record を Table から探す.
+	 * もし登録されていなかったら新たに登録する.
+	 * @param key 局面の Hash値
+	 * @param last_to 相手の最後の手の to
+	 * @return 対応する PdNtesukiRecord へのポインタ.
+	 *         (外部から delete 等してはならない)
+	 */
+	PdNtesukiRecord *allocate(const HashKey& key, Position last_to)
 	{
+	  //last_to = Position::STAND();
 	  const size_t currentSize = size();
+
 	  if (currentSize < capacity)
 	  {
-	    PdNtesukiRecord *record = &hash_map<HashKey, PdNtesukiRecord>::operator[](key);
+	    RecordList *record_list = &(ntesuki_hash_map::operator[](key));
+	    const size_t list_size = record_list->size();
+	    PdNtesukiRecord *record = &(record_list->operator[](last_to));
+
 	    if (currentSize == size())
-	      ++numCacheHit;
+	    {
+	      if (list_size == record_list->size())
+	      {
+		++numCacheHit;
+	      }
+	    }
+
 	    return record;
 	  }
+
 	  // サイズを増やさないように探す
-	  PdNtesukiRecord *result = find(key);
+	  PdNtesukiRecord *result = find(key, last_to);
 	  if ((result == 0) && (numRecordAfterFull++ == 0) && capacity)
 	  {
 	    throw TableFull();
@@ -55,21 +112,50 @@ namespace osl
 	}
 
 	/**
+	 * 表をから局面に対応する RecordList を返す.
+	 * 主にデバッグ用. 通常の探索では find や allocate を使うべき.
+	 * @param key 局面の HashKey
+	 * @return 存在しなければ0
+	 *   そうでなければ内部で確保した場所へのポインタ
+	 *   (間違っても delete しないこと)
+	 */
+	RecordList *findState(const HashKey& key)
+	{
+	  ntesuki_hash_map::iterator hit =
+	    ntesuki_hash_map::find(key);
+	  if (hit == ntesuki_hash_map::end())
+	  {
+	    return 0;
+	  }
+	  return &(hit->second);
+	}
+
+	/**
 	 * 表を探す．新たに登録する事はない
 	 * @return 存在しなければ0
 	 *   そうでなければ内部で確保した場所へのポインタ
 	 *   (間違っても delete しないこと)
 	 */
-	PdNtesukiRecord *find(const HashKey& key)
+	PdNtesukiRecord *find(const HashKey& key, Position last_to)
 	{
-	  hash_map<HashKey, PdNtesukiRecord>::iterator pos = hash_map<HashKey, PdNtesukiRecord>::find(key);
-	  if (pos == hash_map<HashKey, PdNtesukiRecord>::end())
+	  //last_to = Position::STAND();
+
+	  ntesuki_hash_map::iterator hit =
+	    ntesuki_hash_map::find(key);
+	  if (hit == ntesuki_hash_map::end())
+	  {
 	    return 0;
+	  }
+
+	  RecordList::iterator rit = hit->second.find(last_to);
+	  if (hit->second.end() == rit)
+	  {
+	    return 0;
+	  }
 
 	  ++numCacheHit;
-	  return &pos->second;
+	  return &(rit->second);
 	}
-
       };
 
 
@@ -106,21 +192,40 @@ namespace osl
 	table->clear();
       }
 
-      PdNtesukiRecord *allocate(const HashKey& key)
+      Table::const_iterator begin() const
       {
-	return table->allocate(key);
+	return table->begin();
+      }
+      Table::const_iterator end() const
+      {
+	return table->end();
+      }
+      
+      PdNtesukiRecord *allocate(const HashKey& key, const Position last_to)
+      {
+	return table->allocate(key, last_to);
       }
 
-      PdNtesukiRecord *find(const HashKey& key)
+      PdNtesukiRecord *find(const HashKey& key, const Position last_to)
       {
-	return table->find(key);
+	return table->find(key, last_to);
       }
       
-      const PdNtesukiRecord *find(const HashKey& key) const
+      const PdNtesukiRecord *find(const HashKey& key, const Position last_to) const
       {
-	return table->find(key);
+	return table->find(key, last_to);
       }
-      
+
+      /**
+       * A method to retrive the whole record list for a specific
+       * state. Mainly for debug.
+       */
+      RecordList *findState(const HashKey& key) const
+      {
+	return table->findState(key);
+      }
+
+
       unsigned int size() const
       {
 	return table->size();
@@ -136,8 +241,8 @@ namespace osl
       void loopSetPath(PathEncoding const& path, int passLeft);
       bool loopFindPath(PathEncoding const& path, int passLeft) const;
     };
-  }
-}
+  } //ntesuki
+}// osl
 
 #endif /* _PD_NTESUKI_TABLE_H */
 // ;;; Local Variables:
