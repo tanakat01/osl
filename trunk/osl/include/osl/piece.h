@@ -60,6 +60,22 @@ static inline bool isOnBoard(Piece piece){
   return getPosition(piece)!=newPosition(0,0);
 }
 
+ //
+  template<Player P>
+  bool onBoardBy(Piece piece);
+
+
+  template<>
+  bool onBoardBy<BLACK>(Piece piece){
+    return (static_cast<int>(piece)&0xfff000ff)>0;
+  }
+
+  template<>
+  bool onBoardBy<WHITE>(Piece piece){
+    return (static_cast<unsigned int>(piece)&0xfff000ff)>0xfff00000;
+  }
+
+
 static inline bool validNum(int num){
   return 0<=num && num<=39;
 }
@@ -73,6 +89,22 @@ static inline Piece promote(Piece piece){
 static inline Piece unpromote(Piece piece){
   return (Piece)((int)piece|0x80000);
 }
+
+/**
+ * 取られたpieceは unpromoteして，Positionは0に
+ * 相手の持ちものになる
+ */
+static inline Piece captured(Piece piece){
+  // return (Piece)((((int)piece|0x80000)&0xffffff00)^0xfff00000);
+  // をoptimizeする
+  return static_cast<Piece>((static_cast<int>(piece)&0xfff7ff00)^0xfff80000);
+}
+
+static inline Piece unCaptured(Piece piece,Position to,Ptype ptype){
+  piece+=to-OFFBOARD;
+  return static_cast<Piece>((static_cast<int>(piece)^0xfff00000)&((static_cast<int>(ptype)<<(19-3))|0xfff7ffff));
+}
+
 
 static inline Piece promoteWithMask(Piece piece,int promoteMask){
   return static_cast<Piece>(static_cast<int>(piece)-promoteMask);
