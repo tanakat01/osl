@@ -112,7 +112,7 @@ UTILITY_OBJS = legalMoves.o additionalEffect.o
 GAME_PLAYING_OBJS = gameState.o computerPlayer.o csaLogger.o \
 	gameManager.o gnuShogiClient.o csaClient.o cuiClient.o \
 	openingBookTracer.o winCountTracer.o recordTracer.o \
-	recordTracer.o mtdfPlayer.o bookPlayer.o
+	recordTracer.o mtdfPlayer.o bookPlayer.o timeKeeper.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 DEPS = $(patsubst %.cc,.deps/%.cc.d,$(SRCS))
