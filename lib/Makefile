@@ -85,7 +85,8 @@ CHECKMATE_OBJS = dualCheckMateSearcher.o \
 	proofDisProof.o dominanceTable.o checkMoveList.o \
 	limitToCheckCount.o checkStack.o sameBoardList.o \
 	analyzer/checkTableAnalyzer.o analyzer/showAllTree.o \
-	analyzer/treeWriter.o analyzer/treeTraverser.o analyzer/recordSet.o \
+	analyzer/treeWriter.o analyzer/recordSet.o analyzer/treeTraverser.o \
+	analyzer/proofTreeTraverser.o analyzer/disproofTreeTraverser.o \
 	h_estimator/attackStand.o h_estimator/slowEval.o \
 	h_estimator/weightedLiberty.o h_estimator/kingPosition.o \
 	h_estimator/discriminant.o h_estimator/ptypeO3x3.o 

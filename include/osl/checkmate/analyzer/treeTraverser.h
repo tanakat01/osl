@@ -13,6 +13,7 @@ namespace osl
   {
     class CheckHashRecord;
     class CheckMoveList;
+    class TwinList;
     struct CorruptCheckTable;
     namespace analyzer
     {
@@ -34,6 +35,10 @@ namespace osl
 			    const PathEncoding& path);
 	void traverseAndNode(Move, const CheckHashRecord *record,
 			     const PathEncoding& path);
+
+	bool findLoopToStackByTwins(const TwinList& l) const;
+	bool findLoopToStackByStack(const TwinList& l) const;
+	bool findLoopToStack(const TwinList& l) const;
       protected:
 	virtual ~TreeTraverser();
 	virtual void orNode(Move m, const CheckHashRecord *record, const HashKey& key, 
