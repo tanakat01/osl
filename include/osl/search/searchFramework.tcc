@@ -109,10 +109,12 @@ searchWithMove(const MoveLogProb& ml, Helper& helper)
 	  ::isMember(state, ml.getMove())));
 
   history.push(move);
+  
   const eval_t old_eval = eval;
   ApplyMoveOfTurn::doMove(eval, state, move);
   ApplyMoveWithPath<P>::doUndoMove(state, path, move, helper);
   eval = old_eval;
+
   history.pop();
 }
 

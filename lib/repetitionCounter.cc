@@ -52,6 +52,8 @@ osl::RepetitionCounter::
 void osl::RepetitionCounter::
 push(const HashEffectState& state, Move move)
 {
+  assert(state.getTurn() == move.player());
+  
   HashKey key = state.getHash();
   key = key.newHashWithMove(move);
   const Player turn = move.player();
@@ -87,8 +89,9 @@ push(const HashEffectState& state, Move move)
 }
 
 void osl::RepetitionCounter::
-pop(Player last_turn, HashKey last_key)
+pop(const HashKey& last_key)
 {
+  const Player last_turn = alt(last_key.turn());
   if (last_turn == BLACK)
   {
     black_continuous_check.pop_back();

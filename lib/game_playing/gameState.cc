@@ -75,7 +75,7 @@ void osl::game_playing::
 GameState::popMove()
 {
   stack->move_history.pop();
-  stack->counter.pop(stack->state.getTurn(), stack->state.getHash());
+  stack->counter.pop(stack->state.getHash());
   stack->move_stack.pop();
   stack->hash_history.pop();
 }

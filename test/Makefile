@@ -35,7 +35,7 @@ update-lib:
 
 BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 	centering3x3.t.o centering5x3.t.o neighboring8.t.o ptypeList.t.o \
-	pathEncoding.t.o pieceStand.t.o pieceStandIO.t.o \
+	pathEncoding.t.o pieceStand.t.o pieceStandIO.t.o repetitionCounter.t.o \
 	container/pieceMask.t.o container/bitXmask.t.o \
 	container/linearMoveMap.t.o container/moveStack.t.o \
 	container/moveLogProbVector.t.o \
@@ -88,7 +88,7 @@ NTESUKI_OBJS = idNtesukiResult.t.o idNtesukiRecord.t.o idNtesukiTable.t.o \
         pdNtesukiResult.t.o pdNtesukiRecord.t.o pdNtesukiTable.t.o \
 	idntesuki.t.o dfpnntesuki.t.o ntesukiMoveGenerator.t.o
 GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
-	gnuShogiClient.t.o repetitionCounter.t.o historyToTable.t.o \
+	gnuShogiClient.t.o historyToTable.t.o \
 	gameState.t.o mtdfPlayer.t.o alphaBetaPlayer.t.o
 
 CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
@@ -112,30 +112,30 @@ $(OSL_LIB_DIR)/libosl.a:
 	cd $(OSL_LIB_DIR); $(MAKE) libosl.a
 
 mt%.t: mt%.t.o $(OSL_LIB_DIR)/libosl.a testOne.o search/mtdfdebug.o search/problems.o
-	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< search/mtdfdebug.o search/problems.o $(LDFLAGS) $(LOADLIBES) 
+	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ testOne.o $< search/mtdfdebug.o search/problems.o $(LDFLAGS) $(LOADLIBES) 
 %.t: %.t.o $(OSL_LIB_DIR)/libosl.a testOne.o
-	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< $(LDFLAGS) $(LOADLIBES) 
+	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ testOne.o $< $(LDFLAGS) $(LOADLIBES) 
 # make binary forcibly adding -O0 flags so that gdb can well trace the program
 mt%.t.gdb: mt%.t.o $(OSL_LIB_DIR)/libosl.a mtdfdebug.cc
-	$(CXX) $(CXXFLAGS) -o $@ -O0 testOne.cc mtdfdebug.cc $< $(LDFLAGS) $(LOADLIBES) 
+	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ -O0 testOne.cc mtdfdebug.cc $< $(LDFLAGS) $(LOADLIBES) 
 %.t.gdb: %.t.cc %.t.o $(OSL_LIB_DIR)/libosl.a
-	$(CXX) $(CXXFLAGS) -o $@ -O0 testOne.cc $< $(LDFLAGS) $(LOADLIBES) 
+	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ -O0 testOne.cc $< $(LDFLAGS) $(LOADLIBES) 
 
 -include $(patsubst %.cc,.deps/%.cc.d,$(SRCS))
 
 testAll: $(OBJS) $(OSL_LIB_DIR)/libosl.a
-	$(CXX) $(LDFLAGS) -o $@ $(OBJS) $(LOADLIBES) 
+	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $(OBJS) $(LOADLIBES) 
 testLong: testOne.o $(TEST_OBJS) $(OSL_LIB_DIR)/libosl.a
-	$(CXX) $(LDFLAGS) -o $@ testOne.o $(TEST_OBJS) $(LOADLIBES) 
+	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ testOne.o $(TEST_OBJS) $(LOADLIBES) 
 
 testBoard: $(BOARD_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
-	$(CXX) $(LDFLAGS) -o $@ $(BOARD_OBJS) testAll.o  $(LOADLIBES) 
+	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $(BOARD_OBJS) testAll.o  $(LOADLIBES) 
 testSearch: $(Q_SEARCH_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
-	$(CXX) $(LDFLAGS) -o $@ $(Q_SEARCH_OBJS) testAll.o $(LOADLIBES) 
+	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $(Q_SEARCH_OBJS) testAll.o $(LOADLIBES) 
 testCategory: $(Q_CATEGORY_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
-	$(CXX) $(LDFLAGS) -o $@ $(Q_CATEGORY_OBJS) testAll.o $(LOADLIBES) 
+	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $(Q_CATEGORY_OBJS) testAll.o $(LOADLIBES) 
 testOpening: $(Q_OPENING_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
-	$(CXX) $(LDFLAGS) -o $@ $(Q_OPENING_OBJS) testAll.o  $(LOADLIBES) 
+	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $(Q_OPENING_OBJS) testAll.o  $(LOADLIBES) 
 
 light-clean:
 	-rm -rf .deps 
