@@ -131,18 +131,18 @@ getFirstMove(const HashKey& key) const
   return result;
 }
 
-osl::Sennichite::Result osl::RepetitionCounter::
+const osl::Sennichite osl::RepetitionCounter::
 isSennichite(const HashEffectState& state, Move move) const
 {
   HashKey key = state.getHash();
   key = key.newHashWithMove(move);
   const Table::const_iterator p=table->find(key);
   if (p == table->end())
-    return Sennichite::NORMAL;
+    return Sennichite::NORMAL();
 
   // 現在3だと次で4
   if (p->second.size() < 3)
-    return Sennichite::NORMAL;
+    return Sennichite::NORMAL();
   return isAlmostSennichite(key);
 }
 

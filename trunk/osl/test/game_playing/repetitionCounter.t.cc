@@ -66,7 +66,7 @@ void RepetitionCounterTest::testEmpty()
   CPPUNIT_ASSERT_EQUAL(-1, counter.getFirstMove(new_key));
   CPPUNIT_ASSERT_EQUAL(-1, counter.getLastMove(new_key));
   CPPUNIT_ASSERT_EQUAL(0u, counter.countRepetition(new_key));
-  CPPUNIT_ASSERT_EQUAL(Sennichite::NORMAL, counter.isSennichite(state, m));
+  CPPUNIT_ASSERT_EQUAL(Sennichite::NORMAL(), counter.isSennichite(state, m));
   CPPUNIT_ASSERT_EQUAL(0, counter.blackCheckCount());
   CPPUNIT_ASSERT_EQUAL(0, counter.whiteCheckCount());
 
@@ -75,7 +75,7 @@ void RepetitionCounterTest::testEmpty()
   CPPUNIT_ASSERT_EQUAL(0, counter.getFirstMove(new_key));
   CPPUNIT_ASSERT_EQUAL(0, counter.getLastMove(new_key));
   CPPUNIT_ASSERT_EQUAL(1u, counter.countRepetition(new_key));
-  CPPUNIT_ASSERT_EQUAL(Sennichite::NORMAL, counter.isSennichite(state, m));
+  CPPUNIT_ASSERT_EQUAL(Sennichite::NORMAL(), counter.isSennichite(state, m));
   CPPUNIT_ASSERT_EQUAL(0, counter.blackCheckCount());
   CPPUNIT_ASSERT_EQUAL(0, counter.whiteCheckCount());
 }
@@ -122,9 +122,10 @@ void RepetitionCounterTest::testDraw()
     CPPUNIT_ASSERT_EQUAL(0, counter.whiteCheckCount());
     const Move m = moves[i];
     if (i <(int)moves.size() -1)
-      CPPUNIT_ASSERT_EQUAL(Sennichite::NORMAL, counter.isSennichite(state, m));
+      CPPUNIT_ASSERT_EQUAL(Sennichite::NORMAL(),
+			   counter.isSennichite(state, m));
     else
-      CPPUNIT_ASSERT_EQUAL(Sennichite::DRAW, counter.isSennichite(state, m));
+      CPPUNIT_ASSERT_EQUAL(Sennichite::DRAW(), counter.isSennichite(state, m));
     counter.push(state, m);
     ApplyMoveOfTurn::doMove(state, m);
   }
@@ -172,9 +173,10 @@ void RepetitionCounterTest::testLose()
     CPPUNIT_ASSERT_EQUAL(0, counter.whiteCheckCount());
     const Move m = moves[i];
     if (i <(int)moves.size() -1)
-      CPPUNIT_ASSERT_EQUAL(Sennichite::NORMAL, counter.isSennichite(state, m));
+      CPPUNIT_ASSERT_EQUAL(Sennichite::NORMAL(), counter.isSennichite(state, m));
     else
-      CPPUNIT_ASSERT_EQUAL(Sennichite::BLACK_LOSE, counter.isSennichite(state, m));
+      CPPUNIT_ASSERT_EQUAL(Sennichite::BLACK_LOSE(),
+			   counter.isSennichite(state, m));
     counter.push(state, m);
     ApplyMoveOfTurn::doMove(state, m);
   }
@@ -221,9 +223,10 @@ void RepetitionCounterTest::testLose2()
     CPPUNIT_ASSERT_EQUAL(0, counter.whiteCheckCount());
     const Move m = moves[i];
     if (i <(int)moves.size() -1)
-      CPPUNIT_ASSERT_EQUAL(Sennichite::NORMAL, counter.isSennichite(state, m));
+      CPPUNIT_ASSERT_EQUAL(Sennichite::NORMAL(), counter.isSennichite(state, m));
     else
-      CPPUNIT_ASSERT_EQUAL(Sennichite::BLACK_LOSE, counter.isSennichite(state, m));
+      CPPUNIT_ASSERT_EQUAL(Sennichite::BLACK_LOSE(),
+			   counter.isSennichite(state, m));
     counter.push(state, m);
     ApplyMoveOfTurn::doMove(state, m);
   }
@@ -243,10 +246,10 @@ void RepetitionCounterTest::testFile(const std::string& filename)
   {
     const Move move=moves[i];
     const HashKey key = state.getHash().newHashWithMove(move);
-    Sennichite::Result sennichite = counter.isSennichite(state, move);
+    const Sennichite sennichite = counter.isSennichite(state, move);
     if (counter.countRepetition(key) < 3)
     {
-      CPPUNIT_ASSERT_EQUAL(Sennichite::NORMAL, sennichite);
+      CPPUNIT_ASSERT_EQUAL(Sennichite::NORMAL(), sennichite);
     }
 
     counter.push(state, move);
@@ -272,7 +275,7 @@ void RepetitionCounterTest::testFile(const std::string& filename)
       }
       if (repeated >= 4)
       {
-	if (sennichite == Sennichite::DRAW)
+	if (sennichite.isDraw())
 	{
 	  if (! isShortTest)
 	    std::cerr << "DRAW\n";
@@ -282,7 +285,7 @@ void RepetitionCounterTest::testFile(const std::string& filename)
 	  std::cerr << "王手がらみの4回目\n";
 	  counter.printMatches(key);
 	}
-	CPPUNIT_ASSERT(Sennichite::NORMAL != sennichite);
+	CPPUNIT_ASSERT(! sennichite.isNormal());
       }
     }
   }

@@ -5,10 +5,10 @@
 #include "osl/misc/carray.h"
 #include "osl/game_playing/timeKeeper.h" 
 #include "osl/move.h"
-#include "osl/sennichite.h" 
 
 namespace osl
 {
+  class Sennichite;
   namespace game_playing
   {
     class GameState;
@@ -53,7 +53,7 @@ namespace osl
       const Move computerMove(int& consumed);
       int eval(Player turn, Move m);
     protected:
-      Sennichite::Result pushMove(Move, int seconds);
+      const Sennichite pushMove(Move, int seconds);
       void popMove();
     };
 

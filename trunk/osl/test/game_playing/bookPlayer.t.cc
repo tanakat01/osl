@@ -1,6 +1,7 @@
 #include "osl/game_playing/bookPlayer.h"
 #include "osl/game_playing/gameState.h"
 #include "osl/game_playing/recordTracer.h"
+#include "osl/sennichite.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

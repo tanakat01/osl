@@ -39,20 +39,20 @@ namespace osl
      */
     void push(const HashEffectState& state, Move move);
     void pop(Player last_turn, HashKey last_key);
-    Sennichite::Result isSennichite(const HashEffectState& state, Move move) const;
+    const Sennichite isSennichite(const HashEffectState& state, Move move) const;
     /**
      * このまま同形を繰り返したらどの結果になるかを返す
      */
-    Sennichite::Result isAlmostSennichite(const HashKey& key) const
+    const Sennichite isAlmostSennichite(const HashKey& key) const
     {
       const int first_move = getFirstMove(key);
       assert(first_move >= 0);
       const int duration = (order - first_move) / 2;
       if (black_continuous_check.back() >= duration)
-	return Sennichite::BLACK_LOSE;
+	return Sennichite::BLACK_LOSE();
       if (white_continuous_check.back() >= duration)
-	return Sennichite::WHITE_LOSE;
-      return Sennichite::DRAW;
+	return Sennichite::WHITE_LOSE();
+      return Sennichite::DRAW();
     }    
     unsigned int countRepetition(const HashKey&) const;
     list_t getRepetitions(const HashKey&) const;

@@ -7,6 +7,7 @@
 #include "osl/game_playing/csaStopwatch.h"
 #include "osl/record/csa.h"
 #include "osl/record/csaIOError.h"
+#include "osl/sennichite.h"
 #include <iostream>
 
 osl::game_playing::
@@ -36,7 +37,7 @@ CsaClient::readAndProcessCommand()
   
   if (line == "%TORYO")
   {
-    logger.resign();
+    logger.resign(state->state().getTurn());
     throw EndGame();
   }
 
@@ -50,11 +51,11 @@ CsaClient::readAndProcessCommand()
       logger.inputError(line.c_str());
       return;
     }
-    const Sennichite::Result result = pushMove(op_move, op_think_time);
-    if (result != Sennichite::NORMAL)
+    const Sennichite result = pushMove(op_move, op_think_time);
+    if (! result.isNormal())
     {
       os << "%SENNICHITE" << std::endl;
-      logger.endByRepetition();
+      logger.endByRepetition(result);
       throw EndGame();
     }
   }
@@ -73,15 +74,18 @@ CsaClient::processComputerMove(Move best_move, int my_think_time)
       || (! state->state().isValidMove(best_move)))
   {
     os << "%TORYO\n";
-    logger.resign();
+    logger.resign(state->state().getTurn());
     throw EndGame();
   }
 
   os << record::csa::show(best_move)
      << std::endl << std::flush;
-  const Sennichite::Result result = pushMove(best_move, my_think_time);
-  if (result != Sennichite::NORMAL)
+  const Sennichite result = pushMove(best_move, my_think_time);
+  if (result.isNormal())
+  {
+    logger.endByRepetition(result);
     throw EndGame();
+  }
 }
 
 
