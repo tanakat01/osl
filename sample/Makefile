@@ -54,7 +54,7 @@ sente : sente.o config.o
 
 getRpData : getRpData.o
 	$(CXX) $(L_FLAGS) -o $@ getRpData.o $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a 
-getPiecePairData : getPiecePairData.o
+getPiecePairData : getPiecePairData.o $(OSL_LIB_DIR)/libosl.a 
 	$(CXX) $(L_FLAGS) -o $@ $< $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a 
 
 
