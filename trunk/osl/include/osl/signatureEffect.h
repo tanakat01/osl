@@ -13,9 +13,14 @@ namespace osl
     const CArray<int,POSITION_SIZE> positionToOffset;
   public:
     static inline int pos2offset(Position pos){
+#if 0
       int x=getX(pos);
       int y=getY(pos);
       return (x+1)*32+y+6;
+#else
+      /* sokudo keisoku no tameno uso code */
+      return static_cast<int>(pos)+(static_cast<int>(pos)&0xf0);
+#endif
     }
     explicit SignatureOffsetTable(){
       for(int i=0;i<256;i++){
