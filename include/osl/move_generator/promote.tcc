@@ -51,7 +51,7 @@ namespace osl{
 	}
       };
       /**
-       * $B;XDj$7$?6p$,>o$K(Bpromote$B2DG=$J>l9g$K(Bpromote$B$9$kF0$-$r:n$k(B
+       * »ØÄê¤·¤¿¶ð¤¬¾ï¤Ëpromote²ÄÇ½¤Ê¾ì¹ç¤Ëpromote¤¹¤ëÆ°¤­¤òºî¤ë
        */
       template<Player P,Ptype T,bool noCapture>
       class AlwaysPromote{
@@ -83,7 +83,7 @@ namespace osl{
 	template <class State,class Action>
 	static void generateIfValid(const State& state,Piece p, Action& action, Int2Type<true> isLong, Int2Type<true>){
 	  /**
-	   * $B8zN(E*$J<BAu$G$O$J$$(B
+	   * ¸úÎ¨Åª¤Ê¼ÂÁõ¤Ç¤Ï¤Ê¤¤
 	   */
 	  Position pos=getPosition(p);
 	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset;
@@ -130,7 +130,7 @@ namespace osl{
 	}
       };
       /**
-       * $B;XDj$7$?$,>o$K(Bpromote$B2DG=$G$O$J$$>l9g(B
+       * »ØÄê¤·¤¿¤¬¾ï¤Ëpromote²ÄÇ½¤Ç¤Ï¤Ê¤¤¾ì¹ç
        */
       template<Player P,Ptype T,bool noCapture>
       class MayPromote{
@@ -174,27 +174,27 @@ namespace osl{
     generateMovesPtype(const State& state, Action& action){
       typedef promote::EachOnBoard<State,Action,P,T,noCapture> each_t;
       each_t eachOnBoard(state,action);
-      // forEachOnBoardMayPromote$B$,9bB.$KGS=|$G$-$k$O$:$@$,(B
+      // forEachOnBoardMayPromote¤¬¹âÂ®¤ËÇÓ½ü¤Ç¤­¤ë¤Ï¤º¤À¤¬
       state.template forEachOnBoard<P,T,each_t>(eachOnBoard);
     }
 
     template<Player P,class State,class Action,bool noCapture>
     void Promote<P,State,Action,noCapture>::
     generateMoves(const State& state, Action& action){
-      // promote$B$N2ACM$N9b$$=g$K@8@.$7$F$_$k(B
-      // PAWN$B$O(B600-100=500
+      // promote¤Î²ÁÃÍ¤Î¹â¤¤½ç¤ËÀ¸À®¤·¤Æ¤ß¤ë
+      // PAWN¤Ï600-100=500
       generateMovesPtype<PAWN>(state,action);
-      // ROOK$B$O(B1300-950=350
+      // ROOK¤Ï1300-950=350
       generateMovesPtype<ROOK>(state,action);
-      // BISHOP$B$O(B1150-800=350
+      // BISHOP¤Ï1150-800=350
       generateMovesPtype<BISHOP>(state,action);
-      // LANCE$B$O(B600-400=200
+      // LANCE¤Ï600-400=200
       generateMovesPtype<LANCE>(state,action);
-      // KNIGHT$B$O(B600-400=200
+      // KNIGHT¤Ï600-400=200
       generateMovesPtype<KNIGHT>(state,action);
-      // SILVER$B$O(B600-550=50
+      // SILVER¤Ï600-550=50
       generateMovesPtype<SILVER>(state,action);
-      // GOLD,KING$B$O(Bpromote$B$7$J$$$N$G=|$/(B
+      // GOLD,KING¤Ïpromote¤·¤Ê¤¤¤Î¤Ç½ü¤¯
     }
   }
 }
