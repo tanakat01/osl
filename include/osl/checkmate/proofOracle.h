@@ -13,7 +13,7 @@ namespace osl
     struct ProofOracleDefense;
   
     /**
-     * µÍ¾­´ý¤Ç¤ÎÎà»÷¶ÉÌÌ (¹¶Êý)
+     * µÍ¾­´ý¤Ç¤ÎÎà»÷¶ÉÌÌ (¹¶Êý).
      * OracleProver ¤ä¾­ÍèÅª¤Ë¤Ï CheckmateSearcher ¤¬»ÈÍÑ
      */
     struct ProofOracleAttack
@@ -21,19 +21,22 @@ namespace osl
       const CheckHashRecord *guide;
       explicit ProofOracleAttack(const CheckHashRecord *g=0) : guide(g)
       {
-	check_assert((!guide) || isCheckmateSuccess(guide->proofDisProof));
+	check_assert((!guide) 
+		     || (isCheckmateSuccess(guide->proofDisProof)
+			 && ((guide->proofDisProof == NoEscape)
+			     || guide->hasBestMove())));
       }
       Move oracle() 
       {
-	check_assert(guide);
-	return (guide->hasBestMove() ? guide->bestMove->move : MOVE_INVALID);
+	check_assert(guide && guide->hasBestMove());
+	return guide->getBestMove()->move;
       }
       inline ProofOracleDefense expandOracle();
       bool isValid() const { return guide && (! guide->finalByDominance); }
     };
 
     /**
-     * µÍ¾­´ý¤Ç¤ÎÎà»÷¶ÉÌÌ (¼õÊý)
+     * µÍ¾­´ý¤Ç¤ÎÎà»÷¶ÉÌÌ (¼õÊý).
      * OracleProver ¤ä¾­ÍèÅª¤Ë¤Ï CheckmateSearcher ¤¬»ÈÍÑ
      */
     struct ProofOracleDefense
@@ -55,9 +58,8 @@ namespace osl
 	{
 	  if (p->move == defense)
 	  {
-	    if (isCheckmateSuccess(guide->proofDisProof))
-	      return ProofOracleAttack(p->record);
-	    return ProofOracleAttack(0);
+	    check_assert(isCheckmateSuccess(guide->proofDisProof));
+	    return ProofOracleAttack(p->record);
 	  }
 	}
 	return ProofOracleAttack(0);
@@ -68,7 +70,9 @@ namespace osl
     inline ProofOracleDefense ProofOracleAttack::expandOracle()
     {
       check_assert(guide);
-      return ProofOracleDefense(guide->bestMove->record);
+      const CheckHashRecord *nextGuide 
+	= guide->hasBestMove() ? guide->getBestMove()->record : 0;
+      return ProofOracleDefense(nextGuide);
     }
   } // namespace checkmate
 } // namespace osl

@@ -38,7 +38,7 @@ namespace osl
     {
       ProofDisProof proofDisProof;
       /** 詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある*/
-      CheckMoveList::iterator bestMove;
+      CheckMove *bestMove;
       /** root からの最短パスの距離 */
       int distance;
       /** 現在探索中のリスト */
@@ -78,16 +78,25 @@ namespace osl
 	return makeProofDisProof(1,1);
       }
       CheckHashRecord() 
-	: proofDisProof(initialProofDisProof()),
+	: proofDisProof(initialProofDisProof()), bestMove(0),
 	  distance(0), hasCheckMate(false), hasPawnCheckMate(false),
 	  parent(0), isConfluence(false),
 	  useMaxInsteadOfSum(false), isVisited(false),
 	  finalByDominance(0)
       {
-	bestMove = moves.end();
       }
       ~CheckHashRecord();
-      bool hasBestMove() const { return bestMove != moves.end(); }
+      bool hasBestMove() const { return bestMove; }
+      CheckMove* getBestMove()
+      {
+	check_assert(hasBestMove());
+	return bestMove;
+      }
+      const CheckMove* getBestMove() const
+      {
+	check_assert(hasBestMove());
+	return bestMove;
+      }
       bool needMoveGeneration() const
       {
 	return moves.empty() && solvedMoves.empty();

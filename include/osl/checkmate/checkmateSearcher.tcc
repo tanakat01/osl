@@ -198,7 +198,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
   {
     unsigned int childBestProofNumber, childSecondBestProofNumber;
     unsigned int currentDisProofNumber, childBestDisProofNumber;
-    CheckMoveList::iterator& bestMove = record->bestMove;	// short alias
+    CheckMoveList::iterator bestMove = record->moves.end();
 #ifdef CHECK_EXTRA_LIMIT
     const unsigned int proofAverage =
 #endif
@@ -227,8 +227,8 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
       return;
     }
 
-    check_assert(record->hasBestMove());
-
+    check_assert(bestMove != record->moves.end());
+    record->bestMove = &*bestMove;
     if (bestMove->record && getProof(bestMove->record->proofDisProof)==0)
     {
       record->propagateCheckMate();
@@ -264,8 +264,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     }
 
     check_assert(bestMove->record);
-    const CheckMove& cmv = *bestMove;
-    const ProofDisProof& pdp = cmv.record->proofDisProof;
+    const ProofDisProof& pdp = bestMove->record->proofDisProof;
     check_assert(! isFinal(pdp));
     check_assert(record->useMaxInsteadOfSum
 		 || (bestMove->record->distance > record->distance));
@@ -397,7 +396,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
   {
     unsigned int childBestDisProofNumber, childSecondBestDisProofNumber;
     unsigned int currentProofNumber, childBestProofNumber;
-    CheckMoveList::iterator& bestMove = record->bestMove; // short alias
+    CheckMoveList::iterator bestMove = record->moves.end();
 #ifdef CHECK_EXTRA_LIMIT
     const unsigned int disProofAverage =
 #endif
@@ -410,6 +409,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 	&& ((getDisProof(bestMove->record->proofDisProof)==0)
 	    || (bestMove->record->isVisited))) // このままだとGHI問題発生
     {
+      record->bestMove = &*bestMove;
       record->propagateNoCheckMate();
       CheckMateRecorder::setLeaveReason("no checkmate found");
       return; // 詰みなし
@@ -435,7 +435,8 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 	record->propagateCheckMate(NoEscape);
       return;
     }
-    check_assert(record->hasBestMove());
+    check_assert(bestMove != record->moves.end());
+    record->bestMove = &*bestMove;
     if (! bestMove->record)
     {
       CheckTableUtil::allocateRecord
@@ -520,7 +521,7 @@ hasCheckmateMove(State& s, size_t searchNodeLimit, Move& bestMove, int distance)
   {
     if (isFinal(record->proofDisProof))
     {
-      if (record->bestMove != record->moves.end())
+      if (record->hasBestMove())
 	bestMove = record->bestMove->move;
       check_assert((getProof(record->proofDisProof) != 0) || 
 		   (record->hasBestMove() && isValid(bestMove)));
@@ -600,7 +601,7 @@ hasEscapeMove(State& s, size_t searchNodeLimit, Move lastMove, int distance)
     root->distance = distance;
     root->moves.clear();
     root->moves.push_front(CheckMove(lastMove));
-    root->bestMove = root->moves.begin();
+    root->bestMove = &*root->moves.begin();
     CheckTableUtil::allocateRecord(record, table, state->getHash(), root);
   }
   if (totalNodeCount>totalNodeLimit)

@@ -71,7 +71,7 @@ namespace osl
 	{
 	  record->moves.splice(record->moves.begin(),
 			       list, p);
-	  record->bestMove = p;
+	  record->bestMove = &*p;
 	  break;
 	}
       }
@@ -85,8 +85,7 @@ bool osl::checkmate::OracleProver<State,Table>::
 proofWin(State& state, ProofOracleAttack oracle, 
 	 Move& bestMove, int distance)
 {
-  if (! oracle.isValid())
-    return false;
+  check_assert(oracle.isValid());
   check_assert(state.getTurn() == P);
 #ifdef CHECKMATE_DEBUG
   {
@@ -104,12 +103,13 @@ proofWin(State& state, ProofOracleAttack oracle,
   }
 
   const bool visitedBeforeAttack = record->isVisited;
+  CheckMateRecorder::setNextMove(0);
   attack<P>(record, oracle);
   record->isVisited = visitedBeforeAttack;
   if (isCheckmateSuccess(record->proofDisProof))
   {
     check_assert(record->hasBestMove());
-    bestMove = record->bestMove->move;
+    bestMove = record->getBestMove()->move;
     check_assert(bestMove && isValid(bestMove));
     check_assert(getPlayer(bestMove) == P);
     return true;
@@ -122,8 +122,7 @@ template <osl::Player P>
 bool osl::checkmate::OracleProver<State,Table>::
 proofLose(State& state, ProofOracleDefense oracle, int distance)
 {
-  if (! oracle.isValid())
-    return false;
+  check_assert(oracle.isValid());
   check_assert(state.getTurn() == alt(P));
 #ifdef CHECKMATE_DEBUG
   {
@@ -141,6 +140,7 @@ proofLose(State& state, ProofOracleDefense oracle, int distance)
   }
 
   const bool visitedBeforeDefense = record->isVisited;
+  CheckMateRecorder::setNextMove(0);
   defense<P>(record, oracle);
   record->isVisited = visitedBeforeDefense;
   if (isCheckmateSuccess(record->proofDisProof))
@@ -158,13 +158,11 @@ attack(CheckHashRecord *record, ProofOracleAttack oracle)
   CheckMateRecorder::Tracer tracer("oracle attack ", record, 0, 0);
 #endif
   check_assert(oracle.isValid());
+  check_assert(state->getTurn() == P);
   check_assert(record);
   check_assert(! record->isVisited);
   record->isVisited = true;
   if (isFinal(record->proofDisProof))
-    return;
-  ProofOracleDefense newOracle = oracle.expandOracle();
-  if (! newOracle.isValid())
     return;
 
   const Position targetKingPosition
@@ -176,28 +174,32 @@ attack(CheckHashRecord *record, ProofOracleAttack oracle)
     return;
   }
 
+  ProofOracleDefense newOracle = oracle.expandOracle();
+  if (! newOracle.isValid())
+    return;
   Move checkMove = oracle.oracle();
+  check_assert(getPlayer(checkMove) == P);
   setCapturePtype(checkMove, 
 		  getPtype(state->getPieceOnBoard(getTo(checkMove))));
-  if ((checkMove == MOVE_INVALID)
-      || (! (*state).template isAlmostValidMove<false>(checkMove)))
+  if (! (*state).template isAlmostValidMove<false>(checkMove))
     return;
 
   bool addOneMove = false;
   if (record->moves.empty())
   {
     record->moves.push_front(CheckMove(checkMove));
-    record->bestMove = record->moves.begin();
+    record->bestMove = &*record->moves.begin();
     addOneMove = true;
   }
   else
   {
+    record->bestMove = 0;
     for (CheckMoveList::iterator p=record->moves.begin(); 
 	 p!=record->moves.end(); ++p)
     {
       if (p->move == checkMove)
       {
-	record->bestMove = p;
+	record->bestMove = &*p;
 	break;
       }
     }
@@ -208,30 +210,31 @@ attack(CheckHashRecord *record, ProofOracleAttack oracle)
     if (! record->hasBestMove()) // 合法な王手でなかった場合
       return;
   }
-
-  if (! record->bestMove->record)
+  check_assert(record->hasBestMove()
+	       && (record->getBestMove()->move == checkMove));
+  if (! record->getBestMove()->record)
   {
     const HashKey& newKey 
       = state->getHash().newHashWithMove(checkMove);
-    CheckTableUtil::allocateRecord(record->bestMove->record, table, newKey, record);
+    CheckTableUtil::allocateRecord(record->getBestMove()->record, table, newKey, record);
   }
 
-  if (! record->bestMove->record->isVisited)
+  if (! record->getBestMove()->record->isVisited)
   {
     OracleProverDefense<P,OracleProver> 
-      oracleProver(this, record->bestMove->record, newOracle);
-    CheckMateRecorder::setNextMove(&*record->bestMove);
+      oracleProver(this, record->getBestMove()->record, newOracle);
+    CheckMateRecorder::setNextMove(&*record->getBestMove());
     ApplyMove<P>::doUndoMove(*state, checkMove,oracleProver);
-    if (isCheckmateSuccess(record->bestMove->record->proofDisProof)
-	&& (! isPawnDropFoul(record->bestMove->record->proofDisProof, checkMove)))
+    const ProofDisProof& pdp = record->getBestMove()->record->proofDisProof;
+    if (isCheckmateSuccess(pdp) && (! isPawnDropFoul(pdp, checkMove)))
     {
-      record->proofDisProof = CheckMate;
+      record->proofDisProof = pdp;
       return;
     }
   }
   if (addOneMove)
     record->moves.clear();	// TODO: CheckmateSearcher での再利用 pdp だけでも?
-  record->bestMove = record->moves.end();
+  record->bestMove = 0;
   return;
 }
 
@@ -277,10 +280,10 @@ examine_moves:
   for (CheckMoveList::iterator p=record->moves.begin(); 
        p!=record->moves.end(); ++p)
   {
+    check_assert(getPlayer(p->move) == alt(P));
     ProofOracleAttack newOracle = oracle.expandOracle(p->move);
     if (! newOracle.isValid())
       return;
-
     if (! p->record)
     {
       const HashKey& newKey 
@@ -292,11 +295,12 @@ examine_moves:
     
     OracleProverAttack<P,OracleProver> 
       oracleProver(this, p->record, newOracle);
-    CheckMateRecorder::setNextMove(&*record->bestMove);
+    CheckMateRecorder::setNextMove(&*p);
     ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(*state, p->move,oracleProver);
-    if (! (p->record && isCheckmateSuccess(p->record->proofDisProof)))
+    if (! isCheckmateSuccess(p->record->proofDisProof))
     {
-      p->record = 0;
+      // TODO: isPawnDropFoul?
+      record->bestMove = &*p;
       return;			// TODO: proof number を計算する
     }
   }
@@ -306,7 +310,7 @@ examine_moves:
     record->moves.splice(record->moves.begin(), record->interposeMoves);
     goto examine_moves;
   }
-  record->proofDisProof = CheckMate;
+  record->proofDisProof = CheckMate; // oops
   return;
 }
 

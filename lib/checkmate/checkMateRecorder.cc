@@ -134,8 +134,12 @@ CheckMateRecorder::enter(int depth, const char *name,
   {
     csaShow(stream(), nextMove->move);
     if (nextMove->record != record)
+    {
       std::cerr << "nextMove->record " << nextMove->record
-		<< " != record " << record << "\n";
+		<< " != record " << record << " " << nextMove->move << "\n";
+      stream() << "nextMove->record " << nextMove->record
+	       << " != record " << record << " " << nextMove->move << "\n";
+    }
   }
   else
     stream() << "root";
