@@ -6,7 +6,7 @@
 #include "osl/pieceEval.h"
 #include "osl/pieceVector.h"
 #include "osl/applyMove.h"
-#include "osl/storePieceVector.h"
+#include "osl/effect_action/storePtypeOPosition.h"
 namespace osl 
 {
   struct TakeBackValue
@@ -17,14 +17,14 @@ namespace osl
 				 PtypeOPositionVector& myPieces, 
 				 PtypeOPositionVector& oppPieces)
     {
-      StorePtypeOPositionVector oppPiecesStore(&oppPieces, effectTo);
-      state.template forEachEffect<PlayerTraits<P>::opponent,StorePtypeOPositionVector>
+      typedef effect_action::StorePtypeOPosition store_t;
+      store_t oppPiecesStore(&oppPieces, effectTo);
+      state.template forEachEffect<PlayerTraits<P>::opponent,store_t>
 	(effectTo, oppPiecesStore);
       if (! oppPieces.empty())
       {
-	StorePtypeOPositionVector myPiecesStore(&myPieces, effectTo);
-	state.template forEachEffect<P,StorePtypeOPositionVector>
-	  (effectTo, myPiecesStore);
+	store_t myPiecesStore(&myPieces, effectTo);
+	state.template forEachEffect<P,store_t>(effectTo, myPiecesStore);
       }
     }
     /** move 後に getTo(move) に利きのある駒を全て集める */
@@ -33,11 +33,13 @@ namespace osl
 					  PtypeOPositionVector& myPieces, 
 					  PtypeOPositionVector& oppPieces)
     {
+      using namespace effect_action;
+      
       const Position from=getFrom(move);
       const Position to=getTo(move);
       const Player Opponent = PlayerTraits<P>::opponent;
-      StorePtypeOPositionVector myPiecesStore(&myPieces, to);
-      StorePtypeOPositionVector oppPiecesStore(&oppPieces, to);
+      StorePtypeOPosition myPiecesStore(&myPieces, to);
+      StorePtypeOPosition oppPiecesStore(&oppPieces, to);
       {
 	// moveの結果目的のマスの利きが変わるのを調節
 	/** この部分は effectの種類によっては高速に求まるかもしれない */
@@ -68,12 +70,12 @@ namespace osl
 	  }
 	}
       }
-      state.template forEachEffect<PlayerTraits<P>::opponent,StorePtypeOPositionVector>
+      state.template forEachEffect<PlayerTraits<P>::opponent,StorePtypeOPosition>
 	(to, oppPiecesStore);
       if (! oppPieces.empty())
       {
 	const Piece movePiece=state.getPieceAt(from);
-	state.template forEachEffectNotBy<P,StorePtypeOPositionVector>
+	state.template forEachEffectNotBy<P,StorePtypeOPosition>
 	  (to, movePiece,myPiecesStore);
       }
     }
@@ -235,28 +237,30 @@ namespace osl
     }
     void operator()(Piece targetPiece)
     {
+      using namespace effect_action;
+      
       if (getPosition(targetPiece) == moveFrom)	// 既に動いた後
 	return;
       const Position target = getPosition(targetPiece);
       PtypeOPositionVector myPieces, oppPieces;
-      StorePtypeOPositionVector myPiecesStore(&myPieces, target), 
+      StorePtypeOPosition myPiecesStore(&myPieces, target), 
 	oppPiecesStore(&oppPieces, target);
 
       if (isPiece(captured))
-	state.template forEachEffectNotBy<PlayerTraits<P>::opponent,StorePtypeOPositionVector>
+	state.template forEachEffectNotBy<PlayerTraits<P>::opponent,StorePtypeOPosition>
 	  (target, captured, oppPiecesStore);
       else
-	state.template forEachEffect<PlayerTraits<P>::opponent,StorePtypeOPositionVector>
+	state.template forEachEffect<PlayerTraits<P>::opponent,StorePtypeOPosition>
 	  (target, oppPiecesStore);
 
       if (oppPieces.empty())
 	return;
 
       if (isOffBoard(moveFrom))
-	state.template forEachEffect<P,StorePtypeOPositionVector>
+	state.template forEachEffect<P,StorePtypeOPosition>
 	  (target, myPiecesStore);
       else
-	state.template forEachEffectNotBy<P,StorePtypeOPositionVector>
+	state.template forEachEffectNotBy<P,StorePtypeOPosition>
 	  (target, state.getPieceAt(moveFrom), myPiecesStore);
 
       if (state.hasEffectFromTo(movedType, moveTo, target))

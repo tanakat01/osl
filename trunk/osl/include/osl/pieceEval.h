@@ -147,7 +147,8 @@ namespace osl
   {
     int val;
   public:
-    PieceEval(const SimpleBoard& state);
+    explicit PieceEval(const SimpleBoard& state);
+    explicit PieceEval(int v) : val(v) {}
     int getVal() const
     { 
       assert(isEvalValueConsistent(val)); 

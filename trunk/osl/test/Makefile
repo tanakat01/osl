@@ -38,19 +38,20 @@ CXXFLAGS =  $(PROF) $(INCLUDES)
 
 all : testBoard testSearch testAll testCategory
 
-BOARD_OBJS = generateAllMovesTest.o generateAddEffectMovesTest.o \
-	generateAddEffectMovesWithoutEffectTest.o \
-	generateEscapeMovesTest.o boardTest.o ptypeTest.o \
+BOARD_OBJS = boardTest.o ptypeTest.o \
 	moveSorterTest.o playerTest.o pieceTest.o \
 	kanjiPrintTest.o fixedCapacityVectorTest.o compositEvalTest.o  \
-	generateCaptureMovesTest.o piecePairEvalTest.o \
+	piecePairEvalTest.o \
 	evalTest.o pieceEval.t.o bitSimpleStateTest.o bitXmaskTest.o hashTest.o \
 	directionTest.o effectTest.o fixedProbabilityMovesTest.o \
 	carray2dTest.o moveMapTest.o pieceStandTest.o \
 	boardBitMaskTest.o progress.t.o \
 	ptypeListTest.o moveStackTest.o effectUtil.t.o moveSignatureTest.o \
-	$(patsubst %.o,record/%.o,$(RECORD_OBJS))
+	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
+	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS))
 RECORD_OBJS = csaTest.o kisenTest.o recordTest.o 
+MOVE_GENERATOR_OBJS = allMovesTest.o addEffectTest.o captureTest.o \
+  addEffectWithoutEffectTest.o   escapeMovesTest.o 
 SEARCH_OBJS = mtdfTest.o \
 	mtdfRecorderTest.o simpleHashTableTest.o tableUtilTest.o \
 	mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \

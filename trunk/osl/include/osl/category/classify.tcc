@@ -6,8 +6,8 @@
 #include "osl/category/classify.h"
 #include "osl/category/categoryUtil.h"
 #include "osl/category/classify.h"
-#include "osl/generateAllMoves.h"
-#include "osl/storeMoveAction.h"
+#include "osl/move_generator/allMoves.h"
+#include "osl/move_action/store.h"
 #include "osl/pieceEval.h"
 #include "osl/pieceEval.tcc"
 #include <algorithm>
@@ -18,8 +18,8 @@ void osl::category::Classify<SubCategories>::
 generate(const CategoryEnv& env, MoveLogProbVector& out)
 {
   MoveVector moves;
-  StoreMoveAction store(moves);
-  GenerateAllMoves<SimpleBoard,StoreMoveAction>::
+  move_action::Store store(moves);
+  move_generator::AllMoves<SimpleBoard,move_action::Store>::
     generateMoves(env.state->getTurn(),*env.state, store);
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {

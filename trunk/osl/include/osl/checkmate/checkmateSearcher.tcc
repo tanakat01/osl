@@ -7,9 +7,9 @@
 #include "osl/checkmate/checkMateRecorder.h"
 #include "osl/checkmate/checkHashTable.h"
 #include "osl/checkmate/checkMoveGenerator.h"
-#include "osl/generateAddEffectMoves.h"
+#include "osl/move_generator/addEffect.h"
+#include "osl/move_action/store.h"
 #include "osl/moveVector.h"
-#include "osl/storeMoveAction.h"
 #include "osl/applyMove.h"
 #include <algorithm>
 
@@ -1036,8 +1036,8 @@ namespace osl
       assert(out.empty());
       typedef typename State::effect_state_t effect_state_t;
       MoveVector moves;
-      StoreMoveAction store(moves);
-      GenerateAddEffectMoves<effect_state_t, StoreMoveAction>::
+      move_action::Store store(moves);
+      move_generator::AddEffect<effect_state_t, move_action::Store>::
 	generateMoves(P,*state,opKingPosition,store);
 
       size_t numMoves = 0;

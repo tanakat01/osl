@@ -5,9 +5,9 @@
 
 #include "osl/checkmate/checkMoveGenerator.h"
 #include "osl/checkmate/checkMoveList.h"
-#include "osl/generateEscapeMoves.h"
+#include "osl/move_generator/escape.h"
+#include "osl/move_action/store.h"
 #include "osl/moveVector.h"
-#include "osl/storeMoveAction.h"
 
 // #ifdef DELAY_INTERPOSE
 // #  define DELAY_INTERPOSE_EXTENDED
@@ -27,8 +27,8 @@ namespace osl
       MoveVector moves;
       {
 	typedef typename State::effect_state_t effect_state_t;
-	StoreMoveAction store(moves);
-	GenerateEscapeMoves<PlayerTraits<P>::opponent,effect_state_t,StoreMoveAction>::
+	move_action::Store store(moves);
+	move_generator::Escape<PlayerTraits<P>::opponent,effect_state_t,move_action::Store>::
 	  generateKingEscape(state, lastMove,store);
       }
       assert(out.empty());

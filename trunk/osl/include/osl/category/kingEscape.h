@@ -5,8 +5,8 @@
 
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryTraits.h"
-#include "osl/generateEscapeMoves.h"
-#include "osl/storeMoveAction.h"
+#include "osl/move_generator/escape.h"
+#include "osl/move_action/store.h"
 #include "osl/neighboring8.h"
 #include "osl/moveStack.h"
 namespace osl
@@ -29,12 +29,12 @@ namespace osl
 	if (! env.state->hasEffectBy(alt(player), kingPosition))
 	  return;
 
-	StoreMoveAction store(out);
+	move_action::Store store(out);
 	if (player == BLACK)
-	  GenerateEscapeMoves<BLACK,CategoryEnv::effect_state_t,StoreMoveAction>::
+	  move_generator::Escape<BLACK,CategoryEnv::effect_state_t,move_action::Store>::
 	    generateMoves(*env.state,(*env.state).getPieceAt(kingPosition),store);
 	else
-	  GenerateEscapeMoves<WHITE,CategoryEnv::effect_state_t,StoreMoveAction>::
+	  move_generator::Escape<WHITE,CategoryEnv::effect_state_t,move_action::Store>::
 	    generateMoves(*env.state,(*env.state).getPieceAt(kingPosition),store);
       }
     };

@@ -1,8 +1,8 @@
 /* capture.cc
  */
 #include "osl/category/capture.h"
-#include "osl/generateCaptureMoves.h"
-#include "osl/storeMoveAction.h"
+#include "osl/move_generator/capture.h"
+#include "osl/move_action/store.h"
 
 namespace osl
 {
@@ -19,14 +19,14 @@ template <osl::Ptype PTYPE>
 void osl::category::Capture<PTYPE>::
 generate(const CategoryEnv& env, MoveVector& out)
 {
-  StoreMoveAction a(out);
+  move_action::Store a(out);
   for (int i=PtypeTraits<PTYPE>::indexMin; 
        i < PtypeTraits<PTYPE>::indexLimit; i++)
   {
     const Piece target = env.state->getPieceOf(i);
     if (getOwner(target) == alt(env.state->getTurn()))
     {
-      GenerateCaptureMoves<NumEffectState,StoreMoveAction>
+      move_generator::Capture<NumEffectState,move_action::Store>
 	::generateMoves(env.state->getTurn(), *env.state, 
 			getPosition(target), a);
     }

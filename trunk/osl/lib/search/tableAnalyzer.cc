@@ -3,9 +3,9 @@
 #include "osl/search/tableAnalyzer.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/simpleHashRecord.h"
-#include "osl/generateAllMoves.h"
+#include "osl/move_generator/allMoves.h"
+#include "osl/move_action/store.h"
 #include "osl/moveVector.h"
-#include "osl/storeMoveAction.h"
 #include "osl/applyMove.h"
 #include "osl/evalCompareLarger.h"
 #include "osl/moveLogProb.h"
@@ -230,8 +230,8 @@ TableAnalyzer::examineTopLevel(HashEffectState& state, int numBestMoves) const
   const MoveLogProb bestMove = TA::getBestMove(table, state);
   MoveVector moves;
   {
-    StoreMoveAction store(moves);
-    GenerateAllMoves<HashEffectState::simple_board_t, StoreMoveAction>::
+    move_action::Store store(moves);
+    move_generator::AllMoves<HashEffectState::simple_board_t, move_action::Store>::
       generateMoves(state.getTurn(),state,store);
   }
   if (state.getTurn() == BLACK)
@@ -251,8 +251,8 @@ TableAnalyzer::examineUpperBounds(HashEffectState& state, int numBestMoves) cons
   os << "analysis of a node after the best move\n";
   MoveVector moves;
   {
-    StoreMoveAction store(moves);
-    GenerateAllMoves<HashEffectState::simple_board_t, StoreMoveAction>::
+    move_action::Store store(moves);
+    move_generator::AllMoves<HashEffectState::simple_board_t, move_action::Store>::
       generateMoves(state.getTurn(),state,store);
   }
   const Move bestMove = MOVE_INVALID;
