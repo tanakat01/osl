@@ -88,7 +88,7 @@ attack (int min_ntesuki,
   assert(record);
   assert(((*record)[cur_ntesuki]).isCheckmateSuccess() || verbose);
 
-  Move best_move = record->bestMove;
+  Move best_move = record->getBestMove();
 
   print_node(hash_key, last_move, cur_ntesuki, true);
   if (0 == depth_left) return;
