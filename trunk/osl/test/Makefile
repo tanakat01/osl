@@ -48,7 +48,7 @@ all : testBoard testSearch testAll
 
 BOARD_OBJS = generateAllMovesTest.o boardTest.o ptypeTest.o \
 	moveSorterTest.o playerTest.o pieceTest.o \
-	mtdfRecorderTest.o simpleHashTableTest.o \
+	mtdfRecorderTest.o simpleHashTableTest.o tableUtilTest.o \
 	captureCheckMoveGenTest.o kingEscapeMovesTest.o \
         captureEscapeMoveGenTest.o otherMoveGenTest.o \
 	kanjiPrintTest.o fixedCapacityVectorTest.o compositEvalTest.o  \
@@ -71,10 +71,11 @@ SRCS = $(patsubst %.o,%.cc,$(OBJS))
 GXX=g++
 
 .deps/%.d: %.cc
-	mkdir .deps > /dev/null 2>&1; \
+	if [ ! -d .deps ]; then mkdir .deps; fi; \
 	set -e; $(GXX) -MM $(CXXFLAGS) $< \
 		| sed 's/\($$*\)\.o[ :]*/\1.o $(subst /,\/,$@) : /g' > $@; \
-		  [ -s $@ ] || rm -f $@
+		  [ -r $@ ] || rm -f $@
+# [ -s $@ ] || rm -f $@ を使うとたまに(タイミングの関係で?)無限ループになる
 
 %Test: %Test.o $(OSL_LIB_DIR)/libosl.a testOne.o
 	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< $(LDFLAGS) $(LOADLIBES) 
