@@ -9,6 +9,7 @@
 #include "osl/search/killerMoveTable.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/eval/evalTraits.h"
+#include "osl/state/hashEffectState.h"
 
 namespace osl
 {
@@ -41,39 +42,41 @@ namespace osl
      *   更にヘルパを経由して fooSearchAfterMove が呼ばれる．
      *   fooSearchAfterMove は再帰的に searchAllMoves を呼び，最善手の評価値を返す．
      */
-    template<typename State, typename MoveGenerator,
+    template<typename Eval, typename MoveGenerator,
 	     typename Table=SimpleHashTable, 
 	     typename Recorder=NullRecorder, 
 	     typename Probabilities=RealizationProbability>
     class SearchFramework
-      : public SearchBase<State,MoveGenerator,Table,Recorder,Probabilities>
+      : public SearchBase<Eval,MoveGenerator,Table,Recorder,Probabilities>
     {
-      typedef SearchBase<State,MoveGenerator,Table,Recorder,Probabilities> base_t;
+      typedef SearchBase<Eval,MoveGenerator,Table,Recorder,Probabilities> base_t;
     public:
-      typedef State state_t;
-      typedef typename State::effect_state_t effect_state_t;
-      typedef typename State::eval_t eval_t;
+      typedef Eval eval_t;
+      typedef HashEffectState state_t;
+      typedef HashEffectState hash_state_t;
+      typedef state_t::effect_state_t effect_state_t;
     
       typedef MoveGenerator MoveGenerator_t; // 名前のつけ方どうする?
       typedef Probabilities Probabilities_t;
       /** 再探索や，指手生成でより確率の高い手があったときに無視する範囲 */
       static const int reSearchLimitMargin = 80;
     protected:
-      State state;
+      state_t state;
       int rootDepth;
       int rootLimit;
       int curLimit;
 
-      typedef DualCheckmateSearcher<typename State::hash_state_t> checkmate_t;
+      typedef DualCheckmateSearcher<hash_state_t> checkmate_t;
       checkmate_t& checkmateSearcher;
       MoveStack& history;
       PathEncoding path;
+      eval_t eval;
       KillerMoveTable killerMoves;
     public:
       int curDepth() const;
       int getCurLimit() const { return curLimit; }
     public:
-      explicit SearchFramework(const State& s, checkmate_t& checker,
+      explicit SearchFramework(const state_t& s, checkmate_t& checker,
 			       MoveStack& moves, Table *t,
 			       const Recorder& r=Recorder());
       ~SearchFramework();
@@ -84,7 +87,7 @@ namespace osl
        * this->state は探索終了後も保存されるが，探索中に exception が起こると
        * 破壊されている
        */
-      void setState(const State& s);
+      void setState(const state_t& s);
       /** 
        * entrance of alpha beta window search.
        *

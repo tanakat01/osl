@@ -1,27 +1,14 @@
 /* piecePairEvalTest.cc
  */
-#include "../recursiveDoUndoMove.h"
-#include "../doUndoMoveLockTest.h"
 #define PIECE_PAIR_EXTRA_DEBUG
 #include "osl/eval/piecePairEval.h"
-#include "osl/state/pairEvalHashEffectState.h"
-#include "osl/record/csaString.h"
-#include "osl/record/csaRecord.h"
-
 #include "osl/apply_move/doUndoMoveLock.h"
-#include "osl/apply_move/doUndoMoveStack.h"
-
-// 以下は lib で DoUndoMoveLock(PairEvalHashEffectState,..)
-// を instantiate していないために必要
-#include "osl/apply_move/doUndoMoveLock.tcc"
-#include "osl/eval/evalState.tcc"
-#include "osl/hash/hashState.tcc"
-#include "osl/effect/numSimpleEffect.tcc"
-#include "osl/state/pawnMaskState.tcc"
+#include "consistencyTest.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <bitset>
+#include <iostream>
 #include <fstream>
 
 class PiecePairEvalTest : public CppUnit::TestFixture 
@@ -34,7 +21,6 @@ class PiecePairEvalTest : public CppUnit::TestFixture
   // testEval 以降は testLoad の後にテストすること
   CPPUNIT_TEST(testConsistent);
   CPPUNIT_TEST(testEval);
-  CPPUNIT_TEST(testDoUndoMove);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testUniqIndex();
@@ -43,7 +29,6 @@ public:
   void testLoad();
   void testEval();
   void testConsistent();
-  void testDoUndoMove();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PiecePairEvalTest);
@@ -377,76 +362,9 @@ void PiecePairEvalTest::testIndex()
 #endif
 }
 
-
-
 void PiecePairEvalTest::testConsistent()
 {
-  std::ifstream ifs(CSAFILES "/FILES");
-  CPPUNIT_ASSERT(ifs);
-  std::string fileName;
-  for(int i=0;i<(isShortTest ? 100 : 10) && (ifs >> fileName) ; i++){
-    if(fileName == "") 
-      break;
-    fileName = CSAFILES "/" + fileName;
-
-    Record rec=CsaFile(fileName).getRecord();
-    PairEvalHashEffectState eState(rec.getInitialState());
-    const vector<osl::Move> moves=rec.getMoves();
-#if 0
-    DoUndoMoveLockTest<PairEvalHashEffectState> lockTest(eState, moves);
-    lockTest.run();
-#endif
-    DoUndoMoveStack<PairEvalHashEffectState> lockStack;
-    for (size_t i=0; i<moves.size(); ++i)
-    {
-      const int prev = eState.getEval().getRawVal();
-      const int next = prev + PiecePairEval::diffWithMove(eState, moves[i]);
-      lockStack.push(eState, moves[i]);
-
-      if (next != eState.getEval().getRawVal())
-      {
-	std::cerr << prev << " " << next << " " << eState.getVal() << "\n";
-	std::cerr << i << " " << moves[i] << "\n" << eState;
-      }
-      CPPUNIT_ASSERT_EQUAL(next, eState.getEval().getRawVal());
-    }
-  }
-}
-
-void PiecePairEvalTest::testDoUndoMove(){
-  std::ifstream ifs(CSAFILES "/FILES");
-  CPPUNIT_ASSERT(ifs);
-  int i=0;
-  int count=100;
-  if (isShortTest)
-    count=10;
-  std::string fileName;
-  while((ifs >> fileName) && (++i<count)) {
-    if(fileName == "") 
-      break;
-    if (! isShortTest)
-      std::cerr << fileName << " ";
-
-    CsaFile file(CSAFILES "/"+fileName);
-    Record rec=file.getRecord();
-    PairEvalHashEffectState eState(rec.getInitialState());
-
-    vector<osl::Move> moves=rec.getMoves();
-  
-    size_t depth=0;
-    typedef PairEvalHashEffectState state_t;
-    if(moves.begin()->player()==BLACK){
-      RecursiveDoUndoMove<BLACK,state_t>
-	func(eState, &*moves.begin(), &*moves.end(), &depth);
-      ApplyMove<BLACK>::doUndoMove(eState, *moves.begin(), func);
-    }
-    else{
-      RecursiveDoUndoMove<WHITE,state_t>
-	func(eState, &*moves.begin(), &*moves.end(), &depth);
-      ApplyMove<WHITE>::doUndoMove(eState, *moves.begin(), func);
-    }
-    CPPUNIT_ASSERT_EQUAL(moves.size(), depth);
-  }
+  consistencyTest<PiecePairEval>();
 }
 
 /* ------------------------------------------------------------------------- */

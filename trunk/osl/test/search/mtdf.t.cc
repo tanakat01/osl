@@ -6,7 +6,7 @@
 #include "osl/search/searchRecorder.h"
 #include "osl/record/csaString.h"
 #include "osl/category/fWMoveGen.h"
-#include "osl/state/evalHashEffectState.h"
+#include "osl/state/hashEffectState.h"
 #include "osl/moveLogProb.h"
 #include "osl/state/simpleState.h"
 
@@ -55,7 +55,7 @@ MtdfTest::MtdfTest()
 void MtdfTest::testConstruct()
 {
   osl::SearchRecorder recorder("MtdfTest.testShow");
-  EvalHashEffectState eState((SimpleState(HIRATE)));
+  HashEffectState eState((SimpleState(HIRATE)));
 
   SimpleHashTable nullTable(0,0,verbose());
   Mtdf mtdfSearcher(eState,nullTable,recorder);
@@ -80,7 +80,7 @@ void MtdfTest::testProblems(SearchRecorder& recorder,
 {
   for (int i=0; i<numProblems; ++i)
   {
-    EvalHashEffectState eState((CsaString(problems[i].state).getInitialState()));
+    HashEffectState eState((CsaString(problems[i].state).getInitialState()));
     SimpleHashTable nullTable(0,0,verbose());
     Mtdf mtdfSearcher(eState, nullTable, recorder);
 

@@ -5,30 +5,30 @@
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/searchFramework.tcc"
 
-/** 再々探索をさせたくないときに定義する */
+// /** 再々探索をさせたくないときに定義する */
 // #define NO_BEST_MOVE_EXTENSION
 
 /* ------------------------------------------------------------------------- */
 /*	Constructors							     */
 /* ------------------------------------------------------------------------- */
 
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-osl::search::NullWindowSearch<State,MoveGenerator,Table,Recorder,Probabilities>::
-NullWindowSearch(const State& s, typename framework_t::checkmate_t& c, 
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+osl::search::NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+NullWindowSearch(const HashEffectState& s, typename framework_t::checkmate_t& c, 
 		 MoveStack& h, Table *t, const Recorder& r)
   : framework_t(s, c, h, t, r), null_window(0)
 {
 }
   
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-osl::search::NullWindowSearch<State,MoveGenerator,Table,Recorder,Probabilities>::
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+osl::search::NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 ~NullWindowSearch()
 {
 }
 
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
-int osl::search::NullWindowSearch<State,MoveGenerator,Table,Recorder,Probabilities>::
+int osl::search::NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 nullWindowSearch(int threshold, const MoveLogProb& move, int limit)
 {
   assert(threshold % 2);
@@ -131,9 +131,9 @@ namespace osl
   } // namespace null_window
 } // namespace osl
 
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P, bool bestMoveExtension>
-bool osl::search::NullWindowSearch<State,MoveGenerator,Table,Recorder,Probabilities>::
+bool osl::search::NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 nullWindowSearch(const MoveLogProb& move, int& max_val, MoveLogProb& best_move)
 {
   assert(P == move.getMove().player());
@@ -155,9 +155,9 @@ nullWindowSearch(const MoveLogProb& move, int& max_val, MoveLogProb& best_move)
   return false;
 }
 
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P> inline
-int osl::search::NullWindowSearch<State,MoveGenerator,Table,Recorder,Probabilities>::
+int osl::search::NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 normalSearch(const MoveLogProb& moved, int logprob, int baseVal, MoveLogProb& bestMove)
 {
   const Player Turn = PlayerTraits<P>::opponent;
@@ -179,9 +179,9 @@ normalSearch(const MoveLogProb& moved, int logprob, int baseVal, MoveLogProb& be
   return val;
 }
 
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P, bool bestMoveExtension>
-int osl::search::NullWindowSearch<State,MoveGenerator,Table,Recorder,Probabilities>::
+int osl::search::NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 nullWindowSearchAfterMove(const MoveLogProb& moved, int baseVal)
 {
   assert(alt(P) == framework_t::state.getTurn());

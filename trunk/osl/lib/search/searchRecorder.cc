@@ -26,7 +26,7 @@ osl::search::NullRecorder::~NullRecorder()
 /* ------------------------------------------------------------------------- */
 
 osl::search::CountRecorder::CountRecorder()
-  : numTerminalNodes(0), numLeafNodes(0), numTotalNodes(0)
+  : numTerminalNodes(0), numTotalNodes(0)
 {
 }
 
@@ -43,7 +43,6 @@ CountRecorder::finishSearch(const MoveLogProb& /*best_move*/,
   // iterative deepening をするとちょっとうるさい
   std::cerr << "search finished\t" << best_move << "\t" << last_f << "\n";
   std::cerr << "  terminal: " << numTerminalNodes << "\n";
-  std::cerr << "      leaf: " << numLeafNodes << "\n";
   std::cerr << "     total: " << numTotalNodes << "\n";
 #endif
   if (verbose)
@@ -183,19 +182,6 @@ SearchRecorder::recordValue(const MoveLogProb& m, int val, bool betterMove, int 
   --recorder->current_depth;
 }
 
-void osl::search::
-SearchRecorder::recordLeaf(int val, int limit) const
-{
-  CountRecorder::recordLeaf(val, limit);
-#if 0
-  if (recorder->notSoDeep(limit))
-  {
-    stream() << "--- " << val << "\n";
-    recorder->flush();    
-  }
-#endif
-}
-
 static const char *lowerChar(osl::Player p) 
 {
   return (p == osl::BLACK) ? "B (lb)>" : "W (lb)<";
@@ -260,7 +246,6 @@ SearchRecorder::recordTopLevelLowFail(const MoveLogProb& /* best */, int last_f)
 {
   stream() << "low fail,  last_f=" << last_f << "\n";
   stream() << "       terminal: " << numTerminalNodes << "\n";
-  stream() << "           leaf: " << numLeafNodes << "\n";
   stream() << "          total: " << numTotalNodes << "\n";
 }
 void osl::search::
@@ -268,7 +253,6 @@ SearchRecorder::recordTopLevelHighFail(const MoveLogProb& best_move, int last_f)
 {
   stream() << "high fail, last_f=" << last_f << " " << best_move << "\n";
   stream() << "       terminal: " << numTerminalNodes << "\n";
-  stream() << "           leaf: " << numLeafNodes << "\n";
   stream() << "          total: " << numTotalNodes << "\n";
 }
 
@@ -285,7 +269,6 @@ SearchRecorder::finishSearch(const MoveLogProb& best_move, int last_f,
 {
   stream() << "search finished\t" << best_move << "\t" << last_f << "\n";
   stream() << "  terminal: " << numTerminalNodes << "\n";
-  stream() << "      leaf: " << numLeafNodes << "\n";
   stream() << "     total: " << numTotalNodes << "\n";
   CountRecorder::finishSearch(best_move, last_f, verbose);
 }

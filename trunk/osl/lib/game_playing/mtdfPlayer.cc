@@ -8,8 +8,8 @@
 #include "osl/search/nullWindowSearch.tcc"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/timeControl.h"
-#include "osl/state/compositEvalHashEffectState.h"
-#include "osl/state/evalHashEffectState.h"
+#include "osl/eval/compositEval.h"
+#include "osl/eval/pieceEval.h"
 #include "osl/category/standardMoveGenerator.h"
 
 osl::game_playing::
@@ -94,14 +94,13 @@ PlainMtdfPlayer::selectBestMove(const GameState& gs, int seconds)
   SimpleHashTable table(table_size, table_record_limit, verbose);
   CountRecorder recorder;
 
-  typedef MTDF<EvalHashEffectState,StandardMoveGenerator,
+  typedef MTDF<PieceEval,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
 
   HistoryToTable::adjustTable
     (gs, table, mtdf_t::winValue(BLACK), 0, mtdf_t::winValue(WHITE));
 
-  EvalHashEffectState state(gs.state());
-  mtdf_t searcher(state, table, recorder);  
+  mtdf_t searcher(gs.state(), table, recorder);  
   return search(gs, searcher, seconds);
 }
 
@@ -124,14 +123,13 @@ PairMtdfPlayer::selectBestMove(const GameState& gs, int seconds)
   SimpleHashTable table(table_size, table_record_limit, verbose);
   CountRecorder recorder;
 
-  typedef MTDF<CompositEvalHashEffectState,StandardMoveGenerator,
+  typedef MTDF<eval::CompositEval,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
 
   HistoryToTable::adjustTable
     (gs, table, mtdf_t::winValue(BLACK), 0, mtdf_t::winValue(WHITE));
 
-  CompositEvalHashEffectState state(gs.state());
-  mtdf_t searcher(state, table, recorder);
+  mtdf_t searcher(gs.state(), table, recorder);
   return search(gs, searcher, seconds);
 }
 

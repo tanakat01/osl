@@ -67,9 +67,7 @@ OBJS = 	\
 	container/nearMask.o \
 	eval/pieceEval.o eval/piecePairEval.o \
 	state/pawnMaskState.o state/evalHashEffectState.o \
-	state/numEffectState.o state/hashEffectState.o \
-	state/pairEvalHashEffectState.o state/simpleState.o \
-	state/compositEvalHashEffectState.o \
+	state/numEffectState.o state/hashEffectState.o state/simpleState.o \
 	progress/ptypeProgress.o progress/effect5x3.o \
 	ptypeList.o ptype.o position.o player.o piece.o \
 	offset.o offset32.o pieceTable.o boardTable.o ptypeTable.o \

@@ -6,10 +6,13 @@
 
 namespace osl
 {
-namespace state
-{
-  typedef eval::EvalState<HashEffectState,eval::PieceEval> EvalHashEffectState;
-} // namespace state
+  namespace state
+  {
+    /**
+     * (sample) 探索では使われていない
+     */
+    typedef eval::EvalState<HashEffectState,PieceEval> EvalHashEffectState;
+  } // namespace state
   using state::EvalHashEffectState;
 } // namespace osl
 

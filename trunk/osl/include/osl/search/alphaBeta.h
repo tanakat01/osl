@@ -31,28 +31,28 @@ namespace osl
      *   - alpha beta search (alpha beta 探索 + 探索延長)
      *   
      */
-    template<typename State, typename MoveGenerator,
+    template<typename Eval, typename MoveGenerator,
 	     typename Table=SimpleHashTable, 
 	     typename Recorder=NullRecorder, 
 	     typename Probabilities=RealizationProbability>
     class AlphaBeta
-      : public NullWindowSearch<State,MoveGenerator,Table,Recorder,Probabilities>
+      : public NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>
     {
-      typedef SearchFramework<State,MoveGenerator,Table,Recorder,
+      typedef SearchFramework<Eval,MoveGenerator,Table,Recorder,
 			      Probabilities> framework_t;
-      typedef NullWindowSearch<State,MoveGenerator,Table,Recorder,
+      typedef NullWindowSearch<Eval,MoveGenerator,Table,Recorder,
 			       Probabilities> base_t;
     public:
-      typedef State state_t;
-      typedef typename State::effect_state_t effect_state_t;
-      typedef typename State::eval_t eval_t;
+      typedef HashEffectState state_t;
+      typedef typename state_t::effect_state_t effect_state_t;
+      typedef Eval eval_t;
     
       typedef MoveGenerator MoveGenerator_t; // 名前のつけ方どうする?
       typedef Probabilities Probabilities_t;
-      typedef AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities> 
+      typedef AlphaBeta<Eval,MoveGenerator,Table,Recorder,Probabilities> 
       alpha_beta_t;
     public:
-      explicit AlphaBeta(const State& s, 
+      explicit AlphaBeta(const HashEffectState& s, 
 			 typename framework_t::checkmate_t& checker,
 			 MoveStack& moves, Table *t,
 			 const Recorder& r=Recorder());

@@ -11,6 +11,7 @@
 #include "osl/search/searchWindow.h"
 #include "osl/search/validMove.h"
 #include "osl/hash/hashCollision.h"
+#include "osl/hash/hashKey.h"
 #include <cassert>
 namespace osl
 {
@@ -22,20 +23,16 @@ namespace osl
      * MTDF と SearchFramework に共通の
      * 小物のメソッド.
      */
-    template<typename State, typename MoveGenerator, 
+    template<typename Eval, typename MoveGenerator, 
 	     typename Table=SimpleHashTable, 
 	     typename Recorder=NullRecorder,
 	     typename Probabilities=RealizationProbability>
     struct SearchBase :
-      protected SearchEvalBase<typename State::eval_t>
+      protected SearchEvalBase<Eval>
     {
       // types
-      typedef typename State::eval_t eval_t;
+      typedef Eval eval_t;
       typedef SearchEvalBase<eval_t> base_t;
-      typedef State state_t;
-      typedef typename State::effect_state_t effect_state_t;
-      typedef typename State::hash_state_t hash_state_t;
-      typedef typename State::HashType HashKey;
     
       typedef MoveGenerator MoveGenerator_t; // 名前のつけ方どうする?
       typedef Probabilities Probabilities_t;
@@ -58,7 +55,7 @@ namespace osl
        * conflict で turn の違いがあると isAlmostValidMove ではチェックできない
        * ことに注意
        */
-      bool validTableMove(const State& state,
+      bool validTableMove(const NumEffectState& state,
 			  const MoveLogProb& moveInTable, int limit) const
       {
 	if ((limit < moveInTable.getLogProb())
@@ -123,7 +120,6 @@ namespace osl
 
       using base_t::isWinValue;
       using base_t::winValue;
-      using base_t::delta;
       using base_t::minusInfty;
     
     };

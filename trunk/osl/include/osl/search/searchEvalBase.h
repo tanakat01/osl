@@ -23,16 +23,9 @@ namespace osl
 	else
 	  return eval_t::template minusInfty<WHITE>();
       }
-      static int delta(Player P)
-      {
-	if (P == BLACK)
-	  return EvalTraits<BLACK>::delta;
-	else
-	  return EvalTraits<WHITE>::delta;
-      }
       static int winValue(Player P) 
       {
-	return minusInfty(alt(P)) - delta(P)*2;
+	return minusInfty(alt(P)) - eval::delta(P)*2;
       }
       static int isWinValue(Player P, int val) 
       {
@@ -40,7 +33,7 @@ namespace osl
       }
       static int winThreshold(Player P) 
       {
-	return winValue(P) - delta(P)*3;
+	return winValue(P) - eval::delta(P)*3;
       }
     };
   } // namespace search
