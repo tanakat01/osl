@@ -34,7 +34,7 @@ namespace osl
        */
       template <Player Attacker>
       bool proofNoCheckmate(State& state, const PathEncoding& path,
-			    DisproofOracleAttack<Attacker> oracle);
+			    const DisproofOracleAttack<Attacker>& oracle);
       /** 
        * oracle に基づき詰んでいないかどうかを判定する.
        * 手番は受方
@@ -43,13 +43,13 @@ namespace osl
        */
       template <Player Attacker>
       bool proofEscape(State& state, const PathEncoding& path,
-		       DisproofOracleDefense<Attacker> oracle,
+		       const DisproofOracleDefense<Attacker>& oracle,
 		       Move& best_move, Move last_move=Move::INVALID());
       // private:
       template <Player P>
-      void attack(CheckHashRecord *record, DisproofOracleAttack<P> oracle);
+      void attack(CheckHashRecord *record, const DisproofOracleAttack<P>& oracle);
       template <Player P>
-      void defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle);
+      void defense(CheckHashRecord *record, const DisproofOracleDefense<P>& oracle);
 
       // テスト兼用template instantiation 用
       bool proofNoCheckmate(State& state,  const PathEncoding& path,
