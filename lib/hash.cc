@@ -7,9 +7,8 @@ namespace osl{
 
   static boost::mt11213b mtRandom;
   const HashGenTable hashGenTable;
-}
 
-std::ostream& osl::operator<<(std::ostream& os,const HashKey& h){
+std::ostream& operator<<(std::ostream& os,const osl::HashKey& h){
   os << std::setbase(16) << std::setfill('0') << std::setw(8);
   for (int i=0; i<4; ++i)
     os << ':' << h.value(i);
@@ -44,6 +43,7 @@ osl::HashGenTable::HashGenTable(){
     for(int i=0;i<POSITION_SIZE;i++)
       hashKey[i][j].setRandom();
   }
+}
 }
 // ;;; Local Variables:
 // ;;; mode:c++

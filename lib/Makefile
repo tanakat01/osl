@@ -20,6 +20,7 @@ L_FLAGS =  -L/usr/X11R6/lib
 L_POSTFLAGS = -lm 
 
 ifeq ($(CXX),icc)
+INCLUDES += -I/usr/local/include
 ifdef DEBUG
 CXXOPTFLAGS = -O
 PROF = -w1 $(CXXOPTFLAGS)  -DDEBUG
