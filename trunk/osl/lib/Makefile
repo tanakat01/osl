@@ -91,7 +91,7 @@ CHECKMATE_OBJS = dualCheckmateSearcher.o \
 	analyzer/treeWriter.o analyzer/recordSet.o analyzer/treeTraverser.o \
 	analyzer/proofTreeTraverser.o analyzer/disproofTreeTraverser.o \
 	analyzer/proofTreeDepth.o \
-	h_estimator/slowEval.o h_estimator/nearKing24.o h_estimator/effectKing24.o  \
+	h_estimator/slowEval.o h_estimator/nearKing24.o h_estimator/nearKing24Squared.o h_estimator/effectKing24.o  \
 	h_seed/features.o h_seed/nearKing24.o h_seed/seedMap.o \
 	h_seed/effectKing24.o
 NTESUKI_OBJS = idNtesukiResult.o idNtesukiRecord.o idNtesukiTable.o pdNtesukiRecord.o pdNtesukiTable.o ntesukiMoveGenerator.o
