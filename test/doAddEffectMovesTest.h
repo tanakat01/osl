@@ -3,6 +3,12 @@
 #include "osl/state.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+#if __GNUC__ == 2
+#include <strstream>
+#else
+#include <sstream>
+#endif
+
 using namespace osl;
 
 class doAddEffectMovesTest : public CppUnit::TestFixture {
