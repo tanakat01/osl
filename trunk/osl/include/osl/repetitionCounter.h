@@ -38,9 +38,9 @@ namespace osl
      * state の状態で move を(これから)指すことを記録
      */
     void push(const HashEffectState& state, Move move);
-    void pop(Player last_turn, HashKey last_key);
+    void pop(const HashKey& last_key);
     const Sennichite isSennichite(const HashEffectState& state, Move move) const;
-
+  private:
     const Sennichite isAlmostSennichiteUnsafe(const HashKey& key,
 					      int first_move) const
     {
@@ -52,6 +52,7 @@ namespace osl
 	return Sennichite::WHITE_LOSE();
       return Sennichite::DRAW();
     }    
+  public:
     /**
      * このまま同形を繰り返したらどの結果になるかを返す
      */

@@ -255,8 +255,7 @@ void RepetitionCounterTest::testFile(const std::string& filename)
     counter.push(state, move);
     const RepetitionCounter copy(counter);
     const HashKey new_key = state.getHash().newHashWithMove(move);
-    const Player turn = move.player();
-    counter.pop(turn, new_key);
+    counter.pop(new_key);
     counter.push(state, move);
     CPPUNIT_ASSERT(copy == counter);
     ApplyMoveOfTurn::doMove(state, move);

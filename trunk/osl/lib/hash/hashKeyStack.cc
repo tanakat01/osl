@@ -3,8 +3,9 @@
 #include "osl/hash/hashKeyStack.h"
 
 osl::hash::
-HashKeyStack::HashKeyStack()
+HashKeyStack::HashKeyStack(size_t capacity)
 {
+  data.reserve(capacity);
 }
 
 osl::hash::
@@ -15,14 +16,9 @@ HashKeyStack::~HashKeyStack()
 void osl::hash::
 HashKeyStack::push(const HashKey& key)
 {
-  base_t::push(key);
+  data.push_back(key);
 }
 
-void osl::hash::
-HashKeyStack::pop()
-{
-  base_t::pop();
-}
 
 // ;;; Local Variables:
 // ;;; mode:c++
