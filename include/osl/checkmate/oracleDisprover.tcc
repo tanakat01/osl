@@ -86,10 +86,13 @@ proofNoCheckmate(State& state, DisproofOracleAttack oracle, int distance)
     CheckTableUtil::allocateRecord(record, table, state.getHash(), root);
   }
 
-  const bool visitedBeforeAttack = record->isVisited;
-  CheckMateRecorder::setNextMove(0);
-  attack<P>(record, oracle);
-  record->isVisited = visitedBeforeAttack;
+  if (! isFinal(record->proofDisProof))
+  {
+    const bool visitedBeforeAttack = record->isVisited;
+    CheckMateRecorder::setNextMove(0);
+    attack<P>(record, oracle);
+    record->isVisited = visitedBeforeAttack;
+  }
   if (isCheckmateFail(record->proofDisProof))
     return true;
 
@@ -120,11 +123,13 @@ proofEscape(State& state, DisproofOracleDefense oracle,
     CheckTableUtil::allocateRecord(record, table, state.getHash(), root);
   }
 
-  const bool visitedBeforeDefense = record->isVisited;
-  CheckMateRecorder::setNextMove(0);
-  defense<P>(record, oracle);
-  record->isVisited = visitedBeforeDefense;
-
+  if (! isFinal(record->proofDisProof))
+  {
+    const bool visitedBeforeDefense = record->isVisited;
+    CheckMateRecorder::setNextMove(0);
+    defense<P>(record, oracle);
+    record->isVisited = visitedBeforeDefense;
+  }
   if (isCheckmateFail(record->proofDisProof))
   {
     check_assert(record->hasBestMove());
@@ -151,8 +156,7 @@ attack(CheckHashRecord *record, DisproofOracleAttack oracle)
   check_assert(record);
   check_assert(! record->isVisited);
   record->isVisited = true;
-  if (isFinal(record->proofDisProof))
-    return;
+  check_assert(! isFinal(record->proofDisProof));
 
   const Position targetKingPosition
     =(*state).template getKingPosition<PlayerTraits<P>::opponent>();
@@ -194,10 +198,13 @@ examine_moves:
     DisproofOracleDefense newOracle = oracle.expandOracle(p->move);
     if (! newOracle.isValid())
       return;
-    OracleDisproverDefense<P,OracleDisprover> 
-      oracleDisprover(this, p->record, newOracle);
-    CheckMateRecorder::setNextMove(&*p);
-    ApplyMove<P>::doUndoMove(*state, p->move,oracleDisprover);
+    if (! isFinal(record->proofDisProof))
+    {
+      OracleDisproverDefense<P,OracleDisprover> 
+	oracleDisprover(this, p->record, newOracle);
+      CheckMateRecorder::setNextMove(&*p);
+      ApplyMove<P>::doUndoMove(*state, p->move,oracleDisprover);
+    }
     if (isCheckmateFail(p->record->proofDisProof))
     {
       record->addToSolvedInAttack(*p, p->record->proofDisProof);
@@ -210,7 +217,6 @@ examine_moves:
     }
     assert(! isCheckmateFail(p->record->proofDisProof));
     record->bestMove = &*p;
-    record->proofDisProof = p->record->proofDisProof; // TODO: Àµ³Î¤Ë
     return;
   }
   if ((record->bestResultInSolved == PawnCheckMate)

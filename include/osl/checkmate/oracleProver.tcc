@@ -86,11 +86,13 @@ proofWin(State& state, ProofOracleAttack oracle,
     root->distance = distance;
     CheckTableUtil::allocateRecord(record, table, state.getHash(), root);
   }
-
-  const bool visitedBeforeAttack = record->isVisited;
-  CheckMateRecorder::setNextMove(0);
-  attack<P>(record, oracle);
-  record->isVisited = visitedBeforeAttack;
+  if (! isFinal(record->proofDisProof))
+  {
+    const bool visitedBeforeAttack = record->isVisited;
+    CheckMateRecorder::setNextMove(0);
+    attack<P>(record, oracle);
+    record->isVisited = visitedBeforeAttack;
+  }
   if (isCheckmateSuccess(record->proofDisProof))
   {
     check_assert(record->hasBestMove());
@@ -125,11 +127,13 @@ proofLose(State& state, ProofOracleDefense oracle,
     root->distance = distance;
     CheckTableUtil::allocateRecord(record, table, state.getHash(), root);
   }
-
-  const bool visitedBeforeDefense = record->isVisited;
-  CheckMateRecorder::setNextMove(0);
-  defense<P>(record, oracle);
-  record->isVisited = visitedBeforeDefense;
+  if (! isFinal(record->proofDisProof))
+  {
+    const bool visitedBeforeDefense = record->isVisited;
+    CheckMateRecorder::setNextMove(0);
+    defense<P>(record, oracle);
+    record->isVisited = visitedBeforeDefense;
+  }
   if (isPawnDropFoul(record->proofDisProof, lastMove))
     return false;
   return isCheckmateSuccess(record->proofDisProof);
@@ -148,8 +152,7 @@ attack(CheckHashRecord *record, ProofOracleAttack oracle)
   check_assert(record);
   check_assert(! record->isVisited);
   record->isVisited = true;
-  if (isFinal(record->proofDisProof))
-    return;
+  check_assert(! isFinal(record->proofDisProof));
 
   const Position targetKingPosition
     =(*state).template getKingPosition<PlayerTraits<P>::opponent>();
@@ -204,11 +207,14 @@ attack(CheckHashRecord *record, ProofOracleAttack oracle)
 
   if (! record->getBestMove()->record->isVisited)
   {
-    OracleProverDefense<P,OracleProver> 
-      oracleProver(this, record->getBestMove()->record, newOracle);
-    CheckMateRecorder::setNextMove(&*record->getBestMove());
-    ApplyMove<P>::doUndoMove(*state, checkMove,oracleProver);
     const ProofDisProof& pdp = record->getBestMove()->record->proofDisProof;
+    if (! isFinal(pdp))
+    {
+      OracleProverDefense<P,OracleProver> 
+	oracleProver(this, record->getBestMove()->record, newOracle);
+      CheckMateRecorder::setNextMove(&*record->getBestMove());
+      ApplyMove<P>::doUndoMove(*state, checkMove,oracleProver);
+    }
     if (isCheckmateSuccess(pdp) && (! isPawnDropFoul(pdp, checkMove)))
     {
       record->proofDisProof = CheckMate;
@@ -233,9 +239,7 @@ defense(CheckHashRecord *record, ProofOracleDefense oracle)
   check_assert(record);
   check_assert(! record->isVisited);
   record->isVisited = true;
-
-  if (isFinal(record->proofDisProof))
-    return;
+  check_assert(! isFinal(record->proofDisProof));
 
   const Position attackKingPosition=(*state).template getKingPosition<P>();
   const Position defenseKingPosition=(*state).template getKingPosition<PlayerTraits<P>::opponent>();
@@ -279,14 +283,18 @@ examine_moves:
       record->proofDisProof = LoopDetection;
       return;
     }
-    OracleProverAttack<P,OracleProver> 
-      oracleProver(this, p->record, newOracle);
-    CheckMateRecorder::setNextMove(&*p);
-    ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(*state, p->move,oracleProver);
-    if (! isCheckmateSuccess(p->record->proofDisProof))
+
+    const ProofDisProof& pdp = p->record->proofDisProof;
+    if (! isFinal(pdp))
+    {
+      OracleProverAttack<P,OracleProver> 
+	oracleProver(this, p->record, newOracle);
+      CheckMateRecorder::setNextMove(&*p);
+      ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(*state, p->move,oracleProver);
+    }
+    if (! isCheckmateSuccess(pdp))
     {
       record->bestMove = &*p;
-      record->proofDisProof = p->record->proofDisProof; // TODO: Àµ³Î¤Ë
       return;
     }
     record->addToSolvedInDefense(*p, p->record->proofDisProof);
