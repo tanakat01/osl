@@ -11,7 +11,7 @@
 
 /** 定義すると局面の優越関係を記憶し，詰/不詰だけでなく証明数を伝播させる */
 // まだ成績が悪い
-// #define PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
+#define PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
 
 static const unsigned int check_extra_limit_max = 8u;
 

@@ -21,9 +21,10 @@ TreeWriter::~TreeWriter()
 
 // DotWriter
 osl::checkmate::
-DotWriter::DotWriter(std::ostream& o, const char *name)
-  : os(o), visited(new RecordSet())
+DotWriter::DotWriter(std::ostream& o, size_t m, const char *name)
+  : os(o), visited(new RecordSet()), minimumPdp(m)
 {
+  os << "// minimumPdp " << minimumPdp << "\n";
   os << "digraph " << (name ? name : "OSL_DotWriter") << " {\n";
 }
 
@@ -43,11 +44,15 @@ namespace osl
 {
   namespace 
   {
+    bool focus(const ProofDisProof& pdp, size_t threshold)
+    {
+      return (! isFinal(pdp))
+	&& ((getProof(pdp) > threshold) || (getDisProof(pdp) > threshold));
+    }
     bool primaryFocus(const ProofDisProof& pdp)
     {
       const size_t threshold = 300;
-      return (! isFinal(pdp))
-	&& ((getProof(pdp) > threshold) || (getDisProof(pdp) > threshold));
+      return focus(pdp, threshold);
     }
 
     void writeEdge(std::ostream& os, const std::string& header,
@@ -114,6 +119,8 @@ DotWriter::showRecord(const CheckHashRecord *record)
 void osl::checkmate::
 DotWriter::showMove(const CheckHashRecord *from, const CheckMove& move)
 {
+  if (! focus(from->proofDisProof, minimumPdp))
+    return;
   const CheckHashRecord *record = move.record;
 
   showRecord(record);

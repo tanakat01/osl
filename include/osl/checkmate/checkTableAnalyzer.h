@@ -30,7 +30,8 @@ namespace osl
        * record を root とする木を書き出す
        */
       void showTree(const CheckHashRecord *record, std::ostream& os,
-		    int maxDepth, bool expandFinalState=true, bool showTerminalMoves=false) const;
+		    int maxDepth, bool expandFinalState=true, 
+		    bool showTerminalMoves=false, size_t threshold=0) const;
       /**
        * テーブルの中でstate から到達可能な局面の数を調べる
        */

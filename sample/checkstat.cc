@@ -23,7 +23,7 @@ using record::ICsaRecordStream;
 void usage(const char *prog)
 {
   using namespace std;
-  cerr << "Usage: " << prog << " [-vpEOt] [-o tree-output-filename] [-d logdepth] [-A depth(>0)] [-a depth(>0)] csa-filenames "
+  cerr << "Usage: " << prog << " [-vpEOt] [-l nodelimit] [-L loglimit] [-o tree-output-filename] [-d logdepth] [-A depth(>0)] [-a depth(>0)] csa-filenames "
        << endl
        << "-v show result\n"
        << "-p show proof tree\n"
@@ -47,6 +47,7 @@ bool forceAttack = false;
 bool useDominanceRelation = false;
 int numCheckMate=0, numEscape=0, numUnkown=0;
 bool useOutlineFormat = false;
+size_t logThreshold = 0;
 
 std::ostream *treeOut = 0;
 
@@ -64,13 +65,15 @@ int main(int argc, char **argv)
   boost::scoped_ptr<std::ofstream> fs;
     
   char c;
-  while ((c = getopt(argc, argv, "A:a:Dd:El:Oo:ptvh")) != EOF)
+  while ((c = getopt(argc, argv, "A:a:Dd:EL:l:Oo:ptvh")) != EOF)
   {
     switch(c)
     {
     case 'A':	showAllTreeDepth = atoi(optarg);
+      assert(showAllTreeDepth);
       break;
     case 'a':	showTreeDepth = atoi(optarg);
+      assert(showTreeDepth);
       break;
     case 'D':	useDominanceRelation = true;
       break;
@@ -79,7 +82,11 @@ int main(int argc, char **argv)
       break;
     case 'E':	showEscapeFilename = true;
       break;
+    case 'L':	logThreshold = atoi(optarg);
+      assert(logThreshold);
+      break;
     case 'l':	defaultLimit = atoi(optarg);
+      assert(defaultLimit);
       break;
     case 'O':	useOutlineFormat = true;
       break;
@@ -128,11 +135,11 @@ void dumpTree(const CheckTableAnalyzer& analyzer,
 {
   if (showAllTreeDepth)
   {
-    analyzer.showTree(record,*treeOut,showAllTreeDepth,true);
+    analyzer.showTree(record,*treeOut,showAllTreeDepth,true,false,logThreshold);
   }
   if (showTreeDepth)
   {
-    analyzer.showTree(record,*treeOut,showAllTreeDepth,false);
+    analyzer.showTree(record,*treeOut,showTreeDepth,false,false,logThreshold);
   }
 }
 

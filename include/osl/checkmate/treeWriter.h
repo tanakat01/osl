@@ -45,8 +45,12 @@ namespace osl
     {
       std::ostream& os;
       boost::scoped_ptr<RecordSet> visited;
+      /**
+       * 凝今中據抸醒/�蕪睊穭峊峞憧氻藚絰�
+       */
+      size_t minimumPdp;
     public:
-      explicit DotWriter(std::ostream&, const char *graphname=0);
+      explicit DotWriter(std::ostream&, size_t min=0, const char *graphname=0);
       ~DotWriter();
       const std::string header() const;
       void showRecord(const CheckHashRecord *record);
