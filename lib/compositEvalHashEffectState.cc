@@ -12,7 +12,7 @@
 namespace osl
 {
   // 後で移動すること
-  const int CompositEval::piecePairBias;
+  const int CompositEval::pieceBias;
   const int CompositEval::progressMax;
 
   // explicit template instantiation
