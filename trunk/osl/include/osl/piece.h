@@ -67,7 +67,7 @@ static inline bool isOnBoard(Piece piece){
 
   template<> inline
   bool onBoardBy<BLACK>(Piece piece){
-    return (static_cast<int>(piece)&0xfff000ff)>0;
+    return static_cast<int>(static_cast<unsigned int>(piece)&0xfff000ff)>0;
   }
 
   template<> inline
