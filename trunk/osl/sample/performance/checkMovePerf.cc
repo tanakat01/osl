@@ -66,10 +66,16 @@ void nextMoves(State& state,int level)
   }
   else
   {
+#if 0
     const Position opKingPosition
       =state.template getKingPosition<PlayerTraits<P>::opponent>();
     if (state.hasEffectBy(P,opKingPosition)) // 王手をかけたら自玉が取られ
       return; // 不詰み
+#else
+    const Position opKingPosition
+      =state.template getKingPosition<PlayerTraits<P>::opponent>();
+    assert(!state.hasEffectBy(P,opKingPosition));
+#endif
 
     Piece myKing=state.template getKingPiece<P>();
     Piece attackPiece=state.hasEffectPiece(alt(P),getPosition(myKing));
