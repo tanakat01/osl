@@ -3,6 +3,10 @@ std::ostream& operator<<(ostream& os,const Position pos){
   return os << getX(pos) << '-' << getY(pos);
 }
 
+std::ostream& operator<<(ostream& os,const Offset off){
+  return os << "offset(" << static_cast<int>(off) << ')';
+}
+
 std::ostream& operator<<(ostream& os,const Xmask mask){
   for(int i=1;i<=9;i++)
     os << ((static_cast<int>(mask)>>(10-i))&1);
