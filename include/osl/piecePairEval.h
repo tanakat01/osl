@@ -96,6 +96,10 @@ namespace osl
     {
       return indexOf(indexOf(p1), indexOf(p2));
     }
+    const signed char& value(unsigned int i) const
+    {
+      return values[i];
+    }
     signed char& valueOf(unsigned int i1, unsigned int i2)
     {
       const unsigned int index = indexOf(i1,i2);

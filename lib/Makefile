@@ -68,9 +68,9 @@ OBJS = 	generateAddEffectMoves.o generateAllMoves.o generateEscapeMoves.o \
 	dualCheckMateSearcher.o pieceStand.o \
 	captureEscapeMoveGen.o otherMoveGen.o tableAnalyzer.o  \
 	boardEffectState.o pieceVector.o proofDisProof.o otherProbTable.o \
-	$(PPAIR_OBJS)
+	$(patsubst %.o,ppair/%.o,$(PPAIR_OBJS))
 # 対戦では使わないので libosl からは分けるべき?
-PPAIR_OBJS = ppair/probability.o ppair/table.o
+PPAIR_OBJS = probability.o table.o pairDifference.o
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
 # by kaneko@graco.c.u-tokyo.ac.jp
