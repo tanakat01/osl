@@ -26,7 +26,9 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
       continue;
 
     const size_t index = probTable.getIndex(target,getPtype(moves[i]));
-    out.push_back(moves[i], probTable[index]);
+    const int prob = probTable[index];
+    if (prob <= env.limit)
+      out.push_back(moves[i], prob);
   }
 }
 
