@@ -327,7 +327,6 @@ void osl::checkmate::CheckHashRecord::propagateNoCheckMateRecursive()
 {
 #ifdef CHECKMATE_DEBUG
   static stat::Ratio ratio("propagateNoCheckMate");
-  static stat::Ratio ratioSim("propagateNoCheckMate (sim)");
 #endif
   for (SameBoardList::iterator p=sameBoards->begin(); p!=sameBoards->end(); ++p)
   {
@@ -347,10 +346,8 @@ void osl::checkmate::CheckHashRecord::propagateNoCheckMateRecursive()
     }
     else
     {
-#ifdef CHECKMATE_DEBUG
-      // TODO: simulation here
-      ratioSim.add(false);
-#endif
+      // TODO: LoopDetection 動陸反simulation 匹卅仁化�蕪痗薴Х暱�
+      p->disProofSimulationAvailable = this;
     }
   }
 }
