@@ -1,9 +1,9 @@
 # Makefile.mf
 
- CXX      = g++
+CXX      = g++
 # CXX = icc
 #
- DEBUG = true
+# DEBUG = true
 
 OSL_ADD_INCLUDE_DIR=../include
 OSL_INCLUDE_DIR=$(OSL_ADD_INCLUDE_DIR)/osl
@@ -21,7 +21,7 @@ PROF = -w1 -O0  -DDEBUG
 else
 PROF = -w1 -O3 -wp_ipo -ipo_obj -unroll8 -DNDEBUG # -prof_use
 endif
-L_FLAGS +=  -L/opt/intel/compiler60/ia32/lib
+L_FLAGS +=  -L/opt/intel/compiler70/ia32/lib
 else
 ifdef DEBUG
 PROF = -Wall -Wno-non-template-friend -O0 -g -DDEBUG
@@ -41,8 +41,8 @@ evalPiece : evalPiece.o
 kisenRead : kisenRead.o
 	$(CXX) $(L_FLAGS) -o $@ kisenRead.o $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a 
 
-sente : sente.o
-	$(CXX) $(L_FLAGS) -o $@ sente.o $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a 
+sente : sente.o config.o
+	$(CXX) $(L_FLAGS) -o $@ sente.o config.o $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a 
 
 
 clean: 

@@ -4,10 +4,10 @@
 
  OSL_ADD_INCLUDE_DIR=../include
  OSL_INCLUDE_DIR=$(OSL_ADD_INCLUDE_DIR)/osl
- CXX      = g++
+CXX      = g++
 # CXX = icc
 #
-DEBUG = true
+# DEBUG = true
 
 
 INCLUDES = -I$(OSL_ADD_INCLUDE_DIR)
@@ -20,9 +20,9 @@ ifeq ($(CXX),icc)
 ifdef DEBUG
 PROF = -w1 -O0  -DDEBUG
 else
-PROF = -w1 -O3 -wp_ipo -ipo_obj -unroll8 -DNDEBUG # -prof_use
+PROF = -w1 -O3 -opo_c -ipo_obj -unroll8 -DNDEBUG #-wp_ipo -prof_use
 endif
-L_FLAGS +=  -L/opt/intel/compiler60/ia32/lib
+L_FLAGS +=  -L/opt/intel/compiler70/ia32/lib
 else
 ifdef DEBUG
 PROF = -Wall -Wno-non-template-friend -O0 -g -DDEBUG
