@@ -15,13 +15,15 @@ using namespace osl;
 void usage(const char *prog)
 {
   using namespace std;
-  cerr << "Usage: " << prog << " csa-filenames "
+  cerr << "Usage: " << prog << " [-v] csa-filenames "
        << endl
+       << "-v show result\n"
        << endl;
   exit(1);
 }
 
 void search(const char *filename);
+bool verbose=false;
 
 int main(int argc, char **argv)
 {
@@ -35,6 +37,8 @@ int main(int argc, char **argv)
   {
     switch(c)
     {
+    case 'v':	verbose = true;
+      break;
     default:	error_flag = true;
     }
   }
@@ -104,7 +108,7 @@ void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
     const bool lose = searcher.
       template isLosingState<P>(state, limit);
     totalCycles += clock_stop();
-    if (lose)
+    if (verbose && lose)
     {
       std::cerr << "lose\n";
       return;
@@ -117,13 +121,14 @@ void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
     const bool win = searcher.
       template isWinningState<P>(state, limit, checkMateMove);
     totalCycles += clock_stop();
-    if (win)
+    if (verbose && win)
     {
       std::cerr << "win by " << checkMateMove << "\n";
       return;
     }
   }
-  std::cerr << "unknown\n";
+  if (verbose)
+    std::cerr << "unknown\n";
 }
 
 void search(const char *filename)
