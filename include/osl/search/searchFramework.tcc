@@ -105,7 +105,7 @@ searchWithMove(const SearchMove& search_move, Helper& helper)
   if (next_sennichite.isDraw())
     return base_t::drawValue();
   if (next_sennichite.hasWinner())
-    return base_t::winByLoop(next_sennichite.winner());
+    return base_t::winByFoul(next_sennichite.winner());
   assert(next_sennichite.isNormal());
 
   // Í¥±Û´Ø·¸³ÎÇ§

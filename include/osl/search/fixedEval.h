@@ -23,19 +23,50 @@ namespace osl
 	draw_value = value;
       }
       int drawValue() const { return draw_value; }
+
+      /**
+       * 相手の王手千日手，打歩詰.
+       * 考慮対象外の手は詰より評価を下げる．
+       */
+      static int winByFoul(Player P) 
+      {
+	return eval::convert(P, EvalTraits<BLACK>::MAX_VALUE);
+      }
+      /**
+       * 駒得するループ.
+       * 考慮対象外の手は詰より評価を下げる．
+       */
+      static int winByLoop(Player P) 
+      {
+	return winByFoul(P);
+      }
       /**
        * 詰による勝
        */
       static int winByCheckmate(Player P)
       {
-	return eval::convert(P, EvalTraits<BLACK>::CHECKMATE_WIN);
+	return eval::convert(P, EvalTraits<BLACK>::MAX_VALUE-2);
       }
       /**
-       * 駒得するループまたは相手の王手千日手
+       * 探索windowの下限 (負けでも更新される値)
        */
-      static int winByLoop(Player P) 
+      static int minusInfty(Player P)
       {
-	return eval::convert(P, EvalTraits<BLACK>::CHECKMATE_WIN-2);
+	return winByCheckmate(alt(P));
+      }
+      /**
+       * この値を越えれば勝. (奇数). loop勝も含める
+       */
+      static int winThreshold(Player P) 
+      {
+	return eval::convert(P, EvalTraits<BLACK>::MAX_VALUE-3);
+      }
+      /**
+       * 探索して意味がある範囲 (偶数)
+       */
+      static int windowMax(Player P) 
+      {
+	return winByCheckmate(P);
       }
       /**
        * 必死(に見える)局面の評価値
@@ -44,7 +75,7 @@ namespace osl
        */
       static int brinkmatePenalty(Player P, int limit)
       {
-	return (winByCheckmate(alt(P))*3/4+eval::convert(alt(P), limit)) & (~1);
+	return (winByFoul(alt(P))*3/4+eval::convert(alt(P), limit)) & (~1);
       }
       /**
        * 末端で詰めろがかかっている場合のペナルティ.
@@ -52,35 +83,14 @@ namespace osl
        */
       static int threatmatePenalty(Player P)
       {
-	return winByCheckmate(alt(P))/2;
-      }
-      /**
-       * 探索windowの下限 (負けでも更新される値)
-       */
-      static int minusInfty(Player P)
-      {
-	return -eval::convert(P, EvalTraits<BLACK>::CHECKMATE_WIN+2);
+	return winByFoul(alt(P))/2;
       }
       /**
        * 勝かどうか. loop勝も含める
        */
       static int isWinValue(Player P, int val) 
       {
-	return eval::notLessThan(P, val, winByLoop(P));
-      }
-      /**
-       * この値を越えれば勝. (奇数). loop勝も含める
-       */
-      static int winThreshold(Player P) 
-      {
-	return eval::convert(P, EvalTraits<BLACK>::CHECKMATE_WIN-3);
-      }
-      /**
-       * 探索して意味がある範囲 (偶数)
-       */
-      static int windowMax(Player P) 
-      {
-	return winByLoop(P);
+	return eval::notLessThan(P, val, winByCheckmate(P));
       }
     };
   } // namespace search

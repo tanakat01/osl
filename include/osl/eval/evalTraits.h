@@ -16,7 +16,7 @@ namespace osl
     struct EvalTraits<BLACK>
     {
       static const int delta=1;
-      static const int CHECKMATE_WIN = 10000000;
+      static const int MAX_VALUE = 10000000;
       // infty become specific to Evaluation class
       static int max(int v1,int v2){ return std::max(v1,v2); }
       static int min(int v1,int v2){ return std::min(v1,v2); }
@@ -42,7 +42,7 @@ namespace osl
     struct EvalTraits<WHITE>
     {
       static const int delta= -EvalTraits<BLACK>::delta;
-      static const int CHECKMATE_WIN= -EvalTraits<BLACK>::CHECKMATE_WIN;
+      static const int MAX_VALUE= -EvalTraits<BLACK>::MAX_VALUE;
       static int max(int v1,int v2){ return std::min(v1,v2); }
       static int min(int v1,int v2){ return std::max(v1,v2); }
 
@@ -125,8 +125,8 @@ namespace osl
     inline bool isConsistentValue(int value)
     {
       return (value % 2) == 0
-	&& (EvalTraits<BLACK>::CHECKMATE_WIN >= value)
-	&& (EvalTraits<WHITE>::CHECKMATE_WIN <= value);
+	&& (EvalTraits<BLACK>::MAX_VALUE >= value)
+	&& (EvalTraits<WHITE>::MAX_VALUE <= value);
     }
   } // namespace eval
   using eval::EvalTraits;
