@@ -13,6 +13,7 @@
 #include "osl/move_action/safeFilter.h"
 #include "osl/move_action/checkFilter.h"
 #include "osl/moveVector.h"
+#include <cassert>
 
 // TODO: 専用の move_action を作って高速化する
 
