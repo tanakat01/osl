@@ -6,6 +6,7 @@
 #include "osl/evalHashEffectState.h"
 
 #include "osl/generateAddEffectMoves.h"
+#include "osl/generateAddEffectMovesWithoutEffect.h"
 #include "osl/generateEscapeMoves.h"
 #include "osl/applyMove.h"
 #include "osl/storeMoveAction.h"
@@ -18,10 +19,10 @@ using namespace osl;
 int moveCount;
 int maxLevel;
 
-template<Player P,typename State, bool isAttack>
+template<Player P,typename State, bool isAttack,bool withoutEffect>
 void nextMoves(State& state,int level);
 
-template<class State, Player P, bool isAttack>
+template<class State, Player P, bool isAttack,bool withoutEffect>
 struct DoUndoHelper
 {
   State& state;
@@ -30,19 +31,19 @@ struct DoUndoHelper
   DoUndoHelper(State& s, int level) : state(s), level(level){}
   void operator()(Position p)
   {
-    nextMoves<P,State,isAttack>(state,level);
+    nextMoves<P,State,isAttack,withoutEffect>(state,level);
   }
 };
 
 typedef NumEffectState effect_state_t;
 
-template <Player P, typename State, bool isAttack>
+template <Player P, typename State, bool isAttack,bool withoutEffect>
 void nextMoves(State& state,int level)
 {
   if (level>maxLevel) 
     return;
   MoveVector moves;
-  DoUndoHelper<State,PlayerTraits<P>::opponent,!isAttack> helper(state, level+1);
+  DoUndoHelper<State,PlayerTraits<P>::opponent,!isAttack,withoutEffect> helper(state, level+1);
   StoreMoveAction store(moves);
   if (isAttack)
   {
@@ -50,8 +51,12 @@ void nextMoves(State& state,int level)
       =state.template getKingPosition<PlayerTraits<P>::opponent>();
     if (state.hasEffectBy(P,opKingPosition)) // 逃げる手になっていない
       return; // 詰
-    GenerateAddEffectMoves<effect_state_t,StoreMoveAction>::
-      generateMoves(P,state,opKingPosition,store);
+    if(withoutEffect)
+      GenerateAddEffectMovesWithoutEffect<typename effect_state_t::simple_state_t,StoreMoveAction>::
+	generateMoves(P,state,opKingPosition,store);
+    else
+      GenerateAddEffectMoves<effect_state_t,StoreMoveAction>::
+	generateMoves(P,state,opKingPosition,store);
   }
   else
   {
@@ -79,11 +84,12 @@ int main(int argc,char **argv){
   bool effectMode=true;
   bool hashMode=false;
   bool evalMode=false;
+  bool withoutEffectMode=false;
   int level=3;
   extern char *optarg;
 
   char c;
-  while ((c = getopt(argc, argv, "l:dehE")) != EOF)
+  while ((c = getopt(argc, argv, "l:dehEw")) != EOF)
   {
     switch(c)
     {
@@ -94,6 +100,8 @@ int main(int argc,char **argv){
     case 'h':	hashMode=true;
       break;
     case 'E':	evalMode=true;
+      break;
+    case 'w':	withoutEffectMode=true;
       break;
     default:
       std::cerr << "unknown option\n";
@@ -124,7 +132,10 @@ int main(int argc,char **argv){
     HashEffectState hState(neState);
     EvalHashEffectState eState(hState);
     
-    nextMoves<WHITE,EvalHashEffectState,false>(eState,0);
+    if(withoutEffectMode)
+      nextMoves<WHITE,EvalHashEffectState,false,true>(eState,0);
+    else
+      nextMoves<WHITE,EvalHashEffectState,false,false>(eState,0);
   }
   else if(hashMode)
   {
@@ -132,7 +143,10 @@ int main(int argc,char **argv){
     NumEffectState neState(state);
     HashEffectState hState(neState);
     
-    nextMoves<WHITE,HashEffectState,false>(hState,0);
+    if(withoutEffectMode)
+      nextMoves<WHITE,HashEffectState,false,true>(hState,0);
+    else
+      nextMoves<WHITE,HashEffectState,false,false>(hState,0);
   }
   else 
   {
@@ -140,8 +154,10 @@ int main(int argc,char **argv){
     
     std::cerr << "effectMode" << std::endl;
     NumEffectState neState(state);
-    
-    nextMoves<WHITE,NumEffectState,false>(neState,0);
+    if(withoutEffectMode)
+      nextMoves<WHITE,NumEffectState,false,true>(neState,0);
+    else
+      nextMoves<WHITE,NumEffectState,false,false>(neState,0);
   }
   clock_stop("total", moveCount+1);
   std::cerr << "maxLevel=" << maxLevel << ",moveCount=" << moveCount 
