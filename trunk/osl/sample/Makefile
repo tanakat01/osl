@@ -48,7 +48,7 @@ CXXFLAGS =  $(PROF) $(OTHERFLAGS) $(CXXOPTFLAGS) $(INCLUDES) $(ADDITIONALFLAGS)
 
 PERFORMANCE_SRCS = checkHashPerf.cc generatorPerf.cc checkMovePerf.cc \
 	simpleMovePerf.cc
-DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc
+DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc printPtypeO.cc
 SRCS = generatorstat.cc pairstat.cc checkstat.cc \
 	$(patsubst %.cc,performance/%.cc,$(PERFORMANCE_SRCS)) \
 	$(patsubst %.cc,debug/%.cc,$(DEBUG_SRCS)) 
