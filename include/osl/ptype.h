@@ -394,7 +394,7 @@ namespace osl{
   
   
   enum PtypeO{
-    PTYPEO_MIN= PTYPE_EDGE-16,
+    PTYPEO_MIN= PTYPE_EMPTY-16,
     PTYPEO_MAX= 15,
   };
   
@@ -455,6 +455,24 @@ namespace osl{
       static_cast<int>(ptypeO)<=PTYPEO_MAX;
   }
   
+  /**
+   * EMPTY, EDGEではない
+   */
+  inline bool isPiece(PtypeO ptypeO) {
+    assert(isValid(ptypeO));
+    return isPiece(getPtype(ptypeO));
+  }
+  
+
+  /**
+   * ptypeOが promote済みかどうか
+   */
+  inline bool isPromoted(PtypeO ptypeO) {
+    assert(isValid(ptypeO));
+    return isPromoted(getPtype(ptypeO));
+  }
+
+
   static const PtypeO PTYPEO_EMPTY=newPtypeO(BLACK,PTYPE_EMPTY);
   static const PtypeO PTYPEO_EDGE=newPtypeO(WHITE,PTYPE_EDGE);
   
