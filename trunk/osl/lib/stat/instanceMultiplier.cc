@@ -13,11 +13,11 @@ InstanceMultiplier(unsigned int dim, unsigned int r,
       cur_iteration(0), best_iteration(0), reserve_for_validation(r),
       filename(f)
 {
+  assert(w.size() == this->dim());
 }
 osl::stat::
 InstanceMultiplier::~InstanceMultiplier()
 {
-  newIteration();
 }
 void osl::stat::
 InstanceMultiplier::printCurrentDate() const
@@ -34,35 +34,41 @@ InstanceMultiplier::newIteration() const
 {
   ++cur_iteration;
   printCurrentDate();
-  const CorrelationIntercept ci = validate();
-  if (best_correlation < ci.correlation)
+  const double correlation = validate();
+  if (best_correlation < correlation)
   {
-    best_correlation = ci.correlation;
+    best_correlation = correlation;
     best_iteration = cur_iteration;
     std::ofstream os(filename);
     for (unsigned int i=0; i<dim(); ++i)
     {
       os << weights[i] << "\n";
     }
-    os << ci.intercept << "\n";
   }
   std::cerr << "best " << best_iteration << " " << best_correlation << "\n";
 }
 bool osl::stat::
-InstanceMultiplier::getVectorX(size_t& num_elements, size_t *non_zero_indices, 
+InstanceMultiplier::getVectorX(unsigned int& num_elements,
+			       unsigned int *non_zero_indices, 
 			       double *non_zero_values) const
 {
   num_elements = 0;
   const SparseInstance& a = instances[cur];
+  const unsigned int dim = this->dim();
   for (size_t i=0; i<a.size(); ++i)
   {
     if (activity.isActive(a[i].index))
     {
+      assert(a[i].index < dim-1);
       non_zero_indices[num_elements] = a[i].index;
       non_zero_values[num_elements] = a[i].value;
       ++num_elements;
     }
   }
+  non_zero_indices[num_elements] = dim-1;
+  non_zero_values[num_elements] = 1;
+  ++num_elements;
+
   ++cur;
   if (cur >= instances.size())
   {

@@ -7,7 +7,7 @@
 
 // CREATORS
 osl::stat::
-SparseRegressionMultiplier::SparseRegressionMultiplier(size_t dimA)
+SparseRegressionMultiplier::SparseRegressionMultiplier(unsigned int dimA)
   : m_dimA(dimA)
 {
 }
@@ -30,9 +30,9 @@ SparseRegressionMultiplier::prod(const double *x, double *out) const
   newIteration();
   std::fill(&out[0], &out[m_dimA], 0.0);
 
-  boost::scoped_array<size_t> indices(new size_t[m_dimA]);
+  boost::scoped_array<unsigned int> indices(new unsigned int[m_dimA]);
   boost::scoped_array<double> values(new double[m_dimA]);
-  size_t non_zeros;
+  unsigned int non_zeros;
   while (true)
   {
     const bool go_next = getVectorX(non_zeros, &indices[0], &values[0]);
@@ -42,24 +42,24 @@ SparseRegressionMultiplier::prod(const double *x, double *out) const
   }
 }
 
-size_t osl::stat::SparseRegressionMultiplier::
+unsigned int osl::stat::SparseRegressionMultiplier::
 computeXtY(DoubleReader& y, double *xty, double *diag_inv) const
 {
-  boost::scoped_array<size_t> indices(new size_t[dim()]);
+  boost::scoped_array<unsigned int> indices(new unsigned int[dim()]);
   boost::scoped_array<double> values(new double[dim()]);
 	
   std::fill(&xty[0], &xty[dim()], 0.0);
   std::fill(&diag_inv[0], &diag_inv[dim()], 0.0);
 
-  size_t instance_id=0;
-  size_t non_zeros;
+  unsigned int instance_id=0;
+  unsigned int non_zeros;
   while (true)
   {
     const bool go_next = getVectorX(non_zeros, &indices[0], &values[0]);
     const double cur_y = y.read();
-    for (size_t ip=0; ip<non_zeros; ++ip)
+    for (unsigned int ip=0; ip<non_zeros; ++ip)
     {
-      const size_t p = indices[ip];
+      const unsigned int p = indices[ip];
       const double vp = values[ip];
 #if 0
       if (p >= dim())
@@ -74,7 +74,7 @@ computeXtY(DoubleReader& y, double *xty, double *diag_inv) const
       break;
   }
 
-  for (size_t i=0; i<dim(); ++i)
+  for (unsigned int i=0; i<dim(); ++i)
   {
     diag_inv[i] = diag_inv[i] ? 1.0/diag_inv[i] : 1.0;	    
   }
@@ -82,21 +82,21 @@ computeXtY(DoubleReader& y, double *xty, double *diag_inv) const
 }
 
 void osl::stat::
-SparseRegressionMultiplier::addProduct(size_t non_zeros,
-				       const size_t *indices, 
+SparseRegressionMultiplier::addProduct(unsigned int non_zeros,
+				       const unsigned int *indices, 
 				       const double *values,
 				       const double *x, double *out) const
 {
   assert(non_zeros <= m_dimA);
-  for (size_t ip=0; ip<non_zeros; ++ip)
+  for (unsigned int ip=0; ip<non_zeros; ++ip)
   {
-    const size_t p = indices[ip];
+    const unsigned int p = indices[ip];
     const double vp = values[ip];
     assert(p < m_dimA);
     out[p] += x[p]*vp*vp;
-    for (size_t iq=ip+1; iq<non_zeros; ++iq)
+    for (unsigned int iq=ip+1; iq<non_zeros; ++iq)
     {
-      const size_t q = indices[iq];
+      const unsigned int q = indices[iq];
       const double vq = values[iq];
       assert(q < m_dimA);
       out[p] += x[q]*vp*vq;
@@ -105,7 +105,7 @@ SparseRegressionMultiplier::addProduct(size_t non_zeros,
   }
 }
 
-size_t osl::stat::
+unsigned int osl::stat::
 SparseRegressionMultiplier::dim() const
 {
   return m_dimA;
@@ -114,7 +114,7 @@ SparseRegressionMultiplier::dim() const
 /* ------------------------------------------------------------------------- */
 // CREATORS
 osl::stat::
-BinarySparseRegressionMultiplier::BinarySparseRegressionMultiplier(size_t dimA)
+BinarySparseRegressionMultiplier::BinarySparseRegressionMultiplier(unsigned int dimA)
   : m_dimA(dimA)
 {
 }
@@ -137,8 +137,8 @@ BinarySparseRegressionMultiplier::prod(const double *x, double *out) const
   newIteration();
   std::fill(&out[0], &out[m_dimA], 0.0);
 
-  boost::scoped_array<size_t> indices(new size_t[m_dimA]);
-  size_t non_zeros;
+  boost::scoped_array<unsigned int> indices(new unsigned int[m_dimA]);
+  unsigned int non_zeros;
   while (true)
   {
     const bool go_next = getVectorX(non_zeros, &indices[0]);
@@ -149,19 +149,19 @@ BinarySparseRegressionMultiplier::prod(const double *x, double *out) const
 }
 
 void osl::stat::
-BinarySparseRegressionMultiplier::addProduct(size_t non_zeros,
-					     const size_t *indices, 
+BinarySparseRegressionMultiplier::addProduct(unsigned int non_zeros,
+					     const unsigned int *indices, 
 					     const double *x, double *out) const
 {
   assert(non_zeros <= m_dimA);
-  for (size_t ip=0; ip<non_zeros; ++ip)
+  for (unsigned int ip=0; ip<non_zeros; ++ip)
   {
-    const size_t p = indices[ip];
+    const unsigned int p = indices[ip];
     // assert(p < m_dimA);
     out[p] += x[p];
-    for (size_t iq=ip+1; iq<non_zeros; ++iq)
+    for (unsigned int iq=ip+1; iq<non_zeros; ++iq)
     {
-      const size_t q = indices[iq];
+      const unsigned int q = indices[iq];
       // assert(q < m_dimA);
       out[p] += x[q];
       out[q] += x[p];
@@ -169,7 +169,7 @@ BinarySparseRegressionMultiplier::addProduct(size_t non_zeros,
   }
 }
 
-size_t osl::stat::
+unsigned int osl::stat::
 BinarySparseRegressionMultiplier::dim() const
 {
   return m_dimA;

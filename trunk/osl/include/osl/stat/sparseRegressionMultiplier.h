@@ -4,7 +4,6 @@
 #define _STAT_SPARSEREGRESSIONMULTIPLIER_H
 
 #include "osl/stat/matrixMultiplier.h"
-#include <cstddef>
 
 namespace osl
 {
@@ -29,7 +28,7 @@ namespace osl
     struct DoubleArrayReader : public DoubleReader
     {
       const double *array;
-      size_t cur;
+      unsigned int cur;
       explicit DoubleArrayReader(const double *a) : array(a), cur(0)
       {
       }
@@ -59,30 +58,30 @@ namespace osl
     class SparseRegressionMultiplier : public MatrixMultiplier
     {
       /** 調整する重みの dimension.  訓練例の数は直接管理しない */
-      size_t m_dimA;
+      unsigned int m_dimA;
     public:
       // CREATORS
-      explicit SparseRegressionMultiplier(size_t dimA=0);
+      explicit SparseRegressionMultiplier(unsigned int dimA=0);
       ~SparseRegressionMultiplier();
       // MANIPULATORS
     protected:
-      void init(size_t new_dimA) { m_dimA = new_dimA; }
+      void init(unsigned int new_dimA) { m_dimA = new_dimA; }
     public:
       // ACCESSORS
       void prod(const double *p, double *out) const;
-      size_t dim() const;
+      unsigned int dim() const;
       /**
        * @return false if the end of sequence (the next call must return
        *   the beginning of the sequence)
        */
-      virtual bool getVectorX(size_t& num_elements,
-			      size_t *non_zero_indices, 
+      virtual bool getVectorX(unsigned int& num_elements,
+			      unsigned int *non_zero_indices, 
 			      double *non_zero_values) const =0;
       virtual void newIteration() const;
     protected:
       /** partially compute X^tX*p and add to out where non_zero_{indices,values} reperesent one row in X */
-      void addProduct(size_t non_zeros,
-		      const size_t *non_zero_indices, 
+      void addProduct(unsigned int non_zeros,
+		      const unsigned int *non_zero_indices, 
 		      const double *non_zero_values,
 		      const double *p, double *out) const;
     public:
@@ -91,7 +90,7 @@ namespace osl
        * @param diag_inv used in order to make diagonal preconditioner of X^tX
        * @return #instances
        */
-      size_t computeXtY(DoubleReader& y, double *xty, double *diag_inv) const;
+      unsigned int computeXtY(DoubleReader& y, double *xty, double *diag_inv) const;
     };    
 
     /**
@@ -99,25 +98,25 @@ namespace osl
      */
     class BinarySparseRegressionMultiplier : public MatrixMultiplier
     {
-      size_t m_dimA;
+      unsigned int m_dimA;
     public:
       // CREATORS
-      explicit BinarySparseRegressionMultiplier(size_t dimA);
+      explicit BinarySparseRegressionMultiplier(unsigned int dimA);
       ~BinarySparseRegressionMultiplier();
       // MANIPULATORS
       // ACCESSORS
       void prod(const double *p, double *out) const;
-      size_t dim() const;
+      unsigned int dim() const;
       /**
        * @return false if the end of sequence (the next call must return
        *   the beginning of the sequence)
        */
-      virtual bool getVectorX(size_t& num_elements,
-			      size_t *non_zero_indices) const =0;
+      virtual bool getVectorX(unsigned int& num_elements,
+			      unsigned int *non_zero_indices) const =0;
       virtual void newIteration() const;
       /** partially compute X^tX*p and add to out where non_zero_indices reperesent one row in X */
-      void addProduct(size_t non_zeros,
-		      const size_t *non_zero_indices, 
+      void addProduct(unsigned int non_zeros,
+		      const unsigned int *non_zero_indices, 
 		      const double *p, double *out) const;
     };    
     
