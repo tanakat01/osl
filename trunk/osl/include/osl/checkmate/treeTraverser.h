@@ -25,7 +25,13 @@ namespace osl
     public:
       TreeTraverser(TreeWriter&, bool isProof);
       ~TreeTraverser();
-      
+
+      void orNode(Move m, const CheckHashRecord *record,
+		  const PathEncoding& path);
+      void andNode(Move, const CheckHashRecord *record,
+		   const PathEncoding& path);
+      const RecordSet& getVisited() const { return visited; }
+    private:      
       bool traverseAndNodeList(const CheckHashRecord *record,
 			       const PathEncoding& path, const CheckMoveList& l);
       void traverseOrNode(Move m, const CheckHashRecord *record,
@@ -34,7 +40,6 @@ namespace osl
 			      const PathEncoding& path, const CheckMoveList& l);
       void traverseAndNode(Move, const CheckHashRecord *record,
 			   const PathEncoding& path);
-      const RecordSet& getVisited() const { return visited; }
     };
   } // namespace checkmate
 } // namespace osl

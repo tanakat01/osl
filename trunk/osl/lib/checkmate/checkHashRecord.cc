@@ -417,7 +417,8 @@ namespace osl
 	  if (p->move.record)
 	  {
 	    os << " " << p->move.record->proofDisProof
-	       << " " << p->move.record; 
+	       << " " << p->move.record
+	       << " next twins " << p->move.record->twins.size();
 	  }
 	  os << "\n";
 	}
@@ -433,7 +434,10 @@ void osl::checkmate::CheckHashRecord::dump(int dumpDepth) const
 
 void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dumpDepth) const
 {
-  os << "* CheckHashRecord::dump() " << this << " distance " << distance << " ";
+  if (dumpDepth <= 0)
+    return;
+  os << "* CheckHashRecord::dump(" << dumpDepth << ") "
+     << this << " distance " << distance << " ";
   os << proofDisProof << " " << filter;
   if (finalByLoopToDominance)
     os << " loopToDominance";
@@ -469,7 +473,7 @@ void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dumpDepth) cons
   printTwins(os, twins);
   if (bestMove)
   {
-    os <<dumpDepth << " " << bestMove->record << "\n";
+    os << "depth " << dumpDepth << " " << bestMove->record << "\n";
     if ((dumpDepth > 0) && (bestMove->record))
       bestMove->record->dump(os, dumpDepth-1);
   }

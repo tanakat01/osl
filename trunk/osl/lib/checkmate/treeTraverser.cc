@@ -22,10 +22,29 @@ TreeTraverser::~TreeTraverser()
 }
 
 void osl::checkmate::
+TreeTraverser::orNode(Move m, const CheckHashRecord *record,
+		      const PathEncoding& path)
+{
+  checkAnalyzeStack.push_back(CheckStackEntry(0, "T-OR ", record, path));
+  traverseOrNode(m, record, path);
+  checkAnalyzeStack.pop_back();
+}
+
+void osl::checkmate::
+TreeTraverser::andNode(Move m, const CheckHashRecord *record,
+			       const PathEncoding& path)
+{
+  checkAnalyzeStack.push_back(CheckStackEntry(0, "T-AND", record, path));
+  traverseAndNode(m, record, path);
+  checkAnalyzeStack.pop_back();
+}
+
+void osl::checkmate::
 TreeTraverser::traverseOrNode(Move m, const CheckHashRecord *record,
 			      const PathEncoding& path)
 {
-  if (checkAnalyzeStack.findNotLast(record))
+  if (checkAnalyzeStack.findNotLast(record)
+      || record->isVisited)
   {
     writer.writeln("loop detection");
     assert(! isProof);
@@ -67,15 +86,15 @@ TreeTraverser::traverseOrNode(Move m, const CheckHashRecord *record,
   if (traverseAndNodeList(record, path, record->moves))
     return;
   std::cerr << "corrupt (dis)proof tree\n";
-  record->dump(std::cerr,2);
-  if (isProof)
-    throw CorruptCheckTable(record, "best move not fond in or-node");
-  else
+  if ((! isProof) && record->isLoopDetection(path))
   {
-    std::cerr << "GHI or possible bug!\n";
-    throw CorruptCheckTable(record, "best move not fond in or-node");
-    std::cerr << "current stack was \n" << checkAnalyzeStack;
+    // 反証した時には p->record->isVisited だったと思われる
+#ifdef CHECKMATE_DEBUG
+    std::cerr << "maybe stack inspection problem in or-node\n";
+#endif
+    return;
   }
+  throw CorruptCheckTable(record, "best move not fond in or-node");
 }
 
 
@@ -86,35 +105,42 @@ TreeTraverser::traverseOrNodeList(const CheckHashRecord *record,
 {
   for (CheckMoveList::const_iterator p=l.begin(); p!=l.end(); ++p)
   {
-    if ((! p->flags.isSet(MoveFlags::Solved)) 
-	&& (isProof || (! p->record) || (! p->isLoopDetection(path))))
+    if ((!isProof) && (record->proofDisProof != PawnCheckMate)
+	&& p->flags.isSet(MoveFlags::NoPromote))
+      continue;
+    if ((! p->record) 
+	|| ((! p->flags.isSet(MoveFlags::Solved))
+	    && (! (record->isLoopDetection(path) && (! isProof)))))// ちょっと緩い
     {
-      if (isProof
-	  || (! ((record->proofDisProof != PawnCheckMate)
-		 && p->flags.isSet(MoveFlags::NoPromote))))
-      {
-	writer.writeln("UNEXAMINED move!");
-	writer.showMove(*p);
-	writer.writeln("possible BUG\n");
-      }
-      if (! p->record)
-	continue;
-    }
-    if (! p->record)
-    {
-      if ((!isProof) && (record->proofDisProof != PawnCheckMate)
-	  && p->flags.isSet(MoveFlags::NoPromote))
-	continue;
-      std::cerr << "or-node list?\n";
+      csaShow(std::cerr, p->move);
+      std::cerr << "Unexamined move?\n";
       record->dump();
+      writer.writeln("UNEXAMINED move!");
+      writer.showMove(*p);
+      writer.writeln("possible BUG\n");
+      throw CorruptCheckTable(record, "unexamined move in and-node");
       continue;
     }
+
+    if ((! isProof) && record->isLoopDetection(path)
+	&& (! p->isLoopDetection(path)))
+    {
+      // 反証した時には p->record->isVisited だったと思われる
+#ifdef CHECKMATE_DEBUG
+      std::cerr << "stack inspection problem in and-node?\n";
+#endif
+      writer.showMove(*p);
+      writer.writeln("possible BUG\n");
+      continue;
+    }
+
     writer.showMove(*p);
     writer.incDepth();
 
     PathEncoding newPath = path;
     newPath.pushMove(p->move);
-    checkAnalyzeStack.push_back(CheckStackEntry(&*p, "OR ", p->record, newPath));
+    checkAnalyzeStack.push_back(CheckStackEntry(&*p, "T-OR ", p->record, 
+						newPath));
     traverseOrNode(p->move, p->record, newPath);
     checkAnalyzeStack.pop_back();
     writer.decDepth();
@@ -125,7 +151,8 @@ void osl::checkmate::
 TreeTraverser::traverseAndNode(Move, const CheckHashRecord *record,
 			       const PathEncoding& path)
 {
-  if (checkAnalyzeStack.findNotLast(record))
+  if (checkAnalyzeStack.findNotLast(record)
+      || record->isVisited)
   {
     writer.writeln("loop detection");
     assert(! isProof);
@@ -164,6 +191,7 @@ TreeTraverser::traverseAndNodeList(const CheckHashRecord *record,
 	|| ((!isProof) && p->record 
 	    && (isCheckmateFail(p->record->proofDisProof)
 		|| p->isLoopDetection(path)
+		|| p->record->isVisited
 		|| checkAnalyzeStack.findNotLast(p->record) )))
     {
       writer.showMove(*p);
@@ -171,7 +199,7 @@ TreeTraverser::traverseAndNodeList(const CheckHashRecord *record,
 
       PathEncoding newPath = path;
       newPath.pushMove(p->move);
-      checkAnalyzeStack.push_back(CheckStackEntry(&*p, "AND", p->record, newPath));
+      checkAnalyzeStack.push_back(CheckStackEntry(&*p, "T-AND", p->record, newPath));
       traverseAndNode(p->move, p->record, newPath);
       checkAnalyzeStack.pop_back();
       writer.decDepth();
