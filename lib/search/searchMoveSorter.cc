@@ -41,6 +41,14 @@ SearchMoveSorter<P>::insert(typename base_t::iterator hint, const pair_t& data)
 {
   base_t::insert(hint, data);
 }
+
+template <osl::Player P>
+void osl::search::
+SearchMoveSorter<P>::insert(typename base_t::iterator first,
+			    typename base_t::iterator last)
+{
+  base_t::insert(first, last);
+}
   
 template <osl::Player P>
 void osl::search::

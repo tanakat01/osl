@@ -82,7 +82,7 @@ namespace osl
 		 || (val == drawValue())))
 	    assert(best_move.record || abort(best_move.getMove()));
 	  MoveLogProb store_move = best_move.moveLogProb();
-	  store_move.setLogProbAtLeast(Probabilities::TableMove+1);
+	  store_move.setLogProbAtLeast(Probabilities::TableMove);
 	  record->setLowerBound(P, limit, 
 				SearchMove(store_move, best_move.record), val);
 	}
@@ -104,7 +104,7 @@ namespace osl
 		 || (val == drawValue())))
 	    assert(best_move.record || abort(best_move.getMove()));
 	  MoveLogProb store_move = best_move.moveLogProb();
-	  store_move.setLogProbAtLeast(Probabilities::TableMove+2);
+	  store_move.setLogProbAtLeast(Probabilities::TableMove);
 	  record->setUpperBound(P, limit, 
 				SearchMove(store_move, best_move.record), val);
 	}

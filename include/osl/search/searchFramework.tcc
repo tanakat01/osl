@@ -448,6 +448,7 @@ checkmate_done:
     }
   }
   // PASS ¤ò»î¤¹
+#if 1
   if ((! is_king_is_check) 
       && (! record->threatmate.maybeThreatmate())
       && (! history.lastMove().isPass()))
@@ -465,6 +466,7 @@ checkmate_done:
       goto register_table;
     }
   }
+#endif
   // ¥«¥Æ¥´¥ê¤ò½ç¤Ë»î¤¹
   {
     const category::CategoryEnv env(&state, curLimit(), &history);
