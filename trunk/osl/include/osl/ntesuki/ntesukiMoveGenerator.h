@@ -13,6 +13,7 @@
 #include "osl/move_generator/addEffect.h"
 #include "osl/move_generator/drop.h"
 #include "osl/move_generator/kingWalk.h"
+#include "osl/move_generator/openKingRoad.h"
 #include "osl/move_generator/dropAroundKing8.h"
 #include "osl/move_classifier/check.h"
 #include "osl/move_action/store.h"
@@ -710,6 +711,9 @@ namespace osl {
 	move_action::Store store_candidates(move_candidates);
 
 	move_generator::KingWalk<P>::
+	  generate(static_cast<const SimpleState &>(state),
+		   store_candidates);
+	move_generator::OpenKingRoad<P>::
 	  generate(static_cast<const SimpleState &>(state),
 		   store_candidates);
 	if (!lastTo.isPieceStand())
