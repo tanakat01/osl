@@ -15,7 +15,7 @@
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 MTDF(const HashEffectState& s, checkmate_t& c, Table& t, Recorder& r) 
-  : base_t(r, &t), state(s), checkmate_searcher(c),
+  : base_t(r, &t), checkmate_searcher(c),
     memory_tester(s, checkmate_searcher, &t, r),
     timer(60)
 {
@@ -33,7 +33,7 @@ void osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 setInitialGuess(int guess) 
 {
   threshold = (guess & (~1)); 
-  threshold -= eval::delta(state.getTurn());
+  threshold -= eval::delta(memory_tester.state().getTurn());
   assert(threshold % 2);
 }
 
@@ -41,7 +41,7 @@ template <class Eval,typename MoveGenerator, typename Table, typename Recorder, 
 void osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 setInitialGuess() 
 { 
-  const Eval eval(state);
+  const Eval eval(memory_tester.state());
   setInitialGuess(eval.value());
 }
 
@@ -133,7 +133,7 @@ computeBestMoveOfPlayer(int limit)
     std::cerr << "threshold " << threshold << "\n";
 
   SimpleHashRecord *record_in_table
-    = base_t::table->allocate(state.getHash(), limit);
+    = base_t::table->allocate(memory_tester.state().getHash(), limit);
   SimpleHashRecord *record = record_in_table;
   boost::scoped_ptr<SimpleHashRecord> record_if_not_allocated;
   if (! record_in_table)
@@ -143,7 +143,7 @@ computeBestMoveOfPlayer(int limit)
   }
   assert(record);
   // 探索はこの関数を抜けた時には終わっているのでアドレスを渡しても平気
-  memory_tester.setState(state, &record); 
+  memory_tester.setState(memory_tester.state(), &record); 
 
   // まずテーブルを牽く
   SearchMove best_move_in_table;
@@ -160,7 +160,7 @@ computeBestMoveOfPlayer(int limit)
   SearchMoveSet& move_set = record->moves();
   while (true)
   {
-    const category::CategoryEnv env(&state, limit, &memory_tester.history());
+    const category::CategoryEnv env(&memory_tester.state(), limit, &memory_tester.history());
     CategoryListUtil::gatherAllMoves<MoveGenerator>(env, move_set);
     if ((move_set.size() > 1) || (limit > 2000))
       break;
@@ -180,13 +180,12 @@ computeBestMoveOfPlayer(int limit)
     {
       PathEncoding path = memory_tester.path();
       const bool my_king_in_check
-	= state.hasEffectBy(alt(P),state.template getKingPosition<P>());
+	= memory_tester.state().hasEffectBy(alt(P),memory_tester.state().template getKingPosition<P>());
       if (my_king_in_check)
       {
 	// 相手から王手がかかっている
-	base_t::recorder.gotoCheckmateSearch(state, checkmate_node);
-	const bool lose = checkmate_searcher.template isLosingState<P>
-	  (checkmate_node, state, path, memory_tester.lastMove());
+	base_t::recorder.gotoCheckmateSearch(memory_tester.state(), checkmate_node);
+	const bool lose = memory_tester.template isLosingState<P>(checkmate_node);
 	base_t::recorder.backFromCheckmateSearch();
 	if (lose)
 	{
@@ -197,10 +196,9 @@ computeBestMoveOfPlayer(int limit)
       // 詰まされなければ，相手を詰ますことを考える 
       {
 	Move checkmate_move;
-	base_t::recorder.gotoCheckmateSearch(state, checkmate_node);
-	const bool win = checkmate_searcher.template isWinningState<P>
-	  (checkmate_node, state, path, checkmate_move,
-	   record->qrecord.attack_oracle);
+	base_t::recorder.gotoCheckmateSearch(memory_tester.state(), checkmate_node);
+	const bool win = memory_tester.template isWinningState<P>
+	  (checkmate_node, checkmate_move, record->qrecord.attack_oracle);
 	base_t::recorder.backFromCheckmateSearch();
 	if (win)
 	{
@@ -214,15 +212,11 @@ computeBestMoveOfPlayer(int limit)
       {
 	Move threatmate_move;
 
-	state.changeTurn();
-	PathEncoding threatmate_path(state.getTurn());
-	base_t::recorder.gotoCheckmateSearch(state, checkmate_node);
+	base_t::recorder.gotoCheckmateSearch(memory_tester.state(), checkmate_node);
 	const bool threatmate 
-	  = checkmate_searcher.template isWinningState<PlayerTraits<P>::opponent>
-	  (checkmate_node, state, threatmate_path, threatmate_move,
-	   record->qrecord.threatmate_oracle);
+	  = memory_tester.template isThreatmateState<P>
+	  (checkmate_node, threatmate_move, record->qrecord.threatmate_oracle);
 	base_t::recorder.backFromCheckmateSearch();
-	state.changeTurn();
 	if (threatmate)
 	{
 	  record->threatmate.setThreatmate();
@@ -245,7 +239,7 @@ computeBestMoveOfPlayer(int limit)
   int currentVal = base_t::minusInfty(P);
   // 最初に前回の最善手を試す
   base_t::recorder.newCategory("table",limit);
-  if (base_t::validTableMove(state, best_move_in_table.moveLogProb(), limit))
+  if (base_t::validTableMove(memory_tester.state(), best_move_in_table.moveLogProb(), limit))
   {
     SearchMove trying_move = best_move_in_table;
     trying_move.setLogProbAtMost(Probabilities::TableMove);
@@ -536,7 +530,7 @@ bool osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 testMove(const SearchMove& move, int& val, int& max_value, int limit)
 {
   assert(P == move.getMove().player());
-  assert(P == state.getTurn());
+  assert(P == memory_tester.state().getTurn());
   assert(eval::betterThan(P, threshold,max_value));
   assert(threshold % 2);
   assert(! base_t::isWinValue(BLACK, threshold));
