@@ -193,13 +193,13 @@ namespace osl
      * - 駒が味方の駒を飛び越える手も考える
      */
     template<class State,Player P>
-    int computeValWithMove(State& state,Move move) const;
+    int computeValWithMove(const State& state,Move move) const;
 
     /** 実現確率探索用 
      * Abs: 絶対値 (Player による補正をしていない)
      */
     template<class State,Player P>
-    int computeDiffAfterMoveForRPAbs(State& state,Move move) const
+    int computeDiffAfterMoveForRPAbs(const State& state,Move move) const
     {
       return computeValWithMove<State,P>(state,move) - getVal();
     }

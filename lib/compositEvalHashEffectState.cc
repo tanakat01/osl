@@ -23,10 +23,10 @@ namespace osl
 
   template
   int CompositEval::computeValWithMove<EvalState<HashEffectState,CompositEval>,BLACK>
-  (EvalState<HashEffectState,CompositEval>& state,Move move) const;
+  (const EvalState<HashEffectState,CompositEval>& state,Move move) const;
   template
   int CompositEval::computeValWithMove<EvalState<HashEffectState,CompositEval>,WHITE>
-  (EvalState<HashEffectState,CompositEval>& state,Move move) const;
+  (const EvalState<HashEffectState,CompositEval>& state,Move move) const;
 
   template
   void PiecePairEval::doCaptureMove<EvalState<HashEffectState,CompositEval> >

@@ -17,10 +17,10 @@ namespace osl
 
   template
   int PieceEval::computeValWithMove<EvalState<HashEffectState,PieceEval>,BLACK>
-  (EvalState<HashEffectState,PieceEval>& state,Move move) const;
+  (const EvalState<HashEffectState,PieceEval>& state,Move move) const;
   template
   int PieceEval::computeValWithMove<EvalState<HashEffectState,PieceEval>,WHITE>
-  (EvalState<HashEffectState,PieceEval>& state,Move move) const;
+  (const EvalState<HashEffectState,PieceEval>& state,Move move) const;
 }
 
 /* ------------------------------------------------------------------------- */

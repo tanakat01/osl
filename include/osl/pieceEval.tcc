@@ -31,7 +31,7 @@ namespace osl
 
 
   template<class State,Player P>
-  int PieceEval::computeValWithMove(State& state,Move move) const
+  int PieceEval::computeValWithMove(const State& state,Move move) const
   {
     PieceVector myPieces,opponentPieces;
     /**
