@@ -70,7 +70,7 @@ OBJS = 	\
 
 MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \
 	pieceOnBoard.o capture.o addEffectWithoutEffect.o
-RECORD_OBJS = record.o csa.o csaString.o kisen.o openingBook.o 
+RECORD_OBJS = record.o csa.o csaString.o kisen.o openingBook.o psn.o
 SEARCH_OBJS = killerMoveTable.o searchRecorder.o \
 	simpleHashTable.o  \
 	tableAnalyzer.o quiescenceSearch.o 

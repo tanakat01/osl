@@ -35,9 +35,9 @@ namespace osl
     };
 
     Move csaStrToMove(const std::string& s,const SimpleState& st);
-    extern Player csaCharToPlayer(char c);
-    extern Position csaStrToPos(const std::string& s);
-    extern Ptype csaStrToPtype(const std::string& s);
+    Player csaCharToPlayer(char c);
+    Position csaStrToPos(const std::string& s);
+    Ptype csaStrToPtype(const std::string& s);
   } // namespace record
   using record::CsaFile;
 } // namespace osl
