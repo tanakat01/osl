@@ -1,7 +1,6 @@
 #include "effectTest.h"
 #include "recursiveDoUndoMove.h"
 
-#include "osl/effect.h"
 #include "osl/applyMove.h"
 #if 0
 #include "osl/nullPieceEffect.h"
