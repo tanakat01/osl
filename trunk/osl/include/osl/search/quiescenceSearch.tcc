@@ -344,7 +344,7 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
  
     if (lose)
     {      
-      const int result = (base_t::winValue(alt(P))/2) & (~1); // TODO:パスすると詰の値
+      const int result = ev.value() - base_t::threatmatePenalty(P);
       assert(checkmate_move.isValid());
       record->setStaticValue(QuiescenceRecord::EXACT, result);
       return result;
@@ -384,7 +384,7 @@ search(int alpha, int beta, eval_t ev, Move last_move)
   
   // 自殺手を手生成でフィルタすると遅くなるので動かしてからチェック
   if (EffectUtil::isKingInCheck(alt(P), state))
-    return base_t::winValue(P);
+    return base_t::winByCheckmate(P);
 
   QuiescenceRecord *record = qallocate(table, state, depth()-QSearchTraits::MaxDepth);
   int result;
@@ -423,7 +423,7 @@ searchMain(QuiescenceRecord *record,
 
   const Position last_to = last_move.to();
 
-  int cur_val = base_t::winValue(alt(P));
+  int cur_val = base_t::winByCheckmate(alt(P));
   if (has_record)
   {
     if (record->lowerDepth() >= depth())
@@ -452,7 +452,7 @@ searchMain(QuiescenceRecord *record,
       (state, path, checkmate_move, record->oracle_age_castle);
     if (win)
     {      
-      const int result = base_t::winValue(P);
+      const int result = base_t::winByCheckmate(P);
       assert(checkmate_move.isValid());
       record->setLowerBound(SearchTable::CheckmateSpecialDepth, 
 			    result, checkmate_move);
@@ -615,7 +615,7 @@ searchMain(QuiescenceRecord *record,
        (has_record ? record->oracle_age_lastmove : oracle_age_dummy));
     if (win_found)
     {
-      const int result = base_t::winValue(P);
+      const int result = base_t::winByCheckmate(P);
       assert(checkmate_move.isValid());
       if (! has_record)
 	record = qallocate(table, state, 0);
@@ -662,7 +662,7 @@ examineTakeBack(const MoveVector& moves,
 				     path, *p, helper);
 
     // 安い順にsortしたので一直線に読む 王手回避はする
-    if (EvalTraits<P>::betterThan(result, base_t::winValue(alt(P))))
+    if (! base_t::isWinValue(alt(P), result))
     {
       cur_val = EvalTraits<P>::max(cur_val, result);
       return EvalTraits<P>::notLessThan(result, beta);
@@ -705,7 +705,7 @@ examineTakeBack2(const MoveVector& moves,
 				     path, *p, helper);
 
     // 安い順にsortしたので一直線に読む (王手回避はする)
-    if (! EvalTraits<P>::betterThan(result, base_t::winValue(alt(P))))
+    if (base_t::isWinValue(alt(P), result))
       continue;
 
     // 終了処理
@@ -739,7 +739,7 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
   ++node_count;
   assert(EvalTraits<P>::notLessThan(beta, alpha));
   if (EffectUtil::isKingInCheck(alt(P), state))
-    return base_t::winValue(P);
+    return base_t::winByCheckmate(P);
 
   const Position last_to = last_move.to();
   MoveVector moves;
@@ -749,7 +749,7 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
   if (king_attack_piece != Piece::EMPTY())
   {
     MoveVector escapes;		// 王手回避
-    cur_val = base_t::winValue(alt(P));
+    cur_val = base_t::winByCheckmate(alt(P));
     move_action::Store store(escapes);
     move_generator::Escape<P,effect_state_t,move_action::Store>::
       generateKingEscape(state, last_move, store);
@@ -830,7 +830,7 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
       = checkmate_searcher->template isWinningStateByOracleLastMove<P>
       (state, path, checkmate_move, last_move);
     if (win_found)
-      return base_t::winValue(P);
+      return base_t::winByCheckmate(P);
   }
 #endif
 #endif
@@ -849,10 +849,10 @@ staticValueWithThreat(eval_t ev, int alpha)
   const Player O = PlayerTraits<P>::opponent;
 
   const int o_beta1
-    = EvalTraits<O>::min(base_t::winValue(O),
+    = EvalTraits<O>::min(base_t::winByCheckmate(O),
 			 static_value - FirstThreat*(static_value - alpha));
   const int o_beta2
-    = EvalTraits<O>::min(base_t::winValue(O),
+    = EvalTraits<O>::min(base_t::winByCheckmate(O),
 			 static_value - SecondThreat*(static_value - alpha));
 
   int threat1 = static_value;

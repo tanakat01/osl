@@ -105,16 +105,16 @@ searchWithMove(const SearchMove& search_move, Helper& helper)
   if (next_sennichite.isDraw())
     return base_t::drawValue();
   if (next_sennichite.hasWinner())
-    return base_t::loopWinValue(next_sennichite.winner());
+    return base_t::winByLoop(next_sennichite.winner());
   assert(next_sennichite.isNormal());
 
   // 優越関係確認
   const DominanceCheck::Result has_dominance
     = DominanceCheck::detect(repetition_counter.history(), new_hash);
   if (has_dominance == DominanceCheck::LOSE)
-    return base_t::loopWinValue(alt(P));
+    return base_t::winByLoop(alt(P));
   if (has_dominance == DominanceCheck::WIN)
-    return base_t::loopWinValue(P);
+    return base_t::winByLoop(P);
 
   // 探索
   int result;
@@ -239,7 +239,7 @@ searchAllMoves(SimpleHashRecord *& record,
   const Player Opponent = PlayerTraits<P>::opponent;
   // 自分の番で相手の王に利きがある => 直前の相手の手が非合法手 => 勝ち
   if (EffectUtil::isKingInCheck(Opponent,state)) {
-    max_val = base_t::winValue(P);
+    max_val = base_t::winByCheckmate(P);
     return max_val;
   }
 
@@ -269,7 +269,7 @@ searchAllMoves(SimpleHashRecord *& record,
     if (win)
     {      
       assert(checkmate_move.isValid());
-      max_val= base_t::winValue(P);
+      max_val= base_t::winByCheckmate(P);
       base_t::recordWinByCheckmate(P, record, checkmate_move);
       const MoveLogProb best_move = MoveLogProb(checkmate_move,100);
       killer_moves.setMove(curDepth(), best_move, Probabilities_t::killerMove);
@@ -395,7 +395,7 @@ searchAllMoves(SimpleHashRecord *& record,
     if (win)
     {
       assert(checkmate_move.isValid());
-      max_val= base_t::winValue(P);
+      max_val= base_t::winByCheckmate(P);
       if (record)
 	base_t::recordWinByCheckmate(P, record, checkmate_move);
       const MoveLogProb best_move(checkmate_move,100);
@@ -507,7 +507,7 @@ checkmate_done:
 
 register_table:
   assert(best_move.validMove());
-  assert(eval::isConsistentValue<eval_t>(max_val));
+  assert(eval::isConsistentValue(max_val));
 
   if (record)
   {
@@ -534,7 +534,7 @@ move_generation_failure:
     // TODO: 取り合いの指手も登録しておくと次のiterationで得?
     policy.recordToTable(P, record, curLimit(), SearchMove(), max_val);
   }
-  assert(eval::isConsistentValue<eval_t>(max_val));
+  assert(eval::isConsistentValue(max_val));
   return max_val;
 }
 

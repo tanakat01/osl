@@ -252,7 +252,7 @@ computeBestMoveOfPlayer(int limit)
     trying_move.setLogProbAtMost(Probabilities::tableMove+3);
 
     int val = base_t::minusInfty(P);
-    assert(! eval::isConsistentValue<eval_t>(val));
+    assert(! eval::isConsistentValue(val));
 
     if (testMove<P>(trying_move, val, currentVal, limit))
     {

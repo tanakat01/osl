@@ -76,7 +76,7 @@ namespace osl
 
       int value() const
       { 
-	assert(isConsistentValue<PieceEval>(val)); 
+	assert(isConsistentValueForNormalState<PieceEval>(val)); 
 	return val; 
       }
       template <class State>

@@ -131,21 +131,21 @@ namespace osl
     public:
       /** µÍ¾­´ý¤Î¸«¤Ä¤±¤¿¾¡ */
       void recordWinByCheckmate(Player P, SimpleHashRecord *record,
-				Move checkMove) const
+				Move check_move) const
       {
 	assert(record);
-	recordCheckmateResult(P, record, winValue(P), checkMove);
+	recordCheckmateResult(P, record, winByCheckmate(P), check_move);
       }
       /** µÍ¾­´ý¤Î¸«¤Ä¤±¤¿ÇÔ */
       void recordLoseByCheckmate(Player P, SimpleHashRecord *record) const
       {
 	assert(record);
-	recordCheckmateResult(P, record, winValue(alt(P)),
-			      Move::PASS());
+	recordCheckmateResult(P, record, winByCheckmate(alt(P)), Move::PASS());
       }
 
       using base_t::isWinValue;
-      using base_t::winValue;
+      using base_t::winByCheckmate;
+      using base_t::winByLoop;
       using base_t::minusInfty;
       using base_t::drawValue;
     

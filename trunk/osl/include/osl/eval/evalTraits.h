@@ -16,6 +16,7 @@ namespace osl
     struct EvalTraits<BLACK>
     {
       static const int delta=1;
+      static const int CHECKMATE_WIN = 10000000;
       // infty become specific to Evaluation class
       static int max(int v1,int v2){ return std::max(v1,v2); }
       static int min(int v1,int v2){ return std::min(v1,v2); }
@@ -40,7 +41,8 @@ namespace osl
     template<>
     struct EvalTraits<WHITE>
     {
-      static const int delta=-1;
+      static const int delta= -EvalTraits<BLACK>::delta;
+      static const int CHECKMATE_WIN= -EvalTraits<BLACK>::CHECKMATE_WIN;
       static int max(int v1,int v2){ return std::min(v1,v2); }
       static int min(int v1,int v2){ return std::max(v1,v2); }
 
@@ -109,13 +111,22 @@ namespace osl
       return value*delta(P);
     }
 
+    /**
+     * 詰がからんでいない局面での通常の評価値
+     */
     template <class Eval>
-    inline bool isConsistentValue(int value)
+    inline bool isConsistentValueForNormalState(int value)
     {
       const int infty = Eval::infty();
       return ((value % 2) == 0)
 	&& EvalTraits<BLACK>::betterThan(value, EvalTraits<WHITE>::convert(infty))
 	&& EvalTraits<WHITE>::betterThan(value, infty);
+    }
+    inline bool isConsistentValue(int value)
+    {
+      return (value % 2) == 0
+	&& (EvalTraits<BLACK>::CHECKMATE_WIN >= value)
+	&& (EvalTraits<WHITE>::CHECKMATE_WIN <= value);
     }
   } // namespace eval
   using eval::EvalTraits;
