@@ -8,6 +8,7 @@
 #include "osl/perfmon.h"
 #include "osl/move.h"
 #include "osl/moveVector.h"
+#include <iostream>
 #include <fstream>
 #include <iostream>
 #include <cppunit/TestCase.h>
