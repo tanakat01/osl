@@ -1,6 +1,6 @@
 #ifndef _FIXED_PROBABILITY_MOVES_TEST_H
 #define _FIXED_PROBABILITY_MOVES_TEST_H
-#include "osl/pawnMaskState.h"
+#include "osl/state/pawnMaskState.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 

@@ -7,14 +7,17 @@
 #include "osl/move_action/noEffectFilter.h"
 #include "osl/move_action/notKingOpenFilter.h"
 #include "osl/move_action/concept.h"
+#include "osl/effect/liberty8.h"
 #include "osl/move.h"
-#include "osl/liberty8.h"
 // EscapeMoves<NumEffectState, StoreMoveAction> 以外の組み合わせで使うときは
 // generateEscapeMoves.tcc もinclude すること (但しコンパイル時間がかかるので推奨しない)
 
 namespace osl
 {
-  class MoveVector;
+  namespace container
+  {    
+    class MoveVector;
+  }
   namespace move_generator
   {
     /**
@@ -55,7 +58,7 @@ namespace osl
 	if(Type==KING){
 	  assert(p.owner()==P && p.ptype()==KING);
 	  Position from=p.position();
-	  Liberty8<P> libertyKing(state,from);
+	  effect::Liberty8<P> libertyKing(state,from);
 	  NearMask nearMask=libertyKing.getMask();
 	  /*
 	   * 以下のルーチンは8個の条件文の方が速いかもしれない
@@ -64,7 +67,7 @@ namespace osl
 	    const int i=nearMask.takeOneBit();
 	    assert(0<=i && i<=7);
 	    Direction dir=static_cast<Direction>(i);
-	    Offset offset=Direction_Table.getOffset<P>(dir);
+	    Offset offset=Board_Table.getOffset<P>(dir);
 	    // ここで得られるdirは, dirの動きをすればfromに届く点なので
 	    // -offsetする
 	    Position to=from-offset;
@@ -157,7 +160,7 @@ namespace osl
   struct GenerateEscapeKing
   {
     template <class State>
-    static void generate(const State& state, MoveVector& out);
+    static void generate(const State& state, container::MoveVector& out);
   };
   using move_generator::GenerateEscape;
 } // namespace osl

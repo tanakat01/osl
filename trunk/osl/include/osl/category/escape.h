@@ -7,14 +7,18 @@
 #include "osl/category/categoryTraits.h"
 #include "osl/category/probTable.h"
 #include "osl/category/ptypePtypeProbTable.h"
-#include "osl/moveStack.h"
-#include "osl/effectUtil.h"
+#include "osl/container/moveStack.h"
+#include "osl/effect_util/effectUtil.h"
 #include <boost/static_assert.hpp>
 namespace osl
 {
-  class MoveLogProbVector;
+  namespace container
+  {
+    class MoveLogProbVector;
+  }
   namespace category
   {
+    using container::MoveLogProbVector;
     /**
      * Escape のための準備クラス
      */

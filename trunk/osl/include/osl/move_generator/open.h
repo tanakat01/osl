@@ -2,7 +2,7 @@
 #define _GENERATE_OPEN_MOVES_H
 #include "osl/move_generator/pieceOnBoard.h"
 #include "osl/move_action/concept.h"
-#include "osl/simpleState.h"
+#include "osl/state/simpleState.h"
 #include <boost/static_assert.hpp>
 // Open<StoreMoveAction> 以外の組み合わせで使うときは
 // open.tcc もinclude すること (但しコンパイル時間がかかるので推奨しない)

@@ -1,9 +1,9 @@
 #ifndef _NTESUKI_PD_NTESUKI_RECORD_H
 #define _NTESUKI_PD_NTESUKI_RECORD_H
 #include "osl/ntesuki/pdNtesukiResult.h"
-#include "osl/carray.h"
 #include "osl/checkmate/checkAssert.h"
-#include "osl/hashEffectState.h"
+#include "osl/misc/carray.h"
+#include "osl/state/hashEffectState.h"
 #include <iostream>
 
 namespace osl

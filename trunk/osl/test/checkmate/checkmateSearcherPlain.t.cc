@@ -1,7 +1,7 @@
 /* checkmateSearcherPlain.t.cc
  */
 #include "checkmateSearcherTest.h"
-#include "osl/hashEffectState.h"
+#include "osl/state/hashEffectState.h"
 #include "osl/checkmate/simpleCheckHashTable.h"
 #include "osl/checkmate/nullEstimator.h"
 #include "osl/checkmate/nullCost.h"

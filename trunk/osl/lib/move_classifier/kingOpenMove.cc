@@ -1,5 +1,5 @@
 #include "osl/move_classifier/kingOpenMove.h"
-#include "osl/simpleState.h"
+#include "osl/state/simpleState.h"
 namespace osl
 {
   // explicit template instantiation
@@ -24,13 +24,13 @@ isMember(const SimpleState& state, Ptype ptype,Position from, Position to,
   /**
    * openになってしまうかどうかのチェック
    */
-  Offset offset=Direction_Table.getShortOffsetNotKnight(Offset32(king_position,from));
+  Offset offset=Board_Table.getShortOffsetNotKnight(Offset32(king_position,from));
   /**
    * 移動元が王の8方向でないか
    * openにならない
    */
   if(offset.zero() ||
-     offset==Direction_Table.getShortOffsetNotKnight(Offset32(king_position,to)))
+     offset==Board_Table.getShortOffsetNotKnight(Offset32(king_position,to)))
     return false;
   if(!state.isEmptyBetween(from,king_position,offset,true)) return false;
   Position pos=from;

@@ -1,7 +1,7 @@
 #include "osl/move_generator/drop.h"
 #include "osl/move_generator/drop.tcc"
 #include "osl/move_action/store.h"
-#include "osl/pawnMaskState.h"
+#include "osl/state/pawnMaskState.h"
 
 namespace osl
 {

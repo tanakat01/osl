@@ -5,7 +5,7 @@
 #include "osl/search/quiescenceSearch.tcc"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/analyzer/dotAnalyzerAll.h"
-#include "osl/hashEffectState.h"
+#include "osl/state/hashEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 #include "osl/misc/perfmon.h"

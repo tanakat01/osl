@@ -4,7 +4,7 @@
 #define _PIECE_TABLE_H
 
 #include "osl/piece.h"
-#include "osl/carray.h"
+#include "osl/misc/carray.h"
 namespace osl
 {
   class PieceTable

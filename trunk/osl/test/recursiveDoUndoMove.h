@@ -5,7 +5,7 @@
 
 #include "osl/position.h"
 #include "osl/move.h"
-#include "osl/applyMove.h"
+#include "osl/apply_move/applyMove.h"
 #include <cppunit/extensions/HelperMacros.h>
 #include <cstddef>
 #include <iostream>

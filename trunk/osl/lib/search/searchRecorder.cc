@@ -1,10 +1,10 @@
 /* mtdfRecorder.cc
  */
 #include "osl/search/searchRecorder.h"
-#include "osl/moveLogProb.h"
-#include "osl/evalTraits.h"
-#include "osl/pawnMaskState.h"
 #include "osl/search/realizationProbability.h"
+#include "osl/eval/evalTraits.h"
+#include "osl/state/simpleState.h"
+#include "osl/moveLogProb.h"
 #include "osl/record/csa.h"
 #include <fstream>
 #include <iostream>
@@ -290,7 +290,7 @@ SearchRecorder::finishSearch(const MoveLogProb& bestMove, int lastF,
 }
 
 void osl::search::
-SearchRecorder::gotoCheckmateSearch(const PawnMaskState& state, int nodeLimit) const
+SearchRecorder::gotoCheckmateSearch(const SimpleState& state, int nodeLimit) const
 {
 #ifdef CHECKMATE_SEARCHER_DEBUG
   std::ofstream os(checkmateFileName, std::ios::app);

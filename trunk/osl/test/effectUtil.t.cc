@@ -1,10 +1,10 @@
 /* effectUtil.t.cc
  */
-#include "osl/effectUtil.h"
-#include "osl/effectUtil.tcc"
-#include "osl/numEffectState.h"
+#include "osl/effect_util/effectUtil.h"
+#include "osl/effect_util/effectUtil.tcc"
+#include "osl/state/numEffectState.h"
 #include "osl/record/csaString.h"
-#include "osl/fixedCapacityVector.h"
+#include "osl/misc/fixedCapacityVector.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

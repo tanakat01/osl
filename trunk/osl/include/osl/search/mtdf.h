@@ -5,19 +5,11 @@
 #include "osl/search/searchBase.h"
 #include "osl/search/searchFramework.h"
 #include "osl/search/nullWindowSearch.h"
+#include "osl/search/moveSorter.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
+#include "osl/container/moveLogProbVector.h"
+#include "osl/container/moveStack.h"
 #include "osl/misc/real_time.h"
-#include "osl/moveLogProbVector.h"
-#include "osl/evalTraits.h"
-#include "osl/applyMove.h"
-#include "osl/moveSorter.h"
-#include "osl/category/categoryList.h"
-#include "osl/moveLogProbSet.h"
-#include "osl/moveStack.h"
-
-// for ptypeEvalTable in setInitialGuess()
-#include "osl/pieceEval.h"
-
 
 namespace osl
 {
@@ -71,9 +63,7 @@ namespace osl
 	assert(lastF % 2);
       }
       /** f の初期値を設定 */
-      void setInitialGuess() { 
-	setInitialGuess(state.getVal()-Ptype_Eval_Table.getDelta(state.getTurn()));
-      }
+      void setInitialGuess();
 
       // 探索の入り口
       /**

@@ -2,9 +2,9 @@
  * 指手生成の速さを見る
  */
 #include "osl/record/csaString.h"
-#include "osl/evalHashEffectState.h"
-#include "osl/moveLogProbSet.h"
-#include "osl/applyMove.h"
+#include "osl/state/evalHashEffectState.h"
+#include "osl/container/moveLogProbSet.h"
+#include "osl/apply_move/applyMove.h"
 
 #include "osl/category/standardMoveGenerator.h"
 #include "osl/category/categoryListUtil.h"

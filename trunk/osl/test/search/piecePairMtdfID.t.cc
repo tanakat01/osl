@@ -1,6 +1,6 @@
 #include "osl/mtdf.h"
 #include "osl/csaString.h"
-#include "osl/pairEvalHashEffectState.h"
+#include "osl/state/pairEvalHashEffectState.h"
 #include "osl/mtdfRecorder.h"
 #include "osl/fullWidth.h"
 #include "osl/simpleHashTable.h"

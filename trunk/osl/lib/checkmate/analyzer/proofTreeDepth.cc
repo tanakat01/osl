@@ -1,7 +1,7 @@
 #include "osl/checkmate/analyzer/proofTreeDepth.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/stl/hash_map.h"
-#include "osl/pointerHash.h"
+#include "osl/stl/pointerHash.h"
 
 /**
  * 深さを記憶するテーブル.

@@ -1,7 +1,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/record/openingBook.h"
 #include "osl/record/compactBoard.h"
-#include "osl/applyMove.h"
+#include "osl/apply_move/applyMove.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

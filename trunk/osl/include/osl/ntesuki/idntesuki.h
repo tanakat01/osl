@@ -1,13 +1,13 @@
 /* idntesuki.h
  */
-#include "osl/hashEffectState.h"
+#include "osl/state/hashEffectState.h"
 
 #include "osl/ntesuki/idNtesukiTable.h"
 #include "osl/ntesuki/idNtesukiRecord.h"
-#include "osl/moveVector.h"
+#include "osl/container/moveVector.h"
 #include "osl/move_generator/escape.h"
-#include "osl/applyMoveWithPath.h"
-#include "osl/doUndoMoveLock.h"
+#include "osl/apply_move/applyMoveWithPath.h"
+#include "osl/apply_move/doUndoMoveLock.h"
 
 //Table 等の使い方に関しては oracle prover が参考になりそう
 //ApplyMove 系は quiescenceSearch が参考になりそう

@@ -4,9 +4,9 @@
 
 #include "osl/record/csaRecord.h"
 #include "osl/record/kisen.h"
-#include "osl/numEffectState.h"
-#include "osl/effectUtil.h"
-#include "osl/applyMove.h"
+#include "osl/state/numEffectState.h"
+#include "osl/effect_util/effectUtil.h"
+#include "osl/apply_move/applyMove.h"
 
 #include <iostream>
 #include <cstdlib>

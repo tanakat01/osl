@@ -9,10 +9,14 @@
 
 namespace osl
 {
-  class HashKey;
+  namespace hash
+  {
+    class HashKey;
+  }
 
   namespace checkmate
   {
+    using hash::HashKey;
     /**
      * 詰将棋用のテーブル.
      * DominanceTable, ArrayCheckHashTable と違って類似局面の利用はできない

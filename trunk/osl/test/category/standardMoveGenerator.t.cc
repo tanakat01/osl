@@ -5,12 +5,12 @@
 #include "osl/category/orderOfMove.h"
 #include "osl/stat/histogram.h"
 #include "osl/stat/average.h"
-#include "osl/moveStack.h"
-#include "osl/moveLogProbSet.h"
-#include "osl/pieceEval.h"
+#include "osl/container/moveStack.h"
+#include "osl/container/moveLogProbSet.h"
+#include "osl/eval/pieceEval.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
-#include "osl/applyMove.h"
+#include "osl/apply_move/applyMove.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

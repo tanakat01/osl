@@ -2,7 +2,7 @@
  */
 #include "osl/checkmate/oraclePoolLastMove.h"
 #include "osl/checkmate/checkHashRecord.h"
-#include "osl/simpleState.h"
+#include "osl/state/simpleState.h"
 #include "osl/stl/hash_map.h"
 #include <algorithm>
 

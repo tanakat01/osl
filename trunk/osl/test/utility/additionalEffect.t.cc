@@ -1,15 +1,15 @@
-#include "osl/utility/additionalEffect.h"
+#include "osl/effect_util/additionalEffect.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/record.h"
-#include "osl/applyMove.h"
+#include "osl/apply_move/applyMove.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <fstream>
 #include <iostream>
 using namespace osl;
-using namespace osl::utility;
+using namespace osl::effect_util;
 
 class AdditionalEffectTest : public CppUnit::TestFixture 
 {

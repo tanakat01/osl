@@ -8,7 +8,7 @@
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/safeMove.h"
-#include "osl/moveLogProbSet.h"
+#include "osl/container/moveLogProbSet.h"
 
 namespace osl
 {

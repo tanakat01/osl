@@ -3,12 +3,15 @@
 #ifndef _PIECESTAND_H
 #define _PIECESTAND_H
 #include "osl/ptype.h"
-#include "osl/carray.h"
+#include "osl/misc/carray.h"
 #include <iosfwd>
 #include <cassert>
 namespace osl
 {
-  class SimpleState;
+  namespace state
+  {
+    class SimpleState;
+  }
   /**
    * 片方の手番の持駒の枚数を記録するクラス.
    * - bit field を使うべきか迷う
@@ -48,7 +51,7 @@ namespace osl
     explicit PieceStand(unsigned int value=0) : flags(value)
     {
     }
-    explicit PieceStand(Player, const SimpleState&);
+    explicit PieceStand(Player, const state::SimpleState&);
     PieceStand(int pawnCount, int lanceCount, 
 	       int knightCount, int silverCount,
 	       int goldCount, int bishopCount,

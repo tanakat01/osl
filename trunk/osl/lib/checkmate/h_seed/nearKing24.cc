@@ -2,7 +2,7 @@
  */
 #include "osl/checkmate/h_seed/nearKing24.h"
 #include "osl/stat/sparseInstance.h"
-#include "osl/pieceEval.h"
+#include "osl/eval/pieceEval.h"
 #include <iostream>
 #include <fstream>
 

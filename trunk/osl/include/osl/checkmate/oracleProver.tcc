@@ -9,7 +9,7 @@
 #include "osl/checkmate/checkTableUtil.h"
 #include "osl/checkmate/checkmateRecorder.h"
 #include "osl/checkmate/proofPieces.h"
-#include "osl/applyMoveWithPath.h"
+#include "osl/apply_move/applyMoveWithPath.h"
 
 
 // 不変条件: (! record->needMoveGeneration()) の時は手生成が終了していること

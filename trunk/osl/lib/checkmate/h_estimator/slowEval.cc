@@ -2,7 +2,7 @@
  */
 #include "osl/checkmate/h_estimator/slowEval.h"
 #include "osl/stat/sparseInstance.h"
-#include "osl/doUndoMoveLock.h"
+#include "osl/apply_move/doUndoMoveLock.h"
 #include "osl/stl/slist.h"
 #include <boost/shared_array.hpp>
 #include <fstream>

@@ -1,7 +1,7 @@
 /**
  * 王手判定の速さを見る
  */
-#include "osl/numEffectState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
 #include "osl/move_classifier/check.h"

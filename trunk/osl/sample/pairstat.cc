@@ -1,15 +1,16 @@
 /* pairstat.cc
  */
 
-#include "osl/piecePairEval.h"
+#include "osl/eval/piecePairEval.h"
 #include "osl/record/csaString.h"
-#include "osl/pawnMaskState.h"
+#include "osl/state/pawnMaskState.h"
 #include <iostream>
 #include <iomanip>
 #include <cstdlib>
 #include <unistd.h>
 
 using namespace osl;
+using namespace osl::eval;
 
 void usage(const char *prog)
 {

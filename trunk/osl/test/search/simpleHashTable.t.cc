@@ -1,8 +1,8 @@
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/moveLogProb.h"
-#include "osl/hashKey.h"
-#include "osl/simpleHashState.h"
+#include "osl/hash/hashKey.h"
+#include "osl/state/simpleHashState.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 

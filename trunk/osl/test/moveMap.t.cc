@@ -1,5 +1,5 @@
-#include "osl/moveMap.h"
-#include "osl/moveLogProbSet.h"
+#include "osl/container/linearMoveMap.h"
+#include "osl/container/moveLogProbSet.h"
 #include <set>
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -25,7 +25,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(moveMapTest);
 
 const Move m61hi = Move(Position(6,1),ROOK,BLACK);
 const Move m6261hi = Move(Position(6,2),Position(6,1),PTYPE_EMPTY,ROOK,false,BLACK);
-typedef MoveMap<MoveLogProb> map_t;
+typedef LinearMoveMap<MoveLogProb> map_t;
 
 void moveMapTest::testCreation()
 {

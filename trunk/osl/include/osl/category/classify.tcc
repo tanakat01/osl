@@ -9,7 +9,7 @@
 #include "osl/move_action/store.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
-#include "osl/pieceEval.h"
+#include "osl/eval/pieceEval.h"
 #include <algorithm>
 #include <cassert>
 

@@ -5,7 +5,7 @@
 #include "osl/checkmate/analyzer/recordSet.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/sameBoardList.h"
-#include "osl/moveVector.h"
+#include "osl/container/moveVector.h"
 #include <map>
 
 namespace osl

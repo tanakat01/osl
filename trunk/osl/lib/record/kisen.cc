@@ -1,6 +1,6 @@
 #include "osl/record/kisen.h"
 #include "osl/record/csaIOError.h"
-#include "osl/applyMove.h"
+#include "osl/apply_move/applyMove.h"
 #include <iostream>
 
 namespace osl

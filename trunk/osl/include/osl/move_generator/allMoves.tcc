@@ -5,7 +5,7 @@
 #include "osl/move_generator/drop.h"
 #include "osl/move_action/concept.h"
 #include "osl/move_action/store.h"
-#include "osl/numEffectState.h"
+#include "osl/state/numEffectState.h"
 
 namespace osl
 {
@@ -127,7 +127,7 @@ namespace osl
 
 template <class State>
 void osl::GenerateAllMoves::
-generate(Player p, const State& state, MoveVector& out)
+generate(Player p, const State& state, container::MoveVector& out)
 {
   typedef move_action::Store store_t;
   store_t store(out);

@@ -4,7 +4,7 @@
 #include "osl/move_generator/escape.h"
 #include "osl/move_action/concept.h"
 #include "osl/move_action/store.h"
-#include "osl/moveVector.h"
+#include "osl/container/moveVector.h"
 namespace osl
 {
   namespace move_generator
@@ -27,7 +27,7 @@ namespace osl
     generateBlockingKing(const State& state,Piece p,Position from,Action &action,move_action::NotKingOpenFilter<P,State,Action>& safe_action)
     {
       Position to=p.position();
-      Offset offset=Direction_Table.getShortOffset(Offset32(from,to));
+      Offset offset=Board_Table.getShortOffset(Offset32(from,to));
       assert(!offset.zero());
       for(Position pos=to+offset;pos!=from;pos+=offset){
 	assert(state.getPieceAt(pos).isEmpty()); 
@@ -45,7 +45,7 @@ namespace osl
     generateBlocking(const State& state,Piece p,Position from,Action &action)
     {
       Position to=p.position();
-      Offset offset=Direction_Table.getShortOffset(Offset32(from,to));
+      Offset offset=Board_Table.getShortOffset(Offset32(from,to));
       assert(!offset.zero());
       for(Position pos=to+offset;pos!=from;pos+=offset){
 	assert(state.getPieceAt(pos).isEmpty());

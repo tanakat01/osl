@@ -1,11 +1,11 @@
-#include "osl/pawnMaskState.h"
+#include "osl/state/pawnMaskState.h"
 #include "osl/moveLogProb.h"
 #include "osl/csaString.h"
-#include "osl/numEffectState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/eval.tcc"
 #include "osl/captureEscapeMoveGen.h"
-#include "osl/moveLogProbVector.h"
-#include "osl/moveStack.h"
+#include "osl/container/moveLogProbVector.h"
+#include "osl/container/moveStack.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

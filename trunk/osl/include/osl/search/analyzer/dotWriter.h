@@ -8,7 +8,10 @@
 
 namespace osl
 {
-  class HashKey;
+  namespace hash
+  {
+    class HashKey;
+  }
   namespace search
   {
     class SimpleHashTable;

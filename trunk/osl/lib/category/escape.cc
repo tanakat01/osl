@@ -6,9 +6,9 @@
 #include "osl/move_generator/escape.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
-#include "osl/pieceEval.h"
-#include "osl/moveLogProbVector.h"
-#include "osl/simpleState.tcc"
+#include "osl/eval/pieceEval.h"
+#include "osl/container/moveLogProbVector.h"
+#include "osl/state/simpleState.tcc"
 #include <string>
 
 namespace osl

@@ -7,11 +7,11 @@
 #include "osl/checkmate/checkHashTable.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
-#include "osl/numEffectState.h"
-#include "osl/hashEffectState.h"
-#include "osl/moveVector.h"
-#include "osl/effectUtil.h"
-#include "osl/applyMove.h"
+#include "osl/state/numEffectState.h"
+#include "osl/state/hashEffectState.h"
+#include "osl/container/moveVector.h"
+#include "osl/effect_util/effectUtil.h"
+#include "osl/apply_move/applyMove.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <string>
@@ -162,7 +162,7 @@ void PawnDropCheckmateTest::testFile(const std::string& filename)
 
     const Position target = state.getKingPosition(alt(turn));
     const Position drop_to 
-      = Direction_Table.nextPosition(turn, target, D);
+      = Board_Table.nextPosition(turn, target, D);
     if (! drop_to.isOnBoard())
       continue;
     const Move m = Move(drop_to, PAWN, turn);

@@ -1,4 +1,4 @@
-#include "osl/bitXmask.h"
+#include "osl/container/bitXmask.h"
 #include <iomanip>
 #include <iostream>
 #include <cppunit/TestCase.h>

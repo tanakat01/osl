@@ -1,9 +1,9 @@
-#include "osl/liberty8.h"
-#include "osl/simpleState.h"
-#include "osl/numEffectState.h"
+#include "osl/effect/liberty8.h"
+#include "osl/state/simpleState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
-#include "osl/applyMove.h"
+#include "osl/apply_move/applyMove.h"
 #include <fstream>
 #include <iostream>
 #include <cppunit/TestCase.h>
@@ -25,6 +25,7 @@ class liberty8Test : public CppUnit::TestFixture {
 
 using namespace osl;
 using namespace osl::record;
+using namespace osl::effect;
 extern bool isShortTest;
 
 CPPUNIT_TEST_SUITE_REGISTRATION(liberty8Test);
@@ -251,7 +252,7 @@ static void checkKingLiberty8(State const& state, const State2& state2)
   CPPUNIT_ASSERT_EQUAL(liberty.getMask(), liberty2.getMask());
   for(int i=0;i<8;i++){
     Direction dir=static_cast<Direction>(i);
-    Position to=kingPosition-Direction_Table.getOffset<P>(dir);
+    Position to=kingPosition-Board_Table.getOffset<P>(dir);
     if (state.getPieceAt(to).template canMoveOn<P>()
 	&& (!state.template 
 	    hasEffectByWithRemove<PlayerTraits<P>::opponent>(to,kingPosition)))

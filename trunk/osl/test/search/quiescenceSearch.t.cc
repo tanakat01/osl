@@ -3,7 +3,7 @@
 #include "osl/search/quiescenceSearch.h"
 #include "osl/search/quiescenceSearch.tcc"
 #include "osl/search/simpleHashTable.h"
-#include "osl/hashEffectState.h"
+#include "osl/state/hashEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/record/record.h"
 #include "osl/record/csaRecord.h"
@@ -54,6 +54,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(QuiescenceSearchTest);
 
 using namespace osl;
 using namespace osl::search;
+using namespace osl::eval;
 extern bool isShortTest;
 
 typedef HashEffectState state_t;
@@ -749,7 +750,7 @@ bool QuiescenceSearchTest::betterThan(const char *l, const char *r)
     value_r = searcher.staticValueWithThreat(ev);
   }
   // std::cerr << value_l << " > " << value_r << "\n";
-  return ::osl::betterThan(state_l.getTurn(), value_l, value_r);
+  return eval::betterThan(state_l.getTurn(), value_l, value_r);
 }
 
 void QuiescenceSearchTest::testCompare()

@@ -8,8 +8,8 @@
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/timeControl.h"
-#include "osl/compositEvalHashEffectState.h"
-#include "osl/evalHashEffectState.h"
+#include "osl/state/compositEvalHashEffectState.h"
+#include "osl/state/evalHashEffectState.h"
 #include "osl/category/standardMoveGenerator.h"
 
 osl::game_playing::

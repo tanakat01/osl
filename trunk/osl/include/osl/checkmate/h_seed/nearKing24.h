@@ -4,9 +4,9 @@
 #define CHECKMATE_H_SEED_NEARKING24
 
 #include "osl/checkmate/h_seed/features.h"
-#include "osl/numEffectState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/pieceStand.h"
-#include "osl/carray.h"
+#include "osl/misc/carray.h"
 #include <iosfwd>
 
 namespace osl

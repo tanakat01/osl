@@ -4,7 +4,7 @@
 #define _SLOWEVAL_H
 
 #include "osl/checkmate/h_seed/features.h"
-#include "osl/numEffectState.h"
+#include "osl/state/numEffectState.h"
 #include <boost/scoped_ptr.hpp>
 
 namespace osl

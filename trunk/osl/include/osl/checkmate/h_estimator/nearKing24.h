@@ -5,10 +5,10 @@
 
 #include "osl/checkmate/h_seed/nearKing24.h"
 #include "osl/stat/sparseInstance.h"
-#include "osl/numEffectState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/pieceStand.h"
-#include "osl/pieceEval.h"
-#include "osl/carray.h"
+#include "osl/eval/pieceEval.h"
+#include "osl/misc/carray.h"
 #include <iosfwd>
 
 namespace osl

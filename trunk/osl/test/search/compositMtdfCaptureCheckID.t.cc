@@ -1,12 +1,12 @@
 #include "endGameState.h"
-#include "osl/search/mtdf.h"
+#include "osl/state/search/mtdf.h"
 #include "osl/search/mtdf.tcc"
 #include "osl/search/searchRecorder.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/tableAnalyzer.h"
 #include "osl/category/standardMoveGenerator.h"
 #include "osl/record/csaString.h"
-#include "osl/compositEvalHashEffectState.h"
+#include "osl/state/compositEvalHashEffectState.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

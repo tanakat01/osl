@@ -5,8 +5,8 @@
 
 #include "osl/checkmate/h_seed/nearKing24.h"
 #include "osl/stat/sparseInstance.h"
-#include "osl/numEffectState.h"
-#include "osl/carray.h"
+#include "osl/state/numEffectState.h"
+#include "osl/misc/carray.h"
 
 namespace osl
 {

@@ -4,14 +4,14 @@
 #define _RepetitionCounter_H
 
 #include "osl/move.h"
-#include "osl/hashEffectState.h"
+#include "osl/state/hashEffectState.h"
 #include "osl/stl/slist.h"
 #include "osl/stl/vector.h"
+#include "osl/sennichite.h"
 #include <boost/scoped_ptr.hpp>
 #include <iosfwd>
 namespace osl
 {
-  enum Sennichite { NORMAL, DRAW, BLACK_LOSE, WHITE_LOSE };
   class RepetitionCounter;
   bool operator==(const RepetitionCounter& l, const RepetitionCounter& r);
   /**
@@ -39,20 +39,20 @@ namespace osl
      */
     void push(const HashEffectState& state, Move move);
     void pop(Player last_turn, HashKey last_key);
-    Sennichite isSennichite(const HashEffectState& state, Move move) const;
+    Sennichite::Result isSennichite(const HashEffectState& state, Move move) const;
     /**
      * このまま同形を繰り返したらどの結果になるかを返す
      */
-    Sennichite isAlmostSennichite(const HashKey& key) const
+    Sennichite::Result isAlmostSennichite(const HashKey& key) const
     {
       const int first_move = getFirstMove(key);
       assert(first_move >= 0);
       const int duration = (order - first_move) / 2;
       if (black_continuous_check.back() >= duration)
-	return BLACK_LOSE;
+	return Sennichite::BLACK_LOSE;
       if (white_continuous_check.back() >= duration)
-	return WHITE_LOSE;
-      return DRAW;
+	return Sennichite::WHITE_LOSE;
+      return Sennichite::DRAW;
     }    
     unsigned int countRepetition(const HashKey&) const;
     list_t getRepetitions(const HashKey&) const;

@@ -3,7 +3,7 @@
 #ifndef _PROBTABLE_H
 #define _PROBTABLE_H
 
-#include "osl/carray.h"
+#include "osl/misc/carray.h"
 namespace osl
 {
   namespace category

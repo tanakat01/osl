@@ -3,7 +3,7 @@
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/checkmate/dualCheckmateSearcher.tcc"
 #include "osl/checkmate/dominanceTable.h"
-#include "osl/hashEffectState.h"
+#include "osl/state/hashEffectState.h"
 
 namespace osl
 {

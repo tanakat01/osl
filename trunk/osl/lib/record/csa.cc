@@ -1,6 +1,6 @@
 #include "osl/record/csa.h"
 #include "osl/record/csaIOError.h"
-#include "osl/simpleState.h"
+#include "osl/state/simpleState.h"
 #include "osl/pieceTable.h"
 #include <iostream>
 #include <stdexcept>

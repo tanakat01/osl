@@ -2,7 +2,7 @@
  */
 #ifndef _STORE_PTYPEO_POSITION_H
 #define _STORE_PTYPEO_POSITION_H
-#include "osl/ptypeOPositionVector.h"
+#include "osl/container/ptypeOPositionVector.h"
 namespace osl
 {
   namespace effect_action
@@ -12,9 +12,9 @@ namespace osl
      */
     struct StorePtypeOPosition
     {
-      PtypeOPositionVector *out;
+      container::PtypeOPositionVector *out;
       Position target;
-      StorePtypeOPosition(PtypeOPositionVector *s, Position t) 
+      StorePtypeOPosition(container::PtypeOPositionVector *s, Position t) 
 	: out(s), target(t)
       {
       }

@@ -1,7 +1,7 @@
 /* checkmateSearcherArrayTable.t.cc
  */
 #include "checkmateSearcherTest.h"
-#include "osl/hashEffectState.h"
+#include "osl/state/hashEffectState.h"
 #include "osl/checkmate/arrayCheckHashTable.h"
 
 typedef HashEffectState state_t;

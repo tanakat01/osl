@@ -1,7 +1,7 @@
 #include "osl/category/defense.h"
 #include "osl/category/categoryEnv.h"
 #include "osl/record/csaString.h"
-#include "osl/numEffectState.h"
+#include "osl/state/numEffectState.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

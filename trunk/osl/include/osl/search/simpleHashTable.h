@@ -3,7 +3,7 @@
 #ifndef _SIMPLE_HASHTABLE_H
 #define _SIMPLE_HASHTABLE_H
 
-#include "osl/generalSimpleHashTable.h"
+#include "osl/container/generalSimpleHashTable.h"
 
 namespace osl
 {
@@ -29,7 +29,7 @@ namespace osl
      * find, allocate で ポインタを返すため，要素を追加しても，既存の要素の
      * アドレスが変化しないデータ構造を用いる必要がある．
      */
-    class SimpleHashTable : private GeneralSimpleHashTable <SimpleHashRecord>
+    class SimpleHashTable : private container::GeneralSimpleHashTable <SimpleHashRecord>
     {
     private:
       int limit;

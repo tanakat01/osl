@@ -3,15 +3,19 @@
 #ifndef _GAMESTATE_H
 #define _GAMESTATE_H
 
-#include "osl/hashEffectState.h"
-
-// TODO: Sennichite¤À¤±Ê¬Î¥
-#include "osl/repetitionCounter.h"
+#include "osl/state/hashEffectState.h"
+#include "osl/sennichite.h"
 #include <boost/scoped_ptr.hpp>
 namespace osl
 {
-  class SimpleState;
-  class MoveStack;
+  namespace state
+  {
+    class SimpleState;
+  }
+  namespace container
+  {
+    class MoveStack;
+  }
   namespace game_playing
   {
     /**
@@ -26,11 +30,11 @@ namespace osl
       explicit GameState(const SimpleState& initial_state);
       ~GameState();
 
-      Sennichite pushMove(Move m);
+      Sennichite::Result pushMove(Move m);
       void popMove();
 
       const HashEffectState& state() const;
-      const MoveStack& moveHistory() const;
+      const container::MoveStack& moveHistory() const;
       int moves() const;
       int ply() const { return moves() / 2 + 1; }
     };

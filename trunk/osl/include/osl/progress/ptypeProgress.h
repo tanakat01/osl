@@ -4,8 +4,8 @@
 #define PROGRESS_PTYPE_PROGRESS_H
 
 #include "osl/ptype.h"
-#include "osl/simpleState.h"
-#include "osl/carray.h"
+#include "osl/state/simpleState.h"
+#include "osl/misc/carray.h"
 #include <iosfwd>
 namespace osl
 {

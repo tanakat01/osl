@@ -2,11 +2,11 @@
  */
 #include "osl/category/defense.h"
 #include "osl/category/categoryEnv.h"
-#include "osl/pieceEval.h"
-#include "osl/effectUtil.h"
-#include "osl/effectUtil.tcc"
-#include "osl/moveStack.h"
-#include "osl/simpleState.tcc"
+#include "osl/eval/pieceEval.h"
+#include "osl/effect_util/effectUtil.h"
+#include "osl/effect_util/effectUtil.tcc"
+#include "osl/container/moveStack.h"
+#include "osl/state/simpleState.tcc"
 
 namespace osl
 {
@@ -54,7 +54,7 @@ struct osl::category::AddSupport::Test
     const bool supported = state->hasEffectBy(turn, pos);
     if ((! this->supported) && supported)
       return;
-    const int targetVal = Ptype_Eval_Table.getVal(target.ptype());
+    const int targetVal = eval::Ptype_Eval_Table.getVal(target.ptype());
     if (((! supported) && this->supported)
 	|| (targetVal > value))
     {

@@ -7,9 +7,9 @@
 #include "osl/record/record.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
-#include "osl/moveVector.h"
-#include "osl/numEffectState.h"
-#include "osl/applyMove.h"
+#include "osl/container/moveVector.h"
+#include "osl/state/numEffectState.h"
+#include "osl/apply_move/applyMove.h"
 typedef osl::NumEffectState test_state_t;
 
 #include <iostream>

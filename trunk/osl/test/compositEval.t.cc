@@ -1,11 +1,11 @@
 /* compositEvalTest.cc
  */
 #include "recursiveDoUndoMove.h"
-#include "osl/compositEval.h"
-#include "osl/compositEvalHashEffectState.h"
+#include "osl/eval/compositEval.h"
+#include "osl/state/compositEvalHashEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
-#include "osl/doUndoMoveLock.h"
+#include "osl/apply_move/doUndoMoveLock.h"
 #include "doUndoMoveLockTest.h"
 
 #include <cppunit/TestCase.h>
@@ -30,6 +30,7 @@ public:
 CPPUNIT_TEST_SUITE_REGISTRATION(compositEvalTest);
 
 using namespace osl;
+using namespace osl::eval;
 
 void compositEvalTest::testLoad()
 {

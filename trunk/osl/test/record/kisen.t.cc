@@ -1,5 +1,5 @@
 #include "kisenTest.h"
-#include "osl/applyMove.h"
+#include "osl/apply_move/applyMove.h"
 #include <iostream>
 #include <iterator>
 using namespace osl;

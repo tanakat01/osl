@@ -1,8 +1,8 @@
 #ifndef _PD_NTESUKI_TABLE_H
 #define _PD_NTESUKI_TABLE_H
-#include "osl/generalSimpleHashTable.h"
 #include "osl/ntesuki/pdNtesukiRecord.h"
-#include "osl/carray.h"
+#include "osl/container/generalSimpleHashTable.h"
+#include "osl/misc/carray.h"
 #include "osl/stl/hash_set.h"
 #include "osl/pathEncoding.h"
 

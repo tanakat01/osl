@@ -5,8 +5,8 @@
 
 #include "osl/category/categoryTraits.h"
 #include "osl/category/categoryEnv.h"
-#include "osl/moveStack.h"
-#include "osl/moveVector.h"
+#include "osl/container/moveStack.h"
+#include "osl/container/moveVector.h"
 namespace osl
 {
   namespace category
@@ -26,7 +26,7 @@ namespace osl
 	return move.isDrop()
 	  && (move.ptype() == PAWN)
 	  && (lastMove.capturePtype() == PAWN)
-	  && (Direction_Table.nextPosition(move.player(), move.to() ,U)
+	  && (Board_Table.nextPosition(move.player(), move.to() ,U)
 	      == lastMove.to());
       }
       static void generate(const CategoryEnv& env, MoveVector& moves)
@@ -40,7 +40,7 @@ namespace osl
 	if (! env.state->hasPieceOnStand(P, PAWN))
 	  return;
 	const Position to
-	  = Direction_Table.nextPosition(alt(P), lastMove.to(), U);
+	  = Board_Table.nextPosition(alt(P), lastMove.to(), U);
 	if (env.state->getPieceAt(to) != Piece::EMPTY())
 	  return;
 	moves.push_back(Move(to, PAWN, P));
@@ -195,9 +195,9 @@ namespace osl
 	const Player P = move.player();
 	return move.isDrop()
 	  && (move.ptype() == PAWN)
-	  && Direction_Table.nextPosition(P,move.to(),U).canPromote(P)
+	  && Board_Table.nextPosition(P,move.to(),U).canPromote(P)
 	  && (lastMove.capturePtype() == PAWN)
-	  && (Direction_Table.nextPosition(alt(P),lastMove.from(),U)
+	  && (Board_Table.nextPosition(alt(P),lastMove.from(),U)
 	      == lastMove.to())
 	  && (move.to() == lastMove.from());
       }
@@ -209,10 +209,10 @@ namespace osl
 	const Player P = env.state->getTurn();
 	const Position to = lastMove.from();
 	if ((lastMove.capturePtype() == PAWN)
-	    && (Direction_Table.nextPosition(alt(P),lastMove.from(),U)
+	    && (Board_Table.nextPosition(alt(P),lastMove.from(),U)
 		== lastMove.to())
-	    && Direction_Table.nextPosition(P, to, U).isOnBoard()
-	    && Direction_Table.nextPosition(P, to, U).canPromote(P)
+	    && Board_Table.nextPosition(P, to, U).isOnBoard()
+	    && Board_Table.nextPosition(P, to, U).canPromote(P)
 	    && env.state->hasPieceOnStand(P, PAWN)
 	    && (env.state->getPieceOnBoard(to) == Piece::EMPTY())
 	    && (Ptype_Table.canDropTo(P, PAWN, to)))
@@ -241,9 +241,9 @@ namespace osl
 	    && (move.ptype() == PAWN)
 	    && (lastMove.ptype() == PAWN))
 	{
-	  const Position focus = Direction_Table.nextPosition(P,move.to(),U);
+	  const Position focus = Board_Table.nextPosition(P,move.to(),U);
 	  return focus.canPromote(alt(P))
-	    && (Direction_Table.nextPosition(P,focus,U)
+	    && (Board_Table.nextPosition(P,focus,U)
 		== lastMove.to());
 	}
 	return false;
@@ -257,11 +257,11 @@ namespace osl
 	if (lastMove.ptype() == PAWN)
 	{
 	  const Position focus = 
-	    Direction_Table.nextPosition(alt(P),lastMove.to(),U);
+	    Board_Table.nextPosition(alt(P),lastMove.to(),U);
 	  if (focus.canPromote(alt(P)))
 	  {
 	    const Position target =
-	      Direction_Table.nextPosition(alt(P),focus,U);
+	      Board_Table.nextPosition(alt(P),focus,U);
 	    if ((env.state->getPieceAt(target) == Piece::EMPTY()) // はみ出す可能性
 		&& env.state->hasPieceOnStand(P, PAWN)
 		&& (! env.state->isPawnMaskSet(P, target.x())))

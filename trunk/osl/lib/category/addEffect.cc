@@ -6,7 +6,7 @@
 #include "osl/move_action/store.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
-#include "osl/pieceEval.h"
+#include "osl/eval/pieceEval.h"
 
 namespace osl
 {
@@ -18,7 +18,7 @@ namespace osl
 }
 
 const int osl::category::AddEffectToLastMove::pieceValueLimit
-= -PtypeEvalTraits<PAWN>::val*2;
+= -eval::PtypeEvalTraits<PAWN>::val*2;
 
 void osl::category::AddEffectToLastMove::
 generate(const CategoryEnv& env, MoveLogProbVector& out, int *indices)

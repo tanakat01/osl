@@ -2,7 +2,7 @@
  */
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/simpleHashRecord.h"
-#include "osl/generalSimpleHashTable.tcc"
+#include "osl/container/generalSimpleHashTable.tcc"
 #include <iostream>
 
 namespace osl

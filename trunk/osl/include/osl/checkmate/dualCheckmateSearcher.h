@@ -13,7 +13,7 @@
 #  include "osl/checkmate/analyzer/checkTableAnalyzer.h"
 #endif
 
-#include "osl/carray.h"
+#include "osl/misc/carray.h"
 #include <cassert>
 /** ORACLE を最初に試す */
 #define USE_ORACLE

@@ -1,8 +1,8 @@
 #include "osl/game_playing/winCountTracer.h"
 #include "osl/record/openingBook.h"
 #include "osl/record/psn.h"
-#include "osl/simpleState.h"
-#include "osl/applyMove.h"
+#include "osl/state/simpleState.h"
+#include "osl/apply_move/applyMove.h"
 
 #include <iostream>
 

@@ -3,7 +3,7 @@
 
 #include "osl/record/record.h"
 #include "osl/position.h"
-#include "osl/carray.h"
+#include "osl/misc/carray.h"
 #include <string>
 #include <iosfwd>
 #include <fstream>

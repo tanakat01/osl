@@ -7,7 +7,10 @@
 #include <iosfwd>
 namespace osl
 {
-  class SimpleState;
+  namespace state
+  {
+    class SimpleState;
+  }
   namespace record
   {
     /**
@@ -18,7 +21,7 @@ namespace osl
     {
       struct CsaIOError;
 
-      const Move strToMove(const std::string& s,const SimpleState& st);
+      const Move strToMove(const std::string& s,const state::SimpleState& st);
       Player charToPlayer(char c);
       const Position strToPos(const std::string& s);
       Ptype strToPtype(const std::string& s);

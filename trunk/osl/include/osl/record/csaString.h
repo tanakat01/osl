@@ -1,7 +1,7 @@
 #ifndef _CSA_STRING_H
 #define _CSA_STRING_H
 
-#include "osl/simpleState.h"
+#include "osl/state/simpleState.h"
 
 #include <boost/scoped_ptr.hpp>
 #include <iosfwd>

@@ -5,13 +5,13 @@
 #include "fixedProbabilityMovesTest.h"
 #include "osl/fixedProbabilityMoves.h"
 #include "osl/moveLogProb.h"
-#include "osl/moveLogProbVector.h"
+#include "osl/container/moveLogProbVector.h"
 #include "osl/generateAllMoves.h"
 #include "osl/csaString.h"
-#include "osl/simpleHashState.h"
+#include "osl/state/simpleHashState.h"
 #include "osl/eval.tcc"
 #include "osl/storeMoveAction.h"
-#include "osl/moveVector.h"
+#include "osl/container/moveVector.h"
 
 CPPUNIT_TEST_SUITE_REGISTRATION(fixedProbabilityMovesTest);
 

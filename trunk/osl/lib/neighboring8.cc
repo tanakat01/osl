@@ -24,7 +24,7 @@ Table::init(const Player player)
       const Direction direction = static_cast<Direction>(d);
       if (! (mask & (1<<direction)))
 	continue;
-      const Offset offset = Direction_Table.getOffset(player, direction);
+      const Offset offset = Board_Table.getOffset(player, direction);
       if (offset.zero())
       {
 	std::cerr << player << " " << direction << "\n";

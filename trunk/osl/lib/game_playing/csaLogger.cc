@@ -2,7 +2,7 @@
  */
 #include "osl/game_playing/csaLogger.h"
 #include "osl/game_playing/timeKeeper.h"
-#include "osl/simpleState.h"
+#include "osl/state/simpleState.h"
 #include "osl/record/csa.h"
 #include <iostream>
 
@@ -18,7 +18,7 @@ CsaLogger::~CsaLogger()
 
 void osl::game_playing::
 CsaLogger::init(const char *black, const char *white,
-		const SimpleState& state)
+		const state::SimpleState& state)
 {
   output << "N+" << black << std::endl
 	 << "N-" << white << std::endl;

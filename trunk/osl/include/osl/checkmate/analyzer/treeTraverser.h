@@ -9,7 +9,10 @@
 namespace osl
 {
   class PathEncoding;
-  class HashKey;
+  namespace hash
+  {
+    class HashKey;
+  }
   namespace checkmate
   {
     class CheckHashRecord;

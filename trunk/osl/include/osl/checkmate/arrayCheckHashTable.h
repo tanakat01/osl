@@ -5,7 +5,7 @@
 
 #include "osl/checkmate/sameBoardList.h"
 #include "osl/checkmate/twinTable.h"
-#include "osl/hashKey.h"
+#include "osl/hash/hashKey.h"
 #include <boost/scoped_array.hpp>
 #include <cassert>
 
@@ -27,7 +27,7 @@ namespace osl
     {
       struct BoardEntry
       {
-	BoardKey board_key;
+	hash::BoardKey board_key;
 	SameBoardList colleagues;
 	void setKey(const HashKey& key)
 	{

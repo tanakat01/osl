@@ -1,7 +1,7 @@
 #include "osl/move_generator/addEffect.h"
 #include "osl/move_generator/addEffect.tcc"
 #include "osl/move_action/store.h"
-#include "osl/numEffectState.h"
+#include "osl/state/numEffectState.h"
 #ifdef RELEASE
 #include "osl/move_generator/open.tcc"
 #endif

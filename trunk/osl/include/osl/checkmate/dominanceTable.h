@@ -9,7 +9,10 @@
 
 namespace osl
 {
-  class HashKey;
+  namespace hash
+  {
+    class HashKey;
+  }
   class PathEncoding;
   class PieceStand;
   namespace checkmate
@@ -26,6 +29,8 @@ namespace osl
       const Player attacker;
       boost::scoped_ptr<CheckHashRecord> rootNode;
     public:
+      typedef hash::HashKey HashKey;
+
       explicit DominanceTable(Player attacker);
       ~DominanceTable();
 

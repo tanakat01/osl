@@ -66,7 +66,7 @@ namespace osl
 	const Position opKingPosition =
 	  env.state->getKingPosition(alt(env.state->getTurn()));
 	return approaching(from, to, opKingPosition)
-	  || (Direction_Table.nextPosition(move.player(), from, D) == to);
+	  || (Board_Table.nextPosition(move.player(), from, D) == to);
       }
       /** 相手玉に近付いているかどうか */
       static bool approaching(Position from, Position to, Position target)

@@ -1,15 +1,15 @@
 #include "osl/ptype.h"
 #include "osl/direction.h"
-#include "osl/liberty8Table.h"
+#include "osl/effect/liberty8Table.h"
 #include "osl/pieceTable.h"
-#include "osl/pieceEval.h"
-#include "osl/hash.h"
+#include "osl/eval/pieceEval.h"
+#include "osl/hash/hashKey.h"
 
-#include "osl/addEffectTable.h"
-#include "osl/piecePairEval.h"
+#include "osl/move_generator/addEffectTable.h"
+#include "osl/eval/piecePairEval.h"
 #include "osl/progress/ptypeProgress.h"
 #include "osl/pathEncoding.h"
-#include "osl/moveSignature.h"
+#include "osl/effect/moveSignature.h"
 
 #include "osl/centering3x3.h"
 #include "osl/neighboring8.h"
@@ -22,7 +22,7 @@ namespace osl
     0,4,4,4,3,2,1,0,0,0
   };
 
-  const CArray<Offset,DIRECTION_SIZE> DirectionTable::offsets = { {
+  const CArray<Offset,DIRECTION_SIZE> BoardTable::offsets = { {
     DirectionTraits<static_cast<Direction>(0)>::blackOffset(),
     DirectionTraits<static_cast<Direction>(1)>::blackOffset(),
     DirectionTraits<static_cast<Direction>(2)>::blackOffset(),
@@ -42,7 +42,7 @@ namespace osl
     DirectionTraits<static_cast<Direction>(16)>::blackOffset(),
     DirectionTraits<static_cast<Direction>(17)>::blackOffset()
   } };
-  const CArray<int,DIRECTION_SIZE> DirectionTable::dxs = { {
+  const CArray<int,DIRECTION_SIZE> BoardTable::dxs = { {
     DirectionTraits<static_cast<Direction>(0)>::blackDx,
     DirectionTraits<static_cast<Direction>(1)>::blackDx,
     DirectionTraits<static_cast<Direction>(2)>::blackDx,
@@ -62,7 +62,7 @@ namespace osl
     DirectionTraits<static_cast<Direction>(16)>::blackDx,
     DirectionTraits<static_cast<Direction>(17)>::blackDx
   } };
-  const CArray<int,DIRECTION_SIZE> DirectionTable::dys = { {
+  const CArray<int,DIRECTION_SIZE> BoardTable::dys = { {
     DirectionTraits<static_cast<Direction>(0)>::blackDy,
     DirectionTraits<static_cast<Direction>(1)>::blackDy,
     DirectionTraits<static_cast<Direction>(2)>::blackDy,
@@ -87,20 +87,20 @@ namespace osl
 namespace osl
 {
   const PieceTable Piece_Table;
-  const DirectionTable Direction_Table;
-  // PtypeTable depends on DirectionTable
+  const BoardTable Board_Table;
+  // PtypeTable depends on BoardTable
   const PtypeTable Ptype_Table;
-  // DirectionTable, PtypeTable -> Liberty8Table
-  const Liberty8Table Liberty8_Table;
+  // BoardTable, PtypeTable -> Liberty8Table
+  const effect::Liberty8Table effect::Liberty8_Table;
 
-  const PtypeEvalTable Ptype_Eval_Table;
-  const HashGenTable Hash_Gen_Table;
-  // PtypeTable, DirectionTable -> AddEffectTable
-  const AddEffectTable Add_Effect_Table;
+  const eval::PtypeEvalTable eval::Ptype_Eval_Table;
+  const hash::HashGenTable hash::Hash_Gen_Table;
+  // PtypeTable, BoardTable -> AddEffectTable
+  const move_generator::AddEffectTable move_generator::Add_Effect_Table;
 
-  const MoveSignatureTable Move_Signature_Table;
+  const effect::MoveSignatureTable effect::Move_Signature_Table;
   const PathEncodingTable Path_Encoding_Table;
-  const PiecePairEvalTable Piece_Pair_Eval_Table;
+  const eval::PiecePairEvalTable eval::Piece_Pair_Eval_Table;
   const progress::PtypeProgressTable progress::Ptype_Progress_Table;
 
   const Centering3x3::Table Centering3x3::table;

@@ -1,7 +1,7 @@
 #ifndef _SPARSEINSTANCE_H
 #define _SPARSEINSTANCE_H
 #include "osl/stl/vector.h"
-#include "osl/fixedCapacityVector.h"
+#include "osl/misc/fixedCapacityVector.h"
 #include <iosfwd>
 namespace osl
 {

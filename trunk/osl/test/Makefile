@@ -34,9 +34,9 @@ update-lib:
 	cd $(OSL_HOME)/lib; $(MAKE)
 
 BOARD_OBJS = board.t.o ptype.t.o mask.t.o \
-	moveSorter.t.o player.t.o piece.t.o \
+	player.t.o piece.t.o \
 	pieceMask.t.o centering3x3.t.o neighboring8.t.o \
-	kanjiPrint.t.o fixedCapacityVector.t.o compositEval.t.o  \
+	fixedCapacityVector.t.o compositEval.t.o  \
 	piecePairEval.t.o \
 	eval.t.o pieceEval.t.o pawnMaskState.t.o bitXmask.t.o hash.t.o \
 	boardKey.t.o \
@@ -46,14 +46,13 @@ BOARD_OBJS = board.t.o ptype.t.o mask.t.o \
 	moveOrder.t.o \
 	ptypeList.t.o moveStack.t.o effectUtil.t.o moveSignature.t.o \
 	liberty8.t.o pathEncoding.t.o moveLogProbVector.t.o \
-	repetitionCounter.t.o \
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
 	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
 	$(patsubst %.o,move_classifier/%.o,$(MOVE_CLASSIFIER_OBJS)) \
 	$(patsubst %.o,move_order/%.o,$(MOVE_ORDER_OBJS)) \
 	move_action/safeFilter.t.o \
 	$(patsubst %.o,utility/%.o,$(UTILITY_OBJS)) 
-RECORD_OBJS = csa.t.o record.t.o kisen.t.o psn.t.o
+RECORD_OBJS = csa.t.o record.t.o kisen.t.o psn.t.o kanjiPrint.t.o 
 MOVE_GENERATOR_OBJS = allMoves.t.o addEffect.t.o capture.t.o \
   escapeMoves.t.o promote.t.o # addEffectWithoutEffect.t.o   
 MOVE_CLASSIFIER_OBJS = check.t.o kingOpenMove.t.o safeMove.t.o \
@@ -62,7 +61,7 @@ MOVE_ORDER_OBJS = promotion.t.o cheapPtype.t.o
 UTILITY_OBJS = pin.t.o additionalEffect.t.o unblockableCheck.t.o
 
 SEARCH_OBJS = mtdf.t.o problems.o simpleHashRecord.t.o \
-	searchRecorder.t.o simpleHashTable.t.o \
+	searchRecorder.t.o simpleHashTable.t.o moveSorter.t.o \
 	mtdfSimpleHashTable.t.o mtdfIterativeDeepening.t.o \
 	mtdfCaptureCheckID.t.o mtdfdebug.o \
 	quiescenceSearch.t.o quiescenceRecord.t.o \
@@ -81,14 +80,15 @@ CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
 NTESUKI_OBJS = idNtesukiResult.t.o idNtesukiRecord.t.o idNtesukiTable.t.o \
         pdNtesukiResult.t.o pdNtesukiRecord.t.o pdNtesukiTable.t.o \
 	idntesuki.t.o dfpnntesuki.t.o dfpnntesukiNopass.t.o ntesukiMoveGenerator.t.o
-GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o gnuShogiClient.t.o
+GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
+	gnuShogiClient.t.o repetitionCounter.t.o
 
 # hashBoardEffectCheckmate.t.o
 CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
 	standardMoveGenerator.t.o defense.t.o
 OPENING_OBJS = openingBook.t.o
 
-MISC_OBJS = alarm.t.o
+MISC_OBJS = misc/alarm.t.o
 
 # qualified objects
 Q_SEARCH_OBJS = $(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \

@@ -2,8 +2,8 @@
  */
 
 #include "osl/progress/ptypeProgress.h"
-#include "osl/applyMove.h"
-#include "osl/pawnMaskState.h"
+#include "osl/apply_move/applyMove.h"
+#include "osl/state/pawnMaskState.h"
 #include "osl/record/csaRecord.h"
 
 #include <cppunit/TestCase.h>

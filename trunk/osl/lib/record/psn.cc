@@ -1,7 +1,7 @@
 /* psn.cc
  */
 #include "osl/record/psn.h"
-#include "osl/simpleState.h"
+#include "osl/state/simpleState.h"
 
 const std::string osl::record::psn::
 show(Position pos)

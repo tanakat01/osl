@@ -1,6 +1,6 @@
 #include "osl/piece.h"
 #include "osl/pieceTable.h"
-#include "osl/pieceMask.h"
+#include "osl/container/pieceMask.h"
 #include "osl/misc/slowBsf.h"
 
 #include <iomanip>

@@ -1,7 +1,7 @@
 /* ptypeTable.cc
  */
 #include "osl/ptypeTable.h"
-#include "osl/directionTable.h"
+#include "osl/boardTable.h"
 
 osl::PtypeTable::PtypeTable()
 {
@@ -84,8 +84,8 @@ void osl::PtypeTable::init()
       Direction dir=static_cast<Direction>(j);
 
       if((moveMasks[ptype]&(1<<dir))!=0){
-	int dx=Direction_Table.getDxForBlack(dir);
-	int dy=Direction_Table.getDyForBlack(dir);
+	int dx=Board_Table.getDxForBlack(dir);
+	int dy=Board_Table.getDyForBlack(dir);
 	Offset32 offset32=Offset32(dx,dy);
 	Offset offset=newOffset(dx,dy);
 	if(isLong(dir)){

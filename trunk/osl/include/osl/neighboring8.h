@@ -3,7 +3,7 @@
 #ifndef _NEIGHBORING8_H
 #define _NEIGHBORING8_H
 
-#include "osl/simpleState.h"
+#include "osl/state/simpleState.h"
 #include "osl/direction.h"
 
 namespace osl
@@ -56,7 +56,7 @@ namespace osl
 				PtypeO ptypeo, Position from, 
 				Position target, Direction d)
     {
-      target += Direction_Table.getOffsetForBlack(d); // 8 近傍全て試すなら手番による符合変換は不要
+      target += Board_Table.getOffsetForBlack(d); // 8 近傍全て試すなら手番による符合変換は不要
       return target.isOnBoard()
 	&& state.hasEffectFromTo(ptypeo, from, target);
     }
@@ -92,7 +92,7 @@ namespace osl
     static bool isNeighboring8(Position from,Position to)
     {
       return (from != to)
-	&& (to == from+Direction_Table.getShortOffsetNotKnight(Offset32(to,from)));
+	&& (to == from+Board_Table.getShortOffsetNotKnight(Offset32(to,from)));
     }
   };
 

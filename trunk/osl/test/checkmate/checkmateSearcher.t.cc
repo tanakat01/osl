@@ -2,7 +2,7 @@
  */
 #include "checkmateSearcherTest.h"
 #include "osl/checkmate/simpleCheckHashTable.h"
-#include "osl/hashEffectState.h"
+#include "osl/state/hashEffectState.h"
 typedef osl::HashEffectState state_t;
 
 #ifdef __APPLE__

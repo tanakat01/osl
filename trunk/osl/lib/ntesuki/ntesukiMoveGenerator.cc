@@ -1,7 +1,7 @@
 /* ntesukiMoveGenerator.cc
  */
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
-#include "osl/numEffectState.h"
+#include "osl/state/numEffectState.h"
 #include <iostream>
 
 osl::ntesuki::

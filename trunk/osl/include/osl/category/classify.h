@@ -9,9 +9,13 @@
 
 namespace osl
 {
-  class MoveLogProbVector;
+  namespace container
+  {
+    class MoveLogProbVector;
+  }
   namespace category
   {
+    using container::MoveLogProbVector;
     /**
      * 一度全ての指手を作ってから分類する
      */

@@ -3,7 +3,7 @@
 #include "osl/search/searchRecorder.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/record/csaString.h"
-#include "osl/evalHashEffectState.h"
+#include "osl/state/evalHashEffectState.h"
 #include "osl/category/fWMoveGen.h"
 #include "osl/moveLogProb.h"
 #include <cppunit/TestCase.h>

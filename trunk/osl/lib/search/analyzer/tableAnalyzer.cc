@@ -6,12 +6,12 @@
 #include "osl/search/searchTable.h"
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
-#include "osl/moveVector.h"
-#include "osl/applyMove.h"
-#include "osl/evalCompareLarger.h"
-#include "osl/moveLogProb.h"
-#include "osl/doUndoMoveStack.h"
+#include "osl/apply_move/applyMove.h"
+#include "osl/apply_move/doUndoMoveStack.h"
+#include "osl/container/moveVector.h"
+#include "osl/eval/evalCompareLarger.h"
 #include "osl/record/csa.h"
+#include "osl/moveLogProb.h"
 #include <iostream>
 #include <iomanip>
 #include <map>
@@ -91,7 +91,7 @@ namespace osl
       };
       template <Player P>
       struct MoveMap 
-	: public std::multimap<int,MoveEntry,EvalCompareLarger<P> > 
+	: public std::multimap<int,MoveEntry,eval::EvalCompareLarger<P> > 
       {
       };
 

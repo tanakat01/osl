@@ -3,7 +3,7 @@
 #ifndef _NOADDEFFECTFILTER_H
 #define _NOADDEFFECTFILTER_H
 
-#include "osl/simpleState.h"
+#include "osl/state/simpleState.h"
 #include "osl/move_action/concept.h"
 namespace osl
 {

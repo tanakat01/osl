@@ -4,7 +4,7 @@
 #define _DOMINANCETABLETESTCOMMONS_H
 
 #include "osl/checkmate/checkHashRecord.h"
-#include "osl/hashEffectState.h"
+#include "osl/state/hashEffectState.h"
 #include "osl/record/csaString.h"
 
 #include <cppunit/TestCase.h>

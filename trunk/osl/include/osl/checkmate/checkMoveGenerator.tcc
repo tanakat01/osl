@@ -14,7 +14,7 @@
 #include "osl/move_action/checkFilter.h"
 #include "osl/move_classifier/check.h"
 #include "osl/move_classifier/moveAdaptor.h"
-#include "osl/moveVector.h"
+#include "osl/container/moveVector.h"
 #include <cassert>
 #include <iostream>
 

@@ -7,7 +7,10 @@
 #include <cstddef>
 namespace osl
 {
-  class HashKey;
+  namespace hash
+  {
+    class HashKey;
+  }
   class PathEncoding;
   namespace checkmate
   {
@@ -15,6 +18,7 @@ namespace osl
     class TwinTable;
     namespace analyzer
     {
+      using hash::HashKey;
       /**
        * µÍ¾­´ýÃµº÷¸å¤Î¥Æ¡¼¥Ö¥ë¤ÎÊ¬ÀÏ
        *

@@ -1,7 +1,7 @@
 /* psn.t.cc
  */
 #include "osl/record/psn.h"
-#include "osl/simpleState.h"
+#include "osl/state/simpleState.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 

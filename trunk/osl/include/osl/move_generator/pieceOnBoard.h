@@ -1,15 +1,10 @@
 #ifndef _GENERATE_PIECE_MOVES_H
 #define _GENERATE_PIECE_MOVES_H
+#include "osl/move_generator/promoteType.h"
 #include "osl/move_action/concept.h"
 #include "osl/misc/loki.h"
-#include "osl/player.h"
-#include "osl/ptype.h"
-#include "osl/position.h"
-#include "osl/direction.h"
-#include "osl/piece.h"
-#include "osl/promote.h"
-#include "osl/bitXmask.h"
-#include "osl/simpleState.h"
+#include "osl/container/bitXmask.h"
+#include "osl/state/simpleState.h"
 #include <boost/static_assert.hpp>
 
 namespace osl

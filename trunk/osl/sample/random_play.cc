@@ -1,11 +1,11 @@
 /* random_play.cc
  */
-#include "osl/numEffectState.h"
-#include "osl/effectUtil.h"
-#include "osl/moveVector.h"
-#include "osl/applyMove.h"
+#include "osl/state/numEffectState.h"
+#include "osl/effect_util/effectUtil.h"
+#include "osl/container/moveVector.h"
+#include "osl/apply_move/applyMove.h"
 #include "osl/record/csa.h"
-#include "osl/utility/legalMoves.h"
+#include "osl/move_generator/legalMoves.h"
 #include <boost/random/mersenne_twister.hpp>
 // #include <boost/random/uniform_int.hpp>
 #include <string>
@@ -56,7 +56,7 @@ int main()
   {
     // 自分の手を指す
     MoveVector moves;
-    utility::LegalMoves::generate(state, moves);
+    LegalMoves::generate(state, moves);
     if (moves.empty())
     {
       std::cerr << "make masita\n";

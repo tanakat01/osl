@@ -1,7 +1,7 @@
 #include "osl/move_generator/pieceOnBoard.h"
 #include "osl/move_generator/pieceOnBoard.tcc"
 #include "osl/move_action/store.h"
-#include "osl/simpleState.h"
+#include "osl/state/simpleState.h"
 
 namespace osl
 {

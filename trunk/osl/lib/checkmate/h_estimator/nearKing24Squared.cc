@@ -3,7 +3,7 @@
 #include "osl/checkmate/h_estimator/nearKing24Squared.h"
 #include "osl/checkmate/h_estimator/nearKing24.h"
 #include "osl/checkmate/h_estimator/callEstimate.h"
-#include "osl/applyMove.h"
+#include "osl/apply_move/applyMove.h"
 #include <iostream>
 #include <fstream>
 

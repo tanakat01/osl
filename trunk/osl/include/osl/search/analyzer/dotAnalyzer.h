@@ -9,7 +9,10 @@
 
 namespace osl
 {
-  class HashKey;
+  namespace hash
+  {
+    class HashKey;
+  }
   namespace search
   {
     class SimpleHashTable;
@@ -26,6 +29,8 @@ namespace osl
 	const SimpleHashTable& table;
 	boost::scoped_ptr<LogWriter> writer;
       public:
+	typedef hash::HashKey HashKey;
+
 	DotAnalyzer(const SimpleHashTable&, std::ostream&);
 	virtual ~DotAnalyzer();
 

@@ -6,9 +6,8 @@
 #include "osl/position.h"
 #include "osl/direction.h"
 #include "osl/piece.h"
-#include "osl/promote.h"
 #include "osl/move_action/concept.h"
-#include "osl/bitXmask.h"
+#include "osl/container/bitXmask.h"
 #include <boost/static_assert.hpp>
 
 namespace osl

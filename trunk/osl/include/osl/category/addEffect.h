@@ -6,11 +6,11 @@
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryTraits.h"
 #include "osl/category/ptypePtypeProbTable.h"
-#include "osl/carray.h"
-#include "osl/moveVector.h"
-#include "osl/moveLogProbVector.h"
-#include "osl/moveStack.h"
-#include "osl/effectUtil.h"
+#include "osl/misc/carray.h"
+#include "osl/container/moveVector.h"
+#include "osl/container/moveLogProbVector.h"
+#include "osl/container/moveStack.h"
+#include "osl/effect_util/effectUtil.h"
 #include <utility>
 
 namespace osl

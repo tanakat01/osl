@@ -3,7 +3,7 @@
 
 #include "osl/checkmate/checkMoveGenerator.h"
 #include "osl/checkmate/checkMoveGenerator.tcc"
-#include "osl/hashEffectState.h"
+#include "osl/state/hashEffectState.h"
 
 namespace osl
 {

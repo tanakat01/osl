@@ -4,10 +4,10 @@
 #include "osl/move_classifier/safeMove.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
-#include "osl/moveVector.h"
-#include "osl/numEffectState.h"
-#include "osl/doUndoMoveLock.h"
-#include "osl/applyMove.h"
+#include "osl/container/moveVector.h"
+#include "osl/state/numEffectState.h"
+#include "osl/apply_move/doUndoMoveLock.h"
+#include "osl/apply_move/applyMove.h"
 
 // typedef osl::SimpleState test_state_t;
 typedef osl::NumEffectState test_state_t;
@@ -77,11 +77,11 @@ void EscapeMovesTest::testBug()
   test_state_t eState(state);
   const Position kingPosition = Position(8,6);
   {
-    Liberty8<BLACK> liberty(eState, kingPosition);
+    effect::Liberty8<BLACK> liberty(eState, kingPosition);
     CPPUNIT_ASSERT_EQUAL(2, liberty.count());
   }
   {
-    Liberty8<BLACK> liberty(state, kingPosition);
+    effect::Liberty8<BLACK> liberty(state, kingPosition);
     CPPUNIT_ASSERT_EQUAL(2, liberty.count());
   }
   

@@ -1,6 +1,6 @@
 #ifndef _CHECKMATE_H_SEEED_FEATURES_H
 #define _CHECKMATE_H_SEEED_FEATURES_H
-#include "osl/numEffectState.h"
+#include "osl/state/numEffectState.h"
 #include <iosfwd>
 namespace osl
 {

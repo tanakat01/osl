@@ -4,7 +4,7 @@
 #define _KILLERMOVETABLE_H
 
 #include "osl/moveLogProb.h"
-#include "osl/carray.h"
+#include "osl/misc/carray.h"
 #include <cstddef>
 #include <cassert>
 namespace osl

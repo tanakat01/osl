@@ -1,5 +1,5 @@
 #include "osl/move_classifier/safeMove.h"
-#include "osl/numEffectState.h"
+#include "osl/state/numEffectState.h"
 namespace osl
 {
   // explicit template instantiation

@@ -2,8 +2,8 @@
  */
 #include "osl/checkmate/oraclePool.h"
 #include "osl/checkmate/checkHashRecord.h"
-#include "osl/simpleState.h"
-#include "osl/hashKeyEqual.h"
+#include "osl/state/simpleState.h"
+#include "osl/hash/hashKey.h"
 #include "osl/centering3x3.h"
 #include <algorithm>
 #include "osl/stl/hash_map.h"
@@ -30,10 +30,10 @@ struct osl::checkmate::OraclePool::Table
   template <Direction DIR>
   static void addKey(HashKey& key, const SimpleState& state, Position target)
   {
-    const Offset offset = Direction_Table.getOffsetForBlack(DIR);
+    const Offset offset = Board_Table.getOffsetForBlack(DIR);
     target += offset;	// 8 近傍全て試すなら手番による符合変換は不要
     const Piece piece = state.getPieceOnBoard(target);
-    Hash_Gen_Table.addHashKey(key, target, piece.ptypeO());
+    hash::Hash_Gen_Table.addHashKey(key, target, piece.ptypeO());
   }
   HashKey makeKey(const SimpleState& state) const
   {
@@ -41,7 +41,7 @@ struct osl::checkmate::OraclePool::Table
     const Position center = Centering3x3::adjustCenter(target_king);
 
     HashKey key;
-    Hash_Gen_Table.addHashKey(key, center, 
+    hash::Hash_Gen_Table.addHashKey(key, center, 
 			    state.getPieceOnBoard(center).ptypeO());
     addKey<UL>(key, state, center);
     addKey<U> (key, state, center);

@@ -4,8 +4,8 @@
 #define _CHECKSTACK_H
 
 #include "osl/checkmate/checkMove.h"
-#include "osl/hashKey.h"
-#include "osl/fixedCapacityVector.h"
+#include "osl/hash/hashKey.h"
+#include "osl/misc/fixedCapacityVector.h"
 #include "osl/pathEncoding.h"
 #include <iosfwd>
 namespace osl

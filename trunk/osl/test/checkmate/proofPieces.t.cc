@@ -2,7 +2,7 @@
  */
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/checkmate/proofPieces.h"
-#include "osl/hashEffectState.h"
+#include "osl/state/hashEffectState.h"
 #include "osl/record/csaString.h"
 
 #include <cppunit/TestCase.h>

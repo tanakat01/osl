@@ -52,7 +52,7 @@ GameManager::load(const char *csa_filename, bool verbose)
       std::cerr << record::csa::show(moves[i]) << "\n"
 		<< "T" << times[i] << "\n";
     if ((! state->state().isValidMove(moves[i]))
-	|| (pushMove(moves[i], times[i]) != NORMAL))
+	|| (pushMove(moves[i], times[i]) != Sennichite::NORMAL))
     {
       std::cerr << "invalid move " << i << " " << moves[i] << "\n";
       break;
@@ -72,14 +72,14 @@ GameManager::computerMove(int& consumed)
   return best_move;
 }
 
-osl::Sennichite osl::game_playing::
+osl::Sennichite::Result osl::game_playing::
 GameManager::pushMove(Move move, int seconds)
 {
   assert(state->state().isValidMove(move));
   time_keeper.pushMove(move.player(), seconds);
   logger.pushMove(move, seconds);
   logger.showTimeLeft(time_keeper);
-  const Sennichite result = state->pushMove(move);
+  const Sennichite::Result result = state->pushMove(move);
   if (player(BLACK))
     player(BLACK)->pushMove(move);
   if (player(WHITE))

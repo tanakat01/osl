@@ -14,7 +14,7 @@
 #include "osl/checkmate/nullCost.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
-#include "osl/hashEffectState.h"
+#include "osl/state/hashEffectState.h"
 #include "osl/misc/perfmon.h"
 
 #include <boost/scoped_ptr.hpp>

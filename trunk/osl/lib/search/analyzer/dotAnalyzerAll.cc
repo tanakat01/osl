@@ -4,8 +4,8 @@
 #include "osl/search/analyzer/dotWriter.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/simpleHashRecord.h"
+#include "osl/hash/hashKey.h"
 #include "osl/moveLogProb.h"
-#include "osl/hashKey.h"
 
 osl::search::analyzer::DotAnalyzerAll::
 DotAnalyzerAll(const SimpleHashTable& t, std::ostream& o)

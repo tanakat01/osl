@@ -7,7 +7,10 @@
 #include <string>
 namespace osl
 {
-  class SimpleState;
+  namespace state
+  {
+    class SimpleState;
+  }
   namespace record
   {
     /**
@@ -16,7 +19,7 @@ namespace osl
      */
     namespace psn
     {
-      const Move strToMove(const std::string&, const SimpleState&);
+      const Move strToMove(const std::string&, const state::SimpleState&);
       const Position strToPos(const std::string&);
       Ptype charToPtype(char);
 

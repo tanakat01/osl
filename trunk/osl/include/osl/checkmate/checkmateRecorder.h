@@ -8,13 +8,21 @@
 
 namespace osl
 {
-  class SimpleState;
-  class HashKey;
+  namespace state
+  {
+    class SimpleState;
+  }
+  namespace hash
+  {
+    class HashKey;
+  }
   class PathEncoding;
   namespace checkmate
   {
     class CheckHashRecord;
     class CheckMove;
+    using state::SimpleState;
+    using hash::HashKey;
     /**
      * 詰将棋の記録を取るクラス.
      * 現在は全てクラスメソッド．並列化の際は， CheckmateSearcher* から

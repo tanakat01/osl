@@ -2,7 +2,7 @@
 #define _OPENING_BOOK_H
 #include "osl/move.h"
 #include "osl/stl/vector.h"
-#include "osl/simpleState.h"
+#include "osl/state/simpleState.h"
 #include <fstream>
 
 namespace osl

@@ -3,8 +3,8 @@
 #include "osl/game_playing/gameState.h"
 #include "osl/game_playing/openingBookTracer.h"
 #include "osl/repetitionCounter.h"
-#include "osl/doUndoMoveStack.h"
-#include "osl/moveStack.h"
+#include "osl/apply_move/doUndoMoveStack.h"
+#include "osl/container/moveStack.h"
 
 struct osl::game_playing::GameState::State
 {
@@ -31,12 +31,12 @@ GameState::~GameState()
 {
 }
 
-osl::Sennichite osl::game_playing::
+osl::Sennichite::Result osl::game_playing::
 GameState::pushMove(Move m)
 {
   stack->move_history.push(m);
   stack->hash_stack.push(stack->state.getHash());
-  const Sennichite result
+  const Sennichite::Result result
     = stack->counter.isSennichite(stack->state, m);
   stack->counter.push(stack->state, m);
   stack->move_stack.push(stack->state, m);

@@ -6,13 +6,19 @@
 #include "osl/search/searchEvalBase.h"
 #include "osl/search/searchWindow.h"
 #include "osl/search/quiescenceRecord.h"
-#include "osl/pieceEval.h"
+#include "osl/eval/pieceEval.h"
+#include "osl/state/numEffectState.h"
 #include "osl/pathEncoding.h"
-#include "osl/numEffectState.h"
 namespace osl
 {
-  class MoveVector;
-  class HashKey;
+  namespace container
+  {    
+    class MoveVector;
+  }
+  namespace hash
+  {
+    class HashKey;
+  }
   namespace search
   {
     class SimpleHashTable;
@@ -89,6 +95,8 @@ namespace osl
       typedef typename base_t::eval_t eval_t;
       typedef typename State::effect_state_t effect_state_t;
       using base_t::isWinValue;
+
+      typedef container::MoveVector MoveVector;
     
       QuiescenceSearch(State& s, SimpleHashTable& t, Checkmate *c=0)
 	: state(s), table(t), checkmateSearcher(c), path(s.getTurn()),
@@ -237,11 +245,13 @@ namespace osl
     struct SortCaptureMoves
     {
       /** 取り返しを考慮する．*/
-      static void sortByTakeBack(const NumEffectState& state, MoveVector& moves);
+      static void sortByTakeBack(const NumEffectState& state, 
+				 container::MoveVector& moves);
       /** 取る駒は考えない．*/
-      static void sortByMovingPiece(MoveVector& moves);
+      static void sortByMovingPiece(container::MoveVector& moves);
       /** 取る駒は考えない．from が一致する指手優先 */
-      static void sortBySpecifiedPiece(MoveVector& moves, Position from);
+      static void sortBySpecifiedPiece(container::MoveVector& moves, 
+				       Position from);
     };
   } // namespace search
   using search::QuiescenceSearch;

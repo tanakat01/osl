@@ -11,14 +11,15 @@
 #include "osl/move_generator/escape.h"
 #include "osl/move_generator/promote.h"
 #include "osl/move_action/store.h"
-#include "osl/moveVector.h"
-#include "osl/applyMove.h"
-#include "osl/effectUtil.h"
+#include "osl/hash/hashCollision.h"
+#include "osl/container/moveVector.h"
+#include "osl/apply_move/applyMove.h"
+#include "osl/apply_move/applyMoveWithPath.h"
+#include "osl/effect_util/effectUtil.h"
+#include "osl/move_order/captureSort.h"
 #include "osl/neighboring8.h"
-#include "osl/moveOrder.h"
-#include "osl/applyMoveWithPath.h"
 
-#include "osl/hashEffectState.h"
+#include "osl/state/hashEffectState.h"
 #include "osl/stat/ratio.h"
 
 namespace osl
@@ -463,7 +464,7 @@ searchMain(QuiescenceRecord *record,
       GenerateEscape<P>::generate(static_cast<const effect_state_t&>(state),
 				  state.template getKingPiece<P>(), store);
       // GenerateEscape は玉で取る手が逃げる手より後回しになることがあるので
-      MoveOrder::reorderCaptures(moves.begin(), moves.end());
+      move_order::CaptureSort::sort(moves.begin(), moves.end());
       recordGeneration<has_record,QuiescenceFlags::Flags>
 	(record, QuiescenceFlags::ESCAPE, moves);
       examineMoves<P,has_record,false,ESCAPE>
@@ -509,7 +510,7 @@ searchMain(QuiescenceRecord *record,
     if (! record->bestMove.isPass())
     {
       if (! state.template isAlmostValidMove<false>(record->bestMove))
-	throw HashCollision();
+	throw hash::HashCollision();
       
       assert(moves.empty());
       moves.push_back(record->bestMove);

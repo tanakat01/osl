@@ -2,7 +2,7 @@
 // #include "osl/checkmate/dominanceTable.h"
 // #include "osl/checkmate/arrayCheckHashTable.h"
 // #include "osl/checkmate/simpleCheckHashTable.h"
-#include "osl/hashKey.h"
+#include "osl/hash/hashKey.h"
 #include "osl/pathEncoding.h"
 #include "osl/misc/perfmon.h"
 #include <boost/scoped_ptr.hpp>

@@ -8,7 +8,10 @@
 
 namespace osl
 {
-  class MoveVector;
+  namespace container
+  {    
+    class MoveVector;
+  }
   namespace category
   {
     /**
@@ -21,7 +24,7 @@ namespace osl
       /**
        * 王手の時は逃げる手のみ，そうでなければ全ての手を生成
        */
-      static void generate(const CategoryEnv& env, MoveVector& out);
+      static void generate(const CategoryEnv& env, container::MoveVector& out);
       static bool isInCategory(const CategoryEnv& env, Move)
       {
 	return true;
