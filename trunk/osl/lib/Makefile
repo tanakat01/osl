@@ -61,7 +61,7 @@ CXXFLAGS =  $(CXXOPTFLAGS) $(OTHERFLAGS) $(PROF) $(INCLUDES)
 all : libosl.a
 
 OBJS = 	generateAddEffectMoves.o generateAllMoves.o generateEscapeMoves.o \
-	generateCaptureMoves.o \
+	generateCaptureMoves.o generateAddEffectMovesWithoutEffect.o\
 	ptype.o position.o player.o board.o bitXmask.o piece.o record.o csa.o \
 	csaString.o move.o direction.o  positionCompressor.o \
 	effect.o effectPass.o numBitmapEffect.o kanjiPrint.o moveSorter.o \

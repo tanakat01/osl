@@ -247,9 +247,24 @@ namespace osl{
     void setDirections(Offset offset,Direction dir);
     void init();
   public:
-    static Offset getOffset(Direction dir){
+    /**
+     * 黒にとってのoffsetを返す
+     */
+    Offset getOffsetForBlack(Direction dir){
       return offsets[static_cast<int>(dir)];
     }
+    template<Player P>
+    Offset getOffset(Direction dir){
+      return static_cast<Offset>(static_cast<int>(getOffsetForBlack(dir))*playerToMul(P));
+    }
+  
+    Offset getOffset(Player pl,Direction dir){
+      if(pl==BLACK)
+	return DirectionTable::template getOffset<BLACK>(dir);
+      else
+	return DirectionTable::template getOffset<WHITE>(dir);
+    }
+
     DirectionTable();
     Direction getLongDirection(Offset offset) const{
       assert(-((8*BOARD_WIDTH)+8)<=offset && offset<=8*BOARD_WIDTH+8);
@@ -274,7 +289,7 @@ namespace osl{
       return shortOffsetsNotKnight[static_cast<int>(offset)+8*BOARD_WIDTH+8];
     }
   };
-  
+
   extern DirectionTable directionTable;
   
   std::ostream& operator<<(std::ostream& os,const Direction d);

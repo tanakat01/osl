@@ -94,14 +94,14 @@ void pieceTest::testPieceMask(){
     pm.setNum(i);
   for(int i=5;i<30;i++)
     pm.clearNum(i);
-  if (! isShortTest)
-  {
-    std::cerr << "numMask[0]=" 
-      //	    << numTable.getMaskLow(0) 
-	      << std::endl;
-    std::cerr << pm << std::endl;
-  }
-  std::cerr << "CPPUNIT_ASSERT でテストを書きましょう " << __FILE__ << "\n";
+  CPPUNIT_ASSERT(pm.getMask(0)==0xc000001f);
+  CPPUNIT_ASSERT(pm.getMask(1)==0xff);
+  for(int i=0;i<5;i++)
+    CPPUNIT_ASSERT(pm.isSet(i));
+  for(int i=5;i<30;i++)
+    CPPUNIT_ASSERT(!pm.isSet(i));
+  for(int i=30;i<40;i++)
+    CPPUNIT_ASSERT(pm.isSet(i));
 }
 // ;;; Local Variables:
 // ;;; mode:c++

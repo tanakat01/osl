@@ -11,7 +11,7 @@ class ptypeTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testPromote );
   CPPUNIT_TEST( testUnpromote );
   CPPUNIT_TEST( testPromoteUnpromote );
-  CPPUNIT_TEST( testTable );
+  CPPUNIT_TEST( testShow );
   CPPUNIT_TEST_SUITE_END();
  public:
   void testIsPromoted();
@@ -19,7 +19,7 @@ class ptypeTest : public CppUnit::TestFixture {
   void testPromote();
   void testUnpromote();
   void testPromoteUnpromote();
-  void testTable();
+  void testShow();
 };
 
 using namespace osl;
@@ -71,7 +71,7 @@ static void checkTable(Ptype ptype){
 	    << std::setbase(10) << std::endl;
 }
 
-void ptypeTest::testTable(){
+void ptypeTest::testShow(){
   if (! isShortTest)
   {
     for_each_piece_ptype(checkTable);
@@ -90,7 +90,6 @@ void ptypeTest::testTable(){
       }
     }
   }
-  std::cerr << "CPPUNIT_ASSERT でテストを書きましょう " << __FILE__ << "\n";
 }
 // ;;; Local Variables:
 // ;;; mode:c++
