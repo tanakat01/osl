@@ -15,7 +15,7 @@ namespace osl
 {
   namespace checkmate
   {
-    template <class Prover, Player P>
+    template <class Disprover, Player P>
     struct CallDisprover
     {
       typedef typename Disprover::state_t state_t;
@@ -46,17 +46,18 @@ template<typename State,class Table>
 inline
 bool osl::checkmate::DefenseSimulation<P>::
 disproof(State& state, PathEncoding& path, Table& table, 
-	 const CheckMove& target, const CheckHashRecord *guide)
+	 const CheckMove& target, CheckHashRecord *guide)
 {
-  assert(state.getTurn() == P);
+  check_assert(target.record);
+  check_assert(state.getTurn() == P);
   DisproofOracleDefense<P> oracle(guide);
-  assert(oracle.isValid());
+  check_assert(oracle.isValid());
   typedef OracleDisprover<State,Table> disprover_t;
   disprover_t prover(table);
   bool result;
   CallDisprover<disprover_t,P> 
     helper(&result, &prover, &state, oracle, path, target.move);
-  ApplyMoveWithPath<PlayerTraits<P>::opponent>::doUndoMove
+  ApplyMoveWithPath<P>::doUndoMove
     (state, path, target.move, helper);
   return result;
 }
@@ -87,10 +88,10 @@ disproofDropSibling(State& state, PathEncoding& path, CheckHashRecord *record,
 	  (p->move, p->record, table, state.getHash(), path, record);
       }
       const bool result =
-	proof(state, path, table, *p, guide.record);
+	disproof(state, path, table, *p, guide.record);
       if (result)
       {
-	if (isCheckmateFail(p->result->proofDisProof))
+	if (isCheckmateFail(p->record->proofDisProof))
 	  record->addToSolvedInAttack(*p, p->record->proofDisProof);
 	else
 	  check_assert(p->isLoopDetection(path));

@@ -163,10 +163,16 @@ proofEscape(State& state, const PathEncoding& rootPath,
   if (isCheckmateFail(record->proofDisProof)
       || record->isLoopDetection(path))
   {
-    check_assert(record->hasBestMove());
-    bestMove = record->getBestMove()->move;
-    check_assert(bestMove && isValid(bestMove));
-    check_assert(getPlayer(bestMove) == alt(P));
+    if (record->hasBestMove())
+    {
+      bestMove = record->getBestMove()->move;
+      check_assert(bestMove && isValid(bestMove));
+      check_assert(getPlayer(bestMove) == alt(P));
+    }
+    else
+    {
+      check_assert(record->isLoopDetection(path));
+    }
     return true;
   }
   if (isPawnDropFoul(record->proofDisProof, lastMove))

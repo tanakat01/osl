@@ -15,6 +15,8 @@
 #include "osl/checkmate/sameBoardList.h"
 #include "osl/checkmate/interposeSimulation.h"
 #include "osl/checkmate/interposeSimulation.tcc"
+#include "osl/checkmate/defenseSimulation.h"
+#include "osl/checkmate/defenseSimulation.tcc"
 #include "osl/applyMoveWithPath.h"
 #ifdef CHECKMATE_DEBUG
 #  include "osl/stat/ratio.h"
@@ -381,6 +383,17 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     {
       check_assert(pdp != LoopDetection);
       record->addToSolvedInAttack(*bestMove, pdp);
+#ifdef DISPROOF_SIMULATION
+      if (isOffBoard(getFrom(bestMove->move)))
+      {
+	const Ptype ptype = getPtype(bestMove->move);
+	if ((ptype == ROOK) || (ptype == BISHOP))
+	{
+	  DefenseSimulation<P>::disproofDropSibling(*state, path, record,
+						    table, *bestMove);
+	}
+      }
+#endif
       continue;
     }
   }
