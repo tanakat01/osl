@@ -57,10 +57,11 @@ PPAIR_SRCS = pairdiff.cc pairedit.cc pairedit-defense.cc pairstat.cc
 DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc \
 	printPtypeO.cc
 OPENING_SRCS = convert.cc showOpening.cc opening-validator.cc
-SRCS = generatorstat.cc make_move.cc \
-	checkstat.cc quiescencestat.cc random_play.cc \
+CATEGORY_SRCS = generatorstat.cc make_move.cc 
+SRCS = 	checkstat.cc quiescencestat.cc random_play.cc \
 	showRecord.cc showOpening.cc convent.cc \
 	progress/show-state.cc \
+	$(patsubst %.cc,category/%.cc,$(CATEGORY_SRCS)) \
 	$(patsubst %.cc,performance/%.cc,$(PERFORMANCE_SRCS)) \
 	$(patsubst %.cc,eval/%.cc,$(EVAL_SRCS)) \
 	$(patsubst %.cc,eval/ppair/%.cc,$(PPAIR_SRCS)) \

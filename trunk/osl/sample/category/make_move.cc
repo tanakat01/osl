@@ -12,15 +12,16 @@ using namespace osl::category::analyzer;
 void usage(const char *prog)
 {
   using namespace std;
-  cerr << "Usage: " << prog << " [-l limit] csafiles\n"
+  cerr << "Usage: " << prog << " [-d] [-l limit] csa_files\n"
        << endl;
   exit(1);
 }
 
 /** move generation limit */
 int limit = 800;
+int detailed = false;
 
-void testFile(const char *fileName);
+void testFile(const char *file_name);
 
 int main(int argc, char **argv)
 {
@@ -30,10 +31,12 @@ int main(int argc, char **argv)
   extern int optind;
     
   char c;
-  while ((c = getopt(argc, argv, "l:vh")) != EOF)
+  while ((c = getopt(argc, argv, "dl:vh")) != EOF)
   {
     switch(c)
     {
+    case 'd':	detailed = true;
+      break;
     case 'l':	limit = atoi(optarg);
       break;
     default:	error_flag = true;
@@ -55,7 +58,10 @@ void testState(const CategoryEnv& env)
 {
   std::cout << *env.state;
   CategoryMoveVector moves;
-  moves.generateAndSet<StandardMoveGenerator>(env);
+  if (detailed)
+    moves.generateAndSetDetailed<StandardMoveGenerator>(env);
+  else
+    moves.generateAndSet<StandardMoveGenerator>(env);
   for (CategoryMoveVector::const_iterator p=moves.begin();
        p!=moves.end(); ++p)
   {

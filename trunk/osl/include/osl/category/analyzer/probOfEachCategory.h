@@ -43,8 +43,11 @@ namespace osl
 	template <typename Head, typename Tail>
 	void analyze(CategoryList<Head, Tail>);
       private:
+	/**
+	 * @return match
+	 */
 	template <typename Head>
-	void analyze(Head)
+	bool analyze(Head)
 	{
 	  MoveLogProbVector moves;
 	  CategoryUtil<Head>::generate(env,moves);
@@ -53,18 +56,21 @@ namespace osl
 	    if (moves[i].getMove() == target)
 	    {
 	      function->found(Head::getName(), moves[i].getLogProb());
-	      return;
+	      return true;
 	    }
 	  }
 	  function->notFound(Head::getName());
+	  return false;
 	}
-	void analyze(NullCategory)
+	bool analyze(NullCategory)
 	{
+	  return false;
 	}
 	template <typename SubCategories>
-	void analyze(Classify<SubCategories>)
+	bool analyze(Classify<SubCategories>)
 	{
 	  analyzeClassify(SubCategories());
+	  return true;
 	}
 	template <typename Head, typename Tail>
 	void analyzeClassify(CategoryList<Head,Tail>)
@@ -75,7 +81,7 @@ namespace osl
 	    function->found(Head::getName(), r.second);
 	  else
 	    function->notFound(Head::getName());
-	  analyzeClassify(Tail());
+	  return analyzeClassify(Tail());
 	}
 	void analyzeClassify(NullCategory)
 	{
@@ -94,7 +100,9 @@ namespace osl
       template <typename Head, typename Tail>
       void ProbOfEachCategory::analyze(CategoryList<Head, Tail>)
       {
-	analyze(Head());
+	const bool match = analyze(Head());
+	if (Head::isKingEscape && match)
+	  return;		// 王手の時は逃げる手だけ
 	analyze(Tail());
       }
     } // namespace analyzer

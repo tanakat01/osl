@@ -74,10 +74,10 @@ namespace osl
 	MoveLogProbVector moves;
 	generate<Category>(env, moves);
       
-	const bool tryNext = f.template operator()<Category::isKingEscape>
+	const bool try_next = f.template operator()<Category::isKingEscape>
 	  (Category::getName(), moves);
 
-	return tryNext;
+	return try_next;
       }
       /** 
        * Generator を使って out に指手を作る。
@@ -90,9 +90,9 @@ namespace osl
     bool CategoryListUtil::forEachCategory(CategoryList<Head,Tail>, 
 					   const CategoryEnv& env, Function f)
     {
-      const bool tryNext = 
+      const bool try_next = 
 	useOneCategory<Head,Function>(env, f);
-      if (! tryNext)
+      if (! try_next)
 	return true;
       // もし王手がかかっていたら他のカテゴリーは試してもしょうがない
       if (Head::isKingEscape 
@@ -110,9 +110,9 @@ namespace osl
       if (! flags.isSet(cur))
       {
 	flags.set(cur);
-	const bool tryNext = 
+	const bool try_next = 
 	  useOneCategory<Head,Function>(env, f);
-	if (! tryNext)
+	if (! try_next)
 	  return true;
       }
 

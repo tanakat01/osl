@@ -6,6 +6,7 @@
 #include "osl/category/categoryList.h"
 #include "osl/category/categoryTraits.h"
 #include <boost/static_assert.hpp>
+#include <utility>
 
 namespace osl
 {
@@ -38,13 +39,13 @@ namespace osl
 			 int cur);
       /** 全てのカテゴリの中の最小値を返す */
       template <class Head, class Tail>
-      static int getMinProb(CategoryList<Head,Tail>, 
-			    const CategoryEnv& env, Move m, int pieceValue,
-			    int cur);
+      static int
+      getMinProb(CategoryList<Head,Tail>,
+		 const CategoryEnv& env, Move m, int pieceValue, int cur);
       template <class Head>
-      static int getMinProb(CategoryList<Head,NullCategory>, 
-			    const CategoryEnv& env, Move m, int pieceValue,
-			    int cur);
+      static int
+      getMinProb(CategoryList<Head,NullCategory>, 
+		 const CategoryEnv& env, Move m, int pieceValue, int cur);
     };
   }
 }

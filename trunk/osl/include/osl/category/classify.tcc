@@ -35,7 +35,7 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
     const int prob = getMinProb(SubCategories(), env, *p, diff, max);
     assert(prob);
     if (prob < max)
-      out.push_back(*p,prob);
+      out.push_back(*p, prob);
   }
 }
       
