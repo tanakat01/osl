@@ -6,6 +6,7 @@
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryTraits.h"
 #include "osl/category/probTable.h"
+#include "osl/moveStack.h"
 
 namespace osl
 {

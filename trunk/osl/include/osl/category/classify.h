@@ -4,9 +4,11 @@
 #define _CLASSIFY_H
 
 #include "osl/category/categoryList.h"
+#include "osl/category/categoryUtil.h"
 #include "osl/category/categoryTraits.h"
 #include "osl/generateAllMoves.h"
 #include "osl/storeMoveAction.h"
+#include <boost/static_assert.hpp>
 #include <algorithm>
 #include <cassert>
 
@@ -45,7 +47,7 @@ namespace osl
       static int getProb(CategoryList<Head,Tail>, 
 			 const CategoryEnv& env, Move m, int cur)
       {
-	if ((CategoryUtil<Head>::minProb() < cur))
+	if (MinProb<Head>::minProb() < cur)
 	{
 	  const std::pair<bool,int> r = CategoryUtil<Head>::getProbIf(env,m);
 	  if (r.first)
@@ -58,7 +60,7 @@ namespace osl
       static int getProb(CategoryList<Head,NullCategory>, 
 			 const CategoryEnv& env, Move m, int cur)
       {
-	if ((CategoryUtil<Head>::minProb() < cur))
+	if (MinProb<Head>::minProb() < cur)
 	{
 	  const std::pair<bool,int> r = CategoryUtil<Head>::getProbIf(env,m);
 	  if (r.first)
@@ -71,7 +73,7 @@ namespace osl
       static int getMinProb(CategoryList<Head,Tail>, 
 			 const CategoryEnv& env, Move m, int cur)
       {
-	if ((CategoryUtil<Head>::minProb() < cur))
+	if (MinProb<Head>::minProb() < cur)
 	{
 	  const std::pair<bool,int> r = CategoryUtil<Head>::getProbIf(env,m);
 	  if (r.first)
@@ -84,7 +86,7 @@ namespace osl
       static int getMinProb(CategoryList<Head,NullCategory>, 
 			 const CategoryEnv& env, Move m, int cur)
       {
-	if ((CategoryUtil<Head>::minProb() < cur))
+	if (MinProb<Head>::minProb() < cur)
 	{
 	  const std::pair<bool,int> r = CategoryUtil<Head>::getProbIf(env,m);
 	  if (r.first)
