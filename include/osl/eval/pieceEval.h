@@ -278,23 +278,23 @@ namespace osl
       // 駒の増減はなし
       // しかし，promote時は変化
       void doSimpleMove(const SimpleState& state,Position from, Position /*to*/, 
-			int promoteMask)
+			int promote_mask)
       {
 	const Piece p0=state.getPieceOnBoard(from);
-	const Piece newPiece=p0.promoteWithMask(promoteMask);
-	addVal(Ptype_Eval_Table.value(newPiece.ptypeO())
+	const Piece new_piece=p0.promoteWithMask(promote_mask);
+	addVal(Ptype_Eval_Table.value(new_piece.ptypeO())
 	       - Ptype_Eval_Table.value(p0.ptypeO()));
       }
       void doDropMove(const SimpleState&, Position, Ptype)
       {
       }
       void doCaptureMove(const SimpleState& state,Position from, Position /*to*/, 
-			 Piece target, int promoteMask)
+			 Piece target, int promote_mask)
       {
 	const Piece p0=state.getPieceOnBoard(from);
-	const Piece newPiece=p0.promoteWithMask(promoteMask);
+	const Piece new_piece=p0.promoteWithMask(promote_mask);
 	const PtypeO capturePtypeO=target.ptypeO();
-	addVal(Ptype_Eval_Table.value(newPiece.ptypeO())-
+	addVal(Ptype_Eval_Table.value(new_piece.ptypeO())-
 	       Ptype_Eval_Table.value(p0.ptypeO())+
 	       Ptype_Eval_Table.value(captured(capturePtypeO))-
 	       Ptype_Eval_Table.value(capturePtypeO));
