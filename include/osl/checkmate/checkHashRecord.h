@@ -74,6 +74,14 @@ namespace osl
 	bestMove = moves.end();
       }
       bool hasBestMove() const { return bestMove != moves.end(); }
+      bool needMoveGeneration() const
+      {
+	return moves.empty() && solvedMoves.empty();
+      }
+      unsigned int add(unsigned int a, unsigned int b)
+      {
+	return (useMaxInsteadOfSum) ? std::max(a,b) : a+b;
+      }
     private:
       void propagateCheckMateRecursive();
       void propagateNoCheckMateRecursive();
