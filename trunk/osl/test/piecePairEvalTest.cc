@@ -192,8 +192,25 @@ void piecePairEvalTest::testIndex()
 	const unsigned int index = PiecePairEvalTable::indexOf(p1);
 	CPPUNIT_ASSERT(index < PiecePairEvalTable::maxPieceIndex
 		       || (std::cerr << p1 << "\n" << index << "\n" << PiecePairEvalTable::maxPieceIndex << "\n", 0));
+	{
+	  PtypeO ptypeo;
+	  Position pos;
+	  PiecePairEvalTable::meltIndex(index, pos, ptypeo);
+	  CPPUNIT_ASSERT_EQUAL(newPtypeO(BLACK, static_cast<Ptype>(ptype)),
+			       ptypeo);
+	  CPPUNIT_ASSERT_EQUAL(pos1, pos);
+	}
 	const Piece p1w = newPiece(WHITE, static_cast<Ptype>(ptype), 0/*?*/, pos1);
 	CPPUNIT_ASSERT(PiecePairEvalTable::indexOf(p1w) < PiecePairEvalTable::maxPieceIndex);
+	{
+	  PtypeO ptypeo;
+	  Position pos;
+	  PiecePairEvalTable::meltIndex(PiecePairEvalTable::indexOf(p1w),
+					pos, ptypeo);
+	  CPPUNIT_ASSERT_EQUAL(newPtypeO(WHITE, static_cast<Ptype>(ptype)),
+			       ptypeo);
+	  CPPUNIT_ASSERT_EQUAL(pos1, pos);
+	}
 
 	testPieces(p1, p1);
 	testPieces(p1, p1w);

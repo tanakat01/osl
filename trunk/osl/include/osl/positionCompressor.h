@@ -27,6 +27,15 @@ namespace osl
       assert(result >= 0);
       return result;
     }
+    static Position melt(int index)
+    {
+      assert(0 <= index);
+      assert(index < 82);
+      if (index == 0)
+	return OFFBOARD;
+      --index;
+      return newPosition(index/9+1, index%9+1);
+    }
   };
 
 } // namespace osl

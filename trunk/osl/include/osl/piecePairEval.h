@@ -78,8 +78,8 @@ namespace osl
     /** µ’ —¥π */
     static void meltIndex(unsigned int index, Position& pos, PtypeO& ptypeo)
     {
-      ptypeo = static_cast<PtypeO>(index % maxPtypeOIndex);
-      pos    = static_cast<Position>(index / maxPtypeOIndex);
+      ptypeo = static_cast<PtypeO>((index % maxPtypeOIndex)+PTYPEO_MIN);
+      pos    = PositionCompressor::melt(index / maxPtypeOIndex);
     }
 
     static unsigned int indexOf(Piece piece)
