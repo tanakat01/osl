@@ -141,7 +141,7 @@ int main(int argc,char **argv){
   bool evalMode=false;
   bool evalMoveMode=false;
   bool simpleMode=false;
-  bool bitBoardMode=false;
+  bool boardBitMode=false;
   int level=3;
   extern char *optarg;
 
@@ -164,7 +164,7 @@ int main(int argc,char **argv){
       break;
     case 's':	simpleMode=true;
       break;
-    case 'b':	bitBoardMode=true;
+    case 'b':	boardBitMode=true;
       break;
     default:
       std::cerr << "unknown option\n";
@@ -245,8 +245,8 @@ int main(int argc,char **argv){
   }
   else
 #endif /* SIMPLE_STATE_ONLY */
-  if(bitBoardMode){
-    std::cerr << "bitBoardMode" << std::endl;
+  if(boardBitMode){
+    std::cerr << "boardBitMode" << std::endl;
     SimpleBoard sState(state);
     typedef BoardBitEffect<SimpleBoard> state_t;
     state_t bState(sState);
