@@ -171,12 +171,16 @@ examineAll(HashEffectState& state, const MoveVector& moves,
   for (typename map_t::const_iterator p=sorter.begin(); 
        (p!=sorter.end())&&(numPrinted < numBestMoves); ++p, ++numPrinted)
   {
-    os << std::setw(5) << p->first << " [" 
-       << std::setw(5) << p->second.lowerBound << " (" 
-       << std::setw(4) << p->second.lowerLimit << ") " 
-       << std::setw(5) << p->second.upperBound << " ("
-       << std::setw(4) << p->second.upperLimit << ") " 
-       << "] \t";
+    os 
+#if 0
+      << std::setw(5) << p->first << " "
+#endif
+      << "[" 
+      << std::setw(5) << p->second.lowerBound << " (" 
+      << std::setw(4) << p->second.lowerLimit << ") " 
+      << std::setw(5) << p->second.upperBound << " ("
+      << std::setw(4) << p->second.upperLimit << ") " 
+      << "] \t";
     csaShow(os, p->second.bestMove);
     os << " ";
     // csaShow(os, p->second.nextBestMove);
