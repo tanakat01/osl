@@ -3,7 +3,7 @@
 CXX      = g++
 # CXX = icc
 #
-#DEBUG = true
+DEBUG = true
 
 OSL_ADD_INCLUDE_DIR=../include
 OSL_INCLUDE_DIR=$(OSL_ADD_INCLUDE_DIR)/osl
@@ -48,6 +48,8 @@ sente : sente.o config.o
 
 getRpData : getRpData.o
 	$(CXX) $(L_FLAGS) -o $@ getRpData.o $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a 
+getPiecePairData : getPiecePairData.o
+	$(CXX) $(L_FLAGS) -o $@ $< $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a 
 
 
 clean: 
