@@ -198,6 +198,8 @@ namespace osl
 	     blackOraclesAfterAttack);
 	}
       }
+      bool isLosingStateSlow(int nodeLimit, State& state, 
+			     Move lastMove=MOVE_INVALID, int distance=0);
 
       const checkmate_t& black() const { return checkmateBlack; }
       const checkmate_t& white() const { return checkmateWhite; }
