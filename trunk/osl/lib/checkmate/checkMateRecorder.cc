@@ -149,12 +149,15 @@ CheckMateRecorder::enter(int depth, const char *name,
     stream() << " depth " << record->distance
 	     << " " << record->proofDisProof
 	     << " #moves " << record->moves.size();
+#if 0
+    // TODO: 内訳の表示
     if (! record->interposeMoves.empty())
       stream() << " i " << record->interposeMoves.size();
     if (! record->noPromoteMoves.empty())
       stream() << " np " << record->noPromoteMoves.size();
     if (! record->upwardMoves.empty())
       stream() << " up " << record->upwardMoves.size();
+#endif
     if (record->isConfluence)
       stream() << " (c)";
     if (record->useMaxInsteadOfSum)

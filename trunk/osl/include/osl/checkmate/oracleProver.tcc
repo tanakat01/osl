@@ -60,22 +60,6 @@ namespace osl
       }
     };
 
-    inline void findAndSplice(CheckHashRecord *record, CheckMoveList& list,
-			      Move checkMove)
-    {
-      check_assert((&list == &record->noPromoteMoves)
-	     || (&list == &record->upwardMoves));
-      for (CheckMoveList::iterator p=list.begin(); p!=list.end(); ++p)
-      {
-	if (p->move == checkMove)
-	{
-	  record->moves.splice(record->moves.begin(),
-			       list, p);
-	  record->bestMove = &*p;
-	  break;
-	}
-      }
-    }
   } // namespace checkmate
 } // namespace osl
 
@@ -187,27 +171,24 @@ attack(CheckHashRecord *record, ProofOracleAttack oracle)
   bool addOneMove = false;
   if (record->moves.empty())
   {
-    record->moves.push_front(CheckMove(checkMove));
+    record->moves.push_back(CheckMove(checkMove));
     record->bestMove = &*record->moves.begin();
     addOneMove = true;
   }
   else
   {
     record->bestMove = 0;
-    for (CheckMoveList::iterator p=record->moves.begin(); 
+    for (CheckMoveList::iterator p=record->moves.begin();
 	 p!=record->moves.end(); ++p)
     {
-      if (p->move == checkMove)
+      if ((! p->flags.isSet(MoveFlags::Solved))
+	  && (p->move == checkMove))
       {
 	record->bestMove = &*p;
 	break;
       }
     }
-    if (! record->hasBestMove())
-      findAndSplice(record, record->noPromoteMoves, checkMove);
-    if (! record->hasBestMove())
-      findAndSplice(record, record->upwardMoves, checkMove);
-    if (! record->hasBestMove()) // 合法な王手でなかった場合
+    if (! record->hasBestMove()) // 合法な王手でなかった場合など
       return;
   }
   check_assert(record->hasBestMove()
@@ -266,10 +247,8 @@ defense(CheckHashRecord *record, ProofOracleDefense oracle)
 
   if (record->moves.empty())
   {
-    const size_t moveSize
-      = CheckMoveGenerator<P>::generateEscape
-      (*state, record->moves, record->interposeMoves);
-    if (moveSize == 0) 
+    CheckMoveGenerator<P>::generateEscape(*state, record->moves);
+    if (record->moves.empty()) 
     {
       record->proofDisProof = NoEscape;
       return;
@@ -281,6 +260,8 @@ examine_moves:
        p!=record->moves.end(); ++p)
   {
     check_assert(getPlayer(p->move) == alt(P));
+    if (! record->filter.isTarget(p->flags)) // 中合など
+      continue;
     ProofOracleAttack newOracle = oracle.expandOracle(p->move);
     if (! newOracle.isValid())
       return;
@@ -291,8 +272,10 @@ examine_moves:
       CheckTableUtil::allocateRecord(p->record, table, newKey, record);
     }
     if (p->record->isVisited)
+    {
+      record->proofDisProof = LoopDetection;
       return;
-    
+    }
     OracleProverAttack<P,OracleProver> 
       oracleProver(this, p->record, newOracle);
     CheckMateRecorder::setNextMove(&*p);
@@ -305,10 +288,9 @@ examine_moves:
     }
     record->updateBestResultInSolvedDefense(p->record->proofDisProof);
   }
-  if (! record->interposeMoves.empty())
+  if (! record->filter.isTarget(MoveFlags::Interpose))
   {
-    record->solvedMoves.splice(record->solvedMoves.begin(), record->moves);
-    record->moves.splice(record->moves.begin(), record->interposeMoves);
+    record->filter.addTarget(MoveFlags::Interpose);
     goto examine_moves;
   }
   record->proofDisProof = record->bestResultInSolved;

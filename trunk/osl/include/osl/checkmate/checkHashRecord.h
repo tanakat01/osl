@@ -30,7 +30,6 @@ namespace osl
 {
   namespace checkmate
   {
-    class CheckMove;  
     /** 
      * 詰将棋でノードごとにテーブルに保持するデータ
      */
@@ -39,26 +38,16 @@ namespace osl
       ProofDisProof proofDisProof;
       /** 詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある*/
       CheckMove *bestMove;
-      /** root からの最短パスの距離 */
-      int distance;
       /** 現在探索中のリスト */
       CheckMoveList moves;
-      /** 
-       * 手番に*否定的*な結果が判明した指手リスト.
-       * 優越関係で他のノードが内部へのポインタを持つ場合がある(?)
-       */
-      CheckMoveList solvedMoves;
-      /** solvedMoves の中で最も都合が良い結果 */
+      /** 手番に*否定的*な結果が判明した指手の中で最も都合が良い結果 */
       ProofDisProof bestResultInSolved;
-      /** 歩飛角の不成の指手. 攻撃側で打歩詰があったときだけ使う. */
-      CheckMoveList noPromoteMoves;
-      /** 歩以外の中合いリスト. 守備側で詰があった時だけ使う， */
-      CheckMoveList interposeMoves;
-      /** 深さの浅い子供へのリンク.
-       * ループなどのもと．他の指手が全て詰/不詰の時だけ使用 */
-      CheckMoveList upwardMoves;
       /** 親の一つ，合流の検出に使う */
-      CheckHashRecord *parent;
+      CheckHashRecord *parent;	// root はまとめられているので注意
+      /** root からの最短パスの距離 */
+      signed short distance;
+      /** 現在対象とする指手の種類 */
+      MoveFilter filter;
       // この辺のbool は後でbit field にすることを試す
       /** 自身で合流の場合真 */
       bool isConfluence;
@@ -78,8 +67,8 @@ namespace osl
       }
       CheckHashRecord() 
 	: proofDisProof(initialProofDisProof()), bestMove(0),
-	  distance(0), bestResultInSolved(BottomPdp),
-	  parent(0), isConfluence(false),
+	  bestResultInSolved(BottomPdp),
+	  parent(0), distance(0), isConfluence(false),
 	  useMaxInsteadOfSum(false), isVisited(false),
 	  finalByDominance(0)
       {
@@ -98,7 +87,7 @@ namespace osl
       }
       bool needMoveGeneration() const
       {
-	return moves.empty() && solvedMoves.empty();
+	return moves.empty();
       }
       unsigned int add(unsigned int a, unsigned int b)
       {
@@ -168,7 +157,7 @@ namespace osl
 	{
 	  isConfluence = true;
 	  this->parent = parent;	// 上書き
-	  this->distance = std::min(parent->distance+1, this->distance);
+	  this->distance = std::min(parent->distance+1, (int)this->distance);
 	}
       }
       /**
@@ -181,13 +170,13 @@ namespace osl
 					unsigned int& currentSecondBestProofNumber,
 					unsigned int& currentDisProofNumber,
 					unsigned int& currentBestDisProofNumber,
-					CheckMoveList::iterator& bestChild);
+					CheckMove *&bestChild);
       // TODO: かっこ悪いので何とかする
       unsigned int selectBestAttackMoveMain(unsigned int& currentBestProofNumber,
 					    unsigned int& currentSecondBestProofNumber,
 					    unsigned int& currentDisProofNumber,
 					    unsigned int& currentBestDisProofNumber,
-					    CheckMoveList::iterator& bestChild);
+					    CheckMove *&bestChild);
       /**
        * 防御側の moves を一通り眺め，各種(dis)proof number を集計し，最善の手を bestChild に保存する.
        * 
@@ -200,13 +189,13 @@ namespace osl
 					 unsigned int& currentSecondBestDisProofNumber,
 					 unsigned int& currentProofNumber,
 					 unsigned int& currentBestProofNumber,
-					 CheckMoveList::iterator& bestChild);
+					 CheckMove *&bestChild);
       // TODO: かっこ悪いので何とかする
       unsigned int selectBestDefenseMoveMain(unsigned int& currentBestDisProofNumber,
 					     unsigned int& currentSecondBestDisProofNumber,
 					     unsigned int& currentProofNumber,
 					     unsigned int& currentBestProofNumber,
-					     CheckMoveList::iterator& bestChild);
+					     CheckMove *&bestChild);
       /** @param dumpDepth 1 以上の時に bestMove を再帰的にdumpする. */
       void dump(std::ostream& os, int dumpDepth) const; 
       void dump(int dumpDepth=1) const; 
@@ -220,30 +209,27 @@ namespace osl
 	bestResultInSolved = betterForDefense(bestResultInSolved, pdp);
       }
       /**
-       * p を solvedMoves に移動する．
-       * @param 攻方
+       * @param isAttack 攻方のノードかどうか
        */
-      void addToSolved(CheckMoveList::iterator& p, const ProofDisProof& pdp,
+      void addToSolved(CheckMove& move, const ProofDisProof& pdp,
 		       bool isAttack)
       {
-	check_assert(std::find(moves.begin(), moves.end(), *p) != moves.end());
+	check_assert(std::find(moves.begin(), moves.end(), move) != moves.end());
 	check_assert(isFinal(pdp));
-	check_assert(isFinal(p->record->proofDisProof));
+	check_assert(isFinal(move.record->proofDisProof));
 	if (isAttack)
 	  updateBestResultInSolvedAttack(pdp);
 	else
 	  updateBestResultInSolvedDefense(pdp);
-	solvedMoves.splice(solvedMoves.begin(), moves, p);
+	move.flags = MoveFlags::Solved;
       }
-      void addToSolvedInAttack(CheckMoveList::iterator& p, 
-			       const ProofDisProof& pdp)
+      void addToSolvedInAttack(CheckMove& move, const ProofDisProof& pdp)
       {
-	addToSolved(p, pdp, true);
+	addToSolved(move, pdp, true);
       }
-      void addToSolvedInDefense(CheckMoveList::iterator& p, 
-				const ProofDisProof& pdp)
+      void addToSolvedInDefense(CheckMove& move, const ProofDisProof& pdp)
       {
-	addToSolved(p, pdp, false);
+	addToSolved(move, pdp, false);
       }
     };
 

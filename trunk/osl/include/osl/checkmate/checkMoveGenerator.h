@@ -28,13 +28,11 @@ namespace osl
       /** 
        * 防御側の move を生成し out に書き出す 
        * @return 生成した手の数
-       * @param interposeOut 後回しで読むべき中合い
        */
       template <class State>
-      static size_t generateEscape(const State& state, 
-				   CheckMoveList& out, 
-				   CheckMoveList& interposeOut,
-				   Move=MOVE_INVALID);
+      static void generateEscape(const State& state, 
+				 CheckMoveList& out, 
+				 Move lastMove=MOVE_INVALID);
     
     };
   } // namespace checkmate

@@ -4,18 +4,18 @@
 #define _CHECK_MOVELIST_H
 
 #include "osl/checkmate/checkMove.h"
-#include <list>
+#include <vector>
 #include <cassert>
 
 namespace osl
 {
   namespace checkmate
   {
+    // TODO: 自作すべき
+    typedef std::vector<CheckMove> CheckMoveListBase;
     /** 
      * 詰将棋で使う指手
      */
-    // typedef std::vector<CheckMove> CheckMoveListBase;
-    typedef std::list<CheckMove> CheckMoveListBase;
     class CheckMoveList : public CheckMoveListBase
     {
     public:

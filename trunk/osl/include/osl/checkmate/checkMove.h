@@ -14,40 +14,70 @@ namespace osl
     struct MoveFlags
     {
       unsigned char flags;
-      enum {
+      enum Constant {
+	/** 手番に*否定的*な結果が判明した指手 */
 	Solved=1,
+	/** 歩以外の中合いリスト. 守備側で詰があった時だけ使う， */
 	Interpose=2,
+	/** 歩飛角の不成の指手. 攻撃側で打歩詰があったときだけ使う. */
 	NoPromote=4,
+	/** 深さの浅い子供へのリンク.
+	 * ループなどのもと．他の指手が全て詰/不詰の時だけ使用 */
 	Upward=8,
       };
       MoveFlags() : flags(0) {}
+      MoveFlags& operator=(Constant flag)
+      {
+	flags = static_cast<unsigned char>(flag);
+	return *this;
+      }
+      void set(Constant flag)
+      {
+	assert((flags & flag) == 0);
+	flags |= flag;
+      }
+      bool isSet(Constant flag) const
+      {
+	return flags & flag;
+      }
     };
-    struct MoveSelector
+    struct MoveFilter
     {
       unsigned char mask;
-      MoveSelector() : mask(15)
+      MoveFilter() : mask(15)
       {
       }
       bool isTarget(MoveFlags flags) const
       {
 	return (mask & flags.flags) == 0;
       }
+      void addTarget(MoveFlags::Constant flag)
+      {
+	assert(! isTarget(flag));
+	mask ^= flag;
+      }
+      bool isTarget(MoveFlags::Constant flag) const
+      {
+	return (mask & flag) == 0;
+      }
     };
     
     /** 
      * 詰将棋で使う指手
+     * TODO: cost は [-8:8] くらいで充分なので圧縮する?
      */
     struct CheckMove
     {
-      Move move;
       /** move を指した後のrecord */
       CheckHashRecord *record;
+      Move move;
+      MoveFlags flags;
       /** cost */
       signed char costProof, costDisProof;
       /** H. record == 0 の時だけ使う */
       unsigned char hProof, hDisProof;
       explicit CheckMove(Move m=MOVE_INVALID, CheckHashRecord *r=0) 
-	: move(m), record(r), 
+	: record(r), move(m), 
 	  costProof(0), costDisProof(0), hProof(1), hDisProof(1)
       {
       }

@@ -162,24 +162,12 @@ namespace osl
 	      if (isTerminal(p->record))
 		moves.push_back(p->move);
 	    }
-	    for (CheckMoveList::const_iterator p=record->solvedMoves.begin(); 
-		 p!=record->solvedMoves.end(); ++p)
-	    {
-	      if (isTerminal(p->record))
-		moves.push_back(p->move);
-	    }
 	    writer.showMoves(moves);
 	  }
 	  // 展開したノードを proof number 順に表示 (本当は攻方受方を考慮)
 	  CheckMoveMap m;
 	  for (CheckMoveList::const_iterator p=record->moves.begin(); 
 	       p!=record->moves.end(); ++p)
-	  {
-	    if (! isTerminal(p->record))
-	      m.insert(std::make_pair(getProof(p->record->proofDisProof), &*p));
-	  }
-	  for (CheckMoveList::const_iterator p=record->solvedMoves.begin(); 
-	       p!=record->solvedMoves.end(); ++p)
 	  {
 	    if (! isTerminal(p->record))
 	      m.insert(std::make_pair(getProof(p->record->proofDisProof), &*p));
@@ -227,11 +215,6 @@ namespace osl
       {
 	traverse(p->record, out);
       }
-      for (CheckMoveList::const_iterator p=record->solvedMoves.begin();
-	   p!=record->solvedMoves.end(); ++p)
-      {
-	traverse(p->record, out);
-      }
     }
 
     size_t CheckTableAnalyzer::treeSize(const CheckHashRecord *record) const
@@ -259,7 +242,7 @@ namespace osl
 	  && (! isPawnDropFoul(record->proofDisProof, m)))
 	throw CorruptCheckTable(record, "! isCheckmateFail in disproof");
 
-      if (record->moves.empty() && record->solvedMoves.empty())
+      if (record->moves.empty())
 	return;	// isProof で，前の手が逃げる手になっていなかった時とか
       assert((!isProof) || record->hasBestMove());
 
@@ -284,10 +267,6 @@ namespace osl
 	writer->showRecord(record);
 #endif
       if (traverseAndNodeList<isProof>(record, record->moves, out, writer))
-	return;
-      if (traverseAndNodeList<isProof>(record, record->solvedMoves, out, writer))
-	return;
-      if (traverseAndNodeList<isProof>(record, record->upwardMoves, out, writer))
 	return;
       std::cerr << "corrupt (dis)proof tree\n";
       record->dump(std::cerr,2);
@@ -330,6 +309,9 @@ namespace osl
     {
       assert((isProof && isCheckmateSuccess(record->proofDisProof))
 	     || ((!isProof) && isCheckmateFail(record->proofDisProof)));
+#if 0
+      // TODO: 全ての手に Solved mark がついていることを確認
+      // NoPromote だけは PawnCheckMate に依存
       if ((! record->upwardMoves.empty()) && writer)
       {
 	writer->writeln("UNEXAMINED moves!");
@@ -340,6 +322,7 @@ namespace osl
 	}
 	writer->writeln("possible BUG\n");
       }
+#endif
       if (! out.insert(record).second)
       {
 	if (writer)
@@ -361,7 +344,6 @@ namespace osl
 	writer->showRecord(record);
 #endif
       traverseOrNodeList<isProof>(record, record->moves, out, writer);
-      traverseOrNodeList<isProof>(record, record->solvedMoves, out, writer);
     }
 
     template <bool isProof>
