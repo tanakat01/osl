@@ -21,8 +21,8 @@ namespace osl
       action_t newAction(state,action,to);
       
       // toを今は捨てている
-      PieceOnBoard<typename SimpleState::simple_board_t,action_t>::template 
-	generateMovesDirSub<P,Type,CanP,Dir>(state,p,getNum(p),getPosition(p),newAction);
+      bits::PieceOnBoardDirUnsafe<P,Type,CanP,Dir>::
+	generate(state,p,getNum(p),getPosition(p),newAction);
     }
 
 

@@ -19,7 +19,7 @@ namespace osl
       Action& action;
       EachOnBoard(const State& state,Action& action):state(state),action(action){}
       void operator()(Piece p){
-	PieceOnBoard<State,Action>::template generateMoves<P,T>(state,p,action);
+	PieceOnBoardType<P,T>::generate(state,p,action);
       }
     };
 
@@ -63,7 +63,7 @@ namespace osl
       BitXmask &pawnMask;
       EachOnBoardWithPawnMask(const State& state,Action& action,BitXmask& pawnMask):state(state),action(action),pawnMask(pawnMask){}
       void operator()(Piece p){
-	PieceOnBoard<State,Action>::template generateMovesPawn<P>(state,p,action,pawnMask);
+	PieceOnBoard<P>::generateMovesPawn(state,p,action,pawnMask);
       }
     };
 
