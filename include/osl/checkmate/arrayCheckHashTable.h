@@ -64,7 +64,8 @@ namespace osl
 #else
 	  const bool prop = false;
 #endif
-	  return colleagues.allocate<Attacker,prop>(key.blackStand(), counter);
+	  return colleagues.template allocate<Attacker,prop>
+	    (key.blackStand(), counter);
 	}
       };
       typedef __gnu_cxx::slist<BoardEntry> list_t;
@@ -77,20 +78,20 @@ namespace osl
 	CheckHashRecord *allocate(const HashKey& key, size_t& counter)
 	{
 	  if (elem.equalKey(key))
-	    return elem.allocate<Attacker>(key, counter);
+	    return elem.template allocate<Attacker>(key, counter);
 	  if (elem.unused())
 	  {
 	    elem.setKey(key);
-	    return elem.allocate<Attacker>(key, counter);
+	    return elem.template allocate<Attacker>(key, counter);
 	  }
 	  for (list_t::iterator p=list.begin(); p!=list.end(); ++p)
 	  {
 	    if (p->equalKey(key))
-	      return p->allocate<Attacker>(key, counter);
+	      return (*p).template allocate<Attacker>(key, counter);
 	  }
 	  list.push_front(BoardEntry());
 	  list.front().setKey(key);
-	  return list.front().allocate<Attacker>(key,counter);
+	  return list.front().template allocate<Attacker>(key,counter);
 	}
   
 	CheckHashRecord *find(const HashKey& key)

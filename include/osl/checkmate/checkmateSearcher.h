@@ -59,17 +59,16 @@ namespace osl
       bool verbose() const { return verboseDestructor; }
     
       /**
-       * stateがPから詰む局面かを返す
+       * stateがPから詰む局面かを返す.
        * stateの手番はPと一致しているという前提
        * @param searchNodeLimit 探索するnode数の目安
        * Successの時はbestMoveにその手を
-       * 当然 best の手となる．
        */
       template <Player P>
       ProofDisProof hasCheckmateMove(State & state,size_t searchNodeLimit,
 				     Move& bestMove, int distance=0);
-      ProofDisProof hasCheckmateMove(State & state,size_t searchNodeLimit,
-				     Move& bestMove, int distance=0)
+      ProofDisProof hasCheckmateMoveSlow(State & state,size_t searchNodeLimit,
+					 Move& bestMove, int distance=0)
       {
 	if (attacker == BLACK)
 	  return hasCheckmateMove<BLACK>(state, searchNodeLimit, bestMove, distance);
@@ -88,7 +87,7 @@ namespace osl
       template <Player P>
       ProofDisProof hasEscapeMove(State & state,size_t searchNodeLimit,
 				  Move lastMove, int distance=0);
-      ProofDisProof hasEscapeMove(State & state,size_t searchNodeLimit,
+      ProofDisProof hasEscapeMoveSlow(State & state,size_t searchNodeLimit,
 				  Move lastMove, int distance=0)
       {
 	if (attacker == BLACK)

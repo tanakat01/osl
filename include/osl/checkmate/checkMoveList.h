@@ -11,6 +11,9 @@ namespace osl
 {
   namespace checkmate
   {
+    /** 
+     * µÍ¾­´ý¤Ç»È¤¦»Ø¼ê
+     */
     // typedef std::vector<CheckMove> CheckMoveListBase;
     typedef std::list<CheckMove> CheckMoveListBase;
     class CheckMoveList : public CheckMoveListBase
