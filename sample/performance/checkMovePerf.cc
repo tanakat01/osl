@@ -3,6 +3,7 @@
  */
 #include "osl/csaString.h"
 #include "osl/nullBoardEffect.h"
+#include "osl/boardBitEffect.h"
 #define SIMPLE_STATE_ONLY
 #ifndef SIMPLE_STATE_ONLY
 #include "osl/evalHashEffectState.h"
@@ -59,7 +60,7 @@ void nextMoves(State& state,int level)
   StoreMoveAction store(moves);
   if (isAttack)
   {
-    typedef SafeMoveAction<State,StoreMoveAction> action_t;
+    typedef SafeMoveAction<P,State,StoreMoveAction> action_t;
     action_t safeAction(state,store);
     const Position opKingPosition
       =state.template getKingPosition<PlayerTraits<P>::opponent>();
@@ -111,11 +112,12 @@ int main(int argc,char **argv){
   bool nullMode=false;
   bool withoutEffectMode=false;
   bool simpleMode=false;
+  bool boardBitMode=false;
   int level=3;
   extern char *optarg;
 
   char c;
-  while ((c = getopt(argc, argv, "l:dehEnws")) != EOF)
+  while ((c = getopt(argc, argv, "l:dehEnwsb")) != EOF)
   {
     switch(c)
     {
@@ -132,6 +134,8 @@ int main(int argc,char **argv){
     case 'w':	withoutEffectMode=true;
       break;
     case 's':	simpleMode=true;
+      break;
+    case 'b':	boardBitMode=true;
       break;
     default:
       std::cerr << "unknown option\n";
@@ -192,7 +196,13 @@ int main(int argc,char **argv){
   }
   else 
 #endif
-    if(nullMode){
+    if(boardBitMode){
+    std::cerr << "boardBitEffectMode" << std::endl;
+    typedef BoardBitEffect<NullBoardEffect<SimpleBoard> > effect_state_t;
+    effect_state_t neState(state);
+    nextMoves<WHITE,effect_state_t,false,true>(neState,0);
+  }
+  else if(nullMode){
     std::cerr << "nullBoardEffectMode" << std::endl;
     typedef NullBoardEffect<BitSimpleState> effect_state_t;
     effect_state_t neState(state);
