@@ -1,7 +1,21 @@
 #include "osl/boardBitMask.h"
+#include <iostream>
 
 namespace osl{
 
+  std::ostream& operator<<(std::ostream& os,BoardBitMask const& boardBitMask){
+    os << "[";
+    for(int i=15;i>=0;i--){
+      unsigned char uc=boardBitMask.bMask[i];
+      for(int j=7;j>=0;j--){
+	if((uc&(1<<j))!=0) os << "1";
+	else os<<"0";
+      }
+      os<<" ";
+    }
+    return os << "]";
+  }
+  
   BoardBitMaskTable boardBitMaskTable;
 
   void BoardBitMaskTable::initMaskOfPosition(){
