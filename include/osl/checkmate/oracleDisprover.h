@@ -5,6 +5,7 @@
 
 #include "osl/checkmate/disproofOracle.h"
 #include "osl/player.h"
+#include "osl/pathEncoding.h"
 namespace osl
 {
   namespace checkmate
@@ -21,6 +22,7 @@ namespace osl
     private:
       Table& table;
       State *state;
+      PathEncoding path;
       Player attacker;
     public:
       explicit OracleDisprover(Table& t) : table(t), attacker(t.getAttacker())
@@ -31,8 +33,8 @@ namespace osl
        * 手番は攻方
        */
       template <Player Attacker>
-      bool proofNoCheckmate(State& state, DisproofOracleAttack<Attacker> oracle,
-			    int distance=0);
+      bool proofNoCheckmate(State& state, const PathEncoding& path,
+			    DisproofOracleAttack<Attacker> oracle);
       /** 
        * oracle に基づき詰んでいるかどうかを判定する.
        * 手番は受方
@@ -40,8 +42,9 @@ namespace osl
        * @param state に alt(Attacker) に対して王手がかかっていること
        */
       template <Player Attacker>
-      bool proofEscape(State& state, DisproofOracleDefense<Attacker> oracle,
-		       Move& bestMove, Move lastMove=MOVE_INVALID, int distance=0);
+      bool proofEscape(State& state, const PathEncoding& path,
+		       DisproofOracleDefense<Attacker> oracle,
+		       Move& bestMove, Move lastMove=MOVE_INVALID);
       // private:
       template <Player P>
       void attack(CheckHashRecord *record, DisproofOracleAttack<P> oracle);
@@ -49,10 +52,11 @@ namespace osl
       void defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle);
 
       // テスト兼用template instantiation 用
-      bool proofNoCheckmate(State& state, const CheckHashRecord *oracle, 
-			    int distance=0);
-      bool proofEscape(State& state, const CheckHashRecord *oracle,
-		       Move&, Move lastMove=MOVE_INVALID, int distance=0);
+      bool proofNoCheckmate(State& state,  const PathEncoding& path,
+			    const CheckHashRecord *oracle, const PathEncoding&);
+      bool proofEscape(State& state, const PathEncoding& path,
+		       const CheckHashRecord *oracle, const PathEncoding&,
+		       Move&, Move lastMove=MOVE_INVALID);
     private:
       template <Player P>
       void confirmNoEscape(CheckHashRecord *record);

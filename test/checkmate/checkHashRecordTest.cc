@@ -10,9 +10,11 @@ class checkHashRecordTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(checkHashRecordTest);
   CPPUNIT_TEST(testSize);
+  CPPUNIT_TEST(testTwins);
   CPPUNIT_TEST(testFindDagOrigin);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testTwins();
   void testSize();
   void testFindDagOrigin();
 };
@@ -21,9 +23,29 @@ CPPUNIT_TEST_SUITE_REGISTRATION(checkHashRecordTest);
 using namespace osl;
 using namespace osl::checkmate;
 
+void checkHashRecordTest::testTwins()
+{
+  CheckHashRecord record;
+  PathEncoding pathBefore;
+  CheckMove move(newDrop(newPosition(7,3),GOLD,BLACK), &record);
+  PathEncoding pathAfter = pathBefore;
+  pathAfter.pushMove(move.move);
+
+  CPPUNIT_ASSERT(! record.isLoopDetection(pathBefore));
+  CPPUNIT_ASSERT(! record.isLoopDetection(pathAfter));
+  CPPUNIT_ASSERT(! move.isLoopDetection(pathBefore));
+  CPPUNIT_ASSERT(! move.isLoopDetection(pathAfter));
+
+  record.setLoopDetection(pathAfter);
+  CPPUNIT_ASSERT(! record.isLoopDetection(pathBefore));
+  CPPUNIT_ASSERT(record.isLoopDetection(pathAfter));
+  CPPUNIT_ASSERT(move.isLoopDetection(pathBefore));
+  CPPUNIT_ASSERT(! move.isLoopDetection(pathAfter));
+}
+
 void checkHashRecordTest::testSize()
 {
-  CPPUNIT_ASSERT(sizeof(CheckHashRecord) <= 64u);
+  CPPUNIT_ASSERT(sizeof(CheckHashRecord) <= 128u);
 }
 
 void checkHashRecordTest::testFindDagOrigin()

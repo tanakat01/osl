@@ -66,15 +66,17 @@ namespace osl
 template <class State, class Table>
 template <osl::Player P>
 bool osl::checkmate::OracleProver<State,Table>::
-proofWin(State& state, ProofOracleAttack<P> oracle, 
-	 Move& bestMove, int distance)
+proofWin(State& state, const PathEncoding& rootPath, 
+	 ProofOracleAttack<P> oracle, Move& bestMove)
 {
   check_assert(oracle.isValid());
   check_assert(state.getTurn() == P);
+  path = rootPath;
 #ifdef CHECKMATE_DEBUG
   {
     CheckTableAnalyzer analyzer;
-    analyzer.proofTreeSize(oracle.guide, true);
+    PathEncoding path;		// TODO: oracle に path を持たせる
+    analyzer.proofTreeSize(oracle.guide, path, true);
   }
 #endif
   this->state = &state;
@@ -83,7 +85,7 @@ proofWin(State& state, ProofOracleAttack<P> oracle,
   if (! record)
   {
     CheckHashRecord *root = table.root();
-    root->distance = distance;
+    root->distance = path.getDepth()-1;
     CheckTableUtil::allocateRecord(record, table, state.getHash(), root);
   }
   if (! isFinal(record->proofDisProof))
@@ -107,15 +109,17 @@ proofWin(State& state, ProofOracleAttack<P> oracle,
 template <class State, class Table>
 template <osl::Player P>
 bool osl::checkmate::OracleProver<State,Table>::
-proofLose(State& state, ProofOracleDefense<P> oracle, 
-	  Move lastMove, int distance)
+proofLose(State& state, const PathEncoding& rootPath, 
+	  ProofOracleDefense<P> oracle, Move lastMove)
 {
   check_assert(oracle.isValid());
   check_assert(state.getTurn() == alt(P));
+  path = rootPath;
 #ifdef CHECKMATE_DEBUG
   {
     CheckTableAnalyzer analyzer;
-    analyzer.proofTreeSize(oracle.guide, false);
+    PathEncoding path;		// TODO: oracle に path を持たせる
+    analyzer.proofTreeSize(oracle.guide, path, false);
   }
 #endif
   this->state = &state;
@@ -124,7 +128,7 @@ proofLose(State& state, ProofOracleDefense<P> oracle,
   if (! record)
   {
     CheckHashRecord *root = table.root();
-    root->distance = distance;
+    root->distance = path.getDepth()-1;
     CheckTableUtil::allocateRecord(record, table, state.getHash(), root);
   }
   if (! isFinal(record->proofDisProof))
@@ -174,6 +178,7 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
     record->moves.push_back(CheckMove(checkMove));
     record->bestMove = &*record->moves.begin();
     addOneMove = true;
+    record->partialMoves = true;
   }
   else
   {
@@ -208,7 +213,7 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
       OracleProverDefense<P,OracleProver> 
 	oracleProver(this, record->getBestMove()->record, newOracle);
       CheckMateRecorder::setNextMove(&*record->getBestMove());
-      ApplyMove<P>::doUndoMove(*state, checkMove,oracleProver);
+      ApplyMove<P>::doUndoMove(*state, path, checkMove, oracleProver);
     }
     if (isCheckmateSuccess(pdp) && (! isPawnDropFoul(pdp, checkMove)))
     {
@@ -285,7 +290,8 @@ examine_moves:
       OracleProverAttack<P,OracleProver> 
 	oracleProver(this, p->record, newOracle);
       CheckMateRecorder::setNextMove(&*p);
-      ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(*state, p->move,oracleProver);
+      ApplyMove<PlayerTraits<P>::opponent>::
+	doUndoMove(*state, path, p->move, oracleProver);
     }
     if (! isCheckmateSuccess(pdp))
     {
@@ -312,35 +318,35 @@ examine_moves:
 
 template <class State, class Table>
 bool osl::checkmate::OracleProver<State,Table>::
-proofWin(State& state, const CheckHashRecord *record, 
-	 Move& bestMove, int distance)
+proofWin(State& state, const PathEncoding& path,
+	 const CheckHashRecord *record, Move& bestMove)
 {
   if (state.getTurn() == BLACK)
   {
     ProofOracleAttack<BLACK> oracle(record);
-    return proofWin(state, oracle, bestMove, distance);
+    return proofWin(state, path, oracle, bestMove);
   }
   else
   {
     ProofOracleAttack<WHITE> oracle(record);
-    return proofWin(state, oracle, bestMove, distance);
+    return proofWin(state, path, oracle, bestMove);
   }
 }
 
 template <class State, class Table>
 bool osl::checkmate::OracleProver<State,Table>::
-proofLose(State& state, const CheckHashRecord *record,
-	  Move lastMove=MOVE_INVALID, int distance)
+proofLose(State& state, const PathEncoding& path,
+	  const CheckHashRecord *record, Move lastMove=MOVE_INVALID)
 {
   if (state.getTurn() == BLACK)
   {
     ProofOracleDefense<WHITE> oracle(record);
-    return proofLose(state, oracle, lastMove, distance);
+    return proofLose(state, path, oracle, lastMove);
   }
   else
   {
     ProofOracleDefense<BLACK> oracle(record);
-    return proofLose(state, oracle, lastMove, distance);
+    return proofLose(state, path, oracle, lastMove);
   }
 }
 

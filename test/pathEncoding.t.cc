@@ -32,14 +32,16 @@ void PathEncodingTest::testDag()
   const Move m34fu = newMove(newPosition(3,3), newPosition(3,4), PAWN, 
 			     PTYPE_EMPTY, false, WHITE);
   PathEncoding path1, path2;
-  path1.pushMove(0, m76fu);
-  path1.pushMove(1, m34fu);
-  path1.pushMove(2, m26fu);
+  path1.pushMove(m76fu);
+  path1.pushMove(m34fu);
+  path1.pushMove(m26fu);
+  CPPUNIT_ASSERT_EQUAL(3, path1.getDepth());
   
-  path2.pushMove(0, m26fu);
-  path2.pushMove(1, m34fu);
-  path2.pushMove(2, m76fu);
+  path2.pushMove(m26fu);
+  path2.pushMove(m34fu);
+  path2.pushMove(m76fu);
   CPPUNIT_ASSERT(path1 != path2);
+  CPPUNIT_ASSERT_EQUAL(path1.getDepth(), path2.getDepth());
 }
 
 void PathEncodingTest::testPop()
@@ -49,18 +51,20 @@ void PathEncodingTest::testPop()
   const Move m34fu = newMove(newPosition(3,3), newPosition(3,4), PAWN, 
 			     PTYPE_EMPTY, false, WHITE);
   PathEncoding path1, path2;
-  path1.pushMove(0, m76fu);
+  path1.pushMove(m76fu);
+  CPPUNIT_ASSERT_EQUAL(1, path1.getDepth());
   CPPUNIT_ASSERT(path1 != path2);
-  path1.popMove(0, m76fu);
+  path1.popMove(m76fu);
   CPPUNIT_ASSERT(path1 == path2);
+  CPPUNIT_ASSERT_EQUAL(0, path1.getDepth());
   
-  path1.pushMove(0, m76fu);
-  path2.pushMove(0, m76fu);
+  path1.pushMove(m76fu);
+  path2.pushMove(m76fu);
   CPPUNIT_ASSERT(path1 == path2);
 
-  path1.pushMove(1, m34fu);
+  path1.pushMove(m34fu);
   CPPUNIT_ASSERT(path1 != path2);
-  path1.popMove(1, m34fu);
+  path1.popMove(m34fu);
   CPPUNIT_ASSERT(path1 == path2);
 }
 

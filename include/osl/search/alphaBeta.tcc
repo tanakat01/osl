@@ -266,10 +266,11 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
   
   // 相手を詰ますことを考える 
   {
+    PathEncoding path(history.size()); // TODO: path 管理
     Move checkMateMove=MOVE_INVALID;
     recorder.gotoCheckMateSearch(state, checkMateMax);
     const bool win = checkmateSearcher.template isWinningState<P>
-      (checkMateMax, state, checkMateMove, history.size());
+      (checkMateMax, state, path, checkMateMove);
     recorder.backFromCheckMateSearch();
     if (win)
     {
@@ -688,13 +689,14 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
     int rootCheckMateLimit = rootCheckMateMax - record->checkMateNodes;
     if (rootCheckMateLimit >= 0)
     {
+      PathEncoding path(history.size()); // TODO: path 管理
       record->checkMateNodes = rootCheckMateMax;
       if(state.hasEffectBy(alt(P),state.template getKingPosition<P>()))
       {
 	// 相手から王手がかかっている
 	recorder.gotoCheckMateSearch(state, rootCheckMateLimit);
 	const bool lose = checkmateSearcher.template isLosingState<P>
-	  (rootCheckMateLimit, state, history.lastMove(), history.size());
+	  (rootCheckMateLimit, state, path, history.lastMove());
 	recorder.backFromCheckMateSearch();
 	if (lose)
 	{
@@ -711,7 +713,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 	recorder.gotoCheckMateSearch(state, rootCheckMateLimit);
 	const bool win = checkmateSearcher.
 	  template isWinningState<P>
-	  (rootCheckMateLimit, state, checkMateMove, history.size());
+	  (rootCheckMateLimit, state, path, checkMateMove);
 	recorder.backFromCheckMateSearch();
 	if (win)
 	{

@@ -3,7 +3,6 @@
 #ifndef _ARRAY_CHECK_HASHTABLE_H
 #define _ARRAY_CHECK_HASHTABLE_H
 
-#include "osl/checkmate/checkHashRecordList.h"
 #include "osl/checkmate/sameBoardList.h"
 #include "osl/hashKey.h"
 #include <boost/scoped_array.hpp>

@@ -5,8 +5,8 @@
 
 #include "osl/checkmate/proofDisProof.h"
 #include "osl/checkmate/checkMoveList.h"
-#include "osl/checkmate/checkHashRecordList.h"
 #include "osl/checkmate/checkAssert.h"
+#include "osl/checkmate/twinList.h"
 #include "osl/pieceStand.h"
 #include "osl/move.h"
 
@@ -34,8 +34,9 @@ namespace osl
     struct CheckHashRecord
     {
       ProofDisProof proofDisProof;
-      /** 手番に*否定的*な結果が判明した指手の中で最も都合が良い結果 
-       * TODO: proof/disproof のどちらかは省略可
+      /** 手番に*否定的*な結果が判明した指手の中で最も都合が良い結果.
+       * 但し， LoopDetection は除く
+       * TODO: メモリ節約: proof/disproof のどちらかは省略可
        */
       ProofDisProof bestResultInSolved;
       /** 現在探索中のリスト */
@@ -50,6 +51,8 @@ namespace osl
       SameBoardList *sameBoards;
       /** sameBoards のどれかが解けたので，simulation を試す価値がある */
       CheckHashRecord *proofSimulation, *disproofSimulation;
+      /** LoopDetection 関係(シミュレーション候補) */
+      TwinList twins;
       /** 現在の局面の持駒 */
       PieceStand blackStand;
       /** root からの最短パスの距離 */
@@ -65,6 +68,8 @@ namespace osl
       bool isVisited;
       /** 同じ盤面で，駒の損得がある局面へのループの発見による打切 */
       bool finalByLoopToDominance;
+      /** Oracle などで手生成が不完全な場合に真 */
+      bool partialMoves;
       /** proofDisProof の初期値. 優越関係が見つかったら上書きされる */
       static ProofDisProof initialProofDisProof() 
       {
@@ -75,7 +80,8 @@ namespace osl
 	  bestMove(0), parent(0), finalByDominance(0), sameBoards(0),
 	  proofSimulation(0), disproofSimulation(0),
 	  distance(0), isConfluence(false),
-	  useMaxInsteadOfSum(false), isVisited(false), finalByLoopToDominance(false)
+	  useMaxInsteadOfSum(false), isVisited(false), finalByLoopToDominance(false),
+	  partialMoves(false)
       {
       }
       ~CheckHashRecord();
@@ -92,7 +98,7 @@ namespace osl
       }
       bool needMoveGeneration() const
       {
-	return moves.empty();
+	return moves.empty() || partialMoves;
       }
       unsigned int add(unsigned int a, unsigned int b)
       {
@@ -121,6 +127,7 @@ namespace osl
       void propagateNoCheckMate(ProofDisProof pdp)
       {
 	check_assert(getDisProof(pdp)==0);
+	check_assert(pdp != LoopDetection);
 	proofDisProof = pdp;
 	if (sameBoards)
 	  propagateNoCheckMateRecursive<Attacker>();
@@ -147,30 +154,38 @@ namespace osl
        * 
        * - NoEscape より CheckMate を選ぶ
        * @return 反証されていない子供の proof number のだいたいの平均
+       * @param bestResultInSolved (bestChild==0) の時に，もっともましなpdp.
+       *  LoopDetection を含む
        */
-      unsigned int selectBestAttackMove(unsigned int& currentBestProofNumber,
+      unsigned int selectBestAttackMove(const PathEncoding& path,
+					unsigned int& currentBestProofNumber,
 					unsigned int& currentSecondBestProofNumber,
 					unsigned int& currentDisProofNumber,
 					unsigned int& currentBestDisProofNumber,
+					ProofDisProof& bestResultInSolved,
 					CheckMove *&bestChild);
       // TODO: かっこ悪いので何とかする
-      unsigned int selectBestAttackMoveMain(unsigned int& currentBestProofNumber,
+      unsigned int selectBestAttackMoveMain(const PathEncoding& path,
+					    unsigned int& currentBestProofNumber,
 					    unsigned int& currentSecondBestProofNumber,
 					    unsigned int& currentDisProofNumber,
 					    unsigned int& currentBestDisProofNumber,
+					    ProofDisProof& bestResultInSolved,
 					    CheckMove *&bestChild);
       /**
        * 防御側の moves を一通り眺め，各種(dis)proof number を集計し，最善の手を bestChild に保存する.
        * 
        * finalでない時，proof number が同じならdisproof number が小さい方を選ぶ
        * - CheckMate より NoEscape を選ぶ (打歩詰の可能性があるから)
-       * @param confluence 手数の短い合流(この経路で読むべきでない場合)があったときにポインタを保存
+       * @param bestResultInSolved (bestChild==0) の時に，もっともましなpdp
        * @return 証明されていない子供の disProof number のだいたいの平均
        */
-      unsigned int selectBestDefenseMove(unsigned int& currentBestDisProofNumber,
+      unsigned int selectBestDefenseMove(const PathEncoding& path,
+					 unsigned int& currentBestDisProofNumber,
 					 unsigned int& currentSecondBestDisProofNumber,
 					 unsigned int& currentProofNumber,
 					 unsigned int& currentBestProofNumber,
+					 ProofDisProof& bestResultInSolved,
 					 CheckMove *&bestChild);
       /** @param dumpDepth 1 以上の時に bestMove を再帰的にdumpする. */
       void dump(std::ostream& os, int dumpDepth) const; 
@@ -178,10 +193,13 @@ namespace osl
 
       void updateBestResultInSolvedAttack(const ProofDisProof& pdp)
       {
+	check_assert(isCheckmateFail(pdp));
+	check_assert(pdp!=LoopDetection);
 	bestResultInSolved = betterForAttack(bestResultInSolved, pdp);
       }
       void updateBestResultInSolvedDefense(const ProofDisProof& pdp)
       {
+	check_assert(isCheckmateSuccess(pdp));
 	bestResultInSolved = betterForDefense(bestResultInSolved, pdp);
       }
       /**
@@ -192,8 +210,7 @@ namespace osl
       {
 	check_assert(std::find(moves.begin(), moves.end(), move) != moves.end());
 	check_assert(isFinal(pdp));
-	check_assert(isFinal(move.record->proofDisProof)
-		     || (isAttack && move.record->isVisited && (pdp==LoopDetection)));
+	check_assert(isFinal(move.record->proofDisProof));
 	if (isAttack)
 	  updateBestResultInSolvedAttack(pdp);
 	else
@@ -208,10 +225,43 @@ namespace osl
       void addToSolvedInDefense(CheckMove& move, const ProofDisProof& pdp)
       {
 	check_assert(getProof(pdp) == 0);
+	check_assert(pdp != LoopDetection);
 	addToSolved(move, pdp, false);
+      }
+      void setLoopDetection(const PathEncoding& path, const CheckMove& move)
+      {
+	proofDisProof = CheckUnknown;
+	twins.addLoopDetection(path, move);
+      }
+      void setLoopDetection(const PathEncoding& path)
+      {
+	setLoopDetection(path, CheckMove());
+      }
+      /**
+       * path で this に到達した時に LoopDetection かどうか
+       * TODO: 一手先の検索がほとんどなので，一手前のものを保存するのが良い?
+       */
+      bool isLoopDetection(const PathEncoding& path) const
+      {
+	TwinList::const_iterator pos = twins.find(path);
+	return pos != twins.end();
+      }
+      const CheckMove& bestMoveToLoop(const PathEncoding& path) const
+      {
+	TwinList::const_iterator pos = twins.find(path);
+	check_assert(pos != twins.end());
+	return pos->move;
       }
     };
 
+
+    inline bool CheckMove::isLoopDetection(const PathEncoding& path) const
+    {
+      check_assert(record);
+      PathEncoding newPath = path;
+      newPath.pushMove(move);
+      return record->isLoopDetection(newPath);
+    }
   } // namespace checkmate
 
   using checkmate::CheckHashRecord;

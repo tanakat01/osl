@@ -53,14 +53,15 @@ namespace osl
     
     private:
       template <Player P>
-      bool isWinningStateByOracle(State& state, Move& bestMove, int distance,
+      bool isWinningStateByOracle(State& state, const PathEncoding& path,
+				  Move& bestMove, 
 				  prover_t& prover, OraclePool& oracles)
       {
 	const CheckHashRecord *guide = oracles.findOracle(state);
 	ProofOracleAttack<P> oracle(guide);
 	if (oracle.isValid())
 	{
-	  if (prover.proofWin(state, oracle, bestMove, distance))
+	  if (prover.proofWin(state, path, oracle, bestMove))
 	  {
 	    ++proofByOracle;
 	    assert(bestMove);
@@ -72,17 +73,17 @@ namespace osl
 	return false;
       }
       template <Player P>
-      bool isWinningState(State& state, int nodeLimit, Move& bestMove,
-			  int distance, checkmate_t& searcher, 
+      bool isWinningState(State& state, const PathEncoding& path,
+			  int nodeLimit, Move& bestMove,
+			  checkmate_t& searcher, 
 			  prover_t& prover, OraclePool& oracles)
       {
 #ifdef USE_ORACLE
-	if (isWinningStateByOracle<P>(state, bestMove, distance, 
-				      prover, oracles))
+	if (isWinningStateByOracle<P>(state, path, bestMove, prover, oracles))
 	  return true;
 #endif
 	const ProofDisProof proofDisProof = searcher.template hasCheckmateMove
-	  <P>(state, nodeLimit, bestMove, distance);
+	  <P>(state, path, nodeLimit, bestMove);
 	if (isCheckmateSuccess(proofDisProof))
 	{
 	  assert(bestMove);
@@ -92,12 +93,6 @@ namespace osl
 	  const CheckHashRecord *record 
 	    = searcher.getTable().find(state.getHash());
 	  assert(record);
-#  ifdef CHECKMATE_DEBUG
-	  {
-	    CheckTableAnalyzer analyzer;
-	    analyzer.proofTreeSize(record, true);
-	  }
-#  endif
 	  oracles.addOracle(state, record);
 #endif
 	  return true;
@@ -113,30 +108,30 @@ namespace osl
        * @return 相手玉が詰み
        */
       template <Player P>
-      bool isWinningState(int nodeLimit, State& state, Move& bestMove,
-			  int distance=0)
+      bool isWinningState(int nodeLimit, State& state, 
+			  const PathEncoding& path, Move& bestMove)
       {
 	assert(state.getTurn() == P);
 	if (P == BLACK)
 	{
 	  return isWinningState<BLACK>
-	    (state, nodeLimit, bestMove, distance, checkmateBlack,
+	    (state, path, nodeLimit, bestMove, checkmateBlack,
 	     proverBlack, blackOracles);
 	}
 	else
 	{
 	  return isWinningState<WHITE>
-	    (state, nodeLimit, bestMove, distance, checkmateWhite, 
+	    (state, path, nodeLimit, bestMove, checkmateWhite, 
 	     proverWhite, whiteOracles);
 	}
       }
-      bool isWinningStateSlow(int nodeLimit, State& state, Move& bestMove,
-			      int distance=0);
+      bool isWinningStateSlow(int nodeLimit, State& state, 
+			      const PathEncoding& path, Move& bestMove);
     private:
       /** @param P 手番 */
       template <Player P>
-      bool isLosingState(State& state, int nodeLimit, Move lastMove,
-			 int distance, checkmate_t& searcher, 
+      bool isLosingState(State& state, const PathEncoding& path, 
+			 int nodeLimit, Move lastMove, checkmate_t& searcher, 
 			 prover_t& prover, OraclePool& oracles)
       {
 	const Player attacker = PlayerTraits<P>::opponent;
@@ -145,7 +140,7 @@ namespace osl
 	ProofOracleDefense<attacker> oracle(guide);
 	if (oracle.isValid())
 	{
-	  if (prover.proofLose(state, oracle, lastMove, distance))
+	  if (prover.proofLose(state, path, oracle, lastMove))
 	  {
 	    ++proofByOracle;
 	    return true;
@@ -154,7 +149,7 @@ namespace osl
 	}
 #endif
 	const ProofDisProof proofDisProof = searcher.template 
-	  hasEscapeMove<attacker>(state, nodeLimit, lastMove, distance);
+	  hasEscapeMove<attacker>(state, path, nodeLimit, lastMove);
 	if (isCheckmateSuccess(proofDisProof))
 	{
 	  ++proofBySearch;
@@ -162,12 +157,6 @@ namespace osl
 	  const CheckHashRecord *record
 	    = searcher.getTable().find(state.getHash());
 	  assert(record);
-#  ifdef CHECKMATE_DEBUG
-	  {
-	    CheckTableAnalyzer analyzer;
-	    analyzer.proofTreeSize(record, false);
-	  }
-#  endif
 	  oracles.addOracle(state, record);
 #endif
 	  return true;
@@ -182,24 +171,24 @@ namespace osl
        */
       template <Player P>
       bool isLosingState(int nodeLimit, State& state, 
-			 Move lastMove=MOVE_INVALID, int distance=0)
+			 const PathEncoding& path, Move lastMove=MOVE_INVALID)
       {
 	assert(state.getTurn() == P);
 	if (P == BLACK)
 	{
 	  return isLosingState<P>
-	    (state, nodeLimit, lastMove, distance, checkmateWhite, proverWhite, 
+	    (state, path, nodeLimit, lastMove, checkmateWhite, proverWhite, 
 	     whiteOraclesAfterAttack);
 	}
 	else
 	{
 	  return isLosingState<P>
-	    (state, nodeLimit, lastMove, distance, checkmateBlack, proverBlack, 
+	    (state, path, nodeLimit, lastMove, checkmateBlack, proverBlack, 
 	     blackOraclesAfterAttack);
 	}
       }
       bool isLosingStateSlow(int nodeLimit, State& state, 
-			     Move lastMove=MOVE_INVALID, int distance=0);
+			     const PathEncoding& path, Move lastMove=MOVE_INVALID);
 
       const checkmate_t& black() const { return checkmateBlack; }
       const checkmate_t& white() const { return checkmateWhite; }

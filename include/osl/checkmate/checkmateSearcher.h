@@ -68,15 +68,15 @@ namespace osl
        * Successの時はbestMoveにその手を
        */
       template <Player P>
-      ProofDisProof hasCheckmateMove(State & state,size_t searchNodeLimit,
-				     Move& bestMove, int distance=0);
-      ProofDisProof hasCheckmateMoveSlow(State & state,size_t searchNodeLimit,
-					 Move& bestMove, int distance=0)
+      ProofDisProof hasCheckmateMove(State & state, const PathEncoding& path, 
+				     size_t searchNodeLimit, Move& bestMove);
+      ProofDisProof hasCheckmateMoveSlow
+      (State & state, const PathEncoding& path, size_t limit, Move& bestMove)
       {
 	if (attacker == BLACK)
-	  return hasCheckmateMove<BLACK>(state, searchNodeLimit, bestMove, distance);
+	  return hasCheckmateMove<BLACK>(state, path, limit, bestMove);
 	else
-	  return hasCheckmateMove<WHITE>(state, searchNodeLimit, bestMove, distance);
+	  return hasCheckmateMove<WHITE>(state, path, limit, bestMove);
       }
       /**
        * stateがPによって詰んでいる局面かを返す
@@ -88,15 +88,15 @@ namespace osl
        * @param lastMove 打ち歩詰めの判定に必要
        */
       template <Player P>
-      ProofDisProof hasEscapeMove(State & state,size_t searchNodeLimit,
-				  Move lastMove, int distance=0);
-      ProofDisProof hasEscapeMoveSlow(State & state,size_t searchNodeLimit,
-				  Move lastMove, int distance=0)
+      ProofDisProof hasEscapeMove(State & state, const PathEncoding& path, 
+				  size_t searchNodeLimit, Move lastMove);
+      ProofDisProof hasEscapeMoveSlow(State & state, const PathEncoding& path, 
+				      size_t limit, Move lastMove)
       {
 	if (attacker == BLACK)
-	  return hasEscapeMove<BLACK>(state, searchNodeLimit, lastMove, distance);
+	  return hasEscapeMove<BLACK>(state, path, limit, lastMove);
 	else
-	  return hasEscapeMove<WHITE>(state, searchNodeLimit, lastMove, distance);
+	  return hasEscapeMove<WHITE>(state, path, limit, lastMove);
       }
       /**
        * attack側

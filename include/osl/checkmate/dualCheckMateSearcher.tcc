@@ -40,22 +40,24 @@ osl::checkmate::DualCheckMateSearcher<State,Table>::
 
 template <class State, class Table>
 bool osl::checkmate::DualCheckMateSearcher<State,Table>::
-isWinningStateSlow(int nodeLimit, State& state, Move& bestMove, int distance)
+isWinningStateSlow(int nodeLimit, State& state, const PathEncoding& path,
+		   Move& bestMove)
 {
   if (state.getTurn() == BLACK)
-    return isWinningState<BLACK>(nodeLimit, state, bestMove, distance);
+    return isWinningState<BLACK>(nodeLimit, state, path, bestMove);
   else
-    return isWinningState<WHITE>(nodeLimit, state, bestMove, distance);
+    return isWinningState<WHITE>(nodeLimit, state, path, bestMove);
 }
 
 template <class State, class Table>
 bool osl::checkmate::DualCheckMateSearcher<State,Table>::
-isLosingStateSlow(int nodeLimit, State& state, Move lastMove, int distance)
+isLosingStateSlow(int nodeLimit, State& state, const PathEncoding& path,
+		  Move lastMove)
 {
   if (state.getTurn() == BLACK)
-    return isLosingState<BLACK>(nodeLimit, state, lastMove, distance);
+    return isLosingState<BLACK>(nodeLimit, state, path, lastMove);
   else
-    return isLosingState<WHITE>(nodeLimit, state, lastMove, distance);
+    return isLosingState<WHITE>(nodeLimit, state, path, lastMove);
 }
 
 #endif /* _DUALCHECKMATESEARCHER_TCC */

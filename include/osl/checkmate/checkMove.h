@@ -3,8 +3,9 @@
 #ifndef _CHECKMOVE_H
 #define _CHECKMOVE_H
 
-#include "osl/move.h"
 #include "osl/checkmate/proofDisProof.h"
+#include "osl/move.h"
+#include "osl/pathEncoding.h"
 #include <iosfwd>
 namespace osl
 {
@@ -97,6 +98,11 @@ namespace osl
 	disProof = std::max(1, (int)disProof + costDisProof);
 #endif
       }
+      /**
+       * path の後に this を指した後に LoopDetection かどうか
+       * CheckHashRecord.h で定義
+       */
+      inline bool isLoopDetection(const PathEncoding& path) const;
     };
     inline bool operator==(const CheckMove& l, const CheckMove& r)
     {

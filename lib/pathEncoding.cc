@@ -2,6 +2,7 @@
  */
 #include "osl/pathEncoding.h"
 #include <boost/random/mersenne_twister.hpp>
+#include <iostream>
 
 typedef boost::mt19937 random_t;
 static random_t mtRandom;
@@ -26,6 +27,12 @@ PathEncodingTable()
 osl::PathEncodingTable::
 ~PathEncodingTable()
 {
+}
+
+std::ostream& osl::operator<<(std::ostream& os, const osl::PathEncoding& path)
+{
+  os << std::hex << path.getPath() << std::dec << " " << path.getDepth();
+  return os;
 }
 
 /* ------------------------------------------------------------------------- */
