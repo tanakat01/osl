@@ -27,7 +27,8 @@ namespace osl
     {
       //      BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
       typedef move_action::NotKingOpenFilter<P,State,Action> safe_action_t;
-    private:
+//    private:
+    public:
       /**
        * 相手の駒を取ることによって利きを逃れる.
        * 逃げ出す駒で取る手は生成しない（2003/5/12）

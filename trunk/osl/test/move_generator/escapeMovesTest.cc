@@ -45,6 +45,19 @@ using namespace osl;
 using namespace osl::move_action;
 using namespace osl::move_generator;
 extern bool isShortTest;
+
+void assertSafe(const SimpleState& state, const MoveVector& moves)
+{
+  if (! isShortTest)
+    std::cerr << moves;
+  for (size_t i=0; i<moves.size(); ++i)
+  {
+    CPPUNIT_ASSERT((move_classifier::SafeMove<BLACK>::isSafeMove
+		    (state, getPtype(moves[i]), getFrom(moves[i]),
+		     getTo(moves[i]))));
+  }
+}
+
 void EscapeMovesTest::testBug()
 {
   SimpleState state = CsaString(
@@ -61,18 +74,46 @@ void EscapeMovesTest::testBug()
     "P-00FU00FU00KE00GI00GI00KI\n"
     "+\n").getInitialState();
   test_state_t eState(state);
+  const Position kingPosition = newPosition(8,6);
+  Liberty8<BLACK> liberty(state, kingPosition);
+  CPPUNIT_ASSERT_EQUAL(2, liberty.count());
+  {
+    NearMask nearMask=liberty.getMask();
+    /*
+     * 以下のルーチンは8個の条件文の方が速いかもしれない
+     */
+    while (nearMask!=0)
+    {
+      int i=bsf(nearMask);
+      nearMask&=~(1<<i);
+      Direction dir=static_cast<Direction>(i);
+      Offset offset=directionTable.getOffset<BLACK>(dir);
+      if (!isShortTest)
+	std::cerr << kingPosition - offset << "\n";
+    }
+  }
+  
   MoveVector moves;
   Store store(moves);
-  Escape<BLACK,test_state_t::effect_state_t,Store>::
+
+  typedef move_action::NotKingOpenFilter<BLACK,test_state_t,Store>
+    safe_action_t;
+  safe_action_t safe(eState,store);
+  Escape<BLACK,test_state_t,Store>::
+    generateCaptureKing(eState,state.getPieceAt(kingPosition),
+			newPosition(7,5), safe);
+  assertSafe(eState, moves);
+  moves.clear();
+
+  Escape<BLACK,test_state_t,Store>::
+    generateEscape<KING>(eState,state.getPieceAt(kingPosition),store);
+  assertSafe(eState, moves);
+  CPPUNIT_ASSERT_EQUAL((size_t)2, moves.size());
+
+  moves.clear();
+  Escape<BLACK,test_state_t,Store>::
     generateKingEscape(eState,MOVE_INVALID,store);
-  if (! isShortTest)
-    std::cerr << moves;
-  for (size_t i=0; i<moves.size(); ++i)
-  {
-    CPPUNIT_ASSERT((move_classifier::SafeMove<BLACK>::isSafeMove
-		    (state, getPtype(moves[i]), getFrom(moves[i]),
-		     getTo(moves[i]))));
-  }
+  assertSafe(eState, moves);
   CPPUNIT_ASSERT_EQUAL((size_t)2, moves.size());
 }
 
