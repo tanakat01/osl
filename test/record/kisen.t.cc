@@ -1,16 +1,45 @@
-#include "kisenTest.h"
+#include "osl/record/kisen.h"
+#include "osl/stl/vector.h"
 #include "osl/apply_move/applyMove.h"
+
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+
 #include <iostream>
 #include <iterator>
+
+class KisenTest : public CppUnit::TestFixture 
+{
+  CPPUNIT_TEST_SUITE( KisenTest );
+  CPPUNIT_TEST( testShow );
+  CPPUNIT_TEST( testConsistent );
+  CPPUNIT_TEST( testGetPlayer );
+  CPPUNIT_TEST( testGetRating );
+  CPPUNIT_TEST_SUITE_END();
+ private:
+  osl::Record rec;
+  osl::SimpleState state;
+  osl::vector<osl::Move> moves;
+ public:
+  void setUp();
+  void testShow();
+  void testConsistent();
+  void testGetPlayer();
+  void testGetRating();
+};
+
+CPPUNIT_TEST_SUITE_REGISTRATION( KisenTest );
+
 using namespace osl;
 extern bool isShortTest;
 
-void kisenTest::setUp(){
+void KisenTest::setUp(){
 }
 
 const char *filename = OSL_DATADIR "kisen/01.kif";
+const char *ipxFilename = OSL_DATADIR "kisen/01.ipx";
 
-void kisenTest::testShow(){
+void KisenTest::testShow(){
   KisenFile kisenFile(filename);
   moves = kisenFile.getMoves(0);  
   CPPUNIT_ASSERT( !moves.empty() );
@@ -19,7 +48,7 @@ void kisenTest::testShow(){
 	   std::ostream_iterator<Move>( std::cout , "\n" ));
 }
 
-void kisenTest::testConsistent(){
+void KisenTest::testConsistent(){
   KisenFile kisenFile(filename);
   extern bool isShortTest;
   const size_t count=isShortTest ? (size_t)100u : std::min((size_t)10000u, kisenFile.size());
@@ -34,6 +63,24 @@ void kisenTest::testConsistent(){
     }
   }
 }
+
+void KisenTest::testGetPlayer(){
+  KisenIpxFile kisenIpxFile(ipxFilename);
+  CPPUNIT_ASSERT("raymond"==kisenIpxFile.getPlayer(2,BLACK) ||
+		 (std::cerr <<kisenIpxFile.getPlayer(2,BLACK) << std::endl,0)
+		 );
+  CPPUNIT_ASSERT("Yang_WengLi"==kisenIpxFile.getPlayer(2,WHITE) ||
+		 (std::cerr <<kisenIpxFile.getPlayer(2,WHITE) << std::endl,0)
+		 );
+}
+
+void KisenTest::testGetRating(){
+  KisenIpxFile kisenIpxFile(ipxFilename);
+  CPPUNIT_ASSERT_EQUAL(2149u,kisenIpxFile.getRating(6,BLACK));
+  CPPUNIT_ASSERT_EQUAL(2165u,kisenIpxFile.getRating(6,WHITE));
+}
+
+
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

@@ -103,6 +103,45 @@ namespace record
     }
     return moves;
   }
+  KisenIpxFile::KisenIpxFile(const std::string& fileName) 
+    :ifs(fileName.c_str()) 
+  {
+    if (! ifs)
+      throw CsaIOError("KisenIpxFile not found");
+    ifs.seekg(0,std::ios::end);
+    assert((ifs.tellg() % 256)==0);
+    numberOfGames=ifs.tellg()/256;
+  }
+  const std::string KisenIpxFile::getPlayer(size_t index,Player pl)
+  {
+    assert(index<size());
+    vector<Move> moves;
+    if (index == 172518) 	// 不良データ
+	return std::string("");
+    ifs.seekg(index*256,std::ios::beg);
+    CArray<unsigned char, 256> cbuf;
+    ifs.read(reinterpret_cast<char *>(&cbuf[0]),256);
+    int startIndex=0;
+    if(pl==WHITE)startIndex=14;
+    char buf[15];
+    buf[14]='\0';
+    strncpy(&buf[0],reinterpret_cast<char *>(&cbuf[startIndex]),14);
+    return std::string(buf);
+  }
+  unsigned int KisenIpxFile::getRating(size_t index,Player pl)
+  {
+    assert(index<size());
+    vector<Move> moves;
+    if (index == 172518) 	// 不良データ
+      return 0;
+    ifs.seekg(index*256,std::ios::beg);
+    CArray<unsigned char, 256> cbuf;
+    ifs.read(reinterpret_cast<char *>(&cbuf[0]),256);
+    int startIndex=0324;
+    if(pl==WHITE)startIndex=0326;
+    return cbuf[startIndex]+256*cbuf[startIndex+1];
+  }
+
 } // namespace record
 } // namespace osl
 
