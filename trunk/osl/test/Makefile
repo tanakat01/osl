@@ -57,10 +57,10 @@ mytest: $(OBJS) $(OSL_LIB_DIR)/libosl.a
 
 #	$(CXX) $(L_FLAGS) -o mytest $(OBJS) $(L_POSTFLAGS) -losl -lcppunit
 
-stateTest: stateTest.o
+stateTest: stateTest.cc
 	$(CXX) $(CXXFLAGS) -DMAIN -o $@ stateTest.cc $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
 
-evalTest: evalTest.o
+evalTest: evalTest.cc ../lib/libosl.a
 	$(CXX) $(CXXFLAGS) -DMAIN -o $@ evalTest.cc $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
 
 
