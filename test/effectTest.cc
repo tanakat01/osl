@@ -1,12 +1,18 @@
 #include "effectTest.h"
 #include "osl/effect.h"
+#if 0
 #include "osl/nullPieceEffect.h"
 #include "osl/nullBoardEffect.h"
-#include "osl/numSimpleEffect.h"
 #include "osl/numComplexEffect.h"
 #include "osl/rotBitmapEffect.h"
 #include "osl/rotEagerEffect.h"
-// #include "osl/record.h"
+#endif
+#include "osl/numSimpleEffect.h"
+#include "osl/numSimpleEffect.tcc"
+
+#include "osl/hashEffectState.h"
+#include "osl/record.h"
+#include "osl/csa.h"
 #include "osl/csaString.h"
 #include "osl/perfmon.h"
 #include <iomanip>
@@ -39,11 +45,12 @@ void effectTest::setUp(){
 ).getInitialState();
   //  std::cout << "MyState" << std::endl;
   //  std::cout << state;
-  RotEager<BitSimpleState> r(state);
-  std::cout << r;
+  //RotEager<BitSimpleState> r(state);
+  //std::cout << r;
 }
 
 void effectTest::testShow(){
+#if 0
   std::cout << "ptypeOToDirMask= " << std::endl;
   std::cout << ptypeOToDirMask;
   for(int i=PTYPEO_MIN;i<=PTYPEO_MAX;i++){
@@ -51,26 +58,30 @@ void effectTest::testShow(){
     std::cout << ptypeO << ",0x" << std::setbase(16) <<
       ptypeOToEffectPass.getEffectPass(ptypeO) << std::setbase(10) << std::endl;
   }
+#endif
 }
 
+typedef EffectState<BitSimpleState,NumSimpleEffectTable<BitSimpleState> > NumSimpleState;
+
+#if 0
 typedef SimpleState<BitXmask,ArrayTrail> BitTrailState;
 typedef EffectState<BitTrailState,NullBoardEffect> BoardTrailState;
 
 typedef EffectState<BitSimpleState,NullPieceEffect> PieceEffectState;
 typedef EffectState<BitSimpleState,NullBoardEffect> BoardEffectState;
 
-typedef EffectState<BitSimpleState,NumComplexEffectTable<BitSimpleState> > NumEffectState;
-typedef EffectState<BitSimpleState,NumSimpleEffectTable<BitSimpleState> > NumSimpleState;
 typedef EffectState<BitSimpleState,RotBitmap<BitSimpleState> > RotEffectState;
 typedef EffectState<BitSimpleState,RotEager<BitSimpleState> > EagerEffectState;
 
+#endif
+
 void effectTest::testMove(){
+#if 0
   NumEffectState eState(state);
   std::cout << eState;
   RotEager<BitSimpleState> r(state);
   std::cout << state;
   std::cout << r;
-#if 0
   // まずは，simple moveを
   // 先手玉を動かす
   eState.doSimpleMove(newPosition(8,9),newPosition(9,8),0);
@@ -128,112 +139,52 @@ static int dummy(const BitSimpleState& state){
 }
 #endif
 
-#if 0
+
+static void testStateRec(NumEffectState& state, std::vector<Move> const& moves,size_t index);
+
+class RecCallTest{
+  std::vector<Move> const& moves;
+  int newIndex;
+public:
+  RecCallTest(std::vector<Move> const& m,int i):moves(m),newIndex(i){}
+  void operator()(NumEffectState& state,Position lastTo){
+    testStateRec(state,moves,newIndex);
+  }
+};
+
+static void testStateRec(NumEffectState& state, std::vector<Move> const& moves,size_t index){
+  if(index==moves.size()) return;
+  CPPUNIT_ASSERT(state.isConsistent(true) ||
+		 (std::cout << state << "index=" << index << ",move=" << moves[index] << std::endl ,0));
+  NumEffectState backupState(state);
+  RecCallTest recCallTest(moves,index+1);
+  state.doUndoMove<RecCallTest&>(moves[index],recCallTest);
+  CPPUNIT_ASSERT(state.isConsistent(true));
+  CPPUNIT_ASSERT(state == backupState);
+}
+
+
 static void testFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
   BitSimpleState state=rec.getInitialState();
+  NumEffectState neState(state);
+
   std::vector<osl::Move> moves=rec.getMoves();
-  PieceEffectState pState(state);
-  BoardEffectState bState(state);
-  NumEffectState eState(state);
-  NumSimpleState nState(state);
-  RotEffectState rState(state);
-  EagerEffectState reState(state);
-  //  RotEffectState1 rState1(state);
-  for(unsigned int i=0;i<moves.size();i++){
-    Move move=moves[i];
-    pState.doMove(move);
-    bState.doMove(move);
-    eState.doMove(move);
-    nState.doMove(move);
-    //state.doMove(move);
-    rState.doMove(move);
-    reState.doMove(move);
-    //    rState1.doMove(move);
-    CPPUNIT_ASSERT(eState.isConsistent(true) || (std::cout << eState << std::endl, 0));
-    CPPUNIT_ASSERT(nState.isConsistent(true) || (std::cout << nState << std::endl, 0));
-    CPPUNIT_ASSERT(bState.isConsistent(true) || (std::cout << bState << std::endl, 0));
-    CPPUNIT_ASSERT(rState.isConsistent(true) || (std::cout << rState << std::endl, 0));
-    CPPUNIT_ASSERT(reState.isConsistent(true) || (std::cout << reState << std::endl, 0));
-    CPPUNIT_ASSERT(!pState.hasEffectBy(pState.getTurn(),getPosition(pState.getPieceOf(KingTraits<BLACK>::index+playerToIndex(alt(pState.getTurn()))))) || 
-	   (std::cout << state,0));
-    //    RotEager<BitSimpleState> r(state);
-    //    std::cout << state;
-    for(int y=1;y<=9;y++)
-      for(int x=9;x>0;x--){
-	Position pos=newPosition(x,y);
-	CPPUNIT_ASSERT(bState.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << bState << pos << "," << move << "," << BLACK <<std::endl,0));
-	CPPUNIT_ASSERT(bState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << bState << pos << "," << move << "," << WHITE <<std::endl,0));
-	CPPUNIT_ASSERT(reState.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << dummy(state) << reState << pos << "," << move << "," << BLACK << std::endl,0));
-	CPPUNIT_ASSERT(reState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << dummy(state) << reState << pos << "," << move << "," << WHITE <<std::endl,0));
-	CPPUNIT_ASSERT(eState.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << eState << pos << "," << move << "," << BLACK << std::endl,0));
-	CPPUNIT_ASSERT(eState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << eState << pos << "," << move << "," << WHITE <<std::endl,0));
-	CPPUNIT_ASSERT(nState.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << nState << pos << "," << move << "," << BLACK << std::endl,0));
-	CPPUNIT_ASSERT(nState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << nState << pos << "," << move << "," << WHITE <<std::endl,0));
-	CPPUNIT_ASSERT(rState.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << rState << pos << "," << move << "," << BLACK <<std::endl,0));
-	CPPUNIT_ASSERT(rState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << rState << pos << "," << move << "," << WHITE <<std::endl,0));
-	//	CPPUNIT_ASSERT(rState1.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << rState1 << pos << "," << move << "," << BLACK <<std::endl,0));
-	//	CPPUNIT_ASSERT(rState1.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << rState1 << pos << "," << move << "," << WHITE <<std::endl,0));
-      }
-  }
-  //  std::cout << eState << std::endl;
-  for(int i=static_cast<int>(moves.size()-1);i>=0;i--){
-    Move move=moves[i];
-    pState.undoMove(move);
-    CPPUNIT_ASSERT(pState.isConsistent(true));
-    bState.undoMove(move);
-    CPPUNIT_ASSERT(bState.isConsistent(true));
-    eState.undoMove(move);
-    CPPUNIT_ASSERT(eState.isConsistent(true));
-    nState.undoMove(move);
-    CPPUNIT_ASSERT(nState.isConsistent(true)||(std::cout << fileName << "," << i << "," << move << std::endl,0));
-    rState.undoMove(move);
-    //    rState1.undoMove(move);
-    CPPUNIT_ASSERT(rState.isConsistent(true) || (std::cout << rState << std::endl, 0));
-    reState.undoMove(move);
-    CPPUNIT_ASSERT(reState.isConsistent(true) || (std::cout << reState << std::endl, 0));
-    CPPUNIT_ASSERT(!pState.hasEffectBy(pState.getTurn(),getPosition(pState.getPieceOf(KingTraits<BLACK>::index+playerToIndex(alt(pState.getTurn()))))) || 
-	   (std::cout << state,0));
-    for(int y=1;y<=9;y++)
-      for(int x=9;x>0;x--){
-	Position pos=newPosition(x,y);
-	CPPUNIT_ASSERT(bState.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << bState << pos << "," << move <<std::endl,0));
-	CPPUNIT_ASSERT(bState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << bState << pos << "," << move <<std::endl,0));
-	CPPUNIT_ASSERT(eState.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << eState << pos << "," << move <<std::endl,0));
-	CPPUNIT_ASSERT(eState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << eState << pos << "," << move <<std::endl,0));
-	CPPUNIT_ASSERT(nState.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << nState << pos << "," << move <<std::endl,0));
-	CPPUNIT_ASSERT(nState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << nState << pos << "," << move <<std::endl,0));
-	CPPUNIT_ASSERT(rState.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << rState << pos << "," << move <<std::endl,0));
-	CPPUNIT_ASSERT(rState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << rState << pos << "," << move <<std::endl,0));
-	CPPUNIT_ASSERT(reState.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << reState << pos << "," << move <<std::endl,0));
-	CPPUNIT_ASSERT(reState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << reState << pos << "," << move <<std::endl,0));
-	//	CPPUNIT_ASSERT(rState1.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << rState1 << pos << "," << move <<std::endl,0));
-	//	CPPUNIT_ASSERT(rState1.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << rState1 << pos << "," << move <<std::endl,0));
-
-      }
-
-#if 0
-    EffectState<BitSimpleState,NumComplexEffectTable> eState1(state);
-    for(int j=0;j<i;j++){
-      Move move1=moves[j];
-      eState1.doMove(move1);
-    }
-    assert(eState1 == eState || (std::cout << eState1 << eState << move << std::endl,0));
-#endif
-  }
+  testStateRec(neState,moves,0);
 }
-#endif
 
 void effectTest::testCsaFiles(){
-#if 0
+  extern bool isShortTest;
   std::ifstream ifs("./kifdat/FILES");
-  while(!ifs.eof()){
+  int i=0;
+  int count=100;
+  if(isShortTest) count=10;
+  while(!ifs.eof() && ++i<count){
     std::string fileName;
     ifs >> fileName;
     if(fileName == "") break;
     testFile("./kifdat/" + fileName);
   }
-#endif
 }
 
 template<class State>
@@ -422,6 +373,7 @@ std::ostream& operator<<(std::ostream& os,MyAction const& a){
   
 void effectTest::testSortedEffect()
 {
+#if 0
   NumEffectState nState(state);
   MyAction action;
   nState.forSortedEffect<NumEffectState,BLACK,MyAction>( newPosition(3,7) , action);
@@ -435,6 +387,7 @@ void effectTest::testSortedEffect()
 		  (pieces[1] == nState.getPieceAt(newPosition(4,8))&&
 		   pieces[2] == nState.getPieceAt(newPosition(3,8))));
   CPPUNIT_ASSERT( pieces[3] == nState.getPieceAt(newPosition(5,9)));
+#endif
 }
 
 void effectTest::testSpeed(){

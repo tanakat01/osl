@@ -21,6 +21,9 @@ namespace osl{
   template<typename Xmask,typename Trail>
   bool operator==(const SimpleState<Xmask,Trail>& st1,const SimpleState<Xmask,Trail>& st2);
 
+  template <typename State,typename F>
+  void doUndoMoveFun(State& state,Move move,F func);
+
   template<typename Xmask,typename Trail>
   class SimpleState{
     friend std::ostream& operator<< <>(std::ostream& os,const SimpleState& state);
@@ -38,6 +41,7 @@ namespace osl{
     
     Trail trail;
   public:
+    typedef SimpleState<Xmask,Trail> state_t;
     typedef typename Trail::ptr TrailPtr;
     TrailPtr getPtr() const{return trail.getPtr();}
     void unwind(TrailPtr ptr){ trail.unwind(ptr); }
@@ -126,32 +130,35 @@ namespace osl{
     void doMove(Move move);
     void undoMove(Move move);
 
-    template <typename F,typename R>
-    R doUndoSimpleMove(Position from, Position to, int promoteMask,F func){
+    template <typename F>
+    void doUndoSimpleMove(Position from, Position to, int promoteMask,F func){
       doSimpleMove(from,to,promoteMask);
-      R ret=func(*this,to);
+      setTurn(alt(getTurn()));
+      func(*this,to);
+      setTurn(alt(getTurn()));
       undoSimpleMove(from,to,promoteMask);
-      return ret;
     }
-    template <typename F,typename R>
-    R doUndoPutMove(Position to, Ptype ptype,F func){
+    template <typename F>
+    void doUndoPutMove(Position to, Ptype ptype,F func){
       doPutMove(to,ptype);
-      R ret=func(*this,to);
+      setTurn(alt(getTurn()));
+      func(*this,to);
+      setTurn(alt(getTurn()));
       undoPutMove(to,ptype);
-      return ret;
     }
-    template <typename F,typename R>
-    R doUndoCaptureMove(Position from, Position to, Piece p1,int promoteMask,F func){
-      Ptype capturePtype=getPtype(getPieceAt(to));
+    template <typename F>
+    void doUndoCaptureMove(Position from, Position to, Piece p1,int promoteMask,F func){
+      Ptype capturePtype=getPtype(p1);
       doCaptureMove(from,to,p1,promoteMask);
-      R ret=func(*this,to);
+      setTurn(alt(getTurn()));
+      func(*this,to);
+      setTurn(alt(getTurn()));
       undoCaptureMove(from,to,capturePtype,promoteMask);
-      return ret;
     }
-    /** R は boost::function_traits<F>::result_type で推測可能のはず */
-    template <typename F,typename R>
-    R doUndoMove(Move move,F func){
-      return doUndoMoveFun(*this,move,func,Type2Type<R>());
+    /** */
+    template <typename F>
+    void doUndoMove(Move move,F func){
+      doUndoMoveFun<state_t,F>(*this,move,func);
     }
     // effect
     template<Player P>
@@ -217,7 +224,9 @@ namespace osl{
   
   template<typename State>
   inline void doMoveFun(State & state,Move move){
-    assert(state.isAlmostValidMove(move));
+    assert(state.isAlmostValidMove(move) ||
+	   (std::cerr << state << move << std::endl,0)
+	   );
     Position from=getFrom(move);
     Position to=getTo(move);
     if(from==OFFBOARD){
@@ -258,20 +267,20 @@ namespace osl{
     }
   }
   
-  template <typename State,typename F,typename R>
-  R doUndoMoveFun(State& state,Move move,F func,Type2Type<R>){
+  template <typename State,typename F>
+  void doUndoMoveFun(State& state,Move move,F func){
     Position from=getFrom(move);
     Position to=getTo(move);
     if(from==OFFBOARD){
-      return state.template doUndoPutMove<F,R>(to,getPtype(move),func);
+      state.template doUndoPutMove<F>(to,getPtype(move),func);
     }
     else{
       Piece p1=state.getPieceAt(to);
       if(p1 != PIECE_EMPTY){
-	return state.template doUndoCaptureMove<F,R>(from,to,p1,getPromoteMask(move),func);
+	state.template doUndoCaptureMove<F>(from,to,p1,getPromoteMask(move),func);
       }
       else{
-	return state.template doUndoSimpleMove<F,R>(from,to,getPromoteMask(move),func);
+	state.template doUndoSimpleMove<F>(from,to,getPromoteMask(move),func);
       }
     }
   }
