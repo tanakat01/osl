@@ -110,7 +110,7 @@ void PiecePairPieceEvalTest::testSum()
   std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
-  for (int i=0;i<(isShortTest ? 100 : 10) && (ifs >> file_name) ; i++)
+  for (int i=0;i<(isShortTest ? 20 : 400) && (ifs >> file_name) ; i++)
   {
     if (file_name == "") 
       break;
@@ -126,7 +126,7 @@ void PiecePairPieceEvalTest::testSum()
 
     CPPUNIT_ASSERT_EQUAL(piece_eval.value() + raw_eval.value(),
 			 sum_eval.value());
-    
+    const int tolerance = (40*39/2)*128/100; // cumulative errors
     for (unsigned int i=0; i<moves.size(); i++)
     {
       const Move m = moves[i];
@@ -135,11 +135,14 @@ void PiecePairPieceEvalTest::testSum()
       ApplyMoveOfTurn::doMove(sum_eval, state, m);
       ApplyMoveOfTurn::doMove(state, m);
 
-      if (abs(piece_eval.value() + (raw_eval.rawValue()*128/100)
-	      -sum_eval.rawValue()) >= 80) // 40 * 128
+      if (isShortTest
+	  && abs(piece_eval.value() + (raw_eval.rawValue()*128/100)
+		 -sum_eval.rawValue()) >= 80)
       {
 	std::cerr << state << "\n";
-	std::cerr << piece_eval.value() << " + " << raw_eval.rawValue()*128/100
+	std::cerr << piece_eval.value() 
+		  << " + " << raw_eval.rawValue()*128/100
+		  << " (" << raw_eval.rawValue() << ")"
 		  << " != " << sum_eval.rawValue();
 	PieceValues values;
 	PiecePairPieceEval::setValues(state, values);
@@ -148,7 +151,7 @@ void PiecePairPieceEvalTest::testSum()
 	PiecePairRawEval::showValues(std::cerr, state, values);
       }
       CPPUNIT_ASSERT(abs(piece_eval.value() + (raw_eval.rawValue()*128/100)
-			 - sum_eval.rawValue()) < 80);
+			 - sum_eval.rawValue()) < tolerance);
     }
   }
 }
