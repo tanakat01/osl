@@ -210,6 +210,9 @@ examineCapture(QuiescenceRecord *record,
 	       int& cur_val, MoveVector& moves, int& alpha, int beta, 
 	       eval_t ev, Piece last_move_piece)
 {
+  assert(alpha % 2);
+  assert(beta % 2);
+
   if (! isRecorded<has_record,Ptype>(record, PTYPE))
   {
     moves.clear();
@@ -238,6 +241,9 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
 	     int& alpha, int beta, eval_t ev,
 	     Position dont_capture)
 {
+  assert(alpha % 2);
+  assert(beta % 2);
+
   assert(EvalTraits<P>::notLessThan(alpha, cur_val));
   while (first != last)
   {
@@ -272,7 +278,7 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
       cur_val = result;
       if (EvalTraits<P>::betterThan(result, alpha))
       {
-	alpha = result;
+	alpha = result + EvalTraits<P>::delta;
 	if (has_record)
 	{
 	  // 取り合いの結果詰なら本当に詰
@@ -363,7 +369,7 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
   const int result = staticValueWithThreat<P>(ev, eval_alpha);
   if (has_record)
   {
-    record->setStaticValue(EvalTraits<P>::notLessThan(eval_alpha, result) 
+    record->setStaticValue(EvalTraits<P>::betterThan(eval_alpha, result) 
 			   ? QuiescenceRecord::UPPER_BOUND
 			   : QuiescenceRecord::EXACT,
 			   result);
@@ -377,13 +383,13 @@ int osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 search(int alpha, int beta, eval_t ev, Move last_move)
 {
   ++node_count;
-  assert((alpha % 2) ==0);
-  assert((beta % 2) == 0);
+  assert(alpha % 2);
+  assert(beta % 2);
   assert(EvalTraits<P>::notLessThan(beta, alpha));
   
   // 自殺手を手生成でフィルタすると遅くなるので動かしてからチェック
   if (EffectUtil::isKingInCheck(alt(P), state))
-    return base_t::minusInfty(alt(P));
+    return base_t::winByFoul(P);
 
   QuiescenceRecord *record = qallocate(table, state, depth()-QSearchTraits::MaxDepth);
   int result;
@@ -419,6 +425,8 @@ searchMain(QuiescenceRecord *record,
   static stat::Ratio ratio("QSearch: cut");
 #endif
   assert((! has_record) || record);
+  assert(alpha % 2);
+  assert(beta % 2);
 
   const Position last_to = last_move.to();
 
@@ -430,10 +438,10 @@ searchMain(QuiescenceRecord *record,
       if (EvalTraits<P>::notLessThan(record->lowerBound(), cur_val))
       {
 	cur_val = record->lowerBound();
-	if (EvalTraits<P>::notLessThan(record->lowerBound(), alpha))
+	if (EvalTraits<P>::betterThan(record->lowerBound(), alpha))
 	{
-	  alpha  = record->lowerBound();
-	  if (EvalTraits<P>::notLessThan(record->lowerBound(), beta))
+	  alpha  = record->lowerBound() + EvalTraits<P>::delta;
+	  if (EvalTraits<P>::betterThan(record->lowerBound(), beta))
 	  {
 #ifndef NDEBUG
 	    ratio.add(true);
@@ -460,10 +468,10 @@ searchMain(QuiescenceRecord *record,
 #endif
     if (record->upperDepth() >= depth())
     {
-      if (EvalTraits<P>::notLessThan(beta, record->upperBound()))
+      if (EvalTraits<P>::betterThan(beta, record->upperBound()))
       {
-	beta = record->upperBound();
-	if (EvalTraits<P>::notLessThan(alpha, record->upperBound()))
+	beta = record->upperBound() - EvalTraits<P>::delta;
+	if (EvalTraits<P>::betterThan(alpha, record->upperBound()))
 	{
 #ifndef NDEBUG
 	  ratio.add(true);
@@ -518,23 +526,23 @@ searchMain(QuiescenceRecord *record,
   if (EvalTraits<P>::notLessThan(static_value, cur_val))
   {
     cur_val = static_value;
-    if (EvalTraits<P>::notLessThan(cur_val, alpha))
+    if (EvalTraits<P>::betterThan(cur_val, alpha))
     {
-      alpha = cur_val;
+      alpha = cur_val + EvalTraits<P>::delta;
       if (has_record)
       {
 	assert((record->lowerDepth() < depth())
 	       || EvalTraits<P>::notLessThan(cur_val, record->lowerBound()));
 	record->setLowerBound(depth(), cur_val, record->bestMove());
       }
-      if (EvalTraits<P>::notLessThan(cur_val, beta))
+      if (EvalTraits<P>::betterThan(cur_val, beta))
 	return cur_val;
     }
   }
 
   // 反映済のはず
-  assert(alpha == EvalTraits<P>::max(alpha, cur_val));
-  assert(! EvalTraits<P>::notLessThan(alpha, beta));
+  assert(alpha == EvalTraits<P>::max(alpha, cur_val + EvalTraits<P>::delta));
+  assert(EvalTraits<P>::notLessThan(beta, alpha));
 
   Piece last_capture_piece = Piece::EMPTY();
   if (has_record)
@@ -639,7 +647,9 @@ examineTakeBack(const MoveVector& moves,
 		int& cur_val, int& alpha, int beta, eval_t ev,
 		Piece king_attack_piece)
 {
-  assert(EvalTraits<P>::notLessThan(alpha, cur_val));
+  assert(alpha % 2);
+  assert(beta % 2);
+  assert(EvalTraits<P>::betterThan(alpha, cur_val));
   assert(EvalTraits<P>::notLessThan(beta, alpha));
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
@@ -675,6 +685,8 @@ bool osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 examineTakeBack2(const MoveVector& moves,
 		 int& threat2, int& threat1, int beta1, int beta2, eval_t ev)
 {
+  assert(beta1 % 2);
+  assert(beta2 % 2);
   assert(EvalTraits<P>::notLessThan(threat1, threat2));
   assert(EvalTraits<P>::betterThan(beta1, threat1));
   assert(EvalTraits<P>::betterThan(beta2, threat2));
@@ -697,7 +709,7 @@ examineTakeBack2(const MoveVector& moves,
     const int beta = EvalTraits<P>::notLessThan(threat1, beta2) ? beta2 : beta1;
     int result;
     QSearchNextTakeBack<QuiescenceSearch,P> 
-      helper(result, this, threat2, beta, new_ev, *p);
+      helper(result, this, threat2+EvalTraits<P>::delta, beta, new_ev, *p);
     ApplyMoveWithPath<P>::doUndoMove(static_cast<effect_state_t&>(state), 
 				     path, *p, helper);
 
@@ -714,14 +726,14 @@ examineTakeBack2(const MoveVector& moves,
     {
       threat2 = threat1;
       threat1 = best_value;
-      return EvalTraits<P>::notLessThan(threat1, beta1)
-	|| EvalTraits<P>::notLessThan(threat2, beta2);
+      return EvalTraits<P>::betterThan(threat1, beta1)
+	|| EvalTraits<P>::betterThan(threat2, beta2);
     } 
     else 
     {
       assert(EvalTraits<P>::notLessThan(best_value, threat2));
       threat2 = best_value;
-      return EvalTraits<P>::notLessThan(threat2, beta2);
+      return EvalTraits<P>::betterThan(threat2, beta2);
     }
   }
   // まともな手が無かった場合
@@ -733,10 +745,13 @@ template <osl::Player P>
 int osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_piece)
 {
+  assert(alpha % 2);
+  assert(beta % 2);
+  
   ++node_count;
   assert(EvalTraits<P>::notLessThan(beta, alpha));
   if (EffectUtil::isKingInCheck(alt(P), state))
-    return base_t::minusInfty(alt(P));
+    return base_t::winByFoul(P);
 
   const Position last_to = last_move.to();
   MoveVector moves;
@@ -797,14 +812,14 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
   else
   {
     cur_val = ev.value();
-    if (EvalTraits<P>::notLessThan(cur_val, beta)) // generate の省略
+    if (EvalTraits<P>::betterThan(cur_val, beta)) // generate の省略
       return cur_val;
     generateCaptureMoves<P>(last_move_piece, moves);
   }
   if (EvalTraits<P>::betterThan(cur_val, alpha))
   {
-    alpha = cur_val;
-    if (EvalTraits<P>::notLessThan(cur_val, beta))
+    alpha = cur_val + EvalTraits<P>::delta;
+    if (EvalTraits<P>::betterThan(cur_val, beta))
       return cur_val;
   }
   if (last_attack_piece != Piece::EMPTY())
@@ -813,7 +828,7 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
   else
     SortCaptureMoves::sortByMovingPiece(moves);
 
-  assert(EvalTraits<P>::notLessThan(alpha, cur_val));
+  assert(EvalTraits<P>::betterThan(alpha, cur_val));
   if (examineTakeBack<P>(moves, cur_val, alpha, beta, ev, king_attack_piece))
     return cur_val;
   
@@ -826,6 +841,7 @@ template <osl::Player P>
 int osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 staticValueWithThreat(eval_t ev, int alpha)
 {
+  assert(alpha % 2);
   assert(! EffectUtil::isKingInCheck(P, state));
   const int static_value = ev.value();
   if (EvalTraits<P>::notLessThan(alpha, static_value))
@@ -833,11 +849,13 @@ staticValueWithThreat(eval_t ev, int alpha)
   const Player O = PlayerTraits<P>::opponent;
 
   const int o_beta1
-    = EvalTraits<O>::min(base_t::winByCheckmate(O),
-			 static_value - FirstThreat*(static_value - alpha));
+    = (EvalTraits<O>::min(base_t::winByCheckmate(O),
+			 static_value - FirstThreat*(static_value - alpha))
+       - EvalTraits<O>::delta);
   const int o_beta2
-    = EvalTraits<O>::min(base_t::winByCheckmate(O),
-			 static_value - SecondThreat*(static_value - alpha));
+    = (EvalTraits<O>::min(base_t::winByCheckmate(O),
+			 static_value - SecondThreat*(static_value - alpha))
+       - EvalTraits<O>::delta);
 
   int threat1 = static_value;
   int threat2 = static_value;

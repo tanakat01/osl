@@ -305,7 +305,7 @@ void QuiescenceSearchTest::testCaptureCheck()
       std::cerr << ev.value() << "\n";
     const Move last_move = Move(Position(3,9),SILVER,WHITE);
     const int val2 = searcher2.search(BLACK, ev, last_move);
-    const int val2n = searcher2.search<BLACK>(-1102, -1098, ev, last_move);
+    const int val2n = searcher2.search<BLACK>(-1101, -1099, ev, last_move);
     CPPUNIT_ASSERT_EQUAL(val2, val2n);
   }
   {
@@ -330,7 +330,7 @@ void QuiescenceSearchTest::testCaptureCheck()
     // +2818OU -4938NG PASS
     const Move last_move = Move(Position(3,9),BISHOP,WHITE);
     const int val3  = searcher3.search(BLACK, ev, last_move);
-    const int val3n = searcher3.search<BLACK>(val3-2, val3+2, 
+    const int val3n = searcher3.search<BLACK>(val3-1, val3+1, 
 					      ev, last_move);
     // window を狭めても結果が同じ
     CPPUNIT_ASSERT_EQUAL(val3, val3n);
@@ -522,7 +522,7 @@ void QuiescenceSearchTest::testTakeBack()
     qsearch_t searcher(state, table);
     PieceEval ev(state);
     const int value = searcher.takeBackValue<WHITE>
-      (1000, -1000, ev, Move(Position(2,6),PAWN,BLACK));
+      (1001, -1001, ev, Move(Position(2,6),PAWN,BLACK));
     CPPUNIT_ASSERT_EQUAL(0, value);
   }
   {
@@ -541,7 +541,7 @@ void QuiescenceSearchTest::testTakeBack()
     qsearch_t searcher(state, table);
     PieceEval ev(state);
     const int value = searcher.takeBackValue<WHITE>
-      (1000, -1000, ev, Move(Position(2,4),PAWN,BLACK));
+      (1001, -1001, ev, Move(Position(2,4),PAWN,BLACK));
     CPPUNIT_ASSERT_EQUAL(0, value);
   }
   {
@@ -560,7 +560,7 @@ void QuiescenceSearchTest::testTakeBack()
     qsearch_t searcher(state, table);
     PieceEval ev(state);
     const int value = searcher.takeBackValue<WHITE>
-      (1000, -1000, ev, Move(Position(2,4),PAWN,BLACK));
+      (1001, -1001, ev, Move(Position(2,4),PAWN,BLACK));
     CPPUNIT_ASSERT_EQUAL(-Pawn*2, value);
   }
   {
@@ -579,7 +579,7 @@ void QuiescenceSearchTest::testTakeBack()
     qsearch_t searcher(state, table);
     PieceEval ev(state);
     const int value = searcher.takeBackValue<BLACK>
-      (-1000, 1000, ev, Move(Position(4,7),KNIGHT,WHITE));
+      (-1001, 1001, ev, Move(Position(4,7),KNIGHT,WHITE));
     CPPUNIT_ASSERT_EQUAL(0, value);
   }
   {				// 詰
@@ -601,7 +601,7 @@ void QuiescenceSearchTest::testTakeBack()
     qsearch_t searcher(state, table);
     PieceEval ev(state);
     const int value = searcher.takeBackValue<BLACK>
-      (-10000,+10000,ev,Move(Position(3,8),Position(3,7),PSILVER,GOLD,false,WHITE));
+      (-10001,+10001,ev,Move(Position(3,8),Position(3,7),PSILVER,GOLD,false,WHITE));
     CPPUNIT_ASSERT_EQUAL(FixedEval::winByCheckmate(WHITE), value);
   }
 }
