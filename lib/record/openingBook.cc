@@ -1,5 +1,8 @@
 #include "osl/record/openingBook.h"
-namespace osl{
+namespace osl
+{
+namespace record
+{
   Move OBMove::getMove() const{
     return move;
   }
@@ -91,4 +94,5 @@ namespace osl{
 #endif
   }
   
-}
+} // namespace record
+} // namespace osl
