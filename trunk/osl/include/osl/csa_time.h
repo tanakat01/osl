@@ -1,5 +1,7 @@
 #ifndef _CSA_TIME_H
 #define _CSA_TIME_H
+#include "osl/stl/stack.h"
+#include "osl/player.h"
 #include <string>
 #include <sys/time.h>
 
@@ -40,7 +42,8 @@ namespace osl
     }
     long getMyLeft() const { return mytimeleft; }
     long getOpLeft() const { return optimeleft; }
-    std::string getStart() const;
+    const std::string getStart() const;
+    static const std::string curruntTime();
   };
 }
 #endif //_CSA_TIME

@@ -1,12 +1,18 @@
 /* recordTracer.cc
  */
 #include "osl/game_playing/recordTracer.h"
+#include "osl/record/kisen.h"
+#include "osl/record/csa.h"
+#include <iostream>
 
 osl::game_playing::
-RecordTracer::RecordTracer(const vector<Move>& m)
-  : moves(m)
+RecordTracer::RecordTracer(const vector<Move>& m, bool v)
+  : moves(m), verbose(v)
 {
   state_index.push(moves.empty() ? -1 : 0);
+  if (verbose && (! moves.empty()))
+    std::cerr << "book: expect " << record::csa::show(moves[0])
+	      << "\n";
 }
 
 osl::game_playing::
@@ -24,6 +30,9 @@ RecordTracer::update(Move move)
     if (next_index < moves.size())
     {
       state_index.push(next_index);
+      if (verbose)
+	std::cerr << "book: expect " << record::csa::show(moves[next_index])
+		  << "\n";
       return;
     }
   }
@@ -47,6 +56,17 @@ void osl::game_playing::
 RecordTracer::popMove()
 {
   state_index.pop();
+}
+
+const osl::game_playing::RecordTracer osl::game_playing::
+RecordTracer::kisenRecord(const char *filename, int id,
+			  unsigned int num_moves, bool verbose)
+{
+  KisenFile kisen(filename);
+  vector<Move> moves = kisen.getMoves(id);
+  if (moves.size() > num_moves)
+    moves.resize(num_moves);
+  return RecordTracer(moves, verbose);
 }
 
 /* ------------------------------------------------------------------------- */

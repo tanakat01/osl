@@ -8,6 +8,7 @@
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/compositEvalHashEffectState.h"
+#include "osl/evalHashEffectState.h"
 #include "osl/category/standardMoveGenerator.h"
 #include "osl/real_time.h"
 
@@ -30,16 +31,58 @@ MtdfPlayer::popMove()
 {
 }
 
+/* ------------------------------------------------------------------------- */
+
+osl::game_playing::
+PlainMtdfPlayer::PlainMtdfPlayer()
+{
+}
+
+osl::game_playing::
+PlainMtdfPlayer::~PlainMtdfPlayer()
+{
+}
+
 const osl::Move osl::game_playing::
-MtdfPlayer::selectBestMove(const GameState& gs)
+PlainMtdfPlayer::selectBestMove(const GameState& gs)
 {
   SimpleHashTable table(table_size,-5);
   CountRecorder recorder;
 
-  // TODO: 他の型は後で
+  typedef MTDF<EvalHashEffectState,StandardMoveGenerator,
+    SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
+  EvalHashEffectState state(gs.state());
+  mtdf_t searcher(state, table, recorder);
+  const Move best_move =
+    searcher.computeBestMoveIteratively(limit,
+					    Move::PASS(),
+					    200,600,
+					    node_limit,
+					    RealTime(5));
+  return best_move;
+}
+
+/* ------------------------------------------------------------------------- */
+
+osl::game_playing::
+PairMtdfPlayer::PairMtdfPlayer()
+{
+}
+
+osl::game_playing::
+PairMtdfPlayer::~PairMtdfPlayer()
+{
+}
+
+
+const osl::Move osl::game_playing::
+PairMtdfPlayer::selectBestMove(const GameState& gs)
+{
+  SimpleHashTable table(table_size,-5);
+  CountRecorder recorder;
+
   typedef MTDF<CompositEvalHashEffectState,StandardMoveGenerator,
-    SimpleHashTable,CountRecorder,RealizationProbability> MtdfPairCount;
-  typedef MtdfPairCount mtdf_t;
+    SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
   CompositEvalHashEffectState state(gs.state());
   mtdf_t searcher(state, table, recorder);
   const Move best_move =

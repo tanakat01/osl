@@ -9,8 +9,12 @@ namespace osl
   namespace game_playing
   {
 
+    /**
+     * PlainMtdfPlayer と PairMtdfPlayer の共通部分
+     */
     class MtdfPlayer : public ComputerPlayer
     {
+    protected:
       int limit;
       int node_limit;
       int table_size;
@@ -19,6 +23,27 @@ namespace osl
       ~MtdfPlayer();
       void pushMove(Move m);
       void popMove();
+    };
+
+    /**
+     * PieceEval を使うプレイヤ(駒得だけ)
+     */
+    class PlainMtdfPlayer : public MtdfPlayer
+    {
+    public:
+      PlainMtdfPlayer();
+      ~PlainMtdfPlayer();
+      const Move selectBestMove(const GameState&);
+    };
+
+    /**
+     * PiecePairEval を使うもの
+     */
+    class PairMtdfPlayer : public MtdfPlayer
+    {
+    public:
+      PairMtdfPlayer();
+      ~PairMtdfPlayer();
       const Move selectBestMove(const GameState&);
     };
 
