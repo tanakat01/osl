@@ -15,10 +15,11 @@ namespace osl
       template <class Table>
       static
       void allocateRecord(CheckHashRecord*& record, Table& table, 
-			  const HashKey& key, CheckHashRecord *parent)
+			  const HashKey& key, const PathEncoding& path,
+			  CheckHashRecord *parent)
       {
 	assert(record == 0);
-	record = table.allocate(key);
+	record = table.allocate(key, path);
 	if (! record->parent)
 	{
 	  record->parent = parent;

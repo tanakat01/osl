@@ -75,6 +75,7 @@ TreeTraverser::traverseOrNode(Move m, const CheckHashRecord *record,
     writer.writeln("finalByDominance");
     return;
   }
+#if 0
   if ((! isProof) && record->isLoopDetection(path))
   {
     if (record->finalByLoopToDominance)
@@ -83,6 +84,7 @@ TreeTraverser::traverseOrNode(Move m, const CheckHashRecord *record,
       return;
     }
   }
+#endif
   if (traverseAndNodeList(record, path, record->moves))
     return;
   if ((! isProof) && record->isLoopDetection(path))

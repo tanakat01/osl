@@ -42,7 +42,8 @@ namespace osl
       return &it->second;
     }
   
-    CheckHashRecord * SimpleCheckHashTable::allocate(const HashKey& key)
+    CheckHashRecord * SimpleCheckHashTable::
+    allocate(const HashKey& key, const PathEncoding&)
     {
       CheckHashRecord *result = &(*table)[key];
       if (result->blackStand != key.blackStand())

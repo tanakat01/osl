@@ -142,11 +142,6 @@ namespace osl
       bool exceedNodeCount(unsigned int futureCost) const;
       static bool exceedRootTolerance(unsigned int proofNumber, unsigned int disProofNumber,
 				      unsigned int continuousNoExpandLoop);
-      /**
-       * record を確保する
-       */
-      void allocateRecord(CheckHashRecord *& record, const HashKey& key, 
-			  CheckHashRecord *parent);
       template<Player P>
       bool proofBySimulation(const CheckHashRecord *record, 
 			     const CheckMove& move);

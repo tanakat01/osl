@@ -16,7 +16,7 @@
 /**
  * 内部ノードの再展開抑制のための大きめの閾値 (Kishimoto2003?)
  */
-#define CHECK_EXTRA_LIMIT
+// #define CHECK_EXTRA_LIMIT
 
 /**
  * サイクル対策 (Kishimoto2003)
@@ -66,8 +66,6 @@ namespace osl
       bool useMaxInsteadOfSum;
       /** 探索中に書き換えられる */
       bool isVisited;
-      /** 同じ盤面で，駒の損得がある局面へのループの発見による打切 */
-      bool finalByLoopToDominance;
       /** proofDisProof の初期値. 優越関係が見つかったら上書きされる */
       static ProofDisProof initialProofDisProof() 
       {
@@ -78,7 +76,7 @@ namespace osl
 	  bestMove(0), parent(0), finalByDominance(0), sameBoards(0),
 	  proofSimulation(0), disproofSimulation(0),
 	  distance(0), isConfluence(false),
-	  useMaxInsteadOfSum(false), isVisited(false), finalByLoopToDominance(false)
+	  useMaxInsteadOfSum(false), isVisited(false)
       {
       }
       ~CheckHashRecord();
@@ -252,14 +250,6 @@ namespace osl
 	  return &*pos;
 	return 0;
       }
-#if 0
-      const CheckMove& bestMoveToLoop(const PathEncoding& path) const
-      {
-	TwinList::const_iterator pos = twins.find(path);
-	check_assert(pos != twins.end());
-	return pos->move;
-      }
-#endif
     };
 
 

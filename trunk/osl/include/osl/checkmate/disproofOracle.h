@@ -157,8 +157,7 @@ namespace osl
 	    check_assert(p->record
 			 || (std::cerr << "oops " << p->move, guide->dump(), 0));
 	    const ProofDisProof& pdp = p->record->proofDisProof;
-	    if (((! isFinal(pdp)) && (! p->isLoopDetection(path)))
-		|| p->record->finalByLoopToDominance)
+	    if ((! isFinal(pdp)) && (! p->isLoopDetection(path)))
 	    {
 	      break;
 	    }

@@ -11,8 +11,10 @@
 #define BOOST_DISABLE_ASSERTS
 namespace osl
 {
+  class PathEncoding;
   namespace checkmate
   {
+    class CheckHashRecord;
     /**
      * 詰将棋用のテーブル
      * SimpleCheckHashTable の置換
@@ -56,7 +58,8 @@ namespace osl
 	  return colleagues.find(key.blackStand());
 	}
 	template <Player Attacker>
-	CheckHashRecord *allocate(const HashKey& key, size_t& counter)
+	CheckHashRecord *allocate(const HashKey& key, 
+				  const PathEncoding& path, size_t& counter)
 	{
 #ifdef CHECK_PROPAGATE_BY_DOMINANCE
 	  const bool prop = true;
@@ -64,7 +67,7 @@ namespace osl
 	  const bool prop = false;
 #endif
 	  return colleagues.template allocate<Attacker,prop>
-	    (key.blackStand(), counter);
+	    (key.blackStand(), path, counter);
 	}
       };
       typedef __gnu_cxx::slist<BoardEntry> list_t;
@@ -74,23 +77,24 @@ namespace osl
 	list_t list;
 
 	template <Player Attacker>
-	CheckHashRecord *allocate(const HashKey& key, size_t& counter)
+	CheckHashRecord *allocate(const HashKey& key, 
+				  const PathEncoding& path, size_t& counter)
 	{
 	  if (elem.equalKey(key))
-	    return elem.template allocate<Attacker>(key, counter);
+	    return elem.template allocate<Attacker>(key, path, counter);
 	  if (elem.unused())
 	  {
 	    elem.setKey(key);
-	    return elem.template allocate<Attacker>(key, counter);
+	    return elem.template allocate<Attacker>(key, path, counter);
 	  }
 	  for (list_t::iterator p=list.begin(); p!=list.end(); ++p)
 	  {
 	    if (p->equalKey(key))
-	      return (*p).template allocate<Attacker>(key, counter);
+	      return (*p).template allocate<Attacker>(key, path, counter);
 	  }
 	  list.push_front(BoardEntry());
 	  list.front().setKey(key);
-	  return list.front().template allocate<Attacker>(key,counter);
+	  return list.front().template allocate<Attacker>(key, path, counter);
 	}
   
 	CheckHashRecord *find(const HashKey& key)
@@ -135,7 +139,7 @@ namespace osl
       explicit ArrayCheckHashTable(Player attacker);
       ~ArrayCheckHashTable();
       CheckHashRecord *find(const HashKey& key);
-      CheckHashRecord *allocate(const HashKey& key);
+      CheckHashRecord *allocate(const HashKey& key, const PathEncoding& path);
       CheckHashRecord *root() { return &rootNode; }
       void clear();
 
@@ -158,13 +162,13 @@ namespace osl
       return e.find(key);
     }
     inline
-    CheckHashRecord* ArrayCheckHashTable::allocate(const HashKey& key)
+    CheckHashRecord* ArrayCheckHashTable::allocate(const HashKey& key, const PathEncoding& path)
     {
       ElementList& e = buckets[makeHash(key)];
       if (attacker == BLACK)
-	return e.allocate<BLACK>(key, numElements);
+	return e.allocate<BLACK>(key, path, numElements);
       else
-	return e.allocate<WHITE>(key, numElements);
+	return e.allocate<WHITE>(key, path, numElements);
     }
 
   } // namespace checkmate

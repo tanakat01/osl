@@ -290,7 +290,8 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     {
       CheckTableUtil::allocateRecord
 	(bestMove->record, table, 
-	 state->getHash().newHashWithMove(bestMove->move), record);
+	 state->getHash().newHashWithMove(bestMove->move), 
+	 PathEncoding(path, bestMove->move), record);
       if (bestMove->record->isVisited
 	  || bestMove->isLoopDetection(path)
 	  || isPawnDropFoul(bestMove->record->proofDisProof, 
@@ -541,7 +542,8 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 	  {
 	    CheckTableUtil::allocateRecord
 	      (p->record, table, 
-	       state->getHash().newHashWithMove(p->move), record);
+	       state->getHash().newHashWithMove(p->move), 
+	       PathEncoding(path, p->move), record);
 #ifdef PROOF_SIMULATION
 	    if (proofBySimulation<P>(record, *p))
 	      p->flags = MoveFlags::Solved;
@@ -573,7 +575,8 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     {
       CheckTableUtil::allocateRecord
 	(bestMove->record, table, 
-	 state->getHash().newHashWithMove(bestMove->move), record);
+	 state->getHash().newHashWithMove(bestMove->move), 
+	 PathEncoding(path, bestMove->move), record);
       if ((! bestMove->record->isVisited)
 	  && (! bestMove->isLoopDetection(path))
 	  && getDisProof(bestMove->record->proofDisProof)
@@ -677,7 +680,7 @@ hasCheckmateMove(State& s, const PathEncoding& rootPath,
   {
     CheckHashRecord *root = table.root();
     root->distance = path.getDepth()-1;
-    CheckTableUtil::allocateRecord(record, table, state->getHash(), root);
+    CheckTableUtil::allocateRecord(record, table, state->getHash(), path, root);
   }
   if (isFinal(record->proofDisProof))
   {
@@ -757,7 +760,7 @@ hasEscapeMove(State& s, const PathEncoding& rootPath,
     root->moves.clear();
     root->moves.push_back(CheckMove(lastMove));
     root->bestMove = &*root->moves.begin();
-    CheckTableUtil::allocateRecord(record, table, state->getHash(), root);
+    CheckTableUtil::allocateRecord(record, table, state->getHash(), path, root);
   }
   if (isFinal(record->proofDisProof))
   {

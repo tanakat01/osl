@@ -49,6 +49,11 @@ namespace osl
       : path((turn == BLACK) ? 0 : 1), depth(d)
     {
     }
+    PathEncoding(const PathEncoding& org, Move m)
+      : path(org.path), depth(org.depth)
+    {
+      pushMove(m);
+    }
     Player getTurn() const { return (path % 2) ? WHITE : BLACK; }
     void pushMove(Move m)
     {

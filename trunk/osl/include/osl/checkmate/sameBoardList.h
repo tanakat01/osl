@@ -63,18 +63,11 @@ namespace osl
 			   CheckHashRecord *& proofSimulation,
 			   CheckHashRecord& record)
       {
-#ifdef SAMEBOARDLIST_STTA
+	// key の方が record より詰みにくい
+#ifdef SAMEBOARDLIST_STAT
 	static stat::Ratio ratioDom("SameBoardList: disproof by dominance");
 	static stat::Ratio ratio("SameBoardList: proof by sim");
 #endif
-	// key の方が record より詰みにくい
-	if (record.isVisited)	// わざわざ持駒を少なくした
-	{
-	  finalByDominance = &record;
-	  proofLL = LOOP_DETECTION_PROOF;
-	  disProofUL = 0;
-	  return;
-	}
 	const unsigned int p = getProof(record.proofDisProof);
 	const unsigned int d = getDisProof(record.proofDisProof);
 #ifdef SAMEBOARDLIST_STAT
@@ -140,6 +133,7 @@ namespace osl
 
       template <Player Attacker, bool CheckPropagateByDominance>
       CheckHashRecord *allocate(const PieceStand& blackStand,
+				const PathEncoding& path,
 				size_t& counter)
       {
 	CheckHashRecord *result=0;
@@ -149,6 +143,7 @@ namespace osl
 	unsigned int disProofLL=1;
 	CheckHashRecord *finalByDominance = 0;
 	CheckHashRecord *proofSimulation = 0, *disproofSimulation = 0;
+	bool ineffectiveDropLoop = false;
 	for (list_t::iterator p=begin(); p!=end(); ++p)
 	{
 	  if (p->blackStand == blackStand)
@@ -156,20 +151,19 @@ namespace osl
 	    result = &*p;
 	    if (isFinal(result->proofDisProof))
 	      return result;
-	    if (finalByDominance)
-	      break;
-	  }
-	  else if (p->proofDisProof == LoopDetection)
-	  {
-	    disproofSimulation = &*p;
 	    continue;
 	  }
 #if 1
-	  else if (p->isVisited) // TODO: remove
+	  if (p->isVisited) // TODO: remove
 	    continue;
 #endif
-	  else if (p->blackStand.template hasMoreThan<Attacker>(blackStand))
+	  if (p->blackStand.template hasMoreThan<Attacker>(blackStand))
 	  {
+	    if (p->isVisited)	// わざわざ持駒を少なくした
+	    {
+	      ineffectiveDropLoop = true;
+	      continue;
+	    }
 	    setMoreProvable<CheckPropagateByDominance>
 	      (proofLL, disProofUL, finalByDominance, proofSimulation, *p);
 	  }
@@ -178,6 +172,19 @@ namespace osl
 	    setLessProvable<CheckPropagateByDominance>
 	      (proofUL, disProofLL, finalByDominance, disproofSimulation, *p);
 	  }
+#if 0
+	  // TODO: enable
+	  if ((disproofSimulation == 0) && (! p->twins.empty()))
+	  {
+	    disproofSimulation = &*p;
+	  }
+#endif
+	}
+	if (result)
+	{
+	  if (ineffectiveDropLoop)
+	    result->setLoopDetection(path);
+	  return result;
 	}
 	if (! result)
 	{
@@ -206,20 +213,15 @@ namespace osl
 	  assert(proofLL > PROOF_LIMIT);
 	  result->proofDisProof = makeProofDisProof(proofLL, disProofUL);
 	  assert(finalByDominance);
-	  if (isCheckmateFail(finalByDominance->proofDisProof))
-	  {
-	    result->finalByDominance
-	      = (finalByDominance->finalByDominance 
-		 ? finalByDominance->finalByDominance : finalByDominance);
-	    check_assert((! result->finalByDominance->finalByDominance)
-			 || (finalByDominance->dump(),0));
-	    result->bestMove = finalByDominance->bestMove;
-	  }
-	  else
-	  {
-	    assert(result->proofDisProof == LoopDetection);
-	    result->finalByLoopToDominance = true;
-	  }
+	  assert(isCheckmateFail(finalByDominance->proofDisProof));
+
+	  result->finalByDominance
+	    = (finalByDominance->finalByDominance 
+	       ? finalByDominance->finalByDominance : finalByDominance);
+	  check_assert((! result->finalByDominance->finalByDominance)
+		       || (finalByDominance->dump(),0));
+	  result->bestMove = finalByDominance->bestMove;
+
 	  return result;
 	}
 	assert(proofLL);
@@ -227,6 +229,8 @@ namespace osl
 	result->proofDisProof = makeProofDisProof(proofLL, disProofLL);
 	result->proofSimulation = proofSimulation;
 	result->disproofSimulation = disproofSimulation;
+	if (ineffectiveDropLoop)
+	  result->setLoopDetection(path);
 	return result;
       }
       

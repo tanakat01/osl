@@ -28,7 +28,7 @@ namespace osl
       ~SimpleCheckHashTable();
 
       CheckHashRecord *find(const HashKey& key);
-      CheckHashRecord *allocate(const HashKey& key);
+      CheckHashRecord *allocate(const HashKey& key, const PathEncoding&);
 
       void clear();
       CheckHashRecord *root() { return &rootNode; }
