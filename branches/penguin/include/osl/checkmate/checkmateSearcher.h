@@ -1,0 +1,153 @@
+#ifndef _CHECKMATE_SEARHCER_H
+#define _CHECKMATE_SEARHCER_H
+#include "osl/checkmate/proofDisproof.h"
+#include "osl/checkmate/checkHashTable.h"
+#include "osl/checkmate/checkHashRecord.h"
+#include "osl/pathEncoding.h"
+#include "osl/move.h"
+#include <cstddef>
+
+#ifndef CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT
+#define CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT 5000000
+#endif
+
+namespace osl
+{
+  namespace checkmate
+  {
+    class CheckMove;
+    class CheckMoveList;
+    class LibertyEstimator;
+    class PieceCost;
+    /**
+     * dfpn^+ extension.
+     *
+     * - extension by Kishimoto
+     *   - avoid GHI problem by path-encoding and smulation
+     *   - decrease ratio of re-extension of interior nodes
+     * - evaluation functions
+     *   - more pieces -> less proof number (Kishimoto)
+     * @param State EffectStateで、かつHashStateである必要はあるが、EvalStateで
+     * ある必要はない
+     * @param Table SimpleCheckHashTable とか ArrayCheckHashTable など
+     */
+    template<typename State, class Table=CheckHashTable, class HEstimator=LibertyEstimator, class CostEstimator=PieceCost>
+    class CheckmateSearcher
+    {
+    public:
+      typedef State state_t;
+      typedef Table table_t;
+    private:
+      State *state;		// acquaintance, delete しないこと
+      Table& table;
+      PathEncoding path;
+      int depth;
+    private:
+      size_t nodeCount;
+      size_t totalNodeCount;
+      const size_t totalNodeLimit;
+      size_t searchNodeLimit;
+      bool verboseDestructor;
+      const Player attacker;
+      void clearNodeCount(){ totalNodeCount+=nodeCount; nodeCount=0; }
+    public:
+      /**
+       * @param attacker 攻撃側プレイヤー (オブジェクトはプレイヤ専用)
+       */
+      CheckmateSearcher(Player attacker, Table& t,
+			size_t limit=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT,
+			bool verboseDestructor=true);
+      ~CheckmateSearcher();
+      size_t getTotalNodeCount() const { return totalNodeCount; }
+      bool verbose() const { return verboseDestructor; }
+    
+      /**
+       * stateがPから詰む局面かを返す.
+       * stateの手番はPと一致しているという前提
+       * @param searchNodeLimit 探索するnode数の目安
+       * Successの時はbestMoveにその手を
+       */
+      template <Player P>
+      ProofDisproof hasCheckmateMove(State & state, const PathEncoding& path, 
+				     size_t searchNodeLimit, Move& bestMove);
+      ProofDisproof hasCheckmateMoveSlow
+      (State & state, const PathEncoding& path, size_t limit, Move& bestMove)
+      {
+	if (attacker == BLACK)
+	  return hasCheckmateMove<BLACK>(state, path, limit, bestMove);
+	else
+	  return hasCheckmateMove<WHITE>(state, path, limit, bestMove);
+      }
+      /**
+       * stateがPによって詰んでいる局面かを返す
+       * 今のところ打ち歩詰めには対応していない
+       * 王手がかかっていない時には呼ばない
+       * stateの手番はalt(P)と一致しているという前提
+       * stateはPによって王手がかかっているという前提
+       * @param searchNodeLimit 探索するnode数の目安
+       * @param lastMove 打ち歩詰めの判定に必要
+       */
+      template <Player P>
+      ProofDisproof hasEscapeMove(State & state, const PathEncoding& path, 
+				  size_t searchNodeLimit, Move lastMove);
+      ProofDisproof hasEscapeMoveSlow(State & state, const PathEncoding& path, 
+				      size_t limit, Move lastMove)
+      {
+	if (attacker == BLACK)
+	  return hasEscapeMove<BLACK>(state, path, limit, lastMove);
+	else
+	  return hasEscapeMove<WHITE>(state, path, limit, lastMove);
+      }
+      /**
+       * attack側
+       * @param record そのノードの CheckHashRecord のデータ
+       *   0 以外で渡すと attack の中でテーブルをひかずに利用する
+       *   0 で渡すと attack の中で新たにレコードを作った場合そのポインタが帰る
+       *   ポインタの参照なので注意
+       *   ProofDisproof は record->proofDisproof() に格納されて帰る
+       * @param parent 親ノードのポインタ。合流チェック用。
+       */
+      template <Player P>
+      void attack(unsigned int proofLimit, unsigned int disproofLimit, 
+		  CheckHashRecord *parent, CheckHashRecord *record);
+      /**
+       * 詰みを逃れる手
+       * alt(P)による
+       * @param record そのノードの CheckHashRecord のデータ
+       *   0 以外で渡すと attack の中でテーブルをひかずに利用する
+       *   0 で渡すと attack の中で新たにレコードを作った場合そのポインタが帰る
+       *   ProofDisproof は record->proofDisproof() に格納されて帰る
+       */
+      template <Player P>
+      void defense(unsigned int proofLimit, unsigned int disproofLimit,
+		   CheckHashRecord *parent, CheckHashRecord *record);
+
+      const table_t& getTable() const { return table; }
+    private:
+      /**
+       * attack の準備: 初めて訪れる局面で、合流チェック、データ確保、手生成などを行う
+       * @param record 呼び出し時は0, 呼び出し後は確保したデータへのポインタ
+       * @return true ならlimit over
+       */
+      template <Player P>
+      bool setUpAttackNode(CheckHashRecord *record);
+      /**
+       * defense の準備: 初めて訪れる局面で、合流チェック、データ確保、手生成などを行う
+       * @param record 呼び出し時は0, 呼び出し後は確保したデータへのポインタ
+       * @return true ならlimit over
+       */
+      template <Player P>
+      bool setUpDefenseNode(CheckHashRecord *record);
+
+      bool exceedNodeCount(unsigned int futureCost) const;
+      static bool exceedRootTolerance(unsigned int proofNumber, unsigned int disproofNumber,
+				      unsigned int continuousNoExpandLoop);
+    };
+  } // namespace checkmate
+  using checkmate::CheckmateSearcher;
+} // namespace osl
+#endif // _CHECKMATE_SEARHCER_H
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

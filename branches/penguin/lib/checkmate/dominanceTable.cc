@@ -1,0 +1,119 @@
+/* dominanceTable.cc
+ */
+#include "osl/checkmate/dominanceTable.h"
+#include "osl/checkmate/checkHashRecord.h"
+#include "osl/checkmate/sameBoardList.h"
+#include "osl/stat/histogram.h"
+#include "osl/hash/hashKey.h"
+#include "osl/stl/hash_map.h"
+#include <algorithm>
+#include <iostream>
+
+namespace osl
+{
+  namespace checkmate
+  {
+    static const int initial_capacity = 1000000;
+  } // namespace checkmate
+
+  typedef hash_map<SignatureKey,checkmate::SameBoardList> hash_map_t;
+} // namespace osl
+
+
+struct osl::checkmate::DominanceTable::Table : public hash_map_t
+{
+  explicit Table(size_t capacity) : hash_map_t(capacity)
+  {
+  }
+};
+
+osl::checkmate::  
+DominanceTable::DominanceTable(Player a)
+  : table(new Table(initial_capacity)), attacker(a), 
+    rootNode(new CheckHashRecord)
+{
+}
+osl::checkmate::  
+DominanceTable::~DominanceTable()
+{
+#ifdef CHECKMATE_DEBUG
+  confirmNoVisitedRecords();
+#endif
+#ifdef DOMINANCETABLE_SHOW_STAT
+  if (! table->empty())
+  {
+    stat::Histogram h(1,100);
+    for (Table::iterator p=table->begin(); p!=table->end(); ++p)
+    {
+      h.add(p->second.size());
+    }
+    h.show(std::cerr);
+  }
+#endif
+}
+
+osl::checkmate::CheckHashRecord * osl::checkmate::  
+DominanceTable::find(const HashKey& key)
+{
+  Table::iterator p=table->find(key.getSignatureKey());
+  if (p==table->end()) 
+    return 0;
+  return p->second.find(key.blackStand());
+}
+  
+osl::checkmate::CheckHashRecord * osl::checkmate::  
+DominanceTable::allocate(const HashKey& key, const PieceStand& white_stand,
+			 const PathEncoding& path)
+{
+  size_t count = 0;
+  SameBoardList& l = (*table)[key.getSignatureKey()];
+  if (attacker == BLACK)
+    return l.allocate<BLACK>(key.blackStand(), white_stand, path, count);
+  else
+    return l.allocate<WHITE>(key.blackStand(), white_stand, path, count);
+}
+
+void osl::checkmate::  
+DominanceTable::clear()
+{
+  table->clear();
+}
+
+const osl::checkmate::CheckHashRecord * osl::checkmate::  
+DominanceTable::find(const HashKey& key) const
+{
+  Table::const_iterator p=table->find(key.getSignatureKey());
+  if (p==table->end()) 
+    return 0;
+  return p->second.find(key.blackStand());
+}
+size_t osl::checkmate::  
+DominanceTable::size() const
+{
+  return table->size();
+}
+
+void osl::checkmate::  
+DominanceTable::confirmNoVisitedRecords() const
+{
+  int visited = 0;
+  for (Table::const_iterator p=table->begin(); p!=table->end(); ++p)
+  {
+    const int curVisited = p->second.confirmNoVisitedRecords();
+    if (curVisited)
+      std::cerr << p->first.getSignature()
+		<< " " << p->first.getBoardKey()[0] 
+		<< "\n";
+    visited += curVisited;
+  }
+  if (visited)
+  {
+    std::cerr << "DominanceTable::confirmNoVisitedRecords " 
+	      << visited << " visited nodes found\n";
+  }
+}
+
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

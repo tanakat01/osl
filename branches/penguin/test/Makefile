@@ -1,0 +1,142 @@
+OSL_HOME = ..
+-include makefile.local
+-include $(OSL_HOME)/makefile.local
+include $(OSL_HOME)/makefile.conf
+
+# CSAFILES = $(OSL_HOME)/data/kifdat
+CSAFILES = $(shell dirname `pwd`)/data/kifdat
+
+
+LOADLIBES = -losl -lcppunit -lm
+
+ifeq ($(CXX),icc)
+PROF = -w1 -O0  -DDEBUG
+else
+# gcc
+CXXOPTFLAGS ?=  -O0
+ifdef DEBUG
+CXXOPTFLAGS =  -O0
+endif
+PROF = -pipe -Wall -Werror $(CPUOPTION) $(CXXOPTFLAGS) $(DEBUGFLAGS) -DDEBUG 
+
+ifdef PROFILE
+CXXOPTFLAGS =  -O2 
+PROF = -Wall -Werror $(CXXOPTFLAGS) $(CPUOPTION) -finline-limit=1200 -DNDEBUG -pg
+endif
+endif
+CXXFLAGS = -DCSAFILES=\"$(CSAFILES)\" $(PROF) $(GCH_INCLUDES) $(INCLUDES)
+
+all : 
+	$(MAKE) update-lib
+	$(MAKE) test-target
+test-target: testBoard testSearch testAll testCategory testOpening
+update-lib:
+	cd $(OSL_HOME)/lib; $(MAKE)
+
+BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o \
+	centering3x3.t.o neighboring8.t.o direction.t.o ptypeList.t.o \
+	pathEncoding.t.o pieceStand.t.o pieceStandIO.t.o \
+	container/pieceMask.t.o container/bitXmask.t.o \
+	container/linearMoveMap.t.o container/moveStack.t.o \
+	container/moveLogProbVector.t.o \
+	misc/fixedCapacityVector.t.o misc/carray.t.o misc/carray2d.t.o \
+	misc/mask.t.o \
+	eval/piecePairEval.t.o eval/evalState.t.o eval/pieceEval.t.o \
+	eval/compositEval.t.o  \
+	state/pawnMaskState.t.o state/simpleHashState.t.o \
+	state/numEffectState.t.o effect/moveSignature.t.o \
+	effect/liberty8.t.o \
+	hash/boardKey.t.o \
+	progress/ptypeProgress.t.o \
+	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
+	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
+	$(patsubst %.o,move_classifier/%.o,$(MOVE_CLASSIFIER_OBJS)) \
+	$(patsubst %.o,move_order/%.o,$(MOVE_ORDER_OBJS)) \
+	move_action/safeFilter.t.o \
+	$(patsubst %.o,effect_util/%.o,$(EFFECT_UTIL_OBJS)) 
+RECORD_OBJS = csa.t.o record.t.o kisen.t.o psn.t.o kanjiPrint.t.o 
+MOVE_GENERATOR_OBJS = allMoves.t.o addEffect.t.o capture.t.o \
+  escapeMoves.t.o promote.t.o
+MOVE_CLASSIFIER_OBJS = check.t.o kingOpenMove.t.o safeMove.t.o \
+	pawnDropCheckmate.t.o attackDefenceAroundKing.t.o
+MOVE_ORDER_OBJS = promotion.t.o cheapPtype.t.o captureSort.t.o \
+	captureEstimation.t.o
+EFFECT_UTIL_OBJS = pin.t.o additionalEffect.t.o unblockableCheck.t.o \
+	effectUtil.t.o
+SEARCH_OBJS = mtdf.t.o problems.o simpleHashRecord.t.o \
+	searchRecorder.t.o simpleHashTable.t.o moveSorter.t.o \
+	mtdfSimpleHashTable.t.o mtdfIterativeDeepening.t.o \
+	mtdfRpID.t.o mtdfdebug.o compositMtdfRpID.t.o \
+	quiescenceSearch.t.o quiescenceRecord.t.o \
+	analyzer/dotAnalyzer.t.o analyzer/dotAnalyzerProof.t.o \
+	analyzer/tableAnalyzer.t.o 
+CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
+	checkHashRecord.t.o oracleProver.t.o oracleDisprover.t.o \
+	oracleProverLastMove.t.o proofPieces.t.o \
+	arrayCheckHashTable.t.o checkMoveGenerator.t.o \
+	dominanceTable.t.o sameBoardList.t.o pawnCheckmateMoves.t.o \
+	checkmateSearcher.t.o checkmateSearcherArrayTable.t.o \
+	checkmateSearcherPlain.t.o checkmateSearcherDominanceTable.t.o \
+	analyzer/proofTreeDepth.t.o \
+	h_estimator/nearKing24.t.o h_estimator/nearKing24Squared.t.o h_estimator/effectKing24.t.o \
+	h_seed/nearKing24.t.o
+# ?	fixedDepthSearcher.t.o 
+# hashBoardEffectCheckmate.t.o
+NTESUKI_OBJS = idNtesukiResult.t.o idNtesukiRecord.t.o idNtesukiTable.t.o \
+        pdNtesukiResult.t.o pdNtesukiRecord.t.o pdNtesukiTable.t.o \
+	idntesuki.t.o dfpnntesuki.t.o dfpnntesukiNopass.t.o ntesukiMoveGenerator.t.o
+GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
+	gnuShogiClient.t.o repetitionCounter.t.o
+
+CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
+	standardMoveGenerator.t.o defense.t.o capture.t.o
+OPENING_OBJS = openingBook.t.o
+
+MISC_OBJS = misc/alarm.t.o
+
+# qualified objects
+Q_SEARCH_OBJS = $(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
+	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
+	$(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS)) \
+	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS))
+Q_CATEGORY_OBJS = $(patsubst %.o,category/%.o,$(CATEGORY_OBJS))
+Q_OPENING_OBJS = $(patsubst %.o,record/%.o,$(OPENING_OBJS))
+TEST_OBJS = $(BOARD_OBJS) $(Q_SEARCH_OBJS) $(Q_CATEGORY_OBJS) $(Q_OPENING_OBJS) $(MISC_OBJS)
+OBJS = testAll.o $(TEST_OBJS)
+SRCS = $(patsubst %.o,%.cc,$(OBJS))
+
+$(OSL_LIB_DIR)/libosl.a:
+	cd $(OSL_LIB_DIR); $(MAKE) libosl.a
+
+mt%.t: mt%.t.o $(OSL_LIB_DIR)/libosl.a testOne.o search/mtdfdebug.o search/problems.o
+	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< search/mtdfdebug.o search/problems.o $(LDFLAGS) $(LOADLIBES) 
+%.t: %.t.o $(OSL_LIB_DIR)/libosl.a testOne.o
+	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< $(LDFLAGS) $(LOADLIBES) 
+# make binary forcibly adding -O0 flags so that gdb can well trace the program
+mt%.t.gdb: mt%.t.o $(OSL_LIB_DIR)/libosl.a mtdfdebug.cc
+	$(CXX) $(CXXFLAGS) -o $@ -O0 testOne.cc mtdfdebug.cc $< $(LDFLAGS) $(LOADLIBES) 
+%.t.gdb: %.t.cc %.t.o $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(CXXFLAGS) -o $@ -O0 testOne.cc $< $(LDFLAGS) $(LOADLIBES) 
+
+-include $(patsubst %.cc,.deps/%.cc.d,$(SRCS))
+
+testAll: $(OBJS) $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(LDFLAGS) -o $@ $(OBJS) $(LOADLIBES) 
+testLong: testOne.o $(TEST_OBJS) $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(LDFLAGS) -o $@ testOne.o $(TEST_OBJS) $(LOADLIBES) 
+
+testBoard: $(BOARD_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(LDFLAGS) -o $@ $(BOARD_OBJS) testAll.o  $(LOADLIBES) 
+testSearch: $(Q_SEARCH_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(LDFLAGS) -o $@ $(Q_SEARCH_OBJS) testAll.o $(LOADLIBES) 
+testCategory: $(Q_CATEGORY_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(LDFLAGS) -o $@ $(Q_CATEGORY_OBJS) testAll.o $(LOADLIBES) 
+testOpening: $(OPENING_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(LDFLAGS) -o $@ $(OPENING_OBJS) testAll.o  $(LOADLIBES) 
+
+light-clean:
+	-rm -rf .deps 
+clean: light-clean
+	-rm -f core *.o $(OBJS) $(PROGNAME) nohup.out checkmate.log
+distclean: clean 
+	rm -f *~

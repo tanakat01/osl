@@ -1,0 +1,12 @@
+*.gdb
+*.t
+*Test
+*Test.test*
+makefile.local
+testAll
+testBoard
+testCategory
+testLong
+testOpening
+testPPair
+testSearch

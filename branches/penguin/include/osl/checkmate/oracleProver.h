@@ -1,0 +1,67 @@
+/* oracleProver.h
+ */
+#ifndef _ORACLEPROVER_H
+#define _ORACLEPROVER_H
+
+#include "osl/checkmate/proofOracle.h"
+#include "osl/player.h"
+#include "osl/pathEncoding.h"
+namespace osl
+{
+  namespace checkmate
+  {
+    /**
+     * Simulationによる詰の確認.
+     * 攻撃側は類似局面で詰める手のみを試す．
+     */
+    template <class State, class Table>
+    class OracleProver
+    {
+    public:
+      typedef State state_t;
+    private:
+      Table& table;
+      State *state;
+      PathEncoding path;
+      Player attacker;
+    public:
+      explicit OracleProver(Table& t) : table(t), attacker(t.getAttacker())
+      {
+      }
+      /** 
+       * oracle に基づき詰められるかどうかを判定する
+       * @param bestMove 詰む場合に詰ます手で上書きする
+       */
+      template <Player Attacker>
+      bool proofWin(State& state, const PathEncoding& path,
+		    ProofOracleAttack<Attacker> oracle, 
+		    Move& bestMove);
+      /** 
+       * oracle に基づき詰んでいるかどうかを判定する
+       * @param state に alt(Attacker) に対して王手がかかっていること
+       */
+      template <Player Attacker>
+      bool proofLose(State& state, const PathEncoding& path,
+		     ProofOracleDefense<Attacker> oracle,
+		     Move lastMove=Move::PASS());
+      // private:
+      template <Player P>
+      void attack(CheckHashRecord *record, ProofOracleAttack<P> oracle);
+      template <Player P>
+      void defense(CheckHashRecord *record, ProofOracleDefense<P> oracle);
+
+      // テスト兼template instantiation 用途
+      bool proofWin(State& state, const PathEncoding& path,
+		    const CheckHashRecord *oracle, Move& bestMove);
+      bool proofLose(State& state, const PathEncoding& path,
+		     const CheckHashRecord *oracle, Move lastMove);
+    };
+
+  } // namespace checkmate
+} // namespace osl
+
+#endif /* _ORACLEPROVER_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

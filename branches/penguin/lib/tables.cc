@@ -1,0 +1,114 @@
+#include "osl/ptype.h"
+#include "osl/direction.h"
+#include "osl/effect/liberty8Table.h"
+#include "osl/pieceTable.h"
+#include "osl/eval/pieceEval.h"
+#include "osl/hash/hashKey.h"
+
+#include "osl/move_generator/addEffectTable.h"
+#include "osl/eval/piecePairEval.h"
+#include "osl/progress/ptypeProgress.h"
+#include "osl/pathEncoding.h"
+#include "osl/effect/moveSignature.h"
+
+#include "osl/centering3x3.h"
+#include "osl/neighboring8.h"
+
+namespace osl
+{
+  /** y 座標に対応した進行度の係数、最初は0 (使用しない)*/
+  const osl::CArray<int,10> osl::progress::PtypeProgressTable::yVals =
+  {
+    0,4,4,4,3,2,1,0,0,0
+  };
+
+  const CArray<Offset,DIRECTION_SIZE> BoardTable::offsets = { {
+    DirectionTraits<static_cast<Direction>(0)>::blackOffset(),
+    DirectionTraits<static_cast<Direction>(1)>::blackOffset(),
+    DirectionTraits<static_cast<Direction>(2)>::blackOffset(),
+    DirectionTraits<static_cast<Direction>(3)>::blackOffset(),
+    DirectionTraits<static_cast<Direction>(4)>::blackOffset(),
+    DirectionTraits<static_cast<Direction>(5)>::blackOffset(),
+    DirectionTraits<static_cast<Direction>(6)>::blackOffset(),
+    DirectionTraits<static_cast<Direction>(7)>::blackOffset(),
+    DirectionTraits<static_cast<Direction>(8)>::blackOffset(),
+    DirectionTraits<static_cast<Direction>(9)>::blackOffset(),
+    DirectionTraits<static_cast<Direction>(10)>::blackOffset(),
+    DirectionTraits<static_cast<Direction>(11)>::blackOffset(),
+    DirectionTraits<static_cast<Direction>(12)>::blackOffset(),
+    DirectionTraits<static_cast<Direction>(13)>::blackOffset(),
+    DirectionTraits<static_cast<Direction>(14)>::blackOffset(),
+    DirectionTraits<static_cast<Direction>(15)>::blackOffset(),
+    DirectionTraits<static_cast<Direction>(16)>::blackOffset(),
+    DirectionTraits<static_cast<Direction>(17)>::blackOffset()
+  } };
+  const CArray<int,DIRECTION_SIZE> BoardTable::dxs = { {
+    DirectionTraits<static_cast<Direction>(0)>::blackDx,
+    DirectionTraits<static_cast<Direction>(1)>::blackDx,
+    DirectionTraits<static_cast<Direction>(2)>::blackDx,
+    DirectionTraits<static_cast<Direction>(3)>::blackDx,
+    DirectionTraits<static_cast<Direction>(4)>::blackDx,
+    DirectionTraits<static_cast<Direction>(5)>::blackDx,
+    DirectionTraits<static_cast<Direction>(6)>::blackDx,
+    DirectionTraits<static_cast<Direction>(7)>::blackDx,
+    DirectionTraits<static_cast<Direction>(8)>::blackDx,
+    DirectionTraits<static_cast<Direction>(9)>::blackDx,
+    DirectionTraits<static_cast<Direction>(10)>::blackDx,
+    DirectionTraits<static_cast<Direction>(11)>::blackDx,
+    DirectionTraits<static_cast<Direction>(12)>::blackDx,
+    DirectionTraits<static_cast<Direction>(13)>::blackDx,
+    DirectionTraits<static_cast<Direction>(14)>::blackDx,
+    DirectionTraits<static_cast<Direction>(15)>::blackDx,
+    DirectionTraits<static_cast<Direction>(16)>::blackDx,
+    DirectionTraits<static_cast<Direction>(17)>::blackDx
+  } };
+  const CArray<int,DIRECTION_SIZE> BoardTable::dys = { {
+    DirectionTraits<static_cast<Direction>(0)>::blackDy,
+    DirectionTraits<static_cast<Direction>(1)>::blackDy,
+    DirectionTraits<static_cast<Direction>(2)>::blackDy,
+    DirectionTraits<static_cast<Direction>(3)>::blackDy,
+    DirectionTraits<static_cast<Direction>(4)>::blackDy,
+    DirectionTraits<static_cast<Direction>(5)>::blackDy,
+    DirectionTraits<static_cast<Direction>(6)>::blackDy,
+    DirectionTraits<static_cast<Direction>(7)>::blackDy,
+    DirectionTraits<static_cast<Direction>(8)>::blackDy,
+    DirectionTraits<static_cast<Direction>(9)>::blackDy,
+    DirectionTraits<static_cast<Direction>(10)>::blackDy,
+    DirectionTraits<static_cast<Direction>(11)>::blackDy,
+    DirectionTraits<static_cast<Direction>(12)>::blackDy,
+    DirectionTraits<static_cast<Direction>(13)>::blackDy,
+    DirectionTraits<static_cast<Direction>(14)>::blackDy,
+    DirectionTraits<static_cast<Direction>(15)>::blackDy,
+    DirectionTraits<static_cast<Direction>(16)>::blackDy,
+    DirectionTraits<static_cast<Direction>(17)>::blackDy
+  } };
+}
+
+namespace osl
+{
+  const PieceTable Piece_Table;
+  const BoardTable Board_Table;
+  // PtypeTable depends on BoardTable
+  const PtypeTable Ptype_Table;
+  // BoardTable, PtypeTable -> Liberty8Table
+  const effect::Liberty8Table effect::Liberty8_Table;
+
+  const eval::PtypeEvalTable eval::Ptype_Eval_Table;
+  const hash::HashGenTable hash::Hash_Gen_Table;
+  // PtypeTable, BoardTable -> AddEffectTable
+  const move_generator::AddEffectTable move_generator::Add_Effect_Table;
+
+  const effect::MoveSignatureTable effect::Move_Signature_Table;
+  const PathEncodingTable Path_Encoding_Table;
+  const eval::PiecePairEvalTable eval::Piece_Pair_Eval_Table;
+  const progress::PtypeProgressTable progress::Ptype_Progress_Table;
+
+  const Centering3x3::Table Centering3x3::table;
+  const Neighboring8::Table Neighboring8::table;
+}
+
+
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

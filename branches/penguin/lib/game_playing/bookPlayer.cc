@@ -1,0 +1,49 @@
+/* bookPlayer.cc
+ */
+#include "osl/game_playing/bookPlayer.h"
+#include "osl/game_playing/gameState.h"
+#include "osl/game_playing/openingBookTracer.h"
+
+osl::game_playing::
+BookPlayer::
+BookPlayer(OpeningBookTracer *b, ComputerPlayer *s)
+  : book(b), searcher(s)
+{
+}
+
+osl::game_playing::
+BookPlayer::~BookPlayer()
+{
+}
+
+void osl::game_playing::
+BookPlayer::pushMove(Move m)
+{
+  book->update(m);
+  searcher->pushMove(m);
+}
+void osl::game_playing::
+BookPlayer::popMove()
+{
+  book->popMove();
+  searcher->popMove();
+}
+
+const osl::Move osl::game_playing::
+BookPlayer::selectBestMove(const GameState& state, int seconds)
+{
+  if (! book->isOutOfBook())
+  {
+    const Move best_move = book->selectMove();
+    if ((! best_move.isPass())
+	&& state.state().isValidMove(best_move))
+      return best_move;
+  }
+  return searcher->selectBestMove(state, seconds);
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

@@ -1,0 +1,112 @@
+/* alphaBeta.h
+ */
+#ifndef _ALPHA_BETA_H
+#define _ALPHA_BETA_H
+
+#include "osl/search/realizationProbability.h"
+#include "osl/search/nullWindowSearch.h"
+#include "osl/search/searchBase.h"
+#include "osl/search/searchWindow.h"
+#include "osl/search/killerMoveTable.h"
+#include "osl/checkmate/dualCheckmateSearcher.h"
+#include "osl/eval/evalTraits.h"
+
+namespace osl
+{
+  namespace container
+  {
+    class MoveStack;
+    class MoveLogProbSet;
+    class MoveLogProbVector;
+  }
+  namespace search
+  {
+    class SimpleHashRecord;
+    class SimpleHashTable;
+    /**
+     * 実現確率を用いた alpha beta 探索.
+     *   入口は全てのmoveを調べて値を返す関数
+     *   alphaBetaSearchAfterMove:
+     *   - null window search (alpha 値を更新するか)
+     *   - alpha beta search (alpha beta 探索 + 探索延長)
+     *   
+     */
+    template<typename State, typename MoveGenerator,
+	     typename Table=SimpleHashTable, 
+	     typename Recorder=NullRecorder, 
+	     typename Probabilities=RealizationProbability>
+    class AlphaBeta
+      : public NullWindowSearch<State,MoveGenerator,Table,Recorder,Probabilities>
+    {
+      typedef SearchFramework<State,MoveGenerator,Table,Recorder,
+			      Probabilities> framework_t;
+      typedef NullWindowSearch<State,MoveGenerator,Table,Recorder,
+			       Probabilities> base_t;
+    public:
+      typedef State state_t;
+      typedef typename State::effect_state_t effect_state_t;
+      typedef typename State::eval_t eval_t;
+    
+      typedef MoveGenerator MoveGenerator_t; // 名前のつけ方どうする?
+      typedef Probabilities Probabilities_t;
+      typedef AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities> 
+      alpha_beta_t;
+    public:
+      explicit AlphaBeta(const State& s, 
+			 typename framework_t::checkmate_t& checker,
+			 MoveStack& moves, Table *t,
+			 const Recorder& r=Recorder());
+      ~AlphaBeta();
+
+      /** 
+       * entrance of alpha beta window search.
+       *
+       * see http://www.logos.t.u-tokyo.ac.jp/~gekisashi/algorithm/re_search.html.
+       * rootDepth, curLimit are initialized here.
+       */
+      template <Player P>
+      int alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove,
+			  int limit);
+      int alphaBetaSearch(MoveLogProb& bestMove, int limit)
+      {
+	const Player P = base_t::state.getTurn();
+	AlphaBetaWindow fullWindow(base_t::winValue(alt(P)), base_t::winValue(P));
+	if (P == BLACK)
+	  return alphaBetaSearch<BLACK>(fullWindow, bestMove, limit);
+	else
+	  return alphaBetaSearch<WHITE>(fullWindow, bestMove, limit);
+      }
+    
+      /**
+       * entrance of alpha beta iterative search.
+       *
+       * MTDF::computeBestMoveIteratively は lastMove を引数に取るが
+       * lastMove を活用したい時はあらかじめ history にいれておく
+       */
+      Move computeBestMoveIteratively(int limit,
+				      const int step=100, 
+				      const int initialLimit=600,
+				      int nodeLimit=1600000);
+
+      /** (private) */
+      template <Player P>
+      bool alphaBetaSearch(const MoveLogProb& move, AlphaBetaWindow& window, 
+			   int& baseVal, MoveLogProb& bestMove);
+      /** (private) 
+       * 注意: nullWindow は破壊される
+       */
+      template <Player P>
+      int alphaBetaSearchAfterMove(const MoveLogProb& move, 
+				   AlphaBetaWindow window, 
+				   MoveLogProb& bestMove);
+
+    }; // class AlphaBeta
+  } // namespace search
+  using search::AlphaBeta;
+} // namespace osl
+
+#endif /* _ALPHA_BETA_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

@@ -1,0 +1,872 @@
+/* quiescenceSearch.t.cc
+ */
+#include "osl/search/quiescenceSearch.h"
+#include "osl/search/quiescenceSearch.tcc"
+#include "osl/search/simpleHashTable.h"
+#include "osl/state/hashEffectState.h"
+#include "osl/record/csaString.h"
+#include "osl/record/record.h"
+#include "osl/record/csaRecord.h"
+
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+
+#include <fstream>
+#include <iostream>
+
+class QuiescenceSearchTest : public CppUnit::TestFixture 
+{
+  CPPUNIT_TEST_SUITE(QuiescenceSearchTest);
+  CPPUNIT_TEST(testLose);
+  CPPUNIT_TEST(testForcedEscape);
+  CPPUNIT_TEST(testNoCapture);
+  CPPUNIT_TEST(testCaptureBlack);
+  CPPUNIT_TEST(testCaptureWhite);
+  CPPUNIT_TEST(testCaptureCheck);
+  CPPUNIT_TEST(testCaptureCheckMate);
+  CPPUNIT_TEST(testTakeBack);
+  CPPUNIT_TEST(testThreat);
+  CPPUNIT_TEST(testEquality);
+  CPPUNIT_TEST(testCompare);
+  CPPUNIT_TEST_SUITE_END();
+public:
+  void testLose();
+  void testForcedEscape();
+  void testNoCapture();
+  void testCaptureBlack();
+  void testCaptureWhite();
+  void testCaptureCheck();
+  void testCaptureCheckMate();
+  /** 
+   * NumEffectState と HashEffectState で同じ結果が出ることを確認する 
+   * (表を使うかどうか)
+   * // 今はやめ: SimpleState と HashEffectState で同じ結果が出ることを確認する 
+   * // (手生成の順番が違う)
+   */
+  void testEquality();
+  void testTakeBack();
+  void testThreat();
+  bool betterThan(const char *l, const char *r);
+  void testCompare();
+};
+
+CPPUNIT_TEST_SUITE_REGISTRATION(QuiescenceSearchTest);
+
+using namespace osl;
+using namespace osl::search;
+using namespace osl::eval;
+extern bool isShortTest;
+
+typedef HashEffectState state_t;
+typedef QuiescenceSearch<state_t,PieceEval> qsearch_t;
+
+void QuiescenceSearchTest::testLose()
+{
+  state_t state(CsaString(	// 色々とれるが取ると詰，実は必死
+			 "P1-KY-KE-GI * -OU-KI-GI-KE-KY\n"
+			 "P2 * -HI *  *  *  *  * -KA * \n"
+			 "P3-FU+FU-FU-FU+FU-FU-FU+FU-FU\n"
+			 "P4 *  *  *  *  *  *  *  *  * \n"
+			 "P5 *  *  *  *  *  *  * -FU * \n"
+			 "P6 * -FU *  *  * +FU *  *  * \n"
+			 "P7+FU * +FU+FU-FU-KI+FU+HI+FU\n"
+			 "P8 * +KA+KE * +KE *  * +KI * \n"
+			 "P9+KY+KI+GI * +OU * +GI * +KY\n"
+			 "+\n").getInitialState());
+  SimpleHashTable table(0);
+  qsearch_t searcher(state, table);
+  PieceEval ev(state);
+  const int val1 = searcher.search(BLACK, ev, Move(Position(5,7),PAWN,WHITE));
+  // TODO: まだ必死は認識できない
+  // CPPUNIT_ASSERT_EQUAL(SearchEvalBase<PieceEval>::winValue(WHITE), val1);
+  // std::cerr << val1 << "\n";
+  CPPUNIT_ASSERT(val1 < -1000);
+}
+void QuiescenceSearchTest::testForcedEscape()
+{
+  state_t state(CsaString(	// 色々とれるが取ると詰，桂損確定
+			 "P1-KY-KE-GI * -OU-KI-GI-KE-KY\n"
+			 "P2 * -HI *  *  *  *  * -KA * \n"
+			 "P3-FU+FU-FU-FU+FU-FU-FU+FU-FU\n"
+			 "P4 *  *  *  *  *  *  *  *  * \n"
+			 "P5 *  *  *  *  *  *  * -FU * \n"
+			 "P6 * -FU+KI *  * +FU *  *  * \n"
+			 "P7+FU * +FU+FU-FU-KI+FU+HI+FU\n"
+			 "P8 * +KA *  * +KE *  * +KI * \n"
+			 "P9+KY+KE+GI * +OU * +GI * +KY\n"
+			 "+\n").getInitialState());
+  SimpleHashTable table(0);
+  qsearch_t searcher(state, table);
+  PieceEval ev(state);
+  const int val1 = searcher.search(BLACK, ev, Move(Position(5,7),PAWN,WHITE));
+  CPPUNIT_ASSERT(val1 <= -PtypeEvalTraits<KNIGHT>::val*2);
+}
+
+void QuiescenceSearchTest::testNoCapture()
+{
+  {
+    state_t state(CsaString(
+		    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+		    "P2 * -HI *  *  *  *  * -KA * \n"
+		    "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+		    "P4 *  *  *  *  *  *  *  *  * \n"
+		    "P5 *  *  *  *  *  *  *  *  * \n"
+		    "P6 *  *  *  *  *  *  *  *  * \n"
+		    "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+		    "P8 * +KA *  *  *  *  * +HI * \n"
+		    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+		    "+\n").getInitialState());
+    SimpleHashTable table(0);
+    qsearch_t searcher(state, table);
+    PieceEval ev(state);
+    const int val1 = searcher.search(BLACK, ev, Move(Position(8,2),ROOK,WHITE));
+    CPPUNIT_ASSERT_EQUAL(0, val1);
+  }
+  {
+    state_t state(CsaString(
+      "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+      "P2 *  *  *  *  *  *  * -KA * \n"
+      "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+      "P4 *  *  *  *  *  *  *  *  * \n"
+      "P5 * -HI *  * +GI *  *  *  * \n"
+      "P6 *  *  *  * +FU *  *  *  * \n"
+      "P7+FU+FU+FU+FU * +FU+FU+FU+FU\n"
+      "P8 *  * +KI *  * +KA * +HI * \n"
+      "P9+KY+KE *  * +OU+KI+GI+KE+KY\n"
+      "-\n").getInitialState());
+    SimpleHashTable table(0);
+    qsearch_t searcher(state, table);
+    PieceEval ev(state);
+    const int val1 = searcher.search(WHITE, ev, Move(Position(5,6),PAWN,BLACK));
+    CPPUNIT_ASSERT_EQUAL(0, val1);
+  }
+}
+
+void QuiescenceSearchTest::testCaptureBlack()
+{
+  SimpleHashTable table(0);
+  {
+    state_t state1(CsaString(
+			    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+			    "P2 *  *  *  *  *  *  * -KA * \n"
+			    "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+			    "P4 *  *  *  *  *  *  *  *  * \n"
+			    "P5 *  *  *  *  *  *  *  *  * \n"
+			    "P6 * -HI *  *  *  *  *  *  * \n"
+			    "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+			    "P8 * +KA *  *  *  *  * +HI * \n"
+			    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+			    "+\n").getInitialState());
+    qsearch_t searcher1(state1, table);
+    PieceEval ev(state1);
+    const int val1 = searcher1.search(BLACK, ev, Move(Position(8,6),ROOK,WHITE));
+    CPPUNIT_ASSERT_EQUAL(PtypeEvalTraits<ROOK>::val*2, val1);
+  }
+  {    
+    // 飛車より角を取るのが得
+    state_t state2(CsaString(
+			    "P1-KY-KE * -KI-OU-KI-GI-KE-KY\n"
+			    "P2 * -GI *  *  *  *  *  *  * \n"
+			    "P3-FU * -FU-FU-FU-FU-FU-FU-FU\n"
+			    "P4 * +FU *  *  *  *  *  *  * \n"
+			    "P5 * -FU *  *  *  *  *  *  * \n"
+			    "P6 * -HI *  *  *  *  * -KA * \n"
+			    "P7+FU+HI+FU+FU+FU+FU+GI+FU+FU\n"
+			    "P8 * +KA+GI *  *  * +FU *  * \n"
+			    "P9+KY+KE * +KI+OU+KI * +KE+KY\n"
+			    "+\n").getInitialState());
+    qsearch_t searcher2(state2, table);
+    PieceEval ev2(state2);
+    const int val2 = searcher2.search(BLACK, ev2, 
+				      Move(Position(8,6),ROOK,WHITE));
+    CPPUNIT_ASSERT_EQUAL(PtypeEvalTraits<BISHOP>::val*2, val2); //  + 脅威
+
+    NullWindow w(PtypeEvalTraits<BISHOP>::val*2-1);
+    const int val2null = searcher2.search<BLACK>(w, ev2, 
+						 Move(Position(8,6),ROOK,WHITE));
+    CPPUNIT_ASSERT_EQUAL(PtypeEvalTraits<BISHOP>::val*2, val2null); //  + 脅威
+  }
+}
+
+void QuiescenceSearchTest::testCaptureWhite()
+{
+  SimpleHashTable table(0);
+  {
+    state_t state1(CsaString(
+			    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+			    "P2 *  *  *  *  *  *  * -KA * \n"
+			    "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+			    "P4 *  *  *  *  *  *  *  *  * \n"
+			    "P5 *  *  *  *  *  *  *  *  * \n"
+			    "P6 * -HI *  *  *  *  *  *  * \n"
+			    "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+			    "P8 * +KA *  *  *  *  * +HI * \n"
+			    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+			    "-\n").getInitialState());
+    qsearch_t searcher1(state1, table);
+    PieceEval ev(state1);
+    const int val1 = searcher1.search(WHITE, ev, Move(Position(8,7),PAWN,BLACK));
+    CPPUNIT_ASSERT_EQUAL(-PtypeEvalTraits<PROOK>::val
+			 -PtypeEvalTraits<PAWN>::val*2
+			 +PtypeEvalTraits<ROOK>::val,
+			 val1);
+  }
+  {    
+    // 飛車を先にとれば駒損なし
+    state_t state2(CsaString(
+			    "P1-KY-KE * -KI-OU-KI-GI-KE-KY\n"
+			    "P2 * -GI *  *  *  *  *  *  * \n"
+			    "P3-FU * -FU-FU-FU-FU-FU-FU-FU\n"
+			    "P4 * +FU *  *  *  *  *  *  * \n"
+			    "P5 * -FU *  *  *  *  *  *  * \n"
+			    "P6 * -HI *  *  *  *  * -KA * \n"
+			    "P7+FU+HI+FU+FU+FU+FU+GI+FU+FU\n"
+			    "P8 * +KA+GI *  *  * +FU *  * \n"
+			    "P9+KY+KE * +KI+OU+KI * +KE+KY\n"
+			    "-\n").getInitialState());
+    qsearch_t searcher2(state2, table);
+    PieceEval ev2(state2);
+    const int val2 = searcher2.search(WHITE, ev2, Move(Position(7,8),SILVER,BLACK));
+    CPPUNIT_ASSERT_EQUAL(266, val2); // 0 + 脅威
+  }
+}
+
+void QuiescenceSearchTest::testCaptureCheck()
+{
+  SimpleHashTable table(0);
+  {
+    // 銀を取ると龍が素抜きなので歩を取る
+    state_t state0(CsaString(
+		     "P1 * -OU *  * -RY-GI * +RY * \n"
+		     "P2 *  *  *  * -KA * +GI *  * \n"
+		     "P3-FU-FU-FU-FU * -FU-FU-FU-FU\n"
+		     "P4 *  *  *  * -FU * -GI-KI * \n"
+		     "P5 *  *  *  * +FU *  *  *  * \n"
+		     "P6 *  *  *  *  *  *  *  *  * \n"
+		     "P7+FU+FU+FU+FU * +FU+FU+FU+FU\n"
+		     "P8 * +KA *  *  *  * +KI *  * \n"
+		     "P9+KY+KE+GI+KI+OU *  * +KE+KY\n"
+		     "P-00AL\n"
+		     "-\n").getInitialState());
+    qsearch_t searcher0(state0, table);
+    PieceEval ev0(state0);
+    const int val0 = searcher0.search(WHITE, ev0, Move(Position(3,2),SILVER,BLACK));
+    CPPUNIT_ASSERT_EQUAL(-150, val0); // -PtypeEvalTraits<PAWN>::val*2 + 31NG
+  }
+  {
+    // 32金を取ると王が素抜き
+    state_t state1(CsaString(
+		     "P1 * -OU *  *  * -KI * +RY * \n"
+		     "P2 *  *  *  * -GI * +KI *  * \n"
+		     "P3-FU-FU-FU-KA * -FU-FU-FU-FU\n"
+		     "P4 *  *  *  * -FU *  * -RY * \n"
+		     "P5 *  *  * -FU+FU *  *  *  * \n"
+		     "P6 *  *  *  *  *  *  *  *  * \n"
+		     "P7+FU+FU+FU+FU * +FU+FU+FU+FU\n"
+		     "P8 * +KA *  *  *  * +GI *  * \n"
+		     "P9+KY+KE+GI+KI+OU *  * +KE+KY\n"
+		     "P-00AL\n"
+		     "-\n").getInitialState());
+    CPPUNIT_ASSERT_EQUAL(0, PieceEval(state1).getVal());
+    qsearch_t searcher1(state1, table);
+    PieceEval ev(state1);
+    const int val1 = searcher1.search(WHITE, ev, Move(Position(3,2),GOLD,BLACK));
+    CPPUNIT_ASSERT_EQUAL(-PtypeEvalTraits<PAWN>::val*2, val1);
+  }
+  {
+    state_t state2(CsaString(
+		     "P1-KY-KE * -KI *  *  * +RY-KY\n"
+		     "P2 * -GI-OU-FU *  *  *  *  * \n"
+		     "P3-FU-FU * -KI *  *  *  *  * \n"
+		     "P4 *  *  *  * +FU *  *  * -FU\n"
+		     "P5 *  *  * +FU *  *  *  *  * \n"
+		     "P6 *  * +FU *  *  * +GI * +FU\n"
+		     "P7+FU *  *  *  *  * +KI+FU * \n"
+		     "P8 *  *  *  *  * -RY+FU+OU * \n"
+		     "P9+KY+KE *  *  *  * -GI+KE+KY\n"
+		     "P+00FU00FU00KI00KA\n"
+		     "P-00FU00FU00FU00FU00FU00KE00KA00GI\n"
+		     "+\n"
+		     ).getInitialState());
+    // +2818OU -6354KI +2111RY で損なので後手は2手目でパス
+    qsearch_t searcher2(state2, table);
+    PieceEval ev(state2);
+    if (! isShortTest)
+      std::cerr << ev.getVal() << "\n";
+    const Move last_move = Move(Position(3,9),SILVER,WHITE);
+    const int val2 = searcher2.search(BLACK, ev, last_move);
+    const int val2n = searcher2.search<BLACK>(-1102, -1098, ev, last_move);
+    CPPUNIT_ASSERT_EQUAL(val2, val2n);
+  }
+  {
+    state_t state3(CsaString(
+		     "P1-KY-KE * -KI *  *  * +RY-KY\n"
+		     "P2 * -GI-OU-FU *  *  *  *  * \n"
+		     "P3-FU-FU * -KI *  *  *  *  * \n"
+		     "P4 *  *  *  * +FU *  *  * -FU\n"
+		     "P5 *  *  * +FU *  *  *  *  * \n"
+		     "P6 *  * +FU *  *  * +GI * +FU\n"
+		     "P7+FU *  *  *  *  * +KI+FU * \n"
+		     "P8 *  *  *  *  * -RY+FU+OU * \n"
+		     "P9+KY+KE *  *  * -GI-KA+KE+KY\n"
+		     "P+00FU00FU00KI00KA\n"
+		     "P-00FU00FU00FU00FU00FU00KE00GI\n"
+		     "+\n"
+		     ).getInitialState());
+    qsearch_t searcher3(state3, table);
+    PieceEval ev(state3);
+    if (! isShortTest)
+      std::cerr << ev.getVal() << "\n";
+    // +2818OU -4938NG PASS
+    const Move last_move = Move(Position(3,9),BISHOP,WHITE);
+    const int val3  = searcher3.search(BLACK, ev, last_move);
+    const int val3n = searcher3.search<BLACK>(-8676, -8672, ev, last_move); // -3550, -3546
+    // window を狭めても結果が同じ
+    CPPUNIT_ASSERT_EQUAL(val3, val3n);
+  }
+}
+
+void QuiescenceSearchTest::testCaptureCheckMate()
+{
+  SimpleHashTable table(0);
+  {
+    // 詰
+    state_t state(CsaString(
+		    "P1-KY-KE-GI-KI-KA-KI-GI-KE-KY\n"
+		    "P2 * -HI *  *  *  *  * -OU * \n"
+		    "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+		    "P4 *  *  *  *  *  *  * +FU * \n"
+		    "P5 *  *  *  *  *  *  *  *  * \n"
+		    "P6 *  *  *  *  *  *  *  *  * \n"
+		    "P7+FU+FU+FU+FU+FU+FU+FU * +FU\n"
+		    "P8 * +KA *  *  *  *  * +HI * \n"
+		    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+		    "+\n").getInitialState());
+    qsearch_t searcher(state, table);
+    PieceEval ev(state);
+    const int val1 = searcher.search(BLACK, ev, Move(Position(2,3),PAWN,WHITE));
+    CPPUNIT_ASSERT_EQUAL(SearchEvalBase<PieceEval>::winValue(BLACK), val1);
+  }
+  {
+    // 王手じゃなければ飛車がとれるが，逃げている間に歩をとられる．
+    state_t state(CsaString(
+		    "P1-KY-KE-GI-KI * -KI-GI-KE-KY\n"
+		    "P2 * -HI *  *  *  *  * -KA * \n"
+		    "P3-FU-FU * -FU-FU-FU-OU-FU-FU\n"
+		    "P4 *  *  *  *  *  * -FU *  * \n"
+		    "P5 *  * -FU *  *  * +HI *  * \n"
+		    "P6 *  * +FU *  *  *  *  *  * \n"
+		    "P7+FU+FU * +FU+FU+FU+FU+FU+FU\n"
+		    "P8 * +KA *  *  *  *  *  *  * \n"
+		    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+		    "-\n").getInitialState());
+    qsearch_t searcher(state, table);
+    PieceEval ev(state);
+    const int val1 = searcher.search(WHITE, ev, Move(Position(7,6),PAWN,BLACK));
+    CPPUNIT_ASSERT_EQUAL(200, val1); // + 脅威
+  }
+  {
+    // 王で飛車を取って王手回避
+    state_t state(CsaString(
+		    "P1-KY-KE-GI-KI * -KI-GI-KE-KY\n"
+		    "P2 * -HI *  *  *  *  * -KA * \n"
+		    "P3-FU-FU * -FU-FU-FU-OU-FU-FU\n"
+		    "P4 *  * -FU *  *  * -FU+HI * \n"
+		    "P5 *  *  *  *  *  *  *  *  * \n"
+		    "P6 *  * +FU *  *  *  *  *  * \n"
+		    "P7+FU+FU * +FU+FU+FU+FU+FU+FU\n"
+		    "P8 * +KA *  *  *  *  *  *  * \n"
+		    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+		    "-\n").getInitialState());
+    qsearch_t searcher(state, table);
+    PieceEval ev(state);
+    const int val1 = searcher.search(WHITE, ev, Move(Position(7,6),PAWN,BLACK));
+    CPPUNIT_ASSERT_EQUAL(-PtypeEvalTraits<ROOK>::val*2, val1);
+  }
+  {
+    // 送り金
+    state_t state(CsaString(
+		    "P1 *  *  *  *  *  *  *  *  * \n"
+		    "P2 * +KI-OU-KI+RY *  *  *  * \n"
+		    "P3-FU-FU-FU-FU-FU * -FU-FU-FU\n"
+		    "P4 *  * -RY *  *  * -KI *  * \n"
+		    "P5 *  *  *  *  *  *  *  *  * \n"
+		    "P6 *  *  *  *  *  *  *  *  * \n"
+		    "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+		    "P8 * +KA * +GI *  *  *  *  * \n"
+		    "P9+KY+KE *  * +OU+KI+GI+KE+KY\n"
+		    "P-00AL\n"
+		    "-\n").getInitialState());
+    qsearch_t searcher(state, table);
+    PieceEval ev(state);
+    const int val1 = searcher.search(WHITE, ev, Move(Position(8,2),GOLD,WHITE));
+    CPPUNIT_ASSERT_EQUAL(200, val1);
+  }
+  {
+    // バグの可能性があったが QuiescenceSearch のせいではないようだ
+    state_t state(CsaString(
+		    "P1-KY *  *  *  * +NK-OU * -KY\n"
+		    "P2 *  *  *  * +TO-GI-KI *  * \n"
+		    "P3-FU * -HI *  * -FU * -FU * \n"
+		    "P4 *  *  *  * -GI * -FU-KY-FU\n"
+		    "P5 * -FU *  *  * -KE * +FU * \n"
+		    "P6+FU *  * -FU+FU *  *  *  * \n"
+		    "P7+KA+FU+KE+GI * +FU+FU * +FU\n"
+		    "P8-GI+KI+KI *  *  *  * +HI * \n"
+		    "P9-UM * +OU *  *  *  * +KE+KY\n"
+		    "P+00FU\n"
+		    "P+00FU\n"
+		    "P-00FU\n"
+		    "P-00KI\n"
+		    "-\n").getInitialState());
+    qsearch_t searcher(state, table);
+    PieceEval ev(state);
+    const int val1 = searcher.search(WHITE, ev, 
+				     Move(Position(5,1),Position(4,1),
+					     PKNIGHT,PTYPE_EMPTY,false,BLACK));
+    CPPUNIT_ASSERT(PieceEval::isEvalValueConsistent(val1));
+    CPPUNIT_ASSERT(! SearchEvalBase<PieceEval>::isWinValue(BLACK, val1));
+  }
+}
+
+static int error_count = 0;
+static void testIsEvalValueConsistent(std::string const& fileName)
+{
+  Record rec=CsaFile(fileName).getRecord();
+  NumEffectState state(rec.getInitialState());
+  HashEffectState hash_state(state);
+  const vector<osl::Move> moves=rec.getMoves();
+
+  typedef QuiescenceSearch<NumEffectState,PieceEval> qsearch_t;
+  typedef QuiescenceSearch<HashEffectState,PieceEval> hash_qsearch_t;
+
+  PieceEval ev(state);
+  SimpleHashTable table(100000,-8,!isShortTest);
+  SimpleHashTable null_table(0,0,false);
+  for (unsigned int i=0;i<moves.size();i++)
+  {
+    if (i > 0)
+    {
+#if 0
+      if ((i % 8) == 0)
+	table.clear();
+#endif
+      qsearch_t qs(state, null_table);
+      hash_qsearch_t hashqs(hash_state, table);
+      const Move last_move = moves[i-1];
+      const int val = qs.search(state.getTurn(), ev, last_move);
+      const int hash_val = hashqs.search(state.getTurn(), ev, last_move);
+      if (val != hash_val)
+      {
+	if (! isShortTest)
+	  std::cerr << fileName << " " << i << "\n" << state
+		    << "\n" << ev.getVal() << " " << val << " " << hash_val << "\n";
+	++error_count;
+      }
+    
+      CPPUNIT_ASSERT(PieceEval::isEvalValueConsistent(val));
+      
+      CPPUNIT_ASSERT(error_count < 5);
+      // CPPUNIT_ASSERT_EQUAL(val, hash_val);
+      CPPUNIT_ASSERT(state.isConsistent(true));
+      CPPUNIT_ASSERT(hash_state.isConsistent(true));
+    }
+
+    const Move move = moves[i];
+    ApplyMoveOfTurn::doMove(ev, state, move);
+    ApplyMoveOfTurn::doMove(state, move);
+    ApplyMoveOfTurn::doMove(hash_state, move);
+  }
+}
+
+void QuiescenceSearchTest::testEquality()
+{
+  std::ifstream ifs(CSAFILES "/FILES");
+  CPPUNIT_ASSERT(ifs);
+  std::string fileName;
+  for (int i=0;i<100 && (ifs >> fileName); i++){
+    if (fileName == "") 
+      break;
+    ::testIsEvalValueConsistent(CSAFILES "/" + fileName);
+  }
+  CPPUNIT_ASSERT(error_count < 5);
+  // CPPUNIT_ASSERT_EQUAL(0, error_count);
+}
+
+void QuiescenceSearchTest::testTakeBack()
+{
+  {
+    state_t state(CsaString(
+		    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+		    "P2 * -HI *  *  *  *  * -KA * \n"
+		    "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+		    "P4 *  *  *  *  *  *  *  *  * \n"
+		    "P5 *  *  *  *  *  *  *  *  * \n"
+		    "P6 *  *  *  *  *  *  * +FU * \n"
+		    "P7+FU+FU+FU+FU+FU+FU+FU * +FU\n"
+		    "P8 * +KA *  *  *  *  * +HI * \n"
+		    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+		    "-\n").getInitialState());
+    SimpleHashTable table(0);
+    qsearch_t searcher(state, table);
+    PieceEval ev(state);
+    const int value = searcher.takeBackValue<WHITE>
+      (1000, -1000, ev, Move(Position(2,6),PAWN,BLACK));
+    CPPUNIT_ASSERT_EQUAL(0, value);
+  }
+  {
+    state_t state(CsaString(
+		    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+		    "P2 * -HI *  *  *  *  * -KA * \n"
+		    "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+		    "P4 *  *  *  *  *  *  * +FU * \n"
+		    "P5 *  *  *  *  *  *  *  *  * \n"
+		    "P6 *  *  *  *  *  *  *  *  * \n"
+		    "P7+FU+FU+FU+FU+FU+FU+FU * +FU\n"
+		    "P8 * +KA *  *  *  *  * +HI * \n"
+		    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+		    "-\n").getInitialState());
+    SimpleHashTable table(0);
+    qsearch_t searcher(state, table);
+    PieceEval ev(state);
+    const int value = searcher.takeBackValue<WHITE>
+      (1000, -1000, ev, Move(Position(2,4),PAWN,BLACK));
+    CPPUNIT_ASSERT_EQUAL(0, value);
+  }
+  {
+    state_t state(CsaString(
+		    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+		    "P2 * -HI *  *  *  *  * -KA * \n"
+		    "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+		    "P4 *  *  *  *  *  *  * +FU * \n"
+		    "P5 *  *  *  *  *  *  *  *  * \n"
+		    "P6 *  *  *  *  *  *  *  *  * \n"
+		    "P7+FU+FU+FU+FU+FU+FU+FU * +FU\n"
+		    "P8 * +KA *  *  *  *  *  * +HI\n"
+		    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+		    "-\n").getInitialState());
+    SimpleHashTable table(0);
+    qsearch_t searcher(state, table);
+    PieceEval ev(state);
+    const int value = searcher.takeBackValue<WHITE>
+      (1000, -1000, ev, Move(Position(2,4),PAWN,BLACK));
+    CPPUNIT_ASSERT_EQUAL(-200, value);
+  }
+  {
+    state_t state(CsaString(	// 取れない
+		    "P1-KY-KE-GI-KI-OU-KI-GI * -KY\n"
+		    "P2 * -HI *  *  *  *  *  *  * \n"
+		    "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+		    "P4 *  *  *  *  *  *  *  *  * \n"
+		    "P5 *  *  *  *  * +FU+FU * -KA\n"
+		    "P6 *  *  *  *  *  *  *  *  * \n"
+		    "P7+FU+FU+FU+FU+FU-KE * +FU+FU\n"
+		    "P8 * +KA *  *  * +KI * +HI * \n"
+		    "P9+KY+KE+GI+KI+OU * +GI+KE+KY\n"
+		    "+\n").getInitialState());
+    SimpleHashTable table(0);
+    qsearch_t searcher(state, table);
+    PieceEval ev(state);
+    const int value = searcher.takeBackValue<BLACK>
+      (-1000, 1000, ev, Move(Position(4,7),KNIGHT,WHITE));
+    CPPUNIT_ASSERT_EQUAL(0, value);
+  }
+  {				// 詰
+    state_t state(CsaString(
+		    "P1-KY-KE * -KI *  *  * +RY-KY\n"
+		    "P2 * -GI-OU-FU *  *  *  *  * \n"
+		    "P3-FU-FU * -KI *  *  *  *  * \n"
+		    "P4 *  *  *  * +FU *  *  * -FU\n"
+		    "P5 *  *  * +FU *  *  *  *  * \n"
+		    "P6 *  * +FU *  *  * +GI * +FU\n"
+		    "P7+FU *  *  *  *  * -NG+FU * \n"
+		    "P8 *  *  *  *  * -RY *  * +OU\n"
+		    "P9+KY+KE *  *  *  * -KA+KE+KY\n"
+		    "P+00FU00FU00KI00KA\n"
+		    "P-00FU00FU00FU00FU00FU00KE00GI00FU00KI\n"
+		    "+\n"
+		    ).getInitialState());
+    SimpleHashTable table(0);
+    qsearch_t searcher(state, table);
+    PieceEval ev(state);
+    const int value = searcher.takeBackValue<BLACK>
+      (-10000,+10000,ev,Move(Position(3,8),Position(3,7),PSILVER,GOLD,false,WHITE));
+    CPPUNIT_ASSERT_EQUAL(ev.minusInfty<BLACK>()+EvalTraits<BLACK>::delta*2, value);
+  }
+}
+
+void QuiescenceSearchTest::testThreat()
+{
+  {
+    state_t state(CsaString(
+		    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+		    "P2 * -HI *  *  *  *  * -KA * \n"
+		    "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+		    "P4 *  *  *  *  *  *  *  *  * \n"
+		    "P5 *  *  *  *  *  *  *  *  * \n"
+		    "P6 *  *  *  *  *  *  * +FU * \n"
+		    "P7+FU+FU+FU+FU+FU+FU+FU * +FU\n"
+		    "P8 * +KA *  *  *  *  * +HI * \n"
+		    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+		    "-\n").getInitialState());
+    SimpleHashTable table(0);
+    qsearch_t searcher(state, table);
+    PieceEval ev(state);
+    const int value = searcher.staticValueWithThreat<WHITE>(ev);
+    CPPUNIT_ASSERT_EQUAL(ev.getVal(), value);
+  }
+  {
+    state_t state(CsaString(
+		    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+		    "P2 * -HI *  *  *  *  * -KA * \n"
+		    "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+		    "P4 *  *  *  *  *  *  * +FU * \n"
+		    "P5 *  *  *  *  *  *  *  *  * \n"
+		    "P6 *  *  *  *  *  *  *  *  * \n"
+		    "P7+FU+FU+FU+FU+FU+FU+FU * +FU\n"
+		    "P8 * +KA *  *  *  *  * +HI * \n"
+		    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+		    "-\n").getInitialState());
+    SimpleHashTable table(0);
+    qsearch_t searcher(state, table);
+    PieceEval ev(state);
+    const int value = searcher.staticValueWithThreat<WHITE>(ev);
+    CPPUNIT_ASSERT(ev.getVal() < value); // 後手がパスすると危険
+  }
+  {
+    state_t state(CsaString(
+		    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+		    "P2 * -HI *  *  *  *  * -KA * \n"
+		    "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+		    "P4 *  *  *  *  *  *  * +FU * \n"
+		    "P5 *  *  *  *  *  *  *  *  * \n"
+		    "P6 *  *  *  *  *  *  *  *  * \n"
+		    "P7+FU+FU+FU+FU+FU+FU+FU * +FU\n"
+		    "P8 * +KA *  *  *  *  *  * +HI\n"
+		    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+		    "-\n").getInitialState());
+    SimpleHashTable table(0);
+    qsearch_t searcher(state, table);
+    PieceEval ev(state);
+    const int value = searcher.staticValueWithThreat<WHITE>(ev);
+    CPPUNIT_ASSERT(ev.getVal() < value);
+    CPPUNIT_ASSERT(state.isConsistent());
+  }
+  {
+    state_t state(CsaString(
+		    "P1-KY-KE-GI-KI-OU * -GI-KE-KY\n"
+		    "P2 * -HI *  *  *  * -KI-KA * \n"
+		    "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+		    "P4 *  *  *  *  *  *  * +FU * \n"
+		    "P5 *  *  *  *  *  *  *  *  * \n"
+		    "P6 *  *  *  *  *  *  *  *  * \n"
+		    "P7+FU+FU+FU+FU+FU+FU+FU * +FU\n"
+		    "P8 * +KA *  *  *  *  *  * +HI\n"
+		    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+		    "-\n").getInitialState());
+    SimpleHashTable table(0);
+    qsearch_t searcher(state, table);
+    PieceEval ev(state);
+    const int value = searcher.staticValueWithThreat<WHITE>(ev);
+    CPPUNIT_ASSERT_EQUAL(ev.getVal(), value);
+    CPPUNIT_ASSERT(state.isConsistent());
+  }
+  {
+    state_t state(CsaString(	// 取れない
+		    "P1-KY-KE-GI-KI-OU-KE-GI * -KY\n"
+		    "P2 * -HI *  *  *  *  *  *  * \n"
+		    "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+		    "P4 *  *  *  *  *  *  *  *  * \n"
+		    "P5 *  *  *  *  * +FU+FU * -KA\n"
+		    "P6 *  *  *  *  *  *  *  *  * \n"
+		    "P7+FU+FU+FU+FU+FU-KI * +FU+FU\n"
+		    "P8 * +KA * +GI * +KI * +HI * \n"
+		    "P9+KY+KE * +KI+OU * +GI+KE+KY\n"
+		    "+\n").getInitialState());
+    SimpleHashTable table(0);
+    qsearch_t searcher(state, table);
+    PieceEval ev(state);
+    const int value = searcher.staticValueWithThreat<BLACK>(ev);
+    CPPUNIT_ASSERT_EQUAL(ev.getVal(), value);
+    CPPUNIT_ASSERT(state.isConsistent());
+  }
+  {
+    state_t state(CsaString(
+      "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+      "P2 *  *  *  *  *  *  * -KA * \n"
+      "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+      "P4 *  *  *  *  *  *  *  *  * \n"
+      "P5 * -HI *  * +GI *  *  *  * \n"
+      "P6 *  *  *  * +FU *  *  *  * \n"
+      "P7+FU+FU+FU+FU * +FU+FU+FU+FU\n"
+      "P8 *  * +KI *  * +KA * +HI * \n"
+      "P9+KY+KE *  * +OU+KI+GI+KE+KY\n"
+      "+\n").getInitialState());
+    SimpleHashTable table(0);
+    qsearch_t searcher(state, table);
+    PieceEval ev(state);
+    const int value = searcher.staticValueWithThreat<BLACK>(ev);
+    CPPUNIT_ASSERT_EQUAL(0, value);
+  }
+  {
+    state_t state(CsaString(
+		    "P1-KY-KE * -KI *  *  * +RY-KY\n"
+		    "P2 * -GI-OU-FU *  *  *  *  * \n"
+		    "P3-FU-FU * -KI *  *  *  *  * \n"
+		    "P4 *  *  *  * +FU *  *  * -FU\n"
+		    "P5 *  *  * +FU *  *  *  *  * \n"
+		    "P6 *  * +FU *  *  * +GI * +FU\n"
+		    "P7+FU *  *  *  *  * +KI+FU * \n"
+		    "P8 *  *  *  *  * -RY-NG * +OU\n"
+		    "P9+KY+KE *  *  *  * -KA+KE+KY\n"
+		    "P+00FU00FU00KI00KA\n"
+		    "P-00FU00FU00FU00FU00FU00KE00GI00FU\n"
+		    "+\n"
+		    ).getInitialState());
+    SimpleHashTable table(0);
+    qsearch_t searcher(state, table);
+    PieceEval ev(state);
+    const int value = searcher.staticValueWithThreat<BLACK>(ev);
+    CPPUNIT_ASSERT(value < -8000);
+  }
+}
+
+bool QuiescenceSearchTest::betterThan(const char *l, const char *r)
+{
+  state_t state_l(CsaString(l).getInitialState());
+  state_t state_r(CsaString(r).getInitialState());
+  assert(state_l.getTurn() == state_r.getTurn());
+  SimpleHashTable table(1000);
+  int value_l, value_r;
+  {
+    qsearch_t searcher(state_l, table);
+    PieceEval ev(state_l);
+    value_l = searcher.staticValueWithThreat(ev);
+  }
+  table.clear();
+  {
+    qsearch_t searcher(state_r, table);
+    PieceEval ev(state_r);
+    value_r = searcher.staticValueWithThreat(ev);
+  }
+  // std::cerr << value_l << " > " << value_r << "\n";
+  return eval::betterThan(state_l.getTurn(), value_l, value_r);
+}
+
+void QuiescenceSearchTest::testCompare()
+{
+  if (QSearchTraits::FirstThreat >= 20)
+  {
+    const char *l = 
+      "P1-KY-KE-GI-KI-OU * -GI-KE-KY\n"
+      "P2 * -HI *  *  *  * -KI-KA * \n"
+      "P3-FU * -FU-FU-FU-FU-FU-FU-FU\n"
+      "P4 * -FU *  *  *  *  * +HI * \n"
+      "P5 *  *  *  *  *  *  *  *  * \n"
+      "P6 *  *  *  *  *  *  *  *  * \n"
+      "P7+FU+FU+FU+FU+FU+FU+FU * +FU\n"
+      "P8 * +KA *  *  *  *  *  *  * \n"
+      "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+      "P+00FU\n"
+      "+\n";
+    const char *r = 
+      "P1-KY-KE-GI-KI-OU * -GI-KE-KY\n"
+      "P2 * -HI *  *  *  * -KI-KA * \n"
+      "P3-FU * -FU-FU-FU-FU-FU * -FU\n"
+      "P4 * -FU *  *  *  *  * -FU * \n"
+      "P5 *  *  *  *  *  *  *  *  * \n"
+      "P6 *  *  *  *  *  *  *  *  * \n"
+      "P7+FU+FU+FU+FU+FU+FU+FU * +FU\n"
+      "P8 * +KA *  *  *  *  *  * +HI\n"
+      "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+      "P-00FU\n"
+      "+\n";
+    CPPUNIT_ASSERT(betterThan(l, r)); // 交換した方が良い
+  }
+  {
+    // 二つの脅威
+    // http://www31.ocn.ne.jp/~kfend/inside_kfend/quiescence.html#c5
+    const char *l = 
+      "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+      "P2 *  *  *  *  *  *  * -KA * \n"
+      "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+      "P4 *  *  *  *  *  *  *  *  * \n"
+      "P5 * -HI *  * +GI *  *  *  * \n"
+      "P6 *  *  *  *  *  *  *  *  * \n"
+      "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+      "P8 *  * +KI *  * +KA * +HI * \n"
+      "P9+KY+KE *  * +OU+KI+GI+KE+KY\n"
+      "+\n";
+    const char *r = 
+      "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+      "P2 *  *  *  *  *  *  * -KA * \n"
+      "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+      "P4 *  *  *  *  *  *  *  *  * \n"
+      "P5 * -HI *  * +GI *  *  *  * \n"
+      "P6 *  *  *  *  *  *  *  *  * \n"
+      "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+      "P8 *  *  *  *  * +KA * +HI * \n"
+      "P9+KY+KE * +KI+OU+KI+GI+KE+KY\n"
+      "+\n";
+    CPPUNIT_ASSERT(betterThan(l, r));
+  }
+  {
+    // 二つの脅威 同じptype
+    const char *l = 
+      "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+      "P2 *  *  *  * -FU *  * -KA * \n"
+      "P3-FU-FU-FU-FU * -FU-FU-FU-FU\n"
+      "P4 * -HI *  * +GI *  *  *  * \n"
+      "P5 *  *  *  *  *  *  *  *  * \n"
+      "P6 * +GI *  *  *  *  *  *  * \n"
+      "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+      "P8 *  * +KI *  * +KA * +HI * \n"
+      "P9+KY+KE *  * +OU+KI * +KE+KY\n"
+      "+\n";
+    const char *r = 
+      "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+      "P2 *  *  *  * -FU *  * -KA * \n"
+      "P3-FU-FU-FU-FU * -FU-FU-FU-FU\n"
+      "P4 * -HI *  * +GI *  *  *  * \n"
+      "P5 *  *  *  *  *  *  *  *  * \n"
+      "P6 * +GI *  *  *  *  *  *  * \n"
+      "P7+FU * +FU+FU+FU+FU+FU+FU+FU\n"
+      "P8 * +FU+KI *  * +KA * +HI * \n"
+      "P9+KY+KE *  * +OU+KI * +KE+KY\n"
+      "+\n";
+    CPPUNIT_ASSERT(betterThan(l, r));
+  }
+  {
+    // 成る脅威
+    const char *l = 
+      "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+      "P2 *  *  *  *  *  *  * -KA * \n"
+      "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+      "P4 * -HI *  *  *  *  *  *  * \n"
+      "P5 *  *  *  *  *  *  *  *  * \n"
+      "P6 *  *  *  *  *  *  *  *  * \n"
+      "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+      "P8 *  * +GI *  * +KA * +HI * \n"
+      "P9+KY+KE * +KI+OU+KI+GI+KE+KY\n"
+      "+\n";
+    const char *r = 
+      "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+      "P2 *  *  *  *  *  *  * -KA * \n"
+      "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+      "P4 * -HI *  *  *  *  *  *  * \n"
+      "P5 *  *  *  *  *  *  *  *  * \n"
+      "P6 *  *  *  *  *  *  *  *  * \n"
+      "P7+FU * +FU+FU+FU+FU+FU+FU+FU\n"
+      "P8 *  * +GI *  * +KA * +HI * \n"
+      "P9+KY+KE * +KI+OU+KI+GI+KE+KY\n"
+      "P+00FU\n"
+      "+\n";
+    CPPUNIT_ASSERT(betterThan(l, r));
+  }
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

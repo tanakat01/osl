@@ -1,0 +1,317 @@
+#include "osl/search/alphaBeta.h"
+#include "osl/search/nullWindowSearch.tcc"
+#include "osl/search/simpleHashRecord.h"
+#include <iostream>
+
+#ifndef _ALPHABETA_TCC
+#define _ALPHABETA_TCC
+
+/** 再々探索をさせたくないときに定義する */
+// #define NO_BEST_MOVE_EXTENSION
+
+
+/* ------------------------------------------------------------------------- */
+/*	Constructors							     */
+/* ------------------------------------------------------------------------- */
+
+template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+AlphaBeta(const State& s, typename framework_t::checkmate_t& c, MoveStack& h,
+	  Table *t, const Recorder& r)
+  : base_t(s, c, h, t, r)
+{
+}
+  
+template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+~AlphaBeta()
+{
+}
+
+/* ------------------------------------------------------------------------- */
+/*	Methods for alpha beta search					     */
+/* ------------------------------------------------------------------------- */
+
+template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+osl::Move osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+computeBestMoveIteratively(int limit, const int step, 
+			   const int initialLimit, int nodeLimit)
+{
+  base_t::recorder.resetNodeCount();
+  int limitIterative = initialLimit;
+  MoveLogProb bestMove;
+  while (limitIterative < limit)
+  {
+    base_t::recorder.startSearch(limitIterative);
+    const int bestValue = alphaBetaSearch(bestMove, limitIterative);
+    base_t::recorder.finishSearch(bestMove, bestValue, base_t::table->isVerbose());
+#ifndef DONT_USE_CHECKMATE
+    base_t::recorder.checkmateStatus(base_t::checkmateSearcher.searcher(BLACK).getTotalNodeCount());
+    base_t::recorder.checkmateStatus(base_t::checkmateSearcher.searcher(WHITE).getTotalNodeCount());
+#endif
+    if (base_t::recorder.currentNodeCount() *8 > nodeLimit)
+    {
+      if (base_t::table->isVerbose())
+	std::cerr << "iteration stop\n";
+      return bestMove.getMove();
+    }
+    limitIterative += step;
+  }
+  if (base_t::table->isVerbose())
+    std::cerr << "go to final iteration\n";
+  base_t::recorder.startSearch(limitIterative);
+  const int bestValue = alphaBetaSearch(bestMove, limitIterative);
+  base_t::recorder.finishSearch(bestMove, bestValue, base_t::table->isVerbose());
+  return bestMove.getMove();
+}
+
+namespace osl
+{
+  namespace search
+  {
+    namespace alpha_beta
+    {
+      /**
+       * examineMoves 経由で実行するコード
+       * (alpha beta window search の場合)
+       */
+      template <typename AlphaBeta, Player P>
+      struct AlphaBetaSearchPolicy
+      {
+	AlphaBeta *searcher;
+	mutable AlphaBetaWindow abWindow;	
+	AlphaBetaSearchPolicy(AlphaBeta *s, AlphaBetaWindow w) 
+	  : searcher(s), abWindow(w) 
+	{
+	}
+	/** @return cut できるか */
+	bool searchWithMove(const MoveLogProb& ml, int& maxVal, 
+			    MoveLogProb& bestMove) const
+	{
+	  return (*searcher).template
+	    alphaBetaSearch<P>(ml, abWindow, maxVal, bestMove);
+	}
+	static const bool isBestMoveExtension = false;
+	AlphaBetaWindow& window() const { return abWindow; }
+	template <class Recorder>
+	bool isOutOfWindow(Player p, const SimpleHashRecord& record, 
+			   int limit, int& val, const Recorder& recorder) const
+	{
+	  assert(P == p);
+	  return AlphaBetaWindowUtil<P,AlphaBeta>::
+	    isOutOfWindow(record, limit, abWindow, val, recorder);
+	}
+	void recordToTable(Player p, SimpleHashRecord *record, int limit, 
+			   const MoveLogProb& bestMove, int val) const
+	{
+	  assert(P == p);
+	  assert(record);
+	  if (EvalTraits<P>::betterThan(abWindow.beta(), val))
+	  {
+	    searcher->recordUpperBound(P, record, limit, bestMove, val);
+	  }
+	  if (EvalTraits<P>::betterThan(abWindow.alpha(), val))
+	  {
+	    searcher->recordLowerBound(P, record, limit, bestMove, val);
+	  }
+	}
+      };
+
+      /**
+       * searchWithMove から呼ばれる
+       * @param P move を指す(指した)手番
+       */
+      template <typename AlphaBeta, Player P>
+      struct DoUndoAlphaBeta
+      {
+	AlphaBeta *searcher;
+	const MoveLogProb& moved;
+	AlphaBetaWindow window;
+	int *result;
+	DoUndoAlphaBeta(AlphaBeta *s, const MoveLogProb& md, AlphaBetaWindow w,
+			int *r)
+	  : searcher(s), moved(md), window(w), result(r)
+	{
+	  assert(P == md.getMove().player());
+	}
+	void operator()(Position /*lastTo*/)
+	{
+#ifndef NDEBUG
+	  const int curLimit = searcher->getCurLimit();
+#endif
+	  MoveLogProb bestMove;
+	  *result = (*searcher).template 
+	    alphaBetaSearchAfterMove<P>(moved, window, bestMove);
+	  assert(curLimit == searcher->getCurLimit());
+	}
+      };
+    } // namespace search
+  } // namespace alpha_beta
+} // namespace osl
+
+template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <osl::Player P>
+int osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
+{
+  assert(window.alpha() % 2 == 0);
+  assert(window.beta() % 2 == 0);
+  base_t::rootDepth = base_t::history.size()-1;
+ 	// nullWindowSearch と詰将棋の深さを揃えるための細工
+  base_t::rootLimit = limit;
+  assert(base_t::curDepth() == 1);
+  base_t::curLimit = limit;
+
+  // まずテーブルを牽く
+  SimpleHashRecord *record = base_t::table->find(base_t::state.getHash());
+  if (record)
+  {
+    int tableVal;
+    if (AlphaBetaWindowUtil<P,base_t>::isOutOfWindow
+	(*record, limit, window, tableVal, base_t::recorder))
+    {
+      bestMove = record->bestMove;
+      return tableVal;
+    }
+  }
+#ifndef DONT_USE_CHECKMATE
+  // 詰将棋を呼んでみる root では沢山呼んでも問題ない
+  if (record)
+  {
+    const int rootCheckmateMax = checkmate::limitToCheckCount(3800);
+    int rootCheckmateLimit = rootCheckmateMax - record->checkmateNodes;
+    if (rootCheckmateLimit >= 0)
+    {
+      PathEncoding path(base_t::state.getTurn(), base_t::history.size()); // TODO: path 管理
+      record->checkmateNodes = rootCheckmateMax;
+      if(base_t::state.hasEffectBy(alt(P),base_t::state.template getKingPosition<P>()))
+      {
+	// 相手から王手がかかっている
+	base_t::recorder.gotoCheckmateSearch(base_t::state, rootCheckmateLimit);
+	const bool lose = base_t::checkmateSearcher.template isLosingState<P>
+	  (rootCheckmateLimit, base_t::state, path, record->oracle_age, base_t::history.lastMove());
+	base_t::recorder.backFromCheckmateSearch();
+	if (lose)
+	{
+	  bestMove = MoveLogProb(Move::PASS(),100);
+	  base_t::recordLoseByCheckmate(P, record);
+	  return base_t::winValue(alt(P));
+	}
+      }
+      // 詰まされなければ，相手を詰ますことを考える 
+      {
+	Move checkmateMove;
+	unsigned short oracle_age_dummy = 0;
+	base_t::recorder.gotoCheckmateSearch(base_t::state, rootCheckmateLimit);
+	const bool win = base_t::checkmateSearcher.
+	  template isWinningState<P>
+	  (rootCheckmateLimit, base_t::state, path, checkmateMove,
+	   (record ? record->oracle_age : oracle_age_dummy));
+	base_t::recorder.backFromCheckmateSearch();
+	if (win)
+	{
+	  bestMove = MoveLogProb(checkmateMove,100);
+	  base_t::recordWinByCheckmate(P, record, checkmateMove);
+	  return base_t::winValue(P);
+	}
+      }
+    }
+  }
+#endif
+
+  typedef alpha_beta::AlphaBetaSearchPolicy<AlphaBeta,P>
+    ab_policy_t;
+  ab_policy_t abPolicy(this, window);
+  return framework_t::template searchAllMoves<P,ab_policy_t>(abPolicy, bestMove);
+}
+
+template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <osl::Player P>
+bool osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+alphaBetaSearch(const MoveLogProb& move, 
+		AlphaBetaWindow& w, int& baseVal, MoveLogProb& bestMove)
+{
+  // 引数のbaseVal は，low fail の場合でもそれらしい最善手を求めるために必要
+  assert(w.alpha() % 2 == 0);
+  assert(w.beta() % 2 == 0);
+  assert(P == move.getMove().player());
+  assert(P == base_t::state.getTurn());
+  // std::cerr << P << " " << w.beta() << " " << w.alpha() << "\n";
+  assert(eval::betterThan(P, w.beta(), w.alpha()));
+  assert(! eval::betterThan(P, baseVal, w.alpha()));
+
+  typedef alpha_beta::DoUndoAlphaBeta<AlphaBeta,P> helper_t;
+  int val;
+  helper_t helper(this, move, w, &val);
+  framework_t::template searchWithMove<P,helper_t>(move, helper);
+  if (eval::betterThan(P, val, baseVal))
+  {
+    baseVal = val;
+    bestMove = move;
+    if (eval::betterThan(P, val, w.alpha()))
+    {
+      w.alpha() = val;
+      if (eval::notLessThan(P, val, w.beta()))
+	return true;
+    }
+  }
+  return false;
+}
+
+template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <osl::Player P>
+int osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+alphaBetaSearchAfterMove(const MoveLogProb& moved, AlphaBetaWindow w,
+			 MoveLogProb& bestMove)
+{
+  assert(w.alpha() % 2 == 0);
+  assert(w.beta() % 2 == 0);
+  assert(alt(P) == base_t::state.getTurn());
+  assert((! moved.validMove()) || (P == moved.getMove().player()));
+  assert(eval::betterThan(P, w.beta(), w.alpha()));
+
+  const Player Turn = PlayerTraits<P>::opponent;
+  typedef null_window::NullWindowSearchPolicy<AlphaBeta,Turn,false>
+    null_policy_t;
+  typedef alpha_beta::AlphaBetaSearchPolicy<AlphaBeta,Turn>
+    ab_policy_t;
+
+  base_t::nullWindow.alpha() = w.alpha() + base_t::delta(P);
+  assert(base_t::nullWindow.alpha() % 2);
+  // null window search
+  base_t::recorder.tryMove(moved, base_t::nullWindow.alpha(), base_t::curLimit);
+  base_t::curLimit -= moved.getLogProb();
+  assert(0 <= base_t::curLimit);
+
+  null_policy_t nullPolicy(this, base_t::getNullWindow());
+  int val = framework_t::template searchAllMoves<Turn,null_policy_t>(nullPolicy, bestMove);
+
+  base_t::curLimit += moved.getLogProb();
+  base_t::recorder.recordValue(moved,val,eval::betterThan(P, val, w.alpha()),
+			       base_t::curLimit);
+
+  if (! eval::betterThan(P, val, w.alpha()))
+    return val;
+
+  // 最善手を更新したら再探索
+  base_t::recorder.retryMove(moved, w.alpha(), base_t::curLimit, 1);
+  base_t::curLimit -= Probabilities::reSearch;
+  assert(0 <= base_t::curLimit);
+
+  ab_policy_t abPolicy(this, w.flipPlayer());
+  val = framework_t::template searchAllMoves<Turn,ab_policy_t>(abPolicy, bestMove);
+
+  base_t::curLimit += Probabilities::reSearch;
+  base_t::recorder.recordValue(moved,val, eval::betterThan(P, val, w.alpha()),
+			       base_t::curLimit);
+  
+  return val;
+}
+
+/* ------------------------------------------------------------------------- */
+
+#endif /* _ALPHABETA_TCC */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

@@ -1,0 +1,82 @@
+OSL_HOME = ..
+-include makefile.local
+-include $(OSL_HOME)/makefile.local
+include $(OSL_HOME)/makefile.conf
+
+# type make RELEASE=yes to build optimized programs
+# type make DEBUG=yes to build programs for debugging
+
+LDFLAGS +=  -L$(OSL_LIB_DIR)
+LOADLIBES = -losl -lm 
+
+ifeq ($(CXX),icc)
+INCLUDES += -I/usr/local/include
+OTHERFLAGS = -w1
+ifndef RELEASE
+CXXOPTFLAGS = -O
+OTHERFLAGS +=  -DDEBUG
+else
+CXXOPTFLAGS = -O3
+OTHERFLAGS += -wp_ipo -ipo_obj -unroll8 -DNDEBUG
+#PROF = -prof_use
+endif
+LDFLAGS +=  -L/opt/intel/compiler70/ia32/lib
+else
+OTHERFLAGS = -pipe -Wall $(CPUOPTION)
+ifdef PROFILE
+PROF = -g -pg
+endif
+ifdef DEBUG
+CXXOPTFLAGS ?= -O0
+OTHERFLAGS += -g -DDEBUG
+else
+CXXOPTFLAGS = $(RELEASE_CXX_OPTFLAGS)
+ifndef PROF
+OTHERFLAGS += -fomit-frame-pointer
+endif
+ifdef RELEASE
+OTHERFLAGS += -DNDEBUG
+endif
+endif
+ifdef MACOSX
+LDFLAGS +=  -L$(CXX_HOME)/lib
+else
+LDFLAGS +=  -L$(CXX_HOME)/lib -Wl,-rpath,$(CXX_HOME)/lib
+endif
+endif
+
+LDFLAGS += $(PROF)
+
+CXXFLAGS =  -DOSL_HOME=\"$(shell dirname `pwd`)\" $(PROF) $(OTHERFLAGS) $(CXXOPTFLAGS) \
+	$(GCH_INCLUDES) $(INCLUDES) $(ADDITIONALFLAGS)
+
+PERFORMANCE_SRCS = generatorPerf.cc checkHashPerf.cc isCheckPerf.cc pin_perf.cc
+# commented out because their compilation take very long time: checkMovePerf.cc simpleMovePerf.cc fixedDepthSearchPerf.cc
+DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc printPtypeO.cc
+SRCS = generatorstat.cc checkstat.cc quiescencestat.cc random_play.cc \
+	pairstat.cc pairedit.cc pairdiff.cc \
+	pairstat.cc pairedit.cc pairdiff.cc pairedit-defense.cc showRecord.cc \
+	showOpening.cc \
+	$(patsubst %.cc,performance/%.cc,$(PERFORMANCE_SRCS)) \
+	$(patsubst %.cc,debug/%.cc,$(DEBUG_SRCS))
+
+
+PROGRAMS = $(SRCS:.cc=)
+CC = $(CXX)
+
+# CC, LDFLAGS, LOADLIBES を定義しておくと
+# %.o から % を勝手に作ってくれるので
+# 特別なもの以外は書く必要がない
+
+all: $(PROGRAMS) convert
+$(PROGRAMS): $(OSL_LIB_DIR)/libosl.a 
+
+convert: convert.o openingBookConverter.o
+openingBookConverter.o: openingBookConverter.cc openingBookConverter.h
+
+clean: 
+	rm -f core *.o $(PROGNAME) nohup.out *~
+distclean: clean 
+	rm -f *~
+
+-include $(patsubst %.cc,.deps/%.cc.d,$(SRCS))

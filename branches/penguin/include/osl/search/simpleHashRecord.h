@@ -1,0 +1,167 @@
+/* simpleHashRecord.h
+ */
+#ifndef _SEARCH_SIMPLEHASHRECORD_H
+#define _SEARCH_SIMPLEHASHRECORD_H
+
+#include "osl/search/quiescenceRecord.h"
+#include "osl/container/moveLogProbSet.h"
+#include "osl/eval/evalTraits.h"
+#include "osl/category/categoryFlags.h"
+#include "osl/moveLogProb.h"
+#include <cassert>
+
+namespace osl
+{
+  namespace search
+  {
+    /**
+     * SimpleHashTable の中に記録するエントリ
+     */
+    struct SimpleHashRecord
+    {
+      /** upperBound を記録したときのlimit */
+      signed short upperLimit;
+      /** lowerBound を記録したときのlimit */
+      signed short lowerLimit;
+      /** 手番のプレイヤからみた評価値の上限 */
+      int upperBound;
+      /** 手番のプレイヤからみた評価値の下限 */
+      int lowerBound;
+      MoveLogProb bestMove;
+      /** 今までに詰将棋で探したノード数 */
+      int checkmateNodes;
+      /** 今までに生成した手，本当は評価値とセットで取り出せるようにしたい */
+      MoveLogProbSet moves;
+      /** moves を作った時に使ったカテゴリ */
+      category::CategoryFlags usedCategories;
+      /** moves を更新したときのlimit */
+      int limitOfMoves;
+      unsigned short oracle_age;
+      /** 取り合いで使うデータ */
+      QuiescenceRecord qrecord;
+
+      SimpleHashRecord() 
+	: upperLimit(-1), lowerLimit(-1), checkmateNodes(0), limitOfMoves(-1),
+	  oracle_age(0)
+      {
+      }
+      bool hasUpperBound(int limit) const
+      {
+	return (upperLimit >= limit);
+      }
+      bool hasLowerBound(int limit) const
+      {
+	return (lowerLimit >= limit);
+      }
+      bool hasAbsoluteUpperBound(Player p, int limit) const
+      {
+	return (p == BLACK) ? hasUpperBound(limit) : hasLowerBound(limit);
+      }
+      bool hasAbsoluteLowerBound(Player p, int limit) const
+      {
+	return (p == BLACK) ? hasLowerBound(limit) : hasUpperBound(limit);
+      }
+      int absoluteUpperBound(Player p) const
+      {
+	return (p == BLACK) ? upperBound : lowerBound;
+      }
+      int absoluteLowerBound(Player p) const
+      {
+	return (p == BLACK) ? lowerBound : upperBound;
+      }
+    
+      /** high fail するか */
+      template <Player P>
+      bool hasGreaterLowerBound(int limit, int threshold, int& val) const
+      {
+	if ((lowerLimit < limit)
+	    || (EvalTraits<P>::betterThan(threshold, lowerBound)))
+	  return false;
+	val = lowerBound;
+	return true;
+      }
+      /** low fail するか */
+      template <Player P>
+      bool hasLesserUpperBound(int limit, int threshold, int& val) const
+      {
+	if ((upperLimit < limit)
+	    || (EvalTraits<P>::betterThan(upperBound, threshold)))
+	  return false;
+	val = upperBound;
+	return true;
+      }
+      /**
+       * lowerBound の設定
+       * 
+       * limit が小さくても更新したい事はあるのだが，バグの疑いがあるので
+       * 単純に深さで制御する．
+       * mtdf で最初はたまたま F を更新したから 100 で読んだが
+       * 次回は 500 で読んでより範囲が狭まっている場合など．
+       */
+      void setLowerBound(Player P, int limit, const MoveLogProb& bestMove, 
+			 int value)
+      {
+	assert((value % 2) == 0);
+	if (limit < lowerLimit)
+	  return;
+	if ((! this->bestMove.validMove())
+	    || (! hasLowerBound(0))
+	    || eval::betterThan(P, value, lowerBound))
+	  this->bestMove= bestMove;
+	lowerLimit = limit;
+	lowerBound = value;
+	if (hasUpperBound(0))
+	  makeConsistent<true>(P);
+      }
+
+      void setUpperBound(Player P, int limit, const MoveLogProb& bestMove, 
+			 int value)
+      {
+	assert((value % 2) == 0);
+	if (limit < upperLimit)
+	  return;
+	if ((! this->bestMove.validMove())
+	    || (! hasUpperBound(0))
+	    || eval::betterThan(P, upperBound , value))
+	  this->bestMove= bestMove;
+	upperLimit = limit;
+	upperBound = value;
+	if (hasLowerBound(0))
+	  makeConsistent<false>(P);
+      }
+
+      /**
+       * 上限と下限に矛盾があったら調整する
+       *
+       * 同じ深さだったら後から来た方を優先しないと，再々探索の結果を記録できない
+       * @param PreferLowerBound 同じ深さだったら lower bound を優先する
+       */
+      template <bool PreferLowerBound>
+      void makeConsistent(Player P)
+      {
+	if (! eval::betterThan(P, lowerBound, upperBound))
+	  return;
+	if ((upperLimit < lowerLimit)
+	    || (PreferLowerBound && (upperLimit == lowerLimit)))
+	{
+	  upperBound = lowerBound;
+	  assert((upperBound % 2) == 0);
+	}
+	else
+	{
+	  lowerBound = upperBound;
+	  assert((lowerBound % 2) == 0);
+	}
+      }
+    };
+  } // namespace search
+
+  using search::SimpleHashRecord;
+} // namespace osl
+
+
+#endif /* _SEARCH_SIMPLEHASHRECORD_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

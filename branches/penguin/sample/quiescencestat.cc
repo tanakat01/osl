@@ -1,0 +1,147 @@
+/* quiescencestat.cc
+ */
+#include "osl/search/quiescenceSearch.h"
+// #define QSEARCH_DEBUG
+#include "osl/search/quiescenceSearch.tcc"
+#include "osl/search/simpleHashTable.h"
+#include "osl/search/analyzer/dotAnalyzerAll.h"
+#include "osl/state/hashEffectState.h"
+#include "osl/record/csaString.h"
+#include "osl/record/csaRecord.h"
+#include "osl/misc/perfmon.h"
+
+#include <iostream>
+#include <fstream>
+
+using namespace osl;
+using namespace osl::search;
+using namespace osl::misc;
+
+void qsearch(const char *filename);
+
+void usage(const char *program_name)
+{
+  std::cerr << program_name << " [-d depth] [-s skip] [-v] csafiles\n";
+  exit(1);
+}
+
+int depth = -4;
+bool verbose = false;
+size_t skip_first = 0;
+
+int main(int argc, char **argv)
+{
+  const char *program_name = argv[0];
+  bool error_flag = false;
+
+  extern char *optarg;
+  extern int optind;
+  char c;
+  while ((c = getopt(argc, argv, "d:s:vh")) != EOF)
+  {
+    switch(c)
+    {
+    case 'd':	depth = atoi(optarg);
+      break;
+    case 's':	skip_first = atoi(optarg);
+      break;
+    case 'v':	verbose = true;
+      break;
+    default:	error_flag = true;
+    }
+  }
+  argc -= optind;
+  argv += optind;
+
+  if (error_flag || (argc < 1))
+    usage(program_name);
+
+  std::cerr << "using table record depth " << depth << "\n";
+  try
+  {
+    for (int i=0; i<argc; ++i)
+    {
+      qsearch(argv[i]);
+    }
+  }
+  catch (std::exception& e)
+  {
+    std::cerr << e.what() << "\n";
+    return 1;
+  }
+  catch (...)
+  {
+    throw;
+  }
+}
+
+void qsearch(const char *filename)
+{
+  unsigned long long total_cycles=0;
+  unsigned long long positions = 0;
+  Record rec=CsaFile(filename).getRecord();
+  HashEffectState state(rec.getInitialState());
+  const vector<osl::Move> moves=rec.getMoves();
+
+  typedef QuiescenceSearch<HashEffectState,PieceEval> qsearch_t;
+
+  SimpleHashTable table(100000,depth,verbose);
+  SimpleHashTable nulltable(0,0,false);
+  PieceEval ev(state);
+  size_t i=0;
+  while (true)
+  {
+    if (i >= skip_first)
+    {
+      qsearch_t qs(state, table);
+      qsearch_t qsnull(state, nulltable);
+      const Move last_move = (i > 0) ? moves[i-1] : Move::PASS();
+      if (verbose)
+	std::cerr << i << " " << last_move << "\n";
+      if (verbose)
+      {
+	const char *logfile = "/tmp/q-w-table.log";
+	unlink(logfile);
+	QSearchLog::init(logfile);
+      }
+      PerfMon clock;
+      const int val = qs.search(state.getTurn(), ev, last_move);
+      total_cycles += clock.stop();
+      if (verbose)
+      {
+	const char *logfile = "/tmp/q-wo-table.log";
+	unlink(logfile);
+	QSearchLog::init(logfile);
+      }
+      const int valnull = qsnull.search(state.getTurn(), ev, last_move);
+      if (verbose || (valnull != val))
+      {
+	std::cerr << state << "\n";
+	std::cerr << ev.getVal() << " " ;
+	if (! EffectUtil::isKingInCheck(state.getTurn(), state))
+	  std::cerr  << ((state.getTurn() == BLACK)
+			 ? qs.staticValueWithThreat<BLACK>(ev) 
+			 : qs.staticValueWithThreat<WHITE>(ev)) << " ";
+	std::cerr << val << " " << valnull << "\n";
+	// break;
+      }
+      positions += qs.nodeCount();
+    }
+    if (i >= moves.size())
+      break;
+    const Move move = moves[i++];
+    ApplyMoveOfTurn::doMove(ev, state, move);
+    ApplyMoveOfTurn::doMove(state, move);
+  } 
+  std::cerr << total_cycles << " / " << positions << " = " 
+	    << total_cycles/(double)positions << "\n";
+  std::ofstream os("quiescencestat.dot");
+  search::analyzer::DotAnalyzerAll analyzer(table, os);
+  analyzer.analyzeQuiescence(state.getHash());
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
