@@ -6,7 +6,7 @@ include $(OSL_HOME)/makefile.conf
 # type make RELEASE=yes to build optimized programs
 # type make DEBUG=yes to build programs for debugging
 
-LDFLAGS =  -L$(OSL_LIB_DIR)
+LDFLAGS +=  -L$(OSL_LIB_DIR)
 LOADLIBES = -losl -lm 
 
 ifeq ($(CXX),icc)
