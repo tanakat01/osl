@@ -60,6 +60,8 @@ getRpData : getRpData.o
 getPiecePairData : getPiecePairData.o $(OSL_LIB_DIR)/libosl.a 
 	$(CXX) $(L_FLAGS) -o $@ $< $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a 
 
+simpleMovePerf : simpleMovePerf.o  $(OSL_LIB_DIR)/libosl.a 
+	$(CXX) $(L_FLAGS) -o $@ $< $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a 
 
 clean: 
 	rm -f core *.o $(PROGNAME) nohup.out *~

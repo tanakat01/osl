@@ -19,6 +19,13 @@ namespace osl{
   template<typename Xmask,typename Trail>
   bool operator==(const SimpleState<Xmask,Trail>& st1,const SimpleState<Xmask,Trail>& st2);
 
+  template <class State>
+  struct ApplyDoUndoSimpleMove;
+  template <class State>
+  struct ApplyDoUndoCaptureMove;
+  template <class State>
+  struct ApplyDoUndoPutMove;
+
   template<typename Xmask,typename Trail>
   class SimpleState{
   public:
@@ -40,6 +47,9 @@ namespace osl{
     int counter;
     
     Trail trail;
+    friend class ApplyDoUndoSimpleMove<SimpleState>;
+    friend class ApplyDoUndoCaptureMove<SimpleState>;
+    friend class ApplyDoUndoPutMove<SimpleState>;
   public:
     typedef typename Trail::ptr TrailPtr;
     TrailPtr getPtr() const{return trail.getPtr();}
@@ -304,6 +314,184 @@ namespace osl{
     else
       return hasEffectPosBoard<WHITE>(pos);
   }
+
+  /**
+   * doUndoMove の func 中から，通常の doMove, undoMove が呼ばれると
+   * 駒番号が変わって破綻する
+   */
+
+  template<typename Xmask,typename Trail>
+  struct ApplyDoUndoSimpleMove<SimpleState<Xmask,Trail> >
+  {
+    typedef SimpleState<Xmask,Trail> state_t;
+    template <class ActualState, typename F>
+    static void doUndoSimpleMove(ActualState& realState, 
+				 Position from, Position to, int promoteMask,F func);
+  };
+  
+  
+  template<typename Xmask,typename Trail>
+  template <class ActualState, typename F>
+  void ApplyDoUndoSimpleMove<SimpleState<Xmask,Trail> >::
+  doUndoSimpleMove(ActualState& realState, 
+		   Position from, Position to, int promoteMask,F func)
+  {
+#ifdef APPLY_MOVE_DEBUG
+    BOOST_STATIC_ASSERT((boost::is_base_and_derived<state_t,ActualState>::value));
+#endif
+    state_t& s(realState);		// キャスト
+
+    Piece oldPiece=s.getPieceAt(from);
+    Piece newPiece=promoteWithMask(oldPiece,promoteMask);
+    newPiece+=(to-from);
+    int num=getNum(oldPiece);
+
+
+    // 自分自身の効きを外す
+    s.setPieceOf(num,newPiece);
+    // 自分自身がブロックしていたpromoteの延長
+    // あるいは自分自身のブロック
+    s.setBoard(to,newPiece);
+    s.setBoard(from,PIECE_EMPTY);
+    // 
+    if(promoteMask!=0 && num < PtypeTraits<PAWN>::indexLimit){
+      s.clearPawn(s.getTurn(),from);
+      s.setTurn(alt(s.getTurn()));
+      func(realState,to);
+      s.setTurn(alt(s.getTurn()));
+      s.setPawn(s.getTurn(),from);
+    }
+    else{
+      s.setTurn(alt(s.getTurn()));
+      func(realState,to);
+      s.setTurn(alt(s.getTurn()));
+    }
+    // 自分自身の効きを外す
+    s.setPieceOf(num,oldPiece);
+    s.setBoard(from,oldPiece);
+    s.setBoard(to,PIECE_EMPTY);
+    // 
+  }
+
+  template<typename Xmask,typename Trail>
+  struct ApplyDoUndoPutMove<SimpleState<Xmask,Trail> >
+  {
+    typedef SimpleState<Xmask,Trail> state_t;
+    template <class ActualState, typename F>
+    static void doUndoPutMove(ActualState& realState, 
+			      Position to, Ptype ptype,F func);
+  };
+  
+  template<typename Xmask,typename Trail>
+  template <class ActualState, typename F>
+  void ApplyDoUndoPutMove<SimpleState<Xmask,Trail> >::
+  doUndoPutMove(ActualState& realState, 
+		Position to, Ptype ptype,F func)
+  {
+  
+#ifdef APPLY_MOVE_DEBUG
+    BOOST_STATIC_ASSERT((boost::is_base_and_derived<state_t,ActualState>::value));
+#endif
+    state_t& s(realState);		// キャスト
+
+    int numIndex=ptypeTable.getIndex(ptype);
+    unsigned int ownMochigoma=
+      s.getOffBoardMask(s.getTurn()).getMask(numIndex) & ptypeTable.getMaskLow(ptype);
+    assert(ownMochigoma!=0 || (std::cerr << s << std::endl, 0));
+    int numLow=bsf(ownMochigoma);
+    int num=numLow|(numIndex<<5);
+    Piece p=newPiece(s.getTurn(),ptype,num,to);
+
+    s.setPieceOf(num,p);
+    s.setBoard(to,p);
+    s.getOffBoardMaskRef(s.getTurn()).xorMask(numIndex,1<<numLow);
+    s.getOnBoardMaskRef(s.getTurn()).xorMask(numIndex,1<<numLow);
+    if(ptype==PAWN){
+      s.setPawn(s.getTurn(),to);
+      s.setTurn(alt(s.getTurn()));
+      func(realState,to);
+      s.setTurn(alt(s.getTurn()));
+      s.clearPawn(s.getTurn(),to);
+    }
+    else{
+      s.setTurn(alt(s.getTurn()));
+      func(realState,to);
+      s.setTurn(alt(s.getTurn()));
+    }
+    s.getOffBoardMaskRef(s.getTurn()).xorMask(numIndex,1<<numLow);
+    s.getOnBoardMaskRef(s.getTurn()).xorMask(numIndex,1<<numLow);
+    s.setBoard(to,PIECE_EMPTY);
+  }
+
+  template<typename Xmask,typename Trail>
+  struct ApplyDoUndoCaptureMove<SimpleState<Xmask,Trail> >
+  {
+    typedef SimpleState<Xmask,Trail> state_t;
+    template <class ActualState, typename F>
+    static void doUndoCaptureMove(ActualState& realState,
+				  Position from,Position to, Piece p1, int promoteMask,F func);
+  };
+  
+  template<typename Xmask,typename Trail>
+  template <class ActualState, typename F>
+  void ApplyDoUndoCaptureMove<SimpleState<Xmask,Trail> >::
+  doUndoCaptureMove(ActualState& realState,
+		    Position from,Position to, Piece p1, int promoteMask,F func)
+  {
+#ifdef APPLY_MOVE_DEBUG
+    BOOST_STATIC_ASSERT((boost::is_base_and_derived<state_t,ActualState>::value));
+#endif
+    state_t& s(realState);		// キャスト
+
+    Ptype capturePtype=getPtype(p1);
+    int num1=getNum(p1);
+    int num1Index=numToIndex(num1);
+    int num1Mask=numToMask(num1);
+    s.getOnBoardMaskRef(alt(s.getTurn())).xorMask(num1Index,num1Mask);
+    s.getOffBoardMaskRef(s.getTurn()).xorMask(num1Index,num1Mask);
+    Piece oldPiece=s.getPieceAt(from);
+    Piece newPiece=promoteWithMask(oldPiece,promoteMask);
+    newPiece+=(to-from);
+    int num0=getNum(oldPiece);
+    s.setPieceOf(num0,newPiece);
+      
+
+
+
+    s.setBoard(to,newPiece);
+    s.setBoard(from,PIECE_EMPTY);
+
+    s.setTurn(alt(s.getTurn()));
+    if(capturePtype==PAWN){
+      s.clearPawn(s.getTurn(),to);
+      if(promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit){
+	s.clearPawn(alt(s.getTurn()),from);
+	func(realState,to);
+	s.setPawn(alt(s.getTurn()),from);
+      }
+      else{
+	func(realState,to);
+      }
+      s.setPawn(s.getTurn(),to);
+    }
+    else if(promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit){
+      s.clearPawn(alt(s.getTurn()),from);
+      func(realState,to);
+      s.setPawn(alt(s.getTurn()),from);
+    }
+    else{
+      func(realState,to);
+    }
+    s.setTurn(alt(s.getTurn()));
+
+    s.getOffBoardMaskRef(s.getTurn()).xorMask(num1Index,num1Mask);
+    s.getOnBoardMaskRef(alt(s.getTurn())).xorMask(num1Index,num1Mask);
+    s.setPieceOf(num0,oldPiece);
+    s.setPieceOf(num1,p1);
+    s.setBoard(from,oldPiece);
+    s.setBoard(to,p1);
+  }
+
 }
 #endif /* _STATE_H */
 // ;;; Local Variables:
