@@ -10,7 +10,7 @@
 template <class Searcher>
 const osl::Move osl::game_playing::
 SearchPlayer::searchWithSecondsForThisMove(const GameState& state, Searcher& searcher, 
-					 int seconds_for_this_move)
+					   int seconds_for_this_move)
 {
   typedef typename Searcher::eval_t eval_t;
   if (! eval_t::initialized())

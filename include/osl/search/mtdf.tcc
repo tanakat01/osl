@@ -349,6 +349,7 @@ retryByLowerF(SimpleHashRecord *record, int limit,
   assert(lower_moves.size() == 1);
   const SearchMove *best_move = lower_moves.begin()->second;
   const int val = lower_moves.begin()->first;
+  assert(limit >= 0);
   if (record)
     base_t::recordLowerBound(P, record, limit, *best_move, val);
   base_t::recorder.finishSearch(best_move->moveLogProb(), 
@@ -433,6 +434,7 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
   if (record)
   {
     // base_t::recordUpperBound(P, record, limit, *best_move, threshold-eval::delta(P));
+    assert(limit >= 0);
     base_t::recordLowerBound(P, record, limit, *best_move, bestValue);
   }
   base_t::recorder.finishSearch(best_move->moveLogProb(), 

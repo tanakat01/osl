@@ -89,6 +89,7 @@ namespace osl
 	{
 	  assert(P == p);
 	  assert(record);
+	  assert(limit >= 0);
 	  if (EvalTraits<P>::betterThan(val, my_window.alpha()))
 	  {
 	    searcher->recordLowerBound(P, record, limit, best_move, val);
@@ -189,6 +190,7 @@ nullWindowSearchAfterMove(const SearchMove& moved, int baseVal)
   assert(alt(P) == framework_t::state.getTurn());
   assert(P == moved.getMove().player());
   assert(eval::betterThan(P, null_window.alpha(), baseVal));
+  assert(moved.getLogProb() <= framework_t::curLimit);
 
   const Player Turn = PlayerTraits<P>::opponent;
   typedef null_window::NullWindowSearchPolicy<NullWindowSearch,Turn,true>
@@ -246,12 +248,14 @@ nullWindowSearchAfterMove(const SearchMove& moved, int baseVal)
 
     framework_t::recorder.retryMove(moved.moveLogProb(), null_window.alpha(),
 				    framework_t::curLimit,2);
-    framework_t::curLimit -= Probabilities::reSearch;
+    const int log_prob = std::min(moved.getLogProb(), (int)Probabilities::reSearch);
+    framework_t::curLimit -= log_prob;
+    assert(0 <= framework_t::curLimit);
 
     val = framework_t::template searchAllMoves<Turn,extend_policy_t>
       (moved.record, extendPolicy, best_move);
 
-    framework_t::curLimit += Probabilities::reSearch;
+    framework_t::curLimit += log_prob;
     framework_t::recorder.recordValue(moved.moveLogProb(), val, 
 				      eval::betterThan(P, val,baseVal),
 				      framework_t::curLimit);
