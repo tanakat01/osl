@@ -2,6 +2,8 @@
 #include <osl/simpleState.h>
 #include <osl/applyMove.h>
 #include <osl/stl/vector.h>
+#include <osl/record/openingBook.h>
+#include <osl/record/compactBoard.h>
 #include "openingBookConverter.h"
 
 int
@@ -29,7 +31,6 @@ OpeningBookConverter::OpeningBookConverter(const char *filename)
     int index = readInt(ifs);
     states.push_back(OBState(index, nMove, blackWin, whiteWin));
   }
-  int count = 0;
   while (true)
   {
     osl::Move move=static_cast<osl::Move>(readInt(ifs));
@@ -37,7 +38,6 @@ OpeningBookConverter::OpeningBookConverter(const char *filename)
     if (!ifs)
       break;
     moves.push_back(osl::record::OBMove(move,stateIndex));
-    count++;
   }
 }
 
@@ -79,8 +79,10 @@ OpeningBookConverter::writeInNewFormat(std::ofstream& ofs)
 {
   osl::vector<int> weights;
   weights.reserve(moves.size());
+  writeInt(ofs, 1);		// version number
   writeInt(ofs, states.size());
   writeInt(ofs, moves.size());
+  writeInt(ofs, 0);		// Start state index
   for (osl::vector<OBState>::const_iterator it = states.begin();
        it != states.end(); ++it)
   {
@@ -93,8 +95,13 @@ OpeningBookConverter::writeInNewFormat(std::ofstream& ofs)
     {
       const osl::record::OBMove& move = moves[i + it->getOBMoveIndex()];
       const OBState& state = states[move.getStateIndex()];
-      raw_weight[i] = ((double) state.getBlackWinCount()
-		       / state.getWhiteWinCount());
+      if (osl::getPlayer(move.getMove()) == osl::BLACK)
+	raw_weight[i] = ((double) state.getBlackWinCount()
+			 / state.getWhiteWinCount());
+      else
+	raw_weight[i] = ((double) state.getWhiteWinCount()
+			 / state.getBlackWinCount());
+
       total_weight += raw_weight[i];
     }
     for (int i = 0; i < it->getNOBMove(); i++)
@@ -162,5 +169,8 @@ OpeningBookConverter::writeInNewEditFormat(const char* filename)
     }
   }
   for (unsigned int i = 0; i < states.size(); i++)
-    ofs << simpleStates[i] << std::endl;
+  {
+    osl::record::CompactBoard board(simpleStates[i]);
+    ofs << board;
+  }
 }
