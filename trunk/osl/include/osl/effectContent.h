@@ -22,15 +22,14 @@ namespace osl
     {
     }
     static const EffectContent DIRECT() { return EffectContent(1); }
-    static const EffectContent ZERO() { return EffectContent(0); }
     /**
      * 短い利きがあるか，間がemptyなら長い利きがある
      */
-    bool hasEffect() const { return effect != 0; }
+    bool hasEffect() const { return effect; }
     /**
      * 短い利きがある．長い利きの隣も含む
      */
-    bool hasUnblockableEffect() const { return (effect & 1) != 0; }
+    bool hasUnblockableEffect() const { return (effect & 1); }
     /**
      * 返り値が0なら長い利きがない, あるいは方向は長い利きだが隣.
      * 0以外なら辿るのに必要なoffset
