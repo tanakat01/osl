@@ -272,6 +272,7 @@ namespace osl
     }
     /**
      * 利きの数を数える. 余り速くない．
+     * targetが盤をはみ出した時も0以外の値を返すことがある．
      */
     int countEffect(Player player,Position target) const 
     {
