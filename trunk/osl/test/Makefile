@@ -59,7 +59,8 @@ MOVE_GENERATOR_OBJS = allMoves.t.o addEffect.t.o capture.t.o \
   escapeMoves.t.o promote.t.o
 MOVE_CLASSIFIER_OBJS = check.t.o kingOpenMove.t.o safeMove.t.o \
 	pawnDropCheckmate.t.o attackDefenceAroundKing.t.o
-MOVE_ORDER_OBJS = promotion.t.o cheapPtype.t.o captureSort.t.o
+MOVE_ORDER_OBJS = promotion.t.o cheapPtype.t.o captureSort.t.o \
+	captureEstimation.t.o
 EFFECT_UTIL_OBJS = pin.t.o additionalEffect.t.o unblockableCheck.t.o \
 	effectUtil.t.o
 SEARCH_OBJS = mtdf.t.o problems.o simpleHashRecord.t.o \
