@@ -79,7 +79,8 @@ namespace osl
 } // namespace osl
 
 template <typename Head, typename Tail>
-osl::MoveLogProb osl::category::OrderOfMove::generate(CategoryList<Head, Tail>)
+osl::MoveLogProb osl::category::OrderOfMove::
+generate(CategoryList<Head, Tail>)
 {
   MoveLogProbVector moves;
   CategoryUtil<Head>::generate(env,moves);

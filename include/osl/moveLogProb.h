@@ -6,7 +6,8 @@
 
 namespace osl
 {
-  class MoveLogProb{
+  class MoveLogProb
+  {
     Move move;
     int logProb;
   public:
