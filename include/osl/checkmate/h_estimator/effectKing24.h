@@ -25,8 +25,6 @@ namespace osl
 	static void attackH(Player attacker, NumEffectState& state, Move move, 
 			    unsigned int& proof_number, unsigned int& disproof_number)
 	{
-	  proof_number = 1;
-	  disproof_number = 1;
 	  estimate(attacker, state, move, proof_number, disproof_number);
 	}
       
@@ -61,6 +59,8 @@ namespace osl
 	static void load(const char *filename, weights_t& w, double& intercept);
 	static void init(const char *proof_weights_filename, 
 			 const char *disproof_weights_filename);
+      private:
+	class CallEstimate;
       };
 
     } // namespace h_estimator

@@ -98,6 +98,8 @@ namespace osl
       {
 	NearKing24 castle;
       public:
+	enum { MAX_INDEX = NearKing24::MAX_INDEX };
+
 	~NearKing24Linear();
 
 	void init(const NumEffectState& state, const Player defender);
@@ -113,6 +115,8 @@ namespace osl
       {
 	NearKing24 castle;
       public:
+	enum { MAX_INDEX = NearKing24::MAX_INDEX * NearKing24::MAX_INDEX };
+
 	~NearKing24Squares();
 
 	void init(const NumEffectState& state, const Player defender);

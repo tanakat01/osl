@@ -1,7 +1,7 @@
 /* nearKing24.h
  */
-#ifndef CHECKEVAL_NEARKING24
-#define CHECKEVAL_NEARKING24
+#ifndef H_ESTIMATOR_NEARKING24
+#define H_ESTIMATOR_NEARKING24
 
 #include "osl/checkmate/h_seed/nearKing24.h"
 #include "osl/stat/sparseInstance.h"
@@ -17,18 +17,14 @@ namespace osl
   {
     namespace h_estimator
     {
-      struct NearKing24Estimator2
+      struct NearKing24
       {
-	typedef h_seed::NearKing24 NearKing24;
+	typedef h_seed::NearKing24Linear seed_t;
 	/** 攻撃側の move に対する proof_number と disproof_number を予想する */
 	static void attackH(Player attacker, NumEffectState& state, Move move, 
 			    unsigned int& proof_number, unsigned int& disproof_number)
 	{
-	  proof_number = 1;
-	  disproof_number = 1;
-#if 1
 	  estimate(attacker, state, move, proof_number, disproof_number);
-#endif
 	}
       
 	/** 防御側の move に対する proof_number と disproof_number を予想する */
@@ -41,7 +37,7 @@ namespace osl
 	  estimate(attacker, state, move, proof_number, disproof_number);
 #endif
 	}
-	enum { wlength = NearKing24::MAX_INDEX*NearKing24::MAX_INDEX };
+	enum { wlength = seed_t::MAX_INDEX };
 	typedef CArray<double,wlength> weights_t;
 	static weights_t proof_weights;
 	static weights_t disproof_weights;
@@ -64,7 +60,7 @@ namespace osl
   } // namespace checkmate
 } // namespace osl
 
-#endif /* CHECKEVAL_NEARKING24 */
+#endif /* H_ESTIMATOR_NEARKING24 */
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

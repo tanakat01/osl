@@ -1,37 +1,75 @@
 #include "osl/checkmate/h_estimator/nearKing24.h"
 #include "osl/checkmate/h_estimator/slowEval.h"
 #include "osl/record/csaString.h"
+#include "osl/record/csaRecord.h"
 #include "osl/random.h"
+#include "osl/applyMove.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+#include <fstream>
+#include <iostream>
 
 using namespace osl;
 using namespace osl::checkmate;
-using namespace osl::checkmate::h_seed;
 using namespace osl::checkmate::h_estimator;
 
 class EstimatorNearKing24Test : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(EstimatorNearKing24Test);
   CPPUNIT_TEST(testAttackH);
+  CPPUNIT_TEST(testAttackHFiles);
   CPPUNIT_TEST_SUITE_END();
 public:
+  EstimatorNearKing24Test()
+  {
+    for (int i=0; i<NearKing24::wlength; ++i)
+    {
+      NearKing24::proof_weights[i] = abs(osl::random() % 4) / 16.0;
+      NearKing24::disproof_weights[i] = abs(osl::random() % 4) / 128.0;
+    }
+    NearKing24::proof_intercept = abs(osl::random() % 4) / 16.0;
+    NearKing24::disproof_intercept = abs(osl::random() % 4) / 128.0;
+
+    SlowEval::eval.reset(new h_seed::NearKing24Linear());
+    SlowEval::attack_proof 
+      = LinearWeights(&NearKing24::proof_weights[0],
+		      NearKing24::proof_intercept,
+		      NearKing24::max);
+    SlowEval::attack_disproof
+      = LinearWeights(&NearKing24::disproof_weights[0],
+		      NearKing24::disproof_intercept,
+		      NearKing24::max);
+  }
+  /** @return out-of-range */
+  bool compareAttackH(NumEffectState& state, Move move)
+  {
+    unsigned int slow_proof, slow_disproof;
+    SlowEval::attackH(BLACK, state, move, slow_proof, slow_disproof);
+  
+    unsigned int proof, disproof;
+    NearKing24::attackH(BLACK, state, move, proof, disproof);
+
+    CPPUNIT_ASSERT_EQUAL(slow_proof, proof);
+    CPPUNIT_ASSERT_EQUAL(slow_disproof, disproof);
+#if 0
+    std::cerr << slow_proof << " " << proof << "\n";
+    std::cerr << slow_disproof << " " << disproof << "\n";
+#endif
+    return ! ((slow_proof > 1)	// 1 だとテストにならないので．
+	      && (slow_disproof > 1)
+	      && (slow_proof    < (unsigned int)NearKing24::max)
+	      && (slow_disproof < (unsigned int)NearKing24::max));
+  }
+  //
   void testAttackH();
+  void testAttackHFiles();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(EstimatorNearKing24Test);
 
 void EstimatorNearKing24Test::testAttackH()
 {
-  for (int i=0; i<NearKing24Estimator2::wlength; ++i)
-  {
-    NearKing24Estimator2::proof_weights[i] = abs(osl::random() % 4) / 1024.0;
-    NearKing24Estimator2::disproof_weights[i] = abs(osl::random() % 4) / 1024.0;
-  }
-  NearKing24Estimator2::proof_intercept = abs(osl::random() % 4) / 1024.0;
-  NearKing24Estimator2::disproof_intercept = abs(osl::random() % 4) / 1024.0;
-
   NumEffectState state(CsaString(
 			      "P1+RY *  *  *  *  *  * -KE-KY\n"
 			      "P2 *  *  * +GI * -KI-KI-OU *\n"
@@ -45,26 +83,46 @@ void EstimatorNearKing24Test::testAttackH()
 			      "P+00KA00KE00KI00KY00FU00FU\n"
 			      "P-00KI00KE00KY00FU00FU\n"
 			      "+\n").getInitialState());
-  const NearKing24 n(state, BLACK);
-  SlowEval::eval.reset(new NearKing24Squares());
-  SlowEval::attack_proof 
-    = LinearWeights(&NearKing24Estimator2::proof_weights[0],
-		    NearKing24Estimator2::proof_intercept,
-		    NearKing24Estimator2::max);
-  SlowEval::attack_disproof
-    = LinearWeights(&NearKing24Estimator2::disproof_weights[0],
-		    NearKing24Estimator2::disproof_intercept,
-		    NearKing24Estimator2::max);
   
   const Move move = newDrop(newPosition(3,1), BISHOP, BLACK);
-  unsigned int slow_proof, slow_disproof;
-  SlowEval::attackH(BLACK, state, move, slow_proof, slow_disproof);
-  
-  unsigned int proof, disproof;
-  NearKing24Estimator2::attackH(BLACK, state, move, proof, disproof);
+  compareAttackH(state, move);
+}
 
-  CPPUNIT_ASSERT_EQUAL(slow_proof, proof);
-  CPPUNIT_ASSERT_EQUAL(slow_disproof, disproof);
+void EstimatorNearKing24Test::testAttackHFiles()
+{
+  extern bool isShortTest;
+  std::ifstream ifs(CSAFILES "/FILES");
+  CPPUNIT_ASSERT(ifs);
+  int i=0;
+  int count=100;
+  if (isShortTest)
+    count=10;
+  std::string filename;
+  int total = 0, out_of_range = 0;
+  while ((ifs >> filename) && (++i<count)) 
+  {
+    if (filename == "") 
+      break;
+    if (! isShortTest)
+      std::cerr << filename << " ";
+
+    const std::string full_filename = CSAFILES "/" + filename;
+    Record rec=CsaFile(full_filename).getRecord();
+    NumEffectState state(rec.getInitialState());
+    const vector<osl::Move> moves=rec.getMoves();
+    for (size_t i=0; i<moves.size()-1; ++i)
+    {
+      if (i > 30)
+      {
+	++total;
+	out_of_range += compareAttackH(state, moves[i]);
+      }
+      ApplyMoveOfTurn::doMove(state, moves[i]);
+    }
+    if (! isShortTest)
+      std::cerr << total << " " << out_of_range << "\n";
+    CPPUNIT_ASSERT(out_of_range < total);
+  }
 }
 
 // ;;; Local Variables:

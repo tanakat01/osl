@@ -1,7 +1,7 @@
 /* effectKing24.cc
  */
 #include "osl/checkmate/h_estimator/effectKing24.h"
-#include "osl/doUndoMoveLock.h"
+#include "osl/applyMove.h"
 #include <iostream>
 #include <fstream>
 
@@ -138,13 +138,27 @@ EffectKing24::estimate(Player attacker, const NumEffectState& state,
   disproof_number = saturate(disproof);
 }
 
+struct osl::checkmate::h_estimator::EffectKing24::CallEstimate
+{
+  Player attacker;
+  const NumEffectState& state;
+  unsigned int& proof_number;
+  unsigned int& disproof_number;
+  void operator()(Position last_to)
+  {
+    EffectKing24::estimate(attacker, state, proof_number, disproof_number);
+  }
+};
 
 void osl::checkmate::h_estimator::
 EffectKing24::estimate(Player attacker, NumEffectState& state, Move move, 
 		       unsigned int& proof_number, unsigned int& disproof_number)
 {
-  DoUndoMoveLock lock(state, move);
-  estimate(attacker, state, proof_number, disproof_number);
+  CallEstimate helper = 
+    {
+      attacker, state, proof_number, disproof_number
+    };
+  ApplyMoveOfTurn::doUndoMove(state, move, helper);
 }
 
 /* ------------------------------------------------------------------------- */
