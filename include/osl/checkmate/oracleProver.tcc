@@ -93,6 +93,7 @@ proofWin(State& state, const PathEncoding& rootPath,
   {
     const bool visitedBeforeAttack = record->isVisited;
     CheckMateRecorder::setNextMove(0);
+    record->isVisited = false;
     attack<P>(record, oracle);
     record->isVisited = visitedBeforeAttack;
   }
@@ -138,6 +139,7 @@ proofLose(State& state, const PathEncoding& rootPath,
   {
     const bool visitedBeforeDefense = record->isVisited;
     CheckMateRecorder::setNextMove(0);
+    record->isVisited = false;
     defense<P>(record, oracle);
     record->isVisited = visitedBeforeDefense;
   }
