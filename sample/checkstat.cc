@@ -4,6 +4,7 @@
 #include "osl/checkmate/simpleCheckHashTable.h"
 #include "osl/checkmate/dominanceTable.h"
 #include "osl/checkmate/checkHashRecord.h"
+#include "osl/checkmate/checkMateRecorder.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csa.h"
 #include "osl/hashEffectState.h"
@@ -21,7 +22,7 @@ using record::ICsaRecordStream;
 void usage(const char *prog)
 {
   using namespace std;
-  cerr << "Usage: " << prog << " [-vpEt] [-A depth(>0)] [-a depth(>0)] csa-filenames "
+  cerr << "Usage: " << prog << " [-vpEt] [-d logdepth] [-A depth(>0)] [-a depth(>0)] csa-filenames "
        << endl
        << "-v show result\n"
        << "-p show proof tree\n"
@@ -55,7 +56,7 @@ int main(int argc, char **argv)
   extern int optind;
     
   char c;
-  while ((c = getopt(argc, argv, "A:a:DEl:ptvh")) != EOF)
+  while ((c = getopt(argc, argv, "A:a:Dd:El:ptvh")) != EOF)
   {
     switch(c)
     {
@@ -64,6 +65,9 @@ int main(int argc, char **argv)
     case 'a':	showTreeDepth = atoi(optarg);
       break;
     case 'D':	useDominanceRelation = true;
+      break;
+    case 'd':	checkmate::CheckMateRecorder::DepthTracer::maxVerboseLogDepth 
+							     = atoi(optarg);
       break;
     case 'E':	showEscapeFilename = true;
       break;

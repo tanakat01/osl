@@ -90,7 +90,7 @@ TreeStreamWriter::showMoveAndRecord(const CheckMove& move,
   const Move m = move.move;
   (*os) << header() << ' ';
   csaShow(*os, m);
-  (*os) << ' ' << move.flags << ' '
+  (*os) << ' ' << record->distance << ' ' << move.flags << ' '
 	<< record->proofDisProof << ' ' << record->filter;
   if (record->isVisited)
     (*os) << " (v)";

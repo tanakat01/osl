@@ -218,10 +218,8 @@ namespace osl
 	}
 	assert(proofLL);
 	assert(disProofLL);
-#if 1
-	// TODO: loop がらみのlower limit は不当に高い場合がある
+	// TODO: loop がらみのlower limit は不当に高い場合がある?
 	result->proofDisProof = makeProofDisProof(proofLL, disProofLL);
-#endif
 	result->proofSimulation = proofSimulation;
 	result->disproofSimulation = disproofSimulation;
 	if (ineffectiveDropLoop)
@@ -249,6 +247,106 @@ namespace osl
 	  }
 	}
 	return 0;
+      }
+
+      /**
+       * @param isAttack 手番が攻方か受方か
+       */
+      template <bool isAttack>
+      void updateSlow(Player attacker, 
+		      CheckHashRecord& record, const PathEncoding& path)
+      {
+	if (attacker == BLACK)
+	{
+	  check_assert(path.getTurn() == (isAttack ? BLACK : WHITE));
+	  update<isAttack,BLACK>(record, path);
+	}
+	else
+	{
+	  check_assert(path.getTurn() == (isAttack ? WHITE : BLACK));
+ 	  update<isAttack,WHITE>(record, path);
+	}
+      }
+      
+      template <bool isAttack, Player Attacker>
+      void update(CheckHashRecord& record, const PathEncoding& path)
+      {
+	unsigned int proofUL=PROOF_MAX; // upper limit
+	unsigned int proofLL=getProof(record.proofDisProof);	// lower limit
+	unsigned int disProofUL=DISPROOF_MAX;
+	unsigned int disProofLL=getDisProof(record.proofDisProof);
+	check_assert(proofLL);
+	check_assert(disProofLL);
+	const PieceStand& blackStand = record.blackStand;
+#ifdef CHECKMATE_DEBUG
+	bool foundMySelf = false;
+#endif
+	for (list_t::iterator p=begin(); p!=end(); ++p)
+	{
+	  if (p->blackStand == record.blackStand)
+	  {
+	    check_assert(&*p == &record);
+	    foundMySelf = true;
+	    continue;
+	  }
+	  if (p->blackStand.template hasMoreThan<Attacker>(blackStand))
+	  {
+	    if (p->isVisited)	// わざわざ持駒を少なくした
+	    {
+	      record.setLoopDetection(path);
+	      return;
+	    }
+	    setMoreProvable(proofLL, disProofUL, record.finalByDominance, 
+			    record.proofSimulation, 
+			    record.disproofSimulation, *p);
+	  }
+	  else if ((! p->isVisited)
+		   && (blackStand.template hasMoreThan<Attacker>(p->blackStand)))
+	  {
+	    setLessProvable(proofUL, disProofLL, record.finalByDominance, 
+			    record.disproofSimulation, *p);
+	  }
+	}
+#ifdef CHECKMATE_DEBUG
+	assert(foundMySelf);
+#endif
+	if (proofUL == 0)
+	{
+	  assert(disProofUL && record.finalByDominance);
+	  assert(disProofLL > DISPROOF_LIMIT);
+	  record.proofDisProof = makeProofDisProof(proofUL, disProofLL);
+	  assert(isCheckmateSuccess(record.finalByDominance->proofDisProof));
+	  if (record.finalByDominance->finalByDominance)
+	    record.finalByDominance = record.finalByDominance->finalByDominance;
+	  check_assert(! record.finalByDominance->finalByDominance);
+	  record.bestMove = record.finalByDominance->bestMove;
+	  return;
+	}
+	if (disProofUL == 0)
+	{
+	  assert(proofLL > PROOF_LIMIT);
+	  assert(record.finalByDominance);
+	  record.proofDisProof = makeProofDisProof(proofLL, disProofUL);
+	  assert(isCheckmateFail(record.finalByDominance->proofDisProof));
+
+	  if (record.finalByDominance->finalByDominance)
+	    record.finalByDominance = record.finalByDominance->finalByDominance;
+	  record.bestMove = record.finalByDominance->bestMove;
+	  return;
+	}
+	check_assert(proofUL);
+	check_assert(disProofUL);
+	// TODO: loop がらみのlower limit は不当に高い場合がある?
+	if (isAttack)
+	{
+	  record.proofDisProof
+	    = makeProofDisProof(getProof(record.proofDisProof), disProofLL);
+	}
+	else
+	{
+	  record.proofDisProof
+	    = makeProofDisProof(proofLL, getDisProof(record.proofDisProof));
+	}
       }
     };
   } // namespace checkmate

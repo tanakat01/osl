@@ -317,8 +317,9 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 	continue; // confluence or something found by using dominance, so perform selection again
     }
 
-    check_assert(bestMove->record && (! bestMove->record->isVisited)
-		 && (! bestMove->isLoopDetection(path)));
+    check_assert(bestMove->record);
+    check_assert(! bestMove->record->isVisited);
+    check_assert(! bestMove->isLoopDetection(path));
     if (getProof(bestMove->record->proofDisProof)==0)
     {
       check_assert(! isPawnDropFoul(bestMove->record->proofDisProof, 
