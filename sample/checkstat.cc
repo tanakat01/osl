@@ -219,7 +219,7 @@ void testWinOrLose(const char *curFilename,
     // 相手から王手がかかっている
     misc::PerfMon clock;
     const bool lose
-      = searcher.template isLosingState<P>(limit, state, path);
+      = searcher.template isLosingState<P>(limit, state, state.getHash(), path);
     totalCycles += clock.stop();
 #if 0
     std::cerr << " done\n";
@@ -289,7 +289,7 @@ void testWinOrLose(const char *curFilename,
     PerfMon clock;
     AttackOracleAges age;
     const bool win = searcher.
-      template isWinningState<P>(limit, state, path, checkmateMove, age);
+      template isWinningState<P>(limit, state, state.getHash(), path, checkmateMove, age);
     totalCycles += clock.stop();
 #if 0
     std::cerr << " done\n";
@@ -357,7 +357,7 @@ template <class Table, class H, class Cost>
 void search(const char *filename)
 {
   std::ifstream is(filename);
-  typedef DualCheckmateSearcher<HashEffectState, Table, H, Cost> searcher_t;
+  typedef DualCheckmateSearcher<Table, H, Cost> searcher_t;
   searcher_t searcher(20000000);
   searcher.setVerbose(verbose);
 
