@@ -18,6 +18,7 @@
 #include "osl/category/mate.h"
 #include "osl/category/bigramPosition.h"
 #include "osl/category/classify.h"
+#include "osl/category/pass.h"
 
 #define CL(x,y) CategoryList<x,y >
 namespace osl
@@ -59,19 +60,20 @@ namespace osl
      */
     typedef 
     CL(KingEscape, 
-       CL(BigramClassifier, 
+       CL(BigramClassifier,
 	  CL(Capture<ROOK>,
 	     CL(Capture<BISHOP>,
-		CL(Check,
-		   CL(Escape<ROOK>,
-		      CL(Escape<BISHOP>,
-			 CL(Capture<GOLD>,
-			    CL(Capture<SILVER>,
-			       CL(Capture<KNIGHT>,
-				  CL(Capture<LANCE>,
-				     CL(NewClassifier,
-					NullCategory
-				       ))))))))))))
+		CL(Pass,
+		   CL(Check,
+		      CL(Escape<ROOK>,
+			 CL(Escape<BISHOP>,
+			    CL(Capture<GOLD>,
+			       CL(Capture<SILVER>,
+				  CL(Capture<KNIGHT>,
+				     CL(Capture<LANCE>,
+					CL(NewClassifier,
+					   NullCategory
+					  )))))))))))))
       NewMoveGenerator;
 
     /**
@@ -116,20 +118,21 @@ namespace osl
 		CL(Capture<BISHOP>,
 		   CL(ImmediateEscape,
 		      CL(ImmediateAntiPawnPromotion,
-			 CL(JoiningPawns,
-			    CL(DropAfterOpposingPawn,
-			       CL(SilverHeadOfLastKnight,
-				  CL(Check,
-				     CL(Escape<ROOK>,
-					CL(Escape<BISHOP>,
-					   CL(Capture<GOLD>,
-					      CL(Capture<SILVER>,
-						 CL(Capture<KNIGHT>,
-						    CL(Capture<LANCE>,
-						       CL(AddEffectToLastMove,
-							  CL(LegacyClassifier,
-							     NullCategory
-							    )))))))))))))))))))
+			 CL(Pass,
+			    CL(JoiningPawns,
+			       CL(DropAfterOpposingPawn,
+				  CL(SilverHeadOfLastKnight,
+				     CL(Check,
+					CL(Escape<ROOK>,
+					   CL(Escape<BISHOP>,
+					      CL(Capture<GOLD>,
+						 CL(Capture<SILVER>,
+						    CL(Capture<KNIGHT>,
+						       CL(Capture<LANCE>,
+							  CL(AddEffectToLastMove,
+							     CL(LegacyClassifier,
+								NullCategory
+							       ))))))))))))))))))))
       LegacyMoveGenerator;
 #ifdef USE_NEW_GENERATOR
     typedef NewMoveGenerator StandardMoveGenerator;

@@ -14,7 +14,6 @@ namespace osl
 	ReSearch    = 100,
 	KillerMove  = 200,
 	TableMove   = 100,
-	NullMove    = 200,
       };
     };
 
@@ -25,7 +24,6 @@ namespace osl
 	ReSearch    = 500,
 	KillerMove  = 500,
 	TableMove   = 500,
-	NullMove    = 500,
       };
     };
   } // namespace search

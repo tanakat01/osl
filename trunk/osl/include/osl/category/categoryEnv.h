@@ -10,6 +10,10 @@ namespace osl
   {
     class MoveStack;
   }
+  namespace search
+  {
+    class SimpleHashRecord;
+  }
   namespace category
   {
     using container::MoveStack;
@@ -26,9 +30,11 @@ namespace osl
       /** 今までの指手．top() が last move */
       const MoveStack *history;
       // KillerMoveTable *killers ...
+      const search::SimpleHashRecord *record;
 
-      CategoryEnv(const effect_state_t *s, int l, const MoveStack *h)
-	: state(s), limit(l), history(h)
+      CategoryEnv(const effect_state_t *s, int l, const MoveStack *h,
+		  const search::SimpleHashRecord *r=0)
+	: state(s), limit(l), history(h), record(r)
       {
       }
     };

@@ -310,7 +310,8 @@ examineMoves(const char *category_name,
       assert(! higher_moves.empty());
       return;
     }
-    if (ShouldPromoteCut::canIgnore((*p)->getMove()))
+    if ((*p)->getMove().isPass()
+	|| ShouldPromoteCut::canIgnore((*p)->getMove()))
       continue;
     
     int val;
