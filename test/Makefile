@@ -20,6 +20,8 @@ endif
 LDFLAGS +=  -L/opt/intel/compiler70/ia32/lib
 INCLUDES += -I /usr/local/include
 else
+# gcc
+GCH_INCLUDES = -I../lib/.gch -Winvalid-pch
 ifdef DEBUG
 CXXOPTFLAGS ?=  -O0
 PROF = -pipe -Wall $(CPUOPTION) $(CXXOPTFLAGS) -g -DDEBUG 
@@ -38,7 +40,7 @@ ifdef PROFILE
 CXXOPTFLAGS =  -O2 
 PROF = -Wall $(CXXOPTFLAGS) $(CPUOPTION) -finline-limit=1200 -DNDEBUG -pg
 endif
-CXXFLAGS =  $(PROF) $(INCLUDES)
+CXXFLAGS =  -DOSL_HOME=\"$(shell dirname `pwd`)\" $(PROF) $(GCH_INCLUDES) $(INCLUDES)
 
 all : testBoard testSearch testAll testCategory
 
@@ -101,7 +103,7 @@ mt%Test.gdb: mt%Test.o $(OSL_LIB_DIR)/libosl.a mtdfdebug.cc
 %.t.gdb: %.t.cc %.t.o $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(CXXFLAGS) -o $@ -O0 testOne.cc $< $(LDFLAGS) $(LOADLIBES) 
 
--include $(patsubst %.cc,.deps/%.d,$(SRCS))
+-include $(patsubst %.cc,.deps/%.cc.d,$(SRCS))
 
 testAll: $(OBJS) $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(LDFLAGS) -o $@ $(OBJS) $(LOADLIBES) 

@@ -22,6 +22,7 @@ OTHERFLAGS += -wp_ipo -ipo_obj -unroll8 -DNDEBUG
 endif
 LDFLAGS +=  -L/opt/intel/compiler70/ia32/lib
 else
+GCH_INCLUDES = -I$(OSL_LIB_DIR)/.gch -Winvalid-pch
 OTHERFLAGS = -pipe -Wall $(CPUOPTION)
 ifdef PROFILE
 PROF = -g -pg
@@ -43,7 +44,8 @@ endif
 
 LDFLAGS += $(PROF)
 
-CXXFLAGS =  $(PROF) $(OTHERFLAGS) $(CXXOPTFLAGS) $(INCLUDES) $(ADDITIONALFLAGS)
+CXXFLAGS =  -DOSL_HOME=\"$(shell dirname `pwd`)\" $(PROF) $(OTHERFLAGS) $(CXXOPTFLAGS) \
+	$(GCH_INCLUDES) $(INCLUDES) $(ADDITIONALFLAGS)
 
 PERFORMANCE_SRCS = generatorPerf.cc checkHashPerf.cc isCheckPerf.cc
 # commented out because their compilation take very long time: checkMovePerf.cc simpleMovePerf.cc
@@ -68,4 +70,4 @@ clean:
 distclean: clean 
 	rm -f *~
 
--include $(patsubst %.cc,.deps/%.d,$(SRCS))
+-include $(patsubst %.cc,.deps/%.cc.d,$(SRCS))

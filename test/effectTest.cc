@@ -1,15 +1,9 @@
+#include "recursiveDoUndoMove.h"
 #include "osl/applyMove.h"
 #include "osl/record/record.h"
 #include "osl/record/csa.h"
 #include "osl/record/csaString.h"
-#if 1
-#  include "osl/numEffectState.h"
-typedef osl::NumEffectState state_t;
-#else
-#    include "osl/pawnMaskState.h"
-// typedef osl::SimpleState state_t;
-typedef osl::PawnMaskState state_t;
-#endif
+#include "osl/numEffectState.h"
 
 #include "osl/pieceVector.h"
 #include "osl/effect_action/storePiece.h"
@@ -21,7 +15,8 @@ typedef osl::PawnMaskState state_t;
 #include <vector>
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
-#include "recursiveDoUndoMove.h"
+
+typedef osl::NumEffectState state_t;
 
 class effectTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE( effectTest );
