@@ -14,7 +14,7 @@ namespace osl
   namespace move_generator
   {
     /**
-     * $BMx$-$r$D$1$k<j$r@8@.$9$k$?$a$N%F!<%V%k!%(B
+     * Íø¤­¤ò¤Ä¤±¤ë¼ê¤òÀ¸À®¤¹¤ë¤¿¤á¤Î¥Æ¡¼¥Ö¥ë¡¥
      * 
      */
     typedef std::pair<Offset,Offset> OffsetPair;
@@ -43,10 +43,10 @@ namespace osl
       AddEffect8Table();
 
       /**
-       * ptype$B$N6p$rBG$C$FE($N6L$N(B8$B6aK5$KC;$$Mx$-$,$D$/COE@$NAjBP0LCV(B.
-       * $BD9$$Mx$-$r(B8$B6aK5Fb$K$D$1$k$N$b2D(B
-       * $B9u$+$i8+$F(BkingPosition+offset$B$K6p$rBG$D$HNI$$(B
-       * $B<jHV$+$i8+$?Aj<j$N6L$N(BPosition
+       * ptype¤Î¶ð¤òÂÇ¤Ã¤ÆÅ¨¤Î¶Ì¤Î8¶áËµ¤ËÃ»¤¤Íø¤­¤¬¤Ä¤¯ÃÏÅÀ¤ÎÁêÂÐ°ÌÃÖ.
+       * Ä¹¤¤Íø¤­¤ò8¶áËµÆâ¤Ë¤Ä¤±¤ë¤Î¤â²Ä
+       * ¹õ¤«¤é¸«¤ÆkingPosition+offset¤Ë¶ð¤òÂÇ¤Ä¤ÈÎÉ¤¤
+       * ¼êÈÖ¤«¤é¸«¤¿Áê¼ê¤Î¶Ì¤ÎPosition
        */
       Position getDropPosition(Ptype ptype,Position kingPosition,int i) const
       {
@@ -55,8 +55,8 @@ namespace osl
       }
 
       /**
-       * ptype$B$N6p$rBG$C$FE($N6L$N(B8$B6aK5$KD9$$Mx$-$r$D$1$k(B.
-       * $B4V$K6p$,$J$1$l$P!$2&<j$K$J$k%?%$%W(B
+       * ptype¤Î¶ð¤òÂÇ¤Ã¤ÆÅ¨¤Î¶Ì¤Î8¶áËµ¤ËÄ¹¤¤Íø¤­¤ò¤Ä¤±¤ë.
+       * ´Ö¤Ë¶ð¤¬¤Ê¤±¤ì¤Ð¡¤²¦¼ê¤Ë¤Ê¤ë¥¿¥¤¥×
        */
       Offset getLongDropDirect(Ptype ptype,Position kingPosition,int i) const
       {
@@ -64,10 +64,10 @@ namespace osl
       }
 
       /**
-       * ptype$B$N6p$rBG$C$FE($N6L$N(B8$B6aK5$KD9$$Mx$-$r$D$1$k(B.
-       * 1$BJ}8~(B
-       * $B9u$+$i8+$F(BkingPosition+first$B$KBG$D<j$+$i;O$a$F!$(B+second$B$7$F$$$C$F$b(B
-       * empty$B$J$i(BOK
+       * ptype¤Î¶ð¤òÂÇ¤Ã¤ÆÅ¨¤Î¶Ì¤Î8¶áËµ¤ËÄ¹¤¤Íø¤­¤ò¤Ä¤±¤ë.
+       * 1Êý¸þ
+       * ¹õ¤«¤é¸«¤ÆkingPosition+first¤ËÂÇ¤Ä¼ê¤«¤é»Ï¤á¤Æ¡¤+second¤·¤Æ¤¤¤Ã¤Æ¤â
+       * empty¤Ê¤éOK
        */
       PO getLongDropPosition(Ptype ptype,Position kingPosition,int i) const
       {
@@ -75,10 +75,10 @@ namespace osl
       }
 
       /**
-       * ptype$B$N6p$rBG$C$FE($N6L$N(B8$B6aK5$KD9$$Mx$-$r$D$1$k(B.
-       * 1$BJ}8~(B
-       * $B9u$+$i8+$F(BkingPosition+first$B$KBG$D<j$+$i;O$a$F!$(B+second$B$7$F$$$C$F$b(B
-       * empty$B$J$i(BOK
+       * ptype¤Î¶ð¤òÂÇ¤Ã¤ÆÅ¨¤Î¶Ì¤Î8¶áËµ¤ËÄ¹¤¤Íø¤­¤ò¤Ä¤±¤ë.
+       * 1Êý¸þ
+       * ¹õ¤«¤é¸«¤ÆkingPosition+first¤ËÂÇ¤Ä¼ê¤«¤é»Ï¤á¤Æ¡¤+second¤·¤Æ¤¤¤Ã¤Æ¤â
+       * empty¤Ê¤éOK
        */
       POO getLongDrop2Position(Ptype ptype,Position kingPosition,int i) const
       {
@@ -86,13 +86,13 @@ namespace osl
       }
 
       /**
-       * ptype$B$N6p$rF0$+$7$F(B($BD9$$F0$-$b2D(B
-       * )$BE($N6L$N(B8$B6aK5$KC;$$Mx$-$,$D$/COE@$NAjBP0LCV(B.
-       * $B9u$+$i8+$F(BkingPosition+offset$B$K6p$r0\F0$9$k$HNI$$(B
-       * @param isPromote - promote$B$9$k$+$7$J$$$+(B
-       * @param ptype - $B0\F0A0$N6p$N<oN`(B
-       * @param o32 - target$B$+$i$_$?(Bfrom$B$NAjBP0LCV(B = Offset32(from,target)
-       * @param i - $B2?HVL\$+(B
+       * ptype¤Î¶ð¤òÆ°¤«¤·¤Æ(Ä¹¤¤Æ°¤­¤â²Ä
+       * )Å¨¤Î¶Ì¤Î8¶áËµ¤ËÃ»¤¤Íø¤­¤¬¤Ä¤¯ÃÏÅÀ¤ÎÁêÂÐ°ÌÃÖ.
+       * ¹õ¤«¤é¸«¤ÆkingPosition+offset¤Ë¶ð¤ò°ÜÆ°¤¹¤ë¤ÈÎÉ¤¤
+       * @param isPromote - promote¤¹¤ë¤«¤·¤Ê¤¤¤«
+       * @param ptype - °ÜÆ°Á°¤Î¶ð¤Î¼ïÎà
+       * @param o32 - target¤«¤é¤ß¤¿from¤ÎÁêÂÐ°ÌÃÖ = Offset32(from,target)
+       * @param i - ²¿ÈÖÌÜ¤«
        */
       Offset getShortMoveOffset(bool isPromote,Ptype ptype,Offset32 o32,int i) const
       {
@@ -106,12 +106,12 @@ namespace osl
 	}
       }
       /**
-       * ptype$B$N6p$rF0$+$7$FE($N6L$N(B8$B6aK5$KD9$$Mx$-$,$D$/COE@$NAjBP0LCV(B.
-       * $B9u$+$i8+$F(BkingPosition+first$B$K6p$r0\F0$G$-$F!$(B
-       * kingPosition+second$B$H$N4V$,$:$C$H(Bempty$B$J$iNI$$(B
-       * @param ptype - $B0\F0A0$N6p$N<oN`(B
-       * @param o32 - target$B$+$i$_$?(Bfrom$B$NAjBP0LCV(B = Offset32(from,target)
-       * @param i - $B2?HVL\$+(B
+       * ptype¤Î¶ð¤òÆ°¤«¤·¤ÆÅ¨¤Î¶Ì¤Î8¶áËµ¤ËÄ¹¤¤Íø¤­¤¬¤Ä¤¯ÃÏÅÀ¤ÎÁêÂÐ°ÌÃÖ.
+       * ¹õ¤«¤é¸«¤ÆkingPosition+first¤Ë¶ð¤ò°ÜÆ°¤Ç¤­¤Æ¡¤
+       * kingPosition+second¤È¤Î´Ö¤¬¤º¤Ã¤Èempty¤Ê¤éÎÉ¤¤
+       * @param ptype - °ÜÆ°Á°¤Î¶ð¤Î¼ïÎà
+       * @param o32 - target¤«¤é¤ß¤¿from¤ÎÁêÂÐ°ÌÃÖ = Offset32(from,target)
+       * @param i - ²¿ÈÖÌÜ¤«
        */
       OffsetPair getLongMoveOffset(Ptype ptype,Offset32 o32,int i) const
       {
@@ -119,10 +119,10 @@ namespace osl
 	return longMoveOffset[ptype](o32.index(),i);
       }
       /**
-       * ptype$B$N6p$,E($N6p$,$J$1$l$P(B8$B6aK5$KD9$$Mx$-$,$"$k>l9g(B.
-       * $B9u$+$i(Bsecond$B$NJ}8~$K$?$I$C$F(BkingPosition+first$B$^$G$K<YKb$,(B1$B$D$J$iNI$$(B
-       * @param ptype - $B0\F0A0$N6p$N<oN`(B
-       * @param o32 - target$B$+$i$_$?(Bfrom$B$NAjBP0LCV(B = Offset32(from,target)
+       * ptype¤Î¶ð¤¬Å¨¤Î¶ð¤¬¤Ê¤±¤ì¤Ð8¶áËµ¤ËÄ¹¤¤Íø¤­¤¬¤¢¤ë¾ì¹ç.
+       * ¹õ¤«¤ésecond¤ÎÊý¸þ¤Ë¤¿¤É¤Ã¤ÆkingPosition+first¤Þ¤Ç¤Ë¼ÙËâ¤¬1¤Ä¤Ê¤éÎÉ¤¤
+       * @param ptype - °ÜÆ°Á°¤Î¶ð¤Î¼ïÎà
+       * @param o32 - target¤«¤é¤ß¤¿from¤ÎÁêÂÐ°ÌÃÖ = Offset32(from,target)
        */
       OffsetPair getBetweenOffset(Ptype ptype,Offset32 o32) const
       {

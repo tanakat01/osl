@@ -68,9 +68,9 @@ void AddEffect8Test::testDropShort()
     CPPUNIT_ASSERT(moves.isMember(Move(Position(3,4),KNIGHT,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(1,4),KNIGHT,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(2,4),KNIGHT,BLACK)));
-    // $B2&<j$O(Bproduce$B$7$J$$(B
+    // ²¦¼ê¤Ïproduce¤·¤Ê¤¤
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,2),GOLD,BLACK)));
-    // $BFsJb(B
+    // ÆóÊâ
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,2),PAWN,BLACK)));
   }
 }
@@ -133,7 +133,7 @@ void AddEffect8Test::testDropLong()
     CPPUNIT_ASSERT(moves.isMember(Move(Position(5,2),BISHOP,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(6,3),BISHOP,BLACK)));
 
-    // direct$B7O(B
+    // direct·Ï
     CPPUNIT_ASSERT(moves.isMember(Move(Position(1,1),ROOK,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(3,3),ROOK,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(3,3),LANCE,BLACK)));
@@ -152,14 +152,14 @@ void AddEffect8Test::testDropLong()
     CPPUNIT_ASSERT(moves.isMember(Move(Position(5,3),BISHOP,BLACK)));
 
 
-    // $B2&<j$O(Bproduce$B$7$J$$(B
+    // ²¦¼ê¤Ïproduce¤·¤Ê¤¤
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,2),BISHOP,BLACK)));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,1),ROOK,BLACK)));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(5,1),ROOK,BLACK)));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(6,1),ROOK,BLACK)));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(7,1),ROOK,BLACK)));
 
-    // $BHW30$X$NMx$-(B
+    // È×³°¤Ø¤ÎÍø¤­
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,1),LANCE,BLACK)));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(6,2),BISHOP,BLACK)));
   }
@@ -193,7 +193,7 @@ void AddEffect8Test::testShort()
     CPPUNIT_ASSERT(moves.isMember(Move(Position(1,4),KNIGHT,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(2,4),KNIGHT,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,3),PAWN,BLACK)));
-    // $B2&<j$O(Bproduce$B$7$J$$(B
+    // ²¦¼ê¤Ïproduce¤·¤Ê¤¤
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,3),KNIGHT,BLACK)));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,2),GOLD,BLACK)));
   }
@@ -233,11 +233,11 @@ void AddEffect8Test::testLong()
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,5),LANCE,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,4),LANCE,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,3),LANCE,BLACK)));
-    // $B2&<j$O(Bproduce$B$7$J$$(B
+    // ²¦¼ê¤Ïproduce¤·¤Ê¤¤
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(5,3),Position(4,2),PBISHOP,PTYPE_EMPTY,false,BLACK)));
-    // $BHW30$KMx$-$rIU$1$k<j$O@8@.$7$J$$(B
+    // È×³°¤ËÍø¤­¤òÉÕ¤±¤ë¼ê¤ÏÀ¸À®¤·¤Ê¤¤
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(5,3),Position(6,2),PBISHOP,PTYPE_EMPTY,false,BLACK)));
-    // $BMx$-$,(Bblock$B$5$l$F$$$k$3$H$O%A%'%C%/$9$k(B
+    // Íø¤­¤¬block¤µ¤ì¤Æ¤¤¤ë¤³¤È¤Ï¥Á¥§¥Ã¥¯¤¹¤ë
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(5,3),Position(4,4),PBISHOP,PTYPE_EMPTY,false,BLACK)));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,4),LANCE,BLACK)));
   }
@@ -267,32 +267,32 @@ void AddEffect8Test::testLong()
 }
 
 static bool isCheckMove(NumEffectState& state,Move move){
-  // $B<+J,$GF0$$$F85$N(Bposition$B$KMx$-$r$D$1$k<j$O4^$^$J$$(B
+  // ¼«Ê¬¤ÇÆ°¤¤¤Æ¸µ¤Îposition¤ËÍø¤­¤ò¤Ä¤±¤ë¼ê¤Ï´Þ¤Þ¤Ê¤¤
   Player pl=state.getTurn();
   Position kingPosition=state.getKingPosition(alt(pl));
   NumEffectState savedState(state);
   DoUndoMoveLock lock(state, move);
-  // $B$J$k$Y$/2&<j$O@8@.$7$?$/$J$$$,!$@8@.$7$F$7$^$&$3$H$b$"$k!%(B
+  // ¤Ê¤ë¤Ù¤¯²¦¼ê¤ÏÀ¸À®¤·¤¿¤¯¤Ê¤¤¤¬¡¤À¸À®¤·¤Æ¤·¤Þ¤¦¤³¤È¤â¤¢¤ë¡¥
   return state.hasEffectBy(pl,kingPosition);
 }
 
 /**
- * $BAj<j$N(B8$B6aK5$KMx$-$r$D$1$k<j$+$I$&$+$N%A%'%C%/(B.
- * $BM_$7$$;EMM$O(B8$B6aK5$N$I$3$+$K$3$l$^$GMx$-$N$J$+$C$?6p$NMx$-$,DI2C$5$l$k$3$H!%(B
- * $BA4BN$H$7$F$=$N%^%9$X$NMx$-$,8:$C$F$b2D!%(B
- * $B2&<j$O=|30$9$k!%(B
- * $B2&$K$h$C$F(B8$B6aK5$KMx$-$r$D$1$k<j$b=|30$9$k!%(B
- * $B<+;&<j$O@8@.$7$F$7$^$&$3$H$O$"$C$F$b$h$$!%(B
- * @param state - move$BA0$N6ILL(B
- * @param move - $B%A%'%C%/$NBP>]$N<j(B
+ * Áê¼ê¤Î8¶áËµ¤ËÍø¤­¤ò¤Ä¤±¤ë¼ê¤«¤É¤¦¤«¤Î¥Á¥§¥Ã¥¯.
+ * Íß¤·¤¤»ÅÍÍ¤Ï8¶áËµ¤Î¤É¤³¤«¤Ë¤³¤ì¤Þ¤ÇÍø¤­¤Î¤Ê¤«¤Ã¤¿¶ð¤ÎÍø¤­¤¬ÄÉ²Ã¤µ¤ì¤ë¤³¤È¡¥
+ * Á´ÂÎ¤È¤·¤Æ¤½¤Î¥Þ¥¹¤Ø¤ÎÍø¤­¤¬¸º¤Ã¤Æ¤â²Ä¡¥
+ * ²¦¼ê¤Ï½ü³°¤¹¤ë¡¥
+ * ²¦¤Ë¤è¤Ã¤Æ8¶áËµ¤ËÍø¤­¤ò¤Ä¤±¤ë¼ê¤â½ü³°¤¹¤ë¡¥
+ * ¼«»¦¼ê¤ÏÀ¸À®¤·¤Æ¤·¤Þ¤¦¤³¤È¤Ï¤¢¤Ã¤Æ¤â¤è¤¤¡¥
+ * @param state - moveÁ°¤Î¶ÉÌÌ
+ * @param move - ¥Á¥§¥Ã¥¯¤ÎÂÐ¾Ý¤Î¼ê
  */
 static bool isAddEffect8Move(NumEffectState& state,Move move){
-  // $B<+J,$GF0$$$F85$N(Bposition$B$KMx$-$r$D$1$k<j$O4^$^$J$$(B
+  // ¼«Ê¬¤ÇÆ°¤¤¤Æ¸µ¤Îposition¤ËÍø¤­¤ò¤Ä¤±¤ë¼ê¤Ï´Þ¤Þ¤Ê¤¤
   Player pl=state.getTurn();
   Position kingPosition=state.getKingPosition(alt(pl));
   NumEffectState savedState(state);
   DoUndoMoveLock lock(state, move);
-  // $B$J$k$Y$/2&<j$O@8@.$7$?$/$J$$$,!$@8@.$7$F$7$^$&$3$H$b$"$k!%(B
+  // ¤Ê¤ë¤Ù¤¯²¦¼ê¤ÏÀ¸À®¤·¤¿¤¯¤Ê¤¤¤¬¡¤À¸À®¤·¤Æ¤·¤Þ¤¦¤³¤È¤â¤¢¤ë¡¥
   if(state.hasEffectBy(pl,kingPosition)) return false;
   return true;
   for(int i=0;i<8;i++){
@@ -312,7 +312,7 @@ static bool isAddEffect8Move(NumEffectState& state,Move move){
 
 
 static bool isAddEffect8Drop(NumEffectState& state,Move move){
-  // $B<+J,$GF0$$$F85$N(Bposition$B$KMx$-$r$D$1$k<j$O4^$^$J$$(B
+  // ¼«Ê¬¤ÇÆ°¤¤¤Æ¸µ¤Îposition¤ËÍø¤­¤ò¤Ä¤±¤ë¼ê¤Ï´Þ¤Þ¤Ê¤¤
   if(!move.isDrop()) return false;
   Player pl=state.getTurn();
   Position kingPosition=state.getKingPosition(alt(pl));
@@ -342,12 +342,12 @@ static void testDropFile(const std::string& fileName){
   vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     if (! EffectUtil::isKingInCheck(state.getTurn(), state))
-    {				// $B2&<j0J30$N>u67$G%F%9%H(B
+    {				// ²¦¼ê°Ê³°¤Î¾õ¶·¤Ç¥Æ¥¹¥È
       MoveVector allMoves;
       Store store(allMoves);
       AllMoves<NumEffectState,Store>::
 	generateMoves(state.getTurn(),state,store);
-	  // $B<!$N(B1$B9T$O(BaddEffect.h$B$N%P%0$NHO0O$rFM$-;_$a$k$?$a$N%F%9%H(B
+	  // ¼¡¤Î1¹Ô¤ÏaddEffect.h¤Î¥Ð¥°¤ÎÈÏ°Ï¤òÆÍ¤­»ß¤á¤ë¤¿¤á¤Î¥Æ¥¹¥È
 	  //	if(state.hasEffectBy(state.getTurn(),pos)) continue;
       MoveVector effectMoves;
       Store storeEffect(effectMoves);
@@ -406,12 +406,12 @@ static void testMoveFile(const std::string& fileName){
   vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     if (! EffectUtil::isKingInCheck(state.getTurn(), state))
-    {				// $B2&<j0J30$N>u67$G%F%9%H(B
+    {				// ²¦¼ê°Ê³°¤Î¾õ¶·¤Ç¥Æ¥¹¥È
       MoveVector allMoves;
       Store store(allMoves);
       AllMoves<NumEffectState,Store>::
 	generateMoves(state.getTurn(),state,store);
-	  // $B<!$N(B1$B9T$O(BaddEffect.h$B$N%P%0$NHO0O$rFM$-;_$a$k$?$a$N%F%9%H(B
+	  // ¼¡¤Î1¹Ô¤ÏaddEffect.h¤Î¥Ð¥°¤ÎÈÏ°Ï¤òÆÍ¤­»ß¤á¤ë¤¿¤á¤Î¥Æ¥¹¥È
 	  //	if(state.hasEffectBy(state.getTurn(),pos)) continue;
       MoveVector effectMoves;
       Store storeEffect(effectMoves);
