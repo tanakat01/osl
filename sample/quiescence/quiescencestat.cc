@@ -91,7 +91,7 @@ void qsearch(const char *filename)
 
   typedef QuiescenceSearch<PieceEval> qsearch_t;
 
-  SimpleHashTable table(100000,depth,verbose);
+  SimpleHashTable table(1000000,depth,verbose);
   SimpleHashTable nulltable(0,0,false);
   SearchStateCore::checkmate_t  checkmate_searcher;
   PieceEval ev(state);

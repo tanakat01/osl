@@ -157,6 +157,8 @@ namespace osl
 			  int beta, eval_t ev, Piece lastPiece);
       template <Player P, bool has_record>
       int staticValue(eval_t ev, int alpha, QuiescenceRecord *record);
+      template <Player P>
+      int passValue(int alpha, int beta, eval_t ev);
     public:
       /**
        * @return cut できるか

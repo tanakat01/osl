@@ -31,6 +31,11 @@ namespace osl
 	AttackKnightDepthFromRoot = 2,
 	DropDepthFromRoot = 2,
 	AttackMajorPieceDepthFromRoot = 2,
+	AdvanceBishopDepthFromRoot = 2,
+      };
+      enum { 
+	/** pass をした時に消費する深さ */
+	PassExtraDepth = 4,
       };
     };
 
@@ -173,9 +178,12 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
     const Move move = *first++;
     ApplyMoveOfTurn::doMove(new_ev, state.state(), move);
 
-    const Position to = move.to();
-    if (has_dont_capture && (to == dont_capture))
-      continue;
+    if (has_dont_capture)
+    {
+      const Position to = move.to();
+      if (to == dont_capture)
+	continue;
+    }
     assert((move_type == ESCAPE) || (move_type == UNKNOWN)
 	   || (! ShouldPromoteCut::canIgnoreAndNotDrop<P>(move)));
 
@@ -363,6 +371,28 @@ recordGeneration(QuiescenceRecord *record, MOVE_TYPE type,
 }
 
 template <class EvalT>
+template <osl::Player P>
+int osl::search::QuiescenceSearch<EvalT>::
+passValue(int alpha, int beta, eval_t ev)
+{
+  // TODO:
+  // - pass pass を許すならloop確認
+  BOOST_STATIC_ASSERT(QSearchPrivateTraits::EscapeDepthFromRoot <= 2);
+  const Move pass = Move::PASS(P);
+  int result;
+  typedef QSearchNextMove<QuiescenceSearch,P> helper_t;
+  helper_t helper(result, this, alpha, beta, ev, pass);
+  SimpleHashRecord *dummy=0;	// TODO: 有効活用
+  const HashKey new_hash = state.currentHash().newHashWithMove(pass);
+
+  max_depth -= QSearchPrivateTraits::PassExtraDepth;
+  state.doUndoMoveOrPass<P,helper_t>(new_hash, pass, &dummy, helper);
+  max_depth += QSearchPrivateTraits::PassExtraDepth;
+  
+  return result;
+}
+
+template <class EvalT>
 template <osl::Player P, bool has_record>
 int osl::search::QuiescenceSearch<EvalT>::
 searchMain(QuiescenceRecord *record, 
@@ -467,7 +497,15 @@ searchMain(QuiescenceRecord *record,
   if (depth() <= 0)
     return takeBackValue<P>(alpha, beta, ev, last_move);
   // 王手でなければパスを認めるので最初に静的評価値を求める
+#ifdef QSEARCH_REAL_PASS
+  const int static_value 
+    = (((depthFromRoot() < QSearchPrivateTraits::EscapeDepthFromRoot)
+	&& (! last_move.isPass()))
+       ? passValue<P>(alpha, beta, ev)
+       : staticValue<P,has_record>(ev, alpha, record));
+#else
   const int static_value = staticValue<P,has_record>(ev, alpha, record);
+#endif
 #ifdef QSEARCH_DEBUG
   QuiescenceLog::staticValue(depth(), static_value);
 #endif
@@ -663,6 +701,19 @@ searchMain(QuiescenceRecord *record,
 	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
       return cur_val;
   }
+  if (depthFromRoot() < QSearchPrivateTraits::AdvanceBishopDepthFromRoot)
+  {
+    if (! isRecorded<has_record,QuiescenceFlags::Flags>
+	(record, QuiescenceFlags::ADVANCE_BISHOP))
+    {
+      moves.clear();
+      QuiescenceGenerator<P>::advanceBishop(state.state(), moves);
+      recordGeneration<has_record>(record, QuiescenceFlags::ADVANCE_BISHOP, moves);
+      if (examineMoves<P,has_record,true,ADVANCE_BISHOP>
+	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+	return cur_val;
+    }
+  }
   // cut しなかった
   assert(EvalTraits<P>::betterThan(beta, cur_val));
 #ifndef DONT_USE_CHECKMATE
@@ -819,7 +870,9 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
   assert(EvalTraits<P>::notLessThan(beta, alpha));
   if (EffectUtil::isKingInCheck(alt(P), state.state()))
     return base_t::winByFoul(P);
-
+  if (last_move.isPass())
+    return ev.value();
+  
   const Position last_to = last_move.to();
   MoveVector moves;
   const Piece last_move_piece = state.state().getPieceOnBoard(last_to);
