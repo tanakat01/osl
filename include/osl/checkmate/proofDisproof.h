@@ -28,6 +28,7 @@ namespace osl
 	NO_CHECK_MATE_PROOF   = (PROOF_MAX - 1),
 	PAWN_CHECK_MATE_PROOF = (PROOF_MAX - 2),
 	LOOP_DETECTION_PROOF  = (PROOF_MAX - 3),
+	ATTACK_BACK_PROOF  = (PROOF_MAX - 4),
       };
       static void testConsistency();
     public:
@@ -35,7 +36,7 @@ namespace osl
         /** 通常の反証数の上限 */
 	DISPROOF_LIMIT = (DISPROOF_MAX - 3),
         /** 通常の証明数の上限 */
-	PROOF_LIMIT           = (PROOF_MAX - 4),
+	PROOF_LIMIT           = (PROOF_MAX - 5),
       };
     private:
       static unsigned long long
@@ -73,6 +74,7 @@ namespace osl
       static const ProofDisproof NoCheckmate() { return ProofDisproof(NO_CHECK_MATE_PROOF,   0); }
       static const ProofDisproof PawnCheckmate() { return ProofDisproof(PAWN_CHECK_MATE_PROOF, 0); }
       static const ProofDisproof LoopDetection() { return ProofDisproof(LOOP_DETECTION_PROOF,  0); }
+      static const ProofDisproof AttackBack() { return ProofDisproof(ATTACK_BACK_PROOF,  0); }
       static const ProofDisproof Unknown () { return ProofDisproof(1, 1); }
       /** 攻方にも受方にも不都合な仮想的な数 */
       static const ProofDisproof Bottom    () { return make(PROOF_MAX, DISPROOF_MAX); }
