@@ -35,9 +35,11 @@ namespace osl
       Position from=getFrom(move);
       Position to=getTo(move);
       if(from==OFFBOARD){
+	assert(state.getPieceAt(to) == PIECE_EMPTY);
 	ApplyDoUndoPutMove<State>::template doUndoPutMove<State,Func>(state,to,getPtype(move),f);
       }
       else{
+	assert(state.getPieceAt(from) != PIECE_EMPTY);
 	Piece p1=state.getPieceAt(to);
 	if(p1 != PIECE_EMPTY){
 	  ApplyDoUndoCaptureMove<State>::template doUndoCaptureMove<State,Func>
