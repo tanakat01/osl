@@ -18,6 +18,8 @@ namespace osl
     class CheckMove;
     class CheckMoveList;
     class CheckHashRecord;
+    class LibertyEstimator;
+    class PieceCost;
     /**
      * dfpn^+ extension.
      *
@@ -29,13 +31,13 @@ namespace osl
      * @param State EffectStateで、かつHashStateである必要はあるが、EvalStateで
      * ある必要はない
      * @param Table SimpleCheckHashTable とか ArrayCheckHashTable など
-     * @param P 攻撃側プレイヤー (プレイヤ専用)
      */
-    template<typename State,class Table=CheckHashTable>
+    template<typename State, class Table=CheckHashTable, class HEstimator=LibertyEstimator, class CostEstimator=PieceCost>
     class CheckmateSearcher
     {
     public:
       typedef State state_t;
+      typedef Table table_t;
     private:
       State *state;		// acquaintance, delete しないこと
       Table& table;
@@ -53,9 +55,12 @@ namespace osl
       const Player attacker;
       void clearNodeCount(){ totalNodeCount+=nodeCount; nodeCount=0; }
     public:
-      explicit CheckmateSearcher(Player attacker, Table& t,
-				 size_t limit=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT,
-				 bool verboseDestructor=true);
+      /**
+       * @param attacker 攻撃側プレイヤー (オブジェクトはプレイヤ専用)
+       */
+      CheckmateSearcher(Player attacker, Table& t,
+			size_t limit=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT,
+			bool verboseDestructor=true);
       ~CheckmateSearcher();
       size_t getTotalNodeCount() const { return totalNodeCount; }
       bool verbose() const { return verboseDestructor; }
