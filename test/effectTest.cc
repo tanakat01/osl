@@ -261,6 +261,7 @@ static void testFileSpeed(const std::string& fileName){
 
   timeMovesEffect<NumEffectState>("NumEffectState(effect)",eState,moves);
   timeMovesEffect<BitSimpleState>("BitSimpleState(effect)",state,moves);
+  timeMovesEffect<RotEffectState>("RotEffectState(effect)",rState,moves);
 
 }
 
