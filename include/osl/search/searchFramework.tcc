@@ -428,7 +428,7 @@ checkmate_done:
     goto move_generation_failure;
     
   // 既にテーブルに登録された手を試す
-  if (record_memorize)
+  if (record_memorize && (! record->moves().hasOnlyPass()))
   {
     SearchMoveVector moves;
     assert(record->moves().isValidAll());
@@ -466,12 +466,10 @@ checkmate_done:
       goto move_generation_failure;
     }
   }
-  if (! record->moves().empty())
+  if (record->moves().hasOnlyPass())
   {
     // goto quiescence search if tried move is only null move
-    SearchMoveSet::const_iterator p = record->moves().begin();
-    if (p->getMove().isPass() && (++p == record->moves().end()))
-      goto move_generation_failure;
+    goto move_generation_failure;
   }
 register_table:
   assert(best_move.validMove());

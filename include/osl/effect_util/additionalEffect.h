@@ -11,7 +11,7 @@ namespace osl
   {
     using container::PieceVector;
     /**
-     * 間接利きを求める
+     * 追加利きを求める
      */
     struct AdditionalEffect
     {
@@ -21,7 +21,14 @@ namespace osl
 		       PieceVector& black, PieceVector& white);
     public:
       /**
-       * target に対する間接利きのある Piece を black, white に求める
+       * target に attack の追加利きが一つでもあるか．
+       * 相手の追加利きが先にある場合は対象としない．
+       */
+      static bool hasEffect(const NumEffectState&, Position target, 
+			    Player attack);
+      /**
+       * target に対する追加利きのある Piece を black, white に求める.
+       * [*] +KI -HI +HI の場合，-HIも+HIもカウント.
        */
       static void find(const NumEffectState&, Position target, 
 		       PieceVector& black, PieceVector& white);
@@ -35,6 +42,7 @@ namespace osl
       }
     };
   } // namespace effect_util
+  using effect_util::AdditionalEffect;
 } // namespace osl
 
 #endif /* _INDIRECTEFFECT_H */

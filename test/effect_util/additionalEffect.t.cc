@@ -14,12 +14,14 @@ using namespace osl::effect_util;
 class AdditionalEffectTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(AdditionalEffectTest);
+  CPPUNIT_TEST(testHasEffect);
   CPPUNIT_TEST(testZero);
   CPPUNIT_TEST(testOne);
   CPPUNIT_TEST(testPile);
   CPPUNIT_TEST(testFiles);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testHasEffect();
   void testZero();
   void testOne();
   void testPile();
@@ -28,6 +30,32 @@ public:
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(AdditionalEffectTest);
+
+void AdditionalEffectTest::testHasEffect()
+{
+  NumEffectState state(CsaString(
+			 "P1+UM *  *  *  *  * -OU * -KY\n"
+			 "P2 *  * -HI-KI * -GI-KI *  * \n"
+			 "P3 *  *  * -FU-GI-FU *  * -KE\n"
+			 "P4-FU *  *  * -FU * -FU-FU-FU\n"
+			 "P5 * +KE * +FU * +FU *  *  * \n"
+			 "P6+FU * -FU+KI+FU * +GI * +FU\n"
+			 "P7 * +FU *  *  *  * +KE *  * \n"
+			 "P8 * +OU+KI *  *  *  *  * +HI\n"
+			 "P9+KY *  *  *  *  *  *  * +KY\n"
+			 "P+00KA00KE00KY00FU\n"
+			 "P-00GI00FU00FU00FU\n"
+			 "-\n").getInitialState());
+  CPPUNIT_ASSERT_EQUAL(true, AdditionalEffect::hasEffect
+		       (state, Position(7,7), WHITE));
+  CPPUNIT_ASSERT_EQUAL(false, AdditionalEffect::hasEffect
+		       (state, Position(7,7), BLACK));
+
+  CPPUNIT_ASSERT_EQUAL(false, AdditionalEffect::hasEffect
+		       (state, Position(8,8), WHITE));
+  CPPUNIT_ASSERT_EQUAL(true, AdditionalEffect::hasEffect
+		       (state, Position(8,8), BLACK));
+}
 
 void AdditionalEffectTest::testFile(const std::string& filename)
 {

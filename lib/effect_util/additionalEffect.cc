@@ -1,10 +1,39 @@
 #include "osl/effect_util/additionalEffect.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/container/pieceVector.h"
+
+bool osl::effect_util::
+AdditionalEffect::hasEffect(const NumEffectState& state, Position target, 
+			    Player attack)
+{
+  PieceVector direct_pieces;
+  EffectUtil::findEffect(attack, state, target, direct_pieces);
+  for (PieceVector::const_iterator p=direct_pieces.begin();
+       p!=direct_pieces.end(); ++p)
+  {
+    const Position from = p->position();
+    const Offset32 diff32 = Offset32(from, target);
+    const Offset step = Board_Table.getShortOffsetNotKnight(diff32);
+    if (step.zero())
+      continue;
+    // 利きが8方向の場合
+    const Piece candidate=state.nextPiece(from, step);
+    if (! (candidate.isPiece() && (candidate.owner() == attack)))
+      continue;
+
+    const Offset32 diff_reverse = Offset32(target,candidate.position());
+    const EffectContent effect 
+      = Ptype_Table.getEffect(candidate.ptypeO(), diff_reverse);
+    if (effect.hasEffect())
+      return true;
+  }
+  return false;
+}
+
 void osl::effect_util::
 AdditionalEffect::find(const NumEffectState& state, Position target, 
-		     const PieceVector& direct_effects,
-		     PieceVector& black, PieceVector& white)
+		       const PieceVector& direct_effects,
+		       PieceVector& black, PieceVector& white)
 {
   for (PieceVector::const_iterator p=direct_effects.begin();
        p!=direct_effects.end(); ++p)

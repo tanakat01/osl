@@ -37,6 +37,13 @@ namespace osl
       }
       bool isValidAll() const;
       void dump(std::ostream&) const;
+      bool hasOnlyPass() const
+      {
+	const_iterator p = begin();
+	if (p == end())
+	  return false;
+	return (p->getMove().isPass() && (++p == end()));
+      }
     };
 
   } // namespace search
