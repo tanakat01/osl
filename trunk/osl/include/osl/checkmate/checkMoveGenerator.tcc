@@ -32,7 +32,7 @@ namespace osl
 	  generateKingEscape(state, lastMove,store);
       }
       assert(out.empty());
-      out.reserve(moves.size());
+      //out.reserve(moves.size());
 #ifdef DELAY_INTERPOSE_EXTENDED
       // 普通は取り返すもの (取らないのは中合いと同じくらい珍しいと解釈)
       const Position kingPosition 

@@ -11,7 +11,7 @@
 /** 定義すると局面の優越関係を記憶し，詰/不詰だけでなく証明数を伝播させる */
 // #define PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
 /** 定義すると局面の優越関係を記憶し，詰/不詰を伝播させる */
-#define CHECK_PROPAGATE_BY_DOMINANCE
+// #define CHECK_PROPAGATE_BY_DOMINANCE
 #if (defined PROOF_NUMBER_PROPAGATE_BY_DOMINANCE) && (! defined CHECK_PROPAGATE_BY_DOMINANCE)
 #  define CHECK_PROPAGATE_BY_DOMINANCE
 #endif
@@ -28,12 +28,16 @@ namespace osl
       ProofDisProof proofDisProof;
       /** 詰の場合の詰ます手 finalByDominance の場合、別のノードのmoves を指す場合がある*/
       CheckMove *bestMove;
+      /** root からの最短パスの距離 */
+      int distance;
       /** 使用した指手リスト 詰んだ後は優越関係で他のノードが内部へのポインタを持つ場合があるので注意 */
       CheckMoveList moves;
       /** 攻撃側で打歩詰があったときだけ使う，歩飛角の不成の指手リスト */
       CheckMoveList noPromoteMoves;
       /** 守備側で詰があった時だけ使う，歩以外の中合いリスト */
       CheckMoveList interposeMoves;
+      /** 深さの浅い子供へのリンク，ループのもと */
+      CheckMoveList upwardMoves;
       /** 親の一つ，合流の検出に使う */
       CheckHashRecord *parent;
       // この辺のbool は後でbit field にすることを試す
@@ -57,7 +61,7 @@ namespace osl
       CheckHashRecord() 
 	: proofDisProof(makeProofDisProof(1,1)),
 	  // 1,1 は優越関係が見つからなかった場合の初期値になる
-	  bestMove(0), parent(0), isConfluence(false),
+	  bestMove(0), distance(0), parent(0), isConfluence(false),
 	  isLoopOrigin(false), useMaxInsteadOfSum(false), isVisited(false),
 	  dagOriginFound(false), dagFindingID(0), finalByDominance(0)
       {
@@ -150,7 +154,7 @@ namespace osl
       CheckHashRecord *findDagOrigin(CheckHashRecord *other, bool isAttackNode);
 
       /** 親が等しいことを確認 */
-      void confirmParent(CheckHashRecord *parent, bool isAttackNode)
+      void confirmParent(CheckHashRecord *parent, int distance, bool isAttackNode)
       {
 	if ((this->parent != parent) && parent)
 	{
@@ -176,6 +180,7 @@ namespace osl
 #endif
 	  isConfluence = true;
 	  this->parent = parent;	// 上書き
+	  this->distance = std::min(distance, this->distance);
 	}
       }
     };
