@@ -57,7 +57,7 @@ namespace osl{
       return signatures[static_cast<int>(ptypeo)-PTYPEO_MIN];
     }
   };
-  extern MoveSignatureTable moveSignatureTable;
+  extern const MoveSignatureTable moveSignatureTable;
 } // namespace osl
 #endif // _MOVE_SIGNATURE_H
 // ;;; Local Variables:

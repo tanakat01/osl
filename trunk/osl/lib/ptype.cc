@@ -71,6 +71,9 @@ std::ostream& osl::operator<<(std::ostream& os,const osl::PtypeO ptypeO)
 
 osl::PtypeTable::PtypeTable()
 {
+#ifndef NDEBUG
+  std::cerr << "PtypeTable\n";
+#endif
   init();
 
   const Offset32 long_offset = newOffset32(-1,8);
@@ -154,7 +157,8 @@ void osl::PtypeTable::init()
   std::cerr << &getEffect(newPtypeO(WHITE,ROOK),newOffset32(2,8)) << "\n";
   std::cerr << "---" << "\n";
   assert(&effect(newPtypeO(WHITE,ROOK),newOffset32(2,8))
-	 == &getEffect(newPtypeO(WHITE,ROOK),newOffset32(2,8)));
+ 	 == &getEffect(newPtypeO(WHITE,ROOK),newOffset32(2,8)));
+  assert(getEffect(newPtypeO(BLACK,ROOK),newOffset32(-1,8)) == 0);
  
   //    std::cerr << "moveMasks[ROOK]=" << moveMasks[ROOK] << std::endl;
   for(int ptype=PTYPE_MIN;ptype<=PTYPE_MAX;ptype++){
@@ -168,14 +172,21 @@ void osl::PtypeTable::init()
 	if(isLong(dir)){
 	  shortMoveMask[0][dir-10]|=1<<(ptype-PTYPEO_MIN);
 	  shortMoveMask[1][dir-10]|=1<<(ptype-16-PTYPEO_MIN);
+	  assert(getEffect(newPtypeO(BLACK,ROOK),newOffset32(-1,8)) == 0);
 	  effectTable[ptype-PTYPEO_MIN][offset32-OFFSET32_MIN]=directEffectVal();
+	  assert(getEffect(newPtypeO(BLACK,ROOK),newOffset32(-1,8)) == 0);
 	  effectTable[ptype-16-PTYPEO_MIN][-offset32-OFFSET32_MIN]=directEffectVal();
+	  assert(getEffect(newPtypeO(BLACK,ROOK),newOffset32(-1,8)) == 0);
 	  for(int i=2;i<9;i++){
 	    offset32=newOffset32(dx*i,dy*i);
 	    assert(offset32-OFFSET32_MIN>=0);
 	    assert(-offset32-OFFSET32_MIN>=0);
+	    assert(getEffect(newPtypeO(BLACK,ROOK),newOffset32(-1,8)) == 0);
 	    effectTable[ptype-PTYPEO_MIN][offset32-OFFSET32_MIN]=offsetEffectVal(offset);
+	    assert(getEffect(newPtypeO(BLACK,ROOK),newOffset32(-1,8)) == 0);
 	    effectTable[ptype-16-PTYPEO_MIN][-offset32-OFFSET32_MIN]=offsetEffectVal(-offset);
+	    assert(getEffect(newPtypeO(BLACK,ROOK),newOffset32(-1,8)) == 0);
+
 	    if(static_cast<int>(dir)!=LONG_U){
 	      effectTableNotLongU[ptype-PTYPEO_MIN][offset32-OFFSET32_MIN]=effectTable[ptype-PTYPEO_MIN][offset32-OFFSET32_MIN];
 	      effectTableNotLongU[ptype-16-PTYPEO_MIN][-offset32-OFFSET32_MIN]=effectTable[ptype-16-PTYPEO_MIN][-offset32-OFFSET32_MIN];
@@ -187,8 +198,11 @@ void osl::PtypeTable::init()
 	  shortMoveMask[1][dir]|=1<<(ptype-16-PTYPEO_MIN);
 	  assert(offset32-OFFSET32_MIN>=0 || ((std::cerr << dir << "," << offset32 << "," << OFFSET32_MIN << std::endl),0) );
 	  assert(-offset-OFFSET32_MIN>=0 || ((std::cerr << dir << "," << offset32 << "," << OFFSET32_MIN << std::endl),0) );
+	  assert(getEffect(newPtypeO(BLACK,ROOK),newOffset32(-1,8)) == 0);
 	  effectTable[ptype-PTYPEO_MIN][offset32-OFFSET32_MIN]=directEffectVal();
+	  assert(getEffect(newPtypeO(BLACK,ROOK),newOffset32(-1,8)) == 0);
 	  effectTable[ptype-16-PTYPEO_MIN][-offset32-OFFSET32_MIN]=directEffectVal();
+	  assert(getEffect(newPtypeO(BLACK,ROOK),newOffset32(-1,8)) == 0);
 	}
       }
     }

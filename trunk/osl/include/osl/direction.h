@@ -273,18 +273,20 @@ namespace osl{
   
   class DirectionTable
   {
-  public:
     CArray<Direction,OFFSET32_SIZE> directions;
     CArray<Offset, OFFSET32_SIZE> shortOffsets;
     CArray<Offset, OFFSET32_SIZE> shortOffsetsNotKnight;
+  public:
     static const CArray<Offset, DIRECTION_SIZE> offsets;
     static const CArray<int, DIRECTION_SIZE> dxs;
     static const CArray<int, DIRECTION_SIZE> dys;
+  private:
     template<Direction Dir>
     void setDirections();
     template<Direction Dir>
     void setKnightDirections();
     void init();
+  public:
     /**
      * 黒にとってのoffsetを返す
      */
@@ -357,7 +359,7 @@ namespace osl{
     }
   };
 
-  extern DirectionTable directionTable;
+  extern const DirectionTable directionTable;
   
   std::ostream& operator<<(std::ostream& os,const Direction d);
 }

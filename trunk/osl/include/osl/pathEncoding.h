@@ -36,7 +36,7 @@ namespace osl
       return get(depth, from, fromPtype) + get(depth, to, toPtype) + 1;
     }
   };
-  extern PathEncodingTable pathEncodingTable;
+  extern const PathEncodingTable pathEncodingTable;
   class PathEncoding
   {
     unsigned long long path;

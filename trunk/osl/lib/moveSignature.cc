@@ -13,8 +13,6 @@ namespace osl{
   }
 
 
-  MoveSignatureTable moveSignatureTable;
-
   template<Ptype T>
   void MoveSignatureTable::setSignature(){
     signatures[static_cast<int>(newPtypeO(BLACK,T)-PTYPEO_MIN)]=

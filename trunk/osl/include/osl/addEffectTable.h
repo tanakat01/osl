@@ -50,7 +50,8 @@ namespace osl{
       return nearMaskLong[ptype][static_cast<int>(offset32)-OFFSET32_MIN];
     }
     template<Player P>
-    Offset getOffsetLong(Ptype ptype,Position from, Position to,int n){
+    Offset getOffsetLong(Ptype ptype,Position from, Position to,int n) const 
+    {
       assert(isValid(ptype) && isOnBoard(from) && isOnBoard(to) && 
 	     0<=n && n<8);
       Offset32 offset32=makeBlackOffset32<P>(positionDiff(to,from));
@@ -63,7 +64,8 @@ namespace osl{
       return nearMaskPBISHOP[static_cast<int>(offset32)-OFFSET32_MIN];
     }
     template<Player P>
-    Offset getOffsetPBISHOP(Position from, Position to,int n){
+    Offset getOffsetPBISHOP(Position from, Position to,int n) const 
+    {
       assert(isOnBoard(from) && isOnBoard(to) && 0<=n && n<8);
       Offset32 offset32=makeBlackOffset32<P>(positionDiff(to,from));
       return offsetPBISHOP(static_cast<int>(offset32)-OFFSET32_MIN,n);
@@ -75,14 +77,15 @@ namespace osl{
       return nearMaskPROOK[static_cast<int>(offset32)-OFFSET32_MIN];
     }
     template<Player P>
-    Offset getOffsetPROOK(Position from, Position to,int n){
+    Offset getOffsetPROOK(Position from, Position to,int n) const
+    {
       assert(isOnBoard(from) && isOnBoard(to) && 0<=n && n<8);
       Offset32 offset32=makeBlackOffset32<P>(positionDiff(to,from));
       return offsetPROOK(static_cast<int>(offset32)-OFFSET32_MIN,n);
     }
   };
 
-  extern AddEffectTable addEffectTable;
+  extern const AddEffectTable addEffectTable;
 
 }
 #endif /* _ADD_EFFECT_TABLE_H */

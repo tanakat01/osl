@@ -4,8 +4,6 @@
 #include "osl/board.h"
 #include <iostream>
 
-osl::BoardTable const osl::boardTable;
-
 osl::BoardTable::BoardTable(){
   setMask.fill();
   for(int x=9;x>0;x--)

@@ -81,7 +81,7 @@ namespace osl
     }
   };
 
-  extern Liberty8Table liberty8Table;
+  extern const Liberty8Table liberty8Table;
 }
 #endif /* _LIBERTY8TABLE_H */
 // ;;; Local Variables:

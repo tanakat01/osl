@@ -24,8 +24,6 @@ namespace osl
   (const NumEffectState&);
 }
 
-osl::PtypeEvalTable const osl::ptypeEvalTable;
-
 osl::PieceEval::PieceEval(const SimpleState& state)
 {
   int ret=0;
