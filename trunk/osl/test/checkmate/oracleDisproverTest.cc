@@ -14,8 +14,8 @@
 class OracleDisproverTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(OracleDisproverTest);
-  CPPUNIT_TEST(testNoCheckLong);
   CPPUNIT_TEST(testPawnCheckMate);
+  CPPUNIT_TEST(testNoCheckLong);
   CPPUNIT_TEST(testPawnCheckMateLose);
   CPPUNIT_TEST(testDistance);
   CPPUNIT_TEST(testNoCheck);
@@ -36,6 +36,18 @@ CPPUNIT_TEST_SUITE_REGISTRATION(OracleDisproverTest);
 using namespace osl;
 using namespace osl::checkmate;
 extern bool isShortTest;
+
+template <class Table, class State>
+static void logNoCheckMate(Table& table, State& hState2, 
+			   const PathEncoding& path, 
+			   const CheckHashRecord *record, 
+			   const PathEncoding& path2)
+{
+    CheckMateRecorder::DepthTracer::maxVerboseLogDepth = 20;
+    OracleDisprover<State,Table> disprover(table);
+    disprover.proofNoCheckmate(hState2, path, record, path2);
+    CheckMateRecorder::DepthTracer::maxVerboseLogDepth = 1;
+}
 
 void OracleDisproverTest::testDistance()
 {
@@ -273,10 +285,7 @@ static bool isNoCheckMate(const char *org, const char *similar)
     analyzer.showProofTree(record,path,false,os);
     // analyzer.showTree(record,os,100,true,true);
 
-    CheckMateRecorder::DepthTracer::maxVerboseLogDepth = 20;
-    OracleDisprover<HashEffectState,CheckHashTable> disprover(table);
-    disprover.proofNoCheckmate(hState2, path, record, path);
-    CheckMateRecorder::DepthTracer::maxVerboseLogDepth = 1;
+    logNoCheckMate(table, hState2, path, record, path);
   }
   return result;
 }
@@ -510,6 +519,11 @@ void OracleDisproverTest::testPawnCheckMate()
   OracleDisprover<HashEffectState,CheckHashTable> disprover(table);
   const bool result = 
     disprover.proofNoCheckmate(hState2, path, oracle);
+  if (! result)
+  {
+    logNoCheckMate(table, hState2, path, record, path);
+    record->dump();
+  }
   CPPUNIT_ASSERT(result);
 
   // 同じ手順では打歩詰にならない
