@@ -1,3 +1,7 @@
+#include <iostream>
+#include <osl/simpleState.h>
+#include <osl/applyMove.h>
+#include <osl/stl/vector.h>
 #include "openingBookConverter.h"
 
 int
@@ -19,10 +23,10 @@ OpeningBookConverter::OpeningBookConverter(const char *filename)
   states.reserve(nStates);
   for (int i = 0 ; i < nStates; i++)
   {
-    int index = readInt(ifs);
-    int nMove = readInt(ifs);
     int blackWin = readInt(ifs);
     int whiteWin = readInt(ifs);
+    int nMove = readInt(ifs);
+    int index = readInt(ifs);
     states.push_back(OBState(index, nMove, blackWin, whiteWin));
   }
   int count = 0;
@@ -71,9 +75,8 @@ OpeningBookConverter::write(const char* filename)
 }
 
 void
-OpeningBookConverter::writeInNewFormat(const char* filename)
+OpeningBookConverter::writeInNewFormat(std::ofstream& ofs)
 {
-  std::ofstream ofs(filename);
   osl::vector<int> weights;
   weights.reserve(moves.size());
   writeInt(ofs, states.size());
@@ -110,4 +113,54 @@ OpeningBookConverter::writeInNewFormat(const char* filename)
     writeInt(ofs, it->getStateIndex());
     writeInt(ofs, weights[i]);
   }
+}
+
+void
+OpeningBookConverter::writeInNewFormat(const char* filename)
+{
+  std::ofstream ofs(filename);
+  writeInNewFormat(ofs);
+}
+
+void
+OpeningBookConverter::writeInNewEditFormat(const char* filename)
+{
+  std::ofstream ofs(filename);
+  writeInNewFormat(ofs);
+  osl::SimpleState simpleStates[states.size()];
+  bool visited[states.size()];
+  osl::vector<int> toTraceIndex;
+
+  for (unsigned int i = 0; i < states.size(); i++)
+    visited[i] = false;
+
+  assert(states.size() >= 1);
+
+  // First entry is assmed to be the start state.
+  toTraceIndex.push_back(0);
+  simpleStates[0] = osl::SimpleState(osl::HIRATE);
+  visited[0] = true;
+
+  while (!toTraceIndex.empty())
+  {
+    const int index = toTraceIndex.back();
+    toTraceIndex.pop_back();
+    const OBState& s = states.at(index);
+    const int moveIndex = s.getOBMoveIndex();
+    for (int i = 0; i < s.getNOBMove(); i++)
+    {
+      const osl::record::OBMove& m = moves.at(moveIndex + i);
+      const int nextState = m.getStateIndex();
+      if (!visited[nextState])
+      {
+	toTraceIndex.push_back(nextState);
+	osl::SimpleState newState(simpleStates[index]);
+	osl::ApplyMoveOfTurn::doMove(newState, m.getMove());
+	simpleStates[nextState] = newState;
+	visited[nextState] = true;
+      }
+    }
+  }
+  for (unsigned int i = 0; i < states.size(); i++)
+    ofs << simpleStates[i] << std::endl;
 }
