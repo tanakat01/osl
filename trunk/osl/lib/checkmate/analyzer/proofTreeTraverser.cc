@@ -65,13 +65,20 @@ ProofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
       assert(p->record);
       writer.showMove(record, *p);
       writer.incDepth();
-
+      const int tree_size_before = visited.size();
+      const int leaf_size_before = getLeaves();
+      
       const HashKey newKey = key.newHashWithMove(p->move);
       analyzerStack.push_back(CheckStackEntry(&*p, "P-AND", p->record, 
 					      newKey, newPath));
       ProofTreeTraverser::andNode(p->move, p->record, newKey, newPath);
       analyzerStack.pop_back();
+
       writer.decDepth();
+      const int tree_size_after = visited.size();
+      const int leaf_size_after = getLeaves();
+      writer.showMove(record, *p, tree_size_after - tree_size_before,
+		      leaf_size_after - leaf_size_before);
       if (! count_fakes)
 	return;
       check_move_found = true;
@@ -164,6 +171,8 @@ ProofTreeTraverser::andNode(Move, const CheckHashRecord *record,
 #endif
     writer.showMove(record, *p);
     writer.incDepth();
+    const int tree_size_before = visited.size();
+    const int leaf_size_before = getLeaves();
 
     PathEncoding newPath(path, p->move);
     const HashKey newKey = key.newHashWithMove(p->move);
@@ -171,7 +180,12 @@ ProofTreeTraverser::andNode(Move, const CheckHashRecord *record,
 					    newKey, newPath));
     ProofTreeTraverser::orNode(p->move, p->record, newKey, newPath);
     analyzerStack.pop_back();
+
     writer.decDepth();
+    const int tree_size_after = visited.size();
+    const int leaf_size_after = getLeaves();
+    writer.showMove(record, *p, tree_size_after - tree_size_before,
+		    leaf_size_after - leaf_size_before);
   }
 }
 

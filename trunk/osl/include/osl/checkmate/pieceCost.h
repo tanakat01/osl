@@ -42,15 +42,17 @@ setAttackCost(Player attacker, const State& state, CheckMove& move)
   const Position from=getFrom(move.move);
   const Position to=getTo(move.move);
   const Ptype capturePtype = getCapturePtype(move.move);
+  const Player defender = alt(attacker);
   // 駒取り以外で，ただでとられる駒は後回し
   // おそらく歩頭桂や送り金など良くでる手筋をセットにするとなお良い
   if ((capturePtype == PTYPE_EMPTY)
-      && state.hasEffectBy(alt(attacker),to))
+      && 
+      ((isOffBoard(from) 
+	&& (state.countEffect2(attacker,to) < state.countKingEffect(defender,to)))
+       || (! isOffBoard(from) 
+	  && state.countEffect2(attacker,to) < 1+state.countKingEffect(defender,to)))
+    )
   {
-    if ((isOffBoard(from)
-	 && (! state.hasEffectBy(attacker,to)))
-	|| (!isOffBoard(from)
-	    && (! state.hasEffectNotBy(attacker,state.getPieceOnBoard(from),to))))
     {
       const Ptype ptype = getPtype(move.move);
       move.costProof = sacrificeCost[ptype] /* *8 */;
