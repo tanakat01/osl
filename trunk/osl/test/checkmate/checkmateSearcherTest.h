@@ -299,8 +299,7 @@ void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
   else
     proofDisProof=searcher.hasCheckmateMove(hState,100000,checkMove);
 
-  if ((proofDisProof != NoCheckMate)
-      && (proofDisProof != CheckMate))
+  if (! isFinal(proofDisProof))
     std::cout << "proof=" <<getProof(proofDisProof)
 	      << ", disProof=" << getDisProof(proofDisProof) << " ";
   if (isFinal(proofDisProof))

@@ -252,12 +252,14 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
       CheckTableUtil::allocateRecord
 	(bestMove->record, table, 
 	 state->getHash().newHashWithMove(bestMove->move), record);
-      if (bestMove->record->proofDisProof 
-	  != CheckHashRecord::initialProofDisProof())
+      if ((bestMove->record->proofDisProof
+	   != CheckHashRecord::initialProofDisProof())
+	  || (bestMove->record->distance <= record->distance)
+	  || (bestMove->record->isVisited))
 	continue; // confluence or something found by using dominance, so perform selection again
     }
 
-    check_assert(bestMove->record);
+    check_assert(bestMove->record && (! bestMove->record->isVisited));
     const ProofDisProof& pdp = bestMove->record->proofDisProof;
     check_assert(! isFinal(pdp));
     check_assert(record->useMaxInsteadOfSum
@@ -431,8 +433,10 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
       CheckTableUtil::allocateRecord
 	(bestMove->record, table, 
 	 state->getHash().newHashWithMove(bestMove->move), record);
-      if (bestMove->record->proofDisProof 
-	  != CheckHashRecord::initialProofDisProof())
+      if ((bestMove->record->proofDisProof 
+	   != CheckHashRecord::initialProofDisProof())
+	  || (bestMove->record->isVisited)
+	  || (bestMove->record->distance <= record->distance))
 	continue; // confluence or something found by using dominance, so perform selection again
     }
 
@@ -447,7 +451,8 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
       CheckMateRecorder::setLeaveReason("limit over");
       return;
     }
-    check_assert(bestMove->record && (! isFinal(bestMove->record->proofDisProof)));
+    check_assert(bestMove->record && (! bestMove->record->isVisited));
+    check_assert(! isFinal(bestMove->record->proofDisProof));
     CheckMateRecorder::setNextMove(&*bestMove);
     const unsigned int nextProofLimit
       = proofLimit-currentProofNumber+childBestProofNumber;
