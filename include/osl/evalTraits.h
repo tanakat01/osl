@@ -51,6 +51,13 @@ namespace osl
     else
       return EvalTraits<WHITE>::betterThan(v1,v2);
   }
+  inline bool notLessThan(Player p, int v1,int v2)
+  {
+    if (p == BLACK)
+      return EvalTraits<BLACK>::notLessThan(v1,v2);
+    else
+      return EvalTraits<WHITE>::notLessThan(v1,v2);
+  }
 
 } // namespace osl
 

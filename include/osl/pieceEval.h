@@ -9,7 +9,7 @@
 #include "osl/evalTraits.h"
 #include "osl/loki.h"
 #include "osl/carray.h"
-#include "osl/bitSimpleState.h"
+#include "osl/simpleBoard.h"
 #include <cassert>
 
 // see also pieceEval.tcc
@@ -154,7 +154,7 @@ namespace osl
   {
     int val;
   public:
-    PieceEval(const BitSimpleState& state);
+    PieceEval(const SimpleBoard& state);
     int getVal() const
     { 
       assert(isEvalValueConsistent(val)); 
@@ -359,17 +359,17 @@ namespace osl
     void addVal(int d) { val+=d; }
     // 駒の増減はなし
     // しかし，promote時は変化
-    void doSimpleMove(const BitSimpleState& state,Position from, Position to, 
+    void doSimpleMove(const SimpleBoard& state,Position from, Position to, 
 		      int promoteMask)
     {
       const Piece p0=state.getPieceOnBoard(from);
       const Piece newPiece=promoteWithMask(p0,promoteMask);
       addVal(ptypeEvalTable.getVal(getPtypeO(newPiece))-ptypeEvalTable.getVal(getPtypeO(p0)));
     }
-    void doDropMove(const BitSimpleState& state,Position to,Ptype ptype)
+    void doDropMove(const SimpleBoard& state,Position to,Ptype ptype)
     {
     }
-    void doCaptureMove(const BitSimpleState& state,Position from, Position to, 
+    void doCaptureMove(const SimpleBoard& state,Position from, Position to, 
 		       Piece target,int promoteMask)
     {
       const Piece p0=state.getPieceOnBoard(from);

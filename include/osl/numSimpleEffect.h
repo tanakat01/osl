@@ -8,7 +8,6 @@
 #include "osl/applyMove.h"
 
 #include <boost/static_assert.hpp>
-#include <iostream>
 
 // Note: no-inline (and no-template-member) functions are moved into numSimpleEffect.tcc
 

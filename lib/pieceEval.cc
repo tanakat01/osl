@@ -1,12 +1,11 @@
 #include "osl/pieceEval.h"
 #include "osl/pieceEval.tcc"
 #include "osl/evalTraits.h"
-#include "osl/bitSimpleState.h"
 #include "osl/numEffectState.h"
 
 osl::PtypeEvalTable const osl::ptypeEvalTable;
 
-osl::PieceEval::PieceEval(const BitSimpleState& state)
+osl::PieceEval::PieceEval(const SimpleBoard& state)
 {
   int ret=0;
   for (int num=0;num<PIECE_SIZE;num++){

@@ -3,6 +3,7 @@
 #include "osl/effectUtil.h"
 #include "osl/effectUtil.tcc"
 #include "osl/numEffectState.h"
+#include <iostream>
 
 namespace osl
 {

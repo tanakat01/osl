@@ -1,6 +1,5 @@
 #ifndef _PIECE_MASK_H
 #define _PIECE_MASK_H
-#include <iostream>
 #include "osl/carray.h"
 
 namespace osl{

@@ -3,7 +3,7 @@
 #include "osl/numEffectState.h"
 #include "osl/numSimpleEffect.tcc"
 #include "osl/doUndoMoveLock.tcc"
-
+#include <iostream>
 namespace osl
 {
   // explicit template instantiation

@@ -9,6 +9,7 @@
 #include "osl/csa.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+#include <iostream>
 #include <fstream>
 
 class PieceEvalTest : public CppUnit::TestFixture 
