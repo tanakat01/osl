@@ -9,7 +9,7 @@ namespace osl
 
 template <osl::Player P>
 bool osl::move_classifier::KingOpenMove<P>::
-isKingOpenMove(const SimpleState& state, Ptype ptype,Position from,Position to)
+isMember(const SimpleState& state, Ptype ptype,Position from,Position to)
 {
     assert(! isOffBoard(from));
     Position kingPosition=state.template getKingPosition<P>();

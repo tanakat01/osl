@@ -49,13 +49,13 @@ void SafeMoveTest::testIsSafe(){
 "+\n"
 ).getInitialState();
     // 王が動くが安全
-    CPPUNIT_ASSERT((SafeMove<BLACK>::isSafeMove(state,KING,newPosition(8,9),newPosition(7,9))));
+    CPPUNIT_ASSERT((SafeMove<BLACK>::isMember(state,KING,newPosition(8,9),newPosition(7,9))));
     // 王が動いて危険
-    CPPUNIT_ASSERT((!SafeMove<BLACK>::isSafeMove(state,KING,newPosition(8,9),newPosition(8,8))));
+    CPPUNIT_ASSERT((!SafeMove<BLACK>::isMember(state,KING,newPosition(8,9),newPosition(8,8))));
     // 龍をblockしている歩が動くが相手の龍を取るので安全
-    CPPUNIT_ASSERT((SafeMove<BLACK>::isSafeMove(state,PAWN,newPosition(8,4),newPosition(8,3))));
+    CPPUNIT_ASSERT((SafeMove<BLACK>::isMember(state,PAWN,newPosition(8,4),newPosition(8,3))));
     // 角をblockしている歩が動いて危険
-    CPPUNIT_ASSERT(!(SafeMove<BLACK>::isSafeMove(state,PAWN,newPosition(7,8),newPosition(7,7))));
+    CPPUNIT_ASSERT(!(SafeMove<BLACK>::isMember(state,PAWN,newPosition(7,8),newPosition(7,7))));
   }
   {
     SimpleState state=CsaString(
@@ -71,7 +71,7 @@ void SafeMoveTest::testIsSafe(){
 "-\n"
 ).getInitialState();
     // 安全
-    CPPUNIT_ASSERT((SafeMove<WHITE>::isSafeMove(state,PAWN,newPosition(4,3),newPosition(4,4))));
+    CPPUNIT_ASSERT((SafeMove<WHITE>::isMember(state,PAWN,newPosition(4,3),newPosition(4,4))));
   }
   {
     SimpleState state=CsaString(
@@ -96,7 +96,7 @@ void SafeMoveTest::testIsSafe(){
 "-\n"
 ).getInitialState();
     // 安全ではない
-    CPPUNIT_ASSERT(!(SafeMove<WHITE>::isSafeMove(state,SILVER,newPosition(3,1),newPosition(2,2))));
+    CPPUNIT_ASSERT(!(SafeMove<WHITE>::isMember(state,SILVER,newPosition(3,1),newPosition(2,2))));
   }
 }
 template<typename State> 
@@ -126,16 +126,16 @@ static void testMoveFile(const std::string& fileName){
       if(!isOnBoard(getFrom(move))) continue;
       if(turn==BLACK)
 	CPPUNIT_ASSERT(isSafeMove(state,move) ==
-			     (SafeMove<BLACK>::isSafeMove(state,getPtype(move),getFrom(move),getTo(move))) ||
+			     (SafeMove<BLACK>::isMember(state,getPtype(move),getFrom(move),getTo(move))) ||
 		       (std::cout << state << std::endl << move << std::endl,0));
       else
 	CPPUNIT_ASSERT(isSafeMove(state,move) ==
-			     (SafeMove<WHITE>::isSafeMove(state,getPtype(move),getFrom(move),getTo(move))) ||
+			     (SafeMove<WHITE>::isMember(state,getPtype(move),getFrom(move),getTo(move))) ||
 		       (std::cout << state << std::endl << move << std::endl
 			<< isSafeMove(state,move) << std::endl 
 
 
-			<< (SafeMove<WHITE>::isSafeMove(state,getPtype(move),getFrom(move),getTo(move))) << std::endl ,0));
+			<< (SafeMove<WHITE>::isMember(state,getPtype(move),getFrom(move),getTo(move))) << std::endl ,0));
     }
     state.doMove(moves[i]);
   }

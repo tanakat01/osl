@@ -31,17 +31,17 @@ namespace osl
 	assert(p == P);
 	typedef move_classifier::Check<P> check_t;
 	if(check_t::isDirectCheck(state,ptype,to) ||
-	   move_classifier::Check<P>::isOpenCheck(state,ptype,from,to))
+	   move_classifier::OpenCheck<P>::isMember(state,ptype,from,to))
 	  action.simpleMove(from,to,ptype,isPromote,P);
       }
       void unknownMove(Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p){
-	if(move_classifier::Check<P>::isDirectCheck(state,ptype,to) ||
-	   move_classifier::Check<P>::isOpenCheck(state,ptype,from,to))
+	if(move_classifier::DirectCheck<P>::isMember(state,ptype,to) ||
+	   move_classifier::OpenCheck<P>::isMember(state,ptype,from,to))
 	  action.unknownMove(from,to,p1,ptype,isPromote,P);
       }
       void dropMove(Position to,Ptype ptype,Player p){
 	assert(p == P);
-	if(move_classifier::Check<P>::isDirectCheck(state,ptype,to))
+	if(move_classifier::DirectCheck<P>::isMember(state,ptype,to))
 	  action.dropMove(to,ptype,P);
       }
     };

@@ -21,12 +21,13 @@ namespace osl
     template <Player P>
     struct KingOpenMove
     {
-      static bool isKingOpenMove(const SimpleState& state, 
-				 Ptype ptype,Position from,Position to);
+      static bool isMember(const SimpleState& state, 
+			   Ptype ptype,Position from,Position to);
     };
-  }
-}
+  } // namespace move_classifier
+} // namespace osl
 #endif /* _MOVE_CLASSIFIER_NOT_KING_OPEN_MOVE_H */
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
