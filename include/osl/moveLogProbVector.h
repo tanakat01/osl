@@ -29,32 +29,6 @@ namespace osl{
   };
   std::ostream& operator<<(std::ostream& os,MoveLogProbVector const& mv);
 
-  template<class State,typename LimitPolicy>
-  class LimitAction{
-    MoveLogProbVector& moves;
-    int limit;
-  public:
-    LimitAction(MoveLogProbVector& m,int limit):moves(m),limit(limit){}
-    // 
-    void add(State& state,Move move){
-      int moveLimit=LimitPolicy::computeProb(state,move);
-      if( limit<moveLimit ) return; 
-      moves.add(move,moveLimit);
-    }
-    /** コマをとらないMove */
-    void doSimpleMove(State& state,Position from,Position to,Ptype ptype, bool isPromote,Player p){
-      add(state,newMove(from,to,ptype,PTYPE_EMPTY,isPromote,p));
-    }
-    /** コマを取る(かもしれない?)Move */
-    void doUnknownMove(State& state,Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p){
-      add(state,newMove(from,to,ptype,getPtype(p1),isPromote,p));
-    }
-    /** コマを打つMove */
-    void doPutMove(State& state,Position to,Ptype ptype,Player p){
-      add(state,newPut(to,ptype,p));
-    }
-  };
-
 } 
 #endif // _MOVE_LOG_PROB_VECTOR_H
 // ;;; Local Variables:
