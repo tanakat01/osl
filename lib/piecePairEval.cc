@@ -47,7 +47,7 @@ void osl::PiecePairEvalTable::writeInTextFile(const char *filename) const
 #endif
 }
 
-bool osl::PiecePairEvalTable::loadFromTextFile(const char *filename) const
+bool osl::PiecePairEvalTable::loadFromTextFile(const char *filename, int sameOwnerPairBonus) const
 {
   int absMax = 0;
   double average = 0;
@@ -117,6 +117,60 @@ bool osl::PiecePairEvalTable::loadFromTextFile(const char *filename) const
 	values[i] -= 1;
     }
   }
+  if (! sameOwnerPairBonus)
+    return true;
+
+  std::cerr << "adjusting weights by " << sameOwnerPairBonus  << "\n";
+  for (int x=1; x<=9; ++x)
+  {
+    for (int y=1; y<=9; ++y)
+    {
+      const Position pos1 = newPosition(x,y);
+      for (int x2=x; x2<=9; ++x2)
+      {
+	for (int y2=y; y2<=9; ++y2)
+	{
+	  const Position pos2 = newPosition(x2,y2);
+	  for (int p1=PPAWN; p1<=PTYPE_MAX; ++p1)
+	  {
+	    Ptype ptype1=static_cast<Ptype>(p1);
+	    for (int p2=PPAWN; p2<=PTYPE_MAX; ++p2)
+	    {
+	      Ptype ptype2=static_cast<Ptype>(p2);
+	      const unsigned int b1 = PiecePairEvalTable::indexOf(BLACK,pos1,ptype1);
+	      const unsigned int b2 = PiecePairEvalTable::indexOf(BLACK,pos2,ptype2);
+	      values[indexOf(b1,b2)] += sameOwnerPairBonus;
+	      values[indexOf(b2,b1)] += sameOwnerPairBonus;
+	      
+	      const unsigned int w1 = PiecePairEvalTable::indexOf(WHITE,pos1,ptype1);
+	      const unsigned int w2 = PiecePairEvalTable::indexOf(WHITE,pos2,ptype2);
+	      values[indexOf(w1,w2)] += -sameOwnerPairBonus;
+	      values[indexOf(w2,w1)] += -sameOwnerPairBonus;
+	    } // p2
+	  } // p1
+	} // y2
+      } // x2
+      for (int p1=PPAWN; p1<=PTYPE_MAX; ++p1)
+      {
+	Ptype ptype1=static_cast<Ptype>(p1);
+	for (int p2=PPAWN; p2<=PTYPE_MAX; ++p2)
+	{
+	  Ptype ptype2=static_cast<Ptype>(p2);
+	  const unsigned int b1 = PiecePairEvalTable::indexOf(BLACK,pos1,ptype1);
+	  const unsigned int b2 = PiecePairEvalTable::indexOf(BLACK,OFFBOARD,ptype2);
+	  values[indexOf(b1,b2)] += sameOwnerPairBonus;
+	  values[indexOf(b2,b1)] += sameOwnerPairBonus;
+
+	  const unsigned int w1 = PiecePairEvalTable::indexOf(WHITE,pos1,ptype1);
+	  const unsigned int w2 = PiecePairEvalTable::indexOf(WHITE,OFFBOARD,ptype2);
+	  values[indexOf(w1,w2)] += -sameOwnerPairBonus;
+	  values[indexOf(w2,w1)] += -sameOwnerPairBonus;
+	} // p2
+      } // p1
+      
+    } // y1
+  } // x1
+  
   return true;
 }
 

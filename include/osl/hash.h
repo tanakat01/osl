@@ -135,7 +135,10 @@ namespace osl{
   public:
     // move methods
     void doSimpleMove(Position from, Position to, int promoteMask){
-      PtypeO newPtypeo = modifyHashSimpleMove(from,to,promoteMask);
+#ifndef NDEBUG
+      PtypeO newPtypeo = 
+#endif
+	modifyHashSimpleMove(from,to,promoteMask);
       State::doSimpleMove(from,to,promoteMask);
       assert(newPtypeo==getPtypeO(getPieceAt(to)));
     }

@@ -9,6 +9,8 @@
 #include "osl/bitSimpleState.h"
 #include <iostream>
 #include <iomanip>
+#include <cstdlib>
+#include <unistd.h>
 
 using namespace osl;
 
