@@ -200,6 +200,11 @@ namespace osl {
     return static_cast<int>(pos) > static_cast<int>(newPosition(9,6));
     
   }
+
+  inline bool canPromotePosition(Player player,Position pos){
+    if(player==BLACK) return canPromotePosition<BLACK>(pos);
+    else return canPromotePosition<WHITE>(pos);
+  }
   
   std::ostream& operator<<(std::ostream&,const Offset);
   std::ostream& operator<<(std::ostream&,const Position);
