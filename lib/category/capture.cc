@@ -8,9 +8,9 @@ namespace osl
 {
   namespace category
   {
-    DEF_CATEGORY_TABLE(PieceValueTable, ContinueCapture);
+    DEF_CATEGORY_TABLE_IP(PieceValueTable, ContinueCapture);
     template <osl::Ptype PTYPE> 
-    DEF_CATEGORY_TABLE(PieceValueTable, Capture<PTYPE>);
+    DEF_CATEGORY_TABLE_IP(PieceValueTable, Capture<PTYPE>);
   }
 }
 

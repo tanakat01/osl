@@ -30,6 +30,17 @@ ProbTable()
 }
 
 template <size_t IndexMax>
+osl::category::ProbTable<IndexMax>::
+~ProbTable()
+{
+  for (size_t i=0; i<indexMax(); ++i)
+  {
+    if (prob[i] == 0)
+      std::cerr << i << " th elem was 0 in " << filename << "\n";
+  }
+}
+
+template <size_t IndexMax>
 void osl::category::ProbTable<IndexMax>::
 interpolate()
 {
@@ -47,6 +58,9 @@ template <size_t IndexMax>
 void osl::category::ProbTable<IndexMax>::
 init(const char *filename)
 {
+  strncpy(this->filename, filename, 128);
+  this->filename[127] = '\0';
+
   std::cerr << "loading " << filename << "\n";
   min = CategoryTraits::maxProb();
   size_t i=0;
@@ -84,12 +98,6 @@ init(const char *filename)
     if (val)
       min = std::min(min, val);
     prob[i] = val;
-  }
-  interpolate();
-  for (size_t i=0; i<indexMax(); ++i)
-  {
-    if (prob[i] == 0)
-      std::cerr << i << " th elem is 0 in " << filename << "\n";
   }
   goto close;
 error:

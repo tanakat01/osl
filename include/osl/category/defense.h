@@ -15,7 +15,7 @@ namespace osl
      */
     struct AddSupport : public TableProbabilityCategory
     {
-      static PtypePtypeProbTable probTable;
+      static Interpolator<PtypePtypeProbTable> probTable;
       static const char *getName() { return "AddSupport"; }
       struct Test;
       static std::pair<bool,size_t> 
@@ -30,7 +30,7 @@ namespace osl
      */
     struct AddEffectToLastEffect : public StandardProbabilityCategory
     {
-      static PieceValueTable probTable;
+      static Interpolator<PieceValueTable> probTable;
       static const char *getName() { return "AddEffectToLastEffect"; }
       struct CheckEffect;
       static bool isInCategory(const CategoryEnv& env, Move move);
@@ -41,7 +41,7 @@ namespace osl
      */
     struct AntiPromotion : public StandardProbabilityCategory
     {
-      static PieceValueTable probTable; // 650; 
+      static Interpolator<PieceValueTable> probTable; // 650; 
       static const char *getName() { return "AntiPromotion"; }
       struct Test;
       static bool isInCategory(const CategoryEnv& env, Move move);

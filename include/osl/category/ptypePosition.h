@@ -34,7 +34,7 @@ namespace osl
      */
     struct PtypePosition : public TableProbabilityCategory
     {
-      static PtypePositionTable probTable;
+      static Interpolator<PtypePositionTable> probTable;
       static const char *getName() { return "PtypePosition"; }
       static const bool firstMatchOnly = true;
       static size_t getIndex(const CategoryEnv&, Move m)

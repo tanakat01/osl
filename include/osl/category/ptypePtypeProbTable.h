@@ -28,6 +28,29 @@ namespace osl
       }
       void interpolate();
     };
+    /**
+     * 両取り対応確率表
+     */
+    class PtypePtype2ProbTable : public ProbTable<2*16*2*16*16*PieceValueTableLength>
+    {
+      typedef ProbTable<2*16*2*16*16*PieceValueTableLength> base_t;
+    public:
+      PtypePtype2ProbTable(const char *h, const char *n);
+      static size_t getIndex(Ptype targetPtype0,
+			     Ptype targetPtype1,
+			     bool targetHasSupport[2],
+			     Ptype attackerPtype,
+			     int pieceValue)
+      {
+	// 掛算の順番変更? 但し interpolate は複雑になる
+	return ((((targetHasSupport[0] * 16 + targetPtype0)*2*16
+		  + (targetHasSupport[1] * 16 + targetPtype1))
+		 * 16 + attackerPtype)
+		*PieceValueTable::indexMax() 
+		+ PieceValueTable::getIndex(pieceValue));
+      }
+      void interpolate();
+    };
 
     /**
      * escape で使う表

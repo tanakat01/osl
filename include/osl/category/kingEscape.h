@@ -18,7 +18,7 @@ namespace osl
      */
     struct KingEscape : public StandardProbabilityCategory
     {
-      static PieceValueTable probTable;
+      static Interpolator<PieceValueTable> probTable;
       static const char *getName() { return "KingEscape"; }
       static const bool isKingEscape = true;
       static void generate(const CategoryEnv& env, MoveVector& out)
@@ -60,7 +60,7 @@ namespace osl
      */
     struct DirectDefenseToKing8 : public StandardProbabilityCategory
     {
-      static PieceValueTable probTable; // { return 800; }
+      static Interpolator<PieceValueTable> probTable; // { return 800; }
       static const char *getName() { return "DirectDefenseToKing8"; }
     public:
       static bool isInCategory(const CategoryEnv& env, Move move)

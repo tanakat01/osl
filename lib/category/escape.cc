@@ -12,9 +12,9 @@ namespace osl
 {
   namespace category
   {
-    DEF_CATEGORY_TABLE(PtypePtypeProbTable, ImmediateEscape);
-    template <Ptype PTYPE> 
-    DEF_CATEGORY_TABLE(PtypeValueTable, Escape<PTYPE>);
+    DEF_CATEGORY_TABLE_IP(PtypePtypeProbTable, ImmediateEscape);
+    template <Ptype PTYPE>
+    DEF_CATEGORY_TABLE_IP(PtypeValueTable, Escape<PTYPE>);
   }
 }
 

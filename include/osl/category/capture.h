@@ -20,7 +20,7 @@ namespace osl
     template <Ptype PTYPE>
     struct Capture : public StandardProbabilityCategory
     {
-      static PieceValueTable probTable;
+      static Interpolator<PieceValueTable> probTable;
       BOOST_STATIC_ASSERT(PtypeTraits<PTYPE>::isBasic);	// ºÍ»¥§≠
       static const char *getName();
       static bool isInCategory(const CategoryEnv& env, Move move)
@@ -36,7 +36,7 @@ namespace osl
      */
     struct ContinueCapture : public StandardProbabilityCategory
     {
-      static PieceValueTable probTable;
+      static Interpolator<PieceValueTable> probTable;
       static const char *getName() { return "ContinueCapture"; }
       static bool isEffective(const CategoryEnv& env)
       {

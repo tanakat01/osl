@@ -36,7 +36,7 @@ namespace osl
     struct Escape : public TableProbabilityCategory
     {
       BOOST_STATIC_ASSERT(PtypeTraits<PTYPE>::isBasic);	// ºÍ»¥§≠
-      static PtypeValueTable probTable;
+      static Interpolator<PtypeValueTable> probTable;
       static const char *getName();
       static std::pair<bool,size_t> 
       getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
@@ -71,7 +71,7 @@ namespace osl
      */
     struct ImmediateEscape : public TableProbabilityCategory
     {
-      static PtypePtypeProbTable probTable;
+      static Interpolator<PtypePtypeProbTable> probTable;
       static const char *getName() { return "Escape!"; }
       static std::pair<bool,size_t> 
       getIndexIf(const CategoryEnv& env, Move move, int pieceValue)

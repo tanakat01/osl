@@ -9,7 +9,7 @@ namespace osl
 {
   namespace category
   {
-    DEF_CATEGORY_TABLE(PtypePositionTable, PtypePosition);
+    DEF_CATEGORY_TABLE_IP(PtypePositionTable, PtypePosition);
   }
 }
 

@@ -66,7 +66,7 @@ OBJS = 	\
 	$(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
 	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
 	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS)) \
-	stat/histogram.o
+	$(patsubst %.o,stat/%.o,$(STAT_OBJS))
 
 MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \
 	pieceOnBoard.o capture.o addEffectWithoutEffect.o
@@ -83,14 +83,17 @@ CHECKMATE_OBJS = \
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
 	probOfEachCategory.o mate.o defense.o probTable.o kingEscape.o \
-	pawn.o silver.o fullWidth.o
+	pawn.o silver.o fullWidth.o ptypePtypeProbTable.o
+STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \
+	preconditioner.o matrixMultiplier.o sparseRegressionMultiplier.o \
+	twoDimensionalStatistics.o histogram.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
 -include $(patsubst %.cc,.deps/%.d,$(SRCS))
 
 phony-mkdir:
-	-mkdir effect_action move_generator effecrecord search checkmate category stat record > /dev/null 2>&1 
+	-mkdir effect_action move_generator search checkmate category stat record > /dev/null 2>&1 
 
 
 libosl.a : $(OBJS)
