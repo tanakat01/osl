@@ -7,6 +7,8 @@
 #include <sys/resource.h>
 #endif
 #include <sys/time.h>
+#include <iostream>
+#include <cassert>
 namespace osl
 {
   struct PerfMon
