@@ -70,7 +70,7 @@ namespace osl
        * @return cut できるか
        */
       template <Player P, bool allowCut>
-      bool examineMoves(const MoveVector& moves, int& alpha, 
+      bool examineMoves(int& curVal, const MoveVector& moves, int& alpha, 
 			int beta, int depth, eval_t ev);
 
       /**

@@ -35,6 +35,7 @@ computeBestMoveIteratively(int limit, Move lastMove, const int step,
   int limitIterative=initialLimit;
   while (limitIterative < limit)
   {
+    std::cerr << "iteration " << limitIterative << "\n";
     const Move bestMove = computeBestMove(limitIterative,lastMove);
 #if USE_CHECKMATE
     recorder.checkMateStatus(checkmateSearcher.black().getTotalNodeCount());
