@@ -52,7 +52,7 @@ namespace osl
        * コンストラクタ
        */
       DfpnNtesukiNopassSearcher(State& state, unsigned int nodeLimit, bool verbose, int maxPass = PdNtesukiRecord::SIZE)
-	: state(state), nodeLimit(nodeLimit), verbose(verbose), maxPass(maxPass), passCount (0),
+	: state(state), nodeCount(0), nodeLimit(nodeLimit), verbose(verbose), maxPass(maxPass), passCount (0),
 	  path(state.getTurn()), table(nodeLimit, verbose)
       {
       }

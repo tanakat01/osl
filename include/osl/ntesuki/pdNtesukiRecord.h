@@ -19,6 +19,10 @@ namespace osl
     public:
       static const unsigned int SIZE = 5;
 
+      /* ----------------------------------------------------------------------
+       * Visit Lock 関係開始
+       * ----------------------------------------------------------------------
+       */
       class VisitLock
       {
 	PdNtesukiRecord* record;
@@ -99,8 +103,13 @@ namespace osl
 	}
       };
 
+      /* ----------------------------------------------------------------------
+       * Visit Lock 関係終
+       * ----------------------------------------------------------------------
+       */
     private:
       CArray<PdNtesukiResult, SIZE> elements;
+      CArray<PdNtesukiResult, SIZE> notloopVal;
       bool visited;
 
     public:
@@ -116,15 +125,27 @@ namespace osl
 	return elements[i];
       }
 
+      PdNtesukiResult& notloop(int i)
+      {
+	return notloopVal[i];
+      }
+
+      PdNtesukiResult notloop(int i) const
+      {
+	return notloopVal[i];
+      }
+
       bool isVisited() const { return visited; }
+
       void setVisited()
       {
 	check_assert (!visited);
 	visited = true;
       }
+
       void resetVisited()
       {
-	//check_assert (visited);
+	check_assert (visited);
 	visited = false;
       }
 
