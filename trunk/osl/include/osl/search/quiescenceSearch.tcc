@@ -693,26 +693,25 @@ searchMain(QuiescenceRecord *record,
   assert(EvalTraits<P>::betterThan(beta, cur_val));
 #ifndef DONT_USE_CHECKMATE
   // しょうがないので詰将棋 (シミュレーションのみ) を呼ぶ
+  if (! has_record)
   {
+    assert(! record);
     Move checkmate_move=Move::INVALID();
     AttackOracleAges oracle_age_dummy;
     const bool win_found 	// TODO: last move のみとどちらが良い?
       = state.isWinningState<P>
-      (0, checkmate_move,
-       (has_record ? record->attack_oracle : oracle_age_dummy));
+      (0, checkmate_move, oracle_age_dummy);
     if (win_found)
     {
       const int result = base_t::winByCheckmate(P);
       assert(checkmate_move.isValid());
-      if (! has_record)
+      record = qallocate(table, state.state(), 0);
+      if (record)
       {
-	record = qallocate(table, state.state(), 0);
-	if (record)
-	  assert(! record->isVisited());
-      }
-      if (has_record || record)
+	assert(! record->isVisited());
 	record->setLowerBound(QSearchTraits::CheckmateSpecialDepth, 
 			      result, checkmate_move);
+      }
       return result;
     }
   }
