@@ -15,11 +15,7 @@ namespace osl
     template<class State>
     CompositEval(State const& state);
 
-#ifdef DEBUG
     static int pieceBias;
-#else
-    static const int pieceBias=16;
-#endif
     static int composeValue(int val, int valPair)
     {
       const int result = val*pieceBias + valPair;

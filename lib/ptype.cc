@@ -1,4 +1,6 @@
 #include "osl/ptype.h"
+#include <iostream>
+
 namespace osl{
 
   PtypeTable ptypeTable;
@@ -48,9 +50,9 @@ void osl::PtypeTable::init(){
   initPtype<SILVER>(); 
   initPtype<BISHOP>(); 
   initPtype<ROOK>(); 
-  memset(effectTable,0,sizeof(effectTable));
-  memset(effectTableNotLongU,0,sizeof(effectTableNotLongU));
-  memset(shortMoveMask,0,sizeof(shortMoveMask));
+  memset(&effectTable[0][0],0,sizeof(effectTable));
+  memset(&effectTableNotLongU[0][0],0,sizeof(effectTableNotLongU));
+  memset(&shortMoveMask[0][0],0,sizeof(shortMoveMask));
   //    std::cout << "moveMasks[ROOK]=" << moveMasks[ROOK] << std::endl;
   for(int ptype=PTYPE_MIN;ptype<=PTYPE_MAX;ptype++){
     for(int dir=DIRECTION_MIN;dir<=DIRECTION_MAX;dir++){

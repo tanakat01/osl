@@ -3,6 +3,7 @@
 #include "osl/kanjiPrint.h"
 #include "osl/bitSimpleState.h"
 #include "osl/ptype.h"
+#include <iostream>
 #include <map>
 
 osl::KanjiPrint::

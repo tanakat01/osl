@@ -1,4 +1,5 @@
 #include "osl/moveLogProbVector.h"
+#include <iostream>
 
 namespace osl{
   std::ostream& operator<<(std::ostream& os,MoveLogProbVector const& mv){

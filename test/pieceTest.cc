@@ -1,5 +1,6 @@
 #include "osl/piece.h"
 #include <iomanip>
+#include <iostream>
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
