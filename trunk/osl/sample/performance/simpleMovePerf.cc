@@ -7,13 +7,17 @@
 #include "osl/csaString.h"
 #include "osl/bitSimpleState.h"
 #include "osl/numSimpleEffect.h"
+#if 0
 #include "osl/numSimpleEffect.tcc"
+#endif
 #include "osl/numEffectState.h"
 #include "osl/evalHashEffectState.h"
 
 #include "osl/player.h"
 #include "osl/generateAllMoves.h"
+#if 0
 #include "osl/generateAllMoves.tcc"
+#endif
 #include "osl/applyMove.h"
 #include "osl/storeMoveAction.h"
 #include "osl/doUndoMoveLock.h"
@@ -250,7 +254,7 @@ int main(int argc,char **argv){
     
     if(directMode){
       std::cerr << "directMode" << std::endl;
-      nextMovesDirect<BLACK,EvalHashEffectState,false>(eState,0);
+      //nextMovesDirect<BLACK,EvalHashEffectState,false>(eState,0);
     }
     else{
       nextMoves<BLACK,EvalHashEffectState,false>(eState,0);
@@ -263,7 +267,7 @@ int main(int argc,char **argv){
     
     if(directMode){
       std::cerr << "directMode" << std::endl;
-      nextMovesDirect<BLACK,HashEffectState,false>(hState,0);
+      // nextMovesDirect<BLACK,HashEffectState,false>(hState,0);
     }
     else{
       nextMoves<BLACK,HashEffectState,false>(hState,0);
@@ -275,7 +279,7 @@ int main(int argc,char **argv){
     
     if(directMode){
       std::cerr << "directMode" << std::endl;
-      nextMovesDirect<BLACK,NumEffectState,false>(neState,0);
+      // nextMovesDirect<BLACK,NumEffectState,false>(neState,0);
     }
     else{
       nextMoves<BLACK,NumEffectState,false>(neState,0);
@@ -288,11 +292,11 @@ int main(int argc,char **argv){
     if (lockMode)
     {
       std::cerr << "lockMode" << std::endl;
-      nextMovesDirectLock<BLACK>(state,0);
+     // nextMovesDirectLock<BLACK>(state,0);
     }
     else
     {
-      nextMovesDirect<BLACK,BitSimpleState,false>(state,0);
+      // nextMovesDirect<BLACK,BitSimpleState,false>(state,0);
     }
   }
   else
