@@ -18,7 +18,12 @@ namespace osl
       const State& state;
       OrigAction & action;
     public:
-      SafeFilter(const State& s, OrigAction & action) : state(s), action(action) {}
+      SafeFilter(const State& s, OrigAction & action) 
+	: state(s), action(action) {
+	assert(!state.template 
+	       hasEffectBy<PlayerTraits<P>::opponent>(state.template
+						      getKingPosition<P>()));
+      }
       inline bool isSafeMove(Ptype ptype,Position from,Position to){
 	if(ptype==KING){
 	  if(!state.template hasEffectBy<PlayerTraits<P>::opponent>(to)) return true;

@@ -39,6 +39,7 @@ class effectTest : public CppUnit::TestFixture {
    * hasEffect系
    */
   CPPUNIT_TEST( testHasEffectBy );
+  CPPUNIT_TEST( testHasEffectByWithRemove );
   CPPUNIT_TEST( testHasEffectNotBy );
   CPPUNIT_TEST( testHasMultipleEffectBy );
   CPPUNIT_TEST( testHasEffectPiece );
@@ -63,6 +64,7 @@ class effectTest : public CppUnit::TestFixture {
   void testForSortedEffect();
 
   void testHasEffectBy();
+  void testHasEffectByWithRemove();
   void testHasEffectNotBy();
   void testHasMultipleEffectBy();
   void testHasEffectPiece();
@@ -232,6 +234,67 @@ void effectTest::testHasEffectBy(){
   CPPUNIT_ASSERT( (eState.hasEffectBy(BLACK,newPosition(9,5))));
   // 9-8 には後手の利きがない
   CPPUNIT_ASSERT( !(eState.hasEffectBy(BLACK,newPosition(9,8))));
+}
+
+void effectTest::testHasEffectByWithRemove(){
+  {
+    PawnMaskState state1(CsaString(
+"P1-KY+RY *  *  *  *  *  * -KY\n"
+"P2 *  *  *  * +UM * +NK *  * \n"
+"P3-FU-OU-GI-FU-FU-FU *  * -FU\n"
+"P4 *  * -FU *  *  *  *  *  * \n"
+"P5 *  *  *  * +KA *  *  *  * \n"
+"P6 *  *  *  *  *  *  *  *  * \n"
+"P7+FU * +FU+FU+FU+FU+FU * +FU\n"
+"P8 *  * -NK * +OU *  *  *  * \n"
+"P9+KY+KE * -HI * +KI+GI * +KY\n"
+"P-00FU\n"
+"P+00FU\n"
+"P+00FU\n"
+"P-00FU\n"
+"P-00FU\n"
+"P+00KE\n"
+"P-00GI\n"
+"P-00GI\n"
+"P+00KI\n"
+"P-00KI\n"
+"P-00KI\n"
+"-\n"
+).getInitialState());
+    state_t::simple_state_t sState(state1);
+    // 8-4 には8-3を取り除くと先手の利きがある．
+    CPPUNIT_ASSERT( (sState.template 
+		     hasEffectByWithRemove<BLACK>(newPosition(8,4),newPosition(8,3))));
+    // 8-9 には8-3を取り除くと先手の利きがある．
+    CPPUNIT_ASSERT( (sState.template 
+		     hasEffectByWithRemove<BLACK>(newPosition(8,9),newPosition(8,3))));
+  }
+  {
+    PawnMaskState state1(CsaString(
+"P1-KY-KE+GI+KA *  * +RY * -KY\n"
+"P2 *  * -OU * -KI * +NK *  * \n"
+"P3-FU * -GI-FU-FU-FU *  * -FU\n"
+"P4 *  * -FU *  *  *  *  *  * \n"
+"P5 *  *  *  * +KA *  *  *  * \n"
+"P6 *  *  *  *  *  *  *  *  * \n"
+"P7+FU * +FU+FU+FU+FU+FU * +FU\n"
+"P8 *  * -NK * +OU *  *  *  * \n"
+"P9+KY+KE * -HI * +KI+GI * +KY\n"
+"P+00FU\n"
+"P+00FU\n"
+"P+00FU\n"
+"P-00FU\n"
+"P-00FU\n"
+"P-00GI\n"
+"P-00KI\n"
+"P-00KI\n"
+"-\n"
+).getInitialState());
+    state_t::simple_state_t sState(state1);
+    // 8-3 には7-2を取り除くと先手の利きがある．
+    CPPUNIT_ASSERT( (sState.template 
+		     hasEffectByWithRemove<BLACK>(newPosition(8,3),newPosition(7,2))));
+  }
 }
 
 void effectTest::testHasEffectNotBy(){

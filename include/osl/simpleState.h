@@ -435,7 +435,7 @@ namespace osl
 	return hasEffectBy<WHITE>(pos)!=PIECE_EMPTY;
     }
     /**
-     *
+     * 
      */
     template<Player P>
     bool hasEffectByWithRemove(Position target,Position removed) const;
@@ -740,7 +740,7 @@ namespace osl
 	  Offset offset=effectOffset(effect);
 	  Position pos2=pos1+offset;
 	  do{
-	    if(!isEmpty(getPieceAt(pos2)) || positionCheck(pos2)) goto retry;
+	    if(!isEmpty(getPieceAt(pos2)) && !positionCheck(pos2)) goto retry;
 	    pos2+=offset;
 	  } while(pos2!=pos);
 	  action.template doAction<P>(p,pos);

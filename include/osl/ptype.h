@@ -363,6 +363,7 @@ namespace osl{
   template<Ptype T>
   struct PtypeFuns{
     static const unsigned int indexNum=(PtypeTraits<T>::indexMin >> 5);
+    static const bool hasLongMove=(indexNum==1);
     static const unsigned int indexMask=PtypeFunsSub<T,PtypeTraits<T>::isBasic>::indexMask;
     static const Ptype promotePtype=PtypeFunsSub<T,PtypeTraits<T>::canPromote>::promotePtype;
   };

@@ -4,16 +4,9 @@
 #include "osl/board.h"
 #include "osl/carray.h"
 #include "osl/carray2d.h"
+#include "osl/nearMask.h"
 
 namespace osl{
-  /**
-   * board baseとpiece baseの2種類が考えられる
-   * 折衷案が良い？
-   * 10近傍について canMoveTo 10 ビット, canPutTo 10 ビット とってみる
-   * ptypeとoffsetに関して tableを作る
-   */
-  typedef unsigned int NearMask;
-   
   /**
    * 利きをつける手を生成するためのテーブル．
    * 

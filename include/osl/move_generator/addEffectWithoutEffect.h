@@ -324,26 +324,6 @@ namespace osl
       BOOST_STATIC_ASSERT(sizeof(typename State::simple_board_t));
     public:
       /**
-       * あるマスに,利きをつけようとする場合に, 10近傍の状態を返す
-       * @param P(template) - 攻撃側のプレイヤー
-       * @param Dir(template) - この向きの利きをつける場合のマス
-       * @param state - 盤面を表す
-       * @param target - 利きをつけられるマス
-       * @return 下位16ビット(中の10ビット)は空白または敵駒の時に1,それ以外で0
-       * 上位16ビット(中の10ビット) は空白の時に1, それ以外で0
-       */
-      template<Player P,Direction Dir>
-      static NearMask getNearMask(State const& state,Position target){
-	/** 攻撃する側のマス */
-	Position pos=target-DirectionPlayerTraits<Dir,P>::offset;
-	Piece p=state.getPieceAt(pos);
-	if(canMoveOn<P>(p)){
-	  if(isEmpty(p)) return 0x10001<<static_cast<int>(Dir);
-	  return 1<<static_cast<int>(Dir);
-	}
-	return 0;
-      }
-      /**
        * 足の短い駒による利きの生成
        * @param P(template) - 攻撃側のプレイヤー
        * @param T(template) - Ptype T およびpromoteした駒による利きの生成
@@ -404,20 +384,7 @@ namespace osl
        */
       template<Player P>
       static void generateMoves(const State& state,Position target,Action& action){
-	NearMask nearMask;
-	/**
-	 * 10近傍の駒の状態をチェック
-	 */
-	nearMask=getNearMask<P,U>(state,target);
-	nearMask|=getNearMask<P,UL>(state,target);
-	nearMask|=getNearMask<P,UR>(state,target);
-	nearMask|=getNearMask<P,L>(state,target);
-	nearMask|=getNearMask<P,R>(state,target);
-	nearMask|=getNearMask<P,DL>(state,target);
-	nearMask|=getNearMask<P,D>(state,target);
-	nearMask|=getNearMask<P,DR>(state,target);
-	nearMask|=getNearMask<P,UUL>(state,target);
-	nearMask|=getNearMask<P,UUR>(state,target);
+	NearMask nearMask=getNearMask<State,P>(state,target);
 	/* 各種類によるmove */
 	generateMovesByPtype<P,PAWN>(state,target,action,nearMask);
 	generateMovesByPtypeLong<P,LANCE>(state,target,action,nearMask);
