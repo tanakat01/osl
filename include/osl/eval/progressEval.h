@@ -43,24 +43,23 @@ namespace osl
       }
 
       static int composeValue(int value_opening, int value_endgame, 
-			      int progress16)
+			      Progress16 progress16)
       {
-	assert(progress16 >= 0);
-	assert(progress16 < 16);
+	assert(progress16.isValid());
 	assert(value_opening % 2 == 0);
 	assert(value_endgame % 2 == 0);
-	const int result = value_opening*(16-progress16)
-	  + value_endgame*progress16;
+	const int result = value_opening*(16-progress16.value())
+	  + value_endgame*progress16.value();
 	assert(result % 2 == 0);
 	return result;
       }
-      int progress16() const { return current_progress.progress16(); }
+      Progress16 progress16() const { return current_progress.progress16(); }
       int value() const
       {
 	return composeValue(opening_eval.value(), endgame_eval.value(), 
 			    progress16()); 
       }
-      static void setValues(const SimpleState&, int progress16,
+      static void setValues(const SimpleState&, Progress16 progress16,
 			    container::PieceValues&);
       static void setValues(const SimpleState& s, container::PieceValues& o);
 
@@ -90,13 +89,14 @@ namespace osl
       {
 	assert(endgame_eval_t::infty() <= opening_eval_t::infty());
 	// ½øÈ×¤ò»ÈÍÑ
-	return composeValue(opening_eval_t::infty(), 0, 0);
+	return composeValue(opening_eval_t::infty(), 0, Progress16(0));
       }
 
       static int captureValue(PtypeO ptypeO)
       {
 	// ½øÈ×¤ò»ÈÍÑ
-	return composeValue(opening_eval_t::captureValue(ptypeO), 0, 0);
+	return composeValue(opening_eval_t::captureValue(ptypeO), 0, 
+			    Progress16(0));
       }
     };
 

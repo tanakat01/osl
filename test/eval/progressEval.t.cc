@@ -41,7 +41,7 @@ void ProgressEvalTest::testBeginning()
 			       "P-00FU\n" // 評価値を0にしない工夫
 			       "+\n").getInitialState());
   ProgressEval eval(state);
-  CPPUNIT_ASSERT_EQUAL(0, eval.progress16());
+  CPPUNIT_ASSERT_EQUAL(0, eval.progress16().value());
   ProgressEval::opening_eval_t opening(state);
   CPPUNIT_ASSERT_EQUAL(opening.value()*16, eval.value());
 }

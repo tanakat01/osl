@@ -3,6 +3,7 @@
 #ifndef PROGRESS_EFFECT5X3_H
 #define PROGRESS_EFFECT5X3_H
 
+#include "osl/progress/progress16.h"
 #include "osl/state/numEffectState.h"
 #include "osl/centering5x3.h"
 #include <algorithm>
@@ -30,11 +31,11 @@ namespace osl
       /**
        * 0-15 の値を返す
        */
-      static int progress16(int progress)
+      static Progress16 progress16(int progress)
       {
 	assert(progress >= 0);
 	const int rank = progress / 8; // 適当
-	return std::min(rank, 15);
+	return Progress16(std::min(rank, 15));
       }
     private:
       int black_progress, white_progress;
@@ -46,14 +47,11 @@ namespace osl
       }
       int blackProgress() const { return black_progress; }
       int whiteProgress() const { return white_progress; }
-      int progress16() const
+      Progress16 progress16() const
       {
-	const int result = progress16(black_progress + white_progress);
-	assert(result < 16);
-	return result;
+	return progress16(black_progress + white_progress);
       }
       // 必要なもの
-      int progress16AfterMove(const NumEffectState& state, Move move) const;
       void doSimpleMove(const NumEffectState& state,
 			Position from, Position to,  int promote_mask);
       void doDropMove(const NumEffectState& state,Position to,Ptype ptype);
@@ -61,8 +59,8 @@ namespace osl
 			 Position from, Position to, 
 			 Piece victim,int promote_mask);
     };
-  }
-}
+  } // namespace progress
+} // namespace osl
 
 #endif /* PROGRESS_EFFECT5X3_H */
 // ;;; Local Variables:

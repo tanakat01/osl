@@ -5,7 +5,7 @@
 #include "osl/state/numEffectState.h"
 
 void osl::eval::
-ProgressEval::setValues(const SimpleState& state, int progress16,
+ProgressEval::setValues(const SimpleState& state, Progress16 progress16,
 			PieceValues& out)
 {
   PieceValues opening, endgame;
