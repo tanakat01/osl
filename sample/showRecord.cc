@@ -29,10 +29,14 @@ void usage(const char *prog)
 void processKifu (SimpleState& state,
 		  osl::vector<Move> const& moves)
 {
-  for (size_t j=0;j<moves.size();j++)
+  size_t index = 0;
+  for (;;)
     {
       std::cout << state << std::endl;
-      state.doMove(moves[j]);
+      if (index == moves.size ())
+	break;
+      state.doMove(moves[index]);
+      ++index;
     }
 }
 
