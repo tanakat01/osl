@@ -56,7 +56,7 @@ EVAL_SRCS = show-state.cc
 PPAIR_SRCS = pairdiff.cc pairedit.cc pairedit-defense.cc pairstat.cc 
 DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc \
 	printPtypeO.cc
-OPENING_SRCS = convert.cc showOpening.cc
+OPENING_SRCS = convert.cc showOpening.cc opening-validator.cc
 SRCS = generatorstat.cc make_move.cc \
 	checkstat.cc quiescencestat.cc random_play.cc \
 	showRecord.cc showOpening.cc convent.cc \
