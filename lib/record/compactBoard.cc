@@ -7,37 +7,41 @@ namespace osl
 {
   namespace record
   {
-    bool OPiece::operator<(const OPiece& y)
-    {
-      // need to special case pieces on stand
-      if (getPosition() == OFFBOARD || y.getPosition() == OFFBOARD)
+
+    struct opiece_sort
+    { 
+      bool operator()(const OPiece& x, const OPiece& y)
       {
-	if (getPosition() == OFFBOARD && y.getPosition() != OFFBOARD)
-	  return true;
-	else if (getPosition() != OFFBOARD && y.getPosition() == OFFBOARD)
-	  return false;
+	// need to special case pieces on stand
+	if (x.getPosition() == OFFBOARD || y.getPosition() == OFFBOARD)
+	  {
+	    if (x.getPosition() == OFFBOARD && y.getPosition() != OFFBOARD)
+	      return true;
+	    else if (x.getPosition() != OFFBOARD && y.getPosition() == OFFBOARD)
+	      return false;
+	    else
+	      {
+		if (x.getOwner() != y.getOwner())
+		  return x.getOwner() == WHITE;
+		return x.getPtype() < y.getPtype();
+	      }
+	  }
 	else
-	{
-	  if (getOwner() != y.getOwner())
-	    return getOwner() == WHITE;
-	  return getPtype() < y.getPtype();
-	}
+	  {
+	    if (getX(x.getPosition()) < getX(y.getPosition()))
+	      return true;
+	    else if (getX(x.getPosition()) > getX(y.getPosition()))
+	      return false;
+	    else
+	      {
+		if (getY(x.getPosition()) <= getY(y.getPosition()))
+		  return true;
+		else
+		  return false;
+	      }
+	  }
       }
-      else
-      {
-	if (getX(getPosition()) < getX(y.getPosition()))
-	  return true;
-	else if (getX(getPosition()) > getX(y.getPosition()))
-	  return false;
-	else
-	{
-	  if (getY(getPosition()) <= getY(y.getPosition()))
-	    return true;
-	  else
-	    return false;
-	}
-      }
-    }
+    };
 
     CompactBoard::CompactBoard(const SimpleState& state)
     {
@@ -46,7 +50,7 @@ namespace osl
       {
 	pieces.push_back(OPiece(state.getPieceOf(i)));
       }
-      std::sort(pieces.begin(), pieces.end());
+      std::sort(pieces.begin(), pieces.end(), opiece_sort());
       turn = state.getTurn();
     }
 
