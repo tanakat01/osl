@@ -4,6 +4,7 @@
 #define _CATEGORYTRAITS_H
 
 #include "osl/category/probTable.h"
+#include "osl/move.h"
 #include "osl/loki.h"
 
 namespace osl
@@ -12,7 +13,7 @@ namespace osl
   {
     struct CategoryTraits
     {
-      static const size_t maxProb = 2000;
+      static const size_t maxProb() { return 2000; }
     };
     
     
@@ -65,14 +66,13 @@ namespace osl
       {
 	return PieceValueTable::getIndex(pieceValue);
       }
-      static int indexMax() { return PieceValueTable::indexMax; }
+      static int indexMax() { return PieceValueTable::indexMax(); }
     };
     struct TableProbabilityCategory : public CategoryRoot
     {
       static const ProbabilityType probType = TABLE;
       // 以下を子クラスで定義
       // static int getIndex(const CategoryEnv&, Move, int pieceValue);
-      // static int indexMax();
     };
     struct SpecialProbabilityCategory : public CategoryRoot
     {
@@ -88,7 +88,7 @@ namespace osl
     private:
       static int minProb(Int2Type<true>)
       {
-	return Category::fixedProb();
+	return Category::probTable.minProb();
       }
       static int minProb(Int2Type<false>)
       {
@@ -97,7 +97,8 @@ namespace osl
     public:
       static int minProb()
       {
-	return minProb(Int2Type<Category::probType == FIXED>());
+	return minProb(Int2Type<((Category::probType==FIXED)
+				 ||(Category::probType==STANDARD_TABLE))>());
       }
     };
     

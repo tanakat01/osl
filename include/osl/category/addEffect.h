@@ -15,31 +15,19 @@ namespace osl
 {
   namespace category
   {
-    class AddEffectProbTable
+    class AddEffectProbTable : public ProbTable<16*16>
     {
+      typedef ProbTable<16*16> base_t;
     public:
-      static const size_t maxIndex = 16*16;
-    private:
-      static const CArray<int,maxIndex> prob;
-      static const CArray<int,16> minVals;
-    public:
-      int operator[](size_t index) const { return prob[index]; }
+      AddEffectProbTable(const char *h, const char *n)
+	: base_t(h,n)
+      {
+      }
       static size_t getIndex(Ptype targetPtype,Ptype attackerPtype)
       {
 	return static_cast<int>(targetPtype)*16
 	  + static_cast<int>(attackerPtype);
       }
-      static int getMinVal(Ptype targetPtype)
-      {
-	size_t index=static_cast<int>(targetPtype);
-	return minVals[index];
-      }
-#if 0
-      static int getPawnProb(Ptype targetPtype)
-      {
-	return getProb(targetPtype,PAWN);
-      }
-#endif
     };
 
     /**
@@ -47,10 +35,9 @@ namespace osl
      */
     struct AddEffect : public TableProbabilityCategory
     {
-      static const AddEffectProbTable probTable;
+      static AddEffectProbTable probTable;
       static const char *getName() { return "AddEffect"; }
       static const int minProb() { return 381; }
-      static int indexMax() { return AddEffectProbTable::maxIndex; }
       static std::pair<bool,size_t> 
       getIndexIf(const CategoryEnv& env, Move move, Ptype target)
       {
@@ -109,10 +96,9 @@ namespace osl
      */
     struct AddEffectToLastMove : public TableProbabilityCategory
     {
-      static const AddEffectProbTable probTable;
+      static AddEffectProbTable probTable;
       static const char *getName();
       static const int minProb() { return 381; }
-      static int indexMax() { return AddEffectProbTable::maxIndex; }
       static std::pair<bool,size_t> 
       getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
       {

@@ -1,10 +1,20 @@
 /* ptypePosition.cc
  */
 #include "osl/category/ptypePosition.h"
+#include "osl/category/probTable.tcc"
+#include <fstream>
+#include <stdexcept>
 
-const osl::CArray<short,32*256*256> osl::category::PtypePositionTable::prob={{
-#include "../lib/category/ptypePositionTable.txt"
-}};
-
+namespace osl
+{
+  namespace category
+  {
+    DEF_CATEGORY_TABLE(PtypePositionTable, PtypePosition);
+  }
+}
 
 /* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

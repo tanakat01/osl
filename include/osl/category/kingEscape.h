@@ -18,7 +18,7 @@ namespace osl
     struct KingEscape : public FixedProbabilityCategory
     {
       static const ProbabilityType probType = FIXED;
-      static int fixedProb() { return 200; }
+      static FixedValueTable probTable; // 200; 
       static const char *getName() { return "KingEscape"; }
       static const bool cutIfGenerate = true;
 #if 0
@@ -49,7 +49,7 @@ namespace osl
      */
     struct EnteringKing : public FixedProbabilityCategory
     {
-      static int fixedProb() { return 700; } // いくつか分からないが PtypePosition に任せると 2000 になるので
+      static FixedValueTable probTable; // 700;
       static const char *getName() { return "EnteringKing"; }
 
       static bool isInCategory(const CategoryEnv& env, Move move)
@@ -66,8 +66,7 @@ namespace osl
     struct DirectDefenseToKing8 : public FixedProbabilityCategory
     {
       static const ProbabilityType probType = FIXED;
-      // DirectAttackToPtypeAroundKing8 が 660-900 だったので適当に
-      static int fixedProb() { return 800; }
+      static FixedValueTable probTable; // { return 800; }
       static const char *getName() { return "DirectDefenseToKing8"; }
     public:
       static bool isInCategory(const CategoryEnv& env, Move move)

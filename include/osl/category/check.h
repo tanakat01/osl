@@ -18,8 +18,7 @@ namespace osl
      */
     struct Check : public StandardProbabilityCategory
     {
-      static size_t minProb() { return 0; }
-      static const PieceValueTable probTable;
+      static PieceValueTable probTable;
       static const char *getName() { return "Check"; }
       static void generate(const CategoryEnv& env, MoveVector& out)
       {

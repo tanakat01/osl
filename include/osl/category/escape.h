@@ -15,10 +15,8 @@ namespace osl
     /**
      * Escape のための準備クラス
      */
-    struct EscapeCommon : public StandardProbabilityCategory
+    struct EscapeCommon
     {
-      static const PieceValueTable probTable;
-      static const int minProb() { return 292; }
       struct Generator;
     };
     /**
@@ -29,9 +27,10 @@ namespace osl
      * @param PTYPE この種類の駒が逃げる
      */
     template <Ptype PTYPE>
-    struct Escape : public EscapeCommon
+    struct Escape : public StandardProbabilityCategory
     {
       BOOST_STATIC_ASSERT(PtypeTraits<PTYPE>::isBasic);	// 手抜き
+      static PieceValueTable probTable;
       static const char *getName();
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
@@ -51,9 +50,7 @@ namespace osl
      */
     struct ImmediateEscape : public StandardProbabilityCategory
     {
-      static const PieceValueTable& probTable;
-      static const int minProb() { return EscapeCommon::minProb(); }
-      // static int fixedProb() { return 437; }
+      static PieceValueTable probTable;
       static const char *getName() { return "Escape!"; }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {

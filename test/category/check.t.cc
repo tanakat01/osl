@@ -49,8 +49,10 @@ void CheckTest::testCount()
   CategoryEnv env(&neState, 1000, 0);
   CategoryUtil<Check>::generate(env,moves);
   CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(8u), moves.size());
+#if 0
   if (! isShortTest)
     std::cout << moves;
+#endif
 // Drop(+,GOLD,Position(22))
 // Move(+,PBISHOP,capture=SILVER,Position(53)->Position(42),promote=0)
 // Drop(+,GOLD,Position(41))
@@ -61,8 +63,10 @@ void CheckTest::testCount()
 // Drop(+,KNIGHT,Position(43))
   moves.clear();
 
-  env.limit = 500;
+  env.limit = 400;
   CategoryUtil<Check>::generate(env,moves);
+  if (! isShortTest)
+    std::cout << moves;
   CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(2u), moves.size());
 // Drop(+,ROOK,Position(61))
 // Drop(+,ROOK,Position(71))

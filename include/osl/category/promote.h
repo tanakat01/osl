@@ -17,9 +17,8 @@ namespace osl
      */
     struct Promote : public StandardProbabilityCategory
     {
-      static const PieceValueTable probTable;
+      static PieceValueTable probTable;
       static const char *getName() { return "Promote"; }
-      static const int minProb() { return 296; }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
 	return getPromoteMask(move) 
