@@ -57,7 +57,7 @@ static inline Piece setPosition(Piece piece,int position){
 }
 
 static inline bool isOnBoard(Piece piece){
-  return getPosition(piece)!=newPosition(0,0);
+  return getPosition(piece)!=OFFBOARD;
 }
 
  //

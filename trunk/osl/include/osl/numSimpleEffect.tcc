@@ -91,10 +91,7 @@ namespace osl
   void NumSimpleEffectTable<State>::init(const State& state){
     std::fill(&effects[0],&effects[POSITION_SIZE],NumBitmapEffect());
     for(int num=0;num<40;num++){
-      if(state.getOnBoardMask(BLACK).isSet(num)){
-	xorEffect(state,state.getPieceOf(num));
-      }
-      else if(state.getOnBoardMask(WHITE).isSet(num)){
+      if(state.isOnBoardNum(num)){
 	xorEffect(state,state.getPieceOf(num));
       }
     }
@@ -154,11 +151,15 @@ namespace osl
   template<class State>
   NumSimpleEffect<State>::NumSimpleEffect(const State& st) 
     : State(st),effects(st){
-      // super 呼び出し
-      // init();
-      // 本当はBitSimpleState& なので話が合わない
-      //      effects.init(*this);
+    onBoardMask[0].clearAll();
+    onBoardMask[1].clearAll();
+    for(int num=0;num<40;num++){
+      Piece p=getPieceOf(num);
+      if(isOnBoard(p)){
+	getOnBoardMaskRef(getOwner(p)).setNum(num);
+      }
     }
+  }
   template<class State>
   void NumSimpleEffect<State>::doCaptureMove(Position from, Position to, Piece p1,int promoteMask){
     Ptype capturePtype=getPtype(p1);
