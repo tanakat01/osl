@@ -19,10 +19,10 @@ SameBoardList::confirmNoVisitedRecords() const
   size_t visited = 0;
   for (list_t::const_iterator q=colleagues.begin(); q!=colleagues.end(); ++q)
   {
-    if (q->second.isVisited)
+    if (q->isVisited)
     {
       ++visited;
-      std::cerr << q->first << " " << &q->second << "\n";
+      std::cerr << q->blackStand << " " << &*q << "\n";
     }
   }
   return visited;
