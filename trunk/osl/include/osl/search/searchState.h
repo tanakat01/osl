@@ -100,6 +100,10 @@ namespace osl
 	    && current_state.isAlmostValidMove<false>(killer_move))
 	  moves.push_back(killer_move);
       }
+      const BigramKillerMove& bigramKillerMove() const { 
+	return bigram_killers;
+      }
+      void setBigramKillerMove(const BigramKillerMove& killers);
       
       // doUndo
       void pushPass()
