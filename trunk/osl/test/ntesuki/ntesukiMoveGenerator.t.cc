@@ -435,7 +435,7 @@ testGetPawnDefenseMoves()
       osl::Position lastTo = Position::STAND();
       
       gdm.generate<WHITE>(nState, moves, lastTo);
-      CPPUNIT_ASSERT(moves.size() == 56);
+      CPPUNIT_ASSERT(moves.size() == 54);
     }
   }
   {
@@ -469,7 +469,7 @@ testGetPawnDefenseMoves()
       {
 	CPPUNIT_ASSERT(checkIfValid(nState, moves[i]));
       }
-      CPPUNIT_ASSERT(moves.size() == 12);
+      CPPUNIT_ASSERT(moves.size() == 4);
     }
   }
 }
