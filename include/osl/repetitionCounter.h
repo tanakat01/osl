@@ -40,6 +40,20 @@ namespace osl
     void push(const HashEffectState& state, Move move);
     void pop(Player last_turn, HashKey last_key);
     Sennichite isSennichite(const HashEffectState& state, Move move) const;
+    /**
+     * このまま同形を繰り返したらどの結果になるかを返す
+     */
+    Sennichite isAlmostSennichite(const HashKey& key) const
+    {
+      const int first_move = getFirstMove(key);
+      assert(first_move >= 0);
+      const int duration = (order - first_move) / 2;
+      if (black_continuous_check.back() >= duration)
+	return BLACK_LOSE;
+      if (white_continuous_check.back() >= duration)
+	return WHITE_LOSE;
+      return DRAW;
+    }    
     unsigned int countRepetition(const HashKey&) const;
     list_t getRepetitions(const HashKey&) const;
     void printMatches(const HashKey& key) const;
@@ -48,6 +62,10 @@ namespace osl
      * @return 初めての局面では-1 
      */
     int getLastMove(const HashKey& key) const;
+    /**
+     * key の手を最初に登録した指手番号.
+     * @return 初めての局面では-1 
+     */
     int getFirstMove(const HashKey& key) const;
     int blackCheckCount() const { return black_continuous_check.back(); }
     int whiteCheckCount() const { return white_continuous_check.back(); }

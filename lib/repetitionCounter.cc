@@ -144,13 +144,7 @@ isSennichite(const HashEffectState& state, Move move) const
   // 現在3だと次で4
   if (p->second.size() < 3)
     return NORMAL;
-  const unsigned int first_move = getFirstMove(key);
-  const int duration = (order - first_move) / 2;
-  if (black_continuous_check.back() >= duration)
-    return BLACK_LOSE;
-  if (white_continuous_check.back() >= duration)
-    return WHITE_LOSE;
-  return DRAW;
+  return isAlmostSennichite(key);
 }
 
 unsigned int osl::RepetitionCounter::
