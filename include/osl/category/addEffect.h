@@ -37,7 +37,6 @@ namespace osl
     {
       static AddEffectProbTable probTable;
       static const char *getName() { return "AddEffect"; }
-      static const int minProb() { return 381; }
       static std::pair<bool,size_t> 
       getIndexIf(const CategoryEnv& env, Move move, Ptype target)
       {

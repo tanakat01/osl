@@ -97,8 +97,7 @@ namespace osl
     public:
       static int minProb()
       {
-	return minProb(Int2Type<((Category::probType==FIXED)
-				 ||(Category::probType==STANDARD_TABLE))>());
+	return minProb(Int2Type<Category::probType!=SPECIAL>());
       }
     };
     

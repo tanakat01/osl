@@ -18,7 +18,6 @@ namespace osl
   }
 }
 
-
 void osl::category::AddEffectToLastMove::
 generate(const CategoryEnv& env, MoveLogProbVector& out, int *indices)
 {

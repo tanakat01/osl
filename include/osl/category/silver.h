@@ -50,13 +50,14 @@ namespace osl
 
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
+	if (! ((getPtype(move) == SILVER)
+	       && (getFrom(move) == OFFBOARD)))
+	  return false;
 	const Player P = getPlayer(move);
 	const Position to = getTo(move);
 	const Piece front = 
 	  env.state->getPieceAt(directionTable.nextPosition(P, to, U));
-	return (getPtype(move) == SILVER)
-	  && (getFrom(move) == OFFBOARD)
-	  && isPiece(front)
+	return isPiece(front)
 	  && (getOwner(front) == alt(P))
 	  && (getPtype(front) == KNIGHT);
       }
@@ -96,7 +97,7 @@ namespace osl
 	  return;
 	const Position to
 	  = directionTable.nextPosition(alt(P), getTo(lastMove), U);
-	if (env.state->getPieceAt(to) != PIECE_EMPTY)
+	if (env.state->getPieceOnBoard(to) != PIECE_EMPTY)
 	  return;
 	moves.push_back(newDrop(to, SILVER, P));
       }

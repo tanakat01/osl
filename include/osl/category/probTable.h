@@ -19,11 +19,13 @@ namespace osl
       int min;
     public:
       ProbTable();
+      virtual ~ProbTable() {}
       explicit ProbTable(const char *home,const char *name);
       void init(const char *filename);
       int operator[](int i) const { return prob[i]; }
       int minProb() const { return min; }
-
+      /** init から呼ばれる */
+      virtual void interpolate();
       static size_t indexMax() { return IndexMax; }
     };
 
@@ -57,6 +59,7 @@ namespace osl
 	: base_t(home, name)
       {
       }
+      void interpolate();
       /**
        * -2750以上32ごとのprobを与える。
        * @param 取り返し値

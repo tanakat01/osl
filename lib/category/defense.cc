@@ -96,7 +96,7 @@ struct osl::category::AddEffectToLastEffect::CheckEffect
   {
     if (! isOnBoard(lastAttack))
       return;
-    const Piece attacked = state.getPieceAt(lastAttack);
+    const Piece attacked = state.getPieceOnBoard(lastAttack);
     if (((attacked == PIECE_EMPTY) // 敵の駒を含める場合もあまり変わらないので後で追求
 	 || (getOwner(attacked) == state.getTurn()))
 	&& state.hasEffectFromTo(getPtypeO(move), getTo(move), lastAttack))
@@ -114,7 +114,7 @@ isInCategory(const CategoryEnv& env, Move move)
     return false;		// TakeBack は除く
   bool result = false;
   CheckEffect action(&result, *env.state, move);
-  env.state->forEachEffectOfPiece(env.state->getPieceAt(lastTo), action);
+  env.state->forEachEffectOfPiece(env.state->getPieceOnBoard(lastTo), action);
   return result;
 }
 
@@ -140,7 +140,7 @@ isInCategory(const CategoryEnv& env, Move move)
       const Position focus = newPosition(x, y);	// ここへの成りを防ぐ
       assert(canPromotePosition(opponent, focus));
       
-      if ((env.state->getPieceAt(focus) == PIECE_EMPTY)
+      if ((env.state->getPieceOnBoard(focus) == PIECE_EMPTY)
 	  && env.state->hasEffectBy(opponent, focus)
 	  && (! env.state->hasEffectBy(alt(opponent), focus)))
       {

@@ -36,10 +36,6 @@ namespace osl
     {
       static PtypePositionTable probTable;
       static const char *getName() { return "PtypePosition"; }
-      static int minProb() 
-      {
-	return 0;
-      }
       static size_t getIndex(const CategoryEnv&, Move m)
       {
 	return PtypePositionTable::getIndex(m);
