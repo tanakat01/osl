@@ -19,10 +19,14 @@ namespace osl{
   enum Piece{
     PIECE_EMPTY=NEW_PIECE(BLACK,PTYPE_EMPTY,0,OFFBOARD),
     PIECE_EDGE=NEW_PIECE(WHITE,PTYPE_EDGE,0,OFFBOARD),
+#if 1
+    PIECE_MAX=  0xffffffff,
+#else
     /** 32bit 確保するためのおまじない */
     PIECE_MIN= -0x7fffffff,
     /** 32bit 確保するためのおまじない */
     PIECE_MAX=  0x7fffffff,
+#endif
   };
 
   inline Piece newPiece(Player owner,Ptype ptype,int num,Position position){
