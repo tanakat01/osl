@@ -7,7 +7,7 @@
 osl::PathEncodingTable::
 PathEncodingTable()
 {
-  std::cerr << "PathEncodingTable\n";
+  std::cerr << "PathEncodingTable" << OSL_WORDSIZE << "\n";
   for (size_t i=0; i<MaxEncodingLength; ++i)
   {
     for (size_t j=0; j<POSITION_SIZE; ++j)

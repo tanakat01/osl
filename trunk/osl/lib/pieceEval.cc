@@ -45,7 +45,7 @@ osl::PieceEval::PieceEval(const SimpleState& state)
 
 osl::PtypeEvalTable::PtypeEvalTable(){ 
 #ifndef NDEBUG
-  std::cerr << "PtypeEvalTable\n";
+  std::cerr << "PtypeEvalTable" << OSL_WORDSIZE << "\n";
 #endif
   init();
 }

@@ -118,7 +118,7 @@ namespace osl{
   }
   DirectionTable::DirectionTable(){
 #ifndef NDEBUG
-    std::cerr << "DirectionTable\n";
+    std::cerr << "DirectionTable" << OSL_WORDSIZE << "\n";
 #endif
     init();
   }
