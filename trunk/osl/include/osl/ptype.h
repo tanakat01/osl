@@ -48,6 +48,10 @@ namespace osl{
     assert(isValid(ptype));
     return static_cast<int>(ptype)>=PTYPE_PIECE_MIN;
   }
+  inline bool isBasic(Ptype ptype) {
+    assert(isValid(ptype));
+    return static_cast<int>(ptype)>PROOK;
+  }
   
   inline bool isPromoted(Ptype ptype) {
     assert(isPiece(ptype));
