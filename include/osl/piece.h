@@ -182,15 +182,33 @@ namespace osl{
     return static_cast<Player>(static_cast<int>(piece)>>20);
   }
 
-  /** Player Pの駒が，board[]がpの点に移動できるか? */
+  /** Player Pの駒が，board[]がpの点に移動できるか? 
+   * 相手の駒かEMPTYなら良い
+   */
   template<Player P>
   bool canMoveOn(Piece p);
 
+  /**
+   * PIECE_EMPTY 0x00000000
+   * BLACK_PIECE 0x000Xxxxx X>=2
+   * PIECE_EDGE  0xfff00000
+   * WHITE_PIECE 0xfffXxxxx X>=2
+   * PlayerがBLACKの時は，
+   * PIECE_EMPTY 0x00000000
+   * WHITE_PIECE 0xfffXxxxx X>=2
+   * だけTRUEになるようにする
+   */
   template<>
   inline bool canMoveOn<BLACK>(Piece p){
     return static_cast<unsigned int>(PIECE_EDGE)<(static_cast<unsigned int>(p)-1);
   }
 
+  /**
+   * PlayerがBLACKの時は，
+   * PIECE_EMPTY 0x00000000
+   * BLACK_PIECE 0x000Xxxxx X>=2
+   * だけTRUEになるようにする
+   */
   template<>
   inline bool canMoveOn<WHITE>(Piece p){
     return static_cast<int>(PIECE_EMPTY)<=static_cast<int>(p);
