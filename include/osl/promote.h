@@ -4,10 +4,10 @@
 namespace osl
 {
 
-enum Promote{
-  NoPromote=0,
-  CanPromote=1,
-  CheckPromote=2,
+enum PromoteType{
+  NoPromoteType=0,
+  CanPromoteType=1,
+  CheckPromoteType=2,
 };
 
 }

@@ -42,16 +42,6 @@ namespace osl
 	return std::make_pair(false,0u);
       }
 
-#if 0
-      static void generate(const CategoryEnv& env, MoveVector& out)
-      {
-	Ptype targetPtype=getPtype(p);
-	GenerateAddEffectMoves<effect_state_t,StoreMoveAction>::
-	  generateMoves(state.getTurn(), state, to, store);
-	PtypePtypeProbTable::
-	  addProbability(rawMoves,limit,targetPtype,moves);
-      }
-#endif
     };
 
     /**

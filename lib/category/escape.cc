@@ -2,8 +2,8 @@
  */
 #include "osl/category/escape.h"
 #include "osl/category/probTable.tcc"
-#include "osl/storeMoveAction.h"
-#include "osl/generateEscapeMoves.h"
+#include "osl/move_action/store.h"
+#include "osl/move_generator/escape.h"
 #include "osl/pieceEval.h"
 #include "osl/moveLogProbVector.h"
 #include <string>
@@ -38,15 +38,15 @@ struct osl::category::EscapeCommon::Generator
     if (state->hasEffectBy(alt(myself),getPosition(p)))
     {
       MoveVector moves;
-      StoreMoveAction store(moves);
+      move_action::Store store(moves);
       const Player opponent = alt(myself);
       const Piece attacker = 
 	EffectUtil::cheapestPiece(opponent, *state, getPosition(p));
       if(myself==BLACK)
-	GenerateEscapeMoves<BLACK,CategoryEnv::effect_state_t,StoreMoveAction>::
+	move_generator::Escape<BLACK,CategoryEnv::effect_state_t,move_action::Store>::
 	  generateMoves(*state, p, attacker, store);
       else
-	GenerateEscapeMoves<WHITE,CategoryEnv::effect_state_t,StoreMoveAction>::
+	move_generator::Escape<WHITE,CategoryEnv::effect_state_t,move_action::Store>::
 	  generateMoves(*state, p, attacker, store);
       for (size_t i=0; i<moves.size(); ++i)
       {
@@ -126,8 +126,8 @@ struct osl::category::ImmediateEscape::PositionAction
     if (isPiece(p) && (getOwner(p) == state->getTurn()))
     {
       MoveVector moves;
-      StoreMoveAction store(moves);
-      GenerateEscapeMoves<PlayerTraits<P>::opponent,CategoryEnv::effect_state_t,StoreMoveAction>::
+      move_action::Store store(moves);
+      move_generator::Escape<PlayerTraits<P>::opponent,CategoryEnv::effect_state_t,move_action::Store>::
 	generateMoves(*state, p,state->getPieceAt(attackFrom), store);
       for (size_t i=0; i<moves.size(); ++i)
       {

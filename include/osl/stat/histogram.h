@@ -11,7 +11,6 @@ namespace osl
   {
     /**
      * ヒストグラム
-     * 今のところ開始は0から
      */
     class Histogram
     {

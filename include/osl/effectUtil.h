@@ -97,10 +97,7 @@ namespace osl
 	state.template forEachEffect<WHITE>(pos,a);
     }
 
-    struct SelectCheapest;
-    struct SelectPromotable;
-    struct ShowEffect;
-    struct SelectMostValuable;
+    class SelectMostValuable;
   };
 
   

@@ -6,8 +6,8 @@
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryTraits.h"
 #include "osl/category/probTable.h"
-#include "osl/generateCaptureMoves.h"
-#include "osl/storeMoveAction.h"
+#include "osl/move_generator/capture.h"
+#include "osl/move_action/store.h"
 #include "osl/moveStack.h"
 
 namespace osl
@@ -34,8 +34,8 @@ namespace osl
       {
 	if (! isEffective(env))
 	  return;
-	StoreMoveAction store(out);
-	GenerateCaptureMoves<CategoryEnv::effect_state_t,StoreMoveAction>::
+	move_action::Store store(out);
+	move_generator::Capture<CategoryEnv::effect_state_t,move_action::Store>::
 	  generateMoves(env.state->getTurn(), *env.state, 
 			getTo(env.history->lastMove()), store);
       }

@@ -6,8 +6,8 @@
 #include "osl/category/categoryEnv.h"
 #include "osl/category/probTable.h"
 #include "osl/category/categoryTraits.h"
-#include "osl/generateAddEffectMoves.h"
-#include "osl/storeMoveAction.h"
+#include "osl/move_generator/addEffect.h"
+#include "osl/move_action/store.h"
 
 namespace osl
 {
@@ -22,10 +22,10 @@ namespace osl
       static const char *getName() { return "Check"; }
       static void generate(const CategoryEnv& env, MoveVector& out)
       {
-	StoreMoveAction store(out);
+	move_action::Store store(out);
 	const Position target = 
 	  env.state->getKingPosition(alt(env.state->getTurn()));
-	GenerateAddEffectMoves<CategoryEnv::effect_state_t,StoreMoveAction>::
+	move_generator::AddEffect<CategoryEnv::effect_state_t,move_action::Store>::
 	  generateMoves(env.state->getTurn(), *env.state, target, store);
       }
     };

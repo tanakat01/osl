@@ -92,7 +92,7 @@ namespace osl
 		CL(Escape<ROOK>,
 		   CL(Capture<BISHOP>,
 		      CL(Escape<BISHOP>,
-			 CL(Classify<	// ここで GenerateAllMoves
+			 CL(Classify<	// ここで move_generator::AllMoves
 			    CL(Capture<GOLD>,
 			       CL(Escape<GOLD>,
 				  CL(Capture<SILVER>,

@@ -5,10 +5,10 @@
 
 #include "osl/search/quiescenceSearch.h"
 #include "osl/search/shouldPromoteCut.h"
+#include "osl/move_generator/capture.h"
+#include "osl/move_generator/escape.h"
+#include "osl/move_action/store.h"
 #include "osl/moveVector.h"
-#include "osl/storeMoveAction.h"
-#include "osl/generateCaptureMoves.h"
-#include "osl/generateEscapeMoves.h"
 #include "osl/applyMove.h"
 #include "osl/effectUtil.h"
 #include "osl/neighboring8.h"
@@ -98,8 +98,8 @@ inline
 void osl::search::QuiescenceSearch<State,EvalT>::
 generateCaptureMoves(Piece target, MoveVector& moves) const
 {
-  StoreMoveAction store(moves);
-  GenerateCaptureMoves<State,StoreMoveAction>::template
+  move_action::Store store(moves);
+  move_generator::Capture<State,move_action::Store>::template
     generateMoves<P>(state, getPosition(target), store);
 }
 
@@ -181,8 +181,8 @@ search(int alpha, int beta, int depth, eval_t ev, Position lastTo)
   {
     int curVal = winValue(alt(P));
     // 王手がかかっている時はきちんと逃げる
-    StoreMoveAction store(moves);
-    GenerateEscapeMoves<P,State,StoreMoveAction>::
+    move_action::Store store(moves);
+    move_generator::Escape<P,State,move_action::Store>::
       generateMoves(state, state.template getKingPiece<P>(), store);
     examineMoves<P,false>(curVal, moves, alpha, beta, depth, ev);
     // 打歩詰はdrop の王手が無ければ気にしなくて良い

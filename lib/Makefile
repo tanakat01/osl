@@ -41,10 +41,8 @@ CXXFLAGS = -DOSL_HOME=\"`pwd`/..\" $(CXXOPTFLAGS) $(OTHERFLAGS) $(PROF) $(INCLUD
 
 all : phony-mkdir libosl.a
 
-OBJS = 	generateOpenMoves.o generateAddEffectMoves.o generateDropMoves.o \
-	generateAllMoves.o generateEscapeMoves.o \
-	generatePieceMoves.o \
-	generateCaptureMoves.o generateAddEffectMovesWithoutEffect.o\
+OBJS = 	\
+	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
 	addEffectTable.o doUndoMoveLock.o \
 	ptype.o position.o player.o board.o bitXmask.o piece.o \
 	move.o direction.o  positionCompressor.o pieceMask.o \
@@ -59,7 +57,7 @@ OBJS = 	generateOpenMoves.o generateAddEffectMoves.o generateDropMoves.o \
 	simpleBoard.o moveSignature.o \
 	compositEvalHashEffectState.o \
 	pieceStand.o \
-	pieceVector.o \
+	pieceVector.o ptypeOPositionVector.o \
 	boardBitMask.o effectUtil.o \
 	signatureEffect.o \
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
@@ -69,6 +67,8 @@ OBJS = 	generateOpenMoves.o generateAddEffectMoves.o generateDropMoves.o \
 	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS)) \
 	$(patsubst %.o,stat/%.o,$(STAT_OBJS))
 
+MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \
+	pieceOnBoard.o capture.o addEffectWithoutEffect.o
 RECORD_OBJS = record.o csa.o csaString.o kisen.o openingBook.o 
 SEARCH_OBJS = killerMoveTable.o searchRecorder.o \
 	simpleHashTable.o  \

@@ -2,8 +2,8 @@
  */
 #include "osl/category/addEffect.h"
 #include "osl/category/probTable.tcc"
-#include "osl/generateAddEffectMoves.h"
-#include "osl/storeMoveAction.h"
+#include "osl/move_generator/addEffect.h"
+#include "osl/move_action/store.h"
 #include "osl/pieceEval.h"
 #include <string>
 #include <fstream>
@@ -29,8 +29,8 @@ generate(const CategoryEnv& env, MoveLogProbVector& out, int *indices)
   const Move lastMove = env.history->lastMove();
   const Ptype target = getPtype(env.history->lastMove());
   MoveVector moves;
-  StoreMoveAction store(moves);
-  GenerateAddEffectMoves<NumEffectState,StoreMoveAction>::generateMoves
+  move_action::Store store(moves);
+  move_generator::AddEffect<NumEffectState,move_action::Store>::generateMoves
     (env.state->getTurn(), *env.state, getTo(lastMove), store);
 
   for (size_t i=0; i<moves.size(); ++i)

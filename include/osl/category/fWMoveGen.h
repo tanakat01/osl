@@ -8,9 +8,6 @@
 #include "osl/category/categoryList.h"
 namespace osl
 {
-  /**
-   * 指手生成と実現確率
-   */
   namespace category
   {
     /** 

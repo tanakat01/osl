@@ -12,7 +12,7 @@ typedef osl::BitSimpleState state_t;
 #endif
 
 #include "osl/pieceVector.h"
-#include "osl/storePieceVector.h"
+#include "osl/effect_action/storePiece.h"
 #include "osl/doUndoMoveLock.h"
 #include "doUndoMoveLockTest.h"
 
@@ -75,6 +75,7 @@ class effectTest : public CppUnit::TestFixture {
 CPPUNIT_TEST_SUITE_REGISTRATION(effectTest);
 
 using namespace osl;
+using namespace osl::effect_action;
 
 effectTest::effectTest() :
   state(CsaString(
@@ -149,10 +150,10 @@ void effectTest::testPieceHasEffectTo(){
 
 void effectTest::testForeachEffect(){
   PieceVector myPieces;
-  StorePieceVector myPiecesStore(&myPieces);
+  StorePiece myPiecesStore(&myPieces);
   {
     Position to=newPosition(2,8);
-    eState.template forEachEffect<BLACK,StorePieceVector>
+    eState.template forEachEffect<BLACK,StorePiece>
       (to, myPiecesStore);
     CPPUNIT_ASSERT(myPieces.isMember(eState.getPieceAt(newPosition(1,9))));
     CPPUNIT_ASSERT(myPieces.isMember(eState.getPieceAt(newPosition(3,8))));
@@ -162,10 +163,10 @@ void effectTest::testForeachEffect(){
 
 void effectTest::testForeachEffectPtype(){
   PieceVector myPieces;
-  StorePieceVector myPiecesStore(&myPieces);
+  StorePiece myPiecesStore(&myPieces);
   {
     Position to=newPosition(2,8);
-    eState.template forEachEffectPtype<BLACK,GOLD,StorePieceVector>
+    eState.template forEachEffectPtype<BLACK,GOLD,StorePiece>
       (to, myPiecesStore);
     CPPUNIT_ASSERT(!myPieces.isMember(eState.getPieceAt(newPosition(1,9))));
     CPPUNIT_ASSERT(myPieces.isMember(eState.getPieceAt(newPosition(3,8))));
@@ -175,11 +176,11 @@ void effectTest::testForeachEffectPtype(){
 
 void effectTest::testForeachEffectNotBy(){
   PieceVector myPieces;
-  StorePieceVector myPiecesStore(&myPieces);
+  StorePiece myPiecesStore(&myPieces);
   {
     Position to=newPosition(2,8);
     Piece p=eState.getPieceAt(newPosition(1,9));
-    eState.template forEachEffectNotBy<BLACK,StorePieceVector>
+    eState.template forEachEffectNotBy<BLACK,StorePiece>
       (to, p, myPiecesStore);
     CPPUNIT_ASSERT(!myPieces.isMember(eState.getPieceAt(newPosition(1,9))));
     CPPUNIT_ASSERT(myPieces.isMember(eState.getPieceAt(newPosition(3,8))));
@@ -214,8 +215,8 @@ void effectTest::testForeachEffectOfPiece(){
 ).getInitialState());
   state_t neState(state);
   PieceVector myPieces;
-  StorePieceVector myPiecesStore(&myPieces);
-  neState.template forEachEffectOfPiece<StorePieceVector>(neState.getPieceAt(newPosition(3,5)),myPiecesStore);
+  StorePiece myPiecesStore(&myPieces);
+  neState.template forEachEffectOfPiece<StorePiece>(neState.getPieceAt(newPosition(3,5)),myPiecesStore);
   CPPUNIT_ASSERT(!myPieces.isMember(eState.getPieceAt(newPosition(1,3))));
 }
 
