@@ -7,6 +7,7 @@
 #include "osl/board.h"
 #include "osl/move.h"
 #include "osl/evalTraits.h"
+#include "osl/carray.h"
 #include <cassert>
 
 #ifdef PIECE_PAIR_EXTRA_DEBUG
@@ -34,7 +35,7 @@ namespace osl
      * const object に対して，データの変更は不可，読み込みは許可するために
      * mutable にする．
      */
-    mutable signed char values[maxPairIndex];
+    mutable CArray<signed char, maxPairIndex> values;
   public:
     PiecePairEvalTable();
     ~PiecePairEvalTable();
@@ -52,7 +53,7 @@ namespace osl
     }
   private:
     /** 本当はconst にしたいけど初期化が手間なので後回し */
-    static signed char positionToIndex[POSITION_SIZE];
+    static CArray<signed char, POSITION_SIZE> positionToIndex;
   public:
     static unsigned int positionIndexOf(Position pos)
     {
@@ -82,25 +83,21 @@ namespace osl
     signed char& valueOf(unsigned int i1, unsigned int i2)
     {
       const unsigned int index = indexOf(i1,i2);
-      piece_pair_assert((0 <= index) && (index < maxPairIndex));
       return values[index];
     }
     signed char& valueOf(Piece p1, Piece p2)
     {
       const unsigned int index = indexOf(p1,p2);
-      piece_pair_assert((0 <= index) && (index < maxPairIndex));
       return values[index];
     }
     int valueOf(unsigned int i1, unsigned int i2) const
     {
       const unsigned int index = indexOf(i1,i2);
-      piece_pair_assert((0 <= index) && (index < maxPairIndex));
       return values[index];
     }
     int valueOf(Piece p1, Piece p2) const
     {
       const unsigned int index = indexOf(p1,p2);
-      piece_pair_assert((0 <= index) && (index < maxPairIndex));
       return values[index];
     }
 

@@ -5,6 +5,7 @@
 #include "board.h"
 #include "direction.h"
 #include "loki.h"
+#include "carray.h"
 #include <algorithm>
 #include <cassert>
 #include <iostream>
@@ -531,12 +532,21 @@ namespace osl{
   
   class PtypeTable{
   private:
+#if 0
     unsigned int numMaskLows[PTYPE_SIZE];
     int numIndices[PTYPE_SIZE];
     const char *names[PTYPE_SIZE];
     const char *csaNames[PTYPE_SIZE];
     bool betterToPromote[PTYPE_SIZE];
     int moveMasks[PTYPE_SIZE];
+#else
+    CArray<unsigned int, PTYPE_SIZE> numMaskLows;
+    CArray<int, PTYPE_SIZE> numIndices;
+    CArray<const char *, PTYPE_SIZE> names;
+    CArray<const char *, PTYPE_SIZE> csaNames;
+    CArray<bool, PTYPE_SIZE> betterToPromote;
+    CArray<int, PTYPE_SIZE> moveMasks;
+#endif
     Position canPutLimit[2][PTYPE_SIZE];
     // これらの2次元配列は2^nにそろえておいた方が速い．
     EffectContent effectTable[PTYPEO_SIZE][(8*BOARD_WIDTH+8)*2+1];

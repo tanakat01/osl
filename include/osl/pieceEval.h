@@ -8,6 +8,7 @@
 #include "osl/move.h"
 #include "osl/evalTraits.h"
 #include "osl/loki.h"
+#include "osl/carray.h"
 #include <cassert>
 
 // see also pieceEval.tcc
@@ -88,10 +89,17 @@ namespace osl
   
   class PtypeEvalTable{
   private:
+#if 0
     int ptypeO2Val[PTYPEO_SIZE];
     int promoteVal[PTYPEO_SIZE];
     int captureVal[PTYPEO_SIZE];
     int delta[2];
+#else
+    CArray<int, PTYPEO_SIZE> ptypeO2Val;
+    CArray<int, PTYPEO_SIZE> promoteVal;
+    CArray<int, PTYPEO_SIZE> captureVal;
+    CArray<int, 2> delta;
+#endif
   public:
     PtypeEvalTable();
     ~PtypeEvalTable();

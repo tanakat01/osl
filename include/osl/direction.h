@@ -2,7 +2,9 @@
 #define _DIRECTION_H
 #include "player.h"
 #include "board.h"
+#include "carray.h"
 #include <iosfwd>
+
 namespace osl{
   enum Direction{
     UL=0,
@@ -238,10 +240,17 @@ namespace osl{
   
   
   class DirectionTable{
+#if 0
     Direction directions[(8*BOARD_WIDTH+8)*2+1];
     Offset shortOffsets[(8*BOARD_WIDTH+8)*2+1];
     Offset shortOffsetsNotKnight[(8*BOARD_WIDTH+8)*2+1];
     static const Offset offsets[DIRECTION_SIZE];
+#else
+    CArray<Direction,(8*BOARD_WIDTH+8)*2+1> directions;
+    CArray<Offset, (8*BOARD_WIDTH+8)*2+1> shortOffsets;
+    CArray<Offset, (8*BOARD_WIDTH+8)*2+1> shortOffsetsNotKnight;
+    static const CArray<Offset, DIRECTION_SIZE> offsets;
+#endif
     void setDirections(Offset offset,Direction dir);
     void init();
   public:
@@ -268,3 +277,7 @@ namespace osl{
   std::ostream& operator<<(std::ostream& os,const Direction d);
 }
 #endif /* _DIRECTION_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

@@ -1,10 +1,8 @@
 #ifndef _NUM_BITMAP_EFFECT_H
 #define _NUM_BITMAP_EFFECT_H
 
-
-#include "osl/effectPass.h"
-#include <iostream>
-#include <boost/static_assert.hpp>
+#include "osl/piece.h"
+#include <iosfwd>
 
 namespace osl {
   // 効きをbitmapで表現する方法

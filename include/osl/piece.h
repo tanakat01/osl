@@ -1,9 +1,10 @@
 #ifndef _PIECE_H
 #define _PIECE_H
-#include "bitOp.h"
-#include "board.h"
-#include "player.h"
-#include "ptype.h"
+#include "osl/bitOp.h"
+#include "osl/board.h"
+#include "osl/player.h"
+#include "osl/ptype.h"
+#include "osl/carray.h"
 
 namespace osl{
 
@@ -226,7 +227,11 @@ class PieceMask{
     mask[index]=val;
   }
   // private:
+#if 0
   unsigned int mask[2];
+#else
+  CArray<unsigned int,2> mask;
+#endif
 };
  bool operator==(const PieceMask &m1, const PieceMask &m2);
 
@@ -236,9 +241,10 @@ std::ostream& operator<<(std::ostream& os,const PieceMask pieceMask);
 
 class NumTable{
  private:
-  Ptype ptypes[PIECE_SIZE];
 #if 0
-  unsigned int masks[PIECE_SIZE];
+  Ptype ptypes[PIECE_SIZE];
+#else
+  CArray<Ptype, PIECE_SIZE> ptypes;
 #endif
   template<Ptype T>
   void initPtype();
@@ -248,12 +254,6 @@ class NumTable{
     assert(validNum(num));
     return ptypes[num];
   }
-#if 0
-  unsigned int getMaskLow(int num) const{
-    assert(validNum(num));
-    return masks[num];
-  }
-#endif
 };
 
 extern const NumTable numTable;
@@ -261,7 +261,7 @@ extern const NumTable numTable;
 // Note: NumToPtypeTable and NumToMaskLowTable
 // were moved into piece.cc because they are in #if 0 ... #endif
 
-extern const unsigned int ptypeToNum[16];
+extern const CArray<unsigned int, 16> ptypeToNum;
 }
 
 #endif /* _PIECE_H */

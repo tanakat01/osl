@@ -12,6 +12,8 @@ namespace osl
   template <typename T, size_t Capacity>
   class CArray
   {
+  public:
+    /** {} による初期化を許すために public にしておく */
     T elements[Capacity];
   public:
     typedef T* iterator;
