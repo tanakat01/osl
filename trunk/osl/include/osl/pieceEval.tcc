@@ -6,8 +6,7 @@
 #include "osl/pieceEval.h"
 #include "osl/pieceVector.h"
 #include "osl/applyMove.h"
-#include "osl/soma.h"
-
+#include "osl/storePieceVector.h"
 namespace osl 
 {
 
@@ -30,66 +29,10 @@ namespace osl
     val=ret;
   }
 
-#if 0
-  /** PieceEval::computeValWithMove で doUndoMove を使うための補助クラス */
-  template<class State, Player P>
-  struct PieceEvalDoUndoMoveHelper
-  {
-    State& state;
-    /** 評価値を格納する場所 */
-    int *val;
-    Move move;
-    const PieceEval *evaluator;
-    PieceEvalDoUndoMoveHelper(State& s, int *v, Move lastMove, const PieceEval *e)
-      : state(s), val(v), move(lastMove), evaluator(e)
-    {
-    }
-    /** move 後の *val の値を計算する。*/
-    void operator()(Position to)
-    {
-      if (state.template kingCanBeCaptured<P>()) 
-      {
-	// 動いた結果王が取られたら負け
-	*val = (*evaluator).template minusInfty<P>() + EvalTraits<P>::delta*2;
-	return;
-      }
-      // SOMA
-      PieceVector myPieces,opponentPieces;
-      int vals[40];
-      *val = evaluator->getVal();
-
-      Soma<P> soma(&myPieces, &opponentPieces, val, vals, move);
-      /** 最大取り返し数 */
-      int i = soma.computeSoma
-	(static_cast<typename State::effect_state_t&>(state), to);
-      for(int j=i-1;j>=0;j--){
-	//
-	*val=EvalTraits<P>::max(*val,vals[j*2+1]);
-	*val=EvalTraits<PlayerTraits<P>::opponent>::max(*val,vals[j*2]);
-      }
-    }
-  };
-#endif
 
   template<class State,Player P>
-  int PieceEval::computeValWithMove(State& state,Move move) const{
-#if 0
-    Position to=getTo(move);
-    const bool kingIsInCheck = state.template kingCanBeCaptured<P>();
-    
-    if ((! state.hasEffectBy(alt(P),to))
-	&& (! kingIsInCheck)) {
-      const int val = getVal()+diffWithMove(state, move);
-      assert(isEvalValueConsistent(val));
-      return val;
-    }
-    int val = getVal();
-    typedef PieceEvalDoUndoMoveHelper<State,P> helper_t;
-    ApplyMove::doUndoMove(state, move, 
-			  helper_t(state, &val, move, this));
-    assert(isEvalValueConsistent(val));
-    return val;
-#else
+  int PieceEval::computeValWithMove(State& state,Move move) const
+  {
     PieceVector myPieces,opponentPieces;
     /**
      * moveの結果, 延びる効きがあるか
@@ -145,10 +88,7 @@ namespace osl
     /** pieceVectorに対するsortをする */
     myPieces.sort();
     opponentPieces.sort();
-#if 0
-    std::cerr << "myPieces=" << myPieces << std::endl;
-    std::cerr << "opponentPieces=" << opponentPieces << std::endl;
-#endif
+
     int vals[PIECE_SIZE];
     PtypeO ptypeO=getPtypeO(move);
     size_t i;
@@ -188,7 +128,6 @@ namespace osl
       val=EvalTraits<PlayerTraits<P>::opponent>::max(val,vals[j*2]);
     }
     return val;
-#endif
   }
 
 } // namespace osl
