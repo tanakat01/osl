@@ -208,14 +208,17 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
     }
     if (isCheckmateSuccess(pdp) && (! isPawnDropFoul(pdp, checkMove)))
     {
-      check_assert(record->bestMove->record->hasProofPieces());
-      record->setProofPiecesAttack(P);
-      record->propagateCheckmate<P>(Checkmate);
+      if (! isCheckmateSuccess(record->proofDisproof())) 
+      {
+	check_assert(record->bestMove->record->hasProofPieces());
+	record->setProofPiecesAttack(P);
+	record->propagateCheckmate<P>(Checkmate);
+      }
       return;
     }
     if (! isFinal(pdp))
     {
-      // 打歩詰か不詰
+      // 打歩詰か不詰は除く
       best_move_proof = getProof(pdp);
       best_move_disproof = getDisproof(pdp);
     }

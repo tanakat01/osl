@@ -572,10 +572,13 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
     }
     if (isCheckmateFail(pdp))
     {
-      check_assert(pdp != LoopDetection);
-      record->setDisproofPiecesDefense(alt(P));
-      record->template propagateNoCheckmate<P>(pdp);
-      record->twins.clear();
+      if (! isCheckmateFail(record->proofDisproof()))
+      {
+	check_assert(pdp != LoopDetection);
+	record->setDisproofPiecesDefense(alt(P));
+	record->template propagateNoCheckmate<P>(pdp);
+	record->twins.clear();
+      }
       return;
     }
     if (const TwinEntry *loop
