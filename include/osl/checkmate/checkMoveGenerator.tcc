@@ -73,6 +73,19 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
       }
 #endif
     }
+#ifdef DELAY_SACRIFICE
+    const Position to = getTo(moves[i]);
+    const Ptype capturePtype = getCapturePtype(moves[i]);
+    if ((capturePtype == PTYPE_EMPTY) && state.hasEffectBy(alt(P),to))
+    {
+      if ((isOffBoard(from) && (! state.hasEffectBy(P,to)))
+	  || (!isOffBoard(from)
+	      && (! state.hasEffectNotBy(P,state.getPieceOnBoard(from),to))))
+      {
+	newMove.flags.set(MoveFlags::Sacrifice);
+      }
+    }
+#endif
     check_assert(std::find(moves.begin(), moves.begin()+i, moves[i]) 
 		 == moves.begin()+i); // unique moves
     out.push_back(newMove);

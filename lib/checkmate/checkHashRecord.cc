@@ -2,7 +2,7 @@
  */
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/sameBoardList.h"
-// TODO: PAWN_CHECKMATE_SENSITIVE のためだけなので分離
+// TODO: PAWN_CHECKMATE_SENSITIVE, DELAY_SACRIFICE のためだけなので分離
 #include "osl/checkmate/checkMoveGenerator.h"
 #ifdef CHECKMATE_DEBUG
 #  include "osl/stat/ratio.h"
@@ -44,6 +44,11 @@ selectBestAttackMove(const PathEncoding& path,
 		     ProofDisProof& bestResultInSolved,
 		     CheckMove *& bestChild)
 {
+#ifdef DELAY_SACRIFICE
+  if ((! filter.isTarget(MoveFlags::Sacrifice))
+      && (getProof(proofDisProof) > 8))	// ここの数字次第で208辺りがこける
+    filter.addTarget(MoveFlags::Sacrifice);
+#endif
   while (true)
   {
     const unsigned int result = 
@@ -54,6 +59,13 @@ selectBestAttackMove(const PathEncoding& path,
 			       bestResultInSolved, bestChild);
     if (! bestChild)
     {
+#ifdef DELAY_SACRIFICE
+      if (! filter.isTarget(MoveFlags::Sacrifice))
+      {
+	filter.addTarget(MoveFlags::Sacrifice);
+	continue;
+      }
+#endif
       if ((this->bestResultInSolved == PawnCheckMate)
 	  && (! filter.isTarget(MoveFlags::NoPromote)))
       {

@@ -306,6 +306,13 @@ examine_moves:
     record->bestMove = &*p;
     return;
   }
+#ifdef DELAY_SACRIFICE
+  if (! record->filter.isTarget(MoveFlags::Sacrifice))
+  {
+    record->filter.addTarget(MoveFlags::Sacrifice);
+    goto examine_moves;
+  }
+#endif
   if ((record->bestResultInSolved == PawnCheckMate)
       && (! record->filter.isTarget(MoveFlags::NoPromote)))
   {

@@ -23,9 +23,11 @@ namespace osl
 	Interpose=2,
 	/** 歩飛角の不成の指手. 攻撃側で打歩詰があったときだけ使う. */
 	NoPromote=4,
+	/** 捨駒の攻撃 最初は読まない */
+	Sacrifice=8,
 	/** 深さの浅い子供へのリンク.
 	 * ループなどのもと．他の指手が全て詰/不詰の時だけ使用 */
-	Upward=8,
+	Upward=16,
       };
       MoveFlags() : flags(0) {}
       MoveFlags& operator=(Constant flag)
@@ -51,7 +53,7 @@ namespace osl
     struct MoveFilter
     {
       unsigned char mask;
-      MoveFilter() : mask(15)
+      MoveFilter() : mask(31)
       {
       }
       bool isTarget(MoveFlags flags) const
