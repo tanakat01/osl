@@ -29,51 +29,65 @@ namespace osl
   template<class State,Player P>
   int PieceEval::computeValWithMove(State& state,Move move) const{
     Position to=getTo(move);
-    if(!state.hasEffectBy(alt(P),to)){
+    const bool kingIsMated = state.template kingCanBeCaptured<P>();
+    
+    if ((! state.hasEffectBy(alt(P),to))
+	&& (! kingIsMated)) {
       const int val = getVal()+diffWithMove(move);
       assert(isEvalValueConsistent(val));
       return val;
     }
     state.doMove(move);
-    SortedPieces<State> myPieces,opponentPieces;
-    state.template forSortedEffect<State,P,SortedPieces<State> >(to, myPieces);
-    state.template forSortedEffect<State,PlayerTraits<P>::opponent,SortedPieces<State> >(to, opponentPieces);
-    int vals[40];
-    PtypeO ptypeO=getPtypeO(move);
     int val=getVal();
-    size_t i;
-    for(i=0;i<opponentPieces.size();i++){
-      vals[i*2]=val;
-      // opponentMove
-      val+=ptypeEvalTable.getCaptureVal(ptypeO);
-      Piece oppPiece=opponentPieces[i];
-      ptypeO=getPtypeO(oppPiece);
-      if(canPromote(ptypeO) &&
-	 (canPromotePosition<PlayerTraits<P>::opponent>(to) ||
-	  canPromotePosition<PlayerTraits<P>::opponent>(getPosition(oppPiece)))){
-	ptypeO=promote(ptypeO);
-	val+=ptypeEvalTable.getPromoteVal(ptypeO);
+    if (state.template kingCanBeCaptured<P>()) 
+    {
+      // 動いた結果王が取られたら負け
+      val = EvalTraits<P>::minusInfty+EvalTraits<P>::delta;
+      goto undo_and_return_val;
+    }
+    else
+    {
+      // SOMA
+      SortedPieces<State> myPieces,opponentPieces;
+      state.template forSortedEffect<State,P,SortedPieces<State> >(to, myPieces);
+      state.template forSortedEffect<State,PlayerTraits<P>::opponent,SortedPieces<State> >(to, opponentPieces);
+      int vals[40];
+      PtypeO ptypeO=getPtypeO(move);
+      size_t i;
+      for(i=0;i<opponentPieces.size();i++){
+	vals[i*2]=val;
+	// opponentMove
+	val+=ptypeEvalTable.getCaptureVal(ptypeO);
+	Piece oppPiece=opponentPieces[i];
+	ptypeO=getPtypeO(oppPiece);
+	if(canPromote(ptypeO) &&
+	   (canPromotePosition<PlayerTraits<P>::opponent>(to) ||
+	    canPromotePosition<PlayerTraits<P>::opponent>(getPosition(oppPiece)))){
+	  ptypeO=promote(ptypeO);
+	  val+=ptypeEvalTable.getPromoteVal(ptypeO);
+	}
+	vals[i*2+1]=val;
+	// myMove
+	if(i>=myPieces.size()){
+	  break;
+	}
+	val+=ptypeEvalTable.getCaptureVal(ptypeO);
+	Piece myPiece=myPieces[i];
+	ptypeO=getPtypeO(myPiece);
+	if(canPromote(ptypeO) &&
+	   (canPromotePosition<P>(to) ||
+	    canPromotePosition<P>(getPosition(myPiece)))){
+	  ptypeO=promote(ptypeO);
+	  val+=ptypeEvalTable.getPromoteVal(ptypeO);
+	}
       }
-      vals[i*2+1]=val;
-      // myMove
-      if(i>=myPieces.size()){
-	break;
-      }
-      val+=ptypeEvalTable.getCaptureVal(ptypeO);
-      Piece myPiece=myPieces[i];
-      ptypeO=getPtypeO(myPiece);
-      if(canPromote(ptypeO) &&
-	 (canPromotePosition<P>(to) ||
-	  canPromotePosition<P>(getPosition(myPiece)))){
-	ptypeO=promote(ptypeO);
-	val+=ptypeEvalTable.getPromoteVal(ptypeO);
+      for(int j=i-1;j>=0;j--){
+	//
+	val=EvalTraits<P>::max(val,vals[j*2+1]);
+	val=EvalTraits<PlayerTraits<P>::opponent>::max(val,vals[j*2]);
       }
     }
-    for(int j=i-1;j>=0;j--){
-      //
-      val=EvalTraits<P>::max(val,vals[j*2+1]);
-      val=EvalTraits<PlayerTraits<P>::opponent>::max(val,vals[j*2]);
-    }
+  undo_and_return_val:
     state.undoMove(move);
     assert(isEvalValueConsistent(val));
     return val;

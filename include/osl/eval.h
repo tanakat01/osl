@@ -46,6 +46,25 @@ namespace osl{
       return ev.getVal();
     }
 
+    /** 
+     * Player P の王に利きがあるかどうか
+     * effectState に作るかどうか迷うところ
+     */
+    template <Player P>
+    bool kingCanBeCaptured()
+    {
+      const int kingIndex=ptypeTable.getKingIndex(P);
+      const Position kingPosition=getPosition(getPieceOf(kingIndex));
+      return hasEffectBy(PlayerTraits<P>::opponent, kingPosition);
+    }
+    bool kingCanBeCaptured(Player P)
+    {
+      if (P==BLACK)
+	return kingCanBeCaptured<BLACK>();
+      else
+	return kingCanBeCaptured<WHITE>();
+    }
+    
     template<Player P>
     int computeValWithMove(Move move) {
       return ev.template computeValWithMove<EvalState<State,EvalT>,P>(*this,move);
