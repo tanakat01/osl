@@ -147,12 +147,35 @@ namespace osl{
       hashGenTable.subHashKey(hash,to,ptypeo);
       hashGenTable.addHashKey(hash,from,oldPtypeo);
     }
-    void doPutMove(Position to,Ptype ptype);
-    void undoPutMove(Position to,Ptype ptype);
-    void doCaptureMove(Position from, Position to, Piece p1,int promoteMask);
-    void undoCaptureMove(Position from, Position to, Ptype capturePtype,int promoteMask);
-    void doMove(Move move);
-    void undoMove(Move move);
+    void doPutMove(Position to,Ptype ptype){
+      State::doPutMove(to,ptype);
+      hashGenTable.subHashKey(hash,OFFBOARD,newPtypeO(getTurn(),ptype));
+      hashGenTable.addHashKey(hash,to,newPtypeO(getTurn(),ptype));
+    }
+    void undoPutMove(Position to,Ptype ptype){
+      State::undoPutMove(to,ptype);
+      hashGenTable.addHashKey(hash,OFFBOARD,newPtypeO(getTurn(),ptype));
+      hashGenTable.subHashKey(hash,to,newPtypeO(getTurn(),ptype));
+    }
+    void doCaptureMove(Position from, Position to, Piece p1,int promoteMask){
+      State::doCaptureMove(from,to,p1,PromoteMask);
+      Ptype capturePtype=getPtype(p1);
+      Piece p0=getPieceAt(from);
+      Piece newPiece=promoteWithMask(p0,promoteMask);
+      // 取った駒
+      hashGenTable.subHashKey(hash,to,newPtypeO(alt(getTurn()),capturePtype));
+      hashGenTable.addHashKey(hash,OFFBOARD,newPtypeO(getTurn(),unpromote(capturePtype)));
+      // 移動した駒
+      
+      
+
+    }
+    void undoCaptureMove(Position from, Position to, Ptype capturePtype,int promoteMask){
+    }
+    void doMove(Move move){
+    }
+    void undoMove(Move move){
+    }
     template <class T,class F>
     T doUndoSimpleMove(F func,Position from, Position to, int promoteMask);
     template <class T,class F>
