@@ -76,3 +76,77 @@ std::ostream& operator<<(std::ostream& os,const PieceMask pieceMask){
 }
 
 } // namespace osl
+
+template<osl::Ptype T>
+void osl::NumTable::initPtype(){
+  for(int num=PtypeTraits<T>::indexMin;num<PtypeTraits<T>::indexLimit;num++){
+    ptypes[num]=T;
+#if 0
+    masks[num]=PtypeFuns<T>::indexMask;
+#endif
+  }
+}
+osl::NumTable::NumTable(){
+  initPtype<PAWN>();
+  initPtype<LANCE>();
+  initPtype<KNIGHT>();
+  initPtype<SILVER>();
+  initPtype<GOLD>();
+  initPtype<KING>();
+  initPtype<BISHOP>();
+  initPtype<ROOK>();
+}
+
+#if 0
+class NumToPtypeTable{
+ private:
+  Ptype contents[PIECE_SIZE];
+  template<Ptype T>
+    void initPtype(){
+    for(int num=PtypeTraits<T>::indexMin;num<PtypeTraits<T>::indexLimit;num++)
+      contents[num]=T;
+  }
+ public:
+  NumToPtypeTable() {
+    initPtype<PAWN>();
+    initPtype<LANCE>();
+    initPtype<KNIGHT>();
+    initPtype<SILVER>();
+    initPtype<GOLD>();
+    initPtype<KING>();
+    initPtype<BISHOP>();
+    initPtype<ROOK>();
+  }
+  const Ptype& operator[](int num) const{
+    assert(validNum(num));
+    return const_cast<Ptype&>(contents[num]);
+  }
+};
+extern const NumToPtypeTable numToPtype;
+
+class NumToMaskLowTable{
+ private:
+  unsigned int contents[PIECE_SIZE];
+  template<Ptype T>
+    void initPtype(){
+    for(int num=PtypeTraits<T>::indexMin;num<PtypeTraits<T>::indexLimit;num++)
+      contents[num]=PtypeFuns<T>::indexMask;
+  }
+ public:
+  NumToMaskLowTable(){
+    initPtype<PAWN>();
+    initPtype<LANCE>();
+    initPtype<KNIGHT>();
+    initPtype<SILVER>();
+    initPtype<GOLD>();
+    initPtype<KING>();
+    initPtype<BISHOP>();
+    initPtype<ROOK>();
+  }
+  const unsigned int& operator[](int num) const{
+    assert(validNum(num));
+    return const_cast<unsigned int&>(contents[num]);
+  }
+};
+extern const NumToMaskLowTable numToMaskLow;
+#endif

@@ -220,27 +220,16 @@ namespace osl{
   
   
   class DirectionTable{
-  public:
     Direction directions[(8*BOARD_WIDTH+8)*2+1];
     static const Offset offsets[DIRECTION_SIZE];
-    void setDirection(Offset offset,Direction dir){
-      assert(-((8*BOARD_WIDTH)+8)<=offset && offset<=8*BOARD_WIDTH+8);
-      directions[static_cast<int>(offset)+8*BOARD_WIDTH+8]=dir;
-    }
-    void setDirections(Offset offset,Direction dir){
-      Offset offset1=offset;
-      for(int i=1;i<=8;i++){
-	setDirection(offset1,dir);
-	offset1+=offset;
-      }
-    }
+    void setDirection(Offset offset,Direction dir);
+    void setDirections(Offset offset,Direction dir);
     void init();
+  public:
     static Offset getOffset(Direction dir){
       return offsets[static_cast<int>(dir)];
     }
-    DirectionTable(){
-      init();
-    }
+    DirectionTable();
     Direction getDirection(Offset offset) const{
       assert(-((8*BOARD_WIDTH)+8)<=offset && offset<=8*BOARD_WIDTH+8);
       return directions[static_cast<int>(offset)+8*BOARD_WIDTH+8];

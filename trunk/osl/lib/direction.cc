@@ -36,14 +36,28 @@ namespace osl{
 
 }
 
-    void osl::DirectionTable::init(){
-      std::fill(&directions[0],&directions[(8*BOARD_WIDTH+8)*2+1],static_cast<Direction>(0));
-      setDirections(DirectionTraitsGen<LONG_UL>::blackOffset,LONG_UL);
-      setDirections(DirectionTraitsGen<LONG_U>::blackOffset,LONG_U);
-      setDirections(DirectionTraitsGen<LONG_UR>::blackOffset,LONG_UR);
-      setDirections(DirectionTraitsGen<LONG_L>::blackOffset,LONG_L);
-      setDirections(DirectionTraitsGen<LONG_R>::blackOffset,LONG_R);
-      setDirections(DirectionTraitsGen<LONG_DL>::blackOffset,LONG_DL);
-      setDirections(DirectionTraitsGen<LONG_D>::blackOffset,LONG_D);
-      setDirections(DirectionTraitsGen<LONG_DR>::blackOffset,LONG_DR);
+void osl::DirectionTable::setDirection(Offset offset,Direction dir){
+    assert(-((8*BOARD_WIDTH)+8)<=offset && offset<=8*BOARD_WIDTH+8);
+    directions[static_cast<int>(offset)+8*BOARD_WIDTH+8]=dir;
+}
+void osl::DirectionTable::setDirections(Offset offset,Direction dir){
+    Offset offset1=offset;
+    for(int i=1;i<=8;i++){
+	setDirection(offset1,dir);
+	offset1+=offset;
     }
+}
+void osl::DirectionTable::init(){
+    std::fill(&directions[0],&directions[(8*BOARD_WIDTH+8)*2+1],static_cast<Direction>(0));
+    setDirections(DirectionTraitsGen<LONG_UL>::blackOffset,LONG_UL);
+    setDirections(DirectionTraitsGen<LONG_U>::blackOffset,LONG_U);
+    setDirections(DirectionTraitsGen<LONG_UR>::blackOffset,LONG_UR);
+    setDirections(DirectionTraitsGen<LONG_L>::blackOffset,LONG_L);
+    setDirections(DirectionTraitsGen<LONG_R>::blackOffset,LONG_R);
+    setDirections(DirectionTraitsGen<LONG_DL>::blackOffset,LONG_DL);
+    setDirections(DirectionTraitsGen<LONG_D>::blackOffset,LONG_D);
+    setDirections(DirectionTraitsGen<LONG_DR>::blackOffset,LONG_DR);
+}
+osl::DirectionTable::DirectionTable(){
+    init();
+}
