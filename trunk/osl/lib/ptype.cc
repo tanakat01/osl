@@ -139,24 +139,6 @@ void osl::PtypeTable::init()
   effectTableNotLongU.fill();
   shortMoveMask.fill();
   BOOST_STATIC_ASSERT(sizeof(EffectContent) == 4);
-
-  const int bad_i1 = newPtypeO(BLACK,ROOK)-PTYPEO_MIN;
-  const int bad_i2 = newOffset32(-1,8)-OFFSET32_MIN;
-  std::cerr << "---" << "\n";
-  std::cerr << this << "\n";
-  std::cerr << "black rook\n";
-  std::cerr <<    &effect(newPtypeO(BLACK,ROOK),newOffset32(-1,8)) << "\n";
-  std::cerr << &getEffect(newPtypeO(BLACK,ROOK),newOffset32(-1,8)) << "\n";
-  std::cerr << &effectTable[bad_i1][bad_i2] << "\n";
-  std::cerr << &const_cast<const PtypeTable*>(this)->effectTable[bad_i1][bad_i2] << "\n";
-  std::cerr <<    &effect(newPtypeO(BLACK,ROOK),newOffset32(2,8)) << "\n";
-  std::cerr << &getEffect(newPtypeO(BLACK,ROOK),newOffset32(2,8)) << "\n";
-  std::cerr << "white rook\n";
-  std::cerr <<    &effect(newPtypeO(WHITE,ROOK),newOffset32(-1,8)) << "\n";
-  std::cerr << &getEffect(newPtypeO(WHITE,ROOK),newOffset32(-1,8)) << "\n";
-  std::cerr <<    &effect(newPtypeO(WHITE,ROOK),newOffset32(2,8)) << "\n";
-  std::cerr << &getEffect(newPtypeO(WHITE,ROOK),newOffset32(2,8)) << "\n";
-  std::cerr << "---" << "\n";
   assert(&effect(newPtypeO(WHITE,ROOK),newOffset32(2,8))
  	 == &getEffect(newPtypeO(WHITE,ROOK),newOffset32(2,8)));
   assert(getEffect(newPtypeO(BLACK,ROOK),newOffset32(-1,8)) == 0);

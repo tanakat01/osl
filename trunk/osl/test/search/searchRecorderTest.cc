@@ -4,22 +4,22 @@
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
-class mtdfRecorderTest : public CppUnit::TestFixture 
+class SearchRecorderTest : public CppUnit::TestFixture 
 {
-  CPPUNIT_TEST_SUITE( mtdfRecorderTest );
+  CPPUNIT_TEST_SUITE(SearchRecorderTest);
   CPPUNIT_TEST(testWrite);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testWrite();
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(mtdfRecorderTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(SearchRecorderTest);
 
 using namespace osl;
 
-void mtdfRecorderTest::testWrite()
+void SearchRecorderTest::testWrite()
 {
-  SearchRecorder recorder("mtdfRecorderTest.log");
+  SearchRecorder recorder("SearchRecorderTest.log");
   MoveLogProb m(newMove(newPosition(6,5),newPosition(2,1),PBISHOP,KNIGHT,true,BLACK),
 		7777777);
   recorder.tryMove(m, 111, 11111);
