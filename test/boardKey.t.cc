@@ -233,12 +233,7 @@ static void testPlayerBoard(){
     {
       T key2(key1);
       key2.setPlayer(BLACK);
-#if 0
       CPPUNIT_ASSERT_EQUAL(key1[0], (key2[0] & (~(int_t)0x1)));
-#else
-      CPPUNIT_ASSERT(key1[0]==(key2[0] & (~(int_t)0x1)) ||
-		     (std::cerr << key1[0] << "," << key2[0] << std::endl,0));
-#endif
       CPPUNIT_ASSERT(key2.isPlayerOfTurn(BLACK));
       CPPUNIT_ASSERT(!key2.isPlayerOfTurn(WHITE));
       key2.changeTurn();
@@ -256,6 +251,11 @@ static void testPlayerBoard(){
       CPPUNIT_ASSERT_EQUAL(key1[0], key2[0] & (~(int_t)0x1));
       CPPUNIT_ASSERT(key2.isPlayerOfTurn(BLACK));
       CPPUNIT_ASSERT(!key2.isPlayerOfTurn(WHITE));
+
+      key2.setPlayer(WHITE);
+      CPPUNIT_ASSERT_EQUAL(key1[0], key2[0] & (~(int_t)0x1));
+      CPPUNIT_ASSERT(!key2.isPlayerOfTurn(BLACK));
+      CPPUNIT_ASSERT(key2.isPlayerOfTurn(WHITE));
     }
   }
 }

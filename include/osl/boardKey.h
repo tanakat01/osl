@@ -50,12 +50,11 @@ namespace osl{
       elements[0]^=static_cast<int_t>(1);
     }
     /**
-     * setされていない状況でだけ使うべし．
+     * 元々 whiteの時もblackにsetできるようにする
      */
     void setPlayer(Player p) 
     { 
-      assert((elements[0]&static_cast<int_t>(1))==static_cast<int_t>(0));
-      elements[0]|=playerToIndex(p);
+      elements[0]=(elements[0]& ~static_cast<int_t>(1))|playerToIndex(p);
     }
     bool isPlayerOfTurn(Player p) const
     {
