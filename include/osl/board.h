@@ -4,6 +4,7 @@
 #include <iostream>
 #include "player.h"
 namespace osl {
+
 enum Position{
   OFFBOARD=0,
   POSITION_MIN=0,
@@ -111,8 +112,8 @@ inline int reverseY(int y){
   return 10-y;
 }
 
-static const int onBoardMax=newPosition(9,9);
-static const int onBoardMin=newPosition(1,1);
+ static Position onBoardMax(){ return newPosition(9,9);}
+ static Position onBoardMin(){return newPosition(1,1);}
 
  static inline Position& operator++(Position& pos){
    pos=static_cast<Position>(static_cast<int>(pos)+1);
@@ -168,7 +169,7 @@ std::ostream& operator<<(std::ostream&,const Offset);
 
 enum BitXmask{
   XMASK_NULL=0,
-  XMASK_MAX=0x3ff
+  XMASK_MAX=0x3fe
 };
 
 inline void clearAll(BitXmask& mask){
