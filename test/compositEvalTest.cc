@@ -49,10 +49,7 @@ void compositEvalTest::testConsistent()
     fileName = "./kifdat/" + fileName;
 
     Record rec=CsaFile(fileName).getRecord();
-    BitSimpleState state=rec.getInitialState();
-    NumEffectState neState(state);
-    HashEffectState hState(neState);
-    CompositEvalHashEffectState eState(hState);
+    CompositEvalHashEffectState eState(rec.getInitialState());
     std::vector<osl::Move> moves=rec.getMoves();
 
     DoUndoMoveLockTest<CompositEvalHashEffectState> lockTest(eState, moves);
@@ -88,10 +85,7 @@ void compositEvalTest::testDoUndoMove(){
 
     CsaFile file("./kifdat/"+fileName);
     Record rec=file.getRecord();
-    BitSimpleState state=rec.getInitialState();
-    NumEffectState neState(state);
-    HashEffectState hState(neState);
-    CompositEvalHashEffectState eState(hState);
+    CompositEvalHashEffectState eState(rec.getInitialState());
 
     std::vector<osl::Move> moves=rec.getMoves();
   

@@ -300,10 +300,7 @@ void piecePairEvalTest::testConsistent(){
     fileName = "./kifdat/" + fileName;
 
     Record rec=CsaFile(fileName).getRecord();
-    BitSimpleState state=rec.getInitialState();
-    NumEffectState neState(state);
-    HashEffectState hState(neState);
-    PairEvalHashEffectState eState(hState);
+    PairEvalHashEffectState eState(rec.getInitialState());
     std::vector<osl::Move> moves=rec.getMoves();
 
     DoUndoMoveLockTest<PairEvalHashEffectState> lockTest(eState, moves);
@@ -326,10 +323,7 @@ void piecePairEvalTest::testDoUndoMove(){
 
     CsaFile file("./kifdat/"+fileName);
     Record rec=file.getRecord();
-    BitSimpleState state=rec.getInitialState();
-    NumEffectState neState(state);
-    HashEffectState hState(neState);
-    PairEvalHashEffectState eState(hState);
+    PairEvalHashEffectState eState(rec.getInitialState());
 
     std::vector<osl::Move> moves=rec.getMoves();
   
