@@ -91,7 +91,8 @@ CHECKMATE_OBJS = dualCheckMateSearcher.o \
 	analyzer/treeWriter.o analyzer/recordSet.o analyzer/treeTraverser.o \
 	analyzer/proofTreeTraverser.o analyzer/disproofTreeTraverser.o \
 	analyzer/proofTreeDepth.o \
-	h_estimator/slowEval.o h_estimator/nearKing24.o
+	h_estimator/slowEval.o h_estimator/nearKing24.o \
+	h_seed/features.o
 NTESUKI_OBJS = ntesukiResult.o ntesukiRecord.o ntesukiTable.o
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
