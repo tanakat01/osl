@@ -50,6 +50,7 @@ namespace osl
    *  - PieceOnBoardTypePromotion<Player P,Ptype Type,Ptype MoveType,PromoteType CanP>
    *  - PieceOnBoardType<Player P, Ptype T>
    *  - PieceOnBoard<Player P>
+   *  - KingWalk<Player P>
    *  primary method¤ò
    *   template<Player P> 
    *   static void generateMovesPiece(const State& state, Piece const& piece, Action& action);
