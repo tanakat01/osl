@@ -40,13 +40,6 @@ doSimpleMove(const SimpleState& state,Position from, Position to,
   val += diffAfterSimpleMove(state, from, to, promoteMask);
 }
 
-#if 0
-int osl::eval::PiecePairEval::    
-computeValWithMove(Player, const SimpleState& state, Move move) const
-{
-  return roundUp(val + diffWithMove(state, move));
-}
-#endif
 
 void osl::eval::PiecePairEval::
 doDropMove(const SimpleState& state,Position to,Ptype ptype)

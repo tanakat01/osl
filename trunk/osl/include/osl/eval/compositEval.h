@@ -45,27 +45,6 @@ namespace osl
     {
       return composeValue(PieceEval::pawnValue(), 0, 0);
     }
-
-    /**
-     * SOMA 反 pieceEval 卞リ六月杅親
-     */
-    template<class State,Player P>
-    int computeValWithMove(const State& state,Move move) const
-    {
-      const int valEv = pieceEv.computeValWithMove<State,P>(state,move);
-      return composeValue(valEv, 
-			  pairEv.computeValWithMove<State,P>(state,move),
-			  getProgress());
-    }
-    template<class State,Player P>
-    int computeValWithTakeBack(const State& state, Position focus) const
-    {
-      const int valEv = pieceEv.computeValWithTakeBack<State,P>(state,focus);
-      return composeValue(valEv, 
-			  pairEv.computeValWithTakeBack<State,P>(state,focus),
-			  getProgress());
-    }
-
     template <class State>
     int diffWithMove(const State& state, Move move) const
     {
@@ -74,7 +53,6 @@ namespace osl
 			  PiecePairEval::diffWithMove(state, move),
 			  getProgress());
     }
-
     template<class State> 
     void doSimpleMove(State const& state,Position from, Position to, 
 		      int promoteMask)
