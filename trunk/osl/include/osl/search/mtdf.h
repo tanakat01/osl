@@ -121,7 +121,8 @@ namespace osl
       const Move selectBestMoveByHigherF(SimpleHashRecord *record, int limit, 
 					 SearchMoveSorter<P>& lower_moves, SearchMoveSorter<P>& higher_moves);
       template <Player P>
-      void triageMovesSpeculatively(SearchMoveSorter<P>& higher_moves, int limit);
+      void triageMovesSpeculatively(SearchMoveSorter<P>& higher_moves, int limit,
+				    int jump);
     public:
       /**
        * トップレベル で moves の手を全部調べて 
