@@ -44,6 +44,7 @@ namespace osl
     }
 
     size_t size() const { return index; }
+    bool empty() const { return size() == 0; }
     size_t capacity() const { return Capacity; }
     
     T const& operator[] (size_t i) const
