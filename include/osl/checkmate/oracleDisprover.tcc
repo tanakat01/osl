@@ -209,7 +209,7 @@ attack(CheckHashRecord *record, const DisproofOracleAttack<P>& oracle)
     {
       record->setDisproofPieces(DisproofPieces::leaf(*state, alt(P), 
 						     record->stand(alt(P))));
-      record->template propagateNoCheckmate<P>(ProofDisproof::NoCheckmate());
+      record->propagateNoCheckmate<P>(ProofDisproof::NoCheckmate());
       CheckmateRecorder::setLeaveReason("no attack moves");
       return;
     }
@@ -310,7 +310,8 @@ examine_moves:
       if (! record->proofDisproof().isCheckmateSuccess())
       {
 	record->setProofPiecesAttack(P);
-	record->template propagateCheckmate<P>(pdp);
+	record->propagateCheckmate<P>(pdp);
+	check_assert(record->isConsistent());
       }
       return;
     }
@@ -366,14 +367,14 @@ examine_moves:
     }
     else
     {
-      record->template setLoopDetectionInAttack<P>(path);
+      record->setLoopDetectionInAttack<P>(path);
     }
   }
   else
   {
     record->setDisproofPieces(DisproofPieces::attack(record->moves, *state, 
 						     record->stand(alt(P))));
-    record->template propagateNoCheckmate<P>(record->bestResultInSolved);
+    record->propagateNoCheckmate<P>(record->bestResultInSolved);
     record->twins.clear();
   }
   return;
@@ -412,6 +413,7 @@ confirmNoEscape(CheckHashRecord *record)
   {
     record->setProofPieces(ProofPieces::leaf(*state, P, record->stand(P)));
     record->propagateCheckmate<P>(ProofDisproof::NoEscape());
+    check_assert(record->isConsistent());
     return;
   }
 #ifdef CHECKMATE_DEBUG
@@ -569,7 +571,7 @@ defense(CheckHashRecord *record, const DisproofOracleDefense<P>& oracle)
     }
     else
     {
-      record->template setLoopDetectionTryMerge<P>
+      record->setLoopDetectionTryMerge<P>
 	(path, *record->getBestMove(), loop->loopTo);
     }
     CheckmateRecorder::setLeaveReason("loop confirmation");
@@ -598,7 +600,7 @@ defense(CheckHashRecord *record, const DisproofOracleDefense<P>& oracle)
       {
 	check_assert(! pdp.isLoopDetection());
 	record->setDisproofPiecesDefense(alt(P));
-	record->template propagateNoCheckmate<P>(pdp);
+	record->propagateNoCheckmate<P>(pdp);
 	record->twins.clear();
       }
       return;
@@ -614,7 +616,7 @@ defense(CheckHashRecord *record, const DisproofOracleDefense<P>& oracle)
       }
       else
       {
-	record->template
+	record->
 	  setLoopDetectionTryMerge<P>(path, *record->getBestMove(), loop->loopTo);
       }
       CheckmateRecorder::setLeaveReason("loop confirmation after move");
@@ -637,7 +639,8 @@ failure_end:
   if (record->moves.empty())
   {
     record->setProofPieces(ProofPieces::leaf(*state, P, record->stand(P)));
-    record->template propagateCheckmate<P>(ProofDisproof::NoEscape());
+    record->propagateCheckmate<P>(ProofDisproof::NoEscape());
+    check_assert(record->isConsistent());
   }
   else
   {
