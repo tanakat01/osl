@@ -65,7 +65,8 @@ MOVE_CLASSIFIER_OBJS = checkTest.o kingOpenMoveTest.o safeMoveTest.o \
 SEARCH_OBJS = mtdfTest.o problems.o \
 	searchRecorderTest.o simpleHashTableTest.o \
 	mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \
-	mtdfCaptureCheckIDTest.o mtdfdebug.o quiescenceSearch.t.o \
+	mtdfCaptureCheckIDTest.o mtdfdebug.o \
+	quiescenceSearch.t.o quiescenceRecord.t.o \
 	analyzer/dotAnalyzer.t.o 
 CHECKMATE_OBJS = dualCheckMateSearcherTest.o proofDisProofTest.o \
 	checkHashRecordTest.o oracleProverTest.o oracleDisproverTest.o \
