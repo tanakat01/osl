@@ -4,16 +4,15 @@
 #include <cassert>
 #include <iosfwd>
 
+using namespace osl::checkmate;
+
 namespace osl{
   namespace ntesuki{
     /**
      * n 手すきを探索した結果を保存しておくための型.
      * 現在では checkmate の ProofDisProof
      */
-    class PdNtesukiResult
-    {
-      typedef checkmate::ProofDisproof PdNtesukiResult;
-    }
+    typedef ProofDisproof PdNtesukiResult;
   }
 }
 #endif /* _ID_NTESUKI_RESULT_H */
