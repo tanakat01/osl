@@ -1,7 +1,7 @@
 /* csaLogger.h
  */
-#ifndef _CSALOGGER_H
-#define _CSALOGGER_H
+#ifndef GAME_PLAYING_CSALOGGER_H
+#define GAME_PLAYING_CSALOGGER_H
 
 #include <iosfwd>
 namespace osl
@@ -10,8 +10,10 @@ namespace osl
   class SimpleState;
   namespace game_playing
   {
+    class TimeKeeper;
+    
     /**
-     * ´ýÉ÷¤Îµ­Ï¿
+     * ´ýÉè¤Îµ­Ï¿
      */
     class CsaLogger
     {
@@ -24,6 +26,7 @@ namespace osl
 		const SimpleState& state);
       void pushMove(const Move& move, int seconds);
       void popMove();
+      void showTimeLeft(const TimeKeeper&);
       void writeComment(const char *comment);
       void resign();
       void inputError();
@@ -36,7 +39,7 @@ namespace osl
   } // namespace game_playing
 } // namespace osl
 
-#endif /* _CSALOGGER_H */
+#endif /* GAME_PLAYING_CSALOGGER_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

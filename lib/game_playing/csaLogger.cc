@@ -1,6 +1,7 @@
 /* csaLogger.cc
  */
 #include "osl/game_playing/csaLogger.h"
+#include "osl/game_playing/timeKeeper.h"
 #include "osl/simpleState.h"
 #include "osl/record/csa.h"
 #include <iostream>
@@ -35,6 +36,13 @@ void osl::game_playing::
 CsaLogger::popMove()
 {
   writeLine("%MATTA");	// csa の%MATTA は2手戻すので意味が違う?
+}
+
+void osl::game_playing::
+CsaLogger::showTimeLeft(const TimeKeeper& keeper)
+{
+  output << "'time left " << keeper.timeLeft(BLACK) << " " << keeper.timeLeft(WHITE)
+	 << std::endl << std::flush;
 }
 
 void osl::game_playing::

@@ -7,6 +7,7 @@
 #include "osl/carray.h"
 // Sennichite only
 #include "osl/repetitionCounter.h" 
+#include "osl/game_playing/timeKeeper.h" 
 
 namespace osl
 {
@@ -23,7 +24,9 @@ namespace osl
       CArray<bool,2> computers;
       boost::scoped_ptr<GameState> state;
       CsaLogger& logger;
+      /** 後でTimeKeeperに統合予定 */
       CsaTime csa_time;
+      TimeKeeper time_keeper;
       
       ComputerPlayer *player(Player turn) const
       {

@@ -1,7 +1,5 @@
 #ifndef _CSA_TIME_H
 #define _CSA_TIME_H
-#include "osl/stl/stack.h"
-#include "osl/player.h"
 #include <string>
 #include <sys/time.h>
 
