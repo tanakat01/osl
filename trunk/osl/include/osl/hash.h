@@ -31,6 +31,10 @@ namespace osl{
       v[1]=(unsigned int)random(); 
       v[2]=(unsigned int)random();
     }
+    friend std::ostream& operator<<(std::ostream& os,const HashKey& h){
+      return os << std::hex << std::setfill('0') << std::setw(8) <<
+	h.v[0] << ':' << h.v[1] << ':' << h.v[2];
+    }
     friend bool operator==(const HashKey& h1,const HashKey& h2){
       if(h1.v[1]!=h2.v[1]) return false;
       if(h1.v[2]!=h2.v[2]){
@@ -82,17 +86,61 @@ namespace osl{
   template<class State,class HashT>
   class HashState : public State{
     HashT hash;
-    friend inline std::ostream& operator<<(std::ostream& os,const HashState& state);
+    friend inline std::ostream& operator<<(std::ostream& os,const HashState& state){
+      os << state.hash << std::endl;
+      return os<<state;
+    }
     friend bool operator==(const HashState& s1,
-			   const HashState& s2);
+			   const HashState& s2){
+      if(s1.hash != s2.hash) return false;
+      // assertを入れたいが
+      return true;
+    }
     friend bool operator!=(const HashState& s1,
-			   const HashState& s2);
+			   const HashState& s2){
+      return !(s1==s2);
+    }
   public:
     //    explicit HashState();
-    explicit HashState(State& state);
+    explicit HashState(State& state) :State(state){
+      hash=calculateHash(*this);
+    }
+    static HashT calculateHash(State& state){
+      HashT v(0,0,0);
+      for(int num=0;num<40;num++){
+	if(state.getOffBoardMask(0).isSet(num)){
+	  hashGenTable.addHashKey(v,newPosition(0,0),
+				  newPtypeO(BLACK,numTable.getPtype(num)));
+	}
+	else if(state.getOffBoardMask(1).isSet(num)){
+	  hashGenTable.addHashKey(v,newPosition(0,0),
+				  newPtypeO(WHITE,numTable.getPtype(num)));
+	}
+	else{
+	  Piece p=state.getPieceOf(num);
+	  PtypeO ptypeo=getPtypeO(p);
+	  hashGenTable.addHashKey(v,getPosition(p),getPtypeO(p));
+	}
+      }
+    }
     // move methods
-    void doSimpleMove(Position from, Position to, int promoteMask);
-    void undoSimpleMove(Position from, Position to, int promoteMask);
+    void doSimpleMove(Position from, Position to, int promoteMask){
+      PtypeO ptypeo=getPtypeO(getPieceAt(from));
+      PtypeO newPtypeo=promoteWithMask(ptypeo,promoteMask);
+      State::doSimpleMove(from,to,promoteMask);
+      assert(newPtypeo==getPtypeO(getPieceAt(to)));
+      hashGenTable.subHashKey(hash,from,ptypeo);
+      hashGenTable.addHashKey(hash,to,newPtypeo);
+    }
+    void undoSimpleMove(Position from, Position to, int promoteMask){
+      PtypeO ptypeo=getPtypeO(getPieceAt(to));
+      PtypeO oldPtypeo=unpromoteWithMask(ptypeo,promoteMask);
+      State::undoSimpleMove(from,to,promoteMask);
+      assert(oldPtypeo==getPtypeO(getPieceAt(from)));
+      hashGenTable.subHashKey(hash,to,ptypeo);
+      hashGenTable.addHashKey(hash,from,oldPtypeo);
+      
+    }
     void doPutMove(Position to,Ptype ptype);
     void undoPutMove(Position to,Ptype ptype);
     void doCaptureMove(Position from, Position to, Piece p1,int promoteMask);
@@ -107,14 +155,6 @@ namespace osl{
     T doUndoCaptureMove(F func,Position from, Position to, Piece p1,int promoteMask);
     template<class T,class F>
     T doUndoMove(F func,Move move);
-    // effect
-    bool hasEffectBy(Player player,Position p);
-    bool hasEffectByBoard(Player player,Position p);
-    template<Player P>
-    inline bool hasEffectPos(Position p);
-    template<Player P>
-    inline bool hasEffectPosBoard(Position p);
-    bool isConsistent(bool showError);
   };
 }
 #if __GNUG__ >= 3

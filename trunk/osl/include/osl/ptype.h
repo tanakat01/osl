@@ -351,6 +351,20 @@ static inline PtypeO newPtypeO(Player player,Ptype ptype){
    return ret;
  }
 
+ // pieceをpromoteさせるためのもの
+ // promoteMaskは0x80000 か0
+ static inline PtypeO promoteWithMask(PtypeO ptypeO,int promoteMask) {
+   PtypeO ret=static_cast<PtypeO>(static_cast<int>(ptypeO)-(promotemask>>16)); 
+   return ret;
+ }
+
+ // pieceをpromoteさせるためのもの
+ // promoteMaskは0x80000 か0
+ static inline PtypeO unpromoteWithMask(PtypeO ptypeO,int promoteMask) {
+   PtypeO ret=static_cast<PtypeO>(static_cast<int>(ptypeO)+(promotemask>>16)); 
+   return ret;
+ }
+
 inline bool isValid(PtypeO ptypeO) {
   return static_cast<int>(ptypeO)>=PTYPEO_MIN &&
     static_cast<int>(ptypeO)<=PTYPEO_MAX;
