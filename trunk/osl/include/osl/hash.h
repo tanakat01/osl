@@ -274,12 +274,12 @@ void osl::HashState<State,HashT>::print(std::ostream& os) const {
 }
 
 template<class State,class HashT> inline
-bool osl::operator!=(const osl::HashState<State,HashT>& s1, const osl::HashState<State,HashT>& s2){
+bool operator!=(const osl::HashState<State,HashT>& s1, const osl::HashState<State,HashT>& s2){
   return !(s1==s2);
 }
 
 template<class State,class HashT>
-std::ostream& osl::operator<<(std::ostream& os,const osl::HashState<State,HashT>& state){
+std::ostream& operator<<(std::ostream& os,const osl::HashState<State,HashT>& state){
   state.print(os);
   return os;
 }

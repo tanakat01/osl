@@ -2,6 +2,7 @@
  */
 #include "osl/piecePairEval.h"
 #include <algorithm>
+#include <cmath>
 #define USE_STDIO
 #ifdef USE_STDIO
 #  include <cstdio>
