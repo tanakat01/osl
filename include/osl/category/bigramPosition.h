@@ -11,7 +11,6 @@
 
 #include <boost/scoped_ptr.hpp>
 #include <map>
-#include <iostream>
 
 namespace osl
 {
