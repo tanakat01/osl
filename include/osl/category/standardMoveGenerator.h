@@ -52,8 +52,11 @@ namespace osl
 							       NullCategory
 							      )))))))))))))))))))>    
     NewClassifier;
-    typedef Classify<CL(BigramPosition, CL(SamePlayerBigramPosition,
-					   NullCategory))> 
+    typedef Classify<CL(BigramPosition,
+			CL(SamePlayerBigramPosition,
+			   CL(PawnBeforePawn,
+			      CL(EnoughEffectCheck,
+				 NullCategory))))>
     BigramClassifier;
     /**
      * ³ÎÎ¨Ãµº÷¤Ç»È¤¦ MoveGenerator.
