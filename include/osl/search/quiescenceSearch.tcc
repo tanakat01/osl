@@ -25,10 +25,10 @@ namespace osl
     {
       enum { KnightCaptureDepth = 3 };
       enum { 
-	EscapeDepthFromRoot = 0, 
+	EscapeDepthFromRoot = 1, 
 	AttackKnightDepthFromRoot = 2,
-	DropDepthFromRoot = 0,
-	AttackMajorPieceDepthFromRoot = 0,
+	DropDepthFromRoot = 2,
+	AttackMajorPieceDepthFromRoot = 2,
       };
     };
 
