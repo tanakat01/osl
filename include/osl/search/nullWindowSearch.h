@@ -28,10 +28,10 @@ namespace osl
     {
       typedef SearchFramework<State,MoveGenerator,Table,Recorder,
 			      Probabilities> framework_t;
-    protected:
-      NullWindow nullWindow;
+    private:
+      NullWindow window;
     public:
-      NullWindow getNullWindow() const { return nullWindow; }
+      const NullWindow nullWindow() const { return window; }
       explicit NullWindowSearch(const State& s, 
 				typename framework_t::checkmate_t& checker,
 				MoveStack& moves, Table *t,
@@ -41,6 +41,7 @@ namespace osl
       /** 
        * entrance of null window search.
        * rootDepth, curLimit are initialized here.
+       * @return estimate of evaluation after move
        */
       template <Player P>
       int nullWindowSearch(int threshold, const MoveLogProb& move, 
