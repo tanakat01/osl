@@ -21,7 +21,6 @@ ProofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
 {
   assert(! analyzerStack.findNotLast(record));
   assert(! record->isVisited);
-
   // stack 中に優越関係がある局面があれば，不詰と判断することが妥当だが，
   // 優越関係を使わずに探索した場合は，そのような証明木を得ることがあるので
   // ここでは確認しない．
@@ -32,8 +31,11 @@ ProofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
 
   // 指手がない時は信用
   if (record->moves.empty())
+  {
+    ++leaves;
     return;	// isProof で，前の手が逃げる手になっていなかった時とか
-
+  }
+  
   if (! visited.insert(record).second)
   {
     writer.writeln("confluence");
@@ -102,11 +104,18 @@ ProofTreeTraverser::andNode(Move, const CheckHashRecord *record,
 
   if (record->finalByDominance)
   {
+    ++leaves;
     writer.writeln("finalByDominance");
     return;
   }  
-
+  
   const CheckMoveList& l = record->moves;
+  if (l.empty())
+  {
+    ++leaves;
+    return;
+  }
+  
   for (CheckMoveList::const_iterator p=l.begin(); p!=l.end(); ++p)
   {
     const bool loopToStack = p->record && findLoopToStack(p->record->twins);
