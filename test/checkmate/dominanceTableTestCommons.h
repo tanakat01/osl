@@ -41,7 +41,8 @@ void DominanceTableTestCommons<Table>::testAllocateBlack()
   HashEffectState hState((NumEffectState(state)));
 
   Table table(BLACK);
-  CheckHashRecord *record = table.allocate(hState.getHash());
+  PathEncoding pathBlack(BLACK);
+  CheckHashRecord *record = table.allocate(hState.getHash(), pathBlack);
   CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT_EQUAL(1u, getProof(record->proofDisProof));
   CPPUNIT_ASSERT_EQUAL(1u, getDisProof(record->proofDisProof));
@@ -62,7 +63,7 @@ void DominanceTableTestCommons<Table>::testAllocateBlack()
 "P-00AL\n"
 "+\n").getInitialState();
   HashEffectState hState2((NumEffectState(state2)));
-  CheckHashRecord *record2 = table.allocate(hState2.getHash());
+  CheckHashRecord *record2 = table.allocate(hState2.getHash(), pathBlack);
   CPPUNIT_ASSERT(record2);
   CPPUNIT_ASSERT(record2 != record);
   CPPUNIT_ASSERT_EQUAL(3u, getProof(record2->proofDisProof));
@@ -83,7 +84,7 @@ void DominanceTableTestCommons<Table>::testAllocateBlack()
 "P-00AL\n"
 "+\n").getInitialState();
   HashEffectState hState3((NumEffectState(state3)));
-  CheckHashRecord *record3 = table.allocate(hState3.getHash());
+  CheckHashRecord *record3 = table.allocate(hState3.getHash(), pathBlack);
   CPPUNIT_ASSERT(record3);
   CPPUNIT_ASSERT(record3 != record);
   CPPUNIT_ASSERT_EQUAL(1u, getProof(record3->proofDisProof));
@@ -109,9 +110,9 @@ void DominanceTableTestCommons<Table>::testAllocateWhite()
 "P-00AL\n"
 "-\n").getInitialState();
   HashEffectState hState((NumEffectState(state)));
-
+  PathEncoding pathWhite(WHITE);
   Table table(WHITE);
-  CheckHashRecord *record = table.allocate(hState.getHash());
+  CheckHashRecord *record = table.allocate(hState.getHash(), pathWhite);
   CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT_EQUAL(1u, getProof(record->proofDisProof));
   CPPUNIT_ASSERT_EQUAL(1u, getDisProof(record->proofDisProof));
@@ -132,7 +133,7 @@ void DominanceTableTestCommons<Table>::testAllocateWhite()
 "P-00AL\n"
 "-\n").getInitialState();
   HashEffectState hState2((NumEffectState(state2)));
-  CheckHashRecord *record2 = table.allocate(hState2.getHash());
+  CheckHashRecord *record2 = table.allocate(hState2.getHash(), pathWhite);
   CPPUNIT_ASSERT(record2);
   CPPUNIT_ASSERT(record2 != record);
   CPPUNIT_ASSERT_EQUAL(1u, getProof(record2->proofDisProof));
@@ -153,7 +154,7 @@ void DominanceTableTestCommons<Table>::testAllocateWhite()
 "P-00AL\n"
 "-\n").getInitialState();
   HashEffectState hState3((NumEffectState(state3)));
-  CheckHashRecord *record3 = table.allocate(hState3.getHash());
+  CheckHashRecord *record3 = table.allocate(hState3.getHash(), pathWhite);
   CPPUNIT_ASSERT(record3);
   CPPUNIT_ASSERT(record3 != record);
   CPPUNIT_ASSERT_EQUAL(3u, getProof(record3->proofDisProof));

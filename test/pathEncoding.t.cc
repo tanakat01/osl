@@ -45,8 +45,11 @@ void PathEncodingTest::testDag()
   PathEncoding path1, path2;
   CPPUNIT_ASSERT_EQUAL(BLACK, path1.getTurn());
 
+  PathEncoding path76fu(path1, m76fu);
   path1.pushMove(m76fu);
   CPPUNIT_ASSERT_EQUAL(WHITE, path1.getTurn());
+  CPPUNIT_ASSERT_EQUAL(WHITE, path76fu.getTurn());
+  CPPUNIT_ASSERT_EQUAL(path1, path76fu);
 
   path1.pushMove(m34fu);
   CPPUNIT_ASSERT_EQUAL(BLACK, path1.getTurn());

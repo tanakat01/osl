@@ -456,8 +456,6 @@ void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dumpDepth) cons
   os << "* CheckHashRecord::dump(" << dumpDepth << ") "
      << this << " distance " << distance << " ";
   os << proofDisProof << " " << filter;
-  if (finalByLoopToDominance)
-    os << " loopToDominance";
   if (isFinal(proofDisProof))
     os << " " << bestResultInSolved;
   os << "\n"

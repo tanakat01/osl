@@ -3,16 +3,16 @@
 #ifndef _DOMINANCE_TABLE_H
 #define _DOMINANCE_TABLE_H
 
-#include "osl/checkmate/proofDisProof.h"
-#include "osl/checkmate/checkHashRecord.h"
+#include "osl/player.h"
 #include <boost/scoped_ptr.hpp>
 
 namespace osl
 {
   class HashKey;
-
+  class PathEncoding;
   namespace checkmate
   {
+    class CheckHashRecord;
     /**
      * 詰将棋用のテーブル.
      * ArrayCheckHashTable の簡易版
@@ -22,16 +22,16 @@ namespace osl
       class Table;
       boost::scoped_ptr<Table> table;
       const Player attacker;
-      CheckHashRecord rootNode;
+      boost::scoped_ptr<CheckHashRecord> rootNode;
     public:
       explicit DominanceTable(Player attacker);
       ~DominanceTable();
 
       CheckHashRecord *find(const HashKey& key);
-      CheckHashRecord *allocate(const HashKey& key);
+      CheckHashRecord *allocate(const HashKey& key, const PathEncoding& path);
 
       void clear();
-      CheckHashRecord *root() { return &rootNode; }
+      CheckHashRecord *root() { return rootNode.get(); }
 
       const CheckHashRecord *find(const HashKey& key) const;
       size_t size() const;

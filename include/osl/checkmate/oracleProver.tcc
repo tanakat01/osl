@@ -86,9 +86,10 @@ proofWin(State& state, const PathEncoding& rootPath,
   {
     CheckHashRecord *root = table.root();
     root->distance = path.getDepth()-1;
-    CheckTableUtil::allocateRecord(record, table, state.getHash(), root);
+    CheckTableUtil::allocateRecord(record, table, state.getHash(), path, root);
   }
-  if (! isFinal(record->proofDisProof))
+  if (! isFinal(record->proofDisProof)
+      && (! record->isLoopDetection(path)))
   {
     const bool visitedBeforeAttack = record->isVisited;
     CheckMateRecorder::setNextMove(0);
@@ -129,7 +130,7 @@ proofLose(State& state, const PathEncoding& rootPath,
   {
     CheckHashRecord *root = table.root();
     root->distance = path.getDepth()-1;
-    CheckTableUtil::allocateRecord(record, table, state.getHash(), root);
+    CheckTableUtil::allocateRecord(record, table, state.getHash(), path, root);
   }
   if (record->isLoopDetection(path))
     return false;
@@ -198,7 +199,8 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
   {
     const HashKey& newKey 
       = state->getHash().newHashWithMove(checkMove);
-    CheckTableUtil::allocateRecord(record->getBestMove()->record, table, newKey, record);
+    CheckTableUtil::allocateRecord(record->getBestMove()->record, table, newKey, 
+				   PathEncoding(path, checkMove), record);
   }
 
   if ((! record->getBestMove()->record->isVisited)
@@ -269,7 +271,8 @@ examine_moves:
     {
       const HashKey& newKey 
 	= state->getHash().newHashWithMove(p->move);
-      CheckTableUtil::allocateRecord(p->record, table, newKey, record);
+      CheckTableUtil::allocateRecord(p->record, table, newKey, 
+				     PathEncoding(path, p->move), record);
     }
     if (p->record->isVisited || p->isLoopDetection(path))
     {

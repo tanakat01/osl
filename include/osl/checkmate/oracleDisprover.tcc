@@ -96,12 +96,11 @@ proofNoCheckmate(State& state, const PathEncoding& rootPath,
   {
     CheckHashRecord *root = table.root();
     root->distance = path.getDepth()-1;
-    CheckTableUtil::allocateRecord(record, table, state.getHash(), root);
+    CheckTableUtil::allocateRecord(record, table, state.getHash(), path, root);
   }
 
   if ((! isFinal(record->proofDisProof))
-      && (! record->isLoopDetection(path))
-      && (! oracle.guide->finalByLoopToDominance))
+      && (! record->isLoopDetection(path)))
   {
     const bool visitedBeforeAttack = record->isVisited;
     CheckMateRecorder::setNextMove(0);
@@ -144,12 +143,11 @@ proofEscape(State& state, const PathEncoding& rootPath,
   {
     CheckHashRecord *root = table.root();
     root->distance = path.getDepth()-1;
-    CheckTableUtil::allocateRecord(record, table, state.getHash(), root);
+    CheckTableUtil::allocateRecord(record, table, state.getHash(), path, root);
   }
 
   if ((! isFinal(record->proofDisProof))
-      && (! record->isLoopDetection(path))
-      && (! oracle.guide->finalByLoopToDominance))
+      && (! record->isLoopDetection(path)))
   {
     const bool visitedBeforeDefense = record->isVisited;
     CheckMateRecorder::setNextMove(0);
@@ -220,7 +218,8 @@ examine_moves:
     {
       const HashKey& newKey 
 	= state->getHash().newHashWithMove(p->move);
-      CheckTableUtil::allocateRecord(p->record, table, newKey, record);
+      CheckTableUtil::allocateRecord(p->record, table, newKey, 
+				     PathEncoding(path, p->move), record);
     }
     if (p->record->isVisited
 	|| p->isLoopDetection(path))
@@ -228,8 +227,7 @@ examine_moves:
       bestResultInSolved = betterForAttack(bestResultInSolved, LoopDetection);
       continue;
     }
-    if ((! isFinal(p->record->proofDisProof))
-	&& (! oracle.guide->finalByLoopToDominance))
+    if (! isFinal(p->record->proofDisProof))
     {
       DisproofOracleDefense<P> newOracle = oracle.expandOracle(p->move);
       if (! newOracle.isValid())
@@ -343,7 +341,8 @@ confirmNoEscape(CheckHashRecord *record)
     {
       const HashKey& newKey 
 	= state->getHash().newHashWithMove(p->move);
-      CheckTableUtil::allocateRecord(p->record, table, newKey, record);
+      CheckTableUtil::allocateRecord(p->record, table, newKey, 
+				     PathEncoding(path, p->move), record);
     }
 
     bool isNoEscape;
@@ -428,7 +427,8 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
   {
     const HashKey& newKey 
       = state->getHash().newHashWithMove(escapeMove);
-    CheckTableUtil::allocateRecord(record->getBestMove()->record, table, newKey, record);
+    CheckTableUtil::allocateRecord(record->getBestMove()->record, table, newKey, 
+				   PathEncoding(path, escapeMove), record);
   }
 
   if (record->getBestMove()->record->isVisited
@@ -440,8 +440,7 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
   }
 
   const ProofDisProof& pdp = record->getBestMove()->record->proofDisProof;
-  if ((! isFinal(pdp))
-      && (! oracle.guide->finalByLoopToDominance))
+  if (! isFinal(pdp))
   {
     DisproofOracleAttack<P> newOracle = oracle.expandOracle();
     if (newOracle.isValid())
