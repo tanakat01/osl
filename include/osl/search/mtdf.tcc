@@ -53,50 +53,67 @@ setInitialGuess()
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 osl::Move osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 computeBestMoveIteratively(int limit, Move last_move, const int step, 
-			   const int initialLimit, int nodeLimit, 
+			   const int initial_limit, int node_limit, 
 			   const RealTime& timer)
 {
   this->timer = timer;
   base_t::recorder.resetNodeCount();
-  int limitIterative=initialLimit;
-  Move bestMove = Move::PASS();
+  int limit_iterative=initial_limit;
+  Move best_move = Move::PASS();
   try
   {
-    while (limitIterative < limit)
+    while (limit_iterative < limit)
     {
       if (base_t::table->isVerbose())
-	std::cerr << "iteration " << limitIterative 
+	std::cerr << "iteration " << limit_iterative 
 		  << " " << timer.getTimeLeftApprox() << " left\n";
-      bestMove = computeBestMove(limitIterative,last_move,timer);
+      best_move = computeBestMove(limit_iterative,last_move,timer);
 #ifndef DONT_USE_CHECKMATE
       base_t::recorder.checkmateStatus(checkmateSearcher.searcher(BLACK).getTotalNodeCount());
       base_t::recorder.checkmateStatus(checkmateSearcher.searcher(WHITE).getTotalNodeCount());
 #endif
-      // depth を 200 増やすと8倍くらいになるだろうという読み
-      // 終盤は20倍になることもある
-      if ((base_t::recorder.currentNodeCount() *8 > nodeLimit)
-	  || (timer.getTimeLeftApprox() <= 1))
+      if (! best_move.isPass())
       {
-	if (base_t::table->isVerbose())
-	  std::cerr << "iteration stop\n";
-	return bestMove;
+	// depth を 200 増やすと8倍くらいになるだろうという読み
+	// 終盤は20倍になることもある
+	if ((base_t::recorder.currentNodeCount() *8 > node_limit)
+	    || (timer.getTimeLeftApprox() <= 1))
+	{
+	  if (base_t::table->isVerbose())
+	    std::cerr << "iteration stop\n";
+	  return best_move;
+	}
       }
-      limitIterative += step;
+      limit_iterative += step;
     }
     if (base_t::table->isVerbose())
       std::cerr << "final iteration " << limit
 		<< " " << timer.getTimeLeftApprox() << " left\n";
-    return computeBestMove(limit,last_move,timer);
+    while (true)
+    {
+      best_move = computeBestMove(limit,last_move,timer);
+      if (! best_move.isPass())
+	break;
+
+      // ほっておくと投了
+      if (limit < 2000)
+      {
+	limit += 200;
+	if (base_t::table->isVerbose())
+	  std::cerr << "extend limit to " << limit << " before resign\n";
+      }
+    }
+    return best_move;
   }
   catch (std::exception& e)
   {
     std::cerr << "std exception " << e.what() << "\n";
-    return bestMove;
+    return best_move;
   }
   catch (...)
   {
     std::cerr << "unkown exception\n";
-    return bestMove;
+    return best_move;
   }
 }
 
