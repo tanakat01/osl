@@ -32,7 +32,7 @@ namespace osl
       template<class State, class Table>
       static bool disproof(State& state, PathEncoding& path, Table& table, 
 			   const CheckMove& target, 
-			   const CheckHashRecord *guide);
+			   CheckHashRecord *guide);
 
     };
   } // namespace checkmate
