@@ -1,3 +1,11 @@
+/* fixedDepthSearcher.t.cc
+ * FixedDepthSearcherのテストのためのコード
+ * まだ FixedDepthSearcher はgpshogi本体で使われていないので，
+ * コンパイル時間を減らすために，lib以下では実体を宣言していない
+ * そのため，テストのためにはtccをincludeする必要があるが，テストの
+ * ためのコンパイル時間を減らすために，testAll等からは含まれていないが，
+ * 現時点では削除の予定はないファイル
+ */
 #include "osl/record/csaString.h"
 #include "osl/checkmate/fixedDepthSearcher.tcc"
 
