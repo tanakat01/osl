@@ -42,7 +42,7 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 	container/moveLogProbVector.t.o \
 	misc/fixedCapacityVector.t.o misc/carray.t.o misc/carray2d.t.o \
 	misc/mask.t.o \
-	eval/evalState.t.o eval/pieceEval.t.o eval/compositEval.t.o  \
+	eval/evalState.t.o eval/pieceEval.t.o eval/progressEval.t.o  \
 	eval/ppair/piecePairIndex.t.o eval/ppair/piecePairRawEval.t.o \
 	eval/ppair/piecePairPieceEval.t.o \
 	eval/endgame/attackKing.t.o eval/endgame/defenseKing.t.o \
@@ -71,7 +71,7 @@ EFFECT_UTIL_OBJS = pin.t.o additionalEffect.t.o unblockableCheck.t.o \
 SEARCH_OBJS = mtdf.t.o problems.o simpleHashRecord.t.o \
 	searchRecorder.t.o simpleHashTable.t.o searchMoveSorter.t.o \
 	mtdfSimpleHashTable.t.o mtdfIterativeDeepening.t.o \
-	mtdfRpID.t.o mtdfdebug.o compositMtdfRpID.t.o threatmateState.t.o \
+	mtdfRpID.t.o mtdfdebug.o progressMtdfRpID.t.o threatmateState.t.o \
 	quiescenceSearch.t.o quiescenceRecord.t.o dominanceCheck.t.o \
 	analyzer/dotAnalyzer.t.o analyzer/dotAnalyzerProof.t.o \
 	analyzer/tableAnalyzer.t.o 
