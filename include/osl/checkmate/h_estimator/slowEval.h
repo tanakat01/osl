@@ -18,7 +18,8 @@ namespace osl
 	const double *weights;
 	double intercept;
 	int max;
-	LinearWeights() : weights(0), intercept(0.0), max(1)
+	explicit LinearWeights(const double *w=0, double i=0.0, int m=1)
+	  : weights(w), intercept(i), max(m)
 	{
 	}
       };
@@ -31,6 +32,8 @@ namespace osl
 	static boost::scoped_ptr<h_seed::Features> eval;
 	static LinearWeights attack_proof, attack_disproof;
 	static LinearWeights defense_proof, defense_disproof;
+	static void init(const char *attack_proof, const char *attack_disproof,
+			 const char *defense_proof, const char *defense_disproof);
 	
 	typedef NumEffectState state_t;
 	static void estimate(const LinearWeights& proof, 

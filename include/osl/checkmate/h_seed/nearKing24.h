@@ -6,7 +6,6 @@
 #include "osl/checkmate/h_seed/features.h"
 #include "osl/numEffectState.h"
 #include "osl/pieceStand.h"
-#include "osl/pieceEval.h"
 #include "osl/carray.h"
 #include <iosfwd>
 
@@ -43,8 +42,8 @@ namespace osl
 	  MAX_INDEX = MATERIAL_INDEX + 1,
 	};
       private:
-	PtypeO castle[24];
-	char attack_effect[24];
+	CArray<PtypeO,24> castle;
+	CArray<char,24> attack_effect;
 	Position king_position;
 	PieceStand attack_stand, defense_stand;
 	int material_balance;

@@ -18,6 +18,8 @@ namespace osl
     public:
       explicit ActivityCount(unsigned int length);
       ~ActivityCount();
+
+      void clear();
       void add(unsigned int index)
       {
 	assert(index < length);
@@ -27,6 +29,7 @@ namespace osl
       /**
        * threshold 以下のエントリは0にする
        */
+      void setBinary(int threshold);
       void loadBinary(const char *filename, int threshold);
       bool isActive(unsigned int index) const
       {

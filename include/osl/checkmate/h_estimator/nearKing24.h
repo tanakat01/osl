@@ -46,10 +46,11 @@ namespace osl
 	static weights_t proof_weights;
 	static weights_t disproof_weights;
 	static double proof_intercept, disproof_intercept;
+	static const int max = 20;
 	static int saturate(double v)
 	{
 	  const int val = static_cast<int>(v);
-	  return std::max(1, std::min(20, val));
+	  return std::max(1, std::min(max, val));
 	}
 	static void estimate(Player attacker, NumEffectState& state, Move move, 
 			     unsigned int& proof_number, unsigned int& disproof_number);

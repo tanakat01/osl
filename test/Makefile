@@ -48,7 +48,7 @@ BOARD_OBJS = boardTest.o ptypeTest.o maskTest.o \
 	evalTest.o pieceEval.t.o pawnMaskState.t.o bitXmaskTest.o hashTest.o \
 	boardKey.t.o \
 	directionTest.o effectTest.o fixedProbabilityMovesTest.o \
-	carray2dTest.o moveMapTest.o pieceStandTest.o \
+	carray2dTest.o moveMapTest.o pieceStandTest.o pieceStandIO.t.o \
 	boardBitMaskTest.o progress.t.o moveOrder.t.o \
 	ptypeListTest.o moveStackTest.o effectUtil.t.o moveSignatureTest.o \
 	liberty8Test.o pathEncoding.t.o moveLogProbVector.t.o \

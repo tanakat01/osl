@@ -94,6 +94,7 @@ namespace osl
       CArray<double,NearKing24Estimator2::wlength> NearKing24Estimator2::disproof_weights;
       double NearKing24Estimator2::proof_intercept = 0.0;
       double NearKing24Estimator2::disproof_intercept = 0.0;
+      const int NearKing24Estimator2::max;
     } // namespace h_estimator
   } // namespace checkmate
 } // namespace osl

@@ -17,16 +17,31 @@ ActivityCount::~ActivityCount()
 }
 
 void osl::stat::
-ActivityCount::loadBinary(const char *filename, int threshold)
+ActivityCount::clear()
 {
   std::fill(&counts[0], &counts[length], 0);
+}
+
+void osl::stat::
+ActivityCount::setBinary(int threshold)
+{
+  for (unsigned int i=0; i<length; ++i)
+  {
+    counts[i] = (counts[i] >= threshold) ? 1 : 0;
+  }
+}
+
+void osl::stat::
+ActivityCount::loadBinary(const char *filename, int threshold)
+{
+  clear();
   FILE *fp = fopen(filename, "r");
   assert(fp);
   for (unsigned int i=0; i<length; ++i)
   {
     int occur;
     fscanf(fp, "%d", &occur);
-    counts[i] = (counts[i] >= threshold) ? 1 : 0;
+    counts[i] = (occur >= threshold) ? 1 : 0;
   }
   fclose(fp);
 }

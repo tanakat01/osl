@@ -1,6 +1,7 @@
 #ifndef _SPARSEINSTANCE_H
 #define _SPARSEINSTANCE_H
 #include "osl/stl/vector.h"
+#include <iosfwd>
 namespace osl
 {
   namespace stat
@@ -23,12 +24,13 @@ namespace osl
 	return sum;
       }
     };
+    std::ostream& operator<<(std::ostream&, const SparseInstance&);
 
     typedef vector<SparseInstance> SparseInstanceVector;
   } // namespace stat
 } // namespace osl
 
-#endif /* _INSTANCEMULTIPLIER_H */
+#endif /* _SPARSEINSTANCE_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

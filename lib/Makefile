@@ -64,7 +64,7 @@ OBJS = 	\
 	piecePairEval.o pairEvalHashEffectState.o \
 	simpleState.o moveSignature.o \
 	compositEvalHashEffectState.o \
-	pieceStand.o pathEncoding.o \
+	pieceStand.o pieceStandIO.o pathEncoding.o \
 	pieceVector.o ptypeOPositionVector.o \
 	boardBitMask.o effectUtil.o \
 	signatureEffect.o \
@@ -92,7 +92,8 @@ CHECKMATE_OBJS = dualCheckMateSearcher.o \
 	analyzer/proofTreeTraverser.o analyzer/disproofTreeTraverser.o \
 	analyzer/proofTreeDepth.o \
 	h_estimator/slowEval.o h_estimator/nearKing24.o \
-	h_seed/features.o h_seed/nearKing24.o
+	h_seed/features.o h_seed/nearKing24.o h_seed/seedMap.o \
+	h_seed/effectKing24.o
 NTESUKI_OBJS = ntesukiResult.o ntesukiRecord.o ntesukiTable.o
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
@@ -102,7 +103,7 @@ CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \
 	preconditioner.o matrixMultiplier.o sparseRegressionMultiplier.o \
 	twoDimensionalStatistics.o histogram.o ratio.o activityCount.o \
-	instanceMultiplier.o
+	instanceMultiplier.o sparseInstance.o
 UTILITY_OBJS = legalMoves.o indirectEffect.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
