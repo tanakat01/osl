@@ -28,9 +28,8 @@ namespace osl
       }
       void simpleMove(Position from,Position to,Ptype ptype, bool isPromote,Player p){
 	assert(p == P);
-	Ptype newPtype=(isPromote?promote(ptype):ptype);
-	if(move_classifier::Check<P,State>::isDirectCheck(state,newPtype,to) 
-	   || move_classifier::Check<P,State>::isOpenCheck(state,newPtype,from,to))
+	if(move_classifier::Check<P,State>::isDirectCheck(state,ptype,to) 
+	   || move_classifier::Check<P,State>::isOpenCheck(state,ptype,from,to))
 	  action.simpleMove(from,to,ptype,isPromote,P);
       }
       void unknownMove(Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p){
