@@ -92,14 +92,32 @@ namespace osl {
 #endif
     //
     // move methods
-    template <class T,class F>
-    T doUndoSimpleMove(F func,Position from, Position to, int promoteMask);
-    template <class T,class F>
-    T doUndoPutMove(F func,Position to, Ptype ptype);
-    template <class T,class F>
-    T doUndoCaptureMove(F func,Position from, Position to, Piece p1,int promoteMask);
-    template<class T,class F>
-    T doUndoMove(F func,Move move);
+    template <typename F,typename R>
+    R doUndoSimpleMove(Position from, Position to, int promoteMask,F func){
+      doSimpleMove(from,to,promoteMask);
+      R ret=func(*this,to);
+      undoSimpleMove(from,to,promoteMask);
+      return ret;
+    }
+    template <typename F,typename R>
+    R doUndoPutMove(Position to, Ptype ptype,F func){
+      doPutMove(to,ptype);
+      R ret=func(*this,to);
+      undoPutMove(to,ptype);
+      return ret;
+    }
+    template <typename F,typename R>
+    R doUndoCaptureMove(Position from, Position to, Piece p1,int promoteMask,F func){
+      Ptype capturePtype=getPtype(getPieceAt(to));
+      doCaptureMove(from,to,p1,promoteMask);
+      R ret=func(*this,to);
+      undoCaptureMove(from,to,capturePtype,promoteMask);
+      return ret;
+    }
+    template <typename F,typename R>
+    R doUndoMove(Move move,F func){
+      return doUndoMoveFun(*this,move,func,Type2Type<R>());
+    }
     // effect
     bool isConsistent(bool showError) const;
     // 
