@@ -109,12 +109,8 @@ void osl::PtypeTable::initPtype()
 
 void osl::PtypeTable::init()
 {
-#if 0
-  std::fill(numMaskLows.begin(), numMaskLows.end(), 0);
-  std::fill(numIndices.begin(), numIndices.end(), 0);
-#endif
-  numMaskLows.clear();
-  numIndices.clear();
+  numMaskLows.fill();
+  numIndices.fill();
 
   initPtype<PTYPE_EMPTY>(); 
   initPtype<PTYPE_EDGE>(); 
@@ -132,9 +128,9 @@ void osl::PtypeTable::init()
   initPtype<SILVER>(); 
   initPtype<BISHOP>(); 
   initPtype<ROOK>(); 
-  effectTable.clear();
-  effectTableNotLongU.clear();
-  shortMoveMask.clear();
+  effectTable.fill();
+  effectTableNotLongU.fill();
+  shortMoveMask.fill();
   //    std::cerr << "moveMasks[ROOK]=" << moveMasks[ROOK] << std::endl;
   for(int ptype=PTYPE_MIN;ptype<=PTYPE_MAX;ptype++){
     for(int j=DIRECTION_MIN;j<=DIRECTION_MAX;j++){

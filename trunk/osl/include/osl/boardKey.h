@@ -22,10 +22,7 @@ namespace osl
   {
     CArray<Integer,SIZE> elements;
   public:
-    GeneralBoardKey()
-    {
-      elements.clear(0);
-    }
+    GeneralBoardKey();
     typedef Integer int_t;
     size_t size() const{ 
       return SIZE; 

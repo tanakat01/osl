@@ -6,6 +6,13 @@
 #include "osl/random.h"
 
 template<typename T,size_t SIZE>
+osl::GeneralBoardKey<T,SIZE>::
+GeneralBoardKey()
+{
+  elements.fill(0);
+}
+
+template<typename T,size_t SIZE>
 void osl::GeneralBoardKey<T,SIZE>::setRandom()
 {
   elements[0]=osl::Random<T>::getVal() & ~static_cast<T>(1);
