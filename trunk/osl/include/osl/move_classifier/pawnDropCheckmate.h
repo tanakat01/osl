@@ -32,7 +32,7 @@ namespace osl
 	const Piece p = state.getPieceAt(target);
 	if (isOnBoardBy<Opponent>(p))
 	  return false;		// 自分の駒がいたら移動不能
-	return isOnBoard(target) // 次の条件は盤からはみでない時のみ正しい
+	return isOnBoard(target)
 	  && (! state.template hasEffectBy<P>(target));
       }
       template <class State>

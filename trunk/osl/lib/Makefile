@@ -74,7 +74,7 @@ MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \
 MOVE_CLASSIFIER_OBJS = check.o safeMove.o kingOpenMove.o 
 RECORD_OBJS = record.o csa.o csaString.o kisen.o openingBook.o psn.o
 SEARCH_OBJS = killerMoveTable.o searchRecorder.o \
-	simpleHashTable.o  quiescenceSearch.o \
+	simpleHashTable.o  quiescenceSearch.o validMove.o \
 	analyzer/dotAnalyzer.o analyzer/tableAnalyzer.o analyzer/recordSet.o
 CHECKMATE_OBJS = dualCheckMateSearcher.o \
 	simpleCheckHashTable.o arrayCheckHashTable.o \
@@ -89,7 +89,7 @@ CHECKMATE_OBJS = dualCheckMateSearcher.o \
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
 	probOfEachCategory.o mate.o defense.o probTable.o kingEscape.o \
-	pawn.o silver.o fullWidth.o ptypePtypeProbTable.o
+	pawn.o silver.o fullWidth.o ptypePtypeProbTable.o categoryUtil.o
 STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \
 	preconditioner.o matrixMultiplier.o sparseRegressionMultiplier.o \
 	twoDimensionalStatistics.o histogram.o ratio.o
