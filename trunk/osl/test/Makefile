@@ -4,7 +4,7 @@ OSL_HOME = ..
 
 CPUTYPE ?= athlon
 GXX ?= g++
-CXX ?= g++
+CXX ?= $(GXX)
 CXX_HOME ?= /usr/local
 # CXX = icc
 #
@@ -36,14 +36,14 @@ CXXOPTFLAGS ?=  -O0
 PROF = -pipe -Wall $(CXXOPTFLAGS) -g -DDEBUG 
 else
 CXXOPTFLAGS =  -O2 
-PROF = -pipe -Wall $(CXXOPTFLAGS) -march=athlon -fomit-frame-pointer -finline-limit=2000 -DNDEBUG
+PROF = -pipe -Wall $(CXXOPTFLAGS) -march=$(CPUTYPE) -fomit-frame-pointer -finline-limit=2000 -DNDEBUG
 endif
 LDFLAGS +=  -L$(CXX_HOME)/lib -Wl,-rpath,$(CXX_HOME)/lib
 endif
 
 ifdef PROFILE
 CXXOPTFLAGS =  -O2 
-PROF = -Wall $(CXXOPTFLAGS) -march=athlon -finline-limit=1200 -DNDEBUG -pg
+PROF = -Wall $(CXXOPTFLAGS) -march=$(CPUTYPE) -finline-limit=1200 -DNDEBUG -pg
 endif
 CXXFLAGS =  $(PROF) $(INCLUDES)
 

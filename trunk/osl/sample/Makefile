@@ -1,18 +1,22 @@
-# Makefile.mf
+OSL_HOME = ..
+-include $(OSL_HOME)/makefile.local
+-include makefile.local
 
-CXX      = g++
-GXX	 = g++
+CPUTYPE ?= athlon
+GXX	 ?= g++
+CXX      ?= $(GXX)
+CXX_HOME ?= /usr/local
 # CXX = icc
 #
 # type make RELEASE=yes to build optimized programs
 ifdef RELEASE
-OSL_LIB_DIR=../release
+OSL_LIB_DIR=$(OSL_HOME)/release
 else
 DEBUG = true
-OSL_LIB_DIR=../lib
+OSL_LIB_DIR=$(OSL_HOME)/lib
 endif
 
-OSL_ADD_INCLUDE_DIR=../include
+OSL_ADD_INCLUDE_DIR=$(OSL_HOME)/include
 OSL_INCLUDE_DIR=$(OSL_ADD_INCLUDE_DIR)/osl
 INCLUDES = -I$(OSL_ADD_INCLUDE_DIR)
 
@@ -32,11 +36,9 @@ CXXOPTFLAGS = -O
 PROF = -pipe -Wall $(CXXOPTFLAGS) -g -DDEBUG
 else
 CXXOPTFLAGS = -O2 -frename-registers -funroll-loops 
-PROF = -pipe -Wall $(CXXOPTFLAGS) -march=athlon -fomit-frame-pointer -finline-limit=2000 -DNDEBUG
-# PROF = -Wall  -O6 -march=athlon -fomit-frame-pointer -freg-struct-return -finline-limit=600 -DNDEBUG
-# PROF = -Wall  -O3 -finline-limit=9600 -DNDEBUG
+PROF = -pipe -Wall $(CXXOPTFLAGS) -march=$(CPUTYPE) -fomit-frame-pointer -finline-limit=2000 -DNDEBUG
 endif
-LDFLAGS +=  -L/usr/local/lib -Wl,-rpath,/usr/local/lib
+LDFLAGS +=  -L$(CXX_HOME)/lib -Wl,-rpath,$(CXX_HOME)/lib
 endif
 
 CXXFLAGS =   -DJOSEKIFILE=\"`pwd`/joseki.dat\" $(PROF) $(INCLUDES)

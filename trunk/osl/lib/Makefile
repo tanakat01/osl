@@ -21,6 +21,9 @@ DEBUG = true
 endif
 
 INCLUDES = -I$(OSL_ADD_INCLUDE_DIR)
+ifdef CXX_HOME
+INCLUDES += -I$(CXX_HOME)/include
+endif
 
 ifdef PROFILE
 PROF = -g -pg
