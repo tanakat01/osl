@@ -33,7 +33,7 @@ namespace osl
 	return false;
       }
       template <Player P>
-      bool isWinningStateByOracle(State&, PathEncoding, Move&)
+      bool isWinningStateByOracle(State&, PathEncoding, Move&, unsigned short&)
       {
 	return false;
       }
@@ -86,10 +86,15 @@ namespace osl
        * 繭綢用□玉醒
        */
       int node_count;
+      /** root井日及蕉今 */
+      int depthFromRoot() const 
+      {
+	return path.getDepth() - root_depth;
+      }
       /** 酸曰蕉今 */
       int depth() const 
       {
-	return QSearchTraits::MaxDepth - (path.getDepth() - root_depth); 
+	return QSearchTraits::MaxDepth - depthFromRoot();
       }
     public:
       typedef typename base_t::eval_t eval_t;

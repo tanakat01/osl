@@ -42,13 +42,15 @@ osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 void osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
-setState(const state_t& s)
+setState(const state_t& s, SimpleHashRecord **parent_record)
 {
   state = s;
   path = PathEncoding(s.getTurn(), history.size());
   killerMoves.clear();
   repetition_counter.clear();
   repetition_counter.push(s);
+  if (parent_record)
+    record_stack.push(parent_record);
 }
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
@@ -105,9 +107,9 @@ namespace osl
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P, class Helper>
 int osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
-searchWithMove(const MoveLogProb& ml, Helper& helper)
+searchWithMove(const SearchMove& search_move, Helper& helper)
 {
-  const Move move = ml.getMove();
+  const Move move = search_move.getMove();
   assert(P == move.player());
   const HashKey new_hash = state.getHash().newHashWithMove(move);
   // 千日手確認
@@ -134,16 +136,18 @@ searchWithMove(const MoveLogProb& ml, Helper& helper)
   base_t::recorder.countNode(curLimit);
 
   assert((!move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
-	  ::isMember(state, ml.getMove())));
+	  ::isMember(state, search_move.getMove())));
 
   history.push(move);
   repetition_counter.push(state, move);
+  record_stack.push(&search_move.record);
   
   const eval_t old_eval = eval;
   ApplyMoveOfTurn::doMove(eval, state, move);
   ApplyMoveWithPath<P>::doUndoMove(state, path, move, helper);
   eval = old_eval;
 
+  record_stack.pop();
   repetition_counter.pop();
   history.pop();
 
@@ -251,9 +255,10 @@ searchAllMoves(SimpleHashRecord *& record,
     return max_val;
   }
 
-  const SearchMove *best_move_in_table=0;
   if (! record)
     record = base_t::table->allocate(state.getHash(), curLimit);
+  const SimpleHashRecord *parent = record_stack.lastRecord(1);
+  const SearchMove *best_move_in_table=0;
   // テーブルにある値を調べる
   if (record)
   {
@@ -262,11 +267,15 @@ searchAllMoves(SimpleHashRecord *& record,
       return max_val;
 #ifndef DONT_USE_CHECKMATE
     assert(record);
-    // try simulation
+    // try simulation or simple checkmate search
+    int additional_limit = 0;		// simulation only
+    if (parent && parent->threatmate.maybeThreatmate())
+      additional_limit = 100;
     Move checkmate_move=Move::PASS();
-    base_t::recorder.gotoCheckmateSearch(state, 0);
+    base_t::recorder.gotoCheckmateSearch(state, additional_limit);
     const bool win = checkmateSearcher.template isWinningState<P>
-      (0, state, path, checkmate_move, record->oracle_age, history.lastMove());
+      (additional_limit, state, path, checkmate_move, record->oracle_age, 
+       history.lastMove());
     base_t::recorder.backFromCheckmateSearch();
     if (win)
     {      
@@ -287,28 +296,18 @@ searchAllMoves(SimpleHashRecord *& record,
 
   /** 詰将棋に渡す深さ root の下だけ大きめに．あまり深い時はoracle だけ */
   int checkmateMax = 1;
-  if (rootLimit >= 800)
-  {
-    if (record && (curDepth() == 1))
-      checkmateMax = checkmate::limitToCheckCount(3500);
-    else if (record && (curDepth() == 2))
-      checkmateMax = 1000;
-    else if (record && (curDepth() == 3))
-      checkmateMax = 200;
-    else if (((rootLimit - curLimit) <= 600) || (curDepth() <= 5))
-    {
-      assert(static_cast<unsigned int>(curLimit) < 4096);
-      checkmateMax = checkmate::limitToCheckCount(curLimit);
-    }
-  }
-
   best_move = SearchMove();	// invalidate
-
   if (curLimit < 100)
   {
     // 手を生成できそうにないが，王手とテーブルのチェックだけはした
     // シミュレーション済
     goto move_generation_failure;
+  }
+  // 探索前に ThreatmateState を設定
+  if (record && (! record->threatmate.maybeThreatmate()) && parent)
+  {
+    const bool in_check = EffectUtil::isKingInCheck(P, state);
+    record->threatmate = parent->threatmate.newStatus(in_check);
   }
 
   // テーブルにある手を試す
@@ -362,8 +361,20 @@ searchAllMoves(SimpleHashRecord *& record,
   }
 
 #ifndef DONT_USE_CHECKMATE
-  if ((! record) && (checkmateMax > 1))
-    record = base_t::table->allocate(state.getHash(), curLimit);
+  if (rootLimit >= 800)
+  {
+    if (record && (curDepth() == 1))
+      checkmateMax = checkmate::limitToCheckCount(3500);
+    else if (record && (curDepth() == 2))
+      checkmateMax = 1000;
+    else if (record && (curDepth() == 3))
+      checkmateMax = 200;
+    else if (((rootLimit - curLimit) <= 600) || (curDepth() <= 5))
+    {
+      assert(static_cast<unsigned int>(curLimit) < 4096);
+      checkmateMax = checkmate::limitToCheckCount(curLimit);
+    }
+  }
   if (record)
   {
     // 詰将棋はある程度深さが増えたときだけ呼ぶ
@@ -391,8 +402,6 @@ searchAllMoves(SimpleHashRecord *& record,
     {
       assert(checkmate_move.isValid());
       max_val= base_t::winValue(P);
-      if (! record)
-	record = base_t::table->allocate(state.getHash(), curLimit);
       if (record)
 	base_t::recordWinByCheckmate(P, record, checkmate_move);
       const MoveLogProb best_move = MoveLogProb(checkmate_move,100);
@@ -403,7 +412,7 @@ searchAllMoves(SimpleHashRecord *& record,
   // 詰めろを考える
   if ((curDepth() == 1)
       && (! EffectUtil::isKingInCheck(P, state))
-      && (! (record && record->threatmate))
+      && (! (record && record->threatmate.isThreatmate()))
       && (FirstMoveThreatmate::isMember(history.lastMove(),
 					state.getKingPosition(P))))
   {
@@ -420,10 +429,8 @@ searchAllMoves(SimpleHashRecord *& record,
     state.changeTurn();
     if (threatmate)
     {
-      if (! record)
-	record = base_t::table->allocate(state.getHash(), curLimit);
       if (record)
-	record->threatmate = true;
+	record->threatmate.setThreatmate();
       if (base_t::table->isVerbose())
 	std::cerr << "threatmate by " << record::csa::show(threatmate_move)
 		  << " after " << record::csa::show(history.lastMove())
@@ -462,9 +469,6 @@ checkmate_done:
 
   // カテゴリを順に試す
   {
-    if (! record) // 初出の局面で，詰将棋で確保されなかった場合
-      record = base_t::table->allocate(state.getHash(), curLimit);
-
     const category::CategoryEnv env(&state, curLimit, &history);
     bool cutOccured;
     if (record) 
@@ -503,8 +507,6 @@ register_table:
   // assert(! base_t::isWinValue(alt(P),max_val));
   assert(eval::isConsistentValue<eval_t>(max_val));
 
-  if (! record) // killer move から飛んでくることがあるので．あとで整理
-    record = base_t::table->allocate(state.getHash(), curLimit);
   if (record)
     policy.recordToTable(P, record, curLimit, best_move, max_val);
 
