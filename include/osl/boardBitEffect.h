@@ -17,7 +17,8 @@ namespace osl{
   public:
     BoardBitMask emptyMask;
     typedef BoardBitEffect effect_state_t;
-    explicit BoardBitEffect(State& st) :State(st),emptyMask(st){
+    template<typename OrigState>
+    explicit BoardBitEffect(OrigState& st) :State(st),emptyMask(st){
     }
     /**
      * 引数なしのコンストラクタも一応定義しておく

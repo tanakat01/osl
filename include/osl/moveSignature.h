@@ -40,6 +40,9 @@ namespace osl{
     ((PtypeTraits<T>::moveMask & DirectionTraits<UUL>::mask)!=0 ? MS_UUL_UUR : 0);
   };
 
+  const MoveSignature signature_EMPTY=getPlayerMask<BLACK>();
+  const MoveSignature signature_EDGE=getPlayerMask<WHITE>();
+
   class MoveSignatureTable{
     CArray<MoveSignature,PTYPEO_SIZE> signatures;
   private:
