@@ -27,6 +27,8 @@ namespace osl
       /** init から呼ばれる */
       virtual void interpolate();
       static size_t indexMax() { return IndexMax; }
+      /** 0 を0 に保存したまま32 刻みにしようかと思ったけど保留 */
+      static int roundUp(int val) { return val; /*(val + 31) & (~31);*/ }
     };
 
     /** 

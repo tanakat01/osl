@@ -1,12 +1,15 @@
 /* fullWidth.cc
  */
+
 #include "osl/category/fullWidth.h"
+#include "osl/realizationProbability.h"
 
 namespace osl
 {
   namespace category
   {
-    const FixedValueTable FullWidth::probTable(500);
+    const FixedValueTable 
+    FullWidth::probTable(FullWidthMoveProbability::defaultProb);
   }
 }
 
