@@ -7,6 +7,7 @@
 #include "osl/apply_move/applyMove.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
+#include <iostream>
 #include <fstream>
 #include <string>
 
@@ -21,8 +22,10 @@ void consistencyTest()
   std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
-  for (int i=0;i<(isShortTest ? 100 : 10) && (ifs >> file_name) ; i++)
+  for (int i=0;i<(isShortTest ? 10 : 900) && (ifs >> file_name) ; i++)
   {
+    if ((i % 100) == 0)
+      std::cerr << '.';
     if (file_name == "") 
       break;
     file_name = CSAFILES "/" + file_name;
