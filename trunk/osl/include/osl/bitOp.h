@@ -57,19 +57,23 @@ namespace osl
   }
 #endif
 #endif
-  inline int countBit(unsigned int mask){
+  inline int countBit(unsigned int mask)
+  {
     int count=0;
-    for(int i=0;i<32;i++){
-      count+=(mask&1);
-      mask>>=1;
+    while (mask) 
+    {
+      ++count;
+      mask &= (mask-1);
     }
     return count;
   }
-  inline int countBit(unsigned long long int mask){
+  inline int countBit(unsigned long long int mask)
+  {
     int count=0;
-    for(int i=0;i<64;i++){
-      count+=(mask&1);
-      mask>>=1;
+    while (mask) 
+    {
+      ++count;
+      mask &= (mask-1);
     }
     return count;
   }
