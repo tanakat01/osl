@@ -17,10 +17,10 @@ namespace osl
        * 探索後のテーブルの分析.
        * limit 以内の手でroot の値を決めるのに必要な手だけを出力
        *
-       * root ノード: 最善手とその他でわける
-       * 最善手 lower limit があるはずなので，その証明木
-       * その他 upper limit があるはずなので，その証明木
-       *
+       * root ノード: 最善手とその他で分ける
+       * - 最善手の下 lower limit があるはずなので，その証明木
+       * - その他の下 upper limit があるはずなので，その証明木
+       * (後手番なら lower と upper が逆)
        */
       class DotAnalyzerProof : public DotAnalyzer
       {
