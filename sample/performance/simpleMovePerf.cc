@@ -120,8 +120,6 @@ void nextMovesDirect(State& state,int level){
 }
 
 template<Player P>
-void nextMovesDirectLock(BitSimpleState& state,int level);
-template<Player P>
 struct DirectLockAction
 {
   BitSimpleState& state;
@@ -131,19 +129,40 @@ struct DirectLockAction
   {
     moveCount++;
     DoUndoMoveLock lock(state, newMove(from, to, ptype, PTYPE_EMPTY, isPromote, P));
+#if 0
     nextMovesDirectLock<PlayerTraits<P>::opponent>(state, level);
+#else
+    if(level>maxLevel)
+      return;
+    DirectLockAction<P> action(state, level+1);
+    GenerateAllMoves<BitSimpleState,DirectLockAction<P> >::template generateMoves<P>(state,action);
+#endif
   }
   void receiveUnknownMove(Position from,Position to,Piece p1,Ptype ptype,bool isPromote, Player)
   {
     moveCount++;
     DoUndoMoveLock lock(state, newMove(from, to, ptype, PTYPE_EMPTY, isPromote, P));
+#if 0
     nextMovesDirectLock<PlayerTraits<P>::opponent>(state, level);
+#else
+    if(level>maxLevel)
+      return;
+    DirectLockAction<P> action(state, level+1);
+    GenerateAllMoves<BitSimpleState,DirectLockAction<P> >::template generateMoves<P>(state,action);
+#endif
   }
   void receivePutMove(Position to,Ptype ptype,Player)
   {
     moveCount++;
     DoUndoMoveLock lock(state, newPut(to, ptype, P));
+#if 0
     nextMovesDirectLock<PlayerTraits<P>::opponent>(state, level);
+#else
+    if(level>maxLevel)
+      return;
+    DirectLockAction<P> action(state, level+1);
+    GenerateAllMoves<BitSimpleState,DirectLockAction<P> >::template generateMoves<P>(state,action);
+#endif
   }
 };
 
