@@ -154,6 +154,7 @@ void testWinOrLose(const char *curFilename,
 		   DualCheckMateSearcher<HashEffectState>& searcher,
 		   const BitSimpleState& sstate, int limit)
 {
+  limit = searcher.limitToCheckCount(limit); // quick hack ノード数に変換
   HashEffectState state((NumEffectState(sstate)));
 
   if(state.hasEffectBy(alt(P),state.template getKingPosition<P>()))
@@ -161,7 +162,7 @@ void testWinOrLose(const char *curFilename,
     // 相手から王手がかかっている
     clock_start();
     const bool lose = searcher.
-      template isLosingState<P>(state, limit);
+      template isLosingState<P>(limit, state);
     totalCycles += clock_stop();
     if (verbose)
     {
@@ -206,7 +207,7 @@ void testWinOrLose(const char *curFilename,
     Move checkMateMove;
     clock_start();
     const bool win = searcher.
-      template isWinningState<P>(state, limit, checkMateMove);
+      template isWinningState<P>(limit, state, checkMateMove);
     totalCycles += clock_stop();
     if (verbose)
     {
