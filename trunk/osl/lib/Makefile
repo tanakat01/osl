@@ -7,7 +7,7 @@
  CXX      = g++
 # CXX = icc
 #
- DEBUG = true
+DEBUG = true
 
 
 INCLUDES = -I$(OSL_ADD_INCLUDE_DIR)
