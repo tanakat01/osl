@@ -11,6 +11,7 @@
 #include <cppunit/extensions/HelperMacros.h>
 
 #include <fstream>
+#include <iostream>
 
 class QuiescenceSearchTest : public CppUnit::TestFixture 
 {
@@ -152,17 +153,17 @@ void QuiescenceSearchTest::testCaptureCheck()
   {
     // 銀を取ると金が素抜きなので歩を取る
     state_t state0(CsaString(
-			    "P1 * -OU *  * -KI-GI * +RY * \n"
-			    "P2 *  *  *  * -KA * +GI *  * \n"
-			    "P3-FU-FU-FU-FU * -FU-FU-FU-FU\n"
-			    "P4 *  *  *  * -FU * -GI-RY * \n"
-			    "P5 *  *  *  * +FU *  *  *  * \n"
-			    "P6 *  *  *  *  *  *  *  *  * \n"
-			    "P7+FU+FU+FU+FU * +FU+FU+FU+FU\n"
-			    "P8 * +KA *  *  *  *  *  *  * \n"
-			    "P9+KY+KE+GI+KI+OU+KI * +KE+KY\n"
-			    "P-00AL\n"
-			    "-\n").getInitialState());
+		     "P1 * -OU *  * -KI-GI * +RY * \n"
+		     "P2 *  *  *  * -KA * +GI *  * \n"
+		     "P3-FU-FU-FU-FU * -FU-FU-FU-FU\n"
+		     "P4 *  *  *  * -FU * -GI-RY * \n"
+		     "P5 *  *  *  * +FU *  *  *  * \n"
+		     "P6 *  *  *  *  *  *  *  *  * \n"
+		     "P7+FU+FU+FU+FU * +FU+FU+FU+FU\n"
+		     "P8 * +KA *  *  *  *  *  *  * \n"
+		     "P9+KY+KE+GI+KI+OU+KI * +KE+KY\n"
+		     "P-00AL\n"
+		     "-\n").getInitialState());
     qsearch_t searcher0(state0);
     PieceEval ev0(state0);
     const int val0 = searcher0.search(WHITE, ev0, newPosition(3,2));
@@ -171,22 +172,64 @@ void QuiescenceSearchTest::testCaptureCheck()
   {
     // 32金を取ると王が素抜き
     state_t state1(CsaString(
-			    "P1 * -OU *  *  * -KI * +RY * \n"
-			    "P2 *  *  *  * -GI * +KI *  * \n"
-			    "P3-FU-FU-FU-KA * -FU-FU-FU-FU\n"
-			    "P4 *  *  * -FU-FU *  * -RY * \n"
-			    "P5 *  *  *  * +FU *  *  *  * \n"
-			    "P6 *  *  *  *  *  *  *  *  * \n"
-			    "P7+FU+FU+FU+FU * +FU+FU+FU+FU\n"
-			    "P8 * +KA *  *  *  *  *  *  * \n"
-			    "P9+KY+KE+GI+KI+OU * +GI+KE+KY\n"
-			    "P-00AL\n"
-			    "-\n").getInitialState());
+		     "P1 * -OU *  *  * -KI * +RY * \n"
+		     "P2 *  *  *  * -GI * +KI *  * \n"
+		     "P3-FU-FU-FU-KA * -FU-FU-FU-FU\n"
+		     "P4 *  *  * -FU-FU *  * -RY * \n"
+		     "P5 *  *  *  * +FU *  *  *  * \n"
+		     "P6 *  *  *  *  *  *  *  *  * \n"
+		     "P7+FU+FU+FU+FU * +FU+FU+FU+FU\n"
+		     "P8 * +KA *  *  *  *  *  *  * \n"
+		     "P9+KY+KE+GI+KI+OU * +GI+KE+KY\n"
+		     "P-00AL\n"
+		     "-\n").getInitialState());
     CPPUNIT_ASSERT_EQUAL(0, PieceEval(state1).getVal());
     qsearch_t searcher1(state1);
     PieceEval ev(state1);
     const int val1 = searcher1.search(WHITE, ev, newPosition(3,2));
     CPPUNIT_ASSERT_EQUAL(-PtypeEvalTraits<PAWN>::val*2, val1);
+  }
+  {
+    state_t state2(CsaString(
+		     "P1-KY-KE * -KI *  *  * +RY-KY\n"
+		     "P2 * -GI-OU-FU *  *  *  *  * \n"
+		     "P3-FU-FU *  * -KI *  *  *  * \n"
+		     "P4 *  *  *  * +FU *  *  * -FU\n"
+		     "P5 *  *  * +FU *  *  *  *  * \n"
+		     "P6 *  * +FU *  *  * +GI * +FU\n"
+		     "P7+FU *  *  *  *  * +KI+FU * \n"
+		     "P8 *  *  *  *  * -RY+FU+OU * \n"
+		     "P9+KY+KE *  *  * -GI-GI+KE+KY\n"
+		     "P+00FU00FU00KI00KA\n"
+		     "P-00FU00FU00FU00FU00FU00KE00KA\n"
+		     "+\n"
+		     ).getInitialState());
+    qsearch_t searcher2(state2);
+    PieceEval ev(state2);
+    const int val2 = searcher2.search(BLACK, ev, newPosition(3,9));
+    const int val2n = searcher2.search<BLACK>(-1102, -1098, 0, ev, newPosition(3,9));
+    CPPUNIT_ASSERT_EQUAL(val2, val2n);
+  }
+  {
+    state_t state3(CsaString(
+		     "P1-KY-KE * -KI *  *  * +RY-KY\n"
+		     "P2 * -GI-OU-FU *  *  *  *  * \n"
+		     "P3-FU-FU *  * -KI *  *  *  * \n"
+		     "P4 *  *  *  * +FU *  *  * -FU\n"
+		     "P5 *  *  * +FU *  *  *  *  * \n"
+		     "P6 *  * +FU *  *  * +GI * +FU\n"
+		     "P7+FU *  *  *  *  * +KI+FU * \n"
+		     "P8 *  *  *  *  * -RY+FU+OU * \n"
+		     "P9+KY+KE *  *  * -GI-KA+KE+KY\n"
+		     "P+00FU00FU00KI00KA\n"
+		     "P-00FU00FU00FU00FU00FU00KE00GI\n"
+		     "+\n"
+		     ).getInitialState());
+    qsearch_t searcher3(state3);
+    PieceEval ev(state3);
+    const int val3  = searcher3.search(BLACK, ev, newPosition(3,9));
+    const int val3n = searcher3.search<BLACK>(-1102, -1098, 0, ev, newPosition(3,9));
+    CPPUNIT_ASSERT_EQUAL(val3, val3n);
   }
 }
 

@@ -1,4 +1,5 @@
 #include "osl/moveVector.h"
+#include "osl/simpleBoard.h"
 #include <iostream>
 
 namespace osl
@@ -10,6 +11,21 @@ namespace osl
       os << mv[i] << std::endl;
     }
     return os<<std::endl;
+  }
+
+  bool MoveVector::isValidAll(const SimpleBoard& state) const
+  {
+#if 0
+    std::cerr <<  "moves.size=" << moves.size() << std::endl;
+#endif
+    for (MoveVector::const_iterator it=begin();it!=end();++it){
+#if 0
+      std::cerr <<  *it << std::endl;
+#endif
+      if (! state.isValidMove(*it)) 
+	return false;
+    }
+    return true;
   }
 }
 // ;;; Local Variables:

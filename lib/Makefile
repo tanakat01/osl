@@ -60,6 +60,7 @@ OBJS = 	\
 	pieceVector.o ptypeOPositionVector.o \
 	boardBitMask.o effectUtil.o \
 	signatureEffect.o \
+	effect_action/showEffect.o \
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
 	$(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
 	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \

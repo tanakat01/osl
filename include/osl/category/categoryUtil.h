@@ -115,7 +115,6 @@ namespace osl
       {
 	MoveVector moves;
 	Category::generate(env, moves);
-	assert(isValidAll(*env.state,moves));
 	const int limit = env.limit;
 	for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
 	{

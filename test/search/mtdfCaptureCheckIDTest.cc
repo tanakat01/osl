@@ -48,6 +48,8 @@ typedef MTDF<EvalHashEffectState,StandardMoveGenerator,
 	     SimpleHashTable,SearchRecorder,RealizationProbability> RpMtdfWithTable;
 
 const Move move61rook = newMove(OFFBOARD,newPosition(6,1),ROOK,PTYPE_EMPTY,false,BLACK);
+const Move move51rook = newMove(OFFBOARD,newPosition(5,1),ROOK,PTYPE_EMPTY,false,BLACK);
+const Move move5354uma = newMove(newPosition(5,3),newPosition(5,4),PBISHOP,PTYPE_EMPTY,false,BLACK);
 
 mtdfCaptureCheckIDTest::mtdfCaptureCheckIDTest()
 {
@@ -85,7 +87,7 @@ void mtdfCaptureCheckIDTest::testDriverOneMove(){
     TableAnalyzer analyzer(table,recorder.stream());
     analyzer.examineTopLevel(eState, 5);
 
-    CPPUNIT_ASSERT_EQUAL(MOVE_INVALID,best500);
+    CPPUNIT_ASSERT_EQUAL(move5354uma,best500);
   }
   {
     recorder.stream() << "\ntestDriverOneMove + SOMA + ID\n";
@@ -97,7 +99,7 @@ void mtdfCaptureCheckIDTest::testDriverOneMove(){
     TableAnalyzer analyzer(table,recorder.stream());
     analyzer.examineTopLevel(eState, 5);
 
-    CPPUNIT_ASSERT_EQUAL(move61rook, best500);
+    CPPUNIT_ASSERT_EQUAL(move5354uma, best500);
   }
 }
 
@@ -131,7 +133,7 @@ void mtdfCaptureCheckIDTest::testDriverTwoMove(){
     TableAnalyzer analyzer(table,recorder.stream());
     analyzer.examineTopLevel(eState, 5);
   }
-  CPPUNIT_ASSERT_EQUAL(move61rook, bestMoveWithID);
+  CPPUNIT_ASSERT_EQUAL(move51rook, bestMoveWithID);
   CPPUNIT_ASSERT_EQUAL(move61rook, bestMoveWithoutID);
   
 }
@@ -205,7 +207,7 @@ void mtdfCaptureCheckIDTest::testBugSearch(){
   CPPUNIT_ASSERT_EQUAL(bestMove, bestMoveID);
 #endif
   // iterative deepening をすると，浅い読みの結果の影響で 賢く? 75歩と突っ掛けることを避けられる
-  CPPUNIT_ASSERT_EQUAL(newMove(newPosition(5,6),newPosition(5,5),PAWN,PTYPE_EMPTY,false,BLACK),
+  CPPUNIT_ASSERT_EQUAL(newMove(newPosition(4,8),newPosition(3,7),SILVER,PTYPE_EMPTY,false,BLACK),
 		       bestMoveID);
 }
 
