@@ -59,29 +59,34 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
       ++nextP;
       if (! p->record)
 	goto next;
-      if (((getDisProof(p->record->proofDisProof) == 0) // 不詰か打不詰
-	   && (p->record->proofDisProof == PawnCheckMate))
-	  || ((getProof(p->record->proofDisProof) == 0)
-	      && isPawnDropFoul(p->record->proofDisProof, 
-				p->move)))
+      
       {
-	hasPawnCheckMate = true;
-	solvedMoves.splice(solvedMoves.begin(), 
-			   moves, p);
-      }
+	const ProofDisProof& pdp = p->record->proofDisProof;
+	if (((getDisProof(pdp) == 0) && (pdp == PawnCheckMate))
+	    || ((getProof(pdp) == 0) && isPawnDropFoul(pdp, p->move)))
+	{
+	  // 打不詰
+	  hasPawnCheckMate = true;
+	  solvedMoves.splice(solvedMoves.begin(), moves, p);
+	}
+	else if (getDisProof(pdp) == 0) // 不詰
+	{
+	  solvedMoves.splice(solvedMoves.begin(), moves, p);
+	}
 #ifdef CHECK_DELAY_UPWARDS
-      else if ((! skipUpwardCheck)
-	       && (p->record->distance <= distance))
-      {
-	upwardMoves.splice(upwardMoves.begin(), 
-			   moves, p);
-      }
+	else if ((! skipUpwardCheck)
+		 && (p->record->distance <= distance))
+	{
+	  upwardMoves.splice(upwardMoves.begin(), 
+			     moves, p);
+	}
 #endif
-      else if ((p->record->isConfluence) // 合流は後回し
-	       && (nextP != moves.end())
-	       && nextP->record && (! nextP->record->isConfluence))
-      {
-	moves.splice(moves.end(), moves, p);
+	else if ((p->record->isConfluence) // 合流は後回し
+		 && (nextP != moves.end())
+		 && nextP->record && (! nextP->record->isConfluence))
+	{
+	  moves.splice(moves.end(), moves, p);
+	}
       }
     next:
       p = nextP;
@@ -124,11 +129,10 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
     }
     
     assert(childProof != 0);
-    if (childDisProof != 0)
-    {
-      p->addCost(childProof,childDisProof);
-      sumProofs += childProof;
-    }
+    assert(childDisProof != 0);
+
+    p->addCost(childProof,childDisProof);
+    sumProofs += childProof;
 
     if (childProof <= childSecondBestProofNumber)
     {
@@ -149,8 +153,12 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
 	= add(childDisProof, currentDisProofNumber);
       continue;
     }
-    // 見込みの少ない合流ノードは当面無視する
-    if (! (p->record && (this != p->record->parent)))
+
+    // 見込みの少ない合流ノードは軽視する
+    if (p->record && (this != p->record->parent))
+      currentDisProofNumber 
+	= add(childDisProof, currentDisProofNumber/2);
+    else
       currentDisProofNumber 
 	= add(childDisProof, currentDisProofNumber);
   }
@@ -172,7 +180,7 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
   // (分母が)いい加減な平均
   const unsigned int proofAverage = 
     1 + (sumProofs / (moves.size()+1)); // guard against div by 0 
-  return std::min(32u, proofAverage);
+  return std::min(16u, proofAverage);
 #else
   return 0;
 #endif
@@ -309,8 +317,13 @@ selectBestDefenseMoveMain(unsigned int& childBestDisProofNumber,
       childSecondBestDisProofNumber=childDisProof;
       currentProofNumber = add(currentProofNumber, childProof);
     }
-    else if (! (p->record && (this != p->record->parent)))
-      currentProofNumber = add(currentProofNumber, childProof);
+    else 
+    {
+      if (p->record && (this != p->record->parent))
+	currentProofNumber = add(currentProofNumber, childProof/2);
+      else
+	currentProofNumber = add(currentProofNumber, childProof);
+    }
   }
 
   for (CheckMoveList::iterator p=upwardMoves.begin(); 
@@ -329,7 +342,7 @@ selectBestDefenseMoveMain(unsigned int& childBestDisProofNumber,
 #ifdef CHECK_EXTRA_LIMIT
   const unsigned int disProofAverage
     = 1 + (sumDisProofs / (moves.size() +1)); // guard against div by 0 
-  return std::min(32u, disProofAverage);
+  return std::min(16u, disProofAverage);
 #else
   return 0;
 #endif
@@ -434,7 +447,7 @@ namespace osl
 
 void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dumpDepth) const
 {
-  os << "CheckHashRecord::dump() " << this << " distance " << distance << " ";
+  os << "* CheckHashRecord::dump() " << this << " distance " << distance << " ";
   os << proofDisProof << "\n"
      << "bestMove " << &*(bestMove) << " " << bestMove->move << " " << bestMove->record << "\n";
   printMoves(os, "moves", moves);

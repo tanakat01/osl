@@ -51,7 +51,7 @@ namespace osl
 	: searcher(s),proofNumber(pn),disProofNumber(dn),
 	  parent(p), record(r)
       {
-	check_assert((record == 0) || (! isFinal(record->proofDisProof)));
+	check_assert(record && (! isFinal(record->proofDisProof)));
       }
       void operator()(Position p)
       {
@@ -74,7 +74,7 @@ namespace osl
 	: searcher(s),proofNumber(pn),disProofNumber(dn),
 	  parent(p), record(r)
       {
-	check_assert((record == 0) || (! isFinal(record->proofDisProof)));
+	check_assert(record && (! isFinal(record->proofDisProof)));
       }
       void operator()(Position p)
       {
@@ -202,21 +202,12 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     unsigned int currentDisProofNumber, childBestDisProofNumber;
     CheckMoveList::iterator& bestMove = record->bestMove;	// short alias
 #ifdef CHECK_EXTRA_LIMIT
-    unsigned int proofAverage =
+    const unsigned int proofAverage =
 #endif
       record->selectBestAttackMove(childBestProofNumber,
 				   childSecondBestProofNumber,
 				   currentDisProofNumber, childBestDisProofNumber,
 				   bestMove);
-    if ((bestMove != record->moves.end())
-	&& bestMove->record
-	&& getProof(bestMove->record->proofDisProof)==0)
-    {
-      record->propagateCheckMate();
-      CheckMateRecorder::setLeaveReason("checkmate found");
-      return; // µÍ¤ß
-    }
-
     if (bestMove == record->moves.end())
     {
       if (record->hasPawnCheckMate
@@ -238,20 +229,26 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
       return;
     }
 
+    check_assert(record->hasBestMove());
+
+    if (bestMove->record && getProof(bestMove->record->proofDisProof)==0)
+    {
+      record->propagateCheckMate();
+      CheckMateRecorder::setLeaveReason("checkmate found");
+      return; // µÍ¤ß
+    }
+
     if (childBestProofNumber>=proofLimit 
 	|| currentDisProofNumber>=disProofLimit
 	|| currentDisProofNumber==0
 	|| exceedNodeCountInternal(childBestProofNumber))
     {
-      check_assert(currentDisProofNumber<=DISPROOF_LIMIT);
       CheckMateRecorder::setLeaveReason("limit over");
       record->propagateProofDisProof
 	(childBestProofNumber, 
 	 std::min(currentDisProofNumber,DISPROOF_LIMIT));
       return;
     }
-
-    check_assert(record->hasBestMove());
 
     if (! bestMove->record)
     {
@@ -264,7 +261,9 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     }
 
     check_assert(bestMove->record);
-    check_assert(! isFinal(bestMove->record->proofDisProof));
+    const CheckMove& cmv = *bestMove;
+    const ProofDisProof& pdp = cmv.record->proofDisProof;
+    check_assert(! isFinal(pdp));
     check_assert(record->useMaxInsteadOfSum
 		 || (bestMove->record->distance > record->distance));
     CheckMateRecorder::setNextMove(&*bestMove);
@@ -397,7 +396,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     unsigned int currentProofNumber, childBestProofNumber;
     CheckMoveList::iterator& bestMove = record->bestMove; // short alias
 #ifdef CHECK_EXTRA_LIMIT
-    unsigned int disProofAverage =
+    const unsigned int disProofAverage =
 #endif
       record->selectBestDefenseMove(childBestDisProofNumber,
 				    childSecondBestDisProofNumber,
