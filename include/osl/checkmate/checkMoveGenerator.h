@@ -17,7 +17,7 @@
  * 定義すると，打歩詰になるまで，飛角歩が成らない手は読まない最適化を行う
  * (CheckmateSearcher と CheckMoveGenerator の両方の協調が必要)
  */
-#define PAWN_CHECKMATE_SENSITIVE
+// #define PAWN_CHECKMATE_SENSITIVE
 
 namespace osl
 {

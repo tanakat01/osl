@@ -58,6 +58,35 @@ namespace osl
 		       || (guide->dump(), 0));
 	}
       }
+      DisproofOracleDefense(const CheckHashRecord *g)
+	: guide(g), nextGuide(0), path(alt(Attacker)), bestMove(MOVE_INVALID)
+      {
+	if (guide)
+	{
+	  if (guide->hasBestMove() 
+	      && guide->getBestMove()->record 
+	      && isCheckmateFail(guide->getBestMove()->record->proofDisProof))
+	  {
+	    nextGuide = guide->getBestMove()->record;
+	    bestMove = guide->getBestMove()->move;
+	  }
+	  else if (! guide->twins.empty())
+	  {
+	    TwinList::const_iterator p = guide->twins.begin();
+	    path = p->path;
+	    bestMove = p->move.move;
+	    nextGuide = p->move.record;
+	    check_assert(nextGuide);
+	  }
+	  check_assert((isCheckmateFail(guide->proofDisProof)
+			&& guide->hasBestMove() 
+			&& (getPlayer(guide->getBestMove()->move)==alt(Attacker)))
+		       || (guide->isLoopDetection(path))
+		       || (guide->isVisited)
+		       || (guide->proofDisProof == NoEscape)
+		       || (guide->dump(), 0));
+	}
+      }
       Move oracle() 
       {
 	check_assert(guide && nextGuide);
@@ -79,6 +108,20 @@ namespace osl
       DisproofOracleAttack(const CheckHashRecord *g, const PathEncoding& p)
 	: guide(g), path(p)
       {
+	check_assert((!guide) 
+		     || isCheckmateFail(guide->proofDisProof)
+		     || guide->isVisited
+		     || guide->isLoopDetection(path)
+		     || (g->dump(), 0));
+      }
+      DisproofOracleAttack(const CheckHashRecord *g)
+	: guide(g), path(Attacker)
+      {
+	if (guide && (! isCheckmateFail(guide->proofDisProof))
+	    && (! guide->twins.empty()))
+	{
+	  path = guide->twins.begin()->path;
+	}
 	check_assert((!guide) 
 		     || isCheckmateFail(guide->proofDisProof)
 		     || guide->isVisited

@@ -21,8 +21,8 @@ namespace osl
 
 // 証明数の定数: 反証された時には，不詰の種類の区別に利用
 #define NO_CHECK_MATE_PROOF   (PROOF_MAX - 1)
-#define LOOP_DETECTION_PROOF  (PROOF_MAX - 2)
-#define PAWN_CHECK_MATE_PROOF (PROOF_MAX - 3)
+#define PAWN_CHECK_MATE_PROOF (PROOF_MAX - 2)
+#define LOOP_DETECTION_PROOF  (PROOF_MAX - 3)
 // 通常の証明数の上限
 #define PROOF_LIMIT           (PROOF_MAX - 4)
 
@@ -38,8 +38,8 @@ namespace osl
       NoEscape      = MK_PROOF_DISPROOF(0, NO_ESCAPE_DISPROOF),
       CheckMate     = MK_PROOF_DISPROOF(0, CHECK_MATE_DISPROOF),
       NoCheckMate   = MK_PROOF_DISPROOF(NO_CHECK_MATE_PROOF,   0),
-      LoopDetection = MK_PROOF_DISPROOF(LOOP_DETECTION_PROOF,  0),
       PawnCheckMate = MK_PROOF_DISPROOF(PAWN_CHECK_MATE_PROOF, 0),
+      LoopDetection = MK_PROOF_DISPROOF(LOOP_DETECTION_PROOF,  0),
       CheckUnknown  = MK_PROOF_DISPROOF(1, 1),
       /** 攻方にも受方にも不都合な仮想的な数 */
       BottomPdp     = MK_PROOF_DISPROOF(PROOF_MAX, DISPROOF_MAX),

@@ -15,8 +15,8 @@ struct CheckmateSearcherTestDominance
     public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(CheckmateSearcherTestDominance);
-  CPPUNIT_TEST(testPawnCheckMate);
   CPPUNIT_TEST(testFilesNoCheck);
+  CPPUNIT_TEST(testPawnCheckMate);
   CPPUNIT_TEST(testNoCheck);
   CPPUNIT_TEST(testLimit);
   CPPUNIT_TEST(test30c);

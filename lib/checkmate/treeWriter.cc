@@ -85,7 +85,15 @@ TreeStreamWriter::showMoveAndRecord(Move m, const CheckHashRecord *record)
     (*os) << " (sum/max)";
   (*os) << ' ' << record << " up " << record->parent << " ";
   if (! record->twins.empty())
+  {
     (*os) << " twins " << record->twins.size();
+    for (TwinList::const_iterator p=record->twins.begin();
+	 p!=record->twins.end(); ++p)
+    {
+      (*os) << " " << p->path << " ";
+      csaShow(*os, p->move.move);
+    }
+  }
   if (record->hasBestMove() && record->bestMove->move)
   {
     (*os) << " best move ";

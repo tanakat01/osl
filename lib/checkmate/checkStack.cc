@@ -58,9 +58,9 @@ operator<<(std::ostream& os, const CheckStackEntry& e)
       // << " " << e.record->proofDisProof
        << " m " << e.record->moves.size();
 #if 0
-      // TODO: 内訳
-       << " s " << e.record->solvedMoves.size()
-       << " u " << e.record->upwardMoves.size();
+    // TODO: 内訳
+    << " s " << e.record->solvedMoves.size()
+    << " u " << e.record->upwardMoves.size();
     if (e.record->interposeMoves.size())
       os << " i " << e.record->interposeMoves.size();
     if (e.record->noPromoteMoves.size())
@@ -75,6 +75,16 @@ operator<<(std::ostream& os, const CheckStackEntry& e)
       os << " sim-p " << e.record->proofSimulation;
     if (e.record->disproofSimulation)
       os << " sim-d " << e.record->disproofSimulation;
+    if (! e.record->twins.empty())
+    {
+      os << " twins " << e.record->twins.size();
+      for (TwinList::const_iterator p=e.record->twins.begin();
+	   p!=e.record->twins.end(); ++p)
+      {
+	os << " " << p->path << " ";
+	csaShow(os, p->move.move);
+      }
+    }
   }
   return os;
 }
