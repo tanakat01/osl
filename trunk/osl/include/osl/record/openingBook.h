@@ -7,42 +7,52 @@ namespace osl
 {
   namespace record
   {
-    class OBMove{
+    class OBMove
+    {
       Move move;
       int stateIndex;
     public:
       OBMove(Move m,int i) :move(m),stateIndex(i) {}
-      Move getMove() const;
-      int getStateIndex() const;
+      Move getMove() const { return move; }
+      int getStateIndex() const { return stateIndex; }
     };
 
-    class OBState{
-      int winCount, loseCount;
-      int nMoves;
-      int moveIndex;
-      std::vector<OBMove> moves;
-    public:
-      OBState(int w,int l,int nm,int mi) :winCount(w),loseCount(l),nMoves(nm),moveIndex(mi){}
-      std::vector<OBMove> getMoves() const;
-      void addMoves(OBMove const&);
-      int getWinCount() const;
-      int getLoseCount() const;
-      int getNMoves() const;
-      int getMoveIndex() const;
-    };
-
-    class OpeningBook{
+    class OpeningBook
+    {
       int nStates;
       std::ifstream ifs;
-      //    std::vector<OBState> states;
     public:
-      int readInt();
-      void seek(int offset);
-      OpeningBook(char *filename);
+      OpeningBook(const char *filename);
+      ~OpeningBook();
       int getWinCount(int stateIndex);
       int getLoseCount(int stateIndex);
       std::vector<OBMove> getMoves(int stateIndex);
+    private:
+      int readInt();
+      void seek(int offset);
     };
+
+    class OpeningBookTracer
+    {
+      OpeningBook& book;
+      int stateIndex;
+    public:
+      explicit OpeningBookTracer(OpeningBook&);
+      /** 指した手に対応して状態を更新する． */
+      void update(Move);
+      /**
+       * 良い手を探す．状態は更新しない．
+       * @return 定跡をはずれたら MOVE_INVALID
+       */
+      Move selectMove(Player turn, bool verbose, bool isRandom) const;
+      void setStateIndex(int index)
+      {
+	stateIndex = index;
+      }
+      int getStateIndex() const { return stateIndex; }
+      bool isOutOfBook() const { return stateIndex < 0; }
+    };
+      
   } // namespace record
   using record::OpeningBook;
 } // namespace osl

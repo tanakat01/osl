@@ -1,98 +1,133 @@
 #include "osl/record/openingBook.h"
-namespace osl
+#include <algorithm>
+#include <iostream>
+
+osl::record::
+OpeningBook::OpeningBook(const char *filename)
+  : ifs(filename)
 {
-namespace record
+  nStates=readInt();
+}
+
+osl::record::
+OpeningBook::~OpeningBook()
 {
-  Move OBMove::getMove() const{
-    return move;
+}
+
+int osl::record::
+OpeningBook::readInt()
+{
+  int ret=0;
+  char cs[4];
+  ifs.read(cs,4);
+  for (int i=0;i<4;i++) {
+    ret = (ret<<8)|(cs[i]&255);
   }
-  int OBMove::getStateIndex() const{
-    return stateIndex;
+  return ret;
+}
+
+void osl::record::
+OpeningBook::seek(int offset)
+{
+  ifs.seekg(offset,std::ios::beg);
+}
+
+std::vector<osl::record::OBMove> osl::record::
+OpeningBook::getMoves(int stateIndex)
+{
+  assert(stateIndex >= 0);
+  seek(4+16*stateIndex+8);
+  int nMoves=readInt();
+  int moveIndex=readInt();
+  seek(4+16*nStates+8*moveIndex);
+  std::vector<OBMove> moves;
+  moves.reserve(nMoves);
+  for(int i=0;i<nMoves;i++)
+  {
+    Move move=static_cast<Move>(readInt());
+    int stateIndex=readInt();
+    moves.push_back(OBMove(move,stateIndex));
   }
-  std::vector<OBMove> OBState::getMoves() const{
-    return moves;
-  }
-  int OBState::getWinCount() const{
-    return winCount;
-  }
-  int OBState::getLoseCount() const{
-    return loseCount;
-  }
-  int OBState::getNMoves() const{
-    return nMoves;
-  }
-  int OBState::getMoveIndex() const{
-    return moveIndex;
-  }
-  void OBState::addMoves(OBMove const& move){
-    moves.push_back(move);
-  }
-  
-  OpeningBook::OpeningBook(char *filename) :ifs(filename){
-    nStates=readInt();
-#if 0
-    for(int i=0;i<nStates;i++){
-      int winCount=readInt();
-      int loseCount=readInt();
-      int nMoves=readInt();
-      int moveIndex=readInt();
-      states.push_back(OBState(winCount,loseCount,nMoves,moveIndex));
+  return moves;
+}
+
+int osl::record::
+OpeningBook::getWinCount(int stateIndex)
+{
+  seek(4+16*stateIndex);
+  return readInt();
+}
+
+int osl::record::
+OpeningBook::getLoseCount(int stateIndex)
+{
+  seek(4+16*stateIndex+4);
+  return readInt();
+}
+
+osl::record::
+OpeningBookTracer::OpeningBookTracer(OpeningBook& b)
+  : book(b), stateIndex(0)
+{
+}
+
+void osl::record::
+OpeningBookTracer::update(Move move)
+{
+  std::vector<OBMove> moves = book.getMoves(stateIndex);
+  for (size_t i=0; i<moves.size(); i++)
+  {
+    if(moves[i].getMove() == move)
+    {
+      stateIndex=moves[i].getStateIndex();
+      return;
     }
-    for(int i=0;i<nStates;i++){
-      seek(4+16*nStates+8*states[i].getMoveIndex());
-      for(int j=0;j<states[i].getNMoves();j++){
-	Move move=static_cast<Move>(readInt());
-	int stateIndex=readInt();
-	states[i].addMoves(OBMove(move,stateIndex));
+  }
+  stateIndex = -1;
+}
+
+osl::Move osl::record::
+OpeningBookTracer::selectMove(Player turn, bool verbose, bool isRandom) const
+{
+  int maxWin = -1, maxIndex = -1;
+  std::vector<OBMove> moves = book.getMoves(stateIndex);
+  if (isRandom)
+    std::random_shuffle(moves.begin(), moves.end());
+  
+  for (size_t index=0; index<moves.size(); ++index)
+  {
+    Move move=moves[index].getMove();
+    int curIndex = moves[index].getStateIndex();
+    int winNum = book.getWinCount(curIndex);
+    int loseNum = book.getLoseCount(curIndex);
+    if (verbose)
+      std::cerr << move << "," << winNum << "/" << loseNum << std::endl;
+    if (turn == BLACK) 
+    {
+      if (winNum >= maxWin)
+      {
+	maxWin=winNum;
+	maxIndex=index;
       }
     }
-#endif
-  }
-  int OpeningBook::readInt(){
-    int ret=0;
-    char cs[4];
-    ifs.read(cs,4);
-    for(int i=0;i<4;i++){
-      ret=(ret<<8)|(cs[i]&255);
+    else 
+    {
+      if (loseNum >= maxWin)
+      {
+	maxWin=winNum;
+	maxIndex=index; 
+      }
     }
-    return ret;
   }
-  void OpeningBook::seek(int offset){
-    ifs.seekg(offset,std::ios::beg);
-  }
-  std::vector<OBMove> OpeningBook::getMoves(int stateIndex){
-#if 0
-    return states[stateIndex].getMoves();
-#else
-    seek(4+16*stateIndex+8);
-    int nMoves=readInt();
-    int moveIndex=readInt();
-    seek(4+16*nStates+8*moveIndex);
-    std::vector<OBMove> moves;
-    for(int i=0;i<nMoves;i++){
-      Move move=static_cast<Move>(readInt());
-      int stateIndex=readInt();
-      moves.push_back(OBMove(move,stateIndex));
-    }
-    return moves;
-#endif
-  }
-  int OpeningBook::getWinCount(int stateIndex){
-#if 0
-    return states[stateIndex].getWinCount();
-#else
-    seek(4+16*stateIndex);
-    return readInt();
-#endif
-  }
-  int OpeningBook::getLoseCount(int stateIndex){
-#if 0
-    return states[stateIndex].getLoseCount();
-#else
-    seek(4+16*stateIndex+4);
-    return readInt();
-#endif
-  }
-  
-} // namespace record
-} // namespace osl
+  if (verbose)
+    std::cerr << std::endl;
+
+  if (maxIndex >= 0)
+    return moves[maxIndex].getMove();
+  return MOVE_INVALID;
+}
+
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

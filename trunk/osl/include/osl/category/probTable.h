@@ -17,16 +17,17 @@ namespace osl
     protected:
       CArray<int,IndexMax> prob;
       int min;
-      char filename[128];
+      CArray<char,128> filename;
     public:
       ProbTable();
       virtual ~ProbTable();
       ProbTable(const char *home, const char *name);
       void init(const char *filename);
-      int operator[](int i) const { return prob[i]; }
+      int operator[](int i) const { assert(initialized()); return prob[i]; }
       int minProb() const { return min; }
       /** コンストラクタ内部で呼ぶとvirtualにする意味がないので，生成が終わってから呼ぶこと */
       virtual void interpolate();
+      bool initialized() const { return filename[0]; }
       static size_t indexMax() { return IndexMax; }
       /** 0 を0 に保存したまま32 刻みにしようかと思ったけど保留 */
       static int roundUp(int val) { return val; /*(val + 31) & (~31);*/ }
@@ -41,11 +42,14 @@ namespace osl
       FixedValueTable(const char *home, const char *name)
 	: base_t(home, name)
       {
+	assert(initialized());
       }
       FixedValueTable(size_t val)
       {
 	prob[0] = val;
 	min = val;
+	filename[0] = 'f';
+	assert(initialized());
       }
     };
 

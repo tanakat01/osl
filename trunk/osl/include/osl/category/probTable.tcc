@@ -15,6 +15,7 @@ template <size_t IndexMax>
 osl::category::ProbTable<IndexMax>::
 ProbTable(const char *oslHome, const char *name)
 {
+  filename[0] = '\0';
   std::string path(oslHome);
   path += "/data/category/";
   path += name;
@@ -26,6 +27,7 @@ template <size_t IndexMax>
 osl::category::ProbTable<IndexMax>::
 ProbTable()
 {
+  filename[0] = '\0';
   std::fill(prob.begin(), prob.end(), CategoryTraits::maxProb());
 }
 
@@ -36,7 +38,7 @@ osl::category::ProbTable<IndexMax>::
   for (size_t i=0; i<indexMax(); ++i)
   {
     if (prob[i] == 0)
-      std::cerr << i << " th elem was 0 in " << filename << "\n";
+      std::cerr << i << " th elem was 0 in " << &filename[0] << "\n";
   }
 }
 
@@ -58,10 +60,9 @@ template <size_t IndexMax>
 void osl::category::ProbTable<IndexMax>::
 init(const char *filename)
 {
-  strncpy(this->filename, filename, 128);
+  strncpy(&this->filename[0], filename, 128);
   this->filename[127] = '\0';
 
-  std::cerr << "loading " << filename << "\n";
   min = CategoryTraits::maxProb();
   size_t i=0;
   FILE *fp = fopen(filename, "r");

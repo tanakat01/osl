@@ -14,6 +14,7 @@ namespace osl
   {
     std::stack<DoUndoMoveLock*> moveStack;
   public:
+    DoUndoMoveStack();
     ~DoUndoMoveStack()
     {
       clear();
@@ -35,8 +36,12 @@ namespace osl
 	pop();
     }
   };
-    
-}
+
+  template <class State>
+  DoUndoMoveStack<State>::DoUndoMoveStack()
+  {
+  } 
+} // namespace osl
 
 #endif /* _DOUNDOMOVESTACK_H */
 // ;;; Local Variables:
