@@ -28,7 +28,7 @@ L_FLAGS +=  -L/opt/intel/compiler70/ia32/lib
 INCLUDES += -I /usr/local/include
 else
 ifdef DEBUG
-CXXOPTFLAGS =  -O0
+CXXOPTFLAGS =  -O
 PROF = -pipe -Wall $(CXXOPTFLAGS) -g -DDEBUG 
 else
 CXXOPTFLAGS =  -O2 
@@ -45,22 +45,24 @@ PROF = -Wall $(CXXOPTFLAGS) -march=athlon -finline-limit=1200 -DNDEBUG -pg
 endif
 CXXFLAGS =  $(PROF) $(INCLUDES)
 
-all : testAll
+all : testBoard testSearch testAll
 
-OBJS = testAll.o generateAllMovesTest.o boardTest.o ptypeTest.o playerTest.o pieceTest.o \
-	mtdfRecorderTest.o simpleHashTableTest.o mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \
-	moveSorterTest.o piecePairEvalTest.o \
-	captureCheckMoveGenTest.o mtdfCaptureCheckTest.o mtdfCaptureCheckTableTest.o \
-	mtdfCaptureCheckIDTest.o kingEscapeMovesTest.o \
+BOARD_OBJS = generateAllMovesTest.o boardTest.o ptypeTest.o \
+	moveSorterTest.o playerTest.o pieceTest.o \
+	mtdfRecorderTest.o simpleHashTableTest.o \
+	captureCheckMoveGenTest.o kingEscapeMovesTest.o \
         captureEscapeMoveGenTest.o otherMoveGenTest.o \
-	kanjiPrintTest.o fixedCapacityVectorTest.o \
-	piecePairMtdfCaptureCheckIDTest.o compositEvalTest.o  generateCaptureMovesTest.o
+	kanjiPrintTest.o fixedCapacityVectorTest.o compositEvalTest.o  \
+	generateCaptureMovesTest.o
+SEARCH_OBJS = piecePairEvalTest.o \
+	mtdfCaptureCheckTest.o mtdfCaptureCheckTableTest.o \
+	mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \
+	mtdfCaptureCheckIDTest.o piecePairMtdfCaptureCheckIDTest.o 
 # checkmateSearcherTest.o 
-
 # composit にしないと探索してもしょうがないので
 # piecePairMtdfIDTest.o 
 
-
+OBJS = testAll.o $(BOARD_OBJS) $(SEARCH_OBJS)
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
 # by kaneko@graco.c.u-tokyo.ac.jp
@@ -84,6 +86,10 @@ GXX=g++
 
 testAll: $(OBJS) $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(L_FLAGS) -o $@ $(OBJS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
+testBoard: $(BOARD_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(L_FLAGS) -o $@ $(BOARD_OBJS) testAll.o  $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
+testSearch: $(SEARCH_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(L_FLAGS) -o $@ $(SEARCH_OBJS) testAll.o $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
 
 clean: 
 	rm -f core *.o $(PROGNAME) nohup.out
