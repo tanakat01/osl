@@ -103,11 +103,13 @@ namespace osl
 	if (limit < lowerLimit)
 	  return;
 	if ((! this->bestMove.validMove())
+	    || (! hasLowerBound(0))
 	    || betterThan(P, value, lowerBound))
 	  this->bestMove= bestMove;
 	lowerLimit = limit;
 	lowerBound = value;
-	makeConsistent<true>(P);
+	if (hasUpperBound(0))
+	  makeConsistent<true>(P);
       }
 
       void setUpperBound(Player P, int limit, const MoveLogProb& bestMove, 
@@ -117,11 +119,13 @@ namespace osl
 	if (limit < upperLimit)
 	  return;
 	if ((! this->bestMove.validMove())
+	    || (! hasUpperBound(0))
 	    || betterThan(P, upperBound , value))
 	  this->bestMove= bestMove;
 	upperLimit = limit;
 	upperBound = value;
-	makeConsistent<false>(P);
+	if (hasLowerBound(0))
+	  makeConsistent<false>(P);
       }
 
       /**

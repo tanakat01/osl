@@ -56,23 +56,24 @@ struct osl::search::SearchRecorder::Recorder
 {
   std::ofstream os;
   /** 現在の深さ(表示加工用) */
-  int currentDepth;
+  int current_depth;
   /** 探索を開始した時点でのlimit */
-  int initialLimit;
-  int logMargin;
+  int initial_limit;
+  int log_margin;
   
   Recorder(const char *filename) 
     : os(filename),
-      currentDepth(0), logMargin(RealizationProbability::tableMove)
+      current_depth(0), initial_limit(0),
+      log_margin(RealizationProbability::tableMove)
   {
   }
   std::ostream& stream()
   {
     assert(os);
 #if 0
-    os << currentDepth << ':';
+    os << current_depth << ':';
 #endif
-    for (int i=0; i<=currentDepth; ++i)
+    for (int i=0; i<=current_depth; ++i)
       os << '*';
     os << ' ';
     return os;
@@ -82,10 +83,10 @@ struct osl::search::SearchRecorder::Recorder
   {
     return 
 #ifdef SELECT_CHECKMATE_LOG
-      (limit <= initialLimit) // SearchTable::CheckmateSpecialDepth が来ることがある
+      (limit <= initial_limit) // SearchTable::CheckmateSpecialDepth が来ることがある
       && 
 #endif
-      (initialLimit - limit) <= logMargin;
+      (initial_limit - limit) <= log_margin;
   }
   void flush()
   {
@@ -109,7 +110,7 @@ SearchRecorder::~SearchRecorder()
 void osl::search::
 SearchRecorder::setLogMargin(int margin)
 {
-  recorder->logMargin = margin;
+  recorder->log_margin = margin;
 }
 
 void osl::search::
@@ -126,9 +127,9 @@ SearchRecorder::newCategory(const char *name, int limit) const
 {
   if (recorder->notSoDeep(limit))
   {
-    ++recorder->currentDepth;
+    ++recorder->current_depth;
     stream() << "(" << name << ")\n";
-    --recorder->currentDepth;
+    --recorder->current_depth;
     recorder->flush();
   }
 }
@@ -137,7 +138,7 @@ SearchRecorder::newCategory(const char *name, int limit) const
 void osl::search::
 SearchRecorder::tryMove(const MoveLogProb& m, int lastF, int limit) const
 {
-  ++recorder->currentDepth;
+  ++recorder->current_depth;
   if (recorder->notSoDeep(limit-100)) // 末端ではtryMove を無視
   {
     std::ostream& os = stream();
@@ -153,7 +154,7 @@ void osl::search::
 SearchRecorder::retryMove(const MoveLogProb& m, int lastF, int limit,
 			int retryCount) const
 {
-  ++recorder->currentDepth;
+  ++recorder->current_depth;
   if (recorder->notSoDeep(limit)) // 再探索は必ず記録しないとややこしい
   {
     std::ostream& os = stream();
@@ -178,7 +179,7 @@ SearchRecorder::recordValue(const MoveLogProb& m, int val, bool betterMove, int 
     recorder->flush();    
   }
   CountRecorder::recordValue(m,val,betterMove,limit);
-  --recorder->currentDepth;
+  --recorder->current_depth;
 }
 
 void osl::search::
@@ -274,7 +275,7 @@ void osl::search::
 SearchRecorder::startSearch(int limit) const
 {
   stream() << "\nnew search\n";
-  recorder->initialLimit = limit;
+  recorder->initial_limit = limit;
   CountRecorder::startSearch(limit);
 }
 void osl::search::

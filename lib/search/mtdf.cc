@@ -7,15 +7,14 @@
 #include "osl/search/nullWindowSearch.tcc"
 #include "osl/category/fullWidth.h"
 #include "osl/evalHashEffectState.h"
+
+#ifdef __APPLE__
+
 namespace osl
 {
   namespace search
   {
-#if 0
-    template SearchFramework<EvalHashEffectState, category::CategoryList<category::FullWidth, category::NullCategory>, SimpleHashTable, SearchRecorder, FullWidthMoveProbability>::setState(EvalHashEffectState const&);
-#else
     template class SearchFramework<EvalHashEffectState, category::CategoryList<category::FullWidth, category::NullCategory>, SimpleHashTable, SearchRecorder, FullWidthMoveProbability>;
-#endif
     template class NullWindowSearch<EvalHashEffectState, category::CategoryList<category::FullWidth, category::NullCategory>, SimpleHashTable, SearchRecorder, FullWidthMoveProbability>;
     template int NullWindowSearch<EvalHashEffectState, category::CategoryList<category::FullWidth, category::NullCategory>, SimpleHashTable, SearchRecorder, FullWidthMoveProbability>::nullWindowSearch<(Player)0>(int, MoveLogProb const&, int);
     template int NullWindowSearch<EvalHashEffectState, category::CategoryList<category::FullWidth, category::NullCategory>, SimpleHashTable, SearchRecorder, FullWidthMoveProbability>::nullWindowSearch<(Player)-1>(int, MoveLogProb const&, int);
@@ -26,6 +25,8 @@ namespace osl
 
   }
 }
+
+#endif /* __APPLE__ */
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++
