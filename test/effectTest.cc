@@ -39,24 +39,29 @@ void effectTest::testShow(){
       ptypeOToEffectPass.getEffectPass(ptypeO) << std::endl;
   }
 }
-void effectTest::testGen(){
+void effectTest::testMove(){
   EffectState<BitXmask,NumBitmapEffectTable> eState(state);
   std::cout << eState;
   // まずは，simple moveを
   // 先手玉を動かす
   eState.doSimpleMove(newPosition(2,9),newPosition(1,8),0);
   std::cout << eState;
-  EffectState<BitXmask,NumBitmapEffectTable> eState1(eState);
-  CPPUNIT_ASSERT(eState==eState1);
+  CPPUNIT_ASSERT(eState.isConsistent(true));
   // knightをpromote
   eState.doSimpleMove(newPosition(1,6),newPosition(2,8),0x80000);
   std::cout << eState;
-  EffectState<BitXmask,NumBitmapEffectTable> eState2(eState);
-  CPPUNIT_ASSERT(eState==eState2);
+  CPPUNIT_ASSERT(eState.isConsistent(true));
+  // goldをput
+  eState.doPutMove(newPosition(1,8),GOLD);
+  std::cout << eState;
+  CPPUNIT_ASSERT(eState.isConsistent(true));
+  eState.undoPutMove(newPosition(1,8),GOLD);
+  std::cout << eState;
+  CPPUNIT_ASSERT(eState.isConsistent(true));
   eState.undoSimpleMove(newPosition(1,6),newPosition(2,8),0x80000);
-  EffectState<BitXmask,NumBitmapEffectTable> eState3(eState);
-  CPPUNIT_ASSERT(eState==eState3);
-  eState.undoSimpleMove(newPosition(1,6),newPosition(2,8),0x80000);
-  EffectState<BitXmask,NumBitmapEffectTable> eState4(eState);
-  CPPUNIT_ASSERT(eState==eState4);
+  std::cout << eState;
+  CPPUNIT_ASSERT(eState.isConsistent(true));
+  eState.undoSimpleMove(newPosition(2,9),newPosition(1,8),0);
+  std::cout << eState;
+  CPPUNIT_ASSERT(eState.isConsistent(true));
 }
