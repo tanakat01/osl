@@ -26,6 +26,7 @@ namespace osl
       unsigned int node_count;
       /** 経過をどこまで表示するか */
       bool verbose;
+      bool debug;
 
       typedef DualCheckmateSearcher<State, DominanceTable> check_t;
       PathEncoding path;
@@ -94,6 +95,7 @@ namespace osl
 				check_t& checkmate_searcher,
 				bool verbose = false)
 	: verbose(verbose),
+	  debug(false),
 	  state(state),
 	  table(table),
 	  checkmate_searcher(checkmate_searcher)
@@ -102,7 +104,7 @@ namespace osl
 
       ~NtesukiSimulationSearcher()
       {
-	if (verbose)
+	if (debug)
 	  std::cerr << "dfpnNteskiSimulation:\t("
 		    << node_count
 		    << ")" << std::endl;
@@ -127,15 +129,27 @@ namespace osl
 	if (!record_orig || record_orig->bestMove == Move::PASS())
 	{
 	  result = ProofDisproof::NoCheckmate();
-	  if (verbose) std::cerr << "\nno such move in original scenario\n";
+	  if (debug) std::cerr << "\nno such move in original scenario\n";
 	  return;
 	}
 	/* 元のシナリオが間違っている */
 	if (!(*record_orig)[passLeft].isCheckmateSuccess())
 	{
-	  result = ProofDisproof::NoCheckmate();
-	  if (verbose) std::cerr << "\n!!BUG!! original scenario corrupt\n";
-	  return;
+	  if (0 == passLeft)
+	  {
+	    result = ProofDisproof::NoCheckmate();
+	    if (debug) std::cerr << "\n!!BUG!! original scenario corrupt\n";
+	    return;
+	  }
+	  else
+	  {
+	    attack<P>(key, key_orig, passLeft - 1, distance);
+	    if ((*record)[passLeft - 1].isCheckmateSuccess())
+	    {
+	      (*record)[passLeft] = (*record)[passLeft - 1];
+	    }
+	    return;
+	  }
 	}
 
 	Move best_move = record_orig->bestMove;
@@ -143,7 +157,7 @@ namespace osl
 	if (!state.template isAlmostValidMove<false>(best_move))
 	{
 	  result = ProofDisproof::NoCheckmate();
-	  if (verbose) std::cerr << "\nnow invalid move"
+	  if (debug) std::cerr << "\nnow invalid move"
 				 << best_move << "\n";
 	  return;
 	}
@@ -172,8 +186,9 @@ namespace osl
 	  }
 	  else
 	  {
-	    if (verbose) std::cerr << "not a checkmate for less passLeft\n";
-	    assert(result.isCheckmateFail());
+	    if (debug) std::cerr << "not a checkmate for less passLeft\n"
+				   << result << "\n";
+	    result = ProofDisproof::NoCheckmate();
 	  }
 	  return;
 	}
@@ -207,7 +222,7 @@ namespace osl
 	}
 	else
 	{
-	  if (verbose) std::cerr << best_move
+	  if (debug) std::cerr << best_move
 				 <<"\n";
 	  /* 少なくとも simulation は失敗した */
 	  ntesuki_assert(result.isCheckmateFail());
@@ -238,7 +253,7 @@ namespace osl
 	if (!(*record_orig)[passLeft].isCheckmateSuccess())
 	{
 	  result = ProofDisproof::NoCheckmate();
-	  if (verbose) std::cerr << "\n!!BUG!! original scenario corrupt\n";
+	  if (debug) std::cerr << "\n!!BUG!! original scenario corrupt\n";
 	  return;
 	}
 
@@ -258,7 +273,7 @@ namespace osl
 	{
 	  result =  ProofDisproof::NoCheckmate();
 	  (*record)[passLeft] = result;
-	  if (verbose) std::cerr << "\nnot a safe attack any more\n";
+	  if (debug) std::cerr << "\nnot a safe attack any more\n";
 	  return;
 	}
 
@@ -320,7 +335,7 @@ namespace osl
 	    //パスできない! → 攻撃は失敗
 	    result = ProofDisproof::NoCheckmate();
 	    (*record)[passLeft] = result;
-	    if (verbose) std::cerr << "\nno attack in checkmate sequence\n";
+	    if (debug) std::cerr << "\nno attack in checkmate sequence\n";
 	    return;
 	  }
 	  else
@@ -338,7 +353,7 @@ namespace osl
 	    {
 	      result = ProofDisproof::AttackBack();
 	      (*record)[passLeft] = result;
-	      if (verbose) std::cerr << "\nattack back\n";
+	      if (debug) std::cerr << "\nattack back\n";
 	      return;
 	    }
 
@@ -365,7 +380,7 @@ namespace osl
 
 	  if (result.isCheckmateFail())
 	  {
-	    if (verbose) std::cerr << "(no valid pass any more)\n";
+	    if (debug) std::cerr << "(no valid pass any more)\n";
 	    return;
 	  }
 	  assert(result.isCheckmateSuccess());
@@ -408,7 +423,7 @@ namespace osl
 	  ApplyMoveWithPath<P>::doUndoMove(state, path, moves[i], helper);
 	  if (result.isCheckmateFail())
 	  {
-	    if (verbose) std::cerr << moves[i] <<"\n";
+	    if (debug) std::cerr << moves[i] <<"\n";
 	    return;
 	  }
 	}

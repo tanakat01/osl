@@ -13,8 +13,6 @@
 #include "osl/move_action/safeFilter.h"
 #include "osl/apply_move/applyMoveWithPath.h"
 
-#include "helper.h"
-
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/checkmate/dominanceTable.h"
 
@@ -62,6 +60,14 @@ namespace osl
       PdNtesukiTable table;
       DualCheckmateSearcher<State ,DominanceTable> checkmate_searcher;
 
+      template<class Search,Player P> class AttackHelper;
+      template<class Search,Player P> class DefenseHelper;
+
+      class KeyVector : public FixedCapacityVector<HashKey,Move::MaxUniqMoves>
+      {
+      public:
+      };
+
     public:
       unsigned int blockByAttackBack;
       unsigned int blockByPass;
@@ -89,7 +95,8 @@ namespace osl
        */
       template <Player P>
       void attack(unsigned int proofLimit, unsigned int disproofLimit,
-		  const unsigned int passLeft, unsigned short distance);
+		  const unsigned int passLeft, unsigned short distance,
+		  const KeyVector& keys);
 
       /**
        * 初めて訪ずれた防御側のノードの設定
@@ -106,7 +113,10 @@ namespace osl
       void defense(unsigned int proofLimit, unsigned int disproofLimit,
 		   unsigned int passLeft, Position last_to,
 		   unsigned short distance);
-      
+
+      /* ======================
+       * 外から呼ばれる関数
+       */
       template <Player P>
       int search();
       
