@@ -52,6 +52,7 @@ DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc printPtypeO
 SRCS = generatorstat.cc checkstat.cc quiescencestat.cc random_play.cc \
 	pairstat.cc pairedit.cc pairdiff.cc \
 	pairstat.cc pairedit.cc pairdiff.cc pairedit-defense.cc showRecord.cc \
+	showOpening.cc \
 	$(patsubst %.cc,performance/%.cc,$(PERFORMANCE_SRCS)) \
 	$(patsubst %.cc,debug/%.cc,$(DEBUG_SRCS))
 
