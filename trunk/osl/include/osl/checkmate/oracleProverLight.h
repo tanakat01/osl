@@ -27,6 +27,7 @@ namespace osl
       }
       typedef ProofOracleAttack<Attacker> attack_oracle_t;
       typedef ProofOracleDefense<Attacker> defense_oracle_t;
+      const Move adjustMove(Move) const;
       /** 
        * oracle に基づき詰められるかどうかを判定する
        * @param best_move 詰む場合に詰ます手で上書きする
