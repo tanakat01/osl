@@ -60,7 +60,7 @@ BOARD_OBJS = boardTest.o ptypeTest.o \
 RECORD_OBJS = csaTest.o recordTest.o kisenTest.o psn.t.o
 MOVE_GENERATOR_OBJS = allMovesTest.o addEffectTest.o captureTest.o \
   escapeMovesTest.o # addEffectWithoutEffectTest.o   
-MOVE_CLASSIFIER_OBJS = checkTest.o notKingOpenMoveTest.o safeMoveTest.o
+MOVE_CLASSIFIER_OBJS = checkTest.o kingOpenMoveTest.o safeMoveTest.o
 SEARCH_OBJS = mtdfTest.o dotAnalyzer.t.o \
 	mtdfRecorderTest.o simpleHashTableTest.o \
 	mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \
