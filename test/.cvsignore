@@ -6,6 +6,7 @@ makefile.local
 testAll
 testBoard
 testCategory
+testLong
 testOpening
 testPPair
 testSearch

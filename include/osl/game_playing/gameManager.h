@@ -1,7 +1,7 @@
 /* gameManager.h
  */
-#ifndef _GAMEMANAGER_H
-#define _GAMEMANAGER_H
+#ifndef GAMEPLAYING_GAMEMANAGER_H
+#define GAMEPLAYING_GAMEMANAGER_H
 #include "osl/move.h"
 #include "osl/csa_time.h"
 #include "osl/carray.h"
@@ -10,7 +10,6 @@
 
 namespace osl
 {
-  class CsaTime;
   namespace game_playing
   {
     class GameState;
@@ -47,44 +46,6 @@ namespace osl
       Sennichite pushMove(Move, int seconds);
     };
 
-    class CuiClient : public GameManager
-    {
-    protected:
-      std::istream& is;
-    public:
-      CuiClient(ComputerPlayer *black, ComputerPlayer *white,
-		GameState& s, CsaLogger& l,
-		std::istream&);
-      ~CuiClient();
-      void run();
-    protected:
-      virtual void readAndProcessCommand()=0;
-      virtual void processComputerMove(Move, int seconds)=0;
-    };
-
-    class GnuShogiClient : public CuiClient
-    {
-    public:
-      GnuShogiClient(ComputerPlayer *black, ComputerPlayer *white,
-		     GameState& s, CsaLogger& l,
-		     std::istream&);
-      ~GnuShogiClient();
-    private:
-      void readAndProcessCommand();
-      void processComputerMove(Move, int seconds);
-    };
-
-    class CsaClient : public CuiClient
-    {
-    public:
-      CsaClient(ComputerPlayer *black, ComputerPlayer *white,
-		GameState& s, CsaLogger& l,
-		std::istream&);
-      ~CsaClient();
-    private:
-      void readAndProcessCommand();
-      void processComputerMove(Move, int seconds);
-    };
   } // namespace game_playing
 } // namespace osl
 

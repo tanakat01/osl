@@ -110,7 +110,8 @@ STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \
 	instanceMultiplier.o sparseInstance.o
 UTILITY_OBJS = legalMoves.o additionalEffect.o
 GAME_PLAYING_OBJS = gameState.o computerPlayer.o csaLogger.o \
-	gameManager.o
+	gameManager.o gnuShogiClient.o csaClient.o cuiClient.o \
+	openingBookTracer.o winCountTracer.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 DEPS = $(patsubst %.cc,.deps/%.cc.d,$(SRCS))

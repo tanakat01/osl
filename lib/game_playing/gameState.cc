@@ -1,7 +1,7 @@
 /* gameState.cc
  */
 #include "osl/game_playing/gameState.h"
-#include "osl/record/openingBook.h"
+#include "osl/game_playing/openingBookTracer.h"
 #include "osl/repetitionCounter.h"
 #include "osl/doUndoMoveStack.h"
 
