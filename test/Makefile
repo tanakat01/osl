@@ -78,7 +78,8 @@ CHECKMATE_OBJS = dualCheckMateSearcherTest.o proofDisProofTest.o \
 	arrayCheckHashTableTest.o checkMoveGenerator.t.o \
 	dominanceTable.t.o sameBoardList.t.o pawnCheckmateMoves.t.o \
 	checkmateSearcherTest.o checkmateSearcherArrayTable.t.o \
-	checkmateSearcherPlain.t.o checkmateSearcherDominanceTable.t.o
+	checkmateSearcherPlain.t.o checkmateSearcherDominanceTable.t.o \
+	analyzer/proofTreeDepth.t.o
 NTESUKI_OBJS = ntesukiResult.t.o ntesukiRecord.t.o ntesukiTable.t.o idntesuki.t.o 
 # hashBoardEffectCheckmate.t.o
 CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
