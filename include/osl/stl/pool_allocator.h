@@ -19,7 +19,13 @@ namespace osl
    */
   namespace stl
   {
+    extern const int gpl_pool_allocator_used;
+    struct ConsistencyCheck
+    {
+      ConsistencyCheck(int);
+    };
 #ifndef USE_GPL_POOL_ALLOCATOR
+    static ConsistencyCheck consistency_check(0);
     template <class T>
     struct pool_allocator : std::allocator<T>
     {
@@ -28,6 +34,7 @@ namespace osl
       pool_allocator(const std::allocator<T2>&) {}
     };
 #else
+    static ConsistencyCheck consistency_check(1);
     template <class T, bool STL_MT=false>
     struct pool_allocator 
     {
@@ -74,7 +81,6 @@ namespace osl
     }
 #endif
   } // namespace stl
-  using stl::pool_allocator;
 } // namespace stl
 
 #endif /* POOL_ALLOCATOR_H */

@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* pathEncoding.cc
  */
 #include "osl/pathEncoding.h"
@@ -10,9 +7,6 @@ OSL_TRACE;
 osl::PathEncodingTable::
 PathEncodingTable()
 {
-#ifndef NDEBUG
-  std::cerr << "PathEncodingTable" << OSL_WORDSIZE << "\n";
-#endif
   for (size_t i=0; i<MaxEncodingLength; ++i)
   {
     for (size_t j=0; j<Position::SIZE; ++j)

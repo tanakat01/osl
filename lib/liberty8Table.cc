@@ -136,9 +136,6 @@ namespace osl{
     return ret;
   }
   Liberty8Table::Liberty8Table(){
-#ifndef NDEBUG
-    std::cerr << "Liberty8Table" << OSL_WORDSIZE << "\n";
-#endif
     {
 #ifndef NDEBUG
       const Offset32 long_offset = Offset32(-1,8);
