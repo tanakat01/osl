@@ -15,6 +15,7 @@
 #include "osl/move_classifier/check.h"
 #include "osl/moveVector.h"
 #include <cassert>
+#include <iostream>
 
 // TODO: 専用の move_action を作って高速化する
 
@@ -78,7 +79,8 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
       // 本来はSafeMoveは王手のかかった状況でしか使えないはずだが，
       // たまたま正しく動くはず
       check_assert((move_classifier::SafeMove<P>::
-		    isSafeMove(state, ptype, from, to)));
+		    isSafeMove(state, ptype, from, to)
+		    || (std::cerr << moves[i] <<"\n", 0)));
 #ifdef PAWN_CHECKMATE_SENSITIVE
       if (PawnCheckmateMoves::effectiveOnlyIfPawnCheckmate<P>(ptype, from, to))
       {
