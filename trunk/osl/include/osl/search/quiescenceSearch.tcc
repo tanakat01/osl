@@ -344,7 +344,7 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
  
     if (lose)
     {      
-      const int result = ev.value() - base_t::threatmatePenalty(P);
+      const int result = ev.value() + base_t::threatmatePenalty(P);
       assert(checkmate_move.isValid());
       record->setStaticValue(QuiescenceRecord::EXACT, result);
       return result;
