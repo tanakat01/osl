@@ -15,6 +15,7 @@
 #include <boost/scoped_array.hpp>
 #include <string>
 #include <fstream>
+#include <iostream>
 
 class StandardMoveGeneratorTest : public CppUnit::TestFixture 
 {

@@ -6,6 +6,7 @@
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <algorithm>
+#include <iostream>
 
 using namespace osl;
 using namespace osl::category;

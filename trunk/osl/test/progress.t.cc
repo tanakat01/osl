@@ -8,6 +8,7 @@
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+#include <iostream>
 #include <fstream>
 
 class ProgressTest : public CppUnit::TestFixture 
