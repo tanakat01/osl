@@ -199,7 +199,7 @@ inline void set(BitXmask& mask,const int x){
 }
 
 inline unsigned int *addr(BitXmask& mask,Position pos){
-  return reinterpret_cast<unsigned int *>(&mask);
+  return (unsigned int *)(&mask);
 }
 
 inline void clear(BitXmask& mask,const int x){
@@ -222,7 +222,7 @@ inline void set(BitXmask1& mask,const int x){
 }
 
 inline unsigned int *addr(BitXmask1& mask,Position pos){
-  return reinterpret_cast<unsigned int *>(&mask);
+  return (unsigned int *)(&mask);
 }
 
 inline void clear(BitXmask1& mask,const int x){
@@ -261,7 +261,7 @@ class WordXmask{
   }
   unsigned int *addr(int index){ 
     assert(0<= index && index<10);
-    return reinterpret_cast<unsigned int *>(&mask[index]);
+    return (unsigned int *)(&mask[index]);
   }
 };
 
@@ -300,7 +300,7 @@ class ByteXmask{
   }
   unsigned int *addr(int index){ 
     assert(0<= index && index<10);
-    return reinterpret_cast<unsigned int *>(reinterpret_cast<unsigned int>(&mask[index])& ~3);
+    return (unsigned int *)((unsigned int)(&mask[index])& ~3);
   }
 };
 
