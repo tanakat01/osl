@@ -82,7 +82,7 @@ namespace osl{
    * @param piece - 
    */
   template<Player P>
-  inline bool isOnBoardBy(Piece piece);
+  bool isOnBoardBy(Piece piece);
 
 
   template<> inline
@@ -94,7 +94,6 @@ namespace osl{
   bool isOnBoardBy<WHITE>(Piece piece){
     return (static_cast<unsigned int>(piece)&0xfff000ff)>0xfff00000;
   }
-
 
   inline bool validNum(int num){
     return 0<=num && num<=39;

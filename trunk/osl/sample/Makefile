@@ -50,7 +50,7 @@ LDFLAGS += $(PROF)
 CXXFLAGS =  -DOSL_HOME=\"$(shell dirname `pwd`)\" $(PROF) $(OTHERFLAGS) $(CXXOPTFLAGS) \
 	$(GCH_INCLUDES) $(INCLUDES) $(ADDITIONALFLAGS)
 
-PERFORMANCE_SRCS = generatorPerf.cc checkHashPerf.cc isCheckPerf.cc
+PERFORMANCE_SRCS = generatorPerf.cc checkHashPerf.cc isCheckPerf.cc pin_perf.cc
 # commented out because their compilation take very long time: checkMovePerf.cc simpleMovePerf.cc
 DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc printPtypeO.cc
 SRCS = generatorstat.cc checkstat.cc quiescencestat.cc random_play.cc \

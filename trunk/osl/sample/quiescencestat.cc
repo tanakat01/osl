@@ -11,9 +11,6 @@
 #include "osl/record/csa.h"
 #include "osl/perfmon.h"
 
-#include <cppunit/TestCase.h>
-#include <cppunit/extensions/HelperMacros.h>
-
 #include <iostream>
 #include <fstream>
 
@@ -24,6 +21,7 @@ void qsearch(const char *filename);
 
 void usage(const char *program_name)
 {
+  std::cerr << program_name << " [-d depth] [-s skip] [-v] csafiles\n";
   exit(1);
 }
 
