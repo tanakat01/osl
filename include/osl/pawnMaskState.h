@@ -69,16 +69,19 @@ namespace osl
     /** pawnMask¤òºÆ·×»» */
     void initPawnMask();
 
-    bool isPawnMaskSet(Player player, int x)const {return isSet(pawnMask[playerToIndex(player)],x);}
+    bool isPawnMaskSet(Player player, int x) const
+    {
+      return pawnMask[playerToIndex(player)].isSet(x);
+    }
 
     template<Player P>
     bool isPawnMaskSet(int x)const {return isPawnMaskSet(P,x); }
 
     void clearPawn(Player pl,Position pos){
-      clearPos(pawnMask[playerToIndex(pl)],pos);
+      pawnMask[playerToIndex(pl)].clear(pos);
     }
     void setPawn(Player pl,Position pos){
-      setPos(pawnMask[playerToIndex(pl)],pos);
+      pawnMask[playerToIndex(pl)].set(pos);
     }
 
     void setPiece(Player player,Position pos,Ptype ptype);

@@ -91,7 +91,7 @@ int main(int argc, char **argv)
   {
     for (int kingY=1; kingY<=9; ++kingY)
     {
-      const Position king = newPosition(kingX,kingY);
+      const Position king(kingX,kingY);
       for (int defenderX = kingX-3; defenderX <= kingX+3; ++defenderX)
       {
 	if ((defenderX < 2) || (defenderX > 8))
@@ -101,7 +101,7 @@ int main(int argc, char **argv)
 	{
 	  if ((defenderY < 1) || (defenderY > 9))
 	    continue;
-	  const Position defender = newPosition(defenderX,defenderY);
+	  const Position defender(defenderX,defenderY);
 	  if (king == defender)
 	    continue;
 
@@ -114,7 +114,7 @@ int main(int argc, char **argv)
 	{
 	  if ((defenderY < 1) || (defenderY > 9))
 	    continue;
-	  const Position defender = newPosition(defenderX,defenderY);
+	  const Position defender(defenderX,defenderY);
 	  if (king == defender)
 	    continue;
 	  adjust(table, king, newPtypeO(WHITE, KING),
@@ -131,7 +131,7 @@ int main(int argc, char **argv)
 	{
 	  if ((defenderY < 1) || (defenderY > 9))
 	    continue;
-	  const Position defender = newPosition(defenderX,defenderY);
+	  const Position defender(defenderX,defenderY);
 	  if (king == defender)
 	    continue;
 
@@ -148,7 +148,7 @@ int main(int argc, char **argv)
 	{
 	  if ((defenderY < 1) || (defenderY > 9))
 	    continue;
-	  const Position defender = newPosition(defenderX,defenderY);
+	  const Position defender(defenderX,defenderY);
 	  if (king == defender)
 	    continue;
 

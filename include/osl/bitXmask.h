@@ -7,46 +7,37 @@
 #include "osl/carray.h"
 #include <iosfwd>
 
-namespace osl {
-
-  enum BitXmask{
-    XMASK_NULL=0,
-    XMASK_MAX=0x3fe
-  };
-  
-  inline void clearAll(BitXmask& mask){
-    mask=static_cast<BitXmask>(0);
-  }
-  
-  inline void set(BitXmask& mask,const int x){
-    mask=static_cast<BitXmask>(static_cast<int>(mask)|(1<<x));
-  }
-  
-  inline unsigned int *addr(BitXmask& mask,Position pos){
-    return (unsigned int *)(&mask);
-  }
-  
-  inline void clear(BitXmask& mask,const int x){
-    mask=static_cast<BitXmask>(static_cast<int>(mask)& ~(1<<x));
-  }
-  
-  inline bool isSet(const BitXmask mask,const int x){
-    return (static_cast<int>(mask)&(1<<x))!=0;
-  }
-
-  class BoardTable{
-  private:
-    CArray<unsigned int,Position::SIZE> setMask;
+namespace osl 
+{
+  class BitXmask
+  {
+    int mask;
   public:
-    BoardTable();
-    ~BoardTable();
-    
-    unsigned int getSetMask(Position pos) const{
-      return setMask[pos.index()];
-    }
-  };
+    BitXmask() : mask(0) {}
+    void clearAll() { mask = 0; }
+    void set(int x)   { mask |= (1 << x); }
+    void clear(int x) { mask &=  ~(1 << x); }
+
+    void set(Position position)   { set(position.x()); }
+    void clear(Position position) { clear(position.x()); }
   
-  extern const BoardTable Board_Table;
+    bool isSet(int x) const { return mask & (1<<x); }
+
+    int intValue() const { return mask; }
+  };
+
+  inline bool operator==(BitXmask l, BitXmask r)
+  {
+    return l.intValue() == r.intValue();
+  }
+  inline bool operator!=(BitXmask l, BitXmask r)
+  {
+    return ! (l == r);
+  }
+  inline bool operator<(BitXmask l, BitXmask r)
+  {
+    return l < r;
+  }
   
   std::ostream& operator<<(std::ostream&,const BitXmask);
 }

@@ -1,7 +1,6 @@
 /* printPiece.cc
  */
 #include "osl/position.h"
-#include "osl/board.h"
 #include <iostream>
 
 using namespace osl;

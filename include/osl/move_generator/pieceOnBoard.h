@@ -215,7 +215,7 @@ namespace osl
 	}
 	else
 	{
-	  set(pawnMask,pos.x());
+	  pawnMask.set(pos.x());
 	  if (pos.canPromote<P>())
 	    PieceOnBoardTypePromotion<P,PAWN,PAWN,CanPromoteType>::
 	      generate(state,p,num,pos,action);

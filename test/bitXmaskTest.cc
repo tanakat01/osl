@@ -5,7 +5,8 @@
 
 using namespace osl;
 
-class bitXmaskTest : public CppUnit::TestFixture {
+class bitXmaskTest : public CppUnit::TestFixture 
+{
   CPPUNIT_TEST_SUITE( bitXmaskTest );
   CPPUNIT_TEST_SUITE_END();
  public:
@@ -17,8 +18,8 @@ CPPUNIT_TEST_SUITE_REGISTRATION(bitXmaskTest);
 void bitXmaskTest::testShow(){
   Position p0=Position(8,3);
   BitXmask xMask;
-  clearAll(xMask);
-  set(xMask,p0.x());
+  xMask.clearAll();
+  xMask.set(p0.x());
   std::cerr << p0 << ',' << xMask ;
 }
 

@@ -91,7 +91,7 @@ namespace osl
       /**
        * pawnを持っていない時はpawnMaskは気にしなくても良い
        */
-      BitXmask pawnMask=XMASK_NULL;
+      BitXmask pawnMask;;
       if(state.template hasPieceInStand<P,PAWN>()){
 	generateMovesPawn<P>(state,action,pawnMask);
       }

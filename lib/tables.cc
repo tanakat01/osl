@@ -10,7 +10,6 @@
 #include "osl/piecePairEval.h"
 #include "osl/progress.h"
 #include "osl/pathEncoding.h"
-#include "osl/bitXmask.h"
 #include "osl/boardBitMask.h"
 #include "osl/moveSignature.h"
 
@@ -90,7 +89,6 @@ namespace osl
 namespace osl
 {
   const PieceTable Piece_Table;
-  const BoardTable Board_Table;
   const BoardBitMaskTable Board_Bit_Mask_Table;
 
   const DirectionTable Direction_Table;

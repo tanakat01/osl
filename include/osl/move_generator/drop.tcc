@@ -9,12 +9,12 @@ namespace osl
     template<class State>
     inline
     bool isPawnMaskSet(State const& state,int x,BitXmask pawnMask,Int2Type<BLACK>){
-      return isSet(pawnMask,x);
+      return pawnMask.isSet(x);
     }
     template<class State>
     inline
     bool isPawnMaskSet(State const& state,int x,BitXmask pawnMask,Int2Type<WHITE>){
-      return isSet(pawnMask,x);
+      return pawnMask.isSet(x);
     }
 
     template<class State>
