@@ -88,6 +88,13 @@ namespace osl
       else
 	return other.isSuperiorOrEqualTo(*this);
     }
+    bool hasMoreThan(Player P, PieceStand other) const
+    {
+      if (P == BLACK)
+	return hasMoreThan<BLACK>(other);
+      else
+	return hasMoreThan<WHITE>(other);
+    }
     unsigned int getFlags() const { return flags; }
   };
 

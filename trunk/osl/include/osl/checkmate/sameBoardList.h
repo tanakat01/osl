@@ -153,21 +153,20 @@ namespace osl
 	      return result;
 	    continue;
 	  }
-#if 1
-	  if (p->isVisited) // TODO: remove
-	    continue;
-#endif
 	  if (p->blackStand.template hasMoreThan<Attacker>(blackStand))
 	  {
 	    if (p->isVisited)	// わざわざ持駒を少なくした
 	    {
+#if 0
 	      ineffectiveDropLoop = true;
+#endif
 	      continue;
 	    }
 	    setMoreProvable<CheckPropagateByDominance>
 	      (proofLL, disProofUL, finalByDominance, proofSimulation, *p);
 	  }
-	  else if (blackStand.template hasMoreThan<Attacker>(p->blackStand))
+	  else if ((! p->isVisited)
+		   && (blackStand.template hasMoreThan<Attacker>(p->blackStand)))
 	  {
 	    setLessProvable<CheckPropagateByDominance>
 	      (proofUL, disProofLL, finalByDominance, disproofSimulation, *p);

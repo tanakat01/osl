@@ -36,6 +36,7 @@ namespace osl
     public:
       ~CheckStack();
       const_iterator find(const CheckHashRecord *record);
+      const_iterator findCover(Player attacker, const CheckHashRecord *record);
       /**
        * 最後のエントリ以外に存在するか
        */

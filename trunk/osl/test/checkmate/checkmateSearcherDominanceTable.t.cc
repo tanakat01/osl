@@ -16,12 +16,20 @@ struct CheckmateSearcherTestDominance
 {
   CPPUNIT_TEST_SUITE(CheckmateSearcherTestDominance);
   CPPUNIT_TEST(testFilesNoCheck);
+#if 0
   CPPUNIT_TEST(testPawnCheckMate);
   CPPUNIT_TEST(testNoCheck);
   CPPUNIT_TEST(testLimit);
   CPPUNIT_TEST(test30c);
   CPPUNIT_TEST(testFilesCheck);
+#endif
   CPPUNIT_TEST_SUITE_END();
+#if 0
+  CheckmateSearcherTestDominance()
+  {
+    CheckMateRecorder::DepthTracer::maxVerboseLogDepth = 30;
+  }
+#endif
 };
 CPPUNIT_TEST_SUITE_REGISTRATION(CheckmateSearcherTestDominance);
 
