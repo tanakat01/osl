@@ -1,5 +1,6 @@
 #include "osl/record/kisen.h"
 #include "osl/record/csaIOError.h"
+#include "osl/applyMove.h"
 #include <iostream>
 
 namespace osl
@@ -94,7 +95,7 @@ namespace record
       Move move=KisenUtils::convertMove(state,c0,c1);
       //      std::cerr << "[" << turnCount << "]" << move << std::endl;
       moves.push_back(move);
-      state.doMove(move);
+      ApplyMoveOfTurn::doMove(state, move);
       assert(state.isConsistent( true ) );
     }
     return moves;

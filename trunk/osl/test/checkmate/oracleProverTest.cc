@@ -6,6 +6,7 @@
 #include "osl/checkmate/checkMateRecorder.h"
 #include "osl/record/csaString.h"
 #include "osl/hashEffectState.h"
+#include "osl/applyMove.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -601,24 +602,24 @@ void OracleProverTest::testCheck()
 
   // 類似局面も詰む
   bestMove = MOVE_INVALID;
-  hState.doMove(newDrop(newPosition(3,7),PAWN,WHITE));
-  hState.doMove(newDrop(newPosition(8,2),PAWN,BLACK));
+  ApplyMoveOfTurn::doMove(hState, newDrop(newPosition(3,7),PAWN,WHITE));
+  ApplyMoveOfTurn::doMove(hState, newDrop(newPosition(8,2),PAWN,BLACK));
   CPPUNIT_ASSERT_EQUAL(true, prover.proofWin(hState, path, oracle, bestMove));
   CPPUNIT_ASSERT_EQUAL(bestMove, record->bestMove->move);
 
   // 駒が足りないと詰まない
   {
     HashEffectState h2 = hState;
-    h2.doMove(newDrop(newPosition(3,8),GOLD,WHITE));
-    h2.doMove(newDrop(newPosition(4,3),PAWN,BLACK));
+    ApplyMoveOfTurn::doMove(h2, newDrop(newPosition(3,8),GOLD,WHITE));
+    ApplyMoveOfTurn::doMove(h2, newDrop(newPosition(4,3),PAWN,BLACK));
     CPPUNIT_ASSERT_EQUAL(false, prover.proofWin(h2, path, oracle, bestMove));
   }
   
   // 玉が動いても詰まない
   {
     HashEffectState h2 = hState;
-    h2.doMove(newDrop(newPosition(9,3),PAWN,WHITE));
-    h2.doMove(newMove(newPosition(8,9),newPosition(7,9),KING,PTYPE_EMPTY,false,BLACK));
+    ApplyMoveOfTurn::doMove(h2, newDrop(newPosition(9,3),PAWN,WHITE));
+    ApplyMoveOfTurn::doMove(h2, newMove(newPosition(8,9),newPosition(7,9),KING,PTYPE_EMPTY,false,BLACK));
     CPPUNIT_ASSERT_EQUAL(false, prover.proofWin(h2, path, oracle, bestMove));
   }
 }
@@ -658,15 +659,15 @@ void OracleProverTest::testPawnCheckMate()
 
   // 類似局面も詰む
   bestMove = MOVE_INVALID;
-  hState.doMove(newDrop(newPosition(3,7),PAWN,WHITE));
-  hState.doMove(newDrop(newPosition(4,3),PAWN,BLACK));
+  ApplyMoveOfTurn::doMove(hState, newDrop(newPosition(3,7),PAWN,WHITE));
+  ApplyMoveOfTurn::doMove(hState, newDrop(newPosition(4,3),PAWN,BLACK));
   CPPUNIT_ASSERT_EQUAL(true, prover.proofWin(hState, path, oracle, bestMove));
   CPPUNIT_ASSERT_EQUAL(bestMove, record->bestMove->move);
 
   // 同じ手順では打歩詰になる
   bestMove = MOVE_INVALID;
-  hState.doMove(newDrop(newPosition(7,3),PAWN,WHITE));
-  hState.doMove(newDrop(newPosition(9,9),PAWN,BLACK));
+  ApplyMoveOfTurn::doMove(hState, newDrop(newPosition(7,3),PAWN,WHITE));
+  ApplyMoveOfTurn::doMove(hState, newDrop(newPosition(9,9),PAWN,BLACK));
   CPPUNIT_ASSERT_EQUAL(false, prover.proofWin(hState, path, oracle, bestMove));
 }
 
@@ -747,16 +748,16 @@ void OracleProverTest::testCheckAfterAttack()
   CPPUNIT_ASSERT_EQUAL(true, prover.proofLose(hState, path, oracle));
 
   // 類似局面も詰む
-  hState.doMove(newDrop(newPosition(4,3),PAWN,BLACK));
-  hState.doMove(newDrop(newPosition(3,7),PAWN,WHITE));
+  ApplyMoveOfTurn::doMove(hState, newDrop(newPosition(4,3),PAWN,BLACK));
+  ApplyMoveOfTurn::doMove(hState, newDrop(newPosition(3,7),PAWN,WHITE));
   CPPUNIT_ASSERT_EQUAL(true, prover.proofLose(hState, path, oracle));
   CPPUNIT_ASSERT_EQUAL(true, checker.isLosingState<BLACK>(1, hState, path));
 
   // 玉が動くと同じ手順では詰まない
   {
     HashEffectState h2 = hState;
-    h2.doMove(newMove(newPosition(8,9),newPosition(7,9),KING,PTYPE_EMPTY,false,BLACK));
-    h2.doMove(newDrop(newPosition(9,3),PAWN,WHITE));
+    ApplyMoveOfTurn::doMove(h2, newMove(newPosition(8,9),newPosition(7,9),KING,PTYPE_EMPTY,false,BLACK));
+    ApplyMoveOfTurn::doMove(h2, newDrop(newPosition(9,3),PAWN,WHITE));
     CPPUNIT_ASSERT_EQUAL(false, prover.proofLose(h2, path ,oracle));
   }
 }

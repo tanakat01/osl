@@ -1,8 +1,7 @@
 #include "osl/move_generator/allMoves.h"
-#ifdef __APPLE__
-#include "osl/move_generator/capture.tcc"
-#else
 #include "osl/move_generator/capture.h"
+#ifdef __APPLE__
+#  include "osl/move_generator/capture.tcc"
 #endif
 #include "osl/move_action/store.h"
 #include "osl/record/record.h"
@@ -10,6 +9,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/moveVector.h"
 #include "osl/numEffectState.h"
+#include "osl/applyMove.h"
 typedef osl::NumEffectState test_state_t;
 
 #include <iostream>
@@ -132,7 +132,7 @@ static void testFile(const std::string& fileName)
 	}
       }
     Move move=moves[i];
-    eState.doMove(move);
+    ApplyMoveOfTurn::doMove(eState, move);
   }
 }
 

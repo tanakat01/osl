@@ -4,6 +4,7 @@
 #include "osl/checkmate/analyzer/checkTableAnalyzer.h"
 #include "osl/hashEffectState.h"
 #include "osl/record/csaString.h"
+#include "osl/applyMove.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -106,7 +107,7 @@ void DualCheckMateSearcherTest::testCheck()
     "P-00AL\n"
     "+\n").getInitialState();
 
-  state.doMove(newDrop(newPosition(9,2),PAWN,BLACK));
+  ApplyMoveOfTurn::doMove(state, newDrop(newPosition(9,2),PAWN,BLACK));
   HashEffectState hState(state);
 
   size_t rootTreeSize = 0;
@@ -132,7 +133,7 @@ void DualCheckMateSearcherTest::testCheck()
   
   {
     // 一手進めばすぐ詰む
-    hState.doMove(newDrop(newPosition(8,8),GOLD,WHITE));
+    ApplyMoveOfTurn::doMove(hState, newDrop(newPosition(8,8),GOLD,WHITE));
     DualCheckMateSearcher<HashEffectState> checker(limit, !isShortTest);
     const PathEncoding path(BLACK);
     const bool lose = checker.isLosingState<BLACK>(10, hState, path);

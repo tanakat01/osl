@@ -1,8 +1,8 @@
 #include "osl/move_generator/addEffect.h"
 #ifdef __APPLE__
-/* MacOSX ld bug? */
-#include "osl/move_generator/addEffect.tcc"
-#include "osl/move_generator/open.tcc"
+  /* MacOSX ld bug? */
+#  include "osl/move_generator/addEffect.tcc"
+#  include "osl/move_generator/open.tcc"
 #endif
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
@@ -13,17 +13,9 @@
 #include "osl/simpleState.h"
 #include "osl/doUndoMoveLock.h"
 #include "osl/effectUtil.h"
-#if 1
-#  include "osl/numEffectState.h"
+#include "osl/applyMove.h"
+#include "osl/numEffectState.h"
 typedef osl::NumEffectState test_state_t;
-#else
-// テストファイルを別にしませんか
-#  include "osl/generateAddEffectMoves.tcc"
-#  include "osl/generateEscapeMoves.tcc"
-#  include "osl/generateCaptureMoves.tcc"
-#  include "osl/generateAllMoves.tcc"
-typedef osl::BoardEffectState test_state_t;
-#endif
 
 #include <algorithm>
 #include <iostream>
@@ -348,7 +340,7 @@ static void testMoveFile(const std::string& fileName){
 	}
     }
     Move move=moves[i];
-    state.doMove(move);
+    ApplyMoveOfTurn::doMove(state, move);
   }
 }
 

@@ -2,7 +2,7 @@
  */
 #ifndef _BOARD_BIT_EFFECT_H
 #define _BOARD_BIT_EFFECT_H
-#include "osl/applyMove.h"
+#include "osl/applyDoUndoXMove.h"
 #include "osl/boardBitMask.h"
 namespace osl{
   template<class State>

@@ -1,6 +1,7 @@
 #include "kisenTest.h"
-#include <iterator>
+#include "osl/applyMove.h"
 #include <iostream>
+#include <iterator>
 using namespace osl;
 extern bool isShortTest;
 
@@ -29,9 +30,13 @@ void kisenTest::testConsistent(){
     SimpleState state=kisenFile.getInitialState();
     vector<Move> moves=kisenFile.getMoves(i);
     for(size_t j=0;j<moves.size();j++){
-      state.doMove(moves[j]);
-      CPPUNIT_ASSERT( state.isConsistent(true) ||
-		       (std::cout << state << moves[j] ,0));
+      ApplyMoveOfTurn::doMove(state, moves[j]);
+      CPPUNIT_ASSERT(state.isConsistent(true));
     }
   }
 }
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

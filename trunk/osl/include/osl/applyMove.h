@@ -3,22 +3,13 @@
 #ifndef _APPLY_MOVE_H
 #define _APPLY_MOVE_H
 
+#include "osl/applyDoUndoXMove.h"
 #include "osl/position.h"
 #include "osl/move.h"
 #include "osl/piece.h"
 
 namespace osl
 {
-  // Implementations are provided for evrey States.
-  // It is important not to provide default implementations,
-  // so as to detect missing implementation in compilation error
-  template <Player P,class State>
-  struct ApplyDoUndoSimpleMove;
-  template <Player P,class State>
-  struct ApplyDoUndoCaptureMove;
-  template <Player P,class State>
-  struct ApplyDoUndoDropMove;
-
   /**
    * doUndoMove を呼ぶためのインターフェース
    * 

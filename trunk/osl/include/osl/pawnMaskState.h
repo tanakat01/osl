@@ -8,26 +8,20 @@
 #include "osl/board.h"
 #include "osl/ptype.h"
 #include "osl/piece.h"
-#if 0
-#include "osl/pieceMask.h"
-#endif
 #include "osl/mask.h"
 #include "osl/move.h"
 #include "osl/player.h"
-#include "osl/state.h"
 #include "osl/loki.h"
 #include "osl/handicap.h"
 #include "osl/carray.h"
 #include "osl/doUndoMoveLock.h"
+#include "osl/applyDoUndoXMove.h"
 #include "osl/simpleState.h"
 
 #include <iosfwd>
 
 namespace osl
 {
-  template <class State>  struct DoUndoMoveLockSimple;
-  template <class State>  struct DoUndoMoveLockCapture;
-  template <class State>  struct DoUndoMoveLockDrop;
   class PawnMaskState;
   std::ostream& operator<<(std::ostream& os,const PawnMaskState& state);
   bool operator==(const PawnMaskState& st1,const PawnMaskState& st2);
@@ -95,8 +89,6 @@ namespace osl
     void doSimpleMove(Position from, Position to, int promoteMask);
     void doDropMove(Position to,Ptype ptype);
     void doCaptureMove(Position from, Position to, Piece target,int promoteMask);
-    void doMove(Move move);
-
   };
 
 

@@ -1,6 +1,7 @@
 #include "osl/record/record.h"
 #include "osl/record/csaIOError.h"
 #include "osl/doUndoMoveLock.h"
+#include "osl/applyMove.h"
 #include <stack>
 #include <iostream>
 
@@ -100,7 +101,7 @@ namespace record
     nodeIndex=newNode;
     lastMoveIndex=newMove;
 
-    state->doMove(move);
+    ApplyMoveOfTurn::doMove(*state, move);
     assert(state->isConsistent() || ((std::cerr << move <<"\n"<< *state),0));
   }
   

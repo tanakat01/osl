@@ -534,13 +534,13 @@ void EffectTest::testKingCanBeCaptured()
   state_t ne_state(state);
   CPPUNIT_ASSERT(! kingCanBeCaptured(BLACK,ne_state));
   CPPUNIT_ASSERT(! kingCanBeCaptured(WHITE,ne_state));
-  ne_state.doMove(newMove(newPosition(8,1),newPosition(7,1),PPAWN,PTYPE_EMPTY,false,BLACK));
+  ApplyMoveOfTurn::doMove(ne_state, newMove(newPosition(8,1),newPosition(7,1),PPAWN,PTYPE_EMPTY,false,BLACK));
   CPPUNIT_ASSERT(! kingCanBeCaptured(BLACK,ne_state));
   CPPUNIT_ASSERT(! kingCanBeCaptured(WHITE,ne_state));
-  ne_state.doMove(newMove(OFFBOARD,newPosition(8,8),PAWN,PTYPE_EMPTY,false,WHITE));
+  ApplyMoveOfTurn::doMove(ne_state, newMove(OFFBOARD,newPosition(8,8),PAWN,PTYPE_EMPTY,false,WHITE));
   CPPUNIT_ASSERT(kingCanBeCaptured(BLACK,ne_state));
   CPPUNIT_ASSERT(! kingCanBeCaptured(WHITE,ne_state));
-  ne_state.doMove(newMove(newPosition(7,1),newPosition(8,1),PPAWN,PTYPE_EMPTY,false,BLACK));
+  ApplyMoveOfTurn::doMove(ne_state, newMove(newPosition(7,1),newPosition(8,1),PPAWN,PTYPE_EMPTY,false,BLACK));
   CPPUNIT_ASSERT(kingCanBeCaptured(BLACK,ne_state));
   CPPUNIT_ASSERT(! kingCanBeCaptured(WHITE,ne_state));
 }

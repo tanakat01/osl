@@ -8,6 +8,7 @@
 #include "osl/move.h"
 #include "osl/moveVector.h"
 #include "osl/numEffectState.h"
+#include "osl/applyMove.h"
 #include <fstream>
 #include <iostream>
 #include <cppunit/TestCase.h>
@@ -62,7 +63,7 @@ static void myStateTest(State& state0){
     CPPUNIT_ASSERT(state0.isValidMove(moves[i]));
   }
   Move tmpMove=moves[0];
-  state0.doMove(tmpMove);
+  ApplyMoveOfTurn::doMove(state0, tmpMove);
   moves.clear();
   DoAll::generateMoves(WHITE,state0,action);
   for(size_t i=0;i<moves.size();i++){
@@ -93,7 +94,7 @@ static void testMoveFile(const std::string& fileName){
 #endif
     const Move move=moves[i];
     CPPUNIT_ASSERT(curMoves.isMember(move));
-    state.doMove(move);
+    ApplyMoveOfTurn::doMove(state, move);
   }
 }
 

@@ -6,6 +6,52 @@
 #include "osl/applyMove.h"
 #include <iostream>
 
+namespace osl
+{
+  template <class BaseState>
+  class DoUndoMoveLockSimple<HashState<BaseState> >
+    : public DoUndoMoveLockCleanUp
+  {
+    typedef HashState<BaseState> state_t;
+    state_t& state;
+    HashKey oldHash;
+    typedef DoUndoMoveLockSimple<BaseState> baselock_t;
+    boost::scoped_ptr<baselock_t> baselock;
+  public:
+    DoUndoMoveLockSimple(state_t& s, 
+			 Position from, Position to, int promoteMask);
+    ~DoUndoMoveLockSimple();
+  };
+
+  template <class BaseState>
+  class DoUndoMoveLockDrop<HashState<BaseState> >
+    : public DoUndoMoveLockCleanUp
+  {
+    typedef HashState<BaseState> state_t;
+    state_t& state;
+    HashKey oldHash;
+    typedef DoUndoMoveLockDrop<BaseState> baselock_t;
+    boost::scoped_ptr<baselock_t> baselock;
+  public:
+    DoUndoMoveLockDrop(state_t& s, Position to, Ptype ptype);
+    ~DoUndoMoveLockDrop();
+  };
+  template <class BaseState>
+  class DoUndoMoveLockCapture<HashState<BaseState> >
+    : public DoUndoMoveLockCleanUp
+  {
+    typedef HashState<BaseState> state_t;
+    state_t& state;
+    HashKey oldHash;
+    typedef DoUndoMoveLockCapture<BaseState> baselock_t;
+    boost::scoped_ptr<baselock_t> baselock;
+  public:
+    DoUndoMoveLockCapture(state_t& s, Position from, Position to, Piece target,
+			  int promoteMask);
+    ~DoUndoMoveLockCapture();
+  };
+} // namespace osl
+
 template <class BaseState>
 osl::DoUndoMoveLockSimple<osl::HashState<BaseState> >::
 DoUndoMoveLockSimple(state_t& s, Position from, Position to, int promoteMask)
@@ -121,13 +167,6 @@ doCaptureMove(Position from, Position to, Piece p1,int promoteMask)
   State::doCaptureMove(from,to,p1,promoteMask);
 }
 
-template<class State>
-void osl::HashState<State>::
-doMove(Move move)
-{
-  ApplyMoveOfTurn::doMove(*this,move); 
-}
-
 template<class State> inline
 bool operator!=(const osl::HashState<State>& s1, 
 		const osl::HashState<State>& s2)
@@ -141,7 +180,6 @@ std::ostream& operator<<(std::ostream& os,const osl::HashState<State>& state)
   state.print(os);
   return os;
 }
-
 
 #endif /* _HASH_H */
 // ;;; Local Variables:

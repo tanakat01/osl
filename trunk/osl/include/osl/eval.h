@@ -3,16 +3,11 @@
 #include "osl/piece.h"
 #include "osl/move.h"
 #include "osl/evalTraits.h"
-#include "osl/applyMove.h"
+#include "osl/applyDoUndoXMove.h"
+#include "osl/doUndoMoveLockForward.h"
 
 namespace osl
 {
-  template <Player P,class State>  struct ApplyDoUndoSimpleMove;
-  template <Player P,class State>  struct ApplyDoUndoCaptureMove;
-  template <Player P,class State>  struct ApplyDoUndoDropMove;
-  template <class State>  struct DoUndoMoveLockSimple;
-  template <class State>  struct DoUndoMoveLockCapture;
-  template <class State>  struct DoUndoMoveLockDrop;
   class SimpleState;
   /**
    * @param EvalT can be PieceEval
@@ -53,7 +48,6 @@ namespace osl
       ev.doCaptureMove(*this,from,to,target,promoteMask);
       State::doCaptureMove(from,to,target,promoteMask);
     }
-    void doMove(Move move){ ApplyMoveOfTurn::doMove(*this,move); }
     bool isConsistent(bool showError=true) const;
     int getVal() const { return ev.getVal(); }
     int pawnValue() const { return ev.pawnValue(); }

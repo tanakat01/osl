@@ -282,12 +282,16 @@ void pawnMaskStateTest::testPieceConsistent()
 "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 "+\n").getInitialState());
   pieceNumConsistentBeforeCapture(s);
-  s.doMove(newMove(newPosition(7,7),newPosition(7,6),PAWN,PTYPE_EMPTY,false,BLACK));
+  ApplyMoveOfTurn::doMove
+    (s,
+     newMove(newPosition(7,7),newPosition(7,6),PAWN,PTYPE_EMPTY,false,BLACK));
   pieceNumConsistentBeforeCapture(s);
-  s.doMove(newMove(newPosition(3,3),newPosition(3,4),PAWN,PTYPE_EMPTY,false,WHITE));
+  ApplyMoveOfTurn::doMove
+    (s,
+     newMove(newPosition(3,3),newPosition(3,4),PAWN,PTYPE_EMPTY,false,WHITE));
   pieceNumConsistentBeforeCapture(s);
   const Move move = newMove(newPosition(7,6),newPosition(7,5),PAWN,PTYPE_EMPTY,false,BLACK);
-  s.doMove(move);
+  ApplyMoveOfTurn::doMove(s,move);
   const Piece expected = s.getPieceAt(getTo(move));
   pieceNumConsistentBeforeCapture(s);
   for (int i=0; i<PIECE_SIZE; ++i)
@@ -314,15 +318,19 @@ void pawnMaskStateTest::testCaptureBug()
     "P8 * +KA *  *  *  *  * +HI * \n"
     "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
     "+\n").getInitialState());
-  s.doMove(newMove(newPosition(7,7),newPosition(7,6),PAWN,PTYPE_EMPTY,false,BLACK));
-  s.doMove(newMove(newPosition(3,3),newPosition(3,4),PAWN,PTYPE_EMPTY,false,WHITE));
+  ApplyMoveOfTurn::doMove
+    (s,
+     newMove(newPosition(7,7),newPosition(7,6),PAWN,PTYPE_EMPTY,false,BLACK));
+  ApplyMoveOfTurn::doMove
+    (s,
+     newMove(newPosition(3,3),newPosition(3,4),PAWN,PTYPE_EMPTY,false,WHITE));
   CPPUNIT_ASSERT(s.isConsistent());
 
   const Position from = newPosition(8,8);
   const Position to = newPosition(2,2);
   const Move move = newMove(from,to,PBISHOP,BISHOP,true,BLACK);
   CPPUNIT_ASSERT(s.isValidMove(move,true));
-  s.doMove(move);
+  ApplyMoveOfTurn::doMove(s, move);
   CPPUNIT_ASSERT(s.isConsistent());
   const Piece expected = s.getPieceAt(getTo(move));
   for (int i=0; i<PIECE_SIZE; ++i)

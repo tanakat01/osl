@@ -1,6 +1,7 @@
 #include "osl/record/openingBook.h"
 #include "osl/record/psn.h"
 #include "osl/simpleState.h"
+#include "osl/applyMove.h"
 
 #include <iostream>
 
@@ -34,7 +35,7 @@ void printNextMoves(OpeningBook& book, OpeningBookTracer& tracer,
       if (state != NULL)
 	{
 	  SimpleState newState = *state;
-	  newState.doMove(moves[i].getMove());
+	  ApplyMoveOfTurn::doMove(newState, moves[i].getMove());
 	  std::cout << "<board>" << std::endl;
 	  std::cout << newState << std::endl;
 	  std::cout << "</board>" << std::endl;
@@ -101,7 +102,7 @@ int main(int argc, char **argv)
     {
       Move move = psn::strToMove(line, state);
       tracer.update(move);
-      state.doMove(move);
+      ApplyMoveOfTurn::doMove(state, move);
 
       if (trace)
 	{

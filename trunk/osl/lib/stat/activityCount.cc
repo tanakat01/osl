@@ -1,0 +1,50 @@
+/* activityCount.cc
+ */
+#include "osl/stat/activityCount.h"
+#include <algorithm>
+#include <cstdio>
+
+osl::stat::
+ActivityCount::ActivityCount(unsigned int l)
+  : counts(new int[l]), length(l)
+{
+  std::fill(&counts[0], &counts[l], 0);
+}
+
+osl::stat::
+ActivityCount::~ActivityCount()
+{
+}
+
+void osl::stat::
+ActivityCount::loadBinary(const char *filename, int threshold)
+{
+  std::fill(&counts[0], &counts[length], 0);
+  FILE *fp = fopen(filename, "r");
+  assert(fp);
+  for (unsigned int i=0; i<length; ++i)
+  {
+    int occur;
+    fscanf(fp, "%d", &occur);
+    counts[i] = (counts[i] >= threshold) ? 1 : 0;
+  }
+  fclose(fp);
+}
+
+void osl::stat::
+ActivityCount::show(const char *filename) const
+{
+  FILE *fp = fopen(filename, "w");
+  assert(fp);
+  for (unsigned int i=0; i<length; ++i)
+  {
+    fprintf(fp, "%d\n", counts[i]);
+  }
+  fclose(fp);
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
