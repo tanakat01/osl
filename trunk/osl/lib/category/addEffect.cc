@@ -22,14 +22,14 @@ const int osl::category::AddEffectToLastMove::pieceValueLimit
 void osl::category::AddEffectToLastMove::
 generate(const CategoryEnv& env, MoveLogProbVector& out, int *indices)
 {
-  if (! env.history->hasLastMove())
+  const Move last_move = env.history->lastMove();
+  if (last_move.isPass())
     return;
-  const Move lastMove = env.history->lastMove();
-  const Ptype target = env.history->lastMove().ptype();
+  const Ptype target = last_move.ptype();
   MoveVector moves;
   move_action::Store store(moves);
   move_generator::GenerateAddEffect<false>::generate
-    (env.state->getTurn(), *env.state, lastMove.to(), store);
+    (env.state->getTurn(), *env.state, last_move.to(), store);
 
   for (size_t i=0; i<moves.size(); ++i)
   {
@@ -38,7 +38,7 @@ generate(const CategoryEnv& env, MoveLogProbVector& out, int *indices)
     if (pieceValue < pieceValueLimit)
       continue;
     const bool supported 
-      = env.state->hasEffectBy(alt(lastMove.player()),lastMove.to());
+      = env.state->hasEffectBy(alt(last_move.player()),last_move.to());
     const size_t index = 
       probTable.getIndex(target,supported, moves[i].ptype(),pieceValue);
     const int prob = probTable[index];

@@ -80,19 +80,19 @@ namespace osl
       static std::pair<bool,size_t> 
       getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
       {
-	if (!env.history->hasLastMove()) 
+	const Move last_move=env.history->lastMove();
+	if (last_move.isPass()) 
 	  return std::make_pair(false,0u);
 	if (move.from()==Position::STAND()) 
 	  return std::make_pair(false,0u);
-	const Move lastMove=env.history->lastMove();
 	if (env.state->hasEffectTo
-	    (env.state->getPieceOnBoard(lastMove.to()), move.from()))
+	    (env.state->getPieceOnBoard(last_move.to()), move.from()))
 	{
 	  const bool supported 
-	    = env.state->hasEffectBy(env.state->getTurn(), lastMove.to());
+	    = env.state->hasEffectBy(env.state->getTurn(), last_move.to());
 	  const size_t index = 
 	    probTable.getIndex(move.ptype(), supported,
-			       lastMove.ptype(), pieceValue);
+			       last_move.ptype(), pieceValue);
 	  return std::make_pair(true,index);
 	}
 	return std::make_pair(false,0u);

@@ -31,16 +31,16 @@ namespace osl
       }
       static void generate(const CategoryEnv& env, MoveVector& moves)
       {
-	if (! env.history->hasLastMove())
+	const Move last_move=env.history->lastMove();
+	if (last_move.isPass())
 	  return;
-	const Move lastMove=env.history->lastMove();
-	if (lastMove.capturePtype() != PAWN)
+	if (last_move.capturePtype() != PAWN)
 	  return;
 	const Player P = env.state->getTurn();
 	if (! env.state->hasPieceOnStand(P, PAWN))
 	  return;
 	const Position to
-	  = Board_Table.nextPosition(alt(P), lastMove.to(), U);
+	  = Board_Table.nextPosition(alt(P), last_move.to(), U);
 	if (env.state->getPieceAt(to) != Piece::EMPTY())
 	  return;
 	moves.push_back(Move(to, PAWN, P));
@@ -189,28 +189,28 @@ namespace osl
       static const char *getName() { return "DropAfterOpposingPawn"; }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
-	if (! env.history->hasLastMove()) 
+	const Move last_move=env.history->lastMove();
+	if (last_move.isPass()) 
 	  return false;
-	const Move lastMove=env.history->lastMove();
 	const Player P = move.player();
 	return move.isDrop()
 	  && (move.ptype() == PAWN)
 	  && Board_Table.nextPosition(P,move.to(),U).canPromote(P)
-	  && (lastMove.capturePtype() == PAWN)
-	  && (Board_Table.nextPosition(alt(P),lastMove.from(),U)
-	      == lastMove.to())
-	  && (move.to() == lastMove.from());
+	  && (last_move.capturePtype() == PAWN)
+	  && (Board_Table.nextPosition(alt(P),last_move.from(),U)
+	      == last_move.to())
+	  && (move.to() == last_move.from());
       }
       static void generate(const CategoryEnv& env, MoveVector& out)
       {
-	if (! env.history->hasLastMove()) 
+	const Move last_move=env.history->lastMove();
+	if (last_move.isPass()) 
 	  return;
-	const Move lastMove=env.history->lastMove();
 	const Player P = env.state->getTurn();
-	const Position to = lastMove.from();
-	if ((lastMove.capturePtype() == PAWN)
-	    && (Board_Table.nextPosition(alt(P),lastMove.from(),U)
-		== lastMove.to())
+	const Position to = last_move.from();
+	if ((last_move.capturePtype() == PAWN)
+	    && (Board_Table.nextPosition(alt(P),last_move.from(),U)
+		== last_move.to())
 	    && Board_Table.nextPosition(P, to, U).isOnBoard()
 	    && Board_Table.nextPosition(P, to, U).canPromote(P)
 	    && env.state->hasPieceOnStand(P, PAWN)
@@ -233,31 +233,31 @@ namespace osl
       static const char *getName() { return "AntiPawnPromotion!"; }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
-	if (! env.history->hasLastMove()) 
+	const Move last_move=env.history->lastMove();
+	if (last_move.isPass()) 
 	  return false;
-	const Move lastMove=env.history->lastMove();
 	const Player P = move.player();
 	if (move.isDrop()
 	    && (move.ptype() == PAWN)
-	    && (lastMove.ptype() == PAWN))
+	    && (last_move.ptype() == PAWN))
 	{
 	  const Position focus = Board_Table.nextPosition(P,move.to(),U);
 	  return focus.canPromote(alt(P))
 	    && (Board_Table.nextPosition(P,focus,U)
-		== lastMove.to());
+		== last_move.to());
 	}
 	return false;
       }
       static void generate(const CategoryEnv& env, MoveVector& out)
       {
-	if (! env.history->hasLastMove()) 
+	const Move last_move=env.history->lastMove();
+	if (last_move.isPass()) 
 	  return;
-	const Move lastMove=env.history->lastMove();
 	const Player P = env.state->getTurn();
-	if (lastMove.ptype() == PAWN)
+	if (last_move.ptype() == PAWN)
 	{
 	  const Position focus = 
-	    Board_Table.nextPosition(alt(P),lastMove.to(),U);
+	    Board_Table.nextPosition(alt(P),last_move.to(),U);
 	  if (focus.canPromote(alt(P)))
 	  {
 	    const Position target =

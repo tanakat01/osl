@@ -11,6 +11,7 @@ void osl::MoveStack::clear()
 {
   data.clear(); 
   data.push_back(Move::PASS());
+  data.push_back(Move::PASS());
 }
 
 void osl::MoveStack::dump(size_t last_n) const

@@ -16,7 +16,7 @@ SearchMoveSet::isValidAll() const
 {
   for (const_iterator p=begin(); p!=end(); ++p)
   {
-    if (! p->getMove().isValid())
+    if (! p->getMove().isValidOrPass())
       return false;
   }
   return true;

@@ -23,7 +23,7 @@ namespace osl
       static const char *getName() { return "TakeBack"; }
       static bool isEffective(const CategoryEnv& env)
       {
-	return env.history->hasLastMove();
+	return ! env.history->lastMove().isPass();
       }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {

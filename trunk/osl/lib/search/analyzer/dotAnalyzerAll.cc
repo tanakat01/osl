@@ -45,8 +45,9 @@ visit(const HashKey& key, int limit,
     for (SearchMoveSet::const_iterator p=moves.begin();
 	 p!=moves.end(); ++p)
     {
-      assert(key.isPlayerOfTurn(BLACK)
-	     == (p->getMove().player() == BLACK));
+      assert(p->getMove().isPass() 
+	     || (key.isPlayerOfTurn(BLACK)
+		 == (p->getMove().player() == BLACK)));
       const HashKey newKey = key.newHashWithMove(p->getMove());
       if (p->getMove() == bestMove.getMove())
 	visit(newKey, limit, record, bestMove);
