@@ -89,6 +89,14 @@ namespace osl
       else
 	return EvalTraits<WHITE>::max(v1,v2);
     }
+    inline int min(Player p, int v1, int v2)
+    {
+      assert(isValid(p));
+      if (p == BLACK)
+	return EvalTraits<BLACK>::min(v1,v2);
+      else
+	return EvalTraits<WHITE>::min(v1,v2);
+    }
 
     /**
      * playerにとってちょっと高い値
