@@ -36,7 +36,7 @@ namespace osl
   const mask_t longEffectMask=static_cast<mask_t>(0xff00u);
   const int longToNumOffset=32-8;
 #endif  
-  static inline mask_t makeLongMask(int num){
+  inline mask_t makeLongMask(int num){
     return (mask_t)((mask_int_t)0x101<<PieceMask::numToOffset(num));
   }
   template<class State>

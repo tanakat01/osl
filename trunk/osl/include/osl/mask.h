@@ -1,11 +1,14 @@
 #ifndef _MASK_H
 #define _MASK_H
 #include "bitOp.h"
+#include <iosfwd>
 #include <stdint.h>
 #include <cassert>
 #include <iosfwd>
 
-namespace osl{
+namespace osl
+{
+
 #if __WORDSIZE == 64
 #define FAST_INT64
 #endif
@@ -20,16 +23,16 @@ namespace osl{
   };
   typedef unsigned int mask_int_t;
 #endif
-static inline int bsf(mask_t const& m){
-  return bsf(static_cast<mask_int_t>(m));
-}
+  inline int bsf(mask_t const& m){
+    return bsf(static_cast<mask_int_t>(m));
+  }
   /**
    * non-zeroのmaskのsetされているビットをLSBから探し，その番号を返す
    * 副作用としてmaskの対応するビットをクリアする
    * @param mask - 対象とするデータ(non-zero)
    * @return - どのビットか
    */
-  static inline int getOne(mask_t &mask){
+  inline int getOne(mask_t &mask){
     assert(mask!=(mask_t)0);
     int num=bsf(mask);
     mask=static_cast<mask_t>(static_cast<mask_int_t>(mask)&
@@ -41,38 +44,44 @@ static inline int bsf(mask_t const& m){
    * @param mask - 対象とするデータ(non-zero)
    * @return - 複数ビットがセットされているか？
    */
-static inline bool hasMultipleBit(mask_t const &mask){
+  inline bool hasMultipleBit(mask_t const &mask){
     assert(mask!=(mask_t)0);
     int num=bsf(mask);
     return mask != static_cast<mask_t>((mask_int_t)1<<num);
   }
-static inline mask_t operator|(mask_t const& l,mask_t const& r){
-  return static_cast<mask_t>(static_cast<mask_int_t>(l)|
-			     static_cast<mask_int_t>(r));
-}
-static inline mask_t operator&(mask_t const& l,mask_t const& r){
-  return static_cast<mask_t>(static_cast<mask_int_t>(l)&
-			     static_cast<mask_int_t>(r));
-}
-static inline mask_t operator^(mask_t const& l,mask_t const& r){
-  return static_cast<mask_t>(static_cast<mask_int_t>(l)^
-			     static_cast<mask_int_t>(r));
-}
-static inline mask_t operator~(mask_t const& l){
-  return static_cast<mask_t>(~static_cast<mask_int_t>(l));
-}
-static inline mask_t& operator|=(mask_t& l,mask_t const& r){
-  l=l|r;
-  return l;
-}
-static inline mask_t& operator^=(mask_t& l,mask_t const& r){
-  l=l^r;
-  return l;
-}
-static inline mask_t& operator&=(mask_t& l,mask_t const& r){
-  l=l&r;
-  return l;
-}
-  std::ostream& operator<<(std::ostream& os,const mask_t& mask);
-}
+  inline mask_t operator|(mask_t const& l,mask_t const& r){
+    return static_cast<mask_t>(static_cast<mask_int_t>(l)|
+			       static_cast<mask_int_t>(r));
+  }
+  inline mask_t operator&(mask_t const& l,mask_t const& r){
+    return static_cast<mask_t>(static_cast<mask_int_t>(l)&
+			       static_cast<mask_int_t>(r));
+  }
+  inline mask_t operator^(mask_t const& l,mask_t const& r){
+    return static_cast<mask_t>(static_cast<mask_int_t>(l)^
+			       static_cast<mask_int_t>(r));
+  }
+  inline mask_t operator~(mask_t const& l){
+    return static_cast<mask_t>(~static_cast<mask_int_t>(l));
+  }
+  inline mask_t& operator|=(mask_t& l,mask_t const& r){
+    l=l|r;
+    return l;
+  }
+  inline mask_t& operator^=(mask_t& l,mask_t const& r){
+    l=l^r;
+    return l;
+  }
+  inline mask_t& operator&=(mask_t& l,mask_t const& r){
+    l=l&r;
+    return l;
+  }
+
+  std::ostream& operator<<(std::ostream&, mask_t);
+} // namespace osl
+
 #endif
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
