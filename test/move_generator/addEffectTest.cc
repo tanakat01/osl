@@ -12,6 +12,7 @@
 #include "osl/moveVector.h"
 #include "osl/simpleState.h"
 #include "osl/doUndoMoveLock.h"
+#include "osl/effectUtil.h"
 #if 1
 #  include "osl/numEffectState.h"
 typedef osl::NumEffectState test_state_t;
@@ -287,64 +288,67 @@ static bool isAddEffectMove(State& state,Position pos,Move move){
   if(getFrom(move)==pos) return false;
   DoUndoMoveLock lock(state, move);
   const bool flag=state.hasEffectBy(getPlayer(move),pos);
-  return flag;
+  return flag
+    && (! EffectUtil::isKingInCheck(alt(state.getTurn()), state)); // 自殺
 }
 
 template<typename State>
 static void testMoveFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
-  SimpleState state=rec.getInitialState();
-  State eState(state);
+  State state(rec.getInitialState());
   std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
-    MoveVector allMoves;
-    Store store(allMoves);
-    AllMoves<NumEffectState,Store>::
-      generateMoves(eState.getTurn(),eState,store);
-    for(int y=1;y<=9;y++)
-      for(int x=9;x>0;x--){
-	Position pos=newPosition(x,y);
-	// 次の1行はaddEffect.hのバグの範囲を突き止めるためのテスト
-	//	if(eState.hasEffectBy(eState.getTurn(),pos)) continue;
-	MoveVector effectMoves;
-	Store storeEffect(effectMoves);
-	GenerateAddEffect<>::
-	  generate(eState.getTurn(),eState,pos,storeEffect);
-	{
-	  MoveVector effectMoves1=effectMoves;
+    if (! EffectUtil::isKingInCheck(state.getTurn(), state))
+    {				// 王手以外の状況でテスト
+      MoveVector allMoves;
+      Store store(allMoves);
+      AllMoves<NumEffectState,Store>::
+	generateMoves(state.getTurn(),state,store);
+      for(int y=1;y<=9;y++)
+	for(int x=9;x>0;x--){
+	  Position pos=newPosition(x,y);
+	  // 次の1行はaddEffect.hのバグの範囲を突き止めるためのテスト
+	  //	if(state.hasEffectBy(state.getTurn(),pos)) continue;
+	  MoveVector effectMoves;
+	  Store storeEffect(effectMoves);
+	  GenerateAddEffect<>::
+	    generate(state.getTurn(),state,pos,storeEffect);
 	  {
-	    size_t origSize=effectMoves.size();
-	    effectMoves.unique();
-	    CPPUNIT_ASSERT_EQUAL(origSize,effectMoves.size());
+	    MoveVector effectMoves1=effectMoves;
+	    {
+	      size_t origSize=effectMoves.size();
+	      effectMoves.unique();
+	      CPPUNIT_ASSERT_EQUAL(origSize,effectMoves.size());
+	    }
+	    CPPUNIT_ASSERT( (effectMoves.size()==effectMoves1.size()) ||
+			    (std::cout << std::endl << state << pos << std::endl << effectMoves1 << std::endl,0));
 	  }
-	  CPPUNIT_ASSERT( (effectMoves.size()==effectMoves1.size()) ||
-			  (std::cout << std::endl << eState << pos << std::endl << effectMoves1 << std::endl,0));
-	}
 	
-	for(size_t j=0;j<effectMoves.size();j++){
-	  CPPUNIT_ASSERT( (eState.isValidMove(effectMoves[j],true)  &&
-			   isAddEffectMove<State>(eState,pos,effectMoves[j]))||
-			  (std::cout << eState << pos << std::endl << effectMoves[j] << std::endl,0)
-			  );
-	}
-	if(eState.hasEffectBy(eState.getTurn(),pos)) continue;
-	// 
-	size_t count=0;
-	MoveVector tmpMoves;
-	for(size_t j=0;j<allMoves.size();j++){
-	  if(isAddEffectMove<State>(eState,pos,allMoves[j])){
-	    tmpMoves.push_back(allMoves[j]);
-	    count++;
-	    CPPUNIT_ASSERT(effectMoves.isMember(allMoves[j])||
-			   (std::cout << eState << pos << std::endl << allMoves[j] << std::endl,0));
+	  for(size_t j=0;j<effectMoves.size();j++){
+	    CPPUNIT_ASSERT( (state.isValidMove(effectMoves[j],true)  &&
+			     isAddEffectMove<State>(state,pos,effectMoves[j]))||
+			    (std::cout << state << pos << std::endl << effectMoves[j] << std::endl,0)
+	      );
 	  }
+	  if(state.hasEffectBy(state.getTurn(),pos)) continue;
+	  // 
+	  size_t count=0;
+	  MoveVector tmpMoves;
+	  for(size_t j=0;j<allMoves.size();j++){
+	    if(isAddEffectMove<State>(state,pos,allMoves[j])){
+	      tmpMoves.push_back(allMoves[j]);
+	      count++;
+	      CPPUNIT_ASSERT(effectMoves.isMember(allMoves[j])||
+			     (std::cout << state << pos << std::endl << allMoves[j] << std::endl,0));
+	    }
+	  }
+	  CPPUNIT_ASSERT(count == effectMoves.size() ||
+			 (std::cout << state << pos << std::endl << count << std::endl << tmpMoves << effectMoves << effectMoves.size() << std::endl,0)
+	    );
 	}
-	CPPUNIT_ASSERT(count == effectMoves.size() ||
-		       (std::cout << eState << pos << std::endl << count << std::endl << tmpMoves << effectMoves << effectMoves.size() << std::endl,0)
-		       );
-      }
+    }
     Move move=moves[i];
-    eState.doMove(move);
+    state.doMove(move);
   }
 }
 

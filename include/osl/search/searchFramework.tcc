@@ -85,7 +85,7 @@ namespace osl
 	  }
 	  else
 	  {
-	    return (*policy.searcher).template examineMoves<P,Policy>
+	    return (*policy.searcher).template examineMoves<P,Policy,isKingEscape>
 	      (categoryName, moves, policy, *bestMove, *maxVal);
 	  }
 	}
@@ -119,8 +119,12 @@ examineMoves(const char *categoryName, const MoveLogProbVector& moves,
 {
   assert(P == state.getTurn());
   base_t::recorder.newCategory(categoryName, curLimit);
+  bool tryNext = true;
   for(MoveLogProbVector::const_iterator p=moves.begin(); p!=moves.end(); p++)
   {
+    if ((! isKingEscape)
+	&& ShouldPromoteCut::canIgnore(p->getMove()))
+      continue;
     if (! isKingEscape)
     {
       if (! triedMoves.assignIfBetter(*p, reSearchLimitMargin))
@@ -132,17 +136,16 @@ examineMoves(const char *categoryName, const MoveLogProbVector& moves,
       if (! triedMoves.assignIfBetter(*p, 0))
 	continue;
     }
-    if (ShouldPromoteCut::canIgnore(p->getMove()))
-      continue;
-      
-    if (policy.searchWithMove(*p, maxVal, bestMove))
-      return false;
+    if (tryNext)
+      tryNext = (! policy.searchWithMove(*p, maxVal, bestMove));
+    // cut する場合でも残りの指手を triedMoves に記録しないと次の
+    // メモリテストではまる
   }
-  return true;
+  return tryNext;
 }
 
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-template <osl::Player P, class Policy>
+template <osl::Player P, class Policy, bool isKingEscape>
 inline 
 bool osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>::
 examineMoves(const char *categoryName, const MoveLogProbVector& moves, 
@@ -152,7 +155,8 @@ examineMoves(const char *categoryName, const MoveLogProbVector& moves,
   base_t::recorder.newCategory(categoryName, curLimit);
   for(MoveLogProbVector::const_iterator p=moves.begin(); p!=moves.end(); p++)
   {
-    if (ShouldPromoteCut::canIgnore(p->getMove()))
+    if ((! isKingEscape)
+	&& ShouldPromoteCut::canIgnore(p->getMove()))
       continue;
     if (policy.searchWithMove(*p, maxVal, bestMove))
       return false;
@@ -217,7 +221,7 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
 
     MoveLogProbVector moves;
     moves.push_back(tryingMove);
-    const bool tryNext = examineMoves<P,Policy>
+    const bool tryNext = examineMoves<P,Policy,false>
       ("base_t::table", moves, policy, bestMove, maxVal);
     if ((! tryNext)
 	|| (Policy::isBestMoveExtension && bestMove.validMove()))
@@ -242,7 +246,7 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
       {
 	MoveLogProbVector moves;
 	moves.push_back(killerMove);
-	const bool tryNext = examineMoves<P,Policy>
+	const bool tryNext = examineMoves<P,Policy,false>
 	  ("killer move", moves, policy, bestMove, maxVal);
 	if (! tryNext)
 	{
@@ -307,7 +311,7 @@ check_mate_done:
     }
     // 本当は評価値順に並べたいところ
     moves.sortByProbability();
-    const bool tryNext = examineMoves<P,Policy>
+    const bool tryNext = examineMoves<P,Policy,false>
       ("recorded", moves, policy, bestMove, maxVal);
     if ((! tryNext)
 	|| (Policy::isBestMoveExtension && bestMove.validMove()))

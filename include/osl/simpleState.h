@@ -554,7 +554,7 @@ namespace osl
 
 
     /** dump: 自分を cerr に表示する。abort 前などにデバッグに使う */
-    bool dump();
+    bool dump() const;
     /** */
     void doMove(Move move);
     void doSimpleMove(Position from, Position to, int promoteMask);
