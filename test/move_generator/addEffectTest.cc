@@ -93,7 +93,7 @@ void AddEffectTest::testShort()
 {
   MoveVector moves;
   move_action::Store store(moves);
-  PawnMaskState state(this->state);
+  NumEffectState state(this->state);
   const Position target = newPosition(6,2);
   NearMask nearMask=getNearMask<SimpleState,BLACK>(state,target);
   AddEffectShort<BLACK,PAWN>::generate(state, target, store, nearMask);
@@ -104,7 +104,7 @@ void AddEffectTest::testLong()
 {
   MoveVector moves;
   move_action::Store store(moves);
-  PawnMaskState state(this->state);
+  NumEffectState state(this->state);
   const Position target = newPosition(6,2);
   NearMask nearMask=getNearMask<SimpleState,BLACK>(state,target);
   AddEffectLong<BLACK,ROOK>::generate(state, target, store, nearMask);
@@ -115,7 +115,7 @@ void AddEffectTest::testKing()
 {
   MoveVector moves;
   move_action::Store store(moves);
-  PawnMaskState state(this->state);
+  NumEffectState state(this->state);
   const Position target = newPosition(9,7);
   NearMask nearMask=getNearMask<SimpleState,BLACK>(state,target);
   AddEffect<BLACK>::generateKing(state, target, store, nearMask);
@@ -299,7 +299,7 @@ static void testMoveFile(const std::string& fileName){
   for(unsigned int i=0;i<moves.size();i++){
     MoveVector allMoves;
     Store store(allMoves);
-    AllMoves<PawnMaskState,Store>::
+    AllMoves<NumEffectState,Store>::
       generateMoves(eState.getTurn(),eState,store);
     for(int y=1;y<=9;y++)
       for(int x=9;x>0;x--){
