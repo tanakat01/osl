@@ -5,6 +5,7 @@
 
 #include "osl/search/searchEvalBase.h"
 #include "osl/search/searchRecorder.h"
+#include "osl/search/searchTable.h"
 #include "osl/search/realizationProbability.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/searchWindow.h"

@@ -10,7 +10,7 @@ namespace osl
     struct AlphaBetaWindow
     {
       int alphaValue, betaValue;
-      AlphaBetaWindow(int a, int b) : alphaValue(a), betaValue(b)
+      explicit AlphaBetaWindow(int a, int b) : alphaValue(a), betaValue(b)
       {
       }
       int& alpha() { return alphaValue; }
@@ -26,7 +26,7 @@ namespace osl
     {
       int value;
 
-      NullWindow(int v) :value(v)
+      explicit NullWindow(int v) :value(v)
       {
       }
       int& alpha() { return value; }

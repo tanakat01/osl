@@ -2,6 +2,7 @@
  */
 #include "mtdfdebug.h"
 #include "osl/search/mtdf.tcc"
+#include "osl/search/nullWindowSearch.tcc"
 #include "osl/search/simpleHashTable.h"
 #include <iostream>
 

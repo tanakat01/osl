@@ -1,6 +1,5 @@
 #ifndef _MTDF_TCC
 #define _MTDF_TCC
-#include "osl/search/alphaBeta.tcc"
 #include "osl/search/shouldPromoteCut.h"
 #include "osl/category/categoryListUtil.h"
 
@@ -12,7 +11,7 @@ template <typename State,typename MoveGenerator, typename Table, typename Record
 osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
 MTDF(State const& s, Table& t, const Recorder& r) 
   : base_t(r, &t), state(s), 
-    alphaBetaSearcher(s, checkmateSearcher, history, &t, r)
+    moveTester(s, checkmateSearcher, history, &t, r)
 {
   setInitialGuess();
 }
@@ -37,7 +36,7 @@ computeBestMoveIteratively(int limit, Move lastMove, const int step,
   {
     std::cerr << "iteration " << limitIterative << "\n";
     const Move bestMove = computeBestMove(limitIterative,lastMove);
-#if USE_CHECKMATE
+#ifndef DONT_USE_CHECKMATE
     recorder.checkMateStatus(checkmateSearcher.black().getTotalNodeCount());
     recorder.checkMateStatus(checkmateSearcher.white().getTotalNodeCount());
 #endif
@@ -65,7 +64,7 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
 {
   assert(lastF % 2);
   recorder.startSearch(limit);
-  alphaBetaSearcher.setState(state);
+  moveTester.setState(state);
 
   // まずテーブルを牽く
   const MoveLogProb *bestMoveInTable=0;
@@ -78,7 +77,7 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
       return bestMoveInTable->getMove();
   }
 
-#if USE_CHECKMATE
+#ifndef DONT_USE_CHECKMATE
   // 詰将棋を呼んでみる root では沢山呼んでも問題ない
   if (record)
   {
@@ -223,7 +222,7 @@ examineMoves(const char *categoryName,
       currentVal = lastF - delta(P);
     }
   }
-#if USE_CHECKMATE
+#ifndef DONT_USE_CHECKMATE
   recorder.checkMateStatus(checkmateSearcher.black().getTotalNodeCount());
   recorder.checkMateStatus(checkmateSearcher.white().getTotalNodeCount());
 #endif
@@ -353,8 +352,7 @@ testMove(const MoveLogProb& move, int& val,
   assert(betterThan(P, lastF,maxVal));
   assert(lastF % 2);
 
-  val = alphaBetaSearcher.template 
-    nullWindowSearch<P>(lastF, move, limit);
+  val = moveTester.template nullWindowSearch<P>(lastF, move, limit);
   if (betterThan(P, val,maxVal))
   {
     maxVal = val;
