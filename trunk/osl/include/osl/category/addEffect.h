@@ -34,10 +34,16 @@ namespace osl
 	if (highest[0] != PIECE_EMPTY)
 	{
 	  CArray<bool,2> supported;
-	  supported[0] = 
-	    env.state->hasEffectBy(opponent, getPosition(highest[0]));
-	  supported[1] = 
-	    env.state->hasEffectBy(opponent, getPosition(highest[1]));
+	  if(isOffBoard(getPosition(highest[0])))
+	    supported[0]=false;
+	  else
+	    supported[0] = 
+	      env.state->hasEffectBy(opponent, getPosition(highest[0]));
+	  if(isOffBoard(getPosition(highest[1])))
+	    supported[1]=false;
+	  else
+	    supported[1] = 
+	      env.state->hasEffectBy(opponent, getPosition(highest[1]));
 	  const size_t index = 
 	    probTable.getIndex(getPtype(highest[0]),  getPtype(highest[1]),
 			       supported, getPtype(move), pieceValue);
