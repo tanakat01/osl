@@ -10,26 +10,27 @@
 #include <cstddef>
 namespace osl
 {
+  template <class State>
   struct RecursiveDoUndoMove
   {
+    State& state;
     const Move *cur;
     const Move *last;
     size_t *depth;
   public:
-    RecursiveDoUndoMove(const Move *c, const Move *l, size_t *d)
-      : cur(c), last(l), depth(d)
+    RecursiveDoUndoMove(State& s, const Move *c, const Move *l, size_t *d)
+      : state(s), cur(c), last(l), depth(d)
     {
       *depth+=1;
 #if 0
       std::cerr << *cur << " " << last-cur << " " << *depth << "\n";
 #endif
     }
-    template <class State>
-    void operator()(State& state,Position lastTo);
+    void operator()(Position lastTo);
   };
 
   template <class State>
-  void RecursiveDoUndoMove::operator()(State& state,Position lastTo)
+  void RecursiveDoUndoMove<State>::operator()(Position lastTo)
   {
     CPPUNIT_ASSERT((getTo(*cur) == lastTo)
 		   || (std::cerr << state, 0));
@@ -42,7 +43,7 @@ namespace osl
     std::cerr << *depth << ", " << *cur << std::endl;
 #endif
     CPPUNIT_ASSERT(state.isValidMove(*cur));
-    RecursiveDoUndoMove nextCall(cur,last, depth);
+    RecursiveDoUndoMove nextCall(state, cur,last, depth);
     ApplyMove::doUndoMove(state, *cur,nextCall);
 #if 0
     std::cerr << *depth << ", " << *cur << std::endl;
