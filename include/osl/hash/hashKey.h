@@ -31,10 +31,10 @@ namespace osl
       HashKey newHashWithMove(Move move) const;
 
       PtypeO doSimpleMove(const SimpleState& state,
-			  Position from, Position to, int promoteMask);
+			  Position from, Position to, int promote_mask);
       void doDropMove(const SimpleState&, Position to,Ptype ptype);
       void doCaptureMove(const SimpleState& state,
-			 Position from, Position to, Piece p1, int promoteMask);
+			 Position from, Position to, Piece p1, int promote_mask);
       static HashKey calcHash(const SimpleState& state);
 
     };
@@ -57,32 +57,29 @@ namespace osl
     extern const HashGenTable Hash_Gen_Table;
 
     inline 
-    PtypeO HashKey::
-    doSimpleMove(const SimpleState& state,
-		 Position from, Position to, int promoteMask) 
+    PtypeO HashKey::doSimpleMove(const SimpleState& state,
+				 Position from, Position to, int promote_mask) 
     {
       const PtypeO ptypeo=state.getPieceAt(from).ptypeO();
-      const PtypeO newPtypeo=promoteWithMask(ptypeo,promoteMask);
+      const PtypeO newPtypeo=promoteWithMask(ptypeo,promote_mask);
       Hash_Gen_Table.subHashKey(*this,from,ptypeo);
       Hash_Gen_Table.addHashKey(*this,to,newPtypeo);
       return newPtypeo;
     }
     inline
-    void HashKey::
-    doDropMove(const SimpleState& state, Position to,Ptype ptype)
+    void HashKey::doDropMove(const SimpleState& state, Position to,Ptype ptype)
     {
       const Player p=state.getTurn();
       Hash_Gen_Table.subHashKey(*this,Position::STAND(),newPtypeO(p,ptype));
       Hash_Gen_Table.addHashKey(*this,to,newPtypeO(p,ptype));
     }
     inline
-    void HashKey::
-    doCaptureMove(const SimpleState& state,
-		  Position from, Position to, Piece p1, int promoteMask)
+    void HashKey::doCaptureMove(const SimpleState& state, Position from, 
+				Position to, Piece p1, int promote_mask)
     {
       const Ptype capturePtype=p1.ptype();
       const Piece p0=state.getPieceAt(from);
-      const Piece newPiece=p0.promoteWithMask(promoteMask);
+      const Piece newPiece=p0.promoteWithMask(promote_mask);
       const Player p=state.getTurn();
       // ¼è¤Ã¤¿¶ð
       Hash_Gen_Table.subHashKey(*this,to,newPtypeO(alt(p),capturePtype));
