@@ -4,8 +4,8 @@ namespace osl{
   PtypeTable ptypeTable;
 
   bool canPutTo(Player pl,Ptype ptype,Position pos){
-    if(pl==BLACK) return canPutToBy<BLACK>(ptype,pos);
-    else return canPutToBy<WHITE>(ptype,pos);
+    if(pl==BLACK) return canPutTo<BLACK>(ptype,pos);
+    else return canPutTo<WHITE>(ptype,pos);
   }
   std::ostream& operator<<(std::ostream& os,const Ptype ptype){
     return os << ptypeTable.getName(ptype);

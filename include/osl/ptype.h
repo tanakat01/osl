@@ -30,6 +30,7 @@ namespace osl{
     BISHOP=14,
     ROOK=15,
     PTYPE_MIN=0,
+    PTYPE_PIECE_MIN=2,
     PTYPE_MAX=15,
   };
   const int PTYPE_SIZE=PTYPE_MAX-PTYPE_MIN+1;
@@ -43,7 +44,7 @@ namespace osl{
   }
   inline bool isPiece(Ptype ptype) {
     assert(isValid(ptype));
-    return static_cast<int>(ptype)>=PPAWN;
+    return static_cast<int>(ptype)>=PTYPE_PIECE_MIN;
   }
   
   inline bool isPromoted(Ptype ptype) {
@@ -368,7 +369,7 @@ namespace osl{
   
   // 関数ポインタよりも
   inline void for_each_piece_ptype(void (*func)(Ptype)){
-    for(int i=static_cast<int>(PPAWN);i<=static_cast<int>(PTYPE_MAX);i++){
+    for(int i=static_cast<int>(PTYPE_PIECE_MIN);i<=static_cast<int>(PTYPE_MAX);i++){
       func(static_cast<Ptype>(i));
     }
   }
@@ -515,6 +516,7 @@ namespace osl{
     const char *names[PTYPE_SIZE];
     const char *csaNames[PTYPE_SIZE];
     int moveMasks[PTYPE_SIZE];
+    Position canPutLimit[2][PTYPE_SIZE];
     // これらの2次元配列は2^nにそろえておいた方が速い．
     EffectContent effectTable[PTYPEO_SIZE][(8*BOARD_WIDTH+8)*2+1];
     EffectContent effectTableNotLongU[PTYPEO_SIZE][(8*BOARD_WIDTH+8)*2+1];
@@ -537,6 +539,10 @@ namespace osl{
 	numMaskLows[static_cast<int>(promote(T))]=PtypeFuns<T>::indexMask;
 	numIndices[static_cast<int>(promote(T))]=PtypeFuns<T>::indexNum;
       }
+      /** 黒 */
+      canPutLimit[0][static_cast<int>(T)]=newPosition(1,PtypeTraits<T>::putBlackFromY);
+      /** 白 */
+      canPutLimit[1][static_cast<int>(T)]=newPosition(9,10-PtypeTraits<T>::putBlackFromY);
     }
     template<Ptype T>
     void initPtype(){
@@ -554,6 +560,10 @@ namespace osl{
     }
     int getIndex(Ptype ptype) const{
       return numIndices[ptype];
+    }
+    int getCanPutLimit(Player player,Ptype ptype) const{
+      assert(isValid(ptype) && !isPromoted(ptype));
+      return canPutLimit[playerToIndex(player)][ptype];
     }
     const char *getName(Ptype ptype) const{
       return names[ptype];
@@ -583,8 +593,10 @@ namespace osl{
     }
   };
   
+  extern PtypeTable ptypeTable;
+#if 0
   template<Player P> 
-  bool canPutToBy(Ptype ptype,Position pos){
+  bool canPutTo(Ptype ptype,Position pos){
     switch(ptype){
     case PAWN: return PtypePlayerTraits<PAWN,P>::canPutTo(pos);
     case LANCE: return PtypePlayerTraits<LANCE,P>::canPutTo(pos);
@@ -597,9 +609,20 @@ namespace osl{
       return false;
     }
   }
+#else
+  template<Player P> 
+  static inline bool canPutTo(Ptype ptype,Position pos);
+  template<>
+  static inline bool canPutTo<BLACK>(Ptype ptype,Position pos){
+    return static_cast<int>(pos)>=ptypeTable.getCanPutLimit(BLACK,ptype);
+  }
+  template<>
+  static inline bool canPutTo<WHITE>(Ptype ptype,Position pos){
+    return static_cast<int>(pos)<=ptypeTable.getCanPutLimit(WHITE,ptype);
+  }
+#endif
   bool canPutTo(Player pl,Ptype ptype,Position pos);
   
-  extern PtypeTable ptypeTable;
 }
 
 #endif /* _PTYPE_H */

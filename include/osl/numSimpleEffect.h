@@ -1,6 +1,7 @@
 #ifndef _NUM_SIMPLE_EFFECT_H
 #define _NUM_SIMPLE_EFFECT_H
 
+#include "ptype.h"
 #include "osl/effectPass.h"
 #include "osl/numBitmapEffect.h"
 
@@ -304,7 +305,7 @@ namespace osl {
      * @param Type 攻撃駒
      */
     template<class ActualState,Player P,Ptype Type,class Action>
-    void forEachEffect(Position pos,Action & action){
+    void forEachEffectPtype(Position pos,Action & action){
       unsigned int mask=getEffect(pos).getMask(PtypeFuns<Type>::indexNum);
       if(PtypeFuns<Type>::indexNum==1){
 	mask|=mask>>8;
@@ -316,7 +317,7 @@ namespace osl {
 	int num=bsf(mask);
 	mask &= ~(1<<num);
 	num+=32*PtypeFuns<Type>::indexNum;
-	action.template doAction<P,Type>(reinterpret_cast<ActualState&>(*this),getPieceOf(num),pos);
+	action.template doActionPtype<P,Type>(reinterpret_cast<ActualState&>(*this),getPieceOf(num),pos);
       }
     }
     /**
@@ -337,7 +338,7 @@ namespace osl {
 	mask &= ~(1<<num);
 	num+=32*PtypeFuns<Type>::indexNum;
 	if(num!=getNum(p))
-	  action.template doAction<P,Type>(reinterpret_cast<ActualState&>(*this),getPieceOf(num),pos);
+	  action.template doActionPtype<P,Type>(reinterpret_cast<ActualState&>(*this),getPieceOf(num),pos);
       }
     }
     /** 速度重視ではなく，実装時間重視 
@@ -345,7 +346,25 @@ namespace osl {
      * @param action たとえば AlwayMoveAction
      */
     template<class ActualState,Player P,class Action>
-    void forEachEffect(Position pos,Action & action);
+    void forEachEffect(Position pos,Action & action){
+      const PieceMask& onBoardMask=getOnBoardMask(P);
+      unsigned int mask0=getEffect(pos).getMask(0);
+      mask0&=onBoardMask.getMask(0);
+      while(mask0!=0){
+	int num=bsf(mask0);
+	mask0 &= ~(1<<num);
+	action.template doAction<P>(reinterpret_cast<ActualState&>(*this),getPieceOf(num),pos);
+      }
+      unsigned int mask1=getEffect(pos).getMask(1);
+      mask1|=(mask1>>8);
+      mask1&=onBoardMask.getMask(1);
+      while(mask1!=0){
+	int numLow=bsf(mask1);
+	mask1 &= ~(1<<numLow);
+	int num=numLow+32;
+	action.template doAction<P>(reinterpret_cast<ActualState&>(*this),getPieceOf(num),pos);
+      }
+    }
 
     /** 
      * pos にある駒を取る move を生成して action の member を呼び出す
@@ -353,7 +372,26 @@ namespace osl {
      * @param piece  これ以外の駒を使う
      */
     template<class ActualState,Player P,class Action>
-    void forEachEffectNotBy(Position pos,Piece piece,Action & action);
+    void forEachEffectNotBy(Position pos,Piece piece,Action & action){
+      PieceMask onBoardMask=getOnBoardMask(P);
+      onBoardMask.clearNum(getNum(piece));
+      unsigned int mask0=getEffect(pos).getMask(0);
+      mask0&=onBoardMask.getMask(0);
+      while(mask0!=0){
+	int num=bsf(mask0);
+	mask0 &= ~(1<<num);
+	action.template doAction<P>(reinterpret_cast<ActualState&>(*this),getPieceOf(num),pos);
+      }
+      unsigned int mask1=getEffect(pos).getMask(1);
+      mask1|=(mask1>>8);
+      mask1&=onBoardMask.getMask(1);
+      while(mask1!=0){
+	int numLow=bsf(mask1);
+	mask1 &= ~(1<<numLow);
+	int num=numLow+32;
+	action.template doAction<P>(reinterpret_cast<ActualState&>(*this),getPieceOf(num),pos);
+      }
+    }
     
 
     /** 速度重視ではなく，実装時間重視 
@@ -367,34 +405,15 @@ namespace osl {
 
   template<class State>
   template<class ActualState,Player P,class Action>
-  void NumSimpleEffect<State>::forEachEffect(Position pos,Action & action){
-    forSortedEffect<ActualState,P,Action>(pos,action);
-  }
-
-  template<class State>
-  template<class ActualState,Player P,class Action>
-  void NumSimpleEffect<State>::forEachEffectNotBy(Position pos,Piece piece,Action & action){
-    forEachEffectNotBy<ActualState,P,PAWN,Action>(pos,piece,action);
-    forEachEffectNotBy<ActualState,P,LANCE,Action>(pos,piece,action);
-    forEachEffectNotBy<ActualState,P,KNIGHT,Action>(pos,piece,action);
-    forEachEffectNotBy<ActualState,P,SILVER,Action>(pos,piece,action);
-    forEachEffectNotBy<ActualState,P,GOLD,Action>(pos,piece,action);
-    forEachEffectNotBy<ActualState,P,BISHOP,Action>(pos,piece,action);
-    forEachEffectNotBy<ActualState,P,ROOK,Action>(pos,piece,action);
-    forEachEffectNotBy<ActualState,P,KING,Action>(pos,piece,action);
-  }
-
-  template<class State>
-  template<class ActualState,Player P,class Action>
   void NumSimpleEffect<State>::forSortedEffect(Position pos,Action & action){
-    forEachEffect<ActualState,P,PAWN,Action>(pos,action);
-    forEachEffect<ActualState,P,LANCE,Action>(pos,action);
-    forEachEffect<ActualState,P,KNIGHT,Action>(pos,action);
-    forEachEffect<ActualState,P,SILVER,Action>(pos,action);
-    forEachEffect<ActualState,P,GOLD,Action>(pos,action);
-    forEachEffect<ActualState,P,BISHOP,Action>(pos,action);
-    forEachEffect<ActualState,P,ROOK,Action>(pos,action);
-    forEachEffect<ActualState,P,KING,Action>(pos,action);
+    forEachEffectPtype<ActualState,P,PAWN,Action>(pos,action);
+    forEachEffectPtype<ActualState,P,LANCE,Action>(pos,action);
+    forEachEffectPtype<ActualState,P,KNIGHT,Action>(pos,action);
+    forEachEffectPtype<ActualState,P,SILVER,Action>(pos,action);
+    forEachEffectPtype<ActualState,P,GOLD,Action>(pos,action);
+    forEachEffectPtype<ActualState,P,BISHOP,Action>(pos,action);
+    forEachEffectPtype<ActualState,P,ROOK,Action>(pos,action);
+    forEachEffectPtype<ActualState,P,KING,Action>(pos,action);
   }
 
   template<class State>
