@@ -5,6 +5,14 @@
 #include "osl/evalTraits.h"
 
 namespace osl{
+
+  template <class State>
+  struct ApplyDoUndoSimpleMove;
+  template <class State>
+  struct ApplyDoUndoCaptureMove;
+  template <class State>
+  struct ApplyDoUndoPutMove;
+
   /**
    * @param EvalT can be PieceEval
    */
@@ -14,9 +22,14 @@ namespace osl{
     typedef EvalT eval_t;
   private:
     EvalT ev;
+
+    friend class ApplyDoUndoSimpleMove<EvalState>;
+    friend class ApplyDoUndoCaptureMove<EvalState>;
+    friend class ApplyDoUndoPutMove<EvalState>;
   public:
     explicit EvalState(State const& state);
     virtual ~EvalState();
+    /** この辺のメソッドの内容を変えたら ApplyDoUndo{Simple,Put,Capture}Move の内容も変更すること */
     void doSimpleMove(Position from, Position to, int promoteMask){
       ev.template doSimpleMove<State>(*this,from,to,promoteMask);
       State::doSimpleMove(from,to,promoteMask);
@@ -79,6 +92,50 @@ namespace osl{
     }
   };
 
+  // doUndoMoves
+  /**
+   * default 版に比べて 評価関数の再計算をサボっている 
+   * EvalT にコピーに向かないものを使いたくなった時は memento パターンなどを使うのだろう
+   */
+  template <typename State, typename EvalT>
+  struct ApplyDoUndoSimpleMove<EvalState<State,EvalT> >
+  {
+    template <typename F>
+    static void doUndoSimpleMove(EvalState<State,EvalT>& s, 
+				 Position from, Position to, int promoteMask,F func){
+      EvalT oldEval = s.ev;
+      s.ev.doSimpleMove(s,from, to, promoteMask);
+      ApplyDoUndoSimpleMove<State>::template doUndoSimpleMove<F>
+	(s,from,to,promoteMask,func);
+      s.ev = oldEval;
+    }
+  };
+  template <class State, class EvalT>
+  struct ApplyDoUndoPutMove<EvalState<State,EvalT> >
+  {
+    template <typename F>
+    static void doUndoPutMove(EvalState<State,EvalT>& s,
+			      Position to, Ptype ptype,F func){
+      EvalT oldEval = s.ev;
+      s.ev.doPutMove(s,to,ptype);
+      ApplyDoUndoPutMove<State>::template doUndoPutMove<F>
+	(s,to,ptype,func);
+      s.ev = oldEval;
+    }
+  };
+  template <class State, class EvalT>
+  struct ApplyDoUndoCaptureMove<EvalState<State,EvalT> >
+  {
+    template <typename F>
+    static void doUndoCaptureMove(EvalState<State,EvalT>& s, 
+				  Position from, Position to, Piece p1, int promoteMask, F func){
+      EvalT oldEval = s.ev;
+      s.ev.doCaptureMove(s, from, to, p1, promoteMask);
+      ApplyDoUndoCaptureMove<State>::template doUndoCaptureMove<F>
+	(s, from, to, p1, promoteMask, func);
+      s.ev = oldEval;
+    }
+  };
 }
 #endif // _EVAL_H
 // ;;; Local Variables:

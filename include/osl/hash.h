@@ -174,14 +174,6 @@ namespace osl{
       s.modifyHashCaptureMove(from, to, p1, promoteMask);
       ApplyDoUndoCaptureMove<State>::template doUndoCaptureMove<F>
 	(s, from, to, p1, promoteMask, func);
-#if 0
-      Ptype capturePtype=getPtype(p1);
-      s.doCaptureMove(from,to,p1,promoteMask);
-      s.setTurn(alt(s.getTurn()));
-      func(s,to);
-      s.setTurn(alt(s.getTurn()));
-      static_cast<State&>(s).undoCaptureMove(from,to,capturePtype,promoteMask);
-#endif
       s.hash = oldHash;
     }
   };
