@@ -81,7 +81,7 @@ CsaClient::processComputerMove(Move best_move, int my_think_time)
   os << record::csa::show(best_move)
      << std::endl << std::flush;
   const Sennichite result = pushMove(best_move, my_think_time);
-  if (result.isNormal())
+  if (! result.isNormal())
   {
     logger.endByRepetition(result);
     throw EndGame();
