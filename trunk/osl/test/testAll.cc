@@ -2,7 +2,7 @@
 #include <cppunit/extensions/TestFactoryRegistry.h>
 #include <iostream>
 
-// No need to include header files of every test class
+// No need to include header files of every test classes
 
 bool isShortTest=true;
 int main(int /* argc */, char /* **argv */)
