@@ -16,7 +16,7 @@ endif
 ifeq ($(CXX),icc)
 INCLUDES += -I/usr/local/include
 ifdef DEBUG
-CXXOPTFLAGS ?= -O
+CXXOPTFLAGS ?= -O -DCHECKMATE_DEBUG
 OTHERFLAGS = -w1 -DDEBUG
 else
 CXXOPTFLAGS = -O3 -ipo_c -ipo_obj -unroll8
@@ -26,7 +26,7 @@ endif
 else
 OTHERFLAGS = -pipe -Wall -g $(CPUOPTION)
 ifdef DEBUG
-CXXOPTFLAGS ?= -O0 -DDEBUG 
+CXXOPTFLAGS ?= -O0 -DDEBUG  -DCHECKMATE_DEBUG
 else
 CXXOPTFLAGS = -O2 -frename-registers -funroll-loops -finline-limit=8000 -DNDEBUG
 ifndef PROF
