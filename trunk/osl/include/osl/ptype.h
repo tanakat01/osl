@@ -545,6 +545,8 @@ namespace osl{
     CArray<const char *, PTYPE_SIZE> csaNames;
     CArray<bool, PTYPE_SIZE> betterToPromote;
     CArray<int, PTYPE_SIZE> moveMasks;
+    CArray<int, PTYPE_SIZE> indexMins;
+    CArray<int, PTYPE_SIZE> indexLimits;
 
     CArray2d<Position, 2, PTYPE_SIZE> canDropLimit;
     // これらの2次元配列は2^nにそろえておいた方が速い．
@@ -586,6 +588,14 @@ namespace osl{
     }
     int getMoveMask(Ptype ptype) const{
       return moveMasks[ptype];
+    }
+    int getIndexMin(Ptype ptype) const{
+      assert(isBasic(ptype));
+      return indexMins[ptype];
+    }
+    int getIndexLimit(Ptype ptype) const{
+      assert(isBasic(ptype));
+      return indexLimits[ptype];
     }
     int getKingIndex(Player p) const{
       assert(isValid(p));

@@ -40,6 +40,8 @@ void osl::PtypeTable::initPtypeSub(Int2Type<true> isBasic)
   canDropLimit[0][static_cast<int>(T)]=newPosition(1,PtypeTraits<T>::dropBlackFromY);
   /** Çò */
   canDropLimit[1][static_cast<int>(T)]=newPosition(9,10-PtypeTraits<T>::dropBlackFromY);
+  indexMins[static_cast<int>(T)]=PtypeTraits<T>::indexMin;
+  indexLimits[static_cast<int>(T)]=PtypeTraits<T>::indexLimit;
 }
 
 template<osl::Ptype T> inline
