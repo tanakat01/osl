@@ -13,6 +13,11 @@
 
 namespace osl
 {
+  namespace container
+  {
+    class PieceValues;
+  } // container
+  
   namespace eval
   {
     namespace ppair
@@ -91,8 +96,7 @@ namespace osl
 	 */
 	void doSimpleMove(const SimpleState& state,Position from, Position to, 
 			  int promote_mask);
-	template <class State>
-	static int diffAfterSimpleMove(const State& state,
+	static int diffAfterSimpleMove(const SimpleState& state,
 				       Position from, Position to, 
 				       int promote_mask)
 	{
@@ -103,8 +107,7 @@ namespace osl
 	  return adjustPairs(state, old_index, new_index);
 	}
 	void doDropMove(const SimpleState& state,Position to,Ptype ptype);
-	template <class State>
-	static int diffAfterDropMove(const State& state,Position to,PtypeO ptypeo)
+	static int diffAfterDropMove(const SimpleState& state,Position to,PtypeO ptypeo)
 	{
 	  const unsigned int old_index = PiecePairIndex::indexOf(Position::STAND(), ptypeo);
 	  const unsigned int new_index = PiecePairIndex::indexOf(to, ptypeo);
@@ -112,8 +115,7 @@ namespace osl
 	}
 	void doCaptureMove(const SimpleState& state,Position from, Position to, 
 			   Piece victim,int promote_mask);
-	template <class State>
-	static int diffAfterCaptureMove(const State& state,
+	static int diffAfterCaptureMove(const SimpleState& state,
 					Position from, Position to, 
 					PtypeO victim,int promote_mask)
 	{
@@ -128,8 +130,7 @@ namespace osl
 	  return adjustPairs(state, old_index, indexVictim, 
 			     new_index, indexCaptured);
 	}
-	template <class State>
-	static int diffWithMove(const State& state, Move move)
+	static int diffWithMove(const SimpleState& state, Move move)
 	{
 	  const Position from=move.from();
 	  const Position to=move.to();
@@ -145,6 +146,8 @@ namespace osl
 
 	  return diffAfterSimpleMove(state, from,to,move.promoteMask());
 	}
+	
+	static void setValues(const SimpleState&, container::PieceValues&);
       };
 
     } // namespace ppair

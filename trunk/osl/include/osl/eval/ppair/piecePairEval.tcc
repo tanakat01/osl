@@ -5,6 +5,7 @@
 
 #include "osl/eval/ppair/piecePairEval.h"
 #include "osl/eval/ppair/piecePairAssert.h"
+#include "osl/container/pieceValues.h"
 
 template <class Table>
 osl::eval::ppair::
@@ -97,7 +98,32 @@ adjustPairs(const SimpleState& state,
   return diff;
 }
 
+template <class Table>
+void osl::eval::ppair::PiecePairEval<Table>::
+setValues(const SimpleState& state, container::PieceValues& values) 
+{
+  values.fill(0);
+  // 速度は無視
+  for (int i=0; i<Piece::SIZE; i++) {
+    for (int j=0; j<Piece::SIZE; j++) {
+      if (i==j)
+	continue;
+      
+      const int relation_value = Table::Table.valueOf
+	(PiecePairIndex::indexOfPieceNum(state, i), 
+	 PiecePairIndex::indexOfPieceNum(state, j));
+      values[i] += relation_value;
+    }
+  }
+  for (int i=0; i<Piece::SIZE; i++) 
+  {
+    values[i] /= 2;
 
+    const unsigned int index = PiecePairIndex::indexOfPieceNum(state, i);
+    const int self_value = Table::Table.valueOf(index, index);
+    values[i] += self_value;
+  }
+}
 
 #endif /* EVAL_PIECE_PAIR_EVAL_TCC */
 // ;;; Local Variables:

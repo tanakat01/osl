@@ -64,7 +64,7 @@ OBJS = 	\
 	container/bitXmask.o container/pieceMask.o container/moveStack.o \
 	container/moveVector.o container/moveLogProbVector.o \
 	container/pieceVector.o container/ptypeOPositionVector.o \
-	container/nearMask.o \
+	container/nearMask.o container/pieceValues.o \
 	eval/pieceEval.o \
 	eval/ppair/piecePairRawTable.o eval/ppair/piecePairPieceTable.o \
 	state/pawnMaskState.o state/evalHashEffectState.o \
