@@ -340,6 +340,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
       }
       // 打歩詰め
       record->addToSolvedInAttack(*bestMove, PawnCheckMate);
+      // record->filter.addTarget(MoveFlags::NoPromote);
     }
     else if (getDisProof(bestMove->record->proofDisProof) == 0) // 不詰
     {
