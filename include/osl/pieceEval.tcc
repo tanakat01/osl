@@ -59,23 +59,24 @@ namespace osl
 	/** knight moveは0にしたいが，directionTableには対応するものはない */
 	Offset shortOffset=directionTable.getShortOffsetNotKnight(offset);
 	/** knight move */
-	if(shortOffset==OFFSET_ZERO) return val;
-	Piece p;
-	for(Position pos=from-shortOffset;isEmpty(p=state.getPieceAt(pos));pos-=shortOffset);
-	if(onBoardBy<P>(p)){
-	  // 利きあり
-	  int moveMask=ptypeTable.getMoveMask(getPtype(p));
-	  Direction dir=directionTable.getLongDirection(shortOffset);
-	  if((moveMask&dirToMask(dir))!=0){
-	    myPieces.add(p);
+	if(shortOffset!=OFFSET_ZERO){
+	  Piece p;
+	  for(Position pos=from-shortOffset;isEmpty(p=state.getPieceAt(pos));pos-=shortOffset);
+	  if(onBoardBy<P>(p)){
+	    // 利きあり
+	    int moveMask=ptypeTable.getMoveMask(getPtype(p));
+	    Direction dir=directionTable.getLongDirection(shortOffset);
+	    if((moveMask&dirToMask(dir))!=0){
+	      myPieces.add(p);
+	    }
 	  }
-	}
-	else if(onBoardBy<PlayerTraits<P>::opponent>(p)){
-	  // 利きあり
-	  int moveMask=ptypeTable.getMoveMask(getPtype(p));
-	  Direction dir=directionTable.getLongDirection(-shortOffset);
-	  if((moveMask&dirToMask(dir))!=0){
-	    opponentPieces.add(p);
+	  else if(onBoardBy<PlayerTraits<P>::opponent>(p)){
+	    // 利きあり
+	    int moveMask=ptypeTable.getMoveMask(getPtype(p));
+	    Direction dir=directionTable.getLongDirection(-shortOffset);
+	    if((moveMask&dirToMask(dir))!=0){
+	      opponentPieces.add(p);
+	    }
 	  }
 	}
       }
