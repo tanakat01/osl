@@ -22,13 +22,18 @@ PtypeOTable3x3::readText(std::istream& is)
   for (int i=PTYPE_EMPTY; i<=PTYPE_MAX; ++i)
   {
     // 黒の駒
-    is >> weights[i-PTYPEO_MIN];
-    weights[NEW_PTYPEO(WHITE,i)-PTYPEO_MIN] = weights[i-PTYPEO_MIN]; // 白にもコピー(PTYPE_EMPTYなど)
+    double w;
+    is >> w;
+    weights[i-PTYPEO_MIN] = w;
+    weights[NEW_PTYPEO(WHITE,i)-PTYPEO_MIN] = w; // 白にもコピー(PTYPE_EMPTYなど)
   }
   for (int i=PPAWN; i<=PTYPE_MAX; ++i)
   {
     // 白の駒
-    is >> weights[NEW_PTYPEO(WHITE,i)];
+    double w;
+    is >> w;
+    weights[NEW_PTYPEO(WHITE,i)-PTYPEO_MIN] = w;
+    assert(is);
   }
 }
 

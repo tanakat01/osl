@@ -42,19 +42,18 @@ namespace osl
       struct AttackBinaryStand
       {
 	typedef h_estimator::StandBinaryWeight weight_t;
-	typedef h_estimator::StandWeight getstand_t;
 	static weight_t weights;
 	template <class State>
 	static double attackH(Player attacker, const State& state, Move move)
 	{
 	  const PieceStand stand
-	    = getstand_t::getStandAfterMoveSlow(state, attacker, move);
+	    = weight_t::getStandAfterMoveSlow(state, attacker, move);
 	  return weights.eval(stand);
 	}
 	template <class State>
 	static double defenseH(Player attacker, const State& state, Move move)
 	{
-	  const PieceStand stand = getstand_t::getStandSlow(state, attacker);
+	  const PieceStand stand = weight_t::getStandSlow(state, attacker);
 	  return weights.eval(stand);
 	}
 	static void readText(std::istream& is)
@@ -72,10 +71,12 @@ namespace osl
       {
 	typedef h_estimator::LibertyWeight3x3 LibertyWeight3x3;
 	static LibertyWeight3x3 weights;
+	enum { SIZE = LibertyWeight3x3::SIZE };
+	
 	template <class State>
 	static double attackH(Player attacker, const State& state, Move move)
 	{
-	  CArray<bool, SHORT_DIRECTION_MAX> effect = {0};
+	  CArray<bool, SIZE> effect = {0};
 	  LibertyWeight3x3::getEffect
 	    (attacker, const_cast<State&>(state), move, effect);
 
@@ -85,7 +86,7 @@ namespace osl
 	template <class State>
 	static double defenseH(Player attacker, const State& state, Move move)
 	{
-	  CArray<bool, SHORT_DIRECTION_MAX> effect = {0};
+	  CArray<bool, SIZE> effect = {0};
 	  LibertyWeight3x3::getEffect
 	    (attacker, const_cast<State&>(state), move, effect);
 
@@ -123,6 +124,31 @@ namespace osl
 	}
       };
 
+      struct PtypeO3x3
+      {
+	typedef h_estimator::PtypeOTable3x3 PtypeOTable3x3;
+	static PtypeOTable3x3 weights;
+	template <class State>
+	static double attackH(Player attacker, const State& state, Move move)
+	{
+	  CArray<unsigned int, PtypeOTable3x3::SIZE> count = { 0 };
+	  PtypeOTable3x3::getCount(attacker, const_cast<State&>(state), move, count);
+	  return weights.eval(count);
+	}
+
+	template <class State>
+	static double defenseH(Player attacker, const State& state, Move move)
+	{
+	  CArray<unsigned int, PtypeOTable3x3::SIZE> count = { 0 };
+	  PtypeOTable3x3::getCount(attacker, const_cast<State&>(state), move, count);
+	  return weights.eval(count);
+	}
+	static void readText(std::istream& is)
+	{
+	  weights.readText(is);
+	}
+      };
+
       /**
        * Intercept.
        * 定数を加える．型毎に一つでは辛いのでインスタンスを作りたいところ
@@ -145,6 +171,30 @@ namespace osl
       };
       template <class Discriminant>
       double Intercept<Discriminant>::intercept = 0.0;
+
+      /**
+       */
+      template <class Discriminant>
+      struct LogInv2Inv
+      {
+	static double transform(double val)
+	{
+	  if (fabs(val) < 0.15)
+	    return 0;
+	  return 1.0/exp(val);
+	}
+	template <class State>
+	static double attackH(Player attacker, const State& state, Move move)
+	{
+	  return transform(Discriminant::attackH(attacker, state, move));
+	}
+      
+	template <class State>
+	static double defenseH(Player attacker, const State& state, Move move)
+	{
+	  return transform(Discriminant::defenseH(attacker, state, move));
+	}
+      };
 
       /**
        * Sum.
@@ -174,15 +224,25 @@ namespace osl
 
       typedef Sum<AttackBinaryStand,AttackStand> AttackStandFirstPieceImportance;
       
+      enum LibertyMapMode { NONE=0, MAX, ASSIGN, SUBSTITUTE };
       template <class Discriminant>
       struct MapDiscriminant
       {
 	static unsigned int truncate;
 	static unsigned int range;
+	static unsigned int libertyMode;
+	
 	static void mapDisciriminant(double d, 
 				     unsigned int& proofNumber, 
 				     unsigned int& disProofNumber)
 	{
+	  proofNumber    = std::max(1,static_cast<int>((d+1)*range));
+	  disProofNumber = std::max(1,static_cast<int>((d-1)*-range));
+	  if (d > 0)
+	    disProofNumber += std::max(1,static_cast<int>((d+1)*range));
+	  else if (d < 0)
+	    proofNumber    += std::max(1,static_cast<int>((d-1)*range));
+#if 0
 	  if (d > 0) 
 	  {
 	    // std::max(truncate, static_cast<unsigned int>(1/d));;
@@ -205,6 +265,7 @@ namespace osl
 	    proofNumber = 1;
 	    disProofNumber = 1;
 	  }
+#endif
 	}
 	
 	template <class State>
@@ -212,15 +273,26 @@ namespace osl
 			    unsigned int& proofNumber, 
 			    unsigned int& disProofNumber)
 	{
-	  const double discriminant = Discriminant::attackH(attacker, s, move);
-	  mapDisciriminant(discriminant, proofNumber, disProofNumber);
-
-	  unsigned int p, d;
-	  PureLibertyEstimator::attackH(attacker, s, move, p, d);
-	  proofNumber = p;
-#if 0
-	  PureLibertyEstimator::attackH(attacker, s, move, proofNumber, disProofNumber);
-#endif
+	  if (libertyMode != SUBSTITUTE)
+	  {
+	    const double discriminant = Discriminant::attackH(attacker, s, move);
+	    mapDisciriminant(discriminant, proofNumber, disProofNumber);
+	  }
+	  
+	  if (libertyMode != NONE)
+	  {
+	    unsigned int p, d;
+	    PureLibertyEstimator::attackH(attacker, s, move, p, d);
+	    if (libertyMode == SUBSTITUTE)
+	    {
+	      proofNumber = p;
+	      disProofNumber = d;
+	    }
+	    if (libertyMode == ASSIGN)
+	      proofNumber = p;
+	    else if (libertyMode == MAX)
+	      proofNumber = std::max(proofNumber, p);
+	  }
 	}
 	template <class State>
 	static void defenseH(Player attacker, const State& s, Move move, 
@@ -235,6 +307,8 @@ namespace osl
       unsigned int MapDiscriminant<Discriminant>::truncate = 1024;
       template <class Discriminant>
       unsigned int MapDiscriminant<Discriminant>::range = 128;
+      template <class Discriminant>
+      unsigned int MapDiscriminant<Discriminant>::libertyMode = 0;
       
     } // namespace discriminant
   } // namespace checkmate
