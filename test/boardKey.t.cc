@@ -72,8 +72,8 @@ void BoardKeyTest::testAccess()
   testAccessBoard<BoardKey64>();
   testAccessSignature<SignatureKey32>();
   testAccessSignature<SignatureKey64>();
-  testAccessHash<_HashKey32>();
-  testAccessHash<_HashKey64>();
+  testAccessHash<HashKey32>();
+  testAccessHash<HashKey64>();
 }
 
 void BoardKeyTest::testSize()
@@ -95,11 +95,11 @@ void BoardKeyTest::testSize()
     CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(2),key.size());
   }
   {
-    _HashKey32 key;
+    HashKey32 key;
     CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(4),key.size());
   }
   {
-    _HashKey64 key;
+    HashKey64 key;
     CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(2),key.size());
   }
 }
@@ -150,8 +150,8 @@ void BoardKeyTest::testEqual()
   testEqualBoard<BoardKey64>();
   testEqualSignature<SignatureKey32>();
   testEqualSignature<SignatureKey64>();
-  testEqualHash<_HashKey32>();
-  testEqualHash<_HashKey64>();
+  testEqualHash<HashKey32>();
+  testEqualHash<HashKey64>();
 }
 
 template<class T>
@@ -220,8 +220,8 @@ void BoardKeyTest::testRandom()
   testRandomBoard<BoardKey64>();
   testRandomSignature<SignatureKey32>();
   testRandomSignature<SignatureKey64>();
-  testRandomHash<_HashKey32>();
-  testRandomHash<_HashKey64>();
+  testRandomHash<HashKey32>();
+  testRandomHash<HashKey64>();
 }
 
 template<class T>
@@ -266,8 +266,8 @@ void BoardKeyTest::testPlayer()
   testPlayerBoard<BoardKey64>();
   testPlayerBoard<SignatureKey32>();
   testPlayerBoard<SignatureKey64>();
-  testPlayerBoard<_HashKey32>();
-  testPlayerBoard<_HashKey64>();
+  testPlayerBoard<HashKey32>();
+  testPlayerBoard<HashKey64>();
 }
 
 template<class T>
@@ -349,8 +349,8 @@ void BoardKeyTest::testAddSub()
   ::testAddSub<BoardKey64>();
   ::testAddSub<SignatureKey32>();
   ::testAddSub<SignatureKey64>();
-  ::testAddSub<_HashKey32>();
-  ::testAddSub<_HashKey64>();
+  ::testAddSub<HashKey32>();
+  ::testAddSub<HashKey64>();
 }
 
 

@@ -5,24 +5,7 @@
 
 #include "osl/config.h"
 #include "osl/mask.h"
-
-#define USE_NEWHASHKEY
-#ifdef USE_NEWHASHKEY
-#  include "osl/boardKey.h"
-namespace osl
-{
-  typedef GeneralHashKey<SignatureKey32> HashKeyBase;
-  typedef BoardKey32 BoardKey;
-  typedef SignatureKey32 SignatureKey;
-}
-#else
-#  include "osl/hashKey32.h"
-namespace osl
-{
-  typedef HashKey32 HashKeyBase;
-}
-#endif
-
+#include "osl/boardKey.h"
 #include "osl/piece.h"
 #include "osl/move.h"
 #include "osl/pieceStand.h"
@@ -32,6 +15,10 @@ namespace osl
 
 namespace osl
 {
+  typedef HashKey32 HashKeyBase;
+  typedef BoardKey32 BoardKey;
+  typedef SignatureKey32 SignatureKey;
+
   class HashKey : public HashKeyBase
   {
   public:
