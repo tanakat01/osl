@@ -13,6 +13,9 @@ namespace osl
   {
     typedef std::vector<T,pool_allocator<T> > base_t;
     vector() {}
+    explicit vector(size_t s) : base_t(s)
+    {
+    }
     vector(size_t s, const T& val) : base_t(s,val)
     {
     }
