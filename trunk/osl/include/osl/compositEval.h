@@ -22,7 +22,9 @@ namespace osl
 #endif
     static int composeValue(int val, int valPair)
     {
-      return val*pieceBias + valPair;
+      const int result = val*pieceBias + valPair;
+      assert(result % 2 == 0);
+      return result;
     }
 
     int getVal() const{ return composeValue(ev.getVal(), pairEv.getVal()); }
@@ -43,7 +45,7 @@ namespace osl
       // 自玉に王手なら pairEv の方は計算する必要がない
       if (valEv == ev.minusInfty<P>() + EvalTraits<P>::delta*2)
 	return minusInfty<P>() + EvalTraits<P>::delta*2;
-      // TODO: 2ヶ所でdoUndoMove するのは本当は無駄
+
       return composeValue(valEv, 
 			  pairEv.computeValWithMove<State,P>(state,move));
     }
@@ -97,8 +99,9 @@ namespace osl
     }
     static bool isEvalValueConsistent(int v)
     {
-      return betterThan<BLACK>(v, minusInfty<BLACK>())
-	&& betterThan<WHITE>(v, minusInfty<WHITE>());
+      return ((v % 2) == 0)
+	&& EvalTraits<BLACK>::betterThan(v, minusInfty<BLACK>())
+	&& EvalTraits<WHITE>::betterThan(v, minusInfty<WHITE>());
     }
   };
 

@@ -165,8 +165,9 @@ namespace osl
     }
     static bool isEvalValueConsistent(int v)
     {
-      return betterThan<BLACK>(v, minusInfty<BLACK>())
-	&& betterThan<WHITE>(v, minusInfty<WHITE>());
+      return ((v % 2) == 0)
+	&& EvalTraits<BLACK>::betterThan(v, minusInfty<BLACK>())
+	&& EvalTraits<WHITE>::betterThan(v, minusInfty<WHITE>());
     }
     /** 歩1枚の価値 MTDF が使う */
     int pawnValue() const

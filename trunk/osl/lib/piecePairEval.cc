@@ -13,9 +13,9 @@ namespace osl
 
   BOOST_STATIC_ASSERT(PiecePairEvalTable::maxPtypeOIndex == 32);
   // roundup が 2^n かつ 2 以上であることの確認
-  BOOST_STATIC_ASSERT((PiecePairEval::roundup & (PiecePairEval::roundup-1))
+  BOOST_STATIC_ASSERT((PiecePairEval::ROUND_UP & (PiecePairEval::ROUND_UP-1))
 		      == 0);
-  BOOST_STATIC_ASSERT(PiecePairEval::roundup >= 2);
+  BOOST_STATIC_ASSERT(PiecePairEval::ROUND_UP >= 2);
 }
 
 osl::PiecePairEvalTable::PiecePairEvalTable()

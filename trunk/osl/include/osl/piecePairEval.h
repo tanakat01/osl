@@ -139,10 +139,14 @@ namespace osl
     PiecePairEval(State const& state);
 
     /** roundup は 2^n であること */
-    static const int roundup = 64;
+    static const int ROUND_UP = 64;
+    static int roundUp(int v)
+    {
+      return v & (~(ROUND_UP-1)); 
+    }
     int getVal() const
     { 
-      return val & (~(roundup-1)); 
+      return roundUp(val);
     }
     /**
      * SOMA 相当のコードを書くと重いだろうか
@@ -341,8 +345,9 @@ namespace osl
 
     static bool isEvalValueConsistent(int v)
     {
-      return betterThan<BLACK>(v, minusInfty<BLACK>())
-	&& betterThan<WHITE>(v, minusInfty<WHITE>());
+      return ((v % 2) == 0)
+	&& EvalTraits<BLACK>::betterThan(v, minusInfty<BLACK>())
+	&& EvalTraits<WHITE>::betterThan(v, minusInfty<WHITE>());
     }
   };
 } // namespace osl
