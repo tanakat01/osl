@@ -492,7 +492,12 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
   Move escape_move = oracle.best_move;
   check_assert(escape_move.player() == alt(P));
   if (! escape_move.isDrop())
-    escape_move.setCapturePtype(state->getPieceOnBoard(escape_move.to()).ptype());
+  {
+    const Ptype existing = state->getPieceOnBoard(escape_move.to()).ptype();
+    if (existing == KING)
+      return;
+    escape_move.setCapturePtype(existing);
+  }
   if (! (*state).template isAlmostValidMove<false>(escape_move))
   {
     CheckmateRecorder::setLeaveReason("invalid defense oracle");
