@@ -3,6 +3,7 @@
 #include "osl/ntesuki/dfpnNtesuki.h"
 #include "osl/state/hashEffectState.h"
 #include "osl/record/csaString.h"
+#include "osl/record/csaRecord.h"
 #include "osl/move_generator/legalMoves.h"
 #include "osl/move_generator/escape.h"
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
@@ -23,7 +24,8 @@ class dfpnNtesukiTest : public CppUnit::TestFixture {
   CPPUNIT_TEST(test1tesuki1);
   CPPUNIT_TEST(test2tesuki1);
   CPPUNIT_TEST(test3tesuki1);
-  CPPUNIT_TEST(test1tesuki2);
+  CPPUNIT_TEST(testRecognizeAttackBack0);
+  CPPUNIT_TEST(testRecognizeAttackBack1);
 
   CPPUNIT_TEST_SUITE_END();
 public:
@@ -31,11 +33,12 @@ public:
   void test0tesuki1();
   void test1tesuki0();
   void test1tesuki1();
-  void test1tesuki2();
   void test2tesuki0();
   void test2tesuki1();
   void test3tesuki0();
   void test3tesuki1();
+  void testRecognizeAttackBack0();
+  void testRecognizeAttackBack1();
   //void test2tesukiWithEscape();
 };
 CPPUNIT_TEST_SUITE_REGISTRATION(dfpnNtesukiTest);
@@ -134,27 +137,6 @@ void dfpnNtesukiTest::test1tesuki1()
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
 
-void dfpnNtesukiTest::test1tesuki2()
-{
-  SimpleState state=CsaString(
-    "P1 *  *  *  *  *  *  * -OU * \n"
-    "P2 *  *  *  *  *  *  *  *  * \n"
-    "P3 *  *  *  *  *  *  *  *  * \n"
-    "P4 *  *  *  *  *  *  * +FU * \n"
-    "P5 *  *  *  *  *  *  *  *  * \n"
-    "P6 *  *  *  *  *  *  *  *  * \n"
-    "P7 *  * -FU *  *  *  *  *  * \n"
-    "P8 *  *  *  *  *  *  *  *  * \n"
-    "P9 *  * +OU *  *  *  *  *  * \n"
-    "P+00KI\n"
-    "P-00AL\n"
-    "+\n").getInitialState();
-  HashEffectState hState(state);
-  DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t> searcher (hState, limit, !isShortTest);
-
-  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
-  CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
-}
 
 void dfpnNtesukiTest::test2tesuki0()
 {
@@ -242,6 +224,42 @@ void dfpnNtesukiTest::test3tesuki1()
 
   CPPUNIT_ASSERT_EQUAL(3, ntesuki_num);
 
+}
+
+void dfpnNtesukiTest::testRecognizeAttackBack0()
+{
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  * +FU * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  * -FU *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  HashEffectState hState(state);
+  DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t> searcher (hState, limit, !isShortTest, 2);
+
+  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
+  CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
+}
+
+void dfpnNtesukiTest::testRecognizeAttackBack1()
+{
+  CsaFile file("../data/grimbergen_testset/test12.csa");
+  SimpleState state = file.getInitialState ();
+  const osl::vector<Move> moves=file.getRecord().getMoves();
+  HashEffectState hState(state);
+
+  DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t> searcher (hState, 10000000, !isShortTest);
+  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
+  CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
+
+  //Table
 }
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
