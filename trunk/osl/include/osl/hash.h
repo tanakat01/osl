@@ -7,6 +7,10 @@
 #include "osl/piece.h"
 #include "osl/move.h"
 
+#ifdef APPLY_MOVE_DEBUG
+#  include <boost/type_traits/is_base_and_derived.hpp>
+#  include <boost/static_assert.hpp>
+#endif
 #include <iostream>
     
 namespace osl{
@@ -138,43 +142,61 @@ namespace osl{
   /**
    * default 版に比べて hash の再計算をサボっている 
    */
-  template <typename State, typename HashT>
-  struct ApplyDoUndoSimpleMove<HashState<State,HashT> >
+  template <typename Base, typename HashT>
+  struct ApplyDoUndoSimpleMove<HashState<Base,HashT> >
   {
-    template <typename F>
-    static void doUndoSimpleMove(HashState<State,HashT>& s, 
+    typedef HashState<Base,HashT> state_t;
+    template <class ActualState, typename F>
+    static void doUndoSimpleMove(ActualState& realState,
 				 Position from, Position to, int promoteMask,F func){
+#ifdef APPLY_MOVE_DEBUG
+      BOOST_STATIC_ASSERT((boost::is_base_and_derived<state_t,ActualState>::value));
+#endif
+      state_t& s(realState);
+      
       HashT oldHash = s.hash;
       s.modifyHashSimpleMove(from, to, promoteMask);
-      ApplyDoUndoSimpleMove<State>::template doUndoSimpleMove<F>
-	(s,from,to,promoteMask,func);
+      ApplyDoUndoSimpleMove<Base>::template doUndoSimpleMove<ActualState,F>
+	(realState,from,to,promoteMask,func);
       s.hash = oldHash;
     }
   };
 
-  template <class State, class HashT>
-  struct ApplyDoUndoPutMove<HashState<State,HashT> >
+  template <class Base, class HashT>
+  struct ApplyDoUndoPutMove<HashState<Base,HashT> >
   {
-    template <typename F>
-    static void doUndoPutMove(HashState<State,HashT>& s,
+    typedef HashState<Base,HashT> state_t;
+    template <class ActualState, typename F>
+    static void doUndoPutMove(ActualState& realState,
 			      Position to, Ptype ptype,F func){
+#ifdef APPLY_MOVE_DEBUG
+      BOOST_STATIC_ASSERT((boost::is_base_and_derived<state_t,ActualState>::value));
+#endif
+      state_t& s(realState);
+      
       HashT oldHash = s.hash;
       s.modifyHashPutMove(to,ptype);
-      ApplyDoUndoPutMove<State>::template doUndoPutMove<F>
-	(s,to,ptype,func);
+      ApplyDoUndoPutMove<Base>::template doUndoPutMove<ActualState,F>
+	(realState,to,ptype,func);
       s.hash = oldHash;
     }
   };
-  template <class State, class HashT>
-  struct ApplyDoUndoCaptureMove<HashState<State,HashT> >
+  template <class Base, class HashT>
+  struct ApplyDoUndoCaptureMove<HashState<Base,HashT> >
   {
-    template <typename F>
-    static void doUndoCaptureMove(HashState<State,HashT>& s, 
+    typedef HashState<Base,HashT> state_t;
+    template <class ActualState, typename F>
+    static void doUndoCaptureMove(ActualState& realState,
 				  Position from, Position to, Piece p1, int promoteMask, F func){
+#ifdef APPLY_MOVE_DEBUG
+      BOOST_STATIC_ASSERT((boost::is_base_and_derived<state_t,ActualState>::value));
+#endif
+      state_t& s(realState);
+      
       HashT oldHash = s.hash;
       s.modifyHashCaptureMove(from, to, p1, promoteMask);
-      ApplyDoUndoCaptureMove<State>::template doUndoCaptureMove<F>
-	(s, from, to, p1, promoteMask, func);
+      ApplyDoUndoCaptureMove<Base>::template doUndoCaptureMove<ActualState,F>
+	(realState, from, to, p1, promoteMask, func);
       s.hash = oldHash;
     }
   };

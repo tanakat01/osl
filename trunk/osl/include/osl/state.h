@@ -9,8 +9,6 @@
 #include "loki.h"
 #include "handicap.h"
 #include <iosfwd>
-#include <boost/type_traits/function_traits.hpp>
-using namespace boost;
 // Note: no-inline functions are moved into state.tcc
 
 namespace osl{

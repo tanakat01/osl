@@ -219,6 +219,7 @@ namespace osl
 	     ptypeEvalTable.getVal(captured(capturePtypeO)));
     }
   };
+
 } // namespace osl
 
 #endif /* _PIECEEVAL_H */
