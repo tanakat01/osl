@@ -10,7 +10,15 @@ namespace osl
     timeval start, opmove, mymove;
     long mytimeleft, optimeleft;
   public:
-    CsaTime(long timeleft) : mytimeleft(timeleft), optimeleft(timeleft){
+    explicit CsaTime(long timeleft) 
+      : mytimeleft(timeleft), optimeleft(timeleft)
+    {
+      gettimeofday(&start, 0);
+      mymove=opmove=start;
+    }
+    CsaTime(long myTimeLeft, long opTimeLeft) 
+      : mytimeleft(myTimeLeft), optimeleft(opTimeLeft)
+    {
       gettimeofday(&start, 0);
       mymove=opmove=start;
     }
