@@ -21,7 +21,7 @@ void consistencyTest()
   std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
-  for (int i=0;i<(isShortTest ? 100 : 10) && (ifs >> file_name) ; i++)
+  for (int i=0;i<(isShortTest ? 10 : 200) && (ifs >> file_name) ; i++)
   {
     if (file_name == "") 
       break;
@@ -43,6 +43,7 @@ void consistencyTest()
 			   progress.blackProgress());
       CPPUNIT_ASSERT_EQUAL(new_progress.whiteProgress(), 
 			   progress.whiteProgress());
+      CPPUNIT_ASSERT(new_progress.progress16() < 16);
     }
   }
 }
