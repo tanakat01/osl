@@ -80,7 +80,7 @@ GXX=g++
 .deps/%.d: %.cc
 	if [ ! -d `dirname $@` ]; then mkdir -p `dirname $@`; fi; \
 	set -e; $(GXX) -MM $(CXXFLAGS) $< \
-		| sed 's/\($$*\)\.o[ :]*/\1.o $(subst /,\/,$@) : /g' > $@; \
+		| sed 's/^.*\.o[ :]*/$(subst /,\/,$(<:.cc=.o)) $(subst /,\/,$@) : /g' > $@; \
 		  sync; [ -s $@ ] || rm -f $@
 
 -include $(patsubst %.cc,.deps/%.d,$(SRCS))

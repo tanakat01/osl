@@ -50,6 +50,8 @@ namespace osl
     
     static unsigned int indexOf(unsigned int i1, unsigned int i2)
     {
+      assert(i1 < maxPieceIndex);
+      assert(i2 < maxPieceIndex);
       return i1*maxPieceIndex + i2;
     }
     static unsigned int canonicalIndexOf(unsigned int i1, unsigned int i2)
@@ -162,10 +164,8 @@ namespace osl
     {
       return v & (~(ROUND_UP-1)); 
     }
-    int getVal() const
-    { 
-      return roundUp(val);
-    }
+    int getVal() const	{ return roundUp(val); }
+    int getRawVal() const { return val; }
     /**
      * SOMA 相当のコードを書くと重いだろうか
      */
@@ -197,15 +197,11 @@ namespace osl
 	const unsigned int target = 
 	  PiecePairEvalTable::getIndexOfPieceNum(state, i);
 	diff -= piecePairEvalTable.valueOf(target, indexOld);
-	std::cerr << "a-" << target << " " << indexOld << "\n";
 	// 以下は target==indexOld で1回以上(駒台)マッチ
 	diff += piecePairEvalTable.valueOf(target, indexNew);
-	std::cerr << "a+" << target << " " << indexNew << "\n";
       }
       diff -= piecePairEvalTable.valueOf(indexOld, indexNew); // 足しすぎた分
-      std::cerr << "a-" << indexOld << " " << indexNew << "\n";
       diff += piecePairEvalTable.valueOf(indexNew, indexNew);
-      std::cerr << "a+" << indexNew << " " << indexNew << "\n";
       return diff;
     }
     template<class State>

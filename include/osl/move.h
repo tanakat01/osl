@@ -91,7 +91,7 @@ namespace osl{
     return result;
   }
 
-/** 移動後のPtype, i.e., 成る手だった場合成った前 */
+/** 移動後のPtype, i.e., 成る手だった場合成った後 */
   inline PtypeO getPtypeO(Move move){
     const PtypeO result = static_cast<PtypeO>(static_cast<int>(move)>>24);
     move_assert(isValid(result));

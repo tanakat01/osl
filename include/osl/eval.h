@@ -57,13 +57,9 @@ namespace osl{
     void doMove(Move move){ doMoveFun(*this,move);  }
     void undoMove(Move move){ undoMoveFun(*this,move);  }
     bool isConsistent(bool showError=true) const;
-    int getVal() const{
-      return ev.getVal();
-    }
-    int pawnValue() const{
-      return ev.pawnValue();
-    }
-
+    int getVal() const { return ev.getVal(); }
+    int pawnValue() const { return ev.pawnValue(); }
+    const EvalT& getEval() const { return ev; }
     /** 
      * Player P の王に利きがあるかどうか
      * effectState に作るかどうか迷うところ

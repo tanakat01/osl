@@ -66,7 +66,7 @@ SEARCH_OBJS = mtdfTest.o proofDisProofTest.o dualCheckMateSearcherTest.o \
 PPAIR_OBJS = $(patsubst %.o,ppair/%.o,$(PLAIN_PPAIR_OBJS))
 PLAIN_PPAIR_OBJS = pairDifferenceTest.o
 
-OBJS = testAll.o $(BOARD_OBJS) $(SEARCH_OBJS) 
+OBJS = testAll.o $(BOARD_OBJS) $(SEARCH_OBJS) $(PPAIR_OBJS)
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
 # by kaneko@graco.c.u-tokyo.ac.jp
@@ -75,9 +75,9 @@ SRCS = $(patsubst %.o,%.cc,$(OBJS))
 GXX=g++
 
 .deps/%.d: %.cc
-	if [ ! -d .deps ]; then mkdir .deps; fi; \
+	if [ ! -d `dirname $@` ]; then mkdir -p `dirname $@`; fi; \
 	set -e; $(GXX) -MM $(CXXFLAGS) $< \
-		| sed 's/\($$*\)\.o[ :]*/\1.o $(subst /,\/,$@) : /g' > $@; \
+		| sed 's/^.*\.o[ :]*/$(subst /,\/,$(<:.cc=.o)) $(subst /,\/,$@) : /g' > $@; \
 		  sync; [ -s $@ ] || rm -f $@ 
 # [ -s $@ ] || rm -f $@ を使うとたまに(タイミングの関係で?)無限ループになる
 
