@@ -325,7 +325,7 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
 {
 #if 0
   // 従来の取り合い
-  const int cur_val = ev.getVal();
+  const int cur_val = ev.value();
   return cur_val;
 #endif
 
@@ -618,7 +618,7 @@ examineTakeBack(const MoveVector& moves,
 
     eval_t new_ev = ev;
     ApplyMoveOfTurn::doMove(new_ev, state, *p);
-    if (! EvalTraits<P>::notLessThan(new_ev.getVal(), cur_val))
+    if (! EvalTraits<P>::notLessThan(new_ev.value(), cur_val))
       continue;
 
     int result;
@@ -661,7 +661,7 @@ examineTakeBack2(const MoveVector& moves,
 
     eval_t new_ev = ev;
     ApplyMoveOfTurn::doMove(new_ev, state, *p);
-    if (! EvalTraits<P>::betterThan(new_ev.getVal(), best_value))
+    if (! EvalTraits<P>::betterThan(new_ev.value(), best_value))
       continue;
 
     const int beta = EvalTraits<P>::notLessThan(threat1, beta2) ? beta2 : beta1;
@@ -730,7 +730,7 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
       }
       else if (p->ptype() == KING)
       {
-	cur_val = ev.getVal();	// KFEND 流: 逃げる場所があれば良しとする
+	cur_val = ev.value();	// KFEND 流: 逃げる場所があれば良しとする
       }
       else 
       {
@@ -750,7 +750,7 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
 	  }
 	  else
 	  {
-	    cur_val = ev.getVal(); // 自分の利きが充分なら良いとする
+	    cur_val = ev.value(); // 自分の利きが充分なら良いとする
 	  }
 	}
 	else
@@ -759,14 +759,14 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
 	  if (attack_count > defense_count-1)
 	    moves.push_back(*p);
 	  else
-	    cur_val = ev.getVal(); // 自分の利きが充分なら良いとする
+	    cur_val = ev.value(); // 自分の利きが充分なら良いとする
 	}
       }
     }
   }
   else
   {
-    cur_val = ev.getVal();
+    cur_val = ev.value();
     if (EvalTraits<P>::notLessThan(cur_val, beta)) // generate の省略
       return cur_val;
     generateCaptureMoves<P>(last_move_piece, moves);
@@ -810,7 +810,7 @@ int osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 staticValueWithThreat(eval_t ev, int alpha)
 {
   assert(! EffectUtil::isKingInCheck(P, state));
-  const int static_value = ev.getVal();
+  const int static_value = ev.value();
   if (EvalTraits<P>::notLessThan(alpha, static_value))
     return static_value;
   const Player O = PlayerTraits<P>::opponent;

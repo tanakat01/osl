@@ -17,7 +17,7 @@ NearKing24::init(const NumEffectState& state, const Player defender)
 {
   this->defender = defender;
   PieceEval eval(state);
-  material_balance = eval.getVal();
+  material_balance = eval.value();
   if (defender == BLACK)
     material_balance = -material_balance;
   set_stands(state);

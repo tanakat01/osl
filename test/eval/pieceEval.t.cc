@@ -43,7 +43,7 @@ extern bool isShortTest;
 
 void PieceEvalTest::testCannotTake()
 {
-  CPPUNIT_ASSERT_EQUAL(0, Ptype_Eval_Table.getVal(PTYPE_EMPTY));
+  CPPUNIT_ASSERT_EQUAL(0, Ptype_Eval_Table.value(PTYPE_EMPTY));
   NumEffectState state(CsaString(
 			 "P1 *  *  *  *  *  *  *  *  * \n"
 			 "P2 *  * +RY-KI-OU *  *  *  * \n"
@@ -377,7 +377,7 @@ static void testIsEvalValueConsistent(std::string const& fileName){
     const Move move=moves[i];
     const int valWithMove = pb.computeValWithMove(state.getTurn(), state, move);
     const int valWithMoveMulti
-      = pb.getVal() 
+      = pb.value() 
       + PieceEval::computeDiffAfterMoveMulti(state.getTurn(), state, move);
     ApplyMoveOfTurn::doMove(pb, state, move);
     ApplyMoveOfTurn::doMove(state, move);

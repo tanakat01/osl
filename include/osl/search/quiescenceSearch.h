@@ -127,7 +127,7 @@ namespace osl
       template <Player P>
       int search(NullWindow window, eval_t ev, Move last_move)
       {
-	const int pawn_value = eval_t::getCaptureVal(newPtypeO(alt(P),PAWN));
+	const int pawn_value = eval_t::captureValue(newPtypeO(alt(P),PAWN));
 	const int alpha = EvalTraits<P>::max
 	  (base_t::winValue(alt(P)), 
 	   window.beta() - eval::delta(P) - pawn_value/4);

@@ -22,7 +22,7 @@ namespace osl
       template <Player P>
       void doAction(Piece cur, Position)
       {
-	const int curValue = eval::Ptype_Eval_Table.getVal(cur.ptype());
+	const int curValue = eval::Ptype_Eval_Table.value(cur.ptype());
 	if (curValue < value)
 	{
 	  result = cur;

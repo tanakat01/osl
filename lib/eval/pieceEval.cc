@@ -31,16 +31,16 @@ osl::PieceEval::PieceEval(const SimpleState& state)
   for (int num=0;num<Piece::SIZE;num++) {
     if (state.standMask(BLACK).test(num))
     {
-      ret+=Ptype_Eval_Table.getVal(newPtypeO(BLACK,Piece_Table.getPtypeOf(num)));
+      ret+=Ptype_Eval_Table.value(newPtypeO(BLACK,Piece_Table.getPtypeOf(num)));
     }
     else if (state.standMask(WHITE).test(num))
     {
-      ret+=Ptype_Eval_Table.getVal(newPtypeO(WHITE,Piece_Table.getPtypeOf(num)));
+      ret+=Ptype_Eval_Table.value(newPtypeO(WHITE,Piece_Table.getPtypeOf(num)));
     }
     else{
       assert(state.isOnBoard(num));
       Piece p=state.getPieceOf(num);
-      ret+=Ptype_Eval_Table.getVal(p.ptypeO());
+      ret+=Ptype_Eval_Table.value(p.ptypeO());
     }
   }
   val=ret;
@@ -84,8 +84,8 @@ void osl::eval::PtypeEvalTable::init()
     PtypeO basicPtypeO=unpromote(ptypeO);
 #if 1
     /* BUG:: don't use Ptype_Eval_Table in initializing Ptype_Eval_Table */
-    promoteVal[i-PTYPEO_MIN]=Ptype_Eval_Table.getVal(ptypeO)-
-      Ptype_Eval_Table.getVal(basicPtypeO);
+    promoteVal[i-PTYPEO_MIN]=Ptype_Eval_Table.value(ptypeO)-
+      Ptype_Eval_Table.value(basicPtypeO);
 #endif
   }
   // EMPTY¤Îcapture
@@ -96,8 +96,8 @@ void osl::eval::PtypeEvalTable::init()
     if(isPiece(ptypeO))
 #if 1
       /* BUG:: don't use Ptype_Eval_Table in initializing Ptype_Eval_Table */
-      captureVal[i-PTYPEO_MIN]=Ptype_Eval_Table.getVal(captured(ptypeO))-
-	Ptype_Eval_Table.getVal(ptypeO);
+      captureVal[i-PTYPEO_MIN]=Ptype_Eval_Table.value(captured(ptypeO))-
+	Ptype_Eval_Table.value(ptypeO);
 #endif
     else
       captureVal[i-PTYPEO_MIN]=0;

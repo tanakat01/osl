@@ -9,6 +9,7 @@
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/container/moveLogProbVector.h"
 #include "osl/container/moveStack.h"
+#include "osl/eval/concept.h"
 #include "osl/misc/real_time.h"
 
 namespace osl
@@ -36,10 +37,12 @@ namespace osl
     class MTDF 
       : public SearchBase<Eval,MoveGenerator,Table,Recorder,Probabilities>
     {
+      BOOST_CLASS_REQUIRE(Eval, osl::eval, Concept);
       typedef SearchBase<Eval,MoveGenerator,Table,Recorder,Probabilities> base_t;
     public:
       typedef MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities> mtdf_t;
       typedef NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities> tester_t;
+      typedef typename base_t::eval_t eval_t;
       typedef misc::RealTime RealTime;
     private:
       HashEffectState state;

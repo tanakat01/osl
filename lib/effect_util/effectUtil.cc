@@ -48,7 +48,7 @@ struct osl::effect_util::EffectUtil::SelectMostValuable
     {
       const Ptype ptype = cur.ptype();
       const int curValue 
-	= eval::Ptype_Eval_Table.getCaptureVal(newPtypeO(WHITE,ptype));
+	= eval::Ptype_Eval_Table.captureValue(newPtypeO(WHITE,ptype));
       assert(curValue > 0);
       if ((ptype != KING) && (curValue > resultValue))
       {
@@ -95,7 +95,7 @@ struct osl::effect_util::EffectUtil::SelectMostValuableN
     {
       const Ptype ptype = cur.ptype();
       const int curValue
-	= eval::Ptype_Eval_Table.getCaptureVal(newPtypeO(WHITE,ptype));
+	= eval::Ptype_Eval_Table.captureValue(newPtypeO(WHITE,ptype));
       assert(curValue > 0);
       if (ptype == KING)
 	return;

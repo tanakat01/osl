@@ -9,6 +9,7 @@
 #include "osl/search/killerMoveTable.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/eval/evalTraits.h"
+#include "osl/eval/concept.h"
 #include "osl/state/hashEffectState.h"
 
 namespace osl
@@ -49,6 +50,7 @@ namespace osl
     class SearchFramework
       : public SearchBase<Eval,MoveGenerator,Table,Recorder,Probabilities>
     {
+      BOOST_CLASS_REQUIRE(Eval, osl::eval, Concept);
       typedef SearchBase<Eval,MoveGenerator,Table,Recorder,Probabilities> base_t;
     public:
       typedef Eval eval_t;

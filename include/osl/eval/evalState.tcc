@@ -95,11 +95,11 @@ namespace eval
   {
     if (!State::isConsistent(showError)) 
       return false;
-    if (getVal() != EvalT(*this).getVal())
+    if (getVal() != EvalT(*this).value())
     {
       if (showError) 
-	std::cerr << "eval mismatch " << ev.getVal() <<
-	  " != " << EvalT(*this).getVal() << std::endl <<
+	std::cerr << "eval mismatch " << ev.value() <<
+	  " != " << EvalT(*this).value() << std::endl <<
 	  *this << std::endl;
       return false;
     }

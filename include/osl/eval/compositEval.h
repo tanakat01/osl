@@ -35,9 +35,9 @@ namespace osl
       return result;
     }
     int getProgress() const { return progress.progress(); }
-    int getVal() const
+    int value() const
     {
-      return composeValue(pieceEv.getVal(), pairEv.getVal(), 
+      return composeValue(pieceEv.value(), pairEv.value(), 
 			  getProgress()); 
     }
     /** 歩1枚の価値 MTDF が使う */
@@ -106,16 +106,10 @@ namespace osl
 			  PiecePairEval::minusInfty<P>(),
 			  progressMax);
     }
-    static bool isEvalValueConsistent(int v)
-    {
-      return ((v % 2) == 0)
-	&& EvalTraits<BLACK>::betterThan(v, minusInfty<BLACK>())
-	&& EvalTraits<WHITE>::betterThan(v, minusInfty<WHITE>());
-    }
 
-    static int getCaptureVal(PtypeO ptypeO)
+    static int captureValue(PtypeO ptypeO)
     {
-      return composeValue(PieceEval::getCaptureVal(ptypeO), 0, progressMax);
+      return composeValue(PieceEval::captureValue(ptypeO), 0, progressMax);
     }
   };
 

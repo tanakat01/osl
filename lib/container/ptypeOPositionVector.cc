@@ -11,8 +11,8 @@ namespace osl
     {
       const Ptype ptypel=unpromote(getPtype(l.first));
       const Ptype ptyper=unpromote(getPtype(r.first));
-      const int vall = eval::Ptype_Eval_Table.getVal(ptypel);
-      const int valr = eval::Ptype_Eval_Table.getVal(ptyper);
+      const int vall = eval::Ptype_Eval_Table.value(ptypel);
+      const int valr = eval::Ptype_Eval_Table.value(ptyper);
       if (vall != valr)
 	return vall < valr;
       return l.second.uintValue() < r.second.uintValue();

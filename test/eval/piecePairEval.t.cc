@@ -119,19 +119,19 @@ void PiecePairEvalTest::testForEachRelation()
 void PiecePairEvalTest::testEval()
 {
   PawnMaskState state(HIRATE);
-  const int start_value = PiecePairEval(state).getVal();
+  const int start_value = PiecePairEval(state).value();
   int value1, value12, value2;
   const Move m1 = Move(Position(7,7),Position(7,6),PAWN,PTYPE_EMPTY,false,BLACK);
   {
     DoUndoMoveLock lock1(state, m1);
     CPPUNIT_ASSERT(state.isConsistent());
 
-    value1 = PiecePairEval(state).getVal();
+    value1 = PiecePairEval(state).value();
     const Move m12 = Move(Position(3,3),Position(3,4),PAWN,PTYPE_EMPTY,false,WHITE);
     {
       DoUndoMoveLock lock12(state, m12);
       CPPUNIT_ASSERT(state.isConsistent());
-      value12 = PiecePairEval(state).getVal();
+      value12 = PiecePairEval(state).value();
       if (! isShortTest)
 	std::cerr << "76FU34FU " << start_value 
 		  << " ==> " << value1 
@@ -146,7 +146,7 @@ void PiecePairEvalTest::testEval()
   {
     DoUndoMoveLock lock2(state, m2);
     CPPUNIT_ASSERT(state.isConsistent());
-    value2 = PiecePairEval(state).getVal();
+    value2 = PiecePairEval(state).value();
     if (! isShortTest)
       std::cerr << "26FU " << start_value << " ==> " << value2 << "\n";
   } //  state.undoMove(m2);
@@ -156,7 +156,7 @@ void PiecePairEvalTest::testEval()
   {
     DoUndoMoveLock lock2(state, m3);
     CPPUNIT_ASSERT(state.isConsistent());
-    const int value3 = PiecePairEval(state).getVal();
+    const int value3 = PiecePairEval(state).value();
     if (! isShortTest)
       std::cerr << "86FU " << start_value << " ==> " << value3 << "\n";
 
@@ -182,7 +182,7 @@ void PiecePairEvalTest::testEval()
     "P-00AL\n"
     "+\n").getInitialState();
   PiecePairEval eval(state);
-  std::cerr << "value is " << eval.getVal() << "\n";
+  std::cerr << "value is " << eval.value() << "\n";
 
   state=CsaString(
     "P1-KY-KE-GI-KI *  * -HI-KE-KY\n"
@@ -199,7 +199,7 @@ void PiecePairEvalTest::testEval()
     "P+00KI\n"
     "+\n").getInitialState();
   PiecePairEval eval2(state);
-  std::cerr << "value is " << eval2.getVal() << "\n";
+  std::cerr << "value is " << eval2.value() << "\n";
 #endif
 }
 

@@ -10,8 +10,8 @@ namespace osl
     bool operator()(Piece p0,Piece p1){
       const Ptype ptype0=unpromote(p0.ptype());
       const Ptype ptype1=unpromote(p1.ptype());
-      return (eval::Ptype_Eval_Table.getVal(ptype0)
-	      < eval::Ptype_Eval_Table.getVal(ptype1));
+      return (eval::Ptype_Eval_Table.value(ptype0)
+	      < eval::Ptype_Eval_Table.value(ptype1));
     }
   };
 } // namespace osl

@@ -168,8 +168,9 @@ namespace osl
       {
 	return v & (~(ROUND_UP-1)); 
       }
-      int getVal() const	{ return roundUp(val); }
-      int getRawVal() const { return val; }
+      int value() const	{ return roundUp(val); }
+      int rawValue() const { return val; }
+#if 0
       /**
        * TODO: SOMA 相当のコードを書くと重いだろうか?
        */
@@ -182,8 +183,9 @@ namespace osl
       template<class State,Player P>
       int computeValWithTakeBack(const State&, Position) const
       {
-	return getVal();
+	return value();
       }
+#endif
       /**
        * 駒が indexOld から indexNew に動いたときの値の差分
        * @param state 動く前の局面
@@ -267,16 +269,9 @@ namespace osl
       }
 
       /** 歩1枚の価値 MTDF が使う */
-      int pawnValue() const
+      static int pawnValue()
       {
 	return 100; // ??
-      }
-
-      static bool isEvalValueConsistent(int v)
-      {
-	return ((v % 2) == 0)
-	  && EvalTraits<BLACK>::betterThan(v, minusInfty<BLACK>())
-	  && EvalTraits<WHITE>::betterThan(v, minusInfty<WHITE>());
       }
     };
   } // namespace eval
