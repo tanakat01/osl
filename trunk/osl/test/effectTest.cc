@@ -1,9 +1,13 @@
 #include "osl/applyMove.h"
-#include "osl/numEffectState.h"
 #include "osl/record.h"
 #include "osl/csa.h"
 #include "osl/csaString.h"
-#include "osl/perfmon.h"
+#if 1
+#include "osl/numEffectState.h"
+typedef NumEffectState state_t;
+#else
+
+#endif
 #include <iomanip>
 #include <fstream>
 #include <vector>
@@ -13,10 +17,8 @@
 
 class effectTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE( effectTest );
-  CPPUNIT_TEST( testShow );
   CPPUNIT_TEST( testMove );
   CPPUNIT_TEST( testCsaFiles );
-  CPPUNIT_TEST( testSpeed );
   CPPUNIT_TEST( testSortedEffect );
   CPPUNIT_TEST( testHasEffectDir );
   CPPUNIT_TEST( testKingCanBeCaptured );
@@ -25,10 +27,8 @@ class effectTest : public CppUnit::TestFixture {
   osl::BitSimpleState state;
  public:
   effectTest();
-  void testShow();
-  void testCsaFiles();
   void testMove();
-  void testSpeed();
+  void testCsaFiles();
   void testSortedEffect();
   void testHasEffectDir();
   void testKingCanBeCaptured();
@@ -65,72 +65,46 @@ effectTest::effectTest(){
   //std::cout << r;
 }
 
-void effectTest::testShow(){
-#if 0
-  std::cout << "ptypeOToDirMask= " << std::endl;
-  std::cout << ptypeOToDirMask;
-  for(int i=PTYPEO_MIN;i<=PTYPEO_MAX;i++){
-    PtypeO ptypeO=static_cast<PtypeO>(i);
-    std::cout << ptypeO << ",0x" << std::setbase(16) <<
-      ptypeOToEffectPass.getEffectPass(ptypeO) << std::setbase(10) << std::endl;
-  }
-#endif
-}
 
 
 void effectTest::testMove(){
-#if 0
   NumEffectState eState(state);
   std::cout << eState;
-  RotEager<BitSimpleState> r(state);
-  std::cout << state;
-  std::cout << r;
   // まずは，simple moveを
   // 先手玉を動かす
   eState.doSimpleMove(newPosition(8,9),newPosition(9,8),0);
   eState.setTurn(alt(eState.getTurn()));
-  std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
 
   // knightをpromote
   eState.doSimpleMove(newPosition(9,6),newPosition(8,8),0x80000);
   eState.setTurn(alt(eState.getTurn()));
-  std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
 
   // goldをput
   eState.doPutMove(newPosition(8,9),GOLD);
   eState.setTurn(alt(eState.getTurn()));
-  std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
 
   // knightでGOLDを取る
   eState.doCaptureMove(newPosition(8,8),newPosition(8,9),eState.getPieceAt(newPosition(8,9)),0);
   eState.setTurn(alt(eState.getTurn()));
-  std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
 
   eState.setTurn(alt(eState.getTurn()));
   eState.undoCaptureMove(newPosition(8,8),newPosition(8,9),GOLD,0);
-  std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
-
-
 
   eState.setTurn(alt(eState.getTurn()));
   eState.undoPutMove(newPosition(8,9),GOLD);
-  std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
   eState.setTurn(alt(eState.getTurn()));
 
   eState.undoSimpleMove(newPosition(9,6),newPosition(8,8),0x80000);
-  std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
   eState.setTurn(alt(eState.getTurn()));
   eState.undoSimpleMove(newPosition(8,9),newPosition(8,8),0);
-  std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
-#endif
 }
 
 #if 0
@@ -175,7 +149,6 @@ void effectTest::testCsaFiles(){
 
 template<class State>
 static void timeMoves(char *msg, State& state,const std::vector<osl::Move>& moves){
-  clock_start();
   for(unsigned int i=0;i<moves.size();i++){
     Move move=moves[i];
     state.doMove(move);
@@ -184,156 +157,8 @@ static void timeMoves(char *msg, State& state,const std::vector<osl::Move>& move
     Move move=moves[i];
     state.undoMove(move);
   }
-  clock_stop(msg,moves.size());
 }
 
-#if 0
-template<class State>
-static void timeMovesRecSub(State& state,const std::vector<osl::Move>& moves,int index,int limit){
-  //  if(index>=limit) return;
-  if(index>=20) return;
-  Move move=moves[index];
-  state.doMove(move);
-  timeMovesRecSub(state,moves,index+1,limit);
-  state.undoMove(move);
-}
-
-template<class State>
-static void timeMovesRec(char *msg, State& state,const std::vector<osl::Move>& moves){
-  clock_start();
-  timeMovesRecSub(state,moves,0,moves.size());
-  //  clock_stop(msg,moves.size());
-  clock_stop(msg,20);
-}
-#endif
-template<class State>
-static void timeMovesRecSub(State& state,const std::vector<osl::Move>& moves,int index,int limit){
-  //  if(index>=limit) return;
-  if(index>=20) return;
-  Move move=moves[index];
-  state.doMove(move);
-  timeMovesRecSub(state,moves,index+1,limit);
-  state.undoMove(move);
-}
-
-template<class State>
-static void timeMovesRec(char *msg, State& state,const std::vector<osl::Move>& moves){
-  clock_start();
-  timeMovesRecSub(state,moves,0,moves.size());
-  //  clock_stop(msg,moves.size());
-  clock_stop(msg,20);
-}
-
-
-template<class State>
-static void timeMovesTrailRecSub(State& state,const std::vector<osl::Move>& moves,int index,int limit){
-  //  if(index>=limit) return;
-  if(index>=10) return;
-  Move move=moves[index];
-  //  BitSimpleState::TrailType tr0;
-  //  EffectState<BitSimpleState,NullBoardEffect>::TrailType tr1; 
-  //  BoardTrailState::TrailType tr2; 
-  //  typename State::TrailType tr3;
-  typename State::TrailPtr p=state.getPtr(); 
-  state.doMove(move);
-  timeMovesTrailRecSub(state,moves,index+1,limit);
-  state.unwind(p);
-}
-
-template<class State>
-static void timeMovesTrailRec(char *msg, State& state,const std::vector<osl::Move>& moves){
-  clock_start();
-  timeMovesTrailRecSub(state,moves,0,moves.size());
-  //  clock_stop(msg,moves.size());
-  clock_stop(msg,10);
-}
-
-template<class State>
-static void timeMovesEffect(char *msg, State& state,const std::vector<osl::Move>& moves){
-  int count=0;
-  clock_start();
-  for(unsigned int i=0;i<moves.size();i++){
-    Move move=moves[i];
-    state.doMove(move);
-    if(state.hasEffectBy(alt(state.getTurn()),getPosition(state.getPieceOf(KingTraits<BLACK>::index+playerToIndex(state.getTurn()))))) count++;
-    // 次に王が取られる -> 違法手
-  }
-  for(int i=static_cast<int>(moves.size()-1);i>=0;i--){
-    Move move=moves[i];
-    state.undoMove(move);
-    //    if(state.hasEffectBy(alt(state.getTurn()),getPosition(state.getPieceOf(KingTraits<BLACK>::index+playerToIndex(state.getTurn()))))) count++;
-  }
-  clock_stop(msg,moves.size());
-  std::cout << count << std::endl;
-}
-
-
-#if 0
-static void testFileSpeed(const std::string& fileName){
-  std::cout << "testSpeed(" << fileName << ")" << std::endl;
-  Record rec=CsaFile(fileName).getRecord();
-  BitSimpleState state=rec.getInitialState();
-  std::vector<osl::Move> moves=rec.getMoves();
-
-  PieceEffectState pState(state);
-  //  PieceEffectState pState(state);
-  timeMoves<PieceEffectState>("PieceEffectState",pState,moves);
-
-  BoardEffectState bState(state);
-  timeMoves<BoardEffectState>("BoardEffectState",bState,moves);
-
-  timeMovesRec<BoardEffectState>("BoardEffectStateRec",bState,moves);
-
-  BitTrailState bts(state);
-  BitTrailState bts1(state);
-  BoardTrailState btState(bts1);
-  timeMovesTrailRec<BoardTrailState>("BoardTrailStateRec",btState,moves);
-  timeMovesTrailRec<BitTrailState>("BitTrailStateRec",bts,moves);
-
-
-
-  NumEffectState eState(state);
-  timeMoves<NumEffectState>("NumEffectState",eState,moves);
-
-  RotEffectState rState(state);
-  timeMoves<RotEffectState>("RotEffectState",rState,moves);
-
-  EagerEffectState reState(state);
-  timeMoves<EagerEffectState>("EagerEffectState",reState,moves);
-
-  //  RotEffectState1 rState1(state);
-  //  timeMoves<RotEffectState1>("RotEffectState1",rState1,moves);
-
-#if 0
-  long long dummy[81];
-  long long dummy1[81];
-  clock_start();
-  for(unsigned int i=0;i<moves.size();i++){
-    Move move=moves[i];
-    eState.doMove(move);
-    for(int j=0;j<81;j++){
-      dummy[j]=dummy1[j];
-    }
-  }
-  for(int i=static_cast<int>(moves.size()-1);i>=0;i--){
-    Move move=moves[i];
-    eState.undoMove(move);
-  }
-  clock_stop("dummy",moves.size()*2);
-#endif
-
-  //  timeMoves<BitSimpleState>("BitSimpleState",state,moves);
-
-  timeMovesEffect<PieceEffectState>("PieceEffectState(effect)",pState,moves);
-  timeMovesEffect<BoardEffectState>("BoardEffectState(effect)",bState,moves);
-  timeMovesEffect<NumEffectState>("NumEffectState(effect)",eState,moves);
-  //  timeMovesEffect<BitSimpleState>("BitSimpleState(effect)",state,moves);
-  timeMovesEffect<RotEffectState>("RotEffectState(effect)",rState,moves);
-  timeMovesEffect<EagerEffectState>("EagerEffectState(effect)",reState,moves);
-  //  timeMovesEffect<RotEffectState1>("RotEffectState1(effect)",rState1,moves);
-
-}
-#endif
 
 class MyAction{
   std::vector<Piece> pieces;
@@ -355,7 +180,6 @@ std::ostream& operator<<(std::ostream& os,MyAction const& a){
   
 void effectTest::testSortedEffect()
 {
-#if 0
   NumEffectState nState(state);
   MyAction action;
   nState.forSortedEffect<NumEffectState,BLACK,MyAction>( newPosition(3,7) , action);
@@ -369,18 +193,6 @@ void effectTest::testSortedEffect()
 		  (pieces[1] == nState.getPieceAt(newPosition(4,8))&&
 		   pieces[2] == nState.getPieceAt(newPosition(3,8))));
   CPPUNIT_ASSERT( pieces[3] == nState.getPieceAt(newPosition(5,9)));
-#endif
-}
-
-void effectTest::testSpeed(){
-#if 0
-  std::ifstream ifs("./kifdat/FILES");
-  std::string fileName;
-  while(ifs >> fileName){
-    if(fileName == "") break;
-    testFileSpeed("./kifdat/" + fileName);
-  }
-#endif
 }
 
 void effectTest::testHasEffectDir(){

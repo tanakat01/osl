@@ -1,7 +1,18 @@
-#include "playerTest.h"
 #include "osl/player.h"
 #include <iostream>
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
 using namespace osl;
+
+class playerTest : public CppUnit::TestFixture {
+  CPPUNIT_TEST_SUITE( playerTest );
+  CPPUNIT_TEST( testAlt );
+  CPPUNIT_TEST( testShow );
+  CPPUNIT_TEST_SUITE_END();
+ public:
+  void testAlt();
+  void testShow();
+};
 
 CPPUNIT_TEST_SUITE_REGISTRATION(playerTest);
 
