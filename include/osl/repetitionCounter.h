@@ -55,7 +55,7 @@ namespace osl
       return Sennichite::DRAW();
     }    
     unsigned int countRepetition(const HashKey&) const;
-    list_t getRepetitions(const HashKey&) const;
+    const list_t getRepetitions(const HashKey&) const;
     void printMatches(const HashKey& key) const;
     /**
      * key の手を最後に登録した指手番号.

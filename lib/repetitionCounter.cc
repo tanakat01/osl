@@ -155,7 +155,7 @@ countRepetition(const HashKey& key) const
   return p->second.size();
 }
 
-list_t osl::RepetitionCounter::
+const list_t osl::RepetitionCounter::
 getRepetitions(const HashKey& key) const
 {
   Table::const_iterator p=table->find(key);
