@@ -6,8 +6,8 @@
 #include <iostream>
 
 osl::checkmate::
-TreeTraverser::TreeTraverser(TreeWriter& w, bool p)
-  : writer(w), isProof(p)
+TreeTraverser::TreeTraverser(TreeWriter& w, bool p, bool partial)
+  : writer(w), isProof(p), isPartialStack(partial)
 {
 }
 
@@ -85,15 +85,15 @@ TreeTraverser::traverseOrNode(Move m, const CheckHashRecord *record,
   }
   if (traverseAndNodeList(record, path, record->moves))
     return;
-  std::cerr << "corrupt (dis)proof tree\n";
   if ((! isProof) && record->isLoopDetection(path))
   {
-    // 反証した時には p->record->isVisited だったと思われる
+    if (isPartialStack)
+      return; // 反証した時には p->record->isVisited だったと思われる
 #ifdef CHECKMATE_DEBUG
     std::cerr << "maybe stack inspection problem in or-node\n";
 #endif
-    return;
   }
+  std::cerr << "corrupt (dis)proof tree\n";
   throw CorruptCheckTable(record, "best move not fond in or-node");
 }
 
@@ -123,15 +123,19 @@ TreeTraverser::traverseOrNodeList(const CheckHashRecord *record,
     }
 
     if ((! isProof) && record->isLoopDetection(path)
-	&& (! p->isLoopDetection(path)))
+	&& (! p->isLoopDetection(path))
+	&& (! isCheckmateFail(p->record->proofDisProof)))
     {
-      // 反証した時には p->record->isVisited だったと思われる
+      if (checkAnalyzeStack.find(p->record) != checkAnalyzeStack.end())
+	return;
+      if (isPartialStack)
+	return; // 反証した時には p->record->isVisited だったと思われる
 #ifdef CHECKMATE_DEBUG
       std::cerr << "stack inspection problem in and-node?\n";
 #endif
       writer.showMove(*p);
       writer.writeln("possible BUG\n");
-      continue;
+      throw CorruptCheckTable(record, "loop detection not confirmed in and-node");
     }
 
     writer.showMove(*p);

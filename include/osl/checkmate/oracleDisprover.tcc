@@ -80,7 +80,7 @@ proofNoCheckmate(State& state, const PathEncoding& rootPath,
   try
   {
     CheckTableAnalyzer analyzer;
-    analyzer.proofTreeSize(oracle.guide, oracle.path, false);
+    analyzer.proofTreeSize(oracle.guide, oracle.path, false, true);
   }
   catch(...)
   {
@@ -127,7 +127,7 @@ proofEscape(State& state, const PathEncoding& rootPath,
   try
   {
     CheckTableAnalyzer analyzer;
-    analyzer.proofTreeSize(oracle.guide, oracle.path, true);
+    analyzer.proofTreeSize(oracle.guide, oracle.path, true, true);
   }
   catch(...)
   {
