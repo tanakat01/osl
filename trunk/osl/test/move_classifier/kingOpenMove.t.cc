@@ -56,6 +56,26 @@ void KingOpenMoveTest::testIsKingOpenMove(){
     // 開き王手
     CPPUNIT_ASSERT((KingOpenMove<WHITE>::isMember(state,PAWN,Position(4,1),Position(4,2))));
   }
+  {
+    // 
+    SimpleState state=CsaString(
+"P1+NY+RY *  *  * -FU-OU-KE-KY\n"
+"P2 *  *  *  *  *  * -KI *  *\n"
+"P3 * -FU *  *  * +GI-KI-FU-FU\n"
+"P4 * +FU * -FU *  *  *  *  *\n"
+"P5 *  * -KE * +FU-KA * +FU *\n"
+"P6+KE * +FU+FU+GI *  *  * +FU\n"
+"P7 *  * -UM *  *  *  *  *  *\n"
+"P8 *  *  *  *  *  *  *  *  * \n"
+"P9 * +OU * -GI *  *  *  * -NG\n"
+"P+00HI00KI00KE00KY00FU00FU00FU00FU00FU\n"
+"P-00KI00KY00FU00FU\n"
+"P-00AL\n"
+"+\n"
+).getInitialState();
+    // 開き王手ではない
+    CPPUNIT_ASSERT(!(KingOpenMove<BLACK>::isMember(state,SILVER,Position(5,6),Position(6,7))));
+  }
 }
 template<typename State> 
 static bool isKingOpenMove(State& state,Move move){
