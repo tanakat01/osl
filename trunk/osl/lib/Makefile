@@ -39,7 +39,7 @@ endif
 
 CXXFLAGS = -DOSL_HOME=\"`pwd`/..\" $(CXXOPTFLAGS) $(OTHERFLAGS) $(PROF) $(INCLUDES)
 
-all : libosl.a
+all : phony-mkdir libosl.a
 
 OBJS = 	generateOpenMoves.o generateAddEffectMoves.o generateDropMoves.o \
 	generateAllMoves.o generateEscapeMoves.o \
@@ -95,11 +95,12 @@ SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
 -include $(patsubst %.cc,.deps/%.d,$(SRCS))
 
+phony-mkdir:
+	-mkdir record search checkmate category stat ppair
 libosl.a : $(OBJS)
 	-rm $@
 	$(ARC) $@ $(OBJS)
 	-$(RANLIB) $@
-
 
 clean: 
 	-rm -f core *.o $(OBJS) $(PROGNAME) nohup.out
