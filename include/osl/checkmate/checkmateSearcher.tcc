@@ -262,7 +262,7 @@ selectBestAttackMove(CheckHashRecord *record,
   }
   // (分母が)いい加減な平均
   const unsigned int proofAverage = 
-    std::max(1u, sumProofs / (record->moves.size()+1)); // guard against div by 0 
+    std::max((size_t)1u, sumProofs / (record->moves.size()+1)); // guard against div by 0 
   return proofAverage;
 }
 
@@ -606,7 +606,7 @@ selectBestDefenseMove(CheckHashRecord *record,
   }
 
   const unsigned int disProofAverage
-    = std::max(1u, sumDisProofs / (record->moves.size() +1)); // guard against div by 0 
+    = std::max((size_t)1u, sumDisProofs / (record->moves.size() +1)); // guard against div by 0 
   return disProofAverage;
 }
 
