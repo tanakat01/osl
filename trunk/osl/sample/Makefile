@@ -51,9 +51,10 @@ PERFORMANCE_SRCS = generatorPerf.cc checkHashPerf.cc isCheckPerf.cc
 # commented out because their compilation take very long time: checkMovePerf.cc simpleMovePerf.cc
 DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc printPtypeO.cc
 SRCS = generatorstat.cc checkstat.cc quiescencestat.cc \
-	pairstat.cc pairedit.cc pairdiff.cc \
+	pairstat.cc pairedit.cc pairdiff.cc showRecord.cc\
 	$(patsubst %.cc,performance/%.cc,$(PERFORMANCE_SRCS)) \
-	$(patsubst %.cc,debug/%.cc,$(DEBUG_SRCS)) 
+	$(patsubst %.cc,debug/%.cc,$(DEBUG_SRCS))
+
 
 PROGRAMS = $(SRCS:.cc=)
 CC = $(CXX)
