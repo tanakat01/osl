@@ -63,6 +63,7 @@ visit(const HashKey& key, int limit,
   else
   {
     showNodeQuiescence(key.isPlayerOfTurn(BLACK), record, limit);
+#if 0
     const QuiescenceRecord& qrecord = record->qrecord;
     for (size_t i=0; i<qrecord.moves.size(); ++i)
     {
@@ -72,6 +73,7 @@ visit(const HashKey& key, int limit,
       const HashKey newKey = key.newHashWithMove(move);
       visitQuiescence(newKey, limit, record, move);
     }
+#endif
   }
 }
 
@@ -97,6 +99,13 @@ visitQuiescence(const HashKey& key, int id,
     const HashKey newKey = key.newHashWithMove(move);
     visitQuiescence(newKey, i, record, move);
   }
+}
+
+void osl::search::analyzer::DotAnalyzer::
+analyzeQuiescence(const HashKey& root) const
+{
+  MoveLogProb dummy;
+  visit(root, 0, 0, dummy);
 }
 
 void osl::search::analyzer::DotAnalyzer::

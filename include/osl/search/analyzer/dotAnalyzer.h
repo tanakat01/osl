@@ -40,6 +40,7 @@ namespace osl
 	 * root から limit までの手をグラフ化
 	 */
 	void analyze(const HashKey& root, int limit=100) const;
+	void analyzeQuiescence(const HashKey& root) const;
 	/**
 	 * 読むべき手の周辺を表示
 	 */
