@@ -21,8 +21,14 @@ namespace osl
   {
     using namespace effect_action;
     /**
-     * 利きをつける手を生成
+     * 利きをつける手を生成 利きを持つstateでしか使えない.
      * AddEffectよりも遅いので今となっては意味はない．
+     * アルゴリズム:
+     * \li 利きをつけたいマスから8近傍方向(長い利きも)，桂馬近傍の自分の利きをチェック
+     * \li 自分の利きがあった時に，そこに移動したら問題のマスに利きをつけられる駒の種類かをチェックする
+     * 特徴:
+     * \li 相手玉の自由度が小さく，近傍に自分の利きがない時は高速に判定
+     * \li 平均的にはAddEffectには速度では及ばない
      */
     template<class State,class Action>
     class AddEffectWithEffect

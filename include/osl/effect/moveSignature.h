@@ -10,6 +10,7 @@ namespace osl
   namespace effect
   {
   /**
+   * マスの利きを表す型(SignatureEffectで使う予定).
    * 動ける方向を示す8ビットの情報
    */
   // enumにするとsizeof(MoveSignature)が1にならない可能性があるので
@@ -47,6 +48,9 @@ namespace osl
   const MoveSignature signature_EMPTY=getPlayerMask<BLACK>();
   const MoveSignature signature_EDGE=getPlayerMask<WHITE>();
 
+    /**
+     * PtypeOからMoveSignatureを求めるテーブル.
+     */
   class MoveSignatureTable{
     CArray<MoveSignature,PTYPEO_SIZE> signatures;
   private:
