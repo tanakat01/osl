@@ -123,8 +123,8 @@ namespace osl
     }
     const PieceMask& usedMask() const {return used_mask;}
     bool isOffBoard(int num) const{
-      return standMask(BLACK).isSet(num) 
-	|| standMask(WHITE).isSet(num);
+      return standMask(BLACK).test(num) 
+	|| standMask(WHITE).test(num);
     }
     
     template<Player P>

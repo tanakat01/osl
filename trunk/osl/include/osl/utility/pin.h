@@ -34,7 +34,7 @@ namespace osl
 	  return;
 	if (Ptype_Table.getMoveMask(attack_piece.ptype())
 	    & DirectionTraits<DirectionTraits<DIR>::longDir>::mask)
-	  pins.setNum(pin.number());
+	  pins.set(pin.number());
       }
     public:
       /**
@@ -78,7 +78,7 @@ namespace osl
 	  return;
 	if (! hasEffectWithOffset(state, attack_piece, pin, diff))
 	  return;
-	pins.setNum(pin.number());
+	pins.set(pin.number());
       }
       template <Ptype PTYPE>
       static void findPtype(const NumEffectState& state, Position target, 

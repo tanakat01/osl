@@ -29,10 +29,10 @@ osl::PieceEval::PieceEval(const SimpleState& state)
 {
   int ret=0;
   for (int num=0;num<Piece::SIZE;num++) {
-    if (state.standMask(BLACK).isSet(num)){
+    if (state.standMask(BLACK).test(num)){
       ret+=Ptype_Eval_Table.getVal(newPtypeO(BLACK,Piece_Table.getPtypeOf(num)));
     }
-    else if (state.standMask(WHITE).isSet(num)){
+    else if (state.standMask(WHITE).test(num)){
       ret+=Ptype_Eval_Table.getVal(newPtypeO(WHITE,Piece_Table.getPtypeOf(num)));
     }
     else{

@@ -19,6 +19,13 @@ namespace osl
 #elif OSL_WORDSIZE == 32
   typedef PieceMask32 PieceMaskBase;
 #endif
+
+  /**
+   * 駒番号のビットセット.
+   * 64bitのMask64を一つもしくは，32bitのMask32を2枚で表現する．
+   * 各メソッドの変数名は num は駒番号に，
+   * index はマスクのID(0-1)に用いられている．
+   */
   class PieceMask : public PieceMaskBase
   {
   public:
@@ -34,35 +41,23 @@ namespace osl
     mask_t& writableMaskNum(int num) {
       return writableMask(numToIndex(num));
     }
-  public:
     const mask_t& getMaskNum(int num) const {
       return getMask(numToIndex(num));
     }
+  public:
     void xorMask(int index,mask_t val) {
       writableMask(index)^=val;
     }
-    bool isSet(int num) const {
+    bool test(int num) const {
       return (getMaskNum(num)&numToMask(num)).any();
     }
-    void setNum(int num) {
+    void set(int num) {
       writableMaskNum(num)|=numToMask(num);
     }
-    void setNum0(int num) {
-      writableMaskNum(0)|=numToMask(num);
-    }
-    void setNum1(int num) {
-      writableMaskNum(1)|=numToMask(num);
-    }
-    void xorNum(int num) {
+    void flip(int num) {
       writableMaskNum(num)^=numToMask(num);
     }
-    void xorNum0(int num) {
-      writableMaskNum(0)^=numToMask(num);
-    }
-    void xorNum1(int num) {
-      writableMaskNum(1)^=numToMask(num);
-    }
-    void clearNum(int num) {
+    void reset(int num) {
       writableMaskNum(num)&= ~numToMask(num);
     }
     bool any() const { return ! none(); }
