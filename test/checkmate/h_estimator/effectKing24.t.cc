@@ -20,7 +20,7 @@ class EstimatorEffectKing24Test : public CppUnit::TestFixture
   CPPUNIT_TEST(testAttackHFiles);
   CPPUNIT_TEST_SUITE_END();
 public:
-  EstimatorEffectKing24Test()
+  void setUp()
   {
     for (int i=0; i<EffectKing24::wlength; ++i)
     {

@@ -18,13 +18,13 @@ namespace
 
 std::ostream& osl::checkmate::operator<<(std::ostream& os, MoveFlags f)
 {
-  show_flags(os, f.flags);
+  show_flags(os, f.getFlags());
   return os;
 }
 
 std::ostream& osl::checkmate::operator<<(std::ostream& os, MoveFilter f)
 {
-  show_flags(os, ~f.mask);
+  show_flags(os, ~f.getMask());
   return os;
 }
 

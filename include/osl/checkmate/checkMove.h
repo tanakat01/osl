@@ -13,9 +13,10 @@ namespace osl
   {
     class CheckHashRecord;
     class TwinEntry;
-    struct MoveFlags
+    class MoveFlags
     {
       unsigned char flags;
+    public:
       enum Constant {
 	/** 手番に*否定的*な結果が判明した指手 */
 	Solved=1,
@@ -45,20 +46,22 @@ namespace osl
 	assert(flags & flag);
 	flags ^= flag;
       }
-      bool isSet(Constant flag) const
+      int isSet(Constant flag) const
       {
 	return flags & flag;
       }
+      int getFlags() const { return flags; }
     };
-    struct MoveFilter
+    class MoveFilter
     {
       unsigned char mask;
+    public:
       MoveFilter() : mask(31)
       {
       }
       bool isTarget(MoveFlags flags) const
       {
-	return (mask & flags.flags) == 0;
+	return (mask & flags.getFlags()) == 0;
       }
       void addTarget(MoveFlags::Constant flag)
       {
@@ -69,6 +72,7 @@ namespace osl
       {
 	return (mask & flag) == 0;
       }
+      int getMask() const { return mask; }
     };
     std::ostream& operator<<(std::ostream& os, MoveFlags);
     std::ostream& operator<<(std::ostream& os, MoveFilter);

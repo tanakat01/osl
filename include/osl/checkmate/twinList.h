@@ -20,7 +20,7 @@ namespace osl
       // TODO: ポインタにするか Move と record だけにする
       CheckMove move;
       /**
-       * loopTo: 一番浅いloop先のアドレス，複数あれば0
+       * 一番浅いloop先のアドレス，複数あれば0.
        * LoopDetection を NoCheckmate に切り替えるために使用
        */
       const CheckHashRecord *loopTo;
@@ -31,9 +31,15 @@ namespace osl
       }
     };
 
-    class TwinList : public slist<TwinEntry>
+    class TwinList : private slist<TwinEntry>
     {
     public:
+      using slist<TwinEntry>::const_iterator;
+      using slist<TwinEntry>::begin;
+      using slist<TwinEntry>::end;
+      using slist<TwinEntry>::empty;
+      size_t size() const;
+      void clear();
       iterator find(const PathEncoding& path)
       {
 	for (iterator p=begin(); p!=end(); ++p)
