@@ -356,21 +356,19 @@ searchMain(QuiescenceRecord *record, bool isKingInCheck, int curVal,
 
   if (hasRecord)
   {
-#if 1
     if (record->bestMove)
     {
-      if (state.template isAlmostValidMove<false>(record->bestMove))
-      {
-	assert(moves.empty());
-	moves.push_back(record->bestMove);
-	if (examineMoves<P,true,true,false>
-	    (record, curVal, &*moves.begin(), &*moves.end(),
-	     alpha, beta, depth, ev))
-	  return curVal;
-	moves.clear();
-      }
+      if (! state.template isAlmostValidMove<false>(record->bestMove))
+	throw HashCollision();
+      
+      assert(moves.empty());
+      moves.push_back(record->bestMove);
+      if (examineMoves<P,true,true,false>
+	  (record, curVal, &*moves.begin(), &*moves.end(),
+	   alpha, beta, depth, ev))
+	return curVal;
+      moves.clear();
     }
-#endif
     if (examineMoves<P,true,true,false>
 	(record, curVal, 
 	 &*(record->moves.begin()),&*(record->moves.end()),

@@ -13,6 +13,7 @@
 #include <cassert>
 namespace osl
 {
+  struct HashCollision;
   namespace search
   {
     class SimpleHashTable;
@@ -67,7 +68,11 @@ namespace osl
 	  return false;		// TODO: この条件分岐は取れそうな気がする
 	const bool valid = ValidMove::isValid(state, moveInTable.getMove());
 	if (! valid)
+	{
+	  // 本来ここに来てはいけない
 	  recorder.recordInvalidMoveInTable(moveInTable, limit);
+	  throw HashCollision();
+	}
 	return valid;
       }
 
