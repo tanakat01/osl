@@ -104,7 +104,7 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
   {
     if (p->record && p->record->isVisited)
     {
-      bestResultInSolved = betterForAttack(bestResultInSolved, LoopDetection);
+      updateBestResultInSolvedAttack(LoopDetection);
       continue;
     }
 #ifndef NDEBUG
