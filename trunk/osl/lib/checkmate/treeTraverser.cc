@@ -3,6 +3,7 @@
 #include "osl/checkmate/treeTraverser.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/corruptCheckTable.h"
+#include "osl/checkmate/pawnCheckmateMoves.h"
 #include <iostream>
 
 namespace osl
@@ -417,9 +418,14 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
 	// loop detection は isPartialStack の時は確認できなくてもしょうがない
 	if (isPartialStack)
 	  continue; // 反証した時には p->record->isVisited だったと思われる
+	std::cerr << "not confirmed in loop" << p->move << "\n";
+	if (PawnCheckmateMoves::effectiveOnlyIfPawnCheckmate(p->move))
+	  continue;		// GHI + NoPromote と信じる
+	if (p->record)
+	  p->record->dump();
 	writer.showMove(record, *p);
 	writer.writeln("possible BUG\n");
-	throw CorruptCheckTable(record, "loop detection not confirmed in and-node");
+	throw CorruptCheckTable(record, "loop detection not confirmed in disproof and-node");
       }
     }
     

@@ -52,6 +52,11 @@ namespace osl
     virtual ~HashState(){}
   private:
   public:
+    void changeTurn()
+    {
+      State::changeTurn();
+      hash.changeTurn();
+    }
     // move methods
     void doSimpleMove(Position from, Position to, int promoteMask);
     void doDropMove(Position to,Ptype ptype);
@@ -76,6 +81,7 @@ namespace osl
     {
       HashKey oldHash = s.hash;
       s.hash.doSimpleMove(s, from, to, promoteMask);
+      s.hash.changeTurn();
       ApplyDoUndoSimpleMove<P,Base>::template doUndoSimpleMove<F>
 	(s,from,to,promoteMask,func);
       s.hash = oldHash;
@@ -92,6 +98,7 @@ namespace osl
     {
       HashKey oldHash = s.hash;
       s.hash.doDropMove(s, to,ptype);
+      s.hash.changeTurn();
       ApplyDoUndoDropMove<P,Base>::template doUndoDropMove<F>
 	(s,to,ptype,func);
       s.hash = oldHash;
@@ -108,6 +115,7 @@ namespace osl
     {
       HashKey oldHash = s.hash;
       s.hash.doCaptureMove(s, from, to, target, promoteMask);
+      s.hash.changeTurn();
       ApplyDoUndoCaptureMove<P,Base>::template doUndoCaptureMove<F>
 	(s, from, to, target, promoteMask, func);
       s.hash = oldHash;

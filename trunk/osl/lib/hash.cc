@@ -52,7 +52,7 @@ osl::HashKey osl::HashKey::newHashWithMove(Move move) const
     hashGenTable.subHashKey(ret,from,oldPtypeO);
     hashGenTable.addHashKey(ret,to,ptypeO);
   }
-  ret.xorPlayer();
+  ret.changeTurn();
   return ret;
 }
   

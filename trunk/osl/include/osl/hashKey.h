@@ -55,7 +55,7 @@ namespace osl
     }
 
     void setRandom();
-    void xorPlayer() { v[0]^=1; }
+    void changeTurn() { v[0]^=1; }
     void setPlayer(Player p) { v[0] |= playerToIndex(p); }
 
     HashKey& operator+=(const HashKey& r)
@@ -143,7 +143,6 @@ namespace osl
     const PtypeO newPtypeo=promoteWithMask(ptypeo,promoteMask);
     hashGenTable.subHashKey(*this,from,ptypeo);
     hashGenTable.addHashKey(*this,to,newPtypeo);
-    xorPlayer();
     return newPtypeo;
   }
   inline
@@ -152,7 +151,6 @@ namespace osl
     const Player p=state.getTurn();
     hashGenTable.subHashKey(*this,OFFBOARD,newPtypeO(p,ptype));
     hashGenTable.addHashKey(*this,to,newPtypeO(p,ptype));
-    xorPlayer();
   }
   inline
   void HashKey::doCaptureMove(const SimpleState& state,
@@ -168,7 +166,6 @@ namespace osl
     // 移動した駒
     hashGenTable.subHashKey(*this,from,getPtypeO(p0));
     hashGenTable.addHashKey(*this,to,getPtypeO(newPiece));
-    xorPlayer();
   }
 } // namespace osl
 

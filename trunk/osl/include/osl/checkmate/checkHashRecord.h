@@ -26,7 +26,7 @@
 /**
  * LoopDetection ╓неагею╘╦б (bug 45)
  */
-#define CHECK_ABSORB_LOOP
+// #define CHECK_ABSORB_LOOP
 
 namespace osl
 {

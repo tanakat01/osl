@@ -21,6 +21,18 @@ namespace osl
 	return ((ptype == PAWN) || (ptype == ROOK) || (ptype == BISHOP))
 	  && (canPromotePosition<P>(from) || canPromotePosition<P>(to));
       }
+      static bool effectiveOnlyIfPawnCheckmate(Player a, Ptype ptype, 
+					       Position from, Position to)
+      {
+	return ((ptype == PAWN) || (ptype == ROOK) || (ptype == BISHOP))
+	  && (canPromotePosition(a, from) || canPromotePosition(a, to));
+      }
+      static bool effectiveOnlyIfPawnCheckmate(Move m)
+      {
+	return effectiveOnlyIfPawnCheckmate(getPlayer(m), getPtype(m),
+					    getFrom(m), getTo(m));
+      }
+      
       static bool hasParingNoPromote(bool isPromote, Ptype ptype)
       {
 	return isPromote
