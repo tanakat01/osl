@@ -25,7 +25,10 @@ namespace osl
       };
       enum { KnightCaptureDepth = 3 };
       enum { FirstThreat = 6, SecondThreat = 2 };
-      enum MoveType { UNKNOWN, ESCAPE, CAPTURE, PROMOTE, CHECK };
+      enum MoveType { 
+	UNKNOWN, ESCAPE, CAPTURE, PROMOTE, CHECK,
+	DROP, KNIGHT_ATTACK,
+      };
     };
 
     struct QuiescenceFlags
@@ -36,7 +39,8 @@ namespace osl
 	 * 取る指手と重ならないように，取る以外の指手は取れるPTYPEと
 	 * 重ならないように設定する必要がある
 	 */
-	ESCAPE = KING, PROMOTE = PTYPE_EMPTY, CHECK = PTYPE_EDGE
+	ESCAPE = KING, PROMOTE = PTYPE_EMPTY, CHECK = PTYPE_EDGE,
+	DROP = PTYPE_SIZE, KNIGHT_ATTACK,
       };      
       QuiescenceFlags() : data(0)
       {

@@ -431,7 +431,7 @@ searchMain(QuiescenceRecord *record,
     }
     else
     {
-      QuiescenceGenerator<P>::escape(state.state(), moves);
+      QuiescenceGenerator<P>::escapeKing(state.state(), moves);
       // GenerateEscape は玉で取る手が逃げる手より後回しになることがあるので
       move_order::CaptureSort::sort(moves.begin(), moves.end());
       recordGeneration<has_record,QuiescenceFlags::Flags>
@@ -724,7 +724,7 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
   {
     MoveVector escapes;		// 王手回避
     cur_val = base_t::winByCheckmate(alt(P));
-    QuiescenceGenerator<P>::escape(state.state(), escapes);
+    QuiescenceGenerator<P>::escapeKing(state.state(), escapes);
     Position last_drop_to = Position::STAND();
     for (MoveVector::const_iterator p=escapes.begin(); p!=escapes.end(); ++p)
     {
