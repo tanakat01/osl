@@ -37,7 +37,7 @@ void moveSorterTest::testInsertBlack()
     int best = p->first;
     ++p;
     int secondBest = p->first;
-    CPPUNIT_ASSERT(betterThan<BLACK>(best, secondBest));
+    CPPUNIT_ASSERT(EvalTraits<BLACK>::betterThan(best, secondBest));
 
     sorter.insert(std::make_pair(0, m));
     sorter.insert(std::make_pair(1, m));
@@ -59,7 +59,7 @@ void moveSorterTest::testInsertWhite()
     int best = p->first;
     ++p;
     int secondBest = p->first;
-    CPPUNIT_ASSERT(betterThan<WHITE>(best, secondBest));
+    CPPUNIT_ASSERT(EvalTraits<WHITE>::betterThan(best, secondBest));
 
     sorter.insert(std::make_pair(0, m));
     sorter.insert(std::make_pair(1, m));
