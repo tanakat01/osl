@@ -45,6 +45,7 @@ namespace osl
       SearchStateCore& state;
       SimpleHashTable& table;
       int root_depth;
+      int max_depth;
       /**
        * Ãµº÷¥Î¡¼¥É¿ô
        */
@@ -57,7 +58,7 @@ namespace osl
       /** »Ä¤ê¿¼¤µ */
       int depth() const 
       {
-	return QSearchTraits::MaxDepth - depthFromRoot();
+	return max_depth - depthFromRoot();
       }
     public:
       typedef typename base_t::eval_t eval_t;
@@ -67,24 +68,46 @@ namespace osl
       typedef container::MoveVector MoveVector;
     
       QuiescenceSearch(SearchStateCore& s, SimpleHashTable& t)
-	: state(s), table(t), root_depth(s.path().getDepth()), node_count(0)
+	: state(s), table(t), root_depth(s.path().getDepth()), node_count(0),
+	  max_depth(QSearchTraits::MaxDepth)
       {
       }
       template <Player P>
-      int search(eval_t ev, Move last_move)
+      int search(eval_t ev, Move last_move,
+		 int depth=QSearchTraits::MaxDepth)
       {
 	assert(last_move.player() == alt(P));
 	assert(state.state().getTurn() == P);
+	max_depth = depth;
 	return search<P>(base_t::winThreshold(alt(P)), 
 			 base_t::winThreshold(P), 
 			 ev, last_move);
       }
-      int search(Player P, eval_t ev, Move last_move)
+      int search(Player P, eval_t ev, Move last_move,
+		 int depth=QSearchTraits::MaxDepth)
       {
 	if (P == BLACK)
-	  return search<BLACK>(ev, last_move);
+	  return search<BLACK>(ev, last_move, depth);
 	else
-	  return search<WHITE>(ev, last_move);
+	  return search<WHITE>(ev, last_move, depth);
+      }
+      template <Player P>
+      int searchIteratively(eval_t ev, Move last_move,
+			    int depth=QSearchTraits::MaxDepth)
+      {
+	assert(last_move.player() == alt(P));
+	assert(state.state().getTurn() == P);
+	return searchIteratively<P>(base_t::winThreshold(alt(P)), 
+				    base_t::winThreshold(P), 
+				    ev, last_move, depth);
+      }
+      int searchIteratively(Player P, eval_t ev, Move last_move,
+			    int depth=QSearchTraits::MaxDepth)
+      {
+	if (P == BLACK)
+	  return searchIteratively<BLACK>(ev, last_move, depth);
+	else
+	  return searchIteratively<WHITE>(ev, last_move, depth);
       }
 
       template <Player P, class Window>
@@ -92,9 +115,24 @@ namespace osl
       {
 	const std::pair<int,int> alpha_beta
 	  = QuiescenceWindow<Window,eval_t>::make(P, window, ev);
-	return search<P>(alpha_beta.first, alpha_beta.second, ev, last_move);
+	return searchIteratively<P>(alpha_beta.first, alpha_beta.second, ev, last_move,
+				    QSearchTraits::MaxDepth);
       }
-      
+
+      template <Player P>
+      int searchIteratively(int alpha, int beta, eval_t ev, Move last_move,
+			    int depth)
+      {
+	assert(depth >= 2);
+	int result=0;
+	for (int i=2; i<=depth; i+=2)
+	{
+	  max_depth = i;
+	  result=search<P>(alpha, beta, ev, last_move);
+	}
+	return result;
+      }
+
       template <Player P>
       int search(int alpha, int beta, eval_t ev, Move last_move);
     private:
