@@ -1,12 +1,12 @@
 # Makefile.mf
 
-# CXX      = g++
- CXX = icc
+ CXX      = g++
+# CXX = icc
 #
 # DEBUG = true
 
 
-INCLUDES =  -I/usr/local/lib/glib/include -I/usr/lib/glib/include -I/usr/include/gtk-1.2/ -I/usr/include/glib-1.2/
+# INCLUDES =  -I/usr/local/lib/glib/include -I/usr/lib/glib/include -I/usr/include/gtk-1.2/ -I/usr/include/glib-1.2/
 L_FLAGS =  -L/usr/X11R6/lib
 # L_POSTFLAGS = -lpthread -lgtk -lgdk -lglib -lXext -lX11 -lm -lgmodule -ldl
 L_POSTFLAGS = -lm 
@@ -15,14 +15,15 @@ ifeq ($(CXX),icc)
 ifdef DEBUG
 PROF = -w1 -O0  -DDEBUG
 else
-PROF = -w1 -O3 -wp_ipo -ipo_obj -unroll8 -DNDEBUG -prof_use
+PROF = -w1 -O3 -wp_ipo -ipo_obj -unroll8 -DNDEBUG # -prof_use
 endif
 L_FLAGS +=  -L/opt/intel/compiler60/ia32/lib
 else
 ifdef DEBUG
 PROF = -Wall -Wno-non-template-friend -O0 -g -DDEBUG
 else
-PROF = -Wall -Wno-non-template-friend -O3 -finline-limit=9600 -DNDEBUG
+PROF = -Wall -Wno-non-template-friend -O3 -finline-limit=600 -DNDEBUG
+# PROF = -Wall -Wno-non-template-friend -O3 -finline-limit=9600 -DNDEBUG
 endif
 L_FLAGS =  -L/usr/local/lib
 endif
@@ -31,9 +32,9 @@ CXXFLAGS =  $(PROF) $(INCLUDES)
 
 all : mytest
 
-O_FILES = ptype.o player.o board.o piece.o state.o record.o csa.o move.o direction.o makeAllMoves.o
+O_FILES = ptype.o player.o board.o piece.o state.o record.o csa.o move.o direction.o makeAllMoves.o doAllMoves.o
 
-TEST_O_FILES = mytest.o boardTest.o ptypeTest.o playerTest.o pieceTest.o stateTest.o recordTest.o csaTest.o tmpTest.o directionTest.o makeAllMovesTest.o
+TEST_O_FILES = mytest.o boardTest.o ptypeTest.o playerTest.o pieceTest.o stateTest.o recordTest.o csaTest.o tmpTest.o directionTest.o makeAllMovesTest.o doAllMovesTest.o
 
 mytest.o : boardTest.h ptypeTest.h playerTest.h pieceTest.h stateTest.h recordTest.h csaTest.h tmpTest.h
 
@@ -73,6 +74,9 @@ makeAllMoves.o : makeAllMoves.h state.h
 
 makeAllMovesTest.o : makeAllMovesTest.h makeAllMoves.h state.h
 
+doAllMoves.o : doAllMoves.h state.h
+
+doAllMovesTest.o : doAllMovesTest.h doAllMoves.h state.h
 
 csa.o : csa.h record.h
 
