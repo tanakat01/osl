@@ -34,12 +34,14 @@ namespace osl
     class DualCheckMateSearcher
     {
     public:
-      typedef CheckmateSearcher<State, Table> checkmate_t;
       typedef Table table_t;
+      typedef CheckmateSearcher<State, table_t> checkmate_t;
+      typedef OracleProver<State,table_t> prover_t;
     private:
       table_t tableBlack, tableWhite;
       checkmate_t checkmateBlack;
       checkmate_t checkmateWhite;
+      prover_t proverBlack, proverWhite;
       OraclePool blackOracles, blackOraclesAfterAttack, 
 	whiteOracles, whiteOraclesAfterAttack;
       // statistics
@@ -50,23 +52,14 @@ namespace osl
       ~DualCheckMateSearcher();
     
     private:
-      template <Player P, class Searcher>
-      bool isWinningState(State& state, int nodeLimit, Move& bestMove,
-			  Searcher& searcher, 
-			  table_t& table, OraclePool& oracles)
+      template <Player P>
+      bool isWinningStateByOracle(State& state, Move& bestMove,
+				  prover_t& prover, OraclePool& oracles)
       {
-#ifdef USE_ORACLE
 	const CheckHashRecord *guide = oracles.findOracle(state);
-#  ifdef CHECKMATE_DEBUG
-	{
-	  CheckTableAnalyzer analyzer;
-	  analyzer.proofTreeSize(guide, true);
-	}
-#  endif
 	ProofOracleAttack oracle(guide);
 	if (oracle.isValid())
 	{
-	  OracleProver<State,table_t> prover(table);
 	  if (prover.template proofWin<P>(state, oracle, bestMove))
 	  {
 	    ++proofByOracle;
@@ -76,6 +69,16 @@ namespace osl
 	  }
 	  ++unknownByOracle;
 	}
+	return false;
+      }
+      template <Player P>
+      bool isWinningState(State& state, int nodeLimit, Move& bestMove,
+			  checkmate_t& searcher, 
+			  prover_t& prover, OraclePool& oracles)
+      {
+#ifdef USE_ORACLE
+	if (isWinningStateByOracle<P>(state, bestMove, prover, oracles))
+	  return true;
 #endif
 	const ProofDisProof proofDisProof
 	  = searcher.template hasCheckmateMove<P>(state, nodeLimit, bestMove);
@@ -84,9 +87,18 @@ namespace osl
 	  assert(bestMove);
 	  isValid(bestMove);
 	  ++proofBySearch;
-	  const CheckHashRecord *record = table.find(state.getHash());
+#ifdef USE_ORACLE
+	  const CheckHashRecord *record 
+	    = searcher.getTable().find(state.getHash());
 	  assert(record);
+#  ifdef CHECKMATE_DEBUG
+	  {
+	    CheckTableAnalyzer analyzer;
+	    analyzer.proofTreeSize(record, true);
+	  }
+#  endif
 	  oracles.addOracle(state, record);
+#endif
 	  return true;
 	}
 	if (isCheckmateFail(proofDisProof))
@@ -106,36 +118,28 @@ namespace osl
 	if (P == BLACK)
 	{
 	  return isWinningState<BLACK>
-	    (state, nodeLimit, bestMove, 
-	     checkmateBlack, tableBlack, blackOracles);
+	    (state, nodeLimit, bestMove, checkmateBlack,
+	     proverBlack, blackOracles);
 	}
 	else
 	{
 	  return isWinningState<WHITE>
-	    (state, nodeLimit, bestMove, 
-	     checkmateWhite, tableWhite, whiteOracles);
+	    (state, nodeLimit, bestMove, checkmateWhite, 
+	     proverWhite, whiteOracles);
 	}
       }
     private:
       /** @param P ผ๊ศึ */
       template <Player P>
-      bool isLosingState(State& state, int nodeLimit,
-			 checkmate_t& searcher, 
-			 table_t& table, OraclePool& oracles)
+      bool isLosingState(State& state, int nodeLimit, checkmate_t& searcher, 
+			 prover_t& prover, OraclePool& oracles)
       {
 	const Player attacker = PlayerTraits<P>::opponent;
 #ifdef USE_ORACLE
 	const CheckHashRecord *guide = oracles.findOracle(state);
-#  ifdef CHECKMATE_DEBUG
-	{
-	  CheckTableAnalyzer analyzer;
-	  analyzer.proofTreeSize(guide, false);
-	}
-#  endif
 	ProofOracleDefense oracle(guide);
 	if (oracle.isValid())
 	{
-	  OracleProver<State,table_t> prover(table);
 	  if (prover.template proofLose<attacker>(state, oracle))
 	  {
 	    ++proofByOracle;
@@ -149,9 +153,18 @@ namespace osl
 	if (isCheckmateSuccess(proofDisProof))
 	{
 	  ++proofBySearch;
-	  const CheckHashRecord *record = table.find(state.getHash());
+#ifdef USE_ORACLE
+	  const CheckHashRecord *record
+	    = searcher.getTable().find(state.getHash());
 	  assert(record);
+#  ifdef CHECKMATE_DEBUG
+	  {
+	    CheckTableAnalyzer analyzer;
+	    analyzer.proofTreeSize(record, false);
+	  }
+#  endif
 	  oracles.addOracle(state, record);
+#endif
 	  return true;
 	}
 	++unknownBySearch;
@@ -169,13 +182,13 @@ namespace osl
 	if (P == BLACK)
 	{
 	  return isLosingState<P>
-	    (state, nodeLimit, checkmateWhite, tableWhite, 
+	    (state, nodeLimit, checkmateWhite, proverWhite, 
 	     whiteOraclesAfterAttack);
 	}
 	else
 	{
 	  return isLosingState<P>
-	    (state, nodeLimit, checkmateBlack, tableBlack, 
+	    (state, nodeLimit, checkmateBlack, proverBlack, 
 	     blackOraclesAfterAttack);
 	}
       }

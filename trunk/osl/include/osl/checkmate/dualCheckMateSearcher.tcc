@@ -13,6 +13,7 @@ DualCheckMateSearcher(size_t totalNodeCount, bool verboseDestructor)
   : tableBlack(BLACK), tableWhite(WHITE),
     checkmateBlack(BLACK, tableBlack,totalNodeCount,verboseDestructor), 
     checkmateWhite(WHITE, tableWhite,totalNodeCount,verboseDestructor),
+    proverBlack(tableBlack), proverWhite(tableWhite),
     blackOracles(BLACK), blackOraclesAfterAttack(BLACK),
     whiteOracles(WHITE), whiteOraclesAfterAttack(WHITE),
     proofByOracle(0), unknownByOracle(0),

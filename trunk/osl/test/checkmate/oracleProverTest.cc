@@ -129,14 +129,14 @@ void oracleProverTest::testAdjustMove()
   CPPUNIT_ASSERT_EQUAL(getPtype(checkMateMove), getPtype(checkMateMove2));
 }
 
-/** oracle なしでは 詰まない */
 void oracleProverTest::testNoCheck()
 {
   CheckHashTable table(WHITE);
   OracleProver<HashEffectState,CheckHashTable> prover(table);
   ProofOracleAttack oracle;
   Move bestMove = MOVE_INVALID;
-  CPPUNIT_ASSERT_EQUAL(false, prover.proofWin(hState, oracle, bestMove));
+  /** oracle なしで呼んではいけない */
+  // CPPUNIT_ASSERT_EQUAL(false, prover.proofWin(hState, oracle, bestMove));
   CPPUNIT_ASSERT_EQUAL(MOVE_INVALID, bestMove);
 }
 

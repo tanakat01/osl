@@ -120,6 +120,7 @@ namespace osl
       void defense(unsigned int proofLimit, unsigned int disProofLimit,
 		   CheckHashRecord *parent, CheckHashRecord *record);
 
+      const table_t& getTable() const { return table; }
     private:
       /**
        * attack の準備: 初めて訪れる局面で、合流チェック、データ確保、手生成などを行う
