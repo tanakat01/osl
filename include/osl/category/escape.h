@@ -42,13 +42,17 @@ namespace osl
       getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
       {
 	const Position from = getFrom(move);
-	const Player opponent = alt(getPlayer(move));
+	const Player myself = getPlayer(move);
+	const Player opponent = alt(myself);
 	if ((unpromote(getPtype(move)) == PTYPE)
 	    && env.state->hasEffectBy(opponent,from))
 	{
+	  const bool supported 
+	    = env.state->hasEffectBy(myself, from);
 	  const Piece attacker = 
 	    EffectUtil::cheapestPiece(opponent, *env.state, from);
-	  const size_t index = probTable.getIndex(getPtype(attacker),
+	  const size_t index = probTable.getIndex(supported,
+						  getPtype(attacker),
 						  pieceValue);
 	  return std::make_pair(true,index);
 	}

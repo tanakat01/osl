@@ -204,7 +204,8 @@ namespace osl
      * getTo(move) == focus だった場合 computeValWithMove(state,move)
      * の結果と state.doMove(move), computeValWithTakeBack(focus)
      * の結果は一致
-     * @param P focus にある駒の所有者 alt(P)が手番
+     * @param P focus にある駒の所有者 alt(P)が手番で取りを始める
+     *   とみなす．(実際のstate.getTurn() と一致している必要はない)
      */
     template<class State,Player P>
     int computeValWithTakeBack(const State& state, Position focus) const
