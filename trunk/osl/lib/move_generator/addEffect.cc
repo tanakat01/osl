@@ -24,6 +24,10 @@ namespace osl{
 						   store_t&);
     template void AddEffect<WHITE,false>::generate(const NumEffectState&, Position, 
 						   store_t&);
+#ifdef __APPLE__
+    template void AddEffect<BLACK, true>::generate<NumEffectState, move_action::SafeFilter<BLACK, NumEffectState, move_action::Store> >(NumEffectState const&, Position, move_action::SafeFilter<BLACK, NumEffectState, move_action::Store>&);
+    template void AddEffect<WHITE, true>::generate<NumEffectState, move_action::SafeFilter<WHITE, NumEffectState, move_action::Store> >(NumEffectState const&, Position, move_action::SafeFilter<WHITE, NumEffectState, move_action::Store>&);
+#endif
 
   } // namespace move_generator
 } // namespace osl

@@ -5,6 +5,10 @@
 #include "osl/hashEffectState.h"
 typedef osl::HashEffectState state_t;
 
+#ifdef __APPLE__
+template class CheckmateSearcherTest<CheckmateSearcher<state_t,SimpleCheckHashTable> >;
+#endif
+
 /**
  * 標準的な設定でのテスト
  */

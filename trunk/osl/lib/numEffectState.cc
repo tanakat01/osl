@@ -7,10 +7,12 @@
 namespace osl
 {
   // explicit template instantiation
+#ifdef __APPLE__
+  template class NumSimpleEffectTable<SimpleState>;
+#endif
   template class NumSimpleEffect<PawnMaskState>;
   template DoUndoMoveLock::DoUndoMoveLock(NumSimpleEffect<PawnMaskState>&,
 					  Move);
-
   template
   bool operator==(const NumSimpleEffect<PawnMaskState>& et1,
 		  const NumSimpleEffect<PawnMaskState>& et2);

@@ -10,6 +10,9 @@
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <fstream>
+using namespace osl;
+using namespace osl::checkmate;
+
 class OracleProverTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(OracleProverTest);
@@ -24,7 +27,14 @@ class OracleProverTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testInvalidDefense);
   CPPUNIT_TEST(testInvalidDefenseLose);
   CPPUNIT_TEST_SUITE_END();
+private:
+  /**
+   * global変数で初期化するのはまずい．
+   */
+  SimpleState state;
+  HashEffectState hState;
 public:
+  OracleProverTest();
   void testCheckLong();
   void testInvalidDefense();
   void testInvalidDefenseLose();
@@ -38,9 +48,24 @@ public:
 };
 CPPUNIT_TEST_SUITE_REGISTRATION(OracleProverTest);
 
-using namespace osl;
-using namespace osl::checkmate;
 extern bool isShortTest;
+
+OracleProverTest::OracleProverTest()
+  :state(CsaString(
+    "P1+NY+TO *  *  *  * -OU-KE-KY\n"
+    "P2+FU *  *  *  * -GI-KI *  *\n"
+    "P3 * +RY *  * +UM * -KI-FU-FU\n"
+    "P4 *  * +FU-FU *  *  *  *  *\n"
+    "P5 *  * -KE * +FU *  * +FU *\n"
+    "P6-KE *  * +FU+GI-FU *  * +FU\n"
+    "P7 *  * -UM *  *  *  *  *  *\n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 * +OU * -GI *  *  *  * -NG\n"
+    "P+00HI00KI00KE00KY00FU00FU00FU00FU00FU\n"
+    "P-00KI00KY00FU00FU\n"
+    "P-00AL\n"
+    "-\n").getInitialState()),
+   hState(NumEffectState(state)){}
 
 const size_t limit = 400000;
 static bool isCheckMate(const char *org, const char *similar)
@@ -553,21 +578,6 @@ void OracleProverTest::testNoCheck()
 #endif
 }
 
-static SimpleState state=CsaString(
-    "P1+NY+TO *  *  *  * -OU-KE-KY\n"
-    "P2+FU *  *  *  * -GI-KI *  *\n"
-    "P3 * +RY *  * +UM * -KI-FU-FU\n"
-    "P4 *  * +FU-FU *  *  *  *  *\n"
-    "P5 *  * -KE * +FU *  * +FU *\n"
-    "P6-KE *  * +FU+GI-FU *  * +FU\n"
-    "P7 *  * -UM *  *  *  *  *  *\n"
-    "P8 *  *  *  *  *  *  *  *  * \n"
-    "P9 * +OU * -GI *  *  *  * -NG\n"
-    "P+00HI00KI00KE00KY00FU00FU00FU00FU00FU\n"
-    "P-00KI00KY00FU00FU\n"
-    "P-00AL\n"
-    "-\n").getInitialState();
-static HashEffectState hState((NumEffectState(state)));
 
 
 void OracleProverTest::testCheck()

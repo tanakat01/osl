@@ -20,6 +20,10 @@ namespace osl
   (const SimpleState&, Position, Piece,
    move_action::SafeFilter<WHITE,NumEffectState,move_action::Store>&,
    Position,Direction);
+#ifdef __APPLE__
+  template void move_generator::Open<BLACK>::generate<move_action::Store>(SimpleState const&, Position, Piece, move_action::Store&, Position, Direction);
+  template void move_generator::Open<WHITE>::generate<move_action::Store>(SimpleState const&, Position, Piece, move_action::Store&, Position, Direction);
+#endif
 }
 
 // ;;; Local Variables:

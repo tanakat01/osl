@@ -3,10 +3,10 @@
 #if defined(i386) || defined(__x86_64)
 #define HAVE_TSC 1
 #endif
+#include <sys/time.h>
 #ifndef HAVE_TSC
 #include <sys/resource.h>
 #endif
-#include <sys/time.h>
 #include <iosfwd>
 #include <cassert>
 namespace osl

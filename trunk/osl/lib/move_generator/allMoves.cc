@@ -7,6 +7,14 @@ namespace osl
   {
     // explicit template instantiation
     template struct AllMoves<NumEffectState, move_action::Store>;
+#ifdef __APPLE__
+    template void AllMoves<NumEffectState, move_action::Store>::
+    generateMoves(Player p, const NumEffectState& state, move_action::Store& action);
+    template void AllMoves<NumEffectState, move_action::Store>::
+    generateMoves<BLACK>(const NumEffectState& state, move_action::Store& action);
+    template void AllMoves<NumEffectState, move_action::Store>::
+    generateMoves<WHITE>(const NumEffectState& state, move_action::Store& action);
+#endif
   } // namespace move_generator
 
   template void GenerateAllMoves::
