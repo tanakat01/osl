@@ -4,8 +4,6 @@
 #define _HASH_KEY_H
 
 #include "osl/piece.h"
-// EXTRA_HASH_KEY は 128bit でも不安になったときに用いる
-// #define EXTRA_HASH_KEY
 
 namespace osl
 {
@@ -14,38 +12,31 @@ namespace osl
    * とりあえず96bitでやってみる?
    * 現在 デバッグのために128bit に
    *
-   * EXTRA_HASH_KEY は HashKey128 というクラスを作って，素の HashKey を二つ持たせると
-   * コードを汚さずにすむし簡単
    */
   class HashKey{
   private:
+    /** v[0] の下位一ビットは手番用途に開けておく */
     unsigned int v[4];
-#ifdef EXTRA_HASH_KEY
-    unsigned int extra[4];
-#endif
   public:
     /** make zero initialized key */
     HashKey();
-    HashKey(int v0,int v1,int v2, int v3
-#ifdef EXTRA_HASH_KEY
-	    ,int e0, int e1, int e2, int e3
-#endif
-      );
+    HashKey(int v0,int v1,int v2, int v3);
     void setRandom();
-    void xorPlayer(Player p) {
-      v[0]^=static_cast<unsigned int>(p);
+    void xorPlayer() {
+      v[0]^=1;
+    }
+    void setPlayer(Player p) {
+      v[0] |= playerToIndex(p);
+    }
+    bool isPlayerOfTurn(Player p)
+    {
+      return static_cast<int>(v[0] & 1) == playerToIndex(p);
     }
     HashKey& operator+=(const HashKey& r){
       v[0] += r.v[0];
       v[1] += r.v[1];
       v[2] += r.v[2];
       v[3] += r.v[3];
-#ifdef EXTRA_HASH_KEY
-      extra[0] += r.extra[0];
-      extra[1] += r.extra[1];
-      extra[2] += r.extra[2];
-      extra[3] += r.extra[3];
-#endif
       return *this;
     }
     HashKey& operator-=(const HashKey& r){
@@ -53,19 +44,10 @@ namespace osl
       v[1] -= r.v[1];
       v[2] -= r.v[2];
       v[3] -= r.v[3];
-#ifdef EXTRA_HASH_KEY
-      extra[0] -= r.extra[0];
-      extra[1] -= r.extra[1];
-      extra[2] -= r.extra[2];
-      extra[3] -= r.extra[3];
-#endif
       return *this;
     }
 
     unsigned int value(int i) const { return v[i]; }
-#ifdef EXTRA_HASH_KEY
-    unsigned int extraValue(int i) const { return extra[i]; }
-#endif    
     template<typename State>
     static HashKey calcHash(State const& state);
   };
@@ -115,7 +97,7 @@ namespace osl
 	hashGenTable.addHashKey(v,getPosition(p),getPtypeO(p));
       }
     }
-    v.xorPlayer(state.getTurn());
+    v.setPlayer(state.getTurn());
     return v;
   }
 } // namespace osl
