@@ -35,7 +35,7 @@ namespace osl
     /** 読み込むときに log スケーリングする 
      * @return successful load
      */
-    bool loadFromTextFile(const char *filename) const;
+    bool loadFromTextFile(const char *filename, int sameOwnerPairBonus=0) const;
     void writeInTextFile(const char *filename) const;
     
     static unsigned int indexOf(unsigned int i1, unsigned int i2)
