@@ -19,6 +19,8 @@ namespace osl
       CheckHashRecord *record;
       /** cost */
       signed char costProof, costDisProof;
+      /** H. record == 0 の時だけ使う */
+      unsigned char hProof, hDisProof;
       explicit CheckMove(Move m=MOVE_INVALID, CheckHashRecord *r=0) 
 	: move(m), record(r), costProof(0), costDisProof(0)
       {
@@ -33,11 +35,6 @@ namespace osl
 	}
       }
     };
-    // TODO: どこで使う比較? (大丈夫?)
-    inline bool operator==(const CheckMove& l, const CheckMove& r)
-    {
-      return (l.move == r.move) && (l.record == r.record);
-    }
   } // namespace checkmate
 } // namespace osl
 

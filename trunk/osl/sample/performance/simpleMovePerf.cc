@@ -28,6 +28,7 @@
 #include "osl/move_action/store.h"
 #include "osl/applyMove.h"
 #include "osl/perfmon.h"
+#include <iostream>
 #include <time.h>
 #include <sys/time.h>
 

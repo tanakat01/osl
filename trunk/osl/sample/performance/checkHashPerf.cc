@@ -2,6 +2,7 @@
 #include "osl/hashKey.h"
 #include "osl/perfmon.h"
 #include <boost/scoped_ptr.hpp>
+#include <iostream>
 
 using namespace osl;
 
