@@ -137,6 +137,21 @@ namespace osl
 	Escape<P,State,Action>::generateMoves(state, piece, a);
       }
     };
+    struct GenerateEscapeOfTurn
+    {
+      template <class State, class Action>
+      static void generate(const State& state, Piece piece, Action& a)
+      {
+	if (state.getTurn() == BLACK)
+	{
+	  Escape<BLACK,State,Action>::generateMoves(state, piece, a);
+	}
+	else
+	{
+	  Escape<WHITE,State,Action>::generateMoves(state, piece, a);
+	}
+      }
+    };
   } // namespace move_generator
   using move_generator::GenerateEscape;
 } // namespace osl
