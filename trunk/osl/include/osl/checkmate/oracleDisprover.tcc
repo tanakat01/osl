@@ -176,7 +176,7 @@ attack(CheckHashRecord *record, DisproofOracleAttack<P> oracle)
 {
 #ifndef NDEBUG
   CheckMateRecorder::Tracer tracer("disproof oracle attack ", record, 
-				   state->getHash(), 0, 0);
+				   state->getHash(), path, 0, 0);
 #endif
   check_assert(oracle.isValid());
   check_assert(state->getTurn() == P);
@@ -380,7 +380,7 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
 {
 #ifndef NDEBUG
   CheckMateRecorder::Tracer tracer("disproof oracle defense", record, 
-				   state->getHash(), 0, 0);
+				   state->getHash(), path, 0, 0);
 #endif
   check_assert(oracle.isValid());
   check_assert(record);

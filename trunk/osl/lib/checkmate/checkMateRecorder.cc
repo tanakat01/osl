@@ -135,10 +135,9 @@ void osl::checkmate::CheckMateRecorder::stat(const char *msg, Player P,
 void osl::checkmate::
 CheckMateRecorder::enter(int depth, const char *name, 
 			 CheckHashRecord *record, 
-			 const HashKey& key,
+			 const HashKey& key, const PathEncoding& path,
 			 unsigned int proofLimit, unsigned int disProofLimit)
 {
-  PathEncoding path;		// TODO
   checkStack.push_back(CheckStackEntry(nextMove, name, record, key, path,
 				       proofLimit, disProofLimit));
 
@@ -179,7 +178,13 @@ CheckMateRecorder::enter(int depth, const char *name,
     if (record->useMaxInsteadOfSum)
       stream() << " (max)";
   }
-  stream() << ' ' << record << " parent " << record->parent << "\n" << std::flush;
+  stream() << ' ' << record << ' ' << path << "\n" << std::flush;
+#ifdef CHECKMATE_DEBUG
+#  if 0
+  if (record)
+    record->dump(stream(), 1);
+#  endif
+#endif
 }
   
 void osl::checkmate::CheckMateRecorder::leave(int depth, const char *name, 
