@@ -12,14 +12,53 @@ using namespace osl::checkmate;
 
 struct SameBoardListTest : public CppUnit::TestFixture 
 {
-  void testAllocateBlack();
-  void testAllocateWhite();
   CPPUNIT_TEST_SUITE(SameBoardListTest);
+  CPPUNIT_TEST(testFindIneffectiveDropLoop);
   CPPUNIT_TEST(testAllocateBlack);
   CPPUNIT_TEST(testAllocateWhite);
   CPPUNIT_TEST_SUITE_END();
+
+  void testFindIneffectiveDropLoop();
+  void testAllocateBlack();
+  void testAllocateWhite();
 };
 CPPUNIT_TEST_SUITE_REGISTRATION(SameBoardListTest);
+
+void SameBoardListTest::testFindIneffectiveDropLoop()
+{
+  SameBoardList l;
+  PieceStand empty, blackSilver;
+  blackSilver.add(SILVER);
+  CPPUNIT_ASSERT(l.findIneffectiveDropLoop<BLACK>(blackSilver) == 0);
+  PathEncoding path;
+  size_t counter;
+  CheckHashRecord *blackSilverRecord
+    = l.allocate<BLACK, true>(blackSilver, path, counter);
+  CPPUNIT_ASSERT(blackSilverRecord);
+
+  CPPUNIT_ASSERT(l.findIneffectiveDropLoop<BLACK>(blackSilver) == 0);
+  CPPUNIT_ASSERT(l.findIneffectiveDropLoop<BLACK>(empty) == 0);
+  CPPUNIT_ASSERT(l.findIneffectiveDropLoop<WHITE>(blackSilver) == 0);
+  CPPUNIT_ASSERT(l.findIneffectiveDropLoop<WHITE>(empty) == 0);
+
+  blackSilverRecord->isVisited = true;
+
+  CPPUNIT_ASSERT(blackSilverRecord
+		 == (l.findIneffectiveDropLoop<BLACK>(empty)));
+  CPPUNIT_ASSERT(l.findIneffectiveDropLoop<BLACK>(blackSilver) == 0);
+  CPPUNIT_ASSERT(l.findIneffectiveDropLoop<WHITE>(blackSilver) == 0);
+  CPPUNIT_ASSERT(l.findIneffectiveDropLoop<WHITE>(empty) == 0);
+
+  blackSilverRecord->isVisited = false;
+  CheckHashRecord *emptyRecord
+    = l.allocate<BLACK, true>(empty, path, counter);
+  emptyRecord->isVisited = true;
+  CPPUNIT_ASSERT(l.findIneffectiveDropLoop<BLACK>(blackSilver) == 0);
+  CPPUNIT_ASSERT(l.findIneffectiveDropLoop<BLACK>(empty) == 0);
+  CPPUNIT_ASSERT(emptyRecord
+		 == (l.findIneffectiveDropLoop<WHITE>(blackSilver)));
+  CPPUNIT_ASSERT(l.findIneffectiveDropLoop<WHITE>(empty) == 0);
+}
 
 static const ProofDisProof normalPdp = makeProofDisProof(3,5);
 

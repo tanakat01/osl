@@ -15,14 +15,12 @@ class OracleDisproverTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(OracleDisproverTest);
   CPPUNIT_TEST(testNoCheckLong);
-#if 0
   CPPUNIT_TEST(testPawnCheckMate);
   CPPUNIT_TEST(testPawnCheckMateLose);
   CPPUNIT_TEST(testDistance);
   CPPUNIT_TEST(testNoCheck);
   CPPUNIT_TEST(testCheck);
   CPPUNIT_TEST(testAdjustMove);
-#endif
   CPPUNIT_TEST_SUITE_END();
 public:
   void testDistance();
@@ -267,8 +265,6 @@ static bool isNoCheckMate(const char *org, const char *similar)
   HashEffectState hState2(state2);
   OracleDisprover<HashEffectState,CheckHashTable> disprover(table);
 
-  CheckMateRecorder::DepthTracer::maxVerboseLogDepth = 20;
-
   const bool result = disprover.proofNoCheckmate(hState2, path, record, path);
   if (! result)
   {
@@ -287,7 +283,6 @@ static bool isNoCheckMate(const char *org, const char *similar)
 
 void OracleDisproverTest::testNoCheckLong()
 {
-#if 0
   CPPUNIT_ASSERT(! isNoCheckMate(
 		   "P1-OU-KE *  *  *  *  * +UM * \n"
 		   "P2 * -KI+NK *  *  *  *  *  * \n"
@@ -314,7 +309,6 @@ void OracleDisproverTest::testNoCheckLong()
 		   "P+00FU00GI\n"
 		   "P-00FU00FU00FU00KE00KI00KI00KY00HI00KI\n"
 		   "+\n"));
-#endif
   CPPUNIT_ASSERT(isNoCheckMate(
 		   "P1-OU-KE *  *  *  *  * +UM * \n"
 		   "P2 * -KI+NK *  *  *  *  *  * \n"
