@@ -19,7 +19,7 @@ public:
 
     for (int i = 0; i < NtesukiRecord::SIZE; ++i)
     {
-      CPPUNIT_ASSERT_EQUAL(newNtesukiUnkown(0), nr[i]);
+      CPPUNIT_ASSERT_EQUAL(newNtesukiUnknown(0), nr[i]);
     }
   }
 
@@ -31,8 +31,8 @@ public:
     nr[0] = NTESUKI_NO;
     CPPUNIT_ASSERT_EQUAL(NTESUKI_NO, nrc[0]);
 
-    nr[1] = newNtesukiUnkown(10);
-    CPPUNIT_ASSERT_EQUAL(newNtesukiUnkown(10), nrc[1]);
+    nr[1] = newNtesukiUnknown(10);
+    CPPUNIT_ASSERT_EQUAL(newNtesukiUnknown(10), nrc[1]);
 
     nr[2] = NTESUKI_YES;
     CPPUNIT_ASSERT_EQUAL(NTESUKI_YES, nrc[2]);

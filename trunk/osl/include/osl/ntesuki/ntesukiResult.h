@@ -26,7 +26,7 @@ namespace osl{
      * @param depth - 深さ
      * @return - NTESUKI_UNKNOWN(depth)
      */
-    static inline NtesukiResult newNtesukiUnkown (int depth)
+    inline NtesukiResult newNtesukiUnknown (int depth)
     {
       assert(depth >= 0);
       assert(depth <= (NTESUKI_UNKNOWN_MAX - NTESUKI_UNKNOWN_MIN));
@@ -39,7 +39,7 @@ namespace osl{
      * @param nr - 判別したい NtesukiResult
      * @return - 判別の結果
      */
-    static inline bool isUnknown (NtesukiResult nr)
+    inline bool isUnknown (NtesukiResult nr)
     {
       assert(nr <= NTESUKI_MAX);
       //return nr >= NTESUKI_UNKNOWN_MIN && nr <= NTESUKI_UNKNOWN_MAX;
@@ -56,7 +56,7 @@ namespace osl{
      * @param nr - NTESUKI_UNKNOWN(d)
      * @return - d
      */
-    static inline int getDepth (NtesukiResult nr)
+    inline int getDepth (NtesukiResult nr)
     {
       assert(isUnknown(nr));
       return nr - NTESUKI_UNKNOWN_MIN;

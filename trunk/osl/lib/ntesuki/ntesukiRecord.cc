@@ -3,6 +3,6 @@
 
 osl::ntesuki::NtesukiRecord::NtesukiRecord()
 {
-  std::fill(elements.begin(), elements.end(), newNtesukiUnkown(0));
+  std::fill(elements.begin(), elements.end(), newNtesukiUnknown(0));
 }
 
