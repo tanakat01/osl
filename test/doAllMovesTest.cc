@@ -217,12 +217,4 @@ void doAllMovesTest::testMoveMember(){
     testMoveFile("./kifdat/" + fileName);
   }
 }
-#ifdef MAIN
-int main(int ac,char **ag){
-  CppUnit::TextTestRunner runner;
-  runner.addTest( doAllMovesTest::suite());
-  runner.run();
-  return 0;
-}
-#endif
 
