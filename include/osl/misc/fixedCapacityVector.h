@@ -67,6 +67,14 @@ namespace osl
       assert(index < Capacity);
       std::_Construct(&elements()[index++],e);
     }
+    template <class RangeIterator>
+    void push_back(const RangeIterator& first, const RangeIterator& last)
+    {
+      iterator insert_point = end();
+      index += (last - first);
+      assert(index <= Capacity);
+      std::uninitialized_copy(first, last, insert_point);
+    }
     void pop_back() { 
       std::_Destroy(&elements()[index]);
       --index; 

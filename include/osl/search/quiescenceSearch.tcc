@@ -13,8 +13,9 @@
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/move_order/captureSort.h"
+#include "osl/move_classifier/check.h"
+#include "osl/move_classifier/moveAdaptor.h"
 
-#include "osl/state/hashEffectState.h"
 #include "osl/stat/ratio.h"
 
 #define quiecence_assert(x,m) assert((x) || state.abort(m))
@@ -219,11 +220,10 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
 	alpha = result + EvalTraits<P>::delta;
 	if (has_record)
 	{
-	  // 取り合いの結果詰なら本当に詰
+	  // 現在は取り合いの結果詰でも本当に詰とは限らない
 	  if (base_t::isWinValue(P, cur_val))
 	  {
-	    record->setLowerBound(QSearchTraits::CheckmateSpecialDepth, 
-				  cur_val, move);
+	    record->setLowerBound(depth(), cur_val, move);
 	    assert(EvalTraits<P>::notLessThan(result, beta));
 	    return true;
 	  }
@@ -792,11 +792,13 @@ examineTakeBack(const MoveVector& moves,
 }
 
 template <class EvalT>
-template <osl::Player P, bool calm_move_only, bool first_nolmal_move_only>
+template <osl::Player P, bool calm_move_only, bool first_normal_move_only>
 bool osl::search::QuiescenceSearch<EvalT>::
 examineTakeBack2(const MoveVector& moves,
 		 int& threat2, int& threat1, int beta1, int beta2, eval_t ev)
 {
+  using move_classifier::Check;
+  using move_classifier::MoveAdaptor;
   assert(beta1 % 2);
   assert(beta2 % 2);
   assert(EvalTraits<P>::notLessThan(threat1, threat2));	// threat1 >= threat2
@@ -816,16 +818,16 @@ examineTakeBack2(const MoveVector& moves,
 #endif
     eval_t new_ev = ev;
     ApplyMoveOfTurn::doMove(new_ev, state.state(), *p);
-    if (! EvalTraits<P>::betterThan(new_ev.value(), best_value))
+    if ((! EvalTraits<P>::betterThan(new_ev.value(), best_value))
+	&& (! MoveAdaptor<Check<P> >::isMember(state.state(), *p)))
       continue;
-
     const int beta = EvalTraits<P>::notLessThan(threat1, beta2) ? beta2 : beta1;
     int result;
     typedef QSearchNextTakeBack<QuiescenceSearch,P> helper_t;
     helper_t helper(result, this, threat2+EvalTraits<P>::delta, beta, new_ev, *p);
     state.doUndoMoveLight<P,helper_t>(*p, helper);
 
-    // first_nolmal_move_only:安い順にsortしたので一直線に読む (王手回避はする)
+    // first_normal_move_only:安い順にsortしたので一直線に読む (王手回避はする)
     if (base_t::isWinValue(alt(P), result))
       continue;
 
@@ -839,7 +841,7 @@ examineTakeBack2(const MoveVector& moves,
 	threat1 = best_value;
 	const bool cut = (EvalTraits<P>::betterThan(threat1, beta1)
 			  || EvalTraits<P>::betterThan(threat2, beta2));
-	if (first_nolmal_move_only || cut)
+	if (first_normal_move_only || cut)
 	  return cut;
       } 
       else 
@@ -847,11 +849,11 @@ examineTakeBack2(const MoveVector& moves,
 	assert(EvalTraits<P>::notLessThan(best_value, threat2));
 	threat2 = best_value;
 	const bool cut = EvalTraits<P>::betterThan(threat2, beta2);
-	if (first_nolmal_move_only || cut)
+	if (first_normal_move_only || cut)
 	  return cut;
       }
     }
-    if (first_nolmal_move_only)
+    if (first_normal_move_only)
       break;
   }
   // まともな手が無かった場合
@@ -877,55 +879,14 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
   MoveVector moves;
   const Piece last_move_piece = state.state().getPieceOnBoard(last_to);
   const Piece king_attack_piece = EffectUtil::kingAttackPiece(P, state.state());
+  const bool check_by_lance = (king_attack_piece.ptype() == LANCE);
   int cur_val;
   if (king_attack_piece != Piece::EMPTY())
   {
-    MoveVector escapes;		// 王手回避
-    cur_val = base_t::winByCheckmate(alt(P));
-    QuiescenceGenerator<P>::escapeKing(state.state(), escapes);
-    Position last_drop_to = Position::STAND();
-    for (MoveVector::const_iterator p=escapes.begin(); p!=escapes.end(); ++p)
-    {
-      const Position to = p->to();
-      if (to == last_to)
-      {
-	moves.push_back(*p);
-      }
-      else if (p->ptype() == KING)
-      {
-	cur_val = ev.value();	// KFEND 流: 逃げる場所があれば良しとする
-      }
-      else 
-      {
-	// KFEND 流と違うが無駄合かどうか検証．
-	const int attack_count = state.state().countEffect2(alt(P),to);
-	const int defense_count = state.state().countKingEffect(P,to);
-	if (p->isDrop())
-	{
-	  if (attack_count > defense_count)
-	  {
-	    // 攻方がdrop の王手をかけないので合駒は1手で充分
-	    if (to != last_drop_to)
-	    {
-	      last_drop_to = to;
-	      moves.push_back(*p);
-	    }
-	  }
-	  else
-	  {
-	    cur_val = ev.value(); // 自分の利きが充分なら良いとする
-	  }
-	}
-	else
-	{
-	  // 移動合
-	  if (attack_count > defense_count-1)
-	    moves.push_back(*p);
-	  else
-	    cur_val = ev.value(); // 自分の利きが充分なら良いとする
-	}
-      }
-    }
+    const bool has_safe_move
+      = QuiescenceGenerator<P>::escapeKingInTakeBack(state.state(), moves,
+						     check_by_lance);
+    cur_val = has_safe_move ? ev.value() : base_t::winByCheckmate(alt(P));
   }
   else
   {
@@ -933,6 +894,7 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
     if (EvalTraits<P>::betterThan(cur_val, beta)) // generate の省略
       return cur_val;
     QuiescenceGenerator<P>::capture(state.state(), last_move_piece, moves);
+    SortCaptureMoves::sortByMovingPiece(moves);
   }
   if (EvalTraits<P>::betterThan(cur_val, alpha))
   {
@@ -940,11 +902,6 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
     if (EvalTraits<P>::betterThan(cur_val, beta))
       return cur_val;
   }
-  if (last_attack_piece != Piece::EMPTY())
-    // 無駄合対策で，前に王手をかけた駒優先
-    SortCaptureMoves::sortBySpecifiedPiece(moves, last_attack_piece.position());
-  else
-    SortCaptureMoves::sortByMovingPiece(moves);
 
   assert(EvalTraits<P>::betterThan(alpha, cur_val));
   if (examineTakeBack<P>(moves, cur_val, alpha, beta, ev, king_attack_piece))
@@ -1003,7 +960,7 @@ staticValueWithThreat(eval_t ev, int alpha)
     if (generateAndExamineTakeBack2<O,LANCE>(moves, threat2, threat1, o_beta1, o_beta2, ev))
       goto finish;
   }
-  // 成る手は飛車と角と歩だけ
+  // 成る手は飛車と角と歩 または玉の近傍だけ
   QuiescenceGenerator<O>::template promote<ROOK>(state.state(), moves);
   if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
@@ -1011,6 +968,18 @@ staticValueWithThreat(eval_t ev, int alpha)
   QuiescenceGenerator<O>::template promote<BISHOP>(state.state(), moves);
   if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
+#if 0
+  moves.clear();
+  QuiescenceGenerator<O>::template promote<SILVER>(state.state(), moves, true);
+  if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+    goto finish;
+  QuiescenceGenerator<O>::template promote<KNIGHT>(state.state(), moves, true);
+  if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+    goto finish;
+  QuiescenceGenerator<O>::template promote<LANCE>(state.state(), moves, true);
+  if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+    goto finish;
+#endif
   moves.clear();
   QuiescenceGenerator<O>::template promote<PAWN>(state.state(), moves);
   if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))

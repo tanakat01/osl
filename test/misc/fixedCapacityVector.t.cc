@@ -1,4 +1,4 @@
-/* FixedCapacityVectorTest.cc
+/* FixedCapacityVector.t.cc
  */
 #include "osl/misc/fixedCapacityVector.h"
 #include <cppunit/TestCase.h>
@@ -9,14 +9,30 @@ class FixedCapacityVectorTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE(FixedCapacityVectorTest);
   CPPUNIT_TEST(testUniq);
   CPPUNIT_TEST(testErase);
+  CPPUNIT_TEST(testPushBack);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testUniq();
   void testErase();
+  void testPushBack();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(FixedCapacityVectorTest);
 using namespace osl;
+
+void FixedCapacityVectorTest::testPushBack()
+{
+  FixedCapacityVector<int,6> f123;
+  f123.push_back(1); f123.push_back(2); f123.push_back(3);
+
+  FixedCapacityVector<int,3> f456;
+  f456.push_back(4); f456.push_back(5); f456.push_back(6);
+  
+  f123.push_back(f456.begin(), f456.end());
+  CPPUNIT_ASSERT_EQUAL((size_t)6, f123.size());
+  for (int i=0; i<6; ++i)
+    CPPUNIT_ASSERT_EQUAL(f123[i], i+1);
+}
 
 void FixedCapacityVectorTest::testUniq()
 {
