@@ -489,10 +489,11 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
     CheckmateRecorder::setLeaveReason("empty defense oracle");
     return;
   }
-  Move escapeMove = oracle.best_move;
-  check_assert(escapeMove.player() == alt(P));
-  escapeMove.setCapturePtype(state->getPieceOnBoard(escapeMove.to()).ptype());
-  if (! (*state).template isAlmostValidMove<false>(escapeMove))
+  Move escape_move = oracle.best_move;
+  check_assert(escape_move.player() == alt(P));
+  if (! escape_move.isDrop())
+    escape_move.setCapturePtype(state->getPieceOnBoard(escape_move.to()).ptype());
+  if (! (*state).template isAlmostValidMove<false>(escape_move))
   {
     CheckmateRecorder::setLeaveReason("invalid defense oracle");
     return;
@@ -505,7 +506,7 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
   for (CheckMoveList::iterator p=record->moves.begin();
        p!=record->moves.end(); ++p)
   {
-    if (p->move == escapeMove)
+    if (p->move == escape_move)
     {
       if (! p->flags.isSet(MoveFlags::Solved))
 	record->bestMove = &*p;
@@ -517,10 +518,10 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
   if (! record->hasBestMove()) // 合法な受手でなかった場合など
     goto failure_end;
   check_assert(record->hasBestMove()
-	       && (record->getBestMove()->move == escapeMove));
+	       && (record->getBestMove()->move == escape_move));
   if (! record->getBestMove()->record)
   {
-    CheckTableUtil::allocateNext(escapeMove, record->getBestMove()->record, 
+    CheckTableUtil::allocateNext(escape_move, record->getBestMove()->record, 
 				 table, state->getHash(), path, record);
   }
 
@@ -569,7 +570,7 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
 	  oracleDisprover(this, record->getBestMove()->record, newOracle);
 	CheckmateRecorder::setNextMove(&*record->getBestMove());
 	ApplyMoveWithPath<PlayerTraits<P>::opponent>::doUndoMove
-	  (*state, path, escapeMove,oracleDisprover);
+	  (*state, path, escape_move,oracleDisprover);
       }
     }
     if (pdp.isCheckmateFail())
@@ -610,7 +611,7 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
 failure_end:
   CheckmateRecorder::setLeaveReason("disproof oracle not found");
 #ifdef CHECKMATE_DEBUG
-  CheckmateRecorder::DepthTracer::stream() << escapeMove << " " << path << " " << oracle.path << "\n";
+  CheckmateRecorder::DepthTracer::stream() << escape_move << " " << path << " " << oracle.path << "\n";
 #endif
   if (record->moves.empty())
   {
