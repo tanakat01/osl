@@ -24,7 +24,7 @@ void usage(const char *prog)
   cerr << "Usage: " << prog << " [-a] [-t raw|piece|endgame|composit] [-f pair-file-name] csa-filename"
        << endl;
   exit(1);
-}
+ }
 
 void show(const char *filename, const std::string&);
 
@@ -68,7 +68,7 @@ int main(int argc, char **argv)
   }
 }
 
-void show_composit(const SimpleState& state, const std::string& eval_type)
+void show_composit(const SimpleState& state)
 {
 }
 
