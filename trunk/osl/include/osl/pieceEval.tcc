@@ -164,6 +164,9 @@ namespace osl
 	ptypeO=promote(ptypeO);
 	val+=ptypeEvalTable.getPromoteVal(ptypeO);
       }
+      /**
+       * 相手の利きを伸ばすべき
+       */
       vals[i*2+1]=val;
       // myMove
       if(i>=myPieces.size()){
