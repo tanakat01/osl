@@ -28,6 +28,7 @@ namespace osl
 	EscapeDepthFromRoot = 0, 
 	AttackKnightDepthFromRoot = 2,
 	DropDepthFromRoot = 0,
+	AttackMajorPieceDepthFromRoot = 0,
       };
     };
 
@@ -616,6 +617,21 @@ searchMain(QuiescenceRecord *record,
       QuiescenceGenerator<P>::escapeAll(state.state(), moves);
       recordGeneration<has_record>(record, QuiescenceFlags::ALL_ESCAPE, moves);
       if (examineMoves<P,has_record,false,ALL_ESCAPE>
+	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+	return cur_val;
+    }
+  }
+  if (QSearchPrivateTraits::AttackMajorPieceDepthFromRoot
+      && (depthFromRoot() < QSearchPrivateTraits::AttackMajorPieceDepthFromRoot))
+  {
+    if (! isRecorded<has_record,QuiescenceFlags::Flags>
+	(record, QuiescenceFlags::MAJOR_PIECE_ATTACK))
+    {
+      moves.clear();
+      QuiescenceGenerator<P>::attackMajorPiece(state.state(), moves);
+      recordGeneration<has_record>(record, QuiescenceFlags::MAJOR_PIECE_ATTACK, 
+				   moves);
+      if (examineMoves<P,has_record,true,MAJOR_PIECE_ATTACK>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
 	return cur_val;
     }
