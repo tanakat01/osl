@@ -6,6 +6,7 @@
 #include "osl/stat/histogram.h"
 #include "osl/stat/average.h"
 #include "osl/moveStack.h"
+#include "osl/moveLogProbSet.h"
 #include "osl/pieceEval.h"
 #include "osl/numEffectState.h"
 #include "osl/moveLogProb.h"
@@ -39,9 +40,13 @@ int orderLimit=0;
 size_t firstSkip = 0;
 bool verbose = false;
 
-stat::Average totalProbAverage, totalOrderAverage, totalGeneratedAverage;
+stat::Average totalProbAverage, totalAllProbAverage,
+  totalOrderAverage, totalGeneratedAverage;
 const size_t phWidth = 200, phLength=8;
+/** 棋譜の指手の確率 */
 stat::Histogram totalProbHistogram(phWidth, phLength);
+/** 作成した全ての指手の確率 */
+stat::Histogram totalAllProbHistogram(phWidth, phLength);
 const size_t ohWidth = 10, ohLength=10;
 stat::Histogram totalOrderHistogram(ohWidth, ohLength);
 stat::Histogram totalGeneratedHistogram(ohWidth, ohLength);
@@ -99,7 +104,7 @@ public:
 			std::greater<int> > sorter_t;
   void show(std::ostream& os, const sorter_t& sorter) const
   {
-    os << "\nname  hit  redherring  hit%  order  prob.\n";
+    os << "\nname 正解生成回数 高確率手作成回数 正解以上の確率の手の正解率 順番 確率\n";
     for (sorter_t::const_iterator p=sorter.begin(); p!=sorter.end(); ++p)
     {
       const int hit = p->first;
@@ -165,10 +170,12 @@ int main(int argc, char **argv)
   std::cout << "\n"
 	    << "average order " << totalOrderAverage.getAverage() << "\n";
   totalOrderHistogram.show(std::cout);
-  std::cout << "average generated " << totalGeneratedAverage.getAverage() << "\n";
+  std::cout << "average generated moves " << totalGeneratedAverage.getAverage() << "\n";
   totalGeneratedHistogram.show(std::cout);
-  std::cout << "average probability " << totalProbAverage.getAverage() << "\n";
+  std::cout << "average probability of recorded moves " << totalProbAverage.getAverage() << "\n";
   totalProbHistogram.show(std::cout);
+  std::cout << "average probability of all moves " << totalAllProbAverage.getAverage() << "\n";
+  totalAllProbHistogram.show(std::cout);
   book.show(std::cout);
 }
 
@@ -233,6 +240,15 @@ void testFile(const char *filename)
 	ProbOfEachCategory a(env, move, &reporter);
 	a.analyze(StandardMoveGenerator());
 	std::cout << "\n";
+      }
+
+      MoveLogProbSet allMoves;
+      CategoryListUtil::gatherAllMoves<StandardMoveGenerator>(env, allMoves);
+      for (MoveLogProbSet::iterator p=allMoves.begin(); 
+	   p!=allMoves.end(); ++p)
+      {
+	totalAllProbHistogram.add(p->getLogProb());
+	totalAllProbAverage.add(p->getLogProb());
       }
     }
     state.doMove(move);
