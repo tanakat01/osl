@@ -37,6 +37,11 @@ namespace osl
     Piece() : piece(EMPTY().piece)
     {
     }
+    /**
+     * ¶Ì¤òºî¤ë
+     */
+    static const Piece makeKing(Player owner, Position position);
+
     Ptype ptype() const {
       return static_cast<Ptype>((piece>>16)&0xf);
     }

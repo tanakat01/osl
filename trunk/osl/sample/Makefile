@@ -52,26 +52,27 @@ CXXFLAGS =  -DOSL_HOME=\"$(shell dirname `pwd`)\" $(PROF) $(OTHERFLAGS) $(CXXOPT
 
 PERFORMANCE_SRCS = generatorPerf.cc checkHashPerf.cc isCheckPerf.cc pin_perf.cc
 # commented out because their compilation take very long time: checkMovePerf.cc simpleMovePerf.cc fixedDepthSearchPerf.cc
-PPAIR_SRCS = pairdiff.cc pairedit.cc pairedit-defense.cc pairstat.cc \
-	show-state.cc
+EVAL_SRCS = show-state.cc
+PPAIR_SRCS = pairdiff.cc pairedit.cc pairedit-defense.cc pairstat.cc 
 DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc \
 	printPtypeO.cc
 SRCS = generatorstat.cc checkstat.cc quiescencestat.cc random_play.cc \
 	showRecord.cc showOpening.cc \
 	progress/show-state.cc \
 	$(patsubst %.cc,performance/%.cc,$(PERFORMANCE_SRCS)) \
-	$(patsubst %.cc,ppair/%.cc,$(PPAIR_SRCS)) \
+	$(patsubst %.cc,eval/%.cc,$(EVAL_SRCS)) \
+	$(patsubst %.cc,eval/ppair/%.cc,$(PPAIR_SRCS)) \
 	$(patsubst %.cc,debug/%.cc,$(DEBUG_SRCS))
 
 
-PROGRAMS = $(SRCS:.cc=)
+PROGRAMS = $(SRCS:.cc=) convert
 CC = $(CXX)
 
 # CC, LDFLAGS, LOADLIBES を定義しておくと
 # %.o から % を勝手に作ってくれるので
 # 特別なもの以外は書く必要がない
 
-all: $(PROGRAMS) convert
+all: $(PROGRAMS)
 $(PROGRAMS): $(OSL_LIB_DIR)/libosl.a 
 
 convert: convert.o openingBookConverter.o

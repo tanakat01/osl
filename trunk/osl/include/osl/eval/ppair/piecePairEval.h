@@ -71,7 +71,6 @@ namespace osl
 	{
 	  return PieceEval::captureValue(ptypeo); 
 	}
-	static void showValues(std::ostream&, const SimpleState&, const container::PieceValues&);
       };
 
       template <class Table>

@@ -2,8 +2,15 @@
 #define _PIECE_VALUES_H
 #include "osl/piece.h"
 #include "osl/misc/carray.h"
+#include <iosfwd>
+
 namespace osl
 {
+  namespace state
+  {
+    class SimpleState;
+  } // namespace state
+  
   namespace container
   {
     /**
@@ -16,6 +23,7 @@ namespace osl
       ~PieceValues();
       
       int sum() const;
+      void showValues(std::ostream&, const state::SimpleState&) const;
     };
   } // namespace container
   using container::PieceValues;

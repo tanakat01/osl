@@ -152,9 +152,9 @@ void PiecePairPieceEvalTest::testSum()
 		    << " != " << sum_eval.rawValue();
 	  PieceValues values;
 	  PiecePairPieceEval::setValues(state, values);
-	  PiecePairPieceEval::showValues(std::cerr, state, values);
+	  values.showValues(std::cerr, state);
 	  PiecePairRawEval::setValues(state, values);
-	  PiecePairRawEval::showValues(std::cerr, state, values);
+	  values.showValues(std::cerr, state);
 	}
       }
       CPPUNIT_ASSERT(abs(expected - actual) < tolerance);

@@ -1,0 +1,124 @@
+/**
+ * defenseKing.cc
+ */
+#include "osl/eval/endgame/defenseKing.h"
+#include "osl/eval/pieceEval.h"
+#include "osl/misc/carray.h"
+
+// YSSの評価値を真似
+// http://www32.ocn.ne.jp/~yss/book.html#SEC3
+//
+//         0   1   2   3   4   5   6   7   8 (Ｘ距離)
+//   +8   50  50  50  50  50  50  50  50  50
+//   +7   56  53  50  50  50  50  50  50  50
+//   +6   64  61  55  50  50  50  50  50  50
+//   +5   79  77  70  65  54  51  50  50  50
+//   +4  100  99  95  87  74  58  50  50  50
+//   +3  116 117 101  95  88  67  54  50  50
+//   +2  131 129 124 114  90  71  59  51  50
+//   +1  137 138 132 116  96  76  61  53  50
+//    0  142 142 136 118  98  79  64  52  50  <--- 中心
+//   -1  132 132 129 109  95  75  60  51  50
+//   -2  121 120 105  97  84  66  54  50  50
+//   -3   95  93  89  75  68  58  51  50  50
+//   -4   79  76  69  60  53  50  50  50  50
+//   -5   64  61  55  51  50  50  50  50  50
+//   -6   56  52  50  50  50  50  50  50  50
+//   -7   50  50  50  50  50  50  50  50  50
+//   -8   50  50  50  50  50  50  50  50  50
+
+namespace osl
+{
+  namespace
+  {
+    const CArray<int,19*9> yss_bonus = {{
+      // 桂，香は一段下げるため，+9 から -9 まで取る
+      50,  50,  50,  50,  50,  50,  50,  50,  50,
+      50,  50,  50,  50,  50,  50,  50,  50,  50,
+      56,  53,  50,  50,  50,  50,  50,  50,  50,
+      64,  61,  55,  50,  50,  50,  50,  50,  50,
+      79,  77,  70,  65,  54,  51,  50,  50,  50,
+     100,  99,  95,  87,  74,  58,  50,  50,  50,
+     116, 117, 101,  95,  88,  67,  54,  50,  50,
+     131, 129, 124, 114,  90,  71,  59,  51,  50,
+     137, 138, 132, 116,  96,  76,  61,  53,  50,
+     142, 142, 136, 118,  98,  79,  64,  52,  50,
+     132, 132, 129, 109,  95,  75,  60,  51,  50,
+     121, 120, 105,  97,  84,  66,  54,  50,  50,
+      95,  93,  89,  75,  68,  58,  51,  50,  50,
+      79,  76,  69,  60,  53,  50,  50,  50,  50,
+      64,  61,  55,  51,  50,  50,  50,  50,  50,
+      56,  52,  50,  50,  50,  50,  50,  50,  50,
+      50,  50,  50,  50,  50,  50,  50,  50,  50,
+      50,  50,  50,  50,  50,  50,  50,  50,  50,
+      50,  50,  50,  50,  50,  50,  50,  50,  50,
+    }};
+  } // anonymous namespace
+} // namespace osl
+
+
+
+osl::eval::endgame::DefenseKing::
+Table::Table()
+{
+  data.fill(0);
+  for (int king_x=1; king_x<=9; ++king_x)
+  {
+    for (int king_y=1; king_y<=9; ++king_y)
+    {
+      const Position king(king_x, king_y);
+      for (int p=PTYPE_PIECE_MIN; p<=PTYPE_MAX; ++p)
+      {
+	const Ptype ptype = static_cast<Ptype>(p);
+	assert(isPiece(ptype));
+	const Ptype basic_type = unpromote(ptype);
+
+	const int ptype_value
+	  = Ptype_Eval_Table.value(newPtypeO(BLACK,ptype));
+	// 持駒
+	valueOf(king, BLACK, Position::STAND(), ptype) = ptype_value;
+	valueOf(king, WHITE, Position::STAND(), ptype) = -ptype_value;
+	// 盤上
+	for (int defense_x=1; defense_x<=9; ++defense_x)
+	{
+	  const int relative_x = abs(king_x - defense_x);
+	  for (int defense_y=1; defense_y<=9; ++defense_y)
+	  {
+	    const Position defender(defense_x, defense_y);
+	    if ((basic_type == ROOK) || (basic_type == BISHOP)
+		|| (basic_type == KING))
+	    {
+	      // 玉はそのまま
+	      // 大駒もとりあえずそのまま 
+	      valueOf(king, BLACK, defender, ptype) = ptype_value;
+	      valueOf(king, WHITE, defender, ptype) = -ptype_value;
+	      continue;
+	    }
+
+	    const int relative_y_black_king 
+	      = (((ptype == KNIGHT)||(ptype == LANCE))
+		 ? defense_y - king_y + 1 // 桂香は一段遠くから評価
+		 : defense_y - king_y);
+	    const int relative_y_white_king = - relative_y_black_king;
+
+	    const int bonus_black_king
+	      = yss_bonus[relative_x + (relative_y_black_king+9)*9];
+	    const int bonus_white_king
+	      = yss_bonus[relative_x + (relative_y_white_king+9)*9];
+
+	    const int black_defense =  ptype_value*bonus_black_king/100;
+	    const int white_defense = -ptype_value*bonus_white_king/100;
+
+	    valueOf(king, BLACK, defender, ptype) = black_defense;
+	    valueOf(king, WHITE, defender, ptype) = white_defense;
+	  }
+	}
+      }
+    }
+  }
+}
+
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

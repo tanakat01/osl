@@ -28,7 +28,9 @@ namespace osl
     SILVER=13,
     BISHOP=14,
     ROOK=15,
+
     PTYPE_MIN=0,
+    PTYPE_BASIC_MIN=KING,
     PTYPE_PIECE_MIN=2,
     PTYPE_MAX=15,
   };

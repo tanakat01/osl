@@ -66,6 +66,8 @@ OBJS = 	\
 	container/pieceVector.o container/ptypeOPositionVector.o \
 	container/nearMask.o container/pieceValues.o \
 	eval/pieceEval.o \
+	eval/endgame/attackKing.o eval/endgame/defenseKing.o \
+	eval/endgame/kingPieceTable.o eval/endgame/attackDefense.o \
 	eval/ppair/piecePairRawTable.o eval/ppair/piecePairPieceTable.o \
 	eval/ppair/endgameEval.o eval/ppair/piecePairEvalBase.o \
 	state/pawnMaskState.o state/evalHashEffectState.o \

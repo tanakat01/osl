@@ -63,6 +63,15 @@ namespace osl
 	return EvalTraits<WHITE>::notLessThan(v1,v2);
     }
 
+    inline int max(Player p, int v1, int v2)
+    {
+      assert(isValid(p));
+      if (p == BLACK)
+	return EvalTraits<BLACK>::max(v1,v2);
+      else
+	return EvalTraits<WHITE>::max(v1,v2);
+    }
+
     /**
      * playerにとってちょっと高い値
      */
