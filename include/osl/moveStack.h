@@ -8,6 +8,7 @@ namespace osl
   {
     MoveVector data;
   public:
+    MoveStack();
     void clear() { data.clear(); }
     void push(Move m) { data.push_back(m); }
     void pop() { data.pop_back(); }

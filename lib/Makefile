@@ -52,7 +52,7 @@ OBJS = 	generateOpenMoves.o generateAddEffectMoves.o generateDropMoves.o \
 	rotBitmapEffect.o xmmEffect.o hash.o openingBook.o pieceEval.o \
 	progress.o checkTableAnalyzer.o \
 	moveLogProb.o mtdfRecorder.o bitSimpleState.o evalHashEffectState.o \
-	simpleHashTable.o kisen.o \
+	simpleHashTable.o kisen.o moveStack.o \
 	numEffectState.o hashEffectState.o \
 	moveVector.o moveLogProbVector.o killerMoveTable.o \
 	piecePairEval.o pairEvalHashEffectState.o \

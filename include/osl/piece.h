@@ -148,7 +148,7 @@ static inline Player getOwner(Piece piece){
   return static_cast<Player>(static_cast<int>(piece)>>20);
 }
 
-// Player Pの駒が，board[]がpの点に移動できるか?
+/** Player Pの駒が，board[]がpの点に移動できるか? */
 template<Player P>
 bool canMoveOn(Piece p);
 
