@@ -3,11 +3,15 @@
  */
 #include "osl/csaString.h"
 #include "osl/numEffectState.h"
+#include "osl/nullBoardEffect.h"
 #include "osl/evalHashEffectState.h"
 
 #include "osl/generateAddEffectMoves.h"
 #include "osl/generateAddEffectMovesWithoutEffect.h"
 #include "osl/generateEscapeMoves.h"
+#include "osl/generateEscapeMoves.tcc"
+#include "osl/generateCaptureMoves.tcc"
+#include "osl/generateAllMoves.tcc"
 #include "osl/applyMove.h"
 #include "osl/storeMoveAction.h"
 #include "osl/perfmon.h"
@@ -35,8 +39,6 @@ struct DoUndoHelper
   }
 };
 
-typedef NumEffectState effect_state_t;
-
 template <Player P, typename State, bool isAttack,bool withoutEffect>
 void nextMoves(State& state,int level)
 {
@@ -52,10 +54,10 @@ void nextMoves(State& state,int level)
     if (state.hasEffectBy(P,opKingPosition)) // 逃げる手になっていない
       return; // 詰
     if(withoutEffect)
-      GenerateAddEffectMovesWithoutEffect<typename effect_state_t::simple_state_t,StoreMoveAction>::
+      GenerateAddEffectMovesWithoutEffect<typename State::simple_state_t,StoreMoveAction>::
 	generateMoves(P,state,opKingPosition,store);
     else
-      GenerateAddEffectMoves<effect_state_t,StoreMoveAction>::
+      GenerateAddEffectMoves<typename State::effect_state_t,StoreMoveAction>::
 	generateMoves(P,state,opKingPosition,store);
   }
   else
@@ -67,7 +69,7 @@ void nextMoves(State& state,int level)
 
     Piece myKing=state.template getKingPiece<P>();
     Piece attackPiece=state.hasEffectPiece(alt(P),getPosition(myKing));
-    GenerateEscapeMoves<effect_state_t,StoreMoveAction>::
+    GenerateEscapeMoves<typename State::effect_state_t,StoreMoveAction>::
       template generateMovesBy<P,KING>
       (state,myKing, getPosition(attackPiece),store);
   }
@@ -84,12 +86,13 @@ int main(int argc,char **argv){
   bool effectMode=true;
   bool hashMode=false;
   bool evalMode=false;
+  bool nullMode=false;
   bool withoutEffectMode=false;
   int level=3;
   extern char *optarg;
 
   char c;
-  while ((c = getopt(argc, argv, "l:dehEw")) != EOF)
+  while ((c = getopt(argc, argv, "l:dehEnw")) != EOF)
   {
     switch(c)
     {
@@ -100,6 +103,8 @@ int main(int argc,char **argv){
     case 'h':	hashMode=true;
       break;
     case 'E':	evalMode=true;
+      break;
+    case 'n':	nullMode=true;
       break;
     case 'w':	withoutEffectMode=true;
       break;
@@ -147,6 +152,12 @@ int main(int argc,char **argv){
       nextMoves<WHITE,HashEffectState,false,true>(hState,0);
     else
       nextMoves<WHITE,HashEffectState,false,false>(hState,0);
+  }
+  else if(nullMode){
+    std::cerr << "nullBoardEffectMode" << std::endl;
+    typedef NullBoardEffect<BitSimpleState> effect_state_t;
+    effect_state_t neState(state);
+    nextMoves<WHITE,effect_state_t,false,true>(neState,0);
   }
   else 
   {
