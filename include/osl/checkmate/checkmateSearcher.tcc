@@ -32,11 +32,6 @@
  */
 #define PAWN_CHECKMATE_SENSITIVE
 
-/**
- * 内部ノードの再展開抑制のための大きめの閾値 (Kishimoto2003?)
- */
-// #define CHECK_EXTRA_LIMIT
-
 #define check_assert(x) assert((x) || (CheckMateRecorder::dumpStack(),0))
 
 namespace osl

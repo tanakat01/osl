@@ -171,8 +171,8 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
 #ifdef CHECK_EXTRA_LIMIT
   // (分母が)いい加減な平均
   const unsigned int proofAverage = 
-    std::max((size_t)1u, sumProofs / (moves.size()+1)); // guard against div by 0 
-  return proofAverage;
+    1 + (sumProofs / (moves.size()+1)); // guard against div by 0 
+  return std::min(32u, proofAverage);
 #else
   return 0;
 #endif
@@ -328,8 +328,8 @@ selectBestDefenseMoveMain(unsigned int& childBestDisProofNumber,
 
 #ifdef CHECK_EXTRA_LIMIT
   const unsigned int disProofAverage
-    = std::max((size_t)1u, sumDisProofs / (moves.size() +1)); // guard against div by 0 
-  return disProofAverage;
+    = 1 + (sumDisProofs / (moves.size() +1)); // guard against div by 0 
+  return std::min(32u, disProofAverage);
 #else
   return 0;
 #endif
