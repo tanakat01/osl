@@ -3,7 +3,6 @@
 #include "osl/effect.h"
 #include "osl/effectPass.h"
 #include "osl/numBitmapEffect.h"
-#include "osl/alwaysMoveAction.h"
 #include "osl/state.h"
 #ifdef APPLY_MOVE_DEBUG
 #  include <boost/type_traits/is_base_and_derived.hpp>
