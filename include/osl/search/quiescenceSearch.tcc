@@ -687,10 +687,10 @@ examineTakeBack2(const MoveVector& moves,
 {
   assert(beta1 % 2);
   assert(beta2 % 2);
-  assert(EvalTraits<P>::notLessThan(threat1, threat2));
-  assert(EvalTraits<P>::betterThan(beta1, threat1));
-  assert(EvalTraits<P>::betterThan(beta2, threat2));
-  assert(EvalTraits<P>::notLessThan(beta1, beta2));
+  assert(EvalTraits<P>::notLessThan(threat1, threat2));	// threat1 >= threat2
+  assert(EvalTraits<P>::betterThan(beta1, threat1)); // beta1 > threat1
+  assert(EvalTraits<P>::betterThan(beta2, threat2)); // beta2 > threat2
+  assert(EvalTraits<P>::notLessThan(beta1, beta2)); // beta1 >= beta2
   int best_value = threat2;
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
