@@ -53,7 +53,7 @@ BOARD_OBJS = generateAllMovesTest.o boardTest.o ptypeTest.o \
         captureEscapeMoveGenTest.o otherMoveGenTest.o \
 	kanjiPrintTest.o fixedCapacityVectorTest.o compositEvalTest.o  \
 	generateCaptureMovesTest.o piecePairEvalTest.o 
-SEARCH_OBJS = mtdfTest.o \
+SEARCH_OBJS = mtdfTest.o dualCheckMateSearcherTest.o \
 	mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \
 	mtdfCaptureCheckIDTest.o compositMtdfCaptureCheckIDTest.o 
 # mtdfCaptureCheckTest.o mtdfCaptureCheckTableTest.o 
