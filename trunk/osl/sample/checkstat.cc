@@ -18,10 +18,11 @@ using namespace osl;
 void usage(const char *prog)
 {
   using namespace std;
-  cerr << "Usage: " << prog << " [-vp] csa-filenames "
+  cerr << "Usage: " << prog << " [-vp] [-A depth(>0)] csa-filenames "
        << endl
        << "-v show result\n"
-       << "-v show proof tree\n"
+       << "-p show proof tree\n"
+       << "-A depth  show all tree\n"
        << endl;
   exit(1);
 }
@@ -31,6 +32,7 @@ bool verbose=false;
 unsigned long long totalCycles=0;
 size_t defaultLimit = 0;
 bool showProofTree = false;
+int showAllTreeDepth = 0;
 
 int main(int argc, char **argv)
 {
@@ -40,10 +42,12 @@ int main(int argc, char **argv)
   extern int optind;
     
   char c;
-  while ((c = getopt(argc, argv, "l:pvh")) != EOF)
+  while ((c = getopt(argc, argv, "A:l:pvh")) != EOF)
   {
     switch(c)
     {
+    case 'A':	showAllTreeDepth = atoi(optarg);
+      break;
     case 'l':	defaultLimit = atoi(optarg);
       break;
     case 'p':	showProofTree = true;
@@ -129,12 +133,14 @@ void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
     totalCycles += clock_stop();
     if (verbose)
     {
+      const CheckHashTable& table = searcher.getTable(alt(P));
+      const CheckHashRecord *record = table.find(state.getHash());
+      CheckTableAnalyzer analyzer;
+      if (showAllTreeDepth)
+	analyzer.showTree(record,std::cout,showAllTreeDepth,false);
       if (lose)
       {
 	std::cerr << "lose\n";
-	CheckTableAnalyzer analyzer;
-	const CheckHashTable& table = searcher.getTable(alt(P));
-	const CheckHashRecord *record = table.find(state.getHash());
 	std::cerr << "proof tree " << analyzer.proofTreeSize(record,false)
 		  << "\n";
 	if (showProofTree)
@@ -143,14 +149,11 @@ void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
       }
       else
       {
-	const CheckHashTable& table = searcher.getTable(alt(P));
-	const CheckHashRecord *record = table.find(state.getHash());
 	assert(record);
 	if (isFinal(record->proofDisProof))
 	{
 	  std::cerr << "escape\n";
 	  assert(isCheckmateFail(record->proofDisProof));
-	  CheckTableAnalyzer analyzer;
 	  std::cerr << "disproof tree " << analyzer.proofTreeSize(record,true)
 		    << "\n";
 	  if (showProofTree)
@@ -169,12 +172,14 @@ void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
     totalCycles += clock_stop();
     if (verbose)
     {
+      const CheckHashTable& table = searcher.getTable(P);
+      const CheckHashRecord *record = table.find(state.getHash());
+      CheckTableAnalyzer analyzer;
+      if (showAllTreeDepth)
+	analyzer.showTree(record,std::cout,showAllTreeDepth,false);
       if (win)
       {
 	std::cerr << "win by " << checkMateMove << "\n";
-	CheckTableAnalyzer analyzer;
-	const CheckHashTable& table = searcher.getTable(P);
-	const CheckHashRecord *record = table.find(state.getHash());
 	std::cerr << "proof tree " << analyzer.proofTreeSize(record,true)
 		  << "\n";
 	if (showProofTree)
@@ -183,14 +188,11 @@ void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
       }
       else
       {
-	const CheckHashTable& table = searcher.getTable(P);
-	const CheckHashRecord *record = table.find(state.getHash());
 	assert(record);
 	if (isFinal(record->proofDisProof))
 	{
 	  std::cerr << "no checkmate\n";
 	  assert(isCheckmateFail(record->proofDisProof));
-	  CheckTableAnalyzer analyzer;
 	  std::cerr << "disproof tree " << analyzer.proofTreeSize(record,false)
 		    << "\n";
 	  if (showProofTree)
