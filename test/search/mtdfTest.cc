@@ -110,7 +110,7 @@ void MtdfTest::testProblems3()
   osl::SearchRecorder recorder("MtdfTest.testProblems1500");
   recorder.setLogMargin(100);
   testProblems(recorder, problems1, numProblems1, 1500);
-  // recorder.setLogMargin(1500);
+  recorder.setLogMargin(1500);
   testProblems(recorder, problems3, numProblems3, 1500);
 }
 

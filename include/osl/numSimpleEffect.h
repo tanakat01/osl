@@ -223,37 +223,19 @@ namespace osl
      * @param player 攻撃側
      * @param target 対象のマス
      */
-    bool hasMultipleEffectBy(Player player,Position target) const {
-#if 1
+    bool hasMultipleEffectBy(Player player,Position target) const 
+    {
       PieceMask effectMask=getOnBoardMask(player)&effects.getEffect(target);
       return effectMask.hasMultipleBit();
-#else
-      NumBitmapEffect effect=effects.getEffect(target);
-      mask_t mask1=effect.getMask(1);
-#if 0
-      mask1|=mask1>>8;
-#endif
-      const PieceMask& onBoardMask=getOnBoardMask(player);
-      mask1&=onBoardMask.getMask(1);
-#if 0
-      /** 短い利きだけで複数の利きを作ることはできない */
-      if (mask1==0) return false;
-#else
-      /** というのは, 王手の時にのみ言えること */
-      if (mask1==0){
-	unsigned int mask0=effect.getMask(0);
-	mask0&=onBoardMask.getMask(0);
-	if (mask0==0) return false;
-	int num=bsf(mask0);
-	return mask0!=(1u<<num);
-      }
-#endif
-      int num=bsf(mask1);
-      if (mask1!=(1u<<num)) return true;
-      unsigned int mask0=effect.getMask(0);
-      mask0&=onBoardMask.getMask(0);
-      return mask0!=0;
-#endif
+    }
+    /**
+     * 利きの数を2まで数える
+     * @return 0,1,2 (2の場合は2以上)
+     */
+    int countBit2(Player player,Position target) const 
+    {
+      PieceMask effectMask=getOnBoardMask(player)&effects.getEffect(target);
+      return effectMask.countBit2();
     }
 
     /**

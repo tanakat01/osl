@@ -40,10 +40,23 @@ namespace osl
 	      static_cast<mask_int_t>(mask[1]))==0u;
     }
     bool hasMultipleBit() const{
-      if(isEmpty()) return false;
-      if(mask[0]==static_cast<mask_t>(0u)) return osl::hasMultipleBit(mask[1]);
-      if(mask[1]==static_cast<mask_t>(0u)) return osl::hasMultipleBit(mask[0]);
+      if (isEmpty()) return false;
+      if (mask[0]==static_cast<mask_t>(0u)) return osl::hasMultipleBit(mask[1]);
+      if (mask[1]==static_cast<mask_t>(0u)) return osl::hasMultipleBit(mask[0]);
       return true;
+    }
+    /**
+     * bit の数を2まで数える
+     * @return 0,1,2 (2の場合は2以上)
+     */
+    int countBit2() const 
+    {
+      if (isEmpty()) return 0;
+      if (mask[0]==static_cast<mask_t>(0u)) 
+	return osl::countBit2(mask[1]);
+      if (mask[1]==static_cast<mask_t>(0u)) 
+	return osl::countBit2(mask[0]);
+      return 2;
     }
   };
 } // namespace osl
