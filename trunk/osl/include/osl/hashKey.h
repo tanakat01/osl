@@ -33,7 +33,7 @@
 namespace osl
 {
 #ifdef USE_HASHKEY_MIX
-  typedef HashKeyMix<HashKey64,HashKey32> HashKeyBase;
+  typedef HashKeyMix<HashKey32,HashKey64> HashKeyBase;
 #else
 #ifdef USE_HASHKEY64
   typedef HashKey64 HashKeyBase;
