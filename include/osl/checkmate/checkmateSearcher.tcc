@@ -329,6 +329,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     {
       check_assert(! isPawnDropFoul(bestMove->record->proofDisProof, 
 				    bestMove->move));
+      check_assert(bestMove == record->bestMove);
       (*record).template propagateCheckMate<P>(CheckMate);
       CheckMateRecorder::setLeaveReason("checkmate found");
       return; // 詰み
@@ -378,6 +379,10 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     {
       if (! isPawnDropFoul(pdp, bestMove->move))
       {
+	if (record->bestMove == 0) // TODO: 誰が書きかえているか追及 2147棋譜 52手付近
+
+	  record->bestMove = bestMove;
+	check_assert(bestMove == record->bestMove);
 	(*record).template propagateCheckMate<P>(CheckMate); // CheckMate instead of NoEscape
 	CheckMateRecorder::setLeaveReason("checkmate found after move");
 	return; // 詰み

@@ -90,10 +90,10 @@ namespace osl
 #ifdef SAMEBOARDLIST_STAT
 	  ratio.add(p == 0);
 #endif	  
-	  if (! record.twins.empty())
-	    disproofSimulation = &record;
 	  if (p == 0)
 	    proofSimulation = &record;
+	  else if (! record.twins.empty())
+	    disproofSimulation = &record;
 	}
       }
       static
