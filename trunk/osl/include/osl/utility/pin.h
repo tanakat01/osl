@@ -3,7 +3,7 @@
 #ifndef _PIN_H
 #define _PIN_H
 
-#include "osl/simpleState.h"
+#include "osl/numEffectState.h"
 #include "osl/pieceMask.h"
 namespace osl
 {
@@ -18,17 +18,21 @@ namespace osl
     {
     private:
       /**
+       * diff方向にあるPiece を求める. 
+       * TODO: State によっては高速に求められる
+       * 可能性があるのでどこかに移動．
        * @return 盤外ならPTYPE_EDGE
        */
       static Piece nextPiece(const SimpleState& state, Position cur, Offset diff)
       {
+	assert(diff);
 	cur += diff;
 	while (state.getPieceAt(cur) == PIECE_EMPTY)
 	  cur += diff;
 	return state.getPieceAt(cur);
       }
       template <Direction DIR>
-      static void testDirection(const SimpleState& state, Position target, 
+      static void findDirection(const SimpleState& state, Position target,
 				Player defense, PieceMask& pins)
       {
 	const Offset diff = directionTable.getOffset(defense, DIR);
@@ -56,18 +60,29 @@ namespace osl
       {
 	assert(isOnBoard(target));
 	PieceMask result;
-	testDirection<UL>(state, target, defense, result);
-	testDirection<U>(state, target, defense, result);
-	testDirection<UR>(state, target, defense, result);
-	testDirection<L>(state, target, defense, result);
-	testDirection<R>(state, target, defense, result);
-	testDirection<DL>(state, target, defense, result);
-	testDirection<D>(state, target, defense, result);
-	testDirection<DR>(state, target, defense, result);
+	findDirection<UL>(state, target, defense, result);
+	findDirection<U>(state, target, defense, result);
+	findDirection<UR>(state, target, defense, result);
+	findDirection<L>(state, target, defense, result);
+	findDirection<R>(state, target, defense, result);
+	findDirection<DL>(state, target, defense, result);
+	findDirection<D>(state, target, defense, result);
+	findDirection<DR>(state, target, defense, result);
 	return result;
       }
     private:
-      static void testOffset(const SimpleState& state, 
+      static bool hasEffectWithOffset(const SimpleState& state, 
+				      Piece attack_piece, Piece pin, Offset diff)
+      {
+	const Piece attack_piece2 = nextPiece(state, getPosition(pin), diff);
+	return attack_piece == attack_piece2;
+      }
+      static bool hasEffectWithOffset(const NumEffectState& state, 
+				      Piece attack_piece, Piece pin, Offset)
+      {
+	return state.hasEffectByPiece(attack_piece, getPosition(pin));
+      }
+      static void findOffset(const NumEffectState& state, 
 			     Piece attack_piece, Position target, 
 			     Player defense, Offset diff, PieceMask& pins)
       {
@@ -75,13 +90,12 @@ namespace osl
 	assert(isPiece(pin));
 	if (getOwner(pin) != defense)
 	  return;
-	const Piece attack_piece2 = nextPiece(state, getPosition(pin), diff);
-	if (attack_piece != attack_piece2)
+	if (! hasEffectWithOffset(state, attack_piece, pin, diff))
 	  return;
 	pins.setNum(getNum(pin));
       }
       template <Ptype PTYPE>
-      static void testPtype(const SimpleState& state, Position target, 
+      static void findPtype(const NumEffectState& state, Position target, 
 			    Player attack, Player defense, PieceMask& result)
       {
 	assert((PTYPE == ROOK) || (PTYPE == BISHOP));
@@ -90,18 +104,19 @@ namespace osl
 	     i < PtypeTraits<PTYPE>::indexLimit; ++i)
 	{
 	  const Piece attack_piece = state.getPieceOf(i);
-	  if (isOnBoard(attack_piece) && (getOwner(attack_piece) == attack))
+	  if (isOnBoardByOwner(attack, attack_piece))
 	  {
 	    const Position attack_position = getPosition(attack_piece);
 	    const Offset32 diff = positionDiff(attack_position, target);
-	    const Offset offset
-	      = directionTable.getShortOffsetNotKnight(diff);
-	    if (offset == 0)	// 一直線か
+	    const EffectContent effect 
+	      = ptypeTable.getEffect(attack_ptypeo, diff);
+	    if (! hasEffect(effect)) // 利きはあるか
 	      continue;
-	    if (! hasEffect(ptypeTable.getEffect(attack_ptypeo, diff)))
-	      continue;		// 利きはあるか
-	    testOffset(state, attack_piece, target, defense, 
-		       offset, result);
+	    const Offset offset = effectOffset(effect);
+	    if (! offset)	// 隣にいる場合: pin はない
+	      continue;
+	    findOffset(state, attack_piece, target, defense, 
+			    offset, result);
 	  }
 	}
       }
@@ -110,17 +125,17 @@ namespace osl
        * 飛車角は駒の位置から判断する計算方法.
        * @see make, makeNaive
        */
-      static PieceMask makeByPiece(const SimpleState& state, Position target, 
+      static PieceMask makeByPiece(const NumEffectState& state, Position target, 
 				   Player defense)
       {
 	assert(isOnBoard(target));
 	const Player attack = alt(defense);
 	PieceMask result;
 	// 香車
-	testDirection<U>(state, target, defense, result);
+	findDirection<U>(state, target, defense, result);
 	// 飛車 角
-	testPtype<ROOK>(state, target, attack, defense, result);
-	testPtype<BISHOP>(state, target, attack, defense, result);
+	findPtype<ROOK>(state, target, attack, defense, result);
+	findPtype<BISHOP>(state, target, attack, defense, result);
 	return result;
       }
 
@@ -130,15 +145,15 @@ namespace osl
        * @param defense pin されている駒の所有者
        * @see makeByPiece, makeNaive
        */
-      static PieceMask make(const SimpleState& state, Position target, 
+      static PieceMask make(const NumEffectState& state, Position target, 
 			    Player defense)
       {
-	return makeNaive(state, target, defense);
+	return makeByPiece(state, target, defense);
       }
       /**
        * defense の王を守るために pin されている駒を計算する
        */
-      static PieceMask make(const SimpleState& state, Player defense)
+      static PieceMask make(const NumEffectState& state, Player defense)
       {
 	return makeByPiece(state, defense);
       }
@@ -146,7 +161,7 @@ namespace osl
       {
 	return makeNaive(state, state.getKingPosition(defense), defense);
       }
-      static PieceMask makeByPiece(const SimpleState& state, Player defense)
+      static PieceMask makeByPiece(const NumEffectState& state, Player defense)
       {
 	return makeByPiece(state, state.getKingPosition(defense), defense);
       }

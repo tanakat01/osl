@@ -6,8 +6,8 @@
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
-#include <fstream>
 #include <iostream>
+#include <fstream>
 
 using namespace osl;
 using namespace osl::utility;
@@ -20,6 +20,7 @@ class PinTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testNoPin);
   CPPUNIT_TEST(testUp);
   CPPUNIT_TEST(testDown);
+  CPPUNIT_TEST(testNeighbor);
   CPPUNIT_TEST(testDiagonal);
   CPPUNIT_TEST(testEquality);
   CPPUNIT_TEST_SUITE_END();
@@ -27,15 +28,15 @@ public:
   void testNoPin() 
   {
     {
-      SimpleState state(HIRATE);
+      NumEffectState state((SimpleState(HIRATE)));
       const PieceMask pins = Pin::make(state, BLACK);
       CPPUNIT_ASSERT(pins.isEmpty());
     }
     {
-      SimpleState state(CsaString(
+      NumEffectState state(CsaString(
 			  "P1-KY-KE-GI * +OU * -GI-KE * \n"
 			  "P2 * -HI-KI *  *  * -KI-KA * \n"
-			  "P3-FU-FU-FU-FU+FU-FU-FU-FU-FU\n"
+			  "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
 			  "P4 *  *  *  *  *  *  *  *  * \n"
 			  "P5 *  *  *  * -KY *  *  *  * \n"
 			  "P6 *  *  *  *  *  *  *  *  * \n"
@@ -50,7 +51,7 @@ public:
   void testUp()
   {
     {
-      SimpleState state(CsaString(	
+      NumEffectState state(CsaString(	
 			  "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
 			  "P2 *  *  *  *  *  *  * -KA * \n"
 			  "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
@@ -67,7 +68,7 @@ public:
       CPPUNIT_ASSERT(pins.isSet(getNum(p57fu)));
     }
     {
-      SimpleState state(CsaString(	
+      NumEffectState state(CsaString(	
 			  "P1-KY-KE-GI-KI-OU-KI-GI-KE * \n"
 			  "P2 * -HI *  *  *  *  * -KA * \n"
 			  "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
@@ -87,14 +88,14 @@ public:
   void testDown()
   {
     {
-      SimpleState state(CsaString(
+      NumEffectState state(CsaString(
 			  "P1-KY-KE-GI * +OU * -GI-KE-KY\n"
 			  "P2 *  * -KI *  *  * -KI-KA * \n"
 			  "P3-FU-FU-FU-FU+FU-FU-FU-FU-FU\n"
 			  "P4 *  *  *  *  *  *  *  *  * \n"
 			  "P5 *  *  *  * -HI *  *  *  * \n"
 			  "P6 *  *  *  *  *  *  *  *  * \n"
-			  "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+			  "P7+FU+FU+FU+FU-FU+FU+FU+FU+FU\n"
 			  "P8 * +KA+KI *  *  * +KI+HI * \n"
 			  "P9+KY+KE+GI * -OU * +GI+KE+KY\n"
 			  "+\n").getInitialState());
@@ -104,13 +105,68 @@ public:
       CPPUNIT_ASSERT(pins.isSet(getNum(p53fu)));
     }
   }
+  void testNeighbor()
+  {
+    // 駒が隣にある場合のテスト
+    {
+      NumEffectState state(CsaString(	
+			  "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+			  "P2 *  *  *  *  *  *  * -KA * \n"
+			  "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+			  "P4 *  *  *  *  *  *  *  *  * \n"
+			  "P5 *  *  *  * -HI+FU+OU *  * \n"
+			  "P6 *  *  *  *  *  *  *  *  * \n"
+			  "P7+FU+FU+FU+FU+FU * +FU+FU+FU\n"
+			  "P8 * +KA *  *  *  *  * +HI * \n"
+			  "P9+KY+KE+GI+KI * +KI+GI+KE+KY\n"
+			  "+\n").getInitialState());
+      const PieceMask pins = Pin::make(state, BLACK);
+      CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
+      const Piece p45fu = state.getPieceOnBoard(newPosition(4,5));
+      CPPUNIT_ASSERT(pins.isSet(getNum(p45fu)));
+    }
+    {
+      NumEffectState state(CsaString(	
+			  "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+			  "P2 *  *  *  *  *  *  * -KA * \n"
+			  "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+			  "P4 *  *  *  *  *  *  *  *  * \n"
+			  "P5 *  *  * -HI * +FU+OU *  * \n"
+			  "P6 *  *  *  *  *  *  *  *  * \n"
+			  "P7+FU+FU+FU+FU+FU * +FU+FU+FU\n"
+			  "P8 * +KA *  *  *  *  * +HI * \n"
+			  "P9+KY+KE+GI+KI * +KI+GI+KE+KY\n"
+			  "+\n").getInitialState());
+      const PieceMask pins = Pin::make(state, BLACK);
+      CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
+      const Piece p45fu = state.getPieceOnBoard(newPosition(4,5));
+      CPPUNIT_ASSERT(pins.isSet(getNum(p45fu)));
+    }
+    {
+      NumEffectState state(CsaString(	
+			  "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+			  "P2 *  *  *  *  *  *  * -KA * \n"
+			  "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+			  "P4 *  *  *  *  *  *  *  *  * \n"
+			  "P5 *  *  *  * -HI+FU * +OU * \n"
+			  "P6 *  *  *  *  *  *  *  *  * \n"
+			  "P7+FU+FU+FU+FU+FU * +FU+FU+FU\n"
+			  "P8 * +KA *  *  *  *  * +HI * \n"
+			  "P9+KY+KE+GI+KI * +KI+GI+KE+KY\n"
+			  "+\n").getInitialState());
+      const PieceMask pins = Pin::make(state, BLACK);
+      CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
+      const Piece p45fu = state.getPieceOnBoard(newPosition(4,5));
+      CPPUNIT_ASSERT(pins.isSet(getNum(p45fu)));
+    }
+  }
   void testDiagonal()
   {
     {
-      SimpleState state(CsaString(
+      NumEffectState state(CsaString(
 			  "P1-KY-KE-GI * -OU * -GI-KE-KY\n"
 			  "P2 * -HI-KI *  *  * -KI-KA * \n"
-			  "P3-FU-FU-FU-FU+FU-FU * -FU-FU\n"
+			  "P3-FU-FU-FU-FU-FU-FU * -FU-FU\n"
 			  "P4 *  *  *  *  *  * -FU *  * \n"
 			  "P5 *  *  *  *  *  *  *  *  * \n"
 			  "P6 *  *  *  *  *  *  *  *  * \n"
@@ -127,7 +183,7 @@ public:
   void testEquality(const std::string& filename)
   {
     Record rec=CsaFile(filename).getRecord();
-    SimpleState state(rec.getInitialState());
+    NumEffectState state(rec.getInitialState());
     const vector<osl::Move> moves=rec.getMoves();
 
     size_t i=0;

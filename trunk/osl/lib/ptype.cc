@@ -2,68 +2,69 @@
 #include <iostream>
 #include <string>
 
-namespace osl{
 
-  std::istream& operator>>(std::istream& is, Ptype& ptype){
-    std::string s;
-    is >> s;
-    if (s == "PTYPE_EMPTY")
-      ptype = PTYPE_EMPTY;
-    else if (s == "PTYPE_EDGE")
-      ptype = PTYPE_EDGE;
-    else if (s == "PPAWN")
-      ptype = PPAWN;
-    else if (s == "PLANCE")
-      ptype = PLANCE;
-    else if (s == "PKNIGHT")
-      ptype = PKNIGHT;
-    else if (s == "PSILVER")
-      ptype = PSILVER;
-    else if (s == "PBISHOP")
-      ptype = PBISHOP;
-    else if (s == "PROOK")
-      ptype = PROOK;
-    else if (s == "KING")
-      ptype = KING;
-    else if (s == "GOLD")
-      ptype = GOLD;
-    else if (s == "PAWN")
-      ptype = PAWN;
-    else if (s == "LANCE")
-      ptype = LANCE;
-    else if (s == "KNIGHT")
-      ptype = KNIGHT;
-    else if (s == "SILVER")
-      ptype = SILVER;
-    else if (s == "BISHOP")
-      ptype = BISHOP;
-    else if (s == "ROOK")
-      ptype = ROOK;
-    else{
-      std::cerr << "Incorrect input : " << s << std::endl;
-      ptype = PTYPE_EMPTY;
-    }
-    return is;
+std::istream& osl::operator>>(std::istream& is, osl::Ptype& ptype)
+{
+  std::string s;
+  is >> s;
+  if (s == "PTYPE_EMPTY")
+    ptype = PTYPE_EMPTY;
+  else if (s == "PTYPE_EDGE")
+    ptype = PTYPE_EDGE;
+  else if (s == "PPAWN")
+    ptype = PPAWN;
+  else if (s == "PLANCE")
+    ptype = PLANCE;
+  else if (s == "PKNIGHT")
+    ptype = PKNIGHT;
+  else if (s == "PSILVER")
+    ptype = PSILVER;
+  else if (s == "PBISHOP")
+    ptype = PBISHOP;
+  else if (s == "PROOK")
+    ptype = PROOK;
+  else if (s == "KING")
+    ptype = KING;
+  else if (s == "GOLD")
+    ptype = GOLD;
+  else if (s == "PAWN")
+    ptype = PAWN;
+  else if (s == "LANCE")
+    ptype = LANCE;
+  else if (s == "KNIGHT")
+    ptype = KNIGHT;
+  else if (s == "SILVER")
+    ptype = SILVER;
+  else if (s == "BISHOP")
+    ptype = BISHOP;
+  else if (s == "ROOK")
+    ptype = ROOK;
+  else{
+    std::cerr << "Incorrect input : " << s << std::endl;
+    ptype = PTYPE_EMPTY;
   }
+  return is;
+}
 
-  std::ostream& operator<<(std::ostream& os,const Ptype ptype){
+std::ostream& osl::operator<<(std::ostream& os,const osl::Ptype ptype)
+{
     return os << ptypeTable.getName(ptype);
-  }
-  std::ostream& csaShow(std::ostream& os,const Ptype ptype){
-    return os << ptypeTable.getCsaName(ptype);
-  }
+}
+std::ostream& osl::csaShow(std::ostream& os,const osl::Ptype ptype)
+{
+  return os << ptypeTable.getCsaName(ptype);
+}
   
-  std::ostream& operator<<(std::ostream& os,const PtypeO ptypeO)
-  {
-    if (isPiece(ptypeO))
-      return os << "PtypeO(" << getOwner(ptypeO) << "," 
-		<< getPtype(ptypeO) << ")";
-    return os << "PtypeO(" << (int)ptypeO << "," << getPtype(ptypeO) << ")";
-  }
-  
-} // namespace osl
+std::ostream& osl::operator<<(std::ostream& os,const osl::PtypeO ptypeO)
+{
+  if (isPiece(ptypeO))
+    return os << "PtypeO(" << getOwner(ptypeO) << "," 
+	      << getPtype(ptypeO) << ")";
+  return os << "PtypeO(" << (int)ptypeO << "," << getPtype(ptypeO) << ")";
+}
 
-osl::PtypeTable::PtypeTable(){
+osl::PtypeTable::PtypeTable()
+{
   init();
 }
 
@@ -100,7 +101,8 @@ void osl::PtypeTable::initPtype()
   initPtypeSub<T>(Int2Type<PtypeTraits<T>::isBasic>());
 }
 
-void osl::PtypeTable::init(){
+void osl::PtypeTable::init()
+{
 #if 0
   std::fill(numMaskLows.begin(), numMaskLows.end(), 0);
   std::fill(numIndices.begin(), numIndices.end(), 0);
@@ -139,8 +141,8 @@ void osl::PtypeTable::init(){
 	if(isLong(dir)){
 	  shortMoveMask[0][dir-10]|=1<<(ptype-PTYPEO_MIN);
 	  shortMoveMask[1][dir-10]|=1<<(ptype-16-PTYPEO_MIN);
-	  effectTable[ptype-PTYPEO_MIN][offset32-OFFSET32_MIN]=directEffectVal;
-	  effectTable[ptype-16-PTYPEO_MIN][-offset32-OFFSET32_MIN]=directEffectVal;
+	  effectTable[ptype-PTYPEO_MIN][offset32-OFFSET32_MIN]=directEffectVal();
+	  effectTable[ptype-16-PTYPEO_MIN][-offset32-OFFSET32_MIN]=directEffectVal();
 	  for(int i=2;i<9;i++){
 	    offset32=newOffset32(dx*i,dy*i);
 	    assert(offset32-OFFSET32_MIN>=0);
@@ -158,8 +160,8 @@ void osl::PtypeTable::init(){
 	  shortMoveMask[1][dir]|=1<<(ptype-16-PTYPEO_MIN);
 	  assert(offset32-OFFSET32_MIN>=0 || ((std::cerr << dir << "," << offset32 << "," << OFFSET32_MIN << std::endl),0) );
 	  assert(-offset-OFFSET32_MIN>=0 || ((std::cerr << dir << "," << offset32 << "," << OFFSET32_MIN << std::endl),0) );
-	  effectTable[ptype-PTYPEO_MIN][offset32-OFFSET32_MIN]=directEffectVal;
-	  effectTable[ptype-16-PTYPEO_MIN][-offset32-OFFSET32_MIN]=directEffectVal;
+	  effectTable[ptype-PTYPEO_MIN][offset32-OFFSET32_MIN]=directEffectVal();
+	  effectTable[ptype-16-PTYPEO_MIN][-offset32-OFFSET32_MIN]=directEffectVal();
 	}
       }
     }

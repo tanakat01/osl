@@ -48,7 +48,7 @@ isMember(const SimpleState& state, Ptype ptype,Position from, Position to,
    * そのptypeoがそのoffsetを動きとして持つか
    * 注: 持つ => safe でない => false を返す
    */
-  if (!isOnBoardBy<PlayerTraits<P>::opponent>(p))
+  if (! isOnBoardByOwner<PlayerTraits<P>::opponent>(p))
     return false;
   return hasEffect(ptypeTable.getEffect(getPtypeO(p),pos,kingPosition));
 }
