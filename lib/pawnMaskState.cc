@@ -2,8 +2,8 @@
  */
 
 #include "osl/pawnMaskState.h"
+#include "osl/pawnMaskState.tcc"
 #include "osl/applyMove.h"
-#include "osl/doUndoMoveLock.h"
 #include "osl/doUndoMoveLock.tcc"
 #include "osl/record/csaIOError.h"
 #include <iostream>
@@ -210,6 +210,7 @@ void osl::PawnMaskState::doCaptureMove(Position from, Position to, Piece target,
     clearPawn(getTurn(),from);
 }
 
+/* ------------------------------------------------------------------------- */
 osl::DoUndoMoveLockSimple<osl::PawnMaskState>::
 DoUndoMoveLockSimple(PawnMaskState& s, 
 		     Position f, Position t, int promoteMask)
@@ -315,8 +316,7 @@ osl::DoUndoMoveLockCapture<osl::PawnMaskState>::
   }
 }
 
-    
-
+/* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

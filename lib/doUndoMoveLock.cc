@@ -10,7 +10,7 @@ osl::DoUndoMoveLockCleanUp::~DoUndoMoveLockCleanUp()
 
 osl::DoUndoMoveLock::~DoUndoMoveLock()
 {
-    state.changeTurn();
+    state->changeTurn();
 }
 
 /* ------------------------------------------------------------------------- */

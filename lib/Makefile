@@ -92,7 +92,7 @@ CHECKMATE_OBJS = dualCheckMateSearcher.o \
 	analyzer/proofTreeTraverser.o analyzer/disproofTreeTraverser.o \
 	analyzer/proofTreeDepth.o \
 	h_estimator/slowEval.o h_estimator/nearKing24.o \
-	h_seed/features.o
+	h_seed/features.o h_seed/nearKing24.o
 NTESUKI_OBJS = ntesukiResult.o ntesukiRecord.o ntesukiTable.o
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
@@ -116,7 +116,7 @@ endif
 phony-mkdir:
 	-mkdir effect_action move_generator move_classifier \
 	  search search/analyzer utility \
-	  checkmate checkmate/h_estimator checkmate/analyzer \
+	  checkmate checkmate/h_estimator checkmate/h_seed checkmate/analyzer \
 	  category stat record > /dev/null 2>&1 
 
 libosl.a : $(OBJS)

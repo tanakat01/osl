@@ -9,6 +9,7 @@
 #include "osl/numEffectState.h"
 #include "osl/moveVector.h"
 #include "osl/applyMove.h"
+#include "osl/doUndoMoveLock.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

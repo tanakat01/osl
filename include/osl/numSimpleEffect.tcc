@@ -2,6 +2,7 @@
 #define _NUM_SIMPLE_EFFECT_TCC
 
 #include "osl/numSimpleEffect.h"
+#include "osl/doUndoMoveLock.h"
 #include "osl/record/csa.h"
 #include <iostream>
 namespace osl

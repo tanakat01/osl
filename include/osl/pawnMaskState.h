@@ -14,7 +14,7 @@
 #include "osl/loki.h"
 #include "osl/handicap.h"
 #include "osl/carray.h"
-#include "osl/doUndoMoveLock.h"
+#include "osl/doUndoMoveLockForward.h"
 #include "osl/applyDoUndoXMove.h"
 #include "osl/simpleState.h"
 
@@ -291,54 +291,9 @@ namespace osl
     epilogue(s, from, to, target, oldPiece, num0, num1, num1Index, num1Mask);
   }
 
-  template<>
-  class DoUndoMoveLockSimple<PawnMaskState> : public DoUndoMoveLockCleanUp
-  {
-    PawnMaskState& state;
-    Position from, to;
-    Piece oldPiece;
-    int num;
-    bool clearPawn;
-  public:
-    DoUndoMoveLockSimple(PawnMaskState& s, 
-			 Position f, Position t, int promoteMask);
-    ~DoUndoMoveLockSimple();
-  };
-
-  template<>
-  class DoUndoMoveLockDrop<PawnMaskState> : public DoUndoMoveLockCleanUp
-  {
-    PawnMaskState& state;
-    Position to;
-    Piece oldPiece;
-    int num, numIndex, numLow;
-    bool pawnDrop;
-  public:
-    DoUndoMoveLockDrop(PawnMaskState& state, 
-		       Position to, Ptype ptype);
-    ~DoUndoMoveLockDrop();
-  };
-  
-  template<>
-  class DoUndoMoveLockCapture<PawnMaskState> : public DoUndoMoveLockCleanUp
-  {
-    PawnMaskState& state;
-    Position from, to;
-    Piece target;
-    Piece oldPiece;
-    int num0, num1;
-    int num1Index;
-    mask_t num1Mask;
-    Ptype capturePtype;
-    bool pawnPromotion, pawnCapture;
-  public:
-    DoUndoMoveLockCapture(PawnMaskState& state, 
-			  Position from, Position to, Piece target,
-			  int promoteMask);
-    ~DoUndoMoveLockCapture();
-  };
-
-
+  template<> class DoUndoMoveLockSimple<PawnMaskState>;
+  template<> class DoUndoMoveLockDrop<PawnMaskState>;
+  template<> class DoUndoMoveLockCapture<PawnMaskState>;
 
 } // namespace osl
 

@@ -1,5 +1,6 @@
 #ifndef _CHECKMATE_H_SEEED_FEATURES_H
 #define _CHECKMATE_H_SEEED_FEATURES_H
+#include "osl/numEffectState.h"
 #include <iosfwd>
 namespace osl
 {
@@ -15,6 +16,7 @@ namespace osl
       {
       public:
 	virtual ~Features();
+	virtual void init(const NumEffectState& state, Player defender)=0;
 	virtual void load(std::istream&)=0;
 	virtual void save(std::ostream&) const=0;
 

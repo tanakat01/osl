@@ -6,6 +6,7 @@
 #include "osl/doUndoMoveLockForward.h"
 #include "osl/move.h"
 #include <boost/scoped_ptr.hpp>
+#include <boost/type_traits.hpp>
 namespace osl
 {
   class SimpleState;
@@ -25,12 +26,18 @@ namespace osl
    */
   class DoUndoMoveLock
   {
-    SimpleState& state;
+    SimpleState *state;
     boost::scoped_ptr<DoUndoMoveLockCleanUp> cleaner;
   public:
-    template<class State>
-    DoUndoMoveLock(State& s, Move move);
+    template <class State>
+    DoUndoMoveLock(State& state, Move move)
+    {
+      BOOST_STATIC_ASSERT(! boost::is_const<State>::value);
+      init(state, move);
+    }
     ~DoUndoMoveLock();
+    template <class State>
+    void init(State& state, Move move);
   };
   
 } // namespace osl

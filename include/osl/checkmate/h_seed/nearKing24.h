@@ -3,7 +3,7 @@
 #ifndef CHECKMATE_H_SEED_NEARKING24
 #define CHECKMATE_H_SEED_NEARKING24
 
-#include "osl/h_seed/features.h"
+#include "osl/checkmate/h_seed/features.h"
 #include "osl/numEffectState.h"
 #include "osl/pieceStand.h"
 #include "osl/pieceEval.h"
@@ -14,13 +14,19 @@ namespace osl
 {
   namespace checkmate
   {
-    namespace h_estimator
+    namespace h_seed
     {
+      class NearKing24;
+      std::ostream& operator<<(std::ostream& os, const NearKing24& n);
+      std::istream& operator>>(std::istream& is, NearKing24& n);
+
       /**
        * 5x5近傍+利き+持駒+玉位置
        */
-      class NearKing24 : public Features
+      class NearKing24
       {
+	friend std::ostream& operator<<(std::ostream& os, const NearKing24& n);
+	friend std::istream& operator>>(std::istream& is, NearKing24& n);
       public:
 	enum {
 	  CASTLE_INDEX = 0,
@@ -89,7 +95,36 @@ namespace osl
       
       };
 
+      class NearKing24Linear : public Features
+      {
+	NearKing24 castle;
+      public:
+	~NearKing24Linear();
 
+	void init(const NumEffectState& state, const Player defender);
+	void load(std::istream&);
+	void save(std::ostream&) const;
+
+	const stat::SparseInstance makeInstance() const;
+	const char *name() const;
+	int maxIndex() const;
+      };
+
+      class NearKing24Squares : public Features
+      {
+	NearKing24 castle;
+      public:
+	~NearKing24Squares();
+
+	void init(const NumEffectState& state, const Player defender);
+	void load(std::istream&);
+	void save(std::ostream&) const;
+
+	const stat::SparseInstance makeInstance() const;
+	const char *name() const;
+	int maxIndex() const;
+      };
+      
     } // namespace h_estimator
   } // namespace checkmate
 } // namespace osl

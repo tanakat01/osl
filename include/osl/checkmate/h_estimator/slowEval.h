@@ -3,7 +3,8 @@
 #ifndef _SLOWEVAL_H
 #define _SLOWEVAL_H
 
-#include "osl/hashEffectState.h"
+#include "osl/checkmate/h_seed/features.h"
+#include "osl/numEffectState.h"
 #include <boost/scoped_ptr.hpp>
 
 namespace osl
@@ -12,61 +13,49 @@ namespace osl
   {
     namespace h_estimator
     {
-
-      class HEstimator
+      struct LinearWeights
       {
-      public:
-	typedef HashEffectState state_t;
-	virtual ~HEstimator();
-	virtual void attackH(Player attacker, const state_t& s, Move move, 
-			     unsigned int& proofNumber, 
-			     unsigned int& disProofNumber)=0;
-	virtual void defenseH(Player attacker, const state_t& s, Move move, 
-			      unsigned int& proofNumber, 
-			      unsigned int& disProofNumber)=0;
-      };
-
-      /**
-       * 普通の評価関数を HEstimator interface に合わせる．
-       */
-      template <class Estimator>
-      class Wrapper : public HEstimator
-      {
-      public:
-	~Wrapper() {}
-	void attackH(Player attacker, const state_t& s, Move move, 
-		     unsigned int& proofNumber, 
-		     unsigned int& disProofNumber)
+	const double *weights;
+	double intercept;
+	int max;
+	LinearWeights() : weights(0), intercept(0.0), max(1)
 	{
-	  Estimator::attackH(attacker, s, move, proofNumber, disProofNumber);
-	}
-	void defenseH(Player attacker, const state_t& s, Move move, 
-		      unsigned int& proofNumber, 
-		      unsigned int& disProofNumber)
-	{
-	  Estimator::defenseH(attacker, s, move, proofNumber, disProofNumber);
 	}
       };
-
+      
       /**
        * 遅いが，複数の評価関数を切替可能．
        */
       struct SlowEval
       {
-	static boost::scoped_ptr<HEstimator> eval;
+	static boost::scoped_ptr<h_seed::Features> eval;
+	static LinearWeights attack_proof, attack_disproof;
+	static LinearWeights defense_proof, defense_disproof;
 	
-	typedef HashEffectState state_t;
-	static void attackH(Player attacker, const state_t& s, Move move, 
-			    unsigned int& proofNumber, 
-			    unsigned int& disProofNumber)
+	typedef NumEffectState state_t;
+	static void estimate(const LinearWeights& proof, 
+			     const LinearWeights& disproof,
+			     Player attacker, const state_t& s, Move move, 
+			     unsigned int& proof_number, 
+			     unsigned int& disproof_number);
+	static unsigned int saturate(double v, int max)
 	{
-	  eval->attackH(attacker, s, move, proofNumber, disProofNumber);
+	  const int val = static_cast<int>(v);
+	  return std::max(1, std::min(val, max));
+	}
+	static void attackH(Player attacker, const state_t& s, Move move, 
+			    unsigned int& proof_number, 
+			    unsigned int& disproof_number)
+	{
+	  return estimate(attack_proof, attack_disproof,
+			  attacker, s, move, proof_number, disproof_number);
 	}
 	static void defenseH(Player attacker, const state_t& s, Move move, 
-			     unsigned int& proofNumber, 
-			     unsigned int& disProofNumber)
+			     unsigned int& proof_number, 
+			     unsigned int& disproof_number)
 	{
-	  eval->defenseH(attacker, s, move, proofNumber, disProofNumber);
+	  return estimate(defense_proof, defense_disproof,
+			  attacker, s, move, proof_number, disproof_number);
 	}
       };
       
