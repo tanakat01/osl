@@ -69,6 +69,70 @@ namespace osl
       PieceOnBoardDir<P,T,MoveT,CanP,LONG_DR>::generate(state,p,num,pos,action);
     }
 
+    template <Player P>
+    template <class Action>
+    void PieceOnBoard<P>::
+    generateSlow(const SimpleState& state,Piece p, Action& action)
+    {
+      if (p.ptype() == PPAWN)
+      {
+	PieceOnBoardType<P, PPAWN>::generate(state,p,action);
+      }
+      else if (p.ptype() == PLANCE)
+      {
+	PieceOnBoardType<P, PLANCE>::generate(state,p,action);
+      }
+      else if (p.ptype() == PKNIGHT)
+      {
+	PieceOnBoardType<P, PKNIGHT>::generate(state,p,action);
+      }
+      else if (p.ptype() == PSILVER)
+      {
+	PieceOnBoardType<P, PSILVER>::generate(state,p,action);
+      }
+      else if (p.ptype() ==  PBISHOP)
+      {
+	PieceOnBoardType<P, PBISHOP>::generate(state,p,action);
+      }
+      else if (p.ptype() == PROOK)
+      {
+	PieceOnBoardType<P, PROOK>::generate(state,p,action);
+      }
+      else if (p.ptype() == KING)
+      {
+	PieceOnBoardType<P, KING>::generate(state,p,action);
+      }
+      else if (p.ptype() == GOLD)
+      {
+	PieceOnBoardType<P, GOLD>::generate(state,p,action);
+      }
+      else if (p.ptype() == PAWN)
+      {
+	PieceOnBoardType<P, PAWN>::generate(state,p,action);
+      }
+      else if (p.ptype() == LANCE)
+      {
+	PieceOnBoardType<P, LANCE>::generate(state,p,action);
+      }
+      else if (p.ptype() == KNIGHT)
+      {
+	PieceOnBoardType<P, KNIGHT>::generate(state,p,action);
+      }
+      else if (p.ptype() == SILVER)
+      {
+	PieceOnBoardType<P, SILVER>::generate(state,p,action);
+      }
+      else if (p.ptype() == BISHOP)
+      {
+	PieceOnBoardType<P, BISHOP>::generate(state,p,action);
+      }
+      else if (p.ptype() == ROOK)
+      {
+	PieceOnBoardType<P, ROOK>::generate(state,p,action);
+      }
+    }
+
+
   } // namespace move_generator
 } // namespace osl
 

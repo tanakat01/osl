@@ -24,6 +24,9 @@ namespace osl
     template void PieceOnBoardType<WHITE,BISHOP>::generate(const SimpleState&,Piece,move_action::Store&);
     template void PieceOnBoardType<WHITE,ROOK>  ::generate(const SimpleState&,Piece,move_action::Store&);
     template void PieceOnBoardType<WHITE,KING>  ::generate(const SimpleState&,Piece,move_action::Store&);
+
+    template void PieceOnBoard<BLACK>  ::generateSlow(const SimpleState&,Piece,move_action::Store&);
+    template void PieceOnBoard<WHITE>  ::generateSlow(const SimpleState&,Piece,move_action::Store&);
   } // namespace move_generator
 } // namespace osl
 // ;;; Local Variables:

@@ -221,6 +221,12 @@ namespace osl
       }
 
       /**
+       * Generate moves without stating the Ptype as template param.
+       */
+      template <class Action>
+      static void generateSlow(const SimpleState& state,Piece p, Action& action);
+
+      /**
        * obsolote. PieceOnBoardType を使う方が楽
        */
       template <Ptype T,class Action>
