@@ -16,6 +16,10 @@ isMember(const SimpleState& state, Ptype ptype,Position from, Position to,
   assert(! isOffBoard(from));
   Position kingPosition=state.template getKingPosition<P>();
   /**
+   * kingPositionがoffboardの可能性も考える
+   */
+  if(isOffBoard(kingPosition)) return false;
+  /**
    * 守っている玉が動く状況では呼ばない
    */
   assert(kingPosition != from);

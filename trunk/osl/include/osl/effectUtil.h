@@ -48,6 +48,10 @@ namespace osl
     static bool isKingInCheck(Player P, const EffectState& state)
     {
       const Position kingPosition=state.getKingPosition(P);
+      /**
+       * 詰将棋では自玉がないこともある．
+       */
+      if(isOffBoard(kingPosition)) return false;
       return state.hasEffectBy(alt(P), kingPosition);
     }
     /** 
