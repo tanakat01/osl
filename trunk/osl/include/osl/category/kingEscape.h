@@ -1,13 +1,14 @@
 /* kingEscape.h
  */
-#ifndef _KINGESCAPE_H
-#define _KINGESCAPE_H
+#ifndef CATEGORY_KINGESCAPE_H
+#define CATEGORY_KINGESCAPE_H
 
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryTraits.h"
 #include "osl/move_generator/escape.h"
 #include "osl/move_action/store.h"
 #include "osl/container/moveStack.h"
+#include "osl/effect_util/neighboring8Direct.h"
 #include "osl/neighboring8.h"
 namespace osl
 {
@@ -75,8 +76,8 @@ namespace osl
 	const Position kingPosition =
 	  env.state->getKingPosition(env.state->getTurn());
 	return Neighboring8::isNeighboring8(move.to(),kingPosition)
-	  || Neighboring8::hasEffectFromNeighboring8(*env.state, ptypeo, 
-						     to, kingPosition);
+	  || Neighboring8Direct::hasEffect(*env.state, ptypeo, 
+					   to, kingPosition);
       }
     };
     

@@ -1,6 +1,4 @@
-#include <iostream>
-
-#include "osl/neighboring8.h"
+#include "osl/effect_util/neighboring8Direct.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
 #include "osl/apply_move/applyMove.h"
@@ -8,13 +6,14 @@
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+#include <iostream>
 #include <fstream>
 
 using namespace osl;
 
-class Neighboring8Test : public CppUnit::TestFixture 
+class Neighboring8DirectTest : public CppUnit::TestFixture 
 {
-  CPPUNIT_TEST_SUITE(Neighboring8Test);
+  CPPUNIT_TEST_SUITE(Neighboring8DirectTest);
   CPPUNIT_TEST(testTable);
   CPPUNIT_TEST(testEqual);
   CPPUNIT_TEST(testRook);
@@ -27,9 +26,9 @@ public:
   void testBishop();
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(Neighboring8Test);
+CPPUNIT_TEST_SUITE_REGISTRATION(Neighboring8DirectTest);
 
-void Neighboring8Test::testBishop()
+void Neighboring8DirectTest::testBishop()
 {
   const SimpleState state(CsaString(
 			    "P1-KY+HI *  *  *  *  * -KE-KY\n"
@@ -44,13 +43,13 @@ void Neighboring8Test::testBishop()
 			    "P+00KI\n"
 			    "P-00HI00GI00FU00FU00FU00FU00FU00FU\n"
 			    "-\n").getInitialState());
-  CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
+  CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
 		 (state, newPtypeO(BLACK,PBISHOP), Position(7,2), Position(7,4)));
   
 }
 
 
-void Neighboring8Test::testRook()
+void Neighboring8DirectTest::testRook()
 {
   const SimpleState state(CsaString("P1-KY-KE *  *  *  *  * -KE-KY\n"
 				    "P2 *  *  *  *  *  * -KI * -OU\n"
@@ -64,69 +63,69 @@ void Neighboring8Test::testRook()
 				    "P-00FU00FU00FU\n"
 				    "P+00GI\n"
 				    "+").getInitialState());
-  CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
+  CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
 		 (state, newPtypeO(BLACK,ROOK), Position(1,6), Position(1,9)));
   
 }
 
-void Neighboring8Test::testTable() 
+void Neighboring8DirectTest::testTable() 
 {
   const SimpleState state(HIRATE);
   // gold
   // direct
   const Position white_king = Position(5,1);
-  CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
+  CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
 		 (state, newPtypeO(BLACK,GOLD), Position(4,2), white_king));
   // 3x3
-  CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
+  CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
 		 (state, newPtypeO(BLACK,GOLD), Position(3,2), white_king));
-  CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
+  CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
 		 (state, newPtypeO(WHITE,GOLD), Position(4,2), white_king));
   // out
-  CPPUNIT_ASSERT(!Neighboring8::hasEffectFromNeighboring8
+  CPPUNIT_ASSERT(!Neighboring8Direct::hasEffect
 		 (state, newPtypeO(BLACK,GOLD), Position(2,2), white_king));
-  CPPUNIT_ASSERT(!Neighboring8::hasEffectFromNeighboring8
+  CPPUNIT_ASSERT(!Neighboring8Direct::hasEffect
 		 (state, newPtypeO(WHITE,GOLD), Position(3,3), white_king));
 
   // black king
   const Position black_king = Position(5,9);
-  CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
+  CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
 		 (state, newPtypeO(BLACK,GOLD), Position(4,8), black_king));
-  CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
+  CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
 		 (state, newPtypeO(WHITE,GOLD), Position(3,8), black_king));
-  CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
+  CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
 		 (state, newPtypeO(WHITE,GOLD), Position(4,8), black_king));
-  CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
+  CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
 		 (state, newPtypeO(WHITE,GOLD), Position(3,7), black_king));
-  CPPUNIT_ASSERT(!Neighboring8::hasEffectFromNeighboring8
+  CPPUNIT_ASSERT(!Neighboring8Direct::hasEffect
 		 (state, newPtypeO(BLACK,GOLD), Position(3,7), black_king));
   
   // lance
-  CPPUNIT_ASSERT(! Neighboring8::hasEffectFromNeighboring8
+  CPPUNIT_ASSERT(! Neighboring8Direct::hasEffect
 		 (state, newPtypeO(BLACK,LANCE), Position(4,7), black_king));
-  CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
+  CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
 		 (state, newPtypeO(WHITE,LANCE), Position(4,7), black_king));
-  CPPUNIT_ASSERT(! Neighboring8::hasEffectFromNeighboring8
+  CPPUNIT_ASSERT(! Neighboring8Direct::hasEffect
 		 (state, newPtypeO(WHITE,LANCE), Position(4,6), black_king));
 
   // bishop
-  CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
+  CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
 		 (state, newPtypeO(BLACK,BISHOP), Position(6,3), white_king));
-  CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
+  CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
 		 (state, newPtypeO(BLACK,BISHOP), Position(8,3), white_king));
-  CPPUNIT_ASSERT(!Neighboring8::hasEffectFromNeighboring8
+  CPPUNIT_ASSERT(!Neighboring8Direct::hasEffect
 		 (state, newPtypeO(BLACK,BISHOP), Position(9,4), white_king));
 
   // rook
-  CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
+  CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
 		 (state, newPtypeO(BLACK,ROOK), Position(1,4), Position(1,7)));
 
   // nearestがはみだす
-  CPPUNIT_ASSERT(!Neighboring8::hasEffectFromNeighboring8
+  CPPUNIT_ASSERT(!Neighboring8Direct::hasEffect
 		 (state, newPtypeO(BLACK,BISHOP), Position(8,8), black_king));
 }
 
-void Neighboring8Test::testEqual()
+void Neighboring8DirectTest::testEqual()
 {
   extern bool isShortTest;
   std::ifstream ifs(CSAFILES "/FILES");
@@ -153,9 +152,9 @@ void Neighboring8Test::testEqual()
       const Position to = state.getKingPosition(BLACK);
 
       const bool stable 
-	= Neighboring8::hasEffectFromNeighboring8Naive(state, ptypeo, from, to);
+	= Neighboring8Direct::hasEffectNaive(state, ptypeo, from, to);
       const bool current 
-	= Neighboring8::hasEffectFromNeighboring8(state, ptypeo, from, to);
+	= Neighboring8Direct::hasEffect(state, ptypeo, from, to);
       if (stable != current)
       {
 	// 以前の実装は to だけに利きをつける手を除いていた．例穴熊の銀の守り

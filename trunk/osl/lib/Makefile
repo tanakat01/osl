@@ -77,7 +77,7 @@ OBJS = 	\
 	ptypeList.o ptype.o position.o player.o piece.o \
 	offset.o offset32.o pieceTable.o boardTable.o ptypeTable.o \
 	move.o direction.o  positionCompressor.o sennichite.o \
-	centering3x3.o centering5x3.o neighboring8.o \
+	centering3x3.o centering5x3.o \
 	moveLogProb.o pieceStand.o pieceStandIO.o pathEncoding.o \
 	tables.o repetitionCounter.o \
 	misc/mask.o misc/trace.o misc/realTime.o misc/random.o misc/perfmon.o 
@@ -124,7 +124,8 @@ STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \
 	preconditioner.o matrixMultiplier.o sparseRegressionMultiplier.o \
 	twoDimensionalStatistics.o histogram.o ratio.o activityCount.o \
 	instanceMultiplier.o sparseInstance.o
-EFFECT_UTIL_OBJS = additionalEffect.o effectUtil.o
+EFFECT_UTIL_OBJS = additionalEffect.o effectUtil.o \
+	neighboring8Direct.o neighboring25Direct.o
 GAME_PLAYING_OBJS = gameState.o computerPlayer.o csaLogger.o \
 	gameManager.o gnuShogiClient.o csaClient.o cuiClient.o \
 	openingBookTracer.o winCountTracer.o recordTracer.o \

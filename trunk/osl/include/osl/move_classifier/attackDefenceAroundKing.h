@@ -3,10 +3,9 @@
 #ifndef _ATTACK_DEFENCE_AROUND_KING_MC_H
 #define _ATTACK_DEFENCE_AROUND_KING_MC_H
 
+#include "osl/effect_util/neighboring25Direct.h"
 #include "osl/state/simpleState.h"
 #include "osl/direction.h"
-#include "osl/neighboring25.h"
-#include "osl/category/categoryTraits.h"
 
 namespace osl
 {
@@ -21,7 +20,7 @@ namespace osl
      * -- (予め)合い駒の位置に置いておく
      */
     template <Player P>
-    struct AttackDefenceAroundKing : public category::FixedProbabilityCategory
+    struct AttackDefenceAroundKing
     {
       static bool
       isMember(const SimpleState& state, Move move)
@@ -30,13 +29,8 @@ namespace osl
 	Position from = move.to();
 	Position king = state.template getKingPosition <P> ();
 	
-	return Neighboring25::hasEffectToNeighboring25 (state,
-							ptypeO,
-							from,
-							king);
+	return Neighboring25Direct::hasEffect(state, ptypeO, from, king);
       }
-      
-      static const char *getName() { return "AttackDefenceAroundKing"; }
     };
   } // namespace move_classifier
   

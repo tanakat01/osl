@@ -1,16 +1,15 @@
-/* neighboring8.cc
+/* neighboring8Direct.cc
  */
-#include "osl/neighboring8.h"
-#include <iostream>
+#include "osl/effect_util/neighboring8Direct.h"
 
-osl::Neighboring8::
+osl::effect_util::Neighboring8Direct::
 Table::Table()
 {
   init(BLACK);
   init(WHITE);
 }
 
-void osl::Neighboring8::
+void osl::effect_util::Neighboring8Direct::
 Table::init(const Player player)
 {
   for (int p=PTYPE_PIECE_MIN; p<=PTYPE_MAX; ++p)
@@ -25,10 +24,6 @@ Table::init(const Player player)
       if (! (mask & (1<<direction)))
 	continue;
       const Offset offset = Board_Table.getOffset(player, direction);
-      if (offset.zero())
-      {
-	std::cerr << player << " " << direction << "\n";
-      }
       assert(! offset.zero());
       const int x = offset.dx();
       const int y = offset.dy();
@@ -84,10 +79,18 @@ Table::init(const Player player)
   }
 }
 
-bool osl::Neighboring8::
-hasEffectFromNeighboring8Naive(const SimpleState& state,
-			       PtypeO ptypeo, Position from, 
-			       Position target)
+bool osl::effect_util::Neighboring8Direct::
+hasEffectFromTo(const SimpleState& state, PtypeO ptypeo, Position from, 
+		Position target, Direction d)
+{
+  target += Board_Table.getOffsetForBlack(d); // 8 近傍全て試すなら手番による符合変換は不要
+  return target.isOnBoard()
+    && state.hasEffectFromTo(ptypeo, from, target);
+}
+
+bool osl::effect_util::Neighboring8Direct::
+hasEffectNaive(const SimpleState& state, PtypeO ptypeo, Position from, 
+	       Position target)
 {
   const Ptype ptype = getPtype(ptypeo);
   if (! Ptype_Table.hasLongMove(ptype))

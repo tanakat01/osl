@@ -5,7 +5,7 @@
 
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryTraits.h"
-#include "osl/neighboring8.h"
+#include "osl/effect_util/neighboring8Direct.h"
 
 /**
  * @file
@@ -29,10 +29,10 @@ namespace osl
       {
 	const PtypeO ptypeo = move.ptypeO();
 	const Position to = move.to();
-	const Position opKingPosition =
+	const Position op_king =
 	  env.state->getKingPosition(alt(env.state->getTurn()));
-	return Neighboring8::hasEffectFromNeighboring8
-	  (*env.state, ptypeo, to, opKingPosition);
+	return Neighboring8Direct::hasEffect(*env.state, ptypeo, to, 
+					     op_king);
       }
     };
 
@@ -63,9 +63,9 @@ namespace osl
 	if (from == Position::STAND())
 	  return false;
 	const Position to = move.to();
-	const Position opKingPosition =
+	const Position op_king =
 	  env.state->getKingPosition(alt(env.state->getTurn()));
-	return approaching(from, to, opKingPosition)
+	return approaching(from, to, op_king)
 	  || (Board_Table.nextPosition(move.player(), from, D) == to);
       }
       /** 相手玉に近付いているかどうか */

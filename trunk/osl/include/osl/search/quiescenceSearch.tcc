@@ -16,7 +16,6 @@
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/move_order/captureSort.h"
-#include "osl/neighboring8.h"
 
 #include "osl/state/hashEffectState.h"
 #include "osl/stat/ratio.h"

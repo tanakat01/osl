@@ -12,7 +12,7 @@
 
 #include "osl/centering3x3.h"
 #include "osl/centering5x3.h"
-#include "osl/neighboring8.h"
+#include "osl/effect_util/neighboring8Direct.h"
 
 #include "osl/eval/pieceEval.h"
 #include "osl/eval/ppair/piecePairRawEval.h"
@@ -112,7 +112,7 @@ namespace osl
 
   const Centering3x3::Table Centering3x3::table;
   const Centering5x3::Table Centering5x3::table;
-  const Neighboring8::Table Neighboring8::table;
+  const effect_util::Neighboring8Direct::Table Neighboring8Direct::table;
 
   const eval::ppair::PiecePairRawTable eval::ppair::PiecePairRawTable::Table;
   const eval::ppair::PiecePairPieceTable eval::ppair::PiecePairPieceTable::Table;

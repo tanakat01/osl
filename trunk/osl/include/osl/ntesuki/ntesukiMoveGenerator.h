@@ -4,8 +4,8 @@
 #define _NTEUSKI_MOVE_GENERATOR_H
 
 #include "osl/move_generator/legalMoves.h"
-#include "osl/neighboring8.h"
-#include "osl/neighboring25.h"
+#include "osl/effect_util/neighboring8Direct.h"
+#include "osl/effect_util/neighboring25Direct.h"
 #include "osl/move_generator/escape.h"
 #include "osl/move_classifier/canAttackInNMoves.h"
 #include "osl/move_classifier/moveAdaptor.h"
@@ -224,10 +224,8 @@ namespace osl {
 	   */
 	  const Position from = m.from();
       
-	  if (Neighboring25::hasEffectToNeighboring25(state,
-						      m.ptypeO(),
-						      m.to(),
-						      opKingPosition))
+	  if (Neighboring25Direct::hasEffect(state, m.ptypeO(), m.to(),
+					     opKingPosition))
 	  {
 	    ++reducedMovesCount;
 	    moves.push_back(m);
@@ -375,10 +373,8 @@ namespace osl {
 	  const Move m = all_moves[i];
 	  const Position from = m.from();
       
-	  if (Neighboring8::hasEffectFromNeighboring8(state,
-						      m.ptypeO(),
-						      m.to(),
-						      opKingPosition))
+	  if (Neighboring8Direct::hasEffect(state, m.ptypeO(), m.to(),
+					    opKingPosition))
 	  {
 	    ++reducedMovesCount;
 	    moves.push_back(m);
@@ -450,10 +446,8 @@ namespace osl {
 	  const Move m = all_moves[i];
 	  const Position from = m.from();
       
-	  if (Neighboring8::hasEffectFromNeighboring8(state,
-						      m.ptypeO(),
-						      m.to(),
-						      opKingPosition))
+	  if (Neighboring8Direct::hasEffect(state, m.ptypeO(), m.to(),
+					    opKingPosition))
 	  {
 	    ++reducedMovesCount;
 	    moves.push_back(m);
@@ -558,10 +552,8 @@ namespace osl {
 	  
 	  const Position myKingPosition =
 	    state.getKingPosition (P);
-	  if (Neighboring25::hasEffectToNeighboring25(state,
-						      m.ptypeO(),
-						      m.to(),
-						      myKingPosition))
+	  if (Neighboring25Direct::hasEffect(state, m.ptypeO(), m.to(),
+					     myKingPosition))
 	  {
 	    moves.push_back(m);
 	  }

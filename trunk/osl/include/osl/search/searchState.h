@@ -10,7 +10,7 @@
 #include "osl/state/hashEffectState.h"
 #include "osl/container/moveStack.h"
 #include "osl/repetitionCounter.h"
-#include "osl/neighboring8.h"
+#include "osl/effect_util/neighboring8Direct.h"
 
 namespace osl
 {
@@ -61,7 +61,7 @@ namespace osl
 	const Position king = state.getKingPosition(state.getTurn());
 	if (curDepth() == 1)
 	  return FirstMoveThreatmate::isMember(last_move, king);
-	return Neighboring8::hasEffectFromNeighboring8
+	return Neighboring8Direct::hasEffect
 	  (state, last_move.ptypeO(), last_move.to(), king);
 
       }
