@@ -13,6 +13,7 @@ class pieceTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testAddPosition );
   CPPUNIT_TEST( testIsEmpty);
   CPPUNIT_TEST( testIsEdge);
+  CPPUNIT_TEST( testIsOnBoardBy);
   CPPUNIT_TEST( testPromote);
   CPPUNIT_TEST( testPieceMask);
   CPPUNIT_TEST_SUITE_END();
@@ -23,6 +24,7 @@ class pieceTest : public CppUnit::TestFixture {
   void testAddPosition();
   void testIsEmpty();
   void testIsEdge();
+  void testIsOnBoardBy();
   void testPromote();
   void testPieceMask();
 };
@@ -72,6 +74,24 @@ void pieceTest::testIsEdge(){
   CPPUNIT_ASSERT( !isEdge(newPiece(WHITE,KING,30,newPosition(6,4))));
   CPPUNIT_ASSERT( !isEdge(PIECE_EMPTY));
   CPPUNIT_ASSERT( isEdge(PIECE_EDGE));
+}
+void pieceTest::testIsOnBoardBy(){
+  Piece p1=newPiece(BLACK,PPAWN,0,newPosition(8,7));
+  Piece p2=newPiece(WHITE,KING,30,newPosition(6,4));
+  Piece p3=newPiece(BLACK,PAWN,0,OFFBOARD);
+  Piece p4=newPiece(WHITE,ROOK,39,OFFBOARD);
+  CPPUNIT_ASSERT( isOnBoardBy<BLACK>(p1));
+  CPPUNIT_ASSERT( !isOnBoardBy<WHITE>(p1));
+  CPPUNIT_ASSERT( !isOnBoardBy<BLACK>(p2));
+  CPPUNIT_ASSERT( isOnBoardBy<WHITE>(p2));
+  CPPUNIT_ASSERT( !isOnBoardBy<BLACK>(p3));
+  CPPUNIT_ASSERT( !isOnBoardBy<WHITE>(p3));
+  CPPUNIT_ASSERT( !isOnBoardBy<BLACK>(p4));
+  CPPUNIT_ASSERT( !isOnBoardBy<WHITE>(p4));
+  CPPUNIT_ASSERT( !isOnBoardBy<BLACK>(PIECE_EMPTY));
+  CPPUNIT_ASSERT( !isOnBoardBy<WHITE>(PIECE_EMPTY));
+  CPPUNIT_ASSERT( !isOnBoardBy<BLACK>(PIECE_EDGE));
+  CPPUNIT_ASSERT( !isOnBoardBy<WHITE>(PIECE_EDGE));
 }
 void pieceTest::testPromote(){
   Piece p1=newPiece(BLACK,PAWN,0,newPosition(8,7));

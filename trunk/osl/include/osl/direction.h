@@ -39,6 +39,10 @@ namespace osl{
   static bool inline isLong(Direction d){
     return d>=LONG_UL;
   }
+
+  static bool inline isValid(Direction d){
+    return DIRECTION_MIN<=d && d<=DIRECTION_MAX;
+  }
   
   static inline Direction longToShort(Direction d){
     assert(isLong(d));
@@ -236,7 +240,7 @@ namespace osl{
   template<Direction Dir>
   struct DirectionTraits{
     // これらを関数にすると押し込められる
-    static const int mask=1<<static_cast<int>(Dir);
+    static const unsigned int mask=1<<static_cast<int>(Dir);
     static const bool isLong=(static_cast<int>(Dir) >= LONG_UL);
     static const int blackDx=DirectionTraitsGen<Dir>::blackDx;
     static const int blackDy=DirectionTraitsGen<Dir>::blackDy;
@@ -325,7 +329,15 @@ namespace osl{
     {
       assert(OFFSET32_MIN <=offset32 && offset32 <= OFFSET32_MAX);
       const Offset32 blackOffset32 = makeBlackOffset32<P>(offset32);
-      return directions[blackOffset32-OFFSET32_MIN];
+      Direction ret=directions[blackOffset32-OFFSET32_MIN];
+      assert(isValid(ret));
+      return ret;
+    }
+    /** @param P どちらのPlayerにとっての方向かを指定 */
+    template <Player P>
+    Direction getLongDirection(Position from, Position to) const
+    {
+      return getLongDirection<P>(positionDiff(to,from));
     }
     /**
      * Longの利きの可能性のあるoffsetの場合は, 反復に使う offsetを

@@ -71,7 +71,12 @@ namespace osl{
     return !isOffBoard(getPosition(piece));
   }
 
-  //
+  /**
+   * piece がプレイヤーPの持ち物でかつボード上にある駒の場合は true
+   * 敵の駒だったり，駒台の駒だったり，PIECE_EMPTY, PIECE_EDGEの場合は false
+   * @param P(template) - プレイヤー
+   * @param piece - 
+   */
   template<Player P>
   static inline bool isOnBoardBy(Piece piece);
 

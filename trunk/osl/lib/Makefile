@@ -60,6 +60,7 @@ OBJS = 	\
 	pieceVector.o ptypeOPositionVector.o \
 	boardBitMask.o effectUtil.o \
 	signatureEffect.o \
+	liberty8.o liberty8Table.o\
 	effect_action/showEffect.o \
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
 	$(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
