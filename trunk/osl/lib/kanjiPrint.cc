@@ -5,6 +5,7 @@
 #include <iostream>
 #include <map>
 
+
 osl::KanjiPrint::
 KanjiPrint(std::ostream& o) : os(o)
 {
