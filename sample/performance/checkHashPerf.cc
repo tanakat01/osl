@@ -3,6 +3,7 @@
 // #include "osl/checkmate/arrayCheckHashTable.h"
 // #include "osl/checkmate/simpleCheckHashTable.h"
 #include "osl/hashKey.h"
+#include "osl/pathEncoding.h"
 #include "osl/perfmon.h"
 #include <boost/scoped_ptr.hpp>
 #include <iostream>
@@ -23,10 +24,11 @@ void test(size_t n)
   // stack に置くには大きすぎる
   boost::scoped_ptr<CHECK_HASH_TABLE> table(new CHECK_HASH_TABLE(BLACK));
   clock_start();
+  PathEncoding dummy;
   for (size_t i=0; i<n; ++i)
   {
     const HashKey& k = makeKey(i);
-    /*CheckHashRecord *record =*/ table->allocate(k);
+    /*CheckHashRecord *record =*/ table->allocate(k, dummy);
     if (findAfter)
       table->find(k);
   }
