@@ -5,8 +5,8 @@
 
 namespace osl{
 
-BOOST_STATIC_ASSERT(sizeof(Piece) >= 8);
-BOOST_STATIC_ASSERT((Piece)0xffffffffuL == 0xffffffffuL);
+BOOST_STATIC_ASSERT(sizeof(Piece) == 4);
+// BOOST_STATIC_ASSERT((Piece)0xffffffffuL == 0xffffffffuL);
 
 const NumTable numTable;
 

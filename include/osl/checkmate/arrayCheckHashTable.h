@@ -26,8 +26,8 @@ namespace osl
     {
       struct BoardEntry
       {
-#ifdef FAST_INT64
-	unsigned long long v0;
+#ifdef USE_HASHKEY64
+ 	unsigned long long v0;
 #else
 	unsigned int v0;
 #endif
@@ -126,7 +126,7 @@ namespace osl
       static unsigned int makeHash(const HashKey& key)
       {
 	// 1(>0) 番目の要素をbucket の指定に使う
-#ifdef FAST_INT64
+#ifdef USE_HASHKEY64
 	return (key.value(1)>>32) % bucketSize;
 #else
 	return key.value(1) % bucketSize;
