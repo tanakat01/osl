@@ -19,6 +19,20 @@ namespace osl
   namespace checkmate
   {
     static const int initial_capacity = 1000000;
+#ifdef FAST_INT64
+    struct BoardKey
+    {
+      CArray<unsigned int,1> v;
+      BoardKey(const HashKey& key)
+      {
+	v[0] = key.value(0);
+      }
+    };
+    inline bool operator==(const BoardKey& l, const BoardKey& r)
+    {
+      return l.v[0] == r.v[0];
+    }
+#else
     struct BoardKey
     {
       CArray<unsigned int,2> v;
@@ -33,6 +47,7 @@ namespace osl
       return (l.v[0] == r.v[0]) 
 	  && (l.v[1] == r.v[1]);
     }
+#endif
   } // namespace checkmate
 } // namespace osl
 

@@ -12,6 +12,12 @@ namespace osl
   // iostream を必要とするので hashKey.h からは分ける
   struct HashKeyEqual
   {
+#ifdef FAST_INT64
+    bool operator()(const HashKey& l, const HashKey& r) const
+    {
+      return l.value(0) == r.value(0) && l.value(1) == r.value(1);
+    }
+#else
     bool operator()(const HashKey& l, const HashKey& r) const
     {
       if ((l.value(0) != r.value(0))
@@ -30,6 +36,7 @@ namespace osl
       return reallySame;
 #endif
     }
+#endif
   };
 
 } // namespace osl
