@@ -1,6 +1,7 @@
 #include "osl/dualCheckMateSearcher.h"
 #include "osl/hashEffectState.h"
 #include "osl/csaString.h"
+#include "osl/perfmon.h"
 
 #include <sstream>
 #include <string>
@@ -81,12 +82,14 @@ bool readState(std::istream& is, BitSimpleState& state, int& limit)
   std::getline(is, line);
   ssl << line;
   ssl >> limit;
+  const bool result = is;
   
-  std::getline(is, line);	// done
-  return is;
+  std::getline(is, line);	// "done" は最後は書いていない
+  return result;
 }
 
 
+unsigned long long totalCycles=0;
 
 template <Player P>
 void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
@@ -97,8 +100,10 @@ void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
   if(state.hasEffectBy(alt(P),state.template getKingPosition<P>()))
   {
     // 相手から王手がかかっている
+    clock_start();
     const bool lose = searcher.
       template isLosingState<P>(state, limit);
+    totalCycles += clock_stop();
     if (lose)
     {
       std::cerr << "lose\n";
@@ -108,8 +113,10 @@ void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
   else
   {
     Move checkMateMove;
+    clock_start();
     const bool win = searcher.
       template isWinningState<P>(state, limit, checkMateMove);
+    totalCycles += clock_stop();
     if (win)
     {
       std::cerr << "win by " << checkMateMove << "\n";
@@ -136,6 +143,9 @@ void search(const char *filename)
 	testWinOrLose<WHITE>(searcher, state, limit);
     }
   }
+  clock_message(totalCycles, "checkmate", 
+		searcher.black().getTotalNodeCount()
+		+ searcher.white().getTotalNodeCount());
 }
 
 
