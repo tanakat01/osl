@@ -77,13 +77,15 @@ CHECKMATE_OBJS = dualCheckMateSearcherTest.o proofDisProofTest.o \
 	dominanceTable.t.o sameBoardList.t.o pawnCheckmateMoves.t.o \
 	checkmateSearcherTest.o checkmateSearcherArrayTable.t.o \
 	checkmateSearcherPlain.t.o checkmateSearcherDominanceTable.t.o
+NTESUKI_OBJS = idntesuki.o
 # hashBoardEffectCheckmate.t.o
 CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
 	standardMoveGenerator.t.o defense.t.o
 
 # qualified objects
 Q_SEARCH_OBJS = $(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
-	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS))
+	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
+	$(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS))
 Q_CATEGORY_OBJS = $(patsubst %.o,category/%.o,$(CATEGORY_OBJS))
 
 OBJS = testAll.o $(BOARD_OBJS) $(Q_SEARCH_OBJS) $(Q_CATEGORY_OBJS)
