@@ -1,6 +1,6 @@
 /* tableAnalyzerTest.cc
  */
-#include "osl/search/analyzer/tableAnalyzerTest.h"
+#include "osl/search/analyzer/tableAnalyzer.h"
 
 // 5/23 TODO
 // P1-KY * -KI-KE *  *  *  * -KY
