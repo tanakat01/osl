@@ -6,6 +6,7 @@
 #include "osl/search/simpleHashTable.h"
 #include "osl/eval/ppair/piecePairPieceEval.h"
 #include "osl/eval/progressEval.h"
+#include "osl/eval/eachPlayerProgressEval.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/category/standardMoveGenerator.h"
 
@@ -77,6 +78,31 @@ const osl::Move osl::game_playing::
 ProgressAlphaBetaPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 {
   typedef AlphaBeta<eval::ProgressEval,StandardMoveGenerator,
+    SimpleHashTable,CountRecorder,RealizationProbability> searcher_t;
+
+  setUpTable(gs, 0);
+
+  DualCheckmateSearcher<> checker(total_checkmate_limit);
+  searcher_t searcher(gs.state(), checker, table_ptr.get(), *recorder_ptr);
+  return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
+}
+
+/* ------------------------------------------------------------------------- */
+osl::game_playing::
+EachPlayerProgressAlphaBetaPlayer::EachPlayerProgressAlphaBetaPlayer()
+{
+}
+
+osl::game_playing::
+EachPlayerProgressAlphaBetaPlayer::~EachPlayerProgressAlphaBetaPlayer()
+{
+}
+
+
+const osl::Move osl::game_playing::
+EachPlayerProgressAlphaBetaPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
+{
+  typedef AlphaBeta<eval::EachPlayerProgressEval,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> searcher_t;
 
   setUpTable(gs, 0);

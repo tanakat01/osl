@@ -41,6 +41,17 @@ namespace osl
       ~ProgressMtdfPlayer();
       const Move searchWithSecondsForThisMove(const GameState&, int seconds);
     };
+
+    /**
+     * EachPlayerProgressEval を使うもの
+     */
+    class EachPlayerProgressMtdfPlayer : public SearchPlayer
+    {
+    public:
+      EachPlayerProgressMtdfPlayer();
+      ~EachPlayerProgressMtdfPlayer();
+      const Move searchWithSecondsForThisMove(const GameState&, int seconds);
+    };
   } // namespace game_playing
 } // namespace osl
 

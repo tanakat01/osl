@@ -19,8 +19,8 @@ AttackDefense::setValues(const SimpleState& state, PieceValues& values)
 
 osl::eval::endgame::
 AttackDefense::AttackDefense(const SimpleState& state)
-  : black_value(0), white_value(0)
 {
+  values.fill(0);
   const Piece king_black = state.getKingPiece(BLACK);
   const Piece king_white = state.getKingPiece(WHITE);
   for (int i=0; i<Piece::SIZE; i++) {

@@ -8,11 +8,16 @@
 
 namespace osl
 {
+  namespace container
+  {
+    class PieceValues;
+  } // namespace container
   namespace eval
   {
     /**
      * 駒の価値ベースの評価関数.
-     * 先手後手の駒の価値を別々に管理する．合計はPieceEval と同じになる．
+     * 進行度を分離して使うために先手後手の駒の価値を別々に管理する．
+     * 合計はPieceEval と同じになる．
      */
     class EachPlayerPieceEval
     {
@@ -20,6 +25,7 @@ namespace osl
     public:
       explicit EachPlayerPieceEval(const SimpleState& state);
       static bool initialized() { return true; }
+      static void setValues(const SimpleState&, container::PieceValues&);
 
       int value() const
       { 

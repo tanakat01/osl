@@ -8,6 +8,7 @@
 #include "osl/eval/endgame/defenseKing.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/eval/evalTraits.h"
+#include "osl/misc/carray.h"
 
 namespace osl
 {
@@ -25,18 +26,11 @@ namespace osl
        */
       class AttackDefense
       {
-	int black_value;
-	int white_value;
-	void reset()
-	{
-	  black_value = white_value = 0;
-	}
+	CArray<int,2> values;
+	void reset() { values.fill(0); }
 	void addValue(Player owner, int value)
 	{
-	  if (owner == BLACK)
-	    black_value += value;
-	  else
-	    white_value += value;
+	  values[playerToIndex(owner)] += value;
 	}
 	void addValue(Piece king_black, Piece king_white, Piece target)
 	{
@@ -48,10 +42,10 @@ namespace osl
 	}
       public:
 	explicit AttackDefense(const SimpleState&);
+	static bool initialized() { return true; }
 
-	int value() const { return black_value + white_value; }
-	int blackValue() const { return black_value; }
-	int whiteValue() const { return white_value; }
+	int value() const { return values[0] + values[1]; }
+	int value(Player p) const { return values[playerToIndex(p)]; }
 
 	// ApplyMoveOfTurn を使うためのinterface
 	void doSimpleMove(const SimpleState& state,

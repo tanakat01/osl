@@ -1,5 +1,15 @@
 #include "osl/eval/eachPlayerPieceEval.h"
+#include "osl/container/pieceValues.h"
 #include "osl/pieceTable.h"
+
+void osl::
+EachPlayerPieceEval::setValues(const SimpleState& state, PieceValues& out)
+{
+  for (int i=0; i<Piece::SIZE; i++) {
+    const Piece target = state.getPieceOf(i);
+    out[i] = Ptype_Eval_Table.value(target.ptypeO());
+  }
+}
 
 osl::
 EachPlayerPieceEval::EachPlayerPieceEval(const SimpleState& state)
