@@ -135,7 +135,7 @@ namespace osl {
 
 
     /**
-     * 通常使う関数 
+     * 通常使う関数、ただし 1手{すき,必死}専用.
      */
     template <typename state_t>
     struct
@@ -194,6 +194,76 @@ namespace osl {
 	    const Position to = getTo (m);
 	    const Piece atTo = state.getPieceOnBoard (to);
 	    
+	    if ((isPiece (atTo))
+		&& (getOwner (atTo) == alt (state.getTurn ())))
+	    {
+	      ++reducedMovesCount;
+	      moves.push_back(m);
+	    }
+	  }
+	}//for each move in all_moves
+      }//generate
+    };
+
+    /**
+     * 通常使う関数、3手すきまで
+     */
+    template <typename state_t>
+    struct
+    GetMultipleAttackMoves
+    {
+      static unsigned int allMovesCount, reducedMovesCount;
+
+      static void generate(const state_t& state,
+			   osl::MoveVector& moves,
+			   osl::Position lastTo,
+			   int passLeft
+			   )
+      {
+	if (0 == passLeft)
+	{
+	  getCheckMoves (state, moves);
+	  return;
+	}
+
+	MoveVector all_moves;
+	utility::LegalMoves::generate(state, all_moves);
+
+	allMovesCount += all_moves.size();
+
+	const Position opKingPosition =
+	  state.getKingPosition (alt(state.getTurn ()));
+
+	for (unsigned int i=0; i<all_moves.size(); ++i)
+	{
+	  const Move m = all_moves[i];
+      
+	  /*
+	   * 次の手を生成する
+	   *  - 打つ手
+	   *  - 王に迫る可能性のある手
+	   *  - 角道・飛車道を空ける手 (CHECK)
+	   *  - 取る手
+	   */
+	  const Position from = getFrom (m);
+      
+	  if (move_classifier::canAttackInThreeMoves (getPlayer(m),
+						      getPtype(m),
+						      getTo(m),
+						      opKingPosition))
+	  {
+	    ++reducedMovesCount;
+	    moves.push_back(m);
+	  }
+	  else if (hasEffectByBigPieces (state, state.getTurn (), from))
+	  {
+	    ++reducedMovesCount;
+	    moves.push_back(m);
+	  }
+	  else
+	  {
+	    const Position to = getTo (m);
+	    const Piece atTo = state.getPieceOnBoard (to);
 	    if ((isPiece (atTo))
 		&& (getOwner (atTo) == alt (state.getTurn ())))
 	    {
