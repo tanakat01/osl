@@ -18,10 +18,11 @@ namespace osl
       const CategoryEnv& env;
       Move target;
       int *order;
+      int *generated;
       const char *& name;
     public:
-      OrderOfMove(const CategoryEnv& e, Move t, int *o, const char *& n)
-	: env(e), target(t), order(o), name(n)
+      OrderOfMove(const CategoryEnv& e, Move t, int *o, int *g, const char *& n)
+	: env(e), target(t), order(o), generated(g), name(n)
       {
 	*order = 0;
       }
@@ -30,6 +31,7 @@ namespace osl
       {
 	MoveLogProbVector moves;
 	CategoryUtil<Head>::generate(env,moves);
+	*generated += moves.size();
 	for (size_t i=0; i<moves.size(); ++i, ++(*order))
 	{
 	  if (moves[i].getMove() == target)

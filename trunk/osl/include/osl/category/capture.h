@@ -40,11 +40,14 @@ namespace osl
 
     /**
      * 直前の直前の自分の指手を続けるもののうち駒をとるもの
+     * とりあえず Capture の表を借りる
      */
     struct ContinueCapture
     {
-      static const ProbabilityType probType = FIXED;
-      static int fixedProb() { return 325; }
+      static const ProbabilityType probType = STANDARD;
+      static const ProbTable& probTable;
+      // static int fixedProb() { return 325; }
+      static const int minProb() { return Capture::minProb(); }
       static const char *getName() { return "ContinueCapture"; }
       static bool isEffective(const CategoryEnv& env)
       {
@@ -58,12 +61,50 @@ namespace osl
 	return (getFrom(move) == getTo(lastLastMove)) 
 	  && Capture::isInCategory(env,move);
       }
-#if 0
+      struct PositionAction
+      {
+	const CategoryEnv::effect_state_t *state;
+	Position attackFrom;
+	Ptype attackerPtype;
+	MoveVector *out;
+	PositionAction(const CategoryEnv::effect_state_t *s, 
+		       Position from, Ptype ptype,
+		       MoveVector *o)
+	  : state(s), attackFrom(from), attackerPtype(ptype), out(o)
+	{
+	}
+	template<Player P>
+	void doAction(Piece, Position pos)
+	{
+	  const Piece target = state->getPieceAt(pos);
+	  if (isPiece(target) && (getOwner(target) == alt(state->getTurn())))
+	  {
+	    // FIXME: slow checking of "can promote", "must promote"
+	    const Move m1 = newMove(attackFrom, pos, attackerPtype,
+				    getPtype(target), false, state->getTurn());
+	    if (state->isAlmostValidMove(m1, false))
+	      out->push_back(m1);
+	    const Move m2 = newMove(attackFrom, pos, attackerPtype,
+				    getPtype(target), true, state->getTurn());
+	    if (state->isAlmostValidMove(m2, false))
+	      out->push_back(m2);
+	  }
+	}
+      };
       static void generate(const CategoryEnv& env, MoveVector& out)
       {
-	// generate PieceMoves でも使う?
+	if (! isEffective(env))
+	  return;
+	const Move lastLastMove=env.history->lastMove(2);
+	const Position attackFrom = getTo(lastLastMove);
+	const Piece attacker = env.state->getPieceAt(attackFrom);
+	assert(isPiece(attacker));
+	if (getOwner(attacker) != env.state->getTurn())
+	  return;
+	
+	PositionAction a(env.state, attackFrom, getPtype(attacker), &out);
+	env.state->forEachEffectOfPiece(attacker,a);
       }
-#endif
     };
 
   } // namespace category

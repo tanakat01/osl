@@ -48,6 +48,9 @@ namespace osl
       static const bool cutIfGenerate = true;
     };
 
+    /**
+     * Æþ¶Ì
+     */
     struct EnteringKing
     {
       static const ProbabilityType probType = FIXED;
