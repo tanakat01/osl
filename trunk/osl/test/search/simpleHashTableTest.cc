@@ -133,17 +133,37 @@ void simpleHashTableTest::testCapacity() {
     const HashKey k(i,2,3,4);
     const int limit = i;
     // const int value = i*2;
-    SimpleHashRecord *r = table.allocate(k, limit);
-    if (i <= capacity)
+    if (table.size() < capacity)
     {
+      SimpleHashRecord *r = table.allocate(k, limit);
       CPPUNIT_ASSERT_EQUAL(i, table.size());
       const SimpleHashRecord *record = table.find(k);
       CPPUNIT_ASSERT_EQUAL(const_cast<const SimpleHashRecord*>(r), record);
     }
     else 
     {
-      CPPUNIT_ASSERT_EQUAL(capacity, table.size());
-      CPPUNIT_ASSERT(! table.find(k));
+      if (table.find(k) || (limit < table.getMinimumRecordLimit()))
+      {
+	// already recorded
+	CPPUNIT_ASSERT_EQUAL(capacity, table.size());
+	table.allocate(k, limit);
+	CPPUNIT_ASSERT_EQUAL(capacity, table.size());
+      }
+      else
+      {
+	try
+	{
+	  CPPUNIT_ASSERT_EQUAL(capacity, table.size());
+	  table.allocate(k, limit);
+	  CPPUNIT_ASSERT(! table.find(k));
+	  CPPUNIT_ASSERT_EQUAL(capacity, table.size());
+	}
+	catch (TableFull&)
+	{
+	  CPPUNIT_ASSERT(! table.find(k));
+	  CPPUNIT_ASSERT_EQUAL(capacity, table.size());
+	}
+      }
     }
   }
 }

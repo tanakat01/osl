@@ -15,6 +15,7 @@ namespace osl
   {
     struct SimpleHashRecord;
     struct QuiescenceRecord;
+    struct TableFull {};
     /**
      * 基本的な hash table
      * とりあえず g++ (SGI STL) の hash_map を使って実装
@@ -61,6 +62,7 @@ namespace osl
        * @return テーブルがいっぱいだったりlimit が小さすぎると0。
        *   そうでなければ内部で確保した場所へのポインタ
        *   (間違っても delete しないこと)
+       * @throw TableFull
        */
       SimpleHashRecord *allocate(const HashKey& key, int limit);
       /**
@@ -76,6 +78,7 @@ namespace osl
       SimpleHashRecord *find(const HashKey& key);
       const SimpleHashRecord *find(const HashKey& key) const;
 
+      int getMinimumRecordLimit() const;
       unsigned int size() const;
       unsigned int capacity() const;
       bool isVerbose() const;
