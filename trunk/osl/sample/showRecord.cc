@@ -2,16 +2,12 @@
  * 
  */
 
-#include "osl/checkmate/dominanceTable.h"
-#include "osl/record/csa.h"
-
 #include "osl/record/record.h"
+#include "osl/record/csa.h"
 #include "osl/record/kisen.h"
-#include "osl/hashEffectState.h"
+#include "osl/numEffectState.h"
 
-#include <string>
 #include <iostream>
-#include <fstream>
 #include <cstdlib>
 #include <unistd.h>
 
@@ -20,15 +16,15 @@ using namespace osl;
 void usage(const char *prog)
 {
   using namespace std;
-  cerr << "Usage: " << prog << " [-k kisenFileName] csa-filenames "
+  cerr << "Usage: " << prog << " [-N atmost-N-games] [-k kisenFileName] csa-filenames "
        << endl;
   // kisenファイル と csaファイル を再生
   exit(1);
 }
 
-void processKifu (SimpleState& state,
-		  osl::vector<Move> const& moves)
+void processKifu (osl::vector<Move> const& moves)
 {
+  NumEffectState state((SimpleState(HIRATE)));
   size_t index = 0;
   for (;;)
     {
@@ -50,11 +46,14 @@ int main(int argc, char **argv)
   extern char *optarg;
   extern int optind;
   char c;
-  while ((c = getopt(argc, argv, "k:vh")) != EOF)
+  size_t num_records = 1;
+  while ((c = getopt(argc, argv, "N:k:vh")) != EOF)
     {
       switch(c)
 	{
 	case 'k': kisenFilename = optarg;
+	  break;
+	case 'N': num_records = atoi(optarg);
 	  break;
 	case 'v': verbose = true;
 	  break;
@@ -70,29 +69,31 @@ int main(int argc, char **argv)
   try
     {
       nice(20);
-
+      size_t record_processed = 0;
+      
       //最初は Kisenファイルを処理
       if (kisenFilename)
 	{
 	  KisenFile kisenFile(kisenFilename);
 	  
-	  for (size_t i=0; i<10; i++)
+	  for (size_t i=0; i<kisenFile.size(); i++)
 	    {
+	      if (++record_processed > num_records)
+		break;
 	      const vector<Move> moves=kisenFile.getMoves(i);
-	      HashEffectState state(kisenFile.getInitialState());
-	      
-	      processKifu (state, moves);
+	      processKifu (moves);
 	    }
 	}
 
       //次に CSAファイルを処理
       for (int i=0; i<argc; ++i)
 	{
+	  if (++record_processed > num_records)
+	    break;
 	  CsaFile file(argv [i]);
-	  SimpleState state = file.getInitialState();
 	  const vector<Move> moves=file.getRecord().getMoves();
 
-	  processKifu (state, moves);
+	  processKifu (moves);
 	}
     }
 
