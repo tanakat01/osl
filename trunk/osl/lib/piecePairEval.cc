@@ -22,7 +22,7 @@ osl::PiecePairEvalTable::~PiecePairEvalTable()
 void osl::PiecePairEvalTable::writeInTextFile(const char *filename) const
 {
   std::ofstream os(filename);
-  for (int i=0; i<maxPairIndex; ++i)
+  for (unsigned int i=0; i<maxPairIndex; ++i)
   {
     os << values[i] << ' ';
     if (i % 82 == 0)
