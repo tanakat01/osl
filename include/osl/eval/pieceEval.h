@@ -92,11 +92,11 @@ namespace osl
     private:
       static int minusInfty(Int2Type<BLACK>)
       {
-	return -45300;
+	return -57984;
       }
       static int minusInfty(Int2Type<WHITE>)
       {
-	return 45300;
+	return 57984;
       }
     public:
       template <Player P>
@@ -127,9 +127,9 @@ namespace osl
 	return computeDiffAfterMove<effect_state_t,P>(state,move) + value();
       }
       template<class State>
-      int computeValWithMove(Player P, const State& state,Move move) const
+      int computeValWithMove(const State& state,Move move) const
       {
-	if (P == BLACK)
+	if (move.player() == BLACK)
 	  return computeValWithMove<State,BLACK>(state,move);
 	else
 	  return computeValWithMove<State,WHITE>(state,move);

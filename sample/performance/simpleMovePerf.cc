@@ -66,7 +66,8 @@ void callValWithMove(State& state,Move move,Int2Type<false>){
 
 template<Player P,typename State>
 void callValWithMove(State& state,Move move,Int2Type<true>){
-  int ret=state.template computeValWithMove<P>(move);
+  typename State::eval_t ev = state.getEval();
+  const int ret = ev.template computeValWithMove<State,P>(state, move);
   if(ret>maxVal){maxVal=ret;}
 }
 

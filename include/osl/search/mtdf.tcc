@@ -96,12 +96,12 @@ computeBestMoveIteratively(int limit, Move last_move, const int step,
 	break;
 
       // ほっておくと投了
-      if (limit < 2000)
-      {
-	limit += 200;
-	if (base_t::table->isVerbose())
-	  std::cerr << "extend limit to " << limit << " before resign\n";
-      }
+      if (limit >= 2000)
+	break;
+
+      limit += 200;
+      if (base_t::table->isVerbose())
+	std::cerr << "extend limit to " << limit << " before resign\n";
     }
     return best_move;
   }
