@@ -182,7 +182,6 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     check_assert(! isFinal(record->proofDisProof));
     check_assert(! (getProof(record->proofDisProof) >= proofLimit));
     check_assert(! (getDisProof(record->proofDisProof) >= disProofLimit));
-#if 0
     if (record->proofSimulationAvailable)
     {
 #ifdef CHECKMATE_DEBUG
@@ -202,7 +201,6 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
       if (result)
 	return;
     }
-#endif
   }
   check_assert(! record->needMoveGeneration());
   check_assert(! record->isVisited);
