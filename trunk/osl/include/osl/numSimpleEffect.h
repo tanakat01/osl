@@ -36,7 +36,8 @@ namespace osl
   const mask_t longEffectMask=static_cast<mask_t>(0xff00u);
   const int longToNumOffset=32-8;
 #endif  
-  inline mask_t makeLongMask(int num){
+  inline mask_t makeLongMask(int num)
+  {
     return (mask_t)((mask_int_t)0x101<<PieceMask::numToOffset(num));
   }
   template<class State>
@@ -45,22 +46,27 @@ namespace osl
     CArray<NumBitmapEffect, POSITION_SIZE> effects;
   public:
     template<Player P,Ptype T,Direction Dir>
-    inline void xorEffectShort(Position pos,int num){
-      if ((PtypeTraits<T>::moveMask & DirectionTraits<Dir>::mask)!=0){
+    inline void xorEffectShort(Position pos,int num)
+    {
+      if ((PtypeTraits<T>::moveMask & DirectionTraits<Dir>::mask)!=0)
+      {
 	// setNum0を使いたいが
 	effects[pos+DirectionPlayerTraits<Dir,P>::offset].xorNum(num);
       }
     }
     // このDirectionは黒にとってのdirection
     template<Player P,Ptype T,Direction Dir>
-    inline void xorEffectLong(const State& state,Position pos,int num){
-      if ((PtypeTraits<T>::moveMask & DirectionTraits<DirectionPlayerTraits<Dir,P>::directionByBlack>::mask)!=0){
+    inline void xorEffectLong(const State& state,Position pos,int num)
+    {
+      if ((PtypeTraits<T>::moveMask & DirectionTraits<DirectionPlayerTraits<Dir,P>::directionByBlack>::mask)!=0)
+      {
 
 	Offset offset=DirectionPlayerTraits<Dir,BLACK>::offset;
 	assert(offset!=0);
 
 	mask_t longMask=makeLongMask(num);
-	for (;;){
+	for (;;)
+	{
 	  pos=pos+offset;
 	  effects[pos].xorMask(1,longMask);
 	  if (!isEmpty(state.getPieceAt(pos))) break;
@@ -70,14 +76,17 @@ namespace osl
     template<Player P,Ptype T>
     void xorEffectBy(const State& state,Position pos,int num);
     void xorEffect(const State& state,PtypeO ptypeo,Position pos,int num);
-    void xorEffect(const State& state,Piece p){
+    void xorEffect(const State& state,Piece p)
+    {
       xorEffect(state,getPtypeO(p),getPosition(p),getNum(p));
     }
     void init(const State& state);
-    NumSimpleEffectTable(const State& state){
+    NumSimpleEffectTable(const State& state)
+    {
       init(state);
     }
-    NumBitmapEffect getEffect(Position pos) const{
+    NumBitmapEffect getEffect(Position pos) const
+    {
       return effects[static_cast<int>(pos)];
     }
     void xorBlockAt(const State& state,Position pos,PtypeO ptypeo);
@@ -85,7 +94,8 @@ namespace osl
   };
 
   template<class State>
-  inline bool operator!=(const NumSimpleEffectTable<State>& et1,const NumSimpleEffectTable<State>& et2){
+  inline bool operator!=(const NumSimpleEffectTable<State>& et1,const NumSimpleEffectTable<State>& et2)
+  {
     return !(et1==et2);
   }
 
@@ -102,7 +112,8 @@ namespace osl
   bool operator==(const NumSimpleEffect<State>& st1, const NumSimpleEffect<State>& st2);
   
   template<class State>
-  class NumSimpleEffect: public State{
+  class NumSimpleEffect: public State
+  {
   public:
     /** 継承したクラスから effect を実装した先祖を取り出すために使用する */
     typedef NumSimpleEffect<State> effect_state_t;
@@ -126,15 +137,17 @@ namespace osl
     const PieceMask& getOnBoardMask(Player p) const {
       return onBoardMask[playerToIndex(p)];
     }
-    bool isOnBoardNum(int num) const{
+    bool isOnBoardNum(int num) const
+    {
       return getOnBoardMask(BLACK).isSet(num) ||
 	getOnBoardMask(WHITE).isSet(num);
     }
 
-    Piece getPieceOf(int num) const{
+    Piece getPieceOf(int num) const
+    {
       return State::getPieceOf(num);
     }
-    /** T は isBasic でなくても動くが unpromote(T) の結果と同じ 
+    /** T は isBasic でなくても動くが unpromote(T) の結果と同じ.
      * 64bit版も問題ないはず
      */ 
     template<Player P,Ptype T,typename F>
@@ -142,7 +155,8 @@ namespace osl
       mask_t onMask=getOnBoardMask(P).getMask(PtypeFuns<T>::indexNum) 
 	& static_cast<mask_t>(PtypeFuns<T>::indexMask);
     
-      while (onMask!=static_cast<mask_t>(0) ){
+      while (onMask!=static_cast<mask_t>(0) )
+      {
 	int num=getOne(onMask)+((PtypeFuns<T>::indexNum)<<5);
 	Piece p = State::getPieceOf(num);
 	func(p);
@@ -150,11 +164,10 @@ namespace osl
     }
 
     explicit NumSimpleEffect(const SimpleState& st);
-#if 1
-    NumBitmapEffect getEffect(Position pos) const{
+    NumBitmapEffect getEffect(Position pos) const
+    {
       return effects.getEffect(pos);
     }
-#endif
     //
     // move methods
     // effect
@@ -167,9 +180,10 @@ namespace osl
      * captureのnumが得られないので駄目
      */
     void doCaptureMove(Position from, Position to, Piece target,int promoteMask);
-    void doMove(Move move){ ApplyMoveOfTurn::doMove(*this,move); }
+    void doMove(Move move)
+    { ApplyMoveOfTurn::doMove(*this,move); }
     /**
-     * あるマスにあるDirectionでの長い利きがあるかどうか
+     * あるマスにあるDirectionでの長い利きがあるかどうか.
      * 64bit版対応済み
      */
     template<Direction Dir,Player P>
@@ -186,7 +200,8 @@ namespace osl
       mask1=static_cast<mask_t>(static_cast<mask_int_t>(mask1)<<8);
       // 短い利きを排除
       mask1&=effects.getEffect(to).getMask(1)&longEffectMask;
-      while (mask1!=static_cast<mask_t>(0)){
+      while (mask1!=static_cast<mask_t>(0))
+      {
 	int num=getOne(mask1)+longToNumOffset;
 	Position from = getPosition(State::getPieceOf(num));
 	Direction dir=directionTable.getLongDirection<BLACK>(positionDiff(to,from));
@@ -218,8 +233,8 @@ namespace osl
       return !(onBoardMask&effects.getEffect(target)).isEmpty();
     }
     /** 
-     * 二つ以上の駒から利きがある
-     * そもそも利きがあない場合も呼ばれる?
+     * 二つ以上の駒から利きがある.
+     * そもそも利きがあない場合も呼ばれる
      * @param player 攻撃側
      * @param target 対象のマス
      */
@@ -232,48 +247,53 @@ namespace osl
      * 利きの数を2まで数える
      * @return 0,1,2 (2の場合は2以上)
      */
-    int countBit2(Player player,Position target) const 
+    int countEffect2(Player player,Position target) const 
     {
-      PieceMask effectMask=getOnBoardMask(player)&effects.getEffect(target);
-      return effectMask.countBit2();
+      const PieceMask pieces
+	= getOnBoardMask(player) & effects.getEffect(target);
+      return pieces.countBit2();
     }
-
     /**
-
-    * 注意! 現在仕様が揺れている
-
-|  NumSimpleEffectを作った時は，この仕様で書いたけれども他の effectでは
-| 利きがあることを仮定したかったのかもしれません(利きがあることを仮定す
-| ると，NumSimpleEffectでもif文が一つ減ってうれしいのはたしかです)．
-| template引数にするか，あるいはPIECE_EMPTYを返すことを求めるようにする
-| かのどちらかにしましょうか
-
-     * 利きがある時に1つだけpieceを返す
+     * 玉の利きの有無とそれ以外の駒の利きを2まで数える
+     * @return 0 なにも利きなし, 1 玉の利きのみ, 2 それ以外の利きが1つ以上あり
+     */
+    int countKingEffect(Player P, Position target) const 
+    {
+      const PieceMask pieces
+	= getOnBoardMask(P) & effects.getEffect(target);
+      if (pieces.isSet(PtypeTable::getKingIndex(P)))
+	return pieces.countBit2();
+      return pieces.isEmpty() ? 0 : 2;
+    }
+    /**
+     * 利きがある時に1つだけpieceを返す．
      * ない時はPIECE_EMPTYを返す
      * @param P(template) 攻撃側
      * @param p ターゲットの位置
      */
     template<Player P> 
-    Piece hasEffectPiece(Position p) const{
+    Piece hasEffectPiece(Position p) const
+    {
       assert(isOnBoard(p));
-      assert(hasEffectBy(P,p));
 #ifdef FAST_INT64
       const PieceMask pieceMask=getOnBoardMask(P)&effects.getEffect(p);
-      if(pieceMask.isEmpty()) return PIECE_EMPTY;
+      if (pieceMask.isEmpty()) return PIECE_EMPTY;
       return getPieceOf(bsf(pieceMask.getMask(0)));
 #else
       const PieceMask& onBoardMask=getOnBoardMask(P);
       mask_t mask0=onBoardMask.getMask(0);
       NumBitmapEffect effect=effects.getEffect(p);
       mask0&=effect.getMask(0);
-      if (mask0!=0){
+      if (mask0!=0)
+      {
 	return State::getPieceOf(bsf(mask0));
       }
       else{
 	unsigned int mask1=effect.getMask(1);
 	mask1|=(mask1>>8);
 	mask1&=onBoardMask.getMask(1);
-	if (mask1!=0){
+	if (mask1!=0)
+	{
 	  int num=bsf(mask1)+32;
 	  assert(32<=num && num<=39);
 	  return State::getPieceOf(num);
@@ -284,7 +304,8 @@ namespace osl
       }
 #endif
     }
-    Piece hasEffectPiece(Player pl,Position pos) const{
+    Piece hasEffectPiece(Player pl,Position pos) const
+    {
       if (pl==BLACK) return hasEffectPiece<BLACK>(pos);
       else return hasEffectPiece<WHITE>(pos);
     }
@@ -295,22 +316,12 @@ namespace osl
     template<Player P,Ptype Type,class Action>
     void forEachEffectPtype(Position pos,Action & action) const {
       mask_t mask=getEffect(pos).getMask(PtypeFuns<Type>::indexNum);
-#if 0
-      if (PtypeFuns<Type>::indexNum==1){
-	mask|=mask>>8;
-      }
-#endif
       mask&=static_cast<mask_t>(PtypeFuns<Type>::indexMask);
       const PieceMask& onBoardMask=getOnBoardMask(P);
       mask&=onBoardMask.getMask(PtypeFuns<Type>::indexNum);
-      while (mask!=0){
-#if 0
-	int num=bsf(mask);
-	mask &= ~(1<<num);
-	num+=(PtypeFuns<Type>::indexNum<<5);
-#else
+      while (mask!=0)
+      {
 	int num=getOne(mask)+(PtypeFuns<Type>::indexNum<<5);
-#endif
 	action.template doActionPtype<P,Type>(State::getPieceOf(num),pos);
       }
     }
@@ -325,18 +336,21 @@ namespace osl
       PieceMask pieceMask=getOnBoardMask(P)&getEffect(pos);
 #ifdef FAST_INT64
       mask_t mask=pieceMask.getMask(0);
-      while(mask!=(mask_t)0){
+      while (mask!=(mask_t)0)
+      {
 	int num=getOne(mask);
 	action.template doAction<P>(State::getPieceOf(num),pos);
       }
 #else
       mask_t mask0=pieceMask.getMask(0);
-      while (mask0!=0){
+      while (mask0!=0)
+      {
 	int num=getOne(mask0);
 	action.template doAction<P>(State::getPieceOf(num),pos);
       }
       mask_t mask1=pieceMask.getMask(1);
-      while (mask1!=0){
+      while (mask1!=0)
+      {
 	int num=getOne(mask1)+32;
 	action.template doAction<P>(State::getPieceOf(num),pos);
       }
@@ -356,18 +370,21 @@ namespace osl
       pieceMask=(pieceMask&effectMask);
 #ifdef FAST_INT64
       mask_t mask=pieceMask.getMask(0);
-      while (mask!=0){
+      while (mask!=0)
+      {
 	int num=getOne(mask);
 	action.template doAction<P>(State::getPieceOf(num),pos);
       }
 #else	
       mask_t mask0=pieceMask.getMask(0);
-      while (mask0!=0){
+      while (mask0!=0)
+      {
 	int num=getOne(mask0);
 	action.template doAction<P>(State::getPieceOf(num),pos);
       }
       mask_t mask1=pieceMask.getMask(1);
-      while (mask1!=0){
+      while (mask1!=0)
+      {
 	int num=getOne(mask1)+32;
 	action.template doAction<P>(State::getPieceOf(num),pos);
       }
@@ -382,7 +399,7 @@ namespace osl
     template<Player P,class Action>
     void forSortedEffect(Position pos,Action & action) const ;
     /**
-     * attackerPieceがtargetPositionに利きを持つかどうか
+     * attackerPieceがtargetPositionに利きを持つかどうか.
      * targetPositionは空白でも良い
      * @param attackerPiece 攻撃駒
      * @param targetPosition
@@ -390,23 +407,7 @@ namespace osl
     bool hasEffectTo(Piece attackerPiece,Position targetPosition) const
     {
       assert(isPiece(attackerPiece) && isOnBoard(targetPosition));
-#if 1
       return effects.getEffect(targetPosition).isSet(getNum(attackerPiece));
-#else
-      NumBitmapEffect effect=effects.getEffect(targetPosition);
-      int num=getNum(attackerPiece);
-      int index=PieceMask::numToIndex(num);
-      int mask=PieceMask::numToMask(num);
-#if 1
-      if (index!=0)mask|=mask<<8;
-#else
-      /** 下のコードは条件分岐がないが，呼び出され方次第では遅そうなので
-       *  復活させるなら実験してから
-       */
-      mask|=((mask<<8)&(-index));
-#endif
-      return (effect.getMask(index) & mask)!=0;
-#endif
     }
 
     template<Player P>
@@ -429,28 +430,34 @@ namespace osl
       mask_t mask=pieceMask.getMask(0);
       if (mask==(mask_t)0) return false;
       int num=bsf(mask);
-      if(mask== PieceMask::numToMask(num)){
+      if (mask== PieceMask::numToMask(num))
+      {
 	attackerPiece=State::getPieceOf(num);
       }
       return true;
 #else
       mask_t mask0=pieceMask.getMask(0);
       mask_t mask1=pieceMask.getMask(1);
-      if (mask0!=0){
-	if(mask1!=0){
+      if (mask0!=0)
+      {
+	if (mask1!=0)
+	{
 	  return true;
 	}
 	else{
 	  int num=bsf(mask0);
-	  if(mask0 == PieceMask::numToMask(num)){
+	  if (mask0 == PieceMask::numToMask(num))
+	  {
 	    attackerPiece=State::getPieceOf(num);
 	  }
 	  return true;
 	}
       }
-      else if (mask1!=0){
+      else if (mask1!=0)
+      {
 	int num=bsf(mask1);
-	if(mask1==PieceMask::numToMask(num)){
+	if (mask1==PieceMask::numToMask(num))
+	{
 	  attackerPiece=State::getPieceOf(num+32);
 	}
 	return true;
@@ -465,7 +472,8 @@ namespace osl
      * @param P(template) - 現在の手番(したがって, 前回のmoveはalt(P))
      */
     template<Player P>
-    bool lastMoveIsCheck(Move lastMove,Piece &attackPiece) const{
+    bool lastMoveIsCheck(Move lastMove,Piece &attackPiece) const
+    {
       return hasEffectBy<PlayerTraits<P>::opponent>
 	(getPosition(State::getPieceOf(KingTraits<P>::index)),attackPiece);
     }
@@ -486,7 +494,8 @@ namespace osl
 
   template<class State>
   inline bool operator!=(const NumSimpleEffect<State>& s1,
-			 const NumSimpleEffect<State>& s2){
+			 const NumSimpleEffect<State>& s2)
+  {
     return !(s1==s2);
   }
 
@@ -550,19 +559,19 @@ namespace osl
     prologue(s, from, to, promoteMask, oldPiece, num, oldPtypeO, newPtypeO);
 
     if (promoteMask!=0 && num < PtypeTraits<PAWN>::indexLimit)
-      {
-	s.clearPawn(P,from);
-	s.changeTurn();
-	func(to);
-	s.changeTurn();
-	s.setPawn(P,from);
-      }
+    {
+      s.clearPawn(P,from);
+      s.changeTurn();
+      func(to);
+      s.changeTurn();
+      s.setPawn(P,from);
+    }
     else
-      {
-	s.changeTurn();
-	func(to);
-	s.changeTurn();
-      }
+    {
+      s.changeTurn();
+      func(to);
+      s.changeTurn();
+    }
 
     epilogue(s, from, to, oldPiece, num, oldPtypeO, newPtypeO);
   }
@@ -626,19 +635,19 @@ namespace osl
     prologue(s, to, ptype, oldPiece, num, ptypeO, numIndex, numLow);
 
     if (ptype==PAWN)
-      {
-	s.setPawn(P,to);
-	s.changeTurn();
-	func(to);
-	s.changeTurn();
-	s.clearPawn(P,to);
-      }
+    {
+      s.setPawn(P,to);
+      s.changeTurn();
+      func(to);
+      s.changeTurn();
+      s.clearPawn(P,to);
+    }
     else
-      {
-	s.changeTurn();
-	func(to);
-	s.changeTurn();
-      }
+    {
+      s.changeTurn();
+      func(to);
+      s.changeTurn();
+    }
     epilogue(s, to, oldPiece, num, ptypeO, numIndex, numLow);
     
   }
@@ -719,30 +728,30 @@ namespace osl
     s.changeTurn();
     const Ptype capturePtype=getPtype(target);
     if (capturePtype==PAWN)
-      {
-	s.clearPawn(PlayerTraits<P>::opponent,to);
-	if (promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit)
-	  {
-	    s.clearPawn(P,from);
-	    func(to);
-	    s.setPawn(P,from);
-	  }
-	else
-	  {
-	    func(to);
-	  }
-	s.setPawn(PlayerTraits<P>::opponent,to);
-      }
-    else if (promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit)
+    {
+      s.clearPawn(PlayerTraits<P>::opponent,to);
+      if (promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit)
       {
 	s.clearPawn(P,from);
 	func(to);
 	s.setPawn(P,from);
       }
-    else
+      else
       {
 	func(to);
       }
+      s.setPawn(PlayerTraits<P>::opponent,to);
+    }
+    else if (promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit)
+    {
+      s.clearPawn(P,from);
+      func(to);
+      s.setPawn(P,from);
+    }
+    else
+    {
+      func(to);
+    }
     s.changeTurn();
 
     epilogue(s, from, to, target, oldPiece, oldPtypeO, capturePtypeO, newPtypeO, 

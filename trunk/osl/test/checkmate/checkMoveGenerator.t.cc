@@ -13,7 +13,7 @@
 class CheckMoveGeneratorTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(CheckMoveGeneratorTest);
-#if 0
+#if 1
   CPPUNIT_TEST(testEscape);
   CPPUNIT_TEST(testAttack);
 #endif
@@ -95,6 +95,25 @@ void CheckMoveGeneratorTest::testEscape()
   moves.clear();
   CheckMoveGenerator<BLACK>::generateEscape(hState2, moves);
   CPPUNIT_ASSERT_EQUAL((size_t)0u, moves.size());
+
+
+  SimpleState state3=CsaString(
+    "P1-KY-KE * -KI *  *  * +RY-KY\n"
+    "P2 * -GI-OU-FU *  *  *  *  * \n"
+    "P3-FU-FU * -KI *  *  *  *  * \n"
+    "P4 *  *  *  * +FU *  *  * -FU\n"
+    "P5 *  *  * +FU *  *  *  *  * \n"
+    "P6 *  * +FU *  *  * +GI * +FU\n"
+    "P7+FU *  *  *  *  * +KI+FU * \n"
+    "P8 *  *  *  *  * -RY+FU+OU * \n"
+    "P9+KY+KE *  *  * -GI-KA+KE+KY\n"
+    "P+00FU00FU00KI00KA\n"
+    "P-00FU00FU00FU00FU00FU00KE00GI\n"
+    "+\n").getInitialState();
+  HashEffectState hState3(state3);
+  moves.clear();
+  CheckMoveGenerator<WHITE>::generateEscape(hState3, moves);
+  CPPUNIT_ASSERT_EQUAL((size_t)1u, moves.size());
 }
 
 void CheckMoveGeneratorTest::testAttack()

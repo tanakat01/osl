@@ -319,7 +319,7 @@ void QuiescenceSearchTest::testCaptureCheck()
     // +2818OU -4938NG PASS
     const Move last_move = newDrop(newPosition(3,9),BISHOP,WHITE);
     const int val3  = searcher3.search(BLACK, ev, last_move);
-    const int val3n = searcher3.search<BLACK>(-1554, -1546, ev, last_move); // -3550, -3546
+    const int val3n = searcher3.search<BLACK>(-8676, -8672, ev, last_move); // -3550, -3546
     // window を狭めても結果が同じ
     CPPUNIT_ASSERT_EQUAL(val3, val3n);
   }
@@ -570,6 +570,28 @@ void QuiescenceSearchTest::testTakeBack()
       (-1000, 1000, ev, newDrop(newPosition(4,7),KNIGHT,WHITE));
     CPPUNIT_ASSERT_EQUAL(0, value);
   }
+  {				// 詰
+    state_t state(CsaString(
+		    "P1-KY-KE * -KI *  *  * +RY-KY\n"
+		    "P2 * -GI-OU-FU *  *  *  *  * \n"
+		    "P3-FU-FU * -KI *  *  *  *  * \n"
+		    "P4 *  *  *  * +FU *  *  * -FU\n"
+		    "P5 *  *  * +FU *  *  *  *  * \n"
+		    "P6 *  * +FU *  *  * +GI * +FU\n"
+		    "P7+FU *  *  *  *  * -NG+FU * \n"
+		    "P8 *  *  *  *  * -RY *  * +OU\n"
+		    "P9+KY+KE *  *  *  * -KA+KE+KY\n"
+		    "P+00FU00FU00KI00KA\n"
+		    "P-00FU00FU00FU00FU00FU00KE00GI00FU00KI\n"
+		    "+\n"
+		    ).getInitialState());
+    SimpleHashTable table(0);
+    qsearch_t searcher(state, table);
+    PieceEval ev(state);
+    const int value = searcher.takeBackValue<BLACK>
+      (-10000,+10000,ev,newMove(newPosition(3,8),newPosition(3,7),PSILVER,GOLD,false,WHITE));
+    CPPUNIT_ASSERT_EQUAL(ev.minusInfty<BLACK>()+EvalTraits<BLACK>::delta*2, value);
+  }
 }
 
 void QuiescenceSearchTest::testThreat()
@@ -684,6 +706,27 @@ void QuiescenceSearchTest::testThreat()
     PieceEval ev(state);
     const int value = searcher.staticValueWithThreat<BLACK>(ev);
     CPPUNIT_ASSERT_EQUAL(0, value);
+  }
+  {
+    state_t state(CsaString(
+		    "P1-KY-KE * -KI *  *  * +RY-KY\n"
+		    "P2 * -GI-OU-FU *  *  *  *  * \n"
+		    "P3-FU-FU * -KI *  *  *  *  * \n"
+		    "P4 *  *  *  * +FU *  *  * -FU\n"
+		    "P5 *  *  * +FU *  *  *  *  * \n"
+		    "P6 *  * +FU *  *  * +GI * +FU\n"
+		    "P7+FU *  *  *  *  * +KI+FU * \n"
+		    "P8 *  *  *  *  * -RY-NG * +OU\n"
+		    "P9+KY+KE *  *  *  * -KA+KE+KY\n"
+		    "P+00FU00FU00KI00KA\n"
+		    "P-00FU00FU00FU00FU00FU00KE00GI00FU\n"
+		    "+\n"
+		    ).getInitialState());
+    SimpleHashTable table(0);
+    qsearch_t searcher(state, table);
+    PieceEval ev(state);
+    const int value = searcher.staticValueWithThreat<BLACK>(ev);
+    CPPUNIT_ASSERT(value < -8000);
   }
 }
 

@@ -20,7 +20,6 @@
 
 #include "osl/hashEffectState.h"
 #include "osl/stat/ratio.h"
-#include <algorithm>
 
 namespace osl
 {
@@ -54,14 +53,17 @@ namespace osl
       int alpha, beta;
       eval_t ev;
       Move last_move;
-      QSearchNextTakeBack(int& r, QSearch *s, int a, int b, eval_t e, Move l)
-	: result(r), searcher(s), alpha(a), beta(b), ev(e), last_move(l)
+      Piece king_attack_piece;
+      QSearchNextTakeBack(int& r, QSearch *s, int a, int b, eval_t e, Move l,
+			  Piece k=PIECE_EMPTY)
+	: result(r), searcher(s), alpha(a), beta(b), ev(e), last_move(l),
+	  king_attack_piece(k)
       {
       }
       void operator()(Position)
       {
 	result = (*searcher).template takeBackValue<PlayerTraits<P>::opponent>
-	  (beta, alpha, ev, last_move);
+	  (beta, alpha, ev, last_move, king_attack_piece);
       }
     };
 
@@ -256,7 +258,7 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
     if ((move_type == PROMOTE)
 	|| ((move_type == UNKNOWN) && (getCapturePtype(move) == PTYPE_EMPTY)))
     {
-      if (state.countBit2(alt(P),to) >= state.countBit2(P,to))
+      if (state.countEffect2(alt(P),to) >= state.countEffect2(P,to))
 	continue;		// 成りでは乱暴な手はささない
     }
 #ifdef QSEARCH_DEBUG
@@ -602,7 +604,8 @@ template <class State, class EvalT, class Checkmate>
 template <osl::Player P>
 bool osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 examineTakeBack(const MoveVector& moves,
-		int& cur_val, int& alpha, int beta, eval_t ev)
+		int& cur_val, int& alpha, int beta, eval_t ev,
+		Piece king_attack_piece)
 {
   assert(EvalTraits<P>::notLessThan(alpha, cur_val));
   assert(EvalTraits<P>::notLessThan(beta, alpha));
@@ -618,10 +621,11 @@ examineTakeBack(const MoveVector& moves,
 
     int result;
     QSearchNextTakeBack<QuiescenceSearch,P> 
-      helper(result, this, alpha, beta, new_ev, *p);
+      helper(result, this, alpha, beta, new_ev, *p, king_attack_piece);
     // 表を使わないのでcast
     ApplyMoveWithPath<P>::doUndoMove(static_cast<effect_state_t&>(state), 
 				     path, *p, helper);
+
     // 安い順にsortしたので一直線に読む 王手回避はする
     if (EvalTraits<P>::betterThan(result, base_t::winValue(alt(P))))
     {
@@ -650,7 +654,7 @@ examineTakeBack2(const MoveVector& moves,
     if (ShouldPromoteCut::canIgnore<P>(getPtype(*p), to))
       continue;
     if (calm_move_only 
-	&& state.template hasEffectBy<PlayerTraits<P>::opponent>(to))
+	&& state.countKingEffect(alt(P),to) >= state.countEffect2(P,to))
       continue;
 
     eval_t new_ev = ev;
@@ -695,7 +699,7 @@ examineTakeBack2(const MoveVector& moves,
 template <class State, class EvalT, class Checkmate>
 template <osl::Player P>
 int osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
-takeBackValue(int alpha, int beta, eval_t ev, Move last_move)
+takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_piece)
 {
   ++node_count;
   assert(EvalTraits<P>::notLessThan(beta, alpha));
@@ -705,20 +709,57 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move)
   const Position last_to = getTo(last_move);
   MoveVector moves;
   const Piece last_move_piece = state.getPieceOnBoard(last_to);
+  const Piece king_attack_piece = EffectUtil::kingAttackPiece(P, state);
   int cur_val;
-  if (EffectUtil::isKingInCheck(P, state))
+  if (king_attack_piece != PIECE_EMPTY)
   {
-    MoveVector escapes;
+    MoveVector escapes;		// 王手回避
     cur_val = base_t::winValue(alt(P));
     move_action::Store store(escapes);
     move_generator::Escape<P,effect_state_t,move_action::Store>::
       generateKingEscape(state, last_move, store);
+    Position last_drop_to = OFFBOARD;
     for (MoveVector::const_iterator p=escapes.begin(); p!=escapes.end(); ++p)
     {
-      if (getTo(*p) == last_to)
+      const Position to = getTo(*p);
+      if (to == last_to)
+      {
 	moves.push_back(*p);
-      else
-	cur_val = ev.getVal();
+      }
+      else if (getPtype(*p) == KING)
+      {
+	cur_val = ev.getVal();	// KFEND 流: 逃げる場所があれば良しとする
+      }
+      else 
+      {
+	// KFEND 流と違うが無駄合かどうか検証．
+	const int attack_count = state.countEffect2(alt(P),to);
+	const int defense_count = state.countKingEffect(P,to);
+	if (isOffBoard(getFrom(*p)))
+	{
+	  if (attack_count > defense_count)
+	  {
+	    // 攻方がdrop の王手をかけないので合駒は1手で充分
+	    if (to != last_drop_to)
+	    {
+	      last_drop_to = to;
+	      moves.push_back(*p);
+	    }
+	  }
+	  else
+	  {
+	    cur_val = ev.getVal(); // 自分の利きが充分なら良いとする
+	  }
+	}
+	else
+	{
+	  // 移動合
+	  if (attack_count > defense_count-1)
+	    moves.push_back(*p);
+	  else
+	    cur_val = ev.getVal(); // 自分の利きが充分なら良いとする
+	}
+      }
     }
   }
   else
@@ -734,12 +775,16 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move)
     if (EvalTraits<P>::notLessThan(cur_val, beta))
       return cur_val;
   }
-  SortCaptureMoves::sortByMovingPiece(moves);
+  if (last_attack_piece != PIECE_EMPTY)
+    // 無駄合対策で，前に王手をかけた駒優先
+    SortCaptureMoves::sortBySpecifiedPiece(moves, getPosition(last_attack_piece));
+  else
+    SortCaptureMoves::sortByMovingPiece(moves);
 
   assert(EvalTraits<P>::notLessThan(alpha, cur_val));
-  if (examineTakeBack<P>(moves, cur_val, alpha, beta, ev))
+  if (examineTakeBack<P>(moves, cur_val, alpha, beta, ev, king_attack_piece))
     return cur_val;
-
+  
   // cut しなかった
 #ifndef DONT_USE_CHECKMATE
 #if 0
@@ -823,75 +868,6 @@ finish:
   const int result = EvalTraits<O>::max(result1, result2) & (~0x1);
   return result;
 }
-
-namespace osl
-{
-  namespace search
-  {
-    struct MovePtypeLessThan
-    {
-      static bool comparePromotion(Move l, Move r)
-      {
-	// 成る手から読む
-	const int promotion_l = getPromoteMask(l);
-	const int promotion_r = getPromoteMask(r);
-
-	return promotion_l > promotion_r;
-      }
-      bool operator()(Move l, Move r) const
-      {
-	const Ptype old_ptype_l = getOldPtype(l);
-	const Ptype old_ptype_r = getOldPtype(r);
-
-	// 安い駒から使う
-	if (old_ptype_l != old_ptype_r)
-	  return ptypeEvalTable.getVal(old_ptype_l) < ptypeEvalTable.getVal(old_ptype_r);
-	return comparePromotion(l, r);
-      }
-    };
-    template <class State>
-    struct MoveTargetLessThan
-    {
-      const State& state;
-      MoveTargetLessThan(const State& s) : state(s)
-      {
-      }
-      bool operator()(Move l, Move r) const
-      {
-	const Ptype capture_ptype_l = getCapturePtype(l);
-	const Ptype capture_ptype_r = getCapturePtype(r);
-
-	const Ptype old_ptype_l = getOldPtype(l);
-	const Ptype old_ptype_r = getOldPtype(r);
-
-	const Player turn = getPlayer(l);
-	
-	int value_l = ptypeEvalTable.getVal(capture_ptype_l);
-	if (state.hasEffectBy(alt(turn), getTo(l)))
-	  value_l -= ptypeEvalTable.getVal(old_ptype_l);
-	int value_r = ptypeEvalTable.getVal(capture_ptype_r);
-	if (state.hasEffectBy(alt(turn), getTo(r)))
-	  value_r -= ptypeEvalTable.getVal(old_ptype_r);
-	
-	// 実入の大きそうな手から指す
-	if (value_l != value_r)
-	  return value_l > value_r;
-
-	// 成る手から読む
-	return MovePtypeLessThan::comparePromotion(l, r);
-      }
-    };
-  } // anonymous namespace
-} // namespace osl
-
-template <class State>
-void osl::search::SortCaptureMoves::
-sortByTakeBack(const State& state, MoveVector& moves)
-{
-  std::sort(moves.begin(), moves.end(), 
-	    MoveTargetLessThan<typename State::effect_state_t>(state));
-}
-
 
 #endif /* _QUIESCENCESEARCH_TCC */
 // ;;; Local Variables:

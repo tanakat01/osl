@@ -8,6 +8,7 @@
 #include "osl/search/quiescenceRecord.h"
 #include "osl/pieceEval.h"
 #include "osl/pathEncoding.h"
+#include "osl/numEffectState.h"
 namespace osl
 {
   class MoveVector;
@@ -180,18 +181,22 @@ namespace osl
        * 単純な取り返しの探索.
        * PieceEval::computeDiffAfterMoveForRP と異なり，盤面を動かす．
        * 王手を正確に判定し，利きも伸びる
+       * @param attack_piece last_move が王手回避の時に王手をかけていた駒
        */
       template <Player P>
-      int takeBackValue(int alpha, int beta, eval_t ev, Move last_move);
+      int takeBackValue(int alpha, int beta, eval_t ev, Move last_move,
+			Piece last_attack_piece=PIECE_EMPTY);
       template <Player P>
       bool examineTakeBack(const MoveVector& moves,
-			   int& cur_val, int& alpha, int beta, eval_t ev);
+			   int& cur_val, int& alpha, int beta, eval_t ev,
+			   Piece king_attack_piece=PIECE_EMPTY);
 
       /**
        * 末端の取り返し用. 二つthreatを求める
        * @param threat1 最大の脅威
        * @param threat2 2番目の脅威
        * @param calm_move_only 相手の利きがあるマスにはいかない
+       * @param king_attack_piece P に王手をかけている駒(のうちの一つ)
        */
       template <Player P, bool calm_move_only>
       bool examineTakeBack2(const MoveVector& moves,
@@ -226,10 +231,11 @@ namespace osl
     struct SortCaptureMoves
     {
       /** 取り返しを考慮する．*/
-      template <class State>
-      static void sortByTakeBack(const State& state, MoveVector& moves);
+      static void sortByTakeBack(const NumEffectState& state, MoveVector& moves);
       /** 取る駒は考えない．*/
       static void sortByMovingPiece(MoveVector& moves);
+      /** 取る駒は考えない．from が一致する指手優先 */
+      static void sortBySpecifiedPiece(MoveVector& moves, Position from);
     };
   } // namespace search
   using search::QuiescenceSearch;
