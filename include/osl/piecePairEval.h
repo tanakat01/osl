@@ -18,8 +18,6 @@
 #  define piece_pair_assert(x)
 #endif
 
-// 一部の定義は .tcc にある
-
 namespace osl
 {
   /**
