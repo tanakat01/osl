@@ -42,6 +42,7 @@ class EffectTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testHasEffectDir);
 
   CPPUNIT_TEST(testCountEffect2);
+  CPPUNIT_TEST(testCountEffect);
   CPPUNIT_TEST(testCountKingEffect);
   CPPUNIT_TEST(testKingCanBeCaptured);
 
@@ -69,6 +70,7 @@ public:
   void testHasEffectDir();
 
   void testCountEffect2();
+  void testCountEffect();
   void testCountKingEffect();
   void testKingCanBeCaptured();
   void testCsaFiles();
@@ -460,6 +462,33 @@ void EffectTest::testCountEffect2()
   CPPUNIT_ASSERT_EQUAL(1, ne_state.countEffect2(WHITE, newPosition(6,5)));
   CPPUNIT_ASSERT_EQUAL(1, ne_state.countEffect2(WHITE, newPosition(5,5)));
   CPPUNIT_ASSERT_EQUAL(0, ne_state.countEffect2(WHITE, newPosition(4,5)));
+}
+
+void EffectTest::testCountEffect()
+{
+  SimpleState state=CsaString(
+    "P1-KY-KE * -KI-OU-KI-GI-KE-KY\n"
+    "P2 * -HI *  *  *  *  * -KA * \n"
+    "P3-FU-FU * -FU-FU-FU-FU-FU-FU\n"
+    "P4 *  * -FU-GI *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  * +FU *  *  *  *  *  * \n"
+    "P7+FU+FU * +FU+FU+FU+FU+FU+FU\n"
+    "P8 * +KA+KI *  *  *  * +HI * \n"
+    "P9+KY+KE+GI * +OU+KI+GI+KE+KY\n"
+    "+\n").getInitialState();
+  state_t ne_state(state);
+  CPPUNIT_ASSERT_EQUAL(3, ne_state.countEffect(BLACK, newPosition(7,7)));
+  CPPUNIT_ASSERT_EQUAL(2, ne_state.countEffect(BLACK, newPosition(6,6)));
+  CPPUNIT_ASSERT_EQUAL(1, ne_state.countEffect(BLACK, newPosition(5,6)));
+  CPPUNIT_ASSERT_EQUAL(0, ne_state.countEffect(BLACK, newPosition(6,5)));
+  
+  CPPUNIT_ASSERT_EQUAL(2, ne_state.countEffect(WHITE, newPosition(7,3)));
+  CPPUNIT_ASSERT_EQUAL(2, ne_state.countEffect(WHITE, newPosition(7,5)));
+  CPPUNIT_ASSERT_EQUAL(1, ne_state.countEffect(WHITE, newPosition(6,5)));
+  CPPUNIT_ASSERT_EQUAL(1, ne_state.countEffect(WHITE, newPosition(5,5)));
+  CPPUNIT_ASSERT_EQUAL(0, ne_state.countEffect(WHITE, newPosition(4,5)));
+  CPPUNIT_ASSERT_EQUAL(4, ne_state.countEffect(WHITE, newPosition(5,2)));
 }
 
 void EffectTest::testCountKingEffect()
