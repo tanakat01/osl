@@ -245,12 +245,10 @@ namespace osl
     static int minusInfty(Int2Type<BLACK>)
     {
       /** CompositEval で足してもoverflowしない値にする */
-      // std::numeric_limits<int>::min();
       return -3000000;
     }
     static int minusInfty(Int2Type<WHITE>)
     {
-      // std::numeric_limits<int>::max();
       return -minusInfty(Int2Type<BLACK>());
     }
   public:

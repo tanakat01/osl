@@ -87,7 +87,7 @@ namespace osl
     /** SOMA ¤Ê¤· */
     int computeValWithMoveWithoutSoma(Move move) const
     {
-      return getVal() + EvalT::diffWithMove(*this, move);
+      return getVal() + ev.diffWithMove(*this, move);
     }
   };
 
