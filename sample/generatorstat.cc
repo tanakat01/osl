@@ -20,6 +20,8 @@
 using namespace osl;
 using namespace osl::category;
 
+#define BOOST_FORMAT_BUG
+
 /**
  * @file 
  * 市氾打伉及嶽歜毛竅月
@@ -112,11 +114,18 @@ public:
       const int hit = p->first;
       const int red = p->second.second->redherring;
       const double ratio = 100.0*static_cast<double>(hit)/(hit+red);
+#ifndef BOOST_FORMAT_BUG
       os << boost::format("%22s  % 8d  % 8d  %5.1f  % 6.1f  % 6.1f\n") 
 	% p->second.first
 	% hit % red % ratio
 	% p->second.second->order.getAverage()
 	% p->second.second->prob.getAverage();
+#else
+      os << p->second.first
+	 << " " <<  hit << " " << red << " " << ratio
+	 << " " <<  p->second.second->order.getAverage()
+	 << " " <<  p->second.second->prob.getAverage() << "\n";
+#endif
     }
   }
   void show(std::ostream& os) const
@@ -234,7 +243,8 @@ void testFile(const char *filename)
       generatedAverage.add(generated);
       probHistogram.add(found.getLogProb());
       probAverage.add(found.getLogProb());
-      if ((limit && (found.getLogProb() > limit))
+      if (verbose
+	  || (limit && (found.getLogProb() > limit))
 	  || (orderLimit && (order > orderLimit)))
       {
 	printer.print(state);
