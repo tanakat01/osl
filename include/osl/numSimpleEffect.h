@@ -71,11 +71,11 @@ namespace osl
     return !(et1==et2);
   }
 
-  template <class State>
+  template <Player P,class State>
   struct ApplyDoUndoSimpleMove;
-  template <class State>
+  template <Player P,class State>
   struct ApplyDoUndoCaptureMove;
-  template <class State>
+  template <Player P,class State>
   struct ApplyDoUndoDropMove;
 
   template<class State>
@@ -94,9 +94,12 @@ namespace osl
     friend bool operator==<>(const NumSimpleEffect& st1,
 			     const NumSimpleEffect& st2);
     typedef NumSimpleEffect state_t;
-    friend class ApplyDoUndoSimpleMove<NumSimpleEffect>;
-    friend class ApplyDoUndoCaptureMove<NumSimpleEffect>;
-    friend class ApplyDoUndoDropMove<NumSimpleEffect>;
+    friend class ApplyDoUndoSimpleMove<BLACK,NumSimpleEffect>;
+    friend class ApplyDoUndoCaptureMove<BLACK,NumSimpleEffect>;
+    friend class ApplyDoUndoDropMove<BLACK,NumSimpleEffect>;
+    friend class ApplyDoUndoSimpleMove<WHITE,NumSimpleEffect>;
+    friend class ApplyDoUndoCaptureMove<WHITE,NumSimpleEffect>;
+    friend class ApplyDoUndoDropMove<WHITE,NumSimpleEffect>;
     CArray<PieceMask,2> onBoardMask;
   public:
     PieceMask& getOnBoardMaskRef(Player p) {
@@ -141,7 +144,7 @@ namespace osl
      * captureのnumが得られないので駄目
      */
     void doCaptureMove(Position from, Position to, Piece p1,int promoteMask);
-    void doMove(Move move){ doMoveFun(*this,move);  }
+    void doMove(Move move){ doMoveFun(*this,move); }
     /**
      * あるマスにあるDirectionでの長い利きがあるかどうか
      */
@@ -345,7 +348,7 @@ namespace osl
      */
     template<Player P,class Action>
     void forSortedEffect(Position pos,Action & action) const ;
-        /**
+    /**
      * attackerPieceがtargetPositionに利きを持つかどうか
      * targetPositionは空白でも良い
      * @param attackerPiece
@@ -388,13 +391,13 @@ namespace osl
     return !(s1==s2);
   }
 
-  template<typename BaseState>
-  struct ApplyDoUndoSimpleMove<NumSimpleEffect<BaseState> >
+  template<Player P,typename BaseState>
+  struct ApplyDoUndoSimpleMove<P,NumSimpleEffect<BaseState> >
   {
     typedef NumSimpleEffect<BaseState> state_t;
     template <typename F>
     static void doUndoSimpleMove(state_t& s, 
-				 Position from, Position to, int promoteMask,F func);
+				 Position from, Position to, int promoteMask,F& func);
 
     static 
     void prologue(state_t& s, Position from, Position to, int promoteMask,
@@ -436,11 +439,11 @@ namespace osl
   };
   
   
-  template<typename BaseState>
+  template<Player P,typename BaseState>
   template <typename F>
-  void ApplyDoUndoSimpleMove<NumSimpleEffect<BaseState> >::
+  void ApplyDoUndoSimpleMove<P,NumSimpleEffect<BaseState> >::
   doUndoSimpleMove(state_t& s, 
-		   Position from, Position to, int promoteMask,F func)
+		   Position from, Position to, int promoteMask,F& func)
   {
     Piece oldPiece;
     int num;
@@ -448,25 +451,25 @@ namespace osl
     prologue(s, from, to, promoteMask, oldPiece, num, oldPtypeO, newPtypeO);
 
     if (promoteMask!=0 && num < PtypeTraits<PAWN>::indexLimit)
-    {
-      s.clearPawn(s.getTurn(),from);
-      s.setTurn(alt(s.getTurn()));
-      func(to);
-      s.setTurn(alt(s.getTurn()));
-      s.setPawn(s.getTurn(),from);
-    }
+      {
+	s.clearPawn(s.getTurn(),from);
+	s.setTurn(alt(s.getTurn()));
+	func(to);
+	s.setTurn(alt(s.getTurn()));
+	s.setPawn(s.getTurn(),from);
+      }
     else
-    {
-      s.setTurn(alt(s.getTurn()));
-      func(to);
-      s.setTurn(alt(s.getTurn()));
-    }
+      {
+	s.setTurn(alt(s.getTurn()));
+	func(to);
+	s.setTurn(alt(s.getTurn()));
+      }
 
     epilogue(s, from, to, oldPiece, num, oldPtypeO, newPtypeO);
   }
 
-  template<typename BaseState>
-  struct ApplyDoUndoDropMove<NumSimpleEffect<BaseState> >
+  template<Player P,typename BaseState>
+  struct ApplyDoUndoDropMove<P,NumSimpleEffect<BaseState> >
   {
     typedef NumSimpleEffect<BaseState> state_t;
     template <typename F>
@@ -508,11 +511,11 @@ namespace osl
     }
   };
   
-  template<typename BaseState>
+  template<Player P,typename BaseState>
   template <typename F>
-  void ApplyDoUndoDropMove<NumSimpleEffect<BaseState> >::
+  void ApplyDoUndoDropMove<P,NumSimpleEffect<BaseState> >::
   doUndoDropMove(state_t& s, 
-		Position to, Ptype ptype,F func)
+		 Position to, Ptype ptype,F func)
   {
     Piece oldPiece;
     PtypeO ptypeO;
@@ -520,25 +523,25 @@ namespace osl
     prologue(s, to, ptype, oldPiece, num, ptypeO, numIndex, numLow);
 
     if (ptype==PAWN)
-    {
-      s.setPawn(s.getTurn(),to);
-      s.setTurn(alt(s.getTurn()));
-      func(to);
-      s.setTurn(alt(s.getTurn()));
-      s.clearPawn(s.getTurn(),to);
-    }
+      {
+	s.setPawn(s.getTurn(),to);
+	s.setTurn(alt(s.getTurn()));
+	func(to);
+	s.setTurn(alt(s.getTurn()));
+	s.clearPawn(s.getTurn(),to);
+      }
     else
-    {
-      s.setTurn(alt(s.getTurn()));
-      func(to);
-      s.setTurn(alt(s.getTurn()));
-    }
+      {
+	s.setTurn(alt(s.getTurn()));
+	func(to);
+	s.setTurn(alt(s.getTurn()));
+      }
     epilogue(s, to, oldPiece, num, ptypeO, numIndex, numLow);
     
   }
 
-  template<typename BaseState>
-  struct ApplyDoUndoCaptureMove<NumSimpleEffect<BaseState> >
+  template<Player P,typename BaseState>
+  struct ApplyDoUndoCaptureMove<P,NumSimpleEffect<BaseState> >
   {
     typedef NumSimpleEffect<BaseState> state_t;
     template <typename F>
@@ -597,9 +600,9 @@ namespace osl
     
   };
   
-  template<typename BaseState>
+  template<Player P,typename BaseState>
   template <typename F>
-  void ApplyDoUndoCaptureMove<NumSimpleEffect<BaseState> >::
+  void ApplyDoUndoCaptureMove<P,NumSimpleEffect<BaseState> >::
   doUndoCaptureMove(state_t& s,
 		    Position from,Position to, Piece target, int promoteMask,F func)
   {
@@ -612,30 +615,30 @@ namespace osl
     s.setTurn(alt(s.getTurn()));
     const Ptype capturePtype=getPtype(target);
     if (capturePtype==PAWN)
-    {
-      s.clearPawn(s.getTurn(),to);
-      if (promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit)
+      {
+	s.clearPawn(s.getTurn(),to);
+	if (promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit)
+	  {
+	    s.clearPawn(alt(s.getTurn()),from);
+	    func(to);
+	    s.setPawn(alt(s.getTurn()),from);
+	  }
+	else
+	  {
+	    func(to);
+	  }
+	s.setPawn(s.getTurn(),to);
+      }
+    else if (promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit)
       {
 	s.clearPawn(alt(s.getTurn()),from);
 	func(to);
 	s.setPawn(alt(s.getTurn()),from);
       }
-      else
+    else
       {
 	func(to);
       }
-      s.setPawn(s.getTurn(),to);
-    }
-    else if (promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit)
-    {
-      s.clearPawn(alt(s.getTurn()),from);
-      func(to);
-      s.setPawn(alt(s.getTurn()),from);
-    }
-    else
-    {
-      func(to);
-    }
     s.setTurn(alt(s.getTurn()));
 
     epilogue(s, from, to, target, oldPiece, oldPtypeO, capturePtypeO, newPtypeO, 

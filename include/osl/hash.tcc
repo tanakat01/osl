@@ -108,6 +108,7 @@ doDropMove(Position to,Ptype ptype)
   hash.doDropMove(*this, to,ptype);
   State::doDropMove(to,ptype);
 }
+
 template<class State>
 void osl::HashState<State>::
 doCaptureMove(Position from, Position to, Piece p1,int promoteMask)

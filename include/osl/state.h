@@ -4,14 +4,15 @@
 #define _STATE_H
 #include "osl/move.h"
 #include "osl/piece.h"
+#include "osl/player.h"
 
 namespace osl
 {
-  template <class State>
+  template <Player P,class State>
   struct ApplyDoUndoSimpleMove;
-  template <class State>
+  template <Player P,class State>
   struct ApplyDoUndoCaptureMove;
-  template <class State>
+  template <Player P,class State>
   struct ApplyDoUndoDropMove;
 
   template<typename State>
@@ -31,7 +32,7 @@ namespace osl
 	state.doSimpleMove(from,to,getPromoteMask(move));
       }
     }
-    state.setTurn(alt(state.getTurn()));
+    state.changeTurn();
   }
 
 }

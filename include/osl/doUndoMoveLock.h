@@ -34,7 +34,7 @@ namespace osl
     BitSimpleState& state;
     boost::scoped_ptr<DoUndoMoveLockCleanUp> cleaner;
   public:
-    template <class State>
+    template<class State>
     DoUndoMoveLock(State& s, Move move);
     ~DoUndoMoveLock();
   };

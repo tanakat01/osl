@@ -10,7 +10,7 @@ osl::DoUndoMoveLockCleanUp::~DoUndoMoveLockCleanUp()
 
 osl::DoUndoMoveLock::~DoUndoMoveLock()
 {
-    state.setTurn(alt(state.getTurn()));
+    state.changeTurn();
 }
 
 /* ------------------------------------------------------------------------- */

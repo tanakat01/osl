@@ -12,11 +12,11 @@ namespace osl
   // Implementations are provided for evrey States.
   // It is important not to provide default implementations,
   // so as to detect missing implementation in compilation error
-  template <class State>
+  template <Player P,class State>
   struct ApplyDoUndoSimpleMove;
-  template <class State>
+  template <Player P,class State>
   struct ApplyDoUndoCaptureMove;
-  template <class State>
+  template <Player P,class State>
   struct ApplyDoUndoDropMove;
 
   /**
@@ -26,19 +26,20 @@ namespace osl
    * のように使う。
    * 各State は ApplyDoUndoXXXMove<State> の特殊化版を実装する
    */  
+  template<Player P>
   struct ApplyMove
   {
     template <class State, class Func>
-    static void doUndoMove(State& state, Move move, Func f)
+    static void doUndoMove(State& state, Move move, Func &f)
     {
-      assert(state.getTurn() == getPlayer(move));
+      assert(P == getPlayer(move));
       assert(move && isValid(move));
       Position from=getFrom(move);
       Position to=getTo(move);
-      if (from==OFFBOARD)
+      if (isOffBoard(from))
       {
 	assert(state.getPieceAt(to) == PIECE_EMPTY);
-	ApplyDoUndoDropMove<State>::template doUndoDropMove<Func>(state,to,getPtype(move),f);
+	ApplyDoUndoDropMove<P,State>::template doUndoDropMove<Func>(state,to,getPtype(move),f);
       }
       else
       {
@@ -46,12 +47,12 @@ namespace osl
 	Piece captured=state.getPieceAt(to);
 	if (captured != PIECE_EMPTY)
 	{
-	  ApplyDoUndoCaptureMove<State>::template doUndoCaptureMove<Func>
+	  ApplyDoUndoCaptureMove<P,State>::template doUndoCaptureMove<Func>
 	    (state,from,to,captured,getPromoteMask(move),f);
 	}
 	else
 	{
-	  ApplyDoUndoSimpleMove<State>::template doUndoSimpleMove<Func>
+	  ApplyDoUndoSimpleMove<P,State>::template doUndoSimpleMove<Func>
 	    (state,from,to,getPromoteMask(move),f);
 	}
       }

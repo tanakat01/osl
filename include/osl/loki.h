@@ -9,4 +9,7 @@ struct Int2Type{
 template<typename T>
 struct Type2Type{
 }; 
+
+struct EmptyType{};
+
 #endif

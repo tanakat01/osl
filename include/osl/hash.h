@@ -11,9 +11,9 @@
 
 namespace osl
 {
-  template <class State>  struct ApplyDoUndoSimpleMove;
-  template <class State>  struct ApplyDoUndoCaptureMove;
-  template <class State>  struct ApplyDoUndoDropMove;
+  template <Player P,class State>  struct ApplyDoUndoSimpleMove;
+  template <Player P,class State>  struct ApplyDoUndoCaptureMove;
+  template <Player P,class State>  struct ApplyDoUndoDropMove;
   template <class State>  struct DoUndoMoveLockSimple;
   template <class State>  struct DoUndoMoveLockCapture;
   template <class State>  struct DoUndoMoveLockDrop;
@@ -32,9 +32,12 @@ namespace osl
       // assertを入れたいが
       return true;
     }
-    friend class ApplyDoUndoSimpleMove<HashState>;
-    friend class ApplyDoUndoCaptureMove<HashState>;
-    friend class ApplyDoUndoDropMove<HashState>;
+    friend class ApplyDoUndoSimpleMove<BLACK,HashState>;
+    friend class ApplyDoUndoCaptureMove<BLACK,HashState>;
+    friend class ApplyDoUndoDropMove<BLACK,HashState>;
+    friend class ApplyDoUndoSimpleMove<WHITE,HashState>;
+    friend class ApplyDoUndoCaptureMove<WHITE,HashState>;
+    friend class ApplyDoUndoDropMove<WHITE,HashState>;
     friend class DoUndoMoveLockSimple<HashState>;
     friend class DoUndoMoveLockCapture<HashState>;
     friend class DoUndoMoveLockDrop<HashState>;
@@ -63,40 +66,40 @@ namespace osl
   /**
    * default 版に比べて hash の再計算をサボっている 
    */
-  template <typename Base>
-  struct ApplyDoUndoSimpleMove<HashState<Base> >
+  template <Player P,typename Base>
+  struct ApplyDoUndoSimpleMove<P,HashState<Base> >
   {
     typedef HashState<Base> state_t;
     template <typename F>
     static void doUndoSimpleMove(state_t& s,
-				 Position from, Position to, int promoteMask,F func)
+				 Position from, Position to, int promoteMask,F& func)
     {
       HashKey oldHash = s.hash;
       s.hash.doSimpleMove(s, from, to, promoteMask);
-      ApplyDoUndoSimpleMove<Base>::template doUndoSimpleMove<F>
+      ApplyDoUndoSimpleMove<P,Base>::template doUndoSimpleMove<F>
 	(s,from,to,promoteMask,func);
       s.hash = oldHash;
     }
   };
   
-  template <class Base>
-  struct ApplyDoUndoDropMove<HashState<Base> >
+  template <Player P,class Base>
+  struct ApplyDoUndoDropMove<P,HashState<Base> >
   {
     typedef HashState<Base> state_t;
     template <typename F>
     static void doUndoDropMove(state_t& s,
-			      Position to, Ptype ptype,F func)
+			       Position to, Ptype ptype,F func)
     {
       HashKey oldHash = s.hash;
       s.hash.doDropMove(s, to,ptype);
-      ApplyDoUndoDropMove<Base>::template doUndoDropMove<F>
+      ApplyDoUndoDropMove<P,Base>::template doUndoDropMove<F>
 	(s,to,ptype,func);
       s.hash = oldHash;
     }
   };
 
-  template <class Base>
-  struct ApplyDoUndoCaptureMove<HashState<Base> >
+  template <Player P,class Base>
+  struct ApplyDoUndoCaptureMove<P,HashState<Base> >
   {
     typedef HashState<Base> state_t;
     template <typename F>
@@ -105,7 +108,7 @@ namespace osl
     {
       HashKey oldHash = s.hash;
       s.hash.doCaptureMove(s, from, to, target, promoteMask);
-      ApplyDoUndoCaptureMove<Base>::template doUndoCaptureMove<F>
+      ApplyDoUndoCaptureMove<P,Base>::template doUndoCaptureMove<F>
 	(s, from, to, target, promoteMask, func);
       s.hash = oldHash;
     }

@@ -188,6 +188,10 @@ namespace osl {
   inline Position operator-(const Position pos,const Offset offset){
     return static_cast<Position>(static_cast<int>(pos)-static_cast<int>(offset));
   }
+  inline Offset operator*(const Offset offset0,const int mult){
+    return static_cast<Offset>(static_cast<int>(offset0)*mult);
+  }
+
   inline Position& operator+=(Position& pos,const Offset offset){
     pos=pos+offset;
     return pos;
