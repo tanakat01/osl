@@ -86,6 +86,10 @@ namespace osl{
 
   template<class State,class HashT>
   class HashState : public State{
+  public:
+    /** 継承したクラスから hash を実装した先祖を取り出すために使用する */
+    typedef HashState hash_state_t;
+  private:
     HashT hash;
     friend bool operator==(const HashState& s1,
 			   const HashState& s2){
