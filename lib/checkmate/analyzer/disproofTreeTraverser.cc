@@ -37,7 +37,7 @@ DisproofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
     leaves.insert(record);
     return;
   }
-  if (record->finalByDominance)
+  if (record->finalByDominance())
   {
     writer.writeln("finalByDominance");
     leaves.insert(record);
@@ -136,7 +136,7 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
 	 || findLoopToStack(record->twins)
 	 || record->findLoop(path));
 
-  if (record->finalByDominance)
+  if (record->finalByDominance())
   {
     writer.writeln("finalByDominance");
     leaves.insert(record);

@@ -46,7 +46,7 @@ ProofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
     return;
   }
 
-  if (record->finalByDominance)
+  if (record->finalByDominance())
   {
     writer.writeln("finalByDominance");
     return;
@@ -107,7 +107,7 @@ ProofTreeTraverser::andNode(Move, const CheckHashRecord *record,
   // 優越関係を使わずに探索した場合は，そのような証明木を得ることがあるので
   // ここでは確認しない．
 
-  if (record->finalByDominance)
+  if (record->finalByDominance())
   {
     leaves.insert(record);
     writer.writeln("finalByDominance");

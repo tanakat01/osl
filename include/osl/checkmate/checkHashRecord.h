@@ -62,7 +62,9 @@ namespace osl
       /** 親の一つ，合流の検出に使う */
       CheckHashRecord *parent;	// root はまとめられているので注意
       /** 優越関係で詰/不詰が分かった場合に記録 */
-      CheckHashRecord *finalByDominance;
+    private:
+      const CheckHashRecord *final_by_dominance;
+    public:
       /** 同じ盤面(持駒が違う)のリスト */
       SameBoardList *sameBoards;
       /** sameBoards のどれかが解けたので，simulation を試す価値がある */
@@ -89,13 +91,24 @@ namespace osl
       }
       CheckHashRecord() 
 	: proofDisproof(initialProofDisproof()), bestResultInSolved(BottomPdp), 
-	  bestMove(0), parent(0), finalByDominance(0), sameBoards(0),
+	  bestMove(0), parent(0), final_by_dominance(0), sameBoards(0),
 	  proofSimulation(0), disproofSimulation(0),
 	  distance(0), isConfluence(false),
 	  useMaxInsteadOfSum(false), isVisited(false)
       {
       }
       ~CheckHashRecord();
+
+      const CheckHashRecord *finalByDominance() const 
+      { 
+	return final_by_dominance;
+      }
+      void setFinalByDominance(const CheckHashRecord *dominance) 
+      { 
+	assert((dominance == 0) || dominance->final_by_dominance == 0);
+	final_by_dominance = dominance;
+      }
+
       bool hasBestMove() const { return bestMove; }
       CheckMove* getBestMove()
       {
