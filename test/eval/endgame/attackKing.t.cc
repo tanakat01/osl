@@ -4,7 +4,8 @@
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
-
+#include <iostream>
+#include <iomanip>
 using namespace osl;
 using namespace osl::eval;
 using namespace osl::eval::endgame;
@@ -12,10 +13,40 @@ using namespace osl::eval::endgame;
 class EndgameAttackKing : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(EndgameAttackKing);
+  // CPPUNIT_TEST(testShow);
   CPPUNIT_TEST(testStand);
   CPPUNIT_TEST(testDirection);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testShow()
+  {
+    const Position king_position(5,5);
+    const Piece black_king = Piece::makeKing(BLACK, king_position);
+    const Piece white_king = Piece::makeKing(WHITE, king_position);
+    // debug 用
+    for (int y=1; y<=9; ++y) 
+    {
+      for (int x=1; x<=9; ++x) 
+      {
+	std::cerr << std::setw(4) 
+		  << AttackKing::valueOf(black_king, newPtypeO(WHITE,PAWN), 
+					 Position(x,y));
+      }
+      std::cerr << "\n";
+    }    
+    std::cerr << "\n";
+    
+    for (int y=1; y<=9; ++y) 
+    {
+      for (int x=1; x<=9; ++x) 
+      {
+	std::cerr << std::setw(4) 
+		  << AttackKing::valueOf(white_king, newPtypeO(BLACK,PAWN), 
+					 Position(x,y));
+      }
+      std::cerr << "\n";
+    }    
+  }
   void testStand() {
     const Position king_position(5,5);
     const Piece black_king = Piece::makeKing(BLACK, king_position);
@@ -31,7 +62,9 @@ public:
 			    Position::STAND());
     CPPUNIT_ASSERT_EQUAL(-Ptype_Eval_Table.value(GOLD), white_attack);
   }
-  void testDirection() {
+
+  void testDirection(Ptype ptype)
+  {
     const Position king_position(5,5);
     const Piece black_king = Piece::makeKing(BLACK, king_position);
     const Piece white_king = Piece::makeKing(WHITE, king_position);
@@ -39,24 +72,29 @@ public:
     const Position up(4,4);
     const Position down(4,6);
 
-
+    std::cerr << ptype << "\n";
     // 上から抑える方が点数が高い
     const int white_attack_front
-      = AttackKing::valueOf(black_king, newPtypeO(WHITE,LANCE), up);
+      = AttackKing::valueOf(black_king, newPtypeO(WHITE,ptype), up);
     const int white_attack_back
-      = AttackKing::valueOf(black_king, newPtypeO(WHITE,LANCE), down);
+      = AttackKing::valueOf(black_king, newPtypeO(WHITE,ptype), down);
 
     const int black_attack_front 
-      = AttackKing::valueOf(white_king, newPtypeO(BLACK,LANCE), down);
+      = AttackKing::valueOf(white_king, newPtypeO(BLACK,ptype), down);
     const int black_attack_back
-      = AttackKing::valueOf(white_king, newPtypeO(BLACK,LANCE), up);
+      = AttackKing::valueOf(white_king, newPtypeO(BLACK,ptype), up);
 
+    std::cerr << white_attack_front << " " << white_attack_back << "\n";
     CPPUNIT_ASSERT(betterThan(WHITE, white_attack_front, white_attack_back));
     CPPUNIT_ASSERT(betterThan(BLACK, black_attack_front, black_attack_back));
 
     // 対称性
     CPPUNIT_ASSERT_EQUAL(black_attack_front, -white_attack_front);
     CPPUNIT_ASSERT_EQUAL(black_attack_back,  -white_attack_back);
+  }
+  void testDirection() {
+    testDirection(GOLD);
+    testDirection(LANCE);
   }
 };
 
