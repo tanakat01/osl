@@ -8,7 +8,6 @@
 #include "osl/move_action/concept.h"
 #include "osl/move_classifier/check.h"
 
-using osl::move_classifier::Check;
 namespace osl
 {
   namespace move_action
@@ -30,26 +29,19 @@ namespace osl
       }
       void simpleMove(Position from,Position to,Ptype ptype, bool isPromote,Player p){
 	assert(p == P);
-	/**
-	 * promote後のptypeで判定しないと，DirectCheckなのに見逃すこともある
-	 */
-	Ptype newPtype=(isPromote?promote(ptype):ptype);
-	if(move_classifier::Check<P>::template isDirectCheck<State>(state,newPtype,from,to) ||
-	   move_classifier::Check<P>::template isOpenCheck<State>(state,newPtype,from,to))
+	typedef move_classifier::Check<P> check_t;
+	if(check_t::template isDirectCheck<State>(state,ptype,to) ||
+	   move_classifier::Check<P>::template isOpenCheck<State>(state,ptype,from,to))
 	  action.simpleMove(from,to,ptype,isPromote,P);
       }
       void unknownMove(Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p){
-	/**
-	 * promote後のptypeで判定しないと，DirectCheckなのに見逃すこともある
-	 */
-	Ptype newPtype=(isPromote?promote(ptype):ptype);
-	if(move_classifier::Check<P>::template isDirectCheck<State>(state,newPtype,from,to) ||
-	   move_classifier::Check<P>::template isOpenCheck<State>(state,newPtype,from,to))
+	if(move_classifier::Check<P>::template isDirectCheck<State>(state,ptype,to) ||
+	   move_classifier::Check<P>::template isOpenCheck<State>(state,ptype,from,to))
 	  action.unknownMove(from,to,p1,ptype,isPromote,P);
       }
       void dropMove(Position to,Ptype ptype,Player p){
 	assert(p == P);
-	if(move_classifier::Check<P>::isDirectCheck(state,ptype,to))
+	if(move_classifier::Check<P>::template isDirectCheck<State>(state,ptype,to))
 	  action.dropMove(to,ptype,P);
       }
     };

@@ -34,7 +34,7 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
   {
     if (counterCheck)
     {
-#if 0
+#if 1
       // バグ?
       // 効率は改善，しかしチェックはまだ
       move_action::Store storeEscape(moves);
@@ -63,7 +63,7 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
     else
     {
       move_action::Store storeEscape(moves);
-#if 0
+#if 1
       typedef move_action::SafeFilter<P,effect_state_t,move_action::Store> safe_filter_t;
       safe_filter_t safeFilter(state,storeEscape);
       move_generator::AddEffect<effect_state_t, safe_filter_t,true>::
@@ -84,7 +84,7 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
     {
       const Ptype ptype = getPtype(moves[i]);
       const Position to = getTo(moves[i]);
-#if 0
+#if 1
       // 自殺手はfilter済み
       // 本来はSafeMoveは王手のかかった状況でしか使えないはずだが，
       // たまたま正しく動くはず
