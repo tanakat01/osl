@@ -26,7 +26,6 @@ namespace osl
     class Escape
     {
       //      BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
-      typedef typename State::simple_board_t simple_board_t;
       typedef move_action::NotKingOpenFilter<P,State,Action> safe_action_t;
     private:
       /**
@@ -35,10 +34,10 @@ namespace osl
        * @param target toru koma no pos
        */
       static void generateCaptureKing(const State& state,Piece p,Position target,safe_action_t& action) {
-	Capture<State,safe_action_t>::template escapeByCapture<P>(state,target,p,action);
+	Capture<P>::escapeByCapture(state,target,p,action);
       }
       static void generateCapture(const State& state,Piece p,Position target,Action& action) {
-	Capture<State,Action>::template escapeByCapture<P>(state,target,p,action);
+	Capture<P>::escapeByCapture(state,target,p,action);
       }
       template<Ptype Type>
       static void generateEscape(const State& state,Piece p,Action& action,Int2Type<Type>);

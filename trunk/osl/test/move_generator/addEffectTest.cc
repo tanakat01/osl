@@ -300,7 +300,7 @@ static void testMoveFile(const std::string& fileName){
   for(unsigned int i=0;i<moves.size();i++){
     MoveVector allMoves;
     Store store(allMoves);
-    AllMoves<SimpleState,Store>::
+    AllMoves<PawnMaskState,Store>::
       generateMoves(eState.getTurn(),eState,store);
     for(int y=1;y<=9;y++)
       for(int x=9;x>0;x--){

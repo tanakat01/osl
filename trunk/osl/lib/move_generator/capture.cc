@@ -12,25 +12,37 @@ namespace osl
 {
   namespace move_generator
   {
+    using namespace move_action;
     // explicit template instantiation
-    template Capture<NumEffectState, move_action::Store>;
-    template Capture<SimpleState, move_action::Store>;
-    template Capture<PawnMaskState, move_action::Store>;
+    template void GenerateCapture::generate(Player,const NumEffectState&, 
+					    Position, Store&);
 
-    template Capture<NumEffectState, move_action::NotKingOpenFilter<BLACK,NumEffectState,move_action::Store> >;
-    template Capture<NumEffectState, move_action::NotKingOpenFilter<WHITE,NumEffectState,move_action::Store> >;
+    // escape
+    template void GenerateCapture::escapeByCapture
+    (Player,const NumEffectState&, Position, Piece, Store&);
+    typedef NotKingOpenFilter<BLACK,NumEffectState,Store> not_open_black_t;
+    typedef NotKingOpenFilter<WHITE,NumEffectState,Store> not_open_white_t;
+    template void Capture<BLACK>::escapeByCapture
+    (const NumEffectState&, Position, Piece, not_open_black_t&);
+    template void Capture<WHITE>::escapeByCapture
+    (const NumEffectState&, Position, Piece, not_open_white_t&);
 
-    template Capture<NumEffectState, move_action::NotKingOpenFilter<BLACK,NumEffectState,move_action::CheckFilter<BLACK,NumEffectState,move_action::Store> > >;
-    template Capture<NumEffectState, move_action::NotKingOpenFilter<WHITE,NumEffectState,move_action::CheckFilter<WHITE,NumEffectState,move_action::Store> > >;
 
-    template Capture<NumEffectState, move_action::CheckFilter<BLACK,NumEffectState,move_action::Store> >;
-    template Capture<NumEffectState, move_action::CheckFilter<WHITE,NumEffectState,move_action::Store> >;
-
-    template Capture<SimpleState, move_action::NotKingOpenFilter<BLACK,SimpleState, move_action::Store> >;
-    template Capture<SimpleState, move_action::NotKingOpenFilter<WHITE,SimpleState, move_action::Store> >;
-
-    template Capture<PawnMaskState, move_action::NotKingOpenFilter<BLACK,PawnMaskState, move_action::Store> >;
-    template Capture<PawnMaskState, move_action::NotKingOpenFilter<WHITE,PawnMaskState, move_action::Store> >;
+    // CheckMoveGenerator -> escape
+    template void Capture<BLACK>::escapeByCapture
+    (const NumEffectState&, Position, Piece,
+     NotKingOpenFilter<BLACK,NumEffectState,
+     CheckFilter<BLACK,NumEffectState,Store> >&);
+    template void Capture<WHITE>::escapeByCapture
+    (const NumEffectState&, Position, Piece,
+     NotKingOpenFilter<WHITE,NumEffectState,
+     CheckFilter<WHITE,NumEffectState,Store> >&);
+    template void Capture<BLACK>::escapeByCapture
+    (const NumEffectState&, Position, Piece,
+     CheckFilter<BLACK,NumEffectState,Store>&);
+    template void Capture<WHITE>::escapeByCapture
+    (const NumEffectState&, Position, Piece,
+     CheckFilter<WHITE,NumEffectState,Store>&);
 
   } // namespace move_generator
 } // namespace osl

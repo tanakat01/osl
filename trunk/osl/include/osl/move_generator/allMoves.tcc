@@ -1,8 +1,8 @@
 #ifndef _GENERATE_ALL_MOVES_TCC
 #define _GENERATE_ALL_MOVES_TCC
 #include "osl/move_generator/allMoves.h"
-#include "osl/move_generator/drop.tcc"
 #include "osl/move_generator/pieceOnBoard.tcc"
+#include "osl/move_generator/drop.h"
 #include "osl/move_action/concept.h"
 
 namespace osl

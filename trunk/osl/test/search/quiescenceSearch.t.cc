@@ -7,6 +7,11 @@
 #include "osl/record/record.h"
 #include "osl/record/csa.h"
 
+// SimpleState での Escape も同時に実験するため
+#include "osl/move_generator/escape.tcc"
+#include "osl/move_generator/capture.tcc"
+#include "osl/move_generator/pieceOnBoard.tcc"
+
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 

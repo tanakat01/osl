@@ -26,9 +26,8 @@ generate(const CategoryEnv& env, MoveVector& out)
     const Piece target = env.state->getPieceOf(i);
     if (getOwner(target) == alt(env.state->getTurn()))
     {
-      move_generator::Capture<NumEffectState,move_action::Store>
-	::generateMoves(env.state->getTurn(), *env.state, 
-			getPosition(target), a);
+      move_generator::GenerateCapture::generate
+	(env.state->getTurn(), *env.state, getPosition(target), a);
     }
   }
 }

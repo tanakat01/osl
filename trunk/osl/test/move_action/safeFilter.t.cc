@@ -120,7 +120,7 @@ static void testFile(const std::string& fileName)
     }
     else
     {
-      AllMoves<SimpleState,Store>::
+      AllMoves<PawnMaskState,Store>::
 	generateMoves(state.getTurn(),state,store);
     }
     

@@ -1,10 +1,8 @@
 #include "osl/move_generator/open.h"
 #include "osl/move_generator/open.tcc"
-#include "osl/move_generator/allMoves.tcc"
 #include "osl/move_action/store.h"
 #include "osl/move_action/safeFilter.h"
 #include "osl/simpleState.h"
-#include "osl/boardBitEffect.h"
 #include "osl/numEffectState.h"
 
 namespace osl

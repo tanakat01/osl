@@ -17,29 +17,52 @@ namespace osl
     /**
      * 駒を取る手を生成
      */
-    template<class State,class Action>
+    template<Player P>
     class Capture
     {
-      BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
+      // BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
     public:
       /**
        * @param target 取る駒の位置 (can be empty)
        */
-      template<Player P>
-      static void generateMoves(const State& state,Position target,
-				Action& action);
-      static void generateMoves(Player p, const State& state,Position target,
-				Action& action);
+      template<class State,class Action>
+      static void generate(const State& state,Position target,
+			   Action& action);
       /**
        * @param target 取る駒の位置 (can be empty)
        * @param piece  この駒以外で取る
        */
-      template<Player P>
+      template<class State,class Action>
       static void escapeByCapture(const State& state,Position target,
-				     Piece piece,Action& action);
-      static void escapeByCapture(Player p, const State& state,Position target,
-				     Piece piece,Action& action);
+				  Piece piece,Action& action);
     };
+
+    /**
+     * Capture の Player で特殊化できないバージョン．
+     * Player で特殊化した Action でinstantiate すると無駄なので注意．
+     */
+    struct GenerateCapture
+    {
+      template<class State,class Action>
+      static void generate(Player p, const State& state,Position target,
+			   Action& action)
+      {
+	if (p == BLACK)
+	  Capture<BLACK>::generate(state,target,action);
+	else
+	  Capture<WHITE>::generate(state,target,action);
+      }
+      template<class State,class Action>
+      static void escapeByCapture(Player p, const State& state,Position target,
+				  Piece piece,Action& action)
+      {
+	if (p == BLACK)
+	  Capture<BLACK>::escapeByCapture(state,target,piece,action);
+	else
+	  Capture<WHITE>::escapeByCapture(state,target,piece,action);
+      }
+    };
+    
   } // namespace move_generator
 } // namespace osl
 

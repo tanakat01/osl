@@ -5,14 +5,16 @@
 #include "osl/record/csa.h"
 #include "osl/record/csaString.h"
 #include "osl/moveVector.h"
-#include "osl/simpleState.h"
+#include "osl/pawnMaskState.h"
 #include "osl/doUndoMoveLock.h"
 #include <iostream>
 #include <fstream>
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
-typedef osl::SimpleState test_state_t;
-class SafeMoveTest : public CppUnit::TestFixture {
+typedef osl::PawnMaskState test_state_t;
+
+class SafeMoveTest : public CppUnit::TestFixture 
+{
   CPPUNIT_TEST_SUITE( SafeMoveTest );
   CPPUNIT_TEST( testIsSafe );
   CPPUNIT_TEST( testFile );
@@ -116,7 +118,7 @@ static void testMoveFile(const std::string& fileName){
     // 敵から王手がかかっている時は扱わない
     if(state.hasEffectBy(alt(turn),state.getKingPosition(turn)))
       continue;
-    AllMoves<SimpleState,Store>::
+    AllMoves<PawnMaskState,Store>::
       generateMoves(turn,state,store);
     for(size_t j=0;j<allMoves.size();j++){
       Move move=allMoves[j];
