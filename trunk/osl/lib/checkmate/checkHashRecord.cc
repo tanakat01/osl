@@ -444,6 +444,11 @@ namespace osl
   } // checkmate
 } // namespace osl
 
+void osl::checkmate::CheckHashRecord::dump(int dumpDepth) const
+{
+  dump(std::cerr, dumpDepth);
+}
+
 void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dumpDepth) const
 {
   os << "* CheckHashRecord::dump() " << this << " distance " << distance << " ";

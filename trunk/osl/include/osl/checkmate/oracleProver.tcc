@@ -139,7 +139,7 @@ void osl::checkmate::OracleProver<State,Table>::
 attack(CheckHashRecord *record, ProofOracleAttack oracle)
 {
 #ifndef NDEBUG
-  CheckMateRecorder::Tracer tracer("oracle attack", record, 0, 0);
+  CheckMateRecorder::Tracer tracer("oracle attack ", record, 0, 0);
 #endif
   check_assert(oracle.isValid());
   check_assert(record);
@@ -205,7 +205,7 @@ attack(CheckHashRecord *record, ProofOracleAttack oracle)
   {
     OracleProverDefense<P,OracleProver> 
       oracleProver(this, record->bestMove->record, newOracle);
-    CheckMateRecorder::setNextMove(&*bestMove);
+    CheckMateRecorder::setNextMove(&*record->bestMove);
     ApplyMove<P>::doUndoMove(*state, checkMove,oracleProver);
     if (isCheckmateSuccess(record->bestMove->record->proofDisProof)
 	&& (! isPawnDropFoul(record->bestMove->record->proofDisProof, checkMove)))
@@ -277,7 +277,7 @@ examine_moves:
     
     OracleProverAttack<P,OracleProver> 
       oracleProver(this, p->record, newOracle);
-    CheckMateRecorder::setNextMove(&*bestMove);
+    CheckMateRecorder::setNextMove(&*record->bestMove);
     ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(*state, p->move,oracleProver);
     if (! (p->record && isCheckmateSuccess(p->record->proofDisProof)))
     {

@@ -9,6 +9,7 @@
 
 #include "osl/checkmate/checkmateSearcher.h"
 #include "osl/checkmate/checkmateSearcher.tcc"
+#include "osl/checkmate/checkTableAnalyzer.h"
 
 #include "osl/record/csa.h"
 #include "osl/record/csaString.h"
@@ -301,16 +302,15 @@ void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
   if ((proofDisProof != NoCheckMate)
       && (proofDisProof != CheckMate))
     std::cout << "proof=" <<getProof(proofDisProof)
-	      << ",disProof=" << getDisProof(proofDisProof) << std::endl;
-  else if (! isShortTest)
-    std::cout << std::endl;
-  if(isFinal(proofDisProof)){
+	      << ", disProof=" << getDisProof(proofDisProof) << " ";
+  if (isFinal(proofDisProof))
+  {
+    CheckTableAnalyzer analyzer;
     ++numSolved[isCheck];
-    if(isCheck){
-      CPPUNIT_ASSERT(isCheckmateSuccess(proofDisProof) ||
-		     (std::cout << fileName << "\n" << hState, abort(), 0));
-      
-      if((! moves.empty()) && (checkMove!=moves[0]))
+    if (isCheck)
+    {
+      CPPUNIT_ASSERT(isCheckmateSuccess(proofDisProof));
+      if ((! moves.empty()) && (checkMove!=moves[0]))
       {
 	std::cout << "different solution in " << fileName << "\n";
 #if 0
@@ -318,10 +318,19 @@ void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
 	std::cout << state;
 #endif
       }
+      const CheckHashRecord *record = table.find(hState.getHash());
+      const size_t proofSize = analyzer.proofTreeSize(record, ! isDefense);
+      if (!isShortTest)
+	std::cout << proofSize << "\n";
     }
-    else{
-      CPPUNIT_ASSERT(isCheckmateFail(proofDisProof) ||
-		     (std::cout << hState,0));
+    else
+    {
+      CPPUNIT_ASSERT(isCheckmateFail(proofDisProof));
+      CheckTableAnalyzer analyzer;
+      const CheckHashRecord *record = table.find(hState.getHash());
+      const size_t proofSize = analyzer.proofTreeSize(record, isDefense);
+      if (!isShortTest)
+	std::cout << proofSize << "\n";
     }
   }
 }
@@ -351,8 +360,10 @@ void CheckmateSearcherTest<Searcher>::testFilesCheck()
       std::cerr << "testFilesCheck: " << fileName << " ";
     testFile<true,false>("../data/kisenCheckProblems/" + fileName);
   }
+  const double ratio = (double)numSolved[true]/i;
   std::cerr << numSolved[true] << " / " << i << " = " 
-	    << (double)numSolved[true]/i << "\n";
+	    << ratio << "\n";
+  CPPUNIT_ASSERT(ratio >= 0.9);
 }
 
 template <class Searcher>
@@ -372,8 +383,10 @@ void CheckmateSearcherTest<Searcher>::testFilesNoCheck()
       std::cerr << "testFilesNoCheck: " << fileName << " ";
     testFile<false,false>("../data/kisenNoCheckProblems/" + fileName);
   }
+  const double ratio = (double)numSolved[false]/i;
   std::cerr << numSolved[false] << " / " << i << " = " 
-	    << (double)numSolved[false]/i << "\n";
+	    << ratio << "\n";
+  CPPUNIT_ASSERT(ratio >= 0.9);
 }
 
 
