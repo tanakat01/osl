@@ -16,6 +16,11 @@ namespace osl
       /**
        * 探索後のテーブルの分析.
        * limit 以内の手でroot の値を決めるのに必要な手だけを出力
+       *
+       * root ノード: 最善手とその他でわける
+       * 最善手 lower limit があるはずなので，その証明木
+       * その他 upper limit があるはずなので，その証明木
+       *
        */
       class DotAnalyzerProof : public DotAnalyzer
       {
@@ -28,6 +33,19 @@ namespace osl
 	void analyze(const HashKey& root, int limit,
 		     const Move *first, const Move *last) const;
       private:
+	/**
+	 * 下限が bound 以上である証明木を描く.
+	 * 下限は数値としてのもので，手番を考慮していないので注意.
+	 */
+	void absoluteLowerBound(const HashKey& key, int bound, int limit,
+				const SimpleHashRecord *from, 
+				const MoveLogProb& move) const;
+	/**
+	 * 上限が bound 以下である証明木を描く.
+	 * 上限は数値としてのもので，手番を考慮していないので注意.
+	 */
+	void absoluteUpperBound(const HashKey& root, int bound, int limit) const;
+	
 	/**
 	 * 通常探索のノードを訪問
 	 */
