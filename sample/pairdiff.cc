@@ -63,7 +63,7 @@ int main(int argc, char **argv)
     const int val2 = table2->value(i);
     if (val1 != val2)
     {
-      unsigned int i1, i2;
+      size_t i1, i2;
       PiecePairEvalTable::meltIndex(i, i1, i2);
       Position pos1, pos2;
       PtypeO ptypeo1, ptypeo2;
