@@ -5,7 +5,7 @@
 namespace osl{
   namespace move_generator{
     /**
-     * 成る手を生成
+     * 成る手を生成.
      * 生成される手はunique
      * 自殺手のチェックはしないので，後で修正する?
      * @param  noCapture - trueの時は駒を取る手は生成しない(取る手は別に生成される可能性が高いので)

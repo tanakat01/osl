@@ -174,7 +174,7 @@ namespace osl
 
     template<Player P,class State,class Action,bool noCapture>
     template<Ptype T>
-      void Promote<P,State,Action,noCapture>::
+    void Promote<P,State,Action,noCapture>::
     generateMovesPtype(const State& state, Action& action){
       typedef promote::EachOnBoard<State,Action,P,T,noCapture> each_t;
       each_t eachOnBoard(state,action);
