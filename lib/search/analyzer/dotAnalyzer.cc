@@ -9,7 +9,7 @@
 #include <sstream>
 #include <cassert>
 
-#ifdef FAST_INT64
+#if __WORDSIZE == 64
 #  define BOOST_FORMAT_BUG
 #endif
 
