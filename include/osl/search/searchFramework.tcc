@@ -259,30 +259,28 @@ searchAllMoves(SimpleHashRecord *& record,
     if (hit == LOWER_HIT)
       return max_val;
 #ifndef DONT_USE_CHECKMATE
-    if (record)
+    assert(record);
+    // try simulation
+    Move checkmate_move=Move::PASS();
+    base_t::recorder.gotoCheckmateSearch(state, 0);
+    const bool win = checkmateSearcher.template isWinningState<P>
+      (0, state, path, checkmate_move, record->oracle_age, history.lastMove());
+    base_t::recorder.backFromCheckmateSearch();
+    if (win)
     {
-      // try simulation
-      Move checkmate_move=Move::PASS();
-      base_t::recorder.gotoCheckmateSearch(state, 0);
-      const bool win = checkmateSearcher.template isWinningState<P>
-	(0, state, path, checkmate_move, record->oracle_age, history.lastMove());
-      base_t::recorder.backFromCheckmateSearch();
-      if (win)
-      {
-	assert(checkmate_move.isValid());
-	max_val= base_t::winValue(P);
-	base_t::recordWinByCheckmate(P, record, checkmate_move);
-	const MoveLogProb best_move = MoveLogProb(checkmate_move,100);
-	killerMoves.setMove(curDepth(), best_move, Probabilities_t::killerMove);
-	return max_val;
-      }
+      assert(checkmate_move.isValid());
+      max_val= base_t::winValue(P);
+      base_t::recordWinByCheckmate(P, record, checkmate_move);
+      const MoveLogProb best_move = MoveLogProb(checkmate_move,100);
+      killerMoves.setMove(curDepth(), best_move, Probabilities_t::killerMove);
+      return max_val;
     }
 #endif
-    if (NO_HIT) 
-    {
-      assert(max_val == base_t::minusInfty(P));
-      best_move_in_table = &(record->bestMove);
-    }
+    if (hit == UPPER_HIT) 
+      return max_val;
+    assert(hit == NO_HIT);
+    assert(max_val == base_t::minusInfty(P));
+    best_move_in_table = &(record->bestMove);
   }
 
   /** 詰将棋に渡す深さ root の下だけ大きめに．あまり深い時はoracle だけ */
@@ -420,6 +418,8 @@ try_checkmate:
     state.changeTurn();
     if (threatmate)
     {
+      if (! record)
+	record = base_t::table->allocate(state.getHash(), curLimit);
       if (record)
 	record->threatmate = true;
       if (base_t::table->isVerbose())
