@@ -1,7 +1,7 @@
 #ifndef _NUM_BITMAP_EFFECT_H
 #define _NUM_BITMAP_EFFECT_H
 
-#include "osl/effect.h"
+
 #include "osl/effectPass.h"
 #include <iostream>
 #include <boost/static_assert.hpp>

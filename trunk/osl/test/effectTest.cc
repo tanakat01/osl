@@ -64,19 +64,6 @@ void effectTest::testShow(){
 #endif
 }
 
-typedef EffectState<BitSimpleState,NumSimpleEffectTable<BitSimpleState> > NumSimpleState;
-
-#if 0
-typedef SimpleState<BitXmask,ArrayTrail> BitTrailState;
-typedef EffectState<BitTrailState,NullBoardEffect> BoardTrailState;
-
-typedef EffectState<BitSimpleState,NullPieceEffect> PieceEffectState;
-typedef EffectState<BitSimpleState,NullBoardEffect> BoardEffectState;
-
-typedef EffectState<BitSimpleState,RotBitmap<BitSimpleState> > RotEffectState;
-typedef EffectState<BitSimpleState,RotEager<BitSimpleState> > EagerEffectState;
-
-#endif
 
 void effectTest::testMove(){
 #if 0
@@ -295,9 +282,6 @@ static void testFileSpeed(const std::string& fileName){
   NumEffectState eState(state);
   timeMoves<NumEffectState>("NumEffectState",eState,moves);
 
-  NumSimpleState nState(state);
-  timeMoves<NumSimpleState>("NumSimpleState",nState,moves);
-
   RotEffectState rState(state);
   timeMoves<RotEffectState>("RotEffectState",rState,moves);
 
@@ -330,7 +314,6 @@ static void testFileSpeed(const std::string& fileName){
   timeMovesEffect<PieceEffectState>("PieceEffectState(effect)",pState,moves);
   timeMovesEffect<BoardEffectState>("BoardEffectState(effect)",bState,moves);
   timeMovesEffect<NumEffectState>("NumEffectState(effect)",eState,moves);
-  timeMovesEffect<NumSimpleState>("NumSimpleState(effect)",nState,moves);
   //  timeMovesEffect<BitSimpleState>("BitSimpleState(effect)",state,moves);
   timeMovesEffect<RotEffectState>("RotEffectState(effect)",rState,moves);
   timeMovesEffect<EagerEffectState>("EagerEffectState(effect)",reState,moves);
@@ -388,20 +371,20 @@ void effectTest::testSpeed(){
 }
 
 void effectTest::testHasEffectDir(){
-  NumSimpleState neState(state);
+  NumEffectState neState(state);
   CPPUNIT_ASSERT( (neState.template hasEffectDir<LONG_DR,WHITE>(newPosition(9,7))));
   CPPUNIT_ASSERT( (neState.template hasEffectDir<LONG_UL,BLACK>(newPosition(7,7))));
   CPPUNIT_ASSERT( (!neState.template hasEffectDir<LONG_UL,BLACK>(newPosition(4,8))));
 }
 
 template <Player P>
-bool kingCanBeCaptured(NumSimpleState& s)
+bool kingCanBeCaptured(NumEffectState& s)
 {
   const int kingIndex=ptypeTable.getKingIndex(P);
   const Position kingPosition=getPosition(s.getPieceOf(kingIndex));
   return s.hasEffectBy(PlayerTraits<P>::opponent, kingPosition);
 }
-bool kingCanBeCaptured(Player P, NumSimpleState& s)
+bool kingCanBeCaptured(Player P, NumEffectState& s)
 {
   if (P==BLACK)
     return kingCanBeCaptured<BLACK>(s);
@@ -425,7 +408,7 @@ void effectTest::testKingCanBeCaptured()
     "P-00KI00KY00FU00FU\n"
     "P-00AL\n"
     "+\n").getInitialState();
-  NumSimpleState neState(state);
+  NumEffectState neState(state);
   CPPUNIT_ASSERT(! kingCanBeCaptured(BLACK,neState));
   CPPUNIT_ASSERT(! kingCanBeCaptured(WHITE,neState));
   neState.doMove(newMove(newPosition(8,1),newPosition(7,1),PPAWN,PTYPE_EMPTY,false,BLACK));

@@ -1,16 +1,12 @@
 #ifndef _NULL_PIECE_EFFECT_H
 #define _NULL_PIECE_EFFECT_H
-#include "osl/effect.h"
 namespace osl {
 
-  class NullPieceEffect{
-  };
-
   template<class State>
-  class EffectState<State,NullPieceEffect> : public State{
+  class NullPieceEffect<State> : public State{
   public:
     // effect
-    explicit EffectState(State& st) :State(st){
+    explicit NullPieceEffect(State& st) :State(st){
     }
     template<Player P>
     bool hasEffectPos(Position pos);
@@ -20,12 +16,12 @@ namespace osl {
       else
 	return hasEffectPos<WHITE>(pos);
     }
-    virtual ~EffectState(){}
+    virtual ~NullPieceEffect(){}
   };
 
   template<class State>
   template<Player P>
-  bool EffectState<State,NullPieceEffect>::hasEffectPos(Position pos){
+  bool NullPieceEffect<State>::hasEffectPos(Position pos){
     // short
     int onMask0=getOnBoardMask(P).getMask(0);
     while(onMask0){

@@ -1,6 +1,6 @@
 #ifndef _NUM_SIMPLE_EFFECT_H
 #define _NUM_SIMPLE_EFFECT_H
-#include "osl/effect.h"
+
 #include "osl/effectPass.h"
 #include "osl/numBitmapEffect.h"
 
@@ -79,29 +79,29 @@ namespace osl {
   struct ApplyDoUndoPutMove;
 
   template<class State>
-  class EffectState<State,NumSimpleEffectTable<State> >;
+  class NumSimpleEffect;
   template<class State>
-  bool operator==(const EffectState<State,NumSimpleEffectTable<State> >& st1, const EffectState<State,NumSimpleEffectTable<State> >& st2);
+  bool operator==(const NumSimpleEffect<State>& st1, const NumSimpleEffect<State>& st2);
   
   template<class State>
-  class EffectState<State,NumSimpleEffectTable<State> > : public State{
+  class NumSimpleEffect: public State{
   public:
     /** 継承したクラスから effect を実装した先祖を取り出すために使用する */
-    typedef EffectState effect_state_t;
+    typedef NumSimpleEffect<State> effect_state_t;
   private:
     //    State state;
     NumSimpleEffectTable<State> effects;
-    friend bool operator==<>(const EffectState& st1,
-			     const EffectState& st2);
-    typedef EffectState<State,NumSimpleEffectTable<State> > state_t;
-    friend class ApplyDoUndoSimpleMove<EffectState>;
-    friend class ApplyDoUndoCaptureMove<EffectState>;
-    friend class ApplyDoUndoPutMove<EffectState>;
+    friend bool operator==<>(const NumSimpleEffect& st1,
+			     const NumSimpleEffect& st2);
+    typedef NumSimpleEffect state_t;
+    friend class ApplyDoUndoSimpleMove<NumSimpleEffect>;
+    friend class ApplyDoUndoCaptureMove<NumSimpleEffect>;
+    friend class ApplyDoUndoPutMove<NumSimpleEffect>;
   public:
 
 
 
-    explicit EffectState(const State& st);
+    explicit NumSimpleEffect(const State& st);
 #if 1
     NumBitmapEffect getEffect(Position pos) const{
       return effects.getEffect(pos);
@@ -359,7 +359,7 @@ namespace osl {
 
   template<class State>
   template<class ActualState,Player P,class Action>
-  void EffectState<State,NumSimpleEffectTable<State> >::forSortedEffect(Position pos,Action & action){
+  void NumSimpleEffect<State>::forSortedEffect(Position pos,Action & action){
     forEachEffect<ActualState,P,PAWN,Action>(pos,action);
     forEachEffect<ActualState,P,LANCE,Action>(pos,action);
     forEachEffect<ActualState,P,KNIGHT,Action>(pos,action);
@@ -371,7 +371,7 @@ namespace osl {
   }
   template<class State>
   template<class ActualState,Player P,class Action>
-  void EffectState<State,NumSimpleEffectTable<State> >::forSortedEffectNotBy(Position pos,Piece piece,Action & action){
+  void NumSimpleEffect<State>::forSortedEffectNotBy(Position pos,Piece piece,Action & action){
     forEachEffectNotBy<ActualState,P,PAWN,Action>(pos,piece,action);
     forEachEffectNotBy<ActualState,P,LANCE,Action>(pos,piece,action);
     forEachEffectNotBy<ActualState,P,KNIGHT,Action>(pos,piece,action);
@@ -382,8 +382,8 @@ namespace osl {
     forEachEffectNotBy<ActualState,P,KING,Action>(pos,piece,action);
   }
   template<class State>
-  inline bool operator!=(const EffectState<State,NumSimpleEffectTable<State> >& s1,
-			 const EffectState<State,NumSimpleEffectTable<State> >& s2){
+  inline bool operator!=(const NumSimpleEffect<State>& s1,
+			 const NumSimpleEffect<State>& s2){
     return !(s1==s2);
   }
 
@@ -392,9 +392,9 @@ namespace osl {
    * 駒番号が変わって破綻する
    */
   template<typename BaseState>
-  struct ApplyDoUndoSimpleMove<EffectState<BaseState,NumSimpleEffectTable<BaseState> > >
+  struct ApplyDoUndoSimpleMove<NumSimpleEffect<BaseState> >
   {
-    typedef EffectState<BaseState,NumSimpleEffectTable<BaseState> > state_t;
+    typedef NumSimpleEffect<BaseState> state_t;
     template <class ActualState, typename F>
     static void doUndoSimpleMove(ActualState& realState, 
 				 Position from, Position to, int promoteMask,F func);
@@ -403,7 +403,7 @@ namespace osl {
   
   template<typename BaseState>
   template <class ActualState, typename F>
-  void ApplyDoUndoSimpleMove<EffectState<BaseState,NumSimpleEffectTable<BaseState> > >::
+  void ApplyDoUndoSimpleMove<NumSimpleEffect<BaseState> >::
   doUndoSimpleMove(ActualState& realState, 
 		   Position from, Position to, int promoteMask,F func)
   {
@@ -459,9 +459,9 @@ namespace osl {
   }
 
   template<typename BaseState>
-  struct ApplyDoUndoPutMove<EffectState<BaseState,NumSimpleEffectTable<BaseState> > >
+  struct ApplyDoUndoPutMove<NumSimpleEffect<BaseState> >
   {
-    typedef EffectState<BaseState,NumSimpleEffectTable<BaseState> > state_t;
+    typedef NumSimpleEffect<BaseState> state_t;
     template <class ActualState, typename F>
     static void doUndoPutMove(ActualState& realState, 
 			      Position to, Ptype ptype,F func);
@@ -469,7 +469,7 @@ namespace osl {
   
   template<typename BaseState>
   template <class ActualState, typename F>
-  void ApplyDoUndoPutMove<EffectState<BaseState,NumSimpleEffectTable<BaseState> > >::
+  void ApplyDoUndoPutMove<NumSimpleEffect<BaseState> >::
   doUndoPutMove(ActualState& realState, 
 		Position to, Ptype ptype,F func)
   {
@@ -523,9 +523,9 @@ namespace osl {
   }
 
   template<typename BaseState>
-  struct ApplyDoUndoCaptureMove<EffectState<BaseState,NumSimpleEffectTable<BaseState> > >
+  struct ApplyDoUndoCaptureMove<NumSimpleEffect<BaseState> >
   {
-    typedef EffectState<BaseState,NumSimpleEffectTable<BaseState> > state_t;
+    typedef NumSimpleEffect<BaseState> state_t;
     template <class ActualState, typename F>
     static void doUndoCaptureMove(ActualState& realState,
 				  Position from,Position to, Piece p1, int promoteMask,F func);
@@ -533,7 +533,7 @@ namespace osl {
   
   template<typename BaseState>
   template <class ActualState, typename F>
-  void ApplyDoUndoCaptureMove<EffectState<BaseState,NumSimpleEffectTable<BaseState> > >::
+  void ApplyDoUndoCaptureMove<NumSimpleEffect<BaseState> >::
   doUndoCaptureMove(ActualState& realState,
 		    Position from,Position to, Piece p1, int promoteMask,F func)
   {
