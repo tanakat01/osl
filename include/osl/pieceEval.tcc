@@ -48,7 +48,7 @@ namespace osl
 	    int moveMask=ptypeTable.getMoveMask(getPtype(p));
 	    Direction dir=directionTable.getLongDirection(shortOffset);
 	    if ((moveMask&dirToMask(dir))!=0){
-	      myPieces.add(p);
+	      myPieces.push_back(p);
 	    }
 	  }
 	  else if (isOnBoardBy<PlayerTraits<P>::opponent>(p)){
@@ -56,7 +56,7 @@ namespace osl
 	    int moveMask=ptypeTable.getMoveMask(getPtype(p));
 	    Direction dir=directionTable.getLongDirection(-shortOffset);
 	    if ((moveMask&dirToMask(dir))!=0){
-	      opponentPieces.add(p);
+	      opponentPieces.push_back(p);
 	    }
 	  }
 	}

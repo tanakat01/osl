@@ -41,7 +41,7 @@ namespace osl
 	    computeDiffAfterMoveForRP(state,state.getTurn(),*p);
 	  const int moveProb = getProb(diff);
 	  if (moveProb <= limit) 
-	    out.add(*p, moveProb);
+	    out.push_back(*p, moveProb);
 	}
       }
       
