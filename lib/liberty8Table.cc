@@ -1,8 +1,8 @@
 #include "osl/liberty8Table.h"
+#include "osl/stl/vector.h"
 #include <iostream>
 #include <iomanip>
 #include <algorithm>
-#include <vector>
 
 namespace osl{
   /**
@@ -102,7 +102,7 @@ namespace osl{
     }
     typedef std::pair<Offset,unsigned char> OffsetMask;
     typedef std::pair<int,OffsetMask> LenOffsetMask;
-    typedef std::vector<LenOffsetMask> LenOffsetMasks;
+    typedef vector<LenOffsetMask> LenOffsetMasks;
   
     LenOffsetMasks lenOffsetMasks;
     for(size_t i=0;i<8;i++){

@@ -347,7 +347,7 @@ static void testFile(const std::string& fileName)
   Record rec=CsaFile(fileName).getRecord();
   SimpleState state=rec.getInitialState();
   state_t neState(state);
-  const std::vector<osl::Move> moves=rec.getMoves();
+  const vector<osl::Move> moves=rec.getMoves();
 
   DoUndoMoveLockTest<state_t> lockTest(neState, moves);
   lockTest.run();
@@ -386,17 +386,17 @@ void effectTest::testCsaFiles(){
 
 class MyAction
 {
-  std::vector<Piece> pieces;
+  vector<Piece> pieces;
 public:
   void doAction(state_t& state,Piece p,Position pos){
     pieces.push_back(p);
   }
-  std::vector<Piece> getPieces() const{
+  vector<Piece> getPieces() const{
     return pieces;
   }
 };
 std::ostream& operator<<(std::ostream& os,MyAction const& a){
-  std::vector<Piece> pieces=a.getPieces();
+  vector<Piece> pieces=a.getPieces();
   os << "MyAction: " << std::endl;
   for(size_t i=0;i<pieces.size();i++)
     os << i << " : " << pieces[i] << std::endl;

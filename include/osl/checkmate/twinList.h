@@ -6,8 +6,8 @@
 #include "osl/checkmate/proofDisProof.h"
 #include "osl/checkmate/checkMove.h"
 #include "osl/checkmate/checkAssert.h"
+#include "osl/stl/slist.h"
 #include "osl/pathEncoding.h"
-#include <ext/slist>
 
 namespace osl
 {
@@ -31,7 +31,7 @@ namespace osl
       }
     };
 
-    class TwinList : public __gnu_cxx::slist<TwinEntry>
+    class TwinList : public slist<TwinEntry>
     {
     public:
       iterator find(const PathEncoding& path)

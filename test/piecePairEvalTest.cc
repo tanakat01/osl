@@ -382,7 +382,7 @@ void PiecePairEvalTest::testConsistent()
 
     Record rec=CsaFile(fileName).getRecord();
     PairEvalHashEffectState eState(rec.getInitialState());
-    const std::vector<osl::Move> moves=rec.getMoves();
+    const vector<osl::Move> moves=rec.getMoves();
 #if 0
     DoUndoMoveLockTest<PairEvalHashEffectState> lockTest(eState, moves);
     lockTest.run();
@@ -422,7 +422,7 @@ void PiecePairEvalTest::testDoUndoMove(){
     Record rec=file.getRecord();
     PairEvalHashEffectState eState(rec.getInitialState());
 
-    std::vector<osl::Move> moves=rec.getMoves();
+    vector<osl::Move> moves=rec.getMoves();
   
     size_t depth=0;
     typedef PairEvalHashEffectState state_t;

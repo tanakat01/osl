@@ -5,8 +5,8 @@
 
 #include "osl/doUndoMoveLock.h"
 #include "osl/move.h"
+#include "osl/stl/vector.h"
 #include <cppunit/extensions/HelperMacros.h>
-#include <vector>
 #include <iostream>
 
 namespace osl
@@ -16,10 +16,10 @@ namespace osl
   {
     State& state;
     State stateByLock;
-    const std::vector<Move>& moves;
+    const vector<Move>& moves;
     size_t depth, limit;
     bool verbose;
-    DoUndoMoveLockTest(State& s, const std::vector<Move>& m, bool v=false)
+    DoUndoMoveLockTest(State& s, const vector<Move>& m, bool v=false)
       : state(s), stateByLock(s), moves(m), depth(0), verbose(v)
     {
     }

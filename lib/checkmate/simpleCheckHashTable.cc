@@ -1,13 +1,8 @@
 #include "osl/checkmate/simpleCheckHashTable.h"
-#include "osl/hashKey.h"
 #include "osl/checkmate/checkHashRecord.h"
+#include "osl/stl/hash_map.h"
+#include "osl/hashKey.h"
 #include <algorithm>
-#if __GNUG__ >= 3
-#  include <ext/hash_map>
-   using namespace __gnu_cxx;
-#else
-#  include <hash_map>
-#endif
 #include <iostream>
 
 namespace osl

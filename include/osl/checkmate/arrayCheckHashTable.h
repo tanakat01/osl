@@ -69,7 +69,7 @@ namespace osl
 	    (key.blackStand(), path, counter);
 	}
       };
-      typedef __gnu_cxx::slist<BoardEntry> list_t;
+      typedef slist<BoardEntry> list_t;
       struct ElementList
       {
 	BoardEntry elem;

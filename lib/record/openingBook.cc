@@ -32,7 +32,7 @@ OpeningBook::seek(int offset)
   ifs.seekg(offset,std::ios::beg);
 }
 
-std::vector<osl::record::OBMove> osl::record::
+osl::vector<osl::record::OBMove> osl::record::
 OpeningBook::getMoves(int stateIndex)
 {
   assert(stateIndex >= 0);
@@ -40,7 +40,7 @@ OpeningBook::getMoves(int stateIndex)
   int nMoves=readInt();
   int moveIndex=readInt();
   seek(4+16*nStates+8*moveIndex);
-  std::vector<OBMove> moves;
+  vector<OBMove> moves;
   moves.reserve(nMoves);
   for(int i=0;i<nMoves;i++)
   {
@@ -74,7 +74,7 @@ OpeningBookTracer::OpeningBookTracer(OpeningBook& b)
 void osl::record::
 OpeningBookTracer::update(Move move)
 {
-  std::vector<OBMove> moves = book.getMoves(stateIndex);
+  vector<OBMove> moves = book.getMoves(stateIndex);
   for (size_t i=0; i<moves.size(); i++)
   {
     if(moves[i].getMove() == move)
@@ -90,7 +90,7 @@ osl::Move osl::record::
 OpeningBookTracer::selectMove(Player turn, bool verbose, bool isRandom) const
 {
   int maxWin = -1, maxIndex = -1;
-  std::vector<OBMove> moves = book.getMoves(stateIndex);
+  vector<OBMove> moves = book.getMoves(stateIndex);
   if (isRandom)
     std::random_shuffle(moves.begin(), moves.end());
   

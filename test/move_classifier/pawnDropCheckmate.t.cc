@@ -126,7 +126,7 @@ void PawnDropCheckmateTest::testFile(const std::string& filename)
 {
   Record rec=CsaFile(filename).getRecord();
   NumEffectState state((SimpleState(rec.getInitialState())));
-  std::vector<osl::Move> moves = rec.getMoves();
+  vector<osl::Move> moves = rec.getMoves();
   for (size_t i=0; i<moves.size(); i++)
   {
     state.doMove(moves[i]);

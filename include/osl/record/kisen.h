@@ -41,7 +41,7 @@ namespace osl
       KisenFile(std::string fileName);
       size_t size() const{ return numberOfGames; }
       SimpleState const& getInitialState() const{ return initialState; }
-      std::vector<Move> getMoves(size_t index);
+      vector<Move> getMoves(size_t index);
     };
   } // namespace record
   using record::KisenFile;

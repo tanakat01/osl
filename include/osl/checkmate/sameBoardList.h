@@ -9,7 +9,7 @@
 #ifdef CHECKMATE_DEBUG
 #  include "osl/stat/ratio.h"
 #endif
-#include <ext/slist>
+#include "osl/stl/slist.h"
 
 namespace osl
 {
@@ -22,7 +22,7 @@ namespace osl
     class SameBoardList 
     {
     public:
-      typedef __gnu_cxx::slist<CheckHashRecord> list_t;
+      typedef slist<CheckHashRecord> list_t;
       typedef list_t::iterator iterator;
       typedef list_t::const_iterator const_iterator;
     private:

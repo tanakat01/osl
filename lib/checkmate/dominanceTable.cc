@@ -5,13 +5,8 @@
 #include "osl/checkmate/sameBoardList.h"
 #include "osl/stat/histogram.h"
 #include "osl/hashKey.h"
+#include "osl/stl/hash_map.h"
 #include <algorithm>
-#if __GNUG__ >= 3
-#  include <ext/hash_map>
-   using namespace __gnu_cxx;
-#else
-#  include <hash_map>
-#endif
 #include <iostream>
 
 namespace osl
@@ -49,20 +44,18 @@ namespace osl
     }
 #endif
   } // namespace checkmate
-} // namespace osl
-
-namespace __gnu_cxx
-{
   template<>
-  struct hash<osl::checkmate::BoardKey>
+  struct hash<checkmate::BoardKey>
   {
     unsigned long operator()(const osl::checkmate::BoardKey& h) const{
       return h.v[0];
     }
   };
-}
 
-typedef hash_map<osl::checkmate::BoardKey,osl::checkmate::SameBoardList> hash_map_t;
+  typedef hash_map<checkmate::BoardKey,checkmate::SameBoardList> hash_map_t;
+} // namespace osl
+
+
 struct osl::checkmate::DominanceTable::Table : public hash_map_t
 {
   explicit Table(size_t capacity) : hash_map_t(capacity)

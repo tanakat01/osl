@@ -26,7 +26,8 @@ namespace osl
 #else
   typedef HashKey32 HashKeyBase;
 #endif
-  class HashKey : public HashKeyBase{
+  class HashKey : public HashKeyBase
+  {
   public:
     HashKey() :HashKeyBase(){}
     HashKey(unsigned int v0,unsigned int v1,
@@ -95,15 +96,7 @@ namespace osl
     hashGenTable.subHashKey(*this,from,getPtypeO(p0));
     hashGenTable.addHashKey(*this,to,getPtypeO(newPiece));
   }
-} // namespace osl
 
-
-#if __GNUG__ >= 3
-namespace __gnu_cxx
-#else
-namespace std
-#endif
-{
   template <typename T> struct hash;
   template <>
   struct hash<osl::HashKey>{
@@ -111,11 +104,7 @@ namespace std
       return h.value(0);
     }
   };
-  // for icc
-  inline size_t hash_value(const osl::HashKey& val){
-    return val.value(0);
-  }
-}
+} // namespace osl
 
 #endif /* _HASH_KEY_H */
 // ;;; Local Variables:

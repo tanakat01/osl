@@ -27,7 +27,7 @@ void kisenTest::testConsistent(){
   for(size_t i=0;i<count;i++){
     if(i==172518) continue;
     SimpleState state=kisenFile.getInitialState();
-    std::vector<Move> moves=kisenFile.getMoves(i);
+    vector<Move> moves=kisenFile.getMoves(i);
     for(size_t j=0;j<moves.size();j++){
       state.doMove(moves[j]);
       CPPUNIT_ASSERT( state.isConsistent(true) ||

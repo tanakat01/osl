@@ -79,7 +79,7 @@ void generateAllMovesTest::testMoveGen(){
 static void testMoveFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
   NumEffectState state(rec.getInitialState());
-  const std::vector<osl::Move> moves=rec.getMoves();
+  const vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     MoveVector curMoves;
     Store action(curMoves);

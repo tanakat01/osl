@@ -105,7 +105,7 @@ static void testFile(std::string const& fileName)
 {
   const Record rec=CsaFile(fileName).getRecord();
   NumEffectState state(rec.getInitialState());
-  const std::vector<osl::Move> moves=rec.getMoves();
+  const vector<osl::Move> moves=rec.getMoves();
   MoveStack history;
   const size_t limit = 1800;	// 理想は800位?
   CategoryEnv env(&state, limit, &history);

@@ -86,7 +86,7 @@ static void testFileConsistent(std::string const& fileName){
   //  std::cout << "testFileConsistent(" << fileName << ")" << std::endl;
   Record rec=CsaFile(fileName).getRecord();
   EvalHashEffectState eState(rec.getInitialState());
-  std::vector<osl::Move> moves=rec.getMoves();
+  vector<osl::Move> moves=rec.getMoves();
 
   DoUndoMoveLockTest<EvalHashEffectState> lockTest(eState, moves);
   lockTest.run();
@@ -164,8 +164,8 @@ static
 void testIsEvalValueConsistent(std::string const& fileName){
   Record rec=CsaFile(fileName).getRecord();
   EvalHashEffectState eState(rec.getInitialState());
-  std::vector<osl::Move> moves=rec.getMoves();
-  std::vector<DoUndoMoveLock*> locks(moves.size(), 0);
+  vector<osl::Move> moves=rec.getMoves();
+  vector<DoUndoMoveLock*> locks(moves.size(), 0);
   for(unsigned int i=0;i<moves.size();i++)
   {
     const Move move=moves[i];
@@ -219,7 +219,7 @@ void evalTest::testDoUndoMove(){
     Record rec=file.getRecord();
     EvalHashEffectState eState(rec.getInitialState());
 
-    std::vector<osl::Move> moves=rec.getMoves();
+    vector<osl::Move> moves=rec.getMoves();
   
     size_t depth=0;
     typedef EvalHashEffectState state_t;

@@ -4,9 +4,9 @@
 #include "osl/move.h"
 #include "osl/simpleState.h"
 #include "osl/carray.h"
+#include "osl/stl/vector.h"
 #include <iosfwd>
 #include <string>
-#include <vector>
 namespace osl
 {
   namespace record
@@ -61,7 +61,7 @@ namespace osl
     class NodeRecord{
     private:
       NodeType type;
-      std::vector<int> moves;
+      vector<int> moves;
       std::string comment;
     public:
       NodeRecord():type(MOVE){}
@@ -77,8 +77,8 @@ namespace osl
     private:
       std::string version;
       CArray<std::string,2> playerNames;
-      std::vector<NodeRecord> nrs;
-      std::vector<MoveRecord> mrs;
+      vector<NodeRecord> nrs;
+      vector<MoveRecord> mrs;
       SimpleState initialState;
     public:
       Record();
@@ -96,7 +96,7 @@ namespace osl
       MoveRecord* moveOf(int index);
       void load(IRecordStream&); 
       void save(ORecordStream&); 
-      std::vector<Move> getMoves() const;
+      vector<Move> getMoves() const;
       const NodeRecord* nodeOf(int index) const;
       const MoveRecord* moveOf(int index) const;
     };

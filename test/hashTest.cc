@@ -98,12 +98,12 @@ void HashTest::testNotEqual()
 static void testDiffFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
   SimpleHashState hState(rec.getInitialState());
-  std::vector<osl::Move> moves=rec.getMoves();
+  vector<osl::Move> moves=rec.getMoves();
 
   DoUndoMoveLockTest<SimpleHashState> lockTest(hState, moves);
   lockTest.run();
 
-  std::vector<DoUndoMoveLock*> locks(moves.size(), 0);
+  vector<DoUndoMoveLock*> locks(moves.size(), 0);
   for(unsigned int i=0;i<moves.size();i++)
   {
     const Move move=moves[i];
@@ -148,7 +148,7 @@ static void testHashUniqueness(const std::string& fileName){
   
   Record rec=CsaFile(fileName).getRecord();
   SimpleHashState hState(rec.getInitialState());
-  std::vector<osl::Move> moves=rec.getMoves();
+  vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     Move move=moves[i];
     hState.doMove(move);
@@ -202,7 +202,7 @@ void HashTest::testDoUndoMove(){
     PawnMaskState state(rec.getInitialState());
     SimpleHashState hState(state);
 
-    std::vector<osl::Move> moves=rec.getMoves();
+    vector<osl::Move> moves=rec.getMoves();
   
     size_t depth=0;
     typedef SimpleHashState state_t;

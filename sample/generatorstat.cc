@@ -203,7 +203,7 @@ void testFile(const char *filename)
   }
   
   NumEffectState state(rec.getInitialState());
-  std::vector<osl::Move> moves=rec.getMoves();
+  vector<osl::Move> moves=rec.getMoves();
 
   KanjiPrint printer(std::cout);
   MoveStack history;

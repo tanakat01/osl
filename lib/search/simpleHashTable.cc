@@ -5,24 +5,14 @@
 #include "osl/moveLogProb.h"
 #include "osl/hashKeyEqual.h"
 #include "osl/evalTraits.h"
+#include "osl/stl/hash_map.h"
 
-#include <algorithm>
-#if __GNUG__ >= 3
-#  include <ext/hash_map>
-   using namespace __gnu_cxx;
-#else
-#  include <hash_map>
-#endif
 
 namespace osl
 {
   namespace search
   {
-#if __GNUG__ >= 3
     typedef hash_map<HashKey,SimpleHashRecord,hash<HashKey>,HashKeyEqual> hash_map_t;
-#else
-    typedef hash_map<HashKey,SimpleHashRecord> hash_map_t;
-#endif
 
     class SimpleHashTable::Table : public hash_map_t
     {

@@ -4,8 +4,7 @@
 #include "osl/simpleState.h"
 #include "osl/hashKeyEqual.h"
 #include <algorithm>
-#include <ext/hash_map>
-using namespace __gnu_cxx;
+#include "osl/stl/hash_map.h"
 
 namespace osl
 {

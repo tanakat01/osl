@@ -4,7 +4,7 @@
 #define _CHECK_MOVELIST_H
 
 #include "osl/checkmate/checkMove.h"
-#include <vector>
+#include "osl/stl/vector.h"
 #include <cassert>
 #include <iosfwd>
 
@@ -13,7 +13,7 @@ namespace osl
   namespace checkmate
   {
     // TODO: 自作すべき
-    typedef std::vector<CheckMove> CheckMoveListBase;
+    typedef vector<CheckMove> CheckMoveListBase;
     /** 
      * 詰将棋で使う指手
      */

@@ -144,8 +144,8 @@ namespace record
   }
   
   
-  std::vector<Move> Record::getMoves() const {
-    std::vector<Move> moves;
+  vector<Move> Record::getMoves() const {
+    vector<Move> moves;
     const NodeRecord* node=nodeOf(0);
     while(node->size()>0){
       int moveIndex=node->at(0);

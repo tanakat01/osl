@@ -26,7 +26,7 @@ namespace osl
       ~OpeningBook();
       int getWinCount(int stateIndex);
       int getLoseCount(int stateIndex);
-      std::vector<OBMove> getMoves(int stateIndex);
+      vector<OBMove> getMoves(int stateIndex);
     private:
       int readInt();
       void seek(int offset);
