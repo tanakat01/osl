@@ -36,7 +36,7 @@ namespace osl{
     MoveLogProbVector& moves;
     int limit;
   public:
-    LimitAction(MoveLogProbVector& m,int limit):limit(limit),moves(m){}
+    LimitAction(MoveLogProbVector& m,int limit):moves(m),limit(limit){}
     // 
     void add(State& state,Move move){
       int moveLimit=LimitPolicy::computeProb(state,move);
