@@ -8,6 +8,7 @@
 #include "osl/search/simpleHashTable.h"
 #include "osl/move_generator/capture.h"
 #include "osl/move_generator/escape.h"
+#include "osl/move_generator/promote.h"
 #include "osl/move_action/store.h"
 #include "osl/moveVector.h"
 #include "osl/applyMove.h"
@@ -125,6 +126,7 @@ examineCapture(QuiescenceRecord *record,
     else
       generateCaptureMoves<P,PTYPE,true>(moves, lastMovePiece);
     recordGeneration<hasRecord>(record, PTYPE, moves);
+    // 取る駒の成，相手の利きのあるなしで sort すると速い?
     return examineMoves<P,true,hasRecord,hasRecord>
       (record, curVal, &*moves.begin(), &*moves.end(), alpha, beta, depth, ev,
        getPosition(lastMovePiece));
@@ -189,7 +191,7 @@ examineMoves(QuiescenceRecord *record, int& curVal,
       {
 	alpha = result;
 	if (hasRecord)
-	  record->setLowerBound(depth, curVal);
+	  record->setLowerBound(depth, curVal, move);
 	if (EvalTraits<P>::notLessThan(result, beta))
 	  return true;
       }
@@ -354,7 +356,22 @@ searchMain(QuiescenceRecord *record, bool isKingInCheck, int curVal,
 
   if (hasRecord)
   {
-    if (examineMoves<P,true,hasRecord,false>
+#if 1
+    if (record->bestMove)
+    {
+      if (state.template isAlmostValidMove<false>(record->bestMove))
+      {
+	assert(moves.empty());
+	moves.push_back(record->bestMove);
+	if (examineMoves<P,true,true,false>
+	    (record, curVal, &*moves.begin(), &*moves.end(),
+	     alpha, beta, depth, ev))
+	  return curVal;
+	moves.clear();
+      }
+    }
+#endif
+    if (examineMoves<P,true,true,false>
 	(record, curVal, 
 	 &*(record->moves.begin()),&*(record->moves.end()),
 	 alpha, beta, depth, ev))
@@ -391,7 +408,18 @@ searchMain(QuiescenceRecord *record, bool isKingInCheck, int curVal,
   if (examineCapture<P,PAWN,hasRecord>
       (record, curVal, moves, alpha, beta, depth, ev, lastMovePiece))
     return curVal;
-
+  if (! isRecorded<hasRecord,QuiescenceFlags::Flags>
+      (record, QuiescenceFlags::PROMOTE))
+  {
+    moves.clear();
+    move_action::Store store(moves);
+    move_generator::Promote<P,typename State::effect_state_t,move_action::Store>
+      ::generateMoves(state, store);
+    recordGeneration<hasRecord>(record, QuiescenceFlags::PROMOTE, moves);
+    if (examineMoves<P,false,hasRecord,false>
+	(record, curVal, &*moves.begin(), &*moves.end(), alpha, beta, depth, ev))
+      return curVal;
+  }
   // cut しなかった
   assert(EvalTraits<P>::notLessThan(beta, curVal));
   if (hasRecord)
