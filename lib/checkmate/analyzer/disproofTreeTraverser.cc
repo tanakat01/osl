@@ -25,17 +25,20 @@ DisproofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
     writer.writeln("confluence");
     if (! record->isConfluence)
       writer.writeln("UNRECOGNIZED confluence!");
+    ++leaves;
     return;
   }
 
   if (analyzerStack.findNotLast(record) || record->isVisited)
   {
     writer.writeln("loop detection");
+    ++leaves;
     return;
   }
   if (record->finalByDominance)
   {
     writer.writeln("finalByDominance");
+    ++leaves;
     return;
   }
   if (! record->twins.empty())
@@ -45,6 +48,7 @@ DisproofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
     if (analyzerStack.findCover(attacker, key, record) != analyzerStack.end())
     {
       writer.writeln("loop detection (drop)");
+      ++leaves;
       return;
     }
   }
@@ -58,7 +62,10 @@ DisproofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
 
   // 指手がない時は信用
   if (record->moves.empty())
+  {
+    ++leaves;
     return;
+  }
 
   const CheckMoveList& l = record->moves;
   // ここはOrNode なのでどれか一つを選ぶ
@@ -102,11 +109,14 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
     writer.writeln("confluence");
     if (! record->isConfluence)
       writer.writeln("UNRECOGNIZED confluence!");
+    ++leaves;
     return;
   }
+
   if (analyzerStack.findNotLast(record) || record->isVisited)
   {
     writer.writeln("loop detection");
+    ++leaves;
     return;
   }
   if (! record->twins.empty())
@@ -115,6 +125,7 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
     if (analyzerStack.findCover(attacker, key, record) != analyzerStack.end())
     {
       writer.writeln("loop detection (drop)");
+      ++leaves;
       return;
     }
   }
@@ -126,10 +137,17 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
   if (record->finalByDominance)
   {
     writer.writeln("finalByDominance");
+    ++leaves;
     return;
   }
 
   const CheckMoveList& l = record->moves;
+  if (l.empty())
+  {
+    ++leaves;
+    return;
+  }
+  
   const bool nowLoopDetection = ! isCheckmateFail(record->proofDisProof);
 
   for (CheckMoveList::const_iterator p=l.begin(); p!=l.end(); ++p)

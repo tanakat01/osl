@@ -37,6 +37,7 @@ void processKifu (osl::vector<Move> const& moves)
       std::cout << state << std::endl;
       state.doMove(moves[i]);
     }
+  std::cout << state << std::endl;
 }
 
 int main(int argc, char **argv)

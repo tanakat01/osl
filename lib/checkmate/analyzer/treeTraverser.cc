@@ -4,14 +4,6 @@
 #include "osl/checkmate/checkHashRecord.h"
 #include <iostream>
 
-namespace osl
-{
-  namespace checkmate
-  {
-
-  }
-}
-
 osl::checkmate::analyzer::
 TreeTraverser::TreeTraverser(TreeWriter& w) : writer(w), leaves(0)
 {

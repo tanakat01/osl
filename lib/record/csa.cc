@@ -69,6 +69,8 @@ namespace osl
     switch(s.at(0)){
     case '\'': /* コメント行 */
       return;
+    case '$': /* コメント行 */
+      return;
     case 'V': /* バージョン番号 */
       rec->setVersion(s.substr(1));
       return;
