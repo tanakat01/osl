@@ -30,6 +30,15 @@ osl::search::CountRecorder::~CountRecorder()
 {
 }
 
+void osl::search::
+CountRecorder::recordInvalidMoveInTable(const SimpleState& state,
+					const MoveLogProb& move, int limit) const
+{
+  std::cerr << "?? invalid move in table " << move.getMove() 
+	    << " limit " << limit << "\n"
+	    << state;
+}
+
 void osl::search::CountRecorder::resetNodeCount()
 {
   node_count = quiescence_count = checkmate_count = 0;
@@ -124,15 +133,6 @@ SearchRecorder::setLogMargin(int margin)
   recorder->log_margin = margin;
 }
 
-void osl::search::
-SearchRecorder::recordInvalidMoveInTable(const MoveLogProb& move, int limit) const
-{
-#if 0
-  if (recorder->notSoDeep(limit))
-#endif
-    stream() << "?? invalid move in table " << move.getMove() 
-	     << " limit " << limit << "\n";
-}
 void osl::search::
 SearchRecorder::newCategory(const char *name, int limit) const
 {
