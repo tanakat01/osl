@@ -1,6 +1,5 @@
 #ifndef _PIECE_MASK_H
 #define _PIECE_MASK_H
-#include <stdint.h>
 #include "osl/config.h"
 
 #include "osl/mask.h"
@@ -9,6 +8,8 @@
 #else
 #  include "osl/pieceMask32.h"
 #endif
+
+#include <iosfwd>
 
 namespace osl
 {
