@@ -1,5 +1,6 @@
 #include "osl/search/searchMoveVector.h"
 #include "osl/search/searchMove.h"
+#include "osl/search/simpleHashRecord.h"
 #include <algorithm>
 #include <iostream>
 
@@ -18,17 +19,57 @@ namespace osl
 {
   namespace search
   {
-    template <bool isLess>
+    template <bool prefer_less>
     struct LogProbCompare
     {
       bool operator()(const SearchMove *l, const SearchMove *r) const
       {
-	if (isLess)
+	if (prefer_less)
 	  return l->getLogProb() < r->getLogProb();
 	else
 	  return l->getLogProb() > r->getLogProb();
       }
     };
+
+    template <Player P>
+    struct SearchValueCompare
+    {
+      static bool preferLess() { return P == WHITE; }
+      const int default_value;
+      explicit SearchValueCompare(int d) : default_value(d) {}
+      static int better(int l, int r)
+      {
+	if (preferLess())
+	  return (l < r) ? l : r;
+	return (l < r) ? r : l;
+      }
+      int value(const SearchMove& move) const
+      {
+	const SimpleHashRecord *record = move.record;
+	if (! record)
+	  return default_value;
+	if (record->hasUpperBound(0))
+	{
+	  const int upper = record->upperBound();
+	  if (record->hasLowerBound(0))
+	    return better(upper, record->lowerBound());
+	  return upper;
+	}
+	return (record->hasLowerBound(0) ? record->lowerBound() : default_value);
+      }
+      bool operator()(const SearchMove *l, const SearchMove *r) const
+      {
+	const int l_value = value(*l);
+	const int r_value = value(*r);
+	if (preferLess())
+	  return l_value < r_value;
+	else
+	  return l_value > r_value;
+      }
+    };
+
+    template void SearchMoveVector::sortByValue<BLACK>(int);
+    template void SearchMoveVector::sortByValue<WHITE>(int);
   }
 }
 
@@ -41,6 +82,13 @@ void osl::search::
 SearchMoveVector::sortByProbabilityReverse()
 {
   std::sort(begin(), end(), LogProbCompare<false>());
+}
+
+template <osl::Player P>
+void osl::search::
+SearchMoveVector::sortByValue(int threshold)
+{
+  std::sort(begin(), end(), SearchValueCompare<P>(threshold*3/4));
 }
 
 // ;;; Local Variables:

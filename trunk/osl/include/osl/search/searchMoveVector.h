@@ -20,6 +20,12 @@ namespace osl
       void push_back(const SearchMove* move) {
 	base_t::push_back(move);
       }
+      /**
+       * 点数の良い順にsort 
+       * @param threshold 閾値前回の点数が記録されていない手の参考にする
+       */
+      template <Player P>
+      void sortByValue(int threshold);
       /** 確率が高い順にsort */
       void sortByProbability();
       /** 確率が低い順にsort */
