@@ -164,8 +164,8 @@ void QuiescenceSearchTest::testCaptureBlack()
   {    
     // 飛車より角を取るのが得
     state_t state2(CsaString(
-			    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
-			    "P2 *  *  *  *  *  *  *  *  * \n"
+			    "P1-KY-KE * -KI-OU-KI-GI-KE-KY\n"
+			    "P2 * -GI *  *  *  *  *  *  * \n"
 			    "P3-FU * -FU-FU-FU-FU-FU-FU-FU\n"
 			    "P4 * +FU *  *  *  *  *  *  * \n"
 			    "P5 * -FU *  *  *  *  *  *  * \n"
@@ -211,8 +211,8 @@ void QuiescenceSearchTest::testCaptureWhite()
   {    
     // 飛車を先にとれば駒損なし
     state_t state2(CsaString(
-			    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
-			    "P2 *  *  *  *  *  *  *  *  * \n"
+			    "P1-KY-KE * -KI-OU-KI-GI-KE-KY\n"
+			    "P2 * -GI *  *  *  *  *  *  * \n"
 			    "P3-FU * -FU-FU-FU-FU-FU-FU-FU\n"
 			    "P4 * +FU *  *  *  *  *  *  * \n"
 			    "P5 * -FU *  *  *  *  *  *  * \n"
@@ -778,6 +778,33 @@ void QuiescenceSearchTest::testCompare()
       "P7+FU * +FU+FU+FU+FU+FU+FU+FU\n"
       "P8 * +FU+KI *  * +KA * +HI * \n"
       "P9+KY+KE *  * +OU+KI * +KE+KY\n"
+      "+\n";
+    CPPUNIT_ASSERT(betterThan(l, r));
+  }
+  {
+    // 成る脅威
+    const char *l = 
+      "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+      "P2 *  *  *  *  *  *  * -KA * \n"
+      "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+      "P4 * -HI *  *  *  *  *  *  * \n"
+      "P5 *  *  *  *  *  *  *  *  * \n"
+      "P6 *  *  *  *  *  *  *  *  * \n"
+      "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+      "P8 *  * +GI *  * +KA * +HI * \n"
+      "P9+KY+KE * +KI+OU+KI+GI+KE+KY\n"
+      "+\n";
+    const char *r = 
+      "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+      "P2 *  *  *  *  *  *  * -KA * \n"
+      "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+      "P4 * -HI *  *  *  *  *  *  * \n"
+      "P5 *  *  *  *  *  *  *  *  * \n"
+      "P6 *  *  *  *  *  *  *  *  * \n"
+      "P7+FU * +FU+FU+FU+FU+FU+FU+FU\n"
+      "P8 *  * +GI *  * +KA * +HI * \n"
+      "P9+KY+KE * +KI+OU+KI+GI+KE+KY\n"
+      "P+00FU\n"
       "+\n";
     CPPUNIT_ASSERT(betterThan(l, r));
   }

@@ -146,6 +146,32 @@ generateCaptureMoves(MoveVector& moves, Piece exceptFor) const
     state.template forEachOnBoard<PlayerTraits<P>::opponent,PTYPE,generator_t>
       (generator);
   }
+  // 取る駒の成，相手の利きのあるなしで sort すると速い?
+}
+
+template <class State, class EvalT, class Checkmate>
+template <osl::Player P> 
+inline
+void osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
+generateCaptureMoves(Piece target, MoveVector& moves) const
+{
+  using namespace move_action;
+  Store store(moves);
+  move_generator::Capture<P>::generate
+    (static_cast<const NumEffectState&>(state), getPosition(target), store);
+}
+
+template <class State, class EvalT, class Checkmate>
+template <osl::Player P> 
+inline
+void osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
+generatePromotionMoves(MoveVector& moves) const
+{
+  assert(moves.empty());
+  using namespace move_action;
+  Store store(moves);
+  move_generator::Promote<P,typename State::effect_state_t,Store>
+    ::generateMoves(state, store);
 }
 
 template <class State, class EvalT, class Checkmate>
@@ -162,20 +188,6 @@ generateAndExamineTakeBack2(MoveVector& moves, int& threat2, int& threat1,
   state.template forEachOnBoard<PlayerTraits<P>::opponent,PTYPE,generator_t>
     (generator);
   return generator.result;
-}
-
-
-template <class State, class EvalT, class Checkmate>
-template <osl::Player P> 
-inline
-void osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
-generateCaptureMoves(Piece target, MoveVector& moves) const
-{
-  using namespace move_action;
-  Store store(moves);
-  move_generator::Capture<P>::generate
-    (static_cast<const NumEffectState&>(state), getPosition(target), store);
-  // 取る駒の成，相手の利きのあるなしで sort すると速い?
 }
 
 template <class State, class EvalT, class Checkmate>
@@ -495,9 +507,7 @@ searchMain(QuiescenceRecord *record, bool isKingInCheck, int cur_val,
       (record, QuiescenceFlags::PROMOTE))
   {
     moves.clear();
-    move_action::Store store(moves);
-    move_generator::Promote<P,typename State::effect_state_t,move_action::Store>
-      ::generateMoves(state, store);
+    generatePromotionMoves<P>(moves);
     recordGeneration<has_record>(record, QuiescenceFlags::PROMOTE, moves);
     if (examineMoves<P,false,has_record,false>
 	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, depth, ev))
@@ -696,31 +706,20 @@ staticValueWithThreat(eval_t ev, int alpha)
   MoveVector moves;
   if (generateAndExamineTakeBack2<O,ROOK>(moves, threat2, threat1, o_beta, ev))
     goto finish;
-
-  moves.clear();
   if (generateAndExamineTakeBack2<O,BISHOP>(moves, threat2, threat1, o_beta, ev))
     goto finish;
-  
-  moves.clear();
   if (generateAndExamineTakeBack2<O,GOLD>(moves, threat2, threat1, o_beta, ev))
     goto finish;
-
-  moves.clear();
   if (generateAndExamineTakeBack2<O,SILVER>(moves, threat2, threat1, o_beta, ev))
     goto finish;
-
-  moves.clear();
   if (generateAndExamineTakeBack2<O,KNIGHT>(moves, threat2, threat1, o_beta, ev))
     goto finish;
-
-  moves.clear();
   if (generateAndExamineTakeBack2<O,LANCE>(moves, threat2, threat1, o_beta, ev))
     goto finish;
-
-  moves.clear();
   if (generateAndExamineTakeBack2<O,PAWN>(moves, threat2, threat1, o_beta, ev))
     goto finish;
-
+  generatePromotionMoves<O>(moves);
+  examineTakeBack2<O>(moves, threat2, threat1, o_beta, ev);
 finish:
   path.popMove(MOVE_INVALID);
   state.changeTurn();
