@@ -9,11 +9,8 @@ namespace osl
 
   std::ostream& operator<<(std::ostream& os,const osl::HashKey& h){
     os << std::setfill('0') << std::setbase(16) << std::setw(8);
-    for (int i=0; i<3; ++i)
+    for (int i=0; i<h.size(); ++i)
       os << ':' << h.value(i);
-#ifdef HASH_KEY_128_BIT
-    os << ':' << h.value(3);
-#endif
     return os << ':' << std::setbase(10);
   }
 } // namespace osl
@@ -62,11 +59,17 @@ newHashWithMove(Move move) const
 void osl::HashKey::
 setRandom()
 {
-  v[0]=((unsigned int)mtRandom() & (~1)); // 下位一ビットは手番用途に開けておく
-  v[1]=(unsigned int)mtRandom(); 
-  v[2]=0;			// reserved for PieceStand
+#ifdef FAST_INT64
+  setValue(0,(((unsigned long long)mtRandom()&0xffffffffuLL)<<32)|
+    (((unsigned long long)mtRandom()&0xffffffffuLL) & (~1))); // 下位一ビットは手番用途に開けておく
+  setValue(1,(((unsigned long long)mtRandom()&0xffffffffuLL)<<32)); // reserved for PieceStand
+#else
+  setValue(0,((unsigned int)mtRandom() & (~1))); // 下位一ビットは手番用途に開けておく
+  setValue(1,(unsigned int)mtRandom()); 
+  setValue(2,0);			// reserved for PieceStand
 #ifdef HASH_KEY_128_BIT
-  v[3]=(unsigned int)mtRandom();
+  setValue(3,(unsigned int)mtRandom());
+#endif
 #endif
 }
 

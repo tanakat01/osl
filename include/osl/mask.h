@@ -14,7 +14,7 @@ namespace osl
 #endif
 #ifdef FAST_INT64
   enum mask_t{
-    MASK_T_MAX=0x7fffffffffffffffuLL,
+    MASK_T_MAX=0xffffffffffffffffuLL,
   };
   typedef unsigned long long int mask_int_t;
 #else
