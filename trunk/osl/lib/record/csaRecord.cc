@@ -69,7 +69,7 @@ namespace osl
 	      for(unsigned int x=9,i=2;i<s.length();i+=3,x--){
 		if(s.at(i)==' ') continue;
 		Player pl=csa::charToPlayer(s.at(i));
-		Position pos=newPosition(x,y);
+		Position pos(x,y);
 		Ptype ptype=csa::strToPtype(s.substr(i+1,2));
 		state->setPiece(pl,pos,ptype);
 	      }

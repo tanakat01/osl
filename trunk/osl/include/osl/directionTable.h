@@ -4,6 +4,8 @@
 #define _DIRECTIONTABLE_H
 
 #include "osl/direction.h"
+#include "osl/carray.h"
+#include "osl/offset32.h"
 
 namespace osl
 {

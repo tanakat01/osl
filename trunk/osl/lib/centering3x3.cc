@@ -1,7 +1,7 @@
 /* centering3x3.cc
  */
 #include "osl/centering3x3.h"
-#include "osl/board.h"
+#include "osl/position.h"
 
 osl::Centering3x3::
 Table::Table()
@@ -11,7 +11,7 @@ Table::Table()
   {
     for (int x=1; x<=9; ++x)
     {
-      const Position src = newPosition(x,y);
+      const Position src = Position(x,y);
       centers[src.index()] = adjustCenterNaive(src);
     }
   }
@@ -34,7 +34,7 @@ Centering3x3::adjustCenterNaive(Position src)
 {
   const int x = adjustCenterXY(src.x());
   const int y = adjustCenterXY(src.y());
-  return newPosition(x, y);
+  return Position(x, y);
 }
 
 /* ------------------------------------------------------------------------- */

@@ -4,7 +4,6 @@
 #define _POSITIONCOMPRESSOR_H
 
 #include "osl/position.h"
-#include "osl/board.h"
 #include "osl/carray.h"
 namespace osl
 {
@@ -35,7 +34,7 @@ namespace osl
       if (index == 0)
 	return Position::STAND();
       --index;
-      return newPosition(index/9+1, index%9+1);
+      return Position(index/9+1, index%9+1);
     }
   };
 

@@ -3,7 +3,6 @@
 #include "osl/direction.h"
 #include "osl/ptype.h"
 #include "osl/piece.h"
-#include "osl/board.h"
 #include "osl/carray.h"
 
 namespace osl{

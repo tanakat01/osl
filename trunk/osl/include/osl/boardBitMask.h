@@ -3,7 +3,6 @@
 #ifndef _BOARD_BIT_MASK_H
 #define _BOARD_BIT_MASK_H
 #include "osl/position.h"
-#include "osl/board.h"
 #include "osl/carray.h"
 #include "osl/carray2d.h"
 #include <iosfwd>
@@ -39,7 +38,7 @@ namespace osl{
       clearAll();
       for(int y=1;y<=9;y++){
 	for(int x=1;x<=9;x++){
-	  Position position=newPosition(x,y);
+	  Position position(x,y);
 	  if (st.getPieceAt(position).isEmpty())
 	    setBit(positionToOffset(position));
 	}

@@ -357,7 +357,7 @@ testGetDefenseMoves()
   }
   {
     osl::MoveVector moves;
-    osl::Position lastTo = newPosition(2, 6);
+    osl::Position lastTo(2, 6);
 
     gdm.generate<WHITE>(nState, moves, lastTo);
     CPPUNIT_ASSERT(moves.size() == 25);
@@ -392,7 +392,7 @@ testGetTakeBackMoves()
   }
   {
     osl::MoveVector moves;
-    osl::Position lastTo = newPosition(2, 2);
+    osl::Position lastTo(2, 2);
 
     gdm.generate<WHITE>(nState, moves, lastTo);
     CPPUNIT_ASSERT(moves.size() == 1);

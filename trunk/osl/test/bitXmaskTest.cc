@@ -1,4 +1,3 @@
-#include "osl/board.h"
 #include "osl/bitXmask.h"
 #include <iostream>
 #include <cppunit/TestCase.h>

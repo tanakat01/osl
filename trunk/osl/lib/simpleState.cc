@@ -125,7 +125,7 @@ void osl::SimpleState::init() {
   }
   for (int y=1;y<=9;y++)
     for (int x=9;x>0;x--) {
-      setBoard(newPosition(x,y),Piece::EMPTY());
+      setBoard(Position(x,y),Piece::EMPTY());
     }
   //  promoteMask.clearAll();
   stand_mask[playerToIndex(BLACK)].clearAll();
@@ -138,38 +138,38 @@ void osl::SimpleState::init(Handicap h) {
   init();
   // Êâ
   for (int x=9;x>0;x--) {
-    setPiece(BLACK,newPosition(x,7),PAWN);
-    setPiece(WHITE,newPosition(x,3),PAWN);
+    setPiece(BLACK,Position(x,7),PAWN);
+    setPiece(WHITE,Position(x,3),PAWN);
   }
   // 
-  setPiece(BLACK,newPosition(1,9),LANCE);
-  setPiece(BLACK,newPosition(9,9),LANCE);
-  setPiece(WHITE,newPosition(1,1),LANCE);
-  setPiece(WHITE,newPosition(9,1),LANCE);
+  setPiece(BLACK,Position(1,9),LANCE);
+  setPiece(BLACK,Position(9,9),LANCE);
+  setPiece(WHITE,Position(1,1),LANCE);
+  setPiece(WHITE,Position(9,1),LANCE);
   //
-  setPiece(BLACK,newPosition(2,9),KNIGHT);
-  setPiece(BLACK,newPosition(8,9),KNIGHT);
-  setPiece(WHITE,newPosition(2,1),KNIGHT);
-  setPiece(WHITE,newPosition(8,1),KNIGHT);
+  setPiece(BLACK,Position(2,9),KNIGHT);
+  setPiece(BLACK,Position(8,9),KNIGHT);
+  setPiece(WHITE,Position(2,1),KNIGHT);
+  setPiece(WHITE,Position(8,1),KNIGHT);
   //
-  setPiece(BLACK,newPosition(3,9),SILVER);
-  setPiece(BLACK,newPosition(7,9),SILVER);
-  setPiece(WHITE,newPosition(3,1),SILVER);
-  setPiece(WHITE,newPosition(7,1),SILVER);
+  setPiece(BLACK,Position(3,9),SILVER);
+  setPiece(BLACK,Position(7,9),SILVER);
+  setPiece(WHITE,Position(3,1),SILVER);
+  setPiece(WHITE,Position(7,1),SILVER);
   //
-  setPiece(BLACK,newPosition(4,9),GOLD);
-  setPiece(BLACK,newPosition(6,9),GOLD);
-  setPiece(WHITE,newPosition(4,1),GOLD);
-  setPiece(WHITE,newPosition(6,1),GOLD);
+  setPiece(BLACK,Position(4,9),GOLD);
+  setPiece(BLACK,Position(6,9),GOLD);
+  setPiece(WHITE,Position(4,1),GOLD);
+  setPiece(WHITE,Position(6,1),GOLD);
   //
-  setPiece(BLACK,newPosition(5,9),KING);
-  setPiece(WHITE,newPosition(5,1),KING);
+  setPiece(BLACK,Position(5,9),KING);
+  setPiece(WHITE,Position(5,1),KING);
   //
-  setPiece(BLACK,newPosition(8,8),BISHOP);
-  setPiece(WHITE,newPosition(2,2),BISHOP);
+  setPiece(BLACK,Position(8,8),BISHOP);
+  setPiece(WHITE,Position(2,2),BISHOP);
   //
-  setPiece(BLACK,newPosition(2,8),ROOK);
-  setPiece(WHITE,newPosition(8,2),ROOK);
+  setPiece(BLACK,Position(2,8),ROOK);
+  setPiece(WHITE,Position(8,2),ROOK);
 }
   
 
@@ -218,7 +218,7 @@ bool osl::SimpleState::isConsistent(bool show_error) const
   {
     for (int x=9;x>=1;x--)
     {
-      const Position pos=newPosition(x,y);
+      const Position pos(x,y);
       const Piece p0=getPieceAt(pos);
       if (p0.isPiece())
       {
@@ -544,8 +544,8 @@ bool osl::operator==(const SimpleState& st1,const SimpleState& st2)
     return false;
   for (int y=1;y<=9;y++)
     for (int x=9;x>0;x--) {
-      Piece p1=st1.getPieceAt(newPosition(x,y));
-      Piece p2=st2.getPieceAt(newPosition(x,y));
+      Piece p1=st1.getPieceAt(Position(x,y));
+      Piece p2=st2.getPieceAt(Position(x,y));
       if (p1.ptypeO()!=p2.ptypeO()) return false;
     }
   return true;
@@ -557,7 +557,7 @@ std::ostream& osl::operator<<(std::ostream& os,const SimpleState& state)
   for (int y=1;y<=9;y++) {
     os << 'P' << y;  
     for (int x=9;x>0;x--) {
-      csaShow(os,state.getPieceOnBoard(newPosition(x,y)));
+      csaShow(os,state.getPieceOnBoard(Position(x,y)));
     }
     os << std::endl;
   }

@@ -27,7 +27,7 @@ strToPos(const std::string& s)
   int y=s.at(1)-'0';
   if(x==0 && y==0) 
     return Position::STAND();
-  return newPosition(x,y);
+  return Position(x,y);
 }
 
 osl::Ptype osl::record::csa::

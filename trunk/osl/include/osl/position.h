@@ -140,12 +140,6 @@ namespace osl
     }
   };
 
-  /**
-   * @obsolete
-   */
-  inline Position newPosition(int x, int y){
-    return Position(x,y);
-  }
   inline bool operator==(Position l, Position r)
   {
     return l.uintValue() == r.uintValue();
@@ -156,6 +150,17 @@ namespace osl
   }
   std::ostream& operator<<(std::ostream&, Position);
 
+
+  // どっかに持ってく
+  template<typename Xmask>
+  inline void setPos(Xmask& mask,const Position pos){
+    set(mask,pos.x());
+  }
+  
+  template<typename Xmask>
+  inline void clearPos(Xmask& mask,const Position pos){
+    clear(mask,pos.x());
+  }
   
 } // namespace osl
 

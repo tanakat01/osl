@@ -3,7 +3,6 @@
 #ifndef _LIBERTY8TABLE_H
 #define _LIBERTY8TABLE_H
 #include "osl/carray.h"
-#include "osl/board.h"
 #include "osl/ptype.h"
 #include "osl/ptypeTable.h"
 #include "osl/nearMask.h"

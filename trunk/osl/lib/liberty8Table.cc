@@ -143,11 +143,11 @@ namespace osl{
 #ifndef NDEBUG
       const Offset32 long_offset = Offset32(-1,8);
       EffectContent const_effect=Ptype_Table.getEffect(newPtypeO(BLACK,ROOK),long_offset);
-      assert(const_effect == EffectContent::ZERO());
+      assert(! const_effect.hasEffect());
 #endif
 
       assert(Ptype_Table.getEffect(newPtypeO(BLACK,PPAWN),
-				  Offset32(newPosition(7,1),newPosition(8,1)))
+				   Offset32(Position(7,1), Position(8,1)))
 	     == EffectContent::DIRECT());
     }
     for (int i=PTYPE_MAX;i>=PTYPE_PIECE_MIN;i--){

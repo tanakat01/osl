@@ -51,9 +51,9 @@ osl::PtypeProgressTable::PtypeProgressTable()
     {
       for(int x=9;x>0;x--)
       {
-	pos2Val[newPtypeO(BLACK,ptype)-PTYPEO_MIN][newPosition(x,y).index()]
+	pos2Val[newPtypeO(BLACK,ptype)-PTYPEO_MIN][Position(x,y).index()]
 	  = ptype2Val[i]*yVals[y];
-	pos2Val[newPtypeO(WHITE,ptype)-PTYPEO_MIN][newPosition(x,10-y).index()]
+	pos2Val[newPtypeO(WHITE,ptype)-PTYPEO_MIN][Position(x,10-y).index()]
 	  = ptype2Val[i]*yVals[y];
       }
     }

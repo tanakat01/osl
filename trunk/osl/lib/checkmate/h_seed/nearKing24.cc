@@ -225,7 +225,7 @@ osl::checkmate::h_seed::operator>>(std::istream& is, NearKing24& n)
   n.input_stand(is, n.defense_stand);
   int xy;
   is >> xy;
-  n.king_position = newPosition(xy/10,xy%10);
+  n.king_position = Position(xy/10,xy%10);
   for (int i=0; i<24; ++i) 
   {
     int ptypeo, effect;

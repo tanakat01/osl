@@ -4,6 +4,7 @@
 #define _DIRECTIONTRAITS_H
 
 #include "osl/direction.h"
+#include "osl/offset.h"
 
 namespace osl
 {

@@ -1,12 +1,14 @@
 #ifndef _ADD_EFFECT_TABLE_H
 #define _ADD_EFFECT_TABLE_H
+
 #include "osl/ptype.h"
-#include "osl/board.h"
+#include "osl/offset32.h"
+#include "osl/nearMask.h"
 #include "osl/carray.h"
 #include "osl/carray2d.h"
-#include "osl/nearMask.h"
 
-namespace osl{
+namespace osl
+{
   /**
    * 利きをつける手を生成するためのテーブル．
    * 

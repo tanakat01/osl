@@ -1,7 +1,6 @@
 #ifndef _SIGNATURE_EFFECT_H
 #define _SIGNATURE_EFFECT_H
 
-#include "osl/board.h"
 #include "osl/piece.h"
 #include "osl/carray.h"
 #include "osl/moveSignature.h"
@@ -20,7 +19,7 @@ namespace osl
       std::fill(signatures.begin(),signatures.end(),signature_EDGE);
       for(int y=1;y<=9;y++)
 	for(int x=1;x<=9;x++){
-	  Position pos=newPosition(x,y);
+	  Position pos(x,y);
 	  PtypeO ptypeO=getPtypeO(state.getPieceAt(pos));
 	  set(pos,Move_Signature_Table.getSignature(ptypeO));
 	}

@@ -2,7 +2,6 @@
  * centering3x3.t.cc
  */
 #include "osl/centering3x3.h"
-#include "osl/board.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

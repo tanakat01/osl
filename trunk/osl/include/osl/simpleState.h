@@ -5,7 +5,6 @@
 
 #include "osl/direction.h"
 #include "osl/directionTable.h"
-#include "osl/board.h"
 #include "osl/ptype.h"
 #include "osl/ptypeTraits.h"
 #include "osl/piece.h"
@@ -130,7 +129,7 @@ namespace osl
     
     template<Player P>
     bool isPawnMaskSet(int x) const{
-      Position pos=newPosition(x,(P==BLACK ? 2 : 1));
+      Position pos(x,(P==BLACK ? 2 : 1));
       Piece p1=getPieceAt(pos);
       Piece p2=getPieceAt(pos+DirectionTraits<D>::blackOffset());
       Piece p3=getPieceAt(pos+DirectionTraits<D>::blackOffset()*2);

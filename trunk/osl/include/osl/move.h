@@ -1,8 +1,8 @@
 #ifndef _MOVE_H
 #define _MOVE_H
-#include "osl/board.h"
 #include "osl/player.h"
 #include "osl/ptype.h"
+#include "osl/position.h"
 #include <iosfwd>
 
 /** move 関係でつかまえ所のないエラーがでるときに定義する */

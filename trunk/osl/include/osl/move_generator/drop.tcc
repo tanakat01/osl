@@ -70,7 +70,7 @@ namespace osl
       assert(hasPawn || hasLance || hasKnight || hasSilver || hasGold || hasBishop || hasRook);
       if(P==BLACK){
 	if(hasSilver || hasGold || hasBishop || hasRook){
-	  Position pos=newPosition(x,1);
+	  Position pos(x,1);
 	  Piece p=state.getPieceAt(pos);
 	  if(p==Piece::EMPTY()){
 	    if(hasRook)
@@ -84,7 +84,7 @@ namespace osl
 	  }
 	}
 	if(hasPawn || hasLance || hasSilver || hasGold || hasBishop || hasRook){
-	  Position pos=newPosition(x,2);
+	  Position pos(x,2);
 	  Piece p=state.getPieceAt(pos);
 	  if(p==Piece::EMPTY()){
 	    if(hasRook)
@@ -102,7 +102,7 @@ namespace osl
 	  }
 	}
 	for(int y=3;y<=9;y++){
-	  Position pos=newPosition(x,y);
+	  Position pos(x,y);
 	  Piece p=state.getPieceAt(pos);
 	  if(p==Piece::EMPTY()){
 	    if(hasRook)
@@ -124,7 +124,7 @@ namespace osl
       }
       else{
 	if(hasSilver || hasGold  || hasBishop || hasRook){
-	  Position pos=newPosition(x,9);
+	  Position pos(x,9);
 	  Piece p=state.getPieceAt(pos);
 	  if(p==Piece::EMPTY()){
 	    if(hasRook)
@@ -138,7 +138,7 @@ namespace osl
 	  }
 	}
 	if(hasPawn || hasLance || hasSilver || hasGold|| hasBishop || hasRook){
-	  Position pos=newPosition(x,8);
+	  Position pos(x,8);
 	  Piece p=state.getPieceAt(pos);
 	  if(p==Piece::EMPTY()){
 	    if(hasRook)
@@ -156,7 +156,7 @@ namespace osl
 	  }
 	}
 	for(int y=7;y>=1;y--){
-	  Position pos=newPosition(x,y);
+	  Position pos(x,y);
 	  Piece p=state.getPieceAt(pos);
 	  if(p==Piece::EMPTY()){
 	    if(hasRook)
