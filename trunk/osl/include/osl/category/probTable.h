@@ -17,14 +17,15 @@ namespace osl
     protected:
       CArray<int,IndexMax> prob;
       int min;
+      char filename[128];
     public:
       ProbTable();
-      virtual ~ProbTable() {}
-      explicit ProbTable(const char *home,const char *name);
+      virtual ~ProbTable();
+      ProbTable(const char *home, const char *name);
       void init(const char *filename);
       int operator[](int i) const { return prob[i]; }
       int minProb() const { return min; }
-      /** init から呼ばれる */
+      /** コンストラクタ内部で呼ぶとvirtualにする意味がないので，生成が終わってから呼ぶこと */
       virtual void interpolate();
       static size_t indexMax() { return IndexMax; }
       /** 0 を0 に保存したまま32 刻みにしようかと思ったけど保留 */
@@ -72,10 +73,21 @@ namespace osl
       }
     };
     
+    template <class ProbTable>
+    struct Interpolator : public ProbTable
+    {
+      Interpolator(const char *home, const char *name)
+	: ProbTable(home, name)
+      {
+	interpolate();
+      }
+    };
+    
   } // namespace category
 } // osl
 
 #define DEF_CATEGORY_TABLE(T,C) T C::probTable(OSL_HOME, C::getName())
+#define DEF_CATEGORY_TABLE_IP(T,C) Interpolator<T> C::probTable(OSL_HOME, C::getName())
 
 #endif /* _PROBTABLE_H */
 // ;;; Local Variables:

@@ -11,9 +11,9 @@ namespace osl
 {
   namespace category
   {
-DEF_CATEGORY_TABLE(PtypePtypeProbTable, AddSupport);
-DEF_CATEGORY_TABLE(PieceValueTable, AntiPromotion);
-DEF_CATEGORY_TABLE(PieceValueTable, AddEffectToLastEffect);
+DEF_CATEGORY_TABLE_IP(PtypePtypeProbTable, AddSupport);
+DEF_CATEGORY_TABLE_IP(PieceValueTable, AntiPromotion);
+DEF_CATEGORY_TABLE_IP(PieceValueTable, AddEffectToLastEffect);
   }
 }
 

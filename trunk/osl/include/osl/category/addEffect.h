@@ -22,21 +22,25 @@ namespace osl
      */
     struct AddEffect : public TableProbabilityCategory
     {
-      static PtypePtypeProbTable probTable;
+      static Interpolator<PtypePtype2ProbTable> probTable;
       static const char *getName() { return "AddEffect"; }
       static std::pair<bool,size_t> 
       getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
       {
 	const Player opponent = alt(env.state->getTurn());
-	const Piece highest = EffectUtil::mostValuableEffectOfMoveNotKing
-	  (opponent, *env.state, move);
-	if (highest != PIECE_EMPTY)
+	Piece highest[2]; 
+	EffectUtil::mostValuableEffectOfMoveNotKing
+	  (opponent, *env.state, move, highest);
+	if (highest[0] != PIECE_EMPTY)
 	{
-	  const bool supported 
-	    = env.state->hasEffectBy(opponent, getPosition(highest));
+	  bool supported[2];
+	  supported[0] = 
+	    env.state->hasEffectBy(opponent, getPosition(highest[0]));
+	  supported[1] = 
+	    env.state->hasEffectBy(opponent, getPosition(highest[1]));
 	  const size_t index = 
-	    probTable.getIndex(unpromote(getPtype(highest)), supported, 
-			       getPtype(move), pieceValue);
+	    probTable.getIndex(getPtype(highest[0]),  getPtype(highest[1]),
+			       supported, getPtype(move), pieceValue);
 	    return std::make_pair(true,index);
 	}
 	return std::make_pair(false,0u);
@@ -55,7 +59,7 @@ namespace osl
      */
     struct AddEffectToLastMove : public TableProbabilityCategory
     {
-      static PtypePtypeProbTable probTable;
+      static Interpolator<PtypePtypeProbTable> probTable;
       static const char *getName();
       static const int minProb() { return 381; }
       static const int pieceValueLimit;

@@ -83,6 +83,15 @@ namespace osl
 						 const SimpleState& state, Move m);
 
     /**
+     * Move m を指した後の，Player target の駒への利き(open を除く)を
+     * 調べて(KING 以外で)最も価値の高い駒を二つ返す．
+     * 無ければ PIECE_EMPTY を返す．
+     */
+    static void mostValuableEffectOfMoveNotKing(Player target, 
+						const SimpleState& state, 
+						Move m, Piece out[2]);
+
+    /**
      * forEachEffect の Player のtemplate 引数を通常の引数にしたバージョン
      * @param P 探す対象の駒の所有者
      * @param pos に利きのある駒を探す
@@ -98,6 +107,7 @@ namespace osl
     }
 
     class SelectMostValuable;
+    template <int N> class SelectMostValuableN;
   };
 
   

@@ -22,7 +22,7 @@ namespace osl
      */
     struct DirectAttackToKing8 : public StandardProbabilityCategory
     {
-      static PieceValueTable probTable;
+      static Interpolator<PieceValueTable> probTable;
       static const char *getName() { return "DirectAttackToKing8"; }
     public:
       static bool isInCategory(const CategoryEnv& env, Move move)
@@ -41,7 +41,7 @@ namespace osl
      */
     struct SlowApproach : public StandardProbabilityCategory
     {
-      static PieceValueTable probTable;
+      static Interpolator<PieceValueTable> probTable;
       static const char *getName() { return "SlowApproach"; }
 
       static bool isInCategory(const CategoryEnv& env, Move move)

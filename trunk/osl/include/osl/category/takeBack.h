@@ -19,7 +19,7 @@ namespace osl
      */
     struct TakeBack : public StandardProbabilityCategory
     {
-      static PieceValueTable probTable;
+      static Interpolator<PieceValueTable> probTable;
       static const char *getName() { return "TakeBack"; }
       static bool isEffective(const CategoryEnv& env)
       {

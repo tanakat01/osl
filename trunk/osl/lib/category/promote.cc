@@ -6,7 +6,7 @@ namespace osl
 {
   namespace category
   {
-    DEF_CATEGORY_TABLE(PieceValueTable, Promote);
+    DEF_CATEGORY_TABLE_IP(PieceValueTable, Promote);
   }
 }
 
