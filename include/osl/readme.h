@@ -17,7 +17,7 @@
  * - 指手 osl::Move
  * - 先手/後手 osl::Player
  * - 方向 osl::Direction
- * - 局面 osl::SimpleState
+ * - 局面 osl::state::SimpleState
  * 
  * 公式ページに戻る http://gps.tanaka.ecc.u-tokyo.ac.jp/osl/
  */
