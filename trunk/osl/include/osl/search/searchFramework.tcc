@@ -13,6 +13,7 @@
 #include "osl/moveLogProbSet.h"
 #include "osl/moveLogProbVector.h"
 #include "osl/effectUtil.h"
+#include "osl/applyMoveWithPath.h"
 
 /* ------------------------------------------------------------------------- */
 /*	Constructors							     */
@@ -39,6 +40,7 @@ void osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabiliti
 setState(const State& s)
 {
   state = s;
+  path = PathEncoding(s.getTurn(), history.size());
   killerMoves.clear();
 }
 
@@ -106,7 +108,7 @@ searchWithMove(const MoveLogProb& ml, Helper& helper)
 	  ::isMember(state, ml.getMove())));
 
   history.push(move);
-  ApplyMove<P>::doUndoMove(state, move, helper);
+  ApplyMoveWithPath<P>::doUndoMove(state, path, move, helper);
   history.pop();
 }
 
@@ -276,7 +278,6 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
   
   // 相手を詰ますことを考える 
   {
-    PathEncoding path(state.getTurn(), history.size()); // TODO: path 管理
     Move checkMateMove=MOVE_INVALID;
     base_t::recorder.gotoCheckMateSearch(state, checkMateMax);
     const bool win = checkmateSearcher.template isWinningState<P>
@@ -358,6 +359,11 @@ check_mate_done:
       goto move_generation_failure;
     }
   }
+  if (base_t::isWinValue(alt(P),maxVal))
+  {
+    // 詰将棋以外の負けの手は，手生成失敗かもしれない
+    goto move_generation_failure;
+  }
 register_table:
   assert(bestMove.validMove());
   assert(eval_t::isEvalValueConsistent(maxVal));
@@ -376,10 +382,10 @@ move_generation_failure:
   maxVal = state.template computeValWithTakeBack<Opponent>
     (getTo(history.lastMove())); 
 #else
-  typedef QuiescenceSearch<typename State::hash_state_t,eval_t> qsearcher_t;
-  qsearcher_t qs(state, *base_t::table);
-  maxVal = qs.template search<P>(policy.window(), 
-				 state.getEval(), getTo(history.lastMove()));
+  typedef QuiescenceSearch<typename State::hash_state_t,eval_t,checkmate_t> qsearcher_t;
+  qsearcher_t qs(path, state, *base_t::table, &checkmateSearcher);
+  maxVal = qs.template search<P>
+    (policy.window(), state.getEval(), getTo(history.lastMove()));
 #endif
   base_t::recorder.recordTerminal(maxVal, curLimit);
   if (record)

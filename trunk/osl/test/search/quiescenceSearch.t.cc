@@ -368,13 +368,13 @@ static void testIsEvalValueConsistent(string const& fileName)
   typedef QuiescenceSearch<HashEffectState,PieceEval> hash_qsearch_t;
 
   SimpleHashTable table(100000,-8,!isShortTest);
-  qsearch_t qs(state, table);
-  hash_qsearch_t hashqs(neState, table);
   PieceEval ev(state);
   for(unsigned int i=0;i<moves.size();i++)
   {
     if (i > 0)
     {
+      qsearch_t qs(state, table);
+      hash_qsearch_t hashqs(neState, table);
       const Position lastTo = getTo(moves[i-1]);
       const int val = qs.search(state.getTurn(), ev, lastTo);
       const int neval = hashqs.search(state.getTurn(), ev, lastTo);
