@@ -19,7 +19,7 @@ namespace osl{
     PKNIGHT=4,
     PSILVER=5,
     PBISHOP=6,
-    PRUKE=7,
+    PROOK=7,
     KING=8,
     GOLD=9,
     PAWN=10,
@@ -27,7 +27,7 @@ namespace osl{
     KNIGHT=12,
     SILVER=13,
     BISHOP=14,
-    RUKE=15,
+    ROOK=15,
     PTYPE_MIN=0,
     PTYPE_MAX=15,
   };
@@ -242,10 +242,10 @@ namespace osl{
   };
   
   template <>
-  struct PtypeTraits<RUKE>{
+  struct PtypeTraits<ROOK>{
     static const bool isBasic=true;
     static const bool canPromote=true;
-    static const char *name(){ return "RUKE";}
+    static const char *name(){ return "ROOK";}
     static const char *csaName(){ return "HI";}
     static const int indexMin=38;
     static const int indexLimit=40;
@@ -257,18 +257,18 @@ namespace osl{
   };
   
   template <>
-  struct PtypeTraits<PRUKE>{
+  struct PtypeTraits<PROOK>{
     static const bool isBasic=false;
     static const bool canPromote=false;
-    static const Ptype moveType=PRUKE;
-    static const char *name(){ return "PRUKE";}
+    static const Ptype moveType=PROOK;
+    static const char *name(){ return "PROOK";}
     static const char *csaName(){ return "RY";}
     static const int moveMask=
     DirectionTraits<LONG_U>::mask|DirectionTraits<LONG_L>::mask
     |DirectionTraits<LONG_R>::mask|DirectionTraits<LONG_D>::mask
     |DirectionTraits<UL>::mask|DirectionTraits<UR>::mask
     |DirectionTraits<DL>::mask|DirectionTraits<DR>::mask;
-    static const Ptype basicType=RUKE;
+    static const Ptype basicType=ROOK;
     static const int indexMin=PtypeTraits<basicType>::indexMin;
   };
   
@@ -517,7 +517,7 @@ namespace osl{
       initPtype<PKNIGHT>(); 
       initPtype<PSILVER>(); 
       initPtype<PBISHOP>(); 
-      initPtype<PRUKE>(); 
+      initPtype<PROOK>(); 
       initPtype<GOLD>(); 
       initPtype<KING>(); 
       initPtype<PAWN>(); 
@@ -525,11 +525,11 @@ namespace osl{
       initPtype<KNIGHT>(); 
       initPtype<SILVER>(); 
       initPtype<BISHOP>(); 
-      initPtype<RUKE>(); 
+      initPtype<ROOK>(); 
       memset(effectTable,0,sizeof(effectTable));
       memset(effectTableNotLongU,0,sizeof(effectTableNotLongU));
       memset(shortMoveMask,0,sizeof(shortMoveMask));
-      //    std::cout << "moveMasks[RUKE]=" << moveMasks[RUKE] << std::endl;
+      //    std::cout << "moveMasks[ROOK]=" << moveMasks[ROOK] << std::endl;
       for(int ptype=PTYPE_MIN;ptype<=PTYPE_MAX;ptype++){
 	for(int dir=DIRECTION_MIN;dir<=DIRECTION_MAX;dir++){
 	  if((moveMasks[ptype]&(1<<dir))!=0){
@@ -561,7 +561,7 @@ namespace osl{
 	  }
 	}
       }
-      //    std::cout << "moveMasks[RUKE]=" << moveMasks[RUKE] << std::endl;
+      //    std::cout << "moveMasks[ROOK]=" << moveMasks[ROOK] << std::endl;
     }
     unsigned int getShortMoveMask(Player p,PtypeO ptypeo,Direction dir) const{
       return shortMoveMask[playerToIndex(p)][static_cast<int>(dir)] &
@@ -605,7 +605,7 @@ namespace osl{
     case SILVER: return PtypePlayerTraits<SILVER,P>::canPutTo(pos);
     case GOLD: return PtypePlayerTraits<GOLD,P>::canPutTo(pos);
     case BISHOP: return PtypePlayerTraits<BISHOP,P>::canPutTo(pos);
-    case RUKE: return PtypePlayerTraits<RUKE,P>::canPutTo(pos);
+    case ROOK: return PtypePlayerTraits<ROOK,P>::canPutTo(pos);
     default: // king も含めてputできない
       return false;
     }

@@ -67,8 +67,8 @@ void effectTest::testShow(){
   std::cout << ptypeOToDirMask;
   // std::cout << "maskTable= " << std::endl;
   //  std::cout << maskTable;
-  std::cout << "Ruke Mask=0x" << std::setbase(16) << PtypeTraits<RUKE>::moveMask << std::endl;
-  std::cout << "Ruke Mask=0x" << std::setbase(16) << ptypeTable.getMoveMask(RUKE)<< std::setbase(10) << std::endl;
+  std::cout << "Ruke Mask=0x" << std::setbase(16) << PtypeTraits<ROOK>::moveMask << std::endl;
+  std::cout << "Ruke Mask=0x" << std::setbase(16) << ptypeTable.getMoveMask(ROOK)<< std::setbase(10) << std::endl;
   for(int i=PTYPEO_MIN;i<=PTYPEO_MAX;i++){
     PtypeO ptypeO=static_cast<PtypeO>(i);
     std::cout << ptypeO << ",0x" << std::setbase(16) <<
@@ -424,6 +424,32 @@ static void testFileSpeed(const std::string& fileName){
   timeMovesEffect<EagerEffectState>("EagerEffectState(effect)",reState,moves);
   //  timeMovesEffect<RotEffectState1>("RotEffectState1(effect)",rState1,moves);
 
+}
+
+  class MyAction{
+    std::vector<Piece> pieces;
+  public:
+    void doAction(NumEffectState& state,Piece p,Position pos){
+      pieces.push_back(p);
+    }
+    std::vector<Piece> getPieces() const{
+      return pieces;
+    }
+  };
+  
+void effectTest::testSortedEffect()
+{
+  NumEffectState nState(state);
+  MyAction action;
+  nState.forSortedEffect<BLACK,MyAction>( newPosition(3,7) , action);
+  std::vector<Piece> pieces=action.getPieces();
+  CPPUNIT_ASSERT( pieces.size() == 4 );
+  CPPUNIT_ASSERT( pieces[0] == nState.getPieceAt(newPosition(2,9)));
+  CPPUNIT_ASSERT( (pieces[1] == nState.getPieceAt(newPosition(3,8))&&
+		   pieces[2] == nState.getPieceAt(newPosition(4,8))) ||
+		  (pieces[1] == nState.getPieceAt(newPosition(4,8))&&
+		   pieces[2] == nState.getPieceAt(newPosition(3,8))));
+  CPPUNIT_ASSERT( pieces[3] == nState.getPieceAt(newPosition(5,9)));
 }
 
 void effectTest::testSpeed(){

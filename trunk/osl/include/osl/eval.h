@@ -1,7 +1,9 @@
 #ifndef _EVAL_H
 #define _EVAL_H
+#include <osl/player.h>
 #include <osl/ptype.h>
 #include <osl/state.h>
+#include <osl/hash.h>
 namespace osl{
   template<Player P>
   struct EvalTraits;
@@ -88,12 +90,12 @@ namespace osl{
   };
 
   template<>
-  struct PtypeEvalTraits<RUKE>{
+  struct PtypeEvalTraits<ROOK>{
     static const int val=950;
   };
 
   template<>
-  struct PtypeEvalTraits<PRUKE>{
+  struct PtypeEvalTraits<PROOK>{
     static const int val=1300;
   };
 
@@ -123,8 +125,8 @@ namespace osl{
       ptypeO2Val[KING-PTYPEO_MIN]=PtypeEvalTraits<KING>::val;
       ptypeO2Val[BISHOP-PTYPEO_MIN]=PtypeEvalTraits<BISHOP>::val;
       ptypeO2Val[PBISHOP-PTYPEO_MIN]=PtypeEvalTraits<PBISHOP>::val;
-      ptypeO2Val[RUKE-PTYPEO_MIN]=PtypeEvalTraits<RUKE>::val;
-      ptypeO2Val[PRUKE-PTYPEO_MIN]=PtypeEvalTraits<PRUKE>::val;
+      ptypeO2Val[ROOK-PTYPEO_MIN]=PtypeEvalTraits<ROOK>::val;
+      ptypeO2Val[PROOK-PTYPEO_MIN]=PtypeEvalTraits<PROOK>::val;
       for(int i=PTYPE_MIN;i<=PTYPE_MAX;i++){
 	Ptype ptype=static_cast<Ptype>(i);
 	ptypeO2Val[newPtypeO(WHITE,ptype)-PTYPEO_MIN]=
@@ -139,6 +141,30 @@ namespace osl{
     }
   };
   extern const PtypeEvalTable ptypeEvalTable;
+
+  class
+  SortedPieces{
+    Piece pieces[40];
+    int index;
+  public:
+    typedef Piece* iterator;
+    typedef const Piece* const_iterator;
+
+    SortedPieces():index(0){}
+
+    void add(Piece piece){
+      pieces[index++]=piece;
+      assert(index<=40);
+    }
+
+    Piece* begin(){
+      return &pieces[0];
+    }
+
+    Piece* end(){
+      return &pieces[index];
+    }
+  };
 
   // 駒の価値ベースの評価関数
   // 必ず偶数
@@ -166,6 +192,15 @@ namespace osl{
       val=ret;
     }
     int getVal() const{ return val; }
+    //基本は価値の小さい順に調べる
+    // 順番に関して，PROMOTE の有無は考えていない
+    // 駒が味方の駒を飛び越える手も考える
+    template<Player P>
+    int getValWithMove(State const& state,Move move) const{
+      
+      return 0;
+    }
+
     void addVal(int d) { val+=d; }
     // 駒の増減はなし
     // しかし，promote時は有効
@@ -259,11 +294,11 @@ namespace osl{
   };
   //
   template<>
-  struct PtypeProgressTraits<RUKE>{
+  struct PtypeProgressTraits<ROOK>{
     static const int val=10;
   };
   template<>
-  struct PtypeProgressTraits<PRUKE>{
+  struct PtypeProgressTraits<PROOK>{
     static const int val=10;
   };
   //
@@ -291,8 +326,8 @@ namespace osl{
       ptype2Val[KING]=PtypeProgressTraits<KING>::val;
       ptype2Val[BISHOP]=PtypeProgressTraits<BISHOP>::val;
       ptype2Val[PBISHOP]=PtypeProgressTraits<PBISHOP>::val;
-      ptype2Val[RUKE]=PtypeProgressTraits<RUKE>::val;
-      ptype2Val[PRUKE]=PtypeProgressTraits<PRUKE>::val;
+      ptype2Val[ROOK]=PtypeProgressTraits<ROOK>::val;
+      ptype2Val[PROOK]=PtypeProgressTraits<PROOK>::val;
       for(int i=PTYPE_MIN;i<=PTYPE_MAX;i++){
 	Ptype ptype=static_cast<Ptype>(i);
 	for(int y=1;y<10;y++){
@@ -367,7 +402,11 @@ namespace osl{
     int getVal() const{
       return ev.getVal();
     }
+    template<Player P>
+    int getValWithMove(Move move) const{
+      return ev.template getValWithMove<P>(*this,move);
+    }
   };
-  
+  typedef EvalState<SimpleHashState,PieceEval<SimpleHashState> > SimpleEvalState;
 }
 #endif // _EVAL_H
