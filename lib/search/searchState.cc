@@ -10,7 +10,7 @@ osl::search::
 SearchStateCore::SearchStateCore(const NumEffectState& s,
 				 checkmate_t& c)
   : current_state(s), checkmate_searcher(c), current_path(s.getTurn()),
-    stop_flag(Alarm::UNAVAILABLE)
+    root_depth(0), stop_flag(Alarm::UNAVAILABLE)
 {
   setState(s, 0);
 }
@@ -49,11 +49,13 @@ SearchStateCore::setState(const NumEffectState& s,
     current_state = s;
   current_path = PathEncoding(s.getTurn(), move_history.size());
   killer_moves.clear();
+  bigram_killers.clear();
   repetition_counter.clear();
   const HashKey key = HashKey::calcHash(s);
   repetition_counter.push(key, s);
   move_history.clear();
   record_stack.clear();
+  root_depth = 0;
   if (parent_record)
     record_stack.push(parent_record);
 }
@@ -63,6 +65,7 @@ SearchStateCore::setHistory(const MoveStack& h)
 {
   move_history = h;
   current_path = PathEncoding(current_path.turn(), h.size());
+  root_depth = history().size();
 }
 
 bool osl::search::
@@ -85,7 +88,7 @@ SearchStateCore::abort(Move best_move) const
 
 osl::search::
 SearchState::SearchState(const NumEffectState& s, checkmate_t& c)
-  : SearchStateCore(s, c), root_depth(0), root_limit(0), cur_limit(0)
+  : SearchStateCore(s, c), root_limit(0), cur_limit(0)
 {
 }
 
@@ -98,7 +101,7 @@ void osl::search::
 SearchState::setState(const NumEffectState& s, SimpleHashRecord **parent_record)
 {
   SearchStateCore::setState(s, parent_record);
-  root_depth = root_limit = cur_limit = 0;
+  root_limit = cur_limit = 0;
 }
 
 bool osl::search::

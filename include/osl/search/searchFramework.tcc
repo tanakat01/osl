@@ -262,8 +262,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
       assert(checkmate_move.isValid());
       max_val= base_t::winByCheckmate(P);
       base_t::recordWinByCheckmate(P, record, checkmate_move);
-      const MoveLogProb best_move = MoveLogProb(checkmate_move,100);
-      killer_moves.setMove(curDepth(), best_move, Probabilities_t::KillerMove);
+      setKillerMove(checkmate_move);
       return max_val;
     }
 #endif
@@ -313,25 +312,19 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   }
 
   // killer move を試す
-  if ((! is_king_in_check)
+  if ((! is_king_in_check)	// TODO: はずす
       && (curLimit() >= Probabilities_t::KillerMove))
   {
-    MoveLogProbVector moves;
     // killer move
-    MoveLogProb killer_move = killer_moves[curDepth()];
-    if (killer_move.validMove())
+    MoveLogProbVector moves;
+    MoveVector killer_moves;
+    getKillerMoves(killer_moves);
+    for (MoveVector::const_iterator p=killer_moves.begin(); 
+	 p!=killer_moves.end(); ++p)
     {
-      assert(killer_move.getMove().player() == state().getTurn());
-      assert(killer_move.getMove().player() == P);
-      assert(killer_move.getLogProb() >= Probabilities_t::KillerMove);
-      if (Policy::isBestMoveExtension 
-	  && (! base_t::isWinValue(alt(P),max_val)))
-	killer_move.setLogProbAtMost(Probabilities_t::ReSearch);
-      if (ValidMove::isValid(state(), killer_move.getMove())
-	  && (curLimit()>=killer_move.getLogProb()))
-      {
-	moves.push_back(killer_move);
-      }
+      assert(p->player() == state().getTurn());
+      assert(p->player() == P);
+      moves.push_back(MoveLogProb(*p, Probabilities_t::KillerMove));
     }
     // QuiescenceSearch のbest move
     if (record->qrecord.bestMove().isNormal())
@@ -398,8 +391,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
       assert(checkmate_move.isValid());
       max_val= base_t::winByCheckmate(P);
       base_t::recordWinByCheckmate(P, record, checkmate_move);
-      const MoveLogProb best_move(checkmate_move,100);
-      killer_moves.setMove(curDepth(), best_move, Probabilities_t::KillerMove);
+      setKillerMove(checkmate_move);
       return max_val;
     }
   }
@@ -500,13 +492,12 @@ register_table:
     // 
     // TODO: 直前の着手が(やけくそ)王手の連続だった場合
     // 必死ではなくて詰扱いの方が良い可能性はある
+    // 逆に，まともな王手だったら取り合いを呼んだ方が良い
     max_val = brinkmatePenalty(P, curLimit());
   }
   else
   {
-    if (! best_move.getMove().isPass())
-      killer_moves.setMove(curDepth(), best_move.moveLogProb(),
-			   Probabilities_t::KillerMove);
+    setKillerMove(best_move.getMove());
   }
   if (record_memorize)
     policy.recordToTable(P, record_memorize, curLimit(), best_move, max_val);
@@ -516,8 +507,8 @@ move_generation_failure:
   // limit が 100 未満だった場合と，以上だったが move generator が limit 以下の手を生成できなかった場合ここに来る
   if (record->threatmate.maybeThreatmate())
   {
-    // 詰めろがかかっているのに手生成失敗 -> 必死と同じ扱い
-    max_val = brinkmatePenalty(P, curLimit());
+    // 詰めろがかかっているのに手生成失敗 -> 詰めろかなあ
+    max_val = FixedEval::threatmatePenalty(P) + eval.value();
   }
   else
   {
