@@ -42,9 +42,7 @@ namespace osl
 	  else
 	  {
 	    TwinList::const_iterator p = guide->twins.find(path);
-	    if ((p != guide->twins.end()) // LoopDetection
-		&& (p->move.isLoopDetection(path)
-		    || p->move.record->isVisited))
+	    if (p != guide->twins.end()) // LoopDetection
 	    {
 	      nextGuide = p->move.record;
 	      check_assert(nextGuide);
@@ -74,18 +72,11 @@ namespace osl
 	  }
 	  else if (! guide->twins.empty())
 	  {
-	    for (TwinList::const_iterator p=guide->twins.begin();
-		 p!=guide->twins.end(); ++p)
-	    {
-	      if (p->move.isLoopDetection(path) || p->move.record->isVisited)
-	      {
-		path = p->path;
-		bestMove = p->move.move;
-		nextGuide = p->move.record;
-		check_assert(nextGuide);
-		break;
-	      }
-	    }
+	    TwinList::const_iterator p=guide->twins.begin();
+	    path = p->path;
+	    bestMove = p->move.move;
+	    nextGuide = p->move.record;
+	    check_assert(nextGuide);
 	  }
 	  check_assert((isCheckmateFail(guide->proofDisProof)
 			&& guide->hasBestMove() 
@@ -117,6 +108,15 @@ namespace osl
       DisproofOracleAttack(const CheckHashRecord *g, const PathEncoding& p)
 	: guide(g), path(p)
       {
+	if (guide && 
+	    (! (isCheckmateFail(guide->proofDisProof)
+		|| guide->isVisited
+		|| guide->isLoopDetection(path))))
+	{
+	  // TODO: ここに来るのは LoopDetection に失敗した時だけなので
+	  // 事前に効率的に判定したい
+	  guide = 0;
+	}
 	check_assert((!guide) 
 		     || isCheckmateFail(guide->proofDisProof)
 		     || guide->isVisited

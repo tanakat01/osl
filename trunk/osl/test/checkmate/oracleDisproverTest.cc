@@ -258,6 +258,8 @@ static bool isNoCheckMate(const char *org, const char *similar)
   CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT(isCheckmateFail(record->proofDisProof)
 		 || record->isLoopDetection(path));
+  CheckTableAnalyzer analyzer;
+  CPPUNIT_ASSERT(analyzer.proofTreeSize(record, path, false));
 
   SimpleState state2=CsaString(similar).getInitialState();
   HashEffectState hState2(state2);
@@ -268,6 +270,7 @@ static bool isNoCheckMate(const char *org, const char *similar)
     CheckTableAnalyzer analyzer;
     std::ofstream os("oracleDisproverTest.log");
     analyzer.showProofTree(record,path,false,os);
+    // analyzer.showTree(record,os,100,true,true);
 
     CheckMateRecorder::DepthTracer::maxVerboseLogDepth = 20;
     OracleDisprover<HashEffectState,CheckHashTable> disprover(table);
