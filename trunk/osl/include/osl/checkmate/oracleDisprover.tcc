@@ -282,7 +282,7 @@ examine_moves:
   }
   bestResultInSolved = betterForAttack(bestResultInSolved, 
 				       record->bestResultInSolved);
-  check_assert(isCheckmateFail(record->bestResultInSolved));
+  check_assert(isCheckmateFail(bestResultInSolved));
   if (bestResultInSolved == LoopDetection)
     record->setLoopDetection(path);
   else
@@ -406,8 +406,10 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
   {
     CheckMateRecorder::setLeaveReason("oracle not found");
     CheckMateRecorder::stream() << escapeMove << " " << path << " " << oracle.path << "\n";
+#if 0
     oracle.guide->dump(0);
     record->dump(0);
+#endif
     return;
   }
 

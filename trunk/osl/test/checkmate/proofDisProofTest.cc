@@ -18,16 +18,17 @@ CPPUNIT_TEST_SUITE_REGISTRATION(proofDisProofTest);
 
 void proofDisProofTest::testOrder()
 {
-  CPPUNIT_ASSERT(isBetterForAttack(LoopDetection, NoCheckMate));
-  CPPUNIT_ASSERT(isBetterForAttack(PawnCheckMate, LoopDetection));
-  CPPUNIT_ASSERT(isBetterForAttack(CheckUnknown, PawnCheckMate));
+  CPPUNIT_ASSERT(isBetterForAttack(PawnCheckMate, NoCheckMate));
+  CPPUNIT_ASSERT(isBetterForAttack(LoopDetection, PawnCheckMate));
+  CPPUNIT_ASSERT(isBetterForAttack(CheckUnknown, LoopDetection));
   CPPUNIT_ASSERT(isBetterForAttack(NoEscape, CheckUnknown));
   // (1) 下の(2)との両立が難しいのでアルゴリズムで対処する
+  // SafeMoveFilter 導入したので大丈夫のはず?
   // CPPUNIT_ASSERT(isBetterForAttack(CheckMate, NoEscape));
 
-  CPPUNIT_ASSERT(isBetterForDefense(NoCheckMate, LoopDetection));
-  CPPUNIT_ASSERT(isBetterForDefense(LoopDetection, PawnCheckMate));
-  CPPUNIT_ASSERT(isBetterForDefense(PawnCheckMate, CheckUnknown));
+  CPPUNIT_ASSERT(isBetterForDefense(NoCheckMate, PawnCheckMate));
+  CPPUNIT_ASSERT(isBetterForDefense(PawnCheckMate, LoopDetection));
+  CPPUNIT_ASSERT(isBetterForDefense(LoopDetection, CheckUnknown));
   CPPUNIT_ASSERT(isBetterForDefense(CheckUnknown, CheckMate));
   // (2) NoEscape の手はルール上指せないので CheckMate の方が好ましいとしておく
   CPPUNIT_ASSERT(isBetterForDefense(CheckMate, NoEscape));

@@ -114,7 +114,7 @@ TreeTraverser::traverseOrNodeList(const CheckHashRecord *record,
 
     PathEncoding newPath = path;
     newPath.pushMove(p->move);
-    checkAnalyzeStack.push_back(CheckStackEntry(&*p, "OR", p->record, newPath));
+    checkAnalyzeStack.push_back(CheckStackEntry(&*p, "OR ", p->record, newPath));
     traverseOrNode(p->move, p->record, newPath);
     checkAnalyzeStack.pop_back();
     writer.decDepth();

@@ -48,7 +48,7 @@ selectBestAttackMove(const PathEncoding& path,
 			       bestResultInSolved, bestChild);
     if (! bestChild)
     {
-      if ((bestResultInSolved == PawnCheckMate)
+      if ((this->bestResultInSolved == PawnCheckMate)
 	  && (! filter.isTarget(MoveFlags::NoPromote)))
       {
 	filter.addTarget(MoveFlags::NoPromote);

@@ -312,8 +312,10 @@ void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
   else
     proofDisProof=searcher.hasCheckmateMoveSlow(hState,path,100000,checkMove);
 
-  if (! isFinal(proofDisProof))
-    std::cout << "proof=" <<getProof(proofDisProof)
+  if (isFinal(proofDisProof))
+    std::cerr << " | ";
+  else 
+    std::cerr << "proof=" <<getProof(proofDisProof)
 	      << ", disProof=" << getDisProof(proofDisProof) << " ";
   if (isFinal(proofDisProof))
   {
@@ -324,16 +326,16 @@ void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
       CPPUNIT_ASSERT(isCheckmateSuccess(proofDisProof));
       if ((! moves.empty()) && (checkMove!=moves[0]))
       {
-	std::cout << "different solution in " << fileName << "\n";
+	std::cerr << "different solution in " << fileName << "\n";
 #if 0
-	std::cout << "checkMove=" << checkMove << ",correct answer=" << moves[0] << std::endl;
-	std::cout << state;
+	std::cerr << "checkMove=" << checkMove << ",correct answer=" << moves[0] << std::endl;
+	std::cerr << state;
 #endif
       }
       const CheckHashRecord *record = table.find(hState.getHash());
       const size_t proofSize = analyzer.proofTreeSize(record, path, ! isDefense);
       if (!isShortTest)
-	std::cout << proofSize << "\n";
+	std::cerr << proofSize << "\n";
     }
     else
     {
@@ -342,7 +344,7 @@ void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
       const CheckHashRecord *record = table.find(hState.getHash());
       const size_t proofSize = analyzer.proofTreeSize(record, path, isDefense);
       if (!isShortTest)
-	std::cout << proofSize << "\n";
+	std::cerr << proofSize << "\n";
     }
   }
 }
@@ -363,11 +365,11 @@ void CheckmateSearcherTest<Searcher>::testFilesCheck()
   int i=0;
   int count=400;
   if (isShortTest)
-      count=40;
+    count=40;
   std::string fileName;
   while((ifs >> fileName) && (++i<count)) {
     if(fileName == "") 
-	break;
+      break;
     if (! isShortTest)
       std::cerr << "testFilesCheck: " << fileName << " ";
     testFile<true,false>("../data/kisenCheckProblems/" + fileName);

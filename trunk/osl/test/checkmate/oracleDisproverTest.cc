@@ -77,7 +77,7 @@ void OracleDisproverTest::testDistance()
   CheckHashTable& table = checker.getTableBlack();
   OracleDisprover<HashEffectState,CheckHashTable> disprover(table);
   const CheckHashRecord *record = table.find(hState.getHash());
-  DisproofOracleAttack<BLACK> oracle(record, path);
+  DisproofOracleAttack<BLACK> oracle(record);
 
   const int distanceSimilar = 30;
   const PathEncoding pathSimilar(BLACK, distanceSimilar);
@@ -118,7 +118,7 @@ void OracleDisproverTest::testAdjustMove()
   CPPUNIT_ASSERT(! lose);
   const CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT(record);
-  DisproofOracleDefense<BLACK> oracle(record,path);
+  DisproofOracleDefense<BLACK> oracle(record);
 
   // 取る駒が違っても詰まない
   SimpleState state2=CsaString(
@@ -169,7 +169,7 @@ void OracleDisproverTest::testCheck()
   CPPUNIT_ASSERT(! lose);
   const CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT(record);
-  DisproofOracleDefense<BLACK> oracle(record,path);
+  DisproofOracleDefense<BLACK> oracle(record);
 
   // 取る駒が違っても詰まない
   SimpleState state2=CsaString(
@@ -217,7 +217,7 @@ void OracleDisproverTest::testNoCheck()
   CPPUNIT_ASSERT(! lose);
   const CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT(record);
-  DisproofOracleDefense<BLACK> oracle(record,path);
+  DisproofOracleDefense<BLACK> oracle(record);
 
   SimpleState state2=CsaString(
     "P1 *  *  *  *  *  *  * -OU * \n"
@@ -550,7 +550,7 @@ void OracleDisproverTest::testPawnCheckMateLose()
   CPPUNIT_ASSERT(! lose);
   const CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT(record);
-  DisproofOracleDefense<BLACK> oracle(record,path);
+  DisproofOracleDefense<BLACK> oracle(record);
 
   SimpleState state2=CsaString(
     "P1 *  *  *  *  *  * -KY * -KY\n"

@@ -22,7 +22,7 @@
 /** 証明のシミュレーションを有効に */
 #define PROOF_SIMULATION
 /** 反証のシミュレーションを有効に */
-// #define DISPROOF_SIMULATION
+#define DISPROOF_SIMULATION
 
 /** root で未展開のままだったら打切る閾値 */
 #define ROOT_NOEXPAND_TOL 100u
@@ -205,6 +205,8 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 #endif      
     if (isFinal(record->proofDisProof))
       return;
+    if (record->isLoopDetection(path))
+      return;
     record->proofSimulation = 0;
   }
 #endif
@@ -223,6 +225,8 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     ratio.add(isFinal(record->proofDisProof));
 #endif      
     if (isFinal(record->proofDisProof))
+      return;
+    if (record->isLoopDetection(path))
       return;
     record->disproofSimulation = 0;
   }
@@ -738,11 +742,14 @@ hasEscapeMove(State& s, const PathEncoding& rootPath,
     CheckMateRecorder::setNextMove(0);
     defense<P>(ROOT_PROOF_TOL, ROOT_DISPROOF_TOL, record->parent, record);
     record->isVisited = false;
-    if (record->isLoopDetection(path))
-      return LoopDetection;
     proofNumber=getProof(record->proofDisProof);
     disProofNumber=getDisProof(record->proofDisProof);
     check_assert(!(proofNumber==0 && disProofNumber==0));
+    if (record->isLoopDetection(path))
+    {
+      clearNodeCount();
+      return LoopDetection;
+    }
     if (isFinal(record->proofDisProof) 
 	|| exceedNodeCount(proofNumber)
 	|| exceedRootTolerance(proofNumber, disProofNumber, continuousNoExpandLoop))

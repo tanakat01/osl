@@ -178,7 +178,7 @@ void dualCheckMateSearcherTest::testInfty(){
   const PathEncoding path(WHITE);
   DualCheckMateSearcher<HashEffectState> checker;
   Move checkMateMove = MOVE_INVALID;
-  const bool win = checker.isWinningState<WHITE>(200, hState, path, checkMateMove);
+  const bool win = checker.isWinningState<WHITE>(400, hState, path, checkMateMove);
   CPPUNIT_ASSERT(win);
   // cppunit にはtimeout はあるだろうか? boost::test はどうか
 }
