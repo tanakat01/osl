@@ -1,7 +1,7 @@
 /* moveSorter.cc
  */
 #include "osl/moveSorter.h"
-
+#include <iostream>
 namespace osl
 {
   // explicit template instantiation
@@ -40,6 +40,18 @@ namespace osl
   void MtdfMoveSorter<P>::clear()
   {
     base_t::clear();
+  }
+
+  template<Player P>
+  void MtdfMoveSorter<P>::dump(size_t showElements) const
+  {
+    if (showElements == 0)
+      showElements = size();
+    size_t i=0;
+    for (typename base_t::const_iterator p=begin(); i<showElements; ++p, ++i)
+    {
+      std::cerr << i << "\t" << p->first << "\t" << p->second << "\n";
+    }
   }
   
 } // namespace osl

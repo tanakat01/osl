@@ -46,29 +46,39 @@ OBJS = 	generateOpenMoves.o generateAddEffectMoves.o generateDropMoves.o \
 	generatePieceMoves.o \
 	generateCaptureMoves.o generateAddEffectMovesWithoutEffect.o\
 	addEffectTable.o doUndoMoveLock.o \
-	ptype.o position.o player.o board.o bitXmask.o piece.o record.o csa.o \
-	csaString.o move.o direction.o  positionCompressor.o pieceMask.o \
+	ptype.o position.o player.o board.o bitXmask.o piece.o \
+	move.o direction.o  positionCompressor.o pieceMask.o \
 	effect.o effectPass.o numBitmapEffect.o kanjiPrint.o moveSorter.o \
-	rotBitmapEffect.o xmmEffect.o hash.o openingBook.o pieceEval.o \
-	progress.o checkTableAnalyzer.o \
-	moveLogProb.o mtdfRecorder.o bitSimpleState.o evalHashEffectState.o \
-	simpleHashTable.o kisen.o moveStack.o \
+	rotBitmapEffect.o xmmEffect.o hash.o pieceEval.o \
+	progress.o \
+	moveLogProb.o bitSimpleState.o evalHashEffectState.o \
+	moveStack.o \
 	numEffectState.o hashEffectState.o \
-	moveVector.o moveLogProbVector.o killerMoveTable.o \
+	moveVector.o moveLogProbVector.o \
 	piecePairEval.o pairEvalHashEffectState.o \
-	simpleCheckHashTable.o arrayCheckHashTable.o\
-	simpleBoard.o moveSignature.o\
-	 compositEvalHashEffectState.o\
-	limitToCheckCount.o checkmateSearcher.o checkMateRecorder.o \
-	checkHashRecord.o checkMoveGenerator.o oraclePool.o oracleProver.o \
-	dualCheckMateSearcher.o pieceStand.o \
-	tableAnalyzer.o quiescenceSearch.o \
-	pieceVector.o proofDisProof.o \
+	simpleBoard.o moveSignature.o \
+	compositEvalHashEffectState.o \
+	pieceStand.o \
+	pieceVector.o \
 	boardBitMask.o effectUtil.o \
 	signatureEffect.o \
+	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
+	$(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
+	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
 	$(patsubst %.o,ppair/%.o,$(PPAIR_OBJS)) \
 	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS)) \
 	$(patsubst %.o,stat/%.o,$(STAT_OBJS))
+
+RECORD_OBJS = record.o csa.o csaString.o kisen.o openingBook.o 
+SEARCH_OBJS = killerMoveTable.o searchRecorder.o \
+	limitToCheckCount.o simpleHashTable.o  \
+	tableAnalyzer.o quiescenceSearch.o 
+CHECKMATE_OBJS = \
+	simpleCheckHashTable.o arrayCheckHashTable.o \
+	checkmateSearcher.o checkMateRecorder.o \
+	checkHashRecord.o checkMoveGenerator.o oraclePool.o oracleProver.o \
+	dualCheckMateSearcher.o proofDisProof.o \
+	checkTableAnalyzer.o 
 PPAIR_OBJS = probability.o table.o pairDifference.o activity.o \
 	discriminationInstance.o siblingUtil.o
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \

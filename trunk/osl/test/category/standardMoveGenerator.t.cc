@@ -8,8 +8,8 @@
 #include "osl/moveStack.h"
 #include "osl/moveLogProbSet.h"
 #include "osl/pieceEval.h"
-#include "osl/record.h"
-#include "osl/csa.h"
+#include "osl/record/record.h"
+#include "osl/record/csa.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <boost/scoped_array.hpp>

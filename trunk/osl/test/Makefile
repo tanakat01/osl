@@ -42,28 +42,34 @@ BOARD_OBJS = generateAllMovesTest.o generateAddEffectMovesTest.o \
 	generateAddEffectMovesWithoutEffectTest.o \
 	generateEscapeMovesTest.o boardTest.o ptypeTest.o \
 	moveSorterTest.o playerTest.o pieceTest.o \
-	mtdfRecorderTest.o simpleHashTableTest.o tableUtilTest.o \
 	kanjiPrintTest.o fixedCapacityVectorTest.o compositEvalTest.o  \
 	generateCaptureMovesTest.o piecePairEvalTest.o \
 	evalTest.o pieceEval.t.o bitSimpleStateTest.o bitXmaskTest.o hashTest.o \
-	csaTest.o directionTest.o effectTest.o fixedProbabilityMovesTest.o \
-	kisenTest.o recordTest.o carray2dTest.o moveMapTest.o pieceStandTest.o \
+	directionTest.o effectTest.o fixedProbabilityMovesTest.o \
+	carray2dTest.o moveMapTest.o pieceStandTest.o \
 	boardBitMaskTest.o progress.t.o \
-	ptypeListTest.o moveStackTest.o effectUtil.t.o moveSignatureTest.o
-SEARCH_OBJS = mtdfTest.o proofDisProofTest.o dualCheckMateSearcherTest.o \
+	ptypeListTest.o moveStackTest.o effectUtil.t.o moveSignatureTest.o \
+	$(patsubst %.o,record/%.o,$(RECORD_OBJS))
+RECORD_OBJS = csaTest.o kisenTest.o recordTest.o 
+SEARCH_OBJS = mtdfTest.o \
+	mtdfRecorderTest.o simpleHashTableTest.o tableUtilTest.o \
 	mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \
-	mtdfCaptureCheckIDTest.o \
-	mtdfdebug.o \
-	checkHashRecordTest.o oracleProverTest.o arrayCheckHashTableTest.o \
-	checkmateSearcherTest.o quiescenceSearch.t.o
+	mtdfCaptureCheckIDTest.o mtdfdebug.o quiescenceSearch.t.o
 # mtdfCaptureCheckTest.o mtdfCaptureCheckTableTest.o 
-PPAIR_OBJS = $(patsubst %.o,ppair/%.o,$(PLAIN_PPAIR_OBJS))
-PLAIN_PPAIR_OBJS = pairDifferenceTest.o
-CATEGORY_OBJS = $(patsubst %.o,category/%.o,$(PLAIN_CATEGORY_OBJS))
-PLAIN_CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
+CHECKMATE_OBJS = dualCheckMateSearcherTest.o proofDisProofTest.o \
+	checkHashRecordTest.o oracleProverTest.o arrayCheckHashTableTest.o \
+	checkmateSearcherTest.o 
+PPAIR_OBJS = pairDifferenceTest.o
+CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
 	standardMoveGenerator.t.o
 
-OBJS = testAll.o $(BOARD_OBJS) $(SEARCH_OBJS) $(PPAIR_OBJS) $(CATEGORY_OBJS)
+# qualified objects
+Q_SEARCH_OBJS = $(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
+	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS))
+Q_PPAIR_OBJS = $(patsubst %.o,ppair/%.o,$(PPAIR_OBJS))
+Q_CATEGORY_OBJS = $(patsubst %.o,category/%.o,$(CATEGORY_OBJS))
+
+OBJS = testAll.o $(BOARD_OBJS) $(Q_SEARCH_OBJS) $(Q_PPAIR_OBJS) $(Q_CATEGORY_OBJS)
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
 mt%Test: mt%Test.o $(OSL_LIB_DIR)/libosl.a testOne.o mtdfdebug.o
@@ -86,12 +92,12 @@ testAll: $(OBJS) $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(LDFLAGS) -o $@ $(OBJS) $(LOADLIBES) 
 testBoard: $(BOARD_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(LDFLAGS) -o $@ $(BOARD_OBJS) testAll.o  $(LOADLIBES) 
-testSearch: $(SEARCH_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
-	$(CXX) $(LDFLAGS) -o $@ $(SEARCH_OBJS) testAll.o $(LOADLIBES) 
-testPPair: $(PPAIR_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
-	$(CXX) $(LDFLAGS) -o $@ $(PPAIR_OBJS) testAll.o $(LOADLIBES) 
-testCategory: $(CATEGORY_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
-	$(CXX) $(LDFLAGS) -o $@ $(CATEGORY_OBJS) testAll.o $(LOADLIBES) 
+testSearch: $(Q_SEARCH_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(LDFLAGS) -o $@ $(Q_SEARCH_OBJS) testAll.o $(LOADLIBES) 
+testPPair: $(Q_PPAIR_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(LDFLAGS) -o $@ $(Q_PPAIR_OBJS) testAll.o $(LOADLIBES) 
+testCategory: $(Q_CATEGORY_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(LDFLAGS) -o $@ $(Q_CATEGORY_OBJS) testAll.o $(LOADLIBES) 
 
 clean: 
 	-rm -f core *.o $(OBJS) $(PROGNAME) nohup.out

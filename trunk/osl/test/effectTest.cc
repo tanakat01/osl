@@ -1,7 +1,7 @@
 #include "osl/applyMove.h"
-#include "osl/record.h"
-#include "osl/csa.h"
-#include "osl/csaString.h"
+#include "osl/record/record.h"
+#include "osl/record/csa.h"
+#include "osl/record/csaString.h"
 #if 0
 #  include "osl/numEffectState.h"
 typedef osl::NumEffectState state_t;

@@ -1,5 +1,5 @@
 #include "osl/category/kingEscape.h"
-#include "osl/csaString.h"
+#include "osl/record/csaString.h"
 #include "osl/numEffectState.h"
 #include "osl/moveLogProbVector.h"
 #include "osl/category/categoryUtil.h"
@@ -49,7 +49,7 @@ void KingEscapeTest::testBug030926()
   MoveLogProbVector moves;
   CategoryEnv env(&state, 213, 0);
   CategoryUtil<KingEscape>::generate(env, moves);
-  std::cerr << moves << "\n";
+  CPPUNIT_ASSERT(moves.size() >= 2);
 }
 
 int countEscapeMoves(const char *str)

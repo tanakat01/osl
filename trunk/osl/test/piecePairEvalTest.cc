@@ -3,9 +3,9 @@
 #include "recursiveDoUndoMove.h"
 #define PIECE_PAIR_EXTRA_DEBUG
 #include "osl/piecePairEval.h"
-#include "osl/csaString.h"
 #include "osl/pairEvalHashEffectState.h"
-#include "osl/csa.h"
+#include "osl/record/csaString.h"
+#include "osl/record/csa.h"
 #include "osl/doUndoMoveLock.h"
 #include "osl/doUndoMoveLock.tcc"
 #include "osl/eval.tcc"

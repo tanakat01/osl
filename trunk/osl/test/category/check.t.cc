@@ -1,6 +1,6 @@
 #include "osl/category/check.h"
 #include "osl/category/categoryUtil.h"
-#include "osl/csaString.h"
+#include "osl/record/csaString.h"
 #include "osl/numEffectState.h"
 #include "osl/moveLogProbVector.h"
 #include <cppunit/TestCase.h>
