@@ -11,9 +11,10 @@ namespace osl
     int logProb;
   public:
     MoveLogProb(Move m,int l) :move(m),logProb(l){}
-    MoveLogProb(){}
+    MoveLogProb() : logProb(0) {}
     Move getMove()const{ return move; }
     int getLogProb()const{ return logProb; }
+    bool validMove() const { return logProb > 0; }
   };
   std::ostream& operator<<(std::ostream& os,MoveLogProb const& moveLogProb);
   bool operator==(MoveLogProb const& lhs,MoveLogProb const& rhs);
