@@ -4,11 +4,12 @@
 #define _SEARCHWINDOW_H
 
 #include "osl/search/simpleHashRecord.h"
+#include "osl/eval/evalTraits.h"
 namespace osl
 {
   namespace search
   {
-    enum TableHit { NO_HIT, LOWER_HIT, UPPER_HIT };
+    enum TableHit { NO_HIT=0, LOWER_HIT, UPPER_HIT };
     struct AlphaBetaWindow
     {
       int alpha_value, beta_value;
@@ -25,6 +26,11 @@ namespace osl
       {
 	return AlphaBetaWindow(beta(), alpha());
       }
+      bool isConsistent(Player P) const
+      {
+	return eval::notLessThan(P, beta(), alpha());
+      }
+      void dump() const;
     };
 
     template <Player P, class EvalBase>
@@ -80,6 +86,8 @@ namespace osl
       int& beta()  { return value; }
       int alpha() const { return value; }
       int beta()  const { return value; }
+      bool isConsistent(Player) const { return true; }
+      void dump() const;
     };
 
     template <Player P, class EvalBase, bool best_move_extension>

@@ -18,6 +18,9 @@
 #include "osl/container/moveLogProbVector.h"
 #include "osl/effect_util/effectUtil.h"
 #include <iostream>
+
+#define search_assert(x, m) assert((x) || abort(m))
+
 /* ------------------------------------------------------------------------- */
 /*	Constructors							     */
 /* ------------------------------------------------------------------------- */
@@ -209,6 +212,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   checkPointSearchAllMoves();
 #endif
   assert(P == state().getTurn());
+  search_assert(policy.window().isConsistent(P), lastMove());
 #ifndef NDEBUG
   const int MaxLimit = 4096;
 #endif
@@ -275,6 +279,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     best_move_in_table = record->bestMove();
   }
 
+  search_assert(policy.window().isConsistent(P), lastMove());
   const bool is_king_in_check = EffectUtil::isKingInCheck(P, state());
   /** 詰将棋に渡す深さ root の下だけ大きめに．あまり深い時はoracle だけ */
   int checkmate_limit = 1;
@@ -434,6 +439,7 @@ checkmate_done:
     }
   }
 #endif
+  search_assert(policy.window().isConsistent(P), lastMove());
   if (curLimit() < 100)
     goto move_generation_failure;
     
@@ -463,6 +469,7 @@ checkmate_done:
       goto register_table;
     }
   }
+  search_assert(policy.window().isConsistent(P), lastMove());
   // カテゴリを順に試す
   {
     const category::CategoryEnv env(&state(), curLimit(), &history(),
@@ -477,12 +484,14 @@ checkmate_done:
     if (! best_move.validMove())
     {
       assert(! cut_occurred);
+      search_assert(policy.window().isConsistent(P), lastMove());
       goto move_generation_failure;
     }
   }
   if (record->moves().hasOnlyPass())
   {
     // goto quiescence search if tried move is only null move
+    // ここで !policy.window().isConsistent(P) の場合あり
     goto move_generation_failure;
   }
 register_table:
@@ -554,7 +563,11 @@ quiescenceValue(const Policy& policy)
   Move last_move = lastMove();
   if (last_move.isInvalid())
     last_move = Move::PASS(alt(P));
-  const int result = qs.template search<P>(policy.window(), eval, last_move);
+  const int result 
+      = (policy.window().isConsistent(P) 
+	 ? qs.template search<P>(policy.window(), eval, last_move)
+	 : qs.template search<P>(NullWindow(policy.window().beta()),
+				 eval, last_move));
   base_t::recorder.addQuiescenceCount(qs.nodeCount());
   return result;
 }
