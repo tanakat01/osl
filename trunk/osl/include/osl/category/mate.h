@@ -27,8 +27,8 @@ namespace osl
     public:
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
-	const PtypeO ptypeo = getPtypeO(move);
-	const Position to = getTo(move);
+	const PtypeO ptypeo = move.ptypeO();
+	const Position to = move.to();
 	const Position opKingPosition =
 	  env.state->getKingPosition(alt(env.state->getTurn()));
 	return Neighboring8::hasEffectFromNeighboring8
@@ -46,38 +46,38 @@ namespace osl
 
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
-	if (getCapturePtype(move) != PTYPE_EMPTY)
+	if (move.capturePtype() != PTYPE_EMPTY)
 	  return false;
-	if ((getPtype(move) != PPAWN)
-	    && (getPtype(move) != PLANCE)
-	    && (getPtype(move) != PKNIGHT)
-	    && (getPtype(move) != KNIGHT)
-	    && (getPtype(move) != GOLD)
-	    && (getPtype(move) != SILVER)
-	    && (getPtype(move) != PSILVER)
-	    && (getPtype(move) != PBISHOP)
-	    && (getPtype(move) != PROOK)
+	if ((move.ptype() != PPAWN)
+	    && (move.ptype() != PLANCE)
+	    && (move.ptype() != PKNIGHT)
+	    && (move.ptype() != KNIGHT)
+	    && (move.ptype() != GOLD)
+	    && (move.ptype() != SILVER)
+	    && (move.ptype() != PSILVER)
+	    && (move.ptype() != PBISHOP)
+	    && (move.ptype() != PROOK)
 	  )
 	  return false;
-	const Position from = getFrom(move);
-	if (from == OFFBOARD)
+	const Position from = move.from();
+	if (from == Position::STAND())
 	  return false;
-	const Position to = getTo(move);
+	const Position to = move.to();
 	const Position opKingPosition =
 	  env.state->getKingPosition(alt(env.state->getTurn()));
 	return approaching(from, to, opKingPosition)
-	  || (directionTable.nextPosition(getPlayer(move), from, D) == to);
+	  || (Direction_Table.nextPosition(move.player(), from, D) == to);
       }
       /** 相手玉に近付いているかどうか */
       static bool approaching(Position from, Position to, Position target)
       {
 	// FIXME: sloow
-	int fromX = getX(from);
-	int fromY = getY(from);
-	int toX = getX(to);
-	int toY = getY(to);
-	int targetX = getX(target);
-	int targetY = getY(target);
+	int fromX = from.x();
+	int fromY = from.y();
+	int toX = to.x();
+	int toY = to.y();
+	int targetX = target.x();
+	int targetY = target.y();
 	return (abs(toY-targetY) < 4)
 	  && ((abs(toX-targetX) < abs(fromX-targetX)) // 現実的には敵陣かその直前
 	      || (abs(toY-targetY) < abs(fromY-targetY)));

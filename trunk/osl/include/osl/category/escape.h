@@ -41,18 +41,18 @@ namespace osl
       static std::pair<bool,size_t> 
       getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
       {
-	const Position from = getFrom(move);
-	const Player myself = getPlayer(move);
+	const Position from = move.from();
+	const Player myself = move.player();
 	const Player opponent = alt(myself);
-	if ((unpromote(getPtype(move)) == PTYPE)
-	    && !isOffBoard(from) && env.state->hasEffectBy(opponent,from))
+	if ((unpromote(move.ptype()) == PTYPE)
+	    && !from.isPieceStand() && env.state->hasEffectBy(opponent,from))
 	{
 	  const bool supported 
 	    = env.state->hasEffectBy(myself, from);
 	  const Piece attacker = 
 	    EffectUtil::cheapestPiece(opponent, *env.state, from);
 	  const size_t index = probTable.getIndex(supported,
-						  getPtype(attacker),
+						  attacker.ptype(),
 						  pieceValue);
 	  return std::make_pair(true,index);
 	}
@@ -78,17 +78,17 @@ namespace osl
       {
 	if (!env.history->hasLastMove()) 
 	  return std::make_pair(false,0u);
-	if (getFrom(move)==OFFBOARD) 
+	if (move.from()==Position::STAND()) 
 	  return std::make_pair(false,0u);
 	const Move lastMove=env.history->lastMove();
 	if (env.state->hasEffectTo
-	    (env.state->getPieceOnBoard(getTo(lastMove)), getFrom(move)))
+	    (env.state->getPieceOnBoard(lastMove.to()), move.from()))
 	{
 	  const bool supported 
-	    = env.state->hasEffectBy(env.state->getTurn(), getTo(lastMove));
+	    = env.state->hasEffectBy(env.state->getTurn(), lastMove.to());
 	  const size_t index = 
-	    probTable.getIndex(getPtype(move), supported,
-			       getPtype(lastMove), pieceValue);
+	    probTable.getIndex(move.ptype(), supported,
+			       lastMove.ptype(), pieceValue);
 	  return std::make_pair(true,index);
 	}
 	return std::make_pair(false,0u);

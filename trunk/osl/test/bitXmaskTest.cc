@@ -16,10 +16,10 @@ class bitXmaskTest : public CppUnit::TestFixture {
 CPPUNIT_TEST_SUITE_REGISTRATION(bitXmaskTest);
 
 void bitXmaskTest::testShow(){
-  Position p0=newPosition(8,3);
+  Position p0=Position(8,3);
   BitXmask xMask;
   clearAll(xMask);
-  set(xMask,getX(p0));
+  set(xMask,p0.x());
   std::cerr << p0 << ',' << xMask ;
 }
 

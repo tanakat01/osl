@@ -24,14 +24,14 @@ struct osl::checkmate::OraclePoolLastMove::Table
    */
   int makeKey(Position king_position, Move last_move) const
   {
-    assert(! isOffBoard(getFrom(last_move)));
-    assert(getPlayer(last_move) == defender);
-    int result = king_position * POSITION_SIZE;
-    result += getTo(last_move);
-    result *= POSITION_SIZE;
-    result += getFrom(last_move);
+    assert(! last_move.isDrop());
+    assert(last_move.player() == defender);
+    int result = king_position.index() * Position::indexMax();
+    result += last_move.to().index();
+    result *= Position::indexMax();
+    result += last_move.from().index();
     result *= PTYPE_SIZE;
-    result += getOldPtype(last_move);
+    result += last_move.oldPtype();
     return result;
   }
   const CheckHashRecord *& get(Position king_position, Move last_move)

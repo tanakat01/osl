@@ -31,22 +31,22 @@ namespace osl
 	CArray<Piece,2> highest; 
 	EffectUtil::mostValuableEffectOfMoveNotKing
 	  (opponent, *env.state, move, highest);
-	if (highest[0] != PIECE_EMPTY)
+	if (highest[0] != Piece::EMPTY())
 	{
 	  CArray<bool,2> supported;
-	  if(isOffBoard(getPosition(highest[0])))
+	  if(highest[0].position().isPieceStand())
 	    supported[0]=false;
 	  else
 	    supported[0] = 
-	      env.state->hasEffectBy(opponent, getPosition(highest[0]));
-	  if(isOffBoard(getPosition(highest[1])))
+	      env.state->hasEffectBy(opponent, highest[0].position());
+	  if(highest[1].position().isPieceStand())
 	    supported[1]=false;
 	  else
 	    supported[1] = 
-	      env.state->hasEffectBy(opponent, getPosition(highest[1]));
+	      env.state->hasEffectBy(opponent, highest[1].position());
 	  const size_t index = 
-	    probTable.getIndex(getPtype(highest[0]),  getPtype(highest[1]),
-			       supported, getPtype(move), pieceValue);
+	    probTable.getIndex(highest[0].ptype(),  highest[1].ptype(),
+			       supported, move.ptype(), pieceValue);
 	    return std::make_pair(true,index);
 	}
 	return std::make_pair(false,0u);
@@ -75,15 +75,15 @@ namespace osl
 	if ((! env.history->hasLastMove())
 	    || (pieceValue < pieceValueLimit))
 	  return std::make_pair(false,0u);
-	if (env.state->hasEffectFromTo(getPtypeO(move),getTo(move),
-				       getTo(env.history->lastMove())))
+	if (env.state->hasEffectFromTo(move.ptypeO(),move.to(),
+				       env.history->lastMove().to()))
 	{
 	  const Move lastMove = env.history->lastMove();
-	  const Ptype target = getPtype(lastMove);
+	  const Ptype target = lastMove.ptype();
 	  const bool supported 
-	    = env.state->hasEffectBy(alt(getPlayer(lastMove)),getTo(lastMove));
+	    = env.state->hasEffectBy(alt(lastMove.player()),lastMove.to());
 	  const size_t index 
-	    = probTable.getIndex(target, supported,getPtype(move), pieceValue);
+	    = probTable.getIndex(target, supported,move.ptype(), pieceValue);
 	  return std::make_pair(true,index);
 	}
 	return std::make_pair(false,0u);

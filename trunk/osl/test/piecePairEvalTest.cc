@@ -83,29 +83,30 @@ void PiecePairEvalTest::testForEachRelation()
   for (size_t i=0; i<PiecePairEvalTable::maxPairIndex; ++i)
   {
     size_t i1, i2;
+    Position pos1, pos2;
+    PtypeO ptypeo1, ptypeo2;
+
     PiecePairEvalTable::meltIndex(i, i1, i2);
     if (PiecePairEvalTable::canonicalIndexOf(i1, i2) != i)
       goto confirm_not_visited;
 
-    Position pos1, pos2;
-    PtypeO ptypeo1, ptypeo2;
     PiecePairEvalTable::meltIndex(i1, pos1, ptypeo1);
-    if (! isValid(pos1))
+    if (! pos1.isValid())
       goto confirm_not_visited;
     if (! isPiece(ptypeo1))
       goto confirm_not_visited;
     PiecePairEvalTable::meltIndex(i2, pos2, ptypeo2);
-    if (! isValid(pos2))
+    if (! pos2.isValid())
       goto confirm_not_visited;
     if (! isPiece(ptypeo2))
       goto confirm_not_visited;
     if ((pos1 == pos2)
-	&& isOnBoard(pos1)
+	&& pos1.isOnBoard()
 	&& (ptypeo1 != ptypeo2))
       goto confirm_not_visited;
-    if (isOffBoard(pos1) && isPromoted(ptypeo1))
+    if (pos1.isPieceStand() && isPromoted(ptypeo1))
       goto confirm_not_visited;
-    if (isOffBoard(pos2) && isPromoted(ptypeo2))
+    if (pos2.isPieceStand() && isPromoted(ptypeo2))
       goto confirm_not_visited;
 
     // must be visited
@@ -134,13 +135,13 @@ void PiecePairEvalTest::testEval()
   PawnMaskState state(HIRATE);
   const int start_value = PiecePairEval(state).getVal();
   int value1, value12, value2;
-  const Move m1 = newMove(newPosition(7,7),newPosition(7,6),PAWN,PTYPE_EMPTY,false,BLACK);
+  const Move m1 = Move(Position(7,7),Position(7,6),PAWN,PTYPE_EMPTY,false,BLACK);
   {
     DoUndoMoveLock lock1(state, m1);
     CPPUNIT_ASSERT(state.isConsistent());
 
     value1 = PiecePairEval(state).getVal();
-    const Move m12 = newMove(newPosition(3,3),newPosition(3,4),PAWN,PTYPE_EMPTY,false,WHITE);
+    const Move m12 = Move(Position(3,3),Position(3,4),PAWN,PTYPE_EMPTY,false,WHITE);
     {
       DoUndoMoveLock lock12(state, m12);
       CPPUNIT_ASSERT(state.isConsistent());
@@ -155,7 +156,7 @@ void PiecePairEvalTest::testEval()
   } // state.undoMove(m1);
   CPPUNIT_ASSERT(state.isConsistent());
 
-  const Move m2 = newMove(newPosition(2,7),newPosition(2,6),PAWN,PTYPE_EMPTY,false,BLACK);
+  const Move m2 = Move(Position(2,7),Position(2,6),PAWN,PTYPE_EMPTY,false,BLACK);
   {
     DoUndoMoveLock lock2(state, m2);
     CPPUNIT_ASSERT(state.isConsistent());
@@ -165,7 +166,7 @@ void PiecePairEvalTest::testEval()
   } //  state.undoMove(m2);
   CPPUNIT_ASSERT(state.isConsistent());
 
-  const Move m3 = newMove(newPosition(8,7),newPosition(8,6),PAWN,PTYPE_EMPTY,false,BLACK);
+  const Move m3 = Move(Position(8,7),Position(8,6),PAWN,PTYPE_EMPTY,false,BLACK);
   {
     DoUndoMoveLock lock2(state, m3);
     CPPUNIT_ASSERT(state.isConsistent());
@@ -219,18 +220,18 @@ void PiecePairEvalTest::testEval()
 void PiecePairEvalTest::testLoad()
 {
   const char *filename = "../data/sibling.pair";
-  CPPUNIT_ASSERT(piecePairEvalTable.loadFromBinaryFile(filename));
+  CPPUNIT_ASSERT(Piece_Pair_Eval_Table.loadFromBinaryFile(filename));
 }
 
 void PiecePairEvalTest::testUniqIndex()
 {
   set_t s;
-  s.flip(PiecePairEvalTable::positionIndexOf(OFFBOARD));
+  s.flip(PiecePairEvalTable::positionIndexOf(Position::STAND()));
   for (int x=1; x<=9; ++x)
   {
     for (int y=1; y<=9; ++y)
     {
-      const Position pos1 = newPosition(x,y);
+      const Position pos1 = Position(x,y);
       const unsigned int index = PiecePairEvalTable::positionIndexOf(pos1);
       CPPUNIT_ASSERT(index < PiecePairEvalTable::maxPositionIndex);
       CPPUNIT_ASSERT(! s.test(index));
@@ -263,9 +264,9 @@ void testPieces(Piece p1, Piece p2)
   CPPUNIT_ASSERT(! dejavu.test(index12)
 		 || (std::cerr << p1 << p2, 0));
   dejavu.flip(index12);
-  if ((getPosition(p1) == getPosition(p2))
-      && (getPtype(p1) == getPtype(p2))
-      && (getOwner(p1) == getOwner(p2)))
+  if ((p1.position() == p2.position())
+      && (p1.ptype() == p2.ptype())
+      && (p1.owner() == p2.owner()))
     return;
   
   const unsigned int index21 = PiecePairEvalTable::indexOf(p2, p1);
@@ -283,10 +284,10 @@ void PiecePairEvalTest::testIndex()
     std::cerr << x << " ";
     for (int y=1; y<=9; ++y)
     {
-      const Position pos1 = newPosition(x,y);
+      const Position pos1 = Position(x,y);
       for (int ptype=PPAWN; ptype<=PTYPE_MAX; ++ptype)
       {
-	const Piece p1 = newPiece(BLACK, static_cast<Ptype>(ptype), 0/*?*/, pos1);
+	const Piece p1 = Piece(BLACK, static_cast<Ptype>(ptype), 0/*?*/, pos1);
 	const unsigned int index = PiecePairEvalTable::indexOf(p1);
 	CPPUNIT_ASSERT(index < PiecePairEvalTable::maxPieceIndex
 		       || (std::cerr << p1 << "\n" << index << "\n" << PiecePairEvalTable::maxPieceIndex << "\n", 0));
@@ -298,7 +299,7 @@ void PiecePairEvalTest::testIndex()
 			       ptypeo);
 	  CPPUNIT_ASSERT_EQUAL(pos1, pos);
 	}
-	const Piece p1w = newPiece(WHITE, static_cast<Ptype>(ptype), 0/*?*/, pos1);
+	const Piece p1w = Piece(WHITE, static_cast<Ptype>(ptype), 0/*?*/, pos1);
 	CPPUNIT_ASSERT(PiecePairEvalTable::indexOf(p1w) < PiecePairEvalTable::maxPieceIndex);
 	{
 	  PtypeO ptypeo;
@@ -318,17 +319,17 @@ void PiecePairEvalTest::testIndex()
 	{
 	  for (int y2=y; y2<=9; ++y2)
 	  {
-	    Position pos2 = newPosition(x2,y2);
+	    Position pos2 = Position(x2,y2);
 	    if (pos1 == pos2)
 	      continue;
 	    
 	    for (int ptype2=PPAWN; ptype2<=PTYPE_MAX; ++ptype2)
 	    {
-	      const Piece p2 = newPiece(BLACK, static_cast<Ptype>(ptype2), 0/*?*/, pos2);
+	      const Piece p2 = Piece(BLACK, static_cast<Ptype>(ptype2), 0/*?*/, pos2);
 	      const unsigned int index2 = PiecePairEvalTable::indexOf(p2);
 	      CPPUNIT_ASSERT(index2 < PiecePairEvalTable::maxPieceIndex
 			     || (std::cerr << p1 << "\n" << index << "\n" << PiecePairEvalTable::maxPieceIndex << "\n", 0));
-	      const Piece p2w = newPiece(WHITE, static_cast<Ptype>(ptype2), 0/*?*/, pos2);
+	      const Piece p2w = Piece(WHITE, static_cast<Ptype>(ptype2), 0/*?*/, pos2);
 	      CPPUNIT_ASSERT(PiecePairEvalTable::indexOf(p2w) < PiecePairEvalTable::maxPieceIndex);
 
 	      testPieces(p1, p2);
@@ -341,11 +342,11 @@ void PiecePairEvalTest::testIndex()
 
 	for (int ptype2=KING; ptype2<=PTYPE_MAX; ++ptype2)
 	{
-	  const Piece p2 = newPiece(BLACK, static_cast<Ptype>(ptype2), 0/*?*/, OFFBOARD);
+	  const Piece p2 = Piece(BLACK, static_cast<Ptype>(ptype2), 0/*?*/, Position::STAND());
 	  const unsigned int index2 = PiecePairEvalTable::indexOf(p2);
 	  CPPUNIT_ASSERT(index2 < PiecePairEvalTable::maxPieceIndex
 			 || (std::cerr << p1 << "\n" << index << "\n" << PiecePairEvalTable::maxPieceIndex << "\n", 0));
-	  const Piece p2w = newPiece(WHITE, static_cast<Ptype>(ptype2), 0/*?*/, OFFBOARD);
+	  const Piece p2w = Piece(WHITE, static_cast<Ptype>(ptype2), 0/*?*/, Position::STAND());
 	  CPPUNIT_ASSERT(PiecePairEvalTable::indexOf(p2w) < PiecePairEvalTable::maxPieceIndex);
 
 	  testPieces(p1, p2);
@@ -360,10 +361,10 @@ void PiecePairEvalTest::testIndex()
   // 持駒同士は最後に
   for (int ptype2=KING; ptype2<=PTYPE_MAX; ++ptype2)
   {
-    const Piece p2 = newPiece(BLACK, static_cast<Ptype>(ptype2), 0/*?*/, OFFBOARD);
+    const Piece p2 = Piece(BLACK, static_cast<Ptype>(ptype2), 0/*?*/, Position::STAND());
     const unsigned int index2 = PiecePairEvalTable::indexOf(p2);
     CPPUNIT_ASSERT(index2 < PiecePairEvalTable::maxPieceIndex);
-    const Piece p2w = newPiece(WHITE, static_cast<Ptype>(ptype2), 0/*?*/, OFFBOARD);
+    const Piece p2w = Piece(WHITE, static_cast<Ptype>(ptype2), 0/*?*/, Position::STAND());
     CPPUNIT_ASSERT(PiecePairEvalTable::indexOf(p2w) < PiecePairEvalTable::maxPieceIndex);
     testPieces(p2, p2);
     testPieces(p2, p2w);
@@ -433,7 +434,7 @@ void PiecePairEvalTest::testDoUndoMove(){
   
     size_t depth=0;
     typedef PairEvalHashEffectState state_t;
-    if(getPlayer(*moves.begin())==BLACK){
+    if(moves.begin()->player()==BLACK){
       RecursiveDoUndoMove<BLACK,state_t>
 	func(eState, &*moves.begin(), &*moves.end(), &depth);
       ApplyMove<BLACK>::doUndoMove(eState, *moves.begin(), func);

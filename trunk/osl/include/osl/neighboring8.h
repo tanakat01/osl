@@ -16,11 +16,11 @@ namespace osl
       {
 	bool has_unblockable_effect;
 	Offset nearest;
-	Entry() : has_unblockable_effect(false), nearest(OFFSET_ZERO)
+	Entry() : has_unblockable_effect(false), nearest(Offset::ZERO())
 	{
 	}
       };
-      CArray2d<Entry,PTYPEO_SIZE,OFFSET32_SIZE> table;
+      CArray2d<Entry,PTYPEO_SIZE,Offset32::SIZE> table;
     private:
       void init(Player);
     public:
@@ -29,15 +29,15 @@ namespace osl
 				     PtypeO ptypeo, Position from, 
 				     Position target) const
       {
-	const Offset32 offset32 = positionDiff(target, from);
-	const Entry& e = table[ptypeOIndex(ptypeo)][offset32Index(offset32)];
+	const Offset32 offset32 = Offset32(target, from);
+	const Entry& e = table[ptypeOIndex(ptypeo)][offset32.index()];
 	if (e.has_unblockable_effect)
 	  return true;
-	if (! e.nearest)
+	if (e.nearest.zero())
 	  return false;
-	assert(ptypeTable.hasLongMove(getPtype(ptypeo)));
+	assert(Ptype_Table.hasLongMove(getPtype(ptypeo)));
 	const Position nearest = from+e.nearest;
-	if (! isOnBoard(nearest)) // getPieceAt == PTYPE_EDGE の方が速い?
+	if (! nearest.isOnBoard()) // getPieceAt == PTYPE_EDGE の方が速い?
 	{
 	  return false;
 	}
@@ -56,8 +56,8 @@ namespace osl
 				PtypeO ptypeo, Position from, 
 				Position target, Direction d)
     {
-      target += directionTable.getOffsetForBlack(d); // 8 近傍全て試すなら手番による符合変換は不要
-      return isOnBoard(target)
+      target += Direction_Table.getOffsetForBlack(d); // 8 近傍全て試すなら手番による符合変換は不要
+      return target.isOnBoard()
 	&& state.hasEffectFromTo(ptypeo, from, target);
     }
   public:
@@ -66,16 +66,16 @@ namespace osl
 					       Position target)
     {
       const Ptype ptype = getPtype(ptypeo);
-      if (! ptypeTable.hasLongMove(ptype))
+      if (! Ptype_Table.hasLongMove(ptype))
       {
-	if (abs(getY(from) - getY(target)) > 3)	// knight だけ3
+	if (abs(from.y() - target.y()) > 3)	// knight だけ3
 	  return false;
-	if (abs(getX(from) - getX(target)) > 2)
+	if (abs(from.x() - target.x()) > 2)
 	  return false;
       }
       else if (ptype == LANCE)
       {
-	if (abs(getX(from) - getX(target)) > 1)
+	if (abs(from.x() - target.x()) > 1)
 	  return false;
       }
 
@@ -92,7 +92,7 @@ namespace osl
     static bool isNeighboring8(Position from,Position to)
     {
       return (from != to)
-	&& (to == from+directionTable.getShortOffsetNotKnight(positionDiff(to,from)));
+	&& (to == from+Direction_Table.getShortOffsetNotKnight(Offset32(to,from)));
     }
   };
 

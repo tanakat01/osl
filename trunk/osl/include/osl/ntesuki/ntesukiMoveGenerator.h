@@ -226,11 +226,11 @@ namespace osl {
 	   *  - 角道・飛車道を空ける手 (CHECK)
 	   *  - 取る手
 	   */
-	  const Position from = getFrom (m);
+	  const Position from = m.from();
       
 	  if (Neighboring25::hasEffectToNeighboring25(state,
-						      getPtypeO(m),
-						      getTo(m),
+						      m.ptypeO(),
+						      m.to(),
 						      opKingPosition))
 	  {
 	    ++reducedMovesCount;
@@ -243,11 +243,11 @@ namespace osl {
 	  }
 	  else
 	  {
-	    const Position to = getTo (m);
+	    const Position to = m.to();
 	    const Piece atTo = state.getPieceOnBoard (to);
 	    
-	    if ((isPiece (atTo))
-		&& (getOwner (atTo) == alt (state.getTurn ())))
+	    if ((atTo.isPiece())
+		&& (atTo.owner() == alt (state.getTurn ())))
 	    {
 	      ++reducedMovesCount;
 	      moves.push_back(m);
@@ -310,11 +310,11 @@ namespace osl {
 	for (unsigned int i=0; i<all_moves.size(); ++i)
 	{
 	  const Move m = all_moves[i];
-      	  const Position from = getFrom (m);
+      	  const Position from = m.from();
       
-	  if (move_classifier::canAttackInThreeMoves (getPlayer(m),
-						      getPtype(m),
-						      getTo(m),
+	  if (move_classifier::canAttackInThreeMoves (m.player(),
+						      m.ptype(),
+						      m.to(),
 						      opKingPosition))
 	  {
 	    ++reducedMovesCount;
@@ -327,10 +327,10 @@ namespace osl {
 	  }
 	  else
 	  {
-	    const Position to = getTo (m);
+	    const Position to = m.to();
 	    const Piece atTo = state.getPieceOnBoard (to);
-	    if ((isPiece (atTo))
-		&& (getOwner (atTo) == alt (state.getTurn ())))
+	    if (atTo.isPiece()
+		&& (atTo.owner() == alt (state.getTurn ())))
 	    {
 	      ++reducedMovesCount;
 	      moves.push_back(m);
@@ -393,11 +393,11 @@ namespace osl {
 	for (unsigned int i=0; i<all_moves.size(); ++i)
 	{
 	  const Move m = all_moves[i];
-	  const Position from = getFrom (m);
+	  const Position from = m.from();
       
 	  if (Neighboring8::hasEffectFromNeighboring8(state,
-						      getPtypeO(m),
-						      getTo(m),
+						      m.ptypeO(),
+						      m.to(),
 						      opKingPosition))
 	  {
 	    ++reducedMovesCount;
@@ -410,11 +410,11 @@ namespace osl {
 	  }
 	  else
 	  {
-	    const Position to = getTo (m);
+	    const Position to = m.to();
 	    const Piece atTo = state.getPieceOnBoard (to);
 	    
-	    if ((isPiece (atTo))
-		&& (getOwner (atTo) == alt (state.getTurn ())))
+	    if ((atTo.isPiece())
+		&& (atTo.owner() == alt (state.getTurn ())))
 	    {
 	      ++reducedMovesCount;
 	      moves.push_back(m);
@@ -509,8 +509,8 @@ namespace osl {
 	  const Position myKingPosition =
 	    state.getKingPosition (P);
 	  if (Neighboring25::hasEffectToNeighboring25(state,
-						      getPtypeO(m),
-						      getTo(m),
+						      m.ptypeO(),
+						      m.to(),
 						      myKingPosition))
 	  {
 	    moves.push_back(m);
@@ -535,7 +535,7 @@ namespace osl {
 			   Position lastTo)
       {
 	assert (state.getTurn() == P);
-	if (isOffBoard(lastTo)) return;
+	if (lastTo.isPieceStand()) return;
 	
 	MoveVector moveCandidates;
 	move_action::Store store(moveCandidates);
@@ -577,16 +577,16 @@ namespace osl {
 
 	void operator()(Piece p)
 	{
-	  const Position pos = getPosition (p);
-	  const Offset offset = DirectionPlayerTraits<U, P>::offset;
+	  const Position pos = p.position();
+	  const Offset offset = DirectionPlayerTraits<U, P>::offset();
 	  const Position toPos=pos + offset;
 	  Piece pieceTo = state.getPieceAt(toPos);
 
-	  if (isEmpty(pieceTo))
+	  if (pieceTo.isEmpty())
 	  {
 	    action.simpleMove(pos, toPos, PtypeFuns<PAWN>::promotePtype, true, P);
 	  }
-	  else if(canMoveOn<P>(pieceTo))
+	  else if(pieceTo.canMoveOn<P>())
 	  {
 	    action.unknownMove(pos, toPos, pieceTo, PtypeFuns<PAWN>::promotePtype, true, P);
 	  }
@@ -612,7 +612,7 @@ namespace osl {
 	      {
 		Position pos = newPosition(x,y);
 		Piece p = state.getPieceAt(pos);
-		if (p == PIECE_EMPTY)
+		if (p == Piece::EMPTY())
 		{
 		  store.dropMove(pos,PAWN, P);
 		}

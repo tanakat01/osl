@@ -111,7 +111,7 @@ namespace osl
 	DoUndoNullWindow(NullWindowSearch *s, const MoveLogProb& md, int *m)
 	  : searcher(s), moved(md), maxVal(m)
 	{
-	  assert(P == getPlayer(md.getMove()));
+	  assert(P == md.getMove().player());
 	}
 	void operator()(Position /*lastTo*/)
 	{
@@ -133,7 +133,7 @@ template <osl::Player P, bool bestMoveExtension>
 bool osl::search::NullWindowSearch<State,MoveGenerator,Table,Recorder,Probabilities>::
 nullWindowSearch(const MoveLogProb& move, int& maxVal, MoveLogProb& bestMove)
 {
-  assert(P == getPlayer(move.getMove()));
+  assert(P == move.getMove().player());
   assert(P == framework_t::state.getTurn());
   assert(betterThan(P, nullWindow.beta(), maxVal));
     
@@ -181,7 +181,7 @@ int osl::search::NullWindowSearch<State,MoveGenerator,Table,Recorder,Probabiliti
 nullWindowSearchAfterMove(const MoveLogProb& moved, int baseVal)
 {
   assert(alt(P) == framework_t::state.getTurn());
-  assert(P == getPlayer(moved.getMove()));
+  assert(P == moved.getMove().player());
   assert(betterThan(P, nullWindow.alpha(), baseVal));
 
   const Player Turn = PlayerTraits<P>::opponent;

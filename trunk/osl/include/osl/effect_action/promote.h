@@ -22,19 +22,19 @@ namespace osl
       }
       template<Player P,Ptype Type>
       void doActionPtype(Piece p1,Position to){
-	Position from=getPosition(p1);
-	if(isPromoted(p1))
+	Position from=p1.position();
+	if(p1.isPromoted())
 	  ac.unknownMove(from,to,state.getPieceAt(to),promote(Type),false,P);
-	else if(canPromotePosition<P>(to) || canPromotePosition<P>(from))
+	else if(to.canPromote<P>() || from.canPromote<P>())
 	  ac.unknownMove(from,to,state.getPieceAt(to),promote(Type),true,P);
       }
       template<Player P>
       void doAction(Piece p1,Position to){
-	Position from=getPosition(p1);
-	Ptype ptype=getPtype(p1);
-	if(isPromoted(p1))
+	Position from=p1.position();
+	Ptype ptype=p1.ptype();
+	if(p1.isPromoted())
 	  ac.unknownMove(from,to,state.getPieceAt(to),ptype,false,P);
-	else if(canPromotePosition<P>(to) || canPromotePosition<P>(from))
+	else if(to.canPromote<P>() || from.canPromote<P>())
 	  ac.unknownMove(from,to,state.getPieceAt(to),promote(ptype),true,P);
       }
       bool done() const{ return false;}

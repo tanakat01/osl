@@ -39,7 +39,7 @@ extern bool isShortTest;
 
 void PieceEvalTest::testCannotTake()
 {
-  CPPUNIT_ASSERT_EQUAL(0, ptypeEvalTable.getVal(PTYPE_EMPTY));
+  CPPUNIT_ASSERT_EQUAL(0, Ptype_Eval_Table.getVal(PTYPE_EMPTY));
   NumEffectState state(CsaString(
 			 "P1 *  *  *  *  *  *  *  *  * \n"
 			 "P2 *  * +RY-KI-OU *  *  *  * \n"
@@ -54,7 +54,7 @@ void PieceEvalTest::testCannotTake()
 			 "P-00AL\n"
 			 "+\n").getInitialState());
   {
-    Move m = newDrop(newPosition(6,3),GOLD,BLACK);
+    Move m = Move(Position(6,3),GOLD,BLACK);
     const int ret
       = PieceEval::computeDiffAfterMoveForRP(state, m);
     // 相手は取れない
@@ -79,14 +79,14 @@ void PieceEvalTest::testComputeDiffAfterMoveForRP()
 			 "P+00KI\n"
 			 "+\n").getInitialState());
   {
-    Move m = newMove(newPosition(1,5),newPosition(1,4),PAWN,PAWN,false,BLACK);
+    Move m = Move(Position(1,5),Position(1,4),PAWN,PAWN,false,BLACK);
     const int ret
       = PieceEval::computeDiffAfterMoveForRP(state, m);
     // 相手が取り替えさないのが最善
     CPPUNIT_ASSERT_EQUAL(200, ret);
   }
   {
-    Move m = newMove(newPosition(8,4),newPosition(7,2),PKNIGHT,PTYPE_EMPTY,true,BLACK);
+    Move m = Move(Position(8,4),Position(7,2),PKNIGHT,PTYPE_EMPTY,true,BLACK);
     const int ret
       = PieceEval::computeDiffAfterMoveForRP(state, m);
     // ただ捨て
@@ -94,14 +94,14 @@ void PieceEvalTest::testComputeDiffAfterMoveForRP()
   }
   state.changeTurn();
   {
-    Move m = newMove(newPosition(8,5),newPosition(8,6),PAWN,PTYPE_EMPTY,false,WHITE);
+    Move m = Move(Position(8,5),Position(8,6),PAWN,PTYPE_EMPTY,false,WHITE);
     const int ret
       = PieceEval::computeDiffAfterMoveForRP(state, m);
     // ただ捨て
     CPPUNIT_ASSERT_EQUAL(-200, ret);
   }
   {
-    Move m = newMove(newPosition(8,2),newPosition(8,4),ROOK,KNIGHT,false,WHITE);
+    Move m = Move(Position(8,2),Position(8,4),ROOK,KNIGHT,false,WHITE);
     const int ret
       = PieceEval::computeDiffAfterMoveForRP(state, m);
     // ただ取り
@@ -127,8 +127,8 @@ void PieceEvalTest::testComputeDiffAfterMoveForRPBug030910()
 			 "P+00KA\n"
 			 "-\n").getInitialState());
   {
-    const Position p86 = newPosition(8,6);
-    Move m = newMove(newPosition(8,5),p86,PAWN,PAWN,false,WHITE);
+    const Position p86 = Position(8,6);
+    Move m = Move(Position(8,5),p86,PAWN,PAWN,false,WHITE);
     // こちらは通る
     const int ret = PieceEval::computeDiffAfterMoveForRP(state, m);
     CPPUNIT_ASSERT_EQUAL(200, ret);
@@ -146,8 +146,8 @@ void PieceEvalTest::testComputeDiffAfterMoveForRPBug030910()
 #endif
   }
   {
-    const Position p36 = newPosition(3,6);
-    Move m = newMove(newPosition(3,5),p36,PAWN,PAWN,false,WHITE);
+    const Position p36 = Position(3,6);
+    Move m = Move(Position(3,5),p36,PAWN,PAWN,false,WHITE);
     // EffectUtil::showEffect(state, p36, std::cerr);
     CPPUNIT_ASSERT_EQUAL(-200, 
 			 PieceEval::diffWithMove(state, m));
@@ -185,7 +185,7 @@ void PieceEvalTest::testComputeDiffAfterTakeBack()
 			 "P+00KI\n"
 			 "+\n").getInitialState());
   {
-    const Position p44 = newPosition(4,4);
+    const Position p44 = Position(4,4);
     // EffectUtil::showEffect(state, p44, std::cerr);
     // 利きがない場所
     const int ret
@@ -194,41 +194,41 @@ void PieceEvalTest::testComputeDiffAfterTakeBack()
   }
   {
     const int ret
-      = PieceEval::computeDiffAfterTakeBackLimited(WHITE, state, newPosition(8,6));
+      = PieceEval::computeDiffAfterTakeBackLimited(WHITE, state, Position(8,6));
     CPPUNIT_ASSERT_EQUAL(200, ret);
   }
   {
     // とらない方が得
     const int ret
       = PieceEval::computeDiffAfterTakeBackLimited
-      (WHITE, state, newPosition(2,1));
+      (WHITE, state, Position(2,1));
     CPPUNIT_ASSERT_EQUAL(0, ret);
   }
   {
     // とらない方が得
     const int ret
-      = PieceEval::computeDiffAfterTakeBackLimited(BLACK, state, newPosition(3,6));
+      = PieceEval::computeDiffAfterTakeBackLimited(BLACK, state, Position(3,6));
     CPPUNIT_ASSERT_EQUAL(0, ret);
   }
   {
     // とらない方が得
     const int ret
-      = PieceEval::computeDiffAfterTakeBackLimited(WHITE, state, newPosition(6,3));
+      = PieceEval::computeDiffAfterTakeBackLimited(WHITE, state, Position(6,3));
     CPPUNIT_ASSERT_EQUAL(0, ret);
   }
   {
     // とる方が得 金がただ + 成桂
     const int ret
-      = PieceEval::computeDiffAfterTakeBackLimited(WHITE, state, newPosition(8,3));
+      = PieceEval::computeDiffAfterTakeBackLimited(WHITE, state, Position(8,3));
     CPPUNIT_ASSERT_EQUAL(1400, ret);
   }
   {
     const int ret
-      = PieceEval::computeDiffAfterTakeBackLimited(BLACK, state, newPosition(2,4));
+      = PieceEval::computeDiffAfterTakeBackLimited(BLACK, state, Position(2,4));
     CPPUNIT_ASSERT_EQUAL(-200, ret);
   }
   {
-    const Position p15 = newPosition(1,5);
+    const Position p15 = Position(1,5);
     // EffectUtil::showEffect(state, p15, std::cerr);
     // 11 の香車の利きが伸びないので -200 ではなく 0 になる
     const int ret
@@ -257,7 +257,7 @@ void PieceEvalTest::testComputeDiffAfterTakeBack()
 			  "P+00KA\n"
 			  "+\n").getInitialState());
   {
-    const Position p36 = newPosition(3,6);
+    const Position p36 = Position(3,6);
     EffectUtil::showEffect(state2, p36, std::cerr);
     // 利きがない場所
     const int ret
@@ -290,7 +290,7 @@ void PieceEvalTest::testComputeDiffAfterMoveMulti()
     "+\n";
   const int test1 = computeDiffAfterMoveMulti
     (state1, 
-     newMove(newPosition(7,1),newPosition(6,1),PPAWN,PTYPE_EMPTY,false,BLACK));
+     Move(Position(7,1),Position(6,1),PPAWN,PTYPE_EMPTY,false,BLACK));
   // 53の馬がとられる
   CPPUNIT_ASSERT_EQUAL(- PtypeEvalTraits<PBISHOP>::val
 		       - PtypeEvalTraits<BISHOP>::val
@@ -298,7 +298,7 @@ void PieceEvalTest::testComputeDiffAfterMoveMulti()
 		       test1);
   const int test2 = computeDiffAfterMoveMulti
     (state1, 
-     newMove(newPosition(8,3),newPosition(8,8),PROOK,PTYPE_EMPTY,false,BLACK));
+     Move(Position(8,3),Position(8,8),PROOK,PTYPE_EMPTY,false,BLACK));
   // 龍がとられる
   CPPUNIT_ASSERT_EQUAL(- PtypeEvalTraits<PROOK>::val
 		       - PtypeEvalTraits<ROOK>::val
@@ -307,12 +307,12 @@ void PieceEvalTest::testComputeDiffAfterMoveMulti()
 		       test2);
   const int test3 = computeDiffAfterMoveMulti
     (state1, 
-     newMove(newPosition(5,3),newPosition(6,3),PBISHOP,PTYPE_EMPTY,false,BLACK));
+     Move(Position(5,3),Position(6,3),PBISHOP,PTYPE_EMPTY,false,BLACK));
   // 66の歩を取れるが馬は取れない
   CPPUNIT_ASSERT_EQUAL(- PtypeEvalTraits<PAWN>::val*2, test3);
   const int test4 = computeDiffAfterMoveMulti
     (state1, 
-     newMove(newPosition(5,3),newPosition(6,4),PBISHOP,PAWN,false,BLACK));
+     Move(Position(5,3),Position(6,4),PBISHOP,PAWN,false,BLACK));
   // 64の歩と66の歩を取り合って差引0
   CPPUNIT_ASSERT_EQUAL(0, test4);
 
@@ -332,7 +332,7 @@ void PieceEvalTest::testComputeDiffAfterMoveMulti()
     "-\n";
   const int test5 = computeDiffAfterMoveMulti
     (state5, 
-     newMove(newPosition(3,1),newPosition(2,2),KING,PTYPE_EMPTY,false,WHITE));
+     Move(Position(3,1),Position(2,2),KING,PTYPE_EMPTY,false,WHITE));
   // 77の馬がとられる
   CPPUNIT_ASSERT_EQUAL(PtypeEvalTraits<PBISHOP>::val
 		       + PtypeEvalTraits<BISHOP>::val,
@@ -340,13 +340,13 @@ void PieceEvalTest::testComputeDiffAfterMoveMulti()
 
   const int test6 = computeDiffAfterMoveMulti
     (state5, 
-     newMove(newPosition(7,7),newPosition(6,6),PBISHOP,PAWN,false,WHITE));
+     Move(Position(7,7),Position(6,6),PBISHOP,PAWN,false,WHITE));
   // 64の歩と66の歩を取り合って差引0
   CPPUNIT_ASSERT_EQUAL(0, test6);
 
   const int test7 = computeDiffAfterMoveMulti
     (state5, 
-     newMove(newPosition(7,7),newPosition(5,9),PBISHOP,PTYPE_EMPTY,false,WHITE));
+     Move(Position(7,7),Position(5,9),PBISHOP,PTYPE_EMPTY,false,WHITE));
   // 65の銀取り
   CPPUNIT_ASSERT_EQUAL(PtypeEvalTraits<SILVER>::val*2, test7);
 }
@@ -398,9 +398,9 @@ static void testIsEvalValueConsistent(std::string const& fileName){
     ApplyMoveOfTurn::doMove(state, move);
     
     const int valAfterMove = pb.computeValWithTakeBackLimited
-      (getPlayer(move), state, getTo(move));
+      (move.player(), state, move.to());
     const int valAfterMoveMulti = pb.computeValWithTakeBackMulti
-      (getPlayer(move), state);
+      (move.player(), state);
     if ((! isShortTest)
 	&& (valWithMoveMulti != valAfterMoveMulti))
     {

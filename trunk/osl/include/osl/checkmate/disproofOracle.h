@@ -23,11 +23,11 @@ namespace osl
     struct DisproofOracleDefense
     {
       const CheckHashRecord *guide;
-      const CheckHashRecord *nextGuide;
+      const CheckHashRecord *next_guide;
       PathEncoding path;
-      Move bestMove;
+      Move best_move;
       DisproofOracleDefense(CheckHashRecord *g, const PathEncoding& p)
-	: guide(g), nextGuide(0), path(p), bestMove(MOVE_INVALID)
+	: guide(g), next_guide(0), path(p), best_move(Move::PASS())
       {
 	if (guide)
 	{
@@ -35,8 +35,8 @@ namespace osl
 	      && guide->getBestMove()->record 
 	      && isCheckmateFail(guide->getBestMove()->record->proofDisproof()))
 	  {
-	    nextGuide = guide->getBestMove()->record;
-	    bestMove = guide->getBestMove()->move;
+	    next_guide = guide->getBestMove()->record;
+	    best_move = guide->getBestMove()->move;
 	    if (! isCheckmateFail(guide->proofDisproof()))
 	    {
 	      g->setDisproofPiecesDefense(alt(Attacker));
@@ -47,8 +47,8 @@ namespace osl
 	  {
 	    if (const TwinEntry *loop = guide->findLoopInList(path)) // LoopDetection
 	    {
-	      nextGuide = loop->move.record;
-	      bestMove = loop->move.move;
+	      next_guide = loop->move.record;
+	      best_move = loop->move.move;
 	    }
 	    else
 	    {
@@ -57,14 +57,14 @@ namespace osl
 	  }
 	  check_assert((isCheckmateFail(guide->proofDisproof())
 			&& guide->hasBestMove() 
-			&& (getPlayer(guide->getBestMove()->move)==alt(Attacker)))
+			&& (guide->getBestMove()->move.player()==alt(Attacker)))
 		       || (guide->findLoopInList(path))
 		       || (guide->proofDisproof() == NoEscape)
 		       || (guide->dump(), 0));
 	}
       }
       explicit DisproofOracleDefense(CheckHashRecord *g)
-	: guide(g), nextGuide(0), path(alt(Attacker)), bestMove(MOVE_INVALID)
+	: guide(g), next_guide(0), path(alt(Attacker)), best_move(Move::PASS())
       {
 	if (guide)
 	{
@@ -72,8 +72,8 @@ namespace osl
 	  {
 	    if (isCheckmateFail(guide->getBestMove()->record->proofDisproof()))
 	    {
-	      nextGuide = guide->getBestMove()->record;
-	      bestMove = guide->getBestMove()->move;
+	      next_guide = guide->getBestMove()->record;
+	      best_move = guide->getBestMove()->move;
 	      if (! isCheckmateFail(guide->proofDisproof()))
 	      {
 		g->setDisproofPiecesDefense(alt(Attacker));
@@ -82,18 +82,19 @@ namespace osl
 	    }
 	    else if (! guide->bestMove->record->twins.empty())
 	    {
-	      nextGuide = guide->getBestMove()->record;
-	      bestMove = guide->getBestMove()->move;
+	      next_guide = guide->getBestMove()->record;
+	      best_move = guide->getBestMove()->move;
 	      path = guide->bestMove->record->twins.begin()->path;
 	      path.popMove(guide->bestMove->move);
 	    }
 	  }
-	  if ((! nextGuide) && (! guide->twins.empty()))
+	  if ((! next_guide) && (! guide->twins.empty()))
 	  {
 	    setValidTwins();
 	  }
+	  check_assert((! guide->hasBestMove())
+		       || guide->getBestMove()->move.player()==alt(Attacker));
 	  check_assert((guide->hasBestMove() 
-			&& (getPlayer(guide->getBestMove()->move)==alt(Attacker))
 			&& (isCheckmateFail(guide->getBestMove()->record->proofDisproof())
 			    || (guide->getBestMove()->findLoopInList(path))))
 		       || (guide->findLoopInList(path))
@@ -107,12 +108,12 @@ namespace osl
 	for (TwinList::const_iterator p=guide->twins.begin();
 	     p!=guide->twins.end(); ++p)
 	{
-	  if (! bestMove) 
+	  if (best_move.isPass())
 	  {
 	    path = p->path;
-	    bestMove = p->move.move;
-	    nextGuide = p->move.record;
-	    if (nextGuide)
+	    best_move = p->move.move;
+	    next_guide = p->move.record;
+	    if (next_guide)
 	      break;
 	  }
 	}
@@ -120,8 +121,8 @@ namespace osl
     public:
       Move oracle() 
       {
-	check_assert(guide && nextGuide);
-	return bestMove;
+	check_assert(guide && next_guide);
+	return best_move;
       }
       inline DisproofOracleAttack<Attacker> expandOracle() const;
       bool isValid() const { return guide; }
@@ -195,7 +196,7 @@ namespace osl
 	check_assert(guide);
 	check_assert(isCheckmateFail(guide->proofDisproof())
 		     || guide->findLoopInList(path));
-	check_assert(getPlayer(attack) == Attacker);
+	check_assert(attack.player() == Attacker);
 	const CheckMoveList& moves 
 	  = (guide->finalByDominance()
 	     ? guide->finalByDominance()->moves
@@ -212,23 +213,23 @@ namespace osl
 	}
 	{
 	  // 似た手を探す
-	  const Position from = getFrom(attack);
-	  const Position to = getTo(attack);
-	  const Ptype ptype = getPtype(attack);
-	  if (isOffBoard(from))
+	  const Position from = attack.from();
+	  const Position to = attack.to();
+	  const Ptype ptype = attack.ptype();
+	  if (from.isPieceStand())
 	  {
 	    // 打った手
 	    for (CheckMoveList::const_iterator p=moves.begin();
 		 p!=moves.end(); ++p)
 	    {
-	      if (! isOffBoard(getFrom(p->move)))
+	      if (! p->move.isDrop())
 		continue;
-	      if (getTo(p->move) == to) // ptype が違う drop 
+	      if (p->move.to() == to) // ptype が違う drop 
 	      {
 		if (! invalidNextOracle(*p))
 		  return makeOracle(*p);
 	      } 
-	      else if (getPtype(p->move) == ptype) // ptype が同じで，場所が違うdrop
+	      else if (p->move.ptype() == ptype) // ptype が同じで，場所が違うdrop
 	      {
 		// 大駒を遠くから打ったような場合
 		// TODO: 方向が同じことを確認，桂馬も含む?
@@ -244,9 +245,9 @@ namespace osl
 	    for (CheckMoveList::const_iterator p=moves.begin();
 		 p!=moves.end(); ++p)
 	    {
-	      if ((getTo(p->move) != to) || invalidNextOracle(*p))
+	      if ((p->move.to() != to) || invalidNextOracle(*p))
 		continue;
-	      if (unpromote(getPtype(p->move)) == unpromote(ptype))
+	      if (unpromote(p->move.ptype()) == unpromote(ptype))
 		return makeOracle(*p);
 	      ignorePtype = &*p;	// 最後の手段
 	    }
@@ -265,8 +266,8 @@ namespace osl
     DisproofOracleDefense<Attacker>::expandOracle() const
     {
       PathEncoding new_path = path;
-      new_path.pushMove(bestMove);
-      return DisproofOracleAttack<Attacker>(nextGuide, new_path);
+      new_path.pushMove(best_move);
+      return DisproofOracleAttack<Attacker>(next_guide, new_path);
     }
   } // namespace checkmate
 } // namespace osl

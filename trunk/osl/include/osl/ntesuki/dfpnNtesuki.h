@@ -160,7 +160,7 @@ namespace osl
 	  unsigned int proofChild = BigProofNumber,
 	    proofChild2 = BigProofNumber,
 	    disproofChild = BigProofNumber;
-	  Move bestMove = MOVE_INVALID;
+	  Move bestMove = Move::PASS();
 
 	  /* minProof, sumDisproof, selectChild
 	   */
@@ -215,7 +215,7 @@ namespace osl
 	    }
 	  }//minProof, sumDisproof, selectChild
 
-	  if (MOVE_INVALID == bestMove)
+	  if (Move::PASS() == bestMove)
 	  {
 	    if (loop) /* ループがあった */
 	    {
@@ -411,7 +411,7 @@ namespace osl
 	     */
 	    PdNtesukiRecord *childRecord =
 	      table.allocate(state.getHash());
-	    PathEncoding childPath(path, MOVE_INVALID);
+	    PathEncoding childPath(path, Move::PASS());
 
 #ifdef GHI0
 	    if (table.loopFindPath(childPath, passLeft)
@@ -430,7 +430,7 @@ namespace osl
 	      assert (record->isVisited());
 	      return;
 	    }
-	    path.pushMove(MOVE_INVALID);
+	    path.pushMove(Move::PASS());
 	    passCount++;
 #if DFPN_NTESUKI_DEBUG
 	    std::cerr << "PASS" << "\t" << state.getHash();
@@ -438,9 +438,9 @@ namespace osl
 	    attack<PlayerTraits<P>::opponent>(proofLimit,
 					      disproofLimit,
 					      passLeft - 1,
-					      OFFBOARD);
+					      Position::STAND());
 	    passCount--;
-	    path.popMove(MOVE_INVALID);
+	    path.popMove(Move::PASS());
 	    state.changeTurn();
 	  }
 
@@ -490,7 +490,7 @@ namespace osl
 	  unsigned int disproofChild = BigProofNumber,
 	    disproofChild2 = BigProofNumber,
 	    proofChild = BigProofNumber;
-	  Move bestMove = MOVE_INVALID;
+	  Move bestMove = Move::PASS();
 
 	  /* minDisproof と sumProof を求めつつ、
 	   * selectChild を実行
@@ -569,7 +569,7 @@ namespace osl
 	      disproofChild2 = curDisproof;
 	    }
 	  }//selectChild
-	  assert (bestMove != MOVE_INVALID);
+	  assert (bestMove != Move::PASS());
 
 	  if ((disproofLimit <= minDisproof) ||
 	      (proofLimit <= sumProof))
@@ -631,14 +631,14 @@ namespace osl
 	  if (P == state.getTurn())
 	  {
 	    //!!!POSSIBLE BUG?
-	    //	    attack<P>(PROOF_LIMIT / 2 - 1, DISPROOF_LIMIT / 2 - 1, passLimit, OFFBOARD);
-	    attack<P>(table.capacity(), table.capacity(), passLimit, OFFBOARD);
+	    //	    attack<P>(PROOF_LIMIT / 2 - 1, DISPROOF_LIMIT / 2 - 1, passLimit, Position::STAND());
+	    attack<P>(table.capacity(), table.capacity(), passLimit, Position::STAND());
 	  }
 	  else//P != state.getTurn()
 	  {
 	    //!!!POSSIBLE BUG?
-	    //defense<PlayerTraits<P>::opponent >(PROOF_LIMIT / 2 - 1, DISPROOF_LIMIT / 2 - 1, passLimit, OFFBOARD);
-	    defense<PlayerTraits<P>::opponent >(table.capacity(), table.capacity(), passLimit, OFFBOARD);
+	    //defense<PlayerTraits<P>::opponent >(PROOF_LIMIT / 2 - 1, DISPROOF_LIMIT / 2 - 1, passLimit, Position::STAND());
+	    defense<PlayerTraits<P>::opponent >(table.capacity(), table.capacity(), passLimit, Position::STAND());
 	  }
 	  if (isCheckmateSuccess(result)) return passLimit;
 	}

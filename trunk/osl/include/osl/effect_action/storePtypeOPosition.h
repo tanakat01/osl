@@ -31,8 +31,8 @@ namespace osl
     
       void store(Piece p)
       {
-	const PtypeO ptypeO = getPtypeO(p);
-	out->push_back(std::make_pair(ptypeO, getPosition(p)));
+	const PtypeO ptypeO = p.ptypeO();
+	out->push_back(std::make_pair(ptypeO, p.position()));
       }
     };
   } // namespace effect_action

@@ -56,7 +56,7 @@ testMaxRecursive(PieceStand stand, unsigned int ptype_index)
   {
     const Ptype ptype = PieceStand::order[ptype_index];
     const int max_pieces
-      = ptypeTable.getIndexLimit(ptype) - ptypeTable.getIndexMin(ptype);
+      = Ptype_Table.getIndexLimit(ptype) - Ptype_Table.getIndexMin(ptype);
     for (int i=0; i<max_pieces; ++i)
     {
       PieceStand stand_copy(stand);
@@ -91,7 +91,7 @@ testMaxRecursive2(PieceStand l, PieceStand r, unsigned int ptype_index)
   {
     const Ptype ptype = PieceStand::order[ptype_index];
     const int max_pieces
-      = ptypeTable.getIndexLimit(ptype) - ptypeTable.getIndexMin(ptype);
+      = Ptype_Table.getIndexLimit(ptype) - Ptype_Table.getIndexMin(ptype);
     for (int i=0; i<max_pieces; ++i)
     {
       PieceStand stand_copy(r);
@@ -134,7 +134,7 @@ void PieceStandTest::testSet()
   {
     const Ptype pi = (Ptype)i;
     const unsigned int num =	// 持駒になる最大の個数
-      ptypeTable.getIndexLimit(pi) - ptypeTable.getIndexMin(pi);
+      Ptype_Table.getIndexLimit(pi) - Ptype_Table.getIndexMin(pi);
     CPPUNIT_ASSERT_EQUAL(0u, pieces.get(pi));
     pieces.add(pi, num);
     for (int j=KING; j<=PTYPE_MAX; ++j)

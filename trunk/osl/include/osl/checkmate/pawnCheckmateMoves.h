@@ -19,18 +19,18 @@ namespace osl
 					       Position from, Position to)
       {
 	return ((ptype == PAWN) || (ptype == ROOK) || (ptype == BISHOP))
-	  && (canPromotePosition<P>(from) || canPromotePosition<P>(to));
+	  && (from.canPromote<P>() || to.canPromote<P>());
       }
       static bool effectiveOnlyIfPawnCheckmate(Player a, Ptype ptype, 
 					       Position from, Position to)
       {
 	return ((ptype == PAWN) || (ptype == ROOK) || (ptype == BISHOP))
-	  && (canPromotePosition(a, from) || canPromotePosition(a, to));
+	  && (from.canPromote(a) || to.canPromote(a));
       }
       static bool effectiveOnlyIfPawnCheckmate(Move m)
       {
-	return effectiveOnlyIfPawnCheckmate(getPlayer(m), getPtype(m),
-					    getFrom(m), getTo(m));
+	return effectiveOnlyIfPawnCheckmate(m.player(), m.ptype(),
+					    m.from(), m.to());
       }
       
       static bool hasParingNoPromote(bool isPromote, Ptype ptype)
@@ -44,7 +44,7 @@ namespace osl
        */
       static bool hasParingNoPromote(Move m)
       {
-	return hasParingNoPromote(isPromote(m), getPtype(m));
+	return hasParingNoPromote(m.isPromote(), m.ptype());
       }
     };
   } // namespace checkmate

@@ -22,7 +22,7 @@ namespace osl
       
       // toを今は捨てている
       bits::PieceOnBoardDirUnsafe<P,Type,CanP,Dir>::
-	generate(state,p,getNum(p),getPosition(p),newAction);
+	generate(state,p,p.number(),p.position(),newAction);
     }
 
 
@@ -39,8 +39,8 @@ namespace osl
     void Open<P>::
     generateOpenAttack(const SimpleState& state,Position from,Piece p,Action& action,Position to){
       // 
-      assert(getOwner(p)==P);
-      switch(getPtype(p)){
+      assert(p.owner()==P);
+      switch(p.ptype()){
       case PAWN: generateMoveNotDir<Action,PAWN,Dir>(state,p,action,to); break;
       case LANCE: generateMoveNotDir<Action,LANCE,Dir>(state,p,action,to); break;
       case KNIGHT: generateMoveNotDir<Action,KNIGHT,Dir>(state,p,action,to); break;

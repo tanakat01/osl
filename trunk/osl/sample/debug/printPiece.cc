@@ -6,12 +6,12 @@
 using namespace osl;
 int main()
 {
-    unsigned long long piece;
-    while (std::cin >> piece)
-    {
-	Piece p = static_cast<Piece>(piece);
-	std::cout << p << std::endl;
-    }
+  int piece;
+  while (std::cin >> piece)
+  {
+    Piece p = Piece::makeDirect(piece);
+    std::cout << p << std::endl;
+  }
 }
 
 

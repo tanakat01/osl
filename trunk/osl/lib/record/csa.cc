@@ -27,7 +27,8 @@ strToPos(const std::string& s)
 {
   int x=s.at(0)-'0';
   int y=s.at(1)-'0';
-  if(x==0 && y==0) return OFFBOARD;
+  if(x==0 && y==0) 
+    return Position::STAND();
   return newPosition(x,y);
 }
 
@@ -35,7 +36,7 @@ osl::Ptype osl::record::csa::
 strToPtype(const std::string& s)
 {
   for(int i=0;i<16;i++){
-    if(s == ptypeTable.getCsaName(static_cast<Ptype>(i))) 
+    if(s == Ptype_Table.getCsaName(static_cast<Ptype>(i))) 
       return static_cast<Ptype>(i);
   }
   throw CsaIOError("unknown std::string in csa::strToPtype "+s);
@@ -48,20 +49,20 @@ strToMove(const std::string& s,const SimpleState& state)
   Position fromPos=csa::strToPos(s.substr(1,2));
   Position toPos=csa::strToPos(s.substr(3,2));
   Ptype ptype=csa::strToPtype(s.substr(5,2));
-  if(fromPos==OFFBOARD){
+  if(fromPos==Position::STAND()){
     if (isPromoted(ptype))
       throw CsaIOError("drop with promote ?! in csa::strToMove "+s);
-    return newDrop(toPos,ptype,pl);
+    return Move(toPos,ptype,pl);
   }
   else{
     Piece p0=state.getPieceAt(fromPos);
     Piece p1=state.getPieceAt(toPos);
-    Ptype capturePtype=getPtype(p1);
-    bool isPromote=(getPtype(p0)!=ptype);
-    if (! ((getPtype(p0)==ptype)||(getPtype(p0)==unpromote(ptype))))
+    Ptype capturePtype=p1.ptype();
+    bool isPromote=(p0.ptype()!=ptype);
+    if (! ((p0.ptype()==ptype)||(p0.ptype()==unpromote(ptype))))
       throw CsaIOError("bad promotion in csa::strToMove "+s);
-    return newMove(fromPos,toPos,ptype,
-		   capturePtype,isPromote,pl);
+    return Move(fromPos,toPos,ptype,
+		capturePtype,isPromote,pl);
   }
 }
 
@@ -78,21 +79,21 @@ show(Player player)
 std::string osl::record::csa::
 show(Move move)
 {
-  if (move == MOVE_INVALID)
+  if (move.isPass())
     return "%TORYO";
-  return show(getPlayer(move))
-    + show(getFrom(move))
-    + show(getTo(move))
-    + show(getPtype(move));
+  return show(move.player())
+    + show(move.from())
+    + show(move.to())
+    + show(move.ptype());
 }
 
 std::string osl::record::csa::
 show(Position pos)
 {
-  if (isOffBoard(pos))
+  if (pos.isPieceStand())
     return "00";
-  const int x = getX(pos);
-  const int y = getY(pos);
+  const int x = pos.x();
+  const int y = pos.y();
   std::string result = "XX";
   result[0] = x + '0';
   result[1] = y + '0';
@@ -102,21 +103,21 @@ show(Position pos)
 std::string osl::record::csa::
 show(Ptype ptype)
 {
-  return ptypeTable.getCsaName(ptype);
+  return Ptype_Table.getCsaName(ptype);
 }
 
 std::string osl::record::csa::
 show(Piece piece)
 {
-  if (isEdge(piece))
+  if (piece.isEdge())
     return "   ";
-  if (isEmpty(piece))
+  if (piece.isEmpty())
     return " * ";
 
-  assert(isPiece(piece) && isPiece(getPtype(piece)));
-  assert(unpromote(getPtype(piece)) == numTable.getPtype(getNum(piece)));
-  return show(getOwner(piece)) 
-    + show(getPtype(piece));
+  assert(piece.isPiece() && isPiece(piece.ptype()));
+  assert(unpromote(piece.ptype()) == Piece_Table.getPtypeOf(piece.number()));
+  return show(piece.owner()) 
+    + show(piece.ptype());
 }
 
 /* ------------------------------------------------------------------------- */

@@ -69,29 +69,29 @@ void generatePromoteTest::testMove()
     Store store(moves);
     Promote<BLACK,State,Store,true>::generateMoves(eState,store);
     // 銀
-    CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(7,3),newPosition(8,4),PSILVER,PTYPE_EMPTY,true,BLACK)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(7,3),Position(8,4),PSILVER,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(7,3),newPosition(6,2),PSILVER,PTYPE_EMPTY,true,BLACK)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(7,3),Position(6,2),PSILVER,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
     // captureする手は生成しない
-    CPPUNIT_ASSERT(!moves.isMember(newMove(newPosition(7,3),newPosition(6,4),PSILVER,PAWN,true,BLACK)) ||
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(7,3),Position(6,4),PSILVER,PAWN,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
     // 歩
-    CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(4,4),newPosition(4,3),PPAWN,PTYPE_EMPTY,true,BLACK)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(4,4),Position(4,3),PPAWN,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    CPPUNIT_ASSERT(!moves.isMember(newMove(newPosition(2,5),newPosition(2,4),PTYPE_EMPTY,PAWN,false,BLACK)) ||
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,5),Position(2,4),PTYPE_EMPTY,PAWN,false,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
     // 飛車
-    CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(6,1),newPosition(5,1),PROOK,PTYPE_EMPTY,true,BLACK)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(5,1),PROOK,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(6,1),newPosition(7,1),PROOK,PTYPE_EMPTY,true,BLACK)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(7,1),PROOK,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(6,1),newPosition(6,2),PROOK,PTYPE_EMPTY,true,BLACK)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(6,2),PROOK,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(6,1),newPosition(6,3),PROOK,PTYPE_EMPTY,true,BLACK)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(6,3),PROOK,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
     // capture moveは生成しない．
-    CPPUNIT_ASSERT(!moves.isMember(newMove(newPosition(6,1),newPosition(6,4),PROOK,PAWN,true,BLACK)) ||
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(6,1),Position(6,4),PROOK,PAWN,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
     CPPUNIT_ASSERT((size_t)9==moves.size()  ||
 		   (std::cerr << eState << moves << std::endl,0));
@@ -119,29 +119,29 @@ void generatePromoteTest::testMove()
     Store store(moves);
     Promote<BLACK,State,Store,false>::generateMoves(eState,store);
     // 銀
-    CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(7,3),newPosition(8,4),PSILVER,PTYPE_EMPTY,true,BLACK)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(7,3),Position(8,4),PSILVER,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(7,3),newPosition(6,2),PSILVER,PTYPE_EMPTY,true,BLACK)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(7,3),Position(6,2),PSILVER,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
     // captureする手も生成する
-    CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(7,3),newPosition(6,4),PSILVER,PAWN,true,BLACK)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(7,3),Position(6,4),PSILVER,PAWN,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
     // 歩
-    CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(4,4),newPosition(4,3),PPAWN,PTYPE_EMPTY,true,BLACK)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(4,4),Position(4,3),PPAWN,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    CPPUNIT_ASSERT(!moves.isMember(newMove(newPosition(2,5),newPosition(2,4),PTYPE_EMPTY,PAWN,false,BLACK)) ||
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,5),Position(2,4),PTYPE_EMPTY,PAWN,false,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
     // 飛車
-    CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(6,1),newPosition(5,1),PROOK,PTYPE_EMPTY,true,BLACK)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(5,1),PROOK,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(6,1),newPosition(7,1),PROOK,PTYPE_EMPTY,true,BLACK)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(7,1),PROOK,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(6,1),newPosition(6,2),PROOK,PTYPE_EMPTY,true,BLACK)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(6,2),PROOK,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(6,1),newPosition(6,3),PROOK,PTYPE_EMPTY,true,BLACK)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(6,3),PROOK,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
     // capture moveも生成する．
-    CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(6,1),newPosition(6,4),PROOK,PAWN,true,BLACK)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(6,4),PROOK,PAWN,true,BLACK)) ||
 		   (std::cerr << eState << moves << std::endl,0));
     CPPUNIT_ASSERT_EQUAL((size_t)12,moves.size());
   }
@@ -176,7 +176,7 @@ static void testFile(const std::string& fileName)
       }
       for(size_t j=0;j<allMoves.size();j++){
 	Move move=allMoves[j];
-	if(isPromote(move) && getCapturePtype(move)==PTYPE_EMPTY){
+	if(move.isPromote() && move.capturePtype()==PTYPE_EMPTY){
 	  CPPUNIT_ASSERT(promoteMoves.isMember(move) ||
 			 (std::cerr << eState << promoteMoves << std::endl << move << std::endl,0)
 			 );
@@ -184,11 +184,9 @@ static void testFile(const std::string& fileName)
       }
       for(size_t j=0;j<promoteMoves.size();j++){
 	Move move=promoteMoves[j];
-	CPPUNIT_ASSERT( (eState.isValidMove(move,true)  &&
-			 isPromote(move) &&
-			 getCapturePtype(move)==PTYPE_EMPTY)||
-			(std::cerr << eState << promoteMoves << std::endl << move << std::endl,0)
-			);
+	CPPUNIT_ASSERT(eState.isValidMove(move,true)  
+		       && move.isPromote() 
+		       && move.capturePtype()==PTYPE_EMPTY);
       }
     }
     { // check capture
@@ -205,19 +203,14 @@ static void testFile(const std::string& fileName)
 	CPPUNIT_ASSERT(promoteMoves.size()==origSize);
       }
       for(size_t j=0;j<allMoves.size();j++){
-	Move move=allMoves[j];
-	if(isPromote(move)){
-	  CPPUNIT_ASSERT(promoteMoves.isMember(move) ||
-			 (std::cerr << eState << promoteMoves << std::endl << move << std::endl,0)
-			 );
+	const Move move=allMoves[j];
+	if (move.isPromote()){
+	  CPPUNIT_ASSERT(promoteMoves.isMember(move));
 	}
       }
       for(size_t j=0;j<promoteMoves.size();j++){
 	Move move=promoteMoves[j];
-	CPPUNIT_ASSERT( (eState.isValidMove(move,true)  &&
-			 isPromote(move))||
-			(std::cerr << eState << move << std::endl,0)
-			);
+	CPPUNIT_ASSERT(eState.isValidMove(move,true)  && move.isPromote());
       }
     }
     ApplyMoveOfTurn::doMove(eState, moves[i]);

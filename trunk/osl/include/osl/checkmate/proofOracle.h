@@ -26,7 +26,7 @@ namespace osl
 	check_assert((!guide) 
 		     || ((isCheckmateSuccess(guide->proofDisproof())
 			  && (guide->hasBestMove() 
-			      && getPlayer(guide->getBestMove()->move) == Attacker))
+			      && guide->getBestMove()->move.player() == Attacker))
 			 || (guide->dump(), 0)));
 	// (guide->proofDisproof() == NoEscape)
       }
@@ -58,7 +58,7 @@ namespace osl
       ProofOracleAttack<Attacker> expandOracle(Move defense)
       {
 	check_assert(guide);
-	check_assert(alt(getPlayer(defense)) == Attacker);
+	check_assert(alt(defense.player()) == Attacker);
 	const CheckMoveList& moves 
 	  = (guide->finalByDominance() 
 	     ? guide->finalByDominance()->moves

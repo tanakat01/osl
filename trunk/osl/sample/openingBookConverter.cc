@@ -33,7 +33,7 @@ OpeningBookConverter::OpeningBookConverter(const char *filename)
   }
   while (true)
   {
-    osl::Move move=static_cast<osl::Move>(readInt(ifs));
+    osl::Move move=osl::Move::makeDirect(readInt(ifs));
     int stateIndex=readInt(ifs);
     if (!ifs)
       break;
@@ -47,7 +47,7 @@ OpeningBookConverter::writeInt(std::ofstream& ofs, int n)
   char buf[4];
   for (int i = 0; i < 4; i++)
   {
-    // $BC/$+(B2$B9`1i;;;R$NM%@h=g0L$r(B...
+    // Ã¯¤«2¹à±é»»»Ò¤ÎÍ¥Àè½ç°Ì¤ò...
     buf[i] = (n >> (8 * (4 - i - 1))) & 255;
   }
   ofs.write(buf, 4);
@@ -69,7 +69,7 @@ OpeningBookConverter::write(const char* filename)
   for (osl::vector<osl::record::opening::OBMove>::const_iterator it = moves.begin();
        it != moves.end(); ++it)
   {
-    writeInt(ofs, static_cast<int>(it->getMove()));
+    writeInt(ofs, it->getMove().intValue());
     writeInt(ofs, it->getStateIndex());
   }
 }
@@ -94,7 +94,7 @@ OpeningBookConverter::writeInNewFormat(std::ofstream& ofs)
     {
       const osl::record::opening::OBMove& move = moves[i + it->getOBMoveIndex()];
       const OBState& state = states[move.getStateIndex()];
-      if (osl::getPlayer(move.getMove()) == osl::BLACK)
+      if (move.getMove().player() == osl::BLACK)
 	raw_weight.push_back((double) state.getBlackWinCount()
 			     / (state.getBlackWinCount() +
 				state.getWhiteWinCount()));

@@ -70,20 +70,19 @@ void generateCaptureMovesTest::testMove(SimpleState& state)
 
   MoveVector moves;
   Store store(moves);
-  GenerateCapture::generate(BLACK,eState,newPosition(6,4),store);
+  GenerateCapture::generate(BLACK,eState,Position(6,4),store);
   moves.unique();
-  CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(6,1),newPosition(6,4),PROOK,PAWN,true,BLACK)) ||
+  CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(6,4),PROOK,PAWN,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-  CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(6,1),newPosition(6,4),ROOK,PAWN,false,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(7,3),newPosition(6,4),PSILVER,PAWN,true,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(7,3),newPosition(6,4),SILVER,PAWN,false,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(6,5),newPosition(6,4),PAWN,PAWN,false,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(5,3),newPosition(6,4),PBISHOP,PAWN,false,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(6,4),ROOK,PAWN,false,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Position(7,3),Position(6,4),PSILVER,PAWN,true,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Position(7,3),Position(6,4),SILVER,PAWN,false,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Position(6,5),Position(6,4),PAWN,PAWN,false,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Position(5,3),Position(6,4),PBISHOP,PAWN,false,BLACK)));
   CPPUNIT_ASSERT(moves.size()==6);
 
   for(size_t i=0;i<moves.size();i++)
-    CPPUNIT_ASSERT(eState.isValidMove(moves[i]) ||
-		   (std::cout << eState << moves[i] << std::endl,0));
+    CPPUNIT_ASSERT(eState.isValidMove(moves[i]));
   moves.clear();
 }
 
@@ -108,9 +107,9 @@ static void testFile(const std::string& fileName)
     for(int y=1;y<=9;y++)
       for(int x=9;x>0;x--)
       {
-	Position pos=newPosition(x,y);
+	Position pos=Position(x,y);
 	Piece p=eState.getPieceAt(pos);
-	if(!isEmpty(p) && getOwner(p)==alt(eState.getTurn()))
+	if(! p.isEmpty() && p.owner()==alt(eState.getTurn()))
 	{
 	  MoveVector captureMoves;
 	  Store storeCapture(captureMoves);
@@ -119,13 +118,13 @@ static void testFile(const std::string& fileName)
 	  for(size_t j=0;j<captureMoves.size();j++)
 	  {
 	    CPPUNIT_ASSERT( (eState.isValidMove(captureMoves[j],true)  &&
-			     getTo(captureMoves[j])==pos ) ||
+			     captureMoves[j].to()==pos ) ||
 			    (std::cerr << eState << captureMoves[j] << std::endl,0)
 	      );
 	  }
 	  for(size_t j=0;j<allMoves.size();j++)
 	  {
-	    if(getTo(allMoves[j])==pos)
+	    if(allMoves[j].to()==pos)
 	    {
 	      CPPUNIT_ASSERT(captureMoves.isMember(allMoves[j])||
 			     (std::cerr << eState << pos << std::endl << allMoves[j] << std::endl << captureMoves << std::endl,0));
@@ -176,10 +175,10 @@ void generateCaptureMovesTest::testCase1()
 
   MoveVector moves;
   Store store(moves);
-  GenerateCapture::generate(BLACK,eState,newPosition(3,6),store);
+  GenerateCapture::generate(BLACK,eState,Position(3,6),store);
   moves.unique();
 
-  CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(3,7),newPosition(3,6),PAWN,PAWN,false,BLACK)) ||
+  CPPUNIT_ASSERT(moves.isMember(Move(Position(3,7),Position(3,6),PAWN,PAWN,false,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
   
 }

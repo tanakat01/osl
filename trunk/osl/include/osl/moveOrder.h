@@ -18,22 +18,22 @@ namespace osl
       {
 	while (true)
 	{
-	  if (getCapturePtype(*first) == PTYPE_EMPTY)
+	  if (first->capturePtype() == PTYPE_EMPTY)
 	    break;
 	  ++first;
 	  if (! (first < last))
 	    return;
 	}
-	assert(getCapturePtype(*first) == PTYPE_EMPTY);
+	assert(first->capturePtype() == PTYPE_EMPTY);
 	while (true)
 	{
 	  if (! (first < last))
 	    return;
-	  if (getCapturePtype(*last) != PTYPE_EMPTY)
+	  if (last->capturePtype() != PTYPE_EMPTY)
 	    break;
 	  --last;
 	}
-	assert(getCapturePtype(*last) != PTYPE_EMPTY);
+	assert(last->capturePtype() != PTYPE_EMPTY);
 	assert(first < last);
 	std::swap(*first, *last);
 	++first;

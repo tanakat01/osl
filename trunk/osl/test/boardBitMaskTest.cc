@@ -24,71 +24,71 @@ void boardBitMaskTest::testShowTable(){
   if(isShortTest) return;
   for(int y=1;y<=9;y++)
     for(int x=1;x<=9;x++){
-      Position pos=newPosition(x,y);
-      std::cout << pos << ":" << boardBitMaskTable.getMask(pos) << std::endl;
+      Position pos=Position(x,y);
+      std::cout << pos << ":" << Board_Bit_Mask_Table.getMask(pos) << std::endl;
     }
   {
-    Position pos1=newPosition(1,1);
-    Position pos2=newPosition(9,9);
+    Position pos1=Position(1,1);
+    Position pos2=Position(9,9);
     std::cout << "rookBetweenMask[" << pos1 << "][" << pos2 << "]=" << 
       std::endl <<
-      boardBitMaskTable.getRookMask(pos1,pos2) << std::endl;
+      Board_Bit_Mask_Table.getRookMask(pos1,pos2) << std::endl;
   }
   {
-    Position pos1=newPosition(5,5);
-    Position pos2=newPosition(5,9);
+    Position pos1=Position(5,5);
+    Position pos2=Position(5,9);
     std::cout << "rookBetweenMask[" << pos1 << "][" << pos2 << "]=" << 
       std::endl <<
-      boardBitMaskTable.getRookMask(pos1,pos2) << std::endl;
+      Board_Bit_Mask_Table.getRookMask(pos1,pos2) << std::endl;
   }
   {
-    Position pos1=newPosition(1,1);
-    Position pos2=newPosition(9,1);
+    Position pos1=Position(1,1);
+    Position pos2=Position(9,1);
     std::cout << "rookBetweenMask[" << pos1 << "][" << pos2 << "]=" << 
       std::endl <<
-      boardBitMaskTable.getRookMask(pos1,pos2) << std::endl;
+      Board_Bit_Mask_Table.getRookMask(pos1,pos2) << std::endl;
   }
   {
-    Position pos1=newPosition(1,1);
-    Position pos2=newPosition(9,9);
+    Position pos1=Position(1,1);
+    Position pos2=Position(9,9);
     std::cout << "bishopBetweenMask[" << pos1 << "][" << pos2 << "]=" << 
       std::endl <<
-      boardBitMaskTable.getBishopMask(pos1,pos2) << std::endl;
+      Board_Bit_Mask_Table.getBishopMask(pos1,pos2) << std::endl;
   }
   {
-    Position pos1=newPosition(5,5);
-    Position pos2=newPosition(5,9);
+    Position pos1=Position(5,5);
+    Position pos2=Position(5,9);
     std::cout << "bishopBetweenMask[" << pos1 << "][" << pos2 << "]=" << 
       std::endl <<
-      boardBitMaskTable.getBishopMask(pos1,pos2) << std::endl;
+      Board_Bit_Mask_Table.getBishopMask(pos1,pos2) << std::endl;
   }
   {
-    Position pos1=newPosition(1,9);
-    Position pos2=newPosition(9,1);
+    Position pos1=Position(1,9);
+    Position pos2=Position(9,1);
     std::cout << "bishopBetweenMask[" << pos1 << "][" << pos2 << "]=" << 
       std::endl <<
-      boardBitMaskTable.getBishopMask(pos1,pos2) << std::endl;
+      Board_Bit_Mask_Table.getBishopMask(pos1,pos2) << std::endl;
   }
   {
-    Position pos1=newPosition(1,1);
-    Position pos2=newPosition(1,9);
+    Position pos1=Position(1,1);
+    Position pos2=Position(1,9);
     std::cout << "lanceBetweenMask[" << pos1 << "][" << pos2 << "]=" << 
       std::endl <<
-      boardBitMaskTable.getLanceMask(pos1,pos2) << std::endl;
+      Board_Bit_Mask_Table.getLanceMask(pos1,pos2) << std::endl;
   }
   {
-    Position pos1=newPosition(1,9);
-    Position pos2=newPosition(1,1);
+    Position pos1=Position(1,9);
+    Position pos2=Position(1,1);
     std::cout << "lanceBetweenMask[" << pos1 << "][" << pos2 << "]=" << 
       std::endl <<
-      boardBitMaskTable.getLanceMask(pos1,pos2) << std::endl;
+      Board_Bit_Mask_Table.getLanceMask(pos1,pos2) << std::endl;
   }
   {
-    Position pos1=newPosition(1,9);
-    Position pos2=newPosition(9,1);
+    Position pos1=Position(1,9);
+    Position pos2=Position(9,1);
     std::cout << "lanceBetweenMask[" << pos1 << "][" << pos2 << "]=" << 
       std::endl <<
-      boardBitMaskTable.getLanceMask(pos1,pos2) << std::endl;
+      Board_Bit_Mask_Table.getLanceMask(pos1,pos2) << std::endl;
   }
 }
 

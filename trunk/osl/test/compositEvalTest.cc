@@ -34,7 +34,7 @@ using namespace osl;
 void compositEvalTest::testLoad()
 {
   const char *filename = "../data/sibling.pair";
-  CPPUNIT_ASSERT(piecePairEvalTable.loadFromBinaryFile(filename));
+  CPPUNIT_ASSERT(Piece_Pair_Eval_Table.loadFromBinaryFile(filename));
 }
 
 void compositEvalTest::testConsistent()
@@ -92,7 +92,7 @@ void compositEvalTest::testDoUndoMove(){
     vector<osl::Move> moves=rec.getMoves();
   
     size_t depth=0;
-    if(getPlayer(*moves.begin())==BLACK){
+    if (moves.begin()->player() == BLACK) {
       typedef RecursiveDoUndoMove<BLACK,CompositEvalHashEffectState> rec_t;
       rec_t func(eState, &*moves.begin(), &*moves.end(), &depth);
       ApplyMove<BLACK>::doUndoMove(eState, *moves.begin(), func);

@@ -14,28 +14,28 @@ void osl::DoUndoMoveLock::
 init(State& s, osl::Move move)
 {
   state = &s;
-  assert(state->getTurn() == getPlayer(move));
-  assert(move && isValid(move));
-  const Position from=getFrom(move);
-  const Position to=getTo(move);
-  if (isOffBoard(from))
+  assert(state->getTurn() == move.player());
+  assert(move.isValid());
+  const Position from=move.from();
+  const Position to=move.to();
+  if (from.isPieceStand())
   {
-    assert(state->getPieceAt(to) == PIECE_EMPTY);
-    cleaner.reset(new DoUndoMoveLockDrop<State>(s,to,getPtype(move)));
+    assert(state->getPieceAt(to) == Piece::EMPTY());
+    cleaner.reset(new DoUndoMoveLockDrop<State>(s,to,move.ptype()));
   }
   else
   {
-    assert(state->getPieceAt(from) != PIECE_EMPTY);
+    assert(state->getPieceAt(from) != Piece::EMPTY());
     const Piece captured=state->getPieceAt(to);
-    if (captured != PIECE_EMPTY)
+    if (captured != Piece::EMPTY())
     {
       cleaner.reset(new DoUndoMoveLockCapture<State>
-		      (s,from,to,captured,getPromoteMask(move)));
+		      (s,from,to,captured,move.promoteMask()));
     }
     else
     {
       cleaner.reset(new DoUndoMoveLockSimple<State>
-		      (s,from,to,getPromoteMask(move)));
+		      (s,from,to,move.promoteMask()));
     }
   }
   state->changeTurn();

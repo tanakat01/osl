@@ -37,14 +37,15 @@ namespace osl
   class NumSimpleEffectTable
   {
   protected:
-    CArray<NumBitmapEffect, POSITION_SIZE> effects;
+    CArray<NumBitmapEffect, Position::SIZE> effects;
   public:
     template<Player P,Ptype T,Direction Dir>
     void xorEffectShort(Position pos,int num)
     {
       if ((PtypeTraits<T>::moveMask & DirectionTraits<Dir>::mask)!=0)
       {
-	effects[pos+DirectionPlayerTraits<Dir,P>::offset].xorNum(num);
+	const Position target = pos+DirectionPlayerTraits<Dir,P>::offset();
+	effects[target.index()].xorNum(num);
       }
     }
     /** このDirectionは黒にとってのdirection */
@@ -54,15 +55,15 @@ namespace osl
       if ((PtypeTraits<T>::moveMask & DirectionTraits<DirectionPlayerTraits<Dir,P>::directionByBlack>::mask)!=0)
       {
 
-	Offset offset=DirectionPlayerTraits<Dir,BLACK>::offset;
-	assert(offset!=0);
+	Offset offset=DirectionPlayerTraits<Dir,BLACK>::offset();
+	assert(!offset.zero());
 
 	mask_t longMask=makeLongMask(num);
 	for (;;)
 	{
 	  pos=pos+offset;
-	  effects[pos].xorMask(1,longMask);
-	  if (!isEmpty(state.getPieceAt(pos))) break;
+	  effects[pos.index()].xorMask(1,longMask);
+	  if (! state.getPieceAt(pos).isEmpty()) break;
 	}
       }
     }
@@ -71,7 +72,7 @@ namespace osl
     void xorEffect(const State& state,PtypeO ptypeo,Position pos,int num);
     void xorEffect(const State& state,Piece p)
     {
-      xorEffect(state,getPtypeO(p),getPosition(p),getNum(p));
+      xorEffect(state,p.ptypeO(),p.position(),p.number());
     }
     void init(const State& state);
     NumSimpleEffectTable(const State& state)
@@ -80,7 +81,7 @@ namespace osl
     }
     const NumBitmapEffect getEffect(Position pos) const
     {
-      return effects[static_cast<int>(pos)];
+      return effects[pos.index()];
     }
     void xorBlockAt(const State& state,Position pos,PtypeO ptypeo);
     friend bool operator== <>(const NumSimpleEffectTable& et1,const NumSimpleEffectTable& et2);
@@ -185,8 +186,8 @@ namespace osl
       while (mask1!=static_cast<mask_t>(0))
       {
 	int num=getOne(mask1)+longToNumOffset;
-	Position from = getPosition(getPieceOf(num));
-	Direction dir=directionTable.getLongDirection<BLACK>(positionDiff(to,from));
+	Position from = getPieceOf(num).position();
+	Direction dir=Direction_Table.getLongDirection<BLACK>(Offset32(to,from));
 	if (dir==DirectionPlayerTraits<Dir,P>::directionByBlack)
 	  return true;
       }
@@ -197,7 +198,7 @@ namespace osl
      * @param target 対象のマス
      */
     bool hasEffectBy(Player player,Position target) const {
-      assert(isOnBoard(target));
+      assert(target.isOnBoard());
       return !(getOnBoardMask(player)&getEffect(target)).isEmpty();
     }
 
@@ -208,9 +209,9 @@ namespace osl
      * @param target 対象のマス
      */
     bool hasEffectNotBy(Player player,Piece piece,Position target) const {
-      assert(getOwner(piece)==player);
+      assert(piece.owner()==player);
       PieceMask onBoardMask=getOnBoardMask(player);
-      int num=getNum(piece);
+      int num=piece.number();
       onBoardMask.clearNum(num);
       return !(onBoardMask&getEffect(target)).isEmpty();
     }
@@ -232,8 +233,8 @@ namespace osl
      */
     bool hasEffectByPiece(Piece attack, Position target) const 
     {
-      assert(isOnBoard(target));
-      return getEffect(target).isSet(getNum(attack));
+      assert(target.isOnBoard());
+      return getEffect(target).isSet(attack.number());
     }
     /**
      * 利きの数を2まで数える
@@ -280,17 +281,17 @@ namespace osl
     }
     /**
      * 利きがある時に1つだけpieceを返す．
-     * ない時はPIECE_EMPTYを返す
+     * ない時はPiece::EMPTY()を返す
      * @param P(template) 攻撃側
      * @param p ターゲットの位置
      */
     template<Player P> 
     Piece hasEffectPiece(Position p) const
     {
-      assert(isOnBoard(p));
+      assert(p.isOnBoard());
 #if OSL_WORDSIZE == 64
       const PieceMask pieceMask=getOnBoardMask(P)&getEffect(p);
-      if (pieceMask.isEmpty()) return PIECE_EMPTY;
+      if (pieceMask.isEmpty()) return Piece::EMPTY();
       return getPieceOf(bsf(pieceMask.getMask(0)));
 #elif OSL_WORDSIZE == 32
       const PieceMask& onBoardMask=getOnBoardMask(P);
@@ -312,7 +313,7 @@ namespace osl
 	  return getPieceOf(num);
 	}
 	else{
-	  return PIECE_EMPTY;
+	  return Piece::EMPTY();
 	}
       }
 #endif
@@ -378,7 +379,7 @@ namespace osl
     template<Player P,class Action>
     void forEachEffectNotBy(Position pos,Piece piece,Action & action) const {
       PieceMask pieceMask=getOnBoardMask(P);
-      pieceMask.clearNum(getNum(piece));
+      pieceMask.clearNum(piece.number());
       PieceMask effectMask=(PieceMask)getEffect(pos);
       pieceMask=(pieceMask&effectMask);
 #if OSL_WORDSIZE == 64
@@ -419,8 +420,8 @@ namespace osl
      */
     bool hasEffectTo(Piece attackerPiece,Position targetPosition) const
     {
-      assert(isPiece(attackerPiece) && isOnBoard(targetPosition));
-      return getEffect(targetPosition).isSet(getNum(attackerPiece));
+      assert(attackerPiece.isPiece() && targetPosition.isOnBoard());
+      return getEffect(targetPosition).isSet(attackerPiece.number());
     }
 
     template<Player P>
@@ -439,12 +440,12 @@ namespace osl
     /**
      * @param P(template) - 利きをつけている側のプレイヤ
      * @param target - 利きをつけられた場所
-     * @param attackerPiece - multiple attackの場合はPIECE_EMPTY
+     * @param attackerPiece - multiple attackの場合はPiece::EMPTY()
      *        そうでないなら利きをつけている駒を返す
      */
     template<Player P>
     bool hasEffectBy(Position target,Piece& attackerPiece) const {
-      attackerPiece=PIECE_EMPTY;
+      attackerPiece=Piece::EMPTY();
       const PieceMask& pieceMask=getOnBoardMask(P)&getEffect(target);
 #if OSL_WORDSIZE == 64
       mask_t mask=pieceMask.getMask(0);
@@ -499,14 +500,14 @@ namespace osl
     /**
      * 一手前の手が王手かどうか
      * 一つの駒による王手の場合はattckPieceにその駒を入れる
-     * 複数の駒による王手の場合はPIECE_EMPTYを入れる
+     * 複数の駒による王手の場合はPiece::EMPTY()を入れる
      * @param P(template) - 現在の手番(したがって, 前回のmoveはalt(P))
      */
     template<Player P>
     bool lastMoveIsCheck(Move lastMove,Piece &attackPiece) const
     {
       return hasEffectBy<PlayerTraits<P>::opponent>
-	(getPosition(getPieceOf(KingTraits<P>::index)),attackPiece);
+	(getPieceOf(KingTraits<P>::index).position(),attackPiece);
     }
   };
 
@@ -544,12 +545,12 @@ namespace osl
 		  PtypeO& oldPtypeO, PtypeO& newPtypeO)
     {
       oldPiece=s.getPieceAt(from);
-      Piece newPiece=promoteWithMask(oldPiece,promoteMask);
+      Piece newPiece=oldPiece.promoteWithMask(promoteMask);
       newPiece+=(to-from);
-      num=getNum(oldPiece);
+      num=oldPiece.number();
 
-      oldPtypeO=getPtypeO(oldPiece);
-      newPtypeO=getPtypeO(newPiece);
+      oldPtypeO=oldPiece.ptypeO();
+      newPtypeO=newPiece.ptypeO();
       // 自分自身の効きを外す
       s.setPieceOf(num,newPiece);
       s.effects.xorEffect(s,oldPtypeO,from,num);
@@ -557,7 +558,7 @@ namespace osl
       // あるいは自分自身のブロック
       s.setBoard(to,newPiece);
       s.effects.xorBlockAt(s,to,newPtypeO);
-      s.setBoard(from,PIECE_EMPTY);
+      s.setBoard(from,Piece::EMPTY());
       s.effects.xorBlockAt(s,from,oldPtypeO);
       // 
       s.effects.xorEffect(s,newPtypeO,to,num);
@@ -570,7 +571,7 @@ namespace osl
       s.effects.xorEffect(s,newPtypeO,to,num);
       s.setBoard(from,oldPiece);
       s.effects.xorBlockAt(s,from,oldPtypeO);
-      s.setBoard(to,PIECE_EMPTY);
+      s.setBoard(to,Piece::EMPTY());
       s.effects.xorBlockAt(s,to,newPtypeO);
       // 
       s.effects.xorEffect(s,oldPtypeO,from,num);
@@ -622,17 +623,17 @@ namespace osl
 #if OSL_WORDSIZE == 64
       numIndex=0;
 #elif OSL_WORDSIZE == 32
-      numIndex=ptypeTable.getIndex(ptype);
+      numIndex=Ptype_Table.getIndex(ptype);
 #endif
       const mask_t ownMochigoma=
-	s.getOffBoardMask(P).getMask(numIndex) & ptypeTable.getMaskLow(ptype);
+	s.getOffBoardMask(P).getMask(numIndex) & Ptype_Table.getMaskLow(ptype);
       assert(ownMochigoma!=0);
       numLow = bsf(ownMochigoma);
       num = numLow|(numIndex<<5);
       oldPiece=s.getPieceOf(num);
       Piece newPiece=oldPiece;
-      newPiece+=to-OFFBOARD;
-      ptypeO=getPtypeO(newPiece);
+      newPiece+=to-Position::STAND();
+      ptypeO=newPiece.ptypeO();
       s.setPieceOf(num,newPiece);
       s.effects.xorEffect(s,ptypeO,to,num);
       s.setBoard(to,newPiece);
@@ -647,7 +648,7 @@ namespace osl
     {
       s.getOffBoardMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
       s.getOnBoardMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
-      s.setBoard(to,PIECE_EMPTY);
+      s.setBoard(to,Piece::EMPTY());
       s.effects.xorEffect(s,ptypeO,to,num);
       s.effects.xorBlockAt(s,to,ptypeO);
       s.setPieceOf(num,oldPiece);
@@ -697,27 +698,27 @@ namespace osl
 		  PtypeO& newPtypeO, int& num0, int& num1, 
 		  int& num1Index, mask_t& num1Mask)
     {
-      num1=getNum(target);
+      num1=target.number();
       num1Index=PieceMask::numToIndex(num1);
       num1Mask=PieceMask::numToMask(num1);
       s.getOnBoardMask(PlayerTraits<P>::opponent).xorMask(num1Index,num1Mask);
       s.getOffBoardMask(P).xorMask(num1Index,num1Mask);
       oldPiece=s.getPieceAt(from);
-      Piece newPiece=promoteWithMask(oldPiece,promoteMask);
+      Piece newPiece=oldPiece.promoteWithMask(promoteMask);
       newPiece+=(to-from);
-      num0=getNum(oldPiece);
+      num0=oldPiece.number();
       s.setPieceOf(num0,newPiece);
-      s.setPieceOf(num1,captured(target));
+      s.setPieceOf(num1,target.captured());
       
-      oldPtypeO=getPtypeO(oldPiece);
-      newPtypeO=getPtypeO(newPiece);
-      capturePtypeO=getPtypeO(target);
+      oldPtypeO=oldPiece.ptypeO();
+      newPtypeO=newPiece.ptypeO();
+      capturePtypeO=target.ptypeO();
       s.effects.xorEffect(s,capturePtypeO,to,num1);
       s.effects.xorEffect(s,oldPtypeO,from,num0);
       s.setBoard(to,newPiece);
       s.effects.xorBlockAt(s,to,capturePtypeO);
       s.effects.xorBlockAt(s,to,newPtypeO);
-      s.setBoard(from,PIECE_EMPTY);
+      s.setBoard(from,Piece::EMPTY());
       s.effects.xorBlockAt(s,from,oldPtypeO);
       s.effects.xorEffect(s,newPtypeO,to,num0);
     }
@@ -757,7 +758,7 @@ namespace osl
 	     capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask);
 
     s.changeTurn();
-    const Ptype capturePtype=getPtype(target);
+    const Ptype capturePtype=target.ptype();
     if (capturePtype==PAWN)
     {
       s.clearPawn(PlayerTraits<P>::opponent,to);

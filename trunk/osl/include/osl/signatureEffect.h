@@ -22,14 +22,14 @@ namespace osl
 	for(int x=1;x<=9;x++){
 	  Position pos=newPosition(x,y);
 	  PtypeO ptypeO=getPtypeO(state.getPieceAt(pos));
-	  set(pos,moveSignatureTable.getSignature(ptypeO));
+	  set(pos,Move_Signature_Table.getSignature(ptypeO));
 	}
     }
     MoveSignature get(Position pos) const{
-      return signatures[pos];
+      return signatures[pos.index()];
     }
     void set(Position pos,MoveSignature signature){ 
-      signatures[pos]=signature;
+      signatures[pos.index()]=signature;
     }
   };
 
@@ -67,10 +67,10 @@ namespace osl
 				 Position from, Position to, int promoteMask,F& func){
       /* signatureのset */
       Piece oldPiece=s.getPieceAt(from);
-      PtypeO ptypeO=getPtypeO(promoteWithMask(oldPiece,promoteMask));
+      PtypeO ptypeO=oldPiece.promoteWithMask(promoteMask).ptypeO();
       MoveSignature oldSignature=s.getSignature(from);
       s.setSignature(from,signature_EMPTY);
-      s.setSignature(to,moveSignatureTable.getSignature(ptypeO));
+      s.setSignature(to,Move_Signature_Table.getSignature(ptypeO));
 
       ApplyDoUndoSimpleMove<P,BaseState>::doUndoSimpleMove(s,from,to,promoteMask,func);
 
@@ -89,7 +89,7 @@ namespace osl
 			       Position to, Ptype ptype,F& func){
       /* signatureのset */
       PtypeO ptypeO=newPtypeO(P,ptype);
-      s.setSignature(to,moveSignatureTable.getSignature(ptypeO));
+      s.setSignature(to,Move_Signature_Table.getSignature(ptypeO));
 
       ApplyDoUndoDropMove<P,BaseState>::doUndoDropMove(s,to,ptype,func);
       /* signatureのundo */
@@ -107,11 +107,11 @@ namespace osl
 				  Position from,Position to, Piece p1, int promoteMask,F& func){
       /* signatureのset */
       Piece oldPiece=s.getPieceAt(from);
-      PtypeO ptypeO=getPtypeO(promoteWithMask(oldPiece,promoteMask));
+      PtypeO ptypeO=oldPiece.promoteWithMask(promoteMask).ptypeO();
       MoveSignature oldSignatureFrom=s.getSignature(from);
       s.setSignature(from,signature_EMPTY);
       MoveSignature oldSignatureTo=s.getSignature(to);
-      s.setSignature(to,moveSignatureTable.getSignature(ptypeO));
+      s.setSignature(to,Move_Signature_Table.getSignature(ptypeO));
       /* base classの呼び出し */
       ApplyDoUndoCaptureMove<P,BaseState>::doUndoCaptureMove(s,from,to,p1,promoteMask,func);
       /* signatureの書き戻し */

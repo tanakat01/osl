@@ -18,7 +18,7 @@ namespace osl
     struct DefenseSimulation
     {
       /** 
-       * oracle で反証された時に，drop で getPtype(oracle.move) が同じ兄弟が
+       * oracle で反証された時に，drop で oracle.move.ptype() が同じ兄弟が
        * 反証できるかどうかをシミュレーションする．
        */
       template<class State, class Table>

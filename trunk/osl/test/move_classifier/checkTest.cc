@@ -61,7 +61,7 @@ void CheckTest::testIsCheck(){
     "P-00KA\n"
     "+\n";
   NumEffectState state((CsaString(stateString).getInitialState()));
-  const Move m = newDrop(newPosition(7,1),GOLD,BLACK);
+  const Move m = Move(Position(7,1),GOLD,BLACK);
   using namespace move_classifier;
   CPPUNIT_ASSERT_EQUAL(false, PlayerMoveAdaptor<Check>::isMember(state, m));
 }
@@ -70,7 +70,7 @@ template<typename State>
 static bool isCheckDoUndo(State& state,Move move)
 {
   DoUndoMoveLock lock(state, move);
-  return state.hasEffectBy(getPlayer(move),state.getKingPosition(alt(getPlayer(move))));
+  return state.hasEffectBy(move.player(),state.getKingPosition(alt(move.player())));
 }
 
 template<typename State> 
@@ -78,10 +78,10 @@ static bool isCheck(Player turn, const State& state,Move move)
 {
   if(turn==BLACK)
     return Check<BLACK>::
-      isMember(state,getPtype(move),getFrom(move),getTo(move));
+      isMember(state,move.ptype(),move.from(),move.to());
   else
     return Check<WHITE>::
-      isMember(state,getPtype(move),getFrom(move),getTo(move));
+      isMember(state,move.ptype(),move.from(),move.to());
 }
 
 template<class State>
@@ -98,9 +98,7 @@ static void testMoveFile(const std::string& fileName){
       generateMoves(turn,state,store);
     for(size_t j=0;j<allMoves.size();j++){
       Move move=allMoves[j];
-      CPPUNIT_ASSERT((isCheckDoUndo(state,move) == isCheck(turn, state,move))
-		     || (std::cerr << state << std::endl << move 
-			 << std::endl,0));
+      CPPUNIT_ASSERT(isCheckDoUndo(state,move) == isCheck(turn, state,move));
     }
     ApplyMoveOfTurn::doMove(state, moves[i]);
   }

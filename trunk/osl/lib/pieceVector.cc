@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 #include "osl/pieceVector.h"
 #include "osl/pieceEval.h"
 #include <algorithm>
@@ -11,9 +8,9 @@ namespace osl
   struct PieceLessThan
   {
     bool operator()(Piece p0,Piece p1){
-      const Ptype ptype0=unpromote(getPtype(p0));
-      const Ptype ptype1=unpromote(getPtype(p1));
-      return ptypeEvalTable.getVal(ptype0)<ptypeEvalTable.getVal(ptype1);
+      const Ptype ptype0=unpromote(p0.ptype());
+      const Ptype ptype1=unpromote(p1.ptype());
+      return Ptype_Eval_Table.getVal(ptype0)<Ptype_Eval_Table.getVal(ptype1);
     }
   };
 } // namespace osl

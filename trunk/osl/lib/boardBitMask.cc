@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 #include "osl/boardBitMask.h"
 #include "osl/ptype.h"
 #include <iostream>
@@ -22,29 +19,29 @@ namespace osl{
   
 
   void BoardBitMaskTable::initMaskOfPosition(){
-    for(int i=0;i<POSITION_SIZE;i++){
+    for(int i=0;i<Position::SIZE;i++){
       maskOfPosition[i].clearAll();
     }
     for(int y=1;y<=9;y++)
       for(int x=1;x<=9;x++){
 	Position pos=newPosition(x,y);
-	maskOfPosition[pos].setBit(BoardBitMask::positionToOffset(pos));
+	maskOfPosition[pos.index()].setBit(BoardBitMask::positionToOffset(pos));
       }
   }
 
   static void setBetweenMask(BoardBitMask& mask,Position from,Position to,
 			     Ptype ptype){
     Offset offset=
-      effectOffset(ptypeTable.getEffect(newPtypeO(BLACK,ptype),positionDiff(to,from)));
-    if(offset==OFFSET_ZERO) return;
+      effectOffset(Ptype_Table.getEffect(newPtypeO(BLACK,ptype),Offset32(to,from)));
+    if(offset.zero()) return;
     mask.clearAll();
     for(Position pos=from+offset;pos!=to;pos+=offset){
       mask.setBit(pos);
     }
   }
   void BoardBitMaskTable::initBetweenMask(){
-    for(int j=0;j<POSITION_SIZE;j++){
-      for(int i=0;i<POSITION_SIZE;i++){
+    for(int j=0;j<Position::SIZE;j++){
+      for(int i=0;i<Position::SIZE;i++){
 	rookBetweenMask[i][j].setAll();
 	lanceBetweenMask[i][j].setAll();
 	bishopBetweenMask[i][j].setAll();
@@ -59,9 +56,9 @@ namespace osl{
 	    /**
 	     * 利きがあったら対応するビットを立てる
 	     */
-	    setBetweenMask(lanceBetweenMask[from][to],from,to,LANCE);
-	    setBetweenMask(bishopBetweenMask[from][to],from,to,BISHOP);
-	    setBetweenMask(rookBetweenMask[from][to],from,to,ROOK);
+	    setBetweenMask(lanceBetweenMask[from.index()][to.index()],from,to,LANCE);
+	    setBetweenMask(bishopBetweenMask[from.index()][to.index()],from,to,BISHOP);
+	    setBetweenMask(rookBetweenMask[from.index()][to.index()],from,to,ROOK);
 	  }
       }
   }

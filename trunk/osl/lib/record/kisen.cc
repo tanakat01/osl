@@ -22,7 +22,7 @@ namespace record
     if(1<=c1 && c1<=0x51){
       Position from=convertPosition(c1),to;
       Piece fromPiece=state.getPieceAt(from);
-      assert(getOwner(fromPiece)==state.getTurn() ||
+      assert(fromPiece.owner()==state.getTurn() ||
 	     (std::cerr << c1 << "," << from << "," << fromPiece << std::endl,0)
 	     );
       bool isPromote=false;
@@ -37,10 +37,10 @@ namespace record
 	abort();
       }
       Piece toPiece=state.getPieceAt(to);
-      assert(isEmpty(toPiece) || getOwner(toPiece)==alt(state.getTurn()));
-      Ptype ptype=getPtype(fromPiece);
+      assert(toPiece.isEmpty() || toPiece.owner()==alt(state.getTurn()));
+      Ptype ptype=fromPiece.ptype();
       if(isPromote)ptype=promote(ptype);
-      move=newMove(from,to,ptype,getPtype(toPiece),isPromote,state.getTurn());
+      move=Move(from,to,ptype,toPiece.ptype(),isPromote,state.getTurn());
     }
     else{
       assert(0x65<=c1);
@@ -58,7 +58,7 @@ namespace record
 	}
       }
       assert(ptype!=PTYPE_EMPTY);
-      move=newDrop(to,ptype,state.getTurn());
+      move=Move(to,ptype,state.getTurn());
     }
     assert(state.isValidMove(move,true) ||
 	   (std::cerr << c0 << "," << c1 << std::endl,0) );

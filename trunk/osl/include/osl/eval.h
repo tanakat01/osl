@@ -74,7 +74,7 @@ namespace osl
     }
     int computeValWithMove(Move move) 
     {
-      if (getPlayer(move)==BLACK)
+      if (move.player()==BLACK)
 	return computeValWithMove<BLACK>(move);
       else
 	return computeValWithMove<WHITE>(move);

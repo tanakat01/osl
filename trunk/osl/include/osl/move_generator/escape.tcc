@@ -26,11 +26,11 @@ namespace osl
     void Escape<P,State,Action>::
     generateBlockingKing(const State& state,Piece p,Position from,Action &action,move_action::NotKingOpenFilter<P,State,Action>& safe_action)
     {
-      Position to=getPosition(p);
-      Offset offset=directionTable.getShortOffset(positionDiff(from,to));
-      assert(offset!=0);
+      Position to=p.position();
+      Offset offset=Direction_Table.getShortOffset(Offset32(from,to));
+      assert(!offset.zero());
       for(Position pos=to+offset;pos!=from;pos+=offset){
-	assert(isEmpty(state.getPieceAt(pos))); 
+	assert(state.getPieceAt(pos).isEmpty()); 
 	// 駒を動かして
 	typedef effect_action::SimpleMove<move_action::NotKingOpenFilter<P,State,Action> > simple_action_t;
 	simple_action_t simpleAction(safe_action);
@@ -44,11 +44,11 @@ namespace osl
     void Escape<P,State,Action>::
     generateBlocking(const State& state,Piece p,Position from,Action &action)
     {
-      Position to=getPosition(p);
-      Offset offset=directionTable.getShortOffset(positionDiff(from,to));
-      assert(offset!=0);
+      Position to=p.position();
+      Offset offset=Direction_Table.getShortOffset(Offset32(from,to));
+      assert(!offset.zero());
       for(Position pos=to+offset;pos!=from;pos+=offset){
-	assert(isEmpty(state.getPieceAt(pos)));
+	assert(state.getPieceAt(pos).isEmpty());
 	// 駒を動かして
 	typedef effect_action::SimpleMove<Action> simple_action_t;
 	simple_action_t simpleAction(action);
@@ -63,12 +63,12 @@ namespace osl
     void Escape<P,State,Action>::
     generateMovesBy(const State& state,Piece p,Piece const attackerPiece,Action& action)
     {
-      if(attackerPiece==PIECE_EMPTY){
+      if(attackerPiece==Piece::EMPTY()){
 	/** escape only */
 	generateEscape<Type>(state,p,action);
       }
       else if(Type == KING){
-	Position attackFrom=getPosition(attackerPiece);
+	Position attackFrom=attackerPiece.position();
 	move_action::NotKingOpenFilter<P,State,Action> safe_action(state,action);
 
 	generateCaptureKing( state, p, attackFrom, safe_action );
@@ -78,7 +78,7 @@ namespace osl
 	generateBlockingKing(state,p,attackFrom,action,safe_action);
       }
       else{
-	Position attackFrom=getPosition(attackerPiece);
+	Position attackFrom=attackerPiece.position();
 	generateCapture( state, p, attackFrom, action );
 	/** escape */
 	generateEscape<Type>( state,p,action);
@@ -104,7 +104,7 @@ namespace osl
     void Escape<P,State,Action>::
     generateMovesBy(const State& state,Piece p,Action& action)
     {
-      Position target=getPosition(p);
+      Position target=p.position();
       Piece attackerPiece;
       bool isAttacked=
 	state.template hasEffectBy<PlayerTraits<P>::opponent>(target,attackerPiece);
@@ -116,7 +116,7 @@ namespace osl
     void Escape<P,State,Action>::
     generateMoves(const State& state,Piece piece,Piece attackerPiece,Action& action)
     {
-      switch(getPtype(piece)){
+      switch(piece.ptype()){
       case PAWN: generateMovesBy<PAWN>(state,piece,attackerPiece,action); break;
       case LANCE: generateMovesBy<LANCE>(state,piece,attackerPiece,action); break;
       case KNIGHT: generateMovesBy<KNIGHT>(state,piece,attackerPiece,action); break;
@@ -139,8 +139,8 @@ namespace osl
     void Escape<P,State,Action>::
     generateMoves(const State& state,Piece piece,Action& action)
     {
-      assert(getOwner(piece) == P);
-      Position target=getPosition(piece);
+      assert(piece.owner() == P);
+      Position target=piece.position();
       Piece attackerPiece;
       state.template hasEffectBy<PlayerTraits<P>::opponent>(target,attackerPiece);
       generateMoves(state,piece,attackerPiece,action);

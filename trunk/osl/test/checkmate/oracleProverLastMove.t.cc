@@ -75,7 +75,7 @@ void OracleProverLastMoveTest::testCheckmate()
 		   "P-00KI\n"
 		   "P+00AL\n"
 		   "-\n",
-		   newMove(newPosition(7,8),newPosition(7,7),SILVER,GOLD,
+		   Move(Position(7,8),Position(7,7),SILVER,GOLD,
 			   false,BLACK),
 		   "P1 *  *  *  *  *  *  * -KE-OU\n"
 		   "P2 *  *  *  *  *  *  * -KA-KY\n"
@@ -89,7 +89,7 @@ void OracleProverLastMoveTest::testCheckmate()
 		   "P-00KI\n"
 		   "P+00AL\n"
 		   "-\n",
-		   newMove(newPosition(7,8),newPosition(7,7),SILVER,ROOK,
+		   Move(Position(7,8),Position(7,7),SILVER,ROOK,
 			   false,BLACK)
 		   ));		// 違うものを取っても詰
   CPPUNIT_ASSERT(! isCheckmate(
@@ -105,7 +105,7 @@ void OracleProverLastMoveTest::testCheckmate()
 		   "P-00KI\n"
 		   "P+00AL\n"
 		   "-\n",
-		   newMove(newPosition(7,8),newPosition(7,7),SILVER,GOLD,
+		   Move(Position(7,8),Position(7,7),SILVER,GOLD,
 			   false,BLACK),
 		   "P1 *  *  *  *  *  *  * -KE-OU\n"
 		   "P2 *  *  *  *  *  *  * -KA-KY\n"
@@ -119,7 +119,7 @@ void OracleProverLastMoveTest::testCheckmate()
 		   "P-00KI\n"
 		   "P+00AL\n"
 		   "-\n",
-		   newMove(newPosition(7,8),newPosition(7,7),GOLD,ROOK,
+		   Move(Position(7,8),Position(7,7),GOLD,ROOK,
 			   false,BLACK)
 		   ));		// 金は後ろに効いている
   CPPUNIT_ASSERT(! isCheckmate(
@@ -135,7 +135,7 @@ void OracleProverLastMoveTest::testCheckmate()
 		   "P-00KI\n"
 		   "P+00AL\n"
 		   "-\n",
-		   newMove(newPosition(7,8),newPosition(7,7),SILVER,GOLD,
+		   Move(Position(7,8),Position(7,7),SILVER,GOLD,
 			   false,BLACK),
 		   "P1 *  *  *  *  *  *  * -KE-OU\n"
 		   "P2 *  *  *  *  *  *  * -KA-KY\n"
@@ -149,7 +149,7 @@ void OracleProverLastMoveTest::testCheckmate()
 		   "P-00KI\n"
 		   "P+00AL\n"
 		   "-\n",
-		   newMove(newPosition(7,8),newPosition(8,7),GOLD,KNIGHT,
+		   Move(Position(7,8),Position(8,7),GOLD,KNIGHT,
 			   false,BLACK)
 		   ));		// 違う駒だとだめ
 }

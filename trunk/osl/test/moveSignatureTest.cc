@@ -26,6 +26,6 @@ void moveSignatureTest::testShow(){
   if(isShortTest) return;
   for(int i=PTYPEO_MIN;i<=PTYPEO_MAX;i++){
     PtypeO ptypeO=static_cast<PtypeO>(i);
-    std::cout << ptypeO << "," << moveSignatureTable.getSignature(ptypeO) << std::endl;
+    std::cout << ptypeO << "," << Move_Signature_Table.getSignature(ptypeO) << std::endl;
   }
 }

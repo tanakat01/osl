@@ -72,38 +72,38 @@ void EffectUtilTest::testForEachEffectOfMove()
 			       "+\n").getInitialState());
   PositionVector result;
   StorePosition store(result);
-  const Move m2726 = newMove(newPosition(2,7),newPosition(2,6),
+  const Move m2726 = Move(Position(2,7),Position(2,6),
 			     PAWN,PTYPE_EMPTY,false,BLACK);
   EffectUtil::forEachEffectPositionOfMove(state, m2726, store);
   CPPUNIT_ASSERT_EQUAL((size_t)1, result.size());
-  CPPUNIT_ASSERT_EQUAL(newPosition(2,5), result[0]);
+  CPPUNIT_ASSERT_EQUAL(Position(2,5), result[0]);
   
   // validMove でなくても動くので手抜き
-  const Move m3334 = newMove(newPosition(3,3),newPosition(3,4),
+  const Move m3334 = Move(Position(3,3),Position(3,4),
 			     PAWN,PTYPE_EMPTY,false,WHITE);
   result.clear();
   EffectUtil::forEachEffectPositionOfMove(state, m3334, store);
   CPPUNIT_ASSERT_EQUAL((size_t)1, result.size());
-  CPPUNIT_ASSERT_EQUAL(newPosition(3,5), result[0]);
+  CPPUNIT_ASSERT_EQUAL(Position(3,5), result[0]);
 
-  const Move m55gin = newDrop(newPosition(5,5), SILVER, BLACK);
+  const Move m55gin = Move(Position(5,5), SILVER, BLACK);
   result.clear();
   EffectUtil::forEachEffectPositionOfMove(state, m55gin, store);
   CPPUNIT_ASSERT_EQUAL((size_t)5, result.size());
 
-  const Move m15ryu = newMove(newPosition(1,4), newPosition(1,5), 
+  const Move m15ryu = Move(Position(1,4), Position(1,5), 
 			      PROOK, PTYPE_EMPTY, false, WHITE);
   result.clear();
   EffectUtil::forEachEffectPositionOfMove(state, m15ryu, store);
   CPPUNIT_ASSERT_EQUAL((size_t)14, result.size());
 
-  const Move m37ke = newMove(newPosition(2,9), newPosition(3,7), 
+  const Move m37ke = Move(Position(2,9), Position(3,7), 
 			     KNIGHT, PTYPE_EMPTY, false, BLACK);
   result.clear();
   EffectUtil::forEachEffectPositionOfMove(state, m37ke, store);
   CPPUNIT_ASSERT_EQUAL((size_t)2, result.size());
-  CPPUNIT_ASSERT_EQUAL(newPosition(4,5), result[0]);
-  CPPUNIT_ASSERT_EQUAL(newPosition(2,5), result[1]);
+  CPPUNIT_ASSERT_EQUAL(Position(4,5), result[0]);
+  CPPUNIT_ASSERT_EQUAL(Position(2,5), result[1]);
 }
 
 void EffectUtilTest::testMostValuableEffectOfMoveNotKing()
@@ -123,25 +123,25 @@ void EffectUtilTest::testMostValuableEffectOfMoveNotKing()
   "P-00AL\n"
   "+\n";
   const PawnMaskState state(CsaString(endGameState).getInitialState());
-  const Move m64um = newMove(newPosition(5,3), newPosition(5,4), 
+  const Move m64um = Move(Position(5,3), Position(5,4), 
 			     PBISHOP, PTYPE_EMPTY, false, BLACK);
   {
     const Piece highestB 
       = EffectUtil::mostValuableEffectOfMoveNotKing(BLACK, state, m64um);
-    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(newPosition(5,5)), highestB);
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(5,5)), highestB);
     const Piece highestW
       = EffectUtil::mostValuableEffectOfMoveNotKing(WHITE, state, m64um);
-    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(newPosition(3,2)), highestW);
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(3,2)), highestW);
   }   
-  const Move m78um = newMove(newPosition(7,7), newPosition(7,8), 
+  const Move m78um = Move(Position(7,7), Position(7,8), 
 			     PBISHOP, PTYPE_EMPTY, false, BLACK);
   {
     const Piece highestB 
       = EffectUtil::mostValuableEffectOfMoveNotKing(BLACK, state, m78um);
-    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(newPosition(5,6)), highestB);
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(5,6)), highestB);
     const Piece highestW
       = EffectUtil::mostValuableEffectOfMoveNotKing(WHITE, state, m78um);
-    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(newPosition(6,9)), highestW);
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(6,9)), highestW);
   }   
 }
 
@@ -163,18 +163,18 @@ void EffectUtilTest::testCheapest()
   "P-00AL\n"
   "+\n";
   const NumEffectState state(CsaString(endGameState).getInitialState());
-  CPPUNIT_ASSERT_EQUAL(state.getPieceOnBoard(newPosition(8,3)),
+  CPPUNIT_ASSERT_EQUAL(state.getPieceOnBoard(Position(8,3)),
 		       EffectUtil::cheapestPiece
-		       (BLACK, state, newPosition(9,3)));
-  CPPUNIT_ASSERT_EQUAL(state.getPieceOnBoard(newPosition(9,6)),
+		       (BLACK, state, Position(9,3)));
+  CPPUNIT_ASSERT_EQUAL(state.getPieceOnBoard(Position(9,6)),
 		       EffectUtil::cheapestPiece
-		       (WHITE, state, newPosition(8,8)));
-  CPPUNIT_ASSERT_EQUAL(PIECE_EMPTY,
+		       (WHITE, state, Position(8,8)));
+  CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(),
 		       EffectUtil::cheapestPiece
-		       (BLACK, state, newPosition(2,8)));
-  CPPUNIT_ASSERT_EQUAL(state.getPieceOnBoard(newPosition(3,2)),
+		       (BLACK, state, Position(2,8)));
+  CPPUNIT_ASSERT_EQUAL(state.getPieceOnBoard(Position(3,2)),
 		       EffectUtil::cheapestPiece
-		       (WHITE, state, newPosition(2,2)));
+		       (WHITE, state, Position(2,2)));
 }
 
 void EffectUtilTest::testPromotable()
@@ -194,18 +194,18 @@ void EffectUtilTest::testPromotable()
   "P-00AL\n"
   "+\n";
   const NumEffectState state(CsaString(endGameState).getInitialState());
-  CPPUNIT_ASSERT_EQUAL(PIECE_EMPTY,
+  CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(),
 		       EffectUtil::promotablePiece
-		       (BLACK, state, newPosition(9,3)));
-  CPPUNIT_ASSERT_EQUAL(state.getPieceOnBoard(newPosition(9,6)),
+		       (BLACK, state, Position(9,3)));
+  CPPUNIT_ASSERT_EQUAL(state.getPieceOnBoard(Position(9,6)),
 		       EffectUtil::promotablePiece
-		       (WHITE, state, newPosition(8,8)));
-  CPPUNIT_ASSERT_EQUAL(state.getPieceOnBoard(newPosition(7,4)),
+		       (WHITE, state, Position(8,8)));
+  CPPUNIT_ASSERT_EQUAL(state.getPieceOnBoard(Position(7,4)),
 		       EffectUtil::promotablePiece
-		       (BLACK, state, newPosition(7,3)));
-  CPPUNIT_ASSERT_EQUAL(state.getPieceOnBoard(newPosition(7,5)),
+		       (BLACK, state, Position(7,3)));
+  CPPUNIT_ASSERT_EQUAL(state.getPieceOnBoard(Position(7,5)),
 		       EffectUtil::promotablePiece
-		       (WHITE, state, newPosition(6,7)));
+		       (WHITE, state, Position(6,7)));
 }
 
 void EffectUtilTest::testSafeCaptureNotByKing()
@@ -224,8 +224,8 @@ void EffectUtilTest::testSafeCaptureNotByKing()
     "P-00AL\n"
     "-\n";
   const NumEffectState state_false(CsaString(state_false_string).getInitialState());
-  const Position target = newPosition(9,2);
-  CPPUNIT_ASSERT_EQUAL(PIECE_EMPTY, EffectUtil::safeCaptureNotByKing
+  const Position target = Position(9,2);
+  CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), EffectUtil::safeCaptureNotByKing
 		       (WHITE, state_false, target));
   
   const char *state_true_string =
@@ -242,7 +242,7 @@ void EffectUtilTest::testSafeCaptureNotByKing()
     "P-00AL\n"
     "-\n";
   const NumEffectState state_true(CsaString(state_true_string).getInitialState());
-  CPPUNIT_ASSERT_EQUAL(state_true.getPieceOnBoard(newPosition(8,1)), 
+  CPPUNIT_ASSERT_EQUAL(state_true.getPieceOnBoard(Position(8,1)), 
 		       EffectUtil::safeCaptureNotByKing
 		       (WHITE, state_true, target));
 }

@@ -32,7 +32,7 @@ calcHash(const SimpleState& state)
   HashKey v;
   for(int num=0;num<40;num++){
     Piece p=state.getPieceOf(num);
-    hashGenTable.addHashKey(v,getPosition(p),getPtypeO(p));
+    Hash_Gen_Table.addHashKey(v,p.position(),p.ptypeO());
   }
   v.setPlayer(state.getTurn());
   return v;
@@ -42,25 +42,25 @@ osl::HashKey osl::HashKey::
 newHashWithMove(Move move) const
 {
   HashKey ret(*this);
-  Position from=getFrom(move);
-  Position to=getTo(move);
-  Ptype capturePtype=getCapturePtype(move);
-  PtypeO ptypeO=getPtypeO(move);
-  PtypeO oldPtypeO=getOldPtypeO(move) ;
+  Position from=move.from();
+  Position to=move.to();
+  Ptype capturePtype=move.capturePtype();
+  PtypeO ptypeO=move.ptypeO();
+  PtypeO oldPtypeO=move.oldPtypeO();
   if (capturePtype!=PTYPE_EMPTY)
   {
-    PtypeO capturePtypeO=newPtypeO(alt(getPlayer(move)),capturePtype);
+    PtypeO capturePtypeO=newPtypeO(alt(move.player()),capturePtype);
     PtypeO capturedPtypeO=captured(capturePtypeO);
 
-    hashGenTable.subHashKey(ret,to,capturePtypeO);
-    hashGenTable.addHashKey(ret,OFFBOARD,capturedPtypeO);
+    Hash_Gen_Table.subHashKey(ret,to,capturePtypeO);
+    Hash_Gen_Table.addHashKey(ret,Position::STAND(),capturedPtypeO);
 
-    hashGenTable.subHashKey(ret,from,oldPtypeO);
-    hashGenTable.addHashKey(ret,to,ptypeO);
+    Hash_Gen_Table.subHashKey(ret,from,oldPtypeO);
+    Hash_Gen_Table.addHashKey(ret,to,ptypeO);
   }
   else{
-    hashGenTable.subHashKey(ret,from,oldPtypeO);
-    hashGenTable.addHashKey(ret,to,ptypeO);
+    Hash_Gen_Table.subHashKey(ret,from,oldPtypeO);
+    Hash_Gen_Table.addHashKey(ret,to,ptypeO);
   }
   ret.changeTurn();
   return ret;
@@ -75,9 +75,9 @@ osl::HashGenTable::HashGenTable()
   for(int j=0;j<PTYPEO_SIZE;j++)
   {
     const PtypeO pjo = (PtypeO)(j+PTYPEO_MIN);
-    for(int i=0;i<POSITION_SIZE;i++)
+    for(int i=0;i<Position::SIZE;i++)
     {
-      if ((Position)i == OFFBOARD)
+      if (Position::ith(i) == Position::STAND())
       {
 	const Ptype pj = getPtype(pjo);
 	if (isBasic(pj) && (getOwner(pjo) == BLACK))

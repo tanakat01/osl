@@ -20,13 +20,13 @@ namespace osl
       NoPromote(const State& s, Action & a) : state(s), ac(a){}
       template<Player P,Ptype Type>
       void doActionPtype(Piece p1,Position to){
-	if(!isPromoted(p1))
-	  ac.unknownMove(getPosition(p1),to,state.getPieceAt(to),Type,false,P);
+	if(!p1.isPromoted())
+	  ac.unknownMove(p1.position(),to,state.getPieceAt(to),Type,false,P);
       }
       template<Player P>
       void doAction(Piece p1,Position to){
-	if(!isPromoted(p1))
-	  ac.unknownMove(getPosition(p1),to,state.getPieceAt(to),getPtype(p1),false,P);
+	if(!p1.isPromoted())
+	  ac.unknownMove(p1.position(),to,state.getPieceAt(to),p1.ptype(),false,P);
       }
       bool done() const{ return false;}
     };

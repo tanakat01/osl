@@ -17,11 +17,11 @@ namespace osl
     {
       bool operator()(Move l, Move r) const
       {
-	const Ptype old_ptype_l = getOldPtype(l);
-	const Ptype old_ptype_r = getOldPtype(r);
+	const Ptype old_ptype_l = l.oldPtype();
+	const Ptype old_ptype_r = r.oldPtype();
 
 	if (old_ptype_l != old_ptype_r)
-	  return ptypeEvalTable.getVal(old_ptype_l) < ptypeEvalTable.getVal(old_ptype_r);
+	  return Ptype_Eval_Table.getVal(old_ptype_l) < Ptype_Eval_Table.getVal(old_ptype_r);
 	return Promotion()(l, r);
       }
     };

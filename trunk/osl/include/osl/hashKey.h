@@ -42,29 +42,29 @@ namespace osl
 
   class HashGenTable
   {
-    CArray2d<HashKey,POSITION_SIZE,PTYPEO_SIZE> hashKey;
+    CArray2d<HashKey,Position::SIZE,PTYPEO_SIZE> hashKey;
   public:
     HashGenTable();
     void addHashKey(HashKey& hk,Position pos,PtypeO ptypeo) const{
-      assert(isValid(pos) && isValidPtypeO(ptypeo));
-      hk+=hashKey[pos][ptypeo-PTYPEO_MIN];
+      assert(pos.isValid() && isValidPtypeO(ptypeo));
+      hk+=hashKey[pos.index()][ptypeo-PTYPEO_MIN];
     }
     void subHashKey(HashKey& hk,Position pos,PtypeO ptypeo) const{
-      assert(isValid(pos) && isValidPtypeO(ptypeo));
-      hk-=hashKey[pos][ptypeo-PTYPEO_MIN];
+      assert(pos.isValid() && isValidPtypeO(ptypeo));
+      hk-=hashKey[pos.index()][ptypeo-PTYPEO_MIN];
     }
   };
-  extern const HashGenTable hashGenTable;
+  extern const HashGenTable Hash_Gen_Table;
 
   inline 
   PtypeO HashKey::
   doSimpleMove(const SimpleState& state,
 	       Position from, Position to, int promoteMask) 
   {
-    const PtypeO ptypeo=getPtypeO(state.getPieceAt(from));
+    const PtypeO ptypeo=state.getPieceAt(from).ptypeO();
     const PtypeO newPtypeo=promoteWithMask(ptypeo,promoteMask);
-    hashGenTable.subHashKey(*this,from,ptypeo);
-    hashGenTable.addHashKey(*this,to,newPtypeo);
+    Hash_Gen_Table.subHashKey(*this,from,ptypeo);
+    Hash_Gen_Table.addHashKey(*this,to,newPtypeo);
     return newPtypeo;
   }
   inline
@@ -72,24 +72,24 @@ namespace osl
   doDropMove(const SimpleState& state, Position to,Ptype ptype)
   {
     const Player p=state.getTurn();
-    hashGenTable.subHashKey(*this,OFFBOARD,newPtypeO(p,ptype));
-    hashGenTable.addHashKey(*this,to,newPtypeO(p,ptype));
+    Hash_Gen_Table.subHashKey(*this,Position::STAND(),newPtypeO(p,ptype));
+    Hash_Gen_Table.addHashKey(*this,to,newPtypeO(p,ptype));
   }
   inline
   void HashKey::
   doCaptureMove(const SimpleState& state,
 		Position from, Position to, Piece p1, int promoteMask)
   {
-    const Ptype capturePtype=getPtype(p1);
+    const Ptype capturePtype=p1.ptype();
     const Piece p0=state.getPieceAt(from);
-    const Piece newPiece=promoteWithMask(p0,promoteMask);
+    const Piece newPiece=p0.promoteWithMask(promoteMask);
     const Player p=state.getTurn();
     // 取った駒
-    hashGenTable.subHashKey(*this,to,newPtypeO(alt(p),capturePtype));
-    hashGenTable.addHashKey(*this,OFFBOARD,newPtypeO(p,unpromote(capturePtype)));
+    Hash_Gen_Table.subHashKey(*this,to,newPtypeO(alt(p),capturePtype));
+    Hash_Gen_Table.addHashKey(*this,Position::STAND(),newPtypeO(p,unpromote(capturePtype)));
     // 移動した駒
-    hashGenTable.subHashKey(*this,from,getPtypeO(p0));
-    hashGenTable.addHashKey(*this,to,getPtypeO(newPiece));
+    Hash_Gen_Table.subHashKey(*this,from,p0.ptypeO());
+    Hash_Gen_Table.addHashKey(*this,to,newPiece.ptypeO());
   }
 
   template <typename T> struct hash;

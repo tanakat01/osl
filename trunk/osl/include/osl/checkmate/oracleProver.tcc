@@ -95,8 +95,8 @@ proofWin(State& state, const PathEncoding& rootPath,
   {
     check_assert(record->hasBestMove());
     bestMove = record->getBestMove()->move;
-    check_assert(bestMove && isValid(bestMove));
-    check_assert(getPlayer(bestMove) == P);
+    check_assert(bestMove.isValid());
+    check_assert(bestMove.player() == P);
     return true;
   }
   return false;
@@ -162,9 +162,8 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
   if (! newOracle.isValid())
     return;
   Move checkMove = oracle.oracle();
-  check_assert(getPlayer(checkMove) == P);
-  setCapturePtype(checkMove, 
-		  getPtype(state->getPieceOnBoard(getTo(checkMove))));
+  check_assert(checkMove.player() == P);
+  checkMove.setCapturePtype(state->getPieceOnBoard(checkMove.to()).ptype());
   if (! (*state).template isAlmostValidMove<false>(checkMove))
     return;
 
@@ -284,7 +283,7 @@ examine_moves:
   for (CheckMoveList::iterator p=record->moves.begin(); 
        p!=record->moves.end(); ++p)
   {
-    check_assert(getPlayer(p->move) == alt(P));
+    check_assert(p->move.player() == alt(P));
     if (! record->filter.isTarget(p->flags)) // 中合など
       continue;
     if (! p->record)
@@ -389,7 +388,7 @@ proofWin(State& state, const PathEncoding& path,
 template <class State, class Table>
 bool osl::checkmate::OracleProver<State,Table>::
 proofLose(State& state, const PathEncoding& path,
-	  const CheckHashRecord *record, Move lastMove=MOVE_INVALID)
+	  const CheckHashRecord *record, Move lastMove=Move::PASS())
 {
   if (state.getTurn() == BLACK)
   {

@@ -57,7 +57,7 @@ void StandardMoveGeneratorTest::testEscapeCut()
   MoveLogProbSet allMoves;
   NumEffectState state((CsaString(problem).getInitialState()));
   MoveStack history;
-  history.push(newMove(newPosition(9,5),newPosition(7,3),BISHOP,
+  history.push(Move(Position(9,5),Position(7,3),BISHOP,
 		       PTYPE_EMPTY,true,BLACK));
   CategoryEnv env(&state, 2000, &history);
   CategoryListUtil::gatherAllMoves<StandardMoveGenerator>(env, allMoves);
@@ -95,7 +95,7 @@ void StandardMoveGeneratorTest::testNotEscapeCut()
   MoveLogProbSet allMoves;
   NumEffectState state((CsaString(problem).getInitialState()));
   MoveStack history;
-  history.push(newMove(newPosition(9,5),newPosition(7,3),BISHOP,
+  history.push(Move(Position(9,5),Position(7,3),BISHOP,
 		       PTYPE_EMPTY,true,BLACK));
   CategoryEnv env(&state, 2000, &history);
   CategoryListUtil::gatherAllMoves<StandardMoveGenerator>(env, allMoves);
@@ -124,7 +124,7 @@ static void testFile(std::string const& fileName)
       CategoryListUtil::gatherAllMoves<StandardMoveGenerator>(env, allMoves);
       for (MoveLogProbSet::const_iterator p=allMoves.begin(); p!=allMoves.end(); ++p)
       {
-	CPPUNIT_ASSERT(isValid(p->getMove()));
+	CPPUNIT_ASSERT(p->getMove().isValid());
 	CPPUNIT_ASSERT(state.isValidMove(p->getMove()));
       }
     }

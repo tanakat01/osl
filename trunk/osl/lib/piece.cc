@@ -18,13 +18,13 @@ const CArray<unsigned int, 16> ptypeToNum = {{
 
 std::ostream& operator<<(std::ostream& os,const Piece piece)
 {
-  if (isPiece(piece))
-    os << "Piece(" << getOwner(piece) << "," << getPtype(piece) 
-	       << ",num=" << getNum(piece) 
-	       << ",position=" << getPosition(piece) << ')';
-  else if (piece == PIECE_EMPTY)
+  if (piece.isPiece())
+    os << "Piece(" << piece.owner() << "," << piece.ptype() 
+	       << ",num=" << piece.number() 
+	       << ",position=" << piece.position() << ')';
+  else if (piece == Piece::EMPTY())
     os << "PIECE_EMPTY";
-  else if (piece == PIECE_EDGE)
+  else if (piece == Piece::EDGE())
     os << "PIECE_EDGE";
   else
     os << "unkown piece?!";
@@ -34,14 +34,14 @@ std::ostream& operator<<(std::ostream& os,const Piece piece)
 } // namespace osl
 
 template<osl::Ptype T>
-void osl::NumTable::initPtype(){
+void osl::PieceTable::initPtype(){
   for(int num=PtypeTraits<T>::indexMin;num<PtypeTraits<T>::indexLimit;num++){
     ptypes[num]=T;
   }
 }
-osl::NumTable::NumTable(){
+osl::PieceTable::PieceTable(){
 #ifndef NDEBUG
-  std::cerr << "NumTable" << OSL_WORDSIZE << "\n";
+  std::cerr << "PieceTable" << OSL_WORDSIZE << "\n";
 #endif
   initPtype<PAWN>();
   initPtype<LANCE>();

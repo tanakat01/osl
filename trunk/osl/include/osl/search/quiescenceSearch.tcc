@@ -55,7 +55,7 @@ namespace osl
       Move last_move;
       Piece king_attack_piece;
       QSearchNextTakeBack(int& r, QSearch *s, int a, int b, eval_t e, Move l,
-			  Piece k=PIECE_EMPTY)
+			  Piece k=Piece::EMPTY())
 	: result(r), searcher(s), alpha(a), beta(b), ev(e), last_move(l),
 	  king_attack_piece(k)
       {
@@ -136,7 +136,7 @@ inline
 void osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 generateCaptureMoves(MoveVector& moves, Piece dont_capture) const
 {
-  if (has_dont_capture && isPiece(dont_capture) && (getPtype(dont_capture) == PTYPE))
+  if (has_dont_capture && dont_capture.isPiece() && (dont_capture.ptype() == PTYPE))
   {
     typedef QSearchGenerateWithCheck<QuiescenceSearch,P> generator_t;
     generator_t generator(this, moves, dont_capture);
@@ -161,7 +161,7 @@ generateCaptureMoves(Piece target, MoveVector& moves) const
   using namespace move_action;
   Store store(moves);
   move_generator::Capture<P>::generate
-    (static_cast<const effect_state_t&>(state), getPosition(target), store);
+    (static_cast<const effect_state_t&>(state), target.position(), store);
 }
 
 template <class State, class EvalT, class Checkmate>
@@ -225,7 +225,7 @@ examineCapture(QuiescenceRecord *record,
     recordGeneration<has_record>(record, PTYPE, moves);
     return examineMoves<P,has_record,has_record,CAPTURE>
       (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev,
-       getPosition(last_move_piece));
+       last_move_piece.position());
   }
   return false;
 }
@@ -246,17 +246,17 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
     const Move move = *first++;
     ApplyMoveOfTurn::doMove(new_ev, state, move);
 
-    const Position to = getTo(move);
+    const Position to = move.to();
     if (has_dont_capture && (to == dont_capture))
       continue;
-    const Ptype ptype = getPtype(move);
+    const Ptype ptype = move.ptype();
     if ((move_type == CAPTURE) || (move_type == UNKNOWN))
     {
       if (ShouldPromoteCut::canIgnore<P>(ptype, to))
 	continue;
     }
     if ((move_type == PROMOTE)
-	|| ((move_type == UNKNOWN) && (getCapturePtype(move) == PTYPE_EMPTY)))
+	|| ((move_type == UNKNOWN) && (move.capturePtype() == PTYPE_EMPTY)))
     {
       if (state.countEffect2(alt(P),to) >= state.countEffect2(P,to))
 	continue;		// 成りでは乱暴な手はささない
@@ -402,7 +402,7 @@ searchMain(QuiescenceRecord *record,
 #endif
   assert((! has_record) || record);
 
-  const Position last_to = getTo(last_move);
+  const Position last_to = last_move.to();
 
   int cur_val = base_t::winValue(alt(P));
   if (has_record)
@@ -503,10 +503,10 @@ searchMain(QuiescenceRecord *record,
   assert(alpha == EvalTraits<P>::max(alpha, cur_val));
   assert(! EvalTraits<P>::notLessThan(alpha, beta));
 
-  Piece last_capture_piece = PIECE_EMPTY;
+  Piece last_capture_piece = Piece::EMPTY();
   if (has_record)
   {
-    if (record->bestMove)
+    if (! record->bestMove.isPass())
     {
       if (! state.template isAlmostValidMove<false>(record->bestMove))
 	throw HashCollision();
@@ -517,7 +517,7 @@ searchMain(QuiescenceRecord *record,
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
 	return cur_val;
       moves.clear();
-      last_capture_piece = state.getPieceOnBoard(getTo(record->bestMove));
+      last_capture_piece = state.getPieceOnBoard(record->bestMove.to());
     }
     if (examineMoves<P,has_record,false,UNKNOWN>
 	(record, cur_val, 
@@ -528,7 +528,7 @@ searchMain(QuiescenceRecord *record,
   // TakeBack 優先
   assert(moves.empty());
   if (((! has_record) || record->moves.empty())
-      && last_to)
+      && (! last_to.isPieceStand()))
   {
     last_capture_piece = state.getPieceOnBoard(last_to);
     generateCaptureMoves<P>(last_capture_piece, moves);
@@ -573,7 +573,7 @@ searchMain(QuiescenceRecord *record,
 #ifndef DONT_USE_CHECKMATE
   // しょうがないので詰将棋 (シミュレーションのみ) を呼ぶ
   {
-    Move check_mate_move=MOVE_INVALID;
+    Move check_mate_move=Move::PASS();
     unsigned short oracle_age_dummy = 0;
     bool win_found 
       = checkmateSearcher->template isWinningStateByOracleLastMove<P>
@@ -582,8 +582,7 @@ searchMain(QuiescenceRecord *record,
     if (win_found)
     {
       const int result = base_t::winValue(P);
-      assert(check_mate_move);
-      assert(isValid(check_mate_move));
+      assert(check_mate_move.isValid());
       if (! has_record)
 	record = qallocate(table, state, 0);
       if (has_record || record)
@@ -613,7 +612,7 @@ examineTakeBack(const MoveVector& moves,
   assert(EvalTraits<P>::notLessThan(beta, alpha));
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
-    if (ShouldPromoteCut::canIgnore<P>(getPtype(*p), getTo(*p)))
+    if (ShouldPromoteCut::canIgnore<P>(p->ptype(), p->to()))
       continue;
 
     eval_t new_ev = ev;
@@ -652,8 +651,8 @@ examineTakeBack2(const MoveVector& moves,
   int best_value = threat2;
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
-    const Position to = getTo(*p);
-    if (ShouldPromoteCut::canIgnore<P>(getPtype(*p), to))
+    const Position to = p->to();
+    if (ShouldPromoteCut::canIgnore<P>(p->ptype(), to))
       continue;
     if (calm_move_only 
 	&& state.countKingEffect(alt(P),to) >= state.countEffect2(P,to))
@@ -708,27 +707,27 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
   if (EffectUtil::isKingInCheck(alt(P), state))
     return base_t::winValue(P);
 
-  const Position last_to = getTo(last_move);
+  const Position last_to = last_move.to();
   MoveVector moves;
   const Piece last_move_piece = state.getPieceOnBoard(last_to);
   const Piece king_attack_piece = EffectUtil::kingAttackPiece(P, state);
   int cur_val;
-  if (king_attack_piece != PIECE_EMPTY)
+  if (king_attack_piece != Piece::EMPTY())
   {
     MoveVector escapes;		// 王手回避
     cur_val = base_t::winValue(alt(P));
     move_action::Store store(escapes);
     move_generator::Escape<P,effect_state_t,move_action::Store>::
       generateKingEscape(state, last_move, store);
-    Position last_drop_to = OFFBOARD;
+    Position last_drop_to = Position::STAND();
     for (MoveVector::const_iterator p=escapes.begin(); p!=escapes.end(); ++p)
     {
-      const Position to = getTo(*p);
+      const Position to = p->to();
       if (to == last_to)
       {
 	moves.push_back(*p);
       }
-      else if (getPtype(*p) == KING)
+      else if (p->ptype() == KING)
       {
 	cur_val = ev.getVal();	// KFEND 流: 逃げる場所があれば良しとする
       }
@@ -737,7 +736,7 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
 	// KFEND 流と違うが無駄合かどうか検証．
 	const int attack_count = state.countEffect2(alt(P),to);
 	const int defense_count = state.countKingEffect(P,to);
-	if (isOffBoard(getFrom(*p)))
+	if (p->isDrop())
 	{
 	  if (attack_count > defense_count)
 	  {
@@ -777,9 +776,9 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
     if (EvalTraits<P>::notLessThan(cur_val, beta))
       return cur_val;
   }
-  if (last_attack_piece != PIECE_EMPTY)
+  if (last_attack_piece != Piece::EMPTY())
     // 無駄合対策で，前に王手をかけた駒優先
-    SortCaptureMoves::sortBySpecifiedPiece(moves, getPosition(last_attack_piece));
+    SortCaptureMoves::sortBySpecifiedPiece(moves, last_attack_piece.position());
   else
     SortCaptureMoves::sortByMovingPiece(moves);
 
@@ -792,7 +791,7 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
 #if 0
   // しょうがないので詰将棋 (シミュレーションのみ) を呼ぶ
   {
-    Move check_mate_move=MOVE_INVALID;
+    Move check_mate_move=Move::PASS();
     const bool win_found
       = checkmateSearcher->template isWinningStateByOracleLastMove<P>
       (state, path, check_mate_move, last_move);
@@ -827,7 +826,7 @@ staticValueWithThreat(eval_t ev, int alpha)
   
   assert(state.getTurn() == P);
   state.changeTurn();
-  path.pushMove(MOVE_INVALID);
+  path.pushMove(Move::PASS());
 
   assert(! EffectUtil::isKingInCheck(O, state));
 
@@ -861,7 +860,7 @@ staticValueWithThreat(eval_t ev, int alpha)
   if (generateAndExamineTakeBack2<O,PAWN>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
 finish:
-  path.popMove(MOVE_INVALID);
+  path.popMove(Move::PASS());
   state.changeTurn();
 
   const int result1 = (static_value - (static_value - threat1)/FirstThreat);

@@ -42,7 +42,7 @@ void Neighboring8Test::testRook()
 				    "P+00GI\n"
 				    "+").getInitialState());
   CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
-		 (state, newPtypeO(BLACK,ROOK), newPosition(1,6), newPosition(1,9)));
+		 (state, newPtypeO(BLACK,ROOK), Position(1,6), Position(1,9)));
   
 }
 
@@ -51,56 +51,56 @@ void Neighboring8Test::testTable()
   const SimpleState state(HIRATE);
   // gold
   // direct
-  const Position white_king = newPosition(5,1);
+  const Position white_king = Position(5,1);
   CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
-		 (state, newPtypeO(BLACK,GOLD), newPosition(4,2), white_king));
+		 (state, newPtypeO(BLACK,GOLD), Position(4,2), white_king));
   // 3x3
   CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
-		 (state, newPtypeO(BLACK,GOLD), newPosition(3,2), white_king));
+		 (state, newPtypeO(BLACK,GOLD), Position(3,2), white_king));
   CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
-		 (state, newPtypeO(WHITE,GOLD), newPosition(4,2), white_king));
+		 (state, newPtypeO(WHITE,GOLD), Position(4,2), white_king));
   // out
   CPPUNIT_ASSERT(!Neighboring8::hasEffectFromNeighboring8
-		 (state, newPtypeO(BLACK,GOLD), newPosition(2,2), white_king));
+		 (state, newPtypeO(BLACK,GOLD), Position(2,2), white_king));
   CPPUNIT_ASSERT(!Neighboring8::hasEffectFromNeighboring8
-		 (state, newPtypeO(WHITE,GOLD), newPosition(3,3), white_king));
+		 (state, newPtypeO(WHITE,GOLD), Position(3,3), white_king));
 
   // black king
-  const Position black_king = newPosition(5,9);
+  const Position black_king = Position(5,9);
   CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
-		 (state, newPtypeO(BLACK,GOLD), newPosition(4,8), black_king));
+		 (state, newPtypeO(BLACK,GOLD), Position(4,8), black_king));
   CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
-		 (state, newPtypeO(WHITE,GOLD), newPosition(3,8), black_king));
+		 (state, newPtypeO(WHITE,GOLD), Position(3,8), black_king));
   CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
-		 (state, newPtypeO(WHITE,GOLD), newPosition(4,8), black_king));
+		 (state, newPtypeO(WHITE,GOLD), Position(4,8), black_king));
   CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
-		 (state, newPtypeO(WHITE,GOLD), newPosition(3,7), black_king));
+		 (state, newPtypeO(WHITE,GOLD), Position(3,7), black_king));
   CPPUNIT_ASSERT(!Neighboring8::hasEffectFromNeighboring8
-		 (state, newPtypeO(BLACK,GOLD), newPosition(3,7), black_king));
+		 (state, newPtypeO(BLACK,GOLD), Position(3,7), black_king));
   
   // lance
   CPPUNIT_ASSERT(! Neighboring8::hasEffectFromNeighboring8
-		 (state, newPtypeO(BLACK,LANCE), newPosition(4,7), black_king));
+		 (state, newPtypeO(BLACK,LANCE), Position(4,7), black_king));
   CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
-		 (state, newPtypeO(WHITE,LANCE), newPosition(4,7), black_king));
+		 (state, newPtypeO(WHITE,LANCE), Position(4,7), black_king));
   CPPUNIT_ASSERT(! Neighboring8::hasEffectFromNeighboring8
-		 (state, newPtypeO(WHITE,LANCE), newPosition(4,6), black_king));
+		 (state, newPtypeO(WHITE,LANCE), Position(4,6), black_king));
 
   // bishop
   CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
-		 (state, newPtypeO(BLACK,BISHOP), newPosition(6,3), white_king));
+		 (state, newPtypeO(BLACK,BISHOP), Position(6,3), white_king));
   CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
-		 (state, newPtypeO(BLACK,BISHOP), newPosition(8,3), white_king));
+		 (state, newPtypeO(BLACK,BISHOP), Position(8,3), white_king));
   CPPUNIT_ASSERT(!Neighboring8::hasEffectFromNeighboring8
-		 (state, newPtypeO(BLACK,BISHOP), newPosition(9,4), white_king));
+		 (state, newPtypeO(BLACK,BISHOP), Position(9,4), white_king));
 
   // rook
   CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
-		 (state, newPtypeO(BLACK,ROOK), newPosition(1,4), newPosition(1,7)));
+		 (state, newPtypeO(BLACK,ROOK), Position(1,4), Position(1,7)));
 
   // nearestがはみだす
   CPPUNIT_ASSERT(!Neighboring8::hasEffectFromNeighboring8
-		 (state, newPtypeO(BLACK,BISHOP), newPosition(8,8), black_king));
+		 (state, newPtypeO(BLACK,BISHOP), Position(8,8), black_king));
 }
 
 void Neighboring8Test::testEqual()
@@ -125,8 +125,8 @@ void Neighboring8Test::testEqual()
     const vector<osl::Move> moves=rec.getMoves();
     for (size_t i=0; i<moves.size(); ++i)
     {
-      const PtypeO ptypeo = getPtypeO(moves[i]);
-      const Position from = getTo(moves[i]);
+      const PtypeO ptypeo = moves[i].ptypeO();
+      const Position from = moves[i].to();
       const Position to = state.getKingPosition(BLACK);
 
       const bool stable 

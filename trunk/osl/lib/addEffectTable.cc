@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 #include "osl/addEffectTable.h"
 
 namespace osl{
@@ -12,31 +9,31 @@ namespace osl{
     /**
      * 自分が動いて元のマスに利きをつける手は生成しない
      */
-    if(dx==0 && dy==0)
+    if (dx==0 && dy==0)
       return mask;
-    for(int i=0;i<=SHORT_DIRECTION_MAX;i++){
+    for (int i=0;i<=SHORT_DIRECTION_MAX;i++){
       /* まずはその方向から利きがあるか? */
       Direction dir=static_cast<Direction>(i);
       /** longの利きも可にするのはやめた */
-      if((ptypeTable.getMoveMask(isPromote ? promote(ptype) : ptype)&
+      if ((Ptype_Table.getMoveMask(isPromote ? promote(ptype) : ptype)&
 	  dirToMask(dir))==0) continue;
       /* 次にそこに移動できるか */
       /* offsetForBlack = target - piece */
-      /* directionTable.offsetForBlack = target - middle */
+      /* Direction_Table.offsetForBlack = target - middle */
       /* offset = middle-piece */
-      int dx1=dx-directionTable.getDxForBlack(dir);
-      int dy1=dy-directionTable.getDyForBlack(dir);
-      if(dx1<-8 || 8<dx1 || dy1<-8 || 8<dy1) continue;
-      Offset32 offset32=newOffset32(dx1,dy1);
-      EffectContent effectContent=ptypeTable.getEffect(newPtypeO(BLACK,ptype),offset32);
-      if(hasEffect(effectContent)){
+      int dx1=dx-Direction_Table.getDxForBlack(dir);
+      int dy1=dy-Direction_Table.getDyForBlack(dir);
+      if (dx1<-8 || 8<dx1 || dy1<-8 || 8<dy1) continue;
+      Offset32 offset32(dx1,dy1);
+      EffectContent effectContent=Ptype_Table.getEffect(newPtypeO(BLACK,ptype),offset32);
+      if (hasEffect(effectContent)){
 	/** 
 	 * 一直線の利きの間が block されているものは除く 
 	 * その場合は別のルーチンで処理する
 	 */
-	Direction dir1=directionTable.getLongDirection<BLACK>(offset32);
+	Direction dir1=Direction_Table.getLongDirection<BLACK>(offset32);
 	/** dir1がshortか，またはdirと方向の違うlong */
-	if((ptypeTable.getMoveMask(ptype) &(1<<dir1))==0 ||
+	if ((Ptype_Table.getMoveMask(ptype) &(1<<dir1))==0 ||
 	   longToShort(dir1)!=dir){
 	  mask |= dirToMask(dir);
 	}
@@ -51,101 +48,95 @@ namespace osl{
     /**
      * 自分が動いて元のマスに利きをつける手は生成しない
      */
-    if(offsetX==0 && offsetY==0)
+    if (offsetX==0 && offsetY==0)
       return;
-    Offset32 offset32ForBlack=newOffset32(offsetX,offsetY);
+    Offset32 offset32ForBlack(offsetX,offsetY);
     /**
      * 既に短い利きがある時は手を生成しない．
      */
-    EffectContent effectContent=ptypeTable.getEffect(newPtypeO(BLACK,ptype),
+    EffectContent effectContent=Ptype_Table.getEffect(newPtypeO(BLACK,ptype),
 						     offset32ForBlack);
     if (hasUnblockableEffect(effectContent)) return;
     unsigned int maskLong=0,maskPBISHOP=0,maskPROOK=0;
-    for(int i=0;i<=SHORT_DIRECTION_MAX;i++){
+    for (int i=0;i<=SHORT_DIRECTION_MAX;i++){
       /* まずはその方向から利きがあるか? */
       Direction dir=static_cast<Direction>(i);
       Direction longDir=shortToLong(dir);
-      if((ptypeTable.getMoveMask(ptype)&dirToMask(longDir))==0) continue;
+      if ((Ptype_Table.getMoveMask(ptype)&dirToMask(longDir))==0) continue;
       /* 次にそこに移動できるか */
-      int offsetX1=directionTable.getDxForBlack(dir);
-      int offsetY1=directionTable.getDyForBlack(dir);
-      for(size_t j=1;j<=8;j++){
+      int offsetX1=Direction_Table.getDxForBlack(dir);
+      int offsetY1=Direction_Table.getDyForBlack(dir);
+      for (size_t j=1;j<=8;j++){
 	int x=offsetX-offsetX1*j;
 	int y=offsetY-offsetY1*j;
 	Offset offset2FromPos=newOffset(x-offsetX,y-offsetY);
-	if(x<-8 || 8<x || y<-8 || 8<y) goto retry;
+	if (x<-8 || 8<x || y<-8 || 8<y) goto retry;
 	Offset offset2=newOffset(x,y);
-	Offset offset3=directionTable.getShortOffset(newOffset32(x,y));
-	if(offset3==0) continue;
-	Direction dir1=directionTable.getLongDirection<BLACK>(newOffset32(x,y));
+	Offset offset3=Direction_Table.getShortOffset(Offset32(x,y));
+	if (offset3.zero()) continue;
+	Direction dir1=Direction_Table.getLongDirection<BLACK>(Offset32(x,y));
 	/** offset3がnon-nullでも桂馬のoffsetのことがある */
-	if(dir1==longDir || 
-	   longDir==directionTable.getLongDirection<BLACK>(newOffset32(-x,-y)))
+	if (dir1==longDir || 
+	   longDir==Direction_Table.getLongDirection<BLACK>(Offset32(-x,-y)))
 	  goto retry;
-	if(isShort(dir1)) continue;
-	if(offset2==offset3 &&
-	   (ptypeTable.getMoveMask(ptype)&dirToMask(longToShort(dir1)))!=0){
+	if (isShort(dir1)) continue;
+	if (offset2==offset3 &&
+	   (Ptype_Table.getMoveMask(ptype)&dirToMask(longToShort(dir1)))!=0){
 	  assert(ptype==PROOK || ptype==PBISHOP);
-	  if(ptype==PROOK){
-	    if(j==1)
+	  if (ptype==PROOK){
+	    if (j==1)
 	      maskPROOK|=dirToMask(dir);
 	    else
 	      maskPROOK|=dirToMask(dir)<<16;
-	    offsetPROOK[offset32ForBlack-OFFSET32_MIN][i]=offset2FromPos;
+	    offsetPROOK[offset32ForBlack.index()][i]=offset2FromPos;
 	    break;
 	  }
 	  else{ /**  ptype==PBISHOP) */
-	    if(j==1)
+	    if (j==1)
 	      maskPBISHOP|=dirToMask(dir);
 	    else
 	      maskPBISHOP|=dirToMask(dir)<<16;
-	    offsetPBISHOP[offset32ForBlack-OFFSET32_MIN][i]=offset2FromPos;
+	    offsetPBISHOP[offset32ForBlack.index()][i]=offset2FromPos;
 	    break;
 	  }
 	}
-	else if((ptypeTable.getMoveMask(ptype)&dirToMask(dir1))!=0){
-	  if(j==1)
+	else if ((Ptype_Table.getMoveMask(ptype)&dirToMask(dir1))!=0){
+	  if (j==1)
 	    maskLong|=dirToMask(dir);
 	  else
 	    maskLong|=dirToMask(dir)<<16;
-	  offsetLong[ptype][offset32ForBlack-OFFSET32_MIN][i]=offset2FromPos;
+	  offsetLong[ptype][offset32ForBlack.index()][i]=offset2FromPos;
 	  break;
 	}
       }
     retry:;
     }
-    nearMaskLong[ptype][offset32ForBlack-OFFSET32_MIN]=maskLong;
-    if(ptype==PBISHOP)
-      nearMaskPBISHOP[offset32ForBlack-OFFSET32_MIN]=maskPBISHOP;
-    else if(ptype==PROOK)
-      nearMaskPROOK[offset32ForBlack-OFFSET32_MIN]=maskPROOK;
+    nearMaskLong[ptype][offset32ForBlack.index()]=maskLong;
+    if (ptype==PBISHOP)
+      nearMaskPBISHOP[offset32ForBlack.index()]=maskPBISHOP;
+    else if (ptype==PROOK)
+      nearMaskPROOK[offset32ForBlack.index()]=maskPROOK;
   }
-  AddEffectTable::AddEffectTable(){
-    /**
-     * 中で使うテーブルは初期化されている必要があるが，
-     * init を呼んだところでC++としては規約違反
-     */
-#if 0
-    directionTable.init();
-#endif
+  AddEffectTable::AddEffectTable()
+  {
     nearMaskPBISHOP.fill();
     offsetPBISHOP.fill();
     nearMaskPROOK.fill();
     offsetPROOK.fill();
-    for(int i=PTYPE_MAX;i>=PTYPE_PIECE_MIN;i--){
+    for (int i=PTYPE_MAX;i>=PTYPE_PIECE_MIN;i--){
       Ptype ptype=static_cast<Ptype>(i);
       nearMask[i].fill();
       nearMaskWithPromote[i].fill();
       nearMaskLong[i].fill();
       offsetLong[i].fill();
-      for(int dx= -8;dx<=8;dx++){
-	for(int dy= -8;dy<=8;dy++){
-	  Offset32 offset32=newOffset32(dx,dy);
-	  int index=offset32-OFFSET32_MIN;
+      for (int dx= -8;dx<=8;dx++){
+	for (int dy= -8;dy<=8;dy++){
+	  Offset32 offset32(dx,dy);
+	  int index=offset32.index();
 	  nearMask[i][index]=nearMaskOf(ptype,dx,dy,false);
-	  if(canPromote(ptype))
+	  if (canPromote(ptype))
 	    nearMaskWithPromote[i][index]=nearMaskOf(ptype,dx,dy,true);
-	  if(ptypeTable.hasLongMove(ptype)){
+	  if (Ptype_Table.hasLongMove(ptype)){
 	    setNearMaskLong(ptype,dx,dy);
 	  }
 	}

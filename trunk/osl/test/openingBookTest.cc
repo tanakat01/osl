@@ -45,13 +45,13 @@ void OpeningBookTest::testMove()
     {
       const osl::Move& m = moves[i];
       osl::record::opening::OMove om(m);
-      CPPUNIT_ASSERT_EQUAL(osl::getFrom(m), om.getFrom());
-      CPPUNIT_ASSERT_EQUAL(osl::getTo(m), om.getTo());
-      CPPUNIT_ASSERT_EQUAL(osl::isPromote(m), om.isPromote());
-      CPPUNIT_ASSERT_EQUAL(osl::getCapturePtype(m), om.getCapturePtype());
-      CPPUNIT_ASSERT_EQUAL(osl::getPtype(m), om.getPtype());
-      CPPUNIT_ASSERT_EQUAL(osl::getPlayer(m), om.getPlayer());
-      CPPUNIT_ASSERT_EQUAL(m, static_cast<osl::Move>(om));
+      CPPUNIT_ASSERT_EQUAL(m.from(), om.getFrom());
+      CPPUNIT_ASSERT_EQUAL(m.to(), om.getTo());
+      CPPUNIT_ASSERT_EQUAL(m.isPromote(), om.isPromote());
+      CPPUNIT_ASSERT_EQUAL(m.capturePtype(), om.getCapturePtype());
+      CPPUNIT_ASSERT_EQUAL(m.ptype(), om.getPtype());
+      CPPUNIT_ASSERT_EQUAL(m.player(), om.getPlayer());
+      CPPUNIT_ASSERT_EQUAL(m, om.operator osl::Move());
     }
   }
 }
@@ -85,9 +85,9 @@ void OpeningBookTest::testCompactBoard()
       {
 	osl::Piece piece = state.getPieceOf(p_index);
 	osl::record::OPiece opiece(piece);
-	CPPUNIT_ASSERT_EQUAL(osl::getPosition(piece), opiece.getPosition());
-	CPPUNIT_ASSERT_EQUAL(osl::getPtype(piece), opiece.getPtype());
-	CPPUNIT_ASSERT_EQUAL(osl::getOwner(piece), opiece.getOwner());
+	CPPUNIT_ASSERT_EQUAL(piece.position(), opiece.getPosition());
+	CPPUNIT_ASSERT_EQUAL(piece.ptype(), opiece.getPtype());
+	CPPUNIT_ASSERT_EQUAL(piece.owner(), opiece.getOwner());
       }
       osl::record::CompactBoard board(state);
       CPPUNIT_ASSERT_EQUAL(state, board.getState());

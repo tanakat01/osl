@@ -22,8 +22,8 @@ namespace osl
       static const char *getName() { return "Promote"; }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
-	return getPromoteMask(move) 
-	  && (env.state->getPieceOnBoard(getTo(move)) == PIECE_EMPTY);
+	return move.promoteMask() 
+	  && (env.state->getPieceOnBoard(move.to()) == Piece::EMPTY());
       }
     };
 

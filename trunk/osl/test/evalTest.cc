@@ -61,21 +61,21 @@ void evalTest::testShow(){
   for(int i=PTYPEO_MIN;i<=PTYPEO_MAX;i++){
     PtypeO ptypeO=static_cast<PtypeO>(i);
     if (! isShortTest)
-      std::cout << ptypeO << ",val=" << ptypeEvalTable.getVal(ptypeO);
+      std::cout << ptypeO << ",val=" << Ptype_Eval_Table.getVal(ptypeO);
     if(isPiece(ptypeO))
     {
-      CPPUNIT_ASSERT(ptypeEvalTable.getVal(ptypeO)
+      CPPUNIT_ASSERT(Ptype_Eval_Table.getVal(ptypeO)
 		     *playerToMul(getOwner(ptypeO))>0);
       if (! isShortTest)
-	std::cout << ", captureVal=" <<  ptypeEvalTable.getCaptureVal(ptypeO) << std::endl;
-      CPPUNIT_ASSERT(ptypeEvalTable.getCaptureVal(ptypeO)
+	std::cout << ", captureVal=" <<  Ptype_Eval_Table.getCaptureVal(ptypeO) << std::endl;
+      CPPUNIT_ASSERT(Ptype_Eval_Table.getCaptureVal(ptypeO)
 		     *playerToMul(getOwner(ptypeO))<0);
       if(isPromoted(ptypeO))
       {
       
 	if (! isShortTest)
-	  std::cout << ", promoteVal=" <<  ptypeEvalTable.getPromoteVal(ptypeO);
-	CPPUNIT_ASSERT(ptypeEvalTable.getPromoteVal(ptypeO)
+	  std::cout << ", promoteVal=" <<  Ptype_Eval_Table.getPromoteVal(ptypeO);
+	CPPUNIT_ASSERT(Ptype_Eval_Table.getPromoteVal(ptypeO)
 		       *playerToMul(getOwner(ptypeO))>0);
       }
     }
@@ -109,37 +109,37 @@ void evalTest::testConsistent(){
 void evalTest::testSimpleEval(){
   EvalHashEffectState eState(state);
   int ret=eState.getVal();
-  CPPUNIT_ASSERT(-500==ret ||(std::cout << "ret\t" << ret << std::endl,0));
+  CPPUNIT_ASSERT(-500==ret);
 }
 
 
 void evalTest::testSoma(){
   EvalHashEffectState eState(state);
   {
-    int ret=eState.computeValWithMove(newMove(newPosition(1,5),newPosition(1,4),PAWN,PAWN,false,BLACK) );
+    int ret=eState.computeValWithMove(Move(Position(1,5),Position(1,4),PAWN,PAWN,false,BLACK) );
     /** 相手が取り替えさないのが最善 */
     CPPUNIT_ASSERT_EQUAL(-300, ret);
   }
   {
-    int ret=eState.computeValWithMove(newMove(newPosition(6,5),newPosition(9,2),PBISHOP,PTYPE_EMPTY,true,BLACK) );
+    int ret=eState.computeValWithMove(Move(Position(6,5),Position(9,2),PBISHOP,PTYPE_EMPTY,true,BLACK) );
     /** 香車取り返し only */
     CPPUNIT_ASSERT_EQUAL(-2100, ret);
   }
   {
-    int ret=eState.computeValWithMove(newMove(newPosition(6,5),newPosition(8,3),PBISHOP,PTYPE_EMPTY,true,BLACK) );
+    int ret=eState.computeValWithMove(Move(Position(6,5),Position(8,3),PBISHOP,PTYPE_EMPTY,true,BLACK) );
     /** 成り得 */
     CPPUNIT_ASSERT_EQUAL(-150, ret);
   }
   {
-    int ret=eState.computeValWithMove(newMove(newPosition(6,5),newPosition(2,1),PBISHOP,KNIGHT,true,BLACK) );
+    int ret=eState.computeValWithMove(Move(Position(6,5),Position(2,1),PBISHOP,KNIGHT,true,BLACK) );
     CPPUNIT_ASSERT_EQUAL(-1300, ret);
   }
   {
-    int ret=eState.computeValWithMove(newMove(newPosition(8,4),newPosition(7,2),PKNIGHT,PTYPE_EMPTY,true,BLACK) );
+    int ret=eState.computeValWithMove(Move(Position(8,4),Position(7,2),PKNIGHT,PTYPE_EMPTY,true,BLACK) );
     CPPUNIT_ASSERT_EQUAL(-1300, ret);
   }
   {
-    int ret1=eState.computeValWithMove(newMove(newPosition(6,5),newPosition(5,4),BISHOP,PTYPE_EMPTY,false,BLACK) );
+    int ret1=eState.computeValWithMove(Move(Position(6,5),Position(5,4),BISHOP,PTYPE_EMPTY,false,BLACK) );
     CPPUNIT_ASSERT_EQUAL(-2100, ret1);
   }
 }
@@ -157,8 +157,8 @@ void evalTest::testBug(){
 "P-00FU00FU\n"
 "+\n").getInitialState();
   EvalHashEffectState eState(bugState);
-  int ret=eState.computeValWithMove<BLACK>( newMove(newPosition(5,6),newPosition(5,5),PAWN,PTYPE_EMPTY,false,BLACK) );
-  CPPUNIT_ASSERT(-400==ret ||(std::cout << "ret\t" << ret << std::endl,0));
+  int ret=eState.computeValWithMove<BLACK>( Move(Position(5,6),Position(5,5),PAWN,PTYPE_EMPTY,false,BLACK) );
+  CPPUNIT_ASSERT(-400==ret);
 }
 
 void evalTest::testHashBug(){
@@ -177,7 +177,7 @@ void evalTest::testHashBug(){
   EvalHashEffectState eState(bugState);
   {
     HashKey h=eState.getHash();
-    DoUndoMoveLock lock(eState,newMove(newPosition(5,6),newPosition(5,5),PAWN,PTYPE_EMPTY,false,BLACK));
+    DoUndoMoveLock lock(eState,Move(Position(5,6),Position(5,5),PAWN,PTYPE_EMPTY,false,BLACK));
     CPPUNIT_ASSERT(h!=eState.getHash());
   }
 }
@@ -199,7 +199,7 @@ void testIsEvalValueConsistent(std::string const& fileName){
     CPPUNIT_ASSERT(EvalHashEffectState::eval_t::isEvalValueConsistent
 		   (eState.getVal()));
     const int valAfterMove 
-      = eState.computeValWithTakeBack(getPlayer(move),getTo(move));
+      = eState.computeValWithTakeBack(move.player(),move.to());
     CPPUNIT_ASSERT(EvalHashEffectState::eval_t::isEvalValueConsistent
 		   (valAfterMove));
   }
@@ -246,7 +246,7 @@ void evalTest::testDoUndoMove(){
   
     size_t depth=0;
     typedef EvalHashEffectState state_t;
-    if(getPlayer(*moves.begin())==BLACK){
+    if (moves.begin()->player()==BLACK){
       RecursiveDoUndoMove<BLACK,state_t>
 	func(eState, &*moves.begin(), &*moves.end(), &depth);
       ApplyMove<BLACK>::doUndoMove(eState, *moves.begin(), func);

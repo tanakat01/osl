@@ -21,7 +21,7 @@ void osl::PtypeOToEffectPass::init()
       else
 #endif
       {
-	int mask=ptypeTable.getMoveMask(ptype);
+	int mask=Ptype_Table.getMoveMask(ptype);
 	if(pl==-1){ /* 白の時は方向を反転する */
 	  int newMask=0;
 	  for(int i=0;i<8;i++){

@@ -28,10 +28,10 @@ generate(const CategoryEnv& env, MoveVector& out)
        i < PtypeTraits<PTYPE>::indexLimit; i++)
   {
     const Piece target = env.state->getPieceOf(i);
-    if (getOwner(target) == alt(env.state->getTurn()))
+    if (target.owner() == alt(env.state->getTurn()))
     {
       move_generator::GenerateCapture::generate
-	(env.state->getTurn(), *env.state, getPosition(target), a);
+	(env.state->getTurn(), *env.state, target.position(), a);
     }
   }
 }
@@ -69,26 +69,24 @@ struct osl::category::ContinueCapture::PositionAction
   void doAction(Piece, Position pos)
   {
     const Piece target = state->getPieceAt(pos);
-    if (isPiece(target) && (getOwner(target) == alt(state->getTurn())))
+    if (target.isPiece() && (target.owner() == alt(state->getTurn())))
     {
-      assert(getPosition(target)==pos);
+      assert(target.position()==pos);
       if (isBasic(attackerPtype) && canPromote(attackerPtype)
-	  && (canPromotePosition(state->getTurn(), pos)
-	      || canPromotePosition(state->getTurn(), attackFrom)))
+	  && (pos.canPromote(state->getTurn())
+	      || attackFrom.canPromote(state->getTurn())))
       {
 	// promotion move
-	const Move m1 = 
-	  newMove(attackFrom, pos, promote(attackerPtype),
-		  getPtype(target), true, state->getTurn());
+	const Move m1(attackFrom, pos, promote(attackerPtype),
+		      target.ptype(), true, state->getTurn());
 	out->push_back(m1);
       }
       if ((! isBasic(attackerPtype))
 	  || canDropTo(state->getTurn(), attackerPtype, pos))
       {
 	// no promotion move
-	const Move m2 = 
-	  newMove(attackFrom, pos, attackerPtype,
-		  getPtype(target), false, state->getTurn());
+	const Move m2(attackFrom, pos, attackerPtype,
+		      target.ptype(), false, state->getTurn());
 	out->push_back(m2);
       }
     }
@@ -100,13 +98,13 @@ ContinueCapture::generate(const CategoryEnv& env, MoveVector& out)
   if (! isEffective(env))
     return;
   const Move lastLastMove=env.history->lastMove(2);
-  const Position attackFrom = getTo(lastLastMove);
+  const Position attackFrom = lastLastMove.to();
   const Piece attacker = env.state->getPieceOnBoard(attackFrom);
-  assert(isPiece(attacker));
-  if (getOwner(attacker) != env.state->getTurn())
+  assert(attacker.isPiece());
+  if (attacker.owner() != env.state->getTurn())
     return;
 	
-  PositionAction a(env.state, attackFrom, getPtype(attacker), &out);
+  PositionAction a(env.state, attackFrom, attacker.ptype(), &out);
   env.state->forEachEffectOfPiece(attacker,a);
 }
 

@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* oraclePool.cc
  */
 #include "osl/checkmate/oraclePool.h"
@@ -33,10 +30,10 @@ struct osl::checkmate::OraclePool::Table
   template <Direction DIR>
   static void addKey(HashKey& key, const SimpleState& state, Position target)
   {
-    const Offset offset = directionTable.getOffsetForBlack(DIR);
+    const Offset offset = Direction_Table.getOffsetForBlack(DIR);
     target += offset;	// 8 近傍全て試すなら手番による符合変換は不要
     const Piece piece = state.getPieceOnBoard(target);
-    hashGenTable.addHashKey(key, target, getPtypeO(piece));
+    Hash_Gen_Table.addHashKey(key, target, piece.ptypeO());
   }
   HashKey makeKey(const SimpleState& state) const
   {
@@ -44,8 +41,8 @@ struct osl::checkmate::OraclePool::Table
     const Position center = Centering3x3::adjustCenter(target_king);
 
     HashKey key;
-    hashGenTable.addHashKey(key, center, 
-			    getPtypeO(state.getPieceOnBoard(center)));
+    Hash_Gen_Table.addHashKey(key, center, 
+			    state.getPieceOnBoard(center).ptypeO());
     addKey<UL>(key, state, center);
     addKey<U> (key, state, center);
     addKey<UR>(key, state, center);

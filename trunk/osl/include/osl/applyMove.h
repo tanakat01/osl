@@ -23,28 +23,28 @@ namespace osl
     template <class State, class Func>
     static void doUndoMove(State& state, Move move, Func &f)
     {
-      assert(P == getPlayer(move));
-      assert(move && isValid(move));
-      Position from=getFrom(move);
-      Position to=getTo(move);
-      if (isOffBoard(from))
+      assert(P == move.player());
+      assert(move.isValid());
+      Position from=move.from();
+      Position to=move.to();
+      if (from.isPieceStand())
       {
-	assert(state.getPieceAt(to) == PIECE_EMPTY);
-	ApplyDoUndoDropMove<P,State>::template doUndoDropMove<Func>(state,to,getPtype(move),f);
+	assert(state.getPieceAt(to) == Piece::EMPTY());
+	ApplyDoUndoDropMove<P,State>::template doUndoDropMove<Func>(state,to,move.ptype(),f);
       }
       else
       {
-	assert(state.getPieceAt(from) != PIECE_EMPTY);
+	assert(state.getPieceAt(from) != Piece::EMPTY());
 	Piece captured=state.getPieceAt(to);
-	if (captured != PIECE_EMPTY)
+	if (captured != Piece::EMPTY())
 	{
 	  ApplyDoUndoCaptureMove<P,State>::template doUndoCaptureMove<Func>
-	    (state,from,to,captured,getPromoteMask(move),f);
+	    (state,from,to,captured,move.promoteMask(),f);
 	}
 	else
 	{
 	  ApplyDoUndoSimpleMove<P,State>::template doUndoSimpleMove<Func>
-	    (state,from,to,getPromoteMask(move),f);
+	    (state,from,to,move.promoteMask(),f);
 	}
       }
     }
@@ -62,8 +62,8 @@ namespace osl
     template <class State, class Func>
     static void doUndoMove(State& state, Move move, Func &f)
     {
-      assert(state.getTurn() == getPlayer(move));
-      if (getPlayer(move) == BLACK)
+      assert(state.getTurn() == move.player());
+      if (move.player() == BLACK)
 	ApplyMove<BLACK>::doUndoMove(state, move, f);
       else
 	ApplyMove<WHITE>::doUndoMove(state, move, f);
@@ -76,22 +76,22 @@ namespace osl
     static void doMove(State& state, Move move)
     {
       assert(state.isAlmostValidMove(move));
-      const Position from=getFrom(move);
-      const Position to=getTo(move);
-      if (isOffBoard(from))
+      const Position from=move.from();
+      const Position to=move.to();
+      if (from.isPieceStand())
       {
-	state.doDropMove(to,getPtype(move));
+	state.doDropMove(to,move.ptype());
       }
       else
       {
 	const Piece captured = state.getPieceOnBoard(to);
-	if (captured != PIECE_EMPTY)
+	if (captured != Piece::EMPTY())
 	{
-	  state.doCaptureMove(from,to,captured,getPromoteMask(move));
+	  state.doCaptureMove(from,to,captured,move.promoteMask());
 	}
 	else
 	{
-	  state.doSimpleMove(from,to,getPromoteMask(move));
+	  state.doSimpleMove(from,to,move.promoteMask());
 	}
       }
       state.changeTurn();
@@ -107,22 +107,22 @@ namespace osl
     template<typename Eval, typename State>
     static void doMove(Eval& e, const State& state, Move move)
     {
-      const Position from = getFrom(move);
-      const Position to = getTo(move);
-      if (isOffBoard(from))
+      const Position from = move.from();
+      const Position to = move.to();
+      if (from.isPieceStand())
       {
-	e.doDropMove(state, to, getPtype(move));
+	e.doDropMove(state, to, move.ptype());
       }
       else
       {
 	const Piece captured = state.getPieceOnBoard(to);
-	if (captured != PIECE_EMPTY)
+	if (captured != Piece::EMPTY())
 	{
-	  e.doCaptureMove(state, from, to, captured, getPromoteMask(move));
+	  e.doCaptureMove(state, from, to, captured, move.promoteMask());
 	}
 	else
 	{
-	  e.doSimpleMove(state, from, to, getPromoteMask(move));
+	  e.doSimpleMove(state, from, to, move.promoteMask());
 	}
       }
     }

@@ -71,7 +71,7 @@ void OracleDisproverTest::testDistance()
   const int distance = 3;
   const PathEncoding path(BLACK, distance);
   DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
-  Move checkMove = MOVE_INVALID;
+  Move checkMove = Move::PASS();
   unsigned short oracle_age = 0;
   const bool win = checker.isWinningState<BLACK>(100, hState, path, checkMove,
 						 oracle_age);
@@ -127,7 +127,7 @@ void OracleDisproverTest::testAdjustMove()
     "-\n").getInitialState();
   HashEffectState hState(state);
   const PathEncoding path(WHITE);
-  const Move lastMove = newMove(newPosition(3,4), newPosition(2,2),
+  const Move lastMove = Move(Position(3,4), Position(2,2),
 				PKNIGHT, PTYPE_EMPTY, true, BLACK);
   DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
   CheckHashTable& table = checker.getTable(BLACK);
@@ -159,9 +159,9 @@ void OracleDisproverTest::testAdjustMove()
   const bool result = 
     disprover.proofEscape(hState2, path, oracle, escapeMove, lastMove);
   CPPUNIT_ASSERT_EQUAL(true, result);
-  CPPUNIT_ASSERT_EQUAL(newPosition(2,1), getFrom(escapeMove));
-  CPPUNIT_ASSERT_EQUAL(newPosition(2,2), getTo(escapeMove));
-  CPPUNIT_ASSERT_EQUAL(GOLD, getCapturePtype(escapeMove));
+  CPPUNIT_ASSERT_EQUAL(Position(2,1), escapeMove.from());
+  CPPUNIT_ASSERT_EQUAL(Position(2,2), escapeMove.to());
+  CPPUNIT_ASSERT_EQUAL(GOLD, escapeMove.capturePtype());
 }
 
 void OracleDisproverTest::testAdjustAttack()
@@ -267,7 +267,7 @@ void OracleDisproverTest::testCheck()
     "-\n").getInitialState();
   HashEffectState hState(state);
   const PathEncoding path(WHITE);
-  const Move lastMove = newMove(newPosition(3,4), newPosition(2,2),
+  const Move lastMove = Move(Position(3,4), Position(2,2),
 				PKNIGHT, PTYPE_EMPTY, true, BLACK);
   DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
   CheckHashTable& table = checker.getTable(BLACK);
@@ -317,7 +317,7 @@ void OracleDisproverTest::testNoCheck()
     "-\n").getInitialState();
   HashEffectState hState(state);
   const PathEncoding path(WHITE);
-  const Move lastMove = newMove(newPosition(3,4), newPosition(2,2),
+  const Move lastMove = Move(Position(3,4), Position(2,2),
 				PKNIGHT, PTYPE_EMPTY, true, BLACK);
   DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
   CheckHashTable& table = checker.getTable(BLACK);
@@ -348,8 +348,8 @@ void OracleDisproverTest::testNoCheck()
   const bool result = 
     disprover.proofEscape(hState2, path, oracle, escapeMove, lastMove);
   CPPUNIT_ASSERT(result);
-  CPPUNIT_ASSERT_EQUAL(getFrom(escapeMove), newPosition(2,1));
-  CPPUNIT_ASSERT_EQUAL(getTo(escapeMove), newPosition(2,2));
+  CPPUNIT_ASSERT_EQUAL(escapeMove.from(), Position(2,1));
+  CPPUNIT_ASSERT_EQUAL(escapeMove.to(), Position(2,2));
 }
 
 static bool isNoCheckmate(const char *org, const char *similar)
@@ -592,7 +592,7 @@ void OracleDisproverTest::testPawnCheckmate()
 
   DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
   CheckHashTable& table = checker.getTable(BLACK);
-  Move checkMove = MOVE_INVALID;
+  Move checkMove = Move::PASS();
   unsigned short oracle_age = 0;
   const bool win = checker.isWinningState<BLACK>(500, hState, path, checkMove,
 						 oracle_age);
@@ -668,7 +668,7 @@ void OracleDisproverTest::testPawnCheckmateLose()
     "-\n").getInitialState();
   HashEffectState hState(state);
   const PathEncoding path(WHITE);
-  const Move lastMove = newDrop(newPosition(3,4), PKNIGHT, BLACK);
+  const Move lastMove = Move(Position(3,4), PKNIGHT, BLACK);
   DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
   CheckHashTable& table = checker.getTable(BLACK);
   unsigned short oracle_age = 0;

@@ -23,7 +23,7 @@ namespace osl
   {
     /**
      * effectTarget に利きのあるもっとも安い駒を探す
-     * @return 該当する駒または，無ければ PIECE_EMPTY を返す
+     * @return 該当する駒または，無ければ Piece::EMPTY() を返す
      * @param P 探す対象の駒の所有者
      * @param effectTarget on board であること
      */
@@ -33,7 +33,7 @@ namespace osl
     /**
      * pos に利きのある promote 可能な ptype を持つ駒を探す
      * pos が promote 可能なマスかどうかは検査しない
-     * @return 該当する駒または，無ければ PIECE_EMPTY を返す
+     * @return 該当する駒または，無ければ Piece::EMPTY() を返す
      * @param P 探す対象の駒の所有者
      * @param effectTarget on board であること
      */
@@ -50,21 +50,21 @@ namespace osl
     {
       const Position king_position=state.getKingPosition(P);
       // 詰将棋では自玉がないこともある．
-      if (isOffBoard(king_position)) 
+      if (king_position.isPieceStand()) 
 	return false;
       return state.hasEffectBy(alt(P), king_position);
     }
     /** 
      * Player P の王に利きのある敵の駒を調べる
-     * @return 利きが無ければ PIECE_EMPTY を返す
+     * @return 利きが無ければ Piece::EMPTY() を返す
      */
     template <class EffectState>
     static Piece kingAttackPiece(Player P, const EffectState& state)
     {
       const Position king_position = state.getKingPosition(P);
       // 詰将棋では自玉がないこともある．
-      if (isOffBoard(king_position)) 
-	return PIECE_EMPTY;
+      if (king_position.isPieceStand()) 
+	return Piece::EMPTY();
       return state.hasEffectPiece(alt(P), king_position);
     }
     /** 
@@ -95,7 +95,7 @@ namespace osl
     /**
      * Move m を指した後の，Player target の駒への利き(open を除く)を
      * 調べて(KING 以外で)最も価値の高い駒を返す．
-     * 無ければ PIECE_EMPTY を返す．
+     * 無ければ Piece::EMPTY() を返す．
      */
     static Piece mostValuableEffectOfMoveNotKing(Player target, 
 						 const SimpleState& state, Move m);
@@ -103,7 +103,7 @@ namespace osl
     /**
      * Move m を指した後の，Player target の駒への利き(open を除く)を
      * 調べて(KING 以外で)最も価値の高い駒を二つ返す．
-     * 無ければ PIECE_EMPTY を返す．
+     * 無ければ Piece::EMPTY() を返す．
      */
     static void mostValuableEffectOfMoveNotKing(Player target, 
 						const SimpleState& state, 
@@ -112,7 +112,7 @@ namespace osl
     /**
      * 玉の素抜きなしに合法手でtargetに移動可能かを判定
      * @param king 玉 (玉で取る手は考えない)
-     * @return 移動可能な駒があれば，安全な駒を一つ．なければ PIECE_EMPTY
+     * @return 移動可能な駒があれば，安全な駒を一つ．なければ Piece::EMPTY()
      * @see osl::move_classifier::PawnDropCheckmate
      */
     template <Player P, class EffectState>

@@ -32,7 +32,7 @@ namespace osl
 	{
 	  using namespace osl::move_classifier;
 	  const Move m = p->getMove();
-	  if (isOffBoard(getFrom(m))
+	  if (m.isDrop()
 	      || PlayerMoveAdaptor<SafeMove>::isMember(state, m))
 	  {
 	    if (! PlayerMoveAdaptor<PawnDropCheckmate>::isMember(state, m))

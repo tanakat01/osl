@@ -26,7 +26,7 @@ namespace osl
   void MtdfMoveSorter<P>::insert(const std::pair<int,MoveLogProb>& data)
   {
     assert(data.second.getLogProb() < 2000);
-    assert(isValid(data.second.getMove()));
+    assert(data.second.getMove().isValid());
     base_t::insert(data);
   }
 

@@ -29,7 +29,7 @@ void moveSorterTest::testCreation()
 void moveSorterTest::testInsertBlack()
 {
     MtdfMoveSorter<BLACK> sorter;
-    MoveLogProb m;
+    MoveLogProb m(Move(Position(5,5), BISHOP, BLACK),100);
     sorter.insert(std::make_pair(0, m));
     sorter.insert(std::make_pair(1, m));
 
@@ -51,7 +51,7 @@ void moveSorterTest::testInsertBlack()
 void moveSorterTest::testInsertWhite()
 {
     MtdfMoveSorter<WHITE> sorter;
-    MoveLogProb m;
+    MoveLogProb m(Move(Position(5,5), BISHOP, WHITE),100);
     sorter.insert(std::make_pair(0, m));
     sorter.insert(std::make_pair(1, m));
 

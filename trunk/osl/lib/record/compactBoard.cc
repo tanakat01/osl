@@ -10,31 +10,31 @@ namespace osl
 
     struct opiece_sort
     { 
-      bool operator()(const OPiece& x, const OPiece& y)
+      bool operator()(const OPiece& l, const OPiece& r)
       {
 	// need to special case pieces on stand
-	if (x.getPosition() == OFFBOARD || y.getPosition() == OFFBOARD)
+	if (l.getPosition() == Position::STAND() || r.getPosition() == Position::STAND())
 	  {
-	    if (x.getPosition() == OFFBOARD && y.getPosition() != OFFBOARD)
+	    if (l.getPosition() == Position::STAND() && r.getPosition() != Position::STAND())
 	      return true;
-	    else if (x.getPosition() != OFFBOARD && y.getPosition() == OFFBOARD)
+	    else if (l.getPosition() != Position::STAND() && r.getPosition() == Position::STAND())
 	      return false;
 	    else
 	      {
-		if (x.getOwner() != y.getOwner())
-		  return x.getOwner() == WHITE;
-		return x.getPtype() < y.getPtype();
+		if (l.getOwner() != r.getOwner())
+		  return l.getOwner() == WHITE;
+		return l.getPtype() < r.getPtype();
 	      }
 	  }
 	else
 	  {
-	    if (getX(x.getPosition()) < getX(y.getPosition()))
+	    if (l.getPosition().x() < r.getPosition().x())
 	      return true;
-	    else if (getX(x.getPosition()) > getX(y.getPosition()))
+	    else if (l.getPosition().x() > r.getPosition().x())
 	      return false;
 	    else
 	      {
-		if (getY(x.getPosition()) <= getY(y.getPosition()))
+		if (l.getPosition().y() <= r.getPosition().y())
 		  return true;
 		else
 		  return false;

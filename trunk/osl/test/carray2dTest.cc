@@ -85,7 +85,7 @@ void CArray2dTest::testExhaustive()
 
 void CArray2dTest::testExhaustiveEnum()
 {
-  const size_t c1 = PTYPEO_SIZE, c2 = OFFSET32_SIZE;
+  const size_t c1 = PTYPEO_SIZE, c2 = Offset32::SIZE;
   CArray2d<EffectContent,c1,c2> a;
   {
     int c = 0;

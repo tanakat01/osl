@@ -31,7 +31,7 @@ LegalMoves::generate(const NumEffectState& state, MoveVector& moves)
     for (unsigned int i=0; i<all_moves.size(); ++i)
     {
       const Move m = all_moves[i];
-      if (isOffBoard(getFrom(m))
+      if (m.isDrop()
 	  || PlayerMoveAdaptor<SafeMove>::isMember(state, m))
       {
 	if (! PlayerMoveAdaptor<PawnDropCheckmate>::isMember(state, m))

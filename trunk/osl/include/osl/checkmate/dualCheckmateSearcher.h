@@ -83,8 +83,7 @@ namespace osl
 	  if (get(P).prover.proofWin(state, path, oracle, best_move))
 	  {
 	    ++proofByOracle;
-	    assert(best_move);
-	    assert(isValid(best_move));
+	    assert(best_move.isValid());
 	    return true;
 	  }
 	  ++unknownByOracle;
@@ -116,7 +115,7 @@ namespace osl
 					  unsigned short& oracle_age)
       {
 	assert(state.getTurn() == P);
-	if (isOffBoard(getFrom(last_move)))
+	if (last_move.isDrop())
 	  return false;
 
 	const PieceStand black_stand = state.getHash().blackStand();
@@ -142,7 +141,7 @@ namespace osl
       template <Player P>
       bool isWinningState(int node_limit, State& state, const PathEncoding& path,
 			  Move& best_move, unsigned short& castle_oracle_age,
-			  Move last_move=MOVE_INVALID)
+			  Move last_move=Move::PASS())
       {
 	assert(state.getTurn() == P);
 	assert(path.getTurn() == P);
@@ -158,15 +157,14 @@ namespace osl
 	  = get(P).searcher.template hasCheckmateMove<P>(state, path, node_limit, best_move);
 	if (isCheckmateSuccess(proof_disproof))
 	{
-	  assert(best_move);
-	  assert(isValid(best_move));
+	  assert(best_move.isValid());
 	  ++proofBySearch;
 #ifdef USE_ORACLE
 	  const CheckHashRecord *record 
 	    = get(P).searcher.getTable().find(state.getHash());
 	  assert(record);
 	  get(P).oracles.addOracle(state, record);
-	  if (! isOffBoard(getFrom(last_move)))
+	  if (! last_move.isDrop())
 	  {
 	    get(P).oracles_last_move.addOracle(state, last_move, record);
 	  }
@@ -181,7 +179,7 @@ namespace osl
       }
       bool isWinningStateSlow(int node_limit, State& state, const PathEncoding& path,
 			      Move& best_move, unsigned short& castle_oracle_age,
-			      Move last_move=MOVE_INVALID);
+			      Move last_move=Move::PASS());
       /**
        * @return 自玉が詰み
        * 条件: 自玉に王手がかかっていること
@@ -190,7 +188,7 @@ namespace osl
       template <Player P>
       bool isLosingState(int node_limit, State& state, const PathEncoding& path,
 			 unsigned short& castle_oracle_age,
-			 Move last_move=MOVE_INVALID)
+			 Move last_move=Move::PASS())
       {
 	assert(state.getTurn() == P);
 	assert(path.getTurn() == P);
@@ -230,7 +228,7 @@ namespace osl
       bool isLosingStateSlow(int node_limit, State& state, 
 			     const PathEncoding& path, 
 			     unsigned short& castle_oracle_age,
-			     Move last_move=MOVE_INVALID);
+			     Move last_move=Move::PASS());
 
       const checkmate_t& searcher(Player P) const { return get(P).searcher; }
       const table_t& getTable(Player P) const { return get(P).table; }

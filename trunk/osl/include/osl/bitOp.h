@@ -18,16 +18,6 @@ namespace osl
     return static_cast<int>(ret);
   }
 #else /* これ以下は 32bit 環境 */
-  int bsf(unsigned int mask);
-  // 64 bit 版はまとめて定義
-  inline int bsf(unsigned long long mask) {
-    assert(mask);
-    unsigned int mask32 = static_cast<unsigned int>(mask);
-    if (mask32)
-      return bsf(mask32);
-    mask32 = static_cast<unsigned int>(mask >> 32);
-    return 32+bsf(mask32);
-  }
 #  ifdef i386
   inline int bsf(unsigned int mask) {
     assert(mask);
@@ -41,6 +31,15 @@ namespace osl
     return __builtin_ctzl(mask);
   }
 #  endif
+  // 64 bit 版はまとめて定義
+  inline int bsf(unsigned long long mask) {
+    assert(mask);
+    unsigned int mask32 = static_cast<unsigned int>(mask);
+    if (mask32)
+      return bsf(mask32);
+    mask32 = static_cast<unsigned int>(mask >> 32);
+    return 32+bsf(mask32);
+  }
 #endif
 
   inline int countBit(unsigned int mask)

@@ -21,20 +21,20 @@ namespace osl
       static void findDirection(const SimpleState& state, Position target,
 				Player defense, PieceMask& pins)
       {
-	const Offset diff = directionTable.getOffset(defense, DIR);
+	const Offset diff = Direction_Table.getOffset(defense, DIR);
 	const Piece pin = state.nextPiece(target, diff);
-	if (! isPiece(pin))
+	if (! pin.isPiece())
 	  return;
-	if (getOwner(pin) != defense)
+	if (pin.owner() != defense)
 	  return;
-	const Piece attack_piece = state.nextPiece(getPosition(pin), diff);
-	if (! isPiece(attack_piece))
+	const Piece attack_piece = state.nextPiece(pin.position(), diff);
+	if (! attack_piece.isPiece())
 	  return;
-	if (getOwner(attack_piece) == defense)
+	if (attack_piece.owner() == defense)
 	  return;
-	if (ptypeTable.getMoveMask(getPtype(attack_piece))
+	if (Ptype_Table.getMoveMask(attack_piece.ptype())
 	    & DirectionTraits<DirectionTraits<DIR>::longDir>::mask)
-	  pins.setNum(getNum(pin));
+	  pins.setNum(pin.number());
       }
     public:
       /**
@@ -44,7 +44,7 @@ namespace osl
       static PieceMask makeNaive(const SimpleState& state, Position target, 
 				 Player defense)
       {
-	assert(isOnBoard(target));
+	assert(target.isOnBoard());
 	PieceMask result;
 	findDirection<UL>(state, target, defense, result);
 	findDirection<U>(state, target, defense, result);
@@ -60,25 +60,25 @@ namespace osl
       static bool hasEffectWithOffset(const SimpleState& state, 
 				      Piece attack_piece, Piece pin, Offset diff)
       {
-	const Piece attack_piece2 = state.nextPiece(getPosition(pin), diff);
+	const Piece attack_piece2 = state.nextPiece(pin.position(), diff);
 	return attack_piece == attack_piece2;
       }
       static bool hasEffectWithOffset(const NumEffectState& state, 
 				      Piece attack_piece, Piece pin, Offset)
       {
-	return state.hasEffectByPiece(attack_piece, getPosition(pin));
+	return state.hasEffectByPiece(attack_piece, pin.position());
       }
       static void findOffset(const NumEffectState& state, 
 			     Piece attack_piece, Position target, 
 			     Player defense, Offset diff, PieceMask& pins)
       {
 	const Piece pin = state.nextPiece(target, diff);
-	assert(isPiece(pin));
-	if (getOwner(pin) != defense)
+	assert(pin.isPiece());
+	if (pin.owner() != defense)
 	  return;
 	if (! hasEffectWithOffset(state, attack_piece, pin, diff))
 	  return;
-	pins.setNum(getNum(pin));
+	pins.setNum(pin.number());
       }
       template <Ptype PTYPE>
       static void findPtype(const NumEffectState& state, Position target, 
@@ -90,16 +90,16 @@ namespace osl
 	     i < PtypeTraits<PTYPE>::indexLimit; ++i)
 	{
 	  const Piece attack_piece = state.getPieceOf(i);
-	  if (isOnBoardByOwner(attack, attack_piece))
+	  if (attack_piece.isOnBoardByOwner(attack))
 	  {
-	    const Position attack_position = getPosition(attack_piece);
-	    const Offset32 diff = positionDiff(attack_position, target);
+	    const Position attack_position = attack_piece.position();
+	    const Offset32 diff(attack_position, target);
 	    const EffectContent effect 
-	      = ptypeTable.getEffect(attack_ptypeo, diff);
+	      = Ptype_Table.getEffect(attack_ptypeo, diff);
 	    if (! hasEffect(effect)) // 利きはあるか
 	      continue;
 	    const Offset offset = effectOffset(effect);
-	    if (! offset)	// 隣にいる場合: pin はない
+	    if (offset.zero())	// 隣にいる場合: pin はない
 	      continue;
 	    findOffset(state, attack_piece, target, defense, 
 			    offset, result);
@@ -114,7 +114,7 @@ namespace osl
       static PieceMask makeByPiece(const NumEffectState& state, Position target, 
 				   Player defense)
       {
-	assert(isOnBoard(target));
+	assert(target.isOnBoard());
 	const Player attack = alt(defense);
 	PieceMask result;
 	// 香車

@@ -10,8 +10,8 @@ int main()
   unsigned long position;
   while (std::cin >> position)
   {
-    Position p = static_cast<Position>(position);
-    std::cout << getX(p) << " " << getY(p) << std::endl;
+    Position p = Position::makeDirect(position);
+    std::cout << p.x() << " " << p.y() << std::endl;
   }
 }
 

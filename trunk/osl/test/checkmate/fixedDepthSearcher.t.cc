@@ -61,7 +61,7 @@ void CheckmateFixedDepthSearcherTest::testZero()
       "-\n").getInitialState();
     SimpleState state(sstate);
     FixedDepthSearcher searcher(state);
-    Move lastMove=newMove(newPosition(2,4),newPosition(2,3),PPAWN,
+    Move lastMove=Move(Position(2,4),Position(2,3),PPAWN,
 			  PTYPE_EMPTY,false,BLACK);
     ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,0);
     CPPUNIT_ASSERT_EQUAL(makeProofDisproof(2,1),pdp);
@@ -83,7 +83,7 @@ void CheckmateFixedDepthSearcherTest::testZero()
       "-\n").getInitialState();
     SimpleState state(sstate);
     FixedDepthSearcher searcher(state);
-    Move lastMove=newDrop(newPosition(1,2),PAWN,BLACK);
+    Move lastMove=Move(Position(1,2),PAWN,BLACK);
     ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,0);
     CPPUNIT_ASSERT_EQUAL(PawnCheckmate,pdp);
   }
@@ -127,7 +127,7 @@ void CheckmateFixedDepthSearcherTest::testOne()
       "-\n").getInitialState();
     SimpleState state(sstate);
     FixedDepthSearcher searcher(state);
-    Move lastMove=newMove(newPosition(2,4),newPosition(3,3),PPAWN,
+    Move lastMove=Move(Position(2,4),Position(3,3),PPAWN,
 			  PTYPE_EMPTY,false,BLACK);
     ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,1);
     CPPUNIT_ASSERT_EQUAL(makeProofDisproof(4,2),pdp);
@@ -173,7 +173,7 @@ void CheckmateFixedDepthSearcherTest::testSuicide()
       "-\n").getInitialState();
     SimpleState state(sstate);
     FixedDepthSearcher searcher(state);
-    Move lastMove=newDrop(newPosition(2,1),GOLD,BLACK);
+    Move lastMove=Move(Position(2,1),GOLD,BLACK);
     ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,0);
     CPPUNIT_ASSERT_EQUAL(NoEscape,pdp);
   }
@@ -194,7 +194,7 @@ void CheckmateFixedDepthSearcherTest::testSuicide()
       "-\n").getInitialState();
     SimpleState state(sstate);
     FixedDepthSearcher searcher(state);
-    Move lastMove=newDrop(newPosition(3,1),ROOK,BLACK);
+    Move lastMove=Move(Position(3,1),ROOK,BLACK);
     ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,0);
     CPPUNIT_ASSERT_EQUAL(NoEscape,pdp);
   }

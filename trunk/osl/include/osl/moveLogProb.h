@@ -13,9 +13,9 @@ namespace osl
   public:
     MoveLogProb(Move m,int l) :move(m),logProb(l)
     {
-      assert(isValid(m));
+      assert(m.isValid());
     }
-    MoveLogProb() : move(MOVE_INVALID), logProb(0) {}
+    MoveLogProb() : move(), logProb(0) {}
 
     void setLogProb(int l)  { logProb=l; }
     /** 

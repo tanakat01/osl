@@ -28,10 +28,10 @@ void osl::PawnMaskState::initPawnMask(){
   for(int num=PtypeTraits<PAWN>::indexMin;
       num< PtypeTraits<PAWN>::indexLimit; num++){
     Piece p=getPieceOf(num);
-    Player player=getOwner(p);
-    Position pos=getPosition(p);
-    if(!isOffBoard(pos) && !isPromoted(p)){
-      if (isPawnMaskSet(player,getX(pos)))
+    Player player=p.owner();
+    Position pos=p.position();
+    if(!pos.isPieceStand() && !p.isPromotedNotKingGold()){
+      if (isPawnMaskSet(player,pos.x()))
       {
 	std::cerr << std::endl << *this << p << std::endl;
 	throw CsaIOError("2FU!");
@@ -68,15 +68,15 @@ osl::PawnMaskState::~PawnMaskState(){}
 void osl::PawnMaskState::setPiece(Player player,Position pos,Ptype ptype){
   int num;
   for (num=0;num<40;num++){
-    if (!usedMask.isSet(num) && numTable.getPtype(num)==unpromote(ptype)
+    if (!usedMask.isSet(num) && Piece_Table.getPtypeOf(num)==unpromote(ptype)
 	&& (ptype!=KING || 
 	    num==PtypeTraits<KING>::indexMin+playerToIndex(player))){
       usedMask.setNum(num);
 	
-      Piece p=newPiece(player,ptype,num,pos);
+      Piece p(player,ptype,num,pos);
       setPieceOf(num,p);
       setBoard(pos,p);
-      if (pos==OFFBOARD)
+      if (pos==Position::STAND())
 	offBoardMask[playerToIndex(player)].setNum(num);
       else{
 	if (ptype==PAWN)
@@ -96,7 +96,7 @@ void osl::PawnMaskState::setPieceAll(Player player){
     if (!usedMask.isSet(num)){
       usedMask.setNum(num);
       offBoardMask[playerToIndex(player)].setNum(num);
-      Piece p=newPiece(player,numTable.getPtype(num),num,OFFBOARD);
+      Piece p(player,Piece_Table.getPtypeOf(num),num,Position::STAND());
       setPieceOf(num,p);
     }
   }
@@ -114,11 +114,11 @@ bool osl::PawnMaskState::isConsistent(bool showError) const
     clearAll(pawnMask1[1]);
     for (int num=PtypeTraits<PAWN>::indexMin;
 	 num<PtypeTraits<PAWN>::indexLimit;num++){
-      if (isOnBoardNum(num)){
+      if (isOnBoard(num)){
 	Piece p=getPieceOf(num);
-	if (!isPromoted(p)){
-	  setPos(pawnMask1[playerToIndex(getOwner(p))],
-		 getPosition(p));
+	if (!p.isPromotedNotKingGold()){
+	  setPos(pawnMask1[playerToIndex(p.owner())],
+		 p.position());
 	}
       }
     }
@@ -145,7 +145,7 @@ bool osl::operator==(const PawnMaskState& st1,const PawnMaskState& st2){
     for (int x=9;x>0;x--){
       Piece p1=st1.getPieceOnBoard(newPosition(x,y));
       Piece p2=st2.getPieceOnBoard(newPosition(x,y));
-      if (getPtypeO(p1)!=getPtypeO(p2)) return false;
+      if (p1.ptypeO()!=p2.ptypeO()) return false;
     }
   return true;
       

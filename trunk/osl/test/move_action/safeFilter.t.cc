@@ -36,7 +36,7 @@ using namespace osl::move_generator;
 template <class State>
 bool isSuicide(State& state, Move move)
 {
-  const Player turn = getPlayer(move);
+  const Player turn = move.player();
   DoUndoMoveLock lock(state, move);
   const Position king = state.getKingPosition(turn);
   return state.hasEffectBy(alt(turn), king);
@@ -45,12 +45,12 @@ bool isSuicide(State& state, Move move)
 template <class State>
 bool isSafeMove(State& state, Move move)
 {
-  const Position from = getFrom(move);
-  if (isOffBoard(from))
+  const Position from = move.from();
+  if (from.isPieceStand())
     return true;
-  const Player turn = getPlayer(move);
-  const Ptype ptype = getPtype(move);
-  const Position to = getTo(move);
+  const Player turn = move.player();
+  const Ptype ptype = move.ptype();
+  const Position to = move.to();
   
   if (turn == BLACK)
     return move_classifier::SafeMove<BLACK>::isMember(state, ptype, from, to);
@@ -74,7 +74,7 @@ void SafeFilterTest::testSuicide()
     "P+00KE\n"
     "P-00AL\n"
     "-\n").getInitialState();
-  const Move m23fu = newMove(newPosition(2,2), newPosition(2,3), PAWN,
+  const Move m23fu = Move(Position(2,2), Position(2,3), PAWN,
 			     KNIGHT, false, WHITE);
   CPPUNIT_ASSERT(state.isValidMove(m23fu));
   CPPUNIT_ASSERT(! isSuicide(state, m23fu));
@@ -110,7 +110,7 @@ static void testFile(const std::string& fileName)
 
     const Player player = state.getTurn();
     const Piece kingPiece=state.getKingPiece(player);
-    const Position kingPosition=getPosition(kingPiece);
+    const Position kingPosition=kingPiece.position();
     if (state.hasEffectBy(alt(player), kingPosition))
     {
       if (player == BLACK)

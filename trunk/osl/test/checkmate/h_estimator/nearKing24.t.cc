@@ -84,7 +84,7 @@ void EstimatorNearKing24Test::testAttackH()
 			      "P-00KI00KE00KY00FU00FU\n"
 			      "+\n").getInitialState());
   
-  const Move move = newDrop(newPosition(3,1), BISHOP, BLACK);
+  const Move move = Move(Position(3,1), BISHOP, BLACK);
   compareAttackH(state, move);
 }
 

@@ -12,8 +12,8 @@ osl::move_classifier::canAttackInThreeMoves (Player player,
 {
   return canAttackInThreeMovesTable
     [ptype]
-    [positionForBlack(myPos, player)]
-    [positionForBlack(opKingPos, player)];
+    [myPos.positionForBlack(player).index()]
+    [opKingPos.positionForBlack(player).index()];
 }
 // ;;; Local Variables:
 // ;;; mode:c++

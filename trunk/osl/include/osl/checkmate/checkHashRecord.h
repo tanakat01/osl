@@ -380,7 +380,7 @@ namespace osl
 				    CheckMove& move,
 				    const CheckHashRecord *loopTo)
       {
-	check_assert(Attacker == alt(getPlayer(move.move)));
+	check_assert(Attacker == alt(move.move.player()));
 #ifdef CHECK_ABSORB_LOOP
 	if (loopTo == this)
 	{

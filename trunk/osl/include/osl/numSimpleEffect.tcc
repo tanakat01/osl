@@ -8,25 +8,25 @@
 namespace osl
 {
   template<class State>
-  void NumSimpleEffectTable<State>::xorBlockAt(const State& state,Position pos,PtypeO ptypeo){
-    //EffectPass effectPass=ptypeOToEffectPass.getEffectPass(ptypeo);
-    mask_t mask1=(effects[pos].getMask(1))&longEffectMask;
+  void NumSimpleEffectTable<State>::xorBlockAt(const State& state,Position pos,PtypeO ptypeo)
+  {
+    mask_t mask1=(effects[pos.index()].getMask(1))&longEffectMask;
     while (mask1!=(mask_t)0){
       int num=getOne(mask1)+longToNumOffset;
       Piece p1=state.getPieceOf(num);
-      //	Player pl1=getOwner(p1);
-      assert(getPtype(p1)!=PPAWN);
-      Position pos1=getPosition(p1);
-      Direction dir0=directionTable.getLongDirection<BLACK>(positionDiff(pos,pos1));
-      Offset offset0=directionTable.getOffsetForBlack(dir0);
-      assert(offset0!=0);
+      //	Player pl1=p1.owner();
+      assert(p1.ptype()!=PPAWN);
+      Position pos1=p1.position();
+      Direction dir0=Direction_Table.getLongDirection<BLACK>(Offset32(pos,pos1));
+      Offset offset0=Direction_Table.getOffsetForBlack(dir0);
+      assert(! offset0.zero());
       mask_t mask4Long=makeLongMask(num);
       Position pos2=pos+offset0;
-      effects[pos2].xorMask(1,mask4Long);
+      effects[pos2.index()].xorMask(1,mask4Long);
       for(;;){
-	if (!isEmpty(state.getPieceAt(pos2))) break;
+	if (! state.getPieceAt(pos2).isEmpty()) break;
 	pos2+=offset0;
-	effects[pos2].xorMask(1,mask4Long);
+	effects[pos2.index()].xorMask(1,mask4Long);
       }
     }
   }
@@ -91,7 +91,7 @@ namespace osl
   void NumSimpleEffectTable<State>::init(const State& state){
     std::fill(effects.begin(), effects.end(), NumBitmapEffect());
     for(int num=0;num<40;num++){
-      if (state.isOnBoardNum(num)){
+      if (state.isOnBoard(num)){
 	xorEffect(state,state.getPieceOf(num));
       }
     }
@@ -149,8 +149,8 @@ namespace osl
     onBoardMask[1].clearAll();
     for(int num=0;num<40;num++){
       Piece p=State::getPieceOf(num);
-      if (isOnBoard(p)){
-	getOnBoardMask(getOwner(p)).setNum(num);
+      if (p.isOnBoard()){
+	getOnBoardMask(p.owner()).setNum(num);
       }
     }
   }
@@ -193,7 +193,7 @@ namespace osl
 	::prologue(*this, from, to, target, promoteMask, oldPiece, oldPtypeO, 
 		   capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask);
     }
-    const Ptype capturePtype=getPtype(target);
+    const Ptype capturePtype=target.ptype();
     if (capturePtype==PAWN)
       clearPawn(alt(State::getTurn()),to);
     if (promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit)
@@ -263,11 +263,11 @@ namespace osl
     // 持ち駒の表示
     for(int num=0;num<PIECE_SIZE;num++){
       if (state.getOffBoardMask(BLACK).isSet(num)){
-	os << "P+00" << record::csa::show(numTable.getPtype(num))
+	os << "P+00" << record::csa::show(Piece_Table.getPtypeOf(num))
 	   << std::endl;
       }
       else if (state.getOffBoardMask(WHITE).isSet(num)){
-	os << "P-00" << record::csa::show(numTable.getPtype(num))
+	os << "P-00" << record::csa::show(Piece_Table.getPtypeOf(num))
 	   << std::endl;
       }
     }
@@ -390,7 +390,7 @@ namespace osl
 	  prologue(s, from, to, target, promoteMask, oldPiece, oldPtypeO, 
 		   capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask);
       }
-      capturePtype=getPtype(target);
+      capturePtype=target.ptype();
       pawnCapture = (capturePtype==PAWN);
       if (pawnCapture)
 	s.clearPawn(alt(s.getTurn()),to);

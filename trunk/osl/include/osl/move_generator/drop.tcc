@@ -72,7 +72,7 @@ namespace osl
 	if(hasSilver || hasGold || hasBishop || hasRook){
 	  Position pos=newPosition(x,1);
 	  Piece p=state.getPieceAt(pos);
-	  if(p==PIECE_EMPTY){
+	  if(p==Piece::EMPTY()){
 	    if(hasRook)
 	      action.dropMove(pos,ROOK,P);
 	    if(hasBishop)
@@ -86,7 +86,7 @@ namespace osl
 	if(hasPawn || hasLance || hasSilver || hasGold || hasBishop || hasRook){
 	  Position pos=newPosition(x,2);
 	  Piece p=state.getPieceAt(pos);
-	  if(p==PIECE_EMPTY){
+	  if(p==Piece::EMPTY()){
 	    if(hasRook)
 	      action.dropMove(pos,ROOK,P);
 	    if(hasBishop)
@@ -104,7 +104,7 @@ namespace osl
 	for(int y=3;y<=9;y++){
 	  Position pos=newPosition(x,y);
 	  Piece p=state.getPieceAt(pos);
-	  if(p==PIECE_EMPTY){
+	  if(p==Piece::EMPTY()){
 	    if(hasRook)
 	      action.dropMove(pos,ROOK,P);
 	    if(hasBishop)
@@ -126,7 +126,7 @@ namespace osl
 	if(hasSilver || hasGold  || hasBishop || hasRook){
 	  Position pos=newPosition(x,9);
 	  Piece p=state.getPieceAt(pos);
-	  if(p==PIECE_EMPTY){
+	  if(p==Piece::EMPTY()){
 	    if(hasRook)
 	      action.dropMove(pos,ROOK,P);
 	    if(hasBishop)
@@ -140,7 +140,7 @@ namespace osl
 	if(hasPawn || hasLance || hasSilver || hasGold|| hasBishop || hasRook){
 	  Position pos=newPosition(x,8);
 	  Piece p=state.getPieceAt(pos);
-	  if(p==PIECE_EMPTY){
+	  if(p==Piece::EMPTY()){
 	    if(hasRook)
 	      action.dropMove(pos,ROOK,P);
 	    if(hasBishop)
@@ -158,7 +158,7 @@ namespace osl
 	for(int y=7;y>=1;y--){
 	  Position pos=newPosition(x,y);
 	  Piece p=state.getPieceAt(pos);
-	  if(p==PIECE_EMPTY){
+	  if(p==Piece::EMPTY()){
 	    if(hasRook)
 	      action.dropMove(pos,ROOK,P);
 	    if(hasBishop)

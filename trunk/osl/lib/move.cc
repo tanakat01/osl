@@ -5,45 +5,43 @@ OSL_TRACE;
 #include "osl/move.h"
 #include <boost/static_assert.hpp>
 
-namespace osl{
-
-BOOST_STATIC_ASSERT(sizeof(Move) == 4);
-// BOOST_STATIC_ASSERT((Move)0xffffffffuL == 0xffffffffuL);
-
+namespace osl
+{
+  BOOST_STATIC_ASSERT(sizeof(Move) == 4);
 } //namespace osl
 
-bool osl::isValid(Move m)
+bool osl::Move::isValid() const
 {
-  const Position from = getFrom(m);
-  if (! (isOffBoard(from) || isOnBoard(from)))
+  const Position from = this->from();
+  if (! from.isValid())
     return false;
-  const Position to = getFrom(m);
-  if (! (isOffBoard(to) || isOnBoard(to)))
+  const Position to = this->to();
+  if (! to.isOnBoard())
     return false;
-  return isValid(getPtype(m))
-    && isValid(getCapturePtype(m))
-    && getCapturePtype(m)!=KING
-    && isValid(getPlayer(m));
+  return osl::isValid(ptype())
+    && osl::isValid(capturePtype())
+    && capturePtype()!=KING
+    && osl::isValid(player());
 }
 
 
 std::ostream& osl::operator<<(std::ostream& os,const Move move)
 {
-  if (move == MOVE_INVALID)
-      return os << "MOVE_INVALID";
-  const Player turn=getPlayer(move);
-  if(getFrom(move)==OFFBOARD){
-    os << "Drop(" << turn << "," << getPtype(move) << "," << getTo(move) << ")";
+  if (move.isPass())
+      return os << "MOVE_PASS";
+  const Player turn = move.player();
+  if (move.from().isPieceStand()) {
+    os << "Drop(" << turn << "," << move.ptype() << "," << move.to() << ")";
   }
   else
   {
-    const Ptype capturePtype=getCapturePtype(move);
-    os << "Move(" << turn << "," << getPtype(move) << "," 
-       << getFrom(move) << "->" << getTo(move) ;
-    if (getPromoteMask(move))
+    const Ptype capture_ptype=move.capturePtype();
+    os << "Move(" << turn << "," << move.ptype() << "," 
+       << move.from() << "->" << move.to() ;
+    if (move.promoteMask())
       os << ",promote";
-    if (capturePtype!=PTYPE_EMPTY)
-      os << ",capture=" << capturePtype;
+    if (capture_ptype != PTYPE_EMPTY)
+      os << ",capture=" << capture_ptype;
     os << ")";
   }
   return os;

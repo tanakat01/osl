@@ -87,7 +87,7 @@ namespace osl
 	{
 	  return relative_ptypeo(ptypeo, defender);
 	}
-      private:
+
 	static int offset2index(Offset offset);
       public:
 	static void print_stand(std::ostream& os, PieceStand stand);

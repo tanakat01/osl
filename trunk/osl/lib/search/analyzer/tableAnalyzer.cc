@@ -63,7 +63,7 @@ namespace osl
 	      || (dejavu.find(state.getHash()) != dejavu.end()))
 	    return;
 	  moves.push_back(bestMove); // 自玉詰の情報は MOVE_INVALID だが記録する
-	  if (! bestMove.getMove())
+	  if (bestMove.getMove().isPass())
 	    return;
 	  dejavu.insert(state.getHash());
 	  m = bestMove.getMove();
@@ -164,7 +164,7 @@ examineAll(HashEffectState& state, const MoveVector& moves,
       unexaminedMoves.push_back(curMove);
   }
 #ifndef NDEBUG
-  if (bestMove && (! sorter.empty()) 
+  if ((! bestMove.isPass()) && (! sorter.empty()) 
       && (sorter.begin()->second.bestMove != bestMove))
   {
     os << "possible search bug\n";
@@ -197,12 +197,12 @@ examineAll(HashEffectState& state, const MoveVector& moves,
 			     dejavu);
     for (MoveList::const_iterator p=bestMoves.begin(); p!=bestMoves.end(); ++p)
     {
-      if (p->getMove())
+      if (! p->getMove().isPass())
       {
 	csaShow(os, p->getMove());
 	os << " "; // << p->getLogProb() << " ";
       }
-      else if (p->getMove() < SearchTable::CheckmateSpecialDepth)
+      else if (p->getLogProb() < SearchTable::CheckmateSpecialDepth)
       {
 	os << "*";		// 取り合い
       }
@@ -246,7 +246,7 @@ TableAnalyzer::examineTopLevel(HashEffectState& state, int numBestMoves) const
   const SimpleHashRecord *record = table.find(state.getHash());
   if (record && record->lowerLimit == SearchTable::CheckmateSpecialDepth)
   {
-    if (record->bestMove.getMove())
+    if (! record->bestMove.getMove().isPass())
       os << "win by checkmate " << record->bestMove.getMove() << "\n";
     else
       os << "lose by checkmate\n";
@@ -282,7 +282,7 @@ TableAnalyzer::examineUpperBounds(HashEffectState& state, int numBestMoves) cons
     move_generator::AllMoves<NumEffectState, move_action::Store>::
       generateMoves(state.getTurn(),state,store);
   }
-  const Move bestMove = MOVE_INVALID;
+  const Move bestMove = Move::PASS();
   if (state.getTurn() == BLACK)
   {
     TA::TopLevelAnalyzer<BLACK> helper(&table, numBestMoves, os);

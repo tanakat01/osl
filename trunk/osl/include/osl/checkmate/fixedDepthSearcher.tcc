@@ -30,7 +30,7 @@ namespace osl
       }
       void operator()(Position p)
       {
-	assert(move!=MOVE_INVALID);
+	assert(move!=Move::PASS());
 	pdp=searcher.hasEscapeMove<P>(move,depth-1);
 	//	std::cerr << state << std::endl << pdp << std::endl;
       }
@@ -40,7 +40,7 @@ namespace osl
     ProofDisproof 
     FixedDepthSearcher::hasCheckmateMove(int depth)
     {
-      if(depth==0)
+      if (depth==0)
 	{
 	  addCount();
 	  const Position targetKing
@@ -60,7 +60,7 @@ namespace osl
 	  //	  move_action::SafeFilter<P,SimpleState,move_action::Store> safe(state,store);
 	  move_generator::AddEffect<P,true>::generate
 	    (state,targetKing,store);
-	  if(moves.size()==0)
+	  if (moves.size()==0)
 	    return NoCheckmate;
 	  typedef FixedAttackHelper<P> helper_t;
 	  ProofDisproof pdp;
@@ -69,7 +69,7 @@ namespace osl
 	  ApplyMove<P>::doUndoMove(state,moves[0],helper);
 	  //	  pdp=helper.pdp;
 	  int minProof=getProof(pdp);
-	  if(minProof==0) {return Checkmate;}
+	  if (minProof==0) {return Checkmate;}
 	  int sumDisproof=getDisproof(pdp);
 	  for(size_t i=1;i<moves.size();i++){
 	    helper.move=moves[i];
@@ -77,8 +77,8 @@ namespace osl
 	    //	    pdp=helper.pdp;
 	    //	std::cerr << moves[i] << "," << pdp << std::endl;
 	    int proof=getProof(pdp);
-	    if(proof<minProof){
-	      if(proof==0) return Checkmate;
+	    if (proof<minProof){
+	      if (proof==0) return Checkmate;
 	      minProof=proof;
 	    }
 	    sumDisproof+=getDisproof(pdp);
@@ -110,7 +110,7 @@ namespace osl
     ProofDisproof 
     FixedDepthSearcher::hasEscapeMove(Move lastMove,int depth)
     {
-      if(depth==0)
+      if (depth==0)
 	{
 	  addCount();
 	  const Position attackerKing
@@ -118,7 +118,7 @@ namespace osl
 	  /**
 	   * 直前の攻め方の手が自殺手
 	   */
-	  if(state.hasEffectBy<PlayerTraits<P>::opponent>(attackerKing))
+	  if (state.hasEffectBy<PlayerTraits<P>::opponent>(attackerKing))
 	    return NoCheckmate;
 	  const Position targetKing
 	    = state.template getKingPosition<PlayerTraits<P>::opponent>();
@@ -126,8 +126,8 @@ namespace osl
 #if 0
 	  move_action::Count moveCount;
 	  move_generator::Escape<PlayerTraits<P>::opponent,SimpleState,move_action::Count>::generateKingEscape(state,lastMove,moveCount);
-	  if(moveCount.count==0){
-	    if(isOffBoard(getFrom(lastMove)) && getPtype(lastMove)==PAWN)
+	  if (moveCount.count==0){
+	    if (lastMove.isDrop() && lastMove.ptype()==PAWN)
 	      return PawnCheckmate;
 	    return NoEscape;
 	  }
@@ -135,7 +135,7 @@ namespace osl
 #else
 	  Liberty8<PlayerTraits<P>::opponent> libertyKing(state,targetKing);
 	  int c=libertyKing.count();
-	  if(c>0){
+	  if (c>0){
 	    //	    std::cerr << "(" << c << "," << "1)" << std::endl;
 	    return makeProofDisproof(c,1);
 	  }
@@ -143,7 +143,7 @@ namespace osl
 	  Piece attackerPiece;
 	  state.template lastMoveIsCheck<PlayerTraits<P>::opponent>(lastMove,attackerPiece);
 	  move_action::Count moveCount;
-	  Position attackFrom=getPosition(attackerPiece);
+	  Position attackFrom=attackerPiece.position();
 	  typedef move_action::NotKingOpenFilter<PlayerTraits<P>::opponent,SimpleState,move_action::Count> safe_filter_t;
 
 	  safe_filter_t safe_action(state,moveCount);
@@ -152,8 +152,8 @@ namespace osl
 
 	  escape_t::generateBlockingKing(state,p,attackFrom,moveCount,safe_action);
 
-	  if(moveCount.count==0){
-	    if(isOffBoard(getFrom(lastMove)) && getPtype(lastMove)==PAWN)
+	  if (moveCount.count==0){
+	    if (lastMove.isDrop() && lastMove.ptype()==PAWN)
 	      return PawnCheckmate;
 	    return NoEscape;
 	  }
@@ -173,7 +173,7 @@ namespace osl
 	 */
 	const Position attackerKing
 	  = state.template getKingPosition<P>();
-	if(state.hasEffectBy<PlayerTraits<P>::opponent>(attackerKing)){
+	if (state.hasEffectBy<PlayerTraits<P>::opponent>(attackerKing)){
 	  //	std::cerr << "attacker's suicide move " << std::endl;
 	  return NoCheckmate;
 	}
@@ -185,8 +185,8 @@ namespace osl
 	MoveVector moves;
 	move_action::Store store(moves);
 	move_generator::Escape<PlayerTraits<P>::opponent,SimpleState,move_action::Store>::generateKingEscape(state,lastMove,store);
-	if(moves.size()==0){
-	  if(isOffBoard(getFrom(lastMove)) && getPtype(lastMove)==PAWN)
+	if (moves.size()==0){
+	  if (lastMove.isDrop() && lastMove.ptype()==PAWN)
 	    return PawnCheckmate;
 	  return NoEscape;
 	}
@@ -195,14 +195,14 @@ namespace osl
 	helper_t helper(*this,depth,pdp);
 	ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(state,moves[0],helper);
 	int minDisproof=getDisproof(pdp);
-	if(minDisproof==0) {return NoCheckmate;}
+	if (minDisproof==0) {return NoCheckmate;}
 	int sumProof=getProof(pdp);
 	for(size_t i=1;i<moves.size();i++){
 	  ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(state,moves[i],helper);
 	  //	  ProofDisproof pdp=helper.pdp;
 	  int disproof=getDisproof(pdp);
-	  if(disproof<minDisproof){
-	    if(disproof==0) return NoCheckmate;
+	  if (disproof<minDisproof){
+	    if (disproof==0) return NoCheckmate;
 	    minDisproof=disproof;
 	  }
 	  sumProof+=getProof(pdp);

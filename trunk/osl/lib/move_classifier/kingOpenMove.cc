@@ -16,50 +16,48 @@ bool osl::move_classifier::KingOpenMove<P>::
 isMember(const SimpleState& state, Ptype ptype,Position from, Position to,
 	 Position exceptFor)
 {
-  assert(! isOffBoard(from));
-  Position kingPosition=state.template getKingPosition<P>();
-  /**
-   * kingPositionがoffboardの可能性も考える
-   */
-  if(isOffBoard(kingPosition)) return false;
+  assert(! from.isPieceStand());
+  Position king_position=state.template getKingPosition<P>();
+  if (king_position.isPieceStand())
+    return false;
   /**
    * 守っている玉が動く状況では呼ばない
    */
-  assert(kingPosition != from);
+  assert(king_position != from);
   /**
    * openになってしまうかどうかのチェック
    */
-  Offset offset=directionTable.getShortOffsetNotKnight(positionDiff(kingPosition,from));
+  Offset offset=Direction_Table.getShortOffsetNotKnight(Offset32(king_position,from));
   /**
    * 移動元が王の8方向でないか
    * openにならない
    */
-  if(offset==OFFSET_ZERO ||
-     offset==directionTable.getShortOffsetNotKnight(positionDiff(kingPosition,to)))
+  if(offset.zero() ||
+     offset==Direction_Table.getShortOffsetNotKnight(Offset32(king_position,to)))
     return false;
-  if(!state.isEmptyBetween(from,kingPosition,offset,true)) return false;
+  if(!state.isEmptyBetween(from,king_position,offset,true)) return false;
   Position pos=from;
   Piece p;
   for(pos-=offset;;pos-=offset){
     // TODO: exceptFor を毎回チェックする必要があるのはoffset方向の時だけ
     if (! ((hasException && (pos == exceptFor)) 
-	   || isEmpty(p=state.getPieceAt(pos))))
+	   || (p=state.getPieceAt(pos), p.isEmpty())))
       break;
-    assert(isOnBoard(pos));
+    assert(pos.isOnBoard());
   }
   /**
    * そのptypeoがそのoffsetを動きとして持つか
    * 注: 持つ => safe でない => false を返す
    */
-  if (! isOnBoardByOwner<PlayerTraits<P>::opponent>(p))
+  if (! p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
     return false;
-  return hasEffect(ptypeTable.getEffect(getPtypeO(p),pos,kingPosition));
+  return hasEffect(Ptype_Table.getEffect(p.ptypeO(),pos,king_position));
 }
 template <osl::Player P>
 bool osl::move_classifier::KingOpenMove<P>::
 isMember(const SimpleState& state, Ptype ptype,Position from,Position to)
 {
-  return isMember<false>(state, ptype, from, to, OFFBOARD);
+  return isMember<false>(state, ptype, from, to, Position::STAND());
 }
 
 template <osl::Player P>

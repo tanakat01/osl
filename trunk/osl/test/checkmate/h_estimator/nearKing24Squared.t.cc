@@ -83,7 +83,7 @@ void EstimatorNearKing24SquaredTest::testAttackH()
 			      "+\n").getInitialState());
   const NearKing24 n(state, BLACK);
   
-  const Move move = newDrop(newPosition(3,1), BISHOP, BLACK);
+  const Move move = Move(Position(3,1), BISHOP, BLACK);
   compareAttackH(state, move);
 }
 

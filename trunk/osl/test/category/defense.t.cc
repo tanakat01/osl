@@ -36,7 +36,7 @@ void DefenseTest::testAddSupport()
 			 "-\n").getInitialState());
   CategoryEnv env(&state, 1000, 0);
   const Move m23ki = 
-    newMove(newPosition(3,2),newPosition(2,3),GOLD,PTYPE_EMPTY,false,WHITE);
+    Move(Position(3,2),Position(2,3),GOLD,PTYPE_EMPTY,false,WHITE);
   const std::pair<bool,size_t> result = AddSupport::getIndexIf(env, m23ki, 0);
   CPPUNIT_ASSERT(result.first);
   // AddSupport::probTable.show();

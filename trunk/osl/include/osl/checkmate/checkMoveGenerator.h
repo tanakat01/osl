@@ -48,7 +48,7 @@ namespace osl
       template <class State>
       static void generateEscape(const State& state, 
 				 CheckMoveList& out, 
-				 Move lastMove=MOVE_INVALID);
+				 Move lastMove=Move::PASS());
       
       /** 
        * 攻撃側の move を生成し out に書き出す.
@@ -57,7 +57,7 @@ namespace osl
        */
       template <class State>
       static void generateAttack(const State& state, CheckMoveList& out,
-				 Move lastMove=MOVE_INVALID);
+				 Move lastMove=Move::PASS());
     
     };
   } // namespace checkmate

@@ -167,7 +167,7 @@ namespace osl
       bool examineMoves(QuiescenceRecord *record, int& curVal, 
 			const Move *first, const Move *last, 
 			int& alpha, int beta, eval_t ev,
-			Position dont_capture=OFFBOARD);
+			Position dont_capture=Position::STAND());
       /**
        * P が敵の PTYPE を取る手を生成する．
        * @param dont_capture これを取る手は除く
@@ -191,11 +191,11 @@ namespace osl
        */
       template <Player P>
       int takeBackValue(int alpha, int beta, eval_t ev, Move last_move,
-			Piece last_attack_piece=PIECE_EMPTY);
+			Piece last_attack_piece=Piece::EMPTY());
       template <Player P>
       bool examineTakeBack(const MoveVector& moves,
 			   int& cur_val, int& alpha, int beta, eval_t ev,
-			   Piece king_attack_piece=PIECE_EMPTY);
+			   Piece king_attack_piece=Piece::EMPTY());
 
       /**
        * 末端の取り返し用. 二つthreatを求める

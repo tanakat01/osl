@@ -27,7 +27,7 @@ void checkHashRecordTest::testTwins()
 {
   CheckHashRecord record;
   PathEncoding pathBefore(BLACK);
-  CheckMove move(newDrop(newPosition(7,3),GOLD,BLACK), &record);
+  CheckMove move(Move(Position(7,3),GOLD,BLACK), &record);
   PathEncoding pathAfter = pathBefore;
   pathAfter.pushMove(move.move);
 
@@ -67,11 +67,11 @@ void checkHashRecordTest::testFindDagOrigin()
     //  \ /   
     //   d    
     CheckHashRecord a, b, c, d;
-    a.moves.push_back(CheckMove(MOVE_INVALID, &b));
-    a.moves.push_back(CheckMove(MOVE_INVALID, &c));
-    b.moves.push_back(CheckMove(MOVE_INVALID, &d));
+    a.moves.push_back(CheckMove(Move::PASS(), &b));
+    a.moves.push_back(CheckMove(Move::PASS(), &c));
+    b.moves.push_back(CheckMove(Move::PASS(), &d));
     b.parent = &a;
-    c.moves.push_back(CheckMove(MOVE_INVALID, &d));
+    c.moves.push_back(CheckMove(Move::PASS(), &d));
     c.parent = &a;
     CPPUNIT_ASSERT_EQUAL((CheckHashRecord*)0, b.findDagOrigin(&c,true));
   }
@@ -84,11 +84,11 @@ void checkHashRecordTest::testFindDagOrigin()
     //  \ /   
     //   f  
     CheckHashRecord a, b, c, d, e, f;
-    a.moves.push_back(CheckMove(MOVE_INVALID, &b));
-    a.moves.push_back(CheckMove(MOVE_INVALID, &c));
-    b.moves.push_back(CheckMove(MOVE_INVALID, &d));
+    a.moves.push_back(CheckMove(Move::PASS(), &b));
+    a.moves.push_back(CheckMove(Move::PASS(), &c));
+    b.moves.push_back(CheckMove(Move::PASS(), &d));
     b.parent = &a;
-    c.moves.push_back(CheckMove(MOVE_INVALID, &e));
+    c.moves.push_back(CheckMove(Move::PASS(), &e));
     c.parent = &a;
     d.parent = &b;
     e.parent = &c;

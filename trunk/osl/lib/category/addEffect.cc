@@ -29,11 +29,11 @@ generate(const CategoryEnv& env, MoveLogProbVector& out, int *indices)
   if (! env.history->hasLastMove())
     return;
   const Move lastMove = env.history->lastMove();
-  const Ptype target = getPtype(env.history->lastMove());
+  const Ptype target = env.history->lastMove().ptype();
   MoveVector moves;
   move_action::Store store(moves);
   move_generator::GenerateAddEffect<false>::generate
-    (env.state->getTurn(), *env.state, getTo(lastMove), store);
+    (env.state->getTurn(), *env.state, lastMove.to(), store);
 
   typedef move_classifier::PlayerMoveAdaptor<move_classifier::PawnDropCheckmate>
     PawnDropCheckmate_t;
@@ -46,9 +46,9 @@ generate(const CategoryEnv& env, MoveLogProbVector& out, int *indices)
     if (pieceValue < pieceValueLimit)
       continue;
     const bool supported 
-      = env.state->hasEffectBy(alt(getPlayer(lastMove)),getTo(lastMove));
+      = env.state->hasEffectBy(alt(lastMove.player()),lastMove.to());
     const size_t index = 
-      probTable.getIndex(target,supported, getPtype(moves[i]),pieceValue);
+      probTable.getIndex(target,supported, moves[i].ptype(),pieceValue);
     const int prob = probTable[index];
     if (prob <= env.limit)
     {

@@ -19,7 +19,7 @@ namespace osl
    * };
    * @endcode
    * 
-   * - P は getPlayer(Move) と一致
+   * - P は Move.player() と一致
    * - ptype, from, to はそれぞれ Move の属性
    * - なぜMoveを直接渡さないかというと，move_generator の中から呼ぶ場合など
    *   ptype などに分解してあることを想定していたため．

@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 #include "osl/utility/additionalEffect.h"
 #include "osl/pieceVector.h"
 #include "osl/effectUtil.h"
@@ -12,24 +9,24 @@ AdditionalEffect::find(const NumEffectState& state, Position target,
   for (PieceVector::const_iterator p=direct_effects.begin();
        p!=direct_effects.end(); ++p)
   {
-    const Position from = getPosition(*p);
-    const Offset32 diff32 = positionDiff(from, target);
-    const Offset step = directionTable.getShortOffsetNotKnight(diff32);
-    if (! step)
+    const Position from = p->position();
+    const Offset32 diff32 = Offset32(from, target);
+    const Offset step = Direction_Table.getShortOffsetNotKnight(diff32);
+    if (step.zero())
       continue;
     // 利きが8方向の場合
     Piece candidate=state.nextPiece(from, step);
-    if (! isPiece(candidate))
+    if (! candidate.isPiece())
       continue;
-    const Offset32 diff_reverse = positionDiff(target,getPosition(candidate));
-    for (; isPiece(candidate); 
-	 candidate=state.nextPiece(getPosition(candidate), step))
+    const Offset32 diff_reverse = Offset32(target,candidate.position());
+    for (; candidate.isPiece(); 
+	 candidate=state.nextPiece(candidate.position(), step))
     {
       const EffectContent effect 
-	= ptypeTable.getEffect(getPtypeO(candidate), diff_reverse);
+	= Ptype_Table.getEffect(candidate.ptypeO(), diff_reverse);
       if (! hasEffect(effect))
 	break;
-      if (getOwner(candidate) == BLACK)
+      if (candidate.owner() == BLACK)
 	black.push_back(candidate);
       else
 	white.push_back(candidate);

@@ -25,15 +25,15 @@ namespace osl
       attack(const PieceStand prev, Move move, const PieceStand max)
       {
 	PieceStand result = prev;
-	if (isOffBoard(getFrom(move)))
+	if (move.isDrop())
 	{
-	  const Ptype ptype = getPtype(move);
+	  const Ptype ptype = move.ptype();
 	  if (result.get(ptype) < max.get(ptype))
 	    result.add(ptype);
 	}
 	else 
 	{
-	  const Ptype captured = getCapturePtype(move);
+	  const Ptype captured = move.capturePtype();
 	  if (isPiece(captured))
 	  {
 	    const Ptype ptype = unpromote(captured);

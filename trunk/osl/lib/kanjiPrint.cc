@@ -49,7 +49,7 @@ print(const SimpleState& state)
   for(int y=1;y<=9;y++){
     os << 'P' << y;  
     for(int x=9;x>0;x--){
-      const PtypeO ptypeo = getPtypeO(state.getPieceAt(newPosition(x,y)));
+      const PtypeO ptypeo = state.getPieceOnBoard(Position(x,y)).ptypeO();
       os << kanji(ptypeo);
     }
     os << std::endl;

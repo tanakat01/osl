@@ -52,7 +52,7 @@ WinCountBook::getMoves(int stateIndex)
   moves.reserve(nMoves);
   for(int i=0;i<nMoves;i++)
   {
-    Move move=static_cast<Move>(readInt());
+    Move move=Move::makeDirect(readInt());
     int stateIndex=readInt();
     moves.push_back(OBMove(move,stateIndex));
   }
@@ -136,7 +136,7 @@ selectMove(Player turn, bool verbose, int randomness) const
 
   if (maxIndex >= 0)
     return moves[maxIndex].getMove();
-  return MOVE_INVALID;
+  return Move::PASS();
 }
 
 namespace osl
@@ -155,7 +155,7 @@ namespace osl
 
       std::istream& operator>>(std::istream& is, WMove& w)
       {
-	w.move = static_cast<Move>(static_cast<OMove>(readInt(is)));
+	w.move = OMove(readInt(is)).operator Move();
 	w.stateIndex = readInt(is);
 	w.weight = readInt(is);
 	return is;
@@ -199,7 +199,7 @@ WeightedBook::getMoves(int stateIndex)
   moves.reserve(nWMoves);
   for(int i=0;i<nWMoves;i++)
   {
-    Move move=static_cast<Move>(OMove(readInt(ifs)));
+    Move move=Move::makeDirect(readInt(ifs));
     int stateIndex=readInt(ifs);
     int weight = readInt(ifs);
     moves.push_back(WMove(move,stateIndex,weight));

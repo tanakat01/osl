@@ -60,7 +60,7 @@ inline void myStateTest(SimpleState& state){
   // std::cout << state << std::endl;
   {
     const Position pos0=csa::strToPos("55"),pos1=csa::strToPos("54");
-    const Move move=newMove(pos0,pos1,
+    const Move move=Move(pos0,pos1,
 			    PAWN,PTYPE_EMPTY,false,BLACK);
     const SimpleState stateCopy(state);
     {
@@ -75,7 +75,7 @@ inline void myStateTest(SimpleState& state){
   }
   {
     const Position pos1=csa::strToPos("99");
-    const Move move=newDrop(pos1,PAWN,BLACK);
+    const Move move=Move(pos1,PAWN,BLACK);
     const SimpleState stateCopy(state);
     {
       DoUndoMoveLock lock(state, move);
@@ -89,7 +89,7 @@ inline void myStateTest(SimpleState& state){
   }
   {
     const Position pos0=csa::strToPos("53"),pos1=csa::strToPos("42");
-    const Move move=newMove(pos0,pos1,
+    const Move move=Move(pos0,pos1,
 			    PBISHOP,SILVER,false,BLACK);
     const SimpleState stateCopy(state);
     {
@@ -124,7 +124,7 @@ void CsaTest::testSpeed(){
   // std::cout << "BitXmask" << std::endl;
   {
     const Position pos0=csa::strToPos("55"),pos1=csa::strToPos("54");
-    const Move move=newMove(pos0,pos1,
+    const Move move=Move(pos0,pos1,
 			    PAWN,PTYPE_EMPTY,false,BLACK);
     const SimpleState stateCopy(state0);
     {
@@ -139,7 +139,7 @@ void CsaTest::testSpeed(){
   }
   {
     const Position pos1=csa::strToPos("99");
-    const Move move=newDrop(pos1,PAWN,BLACK);
+    const Move move=Move(pos1,PAWN,BLACK);
     const SimpleState stateCopy(state0);
     {
       DoUndoMoveLock lock(state0, move);
@@ -153,7 +153,7 @@ void CsaTest::testSpeed(){
   }
   {
     const Position pos0=csa::strToPos("53"),pos1=csa::strToPos("42");
-    const Move move=newMove(pos0,pos1,
+    const Move move=Move(pos0,pos1,
 			     PBISHOP,SILVER,false,BLACK);
     const SimpleState stateCopy(state0);
     {

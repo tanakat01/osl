@@ -22,8 +22,8 @@ namespace osl
       static bool isMember(const State& state, 
 			   Ptype ptype,Position from,Position to)
       {
-	assert(! isOffBoard(from));
-	assert(getOwner(state.getPieceOnBoard(from)) == P);
+	assert(! from.isPieceStand());
+	assert(state.getPieceOnBoard(from).owner() == P);
 	/**
 	 * 元々王手がかかっていないと仮定しているので，自分を
 	 * 取り除いた上でhasEffectByを呼ばなくても良い

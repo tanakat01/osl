@@ -13,7 +13,7 @@ template <class EffectState>
 osl::Piece osl::EffectUtil::
 cheapestPiece(Player P, const EffectState& state, Position pos)
 {
-  assert(isOnBoard(pos));
+  assert(pos.isOnBoard());
   effect_action::SelectCheapest selector;
   forEachEffect(P, state, pos, selector);
   return selector.result;
@@ -24,7 +24,7 @@ osl::Piece osl::EffectUtil::
 promotablePiece(Player P, const EffectState& state, 
 		Position effectTarget)
 {
-  assert(isOnBoard(effectTarget));
+  assert(effectTarget.isOnBoard());
   effect_action::SelectPromotable selector;
   forEachEffect(P, state, effectTarget, selector);
   return selector.result;
@@ -34,7 +34,7 @@ template <class EffectState>
 void osl::EffectUtil::showEffect(const EffectState& state, Position target,
 				 std::ostream& os)
 {
-  assert(isOnBoard(target));
+  assert(target.isOnBoard());
   PieceVector pieces;
   findEffect(BLACK, state, target, pieces);
   os << pieces;
@@ -57,13 +57,13 @@ namespace osl
 	return;
 
       const Offset offset = (P == BLACK) 
-	? DirectionPlayerTraits<Dir,BLACK>::offset
-	: DirectionPlayerTraits<Dir,WHITE>::offset;
+	? DirectionPlayerTraits<Dir,BLACK>::offset()
+	: DirectionPlayerTraits<Dir,WHITE>::offset();
       const Position target = from+offset;
-      if (isOnBoard(target))
+      if (target.isOnBoard())
       {
 	if (interestEmpty
-	    || isPiece(s.getPieceOnBoard(target)))
+	    || s.getPieceOnBoard(target).isPiece())
 	  f(target);
       }
     }
@@ -76,19 +76,19 @@ namespace osl
 	return;
 
       const Offset offset = (P == BLACK) 
-	? DirectionPlayerTraits<Dir,BLACK>::offset
-	: DirectionPlayerTraits<Dir,WHITE>::offset;
+	? DirectionPlayerTraits<Dir,BLACK>::offset()
+	: DirectionPlayerTraits<Dir,WHITE>::offset();
 
       Position toPos = from+offset;
       Piece toPiece = s.getPieceAt(toPos);
-      while (isEmpty(toPiece))
+      while (toPiece.isEmpty())
       {
 	if (interestEmpty)
 	  f(toPos);		
 	toPos = toPos+offset;
 	toPiece = s.getPieceAt(toPos);
       }
-      if (isPiece(toPiece))
+      if (toPiece.isPiece())
       {
 	f(toPos);
       }
@@ -100,10 +100,10 @@ template <class State, class Function, bool interestEmpty>
 void osl::EffectUtil::
 forEachEffectOfMove(const State& state, Move move, Function& f)
 {
-  const Ptype ptype = getPtype(move);
-  const Player P = getPlayer(move);
-  const Position from = getTo(move);
-  const int mask = ptypeTable.getMoveMask(ptype);
+  const Ptype ptype = move.ptype();
+  const Player P = move.player();
+  const Position from = move.to();
+  const int mask = Ptype_Table.getMoveMask(ptype);
   CheckEffectOfMove<interestEmpty,UL>::checkShort(P, state, mask, from, f);
   CheckEffectOfMove<interestEmpty,U>::checkShort(P, state, mask, from, f);
   CheckEffectOfMove<interestEmpty,UR>::checkShort(P, state, mask, from, f);
@@ -129,14 +129,14 @@ struct osl::EffectUtil::SafeCapture
 {
   const EffectState& state;
   Piece safe_one;
-  SafeCapture(const EffectState& s) : state(s), safe_one(PIECE_EMPTY)
+  SafeCapture(const EffectState& s) : state(s), safe_one(Piece::EMPTY())
   {
   }
   template <Player P>
   void doAction(Piece effect_piece, Position target)
   {
     if (move_classifier::KingOpenMove<P>::isMember
-	(state, getPtype(effect_piece), getPosition(effect_piece), target))
+	(state, effect_piece.ptype(), effect_piece.position(), target))
       return;
     safe_one = effect_piece;
   }
@@ -147,8 +147,8 @@ osl::Piece
 osl::EffectUtil::safeCaptureNotByKing(const EffectState& state, Position target,
 				      Piece king)
 {
-  assert(getOwner(king) == P);
-  assert(getPtype(king) == KING);
+  assert(king.owner() == P);
+  assert(king.ptype() == KING);
   SafeCapture<EffectState> safe_captures(state);
   state.template forEachEffectNotBy<P>(target, king, safe_captures);
   

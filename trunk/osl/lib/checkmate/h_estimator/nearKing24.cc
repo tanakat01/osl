@@ -192,11 +192,10 @@ NearKing24::makeFixedIndex(Player attacker, const NumEffectState& state,
     const Offset offset = index2offset[index];
     const Position target = king_position + offset;
     assert((0 <= index) && (index <= 24));
-    if (isOnBoard(target))
+    if (target.isOnBoard())
     {
       const Piece piece = state.getPieceAt(target);
-      const PtypeO ptypeo
-	= relative_ptypeo[getPtypeO(piece)-PTYPEO_MIN];
+      const PtypeO ptypeo = relative_ptypeo[piece.ptypeO()-PTYPEO_MIN];
 
       const int castle_index = (ptypeo - PTYPEO_MIN) + index*PTYPEO_SIZE;
       assert(castle_index < EFFECT_INDEX);
@@ -222,9 +221,10 @@ NearKing24::makeFixedIndex(Player attacker, const NumEffectState& state,
   }
 
   // king position
-  const Position relative_king_position = positionForBlack(king_position, defender);
-  const int x = getX(relative_king_position);
-  const int y = getY(relative_king_position);
+  const Position relative_king_position
+    = king_position.positionForBlack(defender);
+  const int x = relative_king_position.x();
+  const int y = relative_king_position.y();
   const int king_index = KING_INDEX + (x-1)*9+y-1;
   array.push_back(SparseElement(king_index, 1));
 
@@ -299,9 +299,10 @@ NearKing24::estimate(Player attacker, const NumEffectState& state,
 
   // king position
   const Position king_position = state.getKingPosition(defender);
-  const Position relative_king_position = positionForBlack(king_position, defender);
-  const int x = getX(relative_king_position);
-  const int y = getY(relative_king_position);
+  const Position relative_king_position
+    = king_position.positionForBlack(defender);
+  const int x = relative_king_position.x();
+  const int y = relative_king_position.y();
   const int king_index = KING_INDEX + (x-1)*9+y-1;
   proof += proof_weights[king_index];
   disproof += disproof_weights[king_index];
@@ -319,11 +320,11 @@ NearKing24::estimate(Player attacker, const NumEffectState& state,
     const Offset offset = index2offset[index];
     const Position target = king_position + offset;
     assert((0 <= index) && (index <= 24));
-    if (isOnBoard(target))
+    if (target.isOnBoard())
     {
       const Piece piece = state.getPieceAt(target);
       const PtypeO ptypeo
-	= relative_ptypeo[getPtypeO(piece)-PTYPEO_MIN];
+	= relative_ptypeo[piece.ptypeO()-PTYPEO_MIN];
 
       const int castle_index = (ptypeo - PTYPEO_MIN) + index*PTYPEO_SIZE;
       assert(castle_index < EFFECT_INDEX);

@@ -26,13 +26,13 @@ CPPUNIT_TEST_SUITE_REGISTRATION(Centering3x3Test);
 
 void Centering3x3Test::test11()
 {
-  CPPUNIT_ASSERT_EQUAL(newPosition(2,2), 
-		       Centering3x3::adjustCenter(newPosition(1,1)));
+  CPPUNIT_ASSERT_EQUAL(Position(2,2), 
+		       Centering3x3::adjustCenter(Position(1,1)));
 }
 void Centering3x3Test::test22()
 {
-  CPPUNIT_ASSERT_EQUAL(newPosition(2,2), 
-		       Centering3x3::adjustCenter(newPosition(2,2)));
+  CPPUNIT_ASSERT_EQUAL(Position(2,2), 
+		       Centering3x3::adjustCenter(Position(2,2)));
 }
 
 
@@ -42,15 +42,15 @@ void Centering3x3Test::testXY()
   {
     for (int x=0; x<=10; ++x)
     {
-      const Position target = newPosition(x,y);
-      if (isOnBoard(target))
+      const Position target = Position(x,y);
+      if (target.isOnBoard())
       {
 	CPPUNIT_ASSERT_EQUAL(Centering3x3::adjustCenterNaive(target),
 			     Centering3x3::adjustCenter(target));
       }
       else
       {
-	CPPUNIT_ASSERT(isOffBoard(Centering3x3::adjustCenter(target)));
+	CPPUNIT_ASSERT(Centering3x3::adjustCenter(target).isPieceStand());
       }
     }
   }

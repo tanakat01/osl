@@ -20,7 +20,7 @@ using namespace osl;
 void SearchRecorderTest::testWrite()
 {
   SearchRecorder recorder("SearchRecorderTest.log");
-  MoveLogProb m(newMove(newPosition(6,5),newPosition(2,1),PBISHOP,KNIGHT,true,BLACK),
+  MoveLogProb m(Move(Position(6,5),Position(2,1),PBISHOP,KNIGHT,true,BLACK),
 		7777777);
   recorder.tryMove(m, 111, 11111);
   recorder.recordValue(m, 222, true, 22222);

@@ -16,7 +16,7 @@ namespace osl
       template <class State>
       static bool isMember(const State& state, Move m) 
       {
-	return Classifier::isMember(state, getPtype(m), getFrom(m), getTo(m));
+	return Classifier::isMember(state, m.ptype(), m.from(), m.to());
       }
     };
 
@@ -26,11 +26,11 @@ namespace osl
       template <class State>
       static bool isMember(const State& state, Move m) 
       {
-	assert(getPlayer(m) == state.getTurn());
+	assert(m.player() == state.getTurn());
 	if (state.getTurn() == BLACK)
-	  return Classifier<BLACK>::isMember(state, getPtype(m), getFrom(m), getTo(m));
+	  return Classifier<BLACK>::isMember(state, m.ptype(), m.from(), m.to());
 	else
-	  return Classifier<WHITE>::isMember(state, getPtype(m), getFrom(m), getTo(m));
+	  return Classifier<WHITE>::isMember(state, m.ptype(), m.from(), m.to());
       }
     };
   } // namespace move_classifier

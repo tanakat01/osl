@@ -69,10 +69,7 @@ namespace osl
 	  std::cerr << ">> " << depth << " " << moves[depth] << "\n";
 	DoUndoMoveLock lock(stateByLock, moves[depth]);
 	Helper helper(this);
-	if(getPlayer(moves[depth])==BLACK)
-	  ApplyMove<BLACK>::doUndoMove(state, moves[depth], helper); // ここでdepth 増える
-	else
-	  ApplyMove<WHITE>::doUndoMove(state, moves[depth], helper); // ここでdepth 増える
+	ApplyMoveOfTurn::doUndoMove(state, moves[depth], helper); // ここでdepth 増える
 	--depth;
 	if (verbose)
 	  std::cerr << "<< " << depth << "\n";

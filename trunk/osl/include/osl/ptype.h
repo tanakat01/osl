@@ -464,12 +464,6 @@ namespace osl
   {
     static inline bool canDropTo(Position pos,Int2Type<false>)
     {
-#if 0
-      /**
-       * 将来的には生かしたい
-       */
-      BOOST_STATIC_ASSERT(0);
-#endif
       assert(0);
       return false;
     }
@@ -477,12 +471,11 @@ namespace osl
     {
       if (PtypeTraits<T>::dropBlackFromY == 1)
 	return true; 
-      else if (P==BLACK)
-      {
-	return getY(pos)>=PtypeTraits<T>::dropBlackFromY;
-      }
+
+      if (P==BLACK)
+	return pos.y() >= PtypeTraits<T>::dropBlackFromY;
       else
-	return getY(pos)<=reverseY(PtypeTraits<T>::dropBlackFromY);
+	return pos.y() <= Position::reverseY(PtypeTraits<T>::dropBlackFromY);
     }
     static inline bool canDropTo(Position pos)
     {
@@ -496,12 +489,11 @@ namespace osl
     {
       if (PtypeTraits<T>::mayPromoteToY == 9)
 	return true; 
-      else if (P==BLACK)
-      {
-	return getY(pos)<=PtypeTraits<T>::mayPromoteToY;
-      }
+
+      if (P==BLACK)
+	return pos.y() <= PtypeTraits<T>::mayPromoteToY;
       else
-	return getY(pos)>=reverseY(PtypeTraits<T>::mayPromoteToY);
+	return pos.y() >= Position::reverseY(PtypeTraits<T>::mayPromoteToY);
     }
     static inline bool mayPromote(Position pos)
     {
@@ -643,19 +635,19 @@ namespace osl
    */
   inline Offset effectOffset(EffectContent eval)
   {
-    return static_cast<Offset>(static_cast<int>(eval)>>1);
+    return Offset::makeDirect(static_cast<int>(eval)>>1);
   }
   inline bool hasBlockableEffect(EffectContent eval)
   {
-    return effectOffset(eval)!=0;
+    return ! effectOffset(eval).zero();
   }
   inline EffectContent directEffectVal() 
   {
     return static_cast<EffectContent>(1); 
   }
-  inline EffectContent offsetEffectVal(int offset)
+  inline EffectContent offsetEffectVal(Offset offset)
   {
-    return static_cast<EffectContent>(offset<<1);
+    return static_cast<EffectContent>(offset.intValue() << 1);
   }
   
   
@@ -674,8 +666,8 @@ namespace osl
 
     CArray2d<int, 2, PTYPE_SIZE> canDropLimit;
     // これらの2次元配列は2^nにそろえておいた方が速い．
-    CArray2d<EffectContent,PTYPEO_SIZE,OFFSET32_SIZE> effectTable;
-    CArray2d<EffectContent,PTYPEO_SIZE,OFFSET32_SIZE> effectTableNotLongU;
+    CArray2d<EffectContent,PTYPEO_SIZE,Offset32::SIZE> effectTable;
+    CArray2d<EffectContent,PTYPEO_SIZE,Offset32::SIZE> effectTableNotLongU;
     CArray2d<unsigned int, 2, SHORT_DIRECTION_SIZE> shortMoveMask;
     
     template<Ptype T> void initPtypeSub(Int2Type<false> isBasic);
@@ -760,19 +752,19 @@ namespace osl
      */
     EffectContent getEffect(PtypeO ptypeo,Position from, Position to) const
     {
-      assert(isOnBoard(from) && isOnBoard(to));
-      return getEffect(ptypeo,positionDiff(to,from));
+      assert(from.isOnBoard() && to.isOnBoard());
+      return getEffect(ptypeo,Offset32(to,from));
     }
     const EffectContent& getEffect(PtypeO ptypeo,Offset32 offset32) const
     {
       assert(isValidPtypeO(ptypeo));
-      return effectTable[ptypeo-PTYPEO_MIN][offset32-OFFSET32_MIN];
+      return effectTable[ptypeo-PTYPEO_MIN][offset32.index()];
     }
     EffectContent& effect(PtypeO ptypeo,Offset32 offset32)
     {
       assert(isValidPtypeO(ptypeo));
       const int i1 = ptypeo-PTYPEO_MIN;
-      const int i2 = offset32-OFFSET32_MIN;
+      const int i2 = offset32.index();
       return effectTable[i1][i2];
     }
 
@@ -780,25 +772,25 @@ namespace osl
     EffectContent getEffectNotLongU(PtypeO ptypeo, Position from, Position to) const
     {
       assert(isValidPtypeO(ptypeo));
-      assert(isOnBoard(from) && isOnBoard(to));
-      Offset32 offset32=positionDiff(to,from);
-      return effectTableNotLongU[ptypeo-PTYPEO_MIN][offset32-OFFSET32_MIN];
+      assert(from.isOnBoard() && to.isOnBoard());
+      Offset32 offset32=Offset32(to,from);
+      return effectTableNotLongU[ptypeo-PTYPEO_MIN][offset32.index()];
     }
   };
   
-  extern const PtypeTable ptypeTable;
+  extern const PtypeTable Ptype_Table;
 
   template<Player P> 
   inline bool canDropTo(Ptype ptype,Position pos);
   template<>
   inline bool canDropTo<BLACK>(Ptype ptype,Position pos)
   {
-    return getY(pos)>=ptypeTable.getCanDropLimit(BLACK,ptype);
+    return pos.y()>=Ptype_Table.getCanDropLimit(BLACK,ptype);
   }
   template<>
   inline bool canDropTo<WHITE>(Ptype ptype,Position pos)
   {
-    return getY(pos)<=ptypeTable.getCanDropLimit(WHITE,ptype);
+    return pos.y()<=Ptype_Table.getCanDropLimit(WHITE,ptype);
   }
 
   inline bool canDropTo(Player pl,Ptype ptype,Position pos)

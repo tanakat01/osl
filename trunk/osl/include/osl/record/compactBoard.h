@@ -12,10 +12,10 @@ namespace osl
     public:
       OPiece(Piece p)
       {
-	const Position pos = osl::getPosition(p);
-	const int bitPos = isOffBoard(pos) ? 0 : getX(pos) << 4 | getY(pos);
-	value = (static_cast<int>(osl::getOwner(p)) << 20 |
-		 static_cast<int>(osl::getPtype(p)) << 16 | bitPos);
+	const Position pos = p.position();
+	const int bitPos = pos.isPieceStand() ? 0 : pos.x() << 4 | pos.y();
+	value = (static_cast<int>(p.owner()) << 20 |
+		 static_cast<int>(p.ptype()) << 16 | bitPos);
       }
       OPiece(int i)
       {
@@ -24,9 +24,9 @@ namespace osl
       Position getPosition() const
       {
 	if ((value & 0xff) == 0)
-	  return OFFBOARD;
+	  return Position::STAND();
 	else
-	  return newPosition((value >> 4) & 0xf, value & 0xf);
+	  return Position((value >> 4) & 0xf, value & 0xf);
       }
       Ptype getPtype() const
       {

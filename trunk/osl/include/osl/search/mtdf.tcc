@@ -47,7 +47,7 @@ computeBestMoveIteratively(int limit, Move lastMove, const int step,
   this->timer = timer;
   base_t::recorder.resetNodeCount();
   int limitIterative=initialLimit;
-  Move bestMove = MOVE_INVALID;
+  Move bestMove = Move::PASS();
   try
   {
     while (limitIterative < limit)
@@ -155,7 +155,7 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
 	{
 	  if (record)
 	    base_t::recordLoseByCheckmate(P, record);
-	  return MOVE_INVALID;
+	  return Move::PASS();
 	}
       }
       // 詰まされなければ，相手を詰ますことを考える 
@@ -314,7 +314,7 @@ retryByLowerF(SimpleHashRecord *record, int limit,
 				      lowerMoves, higherMoves);
 
   if (lowerMoves.size() == 0)
-    return MOVE_INVALID;
+    return Move::PASS();
 
   assert(lowerMoves.size() == 1);
   const MoveLogProb& bestMove = lowerMoves.begin()->second;
@@ -446,7 +446,7 @@ bool osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
 testMove(const MoveLogProb& move, int& val,
 	 int& maxVal, int limit)
 {
-  assert(P == getPlayer(move.getMove()));
+  assert(P == move.getMove().player());
   assert(P == state.getTurn());
   assert(betterThan(P, lastF,maxVal));
   assert(lastF % 2);

@@ -22,7 +22,7 @@ using namespace osl::record;
 void PsnTest::testMove()
 {
   SimpleState state(HIRATE);
-  const Move m76fu = newMove(newPosition(7,7), newPosition(7,6), PAWN, 
+  const Move m76fu = Move(Position(7,7), Position(7,6), PAWN, 
 			     PTYPE_EMPTY, false, BLACK);
   const std::string psn76fu = "7g7f";
   const Move m76fu2 = psn::strToMove(psn76fu, state);

@@ -20,11 +20,10 @@ namespace osl
       }
       static int getIndex(Move move)
       {
-	PtypeO ptypeO=getPtypeO(move);
-	Position from=getFrom(move);
-	Position to=getTo(move);
-	size_t index=(ptypeO-PTYPEO_MIN)*256*256
-	  +static_cast<int>(from)*256+static_cast<int>(to);
+	PtypeO ptypeO=move.ptypeO();
+	Position from=move.from();
+	Position to=move.to();
+	size_t index=(ptypeO-PTYPEO_MIN)*256*256+from.index()*256+to.index();
 	return index;
       }
     };

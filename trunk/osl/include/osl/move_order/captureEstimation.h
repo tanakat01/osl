@@ -18,20 +18,20 @@ namespace osl
       }
       bool operator()(Move l, Move r) const
       {
-	const Ptype capture_ptype_l = getCapturePtype(l);
-	const Ptype capture_ptype_r = getCapturePtype(r);
+	const Ptype capture_ptype_l = l.capturePtype();
+	const Ptype capture_ptype_r = r.capturePtype();
 
-	const Ptype old_ptype_l = getOldPtype(l);
-	const Ptype old_ptype_r = getOldPtype(r);
+	const Ptype old_ptype_l = l.oldPtype();
+	const Ptype old_ptype_r = r.oldPtype();
 
-	const Player turn = getPlayer(l);
+	const Player turn = l.player();
 	
-	int value_l = ptypeEvalTable.getVal(capture_ptype_l);
-	if (state.hasEffectBy(alt(turn), getTo(l)))
-	  value_l -= ptypeEvalTable.getVal(old_ptype_l);
-	int value_r = ptypeEvalTable.getVal(capture_ptype_r);
-	if (state.hasEffectBy(alt(turn), getTo(r)))
-	  value_r -= ptypeEvalTable.getVal(old_ptype_r);
+	int value_l = Ptype_Eval_Table.getVal(capture_ptype_l);
+	if (state.hasEffectBy(alt(turn), l.to()))
+	  value_l -= Ptype_Eval_Table.getVal(old_ptype_l);
+	int value_r = Ptype_Eval_Table.getVal(capture_ptype_r);
+	if (state.hasEffectBy(alt(turn), r.to()))
+	  value_r -= Ptype_Eval_Table.getVal(old_ptype_r);
 	
 	// 実入の大きそうな手から指す
 	if (value_l != value_r)

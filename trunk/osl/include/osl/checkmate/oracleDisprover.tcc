@@ -149,8 +149,8 @@ proofEscape(State& state, const PathEncoding& rootPath,
     if (record->hasBestMove())
     {
       bestMove = record->getBestMove()->move;
-      check_assert(bestMove && isValid(bestMove));
-      check_assert(getPlayer(bestMove) == alt(P));
+      check_assert(bestMove.isValid());
+      check_assert(bestMove.player() == alt(P));
     }
     else
     {
@@ -222,7 +222,7 @@ examine_moves:
   for (CheckMoveList::iterator p=record->moves.begin(); 
        p!=record->moves.end(); ++p)
   {
-    check_assert(getPlayer(p->move) == P);
+    check_assert(p->move.player() == P);
     if (! record->filter.isTarget(p->flags)) // 不成など
       continue;
     if (! p->record)
@@ -480,16 +480,15 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
     }
   }
   
-  if (! oracle.bestMove)
+  if (oracle.best_move.isPass())
   {
     // TODO: この分岐は事前にとれそうな気がする
     CheckmateRecorder::setLeaveReason("empty defense oracle");
     return;
   }
-  Move escapeMove = oracle.bestMove;
-  check_assert(getPlayer(escapeMove) == alt(P));
-  setCapturePtype(escapeMove, 
-		  getPtype(state->getPieceOnBoard(getTo(escapeMove))));
+  Move escapeMove = oracle.best_move;
+  check_assert(escapeMove.player() == alt(P));
+  escapeMove.setCapturePtype(state->getPieceOnBoard(escapeMove.to()).ptype());
   if (! (*state).template isAlmostValidMove<false>(escapeMove))
   {
     CheckmateRecorder::setLeaveReason("invalid defense oracle");

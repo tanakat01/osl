@@ -95,7 +95,7 @@ absoluteBound(unsigned int depth,
     for (MoveLogProbSet::const_iterator p=moves.begin();
 	 p!=moves.end(); ++p)
     {
-      assert(turn == getPlayer(p->getMove()));
+      assert(turn == p->getMove().player());
       const HashKey newKey = key.newHashWithMove(p->getMove());
       if (p->getMove() == bestMove.getMove()) 
       {

@@ -77,7 +77,7 @@ namespace osl
 	state.template forEachEffect<P,store_t>(effectTo, myPiecesStore);
       }
     }
-    /** move 後に getTo(move) に利きのある駒を全て集める */
+    /** move 後に move.to() に利きのある駒を全て集める */
     template <class State, Player P>
     static void findEffectPiecesAfterMove(const State& state, Move move, 
 					  PtypeOPositionVector& myPieces, 
@@ -85,8 +85,8 @@ namespace osl
     {
       using namespace effect_action;
       
-      const Position from=getFrom(move);
-      const Position to=getTo(move);
+      const Position from=move.from();
+      const Position to=move.to();
       const Player Opponent = PlayerTraits<P>::opponent;
       StorePtypeOPosition myPiecesStore(&myPieces, to);
       StorePtypeOPosition oppPiecesStore(&oppPieces, to);
@@ -94,26 +94,26 @@ namespace osl
 	// moveの結果目的のマスの利きが変わるのを調節
 	/** この部分は effectの種類によっては高速に求まるかもしれない */
 	/** offsetからshortを求める */
-	/** knight moveは0にしたいが，directionTableには対応するものはない */
-	Offset shortOffset=directionTable.getShortOffsetNotKnight(positionDiff(to,from));
+	/** knight moveは0にしたいが，Direction_Tableには対応するものはない */
+	Offset shortOffset=Direction_Table.getShortOffsetNotKnight(Offset32(to,from));
 	// knightの場合は変わらない
-	if (shortOffset!=OFFSET_ZERO){
+	if (! shortOffset.zero()){
 	  Piece p;
-	  for (Position pos=from-shortOffset;isEmpty(p=state.getPieceAt(pos));
+	  for (Position pos=from-shortOffset; (p=state.getPieceAt(pos)).isEmpty();
 	       pos-=shortOffset)
 	    ;
-	  if (isOnBoardByOwner<P>(p)){
+	  if (p.isOnBoardByOwner<P>()){
 	    // 利きあり
-	    const int moveMask=ptypeTable.getMoveMask(getPtype(p));
-	    Direction dir=directionTable.getLongDirection<P>(positionDiff(to,from));
+	    const int moveMask=Ptype_Table.getMoveMask(p.ptype());
+	    Direction dir=Direction_Table.getLongDirection<P>(Offset32(to,from));
 	    if ((moveMask&dirToMask(dir))!=0){
 	      myPiecesStore.store(p);
 	    }
 	  }
-	  else if (isOnBoardByOwner<Opponent>(p)){
+	  else if (p.isOnBoardByOwner<Opponent>()){
 	    // 利きあり
-	    const int moveMask=ptypeTable.getMoveMask(getPtype(p));
-	    Direction dir=directionTable.getLongDirection<P>(positionDiff(from,to));
+	    const int moveMask=Ptype_Table.getMoveMask(p.ptype());
+	    Direction dir=Direction_Table.getLongDirection<P>(Offset32(from,to));
 	    if ((moveMask&dirToMask(dir))!=0){
 	      oppPiecesStore.store(p);
 	    }
@@ -136,7 +136,7 @@ namespace osl
      * FIXME: 利きを延ばすコードを入れる前に PtypeOPositionVector を 
      * PtypeO,Position のベクタに変更する必要がある． 
      * computeDiffAfterMoveMulti などで駒を動かさずに，
-     * move 後の取り合いを考えている時に，getPosition(piece) が必ずしも
+     * move 後の取り合いを考えている時に，piece.position() が必ずしも
      * 取り合いのためのposition ではないため．
      *
      * @param P alt(P) からの取り返し
@@ -156,16 +156,16 @@ namespace osl
       {
 	vals[i*2]=val;
 	// opponentMove
-	val+=ptypeEvalTable.getCaptureVal(ptypeO);
+	val+=Ptype_Eval_Table.getCaptureVal(ptypeO);
 	{
 	  ptypeO = oppPieces[i].first;
 	  const bool promotable = canPromote(ptypeO) 
-	    && (canPromotePosition<Opponent>(target) 
-		|| canPromotePosition<Opponent>(oppPieces[i].second));
+	    && (target.canPromote<Opponent>() 
+		|| oppPieces[i].second.canPromote<Opponent>());
 	  if (promotable)
 	  {
 	    ptypeO=promote(ptypeO);
-	    val+=ptypeEvalTable.getPromoteVal(ptypeO);
+	    val+=Ptype_Eval_Table.getPromoteVal(ptypeO);
 	  }
 	}
 	vals[i*2+1]=val;
@@ -173,16 +173,16 @@ namespace osl
 	if (i>=myPieces.size()){
 	  break;
 	}
-	val+=ptypeEvalTable.getCaptureVal(ptypeO);
+	val+=Ptype_Eval_Table.getCaptureVal(ptypeO);
 	{
 	  ptypeO=myPieces[i].first;
 	  const bool promotable = canPromote(ptypeO) 
-	    && (canPromotePosition<P>(target) 
-		|| canPromotePosition<P>(myPieces[i].second));
+	    && (target.canPromote<P>() 
+		|| myPieces[i].second.canPromote<P>());
 	  if (promotable)
 	  {
 	    ptypeO=promote(ptypeO);
-	    val+=ptypeEvalTable.getPromoteVal(ptypeO);
+	    val+=Ptype_Eval_Table.getPromoteVal(ptypeO);
 	  }
 	}
       }
@@ -199,7 +199,7 @@ namespace osl
   template <Ptype PTYPE> inline int captureVal(Player P)
   {
     // unpromote(PTYPE) を定数で求められれば即値に出来る
-    return ptypeEvalTable.getCaptureVal(newPtypeO(alt(P),PTYPE));
+    return Ptype_Eval_Table.getCaptureVal(newPtypeO(alt(P),PTYPE));
   }
 } // namespace osl
 
@@ -208,8 +208,8 @@ int osl::PieceEval::
 computeDiffAfterTakeBackLimited(const State& state, Position focus)
 {
   const Piece target = state.getPieceOnBoard(focus);
-  assert(isPiece(target));
-  assert(P == getOwner(target));
+  assert(target.isPiece());
+  assert(P == target.owner());
 
   PtypeOPositionVector myPieces,oppPieces;
   TakeBackValue::findEffectPieces<State,P>(state, focus, 
@@ -227,7 +227,7 @@ computeDiffAfterTakeBackLimited(const State& state, Position focus)
   mySafePieces.sort();
   oppSafePieces.sort();
 
-  return TakeBackValue::computeValue<P>(focus, getPtypeO(target), 
+  return TakeBackValue::computeValue<P>(focus, target.ptypeO(), 
 					mySafePieces, oppSafePieces);
 }
 
@@ -238,18 +238,18 @@ computeDiffAfterMove(const State& state, Move move)
   assert(P == state.getTurn());
   assert(state.isAlmostValidMove(move));
 
-  /** getTo(move) に利きのある駒を集める */
+  /** move.to() に利きのある駒を集める */
   PtypeOPositionVector myPieces,oppPieces;
   /**
    * moveの結果, 延びる効きがあるか
    */ 
-  const Position from=getFrom(move);
-  const Position to=getTo(move);
+  const Position from=move.from();
+  const Position to=move.to();
   int val=0; 
   /**
    * 現状で自分を除くすべての駒
    */
-  if (isOffBoard(from)) // drop moveは簡単
+  if (from.isPieceStand()) // drop moveは簡単
   {
     TakeBackValue::findEffectPieces<State,P>(state, to, 
 					     myPieces, oppPieces);
@@ -265,7 +265,7 @@ computeDiffAfterMove(const State& state, Move move)
     return val;
 
   PtypeOPositionVector mySafePieces, oppSafePieces;
-  if (isOffBoard(from))
+  if (from.isPieceStand())
   {
     SelectSafePieces<P>::
       select(state, to, myPieces, mySafePieces);
@@ -284,7 +284,7 @@ computeDiffAfterMove(const State& state, Move move)
   oppSafePieces.sort();
 
   return val + TakeBackValue::
-    computeValue<P>(to, getPtypeO(move), mySafePieces, oppSafePieces);
+    computeValue<P>(to, move.ptypeO(), mySafePieces, oppSafePieces);
 }
 
 namespace osl
@@ -303,22 +303,22 @@ namespace osl
     const Piece captured;
     const PtypeO movedType;
     UpdateTakeBackAfterMove(const State& s, Move m, int &v) 
-      : state(s), bestValue(v), moveTo(getTo(m)), moveFrom(getFrom(m)),
-	captured(s.getPieceAt(moveTo)), movedType(getPtypeO(m))
+      : state(s), bestValue(v), moveTo(m.to()), moveFrom(m.from()),
+	captured(s.getPieceAt(moveTo)), movedType(m.ptypeO())
     {
     }
     void operator()(Piece targetPiece)
     {
       using namespace effect_action;
       
-      if (getPosition(targetPiece) == moveFrom)	// 既に動いた後
+      if (targetPiece.position() == moveFrom)	// 既に動いた後
 	return;
-      const Position target = getPosition(targetPiece);
+      const Position target = targetPiece.position();
       PtypeOPositionVector myPieces, oppPieces;
       StorePtypeOPosition myPiecesStore(&myPieces, target), 
 	oppPiecesStore(&oppPieces, target);
 
-      if (isPiece(captured))
+      if (captured.isPiece())
 	state.template forEachEffectNotBy<PlayerTraits<P>::opponent,StorePtypeOPosition>
 	  (target, captured, oppPiecesStore);
       else
@@ -328,7 +328,7 @@ namespace osl
       if (oppPieces.empty())
 	return;
 
-      if (isOffBoard(moveFrom))
+      if (moveFrom.isPieceStand())
 	state.template forEachEffect<P,StorePtypeOPosition>
 	  (target, myPiecesStore);
       else
@@ -351,7 +351,7 @@ namespace osl
 
       const int cur
 	= TakeBackValue::computeValue<P>
-	(target, getPtypeO(targetPiece), mySafePieces, oppSafePieces);
+	(target, targetPiece.ptypeO(), mySafePieces, oppSafePieces);
 
       if (EvalTraits<PlayerTraits<P>::opponent>::betterThan(cur, bestValue))
 	bestValue = cur;
@@ -363,7 +363,7 @@ template<class State, osl::Player P>
 int osl::PieceEval::computeDiffAfterMoveMulti(const State& state,Move move)
 {
   assert(P == state.getTurn());
-  assert(P == getPlayer(move));
+  assert(P == move.player());
   assert(state.isAlmostValidMove(move));
 
   const Player Opp = PlayerTraits<P>::opponent;
@@ -418,7 +418,7 @@ namespace osl
     void operator()(Piece target)
     {
       const int cur = PieceEval::
-	computeDiffAfterTakeBackLimited<State,P>(state, getPosition(target));
+	computeDiffAfterTakeBackLimited<State,P>(state, target.position());
 
       if (EvalTraits<PlayerTraits<P>::opponent>::betterThan(cur, bestValue))
 	bestValue = cur;

@@ -8,7 +8,7 @@ OSL_TRACE;
 #include <algorithm>
 namespace osl
 {
-  CArray<signed char, POSITION_SIZE> PositionCompressor::positionToIndex;
+  CArray<signed char, Position::SIZE> PositionCompressor::positionToIndex;
 
   struct PositionCompressor::Initializer
   {
@@ -22,7 +22,7 @@ namespace osl
       {
 	for (int y=1; y<=9; ++y)
 	{
-	  positionToIndex[newPosition(x,y)] = cur++;
+	  positionToIndex[newPosition(x,y).index()] = cur++;
 	}
       }
       assert(cur == 82);

@@ -52,6 +52,7 @@ OBJS = 	trace.o boardKey.o \
 	$(patsubst %.o,stat/%.o,$(STAT_OBJS)) \
 	$(patsubst %.o,utility/%.o,$(UTILITY_OBJS)) \
 	addEffectTable.o doUndoMoveLock.o perfmon.o \
+	offset.o offset32.o \
 	ptype.o position.o player.o board.o bitXmask.o piece.o \
 	move.o direction.o  positionCompressor.o pieceMask.o \
 	effectPass.o numBitmapEffect.o kanjiPrint.o moveSorter.o \
