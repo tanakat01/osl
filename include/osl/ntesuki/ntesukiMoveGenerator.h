@@ -174,14 +174,9 @@ namespace osl {
 	   */
 	  const Position from = getFrom (m);
       
-	  if (isOffBoard(from))
-	  {
-	    ++reducedMovesCount;
-	    moves.push_back(m);
-	  }
-	  else if (move_classifier::canAttackInThreeMoves (state.getTurn (),
+	  if (move_classifier::canAttackInThreeMoves (state.getTurn (),
 							   getPtype (m),
-							   getFrom (m),
+							   getTo (m),
 							   opKingPosition
 							   ))
 	  {
@@ -198,7 +193,8 @@ namespace osl {
 	    const Position to = getTo (m);
 	    const Piece atTo = state.getPieceOnBoard (to);
 	    
-	    if (isPiece (atTo) && getOwner (atTo) == alt (state.getTurn ()))
+	    if ((isPiece (atTo))
+		&& (getOwner (atTo) == alt (state.getTurn ())))
 	    {
 	      ++reducedMovesCount;
 	      moves.push_back(m);
@@ -267,7 +263,9 @@ namespace osl {
 	{
 	  const Move m = moveCandidates[i];
 	  if (PlayerMoveAdaptor<SafeMove>::isMember(state, m))
+	  {
 	    moves.push_back(m);
+	  }
 	}
       }  
     };
