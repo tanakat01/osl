@@ -204,6 +204,14 @@ namespace osl {
     return static_cast<Offset>(static_cast<int>(off1)*static_cast<int>(off2));
   }
   
+  inline int getX(Offset offset){
+    return ((static_cast<int>(offset)+(8*BOARD_WIDTH+8))%17)-8;
+  }
+
+  inline int getY(Offset offset){
+    return ((static_cast<int>(offset)+(8*BOARD_WIDTH+8))/17)-9;
+  }
+
   template<Player P>
   inline bool canPromotePosition(const Position pos);
   
