@@ -6,6 +6,7 @@
 class pieceTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE( pieceTest );
   CPPUNIT_TEST( testShow );
+  CPPUNIT_TEST( testSize );
   CPPUNIT_TEST( testBsf );
   CPPUNIT_TEST( testAddPosition );
   CPPUNIT_TEST( testIsEmpty);
@@ -14,6 +15,7 @@ class pieceTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testPieceMask);
   CPPUNIT_TEST_SUITE_END();
  public:
+  void testSize();
   void testShow();
   void testBsf();
   void testAddPosition();
@@ -26,6 +28,10 @@ class pieceTest : public CppUnit::TestFixture {
 using namespace osl;
 
 CPPUNIT_TEST_SUITE_REGISTRATION(pieceTest);
+
+void pieceTest::testSize(){
+  CPPUNIT_ASSERT_EQUAL(sizeof(int), sizeof(Piece));
+}
 
 void pieceTest::testShow(){
   for(int num=0;num<PIECE_SIZE;num++)
