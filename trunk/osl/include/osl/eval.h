@@ -118,7 +118,7 @@ namespace osl
     typedef EvalState<Base,EvalT> state_t;
     template <typename F>
     static void doUndoDropMove(state_t& s,
-			      Position to, Ptype ptype,F func)
+			      Position to, Ptype ptype,F& func)
     {
       EvalT oldEval = s.ev;
       s.ev.doDropMove(s,to,ptype);
@@ -133,7 +133,7 @@ namespace osl
     typedef EvalState<Base,EvalT> state_t;
     template <typename F>
     static void doUndoCaptureMove(state_t& s, 
-				  Position from, Position to, Piece target, int promoteMask, F func)
+				  Position from, Position to, Piece target, int promoteMask, F& func)
     {
       EvalT oldEval = s.ev;
       s.ev.doCaptureMove(s, from, to, target, promoteMask);

@@ -29,23 +29,6 @@ namespace osl
     template void Capture<WHITE>::escapeByCapture
     (const NumEffectState&, Position, Piece, not_open_white_t&);
 
-#if 0
-    // CheckMoveGenerator -> escape
-    template void Capture<BLACK>::escapeByCapture
-    (const NumEffectState&, Position, Piece,
-     NotKingOpenFilter<BLACK,NumEffectState,
-     CheckFilter<BLACK,NumEffectState,Store> >&);
-    template void Capture<WHITE>::escapeByCapture
-    (const NumEffectState&, Position, Piece,
-     NotKingOpenFilter<WHITE,NumEffectState,
-     CheckFilter<WHITE,NumEffectState,Store> >&);
-    template void Capture<BLACK>::escapeByCapture
-    (const NumEffectState&, Position, Piece,
-     CheckFilter<BLACK,NumEffectState,Store>&);
-    template void Capture<WHITE>::escapeByCapture
-    (const NumEffectState&, Position, Piece,
-     CheckFilter<WHITE,NumEffectState,Store>&);
-#endif
 #ifdef __APPLE__
     template void Capture<BLACK>::
     escapeByCapture<NumEffectState, Store>(NumEffectState const&, Position, Piece, Store&);

@@ -94,7 +94,7 @@ namespace osl
     typedef HashState<Base> state_t;
     template <typename F>
     static void doUndoDropMove(state_t& s,
-			       Position to, Ptype ptype,F func)
+			       Position to, Ptype ptype,F& func)
     {
       HashKey oldHash = s.hash;
       s.hash.doDropMove(s, to,ptype);
@@ -111,7 +111,7 @@ namespace osl
     typedef HashState<Base> state_t;
     template <typename F>
     static void doUndoCaptureMove(state_t& s, Position from, Position to, 
-				  Piece target, int promoteMask, F func)
+				  Piece target, int promoteMask, F& func)
     {
       HashKey oldHash = s.hash;
       s.hash.doCaptureMove(s, from, to, target, promoteMask);

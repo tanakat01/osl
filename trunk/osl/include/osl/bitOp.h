@@ -67,6 +67,29 @@ namespace osl
     }
     return count;
   }
+#if 0
+  /**
+   * bit数が多い時は?
+   * population countは
+   * Cray, CDC Cyber series, Alliant FX/80.
+   * UltraSPARC, Alpha 21264
+   * Intel x86 has the parity of a byte
+   *#define bitcount(n)                                                     \
+   * (tmp = n - ((n >> 1) & 033333333333) - ((n >> 2) & 011111111111), \
+   * tmp = ((tmp + (tmp >> 3)) & 030707070707),                        \
+   * tmp =  (tmp + (tmp >> 6)),                                        \
+   * tmp = (tmp + (tmp >> 12) + (tmp >> 24)) & 077)
+   *
+   */
+  inline int countBitDense(unsigned int mask)
+  {
+    mask = ((mask>>1)&0x55555555)+(mask&0x55555555);
+    mask = ((mask>>2)&0x33333333)+(mask&0x33333333);
+    mask = ((mask>>4)+mask)&0xf0f0f0f;
+    mask = (mask>>8)+mask;
+    return ((mask>>16)+mask)&0x3f;
+  }
+#endif
   inline int countBit(unsigned long long int mask)
   {
     int count=0;

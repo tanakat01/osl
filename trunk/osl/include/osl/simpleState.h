@@ -329,7 +329,7 @@ namespace osl
      * @param setPiece(template) - attackPieceに値を入れるかどうか
      * safeMove::isSafeMoveと共有できるところ多そう
      */
-    template<Player P,bool setPiece>
+    template<Player P,bool isSetPiece>
     bool lastMoveIsOpenCheck(Position from,Position kingPosition,Piece &attackPiece) const{
       if(isOffBoard(from)) return false;
       Offset offset=directionTable.getShortOffset(positionDiff(from,kingPosition));
@@ -340,7 +340,7 @@ namespace osl
       if(isOnBoardByOwner<PlayerTraits<P>::opponent>(p) 
 	 && hasEffect(ptypeTable.getEffect(getPtypeO(p),pos,kingPosition)))
       {
-	if(setPiece) attackPiece=p;
+	if(isSetPiece) attackPiece=p;
 	return true;
       }
       return false;
@@ -890,7 +890,7 @@ namespace osl
     }
     template <typename F>
     static void doUndoDropMove(SimpleState& s, 
-			       Position to, Ptype ptype,F func);
+			       Position to, Ptype ptype,F& func);
   };
   
   
@@ -898,7 +898,7 @@ namespace osl
   template <typename F>
   void ApplyDoUndoDropMove<P,SimpleState>::
   doUndoDropMove(SimpleState& s, 
-		 Position to, Ptype ptype,F func)
+		 Position to, Ptype ptype,F& func)
   {
     Piece oldPiece;
     int num, numIndex, numLow;
@@ -915,7 +915,7 @@ namespace osl
     typedef SimpleState state_t;
     template <typename F>
     static void doUndoCaptureMove(state_t& s,
-				  Position from,Position to, Piece p1, int promoteMask,F func);
+				  Position from,Position to, Piece p1, int promoteMask,F& func);
 
     static
     void prologue(SimpleState& s, 
@@ -957,7 +957,7 @@ namespace osl
   template <typename F>
   void ApplyDoUndoCaptureMove<P,SimpleState>::
   doUndoCaptureMove(state_t& s,
-		    Position from,Position to, Piece target, int promoteMask,F func)
+		    Position from,Position to, Piece target, int promoteMask,F& func)
   {
     Piece oldPiece;
     int num0, num1;

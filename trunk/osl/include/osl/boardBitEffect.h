@@ -47,7 +47,7 @@ namespace osl{
     typedef BoardBitEffect<BaseState> state_t;
     template <typename F>
     static void doUndoDropMove(state_t& s, 
-			       Position to, Ptype ptype,F func){
+			       Position to, Ptype ptype,F& func){
       BoardBitMask oldMask=s.emptyMask;
       s.emptyMask^=boardBitMaskTable.getMask(to);
       ApplyDoUndoDropMove<P,BaseState>::doUndoDropMove(s,to,ptype,func);
@@ -61,7 +61,7 @@ namespace osl{
     typedef BoardBitEffect<BaseState> state_t;
     template <typename F>
     static void doUndoCaptureMove(state_t& s,
-				  Position from,Position to, Piece p1, int promoteMask,F func){
+				  Position from,Position to, Piece p1, int promoteMask,F& func){
       BoardBitMask oldMask=s.emptyMask;
       s.emptyMask^=boardBitMaskTable.getMask(from);
       ApplyDoUndoCaptureMove<P,BaseState>::doUndoCaptureMove(s,from,to,p1,promoteMask,func);

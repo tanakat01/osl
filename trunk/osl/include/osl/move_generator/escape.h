@@ -62,7 +62,7 @@ namespace osl
 	   */
 	  while(nearMask!=0){
 	    int i=bsf(nearMask);
-	    nearMask&=~(1<<i);
+	    nearMask&=(nearMask-1);
 	    assert(0<=i && i<=7);
 	    Direction dir=static_cast<Direction>(i);
 	    Offset offset=directionTable.getOffset<P>(dir);
