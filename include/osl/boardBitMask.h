@@ -162,7 +162,10 @@ namespace osl{
       return lanceBetweenMask[from.index()][to.index()];
     }
   };
+#if 0
+  // テーブル削除予定
   extern const BoardBitMaskTable Board_Bit_Mask_Table;
+#endif
 }
 #endif // _BOARD_BIT_MASK_H
 // ;;; Local Variables:

@@ -6,11 +6,9 @@
 #include "osl/hash.h"
 
 #include "osl/addEffectTable.h"
-#include "osl/effectPass.h"
 #include "osl/piecePairEval.h"
 #include "osl/progress.h"
 #include "osl/pathEncoding.h"
-#include "osl/boardBitMask.h"
 #include "osl/moveSignature.h"
 
 #include "osl/centering3x3.h"
@@ -89,8 +87,6 @@ namespace osl
 namespace osl
 {
   const PieceTable Piece_Table;
-  const BoardBitMaskTable Board_Bit_Mask_Table;
-
   const DirectionTable Direction_Table;
   // PtypeTable depends on DirectionTable
   const PtypeTable Ptype_Table;
@@ -99,8 +95,6 @@ namespace osl
 
   const PtypeEvalTable Ptype_Eval_Table;
   const HashGenTable Hash_Gen_Table;
-  // PtypeTable -> PtypeOToEffectPass
-  const PtypeOToEffectPass PtypeO_To_Effect_Pass;
   // PtypeTable, DirectionTable -> AddEffectTable
   const AddEffectTable Add_Effect_Table;
 
