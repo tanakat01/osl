@@ -51,7 +51,8 @@ OBJS = testAll.o generateAllMovesTest.o boardTest.o ptypeTest.o playerTest.o pie
 	moveSorterTest.o \
 	captureCheckMoveGenTest.o mtdfCaptureCheckTest.o mtdfCaptureCheckTableTest.o \
 	mtdfCaptureCheckIDTest.o kingEscapeMovesTest.o piecePairEvalTest.o \
-        piecePairMtdfCaptureCheckIDTest.o compositEvalTest.o
+        piecePairMtdfCaptureCheckIDTest.o compositEvalTest.o \
+	captureEscapeMoveGenTest.o
 # 
 # checkmateSearcherTest.o 
 
