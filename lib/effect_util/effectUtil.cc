@@ -79,11 +79,8 @@ struct osl::effect_util::EffectUtil::SelectMostValuableN
 		      CArray<Piece,N>& out)
     : state(s), target(t), moveFrom(f), result(out)
   {
-    for (int i=0; i<N; ++i)
-    {
-      result[i] = Piece::EMPTY();
-      resultValue[i] = 0;
-    }
+    result.fill(Piece::EMPTY());
+    resultValue.fill(0);
   }
   void operator()(Position pos)
   {

@@ -45,83 +45,102 @@ void osl::effect_util::EffectUtil::showEffect(const EffectState& state, Position
 
 namespace osl
 {
-  template <bool interestEmpty, Direction Dir>
-  struct CheckEffectOfMove
+  namespace effect_util
   {
-    template <class State, class Function>
-    static void checkShort(Player P, const State& s, int mask, Position from, 
-			   Function& f)
+    template <osl::Player P, bool InterestEmpty, Direction Dir>
+    struct TestEffectOfMove
     {
-      BOOST_STATIC_ASSERT(! DirectionTraits<Dir>::isLong);
-      if (! (mask & DirectionTraits<Dir>::mask))
-	return;
-
-      const Offset offset = (P == BLACK) 
-	? DirectionPlayerTraits<Dir,BLACK>::offset()
-	: DirectionPlayerTraits<Dir,WHITE>::offset();
-      const Position target = from+offset;
-      if (target.isOnBoard())
+      template <class State, class Function>
+      static void testShort(const State& s, int mask, Position from, 
+			    Function& f)
       {
-	if (interestEmpty
-	    || s.getPieceOnBoard(target).isPiece())
+	BOOST_STATIC_ASSERT(! DirectionTraits<Dir>::isLong);
+	if (! (mask & DirectionTraits<Dir>::mask))
+	  return;
+
+	const Offset offset = DirectionPlayerTraits<Dir,P>::offset();
+	const Position target = from+offset;
+	const Piece piece = s.getPieceAt(target);
+	if (piece.isEdge())
+	  return;
+	if (InterestEmpty || (! piece.isEmpty()))
 	  f(target);
       }
-    }
-    template <class State, class Function>
-    static void checkLong(Player P, const State& s, int mask, Position from, 
-			  Function& f)
-    {
-      BOOST_STATIC_ASSERT(DirectionTraits<Dir>::isLong);
-      if (! (mask & DirectionTraits<Dir>::mask))
-	return;
-
-      const Offset offset = (P == BLACK) 
-	? DirectionPlayerTraits<Dir,BLACK>::offset()
-	: DirectionPlayerTraits<Dir,WHITE>::offset();
-
-      Position toPos = from+offset;
-      Piece toPiece = s.getPieceAt(toPos);
-      while (toPiece.isEmpty())
+      template <class State, class Function>
+      static void testLong(const State& s, int mask, Position from, 
+			    Function& f)
       {
-	if (interestEmpty)
-	  f(toPos);		
-	toPos = toPos+offset;
-	toPiece = s.getPieceAt(toPos);
+	BOOST_STATIC_ASSERT(DirectionTraits<Dir>::isLong);
+	if (! (mask & DirectionTraits<Dir>::mask))
+	  return;
+
+	const Offset offset = DirectionPlayerTraits<Dir,P>::offset();
+
+	Position target = from+offset;
+	Piece piece = s.getPieceAt(target);
+	while (piece.isEmpty())
+	{
+	  if (InterestEmpty)
+	    f(target);		
+	  target = target+offset;
+	  piece = s.getPieceAt(target);
+	}
+	if (piece.isPiece())
+	{
+	  f(target);
+	}
       }
-      if (toPiece.isPiece())
-      {
-	f(toPos);
-      }
-    }
-  };
+    };
+  } // namespace effect_util
 } // namespace osl
 
-template <class State, class Function, bool interestEmpty>
+template <osl::Player P, class State, class Function, bool InterestEmpty>
+void osl::effect_util::EffectUtil::
+forEachEffectOfPtypeO(const State& state, Position from, Ptype ptype,
+		      Function& f)
+{
+  const int mask = Ptype_Table.getMoveMask(ptype);
+  TestEffectOfMove<P,InterestEmpty,UL>::testShort(state, mask, from, f);
+  TestEffectOfMove<P,InterestEmpty,U>::testShort(state, mask, from, f);
+  TestEffectOfMove<P,InterestEmpty,UR>::testShort(state, mask, from, f);
+  TestEffectOfMove<P,InterestEmpty,L>::testShort(state, mask, from, f);
+  TestEffectOfMove<P,InterestEmpty,R>::testShort(state, mask, from, f);
+  TestEffectOfMove<P,InterestEmpty,DL>::testShort(state, mask, from, f);
+  TestEffectOfMove<P,InterestEmpty,D>::testShort(state, mask, from, f);
+  TestEffectOfMove<P,InterestEmpty,DR>::testShort(state, mask, from, f);
+  TestEffectOfMove<P,InterestEmpty,UUL>::testShort(state, mask, from, f);
+  TestEffectOfMove<P,InterestEmpty,UUR>::testShort(state, mask, from, f);
+  TestEffectOfMove<P,InterestEmpty,LONG_UL>::testLong(state, mask, from, f);
+  TestEffectOfMove<P,InterestEmpty,LONG_U>::testLong(state, mask, from, f);
+  TestEffectOfMove<P,InterestEmpty,LONG_UR>::testLong(state, mask, from, f);
+  TestEffectOfMove<P,InterestEmpty,LONG_L>::testLong(state, mask, from, f);
+  TestEffectOfMove<P,InterestEmpty,LONG_R>::testLong(state, mask, from, f);
+  TestEffectOfMove<P,InterestEmpty,LONG_DL>::testLong(state, mask, from, f);
+  TestEffectOfMove<P,InterestEmpty,LONG_D>::testLong(state, mask, from, f);
+  TestEffectOfMove<P,InterestEmpty,LONG_DR>::testLong(state, mask, from, f);
+}
+
+template <class State, class Function, bool InterestEmpty>
+void osl::effect_util::EffectUtil::
+forEachEffectOfPtypeO(const State& state, Position from, PtypeO ptypeo,
+		      Function& f)
+{
+  const Player P = getOwner(ptypeo);
+  if (P == BLACK)
+    forEachEffectOfPtypeO<BLACK,State,Function,InterestEmpty>
+      (state, from, getPtype(ptypeo), f);
+  else
+    forEachEffectOfPtypeO<WHITE,State,Function,InterestEmpty>
+      (state, from, getPtype(ptypeo), f);
+}
+
+template <class State, class Function, bool InterestEmpty>
 void osl::effect_util::EffectUtil::
 forEachEffectOfMove(const State& state, Move move, Function& f)
 {
-  const Ptype ptype = move.ptype();
-  const Player P = move.player();
+  const PtypeO ptypeo = move.ptypeO();
   const Position from = move.to();
-  const int mask = Ptype_Table.getMoveMask(ptype);
-  CheckEffectOfMove<interestEmpty,UL>::checkShort(P, state, mask, from, f);
-  CheckEffectOfMove<interestEmpty,U>::checkShort(P, state, mask, from, f);
-  CheckEffectOfMove<interestEmpty,UR>::checkShort(P, state, mask, from, f);
-  CheckEffectOfMove<interestEmpty,L>::checkShort(P, state, mask, from, f);
-  CheckEffectOfMove<interestEmpty,R>::checkShort(P, state, mask, from, f);
-  CheckEffectOfMove<interestEmpty,DL>::checkShort(P, state, mask, from, f);
-  CheckEffectOfMove<interestEmpty,D>::checkShort(P, state, mask, from, f);
-  CheckEffectOfMove<interestEmpty,DR>::checkShort(P, state, mask, from, f);
-  CheckEffectOfMove<interestEmpty,UUL>::checkShort(P, state, mask, from, f);
-  CheckEffectOfMove<interestEmpty,UUR>::checkShort(P, state, mask, from, f);
-  CheckEffectOfMove<interestEmpty,LONG_UL>::checkLong(P, state, mask, from, f);
-  CheckEffectOfMove<interestEmpty,LONG_U>::checkLong(P, state, mask, from, f);
-  CheckEffectOfMove<interestEmpty,LONG_UR>::checkLong(P, state, mask, from, f);
-  CheckEffectOfMove<interestEmpty,LONG_L>::checkLong(P, state, mask, from, f);
-  CheckEffectOfMove<interestEmpty,LONG_R>::checkLong(P, state, mask, from, f);
-  CheckEffectOfMove<interestEmpty,LONG_DL>::checkLong(P, state, mask, from, f);
-  CheckEffectOfMove<interestEmpty,LONG_D>::checkLong(P, state, mask, from, f);
-  CheckEffectOfMove<interestEmpty,LONG_DR>::checkLong(P, state, mask, from, f);
+  forEachEffectOfPtypeO<State,Function,InterestEmpty>(state, from, ptypeo, f);
 }
 
 template <class EffectState>

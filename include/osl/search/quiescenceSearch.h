@@ -159,6 +159,7 @@ namespace osl
       int staticValue(eval_t ev, int alpha, QuiescenceRecord *record);
       template <Player P>
       int passValue(int alpha, int beta, eval_t ev);
+      int currentValueWithLastThreat(eval_t ev, Piece last_move_piece);
     public:
       /**
        * @return cut できるか

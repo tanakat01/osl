@@ -14,7 +14,12 @@ namespace osl
        * 駒の価値の小さい順に並び替える.
        * 成っているかに関わらず 歩香桂銀金角飛王
        */
-      void sort();
+      void sortByBasic();
+      /**
+       * 駒の価値の大きい順に並び替える. 成りを考慮.
+       * 王龍馬...
+       */
+      void sortByPtype();
     };
     std::ostream& operator<<(std::ostream& os,const PieceVector&);
   } // namespace container
