@@ -16,7 +16,7 @@ struct CheckmateSearcherTestDominance
 {
   CPPUNIT_TEST_SUITE(CheckmateSearcherTestDominance);
   CPPUNIT_TEST(testFilesNoCheck);
-#if 0
+#if 1
   CPPUNIT_TEST(testPawnCheckMate);
   CPPUNIT_TEST(testNoCheck);
   CPPUNIT_TEST(testLimit);

@@ -142,7 +142,20 @@ TreeTraverser::traverseOrNodeList(const CheckHashRecord *record,
       throw CorruptCheckTable(record, "loop detection not confirmed in and-node");
     }
     if ((! isProof) && (! nowLoopDetection))
-      assert(isCheckmateFail(p->record->proofDisProof));
+    {
+      if (! isCheckmateFail(p->record->proofDisProof))
+      {
+	if (! ((record->proofDisProof == PawnCheckMate)
+	       && (p->record->proofDisProof == NoEscape)))
+	{
+	  std::cerr << "checkmate fail parent\n";
+	  record->dump();
+	  std::cerr << "! checkmate fail child\n";
+	  p->record->dump();
+	  throw CorruptCheckTable(record, "bad  in and-node");
+	}
+      }
+    }
     
     writer.showMove(*p);
     writer.incDepth();
