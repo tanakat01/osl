@@ -1,7 +1,7 @@
 # Makefile.mf
 
- CXX      = g++
-# CXX = icc
+# CXX      = g++
+ CXX = icc
 #
 # DEBUG = true
 
@@ -22,7 +22,7 @@ else
 ifdef DEBUG
 PROF = -Wall -Wno-non-template-friend -O0 -g -DDEBUG
 else
-PROF = -Wall -Wno-non-template-friend -O3 -DNDEBUG
+PROF = -Wall -Wno-non-template-friend -O3 -finline-limit=9600 -DNDEBUG
 endif
 L_FLAGS =  -L/usr/local/lib
 endif
