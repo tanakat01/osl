@@ -11,6 +11,7 @@
 #include "osl/category/addEffect.h"
 #include "osl/category/promote.h"
 #include "osl/category/escape.h"
+#include "osl/category/defense.h"
 #include "osl/category/ptypePosition.h"
 #include "osl/category/pawn.h"
 #include "osl/category/silver.h"
@@ -61,8 +62,9 @@ namespace osl
 				       CL<Escape<KNIGHT>,
 					  CL<Escape<LANCE>,
 					     CL<Escape<PAWN>,
-						CL<EnteringKing,
-						   CL<PtypePosition> > > > > > > > > > > > > > > >
+						CL<AntiPromotion,
+						   CL<EnteringKing,
+						      CL<PtypePosition> > > > > > > > > > > > > > > > >
     > > > > > > > > > > > > > > > > > > > > >
     StandardMoveGenerator;
 

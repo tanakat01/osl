@@ -43,24 +43,6 @@ namespace osl
     };
 
     /**
-     * 効きを付けて守る手
-     * FIXME:
-     * - 取り返し値を使いたいが escape の表だと確率が高すぎて逆効果
-     * - 攻撃駒の価値と守備駒の価値の差を加えるべき
-     */
-    struct AddSupport : public FixedProbabilityCategory
-    {
-      static const int fixedProb() { return 850; }
-      // static const PieceValueTable& probTable;
-      // static const int minProb() { return 292; }
-      static const char *getName() { return "AddSupport"; }
-      struct Test;
-      static bool isInCategory(const CategoryEnv& env, Move move);
-      template <Player P>
-      static bool isInCategory(const CategoryEnv& env, Move move);
-    };
-
-    /**
      * 直前の駒による(openでない)attackをかけられた駒が動く
      * FIXME: 
      * - isInCategory では逃げているかどうかはチェックしていない
@@ -87,20 +69,6 @@ namespace osl
       static void generate(const CategoryEnv& env, MoveVector& out);
     };
 
-    /**
-     * 利きをつけて守る手
-     * 確率は escape を借りる 
-     * FIXME: 味方を守るのは AddSupport! に任せて
-     * 空白(と敵の駒?) を考える
-     */
-    struct AddEffectToLastEffect : public StandardProbabilityCategory
-    {
-      static const PieceValueTable& probTable;
-      static const int minProb() { return EscapeCommon::minProb(); }
-      static const char *getName() { return "AddEffectToLastEffect"; }
-      struct CheckEffect;
-      static bool isInCategory(const CategoryEnv& env, Move move);
-    };
 
   } // namespace category
 } // namespace osl
