@@ -99,7 +99,7 @@ int main(int argc, char **argv)
   }
 }
 
-typedef DualCheckmateSearcher<HashEffectState> checkmate_t;
+typedef DualCheckmateSearcher<> checkmate_t;
 typedef QuiescenceSearch<eval::ProgressEval> qsearch_t;
 typedef qsearch_t::eval_t eval_t;
 
