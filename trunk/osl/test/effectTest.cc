@@ -13,7 +13,7 @@
 #include "osl/numSimpleEffect.h"
 #include "osl/numSimpleEffect.tcc"
 
-#include "osl/hashEffectState.h"
+#include "osl/numEffectState.h"
 #include "osl/record.h"
 #include "osl/csa.h"
 #include "osl/csaString.h"
