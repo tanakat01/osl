@@ -8,8 +8,23 @@ namespace osl
 {
   namespace search
   {
+    class DrawEval
+    {
+      int draw_value;
+    protected:
+      ~DrawEval() {}
+    public:
+      DrawEval() : draw_value(0)
+      {
+      }
+      void setDrawValue(int value) 
+      {
+	draw_value = value;
+      }
+      int drawValue() const { return draw_value; }
+    };
     template <class EvalT>
-    struct SearchEvalBase
+    struct SearchEvalBase : public DrawEval
     {
       typedef EvalT eval_t;
       /** 

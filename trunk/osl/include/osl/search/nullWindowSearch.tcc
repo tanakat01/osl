@@ -143,14 +143,31 @@ nullWindowSearch(const SearchMove& move, int& max_val, SearchMove& best_move)
     
   typedef null_window::DoUndoNullWindow<NullWindowSearch,P,bestMoveExtension> 
     helper_t;
-  int val = max_val;
-  helper_t helper(this, move, &val);
-  framework_t::template searchWithMove<P,helper_t>(move.moveLogProb(), helper);
-  if (eval::betterThan(P, val, max_val))
+  int value = max_val;
+
+  const HashKey new_hash
+    = framework_t::state.getHash().newHashWithMove(move.getMove());
+  const Sennichite next_sennichite
+    = framework_t::repetition_counter.isAlmostSennichite(new_hash);
+  if (next_sennichite.isDraw())
   {
-    max_val = val;
+    value = framework_t::drawValue();
+  }
+  else if (next_sennichite.hasWinner())
+  {
+    value = framework_t::winValue(next_sennichite.winner());
+  }
+  else
+  {
+    assert(next_sennichite.isNormal());
+    helper_t helper(this, move, &value);
+    framework_t::template searchWithMove<P,helper_t>(move.moveLogProb(), helper);
+  }
+  if (eval::betterThan(P, value, max_val))
+  {
+    max_val = value;
     best_move = move;
-    if (eval::betterThan(P, val, null_window.alpha()))
+    if (eval::betterThan(P, value, null_window.alpha()))
       return true;
   }
   return false;

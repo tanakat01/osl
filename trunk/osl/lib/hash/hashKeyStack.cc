@@ -19,6 +19,10 @@ HashKeyStack::push(const HashKey& key)
   data.push_back(key);
 }
 
+bool osl::hash::operator==(const HashKeyStack& l, const HashKeyStack& r)
+{
+  return l.data == r.data;
+}
 
 // ;;; Local Variables:
 // ;;; mode:c++

@@ -269,17 +269,35 @@ alphaBetaSearch(const SearchMove& move,
     throw misc::NoMoreTime();
 
   typedef alpha_beta::DoUndoAlphaBeta<AlphaBeta,P> helper_t;
-  int val;
-  helper_t helper(this, move, w, &val);
-  framework_t::template searchWithMove<P,helper_t>(move.moveLogProb(), helper);
-  if (eval::betterThan(P, val, baseVal))
+  int value;
+
+  const HashKey new_hash
+    = framework_t::state.getHash().newHashWithMove(move.getMove());
+  const Sennichite next_sennichite
+    = framework_t::repetition_counter.isAlmostSennichite(new_hash);
+  if (next_sennichite.isDraw())
   {
-    baseVal = val;
+    value = framework_t::drawValue();
+  }
+  else if (next_sennichite.hasWinner())
+  {
+    value = framework_t::winValue(next_sennichite.winner());
+  }
+  else
+  {
+    assert(next_sennichite.isNormal());
+    helper_t helper(this, move, w, &value);
+    framework_t::template searchWithMove<P,helper_t>(move.moveLogProb(), helper);
+  }
+
+  if (eval::betterThan(P, value, baseVal))
+  {
+    baseVal = value;
     bestMove = move;
-    if (eval::betterThan(P, val, w.alpha()))
+    if (eval::betterThan(P, value, w.alpha()))
     {
-      w.alpha() = val;
-      if (eval::notLessThan(P, val, w.beta()))
+      w.alpha() = value;
+      if (eval::notLessThan(P, value, w.beta()))
 	return true;
     }
   }

@@ -17,7 +17,7 @@ namespace osl
       ~HashKeyStack();
 
       void push(const HashKey&);
-      void pop() { data.pop_back(); }
+      void pop() { assert(! data.empty()); data.pop_back(); }
       void clear() { data.clear(); }
 
       const HashKey& top(size_t n=0) const
@@ -28,6 +28,8 @@ namespace osl
       }
       bool empty() const { return data.empty(); }
       size_t size() const { return data.size(); }
+
+      friend bool operator==(const HashKeyStack&, const HashKeyStack&);
     };
   } // namespace hash
   using hash::HashKeyStack;

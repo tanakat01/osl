@@ -111,7 +111,7 @@ void RepetitionCounterTest::testDraw()
   const vector<Move>& moves = test_record.getRecord().getMoves();
 
   HashKey key = state.getHash();
-  RepetitionCounter counter(key);
+  RepetitionCounter counter(state);
   for (int i=0; i<(int)moves.size(); ++i)
   {
     key = state.getHash();
@@ -164,7 +164,7 @@ void RepetitionCounterTest::testLose()
   const vector<Move>& moves = test_record.getRecord().getMoves();
 
   HashKey key = state.getHash();
-  RepetitionCounter counter(key);
+  RepetitionCounter counter(state);
   for (int i=0; i<(int)moves.size(); ++i)
   {
     key = state.getHash();
@@ -214,7 +214,7 @@ void RepetitionCounterTest::testLose2()
   const vector<Move>& moves = test_record.getRecord().getMoves();
 
   HashKey key = state.getHash();
-  RepetitionCounter counter(key);
+  RepetitionCounter counter(state);
   for (int i=0; i<(int)moves.size(); ++i)
   {
     key = state.getHash();
@@ -241,7 +241,7 @@ void RepetitionCounterTest::testFile(const std::string& filename)
   vector<osl::Move> moves=rec.getMoves();
   vector<SimpleState> states;
   states.push_back(state);
-  RepetitionCounter counter(state.getHash());
+  RepetitionCounter counter(state);
   for (size_t i=0;i<moves.size();i++)
   {
     const Move move=moves[i];
@@ -255,7 +255,7 @@ void RepetitionCounterTest::testFile(const std::string& filename)
     counter.push(state, move);
     const RepetitionCounter copy(counter);
     const HashKey new_key = state.getHash().newHashWithMove(move);
-    counter.pop(new_key);
+    counter.pop();
     counter.push(state, move);
     CPPUNIT_ASSERT(copy == counter);
     ApplyMoveOfTurn::doMove(state, move);

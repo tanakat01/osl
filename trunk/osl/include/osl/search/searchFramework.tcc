@@ -44,6 +44,8 @@ setState(const state_t& s)
   state = s;
   path = PathEncoding(s.getTurn(), history.size());
   killerMoves.clear();
+  repetition_counter.clear();
+  repetition_counter.push(s);
 }
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
@@ -109,12 +111,14 @@ searchWithMove(const MoveLogProb& ml, Helper& helper)
 	  ::isMember(state, ml.getMove())));
 
   history.push(move);
+  repetition_counter.push(state, move);
   
   const eval_t old_eval = eval;
   ApplyMoveOfTurn::doMove(eval, state, move);
   ApplyMoveWithPath<P>::doUndoMove(state, path, move, helper);
   eval = old_eval;
 
+  repetition_counter.pop();
   history.pop();
 }
 

@@ -11,6 +11,7 @@
 #include "osl/eval/evalTraits.h"
 #include "osl/eval/concept.h"
 #include "osl/state/hashEffectState.h"
+#include "osl/repetitionCounter.h"
 
 namespace osl
 {
@@ -75,6 +76,7 @@ namespace osl
       PathEncoding path;
       eval_t eval;
       KillerMoveTable killerMoves;
+      RepetitionCounter repetition_counter;
     public:
       int curDepth() const;
       int getCurLimit() const { return curLimit; }

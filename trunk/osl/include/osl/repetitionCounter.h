@@ -5,10 +5,12 @@
 
 #include "osl/move.h"
 #include "osl/state/hashEffectState.h"
+#include "osl/hash/hashKeyStack.h"
 #include "osl/stl/slist.h"
 #include "osl/stl/vector.h"
 #include "osl/sennichite.h"
 #include <boost/scoped_ptr.hpp>
+#include <cassert>
 #include <iosfwd>
 namespace osl
 {
@@ -23,29 +25,39 @@ namespace osl
   {
     class Table;
     boost::scoped_ptr<Table> table;
-    int order;
     osl::vector<int> black_continuous_check;
     osl::vector<int> white_continuous_check;
+    HashKeyStack hash_history;
+    int order() const { return hash_history.size(); }
   public:
     typedef osl::slist<int> list_t;
 
     RepetitionCounter();
     RepetitionCounter(const RepetitionCounter& c);
-    explicit RepetitionCounter(const HashKey& initial);
+    explicit RepetitionCounter(const HashEffectState& initial);
     ~RepetitionCounter();
-    
+
+  private:
+    void push(const HashKey& new_key, bool is_check);
+  public:    
     /**
      * state の状態で move を(これから)指すことを記録
      */
     void push(const HashEffectState& state, Move move);
-    void pop(const HashKey& last_key);
+    /**
+     * 指した後の局面を記録
+     */
+    void push(const HashEffectState& state);
+    void pop();
+    void clear();
+    
     const Sennichite isSennichite(const HashEffectState& state, Move move) const;
   private:
     const Sennichite isAlmostSennichiteUnsafe(const HashKey& key,
 					      int first_move) const
     {
       assert(first_move >= 0);
-      const int duration = (order - first_move) / 2;
+      const int duration = (order() - first_move) / 2;
       if (black_continuous_check.back() >= duration)
 	return Sennichite::BLACK_LOSE();
       if (white_continuous_check.back() >= duration)
@@ -76,8 +88,16 @@ namespace osl
      * @return 初めての局面では-1 
      */
     int getFirstMove(const HashKey& key) const;
-    int blackCheckCount() const { return black_continuous_check.back(); }
-    int whiteCheckCount() const { return white_continuous_check.back(); }
+    int blackCheckCount() const { 
+      assert(! black_continuous_check.empty());
+      return black_continuous_check.back(); 
+    }
+    int whiteCheckCount() const { 
+      assert(! white_continuous_check.empty());
+      return white_continuous_check.back(); 
+    }
+
+    const HashKeyStack& history() const { return hash_history; }
 
     friend bool operator==(const RepetitionCounter& l, const RepetitionCounter& r);
   };

@@ -17,13 +17,11 @@ struct osl::game_playing::GameState::State
   HashEffectState state;
   RepetitionCounter counter;
   lock_stack_t move_stack;
-  HashKeyStack hash_history;
   MoveStack move_history;
   
   State(const SimpleState& initial_state) 
-    : state(initial_state), counter(state.getHash())
+    : state(initial_state), counter(state)
   {
-    hash_history.push(state.getHash());
   }
 };
 
@@ -46,7 +44,6 @@ GameState::pushMove(Move m)
     = stack->counter.isSennichite(stack->state, m);
   stack->counter.push(stack->state, m);
   stack->move_stack.push(stack->state, m);
-  stack->hash_history.push(stack->state.getHash());
   return result;
 }
 
@@ -75,9 +72,8 @@ void osl::game_playing::
 GameState::popMove()
 {
   stack->move_history.pop();
-  stack->counter.pop(stack->state.getHash());
+  stack->counter.pop();
   stack->move_stack.pop();
-  stack->hash_history.pop();
 }
 
 const osl::HashEffectState& osl::game_playing::
@@ -101,7 +97,7 @@ GameState::moveHistory() const
 const osl::hash::HashKeyStack& osl::game_playing::
 GameState::hashHistory() const
 {
-  return stack->hash_history;
+  return stack->counter.history();
 }
 
 const osl::RepetitionCounter& osl::game_playing::
