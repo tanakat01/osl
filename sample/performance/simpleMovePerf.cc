@@ -22,9 +22,6 @@
 
 using namespace osl;
 
-// 20分か勝手もコンパイルが終わらない
-// #define INLINE_NEXT_MOVES_DIRECT_LOCK
-
 int moveCount;
 int putCount;
 int maxLevel;
@@ -132,7 +129,7 @@ struct DirectLockAction
   {
     moveCount++;
     DoUndoMoveLock lock(state, from, to, isPromote);
-#ifdef INLINE_NEXT_MOVES_DIRECT_LOCK
+#ifndef INLINE_NEXT_MOVES_DIRECT_LOCK
     nextMovesDirectLock<PlayerTraits<P>::opponent>(state, level);
 #else
     if(level>maxLevel)
@@ -147,7 +144,7 @@ struct DirectLockAction
     if (captured == PIECE_EMPTY)
     {
       DoUndoMoveLock lock(state, from, to, isPromote);
-#ifdef INLINE_NEXT_MOVES_DIRECT_LOCK
+#ifndef INLINE_NEXT_MOVES_DIRECT_LOCK
       nextMovesDirectLock<PlayerTraits<P>::opponent>(state, level);
 #else
       if(level>maxLevel)
@@ -159,7 +156,7 @@ struct DirectLockAction
     else
     {
       DoUndoMoveLock lock(state, from, to, captured, isPromote);
-#ifdef INLINE_NEXT_MOVES_DIRECT_LOCK
+#ifndef INLINE_NEXT_MOVES_DIRECT_LOCK
       nextMovesDirectLock<PlayerTraits<P>::opponent>(state, level);
 #else
       if(level>maxLevel)
@@ -173,7 +170,7 @@ struct DirectLockAction
   {
     moveCount++;
     DoUndoMoveLock lock(state, to, ptype);
-#ifdef INLINE_NEXT_MOVES_DIRECT_LOCK
+#ifndef INLINE_NEXT_MOVES_DIRECT_LOCK
     nextMovesDirectLock<PlayerTraits<P>::opponent>(state, level);
 #else
     if(level>maxLevel)
