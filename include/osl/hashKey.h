@@ -4,6 +4,9 @@
 #define _HASH_KEY_H
 
 #include "osl/piece.h"
+// EXTRA_HASH_KEY は 128bit でも不安になったときに用いる
+// #define EXTRA_HASH_KEY
+
 namespace osl
 {
   /**
@@ -14,16 +17,30 @@ namespace osl
   class HashKey{
   private:
     unsigned int v[4];
+#ifdef EXTRA_HASH_KEY
+    unsigned int extra[4];
+#endif
   public:
     /** make zero initialized key */
     HashKey();
-    HashKey(int v0,int v1,int v2, int v3);
+    HashKey(int v0,int v1,int v2, int v3
+#ifdef EXTRA_HASH_KEY
+	    ,int e0, int e1, int e2, int e3
+#endif
+      );
     void setRandom();
+    
     HashKey& operator+=(const HashKey& r){
       v[0] += r.v[0];
       v[1] += r.v[1];
       v[2] += r.v[2];
       v[3] += r.v[3];
+#ifdef EXTRA_HASH_KEY
+      extra[0] += r.extra[0];
+      extra[1] += r.extra[1];
+      extra[2] += r.extra[2];
+      extra[3] += r.extra[3];
+#endif
       return *this;
     }
     HashKey& operator-=(const HashKey& r){
@@ -31,11 +48,19 @@ namespace osl
       v[1] -= r.v[1];
       v[2] -= r.v[2];
       v[3] -= r.v[3];
+#ifdef EXTRA_HASH_KEY
+      extra[0] -= r.extra[0];
+      extra[1] -= r.extra[1];
+      extra[2] -= r.extra[2];
+      extra[3] -= r.extra[3];
+#endif
       return *this;
     }
 
     unsigned int value(int i) const { return v[i]; }
-    
+#ifdef EXTRA_HASH_KEY
+    unsigned int extraValue(int i) const { return extra[i]; }
+#endif    
     template<typename State>
     static HashKey calcHash(State const& state);
   };
@@ -46,6 +71,12 @@ namespace osl
       && (l.value(1)==r.value(1))
       && (l.value(2)==r.value(2))
       && (l.value(3)==r.value(3));
+  }
+  inline bool operator<(const HashKey& l,const HashKey& r){
+    for (int i=0; i<3; ++i)
+      if (l.value(i)!=r.value(i))
+	return l.value(i)<r.value(i);
+    return l.value(3)<r.value(3);
   }
   inline bool operator!=(const HashKey& h1,const HashKey& h2){
     return !(h1==h2);

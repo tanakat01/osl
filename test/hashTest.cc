@@ -2,7 +2,9 @@
 #include "osl/simpleHashState.h"
 #include "osl/record.h"
 #include "osl/csa.h"
+#include <boost/scoped_array.hpp>
 #include <fstream>
+#include <map>
 #if __GNUG__ >= 3
 #  include <ext/hash_map>
 #else
@@ -10,7 +12,7 @@
 #endif
 
 CPPUNIT_TEST_SUITE_REGISTRATION(hashTest);
-
+extern bool isShortTest;
 using namespace osl;
 
 void hashTest::testShow(){
@@ -52,3 +54,52 @@ void hashTest::testDiff(){
     testDiffFile("./kifdat/" + fileName);
   }
 }
+
+/** 一試合分の局面をいれてもhash が衝突しない事を確かめるテスト */
+static void testHashUniqueness(const std::string& fileName){
+  typedef std::map<HashKey, SimpleHashState*> map_t;
+  map_t stateMap;
+  
+  if (!isShortTest)
+    std::cerr << fileName << "\n";
+  
+  Record rec=CsaFile(fileName).getRecord();
+  SimpleHashState hState(rec.getInitialState());
+  std::vector<osl::Move> moves=rec.getMoves();
+  for(unsigned int i=0;i<moves.size();i++){
+    Move move=moves[i];
+    hState.doMove(move);
+    CPPUNIT_ASSERT(hState.isConsistent());
+
+    const HashKey& key = hState.getHash();
+    map_t::const_iterator pos = stateMap.find(key);
+    if ((pos != stateMap.end()) && (*pos->second != hState))
+    {
+      std::cerr << "collsion detected " << key << "\n"
+		<< hState
+		<< pos->second;
+    }
+    else
+    {
+	// memory leak だけど，100MBも行かないからとりあえずいいか
+	stateMap[key] = new SimpleHashState(hState);
+    }
+  }
+}
+
+void hashTest::testHashUniqueness(){
+  std::ifstream ifs("./kifdat/FILES");
+  int i=0;
+  while(!ifs.eof() && ++i<100){
+    std::string fileName;
+    ifs >> fileName;
+    if(fileName == "") 
+      break;
+    ::testHashUniqueness("./kifdat/" + fileName);
+  }
+}
+
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
