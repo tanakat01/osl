@@ -38,7 +38,7 @@ namespace osl
 				MoveStack& moves, Table *t,
 				const Recorder& r=Recorder());
       ~NullWindowSearch();
-
+      
       /** 
        * entrance of null window search.
        * rootDepth, curLimit are initialized here.

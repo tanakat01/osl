@@ -26,6 +26,10 @@ osl::search::NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 {
 }
 
+/* ------------------------------------------------------------------------- */
+/*	Methods								     */
+/* ------------------------------------------------------------------------- */
+
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
 int osl::search::NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>::

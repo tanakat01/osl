@@ -39,7 +39,7 @@ namespace osl
 	  return eval_t::template minusInfty<WHITE>();
       }
       /**
-       * 勝の値
+       * 勝の値.
        */
       static int winValue(Player P) 
       {
@@ -52,13 +52,16 @@ namespace osl
       {
 	return minusInfty(alt(P)) - eval::delta(P)*4;
       }
+      /**
+       * 勝かどうか. loopWinValueも含める
+       */
       static int isWinValue(Player P, int val) 
       {
-	return eval::notLessThan(P, val, winValue(P));
+	return eval::notLessThan(P, val, loopWinValue(P));
       }
       static int winThreshold(Player P) 
       {
-	return winValue(P) - eval::delta(P)*3;
+	return loopWinValue(P) - eval::delta(P)*3;
       }
     };
   } // namespace search

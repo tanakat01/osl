@@ -301,7 +301,7 @@ namespace osl
   namespace search
   {
     // 汚いので選手権後になんとかする
-    inline QuiescenceRecord *qallocate(SimpleHashTable& table,
+    inline QuiescenceRecord *qallocate(SimpleHashTable&,
 				      const NumEffectState&, int)
     {
       return 0;

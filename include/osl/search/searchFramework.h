@@ -88,6 +88,7 @@ namespace osl
 			       const Recorder& r=Recorder());
       ~SearchFramework();
 
+      bool abort(Move) const;
       /**
        * state のコピーを行う.
        *

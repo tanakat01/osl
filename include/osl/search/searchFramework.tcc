@@ -41,6 +41,29 @@ osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 }
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+bool osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+abort(Move best_move) const
+{
+  std::cerr << state;
+  history.dump();
+  const SimpleHashRecord *record = record_stack.lastRecord();
+  std::cerr << "best move " << record::csa::show(best_move)
+	    << "\n";
+  std::cerr << "limit " << curLimit << " " << record << "\n";
+  if (record)
+  {
+    std::cerr << "recorded best move " << record::csa::show(record->bestMove.getMove())
+	      << "\n";
+    record->moves.dump();
+  }
+  return false;
+}
+
+/* ------------------------------------------------------------------------- */
+/*	Methods								     */
+/* ------------------------------------------------------------------------- */
+
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 void osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 setState(const state_t& s, SimpleHashRecord **parent_record)
 {
@@ -242,6 +265,7 @@ int osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities
 searchAllMoves(SimpleHashRecord *& record,
 	       const Policy& policy, SearchMove& best_move)
 {
+  assert(P == state.getTurn());
 #ifndef NDEBUG
   const int MaxLimit = 4096;
 #endif
@@ -363,13 +387,16 @@ searchAllMoves(SimpleHashRecord *& record,
 #ifndef DONT_USE_CHECKMATE
   if (rootLimit >= 800)
   {
-    if (record && (curDepth() == 1))
+    int depth = curDepth();
+    if (record && record->threatmate.mayHaveCheckmate())
+      --depth;
+    if (record && (depth <= 1))
       checkmateMax = checkmate::limitToCheckCount(3500);
-    else if (record && (curDepth() == 2))
+    else if (record && (depth == 2))
       checkmateMax = 1000;
-    else if (record && (curDepth() == 3))
+    else if (record && (depth == 3))
       checkmateMax = 200;
-    else if (((rootLimit - curLimit) <= 600) || (curDepth() <= 5))
+    else if (((rootLimit - curLimit) <= 600) || (depth <= 5))
     {
       assert(static_cast<unsigned int>(curLimit) < 4096);
       checkmateMax = checkmate::limitToCheckCount(curLimit);
@@ -404,7 +431,7 @@ searchAllMoves(SimpleHashRecord *& record,
       max_val= base_t::winValue(P);
       if (record)
 	base_t::recordWinByCheckmate(P, record, checkmate_move);
-      const MoveLogProb best_move = MoveLogProb(checkmate_move,100);
+      const MoveLogProb best_move(checkmate_move,100);
       killerMoves.setMove(curDepth(), best_move, Probabilities_t::killerMove);
       return max_val;
     }
@@ -501,17 +528,21 @@ checkmate_done:
       goto move_generation_failure;
     }
   }
+
 register_table:
   assert(best_move.validMove());
-  // 詰将棋以外の負けの手は，手生成失敗かもしれないが，再探索に期待
-  // assert(! base_t::isWinValue(alt(P),max_val));
   assert(eval::isConsistentValue<eval_t>(max_val));
 
   if (record)
+  {
+    // 詰将棋以外の負けの手は，手生成失敗かもしれないが，再探索に期待
+    if (! base_t::isWinValue(alt(P),max_val))
+    {
+      killerMoves.setMove(curDepth(), best_move.moveLogProb(),
+			  Probabilities_t::killerMove);
+    }
     policy.recordToTable(P, record, curLimit, best_move, max_val);
-
-  killerMoves.setMove(curDepth(), best_move.moveLogProb(),
-		      Probabilities_t::killerMove);
+  }
   return max_val;
 move_generation_failure:
   // 手を生成できなかった
@@ -523,7 +554,10 @@ move_generation_failure:
 
   base_t::recorder.recordTerminal(max_val, curLimit);
   if (record)
+  {
+    // TODO: 取り合いの指手も登録しておくと次のiterationで得?
     policy.recordToTable(P, record, curLimit, SearchMove(), max_val);
+  }
   assert(eval::isConsistentValue<eval_t>(max_val));
   return max_val;
 }
