@@ -32,7 +32,7 @@ L_FLAGS +=  -L/opt/intel/compiler70/ia32/lib
 else
 ifdef DEBUG
 CXXOPTFLAGS = -O0
-PROF = -pipe -Wall $(CXXOPTFLAGS) -g -DDEBUG # -Wno-non-template-friend
+PROF = -pipe -Wall $(CXXOPTFLAGS) -march=athlon -g -DDEBUG # -Wno-non-template-friend
 else
 CXXOPTFLAGS = -O2 -frename-registers -funroll-loops 
 PROF = -pipe -Wall $(CXXOPTFLAGS) -march=athlon -fomit-frame-pointer -finline-limit=2000 -DNDEBUG
