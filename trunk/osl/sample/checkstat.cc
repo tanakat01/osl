@@ -104,7 +104,7 @@ int main(int argc, char **argv)
  * 
  * の繰り返し．
  */
-bool readStates(std::istream& is, BitSimpleState& state, int& limit)
+bool readStates(std::istream& is, PawnMaskState& state, int& limit)
 {
   std::string line;
   std::ostringstream ss;
@@ -127,7 +127,7 @@ bool readStates(std::istream& is, BitSimpleState& state, int& limit)
 /**
  * CSA 形式のファイルから stream から1局面(だけを)読む
  */
-bool readCsaState(std::istream& is, BitSimpleState& state, int& limit)
+bool readCsaState(std::istream& is, PawnMaskState& state, int& limit)
 {
   assert(defaultLimit);
 
@@ -141,7 +141,7 @@ bool readCsaState(std::istream& is, BitSimpleState& state, int& limit)
   return true;
 }
 
-bool readState(std::istream& is, BitSimpleState& state, int& limit)
+bool readState(std::istream& is, PawnMaskState& state, int& limit)
 {
   if (defaultLimit)
     return readCsaState(is, state, limit);
@@ -152,7 +152,7 @@ bool readState(std::istream& is, BitSimpleState& state, int& limit)
 template <Player P>
 void testWinOrLose(const char *curFilename,
 		   DualCheckMateSearcher<HashEffectState>& searcher,
-		   const BitSimpleState& sstate, int limit)
+		   const PawnMaskState& sstate, int limit)
 {
   limit = searcher.limitToCheckCount(limit); // quick hack ノード数に変換
   std::cerr << "limit " << limit << "\n";
@@ -263,7 +263,7 @@ void search(const char *filename)
 #endif  
   while (is)
   {
-    BitSimpleState state;
+    PawnMaskState state;
     int limit;
     if (readState(is, state, limit))
     {

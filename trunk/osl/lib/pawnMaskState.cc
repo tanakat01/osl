@@ -22,32 +22,16 @@ osl::PawnMaskState::PawnMaskState(Handicap h){
   init(h);
 }
 
-void osl::PawnMaskState::init(){
-  turn=BLACK;
-#if 1
+void osl::PawnMaskState::init()
+{
   SimpleState::init();
   clearAll(pawnMask[0]);
   clearAll(pawnMask[1]);
-#else
-  for (int ipos=0;ipos<POSITION_SIZE;ipos++){
-    setBoard(static_cast<Position>(ipos),PIECE_EDGE);
-  }
-  for (int y=1;y<=9;y++)
-    for (int x=9;x>0;x--){
-      setBoard(newPosition(x,y),PIECE_EMPTY);
-    }
-
-  //  promoteMask.clearAll();
-  offBoardMask[playerToIndex(BLACK)].clearAll();
-  offBoardMask[playerToIndex(WHITE)].clearAll();
-  usedMask.clearAll();
-#endif
 }
   
 
 void osl::PawnMaskState::init(Handicap h){
   SimpleState::init(h);
-  turn=BLACK;
   clearAll(pawnMask[0]);
   clearAll(pawnMask[1]);
   for(int num=PtypeTraits<PAWN>::indexMin;
@@ -60,42 +44,6 @@ void osl::PawnMaskState::init(Handicap h){
       setPos(pawnMask[playerToIndex(player)],pos);
     }
   }
-#if 0
-  // 歩
-  for (int x=9;x>0;x--){
-    setPiece(BLACK,newPosition(x,7),PAWN);
-    setPiece(WHITE,newPosition(x,3),PAWN);
-  }
-  // 
-  setPiece(BLACK,newPosition(1,9),LANCE);
-  setPiece(BLACK,newPosition(9,9),LANCE);
-  setPiece(WHITE,newPosition(1,1),LANCE);
-  setPiece(WHITE,newPosition(9,1),LANCE);
-  //
-  setPiece(BLACK,newPosition(2,9),KNIGHT);
-  setPiece(BLACK,newPosition(8,9),KNIGHT);
-  setPiece(WHITE,newPosition(2,1),KNIGHT);
-  setPiece(WHITE,newPosition(8,1),KNIGHT);
-  //
-  setPiece(BLACK,newPosition(3,9),SILVER);
-  setPiece(BLACK,newPosition(7,9),SILVER);
-  setPiece(WHITE,newPosition(3,1),SILVER);
-  setPiece(WHITE,newPosition(7,1),SILVER);
-  //
-  setPiece(BLACK,newPosition(4,9),GOLD);
-  setPiece(BLACK,newPosition(6,9),GOLD);
-  setPiece(WHITE,newPosition(4,1),GOLD);
-  setPiece(WHITE,newPosition(6,1),GOLD);
-  //
-  setPiece(BLACK,newPosition(5,9),KING);
-  setPiece(WHITE,newPosition(5,1),KING);
-  //
-  setPiece(BLACK,newPosition(8,8),BISHOP);
-  setPiece(WHITE,newPosition(2,2),BISHOP);
-  //
-  setPiece(BLACK,newPosition(2,8),ROOK);
-  setPiece(WHITE,newPosition(8,2),ROOK);
-#endif
 }
   
 
@@ -141,90 +89,8 @@ void osl::PawnMaskState::setPieceAll(Player player){
 
 bool osl::PawnMaskState::isConsistent(bool showError) const
 {
-#if 1
-  if(!SimpleState::isConsistent(showError)) return false;
-#else
-  // board上の要素のconsistency
-  for (int y=1;y<=9;y++)
-  {
-    for (int x=9;x>=1;x--)
-    {
-      const Position pos=newPosition(x,y);
-      const Piece p0=getPieceOnBoard(pos);
-      if (isPiece(p0))
-      {
-	if (getPosition(p0)!=pos)
-	{
-	  if (showError) 
-	    std::cerr << "Position " << getPosition(p0) << "!=" << pos << std::endl;
-	  return false;
-	}
-	int num=getNum(p0);
-	if (!validNum(num) || !usedMask.isSet(num)){
-	  if (showError) std::cerr << "NotUsed, num=" << num << std::endl;
-	  return false;
-	}
-	Piece p1=getPieceOf(num);
-	if (p0!=p1){
-	  if (showError) std::cerr << "board[" << pos << "]!=" 
-				   << "piece[" << num << "]" << std::endl;
-	  return false;
-	}
-      }
-    }
-  }
-  // piecesのconsistency
-  for (int num0=0;num0<PIECE_SIZE;num0++)
-  {
-    if (isOnBoardNum(num0))
-    {
-      Piece p0=getPieceOf(num0);
-      Ptype ptype=getPtype(p0);
-      if (unpromote(ptype)!=numTable.getPtype(num0)){
-	if (showError) std::cerr << "ptype of piece[" << num0 << "]=" 
-				 << ptype << std::endl;
-	return false;
-      }
-      if (!isOnBoard(p0)){
-	if (showError) std::cerr << "mochigoma[" << num0 << "]=true" << std::endl;
-	return false;
-      }
-      Position pos=getPosition(p0);
-      if (!isOnBoard(pos)) {
-	if (showError) std::cerr << "position " << pos << " is not onboard" << std::endl;
-	return false;
-      }
-      Piece p1=getPieceAt(pos);
-      int num1=getNum(p1);
-      if (num0 !=num1){
-	if (showError) std::cerr << "pieces[" << num0 << "]=" << p0 << ",board[" << pos << "] is " << p1 << std::endl;
-	return false;
-      }
-    }
-    else
-    {
-      Piece p0=getPieceOf(num0);
-      Ptype ptype=getPtype(p0);
-      if (getNum(p0)!=num0){
-	if (showError) 
-	  std::cerr << "pieces[" << num0 << "="
-		    << p0 << std::endl;
-	return false;
-	  
-      }
-      if (ptype!=numTable.getPtype(num0)){
-	if (showError) std::cerr << "ptype of piece[" << num0 << "]=" 
-				 << ptype << std::endl;
-	return false;
-      }
-      if (getPosition(p0)!=OFFBOARD){
-	if (showError) std::cerr << p0 << " must be offboard" << std::endl;
-	return false;
-      }
-    }
-  }
-#endif
-  //      Player owner=getOwner(p0);
+  if(!SimpleState::isConsistent(showError)) 
+    return false;
   // pawnMask;
   {
     BitXmask pawnMask1[2];
@@ -251,48 +117,12 @@ bool osl::PawnMaskState::isConsistent(bool showError) const
       return false;
     }
   }
-  // blackMask;
   return true;
 }
 
-bool osl::PawnMaskState::isAlmostValidMove(Move move,bool showError) const
-{
-  if (showError)
-  {
-    const bool valid = 
-      osl::PawnMaskState::template isAlmostValidMove<true>(move);
-    if (! valid)
-      std::cerr << *this << " " << move << std::endl;
-    return valid;
-  }
-  else
-    return osl::PawnMaskState::template isAlmostValidMove<false>(move);
-}
-template <bool showError>
-bool osl::PawnMaskState::isAlmostValidMove(Move move) const
-{
-  assert(move);		// guard for MOVE_INVALID
-  assert(getTurn() == getPlayer(move));
-  return SimpleState::isAlmostValidMove<showError>(move);
-}
-bool osl::PawnMaskState::isValidMove(Move move,bool showError) const
-{
-  if (getTurn() != getPlayer(move)){
-    if (showError) std::cerr << "invalid player move : " << move << std::endl;
-    return false;
-  }
-  return SimpleState::isValidMove(move,showError);
-}
-
-bool osl::PawnMaskState::dump()
-{
-  return std::cerr << *this << "\n";
-}
-  
 bool osl::operator==(const PawnMaskState& st1,const PawnMaskState& st2){
   assert(st1.isConsistent(false));
   assert(st2.isConsistent(false));
-  if (st1.turn!=st2.turn) return false;
   if (st1.pawnMask[0]!=st2.pawnMask[0]) return false;
   if (st1.pawnMask[1]!=st2.pawnMask[1]) return false;
   for (int y=1;y<=9;y++)
@@ -307,7 +137,6 @@ bool osl::operator==(const PawnMaskState& st1,const PawnMaskState& st2){
 
 std::ostream& osl::operator<<(std::ostream& os,const PawnMaskState& state){
   os << static_cast<SimpleState>(state);
-  os << state.getTurn() << std::endl;
   return os;
 }
 

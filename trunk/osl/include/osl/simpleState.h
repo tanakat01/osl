@@ -52,7 +52,10 @@ namespace osl
      * 以前はonboard pieceのみ登録してあったが，やめる
      */
     CArray<Piece,PIECE_SIZE> pieces;
-    
+
+    /** 手番. 長期的には消すかもしれないが当分は必要 */
+    Player turn;
+
     friend class ApplyDoUndoSimpleMove<BLACK,SimpleState>;
     friend class ApplyDoUndoSimpleMove<WHITE,SimpleState>;
     friend class ApplyDoUndoCaptureMove<BLACK,SimpleState>;
@@ -152,7 +155,6 @@ namespace osl
 
     void setPiece(Player player,Position pos,Ptype ptype);
     void setPieceAll(Player player);
-    inline void changeTurn(){};
 
     /**
      * @param pos は isOnboardを満たす Position の12近傍(8近傍+桂馬の利き)
@@ -187,11 +189,35 @@ namespace osl
 		      & ptypeTable.getMaskLow(ptype));
     }
     
+    void setTurn(Player player){
+      turn=player;
+    }
+    Player getTurn() const{
+      return turn;
+    }
+    /**
+     * 手番を変更する
+     */
+    void changeTurn(){
+      osl::changeTurn(turn);
+    }
+
     // check
     bool isConsistent(bool showError=true) const;
+    /** エラー表示をするかどうかをtemplateパラメータにした高速化版 */
     template <bool showError>
     bool isAlmostValidMove(Move move) const;
+    /**
+     * 合法手かどうかを簡単に検査する．局面に依存するチェックのみ．
+     * ルール上指せない手である可能性がある場合は，isValidMove を用いる．
+     *
+     * 局面に依存する検査でも，玉の素抜きや王手を防いでいるか，
+     * 千日手，打歩詰かどうかは検査しない．
+     */
     bool isAlmostValidMove(Move move,bool showError=true) const;
+    /**
+     * 合法手かどうかを厳密に検査する．isAlmostValidMove の検査を含む．
+     */
     bool isValidMove(Move move,bool showError=true) const;
 
     /**
@@ -787,7 +813,9 @@ namespace osl
     Piece oldPiece;
     int num;
     prologue(s, from, to, promoteMask, oldPiece, num);
+    s.changeTurn();
     func(to);
+    s.changeTurn();
     epilogue(s, from, to, oldPiece, num);
   }
 
@@ -837,7 +865,9 @@ namespace osl
     Piece oldPiece;
     int num, numIndex, numLow;
     prologue(s, ptype, to, oldPiece, num, numIndex, numLow);
+    s.changeTurn();
     func(to);
+    s.changeTurn();
     epilogue(s, to, oldPiece, num, numIndex, numLow);
   }
 
@@ -897,7 +927,9 @@ namespace osl
     Ptype capturePtype;
     prologue(s, from, to, target, promoteMask,
 	     capturePtype, oldPiece, num0, num1, num1Index, num1Mask);
+    s.changeTurn();
     func(to);
+    s.changeTurn();
 
     epilogue(s, from, to, target, oldPiece, num0, num1, num1Index, num1Mask);
   }

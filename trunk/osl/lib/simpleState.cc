@@ -108,6 +108,7 @@ namespace osl
   }
 
   void SimpleState::init(){
+    turn=BLACK;
     for (int ipos=0;ipos<POSITION_SIZE;ipos++){
       setBoard(static_cast<Position>(ipos),PIECE_EDGE);
     }
@@ -280,13 +281,9 @@ namespace osl
 	}
       }
     }
-    // blackMask;
     return true;
   }
-  /**
-   * Killer move 等が合法手かどうか
-   * 王手は考えない
-   */
+
   bool SimpleState::isAlmostValidMove(Move move,bool showError) const
   {
     if (showError)
@@ -303,6 +300,7 @@ namespace osl
   bool SimpleState::isAlmostValidMove(Move move) const
   {
     assert(move);		// guard for MOVE_INVALID
+    assert(getTurn() == getPlayer(move));
 
     const Position from=getFrom(move);
     const Position to=getTo(move);
@@ -436,6 +434,10 @@ namespace osl
 
   bool SimpleState::isValidMove(Move move,bool showError) const
   {
+    if (getTurn() != getPlayer(move)){
+      if (showError) std::cerr << "invalid player move : " << move << std::endl;
+      return false;
+    }
     if (! isValidMoveByRule(move, showError))
       return false;
     return isAlmostValidMove(move,showError);
@@ -449,6 +451,8 @@ namespace osl
   bool operator==(const SimpleState& st1,const SimpleState& st2){
     assert(st1.isConsistent(false));
     assert(st2.isConsistent(false));
+    if (st1.turn!=st2.turn) 
+      return false;
     for (int y=1;y<=9;y++)
       for (int x=9;x>0;x--){
 	Piece p1=st1.getPieceAt(newPosition(x,y));
@@ -480,6 +484,7 @@ namespace osl
 	os << std::endl;
       }
     }
+    os << state.getTurn() << std::endl;
     return os;
   }
 
