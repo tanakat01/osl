@@ -47,7 +47,7 @@ namespace osl
     private:
       HashEffectState state;
       int threshold;
-      DualCheckmateSearcher<HashEffectState> checkmateSearcher;
+      DualCheckmateSearcher<HashEffectState> checkmate_searcher;
       MoveStack history;
       tester_t memory_tester;
       RealTime timer;
@@ -153,7 +153,7 @@ namespace osl
       bool testMove(const SearchMove& move, int& val, int& maxVal, int limit);
     public:
       const DualCheckmateSearcher<HashEffectState>&
-      getCheckmateSearcher() const { return checkmateSearcher; }
+      checkmateSearcher() const { return checkmate_searcher; }
     }; // class MTDF
   } // namespace search
   using search::MTDF;

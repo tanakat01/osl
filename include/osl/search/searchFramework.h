@@ -5,14 +5,10 @@
 
 #include "osl/search/realizationProbability.h"
 #include "osl/search/searchBase.h"
+#include "osl/search/searchState.h"
 #include "osl/search/searchWindow.h"
-#include "osl/search/killerMoveTable.h"
-#include "osl/search/recordStack.h"
-#include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/eval/evalTraits.h"
 #include "osl/eval/concept.h"
-#include "osl/state/hashEffectState.h"
-#include "osl/repetitionCounter.h"
 
 namespace osl
 {
@@ -51,51 +47,24 @@ namespace osl
 	     typename Recorder=NullRecorder, 
 	     typename Probabilities=RealizationProbability>
     class SearchFramework
-      : public SearchBase<Eval,MoveGenerator,Table,Recorder,Probabilities>
+      : public SearchBase<Eval,MoveGenerator,Table,Recorder,Probabilities>,
+	public SearchState
     {
       BOOST_CLASS_REQUIRE(Eval, osl::eval, Concept);
       typedef SearchBase<Eval,MoveGenerator,Table,Recorder,Probabilities> base_t;
     public:
       typedef Eval eval_t;
-      typedef HashEffectState state_t;
-      typedef HashEffectState hash_state_t;
-      typedef state_t::effect_state_t effect_state_t;
-    
       typedef MoveGenerator MoveGenerator_t; // 名前のつけ方どうする?
       typedef Probabilities Probabilities_t;
-      /** 再探索や，指手生成でより確率の高い手があったときに無視する範囲 */
-      static const int reSearchLimitMargin = 80;
     protected:
-      state_t state;
-      int rootDepth;
-      int rootLimit;
-      int curLimit;
-
-      typedef DualCheckmateSearcher<hash_state_t> checkmate_t;
-      checkmate_t& checkmateSearcher;
-      MoveStack& history;
-      PathEncoding path;
       eval_t eval;
-      KillerMoveTable killerMoves;
-      RepetitionCounter repetition_counter;
-      RecordStack record_stack;
     public:
-      int curDepth() const;
-      int getCurLimit() const { return curLimit; }
-    public:
-      explicit SearchFramework(const state_t& s, checkmate_t& checker,
+      explicit SearchFramework(const HashEffectState& s, checkmate_t& checker,
 			       MoveStack& moves, Table *t,
 			       const Recorder& r=Recorder());
       ~SearchFramework();
 
       bool abort(Move) const;
-      /**
-       * state のコピーを行う.
-       *
-       * this->state は探索終了後も保存されるが，探索中に exception が起こると
-       * 破壊されている
-       */
-      void setState(const state_t& s, SimpleHashRecord **parent_record=0);
     protected:
       /**
        * move を指した後の評価値を求める

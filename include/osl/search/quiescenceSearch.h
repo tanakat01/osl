@@ -79,7 +79,7 @@ namespace osl
       typedef SearchEvalBase<EvalT> base_t;
       State& state;
       SimpleHashTable& table;
-      Checkmate *checkmateSearcher;
+      Checkmate *checkmate_searcher;
       PathEncoding path;
       int root_depth;
       /**
@@ -104,13 +104,13 @@ namespace osl
       typedef container::MoveVector MoveVector;
     
       QuiescenceSearch(State& s, SimpleHashTable& t, Checkmate *c=0)
-	: state(s), table(t), checkmateSearcher(c), path(s.getTurn()),
+	: state(s), table(t), checkmate_searcher(c), path(s.getTurn()),
 	  root_depth(path.getDepth()), node_count(0)
       {
       }
       QuiescenceSearch(const PathEncoding& p,
 		       State& s, SimpleHashTable& t, Checkmate *c=0)
-	: state(s), table(t), checkmateSearcher(c), path(p),
+	: state(s), table(t), checkmate_searcher(c), path(p),
 	  root_depth(path.getDepth()), node_count(0)
       {
       }

@@ -114,10 +114,9 @@ namespace osl
 	if (limit < upper_limit)
 	  return;
 	if (best_move.validMove()
-	    && ((! this->best_move.moveLogProb().validMove())
-		|| (limit > upper_limit)
-		|| eval::betterThan(P, upper_bound, value)))
+	    && (! this->best_move.moveLogProb().validMove()))
 	{
+	  // best move はupper boundでは基本的には更新しない
 	  this->best_move= best_move;
 	}
 	upper_limit = limit;

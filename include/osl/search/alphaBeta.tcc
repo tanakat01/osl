@@ -59,8 +59,8 @@ computeBestMoveIteratively(int limit, const int step,
 	std::cerr << "selected " 
 		  << record::csa::show(search_move.getMove()) << "\n";
 #ifndef DONT_USE_CHECKMATE
-      base_t::recorder.checkmateStatus(base_t::checkmateSearcher.searcher(BLACK).getTotalNodeCount());
-      base_t::recorder.checkmateStatus(base_t::checkmateSearcher.searcher(WHITE).getTotalNodeCount());
+      base_t::recorder.checkmateStatus(base_t::checkmate_searcher.searcher(BLACK).getTotalNodeCount());
+      base_t::recorder.checkmateStatus(base_t::checkmate_searcher.searcher(WHITE).getTotalNodeCount());
 #endif
       if (base_t::recorder.currentNodeCount() *8 > node_limit)
       {
@@ -168,12 +168,12 @@ namespace osl
 	void operator()(Position /*lastTo*/)
 	{
 #ifndef NDEBUG
-	  const int curLimit = searcher->getCurLimit();
+	  const int cur_limit = searcher->curLimit();
 #endif
 	  SearchMove best_move;
 	  *result = (*searcher).template 
 	    alphaBetaSearchAfterMove<P>(moved, window, best_move);
-	  assert(curLimit == searcher->getCurLimit());
+	  assert(cur_limit == searcher->curLimit());
 	}
       };
     } // namespace search
@@ -188,10 +188,8 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
   assert(P == base_t::state.getTurn());
   assert(window.alpha() % 2 == 0);
   assert(window.beta() % 2 == 0);
-  base_t::rootDepth = history.size();
-  base_t::rootLimit = limit;
+  base_t::setRoot(limit);
   assert(base_t::curDepth() == 0);
-  base_t::curLimit = limit;
 
   // まずテーブルを牽く
   SimpleHashRecord *record = base_t::table->find(base_t::state.getHash());
@@ -221,7 +219,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
       {
 	// 相手から王手がかかっている
 	base_t::recorder.gotoCheckmateSearch(base_t::state, checkmate_node);
-	const bool lose = base_t::checkmateSearcher.template isLosingState<P>
+	const bool lose = base_t::checkmate_searcher.template isLosingState<P>
 	  (checkmate_node, base_t::state, path, record->oracle_age, history.lastMove());
 	base_t::recorder.backFromCheckmateSearch();
 	if (lose)
@@ -236,7 +234,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 	Move checkmateMove;
 	unsigned short oracle_age_dummy = 0;
 	base_t::recorder.gotoCheckmateSearch(base_t::state, checkmate_node);
-	const bool win = base_t::checkmateSearcher.
+	const bool win = base_t::checkmate_searcher.
 	  template isWinningState<P>
 	  (checkmate_node, base_t::state, path, checkmateMove,
 	   (record ? record->oracle_age : oracle_age_dummy));
@@ -259,7 +257,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 	PathEncoding threatmate_path(base_t::state.getTurn());
 	base_t::recorder.gotoCheckmateSearch(base_t::state, checkmate_node);
 	const bool threatmate 
-	  = base_t::checkmateSearcher.template isWinningState<PlayerTraits<P>::opponent>
+	  = base_t::checkmate_searcher.template isWinningState<PlayerTraits<P>::opponent>
 	  (checkmate_node, base_t::state, threatmate_path, threatmate_move,
 	   oracle_age_dummy);
 	base_t::recorder.backFromCheckmateSearch();
@@ -350,35 +348,33 @@ alphaBetaSearchAfterMove(const SearchMove& moved, AlphaBetaWindow w,
   assert(base_t::null_window.alpha() % 2);
   // null window search
   base_t::recorder.tryMove(moved.moveLogProb(),
-			   base_t::null_window.alpha(), base_t::curLimit);
-  base_t::curLimit -= moved.getLogProb();
-  assert(0 <= base_t::curLimit);
+			   base_t::null_window.alpha(), base_t::curLimit());
+  base_t::subLimit(moved.getLogProb());
 
   null_policy_t nullPolicy(this, base_t::nullWindow());
   int val = framework_t::template searchAllMoves<Turn,null_policy_t>
     (moved.record, nullPolicy, bestMove);
 
-  base_t::curLimit += moved.getLogProb();
+  base_t::addLimit(moved.getLogProb());
   base_t::recorder.recordValue(moved.moveLogProb(),
 			       val,eval::betterThan(P, val, w.alpha()),
-			       base_t::curLimit);
+			       base_t::curLimit());
 
   if (! eval::betterThan(P, val, w.alpha()))
     return val;
 
   // 最善手を更新したら再探索
-  base_t::recorder.retryMove(moved.moveLogProb(), w.alpha(), base_t::curLimit, 1);
-  base_t::curLimit -= Probabilities::reSearch;
-  assert(0 <= base_t::curLimit);
+  base_t::recorder.retryMove(moved.moveLogProb(), w.alpha(), base_t::curLimit(), 1);
+  base_t::subLimit(Probabilities::reSearch);
 
   ab_policy_t abPolicy(this, w.flipPlayer());
   val = framework_t::template searchAllMoves<Turn,ab_policy_t>
     (moved.record, abPolicy, bestMove);
 
-  base_t::curLimit += Probabilities::reSearch;
+  base_t::addLimit(Probabilities::reSearch);
   base_t::recorder.recordValue(moved.moveLogProb(), val, 
 			       eval::betterThan(P, val, w.alpha()),
-			       base_t::curLimit);
+			       base_t::curLimit());
   
   return val;
 }

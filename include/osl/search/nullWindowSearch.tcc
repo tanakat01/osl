@@ -40,10 +40,8 @@ nullWindowSearch(int threshold, const SearchMove& move, int limit)
   assert(! framework_t::isWinValue(WHITE, threshold));
 
   null_window = NullWindow(threshold);
-  framework_t::rootDepth = framework_t::history.size();
-  framework_t::rootLimit = limit;
+  framework_t::setRoot(limit);
   assert(framework_t::curDepth() == 0);
-  framework_t::curLimit = limit;
   int maxVal = framework_t::minusInfty(P);
   SearchMove bestMove;
   nullWindowSearch<P,false>(move, maxVal, bestMove);
@@ -129,11 +127,11 @@ namespace osl
 	void operator()(Position /*last_to*/)
 	{
 #ifndef NDEBUG
-	  const int curLimit = searcher->getCurLimit();
+	  const int cur_limit = searcher->curLimit();
 #endif
 	  *result = (*searcher).template 
 	    nullWindowSearchAfterMove<P,bestMoveExtension>(moved, maxVal);
-	  assert(curLimit == searcher->getCurLimit());
+	  assert(cur_limit == searcher->curLimit());
 	}
       };
     } // namespace search
@@ -175,18 +173,17 @@ normalSearch(const SearchMove& moved,
     normal_policy_t;
 
   framework_t::recorder.tryMove(moved.moveLogProb(),
-				null_window.alpha(),framework_t::curLimit);
-  framework_t::curLimit -= logprob;
-  assert(0 <= framework_t::curLimit);
+				null_window.alpha(),framework_t::curLimit());
+  framework_t::subLimit(logprob);
 
   normal_policy_t normalPolicy(this, nullWindow());
   const int val = framework_t::template searchAllMoves<Turn,normal_policy_t>
     (moved.record, normalPolicy, best_move);
 
-  framework_t::curLimit += logprob;
+  framework_t::addLimit(logprob);
   framework_t::recorder.recordValue(moved.moveLogProb(),
 				    val,eval::betterThan(P, val,baseVal),
-				    framework_t::curLimit);
+				    framework_t::curLimit());
   return val;
 }
 
@@ -198,7 +195,7 @@ nullWindowSearchAfterMove(const SearchMove& moved, int baseVal)
   assert(alt(P) == framework_t::state.getTurn());
   assert(P == moved.getMove().player());
   assert(eval::betterThan(P, null_window.alpha(), baseVal));
-  assert(moved.getLogProb() <= framework_t::curLimit);
+  assert(moved.getLogProb() <= framework_t::curLimit());
 
   const Player Turn = PlayerTraits<P>::opponent;
   typedef null_window::NullWindowSearchPolicy<NullWindowSearch,Turn,true>
@@ -217,7 +214,7 @@ nullWindowSearchAfterMove(const SearchMove& moved, int baseVal)
   // first extension
   // Â¿½ÅÈ¿Éü¿¼²½
   if (moved.getLogProb() 
-      > Probabilities::reSearch*4 + framework_t::reSearchLimitMargin) 
+      > Probabilities::reSearch*4 + framework_t::ReSearchLimitMargin) 
   {
     val = normalSearch<P>(moved, Probabilities::reSearch*4, baseVal, best_move);
     if (! eval::betterThan(P, val, baseVal))
@@ -227,7 +224,7 @@ nullWindowSearchAfterMove(const SearchMove& moved, int baseVal)
       return val;
   }
   if (moved.getLogProb() 
-      > Probabilities::reSearch*2 + framework_t::reSearchLimitMargin) 
+      > Probabilities::reSearch*2 + framework_t::ReSearchLimitMargin) 
   {
     val = normalSearch<P>(moved, Probabilities::reSearch*2, baseVal, best_move);
     if (! eval::betterThan(P, val, baseVal))
@@ -237,7 +234,7 @@ nullWindowSearchAfterMove(const SearchMove& moved, int baseVal)
       return val;
   }
   if (moved.getLogProb() 
-      > Probabilities::reSearch + framework_t::reSearchLimitMargin) 
+      > Probabilities::reSearch + framework_t::ReSearchLimitMargin) 
   {
     val = normalSearch<P>(moved, Probabilities::reSearch, baseVal, best_move);
   }
@@ -255,18 +252,17 @@ nullWindowSearchAfterMove(const SearchMove& moved, int baseVal)
     extend_policy_t extendPolicy(this, nullWindow());
 
     framework_t::recorder.retryMove(moved.moveLogProb(), null_window.alpha(),
-				    framework_t::curLimit,2);
+				    framework_t::curLimit(),2);
     const int log_prob = std::min(moved.getLogProb(), (int)Probabilities::reSearch);
-    framework_t::curLimit -= log_prob;
-    assert(0 <= framework_t::curLimit);
+    framework_t::subLimit(log_prob);
 
     val = framework_t::template searchAllMoves<Turn,extend_policy_t>
       (moved.record, extendPolicy, best_move);
 
-    framework_t::curLimit += log_prob;
+    framework_t::addLimit(log_prob);
     framework_t::recorder.recordValue(moved.moveLogProb(), val, 
 				      eval::betterThan(P, val,baseVal),
-				      framework_t::curLimit);
+				      framework_t::curLimit());
   }
 #endif
   return val;

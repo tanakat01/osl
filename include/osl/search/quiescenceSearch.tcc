@@ -336,7 +336,7 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
  
     state.changeTurn();
     path.pushMove(Move::PASS());
-    const bool lose = checkmateSearcher->template isWinningStateByOracle
+    const bool lose = checkmate_searcher->template isWinningStateByOracle
       <PlayerTraits<P>::opponent>
       (state, path, checkmate_move, record->oracle_age_castle_after_pass);
     path.popMove(Move::PASS());
@@ -448,7 +448,7 @@ searchMain(QuiescenceRecord *record,
     assert(record);
     // try simulation if record exists
     Move checkmate_move=Move::PASS();
-    const bool win = checkmateSearcher->template isWinningStateByOracle<P>
+    const bool win = checkmate_searcher->template isWinningStateByOracle<P>
       (state, path, checkmate_move, record->oracle_age_castle);
     if (win)
     {      
@@ -610,7 +610,7 @@ searchMain(QuiescenceRecord *record,
     Move checkmate_move=Move::PASS();
     unsigned short oracle_age_dummy = 0;
     const bool win_found 
-      = checkmateSearcher->template isWinningStateByOracleLastMove<P>
+      = checkmate_searcher->template isWinningStateByOracleLastMove<P>
       (state, path, checkmate_move, last_move, 
        (has_record ? record->oracle_age_lastmove : oracle_age_dummy));
     if (win_found)
@@ -827,7 +827,7 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
   {
     Move checkmate_move=Move::PASS();
     const bool win_found
-      = checkmateSearcher->template isWinningStateByOracleLastMove<P>
+      = checkmate_searcher->template isWinningStateByOracleLastMove<P>
       (state, path, checkmate_move, last_move);
     if (win_found)
       return base_t::winValue(P);
