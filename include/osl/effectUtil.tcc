@@ -85,11 +85,12 @@ void osl::EffectUtil::showEffect(const EffectState& state, Position target,
 
 namespace osl
 {
-  template <Direction Dir>
+  template <bool interestEmpty, Direction Dir>
   struct CheckEffectOfMove
   {
-    template <class Function>
-    static void checkShort(Player P, int mask, Position from, Function& f)
+    template <class State, class Function>
+    static void checkShort(Player P, const State& s, int mask, Position from, 
+			   Function& f)
     {
       BOOST_STATIC_ASSERT(! DirectionTraits<Dir>::isLong);
       if (! (mask & DirectionTraits<Dir>::mask))
@@ -100,7 +101,11 @@ namespace osl
 	: DirectionPlayerTraits<Dir,WHITE>::offset;
       const Position target = from+offset;
       if (isOnBoard(target))
-	f(target);
+      {
+	if (interestEmpty
+	    || isPiece(s.getPieceOnBoard(target)))
+	  f(target);
+      }
     }
     template <class State, class Function>
     static void checkLong(Player P, const State& s, int mask, Position from, 
@@ -118,7 +123,8 @@ namespace osl
       Piece toPiece = s.getPieceAt(toPos);
       while (isEmpty(toPiece))
       {
-	f(toPos);
+	if (interestEmpty)
+	  f(toPos);		
 	toPos = toPos+offset;
 	toPiece = s.getPieceAt(toPos);
       }
@@ -130,7 +136,7 @@ namespace osl
   };
 } // namespace osl
 
-template <class State, class Function>
+template <class State, class Function, bool interestEmpty>
 void osl::EffectUtil::
 forEachEffectOfMove(const State& state, Move move, Function& f)
 {
@@ -138,24 +144,24 @@ forEachEffectOfMove(const State& state, Move move, Function& f)
   const Player P = getPlayer(move);
   const Position from = getTo(move);
   const int mask = ptypeTable.getMoveMask(ptype);
-  CheckEffectOfMove<UL>::checkShort(P, mask, from, f);
-  CheckEffectOfMove<U>::checkShort(P, mask, from, f);
-  CheckEffectOfMove<UR>::checkShort(P, mask, from, f);
-  CheckEffectOfMove<L>::checkShort(P, mask, from, f);
-  CheckEffectOfMove<R>::checkShort(P, mask, from, f);
-  CheckEffectOfMove<DL>::checkShort(P, mask, from, f);
-  CheckEffectOfMove<D>::checkShort(P, mask, from, f);
-  CheckEffectOfMove<DR>::checkShort(P, mask, from, f);
-  CheckEffectOfMove<UUL>::checkShort(P, mask, from, f);
-  CheckEffectOfMove<UUR>::checkShort(P, mask, from, f);
-  CheckEffectOfMove<LONG_UL>::checkLong(P, state, mask, from, f);
-  CheckEffectOfMove<LONG_U>::checkLong(P, state, mask, from, f);
-  CheckEffectOfMove<LONG_UR>::checkLong(P, state, mask, from, f);
-  CheckEffectOfMove<LONG_L>::checkLong(P, state, mask, from, f);
-  CheckEffectOfMove<LONG_R>::checkLong(P, state, mask, from, f);
-  CheckEffectOfMove<LONG_DL>::checkLong(P, state, mask, from, f);
-  CheckEffectOfMove<LONG_D>::checkLong(P, state, mask, from, f);
-  CheckEffectOfMove<LONG_DR>::checkLong(P, state, mask, from, f);
+  CheckEffectOfMove<interestEmpty,UL>::checkShort(P, state, mask, from, f);
+  CheckEffectOfMove<interestEmpty,U>::checkShort(P, state, mask, from, f);
+  CheckEffectOfMove<interestEmpty,UR>::checkShort(P, state, mask, from, f);
+  CheckEffectOfMove<interestEmpty,L>::checkShort(P, state, mask, from, f);
+  CheckEffectOfMove<interestEmpty,R>::checkShort(P, state, mask, from, f);
+  CheckEffectOfMove<interestEmpty,DL>::checkShort(P, state, mask, from, f);
+  CheckEffectOfMove<interestEmpty,D>::checkShort(P, state, mask, from, f);
+  CheckEffectOfMove<interestEmpty,DR>::checkShort(P, state, mask, from, f);
+  CheckEffectOfMove<interestEmpty,UUL>::checkShort(P, state, mask, from, f);
+  CheckEffectOfMove<interestEmpty,UUR>::checkShort(P, state, mask, from, f);
+  CheckEffectOfMove<interestEmpty,LONG_UL>::checkLong(P, state, mask, from, f);
+  CheckEffectOfMove<interestEmpty,LONG_U>::checkLong(P, state, mask, from, f);
+  CheckEffectOfMove<interestEmpty,LONG_UR>::checkLong(P, state, mask, from, f);
+  CheckEffectOfMove<interestEmpty,LONG_L>::checkLong(P, state, mask, from, f);
+  CheckEffectOfMove<interestEmpty,LONG_R>::checkLong(P, state, mask, from, f);
+  CheckEffectOfMove<interestEmpty,LONG_DL>::checkLong(P, state, mask, from, f);
+  CheckEffectOfMove<interestEmpty,LONG_D>::checkLong(P, state, mask, from, f);
+  CheckEffectOfMove<interestEmpty,LONG_DR>::checkLong(P, state, mask, from, f);
 }
 
 

@@ -15,6 +15,7 @@
 class PieceEvalTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(PieceEvalTest);
+  CPPUNIT_TEST(testGetVal);
   CPPUNIT_TEST(testComputeDiffAfterMoveForRPBug030910);
   CPPUNIT_TEST(testComputeDiffAfterMoveForRP);
   CPPUNIT_TEST(testComputeDiffAfterTakeBack);
@@ -23,6 +24,7 @@ class PieceEvalTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testIsEvalValueConsistent);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testGetVal();
   void testComputeDiffAfterMoveForRP();
   void testComputeDiffAfterMoveForRPBug030910();
   void testComputeDiffAfterTakeBack();
@@ -35,6 +37,11 @@ CPPUNIT_TEST_SUITE_REGISTRATION(PieceEvalTest);
 
 using namespace osl;
 extern bool isShortTest;
+
+void PieceEvalTest::testGetVal()
+{
+  CPPUNIT_ASSERT_EQUAL(0, ptypeEvalTable.getVal(PTYPE_EMPTY));
+}
 
 void PieceEvalTest::testComputeDiffAfterMoveForRP()
 {

@@ -137,13 +137,6 @@ namespace osl
   };
   extern const PtypeEvalTable ptypeEvalTable;
 
-  /** P が PTYPE の駒を取った時の値 */
-  template <Ptype PTYPE> int captureVal(Player P)
-  {
-    // unpromote(PTYPE) を定数で求められれば即値に出来る
-    return ptypeEvalTable.getCaptureVal(newPtypeO(alt(P),PTYPE));
-  }
-
   /**
    * 駒の価値ベースの評価関数
    * 必ず偶数

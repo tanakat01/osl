@@ -9,6 +9,7 @@
 #include "osl/moveVector.h"
 #include "osl/moveLogProbVector.h"
 #include "osl/moveStack.h"
+#include "osl/effectUtil.h"
 #include "osl/category/ptypePtypeProbTable.h"
 #include <utility>
 
@@ -24,43 +25,19 @@ namespace osl
       static PtypePtypeProbTable probTable;
       static const char *getName() { return "AddEffect"; }
       static std::pair<bool,size_t> 
-      getIndexIf(const CategoryEnv& env, Move move, Ptype target, 
-		 int pieceValue)
-      {
-	const Player opponent = alt(env.state->getTurn());
-	for (int num=ptypeTable.getIndexMin(target);
-	     num<ptypeTable.getIndexLimit(target);
-	     ++num)
-	{
-	  const Piece p=env.state->getPieceOf(num);
-	  if (isPiece(p) 
-	      && isOnBoard(p) 
-	      && (getOwner(p)==opponent) 
-	      && env.state->hasEffectFromTo(getPtypeO(move),getTo(move),
-					    getPosition(p)))
-	  {
-	    const bool supported 
-	      = env.state->hasEffectBy(opponent, getPosition(p));
-	    const size_t index = 
-	      probTable.getIndex(target, supported, getPtype(move), pieceValue);
-	    return std::make_pair(true,index);
-	  }
-	}
-	return std::make_pair(false,0u);
-      }
-      static std::pair<bool,size_t> 
       getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
       {
-	static const Ptype ptypes[] = 
-	  {
-	    ROOK, BISHOP, GOLD, SILVER, KNIGHT, LANCE, PAWN,
-	  }; // KING は別のカテゴリ
-	for (size_t i=0; i<sizeof(ptypes)/sizeof(ptypes[0]); ++i)
+	const Player opponent = alt(env.state->getTurn());
+	const Piece highest = EffectUtil::mostValuableEffectOfMoveNotKing
+	  (opponent, *env.state, move);
+	if (highest != PIECE_EMPTY)
 	{
-	  const std::pair<bool,size_t> r 
-	    = getIndexIf(env, move, ptypes[i], pieceValue);
-	  if (r.first)
-	    return r;
+	  const bool supported 
+	    = env.state->hasEffectBy(opponent, getPosition(highest));
+	  const size_t index = 
+	    probTable.getIndex(unpromote(getPtype(highest)), supported, 
+			       getPtype(move), pieceValue);
+	    return std::make_pair(true,index);
 	}
 	return std::make_pair(false,0u);
       }

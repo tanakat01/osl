@@ -4,6 +4,7 @@
 #include "osl/category/categoryEnv.h"
 #include "osl/pieceEval.h"
 #include "osl/effectUtil.h"
+#include "osl/effectUtil.tcc"
 #include "osl/moveStack.h"
 
 namespace osl
@@ -19,80 +20,68 @@ DEF_CATEGORY_TABLE(PieceValueTable, AddEffectToLastEffect);
 struct osl::category::AddSupport::Test
 {
   const CategoryEnv::effect_state_t *state;
-  PtypeO ptypeo;
-  Position supportFrom;
-  int pieceValue;
-  bool *result;
-  size_t *index;
-  Test(const CategoryEnv::effect_state_t *s, Move m, 
-       int val, bool *r, size_t *i)
-    : state(s), ptypeo(getPtypeO(m)), supportFrom(getTo(m)), 
-      pieceValue(val), result(r), index(i)
+  Player turn;
+
+  Piece result;
+  bool supported;
+  int value;
+  Test(const CategoryEnv::effect_state_t *s, Player t)
+    : state(s), turn(t),
+      result(PIECE_EMPTY), supported(1), value(0)
   {
   }
-  void operator()(Piece p)
+  void operator()(Position pos)
   {
-    const Player opponent = alt(getOwner(p));
-    const Position target = getPosition(p);
-    if (state->hasEffectBy(opponent, target)
-	&& state->hasEffectFromTo(ptypeo, supportFrom, target))	// fixme: open attack
+    const Piece target = state->getPieceAt(pos);
+    assert(isPiece(target));
+    if ((getOwner(target) == turn)
+	&& state->hasEffectBy(alt(turn), pos))
     {
-      const bool supported = state->hasEffectBy(getOwner(p), target);
-      const Piece attacker 
-	= EffectUtil::cheapestPiece(opponent, *state, target);
-      *result = true;
-      *index = probTable.getIndex(getPtype(p), supported, getPtype(attacker),
-				 pieceValue);
+      update(pos, target);
+    }
+  }
+  /**
+   * 複数の駒に利きをつける場合の選択:
+   * - 自分の利きがない駒優先
+   * - 価値が高い駒優先
+   */
+  void update(Position pos, Piece target)
+  {
+    const bool supported = state->hasEffectBy(turn, pos);
+    if ((! this->supported) && supported)
+      return;
+    const int targetVal = ptypeEvalTable.getVal(getPtype(target));
+    if (((! supported) && this->supported)
+	|| (targetVal > value))
+    {
+      result = target;
+      this->supported = supported;
+      value = targetVal;
     }
   }
 };
 
-template std::pair<bool,size_t> osl::category::
-AddSupport::getIndexIfByPlayer<osl::BLACK>(const CategoryEnv&, Move, int);
-template std::pair<bool,size_t> osl::category::
-AddSupport::getIndexIfByPlayer<osl::WHITE>(const CategoryEnv&, Move, int);
-
 /**
  * move が，敵の利きのある味方の駒に利きをつける
+ * fixme: open attack による守りもなんとかしないと
  */
-template<osl::Player P>
-std::pair<bool,size_t> osl::category::
-AddSupport::getIndexIfByPlayer(const CategoryEnv& env, Move move, int pieceValue)
-{
-  bool match = false;
-  size_t index = 0;
-  Test t(env.state, move, pieceValue, &match, &index);
-  (*env.state).template forEachOnBoard<P,ROOK,Test>(t);
-  if (match)
-    return std::make_pair(true,index);
-  (*env.state).template forEachOnBoard<P,BISHOP,Test>(t);
-  if (match)
-    return std::make_pair(true,index);
-  (*env.state).template forEachOnBoard<P,GOLD,Test>(t);
-  if (match)
-    return std::make_pair(true,index);
-  (*env.state).template forEachOnBoard<P,SILVER,Test>(t);
-  if (match)
-    return std::make_pair(true,index);
-  (*env.state).template forEachOnBoard<P,KNIGHT,Test>(t);
-  if (match)
-    return std::make_pair(true,index);
-  (*env.state).template forEachOnBoard<P,LANCE,Test>(t);
-  if (match)
-    return std::make_pair(true,index);
-  (*env.state).template forEachOnBoard<P,PAWN,Test>(t);
-  if (match)
-    return std::make_pair(true,index);
-  return std::make_pair(false,0u);
-}
-
 std::pair<bool,size_t> osl::category::
 AddSupport::getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
 {
-  if (getPlayer(move) == BLACK)
-    return getIndexIfByPlayer<BLACK>(env, move, pieceValue);
-  else
-    return getIndexIfByPlayer<WHITE>(env, move, pieceValue);
+  const Player turn = getPlayer(move);
+  assert(env.state->getTurn() == turn);
+  Test selector(env.state, turn);
+  EffectUtil::forEachEffectPieceOfMove(*env.state, move, selector);
+  if (! isPiece(selector.result))
+    return std::make_pair(false,0u);
+    
+  const Piece attacker 
+    = EffectUtil::cheapestPiece(alt(turn), *env.state, 
+				getPosition(selector.result));
+  const size_t index
+    = probTable.getIndex(getPtype(selector.result), selector.supported, 
+			 getPtype(attacker), pieceValue);
+  return std::make_pair(true,index);
 }
 
 struct osl::category::AddEffectToLastEffect::CheckEffect
@@ -131,41 +120,70 @@ isInCategory(const CategoryEnv& env, Move move)
   return result;
 }
 
+struct osl::category::AntiPromotion::Test
+{
+  const CategoryEnv::effect_state_t& state;
+  const Player opponent;
+  bool result;
+
+  Test(const CategoryEnv::effect_state_t& s, Player o)
+    : state(s), opponent(o), result(false)
+  {
+  }
+  void operator()(Position focus)
+  {
+    // focus への成りを防ぐ
+    if (! canPromotePosition(opponent, focus))
+      return;
+      
+    if ((state.getPieceOnBoard(focus) == PIECE_EMPTY)
+	&& (! state.hasEffectBy(alt(opponent), focus)))
+    {
+      const Piece promoter = 
+	EffectUtil::promotablePiece(opponent, state, focus); 
+      if (isPiece(promoter))
+      {
+	assert(canPromote(getPtype(promoter)));
+	result = true;
+      }
+    }
+  }
+};
+
 bool osl::category::AntiPromotion::
 isInCategory(const CategoryEnv& env, Move move)
 {
   const Player opponent = alt(env.state->getTurn());
-  for (int x=1; x<9; ++x)
+  int ymin, ymax;
+  if (opponent == BLACK)
   {
-    int ymin, ymax;
+    ymin = 1;
+    ymax = 4;
+  }
+  else 
+  {
+    ymin = 7;
+    ymax = 10;
+  }
+  const Ptype ptype = unpromote(getPtype(move));
+  const Position to = getTo(move);
+  if ((ptype != BISHOP) && (ptype != ROOK))
+  {
+    const int toY = getY(to);
     if (opponent == BLACK)
     {
-      ymin = 1;
-      ymax = 4;
+      if (toY > ymax)		// 5-9
+	return false;
     }
-    else 
+    else
     {
-      ymin = 7;
-      ymax = 9;
-    }
-    for (int y=ymin; y<ymax; ++y)
-    {
-      const Position focus = newPosition(x, y);	// ここへの成りを防ぐ
-      assert(canPromotePosition(opponent, focus));
-      
-      if ((env.state->getPieceOnBoard(focus) == PIECE_EMPTY)
-	  && (! env.state->hasEffectBy(alt(opponent), focus)))
-      {
-	const Piece promoter = 
-	  EffectUtil::promotablePiece(opponent, *env.state, focus); 
-	if (isPiece(promoter) 
-	    && canPromote(getPtype(promoter))
-	    && env.state->hasEffectFromTo(getPtypeO(move), getTo(move),
-					  focus))
-	return true;
-      }
+      if (toY < ymin-1)		// 1-5
+	return false;
     }
   }
+
+  Test checker(*env.state, opponent);
+  EffectUtil::forEachEffectPositionOfMove(*env.state, move, checker);
   return false;
 };
 

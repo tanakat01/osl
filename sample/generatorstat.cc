@@ -248,7 +248,7 @@ void testFile(const char *filename)
 
       MoveLogProbSet allMoves;
       CategoryListUtil::gatherAllMoves<StandardMoveGenerator>(env, allMoves);
-      for (MoveLogProbSet::iterator p=allMoves.begin(); 
+      for (MoveLogProbSet::const_iterator p=allMoves.begin(); 
 	   p!=allMoves.end(); ++p)
       {
 	totalAllProbHistogram.add(p->getLogProb());
