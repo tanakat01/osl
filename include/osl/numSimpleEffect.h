@@ -80,8 +80,8 @@ namespace osl {
     NumSimpleEffectTable<State> effects;
     friend bool operator==<>(const EffectState& st1,
 			     const EffectState& st2);
-  public:
     typedef EffectState<State,NumSimpleEffectTable<State> > state_t;
+  public:
     typedef typename State::TrailPtr TrailPtr;
     TrailPtr getPtr() const{return getPtr();}
     void unwind(TrailPtr ptr){ unwind(ptr); }

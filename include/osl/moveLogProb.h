@@ -11,7 +11,10 @@ namespace osl
     int logProb;
   public:
     MoveLogProb(Move m,int l) :move(m),logProb(l){}
-    MoveLogProb() : logProb(0) {}
+    MoveLogProb() : move(MOVE_INVALID), logProb(0) {}
+
+    void setLogProb(int l)  { logProb=l; }
+
     Move getMove()const{ return move; }
     int getLogProb()const{ return logProb; }
     bool validMove() const { return logProb > 0; }
