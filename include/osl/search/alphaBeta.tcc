@@ -230,7 +230,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move, int limit)
 	base_t::recorder.backFromCheckmateSearch();
 	if (lose)
 	{
-	  best_move = MoveLogProb(Move::INVALID(),102);
+	  best_move = MoveLogProb(Move::INVALID(),100);
 	  base_t::recordLoseByCheckmate(P, record);
 	  return base_t::winByCheckmate(alt(P));
 	}
@@ -246,7 +246,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move, int limit)
 	base_t::recorder.backFromCheckmateSearch();
 	if (win)
 	{
-	  best_move = MoveLogProb(checkmateMove,103);
+	  best_move = MoveLogProb(checkmateMove,100);
 	  base_t::recordWinByCheckmate(P, record, checkmateMove);
 	  return base_t::winByCheckmate(P);
 	}

@@ -11,10 +11,10 @@ namespace osl
     {
       enum {
 	DefaultProb = 500,
-	ReSearch    = 105,
+	ReSearch    = 100,
 	KillerMove  = 200,
-	TableMove   = 106,
-	NullMove    = 201,
+	TableMove   = 100,
+	NullMove    = 200,
       };
     };
 

@@ -59,7 +59,7 @@ void MtdfTest::testConstruct()
 
   SimpleHashTable nullTable(0,0,verbose());
   Mtdf::checkmate_t checkmate;
-  Mtdf mtdfSearcher(eState,checkmate,nullTable,recorder);
+  Mtdf mtdf_searcher(eState,checkmate,nullTable,recorder);
 }
 
 void MtdfTest::testMoveLogProb()
@@ -84,13 +84,13 @@ void MtdfTest::testProblems(SearchRecorder& recorder,
     HashEffectState eState((CsaString(problems[i].state).getInitialState()));
     SimpleHashTable nullTable(0,0,verbose());
     Mtdf::checkmate_t checkmate;
-    Mtdf mtdfSearcher(eState, checkmate, nullTable, recorder);
+    Mtdf mtdf_searcher(eState, checkmate, nullTable, recorder);
 
     recorder.stream() << "\nfile " << i << " limit " << depth << "\n";
     recorder.stream() << eState;
-    mtdfSearcher.setInitialGuess();
+    mtdf_searcher.setInitialGuess();
 
-    const Move bestMove = mtdfSearcher.computeBestMove(depth);
+    const Move bestMove = mtdf_searcher.computeBestMove(depth);
     CPPUNIT_ASSERT(problems[i].acceptable(bestMove));
   }
 }
