@@ -311,7 +311,7 @@ namespace osl
       mask_t mask0=onBoardMask.getMask(0);
       NumBitmapEffect effect=getEffect(p);
       mask0&=effect.getMask(0);
-      if (mask0!=0)
+      if (mask0.any())
       {
 	return getPieceOf(mask0.bsf());
       }
@@ -475,16 +475,16 @@ namespace osl
 #elif OSL_WORDSIZE == 32
       mask_t mask0=pieceMask.getMask(0);
       mask_t mask1=pieceMask.getMask(1);
-      if (mask0!=0)
+      if (mask0.any())
       {
-	if (mask1!=0)
+	if (mask1.any())
 	  return true;
 	int num=mask0.bsf();
 	if (mask0 == PieceMask::numToMask(num))
 	  attackerPiece=getPieceOf(num);
 	return true;
       }
-      else if (mask1!=0)
+      else if (mask1.any())
       {
 	int num=mask1.bsf();
 	if (mask1==PieceMask::numToMask(num))

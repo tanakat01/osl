@@ -628,7 +628,7 @@ namespace osl
       numIndex=Ptype_Table.getIndex(ptype);
       const mask_t ownMochigoma=
 	s.standMask(P).getMask(numIndex) & Ptype_Table.getMaskLow(ptype);
-      assert(ownMochigoma!=0 || (s.dump(), 0));
+      assert(ownMochigoma.any() || (s.dump(), 0));
       numLow=ownMochigoma.bsf();
       num=numLow|(numIndex<<5);
 #endif
