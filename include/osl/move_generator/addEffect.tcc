@@ -29,7 +29,7 @@ namespace osl
 	while (targetMask!=0)
 	{
 	  int n=bsf(targetMask);
-	  targetMask&= ~(1<<n);
+	  targetMask&= (targetMask-1);
 	  Direction dir=static_cast<Direction>(n);
 	  Position to=target-directionTable.template getOffset<P>(dir);
 	  if (!isPromote || 
@@ -45,7 +45,7 @@ namespace osl
 	while (targetMask!=0)
 	{
 	  int n=bsf(targetMask);
-	  targetMask&= ~(1<<n);
+	  targetMask&= (targetMask-1);
 	  Direction dir=static_cast<Direction>(n);
 	  Position to=target-directionTable.template getOffset<P>(dir);
 	  /** 
@@ -64,7 +64,7 @@ namespace osl
 	while (targetMask!=0)
 	{
 	  int n=bsf(targetMask);
-	  targetMask&= ~(1<<n);
+	  targetMask&= (targetMask-1);
 	  Direction dir=static_cast<Direction>(n);
 	  Position to=target-directionTable.template getOffset<P>(dir);
 	  /** 
@@ -160,7 +160,7 @@ namespace osl
 	      while (targetMask!=0)
 	      {
 		int n=bsf(targetMask);
-		targetMask&= ~(1<<n);
+		targetMask&= (targetMask-1);
 		Offset offset=addEffectTable.getOffsetLong<P>(T,from,target,n&15);
 		Position mid=target+makeBlackOffset<P>(offset);
 		/** 中間地点が範囲外のこともある */
@@ -183,7 +183,7 @@ namespace osl
 	      while (targetMask!=0)
 	      {
 		int n=bsf(targetMask);
-		targetMask&= ~(1<<n);
+		targetMask&= (targetMask-1);
 		Offset offset=addEffectTable.getOffsetPBISHOP<P>(from,target,n&15);
 		Position mid=target+makeBlackOffset<P>(offset);
 		/** */
@@ -217,7 +217,7 @@ namespace osl
 	      while (targetMask!=0)
 	      {
 		int n=bsf(targetMask);
-		targetMask&= ~(1<<n);
+		targetMask&= (targetMask-1);
 		Offset offset=addEffectTable.getOffsetPROOK<P>(from,target,n&15);
 		Position mid=target+makeBlackOffset<P>(offset);
 		/** */
@@ -257,7 +257,7 @@ namespace osl
 	while (targetMask!=0)
 	{
 	  int n=bsf(targetMask);
-	  targetMask&= ~(1<<n);
+	  targetMask&= (targetMask-1);
 	  Direction dir=static_cast<Direction>(n&15);
 	  Offset offset=directionTable.template getOffset<P>(dir);
 	  Position to=target-offset;

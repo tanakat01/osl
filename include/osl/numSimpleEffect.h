@@ -609,7 +609,7 @@ namespace osl
     typedef NumSimpleEffect<BaseState> state_t;
     template <typename F>
     static void doUndoDropMove(state_t& s, 
-			       Position to, Ptype ptype,F func);
+			       Position to, Ptype ptype,F& func);
     static 
     void prologue(state_t& s, Position to, Ptype ptype,
 		  Piece& oldPiece, int& num, PtypeO& ptypeO, 
@@ -654,7 +654,7 @@ namespace osl
   template <typename F>
   void ApplyDoUndoDropMove<P,NumSimpleEffect<BaseState> >::
   doUndoDropMove(state_t& s, 
-		 Position to, Ptype ptype,F func)
+		 Position to, Ptype ptype,F& func)
   {
     Piece oldPiece;
     PtypeO ptypeO;
@@ -685,7 +685,7 @@ namespace osl
     typedef NumSimpleEffect<BaseState> state_t;
     template <typename F>
     static void doUndoCaptureMove(state_t& s, Position from,Position to, 
-				  Piece target, int promoteMask,F func);
+				  Piece target, int promoteMask,F& func);
     static
     void prologue(state_t& s, Position from, Position to, Piece target, 
 		  int promoteMask,
@@ -743,7 +743,7 @@ namespace osl
   template <typename F>
   void ApplyDoUndoCaptureMove<P,NumSimpleEffect<BaseState> >::
   doUndoCaptureMove(state_t& s, Position from,Position to, Piece target, 
-		    int promoteMask,F func)
+		    int promoteMask,F& func)
   {
     Piece oldPiece;
     PtypeO oldPtypeO, capturePtypeO, newPtypeO;

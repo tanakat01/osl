@@ -55,7 +55,7 @@ namespace osl{
     void setPlayer(Player p) 
     { 
       assert((elements[0]&static_cast<int_t>(1))==static_cast<int_t>(0));
-      elements[0]=playerToIndex(p);
+      elements[0]|=playerToIndex(p);
     }
     bool isPlayerOfTurn(Player p) const
     {

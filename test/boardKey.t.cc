@@ -2,6 +2,7 @@
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+#include <iostream>
 
 using namespace osl;
 
@@ -226,27 +227,33 @@ void BoardKeyTest::testRandom()
 template<class T>
 static void testPlayerBoard(){
   T key1;
+  typedef typename T::int_t int_t;
   for(int i=0;i<100;i++){
     key1.setRandom();
     {
       T key2(key1);
       key2.setPlayer(BLACK);
-      CPPUNIT_ASSERT_EQUAL(key1[0], key2[0] & (~0x1));
+#if 0
+      CPPUNIT_ASSERT_EQUAL(key1[0], (key2[0] & (~(int_t)0x1)));
+#else
+      CPPUNIT_ASSERT(key1[0]==(key2[0] & (~(int_t)0x1)) ||
+		     (std::cerr << key1[0] << "," << key2[0] << std::endl,0));
+#endif
       CPPUNIT_ASSERT(key2.isPlayerOfTurn(BLACK));
       CPPUNIT_ASSERT(!key2.isPlayerOfTurn(WHITE));
       key2.changeTurn();
-      CPPUNIT_ASSERT_EQUAL(key1[0], key2[0] & (~0x1));
+      CPPUNIT_ASSERT_EQUAL(key1[0], key2[0] & (~(int_t)0x1));
       CPPUNIT_ASSERT(!key2.isPlayerOfTurn(BLACK));
       CPPUNIT_ASSERT(key2.isPlayerOfTurn(WHITE));
     }
     {
       T key2(key1);
       key2.setPlayer(WHITE);
-      CPPUNIT_ASSERT_EQUAL(key1[0], key2[0] & (~0x1));
+      CPPUNIT_ASSERT_EQUAL(key1[0], key2[0] & (~(int_t)0x1));
       CPPUNIT_ASSERT(!key2.isPlayerOfTurn(BLACK));
       CPPUNIT_ASSERT(key2.isPlayerOfTurn(WHITE));
       key2.changeTurn();
-      CPPUNIT_ASSERT_EQUAL(key1[0], key2[0] & (~0x1));
+      CPPUNIT_ASSERT_EQUAL(key1[0], key2[0] & (~(int_t)0x1));
       CPPUNIT_ASSERT(key2.isPlayerOfTurn(BLACK));
       CPPUNIT_ASSERT(!key2.isPlayerOfTurn(WHITE));
     }

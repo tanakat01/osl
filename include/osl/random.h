@@ -4,9 +4,11 @@ namespace osl
 {
   unsigned int random();
   template<typename T>
-  struct Random{
-    static T getVal(){
-      return static_cast<T>(random());
+  struct Random;
+  template<>
+  struct Random<unsigned int>{
+    static unsigned int getVal(){
+      return random();
     }
   };
   template<>

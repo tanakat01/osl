@@ -236,7 +236,6 @@ int main(int argc,char **argv){
   clock_stop("total", moveCount+1);
   std::cerr << "maxLevel=" << maxLevel << ",moveCount=" << moveCount 
 	    << std::endl;
-
 }
 // ;;; Local Variables:
 // ;;; mode:c++

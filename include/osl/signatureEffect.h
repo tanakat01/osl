@@ -86,7 +86,7 @@ namespace osl
     typedef SignatureEffect<BaseState> state_t;
     template <typename F>
     static void doUndoDropMove(state_t& s, 
-			       Position to, Ptype ptype,F func){
+			       Position to, Ptype ptype,F& func){
       /* signature¤Îset */
       PtypeO ptypeO=newPtypeO(P,ptype);
       s.setSignature(to,moveSignatureTable.getSignature(ptypeO));
@@ -104,7 +104,7 @@ namespace osl
     typedef SignatureEffect<BaseState> state_t;
     template <typename F>
     static void doUndoCaptureMove(state_t& s,
-				  Position from,Position to, Piece p1, int promoteMask,F func){
+				  Position from,Position to, Piece p1, int promoteMask,F& func){
       /* signature¤Îset */
       Piece oldPiece=s.getPieceAt(from);
       PtypeO ptypeO=getPtypeO(promoteWithMask(oldPiece,promoteMask));
