@@ -62,6 +62,11 @@ inline PtypeO getPtypeO(Move move){
   return static_cast<PtypeO>(static_cast<int>(move)>>24);
 }
 
+inline PtypeO getOldPtypeO(Move move){
+  return static_cast<PtypeO>((static_cast<int>(move)>>24)+((static_cast<int>(move)>>(19-3))&8));
+}
+
+
 inline Ptype getCapturePtype(Move move){
   return static_cast<Ptype>((static_cast<int>(move)>>20)&0xf);
 }
