@@ -31,7 +31,11 @@ namespace osl
     iterator begin() { return &elements[0]; }
     iterator end() { return &elements[0]+index; }
 
-    void push_back(const T& e) { elements[index++] = e; }
+    void push_back(const T& e)
+    {
+      assert(index < Capacity);
+      elements[index++] = e;
+    }
     void pop_back() { --index; }
     void clear() { index = 0; }
 
