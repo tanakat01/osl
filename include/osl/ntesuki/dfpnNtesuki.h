@@ -255,11 +255,8 @@ if (!(assertion))\
 	  /* Quick Hack : sum が (普通の手で)saturate したときには
 	   * PROOF_LIMIT だと問題
 	   */
-	  if (min_proof != 0 && sum_disproof >= ProofDisproof::DISPROOF_LIMIT)
-	  {
-	    std::cerr << "sum disproof saturated\n";
-	    //sum_disproof = DISPROOF_LIMIT - 1;
-	  }
+	  ntesuki_assert((min_proof != 0)  ^
+			 (sum_disproof >= ProofDisproof::DISPROOF_LIMIT));
 
 	  if ((proofLimit <= min_proof) ||
 	      (disproofLimit <= sum_disproof))
@@ -352,6 +349,7 @@ if (!(assertion))\
 	if (((*record)[passLeft].proof() >= proofLimit)
 	    || ((*record)[passLeft].disproof() >= disproofLimit))
 	{
+	  result = (*record)[passLeft];
 	  ntesuki_assert (record->isVisited());
 	  return;
 	}
@@ -571,11 +569,8 @@ if (!(assertion))\
 	    /* Quick Hack : sum が (普通の手で)saturate したときには
 	     * PROOF_LIMIT だと問題
 	     */
-	    if (min_disproof != 0 && sum_proof >= ProofDisproof::PROOF_LIMIT)
-	    {
-	      std::cerr << "sum proof saturated\n";
-	      //sum_proof = PROOF_LIMIT - 1;
-	    }
+	    ntesuki_assert((min_disproof != 0)  ^
+			   (sum_proof >= ProofDisproof::PROOF_LIMIT));
 
 	    if (curDisproof < disproofChild)
 	    {

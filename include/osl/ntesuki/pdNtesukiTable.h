@@ -6,6 +6,7 @@
 #include "osl/pathEncoding.h"
 #include "osl/hash/hashKey.h"
 #include "osl/stl/hash_map.h"
+#include "osl/stl/slist.h"
 #include <boost/scoped_ptr.hpp>
 #include <stdexcept>
 
@@ -39,11 +40,11 @@ namespace osl
     class PdNtesukiTable
     {
     public:
-      typedef hash_map<Position, PdNtesukiRecord> RecordList;
+      typedef std::pair<Position, PdNtesukiRecord> RecordListEntry;
+      typedef slist<RecordListEntry> RecordList;
     private:
       typedef hash_map<HashKey, RecordList> ntesuki_hash_map;
 
-#if 0
       struct CompareEntryAndPosition
       {
 	Position position;
@@ -57,14 +58,13 @@ namespace osl
 	  return entry.first == position;
 	}
       };
-#endif
 
     public:
       class Table : public ntesuki_hash_map
       {
       public:
-	unsigned int capacity, numCacheHit, numRecordAfterFull;
-	Table(unsigned int c) : ntesuki_hash_map(c), capacity(c), 
+	unsigned int capacity, numEntry, numCacheHit, numRecordAfterFull;
+	Table(unsigned int c) : ntesuki_hash_map(c), capacity(c), numEntry(0), 
 				numCacheHit(0), numRecordAfterFull(0)
 	{
 	}
@@ -83,23 +83,25 @@ namespace osl
 	PdNtesukiRecord *allocate(const HashKey& key, Position last_to)
 	{
 	  //last_to = Position::STAND();
-	  const size_t currentSize = size();
 
-	  if (currentSize < capacity)
+	  if (numEntry < capacity)
 	  {
 	    RecordList *record_list = &(ntesuki_hash_map::operator[](key));
-	    const size_t list_size = record_list->size();
-	    PdNtesukiRecord *record = &(record_list->operator[](last_to));
 
-	    if (currentSize == size())
+	    for (RecordList::iterator p = record_list->begin();
+		 p != record_list->end(); ++p)
 	    {
-	      if (list_size == record_list->size())
+	      if (last_to == p->first)
 	      {
 		++numCacheHit;
+		return &(p->second);
 	      }
 	    }
 
-	    return record;
+	    ++numEntry;
+	    record_list->push_front(RecordListEntry(last_to,
+						    PdNtesukiRecord()));
+	    return &(record_list->front().second);
 	  }
 
 	  // サイズを増やさないように探す
@@ -147,14 +149,14 @@ namespace osl
 	    return 0;
 	  }
 
-	  RecordList::iterator rit = hit->second.find(last_to);
-	  if (hit->second.end() == rit)
+	  for (RecordList::iterator p = hit->second.begin();
+	       p != hit->second.end(); ++p)
 	  {
-	    return 0;
+	    ++numCacheHit;
+	    if (last_to == p->first)
+	      return &(p->second);
 	  }
-
-	  ++numCacheHit;
-	  return &(rit->second);
+	  return 0;
 	}
       };
 
@@ -228,7 +230,7 @@ namespace osl
 
       unsigned int size() const
       {
-	return table->size();
+	return table->numEntry;//not size()
       }
 
       unsigned int capacity() const
