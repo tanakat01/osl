@@ -87,6 +87,8 @@ mt%Test: mt%Test.o $(OSL_LIB_DIR)/libosl.a testOne.o mtdfdebug.o
 %Test: %Test.o $(OSL_LIB_DIR)/libosl.a testOne.o
 	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< $(LDFLAGS) $(LOADLIBES) 
 # make binary forcibly adding -O0 flags so that gdb can well trace the program
+mt%Test.gdb: mt%Test.o $(OSL_LIB_DIR)/libosl.a mtdfdebug.cc
+	$(CXX) $(CXXFLAGS) -o $@ -O0 testOne.cc mtdfdebug.cc $< $(LDFLAGS) $(LOADLIBES) 
 %Test.gdb: %Test.cc %Test.o $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(CXXFLAGS) -o $@ -O0 testOne.cc $< $(LDFLAGS) $(LOADLIBES) 
 
