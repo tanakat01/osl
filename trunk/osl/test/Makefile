@@ -41,7 +41,10 @@ CXXFLAGS =  $(PROF) $(INCLUDES)
 
 all : testAll
 
-OBJS = testAll.o generateAllMovesTest.o boardTest.o ptypeTest.o playerTest.o pieceTest.o generateAddEffectMovesTest.o stateTest.o recordTest.o csaTest.o directionTest.o effectTest.o rpMoveGenTest.o hashTest.o evalTest.o mtdfTest.o generateEscapeMovesTest.o
+OBJS = testAll.o generateAllMovesTest.o boardTest.o ptypeTest.o playerTest.o pieceTest.o \
+	generateAddEffectMovesTest.o stateTest.o recordTest.o csaTest.o directionTest.o \
+	effectTest.o rpMoveGenTest.o hashTest.o evalTest.o mtdfTest.o generateEscapeMovesTest.o \
+	mtdfRecorderTest.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
@@ -59,7 +62,7 @@ GXX=g++
 %Test: %Test.o
 	$(CXX) $(CXXFLAGS) -o $@ testOne.cc $< $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
 # make binary forcibly adding -O0 flags so that gdb can well trace the program
-%Test.gdb: %Test.cc
+%Test.gdb: %Test.cc %Test.o
 	$(CXX) $(CXXFLAGS) -o $@ -O0 testOne.cc $< $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
 
 -include $(patsubst %.cc,.deps/%.d,$(SRCS))

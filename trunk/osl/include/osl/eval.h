@@ -1,51 +1,12 @@
 #ifndef _EVAL_H
 #define _EVAL_H
-#include "osl/player.h"
+#include "osl/evalTraits.h"
 #include "osl/ptype.h"
 #include "osl/state.h"
 #include "osl/effect.h"
 #include "osl/hash.h"
 #include <iostream>
 namespace osl{
-  template<Player P>
-  struct EvalTraits;
-
-  template<>
-  struct EvalTraits<BLACK>{
-    static const int delta=1;
-  };
-
-  template<>
-  struct EvalTraits<WHITE>{
-    static const int delta=-1;
-  };
-
-  template<Player P>
-  static inline bool betterThan(int v1,int v2);
-
-  template<>
-  static inline bool betterThan<BLACK>(int v1,int v2){
-    return v1>v2;
-  }
-
-  template<>
-  static inline bool betterThan<WHITE>(int v1,int v2){
-    return v1<v2;
-  }
-
-  template<Player P>
-  static inline int betterBy(int v1,int v2);
-    
-  template<>
-  static inline int betterBy<BLACK>(int v1,int v2){
-    return std::max(v1,v2);
-  }
-
-  template<>
-  static inline int betterBy<WHITE>(int v1,int v2){
-    return std::min(v1,v2);
-  }
-  
   template<Ptype T>
   struct PtypeEvalTraits;
   

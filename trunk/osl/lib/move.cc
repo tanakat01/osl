@@ -22,18 +22,20 @@ std::ostream& operator<<(std::ostream& os,const Move move){
   return os;
 }
 
+#if 0
 std::ostream& operator<<(std::ostream& os,const std::vector<Move>& moves){
   os << "Moves(\n  ";
   copy(moves.begin(),moves.end(),std::ostream_iterator<Move>(os,"\n  "));
   return os << ")" << std::endl;
 }
+#endif
 
-  std::ostream& csaShow(std::ostream& os,const Move move){
-    os << getPlayer(move);
-    csaShow(os,getFrom(move));
-    csaShow(os,getTo(move));
-    csaShow(os,getPtype(move));
-    return os;
-  }
+std::ostream& csaShow(std::ostream& os,const Move move){
+  os << getPlayer(move);
+  csaShow(os,getFrom(move));
+  csaShow(os,getTo(move));
+  csaShow(os,getPtype(move));
+  return os;
+}
 
 } //namespace osl

@@ -1,0 +1,53 @@
+/* evalTraits.h
+ */
+#ifndef _EVAL_TRAITS_H
+#define _EVAL_TRAITS_H
+
+#include "osl/player.h"
+#include <algorithm>
+namespace osl{
+  template<Player P>
+  struct EvalTraits;
+
+  template<>
+  struct EvalTraits<BLACK>{
+    static const int delta=1;
+  };
+
+  template<>
+  struct EvalTraits<WHITE>{
+    static const int delta=-1;
+  };
+
+  template<Player P>
+  static inline bool betterThan(int v1,int v2);
+
+  template<>
+  static inline bool betterThan<BLACK>(int v1,int v2){
+    return v1>v2;
+  }
+
+  template<>
+  static inline bool betterThan<WHITE>(int v1,int v2){
+    return v1<v2;
+  }
+
+  template<Player P>
+  static inline int betterBy(int v1,int v2);
+    
+  template<>
+  static inline int betterBy<BLACK>(int v1,int v2){
+    return std::max(v1,v2);
+  }
+
+  template<>
+  static inline int betterBy<WHITE>(int v1,int v2){
+    return std::min(v1,v2);
+  }
+} // namespace osl
+
+#endif /* _EVAL_TRAITS_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
