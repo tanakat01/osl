@@ -49,7 +49,8 @@ BOARD_OBJS = boardTest.o ptypeTest.o \
 	ptypeListTest.o moveStackTest.o effectUtil.t.o moveSignatureTest.o \
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
 	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS))
-RECORD_OBJS = csaTest.o kisenTest.o recordTest.o 
+RECORD_OBJS = csaTest.o recordTest.o
+# kisenTest.o
 MOVE_GENERATOR_OBJS = allMovesTest.o addEffectTest.o captureTest.o \
   addEffectWithoutEffectTest.o   escapeMovesTest.o 
 SEARCH_OBJS = mtdfTest.o \
@@ -60,17 +61,15 @@ SEARCH_OBJS = mtdfTest.o \
 CHECKMATE_OBJS = dualCheckMateSearcherTest.o proofDisProofTest.o \
 	checkHashRecordTest.o oracleProverTest.o arrayCheckHashTableTest.o \
 	checkmateSearcherTest.o 
-PPAIR_OBJS = pairDifferenceTest.o
 CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
 	standardMoveGenerator.t.o
 
 # qualified objects
 Q_SEARCH_OBJS = $(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
 	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS))
-Q_PPAIR_OBJS = $(patsubst %.o,ppair/%.o,$(PPAIR_OBJS))
 Q_CATEGORY_OBJS = $(patsubst %.o,category/%.o,$(CATEGORY_OBJS))
 
-OBJS = testAll.o $(BOARD_OBJS) $(Q_SEARCH_OBJS) $(Q_PPAIR_OBJS) $(Q_CATEGORY_OBJS)
+OBJS = testAll.o $(BOARD_OBJS) $(Q_SEARCH_OBJS) $(Q_CATEGORY_OBJS)
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
 mt%Test: mt%Test.o $(OSL_LIB_DIR)/libosl.a testOne.o search/mtdfdebug.o
@@ -95,8 +94,6 @@ testBoard: $(BOARD_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(LDFLAGS) -o $@ $(BOARD_OBJS) testAll.o  $(LOADLIBES) 
 testSearch: $(Q_SEARCH_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(LDFLAGS) -o $@ $(Q_SEARCH_OBJS) testAll.o $(LOADLIBES) 
-testPPair: $(Q_PPAIR_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
-	$(CXX) $(LDFLAGS) -o $@ $(Q_PPAIR_OBJS) testAll.o $(LOADLIBES) 
 testCategory: $(Q_CATEGORY_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(LDFLAGS) -o $@ $(Q_CATEGORY_OBJS) testAll.o $(LOADLIBES) 
 

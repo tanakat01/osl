@@ -16,7 +16,7 @@ osl::category::ProbTable<IndexMax>::
 ProbTable(const char *oslHome, const char *name)
 {
   std::string path(oslHome);
-  path += "/nodist/data/category/";
+  path += "/data/category/";
   path += name;
   path += ".txt";
   init(path.c_str());
