@@ -454,7 +454,7 @@ checkmate_done:
   {
     MoveLogProbVector moves;
     const int limit = std::min((int)Probabilities_t::NullMove, curLimit());
-    moves.push_back(MoveLogProb(Move::PASS(), limit));
+    moves.push_back(MoveLogProb(Move::PASS(P), limit));
     const bool try_next 
       = examineMoves<P,Policy,false>
       ("pass", moves, policy, best_move, max_val, record->moves());

@@ -83,7 +83,7 @@ visitQuiescence(const HashKey& key, int id,
   
   if (from) 
   {
-    assert(! move.isPass());
+    assert(move.isNormal());
     writer->showArc(from, record, MoveLogProb(move,id), false);
   }
   writer->showNodeQuiescence(key.turn(), record, 0, LogWriter::NORMAL);
@@ -102,7 +102,7 @@ visitQuiescence(const HashKey& key, int id,
 void osl::search::analyzer::DotAnalyzerAll::
 analyzeQuiescence(const HashKey& root) const
 {
-  visitQuiescence(root, 0, 0, Move::PASS());
+  visitQuiescence(root, 0, 0, Move::INVALID());
 }
 
 void osl::search::analyzer::DotAnalyzerAll::

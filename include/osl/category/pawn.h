@@ -32,7 +32,7 @@ namespace osl
       static void generate(const CategoryEnv& env, MoveVector& moves)
       {
 	const Move last_move=env.history->lastMove();
-	if (last_move.isPass())
+	if (! last_move.isNormal())
 	  return;
 	if (last_move.capturePtype() != PAWN)
 	  return;
@@ -190,7 +190,7 @@ namespace osl
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
 	const Move last_move=env.history->lastMove();
-	if (last_move.isPass()) 
+	if (! last_move.isNormal()) 
 	  return false;
 	const Player P = move.player();
 	return move.isDrop()
@@ -204,7 +204,7 @@ namespace osl
       static void generate(const CategoryEnv& env, MoveVector& out)
       {
 	const Move last_move=env.history->lastMove();
-	if (last_move.isPass()) 
+	if (! last_move.isNormal()) 
 	  return;
 	const Player P = env.state->getTurn();
 	const Position to = last_move.from();
@@ -234,7 +234,7 @@ namespace osl
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
 	const Move last_move=env.history->lastMove();
-	if (last_move.isPass()) 
+	if (! last_move.isNormal()) 
 	  return false;
 	const Player P = move.player();
 	if (move.isDrop()
@@ -251,7 +251,7 @@ namespace osl
       static void generate(const CategoryEnv& env, MoveVector& out)
       {
 	const Move last_move=env.history->lastMove();
-	if (last_move.isPass()) 
+	if (! last_move.isNormal()) 
 	  return;
 	const Player P = env.state->getTurn();
 	if (last_move.ptype() == PAWN)

@@ -30,12 +30,12 @@ namespace osl
       }
       /** 
        * oracle に基づき詰められるかどうかを判定する
-       * @param bestMove 詰む場合に詰ます手で上書きする
+       * @param best_move 詰む場合に詰ます手で上書きする
        */
       template <Player Attacker>
       bool proofWin(State& state, const PathEncoding& path,
 		    ProofOracleAttack<Attacker> oracle, 
-		    Move& bestMove);
+		    Move& best_move);
       /** 
        * oracle に基づき詰んでいるかどうかを判定する
        * @param state に alt(Attacker) に対して王手がかかっていること
@@ -43,7 +43,7 @@ namespace osl
       template <Player Attacker>
       bool proofLose(State& state, const PathEncoding& path,
 		     ProofOracleDefense<Attacker> oracle,
-		     Move lastMove=Move::PASS());
+		     Move last_move=Move::INVALID());
       // private:
       template <Player P>
       void attack(CheckHashRecord *record, ProofOracleAttack<P> oracle);
@@ -52,9 +52,9 @@ namespace osl
 
       // テスト兼template instantiation 用途
       bool proofWin(State& state, const PathEncoding& path,
-		    const CheckHashRecord *oracle, Move& bestMove);
+		    const CheckHashRecord *oracle, Move& best_move);
       bool proofLose(State& state, const PathEncoding& path,
-		     const CheckHashRecord *oracle, Move lastMove);
+		     const CheckHashRecord *oracle, Move last_move);
     };
 
   } // namespace checkmate

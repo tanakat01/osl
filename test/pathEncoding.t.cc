@@ -31,12 +31,12 @@ void PathEncodingTest::testPass()
 {
   PathEncoding b(BLACK);
   PathEncoding b2 = b;
-  b2.pushMove(Move::PASS());
+  b2.pushMove(Move::PASS(BLACK));
   CPPUNIT_ASSERT(b != b2);
 
   PathEncoding w(WHITE);
   PathEncoding w2 = w;
-  w2.pushMove(Move::PASS());
+  w2.pushMove(Move::PASS(WHITE));
   CPPUNIT_ASSERT(w != w2);
 }
 

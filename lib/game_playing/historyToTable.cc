@@ -56,7 +56,7 @@ HistoryToTable::adjustTable(const GameState& state, SimpleHashTable& table,
   // 千日手は新しい局面優先
   HashKeyStack history = state.hashHistory(); // copy
   MoveStack move_history = state.moveHistory();
-  move_history.push(Move::PASS());
+  move_history.push(Move::INVALID());
   assert(move_history.size() == history.size());
 
   HashKeyStack reverse_history;

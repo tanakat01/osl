@@ -113,7 +113,7 @@ bool osl::category::AddEffectToLastEffect::
 isInCategory(const CategoryEnv& env, Move move)
 {
   const Move last_move=env.history->lastMove();
-  if (last_move.isPass()) 
+  if (! last_move.isNormal()) 
     return false;
   const Position lastTo = last_move.to();
   if (lastTo==move.to())

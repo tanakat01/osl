@@ -488,12 +488,13 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
     }
   }
   
-  if (oracle.best_move.isPass())
+  if (oracle.best_move.isInvalid())
   {
     // TODO: この分岐は事前にとれそうな気がする
     CheckmateRecorder::setLeaveReason("empty defense oracle");
     return;
   }
+  assert(! oracle.best_move.isPass());
   Move escape_move = oracle.best_move;
   check_assert(escape_move.player() == alt(P));
   assert(escape_move.isValid());

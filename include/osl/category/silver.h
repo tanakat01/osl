@@ -73,7 +73,7 @@ namespace osl
 
       static bool isEffective(const CategoryEnv& env)
       {
-	return ! env.history->lastMove().isPass();
+	return env.history->lastMove().isNormal();
       }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
@@ -81,7 +81,7 @@ namespace osl
 	  return false;
 	const Player P = move.player();
 	const Move last_move=env.history->lastMove();
-	assert(! last_move.isPass());
+	assert(last_move.isNormal());
 	const Position to = move.to();
 	return (last_move.to() == Board_Table.nextPosition(P, to, U))
 	  && SilverHeadOfKnight::isInCategory(env, move);
@@ -91,7 +91,7 @@ namespace osl
 	if (! isEffective(env))
 	  return;
 	const Move last_move=env.history->lastMove();
-	assert(! last_move.isPass());
+	assert(last_move.isNormal());
 	if (last_move.ptype() != KNIGHT)
 	  return;
 	const Player P = env.state->getTurn();

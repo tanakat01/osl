@@ -361,10 +361,11 @@ namespace osl
 	    }
 	    
 	    //パスをする
+	    const Move pass = Move::PASS(state.getTurn());
 	    state.changeTurn();
-	    path.pushMove(Move::PASS());
+	    path.pushMove(pass);
 	    attack<PlayerTraits<P>::opponent>(depthLeft, passLeft - 1, Position::STAND());
-	    path.popMove(Move::PASS());
+	    path.popMove(pass);
 	    state.changeTurn();
 	    (*record)[passLeft] = result;
 	    return;

@@ -39,7 +39,7 @@ void AlphaBetaPlayerTest::testResign()
   const GameState gs(state);
   PlainAlphaBetaPlayer player;
   const Move best_move = player.selectBestMove(gs, seconds);
-  CPPUNIT_ASSERT_EQUAL(Move::PASS(), best_move);
+  CPPUNIT_ASSERT_EQUAL(Move::INVALID(), best_move);
 }
 
 void AlphaBetaPlayerTest::testWin()

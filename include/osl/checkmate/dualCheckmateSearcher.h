@@ -165,7 +165,7 @@ namespace osl
 					  unsigned short& oracle_age)
       {
 	assert(state.getTurn() == P);
-	if (last_move.isPass() || last_move.isDrop())
+	if ((! last_move.isNormal()) || last_move.isDrop())
 	  return false;
 
 	const PieceStand black_stand = state.getHash().blackStand();
@@ -192,7 +192,7 @@ namespace osl
       template <Player P>
       bool isWinningState(int node_limit, State& state, const PathEncoding& path,
 			  Move& best_move, unsigned short& castle_oracle_age,
-			  Move last_move=Move::PASS())
+			  Move last_move=Move::INVALID())
       {
 	assert(state.getTurn() == P);
 	assert(path.getTurn() == P);
@@ -221,7 +221,7 @@ namespace osl
 	    = get(P).searcher.getTable().find(state.getHash());
 	  assert(record);
 	  get(P).oracles.addProofOracle(state, record);
-	  if ((! last_move.isPass()) && (! last_move.isDrop()))
+	  if (last_move.isNormal() && (! last_move.isDrop()))
 	  {
 	    get(P).oracles_last_move.addOracle(state, last_move, record);
 	  }
@@ -249,9 +249,9 @@ namespace osl
       }
       bool isWinningStateSlow(int node_limit, State& state, const PathEncoding& path,
 			      Move& best_move, unsigned short& castle_oracle_age,
-			      Move last_move=Move::PASS());
+			      Move last_move=Move::INVALID());
       bool isWinningStateSlow(int node_limit, State& state, const PathEncoding& path,
-			      Move& best_move, Move last_move=Move::PASS())
+			      Move& best_move, Move last_move=Move::INVALID())
       {
 	unsigned short dummy_age;
 	return isWinningStateSlow(node_limit, state, path, best_move, 
@@ -266,7 +266,7 @@ namespace osl
       template <Player P>
       bool isLosingState(int node_limit, State& state, const PathEncoding& path,
 			 unsigned short& castle_oracle_age,
-			 Move last_move=Move::PASS())
+			 Move last_move=Move::INVALID())
       {
 	assert(state.getTurn() == P);
 	assert(path.getTurn() == P);
@@ -306,10 +306,10 @@ namespace osl
       bool isLosingStateSlow(int node_limit, State& state, 
 			     const PathEncoding& path, 
 			     unsigned short& castle_oracle_age,
-			     Move last_move=Move::PASS());
+			     Move last_move=Move::INVALID());
       bool isLosingStateSlow(int node_limit, State& state, 
 			     const PathEncoding& path, 
-			     Move last_move=Move::PASS())
+			     Move last_move=Move::INVALID())
       {
 	unsigned short dummy_age;
 	return isLosingStateSlow(node_limit, state, path, dummy_age, last_move);

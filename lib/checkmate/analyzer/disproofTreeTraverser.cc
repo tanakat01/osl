@@ -20,7 +20,7 @@ DisproofTreeTraverser::~DisproofTreeTraverser()
 }
 
 void osl::checkmate::analyzer::
-DisproofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
+DisproofTreeTraverser::orNode(Move last_move, const CheckHashRecord *record,
 			      const HashKey& key, const PathEncoding& path)
 {
   if (! visited.insert(record).second)
@@ -60,7 +60,7 @@ DisproofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
   const bool loopToStackFound = findLoopToStack(record->twins);
   if ((! record->proofDisproof().isCheckmateFail())
       && (! loopFound) && (! loopToStackFound)
-      && (! record->proofDisproof().isPawnDropFoul(lastMove)))
+      && (! record->proofDisproof().isPawnDropFoul(last_move)))
     throw CorruptCheckTable(record, "! isCheckmateFail in disproof");
 
   // 指手がない時は信用

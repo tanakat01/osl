@@ -89,8 +89,7 @@ namespace osl
       /** 打歩詰めなら真 */
       bool isPawnDropFoul(Move move) const
       {
-	assert(! move.isInvalid());
-	return (pdp == NoEscape().pdp) && (! move.isPass()) && move.isDrop() 
+	return (pdp == NoEscape().pdp) && move.isNormal() && move.isDrop() 
 	  && (move.ptype()==PAWN);
       }
       bool isLoopDetection() const { return pdp == LoopDetection().pdp; }

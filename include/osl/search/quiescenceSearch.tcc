@@ -332,14 +332,14 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
   if (has_record)
   {
     // try simulation if record exists
-    Move checkmate_move=Move::PASS();
+    Move checkmate_move=Move::INVALID();
  
     state.changeTurn();
-    path.pushMove(Move::PASS());
+    path.pushMove(Move::PASS(P));
     const bool lose = checkmate_searcher->template isWinningStateByOracle
       <PlayerTraits<P>::opponent>
       (state, path, checkmate_move, record->oracle_age_castle_after_pass);
-    path.popMove(Move::PASS());
+    path.popMove(Move::PASS(P));
     state.changeTurn();
  
     if (lose)
@@ -447,7 +447,7 @@ searchMain(QuiescenceRecord *record,
 #ifndef DONT_USE_CHECKMATE
     assert(record);
     // try simulation if record exists
-    Move checkmate_move=Move::PASS();
+    Move checkmate_move=Move::INVALID();
     const bool win = checkmate_searcher->template isWinningStateByOracle<P>
       (state, path, checkmate_move, record->oracle_age_castle);
     if (win)
@@ -540,11 +540,9 @@ searchMain(QuiescenceRecord *record,
   Piece last_capture_piece = Piece::EMPTY();
   if (has_record)
   {
-    if (! record->bestMove().isPass())
+    if (record->bestMove().isNormal())
     {
-      if (! state.template isAlmostValidMove<false>(record->bestMove()))
-	throw hash::HashCollision();
-      
+      assert(state.template isAlmostValidMove<false>(record->bestMove()));
       assert(moves.empty());
       moves.push_back(record->bestMove());
       if (examineMoves<P,has_record,false,UNKNOWN>
@@ -607,7 +605,7 @@ searchMain(QuiescenceRecord *record,
 #ifndef DONT_USE_CHECKMATE
   // しょうがないので詰将棋 (シミュレーションのみ) を呼ぶ
   {
-    Move checkmate_move=Move::PASS();
+    Move checkmate_move=Move::INVALID();
     unsigned short oracle_age_dummy = 0;
     const bool win_found 
       = checkmate_searcher->template isWinningStateByOracleLastMove<P>
@@ -825,7 +823,7 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
 #if 0
   // しょうがないので詰将棋 (シミュレーションのみ) を呼ぶ
   {
-    Move checkmate_move=Move::PASS();
+    Move checkmate_move=Move::INVALID();
     const bool win_found
       = checkmate_searcher->template isWinningStateByOracleLastMove<P>
       (state, path, checkmate_move, last_move);
@@ -860,7 +858,7 @@ staticValueWithThreat(eval_t ev, int alpha)
   
   assert(state.getTurn() == P);
   state.changeTurn();
-  path.pushMove(Move::PASS());
+  path.pushMove(Move::PASS(P));
 
   assert(! EffectUtil::isKingInCheck(O, state));
 
@@ -898,7 +896,7 @@ staticValueWithThreat(eval_t ev, int alpha)
   if (generateAndExamineTakeBack2<O,PAWN>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
 finish:
-  path.popMove(Move::PASS());
+  path.popMove(Move::PASS(P));
   state.changeTurn();
 
   const int result1 = (static_value - (static_value - threat1)/FirstThreat);

@@ -54,7 +54,7 @@ void DualCheckmateSearcherTest::testDistance()
   DualCheckmateSearcher<HashEffectState> checker(limit);
   if (! isShortTest)
     checker.setVerbose();
-  Move checkMove = Move::PASS();
+  Move checkMove = Move::INVALID();
   const int distance = 3;
   const PathEncoding path(BLACK, distance);
   unsigned short oracle_age = 0;
@@ -122,7 +122,7 @@ void DualCheckmateSearcherTest::testCheck()
   {
     DualCheckmateSearcher<HashEffectState> checker(limit);
     checker.setVerbose(!isShortTest);
-    Move checkmateMove = Move::PASS();
+    Move checkmateMove = Move::INVALID();
     const PathEncoding path(WHITE);
     // 3 手詰なのですぐに詰めてほしいところ
     const bool win = checker.isWinningState<WHITE>
@@ -194,7 +194,7 @@ void DualCheckmateSearcherTest::testInfty()
   const PathEncoding path(WHITE);
   DualCheckmateSearcher<HashEffectState> checker(limit);
   checker.setVerbose(!isShortTest);
-  Move checkmateMove = Move::PASS();
+  Move checkmateMove = Move::INVALID();
   unsigned short oracle_age = 0;
   const bool win = checker.isWinningState<WHITE>
     (400, hState, path, checkmateMove, oracle_age);

@@ -39,7 +39,7 @@ void MtdfPlayerTest::testResign()
   const GameState gs(state);
   PlainMtdfPlayer player;
   const Move best_move = player.selectBestMove(gs, seconds);
-  CPPUNIT_ASSERT_EQUAL(Move::PASS(), best_move);
+  CPPUNIT_ASSERT_EQUAL(Move::INVALID(), best_move);
 }
 
 void MtdfPlayerTest::testWin()

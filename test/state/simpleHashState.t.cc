@@ -31,7 +31,7 @@ class SimpleHashStateTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testDiff);
   CPPUNIT_TEST(testHashUniqueness);
   CPPUNIT_TEST(testDoUndoMove);
-  CPPUNIT_TEST(testMoveInvalid);
+  CPPUNIT_TEST(testMovePass);
   CPPUNIT_TEST_SUITE_END();
  public:
   void testIsPlayerOfTurn();
@@ -39,7 +39,7 @@ class SimpleHashStateTest : public CppUnit::TestFixture
   void testDiff();
   void testHashUniqueness();
   void testDoUndoMove();
-  void testMoveInvalid();
+  void testMovePass();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(SimpleHashStateTest);
@@ -227,15 +227,14 @@ void SimpleHashStateTest::testDoUndoMove(){
   }
 }
 
-void SimpleHashStateTest::testMoveInvalid(){
-  SimpleHashState hState((SimpleState(HIRATE)));
+void SimpleHashStateTest::testMovePass(){
+  SimpleHashState state((SimpleState(HIRATE)));
 
-  hState.changeTurn();
-
-  HashKey moveInvalidKey = hState.getHash().newHashWithMove(Move::PASS());
-  hState.changeTurn();
-  HashKey changeTurnKey = hState.getHash();
-  CPPUNIT_ASSERT_EQUAL(moveInvalidKey, changeTurnKey);
+  const Player turn = state.getTurn();
+  const HashKey after_pass = state.getHash().newHashWithMove(Move::PASS(turn));
+  state.changeTurn();
+  const HashKey change_turn = state.getHash();
+  CPPUNIT_ASSERT_EQUAL(after_pass, change_turn);
 }
 
 // ;;; Local Variables:

@@ -89,13 +89,13 @@ namespace osl
 
     template<Player P,class State,class Action>
     void Escape<P,State,Action>::
-    generateKingEscape(const State& state,Move lastMove,Action& action){
+    generateKingEscape(const State& state,Move last_move,Action& action){
       Piece kingPiece=state.getPieceOf(KingTraits<P>::index);
       Piece attackerPiece;
 #ifndef NDEBUG
       const bool isAttacked=
 #endif
-	state.template lastMoveIsCheck<P>(lastMove,attackerPiece);
+	state.template lastMoveIsCheck<P>(last_move,attackerPiece);
       assert(isAttacked); // 相手からの利きがないのに呼ぶな
       generateMovesBy<KING>(state,kingPiece,attackerPiece,action);
     }

@@ -107,7 +107,7 @@ void ProofPiecesTest::testAttack()
 			  "+\n").getInitialState());
   DualCheckmateSearcher<HashEffectState> checker(limit);
   checker.setVerbose(!isShortTest);
-  Move check_move = Move::PASS();
+  Move check_move = Move::INVALID();
   const PathEncoding path(BLACK);
   unsigned short oracle_age = 0;
   const bool win = checker.isWinningState<BLACK>

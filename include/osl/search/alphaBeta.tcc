@@ -161,7 +161,7 @@ namespace osl
 	DoUndoAlphaBeta(AlphaBeta *s, const SearchMove& md, AlphaBetaWindow w)
 	  : searcher(s), moved(md), window(w)
 	{
-	  assert(md.getMove().isPass() || P == md.getMove().player());
+	  assert(P == md.getMove().player());
 	}
 	void setResultAddress(int *result)
 	{
@@ -300,7 +300,7 @@ alphaBetaSearch(const SearchMove& move,
   // 引数のbaseVal は，low fail の場合でもそれらしい最善手を求めるために必要
   assert(w.alpha() % 2 == 0);
   assert(w.beta() % 2 == 0);
-  assert(move.getMove().isPass() || P == move.getMove().player());
+  assert(P == move.getMove().player());
   assert(P == base_t::state.getTurn());
   // std::cerr << P << " " << w.beta() << " " << w.alpha() << "\n";
   assert(eval::betterThan(P, w.beta(), w.alpha()));
@@ -337,7 +337,7 @@ alphaBetaSearchAfterMove(const SearchMove& moved, AlphaBetaWindow w,
   assert(w.alpha() % 2 == 0);
   assert(w.beta() % 2 == 0);
   assert(alt(P) == base_t::state.getTurn());
-  assert(moved.getMove().isPass() || (P == moved.getMove().player()));
+  assert(P == moved.getMove().player());
   assert(eval::betterThan(P, w.beta(), w.alpha()));
 
   const Player Turn = PlayerTraits<P>::opponent;

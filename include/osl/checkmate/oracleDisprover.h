@@ -44,7 +44,7 @@ namespace osl
       template <Player Attacker>
       bool proofEscape(State& state, const PathEncoding& path,
 		       DisproofOracleDefense<Attacker> oracle,
-		       Move& bestMove, Move lastMove=Move::PASS());
+		       Move& best_move, Move last_move=Move::INVALID());
       // private:
       template <Player P>
       void attack(CheckHashRecord *record, DisproofOracleAttack<P> oracle);
@@ -56,7 +56,7 @@ namespace osl
 			    const CheckHashRecord *oracle, const PathEncoding&);
       bool proofEscape(State& state, const PathEncoding& path,
 		       CheckHashRecord *oracle, const PathEncoding&,
-		       Move&, Move lastMove=Move::PASS());
+		       Move&, Move last_move=Move::INVALID());
     private:
       template <Player P>
       void confirmNoEscape(CheckHashRecord *record);

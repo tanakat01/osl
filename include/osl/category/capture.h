@@ -40,14 +40,14 @@ namespace osl
       static const char *getName() { return "ContinueCapture"; }
       static bool isEffective(const CategoryEnv& env)
       {
-	return ! env.history->lastMove(2).isPass();
+	return env.history->lastMove(2).isNormal();
       }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
 	if (! isEffective(env))
 	  return false;
 	const Move last_last_move=env.history->lastMove(2);
-	assert(! last_last_move.isPass());
+	assert(last_last_move.isNormal());
 	return (move.from() == last_last_move.to()) 
 	  && (move.capturePtype() != PTYPE_EMPTY);
       }
