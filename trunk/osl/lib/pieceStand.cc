@@ -4,6 +4,7 @@ OSL_TRACE;
 /* pieceStand.cc
  */
 #include "osl/pieceStand.h"
+#include "osl/simpleState.h"
 #include <boost/static_assert.hpp>
 #include <iostream>
 
@@ -28,6 +29,16 @@ namespace osl
   }};
   
   const unsigned int PieceStand::carryMask;
+}
+
+osl::PieceStand::
+PieceStand(Player pl, const SimpleState& state)
+{
+  for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+  {
+    const Ptype ptype = PieceStand::order[i];
+    add(ptype, state.countPieceStand(pl, ptype));
+  }
 }
 
 bool osl::PieceStand::
