@@ -23,11 +23,12 @@ void kisenTest::testConsistent(){
   KisenFile kisenFile(filename);
   extern bool isShortTest;
   const size_t count=isShortTest ? (size_t)100u : std::min((size_t)10000u, kisenFile.size());
-  for(size_t i=0;i<count;i++){
-    if(i==172518) continue;
+  for (size_t i=0;i<count;i++) {
+    if (i==172518) 
+      continue;
     SimpleState state=kisenFile.getInitialState();
     vector<Move> moves=kisenFile.getMoves(i);
-    for(size_t j=0;j<moves.size();j++){
+    for (size_t j=0;j<moves.size();j++) {
       ApplyMoveOfTurn::doMove(state, moves[j]);
       CPPUNIT_ASSERT(state.isConsistent(true));
     }
