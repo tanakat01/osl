@@ -154,7 +154,7 @@ void PtypeTest::testPromoteUnpromote(){
 }
 static void checkTable(Ptype ptype){
   std::cout << ptype << ",Index=" << Ptype_Table.getIndex(ptype) 
-	    << ",maskLow=" << (mask_int_t)Ptype_Table.getMaskLow(ptype) 
+	    << ",maskLow=" << Ptype_Table.getMaskLow(ptype).value() 
 	    << ",moveMask=" << std::setbase(16) 
 	    << Ptype_Table.getMoveMask(ptype) 
 	    << std::setbase(10) << std::endl;
@@ -189,8 +189,8 @@ void PtypeTest::testTable(){
   CPPUNIT_ASSERT_EQUAL( PtypeFuns<PAWN>::indexMask,0x3ffffuLL);
   CPPUNIT_ASSERT_EQUAL( PtypeFuns<ROOK>::indexMask,0xc000000000uLL);
 #endif
-  CPPUNIT_ASSERT_EQUAL( (mask_int_t)Ptype_Table.getMaskLow(PAWN),0x3ffffuLL);
-  CPPUNIT_ASSERT_EQUAL( (mask_int_t)Ptype_Table.getMaskLow(ROOK),0xc000000000uLL);
+  CPPUNIT_ASSERT_EQUAL(Ptype_Table.getMaskLow(PAWN),mask_t::makeDirect(0x3ffffuLL));
+  CPPUNIT_ASSERT_EQUAL(Ptype_Table.getMaskLow(ROOK),mask_t::makeDirect(0xc000000000uLL));
 #elif OSL_WORDSIZE == 32
 #if 0
   CPPUNIT_ASSERT_EQUAL( PtypeFuns<PAWN>::indexMask,(mask_int_t)0x3ffffu);

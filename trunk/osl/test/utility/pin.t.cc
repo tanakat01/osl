@@ -30,7 +30,7 @@ public:
     {
       NumEffectState state((SimpleState(HIRATE)));
       const PieceMask pins = Pin::make(state, BLACK);
-      CPPUNIT_ASSERT(pins.isEmpty());
+      CPPUNIT_ASSERT(pins.none());
     }
     {
       NumEffectState state(CsaString(
@@ -45,7 +45,7 @@ public:
 			  "P9+KY+KE+GI * -OU * +GI+KE+KY\n"
 			  "+\n").getInitialState());
       const PieceMask pins = Pin::make(state, BLACK);
-      CPPUNIT_ASSERT(pins.isEmpty());
+      CPPUNIT_ASSERT(pins.none());
     }
   }
   void testUp()

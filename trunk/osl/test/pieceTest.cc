@@ -116,11 +116,11 @@ void PieceTest::testPieceMask(){
   for(int i=5;i<30;i++)
     pm.clearNum(i);
 #if OSL_WORDSIZE == 64
-  CPPUNIT_ASSERT_EQUAL((mask_t)0xffc000001fuLL,pm.getMask(0));
+  CPPUNIT_ASSERT_EQUAL(mask_t::makeDirect(0xffc000001fuLL),pm.getMask(0));
 #elif OSL_WORDSIZE == 32
-  std::cerr << std::hex << (mask_t)0xc000001f << "\n";
-  CPPUNIT_ASSERT_EQUAL((mask_t)0xc000001f,pm.getMask(0));
-  CPPUNIT_ASSERT_EQUAL((mask_t)0xff,pm.getMask(1));
+  std::cerr << std::hex << mask_t::makeDirect(0xc000001f) << "\n";
+  CPPUNIT_ASSERT_EQUAL(mask_t::makeDirect(0xc000001f),pm.getMask(0));
+  CPPUNIT_ASSERT_EQUAL(mask_t::makeDirect(0xff),pm.getMask(1));
 #endif
   for(int i=0;i<5;i++)
     CPPUNIT_ASSERT(pm.isSet(i));

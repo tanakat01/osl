@@ -11,9 +11,10 @@ namespace osl
   template<class State>
   void NumSimpleEffectTable<State>::xorBlockAt(const State& state,Position pos,PtypeO ptypeo)
   {
-    mask_t mask1=(effects[pos.index()].getMask(1))&longEffectMask;
-    while (mask1!=(mask_t)0){
-      int num=takeOneBit(mask1)+longToNumOffset;
+    mask_t mask1 =((effects[pos.index()].getMask(1))
+		   & NumSimpleEffectUtil::longEffectMask());
+    while (mask1.any()){
+      int num=mask1.takeOneBit()+NumSimpleEffectUtil::longToNumOffset;
       Piece p1=state.getPieceOf(num);
       //	Player pl1=p1.owner();
       assert(p1.ptype()!=PPAWN);
@@ -21,7 +22,7 @@ namespace osl
       Direction dir0=Direction_Table.getLongDirection<BLACK>(Offset32(pos,pos1));
       Offset offset0=Direction_Table.getOffsetForBlack(dir0);
       assert(! offset0.zero());
-      mask_t mask4Long=makeLongMask(num);
+      mask_t mask4Long=NumSimpleEffectUtil::makeLongMask(num);
       Position pos2=pos+offset0;
       effects[pos2.index()].xorMask(1,mask4Long);
       for(;;){
