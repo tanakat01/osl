@@ -27,6 +27,8 @@ void usage(const char *program_name)
 }
 
 int depth = -4;
+bool verbose = false;
+
 int main(int argc, char **argv)
 {
   const char *program_name = argv[0];
@@ -40,6 +42,8 @@ int main(int argc, char **argv)
     switch(c)
     {
     case 'd':	depth = atoi(optarg);
+      break;
+    case 'v':	verbose = true;
       break;
     default:	error_flag = true;
     }
@@ -78,34 +82,34 @@ void qsearch(const char *filename)
 
   typedef QuiescenceSearch<HashEffectState,PieceEval> qsearch_t;
 
-  SimpleHashTable table(100000,depth,true);
-  SimpleHashTable nulltable(0,0,true);
-  qsearch_t qs(state, table);
-  qsearch_t qsnull(state, nulltable);
+  SimpleHashTable table(100000,depth,verbose);
+  SimpleHashTable nulltable(0,0,verbose);
   PieceEval ev(state);
   size_t i=0;
   while (true)
   {
+    qsearch_t qs(state, table);
+    qsearch_t qsnull(state, nulltable);
     const Position lastTo = (i > 0) 
       ? getTo(moves[i-1]) 
       : state.getKingPosition(alt(state.getTurn()));
+    std::cerr << i << " " << lastTo << "\n";
     clock_start();
     const int val = qs.search(state.getTurn(), ev, lastTo);
     const int valnull = qsnull.search(state.getTurn(), ev, lastTo);
     totalCycles += clock_stop();
-    if (i >= moves.size())
-      break;
-    if (valnull != val)
+    if (verbose || (valnull != val))
     {
       std::cerr << state << "\n";
       std::cerr << ev.getVal() << " " << val << " " << valnull << "\n";
       break;
     }
+    if (i >= moves.size())
+      break;
     const Move move = moves[i++];
     ApplyMoveOfTurn::doMove(ev, state, move);
     ApplyMoveOfTurn::doMove(state, move);
   } 
-  ++i;
   std::cerr << totalCycles << " / " << i << " /2 " 
 	    << (double)totalCycles/i/2 << "\n";
   std::ofstream os("quiescencestat.dot");

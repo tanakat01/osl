@@ -403,22 +403,24 @@ static void testIsEvalValueConsistent(std::string const& fileName)
 {
   Record rec=CsaFile(fileName).getRecord();
   NumEffectState state(rec.getInitialState());
-  HashEffectState neState(state);
+  HashEffectState hash_state(state);
   const vector<osl::Move> moves=rec.getMoves();
 
   typedef QuiescenceSearch<NumEffectState,PieceEval> qsearch_t;
   typedef QuiescenceSearch<HashEffectState,PieceEval> hash_qsearch_t;
 
-  SimpleHashTable table(1000000,-8,!isShortTest);
   PieceEval ev(state);
+  SimpleHashTable table(10000,-8,!isShortTest);
+  SimpleHashTable null_table(0,0,!isShortTest);
   for (unsigned int i=0;i<moves.size();i++)
   {
     if (i > 0)
     {
       if ((i % 8) == 0)
 	table.clear();
-      qsearch_t qs(state, table);
-      hash_qsearch_t hashqs(neState, table);
+      hash_qsearch_t qs(hash_state, null_table);
+      // hash_qsearch_t hashqs(hash_state, table);
+      hash_qsearch_t hashqs(hash_state, table);
       const Position lastTo = getTo(moves[i-1]);
       const int val = qs.search(state.getTurn(), ev, lastTo);
       const int hash_val = hashqs.search(state.getTurn(), ev, lastTo);
@@ -434,13 +436,13 @@ static void testIsEvalValueConsistent(std::string const& fileName)
 
       CPPUNIT_ASSERT_EQUAL(val, hash_val);
       CPPUNIT_ASSERT(state.isConsistent(true));
-      CPPUNIT_ASSERT(neState.isConsistent(true));
+      CPPUNIT_ASSERT(hash_state.isConsistent(true));
     }
 
     const Move move = moves[i];
     ApplyMoveOfTurn::doMove(ev, state, move);
     ApplyMoveOfTurn::doMove(state, move);
-    ApplyMoveOfTurn::doMove(neState, move);
+    ApplyMoveOfTurn::doMove(hash_state, move);
   }
 }
 

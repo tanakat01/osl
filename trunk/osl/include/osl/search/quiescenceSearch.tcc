@@ -426,7 +426,6 @@ searchMain(QuiescenceRecord *record, bool isKingInCheck, int cur_val,
 	(record, cur_val, &*moves.begin(), &*moves.end(),alpha, beta, depth, ev))
       return cur_val;
   }
-  
   // 後は取る手
   if (examineCapture<P,ROOK,has_record>
       (record, cur_val, moves, alpha, beta, depth, ev, last_move_piece))
