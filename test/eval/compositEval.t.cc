@@ -1,12 +1,12 @@
 /* compositEvalTest.cc
  */
-#include "recursiveDoUndoMove.h"
+#include "../recursiveDoUndoMove.h"
+#include "../doUndoMoveLockTest.h"
 #include "osl/eval/compositEval.h"
 #include "osl/state/compositEvalHashEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 #include "osl/apply_move/doUndoMoveLock.h"
-#include "doUndoMoveLockTest.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

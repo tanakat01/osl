@@ -1,4 +1,5 @@
-#include "recursiveDoUndoMove.h"
+#include "../recursiveDoUndoMove.h"
+#include "../doUndoMoveLockTest.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
@@ -8,7 +9,6 @@
 #include "osl/container/pieceVector.h"
 #include "osl/effect_action/storePiece.h"
 #include "osl/apply_move/doUndoMoveLock.h"
-#include "doUndoMoveLockTest.h"
 
 #include <iomanip>
 #include <fstream>

@@ -1,4 +1,5 @@
-#include "recursiveDoUndoMove.h"
+#include "../recursiveDoUndoMove.h"
+#include "../doUndoMoveLockTest.h"
 #include "osl/record/record.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
@@ -9,7 +10,6 @@
 #include "osl/apply_move/doUndoMoveLock.tcc"
 #include "osl/state/pawnMaskState.tcc"
 
-#include "doUndoMoveLockTest.h"
 #include <boost/scoped_array.hpp>
 #include <fstream>
 #include <iostream>
@@ -23,9 +23,9 @@
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
-class HashTest : public CppUnit::TestFixture 
+class SimpleHashStateTest : public CppUnit::TestFixture 
 {
-  CPPUNIT_TEST_SUITE(HashTest);
+  CPPUNIT_TEST_SUITE(SimpleHashStateTest);
   CPPUNIT_TEST(testIsPlayerOfTurn);
   CPPUNIT_TEST(testNotEqual);
   CPPUNIT_TEST(testDiff);
@@ -42,12 +42,12 @@ class HashTest : public CppUnit::TestFixture
   void testMoveInvalid();
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(HashTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(SimpleHashStateTest);
 extern bool isShortTest;
 using namespace osl;
 using namespace osl::hash;
 
-void HashTest::testIsPlayerOfTurn()
+void SimpleHashStateTest::testIsPlayerOfTurn()
 {
   SimpleHashState state((SimpleState(HIRATE)));
   CPPUNIT_ASSERT_EQUAL(true, state.getHash().isPlayerOfTurn(BLACK));
@@ -57,7 +57,7 @@ void HashTest::testIsPlayerOfTurn()
   CPPUNIT_ASSERT_EQUAL(false, state.getHash().isPlayerOfTurn(BLACK));
 }
 
-void HashTest::testNotEqual()
+void SimpleHashStateTest::testNotEqual()
 {
   SimpleHashState hState(CsaString(
 "P1-KY *  * -KI-HI *  * -KE-KY\n"
@@ -134,7 +134,7 @@ static void testDiffFile(const std::string& fileName){
 }
 
 
-void HashTest::testDiff(){
+void SimpleHashStateTest::testDiff(){
   std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);
   int i=0;
@@ -177,7 +177,7 @@ static void testHashUniqueness(const std::string& fileName){
   }
 }
 
-void HashTest::testHashUniqueness(){
+void SimpleHashStateTest::testHashUniqueness(){
   std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);
   int i=0;
@@ -189,7 +189,7 @@ void HashTest::testHashUniqueness(){
   }
 }
 
-void HashTest::testDoUndoMove(){
+void SimpleHashStateTest::testDoUndoMove(){
   extern bool isShortTest;
   std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);
@@ -227,7 +227,7 @@ void HashTest::testDoUndoMove(){
   }
 }
 
-void HashTest::testMoveInvalid(){
+void SimpleHashStateTest::testMoveInvalid(){
   SimpleHashState hState((SimpleState(HIRATE)));
 
   hState.changeTurn();
