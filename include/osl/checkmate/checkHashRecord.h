@@ -185,6 +185,7 @@ namespace osl
 					     unsigned int& currentProofNumber,
 					     unsigned int& currentBestProofNumber,
 					     CheckMoveList::iterator& bestChild);
+      /** @param dumpDepth 1 以上の時に bestMove を再帰的にdumpする. */
       void dump(std::ostream& os, int dumpDepth) const; 
     };
 

@@ -1,0 +1,42 @@
+/* checkStack.h
+ */
+#ifndef _CHECKSTACK_H
+#define _CHECKSTACK_H
+
+#include "osl/move.h"
+#include "osl/fixedCapacityVector.h"
+#include <iosfwd>
+namespace osl
+{
+  namespace checkmate
+  {
+    class CheckHashRecord;
+    class CheckMove;
+    struct CheckStackEntry
+    {
+      Move move;
+      const char *name;
+      const CheckHashRecord *record;
+      unsigned int proofLimit, disProofLimit;
+      CheckStackEntry(const CheckMove *nextMove,
+		      const char *name, 
+		      const CheckHashRecord *record, 
+		      unsigned int proofLimit=0, 
+		      unsigned int disProofLimit=0);
+      CheckStackEntry() : move(MOVE_INVALID), name(""), record(0),
+			  proofLimit(0), disProofLimit(0)
+      {
+      }
+    };
+    typedef FixedCapacityVector<CheckStackEntry,512> CheckStack;
+
+    std::ostream& operator<<(std::ostream& os, const CheckStack& s);
+    std::ostream& operator<<(std::ostream& os, const CheckStackEntry& e);
+  }
+}
+
+#endif /* _CHECKSTACK_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

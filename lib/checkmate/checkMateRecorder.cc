@@ -3,79 +3,26 @@
 #include "osl/checkmate/checkMateRecorder.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/checkMoveList.h"
+#include "osl/checkmate/checkStack.h"
 #include "osl/simpleState.h"
-#include <vector>
 #include <string>
 #include <iostream>
 #include <fstream>
 #include <signal.h>
 
 /** この値は必要に応じて編集する */
-int osl::checkmate::CheckMateRecorder::DepthTracer::maxVerboseLogDepth=1;
+int osl::checkmate::CheckMateRecorder::DepthTracer::maxVerboseLogDepth=5;
 int osl::checkmate::CheckMateRecorder::DepthTracer::maxLogDepth=128;
 /** depth の初期値は 0 に固定 */
 int osl::checkmate::CheckMateRecorder::DepthTracer::depth=0;
 osl::checkmate::CheckMove *osl::checkmate::CheckMateRecorder::nextMove;
 const char * osl::checkmate::CheckMateRecorder::leaveReason=0;
 
-std::ostream& osl::checkmate::CheckMateRecorder::stream()
-{
-#if 0
-  return std::cerr;
-#endif
-  static std::ofstream os("checkmate.log");
-  return os;
-}
-
 namespace osl
 {
   namespace checkmate
   {
-    struct CheckStackEntry
-    {
-      Move move;
-      int depth;
-      const char *name;
-      const CheckHashRecord *r;
-      unsigned int proofLimit, disProofLimit;
-      CheckStackEntry(const CheckMove *nextMove,
-		      int depth, const char *name, 
-		      const CheckHashRecord *record, 
-		      unsigned int proofLimit, 
-		      unsigned int disProofLimit)
-	: move(nextMove ? nextMove->move : MOVE_INVALID),
-	  depth(depth), name(name), r(record), 
-	  proofLimit(proofLimit), disProofLimit(disProofLimit)
-      {
-      }
-      const CheckHashRecord *record() const
-      {
-	return r;
-      }
-    };
-    std::ostream& operator<<(std::ostream& os, const CheckStackEntry& e)
-    {
-      os << e.depth << " ";
-      csaShow(os, e.move);
-      os << " " << e.name << " " << e.record()
-	 << " p" << e.proofLimit << " d" << e.disProofLimit;
-      if (e.record())
-      {
-	os << " depth " << e.record()->distance
-           // << " " << e.record()->proofDisProof
-	   << " m " << e.record()->moves.size()
-	   << " s " << e.record()->solvedMoves.size()
-	   << " u " << e.record()->upwardMoves.size();
-	if (e.record()->interposeMoves.size())
-	  os << " i " << e.record()->interposeMoves.size();
-	if (e.record()->noPromoteMoves.size())
-	  os << " n " << e.record()->noPromoteMoves.size();
-      }
-      return os;
-    }
-    typedef std::vector<CheckStackEntry> CheckStack;
     static CheckStack checkStack;
-    
 #ifdef CHECKMATE_DEBUG    
     void print_check_stack(int)
     {
@@ -92,16 +39,40 @@ namespace osl
       }
     } initializer;
 #endif
+  } // namespace checkmate
+} // namespace osl
+
+namespace
+{
+  std::ostream& makeOutlineStream()
+  {
+    static std::ofstream os("checkmate.log");
+    os << ";;; -*-mode:outline-*-\n"
+       << "* root\n";
+    return os;
+  }
+  std::string makeHeader(int depth)
+  {
+    assert(depth >= 0);
+    std::string header(depth+1, '*');
+    header += ' ';
+    return header;
   }
 }
 
+std::ostream& osl::checkmate::CheckMateRecorder::stream()
+{
+#if 0
+  return std::cerr;
+#endif
+  static std::ostream& os = makeOutlineStream();
+  return os;
+}
+
+
 void osl::checkmate::CheckMateRecorder::dumpStack()
 {
-  for (CheckStack::const_iterator p=checkStack.begin(); p!=checkStack.end();
-       ++p)
-  {
-    std::cerr << *p << "\n";
-  }
+  std::cerr << checkStack;
 }
 
 void osl::checkmate::CheckMateRecorder::
@@ -151,13 +122,12 @@ CheckMateRecorder::enter(int depth, const char *name,
 			 CheckHashRecord *record, 
 			 unsigned int proofLimit, unsigned int disProofLimit)
 {
-  checkStack.push_back(CheckStackEntry(nextMove, depth, name, record, proofLimit, disProofLimit));
+  checkStack.push_back(CheckStackEntry(nextMove, name, record, proofLimit, disProofLimit));
 
   if (DepthTracer::maxVerboseLogDepth <= depth)
     return;
 
-  const std::string spacer(depth,' ');
-  stream() << spacer << "==> " << name << " ";
+  stream() << makeHeader(depth) << "==> " << name << " ";
   if (nextMove)
   {
     csaShow(stream(), nextMove->move);
@@ -167,13 +137,12 @@ CheckMateRecorder::enter(int depth, const char *name,
   }
   else
     stream() << "root";
-  stream() << " p " << proofLimit << " d " << disProofLimit;
+  stream() << " limit(" << proofLimit << "," << disProofLimit << ")";
   if (record)
   {
-    stream() << "(" << record->distance << ")"
+    stream() << " depth " << record->distance
 	     << " " << record->proofDisProof
-	     << " depth " << record->distance
-	     << " m " << record->moves.size();
+	     << " #moves " << record->moves.size();
     if (! record->interposeMoves.empty())
       stream() << " i " << record->interposeMoves.size();
     if (! record->noPromoteMoves.empty())
@@ -185,7 +154,7 @@ CheckMateRecorder::enter(int depth, const char *name,
     if (record->useMaxInsteadOfSum)
       stream() << " (max)";
   }
-  stream() << ' ' << record << " <- " << record->parent << "\n" << std::flush;
+  stream() << ' ' << record << " parent " << record->parent << "\n" << std::flush;
 }
   
 void osl::checkmate::CheckMateRecorder::leave(int depth, const char *name, 
@@ -196,8 +165,7 @@ void osl::checkmate::CheckMateRecorder::leave(int depth, const char *name,
   if (DepthTracer::maxVerboseLogDepth <= depth)
     return;
   
-  const std::string spacer(depth,' ');
-  stream() << spacer << "<== " << name << " "
+  stream() << makeHeader(depth) << "<== " << name << " "
 	   << "(" << record->distance << ") "
 	   << record->proofDisProof;
   if (leaveReason)
@@ -208,12 +176,6 @@ void osl::checkmate::CheckMateRecorder::leave(int depth, const char *name,
   stream() << " " << record << "\n" << std::flush;
 }
 
-void osl::checkmate::CheckMateRecorder::allocate(int depth, const CheckHashRecord *record)
-{
-  const std::string spacer(depth,' ');
-  stream() << spacer << "alloc " << record << "\n";
-}
-    
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++
