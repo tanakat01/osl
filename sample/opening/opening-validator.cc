@@ -1,4 +1,5 @@
 #include "osl/record/opening/openingBook.h"
+#include "osl/record/csa.h"
 #include "osl/search/quiescenceSearch.h"
 #include "osl/search/quiescenceSearch.tcc"
 #include "osl/eval/pieceEval.h"
@@ -62,12 +63,12 @@ int main(int argc, char **argv)
       if ((state.getTurn() == osl::BLACK && diff < -threshold)
 	  || (state.getTurn() == osl::WHITE && diff > threshold))
 	std::cout << "----" << std::endl
-		  << state << move << std::endl;
+		  << state << osl::record::csa::show(move) << std::endl;
       // the gain too big
       if ((state.getTurn() == osl::BLACK && diff > threshold)
 	  || (state.getTurn() == osl::WHITE && diff < -threshold))
 	std::cout << "++++" << std::endl
-		  << state << move << std::endl;
+		  << state << osl::record::csa::show(move) << std::endl;
 
       if (! states[nextIndex])
       {
