@@ -65,7 +65,7 @@ public:
       const PieceMask pins = Pin::make(state, BLACK);
       CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
       const Piece p57fu = state.getPieceOnBoard(Position(5,7));
-      CPPUNIT_ASSERT(pins.isSet(p57fu.number()));
+      CPPUNIT_ASSERT(pins.test(p57fu.number()));
     }
     {
       NumEffectState state(CsaString(	
@@ -82,7 +82,7 @@ public:
       const PieceMask pins = Pin::make(state, BLACK);
       CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
       const Piece p57fu = state.getPieceOnBoard(Position(5,7));
-      CPPUNIT_ASSERT(pins.isSet(p57fu.number()));
+      CPPUNIT_ASSERT(pins.test(p57fu.number()));
     }
   }
   void testDown()
@@ -102,7 +102,7 @@ public:
       const PieceMask pins = Pin::make(state, BLACK);
       CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
       const Piece p53fu = state.getPieceOnBoard(Position(5,3));
-      CPPUNIT_ASSERT(pins.isSet(p53fu.number()));
+      CPPUNIT_ASSERT(pins.test(p53fu.number()));
     }
   }
   void testNeighbor()
@@ -123,7 +123,7 @@ public:
       const PieceMask pins = Pin::make(state, BLACK);
       CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
       const Piece p45fu = state.getPieceOnBoard(Position(4,5));
-      CPPUNIT_ASSERT(pins.isSet(p45fu.number()));
+      CPPUNIT_ASSERT(pins.test(p45fu.number()));
     }
     {
       NumEffectState state(CsaString(	
@@ -140,7 +140,7 @@ public:
       const PieceMask pins = Pin::make(state, BLACK);
       CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
       const Piece p45fu = state.getPieceOnBoard(Position(4,5));
-      CPPUNIT_ASSERT(pins.isSet(p45fu.number()));
+      CPPUNIT_ASSERT(pins.test(p45fu.number()));
     }
     {
       NumEffectState state(CsaString(	
@@ -157,7 +157,7 @@ public:
       const PieceMask pins = Pin::make(state, BLACK);
       CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
       const Piece p45fu = state.getPieceOnBoard(Position(4,5));
-      CPPUNIT_ASSERT(pins.isSet(p45fu.number()));
+      CPPUNIT_ASSERT(pins.test(p45fu.number()));
     }
   }
   void testDiagonal()
@@ -177,7 +177,7 @@ public:
       const PieceMask pins = Pin::make(state, BLACK);
       CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
       const Piece pin = state.getPieceOnBoard(Position(7,7));
-      CPPUNIT_ASSERT(pins.isSet(pin.number()));
+      CPPUNIT_ASSERT(pins.test(pin.number()));
     }
   }
   void testEquality(const std::string& filename)

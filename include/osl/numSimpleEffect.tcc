@@ -147,12 +147,12 @@ namespace osl
   NumSimpleEffect<State>::NumSimpleEffect(const SimpleState& st) 
     : State(st),effects(st)
   {
-    onBoardMask[0].clearAll();
-    onBoardMask[1].clearAll();
+    onBoardMask[0].resetAll();
+    onBoardMask[1].resetAll();
     for(int num=0;num<40;num++){
       Piece p=State::getPieceOf(num);
       if (p.isOnBoard()){
-	getOnBoardMask(p.owner()).setNum(num);
+	getOnBoardMask(p.owner()).set(num);
       }
     }
   }
@@ -264,11 +264,11 @@ namespace osl
     }
     // 持ち駒の表示
     for(int num=0;num<Piece::SIZE;num++){
-      if (state.standMask(BLACK).isSet(num)){
+      if (state.standMask(BLACK).test(num)){
 	os << "P+00" << record::csa::show(Piece_Table.getPtypeOf(num))
 	   << std::endl;
       }
-      else if (state.standMask(WHITE).isSet(num)){
+      else if (state.standMask(WHITE).test(num)){
 	os << "P-00" << record::csa::show(Piece_Table.getPtypeOf(num))
 	   << std::endl;
       }

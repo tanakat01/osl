@@ -128,9 +128,9 @@ void osl::SimpleState::init() {
       setBoard(Position(x,y),Piece::EMPTY());
     }
   //  promoteMask.clearAll();
-  stand_mask[playerToIndex(BLACK)].clearAll();
-  stand_mask[playerToIndex(WHITE)].clearAll();
-  used_mask.clearAll();
+  stand_mask[playerToIndex(BLACK)].resetAll();
+  stand_mask[playerToIndex(WHITE)].resetAll();
+  used_mask.resetAll();
 }
   
 
@@ -178,16 +178,16 @@ osl::SimpleState::~SimpleState() {}
 void osl::SimpleState::setPiece(Player player,Position pos,Ptype ptype) {
   int num;
   for (num=0;num<40;num++) {
-    if (!used_mask.isSet(num) && Piece_Table.getPtypeOf(num)==unpromote(ptype)
+    if (!used_mask.test(num) && Piece_Table.getPtypeOf(num)==unpromote(ptype)
 	&& (ptype!=KING || 
 	    num==PtypeTraits<KING>::indexMin+playerToIndex(player))) {
-      used_mask.setNum(num);
+      used_mask.set(num);
 	
       Piece p(player,ptype,num,pos);
       setPieceOf(num,p);
       setBoard(pos,p);
       if (pos.isPieceStand())
-	stand_mask[playerToIndex(player)].setNum(num);
+	stand_mask[playerToIndex(player)].set(num);
       else{
       }
       return;
@@ -200,9 +200,9 @@ void osl::SimpleState::setPiece(Player player,Position pos,Ptype ptype) {
 
 void osl::SimpleState::setPieceAll(Player player) {
   for (int num=0;num<40;num++) {
-    if (!used_mask.isSet(num)) {
-      used_mask.setNum(num);
-      stand_mask[playerToIndex(player)].setNum(num);
+    if (!used_mask.test(num)) {
+      used_mask.set(num);
+      stand_mask[playerToIndex(player)].set(num);
       Piece p(player,Piece_Table.getPtypeOf(num),num,Position::STAND());
       setPieceOf(num,p);
     }
@@ -230,7 +230,7 @@ bool osl::SimpleState::isConsistent(bool show_error) const
 	  return false;
 	}
 	int num=p0.number();
-	if (! PieceTable::validNumber(num) || !used_mask.isSet(num)) {
+	if (! PieceTable::validNumber(num) || !used_mask.test(num)) {
 	  if (show_error) std::cerr << "NotUsed, num=" << num << std::endl;
 	  return false;
 	}
@@ -563,12 +563,12 @@ std::ostream& osl::operator<<(std::ostream& os,const SimpleState& state)
   }
   // 持ち駒の表示
   for (int num=0; num<Piece::SIZE; num++) {
-    if (state.stand_mask[0].isSet(num)) {
+    if (state.stand_mask[0].test(num)) {
       os << "P+00";
       csaShow(os,Piece_Table.getPtypeOf(num));
       os << std::endl;
     }
-    else if (state.stand_mask[1].isSet(num)) {
+    else if (state.stand_mask[1].test(num)) {
       os << "P-00";
       csaShow(os,Piece_Table.getPtypeOf(num));
       os << std::endl;

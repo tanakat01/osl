@@ -18,7 +18,7 @@ namespace osl
 
     PieceMask32()
     {
-      clearAll();
+      resetAll();
     }
     PieceMask32(Mask32 const& m1,Mask32 const& m2)
     {
@@ -37,7 +37,7 @@ namespace osl
       mask[1] ^= o.mask[1];
       return *this;
     }
-    void clearAll()
+    void resetAll()
     {
       mask[0]=mask[1]=Mask32::makeDirect(0u);
     }

@@ -19,8 +19,12 @@ namespace osl
   {
   public:
     NumBitmapEffect(){
-      clearAll();
+      resetAll();
     }
   };
 }
 #endif // _NUM_BITMAP_EFFECT_H
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

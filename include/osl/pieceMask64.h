@@ -14,18 +14,13 @@ namespace osl
   public:
     static int numToIndex(int num){ return 0; }
     static int numToOffset(int num){ return num; }
-    PieceMask64()
-    {
-      clearAll();
-    }
-    explicit PieceMask64(Mask64 const& m):mask(m)
-    {
-    }
+    PieceMask64() { resetAll(); }
+    explicit PieceMask64(Mask64 const& m):mask(m) {}
   protected:
-    Mask64& writableMask(int index) { return mask; }
+    Mask64& writableMask(int) { return mask; }
   public:
-    const Mask64& getMask(int index) const { return mask; }
-    void clearAll()
+    const Mask64& getMask(int) const { return mask; }
+    void resetAll()
     {
       mask=Mask64::makeDirect(0uLL);
     }

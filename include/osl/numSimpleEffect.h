@@ -55,7 +55,7 @@ namespace osl
       if ((PtypeTraits<T>::moveMask & DirectionTraits<Dir>::mask)!=0)
       {
 	const Position target = pos+DirectionPlayerTraits<Dir,P>::offset();
-	effects[target.index()].xorNum(num);
+	effects[target.index()].flip(num);
       }
     }
     /** このDirectionは黒にとってのdirection */
@@ -141,8 +141,8 @@ namespace osl
     }
     bool isOnBoardNum(int num) const
     {
-      return getOnBoardMask(BLACK).isSet(num) ||
-	getOnBoardMask(WHITE).isSet(num);
+      return getOnBoardMask(BLACK).test(num) ||
+	getOnBoardMask(WHITE).test(num);
     }
 
     Piece getPieceOf(int num) const
@@ -225,7 +225,7 @@ namespace osl
       assert(piece.owner()==player);
       PieceMask onBoardMask=getOnBoardMask(player);
       int num=piece.number();
-      onBoardMask.clearNum(num);
+      onBoardMask.reset(num);
       return (onBoardMask&getEffect(target)).any();
     }
     /** 
@@ -247,7 +247,7 @@ namespace osl
     bool hasEffectByPiece(Piece attack, Position target) const 
     {
       assert(target.isOnBoard());
-      return getEffect(target).isSet(attack.number());
+      return getEffect(target).test(attack.number());
     }
     /**
      * 利きの数を2まで数える
@@ -271,7 +271,7 @@ namespace osl
   private:
     int countKingEffect(Player P, PieceMask pieces) const 
     {
-      if (pieces.isSet(PtypeTable::getKingIndex(P)))
+      if (pieces.test(PtypeTable::getKingIndex(P)))
 	return pieces.countBit2();
       return pieces.none() ? 0 : 2;
     }
@@ -392,7 +392,7 @@ namespace osl
     template<Player P,class Action>
     void forEachEffectNotBy(Position pos,Piece piece,Action & action) const {
       PieceMask pieceMask=getOnBoardMask(P);
-      pieceMask.clearNum(piece.number());
+      pieceMask.reset(piece.number());
       PieceMask effectMask=(PieceMask)getEffect(pos);
       pieceMask=(pieceMask&effectMask);
 #if OSL_WORDSIZE == 64
@@ -434,7 +434,7 @@ namespace osl
     bool hasEffectTo(Piece attackerPiece,Position targetPosition) const
     {
       assert(attackerPiece.isPiece() && targetPosition.isOnBoard());
-      return getEffect(targetPosition).isSet(attackerPiece.number());
+      return getEffect(targetPosition).test(attackerPiece.number());
     }
 
     template<Player P>

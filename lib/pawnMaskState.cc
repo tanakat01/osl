@@ -65,16 +65,16 @@ osl::PawnMaskState::~PawnMaskState(){}
 void osl::PawnMaskState::setPiece(Player player,Position pos,Ptype ptype){
   int num;
   for (num=0;num<40;num++){
-    if (!used_mask.isSet(num) && Piece_Table.getPtypeOf(num)==unpromote(ptype)
+    if (!used_mask.test(num) && Piece_Table.getPtypeOf(num)==unpromote(ptype)
 	&& (ptype!=KING || 
 	    num==PtypeTraits<KING>::indexMin+playerToIndex(player))){
-      used_mask.setNum(num);
+      used_mask.set(num);
 	
       Piece p(player,ptype,num,pos);
       setPieceOf(num,p);
       setBoard(pos,p);
       if (pos==Position::STAND())
-	standMask(player).setNum(num);
+	standMask(player).set(num);
       else{
 	if (ptype==PAWN)
 	  pawnMask[playerToIndex(player)].set(pos);
@@ -90,9 +90,9 @@ void osl::PawnMaskState::setPiece(Player player,Position pos,Ptype ptype){
 
 void osl::PawnMaskState::setPieceAll(Player player){
   for (int num=0;num<40;num++){
-    if (!used_mask.isSet(num)){
-      used_mask.setNum(num);
-      standMask(player).setNum(num);
+    if (!used_mask.test(num)){
+      used_mask.set(num);
+      standMask(player).set(num);
       Piece p(player,Piece_Table.getPtypeOf(num),num,Position::STAND());
       setPieceOf(num,p);
     }

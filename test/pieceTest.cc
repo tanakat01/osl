@@ -112,9 +112,9 @@ void PieceTest::testPieceMask(){
   PieceMask pm;
   // std::cerr << pm << std::endl;
   for(int i=0;i<40;i++)
-    pm.setNum(i);
+    pm.set(i);
   for(int i=5;i<30;i++)
-    pm.clearNum(i);
+    pm.reset(i);
 #if OSL_WORDSIZE == 64
   CPPUNIT_ASSERT_EQUAL(mask_t::makeDirect(0xffc000001fuLL),pm.getMask(0));
 #elif OSL_WORDSIZE == 32
@@ -123,11 +123,11 @@ void PieceTest::testPieceMask(){
   CPPUNIT_ASSERT_EQUAL(mask_t::makeDirect(0xff),pm.getMask(1));
 #endif
   for(int i=0;i<5;i++)
-    CPPUNIT_ASSERT(pm.isSet(i));
+    CPPUNIT_ASSERT(pm.test(i));
   for(int i=5;i<30;i++)
-    CPPUNIT_ASSERT(!pm.isSet(i));
+    CPPUNIT_ASSERT(!pm.test(i));
   for(int i=30;i<40;i++)
-    CPPUNIT_ASSERT(pm.isSet(i));
+    CPPUNIT_ASSERT(pm.test(i));
 }
 // ;;; Local Variables:
 // ;;; mode:c++
