@@ -2,11 +2,14 @@
  */
 #include "osl/numEffectState.h"
 #include "osl/numSimpleEffect.tcc"
+#include "osl/doUndoMoveLock.tcc"
 
 namespace osl
 {
   // explicit template instantiation
   template NumSimpleEffect<BitSimpleState>;
+  template DoUndoMoveLock::DoUndoMoveLock(NumSimpleEffect<BitSimpleState>&,
+					  Move);
 
   template
   bool operator==(const NumSimpleEffect<BitSimpleState>& et1,

@@ -18,7 +18,7 @@ osl::DoUndoMoveLock::DoUndoMoveLock(State& s, osl::Move move) : state(s)
   if (from==OFFBOARD)
   {
     assert(state.getPieceAt(to) == PIECE_EMPTY);
-    cleaner.reset(new DoUndoMoveLockDrop<State>(state,to,getPtype(move)));
+    cleaner.reset(new DoUndoMoveLockDrop<State>(s,to,getPtype(move)));
   }
   else
   {
@@ -27,12 +27,12 @@ osl::DoUndoMoveLock::DoUndoMoveLock(State& s, osl::Move move) : state(s)
     if (captured != PIECE_EMPTY)
     {
       cleaner.reset(new DoUndoMoveLockCapture<State>
-		    (state,from,to,captured,getPromoteMask(move)));
+		    (s,from,to,captured,getPromoteMask(move)));
     }
     else
     {
       cleaner.reset(new DoUndoMoveLockSimple<State>
-		    (state,from,to,getPromoteMask(move)));
+		    (s,from,to,getPromoteMask(move)));
     }
   }
   state.setTurn(alt(state.getTurn()));
