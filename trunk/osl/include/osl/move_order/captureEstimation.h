@@ -5,6 +5,7 @@
 
 #include "osl/move_order/promotion.h"
 #include "osl/numEffectState.h"
+#include "osl/pieceEval.h"
 namespace osl
 {
   namespace move_order
@@ -12,7 +13,7 @@ namespace osl
     struct CaptureEstimation
     {
       const NumEffectState& state;
-      CaptureEstimation(const NumEffectState& s) : state(s)
+      explicit CaptureEstimation(const NumEffectState& s) : state(s)
       {
       }
       bool operator()(Move l, Move r) const

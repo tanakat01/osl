@@ -55,11 +55,16 @@ namespace osl
      * 取り合い探索 (静止探索).
      *
      * - 試すのは取る手と成る手のみ
+     * - KFEND流 http://www31.ocn.ne.jp/~kfend/inside_kfend/quiescence.html
+     * - 高速化のため末端の取り返しは，一直線に読む
+     * - 合駒が無駄かどうかを考慮する
+     * - 「逃れることができない脅威」はまだ実装していない
+     * - 末端の成る手は，飛車と角だけで，取り返されない場合だけ
      *
      * TODO:
      * - 将来は，逃げる手，有効王手も候補?
      *
-     * @param State 現在は HashEffectState が標準
+     * @param State HashEffectStateまたは NumEffectState 
      */
     template <class State, class EvalT, class Checkmate=NullCheckMater<State> >
     class QuiescenceSearch : protected SearchEvalBase<EvalT>, private QSearchTraits
@@ -164,10 +169,10 @@ namespace osl
 			Position dont_capture=OFFBOARD);
       /**
        * P が敵の PTYPE を取る手を生成する．
-       * @param exceptFor これを取る手は除く
+       * @param dont_capture これを取る手は除く
        */
       template <Player P, Ptype PTYPE, bool has_dont_capture>
-      void generateCaptureMoves(MoveVector& moves, Piece exceptFor) const;
+      void generateCaptureMoves(MoveVector& moves, Piece dont_capture) const;
       /**
        * P が敵の target を取る手を生成する．
        */
