@@ -30,6 +30,7 @@ namespace osl
     void sort()
     {
       std::stable_sort(begin(), end(), LogProbLess());
+      // need safty check: std::sort(begin(), end(), LogProbLess());
     }
   };
   std::ostream& operator<<(std::ostream& os,MoveLogProbVector const& mv);
