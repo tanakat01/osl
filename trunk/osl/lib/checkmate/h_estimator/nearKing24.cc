@@ -247,7 +247,7 @@ NearKing24::makeFixedIndex(Player attacker, const NumEffectState& state,
   // material_balance
   const PieceEval eval(state);
   const int material_balance
-    = (defender == BLACK) ? -eval.getVal() : eval.getVal();
+    = (defender == BLACK) ? -eval.value() : eval.value();
   if (material_balance)
     array.push_back(SparseElement(MATERIAL_INDEX, material_balance));
 }
@@ -269,7 +269,7 @@ NearKing24::estimate(Player attacker, const NumEffectState& state,
   // material_balance
   const PieceEval eval(state);
   const int material_balance
-    = (defender == BLACK) ? -eval.getVal() : eval.getVal();
+    = (defender == BLACK) ? -eval.value() : eval.value();
   proof    += material_balance * proof_weights[MATERIAL_INDEX];
   disproof += material_balance * disproof_weights[MATERIAL_INDEX];
 

@@ -39,7 +39,7 @@ void consistencyTest()
       ApplyMoveOfTurn::doMove(eval, state, m);
       ApplyMoveOfTurn::doMove(state, m);
       const Eval new_eval(state);
-      CPPUNIT_ASSERT_EQUAL(new_eval.getVal(), eval.getVal());
+      CPPUNIT_ASSERT_EQUAL(new_eval.value(), eval.value());
     }
   }
 }

@@ -54,7 +54,7 @@ struct osl::category::AddSupport::Test
     const bool supported = state->hasEffectBy(turn, pos);
     if ((! this->supported) && supported)
       return;
-    const int targetVal = eval::Ptype_Eval_Table.getVal(target.ptype());
+    const int targetVal = eval::Ptype_Eval_Table.value(target.ptype());
     if (((! supported) && this->supported)
 	|| (targetVal > value))
     {

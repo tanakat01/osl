@@ -43,7 +43,7 @@ void osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 setInitialGuess() 
 { 
   const Eval eval(state);
-  setInitialGuess(eval.getVal());
+  setInitialGuess(eval.value());
 }
 
 /* ------------------------------------------------------------------------- */
@@ -208,7 +208,7 @@ computeBestMoveOfPlayer(int limit)
     tryingMove.setLogProbAtMost(Probabilities::tableMove);
 
     int val = base_t::minusInfty(P);
-    assert(! base_t::eval_t::isEvalValueConsistent(val));
+    assert(! eval::isConsistentValue<eval_t>(val));
 
     if (testMove<P>(tryingMove, val, currentVal, limit))
     {

@@ -267,7 +267,7 @@ void QuiescenceSearchTest::testCaptureCheck()
 		     "P9+KY+KE+GI+KI+OU *  * +KE+KY\n"
 		     "P-00AL\n"
 		     "-\n").getInitialState());
-    CPPUNIT_ASSERT_EQUAL(0, PieceEval(state1).getVal());
+    CPPUNIT_ASSERT_EQUAL(0, PieceEval(state1).value());
     qsearch_t searcher1(state1, table);
     PieceEval ev(state1);
     const int val1 = searcher1.search(WHITE, ev, Move(Position(3,2),GOLD,BLACK));
@@ -292,7 +292,7 @@ void QuiescenceSearchTest::testCaptureCheck()
     qsearch_t searcher2(state2, table);
     PieceEval ev(state2);
     if (! isShortTest)
-      std::cerr << ev.getVal() << "\n";
+      std::cerr << ev.value() << "\n";
     const Move last_move = Move(Position(3,9),SILVER,WHITE);
     const int val2 = searcher2.search(BLACK, ev, last_move);
     const int val2n = searcher2.search<BLACK>(-1102, -1098, ev, last_move);
@@ -316,7 +316,7 @@ void QuiescenceSearchTest::testCaptureCheck()
     qsearch_t searcher3(state3, table);
     PieceEval ev(state3);
     if (! isShortTest)
-      std::cerr << ev.getVal() << "\n";
+      std::cerr << ev.value() << "\n";
     // +2818OU -4938NG PASS
     const Move last_move = Move(Position(3,9),BISHOP,WHITE);
     const int val3  = searcher3.search(BLACK, ev, last_move);
@@ -424,7 +424,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
     const int val1 = searcher.search(WHITE, ev, 
 				     Move(Position(5,1),Position(4,1),
 					     PKNIGHT,PTYPE_EMPTY,false,BLACK));
-    CPPUNIT_ASSERT(PieceEval::isEvalValueConsistent(val1));
+    CPPUNIT_ASSERT(eval::isConsistentValue<PieceEval>(val1));
     CPPUNIT_ASSERT(! SearchEvalBase<PieceEval>::isWinValue(BLACK, val1));
   }
 }
@@ -460,11 +460,11 @@ static void testIsEvalValueConsistent(std::string const& fileName)
       {
 	if (! isShortTest)
 	  std::cerr << fileName << " " << i << "\n" << state
-		    << "\n" << ev.getVal() << " " << val << " " << hash_val << "\n";
+		    << "\n" << ev.value() << " " << val << " " << hash_val << "\n";
 	++error_count;
       }
     
-      CPPUNIT_ASSERT(PieceEval::isEvalValueConsistent(val));
+      CPPUNIT_ASSERT(isConsistentValue<PieceEval>(val));
       
       CPPUNIT_ASSERT(error_count < 5);
       // CPPUNIT_ASSERT_EQUAL(val, hash_val);
@@ -613,7 +613,7 @@ void QuiescenceSearchTest::testThreat()
     qsearch_t searcher(state, table);
     PieceEval ev(state);
     const int value = searcher.staticValueWithThreat<WHITE>(ev);
-    CPPUNIT_ASSERT_EQUAL(ev.getVal(), value);
+    CPPUNIT_ASSERT_EQUAL(ev.value(), value);
   }
   {
     state_t state(CsaString(
@@ -631,7 +631,7 @@ void QuiescenceSearchTest::testThreat()
     qsearch_t searcher(state, table);
     PieceEval ev(state);
     const int value = searcher.staticValueWithThreat<WHITE>(ev);
-    CPPUNIT_ASSERT(ev.getVal() < value); // 後手がパスすると危険
+    CPPUNIT_ASSERT(ev.value() < value); // 後手がパスすると危険
   }
   {
     state_t state(CsaString(
@@ -649,7 +649,7 @@ void QuiescenceSearchTest::testThreat()
     qsearch_t searcher(state, table);
     PieceEval ev(state);
     const int value = searcher.staticValueWithThreat<WHITE>(ev);
-    CPPUNIT_ASSERT(ev.getVal() < value);
+    CPPUNIT_ASSERT(ev.value() < value);
     CPPUNIT_ASSERT(state.isConsistent());
   }
   {
@@ -668,7 +668,7 @@ void QuiescenceSearchTest::testThreat()
     qsearch_t searcher(state, table);
     PieceEval ev(state);
     const int value = searcher.staticValueWithThreat<WHITE>(ev);
-    CPPUNIT_ASSERT_EQUAL(ev.getVal(), value);
+    CPPUNIT_ASSERT_EQUAL(ev.value(), value);
     CPPUNIT_ASSERT(state.isConsistent());
   }
   {
@@ -687,7 +687,7 @@ void QuiescenceSearchTest::testThreat()
     qsearch_t searcher(state, table);
     PieceEval ev(state);
     const int value = searcher.staticValueWithThreat<BLACK>(ev);
-    CPPUNIT_ASSERT_EQUAL(ev.getVal(), value);
+    CPPUNIT_ASSERT_EQUAL(ev.value(), value);
     CPPUNIT_ASSERT(state.isConsistent());
   }
   {

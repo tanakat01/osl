@@ -26,6 +26,7 @@ namespace osl
     class NullWindowSearch
       : public SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>
     {
+      BOOST_CLASS_REQUIRE(Eval, osl::eval, Concept);
       typedef SearchFramework<Eval,MoveGenerator,Table,Recorder,
 			      Probabilities> framework_t;
     protected:

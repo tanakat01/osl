@@ -104,28 +104,28 @@ namespace osl
       /**
        * 先手から見たptypeOの駒の価値
        */
-      int getVal(PtypeO ptypeO) const{
+      int value(PtypeO ptypeO) const{
 	assert(isValidPtypeO(ptypeO));
 	return ptypeO2Val[ptypeO-PTYPEO_MIN];
       }
       /**
        * ptypeの駒の価値
        */
-      int getVal(Ptype ptype) const{
+      int value(Ptype ptype) const{
 	assert(isValid(ptype));
 	return ptypeO2Val[ptype-PTYPEO_MIN];
       }
       /**
        * ptypeOにpromoteした時の評価値の増減
        */
-      int getPromoteVal(PtypeO ptypeO) const{
+      int promoteValue(PtypeO ptypeO) const{
 	assert(isPromoted(ptypeO));
 	return promoteVal[ptypeO-PTYPEO_MIN];
       }
       /**
        * ownerのptypeOがcaptureされた時の評価値の増減
        */
-      int getCaptureVal(PtypeO ptypeO) const{
+      int captureValue(PtypeO ptypeO) const{
 	assert(isValidPtypeO(ptypeO));
 	return captureVal[ptypeO-PTYPEO_MIN];
       }
@@ -144,9 +144,9 @@ namespace osl
     public:
       explicit PieceEval(const SimpleState& state);
       explicit PieceEval(int v) : val(v) {}
-      int getVal() const
+      int value() const
       { 
-	assert(isEvalValueConsistent(val)); 
+	assert(isConsistentValue<PieceEval>(val)); 
 	return val; 
       }
       template <class State>
@@ -154,10 +154,10 @@ namespace osl
       {
 	const PtypeO capturePtypeO=newPtypeO(alt(move.player()),
 					     move.capturePtype());
-	int retVal=Ptype_Eval_Table.getCaptureVal(capturePtypeO);
+	int retVal=Ptype_Eval_Table.captureValue(capturePtypeO);
 	if (move.isPromote())
 	{
-	  retVal+=Ptype_Eval_Table.getPromoteVal(move.ptypeO());
+	  retVal+=Ptype_Eval_Table.promoteValue(move.ptypeO());
 	}
 	return retVal;
       }
@@ -176,7 +176,7 @@ namespace osl
       {
 	return minusInfty(Int2Type<P>());
       }
-      static bool isEvalValueConsistent(int v)
+      static bool isValueConsistent(int v)
       {
 	// 取り合い解析で玉が巻き込まれると pieceEval で 45300 にはなる可能性がある?
 	return ((v % 2) == 0)
@@ -196,7 +196,7 @@ namespace osl
       int computeValWithMove(const State& state,Move move) const
       {
 	typedef typename State::effect_state_t effect_state_t;
-	return computeDiffAfterMove<effect_state_t,P>(state,move) + getVal();
+	return computeDiffAfterMove<effect_state_t,P>(state,move) + value();
       }
       template<class State>
       int computeValWithMove(Player P, const State& state,Move move) const
@@ -231,7 +231,7 @@ namespace osl
       {
 	typedef typename State::effect_state_t effect_state_t;
 	return computeDiffAfterTakeBackLimited<effect_state_t,P>(state,focus) 
-	  + getVal();
+	  + value();
       }
       template<class State>
       int computeValWithTakeBackLimited(Player P, const State& state, Position focus) const
@@ -266,7 +266,7 @@ namespace osl
       int computeValWithTakeBackMulti(const State& state) const
       {
 	typedef typename State::effect_state_t effect_state_t;
-	return computeDiffAfterTakeBackMulti<effect_state_t,P>(state) + getVal();
+	return computeDiffAfterTakeBackMulti<effect_state_t,P>(state) + value();
       }
       template<class State>
       int computeValWithTakeBackMulti(Player P, const State& state) const
@@ -352,7 +352,8 @@ namespace osl
       {
 	const Piece p0=state.getPieceOnBoard(from);
 	const Piece newPiece=p0.promoteWithMask(promoteMask);
-	addVal(Ptype_Eval_Table.getVal(newPiece.ptypeO())-Ptype_Eval_Table.getVal(p0.ptypeO()));
+	addVal(Ptype_Eval_Table.value(newPiece.ptypeO())
+	       - Ptype_Eval_Table.value(p0.ptypeO()));
       }
       void doDropMove(const SimpleState&, Position, Ptype)
       {
@@ -363,18 +364,18 @@ namespace osl
 	const Piece p0=state.getPieceOnBoard(from);
 	const Piece newPiece=p0.promoteWithMask(promoteMask);
 	const PtypeO capturePtypeO=target.ptypeO();
-	addVal(Ptype_Eval_Table.getVal(newPiece.ptypeO())-
-	       Ptype_Eval_Table.getVal(p0.ptypeO())+
-	       Ptype_Eval_Table.getVal(captured(capturePtypeO))-
-	       Ptype_Eval_Table.getVal(capturePtypeO));
+	addVal(Ptype_Eval_Table.value(newPiece.ptypeO())-
+	       Ptype_Eval_Table.value(p0.ptypeO())+
+	       Ptype_Eval_Table.value(captured(capturePtypeO))-
+	       Ptype_Eval_Table.value(capturePtypeO));
       }
 
       /**
        * QuiescenceSearch の枝刈で使用
        */
-      static int getCaptureVal(PtypeO ptypeO)
+      static int captureValue(PtypeO ptypeO)
       {
-	return Ptype_Eval_Table.getCaptureVal(ptypeO);
+	return Ptype_Eval_Table.captureValue(ptypeO);
       }
     };
 

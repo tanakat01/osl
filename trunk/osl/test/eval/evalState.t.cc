@@ -64,21 +64,21 @@ void EvalTest::testShow(){
   for(int i=PTYPEO_MIN;i<=PTYPEO_MAX;i++){
     PtypeO ptypeO=static_cast<PtypeO>(i);
     if (! isShortTest)
-      std::cout << ptypeO << ",val=" << Ptype_Eval_Table.getVal(ptypeO);
+      std::cout << ptypeO << ",val=" << Ptype_Eval_Table.value(ptypeO);
     if(isPiece(ptypeO))
     {
-      CPPUNIT_ASSERT(Ptype_Eval_Table.getVal(ptypeO)
+      CPPUNIT_ASSERT(Ptype_Eval_Table.value(ptypeO)
 		     *playerToMul(getOwner(ptypeO))>0);
       if (! isShortTest)
-	std::cout << ", captureVal=" <<  Ptype_Eval_Table.getCaptureVal(ptypeO) << std::endl;
-      CPPUNIT_ASSERT(Ptype_Eval_Table.getCaptureVal(ptypeO)
+	std::cout << ", captureVal=" <<  Ptype_Eval_Table.captureValue(ptypeO) << std::endl;
+      CPPUNIT_ASSERT(Ptype_Eval_Table.captureValue(ptypeO)
 		     *playerToMul(getOwner(ptypeO))<0);
       if(isPromoted(ptypeO))
       {
       
 	if (! isShortTest)
-	  std::cout << ", promoteVal=" <<  Ptype_Eval_Table.getPromoteVal(ptypeO);
-	CPPUNIT_ASSERT(Ptype_Eval_Table.getPromoteVal(ptypeO)
+	  std::cout << ", promoteVal=" <<  Ptype_Eval_Table.promoteValue(ptypeO);
+	CPPUNIT_ASSERT(Ptype_Eval_Table.promoteValue(ptypeO)
 		       *playerToMul(getOwner(ptypeO))>0);
       }
     }
@@ -196,21 +196,21 @@ void testIsEvalValueConsistent(std::string const& fileName){
   {
     const Move move=moves[i];
     const int valWithMove = eState.computeValWithMove(move);
-    CPPUNIT_ASSERT(EvalHashEffectState::eval_t::isEvalValueConsistent(valWithMove));
+    CPPUNIT_ASSERT(isConsistentValue<PieceEval>(valWithMove));
     locks[i] = new DoUndoMoveLock(eState, move); // doMove
     CPPUNIT_ASSERT(eState.isConsistent(true));
-    CPPUNIT_ASSERT(EvalHashEffectState::eval_t::isEvalValueConsistent
+    CPPUNIT_ASSERT(isConsistentValue<PieceEval>
 		   (eState.getVal()));
     const int valAfterMove 
       = eState.computeValWithTakeBack(move.player(),move.to());
-    CPPUNIT_ASSERT(EvalHashEffectState::eval_t::isEvalValueConsistent
+    CPPUNIT_ASSERT(isConsistentValue<PieceEval>
 		   (valAfterMove));
   }
   for(int i=(int)(moves.size()-1);i>=0;i--)
   {
     delete locks[i];		// undoMove
     CPPUNIT_ASSERT(eState.isConsistent());
-    CPPUNIT_ASSERT(EvalHashEffectState::eval_t::isEvalValueConsistent(eState.getVal()));
+    CPPUNIT_ASSERT(isConsistentValue<PieceEval>(eState.getVal()));
   }
 }
 

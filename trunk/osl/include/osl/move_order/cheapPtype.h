@@ -21,8 +21,8 @@ namespace osl
 	const Ptype old_ptype_r = r.oldPtype();
 
 	if (old_ptype_l != old_ptype_r)
-	  return (eval::Ptype_Eval_Table.getVal(old_ptype_l)
-		  < eval::Ptype_Eval_Table.getVal(old_ptype_r));
+	  return (eval::Ptype_Eval_Table.value(old_ptype_l)
+		  < eval::Ptype_Eval_Table.value(old_ptype_r));
 	return Promotion()(l, r);
       }
     };

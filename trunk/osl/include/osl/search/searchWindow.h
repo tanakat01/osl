@@ -40,7 +40,7 @@ namespace osl
 	int tableVal;
 	if (record.template hasGreaterLowerBound<P>(limit, w.alpha(), tableVal))
 	{
-	  assert(eval_t::isEvalValueConsistent(tableVal));
+	  assert(eval::isConsistentValue<eval_t>(tableVal));
 	  w.alpha() = tableVal;
 	  if (EvalTraits<P>::notLessThan(tableVal, w.beta()))
 	  {
@@ -51,7 +51,7 @@ namespace osl
 	} 
 	if (record.template hasLesserUpperBound<P>(limit, w.beta(), tableVal))
 	{
-	  assert(eval_t::isEvalValueConsistent(tableVal));
+	  assert(eval::isConsistentValue<eval_t>(tableVal));
 	  w.beta() = tableVal;
 	  if (EvalTraits<P>::notLessThan(w.alpha(), tableVal))
 	  {
@@ -101,7 +101,7 @@ namespace osl
 	if (record.template hasGreaterLowerBound<P>
 	    (lookUpLimit, w.beta(), tableVal))
 	{
-	  assert(eval_t::isEvalValueConsistent(tableVal));
+	  assert(eval::isConsistentValue<eval_t>(tableVal));
 	  recorder.tableHitLowerBound(P, tableVal, w.beta(), limit);
 
 	  val = tableVal;
@@ -110,7 +110,7 @@ namespace osl
 	if (record.template hasLesserUpperBound<P>
 	    (lookUpLimit, w.alpha(), tableVal))
 	{
-	  assert(eval_t::isEvalValueConsistent(tableVal));
+	  assert(eval::isConsistentValue<eval_t>(tableVal));
 	  recorder.tableHitUpperBound(P, tableVal, w.alpha(), limit);
 
 	  val = tableVal;

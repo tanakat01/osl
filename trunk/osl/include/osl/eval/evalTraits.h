@@ -74,6 +74,14 @@ namespace osl
       else
 	return EvalTraits<WHITE>::delta;
     }
+
+    template <class Eval>
+    inline bool isConsistentValue(int value)
+    {
+      return ((value % 2) == 0)
+	&& EvalTraits<BLACK>::betterThan(value, Eval::template minusInfty<BLACK>())
+	&& EvalTraits<WHITE>::betterThan(value, Eval::template minusInfty<WHITE>());
+    }
   } // namespace eval
   using eval::EvalTraits;
 } // namespace osl

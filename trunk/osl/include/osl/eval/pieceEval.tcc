@@ -158,7 +158,7 @@ namespace osl
       {
 	vals[i*2]=val;
 	// opponentMove
-	val+=Ptype_Eval_Table.getCaptureVal(ptypeO);
+	val+=Ptype_Eval_Table.captureValue(ptypeO);
 	{
 	  ptypeO = oppPieces[i].first;
 	  const bool promotable = canPromote(ptypeO) 
@@ -167,7 +167,7 @@ namespace osl
 	  if (promotable)
 	  {
 	    ptypeO=promote(ptypeO);
-	    val+=Ptype_Eval_Table.getPromoteVal(ptypeO);
+	    val+=Ptype_Eval_Table.promoteValue(ptypeO);
 	  }
 	}
 	vals[i*2+1]=val;
@@ -175,7 +175,7 @@ namespace osl
 	if (i>=myPieces.size()){
 	  break;
 	}
-	val+=Ptype_Eval_Table.getCaptureVal(ptypeO);
+	val+=Ptype_Eval_Table.captureValue(ptypeO);
 	{
 	  ptypeO=myPieces[i].first;
 	  const bool promotable = canPromote(ptypeO) 
@@ -184,7 +184,7 @@ namespace osl
 	  if (promotable)
 	  {
 	    ptypeO=promote(ptypeO);
-	    val+=Ptype_Eval_Table.getPromoteVal(ptypeO);
+	    val+=Ptype_Eval_Table.promoteValue(ptypeO);
 	  }
 	}
       }
@@ -201,7 +201,7 @@ namespace osl
   template <Ptype PTYPE> inline int captureVal(Player P)
   {
     // unpromote(PTYPE) を定数で求められれば即値に出来る
-    return Ptype_Eval_Table.getCaptureVal(newPtypeO(alt(P),PTYPE));
+    return Ptype_Eval_Table.captureValue(newPtypeO(alt(P),PTYPE));
   }
 } // namespace eval
 } // namespace osl

@@ -392,7 +392,7 @@ register_table:
   assert(best_move.validMove());
   // 詰将棋以外の負けの手は，手生成失敗かもしれないが，再探索に期待
   // assert(! base_t::isWinValue(alt(P),max_val));
-  assert(eval_t::isEvalValueConsistent(max_val));
+  assert(eval::isConsistentValue<eval_t>(max_val));
 
   if (! record) // killer move から飛んでくることがあるので．あとで整理
     record = base_t::table->allocate(state.getHash(), curLimit);
@@ -416,7 +416,7 @@ move_generation_failure:
   base_t::recorder.recordTerminal(max_val, curLimit);
   if (record)
     policy.recordToTable(P, record, curLimit, MoveLogProb(), max_val);
-  assert(eval_t::isEvalValueConsistent(max_val));
+  assert(eval::isConsistentValue<eval_t>(max_val));
   return max_val;
 }
 

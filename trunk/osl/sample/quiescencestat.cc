@@ -117,7 +117,7 @@ void qsearch(const char *filename)
       if (verbose || (valnull != val))
       {
 	std::cerr << state << "\n";
-	std::cerr << ev.getVal() << " " ;
+	std::cerr << ev.value() << " " ;
 	if (! EffectUtil::isKingInCheck(state.getTurn(), state))
 	  std::cerr  << ((state.getTurn() == BLACK)
 			 ? qs.staticValueWithThreat<BLACK>(ev) 

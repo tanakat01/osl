@@ -55,7 +55,7 @@ namespace osl
 	State::doCaptureMove(from,to,target,promoteMask);
       }
       bool isConsistent(bool showError=true) const;
-      int getVal() const { return ev.getVal(); }
+      int getVal() const { return ev.value(); }
       int pawnValue() const { return ev.pawnValue(); }
       const EvalT& getEval() const { return ev; }
       /** SOMA 
