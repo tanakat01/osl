@@ -2,8 +2,8 @@
 #define _CSA_H
 
 #include "osl/record/record.h"
+#include "osl/stl/string.h"
 #include <iosfwd>
-#include <string>
 namespace osl
 {
   namespace record
@@ -29,15 +29,15 @@ namespace osl
     private:
       Record rec;
     public:
-      CsaFile(std::string fileName);
+      CsaFile(string fileName);
       Record const& getRecord() const;
       SimpleState const& getInitialState() const;
     };
 
-    Move csaStrToMove(const std::string& s,const SimpleState& st);
+    Move csaStrToMove(const string& s,const SimpleState& st);
     Player csaCharToPlayer(char c);
-    Position csaStrToPos(const std::string& s);
-    Ptype csaStrToPtype(const std::string& s);
+    Position csaStrToPos(const string& s);
+    Ptype csaStrToPtype(const string& s);
   } // namespace record
   using record::CsaFile;
 } // namespace osl

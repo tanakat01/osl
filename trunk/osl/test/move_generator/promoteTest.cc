@@ -148,7 +148,7 @@ void generatePromoteTest::testMove()
 }
 
 
-static void testFile(const std::string& fileName)
+static void testFile(const string& fileName)
 {
   Record rec=CsaFile(fileName).getRecord();
   SimpleState state=rec.getInitialState();
@@ -233,7 +233,7 @@ void generatePromoteTest::testFile()
   int count=100;
   if (isShortTest) 
     count=10;
-  std::string fileName;
+  string fileName;
   while((ifs >> fileName) && ++i<count)
   {
     if(fileName == "") 

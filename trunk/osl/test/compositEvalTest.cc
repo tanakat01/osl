@@ -42,7 +42,7 @@ void compositEvalTest::testConsistent()
   extern bool isShortTest;
   std::ifstream ifs("../data/kifdat/FILES");
   CPPUNIT_ASSERT(ifs);
-  std::string fileName;
+  osl::string fileName;
   for (int i=0;i<(isShortTest ? 100 : 10) && (ifs >> fileName) ; i++)
   {
     if (fileName == "") 
@@ -78,7 +78,7 @@ void compositEvalTest::testDoUndoMove(){
   int count=100;
   if (isShortTest)
     count=10;
-  std::string fileName;
+  osl::string fileName;
   while ((ifs >> fileName) && (++i<count)) {
     if (fileName == "") 
       break;

@@ -374,7 +374,7 @@ void PiecePairEvalTest::testConsistent()
 {
   std::ifstream ifs("../data/kifdat/FILES");
   CPPUNIT_ASSERT(ifs);
-  std::string fileName;
+  string fileName;
   for(int i=0;i<(isShortTest ? 100 : 10) && (ifs >> fileName) ; i++){
     if(fileName == "") 
       break;
@@ -411,7 +411,7 @@ void PiecePairEvalTest::testDoUndoMove(){
   int count=100;
   if (isShortTest)
     count=10;
-  std::string fileName;
+  string fileName;
   while((ifs >> fileName) && (++i<count)) {
     if(fileName == "") 
       break;

@@ -383,7 +383,7 @@ void PieceEvalTest::testComputeDiffAfterTakeBackMulti()
 		       test2);
 }
 
-static void testIsEvalValueConsistent(std::string const& fileName){
+static void testIsEvalValueConsistent(string const& fileName){
   Record rec=CsaFile(fileName).getRecord();
   NumEffectState state(rec.getInitialState());
   const vector<osl::Move> moves=rec.getMoves();
@@ -429,7 +429,7 @@ void PieceEvalTest::testIsEvalValueConsistent()
 {
   std::ifstream ifs("../data/kifdat/FILES");
   CPPUNIT_ASSERT(ifs);
-  std::string fileName;
+  string fileName;
   for(int i=0;i<100 && (ifs >> fileName); i++){
     if(fileName == "") 
       break;

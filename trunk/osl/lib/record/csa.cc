@@ -4,6 +4,7 @@
 #include <fstream>
 #include <stdexcept>
 #include <cassert>
+#include "osl/stl/string.h"
 
 namespace osl
 {
@@ -15,17 +16,17 @@ namespace osl
     if(c=='-') 
       return WHITE;
     std::cerr << "oops " << (int)c << "\n";
-    throw CsaIOError("not a csa PlayerCharacter "+std::string(1,c));
+    throw CsaIOError("not a csa PlayerCharacter "+string(1,c));
   }
 
-  Position csaStrToPos(const std::string& s){
+  Position csaStrToPos(const string& s){
     int x=s.at(0)-'0';
     int y=s.at(1)-'0';
     if(x==0 && y==0) return OFFBOARD;
     return newPosition(x,y);
   }
 
-  Ptype csaStrToPtype(const std::string& s){
+  Ptype csaStrToPtype(const string& s){
     for(int i=0;i<16;i++){
       if(s == ptypeTable.getCsaName(static_cast<Ptype>(i))) 
 	return static_cast<Ptype>(i);
@@ -33,7 +34,7 @@ namespace osl
     throw CsaIOError("unknown string in csaStrToPtype "+s);
   }
 
-  Move csaStrToMove(const std::string& s,const SimpleState& state){
+  Move csaStrToMove(const string& s,const SimpleState& state){
     Player pl=csaCharToPlayer(s.at(0));
     Position fromPos=csaStrToPos(s.substr(1,2));
     Position toPos=csaStrToPos(s.substr(3,2));
@@ -58,7 +59,7 @@ namespace osl
   /**
    * 本当は csa io error のようなものを投げるべき
    */
-  static void csaParseLine(RecordVisitor& rv,const std::string& s)
+  static void csaParseLine(RecordVisitor& rv,const string& s)
   {
     Record *rec=rv.getRecord();
     SimpleState* state=rv.getState();
@@ -160,7 +161,7 @@ namespace osl
     state.init();
     rv.setState(&state);
     rv.setRecord(rec);
-    std::string line;
+    string line;
     while (std::getline(is, line)) 
     {
       //    std::cerr << "Read: " << s << std::endl;
@@ -172,11 +173,11 @@ namespace osl
     }
   }
 
-  CsaFile::CsaFile(std::string fileName){
+  CsaFile::CsaFile(string fileName){
     std::ifstream ifs(fileName.c_str());
     if (! ifs)
     {
-      const std::string msg = "CsaFile::CsaFile file cannot read ";
+      const string msg = "CsaFile::CsaFile file cannot read ";
       std::cerr << msg << fileName << "\n";
       throw CsaIOError(msg + fileName);
     }

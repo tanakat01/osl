@@ -2,6 +2,7 @@
 #define _CSA_TIME_H
 #include <sys/time.h>
 #include <sstream>
+#include "osl/stl/string.h"
 
 namespace osl{
   class CsaTime{
@@ -30,7 +31,7 @@ namespace osl{
     }
     long getMyLeft(){ return mytimeleft; }
     long getOpLeft(){ return optimeleft; }
-    std::string getStart(){
+    string getStart(){
       std::ostringstream oss;
       oss << start.tv_sec;
       return oss.str();

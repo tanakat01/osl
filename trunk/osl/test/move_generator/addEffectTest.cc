@@ -293,7 +293,7 @@ static bool isAddEffectMove(State& state,Position pos,Move move){
 }
 
 template<typename State>
-static void testMoveFile(const std::string& fileName){
+static void testMoveFile(const string& fileName){
   Record rec=CsaFile(fileName).getRecord();
   State state(rec.getInitialState());
   vector<osl::Move> moves=rec.getMoves();
@@ -360,7 +360,7 @@ void AddEffectTest::testMoveMember(){
   int count=20;
   if (isShortTest) 
     count=2;
-  std::string fileName;
+  string fileName;
   while((ifs >> fileName) && ++i<count){
     if(fileName == "") 
       break;

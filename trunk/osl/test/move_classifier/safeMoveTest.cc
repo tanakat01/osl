@@ -106,7 +106,7 @@ static bool isSafeMove(State& state,Move move){
 }
 
 template<class State>
-static void testMoveFile(const std::string& fileName){
+static void testMoveFile(const string& fileName){
   Record rec=CsaFile(fileName).getRecord();
   SimpleState sState=rec.getInitialState();
   State state(sState);
@@ -148,7 +148,7 @@ void SafeMoveTest::testFile(){
   int count=50;
   if (isShortTest) 
     count=5;
-  std::string fileName;
+  string fileName;
   while((ifs >> fileName) && ++i<count){
     if(fileName == "") 
       break;

@@ -11,7 +11,7 @@
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
-#include <string>
+#include "osl/stl/string.h"
 #include <fstream>
 #include <iostream>
 
@@ -95,7 +95,7 @@ void SafeFilterTest::testSuicide()
 }
 
 
-static void testFile(const std::string& fileName)
+static void testFile(const string& fileName)
 {
   Record rec=CsaFile(fileName).getRecord();
   SimpleState sstate=rec.getInitialState();
@@ -148,7 +148,7 @@ void SafeFilterTest::testFile()
   int count=100;
   if (isShortTest) 
       count=10;
-  std::string fileName;
+  string fileName;
   while((ifs >> fileName) && (++i<count))
   {
     if (! isShortTest)

@@ -33,6 +33,8 @@ namespace osl
     typedef const T* const_pointer;
     typedef T& reference;
     typedef const T& const_reference;
+    typedef size_t size_type;
+    typedef size_t difference_type;
 
     pool_allocator() {}
     template <class T2>
@@ -61,6 +63,11 @@ namespace osl
     template<typename T2>
     struct rebind { typedef pool_allocator<T2> other; };
   };
+  template <class T>
+  inline bool
+  operator==(const pool_allocator<T>&,const pool_allocator<T>&){
+    return true;
+  }
 #endif
 }
 

@@ -14,7 +14,7 @@
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <boost/scoped_array.hpp>
-#include <string>
+#include "osl/stl/string.h"
 #include <fstream>
 #include <iostream>
 
@@ -101,7 +101,7 @@ void StandardMoveGeneratorTest::testNotEscapeCut()
   CPPUNIT_ASSERT_EQUAL((size_t)101, allMoves.size());
 }
 
-static void testFile(std::string const& fileName)
+static void testFile(string const& fileName)
 {
   const Record rec=CsaFile(fileName).getRecord();
   NumEffectState state(rec.getInitialState());
@@ -164,7 +164,7 @@ void StandardMoveGeneratorTest::testCover()
 {
   std::ifstream ifs("../data/kifdat/FILES");
   CPPUNIT_ASSERT(ifs);
-  std::string fileName;
+  string fileName;
   for(int i=0;i<100 && (ifs >> fileName) ; i++){
     testFile("../data/kifdat/" + fileName);
   }
