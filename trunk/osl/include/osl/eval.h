@@ -52,7 +52,7 @@ namespace osl
       ev.doCaptureMove(*this,from,to,target,promoteMask);
       State::doCaptureMove(from,to,target,promoteMask);
     }
-    void doMove(Move move){ doMoveFun(*this,move); }
+    void doMove(Move move){ ApplyMoveOfTurn::doMove(*this,move); }
     bool isConsistent(bool showError=true) const;
     int getVal() const { return ev.getVal(); }
     int pawnValue() const { return ev.pawnValue(); }

@@ -2,6 +2,7 @@
 #include "osl/piece.h"
 #include "osl/progress.h"
 #include "osl/bitSimpleState.h"
+#include <iostream>
 
 osl::PtypeProgressTable const osl::ptypeProgressTable;
 /** y 座標に対応した進行度の係数、最初は0 (使用しない)*/
@@ -30,10 +31,8 @@ Progress::Progress(BitSimpleState const& state)
   val=ret;
 }
 
-osl::Progress::~Progress() {
-}
-
-osl::PtypeProgressTable::PtypeProgressTable(){
+osl::PtypeProgressTable::PtypeProgressTable()
+{
   ptype2Val[PAWN]=PtypeProgressTraits<PAWN>::val;
   ptype2Val[PPAWN]=PtypeProgressTraits<PPAWN>::val;
   ptype2Val[LANCE]=PtypeProgressTraits<LANCE>::val;
@@ -66,6 +65,11 @@ osl::PtypeProgressTable::PtypeProgressTable(){
 }
 
 osl::PtypeProgressTable::~PtypeProgressTable() {
+}
+
+std::ostream& osl::operator<<(std::ostream& os, Progress prog)
+{
+  return os << "progress " << prog.getVal();
 }
 
 // ;;; Local Variables:

@@ -22,7 +22,7 @@ namespace osl
       getIndexIf(const CategoryEnv& env, Move move, int pieceValue);
       template <Player P>
       static std::pair<bool,size_t> 
-      getIndexIf(const CategoryEnv& env, Move move, int pieceValue);
+      getIndexIfByPlayer(const CategoryEnv& env, Move move, int pieceValue);
     };
 
     /**

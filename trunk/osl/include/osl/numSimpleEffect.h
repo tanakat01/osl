@@ -5,6 +5,7 @@
 #include "osl/numBitmapEffect.h"
 #include "osl/carray.h"
 #include "osl/doUndoMoveLock.h"
+#include "osl/applyMove.h"
 
 #include <boost/static_assert.hpp>
 #include <iostream>
@@ -144,7 +145,7 @@ namespace osl
      * captureのnumが得られないので駄目
      */
     void doCaptureMove(Position from, Position to, Piece target,int promoteMask);
-    void doMove(Move move){ doMoveFun(*this,move); }
+    void doMove(Move move){ ApplyMoveOfTurn::doMove(*this,move); }
     /**
      * あるマスにあるDirectionでの長い利きがあるかどうか
      */
