@@ -2,81 +2,30 @@
 #define _PIECE_MASK_H
 #include <stdint.h>
 #include "osl/config.h"
-#include "osl/carray.h"
-#include "osl/mask.h"
-namespace osl{
 
 #ifdef FAST_INT64
-  inline int numToIndex(int num){ return 0; }
-  inline int numToOffset(int num){ return num; }
+#  include "osl/pieceMask64.h"
 #else
-  inline int numToIndex(int num){ return num>>5; }
-  inline int numToOffset(int num){ return num&31; }
+#  include "osl/pieceMask32.h"
 #endif
-  inline mask_t numToMask(int num){ 
-    return static_cast<mask_t>(static_cast<mask_int_t>(1)<<numToOffset(num)); 
-  }
-  class PieceMask{
-    // private:
+#include "osl/mask.h"
+
+namespace osl
+{
+
 #ifdef FAST_INT64
-    mask_t mask;
+  typedef PieceMask64 PieceMaskBase;
 #else
-    CArray<mask_t,2> mask;
+  typedef PieceMask32 PieceMaskBase;
 #endif
+  class PieceMask : public PieceMaskBase
+  {
   public:
-    explicit PieceMask(){
-      clearAll();
+    PieceMask() {}
+    PieceMask(const PieceMaskBase& base) : PieceMaskBase(base) {}
+    static mask_t numToMask(int num){ 
+      return static_cast<mask_t>(static_cast<mask_int_t>(1)<<PieceMask::numToOffset(num)); 
     }
-#ifdef FAST_INT64
-    explicit PieceMask(mask_t const& m):mask(m){
-    }
-    mask_t& getMask(int index){
-      return mask;
-    }
-    const mask_t& getMask(int index) const{
-      return mask;
-    }
-    void clearAll(){
-      mask=static_cast<mask_t>(0uLL);
-    }
-    void setAll(){
-      mask=static_cast<mask_t>(0xffffffffffuLL);
-    }
-    bool isEmpty() const{ 
-      return mask==static_cast<mask_t>(0uLL);
-    }
-    bool hasMultipleBit() const{
-      if(isEmpty()) return false;
-      return ::hasMultipleBit(mask);
-    }
-#else
-    explicit PieceMask(mask_t const& m1,mask_t const& m2){
-      mask[0]=m1; mask[1]=m2;
-    }
-    mask_t& getMask(int index){
-      return mask[index];
-    }
-    const mask_t& getMask(int index) const{
-      return mask[index];
-    }
-    void clearAll(){
-      mask[0]=mask[1]=static_cast<mask_t>(0u);
-    }
-    void setAll(){
-      mask[0]=static_cast<mask_t>(0xffffffffu); 
-      mask[1]=static_cast<mask_t>(0xffu);
-    }
-    bool isEmpty() const{  
-      return (static_cast<mask_int_t>(mask[0])|
-	      static_cast<mask_int_t>(mask[1]))==0u;
-    }
-    bool hasMultipleBit() const{
-      if(isEmpty()) return false;
-      if(mask[0]==static_cast<mask_t>(0u)) return ::hasMultipleBit(mask[1]);
-      if(mask[1]==static_cast<mask_t>(0u)) return ::hasMultipleBit(mask[0]);
-      return true;
-    }
-#endif
     void setMask(int index,mask_t val){
       getMask(index)=val;
     }
@@ -113,11 +62,6 @@ namespace osl{
     void clearNum(int num){
       getMaskNum(num)&= ~numToMask(num);
     }
-#if 0
-    void xorMask(int numIndex,int numMask){
-      getMask(numIndex)^= numMask;
-    }
-#endif
   };
   bool operator==(const PieceMask &m1, const PieceMask &m2);
   PieceMask operator&(const PieceMask &m1, const PieceMask &m2);

@@ -173,13 +173,13 @@ namespace osl
 
       s.setPieceOf(num,p);
       s.setBoard(to,p);
-      s.getOffBoardMask(P).xorMask(numIndex,numToMask(numLow));
+      s.getOffBoardMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
     }
     static void epilogue(PawnMaskState& s, Position to,
 			 Piece oldPiece, int num,
 			 int numIndex, int numLow)
     {
-      s.getOffBoardMask(P).xorMask(numIndex,numToMask(numLow));
+      s.getOffBoardMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
       s.setBoard(to,PIECE_EMPTY);
       s.setPieceOf(num,oldPiece);
     }
@@ -233,8 +233,8 @@ namespace osl
     {
       capturePtype=getPtype(target);
       num1=getNum(target);
-      num1Index=numToIndex(num1);
-      num1Mask=numToMask(num1);
+      num1Index=PieceMask::numToIndex(num1);
+      num1Mask=PieceMask::numToMask(num1);
 
       s.getOffBoardMask(P).xorMask(num1Index,num1Mask);
       oldPiece=s.getPieceOnBoard(from);

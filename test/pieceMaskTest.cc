@@ -38,13 +38,13 @@ void pieceMaskTest::testIsEmpty(){
   }
   {
 #ifdef FAST_INT64
-    CPPUNIT_ASSERT(PieceMask((mask_t)0x0uLL).isEmpty());
-    CPPUNIT_ASSERT(!PieceMask((mask_t)0x8uLL).isEmpty());
-    CPPUNIT_ASSERT(!PieceMask((mask_t)0x800000000uLL).isEmpty());
+    CPPUNIT_ASSERT(PieceMask64((mask_t)0x0uLL).isEmpty());
+    CPPUNIT_ASSERT(!PieceMask64((mask_t)0x8uLL).isEmpty());
+    CPPUNIT_ASSERT(!PieceMask64((mask_t)0x800000000uLL).isEmpty());
 #else
-    CPPUNIT_ASSERT(PieceMask((mask_t)0u,(mask_t)0x0u).isEmpty());
-    CPPUNIT_ASSERT(!PieceMask((mask_t)0u,(mask_t)0x8u).isEmpty());
-    CPPUNIT_ASSERT(!PieceMask((mask_t)0x8u,(mask_t)0u).isEmpty());
+    CPPUNIT_ASSERT(PieceMask32((mask_t)0u,(mask_t)0x0u).isEmpty());
+    CPPUNIT_ASSERT(!PieceMask32((mask_t)0u,(mask_t)0x8u).isEmpty());
+    CPPUNIT_ASSERT(!PieceMask32((mask_t)0x8u,(mask_t)0u).isEmpty());
 #endif
   }
 }

@@ -128,7 +128,17 @@ namespace osl
       static /* inline */ void generateMoves(const State& state,Piece piece,Action& action);
     };
 
+    template <Player P>
+    struct GenerateEscape
+    {
+      template <class State, class Action>
+      static void generate(const State& state, Piece piece, Action& a)
+      {
+	Escape<P,State,Action>::generateMoves(state, piece, a);
+      }
+    };
   } // namespace move_generator
+  using move_generator::GenerateEscape;
 } // namespace osl
 #endif // _GENERATE_ESCAPE_MOVES_H
 // ;;; Local Variables:

@@ -186,8 +186,7 @@ search(int alpha, int beta, int depth, eval_t ev, Position lastTo)
     int curVal = winValue(alt(P));
     // 王手がかかっている時はきちんと逃げる
     move_action::Store store(moves);
-    move_generator::Escape<P,State,move_action::Store>::
-      generateMoves(state, state.template getKingPiece<P>(), store);
+    GenerateEscape<P>::generate(state, state.template getKingPiece<P>(), store);
     examineMoves<P,false>(curVal, moves, alpha, beta, depth, ev);
     // 打歩詰はdrop の王手が無ければ気にしなくて良い
     return curVal;
