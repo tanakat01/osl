@@ -14,6 +14,7 @@
 
 namespace osl
 {
+  class MoveVector;
   namespace move_generator
   {
     /**
@@ -152,7 +153,13 @@ namespace osl
 	}
       }
     };
+
   } // namespace move_generator
+  struct GenerateEscapeKing
+  {
+    template <class State>
+    static void generate(const State& state, MoveVector& out);
+  };
   using move_generator::GenerateEscape;
 } // namespace osl
 #endif // _GENERATE_ESCAPE_MOVES_H

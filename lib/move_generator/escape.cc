@@ -1,7 +1,6 @@
 #include "osl/move_generator/escape.h"
 #include "osl/move_generator/escape.tcc"
 #include "osl/move_generator/pieceOnBoard.tcc"
-#include "osl/move_action/store.h"
 #if 0
 #  include "osl/move_action/checkFilter.h"
 #endif
@@ -14,6 +13,8 @@ namespace osl
     // explicit template instantiation
     template struct Escape<BLACK,NumEffectState, move_action::Store>;
     template struct Escape<WHITE,NumEffectState, move_action::Store>;
+
+    template void GenerateEscapeKing::generate(const NumEffectState&, MoveVector&);
 
 #if 0
     // checkFilter
