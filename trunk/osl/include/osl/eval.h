@@ -112,8 +112,23 @@ namespace osl{
   // 先手有利 +, 後手有利 -
   // 歩100点
   class PieceEval{
+    int val;
   public:
-    int eval(BitSimpleState const& state);
+    PieceEval(BitSimpleState const& state);
+    int getVal() const{ return val; }
+    // 駒の増減はなし
+    // しかし，promote時は有効
+    void doSimpleMove(Position from,Position to,int promoteMask){
+    }
+    void undoSimpleMove(Position from,Position to,int promoteMask){
+    }
+    void doPutMove(Position to,Ptype ptype){}
+    void undoPutMove(Position to,Ptype ptype){}
+    void doCaptureMove(Position from, Position to,Piece p1,int promoteMask){
+    }
+    void undoCaptureMove(Position from, Position to,Ptype capturePtype,int promoteMask){
+    }
+
   };
 
   // ゲームの進行度
@@ -123,5 +138,37 @@ namespace osl{
   };
 
   // 
+  template<class State,class EvalT>
+  class EvalState : public State{
+  private:
+    EvalT ev;
+  public:
+    explicit EvalState(State const& state) :State(state),ev(state){
+    }
+    void doSimpleMove(Position from, Position to, int promoteMask){
+      State::doSimpleMove(from,to,promoteMask);
+      ev.doSimpleMove(from,to,promoteMask);
+    }
+    void undoSimpleMove(Position from, Position to, int promoteMask){
+      State::undoSimpleMove(from,to,promoteMask);
+      ev.undoSimpleMove(from,to,promoteMask);
+    }
+    void doPutMove(Position to,Ptype ptype){
+      State::doPutMove(to,ptype);
+      ev.doPutMove(to,ptype);
+    }
+    void undoPutMove(Position to,Ptype ptype){
+      State::undoPutMove(to,ptype);
+      ev.undoPutMove(to,ptype);
+    }
+    void doCaptureMove(Position from, Position to, Piece p1,int promoteMask){
+      State::doCaptureMove(from,to,p1,promoteMask);
+      ev.doCaptureMove(from,to,p1,promoteMask);
+    }
+    void undoCaptureMove(Position from, Position to, Ptype capturePtype,int promoteMask){
+      State::undoCaptureMove(from,to,capturePtype,promoteMask);
+      ev.undoCaptureMove(from,to,capturePtype,promoteMask);
+    }
+  };
 }
 #endif // _EVAL_H

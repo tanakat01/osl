@@ -21,6 +21,11 @@ static void testDiffFile(const std::string& fileName){
     hState.doMove(move);
     CPPUNIT_ASSERT( hState.isConsistent() );
   }
+  for(int i=(int)(moves.size()-1);i>=0;i--){
+    Move move=moves[i];
+    hState.undoMove(move);
+    CPPUNIT_ASSERT( hState.isConsistent() );
+  }
 }
 
 
