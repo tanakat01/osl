@@ -2,8 +2,6 @@
 std::ostream& operator<<(std::ostream& os,const Position pos){
   if(pos==OFFBOARD)
     return os << "OFF";
-  else if(pos==NOTUSED)
-    return os << "NON";
   return os << getX(pos) << '-' << getY(pos);
 }
 
