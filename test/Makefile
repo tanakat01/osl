@@ -72,8 +72,8 @@ Q_CATEGORY_OBJS = $(patsubst %.o,category/%.o,$(CATEGORY_OBJS))
 OBJS = testAll.o $(BOARD_OBJS) $(Q_SEARCH_OBJS) $(Q_PPAIR_OBJS) $(Q_CATEGORY_OBJS)
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
-mt%Test: mt%Test.o $(OSL_LIB_DIR)/libosl.a testOne.o mtdfdebug.o
-	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< mtdfdebug.o $(LDFLAGS) $(LOADLIBES) 
+mt%Test: mt%Test.o $(OSL_LIB_DIR)/libosl.a testOne.o search/mtdfdebug.o
+	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< search/mtdfdebug.o $(LDFLAGS) $(LOADLIBES) 
 %Test: %Test.o $(OSL_LIB_DIR)/libosl.a testOne.o
 	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< $(LDFLAGS) $(LOADLIBES) 
 %.t: %.t.o $(OSL_LIB_DIR)/libosl.a testOne.o

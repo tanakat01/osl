@@ -296,7 +296,7 @@ selectBestMoveByHigherF(int limit, MtdfMoveSorter<P>& lowerMoves,
   {
     higherMoves.dump(5);
     typename MtdfMoveSorter<P>::iterator p = higherMoves.begin();
-    const int bestValue = p->first;
+    int bestValue = p->first;
     if (isWinValue(P, bestValue))
     {
       // 十分高ければもうどの手でも良い(現在は詰みを見つけたとき)
@@ -315,7 +315,10 @@ selectBestMoveByHigherF(int limit, MtdfMoveSorter<P>& lowerMoves,
 
       int val,maxVal=lastF-delta(P);
       if (testMove<P>(moveToTry, val, maxVal, limit))
+      {
+	bestValue = val;
 	nextJobs.insert(std::make_pair(val, moveToTry)); // トップ交替
+      }
     }
     higherMoves.swap(nextJobs);
   }
