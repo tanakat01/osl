@@ -87,11 +87,15 @@ OpeningBookTracer::update(Move move)
 }
 
 osl::Move osl::record::
-OpeningBookTracer::selectMove(Player turn, bool verbose, bool isRandom) const
+OpeningBookTracer::
+selectMove(Player turn, bool verbose, int randomness) const
 {
-  int maxWin = -1, maxIndex = -1;
+  assert(randomness >= 0);
+  if (randomness < 0)
+    randomness = 0;
+  int maxWin = -1-randomness, maxIndex = -1-randomness;
   vector<OBMove> moves = book.getMoves(stateIndex);
-  if (isRandom)
+  if (randomness)
     std::random_shuffle(moves.begin(), moves.end());
   
   for (size_t index=0; index<moves.size(); ++index)
@@ -104,7 +108,7 @@ OpeningBookTracer::selectMove(Player turn, bool verbose, bool isRandom) const
       std::cerr << move << "," << winNum << "/" << loseNum << std::endl;
     if (turn == BLACK) 
     {
-      if (winNum >= maxWin)
+      if (winNum >= maxWin + randomness)
       {
 	maxWin=winNum;
 	maxIndex=index;
@@ -112,7 +116,7 @@ OpeningBookTracer::selectMove(Player turn, bool verbose, bool isRandom) const
     }
     else 
     {
-      if (loseNum >= maxWin)
+      if (loseNum >= maxWin + randomness)
       {
 	maxWin=winNum;
 	maxIndex=index; 
