@@ -208,7 +208,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 				   bestMove);
     if (bestMove == record->moves.end())
     {
-      if (record->hasPawnCheckMate
+      if ((record->bestResultInSolved == PawnCheckMate)
 	  && (! record->noPromoteMoves.empty()))
       {
 	const CheckMoveList::iterator nextMove = record->noPromoteMoves.begin();
@@ -220,10 +220,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 	continue;
       }
 
-      if (record->hasPawnCheckMate)
-	record->proofDisProof = PawnCheckMate;
-      else
-	record->propagateNoCheckMate(NoCheckMate);
+      record->propagateNoCheckMate(record->bestResultInSolved);
       return;
     }
 
@@ -231,7 +228,9 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     record->bestMove = &*bestMove;
     if (bestMove->record && getProof(bestMove->record->proofDisProof)==0)
     {
-      record->propagateCheckMate();
+      check_assert(! isPawnDropFoul(bestMove->record->proofDisProof, 
+				    bestMove->move));
+      record->propagateCheckMate(CheckMate);
       CheckMateRecorder::setLeaveReason("checkmate found");
       return; // 詰み
     }
@@ -285,28 +284,22 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 		 || (bestMove->record->parent == record)
 		 || record->finalByDominance);
 
-    if ((getProof(bestMove->record->proofDisProof) == 0)
-	&& (! isPawnDropFoul(bestMove->record->proofDisProof, 
-			     bestMove->move)))
-    {
-      record->propagateCheckMate();
-      CheckMateRecorder::setLeaveReason("checkmate found after move");
-      return; // 詰み
-    }
     if (getProof(bestMove->record->proofDisProof) == 0)
     {
+      if (! isPawnDropFoul(bestMove->record->proofDisProof, 
+			   bestMove->move))
+      {
+	record->propagateCheckMate(CheckMate); // CheckMate instead of NoEscape
+	CheckMateRecorder::setLeaveReason("checkmate found after move");
+	return; // 詰み
+      }
       // 打歩詰め
-      record->hasPawnCheckMate = true;
-      record->solvedMoves.splice(record->solvedMoves.begin(), 
-				 record->moves, bestMove);
+      record->addToSolvedInAttack(bestMove, PawnCheckMate);
       continue;
     }
     if (getDisProof(bestMove->record->proofDisProof) == 0) // 不詰
     {
-      if (bestMove->record->proofDisProof == PawnCheckMate)
-	record->hasPawnCheckMate = true;
-      record->solvedMoves.splice(record->solvedMoves.begin(), 
-				 record->moves, bestMove);
+      record->addToSolvedInAttack(bestMove, bestMove->record->proofDisProof);
       continue;
     }
   }
@@ -321,7 +314,7 @@ setUpDefenseNode(CheckHashRecord *record)
   const Position opKingPosition=(*state).template getKingPosition<P>();
   /** 王手をかけたら自玉が取られる状態になった場合 */
   if (state->hasEffectBy(alt(P),opKingPosition)){
-    record->propagateNoCheckMate();
+    record->propagateNoCheckMate(NoCheckMate);
     return true; // 不詰み
   }
   const size_t moveSize = 
@@ -413,10 +406,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 	continue;
       }
       CheckMateRecorder::setLeaveReason("no unsolved moves");
-      if (record->hasCheckMate)
-	record->propagateCheckMate();
-      else
-	record->propagateCheckMate(NoEscape);
+      record->propagateCheckMate(record->bestResultInSolved);
       return;
     }
     check_assert(bestMove != record->moves.end());
