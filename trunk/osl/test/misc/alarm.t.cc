@@ -21,9 +21,11 @@ void AlarmTest::
 testOne()
 {
   volatile int alarm_caught = 0;
-  Alarm::set(1, &alarm_caught);
+  AlarmSwitch notify(&alarm_caught);
+  Alarm::set(1, notify);
   pause();
   CPPUNIT_ASSERT(alarm_caught);
+  Alarm::reset(notify);
 }
 
 CPPUNIT_TEST_SUITE_REGISTRATION(AlarmTest);

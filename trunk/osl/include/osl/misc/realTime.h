@@ -78,6 +78,12 @@ namespace misc
       gettimeofday (&now , 0);
       return diff(end, now);
     }
+    int getTimeLeftInSeconds () const
+    {
+      timeval now;
+      gettimeofday (&now , 0);
+      return diff(end, now).tv_sec;
+    }
     timeval getConsumed () const
     {
       timeval now;

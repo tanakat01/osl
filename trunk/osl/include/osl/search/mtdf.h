@@ -73,18 +73,7 @@ namespace osl
        * 通常呼ばれるメソッド
        * @param limit 1400で最大14手先まで読む
        */
-      const Move computeBestMove(int limit,
-				 const RealTime& timer=RealTime(60))
-      {
-	this->timer = timer;
-	Move best_move;
-	if (memory_tester.state().getTurn()==BLACK)
-	  best_move = computeBestMoveOfPlayer<BLACK>(limit);
-	else
-	  best_move = computeBestMoveOfPlayer<WHITE>(limit);
-	return best_move;
-      }
-
+      const Move computeBestMove(int limit, const RealTime& timer=RealTime(60));
       /**
        * computeBestMove の iterative deepening version
        * @param limit controls search depth
@@ -98,6 +87,7 @@ namespace osl
 					    const misc::RealTime& timer
 					    =misc::RealTime(60));
 
+      const AlarmSwitch alarmSwitch();
     private:
       // トップレベルの大きな関数
       /** メインの探索 */

@@ -41,6 +41,7 @@ computeBestMoveIteratively(int limit, const int step,
 			   const misc::RealTime& timer)
 {
   this->timer = timer;
+  base_t::setTimeOut(timer.getTimeLeftInSeconds());
   base_t::recorder.resetNodeCount();
   int limit_iterative = initial_limit;
   Move last_best_move = Move::INVALID();
@@ -61,17 +62,17 @@ computeBestMoveIteratively(int limit, const int step,
       base_t::recorder.finishSearch(search_move.getMove(), consumed,
 				    base_t::table->isVerbose());
 
-      if (base_t::table->isVerbose())
-	std::cerr << "selected " 
-		  << record::csa::show(search_move.getMove()) << "\n";
+      limit_iterative += step;
+      last_best_move = search_move.getMove();
       if (base_t::recorder.nodeCount() *8 > node_limit)
       {
 	if (base_t::table->isVerbose())
 	  std::cerr << "iteration stop\n";
-	return search_move.getMove();
+	goto finish;
       }
-      limit_iterative += step;
-      last_best_move = search_move.getMove();
+      if (base_t::table->isVerbose())
+	std::cerr << "selected " 
+		  << record::csa::show(search_move.getMove()) << "\n";
     }
     if (base_t::table->isVerbose())
       std::cerr << "go to final iteration\n";
@@ -92,6 +93,8 @@ computeBestMoveIteratively(int limit, const int step,
   {
     std::cerr << "unkown exception\n";
   }
+finish:
+  base_t::resetTimeOut();
   if (base_t::table->isVerbose())
     std::cerr << "selected " << record::csa::show(last_best_move) << "\n";
   return last_best_move;
@@ -300,7 +303,7 @@ alphaBetaSearch(const SearchMove& move,
   assert(eval::notLessThan(P, w.beta(), w.alpha()));
   assert(eval::betterThan(P, w.alpha(), base_value));
 
-  if (! timer.timeLeft())
+  if ((! base_t::timerAvailable()) && (! timer.timeLeft()))
     throw misc::NoMoreTime();
 
   typedef alpha_beta::DoUndoAlphaBeta<AlphaBeta,P> helper_t;

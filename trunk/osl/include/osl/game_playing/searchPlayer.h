@@ -2,6 +2,7 @@
 #define GAME_PLAYING_SEARCHPLAYER_H
 
 #include "osl/game_playing/computerPlayer.h"
+#include "osl/misc/alarm.h"
 #include <boost/scoped_ptr.hpp>
 
 namespace osl
@@ -29,6 +30,7 @@ namespace osl
       bool verbose;
       boost::scoped_ptr<search::SimpleHashTable> table_ptr;
       boost::scoped_ptr<search::SearchRecorder> recorder_ptr;
+      AlarmSwitch stop_flag;
     public:
       SearchPlayer();
       ~SearchPlayer();
@@ -49,6 +51,7 @@ namespace osl
       const search::SimpleHashTable* table() const { return table_ptr.get(); }
       const search::SearchRecorder& recorder() const { return *recorder_ptr; }
 
+      void stopSearchNow();
       /**
        * searchWithSecondsForThisMove を呼び出す
        */

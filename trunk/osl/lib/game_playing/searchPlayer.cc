@@ -7,20 +7,33 @@
 #include "osl/search/timeControl.h"
 #include "osl/search/searchEvalBase.h"
 #include "osl/checkmate/checkmateSearcher.h"
+#include <iostream>
 
 osl::game_playing::
 SearchPlayer::SearchPlayer()
   : limit(1200), node_limit(200000), table_size(1000000),
     table_record_limit(-5), initial_limit(600), deepening_step(200),
     total_checkmate_limit(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT),
-    verbose(false),
-    recorder_ptr(new SearchRecorder("/dev/null"))
+    verbose(false), 
+    recorder_ptr(new SearchRecorder("/dev/null")),
+    stop_flag(0)
 {
 }
 
 osl::game_playing::
 SearchPlayer::~SearchPlayer()
 {
+}
+
+void osl::game_playing::
+SearchPlayer::stopSearchNow()
+{
+  if (! stop_flag.notify)
+  {
+    std::cerr << "SearchPlayer stop_flag is null\n";
+    return;
+  }
+  *stop_flag.notify = Alarm::TIMEOUT;
 }
 
 void osl::game_playing::
