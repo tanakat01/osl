@@ -59,7 +59,7 @@ GXX=g++
 		| sed 's/\($$*\)\.o[ :]*/\1.o $(subst /,\/,$@) : /g' > $@; \
 		  [ -s $@ ] || rm -f $@
 
-%Test: %Test.o
+%Test: %Test.o $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(CXXFLAGS) -o $@ testOne.cc $< $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
 # make binary forcibly adding -O0 flags so that gdb can well trace the program
 %Test.gdb: %Test.cc %Test.o
