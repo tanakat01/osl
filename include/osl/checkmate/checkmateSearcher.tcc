@@ -370,6 +370,7 @@ attack(unsigned int proof_limit, unsigned int disproof_limit,
       check_assert(! pdp.isLoopDetection());
       record->addToSolvedInAttack(*bestMove, pdp);
 #ifdef DISPROOF_SIMULATION
+      assert(bestMove->move.isValid());
       if (bestMove->move.isDrop())
       {
 	const Ptype ptype = bestMove->move.ptype();
@@ -776,7 +777,7 @@ template<typename State,class Table,class HEstimator,class CostEstimator>
 template<osl::Player P>
 osl::checkmate::ProofDisproof osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
 hasEscapeMove(State& s, const PathEncoding& rootPath, 
-	      size_t search_node_limit, Move lastMove)
+	      size_t search_node_limit, Move last_move)
 {
   assert(P == attacker);
   assert(s.getTurn()==alt(P));
@@ -793,14 +794,14 @@ hasEscapeMove(State& s, const PathEncoding& rootPath,
     CheckHashRecord *root = table.root();
     root->distance = path.getDepth()-1;
     root->moves.clear();
-    root->moves.push_back(CheckMove(lastMove));
+    root->moves.push_back(CheckMove(last_move));
     root->bestMove = &*root->moves.begin();
     CheckTableUtil::allocate(record, table, state->getHash(), white_stand,
 			     path, root);
   }
   if (record->proofDisproof().isFinal())
   {
-    if (record->proofDisproof().isPawnDropFoul(lastMove))
+    if (record->proofDisproof().isPawnDropFoul(last_move))
       return ProofDisproof::PawnCheckmate();
     return record->proofDisproof();
   }
@@ -837,7 +838,7 @@ hasEscapeMove(State& s, const PathEncoding& rootPath,
 	|| exceedRootTolerance(proof_number, disproof_number, continuousNoExpandLoop))
     {
       clearNodeCount();
-      if (record->proofDisproof().isPawnDropFoul(lastMove))
+      if (record->proofDisproof().isPawnDropFoul(last_move))
 	return ProofDisproof::PawnCheckmate();
       return record->proofDisproof();
     }

@@ -8,6 +8,7 @@ using namespace osl;
 class MoveTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(MoveTest);
+  CPPUNIT_TEST(testPass);
   CPPUNIT_TEST(testValid);
   CPPUNIT_TEST_SUITE_END();
 public:
@@ -17,6 +18,15 @@ public:
 
     const Move bug = Move::makeDirect(-58698240);
     CPPUNIT_ASSERT(! bug.isValid()); // KINGを取る55桂打
+  }
+  void testPass()
+  {
+    const Move pass = Move::PASS();
+    // 以下のメソッドは安全に呼べる
+    CPPUNIT_ASSERT_EQUAL(PTYPE_EMPTY, pass.ptype());
+    CPPUNIT_ASSERT_EQUAL(PTYPE_EMPTY, pass.oldPtype());
+    CPPUNIT_ASSERT_EQUAL(Position::STAND(), pass.from());
+    CPPUNIT_ASSERT_EQUAL(Position::STAND(), pass.to());
   }
 };
 

@@ -496,6 +496,7 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
   }
   Move escape_move = oracle.best_move;
   check_assert(escape_move.player() == alt(P));
+  assert(escape_move.isValid());
   if (! escape_move.isDrop())
   {
     const Ptype existing = state->getPieceOnBoard(escape_move.to()).ptype();

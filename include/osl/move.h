@@ -18,6 +18,9 @@ namespace osl
 {
   /**
    * 圧縮していない moveの表現 .
+   * - invalid: isInvalid 以外の演算はできない
+   * - pass: from, to, ptype, oldPtype はとれる．player()はとれない．
+   * 
    * Pieceとpromotepをそろえる 
    * 下位から 
    * - from     : 8 bit 
@@ -34,6 +37,7 @@ namespace osl
     explicit Move(int value) : move(value)
     {
     }
+    enum { PASS_VALUE=0, INVALID_VALUE=1 };
   public:
     int intValue() const { return move; }
     /** 一局面辺りの合法手の最大値 
@@ -52,11 +56,16 @@ namespace osl
 	      | (static_cast<int>(player)<<28));
     }
   public:
-    Move() : move(0)
+    Move() : move(INVALID_VALUE)
     {
     }
+    /** INVALID でも PASS でもない. isValid()かどうかは分からない．*/
+    bool isNormal() const { 
+      return (move != INVALID_VALUE) && (move != PASS_VALUE);
+    }
     static const Move makeDirect(int value) { return Move(value); }
-    static const Move PASS() { return Move(0); }
+    static const Move PASS() { return Move(PASS_VALUE); }
+    static const Move INVALID() { return Move(INVALID_VALUE); }
     /**
      * 移動
      */
@@ -69,6 +78,7 @@ namespace osl
       move_assert(isValid(capture_ptype));
       move_assert(isValid(player));
       init(from, to, ptype, capture_ptype, is_promote, player);
+      assert(isValid());
     }
     /**
      * drop
@@ -79,66 +89,77 @@ namespace osl
       move_assert(isValid(ptype));
       move_assert(isValid(player));
       init(Position::STAND(), to, ptype, PTYPE_EMPTY, false, player);
+      assert(isValid());
     }
 
     const Position from() const 
     {
+      assert(! isInvalid());
+      move_assert(isValidOrPass());
       const Position result = Position::makeDirect(move & 0xff);
-      move_assert(result.isValid());
       return result;
     }
     const Position to() const {
+      assert(! isInvalid());
+      move_assert(isValidOrPass());
       const Position result = Position::makeDirect((move >> 8) & 0xff);
-      move_assert(result.isValid());
       return result;
     }
     int promoteMask() const {
+      assert(isNormal());
       return (static_cast<int>(move)&(1<<19));
     }
     static int promoteMask(bool is_promote) {
       return is_promote<<19;
     }
-    bool isPromote() const { return (move & (1<<19)); }
-    bool isDrop() const { return from().isPieceStand(); }
+    bool isPromote() const { assert(isNormal()); return (move & (1<<19)); }
+    bool isDrop() const { assert(isNormal()); return from().isPieceStand(); }
       
     Ptype ptype() const {
+      assert(! isInvalid());
+      move_assert(isValidOrPass());
       const Ptype result = static_cast<Ptype>((move >> 24) & 0xf);
-      move_assert(isValid(result));
       return result;
     }
     /** 移動後のPtype, i.e., 成る手だった場合成った後 */
     PtypeO ptypeO() const {
+      assert(isNormal());
       const PtypeO result = static_cast<PtypeO>(move >> 24);
-      move_assert(isValid(result));
       return result;
     }
     /** 移動前のPtypeO, i.e., 成る手だった場合成る前 */
     PtypeO oldPtypeO() const {
+      assert(isNormal());
       const PtypeO result = static_cast<PtypeO>((move>>24)+((move >> (19-3))&8));
-      move_assert(isValid(result));
       return result;
     }
     /** 移動前のPtype, i.e., 成る手だった場合成る前 */
-    Ptype oldPtype() const { return getPtype(oldPtypeO()); }
+    Ptype oldPtype() const { 
+      assert(! isInvalid());
+      move_assert(isValidOrPass());
+      const PtypeO old_ptypeo = static_cast<PtypeO>((move>>24)+((move >> (19-3))&8));
+      return getPtype(old_ptypeo); 
+    }
     Ptype capturePtype() const {
+      assert(isNormal());
       const Ptype result = static_cast<Ptype>((move>>20)&0xf);
-      move_assert(isValid(result));
       return result;
     }
 
     Player player() const {
+      assert(isNormal());
       const Player result = static_cast<Player>(move>>28);
-      move_assert(isValid(result));
       return result;
     }
 
     const Move noPromote() const {
+      assert(isNormal());
       move_assert(move.isPromote() && isPromoted(move.ptype()));
       return Move(move^((1<<19)|(1<<27)));
     }
     void setCapturePtype(Ptype capture_ptype)
     {
-      assert(move);
+      assert(isNormal());
       unsigned int result = static_cast<unsigned int>(move);
       result &= ~(15 << 20);
       result += static_cast<unsigned int>(capture_ptype) << 20;
@@ -146,10 +167,10 @@ namespace osl
     }
 
     bool isValid() const;
-    bool isPass() const { return move == PASS().move; }
+    bool isInvalid() const { return move == INVALID_VALUE; }
+    bool isPass() const { return move == PASS_VALUE; }
     bool isValidOrPass() const { return isPass() || isValid(); }
   };
-
 
   inline bool operator<(Move lhs, Move rhs)
   {

@@ -165,7 +165,7 @@ namespace osl
 					  unsigned short& oracle_age)
       {
 	assert(state.getTurn() == P);
-	if (last_move.isDrop())
+	if (last_move.isPass() || last_move.isDrop())
 	  return false;
 
 	const PieceStand black_stand = state.getHash().blackStand();
@@ -221,7 +221,7 @@ namespace osl
 	    = get(P).searcher.getTable().find(state.getHash());
 	  assert(record);
 	  get(P).oracles.addProofOracle(state, record);
-	  if (! last_move.isDrop())
+	  if ((! last_move.isPass()) && (! last_move.isDrop()))
 	  {
 	    get(P).oracles_last_move.addOracle(state, last_move, record);
 	  }

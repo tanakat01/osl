@@ -163,6 +163,7 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
     return;
   Move check_move = oracle.oracle();
   check_assert(check_move.player() == P);
+  assert(check_move.isValid());
   if (! check_move.isDrop())
   {
     const Ptype existing = state->getPieceOnBoard(check_move.to()).ptype();

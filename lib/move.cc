@@ -10,6 +10,8 @@ namespace osl
 
 bool osl::Move::isValid() const
 {
+  if (! isNormal())
+    return false;
   const Position from = this->from();
   if (! from.isValid())
     return false;
@@ -25,6 +27,8 @@ bool osl::Move::isValid() const
 
 std::ostream& osl::operator<<(std::ostream& os,const Move move)
 {
+  if (move.isInvalid())
+    return os << "MOVE_INVALID";
   if (move.isPass())
     return os << "MOVE_PASS";
   const Player turn = move.player();

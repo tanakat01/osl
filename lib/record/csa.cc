@@ -77,8 +77,10 @@ show(Player player)
 const std::string osl::record::csa::
 show(Move move)
 {
-  if (move.isPass())
+  if (move.isInvalid())
     return "%TORYO";
+  if (move.isPass())
+    return "%PASS";		// FIXME: not in CSA protocol
   return show(move.player())
     + show(move.from())
     + show(move.to())

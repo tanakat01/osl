@@ -66,6 +66,8 @@ OraclePoolLastMove::addOracle(const SimpleState& state, Move last_move,
 			      const CheckHashRecord* oracle)
 {
   assert(state.getTurn() == alt(oracles->defender));
+  if (last_move.isPass())
+    return;
   const Position king_position = state.getKingPosition(oracles->defender);
   assert(oracle->hasProofPieces());
   oracles->get(king_position,last_move) = oracle;
@@ -78,6 +80,8 @@ OraclePoolLastMove::findOracle(const SimpleState& state,
 {
   assert(state.getTurn() == alt(oracles->defender));
   if (oracle_age)
+    return 0;
+  if (last_move.isPass())
     return 0;
   
   const Position king_position = state.getKingPosition(oracles->defender);
