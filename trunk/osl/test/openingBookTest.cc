@@ -42,7 +42,7 @@ void OpeningBookTest::testMove()
     for (size_t i=0; i<moves.size(); ++i)
     {
       const osl::Move& m = moves[i];
-      osl::record::OMove om(m);
+      osl::record::opening::OMove om(m);
       CPPUNIT_ASSERT_EQUAL(osl::getFrom(m), om.getFrom());
       CPPUNIT_ASSERT_EQUAL(osl::getTo(m), om.getTo());
       CPPUNIT_ASSERT_EQUAL(osl::isPromote(m), om.isPromote());
