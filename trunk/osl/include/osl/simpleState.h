@@ -380,9 +380,6 @@ namespace osl
     template<Player P,Ptype Type,class Action,Direction Dir>
     void forEachEffectOfPieceDir(Position piecePosition,Action & action,Int2Type<true>) const {
       const Offset offset=DirectionPlayerTraits<Dir,P>::offset;
-#if 0
-      assert(offset!=35);
-#endif
       action.template doAction<P>(getPieceAt(piecePosition),piecePosition+offset);
     }
 

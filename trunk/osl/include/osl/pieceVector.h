@@ -14,7 +14,7 @@ namespace osl
      */
     void sort();
   };
-  std::ostream& operator<<(std::ostream& os,PieceVector const& mv);
+  std::ostream& operator<<(std::ostream& os,const PieceVector&);
 } 
 #endif // _PIECE_VECTOR_H
 // ;;; Local Variables:

@@ -356,30 +356,29 @@ namespace osl
 
     /** 
      * pos にある駒を取る move を生成して action の member を呼び出す.
-     * 速度重視ではなく，実装時間重視 
      * @param action たとえば AlwayMoveAction
      */
     template<Player P,class Action>
     void forEachEffect(Position pos,Action & action) const {
-      PieceMask pieceMask=getOnBoardMask(P)&getEffect(pos);
+      const PieceMask pieceMask=getOnBoardMask(P)&getEffect(pos);
 #ifdef FAST_INT64
       mask_t mask=pieceMask.getMask(0);
       while (mask!=(mask_t)0)
       {
-	int num=getOne(mask);
+	const int num=getOne(mask);
 	action.template doAction<P>(getPieceOf(num),pos);
       }
 #else
       mask_t mask0=pieceMask.getMask(0);
       while (mask0!=0)
       {
-	int num=getOne(mask0);
+	const int num=getOne(mask0);
 	action.template doAction<P>(getPieceOf(num),pos);
       }
       mask_t mask1=pieceMask.getMask(1);
       while (mask1!=0)
       {
-	int num=getOne(mask1)+32;
+	const int num=getOne(mask1)+32;
 	action.template doAction<P>(getPieceOf(num),pos);
       }
 #endif
