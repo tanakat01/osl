@@ -60,7 +60,7 @@ testProblems(SearchRecorder& recorder,
     if (! problems[i].acceptable(bestMove))
     {
       std::ofstream os("debug.dot");
-      search::analyzer::DotAnalyzer analyzer(table, os);
+      search::analyzer::DotAnalyzerAll analyzer(table, os);
       analyzer.analyze(eState.getHash(), 1000);
     }
 

@@ -91,11 +91,11 @@ namespace osl
        * 探索後のテーブルの分析.
        * limit 以内の手でroot の値を決めるのに必要な手だけを出力
        */
-      class DotAnalyzerAll : public DotAnalyzer
+      class DotAnalyzerProof : public DotAnalyzer
       {
       public:
-	DotAnalyzerAll(const SimpleHashTable&, std::ostream&);
-	~DotAnalyzerAll();
+	DotAnalyzerProof(const SimpleHashTable&, std::ostream&);
+	~DotAnalyzerProof();
 
 	void analyze(const HashKey& root, int limit) const;
 	void analyzeQuiescence(const HashKey& root) const;
