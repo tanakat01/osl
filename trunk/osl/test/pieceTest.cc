@@ -7,8 +7,8 @@ void pieceTest::testShow(){
     std::cout << num << ":" << numTable.getPtype(num) 
       //	      << "," << std::setbase(16) << numTable.getMaskLow(num) 
 	      << std::setbase(10) << std::endl;
-  //  std::cout << newPiece(BLACK,PPAWN,0,newPosition(3,5)) << std::endl;
-  //  std::cout << newPiece(WHITE,KING,30,newPosition(9,9)) << std::endl;
+  //  std::cout << newPiece(BLACK,PPAWN,0,newPosition(7,5)) << std::endl;
+  //  std::cout << newPiece(WHITE,KING,30,newPosition(1,9)) << std::endl;
 }
 void pieceTest::testBsf(){
   std::cout << "pieceTest::testBsf()" << std::endl;
@@ -17,29 +17,29 @@ void pieceTest::testBsf(){
   }
 }
 void pieceTest::testAddPosition(){
-  Piece p1=newPiece(BLACK,PPAWN,0,newPosition(3,5));
-  CPPUNIT_ASSERT( getPosition(p1)==newPosition(3,5));
-  p1+=newOffset(-1,2);
-  CPPUNIT_ASSERT( p1==newPiece(BLACK,PPAWN,0,newPosition(2,7)));
-  p1=setPosition(p1,newPosition(4,4));
-  CPPUNIT_ASSERT( p1==newPiece(BLACK,PPAWN,0,newPosition(4,4)));
+  Piece p1=newPiece(BLACK,PPAWN,0,newPosition(7,5));
+  CPPUNIT_ASSERT( getPosition(p1)==newPosition(7,5));
+  p1+=newOffset(1,2);
+  CPPUNIT_ASSERT( p1==newPiece(BLACK,PPAWN,0,newPosition(8,7)));
+  p1=setPosition(p1,newPosition(6,4));
+  CPPUNIT_ASSERT( p1==newPiece(BLACK,PPAWN,0,newPosition(6,4)));
 }
 void pieceTest::testIsEmpty(){
-  CPPUNIT_ASSERT( !isEmpty(newPiece(BLACK,PPAWN,0,newPosition(2,7))));
-  CPPUNIT_ASSERT( !isEmpty(newPiece(WHITE,KING,30,newPosition(4,4))));
+  CPPUNIT_ASSERT( !isEmpty(newPiece(BLACK,PPAWN,0,newPosition(8,7))));
+  CPPUNIT_ASSERT( !isEmpty(newPiece(WHITE,KING,30,newPosition(6,4))));
   CPPUNIT_ASSERT( isEmpty(PIECE_EMPTY));
   CPPUNIT_ASSERT( !isEmpty(PIECE_EDGE));
 }
 void pieceTest::testIsEdge(){
-  CPPUNIT_ASSERT( !isEdge(newPiece(BLACK,PPAWN,0,newPosition(2,7))));
-  CPPUNIT_ASSERT( !isEdge(newPiece(WHITE,KING,30,newPosition(4,4))));
+  CPPUNIT_ASSERT( !isEdge(newPiece(BLACK,PPAWN,0,newPosition(8,7))));
+  CPPUNIT_ASSERT( !isEdge(newPiece(WHITE,KING,30,newPosition(6,4))));
   CPPUNIT_ASSERT( !isEdge(PIECE_EMPTY));
   CPPUNIT_ASSERT( isEdge(PIECE_EDGE));
 }
 void pieceTest::testPromote(){
-  Piece p1=newPiece(BLACK,PAWN,0,newPosition(2,7));
+  Piece p1=newPiece(BLACK,PAWN,0,newPosition(8,7));
   Piece p2=promote(p1);
-  CPPUNIT_ASSERT( p2==newPiece(BLACK,PPAWN,0,newPosition(2,7)));
+  CPPUNIT_ASSERT( p2==newPiece(BLACK,PPAWN,0,newPosition(8,7)));
   Piece p3=unpromote(p2);
   CPPUNIT_ASSERT( p1==p3 );
   Piece p4=checkPromote(p1,0); 
