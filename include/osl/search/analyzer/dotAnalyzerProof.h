@@ -28,8 +28,8 @@ namespace osl
 	DotAnalyzerProof(const SimpleHashTable&, std::ostream&);
 	~DotAnalyzerProof();
 
-	void analyze(const HashKey& root, int limit) const;
-	void analyzeQuiescence(const HashKey& root) const;
+	void analyze(const HashKey& root, int limit);
+	void analyzeQuiescence(const HashKey& root);
       private:
 	/**
 	 * 上限/下限が bound 以上である証明木を描く.
@@ -39,7 +39,7 @@ namespace osl
 			   Player turn, int limit,
 			   const SimpleHashRecord *from, 
 			   const SimpleHashRecord *to, 
-			   const MoveLogProb& move) const;
+			   const MoveLogProb& move);
       };
     } // namespace analyzer
   } // namespace search
