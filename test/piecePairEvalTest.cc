@@ -1,6 +1,7 @@
 /* piecePairEvalTest.cc
  */
 #include "osl/piecePairEval.h"
+#include "osl/piecePairEval.tcc"
 #include "osl/csaString.h"
 #include "osl/bitSimpleState.h"
 #include <boost/scoped_ptr.hpp>
@@ -32,6 +33,35 @@ void testPieces(Piece p1, Piece p2)
 
 void piecePairEvalTest::testEval()
 {
+  BitSimpleState state(HIRATE);
+  const int start_value = PiecePairEval(state).getVal();
+  const Move m1 = newMove(newPosition(7,7),newPosition(7,6),PAWN,PTYPE_EMPTY,false,BLACK);
+  state.doMove(m1);
+  const int value1 = PiecePairEval(state).getVal();
+  const Move m12 = newMove(newPosition(3,3),newPosition(3,4),PAWN,PTYPE_EMPTY,false,BLACK);
+  state.doMove(m12);
+  const int value12 = PiecePairEval(state).getVal();
+  std::cerr << "value is " << start_value 
+	    << " ==> " << value1 
+	    << " ==> " << value12 
+	    << "\n";
+  CPPUNIT_ASSERT(start_value < value1);
+  CPPUNIT_ASSERT(value1 > value12);
+  state.undoMove(m12);
+  state.undoMove(m1);
+  const Move m2 = newMove(newPosition(2,7),newPosition(2,6),PAWN,PTYPE_EMPTY,false,BLACK);
+  state.doMove(m2);
+  const int value2 = PiecePairEval(state).getVal();
+  std::cerr << "value is " << start_value << " ==> " << value2 << "\n";
+  CPPUNIT_ASSERT(start_value < value2);
+  state.undoMove(m2);
+  const Move m3 = newMove(newPosition(8,7),newPosition(8,6),PAWN,PTYPE_EMPTY,false,BLACK);
+  state.doMove(m3);
+  const int value3 = PiecePairEval(state).getVal();
+  std::cerr << "value is " << start_value << " ==> " << value3 << "\n";
+  CPPUNIT_ASSERT(value3 < value1);
+  CPPUNIT_ASSERT(value3 < value2);
+#if 0
   BitSimpleState state=CsaString(
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
@@ -48,11 +78,29 @@ void piecePairEvalTest::testEval()
 "+\n").getInitialState();
   PiecePairEval eval(state);
   std::cerr << "value is " << eval.getVal() << "\n";
+
+  state=CsaString(
+"P1-KY-KE-GI-KI *  * -HI-KE-KY\n"
+"P2 * -HI *  * -KA-OU *  *  * \n"
+"P3-FU * -FU-FU-FU * -GI-FU-FU\n"
+"P4 *  *  *  *  * -FU *  *  * \n"
+"P5 * -FU * +KA *  *  *  *  * \n"
+"P6 *  * +FU *  *  * +FU * +FU\n"
+"P7+FU+FU * +FU+FU+FU+KE *  * \n"
+"P8 * +GI+KI *  *  * +GI *  * \n"
+"P9+KY+KE *  * +OU+KI *  * +KY\n"
+"P+00FU\n"
+"P+00FU\n"
+"P+00KI\n"
+"+\n").getInitialState();
+  PiecePairEval eval2(state);
+  std::cerr << "value is " << eval2.getVal() << "\n";
+#endif
 }
 
 void piecePairEvalTest::testLoad()
 {
-  const char *filename = "../nodist/data/01.pair";
+  const char *filename = "../nodist/data/01.pair2";
   piecePairEvalTable.loadFromTextFile(filename);
 }
 

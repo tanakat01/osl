@@ -24,7 +24,7 @@ void osl::PiecePairEvalTable::writeInTextFile(const char *filename) const
   for (unsigned int i=0; i<maxPairIndex; ++i)
   {
     os << values[i] << ' ';
-    if (i % 82 == 0)
+    if (i % 82 == 81)
       os << '\n';
   }
 }
@@ -33,6 +33,7 @@ void osl::PiecePairEvalTable::loadFromTextFile(const char *filename) const
 {
   int absMax = 0;
   double average = 0;
+  std::cerr << "PiecePairEvalTable loading  " << filename << "\n";
   std::ifstream is(filename);
   for (unsigned int i=0; i<maxPairIndex; ++i)
   {
@@ -50,7 +51,6 @@ void osl::PiecePairEvalTable::loadFromTextFile(const char *filename) const
     std::cerr << "PiecePairEvalTable read error\n";
     abort();
   }
-  std::cerr << "PiecePairEvalTable loaded  " << filename << "\n";
   std::cerr << "absolute max " << absMax << "\n";
   std::cerr << "     average " << average << "\n";
   for (unsigned int i=0; i<maxPairIndex; ++i)
