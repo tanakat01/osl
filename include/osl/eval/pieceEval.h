@@ -3,92 +3,20 @@
 #ifndef _PIECEEVAL_H
 #define _PIECEEVAL_H
 
-#include "osl/misc/loki.h"
+#include "osl/eval/ptypeEvalTraits.h"
+#include "osl/eval/evalTraits.h"
 #include "osl/piece.h"
 #include "osl/ptype.h"
 #include "osl/move.h"
-#include "osl/eval/evalTraits.h"
-#include "osl/misc/carray.h"
 #include "osl/state/simpleState.h"
+#include "osl/misc/carray.h"
+#include "osl/misc/loki.h"
 #include <cassert>
 
 namespace osl
 {
   namespace eval
   {
-    template<Ptype T>
-    struct PtypeEvalTraits;
-  
-    template<>
-    struct PtypeEvalTraits<PAWN>{
-      static const int val=100;
-    };
-
-    template<>
-    struct PtypeEvalTraits<PPAWN>{
-      static const int val=600;
-    };
-
-    template<>
-    struct PtypeEvalTraits<LANCE>{
-      static const int val=400;
-    };
-
-    template<>
-    struct PtypeEvalTraits<PLANCE>{
-      static const int val=600;
-    };
-
-    template<>
-    struct PtypeEvalTraits<KNIGHT>{
-      static const int val=400;
-    };
-
-    template<>
-    struct PtypeEvalTraits<PKNIGHT>{
-      static const int val=600;
-    };
-
-    template<>
-    struct PtypeEvalTraits<SILVER>{
-      static const int val=550;
-    };
-
-    template<>
-    struct PtypeEvalTraits<PSILVER>{
-      static const int val=600;
-    };
-
-    template<>
-    struct PtypeEvalTraits<GOLD>{
-      static const int val=600;
-    };
-
-    template<>
-    struct PtypeEvalTraits<BISHOP>{
-      static const int val=800;
-    };
-
-    template<>
-    struct PtypeEvalTraits<PBISHOP>{
-      static const int val=1150;
-    };
-
-    template<>
-    struct PtypeEvalTraits<ROOK>{
-      static const int val=950;
-    };
-
-    template<>
-    struct PtypeEvalTraits<PROOK>{
-      static const int val=1300;
-    };
-
-    template<>
-    struct PtypeEvalTraits<KING>{
-      static const int val=10000;
-    };
-  
     class PtypeEvalTable
     {
     private:

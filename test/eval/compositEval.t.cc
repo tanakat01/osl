@@ -25,7 +25,7 @@ using namespace osl::eval;
 void CompositEvalTest::testLoad()
 {
   const char *filename = "../data/sibling.pair";
-  CPPUNIT_ASSERT(Piece_Pair_Eval_Table.loadFromBinaryFile(filename));
+  CPPUNIT_ASSERT(PiecePairRawTable::Table.loadFromBinaryOnce(filename));
 }
 
 void CompositEvalTest::testConsistent()

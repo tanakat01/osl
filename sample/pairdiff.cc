@@ -54,23 +54,23 @@ int main(int argc, char **argv)
   filename1 = argv[0];
   filename2 = argv[1];
 
-  boost::scoped_ptr<PiecePairEvalTable> table1(new PiecePairEvalTable());
+  boost::scoped_ptr<PiecePairRawTable> table1(new PiecePairRawTable());
   table1->loadFromBinaryFile(filename1);
-  boost::scoped_ptr<PiecePairEvalTable> table2(new PiecePairEvalTable());
+  boost::scoped_ptr<PiecePairRawTable> table2(new PiecePairRawTable());
   table2->loadFromBinaryFile(filename2);
 
-  for (unsigned int i=0; i<PiecePairEvalTable::maxPairIndex; ++i)
+  for (unsigned int i=0; i<PiecePairRawTable::maxPairIndex; ++i)
   {
     const int val1 = table1->value(i);
     const int val2 = table2->value(i);
     if (val1 != val2)
     {
       size_t i1, i2;
-      PiecePairEvalTable::meltIndex(i, i1, i2);
+      PiecePairRawTable::meltIndex(i, i1, i2);
       Position pos1, pos2;
       PtypeO ptypeo1, ptypeo2;
-      PiecePairEvalTable::meltIndex(i1, pos1, ptypeo1);
-      PiecePairEvalTable::meltIndex(i2, pos2, ptypeo2);
+      PiecePairRawTable::meltIndex(i1, pos1, ptypeo1);
+      PiecePairRawTable::meltIndex(i2, pos2, ptypeo2);
       show(std::cout, pos1, ptypeo1);
       std::cout << " ";
       show(std::cout, pos2, ptypeo2);

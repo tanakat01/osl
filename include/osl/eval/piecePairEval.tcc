@@ -1,0 +1,105 @@
+/* piecePairEval.tcc
+ */
+#ifndef EVAL_PIECE_PAIR_EVAL_TCC
+#define EVAL_PIECE_PAIR_EVAL_TCC
+
+#include "osl/eval/piecePairEval.h"
+
+template <class Table>
+osl::eval::
+PiecePairEval<Table>::PiecePairEval(const SimpleState& state) 
+{
+  for (int i=0; i<Piece::SIZE; i++) {
+    for (int j=i; j<Piece::SIZE; j++) {
+      val += Table::Table.valueOf
+	(PiecePairIndex::indexOfPieceNum(state, i), 
+	 PiecePairIndex::indexOfPieceNum(state, j));
+    }
+  }
+}
+
+template <class Table>
+void osl::eval::PiecePairEval<Table>::
+doSimpleMove(const SimpleState& state,Position from, Position to, 
+	     int promote_mask)
+{
+  piece_pair_assert(state.getPieceAt(from) != Piece::EMPTY());
+  piece_pair_assert(state.getPieceAt(to) == Piece::EMPTY());
+  val += diffAfterSimpleMove(state, from, to, promote_mask);
+}
+
+
+template <class Table>
+void osl::eval::PiecePairEval<Table>::
+doDropMove(const SimpleState& state,Position to,Ptype ptype)
+{
+  piece_pair_assert(state.getPieceAt(to) == Piece::EMPTY());
+  const Player player = state.getTurn();
+  val += diffAfterDropMove(state, to, newPtypeO(player, ptype));
+}
+
+template <class Table>
+void osl::eval::PiecePairEval<Table>::
+doCaptureMove(const SimpleState& state,
+	      Position from, Position to, Piece victim,int promote_mask)
+{
+  piece_pair_assert(state.getPieceAt(from) != Piece::EMPTY());
+  piece_pair_assert(state.getPieceAt(to) != Piece::EMPTY());
+  val += diffAfterCaptureMove(state, from, to, victim.ptypeO(), promote_mask);
+}
+
+template <class Table>
+int osl::eval::PiecePairEval<Table>::
+adjustPairs(const SimpleState& state,
+	    unsigned int old_index, unsigned int new_index)
+{
+  int diff = 0;
+  for (int i=0; i<Piece::SIZE; i++) 
+  {
+    const unsigned int target = 
+      PiecePairIndex::indexOfPieceNum(state, i);
+    diff -= Table::Table.valueOf(target, old_index);
+    // 以下は target==old_index で1回以上(駒台)マッチ
+    diff += Table::Table.valueOf(target, new_index);
+  }
+  diff -= Table::Table.valueOf(old_index, new_index); // 足しすぎた分
+  diff += Table::Table.valueOf(new_index, new_index);
+  return diff;
+}
+
+template <class Table>
+int osl::eval::PiecePairEval<Table>::
+adjustPairs(const SimpleState& state, 
+	    unsigned int old_index, unsigned int old_index2, 
+	    unsigned int new_index, unsigned int new_index2)
+{
+  int diff = 0;
+  for (int i=0;i<Piece::SIZE; i++) 
+  {
+    const unsigned int target = 
+      PiecePairIndex::indexOfPieceNum(state, i);
+    diff += Table::Table.valueOf(target, new_index);
+    diff += Table::Table.valueOf(target, new_index2);
+    diff -= Table::Table.valueOf(target, old_index);
+    diff -= Table::Table.valueOf(target, old_index2);
+  }
+
+  diff -= Table::Table.valueOf(old_index, new_index);
+  diff -= Table::Table.valueOf(old_index, new_index2);
+  diff -= Table::Table.valueOf(old_index2, new_index);
+  diff -= Table::Table.valueOf(old_index2, new_index2);
+  diff += Table::Table.valueOf(old_index, old_index2);
+
+  diff += Table::Table.valueOf(new_index, new_index);
+  diff += Table::Table.valueOf(new_index, new_index2);
+  diff += Table::Table.valueOf(new_index2, new_index2);
+  return diff;
+}
+
+
+
+#endif /* EVAL_PIECE_PAIR_EVAL_TCC */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
