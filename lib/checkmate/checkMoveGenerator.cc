@@ -15,6 +15,11 @@ namespace osl
     const HashEffectState&, CheckMoveList&, Move);
   template void checkmate::CheckMoveGenerator<WHITE>::generateEscape(
     const HashEffectState&, CheckMoveList&, Move);
+
+  template void checkmate::CheckMoveGenerator<BLACK>::generateAttack(
+    const HashEffectState&, CheckMoveList&);
+  template void checkmate::CheckMoveGenerator<WHITE>::generateAttack(
+    const HashEffectState&, CheckMoveList&);
 } // namespace osl
 
 // ;;; Local Variables:

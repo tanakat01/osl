@@ -181,10 +181,10 @@ attack(CheckHashRecord *record, ProofOracleAttack oracle)
     for (CheckMoveList::iterator p=record->moves.begin();
 	 p!=record->moves.end(); ++p)
     {
-      if ((! p->flags.isSet(MoveFlags::Solved))
-	  && (p->move == checkMove))
+      if (p->move == checkMove)
       {
-	record->bestMove = &*p;
+	if (! p->flags.isSet(MoveFlags::Solved))
+	  record->bestMove = &*p;
 	break;
       }
     }

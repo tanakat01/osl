@@ -136,15 +136,6 @@ namespace osl
       template <Player P>
       bool setUpDefenseNode(CheckHashRecord *record);
 
-      /** 
-       * 現在のstateで攻撃側の move を生成し record->moves, record->noPromoteMoves に書き出す 
-       * 子ノードを確保し，distance とコストを調整する
-       * @return 生成した手の数
-       */
-      template<Player P>
-      inline size_t generateAttackMoves(Position opKingPosition, 
-					CheckHashRecord *record);
-
       bool exceedNodeCount(unsigned int futureCost) const;
       static bool exceedRootTolerance(unsigned int proofNumber, unsigned int disProofNumber,
 				      unsigned int continuousNoExpandLoop);

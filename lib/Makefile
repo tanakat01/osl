@@ -76,7 +76,7 @@ SEARCH_OBJS = killerMoveTable.o searchRecorder.o \
 	tableAnalyzer.o quiescenceSearch.o 
 CHECKMATE_OBJS = \
 	simpleCheckHashTable.o arrayCheckHashTable.o \
-	checkmateSearcher.o checkMateRecorder.o checkMove.o \
+	checkmateSearcher.o checkMateRecorder.o checkMove.o oracleDisprover.o \
 	checkHashRecord.o checkMoveGenerator.o oraclePool.o oracleProver.o \
 	dualCheckMateSearcher.o proofDisProof.o dominanceTable.o \
 	checkTableAnalyzer.o limitToCheckCount.o checkStack.o sameBoardList.o

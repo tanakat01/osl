@@ -11,9 +11,6 @@
 #include "osl/checkmate/libertyEstimator.h"
 #include "osl/checkmate/pieceCost.h"
 #include "osl/checkmate/oracleProver.h"
-#include "osl/move_generator/addEffect.h"
-#include "osl/move_action/store.h"
-#include "osl/moveVector.h"
 #include "osl/applyMove.h"
 #ifdef CHECKMATE_DEBUG
 #  include "osl/stat/ratio.h"
@@ -27,13 +24,6 @@
 #define ROOT_PROOF_TOL 65536ul
 /** root で打切る反証数の閾値 */
 #define ROOT_DISPROOF_TOL 65536ul
-
-
-/** 打歩詰と普通の不詰を区別するときに定義
- * 定義しないと PawnCheckMate を返すべきところで NoCheckMate が帰ることがある
- * 定義すると，打歩詰になるまで，飛角歩が成らない手は読まない最適化を行う
- */
-#define PAWN_CHECKMATE_SENSITIVE
 
 namespace osl
 {
@@ -146,14 +136,24 @@ setUpAttackNode(CheckHashRecord *record)
     (*record).template propagateCheckMate<P>(NoEscape);
     return true; // 詰み
   }
-  const size_t moveSize = 
-    generateAttackMoves<P>(opKingPosition, record);
-  if (moveSize == 0)		// 王手をかける手がない
+
+  CheckMoveGenerator<P>::generateAttack(*state, record->moves);
+  for (CheckMoveList::iterator p=record->moves.begin(); p!=record->moves.end(); ++p)
+  {
+    CostEstimator::setAttackCost(P, *state, *p);
+    {
+      unsigned int proof, disProof;
+      HEstimator::attackH(attacker, *state, p->move, 
+			  proof, disProof);
+      p->hProof = proof;
+      p->hDisProof = disProof;
+    }
+  }
+  if (record->moves.empty())		// 王手をかける手がない
   {
     (*record).template propagateNoCheckMate<P>(NoCheckMate);
     return true; // 不詰み
   }
-  
   return false;
 }
 
@@ -648,56 +648,6 @@ hasEscapeMove(State& s, size_t searchNodeLimit, Move lastMove, int distance)
       continuousNoExpandLoop = 0;
     CheckMateRecorder::rootLog("hasEscapeMove", table.size(), continuousNoExpandLoop);
   }
-}
-
-template<typename State,class Table,class HEstimator,class CostEstimator>
-template<osl::Player P>
-size_t osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
-generateAttackMoves(Position opKingPosition, CheckHashRecord *record)
-{
-  CheckMoveList& out = record->moves;
-  
-  check_assert(out.empty());
-  typedef typename State::effect_state_t effect_state_t;
-  MoveVector moves;
-  move_action::Store store(moves);
-  move_generator::AddEffect<effect_state_t, move_action::Store>::
-    template generateMoves<P>(*state,opKingPosition,store);
-
-  size_t numMoves = 0;
-  out.reserve(moves.size());
-  for (size_t i=0; i<moves.size(); ++i)
-  {
-    const Ptype ptype = getPtype(moves[i]);
-    const Position to = getTo(moves[i]);
-    if ((ptype == KING) && state->hasEffectBy(alt(P), to)) // 自殺
-      continue;
-    CheckMove newMove(moves[i]);
-#ifdef PAWN_CHECKMATE_SENSITIVE
-    const Position from = getFrom(moves[i]);
-    if (! isOffBoard(from)
-	&& ((ptype == PAWN) || (ptype == ROOK) || (ptype == BISHOP))
-	&& (canPromotePosition<P>(from)
-	    || canPromotePosition<P>(to)))
-    {
-      newMove.flags = MoveFlags::NoPromote;
-    }
-#endif
-    check_assert(std::find(moves.begin(), moves.begin()+i, moves[i]) 
-		 == moves.begin()+i); // unique moves
-    ++numMoves;
-    CostEstimator::setAttackCost(P, *state, newMove);
-    {
-      unsigned int proof, disProof;
-      HEstimator::attackH(attacker, *state, newMove.move, 
-			  proof, disProof);
-      newMove.hProof = proof;
-      newMove.hDisProof = disProof;
-    }
-    out.push_back(newMove);
-  }
-
-  return numMoves;
 }
 
 namespace osl

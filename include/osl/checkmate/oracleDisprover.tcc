@@ -1,0 +1,392 @@
+/* oracleDisprover.h
+ */
+#ifndef _ORACLEDISPROVER_TCC
+#define _ORACLEDISPROVER_TCC
+
+#include "osl/checkmate/checkHashTable.h"
+#include "osl/checkmate/checkMoveGenerator.h"
+#include "osl/checkmate/checkTableUtil.h"
+#include "osl/checkmate/checkMateRecorder.h"
+#include "osl/applyMove.h"
+
+#ifdef CHECKMATE_DEBUG
+#  include "osl/checkmate/checkTableAnalyzer.h"
+#endif
+
+// 不変条件: (! record->needMoveGeneration()) の時は手生成が終了していること
+namespace osl
+{
+  namespace checkmate
+  {
+    /**
+     * OracleDisprover::defense を呼ぶhelper
+     */
+    template <Player P, class Disprover>
+    struct OracleDisproverDefense
+    {
+      Disprover *prover;
+      CheckHashRecord *record;
+      DisproofOracleDefense oracle;
+      OracleDisproverDefense(Disprover *p, 
+			  CheckHashRecord *r, DisproofOracleDefense o)
+	: prover(p), record(r), oracle(o)
+      {
+      }
+      void operator()(Position)
+      {
+	(*prover).template defense<P>(record, oracle);
+	record->isVisited = false;
+      }
+    };
+
+    /**
+     * OracleDisprover::attack を呼ぶhelper
+     */
+    template <Player P, class Disprover>
+    struct OracleDisproverAttack
+    {
+      Disprover *prover;
+      CheckHashRecord *record;
+      DisproofOracleAttack oracle;
+      OracleDisproverAttack(Disprover *p, 
+			 CheckHashRecord *r, DisproofOracleAttack o)
+	: prover(p), record(r), oracle(o)
+      {
+      }
+      void operator()(Position)
+      {
+	(*prover).template attack<P>(record, oracle);
+	record->isVisited = false;
+      }
+    };
+
+  } // namespace checkmate
+} // namespace osl
+
+template <class State, class Table>
+template <osl::Player P>
+bool osl::checkmate::OracleDisprover<State,Table>::
+proofNoCheckmate(State& state, DisproofOracleAttack oracle, int distance)
+{
+  check_assert(oracle.isValid());
+  check_assert(state.getTurn() == P);
+#ifdef CHECKMATE_DEBUG
+  {
+    CheckTableAnalyzer analyzer;
+    analyzer.proofTreeSize(oracle.guide, false);
+  }
+#endif
+  this->state = &state;
+  CheckHashRecord *record = table.find(state.getHash());
+  if (! record)
+  {
+    CheckHashRecord *root = table.root();
+    root->distance = distance;
+    CheckTableUtil::allocateRecord(record, table, state.getHash(), root);
+  }
+
+  const bool visitedBeforeAttack = record->isVisited;
+  CheckMateRecorder::setNextMove(0);
+  attack<P>(record, oracle);
+  record->isVisited = visitedBeforeAttack;
+  if (isCheckmateFail(record->proofDisProof))
+    return true;
+
+  return false;
+}
+
+template <class State, class Table>
+template <osl::Player P>
+bool osl::checkmate::OracleDisprover<State,Table>::
+proofEscape(State& state, DisproofOracleDefense oracle,  
+	    Move& bestMove, Move lastMove, int distance)
+{
+  check_assert(oracle.isValid());
+  check_assert(state.getTurn() == alt(P));
+#ifdef CHECKMATE_DEBUG
+  {
+    CheckTableAnalyzer analyzer;
+    analyzer.proofTreeSize(oracle.guide, true);
+  }
+#endif
+  this->state = &state;
+  CheckHashRecord *record = table.find(state.getHash());
+  if (! record)
+  {
+    CheckHashRecord *root = table.root();
+    root->distance = distance;
+    CheckTableUtil::allocateRecord(record, table, state.getHash(), root);
+  }
+
+  const bool visitedBeforeDefense = record->isVisited;
+  CheckMateRecorder::setNextMove(0);
+  defense<P>(record, oracle);
+  record->isVisited = visitedBeforeDefense;
+
+  if (isCheckmateFail(record->proofDisProof))
+  {
+    check_assert(record->hasBestMove());
+    bestMove = record->getBestMove()->move;
+    check_assert(bestMove && isValid(bestMove));
+    check_assert(getPlayer(bestMove) == alt(P));
+    return true;
+  }
+  if (isPawnDropFoul(record->proofDisProof, lastMove))
+    return true;
+  return false;
+}
+
+template <class State, class Table>
+template <osl::Player P>
+void osl::checkmate::OracleDisprover<State,Table>::
+attack(CheckHashRecord *record, DisproofOracleAttack oracle)
+{
+#ifndef NDEBUG
+  CheckMateRecorder::Tracer tracer("disproof oracle attack ", record, 0, 0);
+#endif
+  check_assert(oracle.isValid());
+  check_assert(state->getTurn() == P);
+  check_assert(record);
+  check_assert(! record->isVisited);
+  record->isVisited = true;
+  if (isFinal(record->proofDisProof))
+    return;
+
+  const Position targetKingPosition
+    =(*state).template getKingPosition<PlayerTraits<P>::opponent>();
+  /** 逃げる手になっていなかった場合 */
+  if (state->hasEffectBy(P,targetKingPosition))
+  {
+    record->proofDisProof = NoEscape;
+    return;
+  }
+
+  if (record->moves.empty())
+  {
+    CheckMoveGenerator<P>::generateAttack(*state, record->moves);
+    if (record->moves.empty()) 
+    {
+      record->proofDisProof = NoCheckMate;
+      return;
+    }
+  }
+  record->proofDisProof = makeProofDisProof(1, record->moves.size());
+examine_moves:
+  for (CheckMoveList::iterator p=record->moves.begin(); 
+       p!=record->moves.end(); ++p)
+  {
+    check_assert(getPlayer(p->move) == P);
+    if (! record->filter.isTarget(p->flags)) // 不成など
+      continue;
+    DisproofOracleDefense newOracle = oracle.expandOracle(p->move);
+    if (! newOracle.isValid())
+      return;
+    if (! p->record)
+    {
+      const HashKey& newKey 
+	= state->getHash().newHashWithMove(p->move);
+      CheckTableUtil::allocateRecord(p->record, table, newKey, record);
+    }
+    if (p->record->isVisited)
+    {
+      record->addToSolvedInAttack(*p, LoopDetection);
+      continue;
+    }
+    OracleDisproverDefense<P,OracleDisprover> 
+      oracleDisprover(this, p->record, newOracle);
+    CheckMateRecorder::setNextMove(&*p);
+    ApplyMove<P>::doUndoMove(*state, p->move,oracleDisprover);
+    if (isCheckmateFail(p->record->proofDisProof))
+    {
+      record->addToSolvedInAttack(*p, p->record->proofDisProof);
+      continue;
+    }
+    if (isPawnDropFoul(p->record->proofDisProof, p->move))
+    {
+      record->addToSolvedInAttack(*p, PawnCheckMate);
+      continue;
+    }
+    assert(! isCheckmateFail(p->record->proofDisProof));
+    record->bestMove = &*p;
+    record->proofDisProof = p->record->proofDisProof; // TODO: 正確に
+    return;
+  }
+  if ((record->bestResultInSolved == PawnCheckMate)
+      && (! record->filter.isTarget(MoveFlags::NoPromote)))
+  {
+    record->filter.addTarget(MoveFlags::NoPromote);
+    goto examine_moves;
+  }
+  if (! record->filter.isTarget(MoveFlags::Upward))
+  {
+    record->filter.addTarget(MoveFlags::Upward);
+    record->useMaxInsteadOfSum = true;
+    goto examine_moves;
+  }
+  record->proofDisProof = record->bestResultInSolved;
+  check_assert(isCheckmateFail(record->proofDisProof));
+  return;
+}
+
+namespace osl
+{
+  namespace checkmate
+  {
+    template <class State, Player Attacker>
+    struct ConfirmNoEscape
+    {
+      State *state;
+      bool *result;
+      ConfirmNoEscape(State *s, bool *r) : state(s), result(r)
+      {
+      }
+      void operator()(Position)
+      {
+	const Position defenseKingPosition
+	  = (*state).template getKingPosition<PlayerTraits<Attacker>::opponent>();
+	*result = state->hasEffectBy(Attacker, defenseKingPosition);
+      }
+    };
+  } // namespace checkmate
+} // namespace osl
+
+template <class State, class Table>
+template <osl::Player P>
+void osl::checkmate::OracleDisprover<State,Table>::
+confirmNoEscape(CheckHashRecord *record)
+{
+  if (record->moves.empty())
+  {
+    CheckMoveGenerator<P>::generateEscape(*state, record->moves);
+    if (record->moves.empty()) 
+    {
+      record->proofDisProof = NoEscape;
+      return;
+    }
+  }
+  for (CheckMoveList::iterator p=record->moves.begin(); 
+       p!=record->moves.end(); ++p)
+  {
+    if (p->record)
+    {
+      if (p->record->proofDisProof != NoEscape)
+	return;
+    }
+    else
+    {
+      const HashKey& newKey 
+	= state->getHash().newHashWithMove(p->move);
+      CheckTableUtil::allocateRecord(p->record, table, newKey, record);
+    }
+
+    bool isNoEscape;
+    ConfirmNoEscape<State,P> confirm(state, &isNoEscape);
+    ApplyMove<PlayerTraits<P>::opponent>::doUndoMove
+      (*state, p->move, confirm);
+    if (! isNoEscape)
+      return;
+  }
+  record->proofDisProof = NoEscape;
+}
+
+template <class State, class Table>
+template <osl::Player P>
+void osl::checkmate::OracleDisprover<State,Table>::
+defense(CheckHashRecord *record, DisproofOracleDefense oracle)
+{
+#ifndef NDEBUG
+  CheckMateRecorder::Tracer tracer("disproof oracle defense", record, 0, 0);
+#endif
+  check_assert(oracle.isValid());
+  check_assert(record);
+  check_assert(! record->isVisited);
+  record->isVisited = true;
+
+  if (isFinal(record->proofDisProof))
+    return;
+
+  const Position attackKingPosition=(*state).template getKingPosition<P>();
+  const Position defenseKingPosition=(*state).template getKingPosition<PlayerTraits<P>::opponent>();
+  // 王手をかけたら自玉が取られる状態 or 王手になっていなかった場合
+  if (state->hasEffectBy(alt(P),attackKingPosition)
+      || (! state->hasEffectBy(P,defenseKingPosition)))
+  {
+    record->proofDisProof = NoCheckMate;
+    return;
+  }
+
+  if (oracle.guide->proofDisProof == NoEscape)
+  {
+    confirmNoEscape<P>(record);
+    return;
+  }
+
+  DisproofOracleAttack newOracle = oracle.expandOracle();
+  if (! newOracle.isValid())
+    return;
+  Move escapeMove = oracle.oracle();
+  check_assert(getPlayer(escapeMove) == alt(P));
+  setCapturePtype(escapeMove, 
+		  getPtype(state->getPieceOnBoard(getTo(escapeMove))));
+  if (! (*state).template isAlmostValidMove<false>(escapeMove))
+    return;
+
+  bool addOneMove = false;
+  if (record->moves.empty())
+  {
+    record->moves.push_back(CheckMove(escapeMove));
+    record->bestMove = &*record->moves.begin();
+    addOneMove = true;
+  }
+  else
+  {
+    record->bestMove = 0;
+    for (CheckMoveList::iterator p=record->moves.begin();
+	 p!=record->moves.end(); ++p)
+    {
+      if (p->move == escapeMove)
+      {
+	if (! p->flags.isSet(MoveFlags::Solved))
+	  record->bestMove = &*p;
+	break;
+      }
+    }
+    if (! record->hasBestMove()) // 合法な王手でなかった場合など
+      return;
+  }
+  check_assert(record->hasBestMove()
+	       && (record->getBestMove()->move == escapeMove));
+  if (! record->getBestMove()->record)
+  {
+    const HashKey& newKey 
+      = state->getHash().newHashWithMove(escapeMove);
+    CheckTableUtil::allocateRecord(record->getBestMove()->record, table, newKey, record);
+  }
+
+  if (record->getBestMove()->record->isVisited)
+  {
+    record->proofDisProof = LoopDetection;
+    return;
+  }
+  
+  OracleDisproverAttack<P,OracleDisprover> 
+    oracleDisprover(this, record->getBestMove()->record, newOracle);
+  CheckMateRecorder::setNextMove(&*record->getBestMove());
+  ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(*state, escapeMove,oracleDisprover);
+  const ProofDisProof& pdp = record->getBestMove()->record->proofDisProof;
+  if (isCheckmateFail(pdp))
+  {
+    record->proofDisProof = NoCheckMate;
+    return;
+  }
+  if (addOneMove)
+    record->moves.clear();	// TODO: CheckmateSearcher での再利用 pdp だけでも?
+  record->bestMove = 0;
+  return;
+}
+
+#endif /* _ORACLEDISPROVER_TCC */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

@@ -13,8 +13,8 @@ namespace osl
     struct ProofOracleDefense;
   
     /**
-     * 詰将棋での類似局面 (攻方).
-     * OracleProver や将来的には CheckmateSearcher が使用
+     * 詰む類似局面 (攻方).
+     * OracleProver が使用
      */
     struct ProofOracleAttack
     {
@@ -37,7 +37,7 @@ namespace osl
     };
 
     /**
-     * 詰将棋での類似局面 (受方).
+     * 詰む類似局面 (受方).
      * OracleProver や将来的には CheckmateSearcher が使用
      */
     struct ProofOracleDefense
