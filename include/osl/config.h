@@ -4,6 +4,10 @@
 #include <stdint.h>
 #include <boost/static_assert.hpp>
 
+#ifdef __FreeBSD__
+#  define __WORDSIZE 32
+#endif
+
 /**
  * @def OSL_WORDSIZE_64_IN_32
  * 32bit 環境で 64bit 変数を使う
