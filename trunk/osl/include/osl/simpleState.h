@@ -183,14 +183,14 @@ namespace osl
       return (getOffBoardMask(P).getMask(PtypeFuns<T>::indexNum) & static_cast<mask_t>(PtypeFuns<T>::indexMask))!=0;
     }
     bool hasOffBoard(Player player,Ptype ptype) const{
-#ifdef FAST_INT64
+#if OSL_WORDSIZE == 64
       /** 
        * ptypeTable.getIndex(ptype)をconstant 0を返すように変更したので
        * 場合分けは本来不要のはず
        */
       return (getOffBoardMask(player).getMask(0)
 	      & ptypeTable.getMaskLow(ptype))!=0;
-#else
+#elif OSL_WORDSIZE == 32
       return (getOffBoardMask(player).getMask(ptypeTable.getIndex(ptype))
 	      & ptypeTable.getMaskLow(ptype))!=0;
 #endif
@@ -850,19 +850,19 @@ namespace osl
     typedef SimpleState state_t;
 
     /**
-     * FAST_INT64の時は，numIndex, numLowよりも
+     * OSL_WORDSIZE == 64の時は，numIndex, numLowよりも
      * getOffBoardMaskの方を保存した方が良い
      */
     static void prologue(SimpleState& s, Ptype ptype, Position to,
 			 Piece& oldPiece, int& num, int& numIndex, int& numLow)
     {
-#ifdef FAST_INT64
+#if OSL_WORDSIZE == 64
       numIndex=0;
       const mask_t ownMochigoma=
 	s.getOffBoardMask(P).getMask(0) & ptypeTable.getMaskLow(ptype);
       assert(ownMochigoma!=(mask_t)0 || (s.dump(), 0));
       num=numLow=bsf(ownMochigoma);
-#else
+#elif OSL_WORDSIZE == 32
       numIndex=ptypeTable.getIndex(ptype);
       const mask_t ownMochigoma=
 	s.getOffBoardMask(P).getMask(numIndex) & ptypeTable.getMaskLow(ptype);

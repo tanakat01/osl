@@ -24,7 +24,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(maskTest);
 void maskTest::testBsf(){
   CPPUNIT_ASSERT_EQUAL(2,bsf((mask_t)0x4));
   CPPUNIT_ASSERT_EQUAL(2,bsf((mask_t)0xc));
-#ifdef FAST_INT64
+#if OSL_WORDSIZE == 64
   CPPUNIT_ASSERT_EQUAL(33,bsf((mask_t)0x200000000uLL));
 #endif
 }

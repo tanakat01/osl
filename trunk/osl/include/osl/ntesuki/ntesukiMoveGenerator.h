@@ -47,7 +47,7 @@ namespace osl {
 			  const Player player,
 			  const Position pos)
     {
-#ifdef FAST_INT64
+#if OSL_WORDSIZE == 64
       const PieceMask bigPieceMask (PieceMaskBase(
 						  PieceMask::numToMask (PtypeTraits<ROOK>::indexMin)
 						  | PieceMask::numToMask (PtypeTraits<ROOK>::indexMin + 1)
@@ -58,7 +58,7 @@ namespace osl {
 				   & state.getEffect (pos)
 				   & bigPieceMask);
       return pieceMask.isEmpty () ? false : true;
-#else
+#elif OSL_WORDSIZE == 32
       // TODO: 多分このコードで64bit 環境と共通にできると思うんだけど
       // 締切まではそのままに
       PieceMask bigPieceMask;

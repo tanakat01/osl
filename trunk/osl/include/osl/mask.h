@@ -9,12 +9,12 @@
 namespace osl
 {
 
-#ifdef FAST_INT64
+#if OSL_WORDSIZE == 64
   enum mask_t{
     MASK_T_MAX=0xffffffffffffffffuLL,
   };
   typedef unsigned long long int mask_int_t;
-#else
+#elif OSL_WORDSIZE == 32
   enum mask_t{
     // 0x7fffffffuL ではビット演算で最上位ビットが落ちる
     // MASK_T_MAX=0x7fffffffuL,
