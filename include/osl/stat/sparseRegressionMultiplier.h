@@ -40,6 +40,33 @@ namespace osl
 		      const double *non_zero_values,
 		      const double *p, double *out) const;
     };    
+
+    /**
+     * 各feature の値が 1.0 に固定されているバージョン
+     */
+    class BinarySparseRegressionMultiplier : public MatrixMultiplier
+    {
+      size_t m_dimA;
+    public:
+      // CREATORS
+      explicit BinarySparseRegressionMultiplier(size_t dimA);
+      ~BinarySparseRegressionMultiplier();
+      // MANIPULATORS
+      // ACCESSORS
+      void prod(const double *p, double *out) const;
+      size_t dim() const;
+      /**
+       * @return false if the end of sequence (the next call must return
+       *   the beginning of the sequence)
+       */
+      virtual bool getVectorX(size_t& num_elements,
+			      size_t *non_zero_indices) const =0;
+      virtual void newIteration() const;
+      /** partially compute X^tX*p and add to out where non_zero_indices reperesent one row in X */
+      void addProduct(size_t non_zeros,
+		      const size_t *non_zero_indices, 
+		      const double *p, double *out) const;
+    };    
     
   } // namespace stat
 } // namespace osl
