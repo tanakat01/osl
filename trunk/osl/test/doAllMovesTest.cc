@@ -28,11 +28,12 @@ void doAllMovesTest::setUp(){
 
 template<class State>
 static void myStateTest(State& state0){
-  typedef DoAllMoves<State,GenMovesAction> DoAll;
+  typedef GenMovesAction<State> Action;
+  typedef DoAllMoves<State,Action> DoAll;
   int size;
 
-  GenMovesAction<State> action;
-  DoAllMoves<State,GenMovesAction>::doMoves(state0,BLACK,action);
+  Action action;
+  DoAllMoves<State,Action>::doMoves(state0,BLACK,action);
   size=action.size();
   std::cout << state0 << std::endl;
   for(int i=0;i<size;i++)
@@ -40,7 +41,7 @@ static void myStateTest(State& state0){
   clock_start();
   for(int i=0;i<10000;i++){
     action.init();
-    DoAllMoves<State,GenMovesAction>::doMoves(state0,BLACK,action);
+    DoAllMoves<State,Action>::doMoves(state0,BLACK,action);
     size=action.size();
   }
   clock_stop("makeMoves 0", 10000*size);
@@ -49,7 +50,7 @@ static void myStateTest(State& state0){
   clock_start();
   for(int i=0;i<10000;i++){
     action.init();
-    DoAllMoves<State,GenMovesAction>::doMoves(state0,WHITE,action);
+    DoAllMoves<State,Action>::doMoves(state0,WHITE,action);
     size=action.size();
   }
   clock_stop("makeMoves 1", 10000*size);
@@ -129,9 +130,10 @@ static void testMoveFile(const std::string& fileName){
   BitSimpleState state=rec.getInitialState();
   std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
-    GenMovesAction<BitSimpleState> action;
+    typedef GenMovesAction<BitSimpleState> Action;
+    Action action;
     action.init();
-    DoAllMoves<BitSimpleState,GenMovesAction>::doMoves(state,state.getTurn(),action);
+    DoAllMoves<BitSimpleState,Action>::doMoves(state,state.getTurn(),action);
     int size=action.size();
 #if 1
     // 動いた結果王が取られる手も生成してしまう．

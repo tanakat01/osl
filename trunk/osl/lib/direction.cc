@@ -36,16 +36,14 @@ namespace osl{
 
 }
 
-void osl::DirectionTable::setDirection(Offset offset,Direction dir){
-    assert(-((8*BOARD_WIDTH)+8)<=offset && offset<=8*BOARD_WIDTH+8);
-    directions[static_cast<int>(offset)+8*BOARD_WIDTH+8]=dir;
-}
 void osl::DirectionTable::setDirections(Offset offset,Direction dir){
-    Offset offset1=offset;
-    for(int i=1;i<=8;i++){
-	setDirection(offset1,dir);
-	offset1+=offset;
-    }
+  Offset offset1=offset;
+  for(int i=1;i<=8;i++){
+    assert(-((8*BOARD_WIDTH)+8)<=offset1 && offset1<=8*BOARD_WIDTH+8);
+    directions[static_cast<int>(offset1)+8*BOARD_WIDTH+8]=dir;
+    shortOffsets[static_cast<int>(offset1)+8*BOARD_WIDTH+8]=offset;
+    offset1+=offset;
+  }
 }
 void osl::DirectionTable::init(){
     std::fill(&directions[0],&directions[(8*BOARD_WIDTH+8)*2+1],static_cast<Direction>(0));

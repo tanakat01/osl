@@ -37,7 +37,7 @@ void doAddEffectMovesTest::testPut(){
 
 
   GenUniqAction<NumEffectState> moves;
-  DoAddEffectMoves<NumEffectState,GenUniqAction>::
+  DoAddEffectMoves<NumEffectState,GenUniqAction<NumEffectState> >::
     doMoves(eState,BLACK,newPosition(3,1),moves);
   CPPUNIT_ASSERT(moves.isMember(newPut(newPosition(4,3),KNIGHT,BLACK)));
   CPPUNIT_ASSERT(moves.isMember(newPut(newPosition(4,1),GOLD,BLACK)));
@@ -49,7 +49,7 @@ void doAddEffectMovesTest::testPut(){
     CPPUNIT_ASSERT(eState.isAlmostValidMove(moves[i]) ||
 		   (std::cout << eState << moves[i] << std::endl,0));
   moves.init();
-  DoAddEffectMoves<NumEffectState,GenUniqAction>::
+  DoAddEffectMoves<NumEffectState,GenUniqAction<NumEffectState> >::
     doMoves(eState,BLACK,newPosition(5,3),moves);
   // 2歩は生成しない
   CPPUNIT_ASSERT(!moves.isMember(newPut(newPosition(5,4),PAWN,BLACK)));
@@ -59,19 +59,19 @@ void doAddEffectMovesTest::testMove(){
   NumEffectState eState(state);
   GenUniqAction<NumEffectState> moves;
   // ケイマ
-  DoAddEffectMoves<NumEffectState,GenUniqAction>::
+  DoAddEffectMoves<NumEffectState,GenUniqAction<NumEffectState> >::
     doMoves(eState,BLACK,newPosition(9,2),moves);
   CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(9,6),newPosition(8,4),KNIGHT,PTYPE_EMPTY,false,BLACK)));
 
   // promoteして利きをつける
   moves.init();
-  DoAddEffectMoves<NumEffectState,GenUniqAction>::
+  DoAddEffectMoves<NumEffectState,GenUniqAction<NumEffectState> >::
     doMoves(eState,BLACK,newPosition(6,2),moves);
   CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(7,4),newPosition(7,3),PPAWN,PTYPE_EMPTY,true,BLACK)));
 
   // 銀を取って王手
   moves.init();
-  DoAddEffectMoves<NumEffectState,GenUniqAction>::
+  DoAddEffectMoves<NumEffectState,GenUniqAction<NumEffectState> >::
     doMoves(eState,BLACK,newPosition(3,1),moves);
   CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(5,3),newPosition(4,2),PBISHOP,SILVER,false,BLACK)));
 }
@@ -80,7 +80,7 @@ void doAddEffectMovesTest::testMove(){
 void doAddEffectMovesTest::testOpen(){
   NumEffectState eState(state);
   GenUniqAction<NumEffectState> moves;
-  DoAddEffectMoves<NumEffectState,GenUniqAction>::
+  DoAddEffectMoves<NumEffectState,GenUniqAction<NumEffectState> >::
     doMoves(eState,BLACK,newPosition(3,3),moves);
   CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(5,3),newPosition(5,2),PBISHOP,PTYPE_EMPTY,false,BLACK)));
 }
@@ -100,12 +100,12 @@ static void testMoveFile(const std::string& fileName){
   std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     GenUniqAction<NumEffectState> allMoves;
-    DoAllMoves<NumEffectState,GenUniqAction>::doMoves(eState,eState.getTurn(),allMoves);
+    DoAllMoves<NumEffectState,GenUniqAction<NumEffectState> >::doMoves(eState,eState.getTurn(),allMoves);
     for(int y=1;y<=9;y++)
       for(int x=9;x>0;x--){
 	Position pos=newPosition(x,y);
 	GenUniqAction<NumEffectState> effectMoves;
-	DoAddEffectMoves<NumEffectState,GenUniqAction>::
+	DoAddEffectMoves<NumEffectState,GenUniqAction<NumEffectState> >::
 	  doMoves(eState,eState.getTurn(),pos,effectMoves);
 	for(size_t j=0;j<effectMoves.size();j++){
 	  CPPUNIT_ASSERT( (eState.isAlmostValidMove(effectMoves[j],true)  &&
