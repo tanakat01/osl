@@ -32,6 +32,7 @@ namespace osl
       bool verbose;
       Move lastMove;
       DualCheckMateSearcher<State ,DominanceTable> searcher;
+      int nodeCount;
 
       typedef
       enum
@@ -46,15 +47,22 @@ namespace osl
     public:
       NtesukiSearcher (int nodeLimit, bool verbose)
 	: nodeLimit (nodeLimit), verbose (verbose),
-	  searcher (CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, false)
+	  searcher (CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, false),
+	  nodeCount (0)
       {}
 
+      int getNodeCount() const
+      {
+	return nodeCount;
+      }
+      
       template <Player P>
       NtesukiResult
       checkmateOrMove (State state,
 		       const int depth,
 		       const int defenceDepth)
       {
+	++nodeCount;
 	check_assert (P == state.getTurn());
 	
 	if (depth > depthLimit)
@@ -188,6 +196,7 @@ namespace osl
 	    while (defenceLimitReached == result)
 	      {
 		++defenceLimit;
+		nodeCount = 0;
 		result = checkmateOrMove <P> (state, 0, 0);
 	      }
 	  }
@@ -198,6 +207,20 @@ namespace osl
 	    state.changeTurn ();
 	  }
 	return depthLimit;
+      }
+
+      
+      int
+      searchSlow (Player P, State state)
+      {
+	if (P == BLACK)
+	  {
+	    return search<BLACK>(state);
+	  }
+	else
+	  {
+	    return search<WHITE>(state);
+	  }
       }
     };
   } //ntesuki
