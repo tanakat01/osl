@@ -72,7 +72,7 @@ void SimpleHashTableTest::testIsRecordedUpper() {
   const int value = 8;
   {
     SimpleHashRecord *record = table.allocate(k, limit);
-    record->setUpperBound(BLACK, limit, m1, value);
+    record->setUpperBound(BLACK, limit, SearchMove(m1), value);
   }
   const SimpleHashRecord *record = table.find(k);
   CPPUNIT_ASSERT(record);
@@ -87,7 +87,7 @@ void SimpleHashTableTest::testIsRecordedLower() {
   const int value = 8;
   {
     SimpleHashRecord *record = table.allocate(k, limit);
-    record->setLowerBound(BLACK, limit, m1, value);
+    record->setLowerBound(BLACK, limit, SearchMove(m1), value);
   }
   const SimpleHashRecord *record = table.find(k);
   CPPUNIT_ASSERT(record);
@@ -99,7 +99,7 @@ void SimpleHashTableTest::testIsRecordedLower() {
  */
 void SimpleHashTableTest::testOverWrite() {
   const HashKey k;
-  MoveLogProb m1;
+  SearchMove m1;
   const int shallow_limit = 100;
   const int shallow_value = 8;
   const int deep_limit = 200;

@@ -5,12 +5,15 @@
 #include "osl/category/categoryListUtil.tcc"
 #include "osl/category/classify.tcc"
 #include "osl/state/numEffectState.h"
+#include "osl/container/searchMoveSet.h"
 
 namespace osl
 {
   // explicit instantiation
   template void CategoryListUtil::
   gatherAllMoves<FWMoveGen>(const CategoryEnv&, MoveLogProbSet&);
+  template void CategoryListUtil::
+  gatherAllMoves<FWMoveGen>(const CategoryEnv&, SearchMoveSet&);
 }
 
 /* ------------------------------------------------------------------------- */

@@ -59,8 +59,8 @@ namespace osl
       /**
        * 全てのカテゴリの手を生成し out に貯める
        */
-      template <typename Categories>
-      static void gatherAllMoves(const CategoryEnv& env, MoveLogProbSet& out);
+      template <typename Categories, typename MoveSet>
+      static void gatherAllMoves(const CategoryEnv& env, MoveSet& out);
     private:
       /**
        * 一つのカテゴリの手を試す

@@ -4,40 +4,39 @@
 #define _SEARCHMOVESET_H
 
 #include "osl/container/linearMoveMap.h"
-#include "osl/searchMove.h"
+#include "osl/search/searchMove.h"
 
 namespace osl
 {
   namespace container
   {
-    struct SearchMoveSet : public LinearMoveMap<SearchMove>
+    struct SearchMoveSet : public LinearMoveMap<search::SearchMove>
     {
+      typedef search::SearchMove SearchMove;
       /** 
        * 未登録だったり，実現確率がより高かったら登録する
-       * @return 登録したかどうか
+       * @return 登録したかどうか. 
+       * ここで返すpointerはすぐにdangling になることに注意(親クラスがvectorを使うため)
        */
-      bool assignIfBetter(const MoveLogProb& move, int margin=0)
+      SearchMove *assignIfBetter(const MoveLogProb& move, int margin=0)
       {
-	Search *recorded_move = find(move.getMove());
+	SearchMove *recorded_move = find(move.getMove());
 	if (recorded_move)
 	{
 	  // 既により高い確率の手が入っていたら登録しない
 	  // 低い確率の手は上書きする
-	  if (recorded_move->moveLogProb().logProb() 
-	      <= (move.moveLogProb().logProb() + margin))
-	    return false;
+	  if (recorded_move->moveLogProb().getLogProb() 
+	      <= (move.getLogProb() + margin))
+	    return 0;
 	  *recorded_move = SearchMove(move);
+	  return recorded_move;
 	}
-	else
-	{
-	  insertNoCheck(move);
-	}
-	return true;
+	return insertNoCheck(SearchMove(move));
       }
     };
 
   } // namespace container
-  using container::SearchSet;
+  using container::SearchMoveSet;
 } // namespace osl
 
 

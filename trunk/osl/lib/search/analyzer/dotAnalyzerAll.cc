@@ -36,13 +36,13 @@ visit(const HashKey& key, int limit,
   if (from) 
     writer->showArc(from, record, move, false);
 
-  const MoveLogProbSet& moves = record->moves;
-  const MoveLogProb& bestMove = record->bestMove;
+  const SearchMoveSet& moves = record->moves;
+  const MoveLogProb& bestMove = record->bestMove.moveLogProb();
   if (! moves.empty())
   {
     writer->showNode(key.isPlayerOfTurn(BLACK), record, limit, 
 		     LogWriter::NORMAL);
-    for (MoveLogProbSet::const_iterator p=moves.begin();
+    for (SearchMoveSet::const_iterator p=moves.begin();
 	 p!=moves.end(); ++p)
     {
       assert(key.isPlayerOfTurn(BLACK)
@@ -51,7 +51,7 @@ visit(const HashKey& key, int limit,
       if (p->getMove() == bestMove.getMove())
 	visit(newKey, limit, record, bestMove);
       else
-	visit(newKey, limit, record, *p);
+	visit(newKey, limit, record, p->moveLogProb());
     }
   }
   else
@@ -128,12 +128,12 @@ analyze(const HashKey& root, int limit, const Move *first, const Move *last) con
     if (! nextRecord) 
       break;
     MoveLogProb ml(*first, -1);
-    const MoveLogProbSet& moves = record->moves;
-    for (MoveLogProbSet::const_iterator p=moves.begin();
+    const SearchMoveSet& moves = record->moves;
+    for (SearchMoveSet::const_iterator p=moves.begin();
 	 p!=moves.end(); ++p)
     {
       if (p->getMove() == *first)
-	ml = *p;
+	ml = p->moveLogProb();
     }
     writer->showArc(record, nextRecord, ml, true);
     record = nextRecord;

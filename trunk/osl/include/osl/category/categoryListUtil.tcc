@@ -14,12 +14,12 @@ namespace osl
 {
   namespace category
   {
+    template <class MoveSet>
     struct CategoryListUtilGatherAll
     {
-      MoveLogProbSet *out;
+      MoveSet *out;
       const NumEffectState& state;
-      CategoryListUtilGatherAll(MoveLogProbSet *o,
-				const NumEffectState& s)
+      CategoryListUtilGatherAll(MoveSet *o, const NumEffectState& s)
 	: out(o), state(s)
       {
       }
@@ -47,12 +47,12 @@ namespace osl
   } // namespace category
 } // namespace osl
 
-template <typename Categories>
+template <typename Categories, typename MoveSet>
 void osl::category::CategoryListUtil::
-gatherAllMoves(const CategoryEnv& env, MoveLogProbSet& out)
+gatherAllMoves(const CategoryEnv& env, MoveSet& out)
 {
   forEachCategory(Categories(), env, 
-		  CategoryListUtilGatherAll(&out, *env.state));
+		  CategoryListUtilGatherAll<MoveSet>(&out, *env.state));
 }
 
 template <class Generator>

@@ -75,21 +75,23 @@ namespace osl
 
       void recordLowerBound(Player P,
 			    SimpleHashRecord *record, int limit,
-			    const MoveLogProb& bestMove, int val) const
+			    const SearchMove& best_move, int val) const
       {
-	recorder.tableStoreLowerBound(P, bestMove, val, limit);
-	MoveLogProb storeMove = bestMove;
-	storeMove.setLogProbAtLeast(Probabilities::tableMove);
-	record->setLowerBound(P, limit, storeMove, val);
+	recorder.tableStoreLowerBound(P, best_move.moveLogProb(), val, limit);
+	MoveLogProb store_move = best_move.moveLogProb();
+	store_move.setLogProbAtLeast(Probabilities::tableMove);
+	record->setLowerBound(P, limit, 
+			      SearchMove(store_move, best_move.record), val);
       }
       void recordUpperBound(Player P,
 			    SimpleHashRecord *record, int limit,
-			    const MoveLogProb& bestMove, int val) const
+			    const SearchMove& best_move, int val) const
       {
-	recorder.tableStoreUpperBound(P, bestMove, val, limit);
-	MoveLogProb storeMove = bestMove;
-	storeMove.setLogProbAtLeast(Probabilities::tableMove);
-	record->setUpperBound(P, limit, storeMove, val);
+	recorder.tableStoreUpperBound(P, best_move.moveLogProb(), val, limit);
+	MoveLogProb store_move = best_move.moveLogProb();
+	store_move.setLogProbAtLeast(Probabilities::tableMove);
+	record->setUpperBound(P, limit, 
+			      SearchMove(store_move, best_move.record), val);
       }
     private:
       void recordCheckmateResult(Player P, SimpleHashRecord *record,
@@ -97,10 +99,10 @@ namespace osl
       {
 	assert(isWinValue(P,val) || isWinValue(alt(P),val));
 	const int limit = SearchTable::CheckmateSpecialDepth;
-	const MoveLogProb bestMove(move, 100);
-	recorder.tableStoreLowerBound(P, bestMove, val, limit);
-	recorder.tableStoreUpperBound(P, bestMove, val, limit);
-	record->setAbsoluteValue(bestMove.getMove(), val);
+	const MoveLogProb best_move(move, 100);
+	recorder.tableStoreLowerBound(P, best_move, val, limit);
+	recorder.tableStoreUpperBound(P, best_move, val, limit);
+	record->setAbsoluteValue(best_move.getMove(), val);
       }
     public:
       /** µÍ¾­´ý¤Î¸«¤Ä¤±¤¿¾¡ */

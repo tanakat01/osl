@@ -37,7 +37,7 @@ absoluteBound(unsigned int depth,
       return;
   }
 
-  const MoveLogProbSet& moves = record->moves;
+  const SearchMoveSet& moves = record->moves;
   LogWriter::NodeType type = LogWriter::NORMAL;
   int new_bound = bound;
   if (is_lower) 
@@ -73,7 +73,7 @@ absoluteBound(unsigned int depth,
     }
   }
   
-  const MoveLogProb& bestMove = record->bestMove;
+  const MoveLogProb& bestMove = record->bestMove.moveLogProb();
   if (! moves.empty())
   {
     {
@@ -89,7 +89,7 @@ absoluteBound(unsigned int depth,
       return;
     bound = new_bound;
     
-    for (MoveLogProbSet::const_iterator p=moves.begin();
+    for (SearchMoveSet::const_iterator p=moves.begin();
 	 p!=moves.end(); ++p)
     {
       assert(turn == p->getMove().player());
@@ -101,7 +101,8 @@ absoluteBound(unsigned int depth,
       }
       else 
       {
-	absoluteBound(depth+1, is_lower, bound, newKey, limit, record, *p);
+	absoluteBound(depth+1, is_lower, bound, newKey, limit, record, 
+		      p->moveLogProb());
       }
     }
   }
@@ -157,12 +158,12 @@ analyze(const HashKey& root, int limit, const Move *first, const Move *last) con
     if (! nextRecord) 
       break;
     MoveLogProb ml(*first, -1);
-    const MoveLogProbSet& moves = record->moves;
-    for (MoveLogProbSet::const_iterator p=moves.begin();
+    const SearchMoveSet& moves = record->moves;
+    for (SearchMoveSet::const_iterator p=moves.begin();
 	 p!=moves.end(); ++p)
     {
       if (p->getMove() == *first)
-	ml = *p;
+	ml = p->moveLogProb();
     }
     writer->showArc(record, nextRecord, ml, true);
     record = nextRecord;

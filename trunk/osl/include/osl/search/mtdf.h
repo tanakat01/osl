@@ -5,9 +5,8 @@
 #include "osl/search/searchBase.h"
 #include "osl/search/searchFramework.h"
 #include "osl/search/nullWindowSearch.h"
-#include "osl/search/moveSorter.h"
+#include "osl/search/searchMoveSorter.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
-#include "osl/container/moveLogProbVector.h"
 #include "osl/container/moveStack.h"
 #include "osl/eval/concept.h"
 #include "osl/misc/realTime.h"
@@ -17,6 +16,7 @@ namespace osl
   namespace search
   {
     class SimpleHashTable;
+    class SearchMove;
     /**
      * MTDF
      *
@@ -106,7 +106,7 @@ namespace osl
       /** 一度すべての手を眺めた後 */
       template<Player P>
       const Move retryByLowerF(SimpleHashRecord *record, int limit, 
-			       MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter<P>& higherMoves);
+			       SearchMoveSorter<P>& lower_moves, SearchMoveSorter<P>& higher_moves);
       /** 
        * F を越える複数の手の中で最善手を選ぶ
        *
@@ -114,34 +114,34 @@ namespace osl
        * 1番良い手の下限値+delta を越えないことを確認する。
        * 越えなければ1番目の手が最善手、越えるものがなければ並べ直してやり直し。
        *
-       * @param lowerMoves F が高い状態で探索したので，現在の threshold を越える可能性が一応ある手の集合
-       * @param higherMoves とあるF を越えた手の集合
+       * @param lower_moves F が高い状態で探索したので，現在の threshold を越える可能性が一応ある手の集合
+       * @param higher_moves とあるF を越えた手の集合
        */
       template<Player P>
       const Move selectBestMoveByHigherF(SimpleHashRecord *record, int limit, 
-					 MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter<P>& higherMoves);
+					 SearchMoveSorter<P>& lower_moves, SearchMoveSorter<P>& higher_moves);
       template <Player P>
-      void triageMovesSpeculatively(MtdfMoveSorter<P>& higherMoves, int limit);
+      void triageMovesSpeculatively(SearchMoveSorter<P>& higher_moves, int limit);
     public:
       /**
        * トップレベル で moves の手を全部調べて 
-       * lowerMoves や higherMoves をメンテナンスする
+       * lower_moves や higher_moves をメンテナンスする
        * また threshold を適切に変更する
        *
        * @param currentVal 現在の最善手の値 betterThan<P>(threshold, currentVal) が前提
-       * @param lowerMoves threshold を上回る手がなかったときに全ての手を良い順に保存する場所
-       * @param higherMoves threshold を上回る手のみを良い順に保存する場所
+       * @param lower_moves threshold を上回る手がなかったときに全ての手を良い順に保存する場所
+       * @param higher_moves threshold を上回る手のみを良い順に保存する場所
        */
       template<Player P>
       void examineMoves(const char *categoryName, int& currentVal, 
-			int limit, const MoveLogProbVector& moves, 
-			MtdfMoveSorter<P>& lowerMoves, 
-			MtdfMoveSorter<P>& higherMoves);
+			int limit, const SearchMoveVector& moves, 
+			SearchMoveSorter<P>& lower_moves, 
+			SearchMoveSorter<P>& higher_moves);
       /** 
        * 生成された moves を out に集める
        */
       void gatherMoves(const MoveLogProbVector& moves,
-		       MoveLogProbSet& out);
+		       SearchMoveSet& out);
     private:
       /**
        * move を探索し，maxVal を(可能なら)更新する
@@ -150,8 +150,7 @@ namespace osl
        * @param maxVal max(val,maxVal) に更新される
        */
       template<Player P>
-      bool testMove(const MoveLogProb& move, int& val,
-		    int& maxVal, int limit);
+      bool testMove(const SearchMove& move, int& val, int& maxVal, int limit);
     public:
       const DualCheckmateSearcher<HashEffectState>&
       getCheckmateSearcher() const { return checkmateSearcher; }

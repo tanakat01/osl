@@ -44,6 +44,7 @@ void consistencyTest()
       CPPUNIT_ASSERT_EQUAL(new_progress.whiteProgress(), 
 			   progress.whiteProgress());
       CPPUNIT_ASSERT(new_progress.progress16() < 16);
+      CPPUNIT_ASSERT(progress.progress16() < 16);
     }
   }
 }

@@ -45,7 +45,7 @@ namespace osl
        * @return estimate of evaluation after move
        */
       template <Player P>
-      int nullWindowSearch(int threshold, const MoveLogProb& move, 
+      int nullWindowSearch(int threshold, const SearchMove& move, 
 			   int limit);
       /**
        * (private) 
@@ -57,8 +57,8 @@ namespace osl
        *   false なら cut する場合だけ再探索。
        */
       template<Player P, bool bestMoveExtension>
-      bool nullWindowSearch(const MoveLogProb& move, 
-			    int& maxVal, MoveLogProb& bestMove);
+      bool nullWindowSearch(const SearchMove& move, 
+			    int& maxVal, SearchMove& bestMove);
       /**
        * (private) 
        * 再探索を含め move を探索し，maxVal と bestMove を(可能なら)更新する.
@@ -71,11 +71,11 @@ namespace osl
        *   false なら cut する場合だけ再探索。
        */
       template<Player P, bool bestMoveExtension>
-      int nullWindowSearchAfterMove(const MoveLogProb& move, int baseVal);
+      int nullWindowSearchAfterMove(const SearchMove& move, int baseVal);
     private:
       template<Player P>
-      int normalSearch(const MoveLogProb& move, int logprob, 
-		       int baseVal, MoveLogProb& bestMove);
+      int normalSearch(const SearchMove& moved, int logprob, 
+		       int baseVal, SearchMove& bestMove);
     }; // class NullWindowSearch
   } // namespace search
   using search::NullWindowSearch;

@@ -71,6 +71,7 @@ namespace osl
 	const int diff_endgame = endgame_eval_t::diffWithMove(state,move);
 	const int new_progress16
 	  = current_progress.progress16AfterMove(state, move);
+	assert(new_progress16 < 16);
 	if (progress16() == new_progress16)
 	  return composeValue(diff_opening, diff_endgame, new_progress16);
 	return composeValue(opening_eval.value() + diff_opening,
