@@ -31,7 +31,7 @@ CXXOPTFLAGS = -O0
 PROF = -pipe -Wall $(CXXOPTFLAGS) -march=athlon -g -DDEBUG
 else
 CXXOPTFLAGS = -O2 -frename-registers -funroll-loops 
-PROF = -pipe -Wall $(CXXOPTFLAGS) -march=athlon -fomit-frame-pointer -finline-limit=2000 -DNDEBUG
+PROF = -pipe -Wall $(CXXOPTFLAGS) -march=athlon -fomit-frame-pointer -finline-limit=4000 -DNDEBUG
 #-finline-limit=600
 # PROF = -Wall -O6 -march=athlon -fomit-frame-pointer -freg-struct-return -DNDEBUG
 # PROF = -Wall -O3 -finline-limit=9600 -DNDEBUG
