@@ -16,24 +16,14 @@ PROF = -w1 -O0  -DDEBUG
 else
 PROF = -w1 -O2 -ipo_c -ipo_obj -unroll8 -DNDEBUG
 endif
-LDFLAGS +=  -L/opt/intel/compiler70/ia32/lib
-INCLUDES += -I /usr/local/include
 else
 # gcc
-ifeq ($(USE_GCH),yes)
-GCH_INCLUDES = -I../lib/.gch -Winvalid-pch
-endif
 ifdef DEBUG
 CXXOPTFLAGS ?=  -O0
 PROF = -pipe -Wall $(CPUOPTION) $(CXXOPTFLAGS) -g -DDEBUG 
 else
 CXXOPTFLAGS =  -O2 
 PROF = -pipe -Wall $(CPUOPTION) $(CXXOPTFLAGS) -fomit-frame-pointer -finline-limit=2000 -DNDEBUG
-endif
-ifdef MACOSX
-LDFLAGS +=  -L$(CXX_HOME)/lib
-else
-LDFLAGS +=  -L$(CXX_HOME)/lib -Wl,-rpath,$(CXX_HOME)/lib
 endif
 endif
 

@@ -3,20 +3,16 @@
 #ifndef POOL_ALLOCATOR_H
 #define POOL_ALLOCATOR_H
 
-#if __GNUC__ >= 3 &&  __GNUC_MINOR__ >= 4
-#  define USE_POOL_ALLOCATOR
-#endif
-
-#ifdef USE_POOL_ALLOCATOR
-// #  include <ext/pool_allocator.h>
-#include "osl/stl/gnu_pool_alloc.h"
+#ifdef USE_GPL_POOL_ALLOCATOR
+// gpsshogi と一緒に配布
+#  include "osl/stl/gnu_pool_alloc.h"
 #else
 #  include <memory>
 #endif
 
 namespace osl
 {
-#ifndef USE_POOL_ALLOCATOR
+#ifndef USE_GPL_POOL_ALLOCATOR
   template <class T>
   struct pool_allocator : std::allocator<T>
   {

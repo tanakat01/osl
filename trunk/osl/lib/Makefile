@@ -1,7 +1,7 @@
 OSL_HOME = ..
-include $(OSL_HOME)/makefile.conf
--include $(OSL_HOME)/makefile.local
 -include makefile.local
+-include $(OSL_HOME)/makefile.local
+include $(OSL_HOME)/makefile.conf
 
 # type (cd osl/release; make) to build optimized library
 ifdef RELEASE
@@ -14,7 +14,6 @@ PROF = -g -pg
 endif
 
 ifeq ($(CXX),icc)
-INCLUDES += -I/usr/local/include
 ifdef DEBUG
 CXXOPTFLAGS ?= -O -DCHECKMATE_DEBUG
 OTHERFLAGS = -w1 -DDEBUG
@@ -24,10 +23,7 @@ OTHERFLAGS =  -w1 -DNDEBUG
 endif
 else
 # gcc
-ifeq ($(USE_GCH),yes)
-GCH_INCLUDES = -I.gch
-endif
-OTHERFLAGS = -pipe -Wall -g $(CPUOPTION) -Winvalid-pch
+OTHERFLAGS = -pipe -Wall -g $(CPUOPTION)
 ifdef DEBUG
 CXXOPTFLAGS ?= -O0 -DDEBUG  -DCHECKMATE_DEBUG
 else
