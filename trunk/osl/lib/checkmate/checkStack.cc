@@ -9,10 +9,10 @@ osl::checkmate::CheckStackEntry::
 CheckStackEntry(const CheckMove *nextMove, const char *name, 
 		const CheckHashRecord *r, 
 		const HashKey& h, const PathEncoding& path, 
-		unsigned int proofLimit, unsigned int disProofLimit)
+		unsigned int proofLimit, unsigned int disproofLimit)
   : move(nextMove ? *nextMove : CheckMove()),
     name(name), record(r), hash(h), path(path), 
-    proofLimit(proofLimit), disProofLimit(disProofLimit)
+    proofLimit(proofLimit), disproofLimit(disproofLimit)
 {
 }
 
@@ -67,12 +67,12 @@ operator<<(std::ostream& os, const CheckStackEntry& e)
      << " " << e.path;
   if (e.proofLimit)
     os << " pl" << e.proofLimit;
-  if (e.disProofLimit)
-    os << " dl" << e.disProofLimit;
+  if (e.disproofLimit)
+    os << " dl" << e.disproofLimit;
   if (e.record)
   {
     os << " depth " << e.record->distance
-      // << " " << e.record->proofDisProof
+      // << " " << e.record->proofDisproof
        << " m " << e.record->moves.size();
 #if 0
     // TODO: ∆‚Ãı
@@ -83,8 +83,8 @@ operator<<(std::ostream& os, const CheckStackEntry& e)
     if (e.record->noPromoteMoves.size())
       os << " n " << e.record->noPromoteMoves.size();
 #endif
-    os << " p " << getProof(e.record->proofDisProof) 
-       << " d " << getDisProof(e.record->proofDisProof)
+    os << " p " << getProof(e.record->proofDisproof) 
+       << " d " << getDisproof(e.record->proofDisproof)
        << " " << e.record->filter;
     if (e.record->finalByDominance)
       os << " dom by " << e.record->finalByDominance;

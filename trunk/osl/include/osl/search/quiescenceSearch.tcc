@@ -278,7 +278,7 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
 	{
 	  // 取り合いの結果詰なら本当に詰
 	  if (base_t::isWinValue(P, cur_val))
-	    record->setLowerBound(SearchTable::CheckMateSpecialDepth, 
+	    record->setLowerBound(SearchTable::CheckmateSpecialDepth, 
 				  cur_val, move);
 	  else
 	  {
@@ -585,7 +585,7 @@ searchMain(QuiescenceRecord *record,
       if (! has_record)
 	record = qallocate(table, state, 0);
       if (has_record || record)
-	record->setLowerBound(SearchTable::CheckMateSpecialDepth, 
+	record->setLowerBound(SearchTable::CheckmateSpecialDepth, 
 			      result, check_mate_move);
       return result;
     }

@@ -23,8 +23,8 @@ namespace osl
       FixedDepthSearcher &searcher;
       Move move;
       int depth;
-      ProofDisProof& pdp;
-      FixedAttackHelper(FixedDepthSearcher &s,int d,ProofDisProof& p)
+      ProofDisproof& pdp;
+      FixedAttackHelper(FixedDepthSearcher &s,int d,ProofDisproof& p)
 	: searcher(s),depth(d),pdp(p)
       {
       }
@@ -37,7 +37,7 @@ namespace osl
     };
 
     template <Player P>
-    ProofDisProof 
+    ProofDisproof 
     FixedDepthSearcher::hasCheckmateMove(int depth)
     {
       if(depth==0)
@@ -48,7 +48,7 @@ namespace osl
 	  move_action::Count moveCount;
 	  move_generator::AddEffect<P,true>::generate
 	    (state,targetKing,moveCount);
-	  return makeProofDisProof(1,moveCount.count);
+	  return makeProofDisproof(1,moveCount.count);
 	}
       else
 	{
@@ -61,16 +61,16 @@ namespace osl
 	  move_generator::AddEffect<P,true>::generate
 	    (state,targetKing,store);
 	  if(moves.size()==0)
-	    return NoCheckMate;
+	    return NoCheckmate;
 	  typedef FixedAttackHelper<P> helper_t;
-	  ProofDisProof pdp;
+	  ProofDisproof pdp;
 	  helper_t helper(*this,depth,pdp);
 	  helper.move=moves[0];
 	  ApplyMove<P>::doUndoMove(state,moves[0],helper);
 	  //	  pdp=helper.pdp;
 	  int minProof=getProof(pdp);
-	  if(minProof==0) {return CheckMate;}
-	  int sumDisProof=getDisProof(pdp);
+	  if(minProof==0) {return Checkmate;}
+	  int sumDisproof=getDisproof(pdp);
 	  for(size_t i=1;i<moves.size();i++){
 	    helper.move=moves[i];
 	    ApplyMove<P>::doUndoMove(state,moves[i],helper);
@@ -78,12 +78,12 @@ namespace osl
 	    //	std::cerr << moves[i] << "," << pdp << std::endl;
 	    int proof=getProof(pdp);
 	    if(proof<minProof){
-	      if(proof==0) return CheckMate;
+	      if(proof==0) return Checkmate;
 	      minProof=proof;
 	    }
-	    sumDisProof+=getDisProof(pdp);
+	    sumDisproof+=getDisproof(pdp);
 	  }
-	  return makeProofDisProof(minProof,sumDisProof);
+	  return makeProofDisproof(minProof,sumDisproof);
 	}
     }
 
@@ -94,8 +94,8 @@ namespace osl
     struct FixedDefenseHelper{
       FixedDepthSearcher &searcher;
       int depth;
-      ProofDisProof& pdp;
-      FixedDefenseHelper(FixedDepthSearcher &s,int d,ProofDisProof& p) 
+      ProofDisproof& pdp;
+      FixedDefenseHelper(FixedDepthSearcher &s,int d,ProofDisproof& p) 
 	: searcher(s),depth(d),pdp(p)
       {
       }
@@ -107,7 +107,7 @@ namespace osl
     };
 
     template <Player P>
-    ProofDisProof 
+    ProofDisproof 
     FixedDepthSearcher::hasEscapeMove(Move lastMove,int depth)
     {
       if(depth==0)
@@ -119,7 +119,7 @@ namespace osl
 	   * 直前の攻め方の手が自殺手
 	   */
 	  if(state.hasEffectBy<PlayerTraits<P>::opponent>(attackerKing))
-	    return NoCheckMate;
+	    return NoCheckmate;
 	  const Position targetKing
 	    = state.template getKingPosition<PlayerTraits<P>::opponent>();
 	  assert(state.hasEffectBy<P>(targetKing));
@@ -128,16 +128,16 @@ namespace osl
 	  move_generator::Escape<PlayerTraits<P>::opponent,SimpleState,move_action::Count>::generateKingEscape(state,lastMove,moveCount);
 	  if(moveCount.count==0){
 	    if(isOffBoard(getFrom(lastMove)) && getPtype(lastMove)==PAWN)
-	      return PawnCheckMate;
+	      return PawnCheckmate;
 	    return NoEscape;
 	  }
-	  return makeProofDisProof(moveCount.count,1);
+	  return makeProofDisproof(moveCount.count,1);
 #else
 	  Liberty8<PlayerTraits<P>::opponent> libertyKing(state,targetKing);
 	  int c=libertyKing.count();
 	  if(c>0){
 	    //	    std::cerr << "(" << c << "," << "1)" << std::endl;
-	    return makeProofDisProof(c,1);
+	    return makeProofDisproof(c,1);
 	  }
 	  Piece p=state.getPieceAt(targetKing);
 	  Piece attackerPiece;
@@ -154,11 +154,11 @@ namespace osl
 
 	  if(moveCount.count==0){
 	    if(isOffBoard(getFrom(lastMove)) && getPtype(lastMove)==PAWN)
-	      return PawnCheckMate;
+	      return PawnCheckmate;
 	    return NoEscape;
 	  }
 	  //	  std::cerr << "(" << moveCount.count << "," << "1)" << std::endl;
-	  return makeProofDisProof(moveCount.count,1);
+	  return makeProofDisproof(moveCount.count,1);
 #endif
 	}
       else{
@@ -175,7 +175,7 @@ namespace osl
 	  = state.template getKingPosition<P>();
 	if(state.hasEffectBy<PlayerTraits<P>::opponent>(attackerKing)){
 	  //	std::cerr << "attacker's suicide move " << std::endl;
-	  return NoCheckMate;
+	  return NoCheckmate;
 	}
 #ifndef NDEBUG
 	const Position targetKing
@@ -187,28 +187,28 @@ namespace osl
 	move_generator::Escape<PlayerTraits<P>::opponent,SimpleState,move_action::Store>::generateKingEscape(state,lastMove,store);
 	if(moves.size()==0){
 	  if(isOffBoard(getFrom(lastMove)) && getPtype(lastMove)==PAWN)
-	    return PawnCheckMate;
+	    return PawnCheckmate;
 	  return NoEscape;
 	}
 	typedef FixedDefenseHelper<P> helper_t;
-	ProofDisProof pdp;
+	ProofDisproof pdp;
 	helper_t helper(*this,depth,pdp);
 	ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(state,moves[0],helper);
-	int minDisProof=getDisProof(pdp);
-	if(minDisProof==0) {return NoCheckMate;}
+	int minDisproof=getDisproof(pdp);
+	if(minDisproof==0) {return NoCheckmate;}
 	int sumProof=getProof(pdp);
 	for(size_t i=1;i<moves.size();i++){
 	  ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(state,moves[i],helper);
-	  //	  ProofDisProof pdp=helper.pdp;
-	  int disProof=getDisProof(pdp);
-	  if(disProof<minDisProof){
-	    if(disProof==0) return NoCheckMate;
-	    minDisProof=disProof;
+	  //	  ProofDisproof pdp=helper.pdp;
+	  int disproof=getDisproof(pdp);
+	  if(disproof<minDisproof){
+	    if(disproof==0) return NoCheckmate;
+	    minDisproof=disproof;
 	  }
 	  sumProof+=getProof(pdp);
 	}
-	//	std::cerr << "(" << sumProof << "," << minDisProof << ")" << std::endl;
-	return makeProofDisProof(sumProof,minDisProof);
+	//	std::cerr << "(" << sumProof << "," << minDisproof << ")" << std::endl;
+	return makeProofDisproof(sumProof,minDisproof);
       }
     }
 

@@ -1,4 +1,4 @@
-#include "osl/checkmate/proofDisProof.h"
+#include "osl/checkmate/proofDisproof.h"
 #include <boost/static_assert.hpp>
 #include <iostream>
 
@@ -13,27 +13,27 @@ namespace osl
 } // namespace osl
 
 std::ostream& osl::checkmate::
-operator<<(std::ostream& os, const ProofDisProof& pdp)
+operator<<(std::ostream& os, const ProofDisproof& pdp)
 {
   switch (pdp)
   {
-  case CheckMate:
-    os << "CheckMate";
+  case Checkmate:
+    os << "Checkmate";
     break;
   case NoEscape:
     os << "NoEscape";
     break;
-  case NoCheckMate:
-    os << "NoCheckMate";
+  case NoCheckmate:
+    os << "NoCheckmate";
     break;
-  case PawnCheckMate:
-    os << "PawnCheckMate";
+  case PawnCheckmate:
+    os << "PawnCheckmate";
     break;
   case LoopDetection:
     os << "LoopDetection";
     break;
   default:
-    os << "pdp-" << getProof(pdp) << "," << getDisProof(pdp);
+    os << "pdp-" << getProof(pdp) << "," << getDisproof(pdp);
   }
   return os;
 }

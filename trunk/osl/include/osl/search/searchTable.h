@@ -10,7 +10,7 @@ namespace osl
     struct SearchTable
     {
       /** 通常のどの探索よりも深い値 */
-      static const int CheckMateSpecialDepth = 10000;
+      static const int CheckmateSpecialDepth = 10000;
     };
 
   } // namespace search

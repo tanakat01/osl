@@ -98,7 +98,7 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
 	  || (!isOffBoard(from)
 	      && (! state.hasEffectNotBy(P,state.getPieceOnBoard(from),to))))
       {
-	newMove.flags.set(MoveFlags::Sacrifice);
+	newMove.flags.set(MoveFlags::SacrificeAttack);
       }
     }
 #endif
@@ -188,7 +188,7 @@ CheckMoveGenerator<P>::generateEscape(const State& state, CheckMoveList& out,
 	   && (ptype != secondCheapest))
 	  || ((! state.hasEffectBy(alt(P), to))	// 自分の利きがない
 	      && (! state.hasMultipleEffectBy(P, to))))	// 焦点でもない
-	cm.flags = MoveFlags::Interpose;
+	cm.flags = MoveFlags::BlockingBySacrifice;
 #endif
     }
     else 
@@ -202,7 +202,7 @@ CheckMoveGenerator<P>::generateEscape(const State& state, CheckMoveList& out,
 	  && (! state.hasEffectNotBy(alt(P), state.getPieceOnBoard(from), to)))
       {
 	// 駒を動かす中合
-	cm.flags = MoveFlags::Interpose;
+	cm.flags = MoveFlags::BlockingBySacrifice;
       }
 #endif
     }

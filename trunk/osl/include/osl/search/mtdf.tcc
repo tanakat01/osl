@@ -57,8 +57,8 @@ computeBestMoveIteratively(int limit, Move lastMove, const int step,
 		  << " " << timer.getTimeLeftApprox() << " left\n";
       bestMove = computeBestMove(limitIterative,lastMove,timer);
 #ifndef DONT_USE_CHECKMATE
-      base_t::recorder.checkMateStatus(checkmateSearcher.searcher(BLACK).getTotalNodeCount());
-      base_t::recorder.checkMateStatus(checkmateSearcher.searcher(WHITE).getTotalNodeCount());
+      base_t::recorder.checkmateStatus(checkmateSearcher.searcher(BLACK).getTotalNodeCount());
+      base_t::recorder.checkmateStatus(checkmateSearcher.searcher(WHITE).getTotalNodeCount());
 #endif
       // depth を 200 増やすと8倍くらいになるだろうという読み
       // 終盤は20倍になることもある
@@ -136,38 +136,38 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
   if (record)
   {
     const int check_limit = (limit < 800) ? 800 : 3800;
-    const int rootCheckMateMax = checkmate::limitToCheckCount(check_limit);
-    int rootCheckMateLimit = rootCheckMateMax - record->checkMateNodes;
-    if (rootCheckMateLimit >= 0)
+    const int rootCheckmateMax = checkmate::limitToCheckCount(check_limit);
+    int rootCheckmateLimit = rootCheckmateMax - record->checkmateNodes;
+    if (rootCheckmateLimit >= 0)
     {
       PathEncoding path(state.getTurn(), history.size()); // TODO: path 管理
-      record->checkMateNodes = rootCheckMateMax;
+      record->checkmateNodes = rootCheckmateMax;
       if(state.hasEffectBy(alt(P),state.template getKingPosition<P>()))
       {
 	// 相手から王手がかかっている
-	base_t::recorder.gotoCheckMateSearch(state, rootCheckMateLimit);
+	base_t::recorder.gotoCheckmateSearch(state, rootCheckmateLimit);
 	const bool lose = checkmateSearcher.template isLosingState<P>
-	  (rootCheckMateLimit, state, path, history.lastMove());
-	base_t::recorder.backFromCheckMateSearch();
+	  (rootCheckmateLimit, state, path, history.lastMove());
+	base_t::recorder.backFromCheckmateSearch();
 	if (lose)
 	{
 	  if (record)
-	    base_t::recordLoseByCheckMate(P, record);
+	    base_t::recordLoseByCheckmate(P, record);
 	  return MOVE_INVALID;
 	}
       }
       // 詰まされなければ，相手を詰ますことを考える 
       {
-	Move checkMateMove;
-	base_t::recorder.gotoCheckMateSearch(state, rootCheckMateLimit);
+	Move checkmateMove;
+	base_t::recorder.gotoCheckmateSearch(state, rootCheckmateLimit);
 	const bool win = checkmateSearcher.template isWinningState<P>
-	  (rootCheckMateLimit, state, path, checkMateMove);
-	base_t::recorder.backFromCheckMateSearch();
+	  (rootCheckmateLimit, state, path, checkmateMove);
+	base_t::recorder.backFromCheckmateSearch();
 	if (win)
 	{
 	  if (record)
-	    base_t::recordWinByCheckMate(P, record, checkMateMove);
-	  return checkMateMove;
+	    base_t::recordWinByCheckmate(P, record, checkmateMove);
+	  return checkmateMove;
 	}
       }
     }
@@ -271,8 +271,8 @@ examineMoves(const char *categoryName,
     }
   }
 #ifndef DONT_USE_CHECKMATE
-  base_t::recorder.checkMateStatus(checkmateSearcher.searcher(BLACK).getTotalNodeCount());
-  base_t::recorder.checkMateStatus(checkmateSearcher.searcher(WHITE).getTotalNodeCount());
+  base_t::recorder.checkmateStatus(checkmateSearcher.searcher(BLACK).getTotalNodeCount());
+  base_t::recorder.checkmateStatus(checkmateSearcher.searcher(WHITE).getTotalNodeCount());
 #endif
 }
   

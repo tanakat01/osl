@@ -72,7 +72,7 @@ SEARCH_OBJS = mtdfTest.o problems.o simpleHashRecord.t.o \
 	mtdfCaptureCheckIDTest.o mtdfdebug.o \
 	quiescenceSearch.t.o quiescenceRecord.t.o \
 	analyzer/dotAnalyzer.t.o analyzer/dotAnalyzerProof.t.o 
-CHECKMATE_OBJS = dualCheckMateSearcherTest.o proofDisProofTest.o \
+CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
 	checkHashRecordTest.o oracleProverTest.o oracleDisproverTest.o \
 	oracleProverLastMove.t.o \
 	arrayCheckHashTableTest.o checkMoveGenerator.t.o \

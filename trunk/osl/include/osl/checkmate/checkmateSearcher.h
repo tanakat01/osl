@@ -1,6 +1,6 @@
 #ifndef _CHECKMATE_SEARHCER_H
 #define _CHECKMATE_SEARHCER_H
-#include "osl/checkmate/proofDisProof.h"
+#include "osl/checkmate/proofDisproof.h"
 #include "osl/checkmate/checkHashTable.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/pathEncoding.h"
@@ -68,9 +68,9 @@ namespace osl
        * Successの時はbestMoveにその手を
        */
       template <Player P>
-      ProofDisProof hasCheckmateMove(State & state, const PathEncoding& path, 
+      ProofDisproof hasCheckmateMove(State & state, const PathEncoding& path, 
 				     size_t searchNodeLimit, Move& bestMove);
-      ProofDisProof hasCheckmateMoveSlow
+      ProofDisproof hasCheckmateMoveSlow
       (State & state, const PathEncoding& path, size_t limit, Move& bestMove)
       {
 	if (attacker == BLACK)
@@ -88,9 +88,9 @@ namespace osl
        * @param lastMove 打ち歩詰めの判定に必要
        */
       template <Player P>
-      ProofDisProof hasEscapeMove(State & state, const PathEncoding& path, 
+      ProofDisproof hasEscapeMove(State & state, const PathEncoding& path, 
 				  size_t searchNodeLimit, Move lastMove);
-      ProofDisProof hasEscapeMoveSlow(State & state, const PathEncoding& path, 
+      ProofDisproof hasEscapeMoveSlow(State & state, const PathEncoding& path, 
 				      size_t limit, Move lastMove)
       {
 	if (attacker == BLACK)
@@ -104,11 +104,11 @@ namespace osl
        *   0 以外で渡すと attack の中でテーブルをひかずに利用する
        *   0 で渡すと attack の中で新たにレコードを作った場合そのポインタが帰る
        *   ポインタの参照なので注意
-       *   ProofDisProof は record->proofDisProof に格納されて帰る
+       *   ProofDisproof は record->proofDisproof に格納されて帰る
        * @param parent 親ノードのポインタ。合流チェック用。
        */
       template <Player P>
-      void attack(unsigned int proofLimit, unsigned int disProofLimit, 
+      void attack(unsigned int proofLimit, unsigned int disproofLimit, 
 		  CheckHashRecord *parent, CheckHashRecord *record);
       /**
        * 詰みを逃れる手
@@ -116,10 +116,10 @@ namespace osl
        * @param record そのノードの CheckHashRecord のデータ
        *   0 以外で渡すと attack の中でテーブルをひかずに利用する
        *   0 で渡すと attack の中で新たにレコードを作った場合そのポインタが帰る
-       *   ProofDisProof は record->proofDisProof に格納されて帰る
+       *   ProofDisproof は record->proofDisproof に格納されて帰る
        */
       template <Player P>
-      void defense(unsigned int proofLimit, unsigned int disProofLimit,
+      void defense(unsigned int proofLimit, unsigned int disproofLimit,
 		   CheckHashRecord *parent, CheckHashRecord *record);
 
       const table_t& getTable() const { return table; }
@@ -140,7 +140,7 @@ namespace osl
       bool setUpDefenseNode(CheckHashRecord *record);
 
       bool exceedNodeCount(unsigned int futureCost) const;
-      static bool exceedRootTolerance(unsigned int proofNumber, unsigned int disProofNumber,
+      static bool exceedRootTolerance(unsigned int proofNumber, unsigned int disproofNumber,
 				      unsigned int continuousNoExpandLoop);
     };
   } // namespace checkmate

@@ -8,7 +8,7 @@
 #include "osl/search/searchBase.h"
 #include "osl/search/searchWindow.h"
 #include "osl/search/killerMoveTable.h"
-#include "osl/checkmate/dualCheckMateSearcher.h"
+#include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/evalTraits.h"
 
 namespace osl

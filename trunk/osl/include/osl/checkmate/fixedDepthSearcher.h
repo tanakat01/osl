@@ -4,7 +4,7 @@
 #define _CHECKMATE_FIXED_DEPTH_SERCHER_H
 #include "osl/move.h"
 #include "osl/simpleState.h"
-#include "osl/checkmate/proofDisProof.h"
+#include "osl/checkmate/proofDisproof.h"
 #include "osl/loki.h"
 
 namespace osl
@@ -45,7 +45,7 @@ namespace osl
        * stateの手番はPと一致しているという前提
        */
       template <Player P>
-      ProofDisProof hasCheckmateMove(int depth);
+      ProofDisproof hasCheckmateMove(int depth);
       /**
        * stateがPによって詰んでいる局面かを返す
        * 今のところ打ち歩詰めには対応していない
@@ -55,7 +55,7 @@ namespace osl
        * @param lastMove 打ち歩詰めの判定に必要
        */
       template <Player P>
-      ProofDisProof hasEscapeMove(Move lastMove,int depth);
+      ProofDisproof hasEscapeMove(Move lastMove,int depth);
 
     };
   } // namespace checkmate

@@ -1,5 +1,5 @@
 #include "osl/checkmate/analyzer/proofTreeDepth.h"
-#include "osl/checkmate/dualCheckMateSearcher.h"
+#include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/hashEffectState.h"
 #include "osl/record/csaString.h"
 #include <cppunit/TestCase.h>
@@ -45,7 +45,7 @@ void ProofTreeDepthTest::testZero()
     "P-00AL\n"
     "-\n").getInitialState();
   HashEffectState state(sstate);
-  DualCheckMateSearcher<HashEffectState> checker(limit, false);
+  DualCheckmateSearcher<HashEffectState> checker(limit, false);
   const PathEncoding path(WHITE);
   const bool lose = checker.isLosingStateSlow(10, state, path);
   CPPUNIT_ASSERT_EQUAL(true, lose);
@@ -72,7 +72,7 @@ void ProofTreeDepthTest::testOne()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState state(sstate);
-  DualCheckMateSearcher<HashEffectState> checker(100, false);
+  DualCheckmateSearcher<HashEffectState> checker(100, false);
   const PathEncoding path(BLACK);
   Move check_move;
   const bool win = checker.isWinningStateSlow(10, state, path, check_move);
@@ -100,7 +100,7 @@ void ProofTreeDepthTest::testThree()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState state(sstate);
-  DualCheckMateSearcher<HashEffectState> checker(100, false);
+  DualCheckmateSearcher<HashEffectState> checker(100, false);
   const PathEncoding path(BLACK);
   Move check_move;
   const bool win = checker.isWinningStateSlow(50, state, path, check_move);

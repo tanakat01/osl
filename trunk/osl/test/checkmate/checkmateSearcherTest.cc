@@ -17,7 +17,7 @@ struct CheckmateSearcherTestStandard
     public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(CheckmateSearcherTestStandard);
-  CPPUNIT_TEST(testPawnCheckMate);
+  CPPUNIT_TEST(testPawnCheckmate);
   CPPUNIT_TEST(testLimit);
   CPPUNIT_TEST(test30c);
   CPPUNIT_TEST(testFilesCheck);

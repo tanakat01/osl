@@ -5,7 +5,7 @@
 #include "osl/search/searchBase.h"
 #include "osl/search/searchFramework.h"
 #include "osl/search/nullWindowSearch.h"
-#include "osl/checkmate/dualCheckMateSearcher.h"
+#include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/moveLogProbVector.h"
 #include "osl/evalTraits.h"
 #include "osl/loki.h"
@@ -52,7 +52,7 @@ namespace osl
     private:
       State state;
       int lastF;
-      DualCheckMateSearcher<typename State::hash_state_t> checkmateSearcher;
+      DualCheckmateSearcher<typename State::hash_state_t> checkmateSearcher;
       MoveStack history;
       tester_t moveTester;
       RealTime timer;
@@ -164,8 +164,8 @@ namespace osl
       bool testMove(const MoveLogProb& move, int& val,
 		    int& maxVal, int limit);
     public:
-      const DualCheckMateSearcher<typename State::hash_state_t>&
-      getCheckMateSearcher() const { return checkmateSearcher; }
+      const DualCheckmateSearcher<typename State::hash_state_t>&
+      getCheckmateSearcher() const { return checkmateSearcher; }
     }; // class MTDF
   } // namespace search
   using search::MTDF;

@@ -204,7 +204,7 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
 
   /** 詰将棋に渡す深さ root の下だけ大きめに．あまり深い時はoracle だけ */
 #if 0
-  int checkMateMax
+  int checkmateMax
     = (record && (curDepth() == 1))
     ? checkmate::limitToCheckCount(3500)
     : (((curDepth() <= 2) 
@@ -214,20 +214,20 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
        ? checkmate::limitToCheckCount(curLimit)
        : 1);
 #else
-  int checkMateMax = 1;
+  int checkmateMax = 1;
   if (rootLimit >= 800)
   {
     if (record && (curDepth() == 1))
-      checkMateMax = checkmate::limitToCheckCount(3500);
+      checkmateMax = checkmate::limitToCheckCount(3500);
     else if (record && (curDepth() == 2))
-      checkMateMax = 1000;
+      checkmateMax = 1000;
     else if (record && (curDepth() == 3))
-      checkMateMax = 200;
+      checkmateMax = 200;
     else if ((curLimit > 0) 	// maybe negative here
 	     && (((rootLimit - curLimit) <= 600) || (curDepth() <= 5)))
     {
       assert(static_cast<unsigned int>(curLimit) < 4096);
-      checkMateMax = checkmate::limitToCheckCount(curLimit);
+      checkmateMax = checkmate::limitToCheckCount(curLimit);
     }
   }
 #endif
@@ -239,7 +239,7 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
     // 一応シミュレーションも毎回呼ぶ
     goto try_checkmate;
 #if 0
-    if (checkMateMax > 1)
+    if (checkmateMax > 1)
       goto try_checkmate;
     goto move_generation_failure;
 #endif
@@ -308,39 +308,39 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
 
 try_checkmate:    
 #ifndef DONT_USE_CHECKMATE
-  if ((! record) && (checkMateMax > 1))
+  if ((! record) && (checkmateMax > 1))
       record = base_t::table->allocate(state.getHash(), curLimit);
   if (record)
   {
     // 詰将棋はある程度深さが増えたときだけ呼ぶ
     // oracle は試しても良いかもしれないがただではないので試してから
-    checkMateMax -= record->checkMateNodes;
-    if (checkMateMax <= 0)
+    checkmateMax -= record->checkmateNodes;
+    if (checkmateMax <= 0)
       goto check_mate_done;
-    record->checkMateNodes += checkMateMax;
+    record->checkmateNodes += checkmateMax;
   }
   else
   {
-    checkMateMax /= 2;		// for safety against multiple calls
+    checkmateMax /= 2;		// for safety against multiple calls
   }
   
   // 相手を詰ますことを考える 
   {
-    Move checkMateMove=MOVE_INVALID;
-    base_t::recorder.gotoCheckMateSearch(state, checkMateMax);
+    Move checkmateMove=MOVE_INVALID;
+    base_t::recorder.gotoCheckmateSearch(state, checkmateMax);
     const bool win = checkmateSearcher.template isWinningState<P>
-      (checkMateMax, state, path, checkMateMove, history.lastMove());
-    base_t::recorder.backFromCheckMateSearch();
+      (checkmateMax, state, path, checkmateMove, history.lastMove());
+    base_t::recorder.backFromCheckmateSearch();
     if (win)
     {
-      assert(checkMateMove);
-      assert(isValid(checkMateMove));
+      assert(checkmateMove);
+      assert(isValid(checkmateMove));
       maxVal= base_t::winValue(P);
       if (! record)
 	record = base_t::table->allocate(state.getHash(), curLimit);
       if (record)
-	base_t::recordWinByCheckMate(P, record, checkMateMove);
-      const MoveLogProb bestMove = MoveLogProb(checkMateMove,100);
+	base_t::recordWinByCheckmate(P, record, checkmateMove);
+      const MoveLogProb bestMove = MoveLogProb(checkmateMove,100);
       killerMoves.setMove(curDepth(), bestMove, Probabilities_t::killerMove);
       return maxVal;
     }

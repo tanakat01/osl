@@ -15,7 +15,7 @@
 #define USE_CHECKMATER 1
 
 #if USE_CHECKMATER
-#include "osl/checkmate/dualCheckMateSearcher.h"
+#include "osl/checkmate/dualCheckmateSearcher.h"
 using namespace osl::checkmate;
 #endif
 
@@ -46,7 +46,7 @@ namespace osl
       IdNtesukiTable table;
 
 #if USE_CHECKMATER
-      DualCheckMateSearcher<State> checkmater;
+      DualCheckmateSearcher<State> checkmater;
 #endif
 
       template <class Search,Player P>

@@ -29,7 +29,7 @@ namespace osl
       int lowerBound;
       MoveLogProb bestMove;
       /** 今までに詰将棋で探したノード数 */
-      int checkMateNodes;
+      int checkmateNodes;
       /** 今までに生成した手，本当は評価値とセットで取り出せるようにしたい */
       MoveLogProbSet moves;
       /** moves を作った時に使ったカテゴリ */
@@ -40,7 +40,7 @@ namespace osl
       QuiescenceRecord qrecord;
 
       SimpleHashRecord() 
-	: upperLimit(-1), lowerLimit(-1), checkMateNodes(0), limitOfMoves(-1)
+	: upperLimit(-1), lowerLimit(-1), checkmateNodes(0), limitOfMoves(-1)
       {
       }
       bool hasUpperBound(int limit) const

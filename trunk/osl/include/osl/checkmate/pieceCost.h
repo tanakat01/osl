@@ -78,7 +78,7 @@ setDefenseCost(Player attacker, const State& state, CheckMove& move)
   // ただでとれる駒は先にとる
   if (! state.hasEffectBy(attacker,to))
   {
-    move.costDisProof = captureCost[capturePtype];
+    move.costDisproof = captureCost[capturePtype];
   }
 }
 

@@ -46,7 +46,7 @@ namespace record
       Ptype ptype=PTYPE_EMPTY;
       const Ptype ptypes[]={ROOK,BISHOP,GOLD,SILVER,KNIGHT,LANCE,PAWN};
       for(size_t i=0;i<sizeof(ptypes)/sizeof(Ptype);i++){
-	int count=state.countOffBoard(state.getTurn(),ptypes[i]);
+	int count=state.countPieceStand(state.getTurn(),ptypes[i]);
 	if(count>0){
 	  if(c1>0x64){
 	    c1-=count;

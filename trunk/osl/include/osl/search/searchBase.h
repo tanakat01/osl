@@ -95,11 +95,11 @@ namespace osl
 	record->setUpperBound(P, limit, storeMove, val);
       }
     private:
-      void recordCheckMateResult(Player P, SimpleHashRecord *record,
+      void recordCheckmateResult(Player P, SimpleHashRecord *record,
 				 int val, Move move) const
       {
 	assert(isWinValue(P,val) || isWinValue(alt(P),val));
-	const int limit = SearchTable::CheckMateSpecialDepth;
+	const int limit = SearchTable::CheckmateSpecialDepth;
 	const MoveLogProb bestMove(move, 100);
 	recorder.tableStoreLowerBound(P, bestMove, val, limit);
 	record->setLowerBound(P, limit, bestMove, val);
@@ -108,17 +108,17 @@ namespace osl
       }
     public:
       /** µÍ¾­´ý¤Î¸«¤Ä¤±¤¿¾¡ */
-      void recordWinByCheckMate(Player P, SimpleHashRecord *record,
+      void recordWinByCheckmate(Player P, SimpleHashRecord *record,
 				Move checkMove) const
       {
 	assert(record);
-	recordCheckMateResult(P, record, winValue(P), checkMove);
+	recordCheckmateResult(P, record, winValue(P), checkMove);
       }
       /** µÍ¾­´ý¤Î¸«¤Ä¤±¤¿ÇÔ */
-      void recordLoseByCheckMate(Player P, SimpleHashRecord *record) const
+      void recordLoseByCheckmate(Player P, SimpleHashRecord *record) const
       {
 	assert(record);
-	recordCheckMateResult(P, record, winValue(alt(P)),
+	recordCheckmateResult(P, record, winValue(alt(P)),
 			      MOVE_INVALID);
       }
 

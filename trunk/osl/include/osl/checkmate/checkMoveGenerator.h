@@ -16,7 +16,7 @@
 /** 
  * @def PAWN_CHECKMATE_SENSITIVE
  * 打歩詰と普通の不詰を区別するときに定義.
- * 定義しないと PawnCheckMate を返すべきところで NoCheckMate が帰ることがある
+ * 定義しないと PawnCheckmate を返すべきところで NoCheckmate が帰ることがある
  * 定義すると，打歩詰になるまで，飛角歩が成らない手は読まない最適化を行う
  * (CheckmateSearcher と CheckMoveGenerator の両方の協調が必要)
  */

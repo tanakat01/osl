@@ -25,7 +25,7 @@ struct CheckmateSearcherTestPlain
   CPPUNIT_TEST(testNoCheck);
   CPPUNIT_TEST(test30c);
   CPPUNIT_TEST(testFilesCheck);
-  CPPUNIT_TEST(testPawnCheckMate);
+  CPPUNIT_TEST(testPawnCheckmate);
   CPPUNIT_TEST(testLimit);
   CPPUNIT_TEST_SUITE_END();
 };

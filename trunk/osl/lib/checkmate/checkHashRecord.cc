@@ -19,10 +19,10 @@ namespace osl
   namespace checkmate
   {
     // explicit instantiation
-    template void CheckHashRecord::propagateCheckMateRecursive<BLACK>();
-    template void CheckHashRecord::propagateCheckMateRecursive<WHITE>();
-    template void CheckHashRecord::propagateNoCheckMateRecursive<BLACK>();
-    template void CheckHashRecord::propagateNoCheckMateRecursive<WHITE>();
+    template void CheckHashRecord::propagateCheckmateRecursive<BLACK>();
+    template void CheckHashRecord::propagateCheckmateRecursive<WHITE>();
+    template void CheckHashRecord::propagateNoCheckmateRecursive<BLACK>();
+    template void CheckHashRecord::propagateNoCheckmateRecursive<WHITE>();
 
     // これを越えるようだとallocator の調整が必要
     // opteron では越える
@@ -36,21 +36,21 @@ osl::checkmate::CheckHashRecord::
 {
   if (finalByDominance)
     assert(finalByDominance->finalByDominance == 0);
-  assert(proofDisProof != LoopDetection);
+  assert(proofDisproof != LoopDetection);
 }
 
 unsigned int osl::checkmate::CheckHashRecord::
 selectBestAttackMove(const PathEncoding& path,
 		     unsigned int& childBestProofNumber,
 		     unsigned int& childSecondBestProofNumber,
-		     unsigned int& currentDisProofNumber,
-		     unsigned int& childBestDisProofNumber,
-		     ProofDisProof& bestResultInSolved,
+		     unsigned int& currentDisproofNumber,
+		     unsigned int& childBestDisproofNumber,
+		     ProofDisproof& bestResultInSolved,
 		     CheckMove *& bestChild)
 {
 #ifdef DELAY_SACRIFICE
   if ((! filter.isTarget(MoveFlags::Sacrifice))
-      && (getProof(proofDisProof) > 8))	// ここの数字次第で208辺りがこける
+      && (getProof(proofDisproof) > 8))	// ここの数字次第で208辺りがこける
     filter.addTarget(MoveFlags::Sacrifice);
 #endif
   while (true)
@@ -58,8 +58,8 @@ selectBestAttackMove(const PathEncoding& path,
     const unsigned int result = 
       selectBestAttackMoveMain(path, childBestProofNumber,
 			       childSecondBestProofNumber,
-			       currentDisProofNumber,
-			       childBestDisProofNumber, 
+			       currentDisproofNumber,
+			       childBestDisproofNumber, 
 			       bestResultInSolved, bestChild);
     if (! bestChild)
     {
@@ -70,7 +70,7 @@ selectBestAttackMove(const PathEncoding& path,
 	continue;
       }
 #endif
-      if ((this->bestResultInSolved == PawnCheckMate)
+      if ((this->bestResultInSolved == PawnCheckmate)
 	  && (! filter.isTarget(MoveFlags::NoPromote)))
       {
 	filter.addTarget(MoveFlags::NoPromote);
@@ -98,15 +98,15 @@ unsigned int osl::checkmate::CheckHashRecord::
 selectBestAttackMoveMain(const PathEncoding& path,
 			 unsigned int& childBestProofNumber,
 			 unsigned int& childSecondBestProofNumber,
-			 unsigned int& currentDisProofNumber,
-			 unsigned int& childBestDisProofNumber,
-			 ProofDisProof& bestResultInSolved,
+			 unsigned int& currentDisproofNumber,
+			 unsigned int& childBestDisproofNumber,
+			 ProofDisproof& bestResultInSolved,
 			 CheckMove*& bestChild)
 {
   childBestProofNumber=BigProofNumber;
   childSecondBestProofNumber=BigProofNumber;
-  currentDisProofNumber=0;
-  childBestDisProofNumber=BigProofNumber;
+  currentDisproofNumber=0;
+  childBestDisproofNumber=BigProofNumber;
   bestResultInSolved = this->bestResultInSolved;
   bestChild = 0;
   unsigned int sumProofs = 0;
@@ -119,7 +119,7 @@ selectBestAttackMoveMain(const PathEncoding& path,
     if ((! targetUpwards) && (p->flags.isSet(MoveFlags::Upward)))
     {
       check_assert(p->record);
-      const ProofDisProof& pdp = p->record->proofDisProof;
+      const ProofDisproof& pdp = p->record->proofDisproof;
       if (getProof(pdp)==0)
       {
 	if (! isPawnDropFoul(pdp, p->move))
@@ -129,7 +129,7 @@ selectBestAttackMoveMain(const PathEncoding& path,
 	}
 	else
 	{
-	  addToSolvedInAttack(*p, PawnCheckMate);
+	  addToSolvedInAttack(*p, PawnCheckmate);
 	}
       }
       continue;
@@ -138,11 +138,11 @@ selectBestAttackMoveMain(const PathEncoding& path,
     if (! filter.isTarget(p->flags))
       continue;
 
-    unsigned int childProof, childDisProof;
+    unsigned int childProof, childDisproof;
     if (p->record)
     {
 #ifdef PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
-      if (p->record->sameBoards && (! isFinal(p->record->proofDisProof))
+      if (p->record->sameBoards && (! isFinal(p->record->proofDisproof))
 	  && (! p->record->isVisited) && (! p->findLoop(path)))
 	p->record->sameBoards->updateSlow<false>(getPlayer(p->move), *p->record, 
 						 PathEncoding(path, p->move));
@@ -151,19 +151,19 @@ selectBestAttackMoveMain(const PathEncoding& path,
       if (loopDetected)
       {
 #ifdef PAWN_CHECKMATE_SENSITIVE
-	if ((this->bestResultInSolved != PawnCheckMate)
+	if ((this->bestResultInSolved != PawnCheckmate)
 	    && loopDetected->move.record
-	    && (loopDetected->move.record->bestResultInSolved == PawnCheckMate))
+	    && (loopDetected->move.record->bestResultInSolved == PawnCheckmate))
 	{
 	  this->bestResultInSolved 
-	    = betterForAttack(this->bestResultInSolved, PawnCheckMate);
+	    = betterForAttack(this->bestResultInSolved, PawnCheckmate);
 	}
 #endif
 #ifdef CHECK_ABSORB_LOOP
 	if (loopDetected->loopTo == this)
 	{
 	  p->flags.set(MoveFlags::Solved);
-	  this->bestResultInSolved = betterForAttack(this->bestResultInSolved, NoCheckMate);
+	  this->bestResultInSolved = betterForAttack(this->bestResultInSolved, NoCheckmate);
 	  continue;
 	}
 #endif
@@ -172,35 +172,35 @@ selectBestAttackMoveMain(const PathEncoding& path,
       }
       if (p->record->isVisited)
       {
-	if (p->record->proofDisProof == PawnCheckMate)
+	if (p->record->proofDisproof == PawnCheckmate)
 	  this->bestResultInSolved 
-	    = betterForAttack(this->bestResultInSolved, PawnCheckMate);
+	    = betterForAttack(this->bestResultInSolved, PawnCheckmate);
 	bestResultInSolved = betterForAttack(bestResultInSolved, LoopDetection);
 	continue;
       }
       if (targetUpwards && (distance > p->record->distance))
 	distance = p->record->distance;
 
-      const ProofDisProof& childProofDisProof = p->record->proofDisProof;
-      childProof=getProof(childProofDisProof);
-      childDisProof=getDisProof(childProofDisProof);
+      const ProofDisproof& childProofDisproof = p->record->proofDisproof;
+      childProof=getProof(childProofDisproof);
+      childDisproof=getDisproof(childProofDisproof);
       if (childProof == 0)
       {
-	if (! isPawnDropFoul(childProofDisProof, p->move))
+	if (! isPawnDropFoul(childProofDisproof, p->move))
 	{
 	  bestChild = &*p;
 	  return 0;
 	}
 	else
 	{
-	  addToSolvedInAttack(*p, PawnCheckMate);
+	  addToSolvedInAttack(*p, PawnCheckmate);
 	  continue;
 	}
       }
-      else if (childDisProof == 0)
+      else if (childDisproof == 0)
       {
-	check_assert(childProofDisProof != LoopDetection);
-	addToSolvedInAttack(*p, childProofDisProof);
+	check_assert(childProofDisproof != LoopDetection);
+	addToSolvedInAttack(*p, childProofDisproof);
 	continue;
       }
 #ifdef CHECK_DELAY_UPWARDS
@@ -214,36 +214,36 @@ selectBestAttackMoveMain(const PathEncoding& path,
     else
     {
       childProof = p->hProof;
-      childDisProof = p->hDisProof;
+      childDisproof = p->hDisproof;
     }
     
     check_assert(childProof != 0);
-    check_assert(childDisProof != 0);
+    check_assert(childDisproof != 0);
 
-    p->addCost(childProof,childDisProof);
+    p->addCost(childProof,childDisproof);
     sumProofs += childProof;
 
     if (childProof <= childSecondBestProofNumber)
     {
       if ((childProof < childBestProofNumber)
 	  || ((childProof == childBestProofNumber)
-	      && (childDisProof < childBestDisProofNumber)))
+	      && (childDisproof < childBestDisproofNumber)))
       {
 	bestChild=&*p;
 	childSecondBestProofNumber=childBestProofNumber;
 	childBestProofNumber=childProof;
-	childBestDisProofNumber=childDisProof;
+	childBestDisproofNumber=childDisproof;
       }
       else
       {
 	childSecondBestProofNumber=childProof;
       }
-      currentDisProofNumber 
-	= add(childDisProof, currentDisProofNumber);
+      currentDisproofNumber 
+	= add(childDisproof, currentDisproofNumber);
       continue;
     }
-    currentDisProofNumber 
-      = add(childDisProof, currentDisProofNumber);
+    currentDisproofNumber 
+      = add(childDisproof, currentDisproofNumber);
   }
 
   bestResultInSolved
@@ -261,22 +261,22 @@ selectBestAttackMoveMain(const PathEncoding& path,
 
 unsigned int osl::checkmate::CheckHashRecord::
 selectBestDefenseMove(const PathEncoding& path,
-		      unsigned int& childBestDisProofNumber,
-		      unsigned int& childSecondBestDisProofNumber,
+		      unsigned int& childBestDisproofNumber,
+		      unsigned int& childSecondBestDisproofNumber,
 		      unsigned int& currentProofNumber,
 		      unsigned int& childBestProofNumber,
-		      ProofDisProof& bestResultInSolved,
+		      ProofDisproof& bestResultInSolved,
 		      CheckMove *&bestChild)
 {
   // TODO: targetUpwards でtemplate にして分けた方が良いか
   const bool targetUpwards = filter.isTarget(MoveFlags::Upward);
-  childBestDisProofNumber=BigProofNumber;
-  childSecondBestDisProofNumber=BigProofNumber;
+  childBestDisproofNumber=BigProofNumber;
+  childSecondBestDisproofNumber=BigProofNumber;
   currentProofNumber=0;
   childBestProofNumber=BigProofNumber;
   bestChild = 0;
   bestResultInSolved = this->bestResultInSolved;
-  unsigned int sumDisProofs = 0;
+  unsigned int sumDisproofs = 0;
 
   for (CheckMoveList::iterator p=moves.begin(); p!=moves.end(); ++p)
   {
@@ -284,8 +284,8 @@ selectBestDefenseMove(const PathEncoding& path,
     if ((! targetUpwards) && (p->flags.isSet(MoveFlags::Upward)))
     {
       check_assert(p->record);
-      const ProofDisProof& pdp = p->record->proofDisProof;
-      if ((getDisProof(pdp)==0) || p->record->isVisited // 不詰
+      const ProofDisproof& pdp = p->record->proofDisproof;
+      if ((getDisproof(pdp)==0) || p->record->isVisited // 不詰
 	  || p->findLoop(path))
       {
 	bestChild = &*p;
@@ -297,11 +297,11 @@ selectBestDefenseMove(const PathEncoding& path,
     if (! filter.isTarget(p->flags))
       continue;
 
-    unsigned int childProof, childDisProof;
+    unsigned int childProof, childDisproof;
     if (p->record)
     {
 #ifdef PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
-      if (p->record->sameBoards && (! isFinal(p->record->proofDisProof))
+      if (p->record->sameBoards && (! isFinal(p->record->proofDisproof))
 	  && (! p->record->isVisited) && (! p->findLoop(path)))
       {
 	p->record->sameBoards->updateSlow<true>(alt(getPlayer(p->move)), *p->record, 
@@ -311,11 +311,11 @@ selectBestDefenseMove(const PathEncoding& path,
       if (targetUpwards && (distance > p->record->distance))
 	distance = p->record->distance;
 
-      const ProofDisProof& childProofDisProof = p->record->proofDisProof;
-      childProof=getProof(childProofDisProof);
-      childDisProof=getDisProof(childProofDisProof);
+      const ProofDisproof& childProofDisproof = p->record->proofDisproof;
+      childProof=getProof(childProofDisproof);
+      childDisproof=getDisproof(childProofDisproof);
 
-      if ((childDisProof==0) || p->record->isVisited // 不詰
+      if ((childDisproof==0) || p->record->isVisited // 不詰
 	  || p->findLoop(path))
       {
 	bestChild = &*p;
@@ -323,7 +323,7 @@ selectBestDefenseMove(const PathEncoding& path,
       }
       else if (childProof == 0) // 詰
       {
-	addToSolvedInDefense(*p, childProofDisProof);
+	addToSolvedInDefense(*p, childProofDisproof);
 	continue;
       }
 #ifdef CHECK_DELAY_UPWARDS
@@ -337,28 +337,28 @@ selectBestDefenseMove(const PathEncoding& path,
     else
     {
       childProof = p->hProof;
-      childDisProof = p->hDisProof;
+      childDisproof = p->hDisproof;
     }
     assert(childProof);
-    assert(childDisProof);
+    assert(childDisproof);
     
-    p->addCost(childProof, childDisProof);
-    sumDisProofs += childDisProof;
+    p->addCost(childProof, childDisproof);
+    sumDisproofs += childDisproof;
 
-    if ((childDisProof < childBestDisProofNumber)
-	|| ((childDisProof == childBestDisProofNumber)
+    if ((childDisproof < childBestDisproofNumber)
+	|| ((childDisproof == childBestDisproofNumber)
 	    && (childProof < childBestProofNumber)))
     {
       bestChild = &*p;
 
-      childSecondBestDisProofNumber=childBestDisProofNumber;
-      childBestDisProofNumber=childDisProof;
+      childSecondBestDisproofNumber=childBestDisproofNumber;
+      childBestDisproofNumber=childDisproof;
       childBestProofNumber=childProof;
       currentProofNumber = add(currentProofNumber, childProof);
     }
-    else if (childDisProof < childSecondBestDisProofNumber)
+    else if (childDisproof < childSecondBestDisproofNumber)
     {
-      childSecondBestDisProofNumber=childDisProof;
+      childSecondBestDisproofNumber=childDisproof;
       currentProofNumber = add(currentProofNumber, childProof);
     }
     else 
@@ -370,19 +370,19 @@ selectBestDefenseMove(const PathEncoding& path,
   bestResultInSolved 
     = betterForDefense(bestResultInSolved, this->bestResultInSolved);
 #ifdef CHECK_EXTRA_LIMIT
-  const unsigned int disProofAverage
-    = 1 + (sumDisProofs / (moves.size() +1)); // guard against div by 0 
-  return std::min(check_extra_limit_max, disProofAverage);
+  const unsigned int disproofAverage
+    = 1 + (sumDisproofs / (moves.size() +1)); // guard against div by 0 
+  return std::min(check_extra_limit_max, disproofAverage);
 #else
   return 0;
 #endif
 }
 
 template <osl::Player Attacker>
-void osl::checkmate::CheckHashRecord::propagateCheckMateRecursive()
+void osl::checkmate::CheckHashRecord::propagateCheckmateRecursive()
 {
 #ifdef CHECKMATE_DEBUG
-  static stat::Ratio ratio("propagateCheckMate");
+  static stat::Ratio ratio("propagateCheckmate");
   if ((! moves.empty()) && (getPlayer(moves.begin()->move) == Attacker))
   {
     // or-node
@@ -397,23 +397,23 @@ void osl::checkmate::CheckHashRecord::propagateCheckMateRecursive()
     if (p->blackStand.template hasMoreThan<Attacker>(blackStand))
     {
 #ifdef CHECKMATE_DEBUG
-      ratio.add(getProof(p->proofDisProof));
+      ratio.add(getProof(p->proofDisproof));
 #endif    
-      check_assert(getDisProof(p->proofDisProof) || 
-		   (p->proofDisProof==LoopDetection)); // GHI
-      if (getProof(p->proofDisProof))
+      check_assert(getDisproof(p->proofDisproof) || 
+		   (p->proofDisproof==LoopDetection)); // GHI
+      if (getProof(p->proofDisproof))
       {
 	check_assert(p->finalByDominance == 0);
 	p->finalByDominance = this;
 	p->bestMove = bestMove;
-	p->proofDisProof = proofDisProof;
+	p->proofDisproof = proofDisproof;
       }
     }
     else
     {
       // TODO: 本当はsimulation でなくて証明駒で充分
 #ifdef CHECKMATE_DEBUG
-      if (! isFinal(p->proofDisProof))
+      if (! isFinal(p->proofDisproof))
 #endif
 	p->proofSimulation = this;
     }
@@ -421,13 +421,13 @@ void osl::checkmate::CheckHashRecord::propagateCheckMateRecursive()
 }
 
 template <osl::Player Attacker>
-void osl::checkmate::CheckHashRecord::propagateNoCheckMateRecursive()
+void osl::checkmate::CheckHashRecord::propagateNoCheckmateRecursive()
 {
 #ifdef CHECKMATE_DEBUG
-  static stat::Ratio ratio("propagateNoCheckMate");
+  static stat::Ratio ratio("propagateNoCheckmate");
 #endif
   check_assert(finalByDominance == 0);
-  check_assert(proofDisProof != LoopDetection);
+  check_assert(proofDisproof != LoopDetection);
   for (SameBoardList::iterator p=sameBoards->begin(); p!=sameBoards->end(); ++p)
   {
     if (p->blackStand == blackStand)
@@ -435,15 +435,15 @@ void osl::checkmate::CheckHashRecord::propagateNoCheckMateRecursive()
     if (blackStand.template hasMoreThan<Attacker>(p->blackStand))
     {
 #ifdef CHECKMATE_DEBUG
-      ratio.add(getDisProof(p->proofDisProof));
+      ratio.add(getDisproof(p->proofDisproof));
 #endif    
-      check_assert(getProof(p->proofDisProof));
-      if (getDisProof(p->proofDisProof))
+      check_assert(getProof(p->proofDisproof));
+      if (getDisproof(p->proofDisproof))
       {
 	check_assert((p->finalByDominance == 0) || (p->dump(), 0));
 	p->finalByDominance = this;
 	p->bestMove = bestMove;
-	p->proofDisProof = proofDisProof;
+	p->proofDisproof = proofDisproof;
 	p->twins.clear();
       }
     }
@@ -451,7 +451,7 @@ void osl::checkmate::CheckHashRecord::propagateNoCheckMateRecursive()
     {
       // TODO: LoopDetection 以外はsimulation でなくて反証駒で充分
 #ifdef CHECKMATE_DEBUG
-      if (! isFinal(p->proofDisProof))
+      if (! isFinal(p->proofDisproof))
 #endif
 	p->disproofSimulation = this;
     }
@@ -475,7 +475,7 @@ namespace osl
 	  os << "moves " << p->flags << " " << p->move;
 	  if (p->record)
 	  {
-	    os << " " << p->record->proofDisProof
+	    os << " " << p->record->proofDisproof
 	       << " " << p->record << " parent " << p->record->parent;
 	  }
 	  os << "\n";
@@ -492,7 +492,7 @@ namespace osl
 	     << " loopTo " << p->loopTo;
 	  if (p->move.record)
 	  {
-	    os << " " << p->move.record->proofDisProof
+	    os << " " << p->move.record->proofDisproof
 	       << " " << p->move.record
 	       << " #next-twins " << p->move.record->twins.size();
 	  }
@@ -514,8 +514,8 @@ void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dump_depth) con
     return;
   os << "+ CheckHashRecord::dump(" << dump_depth << ") "
      << this << " distance " << distance << " ";
-  os << proofDisProof << " " << filter;
-  if (isFinal(proofDisProof))
+  os << proofDisproof << " " << filter;
+  if (isFinal(proofDisproof))
     os << " " << bestResultInSolved;
   os << "\n"
      << " bestMove " << &*(bestMove);
@@ -530,7 +530,7 @@ void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dump_depth) con
   }
   if (parent)
   {
-    os << "parent " << parent << " " << parent->proofDisProof;
+    os << "parent " << parent << " " << parent->proofDisproof;
     os << " " << parent->filter;
     if (parent->bestMove)
       os << " " << parent->bestMove->move << " " << parent->bestMove->record

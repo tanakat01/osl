@@ -18,7 +18,7 @@ struct CheckmateSearcherTestDominance
     public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(CheckmateSearcherTestDominance);
-  CPPUNIT_TEST(testPawnCheckMate);
+  CPPUNIT_TEST(testPawnCheckmate);
 #if 1
   CPPUNIT_TEST(testFilesNoCheck);
   CPPUNIT_TEST(testNoCheck);
@@ -30,7 +30,7 @@ struct CheckmateSearcherTestDominance
 #if 0
   CheckmateSearcherTestDominance()
   {
-    CheckMateRecorder::DepthTracer::maxVerboseLogDepth = 30;
+    CheckmateRecorder::DepthTracer::maxVerboseLogDepth = 30;
   }
 #endif
 };

@@ -3,7 +3,7 @@
 #ifndef _TWINLIST_H
 #define _TWINLIST_H
 
-#include "osl/checkmate/proofDisProof.h"
+#include "osl/checkmate/proofDisproof.h"
 #include "osl/checkmate/checkMove.h"
 #include "osl/checkmate/checkAssert.h"
 #include "osl/stl/slist.h"
@@ -21,7 +21,7 @@ namespace osl
       CheckMove move;
       /**
        * loopTo: 一番浅いloop先のアドレス，複数あれば0
-       * LoopDetection を NoCheckMate に切り替えるために使用
+       * LoopDetection を NoCheckmate に切り替えるために使用
        */
       const CheckHashRecord *loopTo;
       TwinEntry(const PathEncoding& p, const CheckMove& m,

@@ -27,7 +27,7 @@ int osl::checkmate::analyzer::
 ProofTreeDepth::depth(const CheckHashRecord *record, bool is_or_node) const
 {
   assert(record);
-  assert(isCheckmateSuccess(record->proofDisProof));
+  assert(isCheckmateSuccess(record->proofDisproof));
   return (is_or_node ? orNode(record) : andNode(record));
 }
 
@@ -35,7 +35,7 @@ int osl::checkmate::analyzer::
 ProofTreeDepth::orNode(const CheckHashRecord *record) const
 {
   assert(record);
-  assert(isCheckmateSuccess(record->proofDisProof));
+  assert(isCheckmateSuccess(record->proofDisproof));
   const Table::const_iterator p = table->find(record);
   if (p != table->end())
     return p->second;
@@ -48,7 +48,7 @@ ProofTreeDepth::orNode(const CheckHashRecord *record) const
   {
     if (! p->record)
       continue;
-    if (! isCheckmateSuccess(p->record->proofDisProof))
+    if (! isCheckmateSuccess(p->record->proofDisproof))
       continue;
     const int depth = andNode(p->record);
     if (depth >= 0)
@@ -68,7 +68,7 @@ int osl::checkmate::analyzer::
 ProofTreeDepth::andNode(const CheckHashRecord *record) const
 {
   assert(record);
-  assert(isCheckmateSuccess(record->proofDisProof));
+  assert(isCheckmateSuccess(record->proofDisproof));
   const Table::const_iterator p = table->find(record);
   if (p != table->end())
     return p->second;

@@ -11,7 +11,7 @@
 #include <cassert>
 #include <unistd.h>
 
-const char *checkMateFileName = "currentCheck.csa";
+const char *checkmateFileName = "currentCheck.csa";
 
 /** 以下を define しないと 詰将棋の結果を全て記録する */
 #define SELECT_CHECKMATE_LOG
@@ -82,7 +82,7 @@ struct osl::search::SearchRecorder::Recorder
   {
     return 
 #ifdef SELECT_CHECKMATE_LOG
-      (limit <= initialLimit) // SearchTable::CheckMateSpecialDepth が来ることがある
+      (limit <= initialLimit) // SearchTable::CheckmateSpecialDepth が来ることがある
       && 
 #endif
       (initialLimit - limit) <= logMargin;
@@ -289,28 +289,28 @@ SearchRecorder::finishSearch(const MoveLogProb& bestMove, int lastF,
 }
 
 void osl::search::
-SearchRecorder::gotoCheckMateSearch(const PawnMaskState& state, int nodeLimit) const
+SearchRecorder::gotoCheckmateSearch(const PawnMaskState& state, int nodeLimit) const
 {
 #ifdef CHECKMATE_SEARCHER_DEBUG
-  std::ofstream os(checkMateFileName, std::ios::app);
+  std::ofstream os(checkmateFileName, std::ios::app);
   os << state;
   os << nodeLimit << "\n";
 #endif
 }
 
 void osl::search::
-SearchRecorder::backFromCheckMateSearch() const
+SearchRecorder::backFromCheckmateSearch() const
 {
 #ifdef CHECKMATE_SEARCHER_DEBUG
-  std::ofstream os(checkMateFileName, std::ios::app);
+  std::ofstream os(checkmateFileName, std::ios::app);
   os << "done\n";
 #endif
 }
 
 void osl::search::
-SearchRecorder::checkMateStatus(int nodeCount) const
+SearchRecorder::checkmateStatus(int nodeCount) const
 {
-  stream() << "checkMateStatus\t" << nodeCount << "\n";
+  stream() << "checkmateStatus\t" << nodeCount << "\n";
 }
 
 std::ostream& osl::search::

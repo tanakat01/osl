@@ -3,7 +3,7 @@
 #ifndef _SIMPLE_CHECK_HASHTABLE_H
 #define _SIMPLE_CHECK_HASHTABLE_H
 
-#include "osl/checkmate/proofDisProof.h"
+#include "osl/checkmate/proofDisproof.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include <boost/scoped_ptr.hpp>
 

@@ -15,22 +15,22 @@ namespace osl
       template <class State>
       static void attackH(Player attacker, const State& state, Move move, 
 			  unsigned int& proofNumber, 
-			  unsigned int& disProofNumber)
+			  unsigned int& disproofNumber)
       {
 	const Player defender = alt(attacker);
 	const Position kingPosition = state.getKingPosition(defender);
 	proofNumber = std::max(safePositionsAfterAttack(state, attacker, move, kingPosition),
 			       1);
-	disProofNumber = 1;
+	disproofNumber = 1;
       }
       /** @return move 後の玉のまわりの利きのあるマス(の予想) */
       template <class State>
       static void defenseH(Player attacker, const State&, Move move, 
 			   unsigned int& proofNumber, 
-			   unsigned int& disProofNumber)
+			   unsigned int& disproofNumber)
       {
 	proofNumber = 1;
-	disProofNumber = 1;
+	disproofNumber = 1;
       }
 
       template <class State>
@@ -73,14 +73,14 @@ namespace osl
     struct LibertyEstimator
     {
 
-      /** 攻撃側の move に対する proofNumber と disProofNumber を予想する */
+      /** 攻撃側の move に対する proofNumber と disproofNumber を予想する */
       template <class State>
       static void attackH(Player attacker, const State&, Move move, 
-			  unsigned int& proofNumber, unsigned int& disProofNumber);
-      /** 防御側の move に対する proofNumber と disProofNumber を予想する */
+			  unsigned int& proofNumber, unsigned int& disproofNumber);
+      /** 防御側の move に対する proofNumber と disproofNumber を予想する */
       template <class State>
       static void defenseH(Player attacker, const State&, Move move, 
-			   unsigned int& proofNumber, unsigned int& disProofNumber);
+			   unsigned int& proofNumber, unsigned int& disproofNumber);
     };
 
   } // namespace checkmate
@@ -155,7 +155,7 @@ safePositionsAfterDrop(const State& state, Player attacker,
 template<typename State>
 void osl::checkmate::LibertyEstimator::
 attackH(Player attacker, const State& state, Move move, 
-		unsigned int& proofNumber, unsigned int& disProofNumber)
+		unsigned int& proofNumber, unsigned int& disproofNumber)
 {
   const Player defender = alt(attacker);
   const Position kingPosition = state.getKingPosition(defender);
@@ -175,7 +175,7 @@ attackH(Player attacker, const State& state, Move move,
 	  && state.countEffect2(attacker,to) > state.countKingEffect(defender,to)))
   {
     /** 取られない or 効きがある場合は先にやってみる */
-    disProofNumber=2;
+    disproofNumber=2;
   }
   else if (getCapturePtype(move)!=PTYPE_EMPTY)
   {
@@ -184,48 +184,48 @@ attackH(Player attacker, const State& state, Move move,
     if ((capturePtype == SILVER)
 	|| (capturePtype == GOLD))
     {
-      disProofNumber=2;
+      disproofNumber=2;
     }
     else
     {
       proofNumber+=1;
-      disProofNumber=1;
+      disproofNumber=1;
     }
   }
   else
   {
     proofNumber+=1;
-    disProofNumber=1;
+    disproofNumber=1;
   }
 }
 
 template<typename State>
 void osl::checkmate::LibertyEstimator::
 defenseH(Player P, const State& state, Move move, 
-		 unsigned int& proofNumber, unsigned int& disProofNumber)
+		 unsigned int& proofNumber, unsigned int& disproofNumber)
 {
   /** captureは価値が高い */
   if (getCapturePtype(move)!=PTYPE_EMPTY)
   {
     proofNumber=2;
-    disProofNumber=1;
+    disproofNumber=1;
   }
   else if (getPtype(move)==KING)
   {
     proofNumber=1;
-    disProofNumber=1;
+    disproofNumber=1;
   }
   else if (! isOffBoard(getFrom(move))
 	   && state.hasEffectNotBy(alt(P),state.getPieceOnBoard(getFrom(move)),
 				    getTo(move)))
   {
     proofNumber=2;
-    disProofNumber=1;
+    disproofNumber=1;
   }
   else
   {
     proofNumber=1;
-    disProofNumber = 2;
+    disproofNumber = 2;
   }
 }
 

@@ -19,7 +19,7 @@ struct CheckmateSearcherTestArray
 {
   CPPUNIT_TEST_SUITE(CheckmateSearcherTestArray);
   CPPUNIT_TEST(testNoCheck);
-  CPPUNIT_TEST(testPawnCheckMate);
+  CPPUNIT_TEST(testPawnCheckmate);
   CPPUNIT_TEST(testLimit);
   CPPUNIT_TEST(test30c);
   CPPUNIT_TEST(testFilesCheck);

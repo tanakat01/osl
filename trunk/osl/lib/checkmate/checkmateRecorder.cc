@@ -1,6 +1,6 @@
-/* checkMateRecorder.cc
+/* checkmateRecorder.cc
  */
-#include "osl/checkmate/checkMateRecorder.h"
+#include "osl/checkmate/checkmateRecorder.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/checkMoveList.h"
 #include "osl/checkmate/checkStack.h"
@@ -12,20 +12,20 @@
 #include <signal.h>
 
 /** この値は必要に応じて編集する */
-int osl::checkmate::CheckMateRecorder::DepthTracer::maxVerboseLogDepth=1;
-int osl::checkmate::CheckMateRecorder::DepthTracer::maxLogDepth=32;
+int osl::checkmate::CheckmateRecorder::DepthTracer::maxVerboseLogDepth=1;
+int osl::checkmate::CheckmateRecorder::DepthTracer::maxLogDepth=32;
 /** depth の初期値は 0 に固定 */
-int osl::checkmate::CheckMateRecorder::DepthTracer::depth=0;
-osl::checkmate::CheckMove *osl::checkmate::CheckMateRecorder::nextMove;
-const char * osl::checkmate::CheckMateRecorder::leaveReason=0;
-const osl::SimpleState* osl::checkmate::CheckMateRecorder::currentState=0;
+int osl::checkmate::CheckmateRecorder::DepthTracer::depth=0;
+osl::checkmate::CheckMove *osl::checkmate::CheckmateRecorder::nextMove;
+const char * osl::checkmate::CheckmateRecorder::leaveReason=0;
+const osl::SimpleState* osl::checkmate::CheckmateRecorder::currentState=0;
 
-std::ostream& osl::checkmate::CheckMateRecorder::DepthTracer::stream()
+std::ostream& osl::checkmate::CheckmateRecorder::DepthTracer::stream()
 {
   static std::ofstream nullStream("/dev/null");
   if (DepthTracer::maxVerboseLogDepth <= depth)
     return nullStream;
-  return CheckMateRecorder::stream();
+  return CheckmateRecorder::stream();
 }
 
 namespace osl
@@ -38,7 +38,7 @@ namespace osl
     {
       printf("oops\n");
       printf("stack size %d\n", checkStack.size());
-      CheckMateRecorder::dumpStack();
+      CheckmateRecorder::dumpStack();
     }
     class CheckSignalInitializer
     {
@@ -70,14 +70,14 @@ namespace
   }
 }
 
-std::ostream& osl::checkmate::CheckMateRecorder::stream()
+std::ostream& osl::checkmate::CheckmateRecorder::stream()
 {
   static std::ostream& os = makeOutlineStream();
   return os;
 }
 
 
-void osl::checkmate::CheckMateRecorder::dumpStack()
+void osl::checkmate::CheckmateRecorder::dumpStack()
 {
   if (currentState)
     std::cerr << *currentState << "\n";
@@ -86,7 +86,7 @@ void osl::checkmate::CheckMateRecorder::dumpStack()
     checkStack[checkStack.size()-1].record->dump(std::cerr, 3);
 }
 
-void osl::checkmate::CheckMateRecorder::
+void osl::checkmate::CheckmateRecorder::
 dumpRecord(const SimpleState& state,
 	   const CheckHashRecord *record, 
 	   unsigned int proofLimit,
@@ -94,7 +94,7 @@ dumpRecord(const SimpleState& state,
 	   unsigned int currentProofNumber,
 	   unsigned int currentDisProofNumber)
 {
-  stream() << "CheckMateRecorder::dumpRecord\n";
+  stream() << "CheckmateRecorder::dumpRecord\n";
   stream() << "proofLimit " << proofLimit << "\n"
 	   << "disProofLimit " << disProofLimit << "\n"
 	   << "cur proofNumber " << currentProofNumber << "\n"
@@ -108,7 +108,7 @@ dumpRecord(const SimpleState& state,
   stream() << std::flush;
 }
 
-void osl::checkmate::CheckMateRecorder::writeRootLog(const char *msg, unsigned int tableSize,
+void osl::checkmate::CheckmateRecorder::writeRootLog(const char *msg, unsigned int tableSize,
 				     unsigned int continuousNoExpandLoop)
 {
 #ifdef CHECKMATE_DEBUG
@@ -120,7 +120,7 @@ void osl::checkmate::CheckMateRecorder::writeRootLog(const char *msg, unsigned i
 #endif
 }
 
-void osl::checkmate::CheckMateRecorder::stat(const char *msg, Player P,
+void osl::checkmate::CheckmateRecorder::stat(const char *msg, Player P,
 			     unsigned int tableSize,
 			     unsigned int totalNodeCount, 
 			     unsigned int totalNodeLimit)
@@ -131,7 +131,7 @@ void osl::checkmate::CheckMateRecorder::stat(const char *msg, Player P,
 }
 
 void osl::checkmate::
-CheckMateRecorder::enter(int depth, const char *name, 
+CheckmateRecorder::enter(int depth, const char *name, 
 			 CheckHashRecord *record, 
 			 const HashKey& key, const PathEncoding& path,
 			 unsigned int proofLimit, unsigned int disProofLimit)
@@ -160,7 +160,7 @@ CheckMateRecorder::enter(int depth, const char *name,
   if (record)
   {
     stream() << " depth " << record->distance
-	     << " " << record->proofDisProof
+	     << " " << record->proofDisproof
 	     << " #moves " << record->moves.size();
 #if 0
     // TODO: 内訳の表示
@@ -185,7 +185,7 @@ CheckMateRecorder::enter(int depth, const char *name,
 #endif
 }
   
-void osl::checkmate::CheckMateRecorder::leave(int depth, const char *name, 
+void osl::checkmate::CheckmateRecorder::leave(int depth, const char *name, 
 			      const CheckHashRecord *record)
 {
   checkStack.pop_back();
@@ -195,7 +195,7 @@ void osl::checkmate::CheckMateRecorder::leave(int depth, const char *name,
   
   stream() << makeHeader(depth) << "<== " << name << " "
 	   << "(" << record->distance << ") "
-	   << record->proofDisProof;
+	   << record->proofDisproof;
   if (leaveReason)
   {
     stream() << " " << leaveReason;
@@ -209,7 +209,7 @@ checkAbort(const char *func, const char *file, int line, const char *exp)
 {
   std::cerr << "check_assert failed: (" << exp << "), function " << func
 	    << ", file " << file << ", line " << line << ".\n";
-  CheckMateRecorder::dumpStack();
+  CheckmateRecorder::dumpStack();
 }
 
 /* ------------------------------------------------------------------------- */

@@ -195,9 +195,9 @@ namespace osl
 #endif
     }
     /**
-     * データ収集用？
+     * 持駒の枚数を数える
      */
-    int countOffBoard(Player pl,Ptype ptype) const{
+    int countPieceStand(Player pl,Ptype ptype) const{
       return countBit(static_cast<mask_int_t>(getOffBoardMask(pl).getMask(ptypeTable.getIndex(ptype))
 		      & ptypeTable.getMaskLow(ptype)));
     }

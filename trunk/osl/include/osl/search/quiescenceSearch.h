@@ -18,7 +18,7 @@ namespace osl
     class SimpleHashTable;
 
     template <class State>
-    struct NullCheckMater
+    struct NullCheckmater
     {
       template <Player P>
       bool isWinningStateByOracleLastMove(State&, PathEncoding, Move&, Move)
@@ -66,7 +66,7 @@ namespace osl
      *
      * @param State HashEffectState¤Þ¤¿¤Ï NumEffectState 
      */
-    template <class State, class EvalT, class Checkmate=NullCheckMater<State> >
+    template <class State, class EvalT, class Checkmate=NullCheckmater<State> >
     class QuiescenceSearch : protected SearchEvalBase<EvalT>, private QSearchTraits
     {
       typedef SearchEvalBase<EvalT> base_t;
