@@ -98,7 +98,8 @@ inline
 void osl::search::QuiescenceSearch<State,EvalT>::
 generateCaptureMoves(Piece target, MoveVector& moves) const
 {
-  move_action::Store store(moves);
+  using namespace move_action;
+  Store store(moves);
   move_generator::Capture<P>::generate(state, getPosition(target), store);
 }
 
@@ -173,7 +174,7 @@ search(int alpha, int beta, int depth, eval_t ev, Position lastTo)
   assert((beta % 2) == 0);
   assert(EvalTraits<P>::notLessThan(beta, alpha));
   
-  // 将来自殺手が生成されなくなれば，チェックを省略できる
+  // 自殺手を手生成でフィルタすると遅くなる
   if (EffectUtil::isKingInCheck(alt(P), state))
     return base_t::winValue(P);
 
