@@ -11,7 +11,7 @@ namespace osl {
   class EffectState<State,NullPieceEffect> {
     State state;
     friend inline std::ostream& operator<<(std::ostream& os,const EffectState& state){
-      return os << state;
+      return os << state.state;
     }
     friend bool operator==(const EffectState& s1,
 			   const EffectState& s2){
