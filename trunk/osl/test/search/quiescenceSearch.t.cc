@@ -75,7 +75,7 @@ const int Pbishop = PtypeEvalTraits<PBISHOP>::val;
 
 typedef HashEffectState state_t;
 typedef QuiescenceSearch<PieceEval> qsearch_t;
-DualCheckmateSearcher<> checkmate_searcher;
+DualCheckmateSearcher<> checkmate_searcher(0);
 
 void QuiescenceSearchTest::test050313()
 {
@@ -392,8 +392,8 @@ void QuiescenceSearchTest::testCaptureCheck()
   {
     // 32金を取ると王が素抜き
     state_t state1(CsaString(
-		     "P1 * -OU *  *  * -KI * +RY * \n"
-		     "P2 *  *  *  * -GI * +KI *  * \n"
+		     "P1-KY-OU *  *  * -KI * +RY * \n"
+		     "P2-KY *  *  * -GI * +KI *  * \n"
 		     "P3-FU-FU-FU-KA * -FU-FU-FU-FU\n"
 		     "P4 *  *  *  * -FU *  * -RY * \n"
 		     "P5 *  *  * -FU+FU *  *  *  * \n"
@@ -417,8 +417,8 @@ void QuiescenceSearchTest::testCaptureCheck()
 		     "P3-FU-FU * -KI *  *  *  *  * \n"
 		     "P4 *  *  *  * +FU *  *  * -FU\n"
 		     "P5 *  *  * +FU *  *  *  *  * \n"
-		     "P6 *  * +FU *  *  * +GI * +FU\n"
-		     "P7+FU *  *  *  *  * +KI+FU * \n"
+		     "P6 *  * +FU *  *  * +GI+FU+FU\n"
+		     "P7+FU *  *  *  *  * +KI *  * \n"
 		     "P8 *  *  *  *  * -RY+FU+OU * \n"
 		     "P9+KY+KE *  *  *  * -GI+KE+KY\n"
 		     "P+00FU00FU00KI00KA\n"

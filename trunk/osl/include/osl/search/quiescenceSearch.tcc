@@ -17,6 +17,7 @@
 #include "osl/apply_move/applyMove.h"
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/effect_util/effectUtil.h"
+#include "osl/effect_util/additionalEffect.h"
 #include "osl/move_order/captureSort.h"
 
 #include "osl/state/hashEffectState.h"
@@ -160,9 +161,16 @@ void osl::search::QuiescenceSearch<EvalT>::
 generateCaptureMoves(Piece target, MoveVector& moves) const
 {
   using namespace move_action;
-  Store store(moves);
+  MoveVector all_moves;
+  Store store(all_moves);
   move_generator::Capture<P>::generate
     (static_cast<const effect_state_t&>(state.state()), target.position(), store);
+  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
+  {
+    if (ShouldPromoteCut::canIgnoreMove<P>(*p))
+      continue;
+    moves.push_back(*p);
+  }
 }
 
 template <class EvalT>
@@ -173,9 +181,24 @@ generatePromotionMoves(MoveVector& moves) const
 {
   assert(moves.empty());
   using namespace move_action;
-  Store store(moves);
+  MoveVector all_moves;
+  Store store(all_moves);
   move_generator::Promote<P,effect_state_t,Store>::
     generateMoves(state.state(), store);
+  
+  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
+  {
+    const Position to = p->to();
+    const int defense = state.state().countEffect(alt(P),to);
+    const int offense = state.state().countEffect(P,to);
+    if (defense > offense)
+      continue;		// 成りではあまり乱暴な手は指さない
+    if ((defense == offense)
+	&& (unpromote(p->ptype()) != PAWN)
+	&& (! AdditionalEffect::hasEffect(state.state(), to, P)))
+      continue;
+    moves.push_back(*p);
+  }
 }
 
 template <class EvalT>
@@ -220,18 +243,21 @@ generateCheckMoves(MoveVector& moves) const
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
        ++p)
   {
-    // 取る手は重複
+    // 取る手，成る手は重複
     const Position to = p->to();
     if ((p->capturePtype() == PTYPE_EMPTY)
+	&& (! p->isPromote())
 	&& (! ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p)))
     {
       const int defense = state.state().countEffect(alt(P),to);
-      const int offense = state.state().countEffect(P,to);
+      const int offense = state.state().countEffect(P,to) 
+	+ (p->isDrop() ? 1 : 0);
       if (defense > offense)
 	continue;		// 乱暴な王手は指さない
       if ((defense == offense)
-	  && (unpromote(p->ptype()) != PAWN))
-	continue;		// TODO: 追加利きを判定
+	  && (unpromote(p->ptype()) != PAWN)
+	  && (! AdditionalEffect::hasEffect(state.state(), to, P)))
+	continue;
       moves.push_back(*p);
     }
   }
@@ -289,23 +315,9 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
     const Position to = move.to();
     if (has_dont_capture && (to == dont_capture))
       continue;
-    if ((move_type == CAPTURE) || (move_type == UNKNOWN))
-    {
-      // TODO: 作った時に判定
-      if (ShouldPromoteCut::canIgnoreAndNotDrop<P>(move))
-	continue;
-    }
-    if ((move_type == PROMOTE)
-	|| ((move_type == UNKNOWN) && (move.capturePtype() == PTYPE_EMPTY)))
-    {
-      const int defense = state.state().countEffect(alt(P),to);
-      const int offense = state.state().countEffect(P,to);
-      if (defense > offense)
-	continue;		// 成りではあまり乱暴な手は指さない
-      if ((defense == offense)
-	  && (unpromote(move.ptype()) != PAWN))
-	continue;		// TODO: 追加利きを判定
-    }
+    assert((move_type == ESCAPE)
+	   || (! ShouldPromoteCut::canIgnoreAndNotDrop<P>(move)));
+
 #ifdef QSEARCH_DEBUG
     QuiescenceLog::pushMove(depth(), move, record);
 #endif
@@ -692,6 +704,8 @@ searchMain(QuiescenceRecord *record,
   // cut しなかった
   assert(EvalTraits<P>::betterThan(beta, cur_val));
 #ifndef DONT_USE_CHECKMATE
+#if 0
+  // cache がないと重いのでとりあえずoff
   // しょうがないので詰将棋 (シミュレーションのみ) を呼ぶ
   if (! has_record)
   {
@@ -715,6 +729,7 @@ searchMain(QuiescenceRecord *record,
       return result;
     }
   }
+#endif
 #endif
 
   if (has_record)
