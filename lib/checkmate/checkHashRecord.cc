@@ -148,6 +148,9 @@ selectBestAttackMoveMain(const PathEncoding& path,
       }
       if (p->record->isVisited)
       {
+	if (p->record->proofDisProof == PawnCheckMate)
+	  this->bestResultInSolved 
+	    = betterForAttack(this->bestResultInSolved, PawnCheckMate);
 	bestResultInSolved = betterForAttack(bestResultInSolved, LoopDetection);
 	continue;
       }
