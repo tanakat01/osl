@@ -134,9 +134,11 @@ namespace osl
        * state数 - 4byte
        * move数 - 4byte
        * 開始state index - 4byte
-       * State - 8byte * state数
+       * State - 16byte * state数
        *   + WMoveの開始index
        *   + WMoveの数 
+       *   + 先手の勝数
+       *   + 後手の勝数
        * WMove - 12byte * WMove数
        *   + Move (4byte)
        *   + Stateのindex
@@ -153,13 +155,15 @@ namespace osl
 	WeightedBook(const char *filename);
 	~WeightedBook();
 	vector<WMove> getMoves(int stateIndex);
+	int getWhiteWinCount(int stateIndex);
+	int getBlackWinCount(int stateIndex);
 	SimpleState getBoard(int stateIndex);
 	int getTotalState() const { return nStates; }
 	void validate();
       private:
 	void seek(int offset);
 	static const int HEADER_SIZE = 16;
-	static const int STATE_SIZE = 8;
+	static const int STATE_SIZE = 16;
 	static const int MOVE_SIZE = 12;
 	static const int BOARD_SIZE = 41 * 4;
       };
