@@ -115,7 +115,7 @@ showNode(bool blackTurn, const SimpleHashRecord *record,
   if (lowerLimit >= 0) 
   {
     ++bound;
-#ifdef BOOST_FORMAT_BUG
+#ifndef BOOST_FORMAT_BUG
     range << (boost::format("%d(%d)") % lowerBound % lowerLimit);
 #else
     range << lowerBound << "(" << lowerLimit << ")";
@@ -125,7 +125,7 @@ showNode(bool blackTurn, const SimpleHashRecord *record,
   if (upperLimit >= 0) 
   {
     ++bound;
-#ifdef BOOST_FORMAT_BUG
+#ifndef BOOST_FORMAT_BUG
     range << (boost::format("%d(%d)") % upperBound % upperLimit);
 #else
     range << upperBound << "(" << upperLimit << ")";
@@ -135,7 +135,7 @@ showNode(bool blackTurn, const SimpleHashRecord *record,
   {
     color = (bound == 2) ? "red" : "black";
   }
-#ifdef BOOST_FORMAT_BUG
+#ifndef BOOST_FORMAT_BUG
   os << (boost::format("N%x [label=\"l=%d\\n%s\",color=%s,shape=box]\n")
 	 % record % limit % range.str() 
 	 % color);
@@ -157,7 +157,7 @@ showArc(const SimpleHashRecord *from, const SimpleHashRecord *to,
   {
     color = (move.getLogProb() <= 100) ? "red" : "black";
   }
-#ifdef BOOST_FORMAT_BUG
+#ifndef BOOST_FORMAT_BUG
   os << (boost::format("N%x -> N%x [label=\"%s (%d)\", color=%s, style=bold]\n")
 	 % from % to % move_string.str() % move.getLogProb() % color);
 #else
