@@ -44,7 +44,7 @@ all : testAll
 OBJS = testAll.o generateAllMovesTest.o boardTest.o ptypeTest.o playerTest.o pieceTest.o \
 	generateAddEffectMovesTest.o stateTest.o recordTest.o csaTest.o directionTest.o \
 	effectTest.o rpMoveGenTest.o hashTest.o evalTest.o mtdfTest.o generateEscapeMovesTest.o \
-	mtdfRecorderTest.o
+	mtdfRecorderTest.o simpleHashTableTest.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
