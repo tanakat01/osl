@@ -1,6 +1,6 @@
 # Makefile.mf
 
- CXX      = g++
+CXX      = g++
 # CXX = icc
 #
 DEBUG = true

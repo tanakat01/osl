@@ -21,7 +21,7 @@ void doAddEffectMovesTest::setUp(){
 "P3 * +RY *  * +UM * -KI-FU-FU\n"
 "P4 *  * +FU-FU *  *  *  *  *\n"
 "P5 *  * -KE * +FU *  * +FU *\n"
-"P6-KE *  * +FU+GI-FU *  * +FU\n"
+"P6+KE *  * +FU+GI-FU *  * +FU\n"
 "P7 *  * -UM *  *  *  *  *  *\n"
 "P8 *  *  *  *  *  *  *  *  * \n"
 "P9 * +OU * -GI *  *  *  * -NG\n"
@@ -78,8 +78,17 @@ std::ostream& operator<<(std::ostream& os,MyAction<State> action){
 
 
 typedef EffectState<BitSimpleState,NumBitmapEffectTable<BitSimpleState> > NumEffectState;
+class SimpleState1{};
+
 void doAddEffectMovesTest::testPut(){
   NumEffectState eState(state);
+
+#if 0
+  SimpleState1 state1;
+  EffectState<SimpleState1,NumBitmapEffectTable<SimpleState1> > eState1(state1);
+  eState1.t3(Int2Type<BLACK>());
+#endif
+
   MyAction<NumEffectState> moves;
   DoAddEffectMoves<NumEffectState,MyAction>::
     doMoves(eState,BLACK,newPosition(3,1),moves);
@@ -109,7 +118,13 @@ void doAddEffectMovesTest::testPut(){
 void doAddEffectMovesTest::testMove(){
   NumEffectState eState(state);
   MyAction<NumEffectState> moves;
+  // ケイマ
+  DoAddEffectMoves<NumEffectState,MyAction>::
+    doMoves(eState,BLACK,newPosition(9,2),moves);
+  CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
+			   newMove(newPosition(9,6),newPosition(8,4),KNIGHT,PTYPE_EMPTY,false,BLACK))!=moves.end());
   // 銀を取って王手
+  moves.init();
   DoAddEffectMoves<NumEffectState,MyAction>::
     doMoves(eState,BLACK,newPosition(3,1),moves);
   CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),

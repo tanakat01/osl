@@ -447,6 +447,9 @@ namespace osl {
     }
     void doMove(Move move){ doMoveFun(*this,move);  }
     void undoMove(Move move){ undoMoveFun(*this,move);  }
+    NumBitmapEffect getEffect(Position pos){
+      return effects.getEffect(pos);
+    }
     bool hasEffectBy(Player player,Position p){
       const PieceMask& onBoardMask=getOnBoardMask(playerToIndex(player));
       unsigned int mask0=onBoardMask.getMask(0);
@@ -458,25 +461,31 @@ namespace osl {
       return (mask0|mask1)!=0;
     }
 
+    template<Player P>
+    void t3(Int2Type<P>){}
+    //void t3(Int2Type< -1 >){}
+    //    void t3(Int2Type< 0 >){}
+    void t4(Int2Type< 0 >){}
+
+    template<Player P,Ptype Type,class Action>
+    void forEachEffect(Position pos,Action & action,
+		       Int2Type<P>,Int2Type<Type>){
+      unsigned int mask=getEffect(pos).getMask(PtypeFuns<Type>::indexNum);
+      if(PtypeFuns<Type>::indexNum==1){
+	mask|=mask>>8;
+      }
+      mask&=PtypeFuns<Type>::indexMask;
+      const PieceMask& onBoardMask=getOnBoardMask(playerToIndex(P));
+      mask&=onBoardMask.getMask(PtypeFuns<Type>::indexNum);
+      while(mask!=0){
+	int num=bsf(mask);
+	mask &= ~(1<<num);
+	num+=32*PtypeFuns<Type>::indexNum;
+	action.doAction(state,state.getPieceOf(num),pos);
+      }
+    }
   };
 
-  template<Player P,Ptype Type,class Action,class State>
-  void forEachEffect(EffectState<State,NumBitmapEffectTable<State> > &state,
-		     Position pos,Action const& action){
-    unsigned int mask=state.effects.getEffect(p).getMask(PtypeFuns<Type>::indexNum);
-    if(PtypeFuns<Type>::indexNum==1){
-      mask|=mask>>8;
-    }
-    mask&=PtypeFuns<Type>::indexMask;
-    const PieceMask& onBoardMask=state.getOnBoardMask(playerToIndex(P));
-    mask&=onBoardMask.getMask(PtypeFuns<Type>::indexNum);
-    while(mask!=0){
-      int num=bsf(mask);
-      mask &= ~(1<<num);
-      num+=32*PtypeFuns<Type>::indexNum;
-      action.doAction(state,getPieceOf(num),pos);
-    }
-  }
 
 
   // 0-31 : 0-31の直接効き
