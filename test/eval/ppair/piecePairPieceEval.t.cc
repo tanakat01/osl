@@ -135,11 +135,11 @@ void PiecePairPieceEvalTest::testSum()
       ApplyMoveOfTurn::doMove(sum_eval, state, m);
       ApplyMoveOfTurn::doMove(state, m);
 
-      if (piece_eval.value() + raw_eval.rawValue()
-	  != sum_eval.rawValue())
+      if (abs(piece_eval.value() + (raw_eval.rawValue()*128/100)
+	      -sum_eval.rawValue()) >= 80) // 40 * 128
       {
 	std::cerr << state << "\n";
-	std::cerr << piece_eval.value() << " + " << raw_eval.rawValue()
+	std::cerr << piece_eval.value() << " + " << raw_eval.rawValue()*128/100
 		  << " != " << sum_eval.rawValue();
 	PieceValues values;
 	PiecePairPieceEval::setValues(state, values);
@@ -147,8 +147,8 @@ void PiecePairPieceEvalTest::testSum()
 	PiecePairRawEval::setValues(state, values);
 	PiecePairRawEval::showValues(std::cerr, state, values);
       }
-      CPPUNIT_ASSERT_EQUAL(piece_eval.value() + raw_eval.rawValue(),
-			   sum_eval.rawValue());
+      CPPUNIT_ASSERT(abs(piece_eval.value() + (raw_eval.rawValue()*128/100)
+			 - sum_eval.rawValue()) < 80);
     }
   }
 }

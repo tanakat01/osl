@@ -39,7 +39,7 @@ setUp(const char *filename) const
 
   for (unsigned int i=0; i<maxPairIndex; ++i)
   {
-    values[i] = PiecePairRawTable::Table.value(i);
+    values[i] = PiecePairRawTable::Table.value(i)*128/100; // scale up according to pawn value change
   }
 
   for (int y=1; y<=9; ++y)
