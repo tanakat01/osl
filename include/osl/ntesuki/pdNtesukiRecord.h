@@ -109,7 +109,6 @@ namespace osl
        */
     private:
       CArray<PdNtesukiResult, SIZE> elements;
-      CArray<PdNtesukiResult, SIZE> notloopVal;
       bool visited;
 
     public:
@@ -123,16 +122,6 @@ namespace osl
       PdNtesukiResult operator[](int i) const
       {
 	return elements[i];
-      }
-
-      PdNtesukiResult& notloop(int i)
-      {
-	return notloopVal[i];
-      }
-
-      PdNtesukiResult notloop(int i) const
-      {
-	return notloopVal[i];
       }
 
       bool isVisited() const { return visited; }

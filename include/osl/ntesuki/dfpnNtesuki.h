@@ -19,6 +19,7 @@
 #include <unistd.h>
 
 #define DFPN_NTESUKI_DEBUG 0
+//#define GHI
 
 namespace osl
 {
@@ -88,23 +89,30 @@ namespace osl
 	//n が少ないときの結果を参照
 	if (passLeft > 0)
 	{
-	  if (proofLimit >= (getProof((*record)[passLeft - 1])) ||
-	      (disproofLimit >= getDisproof((*record)[passLeft - 1])))
+#ifdef GHI
+	  if(!table.loopFindPath(path, passLeft - 1))
 	  {
-	    PdNtesukiRecord::UnVisitLock unVisitLock(record, __FILE__, __LINE__, state);
-#if DFPN_NTESUKI_DEBUG
-	    std::cerr << "passLeft\t" << state.getHash();
 #endif
-	    attack<P>(proofLimit, disproofLimit, passLeft - 1, lastTo);
+	    if (proofLimit >= (getProof((*record)[passLeft - 1])) ||
+		(disproofLimit >= getDisproof((*record)[passLeft - 1])))
+	    {
+	      PdNtesukiRecord::UnVisitLock unVisitLock(record, __FILE__, __LINE__, state);
+#if DFPN_NTESUKI_DEBUG
+	      std::cerr << "passLeft\t" << state.getHash();
+#endif
+	      attack<P>(proofLimit, disproofLimit, passLeft - 1, lastTo);
+	    }
+	    
+	    if (isCheckmateSuccess((*record)[passLeft - 1]))
+	    {
+	      result = (*record)[passLeft - 1];
+	      (*record)[passLeft] = result;
+	      return;
+	    }
 	  }
-
-	  if (isCheckmateSuccess((*record)[passLeft - 1]))
-	  {
-	    result = (*record)[passLeft - 1];
-	    (*record)[passLeft] = result;
-	    return;
-	  }
+#ifdef GHI
 	}
+#endif
 
 	/**
 	 * 攻め手の生成
@@ -148,16 +156,25 @@ namespace osl
 
 	    if (childRecord)
 	    {
+	      PathEncoding childPath(path, moves[i]);
 	      if (childRecord->isVisited())
 	      {
 		loop = true;
 		continue;
 	      }
+#ifdef GHI
+	      else if(table.loopFindPath(childPath, passLeft))
+	      {
+		loop = true;
+		continue;
+	      }
+#endif
 	      else if(isPawnDropFoul((*childRecord)[passLeft], 
 				     moves[i]))
 	      {
 		continue;
 	      }
+
 
 	      curProof = getProof ((*childRecord)[passLeft]);
 	      curDisproof = getDisproof ((*childRecord)[passLeft]);
@@ -183,9 +200,12 @@ namespace osl
 	  {
 	    if (loop) /* ループがあった */
 	    {
-	      table.loopSetPath(path, passLeft);
 	      result = LoopDetection;
+#ifdef GHI
+	      table.loopSetPath(path, passLeft);
+#else
 	      (*record)[passLeft] = result;
+#endif
 	      return;
 	    }
 	    else /* 打ち歩詰めしかない */
@@ -313,23 +333,30 @@ namespace osl
 	//n が少ないときの結果を参照
 	if (passLeft > 0)
 	{
-	  if (proofLimit >= (getProof((*record)[passLeft - 1])) ||
-	      (disproofLimit >= getDisproof((*record)[passLeft - 1])))
+#ifdef GHI
+	  if(!table.loopFindPath(path, passLeft - 1))
 	  {
-	    PdNtesukiRecord::UnVisitLock unVisitLock(record, __FILE__, __LINE__, state);
-#if DFPN_NTESUKI_DEBUG
-	    std::cerr << "passLeft\t" << state.getHash();
 #endif
-	    defense<P>(proofLimit, disproofLimit, passLeft - 1, lastTo);
+	    if (proofLimit >= (getProof((*record)[passLeft - 1])) ||
+		(disproofLimit >= getDisproof((*record)[passLeft - 1])))
+	    {
+	      PdNtesukiRecord::UnVisitLock unVisitLock(record, __FILE__, __LINE__, state);
+#if DFPN_NTESUKI_DEBUG
+	      std::cerr << "passLeft\t" << state.getHash();
+#endif
+	      defense<P>(proofLimit, disproofLimit, passLeft - 1, lastTo);
+	    }
+	    
+	    if (isCheckmateSuccess((*record)[passLeft - 1]))
+	    {
+	      result = (*record)[passLeft - 1];
+	      (*record)[passLeft] = result;
+	      assert (record->isVisited());
+	      return;
+	    }
+#ifdef GHI
 	  }
-
-	  if (isCheckmateSuccess((*record)[passLeft - 1]))
-	  {
-	    result = (*record)[passLeft - 1];
-	    (*record)[passLeft] = result;
-	    assert (record->isVisited());
-	    return;
-	  }
+#endif
 	}
 
 	/**
@@ -370,21 +397,26 @@ namespace osl
 	  }
 	  else //パスをしてみる
 	  {
-	    /* 王手とそれ以外の手(含むパス)を区別することを考えると
-	     *  passLeft ではなくて notCheckMovesLeft
-	     * を数えるべき？
-	     */
 	    state.changeTurn();
 	    /* ループを見つける
 	     */
 	    PdNtesukiRecord *childRecord =
 	      table.allocate(state.getHash());
+	    PathEncoding childPath(path, MOVE_INVALID);
+
+#ifdef GHI
+	    if (table.loopFindPath(childPath, passLeft)
+		|| childRecord->isVisited())
+#else
 	    if (childRecord->isVisited())
+#endif
 	    {
-	      //GHI 未対策
-	      table.loopSetPath(path, passLeft);
 	      result = LoopDetection;
+#ifdef GHI
+	      table.loopSetPath(path, passLeft);
+#else
 	      (*record)[passLeft] = result;
+#endif
 	      state.changeTurn();
 	      assert (record->isVisited());
 	      return;
@@ -403,7 +435,15 @@ namespace osl
 	    state.changeTurn();
 	  }
 
-	  if (!isCheckmateSuccess(result))
+#ifdef GHI
+	  if (LoopDetection == result)
+	  {
+	    table.loopSetPath(path, passLeft);
+	    return;
+	  }
+	  else
+#endif
+	    if (!isCheckmateSuccess(result))
 	  {
 	    (*record)[passLeft] = result;
 	    assert (record->isVisited());
@@ -454,16 +494,29 @@ namespace osl
 
 	    if (childRecord)
 	    {
+	      PathEncoding childPath(path, moves[i]);
 	      if (childRecord->isVisited())
 	      {
 		/* ループ発見 : ふづみ(!!!GHI 問題アリ!!!)
 		 */
-		table.loopSetPath(path, passLeft);
 		result = LoopDetection;
+#ifdef GHI
+		table.loopSetPath(path, passLeft);
+#else
 		(*record)[passLeft] = result;
+#endif
 		assert (record->isVisited());
 		return;
 	      }
+#ifdef GHI
+	      else if(table.loopFindPath(childPath, passLeft))
+	      {
+		table.loopSetPath(path, passLeft);
+		result = LoopDetection;
+		assert (record->isVisited());
+		return;
+	      }
+#endif
 
 	      curProof = getProof ((*childRecord)[passLeft]);
 	      curDisproof = getDisproof ((*childRecord)[passLeft]);
@@ -523,7 +576,15 @@ namespace osl
 	  std::cerr << bestMove << "\t" << state.getHash();
 #endif	  
 	  ApplyMoveWithPath<P>::doUndoMove(state, path, bestMove, helper);
-	  if (isCheckmateFail(result))//GHI unsafe
+#ifdef GHI
+	  if (LoopDetection == result)
+	  {
+	    table.loopSetPath(path, passLeft);
+	    return;
+	  }
+	  else
+#endif
+	    if (isCheckmateFail(result))
 	  {
 	    (*record)[passLeft] = result;
 	    assert (record->isVisited());
