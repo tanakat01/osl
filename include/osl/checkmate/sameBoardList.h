@@ -271,6 +271,9 @@ namespace osl
       template <bool isAttack, Player Attacker>
       void update(CheckHashRecord& record, const PathEncoding& path)
       {
+#ifdef CHECKMATE_DEBUG
+	static stat::Ratio ratio("SameBoardList: skip update by ancestor");
+#endif
 	unsigned int proofUL=PROOF_MAX; // upper limit
 	unsigned int proofLL=getProof(record.proofDisProof);	// lower limit
 	unsigned int disProofUL=DISPROOF_MAX;
@@ -291,8 +294,11 @@ namespace osl
 #endif
 	    continue;
 	  }
-	  if (p->distance < record.distance)
-	    continue;		// loop と合流で無限ポンプができるため，TODO: 条件はもっと絞れるかも
+	  const bool skipAncestor = (p->distance < record.distance)
+	    || ((p->distance == record.distance) && p->useMaxInsteadOfSum);
+	  ratio.add(skipAncestor);
+	  if (skipAncestor)// loop と合流で無限ポンプができるため，TODO: 条件はもっと絞れるかも
+	    continue;		
 	  if (p->blackStand.template hasMoreThan<Attacker>(blackStand))
 	  {
 	    if (p->isVisited)	// わざわざ持駒を少なくした

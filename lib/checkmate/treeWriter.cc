@@ -44,15 +44,17 @@ namespace osl
 {
   namespace 
   {
-    bool focus(const ProofDisProof& pdp, size_t threshold)
+    bool focus(const CheckHashRecord& record, size_t threshold)
     {
-      return (! isFinal(pdp))
-	&& ((getProof(pdp) > threshold) || (getDisProof(pdp) > threshold));
+      const ProofDisProof& pdp = record.proofDisProof;
+      return (! record.twins.empty())
+	|| isFinal(pdp)
+	|| ((getProof(pdp) > threshold) || (getDisProof(pdp) > threshold));
     }
-    bool primaryFocus(const ProofDisProof& pdp)
+    bool primaryFocus(const CheckHashRecord& record)
     {
       const size_t threshold = 300;
-      return focus(pdp, threshold);
+      return focus(record, threshold);
     }
 
     void writeEdge(std::ostream& os, const std::string& header,
@@ -79,7 +81,7 @@ DotWriter::showRecord(const CheckHashRecord *record)
      << "\"";
   if (isFinal(record->proofDisProof))
     os << ",fontcolor=blue";
-  else if (primaryFocus(record->proofDisProof))
+  else if (primaryFocus(*record))
     os << ",fontcolor=red";
   if (getDepth() % 2)
     os << ",shape=box";
@@ -102,6 +104,7 @@ DotWriter::showRecord(const CheckHashRecord *record)
       if (p->blackStand.hasMoreThan<BLACK>(record->blackStand))
       {
 	writeEdge(os, header(), record, &*p, "blue", "dotted");
+	showRecord(&*p);
       }
 #if 0
       // 念の為 ShowAllTree::isTerminal との連携がないと，ちゅうぶらりんの
@@ -119,8 +122,11 @@ DotWriter::showRecord(const CheckHashRecord *record)
 void osl::checkmate::
 DotWriter::showMove(const CheckHashRecord *from, const CheckMove& move)
 {
-  if (! focus(from->proofDisProof, minimumPdp))
+  if (! focus(*from, minimumPdp))
+  {
+    // os << "skip " << from << "\n";
     return;
+  }
   const CheckHashRecord *record = move.record;
 
   showRecord(record);
@@ -129,14 +135,16 @@ DotWriter::showMove(const CheckHashRecord *from, const CheckMove& move)
     weight = 0;
   if (from->bestMove && (from->bestMove->move == move.move))
     weight = 2;
-  if (primaryFocus(record->proofDisProof))
+  if (primaryFocus(*record))
     weight += 1;
   const Move m = move.move;
   os << header() << 'N' << from << " -> " << 'N' << record
      << " [label=\"";
   csaShow(os, m);
   os << "\", weight=" << weight;
-  if (primaryFocus(record->proofDisProof))
+  if (move.flags.isSet(MoveFlags::Upward))
+    os << ", color=magenta";
+  else if (primaryFocus(*record))
     os << ", color=red";
   if (from->bestMove 
       && (from->bestMove->move == move.move))
