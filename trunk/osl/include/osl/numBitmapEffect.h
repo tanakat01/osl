@@ -269,6 +269,10 @@ namespace osl {
       return !(s1==s2);
     }
   public:
+    typedef typename State::TrailPtr TrailPtr;
+    TrailPtr getPtr() const{return state.getPtr();}
+    void unwind(TrailPtr ptr){ state.unwind(ptr); }
+
 #if 0
     explicit EffectState() :State(){
       // super 呼び出し
@@ -746,6 +750,10 @@ namespace osl {
       return !(s1==s2);
     }
   public:
+    typedef typename State::TrailPtr TrailPtr;
+    TrailPtr getPtr() const{return state.getPtr();}
+    void unwind(TrailPtr ptr){ state.unwind(ptr); }
+
 #if 0
     explicit EffectState() :State(){
       // super 呼び出し
