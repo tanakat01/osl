@@ -1,10 +1,5 @@
 #include "osl/checkmate/dualCheckMateSearcher.h"
 
-// 後で何とかする
-#include "osl/checkmate/dualCheckMateSearcher.tcc"
-#include "osl/checkmate/checkmateSearcher.tcc"
-#include "osl/checkmate/oracleProver.tcc"
-
 #include "osl/checkmate/checkTableAnalyzer.h"
 #include "osl/checkmate/simpleCheckHashTable.h"
 #include "osl/checkmate/dominanceTable.h"

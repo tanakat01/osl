@@ -3,11 +3,17 @@
 
 #include "osl/checkmate/checkmateSearcher.h"
 #include "osl/checkmate/checkmateSearcher.tcc"
+#include "osl/checkmate/simpleCheckHashTable.h"
+#include "osl/checkmate/dominanceTable.h"
 #include "osl/hashEffectState.h"
 
 namespace osl
 {
-  template checkmate::CheckmateSearcher<HashEffectState>;
+  namespace checkmate
+  {
+    template CheckmateSearcher<HashEffectState,SimpleCheckHashTable>;
+    template CheckmateSearcher<HashEffectState,DominanceTable>;
+  }
 }
 
 

@@ -41,7 +41,9 @@ namespace osl
       const CheckHashRecord *guide;
       explicit ProofOracleDefense(const CheckHashRecord *g=0) : guide(g)
       {
-	check_assert((!guide) || isCheckmateSuccess(guide->proofDisProof));
+	check_assert((!guide) 
+		     || (isCheckmateSuccess(guide->proofDisProof)
+			 || (g->dump(), 0)));
       }
       
       /** bestMove の後に受方が defense をしたときのoracle */

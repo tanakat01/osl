@@ -173,7 +173,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
        CheckHashRecord *parent, CheckHashRecord *record)
 {
 #ifndef NDEBUG
-  CheckMateRecorder::Tracer tracer("attack", record, proofLimit, disProofLimit);
+  CheckMateRecorder::Tracer tracer("attack ", record, proofLimit, disProofLimit);
 #endif
   nodeCount++;
     

@@ -2,13 +2,18 @@
  */
 #include "osl/checkmate/oracleProver.h"
 #include "osl/checkmate/oracleProver.tcc"
-#include "osl/checkmate/checkHashTable.h"
+#include "osl/checkmate/simpleCheckHashTable.h"
+#include "osl/checkmate/dominanceTable.h"
 #include "osl/hashEffectState.h"
 
 namespace osl
 {
-  // explicit template instantiation
-  template checkmate::OracleProver<HashEffectState,CheckHashTable>;
+  namespace checkmate
+  {
+    // explicit template instantiation
+    template OracleProver<HashEffectState,SimpleCheckHashTable>;
+    template OracleProver<HashEffectState,DominanceTable>;
+  }
 }
 
 /* ------------------------------------------------------------------------- */

@@ -3,18 +3,27 @@
 #include "osl/checkmate/dualCheckMateSearcher.h"
 #include "osl/checkmate/dualCheckMateSearcher.tcc"
 #include "osl/checkmate/checkmateSearcher.tcc"
+#include "osl/checkmate/simpleCheckHashTable.h"
+#include "osl/checkmate/dominanceTable.h"
 #include "osl/hashEffectState.h"
 
 namespace osl
 {
-  // explicit template instantiation
-  template DualCheckMateSearcher<HashEffectState>;
-  bool DualCheckMateSearcher<HashEffectState>::isWinningState<BLACK>(int, HashEffectState&, Move&);
-  bool DualCheckMateSearcher<HashEffectState>::isWinningState<WHITE>(int, HashEffectState&, Move&);
-  bool DualCheckMateSearcher<HashEffectState>::isLosingState<BLACK>(int, HashEffectState&);
-  bool DualCheckMateSearcher<HashEffectState>::isLosingState<WHITE>(int, HashEffectState&);
+  namespace checkmate
+  {
+    // explicit template instantiation
+    template DualCheckMateSearcher<HashEffectState,SimpleCheckHashTable>;
+    bool DualCheckMateSearcher<HashEffectState,SimpleCheckHashTable>::isWinningState<BLACK>(int, HashEffectState&, Move&);
+    bool DualCheckMateSearcher<HashEffectState,SimpleCheckHashTable>::isWinningState<WHITE>(int, HashEffectState&, Move&);
+    bool DualCheckMateSearcher<HashEffectState,SimpleCheckHashTable>::isLosingState<BLACK>(int, HashEffectState&);
+    bool DualCheckMateSearcher<HashEffectState,SimpleCheckHashTable>::isLosingState<WHITE>(int, HashEffectState&);
   
-
+    template DualCheckMateSearcher<HashEffectState,DominanceTable>;
+    bool DualCheckMateSearcher<HashEffectState,DominanceTable>::isWinningState<BLACK>(int, HashEffectState&, Move&);
+    bool DualCheckMateSearcher<HashEffectState,DominanceTable>::isWinningState<WHITE>(int, HashEffectState&, Move&);
+    bool DualCheckMateSearcher<HashEffectState,DominanceTable>::isLosingState<BLACK>(int, HashEffectState&);
+    bool DualCheckMateSearcher<HashEffectState,DominanceTable>::isLosingState<WHITE>(int, HashEffectState&);
+  }
 }
 
 /* ------------------------------------------------------------------------- */
