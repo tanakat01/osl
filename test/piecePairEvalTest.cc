@@ -21,13 +21,11 @@ class piecePairEvalTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE(piecePairEvalTest);
   CPPUNIT_TEST(testUniqIndex);
   CPPUNIT_TEST(testIndex);
-#if 1
   CPPUNIT_TEST(testLoad);
   // testEval 以降は testLoad の後にテストすること
   CPPUNIT_TEST(testEval);
   CPPUNIT_TEST(testConsistent);
   CPPUNIT_TEST(testDoUndoMove);
-#endif
   CPPUNIT_TEST_SUITE_END();
 public:
   void testUniqIndex();
