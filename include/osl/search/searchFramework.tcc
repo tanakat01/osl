@@ -59,7 +59,7 @@ namespace osl
        * examineMoves を呼ぶためのhelper
        * @param Policy examineMoves の中で実行するコード
        */
-      template <Player P, class Policy, bool hasRecord>
+      template <Player P, class Policy>
       struct CategoryHelper
       {
 	const Policy& policy;
@@ -74,17 +74,9 @@ namespace osl
 	template <bool isKingEscape>
 	bool operator()(const char *category_name, MoveLogProbVector& moves)
 	{
-	  if (hasRecord)
-	  {
-	    assert(tried);
-	    return (*policy.searcher).template examineMoves<P,Policy,isKingEscape>
-	      (category_name, moves, policy, *best_move, *max_val, *tried);
-	  }
-	  else
-	  {
-	    return (*policy.searcher).template examineMoves<P,Policy,isKingEscape>
-	      (category_name, moves, policy, *best_move, *max_val);
-	  }
+	  assert(tried);
+	  return (*policy.searcher).template examineMoves<P,Policy,isKingEscape>
+	    (category_name, moves, policy, *best_move, *max_val, *tried);
 	}
       };
     } // namespace framework
@@ -97,25 +89,27 @@ int osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities
 searchWithMove(const SearchMove& search_move, Helper& helper)
 {
   const Move move = search_move.getMove();
-  assert(P == move.player());
   const HashKey new_hash = state.getHash().newHashWithMove(move);
-  // 千日手確認
-  const Sennichite next_sennichite
-    = repetition_counter.isAlmostSennichite(new_hash);
-  if (next_sennichite.isDraw())
-    return base_t::drawValue();
-  if (next_sennichite.hasWinner())
-    return base_t::winByFoul(next_sennichite.winner());
-  assert(next_sennichite.isNormal());
+  if (! move.isPass())
+  {
+    assert(P == move.player());
+    // 千日手確認
+    const Sennichite next_sennichite
+      = repetition_counter.isAlmostSennichite(new_hash);
+    if (next_sennichite.isDraw())
+      return base_t::drawValue();
+    if (next_sennichite.hasWinner())
+      return base_t::winByFoul(next_sennichite.winner());
+    assert(next_sennichite.isNormal());
 
-  // 優越関係確認
-  const DominanceCheck::Result has_dominance
-    = DominanceCheck::detect(repetition_counter.history(), new_hash);
-  if (has_dominance == DominanceCheck::LOSE)
-    return base_t::winByLoop(alt(P));
-  if (has_dominance == DominanceCheck::WIN)
-    return base_t::winByLoop(P);
-
+    // 優越関係確認
+    const DominanceCheck::Result has_dominance
+      = DominanceCheck::detect(repetition_counter.history(), new_hash);
+    if (has_dominance == DominanceCheck::LOSE)
+      return base_t::winByLoop(alt(P));
+    if (has_dominance == DominanceCheck::WIN)
+      return base_t::winByLoop(P);
+  }
   // 探索
   int result;
   helper.setResultAddress(&result);
@@ -126,15 +120,15 @@ searchWithMove(const SearchMove& search_move, Helper& helper)
   
   const eval_t old_eval = eval;
   ApplyMoveOfTurn::doMove(eval, state, move);
-  ApplyMoveWithPath<P>::doUndoMove(state, path, move, helper);
+  ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path, move, helper);
   eval = old_eval;
 
   popAfterApply();
 
   // 打歩詰確認
-  if (base_t::isWinValue(P, result) 
+  if (base_t::isWinValue(P, result) && (! move.isPass())
       && move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
-	  ::isMember(state, search_move.getMove()))
+      ::isMember(state, move))
     return base_t::winByFoul(alt(P));
 
   return result;
@@ -153,7 +147,7 @@ examineMoves(const char *category_name, const MoveLogProbVector& moves,
   for (MoveLogProbVector::const_iterator p=moves.begin(); p!=moves.end(); p++)
   {
     SearchMove *next_move = 0;
-    if ((! isKingEscape)
+    if ((! isKingEscape) && (! p->getMove().isPass())
 	&& ShouldPromoteCut::canIgnore(p->getMove()))
       continue;
     if (! isKingEscape)
@@ -200,33 +194,9 @@ examineMoves(const char *category_name, const SearchMoveVector& moves,
 }
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-template <osl::Player Turn, class Policy, bool isKingEscape>
-inline 
-bool osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
-examineMoves(const char *category_name, const MoveLogProbVector& moves, 
-	     const Policy& policy, SearchMove& best_move, int& max_val)
-{
-  assert(Turn == state.getTurn());
-  base_t::recorder.newCategory(category_name, curLimit());
-  for(MoveLogProbVector::const_iterator p=moves.begin(); p!=moves.end(); p++)
-  {
-    if ((! isKingEscape)
-	&& ShouldPromoteCut::canIgnore(p->getMove()))
-      continue;
-    SearchMove next_move(*p);
-    if (policy.searchWithMove(next_move, max_val, best_move))
-    {
-      assert(! base_t::isWinValue(alt(Turn),max_val));
-      return false;
-    }
-  }
-  return true;
-}
-
-template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P, class Policy>
 int osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
-searchAllMoves(SimpleHashRecord *& record,
+searchAllMoves(SimpleHashRecord *& record_memorize,
 	       const Policy& policy, SearchMove& best_move)
 {
 #ifndef NDEBUG
@@ -245,13 +215,22 @@ searchAllMoves(SimpleHashRecord *& record,
     max_val = base_t::minusInfty(alt(P));
     return max_val;
   }
-
+  // 局面表が利用不可能の場合にこの関数内で利用するrecord
+  boost::scoped_ptr<SimpleHashRecord> record_if_unavailable;
+  // この関数内で利用するrecord
+  SimpleHashRecord *record = record_memorize;
   if (! record)
-    record = base_t::table->allocate(state.getHash(), curLimit());
+    record = record_memorize
+      = base_t::table->allocate(state.getHash(), curLimit());
+  if (! record)
+  {
+    record_if_unavailable.reset(new SimpleHashRecord());
+    record = record_if_unavailable.get(); // memorize してはいけない
+  }
   const SimpleHashRecord *parent = record_stack.lastRecord(1);
   SearchMove best_move_in_table;
   // テーブルにある値を調べる
-  if (record)
+  if (record_memorize)
   {
     const TableHit hit = policy.isOutOfWindow(P, *record, curLimit(),
 					      max_val, base_t::recorder);
@@ -297,7 +276,7 @@ searchAllMoves(SimpleHashRecord *& record,
     goto move_generation_failure;
   }
   // 探索前に ThreatmateState を設定
-  if (record && (! record->threatmate.maybeThreatmate()) && parent)
+  if ((! record->threatmate.maybeThreatmate()) && parent)
   {
     const bool in_check = EffectUtil::isKingInCheck(P, state);
     record->threatmate = parent->threatmate.newStatus(in_check);
@@ -341,11 +320,9 @@ searchAllMoves(SimpleHashRecord *& record,
       {
 	MoveLogProbVector moves;
 	moves.push_back(killerMove);
-	const bool try_next = record 
-	  ? (examineMoves<P,Policy,false>
-	     ("killer move", moves, policy, best_move, max_val,record->moves()))
-	  : (examineMoves<P,Policy,false>
-	     ("killer move", moves, policy, best_move, max_val));
+	const bool try_next 
+	  = examineMoves<P,Policy,false>
+	  ("killer move", moves, policy, best_move, max_val,record->moves());
 	if (! try_next)
 	{
 	  assert(best_move.validMove());
@@ -360,21 +337,21 @@ searchAllMoves(SimpleHashRecord *& record,
   if (root_limit >= 600)
   {
     int depth = curDepth();
-    if (record && (depth <= 1))
+    if (record_memorize && (depth <= 1))
       checkmate_limit = checkmate::limitToCheckCount(3500);
-    else if (record && (depth == 2))
+    else if (record_memorize && (depth == 2))
       checkmate_limit = 1000;
-    else if (record && (depth == 3))
+    else if (record_memorize && (depth == 3))
       checkmate_limit = 200;
     else if (((root_limit - curLimit()) <= 600) || (depth <= 5))
     {
       assert(static_cast<unsigned int>(curLimit()) < 4096);
       checkmate_limit = checkmate::limitToCheckCount(curLimit());
     }
-    if (record && record->threatmate.mayHaveCheckmate())
+    if (record->threatmate.mayHaveCheckmate())
       checkmate_limit += std::max(100, checkmate_limit);
   }
-  if (record)
+  if (record_memorize)
   {
     // 詰将棋はある程度深さが増えたときだけ呼ぶ
     checkmate_limit = record->checkmateNodesLeft(checkmate_limit);
@@ -389,18 +366,16 @@ searchAllMoves(SimpleHashRecord *& record,
   // 相手を詰ますことを考える 
   {
     Move checkmate_move=Move::INVALID();
-    unsigned short oracle_age_dummy = 0;
     base_t::recorder.gotoCheckmateSearch(state, checkmate_limit);
     const bool win = checkmate_searcher.template isWinningState<P>
       (checkmate_limit, state, path, checkmate_move, 
-       (record ? record->oracle_age : oracle_age_dummy), history.lastMove());
+       record->oracle_age, history.lastMove());
     base_t::recorder.backFromCheckmateSearch();
     if (win)
     {
       assert(checkmate_move.isValid());
       max_val= base_t::winByCheckmate(P);
-      if (record)
-	base_t::recordWinByCheckmate(P, record, checkmate_move);
+      base_t::recordWinByCheckmate(P, record, checkmate_move);
       const MoveLogProb best_move(checkmate_move,100);
       killer_moves.setMove(curDepth(), best_move, Probabilities_t::killerMove);
       return max_val;
@@ -413,7 +388,7 @@ checkmate_done:
       && tryThreatmate())
   {
     int threatmate_limit = std::max(4500-curDepth()*1000, 100);
-    if (record)
+    if (record_memorize)
     {
       threatmate_limit = record->threatmateNodesLeft(threatmate_limit);
     }
@@ -434,8 +409,7 @@ checkmate_done:
     state.changeTurn();
     if (threatmate)
     {
-      if (record)
-	record->threatmate.setThreatmate();
+      record->threatmate.setThreatmate();
 #ifndef NDEBUG
       if (base_t::table->isVerbose() && curDepth() < 3)
       {
@@ -451,7 +425,7 @@ checkmate_done:
     goto move_generation_failure;
     
   // 既にテーブルに登録された手を試す
-  if (record)
+  if (record_memorize)
   {
     SearchMoveVector moves;
     assert(record->moves().isValidAll());
@@ -472,28 +446,33 @@ checkmate_done:
       goto register_table;
     }
   }
-
+#ifdef NULL_MOVE_CUT_ALPHA_TEST
+  // PASS を試す
+  if (! history.lastMove().isPass())
+  {
+    MoveLogProbVector moves;
+    moves.push_back(MoveLogProb(Move::PASS(), std::min(200, curLimit())));
+    const bool try_next 
+      = examineMoves<P,Policy,false>
+      ("pass", moves, policy, best_move, max_val, record->moves());
+    if (! try_next)
+    {
+      assert(best_move.validMove());
+      assert(! base_t::isWinValue(alt(P),max_val));
+      goto register_table;
+    }
+  }
+#endif
   // カテゴリを順に試す
   {
     const category::CategoryEnv env(&state, curLimit(), &history);
     bool cut_occurred;
-    if (record) 
-    {
-      category::CategoryFlags& category_cache = 
-	record->prepareGenerate(curLimit(), ReSearchLimitMargin);
-      cut_occurred = CategoryListUtil::forEachCategory
-	(MoveGenerator(), env,
-	 framework::CategoryHelper<P,Policy,true>
-	 (policy, &best_move, &max_val, &record->moves()), category_cache);
-    }
-    else
-    {
-      cut_occurred = CategoryListUtil::forEachCategory
-	(MoveGenerator(), env,
-	 framework::CategoryHelper<P,Policy,false>
-	 (policy, &best_move, &max_val));
-    }
-      
+    category::CategoryFlags& category_cache = 
+      record->prepareGenerate(curLimit(), ReSearchLimitMargin);
+    cut_occurred = CategoryListUtil::forEachCategory
+      (MoveGenerator(), env,
+       framework::CategoryHelper<P,Policy>
+       (policy, &best_move, &max_val, &record->moves()), category_cache);
     if (! best_move.validMove())
     {
       assert(! cut_occurred);
@@ -505,29 +484,28 @@ register_table:
   assert(best_move.validMove());
   assert(eval::isConsistentValue(max_val));
 
-  if (record)
+  if (base_t::isWinValue(alt(P),max_val))
   {
-    if (base_t::isWinValue(alt(P),max_val))
-    {
-      // 詰将棋以外でalt(P)の勝 => この局面が必死
-      // 手生成失敗かもしれないが，再探索に期待
-      // 
-      // TODO: 直前の着手が(やけくそ)王手の連続だった場合
-      // 必死ではなくて詰扱いの方が良い可能性はある
-      max_val = brinkmatePenalty(P, curLimit());
-    }
-    else
-    {
+    // 詰将棋以外でalt(P)の勝 => この局面が必死
+    // 手生成失敗かもしれないが，再探索に期待
+    // 
+    // TODO: 直前の着手が(やけくそ)王手の連続だった場合
+    // 必死ではなくて詰扱いの方が良い可能性はある
+    max_val = brinkmatePenalty(P, curLimit());
+  }
+  else
+  {
+    if (! best_move.getMove().isPass())
       killer_moves.setMove(curDepth(), best_move.moveLogProb(),
 			   Probabilities_t::killerMove);
-    }
-    policy.recordToTable(P, record, curLimit(), best_move, max_val);
   }
+  if (record_memorize)
+    policy.recordToTable(P, record_memorize, curLimit(), best_move, max_val);
   return max_val;
 move_generation_failure:
   // 手を生成できなかった
   // limit が 100 未満だった場合と，以上だったが move generator が limit 以下の手を生成できなかった場合ここに来る
-  if (record && record->threatmate.maybeThreatmate())
+  if (record->threatmate.maybeThreatmate())
   {
     // 詰めろがかかっているのに手生成失敗 -> 必死と同じ扱い
     max_val = brinkmatePenalty(P, curLimit());
@@ -540,10 +518,10 @@ move_generation_failure:
       (policy.window(), eval, history.lastMove());
   }
   base_t::recorder.recordTerminal(max_val, curLimit());
-  if (record)
+  if (record_memorize)
   {
     // TODO: 取り合いの指手も登録しておくと次のiterationで得?
-    policy.recordToTable(P, record, curLimit(), SearchMove(), max_val);
+    policy.recordToTable(P, record_memorize, curLimit(), SearchMove(), max_val);
   }
   assert(eval::isConsistentValue(max_val));
   return max_val;

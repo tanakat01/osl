@@ -101,14 +101,16 @@ push(const HashEffectState& state)
 void osl::RepetitionCounter::
 push(const HashEffectState& state, Move move)
 {
-  assert(state.getTurn() == move.player());
+  assert(move.isValidOrPass());
+  assert(move.isPass() || (state.getTurn() == move.player()));
   
   HashKey key = state.getHash();
   key = key.newHashWithMove(move);
 
   // 指した後の王手を検出
   using namespace move_classifier;
-  const bool is_check = PlayerMoveAdaptor<Check>::isMember(state, move);
+  const bool is_check 
+    = (!move.isPass()) && PlayerMoveAdaptor<Check>::isMember(state, move);
   push(key, is_check);
 }
 

@@ -56,6 +56,8 @@ namespace osl
       bool tryThreatmate() const 
       {
 	const Move last_move = history.lastMove();
+	if (last_move.isPass())
+	  return false;
 	const Position king = state.getKingPosition(state.getTurn());
 	if (curDepth() == 1)
 	  return FirstMoveThreatmate::isMember(last_move, king);

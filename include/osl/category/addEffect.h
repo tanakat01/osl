@@ -72,16 +72,15 @@ namespace osl
       static std::pair<bool,size_t> 
       getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
       {
-	if ((! env.history->hasLastMove())
-	    || (pieceValue < pieceValueLimit))
+	const Move last_move = env.history->lastMove();
+	if (last_move.isPass() || (pieceValue < pieceValueLimit))
 	  return std::make_pair(false,0u);
 	if (env.state->hasEffectFromTo(move.ptypeO(),move.to(),
 				       env.history->lastMove().to()))
 	{
-	  const Move lastMove = env.history->lastMove();
-	  const Ptype target = lastMove.ptype();
+	  const Ptype target = last_move.ptype();
 	  const bool supported 
-	    = env.state->hasEffectBy(alt(lastMove.player()),lastMove.to());
+	    = env.state->hasEffectBy(alt(last_move.player()),last_move.to());
 	  const size_t index 
 	    = probTable.getIndex(target, supported,move.ptype(), pieceValue);
 	  return std::make_pair(true,index);

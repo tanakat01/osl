@@ -8,7 +8,7 @@ namespace osl
   {
   /**
    * Move のstack. 主に探索で今までにさされた指手を保存するのに使用.
-   * size() == 0 の時に lastMove は Move::PASS() を返す.
+   * size() == 0 の時に lastMove と lastMove(2) は Move::PASS() を返す.
    */
   class MoveStack
   {
@@ -22,12 +22,11 @@ namespace osl
     bool hasLastMove(size_t last=1) const { return size()>=last; }
     const Move lastMove(size_t last=1) const
     {
-      assert(last > 0);
-      --last;
-      assert(hasLastMove(last));
-      return data[size()-last];
+      const size_t index = data.size() - last;
+      assert(index < data.size());
+      return data[index];
     }
-    size_t size() const { return data.size()-1; }
+    size_t size() const { return data.size()-2; }
     /**
      * @param last_n 最後のn個を表示，0なら全て．
      */

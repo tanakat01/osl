@@ -112,10 +112,10 @@ struct osl::category::AddEffectToLastEffect::CheckEffect
 bool osl::category::AddEffectToLastEffect::
 isInCategory(const CategoryEnv& env, Move move)
 {
-  if (! env.history->hasLastMove()) 
+  const Move last_move=env.history->lastMove();
+  if (last_move.isPass()) 
     return false;
-  const Move lastMove=env.history->lastMove();
-  const Position lastTo = lastMove.to();
+  const Position lastTo = last_move.to();
   if (lastTo==move.to())
     return false;		// TakeBack ¤Ï½ü¤¯
   bool result = false;

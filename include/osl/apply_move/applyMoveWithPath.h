@@ -24,6 +24,15 @@ namespace osl
       ApplyMove<P>::doUndoMove(state,move,h);
       path = old_path;
     }
+    template <class State, class Helper>
+    static 
+    void doUndoMoveOrPass(State& state, PathEncoding& path, Move move, Helper& h)
+    {
+      const PathEncoding old_path = path;
+      path.pushMove(move);
+      ApplyMove<P>::doUndoMoveOrPass(state,move,h);
+      path = old_path;
+    }
   };
   } // namespace apply_move
   using apply_move::ApplyMoveWithPath;

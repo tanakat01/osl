@@ -10,12 +10,14 @@ using namespace osl;
 class PathEncodingTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(PathEncodingTest);
+  CPPUNIT_TEST(testPass);
   CPPUNIT_TEST(testDag);
   CPPUNIT_TEST(testPop);
   CPPUNIT_TEST(testUniq);
   CPPUNIT_TEST(testTurn);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testPass();
   void testUniq();
   void testDag();
   void testPop();
@@ -24,6 +26,19 @@ public:
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PathEncodingTest);
 extern bool isShortTest;
+
+void PathEncodingTest::testPass()
+{
+  PathEncoding b(BLACK);
+  PathEncoding b2 = b;
+  b2.pushMove(Move::PASS());
+  CPPUNIT_ASSERT(b != b2);
+
+  PathEncoding w(WHITE);
+  PathEncoding w2 = w;
+  w2.pushMove(Move::PASS());
+  CPPUNIT_ASSERT(w != w2);
+}
 
 void PathEncodingTest::testTurn()
 {

@@ -73,30 +73,32 @@ namespace osl
 
       static bool isEffective(const CategoryEnv& env)
       {
-	return env.history->hasLastMove();	
+	return ! env.history->lastMove().isPass();
       }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
 	if (! isEffective(env))
 	  return false;
 	const Player P = move.player();
-	const Move lastMove=env.history->lastMove();
+	const Move last_move=env.history->lastMove();
+	assert(! last_move.isPass());
 	const Position to = move.to();
-	return (lastMove.to() == Board_Table.nextPosition(P, to, U))
+	return (last_move.to() == Board_Table.nextPosition(P, to, U))
 	  && SilverHeadOfKnight::isInCategory(env, move);
       }
       static void generate(const CategoryEnv& env, MoveVector& moves)
       {
 	if (! isEffective(env))
 	  return;
-	const Move lastMove=env.history->lastMove();
-	if (lastMove.ptype() != KNIGHT)
+	const Move last_move=env.history->lastMove();
+	assert(! last_move.isPass());
+	if (last_move.ptype() != KNIGHT)
 	  return;
 	const Player P = env.state->getTurn();
 	if (! env.state->hasPieceOnStand(P, SILVER))
 	  return;
 	const Position to
-	  = Board_Table.nextPosition(alt(P), lastMove.to(), U);
+	  = Board_Table.nextPosition(alt(P), last_move.to(), U);
 	if (env.state->getPieceOnBoard(to) != Piece::EMPTY())
 	  return;
 	moves.push_back(Move(to, SILVER, P));

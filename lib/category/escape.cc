@@ -159,10 +159,10 @@ doAction(Piece attacker, Position pos)
 void osl::category::ImmediateEscape::
 generate(const CategoryEnv& env, MoveLogProbVector& out, int *indices)
 {
-  if (! env.history->hasLastMove()) 
+  const Move last_move=env.history->lastMove();
+  if (last_move.isPass()) 
     return;
-  const Move lastMove=env.history->lastMove();
-  const Position pos = lastMove.to();
+  const Position pos = last_move.to();
   const Piece attacker = env.state->getPieceOnBoard(pos);
   assert(attacker.isPiece());
   assert(attacker.owner() == alt(env.state->getTurn()));

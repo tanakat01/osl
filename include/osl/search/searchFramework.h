@@ -98,7 +98,6 @@ namespace osl
 
       /**
        * (private) moves を全部試して，結果を bestmove と max_value に代入する.
-       * recordがある場合
        *
        * @param moves 手の塊。多くの場合一つのカテゴリが作ったもの
        * @param tried 既にその手を読んだかどうかを確かめる
@@ -118,13 +117,6 @@ namespace osl
        */
       template<Player P, class Helper>
       bool examineMoves(const char *category_name, const SearchMoveVector& moves,
-			const Helper&, SearchMove& best_move, int& max_value);
-      /**
-       * (private) moves を全部試して，結果を bestmove と max_value に代入する.
-       * recordがない場合
-       */
-      template<Player P, class Helper, bool isKingEscape>
-      bool examineMoves(const char *category_name, const MoveLogProbVector& moves,
 			const Helper&, SearchMove& best_move, int& max_value);
     }; // class AlphaBeta
   } // namespace search
