@@ -9,8 +9,19 @@ namespace osl{
   /**
    * SSE2も可なのだが，あまり良い方法が見つからない
    */
-  class BoardBitMask{
+
+#ifdef USE_XMM
+    typedef int v4sf __attribute__ ((mode(V4SF))); // works
+#endif
+  struct BoardBitMask{
+#ifdef USE_XMM
+    union {
+      v4sf xmm;
+      unsigned long long mask[2];
+    };
+#else
     unsigned long long mask[2];
+#endif
     friend BoardBitMask& operator&=(BoardBitMask& lhs,BoardBitMask const& rhs);
     friend BoardBitMask& operator^=(BoardBitMask& lhs,BoardBitMask const& rhs);
   public:
@@ -70,15 +81,26 @@ namespace osl{
     bool isZero() const{
       return (mask[0]|mask[1])==0ull;
     }
+    BoardBitMask& operator=(BoardBitMask const& rhs){
+#ifdef USE_XMM
+      xmm=rhs.xmm;
+#else
+      mask[0]=rhs.mask[0];
+      mask[1]=rhs.mask[1];
+#endif
+      return *this;
+    }
+
   };
-  inline BoardBitMask& operator&=(BoardBitMask& lhs,BoardBitMask const& rhs){
-    lhs.mask[0]=rhs.mask[0];
-    lhs.mask[1]=rhs.mask[1];
-    return lhs;
-  }
+
+		      
   inline BoardBitMask& operator^=(BoardBitMask& lhs,BoardBitMask const& rhs){
+#ifdef USE_XMM
+    lhs.xmm=__builtin_ia32_xorps(lhs.xmm,rhs.xmm);
+#else
     lhs.mask[0]^=rhs.mask[0];
     lhs.mask[1]^=rhs.mask[1];
+#endif
     return lhs;
   }
   class BoardBitMaskTable{
