@@ -34,6 +34,7 @@ struct ValueMapping
     assert(is);
   }
 };
+
 struct NearKing24Estimator
 {
   /** 攻撃側の move に対する proof_number と disproof_number を予想する */
@@ -315,6 +316,15 @@ osl::checkmate::h_estimator::operator>>(std::istream& is, NearKing24& n)
   is >> n.material_balance;
   return is;
 }
+
+bool osl::checkmate::h_estimator::
+operator==(const NearKing24& l, const NearKing24& r)
+{
+  return std::equal(reinterpret_cast<const char*>(&l),
+		    reinterpret_cast<const char*>(&l) + sizeof(NearKing24),
+		    reinterpret_cast<const char*>(&r));
+}
+
 
 /* ------------------------------------------------------------------------- */
 

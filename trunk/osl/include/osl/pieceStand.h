@@ -36,19 +36,21 @@ namespace osl
   class PieceStand
   {
   public:
-    static const CArray<unsigned char,PTYPE_MAX+1> shift;
-    static const CArray<unsigned char,PTYPE_MAX+1> mask;
+    /** 持駒の表示で良く使われる順番. KINGや成駒は -1 */
+    static const CArray<Ptype,7> order;
     static const unsigned int carryMask = 0x48822224;
   private:
+    static const CArray<unsigned char,PTYPE_MAX+1> shift;
+    static const CArray<unsigned char,PTYPE_MAX+1> mask;
     mutable unsigned int flags;
   public:
     explicit PieceStand(unsigned int value=0) : flags(value)
     {
     }
-    explicit PieceStand(int pawnCount, int lanceCount, 
-			int knightCount, int silverCount,
-			int goldCount, int bishopCount,
-			int rookCount, int kingCount) 
+    PieceStand(int pawnCount, int lanceCount, 
+	       int knightCount, int silverCount,
+	       int goldCount, int bishopCount,
+	       int rookCount, int kingCount) 
       : flags(0)
     {
       add(PAWN, pawnCount);
