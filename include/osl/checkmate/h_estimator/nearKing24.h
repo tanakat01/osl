@@ -37,18 +37,28 @@ namespace osl
 	  estimate(attacker, state, move, proof_number, disproof_number);
 #endif
 	}
+	typedef CArray<PtypeO,PTYPEO_SIZE> relative_ptypeo_t;
+	static relative_ptypeo_t reverse_ptypeo, identical_ptypeo;
+
 	enum { wlength = seed_t::MAX_INDEX };
 	typedef CArray<double,wlength> weights_t;
 	static weights_t proof_weights;
 	static weights_t disproof_weights;
 	static double proof_intercept, disproof_intercept;
 	static const int max = 20;
+
+	typedef stat::SparseInstanceFixed<24+24+1+7+7> fixed_instance_t;
+	static void makeFixedIndex(Player attacker, const NumEffectState&,
+				   fixed_instance_t& array);
+
 	static int saturate(double v)
 	{
 	  const int val = static_cast<int>(v);
 	  return std::max(1, std::min(max, val));
 	}
 	static void estimate(Player attacker, NumEffectState& state, Move move, 
+			     unsigned int& proof_number, unsigned int& disproof_number);
+	static void estimate(Player attacker, const NumEffectState& state,
 			     unsigned int& proof_number, unsigned int& disproof_number);
 
 	static void load(const char *filename, weights_t& w, double& intercept);

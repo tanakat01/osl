@@ -44,6 +44,8 @@ namespace osl
 	static weights_t disproof_weights;
 	static double proof_intercept, disproof_intercept;
 	static const int max = 20;
+	typedef CArray<Offset,24> index2offset_t;
+	static index2offset_t black_index2offset, white_index2offset;
 	static int saturate(double v)
 	{
 	  const int val = static_cast<int>(v);
@@ -59,8 +61,6 @@ namespace osl
 	static void load(const char *filename, weights_t& w, double& intercept);
 	static void init(const char *proof_weights_filename, 
 			 const char *disproof_weights_filename);
-      private:
-	class CallEstimate;
       };
 
     } // namespace h_estimator

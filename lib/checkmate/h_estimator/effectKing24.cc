@@ -1,6 +1,7 @@
 /* effectKing24.cc
  */
 #include "osl/checkmate/h_estimator/effectKing24.h"
+#include "osl/checkmate/h_estimator/callEstimate.h"
 #include "osl/applyMove.h"
 #include <iostream>
 #include <fstream>
@@ -19,6 +20,71 @@ namespace osl
       double EffectKing24::proof_intercept = 0.0;
       double EffectKing24::disproof_intercept = 0.0;
       const int EffectKing24::max;
+
+      EffectKing24::index2offset_t EffectKing24::white_index2offset =
+      {{
+	NEW_OFFSET( 2,-2),
+	NEW_OFFSET( 1,-2),
+	NEW_OFFSET( 0,-2),
+	NEW_OFFSET(-1,-2),
+	NEW_OFFSET(-2,-2),
+
+	NEW_OFFSET( 2,-1),
+	NEW_OFFSET( 1,-1),
+	NEW_OFFSET( 0,-1),
+	NEW_OFFSET(-1,-1),
+	NEW_OFFSET(-2,-1),
+
+	NEW_OFFSET( 2, 0),
+	NEW_OFFSET( 1, 0),
+	NEW_OFFSET(-1, 0),
+	NEW_OFFSET(-2, 0),
+
+	NEW_OFFSET( 2, 1),
+	NEW_OFFSET( 1, 1),
+	NEW_OFFSET( 0, 1),
+	NEW_OFFSET(-1, 1),
+	NEW_OFFSET(-2, 1),
+
+	NEW_OFFSET( 2, 2),
+	NEW_OFFSET( 1, 2),
+	NEW_OFFSET( 0, 2),
+	NEW_OFFSET(-1, 2),
+	NEW_OFFSET(-2, 2),
+      }};
+
+      EffectKing24::index2offset_t EffectKing24::black_index2offset =
+      {{
+	NEW_OFFSET(-2, 2),
+	NEW_OFFSET(-1, 2),
+	NEW_OFFSET( 0, 2),
+	NEW_OFFSET( 1, 2),
+	NEW_OFFSET( 2, 2),
+
+	NEW_OFFSET(-2, 1),
+	NEW_OFFSET(-1, 1),
+	NEW_OFFSET( 0, 1),
+	NEW_OFFSET( 1, 1),
+	NEW_OFFSET( 2, 1),
+
+	NEW_OFFSET(-2, 0),
+	NEW_OFFSET(-1, 0),
+	NEW_OFFSET( 1, 0),
+	NEW_OFFSET( 2, 0),
+
+	NEW_OFFSET(-2,-1),
+	NEW_OFFSET(-1,-1),
+	NEW_OFFSET(-0,-1),
+	NEW_OFFSET( 1,-1),
+	NEW_OFFSET( 2,-1),
+
+	NEW_OFFSET(-2,-2),
+	NEW_OFFSET(-1,-2),
+	NEW_OFFSET(-0,-2),
+	NEW_OFFSET( 1,-2),
+	NEW_OFFSET( 2,-2),
+      }};
+
     } // namespace h_estimator
   } // namespace checkmate
 } // namespace osl
@@ -52,6 +118,7 @@ EffectKing24::load(const char *filename, weights_t& w,
   }
 }
 
+
 void osl::checkmate::h_estimator::
 EffectKing24::estimate(Player attacker, const NumEffectState& state, 
 		       unsigned int& proof_number, unsigned int& disproof_number)
@@ -84,53 +151,45 @@ EffectKing24::estimate(Player attacker, const NumEffectState& state,
   }
 
   // castle + effect
-  const Position raw_position = state.getKingPosition(defender);
-  const Position king_position = positionForBlack(raw_position, defender);
+  const Position king_position = state.getKingPosition(defender);
+  const index2offset_t& index2offset 
+    = (defender == BLACK) ? black_index2offset : white_index2offset;
 
-  for (int y=2; y>=-2; --y)
+  for (unsigned int index=0; index<index2offset.capacity(); ++index)
   {
-    for (int x=2; x>=-2; --x)
+    const Offset offset = index2offset[index];
+    const Position target = king_position + offset;
+    assert((0 <= index) && (index <= 24));
+    if (isOnBoard(target))
     {
-      if ((y==0) && (x == 0))
-	continue;
-      {
-	const Offset offset = newOffset(x, y);
-	const Position target = king_position + offset;
-	const int index = seed_t::offset2index(offset);	
-	assert((0 <= index) && (index <= 24));
-	if (isOnBoard(target))
-	{
-	  const Position real_target = positionForBlack(target, defender);
-	  const Piece piece = state.getPieceAt(real_target);
+      const Piece piece = state.getPieceAt(target);
 
-	  // castle
-	  if (isPiece(piece) && (getOwner(piece) == defender))
-	  {
-	    proof    += proof_weights[index];
-	    disproof += disproof_weights[index];
-	  }
-	  // effect
-	  if (const int attack_count 
-	       = state.countEffect(attacker, real_target))
-	  {
-	    proof    += attack_count * proof_weights   [ATTACK_EFFECT_INDEX+index];
-	    disproof += attack_count * disproof_weights[ATTACK_EFFECT_INDEX+index];
-	  }
-	  if (const int defense_count 
-	       = state.countEffect(defender, real_target))
-	  {
-	    proof    += defense_count * proof_weights   [DEFENSE_EFFECT_INDEX+index];
-	    disproof += defense_count * disproof_weights[DEFENSE_EFFECT_INDEX+index];
-	  }
-	}
-	else
-	{
-	  // castle
-	  proof    += proof_weights[index];
-	  disproof += disproof_weights[index];
-	  // effect .. empty
-	}
+      // castle
+      if (isPiece(piece) && (getOwner(piece) == defender))
+      {
+	proof    += proof_weights[index];
+	disproof += disproof_weights[index];
       }
+      // effect
+      if (const int attack_count 
+	  = state.countEffect(attacker, target))
+      {
+	proof    += attack_count * proof_weights   [ATTACK_EFFECT_INDEX+index];
+	disproof += attack_count * disproof_weights[ATTACK_EFFECT_INDEX+index];
+      }
+      if (const int defense_count 
+	  = state.countEffect(defender, target))
+      {
+	proof    += defense_count * proof_weights   [DEFENSE_EFFECT_INDEX+index];
+	disproof += defense_count * disproof_weights[DEFENSE_EFFECT_INDEX+index];
+      }
+    }
+    else
+    {
+      // castle
+      proof    += proof_weights[index];
+      disproof += disproof_weights[index];
+      // effect .. empty
     }
   }
 
@@ -138,23 +197,11 @@ EffectKing24::estimate(Player attacker, const NumEffectState& state,
   disproof_number = saturate(disproof);
 }
 
-struct osl::checkmate::h_estimator::EffectKing24::CallEstimate
-{
-  Player attacker;
-  const NumEffectState& state;
-  unsigned int& proof_number;
-  unsigned int& disproof_number;
-  void operator()(Position last_to)
-  {
-    EffectKing24::estimate(attacker, state, proof_number, disproof_number);
-  }
-};
-
 void osl::checkmate::h_estimator::
 EffectKing24::estimate(Player attacker, NumEffectState& state, Move move, 
 		       unsigned int& proof_number, unsigned int& disproof_number)
 {
-  CallEstimate helper = 
+  CallEstimate<EffectKing24> helper = 
     {
       attacker, state, proof_number, disproof_number
     };

@@ -1,7 +1,9 @@
 /* nearKing24Squared.cc
  */
 #include "osl/checkmate/h_estimator/nearKing24Squared.h"
-#include "osl/doUndoMoveLock.h"
+#include "osl/checkmate/h_estimator/nearKing24.h"
+#include "osl/checkmate/h_estimator/callEstimate.h"
+#include "osl/applyMove.h"
 #include <iostream>
 #include <fstream>
 
@@ -53,19 +55,43 @@ NearKing24Squared::load(const char *filename, weights_t& w,
 }
 
 void osl::checkmate::h_estimator::
-NearKing24Squared::estimate(Player attacker, NumEffectState& state, Move move, 
-			       unsigned int& proof_number, unsigned int& disproof_number)
+NearKing24Squared::estimate(Player attacker, const NumEffectState& state,
+			    unsigned int& proof_number, unsigned int& disproof_number)
 {
-  DoUndoMoveLock lock(state, move);
-  seed_t castle;
-  castle.init(state, alt(attacker));
-  const SparseInstance a = castle.makeInstance();
+  typedef NearKing24::fixed_instance_t fixed_instance_t;
+  fixed_instance_t a;
+  NearKing24::makeFixedIndex(attacker, state, a);
 
-  // direct mapping
-  proof_number = saturate(a.dot_product(&proof_weights[0])
-			  + proof_intercept);
-  disproof_number = saturate(a.dot_product(&disproof_weights[0])
-			     + disproof_intercept);
+  double proof = proof_intercept;
+  double disproof = disproof_intercept;
+
+  for (fixed_instance_t::const_iterator p=a.begin(); p!=a.end(); ++p)
+  {
+    assert(p->value);
+    for (fixed_instance_t::const_iterator q=p; q!=a.end(); ++q)
+    {
+      assert(q->value);
+      const int index = p->index*h_seed::NearKing24::MAX_INDEX + q->index;
+      const int value = (p==q) ? p->value : p->value*q->value;
+      assert(value);
+      proof += value*proof_weights[index];
+      disproof += value*disproof_weights[index];
+    }
+  }
+
+  proof_number = saturate(proof); 
+  disproof_number = saturate(disproof);
+}
+
+void osl::checkmate::h_estimator::
+NearKing24Squared::estimate(Player attacker, NumEffectState& state, Move move, 
+			    unsigned int& proof_number, unsigned int& disproof_number)
+{
+  CallEstimate<NearKing24Squared> helper = 
+    {
+      attacker, state, proof_number, disproof_number
+    };
+  ApplyMoveOfTurn::doUndoMove(state, move, helper);
 }
 
 /* ------------------------------------------------------------------------- */

@@ -19,14 +19,8 @@ namespace osl
       std::ostream& operator<<(std::ostream& os, const NearKing24& n);
       std::istream& operator>>(std::istream& is, NearKing24& n);
 
-      /**
-       * 5x5近傍+利き+持駒+玉位置
-       */
-      class NearKing24
+      struct NearKing24Index
       {
-	friend std::ostream& operator<<(std::ostream& os, const NearKing24& n);
-	friend std::istream& operator>>(std::istream& is, NearKing24& n);
-      public:
 	enum {
 	  CASTLE_INDEX = 0,
 	  CASTLE_SIZE = 24*PTYPEO_SIZE,
@@ -39,8 +33,18 @@ namespace osl
 	  DEFENSE_STAND_INDEX = ATTACK_STAND_INDEX + ATTACK_STAND_SIZE,
 	  DEFENSE_STAND_SIZE = 7,
 	  MATERIAL_INDEX = DEFENSE_STAND_INDEX + DEFENSE_STAND_SIZE,
-	  MAX_INDEX = MATERIAL_INDEX + 1,
+	  MAX_INDEX_LINEAR = MATERIAL_INDEX + 1,
 	};
+      };
+
+      /**
+       * 5x5近傍+利き+持駒+玉位置
+       */
+      class NearKing24 : public NearKing24Index	// 本当は良くない継承
+      {
+	friend std::ostream& operator<<(std::ostream& os, const NearKing24& n);
+	friend std::istream& operator>>(std::istream& is, NearKing24& n);
+      public:
       private:
 	CArray<PtypeO,24> castle;
 	CArray<char,24> attack_effect;
@@ -50,6 +54,8 @@ namespace osl
 	Player defender;
       
       public:
+	enum { MAX_INDEX = MAX_INDEX_LINEAR };
+
 	NearKing24() {}
 	NearKing24(const NumEffectState& state, Player defender)
 	{
@@ -66,9 +72,9 @@ namespace osl
       public:
 	/**
 	 * 守備側をBLACK, 攻方をWHITEにしたptypeo に変換.
-	 * @param pl 守備側
+	 * @param defender 守備側
 	 */
-	PtypeO relative_ptypeo(PtypeO ptypeo)
+	static PtypeO relative_ptypeo(PtypeO ptypeo, Player defender)
 	{
 	  const Ptype ptype = getPtype(ptypeo);
 	  if (! isPiece(ptype))
@@ -76,6 +82,10 @@ namespace osl
 	  if (getOwner(ptypeo) == defender)
 	    return newPtypeO(BLACK, ptype);
 	  return newPtypeO(WHITE, ptype);
+	}
+	PtypeO relative_ptypeo(PtypeO ptypeo)
+	{
+	  return relative_ptypeo(ptypeo, defender);
 	}
       private:
 	static int offset2index(Offset offset);
@@ -94,7 +104,7 @@ namespace osl
       
       };
 
-      class NearKing24Linear : public Features
+      class NearKing24Linear : public Features, public NearKing24Index	// 本当は良くない継承
       {
 	NearKing24 castle;
       public:
@@ -111,7 +121,7 @@ namespace osl
 	int maxIndex() const;
       };
 
-      class NearKing24Squares : public Features
+      class NearKing24Squares : public Features, public NearKing24Index	// 本当は良くない継承
       {
 	NearKing24 castle;
       public:

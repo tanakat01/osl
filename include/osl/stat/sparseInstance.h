@@ -1,6 +1,7 @@
 #ifndef _SPARSEINSTANCE_H
 #define _SPARSEINSTANCE_H
 #include "osl/stl/vector.h"
+#include "osl/fixedCapacityVector.h"
 #include <iosfwd>
 namespace osl
 {
@@ -10,6 +11,12 @@ namespace osl
     {
       unsigned int index;
       int value;
+      /**
+       * メンバ変数は初期化されないので注意
+       */
+      SparseElement()
+      {
+      }
       SparseElement(unsigned int i, int v) : index(i), value(v)
       {
       }
@@ -25,6 +32,12 @@ namespace osl
       }
     };
     std::ostream& operator<<(std::ostream&, const SparseInstance&);
+
+    template <int SIZE>
+    struct SparseInstanceFixed
+      : public FixedCapacityVector<SparseElement, SIZE>
+    {
+    };
 
     typedef vector<SparseInstance> SparseInstanceVector;
   } // namespace stat
