@@ -42,6 +42,9 @@ namespace osl{
     PieceMask offBoardMask[2];
     PieceMask usedMask;
     Piece board[POSITION_SIZE];
+    /**
+     * 以前はonboard pieceのみ登録してあったが，やめる
+     */
     Piece pieces[PIECE_SIZE];
     // for test
     int counter;
@@ -159,12 +162,25 @@ namespace osl{
     template<Player P>
     bool hasEffectPosBoard(Position p);
     bool hasEffectByBoard(Player player,Position p);
+    // 繰返し
+    //
+    template<Player P,Ptype T,typename F>
+    void forEachOnBoard(F func){
+      for(int num=PtypeTraits<T>::indexMin;num<PlayerTraits<T>::indexLimit;num++){
+	Piece p=getPieceOf(num);
+	if(onBoardBy<P>(p)){
+	  func(p);
+	}
+      }
+    }
   };
   
-  // setter getter
+  /** 
+   * onBoardでない場合も得られることにする
+   */
   template<typename Xmask, typename Trail>
   inline Piece SimpleState<Xmask,Trail>::getPieceOf(int num) const{
-    assert(isOnBoardNum(num));
+    //    assert(isOnBoardNum(num));
     return pieces[num];
   }
   
@@ -276,7 +292,12 @@ namespace osl{
     assert(ownMochigoma!=0 || (std::cerr << *this << std::endl, 0));
     int numLow=bsf(ownMochigoma);
     int num=numLow|(numIndex<<5);
+#if 0
     Piece p=newPiece(turn,ptype,num,to);
+#else
+    Piece p=getPieceOf(num);
+    p+=to-OFFBOARD;
+#endif
     trail.push(&board[to]);
     setBoard(to,p);
     trail.push(&pieces[num]);
@@ -298,6 +319,10 @@ namespace osl{
     
     int numIndex=numToIndex(num);
     int numLow=numToOffset(num);
+#if 1
+    p+=OFFBOARD-to;
+    setPieceOf(num,p);
+#endif
     
     offBoardMask[playerToIndex(turn)].xorMask(numIndex,1<<numLow);
     onBoardMask[playerToIndex(turn)].xorMask(numIndex,1<<numLow);
@@ -345,12 +370,7 @@ namespace osl{
     Piece newPiece=promoteWithMask(oldPiece,promoteMask);
     newPiece+=(to-from);
     int num=getNum(oldPiece);
-
-
-    // 自分自身の効きを外す
     s.setPieceOf(num,newPiece);
-    // 自分自身がブロックしていたpromoteの延長
-    // あるいは自分自身のブロック
     s.setBoard(to,newPiece);
     s.setBoard(from,PIECE_EMPTY);
     // 
@@ -400,7 +420,13 @@ namespace osl{
     assert(ownMochigoma!=0 || (std::cerr << s << std::endl, 0));
     int numLow=bsf(ownMochigoma);
     int num=numLow|(numIndex<<5);
+#if 0
     Piece p=newPiece(s.getTurn(),ptype,num,to);
+#else
+    Piece oldPiece=s.getPieceOf(num);
+    Piece p=oldPiece;
+    p+=to-OFFBOARD;
+#endif
 
     s.setPieceOf(num,p);
     s.setBoard(to,p);
@@ -421,6 +447,9 @@ namespace osl{
     s.getOffBoardMaskRef(s.getTurn()).xorMask(numIndex,1<<numLow);
     s.getOnBoardMaskRef(s.getTurn()).xorMask(numIndex,1<<numLow);
     s.setBoard(to,PIECE_EMPTY);
+#if 1
+    s.setPieceOf(num,oldPiece);
+#endif
   }
 
   template<typename Xmask,typename Trail>
@@ -454,10 +483,9 @@ namespace osl{
     newPiece+=(to-from);
     int num0=getNum(oldPiece);
     s.setPieceOf(num0,newPiece);
-      
-
-
-
+#if 1
+    s.setPieceOf(num1,captured(p1));
+#endif
     s.setBoard(to,newPiece);
     s.setBoard(from,PIECE_EMPTY);
 

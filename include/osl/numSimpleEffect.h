@@ -167,7 +167,12 @@ namespace osl {
       assert(ownMochigoma!=0 || (std::cerr << *this << std::endl, 0));
       int numLow=bsf(ownMochigoma);
       int num=numLow|(numIndex<<5);
+#if 0
       Piece p=newPiece(getTurn(),ptype,num,to);
+#else
+      Piece p=getPieceOf(num);
+      p+=to-OFFBOARD;
+#endif
       PtypeO ptypeO=getPtypeO(p);
       setPieceOf(num,p);
       effects.xorEffect(*this,ptypeO,to,num);
@@ -185,6 +190,10 @@ namespace osl {
       PtypeO ptypeO=getPtypeO(p);
       int numIndex=numToIndex(num);
       int numLow=num&31;
+#if 1
+    p+=OFFBOARD-to;
+    setPieceOf(num,p);
+#endif
       
       getOffBoardMaskRef(getTurn()).xorMask(numIndex,1<<numLow);
       getOnBoardMaskRef(getTurn()).xorMask(numIndex,1<<numLow);
@@ -410,7 +419,13 @@ namespace osl {
     assert(ownMochigoma!=0 || (std::cerr << s << std::endl, 0));
     int numLow=bsf(ownMochigoma);
     int num=numLow|(numIndex<<5);
+#if 0
     Piece p=newPiece(s.getTurn(),ptype,num,to);
+#else
+    Piece oldPiece=s.getPieceOf(num);
+    Piece p=oldPiece;
+    p+=to-OFFBOARD;
+#endif
     PtypeO ptypeO=getPtypeO(p);
     s.setPieceOf(num,p);
     s.effects.xorEffect(s,ptypeO,to,num);
@@ -435,6 +450,9 @@ namespace osl {
     s.setBoard(to,PIECE_EMPTY);
     s.effects.xorEffect(s,ptypeO,to,num);
     s.effects.xorBlockAt(s,to,ptypeO);
+#if 1
+    s.setPieceOf(num,oldPiece);
+#endif
   }
 
   template<typename BaseState>
@@ -468,6 +486,9 @@ namespace osl {
     newPiece+=(to-from);
     int num0=getNum(oldPiece);
     s.setPieceOf(num0,newPiece);
+#if 1
+    s.setPieceOf(num1,captured(p1));
+#endif
       
     PtypeO oldPtypeO=getPtypeO(oldPiece);
     PtypeO newPtypeO=getPtypeO(newPiece);
