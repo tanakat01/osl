@@ -881,12 +881,16 @@ staticValueWithThreat(eval_t ev, int alpha)
   if (generateAndExamineTakeBack2<O,LANCE>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
 
-  // 成る手は飛車と角だけ
+  // 成る手は飛車と角と歩だけ
   generatePromotionPtype<O,ROOK>(moves);
   if (examineTakeBack2<O,true>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
   moves.clear();
   generatePromotionPtype<O,BISHOP>(moves);
+  if (examineTakeBack2<O,true>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+    goto finish;
+  moves.clear();
+  generatePromotionPtype<O,PAWN>(moves);
   if (examineTakeBack2<O,true>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
   moves.clear();
