@@ -27,6 +27,7 @@ class pieceTest : public CppUnit::TestFixture {
 };
 
 using namespace osl;
+extern bool isShortTest;
 
 CPPUNIT_TEST_SUITE_REGISTRATION(pieceTest);
 
@@ -35,15 +36,18 @@ void pieceTest::testSize(){
 }
 
 void pieceTest::testShow(){
-  for(int num=0;num<PIECE_SIZE;num++)
-    std::cerr << num << ":" << numTable.getPtype(num) 
-      //	      << "," << std::setbase(16) << numTable.getMaskLow(num) 
-	      << std::setbase(10) << std::endl;
+  if (! isShortTest)
+  {
+    for(int num=0;num<PIECE_SIZE;num++)
+      std::cerr << num << ":" << numTable.getPtype(num) 
+	//	      << "," << std::setbase(16) << numTable.getMaskLow(num) 
+		<< std::setbase(10) << std::endl;
+  }
   //  std::cerr << newPiece(BLACK,PPAWN,0,newPosition(7,5)) << std::endl;
   //  std::cerr << newPiece(WHITE,KING,30,newPosition(1,9)) << std::endl;
 }
 void pieceTest::testBsf(){
-  std::cerr << std::endl << "pieceTest::testBsf()" << std::endl;
+  // std::cerr << std::endl << "pieceTest::testBsf()" << std::endl;
   for(unsigned int i=1;i<i+11111;i+=11111){
     CPPUNIT_ASSERT( bsf(i)==slowbsf(i) || (std::cerr << std::setbase(16)  << "," << i << "," << bsf(i) << "," << slowbsf(i) << std::setbase(10) << std::endl,0));
   }
@@ -85,13 +89,21 @@ void pieceTest::testPromote(){
 }
 void pieceTest::testPieceMask(){
   PieceMask pm;
-  std::cerr << pm << std::endl;
+  // std::cerr << pm << std::endl;
   for(int i=0;i<40;i++)
     pm.setNum(i);
   for(int i=5;i<30;i++)
     pm.clearNum(i);
-  std::cerr << "numMask[0]=" 
-    //	    << numTable.getMaskLow(0) 
-	    << std::endl;
-  std::cerr << pm << std::endl;
+  if (! isShortTest)
+  {
+    std::cerr << "numMask[0]=" 
+      //	    << numTable.getMaskLow(0) 
+	      << std::endl;
+    std::cerr << pm << std::endl;
+  }
+  std::cerr << "CPPUNIT_ASSERT でテストを書きましょう " << __FILE__ << "\n";
 }
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

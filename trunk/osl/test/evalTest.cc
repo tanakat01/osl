@@ -34,6 +34,8 @@ private:
 CPPUNIT_TEST_SUITE_REGISTRATION(evalTest);
 
 using namespace osl;
+extern bool isShortTest;
+
 void evalTest::setUp(){
   state=CsaString(
 "P1-KY-KE-GI-KI *  * -HI-KE * \n"
@@ -52,15 +54,18 @@ void evalTest::setUp(){
 }
 
 void evalTest::testShow(){
-  for(int i=PTYPEO_MIN;i<=PTYPEO_MAX;i++){
-    PtypeO ptypeO=static_cast<PtypeO>(i);
-    std::cout << ptypeO << ",val=" << ptypeEvalTable.getVal(ptypeO);
-    if(isPiece(ptypeO)){
-      std::cout << ", captureVal=" <<  ptypeEvalTable.getCaptureVal(ptypeO) << std::endl;
-      if(isPromoted(ptypeO))
-	std::cout << ", promoteVal=" <<  ptypeEvalTable.getPromoteVal(ptypeO);
+  if (! isShortTest)
+  {
+    for(int i=PTYPEO_MIN;i<=PTYPEO_MAX;i++){
+      PtypeO ptypeO=static_cast<PtypeO>(i);
+      std::cout << ptypeO << ",val=" << ptypeEvalTable.getVal(ptypeO);
+      if(isPiece(ptypeO)){
+	std::cout << ", captureVal=" <<  ptypeEvalTable.getCaptureVal(ptypeO) << std::endl;
+	if(isPromoted(ptypeO))
+	  std::cout << ", promoteVal=" <<  ptypeEvalTable.getPromoteVal(ptypeO);
+      }
+      std::cout << std::endl;
     }
-    std::cout << std::endl;
   }
 }
 

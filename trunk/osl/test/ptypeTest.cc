@@ -23,6 +23,7 @@ class ptypeTest : public CppUnit::TestFixture {
 };
 
 using namespace osl;
+extern bool isShortTest;
 
 CPPUNIT_TEST_SUITE_REGISTRATION(ptypeTest);
 
@@ -71,19 +72,27 @@ static void checkTable(Ptype ptype){
 }
 
 void ptypeTest::testTable(){
-  for_each_piece_ptype(checkTable);
-  for(int i=0;i<2;i++){
-    Player p=static_cast<Player>(-i);
-    for(int j=0;j<SHORT_DIRECTION_SIZE;j++){
-      Direction dir=static_cast<Direction>(j);
-      for(int k=PPAWN;k<=PTYPE_MAX;k++){
-	Ptype ptype=static_cast<Ptype>(k);
-	std::cout << p << "," << dir << "," << ptype << "," << std::setbase(16) 
-		  << ptypeTable.getShortMoveMask(p,static_cast<PtypeO>(k),dir)
-		  << ","
-		  << ptypeTable.getShortMoveMask(p,static_cast<PtypeO>(k-16),dir)
-		  << std::setbase(10) << std::endl;
+  if (! isShortTest)
+  {
+    for_each_piece_ptype(checkTable);
+    for(int i=0;i<2;i++){
+      Player p=static_cast<Player>(-i);
+      for(int j=0;j<SHORT_DIRECTION_SIZE;j++){
+	Direction dir=static_cast<Direction>(j);
+	for(int k=PPAWN;k<=PTYPE_MAX;k++){
+	  Ptype ptype=static_cast<Ptype>(k);
+	  std::cout << p << "," << dir << "," << ptype << "," << std::setbase(16) 
+		    << ptypeTable.getShortMoveMask(p,static_cast<PtypeO>(k),dir)
+		    << ","
+		    << ptypeTable.getShortMoveMask(p,static_cast<PtypeO>(k-16),dir)
+		    << std::setbase(10) << std::endl;
+	}
       }
     }
   }
+  std::cerr << "CPPUNIT_ASSERT でテストを書きましょう " << __FILE__ << "\n";
 }
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

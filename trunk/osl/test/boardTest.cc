@@ -6,6 +6,7 @@
 #include <cppunit/extensions/HelperMacros.h>
 
 using namespace osl;
+extern bool isShortTest;
 
 class boardTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE( boardTest );
@@ -62,8 +63,11 @@ void boardTest::testIsValid(){
 }
 
 void boardTest::testOffsetShow(){
-  std::cout << newOffset(-3,5) << std::endl;
-  std::cout << newOffset(9,9) << std::endl;
+  if (! isShortTest)
+  {
+    std::cout << newOffset(-3,5) << std::endl;
+    std::cout << newOffset(9,9) << std::endl;
+  }
 }
 void boardTest::testOffsetSub(){
   CPPUNIT_ASSERT( newPosition(9,9)-newPosition(7,6)==newOffset(2,3));
@@ -79,3 +83,7 @@ void boardTest::testOffsetAdd(){
   CPPUNIT_ASSERT( p==newPosition(9,6));
 
 }
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

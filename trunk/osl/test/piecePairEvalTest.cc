@@ -37,7 +37,7 @@ public:
 CPPUNIT_TEST_SUITE_REGISTRATION(piecePairEvalTest);
 
 using namespace osl;
-
+extern bool isShortTest;
 
 void piecePairEvalTest::testEval()
 {
@@ -52,10 +52,11 @@ void piecePairEvalTest::testEval()
   state.doMove(m12);
   CPPUNIT_ASSERT(state.isConsistent());
   const int value12 = PiecePairEval(state).getVal();
-  std::cerr << "76FU34FU " << start_value 
-	    << " ==> " << value1 
-	    << " ==> " << value12 
-	    << "\n";
+  if (! isShortTest)
+    std::cerr << "76FU34FU " << start_value 
+	      << " ==> " << value1 
+	      << " ==> " << value12 
+	      << "\n";
   state.undoMove(m12);
   CPPUNIT_ASSERT(state.isConsistent());
   state.undoMove(m1);
@@ -65,7 +66,8 @@ void piecePairEvalTest::testEval()
   state.doMove(m2);
   CPPUNIT_ASSERT(state.isConsistent());
   const int value2 = PiecePairEval(state).getVal();
-  std::cerr << "26FU " << start_value << " ==> " << value2 << "\n";
+  if (! isShortTest)
+    std::cerr << "26FU " << start_value << " ==> " << value2 << "\n";
   state.undoMove(m2);
   CPPUNIT_ASSERT(state.isConsistent());
 
@@ -73,7 +75,8 @@ void piecePairEvalTest::testEval()
   state.doMove(m3);
   CPPUNIT_ASSERT(state.isConsistent());
   const int value3 = PiecePairEval(state).getVal();
-  std::cerr << "86FU " << start_value << " ==> " << value3 << "\n";
+  if (! isShortTest)
+    std::cerr << "86FU " << start_value << " ==> " << value3 << "\n";
 
   CPPUNIT_ASSERT(start_value < value1);
   CPPUNIT_ASSERT(value1 > value12);
@@ -279,7 +282,6 @@ void piecePairEvalTest::testIndex()
 
 
 void piecePairEvalTest::testConsistent(){
-  extern bool isShortTest;
   std::ifstream ifs("./kifdat/FILES");
   std::string fileName;
   for(int i=0;i<(isShortTest ? 100 : 10) && (ifs >> fileName) ; i++){
@@ -310,7 +312,6 @@ void piecePairEvalTest::testConsistent(){
 }
 
 void piecePairEvalTest::testDoUndoMove(){
-  extern bool isShortTest;
   std::ifstream ifs("./kifdat/FILES");
   int i=0;
   int count=100;
