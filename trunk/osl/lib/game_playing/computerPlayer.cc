@@ -32,6 +32,17 @@ ResignPlayer::selectBestMove(const GameState&, int)
   return Move::INVALID();
 }
 
+const osl::Move osl::game_playing::
+ResignPlayer::opponentBestMove(const GameState&)
+{
+  return Move::INVALID();
+}
+
+void osl::game_playing::
+ResignPlayer::stopSearchNow()
+{
+}
+
 /* ------------------------------------------------------------------------- */
 
 osl::game_playing::
@@ -55,6 +66,17 @@ RandomPlayer::selectBestMove(const GameState& state, int)
   if (moves.empty())
     return Move::INVALID();
   return moves[random() % moves.size()];
+}
+
+const osl::Move osl::game_playing::
+RandomPlayer::opponentBestMove(const GameState&)
+{
+  return Move::INVALID();
+}
+
+void osl::game_playing::
+RandomPlayer::stopSearchNow()
+{
 }
 
 /* ------------------------------------------------------------------------- */

@@ -1,10 +1,12 @@
 /* searchPlayer.cc
  */
 #include "osl/game_playing/searchPlayer.h"
+#include "osl/game_playing/gameState.h"
 #include "osl/game_playing/historyToTable.h"
 #include "osl/game_playing/gameState.h"
 #include "osl/search/searchRecorder.h"
 #include "osl/search/simpleHashTable.h"
+#include "osl/search/simpleHashRecord.h"
 #include "osl/search/timeControl.h"
 #include "osl/search/searchEvalBase.h"
 #include "osl/search/bigramKillerMove.h"
@@ -115,6 +117,48 @@ SearchPlayer::selectBestMove(const GameState& state, int total_seconds)
        : search::TimeControl::secondsForThisMove(total_seconds));
   return searchWithSecondsForThisMove(state, seconds_for_this_move);
 }
+
+const osl::Move osl::game_playing::
+SearchPlayer::opponentBestMove(const GameState& gameState)
+{
+  Move bestMove = Move::INVALID();
+  if (!table_ptr)
+  {
+    return bestMove;
+  }
+  const search::SimpleHashRecord *record;
+  const osl::HashKey& key = gameState.state().getHash();
+  record = table_ptr->find(key);
+  const Player turn = gameState.state().getTurn();
+
+  if (record && record->bestMove().record)
+  {
+    int bestValue = search::FixedEval::winByFoul(turn); // 相手の相手は自分
+    const search::SimpleHashRecord *opponentRecord = record->bestMove().record;
+    for (osl::search::SearchMoveSet::const_iterator it
+           = opponentRecord->moves().begin();
+         it != opponentRecord->moves().end(); it++)
+    {
+      if (! it->record)
+	continue;
+      if (record->lowerBound() == it->record->lowerBound())
+      {
+        if (!it->getMove().isPass())
+          return it->getMove();
+      }
+
+      if (!it->getMove().isPass()
+	  && ((alt(turn) == BLACK && it->record->upperBound() > bestValue)
+	      || (alt(turn) == WHITE) && it->record->upperBound() < bestValue))
+      {
+	bestMove = it->getMove();
+	bestValue = it->record->upperBound();
+      }
+    }
+  }
+  return bestMove;
+}
+
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

@@ -18,6 +18,7 @@ namespace osl
     private:
       void readAndProcessCommand();
       void processComputerMove(Move, int seconds);
+      void preComputeNextMove();
     };
 
   } // namespace game_playing

@@ -3,6 +3,7 @@
 #ifndef GAME_PLAYING_CSACLIENT_H
 #define GAME_PLAYING_CSACLIENT_H
 #include "osl/game_playing/cuiClient.h"
+#include <boost/thread.hpp>
 
 namespace osl
 {
@@ -13,11 +14,21 @@ namespace osl
     public:
       CsaClient(ComputerPlayer *black, ComputerPlayer *white,
 		CsaLogger *l,
-		std::istream&, std::ostream&);
+		std::istream&, std::ostream&,
+		bool use_opponent_time=false);
       ~CsaClient();
+      const Move computeMove(int& consumed);
     private:
       void readAndProcessCommand();
       void processComputerMove(Move, int seconds);
+      void preComputeNextMove();
+      void finishSearchThread();
+      Move opponentBestMove;
+      Move nextMove;
+      volatile bool thread_finished;
+      bool useOpponentTime;
+      struct NextMoveThread;
+      boost::scoped_ptr<boost::thread> nextMoveThread;
     };
   } // namespace game_playing
 } // namespace osl

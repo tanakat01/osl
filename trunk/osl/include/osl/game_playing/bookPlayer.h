@@ -24,6 +24,8 @@ namespace osl
       void pushMove(Move m);
       void popMove();
       const Move selectBestMove(const GameState&, int seconds);
+      const Move opponentBestMove(const GameState&);
+      void stopSearchNow();
     };
 
   } // namespace game_playing

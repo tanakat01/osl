@@ -64,6 +64,7 @@ namespace osl
       const Move searchWithSecondsForThisMove(const GameState&, Searcher&, int);
     public:
       virtual const Move searchWithSecondsForThisMove(const GameState&, int)=0;
+      const Move opponentBestMove(const GameState&);
     };
 
   } // namespace game_playing

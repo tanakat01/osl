@@ -16,10 +16,12 @@ namespace osl
       virtual ~ComputerPlayer();
       virtual void pushMove(Move m)=0;
       virtual void popMove()=0;
+      virtual void stopSearchNow()=0;
       /**
        * @param seconds 残り持ち時間
        */
       virtual const Move selectBestMove(const GameState&, int seconds)=0;
+      virtual const Move opponentBestMove(const GameState&)=0;
     };
 
     /**
@@ -32,6 +34,8 @@ namespace osl
       void pushMove(Move m);
       void popMove();
       const Move selectBestMove(const GameState&, int);
+      const Move opponentBestMove(const GameState&);
+      void stopSearchNow();
     };
 
     /**
@@ -44,6 +48,8 @@ namespace osl
       void pushMove(Move m);
       void popMove();
       const Move selectBestMove(const GameState&, int);
+      const Move opponentBestMove(const GameState&);
+      void stopSearchNow();
     };
 
   } // namespace game_playing
