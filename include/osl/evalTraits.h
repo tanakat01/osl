@@ -15,7 +15,7 @@ namespace osl{
   template<>
   struct EvalTraits<BLACK>{
     static const int delta=1;
-    static const int minusInfty=-45300;
+    // minusInfty become specific to Evaluation class
     static inline int max(int v1,int v2){ return std::max(v1,v2); }
     static inline int min(int v1,int v2){ return std::min(v1,v2); }
   };
@@ -23,7 +23,6 @@ namespace osl{
   template<>
   struct EvalTraits<WHITE>{
     static const int delta=-1;
-    static const int minusInfty=45300;
     static inline int max(int v1,int v2){ return std::min(v1,v2); }
     static inline int min(int v1,int v2){ return std::max(v1,v2); }
   };
@@ -49,12 +48,6 @@ namespace osl{
       return betterThan<WHITE>(v1,v2);
   }
 
-  inline bool isEvalValueConsistent(int v)
-  {
-    return betterThan<BLACK>(v, EvalTraits<BLACK>::minusInfty)
-      && betterThan<WHITE>(v, EvalTraits<WHITE>::minusInfty);
-  }
-  
 } // namespace osl
 
 #endif /* _EVAL_TRAITS_H */

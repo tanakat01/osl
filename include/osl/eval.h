@@ -10,6 +10,8 @@ namespace osl{
    */
   template<typename State,typename EvalT>
   class EvalState : public State{
+  public:
+    typedef EvalT eval_t;
   private:
     EvalT ev;
   public:

@@ -125,16 +125,16 @@ void testIsEvalValueConsistent(std::string const& fileName){
   std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     Move move=moves[i];
-    CPPUNIT_ASSERT(isEvalValueConsistent(computeValWithMove(eState, move)));
+    CPPUNIT_ASSERT(EvalHashEffectState::eval_t::isEvalValueConsistent(computeValWithMove(eState, move)));
     eState.doMove(move);
     CPPUNIT_ASSERT(eState.isConsistent(true));
-    CPPUNIT_ASSERT(isEvalValueConsistent(eState.getVal()));
+    CPPUNIT_ASSERT(EvalHashEffectState::eval_t::isEvalValueConsistent(eState.getVal()));
   }
   for(int i=(int)(moves.size()-1);i>=0;i--){
     Move move=moves[i];
     eState.undoMove(move);
     CPPUNIT_ASSERT(eState.isConsistent());
-    CPPUNIT_ASSERT(isEvalValueConsistent(eState.getVal()));
+    CPPUNIT_ASSERT(EvalHashEffectState::eval_t::isEvalValueConsistent(eState.getVal()));
   }
 }
 

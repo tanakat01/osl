@@ -1,18 +1,23 @@
 /* piecePairEvalTest.cc
  */
 #include "osl/piecePairEval.h"
+#include "osl/csaString.h"
+#include "osl/bitSimpleState.h"
 #include <boost/scoped_ptr.hpp>
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
 class piecePairEvalTest : public CppUnit::TestFixture {
-  CPPUNIT_TEST_SUITE( piecePairEvalTest );
+  CPPUNIT_TEST_SUITE(piecePairEvalTest);
   CPPUNIT_TEST(testIndex);
   CPPUNIT_TEST(testLoad);
+  // testEval は testLoad の後にテストすること
+  CPPUNIT_TEST(testEval);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testIndex();
   void testLoad();
+  void testEval();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(piecePairEvalTest);
@@ -23,6 +28,26 @@ void testPieces(Piece p1, Piece p2)
 {
   CPPUNIT_ASSERT(PiecePairEvalTable::indexOf(p1, p2) < PiecePairEvalTable::maxPairIndex);
   CPPUNIT_ASSERT(PiecePairEvalTable::indexOf(p2, p1) < PiecePairEvalTable::maxPairIndex);
+}
+
+void piecePairEvalTest::testEval()
+{
+  BitSimpleState state=CsaString(
+"P1+NY+TO *  *  *  * -OU-KE-KY\n"
+"P2 *  *  *  *  * -GI-KI *  *\n"
+"P3 * +RY *  * +UM * -KI-FU-FU\n"
+"P4 *  * +FU-FU *  *  *  *  *\n"
+"P5 *  * -KE * +FU *  * +FU *\n"
+"P6-KE *  * +FU+GI-FU *  * +FU\n"
+"P7 *  * -UM *  *  *  *  *  *\n"
+"P8 *  *  *  *  *  *  *  *  * \n"
+"P9 * +OU * -GI *  *  *  * -NG\n"
+"P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
+"P-00KI00KY00FU00FU\n"
+"P-00AL\n"
+"+\n").getInitialState();
+  PiecePairEval eval(state);
+  std::cerr << "value is " << eval.getVal() << "\n";
 }
 
 void piecePairEvalTest::testLoad()

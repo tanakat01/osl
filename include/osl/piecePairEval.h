@@ -7,6 +7,7 @@
 #include "osl/board.h"
 #include "osl/move.h"
 #include "osl/evalTraits.h"
+#include <limits>
 #include <cassert>
 namespace osl
 {
@@ -214,6 +215,22 @@ namespace osl
       const unsigned int indexRevived = PiecePairEvalTable::indexOf(alt(player), to, capturePtype);
       adjustPairs(indexOld, indexDiscarded, indexNew, indexRevived);
     }
+
+  private:
+    static int minusInfty(Int2Type<BLACK>)
+    {
+      return std::numeric_limits<int>::min();
+    }
+    static int minusInfty(Int2Type<WHITE>)
+    {
+      return std::numeric_limits<int>::max();
+    }
+  public:
+    template <Player P>
+    static int minusInfty()
+    {
+      return minusInfty(Int2Type<P>());
+    }
   };
 
   // あとで tcc に分離
@@ -247,7 +264,7 @@ namespace osl
     if (state.template kingCanBeCaptured<P>()) 
     {
       // 動いた結果王が取られたら負け
-      val = EvalTraits<P>::minusInfty+EvalTraits<P>::delta*2;
+      val = minusInfty<P>()+EvalTraits<P>::delta*2;
       goto undo_and_return_val;
     }
     else

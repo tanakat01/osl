@@ -14,12 +14,6 @@ osl::PiecePairEvalTable::PiecePairEvalTable()
   std::fill(values, values+maxPairIndex, 0);
 }
 
-#if 0
-osl::PiecePairEvalTable::PiecePairEvalTable(const char *filename)
-{
-}
-#endif
-
 osl::PiecePairEvalTable::~PiecePairEvalTable()
 {
 }
@@ -37,15 +31,33 @@ void osl::PiecePairEvalTable::writeInTextFile(const char *filename) const
 
 void osl::PiecePairEvalTable::loadFromTextFile(const char *filename) const
 {
+  int absMax = 0;
+  double average = 0;
   std::ifstream is(filename);
   for (unsigned int i=0; i<maxPairIndex; ++i)
   {
     is >> values[i];
+
+    // スケーリングのための統計情報 avarage は必要ないが参考に
+    const int absVal = abs(values[i]);
+    if (absMax < absVal)
+      absMax = absVal;
+    const double diff = values[i] - average;
+    average += diff/(i+1);
   }
   if (! is)
   {
     std::cerr << "PiecePairEvalTable read error\n";
     abort();
+  }
+  std::cerr << "PiecePairEvalTable loaded  " << filename << "\n";
+  std::cerr << "absolute max " << absMax << "\n";
+  std::cerr << "     average " << average << "\n";
+  for (unsigned int i=0; i<maxPairIndex; ++i)
+  {
+    values[i] /= 10; // log でも取る? static_cast<int>(values[i]*EvalTraits<WHITE>::minusInfty/absMax);
+    if (values[i] % 2)
+      values[i] += 1;
   }
 }
 
