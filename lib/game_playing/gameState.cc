@@ -6,6 +6,7 @@
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/apply_move/doUndoMoveStack.h"
+#include "osl/hash/hashKeyStack.h"
 #include "osl/container/moveStack.h"
 #include "osl/repetitionCounter.h"
 #include "osl/sennichite.h"
@@ -16,11 +17,13 @@ struct osl::game_playing::GameState::State
   HashEffectState state;
   RepetitionCounter counter;
   lock_stack_t move_stack;
-  std::stack<HashKey> hash_stack;
+  HashKeyStack hash_history;
   MoveStack move_history;
   
-  State(const SimpleState& initial_state) : state(initial_state)
+  State(const SimpleState& initial_state) 
+    : state(initial_state), counter(state.getHash())
   {
+    hash_history.push(state.getHash());
   }
 };
 
@@ -39,11 +42,11 @@ const osl::Sennichite osl::game_playing::
 GameState::pushMove(Move m)
 {
   stack->move_history.push(m);
-  stack->hash_stack.push(stack->state.getHash());
   const Sennichite result
     = stack->counter.isSennichite(stack->state, m);
   stack->counter.push(stack->state, m);
   stack->move_stack.push(stack->state, m);
+  stack->hash_history.push(stack->state.getHash());
   return result;
 }
 
@@ -72,9 +75,9 @@ void osl::game_playing::
 GameState::popMove()
 {
   stack->move_history.pop();
-  stack->hash_stack.pop();
   stack->counter.pop(stack->state.getTurn(), stack->state.getHash());
   stack->move_stack.pop();
+  stack->hash_history.pop();
 }
 
 const osl::HashEffectState& osl::game_playing::
@@ -93,6 +96,18 @@ const osl::MoveStack& osl::game_playing::
 GameState::moveHistory() const 
 { 
   return stack->move_history;
+}
+
+const osl::hash::HashKeyStack& osl::game_playing::
+GameState::hashHistory() const
+{
+  return stack->hash_history;
+}
+
+const osl::RepetitionCounter& osl::game_playing::
+GameState::counter() const
+{
+  return stack->counter;
 }
 
 /* ------------------------------------------------------------------------- */

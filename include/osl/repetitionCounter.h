@@ -40,12 +40,10 @@ namespace osl
     void push(const HashEffectState& state, Move move);
     void pop(Player last_turn, HashKey last_key);
     const Sennichite isSennichite(const HashEffectState& state, Move move) const;
-    /**
-     * このまま同形を繰り返したらどの結果になるかを返す
-     */
-    const Sennichite isAlmostSennichite(const HashKey& key) const
+
+    const Sennichite isAlmostSennichiteUnsafe(const HashKey& key,
+					      int first_move) const
     {
-      const int first_move = getFirstMove(key);
       assert(first_move >= 0);
       const int duration = (order - first_move) / 2;
       if (black_continuous_check.back() >= duration)
@@ -53,6 +51,16 @@ namespace osl
       if (white_continuous_check.back() >= duration)
 	return Sennichite::WHITE_LOSE();
       return Sennichite::DRAW();
+    }    
+    /**
+     * このまま同形を繰り返したらどの結果になるかを返す
+     */
+    const Sennichite isAlmostSennichite(const HashKey& key) const
+    {
+      const int first_move = getFirstMove(key);
+      if (first_move < 0)
+	return Sennichite::NORMAL();
+      return isAlmostSennichiteUnsafe(key, first_move);
     }    
     unsigned int countRepetition(const HashKey&) const;
     const list_t getRepetitions(const HashKey&) const;

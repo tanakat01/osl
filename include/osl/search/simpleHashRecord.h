@@ -4,6 +4,7 @@
 #define _SEARCH_SIMPLEHASHRECORD_H
 
 #include "osl/search/quiescenceRecord.h"
+#include "osl/search/searchTable.h"
 #include "osl/container/moveLogProbSet.h"
 #include "osl/eval/evalTraits.h"
 #include "osl/category/categoryFlags.h"
@@ -90,6 +91,20 @@ namespace osl
 	val = upperBound;
 	return true;
       }
+
+      /**
+       * 値を書き込む. 詰将棋や千日手対策を想定．
+       */
+      void setAbsoluteValue(Move best_move, int value)
+      {
+	const int limit = SearchTable::CheckmateSpecialDepth;
+	lowerLimit = limit;
+	lowerBound = value;
+	upperLimit = limit;
+	upperBound = value;
+	bestMove = MoveLogProb(best_move, value);
+      }
+
       /**
        * lowerBound の設定
        * 

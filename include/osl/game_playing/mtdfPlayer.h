@@ -8,7 +8,6 @@ namespace osl
 {
   namespace game_playing
   {
-
     /**
      * PlainMtdfPlayer と PairMtdfPlayer の共通部分
      */
@@ -33,6 +32,7 @@ namespace osl
 
       void pushMove(Move m);
       void popMove();
+
     protected:
       template <class Searcher>
       const Move search(const GameState&, Searcher&, int);

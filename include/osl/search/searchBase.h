@@ -102,9 +102,8 @@ namespace osl
 	const int limit = SearchTable::CheckmateSpecialDepth;
 	const MoveLogProb bestMove(move, 100);
 	recorder.tableStoreLowerBound(P, bestMove, val, limit);
-	record->setLowerBound(P, limit, bestMove, val);
 	recorder.tableStoreUpperBound(P, bestMove, val, limit);
-	record->setUpperBound(P, limit, bestMove, val);
+	record->setAbsoluteValue(bestMove.getMove(), val);
       }
     public:
       /** µÍ¾­´ý¤Î¸«¤Ä¤±¤¿¾¡ */

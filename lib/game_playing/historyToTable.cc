@@ -1,0 +1,93 @@
+/* historyToTable.cc
+ */
+#include "osl/game_playing/historyToTable.h"
+#include "osl/game_playing/gameState.h"
+#include "osl/hash/hashKeyStack.h"
+#include "osl/repetitionCounter.h"
+#include "osl/search/simpleHashTable.h"
+#include "osl/search/simpleHashRecord.h"
+
+const int osl::game_playing::HistoryToTable::LIMIT
+= osl::search::SearchTable::CheckmateSpecialDepth;
+
+void osl::game_playing::
+HistoryToTable::adjustDominance(const HashKey& key, 
+				search::SimpleHashTable& table,
+				int black_win, int white_win)
+{
+  const PieceStand black_stand = key.getPieceStand();
+  for (size_t i=0; i<PieceStand::order.capacity(); ++i)
+  {
+    const Ptype ptype = PieceStand::order[i];
+    if (black_stand.get(ptype))
+    {
+      // white win dominance
+      PieceStand new_stand = black_stand;
+      new_stand.sub(ptype);
+      HashKey new_key = key;
+      new_key.setPieceStand(new_stand);
+      SimpleHashRecord *record = table.allocate(new_key, LIMIT);
+      record->setAbsoluteValue(Move::PASS(), white_win);
+    }
+    if (black_stand.canAdd(ptype))
+    {
+      // black win dominance
+      // 加える持駒があるかどうかのチェックは本当は盤面を見る必要がある
+      PieceStand new_stand = black_stand;
+      new_stand.add(ptype);
+      HashKey new_key = key;
+      new_key.setPieceStand(new_stand);
+      SimpleHashRecord *record = table.allocate(new_key, LIMIT);
+      record->setAbsoluteValue(Move::PASS(), black_win);
+    }
+  }
+}
+
+void osl::game_playing::
+HistoryToTable::adjustTable(const GameState& state, SimpleHashTable& table,
+			    int black_win, int draw, int white_win)
+{
+  const RepetitionCounter& counter = state.counter();
+  // 優越関係より千日手が優先
+  // 千日手は新しい局面優先
+  HashKeyStack history = state.hashHistory(); // copy
+  HashKeyStack reverse_history;
+  while (! history.empty())
+  {
+    const HashKey key = history.top();
+    history.pop();
+
+    if (key != state.state().getHash())
+      reverse_history.push(key);
+
+    // set dominance
+    adjustDominance(key, table, black_win, white_win);
+  }
+
+  while (! reverse_history.empty())
+  {
+    // set repetition
+    const HashKey key = reverse_history.top();
+    reverse_history.pop();
+
+    SimpleHashRecord *record = table.allocate(key, LIMIT);
+    Sennichite result = counter.isAlmostSennichite(key);
+    if (result.isDraw())
+    {
+      record->setAbsoluteValue(Move::PASS(), draw);
+    }
+    else
+    {
+      assert(result.hasWinner());
+      record->setAbsoluteValue(Move::PASS(), 
+			       ((result.winner() == BLACK) 
+				? black_win : white_win));
+    }
+  }
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
