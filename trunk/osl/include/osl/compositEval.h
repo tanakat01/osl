@@ -27,12 +27,21 @@ namespace osl
 
     int getVal() const{ return composeValue(ev.getVal(), pairEv.getVal()); }
     /**
-     * SOMA は pieceEval に任せる方針 (実現確率が pieceEval 差分に依存しているため)
+     * SOMA は pieceEval に任せる方針
      */
     template<class State,Player P>
     int computeValWithMove(State& state,Move move) const
     {
-      return composeValue(ev.computeValWithMove<State,P>(state,move), pairEv.getVal());
+      // TODO: 2ヶ所でdoUndoMove するのは本当は無駄
+      return composeValue(ev.computeValWithMove<State,P>(state,move), 
+			  pairEv.computeValWithMove<State,P>(state,move));
+    }
+    /** 実現確率探索用 */
+    template<class State,Player P>
+    int computeDiffAfterMove(State& state,Move move) const
+    {
+      // pieceEval に任せる
+      return ev.computeDiffAfterMove<State,P>(state,move);
     }
 
     template<class State> 

@@ -177,6 +177,13 @@ namespace osl
     template<class State,Player P>
     int computeValWithMove(State& state,Move move) const;
 
+    /** 実現確率探索用 */
+    template<class State,Player P>
+    int computeDiffAfterMove(State& state,Move move) const
+    {
+      return computeValWithMove<State,P>(state,move) - getVal();
+    }
+
     void addVal(int d) { val+=d; }
     // 駒の増減はなし
     // しかし，promote時は有効
