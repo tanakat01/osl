@@ -8,9 +8,11 @@
 class piecePairEvalTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE( piecePairEvalTest );
   CPPUNIT_TEST(testIndex);
+  CPPUNIT_TEST(testLoad);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testIndex();
+  void testLoad();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(piecePairEvalTest);
@@ -21,6 +23,12 @@ void testPieces(Piece p1, Piece p2)
 {
   CPPUNIT_ASSERT(PiecePairEvalTable::indexOf(p1, p2) < PiecePairEvalTable::maxPairIndex);
   CPPUNIT_ASSERT(PiecePairEvalTable::indexOf(p2, p1) < PiecePairEvalTable::maxPairIndex);
+}
+
+void piecePairEvalTest::testLoad()
+{
+  const char *filename = "../nodist/data/01.pair";
+  piecePairEvalTable.loadFromTextFile(filename);
 }
 
 void piecePairEvalTest::testIndex()

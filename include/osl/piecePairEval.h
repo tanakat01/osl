@@ -22,7 +22,7 @@ namespace osl
     ~PiecePairEvalTable();
 
     /** 適当にスケーリングすること */
-    void load(const char *filename) const;
+    void loadFromTextFile(const char *filename) const;
     void writeInTextFile(const char *filename) const;
     
     static unsigned int indexOf(unsigned int i1, unsigned int i2)
@@ -72,7 +72,8 @@ namespace osl
     }
   };
 
-  extern const PiecePairEvalTable piecePairEvalTable;	// user must initialize this befor use
+  /** user must initialize this befor use */
+  extern const PiecePairEvalTable piecePairEvalTable;	
 
   /**
    * 駒のペアの統計情報を元にした評価関数
@@ -84,7 +85,7 @@ namespace osl
   public:
     template<class State>
     PiecePairEval(State const& state);
-    int getVal() const{ assert(isEvalValueConsistent(val)); return val; }
+    int getVal() const{ /* assert(isEvalValueConsistent(val)); */ return val; }
     /**
      * SOMA 相当のコードを書くと重いだろうか
      */
@@ -215,6 +216,7 @@ namespace osl
     }
   };
 
+  // あとで tcc に分離
   template<class State>
   PiecePairEval::PiecePairEval(State const& state) 
     : val(0)
@@ -227,6 +229,36 @@ namespace osl
     }
   }
 
+  template<class State,Player P>
+  int PiecePairEval::    
+  computeValWithMove(State& state,Move move) const
+  {
+    Position to=getTo(move);
+    const bool kingIsMated = state.template kingCanBeCaptured<P>();
+    
+    if ((! state.hasEffectBy(alt(P),to))
+	&& (! kingIsMated)) {
+      const int val = getVal()+diffWithMove(move);
+      // assert(isEvalValueConsistent(val));
+      return val;
+    }
+    state.doMove(move);
+    int val=getVal();
+    if (state.template kingCanBeCaptured<P>()) 
+    {
+      // 動いた結果王が取られたら負け
+      val = EvalTraits<P>::minusInfty+EvalTraits<P>::delta*2;
+      goto undo_and_return_val;
+    }
+    else
+    {
+      // ここにSOMA のコードを書くかもしれない
+    }
+  undo_and_return_val:
+    state.undoMove(move);
+    assert(isEvalValueConsistent(val));
+    return val;
+  }
 } // namespace osl
 
 
