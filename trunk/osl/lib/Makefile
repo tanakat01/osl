@@ -49,9 +49,9 @@ OBJS = ptype.o position.o player.o board.o bitXmask.o piece.o state.o record.o c
 	generateAllMoves.o generateAddEffectMoves.o effect.o effectPass.o numBitmapEffect.o \
 	rotBitmapEffect.o xmmEffect.o hash.o trail.o openingBook.o pieceEval.o progress.o \
 	moveLogProb.o mtdfRecorder.o bitSimpleState.o evalHashEffectState.o \
-	simpleHashTable.o kisen.o fullWidth.o piecePairEval.o \
+	simpleHashTable.o kisen.o fullWidth.o  \
 	captureCheckMoveGen.o hashEffectState.o pairEvalHashEffectState.o moveLogProbVector.o
-
+#piecePairEval.o
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
 # by kaneko@graco.c.u-tokyo.ac.jp
