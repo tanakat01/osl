@@ -7,6 +7,8 @@
 #include "osl/checkmate/checkMateRecorder.h"
 #include "osl/checkmate/checkHashTable.h"
 #include "osl/checkmate/checkMoveGenerator.h"
+#include "osl/checkmate/libertyEstimator.h"
+#include "osl/checkmate/pieceCost.h"
 #include "osl/move_generator/addEffect.h"
 #include "osl/move_action/store.h"
 #include "osl/moveVector.h"
@@ -49,7 +51,7 @@
 /**
  * 内部ノードの再展開抑制のための大きめの閾値 (Kishimoto2003?)
  */
-// #define CHECK_EXTRA_LIMIT
+#define CHECK_EXTRA_LIMIT
 
 namespace osl
 {
@@ -104,39 +106,6 @@ namespace osl
     };
 
 
-    template <Player P,class State>
-    inline void countIfSafePosition(int& count, const State& state, Position target, Move attack)
-    {
-      if (isEmpty(state.getPieceAt(target))
-	  && (! state.hasEffectBy(P, target))
-	  && (! state.hasEffectFromTo(getPtypeO(attack), getTo(attack), target)))
-	++count;
-    }
-
-    template <Player P,class State>
-    inline void countIfDangerousPosition(int& count, const State& state, 
-					 Position target, Piece captured)
-    {
-      const Piece p = state.getPieceOnBoard(target);
-      const Player defender = PlayerTraits<P>::opponent;
-
-      // 効率化は後回し
-      if (isEmpty(p) || (getOwner(p) == defender))
-      {
-	if (isEmpty(captured))
-	{
-	  if (state.hasEffectBy(alt(defender), target))
-	    ++count;
-	}
-	else
-	{
-	  if (state.hasEffectNotBy(alt(defender), captured, target))
-	    ++count;
-	}
-      }
-    
-    }
-
     unsigned int addWithSaturation(unsigned int limit, 
 				   unsigned int l, unsigned int r)
     {
@@ -145,6 +114,7 @@ namespace osl
       const unsigned int sum = l+r;
       if (limit < sum)
 	return limit;
+      // guard against overflow
       if (sum < l)
 	return limit;
       return sum;
@@ -169,135 +139,6 @@ osl::checkmate::CheckmateSearcher<P,State>::~CheckmateSearcher()
   if (verboseDestructor && totalNodeCount)
     CheckMateRecorder::stat("~CheckmateSearcher", P, table.size(), 
 			    totalNodeCount, totalNodeLimit);
-}
-
-template<osl::Player P,typename State>
-void osl::checkmate::CheckmateSearcher<P,State>::
-estimateDefenseH(Move move, unsigned int& proofNumber, 
-		 unsigned int& disProofNumber) const
-{
-#if 0
-  // 利きのあるマスの個数は王手を防ぐ必要があるだろうという近似
-  // 成績は悪い
-  disProofNumber = std::max(1, dangerousPositionsAfterDefense(move));
-#endif
-  /** captureは価値が高い */
-  if (getCapturePtype(move)!=PTYPE_EMPTY)
-  {
-    proofNumber=2;
-    disProofNumber=1;
-  }
-  else if (getPtype(move)==KING)
-  {
-    proofNumber=1;
-    disProofNumber=1;
-  }
-  else if (! isOffBoard(getFrom(move))
-	   && state->hasEffectNotBy(alt(P),state->getPieceOnBoard(getFrom(move)),
-				    getTo(move)))
-  {
-    proofNumber=2;
-    disProofNumber=1;
-  }
-  else
-  {
-    proofNumber=1;
-    disProofNumber = 2;
-  }
-}
-
-template<osl::Player P,typename State>
-void osl::checkmate::CheckmateSearcher<P,State>::
-computeDefenseCost(Move move, int& proof, int& disProof) const
-{
-  proof = 0;
-  disProof = 0;
-  const Position to=getTo(move);
-  const Ptype capturePtype = getCapturePtype(move);
-
-  static const signed char captureCost[PTYPE_MAX+1] = 
-    { 0, 0,			// empty, edge
-      0, -2, -2, -2,		// ppawn - psilver
-      -3, -3,			// pbishop, prook
-      0, -2, 			// king, gold
-      0, -1, -1, -2,
-      -2, -2,
-    };
-  // ただでとれる駒は先にとる
-  if (! state->hasEffectBy(P,to))
-  {
-    disProof += captureCost[capturePtype];
-  }
-}
-
-template<osl::Player P,typename State>
-void osl::checkmate::CheckmateSearcher<P,State>::
-estimateAttackH(Move move, unsigned int& proofNumber, unsigned int& disProofNumber) const
-{
-  proofNumber = std::max(safePositionsAfterAttack(move),1);
-
-  /** 取られない or 効きがある場合は先にやってみる */
-  Position from=getFrom(move);
-  Position to=getTo(move);
-  if (!state->hasEffectBy(alt(P),to)
-      || (isOffBoard(from) && state->hasEffectBy(P,to))
-      || (!isOffBoard(from) && state->hasEffectNotBy(P,state->getPieceOnBoard(from),to)))
-  {
-    disProofNumber=2;
-  }
-  /** 駒を取る */
-  else if (getCapturePtype(move)!=PTYPE_EMPTY)
-  {
-    Ptype capturePtype=unpromote(getCapturePtype(move));
-    if ((capturePtype == SILVER)
-	|| (capturePtype == GOLD))
-    {
-      disProofNumber=2;
-    }
-    else
-    {
-      proofNumber+=1;
-      disProofNumber=1;
-    }
-  }
-  else
-  {
-    proofNumber+=1;
-    disProofNumber=1;
-  }
-}
-
-template<osl::Player P,typename State>
-void osl::checkmate::CheckmateSearcher<P,State>::
-computeAttackCost(Move move, int& proof, int& disProof) const
-{
-  proof = 0;
-  disProof = 0;
-  static const signed char sacrificeCost[PTYPE_MAX+1] = 
-    { 0, 0,			// empty, edge
-      0, 1, 1, 1,		// ppawn - psilver
-      2, 2,			// pbishop, prook
-      0, 2, 			// king, gold
-      0, 1, 1, 1,
-      2, 1,
-    };
-  const Position from=getFrom(move);
-  const Position to=getTo(move);
-  const Ptype capturePtype = getCapturePtype(move);
-  // 駒取り以外で，ただでとられる駒は後回し
-  // おそらく歩頭桂や送り金など良くでる手筋をセットにするとなお良い
-  if ((capturePtype == PTYPE_EMPTY)
-      && state->hasEffectBy(alt(P),to))
-  {
-    if ((isOffBoard(from)
-	 && (! state->hasEffectBy(P,to)))
-	|| (!isOffBoard(from)
-	    && (! state->hasEffectNotBy(P,state->getPieceOnBoard(from),to))))
-    {
-      const Ptype ptype = getPtype(move);
-      proof = sacrificeCost[ptype];
-    }
-  }
 }
 
 // proof number が同じならdisproof number が小さい方を選ぶ
@@ -366,7 +207,8 @@ selectBestAttackMove(CheckHashRecord *record,
     else
     {
       // childRecord が登録されていなかった場合
-      estimateAttackH(move, childProof,childDisProof);
+      LibertyEstimator::attackH(P, *state, move, 
+				childProof, childDisProof);
     }
     assert(childProof != 0);
     if (childDisProof != 0)
@@ -395,7 +237,7 @@ selectBestAttackMove(CheckHashRecord *record,
     else
       currentDisProofNumber+=childDisProof;
   }
-  // いい加減な平均
+  // (分母が)いい加減な平均
   const unsigned int proofAverage = 
     std::max(1u, sumProofs / (record->moves.size()+1));
   return proofAverage;
@@ -686,7 +528,8 @@ selectBestDefenseMove(CheckHashRecord *record,
     }
     else
     {
-      estimateDefenseH(p->move, childProof,childDisProof);
+      LibertyEstimator::defenseH(P, *state, p->move, 
+				 childProof, childDisProof);
     }
       
     if (childDisProof==0)
@@ -750,12 +593,13 @@ setUpDefenseNode(unsigned int proofLimit, unsigned int disProofLimit,
 					     ? record->parent->bestMove->move
 					     : MOVE_INVALID));
 #ifdef ENABLE_DEFENSE_COST
+    // CheckMoveGenerator に移動? simulation では無駄だが．．
     int minCost = BigProofNumber;
     for (CheckMoveList::iterator p=record->moves.begin();
 	 p!=record->moves.end(); ++p)
     {
       int proof, disProof;
-      computeDefenseCost(p->move, proof, disProof);
+      PieceCost::defenseCost(P, *state, p->move, proof, disProof);
       p->costProof = proof;
       p->costDisProof = disProof;
       minCost = std::min(disProof, minCost);
@@ -1178,7 +1022,7 @@ generateAttackMoves(Position opKingPosition,
 #ifdef ENABLE_ATTACK_COST
       CheckMove& added = noPromotionOut.back();
       int proof, disProof;
-      computeAttackCost(added.move, proof, disProof);
+      PieceCost::attackCost(P, *state, added.move, proof, disProof);
       added.costProof = proof;
       added.costDisProof = disProof;
 #endif
@@ -1193,79 +1037,13 @@ generateAttackMoves(Position opKingPosition,
 #ifdef ENABLE_ATTACK_COST
       CheckMove& added = out.back();
       int proof, disProof;
-      computeAttackCost(added.move, proof, disProof);
+      PieceCost::attackCost(P, *state, added.move, proof, disProof);
       added.costProof = proof;
       added.costDisProof = disProof;
 #endif
     }
   }
   return numMoves;
-}
-
-template<osl::Player P,typename State>
-int osl::checkmate::CheckmateSearcher<P,State>::
-safePositionsAfterAttack(Move attack) const
-{
-  const Player defender = PlayerTraits<P>::opponent;
-  assert(getPlayer(attack) == P);
-  const Position kingPosition = (*state).template getKingPosition<defender>();
-  // 効率化は後回し
-  int result = 0;
-  Position target = kingPosition + DirectionPlayerTraits<UL,defender>::offset;
-  countIfSafePosition<P,State>(result, *state, target, attack);
-  target = kingPosition + DirectionPlayerTraits<U,defender>::offset;
-  countIfSafePosition<P,State>(result, *state, target, attack);
-  target = kingPosition + DirectionPlayerTraits<UR,defender>::offset;
-  countIfSafePosition<P,State>(result, *state, target, attack);
-  target = kingPosition + DirectionPlayerTraits<L,defender>::offset;
-  countIfSafePosition<P,State>(result, *state, target, attack);
-  target = kingPosition + DirectionPlayerTraits<R,defender>::offset;
-  countIfSafePosition<P,State>(result, *state, target, attack);
-  target = kingPosition + DirectionPlayerTraits<DL,defender>::offset;
-  countIfSafePosition<P,State>(result, *state, target, attack);
-  target = kingPosition + DirectionPlayerTraits<D,defender>::offset;
-  countIfSafePosition<P,State>(result, *state, target, attack);
-  target = kingPosition + DirectionPlayerTraits<DR,defender>::offset;
-  countIfSafePosition<P,State>(result, *state, target, attack);
-#if 1
-  // 功罪はあるが，速くなる問題の方が多そう
-  if (state->hasEffectNotBy(defender, state->getPieceOnBoard(kingPosition),
-			    getTo(attack)))
-    ++result;
-#endif
-  return result;
-}
-  
-template<osl::Player P,typename State>
-int osl::checkmate::CheckmateSearcher<P,State>::
-dangerousPositionsAfterDefense(Move defense) const
-{
-  const Player defender = PlayerTraits<P>::opponent;
-  assert(getPlayer(defense) == defender);
-  const Position kingPosition = 
-    (getPtype(defense) == KING)
-    ? getTo(defense)
-    : (*state).template getKingPosition<defender>();
-  // 効率化は後回し
-  const Piece captured = state->getPieceOnBoard(getTo(defense));
-  int result = 0;
-  Position target = kingPosition + DirectionPlayerTraits<UL,defender>::offset;
-  countIfDangerousPosition<P,State>(result, *state, target, captured);
-  target = kingPosition + DirectionPlayerTraits<U,defender>::offset;
-  countIfDangerousPosition<P,State>(result, *state, target, captured);
-  target = kingPosition + DirectionPlayerTraits<UR,defender>::offset;
-  countIfDangerousPosition<P,State>(result, *state, target, captured);
-  target = kingPosition + DirectionPlayerTraits<L,defender>::offset;
-  countIfDangerousPosition<P,State>(result, *state, target, captured);
-  target = kingPosition + DirectionPlayerTraits<R,defender>::offset;
-  countIfDangerousPosition<P,State>(result, *state, target, captured);
-  target = kingPosition + DirectionPlayerTraits<DL,defender>::offset;
-  countIfDangerousPosition<P,State>(result, *state, target, captured);
-  target = kingPosition + DirectionPlayerTraits<D,defender>::offset;
-  countIfDangerousPosition<P,State>(result, *state, target, captured);
-  target = kingPosition + DirectionPlayerTraits<DR,defender>::offset;
-  countIfDangerousPosition<P,State>(result, *state, target, captured);
-  return result;
 }
 
 #endif /* _CHECKMATE_SEARHCER_TCC */

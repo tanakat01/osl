@@ -43,8 +43,9 @@ namespace osl
       bool verboseDestructor;
       void clearNodeCount(){ totalNodeCount+=nodeCount; nodeCount=0; }
     public:
-      /** root からの距離. Child{Attack,Defense}Helper からアクセスできるように
-       とりあえずpublic にする．*/
+      /** 現在探索パスの
+       * root からの距離. Child{Attack,Defense}Helper からアクセスできるように
+       * とりあえずpublic にする．*/
       int distance;
     public:
       explicit CheckmateSearcher(CheckHashTable& t,
@@ -118,15 +119,6 @@ namespace osl
       inline size_t generateAttackMoves(Position opKingPosition, 
 					CheckMoveList& out,
 					CheckMoveList& noPromotionOut) const;
-      /** 攻撃側の move に対する cost を計算する */
-      void computeAttackCost(Move move, int& proof, int& disproof) const;
-      /** 防御側の move に対する cost を計算する */
-      inline void computeDefenseCost(Move move, int& proof, int& disproof) const;
-
-      /** 攻撃側の move に対する proofNumber と disProofNumber を予想する */
-      void estimateAttackH(Move move, unsigned int& proofNumber, unsigned int& disProofNumber) const;
-      /** 防御側の move に対する proofNumber と disProofNumber を予想する */
-      inline void estimateDefenseH(Move move, unsigned int& proofNumber, unsigned int& disProofNumber) const;
 
       /**
        * 攻撃側の moves を一通り眺め，各種(dis)proof number を集計し，最善の手を bestChild に保存する.
@@ -153,11 +145,6 @@ namespace osl
 				 unsigned int& currentBestProofNumber,
 				 CheckMoveList::iterator& bestChild);
 
-    public:
-      /** @return move 後の玉のまわりの利きのないマス(の予想) */
-      int safePositionsAfterAttack(Move attack) const;
-      /** @return move 後の玉のまわりの利きのあるマス(の予想) */
-      inline int dangerousPositionsAfterDefense(Move defense) const;
     };
   } // namespace checkmate
   using checkmate::CheckmateSearcher;
