@@ -163,7 +163,7 @@ namespace osl
 	    const ProofDisProof& pdp = p->record->proofDisProof;
 	    if ((pdp != NoCheckMate)
 		&& (pdp != PawnCheckMate)
-		&& (! (guide->proofDisProof == PawnCheckMate
+		&& (! (guide->bestResultInSolved == PawnCheckMate
 		       && (pdp == NoEscape)))
 		&& (! p->isLoopDetection(path)))
 	    {
