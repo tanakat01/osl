@@ -23,7 +23,7 @@ namespace osl
 				  PtypeO ptypeo, Position from, 
 				  Position target, Direction d)
       {
-	target += directionTable.getOffsetForBlack(DR); // 8 近傍全て試すなら手番による符合変換は不要
+	target += directionTable.getOffsetForBlack(d); // 8 近傍全て試すなら手番による符合変換は不要
 	return isOnBoard(target)
 	  && env.state->hasEffectFromTo(ptypeo, from, target);
       }
@@ -54,6 +54,41 @@ namespace osl
       }
     };
 
+    /**
+     * と金のおそはや
+     */
+    struct SlowPPawn
+    {
+      static const ProbabilityType probType = FIXED;
+      static int fixedProb() { return 900; } // いくつか分からないが PtypePosition に任せると 2000 になるので
+      static const char *getName() { return "SlowPPawn"; }
+
+      static bool isInCategory(const CategoryEnv& env, Move move)
+      {
+	if (getCapturePtype(move) != PTYPE_EMPTY)
+	  return false;
+	if (getPtype(move) != PPAWN) // PLANCE, PKNIGHT?
+	  return false;
+	const Position from = getFrom(move);
+	const Position to = getTo(move);
+	const Position opKingPosition =
+	  env.state->getKingPosition(alt(env.state->getTurn()));
+	return approaching(from, to, opKingPosition);
+      }
+      /** 相手玉に近付いているかどうか */
+      static bool approaching(Position from, Position to, Position target)
+      {
+	// FIXME: sloow
+	int fromX = getX(from);
+	int fromY = getY(from);
+	int toX = getX(to);
+	int toY = getY(to);
+	int targetX = getX(target);
+	int targetY = getY(target);
+	return (abs(toX-targetX) < abs(fromX-targetX))
+	  || (abs(toY-targetY) < abs(fromY-targetY));
+      }
+    };
   } // namespace category
 } // namespace osl
 
