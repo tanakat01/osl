@@ -48,6 +48,7 @@ namespace osl{
       static const bool canPromoteTo=true;
       static const Direction altDir=DR;
       static const Direction longDir=LONG_UL;
+      static const Direction primDir=UL;
     };
   
   template<>
@@ -56,6 +57,7 @@ namespace osl{
       static const bool canPromoteTo=true;
       static const Direction altDir=D;
       static const Direction longDir=LONG_U;
+      static const Direction primDir=U;
     };
   
   template<>
@@ -64,6 +66,7 @@ namespace osl{
       static const bool canPromoteTo=true;
       static const Direction altDir=DL;
       static const Direction longDir=LONG_UR;
+      static const Direction primDir=UR;
     };
   template<>
     struct DirectionTraitsGen<L>{
@@ -71,6 +74,7 @@ namespace osl{
       static const bool canPromoteTo=false;
       static const Direction altDir=R;
       static const Direction longDir=LONG_L;
+      static const Direction primDir=L;
     };
   template<>
     struct DirectionTraitsGen<R>{
@@ -78,6 +82,7 @@ namespace osl{
       static const bool canPromoteTo=false;
       static const Direction altDir=L;
       static const Direction longDir=LONG_R;
+      static const Direction primDir=L;
     };
   template<>
     struct DirectionTraitsGen<DL>{
@@ -85,6 +90,7 @@ namespace osl{
       static const bool canPromoteTo=false;
       static const Direction altDir=UR;
       static const Direction longDir=LONG_DL;
+      static const Direction primDir=UR;
     };
   template<>
     struct DirectionTraitsGen<D>{
@@ -92,6 +98,7 @@ namespace osl{
       static const bool canPromoteTo=false;
       static const Direction altDir=U;
       static const Direction longDir=LONG_D;
+      static const Direction primDir=U;
     };
   template<>
     struct DirectionTraitsGen<DR>{
@@ -99,6 +106,7 @@ namespace osl{
       static const bool canPromoteTo=false;
       static const Direction altDir=UL;
       static const Direction longDir=LONG_DR;
+      static const Direction primDir=UL;
     };
   template<>
     struct DirectionTraitsGen<UUL>{
@@ -107,6 +115,7 @@ namespace osl{
       // no meaning
       static const Direction altDir=UUL;
       static const Direction longDir=UUL;
+      static const Direction primDir=UUL;
     };
   template<>
     struct DirectionTraitsGen<UUR>{
@@ -115,6 +124,7 @@ namespace osl{
       // no meaning
       static const Direction altDir=UUR;
       static const Direction longDir=UUR;
+      static const Direction primDir=UUR;
     };
   
   template<>
@@ -123,6 +133,7 @@ namespace osl{
       static const bool canPromoteTo=true;
       static const Direction altDir=LONG_DR;
       static const Direction longDir=LONG_UL;
+      static const Direction primDir=UL;
     };
   
   template<>
@@ -131,6 +142,7 @@ namespace osl{
       static const bool canPromoteTo=true;
       static const Direction altDir=LONG_D;
       static const Direction longDir=LONG_U;
+      static const Direction primDir=U;
     };
   
   template<>
@@ -139,6 +151,7 @@ namespace osl{
       static const bool canPromoteTo=true;
       static const Direction altDir=LONG_DL;
       static const Direction longDir=LONG_UR;
+      static const Direction primDir=UR;
     };
   template<>
     struct DirectionTraitsGen<LONG_L>{
@@ -146,6 +159,7 @@ namespace osl{
       static const bool canPromoteTo=false;
       static const Direction altDir=LONG_R;
       static const Direction longDir=LONG_L;
+      static const Direction primDir=L;
     };
   template<>
     struct DirectionTraitsGen<LONG_R>{
@@ -153,6 +167,7 @@ namespace osl{
       static const bool canPromoteTo=false;
       static const Direction altDir=LONG_L;
       static const Direction longDir=LONG_R;
+      static const Direction primDir=L;
     };
   template<>
     struct DirectionTraitsGen<LONG_DL>{
@@ -160,6 +175,7 @@ namespace osl{
       static const bool canPromoteTo=false;
       static const Direction altDir=LONG_UR;
       static const Direction longDir=LONG_DL;
+      static const Direction primDir=UR;
     };
   template<>
     struct DirectionTraitsGen<LONG_D>{
@@ -167,6 +183,7 @@ namespace osl{
       static const bool canPromoteTo=false;
       static const Direction altDir=LONG_U;
       static const Direction longDir=LONG_D;
+      static const Direction primDir=U;
     };
   template<>
     struct DirectionTraitsGen<LONG_DR>{
@@ -174,6 +191,7 @@ namespace osl{
       static const bool canPromoteTo=false;
       static const Direction altDir=LONG_UL;
       static const Direction longDir=LONG_DR;
+      static const Direction primDir=UL;
     };
   template<Direction Dir>
     struct DirectionTraits{
