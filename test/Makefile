@@ -64,8 +64,9 @@ SEARCH_OBJS = mtdfTest.o \
 # mtdfCaptureCheckTest.o mtdfCaptureCheckTableTest.o 
 CHECKMATE_OBJS = dualCheckMateSearcherTest.o proofDisProofTest.o \
 	checkHashRecordTest.o oracleProverTest.o arrayCheckHashTableTest.o \
+	dominanceTable.t.o \
 	checkmateSearcherTest.o checkmateSearcherArrayTable.t.o \
-	checkmateSearcherPlain.t.o
+	checkmateSearcherPlain.t.o checkmateSearcherDominanceTable.t.o
 # hashBoardEffectCheckmate.t.o
 CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
 	standardMoveGenerator.t.o
