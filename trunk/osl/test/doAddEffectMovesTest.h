@@ -13,6 +13,8 @@ using namespace osl;
 class doAddEffectMovesTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE( doAddEffectMovesTest );
   CPPUNIT_TEST( testPut );
+  CPPUNIT_TEST( testMove );
+  CPPUNIT_TEST( testOpen );
   CPPUNIT_TEST( testMoveMember );
   CPPUNIT_TEST_SUITE_END();
 private:
@@ -20,6 +22,8 @@ private:
 public:
   void setUp();
   void testPut();
+  void testMove();
+  void testOpen();
   void testMoveMember();
 };
 

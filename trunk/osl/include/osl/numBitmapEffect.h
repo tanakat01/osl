@@ -369,7 +369,7 @@ namespace osl {
       PtypeO ptypeO=getPtypeO(p);
       effects.xorEffect(ptypeO,to,num);
       effects.setEffectPass(to,EFFECT_PASS_EMPTY);
-      int numIndex=num>>5;
+      int numIndex=numToIndex(num);
       int numLow=num&31;
       
       getOffBoardMaskRef(playerToIndex(getTurn())).xorMask(numIndex,1<<numLow);
@@ -456,6 +456,10 @@ namespace osl {
       mask0&=effect.getMask(0);
       mask1&=effect.getMask(1);
       return (mask0|mask1)!=0;
+    }
+    template<Player P,Ptype Type,typename Action>
+    void forEachEffect(Position pos){
+      
     }
   };
 
@@ -779,7 +783,7 @@ namespace osl {
       Piece p=getPieceAt(to);
       int num=getNum(p);
       PtypeO ptypeO=getPtypeO(p);
-      int numIndex=num>>5;
+      int numIndex=numToIndex(num);
       int numLow=num&31;
       
       getOffBoardMaskRef(playerToIndex(getTurn())).xorMask(numIndex,1<<numLow);

@@ -151,28 +151,28 @@ class PieceMask{
     clearAll();
   }
   inline bool isSet(int num) const{
-    return (mask[(num>>5)]&(1<<(num&31)))!=0;
+    return (mask[numToIndex(num)]&numToMask(num))!=0;
   }
   inline void setNum(int num){
-    mask[(num>>5)]|=(1<<(num&31));
+    mask[numToIndex(num)]|=numToMask(num);
   }
   inline void setNum0(int num){
     mask[0]|=(1<<num);
   }
   inline void setNum1(int num){
-    mask[1]|=(1<<(num&31));
+    mask[1]|=numToMask(num);
   }
   inline void xorNum(int num){
-    mask[(num>>5)]^=(1<<(num&31));
+    mask[numToIndex(num)]^=numToMask(num);
   }
   inline void xorNum0(int num){
     mask[0]^=(1<<num);
   }
   inline void xorNum1(int num){
-    mask[1]^=(1<<(num&31));
+    mask[1]^=numToMask(num);
   }
   inline void clearNum(int num){
-    mask[(num>>5)]&= ~(1<<(num&31));
+    mask[numToIndex(num)]&= ~numToMask(num);
   }
   inline void xorMask(int numIndex,int numMask){
     mask[numIndex]^= numMask;
