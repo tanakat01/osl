@@ -113,6 +113,7 @@ namespace osl
 	hashGenTable.addHashKey(v,getPosition(p),getPtypeO(p));
       }
     }
+    v.v[0]^=static_cast<unsigned int>(state.getTurn());
     return v;
   }
 } // namespace osl
