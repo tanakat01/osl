@@ -55,10 +55,10 @@ namespace osl
     {
       pushMove(m);
     }
-    Player getTurn() const { return (path % 2) ? WHITE : BLACK; }
+    Player turn() const { return (path % 2) ? WHITE : BLACK; }
     void pushMove(Move m)
     {
-      assert(m.player() == getTurn());
+      assert(m.player() == turn());
       path += Path_Encoding_Table.get(depth, m);
       ++depth;
     }
@@ -66,7 +66,7 @@ namespace osl
     {
       --depth;
       path -= Path_Encoding_Table.get(depth, m);
-      assert(m.player() == getTurn());
+      assert(m.player() == turn());
     }
     unsigned long long getPath() const { return path; }
     int getDepth() const { return depth; }
