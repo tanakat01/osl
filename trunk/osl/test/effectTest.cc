@@ -187,8 +187,8 @@ static void testFile(const std::string& fileName){
 	CPPUNIT_ASSERT(reState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << dummy(state) << reState << pos << "," << move << "," << WHITE <<std::endl,0));
 	CPPUNIT_ASSERT(eState.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << eState << pos << "," << move << "," << BLACK << std::endl,0));
 	CPPUNIT_ASSERT(eState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << eState << pos << "," << move << "," << WHITE <<std::endl,0));
-	CPPUNIT_ASSERT(nState.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << eState << pos << "," << move << "," << BLACK << std::endl,0));
-	CPPUNIT_ASSERT(nState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << eState << pos << "," << move << "," << WHITE <<std::endl,0));
+	CPPUNIT_ASSERT(nState.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << nState << pos << "," << move << "," << BLACK << std::endl,0));
+	CPPUNIT_ASSERT(nState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << nState << pos << "," << move << "," << WHITE <<std::endl,0));
 	CPPUNIT_ASSERT(rState.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << rState << pos << "," << move << "," << BLACK <<std::endl,0));
 	CPPUNIT_ASSERT(rState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << rState << pos << "," << move << "," << WHITE <<std::endl,0));
 	//	CPPUNIT_ASSERT(rState1.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << rState1 << pos << "," << move << "," << BLACK <<std::endl,0));
@@ -205,7 +205,7 @@ static void testFile(const std::string& fileName){
     eState.undoMove(move);
     CPPUNIT_ASSERT(eState.isConsistent(true));
     nState.undoMove(move);
-    CPPUNIT_ASSERT(nState.isConsistent(true));
+    CPPUNIT_ASSERT(nState.isConsistent(true)||(std::cout << fileName << "," << i << "," << move << std::endl,0));
     rState.undoMove(move);
     //    rState1.undoMove(move);
     CPPUNIT_ASSERT(rState.isConsistent(true) || (std::cout << rState << std::endl, 0));
