@@ -10,11 +10,13 @@ using namespace osl::record::opening;
 
 static int qsearch(osl::state::SimpleState &s, osl::Move lastMove)
 {
-  typedef osl::search::QuiescenceSearch<osl::state::HashEffectState,osl::eval::PieceEval> qsearch_t;
+  typedef osl::search::QuiescenceSearch<osl::eval::PieceEval> qsearch_t;
 
   osl::state::HashEffectState state(s);
   osl::search::SimpleHashTable table(100000, -16, false);
-  qsearch_t qs(state, table);
+  osl::search::SearchStateCore::checkmate_t checkmate_searcher;
+  osl::search::SearchStateCore core(state, checkmate_searcher);
+  qsearch_t qs(core, table);
   osl::eval::PieceEval ev(state);
   return qs.search(state.getTurn(), ev, lastMove);
 }

@@ -100,8 +100,7 @@ int main(int argc, char **argv)
 }
 
 typedef DualCheckmateSearcher<HashEffectState> checkmate_t;
-typedef QuiescenceSearch<HashEffectState,eval::ProgressEval,
-			 checkmate_t> qsearch_t;
+typedef QuiescenceSearch<eval::ProgressEval> qsearch_t;
 typedef qsearch_t::eval_t eval_t;
 
 class Searcher
@@ -445,7 +444,8 @@ public:
   }
   void search(size_t i, Move last_move)
   {
-    qsearch_t searcher(state, table, &checkmate);
+    SearchStateCore core(state, checkmate);
+    qsearch_t searcher(core, table);
     qs = &searcher;
     const Player turn = state.getTurn();
     const int pawn_value
