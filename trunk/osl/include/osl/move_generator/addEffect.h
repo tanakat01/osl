@@ -14,7 +14,7 @@ namespace osl
   namespace move_generator
   {
     /**
-     * AddEffect の部品
+     * AddEffect の部品 足の短い駒のケース.
      */
     template<Player P,Ptype T,bool isAttackToKing=false>
     struct AddEffectShort
@@ -34,6 +34,9 @@ namespace osl
       static void generate(const State& state,Position target,Action& action,NearMask nearMask);
     };
     
+    /**
+     * AddEffect の部品 足の長い駒のケース.
+     */
     template<Player P,Ptype T,bool isAttackToKing=false>
     struct AddEffectLong
     {
@@ -50,6 +53,15 @@ namespace osl
      * 利きがないstateで使えるAddEffect.
      * isAttackToKingがtrueの場合はKINGによる王手は自殺手なので生成しない
      * 自分の手が自殺手かどうかのチェックをするか？
+     * アルゴリズム:
+     * \li 最初に利きをつけたいマスの10近傍(8近傍+桂馬)の状態(空白，敵駒)を調べる
+     * \li 40個すべての駒に関して，盤上の自分の駒の場合は
+     *   利きをつけたいマスとの位置の差分(Offset32)を計算し，テーブルを参照する
+     * \li マスの10近傍の状態と比較することにより，その駒を使った利きを付ける手
+     *   が絞られる
+     * 特徴:
+     * \li 平均的には利きのあるstateで使ってもAddEffectWithEffectより速い
+     * \li 相手玉の自由度がほとんどない場合などはAddEffectWithEffectの方が速いこともある．
      */
     template<Player P,bool isAttackToKing=false>
     class AddEffect

@@ -40,6 +40,12 @@ namespace osl
   template <Player P,class State>
   struct ApplyDoUndoDropMove;
 
+    /**
+     * マスごとの利き(MoveSignature)も保持するState.
+     * Stateの更新の際に少しコストは増えるが，高速化が期待できる
+     * 特に1マス1byteで表現できるため複数のマスを一度に操作することが可能
+     * 現在は使われていない
+     */
   template<class State>
   class SignatureEffect: public State{
   public:
@@ -55,7 +61,6 @@ namespace osl
     void setSignature(Position pos,MoveSignature signature){ 
       signatureTable.set(pos,signature);
     }
-
   };
 
   template<Player P,typename BaseState>

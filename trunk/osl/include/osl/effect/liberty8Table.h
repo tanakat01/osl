@@ -13,7 +13,9 @@ namespace osl
   namespace effect
   {
   /**
-   * 黒が攻めていて, 白の玉+ smallOffsetの位置が一番近い
+   * 8近傍のどこに長い利きを持つか.
+   * 最大3近傍に利きを持つ可能性があるが，攻め方に最も近い近傍への
+   * オフセットも返す
    */
   struct LongEffect8
   {
@@ -40,6 +42,12 @@ namespace osl
       mask[index]=static_cast<unsigned char>(val);
     }
   };
+    /**
+     * Liberty8を得るために使うテーブル.
+     * 短い利きに関しては，ptypeと座標の差でテーブルを引けば得られる．
+     * 長い利きはgetLongEffectで得るが，
+     * 飛車に関してはそれに加えてgetLongEffect2も使う.
+     */
   class Liberty8Table{
     CArray<CArray<unsigned char,Offset32::SIZE>,PTYPE_SIZE> shortMask;
     CArray2d<LongEffect8,PTYPE_SIZE,Offset32::SIZE> longEffect;
