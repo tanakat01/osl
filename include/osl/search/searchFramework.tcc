@@ -253,6 +253,12 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
       assert(! base_t::isWinValue(alt(P),maxVal));
       goto register_table;
     }
+#if 0
+    // aprox re-research
+    if (Policy::isBestMoveExtension
+	&& (! base_t::isWinValue(alt(P),maxVal)))
+      return maxVal;
+#endif
   }
 
   // killer move ¤ò»î¤¹
@@ -280,6 +286,12 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
 	  goto register_table;
 	}
       }
+#if 0
+      // aprox re-research
+      if (Policy::isBestMoveExtension
+	  && (! base_t::isWinValue(alt(P),maxVal)))
+	return maxVal;
+#endif
     }
   }
 
