@@ -1,5 +1,5 @@
 #include "osl/record/csaRecord.h"
-#include "osl/record/openingBook.h"
+#include "osl/record/opening/openingBook.h"
 #include "osl/record/compactBoard.h"
 #include "osl/apply_move/applyMove.h"
 
