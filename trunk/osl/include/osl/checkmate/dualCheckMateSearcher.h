@@ -11,7 +11,7 @@
 #include <cassert>
 
 /** ORACLE を最初に試す */
-// #define USE_ORACLE
+#define USE_ORACLE
 
 namespace osl
 {
@@ -53,8 +53,8 @@ namespace osl
 	ProofOracleAttack oracle(oracles.findOracle(state));
 	if (oracle.isValid())
 	{
-	  OracleProver<P,State> prover(table);
-	  if (prover.proofWin(state, oracle, bestMove))
+	  OracleProver<State,CheckHashTable> prover(table);
+	  if (prover.template proofWin<P>(state, oracle, bestMove))
 	  {
 	    ++proofByOracle;
 	    assert(bestMove);
@@ -115,8 +115,8 @@ namespace osl
 	ProofOracleDefense oracle(oracles.findOracle(state));
 	if (oracle.isValid())
 	{
-	  OracleProver<attacker,State> prover(table);
-	  if (prover.proofLose(state, oracle))
+	  OracleProver<State,CheckHashTable> prover(table);
+	  if (prover.template proofLose<attacker>(state, oracle))
 	  {
 	    ++proofByOracle;
 	    return true;

@@ -7,6 +7,7 @@
 #include "osl/checkmate/checkMateRecorder.h"
 #include "osl/checkmate/checkHashTable.h"
 #include "osl/checkmate/checkMoveGenerator.h"
+#include "osl/checkmate/checkTableUtil.h"
 #include "osl/checkmate/libertyEstimator.h"
 #include "osl/checkmate/pieceCost.h"
 #include "osl/move_generator/addEffect.h"
@@ -130,20 +131,6 @@ osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
 template<typename State,class Table,class HEstimator,class CostEstimator>
 inline
 void osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
-allocateRecord(osl::CheckHashRecord*& record, const HashKey& key, CheckHashRecord *parent)
-{
-  check_assert(record == 0);
-  record = table.allocate(key);
-  if (record->needMoveGeneration())
-  {
-    record->parent = parent;
-    record->distance = parent->distance+1;
-  }
-}
-
-template<typename State,class Table,class HEstimator,class CostEstimator>
-inline
-void osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
 allocateAttackMoves(CheckHashRecord *record)
 {
   CheckMoveList& moves = record->moves;
@@ -152,7 +139,8 @@ allocateAttackMoves(CheckHashRecord *record)
     if (p->record)
       continue;
     
-    allocateRecord(p->record, state->getHash().newHashWithMove(p->move), record);
+    CheckTableUtil::allocateRecord
+      (p->record, table, state->getHash().newHashWithMove(p->move), record);
     if ((p->record->parent == record)
 	&& (p->record->proofDisProof == CheckHashRecord::initialProofDisProof()))
     {
@@ -175,7 +163,8 @@ allocateDefenseMoves(CheckHashRecord *record)
     if (p->record)
       continue;
 
-    allocateRecord(p->record, state->getHash().newHashWithMove(p->move), record);
+    CheckTableUtil::allocateRecord
+      (p->record, table, state->getHash().newHashWithMove(p->move), record);
     if ((p->record->parent == record)
 	&& (p->record->proofDisProof == CheckHashRecord::initialProofDisProof()))
     {
@@ -293,8 +282,9 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 	const CheckMoveList::iterator nextMove = record->noPromoteMoves.begin();
 	record->moves.splice(record->moves.begin(), record->noPromoteMoves,
 			     nextMove);
-	allocateRecord(nextMove->record, state->getHash().newHashWithMove(nextMove->move),
-		       record);
+	CheckTableUtil::allocateRecord
+	  (nextMove->record, table,
+	   state->getHash().newHashWithMove(nextMove->move), record);
 	continue;
       }
       else
@@ -471,8 +461,9 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 	const CheckMoveList::iterator nextMove = record->interposeMoves.begin();
 	record->moves.splice(record->moves.begin(), record->interposeMoves,
 			     nextMove);
-	allocateRecord(nextMove->record, state->getHash().newHashWithMove(nextMove->move),
-		       record);
+	CheckTableUtil::allocateRecord
+	  (nextMove->record, table, 
+	   state->getHash().newHashWithMove(nextMove->move), record);
 	continue;
       }
       CheckMateRecorder::setLeaveReason("no unsolved moves");
@@ -564,8 +555,9 @@ hasCheckmateMove(State& s, size_t searchNodeLimit, Move& bestMove, int distance)
   }
   else				// ! record
   {
-    root.distance = distance;
-    allocateRecord(record, state->getHash(), &root);
+    CheckHashRecord *root = table.root();
+    root->distance = distance;
+    CheckTableUtil::allocateRecord(record, table, state->getHash(), root);
   }
   if (totalNodeCount>totalNodeLimit)
     return CheckUnknown;
@@ -627,11 +619,12 @@ hasEscapeMove(State& s, size_t searchNodeLimit, Move lastMove, int distance)
   }
   else				// ! record
   {
-    root.distance = distance;
-    root.moves.clear();
-    root.moves.push_front(CheckMove(lastMove));
-    root.bestMove = root.moves.begin();
-    allocateRecord(record, state->getHash(), &root);
+    CheckHashRecord *root = table.root();
+    root->distance = distance;
+    root->moves.clear();
+    root->moves.push_front(CheckMove(lastMove));
+    root->bestMove = root->moves.begin();
+    CheckTableUtil::allocateRecord(record, table, state->getHash(), root);
   }
   if (totalNodeCount>totalNodeLimit)
     return CheckUnknown;

@@ -46,7 +46,7 @@ static HashEffectState hState((NumEffectState(state)));
 void oracleProverTest::testNoCheck()
 {
   CheckHashTable table(WHITE);
-  OracleProver<WHITE, HashEffectState> prover(table);
+  OracleProver<HashEffectState,CheckHashTable> prover(table);
   ProofOracleAttack oracle;
   Move bestMove = MOVE_INVALID;
   CPPUNIT_ASSERT_EQUAL(false, prover.proofWin(hState, oracle, bestMove));
@@ -66,7 +66,7 @@ void oracleProverTest::testCheck()
 
   // µÕ§‡∂…ÃÃ§œµÕ§‡
   Move bestMove = MOVE_INVALID;
-  OracleProver<WHITE, HashEffectState> prover(table);
+  OracleProver<HashEffectState,CheckHashTable> prover(table);
   const bool result = prover.proofWin(hState, oracle, bestMove);
   CPPUNIT_ASSERT_EQUAL(true, result);
   CPPUNIT_ASSERT_EQUAL(bestMove, record->bestMove->move);
@@ -123,7 +123,7 @@ void oracleProverTest::testPawnCheckMate()
 
   // µÕ§‡∂…ÃÃ§œµÕ§‡
   Move bestMove = MOVE_INVALID;
-  OracleProver<WHITE, HashEffectState> prover(table);
+  OracleProver<HashEffectState,CheckHashTable> prover(table);
   CPPUNIT_ASSERT_EQUAL(true, prover.proofWin(hState, oracle, bestMove));
   CPPUNIT_ASSERT_EQUAL(bestMove, record->bestMove->move);
 
@@ -167,7 +167,7 @@ void oracleProverTest::testCheckAfterAttack()
   ProofOracleDefense oracle(record);
 
   // µÕ§‡∂…ÃÃ§œµÕ§‡
-  OracleProver<WHITE, HashEffectState> prover(table);
+  OracleProver<HashEffectState,CheckHashTable> prover(table);
   CPPUNIT_ASSERT_EQUAL(true, prover.proofLose(hState, oracle));
 
   // Œ‡ª˜∂…ÃÃ§‚µÕ§‡

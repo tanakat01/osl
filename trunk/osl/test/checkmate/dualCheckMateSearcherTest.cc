@@ -53,7 +53,7 @@ void dualCheckMateSearcherTest::testCheck()
     DualCheckMateSearcher<HashEffectState> checker;
     Move checkMateMove = MOVE_INVALID;
     // 3 手詰なのですぐに詰めてほしいところ
-    const bool win = checker.isWinningState<WHITE>(50, hState, checkMateMove);
+    const bool win = checker.isWinningState<WHITE>(70, hState, checkMateMove);
     CPPUNIT_ASSERT(win);
     CPPUNIT_ASSERT(checkMateMove);
     CheckTableAnalyzer analyzer;

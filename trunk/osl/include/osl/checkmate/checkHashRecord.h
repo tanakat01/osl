@@ -58,8 +58,6 @@ namespace osl
       // この辺のbool は後でbit field にすることを試す
       /** 自身で合流の場合真 */
       bool isConfluence;
-      /** Loop の開始(==終了)ノードで真 */
-      bool isLoopOrigin;
       /** 真なら sum の代わりにmax を取る (loop/dag 対策) */
       bool useMaxInsteadOfSum;
       /** 探索中に書き換えられる */
