@@ -272,18 +272,25 @@ namespace osl
 	{
 	  if (! filter.isTarget(p->flags))
 	    continue;
-	  if (const TwinEntry *curLoop = p->findLoop(path))
+	  check_assert(p->record);
+	  if (p->record->isVisited)
 	  {
-	    if (curLoop->loopTo == this)
-	    {
-	      p->flags.set(MoveFlags::Solved);
-	      continue;
-	    }
-	    if ((curLoop->loopTo == 0)
-		|| (loopTo && (loopTo != curLoop->loopTo)))
+	    if (loopTo && (loopTo != p->record))
 	      goto multiple_loops;
-	    loopTo = curLoop->loopTo;
+	    loopTo = p->record;
+	    continue;
 	  }
+	  const TwinEntry *curLoop = p->findLoop(path);
+	  check_assert(curLoop);
+	  if (curLoop->loopTo == this)
+	  {
+	    p->flags.set(MoveFlags::Solved);
+	    continue;
+	  }
+	  if ((curLoop->loopTo == 0)
+	      || (loopTo && (loopTo != curLoop->loopTo)))
+	    goto multiple_loops;
+	  loopTo = curLoop->loopTo;
 	}
 	if (loopTo == 0)
 	{
