@@ -15,6 +15,7 @@
 
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/checkmate/dominanceTable.h"
+#include "osl/ntesuki/ntesukiCheckmateReason.h"
 
 #include <string>
 #include <iostream>
@@ -57,7 +58,7 @@ namespace osl
       PdNtesukiResult result;
       PdNtesukiTable table;
       DualCheckmateSearcher<DominanceTable> checkmate_searcher;
-
+      NtesukiCheckmateReason ntesukiCheckmateReason;
       template<class Search,Player P> class AttackHelper;
       template<class Search,Player P> class DefenseHelper;
 
@@ -72,9 +73,9 @@ namespace osl
 
       static const int NtesukiNotFound = -1;
       static const unsigned int INITIAL_PROOF_LIMIT =
-        ProofDisproof::PROOF_LIMIT - 1;
+      ProofDisproof::PROOF_LIMIT - 1;
       static const unsigned int INITIAL_DISPROOF_LIMIT =
-        ProofDisproof::DISPROOF_LIMIT - 1;
+      ProofDisproof::DISPROOF_LIMIT - 1;
 
       DfpnNtesukiSearcher(State& state,
 			  unsigned int table_limit,
@@ -115,9 +116,8 @@ namespace osl
       /* ======================
        * 外から呼ばれる関数
        */
-      template <Player P>
-      int search();
-      
+      template <Player P> int search();
+
       int searchSlow(Player P, int rnl = 160000)
       {
 	read_node_limit = rnl;
@@ -129,10 +129,7 @@ namespace osl
 
       int getNodeCount() const { return node_count; }
 
-      PdNtesukiTable& getTable()
-      {
-	return table;
-      }
+      PdNtesukiTable& getTable() { return table; }
 
       DualCheckmateSearcher<DominanceTable>&
       getCheckmater()

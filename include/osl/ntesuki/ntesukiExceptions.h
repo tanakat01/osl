@@ -2,13 +2,32 @@
  */
 #ifndef OSL_NTESUKI_EXCEPTIONS
 #define OSL_NTESUKI_EXCEPTIONS
+#include <iostream>
+#include <stdexcept>
 
 #ifndef NDEBUG
-#define ntesuki_assert(assertion) \
+#define ntesuki_assert(assertion)\
 if (!(assertion))\
  throw DfpnError("assertion failed", __FILE__, __LINE__);
 #else
 #define ntesuki_assert(assertion)
+#endif
+
+#ifndef NDEBUG
+#define TRY_DFPN \
+try\
+{\
+
+#define CATCH_DFPN \
+}\
+catch (DfpnError err)\
+{\
+  std::cerr << state << passLeft << "\n";\
+  ntesuki_assert(false);\
+}
+#else
+#define TRY_DFPN
+#define CATCH_DFPN
 #endif
 
 namespace osl
