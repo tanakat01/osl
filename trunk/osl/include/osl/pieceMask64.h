@@ -34,9 +34,21 @@ namespace osl
     bool isEmpty() const{ 
       return mask==static_cast<mask_t>(0uLL);
     }
-    bool hasMultipleBit() const{
-      if(isEmpty()) return false;
+    bool hasMultipleBit() const
+    {
+      if (isEmpty()) 
+	return false;
       return osl::hasMultipleBit(mask);
+    }
+    /**
+     * bit の数を2まで数える
+     * @return 0,1,2 (2の場合は2以上)
+     */
+    int countBit2() const 
+    {
+      if (isEmpty()) 
+	return 0;
+      return osl::countBit2(mask);
     }
   };
 }

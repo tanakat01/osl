@@ -25,7 +25,8 @@ namespace osl
     PieceMask() {}
     PieceMask(const PieceMaskBase& base) : PieceMaskBase(base) {}
     static mask_t numToMask(int num){ 
-      return static_cast<mask_t>(static_cast<mask_int_t>(1)<<PieceMask::numToOffset(num)); 
+      return static_cast<mask_t>
+	(static_cast<mask_int_t>(1)<<PieceMask::numToOffset(num)); 
     }
     void setMask(int index,mask_t val){
       getMask(index)=val;

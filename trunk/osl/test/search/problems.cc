@@ -8,20 +8,6 @@ const osl::Problem osl::problems1[] =
 {
   {
     "P1-KY-KE-GI-KI-OU * -GI-KE-KY\n"
-    "P2 * -HI *  *  *  * -KI-KA * \n"
-    "P3-FU * -FU-FU-FU-FU-FU * -FU\n"
-    "P4 * -FU *  *  *  *  * -FU * \n"
-    "P5 *  *  *  *  *  *  *  *  * \n"
-    "P6 *  *  *  *  *  *  *  *  * \n"
-    "P7+FU+FU+FU+FU+FU+FU+FU * +FU\n"
-    "P8 * +KA *  *  *  *  * +HI * \n"
-    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
-    "P-00FU\n"
-    "+\n",
-    { "+2824HI", }
-  },
-  {
-    "P1-KY-KE-GI-KI-OU * -GI-KE-KY\n"
     "P2 * -HI *  *  *  * -KI *  * \n"
     "P3-FU * -FU-FU-FU-FU-KA * -FU\n"
     "P4 * -FU *  *  *  * -FU+FU * \n"
@@ -80,6 +66,20 @@ const int osl::numProblems1 = sizeof(osl::problems1)/sizeof(osl::Problem);
 
 const osl::Problem osl::problems3[] = 
 {
+  {
+    "P1-KY-KE-GI-KI-OU * -GI-KE-KY\n"
+    "P2 * -HI *  *  *  * -KI-KA * \n"
+    "P3-FU * -FU-FU-FU-FU-FU * -FU\n"
+    "P4 * -FU *  *  *  *  * -FU * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7+FU+FU+FU+FU+FU+FU+FU * +FU\n"
+    "P8 * +KA *  *  *  *  * +HI * \n"
+    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+    "P-00FU\n"
+    "+\n",
+    { "+2824HI", }
+  },
   {
     // 無駄な王手をかけずに潔良く投了する
     // 3手読みが必要

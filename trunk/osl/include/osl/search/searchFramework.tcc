@@ -436,10 +436,6 @@ move_generation_failure:
   maxVal = qs.template search<P>
     (policy.window(), state.getEval(), history.lastMove());
 #endif
-#if 0
-  if (base_t::isWinValue(alt(P),maxVal))
-    history.dump();
-#endif
   base_t::recorder.recordTerminal(maxVal, curLimit);
   if (record)
     policy.recordToTable(P, record, curLimit, MoveLogProb(), maxVal);

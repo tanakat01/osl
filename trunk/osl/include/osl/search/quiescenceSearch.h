@@ -24,6 +24,11 @@ namespace osl
       {
 	return false;
       }
+      template <Player P>
+      bool isWinningStateByOracle(State&, PathEncoding, Move&)
+      {
+	return false;
+      }
     };
 
     /**
@@ -40,7 +45,8 @@ namespace osl
 
     struct QSearchTraits
     {
-      enum { MaxDepth = 6 };
+      enum { MaxDepth = 8 };
+      enum { FirstThreat = 6, SecondThreat = 2 };
     };
 
     /**
@@ -54,17 +60,23 @@ namespace osl
      * @param State 現在は HashEffectState が標準
      */
     template <class State, class EvalT, class Checkmate=NullCheckMater<State> >
-    class QuiescenceSearch : protected SearchEvalBase<EvalT>
+    class QuiescenceSearch : protected SearchEvalBase<EvalT>, private QSearchTraits
     {
       typedef SearchEvalBase<EvalT> base_t;
       State& state;
       SimpleHashTable& table;
       Checkmate *checkmateSearcher;
       PathEncoding path;
+      int root_depth;
       /**
        * 探索ノード数
        */
       int node_count;
+      /** 残り深さ */
+      int depth() const 
+      {
+	return QSearchTraits::MaxDepth - (path.getDepth() - root_depth); 
+      }
     public:
       typedef typename base_t::eval_t eval_t;
       typedef typename State::effect_state_t effect_state_t;
@@ -72,13 +84,13 @@ namespace osl
     
       QuiescenceSearch(State& s, SimpleHashTable& t, Checkmate *c=0)
 	: state(s), table(t), checkmateSearcher(c), path(s.getTurn()),
-	  node_count(0)
+	  root_depth(path.getDepth()), node_count(0)
       {
       }
       QuiescenceSearch(const PathEncoding& p,
 		       State& s, SimpleHashTable& t, Checkmate *c=0)
 	: state(s), table(t), checkmateSearcher(c), path(p),
-	  node_count(0)
+	  root_depth(path.getDepth()), node_count(0)
       {
       }
       template <Player P>
@@ -99,11 +111,14 @@ namespace osl
       template <Player P>
       int search(NullWindow window, eval_t ev, Move last_move)
       {
+	const int pawn_value = eval_t::getCaptureVal(newPtypeO(alt(P),PAWN));
+	const int alpha = EvalTraits<P>::max
+	  (base_t::winValue(alt(P)), 
+	   window.beta() - base_t::delta(P) - pawn_value/4);
 	const int beta = EvalTraits<P>::min
 	  (base_t::winValue(P), 
-	   window.beta()+base_t::delta(P)
-	   +eval_t::getCaptureVal(newPtypeO(alt(P),PAWN)));
-	return search<P>(base_t::winValue(alt(P)), beta, ev, last_move);
+	   window.beta()+base_t::delta(P) + pawn_value/4);
+	return search<P>(alpha, beta, ev, last_move);
       }
       template <Player P>
       int search(const AlphaBetaWindow& window, eval_t ev, Move last_move)
@@ -111,16 +126,11 @@ namespace osl
 	return search<P>(window.alpha(), window.beta(), ev, last_move);
       }
       template <Player P>
-      int search(int alpha, int beta, eval_t ev, Move last_move)
-      {
-	return search<P>(alpha, beta, QSearchTraits::MaxDepth, ev, last_move);
-      }
-      template <Player P>
-      int search(int alpha, int beta, int depth, eval_t ev, Move last_move);
+      int search(int alpha, int beta, eval_t ev, Move last_move);
     private:
       template <Player P, bool hasRecord> inline
       int searchMain(QuiescenceRecord *record, 
-		     int alpha, int beta, int depth, eval_t ev, Move last_move);
+		     int alpha, int beta, eval_t ev, Move last_move);
       template <bool hasRecord, class TYPE> inline
       bool isRecorded(QuiescenceRecord *record, TYPE type)
       {
@@ -136,9 +146,9 @@ namespace osl
       template <Player P, Ptype PTYPE, bool hasRecord>
       bool examineCapture(QuiescenceRecord *record,
 			  int& curVal, MoveVector& working, int& alpha, 
-			  int beta, int depth, eval_t ev, Piece lastPiece);
-      template <Player P>
-      int staticValue(eval_t ev, int alpha);
+			  int beta, eval_t ev, Piece lastPiece);
+      template <Player P, bool has_record>
+      int staticValue(eval_t ev, int alpha, QuiescenceRecord *record);
     public:
       /**
        * @return cut できるか
@@ -148,7 +158,7 @@ namespace osl
       template <Player P, bool allowCut, bool hasRecord, bool checkExceptFor>
       bool examineMoves(QuiescenceRecord *record, int& curVal, 
 			const Move *first, const Move *last, 
-			int& alpha, int beta, int depth, eval_t ev,
+			int& alpha, int beta, eval_t ev,
 			Position exceptFor=OFFBOARD);
       /**
        * P が敵の PTYPE を取る手を生成する．
@@ -184,11 +194,11 @@ namespace osl
        */
       template <Player P, bool calm_move_only>
       bool examineTakeBack2(const MoveVector& moves,
-			    int& threat2, int& threat1, int beta, eval_t ev);
+			    int& threat2, int& threat1, int beta, int beta2, eval_t ev);
       /** 末端の取り返し用 */
       template <Player P, Ptype PTYPE>
       bool generateAndExamineTakeBack2(MoveVector& moves, int& threat2, 
-				       int& threat1, int beta, eval_t ev);
+				       int& threat1, int beta1, int beta2, eval_t ev);
 
       template <Player P>
       int staticValueWithThreat(eval_t ev, int alpha);

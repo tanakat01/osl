@@ -56,18 +56,24 @@ namespace osl
      */
     struct QuiescenceRecord
     {
-      int upper_depth, lower_depth;
+      enum StaticValueType { UNKOWN, UPPER_BOUND, EXACT };
+
       int upper_bound, lower_bound;
       vector<Move> moves;
       QuiescenceFlags flags;
       Move bestMove;
+      int static_value;
+      /** upper_bound, lower_bound を探索した深さ */
+      char upper_depth, lower_depth;
+      char static_value_type;
       /**
        * 使えない深さ.
        * CAVEAT: -1 だと王手延長で depth が-1になった時にはまる
        */
       enum { InitialDepth = -128, };
-      QuiescenceRecord () : upper_depth(InitialDepth), lower_depth(InitialDepth),
-			    bestMove(MOVE_INVALID)
+      QuiescenceRecord () : bestMove(MOVE_INVALID), 
+			    upper_depth(InitialDepth), lower_depth(InitialDepth),
+			    static_value_type(UNKOWN)
       {
       }
       void clear()

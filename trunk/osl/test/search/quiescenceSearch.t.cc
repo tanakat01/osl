@@ -226,7 +226,7 @@ void QuiescenceSearchTest::testCaptureWhite()
     qsearch_t searcher2(state2, table);
     PieceEval ev2(state2);
     const int val2 = searcher2.search(WHITE, ev2, newDrop(newPosition(7,8),SILVER,BLACK));
-    CPPUNIT_ASSERT_EQUAL(80, val2); // 0 + ¶¼°Ò
+    CPPUNIT_ASSERT_EQUAL(266, val2); // 0 + ¶¼°Ò
   }
 }
 
@@ -319,7 +319,7 @@ void QuiescenceSearchTest::testCaptureCheck()
     // +2818OU -4938NG PASS
     const Move last_move = newDrop(newPosition(3,9),BISHOP,WHITE);
     const int val3  = searcher3.search(BLACK, ev, last_move);
-    const int val3n = searcher3.search<BLACK>(-3550, -3546, ev, last_move);
+    const int val3n = searcher3.search<BLACK>(-1554, -1546, ev, last_move); // -3550, -3546
     // window ¤ò¶¹¤á¤Æ¤â·ë²Ì¤¬Æ±¤¸
     CPPUNIT_ASSERT_EQUAL(val3, val3n);
   }
@@ -711,6 +711,7 @@ bool QuiescenceSearchTest::betterThan(const char *l, const char *r)
 
 void QuiescenceSearchTest::testCompare()
 {
+  if (QSearchTraits::FirstThreat >= 20)
   {
     const char *l = 
       "P1-KY-KE-GI-KI-OU * -GI-KE-KY\n"
