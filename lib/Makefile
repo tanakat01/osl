@@ -40,15 +40,15 @@ OTHERFLAGS =  -w1 -DNDEBUG
 #-wp_ipo -prof_use
 endif
 else
+OTHERFLAGS =  -pipe -Wall -g -DDEBUG
 ifdef DEBUG
 CXXOPTFLAGS ?= -O0 -march=$(CPUTYPE)
-OTHERFLAGS =  -pipe -Wall -g -DDEBUG
 else
 CXXOPTFLAGS = -O2 -frename-registers -funroll-loops -march=$(CPUTYPE) -finline-limit=4000
 ifndef PROF
 CXXOPTFLAGS += -fomit-frame-pointer
 endif
-OTHERFLAGS =  -pipe -Wall -DNDEBUG
+OTHERFLAGS +=  -Winline
 #-finline-limit=600
 endif
 endif
