@@ -37,6 +37,8 @@ namespace osl
 	return static_cast<Player>(value >> 20);
       }
       operator int() const { return value; }
+      // Order by position in the board.
+      bool operator<(const OPiece& y);
     private:
       int value;
     };
