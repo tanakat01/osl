@@ -63,7 +63,7 @@ MOVE_GENERATOR_OBJS = allMoves.t.o addEffect.t.o capture.t.o \
   escapeMoves.t.o promote.t.o kingWalk.t.o dropAroundKing8.t.o \
   openKingRoad.t.o captureEffectToAroundKing8.t.o
 MOVE_CLASSIFIER_OBJS = check.t.o kingOpenMove.t.o safeMove.t.o \
-	pawnDropCheckmate.t.o attackDefenceAroundKing.t.o
+	pawnDropCheckmate.t.o attackDefenceAroundKing.t.o blockLongEffect.t.o
 MOVE_ORDER_OBJS = promotion.t.o cheapPtype.t.o captureSort.t.o \
 	captureEstimation.t.o
 EFFECT_UTIL_OBJS = pin.t.o additionalEffect.t.o unblockableCheck.t.o \
