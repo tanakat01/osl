@@ -6,8 +6,7 @@
 
 typedef HashEffectState state_t;
 
-typedef osl::CheckmateSearcher<state_t,osl::checkmate::ArrayCheckHashTable> 
-searcher_t;
+typedef CheckmateSearcher<state_t,ArrayCheckHashTable> searcher_t;
 /**
  * ArrayCheckHashTable を使うテスト
  */

@@ -17,6 +17,10 @@
 #include <fstream>
 #include <iostream>
 
+using namespace osl;
+using namespace osl::checkmate;
+extern bool isShortTest;
+
 /**
  * 様々な CheckmateSearcher をテストするためのテンプレート
  */
@@ -24,7 +28,8 @@ template <class Searcher>
 class CheckmateSearcherTest 
 {
 public:
-  typedef typename Searcher::state_t State;
+  typedef typename Searcher::state_t state_t;
+  typedef typename Searcher::table_t table_t;
   void testNoCheck();
   void test30c();
   void testFilesCheck();
@@ -34,9 +39,6 @@ private:
   template<bool isCheck,bool isDefense>
   void testFile(const std::string& fileName);
 };
-
-using namespace osl;
-extern bool isShortTest;
 
 template <class Searcher>
 void CheckmateSearcherTest<Searcher>::testNoCheck()
@@ -62,9 +64,9 @@ void CheckmateSearcherTest<Searcher>::testNoCheck()
 "P-00KI\n"
 "P+00KY\n"
 "-\n").getInitialState();
-    State hState(state);
-    CheckHashTable table(WHITE);
-    CheckmateSearcher<State> searcher(WHITE,table);
+    state_t hState(state);
+    table_t table(WHITE);
+    Searcher searcher(WHITE,table);
     Move checkMove=MOVE_INVALID;
     ProofDisProof proofDisProof=searcher.hasCheckmateMove(hState,1000,checkMove);
     CPPUNIT_ASSERT(isUnknown(proofDisProof));
@@ -85,9 +87,9 @@ void CheckmateSearcherTest<Searcher>::testNoCheck()
 "P+00FU\n"
 "P-00AL\n"
 "+\n").getInitialState();
-    State hState(state);
-    CheckHashTable table(BLACK);
-    CheckmateSearcher<State> searcher(BLACK,table);
+    state_t hState(state);
+    table_t table(BLACK);
+    Searcher searcher(BLACK,table);
     Move lastMove=newMove(newPosition(2,4),newPosition(2,3),PPAWN,PAWN,true,BLACK);
     ProofDisProof proofDisProof=searcher.hasCheckmateMove(hState,1500,lastMove);
     CPPUNIT_ASSERT_EQUAL(PawnCheckMate,proofDisProof);
@@ -106,9 +108,9 @@ void CheckmateSearcherTest<Searcher>::testNoCheck()
 "P-00AL\n"
 "+\n").getInitialState();
     // typename State::effect_state_t efState(state);
-    State hState(state);
-    CheckHashTable table(BLACK);
-    CheckmateSearcher<State> searcher(BLACK,table);
+    state_t hState(state);
+    table_t table(BLACK);
+    Searcher searcher(BLACK,table);
     Move checkMove=MOVE_INVALID;
     ProofDisProof proofDisProof=searcher.hasCheckmateMove(hState,2000,checkMove);
     CPPUNIT_ASSERT(isCheckmateSuccess(proofDisProof) ||
@@ -128,9 +130,9 @@ void CheckmateSearcherTest<Searcher>::testNoCheck()
 "P+00FU\n"
 "P-00AL\n"
 "-\n").getInitialState();
-    State hState(state);
-    CheckHashTable table(BLACK);
-    CheckmateSearcher<State> searcher(BLACK,table);
+    state_t hState(state);
+    table_t table(BLACK);
+    Searcher searcher(BLACK,table);
     Move lastMove=newMove(newPosition(2,4),newPosition(2,3),PPAWN,PAWN,true,BLACK);
     ProofDisProof proofDisProof=searcher.hasEscapeMove(hState,1500,lastMove);
     CPPUNIT_ASSERT_EQUAL(PawnCheckMate,proofDisProof);
@@ -147,9 +149,9 @@ void CheckmateSearcherTest<Searcher>::testNoCheck()
 "P8 * +KA+OU * +KI+GI * +HI * \n"
 "P9+KY+KE * +KI *  *  * +KE+KY\n"
 "+\n").getInitialState();
-    State hState(state);
-    CheckHashTable table(BLACK);
-    CheckmateSearcher<State> searcher(BLACK,table);
+    state_t hState(state);
+    table_t table(BLACK);
+    Searcher searcher(BLACK,table);
     Move checkMove=MOVE_INVALID;
     CPPUNIT_ASSERT(isCheckmateFail(searcher.hasCheckmateMove(hState,1000,checkMove)));
   }
@@ -167,9 +169,9 @@ void CheckmateSearcherTest<Searcher>::testNoCheck()
 "P+00FU\n"
 "P-00AL\n"
 "+\n").getInitialState();
-    State hState(state);
-    CheckHashTable table(BLACK);
-    CheckmateSearcher<State> searcher(BLACK,table);
+    state_t hState(state);
+    table_t table(BLACK);
+    Searcher searcher(BLACK,table);
     Move checkMove=MOVE_INVALID;
     ProofDisProof proofDisProof=searcher.hasCheckmateMove(hState,1000,checkMove);
     CPPUNIT_ASSERT(proofDisProof==PawnCheckMate);
@@ -193,7 +195,7 @@ void CheckmateSearcherTest<Searcher>::testLimit()
 "P8 * +KA+OU * +KI+GI * +HI * \n"
 "P9+KY+KE * +KI *  *  * +KE+KY\n"
 "+\n").getInitialState();
-  State hState0(state0);
+  state_t hState0(state0);
 
 
   SimpleState state1=CsaString(
@@ -210,10 +212,10 @@ void CheckmateSearcherTest<Searcher>::testLimit()
 "P-00KI00KY00FU00FU\n"
 "P-00AL\n"
 "+\n").getInitialState();
-  State hState1(state1);
+  state_t hState1(state1);
 
-  CheckHashTable table(BLACK);
-  CheckmateSearcher<State> searcher(BLACK,table,100);
+  table_t table(BLACK);
+  Searcher searcher(BLACK,table,100);
   /* すぐに詰まないことがわかる局面を読む */
   {
     Move checkMove=MOVE_INVALID;
@@ -251,12 +253,12 @@ void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
   std::vector<osl::Move> moves=rec.getMoves();
   SimpleState state=rec.getInitialState();
 
-  State hState(state);
+  state_t hState(state);
   ProofDisProof proofDisProof;
   Move checkMove=MOVE_INVALID;
   const Player attacker = ((hState.getTurn()==BLACK) ^ isDefense) ? BLACK:WHITE;
-  CheckHashTable table(attacker);
-  CheckmateSearcher<State> 
+  table_t table(attacker);
+  Searcher 
     searcher(attacker,table,CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT,false);
   if (isDefense)
     proofDisProof=searcher.hasEscapeMove(hState,100000,checkMove);

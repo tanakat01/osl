@@ -8,7 +8,7 @@ typedef osl::HashEffectState state_t;
  * 標準的な設定でのテスト
  */
 struct CheckmateSearcherTestStandard 
-  : public CheckmateSearcherTest<osl::CheckmateSearcher<state_t> >,
+  : public CheckmateSearcherTest<CheckmateSearcher<state_t> >,
     public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(CheckmateSearcherTestStandard);
