@@ -379,13 +379,13 @@ void PiecePairEvalTest::testIndex()
 
 void PiecePairEvalTest::testConsistent()
 {
-  std::ifstream ifs("../data/kifdat/FILES");
+  std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);
   std::string fileName;
   for(int i=0;i<(isShortTest ? 100 : 10) && (ifs >> fileName) ; i++){
     if(fileName == "") 
       break;
-    fileName = "../data/kifdat/" + fileName;
+    fileName = CSAFILES "/" + fileName;
 
     Record rec=CsaFile(fileName).getRecord();
     PairEvalHashEffectState eState(rec.getInitialState());
@@ -412,7 +412,7 @@ void PiecePairEvalTest::testConsistent()
 }
 
 void PiecePairEvalTest::testDoUndoMove(){
-  std::ifstream ifs("../data/kifdat/FILES");
+  std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
@@ -425,7 +425,7 @@ void PiecePairEvalTest::testDoUndoMove(){
     if (! isShortTest)
       std::cerr << fileName << " ";
 
-    CsaFile file("../data/kifdat/"+fileName);
+    CsaFile file(CSAFILES "/"+fileName);
     Record rec=file.getRecord();
     PairEvalHashEffectState eState(rec.getInitialState());
 

@@ -144,7 +144,7 @@ static void testFile(const std::string& fileName)
 void SafeFilterTest::testFile()
 {
   extern bool isShortTest;
-  std::ifstream ifs("../data/kifdat/FILES");
+  std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
@@ -155,7 +155,7 @@ void SafeFilterTest::testFile()
   {
     if (! isShortTest)
       std::cerr << fileName << " ";
-    ::testFile("../data/kifdat/" + fileName);
+    ::testFile(CSAFILES "/" + fileName);
   }
 }
 

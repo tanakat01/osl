@@ -14,7 +14,7 @@ namespace osl{
     EffectContent effectContent=ptypeTable.getEffect(newPtypeO(BLACK,ptype),
 						     newOffset32(dx,dy));
     Offset offset=directionTable.getShortOffset(newOffset32(dx,dy));
-    if(hasDirectEffect(effectContent)){
+    if (hasUnblockableEffect(effectContent)) {
       assert(offset!=OFFSET_ZERO);
       int dx1=dx+getDx(offset);
       int dy1=dy+getDy(offset);
@@ -24,9 +24,9 @@ namespace osl{
       if(dx1<-8 || 8<dx1 || dy1<-8 || 8<dy1) return true;
       effectContent=ptypeTable.getEffect(newPtypeO(BLACK,ptype),
 					 newOffset32(dx1,dy1));
-      return !hasIndirectEffect(effectContent);
+      return ! hasBlockableEffect(effectContent);
     }
-    else if(hasIndirectEffect(effectContent) &&
+    else if (hasBlockableEffect(effectContent) &&
 	    dx0==getDx(offset) && dy0==getDy(offset))
       return true;
     return false;

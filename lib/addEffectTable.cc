@@ -56,7 +56,7 @@ namespace osl{
      */
     EffectContent effectContent=ptypeTable.getEffect(newPtypeO(BLACK,ptype),
 						     offset32ForBlack);
-    if (hasDirectEffect(effectContent)) return;
+    if (hasUnblockableEffect(effectContent)) return;
     unsigned int maskLong=0,maskPBISHOP=0,maskPROOK=0;
     for(int i=0;i<=SHORT_DIRECTION_MAX;i++){
       /* まずはその方向から利きがあるか? */

@@ -628,7 +628,7 @@ namespace osl
   /**
    * 短い利きがある．長い利きの隣も含む
    */
-  inline bool hasDirectEffect(EffectContent eval)
+  inline bool hasUnblockableEffect(EffectContent eval)
   {
     return (static_cast<int>(eval)&1)!=0;
   }
@@ -640,7 +640,7 @@ namespace osl
   {
     return static_cast<Offset>(static_cast<int>(eval)>>1);
   }
-  inline bool hasIndirectEffect(EffectContent eval)
+  inline bool hasBlockableEffect(EffectContent eval)
   {
     return effectOffset(eval)!=0;
   }

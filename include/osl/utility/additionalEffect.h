@@ -1,5 +1,5 @@
-#ifndef _INDIRECTEFFECT_H
-#define _INDIRECTEFFECT_H
+#ifndef _ADDITIONAL_EFFECT_H
+#define _ADDITIONAL_EFFECT_H
 #include "osl/player.h"
 #include "osl/position.h"
 #include "osl/numEffectState.h"
@@ -11,7 +11,7 @@ namespace osl
     /**
      * 間接利きを求める
      */
-    struct IndirectEffect
+    struct AdditionalEffect
     {
     private:
       static void find(const NumEffectState&, Position target, 

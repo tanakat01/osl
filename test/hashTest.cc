@@ -132,13 +132,13 @@ static void testDiffFile(const std::string& fileName){
 
 
 void HashTest::testDiff(){
-  std::ifstream ifs("../data/kifdat/FILES");
+  std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);
   int i=0;
   std::string fileName;
   while((ifs >> fileName) && ++i<100){
     if(fileName == "") break;
-    testDiffFile("../data/kifdat/" + fileName);
+    testDiffFile(CSAFILES "/" + fileName);
   }
 }
 
@@ -175,20 +175,20 @@ static void testHashUniqueness(const std::string& fileName){
 }
 
 void HashTest::testHashUniqueness(){
-  std::ifstream ifs("../data/kifdat/FILES");
+  std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);
   int i=0;
   std::string fileName;
   while((ifs >> fileName) && ++i<100){
     if(fileName == "") 
       break;
-    ::testHashUniqueness("../data/kifdat/" + fileName);
+    ::testHashUniqueness(CSAFILES "/" + fileName);
   }
 }
 
 void HashTest::testDoUndoMove(){
   extern bool isShortTest;
-  std::ifstream ifs("../data/kifdat/FILES");
+  std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
@@ -201,7 +201,7 @@ void HashTest::testDoUndoMove(){
     if (! isShortTest)
       std::cerr << fileName << " ";
 
-    CsaFile file("../data/kifdat/"+fileName);
+    CsaFile file(CSAFILES "/"+fileName);
     Record rec=file.getRecord();
     PawnMaskState state(rec.getInitialState());
     SimpleHashState hState(state);

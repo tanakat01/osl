@@ -182,8 +182,8 @@ void ptypeTest::testTable(){
    Ptype ptype=ROOK;
    EffectContent effectContent=ptypeTable.getEffect(newPtypeO(BLACK,ptype),
 						    newOffset32(dx,dy));
-   CPPUNIT_ASSERT(!hasIndirectEffect(effectContent));
-   CPPUNIT_ASSERT(!hasDirectEffect(effectContent));
+   CPPUNIT_ASSERT(! hasBlockableEffect(effectContent));
+   CPPUNIT_ASSERT(! hasUnblockableEffect(effectContent));
  }
 }
 // ;;; Local Variables:

@@ -107,7 +107,7 @@ static void testMoveFile(const std::string& fileName){
 }
 void CheckTest::testFile(){
   extern bool isShortTest;
-  std::ifstream ifs("../data/kifdat/FILES");
+  std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=50;
@@ -119,7 +119,7 @@ void CheckTest::testFile(){
       break;
     if (! isShortTest)
       std::cerr << fileName << " ";
-    testMoveFile<test_state_t>("../data/kifdat/" + fileName);
+    testMoveFile<test_state_t>(CSAFILES "/" + fileName);
   }
 }
 // ;;; Local Variables:

@@ -104,7 +104,7 @@ STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \
 	preconditioner.o matrixMultiplier.o sparseRegressionMultiplier.o \
 	twoDimensionalStatistics.o histogram.o ratio.o activityCount.o \
 	instanceMultiplier.o sparseInstance.o
-UTILITY_OBJS = legalMoves.o indirectEffect.o
+UTILITY_OBJS = legalMoves.o additionalEffect.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 DEPS = $(patsubst %.cc,.deps/%.cc.d,$(SRCS))
@@ -131,9 +131,13 @@ libosl.a : $(OBJS)
 	$(ARC) $@ $(patsubst %,.objs/%,$(subst /,-,$(OBJS)))
 	-$(RANLIB) $@
 
-clean: 
-	-rm -f libosl.a $(OBJS)
-	-rm -rf .deps .objs .gch
+### 今まであったファイルが消えた時に必要 (ファイル名の変更など)
+light-clean:
+	-rm -rf .deps .objs .gch 
+	-rm -f libosl.a
+### バイナリ互換性がなくなった時に必要 (gcc のバージョンアップなど)
+clean: light-clean
+	-rm $(OBJS)
 distclean: clean 
 	rm -f *~
 
