@@ -20,7 +20,7 @@ namespace osl
        * @param center_dx - centeringºÑ¤ß¤ÎÅ¨¶Ì¤È¶ð¤ÈXºÂÉ¸¤Îº¹
        * @param center_dy - centeringºÑ¤ß¤ÎÅ¨¶Ì¤È¶ð¤ÈYºÂÉ¸¤Îº¹
        */
-      static int countShort(PtypeO ptypeO,int center_dx, int center_dy){
+      int countShort(PtypeO ptypeO,int center_dx, int center_dy){
 	int ret=0;
 	for(int dy=std::max(-8,center_dy-1);
 	    dy<=std::min(8,center_dy+1);dy++)
@@ -44,7 +44,7 @@ namespace osl
        * @param center_dx - centeringºÑ¤ß¤ÎÅ¨¶Ì¤È¶ð¤ÈXºÂÉ¸¤Îº¹
        * @param center_dy - centeringºÑ¤ß¤ÎÅ¨¶Ì¤È¶ð¤ÈYºÂÉ¸¤Îº¹
        */
-      static LongEffect calcLong(Direction d,int center_dx, int center_dy){
+      LongEffect calcLong(Direction d,int center_dx, int center_dy){
 	LongEffect ret;
 	ret.minIndex=0;
 	ret.maxIndex=0;
@@ -78,7 +78,7 @@ namespace osl
        * @param center_dx - centeringºÑ¤ß¤ÎÅ¨¶Ì¤È¶ð¤ÈXºÂÉ¸¤Îº¹
        * @param center_dy - centeringºÑ¤ß¤ÎÅ¨¶Ì¤È¶ð¤ÈYºÂÉ¸¤Îº¹
        */
-      static LongEffect4 calcLong4(PtypeO ptypeO,int center_dx, int center_dy){
+      LongEffect4 calcLong4(PtypeO ptypeO,int center_dx, int center_dy){
 	LongEffect4 ret;
 	int index=0;
 	
