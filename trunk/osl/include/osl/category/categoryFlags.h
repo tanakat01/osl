@@ -1,5 +1,6 @@
 #ifndef _CATEGORYFLAGS_H_
 #define _CATEGORYFLAGS_H_
+#include <iosfwd>
 #include <cassert>
 #include <cstddef>
 namespace osl
@@ -25,7 +26,7 @@ namespace osl
 	data = 0;
       }
     };
-    
+    std::ostream& operator<<(std::ostream&, CategoryFlags);
 
   } // namespace category
 } // namespace osl

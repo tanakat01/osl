@@ -11,6 +11,7 @@ SimpleHashRecord::dump(std::ostream& os) const
   os << "best move " << record::csa::show(best_move.getMove())
 	    << " " << best_move.getLogProb()
 	    << " " << best_move.record << "\t";
+  os << "limit: l " << lower_limit << " u " << upper_limit << "\n";
   os << "threatmate " << threatmate << "\n";
   os << "checkmate read " << checkmate_nodes << "\t"
      << "threatmate read " << threatmate_nodes << "\n";
@@ -27,6 +28,7 @@ SimpleHashRecord::dump(std::ostream& os) const
   else 
     os << "*";
   os << "\n";
+  os << "moves " << limit_of_moves << " " << used_categories << "\n";
   moves().dump(os);
   os << "q " << qrecord.lowerBound()
      << " (" << qrecord.lowerDepth() << ")"

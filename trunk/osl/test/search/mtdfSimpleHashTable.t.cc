@@ -52,13 +52,13 @@ testProblems(SearchRecorder& recorder,
     HashEffectState eState((CsaString(problems[i].state).getInitialState()));
     SimpleHashTable table(100000,-4,verbose());
     Mtdf::checkmate_t checkmate;
-    Mtdf mtdfSearcher(eState, checkmate, table, recorder);
+    Mtdf mtdf_searcher(eState, checkmate, table, recorder);
 
     recorder.stream() << "\nfile " << i << " limit " << depth << "\n";
     recorder.stream() << eState;
-    mtdfSearcher.setInitialGuess();
+    mtdf_searcher.setInitialGuess();
 
-    const Move bestMove = mtdfSearcher.computeBestMove(depth, 
+    const Move bestMove = mtdf_searcher.computeBestMove(depth, 
 						       RealTime(180));
     CPPUNIT_ASSERT(problems[i].acceptable(bestMove));
   }
