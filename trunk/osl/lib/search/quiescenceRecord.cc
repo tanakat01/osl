@@ -15,7 +15,7 @@ QuiescenceRecord::toString(StaticValueType type)
   switch (type)
   {
   case UNKOWN:
-    return "*";
+    return "?";
   case UPPER_BOUND:
     return ">";
   case EXACT:
@@ -23,7 +23,7 @@ QuiescenceRecord::toString(StaticValueType type)
   default:
     assert(0);
   }
-  return "?";			// should not occur
+  return "!";			// should not occur
 }
 
 /* ------------------------------------------------------------------------- */
