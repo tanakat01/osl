@@ -21,13 +21,15 @@ void qsearch(const char *filename);
 
 void usage(const char *program_name)
 {
-  std::cerr << program_name << " [-d depth] [-s skip] [-v] csafiles\n";
+  std::cerr << program_name << " [-C] [-d depth] [-s skip] [-v] csafiles\n";
+  std::cerr << "-C comparison w,w/o table\n";
   exit(1);
 }
 
 int depth = -4;
 bool verbose = false;
 size_t skip_first = 0;
+bool comparison = false;
 
 int main(int argc, char **argv)
 {
@@ -37,10 +39,12 @@ int main(int argc, char **argv)
   extern char *optarg;
   extern int optind;
   char c;
-  while ((c = getopt(argc, argv, "d:s:vh")) != EOF)
+  while ((c = getopt(argc, argv, "C:d:s:vh")) != EOF)
   {
     switch(c)
     {
+    case 'C':   comparison = true;
+      break;
     case 'd':	depth = atoi(optarg);
       break;
     case 's':	skip_first = atoi(optarg);
@@ -109,23 +113,26 @@ void qsearch(const char *filename)
       PerfMon clock;
       const int val = qs.search(state.getTurn(), ev, last_move);
       total_cycles += clock.stop();
-      if (verbose)
+      if (comparison)
       {
-	const char *logfile = "/tmp/q-wo-table.log";
-	unlink(logfile);
-	QuiescenceLog::init(logfile);
-      }
-      const int valnull = qsnull.search(state.getTurn(), ev, last_move);
-      if (verbose || (valnull != val))
-      {
-	std::cerr << state << "\n";
-	std::cerr << ev.value() << " " ;
-	if (! EffectUtil::isKingInCheck(state.getTurn(), state))
-	  std::cerr  << ((state.getTurn() == BLACK)
-			 ? qs.staticValueWithThreat<BLACK>(ev) 
-			 : qs.staticValueWithThreat<WHITE>(ev)) << " ";
-	std::cerr << val << " " << valnull << "\n";
-	// break;
+	if (verbose)
+	{
+	  const char *logfile = "/tmp/q-wo-table.log";
+	  unlink(logfile);
+	  QuiescenceLog::init(logfile);
+	}
+	const int valnull = qsnull.search(state.getTurn(), ev, last_move);
+	if (verbose || (valnull != val))
+	{
+	  std::cerr << state << "\n";
+	  std::cerr << ev.value() << " " ;
+	  if (! EffectUtil::isKingInCheck(state.getTurn(), state))
+	    std::cerr  << ((state.getTurn() == BLACK)
+			   ? qs.staticValueWithThreat<BLACK>(ev) 
+			   : qs.staticValueWithThreat<WHITE>(ev)) << " ";
+	  std::cerr << val << " " << valnull << "\n";
+	  // break;
+	}
       }
       positions += qs.nodeCount();
     }
