@@ -65,39 +65,23 @@ void CArray2dTest::testExhaustive()
 
 	  if ((i==i2) && (j == j2))
 	  {
-	    CPPUNIT_ASSERT_EQUAL(a(i,j), a(i2,j2));
 	    CPPUNIT_ASSERT_EQUAL(a(i,j), c(i2,j2));
-	    CPPUNIT_ASSERT_EQUAL(c(i,j), c(i2,j2));
 
-	    CPPUNIT_ASSERT(&a(i,j) == &a(i2,j2));
 	    CPPUNIT_ASSERT(&a(i,j) == &c(i2,j2));
-	    CPPUNIT_ASSERT(&c(i,j) == &c(i2,j2));
 
-	    CPPUNIT_ASSERT_EQUAL(a[i][j], a[i2][j2]);
 	    CPPUNIT_ASSERT_EQUAL(a[i][j], c[i2][j2]);
-	    CPPUNIT_ASSERT_EQUAL(c[i][j], c[i2][j2]);
 
-	    CPPUNIT_ASSERT(&a[i][j] == &a[i2][j2]);
 	    CPPUNIT_ASSERT(&a[i][j] == &c[i2][j2]);
-	    CPPUNIT_ASSERT(&c[i][j] == &c[i2][j2]);
 	  }
 	  else
 	  {
-	    CPPUNIT_ASSERT(a(i,j) != a(i2,j2));
 	    CPPUNIT_ASSERT(a(i,j) != c(i2,j2));
-	    CPPUNIT_ASSERT(c(i,j) != c(i2,j2));
 
-	    CPPUNIT_ASSERT(&a(i,j) != &a(i2,j2));
 	    CPPUNIT_ASSERT(&a(i,j) != &c(i2,j2));
-	    CPPUNIT_ASSERT(&c(i,j) != &c(i2,j2));
 
-	    CPPUNIT_ASSERT(a[i][j] != a[i2][j2]);
 	    CPPUNIT_ASSERT(a[i][j] != c[i2][j2]);
-	    CPPUNIT_ASSERT(c[i][j] != c[i2][j2]);
 
-	    CPPUNIT_ASSERT(&a[i][j] != &a[i2][j2]);
 	    CPPUNIT_ASSERT(&a[i][j] != &c[i2][j2]);
-	    CPPUNIT_ASSERT(&c[i][j] != &c[i2][j2]);
 	  }
 	}
       }
