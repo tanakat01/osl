@@ -6,12 +6,14 @@
 #include "osl/move.h"
 #include "osl/hashEffectState.h"
 #include "osl/stl/slist.h"
+#include "osl/stl/vector.h"
 #include <boost/scoped_ptr.hpp>
 #include <iosfwd>
 namespace osl
 {
-  class HashKey;
   enum Sennichite { NORMAL, DRAW, BLACK_LOSE, WHITE_LOSE };
+  class RepetitionCounter;
+  bool operator==(const RepetitionCounter& l, const RepetitionCounter& r);
   /**
    * 千日手の検出.
    * 連続王手の千日手(同一局面の最初と4回目の間の一方の指し手が王手のみだった場合)は、連続王手をかけていたほうが負け。
@@ -22,12 +24,13 @@ namespace osl
     class Table;
     boost::scoped_ptr<Table> table;
     int order;
-    int black_continuous_check;
-    int white_continuous_check;
+    osl::vector<int> black_continuous_check;
+    osl::vector<int> white_continuous_check;
   public:
-    typedef osl::slist<unsigned int> list_t;
+    typedef osl::slist<int> list_t;
 
     RepetitionCounter();
+    RepetitionCounter(const RepetitionCounter& c);
     explicit RepetitionCounter(const HashKey& initial);
     ~RepetitionCounter();
     
@@ -35,7 +38,7 @@ namespace osl
      * state の状態で move を(これから)指すことを記録
      */
     void push(const HashEffectState& state, Move move);
-    void pop();
+    void pop(Player last_turn, HashKey last_key);
     Sennichite isSennichite(const HashEffectState& state, Move move) const;
     unsigned int countRepetition(const HashKey&) const;
     list_t getRepetitions(const HashKey&) const;
@@ -46,8 +49,10 @@ namespace osl
      */
     int getLastMove(const HashKey& key) const;
     int getFirstMove(const HashKey& key) const;
-    int blackCheckCount() const { return black_continuous_check; }
-    int whiteCheckCount() const { return white_continuous_check; }
+    int blackCheckCount() const { return black_continuous_check.back(); }
+    int whiteCheckCount() const { return white_continuous_check.back(); }
+
+    friend bool operator==(const RepetitionCounter& l, const RepetitionCounter& r);
   };
 
 }

@@ -249,6 +249,12 @@ void RepetitionCounterTest::testFile(const std::string& filename)
     }
 
     counter.push(state, move);
+    const RepetitionCounter copy(counter);
+    const HashKey new_key = state.getHash().newHashWithMove(move);
+    const Player turn = getPlayer(move);
+    counter.pop(turn, new_key);
+    counter.push(state, move);
+    CPPUNIT_ASSERT(copy == counter);
     state.doMove(move);
     states.push_back(state);
     const int repeated = counter.countRepetition(key);
