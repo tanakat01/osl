@@ -52,9 +52,10 @@ namespace osl
       }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
+	if (! isEffective(env))
+	  return false;
 	const Move lastLastMove=env.history->lastMove(2);
-	return isEffective(env)
-	  && (getFrom(move) == getTo(lastLastMove)) 
+	return (getFrom(move) == getTo(lastLastMove)) 
 	  && Capture::isInCategory(env,move);
       }
 #if 0

@@ -12,7 +12,9 @@
 #include "osl/csa.h"
 #include "osl/csaIOError.h"
 #include "osl/kanjiPrint.h"
-
+#include <boost/format.hpp>
+#include <string>
+#include <map>
 using namespace osl;
 using namespace osl::category;
 
@@ -36,11 +38,59 @@ size_t firstSkip = 0;
 bool verbose = false;
 
 stat::Average totalOrderAverage, totalProbAverage;
-const size_t histogramWidth = 200, histogramLength=8;
-stat::Histogram totalHistogram(histogramWidth, histogramLength);
+const size_t phWidth = 200, phLength=8;
+stat::Histogram totalProbHistogram(phWidth, phLength);
+const size_t ohWidth = 10, ohLength=8;
+stat::Histogram totalOrderHistogram(ohWidth, ohLength);
 
 void testFile(const char *fileName);
 
+struct CategoryRollBook : private ProbOfEachCategory::CallBack
+{
+  struct Data
+  {
+    stat::Average prob, order;
+  };
+  typedef std::map<std::string, Data> map_t;
+  map_t book;
+  void found(const char *name, int prob)
+  {
+    book[name].prob.add(prob);
+  }
+  void registerOrder(const char *name, int order)
+  {
+    book[name].order.add(order);
+  }
+  template <class MG>
+  void analyzeMove(const CategoryEnv& env, Move move)
+  {
+    ProbOfEachCategory a(env, move, this);
+    a.analyze(MG());
+  }
+  void show(std::ostream& os) const
+  {
+    os << "\norder\n";
+    for (map_t::const_iterator p=book.begin(); p!=book.end(); ++p)
+    {
+      if (p->second.order.numElements())
+	os << boost::format("%22s  % 5.1f  % 8d\n") 
+	  % p->first 
+	  % p->second.order.getAverage()
+	  % p->second.order.numElements();
+    }
+    os << "\nprob.\n";
+    for (map_t::const_iterator p=book.begin(); p!=book.end(); ++p)
+    {
+      if (p->second.prob.numElements())
+	os << boost::format("%22s  % 5.1f  % 8d\n") 
+	  % p->first
+	  % p->second.prob.getAverage()
+	  % p->second.prob.numElements();
+    }
+  }
+};
+
+CategoryRollBook book;
 
 int main(int argc, char **argv)
 {
@@ -74,8 +124,10 @@ int main(int argc, char **argv)
 
   std::cout << "\n"
 	    << "order average " << totalOrderAverage.getAverage() << "\n";
+  totalOrderHistogram.show(std::cout);
   std::cout << "prob. average " << totalProbAverage.getAverage() << "\n";
-  totalHistogram.show(std::cout);
+  totalProbHistogram.show(std::cout);
+  book.show(std::cout);
 }
 
 void testFile(const char *filename)
@@ -103,7 +155,8 @@ void testFile(const char *filename)
   MoveStack history;
   CategoryEnv env(&state, 2000, &history);
 
-  stat::Histogram histogram(histogramWidth,histogramLength);
+  stat::Histogram probHistogram(phWidth,phLength);
+  stat::Histogram orderHistogram(ohWidth, ohLength);
   stat::Average orderAverage, probAverage;
   ProbOfEachCategory::Reporter reporter(std::cout);
 
@@ -120,9 +173,12 @@ void testFile(const char *filename)
       const MoveLogProb found = orderAnalyzer.generate(StandardMoveGenerator());
       assert(found.validMove() 
 	     || (std::cerr << state << move << " " << found << " " << filename << "\n",0));
+      orderHistogram.add(order);
       orderAverage.add(order);
-      histogram.add(found.getLogProb());
+      probHistogram.add(found.getLogProb());
       probAverage.add(found.getLogProb());
+      book.registerOrder(category, order);
+      book.analyzeMove<StandardMoveGenerator>(env, move);
 
       if (limit && (found.getLogProb() > limit))
       {
@@ -139,14 +195,13 @@ void testFile(const char *filename)
     state.doMove(move);
     history.push(move);
   }
-  std::cout << "arevage order " << orderAverage.getAverage() << "\n";
+  std::cout << "arevage order " << orderAverage.getAverage() << "\t";
   std::cout << "arevage prob. " << probAverage.getAverage() << "\n";
-  std::cout << "prob. histogram ";
-  histogram.show(std::cout);
 
   totalOrderAverage.merge(orderAverage);
   totalProbAverage.merge(probAverage);
-  totalHistogram.merge(histogram);
+  totalOrderHistogram.merge(orderHistogram);
+  totalProbHistogram.merge(probHistogram);
 }
 
 
