@@ -22,6 +22,7 @@ namespace osl
     using namespace effect_action;
     /**
      * 利きをつける手を生成
+     * AddEffectよりも遅いので今となっては意味はない．
      */
     template<class State,class Action>
     class AddEffectWithEffect
