@@ -1,4 +1,5 @@
 #include "playerTest.h"
+#include "osl/player.h"
 #include <iostream>
 using namespace osl;
 

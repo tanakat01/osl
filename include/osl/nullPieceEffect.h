@@ -1,6 +1,6 @@
 #ifndef _NULL_PIECE_EFFECT_H
 #define _NULL_PIECE_EFFECT_H
-#include <osl/effect.h>
+#include "osl/effect.h"
 namespace osl {
 
   class NullPieceEffect{

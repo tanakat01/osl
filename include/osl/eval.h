@@ -1,10 +1,10 @@
 #ifndef _EVAL_H
 #define _EVAL_H
-#include <osl/player.h>
-#include <osl/ptype.h>
-#include <osl/state.h>
-#include <osl/effect.h>
-#include <osl/hash.h>
+#include "osl/player.h"
+#include "osl/ptype.h"
+#include "osl/state.h"
+#include "osl/effect.h"
+#include "osl/hash.h"
 #include <iostream>
 namespace osl{
   template<Player P>
@@ -388,33 +388,7 @@ namespace osl{
     int pos2Val[PTYPEO_SIZE][POSITION_SIZE];
     static const int yVals[];
   public:
-    PtypeProgressTable(){
-      ptype2Val[PAWN]=PtypeProgressTraits<PAWN>::val;
-      ptype2Val[PPAWN]=PtypeProgressTraits<PPAWN>::val;
-      ptype2Val[LANCE]=PtypeProgressTraits<LANCE>::val;
-      ptype2Val[PLANCE]=PtypeProgressTraits<PLANCE>::val;
-      ptype2Val[KNIGHT]=PtypeProgressTraits<KNIGHT>::val;
-      ptype2Val[PKNIGHT]=PtypeProgressTraits<PKNIGHT>::val;
-      ptype2Val[SILVER]=PtypeProgressTraits<SILVER>::val;
-      ptype2Val[PSILVER]=PtypeProgressTraits<PSILVER>::val;
-      ptype2Val[GOLD]=PtypeProgressTraits<GOLD>::val;
-      ptype2Val[KING]=PtypeProgressTraits<KING>::val;
-      ptype2Val[BISHOP]=PtypeProgressTraits<BISHOP>::val;
-      ptype2Val[PBISHOP]=PtypeProgressTraits<PBISHOP>::val;
-      ptype2Val[ROOK]=PtypeProgressTraits<ROOK>::val;
-      ptype2Val[PROOK]=PtypeProgressTraits<PROOK>::val;
-      for(int i=PTYPE_MIN;i<=PTYPE_MAX;i++){
-	Ptype ptype=static_cast<Ptype>(i);
-	for(int y=1;y<10;y++){
-	  for(int x=9;x>0;x--){
-	    pos2Val[newPtypeO(BLACK,ptype)-PTYPEO_MIN][newPosition(x,y)]=
-	      ptype2Val[i]*yVals[y];
-	    pos2Val[newPtypeO(WHITE,ptype)-PTYPEO_MIN][newPosition(x,10-y)]=
-	      ptype2Val[i]*yVals[y];
-	  }
-	}
-      }
-    }
+    PtypeProgressTable();
     int getVal(PtypeO ptypeo,Position pos) const{
       return pos2Val[ptypeo-PTYPEO_MIN][pos];
     }

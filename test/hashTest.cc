@@ -1,6 +1,7 @@
 #include "hashTest.h"
-#include <osl/record.h>
-#include <osl/csa.h>
+#include "osl/hash.h"
+#include "osl/record.h"
+#include "osl/csa.h"
 #include <fstream>
 #if __GNUG__ >= 3
 #  include <ext/hash_map>

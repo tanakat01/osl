@@ -26,3 +26,12 @@ std::ostream& operator<<(std::ostream& os,const BitXmask mask){
   return os;
 }
 }
+
+osl::BoardTable::BoardTable(){
+  std::fill(setMask,&setMask[POSITION_SIZE],0);
+  for(int x=9;x>0;x--)
+    for(int y=1;y<=9;y++){
+      Position pos=newPosition(x,y);
+      setMask[pos]=1<<x;
+    }
+}

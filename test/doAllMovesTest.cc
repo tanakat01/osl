@@ -1,8 +1,9 @@
 #include "doAllMovesTest.h"
-#include <osl/record.h>
-#include <osl/csa.h>
-#include <osl/perfmon.h>
-#include <osl/move.h>
+#include "osl/doAllMoves.h"
+#include "osl/record.h"
+#include "osl/csa.h"
+#include "osl/perfmon.h"
+#include "osl/move.h"
 #include <fstream>
 using namespace osl;
 

@@ -1,5 +1,6 @@
-#include <iomanip>
 #include "ptypeTest.h"
+#include "osl/ptype.h"
+#include <iomanip>
 using namespace osl;
 
 void ptypeTest::testIsPromoted(){

@@ -1,12 +1,11 @@
-#include <osl/record.h>
-#include <osl/csa.h>
-#include <osl/perfmon.h>
-#include <osl/effect.h>
-#include <osl/numBitmapEffect.h>
-#include <osl/doAllMoves.h>
+#include "doAddEffectMovesTest.h"
+#include "osl/doAddEffectMoves.h"
+#include "osl/record.h"
+#include "osl/csa.h"
+#include "osl/perfmon.h"
+#include "osl/doAllMoves.h"
 #include <algorithm>
 #include <fstream>
-#include "doAddEffectMovesTest.h"
 using namespace osl;
 
 void doAddEffectMovesTest::setUp(){

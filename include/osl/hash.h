@@ -1,13 +1,12 @@
 #ifndef _HASH_H
 #define _HASH_H
 
-#include <osl/board.h>
-#include <osl/ptype.h>
-#include <osl/piece.h>
-#include <osl/move.h>
-#include <osl/state.h>
+#include "osl/board.h"
+#include "osl/ptype.h"
+#include "osl/piece.h"
+#include "osl/move.h"
+#include "osl/state.h"
 
-#include <cstdlib>
 #include <iostream>
 
 namespace osl{
@@ -26,11 +25,7 @@ namespace osl{
     HashKey(int v0,int v1,int v2){
       v[0]=v0; v[1]=v1; v[2]=v2;
     }
-    void setRandom(){
-      v[0]=(unsigned int)random(); 
-      v[1]=(unsigned int)random(); 
-      v[2]=(unsigned int)random();
-    }
+    void setRandom();
     friend std::ostream& operator<<(std::ostream& os,const HashKey& h);
     friend bool operator==(const HashKey& h1,const HashKey& h2){
       if(h1.v[1]!=h2.v[1]) return false;
@@ -221,7 +216,7 @@ void osl::HashState<State,HashT>::print(std::ostream& os) const {
 }
 
 template<class State,class HashT>
-/* inline */ std::ostream& osl::operator<<(std::ostream& os,const osl::HashState<State,HashT>& state){
+std::ostream& osl::operator<<(std::ostream& os,const osl::HashState<State,HashT>& state){
   state.print(os);
   return os;
 }

@@ -1,4 +1,5 @@
 #include "pieceTest.h"
+#include "osl/piece.h"
 #include <iomanip>
 using namespace osl;
 
