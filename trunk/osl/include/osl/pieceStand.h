@@ -29,6 +29,8 @@ namespace osl
    * -  BISHOP   : 2; 3
    * -  carry    : 1; 
    * -  ROOK     : 2; 0
+   *
+   * == を軽くするために carry off の状態を基本とする
    */
   class PieceStand
   {
@@ -39,9 +41,25 @@ namespace osl
   private:
     mutable unsigned int flags;
   public:
-    PieceStand() : flags(0)
+    explicit PieceStand(unsigned int value=0) : flags(value)
     {
     }
+
+    void add(Ptype type, unsigned int num=1)
+    {
+      assert(isBasic(type));
+      assert(num == (num & mask[type]));
+      flags += (num << (shift[type]));
+      assert(testCarries() == 0);	// overflow 検出
+    }
+    void sub(Ptype type, unsigned int num=1)
+    {
+      assert(isBasic(type));
+      assert(num == (num & mask[type]));
+      assert(get(type) >= num);
+      flags -= (num << (shift[type]));
+    }
+
     unsigned int get(Ptype type) const
     {
       return (flags >> (shift[type])) & mask[type];
@@ -49,34 +67,33 @@ namespace osl
     void carriesOff() const { flags &= (~carryMask); }
     void carriesOn()  const { flags |= carryMask; }
     unsigned int testCarries() const { return (flags & carryMask); }
-    void add(Ptype type, unsigned int num)
-    {
-      assert(isBasic(type));
-      assert(num == (num & mask[type]));
-#ifndef NDEBUG
-      carriesOff();
-#endif
-      flags += (num << (shift[type]));
-#ifndef NDEBUG
-      assert(testCarries() == 0);	// overflow 検出
-#endif
-    }
-    void sub(Ptype type, unsigned int num)
-    {
-      assert(isBasic(type));
-      assert(num == (num & mask[type]));
-      assert(get(type) >= num);
-      flags -= (num << (shift[type]));
-    }
     bool isSuperiorOrEqualTo(PieceStand other) const
     {
       carriesOn();
       other.carriesOff();
-      return (((flags - other.flags) & carryMask) == carryMask);
+      const bool result = (((flags - other.flags) & carryMask) == carryMask);
+      carriesOff();
+      return result;
     }
     unsigned int getFlags() const { return flags; }
   };
-  
+
+  inline bool operator==(PieceStand l, PieceStand r)
+  {
+    assert(! l.testCarries());
+    assert(! r.testCarries());
+    return l.getFlags() == r.getFlags();
+  }
+  inline bool operator!=(PieceStand l, PieceStand r)
+  {
+    return ! (l == r);
+  }
+  inline bool operator<(PieceStand l, PieceStand r)
+  {
+    assert(! l.testCarries());
+    assert(! r.testCarries());
+    return l.getFlags() < r.getFlags();
+  }
 } // namespace osl
 
 #endif /* _PIECESTAND_H */

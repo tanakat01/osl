@@ -5,6 +5,7 @@
 #include "osl/csa.h"
 #include <boost/scoped_array.hpp>
 #include <fstream>
+#include <iostream>
 #include <map>
 #if __GNUG__ >= 3
 #  include <ext/hash_map>
@@ -20,7 +21,6 @@ void hashTest::testShow(){
   hash_map<HashKey,int> m; 
 }
 
-//typedef HashState<BitSimpleState,HashKey> SimpleHashState;
 static void testDiffFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
   SimpleHashState hState(rec.getInitialState());

@@ -5,6 +5,7 @@
 
 #include "osl/bitSimpleState.h"
 #include "osl/hash.h"
+#include "osl/hash.tcc"
 
 namespace osl
 {

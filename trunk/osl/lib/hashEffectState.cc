@@ -1,6 +1,7 @@
 /* hashEffectState.cc
  */
 #include "osl/hashEffectState.h"
+#include "osl/hash.tcc"
 
 namespace osl
 {
