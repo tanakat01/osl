@@ -3,7 +3,8 @@
 #ifndef _CATEGORY_DEFENSE_H
 #define _CATEGORY_DEFENSE_H
 
-#include "osl/category/escape.h"
+#include "osl/category/categoryTraits.h"
+#include "osl/category/ptypePtypeProbTable.h"
 
 namespace osl
 {
@@ -11,18 +12,17 @@ namespace osl
   {
     /**
      * 効きを付けて守る手
-     * FIXME:
-     * - 取り返し値を使いたいが escape の表だと確率が高すぎて逆効果
-     * - 攻撃駒の価値と守備駒の価値の差を加えるべき
      */
-    struct AddSupport : public StandardProbabilityCategory
+    struct AddSupport : public TableProbabilityCategory
     {
-      static PieceValueTable probTable; // 850;
+      static PtypePtypeProbTable probTable;
       static const char *getName() { return "AddSupport"; }
       struct Test;
-      static bool isInCategory(const CategoryEnv& env, Move move);
+      static std::pair<bool,size_t> 
+      getIndexIf(const CategoryEnv& env, Move move, int pieceValue);
       template <Player P>
-      static bool isInCategory(const CategoryEnv& env, Move move);
+      static std::pair<bool,size_t> 
+      getIndexIf(const CategoryEnv& env, Move move, int pieceValue);
     };
 
     /**

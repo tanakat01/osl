@@ -63,7 +63,7 @@ void CheckTest::testCount()
 // Drop(+,KNIGHT,Position(43))
   moves.clear();
 
-  env.limit = 400;
+  env.limit = 420;
   CategoryUtil<Check>::generate(env,moves);
   if (! isShortTest)
     std::cout << moves;

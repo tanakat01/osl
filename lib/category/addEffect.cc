@@ -13,8 +13,8 @@ namespace osl
 {
   namespace category
   {
-    DEF_CATEGORY_TABLE(AddEffectProbTable, AddEffect);
-    DEF_CATEGORY_TABLE(AddEffectProbTable, AddEffectToLastMove);
+    DEF_CATEGORY_TABLE(PtypePtypeProbTable, AddEffect);
+    DEF_CATEGORY_TABLE(PtypePtypeProbTable, AddEffectToLastMove);
   }
 }
 

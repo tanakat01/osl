@@ -1,14 +1,16 @@
 /* defense.cc
  */
 #include "osl/category/defense.h"
+#include "osl/category/categoryEnv.h"
 #include "osl/pieceEval.h"
 #include "osl/effectUtil.h"
+#include "osl/moveStack.h"
 
 namespace osl
 {
   namespace category
   {
-DEF_CATEGORY_TABLE(PieceValueTable, AddSupport);
+DEF_CATEGORY_TABLE(PtypePtypeProbTable, AddSupport);
 DEF_CATEGORY_TABLE(PieceValueTable, AntiPromotion);
 DEF_CATEGORY_TABLE(PieceValueTable, AddEffectToLastEffect);
   }
@@ -19,9 +21,13 @@ struct osl::category::AddSupport::Test
   const CategoryEnv::effect_state_t *state;
   PtypeO ptypeo;
   Position supportFrom;
+  int pieceValue;
   bool *result;
-  Test(const CategoryEnv::effect_state_t *s, Move m, bool *r)
-    : state(s), ptypeo(getPtypeO(m)), supportFrom(getTo(m)), result(r)
+  size_t *index;
+  Test(const CategoryEnv::effect_state_t *s, Move m, 
+       int val, bool *r, size_t *i)
+    : state(s), ptypeo(getPtypeO(m)), supportFrom(getTo(m)), 
+      pieceValue(val), result(r), index(i)
   {
   }
   void operator()(Piece p)
@@ -29,58 +35,63 @@ struct osl::category::AddSupport::Test
     const Player opponent = alt(getOwner(p));
     const Position target = getPosition(p);
     if (state->hasEffectBy(opponent, target)
-	&& state->hasEffectFromTo(ptypeo, supportFrom, target))
+	&& state->hasEffectFromTo(ptypeo, supportFrom, target))	// fixme: open attack
     {
       const Piece attacker 
 	= EffectUtil::cheapestPiece(opponent, *state, target);
-      if (ptypeEvalTable.getVal(getPtype(attacker)) 
-	  >= ptypeEvalTable.getVal(getPtype(p)))
-	*result = true;
+      *result = true;
+      *index = probTable.getIndex(getPtype(p), getPtype(attacker),
+				 pieceValue);
     }
-    
   }
 };
 
-template bool osl::category::
-AddSupport::isInCategory<osl::BLACK>(const CategoryEnv&, Move);
-template bool osl::category::
-AddSupport::isInCategory<osl::WHITE>(const CategoryEnv&, Move);
+template std::pair<bool,size_t> osl::category::
+AddSupport::getIndexIf<osl::BLACK>(const CategoryEnv&, Move, int);
+template std::pair<bool,size_t> osl::category::
+AddSupport::getIndexIf<osl::WHITE>(const CategoryEnv&, Move, int);
 
+/**
+ * move が，敵の利きのある味方の駒に利きをつける
+ */
 template<osl::Player P>
-bool osl::category::
-AddSupport::isInCategory(const CategoryEnv& env, Move move)
+std::pair<bool,size_t> osl::category::
+AddSupport::getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
 {
-  bool result = false;
-  Test t(env.state, move, &result);
+  bool match = false;
+  size_t index = 0;
+  Test t(env.state, move, pieceValue, &match, &index);
   (*env.state).template forEachOnBoard<P,ROOK,Test>(t);
-  if (result)
-    return true;
+  if (match)
+    return std::make_pair(true,index);
   (*env.state).template forEachOnBoard<P,BISHOP,Test>(t);
-  if (result)
-    return true;
+  if (match)
+    return std::make_pair(true,index);
   (*env.state).template forEachOnBoard<P,GOLD,Test>(t);
-  if (result)
-    return true;
+  if (match)
+    return std::make_pair(true,index);
   (*env.state).template forEachOnBoard<P,SILVER,Test>(t);
-  if (result)
-    return true;
+  if (match)
+    return std::make_pair(true,index);
   (*env.state).template forEachOnBoard<P,KNIGHT,Test>(t);
-  if (result)
-    return true;
+  if (match)
+    return std::make_pair(true,index);
   (*env.state).template forEachOnBoard<P,LANCE,Test>(t);
-  if (result)
-    return true;
+  if (match)
+    return std::make_pair(true,index);
   (*env.state).template forEachOnBoard<P,PAWN,Test>(t);
-  return result;
+  if (match)
+    return std::make_pair(true,index);
+  return std::make_pair(false,0u);
 }
 
-bool osl::category::
-AddSupport::isInCategory(const CategoryEnv& env, Move move)
+std::pair<bool,size_t> osl::category::
+AddSupport::getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
 {
   if (getPlayer(move) == BLACK)
-    return isInCategory<BLACK>(env, move);
+    return getIndexIf<BLACK>(env, move, pieceValue);
   else
-    return isInCategory<WHITE>(env, move);
+    return getIndexIf<WHITE>(env, move, pieceValue);
 }
 
 struct osl::category::AddEffectToLastEffect::CheckEffect

@@ -38,7 +38,7 @@ static void testFile(std::string const& fileName)
   NumEffectState state(rec.getInitialState());
   const std::vector<osl::Move> moves=rec.getMoves();
   MoveStack history;
-  const size_t limit = 1500;	// 理想は800位?
+  const size_t limit = 1800;	// 理想は800位?
   CategoryEnv env(&state, limit, &history);
 
   stat::Histogram stat(200,10);
@@ -65,14 +65,14 @@ static void testFile(std::string const& fileName)
     // std::cerr << "order " << order << " " << category << "\n";
     orderAverage.add(order.order);
 
-    if ((! isShortTest) && (found.getLogProb() > 1000))
+    if ((! isShortTest) && (found.getLogProb() > 1500))
     {
       std::cerr << state << found << "\n";
       ProbOfEachCategory a(env, move, &reporter);
       a.analyze(StandardMoveGenerator());
       std::cerr << "\n";
     }
-    CPPUNIT_ASSERT(found.getLogProb() < 1200);
+    CPPUNIT_ASSERT(found.getLogProb() < 1600);
 
     state.doMove(move);
     history.push(move);

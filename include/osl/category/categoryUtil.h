@@ -106,7 +106,7 @@ namespace osl
 		    Int2Type<TABLE>)
       {
 	// 今のところ getIndex を経由するよりも自分で全部作らせた方が速い
-	// see AddEffect
+	// see AddEffect, Escape
 	Category::generate(env, out);
 	out.sortByProbability();
       }

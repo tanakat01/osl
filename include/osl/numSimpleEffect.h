@@ -351,10 +351,11 @@ namespace osl
     /**
      * attackerPieceがtargetPositionに利きを持つかどうか
      * targetPositionは空白でも良い
-     * @param attackerPiece
+     * @param attackerPiece 攻撃駒
      * @param targetPosition
      */
-    bool pieceHasEffectTo(Piece attackerPiece,Position targetPosition){
+    bool pieceHasEffectTo(Piece attackerPiece,Position targetPosition) const
+    {
       assert(isPiece(attackerPiece) && isOnBoard(targetPosition));
       NumBitmapEffect effect=effects.getEffect(targetPosition);
       int num=getNum(attackerPiece);
