@@ -1,6 +1,7 @@
 /* effect5x3.cc
  */
 #include "osl/progress/effect5x3.h"
+#include "osl/apply_move/applyMove.h"
 
 int osl::progress::
 Effect5x3::makeProgress(Player defense, const NumEffectState& state)
@@ -40,6 +41,60 @@ Effect5x3::makeProgress(Player defense, const NumEffectState& state)
   return sum_effect * 8 + sum_pieces;
 }
 
+int osl::progress::
+Effect5x3::progress16AfterMove(const NumEffectState& state, Move move) const
+{
+  // dummy implementation for prototyping
+  NumEffectState state_copy(state);
+  ApplyMoveOfTurn::doMove(state_copy, move);
+  Effect5x3 new_progress(state_copy);
+  return new_progress.progress16();
+}
+
+void osl::progress::
+Effect5x3::doSimpleMove(const NumEffectState& state,
+			Position from, Position to,  int promote_mask)
+{
+  // dummy implementation for prototyping
+  const Ptype old_ptype = state.getPieceOnBoard(from).ptype();
+  const Ptype new_ptype = (promote_mask ? promote(old_ptype) : old_ptype);
+  const Move move(from, to, new_ptype, PTYPE_EMPTY, 
+		  promote_mask, state.getTurn());
+
+  NumEffectState state_copy(state);
+  ApplyMoveOfTurn::doMove(state_copy, move);
+  Effect5x3 new_progress(state_copy);
+  *this = new_progress;
+}
+
+void osl::progress::
+Effect5x3::doDropMove(const NumEffectState& state,Position to,Ptype ptype)
+{
+  // dummy implementation for prototyping
+  const Move move(to, ptype, state.getTurn());
+
+  NumEffectState state_copy(state);
+  ApplyMoveOfTurn::doMove(state_copy, move);
+  Effect5x3 new_progress(state_copy);
+  *this = new_progress;
+}
+
+void osl::progress::
+Effect5x3::doCaptureMove(const NumEffectState& state,
+			 Position from, Position to, 
+			 Piece victim,int promote_mask)
+{
+  // dummy implementation for prototyping
+  const Ptype old_ptype = state.getPieceOnBoard(from).ptype();
+  const Ptype new_ptype = (promote_mask ? promote(old_ptype) : old_ptype);
+  const Move move(from, to, new_ptype, victim.ptype(), 
+		  promote_mask, state.getTurn());
+
+  NumEffectState state_copy(state);
+  ApplyMoveOfTurn::doMove(state_copy, move);
+  Effect5x3 new_progress(state_copy);
+  *this = new_progress;
+}
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

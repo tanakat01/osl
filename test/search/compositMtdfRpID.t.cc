@@ -8,7 +8,8 @@
 #include "osl/search/analyzer/tableAnalyzer.h"
 #include "osl/search/analyzer/dotAnalyzerAll.h"
 #include "osl/state/hashEffectState.h"
-#include "osl/eval/compositEval.h"
+// #include "osl/eval/compositEval.h"
+#include "osl/eval/ppair/piecePairPieceEval.h"
 #include "osl/category/standardMoveGenerator.h"
 #include "osl/record/csaString.h"
 
@@ -46,10 +47,13 @@ CPPUNIT_TEST_SUITE_REGISTRATION(CompositMtdfRpIDTest);
 void CompositMtdfRpIDTest::tryLoad()
 {
   const char *filename = PPAIRFILE;
-  CPPUNIT_ASSERT(eval::PiecePairRawTable::Table.loadFromBinaryOnce(filename));
+  // CPPUNIT_ASSERT(eval::PiecePairRawTable::Table.loadFromBinaryOnce(filename));
+  CPPUNIT_ASSERT(eval::PiecePairPieceTable::Table.setUp(filename));
 }
 
-typedef MTDF<eval::CompositEval,StandardMoveGenerator,
+// typedef MTDF<eval::CompositEval,StandardMoveGenerator,
+// 	     SimpleHashTable,SearchRecorder,RealizationProbability> RpMtdf;
+typedef MTDF<eval::PiecePairPieceEval,StandardMoveGenerator,
 	     SimpleHashTable,SearchRecorder,RealizationProbability> RpMtdf;
 
 

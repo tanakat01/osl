@@ -32,7 +32,7 @@ extern bool isShortTest;
 void PiecePairRawEvalTest::testLoad()
 {
   const char *filename = PPAIRFILE;
-  CPPUNIT_ASSERT(PiecePairRawTable::Table.loadFromBinaryOnce(filename));
+  CPPUNIT_ASSERT(PiecePairRawEval::setUp(filename));
 }
 
 void PiecePairRawEvalTest::testEval()

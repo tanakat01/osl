@@ -4,98 +4,107 @@
 #define _COMPOSITEVAL_H
 
 #include "osl/eval/pieceEval.h"
-#include "osl/eval/ppair/piecePairRawEval.h"
-#include "osl/progress/ptypeProgress.h"
+#include "osl/eval/ppair/piecePairPieceEval.h"
+#include "osl/eval/ppair/endgameEval.h"
+#include "osl/progress/effect5x3.h"
+#include "osl/state/numEffectState.h"
 namespace osl
 {
   namespace eval
   {
+    /**
+     * 序盤と終盤の内分を使う評価関数.
+     * 必要ができれば，序盤と終盤の評価関数をtemplate parameterにする．
+     */
     class CompositEval
     {
-      PieceEval pieceEv;
-      PiecePairRawEval pairEv;
-      progress::PtypeProgress progress;
     public:
-      template<class State>
-      CompositEval(State const& state);
-
-      static const int pieceBias = 1;
-      static const int progressMax = 300;
-      static int composeValue(int val, int valPair, int /*progress*/)
+      typedef PiecePairPieceEval opening_eval_t;
+      typedef EndgameEval endgame_eval_t;
+    private:
+      opening_eval_t opening_eval;
+      endgame_eval_t endgame_eval;
+      progress::Effect5x3 current_progress;
+    public:
+      CompositEval(const NumEffectState& state) 
+	: opening_eval(state), endgame_eval(state),
+	  current_progress(state)
       {
-	// minusInfty の計算に使うので律儀にここで max をとるか，
-	// 絶対に越えない値を progressMax に指定する必要がある．
-	const int result = val*pieceBias
-	  + valPair 
-#if 0
-	  *std::max(progress, progressMax)
-#endif
-	  ;
+      }
+
+      static int composeValue(int value_opening, int value_endgame, 
+			      int progress16)
+      {
+	assert(progress16 >= 0);
+	assert(progress16 < 16);
+	const int result = value_opening*progress16
+	  + value_endgame*(16-progress16);
 	assert(result % 2 == 0);
 	return result;
       }
-      int getProgress() const { return progress.progress(); }
+      int progress16() const { return current_progress.progress16(); }
       int value() const
       {
-	return composeValue(pieceEv.value(), pairEv.value(), 
-			    getProgress()); 
+	return composeValue(opening_eval.value(), endgame_eval.value(), 
+			    progress16()); 
       }
       /** 歩1枚の価値 MTDF が使う */
       static int pawnValue()
       {
-	return composeValue(PieceEval::pawnValue(), 0, 0);
+	return PieceEval::pawnValue();
       }
-      template <class State>
-      int diffWithMove(const State& state, Move move) const
+
+      int diffWithMove(const NumEffectState& state, Move move) const
       {
-	assert(progress::PtypeProgress::getProgress(state) == getProgress());
-	return composeValue(PieceEval::diffWithMove(state, move),
-			    PiecePairRawEval::diffWithMove(state, move),
-			    getProgress());
+	const int diff_opening = opening_eval_t::diffWithMove(state,move);
+	const int diff_endgame = endgame_eval_t::diffWithMove(state,move);
+	const int new_progress16
+	  = current_progress.progress16AfterMove(state, move);
+	if (progress16() == new_progress16)
+	  return composeValue(diff_opening, diff_endgame, new_progress16);
+	return composeValue(opening_eval.value() + diff_opening,
+			    endgame_eval.value() + diff_endgame,
+			    new_progress16)
+	  - value();
       }
-      template<class State> 
-      void doSimpleMove(State const& state,Position from, Position to, 
-			int promoteMask)
+      void doSimpleMove(const NumEffectState& state,
+			Position from, Position to,  int promote_mask)
       {
-	pieceEv.doSimpleMove(state,from,to,promoteMask);
-	pairEv.doSimpleMove(state,from,to,promoteMask);
-	progress.doSimpleMove(state,from,to,promoteMask);
+	opening_eval.doSimpleMove(state,from,to,promote_mask);
+	endgame_eval.doSimpleMove(state,from,to,promote_mask);
+	current_progress.doSimpleMove(state,from,to,promote_mask);
       }
-      template<class State> 
-      void doDropMove(State const& state,Position to,Ptype ptype)
+      void doDropMove(const NumEffectState& state,Position to,Ptype ptype)
       {
-	pieceEv.doDropMove(state,to,ptype);
-	pairEv.doDropMove(state,to,ptype);
-	progress.doDropMove(state,to,ptype);
+	opening_eval.doDropMove(state,to,ptype);
+	endgame_eval.doDropMove(state,to,ptype);
+	current_progress.doDropMove(state,to,ptype);
       }
-      template<class State> 
-      void doCaptureMove(State const& state,Position from, Position to, 
-			 Piece victim,int promoteMask)
+      void doCaptureMove(const NumEffectState& state,
+			 Position from, Position to, 
+			 Piece victim,int promote_mask)
       {
-	pieceEv.doCaptureMove(state,from,to,victim,promoteMask);
-	pairEv.doCaptureMove(state,from,to,victim,promoteMask);
-	progress.doCaptureMove(state,from,to,victim,promoteMask);
+	opening_eval.doCaptureMove(state,from,to,victim,promote_mask);
+	endgame_eval.doCaptureMove(state,from,to,victim,promote_mask);
+	current_progress.doCaptureMove(state,from,to,victim,promote_mask);
       }
     public:
       template <Player P>
       static int minusInfty()
       {
-	return composeValue(PieceEval::minusInfty<P>(),
-			    PiecePairRawEval::minusInfty<P>(),
-			    progressMax);
+	assert(opening_eval_t::minusInfty<P>() 
+	       == endgame_eval_t::minusInfty<P>());
+	return opening_eval_t::minusInfty<P>();
       }
 
       static int captureValue(PtypeO ptypeO)
       {
-	return composeValue(PieceEval::captureValue(ptypeO), 0, progressMax);
+	assert(opening_eval_t::captureValue(ptypeO)
+	       == endgame_eval_t::captureValue(ptypeO));
+	return opening_eval_t::captureValue(ptypeO);
       }
     };
 
-    template<class State>
-    CompositEval::CompositEval(State const& state) 
-      : pieceEv(state), pairEv(state), progress(state)
-    {
-    }
   } // namespace eval
 } // namespace osl
 

@@ -58,7 +58,7 @@ loadFromBinaryFile(const char *filename) const
 
 bool osl::eval::ppair::
 PiecePairRawTable::
-loadFromBinaryOnce(const char *filename) const
+setUp(const char *filename) const
 {
   static std::string filename_memory;
   if (! filename_memory.empty())

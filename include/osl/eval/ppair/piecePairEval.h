@@ -4,7 +4,7 @@
 #define _PIECE_PAIR_EVAL_H
 
 #include "osl/eval/ppair/piecePairIndex.h"
-#include "osl/eval/ptypeEvalTraits.h"
+#include "osl/eval/pieceEval.h"
 #include "osl/eval/evalTraits.h"
 #include "osl/state/simpleState.h"
 #include "osl/move.h"
@@ -62,10 +62,14 @@ namespace osl
 	  return minusInfty(Int2Type<P>());
 	}
 
-	/** 歩1枚の価値 MTDF が使う */
+	/** 歩1枚の価値 */
 	static int pawnValue()
 	{
 	  return PtypeEvalTraits<PAWN>::val; 
+	}
+	static int captureValue(PtypeO ptypeo)
+	{
+	  return PieceEval::captureValue(ptypeo); 
 	}
 	static void showValues(std::ostream&, const SimpleState&, const container::PieceValues&);
       };
@@ -126,6 +130,11 @@ namespace osl
 	 * - 但し，A,Bのどちらか(のみ)玉の時には，玉でない方に関係の点数を集める
 	 */
 	static void setValues(const SimpleState&, container::PieceValues&);
+
+	static bool setUp(const char *filename)
+	{
+	  return Table::Table.setUp(filename);
+	}
       };
 
       /**
