@@ -233,7 +233,7 @@ namespace osl {
   }
   template<>
   inline Offset offsetBy<WHITE>(Offset offset){ 
-    return static_cast<Offset>(static_cast<int>(offset));
+    return static_cast<Offset>(-static_cast<int>(offset));
   }
 
 
