@@ -3,7 +3,10 @@
 
 #include "osl/eval/ppair/piecePairPieceEval.h"
 #include "osl/eval/ppair/piecePairRawEval.h"
-#include "osl/eval/ppair/endgameEval.h"
+#include "osl/eval/endgame/attackDefense.h"
+#include "osl/eval/endgame/attackKing.h"
+#include "osl/eval/endgame/defenseKing.h"
+#include "osl/eval/endgame/kingPieceValues.h"
 #include "osl/eval/compositEval.h"
 #include "osl/container/pieceValues.h"
 #include "osl/record/csaRecord.h"
@@ -17,11 +20,12 @@
 
 using namespace osl;
 using namespace osl::eval;
+using namespace osl::eval::endgame;
 
 void usage(const char *prog)
 {
   using namespace std;
-  cerr << "Usage: " << prog << " [-a] [-t raw|piece|endgame|composit] [-f pair-file-name] csa-filename"
+  cerr << "Usage: " << prog << " [-a] [-t raw|piece|attack|defense|endgame|composit] [-f pair-file-name] csa-filename"
        << endl;
   exit(1);
  }
@@ -34,7 +38,7 @@ int main(int argc, char **argv)
   const char *program_name = argv[0];
   bool error_flag = false;
 
-  const char *table_filename = OSL_HOME "/data/sibling.pair";
+  const char *table_filename = OSL_HOME "/data/sibling-attack.pair";
   std::string eval_type = "piece";
   
   extern char *optarg;
@@ -68,30 +72,23 @@ int main(int argc, char **argv)
   }
 }
 
-void show_composit(const SimpleState& state)
-{
-  std::cout << state;
-}
-
 void show(const SimpleState& state, const std::string& eval_type)
 {
   std::cout << state;
-  if (eval_type == "composit")
-  {
-    show_composit(state);
-    return;
-  }
-
   PieceValues values;
-  if (eval_type == "piece")
+  if (eval_type == "endgame")
+    AttackDefense::setValues(state, values);
+  else if (eval_type == "attack")
+    KingPieceValues<AttackKing>::setValues(state, values);
+  else if (eval_type == "defense")
+    KingPieceValues<DefenseKing>::setValues(state, values);
+  else if (eval_type == "piece")
     PiecePairPieceEval::setValues(state, values);
   else if (eval_type == "raw")
     PiecePairRawEval::setValues(state, values);
-  else if (eval_type == "endgame")
-    EndgameEval::setValues(state, values);
   else
     throw std::runtime_error("unknown function type "+eval_type);
-  ppair::PiecePairEvalBase::showValues(std::cout, state, values);
+  values.showValues(std::cout, state);
 }
 
 void show(const char *filename, const std::string& eval_type)

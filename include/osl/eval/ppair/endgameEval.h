@@ -28,7 +28,7 @@ namespace osl
       };
 
       /**
-       * 評価関数: PiecePairRawEval に PieceEval の点数を
+       * (obsolete) 評価関数: PiecePairRawEval に PieceEval の点数を
        * 玉の位置を考慮しながら加えたもの
        */
       class EndgameEval

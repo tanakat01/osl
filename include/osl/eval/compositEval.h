@@ -13,7 +13,7 @@ namespace osl
   namespace eval
   {
     /**
-     * 序盤と終盤の内分を使う評価関数.
+     * (unstable) 序盤と終盤の内分を使う評価関数.
      * 必要ができれば，序盤と終盤の評価関数をtemplate parameterにする．
      */
     class CompositEval

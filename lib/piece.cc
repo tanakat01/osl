@@ -1,4 +1,5 @@
 #include "osl/piece.h"
+#include "osl/ptypeTraits.h"
 #include <boost/static_assert.hpp>
 #include <iostream>
 #include <stdexcept>
@@ -23,6 +24,13 @@ std::ostream& osl::operator<<(std::ostream& os,const Piece piece)
   return os;
 }
 
+const osl::Piece osl::Piece::makeKing(Player owner, Position position)
+{
+  const int number = ((owner == BLACK)
+		      ? KingTraits<BLACK>::index
+		      : KingTraits<WHITE>::index);
+  return Piece(owner, KING, number, position);
+}
 
 
 // ;;; Local Variables:

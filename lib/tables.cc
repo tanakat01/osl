@@ -17,6 +17,8 @@
 #include "osl/eval/ppair/piecePairRawEval.h"
 #include "osl/eval/ppair/piecePairPieceEval.h"
 #include "osl/eval/ppair/endgameEval.h"
+#include "osl/eval/endgame/attackKing.h"
+#include "osl/eval/endgame/defenseKing.h"
 
 namespace osl
 {
@@ -114,6 +116,9 @@ namespace osl
   const eval::ppair::PiecePairRawTable eval::ppair::PiecePairRawTable::Table;
   const eval::ppair::PiecePairPieceTable eval::ppair::PiecePairPieceTable::Table;
   const eval::ppair::EndgameTable eval::ppair::EndgameTable::Table;
+
+  const eval::endgame::AttackKing::Table eval::endgame::AttackKing::table;
+  const eval::endgame::DefenseKing::Table eval::endgame::DefenseKing::table;
 }
 
 
