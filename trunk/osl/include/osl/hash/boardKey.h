@@ -85,7 +85,7 @@ namespace hash
 			 const GeneralBoardKey<Integer,SIZE>& r)
   {
     for(size_t i=0;i<SIZE;i++)
-      if(l[i]!=r[i]) return false;
+      if (l[i]!=r[i]) return false;
     return true;
   }
   template<typename Integer,size_t SIZE>
@@ -103,7 +103,7 @@ namespace hash
 			 const GeneralBoardKey<Integer,SIZE>& r)
   {
     for(size_t i=0;i<SIZE-1;i++)
-      if(l[i]!=r[i]) return l[i]<r[i];
+      if (l[i]!=r[i]) return l[i]<r[i];
     return l[SIZE-1]<r[SIZE-1];
   }
 
@@ -192,8 +192,8 @@ namespace hash
   inline bool operator<(const GeneralSignatureBoardKey<T>& l,
 			const GeneralSignatureBoardKey<T>& r)
   {
-    if(l.getSignature() < r.getSignature()) return true;
-    else if(r.getSignature() < l.getSignature()) return false;
+    if (l.getSignature() < r.getSignature()) return true;
+    else if (r.getSignature() < l.getSignature()) return false;
     return l.getBoardKey() < r.getBoardKey();
   }
 
@@ -258,7 +258,7 @@ namespace hash
       pieceStand.subAtmostOnePiece(r.pieceStand);
       return *this;
     }
-    PieceStand blackStand() const 
+    const PieceStand blackStand() const 
     { 
       return pieceStand;
     }
@@ -305,8 +305,8 @@ namespace hash
   inline bool operator<(const GeneralHashKey<T>& l,
 			const GeneralHashKey<T>& r)
   {
-    if(l.pieceStand < r.pieceStand) return true;
-    else if(r.pieceStand < l.pieceStand) return false;
+    if (l.pieceStand < r.pieceStand) return true;
+    else if (r.pieceStand < l.pieceStand) return false;
     return l.signatureKey < r.signatureKey;
   }
 

@@ -53,8 +53,7 @@ namespace osl
     
     const Sennichite isSennichite(const HashEffectState& state, Move move) const;
   private:
-    const Sennichite isAlmostSennichiteUnsafe(const HashKey& key,
-					      int first_move) const
+    const Sennichite isAlmostSennichiteUnsafe(int first_move) const
     {
       assert(first_move >= 0);
       const int duration = (order() - first_move) / 2;
@@ -73,7 +72,7 @@ namespace osl
       const int first_move = getFirstMove(key);
       if (first_move < 0)
 	return Sennichite::NORMAL();
-      return isAlmostSennichiteUnsafe(key, first_move);
+      return isAlmostSennichiteUnsafe(first_move);
     }    
     unsigned int countRepetition(const HashKey&) const;
     const list_t getRepetitions(const HashKey&) const;

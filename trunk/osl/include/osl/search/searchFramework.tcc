@@ -7,6 +7,7 @@
 #include "osl/search/quiescenceSearch.h"
 #include "osl/search/shouldPromoteCut.h"
 #include "osl/search/searchMoveVector.h"
+#include "osl/search/dominanceCheck.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/category/categoryListUtil.h"
@@ -101,10 +102,33 @@ namespace osl
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P, class Helper>
-void osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+int osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 searchWithMove(const MoveLogProb& ml, Helper& helper)
 {
   const Move move = ml.getMove();
+  assert(P == move.player());
+  const HashKey new_hash = state.getHash().newHashWithMove(move);
+  // ÀéÆü¼ê³ÎÇ§
+  const Sennichite next_sennichite
+    = repetition_counter.isAlmostSennichite(new_hash);
+  if (next_sennichite.isDraw())
+    return base_t::drawValue();
+  if (next_sennichite.hasWinner())
+    return base_t::loopWinValue(next_sennichite.winner());
+  assert(next_sennichite.isNormal());
+
+  // Í¥±Û´Ø·¸³ÎÇ§
+  const DominanceCheck::Result has_dominance
+    = DominanceCheck::detect(repetition_counter.history(), new_hash);
+  if (has_dominance == DominanceCheck::LOSE)
+    return base_t::loopWinValue(alt(P));
+  if (has_dominance == DominanceCheck::WIN)
+    return base_t::loopWinValue(P);
+
+  // Ãµº÷
+  int result;
+  helper.setResultAddress(&result);
+
   base_t::recorder.countNode(curLimit);
 
   assert((!move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
@@ -120,6 +144,8 @@ searchWithMove(const MoveLogProb& ml, Helper& helper)
 
   repetition_counter.pop();
   history.pop();
+
+  return result;
 }
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>

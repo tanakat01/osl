@@ -147,11 +147,14 @@ namespace osl
 	const SearchMove& moved;
 	AlphaBetaWindow window;
 	int *result;
-	DoUndoAlphaBeta(AlphaBeta *s, const SearchMove& md, AlphaBetaWindow w,
-			int *r)
-	  : searcher(s), moved(md), window(w), result(r)
+	DoUndoAlphaBeta(AlphaBeta *s, const SearchMove& md, AlphaBetaWindow w)
+	  : searcher(s), moved(md), window(w)
 	{
 	  assert(P == md.getMove().player());
+	}
+	void setResultAddress(int *result)
+	{
+	  this->result = result;
 	}
 	void operator()(Position /*lastTo*/)
 	{
@@ -269,26 +272,9 @@ alphaBetaSearch(const SearchMove& move,
     throw misc::NoMoreTime();
 
   typedef alpha_beta::DoUndoAlphaBeta<AlphaBeta,P> helper_t;
-  int value;
-
-  const HashKey new_hash
-    = framework_t::state.getHash().newHashWithMove(move.getMove());
-  const Sennichite next_sennichite
-    = framework_t::repetition_counter.isAlmostSennichite(new_hash);
-  if (next_sennichite.isDraw())
-  {
-    value = framework_t::drawValue();
-  }
-  else if (next_sennichite.hasWinner())
-  {
-    value = framework_t::winValue(next_sennichite.winner());
-  }
-  else
-  {
-    assert(next_sennichite.isNormal());
-    helper_t helper(this, move, w, &value);
-    framework_t::template searchWithMove<P,helper_t>(move.moveLogProb(), helper);
-  }
+  helper_t helper(this, move, w);
+  const int value
+    = framework_t::template searchWithMove<P,helper_t>(move.moveLogProb(), helper);
 
   if (eval::betterThan(P, value, baseVal))
   {

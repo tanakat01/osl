@@ -38,9 +38,19 @@ namespace osl
 	else
 	  return eval_t::template minusInfty<WHITE>();
       }
+      /**
+       * 勝の値
+       */
       static int winValue(Player P) 
       {
 	return minusInfty(alt(P)) - eval::delta(P)*2;
+      }
+      /**
+       * 駒得するループまたは相手の王手千日手の値 (ほぼ勝)
+       */
+      static int loopWinValue(Player P) 
+      {
+	return minusInfty(alt(P)) - eval::delta(P)*4;
       }
       static int isWinValue(Player P, int val) 
       {
