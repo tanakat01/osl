@@ -278,9 +278,13 @@ namespace osl{
     }
 
     DirectionTable();
-    Direction getLongDirection(Offset offset) const{
+    /** @param P どちらのPlayerにとっての方向かを指定 */
+    template <Player P>
+    Direction getLongDirection(Offset offset) const
+    {
       assert(-((8*BOARD_WIDTH)+8)<=offset && offset<=8*BOARD_WIDTH+8);
-      return directions[static_cast<int>(offset)+8*BOARD_WIDTH+8];
+      const Offset blackOffset = makeBlackOffset<P>(offset);
+      return directions[static_cast<int>(blackOffset)+8*BOARD_WIDTH+8];
     }
     /**
      * Longの利きの可能性のあるoffsetの場合は, 反復に使う offsetを

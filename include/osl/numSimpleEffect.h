@@ -167,7 +167,7 @@ namespace osl
 	mask1&= ~(1<<num32);
 	int num=num32+32;
 	Position from=getPosition(getPieceOf(num));
-	Direction dir=directionTable.getLongDirection(to-from);
+	Direction dir=directionTable.getLongDirection<BLACK>(to-from);
 	if (dir==DirectionPlayerTraits<Dir,P>::directionByBlack)
 	  return true;
       }
