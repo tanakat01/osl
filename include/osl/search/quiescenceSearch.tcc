@@ -107,8 +107,9 @@ template <class State, class EvalT>
 template <osl::Player P, bool allowCut> 
 inline
 bool osl::search::QuiescenceSearch<State,EvalT>::
-examineMoves(const MoveVector& moves, int& alpha, int beta, int depth, eval_t ev)
+examineMoves(int& curVal, const MoveVector& moves, int& alpha, int beta, int depth, eval_t ev)
 {
+  assert(EvalTraits<P>::notLessThan(alpha, curVal));
   const Player Opponent = PlayerTraits<P>::opponent;
   const Position myKing = state.template getKingPosition<P>();
   const Position opKing = state.template getKingPosition<Opponent>();
@@ -125,7 +126,7 @@ examineMoves(const MoveVector& moves, int& alpha, int beta, int depth, eval_t ev
 
       // 王手がらみでないと連続して取れる可能性が低いので，価値の低い取りは枝刈
       const Position to = getTo(move);
-      if (EvalTraits<P>::notLessThan(alpha, newEv.getVal())
+      if (EvalTraits<P>::notLessThan(curVal, newEv.getVal())
 	  && (! Neighboring8::isNeighboring8(to, myKing))
 	  && (! state.hasEffectFromTo(getPtypeO(move), to, opKing)))
 	continue;
@@ -150,12 +151,15 @@ examineMoves(const MoveVector& moves, int& alpha, int beta, int depth, eval_t ev
       helper(result, this, alpha, beta, depth, newEv);
     ApplyMove<P>::doUndoMove(state, move, helper);
     // std::cerr << "- " << depth << " " << move << " " << result << "\n";
-    
-    if (EvalTraits<P>::betterThan(result, alpha))
+    if (EvalTraits<P>::betterThan(result, curVal))
     {
-      alpha = result;
-      if (EvalTraits<P>::notLessThan(result, beta))
-	return true;
+      curVal = result;
+      if (EvalTraits<P>::betterThan(result, alpha))
+      {
+	alpha = result;
+	if (EvalTraits<P>::notLessThan(result, beta))
+	  return true;
+      }
     }
   }
   return false;
@@ -175,62 +179,65 @@ search(int alpha, int beta, int depth, eval_t ev, Position lastTo)
   MoveVector moves;
   if (EffectUtil::isKingInCheck(P, state))
   {
+    int curVal = winValue(alt(P));
     // 王手がかかっている時はきちんと逃げる
     StoreMoveAction store(moves);
     GenerateEscapeMoves<P,State,StoreMoveAction>::
       generateMoves(state, state.template getKingPiece<P>(), store);
-    examineMoves<P,false>(moves, alpha, beta, depth, ev);
+    examineMoves<P,false>(curVal, moves, alpha, beta, depth, ev);
     // 打歩詰はdrop の王手が無ければ気にしなくて良い
-    return alpha;
+    return curVal;
   }
 
   // 王手でなければパスを認めるので最初に getVal() する
-  alpha = EvalTraits<P>::max(alpha, ev.getVal());
-  if ((depth >= maxDepth)
-      || EvalTraits<P>::notLessThan(alpha, beta))
-    return alpha;
+  int curVal = ev.getVal();
+  if (depth >= maxDepth)
+    return curVal;
+  alpha = EvalTraits<P>::max(alpha, curVal);
+  if (EvalTraits<P>::notLessThan(alpha, beta))
+    return curVal;
 
   // TakeBack 優先
   const Piece lastPiece = state.getPieceOnBoard(lastTo);
   generateCaptureMoves<P>(lastPiece, moves);
-  if (examineMoves<P,true>(moves, alpha, beta, depth, ev))
-      return alpha;
+  if (examineMoves<P,true>(curVal, moves, alpha, beta, depth, ev))
+      return curVal;
   
   // 後は取る手
   moves.clear();
   generateCaptureMoves<P,ROOK>(moves, lastPiece);
-  if (examineMoves<P,true>(moves, alpha, beta, depth, ev))
-    return alpha;
+  if (examineMoves<P,true>(curVal, moves, alpha, beta, depth, ev))
+    return curVal;
 
   moves.clear();
   generateCaptureMoves<P,BISHOP>(moves, lastPiece);
-  if (examineMoves<P,true>(moves, alpha, beta, depth, ev))
-    return alpha;
+  if (examineMoves<P,true>(curVal, moves, alpha, beta, depth, ev))
+    return curVal;
 
   moves.clear();
   generateCaptureMoves<P,GOLD>(moves, lastPiece);
-  if (examineMoves<P,true>(moves, alpha, beta, depth, ev))
-    return alpha;
+  if (examineMoves<P,true>(curVal, moves, alpha, beta, depth, ev))
+    return curVal;
 
   moves.clear();
   generateCaptureMoves<P,SILVER>(moves, lastPiece);
-  if (examineMoves<P,true>(moves, alpha, beta, depth, ev))
-    return alpha;
+  if (examineMoves<P,true>(curVal, moves, alpha, beta, depth, ev))
+    return curVal;
 
   moves.clear();
   generateCaptureMoves<P,KNIGHT>(moves, lastPiece);
-  if (examineMoves<P,true>(moves, alpha, beta, depth, ev))
-    return alpha;
+  if (examineMoves<P,true>(curVal, moves, alpha, beta, depth, ev))
+    return curVal;
 
   moves.clear();
   generateCaptureMoves<P,LANCE>(moves, lastPiece);
-  if (examineMoves<P,true>(moves, alpha, beta, depth, ev))
-    return alpha;
+  if (examineMoves<P,true>(curVal, moves, alpha, beta, depth, ev))
+    return curVal;
 
   moves.clear();
   generateCaptureMoves<P,PAWN>(moves, lastPiece);
-  examineMoves<P,true>(moves, alpha, beta, depth, ev);
-  return alpha;
+  examineMoves<P,true>(curVal, moves, alpha, beta, depth, ev);
+  return curVal;
 }
 
 

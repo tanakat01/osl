@@ -98,6 +98,10 @@ void QuiescenceSearchTest::testCaptureBlack()
     PieceEval ev2(state2);
     const int val2 = searcher2.search(BLACK, ev2, newPosition(8,6));
     CPPUNIT_ASSERT_EQUAL(PtypeEvalTraits<BISHOP>::val*2, val2);
+
+    NullWindow w(101);
+    const int val2null = searcher2.search<BLACK>(w, ev2, newPosition(8,6));
+    CPPUNIT_ASSERT_EQUAL(PtypeEvalTraits<BISHOP>::val*2, val2null);
   }
 }
 
