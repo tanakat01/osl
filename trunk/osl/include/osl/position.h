@@ -150,18 +150,6 @@ namespace osl
   }
   std::ostream& operator<<(std::ostream&, Position);
 
-
-  // どっかに持ってく
-  template<typename Xmask>
-  inline void setPos(Xmask& mask,const Position pos){
-    set(mask,pos.x());
-  }
-  
-  template<typename Xmask>
-  inline void clearPos(Xmask& mask,const Position pos){
-    clear(mask,pos.x());
-  }
-  
 } // namespace osl
 
 #endif /* _POSITION_H */

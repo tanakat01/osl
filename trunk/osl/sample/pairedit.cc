@@ -97,7 +97,7 @@ int main(int argc, char **argv)
   {
     for (int kingY=1; kingY<=9; ++kingY)
     {
-      const Position king = newPosition(kingX,kingY);
+      const Position king(kingX,kingY);
       for (int attackerX = ((kingX==9) ? kingX-3 : kingX-2); 
 	   attackerX <= ((kingX==1) ? kingX+3 : kingX+2); ++attackerX)
       {
@@ -108,7 +108,7 @@ int main(int argc, char **argv)
 	{
 	  if ((attackerY < 1) || (attackerY > 9))
 	    continue;
-	  const Position attacker = newPosition(attackerX,attackerY);
+	  const Position attacker(attackerX,attackerY);
 	  if (king == attacker)
 	    continue;
 
@@ -164,7 +164,7 @@ int main(int argc, char **argv)
 	{
 	  if ((attackerY < 1) || (attackerY > 9))
 	    continue;
-	  const Position attacker = newPosition(attackerX,attackerY);
+	  const Position attacker(attackerX,attackerY);
 	  if (king == attacker)
 	    continue;
 

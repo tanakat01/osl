@@ -31,7 +31,7 @@ int main(int argc, char **argv)
   bool error_flag = false;
   const char *pairFileName = 0;
   int ptype = PROOK;
-  Position pos = newPosition(1,1);
+  Position pos(1,1);
   Player player = BLACK;
   int singleStateMode = true;
   
@@ -44,7 +44,7 @@ int main(int argc, char **argv)
     {
     case 'f':	pairFileName = optarg;
       break;
-    case 'p':	pos = newPosition(atoi(optarg)/10, atoi(optarg)%10);
+    case 'p':	pos = Position(atoi(optarg)/10, atoi(optarg)%10);
       singleStateMode = false;
       break;
     case 'P':	player = (atoi(optarg) ? WHITE : BLACK);
@@ -85,7 +85,7 @@ void showPieceStat(Player player, Ptype ptype)
   {
     for (int x=9; x>=1; --x)
     {
-      const Position pos1 = newPosition(x,y);
+      const Position pos1(x,y);
       const unsigned int index1 = PiecePairEvalTable::indexOf(pos1,ptypeo);
       std::cout << std::setw(4) << Piece_Pair_Eval_Table.valueOf(index1,index1);
     }
@@ -104,7 +104,7 @@ void showPairStatAgainst(Player player2, Ptype ptype2, unsigned int index1)
   {
     for (int x=9; x>=1; --x)
     {
-      const Position pos2 = newPosition(x,y);
+      const Position pos2(x,y);
       const unsigned int index2 = PiecePairEvalTable::indexOf(pos2,ptypeo2);
       std::cout << std::setw(4) << Piece_Pair_Eval_Table.valueOf(index1,index2);
     }

@@ -20,8 +20,8 @@ osl::PawnMaskState::PawnMaskState(){
 }
 
 void osl::PawnMaskState::initPawnMask(){
-  clearAll(pawnMask[0]);
-  clearAll(pawnMask[1]);
+  pawnMask[0].clearAll();
+  pawnMask[1].clearAll();
   for(int num=PtypeTraits<PAWN>::indexMin;
       num< PtypeTraits<PAWN>::indexLimit; num++){
     Piece p=getPieceOf(num);
@@ -33,7 +33,7 @@ void osl::PawnMaskState::initPawnMask(){
 	std::cerr << std::endl << *this << p << std::endl;
 	throw CsaIOError("2FU!");
       }
-      setPos(pawnMask[playerToIndex(player)],pos);
+      pawnMask[playerToIndex(player)].set(pos);
     }
   }
 }
@@ -49,8 +49,8 @@ osl::PawnMaskState::PawnMaskState(Handicap h){
 void osl::PawnMaskState::init()
 {
   SimpleState::init();
-  clearAll(pawnMask[0]);
-  clearAll(pawnMask[1]);
+  pawnMask[0].clearAll();
+  pawnMask[1].clearAll();
 }
   
 
@@ -77,7 +77,7 @@ void osl::PawnMaskState::setPiece(Player player,Position pos,Ptype ptype){
 	standMask(player).setNum(num);
       else{
 	if (ptype==PAWN)
-	  setPos(pawnMask[playerToIndex(player)],pos);
+	  pawnMask[playerToIndex(player)].set(pos);
 
       }
       return;
@@ -107,15 +107,14 @@ bool osl::PawnMaskState::isConsistent(bool showError) const
   // pawnMask;
   {
     CArray<BitXmask,2> pawnMask1;
-    clearAll(pawnMask1[0]);
-    clearAll(pawnMask1[1]);
+    pawnMask1[0].clearAll();
+    pawnMask1[1].clearAll();
     for (int num=PtypeTraits<PAWN>::indexMin;
 	 num<PtypeTraits<PAWN>::indexLimit;num++){
       if (isOnBoard(num)){
 	Piece p=getPieceOf(num);
 	if (!p.isPromotedNotKingGold()){
-	  setPos(pawnMask1[playerToIndex(p.owner())],
-		 p.position());
+	  pawnMask1[playerToIndex(p.owner())].set(p.position());
 	}
       }
     }
