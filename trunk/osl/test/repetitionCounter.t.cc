@@ -13,14 +13,18 @@
 class RepetitionCounterTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(RepetitionCounterTest);
-  // CPPUNIT_TEST(testCsaFiles);
-  // CPPUNIT_TEST(testEmpty);
+  CPPUNIT_TEST(testCsaFiles);
+  CPPUNIT_TEST(testEmpty);
   CPPUNIT_TEST(testDraw);
+  CPPUNIT_TEST(testLose);
+  CPPUNIT_TEST(testLose2);
   CPPUNIT_TEST_SUITE_END();
  public:
   void testCsaFiles();
   void testEmpty();
   void testDraw();
+  void testLose();
+  void testLose2();
   void testFile(const std::string& filename);
 };
 
@@ -120,6 +124,105 @@ void RepetitionCounterTest::testDraw()
       CPPUNIT_ASSERT_EQUAL(NORMAL, counter.isSennichite(state, m));
     else
       CPPUNIT_ASSERT_EQUAL(DRAW, counter.isSennichite(state, m));
+    counter.push(state, m);
+    state.doMove(m);
+  }
+}
+
+void RepetitionCounterTest::testLose()
+{
+  const char *test_record_str = 
+    "P1 *  *  *  *  * +UM *  * -KY\n"
+    "P2 *  *  *  *  *  *  * -KE-OU\n"
+    "P3 *  *  *  *  *  * +FU * -FU\n"
+    "P4 *  *  *  *  *  *  * +FU * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9+OU *  *  *  *  *  *  *  * \n"
+    "P-00AL\n"
+    "+\n"
+    "+4123UM\n"
+    "-1221OU\n"
+    "+2332UM\n"
+    "-2112OU\n"
+    "+3223UM\n"
+    "-1221OU\n"
+    "+2332UM\n"
+    "-2112OU\n"
+    "+3223UM\n"
+    "-1221OU\n"
+    "+2332UM\n"
+    "-2112OU\n"
+    "+3223UM\n";
+  CsaString test_record(test_record_str);
+  
+  HashEffectState state(test_record.getInitialState());
+  const vector<Move>& moves = test_record.getRecord().getMoves();
+
+  HashKey key = state.getHash();
+  RepetitionCounter counter(key);
+  for (int i=0; i<(int)moves.size(); ++i)
+  {
+    key = state.getHash();
+    CPPUNIT_ASSERT_EQUAL(i, counter.getLastMove(key));
+    CPPUNIT_ASSERT_EQUAL((i+1)/2, counter.blackCheckCount());
+    CPPUNIT_ASSERT_EQUAL(0, counter.whiteCheckCount());
+    const Move m = moves[i];
+    if (i <(int)moves.size() -1)
+      CPPUNIT_ASSERT_EQUAL(NORMAL, counter.isSennichite(state, m));
+    else
+      CPPUNIT_ASSERT_EQUAL(BLACK_LOSE, counter.isSennichite(state, m));
+    counter.push(state, m);
+    state.doMove(m);
+  }
+}
+
+void RepetitionCounterTest::testLose2()
+{
+  const char *test_record_str = 
+    "P1 *  *  *  *  *  *  *  * -KY\n"
+    "P2 *  *  *  *  *  * +UM-KE-OU\n"
+    "P3 *  *  *  *  *  * +FU * -FU\n"
+    "P4 *  *  *  *  *  *  * +FU * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9+OU *  *  *  *  *  *  *  * \n"
+    "P-00AL\n"
+    "+\n"
+    "+3223UM\n"
+    "-1221OU\n"
+    "+2332UM\n"
+    "-2112OU\n"
+    "+3223UM\n"
+    "-1221OU\n"
+    "+2332UM\n"
+    "-2112OU\n"
+    "+3223UM\n"
+    "-1221OU\n"
+    "+2332UM\n"
+    "-2112OU\n";
+  CsaString test_record(test_record_str);
+  
+  HashEffectState state(test_record.getInitialState());
+  const vector<Move>& moves = test_record.getRecord().getMoves();
+
+  HashKey key = state.getHash();
+  RepetitionCounter counter(key);
+  for (int i=0; i<(int)moves.size(); ++i)
+  {
+    key = state.getHash();
+    CPPUNIT_ASSERT_EQUAL(i, counter.getLastMove(key));
+    CPPUNIT_ASSERT_EQUAL((i+1)/2, counter.blackCheckCount());
+    CPPUNIT_ASSERT_EQUAL(0, counter.whiteCheckCount());
+    const Move m = moves[i];
+    if (i <(int)moves.size() -1)
+      CPPUNIT_ASSERT_EQUAL(NORMAL, counter.isSennichite(state, m));
+    else
+      CPPUNIT_ASSERT_EQUAL(BLACK_LOSE, counter.isSennichite(state, m));
     counter.push(state, m);
     state.doMove(m);
   }
