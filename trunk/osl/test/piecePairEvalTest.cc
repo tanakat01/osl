@@ -17,6 +17,12 @@ CPPUNIT_TEST_SUITE_REGISTRATION(piecePairEvalTest);
 
 using namespace osl;
 
+void testPieces(Piece p1, Piece p2)
+{
+  CPPUNIT_ASSERT(PiecePairEvalTable::indexOf(p1, p2) < PiecePairEvalTable::maxPairIndex);
+  CPPUNIT_ASSERT(PiecePairEvalTable::indexOf(p2, p1) < PiecePairEvalTable::maxPairIndex);
+}
+
 void piecePairEvalTest::testIndex()
 {
   for (int x=1; x<9; ++x)
@@ -24,6 +30,7 @@ void piecePairEvalTest::testIndex()
     for (int y=1; y<9; ++y)
     {
       const Position pos1 = newPosition(x,y);
+      std::cerr << pos1 << " ";
       for (int ptype=PPAWN; ptype<=PTYPE_MAX; ++ptype)
       {
 	const Piece p1 = newPiece(BLACK, static_cast<Ptype>(ptype), 0/*?*/, pos1);
@@ -32,9 +39,10 @@ void piecePairEvalTest::testIndex()
 		       || (std::cerr << p1 << "\n" << index << "\n" << PiecePairEvalTable::maxPieceIndex << "\n", 0));
 	const Piece p1w = newPiece(WHITE, static_cast<Ptype>(ptype), 0/*?*/, pos1);
 	CPPUNIT_ASSERT(PiecePairEvalTable::indexOf(p1w) < PiecePairEvalTable::maxPieceIndex);
-	for (int x2=1; x2<9; ++x2)
+
+	for (int x2=x; x2<9; ++x2)
 	{
-	  for (int y2=1; y2<9; ++y2)
+	  for (int y2=y; y2<9; ++y2)
 	  {
 	    Position pos2 = newPosition(x2,y2);
 	    for (int ptype2=PPAWN; ptype2<=PTYPE_MAX; ++ptype2)
@@ -46,20 +54,41 @@ void piecePairEvalTest::testIndex()
 	      const Piece p2w = newPiece(WHITE, static_cast<Ptype>(ptype2), 0/*?*/, pos2);
 	      CPPUNIT_ASSERT(PiecePairEvalTable::indexOf(p2w) < PiecePairEvalTable::maxPieceIndex);
 
-	      CPPUNIT_ASSERT(PiecePairEvalTable::indexOf(p1, p1w) < PiecePairEvalTable::maxPairIndex);
-	      CPPUNIT_ASSERT(PiecePairEvalTable::indexOf(p1w, p1) < PiecePairEvalTable::maxPairIndex);
-	      CPPUNIT_ASSERT(PiecePairEvalTable::indexOf(p2, p2w) < PiecePairEvalTable::maxPairIndex);
-	      CPPUNIT_ASSERT(PiecePairEvalTable::indexOf(p2w, p2) < PiecePairEvalTable::maxPairIndex);
-	      CPPUNIT_ASSERT(PiecePairEvalTable::indexOf(p1, p2w) < PiecePairEvalTable::maxPairIndex);
-	      CPPUNIT_ASSERT(PiecePairEvalTable::indexOf(p2w, p1) < PiecePairEvalTable::maxPairIndex);
-	      CPPUNIT_ASSERT(PiecePairEvalTable::indexOf(p1w, p2) < PiecePairEvalTable::maxPairIndex);
-	      CPPUNIT_ASSERT(PiecePairEvalTable::indexOf(p2, p1w) < PiecePairEvalTable::maxPairIndex);
+	      testPieces(p1, p1);
+	      testPieces(p1w, p1w);
+	      testPieces(p2, p2);
+	      testPieces(p2, p2w);
+
+	      testPieces(p1, p2);
+	      testPieces(p1, p2w);
+	      testPieces(p1w, p2);
+	      testPieces(p1w, p2w);
 	    }
 	  }
 	}
-      }
-    }
-  }
+
+	for (int ptype2=PPAWN; ptype2<=PTYPE_MAX; ++ptype2)
+	{
+	  const Piece p2 = newPiece(BLACK, static_cast<Ptype>(ptype2), 0/*?*/, OFFBOARD);
+	  const unsigned int index2 = PiecePairEvalTable::indexOf(p2);
+	  CPPUNIT_ASSERT(index2 < PiecePairEvalTable::maxPieceIndex
+			 || (std::cerr << p1 << "\n" << index << "\n" << PiecePairEvalTable::maxPieceIndex << "\n", 0));
+	  const Piece p2w = newPiece(WHITE, static_cast<Ptype>(ptype2), 0/*?*/, OFFBOARD);
+	  CPPUNIT_ASSERT(PiecePairEvalTable::indexOf(p2w) < PiecePairEvalTable::maxPieceIndex);
+
+	  testPieces(p1, p1);
+	  testPieces(p1w, p1w);
+	  testPieces(p2, p2);
+	  testPieces(p2, p2w);
+
+	  testPieces(p1, p2);
+	  testPieces(p1, p2w);
+	  testPieces(p1w, p2);
+	  testPieces(p1w, p2w);
+	}
+      }	// ptype
+    } // x
+  } // y
 #if 0
   std::cerr << PiecePairEvalTable::maxPieceIndex << "\n";
   std::cerr << PiecePairEvalTable::maxPairIndex << "\n";
