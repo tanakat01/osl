@@ -293,22 +293,14 @@ static void testFile(const std::string& fileName){
   State hState(bState);
   ProofDisProof proofDisProof;
   Move checkMove=MOVE_INVALID;
-  if ((hState.getTurn()==BLACK) ^ isDefense) {
-    CheckHashTable table(BLACK);
-    CheckmateSearcher<State> searcher(BLACK,table,CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT,false);
-    if (isDefense)
-      proofDisProof=searcher.hasEscapeMove(hState,100000,checkMove);
-    else
-      proofDisProof=searcher.hasCheckmateMove(hState,100000,checkMove);
-  }
-  else{
-    CheckHashTable table(WHITE);
-    CheckmateSearcher<State> searcher(WHITE,table,CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT,false);
-    if (isDefense)
-      proofDisProof=searcher.hasEscapeMove(hState,100000,checkMove);
-    else
-      proofDisProof=searcher.hasCheckmateMove(hState,100000,checkMove);
-  }
+  const Player attacker = ((hState.getTurn()==BLACK) ^ isDefense) ? BLACK:WHITE;
+  CheckHashTable table(attacker);
+  CheckmateSearcher<State> 
+    searcher(attacker,table,CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT,false);
+  if (isDefense)
+    proofDisProof=searcher.hasEscapeMove(hState,100000,checkMove);
+  else
+    proofDisProof=searcher.hasCheckmateMove(hState,100000,checkMove);
 
   if ((proofDisProof != NoCheckMate)
       && (proofDisProof != CheckMate))
