@@ -10,7 +10,6 @@
 #include "osl/stl/hash_map.h"
 #include <iostream>
 
-typedef osl::RepetitionCounter::pair_t pair_t;
 typedef osl::RepetitionCounter::list_t list_t;
 typedef osl::hash_map<osl::HashKey,list_t> map_t;
 
@@ -18,66 +17,18 @@ struct osl::RepetitionCounter::Table : public map_t
 {
 };
 
-osl::RepetitionCounter::MoveInfo::
-MoveInfo(Move m, const HashEffectState& s)
+osl::RepetitionCounter::
+RepetitionCounter() : table(new Table()), order(0), 
+		      black_continuous_check(0), white_continuous_check(0)
 {
-  setInfo(m, s);
-}
-
-void osl::RepetitionCounter::MoveInfo::
-setInfo(Move m, const HashEffectState& s, bool debug)
-{
-  blackWillLose = false;
-  whiteWillLose = false;
-  assert(getPlayer(m) == s.getTurn());
-  // 指す前に王手を検出
-  if (EffectUtil::isKingInCheck(BLACK, s))
-  {
-    if (debug)
-      std::cerr << "MoveInfo: " << "black in check\n";
-    assert(s.getTurn() == BLACK);
-    whiteWillLose = true;
-  }
-  if (EffectUtil::isKingInCheck(WHITE, s))
-  {
-    if (debug)
-      std::cerr << "MoveInfo: " << "white in check\n";
-    assert(s.getTurn() == WHITE);
-    blackWillLose = true;
-  }
-  // 指した後の王手を検出
-  using namespace move_classifier;
-  if (PlayerMoveAdaptor<Check>::isMember(s, m))
-  {
-    if (s.getTurn() == BLACK)
-    {
-      if (debug)
-      {
-	std::cerr << "MoveInfo: " << "black do check\n";
-      }
-      blackWillLose = true;
-    }
-    else
-    {
-      if (debug)
-	std::cerr << "MoveInfo: " << "white do check\n";
-      whiteWillLose = true;
-    }
-  } 
-}
-
-std::ostream& osl::operator<<(std::ostream& os, 
-			      const RepetitionCounter::MoveInfo& info)
-{
-  os << "[foul info: " 
-     << info.blackWillLose << " " 
-     << info.whiteWillLose << "]";
-  return os;
 }
 
 osl::RepetitionCounter::
-RepetitionCounter() : table(new Table())
+RepetitionCounter(const HashKey& initial) 
+  : table(new Table()), order(1), 
+    black_continuous_check(0), white_continuous_check(0)
 {
+  (*table)[initial].push_front(0);
 }
 
 osl::RepetitionCounter::
@@ -86,49 +37,87 @@ osl::RepetitionCounter::
 }
 
 void osl::RepetitionCounter::
-push(size_t order, const HashEffectState& state, Move move)
+push(const HashEffectState& state, Move move)
 {
   HashKey key = state.getHash();
   key = key.newHashWithMove(move);
-  MoveInfo newInfo;
-  newInfo.setInfo(move, state /*, true*/);
-  pair_t pair = std::make_pair(newInfo, order);
-  Table::iterator p=table->find(key);
+
+  // 指した後の王手を検出
+  using namespace move_classifier;
+  if (PlayerMoveAdaptor<Check>::isMember(state, move))
+  {
+    if (state.getTurn() == BLACK)
+      ++black_continuous_check;
+    else
+      ++white_continuous_check;
+  }
+  else
+  {
+    if (state.getTurn() == BLACK)
+      black_continuous_check = 0;
+    else
+      white_continuous_check = 0;
+  }
+
+  const Table::iterator p=table->find(key);
   if (p == table->end())
   {
-    (*table)[key].push_front(pair);
+    (*table)[key].push_front(order);
   }
   else
   {
     list_t& l = p->second;
-    if (! (l.begin()->first == newInfo))
-    {
-      std::cerr << "Warning: same pasition in different status ";
-      for (list_t::const_iterator q=l.begin(); q!=l.end(); ++q)
-      {
-	std::cerr << q->first << " " << q->second << ", ";
-      }
-      std::cerr << newInfo << " " << order << "\n";
-      std::cerr << " " << order;
-      std::cerr << "\n";
-    }
-    l.push_front(pair);
+    l.push_front(order);
   }
+  ++order;
 }
 
-osl::RepetitionCounter::MoveInfo osl::RepetitionCounter::
-getLastMoveInfo(const HashKey& key) const
+int osl::RepetitionCounter::
+getLastMove(const HashKey& key) const
 {
-  Table::const_iterator p=table->find(key);
+  const Table::const_iterator p=table->find(key);
   if (p == table->end())
-    return MoveInfo();
-  return p->second.front().first;
+    return -1;
+  return p->second.front();
+}
+int osl::RepetitionCounter::
+getFirstMove(const HashKey& key) const
+{
+  const Table::const_iterator p=table->find(key);
+  if (p == table->end())
+    return -1;
+  list_t::const_iterator q = p->second.begin();
+  int result = *q++;
+  while (q != p->second.end())
+    result = *q++;
+  return result;
 }
 
-size_t osl::RepetitionCounter::
+osl::Sennichite osl::RepetitionCounter::
+isSennichite(const HashEffectState& state, Move move) const
+{
+  HashKey key = state.getHash();
+  key = key.newHashWithMove(move);
+  const Table::const_iterator p=table->find(key);
+  if (p == table->end())
+    return NORMAL;
+
+  // 現在3だと次で4
+  if (p->second.size() < 3)
+    return NORMAL;
+  const unsigned int first_move = getFirstMove(key);
+  const int duration = (order - first_move) / 2;
+  if (black_continuous_check >= duration)
+    return BLACK_LOSE;
+  if (white_continuous_check >= duration)
+    return WHITE_LOSE;
+  return DRAW;
+}
+
+unsigned int osl::RepetitionCounter::
 countRepetition(const HashKey& key) const
 {
-  Table::const_iterator p=table->find(key);
+  const Table::const_iterator p=table->find(key);
   if (p == table->end())
     return 0;
   return p->second.size();
@@ -152,7 +141,7 @@ printMatches(const HashKey& key) const
   const list_t& l = p->second;
   for (list_t::const_iterator q=l.begin(); q!=l.end(); ++q)
   {
-    std::cerr << q->first << " " << q->second << " ";
+    std::cerr << *q << " ";
   }
   std::cerr << "\n";
 }

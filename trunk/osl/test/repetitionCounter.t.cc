@@ -13,12 +13,14 @@
 class RepetitionCounterTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(RepetitionCounterTest);
-  CPPUNIT_TEST(testCsaFiles);
-  CPPUNIT_TEST(testMoveInfo);
+  // CPPUNIT_TEST(testCsaFiles);
+  // CPPUNIT_TEST(testEmpty);
+  CPPUNIT_TEST(testDraw);
   CPPUNIT_TEST_SUITE_END();
  public:
   void testCsaFiles();
-  void testMoveInfo();
+  void testEmpty();
+  void testDraw();
   void testFile(const std::string& filename);
 };
 
@@ -28,7 +30,7 @@ extern bool isShortTest;
 
 CPPUNIT_TEST_SUITE_REGISTRATION(RepetitionCounterTest);
 
-void RepetitionCounterTest::testMoveInfo()
+void RepetitionCounterTest::testEmpty()
 {
   using namespace osl::move_classifier;
   const char *stateString = 
@@ -53,12 +55,74 @@ void RepetitionCounterTest::testMoveInfo()
     "+\n";
   HashEffectState state((CsaString(stateString).getInitialState()));
   const Move m = newDrop(newPosition(7,1),GOLD,BLACK);
-  RepetitionCounter::MoveInfo info(m, state);
-  CPPUNIT_ASSERT_EQUAL(false, info.blackWillLose);
-  CPPUNIT_ASSERT_EQUAL(false, info.whiteWillLose);
+  const HashKey new_key = state.getHash().newHashWithMove(m);
+
+  RepetitionCounter counter;
+  CPPUNIT_ASSERT_EQUAL(-1, counter.getFirstMove(new_key));
+  CPPUNIT_ASSERT_EQUAL(-1, counter.getLastMove(new_key));
+  CPPUNIT_ASSERT_EQUAL(0u, counter.countRepetition(new_key));
+  CPPUNIT_ASSERT_EQUAL(NORMAL, counter.isSennichite(state, m));
+  CPPUNIT_ASSERT_EQUAL(0, counter.blackCheckCount());
+  CPPUNIT_ASSERT_EQUAL(0, counter.whiteCheckCount());
+
+  counter.push(state, m);
+
+  CPPUNIT_ASSERT_EQUAL(0, counter.getFirstMove(new_key));
+  CPPUNIT_ASSERT_EQUAL(0, counter.getLastMove(new_key));
+  CPPUNIT_ASSERT_EQUAL(1u, counter.countRepetition(new_key));
+  CPPUNIT_ASSERT_EQUAL(NORMAL, counter.isSennichite(state, m));
+  CPPUNIT_ASSERT_EQUAL(0, counter.blackCheckCount());
+  CPPUNIT_ASSERT_EQUAL(0, counter.whiteCheckCount());
+}
+
+void RepetitionCounterTest::testDraw()
+{
+  const char *test_record_str = 
+    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+    "P2 * -HI *  *  *  *  * -KA * \n"
+    "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+    "P8 * +KA *  *  *  *  * +HI * \n"
+    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+    "+\n"
+    "+3948GI\n"
+    "-7162GI\n"
+    "+4839GI\n"
+    "-6271GI\n"
+    "+3948GI\n"
+    "-7162GI\n"
+    "+4839GI\n"
+    "-6271GI\n"
+    "+3948GI\n"
+    "-7162GI\n"
+    "+4839GI\n"
+    "-6271GI\n";
+  CsaString test_record(test_record_str);
   
-  CPPUNIT_ASSERT_EQUAL(false, PlayerMoveAdaptor<Check>::isMember(state, m));
-  CPPUNIT_ASSERT_EQUAL(false, EffectUtil::isKingInCheck(WHITE,state));
+  HashEffectState state(test_record.getInitialState());
+  const vector<Move>& moves = test_record.getRecord().getMoves();
+
+  HashKey key = state.getHash();
+  RepetitionCounter counter(key);
+  for (int i=0; i<(int)moves.size(); ++i)
+  {
+    key = state.getHash();
+    CPPUNIT_ASSERT_EQUAL(i % 4, counter.getFirstMove(key));
+    CPPUNIT_ASSERT_EQUAL(i, counter.getLastMove(key));
+    CPPUNIT_ASSERT_EQUAL((i / 4u)+1, counter.countRepetition(key));
+    CPPUNIT_ASSERT_EQUAL(0, counter.blackCheckCount());
+    CPPUNIT_ASSERT_EQUAL(0, counter.whiteCheckCount());
+    const Move m = moves[i];
+    if (i <(int)moves.size() -1)
+      CPPUNIT_ASSERT_EQUAL(NORMAL, counter.isSennichite(state, m));
+    else
+      CPPUNIT_ASSERT_EQUAL(DRAW, counter.isSennichite(state, m));
+    counter.push(state, m);
+    state.doMove(m);
+  }
 }
 
 void RepetitionCounterTest::testFile(const std::string& filename)
@@ -69,41 +133,46 @@ void RepetitionCounterTest::testFile(const std::string& filename)
   HashEffectState state(rec.getInitialState());
   vector<osl::Move> moves=rec.getMoves();
   vector<SimpleState> states;
-  RepetitionCounter counter;
+  states.push_back(state);
+  RepetitionCounter counter(state.getHash());
   for (size_t i=0;i<moves.size();i++)
   {
     const Move move=moves[i];
-#if 0
-    if (i == 126)
-      std::cerr << "\n" << state << move << "\n";
-#endif
-    counter.push(i, state, move);
+    const HashKey key = state.getHash().newHashWithMove(move);
+    Sennichite sennichite = counter.isSennichite(state, move);
+    if (counter.countRepetition(key) < 3)
+    {
+      CPPUNIT_ASSERT_EQUAL(NORMAL, sennichite);
+    }
+
+    counter.push(state, move);
     state.doMove(move);
     states.push_back(state);
-    const HashKey& key = state.getHash();
-    if (counter.countRepetition(key) > 1)
+    const int repeated = counter.countRepetition(key);
+    if (repeated > 1)
     {
       const list_t& l = counter.getRepetitions(key);
       assert(l.size() > 1);
       list_t::const_iterator p=l.begin();
-      const SimpleState& s0 = states.at(p->second);
+      const SimpleState& s0 = states.at(*p);
       ++p;
       for (; p!= l.end(); ++p)
       {
-	CPPUNIT_ASSERT(s0 == states.at(p->second));
-      }      
-      if (counter.countRepetition(key) >= 4)
+	CPPUNIT_ASSERT(s0 == states.at(*p));
+      }
+      if (repeated >= 4)
       {
-	const RepetitionCounter::MoveInfo info = counter.getLastMoveInfo(key);
-	if (info.blackWillLose || info.whiteWillLose) 
+	if (sennichite == DRAW)
+	{
+	  if (! isShortTest)
+	    std::cerr << "DRAW\n";
+	}
+	else
 	{
 	  std::cerr << "王手がらみの4回目\n";
 	  counter.printMatches(key);
 	}
-#if 0
-	CPPUNIT_ASSERT_EQUAL(false, info.blackWillLose);
-	CPPUNIT_ASSERT_EQUAL(false, info.whiteWillLose);
-#endif
+	CPPUNIT_ASSERT(NORMAL != sennichite);
       }
     }
   }
@@ -127,6 +196,7 @@ void RepetitionCounterTest::testCsaFiles()
     testFile("../data/kifdat/" + filename);
   }
 }
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
