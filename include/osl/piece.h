@@ -128,7 +128,7 @@ namespace osl
     /**
      * promoteした駒かどうかをチェックする
      */
-    bool isPromoted() const { return osl::isPromoted(ptype()); }
+    bool isPromoted() const { return (piece&(1<<19))==0; }
 
     /**
      * promote可能な種類の駒がpromoteしているかどうかをチェックする
@@ -136,7 +136,7 @@ namespace osl
      */
     bool isPromotedNotKingGold() const {
       assert(ptype()!=KING && ptype()!=GOLD);
-      return (piece&(1<<19))==0;
+      return isPromoted();
     }
 
     bool isEmpty() const;
