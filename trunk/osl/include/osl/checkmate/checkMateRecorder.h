@@ -53,8 +53,6 @@ namespace osl
       /** attack/defense から帰る時記録 */
       static void leave(int depth, const char *name, 
 			const CheckHashRecord *record);
-      /** CheckHashRecord を確保した時に記録 */
-      static void allocate(int depth, const CheckHashRecord *record);
       static void setNextMove(CheckMove *m)
       {
 #ifdef CHECKMATE_DEBUG

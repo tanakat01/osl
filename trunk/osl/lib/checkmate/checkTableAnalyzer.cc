@@ -3,6 +3,7 @@
 #include "osl/checkmate/checkTableAnalyzer.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/checkMoveList.h"
+#include "osl/checkmate/checkStack.h"
 #include "osl/moveVector.h"
 // isPawnDropFoul のためだけなので分離したほうが良いかも
 #include "osl/checkmate/checkmateSearcher.h"
@@ -62,10 +63,10 @@ namespace osl
 	}
 	void incDepth() { ++curDepth; }
 	void decDepth() { --curDepth; }
-	const std::string spacer() { return std::string(curDepth*2, ' '); }
+	const std::string header() { return std::string(curDepth, '*'); }
 	void showRecord(const CheckHashRecord *record)
 	{
-	  os << spacer();
+	  os << header() << ' ';
 	  fancyShow(os, record->proofDisProof);
 	  if (record->hasBestMove())
 	  {
@@ -77,13 +78,13 @@ namespace osl
 	}
 	void showMove(Move m)
 	{
-	  os << spacer();
+	  os << header() << ' ';
 	  csaShow(os, m);
 	  os << "\n";
 	}
 	void showMoveAndRecord(Move m, const CheckHashRecord *record)
 	{
-	  os << spacer();
+	  os << header() << ' ';
 	  csaShow(os, m);
 	  os << ' ';
 	  fancyShow(os, record->proofDisProof);
@@ -103,7 +104,7 @@ namespace osl
 	{
 	  if (moves.size() == 0)
 	    return;
-	  os << spacer() << 'T';	// terminal
+	  os << 'T';	// terminal
 	  for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
 	  {
 	    os << ' ';
@@ -113,7 +114,7 @@ namespace osl
 	}
 	void writeln(const char *msg)
 	{
-	  os << spacer() << msg << "\n";
+	  os << msg << "\n";
 	}
       };
       struct TreeTraverser
@@ -149,13 +150,13 @@ namespace osl
 	    for (CheckMoveList::const_iterator p=record->moves.begin(); 
 		 p!=record->moves.end(); ++p)
 	    {
-	      if (! p->record)
+	      if ((! p->record) || p->record->needMoveGeneration())
 		moves.push_back(p->move);
 	    }
 	    for (CheckMoveList::const_iterator p=record->solvedMoves.begin(); 
 		 p!=record->solvedMoves.end(); ++p)
 	    {
-	      if (! p->record)
+	      if ((! p->record) || p->record->needMoveGeneration())
 		moves.push_back(p->move);
 	    }
 	    writer.showMoves(moves);
@@ -165,13 +166,13 @@ namespace osl
 	  for (CheckMoveList::const_iterator p=record->moves.begin(); 
 	       p!=record->moves.end(); ++p)
 	  {
-	    if (p->record)
+	    if (p->record && (! p->record->needMoveGeneration()))
 	      m.insert(std::make_pair(getProof(p->record->proofDisProof), &*p));
 	  }
 	  for (CheckMoveList::const_iterator p=record->solvedMoves.begin(); 
 	       p!=record->solvedMoves.end(); ++p)
 	  {
-	    if (p->record)
+	    if (p->record && (! p->record->needMoveGeneration()))
 	      m.insert(std::make_pair(getProof(p->record->proofDisProof), &*p));
 	  }
 	  for (CheckMoveMap::const_iterator p=m.begin(); p!=m.end(); ++p)
@@ -231,6 +232,8 @@ namespace osl
       return nodes.size();
     }
 
+    static CheckStack checkAnalyzeStack;
+
     template <bool isProof>
     static bool traverseAndNodeList(const CheckHashRecord *record, 
 				    const CheckMoveList& l,
@@ -281,6 +284,7 @@ namespace osl
       throw CorruptCheckTable(record, "best move not fond in or-node");
     }
 
+
     template <bool isProof>
     static void traverseOrNodeList(const CheckHashRecord *record, 
 				   const CheckMoveList& l,
@@ -296,7 +300,9 @@ namespace osl
 	  writer->showMove(p->move);
 	  writer->incDepth();
 	}
+	checkAnalyzeStack.push_back(CheckStackEntry(&*p, "OR", p->record));
 	traverseOrNode<isProof>(p->move, p->record, out, writer);
+	checkAnalyzeStack.pop_back();
 	if (writer)
 	  writer->decDepth();
       }
@@ -359,7 +365,9 @@ namespace osl
 	    writer->showMove(p->move);
 	    writer->incDepth();
 	  }
+	  checkAnalyzeStack.push_back(CheckStackEntry(&*p, "AND", p->record));
 	  traverseAndNode<isProof>(p->move, p->record, out, writer);
+	  checkAnalyzeStack.pop_back();
 	  if (writer)
 	    writer->decDepth();
 	  return true;		// (dis)proof found
@@ -404,10 +412,11 @@ namespace osl
       }
       catch (CorruptCheckTable& t)
       {
-	std::cerr << "corrupt tree is " << t.record << "\n";
+	std::cerr << "corrupt tree was " << t.record << "\n";
+	std::cerr << "current stack was \n" << checkAnalyzeStack;
 	const char *filename = "checkmate-oops.log";
 	std::ofstream os(filename);
-	std::cerr << "entire tree is written in " << filename << "\n";
+	std::cerr << "entire tree is being written in " << filename << "\n";
 	CheckTableAnalyzer a;
 	a.showTree(record, os, 100, true, true);
 	throw;

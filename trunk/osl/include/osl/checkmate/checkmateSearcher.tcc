@@ -525,9 +525,9 @@ bool osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
 exceedRootTolerance(unsigned int proofNumber, unsigned int disProofNumber,
 		    unsigned int continuousNoExpandLoop)
 {
-  return (proofNumber > ROOT_PROOF_TOL)
-    || (disProofNumber > ROOT_DISPROOF_TOL)
-    || (continuousNoExpandLoop > ROOT_NOEXPAND_TOL);
+  return (proofNumber >= ROOT_PROOF_TOL)
+    || (disProofNumber >= ROOT_DISPROOF_TOL)
+    || (continuousNoExpandLoop >= ROOT_NOEXPAND_TOL);
 }
 
 template<typename State,class Table,class HEstimator,class CostEstimator>
@@ -640,7 +640,7 @@ hasEscapeMove(State& s, size_t searchNodeLimit, Move lastMove, int distance)
   {
     const size_t nodeSizeAtRoot = table.size();
     CheckMateRecorder::setNextMove(0);
-    defense<P>(proofNumber+1, disProofNumber+1, record->parent, record);
+    defense<P>(ROOT_PROOF_TOL-1, disProofNumber+1, record->parent, record);
     record->isVisited = false;
     proofNumber=getProof(record->proofDisProof);
     disProofNumber=getDisProof(record->proofDisProof);
