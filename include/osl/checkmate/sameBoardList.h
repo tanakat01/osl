@@ -90,12 +90,11 @@ namespace osl
 	  lessProvableStates.push_front(&record);
       }
 
-      template <bool CheckPropagateByDominance>
-      CheckHashRecord *allocate(Player attacker, const PieceStand& blackStand,
+      template <Player Attacker, bool CheckPropagateByDominance>
+      CheckHashRecord *allocate(const PieceStand& blackStand,
 				size_t& counter)
       {
 	CheckHashRecord *result=0;
-	const bool isBlackTurn = (attacker==BLACK);
 	unsigned int proofUL=BigProofNumber; // upper limit
 	unsigned int proofLL=1;	// lower limit
 	unsigned int disProofUL=BigProofNumber;
@@ -113,35 +112,19 @@ namespace osl
 	    if (finalByDominance)
 	      break;
 	  }
-	  else if (p->first.isSuperiorOrEqualTo(blackStand))
+	  else if (p->second.proofDisProof == LoopDetection)
+	    continue;
+	  else if (p->first.template hasMoreThan<Attacker>(blackStand))
 	  {
-	    if (isBlackTurn)
-	    {
-	      setMoreProvable<CheckPropagateByDominance>
-		(proofLL, disProofUL, finalByDominance, p->second,
-		 moreProvableStates);
-	    }
-	    else
-	    {
-	      setLessProvable<CheckPropagateByDominance>
-		(proofUL, disProofLL, finalByDominance, p->second,
-		 lessProvableStates);
-	    }
+	    setMoreProvable<CheckPropagateByDominance>
+	      (proofLL, disProofUL, finalByDominance, p->second,
+	       moreProvableStates);
 	  }
-	  else if (blackStand.isSuperiorOrEqualTo(p->first))
+	  else if (blackStand.template hasMoreThan<Attacker>(p->first))
 	  {
-	    if (isBlackTurn)
-	    {
-	      setLessProvable<CheckPropagateByDominance>
-		(proofUL, disProofLL, finalByDominance, p->second,
-		 lessProvableStates);
-	    }
-	    else
-	    {
-	      setMoreProvable<CheckPropagateByDominance>
-		(proofLL, disProofUL, finalByDominance, p->second,
-		 moreProvableStates);
-	    }
+	    setLessProvable<CheckPropagateByDominance>
+	      (proofUL, disProofLL, finalByDominance, p->second,
+	       lessProvableStates);
 	  }
 	}
 	if (! result)
