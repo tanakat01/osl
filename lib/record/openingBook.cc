@@ -83,9 +83,9 @@ std::ostream& osl::record::opening::operator<<(std::ostream& os, const WMove& w)
 
 std::istream& osl::record::opening::operator>>(std::istream& is, WMove& w)
 {
-  w.move = OMove(readInt(is)).operator Move();
-  w.stateIndex = readInt(is);
-  w.weight = readInt(is);
+  w.move = OMove(osl::record::readInt(is)).operator Move();
+  w.stateIndex = osl::record::readInt(is);
+  w.weight = osl::record::readInt(is);
   return is;
 }
 
@@ -127,10 +127,9 @@ WeightedBook::getMoves(int stateIndex)
   moves.reserve(nWMoves);
   for(int i=0;i<nWMoves;i++)
   {
-    Move move=Move::makeDirect(readInt(ifs));
-    int stateIndex=readInt(ifs);
-    int weight = readInt(ifs);
-    moves.push_back(WMove(move,stateIndex,weight));
+    WMove wm;
+    ifs >> wm;
+    moves.push_back(wm);
   }
   return moves;
 }
