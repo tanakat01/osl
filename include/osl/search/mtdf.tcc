@@ -51,8 +51,8 @@ setInitialGuess()
 /* ------------------------------------------------------------------------- */
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-osl::Move osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
-computeBestMoveIteratively(int limit, Move last_move, const int step, 
+const osl::Move osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+computeBestMoveIteratively(int limit, const int step, 
 			   const int initial_limit, int node_limit, 
 			   const RealTime& timer)
 {
@@ -67,7 +67,7 @@ computeBestMoveIteratively(int limit, Move last_move, const int step,
       if (base_t::table->isVerbose())
 	std::cerr << "iteration " << limit_iterative 
 		  << " " << timer.getTimeLeftApprox() << " left\n";
-      best_move = computeBestMove(limit_iterative,last_move,timer);
+      best_move = computeBestMove(limit_iterative, timer);
 #ifndef DONT_USE_CHECKMATE
       base_t::recorder.checkmateStatus(checkmateSearcher.searcher(BLACK).getTotalNodeCount());
       base_t::recorder.checkmateStatus(checkmateSearcher.searcher(WHITE).getTotalNodeCount());
@@ -91,7 +91,7 @@ computeBestMoveIteratively(int limit, Move last_move, const int step,
 		<< " " << timer.getTimeLeftApprox() << " left\n";
     while (true)
     {
-      best_move = computeBestMove(limit,last_move,timer);
+      best_move = computeBestMove(limit, timer);
       if (! best_move.isPass())
 	break;
 
@@ -123,7 +123,7 @@ computeBestMoveIteratively(int limit, Move last_move, const int step,
  */
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
-osl::Move osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+const osl::Move osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 computeBestMoveOfPlayer(int limit)
 {
   assert(threshold % 2);
@@ -317,7 +317,7 @@ examineMoves(const char *categoryName,
  */
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
-osl::Move osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+const osl::Move osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 retryByLowerF(SimpleHashRecord *record, int limit, 
 	      MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter<P>& higherMoves)
 {
@@ -359,7 +359,7 @@ retryByLowerF(SimpleHashRecord *record, int limit,
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
-osl::Move osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+const osl::Move osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 selectBestMoveByHigherF(SimpleHashRecord *record,
 			int limit, MtdfMoveSorter<P>& lowerMoves, 
 			MtdfMoveSorter<P>& higherMoves)

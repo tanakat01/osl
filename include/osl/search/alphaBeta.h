@@ -10,12 +10,13 @@
 #include "osl/search/killerMoveTable.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/eval/evalTraits.h"
+#include "osl/misc/realTime.h"
+#include "osl/container/moveStack.h"
 
 namespace osl
 {
   namespace container
   {
-    class MoveStack;
     class MoveLogProbSet;
     class MoveLogProbVector;
   }
@@ -43,6 +44,8 @@ namespace osl
 			      Probabilities> framework_t;
       typedef NullWindowSearch<Eval,MoveGenerator,Table,Recorder,
 			       Probabilities> base_t;
+      MoveStack history;
+      misc::RealTime timer;
     public:
       typedef HashEffectState state_t;
       typedef typename state_t::effect_state_t effect_state_t;
@@ -55,10 +58,13 @@ namespace osl
     public:
       explicit AlphaBeta(const HashEffectState& s, 
 			 typename framework_t::checkmate_t& checker,
-			 MoveStack& moves, Table *t,
-			 const Recorder& r=Recorder());
+			 Table *t, const Recorder& r=Recorder());
       ~AlphaBeta();
 
+      void setHistory(const MoveStack& history)
+      {
+	this->history = history;
+      }
       /** 
        * entrance of alpha beta window search.
        *
@@ -66,40 +72,40 @@ namespace osl
        * rootDepth, curLimit are initialized here.
        */
       template <Player P>
-      int alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove,
+      int alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move,
 			  int limit);
-      int alphaBetaSearch(MoveLogProb& bestMove, int limit)
+      int alphaBetaSearch(MoveLogProb& best_move, int limit)
       {
 	const Player P = base_t::state.getTurn();
-	AlphaBetaWindow fullWindow(base_t::winValue(alt(P)), base_t::winValue(P));
+	AlphaBetaWindow full_window(base_t::winValue(alt(P)), 
+				   base_t::winValue(P));
 	if (P == BLACK)
-	  return alphaBetaSearch<BLACK>(fullWindow, bestMove, limit);
+	  return alphaBetaSearch<BLACK>(full_window, best_move, limit);
 	else
-	  return alphaBetaSearch<WHITE>(fullWindow, bestMove, limit);
+	  return alphaBetaSearch<WHITE>(full_window, best_move, limit);
       }
     
       /**
        * entrance of alpha beta iterative search.
-       *
-       * MTDF::computeBestMoveIteratively は lastMove を引数に取るが
-       * lastMove を活用したい時はあらかじめ history にいれておく
        */
       Move computeBestMoveIteratively(int limit,
 				      const int step=100, 
 				      const int initialLimit=600,
-				      int nodeLimit=1600000);
+				      int nodeLimit=1600000,
+				      const misc::RealTime& timer
+				      =misc::RealTime(60));
 
       /** (private) */
       template <Player P>
       bool alphaBetaSearch(const MoveLogProb& move, AlphaBetaWindow& window, 
-			   int& baseVal, MoveLogProb& bestMove);
+			   int& baseVal, MoveLogProb& best_move);
       /** (private) 
        * 注意: nullWindow は破壊される
        */
       template <Player P>
       int alphaBetaSearchAfterMove(const MoveLogProb& move, 
 				   AlphaBetaWindow window, 
-				   MoveLogProb& bestMove);
+				   MoveLogProb& best_move);
 
     }; // class AlphaBeta
   } // namespace search

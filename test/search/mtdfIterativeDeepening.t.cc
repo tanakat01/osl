@@ -56,7 +56,7 @@ testProblems(SearchRecorder& recorder,
     mtdfSearcher.setInitialGuess();
 
     const Move bestMove = 
-      mtdfSearcher.computeBestMoveIteratively(depth, Move::PASS(), 500,500);
+      mtdfSearcher.computeBestMoveIteratively(depth, 500, 500);
     CPPUNIT_ASSERT(problems[i].acceptable(bestMove));
   }
 }

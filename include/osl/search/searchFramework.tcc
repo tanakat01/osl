@@ -25,7 +25,8 @@ SearchFramework(const state_t& s, checkmate_t& c, MoveStack& h,
 		Table *t, const Recorder& r)
   : base_t(r, t), state(s), 
     rootDepth(0), rootLimit(0), curLimit(0),
-    checkmateSearcher(c), history(h), eval(s)
+    checkmateSearcher(c), history(h), path(state.getTurn(), history.size()),
+    eval(s)
 {
 }
   
