@@ -7,7 +7,6 @@
 #include "osl/board.h"
 #include "osl/move.h"
 #include "osl/evalTraits.h"
-#include <limits>
 #include <cassert>
 
 // 一部の定義は .tcc にある
@@ -286,11 +285,14 @@ namespace osl
   private:
     static int minusInfty(Int2Type<BLACK>)
     {
-      return std::numeric_limits<int>::min();
+      /** CompositEval で足してもoverflowしない値にする */
+      // std::numeric_limits<int>::min();
+      return -3000000;
     }
     static int minusInfty(Int2Type<WHITE>)
     {
-      return std::numeric_limits<int>::max();
+      // std::numeric_limits<int>::max();
+      return -minusInfty(Int2Type<BLACK>());
     }
   public:
     template <Player P>

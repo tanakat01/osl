@@ -11,7 +11,7 @@ namespace osl
 {
 #ifdef DEBUG
   // 後で移動すること
-  int CompositEval::pieceBias=4;
+  int CompositEval::pieceBias=8;
 #endif
 
 
