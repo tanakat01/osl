@@ -7,13 +7,15 @@
 #include "osl/search/searchRecorder.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/analyzer/tableAnalyzer.h"
+#include "osl/search/analyzer/dotAnalyzer.h"
 #include "osl/category/standardMoveGenerator.h"
 #include "osl/evalHashEffectState.h"
 #include "osl/category/fWMoveGen.h"
 #include "osl/record/csaString.h"
+
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
-
+#include <fstream>
 using namespace osl;
 
 class MtdfCaptureCheckIDTest : public CppUnit::TestFixture 
@@ -31,12 +33,8 @@ public:
   void testProblems3();
   bool verbose() const
   {
-#if 1
     extern bool isShortTest;
     return ! isShortTest;
-#else
-    return true;
-#endif
   }
 };
 
@@ -54,12 +52,18 @@ testProblems(SearchRecorder& recorder,
     EvalHashEffectState eState((CsaString(problems[i].state).getInitialState()));
     SimpleHashTable table(100000,-4,verbose());
     RpMtdf mtdfSearcher(eState, table, recorder);
-
     recorder.stream() << "\nfile " << i << " limit " << depth << "\n";
     recorder.stream() << eState;
     mtdfSearcher.setInitialGuess();
-
     const Move bestMove = mtdfSearcher.computeBestMoveIteratively(depth);
+
+    if (! problems[i].acceptable(bestMove))
+    {
+      std::ofstream os("debug.dot");
+      search::analyzer::DotAnalyzer analyzer(table, os);
+      analyzer.analyze(eState.getHash(), 1000);
+    }
+
     CPPUNIT_ASSERT(problems[i].acceptable(bestMove));
   }
 }
@@ -81,7 +85,7 @@ void MtdfCaptureCheckIDTest::testProblems3()
   osl::SearchRecorder recorder("MtdfCaptureCheckIDTest.testProblems1200");
   recorder.setLogMargin(100);
   testProblems(recorder, problems1, numProblems1, 1200);
-  // recorder.setLogMargin(1200);
+  recorder.setLogMargin(800);
   testProblems(recorder, problems3, numProblems3, 1200);
 }
 

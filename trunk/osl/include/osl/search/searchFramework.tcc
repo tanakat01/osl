@@ -177,7 +177,10 @@ template <osl::Player P, class Policy>
 int osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>::
 searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
 {
-  assert(curLimit < 4096);
+  const int MaxLimit = 4096;
+  /** limit がこれ以下の詰は信用しない */
+  const int LowestCheckmateConfidence = 400;
+  assert(curLimit < MaxLimit);
   int maxVal=base_t::minusInfty(P);
   const Player Opponent = PlayerTraits<P>::opponent;
   // 自分の番で相手の王に利きがある => 直前の相手の手が非合法手 => 勝ち
@@ -405,14 +408,16 @@ check_mate_done:
       goto move_generation_failure;
     }
   }
-  if (base_t::isWinValue(alt(P),maxVal))
+  if (base_t::isWinValue(alt(P),maxVal)
+      && curLimit < LowestCheckmateConfidence)
   {
     // 詰将棋以外の負けの手は，手生成失敗かもしれない
     goto move_generation_failure;
   }
 register_table:
   assert(bestMove.validMove());
-  assert(! base_t::isWinValue(alt(P),maxVal));
+  assert((! base_t::isWinValue(alt(P),maxVal))
+	 || (curLimit >= LowestCheckmateConfidence));
   assert(eval_t::isEvalValueConsistent(maxVal));
 
   if (! record) // killer move から飛んでくることがあるので．あとで整理
