@@ -40,7 +40,7 @@ OTHERFLAGS =  -w1 -DNDEBUG
 #-wp_ipo -prof_use
 endif
 else
-OTHERFLAGS =  -pipe -Wall -g -DDEBUG
+OTHERFLAGS =  -Wall -g -DDEBUG
 ifdef DEBUG
 CXXOPTFLAGS ?= -O0 -march=$(CPUTYPE)
 else
