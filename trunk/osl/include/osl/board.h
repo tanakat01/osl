@@ -72,8 +72,8 @@ namespace osl {
     else return newPosition(reverseX(getX(pos)),reverseY(getY(pos)));
   }
 
-  static inline Position onBoardMax(){ return newPosition(9,9);}
-  static inline Position onBoardMin(){return newPosition(1,1);}
+  inline Position onBoardMax(){ return newPosition(9,9);}
+  inline Position onBoardMin(){return newPosition(1,1);}
   
   /**
    * posがONBOARD_MINとONBOARD_MAXの間にある
@@ -83,7 +83,7 @@ namespace osl {
       static_cast<unsigned int>(onBoardMax()-onBoardMin());
   }
 
-  static inline Position& operator++(Position& pos){
+  inline Position& operator++(Position& pos){
     pos=static_cast<Position>(static_cast<int>(pos)+1);
     return pos;
   }

@@ -6,7 +6,9 @@
 #include "osl/checkmate/h_estimator/attackStand.h"
 #include "osl/checkmate/h_estimator/weightedLiberty.h"
 #include "osl/checkmate/h_estimator/kingPosition.h"
+#include "osl/checkmate/h_estimator/ptypeO3x3.h"
 #include "osl/checkmate/libertyEstimator.h"
+#include "osl/carray.h"
 
 namespace osl
 {
@@ -73,7 +75,7 @@ namespace osl
 	template <class State>
 	static double attackH(Player attacker, const State& state, Move move)
 	{
-	  bool effect[SHORT_DIRECTION_MAX];
+	  CArray<bool, SHORT_DIRECTION_MAX> effect = {0};
 	  LibertyWeight3x3::getEffect
 	    (attacker, const_cast<State&>(state), move, effect);
 
@@ -83,7 +85,7 @@ namespace osl
 	template <class State>
 	static double defenseH(Player attacker, const State& state, Move move)
 	{
-	  bool effect[SHORT_DIRECTION_MAX];
+	  CArray<bool, SHORT_DIRECTION_MAX> effect = {0};
 	  LibertyWeight3x3::getEffect
 	    (attacker, const_cast<State&>(state), move, effect);
 

@@ -11,7 +11,7 @@ namespace osl {
     POSITION_SIZE=0x100
   };
   
-  static inline bool isOffBoard(Position pos){
+  inline bool isOffBoard(Position pos){
     return pos==OFFBOARD;
   }
 

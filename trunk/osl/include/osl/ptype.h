@@ -447,17 +447,17 @@ namespace osl{
   
 #define NEW_PTYPEO(player,ptype) static_cast<PtypeO>(static_cast<int>(ptype)-(16&static_cast<int>(player)))
   
-  static inline PtypeO newPtypeO(Player player,Ptype ptype){
+  inline PtypeO newPtypeO(Player player,Ptype ptype){
     return static_cast<PtypeO>(static_cast<int>(ptype)-(16&static_cast<int>(player)));
   }
   
   
-  static inline Ptype getPtype(PtypeO ptypeO){
+  inline Ptype getPtype(PtypeO ptypeO){
     return static_cast<Ptype>(static_cast<int>(ptypeO)& 15);
   }
   
   /** promote不可のptypeを与えてはいけない．*/
-  static inline PtypeO promote(PtypeO ptypeO) {
+  inline PtypeO promote(PtypeO ptypeO) {
     assert(canPromote(getPtype(ptypeO)));
     PtypeO ret=static_cast<PtypeO>(static_cast<int>(ptypeO)-8); 
     assert(isPiece(getPtype(ret)));
@@ -467,7 +467,7 @@ namespace osl{
   /** pieceをpromoteさせるためのもの
    * promoteMaskは0x80000 か0
    */
-  static inline PtypeO promoteWithMask(PtypeO ptypeO,int promoteMask) {
+  inline PtypeO promoteWithMask(PtypeO ptypeO,int promoteMask) {
     PtypeO ret=static_cast<PtypeO>(static_cast<int>(ptypeO)-(promoteMask>>16)); 
     return ret;
   }
@@ -481,13 +481,13 @@ namespace osl{
    * pieceをpromoteさせるためのもの
    * promoteMaskは0x80000 か0
    */
-  static inline PtypeO unpromoteWithMask(PtypeO ptypeO,int promoteMask) {
+  inline PtypeO unpromoteWithMask(PtypeO ptypeO,int promoteMask) {
     PtypeO ret=static_cast<PtypeO>(static_cast<int>(ptypeO)+(promoteMask>>16)); 
     return ret;
   }
 
   /** unpromoteすると共に，ownerを反転する． */
-  static inline PtypeO captured(PtypeO ptypeO){
+  inline PtypeO captured(PtypeO ptypeO){
     return static_cast<PtypeO>((static_cast<int>(ptypeO)|8)^(~15));
   }
   
@@ -508,7 +508,7 @@ namespace osl{
     return isPiece(getPtype(ptypeO));
   }
 
-  static inline Player getOwner(PtypeO ptypeO){
+  inline Player getOwner(PtypeO ptypeO){
     assert(isPiece(ptypeO));
     return static_cast<Player>(static_cast<int>(ptypeO)>>31);
   }
@@ -654,13 +654,13 @@ namespace osl{
   extern PtypeTable ptypeTable;
 
   template<Player P> 
-  static inline bool canDropTo(Ptype ptype,Position pos);
+  inline bool canDropTo(Ptype ptype,Position pos);
   template<>
-  static inline bool canDropTo<BLACK>(Ptype ptype,Position pos){
+  inline bool canDropTo<BLACK>(Ptype ptype,Position pos){
     return getY(pos)>=ptypeTable.getCanDropLimit(BLACK,ptype);
   }
   template<>
-  static inline bool canDropTo<WHITE>(Ptype ptype,Position pos){
+  inline bool canDropTo<WHITE>(Ptype ptype,Position pos){
     return getY(pos)<=ptypeTable.getCanDropLimit(WHITE,ptype);
   }
 

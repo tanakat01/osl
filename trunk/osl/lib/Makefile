@@ -83,7 +83,7 @@ CHECKMATE_OBJS = dualCheckMateSearcher.o \
 	treeWriter.o showAllTree.o treeTraverser.o \
 	h_estimator/attackStand.o h_estimator/slowEval.o \
 	h_estimator/weightedLiberty.o h_estimator/kingPosition.o \
-	h_estimator/discriminant.o
+	h_estimator/discriminant.o h_estimator/ptypeO3x3.o
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
 	probOfEachCategory.o mate.o defense.o probTable.o kingEscape.o \

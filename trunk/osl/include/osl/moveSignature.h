@@ -19,13 +19,13 @@ namespace osl{
   const int MS_UUL_UUR=(1<<0);
 
   template<Player P>
-  static inline MoveSignature getPlayerMask();
+  inline MoveSignature getPlayerMask();
 
   template<>
-  static inline MoveSignature getPlayerMask<BLACK>(){ return 0; }
+  inline MoveSignature getPlayerMask<BLACK>(){ return 0; }
 
   template<>
-  static inline MoveSignature getPlayerMask<WHITE>(){ return MS_PLAYER; }
+  inline MoveSignature getPlayerMask<WHITE>(){ return MS_PLAYER; }
   
   std::ostream& operator<<(std::ostream& os,const MoveSignature signature);
 

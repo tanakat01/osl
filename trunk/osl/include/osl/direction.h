@@ -44,7 +44,7 @@ namespace osl{
     return DIRECTION_MIN<=d && d<=DIRECTION_MAX;
   }
   
-  static inline Direction longToShort(Direction d){
+  inline Direction longToShort(Direction d){
     assert(isLong(d));
     return static_cast<Direction>(static_cast<int>(d)-LONG_UL);
   }
@@ -52,14 +52,14 @@ namespace osl{
   /**
    * 引数に longDirを与えてはいけない
    */
-  static inline Direction shortToLong(Direction d){
+  inline Direction shortToLong(Direction d){
     assert(isShort(d));
     return static_cast<Direction>(static_cast<int>(d)+LONG_UL);
   }
 
 #define DIR_TO_MASK(dir) (1<<static_cast<int>(dir))
 
-  static inline int dirToMask(Direction dir){
+  inline int dirToMask(Direction dir){
     return DIR_TO_MASK(dir);
   }
 

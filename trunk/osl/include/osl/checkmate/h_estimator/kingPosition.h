@@ -4,6 +4,7 @@
 #define _CHECKMATE_KINGPOSITION_H
 
 #include "osl/move.h"
+#include "osl/carray.h"
 #include <iosfwd>
 namespace osl
 {
@@ -14,7 +15,7 @@ namespace osl
 
       struct KingTable
       {
-	double weights[POSITION_SIZE];
+	CArray<double, POSITION_SIZE> weights;
 	KingTable();
 	double eval(Position pos) const
 	{
@@ -57,6 +58,7 @@ namespace osl
 	  disproofWeights.readText(is);
 	}
       };
+
 
     } // namespace h_estimator
   } // namespace checkmate

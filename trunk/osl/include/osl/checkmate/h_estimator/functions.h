@@ -148,13 +148,13 @@ namespace osl
 			    unsigned int& proofNumber, 
 			    unsigned int& disProofNumber)
 	{
-#if 0	  
+#if 1	  
 	  double p, d;
 	  Estimator::attackH(attacker, s, move, p, d);
 	  proofNumber = truncate(p);
 	  disProofNumber = truncate(d);
 #endif
-#if 1
+#if 0
 	  {
 	    unsigned int p, d;
 	    PureLibertyEstimator::attackH(attacker, s, move, p, d);

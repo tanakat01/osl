@@ -183,7 +183,7 @@ namespace std
     }
   };
   // for icc
-  static inline size_t hash_value(const osl::HashKey& val){
+  inline size_t hash_value(const osl::HashKey& val){
     return val.value(0);
   }
 }
