@@ -122,7 +122,7 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
   {
     const category::CategoryEnv env(&state, limit, &history);
     CategoryListUtil::gatherAllMoves<MoveGenerator>(env, moveSet);
-    if ((! moveSet.empty()) || (limit > 2000))
+    if ((moveSet.size() > 1) || (limit > 2000))
       break;
     limit += 100;
   }
