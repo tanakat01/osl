@@ -19,7 +19,10 @@ namespace osl
     void add(const MoveLogProb& move) {
       base_t::add(move);
     }
+    /** 確率が高い順にsort */
     void sortByProbability();
+    /** 確率が低い順にsort */
+    void sortByProbabilityReverse();
   };
   std::ostream& operator<<(std::ostream& os,MoveLogProbVector const& mv);
 
