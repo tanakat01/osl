@@ -3,7 +3,11 @@
 CXX      = g++
 # CXX = icc
 #
+# type make RELEASE=yes to build optimized library
+ifdef RELEASE
+else
 DEBUG = true
+endif
 
 OSL_ADD_INCLUDE_DIR=../include
 OSL_INCLUDE_DIR=$(OSL_ADD_INCLUDE_DIR)/osl

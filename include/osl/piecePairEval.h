@@ -10,8 +10,10 @@ namespace osl
 {
   class PiecePairEvalTable
   {
-    static const int maxPieceIndex = 82*(PTYPEO_MIN-1)*2;
-    static const int maxPairIndex = maxPieceIndex*maxPieceIndex;
+  public:
+    static const unsigned int maxPieceIndex = 82*(PTYPE_MAX-1)*2;
+    static const unsigned int maxPairIndex = maxPieceIndex*maxPieceIndex;
+  private:
     int values[maxPairIndex];
   public:
     PiecePairEvalTable();
@@ -22,10 +24,12 @@ namespace osl
 
     void writeInTextFile(const char *filename) const;
     
-    static int index(Piece piece)
+    static unsigned int indexOf(unsigned int i1, unsigned int i2)
     {
-      const Position pos = getPosition(piece);
-      const Player owner = getOwner(piece);
+      return i1*maxPieceIndex + i2;
+    }
+    static unsigned int indexOf(Player player, Position pos, Ptype ptype)
+    {
       int positionIndex = 0;
       if (pos)
       {
@@ -33,24 +37,36 @@ namespace osl
 	const int y = getY(pos); // 1..9
 	positionIndex = ((x-1)*9+y);
       }
-      const int playerBias = (owner == BLACK) ? 0 : PTYPE_MAX;
-      const int result = positionIndex*(getPtype(piece) + playerBias);
+      const int playerBias = (player == BLACK) ? 0 : (PTYPE_MAX-1);
+      const int result = positionIndex*(ptype-2 + playerBias);
       return result;
     }
-    static int indexOf(Piece p1, Piece p2)
+    static unsigned int indexOf(Piece piece)
     {
-      return index(p1)*maxPieceIndex + index(p2);
+      const Position pos = getPosition(piece);
+      const Player owner = getOwner(piece);
+      return indexOf(owner, pos, getPtype(piece));
+    }
+    static unsigned int indexOf(Piece p1, Piece p2)
+    {
+      return indexOf(indexOf(p1), indexOf(p2));
+    }
+    int& valueOf(unsigned int i1, unsigned int i2)
+    {
+      const unsigned int index = indexOf(i1,i2);
+      assert((0 <= index) && (index < maxPairIndex));
+      return values[index];
     }
     int& valueOf(Piece p1, Piece p2)
     {
-      const int index = indexOf(p1,p2);
-      assert((0 <= index) && index < maxPairIndex);
+      const unsigned int index = indexOf(p1,p2);
+      assert((0 <= index) && (index < maxPairIndex));
       return values[index];
     }
     int valueOf(Piece p1, Piece p2) const
     {
-      const int index = indexOf(p1,p2);
-      assert((0 <= index) && index < maxPairIndex);
+      const unsigned int index = indexOf(p1,p2);
+      assert((0 <= index) && (index < maxPairIndex));
       return values[index];
     }
   };
