@@ -15,16 +15,12 @@ namespace osl{
    * とりあえず96bitでやってみる?
    */
   class HashKey{
-  public:
     unsigned int v[4];
-    HashKey(){
-      v[0]=0;
-      v[1]=0;
-      v[2]=0;
-    }
-    HashKey(int v0,int v1,int v2){
-      v[0]=v0; v[1]=v1; v[2]=v2;
-    }
+  public:
+    unsigned int value(int i) const { return v[i]; }
+    
+    HashKey();
+    HashKey(int v0,int v1,int v2);
     void setRandom();
     friend std::ostream& operator<<(std::ostream& os,const HashKey& h);
     friend bool operator==(const HashKey& h1,const HashKey& h2){
@@ -57,26 +53,29 @@ namespace osl{
       return h1;
     }
     template<typename State>
-    static HashKey calcHash(State const& state){
-      HashKey v(0,0,0);
-      for(int num=0;num<40;num++){
-	if(state.getOffBoardMask(BLACK).isSet(num)){
-	  hashGenTable.addHashKey(v,OFFBOARD,
-				  newPtypeO(BLACK,numTable.getPtype(num)));
-	}
-	else if(state.getOffBoardMask(WHITE).isSet(num)){
-	  hashGenTable.addHashKey(v,OFFBOARD,
-				  newPtypeO(WHITE,numTable.getPtype(num)));
-	}
-	else{
-	  Piece p=state.getPieceOf(num);
-	  //	PtypeO ptypeo=getPtypeO(p);
-	  hashGenTable.addHashKey(v,getPosition(p),getPtypeO(p));
-	}
-      }
-      return v;
-    }
+    static HashKey calcHash(State const& state);
   };
+  template<typename State>
+  HashKey HashKey::calcHash(State const& state){
+    HashKey v(0,0,0);
+    for(int num=0;num<40;num++){
+      if(state.getOffBoardMask(BLACK).isSet(num)){
+	hashGenTable.addHashKey(v,OFFBOARD,
+				newPtypeO(BLACK,numTable.getPtype(num)));
+      }
+      else if(state.getOffBoardMask(WHITE).isSet(num)){
+	hashGenTable.addHashKey(v,OFFBOARD,
+				newPtypeO(WHITE,numTable.getPtype(num)));
+      }
+      else{
+	Piece p=state.getPieceOf(num);
+	//	PtypeO ptypeo=getPtypeO(p);
+	hashGenTable.addHashKey(v,getPosition(p),getPtypeO(p));
+      }
+    }
+    return v;
+  }
+
   class HashGenTable{
     HashKey hashKey[POSITION_SIZE][PTYPEO_SIZE];
   public:
@@ -190,12 +189,12 @@ namespace std
   template <typename T> struct hash;
   struct hash<osl::HashKey>{
     unsigned long operator()(const osl::HashKey& h) const{
-      return h.v[0];
+      return h.value(0);
     }
   };
   // for icc
   static inline size_t hash_value(const osl::HashKey& val){
-    return val.v[0];
+    return val.value(0);
   }
 }
 
