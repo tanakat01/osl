@@ -161,6 +161,6 @@ static void myStateTest(State& state0){
 
 void doAllMovesTest::testMoveGen(){
   std::cout << "BitXmask" << std::endl;
-  SimpleState<BitXmask> state1(state);
-  myStateTest<SimpleState<BitXmask> >(state1);
+  SimpleState<BitXmask,NullTrail> state1(state);
+  myStateTest<SimpleState<BitXmask,NullTrail> >(state1);
 }
