@@ -63,7 +63,7 @@ OBJS = 	generateAddEffectMoves.o generateDropMoves.o generateAllMoves.o generate
 	checkHashRecord.o checkMoveGenerator.o oraclePool.o oracleProver.o \
 	dualCheckMateSearcher.o pieceStand.o \
 	tableAnalyzer.o  \
-	boardEffectState.o pieceVector.o proofDisProof.o \
+	pieceVector.o proofDisProof.o \
 	boardBitMask.o effectUtil.o \
 	$(patsubst %.o,ppair/%.o,$(PPAIR_OBJS)) \
 	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS)) \
