@@ -103,7 +103,7 @@ CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	proofPieces.o disproofPieces.o \
 	checkmateSearcher.o checkmateRecorder.o checkMove.o oracleDisprover.o \
 	checkHashRecord.o checkMoveGenerator.o \
-	oraclePool.o oraclePoolLastMove.o oracleProver.o \
+	oraclePool.o oraclePoolLastMove.o oracleProver.o oracleProverLight.o \
 	proofDisproof.o dominanceTable.o checkMoveList.o \
 	limitToCheckCount.o checkStack.o sameBoardList.o \
 	analyzer/checkTableAnalyzer.o analyzer/showAllTree.o \

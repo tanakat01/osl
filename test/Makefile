@@ -78,7 +78,7 @@ SEARCH_OBJS = mtdf.t.o problems.o simpleHashRecord.t.o fixedEval.t.o \
 	analyzer/tableAnalyzer.t.o 
 CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
 	checkHashRecord.t.o oracleProver.t.o oracleDisprover.t.o \
-	oracleProverLastMove.t.o proofPieces.t.o \
+	oracleProverLight.t.o oracleProverLastMove.t.o proofPieces.t.o \
 	arrayCheckHashTable.t.o checkMoveGenerator.t.o \
 	dominanceTable.t.o sameBoardList.t.o pawnCheckmateMoves.t.o \
 	checkmateSearcher.t.o checkmateSearcherArrayTable.t.o \
