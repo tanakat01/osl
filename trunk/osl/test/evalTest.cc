@@ -1,9 +1,10 @@
-#include <osl/record.h>
-#include <osl/csa.h>
-#include <osl/hash.h>
-#include <osl/numBitmapEffect.h>
-#include <fstream>
 #include "evalTest.h"
+#include "osl/eval.h"
+#include "osl/record.h"
+#include "osl/csa.h"
+#include "osl/hash.h"
+#include "osl/numBitmapEffect.h"
+#include <fstream>
 using namespace osl;
 void evalTest::setUp(){
 #if __GNUC__==2

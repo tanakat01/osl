@@ -1,15 +1,16 @@
-#include <osl/record.h>
-#include <osl/csa.h>
-#include <osl/perfmon.h>
+#include "effectTest.h"
+#include "osl/effect.h"
+#include "osl/nullPieceEffect.h"
+#include "osl/nullBoardEffect.h"
+#include "osl/numBitmapEffect.h"
+#include "osl/rotBitmapEffect.h"
+#include "osl/rotEagerEffect.h"
+#include "osl/record.h"
+#include "osl/csa.h"
+#include "osl/perfmon.h"
 #include <iomanip>
 #include <fstream>
 #include <vector>
-#include "effectTest.h"
-#include <osl/nullPieceEffect.h>
-#include <osl/nullBoardEffect.h>
-#include <osl/numBitmapEffect.h>
-#include <osl/rotBitmapEffect.h>
-#include <osl/rotEagerEffect.h>
 
 using namespace osl;
 

@@ -1,5 +1,6 @@
-#include <iostream>
 #include "directionTest.h"
+#include "osl/direction.h"
+#include <iostream>
 using namespace osl;
 
 template<int i>

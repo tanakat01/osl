@@ -74,7 +74,9 @@ inline bool operator<(Move lhs,Move rhs){
 }
 
 std::ostream& operator<<(std::ostream& os,const Move move);
+#if 0
 std::ostream& operator<<(std::ostream& os,const std::vector<Move>& moves);
+#endif
  std::ostream& csaShow(std::ostream& os,const Move move);
 }
 #endif /* _MOVE_H */

@@ -1,8 +1,8 @@
 #ifndef _NUM_BITMAP_EFFECT_H
 #define _NUM_BITMAP_EFFECT_H
 
-#include <osl/effect.h>
-#include <osl/effectPass.h>
+#include "osl/effect.h"
+#include "osl/effectPass.h"
 #include <iostream>
 
 namespace osl {
@@ -25,10 +25,12 @@ namespace osl {
     }
   };
   std::ostream& operator<<(std::ostream& os,const NumBitmapEffect& effectMask);
-  
-  // 0-31 : 0-31の直接効き
-  // 32-39 : 32-39の短い効き，および32-39の短い間接効き
-  // 40-47 : 32-39の長い効き，および32-39の長い間接効き
+
+  /**
+   * 0-31 : 0-31の直接効き
+   * 32-39 : 32-39の短い効き，および32-39の短い間接効き
+   * 40-47 : 32-39の長い効き，および32-39の長い間接効き
+   */
   template<class State>
   class NumBitmapEffectTable{
     typedef EffectPass effectType;
@@ -195,26 +197,28 @@ namespace osl {
     friend bool operator!=(const NumBitmapEffectTable& et1,const NumBitmapEffectTable& et2){
       return !(et1==et2);
     }
-    friend std::ostream& operator<<(std::ostream& os,const NumBitmapEffectTable & effectTable){
-      os << "EffectPass" << std::endl;
-      for(int y=1;y<=9;y++){
-	for(int x=9;x>0;x--){
-	  Position pos=newPosition(x,y);
-	  os << static_cast<unsigned int>(effectTable.getEffectPass(pos)) << " ";
-	}
-	os << std::endl;
-      }
-      os << "Effect" << std::endl;
-      for(int y=1;y<=9;y++){
-	for(int x=9;x>0;x--){
-	  Position pos=newPosition(x,y);
-	  os << effectTable.getEffect(pos) << " ";
-	}
-	os << std::endl;
-      }
-      return os;
-    }
   };
+
+  template<class State>
+  std::ostream& operator<<(std::ostream& os,const NumBitmapEffectTable<State>& effectTable){
+    os << "EffectPass" << std::endl;
+    for(int y=1;y<=9;y++){
+      for(int x=9;x>0;x--){
+	Position pos=newPosition(x,y);
+	os << static_cast<unsigned int>(effectTable.getEffectPass(pos)) << " ";
+      }
+      os << std::endl;
+    }
+    os << "Effect" << std::endl;
+    for(int y=1;y<=9;y++){
+      for(int x=9;x>0;x--){
+	Position pos=newPosition(x,y);
+	os << effectTable.getEffect(pos) << " ";
+      }
+      os << std::endl;
+    }
+    return os;
+  }
 
   template<class State>
   class EffectState<State,NumBitmapEffectTable<State> > : public State{
@@ -222,32 +226,6 @@ namespace osl {
 //      typeof( EffectState< SimpleState<Xmask,Trail>,NumBitmapEffectTable<SimpleState<Xmask,Trail> > > ) );
     //    State state;
     NumBitmapEffectTable<State> effects;
-      friend /* inline */ std::ostream& operator<<(std::ostream& os,const EffectState& state){
-      os<< static_cast<State const&>(state);
-      for(int y=1;y<=9;y++){
-	os << 'P' << y;  
-	for(int x=9;x>0;x--){
-	  Position pos=newPosition(x,y);
-	  csaShow(os,state.getPieceAt(pos));
-	  os<<state.effects.getEffect(pos);
-	}
-	os << std::endl;
-      }
-      // 持ち駒の表示
-      for(int num=0;num<PIECE_SIZE;num++){
-	if(state.getOffBoardMask(0).isSet(num)){
-	  os << "P+00";
-	  csaShow(os,numTable.getPtype(num));
-	  os << std::endl;
-	}
-	else if(state.getOffBoardMask(1).isSet(num)){
-	  os << "P-00";
-	  csaShow(os,numTable.getPtype(num));
-	  os << std::endl;
-	}
-      }
-      return os;
-    }
     friend bool operator==(const EffectState& st1,
 			   const EffectState& st2){
       //      if(!(s1.effects == s2.effects)) return false;
@@ -286,24 +264,7 @@ namespace osl {
     template<class T,class F>
     T doUndoMove(F func,Move move);
     // effect
-    bool isConsistent(bool showError) const{
-      if(!State::isConsistent(showError)) return false;
-      NumBitmapEffectTable<State> effects1(*this);
-      if(!(effects1==effects)){
-	if(showError){
-	  std::cout << "Effect error 1" << std::endl;
-	  for(int y=1;y<=9;y++)
-	    for(int x=9;x>0;x--){
-	      Position pos=newPosition(x,y);
-	      if(!(effects1.getEffect(pos)==effects.getEffect(pos))){
-		std::cout << pos << ",real=" << effects.getEffect(pos) << ",ideal=" << effects1.getEffect(pos) << std::endl;
-	      }
-	    }
-	}
-	return false;
-      }
-      return true;
-    }
+    bool isConsistent(bool showError) const;
     // 
     void doSimpleMove(Position from, Position to, int promoteMask){
       Piece p=getPieceAt(from);
@@ -514,13 +475,62 @@ namespace osl {
       forEachEffect<ActualState,P,ROOK,Action>(pos,action);
       forEachEffect<ActualState,P,KING,Action>(pos,action);
     }
+    //
+    NumBitmapEffect getEffect(Position pos) const { return effects.getEffect(pos); }
   };
+  template<class State>
+  bool EffectState<State,NumBitmapEffectTable<State> >::isConsistent(bool showError) const{
+    if(!State::isConsistent(showError)) return false;
+    NumBitmapEffectTable<State> effects1(*this);
+    if(!(effects1==effects)){
+      if(showError){
+	std::cout << "Effect error 1" << std::endl;
+	for(int y=1;y<=9;y++)
+	  for(int x=9;x>0;x--){
+	    Position pos=newPosition(x,y);
+	    if(!(effects1.getEffect(pos)==effects.getEffect(pos))){
+	      std::cout << pos << ",real=" << effects.getEffect(pos) << ",ideal=" << effects1.getEffect(pos) << std::endl;
+	    }
+	  }
+      }
+      return false;
+    }
+    return true;
+  }
+  template<class State>
+  std::ostream& operator<<(std::ostream& os,const EffectState<State,NumBitmapEffectTable<State> >& state){
+      os<< static_cast<State const&>(state);
+      for(int y=1;y<=9;y++){
+	os << 'P' << y;  
+	for(int x=9;x>0;x--){
+	  Position pos=newPosition(x,y);
+	  csaShow(os,state.getPieceAt(pos));
+	  os<<state.getEffect(pos);
+	}
+	os << std::endl;
+      }
+      // 持ち駒の表示
+      for(int num=0;num<PIECE_SIZE;num++){
+	if(state.getOffBoardMask(0).isSet(num)){
+	  os << "P+00";
+	  csaShow(os,numTable.getPtype(num));
+	  os << std::endl;
+	}
+	else if(state.getOffBoardMask(1).isSet(num)){
+	  os << "P-00";
+	  csaShow(os,numTable.getPtype(num));
+	  os << std::endl;
+	}
+      }
+      return os;
+    }
 
 
-
-  // 0-31 : 0-31の直接効き
-  // 32-39 : 32-39の短い効き，および32-39の短い間接効き
-  // 40-47 : 32-39の長い効き，および32-39の長い間接効き
+  /**
+   * 0-31 : 0-31の直接効き
+   * 32-39 : 32-39の短い効き，および32-39の短い間接効き
+   * 40-47 : 32-39の長い効き，および32-39の長い間接効き
+   */
   template<class State>
   class NumSimpleEffectTable{
   protected:
@@ -606,17 +616,7 @@ namespace osl {
     void xorEffect(const State& state,Piece p){
       xorEffect(state,getPtypeO(p),getPosition(p),getNum(p));
     }
-    void init(const State& state){
-      std::fill(&effects[0],&effects[POSITION_SIZE],NumBitmapEffect());
-      for(int num=0;num<40;num++){
-	if(state.getOnBoardMask(PlayerTraits<BLACK>::index).isSet(num)){
-	  xorEffect(state,state.getPieceOf(num));
-	}
-	else if(state.getOnBoardMask(PlayerTraits<WHITE>::index).isSet(num)){
-	  xorEffect(state,state.getPieceOf(num));
-	}
-      }
-    }
+    void init(const State& state);
     NumSimpleEffectTable(const State& state){
       init(state);
     }
@@ -659,57 +659,44 @@ namespace osl {
     friend bool operator!=(const NumSimpleEffectTable& et1,const NumSimpleEffectTable& et2){
       return !(et1==et2);
     }
-    friend std::ostream& operator<<(std::ostream& os,const NumSimpleEffectTable & effectTable){
-      os << "EffectPass" << std::endl;
-      for(int y=1;y<=9;y++){
-	for(int x=9;x>0;x--){
-	  Position pos=newPosition(x,y);
-	  os << static_cast<unsigned int>(effectTable.getEffectPass(pos)) << " ";
-	}
-	os << std::endl;
-      }
-      os << "Effect" << std::endl;
-      for(int y=1;y<=9;y++){
-	for(int x=9;x>0;x--){
-	  Position pos=newPosition(x,y);
-	  os << effectTable.getEffect(pos) << " ";
-	}
-	os << std::endl;
-      }
-      return os;
-    }
   };
+  template<class State>
+  void NumSimpleEffectTable<State>::init(const State& state){
+    std::fill(&effects[0],&effects[POSITION_SIZE],NumBitmapEffect());
+    for(int num=0;num<40;num++){
+      if(state.getOnBoardMask(PlayerTraits<BLACK>::index).isSet(num)){
+	xorEffect(state,state.getPieceOf(num));
+      }
+      else if(state.getOnBoardMask(PlayerTraits<WHITE>::index).isSet(num)){
+	xorEffect(state,state.getPieceOf(num));
+      }
+    }
+  }
+  template<class State>
+  std::ostream& operator<<(std::ostream& os,const NumSimpleEffectTable<State> & effectTable){
+    os << "EffectPass" << std::endl;
+    for(int y=1;y<=9;y++){
+      for(int x=9;x>0;x--){
+	Position pos=newPosition(x,y);
+	os << static_cast<unsigned int>(effectTable.getEffectPass(pos)) << " ";
+      }
+      os << std::endl;
+    }
+    os << "Effect" << std::endl;
+    for(int y=1;y<=9;y++){
+      for(int x=9;x>0;x--){
+	Position pos=newPosition(x,y);
+	os << effectTable.getEffect(pos) << " ";
+      }
+      os << std::endl;
+    }
+    return os;
+  }
 
   template<class State>
   class EffectState<State,NumSimpleEffectTable<State> > : public State{
     //    State state;
     NumSimpleEffectTable<State> effects;
-    friend /* inline */ std::ostream& operator<<(std::ostream& os,const EffectState& state){
-      os<< static_cast<State const&>(state);
-      for(int y=1;y<=9;y++){
-	os << 'P' << y;  
-	for(int x=9;x>0;x--){
-	  Position pos=newPosition(x,y);
-	  csaShow(os,state.getPieceAt(pos));
-	  os<<state.getEffect(pos);
-	}
-	os << std::endl;
-      }
-      // 持ち駒の表示
-      for(int num=0;num<PIECE_SIZE;num++){
-	if(state.getOffBoardMask(0).isSet(num)){
-	  os << "P+00";
-	  csaShow(os,numTable.getPtype(num));
-	  os << std::endl;
-	}
-	else if(state.getOffBoardMask(1).isSet(num)){
-	  os << "P-00";
-	  csaShow(os,numTable.getPtype(num));
-	  os << std::endl;
-	}
-      }
-      return os;
-    }
     friend bool operator==(const EffectState& st1,
 			   const EffectState& st2){
       //      if(!(s1.effects == s2.effects)) return false;
@@ -761,25 +748,7 @@ namespace osl {
     template<class T,class F>
     T doUndoMove(F func,Move move);
     // effect
-    bool isConsistent(bool showError) const{
-      if(!State::isConsistent(showError)) return false;
-      NumSimpleEffectTable<State> effects1(*this);
-      if(!(effects1==effects)){
-	if(showError){
-	  std::cout << "Effect error 1" << std::endl;
-	  std::cout << *this;
-	  for(int y=1;y<=9;y++)
-	    for(int x=9;x>0;x--){
-	      Position pos=newPosition(x,y);
-	      if(!(effects1.getEffect(pos)==effects.getEffect(pos))){
-		std::cout << pos << ",real=" << effects.getEffect(pos) << ",ideal=" << effects1.getEffect(pos) << std::endl;
-	      }
-	    }
-	}
-	return false;
-      }
-      return true;
-    }
+    bool isConsistent(bool showError) const;
     // 
     void doSimpleMove(Position from, Position to, int promoteMask){
       Piece p=getPieceAt(from);
@@ -965,5 +934,52 @@ namespace osl {
       forEachEffect<ActualState,P,KING,Action>(pos,action);
     }
   };
+  template<class State>
+  bool EffectState<State,NumSimpleEffectTable<State> >::isConsistent(bool showError) const{
+    if(!State::isConsistent(showError)) return false;
+    NumSimpleEffectTable<State> effects1(*this);
+    if(!(effects1==effects)){
+      if(showError){
+	std::cout << "Effect error 1" << std::endl;
+	std::cout << *this;
+	for(int y=1;y<=9;y++)
+	  for(int x=9;x>0;x--){
+	    Position pos=newPosition(x,y);
+	    if(!(effects1.getEffect(pos)==effects.getEffect(pos))){
+	      std::cout << pos << ",real=" << effects.getEffect(pos) << ",ideal=" << effects1.getEffect(pos) << std::endl;
+	    }
+	  }
+      }
+      return false;
+    }
+    return true;
+  }
+  template<class State>
+  std::ostream& operator<<(std::ostream& os,const EffectState<State,NumSimpleEffectTable<State> >& state){
+    os<< static_cast<State const&>(state);
+    for(int y=1;y<=9;y++){
+      os << 'P' << y;  
+      for(int x=9;x>0;x--){
+	Position pos=newPosition(x,y);
+	csaShow(os,state.getPieceAt(pos));
+	os<<state.getEffect(pos);
+      }
+      os << std::endl;
+    }
+    // 持ち駒の表示
+    for(int num=0;num<PIECE_SIZE;num++){
+      if(state.getOffBoardMask(0).isSet(num)){
+	os << "P+00";
+	csaShow(os,numTable.getPtype(num));
+	os << std::endl;
+      }
+      else if(state.getOffBoardMask(1).isSet(num)){
+	os << "P-00";
+	csaShow(os,numTable.getPtype(num));
+	os << std::endl;
+      }
+    }
+    return os;
+  }
 }
 #endif // _NUM_BITMAP_EFFECT_H

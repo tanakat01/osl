@@ -1,4 +1,5 @@
 #include "boardTest.h"
+#include "osl/board.h"
 #include <iomanip>
 #include <iostream>
 using namespace osl;
