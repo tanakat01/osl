@@ -62,16 +62,16 @@ static inline bool isOnBoard(Piece piece){
 
  //
   template<Player P>
-  static inline bool onBoardBy(Piece piece);
+  static inline bool isOnBoardBy(Piece piece);
 
 
   template<> inline
-  bool onBoardBy<BLACK>(Piece piece){
+  bool isOnBoardBy<BLACK>(Piece piece){
     return static_cast<int>(static_cast<unsigned int>(piece)&0xfff000ff)>0;
   }
 
   template<> inline
-  bool onBoardBy<WHITE>(Piece piece){
+  bool isOnBoardBy<WHITE>(Piece piece){
     return (static_cast<unsigned int>(piece)&0xfff000ff)>0xfff00000;
   }
 
