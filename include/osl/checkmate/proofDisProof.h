@@ -10,14 +10,20 @@ namespace osl
   {
 #define PROOF_SHIFT 32l
 #define DISPROOF_MASK 0xffffffffu
-#define NO_ESCAPE_DISPROOF 0xffffffffu
-#define CHECK_MATE_DISPROOF 0xfffffffeu
-#define NO_CHECK_MATE_PROOF 0xffffffffu
-#define PAWN_CHECK_MATE_PROOF 0xfffffffeu
 #define PROOF_MAX 0xffffffffu
 #define DISPROOF_MAX 0xffffffffu
-#define PROOF_LIMIT 0xfffffffdu
-#define DISPROOF_LIMIT 0xfffffffdu
+
+// 反証数の定数: 詰んだ時には，詰の種類の区別に利用
+#define NO_ESCAPE_DISPROOF (DISPROOF_MAX / 16)
+#define CHECK_MATE_DISPROOF (NO_ESCAPE_DISPROOF - 1)
+#define DISPROOF_LIMIT (CHECK_MATE_DISPROOF - 1)
+
+// 証明数の定数: 反証された時には，不詰の種類の区別に利用
+#define NO_CHECK_MATE_PROOF (PROOF_MAX / 16)
+#define PAWN_CHECK_MATE_PROOF (NO_CHECK_MATE_PROOF - 1)
+#define LOOP_DETECTION_PROOF (PAWN_CHECK_MATE_PROOF - 1)
+#define PROOF_LIMIT (LOOP_DETECTION_PROOF - 1)
+
     /**
      * 証明数(proof number)と反証数(disproof number).
      * 詰み局面と確定した時は proofNumber=0
