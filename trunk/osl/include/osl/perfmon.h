@@ -51,7 +51,9 @@ namespace osl
     const unsigned long long cycles=clock_stop();
     clock_message(cycles, message, loop);
   }
+
 }
+
 
 #endif
 // ;;; Local Variables:
