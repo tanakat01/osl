@@ -8,7 +8,7 @@ else
 DEBUG = true
 endif
 
-LOADLIBES = -losl -lcppunit -lm 
+LOADLIBES = -losl -lcppunit -lm  -ldl
 
 ifeq ($(CXX),icc)
 ifdef DEBUG
@@ -78,7 +78,7 @@ CHECKMATE_OBJS = dualCheckMateSearcherTest.o proofDisProofTest.o \
 	dominanceTable.t.o sameBoardList.t.o pawnCheckmateMoves.t.o \
 	checkmateSearcherTest.o checkmateSearcherArrayTable.t.o \
 	checkmateSearcherPlain.t.o checkmateSearcherDominanceTable.t.o
-NTESUKI_OBJS = idntesuki.o
+NTESUKI_OBJS = idntesuki.t.o
 # hashBoardEffectCheckmate.t.o
 CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
 	standardMoveGenerator.t.o defense.t.o
