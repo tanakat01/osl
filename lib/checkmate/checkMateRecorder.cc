@@ -9,7 +9,7 @@
 #include <fstream>
 
 /** この値は必要に応じて編集する */
-unsigned int osl::checkmate::CheckMateRecorder::DepthTracer::maxLogDepth=8;
+unsigned int osl::checkmate::CheckMateRecorder::DepthTracer::maxLogDepth=1;
 /** depth の初期値は 0 に固定 */
 unsigned int osl::checkmate::CheckMateRecorder::DepthTracer::depth=0;
 osl::checkmate::CheckMove *osl::checkmate::CheckMateRecorder::nextMove;
