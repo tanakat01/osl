@@ -94,7 +94,7 @@ attack (int min_ntesuki,
   int proof = (*record)[cur_ntesuki].proof();
   int disproof = (*record)[cur_ntesuki].disproof();
 
-  if ((proof == 0 || disproof ==0) && verbose) return;
+  //if ((proof == 0 || disproof ==0) && verbose) return;
   if ((proof < LARGE_PDP_NUM && disproof < LARGE_PDP_NUM)
       && verbose)
   {
@@ -193,7 +193,7 @@ defense(int min_ntesuki,
   int proof = (*record)[cur_ntesuki].proof();
   int disproof = (*record)[cur_ntesuki].disproof();
 
-  if ((proof == 0 || disproof ==0) && verbose) return;
+  //if ((proof == 0 || disproof ==0) && verbose) return;
   if ((proof < LARGE_PDP_NUM && disproof < LARGE_PDP_NUM)
       && verbose)
   {
