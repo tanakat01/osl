@@ -6,10 +6,12 @@
 
 namespace osl{
   /**
-   * board baseとpiece baseの2種類が考えられる
-   * 折衷案が良い？
-   * 10近傍について canMoveTo 10 ビット, canPutTo 10 ビット とってみる
-   * ptypeとoffsetに関して tableを作る
+   * あるマスの10近傍(8近傍+桂馬の利き)の駒の有無を表す
+   * 手番の側からの固定視点
+   * 0-9 bit - Direction(UL=0, .., UUR=9)に対応するマスが空白または敵駒の時に1
+   * 16-25 bit - Direction+16(UL=16, .., UUR=25)に対応するマスが空白の時に1
+   * 先手番で，マス(3,3)に注目している時に，ULに対応するマスは，(4,2)ではなく
+   * (2,4)を指す．(2,4)にULの利きを持つ味方の駒を置くと(3,3)を攻撃できるから
    */
   typedef unsigned int  NearMask;
 
