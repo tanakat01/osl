@@ -61,6 +61,7 @@ namespace osl{
     Piece pieces[PIECE_SIZE];
     // for test
     int counter;
+    Trail trail;
     
     public:
     // 生成に関するもの
@@ -489,7 +490,7 @@ namespace osl{
     Piece p=newPiece(turn,ptype,num,to);
     trail.push(&board[to]);
     setBoard(to,p);
-    trail.push(&piece[num]);
+    trail.push(&pieces[num]);
     setPieceOf(num,p);
     trail.push(&offBoardMask[playerToIndex(turn)].mask[numIndex]);
     offBoardMask[playerToIndex(turn)].xorMask(numIndex,1<<numLow);
@@ -526,9 +527,9 @@ namespace osl{
     int num1=getNum(p1);
     int num1Index=numToIndex(num1);
     int num1Mask=numToMask(num1);
-    trail.push(onBoardMask[playerToIndex(alt(turn))].mask[num1Index]);
+    trail.push(&onBoardMask[playerToIndex(alt(turn))].mask[num1Index]);
     onBoardMask[playerToIndex(alt(turn))].xorMask(num1Index,num1Mask);
-    trail.push(offBoardMask[playerToIndex(turn)].mask[num1Index]);
+    trail.push(&offBoardMask[playerToIndex(turn)].mask[num1Index]);
     offBoardMask[playerToIndex(turn)].xorMask(num1Index,num1Mask);
     Piece p0=getPieceAt(from);
     Piece newPiece=promoteWithMask(p0,promoteMask);

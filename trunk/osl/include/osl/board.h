@@ -198,8 +198,8 @@ inline void set(BitXmask& mask,const int x){
   mask=static_cast<BitXmask>(static_cast<int>(mask)|(1<<x));
 }
 
-inline unsigned int *addr(BitXmask& mask,const int x){
-  return static_cast<unsigned int *>(&mask);
+inline unsigned int *addr(BitXmask& mask,Position pos){
+  return reinterpret_cast<unsigned int *>(&mask);
 }
 
 inline void clear(BitXmask& mask,const int x){
@@ -221,8 +221,8 @@ inline void set(BitXmask1& mask,const int x){
   mask=static_cast<BitXmask1>(static_cast<int>(mask)|(1<<x));
 }
 
-inline unsigned int *addr(BitXmask1& mask,const int x){
-  return static_cast<unsigned int *>(&mask);
+inline unsigned int *addr(BitXmask1& mask,Position pos){
+  return reinterpret_cast<unsigned int *>(&mask);
 }
 
 inline void clear(BitXmask1& mask,const int x){
@@ -259,9 +259,9 @@ class WordXmask{
     assert(0<= index && index<10);
     mask[index]=value;
   }
-  unsigned int *addr(int index,int value){ 
+  unsigned int *addr(int index){ 
     assert(0<= index && index<10);
-    return static_cast<unsigned int *>(&mask[index]);
+    return reinterpret_cast<unsigned int *>(&mask[index]);
   }
 };
 
@@ -274,8 +274,8 @@ inline void set(WordXmask& mask,const int x){
   mask.set(x,1);
 }
 
-inline unsigned int *addr(WordXmask& mask,const int x){
-  return mask.addr(x);
+inline unsigned int *addr(WordXmask& mask,Position pos){
+  return mask.addr(getX(pos));
 }
 
 inline void clear(WordXmask& mask,const int x){
@@ -298,9 +298,9 @@ class ByteXmask{
     assert(0<= index && index<10);
     mask[index]=value;
   }
-  unsigned int *addr(int index,char value){ 
+  unsigned int *addr(int index){ 
     assert(0<= index && index<10);
-    return static_cast<unsigned int *>(static_cast<unsigned int>(&mask[index])& ~3);
+    return reinterpret_cast<unsigned int *>(reinterpret_cast<unsigned int>(&mask[index])& ~3);
   }
 };
 
@@ -313,8 +313,8 @@ inline void set(ByteXmask& mask,const int x){
   mask.set(x,1);
 }
 
-inline unsigned int *addr(WordXmask& mask,const int x){
-  return mask.addr(x);
+inline unsigned int *addr(ByteXmask& mask,Position pos){
+  return mask.addr(getX(pos));
 }
 
 inline void clear(ByteXmask& mask,const int x){

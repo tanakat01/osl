@@ -261,11 +261,27 @@ static void timeMoves(char *msg, State& state,const std::vector<osl::Move>& move
     Move move=moves[i];
     state.doMove(move);
   }
-  clock_stop(msg,moves.size());
   for(int i=static_cast<int>(moves.size()-1);i>=0;i--){
     Move move=moves[i];
     state.undoMove(move);
   }
+  clock_stop(msg,moves.size());
+}
+
+template<class State>
+static void timeMovesRecSub(State& state,const std::vector<osl::Move>& moves,int index,int limit){
+  if(index>=limit) return;
+  Move move=moves[index];
+  state.doMove(move);
+  timeMovesRecSub(state,moves,index+1,limit);
+  state.undoMove(move);
+}
+
+template<class State>
+static void timeMovesRec(char *msg, State& state,const std::vector<osl::Move>& moves){
+  clock_start();
+  timeMovesRecSub(state,moves,0,moves.size());
+  clock_stop(msg,moves.size());
 }
 
 template<class State>
@@ -278,12 +294,12 @@ static void timeMovesEffect(char *msg, State& state,const std::vector<osl::Move>
     if(state.hasEffectBy(alt(state.getTurn()),getPosition(state.getPieceOf(KingTraits<BLACK>::index+playerToIndex(state.getTurn()))))) count++;
     // 次に王が取られる -> 違法手
   }
-  clock_stop(msg,moves.size());
   for(int i=static_cast<int>(moves.size()-1);i>=0;i--){
     Move move=moves[i];
     state.undoMove(move);
     //    if(state.hasEffectBy(alt(state.getTurn()),getPosition(state.getPieceOf(KingTraits<BLACK>::index+playerToIndex(state.getTurn()))))) count++;
   }
+  clock_stop(msg,moves.size());
   std::cout << count << std::endl;
 }
 
@@ -298,6 +314,9 @@ static void testFileSpeed(const std::string& fileName){
   std::vector<osl::Move> moves=rec.getMoves();
 
   PieceEffectState pState(state);
+  timeMovesRec<PieceEffectState>("PieceEffectStateRec",pState,moves);
+
+  //  PieceEffectState pState(state);
   timeMoves<PieceEffectState>("PieceEffectState",pState,moves);
 
   BoardEffectState bState(state);

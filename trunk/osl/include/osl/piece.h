@@ -173,7 +173,7 @@ class PieceMask{
   inline void setMask(int index,unsigned int val){
     mask[index]=val;
   }
- private:
+  // private:
   unsigned int mask[2];
 };
  bool operator==(const PieceMask &m1, const PieceMask &m2);
