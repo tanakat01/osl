@@ -31,6 +31,7 @@ namespace osl
 	      == getTo(lastMove));
       }
     };
+
   } // namespace category
 } // namespace osl
 

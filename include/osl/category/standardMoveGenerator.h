@@ -40,7 +40,8 @@ namespace osl
 		     CL<AddEffect,
 			CL<DirectAttackToKing8,
 			   CL<SilverHeadOfKnight,
-			      CL<PtypePosition> > > > > > > > >
+			      CL<SlowPPawn,
+				 CL<PtypePosition> > > > > > > > > >
     > > > > > >
     StandardMoveGenerator;
 
