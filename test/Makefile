@@ -63,10 +63,8 @@ SEARCH_OBJS = mtdfTest.o proofDisProofTest.o dualCheckMateSearcherTest.o \
 	checkHashRecordTest.o oracleProverTest.o arrayCheckHashTableTest.o \
 	checkmateSearcherTest.o 
 # mtdfCaptureCheckTest.o mtdfCaptureCheckTableTest.o 
-#	
-# 
-# composit にしないと探索してもしょうがないので
-# piecePairMtdfIDTest.o 
+PPAIR_OBJS = $(patsubst %.o,ppair/%.o,$(PLAIN_PPAIR_OBJS))
+PLAIN_PPAIR_OBJS = pairDifferenceTest.o
 
 OBJS = testAll.o $(BOARD_OBJS) $(SEARCH_OBJS) 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
@@ -101,6 +99,8 @@ testBoard: $(BOARD_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(LDFLAGS) -o $@ $(BOARD_OBJS) testAll.o  $(LOADLIBES) 
 testSearch: $(SEARCH_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(LDFLAGS) -o $@ $(SEARCH_OBJS) testAll.o $(LOADLIBES) 
+testPPair: $(PPAIR_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(LDFLAGS) -o $@ $(PPAIR_OBJS) testAll.o $(LOADLIBES) 
 
 clean: 
 	rm -f core *.o $(PROGNAME) nohup.out
