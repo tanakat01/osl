@@ -311,7 +311,7 @@ selectBestMoveByHigherF(int limit, MtdfMoveSorter<P>& lowerMoves,
 
       MoveLogProb moveToTry = p->second; // copy
       if (higherMoves.size() <= 3)
-	moveToTry.setLogProbAtMost(Probabilities::tableMove);
+	moveToTry.setLogProbAtMost(Probabilities::reSearch);
 
       int val,maxVal=lastF-delta(P);
       if (testMove<P>(moveToTry, val, maxVal, limit))
