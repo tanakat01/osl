@@ -39,7 +39,7 @@ namespace osl
       }
       bool isComputer(Player turn) const 
       {
-	return computers[playerToIndex(turn)] && players[turn]; 
+	return computers[playerToIndex(turn)] && players[playerToIndex(turn)]; 
       }
       const Move computerMove(int& seconds);
       int eval(Player turn, Move m);
