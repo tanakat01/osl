@@ -35,6 +35,41 @@ namespace osl
       template <class Searcher, Player P> class AttackHelper;
       template <class Searcher, Player P> class DefenseHelper;
 
+      /**
+       * Proof 攻撃に関する計算
+       */
+      template <Player P>
+      void attackForProof(const HashKey& key,
+			  const HashKey& key_orig,
+			  const unsigned int passLeft,
+			  unsigned short distance);
+      /**
+       * Disproof 防御に関する計算
+       */
+      template <Player P>
+      void defenseForProof(const HashKey& key,
+		   const HashKey& key_orig,
+		   const unsigned int passLeft,
+		   unsigned short distance,
+		   Position last_to);
+      /**
+       * Disproof 攻撃に関する計算
+       */
+      template <Player P>
+      void attackForDisproof(const HashKey& key,
+			  const HashKey& key_orig,
+			  const unsigned int passLeft,
+			  unsigned short distance);
+      /**
+       * Disproof 防御に関する計算
+       */
+      template <Player P>
+      void defenseForDisproof(const HashKey& key,
+		   const HashKey& key_orig,
+		   const unsigned int passLeft,
+		   unsigned short distance,
+		   Position last_to);
+
     public:
       NtesukiSimulationSearcher(State& state,
 				PdNtesukiTable& table,
@@ -43,40 +78,7 @@ namespace osl
       ~NtesukiSimulationSearcher();
 
       /**
-       * 攻撃に関する計算
-       */
-      template <Player P>
-      void attack(const HashKey& key,
-		  const HashKey& key_orig,
-		  const unsigned int passLeft,
-		  unsigned short distance);
-      /**
-       * 防御に関する計算
-       */
-      template <Player P>
-      void defense(const HashKey& key,
-		   const HashKey& key_orig,
-		   const unsigned int passLeft,
-		   unsigned short distance,
-		   Position last_to);
-
-      /**
-       * Start simulation, P as Attacker.
-       * @return true, if the simulation succeeds
-       */
-      template <Player P>
-      bool
-      startFromAttack(const HashKey& key,
-		      const HashKey& key_orig,
-		      const unsigned int passLeft,
-		      unsigned short distance)
-      {
-	attack<P>(key, key_orig, passLeft, distance);
-	return result.isCheckmateSuccess();
-      }
-
-      /**
-       * Start simulation, P as Attacker.
+       * Start simulation to disproof, P as Attacker.
        * @return true, if the simulation succeeds
        */
       template <Player P>
@@ -86,9 +88,25 @@ namespace osl
 		       const unsigned int passLeft,
 		       unsigned short distance)
       {
-	defense<PlayerTraits<P>::opponent>(key, key_orig, passLeft, distance);
+	abort();
+	//defenseForDisroof<PlayerTraits<P>::opponent>(key, key_orig, passLeft, distance);
 	return result.isCheckmateSuccess();
       }
+      /**
+       * Start simulation to proof, P as Attacker.
+       * @return true, if the simulation succeeds
+       */
+      template <Player P>
+      bool
+      startFromAttack(const HashKey& key,
+		      const HashKey& key_orig,
+		      const unsigned int passLeft,
+		      unsigned short distance)
+      {
+	attackForProof<P>(key, key_orig, passLeft, distance);
+	return result.isCheckmateSuccess();
+      }
+
     };
   } //ntesuki
 } //osl
