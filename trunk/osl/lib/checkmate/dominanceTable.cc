@@ -85,7 +85,10 @@ DominanceTable::allocate(const HashKey& key)
 #else
   const bool prop = false;
 #endif
-  return (*table)[key].allocate<prop>(attacker, key.blackStand(), newlyAllocated);
+  if (attacker == BLACK)
+    return (*table)[key].allocate<BLACK,prop>(key.blackStand(), newlyAllocated);
+  else
+    return (*table)[key].allocate<WHITE,prop>(key.blackStand(), newlyAllocated);
 }
 
 void osl::checkmate::  

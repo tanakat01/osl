@@ -242,14 +242,9 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 	|| exceedNodeCountInternal(childBestProofNumber))
     {
       CheckMateRecorder::setLeaveReason("limit over");
-#if 0
-      record->propagateProofDisProof
-	(childBestProofNumber, 
-	 std::min(currentDisProofNumber,DISPROOF_LIMIT));
-#else
+      check_assert(currentDisProofNumber <= DISPROOF_LIMIT);
       record->propagateProofDisProof
 	(childBestProofNumber,currentDisProofNumber);
-#endif
       return;
     }
 
@@ -404,16 +399,6 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 				    childSecondBestDisProofNumber,
 				    currentProofNumber, childBestProofNumber,
 				    bestMove);
-    if ((bestMove != record->moves.end())
-	&& bestMove->record 
-	&& ((getDisProof(bestMove->record->proofDisProof)==0)
-	    || (bestMove->record->isVisited))) // このままだとGHI問題発生
-    {
-      record->bestMove = &*bestMove;
-      record->propagateNoCheckMate();
-      CheckMateRecorder::setLeaveReason("no checkmate found");
-      return; // 詰みなし
-    }
     if (bestMove == record->moves.end())
     {
       if (! record->interposeMoves.empty())
@@ -428,7 +413,6 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 	continue;
       }
       CheckMateRecorder::setLeaveReason("no unsolved moves");
-      bestMove = record->solvedMoves.begin();
       if (record->hasCheckMate)
 	record->propagateCheckMate();
       else
@@ -437,7 +421,22 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     }
     check_assert(bestMove != record->moves.end());
     record->bestMove = &*bestMove;
-    if (! bestMove->record)
+    if (bestMove->record)
+    {
+      if (getDisProof(bestMove->record->proofDisProof)==0)
+      {
+	record->propagateNoCheckMate(bestMove->record->proofDisProof);
+	CheckMateRecorder::setLeaveReason("no checkmate found");
+	return; // 詰みなし
+      }
+      if (bestMove->record->isVisited)
+      {
+	record->proofDisProof = LoopDetection;
+	CheckMateRecorder::setLeaveReason("loop found");
+	return; // 詰みなし
+      }
+    }
+    else // (! bestMove->record)
     {
       CheckTableUtil::allocateRecord
 	(bestMove->record, table, 
@@ -453,13 +452,8 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     {
       check_assert(currentProofNumber);
       check_assert(currentProofNumber<=PROOF_LIMIT);
-#if 0
-      record->propagateProofDisProof(std::min(currentProofNumber,PROOF_LIMIT),
-				     childBestDisProofNumber);
-#else
       record->propagateProofDisProof(currentProofNumber,
 				     childBestDisProofNumber);
-#endif
       CheckMateRecorder::setLeaveReason("limit over");
       return;
     }

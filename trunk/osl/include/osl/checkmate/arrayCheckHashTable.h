@@ -56,15 +56,15 @@ namespace osl
 	{
 	  return colleagues.find(key.blackStand());
 	}
-	CheckHashRecord *allocate(Player attacker, 
-				  const HashKey& key, size_t& counter)
+	template <Player Attacker>
+	CheckHashRecord *allocate(const HashKey& key, size_t& counter)
 	{
 #ifdef CHECK_PROPAGATE_BY_DOMINANCE
 	  const bool prop = true;
 #else
 	  const bool prop = false;
 #endif
-	  return colleagues.allocate<prop>(attacker, key.blackStand(), counter);
+	  return colleagues.allocate<Attacker,prop>(key.blackStand(), counter);
 	}
       };
       typedef __gnu_cxx::slist<BoardEntry> list_t;
@@ -73,24 +73,24 @@ namespace osl
 	BoardEntry elem;
 	list_t list;
 
-	CheckHashRecord *allocate(Player attacker,
-				  const HashKey& key, size_t& counter)
+	template <Player Attacker>
+	CheckHashRecord *allocate(const HashKey& key, size_t& counter)
 	{
 	  if (elem.equalKey(key))
-	    return elem.allocate(attacker, key, counter);
+	    return elem.allocate<Attacker>(key, counter);
 	  if (elem.unused())
 	  {
 	    elem.setKey(key);
-	    return elem.allocate(attacker, key, counter);
+	    return elem.allocate<Attacker>(key, counter);
 	  }
 	  for (list_t::iterator p=list.begin(); p!=list.end(); ++p)
 	  {
 	    if (p->equalKey(key))
-	      return p->allocate(attacker, key, counter);
+	      return p->allocate<Attacker>(key, counter);
 	  }
 	  list.push_front(BoardEntry());
 	  list.front().setKey(key);
-	  return list.front().allocate(attacker, key,counter);
+	  return list.front().allocate<Attacker>(key,counter);
 	}
   
 	CheckHashRecord *find(const HashKey& key)
@@ -161,7 +161,10 @@ namespace osl
     CheckHashRecord* ArrayCheckHashTable::allocate(const HashKey& key)
     {
       ElementList& e = buckets[makeHash(key)];
-      return e.allocate(attacker, key, numElements);
+      if (attacker == BLACK)
+	return e.allocate<BLACK>(key, numElements);
+      else
+	return e.allocate<WHITE>(key, numElements);
     }
 
   } // namespace checkmate

@@ -136,7 +136,8 @@ namespace osl
       {
 	check_assert(getDisProof(pdp)==0);
 	proofDisProof = pdp;
-	if (Propagate && (! lessProvableStates.empty()))
+	if (Propagate && (pdp != LoopDetection)
+	    && (! lessProvableStates.empty()))
 	  propagateNoCheckMateRecursive();
       }
       void propagateNoCheckMate(ProofDisProof pdp=NoCheckMate)

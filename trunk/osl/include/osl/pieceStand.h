@@ -9,7 +9,7 @@
 namespace osl
 {
   /**
-   * 片方の手番の持駒の枚数を記録するクラス
+   * 片方の手番の持駒の枚数を記録するクラス.
    * - bit field を使うべきか迷う
    * - 一応 king を持駒にして良いことにしておく
    * レイアウト 長さ:index
@@ -75,6 +75,18 @@ namespace osl
       const bool result = (((flags - other.flags) & carryMask) == carryMask);
       carriesOff();
       return result;
+    }
+    /**
+     * this と other が BLACK の持駒と考えた時に，
+     * this の方が同じか沢山持っていれば真.
+     */
+    template <Player P>
+    bool hasMoreThan(PieceStand other) const
+    {
+      if (P == BLACK)
+	return isSuperiorOrEqualTo(other);
+      else
+	return other.isSuperiorOrEqualTo(*this);
     }
     unsigned int getFlags() const { return flags; }
   };
