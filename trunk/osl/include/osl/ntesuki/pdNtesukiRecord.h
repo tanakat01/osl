@@ -3,6 +3,7 @@
 #include "osl/ntesuki/pdNtesukiResult.h"
 #include "osl/carray.h"
 #include "osl/checkmate/checkAssert.h"
+#include "osl/hashEffectState.h"
 #include <iostream>
 
 namespace osl
@@ -21,18 +22,83 @@ namespace osl
       class VisitLock
       {
 	PdNtesukiRecord* record;
+	char *file;
+	int line;
+	HashEffectState const&state;
       public:
-	VisitLock(PdNtesukiRecord* record): record(record)
+	VisitLock(PdNtesukiRecord* record, char *file = NULL, int line = 0,
+		  HashEffectState const& state)
+	  : record(record), file(file), line(line), state(state)
 	{
-	  check_assert (!record->isVisited());
+	  if (record->isVisited())
+	  {
+	    std::cerr << "assertion: record->isVisited() failed\n"
+		      << "in PdNtesukiRecord::VisitLock\n";
+	    std::cerr << "state\n" << state
+		      << state.getHash() << "\n";
+	    if (file)
+	      std::cerr << "called from: " << file << "\tline " << line << "\n";
+	    abort();
+	  }
 	  record->setVisited();
 	}
 	~VisitLock()
 	{
-	  check_assert (record->isVisited()||std::cerr << record << "\n");
+	  if (!record->isVisited())
+	  {
+	    std::cerr << "assertion: !record->isVisited() failed\n"
+		      << "in PdNtesukiRecord::~VisitLock\n";
+	    std::cerr << "state\n" << state
+		      << state.getHash() << "\n";
+	    if (file)
+	      std::cerr << "called from: " << file << "\tline " << line << "\n";
+	    abort();
+
+	  }
 	  record->resetVisited();
 	}
       };
+
+      class UnVisitLock
+      {
+	PdNtesukiRecord* record;
+	char *file;
+	int line;
+	HashEffectState const&state;
+      public:
+	UnVisitLock(PdNtesukiRecord* record, char *file = NULL, int line = 0,
+		    HashEffectState const& state)
+	  : record(record), file(file), line(line), state(state)
+	{
+	  if (!record->isVisited())
+	  {
+	    std::cerr << "assertion: !record->isVisited() failed\n"
+		      << "in PdNtesukiRecord::UnVisitLock\n";
+	    std::cerr << "state\n" << state
+		      << state.getHash() << "\n";
+	    if (file)
+	      std::cerr << "called from: " << file << "\tline " << line << "\n";
+	    abort();
+	  }
+	  record->resetVisited();
+	}
+	~UnVisitLock()
+	{
+	  if (record->isVisited())
+	  {
+	    std::cerr << "assertion: record->isVisited() failed\n"
+		      << "in PdNtesukiRecord::~UnVisitLock\n";
+	    std::cerr << "state\n" << state
+		      << state.getHash() << "\n";
+	    if (file)
+	      std::cerr << "called from: " << file << "\tline " << line << "\n";
+	    abort();
+
+	  }
+	  record->setVisited();
+	}
+      };
+
     private:
       CArray<PdNtesukiResult, SIZE> elements;
       bool visited;
@@ -58,7 +124,7 @@ namespace osl
       }
       void resetVisited()
       {
-	check_assert (visited);
+	//check_assert (visited);
 	visited = false;
       }
 
