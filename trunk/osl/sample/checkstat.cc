@@ -18,12 +18,13 @@ using namespace osl;
 void usage(const char *prog)
 {
   using namespace std;
-  cerr << "Usage: " << prog << " [-vp] [-A depth(>0)] [-a depth(>0)] csa-filenames "
+  cerr << "Usage: " << prog << " [-vpE] [-A depth(>0)] [-a depth(>0)] csa-filenames "
        << endl
        << "-v show result\n"
        << "-p show proof tree\n"
        << "-A depth  show all tree (expanding solved branch)\n"
        << "-a depth  show tree\n"
+       << "-E show filnames that are solved and found to be 'escape'\n"
        << endl;
   exit(1);
 }
@@ -35,6 +36,7 @@ size_t defaultLimit = 0;
 bool showProofTree = false;
 int showAllTreeDepth = 0;
 int showTreeDepth = 0;
+bool showEscapeFilename = false;
 
 int numCheckMate=0, numEscape=0, numUnkown=0;
 
@@ -46,13 +48,15 @@ int main(int argc, char **argv)
   extern int optind;
     
   char c;
-  while ((c = getopt(argc, argv, "A:a:l:pvh")) != EOF)
+  while ((c = getopt(argc, argv, "A:a:El:pvh")) != EOF)
   {
     switch(c)
     {
     case 'A':	showAllTreeDepth = atoi(optarg);
       break;
     case 'a':	showTreeDepth = atoi(optarg);
+      break;
+    case 'E':	showEscapeFilename = true;
       break;
     case 'l':	defaultLimit = atoi(optarg);
       break;
@@ -127,7 +131,8 @@ bool readState(std::istream& is, BitSimpleState& state, int& limit)
 
 
 template <Player P>
-void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
+void testWinOrLose(const char *curFilename,
+		   DualCheckMateSearcher<HashEffectState>& searcher,
 		   const BitSimpleState& sstate, int limit)
 {
   HashEffectState state((NumEffectState(sstate)));
@@ -162,6 +167,8 @@ void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
       {
 	++numEscape;
 	assert(record);
+	if (showEscapeFilename)
+	  std::cerr << curFilename << "\n";
 	if (isFinal(record->proofDisProof))
 	{
 	  std::cerr << "escape\n";
@@ -244,9 +251,9 @@ void search(const char *filename)
       }
 #endif
       if (state.getTurn() == BLACK)
-	testWinOrLose<BLACK>(searcher, state, limit);
+	testWinOrLose<BLACK>(filename, searcher, state, limit);
       else
-	testWinOrLose<WHITE>(searcher, state, limit);
+	testWinOrLose<WHITE>(filename, searcher, state, limit);
     }
   }
   clock_message(totalCycles, "total ", 
