@@ -53,10 +53,10 @@ namespace osl
   {
     static const unsigned int toleranceForExpandFailure = 24;
   
-    template<Player P,typename State> 
+    template<class CheckMateSearcher>
     struct ChildDefenseHelper
     {
-      typedef CheckmateSearcher<P,State> searcher_t;
+      typedef CheckMateSearcher searcher_t;
       searcher_t& searcher;
       int proofNumber, disProofNumber;
       CheckHashRecord * parent;
@@ -77,10 +77,10 @@ namespace osl
       }
     };
 
-    template<Player P,typename State> 
+    template <class CheckMateSearcher> 
     struct ChildAttackHelper
     {
-      typedef CheckmateSearcher<P,State> searcher_t;
+      typedef CheckMateSearcher searcher_t;
       searcher_t& searcher;
       int proofNumber, disProofNumber;
       CheckHashRecord * parent;
@@ -119,9 +119,9 @@ namespace osl
   } // namespace checkmate
 } // namespace osl
 
-template<osl::Player P,typename State>
-osl::checkmate::CheckmateSearcher<P,State>::
-CheckmateSearcher(CheckHashTable& t, size_t limit, bool verbose)
+template<osl::Player P,typename State,class Table>
+osl::checkmate::CheckmateSearcher<P,State,Table>::
+CheckmateSearcher(Table& t, size_t limit, bool verbose)
   : table(t), nodeCount(0), totalNodeCount(0), totalNodeLimit(limit),
     searchNodeLimit(0), verboseDestructor(verbose),
     distance(0)
@@ -129,8 +129,8 @@ CheckmateSearcher(CheckHashTable& t, size_t limit, bool verbose)
   check_assert(t.getAttacker() == P);
 }
 
-template<osl::Player P,typename State>
-osl::checkmate::CheckmateSearcher<P,State>::~CheckmateSearcher()
+template<osl::Player P,typename State,class Table>
+osl::checkmate::CheckmateSearcher<P,State,Table>::~CheckmateSearcher()
 {
   clearNodeCount();
   if (verboseDestructor && totalNodeCount)
@@ -140,8 +140,8 @@ osl::checkmate::CheckmateSearcher<P,State>::~CheckmateSearcher()
 
 // proof number が同じならdisproof number が小さい方を選ぶ
 // => NoEscape より NoCheckMate を選ぶ
-template<osl::Player P,typename State>
-unsigned int osl::checkmate::CheckmateSearcher<P,State>::
+template<osl::Player P,typename State,class Table>
+unsigned int osl::checkmate::CheckmateSearcher<P,State,Table>::
 selectBestAttackMove(CheckHashRecord *record,
 		     unsigned int& childBestProofNumber,
 		     unsigned int& childSecondBestProofNumber,
@@ -266,8 +266,8 @@ selectBestAttackMove(CheckHashRecord *record,
   return proofAverage;
 }
 
-template<osl::Player P,typename State>
-bool osl::checkmate::CheckmateSearcher<P,State>::
+template<osl::Player P,typename State,class Table>
+bool osl::checkmate::CheckmateSearcher<P,State,Table>::
 setUpAttackNode(unsigned int proofLimit, unsigned int disProofLimit, 
 		CheckHashRecord *parent, CheckHashRecord *& record)
 {
@@ -329,8 +329,8 @@ setUpAttackNode(unsigned int proofLimit, unsigned int disProofLimit,
   return false;
 }
 
-template<osl::Player P,typename State>
-void osl::checkmate::CheckmateSearcher<P,State>::
+template<osl::Player P,typename State,class Table>
+void osl::checkmate::CheckmateSearcher<P,State,Table>::
 attack(unsigned int proofLimit, unsigned int disProofLimit, 
        CheckHashRecord *parent, CheckHashRecord *& record)
 {
@@ -452,7 +452,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 #endif
     const unsigned int nextDisProofLimit
       = disProofLimit-currentDisProofNumber+childBestDisProofNumber;
-    ChildDefenseHelper<P,State> 
+    ChildDefenseHelper<CheckmateSearcher>
       helper(*this, nextProofLimit, nextDisProofLimit, 
 	     record, bestMove->record);
     ApplyMove<P>::doUndoMove(*state,bestMove->move,helper);
@@ -496,8 +496,8 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
   }
 }
 
-template<osl::Player P,typename State>
-unsigned int osl::checkmate::CheckmateSearcher<P,State>::
+template<osl::Player P,typename State,class Table>
+unsigned int osl::checkmate::CheckmateSearcher<P,State,Table>::
 selectBestDefenseMove(CheckHashRecord *record,
 		      unsigned int& childBestDisProofNumber,
 		      unsigned int& childSecondBestDisProofNumber,
@@ -610,8 +610,8 @@ selectBestDefenseMove(CheckHashRecord *record,
   return disProofAverage;
 }
 
-template<osl::Player P,typename State>
-bool osl::checkmate::CheckmateSearcher<P,State>::
+template<osl::Player P,typename State,class Table>
+bool osl::checkmate::CheckmateSearcher<P,State,Table>::
 setUpDefenseNode(unsigned int proofLimit, unsigned int disProofLimit, 
 		 CheckHashRecord *parent, CheckHashRecord *& record)
 {
@@ -690,8 +690,8 @@ setUpDefenseNode(unsigned int proofLimit, unsigned int disProofLimit,
   return false;
 }
   
-template<osl::Player P,typename State>
-void osl::checkmate::CheckmateSearcher<P,State>::
+template<osl::Player P,typename State,class Table>
+void osl::checkmate::CheckmateSearcher<P,State,Table>::
 defense(unsigned int proofLimit, unsigned int disProofLimit, 
 	CheckHashRecord *parent, CheckHashRecord *& record)
 {
@@ -814,7 +814,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 	 : childSecondBestDisProofNumber +1)
       - bestMove->costDisProof;
 #endif
-    ChildAttackHelper<P,State> 
+    ChildAttackHelper<CheckmateSearcher> 
       helper(*this, nextProofLimit, nextDisProofLimit, 
 	     record, bestMove->record);
     ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(*state,bestMove->move,helper);
@@ -840,8 +840,8 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
   }
 }
 
-template<osl::Player P,typename State>
-osl::checkmate::ProofDisProof osl::checkmate::CheckmateSearcher<P,State>::
+template<osl::Player P,typename State,class Table>
+osl::checkmate::ProofDisProof osl::checkmate::CheckmateSearcher<P,State,Table>::
 hasCheckmateMove(State& s, size_t searchNodeLimit, Move& bestMove)
 {
   check_assert(distance == 0);
@@ -927,8 +927,8 @@ hasCheckmateMove(State& s, size_t searchNodeLimit, Move& bestMove)
   }
 }
 
-template<osl::Player P,typename State>
-osl::checkmate::ProofDisProof osl::checkmate::CheckmateSearcher<P,State>::
+template<osl::Player P,typename State,class Table>
+osl::checkmate::ProofDisProof osl::checkmate::CheckmateSearcher<P,State,Table>::
 hasEscapeMove(State& s, size_t searchNodeLimit, Move lastMove)
 {
   check_assert(distance == 0);
@@ -1002,8 +1002,8 @@ hasEscapeMove(State& s, size_t searchNodeLimit, Move lastMove)
   }
 }
 
-template<osl::Player P,typename State>
-size_t osl::checkmate::CheckmateSearcher<P,State>::
+template<osl::Player P,typename State,class Table>
+size_t osl::checkmate::CheckmateSearcher<P,State,Table>::
 generateAttackMoves(Position opKingPosition, 
 		    CheckMoveList& out,
 		    CheckMoveList& noPromotionOut) const
