@@ -4,7 +4,7 @@
 #define CONTAINER_LINEARMOVEMAP_H
 
 #include "osl/misc/carray.h"
-#include "osl/stl/vector.h"
+#include "osl/stl/slist.h"
 #include "osl/move.h"
 #include <algorithm>
 #include <cassert>
@@ -17,10 +17,10 @@ namespace osl
    * Move と T のmap をvectorに詰めたもの．
    */
   template <class T>
-  class LinearMoveMap : private vector<T>
+  class LinearMoveMap : private slist<T>
   {
   public:
-    typedef vector<T> base_t;
+    typedef slist<T> base_t;
     using base_t::swap;
     using base_t::clear;
     using base_t::begin;
@@ -36,8 +36,8 @@ namespace osl
      */
     T* insertNoCheck(const T& element)
     {
-      push_back(element);
-      return &base_t::back();
+      push_front(element);
+      return &base_t::front();
     }
     /**
      * 既に同じ要素があれば上書きする，なければ新規に作る
