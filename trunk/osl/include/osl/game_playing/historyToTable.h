@@ -4,6 +4,7 @@
 #define GAME_PLAYING_HISTORYTOTABLE_H
 namespace osl
 {
+  class Move;
   namespace hash
   {
     class HashKey;
@@ -24,7 +25,8 @@ namespace osl
        */
       static void adjustDominance(const hash::HashKey& key, 
 				  search::SimpleHashTable& table,
-				  int black_win, int white_win);
+				  int black_win, int white_win,
+				  const Move& good_move);
       /**
        * table に千日手情報，水平線対策情報を記録
        */
