@@ -237,7 +237,7 @@ namespace osl {
      * @param player ¹¶·âÂ¦
      * @param target ÂÐ¾Ý¤Î¥Þ¥¹
      */
-    bool hasEffectBy(Player player,Position target){
+    bool hasEffectBy(Player player,Position target) const {
       const PieceMask& onBoardMask=getOnBoardMask(player);
       unsigned int mask0=onBoardMask.getMask(0);
       unsigned int mask1=onBoardMask.getMask(1);
