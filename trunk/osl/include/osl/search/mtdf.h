@@ -79,12 +79,12 @@ namespace osl
 				 const RealTime& timer=RealTime(60))
       {
 	this->timer = timer;
-	Move bestMove;
+	Move best_move;
 	if (state.getTurn()==BLACK)
-	  bestMove = computeBestMoveOfPlayer<BLACK>(limit);
+	  best_move = computeBestMoveOfPlayer<BLACK>(limit);
 	else
-	  bestMove = computeBestMoveOfPlayer<WHITE>(limit);
-	return bestMove;
+	  best_move = computeBestMoveOfPlayer<WHITE>(limit);
+	return best_move;
       }
 
       /**

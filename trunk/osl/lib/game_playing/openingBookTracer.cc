@@ -22,7 +22,7 @@ NullBook::update(Move)
 const osl::Move osl::game_playing::
 NullBook::selectMove() const
 {
-  return Move::PASS();
+  return Move::INVALID();
 }
 
 bool osl::game_playing::

@@ -6,7 +6,6 @@
 #include "osl/category/categoryListUtil.h"
 #include "osl/category/categoryUtil.h"
 #include "osl/move_classifier/moveAdaptor.h"
-#include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/safeMove.h"
 #include "osl/container/moveLogProbSet.h"
 
@@ -35,10 +34,7 @@ namespace osl
 	  if (m.isDrop()
 	      || PlayerMoveAdaptor<SafeMove>::isMember(state, m))
 	  {
-	    if (! PlayerMoveAdaptor<PawnDropCheckmate>::isMember(state, m))
-	    {
-	      out->assignIfBetter(*p);
-	    }
+	    out->assignIfBetter(*p);
 	  }
 	}
 	const bool king_escape_generated = is_king_escape && (! moves.empty());

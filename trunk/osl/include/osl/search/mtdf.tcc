@@ -60,7 +60,7 @@ computeBestMoveIteratively(int limit, const int step,
   this->timer = timer;
   base_t::recorder.resetNodeCount();
   int limit_iterative=initial_limit;
-  Move best_move = Move::PASS();
+  Move best_move = Move::INVALID();
   try
   {
     while (limit_iterative < limit)
@@ -75,7 +75,7 @@ computeBestMoveIteratively(int limit, const int step,
       base_t::recorder.checkmateStatus(checkmate_searcher.searcher(BLACK).getTotalNodeCount());
       base_t::recorder.checkmateStatus(checkmate_searcher.searcher(WHITE).getTotalNodeCount());
 #endif
-      if (! best_move.isPass())
+      if (best_move.isNormal())
       {
 	// depth を 200 増やすと8倍くらいになるだろうという読み
 	// 終盤は20倍になることもある
@@ -95,7 +95,7 @@ computeBestMoveIteratively(int limit, const int step,
     while (true)
     {
       best_move = computeBestMove(limit, timer);
-      if (! best_move.isPass())
+      if (best_move.isNormal())
 	break;
 
       // ほっておくと投了
@@ -189,23 +189,23 @@ computeBestMoveOfPlayer(int limit)
 	{
 	  if (record)
 	    base_t::recordLoseByCheckmate(P, record);
-	  return Move::PASS();
+	  return Move::INVALID();
 	}
       }
       // 詰まされなければ，相手を詰ますことを考える 
       {
-	Move checkmateMove;
+	Move checkmate_move;
 	unsigned short oracle_age_dummy = 0;
 	base_t::recorder.gotoCheckmateSearch(state, checkmate_node);
 	const bool win = checkmate_searcher.template isWinningState<P>
-	  (checkmate_node, state, path, checkmateMove,
+	  (checkmate_node, state, path, checkmate_move,
 	   (record ? record->oracle_age : oracle_age_dummy));
 	base_t::recorder.backFromCheckmateSearch();
 	if (win)
 	{
 	  if (record)
-	    base_t::recordWinByCheckmate(P, record, checkmateMove);
-	  return checkmateMove;
+	    base_t::recordWinByCheckmate(P, record, checkmate_move);
+	  return checkmate_move;
 	}
       }
       // 詰めろを考える
@@ -380,7 +380,7 @@ retryByLowerF(SimpleHashRecord *record, int limit,
 				      lower_moves, higher_moves);
 
   if (lower_moves.size() == 0)
-    return Move::PASS();
+    return Move::INVALID();
 
   assert(lower_moves.size() == 1);
   const SearchMove *best_move = lower_moves.begin()->second;
@@ -531,7 +531,7 @@ testMove(const SearchMove& move, int& val, int& maxVal, int limit)
   assert(threshold % 2);
   assert(! base_t::isWinValue(BLACK, threshold));
   assert(! base_t::isWinValue(WHITE, threshold));
-  assert(! move.getMove().isPass());
+  assert(move.getMove().isNormal());
 
   if (! timer.timeLeft())
     throw misc::NoMoreTime();

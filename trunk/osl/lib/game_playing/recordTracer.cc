@@ -43,7 +43,7 @@ const osl::Move osl::game_playing::
 RecordTracer::selectMove() const
 {
   if (isOutOfBook())
-    return Move::PASS();
+    return Move::INVALID();
   return moves.at(stateIndex());
 }
 

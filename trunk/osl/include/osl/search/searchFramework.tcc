@@ -122,9 +122,6 @@ searchWithMove(const SearchMove& search_move, Helper& helper)
 
   base_t::recorder.countNode(curLimit());
 
-  assert((!move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
-	  ::isMember(state, search_move.getMove())));
-
   pushBeforeApply(move, &search_move.record);
   
   const eval_t old_eval = eval;
@@ -133,6 +130,12 @@ searchWithMove(const SearchMove& search_move, Helper& helper)
   eval = old_eval;
 
   popAfterApply();
+
+  // 打歩詰確認
+  if (base_t::isWinValue(P, result) 
+      && move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
+	  ::isMember(state, search_move.getMove()))
+    return base_t::winByFoul(alt(P));
 
   return result;
 }
@@ -260,7 +263,7 @@ searchAllMoves(SimpleHashRecord *& record,
     int additional_limit = 0;		// simulation only
     if (parent && parent->threatmate.maybeThreatmate())
       additional_limit = 100;
-    Move checkmate_move=Move::PASS();
+    Move checkmate_move=Move::INVALID();
     base_t::recorder.gotoCheckmateSearch(state, additional_limit);
     const bool win = checkmate_searcher.template isWinningState<P>
       (additional_limit, state, path, checkmate_move, record->oracle_age, 
@@ -385,7 +388,7 @@ searchAllMoves(SimpleHashRecord *& record,
   
   // 相手を詰ますことを考える 
   {
-    Move checkmate_move=Move::PASS();
+    Move checkmate_move=Move::INVALID();
     unsigned short oracle_age_dummy = 0;
     base_t::recorder.gotoCheckmateSearch(state, checkmate_limit);
     const bool win = checkmate_searcher.template isWinningState<P>

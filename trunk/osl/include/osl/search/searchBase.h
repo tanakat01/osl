@@ -140,7 +140,7 @@ namespace osl
       void recordLoseByCheckmate(Player P, SimpleHashRecord *record) const
       {
 	assert(record);
-	recordCheckmateResult(P, record, winByCheckmate(alt(P)), Move::PASS());
+	recordCheckmateResult(P, record, winByCheckmate(alt(P)), Move::INVALID());
       }
 
       using base_t::isWinValue;

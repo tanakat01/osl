@@ -76,7 +76,7 @@ CsaClient::readAndProcessCommand()
 void osl::game_playing::
 CsaClient::processComputerMove(Move best_move, int my_think_time)
 {
-  if ((best_move.isPass())
+  if ((! best_move.isNormal())
       || (state->isIllegal(best_move)))
   {
     os << "%TORYO\n";

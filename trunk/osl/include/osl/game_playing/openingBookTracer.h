@@ -20,7 +20,7 @@ namespace osl
       virtual void update(Move)=0;
       /**
        * 良い手を探す．状態は更新しない．
-       * @return 定跡をはずれたら Move::PASS()
+       * @return 定跡をはずれたら Move::INVALID()
        */
       virtual const Move selectMove() const=0;
       virtual bool isOutOfBook() const=0;

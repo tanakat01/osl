@@ -85,12 +85,12 @@ HistoryToTable::adjustTable(const GameState& state, SimpleHashTable& table,
     Sennichite result = counter.isAlmostSennichite(key);
     if (result.isDraw())
     {
-      record->setAbsoluteValue(Move::PASS(), draw, LIMIT);
+      record->setAbsoluteValue(Move::INVALID(), draw, LIMIT);
     }
     else
     {
       assert(result.hasWinner());
-      record->setAbsoluteValue(Move::PASS(), 
+      record->setAbsoluteValue(Move::INVALID(), 
 			       ((result.winner() == BLACK) 
 				? black_win : white_win),
 			       LIMIT);

@@ -4,7 +4,6 @@
 #include "osl/category/probTable.tcc"
 #include "osl/move_action/store.h"
 #include "osl/move_generator/escape.h"
-#include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/container/moveLogProbVector.h"
@@ -19,8 +18,6 @@ namespace osl
     template <Ptype PTYPE>
     DEF_CATEGORY_TABLE_IP(PtypeValueTable, Escape<PTYPE>);
   }
-  typedef move_classifier::PlayerMoveAdaptor<move_classifier::PawnDropCheckmate>
-  PawnDropCheckmate_t;
 }
 
 
@@ -56,8 +53,6 @@ struct osl::category::EscapeCommon::Generator
 	  generateMoves(*state, p, attacker, store);
       for (size_t i=0; i<moves.size(); ++i)
       {
-	if (PawnDropCheckmate_t::isMember(*state, moves[i]))
-	  continue;
 	const int diff = PieceEval::
 	  computeDiffAfterMoveForRP(*state, moves[i]);
 	const bool supported 
@@ -144,8 +139,6 @@ doAction(Piece attacker, Position pos)
       generateMoves(*state, p,state->getPieceAt(attackFrom), store);
     for (size_t i=0; i<moves.size(); ++i)
     {
-      if (PawnDropCheckmate_t::isMember(*state, moves[i]))
-	continue;
       const int diff = PieceEval::
 	computeDiffAfterMoveForRP(*state, moves[i]);
       const bool supported 

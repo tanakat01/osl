@@ -4,7 +4,6 @@
 #include "osl/category/probTable.tcc"
 #include "osl/move_generator/addEffect.h"
 #include "osl/move_action/store.h"
-#include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/eval/pieceEval.h"
 
@@ -32,12 +31,8 @@ generate(const CategoryEnv& env, MoveLogProbVector& out, int *indices)
   move_generator::GenerateAddEffect<false>::generate
     (env.state->getTurn(), *env.state, lastMove.to(), store);
 
-  typedef move_classifier::PlayerMoveAdaptor<move_classifier::PawnDropCheckmate>
-    PawnDropCheckmate_t;
   for (size_t i=0; i<moves.size(); ++i)
   {
-    if (PawnDropCheckmate_t::isMember(*env.state, moves[i]))
-      continue;
     const int pieceValue = PieceEval::
       computeDiffAfterMoveForRP(*env.state, moves[i]);
     if (pieceValue < pieceValueLimit)
