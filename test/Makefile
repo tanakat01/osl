@@ -57,9 +57,9 @@ BOARD_OBJS = generateAllMovesTest.o generateAddEffectMovesTest.o \
 	evalTest.o bitSimpleStateTest.o bitXmaskTest.o hashTest.o \
 	csaTest.o directionTest.o effectTest.o fixedProbabilityMovesTest.o \
 	kisenTest.o recordTest.o carray2dTest.o moveMapTest.o
-SEARCH_OBJS = mtdfTest.o dualCheckMateSearcherTest.o \
+SEARCH_OBJS = mtdfTest.o proofDisProofTest.o dualCheckMateSearcherTest.o \
 	mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \
-	mtdfCaptureCheckIDTest.o compositMtdfCaptureCheckIDTest.o 
+	mtdfCaptureCheckIDTest.o compositMtdfCaptureCheckIDTest.o mtdfdebug.o
 # mtdfCaptureCheckTest.o mtdfCaptureCheckTableTest.o 
 #	
 # checkmateSearcherTest.o 
