@@ -53,7 +53,7 @@ all : libosl.a
 OBJS = 	generateAllMoves.o generateAddEffectMoves.o generateEscapeMoves.o generateCaptureMoves.o \
 	ptype.o position.o player.o board.o bitXmask.o piece.o state.o record.o csa.o csaString.o move.o direction.o  \
 	effect.o effectPass.o numBitmapEffect.o kanjiPrint.o moveSorter.o \
-	rotBitmapEffect.o xmmEffect.o hash.o trail.o openingBook.o pieceEval.o progress.o \
+	rotBitmapEffect.o xmmEffect.o hash.o openingBook.o pieceEval.o progress.o \
 	moveLogProb.o mtdfRecorder.o bitSimpleState.o evalHashEffectState.o \
 	simpleHashTable.o kisen.o fullWidth.o  kingEscapeMoves.o \
 	captureCheckMoveGen.o numEffectState.o hashEffectState.o \

@@ -3,7 +3,7 @@
 #include "osl/effect.h"
 #include "osl/effectPass.h"
 #include "osl/numBitmapEffect.h"
-#include "osl/state.h"
+
 #ifdef APPLY_MOVE_DEBUG
 #  include <boost/type_traits/is_base_and_derived.hpp>
 #endif
@@ -98,9 +98,8 @@ namespace osl {
     friend class ApplyDoUndoCaptureMove<EffectState>;
     friend class ApplyDoUndoPutMove<EffectState>;
   public:
-    typedef typename State::TrailPtr TrailPtr;
-    TrailPtr getPtr() const{return getPtr();}
-    void unwind(TrailPtr ptr){ unwind(ptr); }
+
+
 
     explicit EffectState(const State& st);
 #if 1
@@ -269,11 +268,11 @@ namespace osl {
 	if(mask1!=0) return true;
 	// mask0だけの中で複数の利きがあるか？
 	int num=bsf(mask0);
-	if(mask0!=(1<<num)) return true;
+	if(mask0!=(1u<<num)) return true;
       }
       else{ // mask1だけの中で複数の利きがあるか？
 	int num=bsf(mask1);
-	if(mask1!=(1<<num)) return true;
+	if(mask1!=(1u<<num)) return true;
       }
       return false;
     }
