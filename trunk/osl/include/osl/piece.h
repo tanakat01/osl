@@ -29,9 +29,6 @@ enum Piece{
 static inline Piece newPiece(Player owner,Ptype ptype,int num,Position position){
   return static_cast<Piece>(NEW_PIECE(owner,ptype,num,position));
 }
-static inline Player getOwner(Piece piece){
-  return static_cast<Player>(static_cast<int>(piece)>>20);
-}
 
 static inline Ptype getPtype(Piece piece){
   return static_cast<Ptype>((static_cast<int>(piece)>>16)&0xf);
@@ -154,6 +151,10 @@ static inline bool isPiece(Piece piece){
   return !isEmpty(piece) && !isEdge(piece);
 }
 
+static inline Player getOwner(Piece piece){
+  assert(isPiece(piece));
+  return static_cast<Player>(static_cast<int>(piece)>>20);
+}
 
 // Player Pの駒が，board[]がpの点に移動できるか?
 template<Player P>
