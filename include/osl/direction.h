@@ -44,7 +44,7 @@ namespace osl{
   
   template<>
     struct DirectionTraitsGen<UL>{
-      static const Offset blackOffset=newOffset(-1,-1);
+      static const Offset blackOffset=newOffset(1,-1);
       static const bool canPromoteTo=true;
       static const Direction altDir=DR;
       static const Direction longDir=LONG_UL;
@@ -62,7 +62,7 @@ namespace osl{
   
   template<>
     struct DirectionTraitsGen<UR>{
-      static const Offset blackOffset=newOffset(1,-1);
+      static const Offset blackOffset=newOffset(-1,-1);
       static const bool canPromoteTo=true;
       static const Direction altDir=DL;
       static const Direction longDir=LONG_UR;
@@ -70,7 +70,7 @@ namespace osl{
     };
   template<>
     struct DirectionTraitsGen<L>{
-      static const Offset blackOffset=newOffset(-1,0);
+      static const Offset blackOffset=newOffset(1,0);
       static const bool canPromoteTo=false;
       static const Direction altDir=R;
       static const Direction longDir=LONG_L;
@@ -78,7 +78,7 @@ namespace osl{
     };
   template<>
     struct DirectionTraitsGen<R>{
-      static const Offset blackOffset=newOffset(1,0);
+      static const Offset blackOffset=newOffset(-1,0);
       static const bool canPromoteTo=false;
       static const Direction altDir=L;
       static const Direction longDir=LONG_R;
@@ -86,7 +86,7 @@ namespace osl{
     };
   template<>
     struct DirectionTraitsGen<DL>{
-      static const Offset blackOffset=newOffset(-1,1);
+      static const Offset blackOffset=newOffset(1,1);
       static const bool canPromoteTo=false;
       static const Direction altDir=UR;
       static const Direction longDir=LONG_DL;
@@ -102,7 +102,7 @@ namespace osl{
     };
   template<>
     struct DirectionTraitsGen<DR>{
-      static const Offset blackOffset=newOffset(1,1);
+      static const Offset blackOffset=newOffset(-1,1);
       static const bool canPromoteTo=false;
       static const Direction altDir=UL;
       static const Direction longDir=LONG_DR;
@@ -110,7 +110,7 @@ namespace osl{
     };
   template<>
     struct DirectionTraitsGen<UUL>{
-      static const Offset blackOffset=newOffset(-1,-2);
+      static const Offset blackOffset=newOffset(1,-2);
       static const bool canPromoteTo=true;
       // no meaning
       static const Direction altDir=UUL;
@@ -119,7 +119,7 @@ namespace osl{
     };
   template<>
     struct DirectionTraitsGen<UUR>{
-      static const Offset blackOffset=newOffset(1,-2);
+      static const Offset blackOffset=newOffset(-1,-2);
       static const bool canPromoteTo=true;
       // no meaning
       static const Direction altDir=UUR;
@@ -129,7 +129,7 @@ namespace osl{
   
   template<>
     struct DirectionTraitsGen<LONG_UL>{
-      static const Offset blackOffset=newOffset(-1,-1);
+      static const Offset blackOffset=newOffset(1,-1);
       static const bool canPromoteTo=true;
       static const Direction altDir=LONG_DR;
       static const Direction longDir=LONG_UL;
@@ -147,7 +147,7 @@ namespace osl{
   
   template<>
     struct DirectionTraitsGen<LONG_UR>{
-      static const Offset blackOffset=newOffset(1,-1);
+      static const Offset blackOffset=newOffset(-1,-1);
       static const bool canPromoteTo=true;
       static const Direction altDir=LONG_DL;
       static const Direction longDir=LONG_UR;
@@ -155,7 +155,7 @@ namespace osl{
     };
   template<>
     struct DirectionTraitsGen<LONG_L>{
-      static const Offset blackOffset=newOffset(-1,0);
+      static const Offset blackOffset=newOffset(1,0);
       static const bool canPromoteTo=false;
       static const Direction altDir=LONG_R;
       static const Direction longDir=LONG_L;
@@ -163,7 +163,7 @@ namespace osl{
     };
   template<>
     struct DirectionTraitsGen<LONG_R>{
-      static const Offset blackOffset=newOffset(1,0);
+      static const Offset blackOffset=newOffset(-1,0);
       static const bool canPromoteTo=false;
       static const Direction altDir=LONG_L;
       static const Direction longDir=LONG_R;
@@ -171,7 +171,7 @@ namespace osl{
     };
   template<>
     struct DirectionTraitsGen<LONG_DL>{
-      static const Offset blackOffset=newOffset(-1,1);
+      static const Offset blackOffset=newOffset(1,1);
       static const bool canPromoteTo=false;
       static const Direction altDir=LONG_UR;
       static const Direction longDir=LONG_DL;
@@ -187,7 +187,7 @@ namespace osl{
     };
   template<>
     struct DirectionTraitsGen<LONG_DR>{
-      static const Offset blackOffset=newOffset(1,1);
+      static const Offset blackOffset=newOffset(-1,1);
       static const bool canPromoteTo=false;
       static const Direction altDir=LONG_UL;
       static const Direction longDir=LONG_DR;

@@ -4,6 +4,7 @@
 #include "osl/effect.h"
 #include "osl/effectPass.h"
 #include <iostream>
+#include <boost/static_assert.hpp>
 
 namespace osl {
   // 効きをbitmapで表現する方法
@@ -895,6 +896,33 @@ namespace osl {
     }
     void doMove(Move move){ doMoveFun(*this,move);  }
     void undoMove(Move move){ undoMoveFun(*this,move);  }
+    /**
+     * あるマスにあるDirectionでの長い利きがあるかどうか
+     */
+    template<Direction Dir,Player P>
+    bool hasEffectDir(Position to){
+      BOOST_STATIC_ASSERT( (DirectionTraits<Dir>::isLong) );
+      const PieceMask& onBoardMask=getOnBoardMask(playerToIndex(P));
+      unsigned int mask1=onBoardMask.getMask(1);
+      mask1&=(PtypeDirectionTraits<LANCE,Dir>::canMove ? 
+	      PtypeFuns<LANCE>::indexMask : 0) |
+	(PtypeDirectionTraits<BISHOP,Dir>::canMove ? 
+	 PtypeFuns<BISHOP>::indexMask : 0) |
+	(PtypeDirectionTraits<ROOK,Dir>::canMove ? 
+	 PtypeFuns<ROOK>::indexMask : 0);
+      // 短い利きを排除
+      mask1&=effects.getEffect(to).getMask(1)>>8;
+      while(mask1!=0){
+	int num32=bsf(mask1);
+	mask1&= ~(1<<num32);
+	int num=num32+32;
+	Position from=getPosition(getPieceOf(num));
+	Direction dir=directionTable.getDirection(to-from);
+	if(dir==DirectionPlayerTraits<Dir,P>::directionByBlack)
+	  return true;
+      }
+      return false;
+    }
     bool hasEffectBy(Player player,Position p){
       const PieceMask& onBoardMask=getOnBoardMask(playerToIndex(player));
       unsigned int mask0=onBoardMask.getMask(0);
