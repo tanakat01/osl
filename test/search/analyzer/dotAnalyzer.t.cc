@@ -1,6 +1,6 @@
 /* dotAnalyzer.t.cc
  */
-#include "osl/search/analyzer/dotAnalyzer.h"
+#include "osl/search/analyzer/dotAnalyzerAll.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/hashKey.h"
 #include <cppunit/TestCase.h>
@@ -33,8 +33,8 @@ public:
       HashKey key;
       analyzer.analyze(key,100);
     }
-    CPPUNIT_ASSERT_EQUAL(ss.str(),
-			 std::string("digraph OSL_DotAnalyzer {\n}\n"));
+    CPPUNIT_ASSERT_EQUAL(std::string("digraph OSL_DotWriter {\n}\n"),
+			 ss.str());
   }
 };
 

@@ -10,15 +10,12 @@
 namespace osl
 {
   class HashKey;
-  class MoveLogProb;
   namespace search
   {
     class SimpleHashTable;
-    class SimpleHashRecord;
-
     namespace analyzer
     {
-      class RecordSet;
+      class LogWriter;
       /**
        * 探索後のテーブルの分析.
        * dot (www.graphviz.org) 用.
@@ -27,12 +24,7 @@ namespace osl
       {
       protected:
 	const SimpleHashTable& table;
-	/**
-	 * 既に書いたノードを保存
-	 * CAVEAT: from, と to を両方書くと from -> to のエッジも書かない
-	 */
-	boost::scoped_ptr<RecordSet> written;
-	std::ostream & os;
+	boost::scoped_ptr<LogWriter> writer;
       public:
 	DotAnalyzer(const SimpleHashTable&, std::ostream&);
 	virtual ~DotAnalyzer();
@@ -48,73 +40,12 @@ namespace osl
 	virtual void analyze(const HashKey& root, int limit,
 			     const Move *first, const Move *last) const = 0;
       protected:
-	void showNode(bool blackTurn, const SimpleHashRecord *record, 
-		      int limit, const char *color=0) const;
-	void showNodeQuiescence(bool blackTurn, 
-				const SimpleHashRecord *record, 
-				int limit, const char *color=0) const;
-	void showArc(const SimpleHashRecord *from,
-		     const SimpleHashRecord *to,
-		     const MoveLogProb& move, const char *color=0) const;
+	/**
+	 * writer を差し替える. 所有権は移転する
+	 */
+	void resetWriter(LogWriter *);
       };
       
-      /**
-       * 探索後のテーブルの分析.
-       * limit 以内の全ての手を出力
-       */
-      class DotAnalyzerAll : public DotAnalyzer
-      {
-      public:
-	DotAnalyzerAll(const SimpleHashTable&, std::ostream&);
-	~DotAnalyzerAll();
-
-	void analyze(const HashKey& root, int limit) const;
-	void analyzeQuiescence(const HashKey& root) const;
-	void analyze(const HashKey& root, int limit,
-		     const Move *first, const Move *last) const;
-      private:
-	/**
-	 * 通常探索のノードを訪問
-	 */
-	void visit(const HashKey&, int limit,
-		   const SimpleHashRecord *from, 
-		   const MoveLogProb& move) const;
-	/**
-	 * 静止探索のノードを訪問
-	 */
-	void visitQuiescence(const HashKey&, int moveId,
-			     const SimpleHashRecord *from, 
-			     Move move) const;
-      };
-
-      /**
-       * 探索後のテーブルの分析.
-       * limit 以内の手でroot の値を決めるのに必要な手だけを出力
-       */
-      class DotAnalyzerProof : public DotAnalyzer
-      {
-      public:
-	DotAnalyzerProof(const SimpleHashTable&, std::ostream&);
-	~DotAnalyzerProof();
-
-	void analyze(const HashKey& root, int limit) const;
-	void analyzeQuiescence(const HashKey& root) const;
-	void analyze(const HashKey& root, int limit,
-		     const Move *first, const Move *last) const;
-      private:
-	/**
-	 * 通常探索のノードを訪問
-	 */
-	void visit(const HashKey&, int limit,
-		   const SimpleHashRecord *from, 
-		   const MoveLogProb& move) const;
-	/**
-	 * 静止探索のノードを訪問
-	 */
-	void visitQuiescence(const HashKey&, int moveId,
-			     const SimpleHashRecord *from, 
-			     Move move) const;
-      };
     } // namespace analyzer
   } // namespace search
 } // namespace osl
