@@ -31,9 +31,9 @@ CXXFLAGS =  $(PROF) $(INCLUDES)
 
 all : mytest
 
-TEST_O_FILES = mytest.o boardTest.o ptypeTest.o ptype.o playerTest.o player.o board.o piece.o pieceTest.o state.o stateTest.o record.o recordTest.o csa.o csaTest.o move.o
+TEST_O_FILES = mytest.o boardTest.o ptypeTest.o ptype.o playerTest.o player.o board.o piece.o pieceTest.o state.o stateTest.o record.o recordTest.o csa.o csaTest.o move.o tmpTest.o
 
-mytest.o : boardTest.h ptypeTest.h playerTest.h pieceTest.h stateTest.h recordTest.h csaTest.h
+mytest.o : boardTest.h ptypeTest.h playerTest.h pieceTest.h stateTest.h recordTest.h csaTest.h tmpTest.h
 
 boardTest.o : boardTest.h board.h
 
@@ -58,6 +58,8 @@ recordTest.o : recordTest.h record.h move.h
 record.o : record.h move.h state.h player.h 
 
 csaTest.o : csaTest.h csa.h record.h state.h perfmon.h 
+
+tmpTest.o : tmpTest.h csa.h record.h state.h perfmon.h 
 
 csa.o : csa.h record.h
 
