@@ -61,10 +61,10 @@ namespace osl
     extern const PtypeEvalTable Ptype_Eval_Table;
 
     /**
-     * 駒の価値ベースの評価関数
+     * 駒の価値ベースの評価関数.
      * 必ず偶数
      * 先手有利 +, 後手有利 -
-     * 歩100点
+     * 歩 PtypeEvalTraits<PAWN>::val 点
      */
     class PieceEval
     {
@@ -245,9 +245,9 @@ namespace osl
 	else
 	  return computeDiffAfterMoveForRP<WHITE,State>(state,move);
       }
-
-
+    private:
       void addVal(int d) { val+=d; }
+    public:
       // 駒の増減はなし
       // しかし，promote時は変化
       void doSimpleMove(const SimpleState& state,Position from, Position /*to*/, 
