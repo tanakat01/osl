@@ -138,8 +138,9 @@ namespace osl
      * 64bit版も問題ないはず
      */ 
     template<Player P,Ptype T,typename F>
-    void forEachOnBoard(F & func) const {
-      mask_t onMask=getOnBoardMask(P).getMask(PtypeFuns<T>::indexNum) & static_cast<mask_t>(PtypeFuns<T>::indexMask);
+    void forEachOnBoard(F& func) const {
+      mask_t onMask=getOnBoardMask(P).getMask(PtypeFuns<T>::indexNum) 
+	& static_cast<mask_t>(PtypeFuns<T>::indexMask);
     
       while (onMask!=static_cast<mask_t>(0) ){
 	int num=getOne(onMask)+((PtypeFuns<T>::indexNum)<<5);

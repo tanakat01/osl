@@ -38,16 +38,16 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
     {
 #if 0
       // 速いと思われるがコードサイズは1割増える
-      move_action::Store storeEscape(moves);
+      move_action::Store store(moves);
       typedef move_action::CheckFilter<P,effect_state_t,move_action::Store> check_filter_t;
-      check_filter_t checkFilter(state,storeEscape);
+      check_filter_t checkFilter(state,store);
       move_generator::Escape<P,effect_state_t,check_filter_t>::
 	generateKingEscape(state, lastMove, checkFilter);
 #else
       MoveVector escape;
-      move_action::Store storeEscape(escape);
+      move_action::Store store(escape);
       move_generator::Escape<P,effect_state_t,move_action::Store>::
-	generateKingEscape(state, lastMove, storeEscape);
+	generateKingEscape(state, lastMove, store);
       for (size_t i=0; i<escape.size(); ++i)
       {
 	if (move_classifier::Check<P>::isCheck
@@ -58,9 +58,9 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
     }
     else
     {
-      move_action::Store storeEscape(moves);
+      move_action::Store store(moves);
       typedef move_action::SafeFilter<P,effect_state_t,move_action::Store> safe_filter_t;
-      safe_filter_t safeFilter(state,storeEscape);
+      safe_filter_t safeFilter(state,store);
       move_generator::AddEffect<P,true>::generate
 	(static_cast<pawn_mask_state_t&>(state),targetKing,safeFilter);
     }
