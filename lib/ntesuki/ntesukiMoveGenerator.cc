@@ -37,6 +37,17 @@ GetLimitedAttackMoves::~GetLimitedAttackMoves()
   }
 }
 
+osl::ntesuki::
+GetVeryLimitedAttackMoves::~GetVeryLimitedAttackMoves()
+{
+  if (verbose)
+  {
+    std::cerr << "GetVeryLimitedAttackMoves\t"
+	      << reducedMovesCount << "/"
+	      << allMovesCount << "\n";
+  }
+}
+
 #if 0
 namespace osl
 {
