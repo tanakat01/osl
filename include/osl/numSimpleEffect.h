@@ -94,36 +94,6 @@ namespace osl {
 #endif
     //
     // move methods
-    template <typename F>
-    void doUndoSimpleMove(Position from, Position to, int promoteMask,F func){
-      doSimpleMove(from,to,promoteMask);
-      setTurn(alt(getTurn()));
-      func(*this,to);
-      setTurn(alt(getTurn()));
-      undoSimpleMove(from,to,promoteMask);
-    }
-    template <typename F>
-    void doUndoPutMove(Position to, Ptype ptype,F func){
-      doPutMove(to,ptype);
-      setTurn(alt(getTurn()));
-      func(*this,to);
-      setTurn(alt(getTurn()));
-      undoPutMove(to,ptype);
-    }
-    template <typename F>
-    void doUndoCaptureMove(Position from, Position to, Piece p1,int promoteMask,F func){
-      Ptype capturePtype=getPtype(p1);
-      doCaptureMove(from,to,p1,promoteMask);
-      setTurn(alt(getTurn()));
-      func(*this,to);
-      setTurn(alt(getTurn()));
-      undoCaptureMove(from,to,capturePtype,promoteMask);
-    }
-    /** */
-    template <typename F>
-    void doUndoMove(Move move,F func){
-      doUndoMoveFun<state_t,F>(*this,move,func);
-    }
     // effect
     bool isConsistent(bool showError) const;
     // 

@@ -1,5 +1,8 @@
 #include "effectTest.h"
+#include "recursiveDoUndoMove.h"
+
 #include "osl/effect.h"
+#include "osl/applyMove.h"
 #if 0
 #include "osl/nullPieceEffect.h"
 #include "osl/nullBoardEffect.h"
@@ -140,37 +143,17 @@ static int dummy(const BitSimpleState& state){
 #endif
 
 
-static void testStateRec(NumEffectState& state, std::vector<Move> const& moves,size_t index);
-
-class RecCallTest{
-  std::vector<Move> const& moves;
-  int newIndex;
-public:
-  RecCallTest(std::vector<Move> const& m,int i):moves(m),newIndex(i){}
-  void operator()(NumEffectState& state,Position lastTo){
-    testStateRec(state,moves,newIndex);
-  }
-};
-
-static void testStateRec(NumEffectState& state, std::vector<Move> const& moves,size_t index){
-  if(index==moves.size()) return;
-  CPPUNIT_ASSERT(state.isConsistent(true) ||
-		 (std::cout << state << "index=" << index << ",move=" << moves[index] << std::endl ,0));
-  NumEffectState backupState(state);
-  RecCallTest recCallTest(moves,index+1);
-  state.doUndoMove<RecCallTest&>(moves[index],recCallTest);
-  CPPUNIT_ASSERT(state.isConsistent(true));
-  CPPUNIT_ASSERT(state == backupState);
-}
-
-
 static void testFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
   BitSimpleState state=rec.getInitialState();
   NumEffectState neState(state);
 
   std::vector<osl::Move> moves=rec.getMoves();
-  testStateRec(neState,moves,0);
+  
+  size_t depth=0;
+  RecursiveDoUndoMove func(&*moves.begin()+1, &*moves.end(), &depth);
+  ApplyMove::doUndoMove(neState, *moves.begin(), func);
+  CPPUNIT_ASSERT_EQUAL(moves.size(), depth);
 }
 
 void effectTest::testCsaFiles(){
@@ -184,6 +167,8 @@ void effectTest::testCsaFiles(){
   while((ifs >> fileName) && (++i<count)) {
     if(fileName == "") 
 	break;
+    if (! isShortTest)
+      std::cerr << fileName << " ";
     testFile("./kifdat/" + fileName);
   }
 }

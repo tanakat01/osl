@@ -21,9 +21,6 @@ namespace osl{
   template<typename Xmask,typename Trail>
   bool operator==(const SimpleState<Xmask,Trail>& st1,const SimpleState<Xmask,Trail>& st2);
 
-  template <typename State,typename F>
-  void doUndoMoveFun(State& state,Move move,F func);
-
   template<typename Xmask,typename Trail>
   class SimpleState{
     friend std::ostream& operator<< <>(std::ostream& os,const SimpleState& state);
@@ -130,36 +127,13 @@ namespace osl{
     void doMove(Move move);
     void undoMove(Move move);
 
-    template <typename F>
-    void doUndoSimpleMove(Position from, Position to, int promoteMask,F func){
-      doSimpleMove(from,to,promoteMask);
-      setTurn(alt(getTurn()));
-      func(*this,to);
-      setTurn(alt(getTurn()));
-      undoSimpleMove(from,to,promoteMask);
-    }
-    template <typename F>
-    void doUndoPutMove(Position to, Ptype ptype,F func){
-      doPutMove(to,ptype);
-      setTurn(alt(getTurn()));
-      func(*this,to);
-      setTurn(alt(getTurn()));
-      undoPutMove(to,ptype);
-    }
-    template <typename F>
-    void doUndoCaptureMove(Position from, Position to, Piece p1,int promoteMask,F func){
-      Ptype capturePtype=getPtype(p1);
-      doCaptureMove(from,to,p1,promoteMask);
-      setTurn(alt(getTurn()));
-      func(*this,to);
-      setTurn(alt(getTurn()));
-      undoCaptureMove(from,to,capturePtype,promoteMask);
-    }
-    /** */
+#if 0
+    /** obsolete, user should use ApplyMove directly */
     template <typename F>
     void doUndoMove(Move move,F func){
-      doUndoMoveFun<state_t,F>(*this,move,func);
+      ApplyMove::doUndoMove(*this, move, func);
     }
+#endif
     // effect
     template<Player P>
     bool hasEffectPosBoard(Position p);
@@ -267,25 +241,6 @@ namespace osl{
     }
   }
   
-  template <typename State,typename F>
-  void doUndoMoveFun(State& state,Move move,F func){
-    Position from=getFrom(move);
-    Position to=getTo(move);
-    if(from==OFFBOARD){
-      state.template doUndoPutMove<F>(to,getPtype(move),func);
-    }
-    else{
-      Piece p1=state.getPieceAt(to);
-      if(p1 != PIECE_EMPTY){
-	state.template doUndoCaptureMove<F>(from,to,p1,getPromoteMask(move),func);
-      }
-      else{
-	state.template doUndoSimpleMove<F>(from,to,getPromoteMask(move),func);
-      }
-    }
-  }
-
-
   template<typename Xmask, typename Trail>
   inline void SimpleState<Xmask,Trail>::undoMove(Move move){
     undoMoveFun(*this,move);
