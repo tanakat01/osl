@@ -106,7 +106,7 @@ namespace osl
       {
 	assert(endgame_eval_t::infty() >= opening_eval_t::infty());
 	// 終盤を使用
-	return composeValue(opening_eval_t::infty(), 0, Progress16(15));
+	return composeValue(0, endgame_eval_t::infty(), Progress16(15));
       }
 
       static int captureValue(PtypeO ptypeO)
