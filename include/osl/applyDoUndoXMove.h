@@ -6,7 +6,7 @@
 
 namespace osl
 {
-  // Implementations are specifyc for evrey States.
+  // Implementations are specific for every States.
   // It is important not to provide default implementations,
   // so as to detect missing implementation in compilation error
   template <Player P,class State>
