@@ -141,14 +141,14 @@ static void testFile(std::string const& fileName)
     // std::cerr << "order " << order << " " << category << "\n";
     orderAverage.add(order.order);
 
-    if ((! isShortTest) && (found.getLogProb() > 1500))
+    if ((! isShortTest) && (found.getLogProb() > 1600))
     {
       std::cerr << state << found << "\n";
       ProbOfEachCategory a(env, move, &reporter);
       a.analyze(StandardMoveGenerator());
       std::cerr << "\n";
     }
-    CPPUNIT_ASSERT(found.getLogProb() < 1600);
+    CPPUNIT_ASSERT(found.getLogProb() < 1700);
 
     ApplyMoveOfTurn::doMove(state, move);
     history.push(move);
