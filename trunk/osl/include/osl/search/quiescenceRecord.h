@@ -24,10 +24,11 @@ namespace osl
 	HistorySpecialDepth = 126,
       };
       enum { KnightCaptureDepth = 3 };
+      enum { EscapeDepthFromRoot = 0, AttackKnightDepthFromRoot = 2 };
       enum { FirstThreat = 6, SecondThreat = 2 };
       enum MoveType { 
 	UNKNOWN, ESCAPE, CAPTURE, PROMOTE, CHECK,
-	DROP, KNIGHT_ATTACK,
+	DROP, ALL_ESCAPE, KNIGHT_ATTACK,
       };
     };
 
@@ -40,7 +41,7 @@ namespace osl
 	 * 重ならないように設定する必要がある
 	 */
 	ESCAPE = KING, PROMOTE = PTYPE_EMPTY, CHECK = PTYPE_EDGE,
-	DROP = PTYPE_SIZE, KNIGHT_ATTACK,
+	DROP = PTYPE_SIZE, ALL_ESCAPE, KNIGHT_ATTACK,
       };      
       QuiescenceFlags() : data(0)
       {

@@ -283,7 +283,7 @@ bool osl::SimpleState::isConsistent(bool show_error) const
       Ptype ptype=p0.ptype();
       if (p0.number()!=num0) {
 	if (show_error) 
-	  std::cerr << "pieces[" << num0 << "="
+	  std::cerr << "pieces[" << num0 << "]="
 		    << p0 << std::endl;
 	return false;
 	  
