@@ -43,9 +43,10 @@ CXXFLAGS =   -DJOSEKIFILE=\"`pwd`/joseki.dat\" $(PROF) $(INCLUDES)
 
 SRCS = sente.cc getRpData.cc getPiecePairData.cc getCheckProblems.cc \
 	caseBasedPlay.cc checkMovePerf.cc checkHashPerf.cc testCategories.cc \
-	kisenCheckMate.cc
+	kisenCheckMate.cc extractStates.cc
 
-all: sente getRpData getPiecePairData getCheckProblems testCategories
+all: sente getRpData getPiecePairData getCheckProblems testCategories \
+	extractStates
 
 CC = $(CXX)
 
