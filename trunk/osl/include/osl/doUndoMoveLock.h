@@ -36,6 +36,7 @@ namespace osl
       init(state, move);
     }
     ~DoUndoMoveLock();
+  private:
     template <class State>
     void init(State& state, Move move);
   };
