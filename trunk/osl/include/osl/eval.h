@@ -195,31 +195,17 @@ namespace osl{
     }
   };
 
-  // 駒の価値ベースの評価関数
-  // 必ず偶数
-  // 先手有利 +, 後手有利 -
-  // 歩100点
+  /**
+   * 駒の価値ベースの評価関数
+   * 必ず偶数
+   * 先手有利 +, 後手有利 -
+   * 歩100点
+   */
   class PieceEval{
     int val;
   public:
-   template<class State>
-   PieceEval(State const& state){
-      int ret=0;
-      for(int num=0;num<PIECE_SIZE;num++){
-	if(state.getOffBoardMask(BLACK).isSet(num)){
-	  ret+=ptypeEvalTable.getVal(newPtypeO(BLACK,numTable.getPtype(num)));
-	}
-	else if(state.getOffBoardMask(WHITE).isSet(num)){
-	  ret+=ptypeEvalTable.getVal(newPtypeO(WHITE,numTable.getPtype(num)));
-	}
-	else{
-	  assert(state.isOnBoardNum(num));
-	  Piece p=state.getPieceOf(num);
-	  ret+=ptypeEvalTable.getVal(getPtypeO(p));
-	}
-      }
-      val=ret;
-    }
+    template<class State>
+    PieceEval(State const& state);
     int getVal() const{ return val; }
     int diffWithMove(Move move) const{
       PtypeO capturePtypeO=newPtypeO(alt(getPlayer(move)),
@@ -230,81 +216,36 @@ namespace osl{
       }
       return retVal;
     }
-    //基本は価値の小さい順に調べる
-    // 順番に関して，PROMOTE の有無は考えていない
-    // 駒が味方の駒を飛び越える手も考える
+    /**
+     * - 基本は価値の小さい順に調べる
+     * - 順番に関して，PROMOTE の有無は考えていない
+     * - 駒が味方の駒を飛び越える手も考える
+     */
     template<class State,Player P>
-    int getValWithMove(State& state,Move move) const{
-      Position to=getTo(move);
-      if(!state.hasEffectBy(alt(P),to)){
-	return getVal()+diffWithMove(move);
-      }
-      state.doMove(move);
-      SortedPieces<State> myPieces,opponentPieces;
-      state.template forSortedEffect<State,P,SortedPieces<State> >(to, myPieces);
-      state.template forSortedEffect<State,PlayerTraits<P>::opponent,SortedPieces<State> >(to, opponentPieces);
-      int vals[40];
-      PtypeO ptypeO=getPtypeO(move);
-      int val=getVal();
-      size_t i;
-      for(i=0;i<opponentPieces.size();i++){
-	vals[i*2]=val;
-	// opponentMove
-	val+=ptypeEvalTable.getCaptureVal(ptypeO);
-	Piece oppPiece=opponentPieces[i];
-	ptypeO=getPtypeO(oppPiece);
-	if(canPromote(ptypeO) &&
-	   (canPromotePosition<PlayerTraits<P>::opponent>(to) ||
-	    canPromotePosition<PlayerTraits<P>::opponent>(getPosition(oppPiece)))){
-	  ptypeO=promote(ptypeO);
-	  val+=ptypeEvalTable.getPromoteVal(ptypeO);
-	}
-	vals[i*2+1]=val;
-	// myMove
-	if(i>=myPieces.size()){
-	  break;
-	}
-	val+=ptypeEvalTable.getCaptureVal(ptypeO);
-	Piece myPiece=myPieces[i];
-	ptypeO=getPtypeO(myPiece);
-	if(canPromote(ptypeO) &&
-	   (canPromotePosition<P>(to) ||
-	    canPromotePosition<P>(getPosition(myPiece)))){
-	  ptypeO=promote(ptypeO);
-	  val+=ptypeEvalTable.getPromoteVal(ptypeO);
-	}
-      }
-      for(int j=i-1;j>=0;j--){
-	//
-	val=betterBy<P>(val,vals[j*2+1]);
-	val=betterBy<PlayerTraits<P>::opponent>(val,vals[j*2]);
-      }
-      state.undoMove(move);
-      return val;
-    }
+    int getValWithMove(State& state,Move move) const;
 
     void addVal(int d) { val+=d; }
     // 駒の増減はなし
     // しかし，promote時は有効
-      template<class State> 
+    template<class State> 
     void doSimpleMove(State const& state,Position from, Position to, int promoteMask){
       Piece p0=state.getPieceAt(from);
       Piece newPiece=promoteWithMask(p0,promoteMask);
       addVal(ptypeEvalTable.getVal(getPtypeO(newPiece))-ptypeEvalTable.getVal(getPtypeO(p0)));
     }
-      template<class State> 
+    template<class State> 
     void undoSimpleMove(State const& state,Position from, Position to, int promoteMask){
       Piece p0=state.getPieceAt(to);
       Piece oldPiece=unpromoteWithMask(p0,promoteMask);
       addVal(ptypeEvalTable.getVal(getPtypeO(oldPiece))-ptypeEvalTable.getVal(getPtypeO(p0)));
     }
-      template<class State> 
+    template<class State> 
     void doPutMove(State const& state,Position to,Ptype ptype){
     }
-      template<class State> 
+    template<class State> 
     void undoPutMove(State const& state,Position to,Ptype ptype){
     }
-      template<class State> 
+    template<class State> 
     void doCaptureMove(State const& state,Position from, Position to, Piece p1,int promoteMask){
       Piece p0=state.getPieceAt(from);
       Piece newPiece=promoteWithMask(p0,promoteMask);
@@ -314,7 +255,7 @@ namespace osl{
 	     ptypeEvalTable.getVal(captured(capturePtypeO))-
 	     ptypeEvalTable.getVal(capturePtypeO));
     }
-      template<class State> 
+    template<class State> 
     void undoCaptureMove(State const& state,Position from, Position to, Ptype capturePtype,int promoteMask){
       Piece p0=state.getPieceAt(to);
       Piece oldPiece=unpromoteWithMask(p0,promoteMask);
@@ -325,9 +266,75 @@ namespace osl{
 	     ptypeEvalTable.getVal(captured(capturePtypeO)));
     }
   };
+  template<class State>
+  PieceEval::PieceEval(State const& state){
+    int ret=0;
+    for(int num=0;num<PIECE_SIZE;num++){
+      if(state.getOffBoardMask(BLACK).isSet(num)){
+	ret+=ptypeEvalTable.getVal(newPtypeO(BLACK,numTable.getPtype(num)));
+      }
+      else if(state.getOffBoardMask(WHITE).isSet(num)){
+	ret+=ptypeEvalTable.getVal(newPtypeO(WHITE,numTable.getPtype(num)));
+      }
+      else{
+	assert(state.isOnBoardNum(num));
+	Piece p=state.getPieceOf(num);
+	ret+=ptypeEvalTable.getVal(getPtypeO(p));
+      }
+    }
+    val=ret;
+  }
+  template<class State,Player P>
+  int PieceEval::getValWithMove(State& state,Move move) const{
+    Position to=getTo(move);
+    if(!state.hasEffectBy(alt(P),to)){
+      return getVal()+diffWithMove(move);
+    }
+    state.doMove(move);
+    SortedPieces<State> myPieces,opponentPieces;
+    state.template forSortedEffect<State,P,SortedPieces<State> >(to, myPieces);
+    state.template forSortedEffect<State,PlayerTraits<P>::opponent,SortedPieces<State> >(to, opponentPieces);
+    int vals[40];
+    PtypeO ptypeO=getPtypeO(move);
+    int val=getVal();
+    size_t i;
+    for(i=0;i<opponentPieces.size();i++){
+      vals[i*2]=val;
+      // opponentMove
+      val+=ptypeEvalTable.getCaptureVal(ptypeO);
+      Piece oppPiece=opponentPieces[i];
+      ptypeO=getPtypeO(oppPiece);
+      if(canPromote(ptypeO) &&
+	 (canPromotePosition<PlayerTraits<P>::opponent>(to) ||
+	  canPromotePosition<PlayerTraits<P>::opponent>(getPosition(oppPiece)))){
+	ptypeO=promote(ptypeO);
+	val+=ptypeEvalTable.getPromoteVal(ptypeO);
+      }
+      vals[i*2+1]=val;
+      // myMove
+      if(i>=myPieces.size()){
+	break;
+      }
+      val+=ptypeEvalTable.getCaptureVal(ptypeO);
+      Piece myPiece=myPieces[i];
+      ptypeO=getPtypeO(myPiece);
+      if(canPromote(ptypeO) &&
+	 (canPromotePosition<P>(to) ||
+	  canPromotePosition<P>(getPosition(myPiece)))){
+	ptypeO=promote(ptypeO);
+	val+=ptypeEvalTable.getPromoteVal(ptypeO);
+      }
+    }
+    for(int j=i-1;j>=0;j--){
+      //
+      val=betterBy<P>(val,vals[j*2+1]);
+      val=betterBy<PlayerTraits<P>::opponent>(val,vals[j*2]);
+    }
+    state.undoMove(move);
+    return val;
+  }
 
-  // ゲームの進行度
-
+  /** ゲームの進行度 */
   template<Ptype T>
   struct PtypeProgressTraits;
   // 歩
@@ -422,9 +429,8 @@ namespace osl{
   private:
     EvalT ev;
   public:
-    explicit EvalState(State const& state) :State(state),ev(state){
-    }
-    virtual ~EvalState(){}
+    explicit EvalState(State const& state);
+    virtual ~EvalState();
     void doSimpleMove(Position from, Position to, int promoteMask){
       ev.template doSimpleMove<State>(*this,from,to,promoteMask);
       State::doSimpleMove(from,to,promoteMask);
@@ -451,16 +457,7 @@ namespace osl{
     }
     void doMove(Move move){ doMoveFun(*this,move);  }
     void undoMove(Move move){ undoMoveFun(*this,move);  }
-    bool isConsistent(bool showError=true) const{
-      if(!State::isConsistent(showError)) return false;
-      if(ev.getVal() != EvalT(*this).getVal()){
-	if(showError) std::cout << "eval missmatch " << ev.getVal() <<
-			" != " << EvalT(*this).getVal() << std::endl <<
-			*this << std::endl;
-	return false;
-      }
-      return true;
-    }
+    bool isConsistent(bool showError=true) const;
     int getVal() const{
       return ev.getVal();
     }
@@ -470,6 +467,25 @@ namespace osl{
       return ev.template getValWithMove<EvalState<State,EvalT>,P>(*this,move);
     }
   };
+
+  template<typename State,typename EvalT>
+  EvalState<State,EvalT>::EvalState(State const& state) :State(state),ev(state){
+  }
+  template<typename State,typename EvalT>
+  EvalState<State,EvalT>::~EvalState() {
+  }
+  template<typename State,typename EvalT>
+  bool EvalState<State,EvalT>::isConsistent(bool showError) const{
+    if(!State::isConsistent(showError)) return false;
+    if(ev.getVal() != EvalT(*this).getVal()){
+      if(showError) std::cout << "eval missmatch " << ev.getVal() <<
+		      " != " << EvalT(*this).getVal() << std::endl <<
+		      *this << std::endl;
+      return false;
+    }
+    return true;
+  }
+
   typedef EvalState<SimpleHashState,PieceEval > SimpleEvalState;
 }
 #endif // _EVAL_H
