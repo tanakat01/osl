@@ -63,7 +63,7 @@ void effectTest::setUp(){
 void effectTest::testShow(){
   std::cout << "ptypeOToDirMask= " << std::endl;
   std::cout << ptypeOToDirMask;
-  //  std::cout << "maskTable= " << std::endl;
+  // std::cout << "maskTable= " << std::endl;
   //  std::cout << maskTable;
   std::cout << "Ruke Mask=0x" << std::setbase(16) << PtypeTraits<RUKE>::moveMask << std::endl;
   std::cout << "Ruke Mask=0x" << std::setbase(16) << ptypeTable.getMoveMask(RUKE)<< std::endl;
