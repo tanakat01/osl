@@ -21,7 +21,7 @@ PROF = -w1 -O0  -DDEBUG
 else
 PROF = -w1 -O3 -wp_ipo -ipo_obj -unroll8 -DNDEBUG # -prof_use
 endif
-L_FLAGS +=  -L/opt/intel/compiler60/ia32/lib
+L_FLAGS +=  -L/opt/intel/compiler70/ia32/lib
 else
 ifdef DEBUG
 PROF = -Wall -Wno-non-template-friend -O0 -g -DDEBUG
