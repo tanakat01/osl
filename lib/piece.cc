@@ -33,10 +33,10 @@ const unsigned int numToMaskLow[40]={
 #endif
 #endif
 
-const CArray<unsigned int, 16> ptypeToNum={
+const CArray<unsigned int, 16> ptypeToNum = {{
   0,0,0,0,0,0,0,0,
   30,26,0,32,18,22,36,38,
-};
+}};
 
 std::ostream& operator<<(std::ostream& os,const Piece piece){
     return  os << "Piece(" << getOwner(piece) << "," << getPtype(piece) 

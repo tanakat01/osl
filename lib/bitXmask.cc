@@ -7,6 +7,7 @@
 osl::BoardTable const osl::boardTable;
 
 osl::BoardTable::BoardTable(){
+    // std::fill(setMask.begin(), setMask.end(), 0);
   setMask.clear();
   for(int x=9;x>0;x--)
     for(int y=1;y<=9;y++){
