@@ -1,6 +1,8 @@
 #include <osl/record.h>
 #include <osl/csa.h>
 #include <iomanip>
+#include <fstream>
+#include <vector>
 #include "effectTest.h"
 using namespace osl;
 
@@ -87,4 +89,36 @@ void effectTest::testMove(){
   eState.undoSimpleMove(newPosition(2,9),newPosition(1,8),0);
   std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
+}
+
+static void testFile(const std::string& fileName){
+  std::cout << "testFile(" << fileName << ")" << std::endl;
+  std::ifstream ifs(fileName.c_str());
+  ICsaRecordStream irs(ifs);
+  Record rec;
+  irs.load(&rec);
+  BitSimpleState state=rec.getInitialState();
+  EffectState<BitXmask,NumBitmapEffectTable> eState(state);
+  std::vector<osl::Move> moves=rec.getMoves();
+  for(unsigned int i=0;i<moves.size();i++){
+    Move move=moves[i];
+    eState.doMove(move);
+    CPPUNIT_ASSERT(eState.isConsistent(true) || (std::cout << eState << std::endl, 0));
+  }
+  std::cout << eState << std::endl;
+  for(unsigned int i=moves.size()-1;i>=0;i--){
+    Move move=moves[i];
+    eState.undoMove(move);
+    CPPUNIT_ASSERT(eState.isConsistent(true));
+  }
+}
+
+void effectTest::testCsaFiles(){
+  std::ifstream ifs("./kifdat/FILES");
+  while(!ifs.eof()){
+    std::string fileName;
+    ifs >> fileName;
+    if(fileName == "") break;
+    testFile("./kifdat/" + fileName);
+  }
 }

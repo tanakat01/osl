@@ -26,4 +26,6 @@ void directionTest::testShow(){
   showDirect<15>();
   showDirect<16>();
   showDirect<17>();
+  std::cout << "directionTable.getDirection(-17)=" << directionTable.getDirection(static_cast<Offset>(-17)) << std::endl;
+  std::cout << "directionTable.getDirection(-16)=" << directionTable.getDirection(static_cast<Offset>(-16)) << std::endl;
 }
