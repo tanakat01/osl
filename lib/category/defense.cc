@@ -47,16 +47,16 @@ struct osl::category::AddSupport::Test
 };
 
 template std::pair<bool,size_t> osl::category::
-AddSupport::getIndexIf<osl::BLACK>(const CategoryEnv&, Move, int);
+AddSupport::getIndexIfByPlayer<osl::BLACK>(const CategoryEnv&, Move, int);
 template std::pair<bool,size_t> osl::category::
-AddSupport::getIndexIf<osl::WHITE>(const CategoryEnv&, Move, int);
+AddSupport::getIndexIfByPlayer<osl::WHITE>(const CategoryEnv&, Move, int);
 
 /**
  * move が，敵の利きのある味方の駒に利きをつける
  */
 template<osl::Player P>
 std::pair<bool,size_t> osl::category::
-AddSupport::getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
+AddSupport::getIndexIfByPlayer(const CategoryEnv& env, Move move, int pieceValue)
 {
   bool match = false;
   size_t index = 0;
@@ -89,9 +89,9 @@ std::pair<bool,size_t> osl::category::
 AddSupport::getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
 {
   if (getPlayer(move) == BLACK)
-    return getIndexIf<BLACK>(env, move, pieceValue);
+    return getIndexIfByPlayer<BLACK>(env, move, pieceValue);
   else
-    return getIndexIf<WHITE>(env, move, pieceValue);
+    return getIndexIfByPlayer<WHITE>(env, move, pieceValue);
 }
 
 struct osl::category::AddEffectToLastEffect::CheckEffect

@@ -3,6 +3,7 @@
 
 #include "osl/hash.h"
 #include "osl/doUndoMoveLock.h"
+#include "osl/applyMove.h"
 #include <iostream>
 
 template <class BaseState>
@@ -121,7 +122,7 @@ template<class State>
 void osl::HashState<State>::
 doMove(Move move)
 {
-  doMoveFun(*this,move); 
+  ApplyMoveOfTurn::doMove(*this,move); 
 }
 
 template<class State> inline

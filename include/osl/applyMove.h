@@ -59,15 +59,15 @@ namespace osl
     }
   };
 
-  /**
-   * doUndoMove を呼ぶためのインターフェース
-   * 
-   * ApplyMoveOfTurn::doUndoMove(state, move, function);
-   * のように使う。
-   * ApplyMove と違って Player をtemplate 引数にする必要がない
-   */  
   struct ApplyMoveOfTurn
   {
+    /**
+     * doUndoMove を呼ぶためのインターフェース
+     * 
+     * ApplyMoveOfTurn::doUndoMove(state, move, function);
+     * のように使う。
+     * ApplyMove と違って Player をtemplate 引数にする必要がない
+     */  
     template <class State, class Func>
     static void doUndoMove(State& state, Move move, Func &f)
     {
@@ -76,6 +76,63 @@ namespace osl
 	ApplyMove<BLACK>::doUndoMove(state, move, f);
       else
 	ApplyMove<WHITE>::doUndoMove(state, move, f);
+    }
+
+    /**
+     * undo しない move を呼ぶ時の interface
+     */
+    template<typename State>
+    static void doMove(State& state, Move move)
+    {
+      assert(state.isAlmostValidMove(move));
+      const Position from=getFrom(move);
+      const Position to=getTo(move);
+      if (isOffBoard(from))
+      {
+	state.doDropMove(to,getPtype(move));
+      }
+      else
+      {
+	const Piece captured = state.getPieceOnBoard(to);
+	if (captured != PIECE_EMPTY)
+	{
+	  state.doCaptureMove(from,to,captured,getPromoteMask(move));
+	}
+	else
+	{
+	  state.doSimpleMove(from,to,getPromoteMask(move));
+	}
+      }
+      state.changeTurn();
+    }
+
+    /**
+     * 評価関数に変更を反映させるときの interface
+     * 普段は EvalState::doMove が面倒を見るが，
+     * EvalState とは別にテストしたいときに用いる
+     * @param Eval PieceEval とか Progress など
+     */
+    template<typename Eval, typename State>
+    static void doMove(Eval& e, const State& state, Move move)
+    {
+      const Position from = getFrom(move);
+      const Position to = getTo(move);
+      if (isOffBoard(from))
+      {
+	e.doDropMove(state, to, getPtype(move));
+      }
+      else
+      {
+	const Piece captured = state.getPieceOnBoard(to);
+	if (captured != PIECE_EMPTY)
+	{
+	  e.doCaptureMove(state, from, to, captured, getPromoteMask(move));
+	}
+	else
+	{
+	  e.doSimpleMove(state, from, to, getPromoteMask(move));
+	}
+      }
     }
   };
 } // namespace osl
