@@ -96,7 +96,7 @@ namespace record
       if(turnCount==KisenFile::maxMoves || cbuf[  turnCount *2 ] == 0 || cbuf[ turnCount * 2 + 1 ] == 0 ){ break; }
       int c0=cbuf[turnCount*2], c1=cbuf[turnCount*2+1];
       const Move move=KisenUtils::convertMove(state,c0,c1);
-      if (move.isPass())
+      if (move.isInvalid())
 	break;
       moves.push_back(move);
       ApplyMoveOfTurn::doMove(state, move);
