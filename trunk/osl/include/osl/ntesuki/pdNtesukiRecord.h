@@ -114,14 +114,18 @@ namespace osl
       CArray<PdNtesukiResult, SIZE> elements;
       bool visited;
       PathEncoding path;
+      PdNtesukiRecord();
 
     public:
+      Position last_to;
+      Move best_move;
+
       /** root 井日及瘉羶由旦及覃峊 */
       signed short distance;
       
       MoveVector moves_checkmate, moves_ntesuki;
 
-      PdNtesukiRecord();
+      PdNtesukiRecord(const Position& last_to, signed short distance);
 
       PdNtesukiResult& operator[](int i)
       {

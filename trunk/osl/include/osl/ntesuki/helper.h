@@ -11,20 +11,22 @@ namespace osl
     {
       unsigned int proofLimit, disproofLimit, passLeft;
       Search* searcher;
+      int distance;
     public:
       AttackHelper(Search* searcher,
 		   unsigned int proofLimit,
 		   unsigned int disproofLimit,
-		   unsigned int passLeft)
+		   unsigned int passLeft,
+		   int distance)
 	: proofLimit(proofLimit), disproofLimit(disproofLimit),
-	  passLeft(passLeft), searcher(searcher)
+	  passLeft(passLeft), searcher(searcher), distance(distance)
       {
       }
 	
       void operator()(Position p)
       {
 	(*searcher).template defense<PlayerTraits<P>::opponent>
-	  (proofLimit, disproofLimit, passLeft, p);
+	  (proofLimit, disproofLimit, passLeft, p, distance);
       }
     }; // AttackHelper
 
@@ -33,20 +35,22 @@ namespace osl
     {
       unsigned int proofLimit, disproofLimit, passLeft;
       Search* searcher;
+      int distance;
     public:
       DefenseHelper(Search* searcher,
 		    unsigned int proofLimit,
 		    unsigned int disproofLimit,
-		    unsigned int passLeft)
+		    unsigned int passLeft,
+		    int distance)
 	: proofLimit(proofLimit), disproofLimit(disproofLimit),
-	  passLeft(passLeft), searcher(searcher)
+	  passLeft(passLeft), searcher(searcher), distance(distance)
       {
       }
 	
       void operator()(Position p)
       {
 	(*searcher).template attack<PlayerTraits<P>::opponent>
-	  (proofLimit, disproofLimit, passLeft, p);
+	  (proofLimit, disproofLimit, passLeft, p, distance);
       }
     };// DefenseHelper
 
