@@ -35,7 +35,7 @@ namespace osl
     };
 #else
     static ConsistencyCheck consistency_check(1);
-    template <class T, bool STL_MT=false>
+    template <class T, bool STL_MT=true>
     struct pool_allocator 
     {
       typedef typename ::osl::__gnu_cxx::__pool_alloc<STL_MT,0> allocator_t;

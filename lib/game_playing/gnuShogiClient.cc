@@ -129,7 +129,10 @@ GnuShogiClient::processComputerMove(Move best_move, int my_think_time)
   }
 }
 
-
+void osl::game_playing::
+GnuShogiClient::preComputeNextMove()
+{
+}
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
