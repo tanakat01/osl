@@ -25,14 +25,10 @@ void usage(const char *prog)
 void processKifu (osl::vector<Move> const& moves)
 {
   NumEffectState state((SimpleState(HIRATE)));
-  size_t index = 0;
-  for (;;)
+  for (size_t i=0; i<moves.size (); ++i)
     {
       std::cout << state << std::endl;
-      if (index == moves.size ())
-	break;
-      state.doMove(moves[index]);
-      ++index;
+      state.doMove(moves[i]);
     }
 }
 
