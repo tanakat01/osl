@@ -1,7 +1,7 @@
 #include "openingBookConverter.h"
 
 int
-OpeningBookReaderWriter::readInt(std::ifstream& ifs)
+OpeningBookConverter::readInt(std::ifstream& ifs)
 {
   int ret=0;
   char cs[4];
@@ -12,7 +12,7 @@ OpeningBookReaderWriter::readInt(std::ifstream& ifs)
   return ret;
 }
 
-OpeningBookReaderWriter::OpeningBookReaderWriter(const char *filename)
+OpeningBookConverter::OpeningBookConverter(const char *filename)
 {
   std::ifstream ifs(filename);
   int nStates = readInt(ifs);
@@ -38,7 +38,7 @@ OpeningBookReaderWriter::OpeningBookReaderWriter(const char *filename)
 }
 
 void
-OpeningBookReaderWriter::writeInt(std::ofstream& ofs, int n)
+OpeningBookConverter::writeInt(std::ofstream& ofs, int n)
 {
   char buf[4];
   for (int i = 0; i < 4; i++)
@@ -50,7 +50,7 @@ OpeningBookReaderWriter::writeInt(std::ofstream& ofs, int n)
 }
 
 void
-OpeningBookReaderWriter::write(const char* filename)
+OpeningBookConverter::write(const char* filename)
 {
   std::ofstream ofs(filename);
   writeInt(ofs, states.size());
@@ -71,7 +71,7 @@ OpeningBookReaderWriter::write(const char* filename)
 }
 
 void
-OpeningBookReaderWriter::writeInNewFormat(const char* filename)
+OpeningBookConverter::writeInNewFormat(const char* filename)
 {
   std::ofstream ofs(filename);
   osl::vector<int> weights;
