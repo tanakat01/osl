@@ -5,9 +5,12 @@
 #include "osl/hashEffectState.h"
 
 #include "osl/moveVector.h"
-#include "osl/doUndoMoveLock.h"
+#include "osl/applyMoveWithPath.h"
 
-//#include "osl/stl/hash_map.h"
+//Table 等の使い方に関しては oracle prover が参考になりそう
+//ApplyMove 系は quiescenceSearch が参考になりそう
+
+#define NTESUKI_DEBUG 0
 
 #include <string>
 #include <iostream>
@@ -28,182 +31,208 @@ namespace osl
     class
     NtesukiSearcher
     {
-      int nodeLimit, depthLimit, defenceLimit;
-      bool verbose;
-      Move lastMove;
-      DualCheckMateSearcher<State ,DominanceTable> searcher;
+      State& state;
       int nodeCount;
+      int nodeLimit, depthLimit, passLimit;
+      bool verbose;
+
+      DualCheckMateSearcher<State ,DominanceTable> checkmater;
+      PathEncoding path;
 
       enum NtesukiResult
 	{
-	  depthLimitReached = 0,
-	  noNtesukiFound = 0,
-	  defenceLimitReached = 2,
-	  ntesukiFound = 4
-	};
+	  ntesukiNotFound = 0,
+	  ntesukiFound = 1
+	}
+      result;
 
+      template <class Search,Player P>
+      class AttackHelper
+      {
+	int depth, passCount;
+	Search* searcher;
+      public:
+	AttackHelper(Search* searcher, int depth, int passCount)
+	  : depth(depth), passCount(passCount), searcher(searcher)
+	{
+	}
+	
+	void operator() (Position p)
+	{
+	  (*searcher).template defence<PlayerTraits<P>::opponent>(depth + 1, passCount);
+	}
+      };
+
+      template <class Search,Player P>
+      class DefenceHelper
+      {
+	int depth, passCount;
+	Search* searcher;
+      public:
+	DefenceHelper(Search* searcher, int depth, int passCount)
+	  : depth(depth), passCount(passCount), searcher(searcher)
+	{
+	}
+	
+	void operator() (Position p)
+	{
+	  (*searcher).template attack<PlayerTraits<P>::opponent>(depth + 1, passCount);
+	}
+      };
+      
     public:
-      NtesukiSearcher (int nodeLimit, bool verbose)
-	: nodeLimit (nodeLimit), verbose (verbose),
-	  searcher (CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, false),
-	  nodeCount (0)
+      NtesukiSearcher (State& state, int nodeLimit, bool verbose)
+	: state(state), nodeLimit (nodeLimit), verbose (verbose),
+	  checkmater (CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, false),
+	  path (state.getTurn())
       {}
 
-      int getNodeCount() const
-      {
-	return nodeCount;
-      }
-      
       template <Player P>
-      NtesukiResult
-      checkmateOrMove (State state,
-		       const int depth,
-		       const int defenceDepth)
+      void
+      attack (int depth, int passCount)
       {
+	assert (P == state.getTurn ());
 	++nodeCount;
-	check_assert (P == state.getTurn());
-	
+
 	if (depth > depthLimit)
-	  {
-	    return depthLimitReached;
-	  }
-
-	/* 自分の玉に利きがある */
-	const Position myKingPosition 
-	  = state.template getKingPosition<P>();
-	const bool meUnderAttack
-	  = state.hasEffectBy(PlayerTraits<P>::opponent, myKingPosition);
-	
-	/* 相手の玉に利きがある */
-	const Position opKingPosition 
-	  = state.template getKingPosition <PlayerTraits<P>::opponent> ();
-	const bool opUnderAttack
-	  = state.template hasEffectBy<P>(opKingPosition);
-      
-	/* 相手玉に詰みがあるか調べる */
-	if (!opUnderAttack)
-	  {
-	    Move checkMateMove;
-	    const PathEncoding myPath(P);
-	    const bool checkmate
-	      = searcher.template isWinningState<P>(nodeLimit, state,
-						    myPath, checkMateMove);
-	    if (checkmate)
-	      {
-		return ntesukiFound;
-	      }
-	  }
-	
-	/* 攻撃を続ける */
-	if (!opUnderAttack)
-	  {
-	    MoveVector moves;
-	    GetAttackMoves::generate(state, moves);
-
-	    if (moves.size () != 0)
-	      {
-		for (size_t j = 0; j < moves.size (); ++j)
-		  {
-		    DoUndoMoveLock doUndoMoveLock (state, moves [j]);
-		    state.changeTurn();
-		    NtesukiResult attackResult =
-		      checkmateOrMove <P> (state, depth + 1, defenceDepth);
-		    state.changeTurn();
-		    if (ntesukiFound == attackResult)
-		      {
-			lastMove = moves [j];
-			return ntesukiFound;
-		      }
-		  }
-	      }
-	  }
-	    
-	if (meUnderAttack)
-	  {
-	    return noNtesukiFound;
-	  }
-
-	if (defenceDepth > defenceLimit)
-	  {
-	    state.changeTurn ();
-	    return defenceLimitReached;
-	  }
-
-	/* 相手が逃げた後の手を生成する */
 	{
-	  MoveVector moves;
-	  state.changeTurn ();
-	  GetDefenceMoves::generate (state, moves);      
-	  
-	  if (moves.size () != 0)
-	    {
-	      for (size_t j = 0; j < moves.size (); ++j)
-		{
-		  DoUndoMoveLock doUndoMoveLock (state, moves [j]);
-		  NtesukiResult defenceResult
-		    = checkmateOrMove <P> (state, depth - 1, defenceDepth + 1);
-
-		  if (defenceResult != ntesukiFound)
-		    {
-		      state.changeTurn();
-		      return defenceResult;
-		    }
-		}
-	      //all defence failed
-	      state.changeTurn();
-	      return ntesukiFound;
-	    }
+	  result = ntesukiNotFound;
+	  return;
 	}
-	return noNtesukiFound;
+
+#if NTESUKI_DEBUG
+	std::cerr << "\nattack\t" << depth
+		  << "\t" << passCount << "\n"
+		  << state;
+#endif
+	//call checkmater to see if we don't have to search
+	Move checkMateMove;
+	const bool checkmate
+	  = checkmater.template isWinningState<P>(nodeLimit, state,
+						  path, checkMateMove);
+	if (checkmate)
+	{
+	  result = ntesukiFound;
+	  return;
+	}
+
+	MoveVector moves;
+	GetAttackMoves::generate(static_cast<NumEffectState>(state), moves);
+
+	if (moves.empty())
+	{
+	  result = ntesukiNotFound;
+	  return;
+	}
+
+	for (size_t i=0; i < moves.size(); ++i)
+	{
+	  AttackHelper<NtesukiSearcher, P> helper(this, depth, passCount);
+	  ApplyMoveWithPath<P>::doUndoMove(state, path, moves[i], helper);
+	  if (ntesukiFound == result) return;
+	}
+
+	//all attacks failed one way or another
+	assert(ntesukiNotFound == result);
+      }
+
+      template <Player P>
+      void
+      defence (int depth, int passCount)
+      {
+	assert (P == state.getTurn ());
+	++nodeCount;
+
+	if (depth > depthLimit)
+	{
+	  result = ntesukiNotFound;
+	  return;
+	}
+
+#if NTESUKI_DEBUG
+	std::cerr << "\ndefence\t" << depth
+		  << "\t" << passCount << "\n"
+		  << state;
+#endif
+	MoveVector moves;
+	GetDefenceMoves::generate(static_cast<NumEffectState>(state), moves);
+
+	/*
+	 * 受けの候補手がない場合には，パスをする
+	 */
+	if (moves.empty())
+	{
+	  const Position myKingPosition 
+	    = state.template getKingPosition<P>();
+	  const bool meUnderAttack
+	    = state.hasEffectBy(PlayerTraits<P>::opponent, myKingPosition);
+
+	  if (meUnderAttack || passCount >= passLimit)
+	  {
+	    result = ntesukiNotFound;
+	    return;
+	  }
+
+	  state.changeTurn();
+	  path.pushMove(MOVE_INVALID);
+	  attack<PlayerTraits<P>::opponent>(depth + 1, passCount + 1);
+	  path.popMove(MOVE_INVALID);
+	  state.changeTurn();
+	  return;
+	}
+	    
+	/*
+	 * 受ける手の実行
+	 */
+	for (size_t i = 0; i < moves.size(); ++i)
+	{
+	  DefenceHelper<NtesukiSearcher, P> helper(this, depth, passCount);
+	  ApplyMoveWithPath<P>::doUndoMove(state, path, moves[i], helper);
+	  if (result == ntesukiNotFound) return;
+	}
+
+	assert (result == ntesukiFound);
       }
 
       template <Player P>
       int
-      search (State state)
+      search ()
       {
-	bool turnChanged = false;
+	result = ntesukiNotFound;
+	for (passLimit = 0; ntesukiNotFound == result; ++passLimit)
+	{
+#if NTESUKI_DEBUG
+	  std::cerr << "\npass"<< passLimit;
+#endif
+	  nodeCount = 0;
 
-	if (P != state.getTurn ())
+	  int lastNodeCount = -1;
+	  for (depthLimit = 0;
+	       ntesukiNotFound == result && lastNodeCount < nodeCount;
+	       depthLimit += 2)
 	  {
-	    turnChanged = true;
-	    state.changeTurn ();
+#if NTESUKI_DEBUG
+	    std::cerr << "\ndepth"<< depthLimit;
+#endif
+	    lastNodeCount = nodeCount;
+	    nodeCount = 0;
+	    attack<P>(0, 0);
+#if NTESUKI_DEBUG
+	    std::cerr << "\nresult\t" << result
+		      << "\t" << nodeCount;
+#endif
 	  }
-
-	depthLimit = -1;
-	NtesukiResult result = noNtesukiFound;
-	while (ntesukiFound != result)
-	  {
-	    ++depthLimit;
-	    result = defenceLimitReached;
-	    defenceLimit = -1;
-	    while (defenceLimitReached == result)
-	      {
-		++defenceLimit;
-		nodeCount = 0;
-		result = checkmateOrMove <P> (state, 0, 0);
-	      }
-	  }
-	assert (ntesukiFound == result);
-
-	if (turnChanged)
-	  {
-	    state.changeTurn ();
-	  }
-	return depthLimit;
+	}
+	return --passLimit;
       }
-
       
       int
-      searchSlow (Player P, State state)
+      searchSlow (Player P)
       {
 	if (P == BLACK)
-	  {
-	    return search<BLACK>(state);
-	  }
+	  return search<BLACK>();
 	else
-	  {
-	    return search<WHITE>(state);
-	  }
+	  return search<WHITE>();
       }
     };
   } //ntesuki
