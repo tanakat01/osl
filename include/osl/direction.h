@@ -220,6 +220,6 @@ namespace osl{
   
   extern DirectionTable directionTable;
   
-  std::ostream& operator<<(std::ostream& os,Direction d);
+  std::ostream& operator<<(std::ostream& os,const Direction d);
 }
 #endif /* _DIRECTION_H */

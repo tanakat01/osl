@@ -99,8 +99,8 @@ static void testFile(const std::string& fileName){
   Record rec;
   irs.load(&rec);
   BitSimpleState state=rec.getInitialState();
-  EffectState<BitSimpleState,NumBitmapEffectTable> eState(state);
   std::vector<osl::Move> moves=rec.getMoves();
+  EffectState<BitSimpleState,NumBitmapEffectTable> eState(state);
   for(unsigned int i=0;i<moves.size();i++){
     Move move=moves[i];
     eState.doMove(move);
@@ -112,6 +112,20 @@ static void testFile(const std::string& fileName){
     eState.undoMove(move);
     CPPUNIT_ASSERT(eState.isConsistent(true));
   }
+  
+  EffectState<BitSimpleState,RotBitmap> rState(state);
+  for(unsigned int i=0;i<moves.size();i++){
+    Move move=moves[i];
+    rState.doMove(move);
+    CPPUNIT_ASSERT(rState.isConsistent(true) || (std::cout << rState << std::endl, 0));
+  }
+  for(int i=static_cast<int>(moves.size()-1);i>=0;i--){
+    Move move=moves[i];
+    rState.undoMove(move);
+    CPPUNIT_ASSERT(eState.isConsistent(true));
+  }
+  
+
 }
 
 void effectTest::testCsaFiles(){
@@ -124,6 +138,42 @@ void effectTest::testCsaFiles(){
   }
 }
 
+template<class State>
+static void timeMoves(char *msg, State& state,const std::vector<osl::Move>& moves){
+  clock_start();
+  for(unsigned int i=0;i<moves.size();i++){
+    Move move=moves[i];
+    state.doMove(move);
+  }
+  for(int i=static_cast<int>(moves.size()-1);i>=0;i--){
+    Move move=moves[i];
+    state.undoMove(move);
+  }
+  clock_stop(msg,moves.size()*2);
+}
+
+template<class State>
+static void timeMovesEffect(char *msg, State& state,const std::vector<osl::Move>& moves){
+  int count=0;
+  clock_start();
+  for(unsigned int i=0;i<moves.size();i++){
+    Move move=moves[i];
+    state.doMove(move);
+    if(state.hasEffectBy(alt(state.getTurn()),getPosition(state.getPieceOf(KingTraits<BLACK>::index+playerToIndex(state.getTurn()))))) count++;
+  }
+  for(int i=static_cast<int>(moves.size()-1);i>=0;i--){
+    Move move=moves[i];
+    state.undoMove(move);
+    if(state.hasEffectBy(alt(state.getTurn()),getPosition(state.getPieceOf(KingTraits<BLACK>::index+playerToIndex(state.getTurn()))))) count++;
+  }
+  clock_stop(msg,moves.size()*2);
+  std::cout << count << std::endl;
+}
+
+
+typedef EffectState<BitSimpleState,NumBitmapEffectTable> NumEffectState;
+typedef EffectState<BitSimpleState,RotBitmap> RotEffectState;
+
 static void testFileSpeed(const std::string& fileName){
   std::cout << "testSpeed(" << fileName << ")" << std::endl;
   std::ifstream ifs(fileName.c_str());
@@ -131,22 +181,15 @@ static void testFileSpeed(const std::string& fileName){
   Record rec;
   irs.load(&rec);
   BitSimpleState state=rec.getInitialState();
-  EffectState<BitSimpleState,RotBitmap> rState(state);
-  std::cout << rState;
-  EffectState<BitSimpleState,NumBitmapEffectTable> eState(state);
   std::vector<osl::Move> moves=rec.getMoves();
-  clock_start();
-  for(unsigned int i=0;i<moves.size();i++){
-    Move move=moves[i];
-    eState.doMove(move);
-  }
-  for(int i=static_cast<int>(moves.size()-1);i>=0;i--){
-    Move move=moves[i];
-    eState.undoMove(move);
-  }
-  clock_stop("effect",moves.size()*2);
 
+  NumEffectState eState(state);
+  timeMoves<NumEffectState>("NumEffectState",eState,moves);
 
+  RotEffectState rState(state);
+  timeMoves<RotEffectState>("RotEffectState",rState,moves);
+
+#if 0
   long long dummy[81];
   long long dummy1[81];
   clock_start();
@@ -162,17 +205,12 @@ static void testFileSpeed(const std::string& fileName){
     eState.undoMove(move);
   }
   clock_stop("dummy",moves.size()*2);
+#endif
 
-  clock_start();
-  for(unsigned int i=0;i<moves.size();i++){
-    Move move=moves[i];
-    state.doMove(move);
-  }
-  for(int i=static_cast<int>(moves.size()-1);i>=0;i--){
-    Move move=moves[i];
-    state.undoMove(move);
-  }
-  clock_stop("No effect",moves.size()*2);
+  timeMoves<BitSimpleState>("BitSimpleState",state,moves);
+
+  timeMovesEffect<NumEffectState>("NumEffectState(effect)",eState,moves);
+  timeMovesEffect<BitSimpleState>("BitSimpleState(effect)",state,moves);
 
 }
 
