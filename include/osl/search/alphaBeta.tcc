@@ -41,7 +41,7 @@ computeBestMoveIteratively(int limit, const int step,
   this->timer = timer;
   base_t::recorder.resetNodeCount();
   int limit_iterative = initial_limit;
-  Move last_best_move = Move::PASS();
+  Move last_best_move = Move::INVALID();
 
   try
   {
@@ -224,7 +224,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 	base_t::recorder.backFromCheckmateSearch();
 	if (lose)
 	{
-	  bestMove = MoveLogProb(Move::PASS(),102);
+	  bestMove = MoveLogProb(Move::INVALID(),102);
 	  base_t::recordLoseByCheckmate(P, record);
 	  return base_t::winByCheckmate(alt(P));
 	}

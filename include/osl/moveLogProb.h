@@ -13,7 +13,7 @@ namespace osl
   public:
     MoveLogProb(Move m,int l) :move(m),logProb(l)
     {
-      assert(m.isValidOrPass());
+      assert(m.isInvalid() || m.isValidOrPass());
     }
     MoveLogProb() : move(), logProb(0) {}
 

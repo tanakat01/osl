@@ -97,7 +97,7 @@ void osl::game_playing::
 GnuShogiClient::processComputerMove(Move best_move, int my_think_time)
 {
   const Player turn = state->state().getTurn();
-  if ((best_move.isPass())
+  if ((! best_move.isNormal())
       || (state->isIllegal(best_move)))
   {
     os << ((alt(turn) == BLACK) ? "Black" : "White")

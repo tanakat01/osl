@@ -35,7 +35,7 @@ BookPlayer::selectBestMove(const GameState& state, int seconds)
   if (! book->isOutOfBook())
   {
     const Move best_move = book->selectMove();
-    if ((! best_move.isPass())
+    if (best_move.isNormal()
 	&& (! state.isIllegal(best_move)))
       return best_move;
   }

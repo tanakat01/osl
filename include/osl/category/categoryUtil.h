@@ -5,7 +5,6 @@
 
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryTraits.h"
-#include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move.h"
 #include "osl/container/moveVector.h"
@@ -20,17 +19,9 @@ namespace osl
 {
   namespace category
   {
-    struct CategoryUtilDebug
-    {
-      static bool dontHavePawnCheckmate(const CategoryEnv& env, 
-					MoveLogProbVector& out);
-    };
-    
     template <class Category> 
     struct CategoryUtil
     {
-      typedef move_classifier::PlayerMoveAdaptor<move_classifier::PawnDropCheckmate>
-      PawnDropCheckmate_t;
     private:
       static void doNotCompile();	// not implemented;
     private:
@@ -115,7 +106,6 @@ namespace osl
 		    Int2Type<SPECIAL>)
       {
 	Category::generate(env, out);
-	assert(CategoryUtilDebug::dontHavePawnCheckmate(env, out));
 	out.sortByProbability();
       }
       static void generate(const CategoryEnv& env, MoveLogProbVector& out,
@@ -124,7 +114,6 @@ namespace osl
 	// 今のところ getIndex を経由するよりも自分で全部作らせた方が速い
 	// see AddEffect, Escape
 	Category::generate(env, out);
-	assert(CategoryUtilDebug::dontHavePawnCheckmate(env, out));
 	out.sortByProbability();
       }
       static void generate(const CategoryEnv& env, MoveLogProbVector& out,
@@ -135,8 +124,6 @@ namespace osl
 	const int limit = env.limit;
 	for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
 	{
-	  if (PawnDropCheckmate_t::isMember(*env.state, *p))
-	    continue;
 	  const int diff = PieceEval::
 	    computeDiffAfterMoveForRP(*env.state, *p);
 	  const size_t index = Category::getIndex(env, *p, diff);
@@ -163,8 +150,6 @@ namespace osl
 	Category::generate(env, moves);
 	for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
 	{
-	  if (PawnDropCheckmate_t::isMember(*env.state, *p))
-	    continue;
 	  assert(p->isValid());
 	  out.push_back(*p, Category::probTable[0]);
 	}
@@ -201,8 +186,6 @@ namespace osl
 	Category::generate(env, moves);
 	for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
 	{
-	  if (PawnDropCheckmate_t::isMember(*env.state, *p))
-	    continue;
 	  const int diff = PieceEval::
 	    computeDiffAfterMoveForRP(*env.state, *p);
 	  const size_t index = Category::getIndex(env, *p, diff);
@@ -224,8 +207,6 @@ namespace osl
 	Category::generate(env, moves);
 	for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
 	{
-	  if (PawnDropCheckmate_t::isMember(*env.state, *p))
-	    continue;
 	  out.push_back(*p, Category::probTable[0]);
 	  *indices++ = 0;
 	}

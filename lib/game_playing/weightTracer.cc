@@ -80,7 +80,7 @@ WeightTracer::selectMove() const
 
   if (maxIndex >= 0)
     return moves[maxIndex].getMove();
-  return Move::PASS();
+  return Move::INVALID();
 }
 
 
