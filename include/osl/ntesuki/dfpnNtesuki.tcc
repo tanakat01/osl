@@ -2,6 +2,7 @@
  */
 #include "osl/ntesuki/dfpnNtesuki.h"
 #include "osl/ntesuki/ntesukiSimulationSearcher.h"
+#include "osl/ntesuki/ntesukiSimulationSearcher.tcc"
 
 using namespace osl;
 using namespace osl::ntesuki;
@@ -601,7 +602,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
      */
     unsigned short min_old_child_age = SHRT_MAX;
 
-    KeyVector keys = keys_pass;
+    //KeyVector keys = keys_pass;
     for (size_t i = 0; i < moves.size(); ++i)
     {
       unsigned int proof = 1;
@@ -627,7 +628,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
 	disproof = (*record_child)[passLeft].disproof();
 	if (0 == proof)//µÍ¤ß
 	{
-	  keys.push_back(curHashKey.newHashWithMove(moves[i]));
+	  //keys.push_back(curHashKey.newHashWithMove(moves[i]));
 	  assert(disproof >= ProofDisproof::DISPROOF_LIMIT);
 	  continue;
 	}
@@ -705,7 +706,8 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
 						 disproof_child,
 						 passLeft,
 						 distance + 1,
-						 keys);
+						 keys_pass);
+    //						 keys);
     ApplyMoveWithPath<P>::doUndoMove(state, path, best_move, helper);
     if (result.isCheckmateFail())
     {
