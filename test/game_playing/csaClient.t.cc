@@ -26,13 +26,12 @@ public:
     moves.push_back(m34fu);
     
     BookPlayer white(new RecordTracer(moves), new ResignPlayer());
-    GameState state;
     std::ostringstream log;
     CsaLogger logger(log);
     std::istringstream is("+7776FU\n%TORYO\n");
     std::ostringstream os;
 
-    CsaClient client(0, &white, state, logger, is, os);
+    CsaClient client(0, &white, logger, is, os);
     client.run();
     CPPUNIT_ASSERT_EQUAL(std::string("-3334FU\n"), os.str());
   }

@@ -10,6 +10,7 @@
 #include <boost/scoped_ptr.hpp>
 namespace osl
 {
+  class SimpleState;
   namespace game_playing
   {
     /**
@@ -21,15 +22,15 @@ namespace osl
       struct State;
       boost::scoped_ptr<State> stack;
     public:
-      GameState();
+      explicit GameState(const SimpleState& initial_state);
       ~GameState();
-  
+
       Sennichite pushMove(Move m);
       void popMove();
 
       const HashEffectState& state() const;
-      int ply() const;
-
+      int moves() const;
+      int ply() const { return moves() / 2 + 1; }
     };
   } // namespace game_playing
 } // namespace osl
