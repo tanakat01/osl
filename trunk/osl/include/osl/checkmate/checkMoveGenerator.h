@@ -3,8 +3,7 @@
 #ifndef _CHECKMOVEGENERATOR_H
 #define _CHECKMOVEGENERATOR_H
 
-#include "osl/player.h"
-#include "osl/move.h"
+#include "osl/state/numEffectState.h"
 #include <cstddef>
 
 /**
@@ -45,8 +44,7 @@ namespace osl
        * 防御側の move を生成し out に書き出す 
        * @return 生成した手の数
        */
-      template <class State>
-      static void generateEscape(const State& state, 
+      static void generateEscape(const NumEffectState& state, 
 				 CheckMoveList& out, 
 				 Move last_move=Move::INVALID());
       
@@ -55,8 +53,8 @@ namespace osl
        * last_move がないと，王手がかかっている状況で安全でない手を作ることがある
        * @return 生成した手の数
        */
-      template <class State>
-      static void generateAttack(const State& state, CheckMoveList& out,
+      static void generateAttack(const NumEffectState& state, 
+				 CheckMoveList& out,
 				 Move last_move=Move::INVALID());
     
     };

@@ -16,6 +16,8 @@
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
 
+#include "osl/state/hashEffectState.h"
+
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
@@ -34,7 +36,7 @@ template <class Searcher>
 class CheckmateSearcherTest 
 {
 public:
-  typedef typename Searcher::state_t state_t;
+  typedef HashEffectState state_t;
   typedef typename Searcher::table_t table_t;
   void testNoCheck();
   void testPawnCheckmate();
@@ -57,7 +59,7 @@ template <class Searcher>
 void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
 {
   {
-    SimpleState state=CsaString(
+    SimpleState sstate=CsaString(
       "P1 *  *  *  *  *  *  * -KE-OU\n"
       "P2 *  *  *  *  *  *  *  * +FU\n"
       "P3 *  *  *  *  *  *  * +TO-FU\n"
@@ -70,17 +72,18 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
       "P+00FU\n"
       "P-00AL\n"
       "-\n").getInitialState();
-    state_t hState(state);
+    state_t state(sstate);
     table_t table(BLACK);
     Searcher searcher(BLACK,table,total_node_limit);
     searcher.setVerbose(!isShortTest);
     const PathEncoding path(WHITE);
     const Move lastMove = Move(Position(1,2),PAWN,BLACK);;
-    ProofDisproof proofDisproof=searcher.hasEscapeMove(hState,path,1500,lastMove);
+    ProofDisproof proofDisproof
+      =searcher.hasEscapeMove(state,state.getHash(),path,1500,lastMove);
     CPPUNIT_ASSERT_EQUAL(ProofDisproof::PawnCheckmate(),proofDisproof); // bug id 1
   }
   {
-    SimpleState state=CsaString(
+    SimpleState sstate=CsaString(
       "P1 *  *  *  *  *  *  * -KE-OU\n"
       "P2 *  *  *  *  *  *  *  *  * \n"
       "P3 *  *  *  *  *  *  * +TO-FU\n"
@@ -93,14 +96,15 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
       "P+00FU\n"
       "P-00AL\n"
       "+\n").getInitialState();
-    state_t hState(state);
+    state_t state(sstate);
     table_t table(BLACK);
     const PathEncoding path(BLACK);
     Searcher searcher(BLACK,table,total_node_limit);
     searcher.setVerbose(!isShortTest);
     Move bestMove;
-    ProofDisproof pdp=searcher.hasCheckmateMove(hState,path,1500,bestMove);
-    const HashKey& key = hState.getHash();
+    ProofDisproof pdp
+      =searcher.hasCheckmateMove(state,state.getHash(),path,1500,bestMove);
+    const HashKey& key = state.getHash();
     const CheckHashRecord *record = table.find(key);
     CheckTableAnalyzer analyzer(table.getTwinTable());
     CPPUNIT_ASSERT(analyzer.proofOrDisproofTreeSize(record,key,path,false));
@@ -109,7 +113,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
 			 record->bestResultInSolved);
   }
   {
-    SimpleState state=CsaString(
+    SimpleState sstate=CsaString(
       "P1 *  *  *  *  *  *  * -KE * \n"
       "P2 *  *  *  *  *  *  * -OU * \n"
       "P3 *  *  *  *  *  *  * -FU-FU\n"
@@ -121,19 +125,20 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
       "P9 *  * +OU *  *  *  *  *  * \n"
       "P-00AL\n"
       "+\n").getInitialState();
-    state_t hState(state);
+    state_t state(sstate);
     table_t table(BLACK);
     CheckTableAnalyzer analyzer(table.getTwinTable());
     const PathEncoding path(BLACK);
     Searcher searcher(BLACK,table,total_node_limit);
     searcher.setVerbose(!isShortTest);
     Move checkMove=Move::INVALID();
-    ProofDisproof proofDisproof=searcher.hasCheckmateMove(hState,path,3000,checkMove);
+    ProofDisproof proofDisproof
+      =searcher.hasCheckmateMove(state,state.getHash(),path,3000,checkMove);
     if (! proofDisproof.isCheckmateSuccess())
     {
       std::cerr << proofDisproof << "\n";
       CheckTableAnalyzer analyzer(table.getTwinTable());
-      const CheckHashRecord *record = table.find(hState.getHash());
+      const CheckHashRecord *record = table.find(state.getHash());
       std::ofstream os("CheckmateSearcherTest.log");
       analyzer.showTree(record, os, 100, true, true);
     }
@@ -142,7 +147,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
     CPPUNIT_ASSERT_EQUAL(bestMove, checkMove);
   }
   {
-    SimpleState state=CsaString(
+    SimpleState sstate=CsaString(
       "P1 *  *  *  *  *  *  * -KE * \n"
       "P2 *  *  *  *  *  *  * -OU * \n"
       "P3 *  *  *  *  *  *  * +TO-FU\n"
@@ -155,18 +160,19 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
       "P+00FU\n"
       "P-00AL\n"
       "-\n").getInitialState();
-    state_t hState(state);
+    state_t state(sstate);
     table_t table(BLACK);
     CheckTableAnalyzer analyzer(table.getTwinTable());
     const PathEncoding path(WHITE);
     Searcher searcher(BLACK,table,total_node_limit);
     searcher.setVerbose(!isShortTest);
     Move lastMove=Move(Position(2,4),Position(2,3),PPAWN,PAWN,true,BLACK);
-    ProofDisproof pdp=searcher.hasEscapeMove(hState,path,1500,lastMove);
+    ProofDisproof pdp
+      =searcher.hasEscapeMove(state,state.getHash(),path,1500,lastMove);
     CPPUNIT_ASSERT(pdp.isCheckmateFail());
     if (pdp != ProofDisproof::PawnCheckmate())
     {
-      const HashKey& key = hState.getHash();
+      const HashKey& key = state.getHash();
       const CheckHashRecord *record = table.find(key);
       CPPUNIT_ASSERT(analyzer.proofOrDisproofTreeSize(record,key,path,true));
       const TwinEntry *loop = record->findLoop(path, table.getTwinTable());
@@ -176,7 +182,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
     }
   }
   {
-    SimpleState state=CsaString(
+    SimpleState sstate=CsaString(
       "P1 *  *  *  *  *  *  * -KE-OU\n"
       "P2 *  *  *  *  *  *  *  *  * \n"
       "P3 *  *  *  *  *  *  * +TO-FU\n"
@@ -189,15 +195,16 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
       "P+00FU\n"
       "P-00AL\n"
       "+\n").getInitialState();
-    state_t hState(state);
+    state_t state(sstate);
     const PathEncoding path(BLACK);
     table_t table(BLACK);
     CheckTableAnalyzer analyzer(table.getTwinTable());
     Searcher searcher(BLACK,table,total_node_limit);
     searcher.setVerbose(!isShortTest);
     Move checkMove=Move::INVALID();
-    ProofDisproof pdp=searcher.hasCheckmateMove(hState,path,1000,checkMove);
-    const HashKey& key = hState.getHash();
+    ProofDisproof pdp
+      =searcher.hasCheckmateMove(state,state.getHash(),path,1000,checkMove);
+    const HashKey& key = state.getHash();
     const CheckHashRecord *record = table.find(key);
     CPPUNIT_ASSERT(analyzer.proofOrDisproofTreeSize(record,key,path,false));
     CPPUNIT_ASSERT_EQUAL(ProofDisproof::PawnCheckmate(),
@@ -210,7 +217,7 @@ template <class Searcher>
 void CheckmateSearcherTest<Searcher>::testNoCheck()
 {
   {
-    SimpleState state=CsaString(
+    SimpleState sstate=CsaString(
 "P1 *  *  *  * -KI *  * -KE-KY\n"
 "P2 * -OU *  *  *  *  * -HI * \n"
 "P3 * -FU * -KI-FU-FU-GI * -FU\n"
@@ -230,20 +237,22 @@ void CheckmateSearcherTest<Searcher>::testNoCheck()
 "P-00KI\n"
 "P+00KY\n"
 "-\n").getInitialState();
-    state_t hState(state);
+    state_t state(sstate);
     table_t table(WHITE);
     CheckTableAnalyzer analyzer(table.getTwinTable());
     const PathEncoding path(WHITE);
     Searcher searcher(WHITE,table,total_node_limit);
     searcher.setVerbose(!isShortTest);
     Move checkMove=Move::INVALID();
-    ProofDisproof proofDisproof=searcher.hasCheckmateMove(hState,path,1000,checkMove);
+    ProofDisproof proofDisproof
+      =searcher.hasCheckmateMove(state,state.getHash(),path,1000,checkMove);
     CPPUNIT_ASSERT(proofDisproof.isUnknown());
-    proofDisproof=searcher.hasCheckmateMove(hState,path,100000,checkMove);
+    proofDisproof
+      =searcher.hasCheckmateMove(state,state.getHash(),path,100000,checkMove);
     CPPUNIT_ASSERT(! proofDisproof.isCheckmateSuccess());
   }
   {
-    SimpleState state=CsaString(
+    SimpleState sstate=CsaString(
 "P1-KY-KE * -KI *  *  * -KE-KY\n"
 "P2 * -OU-GI * -KI * -HI *  * \n"
 "P3 * -FU *  * -FU-GI-KA-FU-FU\n"
@@ -254,14 +263,16 @@ void CheckmateSearcherTest<Searcher>::testNoCheck()
 "P8 * +KA+OU * +KI+GI * +HI * \n"
 "P9+KY+KE * +KI *  *  * +KE+KY\n"
 "+\n").getInitialState();
-    state_t hState(state);
+    state_t state(sstate);
     const PathEncoding path(BLACK);
     table_t table(BLACK);
     CheckTableAnalyzer analyzer(table.getTwinTable());
     Searcher searcher(BLACK,table,total_node_limit);
     searcher.setVerbose(!isShortTest);
     Move checkMove=Move::INVALID();
-    CPPUNIT_ASSERT(searcher.hasCheckmateMove(hState,path,1000,checkMove).isCheckmateFail());
+    const ProofDisproof result
+      = searcher.hasCheckmateMove(state,state.getHash(),path,1000,checkMove);
+    CPPUNIT_ASSERT(result.isCheckmateFail());
   }
 }
 
@@ -271,7 +282,7 @@ void CheckmateSearcherTest<Searcher>::testNoCheck()
 template <class Searcher>
 void CheckmateSearcherTest<Searcher>::testLimit()
 {
-  SimpleState state0=CsaString(
+  SimpleState sstate0=CsaString(
 "P1-KY-KE * -KI *  *  * -KE-KY\n"
 "P2 * -OU-GI * -KI * -HI *  * \n"
 "P3 * -FU *  * -FU-GI-KA-FU-FU\n"
@@ -282,10 +293,10 @@ void CheckmateSearcherTest<Searcher>::testLimit()
 "P8 * +KA+OU * +KI+GI * +HI * \n"
 "P9+KY+KE * +KI *  *  * +KE+KY\n"
 "+\n").getInitialState();
-  state_t hState0(state0);
+  state_t state0(sstate0);
 
 
-  SimpleState state1=CsaString(
+  SimpleState sstate1=CsaString(
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -299,7 +310,7 @@ void CheckmateSearcherTest<Searcher>::testLimit()
 "P-00KI00KY00FU00FU\n"
 "P-00AL\n"
 "+\n").getInitialState();
-  state_t hState1(state1);
+  state_t state1(sstate1);
   const PathEncoding path(BLACK);
 
   table_t table(BLACK);
@@ -309,25 +320,29 @@ void CheckmateSearcherTest<Searcher>::testLimit()
   /* すぐに詰まないことがわかる局面を読む */
   {
     Move checkMove=Move::INVALID();
-    ProofDisproof proofDisproof=searcher.hasCheckmateMove(hState0,path,1000,checkMove);
+    ProofDisproof proofDisproof
+      =searcher.hasCheckmateMove(state0,state0.getHash(),path,1000,checkMove);
     CPPUNIT_ASSERT(proofDisproof.isCheckmateFail());
   }
   /* 詰みのチェックに時間がかかる局面を読む */
   {
     Move checkMove=Move::INVALID();
-    ProofDisproof proofDisproof=searcher.hasCheckmateMove(hState1,path,1000,checkMove);
+    ProofDisproof proofDisproof
+      =searcher.hasCheckmateMove(state1,state1.getHash(),path,1000,checkMove);
     CPPUNIT_ASSERT(proofDisproof.isUnknown());
   }
   /* すぐに詰まないことがわかる局面を読む */
   {
     Move checkMove=Move::INVALID();
-    ProofDisproof proofDisproof=searcher.hasCheckmateMove(hState0,path,1000,checkMove);
+    ProofDisproof proofDisproof
+      =searcher.hasCheckmateMove(state0,state0.getHash(),path,1000,checkMove);
     CPPUNIT_ASSERT(proofDisproof.isCheckmateFail());
   }
   /* 詰みのチェックに時間がかかる局面を読む */
   {
     Move checkMove=Move::INVALID();
-    ProofDisproof proofDisproof=searcher.hasCheckmateMove(hState1,path,1000,checkMove);
+    ProofDisproof proofDisproof
+      =searcher.hasCheckmateMove(state1,state1.getHash(),path,1000,checkMove);
     CPPUNIT_ASSERT(proofDisproof.isUnknown());
   }
 }
@@ -342,20 +357,22 @@ void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
 
   Record rec=CsaFile(fileName).getRecord();
   vector<osl::Move> moves=rec.getMoves();
-  SimpleState state=rec.getInitialState();
+  SimpleState sstate=rec.getInitialState();
 
-  state_t hState(state);
+  state_t state(sstate);
   ProofDisproof proofDisproof;
   Move checkMove=Move::INVALID();
-  const Player attacker = ((hState.getTurn()==BLACK) ^ isDefense) ? BLACK:WHITE;
+  const Player attacker = ((state.getTurn()==BLACK) ^ isDefense) ? BLACK:WHITE;
   table_t& table = (attacker == BLACK) ? tableBlack : tableWhite;
-  const PathEncoding path(hState.getTurn());
+  const PathEncoding path(state.getTurn());
   table.clear();
   Searcher searcher(attacker,table,total_node_limit);
   if (isDefense)
-    proofDisproof=searcher.hasEscapeMove(hState,path,100000,checkMove);
+    proofDisproof
+      =searcher.hasEscapeMove(state,state.getHash(),path,100000,checkMove);
   else
-    proofDisproof=searcher.hasCheckmateMove(hState,path,100000,checkMove);
+    proofDisproof
+      =searcher.hasCheckmateMove(state,state.getHash(),path,100000,checkMove);
 
   if (! isShortTest)
   {
@@ -378,10 +395,10 @@ void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
 	  std::cerr << "different solution in " << fileName << "\n";
 #if 0
 	std::cerr << "checkMove=" << checkMove << ",correct answer=" << moves[0] << std::endl;
-	std::cerr << state;
+	std::cerr << sstate;
 #endif
       }
-      const HashKey& key = hState.getHash();
+      const HashKey& key = state.getHash();
       const CheckHashRecord *record = table.find(key);
       const size_t proofSize = analyzer.proofTreeSize(record, key, path, ! isDefense);
       if (!isShortTest)
@@ -391,7 +408,7 @@ void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
     {
       CPPUNIT_ASSERT(proofDisproof.isCheckmateFail());
       CheckTableAnalyzer analyzer(table.getTwinTable());
-      const HashKey& key = hState.getHash();
+      const HashKey& key = state.getHash();
       const CheckHashRecord *record = table.find(key);
       const size_t proofSize = analyzer.proofOrDisproofTreeSize(record, key, path, isDefense);
       if (!isShortTest)

@@ -29,7 +29,7 @@ clear()
 }
 
 osl::RepetitionCounter::
-RepetitionCounter() : table(new Table())
+RepetitionCounter() : table(new Table()), hash_history(255)
 {
   clear();
 }
@@ -47,10 +47,19 @@ RepetitionCounter(const RepetitionCounter& c)
 
 osl::RepetitionCounter::
 RepetitionCounter(const HashEffectState& initial) 
-  : table(new Table())
+  : table(new Table()), hash_history(255)
 {
   clear();
   push(initial);
+}
+
+osl::RepetitionCounter::
+RepetitionCounter(const NumEffectState& initial)
+  : table(new Table()), hash_history(255)
+{
+  clear();
+  const HashKey key = HashKey::calcHash(initial);
+  push(key, initial);
 }
 
 osl::RepetitionCounter::
@@ -91,11 +100,17 @@ push(const HashKey& new_key, bool is_check)
 }
 
 void osl::RepetitionCounter::
-push(const HashEffectState& state)
+push(const HashKey& key, const NumEffectState& state)
 {
   const bool is_check
     = EffectUtil::isKingInCheck(state.getTurn(), state);
-  push(state.getHash(), is_check);
+  push(key, is_check);
+}
+
+void osl::RepetitionCounter::
+push(const HashEffectState& state)
+{
+  push(state.getHash(), state);
 }
 
 void osl::RepetitionCounter::

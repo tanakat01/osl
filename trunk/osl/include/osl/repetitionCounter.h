@@ -35,6 +35,7 @@ namespace osl
     RepetitionCounter();
     RepetitionCounter(const RepetitionCounter& c);
     explicit RepetitionCounter(const HashEffectState& initial);
+    RepetitionCounter(const NumEffectState& initial);
     ~RepetitionCounter();
 
   private:
@@ -48,6 +49,10 @@ namespace osl
      * 指した後の局面を記録
      */
     void push(const HashEffectState& state);
+    /**
+     * 指した後の局面を記録
+     */
+    void push(const HashKey& key, const NumEffectState& state);
     void pop();
     void clear();
     

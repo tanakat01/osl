@@ -4,6 +4,8 @@
 #define _ORACLEPROVER_H
 
 #include "osl/checkmate/proofOracle.h"
+#include "osl/state/numEffectState.h"
+#include "osl/hash/hashKey.h"
 #include "osl/player.h"
 #include "osl/pathEncoding.h"
 namespace osl
@@ -14,14 +16,15 @@ namespace osl
      * Simulationによる詰の確認.
      * 攻撃側は類似局面で詰める手のみを試す．
      */
-    template <class State, class Table>
+    template <class Table>
     class OracleProver
     {
     public:
-      typedef State state_t;
+      typedef NumEffectState state_t;
     private:
       Table& table;
-      State *state;
+      state_t *state;
+      HashKey key;
       PathEncoding path;
       Player attacker;
       int node_count;
@@ -35,7 +38,8 @@ namespace osl
        * @param best_move 詰む場合に詰ます手で上書きする
        */
       template <Player Attacker>
-      bool proofWin(State& state, const PathEncoding& path,
+      bool proofWin(state_t& state, const HashKey& key,
+		    const PathEncoding& path,
 		    ProofOracleAttack<Attacker> oracle, 
 		    Move& best_move);
       /** 
@@ -43,7 +47,8 @@ namespace osl
        * @param state に alt(Attacker) に対して王手がかかっていること
        */
       template <Player Attacker>
-      bool proofLose(State& state, const PathEncoding& path,
+      bool proofLose(state_t& state, const HashKey& key,
+		     const PathEncoding& path,
 		     ProofOracleDefense<Attacker> oracle,
 		     Move last_move=Move::INVALID());
 
@@ -56,10 +61,10 @@ namespace osl
       void defense(CheckHashRecord *record, ProofOracleDefense<P> oracle);
 
       // テスト兼template instantiation 用途
-      bool proofWin(State& state, const PathEncoding& path,
+      bool proofWin(state_t& state, const PathEncoding& path,
 		    const CheckHashRecord *oracle, Move& best_move);
-      bool proofLose(State& state, const PathEncoding& path,
-		     const CheckHashRecord *oracle, Move last_move);
+      bool proofLose(state_t& state, const PathEncoding& path,
+		     const CheckHashRecord *oracle, Move last_move=Move::INVALID());
     };
 
   } // namespace checkmate

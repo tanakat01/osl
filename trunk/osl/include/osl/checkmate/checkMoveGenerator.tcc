@@ -21,14 +21,12 @@
 // TODO: 専用の move_action を作って高速化する
 
 template <osl::Player P>
-template <class State>
 void osl::checkmate::
-CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
+CheckMoveGenerator<P>::generateAttack(const NumEffectState& state, CheckMoveList& out,
 				      Move lastMove)
 {
   using namespace move_classifier;
   check_assert(out.empty());
-  typedef typename State::effect_state_t effect_state_t;
   const Position targetKing
     = state.template getKingPosition<PlayerTraits<P>::opponent>();
   Piece attackerPiece;
@@ -41,14 +39,14 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
 #if 0
       // 速いと思われるがコードサイズは1割増える
       move_action::Store store(moves);
-      typedef move_action::CheckFilter<P,effect_state_t,move_action::Store> check_filter_t;
+      typedef move_action::CheckFilter<P,NumEffectState,move_action::Store> check_filter_t;
       check_filter_t checkFilter(state,store);
-      move_generator::Escape<P,effect_state_t,check_filter_t>::
+      move_generator::Escape<P,NumEffectState,check_filter_t>::
 	generateKingEscape(state, lastMove, checkFilter);
 #else
       MoveVector escape;
       move_action::Store store(escape);
-      move_generator::Escape<P,effect_state_t,move_action::Store>::
+      move_generator::Escape<P,NumEffectState,move_action::Store>::
 	generateKingEscape(state, lastMove, store);
       for (size_t i=0; i<escape.size(); ++i)
       {
@@ -60,10 +58,10 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
     else
     {
       move_action::Store store(moves);
-      typedef move_action::SafeFilter<P,effect_state_t,move_action::Store> safe_filter_t;
+      typedef move_action::SafeFilter<P,NumEffectState,move_action::Store> safe_filter_t;
       safe_filter_t safeFilter(state,store);
       move_generator::AddEffect<P,true>::generate
-	(static_cast<const effect_state_t&>(state),targetKing,safeFilter);
+	(state,targetKing,safeFilter);
     }
   }
   
@@ -95,7 +93,7 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
     if (capturePtype == PTYPE_EMPTY)
     { 
       const int defense = state.countEffect(alt(P),to);
-      int offense = state.hasEffectBy(P,to);
+      int offense = state.countEffect(P,to);
       if (from.isPieceStand())
 	--offense;
       if (defense > offense)
@@ -114,8 +112,8 @@ namespace osl
 {
   namespace checkmate
   {
-    template <class State>
-    Ptype getCheapestDrop(Player turn, const State& state)
+    template <class NumEffectState>
+    Ptype getCheapestDrop(Player turn, const NumEffectState& state)
     {
       if (state.hasPieceOnStand(turn, PAWN))
 	return PAWN;
@@ -133,8 +131,8 @@ namespace osl
 	return ROOK;
       return PTYPE_EMPTY;
     }
-    template <class State>
-    Ptype getSecondCheapestDrop(Player turn, const State& state,
+    template <class NumEffectState>
+    Ptype getSecondCheapestDrop(Player turn, const NumEffectState& state,
 				Ptype cheapest)
     {
       if (cheapest == PAWN)
@@ -158,16 +156,14 @@ namespace osl
 }
 
 template <osl::Player P>
-template <class State>
 void osl::checkmate::
-CheckMoveGenerator<P>::generateEscape(const State& state, CheckMoveList& out,
+CheckMoveGenerator<P>::generateEscape(const NumEffectState& state, CheckMoveList& out,
 				      Move lastMove)
 {
   MoveVector moves;
   {
-    typedef typename State::effect_state_t effect_state_t;
     move_action::Store store(moves);
-    move_generator::Escape<PlayerTraits<P>::opponent,effect_state_t,move_action::Store>::
+    move_generator::Escape<PlayerTraits<P>::opponent,NumEffectState,move_action::Store>::
       generateKingEscape(state, lastMove, store);
   }
   assert(out.empty());

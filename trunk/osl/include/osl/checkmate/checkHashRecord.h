@@ -490,17 +490,17 @@ namespace osl
     CheckMove::findLoop(const PathEncoding& path, const TwinTable& table) const
     {
       check_assert(record);
-      PathEncoding newPath = path;
-      newPath.pushMove(move);
-      return record->findLoop(newPath, table);
+      PathEncoding new_path = path;
+      new_path.pushMove(move);
+      return record->findLoop(new_path, table);
     }
     inline const TwinEntry*
     CheckMove::findLoopInList(const PathEncoding& path) const
     {
       check_assert(record);
-      PathEncoding newPath = path;
-      newPath.pushMove(move);
-      return record->findLoopInList(newPath);
+      PathEncoding new_path = path;
+      new_path.pushMove(move);
+      return record->findLoopInList(new_path);
     }
   } // namespace checkmate
 

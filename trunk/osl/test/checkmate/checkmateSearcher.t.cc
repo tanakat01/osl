@@ -13,7 +13,7 @@ template class CheckmateSearcherTest<CheckmateSearcher<state_t,SimpleCheckHashTa
  * 標準的な設定でのテスト
  */
 struct CheckmateSearcherTestStandard 
-  : public CheckmateSearcherTest<CheckmateSearcher<state_t,SimpleCheckHashTable> >,
+  : public CheckmateSearcherTest<CheckmateSearcher<SimpleCheckHashTable> >,
     public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(CheckmateSearcherTestStandard);

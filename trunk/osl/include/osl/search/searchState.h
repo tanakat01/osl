@@ -7,7 +7,8 @@
 #include "osl/search/recordStack.h"
 #include "osl/search/firstMoveThreatmate.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
-#include "osl/state/hashEffectState.h"
+#include "osl/state/numEffectState.h"
+#include "osl/hash/hashKey.h"
 #include "osl/container/moveStack.h"
 #include "osl/repetitionCounter.h"
 #include "osl/effect_util/neighboring8Direct.h"
@@ -63,11 +64,47 @@ namespace osl
       /**
        * ApplyMoveの前に行うこと
        */
-      void pushBeforeApply(Move move, SimpleHashRecord**record)
+      void pushBeforeApply(const HashKey& new_hash,
+			   Move move, SimpleHashRecord**record)
       {
 	move_history.push(move);
-	repetition_counter.push(current_state, move);
 	record_stack.push(record);
+      }
+      struct Updator
+      {
+	const HashKey& new_hash;
+	SearchStateCore *state;
+	Updator(const HashKey& h, SearchStateCore *s)
+	  : new_hash(h), state(s)
+	{
+	}
+	void update()
+	{
+	  state->updateRepetitionCounterAfterMove(new_hash);
+	}
+      };
+      template <class Function>
+      struct UpdateWrapper : public Updator
+      {
+	Function& function;
+	UpdateWrapper(const HashKey& h, SearchStateCore *s, Function& f)
+	  : Updator(h, s), function(f)
+	{
+	}
+	void operator()(Position to)
+	{
+	  update();
+	  function(to);
+	}
+      };
+      friend class Updator;
+      /**
+       * pushBeforeApply の後，ApplyMoveの中，Functionを呼ぶ前に呼ばれる
+       */
+      void updateRepetitionCounterAfterMove(const HashKey& new_hash)
+      {
+	assert(new_hash == current_state.getHash());
+	repetition_counter.push(new_hash, current_state);
       }
       /**
        * ApplyMoveの後に行うこと
@@ -83,12 +120,14 @@ namespace osl
        * まともなdoUndo
        */
       template <Player P, class Function>
-      void doUndoMoveOrPass(Move move, SimpleHashRecord **move_record, 
+      void doUndoMoveOrPass(const HashKey& new_hash,
+			    Move move, SimpleHashRecord **move_record, 
 			    Function& f)
       {
-	pushBeforeApply(move, move_record);
+	pushBeforeApply(new_hash, move, move_record);
+	UpdateWrapper<Function> wrapper(new_hash, this, f);
 	ApplyMoveWithPath<P>::doUndoMoveOrPass(current_state, current_path, 
-					       move, f);
+					       move, wrapper);
 	popAfterApply();
       }
       const Move lastMove(int i=1) const { return move_history.lastMove(i); }
@@ -98,6 +137,11 @@ namespace osl
       const checkmate_t& checkmateSearcher() const { return checkmate_searcher; }
       const RepetitionCounter& repetitionCounter() const { 
 	return repetition_counter;
+      }
+      const HashKey& currentHash() const
+      {
+	assert(current_state.getHash() == repetition_counter.history().top());
+	return repetition_counter.history().top();
       }
 
       /**

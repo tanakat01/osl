@@ -133,7 +133,7 @@ computeBestMoveOfPlayer(int limit)
     std::cerr << "threshold " << threshold << "\n";
 
   SimpleHashRecord *record_in_table
-    = base_t::table->allocate(memory_tester.state().getHash(), limit);
+    = base_t::table->allocate(memory_tester.currentHash(), limit);
   SimpleHashRecord *record = record_in_table;
   boost::scoped_ptr<SimpleHashRecord> record_if_not_allocated;
   if (! record_in_table)

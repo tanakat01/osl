@@ -89,7 +89,7 @@ int osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities
 searchWithMove(const SearchMove& search_move, Helper& helper)
 {
   const Move move = search_move.getMove();
-  const HashKey new_hash = state().getHash().newHashWithMove(move);
+  const HashKey new_hash = currentHash().newHashWithMove(move);
   if (! move.isPass())
   {
     assert(P == move.player());
@@ -117,7 +117,7 @@ searchWithMove(const SearchMove& search_move, Helper& helper)
   
   const eval_t old_eval = eval;
   ApplyMoveOfTurn::doMove(eval, state(), move);
-  doUndoMoveOrPass<P,Helper>(move, &search_move.record, helper);
+  doUndoMoveOrPass<P,Helper>(new_hash, move, &search_move.record, helper);
   eval = old_eval;
 
   // 打歩詰確認
@@ -216,7 +216,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   SimpleHashRecord *record = record_memorize;
   if (! record)
     record = record_memorize
-      = base_t::table->allocate(state().getHash(), curLimit());
+      = base_t::table->allocate(currentHash(), curLimit());
   if (! record)
   {
     record_if_unavailable.reset(new SimpleHashRecord());

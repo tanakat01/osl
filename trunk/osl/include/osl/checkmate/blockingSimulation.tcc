@@ -23,48 +23,49 @@ namespace osl
       bool *result;
       Prover *prover;
       state_t *state;
-      ProofOracleAttack<P> oracle;
+      const HashKey& key;
       const PathEncoding& path;
-      CallProver(bool *r, Prover *p, state_t *s, 
-		 ProofOracleAttack<P> o, const PathEncoding& pa)
-	: result(r), prover(p), state(s), oracle(o), path(pa)
+      ProofOracleAttack<P> oracle;
+      CallProver(bool *r, Prover *p, state_t *s, const HashKey& k,
+		 const PathEncoding& pa, ProofOracleAttack<P> o)
+	: result(r), prover(p), state(s), key(k), path(pa), oracle(o)
       {
       }
       void operator()(Position)
       {
-	Move checkMove; // 本当は不要 interface 増やす?
+	Move check_move; // 本当は不要 interface 増やす?
 	*result = (*prover).template proofWin<P>
-	  (*state, path, oracle, checkMove);
+	  (*state, key, path, oracle, check_move);
       }
     };
   } // namespace checkmate
 } // namespace osl
 
-template<osl::Player P>
-template<typename State,class Table>
+template <osl::Player P>
+template <class Table>
 inline
 bool osl::checkmate::BlockingSimulation<P>::
-proof(State& state, PathEncoding& path, Table& table, 
+proof(NumEffectState& state, const HashKey& new_key,
+      const PathEncoding& new_path, Table& table, 
       const CheckMove& target, const CheckHashRecord *guide,
       size_t& node_count)
 {
   assert(state.getTurn() == alt(P));
   ProofOracleAttack<P> oracle(guide);
   assert(oracle.isValid());
-  typedef OracleProver<State,Table> prover_t;
+  typedef OracleProver<Table> prover_t;
   prover_t prover(table);
   bool result;
-  CallProver<prover_t,P> helper(&result, &prover, &state, oracle, path);
-  ApplyMoveWithPath<PlayerTraits<P>::opponent>::doUndoMove
-    (state, path, target.move, helper);
+  CallProver<prover_t,P> helper(&result, &prover, &state, new_key, new_path, oracle);
+  ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(state, target.move, helper);
   node_count += prover.nodeCount();
   return result;
 }
 
-template<osl::Player P>
-template<typename State,class Table>
+template <osl::Player P>
+template <class Table>
 bool osl::checkmate::BlockingSimulation<P>::
-proof(State& state, PathEncoding& path,
+proof(NumEffectState& state, const HashKey& new_key, const PathEncoding& new_path,
       const CheckHashRecord *record, Table& table, const CheckMove& move,
       size_t& node_count)
 {
@@ -85,17 +86,20 @@ proof(State& state, PathEncoding& path,
   if (p == record->moves.end())
     return false;
   
-  const bool result = proof(state, path, table, move, p->record, node_count);
+  const bool result = proof(state, new_key, new_path, 
+			    table, move, p->record, node_count);
 #ifdef CHECKMATE_DEBUG
   proven.add(result);
 #endif
   return result;
 }
 
-template<osl::Player P>
-template<typename State,class Table>
+template <osl::Player P>
+template <class Table>
 void osl::checkmate::BlockingSimulation<P>::
-proofSibling(State& state, PathEncoding& path, CheckHashRecord *record, 
+proofSibling(NumEffectState& state, 
+	     const HashKey& key, const PathEncoding& path, 
+	     CheckHashRecord *record, 
 	     Table& table, const CheckMove& guide, size_t& node_count)
 {
 #ifdef CHECKMATE_DEBUG
@@ -109,13 +113,15 @@ proofSibling(State& state, PathEncoding& path, CheckHashRecord *record,
       continue;
     if (p->move.to() == to)
     {
+      const HashKey new_key = key.newHashWithMove(p->move);
+      const PathEncoding new_path(path, p->move);
       if (! p->record)
       {
-	CheckTableUtil::allocateNext
-	  (p->move, p->record, table, state.getHash(), path, record);
+	CheckTableUtil::allocate
+	  (p->move, p->record, table, new_key, new_path, record);
       }
       const bool result =
-	proof(state, path, table, *p, guide.record, node_count);
+	proof(state, new_key, new_path, table, *p, guide.record, node_count);
       if (result)
 	record->addToSolvedInDefense(*p, p->record->proofDisproof());
 #ifdef CHECKMATE_DEBUG

@@ -6,7 +6,7 @@
 
 typedef HashEffectState state_t;
 
-typedef CheckmateSearcher<state_t,DominanceTable> searcher_t;
+typedef CheckmateSearcher<DominanceTable> searcher_t;
 #ifdef __APPLE__
 template class CheckmateSearcherTest<searcher_t>;
 #endif
