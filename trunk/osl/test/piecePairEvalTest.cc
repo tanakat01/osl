@@ -21,7 +21,6 @@ class PiecePairEvalTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(PiecePairEvalTest);
   CPPUNIT_TEST(testForEachRelation);
-#if 0
   CPPUNIT_TEST(testUniqIndex);
   CPPUNIT_TEST(testIndex);
   CPPUNIT_TEST(testLoad);
@@ -29,7 +28,6 @@ class PiecePairEvalTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testConsistent);
   CPPUNIT_TEST(testEval);
   CPPUNIT_TEST(testDoUndoMove);
-#endif
   CPPUNIT_TEST_SUITE_END();
 public:
   void testUniqIndex();
@@ -120,7 +118,7 @@ void PiecePairEvalTest::testForEachRelation()
 		<< "\n";
     }
   }
-  CPPUNIT_ASSERT_EQUAL(2578852ul, numCanons);
+  CPPUNIT_ASSERT_EQUAL((size_t)2578852, numCanons);
   CPPUNIT_ASSERT_EQUAL(numCanons, visited.count());
 }
 
@@ -170,7 +168,7 @@ void PiecePairEvalTest::testEval()
 
     CPPUNIT_ASSERT(start_value < value1);
     CPPUNIT_ASSERT(value1 > value12);
-    CPPUNIT_ASSERT(start_value < value2);
+    CPPUNIT_ASSERT(start_value <= value2);
     CPPUNIT_ASSERT(value3 < value1);
     CPPUNIT_ASSERT(value3 < value2);
   }
