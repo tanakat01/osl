@@ -116,11 +116,29 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
       return bestMoveInTable->getMove();
   }
 
+  // 全てのカテゴリの手を集める
+  MoveLogProbSet moveSet;
+  while (true)
+  {
+    const category::CategoryEnv env(&state, limit, &history);
+    CategoryListUtil::gatherAllMoves<MoveGenerator>(env, moveSet);
+    if ((! moveSet.empty()) || (limit > 2000))
+      break;
+    limit += 100;
+  }
+#if 1
+  if (record)	// 分析用: 効率を追及する時にははずしても良い
+    record->moves = moveSet;
+#endif
+  if (moveSet.size() == 1)
+    return moveSet.begin()->getMove();
+
 #ifndef DONT_USE_CHECKMATE
   // 詰将棋を呼んでみる root では沢山呼んでも問題ない
   if (record)
   {
-    const int rootCheckMateMax = checkmate::limitToCheckCount(3800);
+    const int check_limit = (limit < 800) ? 1200 : 3800;
+    const int rootCheckMateMax = checkmate::limitToCheckCount(check_limit);
     int rootCheckMateLimit = rootCheckMateMax - record->checkMateNodes;
     if (rootCheckMateLimit >= 0)
     {
@@ -189,14 +207,6 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
     }
   }
 
-  // 全てのカテゴリの手を集める
-  MoveLogProbSet moveSet;
-  const category::CategoryEnv env(&state, limit, &history);
-  CategoryListUtil::gatherAllMoves<MoveGenerator>(env, moveSet);
-#if 1
-  if (record)	// 分析用: 効率を追及する時にははずしても良い
-    record->moves = moveSet;
-#endif
   // すべての手を試す
   MoveLogProbVector allMoves;
   for (MoveLogProbSet::const_iterator p=moveSet.begin(); p!=moveSet.end(); ++p)
