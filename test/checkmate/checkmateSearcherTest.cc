@@ -81,7 +81,7 @@ static void testNoCheck(){
     typename State::effect_state_t neState(state);
     State hState(neState);
     CheckHashTable table(WHITE);
-    CheckmateSearcher<WHITE,State> searcher(table);
+    CheckmateSearcher<State> searcher(WHITE,table);
     Move checkMove=MOVE_INVALID;
     ProofDisProof proofDisProof=searcher.hasCheckmateMove(hState,1000,checkMove);
     CPPUNIT_ASSERT(isUnknown(proofDisProof));
@@ -105,7 +105,7 @@ static void testNoCheck(){
     typename State::effect_state_t neState(state);
     State hState(neState);
     CheckHashTable table(BLACK);
-    CheckmateSearcher<BLACK,State> searcher(table);
+    CheckmateSearcher<State> searcher(BLACK,table);
     Move lastMove=newMove(newPosition(2,4),newPosition(2,3),PPAWN,PAWN,true,BLACK);
     ProofDisProof proofDisProof=searcher.hasCheckmateMove(hState,1500,lastMove);
     CPPUNIT_ASSERT_EQUAL(PawnCheckMate,proofDisProof);
@@ -127,7 +127,7 @@ static void testNoCheck(){
     typename State::effect_state_t efState(state);
     State hState(efState);
     CheckHashTable table(BLACK);
-    CheckmateSearcher<BLACK,State> searcher(table);
+    CheckmateSearcher<State> searcher(BLACK,table);
     Move checkMove=MOVE_INVALID;
     ProofDisProof proofDisProof=searcher.hasCheckmateMove(hState,2000,checkMove);
     CPPUNIT_ASSERT(isCheckmateSuccess(proofDisProof) ||
@@ -151,7 +151,7 @@ static void testNoCheck(){
     typename State::effect_state_t neState(state);
     State hState(neState);
     CheckHashTable table(BLACK);
-    CheckmateSearcher<BLACK,State> searcher(table);
+    CheckmateSearcher<State> searcher(BLACK,table);
     Move lastMove=newMove(newPosition(2,4),newPosition(2,3),PPAWN,PAWN,true,BLACK);
     ProofDisProof proofDisProof=searcher.hasEscapeMove(hState,1500,lastMove);
     CPPUNIT_ASSERT_EQUAL(PawnCheckMate,proofDisProof);
@@ -171,7 +171,7 @@ static void testNoCheck(){
     typename State::effect_state_t neState(state);
     State hState(neState);
     CheckHashTable table(BLACK);
-    CheckmateSearcher<BLACK,State> searcher(table);
+    CheckmateSearcher<State> searcher(BLACK,table);
     Move checkMove=MOVE_INVALID;
     CPPUNIT_ASSERT(isCheckmateFail(searcher.hasCheckmateMove(hState,1000,checkMove)));
   }
@@ -192,7 +192,7 @@ static void testNoCheck(){
     typename State::effect_state_t neState(state);
     State hState(neState);
     CheckHashTable table(BLACK);
-    CheckmateSearcher<BLACK,State> searcher(table);
+    CheckmateSearcher<State> searcher(BLACK,table);
     Move checkMove=MOVE_INVALID;
     ProofDisProof proofDisProof=searcher.hasCheckmateMove(hState,1000,checkMove);
     CPPUNIT_ASSERT(proofDisProof==PawnCheckMate);
@@ -247,7 +247,7 @@ void testLimit(){
   State hState1(neState1);
 
   CheckHashTable table(BLACK);
-  CheckmateSearcher<BLACK,State> searcher(table,100);
+  CheckmateSearcher<State> searcher(BLACK,table,100);
   /* すぐに詰まないことがわかる局面を読む */
   {
     Move checkMove=MOVE_INVALID;
@@ -295,7 +295,7 @@ static void testFile(const std::string& fileName){
   Move checkMove=MOVE_INVALID;
   if ((hState.getTurn()==BLACK) ^ isDefense) {
     CheckHashTable table(BLACK);
-    CheckmateSearcher<BLACK,State> searcher(table,CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT,false);
+    CheckmateSearcher<State> searcher(BLACK,table,CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT,false);
     if (isDefense)
       proofDisProof=searcher.hasEscapeMove(hState,100000,checkMove);
     else
@@ -303,7 +303,7 @@ static void testFile(const std::string& fileName){
   }
   else{
     CheckHashTable table(WHITE);
-    CheckmateSearcher<WHITE,State> searcher(table,CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT,false);
+    CheckmateSearcher<State> searcher(WHITE,table,CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT,false);
     if (isDefense)
       proofDisProof=searcher.hasEscapeMove(hState,100000,checkMove);
     else

@@ -15,8 +15,8 @@ namespace osl
     DualCheckMateSearcher<State>::DualCheckMateSearcher(size_t totalNodeCount,
 							bool verboseDestructor)
       : tableBlack(BLACK), tableWhite(WHITE),
-	checkmateBlack(tableBlack,totalNodeCount,verboseDestructor), 
-	checkmateWhite(tableWhite,totalNodeCount,verboseDestructor),
+	checkmateBlack(BLACK, tableBlack,totalNodeCount,verboseDestructor), 
+	checkmateWhite(WHITE, tableWhite,totalNodeCount,verboseDestructor),
 	blackOracles(BLACK), blackOraclesAfterAttack(BLACK),
 	whiteOracles(WHITE), whiteOraclesAfterAttack(WHITE),
 	proofByOracle(0), unknownByOracle(0),

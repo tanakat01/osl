@@ -29,25 +29,27 @@ namespace osl
      * @param State EffectStateで、かつHashStateである必要はあるが、EvalStateで
      * ある必要はない
      * @param Table SimpleCheckHashTable とか ArrayCheckHashTable など
-     * @param P 攻撃側プレイヤー
+     * @param P 攻撃側プレイヤー (プレイヤ専用)
      */
-    template<Player P,typename State,class Table=CheckHashTable>
+    template<typename State,class Table=CheckHashTable>
     class CheckmateSearcher{
       State *state;		// acquaintance, delete しないこと
       Table& table;
-      size_t nodeCount;
-      size_t totalNodeCount;
-      const size_t totalNodeLimit;
-      size_t searchNodeLimit;
-      bool verboseDestructor;
-      void clearNodeCount(){ totalNodeCount+=nodeCount; nodeCount=0; }
     public:
       /** 現在探索パスの
        * root からの距離. Child{Attack,Defense}Helper からアクセスできるように
        * とりあえずpublic にする．*/
       int distance;
+    private:
+      size_t nodeCount;
+      size_t totalNodeCount;
+      const size_t totalNodeLimit;
+      size_t searchNodeLimit;
+      bool verboseDestructor;
+      const Player attacker;
+      void clearNodeCount(){ totalNodeCount+=nodeCount; nodeCount=0; }
     public:
-      explicit CheckmateSearcher(Table& t,
+      explicit CheckmateSearcher(Player attacker, Table& t,
 				 size_t limit=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT,
 				 bool verboseDestructor=true);
       ~CheckmateSearcher();
@@ -61,8 +63,17 @@ namespace osl
        * Successの時はbestMoveにその手を
        * 当然 best の手となる．
        */
+      template <Player P>
       ProofDisProof hasCheckmateMove(State & state,size_t searchNodeLimit,
 				     Move& bestMove);
+      ProofDisProof hasCheckmateMove(State & state,size_t searchNodeLimit,
+				     Move& bestMove)
+      {
+	if (attacker == BLACK)
+	  return hasCheckmateMove<BLACK>(state, searchNodeLimit, bestMove);
+	else
+	  return hasCheckmateMove<WHITE>(state, searchNodeLimit, bestMove);
+      }
       /**
        * stateがPによって詰んでいる局面かを返す
        * 今のところ打ち歩詰めには対応していない
@@ -72,8 +83,17 @@ namespace osl
        * @param searchNodeLimit 探索するnode数の目安
        * @param lastMove 打ち歩詰めの判定に必要
        */
+      template <Player P>
       ProofDisProof hasEscapeMove(State & state,size_t searchNodeLimit,
 				  Move lastMove);
+      ProofDisProof hasEscapeMove(State & state,size_t searchNodeLimit,
+				  Move lastMove)
+      {
+	if (attacker == BLACK)
+	  return hasEscapeMove<BLACK>(state, searchNodeLimit, lastMove);
+	else
+	  return hasEscapeMove<WHITE>(state, searchNodeLimit, lastMove);
+      }
       /**
        * attack側
        * @param record そのノードの CheckHashRecord のデータ
@@ -83,6 +103,7 @@ namespace osl
        *   ProofDisProof は record->proofDisProof に格納されて帰る
        * @param parent 親ノードのポインタ。合流チェック用。
        */
+      template <Player P>
       void attack(unsigned int proofLimit, unsigned int disProofLimit, 
 		  CheckHashRecord *parent, CheckHashRecord *& record);
       /**
@@ -93,6 +114,7 @@ namespace osl
        *   0 で渡すと attack の中で新たにレコードを作った場合そのポインタが帰る
        *   ProofDisProof は record->proofDisProof に格納されて帰る
        */
+      template <Player P>
       void defense(unsigned int proofLimit, unsigned int disProofLimit,
 		   CheckHashRecord *parent, CheckHashRecord *& record);
 
@@ -102,6 +124,7 @@ namespace osl
        * @param record 呼び出し時は0, 呼び出し後は確保したデータへのポインタ
        * @return true ならlimit over
        */
+      template <Player P>
       bool setUpAttackNode(unsigned int proofLimit, unsigned int disProofLimit, 
 		       CheckHashRecord *parent, CheckHashRecord *& record);
       /**
@@ -109,12 +132,14 @@ namespace osl
        * @param record 呼び出し時は0, 呼び出し後は確保したデータへのポインタ
        * @return true ならlimit over
        */
+      template <Player P>
       bool setUpDefenseNode(unsigned int proofLimit, unsigned int disProofLimit, 
 			CheckHashRecord *parent, CheckHashRecord *& record);
 
       /** 攻撃側の move を生成し out に書き出す 
        * @return 生成した手の数
        */
+      template<Player P>
       inline size_t generateAttackMoves(Position opKingPosition, 
 					CheckMoveList& out,
 					CheckMoveList& noPromotionOut) const;
