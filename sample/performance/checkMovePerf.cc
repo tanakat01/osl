@@ -7,10 +7,12 @@
 #include "osl/evalHashEffectState.h"
 
 #include "osl/generateAddEffectMoves.h"
+#include "osl/generateAddEffectMoves.tcc"
 #include "osl/generateAddEffectMovesWithoutEffect.h"
 #include "osl/generateEscapeMoves.h"
 #include "osl/generateEscapeMoves.tcc"
 #include "osl/generateCaptureMoves.tcc"
+#include "osl/generateOpenMoves.tcc"
 #include "osl/generateAllMoves.tcc"
 #include "osl/applyMove.h"
 #include "osl/storeMoveAction.h"
@@ -75,9 +77,7 @@ void nextMoves(State& state,int level)
     if (state.hasEffectBy(P,opKingPosition)) // 王手をかけたら自玉が取られ
       return; // 不詰み
 #else
-    const Position opKingPosition
-      =state.template getKingPosition<PlayerTraits<P>::opponent>();
-    assert(!state.hasEffectBy(P,opKingPosition));
+    assert(!state.hasEffectBy(P,state.template getKingPosition<PlayerTraits<P>::opponent>()));
 #endif
 
     Piece myKing=state.template getKingPiece<P>();
