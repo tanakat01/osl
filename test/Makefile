@@ -19,9 +19,10 @@ ifeq ($(CXX),icc)
 ifdef DEBUG
 PROF = -w1 -O0  -DDEBUG
 else
-PROF = -w1 -O3 -wp_ipo -ipo_obj -unroll8 -DNDEBUG # -prof_use
+PROF = -w1 -O3 -ipo_c -ipo_obj -unroll8 -DNDEBUG # -prof_use
 endif
 L_FLAGS +=  -L/opt/intel/compiler70/ia32/lib
+INCLUDES += -I /usr/local/include
 else
 ifdef DEBUG
 PROF = -Wall -Wno-non-template-friend -O0 -g -DDEBUG
