@@ -73,6 +73,8 @@ std::ostream& osl::checkmate::CheckMateRecorder::stream()
 void osl::checkmate::CheckMateRecorder::dumpStack()
 {
   std::cerr << checkStack;
+  if (! checkStack.empty())
+    checkStack[checkStack.size()-1].record->dump(std::cerr, 3);
 }
 
 void osl::checkmate::CheckMateRecorder::

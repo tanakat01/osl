@@ -93,7 +93,10 @@ namespace osl
       }
       unsigned int add(unsigned int a, unsigned int b)
       {
-	return (useMaxInsteadOfSum) ? std::max(a,b) : a+b;
+	const unsigned int result = (useMaxInsteadOfSum) ? std::max(a,b) : a+b;
+	assert(result >= a);
+	assert(result >= b);
+	return result;
       }
     private:
       void propagateCheckMateRecursive();
