@@ -53,7 +53,7 @@ namespace osl
 	assert(result % 2 == 0);
 	return result;
       }
-      Progress16 progress16() const { return current_progress.progress16(); }
+      const Progress16 progress16() const { return current_progress.progress16(); }
       int value() const
       {
 	return composeValue(opening_eval.value(), endgame_eval.value(), 

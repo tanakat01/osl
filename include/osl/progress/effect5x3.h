@@ -45,10 +45,20 @@ namespace osl
       /**
        * 0-15 の値を返す
        */
-      static Progress16 progress16(int progress)
+      static const Progress16 progress16(int progress)
       {
 	assert(progress >= 0);
 	const int rank = progress / 8; // 適当
+	return Progress16(std::min(rank, 15));
+      }
+      /**
+       * 0-15 の値を返す.
+       * プレイヤ個人毎
+       */
+      static const Progress16 progress16each(int progress)
+      {
+	assert(progress >= 0);
+	const int rank = progress / 4; // progress16で使う値の半分
 	return Progress16(std::min(rank, 15));
       }
     private:
@@ -59,11 +69,14 @@ namespace osl
 	progresses[playerToIndex(BLACK)]=makeProgress(BLACK, state);
 	progresses[playerToIndex(WHITE)]=makeProgress(WHITE, state);
       }
-      int blackProgress() const { return progresses[playerToIndex(BLACK)]; }
-      int whiteProgress() const { return progresses[playerToIndex(WHITE)]; }
-      Progress16 progress16() const
+      int progress(Player p) const { return progresses[playerToIndex(p)]; }
+      const Progress16 progress16() const
       {
 	return progress16(progresses[0] + progresses[1]);
+      }
+      const Progress16 progress16(Player p) const
+      {
+	return progress16each(progress(p));
       }
       // 必要なもの
       void doSimpleMove(const NumEffectState& state,

@@ -39,10 +39,10 @@ void consistencyTest()
       ApplyMoveOfTurn::doMove(progress, state, m);
       ApplyMoveOfTurn::doMove(state, m);
       const Progress new_progress(state);
-      CPPUNIT_ASSERT_EQUAL(new_progress.blackProgress(), 
-			   progress.blackProgress());
-      CPPUNIT_ASSERT_EQUAL(new_progress.whiteProgress(), 
-			   progress.whiteProgress());
+      CPPUNIT_ASSERT_EQUAL(new_progress.progress(BLACK), 
+			   progress.progress(BLACK));
+      CPPUNIT_ASSERT_EQUAL(new_progress.progress(WHITE), 
+			   progress.progress(WHITE));
       CPPUNIT_ASSERT(new_progress.progress16().isValid());
       CPPUNIT_ASSERT(progress.progress16().isValid());
     }

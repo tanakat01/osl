@@ -5,6 +5,7 @@
 #include "osl/search/simpleHashTable.h"
 #include "osl/eval/ppair/piecePairPieceEval.h"
 #include "osl/eval/progressEval.h"
+#include "osl/eval/eachPlayerProgressEval.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/category/standardMoveGenerator.h"
 
@@ -17,6 +18,8 @@ namespace osl
     template class MTDF<eval::PiecePairPieceEval,StandardMoveGenerator,
 			SimpleHashTable,CountRecorder,RealizationProbability>;
     template class MTDF<eval::ProgressEval,StandardMoveGenerator,
+			SimpleHashTable,CountRecorder,RealizationProbability>;
+    template class MTDF<eval::EachPlayerProgressEval,StandardMoveGenerator,
 			SimpleHashTable,CountRecorder,RealizationProbability>;
 
   }

@@ -6,6 +6,7 @@
 #include "osl/search/simpleHashTable.h"
 #include "osl/eval/ppair/piecePairPieceEval.h"
 #include "osl/eval/progressEval.h"
+#include "osl/eval/eachPlayerProgressEval.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/category/standardMoveGenerator.h"
 
@@ -85,6 +86,33 @@ ProgressMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int second
   mtdf_t searcher(gs.state(), checker, *table_ptr, *recorder_ptr);
   return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
 }
+
+/* ------------------------------------------------------------------------- */
+
+osl::game_playing::
+EachPlayerProgressMtdfPlayer::EachPlayerProgressMtdfPlayer()
+{
+}
+
+osl::game_playing::
+EachPlayerProgressMtdfPlayer::~EachPlayerProgressMtdfPlayer()
+{
+}
+
+
+const osl::Move osl::game_playing::
+EachPlayerProgressMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
+{
+  typedef MTDF<eval::EachPlayerProgressEval,StandardMoveGenerator,
+    SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
+
+  setUpTable(gs, 0);
+
+  DualCheckmateSearcher<> checker(total_checkmate_limit);
+  mtdf_t searcher(gs.state(), checker, *table_ptr, *recorder_ptr);
+  return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
+}
+
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
