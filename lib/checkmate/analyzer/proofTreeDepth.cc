@@ -2,10 +2,9 @@
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/stl/hash_map.h"
 #include "osl/pointerHash.h"
-#include <iostream>
 
 /**
- * 深さを記憶するテーブル
+ * 深さを記憶するテーブル.
  * -1 は探索中
  */
 struct osl::checkmate::analyzer::ProofTreeDepth::Table
@@ -58,7 +57,9 @@ ProofTreeDepth::orNode(const CheckHashRecord *record) const
       return (*table)[record];
     }
   }
-  assert(l.empty());
+  if (! l.empty())
+    return -1;			// ループ迷いこみ
+
   (*table)[record] = 0;
   return 0;	// or node で指手がなくて詰 => 逃げてない
 }
