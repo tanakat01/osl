@@ -9,126 +9,109 @@
 #include "osl/evalTraits.h"
 #include <cassert>
 
+#ifdef PIECE_PAIR_EXTRA_DEBUG
+#  define piece_pair_assert(x) assert(x)
+#else
+#  define piece_pair_assert(x)
+#endif
+
 // 一部の定義は .tcc にある
 
 namespace osl
 {
   /**
-   * [Position*(Player*Ptype)] ^2
-   *
-   * TODO:
-   * - PtypeO を使って書き直す
-   * - 格納形式を signed char にして読込を速くする
+   * [Position*(Player*Ptype==PtypeO)] ^2
    */
   class PiecePairEvalTable
   {
   public:
     static const unsigned int maxPositionIndex = 82;
-    static const unsigned int maxPlayerPtypeIndex = (PTYPE_MAX-1)*2;
-    static const unsigned int maxPieceIndex = maxPositionIndex*maxPlayerPtypeIndex;
+    static const unsigned int maxPtypeOIndex = PTYPEO_MAX - PTYPEO_MIN + 1;
+    static const unsigned int maxPieceIndex = maxPositionIndex*maxPtypeOIndex;
     static const unsigned int maxPairIndex = maxPieceIndex*maxPieceIndex;
   private:
-    /** const object に対して，データの変更は不可，読み込みは許可するために
+    /** 
+     * const object に対して，データの変更は不可，読み込みは許可するために
      * mutable にする．
      */
-    mutable int values[maxPairIndex];
+    mutable signed char values[maxPairIndex];
   public:
     PiecePairEvalTable();
     ~PiecePairEvalTable();
 
-    /** 読み込むときに log スケーリングする 
+    /**
+     * 既に log を取られたデータを扱う
      * @return successful load
-     * @param sameOwnerPairBonus 同じ所有者の駒同士の関係に 
-     *   BLACK なら +, WHITE なら - する (駒台以外)
-     * @param sameOwnerPairBonusOffBoard 同駒台
-     * @param differentOwnerAdjustment 異なる所有者の駒同士の関係に 
-     *   元の値が正なら +, 負なら - する (駒台以外)
-     * @param differentOwnerAdjustmentOffBoard 同駒台
      */
-    bool loadFromTextFile(const char *filename, 
-			  int sameOwnerPairBonus=0, 
-			  int sameOwnerPairBonusOffBoard=0, 
-			  int differentOwnerAdjustment=0,
-			  int differentOwnerAdjustmentOffBoard=0) const;
-    void writeInTextFile(const char *filename) const;
+    bool loadFromBinaryFile(const char *filename) const;
+    void writeInBinaryFile(const char *filename) const;
     
     static unsigned int indexOf(unsigned int i1, unsigned int i2)
     {
       return i1*maxPieceIndex + i2;
     }
+  private:
+    /** 本当はconst にしたいけど初期化が手間なので後回し */
+    static signed char positionToIndex[POSITION_SIZE];
+  public:
     static unsigned int positionIndexOf(Position pos)
     {
-      int positionIndex = 0;
-      if (pos)
-      {
-	const int x = getX(pos);
-	const int y = getY(pos); // 1..9
-	positionIndex = ((x-1)*9+y); // 1..81
-      }
+      const int positionIndex = positionToIndex[pos];
+      assert(positionToIndex >= 0);
       return positionIndex;
     }
-    static unsigned int playerPtypeIndexOf(Player player, Ptype ptype)
+    static unsigned int ptypeOIndexOf(PtypeO ptypeo)
     {
-      // newPtypeO(player,ptype) + 15 を使うと良いかもとも思ったが
-      // テーブルがちょっと大きくなる
-      const int playerBias = (player == BLACK) ? 0 : (PTYPE_MAX-1);
-      return ptype-2 + playerBias;
+      return ptypeo - PTYPEO_MIN;
     }
-    static unsigned int indexOf(Player player, Position pos, Ptype ptype)
+    static unsigned int indexOf(Position pos, PtypeO ptypeo)
     {
-      const int result = positionIndexOf(pos)+maxPositionIndex*playerPtypeIndexOf(player, ptype);
+      const int result = ptypeOIndexOf(ptypeo)
+	+ maxPtypeOIndex*positionIndexOf(pos);
       return result;
     }
     static unsigned int indexOf(Piece piece)
     {
-      const Position pos = getPosition(piece);
-      const Player owner = getOwner(piece);
-      return indexOf(owner, pos, getPtype(piece));
+      return indexOf(getPosition(piece), getPtypeO(piece));
     }
     static unsigned int indexOf(Piece p1, Piece p2)
     {
       return indexOf(indexOf(p1), indexOf(p2));
     }
-    int& valueOf(unsigned int i1, unsigned int i2)
+    signed char& valueOf(unsigned int i1, unsigned int i2)
     {
       const unsigned int index = indexOf(i1,i2);
-#ifdef PIECE_PAIR_EXTRA_DEBUG
-      assert((0 <= index) && (index < maxPairIndex));
-#endif
+      piece_pair_assert((0 <= index) && (index < maxPairIndex));
       return values[index];
     }
-    int& valueOf(Piece p1, Piece p2)
+    signed char& valueOf(Piece p1, Piece p2)
     {
       const unsigned int index = indexOf(p1,p2);
-#ifdef PIECE_PAIR_EXTRA_DEBUG
-      assert((0 <= index) && (index < maxPairIndex));
-#endif
+      piece_pair_assert((0 <= index) && (index < maxPairIndex));
       return values[index];
     }
     int valueOf(unsigned int i1, unsigned int i2) const
     {
       const unsigned int index = indexOf(i1,i2);
-#ifdef PIECE_PAIR_EXTRA_DEBUG
-      assert((0 <= index) && (index < maxPairIndex));
-#endif
+      piece_pair_assert((0 <= index) && (index < maxPairIndex));
       return values[index];
     }
     int valueOf(Piece p1, Piece p2) const
     {
       const unsigned int index = indexOf(p1,p2);
-#ifdef PIECE_PAIR_EXTRA_DEBUG
-      assert((0 <= index) && (index < maxPairIndex));
-#endif
+      piece_pair_assert((0 <= index) && (index < maxPairIndex));
       return values[index];
     }
 
     /**
      * Note: SimpleState 依存
-     * SimpleState は id が onboard にないと，getPieceOf(id) が無効なので workaround
+     * 以前は SimpleState は id が onboard にないと，getPieceOf(id) が無効だったが
+     * 今は常に使えるようになった。
      */
     template <class State>
     static unsigned int getIndexOfPieceNum(State& s, int id)
     {
+#ifdef STATE_REQUIRE_OFFBOARD_CHECKING
       const PieceMask& blackPieces = s.getOffBoardMask(BLACK);
       if (blackPieces.isSet(id))
 	return indexOf(BLACK, OFFBOARD, numTable.getPtype(id));
@@ -136,7 +119,7 @@ namespace osl
       const PieceMask& whitePieces = s.getOffBoardMask(WHITE);
       if (whitePieces.isSet(id))
 	return indexOf(WHITE, OFFBOARD, numTable.getPtype(id));
-
+#endif
       return indexOf(s.getPieceOf(id));
     }
   };
@@ -154,7 +137,13 @@ namespace osl
   public:
     template<class State>
     PiecePairEval(State const& state);
-    int getVal() const{ /* assert(isEvalValueConsistent(val)); */ return val; }
+
+    /** roundup は 2^n であること */
+    static const int roundup = 64;
+    int getVal() const
+    { 
+      return val & (~(roundup-1)); 
+    }
     /**
      * SOMA 相当のコードを書くと重いだろうか
      */
@@ -219,15 +208,11 @@ namespace osl
     }
     
     /** この時 state は move する前
-     *
-     * newPtype は もっと綺麗に求められないだろうか
      */
     template<class State> 
     void doSimpleMove(State const& state,Position from, Position to, int promoteMask){
-#ifdef PIECE_PAIR_EXTRA_DEBUG
-      assert(state.getPieceAt(from) != PIECE_EMPTY);
-      assert(state.getPieceAt(to) == PIECE_EMPTY);
-#endif
+      piece_pair_assert(state.getPieceAt(from) != PIECE_EMPTY);
+      piece_pair_assert(state.getPieceAt(to) == PIECE_EMPTY);
       val += diffAfterSimpleMove(state, from, to, promoteMask);
     }
     template<class State> 
@@ -235,11 +220,9 @@ namespace osl
 				   Position from, Position to, int promoteMask)
     {
       const Piece oldPiece=state.getPieceAt(from);
-      const Piece newPiece=promoteWithMask(oldPiece,promoteMask); // pos が不正確
-      const Player player = getOwner(oldPiece);
-      const Ptype newPtype = getPtype(newPiece);
+      const PtypeO newPtypeO = promoteWithMask(getPtypeO(oldPiece), promoteMask);
       const unsigned int indexOld = PiecePairEvalTable::indexOf(oldPiece);
-      const unsigned int indexNew = PiecePairEvalTable::indexOf(player, to, newPtype);
+      const unsigned int indexNew = PiecePairEvalTable::indexOf(to, newPtypeO);
       return adjustPairs(state, indexOld, indexNew);
     }
     /** この時 state は undo する前 
@@ -247,83 +230,71 @@ namespace osl
      */
     template<class State> 
     void undoSimpleMove(State const& state,Position from, Position to, int promoteMask){
-#ifdef PIECE_PAIR_EXTRA_DEBUG
-      assert(state.getPieceAt(to) != PIECE_EMPTY);
-      assert(state.getPieceAt(from) == PIECE_EMPTY);
-#endif
+      piece_pair_assert(state.getPieceAt(to) != PIECE_EMPTY);
+      piece_pair_assert(state.getPieceAt(from) == PIECE_EMPTY);
       const Piece oldPiece=state.getPieceAt(to);
-      const Piece newPiece=unpromoteWithMask(oldPiece,promoteMask); // pos が不正確
-      const Player player = getOwner(oldPiece);
-      const Ptype newPtype = getPtype(newPiece);
+      const PtypeO newPtypeO = unpromoteWithMask(getPtypeO(oldPiece),promoteMask);
       const unsigned int indexOld = PiecePairEvalTable::indexOf(oldPiece);
-      const unsigned int indexNew = PiecePairEvalTable::indexOf(player, from, newPtype);
+      const unsigned int indexNew = PiecePairEvalTable::indexOf(from, newPtypeO);
       val += adjustPairs(state, indexOld, indexNew);
     }
     template<class State> 
     void doPutMove(State const& state,Position to,Ptype ptype){
-#ifdef PIECE_PAIR_EXTRA_DEBUG
-      assert(state.getPieceAt(to) == PIECE_EMPTY);
-#endif
-      val += diffAfterPutMove(state, to, ptype);
+      piece_pair_assert(state.getPieceAt(to) == PIECE_EMPTY);
+      const Player player = state.getTurn();
+      val += diffAfterPutMove(state, to, newPtypeO(player, ptype));
     }
     template<class State> 
-    static int diffAfterPutMove(State const& state,Position to,Ptype ptype)
+    static int diffAfterPutMove(State const& state,Position to,PtypeO ptypeo)
     {
-      const Player player = state.getTurn();
-      const unsigned int indexOld = PiecePairEvalTable::indexOf(player, OFFBOARD, ptype);
-      const unsigned int indexNew = PiecePairEvalTable::indexOf(player, to, ptype);
+      const unsigned int indexOld = PiecePairEvalTable::indexOf(OFFBOARD, ptypeo);
+      const unsigned int indexNew = PiecePairEvalTable::indexOf(to, ptypeo);
       return adjustPairs(state, indexOld, indexNew);
     }
     template<class State> 
     void undoPutMove(State const& state,Position to,Ptype ptype){
-#ifdef PIECE_PAIR_EXTRA_DEBUG
-      assert(state.getPieceAt(to) != PIECE_EMPTY);
-#endif
+      piece_pair_assert(state.getPieceAt(to) != PIECE_EMPTY);
       const Player player = state.getTurn();
       const unsigned int indexOld = PiecePairEvalTable::indexOf(state.getPieceAt(to));
-      const unsigned int indexNew = PiecePairEvalTable::indexOf(player, OFFBOARD, ptype);
+      const unsigned int indexNew = PiecePairEvalTable::indexOf(OFFBOARD, newPtypeO(player, ptype));
       val += adjustPairs(state, indexOld, indexNew);
     }
     template<class State> 
     void doCaptureMove(State const& state,Position from, Position to, Piece victim,int promoteMask){
-#ifdef PIECE_PAIR_EXTRA_DEBUG
-      assert(state.getPieceAt(from) != PIECE_EMPTY);
-      assert(state.getPieceAt(to) != PIECE_EMPTY);
-#endif
-      val += diffAfterCaptureMove(state, from, to, victim, promoteMask);
+      piece_pair_assert(state.getPieceAt(from) != PIECE_EMPTY);
+      piece_pair_assert(state.getPieceAt(to) != PIECE_EMPTY);
+      val += diffAfterCaptureMove(state, from, to, getPtypeO(victim), promoteMask);
     }
     template<class State> 
     static int diffAfterCaptureMove(State const& state,
 				    Position from, Position to, 
-				    Piece victim,int promoteMask)
+				    PtypeO victim,int promoteMask)
     {
       const Piece oldPiece=state.getPieceAt(from);
-      const Piece newPiece=promoteWithMask(oldPiece,promoteMask); // pos が不正確
-      const Player player = getOwner(oldPiece);
-      const Ptype newPtype = getPtype(newPiece);
+      const PtypeO newPtypeO = promoteWithMask(getPtypeO(oldPiece), promoteMask);
       const unsigned int indexOld = PiecePairEvalTable::indexOf(oldPiece);
-      const unsigned int indexNew = PiecePairEvalTable::indexOf(player, to, newPtype);
+      const unsigned int indexNew = PiecePairEvalTable::indexOf(to, newPtypeO);
 
-      const unsigned int indexVictim = PiecePairEvalTable::indexOf(victim);
+      const unsigned int indexVictim = PiecePairEvalTable::indexOf(to, victim);
       const unsigned int indexCaptured = 
-	PiecePairEvalTable::indexOf(player, OFFBOARD, unpromote(getPtype(victim)));
+	PiecePairEvalTable::indexOf(OFFBOARD, captured(victim));
       return adjustPairs(state, indexOld, indexVictim, indexNew, indexCaptured);
     }
     template<class State> 
     void undoCaptureMove(State const& state,Position from, Position to, Ptype capturePtype,int promoteMask){
-#ifdef PIECE_PAIR_EXTRA_DEBUG
-      assert(state.getPieceAt(to) != PIECE_EMPTY);
-      assert(state.getPieceAt(from) == PIECE_EMPTY);
-#endif
-      const Piece oldPiece=state.getPieceAt(to);
-      const Piece newPiece=unpromoteWithMask(oldPiece,promoteMask); // pos が不正確
-      const Player player = getOwner(oldPiece);
-      const Ptype newPtype = getPtype(newPiece);
-      const unsigned int indexOld = PiecePairEvalTable::indexOf(oldPiece);
-      const unsigned int indexNew = PiecePairEvalTable::indexOf(player, from, newPtype);
+      piece_pair_assert(state.getPieceAt(to) != PIECE_EMPTY);
+      piece_pair_assert(state.getPieceAt(from) == PIECE_EMPTY);
 
-      const unsigned int indexDiscarded = PiecePairEvalTable::indexOf(player, OFFBOARD, unpromote(capturePtype));
-      const unsigned int indexRevived = PiecePairEvalTable::indexOf(alt(player), to, capturePtype);
+      const Piece oldPiece=state.getPieceAt(to);
+      const Player player = getOwner(oldPiece);
+      const PtypeO newPtypeo = unpromoteWithMask(getPtypeO(oldPiece),promoteMask);
+      const unsigned int indexOld = PiecePairEvalTable::indexOf(oldPiece);
+      const unsigned int indexNew = PiecePairEvalTable::indexOf(from, newPtypeo);
+
+      const unsigned int indexDiscarded = 
+	PiecePairEvalTable::indexOf(OFFBOARD, newPtypeO(player, unpromote(capturePtype)));
+      const unsigned int indexRevived = 
+	PiecePairEvalTable::indexOf(to, newPtypeO(alt(player), capturePtype));
       val += adjustPairs(state, indexOld, indexDiscarded, indexNew, indexRevived);
     }
     template <class State>
@@ -332,14 +303,14 @@ namespace osl
       const Position from=getFrom(move);
       const Position to=getTo(move);
       if (from==OFFBOARD)
-	return diffAfterPutMove(state, to,getPtype(move));
+	return diffAfterPutMove(state, to,getPtypeO(move));
 
       const Ptype ptypeCaptured=getCapturePtype(move);
       if (ptypeCaptured != PTYPE_EMPTY)
 	return diffAfterCaptureMove(state, from, to,
-			     newPiece(alt(getPlayer(move)),
-				      ptypeCaptured, 0, to), // 駒番号はいい加減，後日interfaceを直す
-			     getPromoteMask(move));
+				    newPtypeO(alt(getPlayer(move)),
+					      ptypeCaptured),
+				    getPromoteMask(move));
 
       return diffAfterSimpleMove(state, from,to,getPromoteMask(move));
     }

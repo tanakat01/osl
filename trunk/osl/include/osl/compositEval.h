@@ -22,9 +22,7 @@ namespace osl
 #endif
     static int composeValue(int val, int valPair)
     {
-      /** roundup は 2^n であること */
-      const int roundup = 64;
-      return (val*pieceBias + valPair) & (~(roundup-1));
+      return val*pieceBias + valPair;
     }
 
     int getVal() const{ return composeValue(ev.getVal(), pairEv.getVal()); }

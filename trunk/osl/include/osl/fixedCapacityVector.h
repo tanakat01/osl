@@ -49,11 +49,11 @@ namespace osl
     const_iterator begin() const { return &elements[0]; }
     const_iterator end()   const { return &elements[index]; }
 
-    bool isMember(const T& e, const_iterator first, const_iterator last)
+    bool isMember(const T& e, const_iterator first, const_iterator last) const
     {
       return std::find(first, last, e) != last;
     }
-    bool isMember(const T& e)
+    bool isMember(const T& e) const
     {
       return isMember(e, begin(), end());
     }
