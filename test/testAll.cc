@@ -11,9 +11,9 @@
 #include "evalTest.h"
 #include "mtdfTest.h"
 #include "rpMoveGenTest.h"
-#include "doAllMovesTest.h"
-#include "doAddEffectMovesTest.h"
-#include "doEscapeMovesTest.h"
+#include "generateAllMovesTest.h"
+#include "generateAddEffectMovesTest.h"
+#include "generateEscapeMovesTest.h"
 #include <cppunit/TextTestRunner.h>
 
 bool isShortTest=true;
@@ -27,14 +27,14 @@ int main(int ac,char **ag){
   runner.addTest( recordTest::suite());
   runner.addTest( csaTest::suite());
   runner.addTest( directionTest::suite());
-  runner.addTest( doAllMovesTest::suite());
-  runner.addTest( doAddEffectMovesTest::suite());
+  runner.addTest( generateAllMovesTest::suite());
+  runner.addTest( generateAddEffectMovesTest::suite());
   runner.addTest( effectTest::suite());
   runner.addTest( hashTest::suite());
   runner.addTest( evalTest::suite());
   runner.addTest( mtdfTest::suite());
   runner.addTest( rpMoveGenTest::suite());
-  runner.addTest( doEscapeMovesTest::suite());
+  runner.addTest( generateEscapeMovesTest::suite());
   runner.run();
   return 0;
 }

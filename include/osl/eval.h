@@ -223,7 +223,7 @@ namespace osl{
      * - 駒が味方の駒を飛び越える手も考える
      */
     template<class State,Player P>
-    int getValWithMove(State& state,Move move) const;
+    int computeValWithMove(State& state,Move move) const;
 
     void addVal(int d) { val+=d; }
     // 駒の増減はなし
@@ -286,7 +286,7 @@ namespace osl{
     val=ret;
   }
   template<class State,Player P>
-  int PieceEval::getValWithMove(State& state,Move move) const{
+  int PieceEval::computeValWithMove(State& state,Move move) const{
     Position to=getTo(move);
     if(!state.hasEffectBy(alt(P),to)){
       return getVal()+diffWithMove(move);
@@ -464,8 +464,8 @@ namespace osl{
     }
 
     template<Player P>
-    int getValWithMove(Move move) {
-      return ev.template getValWithMove<EvalState<State,EvalT>,P>(*this,move);
+    int computeValWithMove(Move move) {
+      return ev.template computeValWithMove<EvalState<State,EvalT>,P>(*this,move);
     }
   };
 

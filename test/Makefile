@@ -41,7 +41,7 @@ CXXFLAGS =  $(PROF) $(INCLUDES)
 
 all : testAll
 
-OBJS = testAll.o doAllMovesTest.o boardTest.o ptypeTest.o playerTest.o pieceTest.o doAddEffectMovesTest.o stateTest.o recordTest.o csaTest.o directionTest.o effectTest.o rpMoveGenTest.o hashTest.o evalTest.o mtdfTest.o doEscapeMovesTest.o
+OBJS = testAll.o generateAllMovesTest.o boardTest.o ptypeTest.o playerTest.o pieceTest.o generateAddEffectMovesTest.o stateTest.o recordTest.o csaTest.o directionTest.o effectTest.o rpMoveGenTest.o hashTest.o evalTest.o mtdfTest.o generateEscapeMovesTest.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
