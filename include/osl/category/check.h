@@ -9,6 +9,7 @@
 #include "osl/move_generator/addEffect.h"
 #include "osl/move_action/store.h"
 #include "osl/effect_util/effectUtil.h"
+#include "osl/effect_util/additionalEffect.h"
 
 namespace osl
 {
@@ -33,6 +34,36 @@ namespace osl
       }
     };
 
+    struct EnoughEffectCheck : public FixedProbabilityCategory
+    {
+      static FixedValueTable probTable; // 200
+      static const char *getName() { return "EnoughEffectCheck"; }
+      static size_t getIndex(const CategoryEnv&, Move)
+      {
+	return 0;
+      }
+      static std::pair<bool,size_t>
+      getIndexIf(const CategoryEnv& e, Move m, int /*piece_value*/)
+      {
+	if (!isInCategory(e, m))
+	  return std::make_pair(false, 0u);
+	return std::make_pair(true, getIndex(e,m));
+      }
+      static bool isInCategory(const CategoryEnv& e, Move m)
+      {
+	Player P = e.state->getTurn();
+	if (EffectUtil::isKingInCheck(alt(P), *e.state))
+	{
+	  const int defense = e.state->countEffect(alt(P),m.to());
+	  const int offense = e.state->countEffect(P,m.to());
+
+	  return ((defense < offense)
+		  || (defense == offense
+		      && AdditionalEffect::hasEffect(*e.state, m.to(), P)));
+	}
+	return false;
+      }
+    };
   } // namespace category
 } // namespace osl
 
