@@ -7,7 +7,7 @@
  CXX      = g++
 # CXX = icc
 #
-# DEBUG = true
+ DEBUG = true
 
 
 INCLUDES = -I$(OSL_ADD_INCLUDE_DIR)
@@ -38,45 +38,23 @@ CXXFLAGS =  $(PROF) $(INCLUDES)
 
 all : libosl.a
 
-O_FILES = ptype.o player.o board.o piece.o state.o record.o csa.o move.o direction.o makeAllMoves.o doAllMoves.o doAddEffectMoves.o effect.o effectPass.o numBitmapEffect.o rotBitmapEffect.o xmmEffect.o hash.o
+OBJS = ptype.o player.o board.o piece.o state.o record.o csa.o move.o direction.o makeAllMoves.o doAllMoves.o doAddEffectMoves.o effect.o effectPass.o numBitmapEffect.o rotBitmapEffect.o xmmEffect.o hash.o
 
-ptype.o : $(OSL_INCLUDE_DIR)/ptype.h
+SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
-direction.o : $(OSL_INCLUDE_DIR)/direction.h
+# by kaneko@graco.c.u-tokyo.ac.jp
+# 2002/12/11
 
-player.o : $(OSL_INCLUDE_DIR)/player.h
+.deps/%.d: %.cc
+	mkdir .deps > /dev/null 2>&1; \
+	set -e; $(CXX) -MM $(CXXFLAGS) $< \
+		| sed 's/\($$*\)\.o[ :]*/\1.o $(subst /,\/,$@) : /g' > $@; \
+		  [ -s $@ ] || rm -f $@
 
-board.o : $(OSL_INCLUDE_DIR)/board.h
+-include $(patsubst %.cc,.deps/%.d,$(SRCS))
 
-piece.o : $(OSL_INCLUDE_DIR)/piece.h
-
-state.o : $(OSL_INCLUDE_DIR)/board.h $(OSL_INCLUDE_DIR)/ptype.h $(OSL_INCLUDE_DIR)/piece.h $(OSL_INCLUDE_DIR)/state.h
-
-record.o : $(OSL_INCLUDE_DIR)/record.h $(OSL_INCLUDE_DIR)/move.h $(OSL_INCLUDE_DIR)/state.h $(OSL_INCLUDE_DIR)/player.h 
-
-makeAllMoves.o : $(OSL_INCLUDE_DIR)/makeAllMoves.h $(OSL_INCLUDE_DIR)/state.h
-
-doAllMoves.o : $(OSL_INCLUDE_DIR)/doAllMoves.h $(OSL_INCLUDE_DIR)/state.h
-
-doAddEffectMoves.o : $(OSL_INCLUDE_DIR)/doAddEffectMoves.h $(OSL_INCLUDE_DIR)/state.h
-
-effect.o : $(OSL_INCLUDE_DIR)/effect.h $(OSL_INCLUDE_DIR)/rotEagerEffect.h
-
-numBitmapEffect.o : $(OSL_INCLUDE_DIR)/effect.h $(OSL_INCLUDE_DIR)/effectPass.h $(OSL_INCLUDE_DIR)/numBitmapEffect.h
-
-rotBitmapEffect.o : $(OSL_INCLUDE_DIR)/effect.h $(OSL_INCLUDE_DIR)/effectPass.h $(OSL_INCLUDE_DIR)/rotBitmapEffect.h
-
-xmmEffect.o : $(OSL_INCLUDE_DIR)/effect.h $(OSL_INCLUDE_DIR)/effectPass.h $(OSL_INCLUDE_DIR)/xmmEffect.h
-
-effectPass.o : $(OSL_INCLUDE_DIR)/effectPass.h
-
-
-csa.o : $(OSL_INCLUDE_DIR)/csa.h $(OSL_INCLUDE_DIR)/record.h
-
-hash.o : $(OSL_INCLUDE_DIR)/hash.h 
-
-libosl.a : $(O_FILES)
-	$(ARC) libosl.a $(O_FILES)
+libosl.a : $(OBJS)
+	$(ARC) libosl.a $(OBJS) $(SRCS)
 	-$(RANLIB) libosl.a
 
 
@@ -84,3 +62,4 @@ clean:
 	rm -f core *.o $(PROGNAME) nohup.out
 distclean: clean 
 	rm -f *~
+

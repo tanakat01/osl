@@ -135,6 +135,7 @@ void effectTest::testMove(){
 static int dummy(const BitSimpleState& state){
   // only for break point
   RotEager<BitSimpleState> r(state);
+  std::cout << r << std::endl;
   return 0;
 }
 
@@ -216,7 +217,6 @@ static void testFile(const std::string& fileName){
 }
 
 void effectTest::testCsaFiles(){
-#if 0
   std::ifstream ifs("./kifdat/FILES");
   while(!ifs.eof()){
     std::string fileName;
@@ -224,7 +224,6 @@ void effectTest::testCsaFiles(){
     if(fileName == "") break;
     testFile("./kifdat/" + fileName);
   }
-#endif
 }
 
 template<class State>
@@ -311,6 +310,7 @@ static void testFileSpeed(const std::string& fileName){
 }
 
 void effectTest::testSpeed(){
+#if 0
   std::ifstream ifs("./kifdat/FILES");
   while(!ifs.eof()){
     std::string fileName;
@@ -318,4 +318,5 @@ void effectTest::testSpeed(){
     if(fileName == "") break;
     testFileSpeed("./kifdat/" + fileName);
   }
+#endif
 }
