@@ -19,9 +19,7 @@ namespace osl
      */
     struct TakeBack : public StandardProbabilityCategory
     {
-      static size_t minProb() { return 0; }
-      // static int fixedProb() { return 158; }
-      static const PieceValueTable probTable;
+      static PieceValueTable probTable;
       static const char *getName() { return "TakeBack"; }
       static bool isEffective(const CategoryEnv& env)
       {

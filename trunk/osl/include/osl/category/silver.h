@@ -5,6 +5,8 @@
 
 #include "osl/category/categoryTraits.h"
 #include "osl/category/categoryEnv.h"
+#include "osl/moveVector.h"
+#include "osl/moveStack.h"
 namespace osl
 {
   namespace category
@@ -14,7 +16,7 @@ namespace osl
      */
     struct StabInTheBack : public FixedProbabilityCategory
     {
-      static int fixedProb() { return 274; } // 0.149371
+      static FixedValueTable probTable; // { return 274; } // 0.149371
       static const char *getName() { return "StabInTheBack"; }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
@@ -43,7 +45,7 @@ namespace osl
      */
     struct SilverHeadOfKnight : public FixedProbabilityCategory
     {
-      static int fixedProb() { return 808; } 
+      static FixedValueTable probTable; 
       static const char *getName() { return "SilverHeadOfKnight"; }
 
       static bool isInCategory(const CategoryEnv& env, Move move)
@@ -65,7 +67,7 @@ namespace osl
      */
     struct SilverHeadOfLastKnight : public FixedProbabilityCategory
     {
-      static int fixedProb() { return 389; } 
+      static FixedValueTable probTable;
       static const char *getName() { return "SilverHeadOfKnight!"; }
 
       static bool isEffective(const CategoryEnv& env)

@@ -62,15 +62,6 @@ namespace osl
 	return getIndexIf(env, m, pieceValue, Int2Type<Category::probType>());
       }
     private:
-      static int getProbOfIndex(int i, Int2Type<true>) // FIXED
-      {
-	assert(i == 0);
-	return Category::fixedProb();
-      }
-      static int getProbOfIndex(int i, Int2Type<false>) // TABLE, STANDARD_TABLE
-      {
-	return Category::probTable[i];
-      }
       static std::pair<bool,int>
       getProbIf(const CategoryEnv& env, Move m, int pieceValue,
 		Int2Type<false>) // FIXED, STANDARD_TABLE, TABLE
@@ -79,8 +70,7 @@ namespace osl
 	  getIndexIf(env, m, pieceValue);
 	if (r.first)
 	  return std::make_pair
-	    (true,getProbOfIndex
-	     (r.second, Int2Type<Category::probType==FIXED>()));
+	    (true, Category::probTable[r.second]);
 	return std::make_pair(false,0);
       }
       static std::pair<bool,int> 
@@ -139,12 +129,12 @@ namespace osl
       static void generate(const CategoryEnv& env, MoveLogProbVector& out,
 			   Int2Type<FIXED>)
       {
-	assert(env.limit >= Category::fixedProb());
+	assert(env.limit >= Category::probTable[0]);
 	MoveVector moves;
 	Category::generate(env, moves);
 	for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
 	{
-	  out.push_back(*p, Category::fixedProb());
+	  out.push_back(*p, Category::probTable[0]);
 	}
 	// no need to sort here
       }
@@ -195,12 +185,12 @@ namespace osl
 				    MoveLogProbVector& out, int *indices,
 				    Int2Type<FIXED>)
       {
-	assert(env.limit >= Category::fixedProb());
+	assert(env.limit >= Category::probTable[0]);
 	MoveVector moves;
 	Category::generate(env, moves);
 	for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
 	{
-	  out.push_back(*p, Category::fixedProb());
+	  out.push_back(*p, Category::probTable[0]);
 	  *indices++ = 0;
 	}
 	// no need to sort here

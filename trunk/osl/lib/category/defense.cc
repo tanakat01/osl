@@ -3,10 +3,15 @@
 #include "osl/category/defense.h"
 #include "osl/pieceEval.h"
 
-// const osl::category::PieceValueTable& osl::category::AddSupport::probTable
-// (osl::category::Escape::probTable);
-const osl::category::PieceValueTable& osl::category::AddEffectToLastEffect::probTable
-(osl::category::EscapeCommon::probTable);
+namespace osl
+{
+  namespace category
+  {
+DEF_CATEGORY_TABLE(FixedValueTable, AddSupport);
+DEF_CATEGORY_TABLE(FixedValueTable, AntiPromotion);
+DEF_CATEGORY_TABLE(PieceValueTable, AddEffectToLastEffect);
+  }
+}
 
 struct osl::category::AddSupport::Test
 {

@@ -17,9 +17,7 @@ namespace osl
      */
     struct AddSupport : public FixedProbabilityCategory
     {
-      static const int fixedProb() { return 850; }
-      // static const PieceValueTable& probTable;
-      // static const int minProb() { return 292; }
+      static FixedValueTable probTable; // 850;
       static const char *getName() { return "AddSupport"; }
       struct Test;
       static bool isInCategory(const CategoryEnv& env, Move move);
@@ -35,8 +33,7 @@ namespace osl
      */
     struct AddEffectToLastEffect : public StandardProbabilityCategory
     {
-      static const PieceValueTable& probTable;
-      static const int minProb() { return EscapeCommon::minProb(); }
+      static PieceValueTable probTable;
       static const char *getName() { return "AddEffectToLastEffect"; }
       struct CheckEffect;
       static bool isInCategory(const CategoryEnv& env, Move move);
@@ -47,7 +44,7 @@ namespace osl
      */
     struct AntiPromotion : public FixedProbabilityCategory
     {
-      static const int fixedProb() { return 650; }
+      static FixedValueTable probTable; // 650; 
       static const char *getName() { return "AntiPromotion"; }
       struct Test;
       static bool isInCategory(const CategoryEnv& env, Move move);

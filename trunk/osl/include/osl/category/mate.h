@@ -24,10 +24,7 @@ namespace osl
      */
     struct DirectAttackToKing8 : public StandardProbabilityCategory
     {
-      // DirectAttackToPtypeAroundKing8 が 660-900 だったので適当に
-      // static int fixedProb() { return 700; }
-      static const PieceValueTable& probTable;
-      static const int minProb() { return 0; }
+      static PieceValueTable probTable;
       static const char *getName() { return "DirectAttackToKing8"; }
     public:
       static bool isInCategory(const CategoryEnv& env, Move move)
@@ -49,13 +46,10 @@ namespace osl
 
     /**
      * と金のおそはや など
-     * promote のテーブルを借りてみる
      */
     struct SlowApproach : public StandardProbabilityCategory
     {
-      static const PieceValueTable& probTable;
-      static const int minProb() { return 296; }
-      // static int fixedProb() { return 900; } // いくつか分からないが PtypePosition に任せると 2000 になるので
+      static PieceValueTable probTable;
       static const char *getName() { return "SlowApproach"; }
 
       static bool isInCategory(const CategoryEnv& env, Move move)

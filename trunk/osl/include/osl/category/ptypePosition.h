@@ -11,10 +11,13 @@ namespace osl
 {
   namespace category
   {
-    struct PtypePositionTable
+    struct PtypePositionTable : public ProbTable<32*256*256>
     {
-      static const size_t indexMax = 32*256*256;
-      static const CArray<short,indexMax> prob;
+      typedef ProbTable<32*256*256> base_t;
+      PtypePositionTable(const char *h, const char *n)
+	: base_t(h,n)
+      {
+      }
       static int getIndex(Move move)
       {
 	PtypeO ptypeO=getPtypeO(move);
@@ -24,7 +27,6 @@ namespace osl
 	  +static_cast<int>(from)*256+static_cast<int>(to);
 	return index;
       }
-      int operator[](int index) const { return prob[index]; }
     };
 
     /**
@@ -32,12 +34,11 @@ namespace osl
      */
     struct PtypePosition : public TableProbabilityCategory
     {
-      static const PtypePositionTable probTable;
+      static PtypePositionTable probTable;
       static const char *getName() { return "PtypePosition"; }
       static int minProb() 
       {
-	// 本当は 0 とか 100 とか 134 とかあるけどとりあえず
-	return 250;
+	return 0;
       }
       static size_t getIndex(const CategoryEnv&, Move m)
       {
@@ -48,7 +49,6 @@ namespace osl
       {
 	return std::make_pair(true, getIndex(e,m));
       }
-      static int indexMax() { return PtypePositionTable::indexMax; }
       static bool isInCategory(const CategoryEnv&, Move) 
       {
 	return true;

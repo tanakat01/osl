@@ -17,7 +17,7 @@ namespace osl
      */
     struct JoiningPawns : public FixedProbabilityCategory
     {
-      static int fixedProb() { return 263; } //0.161904
+      static FixedValueTable probTable; // { return 263; } //0.161904
       static const char *getName() { return "JoiningPawns"; }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
@@ -51,7 +51,7 @@ namespace osl
      */
     struct DropAfterOpposingPawn : public FixedProbabilityCategory
     {
-      static int fixedProb() { return 385; } // 0.0692099
+      static FixedValueTable probTable; // { return 385; } // 0.0692099
       static const char *getName() { return "DropAfterOpposingPawn"; }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
@@ -93,7 +93,7 @@ namespace osl
      */
     struct ImmediateAntiPawnPromotion : public FixedProbabilityCategory
     {
-      static int fixedProb() { return 350; } // Å¬Åö
+      static FixedValueTable probTable;
       static const char *getName() { return "AntiPawnPromotion!"; }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
