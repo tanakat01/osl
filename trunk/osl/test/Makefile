@@ -68,7 +68,7 @@ MOVE_ORDER_OBJS = promotion.t.o cheapPtype.t.o captureSort.t.o \
 	captureEstimation.t.o
 EFFECT_UTIL_OBJS = pin.t.o additionalEffect.t.o unblockableCheck.t.o \
 	effectUtil.t.o
-SEARCH_OBJS = mtdf.t.o problems.o simpleHashRecord.t.o \
+SEARCH_OBJS = mtdf.t.o problems.o simpleHashRecord.t.o fixedEval.t.o \
 	searchRecorder.t.o simpleHashTable.t.o searchMoveSorter.t.o \
 	mtdfSimpleHashTable.t.o mtdfIterativeDeepening.t.o \
 	mtdfRpID.t.o mtdfdebug.o progressMtdfRpID.t.o threatmateState.t.o \

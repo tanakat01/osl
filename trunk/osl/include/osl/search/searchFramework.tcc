@@ -239,7 +239,7 @@ searchAllMoves(SimpleHashRecord *& record,
   const Player Opponent = PlayerTraits<P>::opponent;
   // 自分の番で相手の王に利きがある => 直前の相手の手が非合法手 => 勝ち
   if (EffectUtil::isKingInCheck(Opponent,state)) {
-    max_val = base_t::winByCheckmate(P);
+    max_val = base_t::minusInfty(alt(P));
     return max_val;
   }
 
@@ -466,8 +466,6 @@ checkmate_done:
     {
       assert(best_move.validMove());
       assert((! base_t::isWinValue(alt(P),max_val)));
-      if (base_t::isWinValue(alt(P),max_val))
-	goto move_generation_failure;
       goto register_table;
     }
   }
@@ -511,8 +509,14 @@ register_table:
 
   if (record)
   {
-    // 詰将棋以外の負けの手は，手生成失敗かもしれないが，再探索に期待
-    if (! base_t::isWinValue(alt(P),max_val))
+    if (base_t::isWinValue(alt(P),max_val))
+    {
+      // 詰将棋以外でalt(P)の勝 => この局面が必死
+      // 手生成失敗かもしれないが，再探索に期待
+      max_val = brinkmatePenalty(P, curLimit());
+      std::cerr << "brinkmate by alt(P)" << max_val << "\n" << state;
+    }
+    else
     {
       killer_moves.setMove(curDepth(), best_move.moveLogProb(),
 			   Probabilities_t::killerMove);
@@ -523,11 +527,19 @@ register_table:
 move_generation_failure:
   // 手を生成できなかった
   // limit が 100 未満だった場合と，以上だったが move generator が limit 以下の手を生成できなかった場合ここに来る
-  typedef QuiescenceSearch<HashEffectState,eval_t,checkmate_t> qsearcher_t;
-  qsearcher_t qs(path, state, *base_t::table, &checkmate_searcher);
-  max_val = qs.template search<P>
-    (policy.window(), eval, history.lastMove());
-
+  if (record && record->threatmate.maybeThreatmate())
+  {
+    // 詰めろがかかっているのに手生成失敗 -> 必死と同じ扱い
+    max_val = brinkmatePenalty(P, curLimit());
+    std::cerr << "brinkmate by alt(P)" << max_val << "\n" << state;
+  }
+  else
+  {
+    typedef QuiescenceSearch<HashEffectState,eval_t,checkmate_t> qsearcher_t;
+    qsearcher_t qs(path, state, *base_t::table, &checkmate_searcher);
+    max_val = qs.template search<P>
+      (policy.window(), eval, history.lastMove());
+  }
   base_t::recorder.recordTerminal(max_val, curLimit());
   if (record)
   {
