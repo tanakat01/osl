@@ -23,9 +23,6 @@ namespace osl
    * - 分類しかできないカテゴリも Classify と組み合わせることで使用可能となる
    *   Classify は，全ての手を生成した後で分類しながら確率をつける
    *     
-   * カテゴリの作り方
-   * - 種類により必要なinterfaceは異なる
-   * 
    * カテゴリの使い方
    * - CategoryUtil
    *   FIXED/STANDARD/SPECIAL の種類によるinterface の違いを吸収する．
@@ -40,6 +37,19 @@ namespace osl
    * - Immediate と付くクラスは 直前の指手に対する何か。
    *   長くなるので，名前を表す文字列に ! をつけて Immediate でないバージョンと
    *   区別することがある
+   * 
+   * カテゴリの作り方
+   * - 名前を決める getName() を実装する
+   * - 確率の種類(FIXED, ...)を決めて，データファイルを作る
+   * - 機能を決める
+   * -- 分類させる場合は， isInCategory() を実装する
+   * -- 生成させる場合は， generate() を実装する
+   * - GPS将棋で使う場合は，StandardMoveGenerator の適当な場所に組み込む
+   *
+   * カテゴリ集の作り方
+   * - 各カテゴリを CategoryList でつなげる．先頭から順に使われる
+   * - 分類しかできないものは，Classify の中にいれること．
+   * - サンプル: StandardMoveGenerator, FWMoveGen
    * 
    * コンパイル時間の削減:
    * 探索関係のコードはそれだけで，コンパイルに時間がかかるので
