@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* dotAnalyzerAll.cc
  */
 #include "osl/search/analyzer/dotAnalyzerAll.h"

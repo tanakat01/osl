@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* pieceCost.cc
  */
 #include "osl/checkmate/pieceCost.h"

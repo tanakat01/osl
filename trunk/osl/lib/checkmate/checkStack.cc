@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* checkStack.cc
  */
 #include "osl/checkmate/checkStack.h"

@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_generator/allMoves.tcc"
 

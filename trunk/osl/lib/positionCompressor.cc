@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* positionCompressor.cc
  */
 #include "osl/positionCompressor.h"

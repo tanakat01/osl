@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* oraclePoolLastMove.cc
  */
 #include "osl/checkmate/oraclePoolLastMove.h"

@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* TwoDimensionalStatistics.cc
  */
 #include "osl/stat/twoDimensionalStatistics.h"

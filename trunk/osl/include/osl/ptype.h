@@ -678,7 +678,9 @@ namespace osl
     template<Ptype T> void initPtype();
   public:
     PtypeTable();
+  private:
     void init();
+  public:
     unsigned int getShortMoveMask(Player p,PtypeO ptypeo,Direction dir) const
     {
       return shortMoveMask[playerToIndex(p)][static_cast<int>(dir)] &

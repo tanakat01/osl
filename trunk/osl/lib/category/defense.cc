@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* defense.cc
  */
 #include "osl/category/defense.h"

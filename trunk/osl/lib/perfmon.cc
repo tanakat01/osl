@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* perfmon.cc
  */
 #include "osl/perfmon.h"

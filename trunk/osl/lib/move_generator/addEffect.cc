@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 #include "osl/move_generator/addEffect.h"
 #include "osl/move_generator/addEffect.tcc"
 #include "osl/move_action/store.h"

@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* effectKing24.cc
  */
 #include "osl/checkmate/h_estimator/effectKing24.h"

@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 #include "osl/utility/additionalEffect.h"
 #include "osl/pieceVector.h"
 #include "osl/effectUtil.h"

@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* validMove.cc
  */
 #include "osl/search/validMove.h"

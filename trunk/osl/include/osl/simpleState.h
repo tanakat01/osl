@@ -73,7 +73,6 @@ namespace osl
     explicit SimpleState(Handicap h);
     // public継承させるには，virtual destructorを定義する．
     virtual ~SimpleState();
-    
     /** 盤面が空の状態に初期化 */
     void init();
     /** ハンディに応じた初期状態に初期化 */

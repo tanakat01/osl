@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* checkMove.cc
  */
 #include "osl/checkmate/checkMove.h"

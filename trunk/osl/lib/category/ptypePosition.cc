@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* ptypePosition.cc
  */
 #include "osl/category/ptypePosition.h"

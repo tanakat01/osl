@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 #include "osl/pieceEval.h"
 #include "osl/pieceEval.tcc"
 #include "osl/evalTraits.h"

@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* checkmateRecorder.cc
  */
 #include "osl/checkmate/checkmateRecorder.h"

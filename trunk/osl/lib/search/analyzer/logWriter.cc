@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* logWriter.cc
  */
 #include "osl/search/analyzer/logWriter.h"

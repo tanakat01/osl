@@ -61,8 +61,10 @@ namespace osl
     // public継承させるには，virtual destructorを定義する．
     virtual ~PawnMaskState();
     
+  private:
     /** 盤面が空の状態に初期化 */
     void init();
+  public:
     /** ハンディに応じた初期状態に初期化 */
     void init(Handicap h);
     /** pawnMaskを再計算 */

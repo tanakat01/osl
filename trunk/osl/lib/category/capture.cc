@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* capture.cc
  */
 #include "osl/category/capture.h"

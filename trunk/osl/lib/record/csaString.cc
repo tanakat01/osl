@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 #include <cassert>

@@ -98,7 +98,9 @@ namespace osl
   public:
     PtypeEvalTable();
     ~PtypeEvalTable();
+  private:
     void init();
+  public:
     /**
      * 先手から見たptypeOの駒の価値
      */

@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* treeTraverser.cc
  */
 #include "osl/checkmate/analyzer/treeTraverser.h"

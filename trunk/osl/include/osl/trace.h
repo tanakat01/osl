@@ -1,0 +1,21 @@
+/* trace.h
+ */
+#ifndef _TRACE_H
+#define _TRACE_H
+
+namespace osl
+{
+  struct StaticInitializeTracer
+  {
+    StaticInitializeTracer(const char *filename);
+  };
+  
+} // namespace osl
+
+#define OSL_TRACE static osl::StaticInitializeTracer tracer( __FILE__)
+
+#endif /* _TRACE_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

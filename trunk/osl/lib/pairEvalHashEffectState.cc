@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* pairEvalHashEffectState.cc
  */
 #include "osl/evalHashEffectState.h"

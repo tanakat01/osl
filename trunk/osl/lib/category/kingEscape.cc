@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* kingEscape.cc
  */
 #include "osl/category/kingEscape.h"

@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* nearKing24.cc
  */
 #include "osl/checkmate/h_seed/nearKing24.h"
