@@ -7,6 +7,7 @@
 #include "osl/search/searchBase.h"
 #include "osl/search/searchWindow.h"
 #include "osl/search/killerMoveTable.h"
+#include "osl/search/recordStack.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/eval/evalTraits.h"
 #include "osl/eval/concept.h"
@@ -77,6 +78,7 @@ namespace osl
       eval_t eval;
       KillerMoveTable killerMoves;
       RepetitionCounter repetition_counter;
+      RecordStack record_stack;
     public:
       int curDepth() const;
       int getCurLimit() const { return curLimit; }
@@ -92,14 +94,7 @@ namespace osl
        * this->state は探索終了後も保存されるが，探索中に exception が起こると
        * 破壊されている
        */
-      void setState(const state_t& s);
-      /** 
-       * entrance of alpha beta window search.
-       *
-       * see http://www.logos.t.u-tokyo.ac.jp/~gekisashi/algorithm/re_search.html.
-       * rootDepth, curLimit are initialized here.
-       */
-    
+      void setState(const state_t& s, SimpleHashRecord **parent_record=0);
     protected:
       /**
        * move を指した後の評価値を求める
@@ -113,7 +108,7 @@ namespace osl
        * @return 評価値
        */
       template<Player P, class Helper>
-      int searchWithMove(const MoveLogProb& move, Helper& helper);
+      int searchWithMove(const SearchMove& move, Helper& helper);
     public:
       /**
        * (private)指手を作って評価する

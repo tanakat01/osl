@@ -32,21 +32,25 @@ namespace osl
       };
     private:
       char current_status;
+      static const CArray<Status,5*2> transition;
     public:
       ThreatmateState(Status s=UNKNOWN) : current_status(s)
       {
       }
-      void setThreatMate() { current_status = THREATMATE; }
+      void setThreatmate(Status s=THREATMATE) { current_status = s; }
+
+      bool isUnknown() const { return current_status == UNKNOWN; }
+      bool isThreatmate() const { return current_status == THREATMATE; }
+      bool maybeThreatmate() const { 
+	return (current_status == THREATMATE) 
+	  || (current_status == MAYBE_THREATMATE);
+      }
+      bool mayHaveCheckmate() const {
+	return current_status == MAY_HAVE_CHECKMATE; 
+      }
       Status status() const { return static_cast<Status>(current_status); }
       const ThreatmateState newStatus(bool is_check) const
       {
-	const CArray<Status,5*2> transition =
-	  {{ /*UNKNOWN*/ UNKNOWN, UNKNOWN,
-	     /*THREATMATE*/ MAY_HAVE_CHECKMATE, CHECK_AFTER_THREATMATE,
-	     /*MAYBE_THREATMATE*/ MAY_HAVE_CHECKMATE, CHECK_AFTER_THREATMATE,
-	     /*CHECK_AFTER_THREATMATE*/ MAYBE_THREATMATE, UNKNOWN,
-	     /*MAY_HAVE_CHECKMATE*/ UNKNOWN, UNKNOWN,
-	  }};
 	return transition[current_status*2+is_check];
       }
     };

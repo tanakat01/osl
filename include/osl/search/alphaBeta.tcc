@@ -251,7 +251,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
       }
       // 詰めろを考える
       if ((! my_king_in_check)
-	  && (! (record && record->threatmate)))
+	  && (! (record->threatmate.isThreatmate())))
       {
 	Move threatmate_move;
 	unsigned short oracle_age_dummy = 0;
@@ -268,7 +268,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 	if (threatmate)
 	{
 	  if (record)
-	    record->threatmate = true;
+	    record->threatmate.setThreatmate();
 	  if (base_t::table->isVerbose())
 	    std::cerr << "root threatmate " << threatmate_move << "\n";
 	}
@@ -282,8 +282,12 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
     ab_policy_t;
   ab_policy_t abPolicy(this, window);
   SearchMove best_search_move;
+  base_t::record_stack.push(&record);
+
   const int result = framework_t::template searchAllMoves<P,ab_policy_t>
     (record, abPolicy, best_search_move);
+
+  base_t::record_stack.pop();
   bestMove = best_search_move.moveLogProb();
   return result;
 }
@@ -309,7 +313,7 @@ alphaBetaSearch(const SearchMove& move,
   typedef alpha_beta::DoUndoAlphaBeta<AlphaBeta,P> helper_t;
   helper_t helper(this, move, w);
   const int value
-    = framework_t::template searchWithMove<P,helper_t>(move.moveLogProb(), helper);
+    = framework_t::template searchWithMove<P,helper_t>(move, helper);
 
   if (eval::betterThan(P, value, baseVal))
   {

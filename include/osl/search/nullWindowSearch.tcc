@@ -149,7 +149,7 @@ nullWindowSearch(const SearchMove& move, int& max_val, SearchMove& best_move)
     helper_t;
   helper_t helper(this, move, max_val);
   const int value
-    = framework_t::template searchWithMove<P,helper_t>(move.moveLogProb(), helper);
+    = framework_t::template searchWithMove<P,helper_t>(move, helper);
   if (eval::betterThan(P, value, max_val))
   {
     max_val = value;

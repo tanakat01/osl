@@ -19,7 +19,7 @@ public:
   }
   void testTransition() {
     ThreatmateState t;
-    t.setThreatMate();
+    t.setThreatmate();
     CPPUNIT_ASSERT_EQUAL(ThreatmateState::THREATMATE, t.status());
 
     ThreatmateState mc(t.newStatus(false));

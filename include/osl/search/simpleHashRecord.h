@@ -6,9 +6,10 @@
 #include "osl/search/quiescenceRecord.h"
 #include "osl/search/searchTable.h"
 #include "osl/search/searchMoveSet.h"
+#include "osl/search/searchMove.h"
+#include "osl/search/threatmateState.h"
 #include "osl/eval/evalTraits.h"
 #include "osl/category/categoryFlags.h"
-#include "osl/search/searchMove.h"
 #include <cassert>
 
 namespace osl
@@ -40,11 +41,11 @@ namespace osl
       unsigned short oracle_age;
       /** 取り合いで使うデータ */
       QuiescenceRecord qrecord;
-      bool threatmate;
+      ThreatmateState threatmate;
 
       SimpleHashRecord() 
 	: upperLimit(-1), lowerLimit(-1), checkmateNodes(0), limitOfMoves(-1),
-	  oracle_age(0), threatmate(false)
+	  oracle_age(0)
       {
       }
       bool hasUpperBound(int limit) const

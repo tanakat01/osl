@@ -120,7 +120,7 @@ computeBestMoveIteratively(int limit, const int step,
 }
 
 /**
- ** メインの探索
+ * メインの探索.
  * 最初に low/high fail を判定し専用関数に後を任せる
  */
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
@@ -130,11 +130,11 @@ computeBestMoveOfPlayer(int limit)
 {
   assert(threshold % 2);
   base_t::recorder.startSearch(limit);
-  memory_tester.setState(state);
+  SimpleHashRecord *record = base_t::table->allocate(state.getHash(), limit);
+  memory_tester.setState(state, &record);
 
   // まずテーブルを牽く
   const SearchMove *best_move_in_table=0;
-  SimpleHashRecord *record = base_t::table->allocate(state.getHash(), limit);
   if (record)
   {
     best_move_in_table = &(record->bestMove);
@@ -206,7 +206,7 @@ computeBestMoveOfPlayer(int limit)
       }
       // 詰めろを考える
       if ((! my_king_in_check)
-	  && (! (record && record->threatmate)))
+	  && (! (record && record->threatmate.isThreatmate())))
       {
 	Move threatmate_move;
 	unsigned short oracle_age_dummy = 0;
@@ -223,7 +223,7 @@ computeBestMoveOfPlayer(int limit)
 	if (threatmate)
 	{
 	  if (record)
-	    record->threatmate = true;
+	    record->threatmate.setThreatmate();
 	  if (base_t::table->isVerbose())
 	    std::cerr << "root threatmate " << threatmate_move << "\n";
 	}

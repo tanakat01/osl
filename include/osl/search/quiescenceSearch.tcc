@@ -329,6 +329,31 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
   return cur_val;
 #endif
 
+#ifndef DONT_USE_CHECKMATE
+  if (has_record)
+  {
+    // try simulation if record exists
+    Move checkmate_move=Move::PASS();
+ 
+    state.changeTurn();
+    path.pushMove(Move::PASS());
+    const bool lose = checkmateSearcher->template isWinningStateByOracle
+      <PlayerTraits<P>::opponent>
+      (state, path, checkmate_move, record->oracle_age_castle_after_pass);
+    path.popMove(Move::PASS());
+    state.changeTurn();
+ 
+    if (lose)
+    {      
+      const int result = (base_t::winValue(alt(P))/2) & (~1); // TODO:パスすると詰の値
+      assert(checkmate_move.isValid());
+      record->static_value = result;
+      record->static_value_type = QuiescenceRecord::EXACT;
+      return result;
+    }
+  }
+#endif
+
   if (has_record)
   {
     if (record->static_value_type == QuiescenceRecord::EXACT)
@@ -426,6 +451,21 @@ searchMain(QuiescenceRecord *record,
 	}
       }
     }
+#ifndef DONT_USE_CHECKMATE
+    assert(record);
+    // try simulation if record exists
+    Move checkmate_move=Move::PASS();
+    const bool win = checkmateSearcher->template isWinningStateByOracle<P>
+      (state, path, checkmate_move, record->oracle_age_castle);
+    if (win)
+    {      
+      const int result = base_t::winValue(P);
+      assert(checkmate_move.isValid());
+      record->setLowerBound(SearchTable::CheckmateSpecialDepth, 
+			    result, checkmate_move);
+      return result;
+    }
+#endif
     if (record->upper_depth >= depth())
     {
       if (EvalTraits<P>::notLessThan(beta, record->upper_bound))
@@ -574,21 +614,21 @@ searchMain(QuiescenceRecord *record,
 #ifndef DONT_USE_CHECKMATE
   // しょうがないので詰将棋 (シミュレーションのみ) を呼ぶ
   {
-    Move check_mate_move=Move::PASS();
+    Move checkmate_move=Move::PASS();
     unsigned short oracle_age_dummy = 0;
-    bool win_found 
+    const bool win_found 
       = checkmateSearcher->template isWinningStateByOracleLastMove<P>
-      (state, path, check_mate_move, last_move, 
-       (has_record ? record->oracle_age : oracle_age_dummy));
+      (state, path, checkmate_move, last_move, 
+       (has_record ? record->oracle_age_lastmove : oracle_age_dummy));
     if (win_found)
     {
       const int result = base_t::winValue(P);
-      assert(check_mate_move.isValid());
+      assert(checkmate_move.isValid());
       if (! has_record)
 	record = qallocate(table, state, 0);
       if (has_record || record)
 	record->setLowerBound(SearchTable::CheckmateSpecialDepth, 
-			      result, check_mate_move);
+			      result, checkmate_move);
       return result;
     }
   }
@@ -792,10 +832,10 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
 #if 0
   // しょうがないので詰将棋 (シミュレーションのみ) を呼ぶ
   {
-    Move check_mate_move=Move::PASS();
+    Move checkmate_move=Move::PASS();
     const bool win_found
       = checkmateSearcher->template isWinningStateByOracleLastMove<P>
-      (state, path, check_mate_move, last_move);
+      (state, path, checkmate_move, last_move);
     if (win_found)
       return base_t::winValue(P);
   }
