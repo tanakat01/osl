@@ -3,9 +3,27 @@
 #ifndef POOL_ALLOCATOR_H
 #define POOL_ALLOCATOR_H
 
-#include <ext/pool_allocator.h>
+#if __GNUC__ >= 3 &&  __GNUC_MINOR__ >= 4
+#  define USE_POOL_ALLOCATOR
+#endif
+
+#ifdef USE_POOL_ALLOCATOR
+#  include <ext/pool_allocator.h>
+#else
+#  include <memory>
+#endif
+
 namespace osl
 {
+#ifndef USE_POOL_ALLOCATOR
+  template <class T>
+  struct pool_allocator : std::allocator<T>
+  {
+    pool_allocator() {}
+    template <class T2>
+    pool_allocator(const std::allocator<T2>&) {}
+  };
+#else
   template <class T, bool STL_MT=false>
   struct pool_allocator 
   {
@@ -43,6 +61,7 @@ namespace osl
     template<typename T2>
     struct rebind { typedef pool_allocator<T2> other; };
   };
+#endif
 }
 
 #endif /* POOL_ALLOCATOR_H */
