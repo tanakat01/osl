@@ -8,7 +8,7 @@
 #include "osl/moveLogProbVector.h"
 #include "osl/pieceEval.h"
 
-template <class State> inline
+template <class State>
 int osl::category::ProbTable::
 getProb(const State& state, Move m) const
 {

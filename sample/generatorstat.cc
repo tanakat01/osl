@@ -1,37 +1,46 @@
-#include "osl/standardMoveGenerator.h"
-#include "osl/moveGeneratorUtil.h"
-#include "osl/evalHashEffectState.h"
+#include "osl/category/standardMoveGenerator.h"
+#include "osl/category/categoryListUtil.h"
+#include "osl/category/probOfEachCategory.h"
+#include "osl/category/orderOfMove.h"
+#include "osl/category/categoryUtil.h"
+#include "osl/stat/histogram.h"
+#include "osl/stat/average.h"
+#include "osl/moveStack.h"
+#include "osl/pieceEval.h"
+#include "osl/numEffectState.h"
 #include "osl/moveLogProb.h"
 #include "osl/csa.h"
 #include "osl/csaIOError.h"
 #include "osl/kanjiPrint.h"
 
 using namespace osl;
+using namespace osl::category;
 
 /**
  * @file 
- *
+ * カテゴリの成績を測る
  */
-
-size_t limit = 500;
-/** skip first n moves */
-size_t firstSkip = 20;
-bool sortMoves = true;
-
-void testFile(const char *fileName);
 
 void usage(const char *prog)
 {
   using namespace std;
-  cerr << "Usage: " << prog << " [-l limit] [-f skip] [-s] csafiles"
-       << "-s no sort\n"
+  cerr << "Usage: " << prog << " [-l limit] [-f skip] csafiles"
        << endl;
   exit(1);
 }
 
-size_t totalNumFound = 0;
-size_t totalTried = 0;
-size_t totalMovesBefore = 0;
+/** print state if generated move has a greater limit than this */
+int limit = 0;
+/** skip first n moves */
+size_t firstSkip = 0;
+bool verbose = false;
+
+stat::Average totalOrderAverage, totalProbAverage;
+const size_t histogramWidth = 200, histogramLength=8;
+stat::Histogram totalHistogram(histogramWidth, histogramLength);
+
+void testFile(const char *fileName);
+
 
 int main(int argc, char **argv)
 {
@@ -49,7 +58,7 @@ int main(int argc, char **argv)
       break;
     case 'f':	firstSkip = atoi(optarg);
       break;
-    case 's':	sortMoves = false;
+    case 'v':	verbose = true;
       break;
     default:	error_flag = true;
     }
@@ -63,40 +72,11 @@ int main(int argc, char **argv)
   for (int i=0; i<argc; ++i)
     testFile(argv[i]);
 
-  std::cerr << "total\n";
-  std::cerr << "generated: "
-	    << totalNumFound << " / " << totalTried
-	    << " = " << static_cast<double>(totalNumFound)/totalTried
-	    << "\n";
-  std::cerr << "average order: "
-	    << static_cast<double>(totalMovesBefore) / totalNumFound << "\n";
+  std::cout << "\n"
+	    << "order average " << totalOrderAverage.getAverage() << "\n";
+  std::cout << "prob. average " << totalProbAverage.getAverage() << "\n";
+  totalHistogram.show(std::cout);
 }
-
-struct MoveLookUp
-{
-  Move expected;
-  bool *found;
-  int *ith;
-  MoveLookUp(Move m, bool *f, int *i) : expected(m), found(f), ith(i)
-  {
-  }
-  bool operator()(const char *name, MoveLogProbVector& moves)
-  {
-    if (sortMoves)
-      moves.sortByProbability();
-    
-    for (size_t i=0; i<moves.size(); ++i)
-    {
-      *ith += 1;
-      if (moves[i].getMove() == expected)
-      {
-	*found = true;
-	return false;
-      }
-    }
-    return true;		// try next
-  }
-};
 
 void testFile(const char *filename)
 {
@@ -116,54 +96,57 @@ void testFile(const char *filename)
     throw;
   }
   
-  BitSimpleState state=rec.getInitialState();
-  NumEffectState neState(state);
-  EvalHashEffectState eState((HashEffectState(neState)));
+  NumEffectState state(rec.getInitialState());
   std::vector<osl::Move> moves=rec.getMoves();
 
-  int numFound = 0;
-  int movesBoforeMoved = 0;
   KanjiPrint printer(std::cout);
+  MoveStack history;
+  CategoryEnv env(&state, 2000, &history);
+
+  stat::Histogram histogram(histogramWidth,histogramLength);
+  stat::Average orderAverage, probAverage;
+  ProbOfEachCategory::Reporter reporter(std::cout);
+
   for (size_t i=0; i<moves.size(); ++i)
   {
-    /** 定跡の間は気にしない */
-    if (i < firstSkip)
+    const Move move = moves[i];
+    assert(state.isValidMove(move));
+    /** 定跡が終ってから */
+    if (i >= firstSkip)
     {
-      eState.doMove(moves[i]);
-      continue;
-    }
+      int order=0;
+      const char *category=0;
+      OrderOfMove orderAnalyzer(env, move, &order, category);
+      const MoveLogProb found = orderAnalyzer.generate(StandardMoveGenerator());
+      assert(found.validMove() 
+	     || (std::cerr << state << move << " " << found << " " << filename << "\n",0));
+      orderAverage.add(order);
+      histogram.add(found.getLogProb());
+      probAverage.add(found.getLogProb());
 
-    int ith=0;
-    bool found=false;
-    const Move lastMove = (i == 0) ? MOVE_INVALID : moves[i-1];
-    MoveLookUp lookup(moves[i], &found, &ith);
-    MoveGeneratorUtil::forEachCategory(StandardMoveGenerator(), eState,
-				       getTo(lastMove), limit, (i == 0), lookup);
-    std::cout << "move " << i << " ";
-    if (! found)
-    {
-      std::cout << " not found\n";
-      printer.print(eState);
-      csaShow(std::cout, moves[i]);
-      std::cout << "\n";
+      if (limit && (found.getLogProb() > limit))
+      {
+	printer.print(state);
+	std::cout << found << "\n";
+	const int diff
+	  = PieceEval::computeDiffAfterMoveForRP(state, getPlayer(move), move);
+	std::cout << "soma " << diff << "\n";
+	ProbOfEachCategory a(env, move, &reporter);
+	a.analyze(StandardMoveGenerator());
+	std::cout << "\n";
+      }
     }
-    else
-    {
-      std::cout << ith << "\n";
-      ++numFound;
-      movesBoforeMoved += ith;
-    }
-    eState.doMove(moves[i]);
+    state.doMove(move);
+    history.push(move);
   }
-  std::cerr << "generated: "
-	    << numFound << " / " << moves.size() - firstSkip 
-	    << " = " << static_cast<double>(numFound)/(moves.size()-firstSkip)
-	    << "\n";
-  std::cerr << "average order: "
-	    << static_cast<double>(movesBoforeMoved) / numFound << "\n";
-  totalNumFound += numFound;
-  totalTried += moves.size()-firstSkip;
-  totalMovesBefore += movesBoforeMoved;
+  std::cout << "arevage order " << orderAverage.getAverage() << "\n";
+  std::cout << "arevage prob. " << probAverage.getAverage() << "\n";
+  std::cout << "prob. histogram ";
+  histogram.show(std::cout);
+
+  totalOrderAverage.merge(orderAverage);
+  totalProbAverage.merge(probAverage);
+  totalHistogram.merge(histogram);
 }
 
 
