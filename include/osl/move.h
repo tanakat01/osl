@@ -80,7 +80,7 @@ namespace osl
       move_assert(isValid(capture_ptype));
       move_assert(isValid(player));
       init(from, to, ptype, capture_ptype, is_promote, player);
-      assert(isValid());
+      move_assert(isValid());
     }
     /**
      * drop
@@ -91,7 +91,7 @@ namespace osl
       move_assert(isValid(ptype));
       move_assert(isValid(player));
       init(Position::STAND(), to, ptype, PTYPE_EMPTY, false, player);
-      assert(isValid());
+      move_assert(isValid());
     }
 
     const Position from() const 
