@@ -55,15 +55,23 @@ namespace osl
 			   CheckHashRecord& record,
 			   CheckHashRecordList& moreProvableStates)
       {
-	// key の方が詰みにくい
-	if (! record.isVisited)
+	// key の方が record より詰みにくい
+	assert(! record.isVisited);
+	const unsigned int p = getProof(record.proofDisProof);
+	const unsigned int d = getDisProof(record.proofDisProof);
+	if (d == 0)
 	{
-	  proofLL = std::max(getProof(record.proofDisProof), proofLL);
-	  if (getDisProof(record.proofDisProof) == 0)
+	  disProofUL = d;
+	  if (proofLL < p)
 	  {
-	    disProofUL = 0;
+	    proofLL = p;
 	    finalByDominance = &record;
 	  }
+	}
+	else
+	{
+	  proofLL    = std::max(p, proofLL);
+	  disProofUL = std::min(d, disProofUL);
 	}
 	if (CheckPropagateByDominance)
 	  moreProvableStates.push_front(&record);
@@ -75,16 +83,23 @@ namespace osl
 			   CheckHashRecord& record,
 			   CheckHashRecordList& lessProvableStates)
       {
-	// key の方が詰みやすい
-	if (! record.isVisited)
+	// key の方が record より詰みやすい
+	assert(! record.isVisited);
+	const unsigned int p = getProof(record.proofDisProof);
+	const unsigned int d = getDisProof(record.proofDisProof);
+	if (p == 0)
 	{
-	  disProofLL = std::max(getDisProof(record.proofDisProof), 
-				disProofLL);
-	  if (getProof(record.proofDisProof) == 0)
+	  proofUL = p;
+	  if (disProofLL < d)
 	  {
-	    proofUL = 0;
+	    disProofLL = d;
 	    finalByDominance = &record;
 	  }
+	}
+	else
+	{
+	  proofUL    = std::min(p, proofUL);
+	  disProofLL = std::max(d, disProofLL);
 	}
 	if (CheckPropagateByDominance)
 	  lessProvableStates.push_front(&record);
@@ -95,9 +110,9 @@ namespace osl
 				size_t& counter)
       {
 	CheckHashRecord *result=0;
-	unsigned int proofUL=BigProofNumber; // upper limit
+	unsigned int proofUL=PROOF_MAX; // upper limit
 	unsigned int proofLL=1;	// lower limit
-	unsigned int disProofUL=BigProofNumber;
+	unsigned int disProofUL=DISPROOF_MAX;
 	unsigned int disProofLL=1;
 	CheckHashRecord *finalByDominance = 0;
 	CheckHashRecordList moreProvableStates, lessProvableStates;
@@ -113,6 +128,8 @@ namespace osl
 	      break;
 	  }
 	  else if (p->second.proofDisProof == LoopDetection)
+	    continue;
+	  else if (p->second.isVisited)
 	    continue;
 	  else if (p->first.template hasMoreThan<Attacker>(blackStand))
 	  {
@@ -137,7 +154,8 @@ namespace osl
 	if (proofUL == 0)
 	{
 	  assert(disProofUL && finalByDominance);
-	  result->proofDisProof = CheckMate;
+	  assert(disProofLL > DISPROOF_LIMIT);
+	  result->proofDisProof = makeProofDisProof(proofUL, disProofLL);
 	  result->finalByDominance = finalByDominance;
 	  result->bestMove = finalByDominance->bestMove;
 	  return result;
@@ -145,18 +163,15 @@ namespace osl
 	if (disProofUL == 0)
 	{
 	  assert(finalByDominance);
-	  result->proofDisProof = NoCheckMate;
+	  assert(proofLL > PROOF_LIMIT);
+	  result->proofDisProof = makeProofDisProof(proofLL, disProofUL);
 	  result->finalByDominance = finalByDominance;
 	  result->bestMove = 0;
 	  return result;
 	}
-	if (proofLL == 0)
-	  proofLL+=1;
-	if (disProofLL == 0)
-	  disProofLL+=1;
-	result->proofDisProof = makeProofDisProof
-	  (std::max(getProof(result->proofDisProof),proofLL),
-	   std::max(getDisProof(result->proofDisProof), disProofLL));
+	assert(proofLL);
+	assert(disProofLL);
+	result->proofDisProof = makeProofDisProof(proofLL, disProofLL);
 	if (CheckPropagateByDominance)
 	{
 	  for (CheckHashRecordList::iterator p=moreProvableStates.begin();

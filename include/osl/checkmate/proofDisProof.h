@@ -35,15 +35,14 @@ namespace osl
 #define MK_PROOF_DISPROOF(proof,disProof) \
   ((static_cast<pdp_t>(proof)<<PROOF_SHIFT)|static_cast<pdp_t>(disProof))
     enum ProofDisProof{
-      CheckMate=MK_PROOF_DISPROOF(0,CHECK_MATE_DISPROOF),
-      NoEscape=MK_PROOF_DISPROOF(0,NO_ESCAPE_DISPROOF),
-      NoCheckMate=MK_PROOF_DISPROOF(NO_CHECK_MATE_PROOF,0),
-      LoopDetection=MK_PROOF_DISPROOF(LOOP_DETECTION_PROOF,0),
-      PawnCheckMate=MK_PROOF_DISPROOF(PAWN_CHECK_MATE_PROOF,0),
-      CheckUnknown=MK_PROOF_DISPROOF(1,1),
-
+      NoEscape      = MK_PROOF_DISPROOF(0, NO_ESCAPE_DISPROOF),
+      CheckMate     = MK_PROOF_DISPROOF(0, CHECK_MATE_DISPROOF),
+      NoCheckMate   = MK_PROOF_DISPROOF(NO_CHECK_MATE_PROOF,   0),
+      LoopDetection = MK_PROOF_DISPROOF(LOOP_DETECTION_PROOF,  0),
+      PawnCheckMate = MK_PROOF_DISPROOF(PAWN_CHECK_MATE_PROOF, 0),
+      CheckUnknown  = MK_PROOF_DISPROOF(1, 1),
       /** 攻方にも受方にも不都合な仮想的な数 */
-      BottomPdp = MK_PROOF_DISPROOF(PROOF_MAX, DISPROOF_MAX),
+      BottomPdp     = MK_PROOF_DISPROOF(PROOF_MAX, DISPROOF_MAX),
     };
     const unsigned int BigProofNumber=PROOF_MAX;
   
@@ -51,6 +50,8 @@ namespace osl
       assert(proof < PROOF_MAX);
       assert(disProof < DISPROOF_MAX);
       assert(proof || disProof);
+      assert((proof == 0) ^ (disProof < DISPROOF_LIMIT));
+      assert((disProof == 0) ^ (proof < PROOF_LIMIT));
       return static_cast<ProofDisProof>(MK_PROOF_DISPROOF(proof,disProof));
     }
     inline unsigned int getProof(ProofDisProof proofDisProof){
