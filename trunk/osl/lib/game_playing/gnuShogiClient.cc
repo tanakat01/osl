@@ -10,7 +10,8 @@
 
 osl::game_playing::
 GnuShogiClient::GnuShogiClient(ComputerPlayer *black, ComputerPlayer *white,
-			       CsaLogger& l, std::istream& is, std::ostream& os)
+			       CsaLogger *l,
+			       std::istream& is, std::ostream& os)
   : CuiClient(black, white, l, is, os)
 {
   setComputerPlayer(WHITE, true);
@@ -30,13 +31,13 @@ GnuShogiClient::readAndProcessCommand()
   const long op_think_time = timer.read();
   if (! is)
   {
-    logger.inputError("(stream not available)");
+    logger->inputError("(stream not available)");
     throw EndGame();
   }
 
   if (line == "undo")
   {
-    logger.popMove();
+    logger->popMove();
     popMove();
     return;
   }
@@ -44,7 +45,7 @@ GnuShogiClient::readAndProcessCommand()
   {
     setComputerPlayer(BLACK, false);
     setComputerPlayer(WHITE, false);
-    logger.breakGame();
+    logger->breakGame();
     return;
   }
   if ((line == "black"))
@@ -67,7 +68,7 @@ GnuShogiClient::readAndProcessCommand()
     if (state->isIllegal(op_move))
     {
       os << "Illegal move\n";
-      logger.inputError(line.c_str());
+      logger->inputError(line.c_str());
       return;
     }
     const Sennichite result = pushMove(op_move, op_think_time);
@@ -81,7 +82,7 @@ GnuShogiClient::readAndProcessCommand()
 	os << "Black mates!\n";	// does xshogi know draw?
       setComputerPlayer(BLACK, false);
       setComputerPlayer(WHITE, false);
-      logger.endByRepetition(result);
+      logger->endByRepetition(result);
       throw EndGame();
     }
     return;
@@ -89,7 +90,7 @@ GnuShogiClient::readAndProcessCommand()
 ignore:
   std::cerr << "ignored line " << line << "\n";
   std::string comment = "ignored line " + line;
-  logger.writeComment(comment.c_str());
+  logger->writeComment(comment.c_str());
 }
 
 void osl::game_playing::
@@ -101,7 +102,7 @@ GnuShogiClient::processComputerMove(Move best_move, int my_think_time)
   {
     os << ((alt(turn) == BLACK) ? "Black" : "White")
 	      << " mates!\n";
-    logger.resign(turn);
+    logger->resign(turn);
     setComputerPlayer(BLACK, false);
     setComputerPlayer(WHITE, false);
     throw EndGame();
@@ -123,7 +124,7 @@ GnuShogiClient::processComputerMove(Move best_move, int my_think_time)
       os << "Black mates!\n";	// does xshogi know draw?
     setComputerPlayer(BLACK, false);
     setComputerPlayer(WHITE, false);
-    logger.endByRepetition(result);
+    logger->endByRepetition(result);
     throw EndGame();
   }
 }

@@ -11,7 +11,7 @@
 
 osl::game_playing::
 GameManager::GameManager(ComputerPlayer *black, ComputerPlayer *white,
-			 CsaLogger& l)
+			 CsaLogger *l)
   : state(new GameState(SimpleState(HIRATE))), logger(l)
 {
   players[playerToIndex(BLACK)] = black;
@@ -23,6 +23,12 @@ GameManager::GameManager(ComputerPlayer *black, ComputerPlayer *white,
 osl::game_playing::
 GameManager::~GameManager()
 {
+}
+
+void osl::game_playing::
+GameManager::resetLogger(CsaLogger *l)
+{
+  logger.reset(l);
 }
 
 void osl::game_playing::
@@ -78,8 +84,8 @@ GameManager::pushMove(Move move, int seconds)
 {
   assert(state->state().isValidMove(move));
   time_keeper.pushMove(move.player(), seconds);
-  logger.pushMove(move, seconds);
-  logger.showTimeLeft(time_keeper);
+  logger->pushMove(move, seconds);
+  logger->showTimeLeft(time_keeper);
   const Sennichite result = state->pushMove(move);
   if (player(BLACK))
     player(BLACK)->pushMove(move);
@@ -92,8 +98,8 @@ void osl::game_playing::
 GameManager::popMove()
 {
   time_keeper.popMove();
-  logger.popMove();
-  logger.showTimeLeft(time_keeper);
+  logger->popMove();
+  logger->showTimeLeft(time_keeper);
   state->popMove();
   if (player(BLACK))
     player(BLACK)->popMove();

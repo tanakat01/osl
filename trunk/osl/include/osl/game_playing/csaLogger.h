@@ -29,6 +29,7 @@ namespace osl
 
       void init(const char *black, const char *white,
 		const state::SimpleState& state);
+      
       void pushMove(const Move& move, int seconds);
       void popMove();
       void showTimeLeft(const TimeKeeper&);

@@ -12,7 +12,7 @@ namespace osl
     {
     public:
       GnuShogiClient(ComputerPlayer *black, ComputerPlayer *white,
-		     CsaLogger& l,
+		     CsaLogger *l,
 		     std::istream&, std::ostream&);
       ~GnuShogiClient();
     private:
