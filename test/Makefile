@@ -37,9 +37,9 @@ CXXFLAGS =  $(PROF) $(INCLUDES)
 
 all : mytest
 
-O_FILES = mytest.o boardTest.o ptypeTest.o playerTest.o pieceTest.o stateTest.o recordTest.o csaTest.o tmpTest.o directionTest.o makeAllMovesTest.o doAllMovesTest.o doAddEffectMovesTest.o effectTest.o
+O_FILES = mytest.o boardTest.o ptypeTest.o playerTest.o pieceTest.o stateTest.o recordTest.o csaTest.o tmpTest.o directionTest.o makeAllMovesTest.o doAllMovesTest.o doAddEffectMovesTest.o effectTest.o hashTest.o
 
-mytest.o : boardTest.h ptypeTest.h playerTest.h pieceTest.h stateTest.h recordTest.h csaTest.h tmpTest.h effectTest.h
+mytest.o : boardTest.h ptypeTest.h playerTest.h pieceTest.h stateTest.h recordTest.h csaTest.h tmpTest.h effectTest.h hashTest.h
 
 boardTest.o : boardTest.h $(OSL_INCLUDE_DIR)/board.h
 
@@ -64,6 +64,8 @@ doAllMovesTest.o : doAllMovesTest.h $(OSL_INCLUDE_DIR)/doAllMoves.h $(OSL_INCLUD
 doAddEffectMovesTest.o : doAddEffectMovesTest.h $(OSL_INCLUDE_DIR)/doAddEffectMoves.h $(OSL_INCLUDE_DIR)/state.h
 
 effectTest.o : effectTest.h $(OSL_INCLUDE_DIR)/effect.h
+
+hashTest.o : hashTest.h $(OSL_INCLUDE_DIR)/hash.h
 
 $(OSL_LIB_DIR)/libosl.a :
 	+cd $(OSL_LIB_DIR) ; make
