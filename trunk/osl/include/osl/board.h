@@ -217,6 +217,10 @@ namespace osl {
   };
   const size_t OFFSET32_SIZE=(OFFSET32_MAX-OFFSET32_MIN+1);
 
+  inline unsigned int offset32Index(Offset32 offset32)
+  {
+    return offset32 - OFFSET32_MIN;
+  }
   inline Offset32 positionDiff(Position pos0, Position pos1){
     // 以下の条件ははずす
     // assert( isOnBoard(pos0) && isOnBoard(pos1) );
@@ -232,6 +236,14 @@ namespace osl {
   inline Offset32 newOffset32(int dx,int dy){
     assert(-9<=dx && dx<=9 && -9<=dy && dy<=9);
     return static_cast<Offset32>(dx*32+dy);
+  }
+  inline int getDx(Offset32 offset32)
+  {
+    return offset32 / 32;
+  }
+  inline int getDy(Offset32 offset32)
+  {
+    return offset32 % 32;
   }
 
   /**

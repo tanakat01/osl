@@ -312,12 +312,12 @@ namespace osl{
     }
 
     /**
-     * next position from pos for player P
+     * next position from pos for player P.
      * 答えが isOnBoard とは限らない
      */
     Position nextPosition(Player P, Position pos, Direction dr) const
     {
-      assert(! isOffBoard(pos));
+      assert(isOnBoard(pos));
       const Offset offset = getOffset(P, dr);
       return pos + offset;
     }

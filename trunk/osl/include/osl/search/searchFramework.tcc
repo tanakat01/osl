@@ -316,7 +316,7 @@ try_checkmate:
     // oracle は試しても良いかもしれないがただではないので試してから
     checkmateMax -= record->checkmateNodes;
     if (checkmateMax <= 0)
-      goto check_mate_done;
+      goto checkmate_done;
     record->checkmateNodes += checkmateMax;
   }
   else
@@ -347,7 +347,7 @@ try_checkmate:
       return maxVal;
     }
   }
-check_mate_done:
+checkmate_done:
 #endif
   if (curLimit < 100)
     goto move_generation_failure;
