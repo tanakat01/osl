@@ -91,18 +91,21 @@ inline Ptype getPtype(Move move){
   return result;
 }
 
+/** 移動後のPtype, i.e., 成る手だった場合成った前 */
 inline PtypeO getPtypeO(Move move){
   const PtypeO result = static_cast<PtypeO>(static_cast<int>(move)>>24);
   move_assert(isValid(result));
   return result;
 }
 
+/** 移動前のPtypeO, i.e., 成る手だった場合成る前 */
 inline PtypeO getOldPtypeO(Move move){
   const PtypeO result = static_cast<PtypeO>((static_cast<int>(move)>>24)+((static_cast<int>(move)>>(19-3))&8));
   move_assert(isValid(result));
   return result;
 }
 
+/** 移動前のPtype, i.e., 成る手だった場合成る前 */
 inline Ptype getOldPtype(Move move){
   return getPtype(getOldPtypeO(move));
 }
