@@ -1,0 +1,122 @@
+/* treeWriter.cc
+ */
+#include "osl/checkmate/treeWriter.h"
+#include "osl/checkmate/checkHashRecord.h"
+#include "osl/checkmate/checkMove.h"
+#include "osl/moveVector.h"
+
+// TreeWriter
+
+osl::checkmate::
+TreeWriter::TreeWriter()
+  : depth(0)
+{
+}
+osl::checkmate::
+TreeWriter::~TreeWriter()
+{
+}
+
+const std::string osl::checkmate::
+TreeWriter::header() const
+{
+  return std::string(depth, '*'); 
+}
+
+// TreeStreamWriter
+
+osl::checkmate::
+TreeStreamWriter::TreeStreamWriter(std::ostream *o)
+  : os(o)
+{
+}
+osl::checkmate::
+TreeStreamWriter::~TreeStreamWriter()
+{
+}
+
+void osl::checkmate::
+TreeStreamWriter::showRecord(const CheckHashRecord *record)
+{
+  (*os) << header() << ' ' << record->proofDisProof;
+  if (record->hasBestMove())
+  {
+    (*os) << " best move ";
+    csaShow(*os, record->bestMove->move);
+    (*os) << "(" << record->bestMove->record << ")";
+  }
+  (*os) << "\n";
+}
+
+void osl::checkmate::
+TreeStreamWriter::showMove(const CheckMove& m)
+{
+  (*os) << header() << ' ';
+  csaShow(*os, m.move);
+  (*os) << " ";
+  if (m.record)
+    (*os) << m.record->proofDisProof;
+  (*os) << "\n";
+}
+
+void osl::checkmate::
+TreeStreamWriter::showMoveAndRecord(Move m, const CheckHashRecord *record)
+{
+  (*os) << header() << ' ';
+  csaShow(*os, m);
+  (*os) << ' ' << record->proofDisProof;
+  if (record->isVisited)
+    (*os) << " (v)";
+  if (record->isConfluence)
+    (*os) << " (c)";
+  if (record->useMaxInsteadOfSum)
+    (*os) << " (sum/max)";
+  (*os) << ' ' << record << " up " << record->parent << " ";
+  if (record->hasBestMove() && record->bestMove->move)
+  {
+    (*os) << " best move ";
+    csaShow(*os, record->bestMove->move);
+    (*os) << "(" << record->bestMove->record << ")";
+  }
+  (*os) << "\n";
+}
+
+void osl::checkmate::
+TreeStreamWriter::showMoves(const MoveVector& moves)
+{
+  if (moves.size() == 0)
+    return;
+  (*os) << 'T';	// terminal
+  for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+  {
+    (*os) << ' ';
+    csaShow(*os, *p);
+  }
+  (*os) << "\n";
+}
+
+void osl::checkmate::
+TreeStreamWriter::writeln(const char *msg)
+{
+  (*os) << msg << "\n";
+}
+
+// TreeFileWriter
+
+osl::checkmate::
+TreeFileWriter::TreeFileWriter(const char *filename)
+  : TreeStreamWriter(0), file(filename)
+{
+  os = &file;
+}
+
+osl::checkmate::
+TreeFileWriter::~TreeFileWriter()
+{
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

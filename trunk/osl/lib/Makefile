@@ -79,7 +79,8 @@ CHECKMATE_OBJS = \
 	checkmateSearcher.o checkMateRecorder.o checkMove.o oracleDisprover.o \
 	checkHashRecord.o checkMoveGenerator.o oraclePool.o oracleProver.o \
 	dualCheckMateSearcher.o proofDisProof.o dominanceTable.o \
-	checkTableAnalyzer.o limitToCheckCount.o checkStack.o sameBoardList.o
+	checkTableAnalyzer.o limitToCheckCount.o checkStack.o sameBoardList.o \
+	treeWriter.o showAllTree.o treeTraverser.o
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
 	probOfEachCategory.o mate.o defense.o probTable.o kingEscape.o \
