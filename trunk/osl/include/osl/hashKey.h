@@ -31,7 +31,7 @@ namespace osl
     void setPlayer(Player p) {
       v[0] |= playerToIndex(p);
     }
-    bool isPlayerOfTurn(Player p)
+    bool isPlayerOfTurn(Player p) const
     {
       return static_cast<int>(v[0] & 1) == playerToIndex(p);
     }
