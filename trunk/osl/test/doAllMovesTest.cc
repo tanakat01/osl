@@ -46,6 +46,8 @@ public:
   Move& operator[](size_t i){
     return moves[i];
   }
+  Move* begin() { return &moves[0]; }
+  Move* end() { return &moves[index]; }
   // 
   void doSimpleMove(State& state,Position from,Position to,Ptype ptype, bool isPromote,Player p){
     moves[index++]=newMove(from,to,ptype,PTYPE_EMPTY,isPromote,p);
