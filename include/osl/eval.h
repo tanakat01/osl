@@ -94,6 +94,22 @@ namespace osl{
       else
 	return computeValWithMove<WHITE>(move);
     }
+    /**
+     * 現在の局面の評価値と move 後の局面の差分を返す
+     * 実現確率探索用。通常は getValWithMove() - getVal() だが
+     * 実現確率を測定した評価関数と異なる評価関数(例: compositEval)
+     * の場合は特別処理をする。
+     */
+    template<Player P>
+    int computeDiffAfterMove(Move move) {
+      return ev.template computeDiffAfterMove<EvalState<State,EvalT>,P>(*this,move);
+    }
+    int computeDiffAfterMove(Player p, Move move) {
+      if (p==BLACK)
+	return computeDiffAfterMove<BLACK>(move);
+      else
+	return computeDiffAfterMove<WHITE>(move);
+    }
 
     /** SOMA なし */
     int computeValWithMoveWithoutSoma(Move move);

@@ -157,6 +157,14 @@ namespace osl
     template<class State,Player P>
     int computeValWithMove(State& state,Move move) const;
 
+    /** 実現確率探索用 */
+    template<class State,Player P>
+    int computeDiffAfterMove(State& state,Move move) const
+    {
+      // 今のところ実現確率には pieceEval しか役に立たない
+      return 0;			
+    }
+
     /**
      * 駒が indexOld から indexNew に動いたときの値の調整
      * @param state 動く前の局面
