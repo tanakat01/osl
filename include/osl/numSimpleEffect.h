@@ -5,8 +5,11 @@
 #include "osl/numBitmapEffect.h"
 #include "osl/alwaysMoveAction.h"
 #include "osl/state.h"
-#include <iostream>
+#ifdef APPLY_MOVE_DEBUG
+#  include <boost/type_traits/is_base_and_derived.hpp>
+#endif
 #include <boost/static_assert.hpp>
+#include <iostream>
 
 // Note: no-inline (and no-template-member) functions are moved into numSimpleEffect.tcc
 
@@ -107,6 +110,10 @@ namespace osl {
     // effect
     bool isConsistent(bool showError) const;
     // 
+    /**
+     * doUndoMove の func 中から，通常の doMove, undoMove が呼ばれると
+     * 駒番号が変わって破綻する
+     */
     void doSimpleMove(Position from, Position to, int promoteMask){
       Piece p=getPieceAt(from);
       Piece newPiece=promoteWithMask(p,promoteMask);
@@ -303,15 +310,21 @@ namespace osl {
   }
   
   /**
-   * 
-   * 
+   * doUndoMove の func 中から，通常の doMove, undoMove が呼ばれると
+   * 駒番号が変わって破綻する
    */
-  template<typename State>
-  struct ApplyDoUndoSimpleMove<EffectState<State,NumSimpleEffectTable<State> > >
+  template<typename BaseState>
+  struct ApplyDoUndoSimpleMove<EffectState<BaseState,NumSimpleEffectTable<BaseState> > >
   {
-    template <typename F>
-    static void doUndoSimpleMove(EffectState<State,NumSimpleEffectTable<State> > & s, 
+    typedef EffectState<BaseState,NumSimpleEffectTable<BaseState> > state_t;
+    template <class ActualState, typename F>
+    static void doUndoSimpleMove(ActualState& realState, 
 				 Position from, Position to, int promoteMask,F func){
+#ifdef APPLY_MOVE_DEBUG
+      BOOST_STATIC_ASSERT((boost::is_base_and_derived<state_t,ActualState>::value));
+#endif
+      state_t& s(realState);		// キャスト
+
       Piece oldPiece=s.getPieceAt(from);
       Piece newPiece=promoteWithMask(oldPiece,promoteMask);
       newPiece+=(to-from);
@@ -335,13 +348,13 @@ namespace osl {
       if(promoteMask!=0 && num < PtypeTraits<PAWN>::indexLimit){
 	s.clearPawn(s.getTurn(),from);
 	s.setTurn(alt(s.getTurn()));
-	func(s,to);
+	func(realState,to);
 	s.setTurn(alt(s.getTurn()));
 	s.setPawn(s.getTurn(),from);
       }
       else{
 	s.setTurn(alt(s.getTurn()));
-	func(s,to);
+	func(realState,to);
 	s.setTurn(alt(s.getTurn()));
       }
       // 自分自身の効きを外す
@@ -358,12 +371,18 @@ namespace osl {
       s.effects.xorEffect(s,oldPtypeO,from,num);
     }
   };
-  template<typename State>
-  struct ApplyDoUndoPutMove<EffectState<State,NumSimpleEffectTable<State> > >
+  template<typename BaseState>
+  struct ApplyDoUndoPutMove<EffectState<BaseState,NumSimpleEffectTable<BaseState> > >
   {
-    template <typename F>
-    static void doUndoPutMove(EffectState<State,NumSimpleEffectTable<State> > & s, 
-				 Position to, Ptype ptype,F func){
+    typedef EffectState<BaseState,NumSimpleEffectTable<BaseState> > state_t;
+    template <class ActualState, typename F>
+    static void doUndoPutMove(ActualState& realState, 
+			      Position to, Ptype ptype,F func){
+#ifdef APPLY_MOVE_DEBUG
+      BOOST_STATIC_ASSERT((boost::is_base_and_derived<state_t,ActualState>::value));
+#endif
+      state_t& s(realState);		// キャスト
+
       int numIndex=ptypeTable.getIndex(ptype);
       unsigned int ownMochigoma=
 	s.getOffBoardMask(s.getTurn()).getMask(numIndex) & ptypeTable.getMaskLow(ptype);
@@ -381,13 +400,13 @@ namespace osl {
       if(ptype==PAWN){
 	s.setPawn(s.getTurn(),to);
 	s.setTurn(alt(s.getTurn()));
-	func(s,to);
+	func(realState,to);
 	s.setTurn(alt(s.getTurn()));
 	s.clearPawn(s.getTurn(),to);
       }
       else{
 	s.setTurn(alt(s.getTurn()));
-	func(s,to);
+	func(realState,to);
 	s.setTurn(alt(s.getTurn()));
       }
       s.getOffBoardMaskRef(s.getTurn()).xorMask(numIndex,1<<numLow);
@@ -397,12 +416,18 @@ namespace osl {
       s.effects.xorBlockAt(s,to,ptypeO);
     }
   };
-  template<typename State>
-  struct ApplyDoUndoCaptureMove<EffectState<State,NumSimpleEffectTable<State> > >
+  template<typename BaseState>
+  struct ApplyDoUndoCaptureMove<EffectState<BaseState,NumSimpleEffectTable<BaseState> > >
   {
-    template <typename F>
-    static void doUndoCaptureMove(EffectState<State,NumSimpleEffectTable<State> > & s, 
-				 Position from,Position to, Piece p1, int promoteMask,F func){
+    typedef EffectState<BaseState,NumSimpleEffectTable<BaseState> > state_t;
+    template <class ActualState, typename F>
+    static void doUndoCaptureMove(ActualState& realState,
+				  Position from,Position to, Piece p1, int promoteMask,F func){
+#ifdef APPLY_MOVE_DEBUG
+      BOOST_STATIC_ASSERT((boost::is_base_and_derived<state_t,ActualState>::value));
+#endif
+      state_t& s(realState);		// キャスト
+
       Ptype capturePtype=getPtype(p1);
       int num1=getNum(p1);
       int num1Index=numToIndex(num1);
@@ -433,21 +458,21 @@ namespace osl {
 	s.clearPawn(s.getTurn(),to);
 	if(promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit){
 	  s.clearPawn(alt(s.getTurn()),from);
-	  func(s,to);
+	  func(realState,to);
 	  s.setPawn(alt(s.getTurn()),from);
 	}
 	else{
-	  func(s,to);
+	  func(realState,to);
 	}
 	s.setPawn(s.getTurn(),to);
       }
       else if(promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit){
 	  s.clearPawn(alt(s.getTurn()),from);
-	  func(s,to);
+	  func(realState,to);
 	  s.setPawn(alt(s.getTurn()),from);
       }
       else{
-	func(s,to);
+	func(realState,to);
       }
       s.setTurn(alt(s.getTurn()));
 
@@ -467,3 +492,7 @@ namespace osl {
   };
 }
 #endif // _NUM_SIMPLE_EFFECT_H
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

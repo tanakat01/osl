@@ -3,6 +3,10 @@
 #include "osl/piece.h"
 #include "osl/move.h"
 #include "osl/evalTraits.h"
+#ifdef APPLY_MOVE_DEBUG
+#  include <boost/type_traits/is_base_and_derived.hpp>
+#  include <boost/static_assert.hpp>
+#endif
 
 namespace osl{
 
@@ -79,7 +83,7 @@ namespace osl{
       else
 	return kingCanBeCaptured<WHITE>();
     }
-    
+    /** SOMA */
     template<Player P>
     int computeValWithMove(Move move) {
       return ev.template computeValWithMove<EvalState<State,EvalT>,P>(*this,move);
@@ -90,6 +94,9 @@ namespace osl{
       else
 	return computeValWithMove<WHITE>(move);
     }
+
+    /** SOMA なし */
+    int computeValWithMoveWithoutSoma(Move move);
   };
 
   // doUndoMoves
@@ -97,42 +104,60 @@ namespace osl{
    * default 版に比べて 評価関数の再計算をサボっている 
    * EvalT にコピーに向かないものを使いたくなった時は memento パターンなどを使うのだろう
    */
-  template <typename State, typename EvalT>
-  struct ApplyDoUndoSimpleMove<EvalState<State,EvalT> >
+  template <typename Base, typename EvalT>
+  struct ApplyDoUndoSimpleMove<EvalState<Base,EvalT> >
   {
-    template <typename F>
-    static void doUndoSimpleMove(EvalState<State,EvalT>& s, 
+    typedef EvalState<Base,EvalT> state_t;
+    template <typename ActualState, typename F>
+    static void doUndoSimpleMove(ActualState& realState,
 				 Position from, Position to, int promoteMask,F func){
+#ifdef APPLY_MOVE_DEBUG
+      BOOST_STATIC_ASSERT((boost::is_base_and_derived<state_t,ActualState>::value));
+#endif
+      state_t& s(realState);
+      
       EvalT oldEval = s.ev;
-      s.ev.doSimpleMove(s,from, to, promoteMask);
-      ApplyDoUndoSimpleMove<State>::template doUndoSimpleMove<F>
-	(s,from,to,promoteMask,func);
+      s.ev.doSimpleMove(realState,from, to, promoteMask);
+      ApplyDoUndoSimpleMove<Base>::template doUndoSimpleMove<ActualState,F>
+	(realState,from,to,promoteMask,func);
       s.ev = oldEval;
     }
   };
-  template <class State, class EvalT>
-  struct ApplyDoUndoPutMove<EvalState<State,EvalT> >
+  template <class Base, class EvalT>
+  struct ApplyDoUndoPutMove<EvalState<Base,EvalT> >
   {
-    template <typename F>
-    static void doUndoPutMove(EvalState<State,EvalT>& s,
+    typedef EvalState<Base,EvalT> state_t;
+    template <typename ActualState, typename F>
+    static void doUndoPutMove(ActualState& realState,
 			      Position to, Ptype ptype,F func){
+#ifdef APPLY_MOVE_DEBUG
+      BOOST_STATIC_ASSERT((boost::is_base_and_derived<state_t,ActualState>::value));
+#endif
+      state_t& s(realState);
+
       EvalT oldEval = s.ev;
-      s.ev.doPutMove(s,to,ptype);
-      ApplyDoUndoPutMove<State>::template doUndoPutMove<F>
-	(s,to,ptype,func);
+      s.ev.doPutMove(realState,to,ptype);
+      ApplyDoUndoPutMove<Base>::template doUndoPutMove<ActualState,F>
+	(realState,to,ptype,func);
       s.ev = oldEval;
     }
   };
-  template <class State, class EvalT>
-  struct ApplyDoUndoCaptureMove<EvalState<State,EvalT> >
+  template <class Base, class EvalT>
+  struct ApplyDoUndoCaptureMove<EvalState<Base,EvalT> >
   {
-    template <typename F>
-    static void doUndoCaptureMove(EvalState<State,EvalT>& s, 
+    typedef EvalState<Base,EvalT> state_t;
+    template <typename ActualState, typename F>
+    static void doUndoCaptureMove(ActualState& realState, 
 				  Position from, Position to, Piece p1, int promoteMask, F func){
+#ifdef APPLY_MOVE_DEBUG
+      BOOST_STATIC_ASSERT((boost::is_base_and_derived<state_t,ActualState>::value));
+#endif
+      state_t& s(realState);
+
       EvalT oldEval = s.ev;
-      s.ev.doCaptureMove(s, from, to, p1, promoteMask);
-      ApplyDoUndoCaptureMove<State>::template doUndoCaptureMove<F>
-	(s, from, to, p1, promoteMask, func);
+      s.ev.doCaptureMove(realState, from, to, p1, promoteMask);
+      ApplyDoUndoCaptureMove<Base>::template doUndoCaptureMove<ActualState,F>
+	(realState, from, to, p1, promoteMask, func);
       s.ev = oldEval;
     }
   };
