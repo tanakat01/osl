@@ -53,6 +53,10 @@ namespace osl
       50,  50,  50,  50,  50,  50,  50,  50,  50,
       50,  50,  50,  50,  50,  50,  50,  50,  50,
     }};
+    inline int multiply(int value, int bonus)
+    {
+      return (value * bonus / 100) & (~1);
+    }
   } // anonymous namespace
 } // namespace osl
 
@@ -109,8 +113,8 @@ Table::Table()
 	    const int bonus_white_king
 	      = yss_bonus[relative_x + (-relative_y_white_king+9)*9];
 
-	    const int black_defense =  ptype_value*bonus_black_king/100;
-	    const int white_defense = -ptype_value*bonus_white_king/100;
+	    const int black_defense =  multiply(ptype_value,bonus_black_king);
+	    const int white_defense = -multiply(ptype_value,bonus_white_king);
 
 	    valueOf(king, BLACK, defender, ptype) = black_defense;
 	    valueOf(king, WHITE, defender, ptype) = white_defense;

@@ -16,7 +16,7 @@ class PdNtesukiRecordTest : public CppUnit::TestFixture
 public:
   void testGenerate()
   {
-    PdNtesukiRecord nr(Position::STAND(), PieceStand(), 0u);
+    PdNtesukiRecord nr(Position::STAND(), /*PieceStand(),*/ 0u);
 
     for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
     {
@@ -35,7 +35,7 @@ public:
 
   void testModify()
   {
-    PdNtesukiRecord nr(Position::STAND(), PieceStand(), 0);
+    PdNtesukiRecord nr(Position::STAND(), /*PieceStand(),*/ 0);
     const PdNtesukiRecord& nrc = nr;
 
     nr[0] = ProofDisproof::NoCheckmate();
