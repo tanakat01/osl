@@ -5,20 +5,23 @@
 #include "osl/state/simpleState.h"
 #include "osl/hash/hashKey.h"
 #include "osl/centering3x3.h"
-#include <algorithm>
 #include "osl/stl/hash_map.h"
+#include "osl/stl/vector.h"
+#include <algorithm>
 
 namespace osl
 {
   namespace checkmate
   {
-    typedef hash_map<HashKey,const CheckHashRecord*> hash_map_t;
+    // TODO: list の方がメモリは使うが速いはず
+    typedef vector<const CheckHashRecord*> vector_t;
+    typedef hash_map<HashKey,vector_t> hash_map_t;
   }
 } // namespace osl
 
 /** 
  * とりあえず8近傍で判定してみる.
- * 持駒(特に証明駒)や25近傍などが他の候補
+ * 持駒や25近傍などが他の候補
  */
 struct osl::checkmate::OraclePool::Table 
 {
@@ -35,7 +38,7 @@ struct osl::checkmate::OraclePool::Table
     const Piece piece = state.getPieceOnBoard(target);
     hash::Hash_Gen_Table.addHashKey(key, target, piece.ptypeO());
   }
-  HashKey makeKey(const SimpleState& state) const
+  const HashKey makeKey(const SimpleState& state) const
   {
     const Position target_king=state.getKingPosition(defender);
     const Position center = Centering3x3::adjustCenter(target_king);
@@ -53,28 +56,56 @@ struct osl::checkmate::OraclePool::Table
     addKey<DR>(key, state, center);
     return key;
   }
-  const CheckHashRecord *& operator[](const SimpleState& state)
+  void addOracle(const SimpleState& state, const CheckHashRecord* oracle)
   {
     const HashKey key = makeKey(state);
-    return table[key];
+    vector_t& v = table[key];
+    v.push_back(oracle);
   }
-  const CheckHashRecord * find(const SimpleState& state) const
-  {
-    const HashKey key = makeKey(state);
-    hash_map_t::const_iterator pos = table.find(key);
-    if (pos != table.end())
-      return pos->second;
-    return 0;
-  }
+  template <bool is_attack>
+  const CheckHashRecord * find(const SimpleState& state, PieceStand stand,
+			       unsigned short& age) const;
   size_t size() const
   {
     return table.size();
   }
 };
-  
+
+template <bool is_attack>
+const osl::checkmate::CheckHashRecord *
+osl::checkmate::OraclePool::
+Table::find(const SimpleState& state, PieceStand stand,
+	    unsigned short& age) const
+{
+  const HashKey key = makeKey(state);
+  hash_map_t::const_iterator pos = table.find(key);
+  if (pos == table.end())
+    return 0;
+
+  const vector_t& v = pos->second;
+  if (v.size() >= age)
+    return 0;
+  for (; age<v.size(); ++age)
+  {
+    const CheckHashRecord *record = v[age];
+    if (is_attack)
+    {
+      if (stand.hasMoreThan<BLACK>(record->proofPieces()))
+	return record;
+    }
+    else
+    {
+      if (stand.hasMoreThan<BLACK>(record->disproofPieces()))
+	return record;
+    }
+  }
+  return 0;
+}
+/* ------------------------------------------------------------------------- */
+
 osl::checkmate::
 OraclePool::OraclePool(Player attacker)
-  : oracles(new Table(attacker))
+  : proof_oracles(new Table(attacker)), disproof_oracles(new Table(attacker))
 {
 }
   
@@ -84,39 +115,46 @@ OraclePool::~OraclePool()
 }
   
 void osl::checkmate::
-OraclePool::addOracle(const SimpleState& state, const CheckHashRecord* oracle)
+OraclePool::addProofOracle(const SimpleState& state, 
+			   const CheckHashRecord* oracle)
 {
   assert(oracle->hasProofPieces());
-  (*oracles)[state] = oracle;
+  proof_oracles->addOracle(state, oracle);
+}
+void osl::checkmate::
+OraclePool::addDisproofOracle(const SimpleState& state, 
+			      const CheckHashRecord* oracle)
+{
+  assert(oracle->hasProofPieces());
+  disproof_oracles->addOracle(state, oracle);
 }
   
 const osl::checkmate::CheckHashRecord *
 osl::checkmate::
-OraclePool::findOracle(const SimpleState& state, PieceStand black_stand,
-		       unsigned short& age) const
+OraclePool::findProofOracle(const SimpleState& state, PieceStand black_stand,
+			    unsigned short& age) const
 {
-  if (age)
-    return 0;
-  
-  const CheckHashRecord *record = oracles->find(state);
-  if (record)
-  {
-    ++age;
-    const PieceStand attack_stand 
-      = (oracles->defender != BLACK) ? black_stand : PieceStand(WHITE, state);
-    if (attack_stand.hasMoreThan<BLACK>(record->proofPieces()))
-      return record;
-  }
-  return 0;
+  const PieceStand attack_stand 
+    = (proof_oracles->defender == WHITE) ? black_stand : PieceStand(WHITE, state);
+  return proof_oracles->find<true>(state, black_stand, age);
+}
+
+const osl::checkmate::CheckHashRecord *
+osl::checkmate::
+OraclePool::findDisproofOracle(const SimpleState& state, PieceStand black_stand,
+			       unsigned short& age) const
+{
+  const PieceStand defense_stand 
+    = (disproof_oracles->defender == BLACK) ? black_stand : PieceStand(WHITE, state);
+  return disproof_oracles->find<false>(state, black_stand, age);
 }
 
 size_t osl::checkmate::
 OraclePool::size() const
 {
-  return oracles->size();
+  return proof_oracles->size() + disproof_oracles->size();
 }
   
-
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

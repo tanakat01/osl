@@ -22,15 +22,20 @@ namespace osl
     class OraclePool
     {
       class Table;
-      boost::scoped_ptr<Table> oracles;
+      boost::scoped_ptr<Table> proof_oracles;
+      boost::scoped_ptr<Table> disproof_oracles;
     public:
       explicit OraclePool(Player attacker);
       ~OraclePool();
 
-      void addOracle(const SimpleState&, const CheckHashRecord*);
-      const CheckHashRecord *findOracle(const SimpleState&, 
-					PieceStand black_stand,
-					unsigned short& oracle_age) const;
+      void addProofOracle(const SimpleState&, const CheckHashRecord*);
+      void addDisproofOracle(const SimpleState&, const CheckHashRecord*);
+      const CheckHashRecord *findProofOracle(const SimpleState&, 
+					     PieceStand black_stand,
+					     unsigned short& oracle_age) const;
+      const CheckHashRecord *findDisproofOracle(const SimpleState&, 
+						PieceStand black_stand,
+						unsigned short& oracle_age) const;
       size_t size() const;
     };
 
