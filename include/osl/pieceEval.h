@@ -168,6 +168,12 @@ namespace osl
       return betterThan<BLACK>(v, minusInfty<BLACK>())
 	&& betterThan<WHITE>(v, minusInfty<WHITE>());
     }
+    /** 歩1枚の価値 MTDF が使う */
+    int pawnValue() const
+    {
+      return PtypeEvalTraits<PAWN>::val;
+    }
+    
     /**
      * SOMA
      * - 基本は価値の小さい順に調べる

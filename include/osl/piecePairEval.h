@@ -359,6 +359,13 @@ namespace osl
     {
       return minusInfty(Int2Type<P>());
     }
+
+    /** 歩1枚の価値 MTDF が使う */
+    int pawnValue() const
+    {
+      return 100; // ??
+    }
+
     static bool isEvalValueConsistent(int v)
     {
       return betterThan<BLACK>(v, minusInfty<BLACK>())

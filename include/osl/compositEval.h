@@ -26,6 +26,13 @@ namespace osl
     }
 
     int getVal() const{ return composeValue(ev.getVal(), pairEv.getVal()); }
+
+    /** 歩1枚の価値 MTDF が使う */
+    int pawnValue() const
+    {
+      return composeValue(ev.pawnValue(), pairEv.pawnValue());
+    }
+
     /**
      * SOMA は pieceEval に任せる方針
      */
