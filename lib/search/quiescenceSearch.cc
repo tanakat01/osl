@@ -2,9 +2,9 @@
 #include "osl/search/quiescenceSearch.tcc"
 #include "osl/checkmate/dualCheckMateSearcher.h"
 #include "osl/compositEval.h"
+#include <boost/scoped_ptr.hpp>
 #include <fstream>
 #include <iostream>
-#include <boost/scoped_ptr.hpp>
 
 namespace osl
 {
@@ -44,6 +44,10 @@ node(int depth, int cur_val, int alpha, int beta, int result)
 	<< cur_val << " " << alpha << " " << beta << " => " << result << "\n";
 };
 
+void osl::search::SortCaptureMoves::sortByMovingPiece(MoveVector& moves)
+{
+  std::sort(moves.begin(), moves.end(), MovePtypeLessThan());
+}
 
 // ;;; Local Variables:
 // ;;; mode:c++

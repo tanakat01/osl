@@ -16,9 +16,12 @@
 #include "osl/neighboring8.h"
 #include "osl/moveOrder.h"
 #include "osl/applyMoveWithPath.h"
+#include "osl/pieceEval.h"
 
 #include "osl/hashEffectState.h"
 #include "osl/stat/ratio.h"
+#include <algorithm>
+
 namespace osl
 {
   namespace search
@@ -127,6 +130,7 @@ generateCaptureMoves(Piece target, MoveVector& moves) const
   Store store(moves);
   move_generator::Capture<P>::generate
     (static_cast<const NumEffectState&>(state), getPosition(target), store);
+  // 取る駒の成，相手の利きのあるなしで sort すると速い?
 }
 
 template <class State, class EvalT, class Checkmate>
@@ -145,8 +149,10 @@ examineCapture(QuiescenceRecord *record,
       generateCaptureMoves<P,PTYPE,false>(moves, last_move_piece);
     else
       generateCaptureMoves<P,PTYPE,true>(moves, last_move_piece);
+
+    SortCaptureMoves::sortByTakeBack(state, moves);
+
     recordGeneration<hasRecord>(record, PTYPE, moves);
-    // 取る駒の成，相手の利きのあるなしで sort すると速い?
     return examineMoves<P,true,hasRecord,hasRecord>
       (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, depth, ev,
        getPosition(last_move_piece));
@@ -541,17 +547,18 @@ takeBackValue(int alpha, int beta, eval_t ev, Position last_to)
   int cur_val;
   if (EffectUtil::isKingInCheck(P, state))
   {
+    cur_val = base_t::winValue(alt(P));
     move_action::Store store(moves);
     GenerateEscape<P>::generate(static_cast<const NumEffectState&>(state),
 				state.template getKingPiece<P>(), store);
-    cur_val = base_t::winValue(alt(P));
   }
   else
   {
-    generateCaptureMoves<P>(last_move_piece, moves);
     cur_val = ev.getVal();
     if (EvalTraits<P>::notLessThan(cur_val, beta))
       return cur_val;
+    generateCaptureMoves<P>(last_move_piece, moves);
+    SortCaptureMoves::sortByMovingPiece(moves);
   }
 
   if (examineTakeBack<P>(moves, cur_val, alpha, beta, ev))
@@ -625,6 +632,75 @@ staticValueWithThreat(eval_t ev)
 
   return result & (~0x1);
 }
+
+namespace osl
+{
+  namespace search
+  {
+    struct MovePtypeLessThan
+    {
+      static bool comparePromotion(Move l, Move r)
+      {
+	// 成る手から読む
+	const int promotion_l = getPromoteMask(l);
+	const int promotion_r = getPromoteMask(r);
+
+	return promotion_l > promotion_r;
+      }
+      bool operator()(Move l, Move r) const
+      {
+	const Ptype old_ptype_l = getOldPtype(l);
+	const Ptype old_ptype_r = getOldPtype(r);
+
+	// 安い駒から使う
+	if (old_ptype_l != old_ptype_r)
+	  return ptypeEvalTable.getVal(old_ptype_l) < ptypeEvalTable.getVal(old_ptype_r);
+	return comparePromotion(l, r);
+      }
+    };
+    template <class State>
+    struct MoveTargetLessThan
+    {
+      const State& state;
+      MoveTargetLessThan(const State& s) : state(s)
+      {
+      }
+      bool operator()(Move l, Move r) const
+      {
+	const Ptype capture_ptype_l = getCapturePtype(l);
+	const Ptype capture_ptype_r = getCapturePtype(r);
+
+	const Ptype old_ptype_l = getOldPtype(l);
+	const Ptype old_ptype_r = getOldPtype(r);
+
+	const Player turn = getPlayer(l);
+	
+	int value_l = ptypeEvalTable.getVal(capture_ptype_l);
+	if (state.hasEffectBy(alt(turn), getTo(l)))
+	  value_l -= ptypeEvalTable.getVal(old_ptype_l);
+	int value_r = ptypeEvalTable.getVal(capture_ptype_r);
+	if (state.hasEffectBy(alt(turn), getTo(r)))
+	  value_r -= ptypeEvalTable.getVal(old_ptype_r);
+	
+	// 実入の大きそうな手から指す
+	if (value_l != value_r)
+	  return value_l > value_r;
+
+	// 成る手から読む
+	return MovePtypeLessThan::comparePromotion(l, r);
+      }
+    };
+  } // anonymous namespace
+} // namespace osl
+
+template <class State>
+void osl::search::SortCaptureMoves::
+sortByTakeBack(const State& state, MoveVector& moves)
+{
+  std::sort(moves.begin(), moves.end(), 
+	    MoveTargetLessThan<typename State::effect_state_t>(state));
+}
+
 
 #endif /* _QUIESCENCESEARCH_TCC */
 // ;;; Local Variables:

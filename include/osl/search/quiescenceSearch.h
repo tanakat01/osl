@@ -168,6 +168,18 @@ namespace osl
       template <Player P>
       int staticValueWithThreat(eval_t ev);
     };
+
+    /**
+     * 安い駒の順にsort する.
+     */
+    struct SortCaptureMoves
+    {
+      /** 取り返しを考慮する．*/
+      template <class State>
+      static void sortByTakeBack(const State& state, MoveVector& moves);
+      /** 取る駒は考えない．*/
+      static void sortByMovingPiece(MoveVector& moves);
+    };
   } // namespace search
   using search::QuiescenceSearch;
 } // namespace osl
