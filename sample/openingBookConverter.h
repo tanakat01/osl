@@ -23,7 +23,7 @@ class OBState
 class OpeningBookConverter
 {
   osl::vector<OBState> states;
-  osl::vector<osl::record::OBMove> moves;
+  osl::vector<osl::record::opening::OBMove> moves;
  public:
   OpeningBookConverter(const char* filename);
   ~OpeningBookConverter() {};
