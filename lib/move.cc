@@ -1,7 +1,12 @@
 #include "osl/piece.h"
 #include "osl/move.h"
+#include <boost/static_assert.hpp>
 #include <iterator>
+
 namespace osl{
+
+BOOST_STATIC_ASSERT(sizeof(Move) == 4);
+
 std::ostream& operator<<(std::ostream& os,const Move move){
   Player turn=getPlayer(move);
   Ptype capturePtype=getCapturePtype(move);
@@ -41,3 +46,7 @@ std::ostream& csaShow(std::ostream& os,const Move move){
 }
 
 } //namespace osl
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
