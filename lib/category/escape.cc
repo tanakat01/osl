@@ -126,37 +126,41 @@ struct osl::category::ImmediateEscape::PositionAction
   {
   }
   template<Player P>
-  void doAction(Piece attacker, Position pos)
+  void doAction(Piece attacker, Position pos);
+};
+
+template<osl::Player P>
+void osl::category::ImmediateEscape::PositionAction::
+doAction(Piece attacker, Position pos)
+{
+  assert(P==alt(state->getTurn()));
+  const Piece p = state->getPieceAt(pos);	   // 盤の外かもしれない
+  if (isPiece(p) && (getOwner(p) == state->getTurn()))
   {
-    assert(P==alt(state->getTurn()));
-    const Piece p = state->getPieceAt(pos);	   // 盤の外かもしれない
-    if (isPiece(p) && (getOwner(p) == state->getTurn()))
+    MoveVector moves;
+    move_action::Store store(moves);
+    move_generator::Escape<PlayerTraits<P>::opponent,CategoryEnv::effect_state_t,move_action::Store>::
+      generateMoves(*state, p,state->getPieceAt(attackFrom), store);
+    for (size_t i=0; i<moves.size(); ++i)
     {
-      MoveVector moves;
-      move_action::Store store(moves);
-      move_generator::Escape<PlayerTraits<P>::opponent,CategoryEnv::effect_state_t,move_action::Store>::
-	generateMoves(*state, p,state->getPieceAt(attackFrom), store);
-      for (size_t i=0; i<moves.size(); ++i)
+      if (PawnDropCheckmate_t::isMember(*state, moves[i]))
+	continue;
+      const int diff = PieceEval::
+	computeDiffAfterMoveForRP(*state, moves[i]);
+      const bool supported 
+	= state->hasEffectBy(state->getTurn(), attackFrom);
+      const size_t index = 
+	probTable.getIndex(getPtype(p), supported, getPtype(attacker), diff);
+      const int prob = probTable[index];
+      if (prob <= limit)
       {
-	if (PawnDropCheckmate_t::isMember(*state, moves[i]))
-	  continue;
-	const int diff = PieceEval::
-	  computeDiffAfterMoveForRP(*state, moves[i]);
-	const bool supported 
-	  = state->hasEffectBy(state->getTurn(), attackFrom);
-	const size_t index = 
-	  probTable.getIndex(getPtype(p), supported, getPtype(attacker), diff);
-	const int prob = probTable[index];
-	if (prob <= limit)
-	{
-	  out->push_back(moves[i], prob);
-	  if (indexOut)		// FIXME: 遅いけどまあいいや
-	    *indexOut++ = index;
-	}
+	out->push_back(moves[i], prob);
+	if (indexOut)		// FIXME: 遅いけどまあいいや
+	  *indexOut++ = index;
       }
     }
   }
-};
+}
 
 void osl::category::ImmediateEscape::
 generate(const CategoryEnv& env, MoveLogProbVector& out, int *indices)
