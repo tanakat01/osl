@@ -37,7 +37,7 @@ OpeningBookConverter::OpeningBookConverter(const char *filename)
     int stateIndex=readInt(ifs);
     if (!ifs)
       break;
-    moves.push_back(osl::record::OBMove(move,stateIndex));
+    moves.push_back(osl::record::opening::OBMove(move,stateIndex));
   }
 }
 
@@ -66,7 +66,7 @@ OpeningBookConverter::write(const char* filename)
     writeInt(ofs, it->getBlackWinCount());
     writeInt(ofs, it->getWhiteWinCount());
   }
-  for (osl::vector<osl::record::OBMove>::const_iterator it = moves.begin();
+  for (osl::vector<osl::record::opening::OBMove>::const_iterator it = moves.begin();
        it != moves.end(); ++it)
   {
     writeInt(ofs, static_cast<int>(it->getMove()));
@@ -93,7 +93,7 @@ OpeningBookConverter::writeInNewFormat(std::ofstream& ofs)
     raw_weight.reserve(it->getNOBMove());
     for (int i = 0; i < it->getNOBMove(); i++)
     {
-      const osl::record::OBMove& move = moves[i + it->getOBMoveIndex()];
+      const osl::record::opening::OBMove& move = moves[i + it->getOBMoveIndex()];
       const OBState& state = states[move.getStateIndex()];
       if (osl::getPlayer(move.getMove()) == osl::BLACK)
 	raw_weight[i] = ((double) state.getBlackWinCount()
@@ -113,10 +113,11 @@ OpeningBookConverter::writeInNewFormat(std::ofstream& ofs)
     // writeInt(ofs, it->getWhiteWinCount());
   }
   int i = 0;
-  for (osl::vector<osl::record::OBMove>::const_iterator it = moves.begin();
+  for (osl::vector<osl::record::opening::OBMove>::const_iterator it = moves.begin();
        it != moves.end(); ++it, ++i)
   {
-    writeInt(ofs, static_cast<int>(it->getMove()));
+    osl::record::opening::OMove om(it->getMove());
+    writeInt(ofs, static_cast<int>(om));
     writeInt(ofs, it->getStateIndex());
     writeInt(ofs, weights[i]);
   }
@@ -156,7 +157,7 @@ OpeningBookConverter::writeInNewEditFormat(const char* filename)
     const int moveIndex = s.getOBMoveIndex();
     for (int i = 0; i < s.getNOBMove(); i++)
     {
-      const osl::record::OBMove& m = moves.at(moveIndex + i);
+      const osl::record::opening::OBMove& m = moves.at(moveIndex + i);
       const int nextState = m.getStateIndex();
       if (!visited[nextState])
       {
