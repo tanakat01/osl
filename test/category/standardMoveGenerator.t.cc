@@ -57,9 +57,9 @@ static void testFile(std::string const& fileName)
 	CPPUNIT_ASSERT(state.isAlmostValidMove(p->getMove()));
     }
     // 確率のテスト
-    int order=0;
+    int order=0, generated=0;
     const char *category=0;
-    OrderOfMove orderAnalyzer(env, move, &order, category);
+    OrderOfMove orderAnalyzer(env, move, &order, &generated, category);
     const MoveLogProb found = orderAnalyzer.generate(StandardMoveGenerator());
     CPPUNIT_ASSERT(found.validMove()
 		   || (std::cerr << state << move << "\n", 0));

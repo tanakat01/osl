@@ -37,11 +37,12 @@ int limit = 0;
 size_t firstSkip = 0;
 bool verbose = false;
 
-stat::Average totalOrderAverage, totalProbAverage;
+stat::Average totalProbAverage, totalOrderAverage, totalGeneratedAverage;
 const size_t phWidth = 200, phLength=8;
 stat::Histogram totalProbHistogram(phWidth, phLength);
 const size_t ohWidth = 10, ohLength=8;
 stat::Histogram totalOrderHistogram(ohWidth, ohLength);
+stat::Histogram totalGeneratedHistogram(ohWidth, ohLength);
 
 void testFile(const char *fileName);
 
@@ -49,22 +50,38 @@ struct CategoryRollBook : private ProbOfEachCategory::CallBack
 {
   struct Data
   {
+    /** カテゴリが付けた確率の平均，指手を作った時の順位の平均 */
     stat::Average prob, order;
   };
+private:
   typedef std::map<std::string, Data> map_t;
   map_t book;
+  /** 一時データ本当は隠すべき */
+  MoveLogProb analysisTarget;
+  bool alreadyFound;
   void found(const char *name, int prob)
   {
-    book[name].prob.add(prob);
+    if (! alreadyFound)
+    {
+      if (analysisTarget.getLogProb() == prob)
+      {
+	alreadyFound = true;
+	book[name].prob.add(prob);
+      }
+    }
   }
+public:
   void registerOrder(const char *name, int order)
   {
     book[name].order.add(order);
   }
+  
   template <class MG>
-  void analyzeMove(const CategoryEnv& env, Move move)
+  void analyzeMove(const CategoryEnv& env, const MoveLogProb& move)
   {
-    ProbOfEachCategory a(env, move, this);
+    ProbOfEachCategory a(env, move.getMove(), this);
+    alreadyFound = false;
+    analysisTarget = move;
     a.analyze(MG());
   }
   typedef std::multimap<int, std::pair<std::string, double>, std::greater<int> >
@@ -82,7 +99,7 @@ struct CategoryRollBook : private ProbOfEachCategory::CallBack
   void show(std::ostream& os) const
   {
     sorter_t sorter;
-    os << "\nname  norder  match\n";
+    os << "\nname  order  match\n";
     for (map_t::const_iterator p=book.begin(); p!=book.end(); ++p)
     {
       if (p->second.order.numElements())
@@ -92,7 +109,7 @@ struct CategoryRollBook : private ProbOfEachCategory::CallBack
     }
     show(os, sorter);
     sorter.clear();
-    os << "\nname prob.  match\n";
+    os << "\nname  prob.  match\n";
     for (map_t::const_iterator p=book.begin(); p!=book.end(); ++p)
     {
       if (p->second.prob.numElements())
@@ -134,12 +151,18 @@ int main(int argc, char **argv)
     usage(program_name);
 
   for (int i=0; i<argc; ++i)
+  {
+    if ((! verbose) && (i % 128 == 0))
+      std::cerr << '.';
     testFile(argv[i]);
+  }
 
   std::cout << "\n"
-	    << "order average " << totalOrderAverage.getAverage() << "\n";
+	    << "average order " << totalOrderAverage.getAverage() << "\n";
   totalOrderHistogram.show(std::cout);
-  std::cout << "prob. average " << totalProbAverage.getAverage() << "\n";
+  std::cout << "average generated " << totalGeneratedAverage.getAverage() << "\n";
+  totalGeneratedHistogram.show(std::cout);
+  std::cout << "average probability " << totalProbAverage.getAverage() << "\n";
   totalProbHistogram.show(std::cout);
   book.show(std::cout);
 }
@@ -171,7 +194,8 @@ void testFile(const char *filename)
 
   stat::Histogram probHistogram(phWidth,phLength);
   stat::Histogram orderHistogram(ohWidth, ohLength);
-  stat::Average orderAverage, probAverage;
+  stat::Histogram generatedHistogram(ohWidth, ohLength);
+  stat::Average orderAverage, generatedAverage, probAverage;
   ProbOfEachCategory::Reporter reporter(std::cout);
 
   for (size_t i=0; i<moves.size(); ++i)
@@ -181,18 +205,20 @@ void testFile(const char *filename)
     /** 定跡が終ってから */
     if (i >= firstSkip)
     {
-      int order=0;
+      int order=0, generated = 0;
       const char *category=0;
-      OrderOfMove orderAnalyzer(env, move, &order, category);
+      OrderOfMove orderAnalyzer(env, move, &order, &generated, category);
       const MoveLogProb found = orderAnalyzer.generate(StandardMoveGenerator());
       assert(found.validMove() 
 	     || (std::cerr << state << move << " " << found << " " << filename << "\n",0));
       orderHistogram.add(order);
       orderAverage.add(order);
+      generatedHistogram.add(generated);
+      generatedAverage.add(generated);
       probHistogram.add(found.getLogProb());
       probAverage.add(found.getLogProb());
       book.registerOrder(category, order);
-      book.analyzeMove<StandardMoveGenerator>(env, move);
+      book.analyzeMove<StandardMoveGenerator>(env, found);
 
       if (limit && (found.getLogProb() > limit))
       {
@@ -209,12 +235,17 @@ void testFile(const char *filename)
     state.doMove(move);
     history.push(move);
   }
-  std::cout << "arevage order " << orderAverage.getAverage() << "\t";
-  std::cout << "arevage prob. " << probAverage.getAverage() << "\n";
-
+  if (verbose)
+  {
+    std::cout << "arevage order " << orderAverage.getAverage() << "\t";
+    std::cout << "arevage prob. " << probAverage.getAverage() << "\n";
+  }
+  
   totalOrderAverage.merge(orderAverage);
-  totalProbAverage.merge(probAverage);
   totalOrderHistogram.merge(orderHistogram);
+  totalGeneratedAverage.merge(generatedAverage);
+  totalGeneratedHistogram.merge(generatedHistogram);
+  totalProbAverage.merge(probAverage);
   totalProbHistogram.merge(probHistogram);
 }
 

@@ -29,11 +29,12 @@ namespace osl
     typedef 
     CL<TakeBack, 
        CL<KingEscape, 
-	  CL<Check, 
-	     CL<JoiningPawns,
-		CL<SilverHeadOfLastKnight,
-		   CL<ImmediateEscape,
-		      CL<Classify<	// ここで GenerateAllMoves
+	  CL<ImmediateEscape,
+	     CL<ContinueCapture,
+		CL<JoiningPawns,
+		   CL<SilverHeadOfLastKnight,
+		      CL<Check, 
+			 CL<Classify<	// ここで GenerateAllMoves
       CL<Capture,
 	 CL<Escape,
 	    CL<StabInTheBack,
@@ -45,7 +46,7 @@ namespace osl
 			      CL<SlowApproach,
 				 CL<EnteringKing,
 				    CL<PtypePosition> > > > > > > > > > >
-    > > > > > > > >
+    > > > > > > > > >
     StandardMoveGenerator;
 
     /**

@@ -96,13 +96,14 @@ namespace osl
 	if (! env.history->hasLastMove()) 
 	  return;
 	const Move lastMove=env.history->lastMove();
-	const Piece attacker = env.state->getPieceAt(getTo(lastMove));
+	const Position pos = getTo(lastMove);
+	const Piece attacker = env.state->getPieceAt(pos);
 	const Player me = env.state->getTurn();
 	assert(isPiece(attacker));
 	assert(getOwner(attacker) == alt(me));
 
 	StoreMoveAction store(out);
-	PositionAction a(env.state, getTo(lastMove), &store);
+	PositionAction a(env.state, pos, &store);
 	env.state->forEachEffectOfPiece(attacker,a);
       }
       

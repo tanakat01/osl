@@ -2,6 +2,9 @@
  */
 #include "osl/category/capture.h"
 
+const osl::category::ProbTable& 
+osl::category::ContinueCapture::probTable(osl::category::Capture::probTable);
+
 const osl::category::ProbTable osl::category::Capture::probTable={{
   1000, // -2750
   1000, // -2718
