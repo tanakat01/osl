@@ -20,28 +20,36 @@ namespace osl{
   };
 
   template<Player P>
-  static inline bool betterThan(int v1,int v2);
+  bool betterThan(int v1,int v2);
 
   template<>
-  static inline bool betterThan<BLACK>(int v1,int v2){
+  inline bool betterThan<BLACK>(int v1,int v2){
     return v1>v2;
   }
 
   template<>
-  static inline bool betterThan<WHITE>(int v1,int v2){
+  inline bool betterThan<WHITE>(int v1,int v2){
     return v1<v2;
   }
 
+  inline bool betterThan(Player p, int v1,int v2)
+  {
+    if (p == BLACK)
+      return betterThan<BLACK>(v1,v2);
+    else
+      return betterThan<WHITE>(v1,v2);
+  }
+
   template<Player P>
-  static inline int betterBy(int v1,int v2);
+  int betterBy(int v1,int v2);
     
   template<>
-  static inline int betterBy<BLACK>(int v1,int v2){
+  inline int betterBy<BLACK>(int v1,int v2){
     return std::max(v1,v2);
   }
 
   template<>
-  static inline int betterBy<WHITE>(int v1,int v2){
+  inline int betterBy<WHITE>(int v1,int v2){
     return std::min(v1,v2);
   }
 } // namespace osl
