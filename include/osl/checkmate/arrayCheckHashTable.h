@@ -12,7 +12,7 @@
 #include <cassert>
 
 /** 以下を定義すると局面の優越関係による (dis)proof number の初期化を行う */
-// #define USE_ESTIMATION_BY_DOMINANCE
+#define USE_ESTIMATION_BY_DOMINANCE
 
 #define BOOST_DISABLE_ASSERTS
 namespace osl
