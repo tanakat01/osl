@@ -59,6 +59,13 @@ namespace osl
     }
   };
 
+  /**
+   * doUndoMove を呼ぶためのインターフェース
+   * 
+   * ApplyMoveOfTurn::doUndoMove(state, move, function);
+   * のように使う。
+   * ApplyMove と違って Player をtemplate 引数にする必要がない
+   */  
   struct ApplyMoveOfTurn
   {
     template <class State, class Func>
