@@ -52,6 +52,7 @@ OBJS = 	trace.o boardKey.o \
 	$(patsubst %.o,stat/%.o,$(STAT_OBJS)) \
 	$(patsubst %.o,utility/%.o,$(UTILITY_OBJS)) \
 	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS)) \
+	stl/pool_allocator.o \
 	addEffectTable.o doUndoMoveLock.o perfmon.o ptypeList.o \
 	offset.o offset32.o pieceTable.o directionTable.o ptypeTable.o \
 	ptype.o position.o player.o bitXmask.o piece.o \
@@ -123,7 +124,7 @@ phony-mkdir:
 	-mkdir effect_action move_generator move_classifier \
 	  search search/analyzer utility ntesuki \
 	  checkmate checkmate/h_estimator checkmate/h_seed checkmate/analyzer \
-	  category stat record ntesuki game_playing > /dev/null 2>&1 
+	  category stat record ntesuki game_playing stl > /dev/null 2>&1 
 
 libosl.a : $(OBJS)
 	-mkdir .objs

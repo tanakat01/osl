@@ -2,4 +2,5 @@ checkHashPerf
 checkMovePerf
 generatorPerf
 isCheckPerf
+pin_perf
 simpleMovePerf
