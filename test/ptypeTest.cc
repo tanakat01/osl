@@ -1,4 +1,6 @@
 #include "osl/ptype.h"
+#include "osl/ptypeTraits.h"
+#include "osl/ptypeTable.h"
 #include <iostream>
 #include <iomanip>
 #include <cppunit/TestCase.h>
@@ -36,6 +38,25 @@ extern bool isShortTest;
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PtypeTest);
 
+namespace osl
+{
+  inline void for_each_piece_ptype(void (*func)(Ptype))
+  {
+    for (int i=static_cast<int>(PTYPE_PIECE_MIN);i<=static_cast<int>(PTYPE_MAX);i++)
+    {
+      func(static_cast<Ptype>(i));
+    }
+  }
+  
+  inline void for_each_ptype(void (*func)(Ptype))
+  {
+    for (int i=static_cast<int>(PTYPE_MIN);i<=static_cast<int>(PTYPE_MAX);i++)
+    {
+      func(static_cast<Ptype>(i));
+    }
+  }
+}
+
 void PtypeTest::testInput(){
   std::istringstream is("GOLD ROOK PPAWN PAWN PGOLD PBISHOP");
   Ptype g;
@@ -56,7 +77,7 @@ void PtypeTest::testInput(){
 
 void PtypeTest::testCanDropTo(){
   CPPUNIT_ASSERT_EQUAL( false, (PtypePlayerTraits<PAWN,BLACK>::canDropTo(Position(4,1))));
-  CPPUNIT_ASSERT_EQUAL( false, canDropTo(BLACK,PAWN,Position(4,1)));
+  CPPUNIT_ASSERT_EQUAL( false, Ptype_Table.canDropTo(BLACK,PAWN,Position(4,1)));
 }
 void PtypeTest::testMayPromote(){
   CPPUNIT_ASSERT((PtypePlayerTraits<PAWN,BLACK>::mayPromote(Position(9,2))));

@@ -2,6 +2,9 @@
 #define _MOVE_GENERATOR_PROMOTE_TCC
 
 #include "osl/move_generator/promote.h"
+#include "osl/direction.h"
+#include "osl/directionTraits.h"
+#include "osl/ptypeTraits.h"
 namespace osl
 {
   namespace move_generator

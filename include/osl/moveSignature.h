@@ -2,6 +2,7 @@
 #define _MOVE_SIGNATURE_H
 #include "osl/carray.h"
 #include "osl/ptype.h"
+#include "osl/ptypeTraits.h"
 #include <iosfwd>
 
 namespace osl{

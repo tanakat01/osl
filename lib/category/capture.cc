@@ -80,7 +80,7 @@ struct osl::category::ContinueCapture::PositionAction
 	out->push_back(m1);
       }
       if ((! isBasic(attackerPtype))
-	  || canDropTo(state->getTurn(), attackerPtype, pos))
+	  || Ptype_Table.canDropTo(state->getTurn(), attackerPtype, pos))
       {
 	// no promotion move
 	const Move m2(attackFrom, pos, attackerPtype,

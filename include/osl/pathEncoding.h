@@ -4,6 +4,7 @@
 #define _PATH_ENCODING_H
 
 #include "osl/move.h"
+#include "osl/carray.h"
 #include "osl/carray2d.h"
 #include <iosfwd>
 namespace osl

@@ -215,7 +215,7 @@ namespace osl
 	    && Direction_Table.nextPosition(P, to, U).canPromote(P)
 	    && env.state->hasPieceOnStand(P, PAWN)
 	    && (env.state->getPieceOnBoard(to) == Piece::EMPTY())
-	    && (canDropTo(P, PAWN, to)))
+	    && (Ptype_Table.canDropTo(P, PAWN, to)))
 	{
 	  out.push_back(Move(to, PAWN, P));
 	}

@@ -1,4 +1,6 @@
 #include "osl/direction.h"
+#include "osl/directionTraits.h"
+#include "osl/directionTable.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <iostream>

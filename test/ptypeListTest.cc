@@ -1,4 +1,5 @@
 #include "osl/ptypeList.h"
+#include "osl/ptypeList.tcc"
 #include "osl/loki.h"
 #include <iostream>
 #include <cppunit/TestCase.h>

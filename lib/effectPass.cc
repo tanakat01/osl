@@ -1,7 +1,6 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 #include "osl/effectPass.h"
+#include "osl/ptypeTable.h"
+
 void osl::PtypeOToEffectPass::init()
 {
   masks.fill();
@@ -13,13 +12,6 @@ void osl::PtypeOToEffectPass::init()
     for(int i=static_cast<int>(PPAWN);i<=static_cast<int>(ROOK);i++){
       Ptype ptype=static_cast<Ptype>(i);
       PtypeO ptypeO=newPtypeO(player,ptype);
-#if 0
-      if(ptype==KING){
-	// 相手の効きが1個貫いていると仮定すると都合が良い
-	masks[static_cast<int>(ptypeO)-PTYPEO_MIN]=static_cast<EffectPass>(0xff00ff00);
-      }
-      else
-#endif
       {
 	int mask=Ptype_Table.getMoveMask(ptype);
 	if(pl==-1){ /* 白の時は方向を反転する */
