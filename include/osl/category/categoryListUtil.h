@@ -44,6 +44,9 @@ namespace osl
       {
 	return false;
       }
+      /**
+       * 全てのカテゴリの手を生成し out に貯める
+       */
       template <typename Categories, typename State>
       static void gatherAllMoves(Categories, const State& state, const MoveStack&,
 				 int limit, MoveLogProbSet& out);

@@ -9,11 +9,17 @@ namespace osl
   class MoveStack;
   namespace category
   {
+    /**
+     * カテゴリに渡す環境をまとめたもの
+     */
     struct CategoryEnv
     {
       typedef NumEffectState effect_state_t;
+      /** 局面 */
       const effect_state_t *state;
+      /** 確率の上限 (これ以上指されにくいものは作らない) */
       int limit;
+      /** 今までの指手．top() が last move */
       const MoveStack *history;
       // KillerMoveTable *killers ...
 

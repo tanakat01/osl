@@ -4,17 +4,20 @@
 #define _PROBTABLE_H
 
 #include "osl/carray.h"
-#include "osl/moveVector.h"
-#include "osl/moveLogProbVector.h"
-#include "osl/pieceEval.h"
 namespace osl
 {
+  class MoveVector;
+  class MoveLogProbVector;
   namespace category
   {
+    /**
+     * 標準の確率表
+     */
     struct ProbTable
     {
       /**
        * -2750以上32ごとのprobを与える。
+       * @param 取り返し値
        */
       const CArray<int,172> prob32;
       int getProbOfPieceValue(int diff) const
@@ -30,26 +33,12 @@ namespace osl
 	}
       }
       template <class State>
-      int getProb(const State& state, Move m) const
-      {
-	  const int diff = PieceEval::
-	    computeDiffAfterMoveForRP(state, state.getTurn(), m);
-	  return getProbOfPieceValue(diff);
-      }
+      int getProb(const State& state, Move m) const;
       
       template <class State>
       void addProbability(const State& state, 
 			  const MoveVector& rawMoves, int limit,
-			  MoveLogProbVector& out) const
-      {
-	for (MoveVector::const_iterator p=rawMoves.begin(); 
-	     p!=rawMoves.end(); ++p)
-	{
-	  const int moveProb = getProb(state, *p);
-	  if (moveProb <= limit) 
-	    out.push_back(*p, moveProb);
-	}
-      }
+			  MoveLogProbVector& out) const;
       
     };
   } // namespace category
