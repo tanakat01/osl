@@ -16,7 +16,7 @@ namespace osl
   /**
    * [Position*(Player*Ptype)] ^2
    *
-   * TODO: pieceEval にならって diffWithMove を作れば局面評価が速くなる．
+   * TODO: PtypeO を使って書き直す
    */
   class PiecePairEvalTable
   {
@@ -168,47 +168,52 @@ namespace osl
     }
 
     /**
-     * 駒が indexOld から indexNew に動いたときの値の調整
+     * 駒が indexOld から indexNew に動いたときの値の差分
      * @param state 動く前の局面
      * @param indexOld 駒+移動元
      * @param indexNew 駒+移動先
      */
     template<class State>
-    void adjustPairs(const State& state, unsigned int indexOld, unsigned int indexNew)
+    static int adjustPairs(const State& state, 
+			   unsigned int indexOld, unsigned int indexNew)
     {
+      int diff = 0;
       for(int i=0;i<PIECE_SIZE;i++) {
 	const unsigned int target = 
 	  PiecePairEvalTable::getIndexOfPieceNum(state, i);
-	val -= piecePairEvalTable.valueOf(target, indexOld);
+	diff -= piecePairEvalTable.valueOf(target, indexOld);
 	// 以下は target==indexOld で1回以上(駒台)マッチ
-	val += piecePairEvalTable.valueOf(target, indexNew);
+	diff += piecePairEvalTable.valueOf(target, indexNew);
       }
-      val -= piecePairEvalTable.valueOf(indexOld, indexNew); // 足しすぎた分
-      val += piecePairEvalTable.valueOf(indexNew, indexNew);
+      diff -= piecePairEvalTable.valueOf(indexOld, indexNew); // 足しすぎた分
+      diff += piecePairEvalTable.valueOf(indexNew, indexNew);
+      return diff;
     }
     template<class State>
-    void adjustPairs(const State& state, 
+    static int adjustPairs(const State& state, 
 		     unsigned int indexOld, unsigned int indexOld2, 
 		     unsigned int indexNew, unsigned int indexNew2)
     {
+      int diff = 0;
       for(int i=0;i<PIECE_SIZE;i++) {
 	const unsigned int target = 
 	  PiecePairEvalTable::getIndexOfPieceNum(state, i);
-	val += piecePairEvalTable.valueOf(target, indexNew);
-	val += piecePairEvalTable.valueOf(target, indexNew2);
-	val -= piecePairEvalTable.valueOf(target, indexOld);
-	val -= piecePairEvalTable.valueOf(target, indexOld2);
+	diff += piecePairEvalTable.valueOf(target, indexNew);
+	diff += piecePairEvalTable.valueOf(target, indexNew2);
+	diff -= piecePairEvalTable.valueOf(target, indexOld);
+	diff -= piecePairEvalTable.valueOf(target, indexOld2);
       }
 
-      val -= piecePairEvalTable.valueOf(indexOld, indexNew);
-      val -= piecePairEvalTable.valueOf(indexOld, indexNew2);
-      val -= piecePairEvalTable.valueOf(indexOld2, indexNew);
-      val -= piecePairEvalTable.valueOf(indexOld2, indexNew2);
-      val += piecePairEvalTable.valueOf(indexOld, indexOld2);
+      diff -= piecePairEvalTable.valueOf(indexOld, indexNew);
+      diff -= piecePairEvalTable.valueOf(indexOld, indexNew2);
+      diff -= piecePairEvalTable.valueOf(indexOld2, indexNew);
+      diff -= piecePairEvalTable.valueOf(indexOld2, indexNew2);
+      diff += piecePairEvalTable.valueOf(indexOld, indexOld2);
 
-      val += piecePairEvalTable.valueOf(indexNew, indexNew);
-      val += piecePairEvalTable.valueOf(indexNew, indexNew2);
-      val += piecePairEvalTable.valueOf(indexNew2, indexNew2);
+      diff += piecePairEvalTable.valueOf(indexNew, indexNew);
+      diff += piecePairEvalTable.valueOf(indexNew, indexNew2);
+      diff += piecePairEvalTable.valueOf(indexNew2, indexNew2);
+      return diff;
     }
     
     /** この時 state は move する前
@@ -221,13 +226,19 @@ namespace osl
       assert(state.getPieceAt(from) != PIECE_EMPTY);
       assert(state.getPieceAt(to) == PIECE_EMPTY);
 #endif
+      val += diffAfterSimpleMove(state, from, to, promoteMask);
+    }
+    template<class State> 
+    static int diffAfterSimpleMove(State const& state,
+				   Position from, Position to, int promoteMask)
+    {
       const Piece oldPiece=state.getPieceAt(from);
       const Piece newPiece=promoteWithMask(oldPiece,promoteMask); // pos が不正確
       const Player player = getOwner(oldPiece);
       const Ptype newPtype = getPtype(newPiece);
       const unsigned int indexOld = PiecePairEvalTable::indexOf(oldPiece);
       const unsigned int indexNew = PiecePairEvalTable::indexOf(player, to, newPtype);
-      adjustPairs(state, indexOld, indexNew);
+      return adjustPairs(state, indexOld, indexNew);
     }
     /** この時 state は undo する前 
      * from から to に戻るので undoSimpleMove とは from と to の扱いが逆
@@ -244,17 +255,22 @@ namespace osl
       const Ptype newPtype = getPtype(newPiece);
       const unsigned int indexOld = PiecePairEvalTable::indexOf(oldPiece);
       const unsigned int indexNew = PiecePairEvalTable::indexOf(player, from, newPtype);
-      adjustPairs(state, indexOld, indexNew);
+      val += adjustPairs(state, indexOld, indexNew);
     }
     template<class State> 
     void doPutMove(State const& state,Position to,Ptype ptype){
 #ifdef PIECE_PAIR_EXTRA_DEBUG
       assert(state.getPieceAt(to) == PIECE_EMPTY);
 #endif
+      val += diffAfterPutMove(state, to, ptype);
+    }
+    template<class State> 
+    static int diffAfterPutMove(State const& state,Position to,Ptype ptype)
+    {
       const Player player = state.getTurn();
       const unsigned int indexOld = PiecePairEvalTable::indexOf(player, OFFBOARD, ptype);
       const unsigned int indexNew = PiecePairEvalTable::indexOf(player, to, ptype);
-      adjustPairs(state, indexOld, indexNew);
+      return adjustPairs(state, indexOld, indexNew);
     }
     template<class State> 
     void undoPutMove(State const& state,Position to,Ptype ptype){
@@ -264,7 +280,7 @@ namespace osl
       const Player player = state.getTurn();
       const unsigned int indexOld = PiecePairEvalTable::indexOf(state.getPieceAt(to));
       const unsigned int indexNew = PiecePairEvalTable::indexOf(player, OFFBOARD, ptype);
-      adjustPairs(state, indexOld, indexNew);
+      val += adjustPairs(state, indexOld, indexNew);
     }
     template<class State> 
     void doCaptureMove(State const& state,Position from, Position to, Piece victim,int promoteMask){
@@ -272,6 +288,13 @@ namespace osl
       assert(state.getPieceAt(from) != PIECE_EMPTY);
       assert(state.getPieceAt(to) != PIECE_EMPTY);
 #endif
+      val += diffAfterCaptureMove(state, from, to, victim, promoteMask);
+    }
+    template<class State> 
+    static int diffAfterCaptureMove(State const& state,
+				    Position from, Position to, 
+				    Piece victim,int promoteMask)
+    {
       const Piece oldPiece=state.getPieceAt(from);
       const Piece newPiece=promoteWithMask(oldPiece,promoteMask); // pos が不正確
       const Player player = getOwner(oldPiece);
@@ -282,7 +305,7 @@ namespace osl
       const unsigned int indexVictim = PiecePairEvalTable::indexOf(victim);
       const unsigned int indexCaptured = 
 	PiecePairEvalTable::indexOf(player, OFFBOARD, unpromote(getPtype(victim)));
-      adjustPairs(state, indexOld, indexVictim, indexNew, indexCaptured);
+      return adjustPairs(state, indexOld, indexVictim, indexNew, indexCaptured);
     }
     template<class State> 
     void undoCaptureMove(State const& state,Position from, Position to, Ptype capturePtype,int promoteMask){
@@ -299,9 +322,25 @@ namespace osl
 
       const unsigned int indexDiscarded = PiecePairEvalTable::indexOf(player, OFFBOARD, unpromote(capturePtype));
       const unsigned int indexRevived = PiecePairEvalTable::indexOf(alt(player), to, capturePtype);
-      adjustPairs(state, indexOld, indexDiscarded, indexNew, indexRevived);
+      val += adjustPairs(state, indexOld, indexDiscarded, indexNew, indexRevived);
     }
+    template <class State>
+    int diffWithMove(const State& state, Move move) const
+    {
+      const Position from=getFrom(move);
+      const Position to=getTo(move);
+      if (from==OFFBOARD)
+	return diffAfterPutMove(state, to,getPtype(move));
 
+      const Ptype ptypeCaptured=getCapturePtype(move);
+      if (ptypeCaptured != PTYPE_EMPTY)
+	return diffAfterCaptureMove(state, from, to,
+			     newPiece(alt(getPlayer(move)),
+				      ptypeCaptured, 0, to), // 駒番号はいい加減，後日interfaceを直す
+			     getPromoteMask(move));
+
+      return diffAfterSimpleMove(state, from,to,getPromoteMask(move));
+    }
   private:
     static int minusInfty(Int2Type<BLACK>)
     {

@@ -55,7 +55,7 @@ OBJS = testAll.o generateAllMovesTest.o boardTest.o ptypeTest.o playerTest.o pie
 # 
 # checkmateSearcherTest.o 
 
-# piecePair は実現確率に向かない
+# composit でない piecePair は置いておく
 # piecePairMtdfIDTest.o 
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))

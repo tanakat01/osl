@@ -32,8 +32,12 @@ namespace osl
     template<class State,Player P>
     int computeValWithMove(State& state,Move move) const
     {
+      const int valEv = ev.computeValWithMove<State,P>(state,move);
+      // 自玉に王手なら pairEv の方は計算する必要がない
+      if (valEv == ev.minusInfty<P>() + EvalTraits<P>::delta*2)
+	return minusInfty<P>() + EvalTraits<P>::delta*2;
       // TODO: 2ヶ所でdoUndoMove するのは本当は無駄
-      return composeValue(ev.computeValWithMove<State,P>(state,move), 
+      return composeValue(valEv, 
 			  pairEv.computeValWithMove<State,P>(state,move));
     }
     /** 実現確率探索用 */
