@@ -71,8 +71,11 @@ namespace osl
 	}
 	// サイズを増やさないように探す
 	SimpleHashRecord *result = find(key);
-	if ((numRecordAfterFull++ == 0) && capacity)
+	if ((result == 0) && (numRecordAfterFull++ == 0) && capacity)
+	{
 	  std::cerr << "table full!\n";
+	  throw TableFull();
+	}
 	return result;
       }
     };
@@ -100,6 +103,11 @@ void osl::search::SimpleHashTable::
 setMinimumRecordLimit(int newLimit)
 {
   table->setMinimumRecordLimit(newLimit);
+}
+int osl::search::SimpleHashTable::
+getMinimumRecordLimit() const
+{
+  return table->getMinimumRecordLimit();
 }
 
 osl::search::SimpleHashRecord * 

@@ -1,6 +1,7 @@
 #ifndef _MTDF_TCC
 #define _MTDF_TCC
 #include "osl/search/shouldPromoteCut.h"
+#include "osl/search/simpleHashTable.h"
 #include "osl/category/categoryListUtil.h"
 #include <stdexcept>
 #include <iostream>
@@ -69,6 +70,11 @@ computeBestMoveIteratively(int limit, Move lastMove, const int step,
   catch (NoMoreTime&)
   {
     std::cerr << "time limit over\n";
+    return bestMove;
+  }
+  catch (TableFull&)
+  {
+    std::cerr << "table full\n";
     return bestMove;
   }
   catch (std::exception& e)
