@@ -10,6 +10,36 @@ namespace osl
 {
   namespace stat
   {
+    struct DoubleReader
+    {
+      virtual ~DoubleReader() {}
+      virtual double read() = 0;
+    };
+    struct DoubleConstReader : public DoubleReader
+    {
+      const double value;
+      explicit DoubleConstReader(double v) : value(v)
+      {
+      }
+      double read()
+      {
+	return value;
+      }
+    };
+    struct DoubleArrayReader : public DoubleReader
+    {
+      const double *array;
+      size_t cur;
+      explicit DoubleArrayReader(const double *a) : array(a), cur(0)
+      {
+      }
+      double read()
+      {
+	return array[cur++];
+      }
+    };
+    
+
     /**
      * incrementaly compute out=Ap
      * where A = X^tX
@@ -49,7 +79,7 @@ namespace osl
        * @param diag_inv used in order to make diagonal preconditioner of X^tX
        * @return #instances
        */
-      size_t computeXtY(const double *y, double *xty, double *diag_inv) const;
+      size_t computeXtY(DoubleReader& y, double *xty, double *diag_inv) const;
     };    
 
     /**

@@ -6,6 +6,7 @@
 #include "osl/record/csa.h"
 #include "osl/record/kisen.h"
 #include "osl/numEffectState.h"
+#include "osl/effectUtil.h"
 
 #include <iostream>
 #include <cstdlib>
@@ -27,6 +28,12 @@ void processKifu (osl::vector<Move> const& moves)
   NumEffectState state((SimpleState(HIRATE)));
   for (size_t i=0; i<moves.size (); ++i)
     {
+      if (EffectUtil::isKingInCheck(alt(state.getTurn()), state))
+      {
+	// 自分の手番で相手の王が利きがある => 直前の手が非合法手
+	std::cerr << "e"; // state;
+	break;
+      }
       std::cout << state << std::endl;
       state.doMove(moves[i]);
     }
