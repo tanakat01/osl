@@ -495,7 +495,6 @@ escapeNormalPiece(const NumEffectState& state,
 }
 
 template <osl::Player P>
-inline
 void osl::search::QuiescenceGenerator<P>::
 escapeAll(const NumEffectState& state, MoveVector& moves) 
 {
