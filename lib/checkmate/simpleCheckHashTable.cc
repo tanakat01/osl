@@ -44,7 +44,10 @@ namespace osl
   
     CheckHashRecord * SimpleCheckHashTable::allocate(const HashKey& key)
     {
-      return &(*table)[key];
+      CheckHashRecord *result = &(*table)[key];
+      if (result->blackStand != key.blackStand())
+	result->blackStand = key.blackStand();
+      return result;
     }
 
     void SimpleCheckHashTable::clear(){
