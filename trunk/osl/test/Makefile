@@ -57,10 +57,10 @@ GXX=g++
 		  [ -s $@ ] || rm -f $@
 
 %Test: %Test.o
-	$(CXX) $(CXXFLAGS) -D_TESTHEADER_=\"$@.h\" -D_TESTCLASS_=$@ -o $@ testOne.cc $< $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
+	$(CXX) $(CXXFLAGS) -o $@ testOne.cc $< $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
 # make binary forcibly adding -O0 flags so that gdb can well trace the program
 %Test.gdb: %Test.cc
-	$(CXX) $(CXXFLAGS) -D_TESTHEADER_=\"$(@:.gdb=.h)\" -D_TESTCLASS_=$(@:.gdb=) -o $@ -O0 testOne.cc $< $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
+	$(CXX) $(CXXFLAGS) -o $@ -O0 testOne.cc $< $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
 
 -include $(patsubst %.cc,.deps/%.d,$(SRCS))
 

@@ -3,6 +3,9 @@
 #include "osl/csa.h"
 #include "osl/evalHashEffectState.h"
 #include <fstream>
+
+CPPUNIT_TEST_SUITE_REGISTRATION(evalTest);
+
 using namespace osl;
 void evalTest::setUp(){
   state=CsaString(

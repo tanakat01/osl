@@ -9,6 +9,8 @@
 #  include <hash_map>
 #endif
 
+CPPUNIT_TEST_SUITE_REGISTRATION(hashTest);
+
 using namespace osl;
 
 void hashTest::testShow(){
