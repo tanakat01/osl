@@ -250,14 +250,15 @@ template <class State, class EvalT, class Checkmate>
 template <osl::Player P>
 inline
 int osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
-staticValue(int depth, eval_t ev)
+staticValue(eval_t ev, int alpha)
 {
+  ++node_count;
 #if 1
   const int cur_val = ev.getVal();
   return cur_val;
 #else
   // 未完成 (8/5)
-  return staticValueWithThreat<P>(ev);
+  return staticValueWithThreat<P>(ev, alpha);
 #endif
 }
 
@@ -281,7 +282,7 @@ search(int alpha, int beta, int depth, eval_t ev, Position last_to)
     if (depth <= 0)
       return takeBackValue<P>(alpha, beta, ev, last_to);
     // 王手でなければパスを認めるので最初に静的評価値を求める
-    cur_val = staticValue<P>(depth, ev);
+    cur_val = staticValue<P>(ev, alpha); // ちょっとalpha に色をつける?
     if (EvalTraits<P>::notLessThan(cur_val, beta))
       return cur_val;
     alpha = EvalTraits<P>::max(alpha, cur_val);
@@ -473,7 +474,7 @@ searchMain(QuiescenceRecord *record, bool isKingInCheck, int cur_val,
       return cur_val;
   }
   // cut しなかった
-  assert(EvalTraits<P>::notLessThan(beta, cur_val));
+  assert(EvalTraits<P>::betterThan(beta, cur_val));
 #ifndef DONT_USE_CHECKMATE
   // しょうがないので詰将棋 (シミュレーションのみ) を呼ぶ
   {
@@ -510,6 +511,8 @@ bool osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 examineTakeBack(const MoveVector& moves,
 		int& cur_val, int& alpha, int beta, eval_t ev)
 {
+  assert(EvalTraits<P>::notLessThan(alpha, cur_val));
+  assert(EvalTraits<P>::notLessThan(beta, alpha));
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
     eval_t newEv = ev;
@@ -519,10 +522,10 @@ examineTakeBack(const MoveVector& moves,
     QSearchNextTakeBack<QuiescenceSearch,P> 
       helper(result, this, alpha, beta, newEv);
     ApplyMoveWithPath<P>::doUndoMove(state, path, *p, helper);
-    if (EvalTraits<P>::betterThan(result, cur_val))
+    if (EvalTraits<P>::notLessThan(result, cur_val))
     {
       cur_val = result;
-      if (EvalTraits<P>::betterThan(result, alpha))
+      if (EvalTraits<P>::notLessThan(result, alpha))
       {
 	alpha = result;
 	if (EvalTraits<P>::notLessThan(result, beta))
@@ -530,6 +533,7 @@ examineTakeBack(const MoveVector& moves,
       }
     }
   }
+  assert(EvalTraits<P>::betterThan(beta, cur_val));
   return false;
 }
 
@@ -539,6 +543,9 @@ bool osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 examineTakeBack2(const MoveVector& moves,
 		 int& threat2, int& threat1, int beta, eval_t ev)
 {
+  assert(EvalTraits<P>::notLessThan(threat1, threat2));
+  assert(EvalTraits<P>::betterThan(beta, threat1));
+  int best_value = threat2;
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
     eval_t newEv = ev;
@@ -546,22 +553,28 @@ examineTakeBack2(const MoveVector& moves,
 
     int result;
     QSearchNextTakeBack<QuiescenceSearch,P> 
-      helper(result, this, threat1, beta, newEv);
+      helper(result, this, threat2, beta, newEv);
     ApplyMoveWithPath<P>::doUndoMove(state, path, *p, helper);
-    if (EvalTraits<P>::betterThan(result, threat2))
+    if (EvalTraits<P>::betterThan(result, best_value))
     {
-      if (EvalTraits<P>::betterThan(result, threat1))
+      best_value = result;
+      if (EvalTraits<P>::notLessThan(result, beta))
       {
 	threat2 = threat1;
-	threat1 = result;
-	if (EvalTraits<P>::notLessThan(result, beta))
-	  return true;
-      }
-      else 
-      {
-	threat2 = result;
+	threat1 = best_value;
+	return true;
       }
     }
+  }
+
+  if (EvalTraits<P>::betterThan(best_value, threat1))
+  {
+    threat2 = threat1;
+    threat1 = best_value;
+  }
+  else if (EvalTraits<P>::betterThan(best_value, threat2))
+  {
+    threat2 = best_value;
   }
   return false;
 }
@@ -588,18 +601,22 @@ takeBackValue(int alpha, int beta, eval_t ev, Position last_to)
   else
   {
     cur_val = ev.getVal();
-    if (EvalTraits<P>::notLessThan(cur_val, beta))
-      return cur_val;
+    if (EvalTraits<P>::betterThan(cur_val, alpha))
+    {
+      alpha = cur_val;
+      if (EvalTraits<P>::notLessThan(cur_val, beta))
+	return cur_val;
+    }
     generateCaptureMoves<P>(last_move_piece, moves);
     // 今のところ sort しない方が速そう
     // SortCaptureMoves::sortByMovingPiece(moves);
   }
 
+  assert(EvalTraits<P>::notLessThan(alpha, cur_val));
   if (examineTakeBack<P>(moves, cur_val, alpha, beta, ev))
     return cur_val;
 
   // cut しなかった
-  assert(EvalTraits<P>::notLessThan(beta, cur_val));
 #ifndef DONT_USE_CHECKMATE
   // しょうがないので詰将棋 (シミュレーションのみ) を呼ぶ
   {
@@ -617,57 +634,77 @@ takeBackValue(int alpha, int beta, eval_t ev, Position last_to)
 template <class State, class EvalT, class Checkmate>
 template <osl::Player P>
 int osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
-staticValueWithThreat(eval_t ev)
+staticValueWithThreat(eval_t ev, int alpha)
 {
+  const int FirstThreat = 20; //6;
+  const int SecondThreat = 2;
+
   assert(! EffectUtil::isKingInCheck(P, state));
+  const Player O = PlayerTraits<P>::opponent;
   const int static_value = ev.getVal();
+#if 0
+  // 枝刈の作業中, 何故か探索ノード数が増える
+  const int o_beta = EvalTraits<O>::min
+    (static_value - FirstThreat*(static_value - alpha),
+     base_t::winValue(O)); 
+#endif
+  const int o_beta = base_t::winValue(O);
   int threat1 = static_value;
   int threat2 = static_value;
+  if (EvalTraits<O>::notLessThan(static_value, o_beta))
+    return static_value;
   
   assert(state.getTurn() == P);
   state.changeTurn();
   path.pushMove(MOVE_INVALID);
 
-  const Player O = PlayerTraits<P>::opponent;
   assert(! EffectUtil::isKingInCheck(O, state));
 
+  assert(EvalTraits<O>::betterThan(o_beta, threat1));
   MoveVector moves;
   generateCaptureMoves<O,ROOK,false>(moves, PIECE_EMPTY);
-  examineTakeBack2<O>(moves, threat2, threat1, base_t::winValue(O), ev);
+  if (examineTakeBack2<O>(moves, threat2, threat1, o_beta, ev))
+    goto finish;
 
   moves.clear();
   generateCaptureMoves<O,BISHOP,false>(moves, PIECE_EMPTY);
-  examineTakeBack2<O>(moves, threat2, threat1, base_t::winValue(O), ev);
+  if (examineTakeBack2<O>(moves, threat2, threat1, o_beta, ev))
+    goto finish;
   
   moves.clear();
   generateCaptureMoves<O,GOLD,false>(moves, PIECE_EMPTY);
-  examineTakeBack2<O>(moves, threat2, threat1, base_t::winValue(O), ev);
+  if (examineTakeBack2<O>(moves, threat2, threat1, o_beta, ev))
+    goto finish;
 
   moves.clear();
   generateCaptureMoves<O,SILVER,false>(moves, PIECE_EMPTY);
-  examineTakeBack2<O>(moves, threat2, threat1, base_t::winValue(O), ev);
+  if (examineTakeBack2<O>(moves, threat2, threat1, o_beta, ev))
+    goto finish;
 
   moves.clear();
   generateCaptureMoves<O,KNIGHT,false>(moves, PIECE_EMPTY);
-  examineTakeBack2<O>(moves, threat2, threat1, base_t::winValue(O), ev);
+  if (examineTakeBack2<O>(moves, threat2, threat1, o_beta, ev))
+    goto finish;
 
   moves.clear();
   generateCaptureMoves<O,LANCE,false>(moves, PIECE_EMPTY);
-  examineTakeBack2<O>(moves, threat2, threat1, base_t::winValue(O), ev);
+  if (examineTakeBack2<O>(moves, threat2, threat1, o_beta, ev))
+    goto finish;
 
   moves.clear();
   generateCaptureMoves<O,PAWN,false>(moves, PIECE_EMPTY);
-  examineTakeBack2<O>(moves, threat2, threat1, base_t::winValue(O), ev);
+  if (examineTakeBack2<O>(moves, threat2, threat1, o_beta, ev))
+    goto finish;
 
+finish:
   path.popMove(MOVE_INVALID);
   state.changeTurn();
 
-  const int FirstThreat = 20; //6;
-  const int SecondThreat = 2;
   const int result1 = (static_value - (static_value - threat1)/FirstThreat);
   const int result2 = (static_value - (static_value - threat2)/SecondThreat);
-
-  return EvalTraits<O>::max(result1, result2) & (~0x1);
+  
+  const int result = EvalTraits<O>::max(result1, result2) & (~0x1);
+  return result;
 }
 
 namespace osl

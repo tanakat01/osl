@@ -28,6 +28,7 @@ void usage(const char *program_name)
 
 int depth = -4;
 bool verbose = false;
+size_t skip_first = 0;
 
 int main(int argc, char **argv)
 {
@@ -37,11 +38,13 @@ int main(int argc, char **argv)
   extern char *optarg;
   extern int optind;
   char c;
-  while ((c = getopt(argc, argv, "d:vh")) != EOF)
+  while ((c = getopt(argc, argv, "d:s:vh")) != EOF)
   {
     switch(c)
     {
     case 'd':	depth = atoi(optarg);
+      break;
+    case 's':	skip_first = atoi(optarg);
       break;
     case 'v':	verbose = true;
       break;
@@ -73,10 +76,10 @@ int main(int argc, char **argv)
   }
 }
 
-size_t totalCycles=0;
-size_t positions = 0;
 void qsearch(const char *filename)
 {
+  double totalCycles=0;
+  double positions = 0;
   Record rec=CsaFile(filename).getRecord();
   HashEffectState state(rec.getInitialState());
   const vector<osl::Move> moves=rec.getMoves();
@@ -89,39 +92,43 @@ void qsearch(const char *filename)
   size_t i=0;
   while (true)
   {
-    qsearch_t qs(state, table);
-    qsearch_t qsnull(state, nulltable);
-    const Position lastTo = (i > 0) 
-      ? getTo(moves[i-1]) 
-      : state.getKingPosition(alt(state.getTurn()));
-    if (verbose)
-      std::cerr << i << " " << lastTo << "\n";
-    if (verbose)
+    if (i >= skip_first)
     {
-      const char *logfile = "/tmp/q-w-table.log";
-      unlink(logfile);
-      QSearchLog::init(logfile);
-    }
-    clock_start();
-    const int val = qs.search(state.getTurn(), ev, lastTo);
-    totalCycles += clock_stop();
-    if (verbose)
-    {
-      const char *logfile = "/tmp/q-wo-table.log";
-      unlink(logfile);
-      QSearchLog::init(logfile);
-    }
-    const int valnull = qsnull.search(state.getTurn(), ev, lastTo);
-    if (verbose || (valnull != val))
-    {
-      std::cerr << state << "\n";
-      std::cerr << ev.getVal() << " " ;
-      if (! EffectUtil::isKingInCheck(state.getTurn(), state))
-	std::cerr  << ((state.getTurn() == BLACK)
-		       ? qs.staticValueWithThreat<BLACK>(ev) 
-		       : qs.staticValueWithThreat<WHITE>(ev)) << " ";
-      std::cerr << val << " " << valnull << "\n";
-      // break;
+      qsearch_t qs(state, table);
+      qsearch_t qsnull(state, nulltable);
+      const Position lastTo = (i > 0) 
+	? getTo(moves[i-1]) 
+	: state.getKingPosition(alt(state.getTurn()));
+      if (verbose)
+	std::cerr << i << " " << lastTo << "\n";
+      if (verbose)
+      {
+	const char *logfile = "/tmp/q-w-table.log";
+	unlink(logfile);
+	QSearchLog::init(logfile);
+      }
+      clock_start();
+      const int val = qs.search(state.getTurn(), ev, lastTo);
+      totalCycles += clock_stop();
+      if (verbose)
+      {
+	const char *logfile = "/tmp/q-wo-table.log";
+	unlink(logfile);
+	QSearchLog::init(logfile);
+      }
+      const int valnull = qsnull.search(state.getTurn(), ev, lastTo);
+      if (verbose || (valnull != val))
+      {
+	std::cerr << state << "\n";
+	std::cerr << ev.getVal() << " " ;
+	if (! EffectUtil::isKingInCheck(state.getTurn(), state))
+	  std::cerr  << ((state.getTurn() == BLACK)
+			 ? qs.staticValueWithThreat<BLACK>(ev) 
+			 : qs.staticValueWithThreat<WHITE>(ev)) << " ";
+	std::cerr << val << " " << valnull << "\n";
+	// break;
+      }
+      positions += qs.nodeCount();
     }
     if (i >= moves.size())
       break;
@@ -129,7 +136,6 @@ void qsearch(const char *filename)
     ApplyMoveOfTurn::doMove(ev, state, move);
     ApplyMoveOfTurn::doMove(state, move);
   } 
-  positions += i;
   std::cerr << totalCycles << " / " << positions << " = " << totalCycles/positions << "\n";
   std::ofstream os("quiescencestat.dot");
   search::analyzer::DotAnalyzerAll analyzer(table, os);

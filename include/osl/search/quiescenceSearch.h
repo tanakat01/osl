@@ -62,6 +62,10 @@ namespace osl
       SimpleHashTable& table;
       Checkmate *checkmateSearcher;
       PathEncoding path;
+      /**
+       * 探索ノード数
+       */
+      int node_count;
     public:
       typedef typename base_t::eval_t eval_t;
       using base_t::isWinValue;
@@ -132,7 +136,7 @@ namespace osl
 			  int& curVal, MoveVector& working, int& alpha, 
 			  int beta, int depth, eval_t ev, Piece lastPiece);
       template <Player P>
-      int staticValue(int depth, eval_t ev);
+      int staticValue(eval_t ev, int alpha);
     public:
       /**
        * @return cut できるか
@@ -169,7 +173,20 @@ namespace osl
       bool examineTakeBack2(const MoveVector& moves,
 			    int& cur_val, int& alpha, int beta, eval_t ev);
       template <Player P>
-      int staticValueWithThreat(eval_t ev);
+      int staticValueWithThreat(eval_t ev, int alpha);
+      template <Player P>
+      int staticValueWithThreat(eval_t ev)
+      {
+	return staticValueWithThreat<P>(ev, base_t::winValue(alt(P)));
+      }
+      int staticValueWithThreat(eval_t ev)
+      {
+	if (state.getTurn() == BLACK)
+	  return staticValueWithThreat<BLACK>(ev);
+	else
+	  return staticValueWithThreat<WHITE>(ev);
+      }
+      int nodeCount() const { return node_count; }
     };
 
     /**
