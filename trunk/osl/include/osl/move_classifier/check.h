@@ -13,7 +13,7 @@ namespace osl
     template <Player P>
     struct Check
     {
-      template <class State>
+      template<class State>
       static bool isOpenCheck(const State& state, 
 			      Ptype ptype,Position from,Position to){
 	return KingOpenMove<PlayerTraits<P>::opponent>::isKingOpenMove(state,ptype,from,to);
@@ -21,7 +21,7 @@ namespace osl
       /**
        * promote move の時 ptypeはpromote後のもの
        */
-      template <class State>
+      template<class State>
       static bool isDirectCheck(const State& state, 
 				Ptype ptype,Position to){
 	/**
@@ -40,7 +40,7 @@ namespace osl
       /**
        * promote move の時 ptypeはpromote後のもの
        */
-      template <class State>
+      template<class State>
       static bool isCheck(const State& state, 
 			  Ptype ptype,Position from,Position to){
 	if(isDirectCheck(state,ptype,to)) return true;

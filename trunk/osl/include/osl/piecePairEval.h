@@ -27,7 +27,9 @@ namespace osl
   {
   public:
     static const unsigned int maxPositionIndex = 82;
-    static const unsigned int maxPtypeOIndex = PTYPEO_MAX - PTYPEO_MIN + 1;
+    // static const unsigned int maxPtypeOIndex = PTYPEO_MAX - PTYPEO_MIN + 1;
+    // defined in ptype.h
+    static const unsigned int maxPtypeOIndex = PTYPEO_SIZE;
     static const unsigned int maxPieceIndex = maxPositionIndex*maxPtypeOIndex;
     static const unsigned int maxPairIndex = maxPieceIndex*maxPieceIndex;
   private:
@@ -146,7 +148,7 @@ namespace osl
     static void forEachRelation(F f);
   };
 
-  /** user must initialize this befor use */
+  /** user must initialize this before use */
   extern const PiecePairEvalTable piecePairEvalTable;
 
   /**
