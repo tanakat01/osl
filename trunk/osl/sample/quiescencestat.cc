@@ -96,7 +96,7 @@ void qsearch(const char *filename)
 	    << (double)totalCycles/i/2 << "\n";
   std::ofstream os("quiescencestat.dot");
   search::analyzer::DotAnalyzer analyzer(table, os);
-  analyzer.analyze(state.getHash(), 1);
+  analyzer.analyzeQuiescence(state.getHash());
 }
 
 /* ------------------------------------------------------------------------- */

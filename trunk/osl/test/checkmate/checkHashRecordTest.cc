@@ -43,9 +43,11 @@ void checkHashRecordTest::testTwins()
   // CPPUNIT_ASSERT(! move.findLoop(pathAfter));
 }
 
+extern bool isShortTest;
 void checkHashRecordTest::testSize()
 {
-  std::cerr << sizeof(CheckHashRecord) <<"\n";
+  if (! isShortTest)
+    std::cerr << sizeof(CheckHashRecord) <<"\n";
   CPPUNIT_ASSERT(sizeof(CheckHashRecord) <= 128u);
 }
 

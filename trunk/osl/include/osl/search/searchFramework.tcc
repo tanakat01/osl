@@ -199,7 +199,7 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
   }
 
   /** 詰将棋に渡す深さ root の下だけ大きめに．あまり深い時はoracle だけ */
-
+#if 0
   int checkMateMax
     = (record && (curDepth() == 1))
     ? checkmate::limitToCheckCount(3500)
@@ -209,13 +209,29 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
 	    && (curDepth() <= 5)))
        ? checkmate::limitToCheckCount(curLimit)
        : 1);
-
+#else
+  int checkMateMax = 1;
+  if (record && (curDepth() == 1))
+    checkMateMax = checkmate::limitToCheckCount(3500);
+  else if (record && (curDepth() == 2))
+    checkMateMax = 1000;
+  else if (record && (curDepth() == 3))
+    checkMateMax = 200;
+  else if (((rootLimit - curLimit) <= 600) || (curDepth() <= 5))
+    checkMateMax = checkmate::limitToCheckCount(curLimit);
+#endif
   bestMove = MoveLogProb();	// invalidate
 
   if (curLimit < 100)
   {
     // 手を生成できそうにないが，王手とテーブルのチェックだけはした
+    // 一応シミュレーションも毎回呼ぶ
+    goto try_checkmate;
+#if 0
+    if (checkMateMax > 1)
+      goto try_checkmate;
     goto move_generation_failure;
+#endif
   }
 
   // テーブルにある手を試す
@@ -266,7 +282,8 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
       }
     }
   }
-    
+
+try_checkmate:    
 #ifndef DONT_USE_CHECKMATE
   if ((! record) && (checkMateMax > 1))
       record = base_t::table->allocate(state.getHash(), curLimit);
@@ -307,7 +324,9 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
   }
 check_mate_done:
 #endif
-
+  if (curLimit < 100)
+    goto move_generation_failure;
+    
   // 既にテーブルに登録された手を試す
   if (record)
   {
