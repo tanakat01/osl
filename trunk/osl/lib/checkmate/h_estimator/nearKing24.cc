@@ -54,7 +54,7 @@ namespace osl
       CArray<double,NearKing24::wlength> NearKing24::disproof_weights;
       double NearKing24::proof_intercept = 0.0;
       double NearKing24::disproof_intercept = 0.0;
-      const int NearKing24::max;
+      int NearKing24::max = 20;
 
       NearKing24::relative_ptypeo_t NearKing24::reverse_ptypeo = 
       {{

@@ -248,7 +248,7 @@ selectBestAttackMoveMain(const PathEncoding& path,
 
   bestResultInSolved
     = betterForAttack(bestResultInSolved, this->bestResultInSolved);
-#ifdef CHECK_EXTRA_LIMIT
+#ifdef CHECK_EXTRA_LIMIT_PROOF
   // (分母が)いい加減な平均
   const unsigned int proofAverage = 
     1 + (sumProofs / (moves.size()+1)); // guard against div by 0 
@@ -369,7 +369,7 @@ selectBestDefenseMove(const PathEncoding& path,
 
   bestResultInSolved 
     = betterForDefense(bestResultInSolved, this->bestResultInSolved);
-#ifdef CHECK_EXTRA_LIMIT
+#ifdef CHECK_EXTRA_LIMIT_DISPROOF
   const unsigned int disproofAverage
     = 1 + (sumDisproofs / (moves.size() +1)); // guard against div by 0 
   return std::min(check_extra_limit_max, disproofAverage);

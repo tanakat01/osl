@@ -19,7 +19,7 @@ namespace osl
       CArray<double,EffectKing24::wlength> EffectKing24::disproof_weights;
       double EffectKing24::proof_intercept = 0.0;
       double EffectKing24::disproof_intercept = 0.0;
-      const int EffectKing24::max;
+      int EffectKing24::max = 20;
 
       EffectKing24::index2offset_t EffectKing24::white_index2offset =
       {{

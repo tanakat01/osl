@@ -15,6 +15,9 @@ namespace osl
      */
     struct PieceCost
     {
+      static const CArray<signed char, PTYPE_SIZE> attack_sacrifice_cost;
+      static const CArray<signed char, PTYPE_SIZE> defense_capture_cost;
+      
       /** 攻撃側の move に対する cost を計算する */
       template <class State>
       static void setAttackCost(Player attacker, const State&, 
@@ -31,14 +34,6 @@ template<typename State> inline
 void osl::checkmate::PieceCost::
 setAttackCost(Player attacker, const State& state, CheckMove& move)
 {
-  static const CArray<signed char,PTYPE_MAX+1> sacrificeCost = 
-    { 0, 0,			// empty, edge
-      2, 4, 4, 4,		// ppawn - psilver
-      8, 8,			// pbishop, prook
-      0, 8, 			// king, gold
-      1, 4, 4, 4,
-      6, 6,
-    };
   const Position from=getFrom(move.move);
   const Position to=getTo(move.move);
   const Ptype capturePtype = getCapturePtype(move.move);
@@ -55,7 +50,7 @@ setAttackCost(Player attacker, const State& state, CheckMove& move)
   {
     {
       const Ptype ptype = getPtype(move.move);
-      move.cost_proof = sacrificeCost[ptype] /* *8 */;
+      move.cost_proof = attack_sacrifice_cost[ptype] /* *8 */;
     }
   }
 }
@@ -67,18 +62,10 @@ setDefenseCost(Player attacker, const State& state, CheckMove& move)
   const Position to=getTo(move.move);
   const Ptype capturePtype = getCapturePtype(move.move);
 
-  static const CArray<signed char, PTYPE_MAX+1> captureCost = 
-    { 0, 0,			// empty, edge
-      0, -2, -2, -2,		// ppawn - psilver
-      -3, -3,			// pbishop, prook
-      0, -2, 			// king, gold
-      0, -1, -1, -2,
-      -2, -2,
-    };
   // ただでとれる駒は先にとる
   if (! state.hasEffectBy(attacker,to))
   {
-    move.cost_disproof = captureCost[capturePtype];
+    move.cost_disproof = defense_capture_cost[capturePtype];
   }
 }
 

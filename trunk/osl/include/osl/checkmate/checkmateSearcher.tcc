@@ -285,7 +285,7 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
     unsigned int currentDisproofNumber, childBestDisproofNumber;
     CheckMove *bestMove;
     ProofDisproof bestResultInSolved;
-#ifdef CHECK_EXTRA_LIMIT
+#ifdef CHECK_EXTRA_LIMIT_PROOF
     const unsigned int proofAverage =
 #endif
       record->selectBestAttackMove(path, childBestProofNumber,
@@ -354,10 +354,10 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
     check_assert(! isFinal(pdp));
     check_assert(record->useMaxInsteadOfSum
 		 || (bestMove->record->distance > record->distance));
-#ifdef CHECK_EXTRA_LIMIT
+#ifdef CHECK_EXTRA_LIMIT_PROOF
     const unsigned int nextProofLimit
       = addWithSaturation(proofLimit, childSecondBestProofNumber, proofAverage)
-      - bestMove->costProof;
+      - bestMove->cost_proof;
 #else
     const unsigned int nextProofLimit
       = ((proofLimit <= childSecondBestProofNumber)
@@ -597,11 +597,8 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
     unsigned int currentProofNumber, childBestProofNumber;
     ProofDisproof bestResultInSolved;
     CheckMove *bestMove;
-#ifdef CHECK_EXTRA_LIMIT
-    unsigned int disproofAverage;
-#endif
-#ifdef CHECK_EXTRA_LIMIT
-    disproofAverage =
+#ifdef CHECK_EXTRA_LIMIT_DISPROOF
+    const unsigned int disproofAverage =
 #endif
       record->selectBestDefenseMove(path, childBestDisproofNumber,
 				    childSecondBestDisproofNumber,
@@ -699,7 +696,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
     check_assert(! isFinal(bestMove->record->proofDisproof));
     const unsigned int nextProofLimit
       = proofLimit-currentProofNumber+childBestProofNumber;
-#ifdef CHECK_EXTRA_LIMIT
+#ifdef CHECK_EXTRA_LIMIT_DISPROOF
     const unsigned int nextDisproofLimit
       = addWithSaturation(disproofLimit, 
 			  childSecondBestDisproofNumber, disproofAverage)

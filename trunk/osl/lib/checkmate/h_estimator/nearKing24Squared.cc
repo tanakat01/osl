@@ -20,7 +20,7 @@ namespace osl
       CArray<double,NearKing24Squared::wlength> NearKing24Squared::disproof_weights;
       double NearKing24Squared::proof_intercept = 0.0;
       double NearKing24Squared::disproof_intercept = 0.0;
-      const int NearKing24Squared::max;
+      int NearKing24Squared::max = 20;
     } // namespace h_estimator
   } // namespace checkmate
 } // namespace osl

@@ -43,7 +43,7 @@ namespace osl
 	static weights_t proof_weights;
 	static weights_t disproof_weights;
 	static double proof_intercept, disproof_intercept;
-	static const int max = 20;
+	static int max;
 	typedef CArray<Offset,24> index2offset_t;
 	static index2offset_t black_index2offset, white_index2offset;
 	static int saturate(double v)
