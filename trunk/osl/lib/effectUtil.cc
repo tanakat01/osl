@@ -18,12 +18,12 @@ namespace osl
 
 struct osl::EffectUtil::SelectMostValuable
 {
-  const SimpleBoard& state;
+  const SimpleState& state;
   Player target;
   Position moveFrom;
   Piece result;
   int resultValue;
-  SelectMostValuable(const SimpleBoard& s, Player t, Position f) 
+  SelectMostValuable(const SimpleState& s, Player t, Position f) 
     : state(s), target(t), moveFrom(f),
       result(PIECE_EMPTY), resultValue(0)
   {
@@ -49,7 +49,7 @@ struct osl::EffectUtil::SelectMostValuable
 };
 
 osl::Piece osl::EffectUtil::
-mostValuableEffectOfMoveNotKing(Player target, const SimpleBoard& state, Move m)
+mostValuableEffectOfMoveNotKing(Player target, const SimpleState& state, Move m)
 {
   SelectMostValuable selector(state, target, getFrom(m));
   forEachEffectPieceOfMove(state, m, selector);

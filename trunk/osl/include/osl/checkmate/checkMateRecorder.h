@@ -8,7 +8,7 @@
 
 namespace osl
 {
-  class BitSimpleState;
+  class PawnMaskState;
   namespace checkmate
   {
     class CheckHashRecord;
@@ -20,7 +20,7 @@ namespace osl
       static const char *leaveReason;
 
       static std::ostream& stream();
-      static void dumpRecord(const BitSimpleState& state,
+      static void dumpRecord(const PawnMaskState& state,
 			     const CheckHashRecord *record, 
 			     unsigned int proofLimit,
 			     unsigned int disProofLimit,

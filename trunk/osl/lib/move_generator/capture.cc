@@ -12,8 +12,8 @@ namespace osl
   {
     // explicit template instantiation
     template Capture<NumEffectState, move_action::Store>;
-    template Capture<SimpleBoard, move_action::Store>;
-    template Capture<BitSimpleState, move_action::Store>;
+    template Capture<SimpleState, move_action::Store>;
+    template Capture<PawnMaskState, move_action::Store>;
   } // namespace move_generator
 } // namespace osl
 // ;;; Local Variables:

@@ -6,7 +6,7 @@
 #include "osl/record/csaString.h"
 #include "osl/perfmon.h"
 #include "osl/moveVector.h"
-#include "osl/bitSimpleState.h"
+#include "osl/pawnMaskState.h"
 #include "osl/doUndoMoveLock.h"
 #if 1
 #  include "osl/numEffectState.h"
@@ -34,7 +34,7 @@ class AddEffectTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testMoveMember );
   CPPUNIT_TEST_SUITE_END();
 private:
-  osl::BitSimpleState state;
+  osl::PawnMaskState state;
 public:
   AddEffectTest();
   void testMove();
@@ -68,7 +68,7 @@ AddEffectTest::AddEffectTest(){
 }
 
 template<typename State>
-static void testDrop(BitSimpleState& state){
+static void testDrop(PawnMaskState& state){
   State eState(state);
   MoveVector moves;
   move_action::Store store(moves);
@@ -97,9 +97,9 @@ void AddEffectTest::testDrop(){
 }
 
 template<typename State>
-static void testMove(BitSimpleState& state){
+static void testMove(PawnMaskState& state){
   {
-    BitSimpleState state1=CsaString(
+    PawnMaskState state1=CsaString(
 "P1-KY-KE *  *  * -OU * -KE-KY\n"
 "P2 *  *  *  *  *  * -KI-KA * \n"
 "P3-FU * -FU-FU-HI-GI * +RY * \n"
@@ -127,7 +127,7 @@ static void testMove(BitSimpleState& state){
 		   (std::cerr << moves << std::endl,0));
   }
   {
-    BitSimpleState state1=CsaString(
+    PawnMaskState state1=CsaString(
 "P1-KY-KE * -KI *  * -GI+RY-KY\n"
 "P2 *  *  * -OU *  * -KI *  * \n"
 "P3-FU * -GI-FU-FU-FU *  * -FU\n"
@@ -184,7 +184,7 @@ void AddEffectTest::testMove(){
 }
 
 template<typename State>
-static void testOpen(BitSimpleState& state){
+static void testOpen(PawnMaskState& state){
   {
     State eState(state);
     MoveVector moves;
@@ -195,7 +195,7 @@ static void testOpen(BitSimpleState& state){
 		   (std::cerr << moves << std::endl,0));
   }
   {
-    BitSimpleState state1=CsaString(
+    PawnMaskState state1=CsaString(
 "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
 "P2 * -HI *  *  *  *  * -KA * \n"
 "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
@@ -232,13 +232,13 @@ static bool isAddEffectMove(State& state,Position pos,Move move){
 template<typename State>
 static void testMoveFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
-  BitSimpleState state=rec.getInitialState();
+  PawnMaskState state=rec.getInitialState();
   State eState(state);
   std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     MoveVector allMoves;
     Store store(allMoves);
-    AllMoves<SimpleBoard,Store>::
+    AllMoves<SimpleState,Store>::
       generateMoves(eState.getTurn(),eState,store);
     for(int y=1;y<=9;y++)
       for(int x=9;x>0;x--){

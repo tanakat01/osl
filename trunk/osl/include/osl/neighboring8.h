@@ -3,14 +3,14 @@
 #ifndef _NEIGHBORING8_H
 #define _NEIGHBORING8_H
 
-#include "osl/bitSimpleState.h"
+#include "osl/pawnMaskState.h"
 #include "osl/direction.h"
 namespace osl
 {
   struct Neighboring8
   {
   private:
-    static bool hasEffectFromTo(const BitSimpleState& state,
+    static bool hasEffectFromTo(const PawnMaskState& state,
 				PtypeO ptypeo, Position from, 
 				Position target, Direction d)
     {
@@ -19,7 +19,7 @@ namespace osl
 	&& state.hasEffectFromTo(ptypeo, from, target);
     }
   public:
-    static bool hasEffectFromNeighboring8(const BitSimpleState& state,
+    static bool hasEffectFromNeighboring8(const PawnMaskState& state,
 					  PtypeO ptypeo, Position from, 
 					  Position target)
     {

@@ -12,7 +12,7 @@ namespace osl
   template <class State>  struct DoUndoMoveLockSimple;
   template <class State>  struct DoUndoMoveLockCapture;
   template <class State>  struct DoUndoMoveLockDrop;
-  class BitSimpleState;
+  class PawnMaskState;
   /**
    * @param EvalT can be PieceEval
    */
@@ -34,7 +34,7 @@ namespace osl
     friend class DoUndoMoveLockCapture<EvalState>;
     friend class DoUndoMoveLockDrop<EvalState>;
   public:
-    explicit EvalState(const BitSimpleState& state);
+    explicit EvalState(const PawnMaskState& state);
     virtual ~EvalState();
     /** この辺のメソッドの内容を変えたら ApplyDoUndo{Simple,Drop,Capture}Move の内容も変更すること */
     void doSimpleMove(Position from, Position to, int promoteMask)

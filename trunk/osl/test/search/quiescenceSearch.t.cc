@@ -29,7 +29,7 @@ public:
   void testCaptureWhite();
   void testCaptureCheck();
   void testCaptureCheckMate();
-  /** SimpleBoard と NumEffectState で同じ結果が出ることを確認する 
+  /** SimpleState と NumEffectState で同じ結果が出ることを確認する 
    * (手生成の順番が違う)
    */
   void testEquality();
@@ -336,11 +336,11 @@ void QuiescenceSearchTest::testCaptureCheckMate()
 static void testIsEvalValueConsistent(std::string const& fileName)
 {
   Record rec=CsaFile(fileName).getRecord();
-  BitSimpleState state(rec.getInitialState());
+  PawnMaskState state(rec.getInitialState());
   NumEffectState neState(state);
   const std::vector<osl::Move> moves=rec.getMoves();
 
-  typedef QuiescenceSearch<BitSimpleState,PieceEval> qsearch_t;
+  typedef QuiescenceSearch<PawnMaskState,PieceEval> qsearch_t;
   typedef QuiescenceSearch<NumEffectState,PieceEval> ne_qsearch_t;
 
   qsearch_t qs(state);

@@ -1,5 +1,5 @@
 #include "recursiveDoUndoMove.h"
-#include "osl/bitSimpleState.h"
+#include "osl/pawnMaskState.h"
 #include "osl/evalHashEffectState.h"
 #include "osl/record/record.h"
 #include "osl/record/csaString.h"
@@ -21,7 +21,7 @@ class evalTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testDoUndoMove );
   CPPUNIT_TEST_SUITE_END();
 private:
-  osl::BitSimpleState state;
+  osl::PawnMaskState state;
 public:
   void setUp();
   void testBug();
@@ -141,7 +141,7 @@ void evalTest::testSoma(){
   }
 }
 void evalTest::testBug(){
-  BitSimpleState bugState=CsaString(
+  PawnMaskState bugState=CsaString(
 "P1-KY-KE * -KI *  *  * -KE-KY\n"
 "P2 * -OU-GI * -KI * -HI *  * \n"
 "P3 * -FU *  * -FU-GI-KA * -FU\n"

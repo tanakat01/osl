@@ -2,7 +2,7 @@
  */
 #include "osl/doUndoMoveLock.h"
 #include "osl/doUndoMoveLock.tcc"
-#include "osl/bitSimpleState.h"
+#include "osl/pawnMaskState.h"
 
 osl::DoUndoMoveLockCleanUp::~DoUndoMoveLockCleanUp()
 {

@@ -42,7 +42,7 @@ BOARD_OBJS = boardTest.o ptypeTest.o \
 	moveSorterTest.o playerTest.o pieceTest.o \
 	kanjiPrintTest.o fixedCapacityVectorTest.o compositEvalTest.o  \
 	piecePairEvalTest.o \
-	evalTest.o pieceEval.t.o bitSimpleStateTest.o bitXmaskTest.o hashTest.o \
+	evalTest.o pieceEval.t.o pawnMaskState.t.o bitXmaskTest.o hashTest.o \
 	directionTest.o effectTest.o fixedProbabilityMovesTest.o \
 	carray2dTest.o moveMapTest.o pieceStandTest.o \
 	boardBitMaskTest.o progress.t.o \

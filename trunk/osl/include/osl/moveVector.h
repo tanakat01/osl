@@ -5,11 +5,11 @@
 #include <iosfwd>
 namespace osl
 {
-  class SimpleBoard;
+  class SimpleState;
   class MoveVector : public FixedCapacityVector<Move,MoveMax>
   {
   public:
-    bool isValidAll(const SimpleBoard& state) const;
+    bool isValidAll(const SimpleState& state) const;
   };
   std::ostream& operator<<(std::ostream& os,MoveVector const& mv);
 } 

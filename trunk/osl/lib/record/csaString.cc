@@ -1,6 +1,6 @@
 #include "osl/record/csaString.h"
 #include "osl/record/csa.h"
-#include "osl/bitSimpleState.h"
+#include "osl/pawnMaskState.h"
 #include <cassert>
 
 #if __GNUC__ == 2
@@ -29,7 +29,7 @@ namespace record
   Record const& CsaString::getRecord() const{
     return *rec;
   }
-  BitSimpleState const& CsaString::getInitialState() const{
+  PawnMaskState const& CsaString::getInitialState() const{
     return rec->getInitialState();
   }
 

@@ -1,4 +1,4 @@
-#include "osl/bitSimpleState.h"
+#include "osl/pawnMaskState.h"
 #include "osl/moveLogProb.h"
 #include "osl/csaString.h"
 #include "osl/numEffectState.h"
@@ -18,7 +18,7 @@ class captureEscapeMoveGenTest : public CppUnit::TestFixture {
   CPPUNIT_TEST(testBug37to);
   CPPUNIT_TEST_SUITE_END();
  private:
-  osl::BitSimpleState state;
+  osl::PawnMaskState state;
  public:
   void setUp();
   void testGenerate();
@@ -70,7 +70,7 @@ void captureEscapeMoveGenTest::testGenerate(){
 }
 
 void captureEscapeMoveGenTest::testGenerate2(){
-  BitSimpleState bugState=CsaString(
+  PawnMaskState bugState=CsaString(
 "P1-KY-KE * -KI *  *  * -KE-KY\n"
 "P2 * -OU-GI * -KI * -HI *  * \n"
 "P3 * -FU *  * -FU-GI-KA-FU-FU\n"
@@ -100,7 +100,7 @@ void captureEscapeMoveGenTest::testGenerate2(){
 }
 
 void captureEscapeMoveGenTest::testBug37to(){
-  BitSimpleState bugState=CsaString(
+  PawnMaskState bugState=CsaString(
 "P1 * -KE * -KI *  *  * -KE-KY\n"
 "P2 *  * -GI *  * -HI-GI *  * \n"
 "P3-KY-OU-KI * -FU * -KA-FU * \n"

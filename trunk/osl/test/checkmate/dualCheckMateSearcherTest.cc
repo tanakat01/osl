@@ -30,7 +30,7 @@ using namespace osl::checkmate;
  */
 void dualCheckMateSearcherTest::testCheck()
 {
-  BitSimpleState state=CsaString(
+  PawnMaskState state=CsaString(
     "P1+NY+TO *  *  *  * -OU-KE-KY\n"
     "P2 *  *  *  *  * -GI-KI *  *\n"
     "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -85,7 +85,7 @@ void dualCheckMateSearcherTest::testCheck()
 
 void dualCheckMateSearcherTest::testInfty(){
 
-  BitSimpleState state=CsaString(
+  PawnMaskState state=CsaString(
 "P1-KY * -KI-KE *  *  *  * +UM\n"
 "P2 *  *  *  * -OU * -GI *  * \n"
 "P3-FU * -KE-FU-FU-FU * -KA-FU\n"
@@ -119,7 +119,7 @@ void dualCheckMateSearcherTest::testInfty(){
 }
 
 void dualCheckMateSearcherTest::testInfty2(){
-  BitSimpleState state=CsaString(
+  PawnMaskState state=CsaString(
 "P1-KY-KE *  *  * -OU * -KE+KA\n"
 "P2 *  * +FU * -KI *  *  *  * \n"
 "P3-FU *  * -FU-GI-KI * -FU-FU\n"

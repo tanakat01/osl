@@ -4,10 +4,10 @@
 #include "osl/record/csa.h"
 #include "osl/record/csaString.h"
 #include "osl/moveVector.h"
-#include "osl/bitSimpleState.h"
+#include "osl/pawnMaskState.h"
 #include "osl/doUndoMoveLock.h"
 
-typedef osl::BitSimpleState test_state_t;
+typedef osl::PawnMaskState test_state_t;
 
 #include <algorithm>
 #include <iostream>
@@ -24,7 +24,7 @@ class generateEscapeMovesTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testMoveMember );
   CPPUNIT_TEST_SUITE_END();
 private:
-  osl::BitSimpleState state;
+  osl::PawnMaskState state;
 public:
   void setUp();
   void testValid();
@@ -60,9 +60,9 @@ void generateEscapeMovesTest::setUp(){
 
 
 template<typename State>
-static void testValid(BitSimpleState& state){
+static void testValid(PawnMaskState& state){
   {
-    BitSimpleState state1=CsaString(
+    PawnMaskState state1=CsaString(
 "P1-KY-KE-GI-KI-OU * -GI-KE-KY\n"
 "P2 *  *  *  *  *  * -KI *  * \n"
 "P3-FU * -FU-FU-FU-FU *  * -FU\n"
@@ -110,7 +110,7 @@ void generateEscapeMovesTest::testValid(){
 }
 
 template<typename State>
-static void testCapture(BitSimpleState& state){
+static void testCapture(PawnMaskState& state){
 
   test_state_t eState(state);
   MoveVector moves;
@@ -133,7 +133,7 @@ void generateEscapeMovesTest::testCapture(){
  * 当たりをつけられている駒を逃げる手を生成する
  */
 template<typename State>
-static void testEscape(BitSimpleState& state){
+static void testEscape(PawnMaskState& state){
   test_state_t eState(state);
   MoveVector moves;
   Store store(moves);
@@ -159,7 +159,7 @@ void generateEscapeMovesTest::testEscape(){
 
 
 template<typename State>
-static void testBlocking(BitSimpleState& state){
+static void testBlocking(PawnMaskState& state){
   test_state_t eState(state);
   MoveVector moves;
   Store store(moves);
@@ -192,7 +192,7 @@ static void testBlocking(BitSimpleState& state){
   CPPUNIT_ASSERT(moves.isMember(newDrop(newPosition(8,7),GOLD,BLACK)));
   CPPUNIT_ASSERT(moves.isMember(newDrop(newPosition(8,8),GOLD,BLACK)));
   {
-  BitSimpleState state1=CsaString(
+  PawnMaskState state1=CsaString(
 "P1-KY-KE-GI-KI-OU * -GI-KE-KY\n"
 "P2 *  *  *  *  *  * -KI-KA * \n"
 "P3-FU * -FU-FU-FU-FU *  * -FU\n"
@@ -227,14 +227,14 @@ void generateEscapeMovesTest::testBlocking(){
 template<typename State>
 static void testMoveFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
-  BitSimpleState state=rec.getInitialState();
+  PawnMaskState state=rec.getInitialState();
   test_state_t neState(state);
   std::vector<osl::Move> moves=rec.getMoves();
   for (unsigned int i=0;i<moves.size();i++){
     MoveVector allMoves;
     Store store(allMoves);
     //    std::cerr << "Before AllGene: " << neState.pawnMask[0] << "," << neState.pawnMask[1] << std::endl;
-    AllMoves<SimpleBoard,Store >::
+    AllMoves<SimpleState,Store >::
       generateMoves(neState.getTurn(),neState,store);
     //    std::cerr << "After AllGene: " << neState.pawnMask[0] << "," << neState.pawnMask[1] << std::endl;
     allMoves.unique();

@@ -1,9 +1,10 @@
 /* printPdp.cc
  */
-#include "osl/proofDisProof.h"
+#include "osl/checkmate/proofDisProof.h"
 #include <iostream>
 
 using namespace osl;
+using namespace osl::checkmate;
 int main()
 {
   std::cout << "CheckMate " << CheckMate << "\n";

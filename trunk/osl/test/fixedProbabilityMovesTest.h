@@ -1,6 +1,6 @@
 #ifndef _FIXED_PROBABILITY_MOVES_TEST_H
 #define _FIXED_PROBABILITY_MOVES_TEST_H
-#include "osl/bitSimpleState.h"
+#include "osl/pawnMaskState.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
@@ -10,7 +10,7 @@ class fixedProbabilityMovesTest : public CppUnit::TestFixture {
   //CPPUNIT_TEST( testOneMove );
   CPPUNIT_TEST_SUITE_END();
  private:
-  osl::BitSimpleState state;
+  osl::PawnMaskState state;
  public:
   void setUp();
   void testGenMove();

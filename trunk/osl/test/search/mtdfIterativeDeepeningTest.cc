@@ -25,7 +25,7 @@ class mtdfIterativeDeepeningTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testBugSearch );
   CPPUNIT_TEST_SUITE_END();
 private:
-  osl::BitSimpleState state,state1;
+  osl::PawnMaskState state,state1;
 public:
   mtdfIterativeDeepeningTest();
   void testDriverOneMove();
@@ -133,7 +133,7 @@ void mtdfIterativeDeepeningTest::testBugSearch(){
   std::cerr << "\n testBugSearch\n";
   osl::SearchRecorder recorder("mtdfIterativeDeepeningTest.testBugSearch");
 
-  BitSimpleState bugState=CsaString(
+  PawnMaskState bugState=CsaString(
     "P1-KY-KE * -KI *  *  * -KE-KY\n"
     "P2 * -OU-GI * -KI * -HI *  * \n"
     "P3 * -FU *  * -FU-GI-KA-FU-FU\n"

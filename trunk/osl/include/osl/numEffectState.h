@@ -3,11 +3,11 @@
 #ifndef _NUM_EFFECT_STATE_H
 #define _NUM_EFFECT_STATE_H
 
-#include "osl/bitSimpleState.h"
+#include "osl/pawnMaskState.h"
 #include "osl/numSimpleEffect.h"
 
 namespace osl{
-  typedef NumSimpleEffect<BitSimpleState> NumEffectState;
+  typedef NumSimpleEffect<PawnMaskState> NumEffectState;
 }
 
 

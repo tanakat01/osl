@@ -10,7 +10,7 @@
 
 namespace osl
 {
-  class SimpleBoard;
+  class SimpleState;
 
   /**
    * EffectState を活用するためのメソッド
@@ -80,7 +80,7 @@ namespace osl
      * 無ければ PIECE_EMPTY を返す．
      */
     static Piece mostValuableEffectOfMoveNotKing(Player target, 
-						 const SimpleBoard& state, Move m);
+						 const SimpleState& state, Move m);
 
     /**
      * forEachEffect の Player のtemplate 引数を通常の引数にしたバージョン

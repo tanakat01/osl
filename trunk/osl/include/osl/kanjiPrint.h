@@ -3,7 +3,7 @@
 #ifndef _KANJIPRINT_H
 #define _KANJIPRINT_H
 
-#include "bitSimpleState.h"
+#include "osl/pawnMaskState.h"
 #include <iosfwd>
 namespace osl
 {
@@ -20,7 +20,7 @@ namespace osl
     explicit KanjiPrint(std::ostream& os);
     ~KanjiPrint();
     
-    void print(const BitSimpleState& state);
+    void print(const PawnMaskState& state);
     static const char* kanji(PtypeO);
   };
     

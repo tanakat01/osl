@@ -26,7 +26,7 @@ namespace osl
 
 osl::PtypeEvalTable const osl::ptypeEvalTable;
 
-osl::PieceEval::PieceEval(const SimpleBoard& state)
+osl::PieceEval::PieceEval(const SimpleState& state)
 {
   int ret=0;
   for (int num=0;num<PIECE_SIZE;num++){

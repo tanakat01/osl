@@ -49,12 +49,12 @@ OBJS = 	\
 	effectPass.o numBitmapEffect.o kanjiPrint.o moveSorter.o \
 	hash.o pieceEval.o \
 	progress.o \
-	moveLogProb.o bitSimpleState.o evalHashEffectState.o \
+	moveLogProb.o pawnMaskState.o evalHashEffectState.o \
 	moveStack.o \
 	numEffectState.o hashEffectState.o \
 	moveVector.o moveLogProbVector.o \
 	piecePairEval.o pairEvalHashEffectState.o \
-	simpleBoard.o moveSignature.o \
+	simpleState.o moveSignature.o \
 	compositEvalHashEffectState.o \
 	pieceStand.o \
 	pieceVector.o ptypeOPositionVector.o \

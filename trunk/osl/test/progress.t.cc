@@ -3,7 +3,7 @@
 
 #include "osl/progress.h"
 #include "osl/applyMove.h"
-#include "osl/bitSimpleState.h"
+#include "osl/pawnMaskState.h"
 #include "osl/record/csa.h"
 
 #include <cppunit/TestCase.h>
@@ -41,7 +41,7 @@ void ProgressTest::testConsistent()
     fullFileName += fileName;
 
     Record rec=CsaFile(fullFileName).getRecord();
-    BitSimpleState state=rec.getInitialState();
+    PawnMaskState state=rec.getInitialState();
     const std::vector<osl::Move> moves=rec.getMoves();
     Progress incremental(state);
     for (size_t i=0; i<moves.size(); ++i)

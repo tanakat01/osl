@@ -7,13 +7,13 @@
 namespace osl
 {
   // explicit template instantiation
-  template NumSimpleEffect<BitSimpleState>;
-  template DoUndoMoveLock::DoUndoMoveLock(NumSimpleEffect<BitSimpleState>&,
+  template NumSimpleEffect<PawnMaskState>;
+  template DoUndoMoveLock::DoUndoMoveLock(NumSimpleEffect<PawnMaskState>&,
 					  Move);
 
   template
-  bool operator==(const NumSimpleEffect<BitSimpleState>& et1,
-		  const NumSimpleEffect<BitSimpleState>& et2);
+  bool operator==(const NumSimpleEffect<PawnMaskState>& et1,
+		  const NumSimpleEffect<PawnMaskState>& et2);
 }
 
 /* ------------------------------------------------------------------------- */

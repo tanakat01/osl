@@ -1,7 +1,7 @@
 /* oraclePool.cc
  */
 #include "osl/checkmate/oraclePool.h"
-#include "osl/bitSimpleState.h"
+#include "osl/pawnMaskState.h"
 #include "osl/hashKeyEqual.h"
 #include <algorithm>
 #include <ext/hash_map>
@@ -24,7 +24,7 @@ namespace osl
       {
       }
       template <Direction DIR>
-      void addKey(HashKey& key, const BitSimpleState& state, Position target)
+      void addKey(HashKey& key, const PawnMaskState& state, Position target)
       {
 	const Offset offset = directionTable.getOffsetForBlack(DIR);
 	target += offset;	// 8 近傍全て試すなら手番による符合変換は不要
@@ -34,7 +34,7 @@ namespace osl
 	  hashGenTable.addHashKey(key, target, getPtypeO(p));
 	}
       }
-      const CheckHashRecord *& operator[](const BitSimpleState& state)
+      const CheckHashRecord *& operator[](const PawnMaskState& state)
       {
 	const Position targetKing=state.getKingPosition(defense);
 
@@ -65,13 +65,13 @@ namespace osl
     {
     }
   
-    void OraclePool::addOracle(const BitSimpleState& state,
+    void OraclePool::addOracle(const PawnMaskState& state,
 			       const CheckHashRecord* oracle)
     {
       (*oracles)[state] = oracle;
     }
   
-    const CheckHashRecord *OraclePool::findOracle(const BitSimpleState& state) const
+    const CheckHashRecord *OraclePool::findOracle(const PawnMaskState& state) const
     {
       return (*oracles)[state];
     }
