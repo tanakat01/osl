@@ -2,7 +2,6 @@
 #define _MOVE_GENERATOR_ADD_EFFECT_TCC
 
 #include "osl/move_generator/addEffect.h"
-
 namespace osl
 {
   namespace move_generator
@@ -21,9 +20,11 @@ namespace osl
       template <class State,Player P,Ptype T,class Action,bool isPromote>
       void generateMove(State const& state,Position from,Position target, NearMask nearMask,Action& action)
       {
-	NearMask targetMask=(isPromote 
-			     ? addEffectTable.getNearMaskWithPromote<P>(PtypeTraits<T>::moveType,from,target)
-			     : addEffectTable.getNearMask<P>(PtypeTraits<T>::moveType,from,target)) &nearMask;
+	NearMask targetMask = 
+	  (isPromote 
+	   ? addEffectTable.getNearMaskWithPromote<P>(PtypeTraits<T>::moveType,from,target)
+	   : addEffectTable.getNearMask<P>(PtypeTraits<T>::moveType,from,target));
+	targetMask &= nearMask;
 	while (targetMask!=0)
 	{
 	  int n=bsf(targetMask);

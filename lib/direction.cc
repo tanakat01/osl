@@ -64,7 +64,8 @@ namespace osl{
     DirectionTraits<static_cast<Direction>(17)>::blackDy
   } };
 
-  DirectionTable directionTable;
+  // やむをえない事情で addEffectTable.cc に移動
+  //  DirectionTable directionTable;
 
   std::ostream& operator<<(std::ostream& os,const Direction d){
     static char* names[]={
@@ -115,3 +116,8 @@ namespace osl{
     init();
   }
 }
+
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

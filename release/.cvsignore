@@ -3,6 +3,7 @@ category
 checkmate
 effect_action
 makefile.local
+move_classifier
 move_generator
 ppair
 record
