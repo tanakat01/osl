@@ -43,7 +43,6 @@ namespace osl{
     }
   public:
     typedef HashT HashType;
-    //    explicit HashState();
     explicit HashState(State const& state) :State(state){
       hash=HashT::calcHash(*this);
     }
