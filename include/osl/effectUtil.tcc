@@ -20,6 +20,7 @@ struct osl::EffectUtil::SelectCheapest
       value = curValue;
     }
   }
+  bool done() const{ return false; }
 };
 
 template <class EffectState>

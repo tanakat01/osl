@@ -35,7 +35,7 @@ namespace osl{
     BoardBitMask(){}
     template<class State>
     explicit BoardBitMask(State const& st){
-      clear();
+      clearAll();
       for(int y=1;y<=9;y++){
 	for(int x=1;x<=9;x++){
 	  Position position=newPosition(x,y);
@@ -47,7 +47,7 @@ namespace osl{
     /**
      * すべてのビットが0のものを作る
      */
-    void clear(){mask[0]=mask[1]=0ull;}
+    void clearAll(){mask[0]=mask[1]=0ull;}
     void setAll(){mask[0]=mask[1]=static_cast<unsigned long long>(-1ll);}
     /**
      * 0-8 11-19 22-30
@@ -128,7 +128,15 @@ namespace osl{
 
   class BoardBitMaskTable{
     CArray<BoardBitMask, POSITION_SIZE> maskOfPosition;
+    /**
+     * lanceに関しては作らなくても良いかも
+     * lanceBetweenMask[from][to] が non all 0 なら黒からの利きがある
+     */
     CArray<CArray<BoardBitMask, POSITION_SIZE>,POSITION_SIZE> rookBetweenMask;
+    /**
+     *
+     */
+    CArray<CArray<BoardBitMask, POSITION_SIZE>,POSITION_SIZE> lanceBetweenMask;
     CArray<CArray<BoardBitMask, POSITION_SIZE>,POSITION_SIZE> bishopBetweenMask;
   private:
     void initMaskOfPosition();
@@ -136,7 +144,20 @@ namespace osl{
   public:
     BoardBitMaskTable();
     const BoardBitMask& getMask(Position pos) const{
+      assert(isOnBoard(pos));
       return maskOfPosition[pos];
+    }
+    const BoardBitMask& getRookMask(Position from,Position to) const{
+      assert(isOnBoard(from) && isOnBoard(to));
+      return rookBetweenMask[from][to];
+    }
+    const BoardBitMask& getBishopMask(Position from,Position to) const{
+      assert(isOnBoard(from) && isOnBoard(to));
+      return bishopBetweenMask[from][to];
+    }
+    const BoardBitMask& getLanceMask(Position from,Position to) const{
+      assert(isOnBoard(from) && isOnBoard(to));
+      return lanceBetweenMask[from][to];
     }
   };
   extern BoardBitMaskTable boardBitMaskTable;

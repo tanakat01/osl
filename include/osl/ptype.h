@@ -525,11 +525,14 @@ namespace osl{
   inline bool hasEffect(EffectContent eval){
     return static_cast<int>(eval)!=0;
   }
-  inline bool directEffect(EffectContent eval){
+  inline bool hasDirectEffect(EffectContent eval){
     return (static_cast<int>(eval)&1)!=0;
   }
   inline Offset effectOffset(EffectContent eval){
     return static_cast<Offset>(static_cast<int>(eval)>>1);
+  }
+  inline bool hasIndirectEffect(EffectContent eval){
+    return effectOffset(eval)!=0;
   }
   static const EffectContent directEffectVal=static_cast<EffectContent>(1);
   inline EffectContent offsetEffectVal(int offset){
