@@ -80,7 +80,8 @@ CheckTableAnalyzer::~CheckTableAnalyzer()
 
 void osl::checkmate::CheckTableAnalyzer::
 showTree(const CheckHashRecord *record, std::ostream& os,
-	 int maxDepth, bool expandFinalState, bool showTerminalMoves) const
+	 int maxDepth, bool expandFinalState, bool showTerminalMoves,
+	 size_t threshold) const
 {
   if (! record)
     return;
@@ -88,7 +89,7 @@ showTree(const CheckHashRecord *record, std::ostream& os,
   if (useOutlineFormat)
     traverser.showOutline(record);
   else
-    traverser.showDot(record);
+    traverser.showDot(record, threshold);
 }
 
 size_t osl::checkmate::

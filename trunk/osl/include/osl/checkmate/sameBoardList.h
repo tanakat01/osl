@@ -289,6 +289,8 @@ namespace osl
 	    foundMySelf = true;
 	    continue;
 	  }
+	  if (p->distance < record.distance)
+	    continue;		// loop と合流で無限ポンプができるため，TODO: 条件はもっと絞れるかも
 	  if (p->blackStand.template hasMoreThan<Attacker>(blackStand))
 	  {
 	    if (p->isVisited)	// わざわざ持駒を少なくした

@@ -26,9 +26,10 @@ bool osl::checkmate::
 ShowAllTree::isTerminal(const CheckHashRecord *record)
 {
   return (! record) 
-    || ((! isFinal(record->proofDisProof))
-	&& record->needMoveGeneration()
+    || (record->needMoveGeneration()
+#if 0
 	&& record->twins.empty()
+#endif
 	&& ((!record->sameBoards) || (record->sameBoards->size() == 1)))
     ;
 }
@@ -41,9 +42,9 @@ ShowAllTree::showOutline(const CheckHashRecord *record) const
 }
 
 void osl::checkmate::
-ShowAllTree::showDot(const CheckHashRecord *record) const
+ShowAllTree::showDot(const CheckHashRecord *record, size_t threshold) const
 {
-  DotWriter writer(os);
+  DotWriter writer(os, threshold);
   show(writer, record);
 }
 
@@ -76,7 +77,10 @@ ShowAllTree::show(const CheckHashRecord *record,
     return;
   }
   if ((! expandFinalState) && isFinal(record->proofDisProof))
+  {
+    // writer.writeln("final");
     return;
+  }
   writer.incDepth();
   if (writer.getDepth() < maxDepth)
   {

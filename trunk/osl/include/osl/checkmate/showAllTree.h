@@ -24,7 +24,7 @@ namespace osl
       ShowAllTree(std::ostream& os, int maxDepth, 
 		  bool expandFinalState=true, bool showTerminalMoves=false);
       void showOutline(const CheckHashRecord *record) const;
-      void showDot(const CheckHashRecord *record) const;
+      void showDot(const CheckHashRecord *record, size_t threshold) const;
       static bool isTerminal(const CheckHashRecord *record);
     private:
       void show(TreeWriter& writer, const CheckHashRecord *record) const;
