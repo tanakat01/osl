@@ -220,14 +220,13 @@ SearchRecorder::tableHitUpperBound(Player p, int val, int lastF, int limit) cons
 }
 
 void osl::search::
-SearchRecorder::tableStoreLowerBound(Player p, const MoveLogProb& bestMove, int val, int lastF, int limit) const
+SearchRecorder::tableStoreLowerBound(Player p, const MoveLogProb& bestMove, int val, int limit) const
 {
   assert(isValid(bestMove.getMove()));
   if (recorder->notSoDeep(limit-100)) // 末端は無視
   {
     std::ostream& os = stream();
-    os << "|== table store " << lowerChar(p) << val
-       << " lastF " << lastF << " ";
+    os << "|== table store " << lowerChar(p) << val << " ";
     csaShow(os, bestMove.getMove());
     os << " limit " << limit << "\n";
     recorder->flush();
@@ -235,14 +234,13 @@ SearchRecorder::tableStoreLowerBound(Player p, const MoveLogProb& bestMove, int 
 }
 
 void osl::search::
-SearchRecorder::tableStoreUpperBound(Player p, const MoveLogProb& bestMove, int val, int lastF, int limit) const
+SearchRecorder::tableStoreUpperBound(Player p, const MoveLogProb& bestMove, int val, int limit) const
 {
   assert(isValid(bestMove.getMove()));
   if (recorder->notSoDeep(limit-100)) // 末端は無視
   {
     std::ostream& os = stream();
-    os << "|== table store " << higherChar(p) << val
-       << " lastF " << lastF << " ";
+    os << "|== table store " << higherChar(p) << val << " ";
     csaShow(os, bestMove.getMove());
     os << " limit " << limit << "\n";
     recorder->flush();

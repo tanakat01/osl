@@ -138,80 +138,99 @@ namespace osl
 	return false;
       }
 
-      SimpleHashRecord* findRecord(const HashKey& key) const
-      {
-	return table->find(key);
-      }
-      SimpleHashRecord* allocateRecord(const HashKey& key, int limit) const
-      {
-	return table->allocate(key, limit);
-      }
-
-      /** SimpleHashRecord* を知らない時のinterface */
-      template <class Window>
-      void recordToTable(const State& state, int limit, const Window& w,
-			 const MoveLogProb& bestMove, int val) const
-      {
-	assert(eval_t::isEvalValueConsistent(val));
-	SimpleHashRecord *record =
-	  table->allocate(state.getHash(), limit);
-	if (record)
-	  recordToTable(state.getTurn(), record, limit, w, bestMove, val);
-      }
-
       /** 新インターフェース */
+      void recordLowerBound(Player P,
+			    SimpleHashRecord *record, int limit,
+			    const MoveLogProb& bestMove, int val) const
+      {
+	recorder.tableStoreLowerBound(P, bestMove, val, limit);
+	MoveLogProb storeMove = bestMove;
+	storeMove.setLogProbAtLeast(Probabilities::tableMove);
+	record->setLowerBound(P, limit, storeMove, val);
+      }
+      void recordUpperBound(Player P,
+			    SimpleHashRecord *record, int limit,
+			    const MoveLogProb& bestMove, int val) const
+      {
+	recorder.tableStoreUpperBound(P, bestMove, val, limit);
+	MoveLogProb storeMove = bestMove;
+	storeMove.setLogProbAtLeast(Probabilities::tableMove);
+	record->setUpperBound(P, limit, storeMove, val);
+      }
+    private:
+      void recordCheckMateResult(Player P, SimpleHashRecord *record,
+				 int val, Move move) const
+      {
+	assert(isWinValue(P,val) || isWinValue(alt(P),val));
+	const int limit = SearchTable::CheckMateSpecialDepth;
+	const MoveLogProb bestMove(move, 100);
+	recorder.tableStoreLowerBound(P, bestMove, val, limit);
+	record->setLowerBound(P, limit, bestMove, val);
+	recorder.tableStoreUpperBound(P, bestMove, val, limit);
+	record->setUpperBound(P, limit, bestMove, val);
+      }
+    public:
+      /** 詰将棋の見つけた勝 */
+      void recordWinByCheckMate(Player P, SimpleHashRecord *record,
+				Move checkMove) const
+      {
+	assert(record);
+	recordCheckMateResult(P, record, winValue(P), checkMove);
+      }
+      /** 詰将棋の見つけた敗 */
+      void recordLoseByCheckMate(Player P, SimpleHashRecord *record) const
+      {
+	assert(record);
+	recordCheckMateResult(P, record, winValue(alt(P)),
+			      MOVE_INVALID);
+      }
+      // TODO: NullWindowSearch に移動
       void recordToTable(Player P,
 			 SimpleHashRecord *record, int limit, NullWindow w,
 			 const MoveLogProb& bestMove, int val) const
       {
+	assert(record);
 	MoveLogProb storeMove = bestMove;
 	storeMove.setLogProbAtLeast(Probabilities::tableMove);
-	if (isWinValue(P,val) || isWinValue(alt(P),val))
+	if (betterThan(P, val, w.alpha()))
 	{
-	  recorder.tableStoreLowerBound(P, bestMove, val, w.alpha(), limit);
-	  record->setLowerBound(P, limit, storeMove, val);
-	  recorder.tableStoreUpperBound(P, bestMove, val, w.alpha(), limit);
-	  record->setUpperBound(P, limit, storeMove, val);
-	}
-	else if (betterThan(P, val, w.alpha()))
-	{
-	  recorder.tableStoreLowerBound(P, bestMove, val, w.alpha(), limit);
-	  record->setLowerBound(P, limit, storeMove, val);
+	  recordLowerBound(P, record, limit, bestMove, val);
 	}
 	else
 	{
-	  recorder.tableStoreUpperBound(P, bestMove, val, w.alpha(), limit);
-	  record->setUpperBound(P, limit, storeMove, val);
+	  recordUpperBound(P, record, limit, bestMove, val);
 	}
       }
+      // TODO: AlphaBeta に移動
       void recordToTable(Player P, SimpleHashRecord *record, int limit, 
 			 const AlphaBetaWindow& w,
 			 const MoveLogProb& bestMove, int val) const
       {
+	assert(record);
 	MoveLogProb storeMove = bestMove;
 	storeMove.setLogProbAtLeast(Probabilities::tableMove);
 	if (isWinValue(P,val) || isWinValue(alt(P),val))
 	{
-	  recorder.tableStoreUpperBound(P, bestMove, val, w.beta(), limit);
+	  recorder.tableStoreUpperBound(P, bestMove, val, limit);
 	  record->setUpperBound(P, limit, storeMove, val);
-	  recorder.tableStoreLowerBound(P, bestMove, val, w.alpha(), limit);
+	  recorder.tableStoreLowerBound(P, bestMove, val, limit);
 	  record->setLowerBound(P, limit, storeMove, val);
 	}
 	else if (betterThan(P, w.alpha(), val))
 	{
-	  recorder.tableStoreUpperBound(P, bestMove, val, w.alpha(), limit);
+	  recorder.tableStoreUpperBound(P, bestMove, val, limit);
 	  record->setUpperBound(P, limit, storeMove, val);
 	}
 	else if (betterThan(P, w.beta(), val))
 	{
-	  recorder.tableStoreUpperBound(P, bestMove, val, w.beta(), limit);
+	  recorder.tableStoreUpperBound(P, bestMove, val, limit);
 	  record->setUpperBound(P, limit, storeMove, val);
-	  recorder.tableStoreLowerBound(P, bestMove, val, w.alpha(), limit);
+	  recorder.tableStoreLowerBound(P, bestMove, val, limit);
 	  record->setLowerBound(P, limit, storeMove, val);
 	}
 	else
 	{
-	  recorder.tableStoreLowerBound(P, bestMove, val, w.beta(), limit);
+	  recorder.tableStoreLowerBound(P, bestMove, val, limit);
 	  record->setLowerBound(P, limit, storeMove, val);
 	}
       }

@@ -46,6 +46,8 @@ private:
   void testFile(const std::string& fileName);
 };
 
+static const int total_node_limit = CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT;
+
 template <class Searcher>
 void CheckmateSearcherTest<Searcher>::testPawnCheckMate()
 {
@@ -66,7 +68,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckMate()
       "-\n").getInitialState();
     state_t hState(state);
     table_t table(BLACK);
-    Searcher searcher(BLACK,table);
+    Searcher searcher(BLACK,table,total_node_limit,! isShortTest);
     const PathEncoding path(WHITE);
     const Move lastMove = newDrop(newPosition(1,2),PAWN,BLACK);;
     ProofDisProof proofDisProof=searcher.hasEscapeMoveSlow(hState,path,1500,lastMove);
@@ -89,7 +91,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckMate()
     state_t hState(state);
     table_t table(BLACK);
     const PathEncoding path(BLACK);
-    Searcher searcher(BLACK,table);
+    Searcher searcher(BLACK,table,total_node_limit,! isShortTest);
     Move bestMove;
     ProofDisProof pdp=searcher.hasCheckmateMoveSlow(hState,path,1500,bestMove);
     const CheckHashRecord *record = table.find(hState.getHash());
@@ -113,7 +115,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckMate()
     state_t hState(state);
     table_t table(BLACK);
     const PathEncoding path(BLACK);
-    Searcher searcher(BLACK,table);
+    Searcher searcher(BLACK,table,total_node_limit,! isShortTest);
     Move checkMove=MOVE_INVALID;
     ProofDisProof proofDisProof=searcher.hasCheckmateMoveSlow(hState,path,3000,checkMove);
     if (! isCheckmateSuccess(proofDisProof))
@@ -145,7 +147,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckMate()
     state_t hState(state);
     table_t table(BLACK);
     const PathEncoding path(WHITE);
-    Searcher searcher(BLACK,table);
+    Searcher searcher(BLACK,table,total_node_limit,! isShortTest);
     Move lastMove=newMove(newPosition(2,4),newPosition(2,3),PPAWN,PAWN,true,BLACK);
     ProofDisProof pdp=searcher.hasEscapeMoveSlow(hState,path,1500,lastMove);
     CPPUNIT_ASSERT(isCheckmateFail(pdp));
@@ -175,7 +177,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckMate()
     state_t hState(state);
     const PathEncoding path(BLACK);
     table_t table(BLACK);
-    Searcher searcher(BLACK,table);
+    Searcher searcher(BLACK,table,total_node_limit,! isShortTest);
     Move checkMove=MOVE_INVALID;
     ProofDisProof pdp=searcher.hasCheckmateMoveSlow(hState,path,1000,checkMove);
     const CheckHashRecord *record = table.find(hState.getHash());
@@ -212,7 +214,7 @@ void CheckmateSearcherTest<Searcher>::testNoCheck()
     state_t hState(state);
     table_t table(WHITE);
     const PathEncoding path(WHITE);
-    Searcher searcher(WHITE,table);
+    Searcher searcher(WHITE,table,total_node_limit,! isShortTest);
     Move checkMove=MOVE_INVALID;
     ProofDisProof proofDisProof=searcher.hasCheckmateMoveSlow(hState,path,1000,checkMove);
     CPPUNIT_ASSERT(isUnknown(proofDisProof));
@@ -234,7 +236,7 @@ void CheckmateSearcherTest<Searcher>::testNoCheck()
     state_t hState(state);
     const PathEncoding path(BLACK);
     table_t table(BLACK);
-    Searcher searcher(BLACK,table);
+    Searcher searcher(BLACK,table,total_node_limit,! isShortTest);
     Move checkMove=MOVE_INVALID;
     CPPUNIT_ASSERT(isCheckmateFail(searcher.hasCheckmateMoveSlow(hState,path,1000,checkMove)));
   }
@@ -278,7 +280,7 @@ void CheckmateSearcherTest<Searcher>::testLimit()
   const PathEncoding path(BLACK);
 
   table_t table(BLACK);
-  Searcher searcher(BLACK,table,100);
+  Searcher searcher(BLACK,table,100,! isShortTest);
   /* すぐに詰まないことがわかる局面を読む */
   {
     Move checkMove=MOVE_INVALID;
@@ -327,17 +329,20 @@ void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
   const PathEncoding path(hState.getTurn());
   table.clear();
   Searcher 
-    searcher(attacker,table,CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT,false);
+    searcher(attacker,table,total_node_limit,false);
   if (isDefense)
     proofDisProof=searcher.hasEscapeMoveSlow(hState,path,100000,checkMove);
   else
     proofDisProof=searcher.hasCheckmateMoveSlow(hState,path,100000,checkMove);
 
-  if (isFinal(proofDisProof))
-    std::cerr << " | ";
-  else 
-    std::cerr << "proof=" <<getProof(proofDisProof)
-	      << ", disProof=" << getDisProof(proofDisProof) << " ";
+  if (! isShortTest)
+  {
+    if (isFinal(proofDisProof))
+      std::cerr << " | ";
+    else 
+      std::cerr << "proof=" <<getProof(proofDisProof)
+		<< ", disProof=" << getDisProof(proofDisProof) << " ";
+  }
   if (isFinal(proofDisProof))
   {
     CheckTableAnalyzer analyzer;
@@ -347,7 +352,8 @@ void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
       CPPUNIT_ASSERT(isCheckmateSuccess(proofDisProof));
       if ((! moves.empty()) && (checkMove!=moves[0]))
       {
-	std::cerr << "different solution in " << fileName << "\n";
+	if (! isShortTest)
+	  std::cerr << "different solution in " << fileName << "\n";
 #if 0
 	std::cerr << "checkMove=" << checkMove << ",correct answer=" << moves[0] << std::endl;
 	std::cerr << state;
@@ -396,8 +402,9 @@ void CheckmateSearcherTest<Searcher>::testFilesCheck()
     testFile<true,false>("../data/kisenCheckProblems/" + fileName);
   }
   const double ratio = (double)numSolved[true]/i;
-  std::cerr << numSolved[true] << " / " << i << " = " 
-	    << ratio << "\n";
+  if (! isShortTest)
+    std::cerr << numSolved[true] << " / " << i << " = " 
+	      << ratio << "\n";
   CPPUNIT_ASSERT(ratio >= 0.9);
 }
 

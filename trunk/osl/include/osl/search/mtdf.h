@@ -113,7 +113,8 @@ namespace osl
       Move computeBestMoveOfPlayer(int limit,Move lastMove=MOVE_INVALID);
       /** 一度すべての手を眺めた後 */
       template<Player P>
-      Move retryByLowerF(int limit, MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter<P>& higherMoves);
+      Move retryByLowerF(SimpleHashRecord *record, int limit, 
+			 MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter<P>& higherMoves);
       /** 
        * F を越える複数の手の中で最善手を選ぶ
        *
@@ -125,7 +126,8 @@ namespace osl
        * @param higherMoves とあるF を越えた手の集合
        */
       template<Player P>
-      Move selectBestMoveByHigherF(int limit, MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter<P>& higherMoves);
+      Move selectBestMoveByHigherF(SimpleHashRecord *record, int limit, 
+				   MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter<P>& higherMoves);
     public:
       /**
        * トップレベル で moves の手を全部調べて 
@@ -172,12 +174,6 @@ namespace osl
 	  (*record, limit, w, val);
       }
     
-      void recordToTable(const State& state, int limit, 
-			 const MoveLogProb& bestMove, int val) const
-      {
-	base_t::recordToTable
-	  (state, limit, NullWindow(lastF), bestMove, val);
-      }
     public:
       const DualCheckMateSearcher<typename State::hash_state_t>&
       getCheckMateSearcher() const { return checkmateSearcher; }
