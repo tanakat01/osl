@@ -12,17 +12,21 @@
 namespace osl
 {
   /**
-   * $B6ILL(B($B<jHV!$;}6p4^$`(B)$B$rIT2D5U05=L$7$FId9f2=$9$k(B.
-   * $BHW>e$N6p$N(B zoblist hash
-   * v[0] $B$N2<0L0l%S%C%H$O<jHVMQES$KMQ$$$k(B 
-   * v[1] $B$O(B $B@h<j$N;}6p$H$7$F;HMQ$9$k(B
-   * ($B6pMn@o$N>pJs$,%F!<%V%k$K:.$8$i$J$$8B$j!$8e<j$N;}6p$N4IM}$O>iD9(B) 
+   * ¶ÉÌÌ(¼êÈÖ¡¤»ý¶ð´Þ¤à)¤òÉÔ²ÄµÕ°µ½Ì¤·¤ÆÉä¹æ²½¤¹¤ë.
+   *
+   * 
+   *
+   * È×¾å¤Î¶ð¤Î zoblist hash
+   * v[0] ¤Î²¼°Ì°ì¥Ó¥Ã¥È¤Ï¼êÈÖÍÑÅÓ¤ËÍÑ¤¤¤ë 
+   * v[1] ¤Ï Àè¼ê¤Î»ý¶ð¤È¤·¤Æ»ÈÍÑ¤¹¤ë
+   * (¶ðÍîÀï¤Î¾ðÊó¤¬¥Æ¡¼¥Ö¥ë¤Ëº®¤¸¤é¤Ê¤¤¸Â¤ê¡¤¸å¼ê¤Î»ý¶ð¤Î´ÉÍý¤Ï¾éÄ¹) 
    */
   class HashKey64
   {
   private:
     CArray<unsigned long long,2> v;
-  public:
+    // public: 
+    // HashKey32 ¤ËÈæ¤Ù¤Æ¥Ó¥Ã¥È¿ô¤¬¾¯¤Ê¤¤¤Î¤ÇÄ¾¤¹¤Þ¤Ç»ÈÍÑ¶Ø»ß
     /** make zero initialized key */
     HashKey64()
     {
@@ -36,6 +40,7 @@ namespace osl
       v[1]=(static_cast<unsigned long long>(v3)<<32uLL)|
 	static_cast<unsigned long long>(v2);
     }
+  public:
 
     bool isSameBoard(const HashKey64& key) const
     {
@@ -58,11 +63,12 @@ namespace osl
       return PieceStand((unsigned int)(v[1]&0xffffffffuLL)); 
     }
       
-   void changeTurn() { v[0]^=1uLL; }
-    void setPlayer(Player p) { 
-      /**
-       * set$B$5$l$F$$$J$$>u67$G$@$1;H$&$Y$7!%(B
-       */
+    void changeTurn() { v[0]^=1uLL; }
+    /**
+     * set¤µ¤ì¤Æ¤¤¤Ê¤¤¾õ¶·¤Ç¤À¤±»È¤¦¤Ù¤·¡¥
+     */
+    void setPlayer(Player p) 
+    { 
       assert((v[0]&1uLL)==0uLL);
       v[0] |= playerToIndex(p); 
     }
@@ -70,18 +76,18 @@ namespace osl
     {
       return static_cast<int>(v[0] & 1uLL) == playerToIndex(p);
     }
-     unsigned long long value(int i) const { 
-       assert(i<2);
-       return v[i]; 
-     }
-     void setValue(int i,unsigned long long val) {
-       assert(i<2);
-       v[i]=val; 
-     }
+    unsigned long long value(int i) const { 
+      assert(i<2);
+      return v[i]; 
+    }
+    void setValue(int i,unsigned long long val) {
+      assert(i<2);
+      v[i]=val; 
+    }
 
-     int size() const{
-       return 2;
-     }
+    int size() const{
+      return 2;
+    }
     static HashKey64 calcHash(const SimpleState& state);
 
   };

@@ -80,9 +80,11 @@ visitQuiescence(const HashKey& key, int id,
   if (! record) 
     return;
   
-  assert(move);
   if (from) 
+  {
+    assert(move);
     writer->showArc(from, record, MoveLogProb(move,id), false);
+  }
   writer->showNodeQuiescence(key.isPlayerOfTurn(BLACK), record, 0, 
 			     LogWriter::NORMAL);
 
@@ -100,8 +102,7 @@ visitQuiescence(const HashKey& key, int id,
 void osl::search::analyzer::DotAnalyzerAll::
 analyzeQuiescence(const HashKey& root) const
 {
-  MoveLogProb dummy;
-  visit(root, 0, 0, dummy);
+  visitQuiescence(root, 0, 0, MOVE_INVALID);
 }
 
 void osl::search::analyzer::DotAnalyzerAll::

@@ -67,10 +67,11 @@ namespace osl
     PieceStand blackStand() const { return PieceStand(v[2]); }
       
     void changeTurn() { v[0]^=1; }
-    void setPlayer(Player p) { 
-      /**
-       * setされていない状況でだけ使うべし．
-       */
+    /**
+     * setされていない状況でだけ使うべし．
+     */
+    void setPlayer(Player p) 
+    { 
       assert((v[0]&1)==0);
       v[0] |= playerToIndex(p); 
     }
