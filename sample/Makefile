@@ -29,7 +29,8 @@ endif
 L_FLAGS +=  -L/opt/intel/compiler70/ia32/lib
 else
 ifdef DEBUG
-PROF = -pipe -Wall  -O -g -DDEBUG
+CXXOPTFLAGS = -O
+PROF = -pipe -Wall $(CXXOPTFLAGS) -g -DDEBUG
 else
 PROF = -pipe -Wall  -O6 -march=athlon -fomit-frame-pointer -finline-limit=600 -DNDEBUG
 # PROF = -Wall  -O6 -march=athlon -fomit-frame-pointer -freg-struct-return -finline-limit=600 -DNDEBUG
