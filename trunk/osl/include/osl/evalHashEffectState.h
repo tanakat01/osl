@@ -4,6 +4,7 @@
 #include "osl/numSimpleEffect.h"
 #include "osl/hash.h"
 #include "osl/eval.h"
+#include "osl/pieceEval.h"
 namespace osl{
   typedef EffectState<BitSimpleState,NumSimpleEffectTable<BitSimpleState> > NumEffectState;
   typedef HashState<NumEffectState,HashKey> HashEffectState;

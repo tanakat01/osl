@@ -43,7 +43,7 @@ all : libosl.a
 
 OBJS = ptype.o position.o player.o board.o bitXmask.o piece.o state.o record.o csa.o csaString.o move.o direction.o  \
 	generateAllMoves.o generateAddEffectMoves.o effect.o effectPass.o numBitmapEffect.o \
-	rotBitmapEffect.o xmmEffect.o hash.o trail.o openingBook.o eval.o progress.o \
+	rotBitmapEffect.o xmmEffect.o hash.o trail.o openingBook.o pieceEval.o progress.o \
 	moveLogProb.o mtdfRecorder.o bitSimpleState.o simpleEvalState.o evalHashEffectState.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
