@@ -12,22 +12,6 @@ namespace osl
   // explicit template instantiation
   template EvalState<HashEffectState,PiecePairEval>;
 
-  template
-  int PiecePairEval::computeValWithMove<EvalState<HashEffectState,PiecePairEval>,BLACK>
-  (const EvalState<HashEffectState,PiecePairEval>& state,Move move) const;
-  template
-  int PiecePairEval::computeValWithMove<EvalState<HashEffectState,PiecePairEval>,WHITE>
-  (const EvalState<HashEffectState,PiecePairEval>& state,Move move) const;
-
-  template
-  void PiecePairEval::doCaptureMove<EvalState<HashEffectState,PiecePairEval> >
-  (const EvalState<HashEffectState,PiecePairEval>&,Position,Position,Piece,int) const;
-  template
-  void PiecePairEval::doDropMove<EvalState<HashEffectState,PiecePairEval> >
-  (const EvalState<HashEffectState,PiecePairEval>&,Position,Ptype) const;
-  template
-  void PiecePairEval::doSimpleMove<EvalState<HashEffectState,PiecePairEval> >
-  (const EvalState<HashEffectState,PiecePairEval>&,Position,Position,int) const;
 }
 
 /* ------------------------------------------------------------------------- */

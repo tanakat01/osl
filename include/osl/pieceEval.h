@@ -9,6 +9,7 @@
 #include "osl/evalTraits.h"
 #include "osl/loki.h"
 #include "osl/carray.h"
+#include "osl/bitSimpleState.h"
 #include <cassert>
 
 // see also pieceEval.tcc
@@ -136,7 +137,6 @@ namespace osl
   };
   extern const PtypeEvalTable ptypeEvalTable;
 
-  class BitSimpleState;
   /**
    * 駒の価値ベースの評価関数
    * 必ず偶数
@@ -178,6 +178,7 @@ namespace osl
     }
     static bool isEvalValueConsistent(int v)
     {
+      // 取り合い解析で玉が巻き込まれると pieceEval で 45300 にはなる可能性がある?
       return ((v % 2) == 0)
 	&& EvalTraits<BLACK>::betterThan(v, minusInfty<BLACK>())
 	&& EvalTraits<WHITE>::betterThan(v, minusInfty<WHITE>());
@@ -197,7 +198,8 @@ namespace osl
     template<class State,Player P>
     int computeValWithMove(const State& state,Move move) const
     {
-      return computeDiffAfterMoveForRPAbs<State,P>(state,move) + getVal();
+      typedef typename State::effect_state_t effect_state_t;
+      return computeDiffAfterMoveForRPAbs<effect_state_t,P>(state,move) + getVal();
     }
     /** 実現確率探索用 
      * Abs: 絶対値 (Player による補正をしていない)
@@ -212,7 +214,8 @@ namespace osl
     template<Player P,class State>
     static int computeDiffAfterMoveForRP(const State& state,Move move)
     {
-      const int diff = computeDiffAfterMoveForRPAbs<State,P>(state,move);
+      typedef typename State::effect_state_t effect_state_t;
+      const int diff = computeDiffAfterMoveForRPAbs<effect_state_t,P>(state,move);
       return (P==BLACK) ? diff : -diff;
     }
     template<class State>
@@ -227,26 +230,23 @@ namespace osl
 
     void addVal(int d) { val+=d; }
     // 駒の増減はなし
-    // しかし，promote時は有効
-    template<class State> 
-    void doSimpleMove(State const& state,Position from, Position to, 
+    // しかし，promote時は変化
+    void doSimpleMove(const BitSimpleState& state,Position from, Position to, 
 		      int promoteMask)
     {
-      Piece p0=state.getPieceAt(from);
-      Piece newPiece=promoteWithMask(p0,promoteMask);
+      const Piece p0=state.getPieceAt(from);
+      const Piece newPiece=promoteWithMask(p0,promoteMask);
       addVal(ptypeEvalTable.getVal(getPtypeO(newPiece))-ptypeEvalTable.getVal(getPtypeO(p0)));
     }
-    template<class State> 
-    void doDropMove(State const& state,Position to,Ptype ptype)
+    void doDropMove(const BitSimpleState& state,Position to,Ptype ptype)
     {
     }
-    template<class State> 
-    void doCaptureMove(State const& state,Position from, Position to, 
+    void doCaptureMove(const BitSimpleState& state,Position from, Position to, 
 		       Piece p1,int promoteMask)
     {
-      Piece p0=state.getPieceAt(from);
-      Piece newPiece=promoteWithMask(p0,promoteMask);
-      PtypeO capturePtypeO=getPtypeO(p1);
+      const Piece p0=state.getPieceAt(from);
+      const Piece newPiece=promoteWithMask(p0,promoteMask);
+      const PtypeO capturePtypeO=getPtypeO(p1);
       addVal(ptypeEvalTable.getVal(getPtypeO(newPiece))-
 	     ptypeEvalTable.getVal(getPtypeO(p0))+
 	     ptypeEvalTable.getVal(captured(capturePtypeO))-

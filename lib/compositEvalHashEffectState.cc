@@ -20,23 +20,6 @@ namespace osl
   template DoUndoMoveLock::DoUndoMoveLock(EvalState<HashEffectState,CompositEval>&,
 					  Move);
 
-
-  template
-  int CompositEval::computeValWithMove<EvalState<HashEffectState,CompositEval>,BLACK>
-  (const EvalState<HashEffectState,CompositEval>& state,Move move) const;
-  template
-  int CompositEval::computeValWithMove<EvalState<HashEffectState,CompositEval>,WHITE>
-  (const EvalState<HashEffectState,CompositEval>& state,Move move) const;
-
-  template
-  void PiecePairEval::doCaptureMove<EvalState<HashEffectState,CompositEval> >
-  (const EvalState<HashEffectState,CompositEval>&,Position,Position,Piece,int) const;
-  template
-  void PiecePairEval::doDropMove<EvalState<HashEffectState,CompositEval> >
-  (const EvalState<HashEffectState,CompositEval>&,Position,Ptype) const;
-  template
-  void PiecePairEval::doSimpleMove<EvalState<HashEffectState,CompositEval> >
-  (const EvalState<HashEffectState,CompositEval>&,Position,Position,int) const;
 }
 
 /* ------------------------------------------------------------------------- */

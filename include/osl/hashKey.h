@@ -6,16 +6,19 @@
 #include "osl/piece.h"
 #include "osl/move.h"
 #include "osl/pieceStand.h"
+#include "osl/bitSimpleState.h"
 
 #ifndef NDEBUG
 #  define HASH_KEY_128_BIT
 #endif
+
 namespace osl
 {
   /**
    * 局面(手番，持駒含む)を不可逆圧縮して符号化する
    */
-  class HashKey{
+  class HashKey
+  {
   private:
     /**
      * 盤上の駒の zoblist hash
@@ -48,26 +51,20 @@ namespace osl
     }
 
     void setRandom();
-    void xorPlayer() {
-      v[0]^=1;
-    }
-    void setPlayer(Player p) {
-      v[0] |= playerToIndex(p);
-    }
+    void xorPlayer() { v[0]^=1; }
+    void setPlayer(Player p) { v[0] |= playerToIndex(p); }
 
-    HashKey& operator+=(const HashKey& r){
-      v[0] += r.v[0];
-      v[1] += r.v[1];
-      v[2] += r.v[2];
+    HashKey& operator+=(const HashKey& r)
+    {
+      v[0] += r.v[0];      v[1] += r.v[1];      v[2] += r.v[2];
 #ifdef HASH_KEY_128_BIT
       v[3] += r.v[3];
 #endif
       return *this;
     }
-    HashKey& operator-=(const HashKey& r){
-      v[0] -= r.v[0];
-      v[1] -= r.v[1];
-      v[2] -= r.v[2];
+    HashKey& operator-=(const HashKey& r)
+    {
+      v[0] -= r.v[0];      v[1] -= r.v[1];      v[2] -= r.v[2];
 #ifdef HASH_KEY_128_BIT
       v[3] -= r.v[3];
 #endif
@@ -81,13 +78,19 @@ namespace osl
     unsigned int value(int i) const { return v[i]; }
     PieceStand blackStand() const { return PieceStand(v[2]); }
       
-    template<typename State>
-    static HashKey calcHash(State const& state);
+    static HashKey calcHash(const BitSimpleState& state);
 
     HashKey newHashWithMove(Move move) const;
+
+    PtypeO doSimpleMove(const BitSimpleState& state,
+			Position from, Position to, int promoteMask);
+    void doDropMove(const BitSimpleState&, Position to,Ptype ptype);
+    void doCaptureMove(const BitSimpleState& state,
+		       Position from, Position to, Piece p1, int promoteMask);
   };
 
   std::ostream& operator<<(std::ostream& os,const HashKey& h);
+
   inline bool operator==(const HashKey& l,const HashKey& r){
     return (l.value(0)==r.value(0))
       && (l.value(1)==r.value(1))
@@ -112,18 +115,8 @@ namespace osl
     return !(h1==h2);
   }
 
-  template<typename State>
-  HashKey HashKey::calcHash(State const& state){
-    HashKey v;
-    for(int num=0;num<40;num++){
-      Piece p=state.getPieceOf(num);
-      hashGenTable.addHashKey(v,getPosition(p),getPtypeO(p));
-    }
-    v.setPlayer(state.getTurn());
-    return v;
-  }
-
-  class HashGenTable{
+  class HashGenTable
+  {
     CArray2d<HashKey,POSITION_SIZE,PTYPEO_SIZE> hashKey;
   public:
     HashGenTable();
@@ -138,35 +131,41 @@ namespace osl
   };
   extern const HashGenTable hashGenTable;
 
-  /**
-   * hash.h から移動し、メンバ関数にする
-   */
-  inline HashKey HashKey::newHashWithMove(Move move) const
+  inline 
+  PtypeO HashKey::doSimpleMove(const BitSimpleState& state,
+			       Position from, Position to, int promoteMask) 
   {
-    HashKey ret(*this);
-    Position from=getFrom(move);
-    Position to=getTo(move);
-    Ptype capturePtype=getCapturePtype(move);
-    PtypeO ptypeO=getPtypeO(move);
-    PtypeO oldPtypeO=getOldPtypeO(move) ;
-    if(capturePtype!=PTYPE_EMPTY){
-      PtypeO capturePtypeO=newPtypeO(alt(getPlayer(move)),capturePtype);
-      PtypeO capturedPtypeO=captured(capturePtypeO);
-
-      hashGenTable.subHashKey(ret,to,capturePtypeO);
-      hashGenTable.addHashKey(ret,OFFBOARD,capturedPtypeO);
-
-      hashGenTable.subHashKey(ret,from,oldPtypeO);
-      hashGenTable.addHashKey(ret,to,ptypeO);
-    }
-    else{
-      hashGenTable.subHashKey(ret,from,oldPtypeO);
-      hashGenTable.addHashKey(ret,to,ptypeO);
-    }
-    ret.xorPlayer();
-    return ret;
+    const PtypeO ptypeo=getPtypeO(state.getPieceAt(from));
+    const PtypeO newPtypeo=promoteWithMask(ptypeo,promoteMask);
+    hashGenTable.subHashKey(*this,from,ptypeo);
+    hashGenTable.addHashKey(*this,to,newPtypeo);
+    xorPlayer();
+    return newPtypeo;
   }
-  
+  inline
+  void HashKey::doDropMove(const BitSimpleState& state, Position to,Ptype ptype)
+  {
+    const Player p=state.getTurn();
+    hashGenTable.subHashKey(*this,OFFBOARD,newPtypeO(p,ptype));
+    hashGenTable.addHashKey(*this,to,newPtypeO(p,ptype));
+    xorPlayer();
+  }
+  inline
+  void HashKey::doCaptureMove(const BitSimpleState& state,
+			      Position from, Position to, Piece p1, int promoteMask)
+  {
+    const Ptype capturePtype=getPtype(p1);
+    const Piece p0=state.getPieceAt(from);
+    const Piece newPiece=promoteWithMask(p0,promoteMask);
+    const Player p=state.getTurn();
+    // 取った駒
+    hashGenTable.subHashKey(*this,to,newPtypeO(alt(p),capturePtype));
+    hashGenTable.addHashKey(*this,OFFBOARD,newPtypeO(p,unpromote(capturePtype)));
+    // 移動した駒
+    hashGenTable.subHashKey(*this,from,getPtypeO(p0));
+    hashGenTable.addHashKey(*this,to,getPtypeO(newPiece));
+    xorPlayer();
+  }
 } // namespace osl
 
 

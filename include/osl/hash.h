@@ -47,33 +47,6 @@ namespace osl
     }
     virtual ~HashState(){}
   private:
-    PtypeO modifyHashSimpleMove(Position from, Position to, int promoteMask) {
-      PtypeO ptypeo=getPtypeO(getPieceAt(from));
-      PtypeO newPtypeo=promoteWithMask(ptypeo,promoteMask);
-      hashGenTable.subHashKey(hash,from,ptypeo);
-      hashGenTable.addHashKey(hash,to,newPtypeo);
-      hash.xorPlayer();
-      return newPtypeo;
-    }
-    void modifyHashDropMove(Position to,Ptype ptype){
-      const Player p=getTurn();
-      hashGenTable.subHashKey(hash,OFFBOARD,newPtypeO(p,ptype));
-      hashGenTable.addHashKey(hash,to,newPtypeO(p,ptype));
-      hash.xorPlayer();
-    }
-    void modifyHashCaptureMove(Position from, Position to, Piece p1,int promoteMask){
-      Ptype capturePtype=getPtype(p1);
-      Piece p0=getPieceAt(from);
-      Piece newPiece=promoteWithMask(p0,promoteMask);
-      const Player p=getTurn();
-      // 取った駒
-      hashGenTable.subHashKey(hash,to,newPtypeO(alt(p),capturePtype));
-      hashGenTable.addHashKey(hash,OFFBOARD,newPtypeO(p,unpromote(capturePtype)));
-      // 移動した駒
-      hashGenTable.subHashKey(hash,from,getPtypeO(p0));
-      hashGenTable.addHashKey(hash,to,getPtypeO(newPiece));
-      hash.xorPlayer();
-    }
   public:
     // move methods
     void doSimpleMove(Position from, Position to, int promoteMask);
@@ -98,7 +71,7 @@ namespace osl
 				 Position from, Position to, int promoteMask,F func)
     {
       HashKey oldHash = s.hash;
-      s.modifyHashSimpleMove(from, to, promoteMask);
+      s.hash.doSimpleMove(s, from, to, promoteMask);
       ApplyDoUndoSimpleMove<Base>::template doUndoSimpleMove<F>
 	(s,from,to,promoteMask,func);
       s.hash = oldHash;
@@ -114,7 +87,7 @@ namespace osl
 			      Position to, Ptype ptype,F func)
     {
       HashKey oldHash = s.hash;
-      s.modifyHashDropMove(to,ptype);
+      s.hash.doDropMove(s, to,ptype);
       ApplyDoUndoDropMove<Base>::template doUndoDropMove<F>
 	(s,to,ptype,func);
       s.hash = oldHash;
@@ -130,7 +103,7 @@ namespace osl
 				  Piece target, int promoteMask, F func)
     {
       HashKey oldHash = s.hash;
-      s.modifyHashCaptureMove(from, to, target, promoteMask);
+      s.hash.doCaptureMove(s, from, to, target, promoteMask);
       ApplyDoUndoCaptureMove<Base>::template doUndoCaptureMove<F>
 	(s, from, to, target, promoteMask, func);
       s.hash = oldHash;

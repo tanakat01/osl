@@ -34,16 +34,19 @@ namespace osl
     explicit EvalState(State const& state);
     virtual ~EvalState();
     /** この辺のメソッドの内容を変えたら ApplyDoUndo{Simple,Drop,Capture}Move の内容も変更すること */
-    void doSimpleMove(Position from, Position to, int promoteMask){
-      ev.template doSimpleMove<State>(*this,from,to,promoteMask);
+    void doSimpleMove(Position from, Position to, int promoteMask)
+    {
+      ev.doSimpleMove(*this,from,to,promoteMask);
       State::doSimpleMove(from,to,promoteMask);
     }
-    void doDropMove(Position to,Ptype ptype){
-      ev.template doDropMove<State>(*this,to,ptype);
+    void doDropMove(Position to,Ptype ptype)
+    {
+      ev.doDropMove(*this,to,ptype);
       State::doDropMove(to,ptype);
     }
-    void doCaptureMove(Position from, Position to, Piece p1,int promoteMask){
-      ev.template doCaptureMove<State>(*this,from,to,p1,promoteMask);
+    void doCaptureMove(Position from, Position to, Piece p1,int promoteMask)
+    {
+      ev.doCaptureMove(*this,from,to,p1,promoteMask);
       State::doCaptureMove(from,to,p1,promoteMask);
     }
     void doMove(Move move){ doMoveFun(*this,move);  }

@@ -9,6 +9,7 @@
 #include "osl/evalTraits.h"
 #include "osl/positionCompressor.h"
 #include "osl/carray.h"
+#include "osl/bitSimpleState.h"
 #include <cassert>
 
 #ifdef PIECE_PAIR_EXTRA_DEBUG
@@ -128,8 +129,7 @@ namespace osl
      * 以前は SimpleState は id が onboard にないと，getPieceOf(id) が無効だったが
      * 今は常に使えるようになった。
      */
-    template <class State>
-    static unsigned int getIndexOfPieceNum(State& s, int id)
+    static unsigned int getIndexOfPieceNum(const BitSimpleState& s, int id)
     {
 #ifdef STATE_REQUIRE_OFFBOARD_CHECKING
       const PieceMask& blackPieces = s.getOffBoardMask(BLACK);
@@ -152,11 +152,11 @@ namespace osl
    * 必ず偶数
    * 先手有利 +, 後手有利 -
    */
-  class PiecePairEval {
+  class PiecePairEval 
+  {
     int val;
   public:
-    template<class State>
-    PiecePairEval(State const& state);
+    PiecePairEval(const BitSimpleState& state);
 
     /** roundup は 2^n であること */
     static const int ROUND_UP = 64;
@@ -167,10 +167,14 @@ namespace osl
     int getVal() const	{ return roundUp(val); }
     int getRawVal() const { return val; }
     /**
-     * SOMA 相当のコードを書くと重いだろうか
+     * TODO: SOMA 相当のコードを書くと重いだろうか?
      */
     template<class State,Player P>
-    int computeValWithMove(const State& state,Move move) const;
+    int computeValWithMove(const State& state,Move move) const
+    {
+      return computeValWithMove(P, state, move);
+    }
+    int computeValWithMove(Player P, const BitSimpleState& state,Move move) const;
 
     /**
      * 駒が indexOld から indexNew に動いたときの値の差分
@@ -178,55 +182,15 @@ namespace osl
      * @param indexOld 駒+移動元
      * @param indexNew 駒+移動先
      */
-    template<class State>
-    static int adjustPairs(const State& state, 
-			   unsigned int indexOld, unsigned int indexNew)
-    {
-      int diff = 0;
-      for(int i=0;i<PIECE_SIZE;i++) {
-	const unsigned int target = 
-	  PiecePairEvalTable::getIndexOfPieceNum(state, i);
-	diff -= piecePairEvalTable.valueOf(target, indexOld);
-	// 以下は target==indexOld で1回以上(駒台)マッチ
-	diff += piecePairEvalTable.valueOf(target, indexNew);
-      }
-      diff -= piecePairEvalTable.valueOf(indexOld, indexNew); // 足しすぎた分
-      diff += piecePairEvalTable.valueOf(indexNew, indexNew);
-      return diff;
-    }
-    template<class State>
-    static int adjustPairs(const State& state, 
-		     unsigned int indexOld, unsigned int indexOld2, 
-		     unsigned int indexNew, unsigned int indexNew2)
-    {
-      int diff = 0;
-      for(int i=0;i<PIECE_SIZE;i++) {
-	const unsigned int target = 
-	  PiecePairEvalTable::getIndexOfPieceNum(state, i);
-	diff += piecePairEvalTable.valueOf(target, indexNew);
-	diff += piecePairEvalTable.valueOf(target, indexNew2);
-	diff -= piecePairEvalTable.valueOf(target, indexOld);
-	diff -= piecePairEvalTable.valueOf(target, indexOld2);
-      }
-
-      diff -= piecePairEvalTable.valueOf(indexOld, indexNew);
-      diff -= piecePairEvalTable.valueOf(indexOld, indexNew2);
-      diff -= piecePairEvalTable.valueOf(indexOld2, indexNew);
-      diff -= piecePairEvalTable.valueOf(indexOld2, indexNew2);
-      diff += piecePairEvalTable.valueOf(indexOld, indexOld2);
-
-      diff += piecePairEvalTable.valueOf(indexNew, indexNew);
-      diff += piecePairEvalTable.valueOf(indexNew, indexNew2);
-      diff += piecePairEvalTable.valueOf(indexNew2, indexNew2);
-      return diff;
-    }
-    
+    static int adjustPairs(const BitSimpleState& state,
+			   unsigned int indexOld, unsigned int indexNew);    
+    static int adjustPairs(const BitSimpleState& state, 
+			   unsigned int indexOld, unsigned int indexOld2, 
+			   unsigned int indexNew, unsigned int indexNew2);
     /** この時 state は move する前
      */
-    template<class State> 
-    void doSimpleMove(State const& state,Position from, Position to, int promoteMask);
-    template<class State> 
-    static int diffAfterSimpleMove(State const& state,
+    void doSimpleMove(const BitSimpleState& state,Position from, Position to, int promoteMask);
+    static int diffAfterSimpleMove(const BitSimpleState& state,
 				   Position from, Position to, int promoteMask)
     {
       const Piece oldPiece=state.getPieceAt(from);
@@ -235,19 +199,15 @@ namespace osl
       const unsigned int indexNew = PiecePairEvalTable::indexOf(to, newPtypeO);
       return adjustPairs(state, indexOld, indexNew);
     }
-    template<class State> 
-    void doDropMove(State const& state,Position to,Ptype ptype);
-    template<class State> 
-    static int diffAfterDropMove(State const& state,Position to,PtypeO ptypeo)
+    void doDropMove(const BitSimpleState& state,Position to,Ptype ptype);
+    static int diffAfterDropMove(const BitSimpleState& state,Position to,PtypeO ptypeo)
     {
       const unsigned int indexOld = PiecePairEvalTable::indexOf(OFFBOARD, ptypeo);
       const unsigned int indexNew = PiecePairEvalTable::indexOf(to, ptypeo);
       return adjustPairs(state, indexOld, indexNew);
     }
-    template<class State> 
-    void doCaptureMove(State const& state,Position from, Position to, Piece victim,int promoteMask);
-    template<class State> 
-    static int diffAfterCaptureMove(State const& state,
+    void doCaptureMove(const BitSimpleState& state,Position from, Position to, Piece victim,int promoteMask);
+    static int diffAfterCaptureMove(const BitSimpleState& state,
 				    Position from, Position to, 
 				    PtypeO victim,int promoteMask)
     {
@@ -261,8 +221,7 @@ namespace osl
 	PiecePairEvalTable::indexOf(OFFBOARD, captured(victim));
       return adjustPairs(state, indexOld, indexVictim, indexNew, indexCaptured);
     }
-    template <class State>
-    static int diffWithMove(const State& state, Move move)
+    static int diffWithMove(const BitSimpleState& state, Move move)
     {
       const Position from=getFrom(move);
       const Position to=getTo(move);
