@@ -9,6 +9,6 @@ int main(int argc, char **argv)
     }
   OpeningBookConverter rw(argv[1]);
   // rw.write(argv[2]);
-  rw.writeInNewFormat(argv[2]);
+  rw.writeInNewEditFormat(argv[2]);
   return 0;
 }

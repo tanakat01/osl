@@ -29,9 +29,11 @@ class OpeningBookConverter
   ~OpeningBookConverter() {};
   void write(const char* filename);
   void writeInNewFormat(const char* filename);
+  void writeInNewEditFormat(const char* filename);
  private:
   int readInt(std::ifstream& ifs);
   void writeInt(std::ofstream& ofs, int n);
+  void writeInNewFormat(std::ofstream& ofs);
 };
 
 #endif // _OPENING_BOOK_CONVERTER_H
