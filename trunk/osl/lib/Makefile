@@ -31,7 +31,9 @@ CXXFLAGS =  $(PROF) $(INCLUDES)
 
 all : mytest
 
-TEST_O_FILES = mytest.o boardTest.o ptypeTest.o ptype.o playerTest.o player.o board.o piece.o pieceTest.o state.o stateTest.o record.o recordTest.o csa.o csaTest.o move.o tmpTest.o direction.o directionTest.o
+O_FILES = ptype.o player.o board.o piece.o state.o record.o csa.o move.o direction.o makeAllMoves.o
+
+TEST_O_FILES = mytest.o boardTest.o ptypeTest.o playerTest.o pieceTest.o stateTest.o recordTest.o csaTest.o tmpTest.o directionTest.o makeAllMovesTest.o
 
 mytest.o : boardTest.h ptypeTest.h playerTest.h pieceTest.h stateTest.h recordTest.h csaTest.h tmpTest.h
 
@@ -67,23 +69,18 @@ csaTest.o : csaTest.h csa.h record.h state.h perfmon.h
 
 tmpTest.o : tmpTest.h csa.h record.h state.h perfmon.h 
 
+makeAllMoves.o : makeAllMoves.h state.h
+
+makeAllMovesTest.o : makeAllMovesTest.h makeAllMoves.h state.h
+
+
 csa.o : csa.h record.h
 
-mytest: $(TEST_O_FILES)
-	$(CXX) $(L_FLAGS) -o mytest $(TEST_O_FILES) $(L_POSTFLAGS) -lcppunit
+mytest: $(TEST_O_FILES) $(O_FILES)
+	$(CXX) $(L_FLAGS) -o mytest $(TEST_O_FILES) $(O_FILES) $(L_POSTFLAGS) -lcppunit
 
 
-analyze: $(ANALYZE_O_FILES)
-	$(CXX) $(L_FLAGS) -o analyze $(ANALYZE_O_FILES) $(L_POSTFLAGS)
 
-categorize: $(CATEGORIZE_O_FILES)
-	$(CXX) $(L_FLAGS) -o categorize $(CATEGORIZE_O_FILES) $(L_POSTFLAGS)
-
-checktest: $(CHECKTEST_O_FILES)
-	$(CXX) $(L_FLAGS) -o checktest $(CHECKTEST_O_FILES) $(L_POSTFLAGS)
-
-.c.o: 
-	$(CC) -c $(C_FLAGS) $<
 
 clean: 
 	rm -f core *.o $(PROGNAME) nohup.out
