@@ -43,7 +43,7 @@ int main(int argc, char **argv)
 {
   const char *program_name = argv[0];
   bool error_flag = false;
-  bool verbose;
+  bool verbose = false;
   const char *kisenFilename = 0;
   
   extern char *optarg;
