@@ -10,9 +10,9 @@
 
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
-MTDF(State const& s, const Recorder& r, Table *t) 
-  : base_t(r, t), state(s), 
-    alphaBetaSearcher(s, checkmateSearcher, history, r, t)
+MTDF(State const& s, Table& t, const Recorder& r) 
+  : base_t(r, &t), state(s), 
+    alphaBetaSearcher(s, checkmateSearcher, history, &t, r)
 {
   setInitialGuess();
 }
@@ -164,7 +164,7 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
   const category::CategoryEnv env(&state, limit, &history);
   CategoryListUtil::gatherAllMoves<MoveGenerator>(env, moveSet);
 #ifndef NDEBUG
-  if (record)		// 効率が悪いので DNDEBUGでない時のみ
+  if (record)	// 分析用: 効率が悪いので DNDEBUGでない時のみ
     record->moves = moveSet;
 #endif
   // すべての手を試す

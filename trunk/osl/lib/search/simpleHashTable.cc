@@ -79,7 +79,7 @@ namespace osl
 	}
 	// サイズを増やさないように探す
 	SimpleHashRecord *result = find(key);
-	if (numRecordAfterFull++ == 0)
+	if ((numRecordAfterFull++ == 0) && capacity)
 	  std::cerr << "table full!\n";
 	return result;
       }

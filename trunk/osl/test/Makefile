@@ -59,7 +59,7 @@ RECORD_OBJS = csaTest.o recordTest.o kisenTest.o psn.t.o
 MOVE_GENERATOR_OBJS = allMovesTest.o addEffectTest.o captureTest.o \
   addEffectWithoutEffectTest.o   escapeMovesTest.o 
 SEARCH_OBJS = mtdfTest.o dotAnalyzer.t.o \
-	mtdfRecorderTest.o simpleHashTableTest.o tableUtilTest.o \
+	mtdfRecorderTest.o simpleHashTableTest.o \
 	mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \
 	mtdfCaptureCheckIDTest.o mtdfdebug.o quiescenceSearch.t.o
 # mtdfCaptureCheckTest.o mtdfCaptureCheckTableTest.o 

@@ -25,6 +25,7 @@ class mtdfTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE_END();
 private:
   osl::SimpleState state,state1;
+  osl::search::SimpleHashTable nullTable;
 public:
   mtdfTest();
   void testShow();
@@ -44,6 +45,7 @@ const Move move61rook = newMove(OFFBOARD,newPosition(6,1),ROOK,PTYPE_EMPTY,false
 const Move move5364uma = newMove(newPosition(5,3),newPosition(6,4),PBISHOP,PAWN,false,BLACK);
 
 mtdfTest::mtdfTest()
+  : nullTable(0,0,false)
 {
   state=CsaString(endGameState).getInitialState();
   state1=CsaString(
@@ -67,7 +69,8 @@ void mtdfTest::testShow(){
   osl::SearchRecorder recorder("mtdfTest.testShow");
 
   EvalHashEffectState eState(state);
-  Mtdf mtdfSearcher(eState,recorder);
+
+  Mtdf mtdfSearcher(eState,nullTable,recorder);
   //  Move move=mtdfSearcher.computeBestMove(500);
   //  std::cout << move << std::endl;
 }
@@ -94,7 +97,7 @@ void mtdfTest::testDriverOneMove(){
   recorder.setLogMargin(100);
   
   EvalHashEffectState eState(state);
-  Mtdf mtdfSearcher(eState,recorder);
+  Mtdf mtdfSearcher(eState,nullTable,recorder);
 
   recorder.stream() << "\ntestDriverOneMove + SOMA\n";
   recorder.stream() << eState;
@@ -108,7 +111,7 @@ void mtdfTest::testDriverTwoMove(){
   osl::SearchRecorder recorder("mtdfTest.testDriverTwoMove");
 
   EvalHashEffectState eState(state);
-  Mtdf mtdfSearcher(eState,recorder);
+  Mtdf mtdfSearcher(eState,nullTable,recorder);
 
   recorder.stream() << "\ntestDriverTwoMove 1000 + SOMA\n";
   recorder.stream() << eState;
@@ -123,7 +126,7 @@ void mtdfTest::testDriverThreeMove(){
   osl::SearchRecorder recorder("mtdfTest.testDriverThreeMove");
 
   EvalHashEffectState eState(state);
-  Mtdf mtdfSearcher(eState,recorder);
+  Mtdf mtdfSearcher(eState,nullTable,recorder);
 
   recorder.stream() << "\ntestDriverThreeMove 1500 + SOMA\n";
   recorder.resetNodeCount();
@@ -157,7 +160,7 @@ void mtdfTest::testBugSearch(){
   EvalHashEffectState eState(bugState);
 
   recorder.setLogMargin(100);
-  Mtdf mtdfSearcher(eState,recorder);
+  Mtdf mtdfSearcher(eState,nullTable,recorder);
   recorder.stream() << "\ntestBugSearch 2500 + SOMA\n";
   recorder.stream() << eState;
   

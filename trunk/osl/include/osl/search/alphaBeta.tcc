@@ -22,7 +22,7 @@
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
 AlphaBeta(const State& s, checkmate_t& c, MoveStack& h,
-	  const Recorder& r, Table *t)
+	  Table *t, const Recorder& r)
   : base_t(r, t), state(s), 
     rootDepth(0), rootLimit(0), curLimit(0),
     checkmateSearcher(c), history(h), nullWindow(0)
@@ -370,6 +370,8 @@ move_generation_failure:
 				 state.getEval(), getTo(history.lastMove()));
 #endif
   recorder.recordTerminal(maxVal, curLimit);
+  if (record)
+    recordToTable(P, record, curLimit, policy.window(), MoveLogProb(), maxVal);
   assert(eval_t::isEvalValueConsistent(maxVal)
 	 || (std::cerr << maxVal << " " << policy.window().alpha() << "\n",0));
   return maxVal;

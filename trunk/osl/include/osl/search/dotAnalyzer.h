@@ -29,7 +29,8 @@ namespace osl
       void visit(const HashKey&, int depth,
 		 const SimpleHashRecord *from, 
 		 const MoveLogProb& move) const;
-      void showNode(const SimpleHashRecord *record, int depth) const;
+      void showNode(bool blackTurn,
+		    const SimpleHashRecord *record, int depth) const;
       void showArc(const SimpleHashRecord *from,
 		   const SimpleHashRecord *to,
 		   const MoveLogProb& move) const;
