@@ -300,7 +300,7 @@ static void timeMovesTrailRecSub(State& state,const std::vector<osl::Move>& move
   //  typename State::TrailType tr3;
   state.doMove(move);
   timeMovesRecSub(state,moves,index+1,limit);
-  state.unwind(p);
+  //  state.unwind(p);
 }
 
 template<class State>
