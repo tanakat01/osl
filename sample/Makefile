@@ -58,7 +58,7 @@ DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc \
 	printPtypeO.cc
 OPENING_SRCS = convert.cc showOpening.cc opening-validator.cc
 CATEGORY_SRCS = generatorstat.cc make_move.cc 
-SRCS = 	checkstat.cc quiescencestat.cc random_play.cc \
+SRCS = 	checkstat.cc quiescencestat.cc random_play.cc legal_moves.cc \
 	showRecord.cc showOpening.cc convent.cc \
 	progress/show-state.cc \
 	$(patsubst %.cc,category/%.cc,$(CATEGORY_SRCS)) \
