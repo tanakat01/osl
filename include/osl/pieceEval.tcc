@@ -32,6 +32,7 @@ namespace osl
     {
       const Position from=getFrom(move);
       const Position to=getTo(move);
+      const Player Opponent = PlayerTraits<P>::opponent;
       {
 	// moveの結果目的のマスの利きが変わるのを調節
 	/** この部分は effectの種類によっては高速に求まるかもしれない */
@@ -48,15 +49,17 @@ namespace osl
 	  if (isOnBoardBy<P>(p)){
 	    // 利きあり
 	    int moveMask=ptypeTable.getMoveMask(getPtype(p));
-	    Direction dir=directionTable.getLongDirection(shortOffset);
+	    const Offset blackOffset = shortOffset*playerToMul(P);
+	    Direction dir=directionTable.getLongDirection(blackOffset);
 	    if ((moveMask&dirToMask(dir))!=0){
 	      myPieces.push_back(p);
 	    }
 	  }
-	  else if (isOnBoardBy<PlayerTraits<P>::opponent>(p)){
+	  else if (isOnBoardBy<Opponent>(p)){
 	    // 利きあり
 	    int moveMask=ptypeTable.getMoveMask(getPtype(p));
-	    Direction dir=directionTable.getLongDirection(-shortOffset);
+	    const Offset blackOffset = -shortOffset*playerToMul(P);
+	    Direction dir=directionTable.getLongDirection(blackOffset);
 	    if ((moveMask&dirToMask(dir))!=0){
 	      opponentPieces.push_back(p);
 	    }
