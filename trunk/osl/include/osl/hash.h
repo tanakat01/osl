@@ -8,16 +8,18 @@
 #include "osl/move.h"
 #include "osl/carray2d.h"
 
-namespace osl{
-  template <class State>
-  struct ApplyDoUndoSimpleMove;
-  template <class State>
-  struct ApplyDoUndoCaptureMove;
-  template <class State>
-  struct ApplyDoUndoDropMove;
+namespace osl
+{
+  template <class State>  struct ApplyDoUndoSimpleMove;
+  template <class State>  struct ApplyDoUndoCaptureMove;
+  template <class State>  struct ApplyDoUndoDropMove;
+  template <class State>  struct DoUndoMoveLockSimple;
+  template <class State>  struct DoUndoMoveLockCapture;
+  template <class State>  struct DoUndoMoveLockDrop;
 
   template<class State>
-  class HashState : public State{
+  class HashState : public State
+  {
   public:
     /** 継承したクラスから hash を実装した先祖を取り出すために使用する */
     typedef HashState hash_state_t;
@@ -32,6 +34,9 @@ namespace osl{
     friend class ApplyDoUndoSimpleMove<HashState>;
     friend class ApplyDoUndoCaptureMove<HashState>;
     friend class ApplyDoUndoDropMove<HashState>;
+    friend class DoUndoMoveLockSimple<HashState>;
+    friend class DoUndoMoveLockCapture<HashState>;
+    friend class DoUndoMoveLockDrop<HashState>;
   public:
     typedef HashKey HashType;
     typedef State base_t;
@@ -102,7 +107,7 @@ namespace osl{
       s.hash = oldHash;
     }
   };
-
+  
   template <class Base>
   struct ApplyDoUndoDropMove<HashState<Base> >
   {
@@ -118,22 +123,22 @@ namespace osl{
       s.hash = oldHash;
     }
   };
+
   template <class Base>
   struct ApplyDoUndoCaptureMove<HashState<Base> >
   {
     typedef HashState<Base> state_t;
     template <typename F>
-    static void doUndoCaptureMove(state_t& s,
-				  Position from, Position to, Piece p1, int promoteMask, F func)
+    static void doUndoCaptureMove(state_t& s, Position from, Position to, 
+				  Piece target, int promoteMask, F func)
     {
       HashKey oldHash = s.hash;
-      s.modifyHashCaptureMove(from, to, p1, promoteMask);
+      s.modifyHashCaptureMove(from, to, target, promoteMask);
       ApplyDoUndoCaptureMove<Base>::template doUndoCaptureMove<F>
-	(s, from, to, p1, promoteMask, func);
+	(s, from, to, target, promoteMask, func);
       s.hash = oldHash;
     }
   };
-
 
 } // namespace osl
 

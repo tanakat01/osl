@@ -2,7 +2,82 @@
 #define _HASH_TCC
 
 #include "osl/hash.h"
+#include "osl/doUndoMoveLock.h"
 #include <iostream>
+
+namespace osl
+{
+  template <class BaseState>
+  class DoUndoMoveLockSimple<HashState<BaseState> >
+    : public DoUndoMoveLockCleanUp
+  {
+    typedef HashState<BaseState> state_t;
+    state_t& state;
+    HashKey oldHash;
+    typedef DoUndoMoveLockSimple<BaseState> baselock_t;
+    boost::scoped_ptr<baselock_t> baselock;
+  public:
+    DoUndoMoveLockSimple(state_t& s, 
+			 Position from, Position to, int promoteMask)
+      : state(s), oldHash(s.hash)
+    {
+      state.modifyHashSimpleMove(from, to, promoteMask);
+      baselock.reset(new baselock_t(s, from, to, promoteMask));
+    }
+    ~DoUndoMoveLockSimple()
+    {
+      baselock.reset();
+      state.hash = oldHash;
+    }
+  };
+
+  template <class BaseState>
+  class DoUndoMoveLockDrop<HashState<BaseState> >
+    : public DoUndoMoveLockCleanUp
+  {
+    typedef HashState<BaseState> state_t;
+    state_t& state;
+    HashKey oldHash;
+    typedef DoUndoMoveLockDrop<BaseState> baselock_t;
+    boost::scoped_ptr<baselock_t> baselock;
+  public:
+    DoUndoMoveLockDrop(state_t& s, Position to, Ptype ptype)
+      : state(s), oldHash(s.hash)
+    {
+      state.modifyHashDropMove(to, ptype);
+      baselock.reset(new baselock_t(s, to, ptype));
+    }
+    ~DoUndoMoveLockDrop()
+    {
+      baselock.reset();
+      state.hash = oldHash;
+    }
+  };
+  template <class BaseState>
+  class DoUndoMoveLockCapture<HashState<BaseState> >
+    : public DoUndoMoveLockCleanUp
+  {
+    typedef HashState<BaseState> state_t;
+    state_t& state;
+    HashKey oldHash;
+    typedef DoUndoMoveLockCapture<BaseState> baselock_t;
+    boost::scoped_ptr<baselock_t> baselock;
+  public:
+    DoUndoMoveLockCapture(state_t& s, Position from, Position to, Piece target,
+			  int promoteMask)
+      : state(s), oldHash(s.hash)
+    {
+      state.modifyHashCaptureMove(from, to, target, promoteMask);
+      baselock.reset(new baselock_t(s, from, to, target, promoteMask));
+    }
+    ~DoUndoMoveLockCapture()
+    {
+      baselock.reset();
+      state.hash = oldHash;
+    }
+  };
+} // namespace osl
+
 template<class State>
 bool osl::HashState<State>::isConsistent(bool showError) const
 {
@@ -124,6 +199,7 @@ std::ostream& operator<<(std::ostream& os,const osl::HashState<State>& state){
   state.print(os);
   return os;
 }
+
 
 #endif /* _HASH_H */
 // ;;; Local Variables:

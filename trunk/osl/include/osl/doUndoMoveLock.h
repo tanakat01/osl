@@ -12,12 +12,9 @@ namespace osl
   // Implementations are provided for evrey States.
   // It is important not to provide default implementations,
   // so as to detect missing implementation in compilation error
-  template <class State>
-  struct DoUndoMoveLockSimple;
-  template <class State>
-  struct DoUndoMoveLockCapture;
-  template <class State>
-  struct DoUndoMoveLockDrop;
+  template <class State>  struct DoUndoMoveLockSimple;
+  template <class State>  struct DoUndoMoveLockCapture;
+  template <class State>  struct DoUndoMoveLockDrop;
 
   struct DoUndoMoveLockCleanUp
   {
