@@ -38,7 +38,8 @@ namespace osl
 	return eval::convert(P, EvalTraits<BLACK>::CHECKMATE_WIN-2);
       }
       /**
-       * 末端で詰めろがかかっている場合のペナルティ
+       * 末端で詰めろがかかっている場合のペナルティ.
+       * P に詰めろがかかっている場合に threatmatePenalty(P)を足す
        */
       static int threatmatePenalty(Player P)
       {
