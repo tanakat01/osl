@@ -51,8 +51,12 @@ void nextMoves(State& state,int level)
   {
     const Position opKingPosition
       =state.template getKingPosition<PlayerTraits<P>::opponent>();
+#if 1
     if (state.hasEffectBy(P,opKingPosition)) // 逃げる手になっていない
       return; // 詰
+#else
+    assert(!state.hasEffectBy(P,opKingPosition));
+#endif
     if(withoutEffect)
       GenerateAddEffectMovesWithoutEffect<typename State::simple_state_t,StoreMoveAction>::
 	generateMoves(P,state,opKingPosition,store);
