@@ -3,4 +3,5 @@
 makefile.local
 testAll
 testBoard
+testCategory
 testSearch
