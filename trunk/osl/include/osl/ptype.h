@@ -40,6 +40,7 @@ namespace osl{
   };
   const int PTYPE_SIZE=PTYPE_MAX-PTYPE_MIN+1;
   
+  std::istream& operator>>(std::istream& is, Ptype& ptype);
   std::ostream& operator<<(std::ostream& os,const Ptype ptype);
   std::ostream& csaShow(std::ostream& os,const Ptype ptype);
   

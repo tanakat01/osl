@@ -35,10 +35,7 @@ Histogram::show(std::ostream& os) const
   for (size_t i=0; i<length; ++i, value+=width)
   {
     os << std::setw(5) << value << " - " << std::setw(5);
-    if (i+1 < length)
-      os << value+(int)width;
-    else
-      os << " ";
+    os << value+(int)width;
     os << " " << std::setw(8) << data[i] << "\n";
   }
 }
