@@ -3,8 +3,9 @@
 #ifndef _BIGRAMKILLERMOVETABLE_H
 #define _BIGRAMKILLERMOVETABLE_H
 
-#include "osl/move.h"
+#include "osl/state/numEffectState.h"
 #include "osl/misc/carray2d.h"
+#include "osl/container/moveVector.h"
 #include <cstddef>
 #include <cassert>
 namespace osl
@@ -35,6 +36,17 @@ namespace osl
       const Move operator[](Move key) const
       {
 	return killer_moves[key.to().index()][ptypeOIndex(key.ptypeO())];
+      }
+      void getMove(const NumEffectState& state, Move last_move,
+		   MoveVector& moves) const
+      {
+	if (! last_move.isInvalid())
+	{
+	  const Move bigram_move = operator[](last_move);
+	  if ((! bigram_move.isInvalid())
+	      && state.isAlmostValidMove<false>(bigram_move))
+	    moves.push_back(bigram_move);
+	}
       }
       void dump() const;
     };

@@ -50,7 +50,7 @@ testProblems(SearchRecorder& recorder,
   {
     recorder.setLogMargin(100);
     HashEffectState eState((CsaString(problems[i].state).getInitialState()));
-    SimpleHashTable table(100000,-4,verbose());
+    SimpleHashTable table(200000,-4,verbose());
     Mtdf::checkmate_t checkmate;
     Mtdf mtdf_searcher(eState, checkmate, table, recorder);
 

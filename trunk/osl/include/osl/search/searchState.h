@@ -83,14 +83,11 @@ namespace osl
       }
       void getBigramKillerMoves(MoveVector& moves) const
       {
-	const Move last_move = lastMove();
-	if (! last_move.isInvalid())
-	{
-	  const Move bigram_move = bigram_killers[last_move];
-	  if ((! bigram_move.isInvalid())
-	      && current_state.isAlmostValidMove<false>(bigram_move))
-	    moves.push_back(bigram_move);
-	}
+	bigram_killers.getMove(state(), lastMove(), moves);
+#ifdef TRI_PLY_BIGRAM_KILLERS
+	if (move_history.hasLastMove(3))
+	  bigram_killers.getMove(state(), lastMove(3), moves);
+#endif
       }
       void getKillerMoves(MoveVector& moves) const
       {
