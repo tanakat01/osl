@@ -19,7 +19,7 @@
 #include <cstdlib>
 #include <unistd.h>
 
-static int DFPN_NTESUKI_DEBUG = 0;
+#define DFPN_NTESUKI_DEBUG 0
 
 namespace osl
 {
@@ -139,6 +139,7 @@ namespace osl
 
 	  /* minProof, sumDisproof, selectChild
 	   */
+	  bool loop = false;
 	  for (size_t i = 0; i < moves.size(); ++i)
 	  {
 	    unsigned int curProof = 1;
@@ -148,7 +149,16 @@ namespace osl
 	      table.find(curHashKey.newHashWithMove(moves[i]));
 	    if (childRecord)
 	    {
-	      if (childRecord->isVisited()) continue; /* ループ発見 : この先は読まず */
+	      if (childRecord->isVisited())
+	      {
+		loop = true;
+		continue; /* ループ発見 : この先は読まず */
+	      }
+	      else if(isPawnDropFoul((*childRecord)[passLeft], 
+				     moves[i]))
+	      {
+		continue;
+	      }
 
 	      const Move m = moves[i];
 	      if (move_classifier::Check<P>::isMember(state,
@@ -187,9 +197,18 @@ namespace osl
 	   */
 	  if (MOVE_INVALID == bestMove)
 	  {
-	    result = LoopDetection;
-	    (*record)[passLeft] = result;
-	    return;
+	    if (loop) /* ループがあった */
+	    {
+	      result = LoopDetection;
+	      (*record)[passLeft] = result;
+	      return;
+	    }
+	    else /* 打ち歩詰めしかない */
+	    {
+	      result = PawnCheckmate;
+	      (*record)[passLeft] = result;
+	      return;
+	    }
 	  }
 	  /* Quick Hack : sum が (普通の手で)saturate したときには
 	   * PROOF_LIMIT だと問題
@@ -241,12 +260,14 @@ namespace osl
 	  else
 	  {
 	    assert(passLeft);
-	    DFPN_NTESUKI_DEBUG++;
 	    AttackHelper<DfpnNtesukiNopassSearcher, P> helper(this, proofChild, disproofChild, passLeft - 1);
-	    DFPN_NTESUKI_DEBUG--;
 	    ApplyMoveWithPath<P>::doUndoMove(state, path, bestMove, helper);
 	  }
-	  if (isCheckmateSuccess(result))//pawn drop foul
+	  if (isPawnDropFoul(result, bestMove))
+	  {
+	    result = PawnCheckmate;
+	  }
+	  else if (isCheckmateSuccess(result))
 	  {
 	    (*record)[passLeft] = result;
 	    return;
@@ -348,7 +369,7 @@ namespace osl
 
 	  if (moves.empty())
 	  {
-	    result = Checkmate;//NoEscape
+	    result = NoEscape;
 	    (*record)[passLeft] = result;
 	    assert (record->isVisited());
 	    return;
@@ -501,8 +522,16 @@ namespace osl
 	{
 	  if (verbose) std::cerr << "passlimit\t" << passLimit << std::endl;
 	  assert (!record->isVisited());
-	  //!!!POSSIBLE BUG?
-	  attack<P>(PROOF_LIMIT / 2 - 1, DISPROOF_LIMIT / 2 - 1, passLimit, OFFBOARD);
+	  if (P == state.getTurn())
+	  {
+	    //!!!POSSIBLE BUG?
+	    attack<P>(PROOF_LIMIT / 2 - 1, DISPROOF_LIMIT / 2 - 1, passLimit, OFFBOARD);
+	  }
+	  else//P != state.getTurn()
+	  {
+	    //!!!POSSIBLE BUG?
+	    defense<PlayerTraits<P>::opponent >(PROOF_LIMIT / 2 - 1, DISPROOF_LIMIT / 2 - 1, passLimit, OFFBOARD);
+	  }
 	  if (isCheckmateSuccess(result)) return passLimit;
 	}
 	assert (passLimit == maxPass);
