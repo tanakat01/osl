@@ -14,7 +14,7 @@ namespace osl
   namespace checkmate
   {
     static const int initial_capacity = 1000000;
-#ifdef FAST_INT64
+#ifdef USE_HASHKEY64
     struct BoardKey
     {
       CArray<unsigned int,1> v;

@@ -29,8 +29,8 @@ namespace osl{
  */
   enum Move{
     MOVE_INVALID=0,
-#if 1
-    MOVE_MAX=0xffffffff,
+#if 0
+    MOVE_MAX=0xffffffffu,
 #else
     /** 32bit 確保するためのおまじない */
     MOVE_MIN=-0x7fffffff,

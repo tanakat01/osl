@@ -66,7 +66,7 @@ static long myRandom(){
     ret^=(long)(osl::mtRandom()<<i);
   return ret;
 #else
-#  if 0
+#  if 1
   return osl::mtRandom();
 # else
   return random();
@@ -78,7 +78,7 @@ static long myRandom(){
 void osl::HashKey::
 setRandom()
 {
-#ifdef FAST_INT64
+#ifdef USE_HASHKEY64
   setValue(0,(((unsigned long long)myRandom()&0xffffffffuLL)<<32)|
     (((unsigned long long)myRandom()&0xffffffffuLL) & (~1))); // 下位一ビットは手番用途に開けておく
   setValue(1,(((unsigned long long)myRandom()&0xffffffffuLL)<<32)); // reserved for PieceStand

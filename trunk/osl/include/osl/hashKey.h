@@ -6,7 +6,12 @@
 #include "osl/config.h"
 
 #include "osl/mask.h"
-#ifdef FAST_INT64
+// バグを直してから
+// #ifdef FAST_INT64
+// #  define USE_HASHKEY64
+// #endif
+
+#ifdef USE_HASHKEY64
 #  include "osl/hashKey64.h"
 #else
 #  include "osl/hashKey32.h"
@@ -21,7 +26,7 @@
 
 namespace osl
 {
-#ifdef FAST_INT64
+#ifdef USE_HASHKEY64
   typedef HashKey64 HashKeyBase;
 #else
   typedef HashKey32 HashKeyBase;
