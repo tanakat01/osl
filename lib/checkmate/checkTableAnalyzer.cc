@@ -66,7 +66,7 @@ namespace osl
 	{
 	  os << spacer();
 	  fancyShow(os, record->proofDisProof);
-	  if (record->bestMove)
+	  if (record->hasBestMove())
 	  {
 	    os << " best move ";
 	    csaShow(os, record->bestMove->move);
@@ -85,7 +85,7 @@ namespace osl
 	  csaShow(os, m);
 	  os << ' ';
 	  fancyShow(os, record->proofDisProof);
-	  if (record->bestMove && record->bestMove->move)
+	  if (record->hasBestMove() && record->bestMove->move)
 	  {
 	    os << " best move ";
 	    csaShow(os, record->bestMove->move);
@@ -229,7 +229,7 @@ namespace osl
 
       if (record->moves.empty())
 	return;	// isProof で，前の手が逃げる手になっていなかった時とか
-      assert((!isProof) || record->bestMove);
+      assert((!isProof) || record->hasBestMove());
 
       if (! out.insert(record).second)
       {
@@ -278,12 +278,23 @@ namespace osl
     {
       assert((isProof && isCheckmateSuccess(record->proofDisProof))
 	     || ((!isProof) && isCheckmateFail(record->proofDisProof)));
+      if ((! record->upwardMoves.empty()) && writer)
+      {
+	writer->writeln("UNEXAMINED moves!");
+	for (CheckMoveList::const_iterator p=record->upwardMoves.begin(); 
+	     p!=record->upwardMoves.end(); ++p)
+	{
+	  writer->showMove(p->move);
+	}
+	writer->writeln("possible BUG\n");
+      }
       if (! out.insert(record).second)
       {
 	if (writer)
 	{
-	  assert(record->isConfluence);
 	  writer->writeln("confluence");
+	  if (! record->isConfluence)
+	    writer->writeln("UNRECOGNIZED confluence!");
 	}
 	return;
       }

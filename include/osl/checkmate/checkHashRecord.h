@@ -26,17 +26,19 @@ namespace osl
     struct CheckHashRecord
     {
       ProofDisProof proofDisProof;
-      /** 詰の場合の詰ます手 finalByDominance の場合、別のノードのmoves を指す場合がある*/
-      CheckMove *bestMove;
+      /** 詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある*/
+      CheckMoveList::iterator bestMove;
       /** root からの最短パスの距離 */
       int distance;
-      /** 使用した指手リスト 詰んだ後は優越関係で他のノードが内部へのポインタを持つ場合があるので注意 */
+      /** 現在探索中のリスト */
       CheckMoveList moves;
+      /** 使用した指手リスト 詰んだ後は優越関係で他のノードが内部へのポインタを持つ場合があるので注意 */
+      CheckMoveList solvedMoves;
       /** 攻撃側で打歩詰があったときだけ使う，歩飛角の不成の指手リスト */
       CheckMoveList noPromoteMoves;
       /** 守備側で詰があった時だけ使う，歩以外の中合いリスト */
       CheckMoveList interposeMoves;
-      /** 深さの浅い子供へのリンク，ループのもと */
+      /** 深さの浅い子供へのリンク，ループのもと．他の指手が全て詰/不詰の時だけ使用 */
       CheckMoveList upwardMoves;
       /** 親の一つ，合流の検出に使う */
       CheckHashRecord *parent;
@@ -61,11 +63,13 @@ namespace osl
       CheckHashRecord() 
 	: proofDisProof(makeProofDisProof(1,1)),
 	  // 1,1 は優越関係が見つからなかった場合の初期値になる
-	  bestMove(0), distance(0), parent(0), isConfluence(false),
+	  distance(0), parent(0), isConfluence(false),
 	  isLoopOrigin(false), useMaxInsteadOfSum(false), isVisited(false),
 	  dagOriginFound(false), dagFindingID(0), finalByDominance(0)
       {
+	bestMove = moves.end();
       }
+      bool hasBestMove() const { return bestMove != moves.end(); }
     private:
       void propagateCheckMateRecursive();
       void propagateNoCheckMateRecursive();
