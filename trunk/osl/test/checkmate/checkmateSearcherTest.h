@@ -3,7 +3,9 @@
 #ifndef _CHECKMATESEARCHERTEST_H
 #define _CHECKMATESEARCHERTEST_H
 
-#define CHECKMATE_DEBUG
+#ifndef CHECKMATE_DEBUG
+#  define CHECKMATE_DEBUG
+#endif
 
 #include "osl/checkmate/checkmateSearcher.h"
 #include "osl/checkmate/checkmateSearcher.tcc"

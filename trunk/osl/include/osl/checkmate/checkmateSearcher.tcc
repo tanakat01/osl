@@ -130,54 +130,6 @@ osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
 
 template<typename State,class Table,class HEstimator,class CostEstimator>
 inline
-void osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
-allocateAttackMoves(CheckHashRecord *record)
-{
-  CheckMoveList& moves = record->moves;
-  for (CheckMoveList::iterator p=moves.begin(); p!=moves.end(); ++p)
-  {
-    if (p->record)
-      continue;
-    
-    CheckTableUtil::allocateRecord
-      (p->record, table, state->getHash().newHashWithMove(p->move), record);
-    if ((p->record->parent == record)
-	&& (p->record->proofDisProof == CheckHashRecord::initialProofDisProof()))
-    {
-      unsigned int proof, disProof;
-      HEstimator::attackH(attacker, *state, p->move, 
-			  proof, disProof);
-      p->record->proofDisProof = makeProofDisProof(proof, disProof);
-    }
-  }
-}
-
-template<typename State,class Table,class HEstimator,class CostEstimator>
-inline
-void osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
-allocateDefenseMoves(CheckHashRecord *record)
-{
-  CheckMoveList& moves = record->moves;
-  for (CheckMoveList::iterator p=moves.begin(); p!=moves.end(); ++p)
-  {
-    if (p->record)
-      continue;
-
-    CheckTableUtil::allocateRecord
-      (p->record, table, state->getHash().newHashWithMove(p->move), record);
-    if ((p->record->parent == record)
-	&& (p->record->proofDisProof == CheckHashRecord::initialProofDisProof()))
-    {
-      unsigned int proof, disProof;
-      HEstimator::defenseH(attacker, *state, p->move, 
-			   proof, disProof);
-      p->record->proofDisProof = makeProofDisProof(proof, disProof);
-    }
-  }
-}
-
-template<typename State,class Table,class HEstimator,class CostEstimator>
-inline
 bool osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
 exceedNodeCount(unsigned int futureCost) const
 {
@@ -248,7 +200,6 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
   check_assert(! record->needMoveGeneration());
   check_assert(! record->isVisited);
   record->isVisited = true;
-  allocateAttackMoves(record);
   record->proofDisProof = makeProofDisProof(proofLimit, disProofLimit);
   for (;;)
   {
@@ -259,9 +210,9 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     unsigned int proofAverage =
 #endif
       record->selectBestAttackMove(childBestProofNumber,
-				     childSecondBestProofNumber,
-				     currentDisProofNumber, childBestDisProofNumber,
-				     bestMove);
+				   childSecondBestProofNumber,
+				   currentDisProofNumber, childBestDisProofNumber,
+				   bestMove);
     if ((bestMove != record->moves.end())
 	&& bestMove->record
 	&& getProof(bestMove->record->proofDisProof)==0)
@@ -284,16 +235,14 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 	   state->getHash().newHashWithMove(nextMove->move), record);
 	continue;
       }
+
+      if (record->hasPawnCheckMate)
+	record->proofDisProof = PawnCheckMate;
       else
-      {
-	if (record->hasPawnCheckMate)
-	  record->proofDisProof = PawnCheckMate;
-	else
-	  record->propagateNoCheckMate(NoCheckMate);
-	return;
-      }
+	record->propagateNoCheckMate(NoCheckMate);
+      return;
     }
-      
+
     if (childBestProofNumber>=proofLimit 
 	|| currentDisProofNumber>=disProofLimit
 	|| currentDisProofNumber==0
@@ -307,8 +256,20 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
       return;
     }
 
-    check_assert(record->hasBestMove() && bestMove->record
-		 && (! isFinal(bestMove->record->proofDisProof)));
+    check_assert(record->hasBestMove());
+
+    if (! bestMove->record)
+    {
+      CheckTableUtil::allocateRecord
+	(bestMove->record, table, 
+	 state->getHash().newHashWithMove(bestMove->move), record);
+      if (bestMove->record->proofDisProof 
+	  != CheckHashRecord::initialProofDisProof())
+	continue; // confluence or something found by using dominance, so perform selection again
+    }
+
+    check_assert(bestMove->record);
+    check_assert(! isFinal(bestMove->record->proofDisProof));
     check_assert(record->useMaxInsteadOfSum
 		 || (bestMove->record->distance > record->distance));
     CheckMateRecorder::setNextMove(&*bestMove);
@@ -380,6 +341,16 @@ setUpDefenseNode(CheckHashRecord *record)
     record->propagateCheckMate(NoEscape);
     return true; // 一手ばったり
   }
+
+  for (CheckMoveList::iterator p=record->moves.begin();
+       p!=record->moves.end(); ++p)
+  {
+    unsigned int proof, disProof;
+    HEstimator::defenseH(attacker, *state, p->move, 
+			 proof, disProof);
+    p->hProof = proof;
+    p->hDisProof = disProof;
+  }
 #if 0
   // 正になるように補正しているが，本質的な対処ではない
   int minCost = BigProofNumber;
@@ -424,7 +395,6 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
   }
   check_assert(! record->needMoveGeneration());
   record->isVisited = true;
-  allocateDefenseMoves(record);
   record->proofDisProof = makeProofDisProof(proofLimit, disProofLimit);
   for (;;)
   {
@@ -469,7 +439,16 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
       return;
     }
     check_assert(record->hasBestMove());
-    
+    if (! bestMove->record)
+    {
+      CheckTableUtil::allocateRecord
+	(bestMove->record, table, 
+	 state->getHash().newHashWithMove(bestMove->move), record);
+      if (bestMove->record->proofDisProof 
+	  != CheckHashRecord::initialProofDisProof())
+	continue; // confluence or something found by using dominance, so perform selection again
+    }
+
     if (childBestDisProofNumber>=disProofLimit 
 	|| currentProofNumber>=proofLimit
 	|| exceedNodeCountInternal(currentProofNumber))
@@ -684,16 +663,23 @@ generateAttackMoves(Position opKingPosition, CheckHashRecord *record)
 	&& (canPromotePosition<P>(from)
 	    || canPromotePosition<P>(to)))
     {
-      noPromotionOut.push_back(newMove);
       CostEstimator::setAttackCost(P, *state, newMove);
+      noPromotionOut.push_back(newMove);
       continue;
     }
 #endif
     check_assert(std::find(moves.begin(), moves.begin()+i, moves[i]) 
 		 == moves.begin()+i); // unique moves
     ++numMoves;
-    out.push_back(newMove);
     CostEstimator::setAttackCost(P, *state, newMove);
+    {
+      unsigned int proof, disProof;
+      HEstimator::attackH(attacker, *state, newMove.move, 
+			  proof, disProof);
+      newMove.hProof = proof;
+      newMove.hDisProof = disProof;
+    }
+    out.push_back(newMove);
   }
 
   return numMoves;

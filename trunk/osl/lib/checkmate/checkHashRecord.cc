@@ -57,7 +57,8 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
     {
       CheckMoveList::iterator nextP = p;
       ++nextP;
-      assert(p->record);
+      if (! p->record)
+	goto next;
       if (((getDisProof(p->record->proofDisProof) == 0) // 不詰か打不詰
 	   && (p->record->proofDisProof == PawnCheckMate))
 	  || ((getProof(p->record->proofDisProof) == 0)
@@ -82,6 +83,7 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
       {
 	moves.splice(moves.end(), moves, p);
       }
+    next:
       p = nextP;
     }
   }
@@ -95,23 +97,32 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
   for (CheckMoveList::iterator p=moves.begin(); 
        p!=moves.end(); ++p)
   {
-    if (p->record->isVisited)
+    if (p->record && p->record->isVisited)
       continue;
 
     const Move move=p->move;
     unsigned int childProof, childDisProof;
 
-    const ProofDisProof& childProofDisProof = p->record->proofDisProof;
-    childProof=getProof(childProofDisProof);
-    childDisProof=getDisProof(childProofDisProof);
-    if (childProof==0)
+    if (p->record)
     {
-      assert(! isPawnDropFoul(childProofDisProof, move));
-      // 合流があって別のルートで詰と分かった場合
-      bestChild = p;
-      return 0;
-    }
+      const ProofDisProof& childProofDisProof = p->record->proofDisProof;
+      childProof=getProof(childProofDisProof);
+      childDisProof=getDisProof(childProofDisProof);
+      if (childProof==0)
+      {
+	assert(! isPawnDropFoul(childProofDisProof, move));
+	// 合流があって別のルートで詰と分かった場合
+	bestChild = p;
+	return 0;
+      }
 
+    }
+    else
+    {
+      childProof = p->hProof;
+      childDisProof = p->hDisProof;
+    }
+    
     assert(childProof != 0);
     if (childDisProof != 0)
     {
@@ -139,7 +150,7 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
       continue;
     }
     // 見込みの少ない合流ノードは当面無視する
-    if (this != p->record->parent)
+    if (! (p->record && (this != p->record->parent)))
       currentDisProofNumber 
 	= add(childDisProof, currentDisProofNumber);
   }
@@ -157,10 +168,14 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
       return 0;
     }
   }
+#ifdef CHECK_EXTRA_LIMIT
   // (分母が)いい加減な平均
   const unsigned int proofAverage = 
     std::max((size_t)1u, sumProofs / (moves.size()+1)); // guard against div by 0 
   return proofAverage;
+#else
+  return 0;
+#endif
 }
 
 unsigned int osl::checkmate::CheckHashRecord::
@@ -215,7 +230,8 @@ selectBestDefenseMoveMain(unsigned int& childBestDisProofNumber,
     {
       CheckMoveList::iterator nextP = p;
       ++nextP;
-      assert(p->record);
+      if (! p->record)
+	goto next;
 
       if (getProof(p->record->proofDisProof) == 0) // 詰
       {
@@ -237,7 +253,7 @@ selectBestDefenseMoveMain(unsigned int& childBestDisProofNumber,
       {
 	moves.splice(moves.end(), moves, p);
       }
-
+    next:
       p = nextP;
     }
   }
@@ -252,17 +268,25 @@ selectBestDefenseMoveMain(unsigned int& childBestDisProofNumber,
        p!=moves.end(); ++p)
   {
     unsigned int childProof, childDisProof;
-    assert(p->record);
 
-    const ProofDisProof& childProofDisProof = p->record->proofDisProof;
-    childProof=getProof(childProofDisProof);
-    childDisProof=getDisProof(childProofDisProof);
-      
-    if ((childDisProof==0) || p->record->isVisited)
+    if (p->record)
     {
-      bestChild=p; // 合流があるとここで不詰が分かる場合がある
-      return 0;
+      const ProofDisProof& childProofDisProof = p->record->proofDisProof;
+      childProof=getProof(childProofDisProof);
+      childDisProof=getDisProof(childProofDisProof);
+
+      if ((childDisProof==0) || p->record->isVisited)
+      {
+	bestChild=p; // 合流があるとここで不詰が分かる場合がある
+	return 0;
+      }
     }
+    else
+    {
+      childProof = p->hProof;
+      childDisProof = p->hDisProof;
+    }
+
     if (childProof != 0)
     {
       p->addCost(childProof, childDisProof);
@@ -302,9 +326,13 @@ selectBestDefenseMoveMain(unsigned int& childBestDisProofNumber,
     }
   }
 
+#ifdef CHECK_EXTRA_LIMIT
   const unsigned int disProofAverage
     = std::max((size_t)1u, sumDisProofs / (moves.size() +1)); // guard against div by 0 
   return disProofAverage;
+#else
+  return 0;
+#endif
 }
 
 void osl::checkmate::CheckHashRecord::propagateCheckMateRecursive()

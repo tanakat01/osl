@@ -10,7 +10,6 @@
 #define CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT 5000000
 #endif
 
-#define CHECKMATE_DEBUG
 namespace osl
 {
   namespace checkmate
@@ -155,14 +154,6 @@ namespace osl
        */
       void allocateRecord(CheckHashRecord *& record, const HashKey& key, 
 			  CheckHashRecord *parent);
-      /**
-       * 各move のrecord を確保し，H を初期化する
-       */
-      void allocateAttackMoves(CheckHashRecord *record);
-      /**
-       * record を確保し，H を初期化する
-       */
-      void allocateDefenseMoves(CheckHashRecord *record);
     };
   } // namespace checkmate
   using checkmate::CheckmateSearcher;
