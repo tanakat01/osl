@@ -98,7 +98,31 @@ namespace osl {
     friend class ApplyDoUndoSimpleMove<NumSimpleEffect>;
     friend class ApplyDoUndoCaptureMove<NumSimpleEffect>;
     friend class ApplyDoUndoPutMove<NumSimpleEffect>;
+    PieceMask onBoardMask[2];
   public:
+    PieceMask& getOnBoardMaskRef(Player p) {
+      return onBoardMask[playerToIndex(p)];
+    }
+    const PieceMask& getOnBoardMask(Player p) const {
+      return onBoardMask[playerToIndex(p)];
+    }
+    bool isOnBoardNum(int num) const{
+      return getOnBoardMask(BLACK).isSet(num) ||
+	getOnBoardMask(WHITE).isSet(num);
+    }
+
+    template<Player P,Ptype T,typename F>
+    void forEachOnBoard(F & func){
+      int onMask=getOnBoardMask(P).getMask(PtypeFuns<T>::indexNum) & PtypeFuns<T>::indexMask;
+    
+      while(onMask){
+	int numLow=bsf(onMask);
+	onMask ^= (1<<numLow);
+	int num=numLow+((PtypeFuns<T>::indexNum)<<5);
+	Piece p=getPieceOf(num);
+	func(p);
+      }
+    }
 
 
 
