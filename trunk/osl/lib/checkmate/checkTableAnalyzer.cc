@@ -421,14 +421,26 @@ namespace osl
 	if (win)			// 手番側が詰めた
 	  traverseOrNode<true>(MOVE_INVALID, record, nodes, writer);
 	else			// 手番側が詰まされた
+	{
+	  if (writer)
+	    writer->incDepth();
 	  traverseAndNode<true>(MOVE_INVALID, record, nodes, writer);
+	  if (writer)
+	    writer->decDepth();
+	}
       }
       else
       {
 	if (win)			// 手番側が詰を逃れた
 	  traverseOrNode<false>(MOVE_INVALID, record, nodes, writer);
 	else			// 手番側が逃げられた
+	{
+	  if (writer)
+	    writer->incDepth();
 	  traverseAndNode<false>(MOVE_INVALID, record, nodes, writer);
+	  if (writer)
+	    writer->decDepth();
+	}
       }
       return nodes.size();
     }

@@ -57,10 +57,10 @@ namespace osl
 				  prover_t& prover, OraclePool& oracles)
       {
 	const CheckHashRecord *guide = oracles.findOracle(state);
-	ProofOracleAttack oracle(guide);
+	ProofOracleAttack<P> oracle(guide);
 	if (oracle.isValid())
 	{
-	  if (prover.template proofWin<P>(state, oracle, bestMove, distance))
+	  if (prover.proofWin(state, oracle, bestMove, distance))
 	  {
 	    ++proofByOracle;
 	    assert(bestMove);
@@ -130,6 +130,8 @@ namespace osl
 	     proverWhite, whiteOracles);
 	}
       }
+      bool isWinningStateSlow(int nodeLimit, State& state, Move& bestMove,
+			      int distance=0);
     private:
       /** @param P ผ๊ศึ */
       template <Player P>
@@ -140,10 +142,10 @@ namespace osl
 	const Player attacker = PlayerTraits<P>::opponent;
 #ifdef USE_ORACLE
 	const CheckHashRecord *guide = oracles.findOracle(state);
-	ProofOracleDefense oracle(guide);
+	ProofOracleDefense<attacker> oracle(guide);
 	if (oracle.isValid())
 	{
-	  if (prover.template proofLose<attacker>(state, oracle, lastMove, distance))
+	  if (prover.proofLose(state, oracle, lastMove, distance))
 	  {
 	    ++proofByOracle;
 	    return true;
@@ -205,6 +207,13 @@ namespace osl
       const table_t& getTableBlack() const { return tableBlack; }
       const table_t& getTableWhite() const { return tableWhite; }
       const table_t& getTable(Player P) const 
+      {
+	if (P == BLACK)
+	  return tableBlack; 
+	else
+	  return tableWhite; 
+      }
+      table_t& getTable(Player P)
       {
 	if (P == BLACK)
 	  return tableBlack; 

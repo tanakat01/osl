@@ -521,7 +521,7 @@ namespace osl
     for (int y=1;y<=9;y++){
       os << 'P' << y;  
       for (int x=9;x>0;x--){
-	csaShow(os,state.getPieceAt(newPosition(x,y)));
+	csaShow(os,state.getPieceOnBoard(newPosition(x,y)));
       }
       os << std::endl;
     }

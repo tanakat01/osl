@@ -77,9 +77,9 @@ void OracleProverTest::testInvalidDefense()
   CheckHashTable& table = checker.getTableBlack();
   OracleProver<HashEffectState,CheckHashTable> prover(table);
   const CheckHashRecord *record = table.find(hState.getHash());
-  ProofOracleAttack oracle(record);
+  ProofOracleAttack<BLACK> oracle(record);
 
-  const bool result2 = prover.proofWinSlow(hState2, oracle, checkMove);
+  const bool result2 = prover.proofWin(hState2, oracle, checkMove);
   CPPUNIT_ASSERT_EQUAL(true, result2);
   CPPUNIT_ASSERT_EQUAL(m23KE, checkMove);
 
@@ -99,7 +99,7 @@ void OracleProverTest::testInvalidDefense()
     "+\n").getInitialState();
   HashEffectState hState3(state3);
 
-  const bool result3 = prover.proofWinSlow(hState3, oracle, checkMove);
+  const bool result3 = prover.proofWin(hState3, oracle, checkMove);
   CPPUNIT_ASSERT_EQUAL(true, result3);
   CPPUNIT_ASSERT_EQUAL(m23KE, checkMove);
 
@@ -118,7 +118,7 @@ void OracleProverTest::testInvalidDefense()
     "+\n").getInitialState();
   HashEffectState hState4(state4);
 
-  const bool result4 = prover.proofWinSlow(hState4, oracle, checkMove);
+  const bool result4 = prover.proofWin(hState4, oracle, checkMove);
   CPPUNIT_ASSERT_EQUAL(false, result4);
 }
 
@@ -158,9 +158,9 @@ void OracleProverTest::testInvalidDefenseLose()
   CheckHashTable& table = checker.getTableBlack();
   OracleProver<HashEffectState,CheckHashTable> prover(table);
   const CheckHashRecord *record = table.find(hState.getHash());
-  ProofOracleDefense oracle(record);
+  ProofOracleDefense<BLACK> oracle(record);
 
-  const bool result2 = prover.proofLoseSlow(hState2, oracle, lastMove);
+  const bool result2 = prover.proofLose(hState2, oracle, lastMove);
   CPPUNIT_ASSERT_EQUAL(true, result2);
 
   // さっきと違って -2223FU と取れるが無効. SafeMoveFilter が入れば解決?
@@ -178,7 +178,7 @@ void OracleProverTest::testInvalidDefenseLose()
     "-\n").getInitialState();
   HashEffectState hState3(state3);
 
-  const bool result3 = prover.proofLoseSlow(hState3, oracle, lastMove);
+  const bool result3 = prover.proofLose(hState3, oracle, lastMove);
   CPPUNIT_ASSERT_EQUAL(true, result3);
 
   SimpleState state4=CsaString(
@@ -195,25 +195,9 @@ void OracleProverTest::testInvalidDefenseLose()
     "-\n").getInitialState();
   HashEffectState hState4(state4);
 
-  const bool result4 = prover.proofLoseSlow(hState4, oracle, lastMove);
+  const bool result4 = prover.proofLose(hState4, oracle, lastMove);
   CPPUNIT_ASSERT_EQUAL(false, result4);
 }
-
-static SimpleState state=CsaString(
-    "P1+NY+TO *  *  *  * -OU-KE-KY\n"
-    "P2+FU *  *  *  * -GI-KI *  *\n"
-    "P3 * +RY *  * +UM * -KI-FU-FU\n"
-    "P4 *  * +FU-FU *  *  *  *  *\n"
-    "P5 *  * -KE * +FU *  * +FU *\n"
-    "P6-KE *  * +FU+GI-FU *  * +FU\n"
-    "P7 *  * -UM *  *  *  *  *  *\n"
-    "P8 *  *  *  *  *  *  *  *  * \n"
-    "P9 * +OU * -GI *  *  *  * -NG\n"
-    "P+00HI00KI00KE00KY00FU00FU00FU00FU00FU\n"
-    "P-00KI00KY00FU00FU\n"
-    "P-00AL\n"
-    "-\n").getInitialState();
-static HashEffectState hState((NumEffectState(state)));
 
 void OracleProverTest::testDistance()
 {
@@ -258,11 +242,11 @@ void OracleProverTest::testDistance()
   CheckHashTable& table = checker.getTableBlack();
   OracleProver<HashEffectState,CheckHashTable> prover(table);
   const CheckHashRecord *record = table.find(hState.getHash());
-  ProofOracleAttack oracle(record);
+  ProofOracleAttack<BLACK> oracle(record);
 
   Move checkMateMove2 = MOVE_INVALID;
   const int distanceSimilar = 30;
-  const bool result = prover.proofWinSlow(hStateSimilar, oracle, checkMateMove2,
+  const bool result = prover.proofWin(hStateSimilar, oracle, checkMateMove2,
 				      distanceSimilar);
   CPPUNIT_ASSERT_EQUAL(checkMove, checkMateMove2);
   CPPUNIT_ASSERT_EQUAL(true, result);
@@ -331,7 +315,7 @@ void OracleProverTest::testAdjustMove()
   CPPUNIT_ASSERT(checkMateMove != MOVE_INVALID);
   const CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT(record);
-  ProofOracleAttack oracle(record);
+  ProofOracleAttack<BLACK> oracle(record);
 
   // 取る駒が違っても詰む
   SimpleState state2=CsaString(
@@ -350,7 +334,7 @@ void OracleProverTest::testAdjustMove()
 
   Move checkMateMove2 = MOVE_INVALID;
   OracleProver<HashEffectState,CheckHashTable> prover(table);
-  const bool result = prover.proofWinSlow(hState2, oracle, checkMateMove2);
+  const bool result = prover.proofWin(hState2, oracle, checkMateMove2);
   CPPUNIT_ASSERT_EQUAL(true, result);
   CPPUNIT_ASSERT_EQUAL(getFrom(checkMateMove), getFrom(checkMateMove2));
   CPPUNIT_ASSERT_EQUAL(getTo(checkMateMove), getTo(checkMateMove2));
@@ -365,10 +349,27 @@ void OracleProverTest::testNoCheck()
   ProofOracleAttack oracle;
   Move bestMove = MOVE_INVALID;
   /** oracle なしで呼んではいけない */
-  CPPUNIT_ASSERT_EQUAL(false, prover.proofWinSlow(hState, oracle, bestMove));
+  CPPUNIT_ASSERT_EQUAL(false, prover.proofWin(hState, oracle, bestMove));
   CPPUNIT_ASSERT_EQUAL(MOVE_INVALID, bestMove);
 #endif
 }
+
+static SimpleState state=CsaString(
+    "P1+NY+TO *  *  *  * -OU-KE-KY\n"
+    "P2+FU *  *  *  * -GI-KI *  *\n"
+    "P3 * +RY *  * +UM * -KI-FU-FU\n"
+    "P4 *  * +FU-FU *  *  *  *  *\n"
+    "P5 *  * -KE * +FU *  * +FU *\n"
+    "P6-KE *  * +FU+GI-FU *  * +FU\n"
+    "P7 *  * -UM *  *  *  *  *  *\n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 * +OU * -GI *  *  *  * -NG\n"
+    "P+00HI00KI00KE00KY00FU00FU00FU00FU00FU\n"
+    "P-00KI00KY00FU00FU\n"
+    "P-00AL\n"
+    "-\n").getInitialState();
+static HashEffectState hState((NumEffectState(state)));
+
 
 void OracleProverTest::testCheck()
 {
@@ -379,12 +380,12 @@ void OracleProverTest::testCheck()
   CPPUNIT_ASSERT(win);
   const CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT(record);
-  ProofOracleAttack oracle(record);
+  ProofOracleAttack<WHITE> oracle(record);
 
   // 詰む局面は詰む
   Move bestMove = MOVE_INVALID;
   OracleProver<HashEffectState,CheckHashTable> prover(table);
-  const bool result = prover.proofWinSlow(hState, oracle, bestMove);
+  const bool result = prover.proofWin(hState, oracle, bestMove);
   CPPUNIT_ASSERT_EQUAL(true, result);
   CPPUNIT_ASSERT_EQUAL(bestMove, record->bestMove->move);
 
@@ -392,7 +393,7 @@ void OracleProverTest::testCheck()
   bestMove = MOVE_INVALID;
   hState.doMove(newDrop(newPosition(3,7),PAWN,WHITE));
   hState.doMove(newDrop(newPosition(8,2),PAWN,BLACK));
-  CPPUNIT_ASSERT_EQUAL(true, prover.proofWinSlow(hState, oracle, bestMove));
+  CPPUNIT_ASSERT_EQUAL(true, prover.proofWin(hState, oracle, bestMove));
   CPPUNIT_ASSERT_EQUAL(bestMove, record->bestMove->move);
 
   // 駒が足りないと詰まない
@@ -400,7 +401,7 @@ void OracleProverTest::testCheck()
     HashEffectState h2 = hState;
     h2.doMove(newDrop(newPosition(3,8),GOLD,WHITE));
     h2.doMove(newDrop(newPosition(4,3),PAWN,BLACK));
-    CPPUNIT_ASSERT_EQUAL(false, prover.proofWinSlow(h2, oracle, bestMove));
+    CPPUNIT_ASSERT_EQUAL(false, prover.proofWin(h2, oracle, bestMove));
   }
   
   // 玉が動いても詰まない
@@ -408,7 +409,7 @@ void OracleProverTest::testCheck()
     HashEffectState h2 = hState;
     h2.doMove(newDrop(newPosition(9,3),PAWN,WHITE));
     h2.doMove(newMove(newPosition(8,9),newPosition(7,9),KING,PTYPE_EMPTY,false,BLACK));
-    CPPUNIT_ASSERT_EQUAL(false, prover.proofWinSlow(h2, oracle, bestMove));
+    CPPUNIT_ASSERT_EQUAL(false, prover.proofWin(h2, oracle, bestMove));
   }
 }
 
@@ -436,26 +437,26 @@ void OracleProverTest::testPawnCheckMate()
   const bool win = checker.isWinningState<WHITE>(500, hState, checkMateMove);
   CPPUNIT_ASSERT(win);
   const CheckHashRecord *record = table.find(hState.getHash());
-  ProofOracleAttack oracle(record);
+  ProofOracleAttack<WHITE> oracle(record);
 
   // 詰む局面は詰む 0088FU, 0098KY
   Move bestMove = MOVE_INVALID;
   OracleProver<HashEffectState,CheckHashTable> prover(table);
-  CPPUNIT_ASSERT_EQUAL(true, prover.proofWinSlow(hState, oracle, bestMove));
+  CPPUNIT_ASSERT_EQUAL(true, prover.proofWin(hState, oracle, bestMove));
   CPPUNIT_ASSERT_EQUAL(bestMove, record->bestMove->move);
 
   // 類似局面も詰む
   bestMove = MOVE_INVALID;
   hState.doMove(newDrop(newPosition(3,7),PAWN,WHITE));
   hState.doMove(newDrop(newPosition(4,3),PAWN,BLACK));
-  CPPUNIT_ASSERT_EQUAL(true, prover.proofWinSlow(hState, oracle, bestMove));
+  CPPUNIT_ASSERT_EQUAL(true, prover.proofWin(hState, oracle, bestMove));
   CPPUNIT_ASSERT_EQUAL(bestMove, record->bestMove->move);
 
   // 同じ手順では打歩詰になる
   bestMove = MOVE_INVALID;
   hState.doMove(newDrop(newPosition(7,3),PAWN,WHITE));
   hState.doMove(newDrop(newPosition(9,9),PAWN,BLACK));
-  CPPUNIT_ASSERT_EQUAL(false, prover.proofWinSlow(hState, oracle, bestMove));
+  CPPUNIT_ASSERT_EQUAL(false, prover.proofWin(hState, oracle, bestMove));
 }
 
 void OracleProverTest::testPawnCheckMateLose()
@@ -481,9 +482,9 @@ void OracleProverTest::testPawnCheckMateLose()
   CPPUNIT_ASSERT(win);
 
   const CheckHashRecord *record = table.find(hState.getHash());
-  ProofOracleDefense oracle(record);
+  ProofOracleDefense<BLACK> oracle(record);
   OracleProver<HashEffectState,CheckHashTable> prover(table);
-  CPPUNIT_ASSERT_EQUAL(true, prover.proofLoseSlow(hState, oracle, lastMove));
+  CPPUNIT_ASSERT_EQUAL(true, prover.proofLose(hState, oracle, lastMove));
 
   // 今度は逃げられないので打歩詰 (bug 33)
   SimpleState stateNoEscape=CsaString(
@@ -500,7 +501,7 @@ void OracleProverTest::testPawnCheckMateLose()
     "P-00AL\n"
     "-\n").getInitialState();
   HashEffectState hStateNoEscape(stateNoEscape);
-  CPPUNIT_ASSERT_EQUAL(false, prover.proofLoseSlow(hStateNoEscape, oracle, lastMove));
+  CPPUNIT_ASSERT_EQUAL(false, prover.proofLose(hStateNoEscape, oracle, lastMove));
 }
 
 void OracleProverTest::testCheckAfterAttack()
@@ -526,16 +527,16 @@ void OracleProverTest::testCheckAfterAttack()
   const bool lose = checker.isLosingState<BLACK>(500, hState);
   CPPUNIT_ASSERT(lose);
   const CheckHashRecord *record = table.find(hState.getHash());
-  ProofOracleDefense oracle(record);
+  ProofOracleDefense<WHITE> oracle(record);
 
   // 詰む局面は詰む
   OracleProver<HashEffectState,CheckHashTable> prover(table);
-  CPPUNIT_ASSERT_EQUAL(true, prover.proofLoseSlow(hState, oracle));
+  CPPUNIT_ASSERT_EQUAL(true, prover.proofLose(hState, oracle));
 
   // 類似局面も詰む
   hState.doMove(newDrop(newPosition(4,3),PAWN,BLACK));
   hState.doMove(newDrop(newPosition(3,7),PAWN,WHITE));
-  CPPUNIT_ASSERT_EQUAL(true, prover.proofLoseSlow(hState, oracle));
+  CPPUNIT_ASSERT_EQUAL(true, prover.proofLose(hState, oracle));
   CPPUNIT_ASSERT_EQUAL(true, checker.isLosingState<BLACK>(1, hState));
 
   // 玉が動くと同じ手順では詰まない
@@ -543,7 +544,7 @@ void OracleProverTest::testCheckAfterAttack()
     HashEffectState h2 = hState;
     h2.doMove(newMove(newPosition(8,9),newPosition(7,9),KING,PTYPE_EMPTY,false,BLACK));
     h2.doMove(newDrop(newPosition(9,3),PAWN,WHITE));
-    CPPUNIT_ASSERT_EQUAL(false, prover.proofLoseSlow(h2, oracle));
+    CPPUNIT_ASSERT_EQUAL(false, prover.proofLose(h2, oracle));
   }
 }
 

@@ -1,6 +1,7 @@
 #include "osl/piece.h"
 #include <boost/static_assert.hpp>
 #include <iostream>
+#include <stdexcept>
 
 namespace osl{
 
@@ -53,7 +54,8 @@ std::ostream& operator<<(std::ostream& os,const Piece piece)
   return os;
 }
 
-std::ostream& csaShow(std::ostream& os, const Piece piece){
+std::ostream& csaShow(std::ostream& os, const Piece piece)
+{
   if(isEdge(piece)){
     return os << "   ";
   }
@@ -61,14 +63,16 @@ std::ostream& csaShow(std::ostream& os, const Piece piece){
     return os << " * ";
   }
   os << getOwner(piece);
-#if 0
-  assert( unpromote(getPtype(piece))==numToPtype[getNum(piece)] );
-#else
-  if( unpromote(getPtype(piece))!=numTable.getPtype(getNum(piece)) ){
+#ifndef NDEBUG
+  if ((! isPiece(piece)) || (! isPiece(getPtype(piece))))
+    throw std::runtime_error("csaShow oops");
+  if (unpromote(getPtype(piece))!=numTable.getPtype(getNum(piece)))
+  {
     std::cout << piece << ",ptype=" << getPtype(piece) 
+	      << ",num=" << getNum(piece) << ",numtoPtype=" 
+	      << numTable.getPtype(getNum(piece))  
 	      << ",unpromote=" <<unpromote(getPtype(piece)) 
-	      << "num=" << getNum(piece) << ",numtoPtype=" 
-	      << numTable.getPtype(getNum(piece))  << std::endl;
+	      << std::endl;
     assert(0);
   }
 #endif

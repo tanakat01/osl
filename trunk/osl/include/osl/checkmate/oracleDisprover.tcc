@@ -1,4 +1,4 @@
-/* oracleDisprover.h
+/* oracleDisprover.tcc
  */
 #ifndef _ORACLEDISPROVER_TCC
 #define _ORACLEDISPROVER_TCC
@@ -21,15 +21,16 @@ namespace osl
   {
     /**
      * OracleDisprover::defense を呼ぶhelper
+     * @param P 攻撃側
      */
     template <Player P, class Disprover>
     struct OracleDisproverDefense
     {
       Disprover *prover;
       CheckHashRecord *record;
-      DisproofOracleDefense oracle;
+      DisproofOracleDefense<P> oracle;
       OracleDisproverDefense(Disprover *p, 
-			  CheckHashRecord *r, DisproofOracleDefense o)
+			     CheckHashRecord *r, DisproofOracleDefense<P> o)
 	: prover(p), record(r), oracle(o)
       {
       }
@@ -43,15 +44,16 @@ namespace osl
 
     /**
      * OracleDisprover::attack を呼ぶhelper
+     * @param P 攻撃側
      */
     template <Player P, class Disprover>
     struct OracleDisproverAttack
     {
       Disprover *prover;
       CheckHashRecord *record;
-      DisproofOracleAttack oracle;
+      DisproofOracleAttack<P> oracle;
       OracleDisproverAttack(Disprover *p, 
-			 CheckHashRecord *r, DisproofOracleAttack o)
+			    CheckHashRecord *r, DisproofOracleAttack<P> o)
 	: prover(p), record(r), oracle(o)
       {
       }
@@ -69,7 +71,7 @@ namespace osl
 template <class State, class Table>
 template <osl::Player P>
 bool osl::checkmate::OracleDisprover<State,Table>::
-proofNoCheckmate(State& state, DisproofOracleAttack oracle, int distance)
+proofNoCheckmate(State& state, DisproofOracleAttack<P> oracle, int distance)
 {
   check_assert(oracle.isValid());
   check_assert(state.getTurn() == P);
@@ -111,7 +113,7 @@ proofNoCheckmate(State& state, DisproofOracleAttack oracle, int distance)
 template <class State, class Table>
 template <osl::Player P>
 bool osl::checkmate::OracleDisprover<State,Table>::
-proofEscape(State& state, DisproofOracleDefense oracle,  
+proofEscape(State& state, DisproofOracleDefense<P> oracle,  
 	    Move& bestMove, Move lastMove, int distance)
 {
   check_assert(oracle.isValid());
@@ -161,7 +163,7 @@ proofEscape(State& state, DisproofOracleDefense oracle,
 template <class State, class Table>
 template <osl::Player P>
 void osl::checkmate::OracleDisprover<State,Table>::
-attack(CheckHashRecord *record, DisproofOracleAttack oracle)
+attack(CheckHashRecord *record, DisproofOracleAttack<P> oracle)
 {
 #ifndef NDEBUG
   CheckMateRecorder::Tracer tracer("disproof oracle attack ", record, 0, 0);
@@ -179,6 +181,7 @@ attack(CheckHashRecord *record, DisproofOracleAttack oracle)
   if (state->hasEffectBy(P,targetKingPosition))
   {
     record->proofDisProof = NoEscape;
+    CheckMateRecorder::setLeaveReason("invalid defense");
     return;
   }
 
@@ -188,6 +191,7 @@ attack(CheckHashRecord *record, DisproofOracleAttack oracle)
     if (record->moves.empty()) 
     {
       record->proofDisProof = NoCheckMate;
+      CheckMateRecorder::setLeaveReason("no attack moves");
       return;
     }
   }
@@ -210,11 +214,14 @@ examine_moves:
       record->addToSolvedInAttack(*p, LoopDetection);
       continue;
     }
-    DisproofOracleDefense newOracle = oracle.expandOracle(p->move);
-    if (! newOracle.isValid())
-      return;
     if (! isFinal(p->record->proofDisProof))
     {
+      DisproofOracleDefense<P> newOracle = oracle.expandOracle(p->move);
+      if (! newOracle.isValid())
+      {
+	CheckMateRecorder::setLeaveReason("invalid oracle");
+	return;
+      }
       OracleDisproverDefense<P,OracleDisprover> 
 	oracleDisprover(this, p->record, newOracle);
       CheckMateRecorder::setNextMove(&*p);
@@ -231,6 +238,7 @@ examine_moves:
       continue;
     }
     assert(! isCheckmateFail(p->record->proofDisProof));
+    CheckMateRecorder::setLeaveReason("no-nocheckmate move found");
     record->bestMove = &*p;
     return;
   }
@@ -238,6 +246,11 @@ examine_moves:
       && (! record->filter.isTarget(MoveFlags::NoPromote)))
   {
     record->filter.addTarget(MoveFlags::NoPromote);
+    if (! oracle.guide->filter.isTarget(MoveFlags::NoPromote))
+    {
+      CheckMateRecorder::setLeaveReason("NoPromote in oracle");
+      return;
+    }
     goto examine_moves;
   }
   if (! record->filter.isTarget(MoveFlags::Upward))
@@ -316,7 +329,7 @@ confirmNoEscape(CheckHashRecord *record)
 template <class State, class Table>
 template <osl::Player P>
 void osl::checkmate::OracleDisprover<State,Table>::
-defense(CheckHashRecord *record, DisproofOracleDefense oracle)
+defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
 {
 #ifndef NDEBUG
   CheckMateRecorder::Tracer tracer("disproof oracle defense", record, 0, 0);
@@ -387,7 +400,7 @@ defense(CheckHashRecord *record, DisproofOracleDefense oracle)
   const ProofDisProof& pdp = record->getBestMove()->record->proofDisProof;
   if (! isFinal(pdp))
   {
-    DisproofOracleAttack newOracle = oracle.expandOracle();
+    DisproofOracleAttack<P> newOracle = oracle.expandOracle();
     if (newOracle.isValid())
     {
       OracleDisproverAttack<P,OracleDisprover> 
@@ -405,6 +418,39 @@ defense(CheckHashRecord *record, DisproofOracleDefense oracle)
     record->moves.clear();	// TODO: CheckmateSearcher での再利用 pdp だけでも?
   record->bestMove = 0;
   return;
+}
+
+template <class State, class Table>
+bool osl::checkmate::OracleDisprover<State,Table>::
+proofNoCheckmate(State& state, const CheckHashRecord *record, int distance)
+{
+  if (state.getTurn() == BLACK)
+  {
+    DisproofOracleAttack<BLACK> oracle(record);
+    return proofNoCheckmate(state, oracle, distance);
+  }
+  else
+  {
+    DisproofOracleAttack<WHITE> oracle(record);
+    return proofNoCheckmate(state, oracle, distance);
+  }
+}
+
+template <class State, class Table>
+bool osl::checkmate::OracleDisprover<State,Table>::
+proofEscape(State& state, const CheckHashRecord *record,
+	    Move& bestMove, Move lastMove, int distance)
+{
+  if (state.getTurn() == BLACK)
+  {
+    DisproofOracleDefense<WHITE> oracle(record);
+    return proofEscape(state, oracle, bestMove, lastMove, distance);
+  }
+  else
+  {
+    DisproofOracleDefense<BLACK> oracle(record);
+    return proofEscape(state, oracle, bestMove, lastMove, distance);
+  }
 }
 
 #endif /* _ORACLEDISPROVER_TCC */

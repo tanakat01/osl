@@ -1,4 +1,4 @@
-/* oracleProver.h
+/* oracleProver.tcc
  */
 #ifndef _ORACLEPROVER_TCC
 #define _ORACLEPROVER_TCC
@@ -26,9 +26,9 @@ namespace osl
     {
       Prover *prover;
       CheckHashRecord *record;
-      ProofOracleDefense oracle;
+      ProofOracleDefense<P> oracle;
       OracleProverDefense(Prover *p, 
-			  CheckHashRecord *r, ProofOracleDefense o)
+			  CheckHashRecord *r, ProofOracleDefense<P> o)
 	: prover(p), record(r), oracle(o)
       {
       }
@@ -47,9 +47,9 @@ namespace osl
     {
       Prover *prover;
       CheckHashRecord *record;
-      ProofOracleAttack oracle;
+      ProofOracleAttack<P> oracle;
       OracleProverAttack(Prover *p, 
-			 CheckHashRecord *r, ProofOracleAttack o)
+			 CheckHashRecord *r, ProofOracleAttack<P> o)
 	: prover(p), record(r), oracle(o)
       {
       }
@@ -66,7 +66,7 @@ namespace osl
 template <class State, class Table>
 template <osl::Player P>
 bool osl::checkmate::OracleProver<State,Table>::
-proofWin(State& state, ProofOracleAttack oracle, 
+proofWin(State& state, ProofOracleAttack<P> oracle, 
 	 Move& bestMove, int distance)
 {
   check_assert(oracle.isValid());
@@ -107,7 +107,7 @@ proofWin(State& state, ProofOracleAttack oracle,
 template <class State, class Table>
 template <osl::Player P>
 bool osl::checkmate::OracleProver<State,Table>::
-proofLose(State& state, ProofOracleDefense oracle, 
+proofLose(State& state, ProofOracleDefense<P> oracle, 
 	  Move lastMove, int distance)
 {
   check_assert(oracle.isValid());
@@ -142,7 +142,7 @@ proofLose(State& state, ProofOracleDefense oracle,
 template <class State, class Table>
 template <osl::Player P>
 void osl::checkmate::OracleProver<State,Table>::
-attack(CheckHashRecord *record, ProofOracleAttack oracle)
+attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
 {
 #ifndef NDEBUG
   CheckMateRecorder::Tracer tracer("oracle attack ", record, 0, 0);
@@ -158,7 +158,7 @@ attack(CheckHashRecord *record, ProofOracleAttack oracle)
     =(*state).template getKingPosition<PlayerTraits<P>::opponent>();
   check_assert(! state->hasEffectBy(P,targetKingPosition)); // 逃げる手になっていなかった
 #endif
-  ProofOracleDefense newOracle = oracle.expandOracle();
+  ProofOracleDefense<P> newOracle = oracle.expandOracle();
   if (! newOracle.isValid())
     return;
   Move checkMove = oracle.oracle();
@@ -225,7 +225,7 @@ attack(CheckHashRecord *record, ProofOracleAttack oracle)
 template <class State, class Table>
 template <osl::Player P>
 void osl::checkmate::OracleProver<State,Table>::
-defense(CheckHashRecord *record, ProofOracleDefense oracle)
+defense(CheckHashRecord *record, ProofOracleDefense<P> oracle)
 {
 #ifndef NDEBUG
   CheckMateRecorder::Tracer tracer("oracle defense", record, 0, 0);
@@ -264,9 +264,6 @@ examine_moves:
     check_assert(getPlayer(p->move) == alt(P));
     if (! record->filter.isTarget(p->flags)) // 中合など
       continue;
-    ProofOracleAttack newOracle = oracle.expandOracle(p->move);
-    if (! newOracle.isValid())
-      return;
     if (! p->record)
     {
       const HashKey& newKey 
@@ -279,10 +276,12 @@ examine_moves:
       record->proofDisProof = LoopDetection;
       return;
     }
-
     const ProofDisProof& pdp = p->record->proofDisProof;
     if (! isFinal(pdp))
     {
+      ProofOracleAttack<P> newOracle = oracle.expandOracle(p->move);
+      if (! newOracle.isValid())
+	return;
       OracleProverAttack<P,OracleProver> 
 	oracleProver(this, p->record, newOracle);
       CheckMateRecorder::setNextMove(&*p);
@@ -310,6 +309,41 @@ examine_moves:
   check_assert(isCheckmateSuccess(record->proofDisProof));
   return;
 }
+
+template <class State, class Table>
+bool osl::checkmate::OracleProver<State,Table>::
+proofWin(State& state, const CheckHashRecord *record, 
+	 Move& bestMove, int distance)
+{
+  if (state.getTurn() == BLACK)
+  {
+    ProofOracleAttack<BLACK> oracle(record);
+    return proofWin(state, oracle, bestMove, distance);
+  }
+  else
+  {
+    ProofOracleAttack<WHITE> oracle(record);
+    return proofWin(state, oracle, bestMove, distance);
+  }
+}
+
+template <class State, class Table>
+bool osl::checkmate::OracleProver<State,Table>::
+proofLose(State& state, const CheckHashRecord *record,
+	  Move lastMove=MOVE_INVALID, int distance)
+{
+  if (state.getTurn() == BLACK)
+  {
+    ProofOracleDefense<WHITE> oracle(record);
+    return proofLose(state, oracle, lastMove, distance);
+  }
+  else
+  {
+    ProofOracleDefense<BLACK> oracle(record);
+    return proofLose(state, oracle, lastMove, distance);
+  }
+}
+
 
 #endif /* _ORACLEPROVER_TCC */
 // ;;; Local Variables:

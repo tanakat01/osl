@@ -309,8 +309,10 @@ void osl::checkmate::CheckHashRecord::propagateCheckMateRecursive()
 #ifdef CHECKMATE_DEBUG
       ratio.add(getProof(p->proofDisProof));
 #endif    
+      check_assert(getDisProof(p->proofDisProof));
       if (getProof(p->proofDisProof))
       {
+	check_assert(finalByDominance == 0);
 	p->finalByDominance = this;
 	p->bestMove = bestMove;
 	p->proofDisProof = proofDisProof;
@@ -337,14 +339,16 @@ void osl::checkmate::CheckHashRecord::propagateNoCheckMateRecursive()
   {
     if (p->blackStand == blackStand)
       continue;
-    if ((blackStand.template hasMoreThan<Attacker>(p->blackStand))
-	&& (proofDisProof != LoopDetection))
+    if ((proofDisProof != LoopDetection)
+	&& blackStand.template hasMoreThan<Attacker>(p->blackStand))
     {
 #ifdef CHECKMATE_DEBUG
       ratio.add(getDisProof(p->proofDisProof));
 #endif    
+      check_assert(getProof(p->proofDisProof));
       if (getDisProof(p->proofDisProof))
       {
+	check_assert(finalByDominance == 0);
 	p->finalByDominance = this;
 	p->bestMove = bestMove;
 	p->proofDisProof = proofDisProof;
@@ -367,6 +371,7 @@ namespace osl
   {
     namespace
     {
+
       void printMoves(std::ostream& os, const CheckMoveList& moves)
       {
 	if (moves.empty())
