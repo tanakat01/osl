@@ -11,8 +11,8 @@
 #include <signal.h>
 
 /** この値は必要に応じて編集する */
-int osl::checkmate::CheckMateRecorder::DepthTracer::maxVerboseLogDepth=5;
-int osl::checkmate::CheckMateRecorder::DepthTracer::maxLogDepth=128;
+int osl::checkmate::CheckMateRecorder::DepthTracer::maxVerboseLogDepth=1;
+int osl::checkmate::CheckMateRecorder::DepthTracer::maxLogDepth=32;
 /** depth の初期値は 0 に固定 */
 int osl::checkmate::CheckMateRecorder::DepthTracer::depth=0;
 osl::checkmate::CheckMove *osl::checkmate::CheckMateRecorder::nextMove;

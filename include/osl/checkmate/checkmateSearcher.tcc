@@ -35,7 +35,7 @@
 /**
  * 内部ノードの再展開抑制のための大きめの閾値 (Kishimoto2003?)
  */
-#define CHECK_EXTRA_LIMIT
+// #define CHECK_EXTRA_LIMIT
 
 #define check_assert(x) assert((x) || (CheckMateRecorder::dumpStack(),0))
 
@@ -249,19 +249,16 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
   check_assert(! record->isVisited);
   record->isVisited = true;
   allocateAttackMoves(record);
-  /**
-   * ループを防ぐためにテーブルに登録
-   * 連続王手の千日手は禁手なので，一旦は詰まないことにしておく
-   * ただし，これは実はGHIの問題がある
-   */
-  record->proofDisProof = NoCheckMate;
+  record->proofDisProof = makeProofDisProof(proofLimit, disProofLimit);
   for (;;)
   {
     unsigned int childBestProofNumber, childSecondBestProofNumber;
     unsigned int currentDisProofNumber, childBestDisProofNumber;
     CheckMoveList::iterator& bestMove = record->bestMove;	// short alias
-    unsigned int proofAverage
-      = record->selectBestAttackMove(childBestProofNumber,
+#ifdef CHECK_EXTRA_LIMIT
+    unsigned int proofAverage =
+#endif
+      record->selectBestAttackMove(childBestProofNumber,
 				     childSecondBestProofNumber,
 				     currentDisProofNumber, childBestDisProofNumber,
 				     bestMove);
@@ -428,11 +425,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
   check_assert(! record->needMoveGeneration());
   record->isVisited = true;
   allocateDefenseMoves(record);
-  /**
-   * 連続王手の千日手は禁手なので，一旦は詰まないことにしておく
-   * ただし，これは実はGHIの問題がある
-   */
-  record->proofDisProof = NoCheckMate;
+  record->proofDisProof = makeProofDisProof(proofLimit, disProofLimit);
   for (;;)
   {
     unsigned int childBestDisProofNumber, childSecondBestDisProofNumber;
@@ -447,7 +440,8 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 				    bestMove);
     if ((bestMove != record->moves.end())
 	&& bestMove->record 
-	&& getDisProof(bestMove->record->proofDisProof)==0)
+	&& ((getDisProof(bestMove->record->proofDisProof)==0)
+	    || (bestMove->record->isVisited))) // このままだとGHI問題発生
     {
       record->propagateNoCheckMate();
       CheckMateRecorder::setLeaveReason("no checkmate found");
@@ -571,7 +565,8 @@ hasCheckmateMove(State& s, size_t searchNodeLimit, Move& bestMove, int distance)
   for (;;){
     const size_t nodeSizeAtRoot = table.size();
     CheckMateRecorder::setNextMove(0);
-    attack<P>(proofNumber+1, disProofNumber+1, record->parent, record);
+    // attack<P>(proofNumber+1, disProofNumber+1, record->parent, record);
+    attack<P>(ROOT_PROOF_TOL, ROOT_DISPROOF_TOL, record->parent, record);
     record->isVisited = false;
     proofNumber=getProof(record->proofDisProof);
     disProofNumber=getDisProof(record->proofDisProof);
@@ -640,7 +635,8 @@ hasEscapeMove(State& s, size_t searchNodeLimit, Move lastMove, int distance)
   {
     const size_t nodeSizeAtRoot = table.size();
     CheckMateRecorder::setNextMove(0);
-    defense<P>(ROOT_PROOF_TOL-1, disProofNumber+1, record->parent, record);
+    defense<P>(ROOT_PROOF_TOL, ROOT_DISPROOF_TOL, record->parent, record);
+    // defense<P>(ROOT_PROOF_TOL, disProofNumber+1, record->parent, record);
     record->isVisited = false;
     proofNumber=getProof(record->proofDisProof);
     disProofNumber=getDisProof(record->proofDisProof);

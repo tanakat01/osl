@@ -10,6 +10,7 @@
 #define CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT 5000000
 #endif
 
+#define CHECKMATE_DEBUG
 namespace osl
 {
   namespace checkmate

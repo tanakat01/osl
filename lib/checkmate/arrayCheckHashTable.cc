@@ -9,6 +9,16 @@ osl::checkmate::ArrayCheckHashTable::~ArrayCheckHashTable()
 {
 }
 
+void osl::checkmate::ArrayCheckHashTable::clear()
+{
+  for (unsigned int i=0; i<bucketSize; ++i)
+  {
+    ElementList& e = buckets[i];
+    e.elem.colleagues.clear();
+    e.list.clear();
+  }
+}
+
 void osl::checkmate::ArrayCheckHashTable::confirmNoVisitedRecords() const
 {
   int visited = 0;

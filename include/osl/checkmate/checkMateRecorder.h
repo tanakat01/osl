@@ -6,7 +6,6 @@
 #include "osl/move.h"
 #include <iosfwd>
 
-#define CHECKMATE_DEBUG
 namespace osl
 {
   class SimpleState;
