@@ -11,8 +11,8 @@ namespace osl
 {
   namespace checkmate
   {
-    template CheckmateSearcher<HashEffectState,SimpleCheckHashTable>;
-    template CheckmateSearcher<HashEffectState,DominanceTable>;
+    template class CheckmateSearcher<HashEffectState,SimpleCheckHashTable>;
+    template class CheckmateSearcher<HashEffectState,DominanceTable>;
   }
 }
 

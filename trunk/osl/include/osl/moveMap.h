@@ -37,7 +37,7 @@ namespace osl
     T* insertNoCheck(const T& element)
     {
       push_back(element);
-      return &back();
+      return &base_t::back();
     }
     /**
      * 既に同じ要素があれば上書きする，なければ新規に作る

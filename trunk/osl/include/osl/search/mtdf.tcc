@@ -2,7 +2,7 @@
 #define _MTDF_TCC
 #include "osl/search/shouldPromoteCut.h"
 #include "osl/category/categoryListUtil.h"
-
+#include <iostream>
 /* ------------------------------------------------------------------------- */
 /*	Constructors							     */
 /* ------------------------------------------------------------------------- */
@@ -30,28 +30,28 @@ osl::Move osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
 computeBestMoveIteratively(int limit, Move lastMove, const int step, 
 			   const int initialLimit, int nodeLimit)
 {
-  recorder.resetNodeCount();
+  base_t::recorder.resetNodeCount();
   int limitIterative=initialLimit;
   while (limitIterative < limit)
   {
-    if (table->isVerbose())
+    if (base_t::table->isVerbose())
       std::cerr << "iteration " << limitIterative << "\n";
     const Move bestMove = computeBestMove(limitIterative,lastMove);
 #ifndef DONT_USE_CHECKMATE
-    recorder.checkMateStatus(checkmateSearcher.black().getTotalNodeCount());
-    recorder.checkMateStatus(checkmateSearcher.white().getTotalNodeCount());
+    base_t::recorder.checkMateStatus(checkmateSearcher.black().getTotalNodeCount());
+    base_t::recorder.checkMateStatus(checkmateSearcher.white().getTotalNodeCount());
 #endif
     // depth を 200 増やすと8倍くらいになるだろうという読み
     // 終盤は20倍になることもある
-    if (recorder.currentNodeCount() *8 > nodeLimit)
+    if (base_t::recorder.currentNodeCount() *8 > nodeLimit)
     {
-      if (table->isVerbose())
+      if (base_t::table->isVerbose())
 	std::cerr << "iteration stop\n";
       return bestMove;
     }
     limitIterative += step;
   }
-  if (table->isVerbose())
+  if (base_t::table->isVerbose())
     std::cerr << "go to final iteration\n";
   return computeBestMove(limit,lastMove);
 }
@@ -66,19 +66,19 @@ osl::Move osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
 computeBestMoveOfPlayer(int limit, Move lastMove)
 {
   assert(lastF % 2);
-  recorder.startSearch(limit);
+  base_t::recorder.startSearch(limit);
   moveTester.setState(state);
 
   // まずテーブルを牽く
   const MoveLogProb *bestMoveInTable=0;
-  SimpleHashRecord *record = table->allocate(state.getHash(), limit);
+  SimpleHashRecord *record = base_t::table->allocate(state.getHash(), limit);
   if (record)
   {
     bestMoveInTable = &(record->bestMove);
     int tableVal;
     if (NullWindowUtil<P,base_t>::isOutOfWindow(*record, limit, 
 						NullWindow(lastF), 
-						tableVal, recorder))
+						tableVal, base_t::recorder))
       return bestMoveInTable->getMove();
   }
 
@@ -95,28 +95,28 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
       if(state.hasEffectBy(alt(P),state.template getKingPosition<P>()))
       {
 	// 相手から王手がかかっている
-	recorder.gotoCheckMateSearch(state, rootCheckMateLimit);
+	base_t::recorder.gotoCheckMateSearch(state, rootCheckMateLimit);
 	const bool lose = checkmateSearcher.template isLosingState<P>
 	  (rootCheckMateLimit, state, path, history.lastMove());
-	recorder.backFromCheckMateSearch();
+	base_t::recorder.backFromCheckMateSearch();
 	if (lose)
 	{
 	  if (record)
-	    recordLoseByCheckMate(P, record);
+	    base_t::recordLoseByCheckMate(P, record);
 	  return MOVE_INVALID;
 	}
       }
       // 詰まされなければ，相手を詰ますことを考える 
       {
 	Move checkMateMove;
-	recorder.gotoCheckMateSearch(state, rootCheckMateLimit);
+	base_t::recorder.gotoCheckMateSearch(state, rootCheckMateLimit);
 	const bool win = checkmateSearcher.template isWinningState<P>
 	  (rootCheckMateLimit, state, path, checkMateMove);
-	recorder.backFromCheckMateSearch();
+	base_t::recorder.backFromCheckMateSearch();
 	if (win)
 	{
 	  if (record)
-	    recordWinByCheckMate(P, record, checkMateMove);
+	    base_t::recordWinByCheckMate(P, record, checkMateMove);
 	  return checkMateMove;
 	}
       }
@@ -132,30 +132,30 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
    * 現在の最善手の評価値 lastF によって upperbound だったり
    * lower bound だったりするので lastF を変更する時は注意 
    */
-  int currentVal = minusInfty(P);
+  int currentVal = base_t::minusInfty(P);
   // 最初に前回の最善手を試す
-  recorder.newCategory("table",limit);
+  base_t::recorder.newCategory("table",limit);
   if (bestMoveInTable && validTableMove(state, *bestMoveInTable, limit))
   {
     MoveLogProb tryingMove=*bestMoveInTable;
     tryingMove.setLogProbAtMost(Probabilities::tableMove);
 
 #ifndef NDEBUG
-    int val = minusInfty(P);
+    int val = base_t::minusInfty(P);
     // 万一この値が更新されなかったら後で検出できるように
-    assert(! eval_t::isEvalValueConsistent(val));
+    assert(! base_t::eval_t::isEvalValueConsistent(val));
 #else
     int val;
 #endif
     if (testMove<P>(tryingMove, val, currentVal, limit))
     {
-      lastF = currentVal + delta(P);
+      lastF = currentVal + base_t::delta(P);
       higherMoves.insert(std::make_pair(currentVal, tryingMove));
     }
-    else if (! isWinValue(alt(P), val))
+    else if (! base_t::isWinValue(alt(P), val))
     {
-      lastF = currentVal - delta(P);
-      currentVal = minusInfty(P);
+      lastF = currentVal - base_t::delta(P);
+      currentVal = base_t::minusInfty(P);
     }
   }
 
@@ -201,10 +201,10 @@ examineMoves(const char *categoryName,
 	     int& currentVal, int limit, const MoveLogProbVector& moves, 
 	     MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter<P>& higherMoves) 
 {
-  recorder.newCategory(categoryName, limit);
+  base_t::recorder.newCategory(categoryName, limit);
   for(MoveLogProbVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
-    if (isWinValue(P, currentVal))
+    if (base_t::isWinValue(P, currentVal))
     {
       assert(! higherMoves.empty());
       return;
@@ -215,21 +215,21 @@ examineMoves(const char *categoryName,
     int val;
     if (testMove<P>(*p, val, currentVal, limit))
     {
-      lastF=currentVal + delta(P);
+      lastF=currentVal + base_t::delta(P);
       higherMoves.insert(std::make_pair(currentVal, *p));
     }
     if (higherMoves.empty() 
-	&& (! isWinValue(alt(P), val)))
+	&& (! base_t::isWinValue(alt(P), val)))
     {
       // low fail しそうなのでためておく
       lowerMoves.insert(std::make_pair(val, *p));
-      lastF = val - delta(P); // どんどん f を下げて後で試す
-      currentVal = lastF - delta(P);
+      lastF = val - base_t::delta(P); // どんどん f を下げて後で試す
+      currentVal = lastF - base_t::delta(P);
     }
   }
 #ifndef DONT_USE_CHECKMATE
-  recorder.checkMateStatus(checkmateSearcher.black().getTotalNodeCount());
-  recorder.checkMateStatus(checkmateSearcher.white().getTotalNodeCount());
+  base_t::recorder.checkMateStatus(checkmateSearcher.black().getTotalNodeCount());
+  base_t::recorder.checkMateStatus(checkmateSearcher.white().getTotalNodeCount());
 #endif
 }
   
@@ -248,18 +248,18 @@ retryByLowerF(SimpleHashRecord *record, int limit,
   MoveLogProbVector moves;
   while (higherMoves.empty() && (lowerMoves.size() > 1))
   {
-    recorder.recordTopLevelLowFail(lowerMoves.begin()->second, lastF);
-    if (table->isVerbose())
+    base_t::recorder.recordTopLevelLowFail(lowerMoves.begin()->second, lastF);
+    if (base_t::table->isVerbose())
       std::cerr << "low fail " << lastF << "\n";
     for (typename MtdfMoveSorter<P>::const_iterator p=lowerMoves.begin(); p!=lowerMoves.end(); ++p)
       moves.push_back(p->second);
     lowerMoves.clear();
     // 負けの指し手は登録されないので lower moves はだんだん減ってゆく可能性があある
-    int currentVal = minusInfty(P);
+    int currentVal = base_t::minusInfty(P);
     examineMoves<P>("low fail", currentVal, limit, 
 		    moves, lowerMoves, higherMoves);
     moves.clear();
-    lastF -= state.pawnValue()*delta(P)*8; // 歩8枚さらに下げる
+    lastF -= state.pawnValue()*base_t::delta(P)*8; // 歩8枚さらに下げる
   }
 
   if (! higherMoves.empty())
@@ -273,9 +273,9 @@ retryByLowerF(SimpleHashRecord *record, int limit,
   const MoveLogProb& bestMove = lowerMoves.begin()->second;
   const int val = lowerMoves.begin()->first;
   if (record)
-    recordLowerBound(P, record, limit, bestMove, val);
-  recorder.finishSearch(bestMove, val, table->isVerbose());
-  lastF = val - delta(P);
+    base_t::recordLowerBound(P, record, limit, bestMove, val);
+  base_t::recorder.finishSearch(bestMove, val, base_t::table->isVerbose());
+  lastF = val - base_t::delta(P);
   return bestMove.getMove();
 }
 
@@ -286,12 +286,12 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
 			int limit, MtdfMoveSorter<P>& lowerMoves, 
 			MtdfMoveSorter<P>& higherMoves)
 {
-  recorder.recordTopLevelHighFail(higherMoves.begin()->second, lastF);
+  base_t::recorder.recordTopLevelHighFail(higherMoves.begin()->second, lastF);
   // lowerMoves から可能性のある手を拾う
   {
     assert(! higherMoves.empty());
     int currentVal = higherMoves.begin()->first;
-    lastF = currentVal + delta(P);
+    lastF = currentVal + base_t::delta(P);
     MoveLogProbVector movesMayBeBeyondF;
     for (typename MtdfMoveSorter<P>::const_iterator p=lowerMoves.begin(); p!=lowerMoves.end(); ++p)
     {
@@ -306,11 +306,11 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
     
   while (higherMoves.size() > 1)
   {
-    if (table->isVerbose())
+    if (base_t::table->isVerbose())
       higherMoves.dump(5);
     typename MtdfMoveSorter<P>::iterator p = higherMoves.begin();
     int bestValue = p->first;
-    if (isWinValue(P, bestValue))
+    if (base_t::isWinValue(P, bestValue))
     {
       // 十分高ければもうどの手でも良い(現在は詰みを見つけたとき)
       break;
@@ -320,13 +320,13 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
     nextJobs.insert(*p);
     while (++p != higherMoves.end())
     {
-      lastF = bestValue + delta(P);
+      lastF = bestValue + base_t::delta(P);
 
       MoveLogProb moveToTry = p->second; // copy
       if (higherMoves.size() <= 3)
 	moveToTry.setLogProbAtMost(Probabilities::reSearch);
 
-      int val,maxVal=lastF-delta(P);
+      int val,maxVal=lastF-base_t::delta(P);
       if (testMove<P>(moveToTry, val, maxVal, limit))
       {
 	bestValue = val;
@@ -335,17 +335,17 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
     }
     higherMoves.swap(nextJobs);
   }
-  if (table->isVerbose())
+  if (base_t::table->isVerbose())
     higherMoves.dump(1);
   const MoveLogProb& bestMove = higherMoves.begin()->second;
   const int bestValue = higherMoves.begin()->first;
   if (record)
   {
-    recordUpperBound(P, record, limit, bestMove, lastF-delta(P));
-    recordLowerBound(P, record, limit, bestMove, bestValue);
+    base_t::recordUpperBound(P, record, limit, bestMove, lastF-base_t::delta(P));
+    base_t::recordLowerBound(P, record, limit, bestMove, bestValue);
   }
-  recorder.finishSearch(bestMove, bestValue, table->isVerbose());
-  lastF = bestValue - delta(P);
+  base_t::recorder.finishSearch(bestMove, bestValue, base_t::table->isVerbose());
+  lastF = bestValue - base_t::delta(P);
   return bestMove.getMove();
 }
 

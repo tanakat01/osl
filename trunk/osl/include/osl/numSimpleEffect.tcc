@@ -2,6 +2,7 @@
 #define _NUM_SIMPLE_EFFECT_TCC
 
 #include "numSimpleEffect.h"
+#include <iostream>
 namespace osl
 {
   template<class State>
@@ -151,7 +152,7 @@ namespace osl
     onBoardMask[0].clearAll();
     onBoardMask[1].clearAll();
     for(int num=0;num<40;num++){
-      Piece p=getPieceOf(num);
+      Piece p=State::getPieceOf(num);
       if (isOnBoard(p)){
 	getOnBoardMask(getOwner(p)).setNum(num);
       }
@@ -165,7 +166,7 @@ namespace osl
     Piece oldPiece;
     int num;
     PtypeO oldPtypeO, newPtypeO;
-    if(getTurn()==BLACK){
+    if (State::getTurn()==BLACK){
       ApplyDoUndoSimpleMove<BLACK,NumSimpleEffect<State> >
 	::prologue(*this, from, to, promoteMask, 
 		   oldPiece, num, oldPtypeO, newPtypeO);
@@ -176,7 +177,7 @@ namespace osl
 		   oldPiece, num, oldPtypeO, newPtypeO);
     }
     if (promoteMask!=0 && num < PtypeTraits<PAWN>::indexLimit)
-      clearPawn(getTurn(),from);
+      clearPawn(State::getTurn(),from);
   }
   template<class State>
   void NumSimpleEffect<State>::
@@ -186,7 +187,7 @@ namespace osl
     PtypeO oldPtypeO, capturePtypeO, newPtypeO;
     int num0, num1, num1Index;
     mask_t num1Mask;
-    if(getTurn()==BLACK){
+    if(State::getTurn()==BLACK){
       ApplyDoUndoCaptureMove<BLACK,NumSimpleEffect<State> >
 	::prologue(*this, from, to, target, promoteMask, oldPiece, oldPtypeO, 
 		   capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask);
@@ -198,9 +199,9 @@ namespace osl
     }
     const Ptype capturePtype=getPtype(target);
     if (capturePtype==PAWN)
-      clearPawn(alt(getTurn()),to);
+      clearPawn(alt(State::getTurn()),to);
     if (promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit)
-      clearPawn(getTurn(),from);
+      clearPawn(State::getTurn(),from);
   }
   template <class State>
   void NumSimpleEffect<State>::
@@ -209,7 +210,7 @@ namespace osl
     Piece oldPiece;
     PtypeO ptypeO;
     int num, numIndex, numLow;
-    if(getTurn()==BLACK){
+    if(State::getTurn()==BLACK){
       ApplyDoUndoDropMove<BLACK,NumSimpleEffect<State> >
 	::prologue(*this, to, ptype, oldPiece, num, ptypeO, numIndex, numLow);
     }
@@ -218,7 +219,7 @@ namespace osl
 	::prologue(*this, to, ptype, oldPiece, num, ptypeO, numIndex, numLow);
     }
     if (ptype==PAWN)
-      setPawn(getTurn(),to);
+      setPawn(State::getTurn(),to);
   }
   template<class State>
   bool NumSimpleEffect<State>::isConsistent(bool showError) const

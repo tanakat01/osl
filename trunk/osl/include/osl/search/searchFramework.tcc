@@ -98,7 +98,7 @@ void osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabiliti
 searchWithMove(const MoveLogProb& ml, Helper& helper)
 {
   const Move move = ml.getMove();
-  recorder.countNode(curLimit);
+  base_t::recorder.countNode(curLimit);
 
   history.push(move);
   ApplyMove<P>::doUndoMove(state, move, helper);
@@ -113,7 +113,7 @@ examineMoves(const char *categoryName, const MoveLogProbVector& moves,
 	     MoveLogProb& bestMove, int& maxVal, MoveLogProbSet& triedMoves)
 {
   assert(P == state.getTurn());
-  recorder.newCategory(categoryName, curLimit);
+  base_t::recorder.newCategory(categoryName, curLimit);
   for(MoveLogProbVector::const_iterator p=moves.begin(); p!=moves.end(); p++)
   {
     if (! isKingEscape)
@@ -144,7 +144,7 @@ examineMoves(const char *categoryName, const MoveLogProbVector& moves,
 	     const Policy& policy, MoveLogProb& bestMove, int& maxVal)
 {
   assert(P == state.getTurn());
-  recorder.newCategory(categoryName, curLimit);
+  base_t::recorder.newCategory(categoryName, curLimit);
   for(MoveLogProbVector::const_iterator p=moves.begin(); p!=moves.end(); p++)
   {
     if (ShouldPromoteCut::canIgnore(p->getMove()))
@@ -160,24 +160,24 @@ template <osl::Player P, class Policy>
 int osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>::
 searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
 {
-  int maxVal=minusInfty(P);
+  int maxVal=base_t::minusInfty(P);
   const Player Opponent = PlayerTraits<P>::opponent;
   // 自分の番で相手の王に利きがある => 直前の相手の手が非合法手 => 勝ち
   if (EffectUtil::isKingInCheck(Opponent,state)) {
-    maxVal = winValue(P);
-    recorder.recordLeaf(maxVal, curLimit);
+    maxVal = base_t::winValue(P);
+    base_t::recorder.recordLeaf(maxVal, curLimit);
     return maxVal;
   }
 
   // テーブルにある値を調べる
   const MoveLogProb *bestMoveInTable=0;
-  SimpleHashRecord *record = table->find(state.getHash());
+  SimpleHashRecord *record = base_t::table->find(state.getHash());
   if (record)
   {
-    if (policy.isOutOfWindow(P, *record, curLimit, maxVal, recorder))
+    if (policy.isOutOfWindow(P, *record, curLimit, maxVal, base_t::recorder))
       return maxVal;
       
-    assert(maxVal == minusInfty(P));
+    assert(maxVal == base_t::minusInfty(P));
     bestMoveInTable = &(record->bestMove);
   }
 
@@ -213,7 +213,7 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
     MoveLogProbVector moves;
     moves.push_back(tryingMove);
     const bool tryNext = examineMoves<P,Policy>
-      ("table", moves, policy, bestMove, maxVal);
+      ("base_t::table", moves, policy, bestMove, maxVal);
     if ((! tryNext)
 	|| (Policy::isBestMoveExtension && bestMove.validMove()))
     {
@@ -250,7 +250,7 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
     
 #ifndef DONT_USE_CHECKMATE
   if ((! record) && (checkMateMax > 1))
-      record = table->allocate(state.getHash(), curLimit);
+      record = base_t::table->allocate(state.getHash(), curLimit);
   if (record)
   {
     // 詰将棋はある程度深さが増えたときだけ呼ぶ
@@ -269,19 +269,19 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
   {
     PathEncoding path(state.getTurn(), history.size()); // TODO: path 管理
     Move checkMateMove=MOVE_INVALID;
-    recorder.gotoCheckMateSearch(state, checkMateMax);
+    base_t::recorder.gotoCheckMateSearch(state, checkMateMax);
     const bool win = checkmateSearcher.template isWinningState<P>
       (checkMateMax, state, path, checkMateMove);
-    recorder.backFromCheckMateSearch();
+    base_t::recorder.backFromCheckMateSearch();
     if (win)
     {
       assert(checkMateMove);
       assert(isValid(checkMateMove));
-      maxVal= winValue(P);
+      maxVal= base_t::winValue(P);
       if (! record)
-	record = table->allocate(state.getHash(), curLimit);
+	record = base_t::table->allocate(state.getHash(), curLimit);
       if (record)
-	recordWinByCheckMate(P, record, checkMateMove);
+	base_t::recordWinByCheckMate(P, record, checkMateMove);
       const MoveLogProb bestMove = MoveLogProb(checkMateMove,100);
       killerMoves.setMove(curDepth(), bestMove, Probabilities_t::killerMove);
       return maxVal;
@@ -315,7 +315,7 @@ check_mate_done:
   // カテゴリを順に試す
   {
     if (! record) // 初出の局面で，詰将棋で確保されなかった場合
-      record = table->allocate(state.getHash(), curLimit);
+      record = base_t::table->allocate(state.getHash(), curLimit);
 
     const category::CategoryEnv env(&state, curLimit, &history);
     bool cutOccured;
@@ -354,7 +354,7 @@ register_table:
   assert(eval_t::isEvalValueConsistent(maxVal));
 
   if (! record) // killer move から飛んでくることがあるので．あとで整理
-    record = table->allocate(state.getHash(), curLimit);
+    record = base_t::table->allocate(state.getHash(), curLimit);
   if (record)
     policy.recordToTable(P, record, curLimit, bestMove, maxVal);
 
@@ -372,7 +372,7 @@ move_generation_failure:
   maxVal = qs.template search<P>(policy.window(), 
 				 state.getEval(), getTo(history.lastMove()));
 #endif
-  recorder.recordTerminal(maxVal, curLimit);
+  base_t::recorder.recordTerminal(maxVal, curLimit);
   if (record)
     policy.recordToTable(P, record, curLimit, MoveLogProb(), maxVal);
   assert(eval_t::isEvalValueConsistent(maxVal));

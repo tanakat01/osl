@@ -981,6 +981,7 @@ namespace osl
     epilogue(s, from, to, target, oldPiece, num0, num1, num1Index, num1Mask);
   }
 
+  template<>
   class DoUndoMoveLockSimple<SimpleState> : public DoUndoMoveLockCleanUp
   {
     SimpleState& state;
@@ -993,6 +994,7 @@ namespace osl
     ~DoUndoMoveLockSimple();
   };
 
+  template<>
   class DoUndoMoveLockDrop<SimpleState> : public DoUndoMoveLockCleanUp
   {
     SimpleState& state;
@@ -1005,6 +1007,7 @@ namespace osl
     ~DoUndoMoveLockDrop();
   };
   
+  template<>
   class DoUndoMoveLockCapture<SimpleState> : public DoUndoMoveLockCleanUp
   {
     SimpleState& state;

@@ -75,7 +75,7 @@ bool osl::HashState<State>::isConsistent(bool showError) const
   PieceStand blackStand;
   for (int num=0;num<40;num++)
   {
-    if (getOffBoardMask(BLACK).isSet(num))
+    if (State::getOffBoardMask(BLACK).isSet(num))
       blackStand.add(numTable.getPtype(num));
   }
   if (hash.blackStand() != blackStand)
@@ -102,7 +102,7 @@ doSimpleMove(Position from, Position to, int promoteMask)
 #endif
     hash.doSimpleMove(*this, from,to,promoteMask);
   State::doSimpleMove(from,to,promoteMask);
-  assert(newPtypeo==getPtypeO(getPieceAt(to)));
+  assert(newPtypeo==getPtypeO(State::getPieceAt(to)));
 }
 
 template<class State>

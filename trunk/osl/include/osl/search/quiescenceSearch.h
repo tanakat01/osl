@@ -40,7 +40,7 @@ namespace osl
 	// assert(state.getTurn() == P);
 	// nullMove cutを考慮したassert?
 	assert(getOwner(state.getPieceOnBoard(lastTo)) == alt(P));
-	return search<P>(winValue(alt(P)), winValue(P), 0, ev, lastTo);
+	return search<P>(base_t::winValue(alt(P)), base_t::winValue(P), 0, ev, lastTo);
       }
       int search(Player P, eval_t ev, Position lastTo)
       {
@@ -54,10 +54,10 @@ namespace osl
       int search(NullWindow window, eval_t ev, Position lastTo)
       {
 	const int beta = EvalTraits<P>::min
-	  (winValue(P), 
-	   window.beta()+delta(P)
+	  (base_t::winValue(P), 
+	   window.beta()+base_t::delta(P)
 	   +eval_t::getCaptureVal(newPtypeO(alt(P),PAWN)));
-	return search<P>(winValue(alt(P)), beta, 0, ev, lastTo);
+	return search<P>(base_t::winValue(alt(P)), beta, 0, ev, lastTo);
       }
       template <Player P>
       int search(const AlphaBetaWindow& window, eval_t ev, Position lastTo)

@@ -306,9 +306,9 @@ namespace osl{
     }
     Offset getOffset(Player pl,Direction dir) const{
       if(pl==BLACK)
-	return DirectionTable::template getOffset<BLACK>(dir);
+	return DirectionTable::getOffset<BLACK>(dir);
       else
-	return DirectionTable::template getOffset<WHITE>(dir);
+	return DirectionTable::getOffset<WHITE>(dir);
     }
 
     /**

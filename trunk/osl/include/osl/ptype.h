@@ -523,16 +523,15 @@ namespace osl{
     PtypeO ret=static_cast<PtypeO>(static_cast<int>(ptypeO)+(promoteMask>>16)); 
     return ret;
   }
-  inline bool isValid(PtypeO ptypeO) {
-    return static_cast<int>(ptypeO)>=PTYPEO_MIN &&
-      static_cast<int>(ptypeO)<=PTYPEO_MAX;
+  inline bool isValidPtypeO(int ptypeO) {
+    return (ptypeO >= PTYPEO_MIN) && (ptypeO <= PTYPEO_MAX);
   }
   
   /**
    * EMPTY, EDGEではない
    */
   inline bool isPiece(PtypeO ptypeO) {
-    assert(isValid(ptypeO));
+    assert(isValidPtypeO(ptypeO));
     return isPiece(getPtype(ptypeO));
   }
 
@@ -557,7 +556,7 @@ namespace osl{
    * ptypeOが promote済みかどうか
    */
   inline bool isPromoted(PtypeO ptypeO) {
-    assert(isValid(ptypeO));
+    assert(isValidPtypeO(ptypeO));
     return isPromoted(getPtype(ptypeO));
   }
 
@@ -686,13 +685,13 @@ namespace osl{
       return getEffect(ptypeo,positionDiff(to,from));
     }
     EffectContent getEffect(PtypeO ptypeo,Offset32 offset32) const{
-      assert(PTYPEO_MIN<=ptypeo && ptypeo<=PTYPEO_MAX);
+      assert(isValidPtypeO(ptypeo));
       return effectTable[ptypeo-PTYPEO_MIN][offset32-OFFSET32_MIN];
     }
 
     /** ptypeo が，自分から offset のところに効きを持つか? U除く */
     EffectContent getEffectNotLongU(PtypeO ptypeo, Position from, Position to) const{
-      assert(PTYPEO_MIN<=ptypeo && ptypeo<=PTYPEO_MAX);
+      assert(isValidPtypeO(ptypeo));
       assert(isOnBoard(from) && isOnBoard(to));
       Offset32 offset32=positionDiff(to,from);
       return effectTableNotLongU[ptypeo-PTYPEO_MIN][offset32-OFFSET32_MIN];

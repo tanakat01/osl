@@ -155,7 +155,7 @@ void evalTest::testBug(){
 "P-00FU00FU\n"
 "+\n").getInitialState();
   EvalHashEffectState eState(bugState);
-  int ret=eState.template computeValWithMove<BLACK>( newMove(newPosition(5,6),newPosition(5,5),PAWN,PTYPE_EMPTY,false,BLACK) );
+  int ret=eState.computeValWithMove<BLACK>( newMove(newPosition(5,6),newPosition(5,5),PAWN,PTYPE_EMPTY,false,BLACK) );
   CPPUNIT_ASSERT(-400==ret ||(std::cout << "ret\t" << ret << std::endl,0));
 }
 

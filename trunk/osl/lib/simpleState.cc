@@ -42,8 +42,8 @@ namespace osl
 
   Piece SimpleState::hasEffectPiece(Player pl,Position target) const
   {
-    if(pl==BLACK) return SimpleState::template hasEffectPiece<BLACK>(target);
-    else return SimpleState::template hasEffectPiece<WHITE>(target);
+    if (pl==BLACK) return hasEffectPiece<BLACK>(target);
+    else return hasEffectPiece<WHITE>(target);
   }
   template<Player P>
   Piece SimpleState::hasEffectPiece(Position target) const
@@ -66,9 +66,9 @@ namespace osl
   bool SimpleState::hasMultipleEffectBy(Player player,Position target) const 
   {
     if(player==BLACK)
-      return SimpleState::template hasMultipleEffectBy<BLACK>(target);
+      return hasMultipleEffectBy<BLACK>(target);
     else
-      return SimpleState::template hasMultipleEffectBy<WHITE>(target);
+      return hasMultipleEffectBy<WHITE>(target);
   }
 
   template<Player P>
@@ -293,13 +293,13 @@ namespace osl
   {
     if (showError)
       {
-	const bool valid = SimpleState::template isAlmostValidMove<true>(move);
+	const bool valid = isAlmostValidMove<true>(move);
 	if (! valid)
 	  std::cerr << *this << " " << move << std::endl;
 	return valid;
       }
     else
-      return SimpleState::template isAlmostValidMove<false>(move);
+      return isAlmostValidMove<false>(move);
   }
   template <bool showError>
   bool SimpleState::isAlmostValidMove(Move move) const

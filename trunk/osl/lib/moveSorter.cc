@@ -5,8 +5,8 @@
 namespace osl
 {
   // explicit template instantiation
-  template MtdfMoveSorter<BLACK>;
-  template MtdfMoveSorter<WHITE>;
+  template class MtdfMoveSorter<BLACK>;
+  template class MtdfMoveSorter<WHITE>;
 
   template<Player P>
   MtdfMoveSorter<P>::MtdfMoveSorter()

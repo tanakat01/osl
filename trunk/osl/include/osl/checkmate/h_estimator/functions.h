@@ -5,6 +5,7 @@
 
 #include "osl/move.h"
 #include "osl/checkmate/libertyEstimator.h"
+#include <cmath>
 #include <iosfwd>
 namespace osl
 {

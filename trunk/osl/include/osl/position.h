@@ -15,16 +15,6 @@ namespace osl {
     return pos==OFFBOARD;
   }
 
-  template<typename Xmask>
-  inline void setPos(Xmask& mask,const Position pos){
-    set(mask,getX(pos));
-  }
-  
-  template<typename Xmask>
-  inline void clearPos(Xmask& mask,const Position pos){
-    clear(mask,getX(pos));
-  }
-
 } // namespace osl
 
 #endif /* _POSITION_H */

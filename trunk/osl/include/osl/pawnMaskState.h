@@ -298,6 +298,8 @@ namespace osl
 
     epilogue(s, from, to, target, oldPiece, num0, num1, num1Index, num1Mask);
   }
+
+  template<>
   class DoUndoMoveLockSimple<PawnMaskState> : public DoUndoMoveLockCleanUp
   {
     PawnMaskState& state;
@@ -311,6 +313,7 @@ namespace osl
     ~DoUndoMoveLockSimple();
   };
 
+  template<>
   class DoUndoMoveLockDrop<PawnMaskState> : public DoUndoMoveLockCleanUp
   {
     PawnMaskState& state;
@@ -324,6 +327,7 @@ namespace osl
     ~DoUndoMoveLockDrop();
   };
   
+  template<>
   class DoUndoMoveLockCapture<PawnMaskState> : public DoUndoMoveLockCleanUp
   {
     PawnMaskState& state;

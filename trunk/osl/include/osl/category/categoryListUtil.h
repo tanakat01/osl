@@ -7,6 +7,7 @@
 #include "osl/category/categoryTraits.h"
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryFlags.h"
+#include "osl/moveLogProbVector.h"
 #include "osl/loki.h"
 
 namespace osl

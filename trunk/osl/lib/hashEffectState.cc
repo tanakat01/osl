@@ -9,7 +9,7 @@
 namespace osl
 {
   // explicit template instantiation
-  template HashState<NumEffectState>;
+  template class HashState<NumEffectState>;
   template DoUndoMoveLock::DoUndoMoveLock(HashState<NumEffectState>&,
 					  Move);
 }

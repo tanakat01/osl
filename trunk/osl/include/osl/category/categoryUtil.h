@@ -20,6 +20,8 @@ namespace osl
     struct CategoryUtil
     {
     private:
+      static void doNotCompile();	// not implemented;
+    private:
       static std::pair<bool,size_t>
       getIndexIf(const CategoryEnv& env, Move m, int, Int2Type<FIXED>)
       {
@@ -45,7 +47,8 @@ namespace osl
       getIndexIf(const CategoryEnv& env, Move m, int pieceValue, 
 		 Int2Type<SPECIAL>)
       {
-	BOOST_STATIC_ASSERT(0);
+	doNotCompile();
+	return std::make_pair(false, 0u);
       }
     public:
       /**
@@ -163,7 +166,7 @@ namespace osl
       static void generateWithIndex(const CategoryEnv&, MoveLogProbVector&,
 				    int *, Int2Type<SPECIAL>)
       {
-	BOOST_STATIC_ASSERT(0);
+	doNotCompile();
       }
       static void generateWithIndex(const CategoryEnv& env, 
 				    MoveLogProbVector& out, int *indices,

@@ -44,7 +44,16 @@ namespace osl {
     return (static_cast<int>(pos)&0xf)-1;
   }
   
+  template<typename Xmask>
+  inline void setPos(Xmask& mask,const Position pos){
+    set(mask,getX(pos));
+  }
   
+  template<typename Xmask>
+  inline void clearPos(Xmask& mask,const Position pos){
+    clear(mask,getX(pos));
+  }
+
   inline bool isOnBoard(const Position pos){
     return (1<=getX(pos) && getX(pos) <=9 &&
 	    1<=getY(pos) && getY(pos) <=9);

@@ -11,8 +11,8 @@ namespace osl
   namespace checkmate
   {
     // explicit template instantiation
-    template OracleDisprover<HashEffectState,SimpleCheckHashTable>;
-    template OracleDisprover<HashEffectState,DominanceTable>;
+    template class OracleDisprover<HashEffectState,SimpleCheckHashTable>;
+    template class OracleDisprover<HashEffectState,DominanceTable>;
   }
 }
 

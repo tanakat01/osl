@@ -9,7 +9,6 @@
 #include "osl/record/record.h"
 #include "osl/record/csa.h"
 #include "osl/record/csaString.h"
-#include "osl/perfmon.h"
 #include "osl/moveVector.h"
 #include "osl/simpleState.h"
 #include "osl/doUndoMoveLock.h"

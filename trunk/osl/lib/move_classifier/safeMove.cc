@@ -3,6 +3,6 @@
 namespace osl
 {
   // explicit template instantiation
-  template move_classifier::SafeMove<BLACK>;
-  template move_classifier::SafeMove<WHITE>;
+  template struct move_classifier::SafeMove<BLACK>;
+  template struct move_classifier::SafeMove<WHITE>;
 }

@@ -126,11 +126,11 @@ namespace osl
   public:
     HashGenTable();
     void addHashKey(HashKey& hk,Position pos,PtypeO ptypeo) const{
-      assert(isValid(pos) && isValid(ptypeo));
+      assert(isValid(pos) && isValidPtypeO(ptypeo));
       hk+=hashKey[pos][ptypeo-PTYPEO_MIN];
     }
     void subHashKey(HashKey& hk,Position pos,PtypeO ptypeo) const{
-      assert(isValid(pos) && isValid(ptypeo));
+      assert(isValid(pos) && isValidPtypeO(ptypeo));
       hk-=hashKey[pos][ptypeo-PTYPEO_MIN];
     }
   };
@@ -181,6 +181,7 @@ namespace std
 #endif
 {
   template <typename T> struct hash;
+  template <>
   struct hash<osl::HashKey>{
     unsigned long operator()(const osl::HashKey& h) const{
       return h.value(0);

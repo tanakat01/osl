@@ -53,7 +53,7 @@ namespace osl{
   public:
     MoveSignatureTable();
     MoveSignature getSignature(PtypeO ptypeo) const{
-      assert(isValid(ptypeo));
+      assert(isValidPtypeO(ptypeo));
       return signatures[static_cast<int>(ptypeo)-PTYPEO_MIN];
     }
   };

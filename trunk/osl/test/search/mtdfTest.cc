@@ -3,7 +3,6 @@
 #include "osl/search/searchRecorder.h"
 #include "osl/record/csaString.h"
 #include "osl/category/fWMoveGen.h"
-#include "osl/perfmon.h"
 #include "osl/evalHashEffectState.h"
 #include "osl/moveLogProb.h"
 #include "osl/simpleState.h"

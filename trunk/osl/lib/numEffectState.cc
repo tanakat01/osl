@@ -7,7 +7,7 @@
 namespace osl
 {
   // explicit template instantiation
-  template NumSimpleEffect<PawnMaskState>;
+  template class NumSimpleEffect<PawnMaskState>;
   template DoUndoMoveLock::DoUndoMoveLock(NumSimpleEffect<PawnMaskState>&,
 					  Move);
 

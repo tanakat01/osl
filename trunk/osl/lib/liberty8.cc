@@ -12,8 +12,8 @@ namespace osl{
   template std::ostream& operator<<(std::ostream& os,Liberty8<BLACK> const& liberty);
   template std::ostream& operator<<(std::ostream& os,Liberty8<WHITE> const& liberty);
 
-  template Liberty8<BLACK>;
-  template Liberty8<WHITE>;
+  template class Liberty8<BLACK>;
+  template class Liberty8<WHITE>;
   template Liberty8<BLACK>::Liberty8(SimpleState const&,Position);
   template Liberty8<WHITE>::Liberty8(SimpleState const&,Position);
 

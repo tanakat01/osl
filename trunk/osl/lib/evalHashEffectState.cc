@@ -10,7 +10,7 @@
 namespace osl
 {
   // explicit template instantiation
-  template EvalState<HashEffectState,PieceEval>;
+  template class EvalState<HashEffectState,PieceEval>;
   template DoUndoMoveLock::DoUndoMoveLock(EvalState<HashEffectState,PieceEval>&,
 					  Move);
 }
