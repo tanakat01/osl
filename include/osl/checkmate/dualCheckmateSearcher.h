@@ -121,10 +121,19 @@ namespace osl
       {
 	assert(state.getTurn() == P);
 	const PieceStand black_stand = state.getHash().blackStand();
-	const CheckHashRecord *guide 
-	  = get(P).oracles.findProofOracle(state, black_stand, oracle_age);
-	ProofOracleAttack<P> oracle(guide);
-	return isWinningStateByOracle(state, path, best_move, oracle);
+	while (true)
+	{
+	  const CheckHashRecord *guide 
+	    = get(P).oracles.findProofOracle(state, black_stand, oracle_age);
+	  if (! guide)
+	    return false;
+	  ProofOracleAttack<P> oracle(guide);
+	  if (isWinningStateByOracle(state, path, best_move, oracle))
+	    return true;
+	  if (oracle_age == 1)
+	    return false;	// FIXME: 常にage==0で呼ばれる可能性があるので
+	}
+	return false;
       }
       /**
        * @param oracle_age 同じoracleを2度試さないための栞

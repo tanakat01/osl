@@ -168,7 +168,9 @@ computeBestMoveOfPlayer(int limit)
     {
       PathEncoding path(state.getTurn(), history.size()); // TODO: path 管理
       record->checkmateNodes = rootCheckmateMax;
-      if (state.hasEffectBy(alt(P),state.template getKingPosition<P>()))
+      const bool my_king_in_check
+	= state.hasEffectBy(alt(P),state.template getKingPosition<P>());
+      if (my_king_in_check)
       {
 	// 相手から王手がかかっている
 	unsigned short oracle_age_dummy = 0;
@@ -199,6 +201,21 @@ computeBestMoveOfPlayer(int limit)
 	    base_t::recordWinByCheckmate(P, record, checkmateMove);
 	  return checkmateMove;
 	}
+      }
+      // 詰めろを考える
+      if (! my_king_in_check)
+      {
+	Move threatmate_move;
+	unsigned short oracle_age_dummy = 0;
+
+	state.changeTurn();
+	PathEncoding threatmate_path(state.getTurn());
+	base_t::recorder.gotoCheckmateSearch(state, rootCheckmateLimit);
+	checkmateSearcher.template isWinningState<PlayerTraits<P>::opponent>
+	  (rootCheckmateLimit, state, threatmate_path, threatmate_move,
+	   oracle_age_dummy);
+	base_t::recorder.backFromCheckmateSearch();
+	state.changeTurn();
       }
     }
   }
