@@ -1,6 +1,6 @@
 /* tableAnalyzer.cc
  */
-#include "osl/search/tableAnalyzer.h"
+#include "osl/search/analyzer/tableAnalyzer.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/move_generator/allMoves.h"
@@ -220,17 +220,17 @@ examineAll(HashEffectState& state, const MoveVector& moves,
   }
 }
   
-osl::search::
+osl::search::analyzer::
 TableAnalyzer::TableAnalyzer(const SimpleHashTable& t, std::ostream& o) 
   : table(t), os(o)
 {
 }
-osl::search::
+osl::search::analyzer::
 TableAnalyzer::~TableAnalyzer()
 {
 }
   
-void osl::search::
+void osl::search::analyzer::
 TableAnalyzer::examineTopLevel(HashEffectState& state, int numBestMoves) const
 {
   os << "analysis of root node\n";
@@ -252,7 +252,7 @@ TableAnalyzer::examineTopLevel(HashEffectState& state, int numBestMoves) const
     helper.examineAll(state, moves, bestMove.getMove());
   }
 }
-void osl::search::
+void osl::search::analyzer::
 TableAnalyzer::examineUpperBounds(HashEffectState& state, int numBestMoves) const
 {
   os << "analysis of a node after the best move\n";

@@ -1,6 +1,6 @@
 /* dotAnalyzer.t.cc
  */
-#include "osl/search/dotAnalyzer.h"
+#include "osl/search/analyzer/dotAnalyzer.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/hashKey.h"
 #include <cppunit/TestCase.h>
@@ -9,6 +9,7 @@
 
 using namespace osl;
 using namespace osl::search;
+using namespace osl::search::analyzer;
 
 class DotAnalyzerTest : public CppUnit::TestFixture 
 {

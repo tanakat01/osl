@@ -72,8 +72,8 @@ MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \
 	pieceOnBoard.o capture.o # addEffectWithEffect.o
 RECORD_OBJS = record.o csa.o csaString.o kisen.o openingBook.o psn.o
 SEARCH_OBJS = killerMoveTable.o searchRecorder.o \
-	simpleHashTable.o  dotAnalyzer.o \
-	tableAnalyzer.o quiescenceSearch.o 
+	simpleHashTable.o  quiescenceSearch.o \
+	analyzer/dotAnalyzer.o analyzer/tableAnalyzer.o 
 CHECKMATE_OBJS = dualCheckMateSearcher.o \
 	simpleCheckHashTable.o arrayCheckHashTable.o \
 	checkmateSearcher.o checkMateRecorder.o checkMove.o oracleDisprover.o \

@@ -8,10 +8,10 @@
 #include "osl/record/csaString.h"
 #include "osl/simpleState.h"
 #include "osl/pawnMaskState.h"
-#include "osl/boardBitEffect.h"
-#include "osl/signatureEffect.h"
 
 #ifndef SIMPLE_STATE_ONLY
+#  include "osl/boardBitEffect.h"
+#  include "osl/signatureEffect.h"
 #  include "osl/numSimpleEffect.h"
 #  include "osl/numEffectState.h"
 #  include "osl/evalHashEffectState.h"
@@ -278,7 +278,6 @@ int main(int argc,char **argv){
     }
   }
   else
-#endif /* SIMPLE_STATE_ONLY */
 #ifndef PPAIR_PERF
     if(signatureMode){
       std::cerr << "signatureMode" << std::endl;
@@ -315,6 +314,7 @@ int main(int argc,char **argv){
       }
       else
 #endif /* ifndef PPAIR_PERF */
+#endif /* ifndef SIMPLE_STATE_ONLY */
 	if(simpleMode){
 	  std::cerr << "simpleMode" << std::endl;
 	  SimpleState sState(state);
