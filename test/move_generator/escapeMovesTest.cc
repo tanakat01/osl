@@ -87,17 +87,56 @@ static void testValid(SimpleState& state){
     Store store(moves);
     Escape<WHITE,test_state_t::effect_state_t,Store >::
       generateMoves(eState,eState.getPieceAt(newPosition(7,3)),eState.getPieceAt(newPosition(7,4)),store);
-    moves.unique();
+    {
+      size_t origSize=moves.size();
+      moves.unique();
+      CPPUNIT_ASSERT_EQUAL(origSize,moves.size());
+    }
     
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(7,3),newPosition(7,4),PAWN,ROOK,false,WHITE)));
   }
+  {
+    SimpleState state1=CsaString(
+"P1-KY+RY *  * -FU-OU * -KE-KY\n"
+"P2 *  *  *  * +GI-GI-KI *  * \n"
+"P3-FU * -FU-FU *  *  *  *  * \n"
+"P4 * -FU *  *  * -FU+FU * -FU\n"
+"P5 *  *  *  *  *  *  *  *  * \n"
+"P6 *  * +FU+FU *  *  *  *  * \n"
+"P7+FU+FU+GI *  * +FU+GI * +FU\n"
+"P8 *  * +KI * +KI *  *  *  * \n"
+"P9+KY+KE * +OU+KE * -HI+KE+KY\n"
+"P-00FU\n"
+"P-00FU\n"
+"P-00FU\n"
+"P-00FU\n"
+"P-00KI\n"
+"P-00KA\n"
+"P-00KA\n"
+"+\n"
+).getInitialState();
+    test_state_t eState(state1);
+    MoveVector moves;
+    Store store(moves);
+    Escape<WHITE,test_state_t::effect_state_t,Store >::
+      generateMoves(eState,eState.getPieceAt(newPosition(4,1)),eState.getPieceAt(newPosition(5,2)),store);
+    CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(4,1),newPosition(5,2),KING,SILVER,false,WHITE)));
+    CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(4,1),newPosition(3,1),KING,PTYPE_EMPTY,false,WHITE)));
+    // 開き王手になっている
+    CPPUNIT_ASSERT(!moves.isMember(newMove(newPosition(5,1),newPosition(5,2),PAWN,SILVER,false,WHITE)));
+  }
+
   test_state_t eState(state);
   MoveVector moves;
   Store store(moves);
 
   Escape<BLACK,test_state_t::effect_state_t,Store >::
     generateMoves(eState,eState.getPieceAt(newPosition(8,9)),eState.getPieceAt(newPosition(8,3)),store);
-  moves.unique();
+    {
+      size_t origSize=moves.size();
+      moves.unique();
+      CPPUNIT_ASSERT_EQUAL(origSize,moves.size());
+    }
   //  std::cerr << moves << std::endl;
   for (size_t i=0;i<moves.size();i++)
     CPPUNIT_ASSERT(eState.isValidMove(moves[i]) ||
@@ -118,7 +157,11 @@ static void testCapture(SimpleState& state){
   Escape<BLACK,test_state_t::effect_state_t,Store >::
     generateMoves(eState,eState.getPieceAt(newPosition(8,9)),
 		  eState.getPieceAt(newPosition(8,3)),store);
-  moves.unique();
+    {
+      size_t origSize=moves.size();
+      moves.unique();
+      CPPUNIT_ASSERT_EQUAL(origSize,moves.size());
+    }
   
   CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(9,5),newPosition(8,3),PKNIGHT,PROOK,true,BLACK)));
   CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(9,5),newPosition(8,3),KNIGHT,PROOK,false,BLACK)));
@@ -140,7 +183,11 @@ static void testEscape(SimpleState& state){
   Escape<BLACK,test_state_t::effect_state_t,Store >::
     generateMoves(eState,eState.getPieceAt(newPosition(8,9)),
 		  eState.getPieceAt(newPosition(8,3)),store);
-  moves.unique();
+    {
+      size_t origSize=moves.size();
+      moves.unique();
+      CPPUNIT_ASSERT_EQUAL(origSize,moves.size());
+    }
   // std::cerr << moves << std::endl;
   // valid escape
   CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(8,9),newPosition(9,8),KING,PTYPE_EMPTY,false,BLACK)));
@@ -166,7 +213,11 @@ static void testBlocking(SimpleState& state){
   Escape<BLACK,test_state_t::effect_state_t,Store >::
     generateMoves(eState,eState.getPieceAt(newPosition(8,9)),
 		  eState.getPieceAt(newPosition(8,3)),store);
-  moves.unique();
+    {
+      size_t origSize=moves.size();
+      moves.unique();
+      CPPUNIT_ASSERT_EQUAL(origSize,moves.size());
+    }
   
   CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(9,7),newPosition(8,5),KNIGHT,PTYPE_EMPTY,false,BLACK)));
   //
@@ -214,7 +265,11 @@ static void testBlocking(SimpleState& state){
   Escape<WHITE,test_state_t::effect_state_t,Store >::
     generateMoves(eState1,eState1.getPieceAt(newPosition(3,2)),
 		  eState1.getPieceAt(newPosition(3,4)),store);
-  moves.unique();
+    {
+      size_t origSize=moves.size();
+      moves.unique();
+      CPPUNIT_ASSERT_EQUAL(origSize,moves.size());
+    }
   CPPUNIT_ASSERT(moves.isMember(newDrop(newPosition(3,3),PAWN,WHITE)) ||
 		 (std::cerr << eState1 << moves << std::endl,0));
   }
@@ -237,7 +292,11 @@ static void testMoveFile(const std::string& fileName){
     AllMoves<SimpleState,Store >::
       generateMoves(neState.getTurn(),neState,store);
     //    std::cerr << "After AllGene: " << neState.pawnMask[0] << "," << neState.pawnMask[1] << std::endl;
-    allMoves.unique();
+    {
+      size_t origSize=allMoves.size();
+      allMoves.unique();
+      CPPUNIT_ASSERT_EQUAL(origSize,allMoves.size());
+    }
     for (int num=0;num<40;num++){
       Piece p=neState.getPieceOf(num);
       if (isOnBoard(p) && getOwner(p)==neState.getTurn()){
@@ -270,7 +329,7 @@ static void testMoveFile(const std::string& fileName){
 	    }
 	  }
 	  // 王手の場合は生成した手は全部逃げる手
-#if 0
+#if 1
 	  // このテストはまだ通らないので後回しにしておく
 	  if(getPtype(p)==KING){
 	    for (size_t i=0;i<escapeMoves.size();i++){

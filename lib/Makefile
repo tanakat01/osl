@@ -43,6 +43,7 @@ all : phony-mkdir libosl.a
 
 OBJS = 	\
 	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
+	$(patsubst %.o,move_classifier/%.o,$(MOVE_CLASSIFIER_OBJS)) \
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
 	$(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
 	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
@@ -70,6 +71,7 @@ OBJS = 	\
 
 MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \
 	pieceOnBoard.o capture.o # addEffectWithEffect.o
+MOVE_CLASSIFIER_OBJS = check.o safeMove.o kingOpenMove.o 
 RECORD_OBJS = record.o csa.o csaString.o kisen.o openingBook.o psn.o
 SEARCH_OBJS = killerMoveTable.o searchRecorder.o \
 	simpleHashTable.o  quiescenceSearch.o \

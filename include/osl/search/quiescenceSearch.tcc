@@ -126,6 +126,8 @@ examineMoves(int& curVal, const MoveVector& moves, int& alpha, int beta, int dep
 
       // 王手がらみでないと連続して取れる可能性が低いので，価値の低い取りは枝刈
       const Position to = getTo(move);
+      // 王手は枝刈りしないようにする
+      // 王手の判定は move_classifier::Check::isCheckを使うようにする
       if (EvalTraits<P>::notLessThan(curVal, newEv.getVal())
 	  && (! Neighboring8::isNeighboring8(to, myKing))
 	  && (! state.hasEffectFromTo(getPtypeO(move), to, opKing)))
@@ -174,6 +176,7 @@ search(int alpha, int beta, int depth, eval_t ev, Position lastTo)
   assert((beta % 2) == 0);
   assert(EvalTraits<P>::notLessThan(beta, alpha));
   
+  // 将来自殺手が生成されなくなれば，チェックを省略できる
   if (EffectUtil::isKingInCheck(alt(P), state))
     return winValue(P);
 

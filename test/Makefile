@@ -55,11 +55,13 @@ BOARD_OBJS = boardTest.o ptypeTest.o \
 	liberty8Test.o pathEncoding.t.o \
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
 	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
+	$(patsubst %.o,move_classifier/%.o,$(MOVE_CLASSIFIER_OBJS)) \
 	move_action/safeFilter.t.o
 RECORD_OBJS = csaTest.o recordTest.o kisenTest.o psn.t.o
 MOVE_GENERATOR_OBJS = allMovesTest.o addEffectTest.o captureTest.o \
   escapeMovesTest.o # addEffectWithoutEffectTest.o   
-SEARCH_OBJS = mtdfTest.o \
+MOVE_CLASSIFIER_OBJS = checkTest.o notKingOpenMoveTest.o safeMoveTest.o
+SEARCH_OBJS = mtdfTest.o dotAnalyzer.t.o \
 	mtdfRecorderTest.o simpleHashTableTest.o \
 	mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \
 	mtdfCaptureCheckIDTest.o mtdfdebug.o quiescenceSearch.t.o \

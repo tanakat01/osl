@@ -38,6 +38,7 @@ namespace osl
       int search(eval_t ev, Position lastTo)
       {
 	// assert(state.getTurn() == P);
+	// nullMove cutを考慮したassert?
 	assert(getOwner(state.getPieceOnBoard(lastTo)) == alt(P));
 	return search<P>(winValue(alt(P)), winValue(P), 0, ev, lastTo);
       }

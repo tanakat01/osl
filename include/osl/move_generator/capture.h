@@ -35,9 +35,9 @@ namespace osl
        * @param piece  この駒以外で取る
        */
       template<Player P>
-      static void generateMovesNotBy(const State& state,Position target,
+      static void escapeByCapture(const State& state,Position target,
 				     Piece piece,Action& action);
-      static void generateMovesNotBy(Player p, const State& state,Position target,
+      static void escapeByCapture(Player p, const State& state,Position target,
 				     Piece piece,Action& action);
     };
   } // namespace move_generator
