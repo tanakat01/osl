@@ -35,8 +35,8 @@ void osl::checkmate::ArrayCheckHashTable::confirmNoVisitedRecords() const
       const BoardEntry& b = *p;
       int curVisited = b.colleagues.confirmNoVisitedRecords();
       if (curVisited)
-	std::cerr << b.v0 
-		  << " " << b.v3 
+	std::cerr << b.board_key[0]
+		  << " " << b.board_key[1]
 		  << "\n";
       visited += curVisited;
     }

@@ -97,8 +97,9 @@ namespace osl
     iterator begin() { return &elements[0]; }
     iterator end() { return &elements[Capacity]; }
 
-    void clear(){
-      std::fill(begin(),end(),T());
+    void clear(T value=T())
+    {
+      std::fill(begin(), end(), value);
     }
     T& operator[] (size_t i) 
     {

@@ -86,24 +86,27 @@ namespace osl
      */
     void addAtmostOnePiece(PieceStand const& ps){
 #ifndef NDEBUG
-      const unsigned int carries=testCarries();
+      const PieceStand copy(*this);
 #endif
-      assert( ! ps.testCarries() );
-      assert( countBit(ps.getFlags())<=1 );
-      flags+=ps.getFlags();
-      assert( carries == testCarries());
+      assert(! ps.testCarries());
+      assert(countBit(ps.getFlags()) <= 1);
+      flags += ps.getFlags();
+      assert(carryUnchangedAfterAdd(copy, ps));
     }
 
     void subAtmostOnePiece(PieceStand const& ps){
 #ifndef NDEBUG
-      const unsigned int carries=testCarries();
+      const PieceStand copy(*this);
 #endif
-      assert( ! ps.testCarries() );
-      assert( countBit(ps.getFlags())<=1 );
-      flags-=ps.getFlags();
-      assert( carries == testCarries());
+      assert(! ps.testCarries());
+      assert(countBit(ps.getFlags()) <= 1);
+      flags -= ps.getFlags();
+      assert(carryUnchangedAfterSub(copy, ps));
     }
-
+  private:
+    bool carryUnchangedAfterAdd(const PieceStand& original, const PieceStand& other) const;
+    bool carryUnchangedAfterSub(const PieceStand& original, const PieceStand& other) const;
+  public:
     unsigned int get(Ptype type) const
     {
       return (flags >> (shift[type])) & mask[type];

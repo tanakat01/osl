@@ -99,8 +99,9 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
     Searcher searcher(BLACK,table,total_node_limit,! isShortTest);
     Move bestMove;
     ProofDisproof pdp=searcher.hasCheckmateMoveSlow(hState,path,1500,bestMove);
-    const CheckHashRecord *record = table.find(hState.getHash());
-    CPPUNIT_ASSERT(analyzer.proofOrDisproofTreeSize(record,path,false));
+    const HashKey& key = hState.getHash();
+    const CheckHashRecord *record = table.find(key);
+    CPPUNIT_ASSERT(analyzer.proofOrDisproofTreeSize(record,key,path,false));
     CPPUNIT_ASSERT(isCheckmateFail(pdp));
     CPPUNIT_ASSERT_EQUAL(PawnCheckmate,record->bestResultInSolved);
   }
@@ -158,8 +159,9 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
     CPPUNIT_ASSERT(isCheckmateFail(pdp));
     if (pdp != PawnCheckmate)
     {
-      const CheckHashRecord *record = table.find(hState.getHash());
-      CPPUNIT_ASSERT(analyzer.proofOrDisproofTreeSize(record,path,true));
+      const HashKey& key = hState.getHash();
+      const CheckHashRecord *record = table.find(key);
+      CPPUNIT_ASSERT(analyzer.proofOrDisproofTreeSize(record,key,path,true));
       const TwinEntry *loop = record->findLoop(path);
       CPPUNIT_ASSERT(loop && loop->move.record);
       CPPUNIT_ASSERT_EQUAL(PawnCheckmate, loop->move.record->bestResultInSolved);
@@ -185,8 +187,9 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
     Searcher searcher(BLACK,table,total_node_limit,! isShortTest);
     Move checkMove=MOVE_INVALID;
     ProofDisproof pdp=searcher.hasCheckmateMoveSlow(hState,path,1000,checkMove);
-    const CheckHashRecord *record = table.find(hState.getHash());
-    CPPUNIT_ASSERT(analyzer.proofOrDisproofTreeSize(record,path,false));
+    const HashKey& key = hState.getHash();
+    const CheckHashRecord *record = table.find(key);
+    CPPUNIT_ASSERT(analyzer.proofOrDisproofTreeSize(record,key,path,false));
     CPPUNIT_ASSERT_EQUAL(PawnCheckmate, record->bestResultInSolved);
     CPPUNIT_ASSERT(isCheckmateFail(pdp));
   }
@@ -362,8 +365,9 @@ void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
 	std::cerr << state;
 #endif
       }
-      const CheckHashRecord *record = table.find(hState.getHash());
-      const size_t proofSize = analyzer.proofTreeSize(record, path, ! isDefense);
+      const HashKey& key = hState.getHash();
+      const CheckHashRecord *record = table.find(key);
+      const size_t proofSize = analyzer.proofTreeSize(record, key, path, ! isDefense);
       if (!isShortTest)
 	std::cerr << proofSize << "\n";
     }
@@ -371,8 +375,9 @@ void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
     {
       CPPUNIT_ASSERT(isCheckmateFail(proofDisproof));
       CheckTableAnalyzer analyzer;
-      const CheckHashRecord *record = table.find(hState.getHash());
-      const size_t proofSize = analyzer.proofOrDisproofTreeSize(record, path, isDefense);
+      const HashKey& key = hState.getHash();
+      const CheckHashRecord *record = table.find(key);
+      const size_t proofSize = analyzer.proofOrDisproofTreeSize(record, key, path, isDefense);
       if (!isShortTest)
 	std::cerr << proofSize << "\n";
     }

@@ -312,13 +312,13 @@ static void testAddSub(){
       T key3(key1);
       T key2;
       key2.setRandom();
-      key2.setPlayer(WHITE);
+      key2.setPlayer(BLACK);
       key3+=key2;
       /**
        * たまたまsetRandomの結果が0でなければ成立
        */
       CPPUNIT_ASSERT(key1!=key3);
-      CPPUNIT_ASSERT(key3.isPlayerOfTurn(WHITE));
+      CPPUNIT_ASSERT(key3.isPlayerOfTurn(BLACK));
       key3-=key2;
       CPPUNIT_ASSERT(key1==key3);
       CPPUNIT_ASSERT(key3.isPlayerOfTurn(BLACK));
@@ -329,13 +329,13 @@ static void testAddSub(){
       T key3(key1);
       T key2;
       key2.setRandom();
-      key2.setPlayer(WHITE);
+      key2.setPlayer(BLACK);
       key3+=key2;
       /**
        * たまたまsetRandomの結果が0でなければ成立
        */
       CPPUNIT_ASSERT(key1!=key3);
-      CPPUNIT_ASSERT(key3.isPlayerOfTurn(BLACK));
+      CPPUNIT_ASSERT(key3.isPlayerOfTurn(WHITE));
       key3-=key2;
       CPPUNIT_ASSERT(key1==key3);
       CPPUNIT_ASSERT(key3.isPlayerOfTurn(WHITE));

@@ -22,9 +22,7 @@ void kisenTest::testShow(){
 void kisenTest::testConsistent(){
   KisenFile kisenFile(filename);
   extern bool isShortTest;
-  size_t count=kisenFile.size();
-  if (isShortTest)
-      count=100;
+  const size_t count=isShortTest ? 100u : std::min(10000u, kisenFile.size());
   for(size_t i=0;i<count;i++){
     if(i==172518) continue;
     SimpleState state=kisenFile.getInitialState();

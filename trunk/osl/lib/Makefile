@@ -41,7 +41,7 @@ CXXFLAGS = -DOSL_HOME=\"$(shell dirname `pwd`)\" $(CXXOPTFLAGS) $(OTHERFLAGS) \
 all : phony-mkdir update-headers
 	$(MAKE) libosl.a
 
-OBJS = 	\
+OBJS = 	boardKey.o \
 	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
 	$(patsubst %.o,move_classifier/%.o,$(MOVE_CLASSIFIER_OBJS)) \
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
@@ -55,7 +55,7 @@ OBJS = 	\
 	ptype.o position.o player.o board.o bitXmask.o piece.o \
 	move.o direction.o  positionCompressor.o pieceMask.o \
 	effectPass.o numBitmapEffect.o kanjiPrint.o moveSorter.o \
-	hash.o random.o pieceEval.o boardKey.o\
+	hash.o random.o pieceEval.o \
 	progress.o csa_time.o real_time.o \
 	moveLogProb.o pawnMaskState.o evalHashEffectState.o \
 	moveStack.o \

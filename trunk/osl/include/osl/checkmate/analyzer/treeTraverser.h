@@ -9,6 +9,7 @@
 namespace osl
 {
   class PathEncoding;
+  class HashKey;
   namespace checkmate
   {
     class CheckHashRecord;
@@ -36,9 +37,9 @@ namespace osl
 	unsigned int getLeaves() const { return leaves.size(); }
 
 	void traverseOrNode(Move lastMove, const CheckHashRecord *record,
-			    const PathEncoding& path);
+			    const HashKey& key, const PathEncoding& path);
 	void traverseAndNode(Move, const CheckHashRecord *record,
-			     const PathEncoding& path);
+			     const HashKey& key, const PathEncoding& path);
 
 	bool findLoopToStackByTwins(const TwinList& l) const;
 	bool findLoopToStackByStack(const TwinList& l) const;

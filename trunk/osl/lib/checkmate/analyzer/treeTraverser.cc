@@ -57,10 +57,8 @@ TreeTraverser::findLoopToStack(const TwinList& l) const
 
 void osl::checkmate::analyzer::
 TreeTraverser::traverseOrNode(Move lastMove, const CheckHashRecord *record,
-			      const PathEncoding& path)
+			      const HashKey& key, const PathEncoding& path)
 {
-  HashKey key;
-  key.setPlayer(path.getTurn());
   analyzerStack.push_back(CheckStackEntry(0, "T-OR ", record, 
 					      key, path));
   orNode(lastMove, record, key, path);
@@ -69,10 +67,8 @@ TreeTraverser::traverseOrNode(Move lastMove, const CheckHashRecord *record,
 
 void osl::checkmate::analyzer::
 TreeTraverser::traverseAndNode(Move lastMove, const CheckHashRecord *record,
-			       const PathEncoding& path)
+			       const HashKey& key, const PathEncoding& path)
 {
-  HashKey key;
-  key.setPlayer(path.getTurn());
   analyzerStack.push_back(CheckStackEntry(0, "T-AND", record, 
 					      key, path));
   andNode(lastMove, record, key, path);

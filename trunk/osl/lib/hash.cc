@@ -7,12 +7,18 @@ namespace osl
   BOOST_STATIC_ASSERT(sizeof(HashKey) >= sizeof(int)*6);
   const HashGenTable hashGenTable;
 
-  std::ostream& operator<<(std::ostream& os,const osl::HashKey& h){
-    for (size_t i=0; i<h.size(); ++i)
+  std::ostream& operator<<(std::ostream& os,const osl::HashKey& h)
+  {
+    os << h.getPieceStand();
+    os << ':' 
+       << std::setfill('0') << std::setbase(16) << std::setw(8)
+       << h.getSignature();
+    const BoardKey& board_key = h.getSignatureKey().getBoardKey();
+    for (size_t i=0; i<board_key.size(); ++i)
     {
       os << ':' 
 	 << std::setfill('0') << std::setbase(16) << std::setw(8)
-	 << h.value(i);
+	 << board_key[i];
     }
     return os << ':' << std::setbase(10);
   }
@@ -73,7 +79,7 @@ osl::HashGenTable::HashGenTable()
 	{
 	  PieceStand stand;
 	  stand.add(pj);
-	  hashKey[i][j] = HashKey(0,0,stand.getFlags(),0,0,0);
+	  hashKey[i][j].setPieceStand(stand);
 	}
       }
       else

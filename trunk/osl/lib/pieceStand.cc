@@ -27,6 +27,24 @@ namespace osl
   const unsigned int PieceStand::carryMask;
 }
 
+bool osl::PieceStand::
+carryUnchangedAfterAdd(const PieceStand& original, const PieceStand& other) const
+{
+  if (original.testCarries() == testCarries())
+    return true;
+  std::cerr << original << " + " << other << " = " << *this << "\n";
+  return false;
+}
+
+bool osl::PieceStand::
+carryUnchangedAfterSub(const PieceStand& original, const PieceStand& other) const
+{
+  if (original.testCarries() == testCarries())
+    return true;
+  std::cerr << original << " - " << other << " = " << *this << "\n";
+  return false;
+}
+
 std::ostream& osl::operator<<(std::ostream& os, osl::PieceStand stand)
 {
   os << "(stand";

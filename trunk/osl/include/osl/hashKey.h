@@ -5,23 +5,23 @@
 
 #include "osl/config.h"
 #include "osl/mask.h"
-#ifdef FAST_INT64
-// バグを直してから
-// #define USE_HASHKEY64
-// #define USE_HASHKEY_MIX
-#endif
 
-#ifdef USE_HASHKEY_MIX
-#include "osl/hashKeyMix.h"
-#  include "osl/hashKey64.h"
+#define USE_NEWHASHKEY
+#ifdef USE_NEWHASHKEY
+#  include "osl/boardKey.h"
+namespace osl
+{
+  typedef GeneralHashKey<SignatureKey32> HashKeyBase;
+  typedef BoardKey32 BoardKey;
+  typedef SignatureKey32 SignatureKey;
+}
+#else
 #  include "osl/hashKey32.h"
-#else // USE_HASHKEY_MIX
-#ifdef USE_HASHKEY64
-#  include "osl/hashKey64.h"
-#else // USE_HASHKEY64
-#  include "osl/hashKey32.h"
-#endif // USE_HASHKEY64
-#endif // USE_HASHKEY_MIX
+namespace osl
+{
+  typedef HashKey32 HashKeyBase;
+}
+#endif
 
 #include "osl/piece.h"
 #include "osl/move.h"
@@ -32,24 +32,10 @@
 
 namespace osl
 {
-#ifdef USE_HASHKEY_MIX
-  typedef HashKeyMix<HashKey32,HashKey64> HashKeyBase;
-#else
-#ifdef USE_HASHKEY64
-  typedef HashKey64 HashKeyBase;
-#else
-  typedef HashKey32 HashKeyBase;
-#endif
-#endif
   class HashKey : public HashKeyBase
   {
   public:
     HashKey() :HashKeyBase(){}
-    HashKey(unsigned int v0, unsigned int v1, unsigned int v2,
-	    unsigned int v3, unsigned int v4, unsigned int v5) 
-      : HashKeyBase(v0,v1,v2,v3,v4,v5)
-    {
-    }
     HashKey newHashWithMove(Move move) const;
 
     PtypeO doSimpleMove(const SimpleState& state,
@@ -116,9 +102,17 @@ namespace osl
 
   template <typename T> struct hash;
   template <>
-  struct hash<osl::HashKey>{
+  struct hash<HashKey>{
     unsigned long operator()(const osl::HashKey& h) const{
-      return h.value(0);
+      return h.getSignature();
+    }
+  };
+  template<>
+  struct hash<SignatureKey>
+  {
+    unsigned long operator()(const SignatureKey& h) const
+    {
+      return h.getSignature();
     }
   };
 

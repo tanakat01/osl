@@ -6,33 +6,23 @@ include $(OSL_HOME)/makefile.conf
 # CSAFILES = $(OSL_HOME)/data/kifdat
 CSAFILES = $(shell dirname `pwd`)/data/kifdat
 
-ifdef RELEASE
-else
-DEBUG = true
-endif
 
 LOADLIBES = -losl -lcppunit -lm
 
 ifeq ($(CXX),icc)
-ifdef DEBUG
 PROF = -w1 -O0  -DDEBUG
 else
-PROF = -w1 -O2 -ipo_c -ipo_obj -unroll8 -DNDEBUG
-endif
-else
 # gcc
-ifdef DEBUG
 CXXOPTFLAGS ?=  -O0
+ifdef DEBUG
+CXXOPTFLAGS =  -O0
+endif
 PROF = -pipe -Wall $(CPUOPTION) $(CXXOPTFLAGS) $(DEBUGFLAGS) -DDEBUG 
-else
-CXXOPTFLAGS =  -O2 
-PROF = -pipe -Wall $(CPUOPTION) $(CXXOPTFLAGS) -fomit-frame-pointer -finline-limit=2000 -DNDEBUG
-endif
-endif
 
 ifdef PROFILE
 CXXOPTFLAGS =  -O2 
 PROF = -Wall $(CXXOPTFLAGS) $(CPUOPTION) -finline-limit=1200 -DNDEBUG -pg
+endif
 endif
 CXXFLAGS = -DCSAFILES=\"$(CSAFILES)\" $(PROF) $(GCH_INCLUDES) $(INCLUDES)
 

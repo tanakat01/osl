@@ -7,6 +7,7 @@
 #include <cstddef>
 namespace osl
 {
+  class HashKey;
   class PathEncoding;
   namespace checkmate
   {
@@ -42,18 +43,22 @@ namespace osl
 	 * record の証明するのに必要な局面の数を調べる
 	 */
 	size_t proofTreeSize(const CheckHashRecord *record, 
+			     const HashKey& key, 
 			     const PathEncoding& path, 
 			     bool orNode) const;
 	size_t proofTreeSize(const CheckHashRecord *record, 
+			     const HashKey& key, 
 			     const PathEncoding& path, 
 			     bool orNode, size_t &leaf_size) const;
 	/**
 	 * record の反証するのに必要な局面の数を調べる
 	 */
 	size_t disproofTreeSize(const CheckHashRecord *record, 
+				const HashKey& key, 
 				const PathEncoding& path, 
 				bool orNode, bool isPartialStack=false) const;
 	size_t disproofTreeSize(const CheckHashRecord *record, 
+				const HashKey& key, 
 				const PathEncoding& path, 
 				bool orNode, size_t& leaf_size, 
 				bool isPartialStack=false) const;
@@ -61,19 +66,20 @@ namespace osl
 	 * @return state が 詰みでも不詰でもなければ 0 が帰る
 	 */
 	size_t proofOrDisproofTreeSize(const CheckHashRecord *record, 
+				       const HashKey& key, 
 				       const PathEncoding& path, 
 				       bool orNode, bool isPartialStack=false) const;
 	size_t proofOrDisproofTreeSize(const CheckHashRecord *record, 
-				       const PathEncoding& path, 
-				       bool orNode, 
-				       size_t& leaf_size, 
+				       const HashKey& key, 
+				       const PathEncoding& path,
+				       bool orNode, size_t& leaf_size, 
 				       bool isPartialStack=false) const;
 
 	/**
 	 * テーブルの中でstate の証明するのに必要な木を表示する
 	 */
 	size_t showProofTree(const CheckHashRecord *record, 
-			     const PathEncoding& path, 
+			     const HashKey& key, const PathEncoding& path, 
 			     bool orNode, std::ostream& os,
 			     bool isPartialStack=false) const;
       };

@@ -15,7 +15,10 @@ using namespace osl::checkmate;
 
 inline HashKey makeKey(size_t i)
 {
-  return HashKey(1+i-i/4,i,i,i,i,i); // v[0] がたまに重なるように
+  HashKey result;
+  result.setRandom();
+  result.setSignature(1+i-i/4); // v[0] がたまに重なるように
+  return result;
 }
 
 template <bool findAfter, bool findAgain>

@@ -10,9 +10,6 @@
 #include "osl/checkmate/checkmateRecorder.h"
 #include "osl/applyMoveWithPath.h"
 
-#ifdef CHECKMATE_DEBUG
-#  include "osl/checkmate/analyzer/checkTableAnalyzer.h"
-#endif
 
 // 不変条件: (! record->needMoveGeneration()) の時は手生成が終了していること
 namespace osl
@@ -73,13 +70,6 @@ proofWin(State& state, const PathEncoding& rootPath,
   check_assert(oracle.isValid());
   check_assert(state.getTurn() == P);
   path = rootPath;
-#ifdef CHECKMATE_DEBUG
-  {
-    CheckTableAnalyzer analyzer;
-    PathEncoding path(state.getTurn());		// TODO: oracle に path を持たせる
-    analyzer.proofTreeSize(oracle.guide, path, true);
-  }
-#endif
   this->state = &state;
   CheckmateRecorder::setState(&state);
   CheckHashRecord *record = table.find(state.getHash());
@@ -118,13 +108,6 @@ proofLose(State& state, const PathEncoding& rootPath,
   check_assert(oracle.isValid());
   check_assert(state.getTurn() == alt(P));
   path = rootPath;
-#ifdef CHECKMATE_DEBUG
-  {
-    CheckTableAnalyzer analyzer;
-    PathEncoding path(state.getTurn());		// TODO: oracle に path を持たせる
-    analyzer.proofTreeSize(oracle.guide, path, false);
-  }
-#endif
   this->state = &state;
   CheckmateRecorder::setState(&state);
   CheckHashRecord *record = table.find(state.getHash());

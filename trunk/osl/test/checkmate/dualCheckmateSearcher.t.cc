@@ -121,13 +121,15 @@ void DualCheckmateSearcherTest::testCheck()
     CPPUNIT_ASSERT(checkmateMove);
     CheckTableAnalyzer analyzer;
     const CheckHashTable& table = checker.getTable(WHITE);
-    const CheckHashRecord *record = table.find(hState.getHash());
+    const HashKey& key = hState.getHash();
+    const CheckHashRecord *record = table.find(key);
     rootTreeSize = analyzer.treeSize(record);
     CPPUNIT_ASSERT_EQUAL(table.size(), rootTreeSize);
-    CPPUNIT_ASSERT(analyzer.proofTreeSize(record,path,true) <= rootTreeSize);
+    CPPUNIT_ASSERT(analyzer.proofTreeSize(record,key,path,true)
+		   <= rootTreeSize);
     if (! isShortTest) 
-      analyzer.showProofTree(record,path,true,std::cerr);
-    std::cerr << analyzer.proofTreeSize(record,path,true)
+      analyzer.showProofTree(record,key,path,true,std::cerr);
+    std::cerr << analyzer.proofTreeSize(record,key,path,true)
 	      << " < " << rootTreeSize << "\n";
   }
   
@@ -140,12 +142,13 @@ void DualCheckmateSearcherTest::testCheck()
     CPPUNIT_ASSERT(lose);
     const CheckHashTable& table = checker.getTable(WHITE);
     CheckTableAnalyzer analyzer;
-    const CheckHashRecord *record = table.find(hState.getHash());
+    const HashKey& key = hState.getHash();
+    const CheckHashRecord *record = table.find(key);
     CPPUNIT_ASSERT(analyzer.treeSize(record) < rootTreeSize);
     // analyzer.showTree(record, std::cerr, 10);
     if (! isShortTest) 
-      analyzer.showProofTree(record,path,false,std::cerr);
-    CPPUNIT_ASSERT(analyzer.proofTreeSize(record,path,false)
+      analyzer.showProofTree(record,key,path,false,std::cerr);
+    CPPUNIT_ASSERT(analyzer.proofTreeSize(record,key,path,false)
 		   <= analyzer.treeSize(record));
   }
 }

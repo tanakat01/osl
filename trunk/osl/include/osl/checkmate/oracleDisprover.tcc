@@ -12,10 +12,6 @@
 #include "osl/applyMoveWithPath.h"
 #include <iostream>
 
-#ifdef CHECKMATE_DEBUG
-#  include "osl/checkmate/analyzer/checkTableAnalyzer.h"
-#endif
-
 // 不変条件: (! record->needMoveGeneration()) の時は手生成が終了していること
 namespace osl
 {
@@ -78,19 +74,6 @@ proofNoCheckmate(State& state, const PathEncoding& rootPath,
 {
   check_assert(oracle.isValid());
   check_assert(state.getTurn() == P);
-#ifdef CHECKMATE_DEBUG
-  try
-  {
-    CheckTableAnalyzer analyzer;
-    analyzer.disproofTreeSize(oracle.guide, oracle.path, false, true);
-  }
-  catch(...)
-  {
-    std::cerr << "OracleDisprover::proofNoCheckmate confirmation failed\n";
-    check_assert((oracle.guide->dump(), 0));
-    throw;
-  }
-#endif
   path = rootPath;
   this->state = &state;
   CheckmateRecorder::setState(&state);
@@ -127,24 +110,13 @@ proofEscape(State& state, const PathEncoding& rootPath,
   check_assert(oracle.isValid());
   check_assert(state.getTurn() == alt(P));
 #ifdef CHECKMATE_DEBUG
-  try
-  {
-    check_assert(isCheckmateFail(oracle.guide->proofDisproof)
-		 || oracle.guide->findLoop(oracle.path)
-		 || ((! oracle.guide->twins.empty())
-		     && oracle.guide->hasBestMove()
-		     && oracle.guide->getBestMove()->findLoop(oracle.path))
-		 || oracle.guide->proofDisproof == NoEscape
-		 || (oracle.guide->dump(), 0));
-    CheckTableAnalyzer analyzer;
-    analyzer.disproofTreeSize(oracle.guide, oracle.path, true, true);
-  }
-  catch(...)
-  {
-    std::cerr << "OracleDisprover::proofEscape confirmation failed\n";
-    check_assert(0);
-    throw;
-  }
+  check_assert(isCheckmateFail(oracle.guide->proofDisproof)
+	       || oracle.guide->findLoop(oracle.path)
+	       || ((! oracle.guide->twins.empty())
+		   && oracle.guide->hasBestMove()
+		   && oracle.guide->getBestMove()->findLoop(oracle.path))
+	       || oracle.guide->proofDisproof == NoEscape
+	       || (oracle.guide->dump(), 0));
 #endif
   path = rootPath;
   this->state = &state;

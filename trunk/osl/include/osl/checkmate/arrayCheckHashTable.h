@@ -26,35 +26,17 @@ namespace osl
     {
       struct BoardEntry
       {
-#ifdef USE_HASHKEY64
- 	unsigned long long v0;
-#else
-	unsigned int v0;
-	unsigned int v3;
-	unsigned int v4;
-	unsigned int v5;
-#endif
+	BoardKey board_key;
 	SameBoardList colleagues;
 	void setKey(const HashKey& key)
 	{
-	  v0 = key.value(0);
-	  v3 = key.value(3);
-	  v4 = key.value(4);
-	  v5 = key.value(5);
+	  board_key = key.getSignatureKey().getBoardKey();
 	}
 	bool unused() const { return colleagues.empty(); }
 	/** value(1)は比較済であることが前提 */
 	bool equalKey(const HashKey& key) const
 	{
-	  if (key.value(0) != v0)
-	    return false;
-	  if (key.value(3) != v3)
-	    return false;
-	  if (key.value(4) != v4)
-	    return false;
-	  if (key.value(5) != v5)
-	    return false;
-	  return true;
+	  return board_key == key.getSignatureKey().getBoardKey();
 	}
 	CheckHashRecord *find(const HashKey& key)
 	{
@@ -128,12 +110,7 @@ namespace osl
       const Player attacker;
       static unsigned int makeHash(const HashKey& key)
       {
-	// 1(>0) 番目の要素をbucket の指定に使う
-#ifdef USE_HASHKEY64
-	return (key.value(1)>>32) % bucketSize;
-#else
-	return key.value(1) % bucketSize;
-#endif
+	return key.getSignature() % bucketSize;
       }
       CheckHashRecord rootNode;
     public:
