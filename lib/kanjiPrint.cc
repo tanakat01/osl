@@ -2,8 +2,8 @@
  */
 #include "osl/kanjiPrint.h"
 #include "osl/ptype.h"
+#include "osl/pieceStand.h"
 #include <iostream>
-#include <map>
 
 
 osl::KanjiPrint::
@@ -52,23 +52,25 @@ print(const SimpleState& state)
     os << std::endl;
   }
   // 持ち駒の表示
-  typedef std::map<PtypeO,int> map_t;
-  map_t blackStand, whiteStand;
-  for(int num=0;num<PIECE_SIZE;num++){
-    if(state.getOffBoardMask(BLACK).isSet(num)){
-      blackStand[newPtypeO(BLACK, numTable.getPtype(num))]++;
-    }
-    else if(state.getOffBoardMask(WHITE).isSet(num)){
-      whiteStand[newPtypeO(BLACK, numTable.getPtype(num))]++;
-    }
-  }
   os << "先手持駒 ";
-  for (map_t::const_iterator p=blackStand.begin(); p!=blackStand.end(); ++p)
-    os << kanji(p->first) << p->second << " ";
+  for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+  {
+    const Ptype ptype = PieceStand::order[i];
+    const int count = state.countOffBoard(BLACK, ptype);
+    if (count)
+      os << kanji(newPtypeO(BLACK, ptype))
+	 << count << " ";
+  }
   os << std::endl;  
   os << "後手持駒 ";
-  for (map_t::const_iterator p=whiteStand.begin(); p!=whiteStand.end(); ++p)
-    os << kanji(p->first) << p->second << " ";
+  for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+  {
+    const Ptype ptype = PieceStand::order[i];
+    const int count = state.countOffBoard(WHITE, ptype);
+    if (count)
+      os << kanji(newPtypeO(BLACK, ptype))
+	 << count << " ";
+  }
   os << std::endl;  
   os << state.getTurn() << std::endl;
 }

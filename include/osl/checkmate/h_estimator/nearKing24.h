@@ -152,7 +152,7 @@ namespace osl
 			 const char *disproof_weights_filename);
       };
 
-
+      bool operator==(const NearKing24& l, const NearKing24& r);
     } // namespace h_estimator
   } // namespace checkmate
 } // namespace osl

@@ -8,6 +8,11 @@ namespace osl
 {
   BOOST_STATIC_ASSERT(sizeof(unsigned int)*/*CHARBITS*/8>=32);
 
+  const CArray<Ptype,7> PieceStand::order =
+  {{
+    ROOK, BISHOP, GOLD, SILVER, KNIGHT, LANCE, PAWN,
+  }};
+
   const CArray<unsigned char,PTYPE_MAX+1> PieceStand::shift =
   {{
     0,0,0,0,0,0,0,0,
