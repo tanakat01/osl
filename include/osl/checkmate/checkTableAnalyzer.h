@@ -11,11 +11,13 @@ namespace osl
   namespace checkmate
   {
     class CheckHashRecord;
+
     /**
      * 詰将棋探索後のテーブルの分析
      *
      * 探索した木の大きさと、見つけた証明に必要な木の大きさ
-     * (最小証明木とは限らない)、証明に必要な持駒などを求める
+     * (最小証明木とは限らない)、
+     * TODO: 証明に必要な持駒などを求める
      */
     class CheckTableAnalyzer
     {

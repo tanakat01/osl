@@ -1,0 +1,40 @@
+/* showAllTree.h
+ */
+#ifndef _CHECK_SHOWALLTREE_H
+#define _CHECK_SHOWALLTREE_H
+
+#include <iosfwd>
+namespace osl
+{
+  namespace checkmate
+  {
+    class CheckHashRecord;
+    class TreeWriter;
+    class RecordSet;
+    /**
+     * record を root とする木を書き出す
+     */
+    class ShowAllTree
+    {
+      std::ostream& os;
+      int maxDepth;
+      bool expandFinalState;
+      bool showTerminalMoves;
+    public:
+      ShowAllTree(std::ostream& os, int maxDepth, 
+		  bool expandFinalState=true, bool showTerminalMoves=false);
+      void show(const CheckHashRecord *record) const;
+      static bool isTerminal(const CheckHashRecord *record);
+    private:
+      void show(const CheckHashRecord *record, TreeWriter& writer,
+		RecordSet& visited) const;
+    };
+  } // namespace checkmate
+} // namespace osl
+
+
+#endif /* _CHECK_SHOWALLTREE_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

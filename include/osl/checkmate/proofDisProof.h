@@ -124,7 +124,8 @@ namespace osl
       return (isBetterForDefense(l, r) ? l : r);
     }
 
-    std::ostream& operator<<(std::ostream& os,const ProofDisProof proofDisProof);
+    std::ostream& operator<<(std::ostream& os,
+			     const ProofDisProof& proofDisProof);
   } // namespace checkmate
 
   using checkmate::NoCheckMate;
