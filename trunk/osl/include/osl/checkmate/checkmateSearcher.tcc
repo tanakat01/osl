@@ -283,6 +283,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     {
       if (bestResultInSolved != LoopDetection)
       {
+	record->twins.clear();
 	(*record).template propagateNoCheckMate<P>(bestResultInSolved);
 	return;
       }
@@ -606,6 +607,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     check_assert(bestMove->record);
     if (getDisProof(bestMove->record->proofDisProof)==0)
     {
+      record->twins.clear();
       (*record).template propagateNoCheckMate<P>(bestMove->record->proofDisProof);
       CheckMateRecorder::setLeaveReason("no checkmate found");
       return; // µÕ§ﬂ§ §∑
@@ -661,6 +663,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     }
     if (getDisProof(bestMove->record->proofDisProof)==0)
     {
+      record->twins.clear();
       (*record).template propagateNoCheckMate<P>(bestMove->record->proofDisProof);
       CheckMateRecorder::setLeaveReason("no checkmate after move");
       return; // …‘µÕ

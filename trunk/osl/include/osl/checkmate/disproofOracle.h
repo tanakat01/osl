@@ -27,7 +27,7 @@ namespace osl
       const CheckHashRecord *nextGuide;
       PathEncoding path;
       Move bestMove;
-      DisproofOracleDefense(const CheckHashRecord *g, const PathEncoding& p)
+      DisproofOracleDefense(CheckHashRecord *g, const PathEncoding& p)
 	: guide(g), nextGuide(0), path(p), bestMove(MOVE_INVALID)
       {
 	if (guide)
@@ -38,6 +38,9 @@ namespace osl
 	  {
 	    nextGuide = guide->getBestMove()->record;
 	    bestMove = guide->getBestMove()->move;
+	    if (! isCheckmateFail(guide->proofDisProof))
+	      g->proofDisProof =
+		guide->getBestMove()->record->proofDisProof;
 	  }
 	  else
 	  {
@@ -52,12 +55,11 @@ namespace osl
 			&& guide->hasBestMove() 
 			&& (getPlayer(guide->getBestMove()->move)==alt(Attacker)))
 		       || (guide->isLoopDetection(path))
-		       || (guide->isVisited)
 		       || (guide->proofDisProof == NoEscape)
 		       || (guide->dump(), 0));
 	}
       }
-      DisproofOracleDefense(const CheckHashRecord *g)
+      DisproofOracleDefense(CheckHashRecord *g)
 	: guide(g), nextGuide(0), path(alt(Attacker)), bestMove(MOVE_INVALID)
       {
 	if (guide)
@@ -68,20 +70,26 @@ namespace osl
 	  {
 	    nextGuide = guide->getBestMove()->record;
 	    bestMove = guide->getBestMove()->move;
+	    if (! isCheckmateFail(guide->proofDisProof))
+	      g->proofDisProof =
+		guide->getBestMove()->record->proofDisProof;
 	  }
 	  else if (! guide->twins.empty())
 	  {
-	    TwinList::const_iterator p=guide->twins.begin();
-	    path = p->path;
-	    bestMove = p->move.move;
-	    nextGuide = p->move.record;
-	    check_assert(nextGuide);
+	    for (TwinList::const_iterator p=guide->twins.begin();
+		 p!=guide->twins.end(); ++p)
+	    {
+	      path = p->path;
+	      bestMove = p->move.move;
+	      nextGuide = p->move.record;
+	      if (nextGuide)
+		break;
+	    }
 	  }
-	  check_assert((isCheckmateFail(guide->proofDisProof)
-			&& guide->hasBestMove() 
+	  check_assert((guide->hasBestMove() 
+			&& isCheckmateFail(guide->getBestMove()->record->proofDisProof)
 			&& (getPlayer(guide->getBestMove()->move)==alt(Attacker)))
 		       || (guide->isLoopDetection(path))
-		       || (guide->isVisited)
 		       || (guide->proofDisProof == NoEscape)
 		       || (guide->dump(), 0));
 	}
@@ -109,7 +117,6 @@ namespace osl
       {
 	if (guide && 
 	    (! (isCheckmateFail(guide->proofDisProof)
-		|| guide->isVisited
 		|| guide->isLoopDetection(path))))
 	{
 	  // TODO: ここに来るのは LoopDetection に失敗した時だけなので
@@ -118,7 +125,6 @@ namespace osl
 	}
 	check_assert((!guide) 
 		     || isCheckmateFail(guide->proofDisProof)
-		     || guide->isVisited
 		     || guide->isLoopDetection(path)
 		     || (g->dump(), 0));
       }
@@ -132,7 +138,6 @@ namespace osl
 	}
 	check_assert((!guide) 
 		     || isCheckmateFail(guide->proofDisProof)
-		     || guide->isVisited
 		     || guide->isLoopDetection(path)
 		     || (g->dump(), 0));
       }
@@ -153,8 +158,8 @@ namespace osl
 	{
 	  if (p->move == attack)
 	  {
-	    check_assert(p->record
-			 || (std::cerr << "oops " << p->move, guide->dump(), 0));
+	    if (! p->record)
+	      break;
 	    const ProofDisProof& pdp = p->record->proofDisProof;
 	    if ((! isFinal(pdp)) && (! p->isLoopDetection(path)))
 	    {

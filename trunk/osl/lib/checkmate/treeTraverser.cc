@@ -113,8 +113,10 @@ TreeTraverser::traverseOrNodeList(const CheckHashRecord *record,
 {
   const bool nowLoopDetection = (! isCheckmateFail(record->proofDisProof))
     && record->isLoopDetection(path);
-  if (nowLoopDetection)
-    assert(! isProof);
+  if (nowLoopDetection && isProof)
+  {
+    throw CorruptCheckTable(record, "loop detection in proof?");
+  }
   for (CheckMoveList::const_iterator p=l.begin(); p!=l.end(); ++p)
   {
     if ((!isProof) && (record->proofDisProof != PawnCheckMate)

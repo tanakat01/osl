@@ -158,9 +158,7 @@ namespace osl
 	  {
 	    if (p->isVisited)	// わざわざ持駒を少なくした
 	    {
-#if 1
 	      ineffectiveDropLoop = true;
-#endif
 	      continue;
 	    }
 	    setMoreProvable<CheckPropagateByDominance>
@@ -172,7 +170,7 @@ namespace osl
 	    setLessProvable<CheckPropagateByDominance>
 	      (proofUL, disProofLL, finalByDominance, disproofSimulation, *p);
 	  }
-#if 0
+#if 1
 	  // TODO: enable
 	  if ((disproofSimulation == 0) && (! p->twins.empty()))
 	  {
@@ -226,6 +224,7 @@ namespace osl
 	}
 	assert(proofLL);
 	assert(disProofLL);
+	// TODO: loop がらみのlower limit は不当に高い場合がある
 	result->proofDisProof = makeProofDisProof(proofLL, disProofLL);
 	result->proofSimulation = proofSimulation;
 	result->disproofSimulation = disproofSimulation;

@@ -55,7 +55,7 @@ namespace osl
       bool proofNoCheckmate(State& state,  const PathEncoding& path,
 			    const CheckHashRecord *oracle, const PathEncoding&);
       bool proofEscape(State& state, const PathEncoding& path,
-		       const CheckHashRecord *oracle, const PathEncoding&,
+		       CheckHashRecord *oracle, const PathEncoding&,
 		       Move&, Move lastMove=MOVE_INVALID);
     private:
       template <Player P>
