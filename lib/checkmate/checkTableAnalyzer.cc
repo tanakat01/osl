@@ -288,6 +288,17 @@ namespace osl
       for (CheckMoveList::const_iterator p=l.begin();
 	   p!=l.end(); ++p)
       {
+	if ((! p->flags.isSet(MoveFlags::Solved)) && writer)
+	{
+	  if (isProof
+	      || (! ((record->proofDisProof != PawnCheckMate)
+		     && p->flags.isSet(MoveFlags::NoPromote))))
+	  {
+	    writer->writeln("UNEXAMINED move!");
+	    writer->showMove(*p);
+	    writer->writeln("possible BUG\n");
+	  }
+	}
 	if (! p->record)
 	  continue;
 	if (writer)
@@ -309,20 +320,6 @@ namespace osl
     {
       assert((isProof && isCheckmateSuccess(record->proofDisProof))
 	     || ((!isProof) && isCheckmateFail(record->proofDisProof)));
-#if 0
-      // TODO: 全ての手に Solved mark がついていることを確認
-      // NoPromote だけは PawnCheckMate に依存
-      if ((! record->upwardMoves.empty()) && writer)
-      {
-	writer->writeln("UNEXAMINED moves!");
-	for (CheckMoveList::const_iterator p=record->upwardMoves.begin(); 
-	     p!=record->upwardMoves.end(); ++p)
-	{
-	  writer->showMove(*p);
-	}
-	writer->writeln("possible BUG\n");
-      }
-#endif
       if (! out.insert(record).second)
       {
 	if (writer)

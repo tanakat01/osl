@@ -80,7 +80,7 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
 	}
 	else
 	{
-	  p->flags.flags = MoveFlags::Solved;
+	  addToSolvedInAttack(*p, PawnCheckMate);
 	}
       }
       continue;
@@ -95,8 +95,7 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
       if (p->record->isVisited)
       {
 	updateBestResultInSolvedAttack(LoopDetection);
-	p->flags = MoveFlags::Solved;
-	continue;
+	continue;		// GHI 回避のために p を捨てることはできない
       }
       if (targetUpwards && (distance > p->record->distance))
 	distance = p->record->distance;
@@ -113,7 +112,7 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
 	}
 	else
 	{
-	  p->flags.flags = MoveFlags::Solved;
+	  addToSolvedInAttack(*p, PawnCheckMate);
 	  continue;
 	}
       }
@@ -192,6 +191,7 @@ selectBestDefenseMove(unsigned int& childBestDisProofNumber,
 				bestChild);
     if (! bestChild)
     {
+#if 0
 #ifdef CHECK_DELAY_UPWARDS
       if (! filter.isTarget(MoveFlags::Upward))
       {
@@ -199,6 +199,7 @@ selectBestDefenseMove(unsigned int& childBestDisProofNumber,
 	useMaxInsteadOfSum = true;
 	continue;
       }
+#endif
 #endif
     }
     return result;
@@ -427,13 +428,17 @@ void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dumpDepth) cons
 {
   os << "* CheckHashRecord::dump() " << this << " distance " << distance << " ";
   os << proofDisProof << "\n"
-     << "bestMove " << &*(bestMove) << " " 
-     << (bestMove ? bestMove->move : MOVE_INVALID)
-     << " " << bestMove->record << "\n";
+     << "bestMove " << &*(bestMove);
+  if (bestMove)
+    os << " " << bestMove->move << " " << bestMove->record;
+  os << "\n";
   printMoves(os, moves);
-  os <<dumpDepth << " " << bestMove->record << "\n";
-  if ((dumpDepth > 0) && (bestMove->record))
-    bestMove->record->dump(os, dumpDepth-1);
+  if (bestMove)
+  {
+    os <<dumpDepth << " " << bestMove->record << "\n";
+    if ((dumpDepth > 0) && (bestMove->record))
+      bestMove->record->dump(os, dumpDepth-1);
+  }
 }
 
 /* ------------------------------------------------------------------------- */
