@@ -165,6 +165,9 @@ namespace osl
     if(capturePtype==PAWN)
       clearPawn(alt(getTurn()),to);
     int num1=getNum(p1);
+#if 1
+    setPieceOf(num1,captured(p1));
+#endif
     int num1Index=numToIndex(num1);
     int num1Mask=numToMask(num1);
     getOnBoardMaskRef(alt(getTurn())).xorMask(num1Index,num1Mask);
@@ -201,7 +204,12 @@ namespace osl
     int numLow=bsf(ownMochigoma);
     int num1=numLow|(numIndex<<5);
     int numMask=1<<numLow;
+#if 1
+    Piece p1=getPieceOf(num1);
+    p1=unCaptured(p1,to,capturePtype);
+#else
     Piece p1=newPiece(alt(getTurn()),capturePtype,num1,to);
+#endif
     getOffBoardMaskRef(getTurn()).xorMask(numIndex,numMask);
     getOnBoardMaskRef(alt(getTurn())).xorMask(numIndex,numMask);
     Piece p0=getPieceAt(to);
