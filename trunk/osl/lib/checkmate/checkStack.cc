@@ -5,13 +5,11 @@
 #include <iostream>
 
 osl::checkmate::CheckStackEntry::
-CheckStackEntry(const CheckMove *nextMove,
-		const char *name, 
-		const CheckHashRecord *r, 
-		unsigned int proofLimit, 
-		unsigned int disProofLimit)
+CheckStackEntry(const CheckMove *nextMove, const char *name, 
+		const CheckHashRecord *r, const PathEncoding& path,
+		unsigned int proofLimit, unsigned int disProofLimit)
   : move(nextMove ? *nextMove : CheckMove()),
-    name(name), record(r), 
+    name(name), record(r), path(path),
     proofLimit(proofLimit), disProofLimit(disProofLimit)
 {
 }
@@ -47,7 +45,9 @@ std::ostream& osl::checkmate::
 operator<<(std::ostream& os, const CheckStackEntry& e)
 {
   csaShow(os, e.move.move);
-  os << " " << e.move.flags << " " << e.name << " " << e.record;
+  // os << e.move.move;
+  os << " " << e.move.flags << " " << e.name << " " << e.record 
+     << " " << e.path;
   if (e.proofLimit)
     os << " pl" << e.proofLimit;
   if (e.disProofLimit)

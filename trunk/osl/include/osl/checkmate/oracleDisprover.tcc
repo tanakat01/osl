@@ -7,7 +7,7 @@
 #include "osl/checkmate/checkMoveGenerator.h"
 #include "osl/checkmate/checkTableUtil.h"
 #include "osl/checkmate/checkMateRecorder.h"
-#include "osl/applyMove.h"
+#include "osl/applyMoveWithPath.h"
 #include <iostream>
 
 #ifdef CHECKMATE_DEBUG
@@ -239,7 +239,7 @@ examine_moves:
       OracleDisproverDefense<P,OracleDisprover> 
 	oracleDisprover(this, p->record, newOracle);
       CheckMateRecorder::setNextMove(&*p);
-      ApplyMove<P>::doUndoMove(*state, path, p->move,oracleDisprover);
+      ApplyMoveWithPath<P>::doUndoMove(*state, path, p->move,oracleDisprover);
     }
     if (isCheckmateFail(p->record->proofDisProof))
     {
@@ -340,7 +340,7 @@ confirmNoEscape(CheckHashRecord *record)
 
     bool isNoEscape;
     ConfirmNoEscape<State,P> confirm(state, &isNoEscape);
-    ApplyMove<PlayerTraits<P>::opponent>::doUndoMove
+    ApplyMoveWithPath<PlayerTraits<P>::opponent>::doUndoMove
       (*state, path, p->move, confirm);
     if (! isNoEscape)
       return;
@@ -440,7 +440,7 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
       OracleDisproverAttack<P,OracleDisprover> 
 	oracleDisprover(this, record->getBestMove()->record, newOracle);
       CheckMateRecorder::setNextMove(&*record->getBestMove());
-      ApplyMove<PlayerTraits<P>::opponent>::doUndoMove
+      ApplyMoveWithPath<PlayerTraits<P>::opponent>::doUndoMove
 	(*state, path, escapeMove,oracleDisprover);
     }
   }

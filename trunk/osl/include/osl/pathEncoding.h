@@ -23,6 +23,9 @@ namespace osl
     {
       return values[depth](pos, ptype-PTYPE_MIN);
     }
+    /**
+     * @return É¬¤º´ñ¿ô
+     */
     unsigned long long get(size_t depth, Move m) const
     {
       const Position from = getFrom(m);
@@ -30,7 +33,7 @@ namespace osl
       const Ptype fromPtype = getOldPtype(m);
       const Ptype toPtype = getPtype(m);
       depth %= 256;
-      return get(depth, from, fromPtype) + get(depth, to, toPtype);
+      return get(depth, from, fromPtype) + get(depth, to, toPtype) + 1;
     }
   };
   extern PathEncodingTable pathEncodingTable;
@@ -42,8 +45,14 @@ namespace osl
     explicit PathEncoding(int d=0) : path(0), depth(d)
     {
     }
+    explicit PathEncoding(Player turn, int d=0)
+      : path((turn == BLACK) ? 0 : 1), depth(d)
+    {
+    }
+    Player getTurn() const { return (path % 2) ? WHITE : BLACK; }
     void pushMove(Move m)
     {
+      assert(getPlayer(m) == getTurn());
       path += pathEncodingTable.get(depth, m);
       ++depth;
     }
@@ -51,6 +60,7 @@ namespace osl
     {
       --depth;
       path -= pathEncodingTable.get(depth, m);
+      assert(getPlayer(m) == getTurn());
     }
     unsigned long long getPath() const { return path; }
     int getDepth() const { return depth; }

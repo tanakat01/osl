@@ -51,7 +51,7 @@ void dualCheckMateSearcherTest::testDistance()
   DualCheckMateSearcher<HashEffectState> checker;
   Move checkMove = MOVE_INVALID;
   const int distance = 3;
-  const PathEncoding path(distance);
+  const PathEncoding path(BLACK, distance);
   const bool win = checker.isWinningState<BLACK>
     (10, hState, path, checkMove);
   CPPUNIT_ASSERT_EQUAL(true, win);
@@ -81,7 +81,7 @@ void dualCheckMateSearcherTest::testPawnCheckMate()
   HashEffectState hStateNoEscape(stateNoEscape);
   const Move lastMove = newDrop(newPosition(2,3), PAWN, BLACK);
   DualCheckMateSearcher<HashEffectState> checker;
-  const PathEncoding path;
+  const PathEncoding path(WHITE);
   CPPUNIT_ASSERT_EQUAL(false, 
 		       checker.isLosingState<WHITE>(500, hStateNoEscape, path, lastMove));
 }
@@ -112,7 +112,7 @@ void dualCheckMateSearcherTest::testCheck()
   {
     DualCheckMateSearcher<HashEffectState> checker;
     Move checkMateMove = MOVE_INVALID;
-    const PathEncoding path;
+    const PathEncoding path(WHITE);
     // 3 手詰なのですぐに詰めてほしいところ
     const bool win = checker.isWinningState<WHITE>(70, hState, path, checkMateMove);
     CPPUNIT_ASSERT(win);
@@ -133,7 +133,7 @@ void dualCheckMateSearcherTest::testCheck()
     // 一手進めばすぐ詰む
     hState.doMove(newDrop(newPosition(8,8),GOLD,WHITE));
     DualCheckMateSearcher<HashEffectState> checker;
-    const PathEncoding path;
+    const PathEncoding path(BLACK);
     const bool lose = checker.isLosingState<BLACK>(10, hState, path);
     CPPUNIT_ASSERT(lose);
     const CheckHashTable& table = checker.getTableWhite();
@@ -175,7 +175,7 @@ void dualCheckMateSearcherTest::testInfty(){
 "P+00HI\n"
 "-\n").getInitialState();
   HashEffectState hState(state);
-  const PathEncoding path;
+  const PathEncoding path(WHITE);
   DualCheckMateSearcher<HashEffectState> checker;
   Move checkMateMove = MOVE_INVALID;
   const bool win = checker.isWinningState<WHITE>(200, hState, path, checkMateMove);
@@ -206,7 +206,7 @@ void dualCheckMateSearcherTest::testInfty2(){
 "+\n").getInitialState();
   
   HashEffectState hState((NumEffectState(state)));
-  const PathEncoding path;
+  const PathEncoding path(BLACK);
   DualCheckMateSearcher<HashEffectState> checker;
   const bool lose = checker.isLosingState<BLACK>(100, hState, path);
   CPPUNIT_ASSERT(! lose);

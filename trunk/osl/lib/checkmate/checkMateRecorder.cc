@@ -127,7 +127,9 @@ CheckMateRecorder::enter(int depth, const char *name,
 			 CheckHashRecord *record, 
 			 unsigned int proofLimit, unsigned int disProofLimit)
 {
-  checkStack.push_back(CheckStackEntry(nextMove, name, record, proofLimit, disProofLimit));
+  PathEncoding path;		// TODO
+  checkStack.push_back(CheckStackEntry(nextMove, name, record, path,
+				       proofLimit, disProofLimit));
 
   if (DepthTracer::maxVerboseLogDepth <= depth)
     return;

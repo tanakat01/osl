@@ -6,7 +6,6 @@
 #include "osl/position.h"
 #include "osl/move.h"
 #include "osl/piece.h"
-#include "osl/pathEncoding.h"
 
 namespace osl
 {
@@ -57,18 +56,6 @@ namespace osl
 	    (state,from,to,getPromoteMask(move),f);
 	}
       }
-    }
-    /**
-     * doUndoMove の PathEncoding をメンテナンスするバージョン
-     */
-    template <class State, class Helper>
-    static 
-    void doUndoMove(State& state, PathEncoding& path, Move move, Helper& h)
-    {
-      PathEncoding oldPath = path;
-      path.pushMove(move);
-      ApplyMove<P>::doUndoMove(state,move,h);
-      path = oldPath;
     }
   };
 

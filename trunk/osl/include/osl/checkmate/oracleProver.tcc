@@ -7,7 +7,7 @@
 #include "osl/checkmate/checkMoveGenerator.h"
 #include "osl/checkmate/checkTableUtil.h"
 #include "osl/checkmate/checkMateRecorder.h"
-#include "osl/applyMove.h"
+#include "osl/applyMoveWithPath.h"
 
 #ifdef CHECKMATE_DEBUG
 #  include "osl/checkmate/checkTableAnalyzer.h"
@@ -75,7 +75,7 @@ proofWin(State& state, const PathEncoding& rootPath,
 #ifdef CHECKMATE_DEBUG
   {
     CheckTableAnalyzer analyzer;
-    PathEncoding path;		// TODO: oracle に path を持たせる
+    PathEncoding path(state.getTurn());		// TODO: oracle に path を持たせる
     analyzer.proofTreeSize(oracle.guide, path, true);
   }
 #endif
@@ -118,7 +118,7 @@ proofLose(State& state, const PathEncoding& rootPath,
 #ifdef CHECKMATE_DEBUG
   {
     CheckTableAnalyzer analyzer;
-    PathEncoding path;		// TODO: oracle に path を持たせる
+    PathEncoding path(state.getTurn());		// TODO: oracle に path を持たせる
     analyzer.proofTreeSize(oracle.guide, path, false);
   }
 #endif
@@ -213,7 +213,7 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
       OracleProverDefense<P,OracleProver> 
 	oracleProver(this, record->getBestMove()->record, newOracle);
       CheckMateRecorder::setNextMove(&*record->getBestMove());
-      ApplyMove<P>::doUndoMove(*state, path, checkMove, oracleProver);
+      ApplyMoveWithPath<P>::doUndoMove(*state, path, checkMove, oracleProver);
     }
     if (isCheckmateSuccess(pdp) && (! isPawnDropFoul(pdp, checkMove)))
     {
@@ -290,7 +290,7 @@ examine_moves:
       OracleProverAttack<P,OracleProver> 
 	oracleProver(this, p->record, newOracle);
       CheckMateRecorder::setNextMove(&*p);
-      ApplyMove<PlayerTraits<P>::opponent>::
+      ApplyMoveWithPath<PlayerTraits<P>::opponent>::
 	doUndoMove(*state, path, p->move, oracleProver);
     }
     if (! isCheckmateSuccess(pdp))

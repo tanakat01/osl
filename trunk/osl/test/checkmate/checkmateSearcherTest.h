@@ -66,7 +66,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckMate()
     state_t hState(state);
     table_t table(BLACK);
     Searcher searcher(BLACK,table);
-    const PathEncoding path;
+    const PathEncoding path(WHITE);
     const Move lastMove = newDrop(newPosition(1,2),PAWN,BLACK);;
     ProofDisProof proofDisProof=searcher.hasEscapeMoveSlow(hState,path,1500,lastMove);
     CPPUNIT_ASSERT_EQUAL(PawnCheckMate,proofDisProof); // bug id 1
@@ -87,7 +87,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckMate()
 "+\n").getInitialState();
     state_t hState(state);
     table_t table(BLACK);
-    const PathEncoding path;
+    const PathEncoding path(BLACK);
     Searcher searcher(BLACK,table);
     Move bestMove;
     ProofDisProof proofDisProof=searcher.hasCheckmateMoveSlow(hState,path,1500,bestMove);
@@ -108,7 +108,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckMate()
 "+\n").getInitialState();
     state_t hState(state);
     table_t table(BLACK);
-    const PathEncoding path;
+    const PathEncoding path(BLACK);
     Searcher searcher(BLACK,table);
     Move checkMove=MOVE_INVALID;
     ProofDisProof proofDisProof=searcher.hasCheckmateMoveSlow(hState,path,2000,checkMove);
@@ -132,7 +132,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckMate()
 "-\n").getInitialState();
     state_t hState(state);
     table_t table(BLACK);
-    const PathEncoding path;
+    const PathEncoding path(WHITE);
     Searcher searcher(BLACK,table);
     Move lastMove=newMove(newPosition(2,4),newPosition(2,3),PPAWN,PAWN,true,BLACK);
     ProofDisProof proofDisProof=searcher.hasEscapeMoveSlow(hState,path,1500,lastMove);
@@ -153,7 +153,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckMate()
 "P-00AL\n"
 "+\n").getInitialState();
     state_t hState(state);
-    const PathEncoding path;
+    const PathEncoding path(BLACK);
     table_t table(BLACK);
     Searcher searcher(BLACK,table);
     Move checkMove=MOVE_INVALID;
@@ -188,7 +188,7 @@ void CheckmateSearcherTest<Searcher>::testNoCheck()
 "-\n").getInitialState();
     state_t hState(state);
     table_t table(WHITE);
-    const PathEncoding path;
+    const PathEncoding path(WHITE);
     Searcher searcher(WHITE,table);
     Move checkMove=MOVE_INVALID;
     ProofDisProof proofDisProof=searcher.hasCheckmateMoveSlow(hState,path,1000,checkMove);
@@ -209,7 +209,7 @@ void CheckmateSearcherTest<Searcher>::testNoCheck()
 "P9+KY+KE * +KI *  *  * +KE+KY\n"
 "+\n").getInitialState();
     state_t hState(state);
-    const PathEncoding path;
+    const PathEncoding path(BLACK);
     table_t table(BLACK);
     Searcher searcher(BLACK,table);
     Move checkMove=MOVE_INVALID;
@@ -252,7 +252,7 @@ void CheckmateSearcherTest<Searcher>::testLimit()
 "P-00AL\n"
 "+\n").getInitialState();
   state_t hState1(state1);
-  const PathEncoding path;
+  const PathEncoding path(BLACK);
 
   table_t table(BLACK);
   Searcher searcher(BLACK,table,100);
@@ -301,7 +301,7 @@ void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
   Move checkMove=MOVE_INVALID;
   const Player attacker = ((hState.getTurn()==BLACK) ^ isDefense) ? BLACK:WHITE;
   table_t& table = (attacker == BLACK) ? tableBlack : tableWhite;
-  const PathEncoding path;
+  const PathEncoding path(hState.getTurn());
   table.clear();
   Searcher 
     searcher(attacker,table,CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT,false);

@@ -12,7 +12,7 @@
 #include "osl/checkmate/pieceCost.h"
 #include "osl/checkmate/oracleProver.h"
 #include "osl/checkmate/oracleDisprover.h"
-#include "osl/applyMove.h"
+#include "osl/applyMoveWithPath.h"
 #ifdef CHECKMATE_DEBUG
 #  include "osl/stat/ratio.h"
 #endif
@@ -325,7 +325,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
       helper(*this, nextProofLimit, nextDisProofLimit, 
 	     record, bestMove->record);
     CheckMateRecorder::setNextMove(&*bestMove);
-    ApplyMove<P>::doUndoMove(*state,path,bestMove->move,helper);
+    ApplyMoveWithPath<P>::doUndoMove(*state,path,bestMove->move,helper);
     check_assert(bestMove->record->isConfluence
 		 || (bestMove->record->parent == record));
 
@@ -586,7 +586,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
       helper(*this, nextProofLimit, nextDisProofLimit, 
 	     record, bestMove->record);
     CheckMateRecorder::setNextMove(&*bestMove);
-    ApplyMove<PlayerTraits<P>::opponent>::doUndoMove
+    ApplyMoveWithPath<PlayerTraits<P>::opponent>::doUndoMove
       (*state,path,bestMove->move,helper);
     check_assert(bestMove->record->isConfluence
 		 || (bestMove->record->parent == record)
@@ -818,7 +818,7 @@ proofBySimulation(const CheckHashRecord *record, const CheckMove& move)
   prover_t prover(table);
   bool result;
   CallProver<prover_t,P> helper(&result, &prover, state, oracle, path);
-  ApplyMove<PlayerTraits<P>::opponent>::doUndoMove
+  ApplyMoveWithPath<PlayerTraits<P>::opponent>::doUndoMove
     (*state, path, move.move, helper);
 #ifdef CHECKMATE_DEBUG
   proven.add(result);
