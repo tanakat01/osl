@@ -46,7 +46,8 @@ void ProofPiecesTest::testLeaf()
 			    "P+00KI\n"
 			    "P-00AL\n"
 			    "-\n").getInitialState());
-    const PieceStand proof_pieces = ProofPieces::leaf(state, BLACK);
+    const PieceStand proof_pieces
+      = ProofPieces::leaf(state, BLACK, state.getHash().blackStand());
     CPPUNIT_ASSERT_EQUAL(PieceStand(), proof_pieces);
   }
   {
@@ -63,7 +64,8 @@ void ProofPiecesTest::testLeaf()
 			    "P+00KI00KI00KI\n"
 			    "P-00AL\n"
 			    "-\n").getInitialState());
-    const PieceStand proof_pieces = ProofPieces::leaf(state, BLACK);
+    const PieceStand proof_pieces 
+      = ProofPieces::leaf(state, BLACK, state.getHash().blackStand());
     PieceStand gold;
     gold.add(GOLD);
     CPPUNIT_ASSERT_EQUAL(gold, proof_pieces);

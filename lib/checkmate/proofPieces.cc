@@ -5,7 +5,8 @@
 #include "osl/checkmate/checkHashRecord.h"
 
 const osl::PieceStand osl::checkmate::
-ProofPieces::defense(const CheckMoveList& moves, const SimpleState& state)
+ProofPieces::defense(const CheckMoveList& moves, const SimpleState& state,
+		     PieceStand max)
 {
   CheckMoveList::const_iterator p=moves.begin();
   assert(p != moves.end());
@@ -17,7 +18,8 @@ ProofPieces::defense(const CheckMoveList& moves, const SimpleState& state)
     assert(p->record);
     result = result.max(p->record->proofPieces());
   }
-  ProofPiecesUtil::addMonopolizedPieces(state, alt(state.getTurn()), result);
+  ProofPiecesUtil::addMonopolizedPieces(state, alt(state.getTurn()), max,
+					result);
   return result;
 }
 

@@ -185,7 +185,7 @@ attack(CheckHashRecord *record, DisproofOracleAttack<P> oracle)
   // 逃げる手になっていなかった場合，oracle なのでありうる
   if (state->hasEffectBy(P,targetKingPosition))
   {
-    record->setProofPieces(ProofPieces::leaf(*state, P));
+    record->setProofPieces(ProofPieces::leaf(*state, P, record->stand(P)));
     record->proofDisproof = NoEscape;
     CheckmateRecorder::setLeaveReason("invalid defense");
     return;
@@ -390,7 +390,7 @@ confirmNoEscape(CheckHashRecord *record)
     CheckMoveGenerator<P>::generateEscape(*state, record->moves);
   if (record->moves.empty()) 
   {
-    record->setProofPieces(ProofPieces::leaf(*state, P));
+    record->setProofPieces(ProofPieces::leaf(*state, P, record->stand(P)));
     record->proofDisproof = NoEscape;
     return;
   }

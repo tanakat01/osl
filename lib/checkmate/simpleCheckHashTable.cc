@@ -45,8 +45,8 @@ namespace osl
 	     const PathEncoding&)
     {
       CheckHashRecord *result = &(*table)[key];
-      if ((result->blackStand() != key.blackStand())
-	  || (result->whiteStand() != white_stand))
+      if ((result->stand(BLACK) != key.blackStand())
+	  || (result->stand(WHITE) != white_stand))
 	*result = CheckHashRecord(key.blackStand(), white_stand);
       return result;
     }
