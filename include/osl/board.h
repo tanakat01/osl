@@ -10,10 +10,10 @@ namespace osl {
 
 #define BOARD_WIDTH 17
 #if BOARD_WIDTH==16 
-  /*        $BHWLL$N%$%s%G%C%/%9(B                                */
-  /* X, Y$B$b(B1-9$B$NHO0O$GI=$9(B */
-  /* X$B$O1&$+$i?t$($k!%(BY$B$O>e$+$i?t$($k(B */
-  /* $B$J$*;}$A6p$O(B0 */
+  /*        È×ÌÌ¤Î¥¤¥ó¥Ç¥Ã¥¯¥¹                                */
+  /* X, Y¤â1-9¤ÎÈÏ°Ï¤ÇÉ½¤¹ */
+  /* X¤Ï±¦¤«¤é¿ô¤¨¤ë¡¥Y¤Ï¾å¤«¤é¿ô¤¨¤ë */
+  /* ¤Ê¤ª»ý¤Á¶ð¤Ï0 */
 #if 0
   /* (0)   ......................... (0A)(0B)(0C)(0D)(0E)(0F) */
   /* (10)   ........................ (1A)(1B)(1C)(1D)(1E)(1F) */
@@ -36,7 +36,7 @@ namespace osl {
   
 #endif
 #if BOARD_WIDTH==17 
-  /*        $BHWLL$N%$%s%G%C%/%9(B                                   */
+  /*        È×ÌÌ¤Î¥¤¥ó¥Ç¥Ã¥¯¥¹                                   */
 
 #if 0
   /* (0)   ......................... (0A)(0B)(0C)(0D)(0E)(0F)(10)*/
@@ -57,8 +57,8 @@ namespace osl {
   /* (CB)(CA)(C9)(C8)(C7)(C6)(C5) C4 C3 C2 C1 C0 BF BE BD BC (BB) */
 #endif
   
-  /* X, Y$B$b(B1-9$B$NHO0O$GI=$9(B */
-  /* $B$J$*;}$A6p$O(B0 */
+  /* X, Y¤â1-9¤ÎÈÏ°Ï¤ÇÉ½¤¹ */
+  /* ¤Ê¤ª»ý¤Á¶ð¤Ï0 */
 #endif
 
   inline Position newPosition(const int x,const int y){
@@ -67,9 +67,11 @@ namespace osl {
   
 #if BOARD_WIDTH==16 
   inline int getX(const Position pos){
+    assert(pos != OFFBOARD);
     return (static_cast<int>(pos)&0xf);
   }
   inline int getY(const Position pos){
+    assert(pos != OFFBOARD);
     return (static_cast<int>(pos)>>4)-1;
   }
   
@@ -82,18 +84,13 @@ namespace osl {
 #else /* BOARD_WIDTH==16 */
 #if BOARD_WIDTH==17
   inline int getX(const Position pos){
-#if 0
-    int p1=(static_cast<int>(pos)&0x80);
-    int p2=p1|(p1>>4);
-    int pos1=static_cast<int>(pos)-p2;
-    return (pos1-(pos1>>4))&0xf;
-#else
+    assert(pos != OFFBOARD);
     int p1=static_cast<int>(pos);
     int p2=(p1&15)-(p1>>4);
     return (p2-(p2>>4))&15;
-#endif
   }
   inline int getY(const Position pos){
+    assert(pos != OFFBOARD);
     return ((static_cast<int>(pos)-(static_cast<int>(pos)>>4))>>4)-1;
   }
   inline int slowGetX(const Position pos){
@@ -104,9 +101,11 @@ namespace osl {
   }
 #else /* BOARD_WIDTH==17 */
   inline int getX(const Position pos){
+    assert(pos != OFFBOARD);
     return (static_cast<int>(pos)%BOARD_WIDTH);
   }
   inline int getY(const Position pos){
+    assert(pos != OFFBOARD);
     return (static_cast<int>(pos)/BOARD_WIDTH)-1;
   }
   inline int slowGetX(const Position pos){
@@ -138,8 +137,8 @@ namespace osl {
   }
 
   /** 
-   * $B8e<j$N>l9g$OHWLL$r0z$C$/$jJV$9(B
-   * $BB.EY$OL5;k$7$?<BAu(B 
+   * ¸å¼ê¤Î¾ì¹ç¤ÏÈ×ÌÌ¤ò°ú¤Ã¤¯¤êÊÖ¤¹
+   * Â®ÅÙ¤ÏÌµ»ë¤·¤¿¼ÂÁõ 
    */
   inline Position positionForBlack(const Position pos,const Player pl){
     if(pl==BLACK) return pos;
@@ -150,7 +149,7 @@ namespace osl {
   static inline Position onBoardMin(){return newPosition(1,1);}
   
   /**
-   * pos$B$,(BONBOARD_MIN$B$H(BONBOARD_MAX$B$N4V$K$"$k(B
+   * pos¤¬ONBOARD_MIN¤ÈONBOARD_MAX¤Î´Ö¤Ë¤¢¤ë
    */
   inline bool isOnBoardRegion(const Position pos){
     return static_cast<unsigned int>(pos-onBoardMin()) <=
@@ -255,7 +254,7 @@ namespace osl {
 
 
   /**
-   * $B$^$@;H$C$F$$$J$$(B
+   * ¤Þ¤À»È¤Ã¤Æ¤¤¤Ê¤¤
    */
   template<Player P>
   inline int yForBlack(int y);

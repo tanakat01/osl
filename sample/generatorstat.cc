@@ -26,13 +26,15 @@ using namespace osl::category;
 void usage(const char *prog)
 {
   using namespace std;
-  cerr << "Usage: " << prog << " [-l limit] [-f skip] csafiles"
+  cerr << "Usage: " << prog << " [-l limit] [-O order-limit] [-f skip] csafiles"
        << endl;
   exit(1);
 }
 
-/** print state if generated move has a greater limit than this */
+/** print state if generated move has a greater probability limit than this */
 int limit = 0;
+/** print state if generated move has a greater order than this */
+int orderLimit=0;
 /** skip first n moves */
 size_t firstSkip = 0;
 bool verbose = false;
@@ -40,82 +42,83 @@ bool verbose = false;
 stat::Average totalProbAverage, totalOrderAverage, totalGeneratedAverage;
 const size_t phWidth = 200, phLength=8;
 stat::Histogram totalProbHistogram(phWidth, phLength);
-const size_t ohWidth = 10, ohLength=8;
+const size_t ohWidth = 10, ohLength=10;
 stat::Histogram totalOrderHistogram(ohWidth, ohLength);
 stat::Histogram totalGeneratedHistogram(ohWidth, ohLength);
 
 void testFile(const char *fileName);
 
-struct CategoryRollBook : private ProbOfEachCategory::CallBack
+struct CategoryRollBook : private OrderOfMove::Output
 {
   struct Data
   {
-    /** カテゴリが付けた確率の平均，指手を作った時の順位の平均 */
-    stat::Average prob, order;
+    /** カテゴリが正解手に付けた確率 */
+    stat::Average prob;
+    /** その時の順位 */
+    stat::Average order;
+    /** 正解手よりも良い確率の手を作ってしまった数 */
+    int redherring;
+    Data() : redherring(0)
+    {
+    }
   };
 private:
   typedef std::map<std::string, Data> map_t;
   map_t book;
-  /** 一時データ本当は隠すべき */
-  MoveLogProb analysisTarget;
-  bool alreadyFound;
-  void found(const char *name, int prob)
+public:
+  /** 一時データ本当は別のクラスに分けるべき */
+  Move analysisTarget;
+  /** OrderOfMove::Output としての働き やはり別のクラスに分けるべき */
+  void generatorOfEachMove(const char *name, const MoveLogProb& move)
   {
-    if (! alreadyFound)
+    if (analysisTarget == move.getMove())
     {
-      if (analysisTarget.getLogProb() == prob)
-      {
-	alreadyFound = true;
-	book[name].prob.add(prob);
-      }
+      book[name].prob.add(move.getLogProb());
+      book[name].order.add(order);
+    }
+    else
+    {
+      book[name].redherring++;
     }
   }
 public:
-  void registerOrder(const char *name, int order)
-  {
-    book[name].order.add(order);
-  }
-  
   template <class MG>
-  void analyzeMove(const CategoryEnv& env, const MoveLogProb& move)
+  MoveLogProb analyzeMove(const CategoryEnv& env, Move target,
+			  int *order, int *generated)
   {
-    ProbOfEachCategory a(env, move.getMove(), this);
-    alreadyFound = false;
-    analysisTarget = move;
-    a.analyze(MG());
+    this->order = 0;
+    this->generated = 0;
+    analysisTarget = target;
+    OrderOfMove orderAnalyzer(env, target, *this);
+    const MoveLogProb result = orderAnalyzer.generate(StandardMoveGenerator());
+    *order = this->order;
+    *generated = this->generated;
+    return result;
   }
-  typedef std::multimap<int, std::pair<std::string, double>, std::greater<int> >
-    sorter_t;
+  typedef std::multimap<int, std::pair<std::string, const Data*>, 
+			std::greater<int> > sorter_t;
   void show(std::ostream& os, const sorter_t& sorter) const
   {
+    os << "\nname  hit  redherring  hit%  order  prob.\n";
     for (sorter_t::const_iterator p=sorter.begin(); p!=sorter.end(); ++p)
     {
-	os << boost::format("%22s  % 5.1f  % 8d\n") 
-	  % p->second.first 
-	  % p->second.second
-	  % p->first;
+      const int hit = p->first;
+      const int red = p->second.second->redherring;
+      const double ratio = 100.0*static_cast<double>(hit)/(hit+red);
+      os << boost::format("%22s  % 8d  % 8d  %5.1f  % 6.1f  % 6.1f\n") 
+	% p->second.first
+	% hit % red % ratio
+	% p->second.second->order.getAverage()
+	% p->second.second->prob.getAverage();
     }
   }
   void show(std::ostream& os) const
   {
     sorter_t sorter;
-    os << "\nname  order  match\n";
     for (map_t::const_iterator p=book.begin(); p!=book.end(); ++p)
     {
-      if (p->second.order.numElements())
-	sorter.insert(std::make_pair(p->second.order.numElements(),
-				     std::make_pair(p->first,
-						    p->second.order.getAverage())));
-    }
-    show(os, sorter);
-    sorter.clear();
-    os << "\nname  prob.  match\n";
-    for (map_t::const_iterator p=book.begin(); p!=book.end(); ++p)
-    {
-      if (p->second.prob.numElements())
-	sorter.insert(std::make_pair(p->second.prob.numElements(),
-				     std::make_pair(p->first,
-						    p->second.prob.getAverage())));
+      sorter.insert(std::make_pair(p->second.order.numElements(),
+				   std::make_pair(p->first, &p->second)));
     }
     show(os, sorter);
   }
@@ -131,13 +134,15 @@ int main(int argc, char **argv)
   extern int optind;
     
   char c;
-  while ((c = getopt(argc, argv, "l:f:svh")) != EOF)
+  while ((c = getopt(argc, argv, "l:f:O:svh")) != EOF)
   {
     switch(c)
     {
     case 'l':	limit = atoi(optarg);
       break;
     case 'f':	firstSkip = atoi(optarg);
+      break;
+    case 'O':	orderLimit = atoi(optarg);
       break;
     case 'v':	verbose = true;
       break;
@@ -206,9 +211,9 @@ void testFile(const char *filename)
     if (i >= firstSkip)
     {
       int order=0, generated = 0;
-      const char *category=0;
-      OrderOfMove orderAnalyzer(env, move, &order, &generated, category);
-      const MoveLogProb found = orderAnalyzer.generate(StandardMoveGenerator());
+      const MoveLogProb found = 
+	book.analyzeMove<StandardMoveGenerator>(env, move, &order, &generated);
+
       assert(found.validMove() 
 	     || (std::cerr << state << move << " " << found << " " << filename << "\n",0));
       orderHistogram.add(order);
@@ -217,10 +222,8 @@ void testFile(const char *filename)
       generatedAverage.add(generated);
       probHistogram.add(found.getLogProb());
       probAverage.add(found.getLogProb());
-      book.registerOrder(category, order);
-      book.analyzeMove<StandardMoveGenerator>(env, found);
-
-      if (limit && (found.getLogProb() > limit))
+      if ((limit && (found.getLogProb() > limit))
+	  || (orderLimit && (order > orderLimit)))
       {
 	printer.print(state);
 	std::cout << found << "\n";

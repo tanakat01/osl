@@ -68,7 +68,7 @@ OBJS = 	generateAddEffectMoves.o generateDropMoves.o generateAllMoves.o generate
 PPAIR_OBJS = probability.o table.o pairDifference.o
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
-	probOfEachCategory.o
+	probOfEachCategory.o mate.o
 STAT_OBJS = histogram.o
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
