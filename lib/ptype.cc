@@ -75,10 +75,20 @@ osl::PtypeTable::PtypeTable()
   std::cerr << "PtypeTable\n";
 #endif
   init();
+  
+  {
+    assert(&effect(newPtypeO(WHITE,ROOK),newOffset32(2,8))
+	   == &getEffect(newPtypeO(WHITE,ROOK),newOffset32(2,8)));
+    const Offset32 long_offset = newOffset32(-1,8);
+    EffectContent const_effect=getEffect(newPtypeO(BLACK,ROOK),long_offset);
+    assert(const_effect == 0);
+    EffectContent non_const_effect=effect(newPtypeO(BLACK,ROOK),long_offset);
+    assert(non_const_effect == 0);
 
-  const Offset32 long_offset = newOffset32(-1,8);
-  EffectContent effectContent=getEffect(newPtypeO(BLACK,ROOK),long_offset);
-  assert(effectContent == 0);
+    assert(getEffect(newPtypeO(BLACK,PPAWN),
+		     positionDiff(newPosition(7,1),newPosition(8,1)))
+	   == directEffectVal());
+  }
 }
 
 template<osl::Ptype T>

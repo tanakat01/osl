@@ -19,9 +19,9 @@ namespace osl{
     Offset offset=directionTable.getShortOffset(long_offset);
     if (dx == -1 && dy == 8 && dx0 == -2 && dy0 == 7 && ptype == ROOK)
     {
-        std::cerr << ptype << " " << dx << " " << dy << " "
-                  << dx0 << " " << dy0 << " " << offset << " "
-                  << long_offset << " " << effectContent << "\n";
+      std::cerr << ptype << " " << dx << " " << dy << " "
+		<< dx0 << " " << dy0 << " " << offset << " "
+		<< long_offset << " " << effectContent << "\n";
     }
     if (hasUnblockableEffect(effectContent)) {
       assert(offset!=OFFSET_ZERO);
@@ -148,13 +148,15 @@ namespace osl{
 #ifndef NDEBUG
     std::cerr << "Liberty8Table\n";
 #endif
-#if 0
-    /** 
-     * これらのテーブルは初期化されている必要があるが，init を呼んでもだめ
-     */
-    directionTable.init();
-    ptypeTable.init();
-#endif
+    {
+      const Offset32 long_offset = newOffset32(-1,8);
+      EffectContent const_effect=ptypeTable.getEffect(newPtypeO(BLACK,ROOK),long_offset);
+      assert(const_effect == 0);
+
+      assert(ptypeTable.getEffect(newPtypeO(BLACK,PPAWN),
+				  positionDiff(newPosition(7,1),newPosition(8,1)))
+	     == directEffectVal());
+    }
     for(int i=PTYPE_MAX;i>=PTYPE_PIECE_MIN;i--){
       Ptype ptype=static_cast<Ptype>(i);
       /** 
