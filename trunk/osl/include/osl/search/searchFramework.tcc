@@ -52,9 +52,10 @@ abort(Move best_move) const
   std::cerr << "limit " << curLimit << " " << record << "\n";
   if (record)
   {
-    std::cerr << "recorded best move " << record::csa::show(record->bestMove.getMove())
+    std::cerr << "recorded best move " 
+	      << record::csa::show(record->bestMove().getMove())
 	      << "\n";
-    record->moves.dump();
+    record->moves().dump();
   }
   return false;
 }
@@ -282,7 +283,7 @@ searchAllMoves(SimpleHashRecord *& record,
   if (! record)
     record = base_t::table->allocate(state.getHash(), curLimit);
   const SimpleHashRecord *parent = record_stack.lastRecord(1);
-  const SearchMove *best_move_in_table=0;
+  SearchMove best_move_in_table;
   // テーブルにある値を調べる
   if (record)
   {
@@ -315,11 +316,11 @@ searchAllMoves(SimpleHashRecord *& record,
       return max_val;
     assert(hit == NO_HIT);
     assert(max_val == base_t::minusInfty(P));
-    best_move_in_table = &(record->bestMove);
+    best_move_in_table = record->bestMove();
   }
 
   /** 詰将棋に渡す深さ root の下だけ大きめに．あまり深い時はoracle だけ */
-  int checkmateMax = 1;
+  int checkmate_limit = 1;
   best_move = SearchMove();	// invalidate
   if (curLimit < 100)
   {
@@ -335,15 +336,14 @@ searchAllMoves(SimpleHashRecord *& record,
   }
 
   // テーブルにある手を試す
-  if (best_move_in_table
-      && base_t::validTableMove(state, best_move_in_table->moveLogProb(), 
-				curLimit))
+  if (base_t::validTableMove(state, best_move_in_table.moveLogProb(), 
+			     curLimit))
   {
-    MoveLogProb ml=best_move_in_table->moveLogProb();
+    MoveLogProb ml=best_move_in_table.moveLogProb();
     assert(ml.getLogProb() >= Probabilities_t::tableMove);
     if (Policy::isBestMoveExtension)
       ml.setLogProbAtMost(Probabilities_t::reSearch);
-    SearchMove trying_move(ml, best_move_in_table->record);
+    SearchMove trying_move(ml, best_move_in_table.record);
     SearchMoveVector moves;
     moves.push_back(&trying_move);
     const bool try_next = examineMoves<P,Policy>
@@ -391,38 +391,36 @@ searchAllMoves(SimpleHashRecord *& record,
     if (record && record->threatmate.mayHaveCheckmate())
       --depth;
     if (record && (depth <= 1))
-      checkmateMax = checkmate::limitToCheckCount(3500);
+      checkmate_limit = checkmate::limitToCheckCount(3500);
     else if (record && (depth == 2))
-      checkmateMax = 1000;
+      checkmate_limit = 1000;
     else if (record && (depth == 3))
-      checkmateMax = 200;
+      checkmate_limit = 200;
     else if (((rootLimit - curLimit) <= 600) || (depth <= 5))
     {
       assert(static_cast<unsigned int>(curLimit) < 4096);
-      checkmateMax = checkmate::limitToCheckCount(curLimit);
+      checkmate_limit = checkmate::limitToCheckCount(curLimit);
     }
   }
   if (record)
   {
     // 詰将棋はある程度深さが増えたときだけ呼ぶ
-    checkmateMax -= record->checkmateNodes;
-    if (checkmateMax <= 0)
+    checkmate_limit = record->checkmateNodesLeft(checkmate_limit);
+    if (checkmate_limit <= 0)
       goto checkmate_done;
-    else
-      record->checkmateNodes += checkmateMax;
   }
   else
   {
-    checkmateMax /= 2;		// for safety against multiple calls
+    checkmate_limit /= 2;		// for safety against multiple calls
   }
   
   // 相手を詰ますことを考える 
   {
     Move checkmate_move=Move::PASS();
     unsigned short oracle_age_dummy = 0;
-    base_t::recorder.gotoCheckmateSearch(state, checkmateMax);
+    base_t::recorder.gotoCheckmateSearch(state, checkmate_limit);
     const bool win = checkmateSearcher.template isWinningState<P>
-      (checkmateMax, state, path, checkmate_move, 
+      (checkmate_limit, state, path, checkmate_move, 
        (record ? record->oracle_age : oracle_age_dummy), history.lastMove());
     base_t::recorder.backFromCheckmateSearch();
     if (win)
@@ -448,10 +446,10 @@ searchAllMoves(SimpleHashRecord *& record,
 
     state.changeTurn();
     PathEncoding threatmate_path(state.getTurn());
-    base_t::recorder.gotoCheckmateSearch(state, checkmateMax);
+    base_t::recorder.gotoCheckmateSearch(state, checkmate_limit);
     const bool threatmate
       = checkmateSearcher.template isWinningState<PlayerTraits<P>::opponent>
-      (checkmateMax, state, threatmate_path, threatmate_move, oracle_age_dummy);
+      (checkmate_limit, state, threatmate_path, threatmate_move, oracle_age_dummy);
     base_t::recorder.backFromCheckmateSearch();
     state.changeTurn();
     if (threatmate)
@@ -473,9 +471,9 @@ checkmate_done:
   if (record)
   {
     SearchMoveVector moves;
-    assert(record->moves.isValidAll());
-    for (SearchMoveSet::const_iterator p=record->moves.begin(); 
-	 p!=record->moves.end(); ++p)
+    assert(record->moves().isValidAll());
+    for (SearchMoveSet::const_iterator p=record->moves().begin(); 
+	 p!=record->moves().end(); ++p)
     {
       if (p->getLogProb() <= curLimit)
 	moves.push_back(&*p);
@@ -497,21 +495,19 @@ checkmate_done:
   // カテゴリを順に試す
   {
     const category::CategoryEnv env(&state, curLimit, &history);
-    bool cutOccured;
+    bool cut_occurred;
     if (record) 
     {
-      if (record->limitOfMoves + reSearchLimitMargin < curLimit)
-	record->usedCategories.clear();
-      cutOccured = CategoryListUtil::forEachCategory
+      category::CategoryFlags& category_cache = 
+	record->prepareGenerate(curLimit, reSearchLimitMargin);
+      cut_occurred = CategoryListUtil::forEachCategory
 	(MoveGenerator(), env,
 	 framework::CategoryHelper<P,Policy,true>
-	 (policy, &best_move, &max_val, &record->moves),
-	 record->usedCategories);
-      record->limitOfMoves = curLimit;
+	 (policy, &best_move, &max_val, &record->moves()), category_cache);
     }
     else
     {
-      cutOccured = CategoryListUtil::forEachCategory
+      cut_occurred = CategoryListUtil::forEachCategory
 	(MoveGenerator(), env,
 	 framework::CategoryHelper<P,Policy,false>
 	 (policy, &best_move, &max_val));
@@ -519,8 +515,8 @@ checkmate_done:
       
     if (! best_move.validMove())
     {
-      assert(! cutOccured);
-      // cutOccured でも以下の場合はここに来る
+      assert(! cut_occurred);
+      // cut_occurred でも以下の場合はここに来る
       // (1) 王手がかかっていて，
       // (2) よそで作った kingEscapeMoves が存在
       // (3) reSearchLimitMargin 以内で今回作ったものが無駄になった

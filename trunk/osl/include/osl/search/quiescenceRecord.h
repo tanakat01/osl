@@ -135,6 +135,8 @@ namespace osl
       const Move bestMove() const { return best_move; }
       const vector<Move>& moves() const { return move_cache; }
       QuiescenceFlags cacheFlags() const { return flags; }
+
+      void dump() const;
     };
     
   } // namespace search

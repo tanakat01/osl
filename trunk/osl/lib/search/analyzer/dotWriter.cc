@@ -40,33 +40,33 @@ showNode(Player turn, const SimpleHashRecord *record,
   written->insert(record);
   assert(record);
   std::stringstream range;
-  int lowerLimit = record->lowerLimit;
-  int lowerBound = record->lowerBound;
-  int upperLimit = record->upperLimit;
-  int upperBound = record->upperBound;
+  int lower_limit = record->lowerLimit();
+  int lower_bound = record->lowerBound();
+  int upper_limit = record->upperLimit();
+  int upper_bound = record->upperBound();
   if (! black_turn)
   {
-    std::swap(lowerLimit, upperLimit);
-    std::swap(lowerBound, upperBound);
+    std::swap(lower_limit, upper_limit);
+    std::swap(lower_bound, upper_bound);
   }
   int bound = 0;
-  if (lowerLimit >= 0) 
+  if (lower_limit >= 0) 
   {
     ++bound;
 #ifndef BOOST_FORMAT_BUG
-    range << (boost::format("%d(%d)") % lowerBound % lowerLimit);
+    range << (boost::format("%d(%d)") % lower_bound % lower_limit);
 #else
-    range << lowerBound << "(" << lowerLimit << ")";
+    range << lower_bound << "(" << lower_limit << ")";
 #endif
   }
   range << '<'; 
-  if (upperLimit >= 0) 
+  if (upper_limit >= 0) 
   {
     ++bound;
 #ifndef BOOST_FORMAT_BUG
-    range << (boost::format("%d(%d)") % upperBound % upperLimit);
+    range << (boost::format("%d(%d)") % upper_bound % upper_limit);
 #else
-    range << upperBound << "(" << upperLimit << ")";
+    range << upper_bound << "(" << upper_limit << ")";
 #endif
   }
   const char *color = 0;
@@ -82,7 +82,7 @@ showNode(Player turn, const SimpleHashRecord *record,
     color = (bound == 2) ? "red" : "black";
   }
   std::stringstream bestMove;
-  csaShow(bestMove, record->bestMove.getMove());
+  csaShow(bestMove, record->bestMove().getMove());
 #ifndef BOOST_FORMAT_BUG
   os << (boost::format("N%x [label=\"l=%d\\n%s\\n%s\",color=%s,shape=box]\n")
 	 % record % limit % range.str() % bestMove.str()

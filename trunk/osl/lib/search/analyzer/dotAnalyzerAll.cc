@@ -36,8 +36,8 @@ visit(const HashKey& key, int limit,
   if (from) 
     writer->showArc(from, record, move, false);
 
-  const SearchMoveSet& moves = record->moves;
-  const MoveLogProb& bestMove = record->bestMove.moveLogProb();
+  const SearchMoveSet& moves = record->moves();
+  const MoveLogProb& bestMove = record->bestMove().moveLogProb();
   if (! moves.empty())
   {
     writer->showNode(key.turn(), record, limit, 
