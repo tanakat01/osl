@@ -3,6 +3,19 @@
 #include <osl/ptype.h>
 #include <osl/state.h>
 namespace osl{
+  template<Player P>
+  static inline bool betterThan(int v1,int v2);
+
+  template<>
+  static inline bool betterThan<BLACK>(int v1,int v2){
+    return v1>v2;
+  }
+
+  template<>
+  static inline bool betterThan<WHITE>(int v1,int v2){
+    return v1<v2;
+  }
+		     
   template<Ptype T>
   struct PtypeEvalTraits;
   
