@@ -69,8 +69,13 @@ namespace osl
       unsigned int proofByOracle, unknownByOracle;
       unsigned int proofBySearch, unknownBySearch, disproofBySearch;
     public:
-      explicit DualCheckmateSearcher(size_t totalNodeCount=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, 
-				     bool verboseDestructor=true);
+      /**
+       * @param total_node_count このinstance経由で読む最大のノード数.
+       * isWinningState などで適切な node_limit を与えていれば通常は
+       * 非常に大きな値で良い.
+       */
+      explicit DualCheckmateSearcher(size_t total_node_count=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, 
+				     bool verbose_destructor=true);
       ~DualCheckmateSearcher();
 
     private:
@@ -137,6 +142,7 @@ namespace osl
       }
       /**
        * @return 相手玉が詰み
+       * @param oracle_age 入力:既に試したoracleの数，出力:returnまでに試したoracleの数. (oracleは順にならんでいるので増えたものだけ試す)
        */
       template <Player P>
       bool isWinningState(int node_limit, State& state, const PathEncoding& path,
@@ -191,6 +197,7 @@ namespace osl
        * @return 自玉が詰み
        * 条件: 自玉に王手がかかっていること
        * @param P 手番 
+       * @param oracle_age 入力:既に試したoracleの数，出力:returnまでに試したoracleの数. (oracleは順にならんでいるので増えたものだけ試す)
        */
       template <Player P>
       bool isLosingState(int node_limit, State& state, const PathEncoding& path,
