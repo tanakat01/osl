@@ -296,7 +296,7 @@ selectBestDefenseMove(const PathEncoding& path,
 						PathEncoding(path, p->move));
       }
 #endif      
-      if (distance > p->record->distance)
+      if (targetUpwards && (distance > p->record->distance))
 	distance = p->record->distance;
 
       const ProofDisProof& childProofDisProof = p->record->proofDisProof;
