@@ -31,6 +31,19 @@ isVerbose() const
   return verbose;
 }
 
+void osl::ntesuki::PdNtesukiTable::
+loopSetPath(PathEncoding const& path, int passLeft)
+{
+  loopPathSet[passLeft].insert(path);
+}
+
+bool osl::ntesuki::PdNtesukiTable::
+loopFindPath(PathEncoding const& path, int passLeft) const
+{
+  PathSet::const_iterator phit = loopPathSet[passLeft].find(path);
+  return (phit != loopPathSet[passLeft].end());
+}
+
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

@@ -1,13 +1,15 @@
 #ifndef _PD_NTESUKI_TABLE_H
 #define _PD_NTESUKI_TABLE_H
 #include "osl/generalSimpleHashTable.h"
+#include "osl/ntesuki/pdNtesukiRecord.h"
+#include "osl/carray.h"
+#include "osl/stl/hash_set.h"
+#include "osl/pathEncoding.h"
 
 namespace osl
 {
   namespace ntesuki
   {
-    struct PdNtesukiRecord;
-
     class PdNtesukiTable : private GeneralSimpleHashTable<PdNtesukiRecord>
     {
     private:
@@ -15,6 +17,20 @@ namespace osl
       
     public:
       typedef PdNtesukiRecord record_t;
+
+      struct HashPathEncoding
+      {
+	long long operator()(PathEncoding const& pe) const
+	{
+	  return pe.getPath();
+	}
+      };
+      typedef hash_set<PathEncoding, HashPathEncoding> PathSet;
+      /**
+       * Loop になったときの PATH をしまっておくための Set
+       */
+      CArray<PathSet, record_t::SIZE> loopPathSet;
+
       /**
        * @param capacity 表に保持する最大局面
        */
@@ -35,6 +51,9 @@ namespace osl
       using GeneralSimpleHashTable <PdNtesukiRecord>::size;
       using GeneralSimpleHashTable <PdNtesukiRecord>::capacity;
       bool isVerbose() const;
+
+      void loopSetPath(PathEncoding const& path, int passLeft);
+      bool loopFindPath(PathEncoding const& path, int passLeft) const;
     };
   }
 }

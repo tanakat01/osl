@@ -17,7 +17,7 @@ public:
   {
     PdNtesukiRecord nr;
 
-    for (unsigned int i = 0; i < PdNtesukiRecord::SIZE; ++i)
+    for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
     {
       CPPUNIT_ASSERT_EQUAL(makeProofDisproof(1, 1), nr[i]);
     }
