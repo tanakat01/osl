@@ -41,9 +41,15 @@ CXXFLAGS = -DOSL_HOME=\"`pwd`/..\" $(CXXOPTFLAGS) $(OTHERFLAGS) $(PROF) $(INCLUD
 
 all : phony-mkdir libosl.a
 
-OBJS = 	perfmon.o \
+OBJS = 	\
 	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
-	addEffectTable.o doUndoMoveLock.o \
+	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
+	$(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
+	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
+	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS)) \
+	$(patsubst %.o,stat/%.o,$(STAT_OBJS)) \
+	effect_action/showEffect.o \
+	addEffectTable.o doUndoMoveLock.o perfmon.o \
 	ptype.o position.o player.o board.o bitXmask.o piece.o \
 	move.o direction.o  positionCompressor.o pieceMask.o \
 	effectPass.o numBitmapEffect.o kanjiPrint.o moveSorter.o \
@@ -60,13 +66,7 @@ OBJS = 	perfmon.o \
 	pieceVector.o ptypeOPositionVector.o \
 	boardBitMask.o effectUtil.o \
 	signatureEffect.o \
-	liberty8.o liberty8Table.o\
-	effect_action/showEffect.o \
-	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
-	$(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
-	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
-	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS)) \
-	$(patsubst %.o,stat/%.o,$(STAT_OBJS))
+	liberty8.o liberty8Table.o
 
 MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \
 	pieceOnBoard.o capture.o addEffectWithoutEffect.o
@@ -89,21 +89,28 @@ STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \
 	twoDimensionalStatistics.o histogram.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
+DEPS = $(patsubst %.cc,.deps/%.d,$(SRCS))
 
--include $(patsubst %.cc,.deps/%.d,$(SRCS))
+-include $(DEPS)
 
 phony-mkdir:
 	-mkdir effect_action move_generator search checkmate category stat record > /dev/null 2>&1 
 
 
 libosl.a : $(OBJS)
-	-rm $@
-	$(ARC) $@ $(OBJS)
+	-mkdir .objs
+	(cd .objs; for o in $(OBJS); do \
+	  target=`echo $$o|sed -e 's/\//-/'`; \
+	  if [ ! -f $$target ]; then \
+	    ln -s ../$$o $$target; \
+	  fi; \
+	done)
+	$(ARC) $@ .objs/*.o
 	-$(RANLIB) $@
 
 clean: 
-	-rm -f core *.o $(OBJS) $(PROGNAME) nohup.out
-	-rm -rf .deps
+	-rm -f libosl.a $(OBJS)
+	-rm -rf .deps .objs
 distclean: clean 
 	rm -f *~
 
