@@ -46,7 +46,7 @@ namespace osl
     }
   };
   /**
-   * 局面全体の利きデータ
+   * 局面全体の利きデータ.
    */
   template<class State>
   class NumSimpleEffectTable
@@ -98,7 +98,13 @@ namespace osl
     {
       return effects[pos.index()];
     }
-    void xorBlockAt(const State& state,Position pos,PtypeO ptypeo);
+    /**
+     * posに駒を設置/削除して長い利きをブロック/延長する際の利きデータの更新.
+     * xorなのでposに元々駒があって，取り除く時にも呼び出せる．
+     * @param state - 局面の状態 posに駒を置く前でも後でもよい
+     * @param pos - 変化する位置
+     */
+    void xorBlockAt(const State& state,Position pos);
     friend bool operator== <>(const NumSimpleEffectTable& et1,const NumSimpleEffectTable& et2);
   };
 
@@ -564,9 +570,9 @@ namespace osl
       // 自分自身がブロックしていたpromoteの延長
       // あるいは自分自身のブロック
       s.setBoard(to,newPiece);
-      s.effects.xorBlockAt(s,to,newPtypeO);
+      s.effects.xorBlockAt(s,to);
       s.setBoard(from,Piece::EMPTY());
-      s.effects.xorBlockAt(s,from,oldPtypeO);
+      s.effects.xorBlockAt(s,from);
       // 
       s.effects.xorEffect(s,newPtypeO,to,num);
     }
@@ -577,9 +583,9 @@ namespace osl
       s.setPieceOf(num,oldPiece);
       s.effects.xorEffect(s,newPtypeO,to,num);
       s.setBoard(from,oldPiece);
-      s.effects.xorBlockAt(s,from,oldPtypeO);
+      s.effects.xorBlockAt(s,from);
       s.setBoard(to,Piece::EMPTY());
-      s.effects.xorBlockAt(s,to,newPtypeO);
+      s.effects.xorBlockAt(s,to);
       // 
       s.effects.xorEffect(s,oldPtypeO,from,num);
     }
@@ -644,7 +650,7 @@ namespace osl
       s.setPieceOf(num,newPiece);
       s.effects.xorEffect(s,ptypeO,to,num);
       s.setBoard(to,newPiece);
-      s.effects.xorBlockAt(s,to,ptypeO);
+      s.effects.xorBlockAt(s,to);
       s.standMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
       s.getOnBoardMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
     }
@@ -657,7 +663,7 @@ namespace osl
       s.getOnBoardMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
       s.setBoard(to,Piece::EMPTY());
       s.effects.xorEffect(s,ptypeO,to,num);
-      s.effects.xorBlockAt(s,to,ptypeO);
+      s.effects.xorBlockAt(s,to);
       s.setPieceOf(num,oldPiece);
     }
   };
@@ -723,10 +729,10 @@ namespace osl
       s.effects.xorEffect(s,capturePtypeO,to,num1);
       s.effects.xorEffect(s,oldPtypeO,from,num0);
       s.setBoard(to,newPiece);
-      s.effects.xorBlockAt(s,to,capturePtypeO);
-      s.effects.xorBlockAt(s,to,newPtypeO);
+      s.effects.xorBlockAt(s,to);
+      s.effects.xorBlockAt(s,to);
       s.setBoard(from,Piece::EMPTY());
-      s.effects.xorBlockAt(s,from,oldPtypeO);
+      s.effects.xorBlockAt(s,from);
       s.effects.xorEffect(s,newPtypeO,to,num0);
     }
     static
@@ -742,10 +748,10 @@ namespace osl
       s.effects.xorEffect(s,newPtypeO,to,num0);
       s.effects.xorEffect(s,capturePtypeO,to,num1);
       s.setBoard(from,oldPiece);
-      s.effects.xorBlockAt(s,from,oldPtypeO);
+      s.effects.xorBlockAt(s,from);
       s.setBoard(to,target);
-      s.effects.xorBlockAt(s,to,newPtypeO);
-      s.effects.xorBlockAt(s,to,capturePtypeO);
+      s.effects.xorBlockAt(s,to);
+      s.effects.xorBlockAt(s,to);
       s.effects.xorEffect(s,oldPtypeO,from,num0);
     }
     

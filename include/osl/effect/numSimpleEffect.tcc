@@ -7,10 +7,15 @@
 #include "osl/record/csa.h"
 #include <iostream>
 
+/**
+ * posに駒を設置/削除して長い利きをブロック/延長する際の利きデータの更新.
+ * xorなのでposに元々駒があって，取り除く時にも呼び出せる．
+ * @param state - 局面の状態 posに駒を置く前でも後でもよい
+ * @param pos - 変化する位置
+ */
 template<class State>
 void osl::effect::
-NumSimpleEffectTable<State>::xorBlockAt(const State& state,Position pos,
-					PtypeO /*ptypeo*/)
+NumSimpleEffectTable<State>::xorBlockAt(const State& state,Position pos)
 {
   mask_t mask1 =((effects[pos.index()].getMask(1))
 		 & NumSimpleEffectUtil::longEffectMask());
@@ -20,8 +25,7 @@ NumSimpleEffectTable<State>::xorBlockAt(const State& state,Position pos,
     //	Player pl1=p1.owner();
     assert(p1.ptype()!=PPAWN);
     Position pos1=p1.position();
-    Direction dir0=Board_Table.getLongDirection<BLACK>(Offset32(pos,pos1));
-    Offset offset0=Board_Table.getOffsetForBlack(dir0);
+    Offset offset0=Board_Table.getShortOffset(Offset32(pos,pos1));
     assert(! offset0.zero());
     mask_t mask4Long=NumSimpleEffectUtil::makeLongMask(num);
     Position pos2=pos+offset0;
