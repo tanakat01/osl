@@ -34,14 +34,15 @@ namespace osl
       QSearch *searcher;
       int alpha, beta, depth;
       eval_t ev;
-      QSearchNextMove(int& r, QSearch *s, int a, int b, int d, eval_t e)
-	: result(r), searcher(s), alpha(a), beta(b), depth(d), ev(e)
+      Move last_move;
+      QSearchNextMove(int& r, QSearch *s, int a, int b, int d, eval_t e, Move l)
+	: result(r), searcher(s), alpha(a), beta(b), depth(d), ev(e), last_move(l)
       {
       }
-      void operator()(Position last_to)
+      void operator()(Position)
       {
 	result = (*searcher).template search<PlayerTraits<P>::opponent>
-	  (beta, alpha, depth-1, ev, last_to);
+	  (beta, alpha, depth-1, ev, last_move);
       }
     };
     template <class QSearch,Player P>
@@ -52,14 +53,15 @@ namespace osl
       QSearch *searcher;
       int alpha, beta;
       eval_t ev;
-      QSearchNextTakeBack(int& r, QSearch *s, int a, int b, eval_t e)
-	: result(r), searcher(s), alpha(a), beta(b), ev(e)
+      Move last_move;
+      QSearchNextTakeBack(int& r, QSearch *s, int a, int b, eval_t e, Move l)
+	: result(r), searcher(s), alpha(a), beta(b), ev(e), last_move(l)
       {
       }
-      void operator()(Position last_to)
+      void operator()(Position)
       {
 	result = (*searcher).template takeBackValue<PlayerTraits<P>::opponent>
-	  (beta, alpha, ev, last_to);
+	  (beta, alpha, ev, last_move);
       }
     };
 
@@ -248,7 +250,7 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
 #endif
     int result;
     QSearchNextMove<QuiescenceSearch,P> 
-      helper(result, this, alpha, beta, depth, newEv);
+      helper(result, this, alpha, beta, depth, newEv, move);
     ApplyMoveWithPath<P>::doUndoMove(state, path, move, helper);
     if (EvalTraits<P>::betterThan(result, cur_val))
     {
@@ -300,13 +302,18 @@ inline
 int osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 staticValue(eval_t ev, int alpha)
 {
+#if 0
+  const int cur_val = ev.getVal();
+  return cur_val;
+#else
   return staticValueWithThreat<P>(ev, alpha);
+#endif
 }
 
 template <class State, class EvalT, class Checkmate>
 template <osl::Player P>
 int osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
-search(int alpha, int beta, int depth, eval_t ev, Position last_to)
+search(int alpha, int beta, int depth, eval_t ev, Move last_move)
 {
   ++node_count;
   assert((alpha % 2) ==0);
@@ -322,7 +329,7 @@ search(int alpha, int beta, int depth, eval_t ev, Position last_to)
   if (! isKingInCheck)
   {
     if (depth <= 0)
-      return takeBackValue<P>(alpha, beta, ev, last_to);
+      return takeBackValue<P>(alpha, beta, ev, last_move);
     // 王手でなければパスを認めるので最初に静的評価値を求める
     cur_val = staticValue<P>(ev, alpha); // ちょっとalpha に色をつける?
     if (EvalTraits<P>::notLessThan(cur_val, beta))
@@ -339,10 +346,10 @@ search(int alpha, int beta, int depth, eval_t ev, Position last_to)
   int result;
   if (record)
     result = searchMain<P,true>(record, isKingInCheck, cur_val,
-				alpha, beta, depth, ev, last_to);
+				alpha, beta, depth, ev, last_move);
   else
     result = searchMain<P,false>(0, isKingInCheck, cur_val,
-				 alpha, beta, depth, ev, last_to);
+				 alpha, beta, depth, ev, last_move);
 #ifdef QSEARCH_DEBUG
   QSearchLog::node(depth, cur_val, alpha, beta, result);
 #endif
@@ -369,41 +376,44 @@ template <class State, class EvalT, class Checkmate>
 template <osl::Player P, bool has_record>
 int osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 searchMain(QuiescenceRecord *record, bool isKingInCheck, int cur_val,
-	   int alpha, int beta, int depth, eval_t ev, Position last_to)
+	   int alpha, int beta, int depth, eval_t ev, Move last_move)
 {
 #ifndef NDEBUG
   static stat::Ratio ratio("QSearch: cut");
 #endif
   assert(isKingInCheck || (depth > 0));
   assert((! has_record) || record);
+
+  const Position last_to = getTo(last_move);
+
   if (has_record)
   {
-    if (record->lowerDepth >= depth)
+    if (record->lower_depth >= depth)
     {
-      if (EvalTraits<P>::notLessThan(record->lowerBound, alpha))
+      if (EvalTraits<P>::notLessThan(record->lower_bound, alpha))
       {
-	alpha  = record->lowerBound;
-	cur_val = record->lowerBound;
-	if (EvalTraits<P>::notLessThan(record->lowerBound, beta))
+	alpha  = record->lower_bound;
+	cur_val = record->lower_bound;
+	if (EvalTraits<P>::notLessThan(record->lower_bound, beta))
 	{
 #ifndef NDEBUG
 	  ratio.add(true);
 #endif
-	  return record->lowerBound;
+	  return record->lower_bound;
 	}
       }
     }
-    if (record->upperDepth >= depth)
+    if (record->upper_depth >= depth)
     {
-      if (EvalTraits<P>::notLessThan(beta, record->upperBound))
+      if (EvalTraits<P>::notLessThan(beta, record->upper_bound))
       {
-	beta = record->upperBound;
-	if (EvalTraits<P>::notLessThan(alpha, record->upperBound))
+	beta = record->upper_bound;
+	if (EvalTraits<P>::notLessThan(alpha, record->upper_bound))
 	{
 #ifndef NDEBUG
 	  ratio.add(true);
 #endif
-	  return record->upperBound;
+	  return record->upper_bound;
 	}
       }
     }
@@ -518,20 +528,20 @@ searchMain(QuiescenceRecord *record, bool isKingInCheck, int cur_val,
 #ifndef DONT_USE_CHECKMATE
   // しょうがないので詰将棋 (シミュレーションのみ) を呼ぶ
   {
-    Move checkMateMove=MOVE_INVALID;
-    const std::pair<bool,bool> win_found_pair
-      = checkmateSearcher->template isWinningStateByOracle<P>
-      (state, path, checkMateMove);
-    if (win_found_pair.first)
+    Move check_mate_move=MOVE_INVALID;
+    const bool win_found 
+      = checkmateSearcher->template isWinningStateByOracleLastMove<P>
+      (state, path, check_mate_move, last_move);
+    if (win_found)
     {
       const int result = base_t::winValue(P);
-      assert(checkMateMove);
-      assert(isValid(checkMateMove));
+      assert(check_mate_move);
+      assert(isValid(check_mate_move));
       if (! has_record)
 	record = qallocate(table, state, 0);
       if (has_record || record)
 	record->setLowerBound(SearchTable::CheckMateSpecialDepth, 
-			      result, checkMateMove);
+			      result, check_mate_move);
       return result;
     }
   }
@@ -560,7 +570,7 @@ examineTakeBack(const MoveVector& moves,
 
     int result;
     QSearchNextTakeBack<QuiescenceSearch,P> 
-      helper(result, this, alpha, beta, newEv);
+      helper(result, this, alpha, beta, newEv, *p);
     ApplyMoveWithPath<P>::doUndoMove(state, path, *p, helper);
     if (EvalTraits<P>::notLessThan(result, cur_val))
     {
@@ -593,7 +603,7 @@ examineTakeBack2(const MoveVector& moves,
 
     int result;
     QSearchNextTakeBack<QuiescenceSearch,P> 
-      helper(result, this, threat2, beta, newEv);
+      helper(result, this, threat2, beta, newEv, *p);
     ApplyMoveWithPath<P>::doUndoMove(state, path, *p, helper);
     if (EvalTraits<P>::betterThan(result, best_value))
     {
@@ -622,13 +632,14 @@ examineTakeBack2(const MoveVector& moves,
 template <class State, class EvalT, class Checkmate>
 template <osl::Player P>
 int osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
-takeBackValue(int alpha, int beta, eval_t ev, Position last_to)
+takeBackValue(int alpha, int beta, eval_t ev, Move last_move)
 {
   ++node_count;
   assert(EvalTraits<P>::notLessThan(beta, alpha));
   if (EffectUtil::isKingInCheck(alt(P), state))
     return base_t::winValue(P);
 
+  const Position last_to = getTo(last_move);
   MoveVector moves;
   const Piece last_move_piece = state.getPieceOnBoard(last_to);
   int cur_val;
@@ -658,15 +669,15 @@ takeBackValue(int alpha, int beta, eval_t ev, Position last_to)
     return cur_val;
 
   // cut しなかった
-#if 0
 #ifndef DONT_USE_CHECKMATE
+#if 0
   // しょうがないので詰将棋 (シミュレーションのみ) を呼ぶ
   {
-    Move checkMateMove=MOVE_INVALID;
-    const std::pair<bool,bool> win_found_pair
-      = checkmateSearcher->template isWinningStateByOracle<P>
-      (state, path, checkMateMove);
-    if (win_found_pair.first)
+    Move check_mate_move=MOVE_INVALID;
+    const bool win_found
+      = checkmateSearcher->template isWinningStateByOracleLastMove<P>
+      (state, path, check_mate_move, last_move);
+    if (win_found)
       return base_t::winValue(P);
   }
 #endif

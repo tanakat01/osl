@@ -56,17 +56,17 @@ namespace osl
      */
     struct QuiescenceRecord
     {
-      int upperDepth, lowerDepth;
-      int upperBound, lowerBound;
+      int upper_depth, lower_depth;
+      int upper_bound, lower_bound;
       vector<Move> moves;
       QuiescenceFlags flags;
       Move bestMove;
       /**
-       * 使えない深さ
+       * 使えない深さ.
        * CAVEAT: -1 だと王手延長で depth が-1になった時にはまる
        */
       enum { InitialDepth = -128, };
-      QuiescenceRecord () : upperDepth(InitialDepth), lowerDepth(InitialDepth),
+      QuiescenceRecord () : upper_depth(InitialDepth), lower_depth(InitialDepth),
 			    bestMove(MOVE_INVALID)
       {
       }
@@ -74,24 +74,24 @@ namespace osl
       {
 	moves.clear();
 	flags.clear();
-	upperDepth = InitialDepth;
-	lowerDepth = InitialDepth;
+	upper_depth = InitialDepth;
+	lower_depth = InitialDepth;
       }
       void setLowerBound(int depth, int bound, Move bestMove)
       {
-	if (depth >= lowerDepth)
+	if (depth >= lower_depth)
 	{
-	  lowerDepth = depth;
-	  lowerBound = bound;
+	  lower_depth = depth;
+	  lower_bound = bound;
 	  this->bestMove = bestMove;
 	}
       }
       void setUpperBound(int depth, int bound)
       {
-	if (depth >= upperDepth)
+	if (depth >= upper_depth)
 	{
-	  upperDepth = depth;
-	  upperBound = bound;
+	  upper_depth = depth;
+	  upper_bound = bound;
 	}
       }
     };

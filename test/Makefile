@@ -20,7 +20,7 @@ else
 # gcc
 ifdef DEBUG
 CXXOPTFLAGS ?=  -O0
-PROF = -pipe -Wall $(CPUOPTION) $(CXXOPTFLAGS) -g -DDEBUG 
+PROF = -pipe -Wall $(CPUOPTION) $(CXXOPTFLAGS) $(DEBUGFLAGS) -DDEBUG 
 else
 CXXOPTFLAGS =  -O2 
 PROF = -pipe -Wall $(CPUOPTION) $(CXXOPTFLAGS) -fomit-frame-pointer -finline-limit=2000 -DNDEBUG
@@ -69,6 +69,7 @@ SEARCH_OBJS = mtdfTest.o problems.o simpleHashRecord.t.o \
 	analyzer/dotAnalyzer.t.o analyzer/dotAnalyzerProof.t.o 
 CHECKMATE_OBJS = dualCheckMateSearcherTest.o proofDisProofTest.o \
 	checkHashRecordTest.o oracleProverTest.o oracleDisproverTest.o \
+	oracleProverLastMove.t.o \
 	arrayCheckHashTableTest.o checkMoveGenerator.t.o \
 	dominanceTable.t.o sameBoardList.t.o pawnCheckmateMoves.t.o \
 	checkmateSearcherTest.o checkmateSearcherArrayTable.t.o \

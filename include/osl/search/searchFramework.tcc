@@ -329,7 +329,7 @@ try_checkmate:
     Move checkMateMove=MOVE_INVALID;
     base_t::recorder.gotoCheckMateSearch(state, checkMateMax);
     const bool win = checkmateSearcher.template isWinningState<P>
-      (checkMateMax, state, path, checkMateMove);
+      (checkMateMax, state, path, checkMateMove, history.lastMove());
     base_t::recorder.backFromCheckMateSearch();
     if (win)
     {
@@ -434,7 +434,7 @@ move_generation_failure:
   typedef QuiescenceSearch<typename State::hash_state_t,eval_t,checkmate_t> qsearcher_t;
   qsearcher_t qs(path, state, *base_t::table, &checkmateSearcher);
   maxVal = qs.template search<P>
-    (policy.window(), state.getEval(), getTo(history.lastMove()));
+    (policy.window(), state.getEval(), history.lastMove());
 #endif
 #if 0
   if (base_t::isWinValue(alt(P),maxVal))

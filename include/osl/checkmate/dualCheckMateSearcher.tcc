@@ -10,12 +10,8 @@
 template <class State,class Table,class HEstimator,class CostEstimator>
 osl::checkmate::DualCheckMateSearcher<State,Table,HEstimator,CostEstimator>::
 DualCheckMateSearcher(size_t totalNodeCount, bool verboseDestructor)
-  : tableBlack(BLACK), tableWhite(WHITE),
-    checkmateBlack(BLACK, tableBlack,totalNodeCount,verboseDestructor), 
-    checkmateWhite(WHITE, tableWhite,totalNodeCount,verboseDestructor),
-    proverBlack(tableBlack), proverWhite(tableWhite),
-    blackOracles(BLACK), blackOraclesAfterAttack(BLACK),
-    whiteOracles(WHITE), whiteOraclesAfterAttack(WHITE),
+  : black(BLACK, totalNodeCount, verboseDestructor), 
+    white(WHITE, totalNodeCount, verboseDestructor),
     proofByOracle(0), unknownByOracle(0),
     proofBySearch(0), unknownBySearch(0), disProofBySearch(0)
 {
@@ -24,40 +20,40 @@ template <class State,class Table,class HEstimator,class CostEstimator>
 osl::checkmate::DualCheckMateSearcher<State,Table,HEstimator,CostEstimator>::
 ~DualCheckMateSearcher()
 {
-  if (checkmateBlack.verbose() && (blackOracles.size() > 1))
+  if (get(BLACK).searcher.verbose() && (get(BLACK).oracles.size() > 1))
   {
     std::cerr << "oracle p " << std::setw(5) << proofByOracle 
 	      << " u " << std::setw(5) << unknownByOracle << "\n";
     std::cerr << "search p " << std::setw(5) << proofBySearch
 	      << " u " << std::setw(5) << unknownBySearch 
 	      << " d " << std::setw(5) << disProofBySearch << "\n";
-    std::cerr << "oracles " << blackOracles.size() << " "
-	      << blackOraclesAfterAttack.size() << " "
-	      << whiteOracles.size() << " "
-	      << whiteOraclesAfterAttack.size() << "\n";
+    std::cerr << "oracles " << get(BLACK).oracles.size() << " "
+	      << get(BLACK).oracles_after_attack.size() << " "
+	      << get(WHITE).oracles.size() << " "
+	      << get(WHITE).oracles_after_attack.size() << "\n";
   }
 }
 
 template <class State,class Table,class HEstimator,class CostEstimator>
 bool osl::checkmate::DualCheckMateSearcher<State,Table,HEstimator,CostEstimator>::
 isWinningStateSlow(int nodeLimit, State& state, const PathEncoding& path,
-		   Move& bestMove)
+		   Move& bestMove, Move last_move)
 {
   if (state.getTurn() == BLACK)
-    return isWinningState<BLACK>(nodeLimit, state, path, bestMove);
+    return isWinningState<BLACK>(nodeLimit, state, path, bestMove, last_move);
   else
-    return isWinningState<WHITE>(nodeLimit, state, path, bestMove);
+    return isWinningState<WHITE>(nodeLimit, state, path, bestMove, last_move);
 }
 
 template <class State,class Table,class HEstimator,class CostEstimator>
 bool osl::checkmate::DualCheckMateSearcher<State,Table,HEstimator,CostEstimator>::
 isLosingStateSlow(int nodeLimit, State& state, const PathEncoding& path,
-		  Move lastMove)
+		  Move last_move)
 {
   if (state.getTurn() == BLACK)
-    return isLosingState<BLACK>(nodeLimit, state, path, lastMove);
+    return isLosingState<BLACK>(nodeLimit, state, path, last_move);
   else
-    return isLosingState<WHITE>(nodeLimit, state, path, lastMove);
+    return isLosingState<WHITE>(nodeLimit, state, path, last_move);
 }
 
 #endif /* _DUALCHECKMATESEARCHER_TCC */

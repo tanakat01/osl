@@ -23,7 +23,7 @@ OTHERFLAGS =  -w1 -DNDEBUG
 endif
 else
 # gcc
-OTHERFLAGS = -pipe -Wall -g $(CPUOPTION)
+OTHERFLAGS = -pipe -Wall $(DEBUGFLAGS) $(CPUOPTION)
 ifdef DEBUG
 CXXOPTFLAGS ?= -O0 -DDEBUG  -DCHECKMATE_DEBUG
 else
@@ -82,7 +82,8 @@ SEARCH_OBJS = killerMoveTable.o searchRecorder.o \
 CHECKMATE_OBJS = dualCheckMateSearcher.o \
 	simpleCheckHashTable.o arrayCheckHashTable.o \
 	checkmateSearcher.o checkMateRecorder.o checkMove.o oracleDisprover.o \
-	checkHashRecord.o checkMoveGenerator.o oraclePool.o oracleProver.o \
+	checkHashRecord.o checkMoveGenerator.o \
+	oraclePool.o oraclePoolLastMove.o oracleProver.o \
 	proofDisProof.o dominanceTable.o checkMoveList.o \
 	limitToCheckCount.o checkStack.o sameBoardList.o \
 	analyzer/checkTableAnalyzer.o analyzer/showAllTree.o \

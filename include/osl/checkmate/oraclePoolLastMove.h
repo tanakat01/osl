@@ -1,0 +1,42 @@
+/* oraclePoolLastMove.h
+ */
+#ifndef _ORACLEPOOL_LASTMOVE_H
+#define _ORACLEPOOL_LASTMOVE_H
+
+#include "osl/move.h"
+#include <boost/scoped_ptr.hpp>
+#include <cstddef>
+
+namespace osl
+{
+  class SimpleState;
+
+  namespace checkmate
+  {
+    class CheckHashRecord;
+    /**
+     * 前回動いた駒に基づくOracleの管理
+     * 動いてはいけない駒のチェック．
+     * 駒を渡すと詰というチェックはできなくなる．
+     */
+    class OraclePoolLastMove
+    {
+      class Table;
+      boost::scoped_ptr<Table> oracles;
+    public:
+      explicit OraclePoolLastMove(Player attacker);
+      ~OraclePoolLastMove();
+
+      void addOracle(Position king_position, Move last_move, const CheckHashRecord*);
+      const CheckHashRecord *findOracle(Position king_position, Move last_move) const;
+      size_t size() const;
+    };
+
+  } // namespace checkmate
+} // namespace osl
+
+#endif /* _ORACLEPOOL_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

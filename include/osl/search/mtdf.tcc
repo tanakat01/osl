@@ -59,8 +59,8 @@ computeBestMoveIteratively(int limit, Move lastMove, const int step,
 		  << " " << timer.getTimeLeftApprox() << " left\n";
       bestMove = computeBestMove(limitIterative,lastMove,timer);
 #ifndef DONT_USE_CHECKMATE
-      base_t::recorder.checkMateStatus(checkmateSearcher.black().getTotalNodeCount());
-      base_t::recorder.checkMateStatus(checkmateSearcher.white().getTotalNodeCount());
+      base_t::recorder.checkMateStatus(checkmateSearcher.searcher(BLACK).getTotalNodeCount());
+      base_t::recorder.checkMateStatus(checkmateSearcher.searcher(WHITE).getTotalNodeCount());
 #endif
       // depth を 200 増やすと8倍くらいになるだろうという読み
       // 終盤は20倍になることもある
@@ -273,8 +273,8 @@ examineMoves(const char *categoryName,
     }
   }
 #ifndef DONT_USE_CHECKMATE
-  base_t::recorder.checkMateStatus(checkmateSearcher.black().getTotalNodeCount());
-  base_t::recorder.checkMateStatus(checkmateSearcher.white().getTotalNodeCount());
+  base_t::recorder.checkMateStatus(checkmateSearcher.searcher(BLACK).getTotalNodeCount());
+  base_t::recorder.checkMateStatus(checkmateSearcher.searcher(WHITE).getTotalNodeCount());
 #endif
 }
   
