@@ -90,12 +90,9 @@ generate(CategoryList<Head, Tail>)
   out.generated += moves.size();
   for (size_t i=0; i<moves.size(); ++i, ++(out.order))
   {
-    if (moves[i].getMove() == target)
-    {
-      out.generatorOfEachMove(getCategoryName(Head(), moves[i]), moves[i]);
-      return moves[i];
-    }
     out.generatorOfEachMove(getCategoryName(Head(), moves[i]), moves[i]);
+    if (moves[i].getMove() == target)
+      return moves[i];
   }
   return generate(Tail());
 }
