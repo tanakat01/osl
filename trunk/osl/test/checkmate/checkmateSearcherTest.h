@@ -348,9 +348,9 @@ void CheckmateSearcherTest<Searcher>::testFilesCheck()
   std::ifstream ifs("../data/kisenCheckProblems/FILES");
   CPPUNIT_ASSERT(ifs);
   int i=0;
-  int count=300;
+  int count=400;
   if (isShortTest)
-      count=20;
+      count=40;
   std::string fileName;
   while((ifs >> fileName) && (++i<count)) {
     if(fileName == "") 
@@ -371,9 +371,9 @@ void CheckmateSearcherTest<Searcher>::testFilesNoCheck()
   std::ifstream ifs("../data/kisenNoCheckProblems/FILES");
   CPPUNIT_ASSERT(ifs);
   int i=0;
-  int count=300;
+  int count=400;
   if (isShortTest)
-      count=20;
+      count=40;
   std::string fileName;
   while((ifs >> fileName) && (++i<count)) {
     if(fileName == "") 

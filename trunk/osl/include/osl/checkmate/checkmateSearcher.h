@@ -147,7 +147,6 @@ namespace osl
 					CheckHashRecord *record);
 
       bool exceedNodeCount(unsigned int futureCost) const;
-      bool exceedNodeCountInternal(unsigned int futureCost) const;
       static bool exceedRootTolerance(unsigned int proofNumber, unsigned int disProofNumber,
 				      unsigned int continuousNoExpandLoop);
       /**
