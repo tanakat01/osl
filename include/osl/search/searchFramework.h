@@ -7,6 +7,7 @@
 #include "osl/search/searchBase.h"
 #include "osl/search/searchState.h"
 #include "osl/search/searchWindow.h"
+#include "osl/search/passCounter.h"
 #include "osl/eval/evalTraits.h"
 #include "osl/eval/concept.h"
 
@@ -57,6 +58,8 @@ namespace osl
       typedef Probabilities Probabilities_t;
     protected:
       eval_t eval;
+    private:
+      PassCounter pass_count;
     public:
       explicit SearchFramework(const HashEffectState& s, checkmate_t& checker,
 			       Table *t, Recorder& r);
@@ -77,6 +80,8 @@ namespace osl
        */
       template<Player P, class Helper>
       int searchWithMove(const SearchMove& move, Helper& helper);
+      template<Player P, class Policy>
+      int quiescenceValue(const Policy&);
     public:
       /**
        * (private)指手を作って評価する
