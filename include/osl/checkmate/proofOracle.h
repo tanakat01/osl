@@ -32,7 +32,7 @@ namespace osl
 	return guide->getBestMove()->move;
       }
       inline ProofOracleDefense expandOracle();
-      bool isValid() const { return guide && (! guide->finalByDominance); }
+      bool isValid() const { return guide; }
     };
 
     /**
@@ -64,7 +64,7 @@ namespace osl
 	}
 	return ProofOracleAttack(0);
       }
-      bool isValid() const { return guide && (! guide->finalByDominance); }
+      bool isValid() const { return guide; }
     };
 
     inline ProofOracleDefense ProofOracleAttack::expandOracle()

@@ -4,6 +4,7 @@
 #define _CHECKMOVE_H
 
 #include "osl/move.h"
+#include "osl/checkmate/proofDisProof.h"
 namespace osl
 {
   namespace checkmate
@@ -28,12 +29,18 @@ namespace osl
       }
       void addCost(unsigned& proof, unsigned int& disProof) const
       {
-	// TODO: この条件判定は呼び出し側に移して，ここはassert にする
-	if (proof && disProof)
-	{
-	  proof = std::max(1, (int)proof + costProof);
-	  disProof = std::max(1, (int)disProof + costDisProof);
-	}
+	assert(proof && disProof);
+	assert(costProof >= 0);
+	assert(costDisProof >= 0);
+	proof += costProof;
+	disProof += costDisProof;
+	assert(proof < PROOF_LIMIT);
+	assert(disProof < DISPROOF_LIMIT);
+#if 0
+	// cost が負の場合の対策
+	proof = std::max(1, (int)proof + costProof);
+	disProof = std::max(1, (int)disProof + costDisProof);
+#endif
       }
     };
     inline bool operator==(const CheckMove& l, const CheckMove& r)

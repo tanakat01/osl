@@ -10,6 +10,7 @@
 #include "osl/checkmate/checkTableUtil.h"
 #include "osl/checkmate/libertyEstimator.h"
 #include "osl/checkmate/pieceCost.h"
+#include "osl/checkmate/oracleProver.h"
 #include "osl/move_generator/addEffect.h"
 #include "osl/move_action/store.h"
 #include "osl/moveVector.h"
@@ -39,10 +40,10 @@ namespace osl
       typedef CheckMateSearcher searcher_t;
       searcher_t& searcher;
       int proofNumber, disProofNumber;
-      CheckHashRecord * parent;
-      CheckHashRecord *& record;
+      CheckHashRecord *parent;
+      CheckHashRecord *record;
       ChildDefenseHelper(searcher_t& s,int pn, int dn,
-			 CheckHashRecord *p, CheckHashRecord *&r)
+			 CheckHashRecord *p, CheckHashRecord *r)
 	: searcher(s),proofNumber(pn),disProofNumber(dn),
 	  parent(p), record(r)
       {
@@ -62,10 +63,10 @@ namespace osl
       typedef CheckMateSearcher searcher_t;
       searcher_t& searcher;
       int proofNumber, disProofNumber;
-      CheckHashRecord * parent;
-      CheckHashRecord *& record;
+      CheckHashRecord *parent;
+      CheckHashRecord *record;
       ChildAttackHelper(searcher_t& s,int pn, int dn,
-			CheckHashRecord *p, CheckHashRecord *&r)
+			CheckHashRecord *p, CheckHashRecord *r)
 	: searcher(s),proofNumber(pn),disProofNumber(dn),
 	  parent(p), record(r)
       {
@@ -160,8 +161,10 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 #ifndef NDEBUG
   CheckMateRecorder::Tracer tracer("attack ", record, proofLimit, disProofLimit);
 #endif
+  check_assert(proofLimit < PROOF_LIMIT);
+  check_assert(disProofLimit < DISPROOF_LIMIT);
+
   nodeCount++;
-    
   check_assert(record && parent && record->parent);
   record->confirmParent(parent, true);
   if (record->needMoveGeneration()) // 初めて訪れる局面
@@ -183,7 +186,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
   {
     unsigned int childBestProofNumber, childSecondBestProofNumber;
     unsigned int currentDisProofNumber, childBestDisProofNumber;
-    CheckMoveList::iterator bestMove = record->moves.end();
+    CheckMoveList::iterator bestMove;
 #ifdef CHECK_EXTRA_LIMIT
     const unsigned int proofAverage =
 #endif
@@ -328,19 +331,17 @@ setUpDefenseNode(CheckHashRecord *record)
     p->hProof = proof;
     p->hDisProof = disProof;
   }
-#if 0
-  // 正になるように補正しているが，本質的な対処ではない
-  int minCost = BigProofNumber;
+
+  int minCost = 128;		// 正になるよう補正
   for (CheckMoveList::iterator p=record->moves.begin();
        p!=record->moves.end(); ++p)
   {
-    CostEstimator::setDefenseCost(P, *state, p->move);
-    minCost = std::min(p->costDisProof, minCost);
+    CostEstimator::setDefenseCost(P, *state, *p);
+    minCost = std::min((int)p->costDisProof, minCost);
   }
   for (CheckMoveList::iterator p=record->moves.begin();
        p!=record->moves.end(); ++p)
     p->costDisProof -= minCost;
-#endif
 
   return false;
 }
@@ -354,6 +355,9 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 #ifndef NDEBUG
   CheckMateRecorder::Tracer tracer("defense", record, proofLimit, disProofLimit);
 #endif
+  check_assert(proofLimit < PROOF_LIMIT);
+  check_assert(disProofLimit < DISPROOF_LIMIT);
+
   nodeCount++;
   check_assert(record && parent && record->parent);
   check_assert(! record->isVisited);
@@ -377,9 +381,13 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
   {
     unsigned int childBestDisProofNumber, childSecondBestDisProofNumber;
     unsigned int currentProofNumber, childBestProofNumber;
-    CheckMoveList::iterator bestMove = record->moves.end();
+    CheckMoveList::iterator bestMove;
 #ifdef CHECK_EXTRA_LIMIT
-    const unsigned int disProofAverage =
+    unsigned int disProofAverage;
+#endif
+  selection_again:
+#ifdef CHECK_EXTRA_LIMIT
+    disProofAverage =
 #endif
       record->selectBestDefenseMove(childBestDisProofNumber,
 				    childSecondBestDisProofNumber,
@@ -387,16 +395,16 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 				    bestMove);
     if (bestMove == record->moves.end())
     {
-      if (! record->interposeMoves.empty())
+      while (! record->interposeMoves.empty())
       {
-	// TODO: ここでシミュレーションする
-	const CheckMoveList::iterator nextMove = record->interposeMoves.begin();
+	bestMove = record->interposeMoves.begin();
 	record->moves.splice(record->moves.begin(), record->interposeMoves,
-			     nextMove);
+			     bestMove);
 	CheckTableUtil::allocateRecord
-	  (nextMove->record, table, 
-	   state->getHash().newHashWithMove(nextMove->move), record);
-	continue;
+	  (bestMove->record, table, 
+	   state->getHash().newHashWithMove(bestMove->move), record);
+	if (! proofBySimulation<P>(record, *bestMove))
+	  goto selection_again;
       }
       CheckMateRecorder::setLeaveReason("no unsolved moves");
       record->propagateCheckMate(record->bestResultInSolved);
@@ -673,6 +681,60 @@ generateAttackMoves(Position opKingPosition, CheckHashRecord *record)
   }
 
   return numMoves;
+}
+
+namespace osl
+{
+  namespace checkmate
+  {
+    template <class Prover, Player P>
+    struct CallProver
+    {
+      typedef typename Prover::state_t state_t;
+      bool *result;
+      Prover *prover;
+      state_t *state;
+      ProofOracleAttack oracle;
+      int distance;
+      CallProver(bool *r, Prover *p, state_t *s, 
+		 ProofOracleAttack o, int d)
+	: result(r), prover(p), state(s), oracle(o), distance(d)
+      {
+      }
+      void operator()(Position p)
+      {
+	Move checkMove; // 本当は不要 interface 増やす?
+	*result = (*prover).template proofWin<P>
+	  (*state, oracle, checkMove, distance);
+      }
+    };
+  } // namespace checkmate
+} // namespace osl
+
+template<typename State,class Table,class HEstimator,class CostEstimator>
+template<osl::Player P>
+bool osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
+proofBySimulation(const CheckHashRecord *record, const CheckMove& move)
+{
+  CheckMoveList::const_iterator p=record->solvedMoves.begin();
+  for (; p!=record->solvedMoves.end(); ++p)
+  {
+    if (getTo(p->move) == getTo(move.move))
+      break;
+  }
+  if (p == record->solvedMoves.end())
+    return false;
+
+  ProofOracleAttack oracle(p->record);
+  assert(oracle.isValid());
+  if (!oracle.isValid())
+    return false;
+  typedef OracleProver<State,Table> prover_t;
+  prover_t prover(table);
+  bool result;
+  CallProver<prover_t,P> helper(&result, &prover, state, oracle, record->distance);
+  ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(*state, move.move, helper);
+  return result;
 }
 
 #endif /* _CHECKMATE_SEARHCER_TCC */

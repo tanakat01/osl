@@ -16,6 +16,9 @@ namespace osl
     template <class State, class Table>
     class OracleProver
     {
+    public:
+      typedef State state_t;
+    private:
       Table& table;
       State *state;
       Player attacker;
@@ -47,14 +50,14 @@ namespace osl
        */
       template <Player P>
       bool proofLose(State& state, ProofOracleDefense oracle,
-		     Move lastsMove=MOVE_INVALID, int distance=0);
+		     Move lastMove=MOVE_INVALID, int distance=0);
       bool proofLose(State& state, ProofOracleDefense oracle,
-		     Move lastsMove=MOVE_INVALID, int distance=0)
+		     Move lastMove=MOVE_INVALID, int distance=0)
       {
 	if (attacker == BLACK)
-	  return proofLose<BLACK>(state, oracle, lastsMove, distance);
+	  return proofLose<BLACK>(state, oracle, lastMove, distance);
 	else
-	  return proofLose<WHITE>(state, oracle, lastsMove, distance);
+	  return proofLose<WHITE>(state, oracle, lastMove, distance);
       }
       // private:
       template <Player P>
