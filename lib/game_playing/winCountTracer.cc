@@ -2,7 +2,7 @@
  */
 #include "osl/game_playing/winCountTracer.h"
 #include "osl/game_playing/openingBookTracer.h"
-#include "osl/record/openingBook.h"
+#include "osl/record/opening/openingBook.h"
 #include "osl/stl/vector.h"
 #include "osl/misc/random.h"
 #include <iostream>

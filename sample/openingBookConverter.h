@@ -1,7 +1,7 @@
 #ifndef _OPENING_BOOK_CONVERTER_H
 #define _OPENING_BOOK_CONVERTER_H
 
-#include <osl/record/openingBook.h>
+#include <osl/record/opening/openingBook.h>
 
 class OBState
 {
