@@ -21,17 +21,6 @@ namespace osl
     };
 
     /**
-     * PiecePairEval を使うもの
-     */
-    class PairMtdfPlayer : public SearchPlayer
-    {
-    public:
-      PairMtdfPlayer();
-      ~PairMtdfPlayer();
-      const Move searchWithSecondsForThisMove(const GameState&, int seconds);
-    };
-
-    /**
      * ProgressEval を使うもの
      */
     class ProgressMtdfPlayer : public SearchPlayer

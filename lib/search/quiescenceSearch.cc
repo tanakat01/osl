@@ -4,7 +4,6 @@
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/move_order/captureEstimation.h"
 #include "osl/move_order/cheapPtype.h"
-#include "osl/eval/ppair/piecePairPieceEval.h"
 #include "osl/eval/progressEval.h"
 #include "osl/eval/eachPlayerProgressEval.h"
 #include <algorithm>
@@ -14,12 +13,10 @@ namespace osl
   namespace search
   {
     template class QuiescenceSearch<eval::PieceEval>;
-    template class QuiescenceSearch<eval::PiecePairPieceEval>;
     template class QuiescenceSearch<eval::ProgressEval>;
     template class QuiescenceSearch<eval::EachPlayerProgressEval>;
 
     template class QuiescenceWindow<NullWindow,eval::PieceEval>;
-    template class QuiescenceWindow<NullWindow,eval::PiecePairPieceEval>;
     template class QuiescenceWindow<NullWindow,eval::ProgressEval>;
     template class QuiescenceWindow<NullWindow,eval::EachPlayerProgressEval>;
   }
