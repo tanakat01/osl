@@ -2,6 +2,7 @@
  */
 #include "osl/hashEffectState.h"
 
+#include "osl/ntesuki/ntesukiTable.h"
 #include "osl/ntesuki/ntesukiRecord.h"
 #include "osl/moveVector.h"
 #include "osl/move_generator/escape.h"
@@ -43,6 +44,7 @@ namespace osl
       
       PathEncoding path;
       NtesukiResult result;
+      NtesukiTable table;
 
 #if USE_CHECKMATER
       DualCheckMateSearcher<State> checkmater;
@@ -59,7 +61,7 @@ namespace osl
 	{
 	}
 	
-	void operator() (Position p)
+	void operator()(Position p)
 	{
 	  (*searcher).template defence<PlayerTraits<P>::opponent>(depth + 1, passCount);
 	}
@@ -76,27 +78,33 @@ namespace osl
 	{
 	}
 	
-	void operator() (Position p)
+	void operator()(Position p)
 	{
 	  (*searcher).template attack<PlayerTraits<P>::opponent>(depth + 1, passCount);
 	}
       };
       
     public:
-      NtesukiSearcher (State& state, int nodeLimit, bool verbose)
-	: state(state), nodeLimit (nodeLimit), verbose (verbose),
-	  path (state.getTurn())
+      NtesukiSearcher(State& state, int nodeLimit, bool verbose)
+	: state(state), nodeLimit(nodeLimit), verbose(verbose),
+	  path(state.getTurn()), table()
 #if USE_CHECKMATER
-	  ,checkmater(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, verbose)
+	,checkmater(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, verbose)
 #endif
       {}
 
       template <Player P>
       void
-      attack (int depth, int passCount)
+      attack(int depth, int passCount)
       {
-	assert (P == state.getTurn ());
+	assert(P == state.getTurn());
 	++nodeCount;
+
+	NtesukiRecord *record = table.find(state.getHash());
+	if (! record)
+	{
+	  record = table.allocate(state.getHash());
+	}
 
 	if (depth > depthLimit)
 	{
@@ -147,11 +155,19 @@ namespace osl
 
       template <Player P>
       void
-      defence (int depth, int passCount)
+      defence(int depth, int passCount)
       {
-	assert (P == state.getTurn ());
-	++nodeCount;
+	assert(P == state.getTurn());
+	{
+	  ++nodeCount;
+	}
 
+	NtesukiRecord *record = table.find(state.getHash());
+	if (! record)
+	{
+	  record = table.allocate(state.getHash());
+	}
+	
 	if (depth > depthLimit)
 	{
 	  result = newNtesukiUnknown(0);
@@ -246,7 +262,7 @@ namespace osl
       
       template <Player P>
       int
-      search ()
+      search()
       {
 #if NTESUKI_DEBUG_0
 	std::cerr << "\n" << state;
@@ -275,7 +291,7 @@ namespace osl
       }
       
       int
-      searchSlow (Player P)
+      searchSlow(Player P)
       {
 	if (P == BLACK)
 	  return search<BLACK>();
