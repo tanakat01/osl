@@ -1,4 +1,4 @@
-/* dualCheckMateSearcherTest.cc
+/* DualCheckMateSearcherTest.cc
  */
 #include "osl/checkmate/dualCheckMateSearcher.h"
 #include "osl/checkmate/analyzer/checkTableAnalyzer.h"
@@ -10,8 +10,8 @@
 
 #include <iostream>
 
-class dualCheckMateSearcherTest : public CppUnit::TestFixture {
-  CPPUNIT_TEST_SUITE(dualCheckMateSearcherTest);
+class DualCheckMateSearcherTest : public CppUnit::TestFixture {
+  CPPUNIT_TEST_SUITE(DualCheckMateSearcherTest);
   CPPUNIT_TEST(testCheck);
   CPPUNIT_TEST(testDistance);
   CPPUNIT_TEST(testInfty);
@@ -25,14 +25,14 @@ public:
   void testInfty2();
   void testPawnCheckMate();
 };
-CPPUNIT_TEST_SUITE_REGISTRATION(dualCheckMateSearcherTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(DualCheckMateSearcherTest);
 
 using namespace osl;
 using namespace osl::checkmate;
 extern bool isShortTest;
 const size_t limit = 400000;
 
-void dualCheckMateSearcherTest::testDistance()
+void DualCheckMateSearcherTest::testDistance()
 {
   // bug 35
   SimpleState state=CsaString(
@@ -63,7 +63,7 @@ void dualCheckMateSearcherTest::testDistance()
   CPPUNIT_ASSERT_EQUAL(distance, static_cast<int>(record->distance));
 }
 
-void dualCheckMateSearcherTest::testPawnCheckMate()
+void DualCheckMateSearcherTest::testPawnCheckMate()
 {
   // 逃げられないので打歩詰 (bug 33)
   SimpleState stateNoEscape=CsaString(
@@ -89,7 +89,7 @@ void dualCheckMateSearcherTest::testPawnCheckMate()
 
 /**
  */
-void dualCheckMateSearcherTest::testCheck()
+void DualCheckMateSearcherTest::testCheck()
 {
   SimpleState state=CsaString(
     "P1+NY+TO *  *  *  * -OU-KE-KY\n"
@@ -149,7 +149,7 @@ void dualCheckMateSearcherTest::testCheck()
   }
 }
 
-void dualCheckMateSearcherTest::testInfty(){
+void DualCheckMateSearcherTest::testInfty(){
 
   SimpleState state=CsaString(
 "P1-KY * -KI-KE *  *  *  * +UM\n"
@@ -184,7 +184,7 @@ void dualCheckMateSearcherTest::testInfty(){
   // cppunit にはtimeout はあるだろうか? boost::test はどうか
 }
 
-void dualCheckMateSearcherTest::testInfty2(){
+void DualCheckMateSearcherTest::testInfty2(){
   SimpleState state=CsaString(
 "P1-KY-KE *  *  * -OU * -KE+KA\n"
 "P2 *  * +FU * -KI *  *  *  * \n"

@@ -137,6 +137,7 @@ namespace osl
 			  Move& best_move, Move last_move=MOVE_INVALID)
       {
 	assert(state.getTurn() == P);
+	assert(path.getTurn() == P);
 #ifdef USE_ORACLE
 	if (isWinningStateByOracleLastMove<P>(state, path, best_move, last_move))
 	  return true;
@@ -181,6 +182,7 @@ namespace osl
 			 Move last_move=MOVE_INVALID)
       {
 	assert(state.getTurn() == P);
+	assert(path.getTurn() == P);
 	const Player attacker = PlayerTraits<P>::opponent;
 	OraclePool& oracles = get(attacker).oracles_after_attack;
 #ifdef USE_ORACLE

@@ -3,6 +3,7 @@
 #include "osl/checkmate/checkmateSearcher.tcc"
 
 #include "osl/checkmate/analyzer/checkTableAnalyzer.h"
+#include "osl/checkmate/analyzer/proofTreeDepth.h"
 #include "osl/checkmate/simpleCheckHashTable.h"
 #include "osl/checkmate/dominanceTable.h"
 #include "osl/checkmate/checkHashRecord.h"
@@ -25,6 +26,7 @@
 
 using namespace osl;
 using namespace osl::checkmate;
+using osl::checkmate::analyzer::ProofTreeDepth;
 using record::ICsaRecordStream;
 void usage(const char *prog)
 {
@@ -58,7 +60,7 @@ size_t logThreshold = 0;
 bool useHeuristics = true;
 
 std::ostream *treeOut = 0;
-std::ostream *treeSizeOut = 0;
+std::ostream *tree_size_out = 0;
 
 template <class Table, class H, class Cost>
 void search(const char *filename);
@@ -113,7 +115,7 @@ int main(int argc, char **argv)
     case 't':	forceAttack = true;
       break;
     case 'T':	treesizefs.reset(new std::ofstream(optarg));
-      treeSizeOut = &*treesizefs;
+      tree_size_out = &*treesizefs;
       break;
     case 'v':	verbose = true;
       break;
@@ -141,8 +143,8 @@ int main(int argc, char **argv)
       size_t count=0;
       while (is >> filename)
       {
-	if (treeSizeOut && (++count % 512) == 0)
-	  *treeSizeOut << std::flush;
+	if (tree_size_out && (++count % 512) == 0)
+	  *tree_size_out << std::flush;
 	searchFile(filename.c_str());
 	totalCycles = 0;
       }
@@ -230,14 +232,17 @@ void testWinOrLose(const char *curFilename,
       {
 	++numCheckMate;
 	size_t leaf_size;
-	const size_t treeSize 
+	const size_t tree_size 
 	  = analyzer.proofTreeSize(record,path,false,leaf_size);
+	ProofTreeDepth depth_analyzer;
+	const unsigned int depth = depth_analyzer.depth(record, false);
 	std::cerr << "lose\n";
-	std::cerr << "proof tree " << treeSize 
-		  << " leaf " << leaf_size << "\n";
-	if (treeSizeOut)
+	std::cerr << "proof tree " << tree_size 
+		  << " leaf " << leaf_size
+		  << " depth " << depth << "\n";
+	if (tree_size_out)
 	{
-	  *treeSizeOut << treeSize << " " << table.size() << "\n";
+	  *tree_size_out << tree_size << " " << table.size() << "\n";
 	}
 	if (showProofTree)
 	  analyzer.showProofTree(record,path,false,*treeOut);
@@ -253,13 +258,13 @@ void testWinOrLose(const char *curFilename,
 	{
 	  ++numEscape;
 	  size_t leaf_size;
-	  const size_t treeSize 
+	  const size_t tree_size 
 	    = analyzer.disproofTreeSize(record,path,true, leaf_size);
 	  std::cerr << "escape\n";
-	  std::cerr << "disproof tree " << treeSize 
+	  std::cerr << "disproof tree " << tree_size 
 		    << " leaf " << leaf_size << "\n";
-	  if (treeSizeOut)
-	    *treeSizeOut << treeSize << " " << table.size() << "\n";
+	  if (tree_size_out)
+	    *tree_size_out << tree_size << " " << table.size() << "\n";
 
 	  if (showProofTree)
 	    analyzer.showProofTree(record,path,true,*treeOut);
@@ -299,13 +304,16 @@ void testWinOrLose(const char *curFilename,
       {
 	++numCheckMate;
 	size_t leaf_size;
-	const size_t treeSize = analyzer.proofTreeSize(record,path,true,
+	const size_t tree_size = analyzer.proofTreeSize(record,path,true,
 						       leaf_size);
+	ProofTreeDepth depth_analyzer;
+	const unsigned int depth = depth_analyzer.depth(record, true);
 	std::cerr << "win by " << checkMateMove << "\n";
-	std::cerr << "proof tree " << treeSize 
-		  << " leaf " << leaf_size << "\n";
-	if (treeSizeOut)
-	  *treeSizeOut << treeSize << " " << table.size() << "\n";
+	std::cerr << "proof tree " << tree_size 
+		  << " leaf " << leaf_size 
+		  << " depth " << depth << "\n";
+	if (tree_size_out)
+	  *tree_size_out << tree_size << " " << table.size() << "\n";
 	if (showProofTree)
 	  analyzer.showProofTree(record,path,true,*treeOut);
 	return;
@@ -318,13 +326,13 @@ void testWinOrLose(const char *curFilename,
 	{
 	  ++numEscape;
 	  size_t leaf_size;
-	  const size_t treeSize = analyzer.disproofTreeSize(record,path,false,
+	  const size_t tree_size = analyzer.disproofTreeSize(record,path,false,
 							    leaf_size);
 	  std::cerr << "no checkmate\n";
-	  std::cerr << "disproof tree " << treeSize 
+	  std::cerr << "disproof tree " << tree_size 
 		    << " leaf " << leaf_size << "\n";
-	  if (treeSizeOut)
-	    *treeSizeOut << treeSize << " " << table.size() << "\n";
+	  if (tree_size_out)
+	    *tree_size_out << tree_size << " " << table.size() << "\n";
 	  if (showProofTree)
 	    analyzer.showProofTree(record,path,false,*treeOut);
 	  return;

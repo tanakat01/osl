@@ -9,9 +9,7 @@
 namespace osl
 {
   template <class T>
-  struct hash
-  {
-  };
+  struct hash;
   
   template<class Key, class Value, class HashFun=hash<Key>,
 	   class EqualKey=std::equal_to<Key> >
