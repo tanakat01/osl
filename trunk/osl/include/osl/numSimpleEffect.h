@@ -121,10 +121,10 @@ namespace osl
     friend class ApplyDoUndoSimpleMove<WHITE,NumSimpleEffect>;
     friend class ApplyDoUndoCaptureMove<WHITE,NumSimpleEffect>;
     friend class ApplyDoUndoDropMove<WHITE,NumSimpleEffect>;
-  public:
     PieceMask& getOnBoardMask(Player p) {
       return onBoardMask[playerToIndex(p)];
     }
+  public:
     const PieceMask& getOnBoardMask(Player p) const {
       return onBoardMask[playerToIndex(p)];
     }
