@@ -138,6 +138,7 @@ void osl::PtypeTable::init()
   effectTable.fill();
   effectTableNotLongU.fill();
   shortMoveMask.fill();
+  BOOST_STATIC_ASSERT(sizeof(EffectContent) == 4);
 
   const int bad_i1 = newPtypeO(BLACK,ROOK)-PTYPEO_MIN;
   const int bad_i2 = newOffset32(-1,8)-OFFSET32_MIN;
@@ -159,11 +160,13 @@ void osl::PtypeTable::init()
   assert(&effect(newPtypeO(WHITE,ROOK),newOffset32(2,8))
  	 == &getEffect(newPtypeO(WHITE,ROOK),newOffset32(2,8)));
   assert(getEffect(newPtypeO(BLACK,ROOK),newOffset32(-1,8)) == 0);
- 
+
   //    std::cerr << "moveMasks[ROOK]=" << moveMasks[ROOK] << std::endl;
   for(int ptype=PTYPE_MIN;ptype<=PTYPE_MAX;ptype++){
     for(int j=DIRECTION_MIN;j<=DIRECTION_MAX;j++){
       Direction dir=static_cast<Direction>(j);
+      assert((getEffect(newPtypeO(BLACK,ROOK),newOffset32(-1,8)) == 0)
+             || (std::cerr << ptype << " " << dir << "\n", 0));
       if((moveMasks[ptype]&(1<<dir))!=0){
 	int dx=directionTable.getDxForBlack(dir);
 	int dy=directionTable.getDyForBlack(dir);
