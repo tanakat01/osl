@@ -31,14 +31,7 @@ struct osl::category::EscapeCommon::Generator
       GenerateEscapeMoves<CategoryEnv::effect_state_t,StoreMoveAction>::
 	generateMoves(*state,state->getTurn(), p, *out);
 #if 0
-      // 成績が落ちるので別のカテゴリに移す予定 8/31
-      const Piece attacker =
-	state->hasEffectPiece(alt(state->getTurn()),getPosition(p));
-      assert(alt(state->getTurn()) == getOwner(attacker));
-      if (ptypeEvalTable.getVal(getPtype(attacker)) 
-	  >= ptypeEvalTable.getVal(getPtype(p)))
-	GenerateAddEffectMoves<CategoryEnv::effect_state_t, StoreMoveAction>::
-	  generateMoves(state->getTurn(), *state, getPosition(p), *out);
+      // 成績が落ちるのは利きを付けるのは別のカテゴリに移す予定 8/31
 #endif
     }
   }
