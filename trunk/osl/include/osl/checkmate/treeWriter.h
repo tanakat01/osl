@@ -4,6 +4,7 @@
 #define _CHECK_TREEWRITER_H
 
 #include "osl/move.h"
+#include <boost/scoped_ptr.hpp>
 #include <string>
 #include <iosfwd>
 #include <fstream>
@@ -36,6 +37,7 @@ namespace osl
       virtual void writeln(const char *msg) {}
     };
 
+    class RecordSet;
     /**
      * dot (www.graphviz.org) 用.
      * log の出力にはむかないと思われる．
@@ -43,6 +45,7 @@ namespace osl
     class DotWriter : public TreeWriter
     {
       std::ostream& os;
+      boost::scoped_ptr<RecordSet> visited;
     public:
       explicit DotWriter(std::ostream&, const char *graphname=0);
       ~DotWriter();

@@ -3,6 +3,8 @@
 #include "osl/checkmate/treeWriter.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/checkMove.h"
+#include "osl/checkmate/sameBoardList.h"
+#include "osl/checkmate/recordSet.h"
 #include "osl/moveVector.h"
 
 // TreeWriter
@@ -20,7 +22,7 @@ TreeWriter::~TreeWriter()
 // DotWriter
 osl::checkmate::
 DotWriter::DotWriter(std::ostream& o, const char *name)
-  : os(o)
+  : os(o), visited(new RecordSet())
 {
   os << "digraph " << (name ? name : "OSL_DotWriter") << " {\n";
 }
@@ -47,12 +49,24 @@ namespace osl
       return (! isFinal(pdp))
 	&& ((getProof(pdp) > threshold) || (getDisProof(pdp) > threshold));
     }
+
+    void writeEdge(std::ostream& os, const std::string& header,
+		   const CheckHashRecord *from,
+		   const CheckHashRecord *to,
+		   const char *color, const char *style)
+    {
+      os << header << 'N' << from << " -> " << 'N' << to
+	 << " [weight=0, color=" << color << ", style=" << style << "]\n";
+    }
   }
 }
 
 void osl::checkmate::
 DotWriter::showRecord(const CheckHashRecord *record)
 {
+  if (! visited->insert(record).second)
+    return;
+  
   os << header() << 'N' << record << ' ';
   os << "[label=\"" << record->proofDisProof 
      << "\\nd=" << record->distance
@@ -64,6 +78,32 @@ DotWriter::showRecord(const CheckHashRecord *record)
     os << ",shape=box";
   os << "]\n";
   // TODO: bestMove, twins
+
+  // dominance
+  if (record->finalByDominance)
+  {
+    writeEdge(os, header(), record->finalByDominance, record, 
+	      "green", "dashed");
+  }
+  if (record->sameBoards)
+  {
+    for (SameBoardList::const_iterator p=record->sameBoards->begin();
+	 p!=record->sameBoards->end(); ++p)
+    {
+      if (p->blackStand == record->blackStand)
+	continue;
+      if (p->blackStand.hasMoreThan<BLACK>(record->blackStand))
+      {
+	writeEdge(os, header(), record, &*p, "blue", "dotted");
+      }
+      // Ç°¤Î°Ù ¥Ð¥°?
+      if (record->blackStand.hasMoreThan<BLACK>(p->blackStand))
+      {
+	writeEdge(os, header(), &*p, record, "blue", "dotted");
+	showRecord(&*p);
+      }
+    }
+  }
 }
 
 void osl::checkmate::
@@ -90,8 +130,10 @@ DotWriter::showMoveAndRecord(const CheckHashRecord *from,
      << " [label=\"";
   csaShow(os, m);
   os << "\", weight=" << weight;
-  if (weight > 1)
+  if (primaryFocus(record->proofDisProof))
     os << ", color=red";
+  if (from->bestMove && (*from->bestMove == move))
+    os << ", style=bold";
   os << "]\n";
 }
 
