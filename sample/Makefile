@@ -22,7 +22,6 @@ OTHERFLAGS += -wp_ipo -ipo_obj -unroll8 -DNDEBUG
 endif
 LDFLAGS +=  -L/opt/intel/compiler70/ia32/lib
 else
-GCH_INCLUDES = -I$(OSL_LIB_DIR)/.gch -Winvalid-pch
 OTHERFLAGS = -pipe -Wall $(CPUOPTION)
 ifdef PROFILE
 PROF = -g -pg
