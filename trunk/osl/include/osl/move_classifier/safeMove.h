@@ -12,8 +12,8 @@ namespace osl
   namespace move_classifier
   {
       /**
-       * $B85!9!$<jHV$N6L$K2&<j$,$+$+$C$F$$$J$$>uBV$G<+;&<j$G$J$$$3$H$r%A%'%C%/(B
-       * DropMove$B$N;~$K$O8F$P$J$$(B
+       * ¸µ¡¹¡¤¼êÈÖ¤Î¶Ì¤Ë²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤Ê¤¤¾õÂÖ¤Ç¼«»¦¼ê¤Ç¤Ê¤¤¤³¤È¤ò¥Á¥§¥Ã¥¯
+       * DropMove¤Î»þ¤Ë¤Ï¸Æ¤Ð¤Ê¤¤
        */
     template <Player P,class State>
     struct SafeMove
@@ -24,8 +24,8 @@ namespace osl
 	assert(! isOffBoard(from));
 	assert(getOwner(state.getPieceOnBoard(from)) == P);
 	/**
-	 * $B85!92&<j$,$+$+$C$F$$$J$$$H2>Dj$7$F$$$k$N$G!$<+J,$r(B
-	 * $B<h$j=|$$$?>e$G(BhasEffectBy$B$r8F$P$J$/$F$bNI$$(B
+	 * ¸µ¡¹²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤Ê¤¤¤È²¾Äê¤·¤Æ¤¤¤ë¤Î¤Ç¡¤¼«Ê¬¤ò
+	 * ¼è¤ê½ü¤¤¤¿¾å¤ÇhasEffectBy¤ò¸Æ¤Ð¤Ê¤¯¤Æ¤âÎÉ¤¤
 	 */
 	if (ptype==KING)
 	  return ! state.template hasEffectBy<PlayerTraits<P>::opponent>(to);
@@ -36,12 +36,12 @@ namespace osl
 	assert(!state.template hasEffectBy<PlayerTraits<P>::opponent>(kingPosition) ||
 	       (std::cout << state << std::endl << ptype << std::endl << from << std::endl << to << std::endl,0));
 	/**
-	 * open$B$K$J$C$F$7$^$&$+$I$&$+$N%A%'%C%/(B
+	 * open¤Ë¤Ê¤Ã¤Æ¤·¤Þ¤¦¤«¤É¤¦¤«¤Î¥Á¥§¥Ã¥¯
 	 */
 	Offset offset=directionTable.getShortOffsetNotKnight(positionDiff(kingPosition,from));
 	/**
-	 * $B0\F085$,2&$N(B8$BJ}8~$G$J$$$+(B
-	 * open$B$K$J$i$J$$(B
+	 * °ÜÆ°¸µ¤¬²¦¤Î8Êý¸þ¤Ç¤Ê¤¤¤«
+	 * open¤Ë¤Ê¤é¤Ê¤¤
 	 */
 	if(offset==OFFSET_ZERO ||
 	   offset==directionTable.getShortOffsetNotKnight(positionDiff(kingPosition,to)))
@@ -49,7 +49,7 @@ namespace osl
 #if 0
 	Position pos=kingPosition-offset;
 	/**
-	 * $B<!$N%k!<%W$OI,$:=*N;$9$k$O$:(B
+	 * ¼¡¤Î¥ë¡¼¥×¤ÏÉ¬¤º½ªÎ»¤¹¤ë¤Ï¤º
 	 */
 	for(;isEmpty(state.getPieceAt(pos));pos-=offset){
 	  assert(isOnBoard(pos));
@@ -64,8 +64,8 @@ namespace osl
 	  assert(isOnBoard(pos));
 	}
 	/**
-	 * $B$=$N(Bptypeo$B$,$=$N(Boffset$B$rF0$-$H$7$F;}$D$+(B
-	 * $BCm(B: $B;}$D(B => safe $B$G$J$$(B => false $B$rJV$9(B
+	 * ¤½¤Îptypeo¤¬¤½¤Îoffset¤òÆ°¤­¤È¤·¤Æ»ý¤Ä¤«
+	 * Ãí: »ý¤Ä => safe ¤Ç¤Ê¤¤ => false ¤òÊÖ¤¹
 	 */
 #if 0
 	if (isEdge(p) || (getOwner(p) == P))
