@@ -3,10 +3,6 @@
 #ifndef _DOMINANCETABLETESTCOMMONS_H
 #define _DOMINANCETABLETESTCOMMONS_H
 
-#ifndef USE_ESTIMATION_BY_DOMINANCE
-#  define USE_ESTIMATION_BY_DOMINANCE
-#endif
-
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/hashEffectState.h"
 #include "osl/record/csaString.h"

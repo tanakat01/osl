@@ -8,9 +8,6 @@
 #include "osl/pieceStand.h"
 #include <ext/slist>
 
-/** 以下を定義すると局面の優越関係による (dis)proof number の初期化を行う */
-#define USE_ESTIMATION_BY_DOMINANCE
-
 namespace osl
 {
   namespace checkmate
@@ -97,7 +94,6 @@ namespace osl
 				size_t& counter)
       {
 	CheckHashRecord *result=0;
-#ifdef USE_ESTIMATION_BY_DOMINANCE
 	const bool isBlackTurn = (attacker==BLACK);
 	unsigned int proofUL=BigProofNumber; // upper limit
 	unsigned int proofLL=1;	// lower limit
@@ -105,23 +101,17 @@ namespace osl
 	unsigned int disProofLL=1;
 	CheckHashRecord *finalByDominance = 0;
 	CheckHashRecordList moreProvableStates, lessProvableStates;
-#endif
 	for (list_t::iterator p=colleagues.begin(); 
 	     p!=colleagues.end(); ++p)
 	{
 	  if (p->first == blackStand)
 	  {
 	    result = &p->second;
-#ifdef USE_ESTIMATION_BY_DOMINANCE
 	    if (isFinal(result->proofDisProof))
-#endif
 	      return result;
-#ifdef USE_ESTIMATION_BY_DOMINANCE
 	    if (finalByDominance)
 	      break;
-#endif
 	  }
-#ifdef USE_ESTIMATION_BY_DOMINANCE
 	  else if (p->first.isSuperiorOrEqualTo(blackStand))
 	  {
 	    if (isBlackTurn)
@@ -148,7 +138,6 @@ namespace osl
 			      moreProvableStates);
 	    }
 	  }
-#endif
 	}
 	if (! result)
 	{
@@ -157,7 +146,6 @@ namespace osl
 					       CheckHashRecord()));
 	  result = &colleagues.front().second;
 	}
-#ifdef USE_ESTIMATION_BY_DOMINANCE
 	if (proofUL == 0)
 	{
 	  assert(disProofUL && finalByDominance);
@@ -181,7 +169,7 @@ namespace osl
 	result->proofDisProof = makeProofDisProof
 	  (std::max(getProof(result->proofDisProof),proofLL),
 	   std::max(getDisProof(result->proofDisProof), disProofLL));
-#  ifdef CHECK_PROPAGATE_BY_DOMINANCE
+#ifdef CHECK_PROPAGATE_BY_DOMINANCE
 	for (CheckHashRecordList::iterator p=moreProvableStates.begin();
 	     p!=moreProvableStates.end(); ++p)
 	{
@@ -194,7 +182,6 @@ namespace osl
 	}
 	result->moreProvableStates.swap(moreProvableStates);
 	result->lessProvableStates.swap(lessProvableStates);
-#  endif
 #endif
 	return result;
       }
