@@ -6,6 +6,7 @@
 #include "osl/category/categoryList.h"
 #include "osl/category/categoryTraits.h"
 #include "osl/category/categoryEnv.h"
+#include "osl/category/categoryFlags.h"
 #include "osl/loki.h"
 
 namespace osl
@@ -16,6 +17,7 @@ namespace osl
 
   namespace category
   {
+
     struct CategoryListUtil
     {
     public:
@@ -35,6 +37,22 @@ namespace osl
       {
 	return false;
       }
+      /**
+       * 複数のカテゴリを順に試す dispatcher
+       * 使ったかどうかを覚えておくバージョン
+       */
+      template <typename Head, typename Tail, typename Function>
+      static bool forEachCategory(CategoryList<Head,Tail>, 
+				  const CategoryEnv& env, Function f,
+				  CategoryFlags& flags, size_t cur=0);      
+      template <typename Function>
+      static bool forEachCategory(NullCategory, 
+				  const CategoryEnv& env, Function f,
+				  CategoryFlags& flags, size_t cur)
+      {
+	return false;
+      }
+
       /**
        * 全てのカテゴリの手を生成し out に貯める
        */
@@ -78,6 +96,23 @@ namespace osl
       
       return forEachCategory(Tail(), env, f);
     }
+
+    template <typename Head, typename Tail, typename Function>
+    bool CategoryListUtil::forEachCategory(CategoryList<Head,Tail>, 
+					   const CategoryEnv& env, Function f,
+					   CategoryFlags& flags, size_t cur)
+    {
+      if (! flags.isSet(cur))
+      {
+	flags.set(cur);
+	const bool tryNext = 
+	  useOneCategory<Head,Function>(env, f);
+	if (! tryNext)
+	  return true;
+      }
+      return forEachCategory(Tail(), env, f, flags, cur+1);
+    }
+    
   } // namespace category
   using category::CategoryListUtil;
 } // namespace osl
