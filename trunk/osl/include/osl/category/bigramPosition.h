@@ -56,7 +56,7 @@ namespace osl
       }
       static bool isInCategory(const CategoryEnv& e, Move m)
       {
-	if (e.history->lastMove().isInvalid())
+	if (!e.history->lastMove().isNormal() || !m.isNormal())
 	  return false;
 
 	return probTable.exist(e.history->lastMove(), m);
@@ -81,7 +81,7 @@ namespace osl
       }
       static bool isInCategory(const CategoryEnv& e, Move m)
       {
-	if (e.history->lastMove(2).isInvalid())
+	if (!e.history->lastMove(2).isNormal() || !m.isNormal())
 	  return false;
 
 	return probTable.exist(e.history->lastMove(2), m);
