@@ -46,8 +46,8 @@ namespace osl
       {
 	assert(progress16 >= 0);
 	assert(progress16 < 16);
-	const int result = value_opening*progress16
-	  + value_endgame*(16-progress16);
+	const int result = value_opening*(16-progress16)
+	  + value_endgame*progress16;
 	assert(result % 2 == 0);
 	return result;
       }
@@ -91,12 +91,14 @@ namespace osl
 	assert(EvalTraits<P>::notLessThan
 	       (endgame_eval_t::minusInfty<P>(), 
 		opening_eval_t::minusInfty<P>()));
-	return opening_eval_t::minusInfty<P>();
+	// 終盤を使用
+	return composeValue(0, endgame_eval_t::minusInfty<P>(), 15);
       }
 
       static int captureValue(PtypeO ptypeO)
       {
-	return opening_eval_t::captureValue(ptypeO);
+	// 序盤を使用
+	return composeValue(opening_eval_t::captureValue(ptypeO), 0, 0);
       }
     };
 
