@@ -5,10 +5,10 @@
 namespace osl{
 static unsigned long long beg, end;
 static inline void clock_start() {
-  asm(".byte 0x0f,0x31":"=A"(beg));
+  asm volatile(".byte 0x0f,0x31":"=A"(beg));
 }
-static inline void clock_stop(std::string message,int loop){
-   asm(".byte 0x0f,0x31":"=A"(end));
+static inline void clock_stop(const char *message,int loop){
+   asm volatile(".byte 0x0f,0x31":"=A"(end));
    std::cout << message << " : take " << (end-beg) << "clocks, loop=" << loop 
              << ", clocks/loop=" <<  (double)(end - beg)/(double)(loop) 
              << std::endl;
