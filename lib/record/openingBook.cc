@@ -74,37 +74,54 @@ WinCountBook::getLoseCount(int stateIndex)
 }
 
 osl::record::opening::
-OpeningBookTracer::OpeningBookTracer(WinCountBook& b)
-  : book(b), stateIndex(0)
+OpeningBookTracer::~OpeningBookTracer()
 {
+}
+
+osl::record::opening::
+WinCountTracer::WinCountTracer(WinCountBook& b, int r, bool v)
+  : book(b), state_index(0), turn(BLACK), randomness(r), verbose(v)
+{
+  if (randomness < 0)
+    randomness = 0;
 }
 
 void osl::record::opening::
-OpeningBookTracer::update(Move move)
+WinCountTracer::update(Move move)
 {
-  vector<OBMove> moves = book.getMoves(stateIndex);
-  for (size_t i=0; i<moves.size(); i++)
+  state_stack.push(state_index);
+  if (move.player() == turn)
   {
-    if(moves[i].getMove() == move)
+    changeTurn(turn);
+    vector<OBMove> moves = book.getMoves(state_index);
+    for (size_t i=0; i<moves.size(); i++)
     {
-      stateIndex=moves[i].getStateIndex();
-      return;
+      if(moves[i].getMove() == move)
+      {
+	state_index=moves[i].getStateIndex();
+	return;
+      }
     }
   }
-  stateIndex = -1;
+  state_index = -1;
+}
+
+void osl::record::opening::
+WinCountTracer::popMove()
+{
+  state_index = state_stack.top();
+  state_stack.pop();
 }
 
 osl::Move osl::record::opening::
-OpeningBookTracer::
-selectMove(Player turn, bool verbose, int randomness) const
+WinCountTracer::
+selectMove() const
 {
   static boost::mt11213b generator(random());
   assert(randomness >= 0);
-  if (randomness < 0)
-    randomness = 0;
 
   int maxWin = -1, maxIndex = -1;
-  vector<OBMove> moves = book.getMoves(stateIndex);
+  vector<OBMove> moves = book.getMoves(state_index);
   
   for (size_t index=0; index<moves.size(); ++index)
   {
@@ -169,7 +186,10 @@ osl::record::opening::
 WeightedBook::WeightedBook(const char *filename)
   : ifs(filename)
 {
-  int version = readInt(ifs);
+#ifndef NDEBUG
+  int version = 
+#endif
+    readInt(ifs);
   assert(version == 1);
   nStates = osl::record::readInt(ifs);
   nMoves = osl::record::readInt(ifs);

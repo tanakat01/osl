@@ -1,0 +1,56 @@
+/* csaLogger.cc
+ */
+#include "osl/game_playing/csaLogger.h"
+#include "osl/simpleState.h"
+#include "osl/record/csa.h"
+#include <iostream>
+
+osl::game_playing::
+CsaLogger::CsaLogger(std::ostream& os)
+    : output(os)
+{
+}
+osl::game_playing::
+CsaLogger::~CsaLogger() 
+{
+}
+
+void osl::game_playing::
+CsaLogger::init(const char *black, const char *white,
+		const SimpleState& state)
+{
+  output << "N+" << black << std::endl
+	 << "N-" << white << std::endl;
+  output << state;
+}
+
+void osl::game_playing::
+CsaLogger::pushMove(const Move& move, int seconds)
+{
+  csaShow(output, move);
+  output << std::endl << "T" << seconds << std::endl;
+}
+
+void osl::game_playing::
+CsaLogger::popMove()
+{
+  writeLine("%MATTA");	// csa の%MATTA は2手戻すので意味が違う?
+}
+
+void osl::game_playing::
+CsaLogger::writeLine(const char *line)
+{
+  output << line << std::endl;
+}
+
+void osl::game_playing::
+CsaLogger::writeComment(const char *comment)
+{
+  output << "'" << comment << std::endl;
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

@@ -2,6 +2,7 @@
 #define _OPENING_BOOK_H
 #include "osl/move.h"
 #include "osl/stl/vector.h"
+#include "osl/stl/stack.h"
 #include "osl/simpleState.h"
 #include <fstream>
 
@@ -79,7 +80,7 @@ namespace osl
       };
 
       /**
-       * StateとOBMoveを保持する
+       * StateとOBMoveを保持する.
        * Stateはvector<OBMove>と黒から見たwinCount, loseCountを保持する
        * OBMoveはMoveとそのMoveを採用した時のStateのindex
        * ファイル形式
@@ -110,24 +111,39 @@ namespace osl
 
       class OpeningBookTracer
       {
-	WinCountBook& book;
-	int stateIndex;
       public:
-	explicit OpeningBookTracer(WinCountBook&);
+	virtual ~OpeningBookTracer();
 	/** 指した手に対応して状態を更新する． */
-	void update(Move);
+	virtual void update(Move)=0;
 	/**
 	 * 良い手を探す．状態は更新しない．
 	 * @return 定跡をはずれたら Move::PASS()
-	 * @param randomness ゼロ以外の場合，最良でない手も確率的に選択
 	 */
-	Move selectMove(Player turn, bool verbose, int randomness) const;
-	void setStateIndex(int index)
-	{
-	  stateIndex = index;
-	}
-	int getStateIndex() const { return stateIndex; }
-	bool isOutOfBook() const { return stateIndex < 0; }
+	virtual Move selectMove() const=0;
+	virtual bool isOutOfBook() const=0;
+	/**
+	 * 一手前の状態に戻す
+	 */
+	virtual void popMove()=0;
+      };
+
+      class WinCountTracer : public OpeningBookTracer
+      {
+	WinCountBook& book;
+	int state_index;
+	Player turn;
+	int randomness;
+	bool verbose;
+	osl::stack<int> state_stack;
+      public:
+	/* @param randomness ゼロ以外の場合，最良でない手も確率的に選択 */
+	WinCountTracer(WinCountBook&, int randomness, bool verbose);
+	void update(Move);
+	Move selectMove() const;
+
+	int getStateIndex() const { return state_index; }
+	bool isOutOfBook() const { return state_index < 0; }
+	void popMove();
       };
 
       class WMove
@@ -147,7 +163,7 @@ namespace osl
       };
 
       /**
-       * StateとWMoveを保持する
+       * StateとWMoveを保持する.
        * Stateはvector<WMove>を保持する
        * WMoveはMoveとそのMoveを採用した時のStateのindexと手番から見た
        * Moveの重み(0-1000)をもつ
