@@ -5,17 +5,18 @@
 #include "ptype.h"
 #include <iosfwd>
 namespace osl{
-/* 圧縮していない moveの表現 */
-/* Pieceとpromotepをそろえる */
-/* 下位から */
-/* from     : 8 bit */
-/* to       : 8 bit */
-/* dummy    : 3 bit */
-/* promote? : 1 bit  */
-/* capture ptype    : 4 bit */
-/* ptype    : 4 bit */
-/* owner    : signed */
-
+/**
+ * 圧縮していない moveの表現 
+ * Pieceとpromotepをそろえる 
+ * 下位から 
+ * - from     : 8 bit 
+ * - to       : 8 bit 
+ * - dummy    : 3 bit 
+ * - promote? : 1 bit  
+ * - capture ptype    : 4 bit 
+ * - ptype    : 4 bit 
+ * - owner    : signed 
+ */
 enum Move{
   MOVE_MIN=0x8000000,
   MOVE_MAX=0x7ffffff,

@@ -1,5 +1,6 @@
 #include "evalTest.h"
 #include "osl/record.h"
+#include "osl/csaString.h"
 #include "osl/csa.h"
 #include "osl/evalHashEffectState.h"
 #include <fstream>

@@ -6,8 +6,8 @@
 #include "osl/numComplexEffect.h"
 #include "osl/rotBitmapEffect.h"
 #include "osl/rotEagerEffect.h"
-#include "osl/record.h"
-#include "osl/csa.h"
+// #include "osl/record.h"
+#include "osl/csaString.h"
 #include "osl/perfmon.h"
 #include <iomanip>
 #include <fstream>
