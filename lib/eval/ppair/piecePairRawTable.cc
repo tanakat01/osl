@@ -1,7 +1,7 @@
 /* piecePairEval.cc
  */
-#include "osl/eval/piecePairEval.h"
-#include "osl/eval/piecePairEval.tcc"
+#include "osl/eval/ppair/piecePairRawEval.h"
+#include "osl/eval/ppair/piecePairEval.tcc"
 #include <boost/static_assert.hpp>
 #include <algorithm>
 #include <cmath>
@@ -12,32 +12,39 @@ namespace osl
 {
   namespace eval
   {
-    BOOST_STATIC_ASSERT(PiecePairIndex::maxPtypeOIndex == 32);
-    // roundup が 2^n かつ 2 以上であることの確認
-    BOOST_STATIC_ASSERT((PiecePairEvalBase::ROUND_UP 
-			 & (PiecePairEvalBase::ROUND_UP-1))
-			== 0);
-    BOOST_STATIC_ASSERT(PiecePairEvalBase::ROUND_UP >= 2);
+    namespace ppair
+    {
+      BOOST_STATIC_ASSERT(PiecePairIndex::maxPtypeOIndex == 32);
+      // roundup が 2^n かつ 2 以上であることの確認
+      BOOST_STATIC_ASSERT((PiecePairEvalBase::ROUND_UP 
+			   & (PiecePairEvalBase::ROUND_UP-1))
+			  == 0);
+      BOOST_STATIC_ASSERT(PiecePairEvalBase::ROUND_UP >= 2);
 
-    template class PiecePairEval<PiecePairRawTable>;
-  }
-}
+      template class PiecePairEval<PiecePairRawTable>;
+    } // namespace ppair
+  } // namespace eval
+} // namespace osl
 
-osl::eval::PiecePairRawTable::PiecePairRawTable()
+osl::eval::ppair::
+PiecePairRawTable::PiecePairRawTable()
 {
 }
 
-osl::eval::PiecePairRawTable::~PiecePairRawTable()
+osl::eval::ppair::
+PiecePairRawTable::~PiecePairRawTable()
 {
 }
 
-void osl::eval::PiecePairRawTable::writeInBinaryFile(const char *filename) const
+void osl::eval::ppair::
+PiecePairRawTable::writeInBinaryFile(const char *filename) const
 {
   std::ofstream os(filename);
   os.write(reinterpret_cast<const char*>(&*values.begin()), sizeof(values));
 }
 
-bool osl::eval::PiecePairRawTable::
+bool osl::eval::ppair::
+PiecePairRawTable::
 loadFromBinaryFile(const char *filename) const
 {
   std::cerr << "PiecePairRawTable loading  " << filename << "\n";
@@ -49,7 +56,8 @@ loadFromBinaryFile(const char *filename) const
   return true;
 }
 
-bool osl::eval::PiecePairRawTable::
+bool osl::eval::ppair::
+PiecePairRawTable::
 loadFromBinaryOnce(const char *filename) const
 {
   static std::string filename_memory;

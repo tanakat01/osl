@@ -1,7 +1,7 @@
 /* pairstat.cc
  */
 
-#include "osl/eval/piecePairEval.h"
+#include "osl/eval/ppair/piecePairRawEval.h"
 #include "osl/record/csaString.h"
 #include "osl/state/pawnMaskState.h"
 #include <iostream>

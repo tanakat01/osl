@@ -21,6 +21,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(CompositEvalTest);
 
 using namespace osl;
 using namespace osl::eval;
+using namespace osl::eval::ppair;
 
 void CompositEvalTest::testLoad()
 {

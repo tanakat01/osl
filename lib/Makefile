@@ -65,7 +65,7 @@ OBJS = 	\
 	container/moveVector.o container/moveLogProbVector.o \
 	container/pieceVector.o container/ptypeOPositionVector.o \
 	container/nearMask.o \
-	eval/pieceEval.o eval/piecePairEval.o \
+	eval/pieceEval.o eval/ppair/piecePairRawTable.o \
 	state/pawnMaskState.o state/evalHashEffectState.o \
 	state/numEffectState.o state/hashEffectState.o state/simpleState.o \
 	progress/ptypeProgress.o progress/effect5x3.o \

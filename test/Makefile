@@ -41,8 +41,8 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o \
 	container/moveLogProbVector.t.o \
 	misc/fixedCapacityVector.t.o misc/carray.t.o misc/carray2d.t.o \
 	misc/mask.t.o \
-	eval/piecePairEval.t.o eval/evalState.t.o eval/pieceEval.t.o \
-	eval/compositEval.t.o  \
+	eval/evalState.t.o eval/pieceEval.t.o eval/compositEval.t.o  \
+	eval/ppair/piecePairIndex.t.o \
 	state/pawnMaskState.t.o state/simpleHashState.t.o \
 	state/numEffectState.t.o effect/moveSignature.t.o \
 	effect/liberty8.t.o \
