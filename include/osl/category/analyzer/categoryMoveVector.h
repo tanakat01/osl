@@ -16,19 +16,22 @@ namespace osl
       struct CategoryMoves
       {
 	MoveLogProbVector moves;
-	const char *category;
-	CategoryMoves(const MoveLogProbVector&, const char *);
+	std::string category;
+	CategoryMoves(const MoveLogProbVector&, const std::string&);
       };
       class CategoryMoveVector
 	: public osl::slist<CategoryMoves>
       {
 	class Helper;
+	class DetailFinder;
       public:
 	CategoryMoveVector();
 	~CategoryMoveVector();
 	
 	template <class Categories>
 	void generateAndSet(const CategoryEnv& env);
+	template <class Categories>
+	void generateAndSetDetailed(const CategoryEnv& env);
       };
     } // namespace analyzer
   } // namespace category
