@@ -57,9 +57,11 @@ void osl::PiecePairEvalTable::loadFromTextFile(const char *filename) const
 #ifdef USE_STDIO
   FILE *fp = fopen(filename,"r");
   assert(maxPairIndex % 4 == 0);
-  for (unsigned int i=0; i<maxPairIndex; i+=4)
+  for (unsigned int i=0; i<maxPairIndex; i+=8)
   {
-    fscanf(fp, "%d %d %d %d",&values[i], &values[i+1], &values[i+2], &values[i+3]);
+    fscanf(fp, "%d %d %d %d %d %d %d %d",
+	   &values[i], &values[i+1], &values[i+2], &values[i+3],
+	   &values[i+4], &values[i+5], &values[i+6], &values[i+7]);
   }
   fclose(fp);
 #else
