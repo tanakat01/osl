@@ -17,9 +17,11 @@ class CategoryBigramTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(CategoryBigramTest);
   CPPUNIT_TEST(testGenerate);
+  CPPUNIT_TEST(test5x5);
   CPPUNIT_TEST_SUITE_END();
  public:
   void testGenerate();
+  void test5x5();
 };
 
 
@@ -114,4 +116,35 @@ void CategoryBigramTest::testGenerate()
   {
     CPPUNIT_ASSERT(lastMoves[i].getLogProb() <= 500);
   }
+}
+
+void CategoryBigramTest::test5x5()
+{
+  osl::record::csa::CsaString csa("P1-KY-KE *  *  *  * -GI-OU * \n"
+				  "P2 *  *  *  *  *  * -KI *  * \n"
+				  "P3-FU * -HI * -KA * -KE-FU-FU\n"
+				  "P4 *  *  * -FU *  * -FU *  * \n"
+				  "P5 * -FU *  * -KI *  *  * -KY\n"
+				  "P6+FU *  *  * -FU-FU+FU+GI * \n"
+				  "P7 * +FU+FU *  *  * +KE+FU * \n"
+				  "P8 *  *  * +HI+KI * +GI *  * \n"
+				  "P9+KY+KE *  *  * +KI+OU * -NY\n"
+				  "P+00KA\n"
+				  "P-00GI00FU00FU00FU00FU00FU\n"
+				  "-\n"
+				  "-0057GI\n");
+  osl::state::SimpleState initialState = csa.getInitialState();
+  osl::state::NumEffectState state(initialState);
+  osl::stl::vector<osl::Move> moves = csa.getRecord().getMoves();
+  osl::container::MoveStack history;
+
+  for (size_t i = 0; i < moves.size(); i++)
+  {
+    osl::ApplyMoveOfTurn::doMove(state, moves[i]);
+    history.push(moves[i]);
+  }
+  osl::container::MoveLogProbVector generatedMoves;
+  osl::category::CategoryEnv env(&state, 1000, &history, 0, 1);
+  osl::category::BigramDefense::generate(env, generatedMoves);
+  CPPUNIT_ASSERT_EQUAL((size_t)1, generatedMoves.size());
 }
