@@ -79,7 +79,7 @@ CsaLogger::resign(Player resigned)
 void osl::game_playing::
 CsaLogger::inputError(const char *message)
 {
-  output << "'input error: " << message << std::endl << std::flush;
+  output << "'!!! input error: " << message << std::endl << std::flush;
 }
 
 void osl::game_playing::

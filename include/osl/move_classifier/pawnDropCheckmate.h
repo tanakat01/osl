@@ -82,8 +82,6 @@ namespace osl
 	    != Piece::EMPTY())
 	  return false;
 	// どこにも逃げられない
-	if (canEscape(state, king_position, UL, to))
-	  return false;
 	return escape7(state, king_position, to);
       }
     };
@@ -96,6 +94,8 @@ bool osl::move_classifier::PawnDropCheckmate<P>::
 escape7(const State& state, Position king_position, Position to)
 {
   // U は歩
+  if (canEscape(state, king_position, UL, to))
+    return false;
   if (canEscape(state, king_position, UR, to))
     return false;
   if (canEscape(state, king_position, L, to))

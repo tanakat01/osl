@@ -45,10 +45,16 @@ CsaClient::readAndProcessCommand()
   try
   {
     const Move op_move=record::csa::strToMove(line, state->state());
-    if (! state->state().isValidMove(op_move, false))
+    const GameState::MoveType illegal_move = state->isIllegal(op_move);
+    if (illegal_move)
     {
-      // TODO: ²¦¼êÁÇÈ´¤­¥Á¥§¥Ã¥¯
       logger.inputError(line.c_str());
+      if (illegal_move == GameState::PAWN_DROP_FOUL)
+	logger.writeComment("pawn drop foul");
+      else if (illegal_move == GameState::UNSAFE_KING)
+	logger.writeComment("unsafe king");
+      else if (illegal_move == GameState::OTHER_INVALID)
+	logger.writeComment("other illegal move");
       return;
     }
     const Sennichite result = pushMove(op_move, op_think_time);
@@ -71,7 +77,7 @@ void osl::game_playing::
 CsaClient::processComputerMove(Move best_move, int my_think_time)
 {
   if ((best_move.isPass())
-      || (! state->state().isValidMove(best_move)))
+      || (state->isIllegal(best_move)))
   {
     os << "%TORYO\n";
     logger.resign(state->state().getTurn());

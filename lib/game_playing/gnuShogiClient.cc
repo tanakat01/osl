@@ -63,7 +63,8 @@ GnuShogiClient::readAndProcessCommand()
   if (isdigit(line[0]) || line[1] == '*') // FIXME
   {
     const Move op_move=record::psn::strToMove(line, state->state());
-    if (! state->state().isValidMove(op_move))
+    
+    if (state->isIllegal(op_move))
     {
       os << "Illegal move\n";
       logger.inputError(line.c_str());
@@ -96,7 +97,7 @@ GnuShogiClient::processComputerMove(Move best_move, int my_think_time)
 {
   const Player turn = state->state().getTurn();
   if ((best_move.isPass())
-      || (! state->state().isValidMove(best_move)))
+      || (state->isIllegal(best_move)))
   {
     os << ((alt(turn) == BLACK) ? "Black" : "White")
 	      << " mates!\n";

@@ -2,9 +2,12 @@
  */
 #include "osl/game_playing/gameState.h"
 #include "osl/game_playing/openingBookTracer.h"
-#include "osl/repetitionCounter.h"
+#include "osl/move_classifier/pawnDropCheckmate.h"
+#include "osl/move_classifier/moveAdaptor.h"
+#include "osl/effect_util/effectUtil.h"
 #include "osl/apply_move/doUndoMoveStack.h"
 #include "osl/container/moveStack.h"
+#include "osl/repetitionCounter.h"
 #include "osl/sennichite.h"
 
 struct osl::game_playing::GameState::State
@@ -42,6 +45,27 @@ GameState::pushMove(Move m)
   stack->counter.push(stack->state, m);
   stack->move_stack.push(stack->state, m);
   return result;
+}
+
+osl::game_playing::GameState::MoveType osl::game_playing::
+GameState::isIllegal(Move m) const
+{
+  if (! state().isValidMove(m, false))
+    return OTHER_INVALID;
+  typedef move_classifier::PlayerMoveAdaptor<move_classifier::PawnDropCheckmate>
+    PawnDropCheckmate_t;
+  if (PawnDropCheckmate_t::isMember(state(), m))
+    return PAWN_DROP_FOUL;
+
+  stack->move_stack.push(stack->state, m);
+  const bool unsafe_king
+    = EffectUtil::isKingInCheck(alt(state().getTurn()), state());
+  stack->move_stack.pop();
+  
+  if (unsafe_king)
+    return UNSAFE_KING;
+  
+  return VALID;
 }
 
 void osl::game_playing::
