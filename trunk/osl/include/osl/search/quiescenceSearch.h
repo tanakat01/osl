@@ -171,9 +171,16 @@ namespace osl
       template <Player P>
       bool examineTakeBack(const MoveVector& moves,
 			   int& cur_val, int& alpha, int beta, eval_t ev);
+
+      /** 末端の取り返し用 */
       template <Player P>
       bool examineTakeBack2(const MoveVector& moves,
-			    int& cur_val, int& alpha, int beta, eval_t ev);
+			    int& threat2, int& threat1, int beta, eval_t ev);
+      /** 末端の取り返し用 */
+      template <Player P, Ptype PTYPE>
+      bool generateAndExamineTakeBack2(MoveVector& moves, int& threat2, 
+				       int& threat1, int beta, eval_t ev);
+
       template <Player P>
       int staticValueWithThreat(eval_t ev, int alpha);
       template <Player P>

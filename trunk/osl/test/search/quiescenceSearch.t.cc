@@ -26,8 +26,8 @@ class QuiescenceSearchTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testCaptureCheckMate);
   CPPUNIT_TEST(testTakeBack);
   CPPUNIT_TEST(testThreat);
-  CPPUNIT_TEST(testCompare);
   CPPUNIT_TEST(testEquality);
+  CPPUNIT_TEST(testCompare);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testLose();
@@ -78,6 +78,7 @@ void QuiescenceSearchTest::testLose()
   const int val1 = searcher.search(BLACK, ev, newPosition(5,7));
   // TODO: まだ必死は認識できない
   // CPPUNIT_ASSERT_EQUAL(SearchEvalBase<PieceEval>::winValue(WHITE), val1);
+  // std::cerr << val1 << "\n";
   CPPUNIT_ASSERT(val1 < -1000);
 }
 void QuiescenceSearchTest::testForcedEscape()
@@ -694,6 +695,7 @@ bool QuiescenceSearchTest::betterThan(const char *l, const char *r)
     PieceEval ev(state_r);
     value_r = searcher.staticValueWithThreat(ev);
   }
+  // std::cerr << value_l << " > " << value_r << "\n";
   return ::osl::betterThan(state_l.getTurn(), value_l, value_r);
 }
 
@@ -750,6 +752,32 @@ void QuiescenceSearchTest::testCompare()
       "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
       "P8 *  *  *  *  * +KA * +HI * \n"
       "P9+KY+KE * +KI+OU+KI+GI+KE+KY\n"
+      "+\n";
+    CPPUNIT_ASSERT(betterThan(l, r));
+  }
+  {
+    // 二つの脅威 同じptype
+    const char *l = 
+      "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+      "P2 *  *  *  * -FU *  * -KA * \n"
+      "P3-FU-FU-FU-FU * -FU-FU-FU-FU\n"
+      "P4 * -HI *  * +GI *  *  *  * \n"
+      "P5 *  *  *  *  *  *  *  *  * \n"
+      "P6 * +GI *  *  *  *  *  *  * \n"
+      "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+      "P8 *  * +KI *  * +KA * +HI * \n"
+      "P9+KY+KE *  * +OU+KI * +KE+KY\n"
+      "+\n";
+    const char *r = 
+      "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+      "P2 *  *  *  * -FU *  * -KA * \n"
+      "P3-FU-FU-FU-FU * -FU-FU-FU-FU\n"
+      "P4 * -HI *  * +GI *  *  *  * \n"
+      "P5 *  *  *  *  *  *  *  *  * \n"
+      "P6 * +GI *  *  *  *  *  *  * \n"
+      "P7+FU * +FU+FU+FU+FU+FU+FU+FU\n"
+      "P8 * +FU+KI *  * +KA * +HI * \n"
+      "P9+KY+KE *  * +OU+KI * +KE+KY\n"
       "+\n";
     CPPUNIT_ASSERT(betterThan(l, r));
   }
