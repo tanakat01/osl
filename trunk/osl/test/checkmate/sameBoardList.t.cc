@@ -87,8 +87,8 @@ void SameBoardListTest::testAllocateBlack()
     = table.allocate<BLACK>(state.getHash().blackStand(), white_stand,
 			    path_black, counter);
   CPPUNIT_ASSERT(record);
-  CPPUNIT_ASSERT_EQUAL(1u, record->proofDisproof().proof());
-  CPPUNIT_ASSERT_EQUAL(1u, record->proofDisproof().disproof());
+  CPPUNIT_ASSERT_EQUAL(1u, record->proof());
+  CPPUNIT_ASSERT_EQUAL(1u, record->disproof());
   CPPUNIT_ASSERT_EQUAL((size_t)1u, counter);
 
   record->setProofDisproof(normalPdp);
@@ -115,8 +115,8 @@ void SameBoardListTest::testAllocateBlack()
   CPPUNIT_ASSERT(record2 != record);
   CPPUNIT_ASSERT_EQUAL((size_t)2u, counter);
 
-  CPPUNIT_ASSERT_EQUAL(3u, record2->proofDisproof().proof());
-  CPPUNIT_ASSERT_EQUAL(1u, record2->proofDisproof().disproof());
+  CPPUNIT_ASSERT_EQUAL(3u, record2->proof());
+  CPPUNIT_ASSERT_EQUAL(1u, record2->disproof());
 
   HashEffectState state3(CsaString( // 後手の歩が1枚少ない
 			   "P1+NY+TO *  *  *  * -OU-KE-KY\n"
@@ -138,8 +138,8 @@ void SameBoardListTest::testAllocateBlack()
 			    path_black, counter);
   CPPUNIT_ASSERT(record3);
   CPPUNIT_ASSERT(record3 != record);
-  CPPUNIT_ASSERT_EQUAL(1u, record3->proofDisproof().proof());
-  CPPUNIT_ASSERT_EQUAL(5u, record3->proofDisproof().disproof());
+  CPPUNIT_ASSERT_EQUAL(1u, record3->proof());
+  CPPUNIT_ASSERT_EQUAL(5u, record3->disproof());
   CPPUNIT_ASSERT_EQUAL((size_t)3u, counter);
 
   // propagate test
@@ -213,8 +213,8 @@ void SameBoardListTest::testAllocateWhite()
     = table.allocate<WHITE>(state.getHash().blackStand(), white_stand,
 			    path_white, counter);
   CPPUNIT_ASSERT(record);
-  CPPUNIT_ASSERT_EQUAL(1u, record->proofDisproof().proof());
-  CPPUNIT_ASSERT_EQUAL(1u, record->proofDisproof().disproof());
+  CPPUNIT_ASSERT_EQUAL(1u, record->proof());
+  CPPUNIT_ASSERT_EQUAL(1u, record->disproof());
   CPPUNIT_ASSERT_EQUAL((size_t)1u, counter);
   record->setProofDisproof(3,5);
 
@@ -238,8 +238,8 @@ void SameBoardListTest::testAllocateWhite()
 			    path_white, counter);
   CPPUNIT_ASSERT(record2);
   CPPUNIT_ASSERT(record2 != record);
-  CPPUNIT_ASSERT_EQUAL(1u, record2->proofDisproof().proof());
-  CPPUNIT_ASSERT_EQUAL(5u, record2->proofDisproof().disproof());
+  CPPUNIT_ASSERT_EQUAL(1u, record2->proof());
+  CPPUNIT_ASSERT_EQUAL(5u, record2->disproof());
   CPPUNIT_ASSERT_EQUAL((size_t)2u, counter);
 
   HashEffectState state3(CsaString( // 後手の歩が1枚少ない
@@ -262,8 +262,8 @@ void SameBoardListTest::testAllocateWhite()
 			    path_white, counter);
   CPPUNIT_ASSERT(record3);
   CPPUNIT_ASSERT(record3 != record);
-  CPPUNIT_ASSERT_EQUAL(3u, record3->proofDisproof().proof());
-  CPPUNIT_ASSERT_EQUAL(1u, record3->proofDisproof().disproof());
+  CPPUNIT_ASSERT_EQUAL(3u, record3->proof());
+  CPPUNIT_ASSERT_EQUAL(1u, record3->disproof());
   CPPUNIT_ASSERT_EQUAL((size_t)3u, counter);
 
   // propagate test

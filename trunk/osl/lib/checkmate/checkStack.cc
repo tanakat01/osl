@@ -86,8 +86,8 @@ operator<<(std::ostream& os, const CheckStackEntry& e)
     if (e.record->noPromoteMoves.size())
       os << " n " << e.record->noPromoteMoves.size();
 #endif
-    os << " p " << e.record->proofDisproof().proof() 
-       << " d " << e.record->proofDisproof().disproof()
+    os << " p " << e.record->proof() 
+       << " d " << e.record->disproof()
        << " " << e.record->filter;
     if (e.record->finalByDominance())
       os << " dom by " << e.record->finalByDominance();
