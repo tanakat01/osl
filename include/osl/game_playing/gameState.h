@@ -32,6 +32,7 @@ namespace osl
     private:
       struct State;
       boost::scoped_ptr<State> stack;
+      const SimpleState initial_state;
       explicit GameState(const State& src);
     public:
       explicit GameState(const SimpleState& initial_state);
@@ -49,6 +50,7 @@ namespace osl
       const hash::HashKeyStack& hashHistory() const;
       int moves() const;
       int ply() const { return moves() / 2 + 1; }
+      const SimpleState& getInitialState() const { return initial_state; }
 
       /**
        * GameState のコピーを作る．
