@@ -18,9 +18,11 @@ namespace osl{
  * - owner    : signed 
  */
 enum Move{
-  MOVE_MIN=0x8000000,
-  MOVE_MAX=0x7ffffff,
   MOVE_INVALID=0,
+  /** 32bit 確保するためのおまじない */
+  MOVE_MIN=-0x7ffffff,
+  /** 32bit 確保するためのおまじない */
+  MOVE_MAX=0x7ffffff,
 };
 
 /** 一局面辺りの合法手の最大値 
@@ -104,3 +106,7 @@ std::ostream& operator<<(std::ostream& os,const std::vector<Move>& moves);
  std::ostream& csaShow(std::ostream& os,const Move move);
 }
 #endif /* _MOVE_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

@@ -17,10 +17,12 @@ namespace osl{
  * どちらにしろ 16 bitでは収まらない
  */
 enum Piece{
-  PIECE_MIN= -0x80000000, // -0x7fffffff,
-  PIECE_MAX= 0x7fffffff,
   PIECE_EMPTY=NEW_PIECE(BLACK,PTYPE_EMPTY,0,OFFBOARD),
-  PIECE_EDGE=NEW_PIECE(WHITE,PTYPE_EDGE,0,OFFBOARD)
+  PIECE_EDGE=NEW_PIECE(WHITE,PTYPE_EDGE,0,OFFBOARD),
+  /** 32bit 確保するためのおまじない */
+  PIECE_MIN= -0x7fffffff,
+  /** 32bit 確保するためのおまじない */
+  PIECE_MAX=  0x7fffffff,
 };
 
 static inline Piece newPiece(Player owner,Ptype ptype,int num,Position position){

@@ -1,6 +1,11 @@
 #include "osl/piece.h"
+#include <boost/static_assert.hpp>
 #include <iostream>
+
 namespace osl{
+
+BOOST_STATIC_ASSERT(sizeof(Piece) == 4);
+
 const NumTable numTable;
 #if 0
 const NumToPtypeTable numToPtype;
@@ -150,3 +155,7 @@ class NumToMaskLowTable{
 };
 extern const NumToMaskLowTable numToMaskLow;
 #endif
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
