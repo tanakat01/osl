@@ -24,7 +24,7 @@ namespace osl{
  * - dummy    : 3 bit 
  * - promote? : 1 bit  
  * - capture ptype    : 4 bit 
- * - ptype    : 4 bit 
+ * - ptype    : 4 bit - promote moveの場合はpromote後のもの
  * - owner    : signed 
  */
   enum Move{
