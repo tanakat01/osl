@@ -344,7 +344,8 @@ namespace osl
      * @param action たとえば AlwayMoveAction
      */
     template<Player P,class Action>
-    void forEachEffect(Position pos,Action & action) const {
+    void forEachEffect(Position pos,Action & action) const
+    {
       const PieceMask pieceMask=getOnBoardMask(P)&getEffect(pos);
 #ifdef FAST_INT64
       mask_t mask=pieceMask.getMask(0);

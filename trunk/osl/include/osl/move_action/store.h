@@ -4,6 +4,7 @@
 #define _STOREMOVEACTION_H
 #include "osl/moveVector.h"
 #include "osl/piece.h"
+
 namespace osl
 {
   namespace move_action
@@ -32,13 +33,15 @@ namespace osl
        * @param isPromote - 成りか?
        * @param p - プレイヤー
        */
-      void unknownMove(Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p){
-	Move move=newMove(from,to,ptype,getPtype(p1),isPromote,p);
+      void unknownMove(Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p)
+      {
+	Move move = newMove(from,to,ptype,getPtype(p1),isPromote,p);
 	assert(isValid(move));
 	moves->push_back(move);
       }
       /** コマを打つMove */
-      void dropMove(Position to,Ptype ptype,Player p){
+      void dropMove(Position to,Ptype ptype,Player p)
+      {
 	Move move=newDrop(to,ptype,p);
 	assert(isValid(move));
 	moves->push_back(move);

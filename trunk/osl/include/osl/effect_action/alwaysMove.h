@@ -42,25 +42,32 @@ namespace osl
        * Ptypeをtemplate引数にできない場合
        */
       template<Player P>
-      void doAction(Piece p1,Position to){
+      void doAction(Piece p1,Position to)
+      {
 	Position from=getPosition(p1); 
 	Ptype ptype=getPtype(p1);
-	if(canPromote(ptype)){
-	  if (canPromotePosition<P>(to)){
+	if(canPromote(ptype))
+	{
+	  if (canPromotePosition<P>(to))
+	  {
 	    ac.unknownMove(from,to,state.getPieceAt(to),promote(ptype),true,P);
-	    if(canDropTo<P>(ptype,to)){
+	    if(canDropTo<P>(ptype,to))
+	    {
 	      ac.unknownMove(from,to,state.getPieceAt(to),ptype,false,P);
 	    }
 	  }
-	  else if (canPromotePosition<P>(from)){
+	  else if (canPromotePosition<P>(from))
+	  {
 	    ac.unknownMove(from,to,state.getPieceAt(to),promote(ptype),true,P);
 	    ac.unknownMove(from,to,state.getPieceAt(to),ptype,false,P);
 	  }
-	  else{
+	  else
+	  {
 	    ac.unknownMove(from,to,state.getPieceAt(to),ptype,false,P);
 	  }
 	}
-	else{
+	else
+	{
 	  ac.unknownMove(from,to,state.getPieceAt(to),ptype,false,P);
 	}
       }

@@ -62,7 +62,7 @@ namespace osl
 	
 	void operator()(Position p)
 	{
-	  (*searcher).template defense<PlayerTraits<P>::opponent>(depthLeft - 1, passLeft);
+	  (*searcher).template defense<PlayerTraits<P>::opponent>(depthLeft - 1, passLeft, p);
 	}
       };
 
@@ -79,22 +79,25 @@ namespace osl
 	
 	void operator()(Position p)
 	{
-	  (*searcher).template attack<PlayerTraits<P>::opponent>(depthLeft - 1, passLeft);
+	  (*searcher).template attack<PlayerTraits<P>::opponent>(depthLeft - 1, passLeft, p);
 	}
       };
       
     public:
       IdNtesukiSearcher(State& state, int nodeLimit, bool verbose)
 	: state(state), nodeLimit(nodeLimit), verbose(verbose),
-	  path(state.getTurn()), table(20000000, verbose)
+	  path(state.getTurn()), table(nodeLimit, verbose)
 #if USE_CHECKMATER
 	,checkmater(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, verbose)
 #endif
       {}
 
+      /**
+       * 攻める側の手
+       */
       template <Player P>
       void
-      attack(const int depthLeft, const int passLeft)
+      attack(const int depthLeft, const int passLeft, Position lastTo)
       {
 	assert(P == state.getTurn());
 	++nodeCount;
@@ -117,6 +120,7 @@ namespace osl
 	if (0 > depthLeft)
 	{
 	  result = newIdNtesukiUnknown(0);
+	  (*record)[passLeft] = result;
 	  return;
 	}
 
@@ -127,13 +131,12 @@ namespace osl
 	  if (isUnknown((*record)[passLeft - 1]) &&
 	      (*record)[passLeft - 1] < newIdNtesukiUnknown(depthLeft))
 	  {
-	    attack<P>(depthLeft, passLeft - 1);
+	    attack<P>(depthLeft, passLeft - 1, lastTo);
 	  }
 
 	  if (isSucceed((*record)[passLeft - 1]))
 	  {
 	    result = newIdNtesukiSuccess();
-	    //result = NTESUKI_YES;
 	    (*record)[passLeft] = result;
 	    return;
 	  }
@@ -146,20 +149,33 @@ namespace osl
 	  if (checkmater.template isWinningState<P>(20, state, path, checkmatemove))
 	  {
 	    result = newIdNtesukiSuccess();
-	    //result = NTESUKI_YES;
+	    (*record)[passLeft] = result;
+	    {
+	      DoUndoMoveLock lock(state, checkmatemove);
+	      record = table.allocate(state.getHash());
+	      (*record)[0] = result;
+	    }
 	    return;
 	  }
 	}
 #endif
-
+	/* 攻める手を生成 */
 	MoveVector moves;
-	GetAttackMoves::generate(static_cast<NumEffectState>(state), moves);
+	//王手をかけられている場合には逃げる手のみ生成
+	const Position kingPosition 
+	  = state.template getKingPosition<P>();
+	const bool underAttack
+	  = state.hasEffectBy(PlayerTraits<P>::opponent, kingPosition);
+
+	if (!underAttack)
+	  GetAttackMoves::generate(state, moves, lastTo);
+	else
+	  GenerateEscapeKing::generate(static_cast<NumEffectState>(state),moves);
 
 	/* 攻め手がなくなる→失敗 */
 	if (moves.empty())
 	{
 	  result = newIdNtesukiFail();
-	  //result = NTESUKI_NO;
 	  (*record)[passLeft] = result;
 	  return;
 	}
@@ -190,9 +206,12 @@ namespace osl
 	}
       }
 
+      /**
+       * 守る側の手
+       */
       template <Player P>
       void
-      defense(int depthLeft, int passLeft)
+      defense(int depthLeft, int passLeft, Position lastTo)
       {
 	assert(P == state.getTurn());
 	++nodeCount;
@@ -225,13 +244,12 @@ namespace osl
 	  if (isUnknown((*record)[passLeft - 1]) &&
 	      (*record)[passLeft - 1] < newIdNtesukiUnknown(depthLeft))
 	  {
-	    defense<P>(depthLeft, passLeft - 1);
+	    defense<P>(depthLeft, passLeft - 1, lastTo);
 	  }
 
 	  if (isSucceed((*record)[passLeft - 1]))
 	  {
 	    result = newIdNtesukiSuccess();
-	    //result = NTESUKI_YES;
 	    (*record)[passLeft] = result;
 	    return;
 	  }
@@ -259,7 +277,6 @@ namespace osl
 	  if (moves.empty())
 	  {
 	    result = newIdNtesukiSuccess();
-	    //result = NTESUKI_YES;
 	    (*record)[passLeft] = result;
 	    return;
 	  }
@@ -267,14 +284,13 @@ namespace osl
 	else// !underAttack
 #endif
 	{
-	  GetDefenseMoves::generate(static_cast<NumEffectState>(state), moves);
+	  GetDefenseMoves::generate(state, moves, lastTo);
 	  if (moves.empty())
 	  {
 #if USE_CHECKMATER
 	    if(underAttack)
 	    {
 	      result = newIdNtesukiFail();
-	      //result = NTESUKI_NO;
 	      (*record)[passLeft] = result;
 	      return;
 	    }
@@ -284,7 +300,6 @@ namespace osl
 	    {
 	      //パスできない! → 攻撃は失敗
 	      result = newIdNtesukiFail();
-	      //result = NTESUKI_NO;
 	      (*record)[passLeft] = result;
 	      return;
 	    }
@@ -292,7 +307,7 @@ namespace osl
 	    //パスをする
 	    state.changeTurn();
 	    path.pushMove(MOVE_INVALID);
-	    attack<PlayerTraits<P>::opponent>(depthLeft, passLeft - 1);
+	    attack<PlayerTraits<P>::opponent>(depthLeft, passLeft - 1, OFFBOARD);
 	    path.popMove(MOVE_INVALID);
 	    state.changeTurn();
 	    (*record)[passLeft] = result;
@@ -310,17 +325,27 @@ namespace osl
 	  ApplyMoveWithPath<P>::doUndoMove(state, path, moves[i], helper);
 	  if (isFail(result))
 	  {
+	    (*record)[passLeft] = result;
 	    return;
 	  }
 	  else if (isUnknown(result))
 	  {
 	    unknown = true;
+	    (*record)[passLeft] = result;
 	    return;
 	  }
 	  assert(isSucceed(result));
 	}
-	if (unknown) result = newIdNtesukiUnknown(depthLeft);
-	else assert(isSucceed(result));
+	if (unknown)
+	{
+	  result = newIdNtesukiUnknown(depthLeft);
+	  (*record)[passLeft] = result;
+	}
+	else
+	{
+	  assert(isSucceed(result));
+	  (*record)[passLeft] = result;
+	}
       }
       
       template <Player P>
@@ -330,15 +355,12 @@ namespace osl
 	result = newIdNtesukiUnknown(0);
 	for (passLimit = 0; !isSucceed(result); ++passLimit)
 	{
-	  //if (verbose) std::cerr << "\npass"<< passLimit;
-
+	  if (passLimit >= IdNtesukiRecord.size) return -1;
 	  result = newIdNtesukiUnknown(0);
 	  for (depthLimit = 0; isUnknown(result); ++depthLimit)
 	  {
-	    //if (verbose) std::cerr << "\ndepth"<< depthLimit;
 	    nodeCount = 0;
-	    attack<P>(depthLimit, passLimit);
-	    //if (verbose) std::cerr << "\nresult\t" << result << "\t" << nodeCount;
+	    attack<P>(depthLimit, passLimit, OFFBOARD);
 	  }
 	}
 	return --passLimit;
@@ -352,6 +374,9 @@ namespace osl
 	else
 	  return search<WHITE>();
       }
+
+      int getNodeCount() const {return nodeCount; }
+      IdNtesukiTable& getTable() { return table; }
     };
   } //ntesuki
 } //osl
