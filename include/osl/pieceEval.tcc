@@ -102,7 +102,7 @@ namespace osl
 	  for (Position pos=from-shortOffset;isEmpty(p=state.getPieceAt(pos));
 	       pos-=shortOffset)
 	    ;
-	  if (isOnBoardBy<P>(p)){
+	  if (isOnBoardByOwner<P>(p)){
 	    // 利きあり
 	    const int moveMask=ptypeTable.getMoveMask(getPtype(p));
 	    Direction dir=directionTable.getLongDirection<P>(positionDiff(to,from));
@@ -110,7 +110,7 @@ namespace osl
 	      myPiecesStore.store(p);
 	    }
 	  }
-	  else if (isOnBoardBy<Opponent>(p)){
+	  else if (isOnBoardByOwner<Opponent>(p)){
 	    // 利きあり
 	    const int moveMask=ptypeTable.getMoveMask(getPtype(p));
 	    Direction dir=directionTable.getLongDirection<P>(positionDiff(from,to));

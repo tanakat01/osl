@@ -32,7 +32,7 @@ namespace osl
 	const Position target 
 	  = kingPosition + directionTable.getOffset(Opponent, dir);
 	const Piece p = state.getPieceAt(target);
-	if (isOnBoardBy<Opponent>(p))
+	if (isOnBoardByOwner<Opponent>(p))
 	  return false;		// 自分の駒がいたら移動不能
 	if (! isOnBoard(target))
 	  return false;

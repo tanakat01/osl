@@ -118,7 +118,7 @@ namespace osl
 	  for(;isEmpty(p1=state.getPieceAt(pos2));pos2-=o1) ;
 	  if (pos2==from)
 	  {
-	    if (isOnBoardBy<P>(p))
+	    if (isOnBoardByOwner<P>(p))
 	    { 
 	      Open<P>::generate
 		(state,from,p,action,target,

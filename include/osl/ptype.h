@@ -615,12 +615,12 @@ namespace osl
   }
 
 
-  static const PtypeO PTYPEO_EMPTY=newPtypeO(BLACK,PTYPE_EMPTY);
-  static const PtypeO PTYPEO_EDGE=newPtypeO(WHITE,PTYPE_EDGE);
+  const PtypeO PTYPEO_EMPTY=newPtypeO(BLACK,PTYPE_EMPTY);
+  const PtypeO PTYPEO_EDGE=newPtypeO(WHITE,PTYPE_EDGE);
   
   std::ostream& operator<<(std::ostream& os,const PtypeO ptypeO);
   
-  static const int PTYPEO_SIZE=PTYPEO_MAX-PTYPEO_MIN+1;
+  const int PTYPEO_SIZE=PTYPEO_MAX-PTYPEO_MIN+1;
   
   enum EffectContent{
   };
@@ -651,7 +651,10 @@ namespace osl
   {
     return effectOffset(eval)!=0;
   }
-  static const EffectContent directEffectVal=static_cast<EffectContent>(1);
+  inline EffectContent directEffectVal() 
+  {
+    return static_cast<EffectContent>(1); 
+  }
   inline EffectContent offsetEffectVal(int offset)
   {
     return static_cast<EffectContent>(offset<<1);

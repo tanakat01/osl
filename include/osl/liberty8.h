@@ -161,7 +161,7 @@ Liberty8<P>::Liberty8(State const& state, Position target)
   /**
    * targetには必ず P 側の駒があるべき
    */
-  assert(isOnBoardBy<P>(state.getPieceAt(target)));
+  assert(isOnBoardByOwner<P>(state.getPieceAt(target)));
   /**
    * 10近傍の駒の有無を記録
    * 本当は8近傍で良いのだが

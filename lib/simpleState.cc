@@ -354,7 +354,7 @@ namespace osl
 	  return false;
 	}
 	// その offsetの動きがptypeに関してvalidか?
-	if (ptypeTable.getEffect(getPtypeO(fromPiece),from,to)!=directEffectVal){
+	if (ptypeTable.getEffect(getPtypeO(fromPiece),from,to)!=directEffectVal()){
 	  const Offset o=effectOffset(ptypeTable.getEffect(getPtypeO(fromPiece),from,to));
 	  if (o==0){
 	    if (showError){
@@ -411,7 +411,7 @@ namespace osl
 	const Piece fromPiece=getPieceAt(from);
 	// その offsetの動きがptypeに関してvalidか?
 	if (ptypeTable.getEffect(getPtypeO(fromPiece),positionDiff(to,from))
-	    != directEffectVal)
+	    != directEffectVal())
 	  {
 	    const Offset o = 
 	      effectOffset(ptypeTable.getEffect(getPtypeO(fromPiece),positionDiff(to,from)));

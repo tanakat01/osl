@@ -5,9 +5,9 @@
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
-class pieceTest : public CppUnit::TestFixture 
+class PieceTest : public CppUnit::TestFixture 
 {
-  CPPUNIT_TEST_SUITE( pieceTest );
+  CPPUNIT_TEST_SUITE( PieceTest );
   CPPUNIT_TEST( testShow );
   CPPUNIT_TEST( testSize );
   CPPUNIT_TEST( testBsf );
@@ -33,13 +33,13 @@ class pieceTest : public CppUnit::TestFixture
 using namespace osl;
 extern bool isShortTest;
 
-CPPUNIT_TEST_SUITE_REGISTRATION(pieceTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(PieceTest);
 
-void pieceTest::testSize(){
+void PieceTest::testSize(){
   CPPUNIT_ASSERT_EQUAL(sizeof(int), sizeof(Piece));
 }
 
-void pieceTest::testShow(){
+void PieceTest::testShow(){
   if (! isShortTest)
   {
     for(int num=0;num<PIECE_SIZE;num++)
@@ -50,13 +50,13 @@ void pieceTest::testShow(){
   //  std::cerr << newPiece(BLACK,PPAWN,0,newPosition(7,5)) << std::endl;
   //  std::cerr << newPiece(WHITE,KING,30,newPosition(1,9)) << std::endl;
 }
-void pieceTest::testBsf(){
-  // std::cerr << std::endl << "pieceTest::testBsf()" << std::endl;
+void PieceTest::testBsf(){
+  // std::cerr << std::endl << "PieceTest::testBsf()" << std::endl;
   for(unsigned int i=1;i<i+11111;i+=11111){
     CPPUNIT_ASSERT( bsf(i)==slowbsf(i) || (std::cerr << std::setbase(16)  << "," << i << "," << bsf(i) << "," << slowbsf(i) << std::setbase(10) << std::endl,0));
   }
 }
-void pieceTest::testAddPosition(){
+void PieceTest::testAddPosition(){
   Piece p1=newPiece(BLACK,PPAWN,0,newPosition(7,5));
   CPPUNIT_ASSERT( getPosition(p1)==newPosition(7,5));
   p1+=newOffset(1,2);
@@ -64,37 +64,37 @@ void pieceTest::testAddPosition(){
   p1=setPosition(p1,newPosition(6,4));
   CPPUNIT_ASSERT( p1==newPiece(BLACK,PPAWN,0,newPosition(6,4)));
 }
-void pieceTest::testIsEmpty(){
+void PieceTest::testIsEmpty(){
   CPPUNIT_ASSERT( !isEmpty(newPiece(BLACK,PPAWN,0,newPosition(8,7))));
   CPPUNIT_ASSERT( !isEmpty(newPiece(WHITE,KING,30,newPosition(6,4))));
   CPPUNIT_ASSERT( isEmpty(PIECE_EMPTY));
   CPPUNIT_ASSERT( !isEmpty(PIECE_EDGE));
 }
-void pieceTest::testIsEdge(){
+void PieceTest::testIsEdge(){
   CPPUNIT_ASSERT( !isEdge(newPiece(BLACK,PPAWN,0,newPosition(8,7))));
   CPPUNIT_ASSERT( !isEdge(newPiece(WHITE,KING,30,newPosition(6,4))));
   CPPUNIT_ASSERT( !isEdge(PIECE_EMPTY));
   CPPUNIT_ASSERT( isEdge(PIECE_EDGE));
 }
-void pieceTest::testIsOnBoardBy(){
+void PieceTest::testIsOnBoardBy(){
   Piece p1=newPiece(BLACK,PPAWN,0,newPosition(8,7));
   Piece p2=newPiece(WHITE,KING,30,newPosition(6,4));
   Piece p3=newPiece(BLACK,PAWN,0,OFFBOARD);
   Piece p4=newPiece(WHITE,ROOK,39,OFFBOARD);
-  CPPUNIT_ASSERT( isOnBoardBy<BLACK>(p1));
-  CPPUNIT_ASSERT( !isOnBoardBy<WHITE>(p1));
-  CPPUNIT_ASSERT( !isOnBoardBy<BLACK>(p2));
-  CPPUNIT_ASSERT( isOnBoardBy<WHITE>(p2));
-  CPPUNIT_ASSERT( !isOnBoardBy<BLACK>(p3));
-  CPPUNIT_ASSERT( !isOnBoardBy<WHITE>(p3));
-  CPPUNIT_ASSERT( !isOnBoardBy<BLACK>(p4));
-  CPPUNIT_ASSERT( !isOnBoardBy<WHITE>(p4));
-  CPPUNIT_ASSERT( !isOnBoardBy<BLACK>(PIECE_EMPTY));
-  CPPUNIT_ASSERT( !isOnBoardBy<WHITE>(PIECE_EMPTY));
-  CPPUNIT_ASSERT( !isOnBoardBy<BLACK>(PIECE_EDGE));
-  CPPUNIT_ASSERT( !isOnBoardBy<WHITE>(PIECE_EDGE));
+  CPPUNIT_ASSERT( isOnBoardByOwner<BLACK>(p1));
+  CPPUNIT_ASSERT( !isOnBoardByOwner<WHITE>(p1));
+  CPPUNIT_ASSERT( !isOnBoardByOwner<BLACK>(p2));
+  CPPUNIT_ASSERT( isOnBoardByOwner<WHITE>(p2));
+  CPPUNIT_ASSERT( !isOnBoardByOwner<BLACK>(p3));
+  CPPUNIT_ASSERT( !isOnBoardByOwner<WHITE>(p3));
+  CPPUNIT_ASSERT( !isOnBoardByOwner<BLACK>(p4));
+  CPPUNIT_ASSERT( !isOnBoardByOwner<WHITE>(p4));
+  CPPUNIT_ASSERT( !isOnBoardByOwner<BLACK>(PIECE_EMPTY));
+  CPPUNIT_ASSERT( !isOnBoardByOwner<WHITE>(PIECE_EMPTY));
+  CPPUNIT_ASSERT( !isOnBoardByOwner<BLACK>(PIECE_EDGE));
+  CPPUNIT_ASSERT( !isOnBoardByOwner<WHITE>(PIECE_EDGE));
 }
-void pieceTest::testPromote(){
+void PieceTest::testPromote(){
   Piece p1=newPiece(BLACK,PAWN,0,newPosition(8,7));
   Piece p2=promote(p1);
   CPPUNIT_ASSERT( p2==newPiece(BLACK,PPAWN,0,newPosition(8,7)));
@@ -109,7 +109,7 @@ void pieceTest::testPromote(){
   Piece p7=checkUnpromote(p2,1);
   CPPUNIT_ASSERT( p1==p7 );
 }
-void pieceTest::testPieceMask(){
+void PieceTest::testPieceMask(){
   PieceMask pm;
   // std::cerr << pm << std::endl;
   for(int i=0;i<40;i++)

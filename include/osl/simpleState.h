@@ -325,15 +325,9 @@ namespace osl
       Piece p;
       Position pos;
       for(pos=from+offset;isEmpty(p=getPieceAt(pos));pos+=offset);
-#if 0
-      /** バグあり，これでは玉方のopenも見てしまう 
-       * hasEffectFromToでもう一度，isEmptyBetweenを呼んでしまう．
-       */
-      if(!isEdge(p) && hasEffectFromTo(getPtypeO(p),pos,kingPosition)){
-#else
-      if(isOnBoardBy<PlayerTraits<P>::opponent>(p) && 
-	 hasEffect(ptypeTable.getEffect(getPtypeO(p),pos,kingPosition))){
-#endif
+      if(isOnBoardByOwner<PlayerTraits<P>::opponent>(p) 
+	 && hasEffect(ptypeTable.getEffect(getPtypeO(p),pos,kingPosition)))
+      {
 	if(setPiece) attackPiece=p;
 	return true;
       }
@@ -373,7 +367,7 @@ namespace osl
       for (int num=first; num<last; ++num)
       {
 	Piece p=getPieceOf(num);
-	if (isOnBoardBy<P>(p)){
+	if (isOnBoardByOwner<P>(p)){
 	  func(p);
 	}
       }
@@ -546,7 +540,7 @@ namespace osl
       /**
        * PTYPE_EDGEがきても大丈夫だが，assertが入ってしまったので
        */
-      if(isOnBoardBy<P>(p) &&
+      if(isOnBoardByOwner<P>(p) &&
 	 (ptypeTable.getMoveMask(getPtype(p))&DirectionTraits<Dir>::mask)!=0)
 	return true;
       return false;
@@ -646,7 +640,7 @@ namespace osl
     if(Type==BISHOP){
       for(int num=36;num<=37;num++){
 	Piece p=getPieceOf(num);
-	if(isOnBoardBy<P>(p)){
+	if(isOnBoardByOwner<P>(p)){
 	  Position pos1=getPosition(p);
 	  EffectContent effect=ptypeTable.getEffectNotLongU(getPtypeO(p),pos,pos1);
 	  if(hasEffect(effect)){
@@ -665,7 +659,7 @@ namespace osl
     else if(Type==ROOK){
       for(int num=38;num<=39;num++){
 	Piece p=getPieceOf(num);
-	if(isOnBoardBy<P>(p)){
+	if(isOnBoardByOwner<P>(p)){
 	  Position pos1=getPosition(p);
 	  EffectContent effect=ptypeTable.getEffectNotLongU(getPtypeO(p),pos,pos1);
 	  if(hasEffect(effect)){
@@ -757,7 +751,7 @@ namespace osl
     }
     for(int num=36;num<=39;num++){
       Piece p=getPieceOf(num);
-      if(isOnBoardBy<P>(p)){
+      if(isOnBoardByOwner<P>(p)){
 	Position pos1=getPosition(p);
 	EffectContent effect=ptypeTable.getEffectNotLongU(getPtypeO(p),pos1,pos);
 	if(hasEffect(effect)){

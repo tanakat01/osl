@@ -76,23 +76,34 @@ namespace osl{
   }
 
   /**
-   * piece がプレイヤーPの持ち物でかつボード上にある駒の場合は true
+   * piece がプレイヤーPの持ち物でかつボード上にある駒の場合は true.
    * 敵の駒だったり，駒台の駒だったり，PIECE_EMPTY, PIECE_EDGEの場合は false
    * @param P(template) - プレイヤー
    * @param piece - 
    */
   template<Player P>
-  bool isOnBoardBy(Piece piece);
-
+  bool isOnBoardByOwner(Piece piece);
 
   template<> inline
-  bool isOnBoardBy<BLACK>(Piece piece){
+  bool isOnBoardByOwner<BLACK>(Piece piece){
     return static_cast<int>(static_cast<unsigned int>(piece)&0xfff000ff)>0;
   }
 
   template<> inline
-  bool isOnBoardBy<WHITE>(Piece piece){
+  bool isOnBoardByOwner<WHITE>(Piece piece){
     return (static_cast<unsigned int>(piece)&0xfff000ff)>0xfff00000;
+  }
+
+  /**
+   * isOnBoardByOwner の通常関数のバージョン.
+   * 速いわけではないが，便宜のため．
+   */
+  inline bool isOnBoardByOwner(Player owner, Piece piece)
+  {
+    if (owner == BLACK)
+      return isOnBoardByOwner<BLACK>(piece);
+    else
+      return isOnBoardByOwner<WHITE>(piece);
   }
 
   inline bool validNum(int num){
@@ -188,7 +199,7 @@ namespace osl{
   std::ostream& operator<<(std::ostream& os,const Piece piece);
   std::ostream& csaShow(std::ostream& os,const Piece piece);
 
-  static const int PIECE_SIZE=40;
+  const int PIECE_SIZE=40;
 
   class NumTable{
   private:
