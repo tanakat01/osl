@@ -23,9 +23,6 @@
 #define ROOT_DISPROOF_TOL 65536ul
 
 
-/** 途中のノードでカウントチェックをさせない場合は以下を定義する */ 
-// #define CHECKMATE_NO_INTERNAL_COUNT_CHECK
-
 /** 打歩詰と普通の不詰を区別するときに定義
  * 定義しないと PawnCheckMate を返すべきところで NoCheckMate が帰ることがある
  * 定義すると，打歩詰になるまで，飛角歩が成らない手は読まない最適化を行う
@@ -126,20 +123,8 @@ inline
 bool osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
 exceedNodeCount(unsigned int futureCost) const
 {
-  return  (nodeCount > searchNodeLimit)
-    || (nodeCount + futureCost > searchNodeLimit);
-}
-
-template<typename State,class Table,class HEstimator,class CostEstimator>
-inline
-bool osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
-exceedNodeCountInternal(unsigned int futureCost) const
-{
-#ifdef CHECKMATE_NO_INTERNAL_COUNT_CHECK
-  return false;
-#else
-  return exceedNodeCount(futureCost);
-#endif
+  return (nodeCount + futureCost > searchNodeLimit) 
+    || (nodeCount > searchNodeLimit);
 }
 
 template<typename State,class Table,class HEstimator,class CostEstimator>
@@ -226,7 +211,24 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 
     check_assert(bestMove != record->moves.end());
     record->bestMove = &*bestMove;
-    if (bestMove->record && getProof(bestMove->record->proofDisProof)==0)
+
+    if (! bestMove->record)
+    {
+      CheckTableUtil::allocateRecord
+	(bestMove->record, table, 
+	 state->getHash().newHashWithMove(bestMove->move), record);
+      if (bestMove->record->isVisited
+	  || isPawnDropFoul(bestMove->record->proofDisProof, 
+			    bestMove->move)
+	  || (getProof(bestMove->record->proofDisProof)
+	      && ((bestMove->record->proofDisProof
+		   != CheckHashRecord::initialProofDisProof())
+		  || (bestMove->record->distance <= record->distance))))
+	continue; // confluence or something found by using dominance, so perform selection again
+    }
+
+    check_assert(bestMove->record && (! bestMove->record->isVisited));
+    if (getProof(bestMove->record->proofDisProof)==0)
     {
       check_assert(! isPawnDropFoul(bestMove->record->proofDisProof, 
 				    bestMove->move));
@@ -238,7 +240,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     if (childBestProofNumber>=proofLimit 
 	|| currentDisProofNumber>=disProofLimit
 	|| currentDisProofNumber==0
-	|| exceedNodeCountInternal(childBestProofNumber))
+	|| exceedNodeCount(childBestProofNumber))
     {
       CheckMateRecorder::setLeaveReason("limit over");
       check_assert(currentDisProofNumber <= DISPROOF_LIMIT);
@@ -247,19 +249,6 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
       return;
     }
 
-    if (! bestMove->record)
-    {
-      CheckTableUtil::allocateRecord
-	(bestMove->record, table, 
-	 state->getHash().newHashWithMove(bestMove->move), record);
-      if ((bestMove->record->proofDisProof
-	   != CheckHashRecord::initialProofDisProof())
-	  || (bestMove->record->distance <= record->distance)
-	  || (bestMove->record->isVisited))
-	continue; // confluence or something found by using dominance, so perform selection again
-    }
-
-    check_assert(bestMove->record && (! bestMove->record->isVisited));
 #ifndef NDEBUG
     const ProofDisProof& pdp = bestMove->record->proofDisProof;
 #endif
@@ -415,36 +404,37 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     }
     check_assert(bestMove != record->moves.end());
     record->bestMove = &*bestMove;
-    if (bestMove->record)
-    {
-      if (getDisProof(bestMove->record->proofDisProof)==0)
-      {
-	record->propagateNoCheckMate(bestMove->record->proofDisProof);
-	CheckMateRecorder::setLeaveReason("no checkmate found");
-	return; // 詰みなし
-      }
-      if (bestMove->record->isVisited)
-      {
-	record->proofDisProof = LoopDetection;
-	CheckMateRecorder::setLeaveReason("loop found");
-	return; // 詰みなし
-      }
-    }
-    else // (! bestMove->record)
+
+    if (! bestMove->record)
     {
       CheckTableUtil::allocateRecord
 	(bestMove->record, table, 
 	 state->getHash().newHashWithMove(bestMove->move), record);
-      if ((bestMove->record->proofDisProof 
-	   != CheckHashRecord::initialProofDisProof())
-	  || (bestMove->record->isVisited)
-	  || (bestMove->record->distance <= record->distance))
+      if ((! bestMove->record->isVisited)
+	  && getDisProof(bestMove->record->proofDisProof)
+	  && ((bestMove->record->proofDisProof 
+	       != CheckHashRecord::initialProofDisProof())
+	      || (bestMove->record->distance <= record->distance)))
 	continue; // confluence or something found by using dominance, so perform selection again
+    }
+
+    check_assert(bestMove->record);
+    if (getDisProof(bestMove->record->proofDisProof)==0)
+    {
+      record->propagateNoCheckMate(bestMove->record->proofDisProof);
+      CheckMateRecorder::setLeaveReason("no checkmate found");
+      return; // 詰みなし
+    }
+    if (bestMove->record->isVisited)
+    {
+      record->proofDisProof = LoopDetection;
+      CheckMateRecorder::setLeaveReason("loop found");
+      return; // 詰みなし
     }
 
     if (childBestDisProofNumber>=disProofLimit 
 	|| currentProofNumber>=proofLimit
-	|| exceedNodeCountInternal(currentProofNumber))
+	|| exceedNodeCount(currentProofNumber))
     {
       check_assert(currentProofNumber);
       check_assert(currentProofNumber<=PROOF_LIMIT);

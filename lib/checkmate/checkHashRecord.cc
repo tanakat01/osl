@@ -29,10 +29,6 @@ selectBestAttackMove(unsigned int& childBestProofNumber,
 #ifdef CHECK_DELAY_UPWARDS
       if (! upwardMoves.empty())
       {
-	for (CheckMoveList::iterator p=upwardMoves.begin();
-	     p!=upwardMoves.end(); ++p)
-	  if (distance > p->record->distance)
-	    distance = p->record->distance;
 	moves.splice(moves.begin(), upwardMoves);
 	useMaxInsteadOfSum = true;
 	continue;
@@ -107,17 +103,20 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
   unsigned int sumProofs = 0;
   for (CheckMoveList::iterator p=moves.begin(); p!=moves.end(); ++p)
   {
-    if (p->record && p->record->isVisited)
-    {
-      updateBestResultInSolvedAttack(LoopDetection);
-      continue;
-    }
 #ifndef NDEBUG
     const Move move=p->move;
 #endif
     unsigned int childProof, childDisProof;
     if (p->record)
     {
+      if (p->record->isVisited)
+      {
+	updateBestResultInSolvedAttack(LoopDetection);
+	continue;
+      }
+      if (distance > p->record->distance)
+	distance = p->record->distance;
+
       const ProofDisProof& childProofDisProof = p->record->proofDisProof;
       childProof=getProof(childProofDisProof);
       childDisProof=getDisProof(childProofDisProof);
@@ -128,7 +127,6 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
 	bestChild = p;
 	return 0;
       }
-
     }
     else
     {
@@ -195,12 +193,6 @@ selectBestDefenseMove(unsigned int& childBestDisProofNumber,
 #ifdef CHECK_DELAY_UPWARDS
       if (! upwardMoves.empty())
       {
-	for (CheckMoveList::const_iterator p=upwardMoves.begin(); 
-	     p!=upwardMoves.end(); ++p)
-	{
-	  if (distance > p->record->distance)
-	    distance = p->record->distance;
-	}
 	moves.splice(moves.begin(), upwardMoves);
 	useMaxInsteadOfSum = true;
 	continue;
@@ -270,6 +262,9 @@ selectBestDefenseMoveMain(unsigned int& childBestDisProofNumber,
 
     if (p->record)
     {
+      if (distance > p->record->distance)
+	distance = p->record->distance;
+
       const ProofDisProof& childProofDisProof = p->record->proofDisProof;
       childProof=getProof(childProofDisProof);
       childDisProof=getDisProof(childProofDisProof);
