@@ -359,7 +359,9 @@ retryByLowerF(SimpleHashRecord *record, int limit,
 					   threshold);
     if (base_t::table->isVerbose())
       std::cerr << "low fail " << threshold << "\n";
+#ifndef NDEBUG
     const int old_threshold = threshold;
+#endif
     for (typename SearchMoveSorter<P>::const_iterator p=lower_moves.begin(); p!=lower_moves.end(); ++p)
       moves.push_back(p->second);
     lower_moves.clear();
