@@ -68,27 +68,27 @@ namespace osl
       struct CategoryHelper
       {
 	const Policy& policy;
-	MoveLogProb *bestMove;
-	int *maxVal;
+	MoveLogProb *best_move;
+	int *max_val;
 	MoveLogProbSet *tried;
 	CategoryHelper(const Policy& h, MoveLogProb *b, int *m,
 		       MoveLogProbSet *t=0)
-	  : policy(h), bestMove(b), maxVal(m), tried(t)
+	  : policy(h), best_move(b), max_val(m), tried(t)
 	{
 	}
 	template <bool isKingEscape>
-	bool operator()(const char *categoryName, MoveLogProbVector& moves)
+	bool operator()(const char *category_name, MoveLogProbVector& moves)
 	{
 	  if (hasRecord)
 	  {
 	    assert(tried);
 	    return (*policy.searcher).template examineMoves<P,Policy,isKingEscape>
-	      (categoryName, moves, policy, *bestMove, *maxVal, *tried);
+	      (category_name, moves, policy, *best_move, *max_val, *tried);
 	  }
 	  else
 	  {
 	    return (*policy.searcher).template examineMoves<P,Policy,isKingEscape>
-	      (categoryName, moves, policy, *bestMove, *maxVal);
+	      (category_name, moves, policy, *best_move, *max_val);
 	  }
 	}
       };
@@ -113,15 +113,15 @@ searchWithMove(const MoveLogProb& ml, Helper& helper)
 }
 
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-template <osl::Player P, class Policy, bool isKingEscape>
+template <osl::Player Turn, class Policy, bool isKingEscape>
 bool osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>::
-examineMoves(const char *categoryName, const MoveLogProbVector& moves, 
+examineMoves(const char *category_name, const MoveLogProbVector& moves, 
 	     const Policy& policy,
-	     MoveLogProb& bestMove, int& maxVal, MoveLogProbSet& triedMoves)
+	     MoveLogProb& best_move, int& max_val, MoveLogProbSet& triedMoves)
 {
-  assert(P == state.getTurn());
-  base_t::recorder.newCategory(categoryName, curLimit);
-  bool tryNext = true;
+  assert(Turn == state.getTurn());
+  base_t::recorder.newCategory(category_name, curLimit);
+  bool try_next = true;
   for(MoveLogProbVector::const_iterator p=moves.begin(); p!=moves.end(); p++)
   {
     if ((! isKingEscape)
@@ -138,34 +138,39 @@ examineMoves(const char *categoryName, const MoveLogProbVector& moves,
       if (! triedMoves.assignIfBetter(*p, 0))
 	continue;
     }
-    if (tryNext)
+    if (try_next)
     {
-      tryNext = (! policy.searchWithMove(*p, maxVal, bestMove));
-      assert(tryNext || (! base_t::isWinValue(alt(P),maxVal)));
+      try_next = (! policy.searchWithMove(*p, max_val, best_move));
+      assert(try_next || (! base_t::isWinValue(alt(Turn),max_val)));
     }
     // cut する場合でも残りの指手を triedMoves に記録しないと次の
     // メモリテストではまる
   }
-  return tryNext;
+  return try_next;
 }
 
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-template <osl::Player P, class Policy, bool isKingEscape>
+template <osl::Player Turn, class Policy, bool isKingEscape>
 inline 
 bool osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>::
-examineMoves(const char *categoryName, const MoveLogProbVector& moves, 
-	     const Policy& policy, MoveLogProb& bestMove, int& maxVal)
+examineMoves(const char *category_name, const MoveLogProbVector& moves, 
+	     const Policy& policy, MoveLogProb& best_move, int& max_val)
 {
-  assert(P == state.getTurn());
-  base_t::recorder.newCategory(categoryName, curLimit);
+  assert(Turn == state.getTurn());
+  base_t::recorder.newCategory(category_name, curLimit);
   for(MoveLogProbVector::const_iterator p=moves.begin(); p!=moves.end(); p++)
   {
     if ((! isKingEscape)
 	&& ShouldPromoteCut::canIgnore(p->getMove()))
       continue;
-    if (policy.searchWithMove(*p, maxVal, bestMove))
+    if (policy.searchWithMove(*p, max_val, best_move))
     {
-      assert(! base_t::isWinValue(alt(P),maxVal));
+      if (base_t::isWinValue(alt(Turn),max_val))
+      {
+	std::cerr << state << category_name << " " << moves << "\n";
+	history.dump();
+      }
+      assert(! base_t::isWinValue(alt(Turn),max_val));
       return false;
     }
   }
@@ -175,31 +180,31 @@ examineMoves(const char *categoryName, const MoveLogProbVector& moves,
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P, class Policy>
 int osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>::
-searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
+searchAllMoves(const Policy& policy, MoveLogProb& best_move)
 {
 #ifndef NDEBUG
   const int MaxLimit = 4096;
 #endif
   assert(curLimit < MaxLimit);
-  int maxVal=base_t::minusInfty(P);
+  int max_val=base_t::minusInfty(P);
   const Player Opponent = PlayerTraits<P>::opponent;
   // 自分の番で相手の王に利きがある => 直前の相手の手が非合法手 => 勝ち
   if (EffectUtil::isKingInCheck(Opponent,state)) {
-    maxVal = base_t::winValue(P);
-    base_t::recorder.recordLeaf(maxVal, curLimit);
-    return maxVal;
+    max_val = base_t::winValue(P);
+    base_t::recorder.recordLeaf(max_val, curLimit);
+    return max_val;
   }
 
   // テーブルにある値を調べる
-  const MoveLogProb *bestMoveInTable=0;
+  const MoveLogProb *best_move_in_table=0;
   SimpleHashRecord *record = base_t::table->find(state.getHash());
   if (record)
   {
-    if (policy.isOutOfWindow(P, *record, curLimit, maxVal, base_t::recorder))
-      return maxVal;
+    if (policy.isOutOfWindow(P, *record, curLimit, max_val, base_t::recorder))
+      return max_val;
       
-    assert(maxVal == base_t::minusInfty(P));
-    bestMoveInTable = &(record->bestMove);
+    assert(max_val == base_t::minusInfty(P));
+    best_move_in_table = &(record->bestMove);
   }
 
   /** 詰将棋に渡す深さ root の下だけ大きめに．あまり深い時はoracle だけ */
@@ -231,7 +236,7 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
     }
   }
 #endif
-  bestMove = MoveLogProb();	// invalidate
+  best_move = MoveLogProb();	// invalidate
 
   if (curLimit < 100)
   {
@@ -246,29 +251,29 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
   }
 
   // テーブルにある手を試す
-  if (bestMoveInTable && validTableMove(state, *bestMoveInTable, curLimit))
+  if (best_move_in_table && validTableMove(state, *best_move_in_table, curLimit))
   {
-    MoveLogProb tryingMove=*bestMoveInTable;
-    assert(tryingMove.getLogProb() >= Probabilities_t::tableMove);
-    // tryingMove.setLogProbAtMost(Probabilities_t::tableMove);
+    MoveLogProb trying_move=*best_move_in_table;
+    assert(trying_move.getLogProb() >= Probabilities_t::tableMove);
+    // trying_move.setLogProbAtMost(Probabilities_t::tableMove);
     if (Policy::isBestMoveExtension)
-      tryingMove.setLogProbAtMost(Probabilities_t::reSearch);
+      trying_move.setLogProbAtMost(Probabilities_t::reSearch);
 
     MoveLogProbVector moves;
-    moves.push_back(tryingMove);
-    const bool tryNext = examineMoves<P,Policy,false>
-      ("base_t::table", moves, policy, bestMove, maxVal);
-    if (! tryNext)
+    moves.push_back(trying_move);
+    const bool try_next = examineMoves<P,Policy,false>
+      ("table", moves, policy, best_move, max_val);
+    if (! try_next)
     {
-      assert(bestMove.validMove());
-      assert(! base_t::isWinValue(alt(P),maxVal));
+      assert(best_move.validMove());
+      assert(! base_t::isWinValue(alt(P),max_val));
       goto register_table;
     }
 #if 0
     // aprox re-research
     if (Policy::isBestMoveExtension
-	&& (! base_t::isWinValue(alt(P),maxVal)))
-      return maxVal;
+	&& (! base_t::isWinValue(alt(P),max_val)))
+      return max_val;
 #endif
   }
 
@@ -281,27 +286,27 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
       assert(killerMove.getMove().player() == P);
       assert(killerMove.getLogProb() >= Probabilities_t::killerMove);
       if (Policy::isBestMoveExtension 
-	  && (! base_t::isWinValue(alt(P),maxVal)))
+	  && (! base_t::isWinValue(alt(P),max_val)))
 	killerMove.setLogProbAtMost(Probabilities_t::reSearch);
       if (ValidMove::isValid(state, killerMove.getMove())
 	  && (curLimit>=killerMove.getLogProb()))
       {
 	MoveLogProbVector moves;
 	moves.push_back(killerMove);
-	const bool tryNext = examineMoves<P,Policy,false>
-	  ("killer move", moves, policy, bestMove, maxVal);
-	if (! tryNext)
+	const bool try_next = examineMoves<P,Policy,false>
+	  ("killer move", moves, policy, best_move, max_val);
+	if (! try_next)
 	{
-	  assert(bestMove.validMove());
-	  assert(! base_t::isWinValue(alt(P),maxVal));
+	  assert(best_move.validMove());
+	  assert(! base_t::isWinValue(alt(P),max_val));
 	  goto register_table;
 	}
       }
 #if 0
       // aprox re-research
       if (Policy::isBestMoveExtension
-	  && (! base_t::isWinValue(alt(P),maxVal)))
-	return maxVal;
+	  && (! base_t::isWinValue(alt(P),max_val)))
+	return max_val;
 #endif
     }
   }
@@ -336,14 +341,14 @@ try_checkmate:
     if (win)
     {
       assert(checkmateMove.isValid());
-      maxVal= base_t::winValue(P);
+      max_val= base_t::winValue(P);
       if (! record)
 	record = base_t::table->allocate(state.getHash(), curLimit);
       if (record)
 	base_t::recordWinByCheckmate(P, record, checkmateMove);
-      const MoveLogProb bestMove = MoveLogProb(checkmateMove,100);
-      killerMoves.setMove(curDepth(), bestMove, Probabilities_t::killerMove);
-      return maxVal;
+      const MoveLogProb best_move = MoveLogProb(checkmateMove,100);
+      killerMoves.setMove(curDepth(), best_move, Probabilities_t::killerMove);
+      return max_val;
     }
   }
 checkmate_done:
@@ -363,13 +368,13 @@ checkmate_done:
     }
     // 本当は評価値順に並べたいところ
     moves.sortByProbability();
-    const bool tryNext = examineMoves<P,Policy,false>
-      ("recorded", moves, policy, bestMove, maxVal);
-    if (! tryNext)
+    const bool try_next = examineMoves<P,Policy,false>
+      ("recorded", moves, policy, best_move, max_val);
+    if (! try_next)
     {
-      assert(bestMove.validMove());
-      assert((! base_t::isWinValue(alt(P),maxVal)));
-      if (base_t::isWinValue(alt(P),maxVal))
+      assert(best_move.validMove());
+      assert((! base_t::isWinValue(alt(P),max_val)));
+      if (base_t::isWinValue(alt(P),max_val))
 	goto move_generation_failure;
       goto register_table;
     }
@@ -389,7 +394,7 @@ checkmate_done:
       cutOccured = CategoryListUtil::forEachCategory
 	(MoveGenerator(), env,
 	 framework::CategoryHelper<SearchFramework,P,Policy,true>
-	 (policy, &bestMove, &maxVal, &record->moves),
+	 (policy, &best_move, &max_val, &record->moves),
 	 record->usedCategories);
       record->limitOfMoves = curLimit;
     }
@@ -398,10 +403,10 @@ checkmate_done:
       cutOccured = CategoryListUtil::forEachCategory
 	(MoveGenerator(), env,
 	 framework::CategoryHelper<SearchFramework,P,Policy,false>
-	 (policy, &bestMove, &maxVal));
+	 (policy, &best_move, &max_val));
     }
       
-    if (! bestMove.validMove())
+    if (! best_move.validMove())
     {
       assert(! cutOccured);
       // cutOccured でも以下の場合はここに来る
@@ -413,35 +418,35 @@ checkmate_done:
     }
   }
 register_table:
-  assert(bestMove.validMove());
+  assert(best_move.validMove());
   // 詰将棋以外の負けの手は，手生成失敗かもしれないが，再探索に期待
-  // assert(! base_t::isWinValue(alt(P),maxVal));
-  assert(eval_t::isEvalValueConsistent(maxVal));
+  // assert(! base_t::isWinValue(alt(P),max_val));
+  assert(eval_t::isEvalValueConsistent(max_val));
 
   if (! record) // killer move から飛んでくることがあるので．あとで整理
     record = base_t::table->allocate(state.getHash(), curLimit);
   if (record)
-    policy.recordToTable(P, record, curLimit, bestMove, maxVal);
+    policy.recordToTable(P, record, curLimit, best_move, max_val);
 
-  killerMoves.setMove(curDepth(), bestMove, Probabilities_t::killerMove);
-  return maxVal;
+  killerMoves.setMove(curDepth(), best_move, Probabilities_t::killerMove);
+  return max_val;
 move_generation_failure:
   // 手を生成できなかった
   // limit が 100 未満だった場合と，以上だったが move generator が limit 以下の手を生成できなかった場合ここに来る
 #if DONT_USE_QUIESCENCESEARCH
-  maxVal = state.template computeValWithTakeBack<Opponent>
+  max_val = state.template computeValWithTakeBack<Opponent>
     (history.lastMove().to()); 
 #else
   typedef QuiescenceSearch<typename State::hash_state_t,eval_t,checkmate_t> qsearcher_t;
   qsearcher_t qs(path, state, *base_t::table, &checkmateSearcher);
-  maxVal = qs.template search<P>
+  max_val = qs.template search<P>
     (policy.window(), state.getEval(), history.lastMove());
 #endif
-  base_t::recorder.recordTerminal(maxVal, curLimit);
+  base_t::recorder.recordTerminal(max_val, curLimit);
   if (record)
-    policy.recordToTable(P, record, curLimit, MoveLogProb(), maxVal);
-  assert(eval_t::isEvalValueConsistent(maxVal));
-  return maxVal;
+    policy.recordToTable(P, record, curLimit, MoveLogProb(), max_val);
+  assert(eval_t::isEvalValueConsistent(max_val));
+  return max_val;
 }
 
 /* ------------------------------------------------------------------------- */

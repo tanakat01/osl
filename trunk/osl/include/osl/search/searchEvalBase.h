@@ -36,7 +36,11 @@ namespace osl
       }
       static int isWinValue(Player P, int val) 
       {
-	return eval::betterThan(P, val, winValue(P) - delta(P)*2);
+	return eval::notLessThan(P, val, winValue(P));
+      }
+      static int winThreshold(Player P) 
+      {
+	return winValue(P) - delta(P)*3;
       }
     };
   } // namespace search

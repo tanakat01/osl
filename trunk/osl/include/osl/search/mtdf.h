@@ -43,10 +43,10 @@ namespace osl
       typedef misc::RealTime RealTime;
     private:
       State state;
-      int lastF;
+      int threshold;
       DualCheckmateSearcher<typename State::hash_state_t> checkmateSearcher;
       MoveStack history;
-      tester_t moveTester;
+      tester_t memory_tester;
       RealTime timer;
     public:
       explicit MTDF(State const& s, Table& t,
@@ -58,9 +58,9 @@ namespace osl
        */
       void setInitialGuess(int guess) 
       {
-	lastF = (guess & (~1)); 
-	lastF -= delta(state.getTurn());
-	assert(lastF % 2);
+	threshold = (guess & (~1)); 
+	threshold -= delta(state.getTurn());
+	assert(threshold % 2);
       }
       /** f の初期値を設定 */
       void setInitialGuess();
@@ -116,7 +116,7 @@ namespace osl
        * 1番良い手の下限値+delta を越えないことを確認する。
        * 越えなければ1番目の手が最善手、越えるものがなければ並べ直してやり直し。
        *
-       * @param lowerMoves F が高い状態で探索したので，現在の lastF を越える可能性が一応ある手の集合
+       * @param lowerMoves F が高い状態で探索したので，現在の threshold を越える可能性が一応ある手の集合
        * @param higherMoves とあるF を越えた手の集合
        */
       template<Player P>
@@ -128,11 +128,11 @@ namespace osl
       /**
        * トップレベル で moves の手を全部調べて 
        * lowerMoves や higherMoves をメンテナンスする
-       * また lastF を適切に変更する
+       * また threshold を適切に変更する
        *
-       * @param currentVal 現在の最善手の値 betterThan<P>(lastF, currentVal) が前提
-       * @param lowerMoves lastF を上回る手がなかったときに全ての手を良い順に保存する場所
-       * @param higherMoves lastF を上回る手のみを良い順に保存する場所
+       * @param currentVal 現在の最善手の値 betterThan<P>(threshold, currentVal) が前提
+       * @param lowerMoves threshold を上回る手がなかったときに全ての手を良い順に保存する場所
+       * @param higherMoves threshold を上回る手のみを良い順に保存する場所
        */
       template<Player P>
       void examineMoves(const char *categoryName, int& currentVal, 

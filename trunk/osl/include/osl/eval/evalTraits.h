@@ -7,61 +7,61 @@
 #include <algorithm>
 namespace osl
 {
-namespace eval
-{
-  template<Player P>
-  struct EvalTraits;
-
-  template<>
-  struct EvalTraits<BLACK>
+  namespace eval
   {
-    static const int delta=1;
-    // minusInfty become specific to Evaluation class
-    static inline int max(int v1,int v2){ return std::max(v1,v2); }
-    static inline int min(int v1,int v2){ return std::min(v1,v2); }
+    template<Player P>
+    struct EvalTraits;
 
-    static inline bool betterThan(int v1,int v2) 
+    template<>
+    struct EvalTraits<BLACK>
     {
-      return v1 > v2;
-    }
-    static inline bool notLessThan(int v1,int v2) {
-      return v1 >= v2;
-    }
-  };
+      static const int delta=1;
+      // minusInfty become specific to Evaluation class
+      static int max(int v1,int v2){ return std::max(v1,v2); }
+      static int min(int v1,int v2){ return std::min(v1,v2); }
 
-  template<>
-  struct EvalTraits<WHITE>
-  {
-    static const int delta=-1;
-    static inline int max(int v1,int v2){ return std::min(v1,v2); }
-    static inline int min(int v1,int v2){ return std::max(v1,v2); }
+      static bool betterThan(int v1,int v2) 
+      {
+	return v1 > v2;
+      }
+      static bool notLessThan(int v1,int v2) {
+	return v1 >= v2;
+      }
+    };
 
-    static inline bool betterThan(int v1,int v2) 
+    template<>
+    struct EvalTraits<WHITE>
     {
-      return v1 < v2;
-    }
-    static inline bool notLessThan(int v1,int v2) 
+      static const int delta=-1;
+      static int max(int v1,int v2){ return std::min(v1,v2); }
+      static int min(int v1,int v2){ return std::max(v1,v2); }
+
+      static bool betterThan(int v1,int v2) 
+      {
+	return v1 < v2;
+      }
+      static bool notLessThan(int v1,int v2) 
+      {
+	return v1 <= v2;
+      }
+    };
+
+    inline bool betterThan(Player p, int v1,int v2)
     {
-      return v1 <= v2;
+      if (p == BLACK)
+	return EvalTraits<BLACK>::betterThan(v1,v2);
+      else
+	return EvalTraits<WHITE>::betterThan(v1,v2);
     }
-  };
+    inline bool notLessThan(Player p, int v1,int v2)
+    {
+      if (p == BLACK)
+	return EvalTraits<BLACK>::notLessThan(v1,v2);
+      else
+	return EvalTraits<WHITE>::notLessThan(v1,v2);
+    }
 
-  inline bool betterThan(Player p, int v1,int v2)
-  {
-    if (p == BLACK)
-      return EvalTraits<BLACK>::betterThan(v1,v2);
-    else
-      return EvalTraits<WHITE>::betterThan(v1,v2);
-  }
-  inline bool notLessThan(Player p, int v1,int v2)
-  {
-    if (p == BLACK)
-      return EvalTraits<BLACK>::notLessThan(v1,v2);
-    else
-      return EvalTraits<WHITE>::notLessThan(v1,v2);
-  }
-
-} // namespace eval
+  } // namespace eval
   using eval::EvalTraits;
 } // namespace osl
 

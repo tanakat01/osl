@@ -115,14 +115,14 @@ namespace osl
        * @param maxval P の手を試した上での評価値
        * @param P 手番
        * @param Policy examineMoves でどのメソッドを呼ぶかを抽象化したもの。
-       * @param bestMove 最善手 反則勝の時などでは代入されない。
+       * @param best_move 最善手 反則勝の時などでは代入されない。
        * @return 最善手の評価値
        */
       template<Player P, class Policy>
-      int searchAllMoves(const Policy&, MoveLogProb& bestMove);
+      int searchAllMoves(const Policy&, MoveLogProb& best_move);
 
       /**
-       * (private) moves を全部試して，結果を bestmove と maxVal に代入する.
+       * (private) moves を全部試して，結果を bestmove と max_value に代入する.
        *
        * @param moves 手の塊。多くの場合一つのカテゴリが作ったもの
        * @param tried 既にその手を読んだかどうかを確かめる
@@ -133,12 +133,12 @@ namespace osl
        * @return 次のカテゴリを試す必要があるか
        */
       template<Player P, class Helper, bool isKingEscape>
-      bool examineMoves(const char *categoryName, const MoveLogProbVector& moves,
+      bool examineMoves(const char *category_name, const MoveLogProbVector& moves,
 			const Helper&,
-			MoveLogProb& bestMove, int& maxVal, MoveLogProbSet& tried);
+			MoveLogProb& best_move, int& max_value, MoveLogProbSet& tried);
       template<Player P, class Helper, bool isKingEscape>
-      bool examineMoves(const char *categoryName, const MoveLogProbVector& moves,
-			const Helper&, MoveLogProb& bestMove, int& maxVal);
+      bool examineMoves(const char *category_name, const MoveLogProbVector& moves,
+			const Helper&, MoveLogProb& best_move, int& max_value);
     }; // class AlphaBeta
   } // namespace search
 } // namespace osl
