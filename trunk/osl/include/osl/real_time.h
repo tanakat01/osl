@@ -1,19 +1,21 @@
 #ifndef _REAL_TIME_H
 #define _REAL_TIME_H
+#include "osl/stl/string.h"
 #include <sys/time.h>
-#include <sstream>
 #include <cassert>
-#include <boost/static_assert.hpp>
 
 namespace osl
 {
-
+  struct NoMoreTime {};
   class RealTime
   {
     timeval end;
 
   public:
-    RealTime (long timeleft, bool throwExceptionOnTimeout = false)
+    /** 
+     * @param timeval 残り時間(秒)
+     */
+    explicit RealTime (long timeleft, bool throwExceptionOnTimeout = false)
     {
       assert (false == throwExceptionOnTimeout);
 
@@ -21,7 +23,7 @@ namespace osl
       end.tv_sec += timeleft;
     }
 
-    RealTime (timeval timeleft, bool throwExceptionOnTimeout = false)
+    explicit RealTime (timeval timeleft, bool throwExceptionOnTimeout = false)
     {
       assert (false == throwExceptionOnTimeout);
 
@@ -32,7 +34,7 @@ namespace osl
 
 
     bool
-    timeLeft ()
+    timeLeft () const
     {
       timeval now;
       gettimeofday (&now , 0);
@@ -52,7 +54,7 @@ namespace osl
     }
 
     timeval
-    getTimeLeft ()
+    getTimeLeft () const
     {
       timeval now, ret;
       gettimeofday (&now , 0);
@@ -69,7 +71,7 @@ namespace osl
       return ret;
     }
 
-    long getTimeLeftApprox ()
+    long getTimeLeftApprox () const
     {
       timeval now;
 
@@ -78,12 +80,7 @@ namespace osl
       return ret;
     }
 
-    std::string getEnd()
-    {
-      std::ostringstream oss;
-      oss << end.tv_sec;
-      return oss.str();
-    }
+    string getEnd() const;
   };
 }
 

@@ -1,4 +1,5 @@
 checkHashPerf
 checkMovePerf
 generatorPerf
+isCheckPerf
 simpleMovePerf
