@@ -74,6 +74,7 @@ int main(int argc, char **argv)
 }
 
 size_t totalCycles=0;
+size_t positions = 0;
 void qsearch(const char *filename)
 {
   Record rec=CsaFile(filename).getRecord();
@@ -93,15 +94,17 @@ void qsearch(const char *filename)
     const Position lastTo = (i > 0) 
       ? getTo(moves[i-1]) 
       : state.getKingPosition(alt(state.getTurn()));
-    std::cerr << i << " " << lastTo << "\n";
-    clock_start();
+    if (verbose)
+      std::cerr << i << " " << lastTo << "\n";
     if (verbose)
     {
       const char *logfile = "/tmp/q-w-table.log";
       unlink(logfile);
       QSearchLog::init(logfile);
     }
+    clock_start();
     const int val = qs.search(state.getTurn(), ev, lastTo);
+    totalCycles += clock_stop();
     if (verbose)
     {
       const char *logfile = "/tmp/q-wo-table.log";
@@ -109,7 +112,6 @@ void qsearch(const char *filename)
       QSearchLog::init(logfile);
     }
     const int valnull = qsnull.search(state.getTurn(), ev, lastTo);
-    totalCycles += clock_stop();
     if (verbose || (valnull != val))
     {
       std::cerr << state << "\n";
@@ -127,8 +129,8 @@ void qsearch(const char *filename)
     ApplyMoveOfTurn::doMove(ev, state, move);
     ApplyMoveOfTurn::doMove(state, move);
   } 
-  std::cerr << totalCycles << " / " << i << " /2 " 
-	    << (double)totalCycles/i/2 << "\n";
+  positions += i;
+  std::cerr << totalCycles << " / " << positions << " = " << totalCycles/positions << "\n";
   std::ofstream os("quiescencestat.dot");
   search::analyzer::DotAnalyzerAll analyzer(table, os);
   analyzer.analyzeQuiescence(state.getHash());

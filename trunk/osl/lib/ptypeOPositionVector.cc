@@ -1,7 +1,6 @@
 #include "osl/ptypeOPositionVector.h"
 #include "osl/pieceEval.h"
 #include <algorithm>
-#include <iostream>
 
 namespace osl
 {
