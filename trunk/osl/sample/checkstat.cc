@@ -34,6 +34,8 @@ size_t defaultLimit = 0;
 bool showProofTree = false;
 int showAllTreeDepth = 0;
 
+int numCheckMate=0, numEscape=0, numUnkown=0;
+
 int main(int argc, char **argv)
 {
   const char *program_name = argv[0];
@@ -72,6 +74,8 @@ int main(int argc, char **argv)
       search(argv[i]);
       totalCycles = 0;
     }
+    std::cerr << "check " << numCheckMate << " escape " << numEscape
+	      << " unknown " << numUnkown << "\n";
   }
   catch (std::exception& e)
   {
@@ -140,6 +144,7 @@ void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
 	analyzer.showTree(record,std::cout,showAllTreeDepth,false);
       if (lose)
       {
+	++numCheckMate;
 	std::cerr << "lose\n";
 	std::cerr << "proof tree " << analyzer.proofTreeSize(record,false)
 		  << "\n";
@@ -149,6 +154,7 @@ void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
       }
       else
       {
+	++numEscape;
 	assert(record);
 	if (isFinal(record->proofDisProof))
 	{
@@ -179,6 +185,7 @@ void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
 	analyzer.showTree(record,std::cout,showAllTreeDepth,false);
       if (win)
       {
+	++numCheckMate;
 	std::cerr << "win by " << checkMateMove << "\n";
 	std::cerr << "proof tree " << analyzer.proofTreeSize(record,true)
 		  << "\n";
@@ -191,6 +198,7 @@ void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
 	assert(record);
 	if (isFinal(record->proofDisProof))
 	{
+	  ++numEscape;
 	  std::cerr << "no checkmate\n";
 	  assert(isCheckmateFail(record->proofDisProof));
 	  std::cerr << "disproof tree " << analyzer.proofTreeSize(record,false)
@@ -202,6 +210,7 @@ void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
       }
     }
   }
+  ++numUnkown;
   if (verbose)
     std::cerr << "unknown\n";
 }
