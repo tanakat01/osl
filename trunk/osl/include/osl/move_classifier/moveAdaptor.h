@@ -26,6 +26,7 @@ namespace osl
       template <class State>
       static bool isMember(const State& state, Move m) 
       {
+	assert(getPlayer(m) == state.getTurn());
 	if (state.getTurn() == BLACK)
 	  return Classifier<BLACK>::isMember(state, getPtype(m), getFrom(m), getTo(m));
 	else

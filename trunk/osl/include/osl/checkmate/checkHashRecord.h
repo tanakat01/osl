@@ -10,20 +10,26 @@
 #include "osl/pieceStand.h"
 #include "osl/move.h"
 
-/** 定義すると局面の優越関係を記憶し，詰/不詰を伝播させる */
+/**
+ * @def CHECK_PROPAGATE_BY_DOMINANCE
+ * 定義すると局面の優越関係を記憶し，詰/不詰を伝播させる 
+ */
 #define CHECK_PROPAGATE_BY_DOMINANCE
 
 /**
+ * @def CHECK_EXTRA_LIMIT
  * 内部ノードの再展開抑制のための大きめの閾値 (Kishimoto2003?)
  */
 // #define CHECK_EXTRA_LIMIT
 
 /**
+ * @def CHECK_DELAY_UPWARDS
  * サイクル対策 (Kishimoto2003)
  */
 #define CHECK_DELAY_UPWARDS
 
 /**
+ * @def CHECK_ABSORB_LOOP
  * LoopDetection の伝播制限 (bug 45)
  */
 // #define CHECK_ABSORB_LOOP
