@@ -42,7 +42,7 @@ namespace osl {
       Position pos1=getPosition(p);
       EffectContent effect=ptypeTable.getEffect(getPtypeO(p),pos-pos1);
       if(hasEffect(effect)){
-	if(directEffect(effect)) return true;
+	if(hasDirectEffect(effect)) return true;
 	else{
 	  Offset offset=effectOffset(effect);
 	  Position pos2=pos1+offset;
