@@ -41,7 +41,7 @@ CXXFLAGS =  $(PROF) $(INCLUDES)
 
 all : libosl.a
 
-OBJS = ptype.o player.o board.o piece.o state.o record.o csa.o move.o direction.o makeAllMoves.o doAllMoves.o doAddEffectMoves.o effect.o effectPass.o numBitmapEffect.o rotBitmapEffect.o xmmEffect.o hash.o trail.o openingBook.o eval.o mtdf.o
+OBJS = ptype.o player.o board.o piece.o state.o record.o csa.o move.o direction.o  doAllMoves.o doAddEffectMoves.o effect.o effectPass.o numBitmapEffect.o rotBitmapEffect.o xmmEffect.o hash.o trail.o openingBook.o eval.o mtdf.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
