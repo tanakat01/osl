@@ -385,9 +385,9 @@ bool osl::SimpleState::isAlmostValidMove(Move move) const
     }
     // その offsetの動きがptypeに関してvalidか?
     if (Ptype_Table.getEffect(from_piece.ptypeO(),from,to)
-	!= directEffectVal())
+	!= EffectContent::DIRECT())
     {
-      const Offset o=effectOffset(Ptype_Table.getEffect(from_piece.ptypeO(),from,to));
+      const Offset o=Ptype_Table.getEffect(from_piece.ptypeO(),from,to).offset();
       if (o.zero()) {
 	if (show_error) {
 	  std::cerr << " No such move2 : " << move << std::endl;
@@ -436,9 +436,9 @@ bool osl::SimpleState::isValidMoveByRule(Move move,bool show_error) const
     const EffectContent effect
       = Ptype_Table.getEffect(old_ptypeo, Offset32(to,from));
     // その offsetの動きがptypeに関してvalidか?
-    if (effect != directEffectVal())
+    if (effect != EffectContent::DIRECT())
     {
-      const Offset o = effectOffset(effect);
+      const Offset o = effect.offset();
       if (o.zero()) {
 	if (show_error) {
 	  std::cerr << " No such move1 : " << move << std::endl;

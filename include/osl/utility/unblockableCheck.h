@@ -32,7 +32,7 @@ namespace osl
 	  const EffectContent effect
 	    = Ptype_Table.getEffect(attacker_piece.ptypeO(), 
 				   from, king_position);
-	  return hasUnblockableEffect(effect);
+	  return effect.hasUnblockableEffect();
 	}
 	// no check
 	return false;

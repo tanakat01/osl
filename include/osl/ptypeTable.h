@@ -131,7 +131,7 @@ namespace osl
      * @param from - 駒の位置
      * @param to - 利きをチェックするマスの位置
      */
-    EffectContent getEffect(PtypeO ptypeo,Position from, Position to) const
+    const EffectContent getEffect(PtypeO ptypeo,Position from, Position to) const
     {
       assert(from.isOnBoard() && to.isOnBoard());
       return getEffect(ptypeo,Offset32(to,from));
@@ -141,6 +141,7 @@ namespace osl
       assert(isValidPtypeO(ptypeo));
       return effectTable[ptypeo-PTYPEO_MIN][offset32.index()];
     }
+  private:
     EffectContent& effect(PtypeO ptypeo,Offset32 offset32)
     {
       assert(isValidPtypeO(ptypeo));
@@ -148,9 +149,10 @@ namespace osl
       const int i2 = offset32.index();
       return effectTable[i1][i2];
     }
-
+  public:
     /** ptypeo が，自分から offset のところに効きを持つか? U除く */
-    EffectContent getEffectNotLongU(PtypeO ptypeo, Position from, Position to) const
+    const EffectContent
+    getEffectNotLongU(PtypeO ptypeo, Position from, Position to) const
     {
       assert(isValidPtypeO(ptypeo));
       assert(from.isOnBoard() && to.isOnBoard());

@@ -202,10 +202,10 @@ void PtypeTest::testTable(){
  {
    int dx= -1, dy=8;
    Ptype ptype=ROOK;
-   EffectContent effectContent=Ptype_Table.getEffect(newPtypeO(BLACK,ptype),
+   const EffectContent effect=Ptype_Table.getEffect(newPtypeO(BLACK,ptype),
 						    Offset32(dx,dy));
-   CPPUNIT_ASSERT(! hasBlockableEffect(effectContent));
-   CPPUNIT_ASSERT(! hasUnblockableEffect(effectContent));
+   CPPUNIT_ASSERT(! effect.hasBlockableEffect());
+   CPPUNIT_ASSERT(! effect.hasUnblockableEffect());
  }
 }
 // ;;; Local Variables:

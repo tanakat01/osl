@@ -51,7 +51,7 @@ isMember(const SimpleState& state, Ptype ptype,Position from, Position to,
    */
   if (! p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
     return false;
-  return hasEffect(Ptype_Table.getEffect(p.ptypeO(),pos,king_position));
+  return Ptype_Table.getEffect(p.ptypeO(),pos,king_position).hasEffect();
 }
 template <osl::Player P>
 bool osl::move_classifier::KingOpenMove<P>::

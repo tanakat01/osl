@@ -13,10 +13,11 @@ namespace osl{
     if (dx<-8 || 8<dx || dy<-8 || 8<dy) return false;
     // 1マス離れたところにも利きを持ちうるか?
     const Offset32 long_offset = Offset32(dx,dy);
-    EffectContent effectContent=Ptype_Table.getEffect(newPtypeO(BLACK,ptype),
-						     long_offset);
-    Offset offset=Direction_Table.getShortOffset(long_offset);
-    if (hasUnblockableEffect(effectContent)) {
+    const EffectContent effect
+      =Ptype_Table.getEffect(newPtypeO(BLACK,ptype),
+			     long_offset);
+    const Offset offset=Direction_Table.getShortOffset(long_offset);
+    if (effect.hasUnblockableEffect()) {
       assert(! offset.zero());
       int dx1=dx+offset.dx();
       int dy1=dy+offset.dy();
@@ -24,11 +25,11 @@ namespace osl{
       if (abs(dx0-dx1)>1 || abs(dy0-dy1)>1) return true;
       //
       if (dx1<-8 || 8<dx1 || dy1<-8 || 8<dy1) return true;
-      effectContent=Ptype_Table.getEffect(newPtypeO(BLACK,ptype),
-					 Offset32(dx1,dy1));
-      return ! hasBlockableEffect(effectContent);
+      const EffectContent effect=Ptype_Table.getEffect(newPtypeO(BLACK,ptype),
+						       Offset32(dx1,dy1));
+      return ! effect.hasBlockableEffect();
     }
-    else if (hasBlockableEffect(effectContent))
+    else if (effect.hasBlockableEffect())
     {
       assert(! offset.zero());
       if (dx0==offset.dx() && dy0==offset.dy())
@@ -44,9 +45,9 @@ namespace osl{
   static bool hasLongMove(Ptype ptype,int dx, int dy,int dx0,int dy0){
     if (dx<-8 || 8<dx || dy<-8 || 8<dy) return false;
     if (hasShortMove(ptype,dx,dy,dx0,dy0)) return false;
-    EffectContent effectContent=Ptype_Table.getEffect(newPtypeO(BLACK,ptype),
+    EffectContent effect=Ptype_Table.getEffect(newPtypeO(BLACK,ptype),
 						     Offset32(dx,dy));
-    return hasEffect(effectContent);
+    return effect.hasEffect();
   }
   /**
    * 黒の攻め方の駒ptype から dx, dyの位置にいる白玉の
@@ -142,12 +143,12 @@ namespace osl{
 #ifndef NDEBUG
       const Offset32 long_offset = Offset32(-1,8);
       EffectContent const_effect=Ptype_Table.getEffect(newPtypeO(BLACK,ROOK),long_offset);
-      assert(const_effect == 0);
+      assert(const_effect == EffectContent::ZERO());
 #endif
 
       assert(Ptype_Table.getEffect(newPtypeO(BLACK,PPAWN),
 				  Offset32(newPosition(7,1),newPosition(8,1)))
-	     == directEffectVal());
+	     == EffectContent::DIRECT());
     }
     for (int i=PTYPE_MAX;i>=PTYPE_PIECE_MIN;i--){
       Ptype ptype=static_cast<Ptype>(i);

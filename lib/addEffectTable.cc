@@ -26,9 +26,10 @@ namespace osl{
       int dx1=dx-Direction_Table.getDxForBlack(dir);
       int dy1=dy-Direction_Table.getDyForBlack(dir);
       if (dx1<-8 || 8<dx1 || dy1<-8 || 8<dy1) continue;
-      Offset32 offset32(dx1,dy1);
-      EffectContent effectContent=Ptype_Table.getEffect(newPtypeO(BLACK,ptype),offset32);
-      if (hasEffect(effectContent)){
+      const Offset32 offset32(dx1,dy1);
+      const EffectContent effect
+	=Ptype_Table.getEffect(newPtypeO(BLACK,ptype),offset32);
+      if (effect.hasEffect()){
 	/** 
 	 * 一直線の利きの間が block されているものは除く 
 	 * その場合は別のルーチンで処理する
@@ -56,9 +57,10 @@ namespace osl{
     /**
      * 既に短い利きがある時は手を生成しない．
      */
-    EffectContent effectContent=Ptype_Table.getEffect(newPtypeO(BLACK,ptype),
-						     offset32ForBlack);
-    if (hasUnblockableEffect(effectContent)) return;
+    const EffectContent
+      effect=Ptype_Table.getEffect(newPtypeO(BLACK,ptype),
+					  offset32ForBlack);
+    if (effect.hasUnblockableEffect()) return;
     unsigned int maskLong=0,maskPBISHOP=0,maskPROOK=0;
     for (int i=0;i<=SHORT_DIRECTION_MAX;i++){
       /* まずはその方向から利きがあるか? */
