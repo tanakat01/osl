@@ -139,7 +139,10 @@ examineMoves(const char *categoryName, const MoveLogProbVector& moves,
 	continue;
     }
     if (tryNext)
+    {
       tryNext = (! policy.searchWithMove(*p, maxVal, bestMove));
+      assert(tryNext || (! base_t::isWinValue(alt(P),maxVal)));
+    }
     // cut する場合でも残りの指手を triedMoves に記録しないと次の
     // メモリテストではまる
   }
@@ -161,7 +164,10 @@ examineMoves(const char *categoryName, const MoveLogProbVector& moves,
 	&& ShouldPromoteCut::canIgnore(p->getMove()))
       continue;
     if (policy.searchWithMove(*p, maxVal, bestMove))
+    {
+      assert(! base_t::isWinValue(alt(P),maxVal));
       return false;
+    }
   }
   return true;
 }
@@ -225,10 +231,10 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
     moves.push_back(tryingMove);
     const bool tryNext = examineMoves<P,Policy,false>
       ("base_t::table", moves, policy, bestMove, maxVal);
-    if ((! tryNext)
-	|| (Policy::isBestMoveExtension && bestMove.validMove()))
+    if (! tryNext)
     {
       assert(bestMove.validMove());
+      assert(! base_t::isWinValue(alt(P),maxVal));
       goto register_table;
     }
   }
@@ -241,7 +247,8 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
       assert(getPlayer(killerMove.getMove()) == state.getTurn());
       assert(getPlayer(killerMove.getMove()) == P);
       assert(killerMove.getLogProb() >= Probabilities_t::killerMove);
-      if (Policy::isBestMoveExtension && (! bestMove.validMove()))
+      if (Policy::isBestMoveExtension 
+	  && (! base_t::isWinValue(alt(P),maxVal)))
 	killerMove.setLogProbAtMost(Probabilities_t::reSearch);
       if (ValidMove::isValid(state, killerMove.getMove())
 	  && (curLimit>=killerMove.getLogProb()))
@@ -253,6 +260,7 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
 	if (! tryNext)
 	{
 	  assert(bestMove.validMove());
+	  assert(! base_t::isWinValue(alt(P),maxVal));
 	  goto register_table;
 	}
       }
@@ -314,10 +322,13 @@ check_mate_done:
     moves.sortByProbability();
     const bool tryNext = examineMoves<P,Policy,false>
       ("recorded", moves, policy, bestMove, maxVal);
-    if ((! tryNext)
-	|| (Policy::isBestMoveExtension && bestMove.validMove()))
+    if (! tryNext)
     {
       assert(bestMove.validMove());
+      assert(((! base_t::isWinValue(alt(P),maxVal))
+	      || (history.dump(), std::cerr << bestMove << " " << maxVal << "\n", 0)));
+      if (base_t::isWinValue(alt(P),maxVal))
+	goto move_generation_failure;
       goto register_table;
     }
   }
@@ -366,6 +377,7 @@ check_mate_done:
   }
 register_table:
   assert(bestMove.validMove());
+  assert(! base_t::isWinValue(alt(P),maxVal));
   assert(eval_t::isEvalValueConsistent(maxVal));
 
   if (! record) // killer move から飛んでくることがあるので．あとで整理
@@ -386,6 +398,10 @@ move_generation_failure:
   qsearcher_t qs(path, state, *base_t::table, &checkmateSearcher);
   maxVal = qs.template search<P>
     (policy.window(), state.getEval(), getTo(history.lastMove()));
+#endif
+#if 0
+  if (base_t::isWinValue(alt(P),maxVal))
+    history.dump();
 #endif
   base_t::recorder.recordTerminal(maxVal, curLimit);
   if (record)
