@@ -19,9 +19,21 @@ struct osl::RepetitionCounter::Table : public map_t
 
 osl::RepetitionCounter::
 RepetitionCounter() : table(new Table()), order(0), 
-		      black_continuous_check(0), white_continuous_check(0)
+		      black_continuous_check(), white_continuous_check()
 {
+  black_continuous_check.push_back(0);
+  white_continuous_check.push_back(0);
 }
+
+osl::RepetitionCounter::
+RepetitionCounter(const RepetitionCounter& c)
+  : order(c.order), black_continuous_check(c.black_continuous_check), 
+    white_continuous_check(c.white_continuous_check)
+{
+  if (c.table)
+    table.reset(new Table(*c.table));
+}
+
 
 osl::RepetitionCounter::
 RepetitionCounter(const HashKey& initial) 
@@ -29,6 +41,8 @@ RepetitionCounter(const HashKey& initial)
     black_continuous_check(0), white_continuous_check(0)
 {
   (*table)[initial].push_front(0);
+  black_continuous_check.push_back(0); // TODO: fixme
+  white_continuous_check.push_back(0);
 }
 
 osl::RepetitionCounter::
@@ -41,22 +55,23 @@ push(const HashEffectState& state, Move move)
 {
   HashKey key = state.getHash();
   key = key.newHashWithMove(move);
+  const Player turn = getPlayer(move);
 
   // 指した後の王手を検出
   using namespace move_classifier;
   if (PlayerMoveAdaptor<Check>::isMember(state, move))
   {
-    if (state.getTurn() == BLACK)
-      ++black_continuous_check;
+    if (turn == BLACK)
+      black_continuous_check.push_back(black_continuous_check.back()+1);
     else
-      ++white_continuous_check;
+      white_continuous_check.push_back(white_continuous_check.back()+1);
   }
   else
   {
-    if (state.getTurn() == BLACK)
-      black_continuous_check = 0;
+    if (turn == BLACK)
+      black_continuous_check.push_back(0);
     else
-      white_continuous_check = 0;
+      white_continuous_check.push_back(0);
   }
 
   const Table::iterator p=table->find(key);
@@ -70,6 +85,30 @@ push(const HashEffectState& state, Move move)
     l.push_front(order);
   }
   ++order;
+}
+
+void osl::RepetitionCounter::
+pop(Player last_turn, HashKey last_key)
+{
+  if (last_turn == BLACK)
+  {
+    black_continuous_check.pop_back();
+  }
+  else
+  {
+    white_continuous_check.pop_back();
+  }
+
+  const Table::iterator p=table->find(last_key);
+  assert(p != table->end());
+
+  --order;
+#ifndef NDEBUG
+  const list_t::iterator q = p->second.begin();
+  assert(q != p->second.end());
+  assert(*q == order);
+#endif
+  p->second.pop_front();
 }
 
 int osl::RepetitionCounter::
@@ -107,9 +146,9 @@ isSennichite(const HashEffectState& state, Move move) const
     return NORMAL;
   const unsigned int first_move = getFirstMove(key);
   const int duration = (order - first_move) / 2;
-  if (black_continuous_check >= duration)
+  if (black_continuous_check.back() >= duration)
     return BLACK_LOSE;
-  if (white_continuous_check >= duration)
+  if (white_continuous_check.back() >= duration)
     return WHITE_LOSE;
   return DRAW;
 }
@@ -144,6 +183,32 @@ printMatches(const HashKey& key) const
     std::cerr << *q << " ";
   }
   std::cerr << "\n";
+}
+
+#if 0
+namespace osl
+{
+  namespace 
+  {
+    void debug(const osl::vector<int>& v)
+    {
+      for (unsigned int i=0; i<v.size(); ++i) 
+	std::cerr << v[i] << " ";
+      std::cerr << "\n";
+    }
+  }
+}
+#endif
+
+bool osl::operator==(const RepetitionCounter& l, const RepetitionCounter& r)
+{
+  if (*l.table != *r.table)
+    return false;
+  if (l.order != r.order)
+    return false;
+  if (l.black_continuous_check != r.black_continuous_check)
+    return false;
+  return (l.white_continuous_check == r.white_continuous_check);
 }
 
 /* ------------------------------------------------------------------------- */
