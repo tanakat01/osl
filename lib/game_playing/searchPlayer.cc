@@ -2,12 +2,14 @@
  */
 #include "osl/game_playing/searchPlayer.h"
 #include "osl/game_playing/historyToTable.h"
+#include "osl/game_playing/gameState.h"
 #include "osl/search/searchRecorder.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/timeControl.h"
 #include "osl/search/searchEvalBase.h"
 #include "osl/search/bigramKillerMove.h"
 #include "osl/checkmate/checkmateSearcher.h"
+#include "osl/container/moveStack.h"
 #include <iostream>
 
 osl::game_playing::
@@ -103,8 +105,13 @@ SearchPlayer::popMove()
 const osl::Move osl::game_playing::
 SearchPlayer::selectBestMove(const GameState& state, int total_seconds)
 {
-  const int seconds_for_this_move = 
-	search::TimeControl::secondsForThisMove(total_seconds);
+  // 330手指せるようにする
+  // http://www32.ocn.ne.jp/~yss/csa14rep.html
+  total_seconds -= (330 - static_cast<int>(state.moveHistory().size()));
+  const int seconds_for_this_move 
+    = ((total_seconds <= 1) 
+       ? 1
+       : search::TimeControl::secondsForThisMove(total_seconds));
   return searchWithSecondsForThisMove(state, seconds_for_this_move);
 }
 
