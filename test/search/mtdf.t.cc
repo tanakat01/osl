@@ -117,10 +117,10 @@ void MtdfTest::testProblems3()
 
 void MtdfTest::testWinValue()
 {
-  CPPUNIT_ASSERT(Mtdf::isWinValue(BLACK, Mtdf::winValue(BLACK)));
-  CPPUNIT_ASSERT(Mtdf::isWinValue(WHITE, Mtdf::winValue(WHITE)));
-  CPPUNIT_ASSERT(! Mtdf::isWinValue(BLACK, Mtdf::winValue(WHITE)));
-  CPPUNIT_ASSERT(! Mtdf::isWinValue(WHITE, Mtdf::winValue(BLACK)));
+  CPPUNIT_ASSERT(Mtdf::isWinValue(BLACK, Mtdf::winByCheckmate(BLACK)));
+  CPPUNIT_ASSERT(Mtdf::isWinValue(WHITE, Mtdf::winByCheckmate(WHITE)));
+  CPPUNIT_ASSERT(! Mtdf::isWinValue(BLACK, Mtdf::winByCheckmate(WHITE)));
+  CPPUNIT_ASSERT(! Mtdf::isWinValue(WHITE, Mtdf::winByCheckmate(BLACK)));
 }
 
 /* ------------------------------------------------------------------------- */

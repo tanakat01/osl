@@ -38,26 +38,26 @@ namespace osl
 			 AlphaBetaWindow& w, int& val,
 			 const Recorder& recorder) 
       {
-	int tableVal;
-	if (record.template hasGreaterLowerBound<P>(limit, w.alpha(), tableVal))
+	int table_value;
+	if (record.template hasGreaterLowerBound<P>(limit, w.alpha(), table_value))
 	{
-	  assert(eval::isConsistentValue<eval_t>(tableVal));
-	  w.alpha() = tableVal;
-	  if (EvalTraits<P>::notLessThan(tableVal, w.beta()))
+	  assert(eval::isConsistentValue(table_value));
+	  w.alpha() = table_value;
+	  if (EvalTraits<P>::notLessThan(table_value, w.beta()))
 	  {
-	    recorder.tableHitLowerBound(P, tableVal, w.beta(), limit);
-	    val = tableVal;
+	    recorder.tableHitLowerBound(P, table_value, w.beta(), limit);
+	    val = table_value;
 	    return LOWER_HIT;
 	  }
 	} 
-	if (record.template hasLesserUpperBound<P>(limit, w.beta(), tableVal))
+	if (record.template hasLesserUpperBound<P>(limit, w.beta(), table_value))
 	{
-	  assert(eval::isConsistentValue<eval_t>(tableVal));
-	  w.beta() = tableVal;
-	  if (EvalTraits<P>::notLessThan(w.alpha(), tableVal))
+	  assert(eval::isConsistentValue(table_value));
+	  w.beta() = table_value;
+	  if (EvalTraits<P>::notLessThan(w.alpha(), table_value))
 	  {
-	    recorder.tableHitUpperBound(P, tableVal, w.alpha(), limit);
-	    val = tableVal;
+	    recorder.tableHitUpperBound(P, table_value, w.alpha(), limit);
+	    val = table_value;
 	    return UPPER_HIT;
 	  }
 	}
@@ -98,23 +98,23 @@ namespace osl
 			 int& val, const Recorder& recorder)
       {
 	const int lookUpLimit = (bestMoveExtension ? limit + 200 : limit);
-	int tableVal;
+	int table_value;
 	if (record.template hasGreaterLowerBound<P>
-	    (lookUpLimit, w.beta(), tableVal))
+	    (lookUpLimit, w.beta(), table_value))
 	{
-	  assert(eval::isConsistentValue<eval_t>(tableVal));
-	  recorder.tableHitLowerBound(P, tableVal, w.beta(), limit);
+	  assert(eval::isConsistentValue(table_value));
+	  recorder.tableHitLowerBound(P, table_value, w.beta(), limit);
 
-	  val = tableVal;
+	  val = table_value;
 	  return LOWER_HIT;
 	} 
 	if (record.template hasLesserUpperBound<P>
-	    (lookUpLimit, w.alpha(), tableVal))
+	    (lookUpLimit, w.alpha(), table_value))
 	{
-	  assert(eval::isConsistentValue<eval_t>(tableVal));
-	  recorder.tableHitUpperBound(P, tableVal, w.alpha(), limit);
+	  assert(eval::isConsistentValue(table_value));
+	  recorder.tableHitUpperBound(P, table_value, w.alpha(), limit);
 
-	  val = tableVal;
+	  val = table_value;
 	  return UPPER_HIT;
 	}
 	return NO_HIT;

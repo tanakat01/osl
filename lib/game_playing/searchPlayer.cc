@@ -5,6 +5,7 @@
 #include "osl/search/searchRecorder.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/timeControl.h"
+#include "osl/search/searchEvalBase.h"
 
 osl::game_playing::
 SearchPlayer::SearchPlayer()
@@ -27,9 +28,10 @@ SearchPlayer::resetRecorder(search::SearchRecorder *new_recorder)
 }
 
 void osl::game_playing::
-SearchPlayer::setUpTable(const GameState& gs,
-		       int black_win, int draw, int white_win)
+SearchPlayer::setUpTable(const GameState& gs, int draw)
 {
+  const int black_win = search::FixedEval::winByLoop(BLACK);
+  const int white_win = search::FixedEval::winByLoop(WHITE);
   if (! table_ptr.get())
     table_ptr.reset(new SimpleHashTable(table_size, table_record_limit, verbose));
   else

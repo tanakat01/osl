@@ -29,7 +29,7 @@ PlainAlphaBetaPlayer::searchWithSecondsForThisMove(const GameState& gs, int seco
   typedef AlphaBeta<PieceEval,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> searcher_t;
 
-  setUpTable(gs, searcher_t::winValue(BLACK), 0, searcher_t::winValue(WHITE));
+  setUpTable(gs, 0);
 
   DualCheckmateSearcher<HashEffectState> checker;
   searcher_t searcher(gs.state(), checker, table_ptr.get(), *recorder_ptr);  
@@ -55,7 +55,7 @@ PairAlphaBetaPlayer::searchWithSecondsForThisMove(const GameState& gs, int secon
   typedef AlphaBeta<eval::PiecePairPieceEval,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> searcher_t;
 
-  setUpTable(gs, searcher_t::winValue(BLACK), 0, searcher_t::winValue(WHITE));
+  setUpTable(gs, 0);
 
   DualCheckmateSearcher<HashEffectState> checker;
   searcher_t searcher(gs.state(), checker, 
@@ -81,7 +81,7 @@ ProgressAlphaBetaPlayer::searchWithSecondsForThisMove(const GameState& gs, int s
   typedef AlphaBeta<eval::ProgressEval,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> searcher_t;
 
-  setUpTable(gs, searcher_t::winValue(BLACK), 0, searcher_t::winValue(WHITE));
+  setUpTable(gs, 0);
 
   DualCheckmateSearcher<HashEffectState> checker;
   searcher_t searcher(gs.state(), checker, table_ptr.get(), *recorder_ptr);

@@ -226,7 +226,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 	{
 	  bestMove = MoveLogProb(Move::PASS(),102);
 	  base_t::recordLoseByCheckmate(P, record);
-	  return base_t::winValue(alt(P));
+	  return base_t::winByCheckmate(alt(P));
 	}
       }
       // 詰まされなければ，相手を詰ますことを考える 
@@ -243,7 +243,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 	{
 	  bestMove = MoveLogProb(checkmateMove,103);
 	  base_t::recordWinByCheckmate(P, record, checkmateMove);
-	  return base_t::winValue(P);
+	  return base_t::winByCheckmate(P);
 	}
       }
       // 詰めろを考える

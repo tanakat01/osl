@@ -356,7 +356,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
     qsearch_t searcher(state, table);
     PieceEval ev(state);
     const int val1 = searcher.search(BLACK, ev, Move(Position(2,3),PAWN,WHITE));
-    CPPUNIT_ASSERT_EQUAL(SearchEvalBase<PieceEval>::winValue(BLACK), val1);
+    CPPUNIT_ASSERT_EQUAL(SearchEvalBase<PieceEval>::winByCheckmate(BLACK), val1);
   }
   {
     // 王手じゃなければ飛車がとれるが，逃げている間に歩をとられる．
@@ -435,7 +435,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
     const int val1 = searcher.search(WHITE, ev, 
 				     Move(Position(5,1),Position(4,1),
 					     PKNIGHT,PTYPE_EMPTY,false,BLACK));
-    CPPUNIT_ASSERT(eval::isConsistentValue<PieceEval>(val1));
+    CPPUNIT_ASSERT(eval::isConsistentValueForNormalState<PieceEval>(val1));
     CPPUNIT_ASSERT(! SearchEvalBase<PieceEval>::isWinValue(BLACK, val1));
   }
 }
@@ -475,7 +475,7 @@ static void testIsEvalValueConsistent(std::string const& fileName)
 	++error_count;
       }
     
-      CPPUNIT_ASSERT(isConsistentValue<PieceEval>(val));
+      CPPUNIT_ASSERT(isConsistentValue(val));
       
       CPPUNIT_ASSERT(error_count < 5);
       // CPPUNIT_ASSERT_EQUAL(val, hash_val);
@@ -602,7 +602,7 @@ void QuiescenceSearchTest::testTakeBack()
     PieceEval ev(state);
     const int value = searcher.takeBackValue<BLACK>
       (-10000,+10000,ev,Move(Position(3,8),Position(3,7),PSILVER,GOLD,false,WHITE));
-    CPPUNIT_ASSERT_EQUAL(-ev.infty()+eval::delta(BLACK)*2, value);
+    CPPUNIT_ASSERT_EQUAL((int)EvalTraits<WHITE>::CHECKMATE_WIN, value);
   }
 }
 

@@ -50,7 +50,7 @@ namespace osl
        */
       const Move selectBestMove(const GameState&, int);
     protected:
-      void setUpTable(const GameState&, int black_win, int draw, int white_win);
+      void setUpTable(const GameState&, int draw);
       template <class Searcher>
       const Move searchWithSecondsForThisMove(const GameState&, Searcher&, int);
     public:
