@@ -95,6 +95,12 @@ void doAddEffectMovesTest::testPut(){
 			   newPut(newPosition(7,1),RUKE,BLACK))!=moves.end());
   CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
 			   newPut(newPosition(4,4),RUKE,BLACK))==moves.end());
+  moves.init();
+  DoAddEffectMoves<NumEffectState,MyAction>::
+    doMoves(eState,BLACK,newPosition(5,3),moves);
+  // 2歩は生成しない
+  CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
+			   newPut(newPosition(5,4),PAWN,BLACK))==moves.end());
 }
 
 template<typename State> 
