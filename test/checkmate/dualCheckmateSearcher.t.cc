@@ -51,7 +51,9 @@ void DualCheckmateSearcherTest::testDistance()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
+  DualCheckmateSearcher<HashEffectState> checker(limit);
+  if (! isShortTest)
+    checker.setVerbose();
   Move checkMove = Move::PASS();
   const int distance = 3;
   const PathEncoding path(BLACK, distance);
@@ -84,7 +86,8 @@ void DualCheckmateSearcherTest::testPawnCheckmate()
     "-\n").getInitialState();
   HashEffectState hStateNoEscape(stateNoEscape);
   const Move lastMove = Move(Position(2,3), PAWN, BLACK);
-  DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
+  DualCheckmateSearcher<HashEffectState> checker(limit);
+  checker.setVerbose(!isShortTest);
   const PathEncoding path(WHITE);
   unsigned short oracle_age = 0;
   CPPUNIT_ASSERT_EQUAL(false, 
@@ -117,7 +120,8 @@ void DualCheckmateSearcherTest::testCheck()
   size_t rootTreeSize = 0;
   unsigned short oracle_age = 0;
   {
-    DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
+    DualCheckmateSearcher<HashEffectState> checker(limit);
+    checker.setVerbose(!isShortTest);
     Move checkmateMove = Move::PASS();
     const PathEncoding path(WHITE);
     // 3 手詰なのですぐに詰めてほしいところ
@@ -142,7 +146,8 @@ void DualCheckmateSearcherTest::testCheck()
   {
     // 一手進めばすぐ詰む
     ApplyMoveOfTurn::doMove(hState, Move(Position(8,8),GOLD,WHITE));
-    DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
+    DualCheckmateSearcher<HashEffectState> checker(limit);
+    checker.setVerbose(!isShortTest);
     const PathEncoding path(BLACK);
     const bool lose = checker.isLosingState<BLACK>(10, hState, path, oracle_age);
     CPPUNIT_ASSERT(lose);
@@ -187,7 +192,8 @@ void DualCheckmateSearcherTest::testInfty()
 "-\n").getInitialState();
   HashEffectState hState(state);
   const PathEncoding path(WHITE);
-  DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
+  DualCheckmateSearcher<HashEffectState> checker(limit);
+  checker.setVerbose(!isShortTest);
   Move checkmateMove = Move::PASS();
   unsigned short oracle_age = 0;
   const bool win = checker.isWinningState<WHITE>
@@ -220,7 +226,8 @@ void DualCheckmateSearcherTest::testInfty2()
   
   HashEffectState hState((NumEffectState(state)));
   const PathEncoding path(BLACK);
-  DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
+  DualCheckmateSearcher<HashEffectState> checker(limit);
+  checker.setVerbose(!isShortTest);
   unsigned short oracle_age = 0;
   const bool lose = checker.isLosingState<BLACK>(100, hState, path, oracle_age);
   CPPUNIT_ASSERT(! lose);

@@ -25,12 +25,16 @@ namespace osl
       int table_record_limit;
       int initial_limit;
       int deepening_step;
+      size_t total_checkmate_limit;
       bool verbose;
       boost::scoped_ptr<search::SimpleHashTable> table_ptr;
       boost::scoped_ptr<search::SearchRecorder> recorder_ptr;
     public:
       SearchPlayer();
       ~SearchPlayer();
+
+      /** µÍ¾­´ýÃµº÷¹ç·×¤Î¾å¸Â */
+      void setTotalCheckmateLimit(int limit);
 
       void setDepthLimit(int limit, int initial_limit, int deepening_step);
       void setNodeLimit(int node_limit);

@@ -58,7 +58,8 @@ void MtdfTest::testConstruct()
   HashEffectState eState((SimpleState(HIRATE)));
 
   SimpleHashTable nullTable(0,0,verbose());
-  Mtdf mtdfSearcher(eState,nullTable,recorder);
+  Mtdf::checkmate_t checkmate;
+  Mtdf mtdfSearcher(eState,checkmate,nullTable,recorder);
 }
 
 void MtdfTest::testMoveLogProb()
@@ -82,7 +83,8 @@ void MtdfTest::testProblems(SearchRecorder& recorder,
   {
     HashEffectState eState((CsaString(problems[i].state).getInitialState()));
     SimpleHashTable nullTable(0,0,verbose());
-    Mtdf mtdfSearcher(eState, nullTable, recorder);
+    Mtdf::checkmate_t checkmate;
+    Mtdf mtdfSearcher(eState, checkmate, nullTable, recorder);
 
     recorder.stream() << "\nfile " << i << " limit " << depth << "\n";
     recorder.stream() << eState;

@@ -72,7 +72,8 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
       "-\n").getInitialState();
     state_t hState(state);
     table_t table(BLACK);
-    Searcher searcher(BLACK,table,total_node_limit,! isShortTest);
+    Searcher searcher(BLACK,table,total_node_limit);
+    searcher.setVerbose(!isShortTest);
     const PathEncoding path(WHITE);
     const Move lastMove = Move(Position(1,2),PAWN,BLACK);;
     ProofDisproof proofDisproof=searcher.hasEscapeMoveSlow(hState,path,1500,lastMove);
@@ -95,7 +96,8 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
     state_t hState(state);
     table_t table(BLACK);
     const PathEncoding path(BLACK);
-    Searcher searcher(BLACK,table,total_node_limit,! isShortTest);
+    Searcher searcher(BLACK,table,total_node_limit);
+    searcher.setVerbose(!isShortTest);
     Move bestMove;
     ProofDisproof pdp=searcher.hasCheckmateMoveSlow(hState,path,1500,bestMove);
     const HashKey& key = hState.getHash();
@@ -123,7 +125,8 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
     table_t table(BLACK);
     CheckTableAnalyzer analyzer(table.getTwinTable());
     const PathEncoding path(BLACK);
-    Searcher searcher(BLACK,table,total_node_limit,! isShortTest);
+    Searcher searcher(BLACK,table,total_node_limit);
+    searcher.setVerbose(!isShortTest);
     Move checkMove=Move::PASS();
     ProofDisproof proofDisproof=searcher.hasCheckmateMoveSlow(hState,path,3000,checkMove);
     if (! proofDisproof.isCheckmateSuccess())
@@ -156,7 +159,8 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
     table_t table(BLACK);
     CheckTableAnalyzer analyzer(table.getTwinTable());
     const PathEncoding path(WHITE);
-    Searcher searcher(BLACK,table,total_node_limit,! isShortTest);
+    Searcher searcher(BLACK,table,total_node_limit);
+    searcher.setVerbose(!isShortTest);
     Move lastMove=Move(Position(2,4),Position(2,3),PPAWN,PAWN,true,BLACK);
     ProofDisproof pdp=searcher.hasEscapeMoveSlow(hState,path,1500,lastMove);
     CPPUNIT_ASSERT(pdp.isCheckmateFail());
@@ -189,7 +193,8 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
     const PathEncoding path(BLACK);
     table_t table(BLACK);
     CheckTableAnalyzer analyzer(table.getTwinTable());
-    Searcher searcher(BLACK,table,total_node_limit,! isShortTest);
+    Searcher searcher(BLACK,table,total_node_limit);
+    searcher.setVerbose(!isShortTest);
     Move checkMove=Move::PASS();
     ProofDisproof pdp=searcher.hasCheckmateMoveSlow(hState,path,1000,checkMove);
     const HashKey& key = hState.getHash();
@@ -229,7 +234,8 @@ void CheckmateSearcherTest<Searcher>::testNoCheck()
     table_t table(WHITE);
     CheckTableAnalyzer analyzer(table.getTwinTable());
     const PathEncoding path(WHITE);
-    Searcher searcher(WHITE,table,total_node_limit,! isShortTest);
+    Searcher searcher(WHITE,table,total_node_limit);
+    searcher.setVerbose(!isShortTest);
     Move checkMove=Move::PASS();
     ProofDisproof proofDisproof=searcher.hasCheckmateMoveSlow(hState,path,1000,checkMove);
     CPPUNIT_ASSERT(proofDisproof.isUnknown());
@@ -252,7 +258,8 @@ void CheckmateSearcherTest<Searcher>::testNoCheck()
     const PathEncoding path(BLACK);
     table_t table(BLACK);
     CheckTableAnalyzer analyzer(table.getTwinTable());
-    Searcher searcher(BLACK,table,total_node_limit,! isShortTest);
+    Searcher searcher(BLACK,table,total_node_limit);
+    searcher.setVerbose(!isShortTest);
     Move checkMove=Move::PASS();
     CPPUNIT_ASSERT(searcher.hasCheckmateMoveSlow(hState,path,1000,checkMove).isCheckmateFail());
   }
@@ -297,7 +304,8 @@ void CheckmateSearcherTest<Searcher>::testLimit()
 
   table_t table(BLACK);
   CheckTableAnalyzer analyzer(table.getTwinTable());
-  Searcher searcher(BLACK,table,100,! isShortTest);
+  Searcher searcher(BLACK,table,10);
+  searcher.setVerbose(!isShortTest);
   /* すぐに詰まないことがわかる局面を読む */
   {
     Move checkMove=Move::PASS();
@@ -343,8 +351,7 @@ void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
   table_t& table = (attacker == BLACK) ? tableBlack : tableWhite;
   const PathEncoding path(hState.getTurn());
   table.clear();
-  Searcher 
-    searcher(attacker,table,total_node_limit,false);
+  Searcher searcher(attacker,table,total_node_limit);
   if (isDefense)
     proofDisproof=searcher.hasEscapeMoveSlow(hState,path,100000,checkMove);
   else

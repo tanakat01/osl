@@ -49,8 +49,7 @@ namespace osl
 	OraclePool oracles;
 	OraclePoolLastMove oracles_last_move;
 	OraclePool oracles_after_attack;
-	CheckmatorWithOracle(Player attacker, 
-			     size_t total_nodecount, bool verbose_destructor);
+	CheckmatorWithOracle(Player attacker, size_t total_nodecount);
 	void showOracleStatus() const;
       };
     private:
@@ -65,18 +64,20 @@ namespace osl
       }
       static const int disproof_oracle_record_limit = 500;
       // statistics
-      unsigned int proofByOracle, unknownByOracle, disproofByOracle;
-      unsigned int proofBySearch, unknownBySearch, disproofBySearch;
+      unsigned int proof_by_oracle, unknown_by_oracle, disproof_by_oracle;
+      unsigned int proof_by_search, unknown_by_search, disproof_by_search;
     public:
       /**
        * @param total_node_count このinstance経由で読む最大のノード数.
        * isWinningState などで適切な node_limit を与えていれば通常は
        * 非常に大きな値で良い.
        */
-      explicit DualCheckmateSearcher(size_t total_node_count=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, 
-				     bool verbose_destructor=true);
+      explicit DualCheckmateSearcher(size_t total_node_count=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT);
       ~DualCheckmateSearcher();
-
+      void setVerbose(bool verbose=true) { 
+	get(BLACK).searcher.setVerbose(verbose);
+	get(WHITE).searcher.setVerbose(verbose);
+      }
     private:
       template <Player P>
       bool isWinningStateByOracle(State& state, const PathEncoding& path,
@@ -86,11 +87,11 @@ namespace osl
 	{
 	  if (get(P).prover.proofWin(state, path, oracle, best_move))
 	  {
-	    ++proofByOracle;
+	    ++proof_by_oracle;
 	    assert(best_move.isValid());
 	    return true;
 	  }
-	  ++unknownByOracle;
+	  ++unknown_by_oracle;
 	  return false;
 	}
 	return false;
@@ -103,10 +104,10 @@ namespace osl
 	{
 	  if (get(P).disprover.proofNoCheckmate(state, path, oracle))
 	  {
-	    ++disproofByOracle;
+	    ++disproof_by_oracle;
 	    return true;
 	  }
-	  ++unknownByOracle;
+	  ++unknown_by_oracle;
 	  return false;
 	}
 	return false;
@@ -214,7 +215,7 @@ namespace osl
 	if (proof_disproof.isCheckmateSuccess())
 	{
 	  assert(best_move.isValid());
-	  ++proofBySearch;
+	  ++proof_by_search;
 #ifdef USE_ORACLE
 	  const CheckHashRecord *record 
 	    = get(P).searcher.getTable().find(state.getHash());
@@ -229,7 +230,7 @@ namespace osl
 	}
 	if (proof_disproof.isCheckmateFail())
 	{
-	  ++disproofBySearch;
+	  ++disproof_by_search;
 #ifdef USE_ORACLE
 	  if (node_limit > disproof_oracle_record_limit)
 	  {
@@ -242,7 +243,7 @@ namespace osl
 	}
 	else
 	{
-	  ++unknownBySearch;
+	  ++unknown_by_search;
 	}
 	return false;
       }
@@ -280,17 +281,17 @@ namespace osl
 	{
 	  if (get(attacker).prover.proofLose(state, path, oracle, last_move))
 	  {
-	    ++proofByOracle;
+	    ++proof_by_oracle;
 	    return true;
 	  }
-	  ++unknownByOracle;
+	  ++unknown_by_oracle;
 	}
 #endif
 	const ProofDisproof proof_disproof = get(attacker).searcher.template 
 	  hasEscapeMove<attacker>(state, path, node_limit, last_move);
 	if (proof_disproof.isCheckmateSuccess())
 	{
-	  ++proofBySearch;
+	  ++proof_by_search;
 #ifdef USE_ORACLE
 	  const CheckHashRecord *record
 	    = get(attacker).searcher.getTable().find(state.getHash());
@@ -299,7 +300,7 @@ namespace osl
 #endif
 	  return true;
 	}
-	++unknownBySearch;
+	++unknown_by_search;
 	return false;
       }
       bool isLosingStateSlow(int node_limit, State& state, 

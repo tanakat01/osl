@@ -45,7 +45,7 @@ void ProofTreeDepthTest::testZero()
     "P-00AL\n"
     "-\n").getInitialState();
   HashEffectState state(sstate);
-  DualCheckmateSearcher<HashEffectState> checker(limit, false);
+  DualCheckmateSearcher<HashEffectState> checker(limit);
   const PathEncoding path(WHITE);
   unsigned short oracle_age = 0;
   const bool lose = checker.isLosingStateSlow(10, state, path, oracle_age);
@@ -73,7 +73,7 @@ void ProofTreeDepthTest::testOne()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState state(sstate);
-  DualCheckmateSearcher<HashEffectState> checker(100, false);
+  DualCheckmateSearcher<HashEffectState> checker(100);
   const PathEncoding path(BLACK);
   Move check_move;
   unsigned short oracle_age = 0;
@@ -103,7 +103,7 @@ void ProofTreeDepthTest::testThree()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState state(sstate);
-  DualCheckmateSearcher<HashEffectState> checker(100, false);
+  DualCheckmateSearcher<HashEffectState> checker(100);
   const PathEncoding path(BLACK);
   Move check_move;
   unsigned short oracle_age = 0;

@@ -44,16 +44,18 @@ namespace osl
       typedef NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities> tester_t;
       typedef typename base_t::eval_t eval_t;
       typedef misc::RealTime RealTime;
+      typedef DualCheckmateSearcher<HashEffectState> checkmate_t;
     private:
       HashEffectState state;
       int threshold;
-      DualCheckmateSearcher<HashEffectState> checkmate_searcher;
+      checkmate_t& checkmate_searcher;
       MoveStack history;
       tester_t memory_tester;
       RealTime timer;
     public:
-      explicit MTDF(HashEffectState const& s, Table& t,
-		    const Recorder& r=Recorder());
+      explicit MTDF(const HashEffectState& s, 
+		    DualCheckmateSearcher<HashEffectState>& c,
+		    Table& t, const Recorder& r=Recorder());
       ~MTDF();
 
       /**

@@ -494,11 +494,6 @@ checkmate_done:
     if (! best_move.validMove())
     {
       assert(! cut_occurred);
-      // cut_occurred でも以下の場合はここに来る
-      // (1) 王手がかかっていて，
-      // (2) よそで作った kingEscapeMoves が存在
-      // (3) ReSearchLimitMargin 以内で今回作ったものが無駄になった
-      //     9/26 対策
       goto move_generation_failure;
     }
   }
@@ -513,8 +508,10 @@ register_table:
     {
       // 詰将棋以外でalt(P)の勝 => この局面が必死
       // 手生成失敗かもしれないが，再探索に期待
+      // 
+      // TODO: 直前の着手が(やけくそ)王手の連続だった場合
+      // 必死ではなくて詰扱いの方が良い可能性はある
       max_val = brinkmatePenalty(P, curLimit());
-      std::cerr << "brinkmate by alt(P)" << max_val << "\n" << state;
     }
     else
     {
@@ -531,7 +528,6 @@ move_generation_failure:
   {
     // 詰めろがかかっているのに手生成失敗 -> 必死と同じ扱い
     max_val = brinkmatePenalty(P, curLimit());
-    std::cerr << "brinkmate by alt(P)" << max_val << "\n" << state;
   }
   else
   {

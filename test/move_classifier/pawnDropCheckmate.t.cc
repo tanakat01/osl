@@ -50,7 +50,7 @@ bool isPawnCheckmate(const NumEffectState& state, Move m)
   CheckHashTable table(m.player());
   const PathEncoding path(alt(m.player()));
   typedef CheckmateSearcher<HashEffectState,DominanceTable> searcher_t;
-  searcher_t searcher(m.player(),table,3,false);
+  searcher_t searcher(m.player(),table,3);
   ProofDisproof pdp=searcher.hasEscapeMoveSlow(hState,path,1500,m);
   return (pdp == ProofDisproof::PawnCheckmate());
 }

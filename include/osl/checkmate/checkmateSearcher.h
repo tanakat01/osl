@@ -42,34 +42,36 @@ namespace osl
       Table& table;
       PathEncoding path;
       int depth;
-    private:
-      size_t nodeCount;
-      size_t totalNodeCount;
-      const size_t totalNodeLimit;
-      size_t searchNodeLimit;
-      bool verboseDestructor;
+      /** 現在の探索で消費したノード数 */
+      size_t node_count;
+      /** 現在の探索で消費可能なノード数 */
+      size_t search_node_limit;
+      /** objectが生成されてから消費したノード数 */
+      size_t total_node_count;
+      /** objectが生成されてから消費可能なノード数 */
+      const size_t total_node_limit;
+      bool verbose_destructor;
       const Player attacker;
-      void clearNodeCount(){ totalNodeCount+=nodeCount; nodeCount=0; }
+      void clearNodeCount() { total_node_count+=node_count; node_count=0; }
     public:
       /**
        * @param attacker 攻撃側プレイヤー (オブジェクトはプレイヤ専用)
        */
       CheckmateSearcher(Player attacker, Table& t,
-			size_t limit=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT,
-			bool verboseDestructor=true);
+			size_t limit=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT);
       ~CheckmateSearcher();
-      size_t getTotalNodeCount() const { return totalNodeCount; }
-      bool verbose() const { return verboseDestructor; }
-    
+      size_t getTotalNodeCount() const { return total_node_count; }
+      bool verbose() const { return verbose_destructor; }
+      void setVerbose(bool verbose=true) { verbose_destructor = verbose; }
       /**
        * stateがPから詰む局面かを返す.
        * stateの手番はPと一致しているという前提
-       * @param searchNodeLimit 探索するnode数の目安
+       * @param search_node_limit 探索するnode数の目安
        * Successの時はbestMoveにその手を
        */
       template <Player P>
       ProofDisproof hasCheckmateMove(State & state, const PathEncoding& path, 
-				     size_t searchNodeLimit, Move& bestMove);
+				     size_t search_node_limit, Move& bestMove);
       ProofDisproof hasCheckmateMoveSlow
       (State & state, const PathEncoding& path, size_t limit, Move& bestMove)
       {
@@ -84,12 +86,12 @@ namespace osl
        * 王手がかかっていない時には呼ばない
        * stateの手番はalt(P)と一致しているという前提
        * stateはPによって王手がかかっているという前提
-       * @param searchNodeLimit 探索するnode数の目安
+       * @param search_node_limit 探索するnode数の目安
        * @param lastMove 打ち歩詰めの判定に必要
        */
       template <Player P>
       ProofDisproof hasEscapeMove(State & state, const PathEncoding& path, 
-				  size_t searchNodeLimit, Move lastMove);
+				  size_t search_node_limit, Move lastMove);
       ProofDisproof hasEscapeMoveSlow(State & state, const PathEncoding& path, 
 				      size_t limit, Move lastMove)
       {

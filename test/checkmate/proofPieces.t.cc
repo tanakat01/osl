@@ -105,7 +105,8 @@ void ProofPiecesTest::testAttack()
 			  "P+00KI\n"
 			  "P-00AL\n"
 			  "+\n").getInitialState());
-  DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
+  DualCheckmateSearcher<HashEffectState> checker(limit);
+  checker.setVerbose(!isShortTest);
   Move check_move = Move::PASS();
   const PathEncoding path(BLACK);
   unsigned short oracle_age = 0;
@@ -138,7 +139,8 @@ void ProofPiecesTest::testDefense()
 			    "P+00KI\n"
 			    "P-00AL\n"
 			    "-\n").getInitialState());
-    DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
+    DualCheckmateSearcher<HashEffectState> checker(limit);
+    checker.setVerbose(!isShortTest);
     const PathEncoding path(WHITE);
     const bool checkmate = checker.isLosingState<WHITE>
       (100, state, path, oracle_age);
@@ -165,7 +167,8 @@ void ProofPiecesTest::testDefense()
 			    "P+00KI00KE\n"
 			    "P-00AL\n"
 			    "-\n").getInitialState());
-    DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
+    DualCheckmateSearcher<HashEffectState> checker(limit);
+    checker.setVerbose(!isShortTest);
     const PathEncoding path(WHITE);
     const bool checkmate = checker.isLosingState<WHITE>
       (100, state, path, oracle_age);

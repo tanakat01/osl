@@ -51,7 +51,8 @@ testProblems(SearchRecorder& recorder,
   {
     HashEffectState state((CsaString(problems[i].state).getInitialState()));
     SimpleHashTable table(100000,-4,verbose());
-    RpMtdf mtdfSearcher(state, table, recorder);
+    RpMtdf::checkmate_t checkmate;
+    RpMtdf mtdfSearcher(state, checkmate, table, recorder);
     recorder.stream() << "\nfile " << i << " limit " << depth << "\n";
     recorder.stream() << state;
     mtdfSearcher.setInitialGuess();

@@ -103,9 +103,10 @@ DfpnNtesukiSearcher(State& state,
   : state(state), node_count(0), passCount (0),
     maxPass(maxPass),  verbose(verbose),
     path(state.getTurn()), table(table_limit, verbose),
-    checkmate_searcher(1000000, verbose),
+    checkmate_searcher(1000000),
     blockByAttackBack(0), blockByPass(0)
 {
+  checkmate_searcher.setVerbose(verbose);
 }
 
 template <typename State, typename GetAttackMoves, typename GetDefenseMoves>

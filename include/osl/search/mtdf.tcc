@@ -14,14 +14,15 @@
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
-MTDF(const HashEffectState& s, Table& t, const Recorder& r) 
+MTDF(const HashEffectState& s, checkmate_t& c,
+     Table& t, const Recorder& r) 
   : base_t(r, &t), state(s), 
-    checkmate_searcher(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, 
-		      base_t::table->isVerbose()),
+    checkmate_searcher(c),
     memory_tester(s, checkmate_searcher, history, &t, r),
     timer(60)
 {
   setInitialGuess();
+  checkmate_searcher.setVerbose(base_t::table->isVerbose());
 }
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
