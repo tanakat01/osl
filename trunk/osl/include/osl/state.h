@@ -4,6 +4,7 @@
 #define _STATE_H
 #include "osl/move.h"
 #include "osl/piece.h"
+
 namespace osl{
   template <class State>
   struct ApplyDoUndoSimpleMove;
@@ -14,9 +15,7 @@ namespace osl{
 
   template<typename State>
   inline void doMoveFun(State & state,Move move){
-    assert(state.isAlmostValidMove(move) ||
-	   (std::cerr << state << move << std::endl,0)
-	   );
+    assert(state.isAlmostValidMove(move));
     Position from=getFrom(move);
     Position to=getTo(move);
     if(from==OFFBOARD){

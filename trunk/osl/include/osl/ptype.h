@@ -6,9 +6,10 @@
 #include "direction.h"
 #include "loki.h"
 #include "carray.h"
+#include "carray2d.h"
 #include <algorithm>
 #include <cassert>
-#include <iostream>
+#include <iosfwd>
 
 namespace osl{
 
@@ -539,11 +540,11 @@ namespace osl{
     CArray<bool, PTYPE_SIZE> betterToPromote;
     CArray<int, PTYPE_SIZE> moveMasks;
 
-    Position canDropLimit[2][PTYPE_SIZE];
+    CArray2d<Position, 2, PTYPE_SIZE> canDropLimit;
     // これらの2次元配列は2^nにそろえておいた方が速い．
-    EffectContent effectTable[PTYPEO_SIZE][(8*BOARD_WIDTH+8)*2+1];
-    EffectContent effectTableNotLongU[PTYPEO_SIZE][(8*BOARD_WIDTH+8)*2+1];
-    unsigned int shortMoveMask[2][SHORT_DIRECTION_SIZE];
+    CArray2d<EffectContent,PTYPEO_SIZE,(8*BOARD_WIDTH+8)*2+1> effectTable;
+    CArray2d<EffectContent,PTYPEO_SIZE,(8*BOARD_WIDTH+8)*2+1> effectTableNotLongU;
+    CArray2d<unsigned int, 2, SHORT_DIRECTION_SIZE> shortMoveMask;
     
     template<Ptype T,class C>
     void initPtype(C);

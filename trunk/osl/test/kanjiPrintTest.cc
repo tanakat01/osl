@@ -1,6 +1,7 @@
 #include "osl/kanjiPrint.h"
 #include "osl/bitSimpleState.h"
 #include "osl/csaString.h"
+#include <iostream>
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -16,6 +17,7 @@ class kanjiPrintTest : public CppUnit::TestFixture {
 CPPUNIT_TEST_SUITE_REGISTRATION(kanjiPrintTest);
 
 using namespace osl;
+extern bool isShortTest;
 
 void kanjiPrintTest::testShow(){
   BitSimpleState state=CsaString(
@@ -34,9 +36,11 @@ void kanjiPrintTest::testShow(){
 "+\n").getInitialState();
 
   KanjiPrint printer(std::cerr);
-  printer.print(state);
+  if (isShortTest)
+    printer.print(state);
   BitSimpleState state1(HIRATE);
-  printer.print(state1);
+  if (isShortTest)
+    printer.print(state1);
 }
 
 // ;;; Local Variables:

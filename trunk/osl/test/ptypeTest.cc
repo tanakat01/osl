@@ -1,4 +1,5 @@
 #include "osl/ptype.h"
+#include <iostream>
 #include <iomanip>
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
