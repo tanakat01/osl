@@ -30,14 +30,15 @@ namespace osl
       "°¶", "+E",
       "§»", "∞…", "∑Ω", "¡¥", "«œ", "Œ∂", "∂Ã", "∂‚", " ‚", "π·", "∑À", "∂‰", "≥—", "»Ù", 
     };
-    const char *kanji(PtypeO ptypeo)
-    {
-      const size_t index = ptypeo -PTYPEO_MIN;
-      assert(index < NumKanjis);
-      return kanjiPieces[index];
-    }
   } // anonymous namespace
 } // namespace osl
+
+const char *osl::KanjiPrint::kanji(PtypeO ptypeo)
+{
+  const size_t index = ptypeo -PTYPEO_MIN;
+  assert(index < NumKanjis);
+  return kanjiPieces[index];
+}
 
 void osl::KanjiPrint::
 print(const BitSimpleState& state)

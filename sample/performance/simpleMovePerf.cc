@@ -1,33 +1,32 @@
+#define SIMPLE_STATE_ONLY
 /**
  * 以前，ゲーム情報学研究会で発表した例題を高速に実行できるかどうかのチェック
  * なお，以前は
  * maxLevel=3,moveCount=444378267,dropCount=357602901,sec=11.630000,count/s=38209653.224420
  * という結果だった．
  */
-#include "osl/csaString.h"
+#include "osl/record/csaString.h"
 #include "osl/simpleBoard.h"
 #include "osl/bitSimpleState.h"
 #include "osl/boardBitEffect.h"
 #include "osl/signatureEffect.h"
-#define SIMPLE_STATE_ONLY
 
 #ifndef SIMPLE_STATE_ONLY
-#include "osl/numSimpleEffect.h"
-#if 0
-#include "osl/numSimpleEffect.tcc"
-#endif
-#include "osl/numEffectState.h"
-#include "osl/evalHashEffectState.h"
-
+#  include "osl/numSimpleEffect.h"
+#  include "osl/numEffectState.h"
+#  include "osl/evalHashEffectState.h"
 #endif // SIMPLE_STAFF_ONLY
 
-#include "osl/player.h"
-#include "osl/generateAllMoves.h"
-#if 1
-#include "osl/generateAllMoves.tcc"
+#ifdef PPAIR_PERF
+#  include "osl/piecePairEval.h"
+#  include "osl/pieceEval.h"
 #endif
+
+#include "osl/player.h"
+#include "osl/move_generator/allMoves.h"
+#include "osl/move_generator/allMoves.tcc"
+#include "osl/move_action/store.h"
 #include "osl/applyMove.h"
-#include "osl/storeMoveAction.h"
 #include "osl/perfmon.h"
 #include <time.h>
 #include <sys/time.h>
@@ -39,6 +38,12 @@ int dropCount;
 int maxLevel;
 
 int maxVal=0;
+
+#ifdef PPAIR_PERF
+bool noPair = false;
+bool piecePair = false;
+int value;
+#endif
 
 template<Player P,typename State,bool isMoveEval>
 void nextMoves(State& state,int level);
@@ -70,18 +75,28 @@ void nextMoves(State& state,int level){
   if(level>maxLevel) return;
   MoveVector moves;
   DoUndoHelper<State,PlayerTraits<P>::opponent,isMoveEval> helper(state, level+1);
-  StoreMoveAction action(moves);
-  typedef GenerateAllMoves<State,StoreMoveAction> generate_t ;
-  generate_t generateAllMoves;
-  generateAllMoves.generateMoves(P,state,action);
+  move_action::Store action(moves);
+  typedef move_generator::AllMoves<State,move_action::Store> generate_t;
+  generate_t::generateMoves(P,state,action);
   size_t size=moves.size();
   for(size_t i=0;i<size;i++){
     callValWithMove<P,State>(state,moves[i],Int2Type<isMoveEval>());
     moveCount++;
+#ifdef PPAIR_PERF
+    const int prevValue = value;
+    if (noPair)
+      value += PieceEval::diffWithMove(state, moves[i]);
+    else if (piecePair)
+      value += PiecePairEval::diffWithMove(state, moves[i]);
+#endif    
     ApplyMove<P>::doUndoMove(state,moves[i],helper);
+#ifdef PPAIR_PERF
+    value = prevValue;
+#endif    
   }
 }
 
+#ifdef ENABLE_DIRECT_MODE
 template<Player P,typename State,bool isMoveEval>
 void nextMovesDirect(State& state,int level);
 
@@ -130,10 +145,10 @@ template<Player P,typename State,bool isMoveEval>
 void nextMovesDirect(State& state,int level){
   if(level>maxLevel) return;
   DirectCallAction<State,P,isMoveEval> action(state, level+1);
-  typedef GenerateAllMoves<State,DirectCallAction<State,P,isMoveEval> > generate_t ;
-  generate_t generateAllMoves;
-  generateAllMoves.template generateMoves<P>(state,action);
+  typedef move_generator::AllMoves<State,DirectCallAction<State,P,isMoveEval> > generate_t;
+  generate_t::template generateMoves<P>(state,action);
 }
+#endif /* ENABLE_DIRECT_MODE */
 
 int main(int argc,char **argv){
   bool directMode=false;
@@ -148,7 +163,7 @@ int main(int argc,char **argv){
   extern char *optarg;
 
   char c;
-  while ((c = getopt(argc, argv, "l:dehEmsbS")) != EOF)
+  while ((c = getopt(argc, argv, "l:dehpPEmsbS")) != EOF)
   {
     switch(c)
     {
@@ -170,6 +185,12 @@ int main(int argc,char **argv){
       break;
     case 'S':	signatureMode=true;
       break;
+#ifdef PPAIR_PERF
+    case 'p':	noPair=true;
+      break;
+    case 'P':	piecePair=true;
+      break;
+#endif
     default:
       std::cerr << "unknown option\n";
       return 1;
@@ -202,7 +223,9 @@ int main(int argc,char **argv){
     if(directMode){
       std::cerr << "directMode" << std::endl;
       std::cerr << "is not implemented yet" << std::endl;
-      //      nextMovesDirect<BLACK,EvalHashEffectState,true>(eState,0);
+#ifdef ENABLE_DIRECT_MODE
+      nextMovesDirect<BLACK,EvalHashEffectState,true>(eState,0);
+#endif
     }
     else{
       nextMoves<BLACK,EvalHashEffectState,true>(eState,0);
@@ -216,7 +239,9 @@ int main(int argc,char **argv){
     
     if(directMode){
       std::cerr << "directMode" << std::endl;
-      //nextMovesDirect<BLACK,EvalHashEffectState,false>(eState,0);
+#ifdef ENABLE_DIRECT_MODE
+      nextMovesDirect<BLACK,EvalHashEffectState,false>(eState,0);
+#endif
     }
     else{
       nextMoves<BLACK,EvalHashEffectState,false>(eState,0);
@@ -229,7 +254,9 @@ int main(int argc,char **argv){
     
     if(directMode){
       std::cerr << "directMode" << std::endl;
-      // nextMovesDirect<BLACK,HashEffectState,false>(hState,0);
+#ifdef ENABLE_DIRECT_MODE
+      nextMovesDirect<BLACK,HashEffectState,false>(hState,0);
+#endif
     }
     else{
       nextMoves<BLACK,HashEffectState,false>(hState,0);
@@ -241,7 +268,9 @@ int main(int argc,char **argv){
     
     if(directMode){
       std::cerr << "directMode" << std::endl;
-      // nextMovesDirect<BLACK,NumEffectState,false>(neState,0);
+#ifdef ENABLE_DIRECT_MODE
+      nextMovesDirect<BLACK,NumEffectState,false>(neState,0);
+#endif
     }
     else{
       nextMoves<BLACK,NumEffectState,false>(neState,0);
@@ -249,6 +278,7 @@ int main(int argc,char **argv){
   }
   else
 #endif /* SIMPLE_STATE_ONLY */
+#ifndef PPAIR_PERF
   if(signatureMode){
     std::cerr << "signatureMode" << std::endl;
     SimpleBoard sState(state);
@@ -257,7 +287,9 @@ int main(int argc,char **argv){
     
     if(directMode){
       std::cerr << "directMode" << std::endl;
+#ifdef ENABLE_DIRECT_MODE
       nextMovesDirect<BLACK,state_t,false>(bState,0);
+#endif
     }
     else{
       nextMoves<BLACK,state_t,false>(bState,0);
@@ -272,20 +304,25 @@ int main(int argc,char **argv){
     
     if(directMode){
       std::cerr << "directMode" << std::endl;
+#ifdef ENABLE_DIRECT_MODE
       nextMovesDirect<BLACK,state_t,false>(bState,0);
+#endif
     }
     else{
       nextMoves<BLACK,state_t,false>(bState,0);
     }
   }
   else
+#endif /* ifndef PPAIR_PERF */
   if(simpleMode){
     std::cerr << "simpleMode" << std::endl;
     SimpleBoard sState(state);
     
     if(directMode){
       std::cerr << "directMode" << std::endl;
+#ifdef ENABLE_DIRECT_MODE
       nextMovesDirect<BLACK,SimpleBoard,false>(sState,0);
+#endif
     }
     else{
       nextMoves<BLACK,SimpleBoard,false>(sState,0);
@@ -294,7 +331,9 @@ int main(int argc,char **argv){
   else
   if(directMode){
     std::cerr << "directMode" << std::endl;
+#ifdef ENABLE_DIRECT_MODE
     nextMovesDirect<BLACK,BitSimpleState,false>(state,0);
+#endif
   }
   else
   {

@@ -127,7 +127,7 @@ namespace osl
      * 以前は SimpleState は id が onboard にないと，getPieceOf(id) が無効だったが
      * 今は常に使えるようになった。
      */
-    static unsigned int getIndexOfPieceNum(const BitSimpleState& s, int id)
+    static unsigned int getIndexOfPieceNum(const SimpleBoard& s, int id)
     {
 #ifdef STATE_REQUIRE_OFFBOARD_CHECKING
       const PieceMask& blackPieces = s.getOffBoardMask(BLACK);
@@ -188,15 +188,16 @@ namespace osl
      * @param indexOld 駒+移動元
      * @param indexNew 駒+移動先
      */
-    static int adjustPairs(const BitSimpleState& state,
+    static int adjustPairs(const SimpleBoard& state,
 			   unsigned int indexOld, unsigned int indexNew);    
-    static int adjustPairs(const BitSimpleState& state, 
+    static int adjustPairs(const SimpleBoard& state, 
 			   unsigned int indexOld, unsigned int indexOld2, 
 			   unsigned int indexNew, unsigned int indexNew2);
     /** この時 state は move する前
      */
     void doSimpleMove(const BitSimpleState& state,Position from, Position to, int promoteMask);
-    static int diffAfterSimpleMove(const BitSimpleState& state,
+    template <class State>
+    static int diffAfterSimpleMove(const State& state,
 				   Position from, Position to, int promoteMask)
     {
       const Piece oldPiece=state.getPieceAt(from);
@@ -206,14 +207,16 @@ namespace osl
       return adjustPairs(state, indexOld, indexNew);
     }
     void doDropMove(const BitSimpleState& state,Position to,Ptype ptype);
-    static int diffAfterDropMove(const BitSimpleState& state,Position to,PtypeO ptypeo)
+    template <class State>
+    static int diffAfterDropMove(const State& state,Position to,PtypeO ptypeo)
     {
       const unsigned int indexOld = PiecePairEvalTable::indexOf(OFFBOARD, ptypeo);
       const unsigned int indexNew = PiecePairEvalTable::indexOf(to, ptypeo);
       return adjustPairs(state, indexOld, indexNew);
     }
     void doCaptureMove(const BitSimpleState& state,Position from, Position to, Piece victim,int promoteMask);
-    static int diffAfterCaptureMove(const BitSimpleState& state,
+    template <class State>
+    static int diffAfterCaptureMove(const State& state,
 				    Position from, Position to, 
 				    PtypeO victim,int promoteMask)
     {
@@ -227,7 +230,8 @@ namespace osl
 	PiecePairEvalTable::indexOf(OFFBOARD, captured(victim));
       return adjustPairs(state, indexOld, indexVictim, indexNew, indexCaptured);
     }
-    static int diffWithMove(const BitSimpleState& state, Move move)
+    template <class State>
+    static int diffWithMove(const State& state, Move move)
     {
       const Position from=getFrom(move);
       const Position to=getTo(move);
