@@ -57,8 +57,9 @@ OBJS = 	generateAllMoves.o generateAddEffectMoves.o generateEscapeMoves.o genera
 	moveLogProb.o mtdfRecorder.o bitSimpleState.o evalHashEffectState.o \
 	simpleHashTable.o kisen.o fullWidth.o  kingEscapeMoves.o \
 	captureCheckMoveGen.o numEffectState.o hashEffectState.o \
-	pairEvalHashEffectState.o moveVector.o moveLogProbVector.o \
-	piecePairEval.o simpleCheckHashTable.o soma.o compositEvalHashEffectState.o\
+	moveVector.o moveLogProbVector.o \
+	piecePairEval.o pairEvalHashEffectState.o \
+	simpleCheckHashTable.o soma.o compositEvalHashEffectState.o\
 	limitToCheckCount.o checkmateSearcher.o \
 	captureEscapeMoveGen.o otherMoveGen.o tableAnalyzer.o
 SRCS = $(patsubst %.o,%.cc,$(OBJS))

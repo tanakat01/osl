@@ -1,6 +1,7 @@
 /* piecePairEvalTest.cc
  */
 #include "recursiveDoUndoMove.h"
+#define PIECE_PAIR_EXTRA_DEBUG
 #include "osl/piecePairEval.h"
 #include "osl/piecePairEval.tcc"
 #include "osl/csaString.h"
@@ -16,11 +17,13 @@ class piecePairEvalTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE(piecePairEvalTest);
   CPPUNIT_TEST(testUniqIndex);
   CPPUNIT_TEST(testIndex);
+#if 1
   CPPUNIT_TEST(testLoad);
   // testEval 以降は testLoad の後にテストすること
   CPPUNIT_TEST(testEval);
   CPPUNIT_TEST(testConsistent);
   CPPUNIT_TEST(testDoUndoMove);
+#endif
   CPPUNIT_TEST_SUITE_END();
 public:
   void testUniqIndex();
@@ -49,7 +52,7 @@ void piecePairEvalTest::testEval()
   state.doMove(m12);
   CPPUNIT_ASSERT(state.isConsistent());
   const int value12 = PiecePairEval(state).getVal();
-  std::cerr << "value is " << start_value 
+  std::cerr << "76FU34FU " << start_value 
 	    << " ==> " << value1 
 	    << " ==> " << value12 
 	    << "\n";
@@ -62,7 +65,7 @@ void piecePairEvalTest::testEval()
   state.doMove(m2);
   CPPUNIT_ASSERT(state.isConsistent());
   const int value2 = PiecePairEval(state).getVal();
-  std::cerr << "value is " << start_value << " ==> " << value2 << "\n";
+  std::cerr << "26FU " << start_value << " ==> " << value2 << "\n";
   state.undoMove(m2);
   CPPUNIT_ASSERT(state.isConsistent());
 
@@ -70,7 +73,7 @@ void piecePairEvalTest::testEval()
   state.doMove(m3);
   CPPUNIT_ASSERT(state.isConsistent());
   const int value3 = PiecePairEval(state).getVal();
-  std::cerr << "value is " << start_value << " ==> " << value3 << "\n";
+  std::cerr << "86FU " << start_value << " ==> " << value3 << "\n";
 
   CPPUNIT_ASSERT(start_value < value1);
   CPPUNIT_ASSERT(value1 > value12);
@@ -117,7 +120,7 @@ void piecePairEvalTest::testEval()
 void piecePairEvalTest::testLoad()
 {
   const char *filename = "../nodist/data/sibling.pair";
-  CPPUNIT_ASSERT(piecePairEvalTable.loadFromTextFile(filename));
+  CPPUNIT_ASSERT(piecePairEvalTable.loadFromBinaryFile(filename));
 }
 
 typedef std::bitset<PiecePairEvalTable::maxPairIndex> set_t;
@@ -140,13 +143,13 @@ void piecePairEvalTest::testUniqIndex()
   for (int p=PPAWN; p<=ROOK; ++p)
   {
     const Ptype ptype = static_cast<Ptype>(p);
-    const unsigned int indexBlack = PiecePairEvalTable::playerPtypeIndexOf(BLACK,ptype);
-    const unsigned int indexWhite = PiecePairEvalTable::playerPtypeIndexOf(WHITE,ptype);
+    const unsigned int indexBlack = PiecePairEvalTable::ptypeOIndexOf(newPtypeO(BLACK,ptype));
+    const unsigned int indexWhite = PiecePairEvalTable::ptypeOIndexOf(newPtypeO(WHITE,ptype));
     
-    CPPUNIT_ASSERT(indexBlack < PiecePairEvalTable::maxPlayerPtypeIndex);
+    CPPUNIT_ASSERT(indexBlack < PiecePairEvalTable::maxPtypeOIndex);
     CPPUNIT_ASSERT(! s.test(indexBlack));
     s.flip(indexBlack);
-    CPPUNIT_ASSERT(indexWhite < PiecePairEvalTable::maxPlayerPtypeIndex);
+    CPPUNIT_ASSERT(indexWhite < PiecePairEvalTable::maxPtypeOIndex);
     CPPUNIT_ASSERT(! s.test(indexWhite));
     s.flip(indexWhite);
   }

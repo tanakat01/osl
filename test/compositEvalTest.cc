@@ -114,7 +114,7 @@ void compositEvalTest::testEval()
 void compositEvalTest::testLoad()
 {
   const char *filename = "../nodist/data/sibling.pair";
-  CPPUNIT_ASSERT(piecePairEvalTable.loadFromTextFile(filename));
+  CPPUNIT_ASSERT(piecePairEvalTable.loadFromBinaryFile(filename));
 }
 
 void compositEvalTest::testConsistent(){
