@@ -18,7 +18,7 @@ endif
 LDFLAGS +=  -L/opt/intel/compiler70/ia32/lib
 else
 ifdef DEBUG
-CXXOPTFLAGS = -O
+CXXOPTFLAGS = -O0
 PROF = -pipe -Wall $(CXXOPTFLAGS) -g -DDEBUG
 else
 CXXOPTFLAGS = -O2 -frename-registers -funroll-loops -Winline

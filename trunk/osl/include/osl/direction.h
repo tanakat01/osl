@@ -239,7 +239,8 @@ namespace osl{
     };
   
   
-  class DirectionTable{
+  class DirectionTable
+  {
     CArray<Direction,(8*BOARD_WIDTH+8)*2+1> directions;
     CArray<Offset, (8*BOARD_WIDTH+8)*2+1> shortOffsets;
     CArray<Offset, (8*BOARD_WIDTH+8)*2+1> shortOffsetsNotKnight;
@@ -255,14 +256,24 @@ namespace osl{
     }
     template<Player P>
     Offset getOffset(Direction dir){
-      return static_cast<Offset>(static_cast<int>(getOffsetForBlack(dir))*playerToMul(P));
+      return static_cast<Offset>
+	(static_cast<int>(getOffsetForBlack(dir))*playerToMul(P));
     }
-  
     Offset getOffset(Player pl,Direction dir){
       if(pl==BLACK)
 	return DirectionTable::template getOffset<BLACK>(dir);
       else
 	return DirectionTable::template getOffset<WHITE>(dir);
+    }
+
+    /**
+     * next position from pos for player P
+     * 答えが isOnBoard とは限らない
+     */
+    Position nextPosition(Player P, Position pos, Direction dr)
+    {
+      const Offset offset = getOffset(P, dr);
+      return pos + offset;
     }
 
     DirectionTable();
