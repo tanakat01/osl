@@ -22,6 +22,9 @@
 
 using namespace osl;
 
+// 20分か勝手もコンパイルが終わらない
+// #define INLINE_NEXT_MOVES_DIRECT_LOCK
+
 int moveCount;
 int putCount;
 int maxLevel;
@@ -128,8 +131,8 @@ struct DirectLockAction
   void receiveSimpleMove(Position from,Position to,Ptype ptype, bool isPromote, Player)
   {
     moveCount++;
-    DoUndoMoveLock lock(state, newMove(from, to, ptype, PTYPE_EMPTY, isPromote, P));
-#if 0
+    DoUndoMoveLock lock(state, from, to, isPromote);
+#ifdef INLINE_NEXT_MOVES_DIRECT_LOCK
     nextMovesDirectLock<PlayerTraits<P>::opponent>(state, level);
 #else
     if(level>maxLevel)
@@ -138,24 +141,39 @@ struct DirectLockAction
     GenerateAllMoves<BitSimpleState,DirectLockAction<P> >::template generateMoves<P>(state,action);
 #endif
   }
-  void receiveUnknownMove(Position from,Position to,Piece p1,Ptype ptype,bool isPromote, Player)
+  void receiveUnknownMove(Position from,Position to,Piece captured,Ptype ptype,bool isPromote, Player)
   {
     moveCount++;
-    DoUndoMoveLock lock(state, newMove(from, to, ptype, PTYPE_EMPTY, isPromote, P));
-#if 0
-    nextMovesDirectLock<PlayerTraits<P>::opponent>(state, level);
+    if (captured == PIECE_EMPTY)
+    {
+      DoUndoMoveLock lock(state, from, to, isPromote);
+#ifdef INLINE_NEXT_MOVES_DIRECT_LOCK
+      nextMovesDirectLock<PlayerTraits<P>::opponent>(state, level);
 #else
-    if(level>maxLevel)
-      return;
-    DirectLockAction<P> action(state, level+1);
-    GenerateAllMoves<BitSimpleState,DirectLockAction<P> >::template generateMoves<P>(state,action);
+      if(level>maxLevel)
+	return;
+      DirectLockAction<P> action(state, level+1);
+      GenerateAllMoves<BitSimpleState,DirectLockAction<P> >::template generateMoves<P>(state,action);
 #endif
+    }
+    else
+    {
+      DoUndoMoveLock lock(state, from, to, captured, isPromote);
+#ifdef INLINE_NEXT_MOVES_DIRECT_LOCK
+      nextMovesDirectLock<PlayerTraits<P>::opponent>(state, level);
+#else
+      if(level>maxLevel)
+	return;
+      DirectLockAction<P> action(state, level+1);
+      GenerateAllMoves<BitSimpleState,DirectLockAction<P> >::template generateMoves<P>(state,action);
+#endif
+    }
   }
   void receivePutMove(Position to,Ptype ptype,Player)
   {
     moveCount++;
-    DoUndoMoveLock lock(state, newPut(to, ptype, P));
-#if 0
+    DoUndoMoveLock lock(state, to, ptype);
+#ifdef INLINE_NEXT_MOVES_DIRECT_LOCK
     nextMovesDirectLock<PlayerTraits<P>::opponent>(state, level);
 #else
     if(level>maxLevel)
