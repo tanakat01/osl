@@ -251,7 +251,9 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     // try simulation or simple checkmate search
     int additional_limit = 0;		// simulation only
     if (parent && parent->threatmate.maybeThreatmate())
-      additional_limit = 100;
+    {
+      additional_limit = record->checkmateNodesLeft(100);
+    }
     Move checkmate_move=Move::INVALID();
     base_t::recorder.gotoCheckmateSearch(state(), additional_limit);
     const bool win = isWinningState<P>(additional_limit, checkmate_move, 
@@ -350,7 +352,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   testTimeOut();
 
 #ifndef DONT_USE_CHECKMATE
-  if (root_limit >= 600)
+  if (root_limit >= 500)
   {
     int depth = curDepth();
     if (record_memorize && (depth <= 1))
@@ -366,6 +368,8 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     }
     if (record->threatmate.mayHaveCheckmate())
       checkmate_limit += std::max(100, checkmate_limit);
+    if (root_limit < 600)
+      checkmate_limit /= 2;
   }
   if (record_memorize)
   {
