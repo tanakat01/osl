@@ -3,7 +3,7 @@
 #ifndef _PIECEEVAL_TCC
 #define _PIECEEVAL_TCC
 #include "osl/pieceEval.h"
-#include "osl/sortedPieces.h"
+#include "osl/pieceVector.h"
 #include "osl/applyMove.h"
 #include "osl/soma.h"
 
@@ -52,7 +52,7 @@ namespace osl
 	return;
       }
       // SOMA
-      SortedPieces myPieces,opponentPieces;
+      PieceVector myPieces,opponentPieces;
       int vals[40];
       *val = evaluator->getVal();
 
