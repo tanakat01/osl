@@ -34,7 +34,6 @@ SameBoardList::confirmNoVisitedRecords() const
 void osl::checkmate::
 SameBoardList::setMoreProvable(unsigned int& proofLL, unsigned int& disproofUL,
 			       const CheckHashRecord *& final_by_dominance, 
-			       CheckHashRecord *& disproofSimulation,
 			       CheckHashRecord& record)
 {
   // key の方が record より詰みにくい
@@ -60,8 +59,6 @@ SameBoardList::setMoreProvable(unsigned int& proofLL, unsigned int& disproofUL,
   {
     proofLL    = std::max(p, proofLL);
     disproofUL = std::min(d, disproofUL);
-    if (! record.twins.empty())
-      disproofSimulation = &record;
   }
 }
 
@@ -123,7 +120,6 @@ SameBoardList::allocate(const PieceStand& black_stand,
   unsigned int disproofUL=DISPROOF_MAX;
   unsigned int disproofLL=1;
   const CheckHashRecord *final_by_dominance = 0;
-  CheckHashRecord *disproofSimulation = 0;
   const CheckHashRecord *ineffectiveDropLoop = 0;
 
   const PieceStand& attack_stand
@@ -161,8 +157,7 @@ SameBoardList::allocate(const PieceStand& black_stand,
 	ineffectiveDropLoop = &*p;
 	continue;
       }
-      setMoreProvable(proofLL, disproofUL, final_by_dominance, 
-		      disproofSimulation, *p);
+      setMoreProvable(proofLL, disproofUL, final_by_dominance, *p);
     }
     else if ((! p->isVisited)
 	     && (black_stand.template hasMoreThan<Attacker>(p->stand(BLACK))))
@@ -200,7 +195,6 @@ SameBoardList::allocate(const PieceStand& black_stand,
   assert(disproofLL);
   // TODO: loop がらみのlower limit は不当に高い場合がある?
   result->setProofDisproof(makeProofDisproof(proofLL, disproofLL));
-  result->disproofSimulation = disproofSimulation;
   if (ineffectiveDropLoop)
     result->setLoopDetection(path, ineffectiveDropLoop);
   return result;
@@ -272,8 +266,7 @@ SameBoardList::update(CheckHashRecord& record, const PathEncoding& path)
 	record.setLoopDetection(path, &*p);
 	return;
       }
-      setMoreProvable(proofLL, disproofUL, final_by_dominance, 
-		      record.disproofSimulation, *p);
+      setMoreProvable(proofLL, disproofUL, final_by_dominance, *p);
     }
     else if ((! p->isVisited)
 	     && (black_stand

@@ -1,0 +1,35 @@
+/* centering3x3.h
+ */
+#ifndef _CENTERING3X3_H
+#define _CENTERING3X3_H
+
+#include "osl/position.h"
+#include "osl/carray.h"
+
+namespace osl
+{
+  /**
+   * 3x3が盤上におさまるように中心を調整
+   */
+  struct Centering3x3
+  {
+    struct Table 
+    {
+      CArray<Position,POSITION_SIZE> centers;
+      Table();
+    };
+    static Position adjustCenterNaive(Position);
+    static const Table table;
+    static Position adjustCenter(Position src)
+    {
+      return table.centers[src];
+    }
+  };
+
+} // namespace osl
+
+#endif /* _CENTERING3X3_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

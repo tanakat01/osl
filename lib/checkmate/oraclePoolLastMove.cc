@@ -4,6 +4,8 @@ OSL_TRACE;
 /* oraclePoolLastMove.cc
  */
 #include "osl/checkmate/oraclePoolLastMove.h"
+#include "osl/checkmate/checkHashRecord.h"
+#include "osl/simpleState.h"
 #include "osl/stl/hash_map.h"
 #include <algorithm>
 
@@ -13,8 +15,8 @@ typedef osl::hash_map<int,const osl::checkmate::CheckHashRecord*,
 struct osl::checkmate::OraclePoolLastMove::Table 
 {
   hash_map_t table;
-  Player defense;
-  Table(Player attacker) : defense(alt(attacker))
+  const Player defender;
+  explicit Table(Player attacker) : defender(alt(attacker))
   {
   }
   /**
@@ -23,7 +25,7 @@ struct osl::checkmate::OraclePoolLastMove::Table
   int makeKey(Position king_position, Move last_move) const
   {
     assert(! isOffBoard(getFrom(last_move)));
-    assert(getPlayer(last_move) == defense);
+    assert(getPlayer(last_move) == defender);
     int result = king_position * POSITION_SIZE;
     result += getTo(last_move);
     result *= POSITION_SIZE;
@@ -63,15 +65,35 @@ OraclePoolLastMove::~OraclePoolLastMove()
 }
   
 void osl::checkmate::
-OraclePoolLastMove::addOracle(Position king_position, Move last_move, const CheckHashRecord* oracle)
+OraclePoolLastMove::addOracle(const SimpleState& state, Move last_move, 
+			      const CheckHashRecord* oracle)
 {
+  assert(state.getTurn() == alt(oracles->defender));
+  const Position king_position = state.getKingPosition(oracles->defender);
+  assert(oracle->hasProofPieces());
   oracles->get(king_position,last_move) = oracle;
 }
   
 const osl::checkmate::CheckHashRecord *osl::checkmate::
-OraclePoolLastMove::findOracle(Position king_position, Move last_move) const
+OraclePoolLastMove::findOracle(const SimpleState& state,
+			       Move last_move, PieceStand black_stand,
+			       unsigned short& oracle_age) const
 {
-  return oracles->find(king_position, last_move);
+  assert(state.getTurn() == alt(oracles->defender));
+  if (oracle_age)
+    return 0;
+  
+  const Position king_position = state.getKingPosition(oracles->defender);
+  const CheckHashRecord *record = oracles->find(king_position, last_move);
+  if (record)
+  {
+    ++oracle_age;
+    const PieceStand attack_stand 
+      = (oracles->defender != BLACK) ? black_stand : PieceStand(WHITE, state);
+    if (attack_stand.hasMoreThan<BLACK>(record->proofPieces()))
+      return record;
+  }
+  return 0;
 }
 
 size_t osl::checkmate::

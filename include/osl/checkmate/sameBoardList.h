@@ -60,7 +60,6 @@ namespace osl
       inline static
       void setMoreProvable(unsigned int& proofLL, unsigned int& disproofUL,
 			   const CheckHashRecord *& final_by_dominance, 
-			   CheckHashRecord *& disproofSimulation,
 			   CheckHashRecord& record);
       inline static
       void setLessProvable(unsigned int& proofUL, unsigned int& disproofLL, 

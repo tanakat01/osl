@@ -16,6 +16,8 @@ OSL_TRACE;
 #include "osl/boardBitMask.h"
 #include "osl/moveSignature.h"
 
+#include "osl/centering3x3.h"
+
 
 namespace osl{
   const NumTable numTable;
@@ -39,6 +41,8 @@ namespace osl{
   const PathEncodingTable pathEncodingTable;
   const PiecePairEvalTable piecePairEvalTable;
   const PtypeProgressTable ptypeProgressTable;
+
+  const Centering3x3::Table Centering3x3::table;
 }
 
 

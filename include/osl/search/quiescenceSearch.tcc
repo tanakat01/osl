@@ -574,9 +574,11 @@ searchMain(QuiescenceRecord *record,
   // しょうがないので詰将棋 (シミュレーションのみ) を呼ぶ
   {
     Move check_mate_move=MOVE_INVALID;
+    unsigned short oracle_age_dummy = 0;
     bool win_found 
       = checkmateSearcher->template isWinningStateByOracleLastMove<P>
-      (state, path, check_mate_move, last_move);
+      (state, path, check_mate_move, last_move, 
+       (has_record ? record->oracle_age : oracle_age_dummy));
     if (win_found)
     {
       const int result = base_t::winValue(P);
