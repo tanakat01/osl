@@ -48,7 +48,7 @@ namespace osl
       protected:
 	static int minusInfty(Int2Type<BLACK>)
 	{
-	  /** CompositEval で足してもoverflowしない値にする */
+	  /** ProgressEval で足してもoverflowしない値にする */
 	  return -3000000;
 	}
 	static int minusInfty(Int2Type<WHITE>)

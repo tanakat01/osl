@@ -8,7 +8,7 @@
 #include "osl/search/analyzer/tableAnalyzer.h"
 #include "osl/search/analyzer/dotAnalyzerAll.h"
 #include "osl/state/hashEffectState.h"
-// #include "osl/eval/compositEval.h"
+#include "osl/eval/progressEval.h"
 #include "osl/eval/ppair/piecePairPieceEval.h"
 #include "osl/category/standardMoveGenerator.h"
 #include "osl/record/csaString.h"
@@ -21,9 +21,9 @@
 using namespace osl;
 using namespace search;
 
-class CompositMtdfRpIDTest : public CppUnit::TestFixture 
+class ProgressMtdfRpIDTest : public CppUnit::TestFixture 
 {
-  CPPUNIT_TEST_SUITE(CompositMtdfRpIDTest);
+  CPPUNIT_TEST_SUITE(ProgressMtdfRpIDTest);
   CPPUNIT_TEST(testProblems1);
   CPPUNIT_TEST(testProblems2);
   CPPUNIT_TEST(testProblems3);
@@ -42,22 +42,19 @@ public:
   }
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(CompositMtdfRpIDTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(ProgressMtdfRpIDTest);
 
-void CompositMtdfRpIDTest::tryLoad()
+void ProgressMtdfRpIDTest::tryLoad()
 {
   const char *filename = PPAIRFILE;
-  // CPPUNIT_ASSERT(eval::PiecePairRawTable::Table.loadFromBinaryOnce(filename));
-  CPPUNIT_ASSERT(eval::PiecePairPieceTable::Table.setUp(filename));
+  CPPUNIT_ASSERT(eval::ProgressEval::setUp(filename));
 }
 
-// typedef MTDF<eval::CompositEval,StandardMoveGenerator,
-// 	     SimpleHashTable,SearchRecorder,RealizationProbability> RpMtdf;
-typedef MTDF<eval::PiecePairPieceEval,StandardMoveGenerator,
-	     SimpleHashTable,SearchRecorder,RealizationProbability> RpMtdf;
+typedef MTDF<eval::ProgressEval,StandardMoveGenerator,
+ 	     SimpleHashTable,SearchRecorder,RealizationProbability> RpMtdf;
 
 
-void CompositMtdfRpIDTest::
+void ProgressMtdfRpIDTest::
 testProblems(SearchRecorder& recorder,
 	     const Problem *problems, int numProblems, int depth)
 {
@@ -83,21 +80,21 @@ testProblems(SearchRecorder& recorder,
   }
 }
 
-void CompositMtdfRpIDTest::testProblems1()
+void ProgressMtdfRpIDTest::testProblems1()
 {
-  osl::SearchRecorder recorder("CompositMtdfRpIDTest.testProblems500");
+  osl::SearchRecorder recorder("ProgressMtdfRpIDTest.testProblems500");
   recorder.setLogMargin(100);
   testProblems(recorder, problems1, numProblems1, 500);
 }
-void CompositMtdfRpIDTest::testProblems2()
+void ProgressMtdfRpIDTest::testProblems2()
 {
-  osl::SearchRecorder recorder("CompositMtdfRpIDTest.testProblems800");
+  osl::SearchRecorder recorder("ProgressMtdfRpIDTest.testProblems800");
   recorder.setLogMargin(100);
   testProblems(recorder, problems1, numProblems1, 800);
 }
-void CompositMtdfRpIDTest::testProblems3()
+void ProgressMtdfRpIDTest::testProblems3()
 {
-  osl::SearchRecorder recorder("CompositMtdfRpIDTest.testProblems1200");
+  osl::SearchRecorder recorder("ProgressMtdfRpIDTest.testProblems1200");
   recorder.setLogMargin(100);
   testProblems(recorder, problems1, numProblems1, 1200);
   recorder.setLogMargin(100);

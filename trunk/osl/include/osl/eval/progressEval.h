@@ -1,7 +1,7 @@
-/* compositEval.h
+/* progressEval.h
  */
-#ifndef EVAL_COMPOSITEVAL_H
-#define EVAL_COMPOSITEVAL_H
+#ifndef EVAL_PROGRESSEVAL_H
+#define EVAL_PROGRESSEVAL_H
 
 #include "osl/eval/pieceEval.h"
 #include "osl/eval/ppair/piecePairPieceEval.h"
@@ -16,7 +16,7 @@ namespace osl
      * 序盤と終盤の内分を使う評価関数.
      * 必要ができれば，序盤と終盤の評価関数をtemplate parameterにする．
      */
-    class CompositEval
+    class ProgressEval
     {
     public:
       typedef PiecePairPieceEval opening_eval_t;
@@ -26,7 +26,7 @@ namespace osl
       endgame_eval_t endgame_eval;
       progress::Effect5x3 current_progress;
     public:
-      CompositEval(const NumEffectState& state) 
+      ProgressEval(const NumEffectState& state) 
 	: opening_eval(state), endgame_eval(state),
 	  current_progress(state)
       {
@@ -105,7 +105,7 @@ namespace osl
   } // namespace eval
 } // namespace osl
 
-#endif /* EVAL_COMPOSITEVAL_H */
+#endif /* EVAL_PROGRESSEVAL_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
