@@ -12,6 +12,7 @@
 namespace osl
 {
   class SimpleState;
+  class PieceVector;
 
   /**
    * EffectState を活用するためのメソッド
@@ -142,6 +143,12 @@ namespace osl
       else
 	state.template forEachEffect<WHITE>(pos,a);
     }
+    /**
+     * target に利きのあるPieceをoutに格納する
+     */
+    template <class EffectState>
+    static void findEffect(Player P, const EffectState& state, Position target,
+			   PieceVector& out);
 
     class SelectMostValuable;
     template <int N> class SelectMostValuableN;

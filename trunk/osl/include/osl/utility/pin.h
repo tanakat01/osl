@@ -17,31 +17,17 @@ namespace osl
     class Pin
     {
     private:
-      /**
-       * diff方向にあるPiece を求める. 
-       * TODO: State によっては高速に求められる
-       * 可能性があるのでどこかに移動．
-       * @return 盤外ならPTYPE_EDGE
-       */
-      static Piece nextPiece(const SimpleState& state, Position cur, Offset diff)
-      {
-	assert(diff);
-	cur += diff;
-	while (state.getPieceAt(cur) == PIECE_EMPTY)
-	  cur += diff;
-	return state.getPieceAt(cur);
-      }
       template <Direction DIR>
       static void findDirection(const SimpleState& state, Position target,
 				Player defense, PieceMask& pins)
       {
 	const Offset diff = directionTable.getOffset(defense, DIR);
-	const Piece pin = nextPiece(state, target, diff);
+	const Piece pin = state.nextPiece(target, diff);
 	if (! isPiece(pin))
 	  return;
 	if (getOwner(pin) != defense)
 	  return;
-	const Piece attack_piece = nextPiece(state, getPosition(pin), diff);
+	const Piece attack_piece = state.nextPiece(getPosition(pin), diff);
 	if (! isPiece(attack_piece))
 	  return;
 	if (getOwner(attack_piece) == defense)
@@ -74,7 +60,7 @@ namespace osl
       static bool hasEffectWithOffset(const SimpleState& state, 
 				      Piece attack_piece, Piece pin, Offset diff)
       {
-	const Piece attack_piece2 = nextPiece(state, getPosition(pin), diff);
+	const Piece attack_piece2 = state.nextPiece(getPosition(pin), diff);
 	return attack_piece == attack_piece2;
       }
       static bool hasEffectWithOffset(const NumEffectState& state, 
@@ -86,7 +72,7 @@ namespace osl
 			     Piece attack_piece, Position target, 
 			     Player defense, Offset diff, PieceMask& pins)
       {
-	const Piece pin = nextPiece(state, target, diff);
+	const Piece pin = state.nextPiece(target, diff);
 	assert(isPiece(pin));
 	if (getOwner(pin) != defense)
 	  return;

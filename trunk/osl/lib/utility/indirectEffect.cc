@@ -1,18 +1,59 @@
 #include "osl/utility/indirectEffect.h"
 #include "osl/pieceVector.h"
-
+#include "osl/effectUtil.h"
 void osl::utility::
-IndirectEffect::find(const NumEffectState&, 
-		     Player pl, Position target, PieceVector& out)
+IndirectEffect::find(const NumEffectState& state, Position target, 
+		     const PieceVector& direct_effects,
+		     PieceVector& black, PieceVector& white)
 {
+  for (PieceVector::const_iterator p=direct_effects.begin();
+       p!=direct_effects.end(); ++p)
+  {
+    const Position from = getPosition(*p);
+    const Offset32 diff32 = positionDiff(from, target);
+    const Offset step = directionTable.getShortOffsetNotKnight(diff32);
+    if (! step)
+      continue;
+    // 利きが8方向の場合
+    Piece candidate=state.nextPiece(from, step);
+    const Offset32 diff_reverse = positionDiff(target,getPosition(candidate));
+    for (; isPiece(candidate); 
+	 candidate=state.nextPiece(getPosition(candidate), step))
+    {
+      const EffectContent effect 
+	= ptypeTable.getEffect(getPtypeO(candidate), diff_reverse);
+      if (! hasEffect(effect))
+	break;
+      if (getOwner(candidate) == BLACK)
+	black.push_back(candidate);
+      else
+	white.push_back(candidate);
+    }
+  }
+  
 }
 
-int osl::utility::
-IndirectEffect::count(const NumEffectState& state, Player pl, Position target)
+void osl::utility::
+IndirectEffect::find(const NumEffectState& state, Position target, 
+		     PieceVector& black, PieceVector& white)
 {
-  PieceVector result;
-  find(state, pl, target, result);
-  return result.size();
+  PieceVector direct_pieces;
+  EffectUtil::findEffect(BLACK, state, target, direct_pieces);
+  find(state, target, direct_pieces, black, white);
+  
+  direct_pieces.clear();
+  EffectUtil::findEffect(WHITE, state, target, direct_pieces);
+  find(state, target, direct_pieces, black, white);
+}
+
+void osl::utility::
+IndirectEffect::count(const NumEffectState& state, Position target,
+		      int& black, int& white)
+{
+  PieceVector black_pieces, white_pieces;
+  find(state, target, black_pieces, white_pieces);
+  black = black_pieces.size();
+  white = white_pieces.size();
 }
 
 // ;;; Local Variables:

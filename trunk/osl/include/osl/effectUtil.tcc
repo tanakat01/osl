@@ -4,8 +4,9 @@
 #include "osl/effectUtil.h"
 #include "osl/effect_action/selectCheapest.h"
 #include "osl/effect_action/selectPromotable.h"
-#include "osl/effect_action/showEffect.h"
+#include "osl/effect_action/storePiece.h"
 #include "osl/move_classifier/kingOpenMove.h"
+#include "osl/pieceVector.h"
 #include <boost/static_assert.hpp>
 
 template <class EffectState>
@@ -34,9 +35,12 @@ void osl::EffectUtil::showEffect(const EffectState& state, Position target,
 				 std::ostream& os)
 {
   assert(isOnBoard(target));
-  effect_action::ShowEffect printer(os);
-  forEachEffect(BLACK, state, target, printer);
-  forEachEffect(WHITE, state, target, printer);
+  PieceVector pieces;
+  findEffect(BLACK, state, target, pieces);
+  os << pieces;
+  pieces.clear();
+  findEffect(WHITE, state, target, pieces);
+  os << pieces;
 }
 
 namespace osl
@@ -149,6 +153,15 @@ osl::EffectUtil::safeCaptureNotByKing(const EffectState& state, Position target,
   state.template forEachEffectNotBy<P>(target, king, safe_captures);
   
   return safe_captures.safe_one;
+}
+
+template <class EffectState>
+void
+osl::EffectUtil::findEffect(Player P, const EffectState& state, Position target,
+			    PieceVector& out)
+{
+  effect_action::StorePiece store(&out);
+  forEachEffect(P, state, target, store);
 }
 
 #endif /* _EFFECTUTIL_TCC */
