@@ -772,6 +772,9 @@ hasCheckmateMove(state_t& s, const HashKey& root_key,
   this->search_node_limit = search_node_limit;
   unsigned int proof_number = record->proof();
   unsigned int disproof_number = record->disproof();
+  if ((ROOT_PROOF_TOL <= proof_number)
+      || (ROOT_DISPROOF_TOL <= disproof_number))
+    return record->proofDisproof();
   size_t continuousNoExpandLoop = 0;
   CheckmateRecorder::rootLog("hasCheckmateMove start", table.size(),
 			     continuousNoExpandLoop);
@@ -853,6 +856,9 @@ hasEscapeMove(state_t& s, const HashKey& root_key, const PathEncoding& root_path
 
   unsigned int proof_number = record->proof();
   unsigned int disproof_number = record->disproof();
+  if ((ROOT_PROOF_TOL <= proof_number)
+      || (ROOT_DISPROOF_TOL <= disproof_number))
+    return record->proofDisproof();
   size_t continuousNoExpandLoop = 0;
   CheckmateRecorder::rootLog("hasEscapeMove start", table.size(),
 			     continuousNoExpandLoop);
