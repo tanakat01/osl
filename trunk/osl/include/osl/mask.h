@@ -1,6 +1,7 @@
 #ifndef _MASK_H
 #define _MASK_H
 #include "osl/bitOp.h"
+#include "osl/config.h"
 #include <stdint.h>
 #include <cassert>
 #include <iosfwd>
@@ -8,9 +9,6 @@
 namespace osl
 {
 
-#if __WORDSIZE == 64
-#  define FAST_INT64
-#endif
 #ifdef FAST_INT64
   enum mask_t{
     MASK_T_MAX=0xffffffffffffffffuLL,

@@ -48,6 +48,9 @@ void boardTest::testOnBoard(){
   CPPUNIT_ASSERT( isOnBoard(newPosition(10,5)) ==false);
   CPPUNIT_ASSERT( isOnBoard(newPosition(4,0)) ==false);
   CPPUNIT_ASSERT( isOnBoard(newPosition(5,10)) ==false);
+
+  // 24近傍を on board にすると楽なこともあるけど，現状は違うようだ
+  CPPUNIT_ASSERT(! isOnBoard(newPosition(-1,-1)));
 }
 void boardTest::testIsValid(){
   CPPUNIT_ASSERT( isValid(OFFBOARD) ==true);
