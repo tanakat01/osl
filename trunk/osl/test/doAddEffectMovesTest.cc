@@ -1,7 +1,8 @@
-#include "record.h"
-#include "csa.h"
-#include "perfmon.h"
+#include <osl/record.h>
+#include <osl/csa.h>
+#include <osl/perfmon.h>
 #include "doAddEffectMovesTest.h"
+using namespace osl;
 
 void doAddEffectMovesTest::setUp(){
 #if __GNUC__==2

@@ -6,14 +6,14 @@
 #include <cppunit/TestResult.h>
 #include <cppunit/TextTestRunner.h>
 #include <cppunit/extensions/HelperMacros.h>
-#include "doAllMoves.h"
+#include <osl/doAllMoves.h>
 
 class doAllMovesTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE( doAllMovesTest );
   CPPUNIT_TEST( testMoveGen );
   CPPUNIT_TEST_SUITE_END();
  private:
-  BitSimpleState state;
+  osl::BitSimpleState state;
  public:
   void setUp();
   void testMoveGen();

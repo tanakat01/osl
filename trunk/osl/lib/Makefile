@@ -1,11 +1,16 @@
 # Makefile.mf
+ ARC = ar rc
+ RANLIB = ranlib
 
+ OSL_ADD_INCLUDE_DIR=../include
+ OSL_INCLUDE_DIR=$(OSL_ADD_INCLUDE_DIR)/osl
  CXX      = g++
 # CXX = icc
 #
  DEBUG = true
 
 
+INCLUDES = -I$(OSL_ADD_INCLUDE_DIR)
 # INCLUDES =  -I/usr/local/lib/glib/include -I/usr/lib/glib/include -I/usr/include/gtk-1.2/ -I/usr/include/glib-1.2/
 L_FLAGS =  -L/usr/X11R6/lib
 # L_POSTFLAGS = -lpthread -lgtk -lgdk -lglib -lXext -lX11 -lm -lgmodule -ldl
@@ -30,68 +35,37 @@ endif
 
 CXXFLAGS =  $(PROF) $(INCLUDES)
 
-all : mytest
+all : libosl.a
 
-O_FILES = ptype.o player.o board.o piece.o state.o record.o csa.o move.o direction.o makeAllMoves.o doAllMoves.o doAddEffectMoves.o effect.o
+O_FILES = ptype.o player.o board.o piece.o state.o record.o csa.o move.o direction.o makeAllMoves.o doAllMoves.o doAddEffectMoves.o # effect.o
 
-TEST_O_FILES = mytest.o boardTest.o ptypeTest.o playerTest.o pieceTest.o stateTest.o recordTest.o csaTest.o tmpTest.o directionTest.o makeAllMovesTest.o doAllMovesTest.o doAddEffectMovesTest.o effectTest.o
+ptype.o : $(OSL_INCLUDE_DIR)/ptype.h
 
-mytest.o : boardTest.h ptypeTest.h playerTest.h pieceTest.h stateTest.h recordTest.h csaTest.h tmpTest.h effectTest.h
+direction.o : $(OSL_INCLUDE_DIR)/direction.h
 
-ptype.o : ptype.h
+player.o : $(OSL_INCLUDE_DIR)/player.h
 
-direction.o : direction.h
+board.o : $(OSL_INCLUDE_DIR)/board.h
 
-boardTest.o : boardTest.h board.h
+piece.o : $(OSL_INCLUDE_DIR)/piece.h
 
-ptypeTest.o : ptypeTest.h ptype.h
+state.o : $(OSL_INCLUDE_DIR)/board.h $(OSL_INCLUDE_DIR)/ptype.h $(OSL_INCLUDE_DIR)/piece.h $(OSL_INCLUDE_DIR)/state.h
 
-directionTest.o : directionTest.h direction.h
+record.o : $(OSL_INCLUDE_DIR)/record.h $(OSL_INCLUDE_DIR)/move.h $(OSL_INCLUDE_DIR)/state.h $(OSL_INCLUDE_DIR)/player.h 
 
-playerTest.o : playerTest.h player.h
+makeAllMoves.o : $(OSL_INCLUDE_DIR)/makeAllMoves.h $(OSL_INCLUDE_DIR)/state.h
 
-player.o : player.h
+doAllMoves.o : $(OSL_INCLUDE_DIR)/doAllMoves.h $(OSL_INCLUDE_DIR)/state.h
 
-board.o : board.h
+doAddEffectMoves.o : $(OSL_INCLUDE_DIR)/doAddEffectMoves.h $(OSL_INCLUDE_DIR)/state.h
 
-piece.o : piece.h
+effect.o : $(OSL_INCLUDE_DIR)/effect.h
 
-pieceTest.o : pieceTest.h piece.h
+csa.o : $(OSL_INCLUDE_DIR)/csa.h $(OSL_INCLUDE_DIR)/record.h
 
-state.o : board.h ptype.h piece.h state.h
-
-stateTest.o : stateTest.h state.h board.h ptype.h 
-
-recordTest.o : recordTest.h record.h move.h
-
-record.o : record.h move.h state.h player.h 
-
-csaTest.o : csaTest.h csa.h record.h state.h perfmon.h 
-
-tmpTest.o : tmpTest.h csa.h record.h state.h perfmon.h 
-
-makeAllMoves.o : makeAllMoves.h state.h
-
-makeAllMovesTest.o : makeAllMovesTest.h makeAllMoves.h state.h
-
-doAllMoves.o : doAllMoves.h state.h
-
-doAllMovesTest.o : doAllMovesTest.h doAllMoves.h state.h
-
-doAddEffectMoves.o : doAddEffectMoves.h state.h
-
-doAddEffectMovesTest.o : doAddEffectMovesTest.h doAddEffectMoves.h state.h
-
-effect.h : effect.h
-
-effectTest.o : effectTest.h effect.h
-
-csa.o : csa.h record.h
-
-mytest: $(TEST_O_FILES) $(O_FILES)
-	$(CXX) $(L_FLAGS) -o mytest $(TEST_O_FILES) $(O_FILES) $(L_POSTFLAGS) -lcppunit
-
-
+libosl.a : $(O_FILES)
+	$(ARC) libosl.a $(O_FILES)
+	-$(RANLIB) libosl.a
 
 
 clean: 

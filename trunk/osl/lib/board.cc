@@ -1,4 +1,5 @@
-#include "board.h"
+#include <osl/board.h>
+namespace osl{
 BoardTable const boardTable;
 std::ostream& operator<<(std::ostream& os,const Position pos){
   if(pos==OFFBOARD)
@@ -14,4 +15,5 @@ std::ostream& operator<<(std::ostream& os,const BitXmask mask){
   for(int i=1;i<=9;i++)
     os << ((static_cast<int>(mask)>>(i))&1);
   return os;
+}
 }

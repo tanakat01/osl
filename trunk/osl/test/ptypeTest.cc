@@ -1,5 +1,6 @@
 #include <iomanip>
 #include "ptypeTest.h"
+using namespace osl;
 
 void ptypeTest::testIsPromoted(){
   CPPUNIT_ASSERT( isPromoted(PPAWN) == true);

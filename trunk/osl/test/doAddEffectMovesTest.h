@@ -6,14 +6,14 @@
 #include <cppunit/TestResult.h>
 #include <cppunit/TextTestRunner.h>
 #include <cppunit/extensions/HelperMacros.h>
-#include "doAddEffectMoves.h"
+#include <osl/doAddEffectMoves.h>
 
 class doAddEffectMovesTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE( doAddEffectMovesTest );
   CPPUNIT_TEST( testMoveGen );
   CPPUNIT_TEST_SUITE_END();
  private:
-  BitSimpleState state;
+  osl::BitSimpleState state;
  public:
   void setUp();
   void testMoveGen();

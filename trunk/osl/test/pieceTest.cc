@@ -1,5 +1,6 @@
 #include <iomanip>
 #include "pieceTest.h"
+using namespace osl;
 
 void pieceTest::testShow(){
   for(int num=0;num<PIECE_SIZE;num++)

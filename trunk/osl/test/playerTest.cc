@@ -1,5 +1,6 @@
 #include "playerTest.h"
 #include <iostream>
+using namespace osl;
 
 void playerTest::testAlt(){
   CPPUNIT_ASSERT( alt(BLACK)==WHITE );

@@ -1,7 +1,8 @@
-#include "record.h"
-#include "csa.h"
-#include "perfmon.h"
+#include <osl/record.h>
+#include <osl/csa.h>
+#include <osl/perfmon.h>
 #include "doAllMovesTest.h"
+using namespace osl;
 
 void doAllMovesTest::setUp(){
 #if __GNUC__==2

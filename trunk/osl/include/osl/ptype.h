@@ -1,0 +1,477 @@
+#ifndef _PTYPE_H
+#define _PTYPE_H
+
+#include <algorithm>
+#include <cassert>
+#include <iostream>
+#include "board.h"
+#include "direction.h"
+#include "loki.h"
+namespace osl{
+/* 駒の種類を4ビットでコード化する */
+
+enum Ptype{
+  PTYPE_EMPTY=0,
+  PTYPE_EDGE=1,
+  PPAWN=2,
+  PLANCE=3,
+  PKNIGHT=4,
+  PSILVER=5,
+  PBISHOP=6,
+  PRUKE=7,
+  KING=8,
+  GOLD=9,
+  PAWN=10,
+  LANCE=11,
+  KNIGHT=12,
+  SILVER=13,
+  BISHOP=14,
+  RUKE=15,
+  PTYPE_MIN=0,
+  PTYPE_MAX=15,
+};
+const int PTYPE_SIZE=PTYPE_MAX-PTYPE_MIN+1;
+
+std::ostream& operator<<(std::ostream& os,const Ptype ptype);
+std::ostream& csaShow(std::ostream& os,const Ptype ptype);
+
+inline bool isValid(Ptype ptype) {
+  return static_cast<int>(ptype)>=PTYPE_MIN &&
+    static_cast<int>(ptype)<=PTYPE_MAX;
+}
+inline bool isPiece(Ptype ptype) {
+  assert(isValid(ptype));
+  return static_cast<int>(ptype)>=PPAWN;
+}
+
+inline bool isPromoted(Ptype ptype) {
+  assert(isPiece(ptype));
+  return static_cast<int>(ptype)<KING; 
+}
+inline bool canPromote(Ptype ptype) {
+  assert(isPiece(ptype));
+  return static_cast<int>(ptype)>GOLD; 
+}
+
+// promoteしていないptypeを与えてもよい
+inline Ptype unpromote(Ptype ptype) {
+  assert(isPiece(ptype));
+  Ptype ret=static_cast<Ptype>(static_cast<int>(ptype)|8); 
+  assert(isPiece(ret));
+  return ret;
+}
+
+// promote付加のtypeを与えてはいけない．
+inline Ptype promote(Ptype ptype) {
+  assert(canPromote(ptype));
+  Ptype ret=static_cast<Ptype>(static_cast<int>(ptype)-8); 
+  assert(isPiece(ret));
+  return ret;
+}
+
+template<Ptype T>
+struct PtypeTraits;
+
+template <>
+struct PtypeTraits<PTYPE_EMPTY>{
+  static const bool isBasic=false;
+  static char *name(){ return "PTYPE_EMPTY";}
+  static char *csaName(){ return "";}
+  static const int moveMask=0;
+};
+
+template <>
+struct PtypeTraits<PTYPE_EDGE>{
+  static const bool isBasic=false;
+  static char *name(){ return "PTYPE_EDGE";}
+  static char *csaName(){ return "";}
+  static const int moveMask=0;
+};
+
+template <>
+struct PtypeTraits<GOLD>{
+  static const bool isBasic=true;
+  static char *name(){ return "GOLD";}
+  static char *csaName(){ return "KI";}
+  static const int indexMin=26;
+  static const int indexLimit=30;
+  static const int putBlackFromY=1;
+  static const int putBlackToY=9;
+  static const int moveMask=
+  DirectionTraits<UL>::mask|DirectionTraits<U>::mask
+  |DirectionTraits<UR>::mask|DirectionTraits<L>::mask
+  |DirectionTraits<R>::mask|DirectionTraits<D>::mask;
+};
+
+template <>
+struct PtypeTraits<PAWN>{
+  static const bool isBasic=true;
+  static char *name(){ return "PAWN";}
+  static char *csaName(){ return "FU";}
+  static const int indexMin=0;
+  static const int indexLimit=18;
+  static const int putBlackFromY=2;
+  static const int putBlackToY=9;
+  static const int moveMask=DirectionTraits<U>::mask;
+};
+
+template <>
+struct PtypeTraits<PPAWN>{
+  static const bool isBasic=false;
+  static const Ptype moveType=GOLD;
+  static char *name(){ return "PPAWN";}
+  static char *csaName(){ return "TO";}
+  static const int moveMask=PtypeTraits<GOLD>::moveMask;
+};
+
+template <>
+struct PtypeTraits<LANCE>{
+  static const bool isBasic=true;
+  static char *name(){ return "LANCE";}
+  static char *csaName(){ return "KY";}
+  static const int indexMin=32;
+  static const int indexLimit=36;
+  static const int putBlackFromY=2;
+  static const int putBlackToY=9;
+  static const int moveMask=DirectionTraits<LONG_U>::mask;
+};
+
+template <>
+struct PtypeTraits<PLANCE>{
+  static const bool isBasic=false;
+  static const Ptype moveType=GOLD;
+  static char *name(){ return "PLANCE";}
+  static char *csaName(){ return "NY";}
+  static const int moveMask=PtypeTraits<GOLD>::moveMask;
+};
+
+template <>
+struct PtypeTraits<KNIGHT>{
+  static const bool isBasic=true;
+  static char *name(){ return "KNIGHT";}
+  static char *csaName(){ return "KE";}
+  static const int indexMin=18;
+  static const int indexLimit=22;
+  static const int putBlackFromY=3;
+  static const int putBlackToY=9;
+  static const int moveMask=DirectionTraits<UUL>::mask|DirectionTraits<UUR>::mask;
+};
+
+template <>
+struct PtypeTraits<PKNIGHT>{
+  static const bool isBasic=false;
+  static const Ptype moveType=GOLD;
+  static char *name(){ return "PKNIGHT";}
+  static char *csaName(){ return "NK";}
+  static const int moveMask=PtypeTraits<GOLD>::moveMask;
+};
+
+template <>
+struct PtypeTraits<SILVER>{
+  static const bool isBasic=true;
+  static char *name(){ return "SILVER";}
+  static char *csaName(){ return "GI";}
+  static const int indexMin=22;
+  static const int indexLimit=26;
+  static const int putBlackFromY=1;
+  static const int putBlackToY=9;
+  static const int moveMask=
+  DirectionTraits<UL>::mask|DirectionTraits<U>::mask
+  |DirectionTraits<UR>::mask|DirectionTraits<DL>::mask
+  |DirectionTraits<DR>::mask;
+};
+
+template <>
+struct PtypeTraits<PSILVER>{
+  static const bool isBasic=false;
+  static const Ptype moveType=GOLD;
+  static char *name(){ return "PSILVER";}
+  static char *csaName(){ return "NG";}
+  static const int moveMask=PtypeTraits<GOLD>::moveMask;
+};
+
+template <>
+struct PtypeTraits<BISHOP>{
+  static const bool isBasic=true;
+  static char *name(){ return "BISHOP";}
+  static char *csaName(){ return "KA";}
+  static const int indexMin=36;
+  static const int indexLimit=38;
+  static const int putBlackFromY=1;
+  static const int putBlackToY=9;
+  static const int moveMask=
+  DirectionTraits<LONG_UL>::mask|DirectionTraits<LONG_UR>::mask
+  |DirectionTraits<LONG_DL>::mask|DirectionTraits<LONG_DR>::mask;
+};
+
+template <>
+struct PtypeTraits<PBISHOP>{
+  static const bool isBasic=false;
+  static const Ptype moveType=PBISHOP;
+  static char *name(){ return "PBISHOP";}
+  static char *csaName(){ return "UM";}
+  static const int moveMask=
+  DirectionTraits<LONG_UL>::mask|DirectionTraits<LONG_UR>::mask
+  |DirectionTraits<LONG_DL>::mask|DirectionTraits<LONG_DR>::mask
+  |DirectionTraits<U>::mask|DirectionTraits<L>::mask
+  |DirectionTraits<R>::mask|DirectionTraits<D>::mask;
+};
+
+template <>
+struct PtypeTraits<RUKE>{
+  static const bool isBasic=true;
+  static char *name(){ return "RUKE";}
+  static char *csaName(){ return "HI";}
+  static const int indexMin=38;
+  static const int indexLimit=40;
+  static const int putBlackFromY=1;
+  static const int putBlackToY=9;
+  static const int moveMask=
+  DirectionTraits<LONG_U>::mask|DirectionTraits<LONG_L>::mask
+  |DirectionTraits<LONG_R>::mask|DirectionTraits<LONG_D>::mask;
+};
+
+template <>
+struct PtypeTraits<PRUKE>{
+  static const bool isBasic=false;
+  static const Ptype moveType=PRUKE;
+  static char *name(){ return "PRUKE";}
+  static char *csaName(){ return "RY";}
+  static const int moveMask=
+  DirectionTraits<LONG_U>::mask|DirectionTraits<LONG_L>::mask
+  |DirectionTraits<LONG_R>::mask|DirectionTraits<LONG_D>::mask
+  |DirectionTraits<UL>::mask|DirectionTraits<UR>::mask
+  |DirectionTraits<DL>::mask|DirectionTraits<DR>::mask;
+};
+
+
+template <>
+struct PtypeTraits<KING>{
+  static const bool isBasic=true;
+  static char *name(){ return "KING";}
+  static char *csaName(){ return "OU";}
+  static const int indexMin=30;
+  static const int indexLimit=32;
+  static const int putBlackFromY=1;
+  static const int putBlackToY=9;
+  static const int moveMask=
+  DirectionTraits<U>::mask|DirectionTraits<L>::mask
+  |DirectionTraits<R>::mask|DirectionTraits<D>::mask
+  |DirectionTraits<UL>::mask|DirectionTraits<UR>::mask
+  |DirectionTraits<DL>::mask|DirectionTraits<DR>::mask;
+};
+
+
+template<Ptype T,bool IsBasic>
+struct PtypeFunsSub;
+
+template<Ptype T>
+struct PtypeFunsSub<T,true>{
+  static const unsigned int indexMask=static_cast<unsigned int>((-1<<(PtypeTraits<T>::indexMin&31))^((-1<<(((PtypeTraits<T>::indexLimit-1)&31)))<<1));
+  static const Ptype promotePtype=static_cast<Ptype>(static_cast<int>(T)-8);
+};
+
+template<Ptype T>
+struct PtypeFunsSub<T,false>{
+  static const unsigned int indexMask=0;
+  static const Ptype promotePtype=PTYPE_EMPTY;
+};
+
+template<Ptype T>
+struct PtypeFuns{
+  static const unsigned int indexMask=PtypeFunsSub<T,PtypeTraits<T>::isBasic>::indexMask;
+  static const Ptype promotePtype=PtypeFunsSub<T,PtypeTraits<T>::isBasic>::promotePtype;
+};
+
+template<Player T>
+struct KingTraits{
+  static const int index=PtypeTraits<KING>::indexMin+PlayerTraits<T>::index;
+};
+
+inline void for_each_piece_ptype(void (*func)(Ptype)){
+  for(int i=static_cast<int>(PPAWN);i<=static_cast<int>(PTYPE_MAX);i++){
+    func(static_cast<Ptype>(i));
+  }
+}
+
+inline void for_each_ptype(void (*func)(Ptype)){
+  for(int i=static_cast<int>(PTYPE_MIN);i<=static_cast<int>(PTYPE_MAX);i++){
+    func(static_cast<Ptype>(i));
+  }
+}
+
+// inline bool newNEW_PTYPE(Ptype ptype,bool promotep){
+//   return (Ptype)(((int)ptype)-((int)promotep)*8);
+// }
+
+template<Ptype T,Player P>
+struct PtypePlayerTraits{
+  static inline bool canPutToCheck(Position pos,Int2Type<false>){ return true; }
+  static inline bool canPutToCheck(Position pos,Int2Type<true>){
+    if(PtypeTraits<T>::putBlackFromY == 1)
+      return true; 
+    else if(P==BLACK){
+      return pos>=newPosition(1,PtypeTraits<T>::putBlackFromY);
+    }
+    else
+      return pos<=newPosition(9,10-PtypeTraits<T>::putBlackFromY);
+  }
+  static inline bool canPutTo(Position pos){
+    return canPutToCheck(pos,Int2Type<PtypeTraits<T>::isBasic>());
+  }
+};
+
+
+enum PtypeO{
+  PTYPEO_MIN= PPAWN-16,
+  PTYPEO_MAX= 15,
+};
+
+static inline PtypeO newPtypeO(Player player,Ptype ptype){
+  return static_cast<PtypeO>(static_cast<int>(ptype)-(16&static_cast<int>(player)));
+}
+
+static const int PTYPEO_SIZE=PTYPEO_MAX-PTYPEO_MIN+1;
+
+enum EffectContent{
+};
+
+inline bool hasEffect(EffectContent eval){
+  return static_cast<int>(eval)!=0;
+}
+inline bool directEffect(EffectContent eval){
+  return (static_cast<int>(eval)&1)!=0;
+}
+inline Offset effectOffset(EffectContent eval){
+  return static_cast<Offset>(static_cast<int>(eval)>>1);
+}
+static const EffectContent directEffectVal=static_cast<EffectContent>(1);
+inline EffectContent offsetEffectVal(int offset){
+  return static_cast<EffectContent>(offset<<1);
+}
+
+
+
+class PtypeTable{
+ private:
+  unsigned int numMaskLows[PTYPE_SIZE];
+  int numIndices[PTYPE_SIZE];
+  char *names[PTYPE_SIZE];
+  char *csaNames[PTYPE_SIZE];
+  int moveMasks[PTYPE_SIZE];
+  // これらの2次元配列は2^nにそろえておいた方が速い．
+  EffectContent effectTable[PTYPEO_SIZE][(8*BOARD_WIDTH+8)*2+1];
+  EffectContent effectTableNotLongU[PTYPEO_SIZE][(8*BOARD_WIDTH+8)*2+1];
+  unsigned int shortMoveMask[2][SHORT_DIRECTION_SIZE];
+
+  template<Ptype T,class C>
+    void initPtype(C);
+  template<Ptype T>
+    void initPtypeSub(Int2Type<false>){
+    names[static_cast<int>(T)]=PtypeTraits<T>::name();
+    csaNames[static_cast<int>(T)]=PtypeTraits<T>::csaName();
+    moveMasks[static_cast<int>(T)]=PtypeTraits<T>::moveMask;
+  }
+  template<Ptype T>
+    void initPtypeSub(Int2Type<true>){
+    initPtypeSub<T>(Int2Type<false>());
+    numMaskLows[static_cast<int>(T)]=PtypeFuns<T>::indexMask;
+    numIndices[static_cast<int>(T)]=PtypeTraits<T>::indexMin >> 5;
+    if(canPromote(T)){
+      numMaskLows[static_cast<int>(promote(T))]=PtypeFuns<T>::indexMask;
+      numIndices[static_cast<int>(promote(T))]=PtypeTraits<T>::indexMin >> 5;
+    }
+  }
+  template<Ptype T>
+    void initPtype(){
+    initPtypeSub<T>(Int2Type<PtypeTraits<T>::isBasic>());
+  }
+ public:
+  PtypeTable(){
+    std::fill(numMaskLows,&numMaskLows[PTYPE_SIZE],0);
+    std::fill(numIndices,&numIndices[PTYPE_SIZE],0);
+     initPtype<PTYPE_EMPTY>(); 
+    initPtype<PTYPE_EDGE>(); 
+    initPtype<PPAWN>(); 
+    initPtype<PLANCE>(); 
+    initPtype<PKNIGHT>(); 
+    initPtype<PSILVER>(); 
+    initPtype<PBISHOP>(); 
+    initPtype<PRUKE>(); 
+    initPtype<GOLD>(); 
+    initPtype<KING>(); 
+    initPtype<PAWN>(); 
+    initPtype<LANCE>(); 
+    initPtype<KNIGHT>(); 
+    initPtype<SILVER>(); 
+    initPtype<BISHOP>(); 
+    initPtype<RUKE>(); 
+    memset(effectTable,0,sizeof(effectTable));
+    memset(effectTableNotLongU,0,sizeof(effectTableNotLongU));
+    memset(shortMoveMask,0,sizeof(shortMoveMask));
+    directionTable.init();
+    for(int ptype=PTYPE_MIN;ptype<=PTYPE_MAX;ptype++){
+      for(int dir=DIRECTION_MIN;dir<=DIRECTION_MAX;dir++){
+	if((moveMasks[ptype]&(1<<dir))!=0){
+	  int offset=directionTable.getOffset(static_cast<Direction>(dir));
+	  if(isLongDirection(static_cast<Direction>(dir))){
+	    shortMoveMask[0][dir-10]|=1<<(ptype-PTYPEO_MIN);
+	    shortMoveMask[1][dir-10]|=1<<(ptype-16-PTYPEO_MIN);
+	    effectTable[ptype-PTYPEO_MIN][offset-(onBoardMin-onBoardMax)]=directEffectVal;
+	    effectTable[ptype-16-PTYPEO_MIN][-offset-(onBoardMin-onBoardMax)]=directEffectVal;
+	    for(int i=2;i<9;i++){
+	      effectTable[ptype-PTYPEO_MIN][offset*i-(onBoardMin-onBoardMax)]=offsetEffectVal(offset);
+	      effectTable[ptype-16-PTYPEO_MIN][-offset*i-(onBoardMin-onBoardMax)]=offsetEffectVal(-offset);
+	      if(static_cast<int>(dir)!=LONG_U){
+		effectTableNotLongU[ptype-PTYPEO_MIN][offset*i-(onBoardMin-onBoardMax)]=effectTable[ptype-PTYPEO_MIN][offset*i-(onBoardMin-onBoardMax)];
+		effectTableNotLongU[ptype-16-PTYPEO_MIN][-offset*i-(onBoardMin-onBoardMax)]=effectTable[ptype-16-PTYPEO_MIN][-offset*i-(onBoardMin-onBoardMax)];
+	      }
+	    }
+	  }
+	  else{
+	    shortMoveMask[0][dir]|=1<<(ptype-PTYPEO_MIN);
+	    shortMoveMask[1][dir]|=1<<(ptype-16-PTYPEO_MIN);
+	    effectTable[ptype-PTYPEO_MIN][offset-(onBoardMin-onBoardMax)]=directEffectVal;
+	    effectTable[ptype-16-PTYPEO_MIN][-offset-(onBoardMin-onBoardMax)]=directEffectVal;
+	  }
+	}
+      }
+    }
+  }
+  unsigned int getShortMoveMask(Player p,PtypeO ptypeo,Direction dir) const{
+    return shortMoveMask[playerToIndex(p)][static_cast<int>(dir)] &
+      (1<<(ptypeo-PTYPEO_MIN));
+  }
+  unsigned int getMaskLow(Ptype ptype) const{
+    return numMaskLows[ptype];
+  }
+  int getIndex(Ptype ptype) const{
+    return numIndices[ptype];
+  }
+  char *getName(Ptype ptype) const{
+    return names[ptype];
+  }
+  char *getCsaName(Ptype ptype) const{
+    return csaNames[ptype];
+  }
+  int getMoveMask(Ptype ptype) const{
+    return moveMasks[ptype];
+  }
+  // ptypeo が，自分から offset のところに効きを持つか?
+  EffectContent getEffect(PtypeO ptypeo,Offset offset) const{
+    assert(PTYPEO_MIN<=ptypeo && ptypeo<=PTYPEO_MAX);
+    assert((onBoardMin-onBoardMax)<=offset && offset<=(onBoardMax-onBoardMin));
+    return effectTable[ptypeo-PTYPEO_MIN][offset-(onBoardMin-onBoardMax)];
+  }
+  // ptypeo が，自分から offset のところに効きを持つか? U除く
+  EffectContent getEffectNotLongU(PtypeO ptypeo,Offset offset) const{
+    assert(PTYPEO_MIN<=ptypeo && ptypeo<=PTYPEO_MAX);
+    assert((onBoardMin-onBoardMax)<=offset && offset<=(onBoardMax-onBoardMin));
+    return effectTableNotLongU[ptypeo-PTYPEO_MIN][offset-(onBoardMin-onBoardMax)];
+  }
+};
+
+extern const PtypeTable ptypeTable;
+}
+
+#endif /* _PTYPE_H */
