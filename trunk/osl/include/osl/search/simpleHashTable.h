@@ -3,25 +3,14 @@
 #ifndef _SIMPLE_HASHTABLE_H
 #define _SIMPLE_HASHTABLE_H
 
-#include "osl/search/searchTable.h"
-#include <boost/scoped_ptr.hpp>
-#include <stdexcept>
+#include "osl/generalSimpleHashTable.h"
 
 namespace osl
 {
-  class MoveLogProb;
-  class HashKey;
-
   namespace search
   {
     struct SimpleHashRecord;
-    struct QuiescenceRecord;
-    struct TableFull : std::runtime_error
-    {
-      TableFull() : std::runtime_error("table full")
-      {
-      }
-    };
+
     /**
      * 基本的な hash table
      * とりあえず g++ (SGI STL) の hash_map を使って実装
@@ -40,11 +29,11 @@ namespace osl
      * find, allocate で ポインタを返すため，要素を追加しても，既存の要素の
      * アドレスが変化しないデータ構造を用いる必要がある．
      */
-    class SimpleHashTable
+    class SimpleHashTable : private GeneralSimpleHashTable <SimpleHashRecord>
     {
     private:
-      class Table;
-      boost::scoped_ptr<Table> table;
+      int limit;
+      bool verbose;
     public:
       /**
        * @param capacity 表に保持する最大局面
@@ -56,7 +45,8 @@ namespace osl
 			       int minimumRecordLimit=0,
 			       bool verboseDestructor=false);
       ~SimpleHashTable();
-      void clear();
+
+      using GeneralSimpleHashTable <SimpleHashRecord>::clear;
       /**
        * @param newLimit recordUpperBound, recordLowerBound において 
        *   limit がこれ未満のものは登録要求を無視する
@@ -71,18 +61,18 @@ namespace osl
        * @throw TableFull
        */
       SimpleHashRecord *allocate(const HashKey& key, int limit);
+
       /**
        * 表を探す．新たに登録する事はない
        * @return 存在しなければ0
        *   そうでなければ内部で確保した場所へのポインタ
        *   (間違っても delete しないこと)
        */
-      SimpleHashRecord *find(const HashKey& key);
-      const SimpleHashRecord *find(const HashKey& key) const;
+      using GeneralSimpleHashTable <SimpleHashRecord>::find;
 
       int getMinimumRecordLimit() const;
-      unsigned int size() const;
-      unsigned int capacity() const;
+      using GeneralSimpleHashTable <SimpleHashRecord>::size;
+      using GeneralSimpleHashTable <SimpleHashRecord>::capacity;
       bool isVerbose() const;
     };
     

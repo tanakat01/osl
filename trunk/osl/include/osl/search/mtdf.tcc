@@ -9,10 +9,7 @@
 namespace osl
 {
   struct HashCollision;
-  namespace search
-  {
-    struct TableFull;
-  }
+  struct TableFull;
 }
 
 /* ------------------------------------------------------------------------- */
