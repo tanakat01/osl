@@ -52,6 +52,8 @@ namespace osl
        * 指手 m が Category に含まれているかどうかと，含まれている場合の
        * 表のインデックスを同時に調べる．
        * 同時に調べるのは一部のカテゴリでの計算を効率化するため
+       *
+       * 分類型カテゴリに使用可能
        * @param pieceValue 取り返し値
        */
       static std::pair<bool,size_t> getIndexIf(const CategoryEnv& env, 
@@ -92,6 +94,8 @@ namespace osl
        * 指手 m が Category に含まれているかどうかと，含まれている場合の
        * 確率を同時に調べる．
        * 同時に調べるのは一部のカテゴリでの計算を効率化するため
+       *
+       * 分類型カテゴリに使用可能
        * @param pieceValue 取り返し値
        */
       static std::pair<bool,int> getProbIf(const CategoryEnv& env, 
@@ -147,10 +151,71 @@ namespace osl
     public:
       /**
        * カテゴリ Category に指手を生成させる
+       * 
+       * 生成型カテゴリに使用可能
        */
       static void generate(const CategoryEnv& env, MoveLogProbVector& out)
       {
 	generate(env, out, Int2Type<Category::probType>());
+      }
+    private:
+      static void generateWithIndex(const CategoryEnv&, MoveLogProbVector&,
+				    int *, Int2Type<SPECIAL>)
+      {
+	BOOST_STATIC_ASSERT(0);
+      }
+      static void generateWithIndex(const CategoryEnv& env, 
+				    MoveLogProbVector& out, int *indices,
+				    Int2Type<TABLE>)
+      {
+	Category::generate(env, out, indices);
+	out.sortByProbability();
+      }
+      static void generateWithIndex(const CategoryEnv& env, 
+				    MoveLogProbVector& out, int *indices,
+				    Int2Type<STANDARD_TABLE>)
+      {
+	MoveVector moves;
+	Category::generate(env, moves);
+	for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+	{
+	  const int diff = PieceEval::
+	    computeDiffAfterMoveForRP(*env.state, env.state->getTurn(), *p);
+	  const size_t index = Category::getIndex(env, *p, diff);
+	  const int moveProb = Category::probTable[index];
+	  if (moveProb <= env.limit) 
+	  {
+	    *indices++ = index;
+	    out.push_back(*p, moveProb);
+	  }
+	}
+	out.sortByProbability();
+      }
+      static void generateWithIndex(const CategoryEnv& env, 
+				    MoveLogProbVector& out, int *indices,
+				    Int2Type<FIXED>)
+      {
+	assert(env.limit >= Category::fixedProb());
+	MoveVector moves;
+	Category::generate(env, moves);
+	for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+	{
+	  out.push_back(*p, Category::fixedProb());
+	  *indices++ = 0;
+	}
+	// no need to sort here
+      }
+    public:
+      /**
+       * カテゴリ Category に指手を生成させ，index も得る
+       * 確率測定用
+       * 
+       * 生成型カテゴリに使用可能
+       */
+      static void generateWithIndex(const CategoryEnv& env, 
+				    MoveLogProbVector& out, int *indices)
+      {
+	generateWithIndex(env, out, indices, Int2Type<Category::probType>());
       }
     };
   } // namespace category

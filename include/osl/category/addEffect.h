@@ -129,6 +129,8 @@ namespace osl
 	return std::make_pair(false,0u);
       }
       static void generate(const CategoryEnv& env, MoveLogProbVector& out);
+      static void generate(const CategoryEnv& env, MoveLogProbVector& out,
+			   int *indices);
     };
 
   } // namespace category

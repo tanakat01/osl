@@ -10,6 +10,12 @@ namespace osl
 {
   namespace category
   {
+    struct CategoryTraits
+    {
+      static const size_t maxProb = 2000;
+    };
+    
+    
     struct CategoryEnv;
 
     /**

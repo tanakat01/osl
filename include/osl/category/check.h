@@ -21,11 +21,6 @@ namespace osl
       static size_t minProb() { return 0; }
       static const PieceValueTable probTable;
       static const char *getName() { return "Check"; }
-#if 0
-      static bool isInCategory(const CategoryEnv& env, Move move)
-      {
-      }
-#endif
       static void generate(const CategoryEnv& env, MoveVector& out)
       {
 	StoreMoveAction store(out);

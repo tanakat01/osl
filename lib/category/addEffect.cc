@@ -7,7 +7,7 @@
 #include <string>
 
 void osl::category::AddEffectToLastMove::
-generate(const CategoryEnv& env, MoveLogProbVector& out)
+generate(const CategoryEnv& env, MoveLogProbVector& out, int *indices)
 {
   if (! env.history->hasLastMove())
     return;
@@ -28,8 +28,18 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
     const size_t index = probTable.getIndex(target,getPtype(moves[i]));
     const int prob = probTable[index];
     if (prob <= env.limit)
+    {
       out.push_back(moves[i], prob);
+      if (indices)		// FIXME: 遅いけどまあいいや
+	*indices++ = index;
+    }
   }
+}
+
+void osl::category::AddEffectToLastMove::
+generate(const CategoryEnv& env, MoveLogProbVector& out)
+{
+  generate(env, out, 0);
 }
 
 const char * osl::category::AddEffectToLastMove::
