@@ -531,7 +531,7 @@ namespace osl {
     };
 
     /**
-     * 歩を動かすことによる defense move
+     * 歩を打つ defense move
      */
     struct
     GetPawnDefenseMoves// : public NtesukiDefenseMoveGenerator
@@ -541,36 +541,6 @@ namespace osl {
 	: verbose(verbose) {}
 
       typedef move_action::Store action_t;
-
-      template <Player P>
-      struct EachOnBoard
-      {
-	const ntesuki_ng_state_t& state;
-	action_t& action;
-
-	EachOnBoard(const ntesuki_ng_state_t& state, action_t& action)
-	  : state(state), action(action){}
-
-	void operator()(Piece p)
-	{
-	  if (p.ptype() == PtypeFuns<PAWN>::promotePtype) return;//dont look at promoted pawns
-	  const Position pos = p.position();
-	  const Offset offset = DirectionPlayerTraits<U, P>::offset();
-	  const Position toPos=pos + offset;
-	  Piece pieceTo = state.getPieceAt(toPos);
-
-	  if (pieceTo.isEmpty())
-	  {
-	    //action.simpleMove(pos, toPos, PtypeFuns<PAWN>::promotePtype, true, P);
-	    action.simpleMove(pos, toPos, PAWN, false, P);
-	  }
-	  else if(pieceTo.canMoveOn<P>())
-	  {
-	    //action.simpleMove(pos, toPos, PtypeFuns<PAWN>::promotePtype, true, P);
-	    action.unknownMove(pos, toPos, pieceTo, PAWN, false, P);
-	  }
-	}
-      };
 
       template <Player P>
       void generate(const ntesuki_ng_state_t& state,
@@ -599,10 +569,6 @@ namespace osl {
 	    }
 	  }
 	}//drop
-
-	//Onboard move
-	EachOnBoard<P> eachOnBoard (state, store);
-	state.template forEachOnBoard<P, PAWN, EachOnBoard<P> > (eachOnBoard);
       }  
     };
     
