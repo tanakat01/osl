@@ -32,8 +32,6 @@
  */
 #define PAWN_CHECKMATE_SENSITIVE
 
-#define check_assert(x) assert((x) || (CheckMateRecorder::dumpStack(),0))
-
 namespace osl
 {
   namespace checkmate
