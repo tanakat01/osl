@@ -400,7 +400,7 @@ namespace osl{
     }
   };
   
-  
+  /** Player + Ptype [-15, 15] */
   enum PtypeO{
     PTYPEO_MIN= PTYPE_EMPTY-16,
     PTYPEO_MAX= 15,
@@ -420,7 +420,7 @@ namespace osl{
     return static_cast<Ptype>(static_cast<int>(ptypeO)& 15);
   }
   
-  // promote不可のptypeを与えてはいけない．
+  /** promote不可のptypeを与えてはいけない．*/
   static inline PtypeO promote(PtypeO ptypeO) {
     assert(canPromote(getPtype(ptypeO)));
     PtypeO ret=static_cast<PtypeO>(static_cast<int>(ptypeO)-8); 
@@ -428,14 +428,15 @@ namespace osl{
     return ret;
   }
   
-  // pieceをpromoteさせるためのもの
-  // promoteMaskは0x80000 か0
+  /** pieceをpromoteさせるためのもの
+   * promoteMaskは0x80000 か0
+   */
   static inline PtypeO promoteWithMask(PtypeO ptypeO,int promoteMask) {
     PtypeO ret=static_cast<PtypeO>(static_cast<int>(ptypeO)-(promoteMask>>16)); 
     return ret;
   }
   
-  // promoteしていないptypeを与えてもよい
+  /** promoteしていないptypeを与えてもよい */
   inline PtypeO unpromote(PtypeO ptypeO) {
     return static_cast<PtypeO>(static_cast<int>(ptypeO)|8); 
   }
@@ -602,3 +603,7 @@ namespace osl{
 }
 
 #endif /* _PTYPE_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

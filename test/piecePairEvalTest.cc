@@ -3,32 +3,66 @@
 #include "osl/piecePairEval.h"
 #include "osl/piecePairEval.tcc"
 #include "osl/csaString.h"
-#include "osl/bitSimpleState.h"
+#include "osl/pairEvalHashEffectState.h"
+#include "osl/csa.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <bitset>
+#include <fstream>
 
 class piecePairEvalTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE(piecePairEvalTest);
   CPPUNIT_TEST(testUniqIndex);
-#if 1
   CPPUNIT_TEST(testIndex);
-#endif
   CPPUNIT_TEST(testLoad);
   // testEval は testLoad の後にテストすること
   CPPUNIT_TEST(testEval);
+  CPPUNIT_TEST(testConsistent);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testUniqIndex();
   void testIndex();
   void testLoad();
   void testEval();
+  void testConsistent();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(piecePairEvalTest);
 
 using namespace osl;
+
+
+void piecePairEvalTest::testConsistent(){
+  extern bool isShortTest;
+  std::ifstream ifs("./kifdat/FILES");
+  std::string fileName;
+  for(int i=0;i<(isShortTest ? 100 : 10) && (ifs >> fileName) ; i++){
+    if(fileName == "") 
+      break;
+    fileName = "./kifdat/" + fileName;
+
+    Record rec=CsaFile(fileName).getRecord();
+    BitSimpleState state=rec.getInitialState();
+    NumEffectState neState(state);
+    HashEffectState hState(neState);
+    PairEvalHashEffectState eState(hState);
+    std::vector<osl::Move> moves=rec.getMoves();
+    for(unsigned int i=0;i<moves.size();i++){
+      Move move=moves[i];
+      eState.doMove(move);
+      CPPUNIT_ASSERT( eState.isConsistent(true) 
+		      || (std::cout << eState << move << std::endl,0)
+	);
+    }
+    for(int i=(int)(moves.size()-1);i>=0;i--){
+      Move move=moves[i];
+      eState.undoMove(move);
+      CPPUNIT_ASSERT(eState.isConsistent() 
+		     || (std::cout << eState << move << std::endl,0));
+    }
+  }
+}
 
 void piecePairEvalTest::testEval()
 {
@@ -110,8 +144,7 @@ void piecePairEvalTest::testEval()
 
 void piecePairEvalTest::testLoad()
 {
-  // const char *filename = "../nodist/data/01.pairX";
-  const char *filename = "test.pair";
+  const char *filename = "../nodist/data/sibling.pair";
   CPPUNIT_ASSERT(piecePairEvalTable.loadFromTextFile(filename));
 }
 

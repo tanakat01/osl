@@ -76,7 +76,8 @@ namespace osl
   struct ApplyDoUndoCaptureMove
   {
     template <typename F>
-    static void doUndoCaptureMove(State& s, Position from, Position to, Piece p1,int promoteMask,F func){
+    static void doUndoCaptureMove(State& s, Position from, Position to, Piece victim, 
+				  int promoteMask, F func){
       Ptype capturePtype=getPtype(p1);
       s.doCaptureMove(from,to,p1,promoteMask);
       s.setTurn(alt(s.getTurn()));

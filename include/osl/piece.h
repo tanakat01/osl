@@ -6,14 +6,16 @@
 #include "ptype.h"
 
 namespace osl{
-/* 駒はptypeo(-15 - 15), 番号(0-39), ポジション(0-0xff)からなる */
-/* 上位16 bitでptypeo, 8bitで番号, 8bitでポジションとしてみる? */
-/* どちらにしろ 16 bitでは収まらない */
 
 #define NEW_PIECE(owner,ptype,num,position)\
   ((static_cast<int>(owner)<<20)|(static_cast<int>(ptype)<<16)|((num)<<8)|\
    static_cast<int>(position))
 
+/**
+ * 駒はptypeo(-15 - 15), 番号(0-39), ポジション(0-0xff)からなる 
+ * 上位16 bitでptypeo, 8bitで番号, 8bitでポジションとしてみる?/
+ * どちらにしろ 16 bitでは収まらない
+ */
 enum Piece{
   PIECE_MIN= -0x80000000,
   PIECE_MAX= 0x7fffffff,
