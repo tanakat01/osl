@@ -181,7 +181,7 @@ namespace osl{
   
   
   class DirectionTable{
-  private:
+  public:
     Direction directions[(8*BOARD_WIDTH+8)*2+1];
     static const Offset offsets[DIRECTION_SIZE];
     void setDirection(Offset offset,Direction dir){
@@ -190,7 +190,7 @@ namespace osl{
     }
     void setDirections(Offset offset,Direction dir){
       Offset offset1=offset;
-      while(-((8*BOARD_WIDTH)+8)<=offset1 && offset1<=8*BOARD_WIDTH+8){
+      for(int i=1;i<=8;i++){
 	setDirection(offset1,dir);
 	offset1+=offset;
       }
@@ -206,7 +206,6 @@ namespace osl{
       setDirections(DirectionTraitsGen<LONG_D>::blackOffset,LONG_D);
       setDirections(DirectionTraitsGen<LONG_DR>::blackOffset,LONG_DR);
     }
-  public:
     static Offset getOffset(Direction dir){
       return offsets[static_cast<int>(dir)];
     }
