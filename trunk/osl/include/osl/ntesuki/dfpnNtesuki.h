@@ -20,6 +20,7 @@
 
 #define DFPN_NTESUKI_DEBUG 0
 //#define GHI
+#define GHI0
 
 namespace osl
 {
@@ -89,7 +90,7 @@ namespace osl
 	//n が少ないときの結果を参照
 	if (passLeft > 0)
 	{
-#ifdef GHI
+#ifdef GHI0
 	  if(!table.loopFindPath(path, passLeft - 1))
 	  {
 #endif
@@ -110,7 +111,11 @@ namespace osl
 	      return;
 	    }
 	  }
-#ifdef GHI
+#ifdef GHI0
+	}
+	else
+	{
+	  //この手順では前ループしていた
 	}
 #endif
 
@@ -162,7 +167,7 @@ namespace osl
 		loop = true;
 		continue;
 	      }
-#ifdef GHI
+#ifdef GHI0
 	      else if(table.loopFindPath(childPath, passLeft))
 	      {
 		loop = true;
@@ -201,7 +206,7 @@ namespace osl
 	    if (loop) /* ループがあった */
 	    {
 	      result = LoopDetection;
-#ifdef GHI
+#ifdef GHI0
 	      table.loopSetPath(path, passLeft);
 #else
 	      (*record)[passLeft] = result;
@@ -254,23 +259,11 @@ namespace osl
 	  std::cerr << bestMove << "\t" << state.getHash();
 #endif	  
 	  ApplyMoveWithPath<P>::doUndoMove(state, path, bestMove, helper);
-	  if (NoEscape == result)
+	  if (isPawnDropFoul(result, bestMove))
 	  {
-	    if (! isPawnDropFoul(result, bestMove))
-	    {
-	      result = Checkmate;
-	      PdNtesukiRecord *childRecord =
-		table.find(curHashKey.newHashWithMove(bestMove));
-	      (*childRecord)[passLeft] = result;
-	      (*record)[passLeft] = result;
-	      return;
-	    }
-	    else
-	    {
-	      result = PawnCheckmate;
-	    }
+	    result = PawnCheckmate;
 	  }
-	  else if (Checkmate == result)
+	  else if (isCheckmateSuccess(result))
 	  {
 	    (*record)[passLeft] = result;
 	    return;
@@ -333,7 +326,7 @@ namespace osl
 	//n が少ないときの結果を参照
 	if (passLeft > 0)
 	{
-#ifdef GHI
+#ifdef GHI0
 	  if(!table.loopFindPath(path, passLeft - 1))
 	  {
 #endif
@@ -354,7 +347,7 @@ namespace osl
 	      assert (record->isVisited());
 	      return;
 	    }
-#ifdef GHI
+#ifdef GHI0
 	  }
 #endif
 	}
@@ -404,7 +397,7 @@ namespace osl
 	      table.allocate(state.getHash());
 	    PathEncoding childPath(path, MOVE_INVALID);
 
-#ifdef GHI
+#ifdef GHI0
 	    if (table.loopFindPath(childPath, passLeft)
 		|| childRecord->isVisited())
 #else
@@ -435,7 +428,7 @@ namespace osl
 	    state.changeTurn();
 	  }
 
-#ifdef GHI
+#ifdef GHI0
 	  if (LoopDetection == result)
 	  {
 	    table.loopSetPath(path, passLeft);
@@ -497,10 +490,10 @@ namespace osl
 	      PathEncoding childPath(path, moves[i]);
 	      if (childRecord->isVisited())
 	      {
-		/* ループ発見 : ふづみ(!!!GHI 問題アリ!!!)
+		/* ループ発見
 		 */
 		result = LoopDetection;
-#ifdef GHI
+#ifdef GHI0
 		table.loopSetPath(path, passLeft);
 #else
 		(*record)[passLeft] = result;
@@ -508,7 +501,7 @@ namespace osl
 		assert (record->isVisited());
 		return;
 	      }
-#ifdef GHI
+#ifdef GHI0
 	      else if(table.loopFindPath(childPath, passLeft))
 	      {
 		table.loopSetPath(path, passLeft);
@@ -576,7 +569,7 @@ namespace osl
 	  std::cerr << bestMove << "\t" << state.getHash();
 #endif	  
 	  ApplyMoveWithPath<P>::doUndoMove(state, path, bestMove, helper);
-#ifdef GHI
+#ifdef GHI0
 	  if (LoopDetection == result)
 	  {
 	    table.loopSetPath(path, passLeft);

@@ -215,7 +215,7 @@ void dfpnNtesukiTest::test3tesuki0()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  DfpnNtesukiSearcher<HashEffectState, gam, gdm> searcher (hState, limit, !isShortTest);
+  DfpnNtesukiSearcher<HashEffectState, gam, gdm> searcher (hState, limit, !isShortTest, 4);
 
   const int ntesuki_num = searcher.searchSlow(hState.getTurn());
   results();
@@ -236,7 +236,7 @@ void dfpnNtesukiTest::test3tesuki1()
     "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  DfpnNtesukiSearcher<HashEffectState, gam, gdm> searcher (hState, limit, !isShortTest);
+  DfpnNtesukiSearcher<HashEffectState, gam, gdm> searcher (hState, limit, !isShortTest, 4);
 
   const int ntesuki_num = searcher.searchSlow(hState.getTurn());
   results();
