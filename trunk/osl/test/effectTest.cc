@@ -3,21 +3,22 @@
 #include "osl/csa.h"
 #include "osl/csaString.h"
 #if 1
-#include "osl/numEffectState.h"
+#  include "osl/numEffectState.h"
 typedef osl::NumEffectState state_t;
 #else
-#if 1
-#include "osl/nullBoardEffect.h"
+#  if 1
+#    include "osl/nullBoardEffect.h"
 typedef osl::NullBoardEffect<osl::BitSimpleState> state_t;
-#else
-#include "osl/rotBitmapEffect.h"
+#  else
+#    include "osl/rotBitmapEffect.h"
 typedef osl::RotBitmapEffect<osl::BitSimpleState> state_t;
+#  endif
 #endif
-#endif
-
 
 #include "osl/pieceVector.h"
 #include "osl/storePieceVector.h"
+#include "osl/doUndoMoveLock.h"
+#include "doUndoMoveLockTest.h"
 
 #include <iomanip>
 #include <fstream>
@@ -247,13 +248,16 @@ void effectTest::testHasEffectDir(){
 
 
 
-static void testFile(const std::string& fileName){
+static void testFile(const std::string& fileName)
+{
   Record rec=CsaFile(fileName).getRecord();
   BitSimpleState state=rec.getInitialState();
   state_t neState(state);
+  const std::vector<osl::Move> moves=rec.getMoves();
 
-  std::vector<osl::Move> moves=rec.getMoves();
-  
+  DoUndoMoveLockTest<state_t> lockTest(neState, moves);
+  lockTest.run();
+
   size_t depth=0;
   RecursiveDoUndoMove<state_t>
     func(neState, &*moves.begin(), &*moves.end(), &depth);
@@ -278,20 +282,8 @@ void effectTest::testCsaFiles(){
   }
 }
 
-template<class State>
-static void timeMoves(char *msg, State& state,const std::vector<osl::Move>& moves){
-  for(unsigned int i=0;i<moves.size();i++){
-    Move move=moves[i];
-    state.doMove(move);
-  }
-  for(int i=static_cast<int>(moves.size()-1);i>=0;i--){
-    Move move=moves[i];
-    state.undoMove(move);
-  }
-}
-
-
-class MyAction{
+class MyAction
+{
   std::vector<Piece> pieces;
 public:
   void doAction(state_t& state,Piece p,Position pos){

@@ -22,9 +22,6 @@ namespace osl
       : state(s), cur(c), last(l), depth(d)
     {
       *depth+=1;
-#if 0
-      std::cerr << *cur << " " << last-cur << " " << *depth << "\n";
-#endif
     }
     void operator()(Position lastTo);
   };
@@ -39,15 +36,9 @@ namespace osl
     State backupState(state);
     if(++cur==last) 
       return;
-#if 0
-    std::cerr << *depth << ", " << *cur << std::endl;
-#endif
     CPPUNIT_ASSERT(state.isValidMove(*cur));
     RecursiveDoUndoMove nextCall(state, cur,last, depth);
     ApplyMove::doUndoMove(state, *cur,nextCall);
-#if 0
-    std::cerr << *depth << ", " << *cur << std::endl;
-#endif
     CPPUNIT_ASSERT(state.isConsistent(true));
     CPPUNIT_ASSERT(state == backupState);
   }

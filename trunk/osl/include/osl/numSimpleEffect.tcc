@@ -257,16 +257,25 @@ namespace osl
   template<class State>
   bool NumSimpleEffect<State>::isConsistent(bool showError) const
   {
-    if (!State::isConsistent(showError)) return false;
+    if (!State::isConsistent(showError)) 
+    {
+      if (showError)
+	std::cerr << "error before effect\n";
+      return false;
+    }
     NumSimpleEffectTable<State> effects1(*this);
-    if (!(effects1==effects)){
-      if (showError){
+    if (!(effects1==effects))
+    {
+      if (showError)
+      {
 	std::cerr << "Effect error 1" << std::endl;
 	std::cerr << *this;
 	for(int y=1;y<=9;y++)
-	  for(int x=9;x>0;x--){
+	  for(int x=9;x>0;x--)
+	  {
 	    Position pos=newPosition(x,y);
-	    if (!(effects1.getEffect(pos)==effects.getEffect(pos))){
+	    if (!(effects1.getEffect(pos)==effects.getEffect(pos)))
+	    {
 	      std::cerr << pos << ",real=" << effects.getEffect(pos) << ",ideal=" << effects1.getEffect(pos) << std::endl;
 	    }
 	  }
@@ -418,9 +427,9 @@ namespace osl
     Ptype capturePtype;
     bool pawnPromotion, pawnCapture;
   public:
-    DoUndoMoveLockCapture(state_t& s, Position f, Position t, Piece target,
+    DoUndoMoveLockCapture(state_t& s, Position f, Position t, Piece tg,
 			  int promoteMask)
-      : state(s), from(f), to(t)
+      : state(s), from(f), to(t), target(tg)
     {
       ApplyDoUndoCaptureMove<NumSimpleEffect<BaseState> >::
 	prologue(s, from, to, target, promoteMask, oldPiece, oldPtypeO, 

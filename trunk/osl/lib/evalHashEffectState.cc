@@ -5,11 +5,15 @@
 #include "osl/pieceEval.tcc"
 #include "osl/hash.tcc"
 #include "osl/numSimpleEffect.tcc"
+#include "osl/doUndoMoveLock.h"
+#include "osl/doUndoMoveLock.tcc"
 
 namespace osl
 {
   // explicit template instantiation
   template EvalState<HashEffectState,PieceEval>;
+  template DoUndoMoveLock::DoUndoMoveLock(EvalState<HashEffectState,PieceEval>&,
+					  Move);
 
   template
   int PieceEval::computeValWithMove<EvalState<HashEffectState,PieceEval>,BLACK>

@@ -393,10 +393,6 @@ namespace osl
     return !(s1==s2);
   }
 
-  /**
-   * doUndoMove の func 中から，通常の doMove, undoMove が呼ばれると
-   * 駒番号が変わって破綻する
-   */
   template<typename BaseState>
   struct ApplyDoUndoSimpleMove<NumSimpleEffect<BaseState> >
   {
@@ -407,7 +403,8 @@ namespace osl
 
     static 
     void prologue(state_t& s, Position from, Position to, int promoteMask,
-		  Piece& oldPiece, int& num, PtypeO& oldPtypeO, PtypeO& newPtypeO)
+		  Piece& oldPiece, int& num, 
+		  PtypeO& oldPtypeO, PtypeO& newPtypeO)
     {
       oldPiece=s.getPieceAt(from);
       Piece newPiece=promoteWithMask(oldPiece,promoteMask);

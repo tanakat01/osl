@@ -7,13 +7,18 @@
 #include "osl/csaString.h"
 #include "osl/pairEvalHashEffectState.h"
 #include "osl/csa.h"
+#include "osl/doUndoMoveLock.h"
+#include "osl/doUndoMoveLock.tcc"
+#include "osl/eval.tcc"
+#include "doUndoMoveLockTest.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <bitset>
 #include <fstream>
 
-class piecePairEvalTest : public CppUnit::TestFixture {
+class piecePairEvalTest : public CppUnit::TestFixture 
+{
   CPPUNIT_TEST_SUITE(piecePairEvalTest);
   CPPUNIT_TEST(testUniqIndex);
   CPPUNIT_TEST(testIndex);
@@ -43,78 +48,84 @@ void piecePairEvalTest::testEval()
 {
   BitSimpleState state(HIRATE);
   const int start_value = PiecePairEval(state).getVal();
+  int value1, value12, value2;
   const Move m1 = newMove(newPosition(7,7),newPosition(7,6),PAWN,PTYPE_EMPTY,false,BLACK);
-  state.doMove(m1);
-  CPPUNIT_ASSERT(state.isConsistent());
+  {
+    DoUndoMoveLock lock1(state, m1);
+    CPPUNIT_ASSERT(state.isConsistent());
 
-  const int value1 = PiecePairEval(state).getVal();
-  const Move m12 = newMove(newPosition(3,3),newPosition(3,4),PAWN,PTYPE_EMPTY,false,WHITE);
-  state.doMove(m12);
-  CPPUNIT_ASSERT(state.isConsistent());
-  const int value12 = PiecePairEval(state).getVal();
-  if (! isShortTest)
-    std::cerr << "76FU34FU " << start_value 
-	      << " ==> " << value1 
-	      << " ==> " << value12 
-	      << "\n";
-  state.undoMove(m12);
-  CPPUNIT_ASSERT(state.isConsistent());
-  state.undoMove(m1);
+    value1 = PiecePairEval(state).getVal();
+    const Move m12 = newMove(newPosition(3,3),newPosition(3,4),PAWN,PTYPE_EMPTY,false,WHITE);
+    {
+      DoUndoMoveLock lock12(state, m12);
+      CPPUNIT_ASSERT(state.isConsistent());
+      value12 = PiecePairEval(state).getVal();
+      if (! isShortTest)
+	std::cerr << "76FU34FU " << start_value 
+		  << " ==> " << value1 
+		  << " ==> " << value12 
+		  << "\n";
+    } //   state.undoMove(m12);
+    CPPUNIT_ASSERT(state.isConsistent());
+  } // state.undoMove(m1);
   CPPUNIT_ASSERT(state.isConsistent());
 
   const Move m2 = newMove(newPosition(2,7),newPosition(2,6),PAWN,PTYPE_EMPTY,false,BLACK);
-  state.doMove(m2);
-  CPPUNIT_ASSERT(state.isConsistent());
-  const int value2 = PiecePairEval(state).getVal();
-  if (! isShortTest)
-    std::cerr << "26FU " << start_value << " ==> " << value2 << "\n";
-  state.undoMove(m2);
+  {
+    DoUndoMoveLock lock2(state, m2);
+    CPPUNIT_ASSERT(state.isConsistent());
+    value2 = PiecePairEval(state).getVal();
+    if (! isShortTest)
+      std::cerr << "26FU " << start_value << " ==> " << value2 << "\n";
+  } //  state.undoMove(m2);
   CPPUNIT_ASSERT(state.isConsistent());
 
   const Move m3 = newMove(newPosition(8,7),newPosition(8,6),PAWN,PTYPE_EMPTY,false,BLACK);
-  state.doMove(m3);
-  CPPUNIT_ASSERT(state.isConsistent());
-  const int value3 = PiecePairEval(state).getVal();
-  if (! isShortTest)
-    std::cerr << "86FU " << start_value << " ==> " << value3 << "\n";
+  {
+    DoUndoMoveLock lock2(state, m3);
+    CPPUNIT_ASSERT(state.isConsistent());
+    const int value3 = PiecePairEval(state).getVal();
+    if (! isShortTest)
+      std::cerr << "86FU " << start_value << " ==> " << value3 << "\n";
 
-  CPPUNIT_ASSERT(start_value < value1);
-  CPPUNIT_ASSERT(value1 > value12);
-  CPPUNIT_ASSERT(start_value < value2);
-  CPPUNIT_ASSERT(value3 < value1);
-  CPPUNIT_ASSERT(value3 < value2);
+    CPPUNIT_ASSERT(start_value < value1);
+    CPPUNIT_ASSERT(value1 > value12);
+    CPPUNIT_ASSERT(start_value < value2);
+    CPPUNIT_ASSERT(value3 < value1);
+    CPPUNIT_ASSERT(value3 < value2);
+  }
 #if 0
   BitSimpleState state=CsaString(
-"P1+NY+TO *  *  *  * -OU-KE-KY\n"
-"P2 *  *  *  *  * -GI-KI *  *\n"
-"P3 * +RY *  * +UM * -KI-FU-FU\n"
-"P4 *  * +FU-FU *  *  *  *  *\n"
-"P5 *  * -KE * +FU *  * +FU *\n"
-"P6-KE *  * +FU+GI-FU *  * +FU\n"
-"P7 *  * -UM *  *  *  *  *  *\n"
-"P8 *  *  *  *  *  *  *  *  * \n"
-"P9 * +OU * -GI *  *  *  * -NG\n"
-"P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
-"P-00KI00KY00FU00FU\n"
-"P-00AL\n"
-"+\n").getInitialState();
+    "P1+NY+TO *  *  *  * -OU-KE-KY\n"
+    "P2 *  *  *  *  * -GI-KI *  *\n"
+    "P3 * +RY *  * +UM * -KI-FU-FU\n"
+    "P4 *  * +FU-FU *  *  *  *  *\n"
+    "P5 *  * -KE * +FU *  * +FU *\n"
+    "P6-KE *  * +FU+GI-FU *  * +FU\n"
+    "P7 *  * -UM *  *  *  *  *  *\n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 * +OU * -GI *  *  *  * -NG\n"
+    "P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
+    "P-00KI00KY00FU00FU\n"
+    "P-00AL\n"
+    "+\n").getInitialState();
   PiecePairEval eval(state);
   std::cerr << "value is " << eval.getVal() << "\n";
 
   state=CsaString(
-"P1-KY-KE-GI-KI *  * -HI-KE-KY\n"
-"P2 * -HI *  * -KA-OU *  *  * \n"
-"P3-FU * -FU-FU-FU * -GI-FU-FU\n"
-"P4 *  *  *  *  * -FU *  *  * \n"
-"P5 * -FU * +KA *  *  *  *  * \n"
-"P6 *  * +FU *  *  * +FU * +FU\n"
-"P7+FU+FU * +FU+FU+FU+KE *  * \n"
-"P8 * +GI+KI *  *  * +GI *  * \n"
-"P9+KY+KE *  * +OU+KI *  * +KY\n"
-"P+00FU\n"
-"P+00FU\n"
-"P+00KI\n"
-"+\n").getInitialState();
+    "P1-KY-KE-GI-KI *  * -HI-KE-KY\n"
+    "P2 * -HI *  * -KA-OU *  *  * \n"
+    "P3-FU * -FU-FU-FU * -GI-FU-FU\n"
+    "P4 *  *  *  *  * -FU *  *  * \n"
+    "P5 * -FU * +KA *  *  *  *  * \n"
+    "P6 *  * +FU *  *  * +FU * +FU\n"
+    "P7+FU+FU * +FU+FU+FU+KE *  * \n"
+    "P8 * +GI+KI *  *  * +GI *  * \n"
+    "P9+KY+KE *  * +OU+KI *  * +KY\n"
+    "P+00FU\n"
+    "P+00FU\n"
+    "P+00KI\n"
+    "+\n").getInitialState();
   PiecePairEval eval2(state);
   std::cerr << "value is " << eval2.getVal() << "\n";
 #endif
@@ -295,19 +306,9 @@ void piecePairEvalTest::testConsistent(){
     HashEffectState hState(neState);
     PairEvalHashEffectState eState(hState);
     std::vector<osl::Move> moves=rec.getMoves();
-    for(unsigned int i=0;i<moves.size();i++){
-      Move move=moves[i];
-      eState.doMove(move);
-      CPPUNIT_ASSERT( eState.isConsistent(true) 
-		      || (std::cout << eState << move << std::endl,0)
-	);
-    }
-    for(int i=(int)(moves.size()-1);i>=0;i--){
-      Move move=moves[i];
-      eState.undoMove(move);
-      CPPUNIT_ASSERT(eState.isConsistent() 
-		     || (std::cout << eState << move << std::endl,0));
-    }
+
+    DoUndoMoveLockTest<PairEvalHashEffectState> lockTest(eState, moves);
+    lockTest.run();
   }
 }
 

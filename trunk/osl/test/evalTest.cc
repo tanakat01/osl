@@ -4,6 +4,8 @@
 #include "osl/csaString.h"
 #include "osl/csa.h"
 #include "osl/evalHashEffectState.h"
+#include "doUndoMoveLockTest.h"
+
 #include <fstream>
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -77,18 +79,9 @@ static void testFileConsistent(std::string const& fileName){
   HashEffectState hState(neState);
   EvalHashEffectState eState(hState);
   std::vector<osl::Move> moves=rec.getMoves();
-  for(unsigned int i=0;i<moves.size();i++){
-    Move move=moves[i];
-    eState.doMove(move);
-    CPPUNIT_ASSERT( eState.isConsistent(true) ||
-		    (std::cout << eState << move << std::endl,0)
-		    );
-  }
-  for(int i=(int)(moves.size()-1);i>=0;i--){
-    Move move=moves[i];
-    eState.undoMove(move);
-    CPPUNIT_ASSERT( eState.isConsistent() );
-  }
+
+  DoUndoMoveLockTest<EvalHashEffectState> lockTest(eState, moves);
+  lockTest.run();
 }
 
 void evalTest::testConsistent(){
@@ -177,16 +170,18 @@ void testIsEvalValueConsistent(std::string const& fileName){
   HashEffectState hState(neState);
   EvalHashEffectState eState(hState);
   std::vector<osl::Move> moves=rec.getMoves();
-  for(unsigned int i=0;i<moves.size();i++){
-    Move move=moves[i];
+  std::vector<DoUndoMoveLock*> locks(moves.size(), 0);
+  for(unsigned int i=0;i<moves.size();i++)
+  {
+    const Move move=moves[i];
     CPPUNIT_ASSERT(EvalHashEffectState::eval_t::isEvalValueConsistent(computeValWithMove(eState, move)));
-    eState.doMove(move);
+    locks[i] = new DoUndoMoveLock(eState, move); // doMove
     CPPUNIT_ASSERT(eState.isConsistent(true));
     CPPUNIT_ASSERT(EvalHashEffectState::eval_t::isEvalValueConsistent(eState.getVal()));
   }
-  for(int i=(int)(moves.size()-1);i>=0;i--){
-    Move move=moves[i];
-    eState.undoMove(move);
+  for(int i=(int)(moves.size()-1);i>=0;i--)
+  {
+    delete locks[i];		// undoMove
     CPPUNIT_ASSERT(eState.isConsistent());
     CPPUNIT_ASSERT(EvalHashEffectState::eval_t::isEvalValueConsistent(eState.getVal()));
   }

@@ -4,20 +4,21 @@
 #include "osl/move.h"
 #include "osl/evalTraits.h"
 
-namespace osl{
-
-  template <class State>
-  struct ApplyDoUndoSimpleMove;
-  template <class State>
-  struct ApplyDoUndoCaptureMove;
-  template <class State>
-  struct ApplyDoUndoDropMove;
+namespace osl
+{
+  template <class State>  struct ApplyDoUndoSimpleMove;
+  template <class State>  struct ApplyDoUndoCaptureMove;
+  template <class State>  struct ApplyDoUndoDropMove;
+  template <class State>  struct DoUndoMoveLockSimple;
+  template <class State>  struct DoUndoMoveLockCapture;
+  template <class State>  struct DoUndoMoveLockDrop;
 
   /**
    * @param EvalT can be PieceEval
    */
   template<typename State,typename EvalT>
-  class EvalState : public State{
+  class EvalState : public State
+  {
   public:
     typedef EvalT eval_t;
   private:
@@ -26,6 +27,9 @@ namespace osl{
     friend class ApplyDoUndoSimpleMove<EvalState>;
     friend class ApplyDoUndoCaptureMove<EvalState>;
     friend class ApplyDoUndoDropMove<EvalState>;
+    friend class DoUndoMoveLockSimple<EvalState>;
+    friend class DoUndoMoveLockCapture<EvalState>;
+    friend class DoUndoMoveLockDrop<EvalState>;
   public:
     explicit EvalState(State const& state);
     virtual ~EvalState();

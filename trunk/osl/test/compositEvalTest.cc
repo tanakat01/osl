@@ -7,13 +7,16 @@
 #include "osl/csa.h"
 #include "osl/piecePairEval.tcc"
 #include "osl/pieceEval.tcc"
+#include "osl/doUndoMoveLock.h"
+#include "doUndoMoveLockTest.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <bitset>
 #include <fstream>
 
-class compositEvalTest : public CppUnit::TestFixture {
+class compositEvalTest : public CppUnit::TestFixture 
+{
   CPPUNIT_TEST_SUITE(compositEvalTest);
   CPPUNIT_TEST(testLoad);
   // 以降は testLoad の後にテストすること
@@ -41,7 +44,8 @@ void compositEvalTest::testConsistent()
   extern bool isShortTest;
   std::ifstream ifs("./kifdat/FILES");
   std::string fileName;
-  for (int i=0;i<(isShortTest ? 100 : 10) && (ifs >> fileName) ; i++){
+  for (int i=0;i<(isShortTest ? 100 : 10) && (ifs >> fileName) ; i++)
+  {
     if (fileName == "") 
       break;
     fileName = "./kifdat/" + fileName;
@@ -52,14 +56,19 @@ void compositEvalTest::testConsistent()
     HashEffectState hState(neState);
     CompositEvalHashEffectState eState(hState);
     std::vector<osl::Move> moves=rec.getMoves();
-    for (unsigned int i=0;i<moves.size();i++){
-      Move move=moves[i];
-      eState.doMove(move);
+
+    DoUndoMoveLockTest<CompositEvalHashEffectState> lockTest(eState, moves);
+    lockTest.run();
+
+    std::vector<DoUndoMoveLock*> locks(moves.size(), 0);
+    for (unsigned int i=0;i<moves.size();i++)
+    {
+      locks[i] = new DoUndoMoveLock(eState, moves[i]); // doMove
       CPPUNIT_ASSERT(eState.isConsistent(true));
     }
-    for (int i=(int)(moves.size()-1);i>=0;i--){
-      Move move=moves[i];
-      eState.undoMove(move);
+    for (int i=(int)(moves.size()-1);i>=0;i--)
+    {
+      delete locks[i];		// undoMove
       CPPUNIT_ASSERT(eState.isConsistent());
     }
   }

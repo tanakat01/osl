@@ -7,6 +7,7 @@
 #include "osl/piece.h"
 #include "osl/move.h"
 #include "osl/carray2d.h"
+#include "osl/doUndoMoveLock.h"
 
 namespace osl
 {
@@ -140,6 +141,48 @@ namespace osl
     }
   };
 
+  template <class BaseState>
+  class DoUndoMoveLockSimple<HashState<BaseState> >
+    : public DoUndoMoveLockCleanUp
+  {
+    typedef HashState<BaseState> state_t;
+    state_t& state;
+    HashKey oldHash;
+    typedef DoUndoMoveLockSimple<BaseState> baselock_t;
+    boost::scoped_ptr<baselock_t> baselock;
+  public:
+    DoUndoMoveLockSimple(state_t& s, 
+			 Position from, Position to, int promoteMask);
+    ~DoUndoMoveLockSimple();
+  };
+
+  template <class BaseState>
+  class DoUndoMoveLockDrop<HashState<BaseState> >
+    : public DoUndoMoveLockCleanUp
+  {
+    typedef HashState<BaseState> state_t;
+    state_t& state;
+    HashKey oldHash;
+    typedef DoUndoMoveLockDrop<BaseState> baselock_t;
+    boost::scoped_ptr<baselock_t> baselock;
+  public:
+    DoUndoMoveLockDrop(state_t& s, Position to, Ptype ptype);
+    ~DoUndoMoveLockDrop();
+  };
+  template <class BaseState>
+  class DoUndoMoveLockCapture<HashState<BaseState> >
+    : public DoUndoMoveLockCleanUp
+  {
+    typedef HashState<BaseState> state_t;
+    state_t& state;
+    HashKey oldHash;
+    typedef DoUndoMoveLockCapture<BaseState> baselock_t;
+    boost::scoped_ptr<baselock_t> baselock;
+  public:
+    DoUndoMoveLockCapture(state_t& s, Position from, Position to, Piece target,
+			  int promoteMask);
+    ~DoUndoMoveLockCapture();
+  };
 } // namespace osl
 
 #endif /* _HASH_H */

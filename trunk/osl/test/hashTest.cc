@@ -4,6 +4,9 @@
 #include "osl/record.h"
 #include "osl/csa.h"
 #include "osl/csaString.h"
+#include "osl/doUndoMoveLock.h"
+#include "osl/doUndoMoveLock.tcc"
+#include "doUndoMoveLockTest.h"
 #include <boost/scoped_array.hpp>
 #include <fstream>
 #include <iostream>
@@ -66,22 +69,29 @@ static void testDiffFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
   SimpleHashState hState(rec.getInitialState());
   std::vector<osl::Move> moves=rec.getMoves();
-  for(unsigned int i=0;i<moves.size();i++){
+
+  DoUndoMoveLockTest<SimpleHashState> lockTest(hState, moves);
+  lockTest.run();
+
+  std::vector<DoUndoMoveLock*> locks(moves.size(), 0);
+  for(unsigned int i=0;i<moves.size();i++)
+  {
     const Move move=moves[i];
 
     // isConsistent で十分な気がするが do/undo してもhash が変わらないことを強く確認してみる
     const HashKey before = hState.getHash();
-    hState.doMove(move);
-    hState.undoMove(move);
+    {
+      DoUndoMoveLock lock(hState, move);
+    }
     CPPUNIT_ASSERT_EQUAL(before, hState.getHash());
     
-    hState.doMove(move);
+    locks[i] = new DoUndoMoveLock(hState, move); // doMove
     CPPUNIT_ASSERT( hState.isConsistent() );
     CPPUNIT_ASSERT_EQUAL(hState.getHash(), before.newHashWithMove(move));
   }
-  for(int i=(int)(moves.size()-1);i>=0;i--){
-    Move move=moves[i];
-    hState.undoMove(move);
+  for(int i=(int)(moves.size()-1);i>=0;i--)
+  {
+    delete locks[i]; // undoMove
     CPPUNIT_ASSERT( hState.isConsistent() );
   }
 }
