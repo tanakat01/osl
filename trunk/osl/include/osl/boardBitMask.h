@@ -1,0 +1,103 @@
+/* boardBitMask.h
+ */
+#ifndef _BOARD_BIT_MASK_H
+#define _BOARD_BIT_MASK_H
+#include "osl/position.h"
+#include "osl/board.h"
+#include "osl/carray.h"
+namespace osl{
+  /**
+   * SSE2も可なのだが，あまり良い方法が見つからない
+   */
+  class BoardBitMask{
+    unsigned long long mask[2];
+    friend BoardBitMask& operator&=(BoardBitMask& lhs,BoardBitMask const& rhs);
+    friend BoardBitMask& operator^=(BoardBitMask& lhs,BoardBitMask const& rhs);
+  public:
+    BoardBitMask(){}
+    template<class State>
+    explicit BoardBitMask(State const& st){
+      clear();
+      for(int y=1;y<=9;y++){
+	for(int x=1;x<=9;x++){
+	  Position position=newPosition(x,y);
+	  if(isEmpty(st.getPieceAt(position)))
+	    setBit(positionToOffset(position));
+	}
+      }
+    }
+    /**
+     * すべてのビットが0のものを作る
+     */
+    void clear(){mask[0]=mask[1]=0ull;}
+    void setAll(){mask[0]=mask[1]=static_cast<unsigned long long>(-1ll);}
+    /**
+     * 0-8 11-19 22-30
+     * 33-41 44-52 55-63
+     * 66-74 77-85 88-96
+     * でやってみる
+     */
+    static int positionToOffset(Position pos){
+      assert(isOnBoard(pos));
+      int x=getX(pos);
+      int y=getY(pos);
+      return (x-1)*11+(y-1);
+    }
+    /**
+     * @param offset(0-96) - bitをセットする
+     */
+    void setBit(int offset){
+      assert(0<=offset && offset<=96);
+      int index=offset>>6;
+      int tmpMask=1<<(offset&63);
+      mask[index]|= tmpMask;
+    }
+    void setBit(Position pos){
+      setBit(positionToOffset(pos));
+    }
+    /**
+     * @param offset(0-96) - bitをクリアする
+     */
+    void clearBit(int offset){
+      assert(0<=offset && offset<=96);
+      int index=offset>>6;
+      int tmpMask=1<<(offset&63);
+      mask[index]&= ~tmpMask;
+    }
+    void clearBit(Position pos){
+      clearBit(positionToOffset(pos));
+    }
+    bool isZero() const{
+      return (mask[0]|mask[1])==0ull;
+    }
+  };
+  inline BoardBitMask& operator&=(BoardBitMask& lhs,BoardBitMask const& rhs){
+    lhs.mask[0]=rhs.mask[0];
+    lhs.mask[1]=rhs.mask[1];
+    return lhs;
+  }
+  inline BoardBitMask& operator^=(BoardBitMask& lhs,BoardBitMask const& rhs){
+    lhs.mask[0]^=rhs.mask[0];
+    lhs.mask[1]^=rhs.mask[1];
+    return lhs;
+  }
+  class BoardBitMaskTable{
+    CArray<BoardBitMask, POSITION_SIZE> maskOfPosition;
+    CArray<CArray<BoardBitMask, POSITION_SIZE>,POSITION_SIZE> rookBetweenMask;
+    CArray<CArray<BoardBitMask, POSITION_SIZE>,POSITION_SIZE> bishopBetweenMask;
+  private:
+    void initMaskOfPosition();
+    void initBetweenMask();
+  public:
+    BoardBitMaskTable();
+    const BoardBitMask& getMask(Position pos) const{
+      return maskOfPosition[pos];
+    }
+  };
+  extern BoardBitMaskTable boardBitMaskTable;
+}
+#endif // _BOARD_BIT_MASK_H
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
