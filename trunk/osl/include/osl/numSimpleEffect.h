@@ -112,7 +112,7 @@ namespace osl {
     }
 
     template<Player P,Ptype T,typename F>
-    void forEachOnBoard(F & func){
+    void forEachOnBoard(F & func) const {
       int onMask=getOnBoardMask(P).getMask(PtypeFuns<T>::indexNum) & PtypeFuns<T>::indexMask;
     
       while(onMask){
@@ -123,8 +123,6 @@ namespace osl {
 	func(p);
       }
     }
-
-
 
     explicit NumSimpleEffect(const State& st);
 #if 1
@@ -239,7 +237,7 @@ namespace osl {
      * あるマスにあるDirectionでの長い利きがあるかどうか
      */
     template<Direction Dir,Player P>
-    bool hasEffectDir(Position to){
+    bool hasEffectDir(Position to) const {
       BOOST_STATIC_ASSERT( (DirectionTraits<Dir>::isLong) );
       const PieceMask& onBoardMask=getOnBoardMask(P);
       unsigned int mask1=onBoardMask.getMask(1);
@@ -326,8 +324,8 @@ namespace osl {
      * @param P 攻撃側
      * @param Type 攻撃駒
      */
-    template<class ActualState,Player P,Ptype Type,class Action>
-    void forEachEffectPtype(Position pos,Action & action){
+    template<Player P,Ptype Type,class Action>
+    void forEachEffectPtype(Position pos,Action & action) const {
       unsigned int mask=getEffect(pos).getMask(PtypeFuns<Type>::indexNum);
       if(PtypeFuns<Type>::indexNum==1){
 	mask|=mask>>8;
@@ -339,15 +337,18 @@ namespace osl {
 	int num=bsf(mask);
 	mask &= ~(1<<num);
 	num+=32*PtypeFuns<Type>::indexNum;
-	action.template doActionPtype<P,Type>(reinterpret_cast<ActualState&>(*this),getPieceOf(num),pos);
+	action.template doActionPtype<P,Type>(getPieceOf(num),pos);
       }
     }
 #if 0
     /**
+     * 5/15 の時点で if 0 の中
+     * ActualState を外す変更を一応行ったが テストはされていない
+     *
      * @param P 攻撃側
      * @param Type 攻撃駒
      */
-    template<class ActualState,Player P,Ptype Type,class Action>
+    template<Player P,Ptype Type,class Action>
     void forEachEffectNotBy(Position pos,Piece p,Action & action){
       unsigned int mask=getEffect(pos).getMask(PtypeFuns<Type>::indexNum);
       if(PtypeFuns<Type>::indexNum==1){
@@ -361,7 +362,7 @@ namespace osl {
 	mask &= ~(1<<num);
 	num+=32*PtypeFuns<Type>::indexNum;
 	if(num!=getNum(p))
-	  action.template doActionPtype<P,Type>(reinterpret_cast<ActualState&>(*this),getPieceOf(num),pos);
+	  action.template doActionPtype<P,Type>(getPieceOf(num),pos);
       }
     }
 #endif
@@ -369,15 +370,15 @@ namespace osl {
      * pos にある駒を取る move を生成して action の member を呼び出す
      * @param action たとえば AlwayMoveAction
      */
-    template<class ActualState,Player P,class Action>
-    void forEachEffect(Position pos,Action & action){
+    template<Player P,class Action>
+    void forEachEffect(Position pos,Action & action) const {
       const PieceMask& onBoardMask=getOnBoardMask(P);
       unsigned int mask0=getEffect(pos).getMask(0);
       mask0&=onBoardMask.getMask(0);
       while(mask0!=0){
 	int num=bsf(mask0);
 	mask0 &= ~(1<<num);
-	action.template doAction<P>(reinterpret_cast<ActualState&>(*this),getPieceOf(num),pos);
+	action.template doAction<P>(getPieceOf(num),pos);
       }
       unsigned int mask1=getEffect(pos).getMask(1);
       mask1|=(mask1>>8);
@@ -386,7 +387,7 @@ namespace osl {
 	int numLow=bsf(mask1);
 	mask1 &= ~(1<<numLow);
 	int num=numLow+32;
-	action.template doAction<P>(reinterpret_cast<ActualState&>(*this),getPieceOf(num),pos);
+	action.template doAction<P>(getPieceOf(num),pos);
       }
     }
 
@@ -395,8 +396,8 @@ namespace osl {
      * @param action たとえば AlwayMoveAction
      * @param piece  これ以外の駒を使う
      */
-    template<class ActualState,Player P,class Action>
-    void forEachEffectNotBy(Position pos,Piece piece,Action & action){
+    template<Player P,class Action>
+    void forEachEffectNotBy(Position pos,Piece piece,Action & action) const {
       PieceMask onBoardMask=getOnBoardMask(P);
       onBoardMask.clearNum(getNum(piece));
       unsigned int mask0=getEffect(pos).getMask(0);
@@ -404,7 +405,7 @@ namespace osl {
       while(mask0!=0){
 	int num=bsf(mask0);
 	mask0 &= ~(1<<num);
-	action.template doAction<P>(reinterpret_cast<ActualState&>(*this),getPieceOf(num),pos);
+	action.template doAction<P>(getPieceOf(num),pos);
       }
       unsigned int mask1=getEffect(pos).getMask(1);
       mask1|=(mask1>>8);
@@ -413,7 +414,7 @@ namespace osl {
 	int numLow=bsf(mask1);
 	mask1 &= ~(1<<numLow);
 	int num=numLow+32;
-	action.template doAction<P>(reinterpret_cast<ActualState&>(*this),getPieceOf(num),pos);
+	action.template doAction<P>(getPieceOf(num),pos);
       }
     }
     
@@ -422,22 +423,22 @@ namespace osl {
      * pos にある駒を取る move を生成して action の member を呼び出す
      * @param action たとえば AlwayMoveAction
      */
-    template<class ActualState,Player P,class Action>
-    void forSortedEffect(Position pos,Action & action);
+    template<Player P,class Action>
+    void forSortedEffect(Position pos,Action & action) const ;
 
   };
 
   template<class State>
-  template<class ActualState,Player P,class Action>
-  void NumSimpleEffect<State>::forSortedEffect(Position pos,Action & action){
-    forEachEffectPtype<ActualState,P,PAWN,Action>(pos,action);
-    forEachEffectPtype<ActualState,P,LANCE,Action>(pos,action);
-    forEachEffectPtype<ActualState,P,KNIGHT,Action>(pos,action);
-    forEachEffectPtype<ActualState,P,SILVER,Action>(pos,action);
-    forEachEffectPtype<ActualState,P,GOLD,Action>(pos,action);
-    forEachEffectPtype<ActualState,P,BISHOP,Action>(pos,action);
-    forEachEffectPtype<ActualState,P,ROOK,Action>(pos,action);
-    forEachEffectPtype<ActualState,P,KING,Action>(pos,action);
+  template<Player P,class Action>
+  void NumSimpleEffect<State>::forSortedEffect(Position pos,Action & action) const {
+    forEachEffectPtype<P,PAWN,Action>(pos,action);
+    forEachEffectPtype<P,LANCE,Action>(pos,action);
+    forEachEffectPtype<P,KNIGHT,Action>(pos,action);
+    forEachEffectPtype<P,SILVER,Action>(pos,action);
+    forEachEffectPtype<P,GOLD,Action>(pos,action);
+    forEachEffectPtype<P,BISHOP,Action>(pos,action);
+    forEachEffectPtype<P,ROOK,Action>(pos,action);
+    forEachEffectPtype<P,KING,Action>(pos,action);
   }
 
   template<class State>
