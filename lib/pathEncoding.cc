@@ -19,6 +19,8 @@ PathEncodingTable()
       for (int k=0; k<PTYPE_SIZE; ++k)
       {
 	values[i][j][k] = ((unsigned long long)mtRandom() << 32) + mtRandom();
+	// 手番を表現するため下位1bitをあけておく
+	values[i][j][k] &= (~1);
       }
     }
   }

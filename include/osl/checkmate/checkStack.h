@@ -5,6 +5,7 @@
 
 #include "osl/checkmate/checkMove.h"
 #include "osl/fixedCapacityVector.h"
+#include "osl/pathEncoding.h"
 #include <iosfwd>
 namespace osl
 {
@@ -17,10 +18,12 @@ namespace osl
       CheckMove move;
       const char *name;
       const CheckHashRecord *record;
+      PathEncoding path;
       unsigned int proofLimit, disProofLimit;
       CheckStackEntry(const CheckMove *nextMove,
 		      const char *name, 
 		      const CheckHashRecord *record, 
+		      const PathEncoding&,
 		      unsigned int proofLimit=0, 
 		      unsigned int disProofLimit=0);
       CheckStackEntry() : move(MOVE_INVALID), name(""), record(0),

@@ -50,7 +50,7 @@ static bool isCheckMate(const char *org, const char *similar)
   DualCheckMateSearcher<HashEffectState> checker(limit, isShortTest);
   CheckHashTable& table = checker.getTable(state.getTurn());
   Move checkMove;
-  PathEncoding path;
+  PathEncoding path(state.getTurn());
   const bool win = checker.isWinningStateSlow(limit, hState, path, checkMove);
   CPPUNIT_ASSERT(win);
   const CheckHashRecord *record = table.find(hState.getHash());
@@ -247,7 +247,7 @@ void OracleProverTest::testInvalidDefense()
   HashEffectState hState(state);
   DualCheckMateSearcher<HashEffectState> checker;
   Move checkMove;
-  PathEncoding path;
+  PathEncoding path(BLACK);
   const bool checkmate = checker.isWinningState<BLACK>(10, hState, path, checkMove);
   CPPUNIT_ASSERT_EQUAL(true, checkmate);
   const Move m23KE = newDrop(newPosition(2,3),KNIGHT,BLACK);
@@ -331,7 +331,7 @@ void OracleProverTest::testInvalidDefenseLose()
     "-\n").getInitialState();
   HashEffectState hState(state);
   DualCheckMateSearcher<HashEffectState> checker;
-  PathEncoding path;
+  PathEncoding path(WHITE);
   const Move lastMove = newDrop(newPosition(2,3),KNIGHT,BLACK);
   const bool checkmate = checker.isLosingState<WHITE>(10, hState, path, lastMove);
   CPPUNIT_ASSERT_EQUAL(true, checkmate);
@@ -413,7 +413,7 @@ void OracleProverTest::testDistance()
   DualCheckMateSearcher<HashEffectState> checker;
   Move checkMove = MOVE_INVALID;
   const int distance = 3;
-  const PathEncoding path(distance);
+  const PathEncoding path(BLACK, distance);
   const bool win = checker.isWinningState<BLACK>(10, hState, path, checkMove);
   CPPUNIT_ASSERT_EQUAL(true, win);
   CPPUNIT_ASSERT_EQUAL(newDrop(newPosition(2,2),GOLD,BLACK), checkMove);
@@ -440,7 +440,7 @@ void OracleProverTest::testDistance()
 
   Move checkMateMove2 = MOVE_INVALID;
   const int distanceSimilar = 30;
-  const PathEncoding pathSimilar(distanceSimilar);
+  const PathEncoding pathSimilar(BLACK, distanceSimilar);
   const bool result = prover.proofWin(hStateSimilar, pathSimilar,
 				      oracle, checkMateMove2);
   CPPUNIT_ASSERT_EQUAL(checkMove, checkMateMove2);
@@ -505,7 +505,7 @@ void OracleProverTest::testAdjustMove()
   DualCheckMateSearcher<HashEffectState> checker;
   CheckHashTable& table = checker.getTableBlack();
   Move checkMateMove = MOVE_INVALID;
-  PathEncoding path;
+  PathEncoding path(BLACK);
   const bool win = checker.isWinningState<BLACK>(500, hState, path, checkMateMove);
   CPPUNIT_ASSERT(win);
   CPPUNIT_ASSERT(checkMateMove != MOVE_INVALID);
@@ -572,7 +572,7 @@ void OracleProverTest::testCheck()
   DualCheckMateSearcher<HashEffectState> checker;
   CheckHashTable& table = checker.getTableWhite();
   Move checkMateMove = MOVE_INVALID;
-  const PathEncoding path;
+  const PathEncoding path(hState.getTurn());
   const bool win = checker.isWinningState<WHITE>(500, hState, path, checkMateMove);
   CPPUNIT_ASSERT(win);
   const CheckHashRecord *record = table.find(hState.getHash());
@@ -628,7 +628,7 @@ void OracleProverTest::testPawnCheckMate()
     "-\n").getInitialState();
   HashEffectState hState((NumEffectState(state)));
 
-  const PathEncoding path;
+  const PathEncoding path(WHITE);
   DualCheckMateSearcher<HashEffectState> checker;
   CheckHashTable& table = checker.getTableWhite();
   Move checkMateMove = MOVE_INVALID;
@@ -673,7 +673,7 @@ void OracleProverTest::testPawnCheckMateLose()
     "P-00AL\n"
     "-\n").getInitialState();
   HashEffectState hState(state);
-  const PathEncoding path;
+  const PathEncoding path(WHITE);
   DualCheckMateSearcher<HashEffectState> checker;
   CheckHashTable& table = checker.getTableBlack();
   const Move lastMove = newDrop(newPosition(2,3), PAWN, BLACK);
@@ -720,7 +720,7 @@ void OracleProverTest::testCheckAfterAttack()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState hState((NumEffectState(state)));
-  const PathEncoding path;
+  const PathEncoding path(BLACK);
 
   DualCheckMateSearcher<HashEffectState> checker;
   CheckHashTable& table = checker.getTableWhite();

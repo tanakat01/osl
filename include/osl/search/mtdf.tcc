@@ -86,7 +86,7 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
     int rootCheckMateLimit = rootCheckMateMax - record->checkMateNodes;
     if (rootCheckMateLimit >= 0)
     {
-      PathEncoding path(history.size()); // TODO: path ´ÉÍý
+      PathEncoding path(state.getTurn(), history.size()); // TODO: path ´ÉÍý
       record->checkMateNodes = rootCheckMateMax;
       if(state.hasEffectBy(alt(P),state.template getKingPosition<P>()))
       {

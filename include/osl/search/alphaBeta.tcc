@@ -266,7 +266,7 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
   
   // 相手を詰ますことを考える 
   {
-    PathEncoding path(history.size()); // TODO: path 管理
+    PathEncoding path(state.getTurn(), history.size()); // TODO: path 管理
     Move checkMateMove=MOVE_INVALID;
     recorder.gotoCheckMateSearch(state, checkMateMax);
     const bool win = checkmateSearcher.template isWinningState<P>
@@ -689,7 +689,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
     int rootCheckMateLimit = rootCheckMateMax - record->checkMateNodes;
     if (rootCheckMateLimit >= 0)
     {
-      PathEncoding path(history.size()); // TODO: path 管理
+      PathEncoding path(state.getTurn(), history.size()); // TODO: path 管理
       record->checkMateNodes = rootCheckMateMax;
       if(state.hasEffectBy(alt(P),state.template getKingPosition<P>()))
       {
