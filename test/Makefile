@@ -33,7 +33,7 @@ PROF = -pipe -Wall $(CXXOPTFLAGS) -march=athlon -fomit-frame-pointer -finline-li
 # PROF = -Wall  -O6 -march=athlon -fomit-frame-pointer -freg-struct-return -finline-limit=600 -DNDEBUG
 # PROF = -Wall  -O3 -finline-limit=9600 -DNDEBUG
 endif
-L_FLAGS +=  -L/usr/local/lib
+L_FLAGS +=  -L/usr/local/lib -Wl,-rpath,/usr/local/lib
 endif
 
 ifdef PROFILE
@@ -50,8 +50,7 @@ OBJS = testAll.o generateAllMovesTest.o boardTest.o ptypeTest.o playerTest.o pie
 	mtdfRecorderTest.o simpleHashTableTest.o mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \
 	moveSorterTest.o \
 	captureCheckMoveGenTest.o mtdfCaptureCheckTest.o mtdfCaptureCheckTableTest.o \
-	mtdfCaptureCheckIDTest.o checkmateSearcherTest.o kingEscapeMovesTest.o 
-#	piecePairEvalTest.o
+	mtdfCaptureCheckIDTest.o checkmateSearcherTest.o kingEscapeMovesTest.o piecePairEvalTest.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 

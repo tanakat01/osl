@@ -1,6 +1,7 @@
 # Makefile.mf
 
 CXX      = g++
+GXX	 = g++
 # CXX = icc
 #
 # type make RELEASE=yes to build optimized programs
@@ -34,7 +35,7 @@ PROF = -pipe -Wall  -O6 -march=athlon -fomit-frame-pointer -finline-limit=600 -D
 # PROF = -Wall  -O6 -march=athlon -fomit-frame-pointer -freg-struct-return -finline-limit=600 -DNDEBUG
 # PROF = -Wall  -O3 -finline-limit=9600 -DNDEBUG
 endif
-L_FLAGS +=  -L/usr/local/lib 
+L_FLAGS +=  -L/usr/local/lib -Wl,-rpath,/usr/local/lib
 endif
 
 CXXFLAGS =   -DJOSEKIFILE=\"`pwd`/joseki.dat\" $(PROF) $(INCLUDES)

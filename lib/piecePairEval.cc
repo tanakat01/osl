@@ -47,25 +47,31 @@ void osl::PiecePairEvalTable::writeInTextFile(const char *filename) const
 #endif
 }
 
-void osl::PiecePairEvalTable::loadFromTextFile(const char *filename) const
+bool osl::PiecePairEvalTable::loadFromTextFile(const char *filename) const
 {
   int absMax = 0;
   double average = 0;
   int nonZeroEntries = 0;
-  int overTwentyEntries = 10;
+
   std::cerr << "PiecePairEvalTable loading  " << filename << "\n";
 #ifdef USE_STDIO
   FILE *fp = fopen(filename,"r");
+  if (! fp)
+    return false;
   assert(maxPairIndex % 4 == 0);
   for (unsigned int i=0; i<maxPairIndex; i+=8)
   {
-    fscanf(fp, "%d %d %d %d %d %d %d %d",
-	   &values[i], &values[i+1], &values[i+2], &values[i+3],
-	   &values[i+4], &values[i+5], &values[i+6], &values[i+7]);
+    if (fscanf(fp, "%d %d %d %d %d %d %d %d",
+	       &values[i], &values[i+1], &values[i+2], &values[i+3],
+	       &values[i+4], &values[i+5], &values[i+6], &values[i+7])
+	!= 8)
+      return false;
   }
   fclose(fp);
 #else
   std::ifstream is(filename);
+  if (! is)
+    return false;
   for (unsigned int i=0; i<maxPairIndex; ++i)
   {
     is >> values[i];
@@ -73,7 +79,7 @@ void osl::PiecePairEvalTable::loadFromTextFile(const char *filename) const
   if (! is)
   {
     std::cerr << "PiecePairEvalTable read error\n";
-    abort();
+    return false;
   }
 #endif
 
@@ -82,7 +88,7 @@ void osl::PiecePairEvalTable::loadFromTextFile(const char *filename) const
     if (values[i])
     {
       int sign = (values[i] >= 0) ? 1 : -1;
-      values[i] = sign*std::max(1, static_cast<int>(log(abs(values[i])))); 
+      values[i] = sign*std::max(/*1*/0, static_cast<int>(log(abs(values[i])))); 
     }
     // スケーリングのための統計情報 avarage は必要ないが参考に
     // piecePairStat に移すべき
@@ -94,8 +100,6 @@ void osl::PiecePairEvalTable::loadFromTextFile(const char *filename) const
     if (values[i])
     {
       ++nonZeroEntries;
-      if (values[i]>20)
-	++overTwentyEntries;
     }
   }
 
@@ -103,8 +107,6 @@ void osl::PiecePairEvalTable::loadFromTextFile(const char *filename) const
   std::cerr << "     average " << average << "\n";
   std::cerr << "   non-zeros " << nonZeroEntries 
 	    << " / " << maxPairIndex << " = " << (double)nonZeroEntries/maxPairIndex << "\n";
-  std::cerr << "    over-20s " << overTwentyEntries
-	    << " / " << maxPairIndex << " = " << (double)overTwentyEntries/maxPairIndex << "\n";
   for (unsigned int i=0; i<maxPairIndex; ++i)
   {
     if (values[i] % 2)
@@ -115,6 +117,7 @@ void osl::PiecePairEvalTable::loadFromTextFile(const char *filename) const
 	values[i] -= 1;
     }
   }
+  return true;
 }
 
 /* ------------------------------------------------------------------------- */
