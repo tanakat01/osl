@@ -19,8 +19,8 @@ namespace osl
     struct SafeMove
     {
       template <class State>
-      static bool isSafeMove(const State& state, 
-			     Ptype ptype,Position from,Position to)
+      static bool isMember(const State& state, 
+			   Ptype ptype,Position from,Position to)
       {
 	assert(! isOffBoard(from));
 	assert(getOwner(state.getPieceOnBoard(from)) == P);
@@ -30,7 +30,7 @@ namespace osl
 	 */
 	if (ptype==KING)
 	  return ! state.template hasEffectBy<PlayerTraits<P>::opponent>(to);
-	return ! KingOpenMove<P>::isKingOpenMove(state,ptype,from,to);
+	return ! KingOpenMove<P>::isMember(state,ptype,from,to);
       }
     };
   }

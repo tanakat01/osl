@@ -28,7 +28,7 @@ namespace osl
       }
       bool isNotKingOpenMove(Ptype ptype,Position from,Position to)
       {
-	return !move_classifier::KingOpenMove<P>::isKingOpenMove(state, ptype, from, to);
+	return !move_classifier::KingOpenMove<P>::isMember(state, ptype, from, to);
       }
       void simpleMove(Position from,Position to,Ptype ptype, bool isPromote,Player p){
 	assert(p == P);

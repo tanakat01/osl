@@ -52,7 +52,7 @@ void assertSafe(const SimpleState& state, const MoveVector& moves)
     std::cerr << moves;
   for (size_t i=0; i<moves.size(); ++i)
   {
-    CPPUNIT_ASSERT((move_classifier::SafeMove<BLACK>::isSafeMove
+    CPPUNIT_ASSERT((move_classifier::SafeMove<BLACK>::isMember
 		    (state, getPtype(moves[i]), getFrom(moves[i]),
 		     getTo(moves[i]))));
   }

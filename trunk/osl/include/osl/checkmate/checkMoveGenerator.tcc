@@ -13,6 +13,7 @@
 #include "osl/move_action/safeFilter.h"
 #include "osl/move_action/checkFilter.h"
 #include "osl/move_classifier/check.h"
+#include "osl/move_classifier/moveAdaptor.h"
 #include "osl/moveVector.h"
 #include <cassert>
 #include <iostream>
@@ -25,6 +26,7 @@ void osl::checkmate::
 CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
 				      Move lastMove)
 {
+  using namespace move_classifier;
   check_assert(out.empty());
   typedef typename State::effect_state_t effect_state_t;
   const Position targetKing
@@ -50,8 +52,7 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
 	generateKingEscape(state, lastMove, store);
       for (size_t i=0; i<escape.size(); ++i)
       {
-	if (move_classifier::Check<P>::isCheck
-	    (state, getPtype(escape[i]), getFrom(escape[i]), getTo(escape[i])))
+	if (MoveAdaptor<Check<P> >::isMember(state, escape[i]))
 	  moves.push_back(escape[i]);
       }
 #endif
@@ -78,8 +79,8 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
       // 自殺手はfilter済み
       // 本来はSafeMoveは王手のかかった状況でしか使えないはずだが，
       // たまたま正しく動くはず
-      check_assert((move_classifier::SafeMove<P>::
-		    isSafeMove(state, ptype, from, to)
+      check_assert((SafeMove<P>::
+		    isMember(state, ptype, from, to)
 		    || (std::cerr << moves[i] <<"\n", 0)));
 #ifdef PAWN_CHECKMATE_SENSITIVE
       if (PawnCheckmateMoves::effectiveOnlyIfPawnCheckmate<P>(ptype, from, to))
@@ -193,7 +194,7 @@ CheckMoveGenerator<P>::generateEscape(const State& state, CheckMoveList& out,
     else 
     {  
       if (! move_classifier::SafeMove<PlayerTraits<P>::opponent>
-	  ::isSafeMove(state, ptype, from, to))
+	  ::isMember(state, ptype, from, to))
 	continue;
 #ifdef DELAY_INTERPOSE
       if ((ptype != KING)
