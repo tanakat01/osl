@@ -3,6 +3,7 @@
 
 #include "osl/move.h"
 #include <iosfwd>
+
 namespace osl
 {
   class MoveLogProb{

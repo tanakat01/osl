@@ -4,7 +4,6 @@
 #include "player.h"
 #include "ptype.h"
 #include <iosfwd>
-#include <vector>
 namespace osl{
 /* 圧縮していない moveの表現 */
 /* Pieceとpromotepをそろえる */
@@ -75,6 +74,7 @@ inline bool operator<(Move lhs,Move rhs){
 
 std::ostream& operator<<(std::ostream& os,const Move move);
 #if 0
+#include <vector>
 std::ostream& operator<<(std::ostream& os,const std::vector<Move>& moves);
 #endif
  std::ostream& csaShow(std::ostream& os,const Move move);
