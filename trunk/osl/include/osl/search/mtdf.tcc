@@ -208,7 +208,7 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
 #if 1
   for (MoveLogProbVector::iterator p=allMoves.begin(); p!=allMoves.end(); ++p)
   {
-    p->setLogProbAtMost(1100);	// 初手だけは漏れの無いように
+    p->setLogProbAtMost(1000);	// 初手だけは漏れの無いように
   }
 #endif
   examineMoves<P>("uniqued moves", currentVal, limit, allMoves,
@@ -406,7 +406,7 @@ triageMovesSpeculatively(MtdfMoveSorter<P>& higherMoves, int limit)
     int bestValue = p->first;
     while (p != higherMoves.end())
     {
-      lastF = bestValue + state.pawnValue() + base_t::delta(P);
+      lastF = bestValue + base_t::delta(P)*state.pawnValue() + base_t::delta(P);
 
       MoveLogProb moveToTry = p->second; // copy
       if (higherMoves.size() <= 3)
