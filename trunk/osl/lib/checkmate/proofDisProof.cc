@@ -33,7 +33,7 @@ operator<<(std::ostream& os, const ProofDisProof& pdp)
     os << "LoopDetection";
     break;
   default:
-    os << "(pdp " << getProof(pdp) << ", " << getDisProof(pdp) << ")";
+    os << "pdp-" << getProof(pdp) << "," << getDisProof(pdp);
   }
   return os;
 }

@@ -91,7 +91,7 @@ showTree(const CheckHashRecord *record, std::ostream& os,
   if (! record)
     return;
   ShowAllTree traverser(os, maxDepth, expandFinalState, showTerminalMoves);
-  traverser.show(record);
+  traverser.showOutline(record);
 }
 
 size_t osl::checkmate::

@@ -1,6 +1,7 @@
 #include "osl/checkmate/dualCheckMateSearcher.h"
 
 #include "osl/checkmate/checkTableAnalyzer.h"
+#include "osl/checkmate/showAllTree.h"
 #include "osl/checkmate/simpleCheckHashTable.h"
 #include "osl/checkmate/dominanceTable.h"
 #include "osl/checkmate/checkHashRecord.h"
@@ -10,6 +11,7 @@
 #include "osl/hashEffectState.h"
 #include "osl/perfmon.h"
 
+#include <boost/scoped_ptr.hpp>
 #include <sstream>
 #include <string>
 #include <iostream>
@@ -22,7 +24,7 @@ using record::ICsaRecordStream;
 void usage(const char *prog)
 {
   using namespace std;
-  cerr << "Usage: " << prog << " [-vpEt] [-d logdepth] [-A depth(>0)] [-a depth(>0)] csa-filenames "
+  cerr << "Usage: " << prog << " [-vpEOt] [-o tree-output-filename] [-d logdepth] [-A depth(>0)] [-a depth(>0)] csa-filenames "
        << endl
        << "-v show result\n"
        << "-p show proof tree\n"
@@ -30,6 +32,7 @@ void usage(const char *prog)
        << "-a depth  show tree\n"
        << "-E show filnames that are solved and found to be 'escape'\n"
        << "-t force turn's player to attack even if he is in check\n"
+       << "-O use outline format for dumping tree\n"
        << endl;
   exit(1);
 }
@@ -44,6 +47,9 @@ bool showEscapeFilename = false;
 bool forceAttack = false;
 bool useDominanceRelation = false;
 int numCheckMate=0, numEscape=0, numUnkown=0;
+bool useOutlineFormat = false;
+
+std::ostream *treeOut = 0;
 
 template <class Table>
 void search(const char *filename);
@@ -54,9 +60,12 @@ int main(int argc, char **argv)
   bool error_flag = false;
   extern char *optarg;
   extern int optind;
+
+  treeOut = &std::cout;
+  boost::scoped_ptr<std::ofstream> fs;
     
   char c;
-  while ((c = getopt(argc, argv, "A:a:Dd:El:ptvh")) != EOF)
+  while ((c = getopt(argc, argv, "A:a:Dd:El:Oo:ptvh")) != EOF)
   {
     switch(c)
     {
@@ -72,6 +81,11 @@ int main(int argc, char **argv)
     case 'E':	showEscapeFilename = true;
       break;
     case 'l':	defaultLimit = atoi(optarg);
+      break;
+    case 'O':	useOutlineFormat = true;
+      break;
+    case 'o':	fs.reset(new std::ofstream(optarg));
+      treeOut = &*fs;
       break;
     case 'p':	showProofTree = true;
       break;
@@ -110,6 +124,28 @@ int main(int argc, char **argv)
   }
 }
 
+void dumpTree(checkmate::ShowAllTree& analyzer, const CheckHashRecord *record)
+{
+  if (useOutlineFormat)
+    analyzer.showOutline(record);
+  else
+    analyzer.showDot(record);
+}
+
+void dumpTree(const CheckHashRecord *record)
+{
+  if (showAllTreeDepth)
+  {
+    checkmate::ShowAllTree analyzer(*treeOut, showAllTreeDepth, true);
+    dumpTree(analyzer, record);
+  }
+  if (showTreeDepth)
+  {
+    checkmate::ShowAllTree analyzer(*treeOut, showTreeDepth, false);
+    dumpTree(analyzer, record);
+  }
+}
+
 /**
  * CSA 形式のファイルから stream から1局面(だけを)読む
  */
@@ -145,10 +181,7 @@ void testWinOrLose(const char *curFilename,
       const table_t& table = searcher.getTable(alt(P));
       const CheckHashRecord *record = table.find(state.getHash());
       CheckTableAnalyzer analyzer;
-      if (showAllTreeDepth)
-	analyzer.showTree(record,std::cout,showAllTreeDepth,true);
-      if (showTreeDepth)
-	analyzer.showTree(record,std::cout,showTreeDepth,false);
+      dumpTree(record);
       if (lose)
       {
 	++numCheckMate;
@@ -202,10 +235,7 @@ void testWinOrLose(const char *curFilename,
 	  && (record->proofDisProof != NoCheckMate))
 	std::cerr << record->proofDisProof << "\n";
       // std::cerr << record->bestResultInSolved << "\n";
-      if (showAllTreeDepth)
-	analyzer.showTree(record,std::cout,showAllTreeDepth,true);
-      if (showTreeDepth)
-	analyzer.showTree(record,std::cout,showTreeDepth,false);
+      dumpTree(record);
       if (win)
       {
 	++numCheckMate;

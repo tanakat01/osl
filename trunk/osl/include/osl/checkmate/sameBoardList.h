@@ -337,6 +337,9 @@ namespace osl
 	check_assert(proofUL);
 	check_assert(disProofUL);
 	// TODO: loop がらみのlower limit は不当に高い場合がある?
+	record.proofDisProof
+	  = makeProofDisProof(proofLL, disProofLL);
+#if 0
 	if (isAttack)
 	{
 	  record.proofDisProof
@@ -347,6 +350,7 @@ namespace osl
 	  record.proofDisProof
 	    = makeProofDisProof(proofLL, getDisProof(record.proofDisProof));
 	}
+#endif
       }
     };
   } // namespace checkmate

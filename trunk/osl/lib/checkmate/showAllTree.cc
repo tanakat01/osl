@@ -28,10 +28,23 @@ ShowAllTree::isTerminal(const CheckHashRecord *record)
 }
 
 void osl::checkmate::
-ShowAllTree::show(const CheckHashRecord *record) const
+ShowAllTree::showOutline(const CheckHashRecord *record) const
+{
+  TreeStreamWriter writer(&os);
+  show(writer, record);
+}
+
+void osl::checkmate::
+ShowAllTree::showDot(const CheckHashRecord *record) const
+{
+  DotWriter writer(os);
+  show(writer, record);
+}
+
+void osl::checkmate::
+ShowAllTree::show(TreeWriter& writer, const CheckHashRecord *record) const
 {
   RecordSet visited;
-  TreeStreamWriter writer(&os);
   writer.incDepth();
   if (! record)
   {
@@ -83,7 +96,7 @@ ShowAllTree::show(const CheckHashRecord *record,
     }
     for (CheckMoveMap::const_iterator p=m.begin(); p!=m.end(); ++p)
     {
-      writer.showMoveAndRecord(*p->second, p->second->record);
+      writer.showMoveAndRecord(record, *p->second, p->second->record);
       show(p->second->record, writer, visited);
     }
   }

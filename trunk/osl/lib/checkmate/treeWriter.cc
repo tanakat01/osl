@@ -17,10 +17,120 @@ TreeWriter::~TreeWriter()
 {
 }
 
-const std::string osl::checkmate::
-TreeWriter::header() const
+// DotWriter
+osl::checkmate::
+DotWriter::DotWriter(std::ostream& o, const char *name)
+  : os(o)
 {
-  return std::string(depth, '*'); 
+  os << "digraph " << (name ? name : "OSL_DotWriter") << " {\n";
+}
+
+osl::checkmate::
+DotWriter::~DotWriter()
+{
+  os << "}\n";
+}
+
+const std::string osl::checkmate::
+DotWriter::header() const
+{
+  return "  "; 
+}
+
+namespace osl
+{
+  namespace 
+  {
+    bool primaryFocus(const ProofDisProof& pdp)
+    {
+      const size_t threshold = 300;
+      return (! isFinal(pdp))
+	&& ((getProof(pdp) > threshold) || (getDisProof(pdp) > threshold));
+    }
+  }
+}
+
+void osl::checkmate::
+DotWriter::showRecord(const CheckHashRecord *record)
+{
+  os << header() << 'N' << record << ' ';
+  os << "[label=\"" << record->proofDisProof 
+     << "\\nd=" << record->distance
+     << (record->useMaxInsteadOfSum ? "(max)" : "")
+     << "\"";
+  if (primaryFocus(record->proofDisProof))
+    os << ",fontcolor=red";
+  if (getDepth() % 2)
+    os << ",shape=box";
+  os << "]\n";
+  // TODO: bestMove, twins
+}
+
+void osl::checkmate::
+DotWriter::showMove(const CheckMove& m)
+{
+  // これはどこから呼ばれるんだっけ?
+}
+
+void osl::checkmate::
+DotWriter::showMoveAndRecord(const CheckHashRecord *from,
+			     const CheckMove& move, 
+			     const CheckHashRecord *record)
+{
+  showRecord(record);
+  int weight = 1;
+  if (move.flags.isSet(MoveFlags::Upward))
+    weight = 0;
+  if (from->bestMove && (*from->bestMove == move))
+    weight = 2;
+  if (primaryFocus(record->proofDisProof))
+    weight += 1;
+  const Move m = move.move;
+  os << header() << 'N' << from << " -> " << 'N' << record
+     << " [label=\"";
+  csaShow(os, m);
+  os << "\", weight=" << weight;
+  if (weight > 1)
+    os << ", color=red";
+  os << "]\n";
+}
+
+void osl::checkmate::
+DotWriter::showMoves(const MoveVector& moves)
+{
+  if (moves.size() == 0)
+    return;
+  os << "// T";	// terminal
+  for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+  {
+    os << ' ';
+    csaShow(os, *p);
+  }
+  os << "\n";
+}
+
+void osl::checkmate::
+DotWriter::writeln(const char *msg)
+{
+  os << "// " << msg << "\n";
+}
+
+// OutlineWriter
+
+osl::checkmate::
+OutlineWriter::OutlineWriter()
+{
+}
+
+osl::checkmate::
+OutlineWriter::~OutlineWriter()
+{
+}
+
+const std::string osl::checkmate::
+OutlineWriter::header() const
+{
+  return std::string(getDepth(), '*'); 
 }
 
 // TreeStreamWriter
@@ -46,7 +156,9 @@ TreeStreamWriter::showRecord(const CheckHashRecord *record)
     (*os) << "(" << record->bestMove->record << ")";
   }
   (*os) << "\n";
+#if 0
   (*os) << "bestResultInSolved " << record->bestResultInSolved << "\n";
+#endif
   if (! record->twins.empty())
   {
     for (TwinList::const_iterator p=record->twins.begin();
@@ -84,7 +196,8 @@ TreeStreamWriter::showMove(const CheckMove& m)
 }
 
 void osl::checkmate::
-TreeStreamWriter::showMoveAndRecord(const CheckMove& move, 
+TreeStreamWriter::showMoveAndRecord(const CheckHashRecord *from,
+				    const CheckMove& move, 
 				    const CheckHashRecord *record)
 {
   const Move m = move.move;
@@ -116,7 +229,9 @@ TreeStreamWriter::showMoveAndRecord(const CheckMove& move,
     (*os) << "(" << record->bestMove->record << ")";
   }
   (*os) << "\n";
+#if 0
   (*os) << "bestResultInSolved " << record->bestResultInSolved << "\n";
+#endif
   if (! record->twins.empty())
   {
     for (TwinList::const_iterator p=record->twins.begin();
