@@ -26,7 +26,7 @@ namespace osl
       Move oracle() 
       {
 	assert(guide);
-	return (guide->bestMove ? guide->bestMove->move : MOVE_INVALID);
+	return (guide->hasBestMove() ? guide->bestMove->move : MOVE_INVALID);
       }
       inline ProofOracleDefense expandOracle();
       bool isValid() const { return guide && (! guide->finalByDominance); }

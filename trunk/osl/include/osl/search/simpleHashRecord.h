@@ -65,14 +65,6 @@ namespace osl
 	val = upperBound;
 	return true;
       }
-#if 0
-      void setBestMove(int limit, const MoveLogProb& bestMove)
-      {
-	if ((limit >= upperLimit)
-	    || (limit >= lowerLimit))
-	  this->bestMove= bestMove;
-      }
-#endif
       /**
        * lowerBound ¤ÎÀßÄê
        * 
@@ -87,7 +79,9 @@ namespace osl
 	assert((value % 2) == 0);
 	if (limit < lowerLimit)
 	  return;
-	this->bestMove= bestMove;
+	if ((! this->bestMove.validMove())
+	    || betterThan(P, value, lowerBound))
+	  this->bestMove= bestMove;
 	lowerLimit = limit;
 	lowerBound = value;
       }
@@ -99,7 +93,7 @@ namespace osl
 	if (limit < upperLimit)
 	  return;
 	if ((! this->bestMove.validMove())
-	    || betterThan(P, value, upperBound))
+	    || betterThan(P, upperBound , value))
 	  this->bestMove= bestMove;
 	upperLimit = limit;
 	upperBound = value;

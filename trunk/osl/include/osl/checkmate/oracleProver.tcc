@@ -29,7 +29,7 @@ namespace osl
       attack(record, oracle);
       if (record && isCheckmateSuccess(record->proofDisProof))
       {
-	if (record->bestMove)
+	if (record->hasBestMove())
 	{
 	  bestMove = record->bestMove->move;
 	  assert(bestMove);
@@ -114,8 +114,8 @@ namespace osl
 
       if (record->moves.empty())
       {
-	record->moves.push_back(CheckMove(checkMove));
-	record->bestMove = &record->moves.back();
+	record->moves.push_front(CheckMove(checkMove));
+	record->bestMove = record->moves.begin();
       }
       else
       {
@@ -124,23 +124,29 @@ namespace osl
 	{
 	  if (p->move == checkMove)
 	  {
-	    record->bestMove = &*p;
+	    record->bestMove = p;
 	    break;
 	  }
 	}
-	for (CheckMoveList::iterator p=record->noPromoteMoves.begin(); 
-	     p!=record->noPromoteMoves.end(); ++p)
+	if (! record->hasBestMove())
 	{
-	  if (p->move == checkMove)
+	  for (CheckMoveList::iterator p=record->noPromoteMoves.begin(); 
+	       p!=record->noPromoteMoves.end(); ++p)
 	  {
-	    record->moves.push_back(CheckMove(checkMove));
-	    record->bestMove = &record->moves.back();
-	    record->noPromoteMoves.erase(p);
-	    break;
+	    if (p->move == checkMove)
+	    {
+	      record->moves.splice(record->moves.begin(),
+				   record->noPromoteMoves, p);
+	      record->bestMove = p;
+	      break;
+	    }
 	  }
 	}
-	record = 0;		// 合法な王手でなかった場合
-	return;
+	if (! record->hasBestMove())
+	{
+	  record = 0;		// 合法な王手でなかった場合
+	  return;
+	}
       }
       ProofOracleDefense newOracle = oracle.expandOracle();
       OracleProverDefense<P,State> 
@@ -158,7 +164,7 @@ namespace osl
       }
 
       record->moves.clear();	// CheckmateSearcher で改めて手生成をする
-      record->bestMove = 0;
+      record->bestMove = record->moves.end();
       record = 0;
       return;
     }

@@ -2,6 +2,7 @@
 #define _CHECKMATE_SEARHCER_H
 #include "osl/checkmate/proofDisProof.h"
 #include "osl/checkmate/checkHashTable.h"
+#include "osl/checkmate/checkMoveList.h"
 #include "osl/ptype.h"
 #include "osl/move.h"
 #include <cstddef>
@@ -136,7 +137,7 @@ namespace osl
 				unsigned int& currentSecondBestProofNumber,
 				unsigned int& currentDisProofNumber,
 				unsigned int& currentBestDisProofNumber,
-				CheckMove *& bestChild);
+				CheckMoveList::iterator& bestChild);
       /**
        * 防御側の moves を一通り眺め，各種(dis)proof number を集計し，最善の手を bestChild に保存する
        * @param confluence 手数の短い合流(この経路で読むべきでない場合)があったときにポインタを保存
@@ -146,7 +147,7 @@ namespace osl
 				 unsigned int& currentSecondBestDisProofNumber,
 				 unsigned int& currentProofNumber,
 				 unsigned int& currentBestProofNumber,
-				 CheckMove *& bestChild);
+				 CheckMoveList::iterator& bestChild);
 
     public:
       /** @return move 後の玉のまわりの利きのないマス(の予想) */

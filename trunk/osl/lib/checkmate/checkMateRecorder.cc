@@ -9,7 +9,7 @@
 #include <fstream>
 
 /** この値は必要に応じて編集する */
-unsigned int osl::checkmate::CheckMateRecorder::DepthTracer::maxLogDepth=1;
+unsigned int osl::checkmate::CheckMateRecorder::DepthTracer::maxLogDepth=8;
 /** depth の初期値は 0 に固定 */
 unsigned int osl::checkmate::CheckMateRecorder::DepthTracer::depth=0;
 osl::checkmate::CheckMove *osl::checkmate::CheckMateRecorder::nextMove;
@@ -41,7 +41,7 @@ void osl::checkmate::CheckMateRecorder::dumpRecord(const SimpleState& state,
   if (record)
   {
     stream() << record->proofDisProof << "\n"
-	     << "bestMove " << record->bestMove << "\n"
+	     << "bestMove " << &*(record->bestMove) << "\n"
 	     << "moves.size()=" << record->moves.size() << "\n";
     for (CheckMoveList::const_iterator p=record->moves.begin();
 	 p!=record->moves.end(); ++p)
@@ -96,7 +96,14 @@ void osl::checkmate::CheckMateRecorder::enter(int depth, const char *name,
   stream() << " p " << proofLimit << " d " << disProofLimit;
   if (record)
   {
-    stream() << " " << record->proofDisProof;
+    stream() << " " << record->proofDisProof
+	     << " m " << record->moves.size();
+    if (! record->interposeMoves.empty())
+      stream() << " i " << record->interposeMoves.size();
+    if (! record->noPromoteMoves.empty())
+      stream() << " np " << record->noPromoteMoves.size();
+    if (! record->upwardMoves.empty())
+      stream() << " up " << record->upwardMoves.size();
     if (record->isConfluence)
       stream() << " (c)";
     if (record->useMaxInsteadOfSum)

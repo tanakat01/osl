@@ -12,7 +12,6 @@
 #include "osl/moveVector.h"
 #include "osl/applyMove.h"
 #include <algorithm>
-
 /** root で未展開のままだったら打切る閾値 */
 #define ROOT_NOEXPAND_TOL 100u
 /** root 打切る証明数の閾値 */
@@ -40,12 +39,12 @@
  * 但し現在(6/17)の実装は，論文通りの実装ではなく，
  * また対処しようとしている問題が異なる
  */
-#define ENABLE_CONFLUENCE_HACK
+// #define ENABLE_CONFLUENCE_HACK
 
 /**
  * サイクル対策 (Kishimoto2003)
  */
-// #define CHECK_DELAY_UPWARDS
+#define CHECK_DELAY_UPWARDS
 
 namespace osl
 {
@@ -255,13 +254,13 @@ namespace osl
 			 unsigned int& childSecondBestProofNumber,
 			 unsigned int& currentDisProofNumber,
 			 unsigned int& childBestDisProofNumber,
-			 CheckMove *& bestChild)
+			 CheckMoveList::iterator& bestChild)
     {
       childBestProofNumber=BigProofNumber;
       childSecondBestProofNumber=BigProofNumber;
       currentDisProofNumber=0;
       childBestDisProofNumber=BigProofNumber;
-      bestChild = 0;
+      bestChild = record->moves.end();
       for (CheckMoveList::iterator p=record->moves.begin(); 
 	   p!=record->moves.end(); ++p)
       {
@@ -269,8 +268,10 @@ namespace osl
 	unsigned int childProof, childDisProof;
 	if (p->record)		// move を指した後のrecord
 	{
+#if 0
 	  if (p->record->isVisited)
 	    record->markLoop(p->record);
+#endif
 	  const ProofDisProof& childProofDisProof = p->record->proofDisProof;
 	  childProof=getProof(childProofDisProof);
 	  childDisProof=getDisProof(childProofDisProof);
@@ -279,7 +280,7 @@ namespace osl
 	    if (! isPawnDropFoul(childProofDisProof, move))
 	    {
 	      // 合流があって別のルートで詰と分かった場合
-	      bestChild = &*p;
+	      bestChild = p;
 	      return;
 	    }
 	    else
@@ -297,12 +298,14 @@ namespace osl
 	      continue;
 	    }
 	  }
+#ifdef ENABLE_CONFLUENCE_HACK
 	  if (antiLoopHack 
 	      /* && (p->record->parent != record) */
 	      && (getDisProof(record->proofDisProof) <= childDisProof))
 	  {
 	    record->useMaxInsteadOfSum = true;
 	  }
+#endif
 	}
 	else
 	{
@@ -319,7 +322,7 @@ namespace osl
 	      || ((childProof == childBestProofNumber)
 		  && (childDisProof < childBestDisProofNumber)))
 	  {
-	    bestChild=&*p;
+	    bestChild=p;
 	    childSecondBestProofNumber=childBestProofNumber;
 	    childBestProofNumber=childProof;
 	    childBestDisProofNumber=childDisProof;
@@ -329,11 +332,9 @@ namespace osl
 	    childSecondBestProofNumber=childProof;
 	  }
 	}
-#ifdef ENABLE_CONFLUENCE_HACK
 	if (record->useMaxInsteadOfSum)
 	  currentDisProofNumber = std::max(childDisProof, currentDisProofNumber);
 	else
-#endif
 	  currentDisProofNumber+=childDisProof;
       }
     }
@@ -443,20 +444,17 @@ namespace osl
        * ただし，これは実はGHIの問題がある(長井論文を参照のこと)
        */
       record->proofDisProof = NoCheckMate;
-      /**
-       * childの値の updateは滅多に起きないと考えられるので
-       * 以下は priority queueにした方が良い
-       */
       for (;;)
       {
 	unsigned int childBestProofNumber, childSecondBestProofNumber;
 	unsigned int currentDisProofNumber, childBestDisProofNumber;
-	CheckMove *& bestMove = record->bestMove;	// short alias
+	CheckMoveList::iterator& bestMove = record->bestMove;	// short alias
 	selectBestAttackMove(record, childBestProofNumber,
 			     childSecondBestProofNumber,
 			     currentDisProofNumber, childBestDisProofNumber,
 			     bestMove);
-	if (bestMove && bestMove->record
+	if ((bestMove != record->moves.end())
+	    && bestMove->record
 	    && getProof(bestMove->record->proofDisProof)==0)
 	{
 	  record->propagateCheckMate();
@@ -467,20 +465,21 @@ namespace osl
 	if ((childBestProofNumber == PAWN_CHECK_MATE_PROOF)
 	    && (! record->noPromoteMoves.empty()))
 	{
-	  std::copy(record->noPromoteMoves.begin(), record->noPromoteMoves.end(),
-		    std::back_inserter(record->moves));
-	  record->noPromoteMoves.clear();
+	  record->moves.splice(record->moves.begin(), record->noPromoteMoves);
 	  selectBestAttackMove(record, childBestProofNumber,
 			       childSecondBestProofNumber,
 			       currentDisProofNumber, childBestDisProofNumber,
 			       bestMove);
 	}
 #ifdef CHECK_DELAY_UPWARDS
-	if (! bestMove && (! record->upwardMoves.empty()))
+	if ((bestMove == record->moves.end())
+	    && (! record->upwardMoves.empty()))
 	{
-	  record->distance = record->upwardMoves.front().record->distance;
-	  record->moves.swap(record->upwardMoves);
-	  record->upwardMoves.clear(); // XXX: ここの要素へのポインタ...
+	  for (CheckMoveList::iterator p=record->upwardMoves.begin();
+	       p!=record->upwardMoves.end(); ++p)
+	    if (record->distance > p->record->distance)
+	      record->distance = p->record->distance;
+	  record->moves.splice(record->moves.begin(), record->upwardMoves);
 	  record->useMaxInsteadOfSum = true;
 	  selectBestAttackMove(record, childBestProofNumber,
 			       childSecondBestProofNumber,
@@ -509,13 +508,13 @@ namespace osl
 	  return;
 	}
 
-	assert(((bestMove 
+	assert(((record->hasBestMove()
 		 && ((! bestMove->record)
 		     || (! isFinal(bestMove->record->proofDisProof))))
 		|| (CheckMateRecorder::dumpRecord
 		    (*state, record, proofLimit, disProofLimit, 
 		     childBestProofNumber, currentDisProofNumber),0)));
-	CheckMateRecorder::setNextMove(bestMove);
+	CheckMateRecorder::setNextMove(&*bestMove);
 	const unsigned int nextProofLimit
 	  = ((proofLimit <= childSecondBestProofNumber)
 	     ? proofLimit
@@ -539,29 +538,6 @@ namespace osl
 	  CheckMateRecorder::setLeaveReason("checkmate found after move");
 	  return; // 詰み
 	}
-#ifdef CHECK_DELAY_UPWARDS
-	if ((bestMove->record->distance < distance)
-	    && (! (record->upwardMoves.empty() 
-		   && record->useMaxInsteadOfSum)) // record->upwardMoves.capacity() /*
-	  )
-	{
-	  const CheckMove curMove = *bestMove;
-	  record->upwardMoves.push_back(curMove);
-	  CheckMoveList::iterator p 
-	    = std::remove(record->moves.begin(), record->moves.end(),
-			  curMove);
-	  record->moves.erase(p, record->moves.end());
-	  continue;
-	}
-#endif
-	if (record->useMaxInsteadOfSum)
-	  continue;
-	if ((! record->noPromoteMoves.empty())
-	    || (! record->upwardMoves.empty()))
-	  continue;
-	// bestMove の変化だけを考えた時の
-	// 現在のノードの (dis)proof number の見積
-	// useMaxInsteadOfSum と noPromoteMoves には対応していない
 	if (getProof(bestMove->record->proofDisProof) == 0)
 	{
 	  // 打歩詰め
@@ -580,31 +556,24 @@ namespace osl
 	    return;
 	  }
 	}
-	else
-	{
-	  unsigned int childProof = getProof(bestMove->record->proofDisProof);
-	  unsigned int childDisProof = getDisProof(bestMove->record->proofDisProof);
-	  if (! isFinal(bestMove->record->proofDisProof))
-	    bestMove->addCost(childProof, childDisProof);
-	  const unsigned int newProofNumber 
-	    = std::min(childProof, childSecondBestProofNumber);
-	  const unsigned int newDisProofNumber
-	    = std::min(currentDisProofNumber - childBestDisProofNumber
-		       + childDisProof, DISPROOF_LIMIT);
-	  if (((newProofNumber >= proofLimit)
-	       || (newDisProofNumber >= disProofLimit))
-#ifdef PAWN_CHECKMATE_SENSITIVE
-	      && (newDisProofNumber!=0) // 打歩詰かどうかの判定は全ての手を見ないと分からない
-#else
-	      || (newDisProofNumber==0)
-#endif
-	    )
-	  {
-	    record->propagateProofDisProof(newProofNumber, newDisProofNumber);
-	    CheckMateRecorder::setLeaveReason("limit over or no checkmate after move");
-	    return;
-	  }
+#if 0
+	// uchihudumi taisaku
+	if (getDisProof(bestMove->record->proofDisProof) == 0)
+	{			// 不詰
+	  record->solvedMoves.splice(record->solvedMoves.begin(), 
+				     record->moves, bestMove);
+	  continue;
 	}
+#endif
+#ifdef CHECK_DELAY_UPWARDS
+	if ((bestMove->record->distance < distance)
+	    && (! (record->upwardMoves.empty() 
+		   && record->useMaxInsteadOfSum)))
+	{
+	  record->upwardMoves.splice(record->upwardMoves.begin(), 
+				     record->moves, bestMove);
+	}
+#endif
       }
     }
 
@@ -615,30 +584,34 @@ namespace osl
 			  unsigned int& childSecondBestDisProofNumber,
 			  unsigned int& currentProofNumber,
 			  unsigned int& childBestProofNumber,
-			  CheckMove *& bestChild)
+			  CheckMoveList::iterator& bestChild)
     {
       childBestDisProofNumber=BigProofNumber;
       childSecondBestDisProofNumber=BigProofNumber;
       currentProofNumber=0;
       childBestProofNumber=BigProofNumber;
-      bestChild = 0;
+      bestChild = record->moves.end();
       for (CheckMoveList::iterator p=record->moves.begin(); 
 	   p!=record->moves.end(); ++p)
       {
 	unsigned int childProof, childDisProof;
 	if (p->record)
 	{
+#if 0
 	  if (p->record->isVisited)
 	    record->markLoop(p->record);
+#endif
 	  const ProofDisProof& childProofDisProof = p->record->proofDisProof;
 	  childProof=getProof(childProofDisProof);
 	  childDisProof=getDisProof(childProofDisProof);
+#ifdef ENABLE_CONFLUENCE_HACK
 	  if (antiLoopHack 
 	      /* && (p->record->parent != record) */
 	      && (getProof(record->proofDisProof) <= childProof))
 	  {
 	    record->useMaxInsteadOfSum = true;
 	  }
+#endif
 	}
 	else
 	{
@@ -648,7 +621,7 @@ namespace osl
 	if (childDisProof==0)
 	{
 	  // 合流があるとここで不詰が分かる場合がある
-	  bestChild=&*p;
+	  bestChild=p;
 	  return;
 	}
 	if (childProof != 0)
@@ -658,7 +631,7 @@ namespace osl
 	    || ((childDisProof == childBestDisProofNumber)
 		&& (childProof < childBestProofNumber)))
 	{
-	  bestChild=&*p;
+	  bestChild=p;
 
 	  childSecondBestDisProofNumber=childBestDisProofNumber;
 	  childBestDisProofNumber=childDisProof;
@@ -668,11 +641,9 @@ namespace osl
 	{
 	  childSecondBestDisProofNumber=childDisProof;
 	}
-#ifdef ENABLE_CONFLUENCE_HACK
 	if (record->useMaxInsteadOfSum)
 	  currentProofNumber = std::max(currentProofNumber, childProof);
 	else
-#endif
 	  currentProofNumber += childProof;
       }
     }
@@ -805,53 +776,62 @@ namespace osl
       for (;;){
 	unsigned int childBestDisProofNumber, childSecondBestDisProofNumber;
 	unsigned int currentProofNumber, childBestProofNumber;
-	CheckMove *& bestMove = record->bestMove; // short alias
+	CheckMoveList::iterator& bestMove = record->bestMove; // short alias
 	selectBestDefenseMove(record,
 			      childBestDisProofNumber,
 			      childSecondBestDisProofNumber,
 			      currentProofNumber, childBestProofNumber,
 			      bestMove);
-	if (bestMove && bestMove->record 
-	    && getDisProof(bestMove->record->proofDisProof)==0)
+	if (bestMove != record->moves.end())
 	{
-	  record->propagateNoCheckMate();
-	  CheckMateRecorder::setLeaveReason("no checkmate found");
-	  return; // 詰みなし
+	  if (bestMove->record 
+	      && getDisProof(bestMove->record->proofDisProof)==0)
+	  {
+	    record->propagateNoCheckMate();
+	    CheckMateRecorder::setLeaveReason("no checkmate found");
+	    return; // 詰みなし
+	  }
 	}
-	if ((! bestMove) && (! record->interposeMoves.empty()))
+	else			// bestMove == record->moves.end()
 	{
-	  // TODO: ここでシミュレーションする
-	  const CheckMove nextTry = record->interposeMoves.back();
-	  record->moves.push_back(nextTry);
-	  record->interposeMoves.pop_back();
-	  bestMove = &record->moves.back();
-	  if (bestMove->record)
+	  if (! record->interposeMoves.empty())
 	  {
-	    childBestDisProofNumber = getDisProof(bestMove->record->proofDisProof);
-	    childBestProofNumber = getDisProof(bestMove->record->proofDisProof);
+	    // TODO: ここでシミュレーションする
+	    bestMove = record->interposeMoves.begin();
+	    record->moves.splice(record->moves.begin(), 
+				 record->interposeMoves, bestMove);
+	    if (bestMove->record)
+	    {
+	      childBestDisProofNumber = getDisProof(bestMove->record->proofDisProof);
+	      childBestProofNumber = getDisProof(bestMove->record->proofDisProof);
+	    }
+	    else
+	    {
+	      childBestDisProofNumber = 1;
+	      childBestProofNumber = 1;
+	    }
+	    childSecondBestDisProofNumber = BigProofNumber;
+	    currentProofNumber = 1;
 	  }
-	  else
-	  {
-	    childBestDisProofNumber = 1;
-	    childBestProofNumber = 1;
-	  }
-	  childSecondBestDisProofNumber = BigProofNumber;
-	  currentProofNumber = 1;
-	}
 #ifdef CHECK_DELAY_UPWARDS
-	else if ((! bestMove) && (! record->upwardMoves.empty()))
-	{
-	  record->distance = record->upwardMoves.front().record->distance;
-	  record->moves.swap(record->upwardMoves);
-	  record->upwardMoves.clear(); // XXX: ここの要素へのポインタ...
-	  record->useMaxInsteadOfSum = true;
-	  selectBestDefenseMove(record,
-			      childBestDisProofNumber,
-			      childSecondBestDisProofNumber,
-			      currentProofNumber, childBestProofNumber,
-			      bestMove);
-	}
+	  else if (! record->upwardMoves.empty())
+	  {
+	    for (CheckMoveList::const_iterator p=record->upwardMoves.begin(); 
+		 p!=record->upwardMoves.end(); ++p)
+	    {
+	      if (record->distance > p->record->distance)
+		record->distance = p->record->distance;
+	    }
+	    record->moves.splice(record->moves.begin(), record->upwardMoves);
+	    record->useMaxInsteadOfSum = true;
+	    selectBestDefenseMove(record,
+				  childBestDisProofNumber,
+				  childSecondBestDisProofNumber,
+				  currentProofNumber, childBestProofNumber,
+				  bestMove);
+	  }
 #endif      
+	}
 	if (childBestDisProofNumber>=disProofLimit 
 	    || currentProofNumber>=proofLimit
 	    || currentProofNumber==0
@@ -865,17 +845,35 @@ namespace osl
 		 || (CheckMateRecorder::dumpRecord
 		     (*state, record, proofLimit, disProofLimit,
 		      currentProofNumber, childBestDisProofNumber),0));
+	  if (childBestDisProofNumber == NO_ESCAPE_DISPROOF)
+	  {
+	    for (CheckMoveList::iterator p=record->solvedMoves.begin();
+		 p!=record->solvedMoves.end(); ++p)
+	    {
+	      childBestDisProofNumber = 
+		std::min(childBestDisProofNumber,
+			 getDisProof(p->record->proofDisProof));
+	      if (childBestDisProofNumber == CHECK_MATE_DISPROOF)
+	      {
+		bestMove = p;
+		record->propagateCheckMate();
+		return;
+	      }
+	    }
+	    record->propagateCheckMate(NoEscape);
+	    return;
+	  }
 	  record->propagateProofDisProof(std::min(currentProofNumber,PROOF_LIMIT),
 					 childBestDisProofNumber);
 	  CheckMateRecorder::setLeaveReason("limit over");
 	  return;
 	}
 
-	assert((bestMove || 
-		(CheckMateRecorder::dumpRecord
-		 (*state, record, proofLimit, disProofLimit, 
-		  currentProofNumber, childBestDisProofNumber),0)));
-	CheckMateRecorder::setNextMove(bestMove);
+	assert(((bestMove != record->moves.end())
+		|| (CheckMateRecorder::dumpRecord
+		    (*state, record, proofLimit, disProofLimit, 
+		     currentProofNumber, childBestDisProofNumber),0)));
+	CheckMateRecorder::setNextMove(&*bestMove);
 	const unsigned int nextProofLimit
 	  = proofLimit-currentProofNumber+childBestProofNumber;
 	const unsigned int nextDisProofLimit
@@ -896,52 +894,25 @@ namespace osl
 	if (getDisProof(bestMove->record->proofDisProof)==0)
 	{
 	  record->propagateNoCheckMate(bestMove->record->proofDisProof);
-	  record->bestMove = bestMove;
 	  CheckMateRecorder::setLeaveReason("no checkmate after move");
 	  return; // 不詰み or 
 	}
-
+	if (getProof(bestMove->record->proofDisProof) == 0)
+	{
+	  record->solvedMoves.splice(record->solvedMoves.begin(), 
+				     record->moves, bestMove);
+	  continue;
+	}
 #ifdef CHECK_DELAY_UPWARDS
 	if ((bestMove->record->distance < distance)
 	    && (! (record->upwardMoves.empty() 
 		   && record->useMaxInsteadOfSum)))
 	{
-	  const CheckMove curMove = *bestMove;
-	  record->upwardMoves.push_back(curMove);
-	  CheckMoveList::iterator p 
-	    = std::remove(record->moves.begin(), record->moves.end(),
-			  curMove);
-	  record->moves.erase(p, record->moves.end());
+	  record->upwardMoves.splice(record->upwardMoves.begin(), 
+				     record->moves, bestMove);
 	  continue;
 	}
 #endif
-	if ((getProof(bestMove->record->proofDisProof)==0)
-	    && ((! record->interposeMoves.empty())
-		|| (! record->upwardMoves.empty())))
-	  continue;
-	if (record->useMaxInsteadOfSum)
-	  continue;
-	// bestMove の変化だけを考えた時の
-	// 現在のノードの (dis)proof number の見積
-	// useMaxInsteadOfSum や interposeMoves は考慮に入れていない
-	unsigned int childProof = getProof(bestMove->record->proofDisProof);
-	unsigned int childDisProof = getDisProof(bestMove->record->proofDisProof);
-	if (! isFinal(bestMove->record->proofDisProof))
-	  bestMove->addCost(childProof, childDisProof);
-
-	const unsigned int newProofNumber 
-	  = std::min(currentProofNumber - childBestProofNumber 
-		     + childProof, PROOF_LIMIT);
-	const unsigned int newDisProofNumber
-	  = std::min(childDisProof, childSecondBestDisProofNumber);
-	if ((newProofNumber >= proofLimit)
-	    || (newDisProofNumber >= disProofLimit)
-	    || (newProofNumber==0))
-	{
-	  record->propagateProofDisProof(newProofNumber, newDisProofNumber);
-	  CheckMateRecorder::setLeaveReason("limit over after move");
-	  return;
-	}
       }
     }
 
@@ -957,10 +928,10 @@ namespace osl
       CheckHashRecord *record = table.find(state->getHash());
       if (record && isFinal(record->proofDisProof))
       {
-	if (record->bestMove)
+	if (record->bestMove != record->moves.end())
 	  bestMove = record->bestMove->move;
 	assert((getProof(record->proofDisProof) != 0) || 
-	       (record->bestMove && bestMove && isValid(bestMove)));
+	       (record->hasBestMove() && isValid(bestMove)));
 	return record->proofDisProof;
       }
       if (totalNodeCount>totalNodeLimit)
@@ -1000,14 +971,14 @@ namespace osl
 	  )
 	{
 	  assert(record);
-	  if (record->bestMove)
+	  if (record->hasBestMove())
 	  {
 	    bestMove = record->bestMove->move;
-	    assert(bestMove);
+	    assert(bestMove || (disProofNumber == 0));
 	    assert(isValid(bestMove));
 	  }
 	  assert((proofNumber != 0) || 
-		 (record->bestMove && bestMove && isValid(bestMove)));
+		 (record->hasBestMove() && isValid(bestMove)));
 	  clearNodeCount();
 #ifdef CHECKMATE_DEBUG
 	  table.confirmNoVisitedRecords();
