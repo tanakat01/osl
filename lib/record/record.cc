@@ -33,7 +33,7 @@ namespace record
     playerNames[0]=playerNames[1]="";
     nrs.clear();
     nrs.push_back(NodeRecord());
-    initialState.init();
+    initialState.init(HIRATE);
   }
 
   void Record::load(IRecordStream& irs){

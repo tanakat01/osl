@@ -7,9 +7,9 @@
 namespace osl
 {
   /**
-   * 2$B$D$N(BhashKey($B$?$H$($P(BHashKey32$B$H(BHashKey64)$B$rJ];}$7$F!$(B
-   * $B>o$KF1$87k2L(B($BJRJ}$G0lCW$7$FJRJ}$G0lCW$7$J$$$3$H$,$J$$(B)$B$G$"$k$3$H$r(B
-   * assert$B$G3NG'$7$J$,$iF0$/(BHashKey
+   * 2¤Ä¤ÎhashKey(¤¿¤È¤¨¤ÐHashKey32¤ÈHashKey64)¤òÊÝ»ý¤·¤Æ¡¤
+   * ¾ï¤ËÆ±¤¸·ë²Ì(ÊÒÊý¤Ç°ìÃ×¤·¤ÆÊÒÊý¤Ç°ìÃ×¤·¤Ê¤¤¤³¤È¤¬¤Ê¤¤)¤Ç¤¢¤ë¤³¤È¤ò
+   * assert¤Ç³ÎÇ§¤·¤Ê¤¬¤éÆ°¤¯HashKey
    */
   template<typename hash1_t,typename hash2_t>
   class HashKeyMix{
@@ -66,14 +66,12 @@ namespace osl
     }
     size_t size() const
     {
-      return hash1.size()+hash2.size();
+      return std::max(hash1.size(),hash2.size());
     }
     size_t value(unsigned int i) const 
     {
       assert(i<size());
-      if(i>=(unsigned int)hash1.size())
-	return hash2.value(i-hash1.size());
-      return hash1.value(i);
+      return (hash1.size() > hash2.size()) ? hash1.value(i) : hash2.value(i);
     }
     void setRandom(){
       hash1.setRandom();
@@ -85,7 +83,7 @@ namespace osl
       return ret;
     }
     /**
-     * $B$3$3$N=g=x$O(Bset$BEy$KF~$l$k$?$a$@$1$K;H$&$N$G!$40A4$K0lCW$9$kI,MW$O$J$$(B
+     * ¤³¤³¤Î½ç½ø¤ÏsetÅù¤ËÆþ¤ì¤ë¤¿¤á¤À¤±¤Ë»È¤¦¤Î¤Ç¡¤´°Á´¤Ë°ìÃ×¤¹¤ëÉ¬Í×¤Ï¤Ê¤¤
      */
     friend bool operator<(HashKeyMix const& l, HashKeyMix const& r){
       bool ret=(l.getHash1()<r.getHash1());
