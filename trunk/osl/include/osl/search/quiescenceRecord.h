@@ -7,6 +7,7 @@
 #include "osl/move.h"
 #include "osl/container/moveVector.h"
 #include "osl/stl/vector.h"
+#include <iosfwd>
 namespace osl
 {
   namespace search
@@ -59,6 +60,7 @@ namespace osl
     {
     public:
       enum StaticValueType { UNKOWN, UPPER_BOUND, EXACT };
+      static const char *toString(StaticValueType);
     private:
       int upper_bound, lower_bound;
       vector<Move> move_cache;
@@ -124,10 +126,11 @@ namespace osl
 			  new_moves.begin(), new_moves.end());
       }
 
-      int staticValue() const { return static_value; }
       StaticValueType staticValueType() const { 
 	return static_cast<StaticValueType>(static_value_type); 
       }
+      bool hasStaticValue() const { return staticValueType() != UNKOWN; }
+      int staticValue() const { assert(hasStaticValue()); return static_value; }
       int upperDepth() const { return upper_depth; }
       int lowerDepth() const { return lower_depth; }
       int upperBound() const { return upper_bound; }
@@ -136,7 +139,7 @@ namespace osl
       const vector<Move>& moves() const { return move_cache; }
       QuiescenceFlags cacheFlags() const { return flags; }
 
-      void dump() const;
+      void dump(std::ostream&) const;
     };
     
   } // namespace search
