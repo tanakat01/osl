@@ -60,7 +60,6 @@ namespace osl
       inline static
       void setMoreProvable(unsigned int& proofLL, unsigned int& disproofUL,
 			   const CheckHashRecord *& final_by_dominance, 
-			   CheckHashRecord *& proofSimulation,
 			   CheckHashRecord *& disproofSimulation,
 			   CheckHashRecord& record);
       inline static
@@ -71,10 +70,12 @@ namespace osl
     public:
       template <Player Attacker>
       CheckHashRecord *allocate(const PieceStand& black_stand,
+				const PieceStand& white_stand,
 				const PathEncoding& path,
 				size_t& counter);
       CheckHashRecord *allocateSlow(Player attacker,
 				    const PieceStand& black_stand,
+				    const PieceStand& white_stand,
 				    const PathEncoding& path,
 				    size_t& counter);
       /**

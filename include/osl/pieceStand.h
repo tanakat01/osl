@@ -81,8 +81,7 @@ namespace osl
     }
 
     /**
-     * Thu Sep  2 20:05:17 JST 2004
-     * pieceStand同士の加算，減算を定義する方針
+     * pieceStand同士の加算，減算.
      * 足して良いのは，carry が立っていないpiecestandで
      * かつ，含まれる駒が高々1つ
      */

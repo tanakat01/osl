@@ -11,6 +11,7 @@ namespace osl
 {
   class HashKey;
   class PathEncoding;
+  class PieceStand;
   namespace checkmate
   {
     class CheckHashRecord;
@@ -29,7 +30,9 @@ namespace osl
       ~DominanceTable();
 
       CheckHashRecord *find(const HashKey& key);
-      CheckHashRecord *allocate(const HashKey& key, const PathEncoding& path);
+      CheckHashRecord *allocate(const HashKey& key, 
+				const PieceStand& white_stand,
+				const PathEncoding& path);
 
       void clear();
       CheckHashRecord *root() { return rootNode.get(); }

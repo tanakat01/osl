@@ -8,6 +8,7 @@
 #include "osl/checkmate/checkMoveGenerator.h"
 #include "osl/checkmate/checkTableUtil.h"
 #include "osl/checkmate/checkmateRecorder.h"
+#include "osl/checkmate/proofPieces.h"
 #include "osl/applyMoveWithPath.h"
 
 
@@ -75,9 +76,11 @@ proofWin(State& state, const PathEncoding& rootPath,
   CheckHashRecord *record = table.find(state.getHash());
   if (! record)
   {
+    const PieceStand white_stand(WHITE, state);
     CheckHashRecord *root = table.root();
     root->distance = path.getDepth()-1;
-    CheckTableUtil::allocateRecord(record, table, state.getHash(), path, root);
+    CheckTableUtil::allocate(record, table, state.getHash(), 
+			     white_stand, path, root);
   }
   if (! isFinal(record->proofDisproof)
       && (! record->findLoop(path, table.getTwinTable())))
@@ -113,9 +116,11 @@ proofLose(State& state, const PathEncoding& rootPath,
   CheckHashRecord *record = table.find(state.getHash());
   if (! record)
   {
+    const PieceStand white_stand(WHITE, state);
     CheckHashRecord *root = table.root();
     root->distance = path.getDepth()-1;
-    CheckTableUtil::allocateRecord(record, table, state.getHash(), path, root);
+    CheckTableUtil::allocate(record, table, state.getHash(), white_stand,
+			     path, root);
   }
   if (record->findLoop(path, table.getTwinTable()))
     return false;
@@ -184,8 +189,8 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
 	       && (record->getBestMove()->move == checkMove));
   if (! record->getBestMove()->record)
   {
-    CheckTableUtil::allocateRecord(checkMove, record->getBestMove()->record, 
-				   table, state->getHash(), path, record);
+    CheckTableUtil::allocateNext(checkMove, record->getBestMove()->record, 
+				 table, state->getHash(), path, record);
   }
 
   if ((! record->getBestMove()->record->isVisited)
@@ -201,6 +206,9 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
     }
     if (isCheckmateSuccess(pdp) && (! isPawnDropFoul(pdp, checkMove)))
     {
+      check_assert(record->bestMove->record->hasProofPieces());
+      record->setProofPieces(ProofPieces::attack(record->bestMove->move, 
+						 record->bestMove->record->proofPieces()));
       record->proofDisproof = Checkmate;
       return;
     }
@@ -241,6 +249,7 @@ defense(CheckHashRecord *record, ProofOracleDefense<P> oracle)
     CheckMoveGenerator<P>::generateEscape(*state, record->moves);
     if (record->moves.empty()) 
     {
+      record->setProofPieces(ProofPieces::leaf(*state, P));
       record->proofDisproof = NoEscape;
       return;
     }
@@ -255,8 +264,8 @@ examine_moves:
       continue;
     if (! p->record)
     {
-      CheckTableUtil::allocateRecord(p->move, p->record, table, 
-				     state->getHash(), path, record);
+      CheckTableUtil::allocateNext(p->move, p->record, table, 
+				   state->getHash(), path, record);
     }
     if (p->record->isVisited)
     {
@@ -285,6 +294,7 @@ examine_moves:
     if (! isCheckmateSuccess(pdp))
     {
       record->bestMove = &*p;
+      CheckmateRecorder::setLeaveReason("no checkmate found");
       return;
     }
     record->addToSolvedInDefense(*p, p->record->proofDisproof);
@@ -300,6 +310,8 @@ examine_moves:
     record->useMaxInsteadOfSum = true;
     goto examine_moves;
   }
+
+  record->setProofPieces(ProofPieces::defense(record->moves, *state));
   record->proofDisproof = record->bestResultInSolved;
   check_assert(isCheckmateSuccess(record->proofDisproof));
   return;

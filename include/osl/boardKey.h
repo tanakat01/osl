@@ -237,7 +237,7 @@ namespace osl
       return signatureKey[i];
     }
     /**
-     * 駒台の情報を除いて同じかどうか
+     * 駒台の情報を除いて同じかどうか.
      * 手番が異なるものは異なると定義する
      */
     bool isSameBoard(const GeneralHashKey& key) const

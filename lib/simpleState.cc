@@ -686,8 +686,9 @@ namespace osl
   }
 
   template DoUndoMoveLock::DoUndoMoveLock(SimpleState&, Move);
-
 } // namespace osl
+
+
 
 
 // ;;; Local Variables:

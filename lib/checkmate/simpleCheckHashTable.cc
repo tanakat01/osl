@@ -41,11 +41,13 @@ namespace osl
     }
   
     CheckHashRecord * SimpleCheckHashTable::
-    allocate(const HashKey& key, const PathEncoding&)
+    allocate(const HashKey& key, const PieceStand& white_stand,
+	     const PathEncoding&)
     {
       CheckHashRecord *result = &(*table)[key];
-      if (result->blackStand() != key.blackStand())
-	*result = CheckHashRecord(key.blackStand());
+      if ((result->blackStand() != key.blackStand())
+	  || (result->whiteStand() != white_stand))
+	*result = CheckHashRecord(key.blackStand(), white_stand);
       return result;
     }
 
