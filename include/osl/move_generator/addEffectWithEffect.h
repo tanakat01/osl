@@ -59,23 +59,23 @@ namespace osl
       static void generateSimpleMovesToSub(const State& state,Position from,Action& action,Int2Type<mt>);
 
       template<Player P,Ptype Type>
-      static void generateSimpleMovesToSub(const State& state,Position from,Action& action,Int2Type<noMove>){
+      static void generateSimpleMovesToSub(const State& state,Position from,Action& action,Int2Type<CannotMove>){
       }
 
       template<Player P,Ptype Type>
-      static void generateSimpleMovesToSub(const State& state,Position from,Action& action,Int2Type<alwaysMove>){
+      static void generateSimpleMovesToSub(const State& state,Position from,Action& action,Int2Type<NoConstraint>){
 	SimpleMove<Action> ac(action);
 	state.template forEachEffectPtype<P,Type,SimpleMove<Action>  >(from,ac);
       }
 
       template<Player P,Ptype Type>
-      static void generateSimpleMovesToSub(const State& state,Position from,Action& action,Int2Type<promoteMove>){
+      static void generateSimpleMovesToSub(const State& state,Position from,Action& action,Int2Type<OnlyPromoted>){
 	SimplePromote<Action> ac(action);
 	state.template forEachEffectPtype<P,Type,SimplePromote<Action>  >(from,ac);
       }
 
       template<Player P,Ptype Type>
-      static void generateSimpleMovesToSub(const State& state,Position from,Action& action,Int2Type<noPromoteMove>){
+      static void generateSimpleMovesToSub(const State& state,Position from,Action& action,Int2Type<OnlyBasic>){
 	SimpleNoPromote<Action> ac(action);
 	state.template forEachEffectPtype<P,Type,SimpleNoPromote<Action>  >(from,ac);
       }

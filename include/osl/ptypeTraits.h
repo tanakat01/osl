@@ -319,12 +319,17 @@ namespace osl
   /**
    * ある方向にある駒が移動可能かを表す.
    * (basicTypeだけは確定しているが，promote済みかどうかはわからない場合)
-   * - noMove : 可能でない
-   * - promoteMove : promote済みの駒の場合にのみ可能
-   * - noPromoteMove : promoteしていない駒の場合にのみ可能
-   * - alwaysMove : promoteしていようが，いまいが可能
    */
-  enum MoveType{ noMove, promoteMove, noPromoteMove, alwaysMove};
+  enum MoveConstraint { 
+    /** 可能でない */
+    CannotMove,
+    /** promote済みの駒の場合にのみ可能 */
+    OnlyPromoted,
+    /** promoteしていない駒の場合にのみ可能 */
+    OnlyBasic,
+    /** promoteしていようが，いまいが可能 */
+    NoConstraint,
+  };
 
   template<Ptype T,Direction D>
   struct PtypeDirectionTraits
@@ -334,14 +339,12 @@ namespace osl
     (PtypeTraits<T>::moveMask & DirectionTraits<D>::mask)!=0 ||
     (PtypeTraits<T>::moveMask & 
      DirectionTraits<DirectionTraits<D>::longDir>::mask)!=0;
-#if 1
-    static const MoveType moveType=
-    (PtypeDirectionTraits<T,D>::canMove ? 
-     (PtypeDirectionTraits<PtypeFuns<T>::promotePtype,D>::canMove ?
-      alwaysMove : noPromoteMove) :
-     (PtypeDirectionTraits<PtypeFuns<T>::promotePtype,D>::canMove ?
-      promoteMove : noMove));
-#endif
+    static const MoveConstraint moveConstraint =
+    (PtypeDirectionTraits<T,D>::canMove 
+     ? (PtypeDirectionTraits<PtypeFuns<T>::promotePtype,D>::canMove 
+	? NoConstraint : OnlyBasic ) 
+     : (PtypeDirectionTraits<PtypeFuns<T>::promotePtype,D>::canMove 
+	? OnlyPromoted : CannotMove));
   };
   
   
