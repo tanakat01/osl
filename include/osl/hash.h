@@ -16,9 +16,11 @@ namespace osl{
     HashGenTable();
     void addHashKey(HashKey& hk,Position pos,PtypeO ptypeo) const{
       assert(isValid(pos) && isValid(ptypeo));
+      assert((0 <= pos)&&(pos < POSITION_SIZE));
       hk+=hashKey[pos][ptypeo-PTYPEO_MIN];
     }
     void subHashKey(HashKey& hk,Position pos,PtypeO ptypeo) const{
+      assert((0 <= pos)&&(pos < POSITION_SIZE));
       assert(isValid(pos) && isValid(ptypeo));
       hk-=hashKey[pos][ptypeo-PTYPEO_MIN];
     }
