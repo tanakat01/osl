@@ -2,25 +2,15 @@
 #include "osl/record/csa.h"
 #include "osl/record/csaString.h"
 #include "osl/category/categoryEnv.h"
-#include <iostream>
-#include <fstream>
 
-#include "osl/neighboring25.h"
+#include "osl/effect_util/neighboring25Direct.h"
 #include "osl/move_classifier/attackDefenceAroundKing.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
-//#include "osl/move_classifier/moveAdaptor.h"
-//#include "osl/move_action/store.h"
-//#include "osl/move_generator/allMoves.h"
-//#include "osl/moveVector.h"
-
 using namespace osl;
 using namespace osl::category;
-//using namespace osl::move_action;
-//using namespace osl::move_generator;
-//using namespace osl::move_classifier;
 
 class AttackDefenceAroundKingTest : public CppUnit::TestFixture 
 {
@@ -68,73 +58,73 @@ AttackDefenceAroundKingTest::test25White ()
 ).getInitialState();
 
   // Attack to Black King
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, PBISHOP),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, PBISHOP),
 				  Position(7,7),Position(9,9)));
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, BISHOP),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, BISHOP),
 				   Position(6,7),Position(9,9)));
-  CPPUNIT_ASSERT (!Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, BISHOP),
+  CPPUNIT_ASSERT (!Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, BISHOP),
 				   Position(4,9),Position(9,9)));
-  CPPUNIT_ASSERT (!Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, ROOK),
+  CPPUNIT_ASSERT (!Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, ROOK),
 				   Position(5,9),Position(9,9)));
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, KNIGHT),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, KNIGHT),
 				   Position(8,7),Position(9,9)));
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, KNIGHT),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, KNIGHT),
 				   Position(7,6),Position(9,9)));
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, KNIGHT),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, KNIGHT),
 				   Position(7,5),Position(9,9)));
-  CPPUNIT_ASSERT (!Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, KNIGHT),
+  CPPUNIT_ASSERT (!Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, KNIGHT),
 				   Position(7,4),Position(9,9)));
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, KNIGHT),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, KNIGHT),
 				   Position(7,5),Position(9,9)));
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, GOLD),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, GOLD),
 				   Position(8,7),Position(9,9)));
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, GOLD),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, GOLD),
 				   Position(8,6),Position(9,9)));
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, GOLD),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, GOLD),
 		  Position(8,6),Position(9,9)));
 
   // Defence for White King
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, GOLD),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, GOLD),
 		  Position(2,2),Position(4,1)));
 
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, GOLD),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, GOLD),
 		  Position(2,2),Position(4,1)));
 
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, GOLD),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, GOLD),
 		  Position(4,4),Position(4,1)));
   
   // Defence for Black King
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (BLACK, GOLD),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (BLACK, GOLD),
 				   Position(8,7),Position(9,9)));
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (BLACK, GOLD),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (BLACK, GOLD),
 				   Position(8,6),Position(9,9)));
-  CPPUNIT_ASSERT (!Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (BLACK, GOLD),
+  CPPUNIT_ASSERT (!Neighboring25Direct::
+		  hasEffect (state,newPtypeO (BLACK, GOLD),
 				   Position(6,6),Position(9,9)));
   
   // Attack for White King
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (BLACK, GOLD),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (BLACK, GOLD),
 				  Position(4,4),Position(4,1)));
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (BLACK, BISHOP),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (BLACK, BISHOP),
 				  Position(6,5),Position(4,1)));
 }
 
@@ -157,73 +147,73 @@ AttackDefenceAroundKingTest::test25Black ()
 ).getInitialState();
 
   // Attack to Black King
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, PBISHOP),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, PBISHOP),
 				  Position(7,7),Position(9,9)));
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, BISHOP),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, BISHOP),
 				   Position(6,7),Position(9,9)));
-  CPPUNIT_ASSERT (!Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, BISHOP),
+  CPPUNIT_ASSERT (!Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, BISHOP),
 				   Position(4,9),Position(9,9)));
-  CPPUNIT_ASSERT (!Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, ROOK),
+  CPPUNIT_ASSERT (!Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, ROOK),
 				   Position(5,9),Position(9,9)));
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, KNIGHT),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, KNIGHT),
 				   Position(8,7),Position(9,9)));
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, KNIGHT),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, KNIGHT),
 				   Position(7,6),Position(9,9)));
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, KNIGHT),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, KNIGHT),
 				   Position(7,5),Position(9,9)));
-  CPPUNIT_ASSERT (!Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, KNIGHT),
+  CPPUNIT_ASSERT (!Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, KNIGHT),
 				   Position(7,4),Position(9,9)));
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, KNIGHT),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, KNIGHT),
 				   Position(7,5),Position(9,9)));
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, GOLD),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, GOLD),
 				   Position(8,7),Position(9,9)));
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, GOLD),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, GOLD),
 				   Position(8,6),Position(9,9)));
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, GOLD),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, GOLD),
 		  Position(8,6),Position(9,9)));
 
   // Defence for White King
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, GOLD),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, GOLD),
 		  Position(2,2),Position(4,1)));
 
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, GOLD),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, GOLD),
 		  Position(2,2),Position(4,1)));
 
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (WHITE, GOLD),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (WHITE, GOLD),
 		  Position(4,4),Position(4,1)));
   
   // Defence for Black King
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (BLACK, GOLD),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (BLACK, GOLD),
 				   Position(8,7),Position(9,9)));
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (BLACK, GOLD),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (BLACK, GOLD),
 				   Position(8,6),Position(9,9)));
-  CPPUNIT_ASSERT (!Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (BLACK, GOLD),
+  CPPUNIT_ASSERT (!Neighboring25Direct::
+		  hasEffect (state,newPtypeO (BLACK, GOLD),
 				   Position(6,6),Position(9,9)));
   
   // Attack for White King
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (BLACK, GOLD),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (BLACK, GOLD),
 				  Position(4,4),Position(4,1)));
-  CPPUNIT_ASSERT (Neighboring25::
-		  hasEffectToNeighboring25 (state,newPtypeO (BLACK, BISHOP),
+  CPPUNIT_ASSERT (Neighboring25Direct::
+		  hasEffect (state,newPtypeO (BLACK, BISHOP),
 				  Position(6,5),Position(4,1)));
 }
 

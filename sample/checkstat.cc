@@ -217,10 +217,9 @@ void testWinOrLose(const char *curFilename,
       && state.hasEffectBy(alt(P),state.template getKingPosition<P>()))
   {
     // 相手から王手がかかっている
-    unsigned short age = 0;
     misc::PerfMon clock;
     const bool lose
-      = searcher.template isLosingState<P>(limit, state, path, age);
+      = searcher.template isLosingState<P>(limit, state, path);
     totalCycles += clock.stop();
 #if 0
     std::cerr << " done\n";
@@ -288,7 +287,7 @@ void testWinOrLose(const char *curFilename,
   {
     Move checkmateMove;
     PerfMon clock;
-    unsigned short age = 0;
+    AttackOracleAges age;
     const bool win = searcher.
       template isWinningState<P>(limit, state, path, checkmateMove, age);
     totalCycles += clock.stop();

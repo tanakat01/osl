@@ -4,7 +4,7 @@
 #define _ATTACK_DEFENCE_AROUND_KING_CAT_H
 
 #include "osl/direction.h"
-#include "osl/neighboring25.h"
+#include "osl/effect_util/neighboring25Direct.h"
 #include "osl/category/categoryTraits.h"
 #include "osl/category/categoryEnv.h"
 #include "osl/category/standardMoveGenerator.h"
@@ -36,10 +36,7 @@ namespace osl
 	Position from = move.to();
 	Position king = env.state->template getKingPosition <P> ();
 	
-	return Neighboring25::hasEffectToNeighboring25 (*env.state,
-							ptypeO,
-							from,
-							king);
+	return Neighboring25Direct::hasEffect(*env.state, ptypeO, from, king);
       }
     };
     
