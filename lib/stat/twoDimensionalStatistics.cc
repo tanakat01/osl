@@ -3,6 +3,7 @@
 #include "osl/stat/twoDimensionalStatistics.h"
 #include "osl/stat/average.h"
 #include <deque>
+#include <cmath>
 
 class osl::stat::TwoDimensionalStatistics::Data 
 {
@@ -111,6 +112,22 @@ meanSquaredErrorsAdjustConstant() const
     squared_error.add(error*error);
   }
   return squared_error.getAverage();
+}
+
+double osl::stat::TwoDimensionalStatistics::
+correlation() const
+{
+  /** variance */
+  Average xy, x, y;
+  for (size_t i=0; i<size(); ++i)
+  {
+    const double xdiff = m_data->x(i)-averageX();
+    const double ydiff = m_data->y(i)-averageY();
+    xy.add(xdiff*ydiff);
+    x.add(xdiff*xdiff);
+    y.add(ydiff*ydiff);
+  }
+  return xy.getAverage() / sqrt(x.getAverage()*y.getAverage());
 }
 
 
