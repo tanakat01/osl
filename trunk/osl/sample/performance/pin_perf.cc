@@ -69,7 +69,7 @@ void run(const char *filename)
   unsigned long long total_cycles_naive=0;
   unsigned long long positions = 0;
   Record rec=CsaFile(filename).getRecord();
-  SimpleState state(rec.getInitialState());
+  NumEffectState state(rec.getInitialState());
   const vector<osl::Move> moves=rec.getMoves();
 
   size_t i=0;
