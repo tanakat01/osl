@@ -7,7 +7,7 @@
 #include "osl/search/nullWindowSearch.tcc"
 #include "osl/search/simpleHashTable.h"
 #include "osl/eval/ppair/piecePairPieceEval.h"
-#include "osl/eval/compositEval.h"
+#include "osl/eval/progressEval.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/category/standardMoveGenerator.h"
 
@@ -62,20 +62,20 @@ PairMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 /* ------------------------------------------------------------------------- */
 
 osl::game_playing::
-CompositMtdfPlayer::CompositMtdfPlayer()
+ProgressMtdfPlayer::ProgressMtdfPlayer()
 {
 }
 
 osl::game_playing::
-CompositMtdfPlayer::~CompositMtdfPlayer()
+ProgressMtdfPlayer::~ProgressMtdfPlayer()
 {
 }
 
 
 const osl::Move osl::game_playing::
-CompositMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
+ProgressMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 {
-  typedef MTDF<eval::CompositEval,StandardMoveGenerator,
+  typedef MTDF<eval::ProgressEval,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
 
   setUpTable(gs, mtdf_t::winValue(BLACK), 0, mtdf_t::winValue(WHITE));

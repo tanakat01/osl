@@ -4,7 +4,7 @@
 #include "osl/move_order/captureEstimation.h"
 #include "osl/move_order/cheapPtype.h"
 #include "osl/eval/ppair/piecePairPieceEval.h"
-#include "osl/eval/compositEval.h"
+#include "osl/eval/progressEval.h"
 #include <boost/scoped_ptr.hpp>
 #include <algorithm>
 #include <fstream>
@@ -14,7 +14,7 @@ namespace osl
 {
   template class search::QuiescenceSearch<HashEffectState,eval::PieceEval,DualCheckmateSearcher<HashEffectState> >;
   template class search::QuiescenceSearch<HashEffectState,eval::PiecePairPieceEval,DualCheckmateSearcher<HashEffectState> >;
-  template class search::QuiescenceSearch<HashEffectState,eval::CompositEval,DualCheckmateSearcher<HashEffectState> >;
+  template class search::QuiescenceSearch<HashEffectState,eval::ProgressEval,DualCheckmateSearcher<HashEffectState> >;
 }
 
 namespace 

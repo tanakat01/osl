@@ -32,13 +32,13 @@ namespace osl
     };
 
     /**
-     * CompositEval を使うもの
+     * ProgressEval を使うもの
      */
-    class CompositMtdfPlayer : public SearchPlayer
+    class ProgressMtdfPlayer : public SearchPlayer
     {
     public:
-      CompositMtdfPlayer();
-      ~CompositMtdfPlayer();
+      ProgressMtdfPlayer();
+      ~ProgressMtdfPlayer();
       const Move searchWithSecondsForThisMove(const GameState&, int seconds);
     };
   } // namespace game_playing
