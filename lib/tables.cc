@@ -5,11 +5,13 @@
 #include "osl/hash/hashKey.h"
 
 #include "osl/move_generator/addEffectTable.h"
-#include "osl/eval/pieceEval.h"
-#include "osl/eval/ppair/piecePairRawEval.h"
 #include "osl/progress/ptypeProgress.h"
 #include "osl/pathEncoding.h"
 #include "osl/effect/moveSignature.h"
+
+#include "osl/eval/pieceEval.h"
+#include "osl/eval/ppair/piecePairRawEval.h"
+#include "osl/eval/ppair/piecePairPieceEval.h"
 
 #include "osl/centering3x3.h"
 #include "osl/neighboring8.h"
@@ -100,11 +102,14 @@ namespace osl
 
   const effect::MoveSignatureTable effect::Move_Signature_Table;
   const PathEncodingTable Path_Encoding_Table;
-  const eval::ppair::PiecePairRawTable eval::ppair::PiecePairRawTable::Table;
+
   const progress::PtypeProgressTable progress::Ptype_Progress_Table;
 
   const Centering3x3::Table Centering3x3::table;
   const Neighboring8::Table Neighboring8::table;
+
+  const eval::ppair::PiecePairRawTable eval::ppair::PiecePairRawTable::Table;
+  const eval::ppair::PiecePairPieceTable eval::ppair::PiecePairPieceTable::Table;
 }
 
 

@@ -45,7 +45,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(CompositMtdfRpIDTest);
 
 void CompositMtdfRpIDTest::tryLoad()
 {
-  const char *filename = "../data/sibling.pair";
+  const char *filename = PPAIRFILE;
   CPPUNIT_ASSERT(eval::PiecePairRawTable::Table.loadFromBinaryOnce(filename));
 }
 

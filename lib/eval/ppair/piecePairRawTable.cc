@@ -1,10 +1,9 @@
-/* piecePairEval.cc
+/* piecePairRawTable.cc
  */
 #include "osl/eval/ppair/piecePairRawEval.h"
 #include "osl/eval/ppair/piecePairEval.tcc"
 #include <boost/static_assert.hpp>
 #include <algorithm>
-#include <cmath>
 #include <fstream>
 #include <iostream>
 
