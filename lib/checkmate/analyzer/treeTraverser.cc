@@ -5,7 +5,8 @@
 #include <iostream>
 
 osl::checkmate::analyzer::
-TreeTraverser::TreeTraverser(TreeWriter& w) : writer(w), leaves(0), fake(0)
+TreeTraverser::TreeTraverser(TreeWriter& w) 
+  : writer(w), leaves(0), fake(0), count_fakes(false)
 {
 }
 
@@ -56,8 +57,9 @@ TreeTraverser::findLoopToStack(const TwinList& l) const
 
 void osl::checkmate::analyzer::
 TreeTraverser::traverseOrNode(Move lastMove, const CheckHashRecord *record,
-			      const PathEncoding& path)
+			      const PathEncoding& path, bool count_fakes)
 {
+  this->count_fakes = count_fakes;
   HashKey key;
   key.setPlayer(path.getTurn());
   analyzerStack.push_back(CheckStackEntry(0, "T-OR ", record, 
@@ -68,8 +70,9 @@ TreeTraverser::traverseOrNode(Move lastMove, const CheckHashRecord *record,
 
 void osl::checkmate::analyzer::
 TreeTraverser::traverseAndNode(Move lastMove, const CheckHashRecord *record,
-			       const PathEncoding& path)
+			       const PathEncoding& path, bool count_fakes)
 {
+  this->count_fakes = count_fakes;
   HashKey key;
   key.setPlayer(path.getTurn());
   analyzerStack.push_back(CheckStackEntry(0, "T-AND", record, 

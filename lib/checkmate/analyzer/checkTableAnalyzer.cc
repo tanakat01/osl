@@ -47,9 +47,9 @@ namespace osl
       assert(isCheckmateSuccess(record->proofDisProof));
       ProofTreeTraverser traverser(writer);
       if (orNode)			// 手番側が詰めた
-	traverser.traverseOrNode(MOVE_INVALID, record, path);
+	traverser.traverseOrNode(MOVE_INVALID, record, path, true);
       else			// 手番側が詰まされた
-	traverser.traverseAndNode(MOVE_INVALID, record, path);
+	traverser.traverseAndNode(MOVE_INVALID, record, path, true);
       tree_size = traverser.getVisited().size();
       leaf_size = traverser.getLeaves();
       fake_disproof = traverser.getFake();
@@ -77,9 +77,9 @@ namespace osl
       }
       DisproofTreeTraverser traverser(writer, isPartialStack);
       if (orNode)			// 手番側が詰を逃れた
-	traverser.traverseOrNode(MOVE_INVALID, record, path);
+	traverser.traverseOrNode(MOVE_INVALID, record, path, true);
       else			// 手番側が逃げられた
-	traverser.traverseAndNode(MOVE_INVALID, record, path);
+	traverser.traverseAndNode(MOVE_INVALID, record, path, true);
       tree_size = traverser.getVisited().size();
       leaf_size = traverser.getLeaves();
       fake_proof = traverser.getFake();
