@@ -372,6 +372,49 @@ void osl::checkmate::CheckHashRecord::propagateDisProof(unsigned int disProof)
 #endif
 }
 
+namespace osl
+{
+  namespace checkmate
+  {
+    namespace
+    {
+      void printMoves(std::ostream& os, const char *title, 
+		      const CheckMoveList& moves)
+      {
+	if (moves.empty())
+	  return;
+	os << title << " size " << moves.size() << "\n";
+	for (CheckMoveList::const_iterator p=moves.begin();
+	     p!=moves.end(); ++p)
+	{
+	  os << "moves = " << p->move;
+	  if (p->record)
+	  {
+	    os << " " << p->record->proofDisProof
+	       << " " << p->record << " parent " << p->record->parent;
+	  }
+	  os << "\n";
+	}
+      }
+    }
+  } // checkmate
+} // namespace osl
+
+void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dumpDepth) const
+{
+  os << "CheckHashRecord::dump() " << this << " distance " << distance << " ";
+  os << proofDisProof << "\n"
+     << "bestMove " << &*(bestMove) << " " << bestMove->move << " " << bestMove->record << "\n";
+  printMoves(os, "moves", moves);
+  printMoves(os, "noPromoteMoves", noPromoteMoves);
+  printMoves(os, "interposeMoves", interposeMoves);
+  printMoves(os, "solvedMoves", solvedMoves);
+  printMoves(os, "upwardMoves", upwardMoves);
+  os <<dumpDepth << " " << bestMove->record << "\n";
+  if ((dumpDepth > 0) && (bestMove->record))
+    bestMove->record->dump(os, dumpDepth-1);
+}
+
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

@@ -185,6 +185,7 @@ namespace osl
 					     unsigned int& currentProofNumber,
 					     unsigned int& currentBestProofNumber,
 					     CheckMoveList::iterator& bestChild);
+      void dump(std::ostream& os, int dumpDepth) const; 
     };
 
   } // namespace checkmate

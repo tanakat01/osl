@@ -104,14 +104,15 @@ void osl::checkmate::CheckMateRecorder::dumpStack()
   }
 }
 
-void osl::checkmate::CheckMateRecorder::dumpRecord(const SimpleState& state,
-				   const CheckHashRecord *record, 
-				   unsigned int proofLimit,
-				   unsigned int disProofLimit,
-				   unsigned int currentProofNumber,
-				   unsigned int currentDisProofNumber)
+void osl::checkmate::CheckMateRecorder::
+dumpRecord(const SimpleState& state,
+	   const CheckHashRecord *record, 
+	   unsigned int proofLimit,
+	   unsigned int disProofLimit,
+	   unsigned int currentProofNumber,
+	   unsigned int currentDisProofNumber)
 {
-  stream() << "dumpRecord\n";
+  stream() << "CheckMateRecorder::dumpRecord\n";
   stream() << "proofLimit " << proofLimit << "\n"
 	   << "disProofLimit " << disProofLimit << "\n"
 	   << "cur proofNumber " << currentProofNumber << "\n"
@@ -120,20 +121,7 @@ void osl::checkmate::CheckMateRecorder::dumpRecord(const SimpleState& state,
   stream() << record << "\n";
   if (record)
   {
-    stream() << record->proofDisProof << "\n"
-	     << "bestMove " << &*(record->bestMove) << "\n"
-	     << "moves.size()=" << record->moves.size() << "\n";
-    for (CheckMoveList::const_iterator p=record->moves.begin();
-	 p!=record->moves.end(); ++p)
-    {
-      stream() << "moves = " << p->move;
-      if (p->record)
-      {
-	stream() << " " << p->record->proofDisProof
-		 << " " << p->record << " parent " << p->record->parent;
-      }
-      stream() << "\n";
-    }
+    record->dump(stream(), 1);
   }
   stream() << std::flush;
 }
