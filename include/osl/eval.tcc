@@ -78,7 +78,7 @@ namespace osl
 
   template<typename State,typename EvalT>
   EvalState<State,EvalT>::EvalState(const BitSimpleState& state) 
-    :State(state),ev(state)
+    : State(state), ev(state)
   {
   }
   template<typename State,typename EvalT>
@@ -91,7 +91,7 @@ namespace osl
   {
     if (!State::isConsistent(showError)) 
       return false;
-    if (ev.getVal() != EvalT(*this).getVal())
+    if (getVal() != EvalT(*this).getVal())
     {
       if (showError) 
 	std::cerr << "eval mismatch " << ev.getVal() <<

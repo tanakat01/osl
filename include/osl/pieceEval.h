@@ -148,7 +148,11 @@ namespace osl
     int val;
   public:
     PieceEval(const BitSimpleState& state);
-    int getVal() const{ assert(isEvalValueConsistent(val)); return val; }
+    int getVal() const
+    { 
+      assert(isEvalValueConsistent(val)); 
+      return val; 
+    }
     template <class State>
     static int diffWithMove(const State&, Move move)
     {
@@ -211,7 +215,8 @@ namespace osl
     int computeValWithTakeBack(const State& state, Position focus) const
     {
       typedef typename State::effect_state_t effect_state_t;
-      return computeDiffAfterTakeBack<effect_state_t,P>(state,focus) + getVal();
+      return computeDiffAfterTakeBack<effect_state_t,P>(state,focus) 
+	+ getVal();
     }
     template<class State,Player P>
     static int computeDiffAfterTakeBack(const State& state, Position focus);
