@@ -283,7 +283,7 @@ void OracleProverTest::testInvalidDefense()
   const bool checkmate = checker.isWinningState<BLACK>
     (10, hState, path, checkMove, oracle_age);
   CPPUNIT_ASSERT_EQUAL(true, checkmate);
-  const Move m23KE = newDrop(newPosition(2,3),KNIGHT,BLACK);
+  const Move m23KE = Move(Position(2,3),KNIGHT,BLACK);
   CPPUNIT_ASSERT_EQUAL(m23KE, checkMove);
 
   SimpleState state2=CsaString(
@@ -365,7 +365,7 @@ void OracleProverTest::testInvalidDefenseLose()
   HashEffectState hState(state);
   DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
   PathEncoding path(WHITE);
-  const Move lastMove = newDrop(newPosition(2,3),KNIGHT,BLACK);
+  const Move lastMove = Move(Position(2,3),KNIGHT,BLACK);
   unsigned short oracle_age = 0;
   const bool checkmate = checker.isLosingState<WHITE>
     (10, hState, path, oracle_age, lastMove);
@@ -446,14 +446,14 @@ void OracleProverTest::testDistance()
     "+\n").getInitialState();
   HashEffectState hState(state);
   DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
-  Move checkMove = MOVE_INVALID;
+  Move checkMove = Move::PASS();
   const int distance = 3;
   const PathEncoding path(BLACK, distance);
   unsigned short oracle_age = 0;
   const bool win = checker.isWinningState<BLACK>(10, hState, path, checkMove,
 						 oracle_age);
   CPPUNIT_ASSERT_EQUAL(true, win);
-  CPPUNIT_ASSERT_EQUAL(newDrop(newPosition(2,2),GOLD,BLACK), checkMove);
+  CPPUNIT_ASSERT_EQUAL(Move(Position(2,2),GOLD,BLACK), checkMove);
 
   SimpleState stateSimilar=CsaString(
     "P1 *  *  *  *  *  *  * -OU * \n"
@@ -475,7 +475,7 @@ void OracleProverTest::testDistance()
   const CheckHashRecord *record = table.find(hState.getHash());
   ProofOracleAttack<BLACK> oracle(record);
 
-  Move checkmateMove2 = MOVE_INVALID;
+  Move checkmateMove2 = Move::PASS();
   const int distanceSimilar = 30;
   const PathEncoding pathSimilar(BLACK, distanceSimilar);
   const bool result = prover.proofWin(hStateSimilar, pathSimilar,
@@ -491,39 +491,39 @@ void OracleProverTest::testDistance()
 void OracleProverTest::testAdjustMove()
 {
   const Move m1 = 
-    newMove(newPosition(8,9),newPosition(7,9),KING,PTYPE_EMPTY,false,BLACK);
+    Move(Position(8,9),Position(7,9),KING,PTYPE_EMPTY,false,BLACK);
   Move m2 = m1;
-  setCapturePtype(m2, PAWN);
+  m2.setCapturePtype(PAWN);
   CPPUNIT_ASSERT(m1 != m2);
-  CPPUNIT_ASSERT_EQUAL(getFrom(m1), getFrom(m2));
-  CPPUNIT_ASSERT_EQUAL(getTo(m1), getTo(m2));
-  CPPUNIT_ASSERT_EQUAL(getPtype(m1), getPtype(m2));
-  CPPUNIT_ASSERT_EQUAL(getPromoteMask(m1), getPromoteMask(m2));
-  CPPUNIT_ASSERT_EQUAL(getPlayer(m1), getPlayer(m2));
+  CPPUNIT_ASSERT_EQUAL(m1.from(), m2.from());
+  CPPUNIT_ASSERT_EQUAL(m1.to(), m2.to());
+  CPPUNIT_ASSERT_EQUAL(m1.ptype(), m2.ptype());
+  CPPUNIT_ASSERT_EQUAL(m1.promoteMask(), m2.promoteMask());
+  CPPUNIT_ASSERT_EQUAL(m1.player(), m2.player());
 
-  setCapturePtype(m2, ROOK);
+  m2.setCapturePtype(ROOK);
   CPPUNIT_ASSERT(m1 != m2);
-  CPPUNIT_ASSERT_EQUAL(getFrom(m1), getFrom(m2));
-  CPPUNIT_ASSERT_EQUAL(getTo(m1), getTo(m2));
-  CPPUNIT_ASSERT_EQUAL(getPtype(m1), getPtype(m2));
-  CPPUNIT_ASSERT_EQUAL(getPromoteMask(m1), getPromoteMask(m2));
-  CPPUNIT_ASSERT_EQUAL(getPlayer(m1), getPlayer(m2));
+  CPPUNIT_ASSERT_EQUAL(m1.from(), m2.from());
+  CPPUNIT_ASSERT_EQUAL(m1.to(), m2.to());
+  CPPUNIT_ASSERT_EQUAL(m1.ptype(), m2.ptype());
+  CPPUNIT_ASSERT_EQUAL(m1.promoteMask(), m2.promoteMask());
+  CPPUNIT_ASSERT_EQUAL(m1.player(), m2.player());
 
-  setCapturePtype(m2, PPAWN);
+  m2.setCapturePtype(PPAWN);
   CPPUNIT_ASSERT(m1 != m2);
-  CPPUNIT_ASSERT_EQUAL(getFrom(m1), getFrom(m2));
-  CPPUNIT_ASSERT_EQUAL(getTo(m1), getTo(m2));
-  CPPUNIT_ASSERT_EQUAL(getPtype(m1), getPtype(m2));
-  CPPUNIT_ASSERT_EQUAL(getPromoteMask(m1), getPromoteMask(m2));
-  CPPUNIT_ASSERT_EQUAL(getPlayer(m1), getPlayer(m2));
+  CPPUNIT_ASSERT_EQUAL(m1.from(), m2.from());
+  CPPUNIT_ASSERT_EQUAL(m1.to(), m2.to());
+  CPPUNIT_ASSERT_EQUAL(m1.ptype(), m2.ptype());
+  CPPUNIT_ASSERT_EQUAL(m1.promoteMask(), m2.promoteMask());
+  CPPUNIT_ASSERT_EQUAL(m1.player(), m2.player());
 
-  setCapturePtype(m2, PTYPE_EMPTY);
+  m2.setCapturePtype(PTYPE_EMPTY);
   CPPUNIT_ASSERT(m1 == m2);
-  CPPUNIT_ASSERT_EQUAL(getFrom(m1), getFrom(m2));
-  CPPUNIT_ASSERT_EQUAL(getTo(m1), getTo(m2));
-  CPPUNIT_ASSERT_EQUAL(getPtype(m1), getPtype(m2));
-  CPPUNIT_ASSERT_EQUAL(getPromoteMask(m1), getPromoteMask(m2));
-  CPPUNIT_ASSERT_EQUAL(getPlayer(m1), getPlayer(m2));
+  CPPUNIT_ASSERT_EQUAL(m1.from(), m2.from());
+  CPPUNIT_ASSERT_EQUAL(m1.to(), m2.to());
+  CPPUNIT_ASSERT_EQUAL(m1.ptype(), m2.ptype());
+  CPPUNIT_ASSERT_EQUAL(m1.promoteMask(), m2.promoteMask());
+  CPPUNIT_ASSERT_EQUAL(m1.player(), m2.player());
 
   SimpleState state=CsaString(
     "P1 *  *  *  *  *  *  * -OU * \n"
@@ -541,13 +541,13 @@ void OracleProverTest::testAdjustMove()
 
   DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
   CheckHashTable& table = checker.getTable(BLACK);
-  Move checkmateMove = MOVE_INVALID;
+  Move checkmateMove = Move::PASS();
   PathEncoding path(BLACK);
   unsigned short oracle_age = 0;
   const bool win = checker.isWinningState<BLACK>
     (500, hState, path, checkmateMove, oracle_age);
   CPPUNIT_ASSERT(win);
-  CPPUNIT_ASSERT(checkmateMove != MOVE_INVALID);
+  CPPUNIT_ASSERT(checkmateMove != Move::PASS());
   const CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT(record);
   ProofOracleAttack<BLACK> oracle(record);
@@ -567,13 +567,13 @@ void OracleProverTest::testAdjustMove()
     "+\n").getInitialState();
   HashEffectState hState2(state2);
 
-  Move checkmateMove2 = MOVE_INVALID;
+  Move checkmateMove2 = Move::PASS();
   OracleProver<HashEffectState,CheckHashTable> prover(table);
   const bool result = prover.proofWin(hState2, path, oracle, checkmateMove2);
   CPPUNIT_ASSERT_EQUAL(true, result);
-  CPPUNIT_ASSERT_EQUAL(getFrom(checkmateMove), getFrom(checkmateMove2));
-  CPPUNIT_ASSERT_EQUAL(getTo(checkmateMove), getTo(checkmateMove2));
-  CPPUNIT_ASSERT_EQUAL(getPtype(checkmateMove), getPtype(checkmateMove2));
+  CPPUNIT_ASSERT_EQUAL(checkmateMove.from(), checkmateMove2.from());
+  CPPUNIT_ASSERT_EQUAL(checkmateMove.to(), checkmateMove2.to());
+  CPPUNIT_ASSERT_EQUAL(checkmateMove.ptype(), checkmateMove2.ptype());
 }
 
 void OracleProverTest::testNoCheck()
@@ -582,10 +582,10 @@ void OracleProverTest::testNoCheck()
   CheckHashTable table(WHITE);
   OracleProver<HashEffectState,CheckHashTable> prover(table);
   ProofOracleAttack oracle;
-  Move bestMove = MOVE_INVALID;
+  Move bestMove = Move::PASS();
   /** oracle なしで呼んではいけない */
   CPPUNIT_ASSERT_EQUAL(false, prover.proofWin(hState, oracle, bestMove));
-  CPPUNIT_ASSERT_EQUAL(MOVE_INVALID, bestMove);
+  CPPUNIT_ASSERT_EQUAL(Move::PASS(), bestMove);
 #endif
 }
 
@@ -595,7 +595,7 @@ void OracleProverTest::testCheck()
 {
   DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
   CheckHashTable& table = checker.getTable(WHITE);
-  Move checkmateMove = MOVE_INVALID;
+  Move checkmateMove = Move::PASS();
   const PathEncoding path(hState.getTurn());
   unsigned short oracle_age = 0;
   const bool win = checker.isWinningState<WHITE>
@@ -606,32 +606,32 @@ void OracleProverTest::testCheck()
   ProofOracleAttack<WHITE> oracle(record);
 
   // 詰む局面は詰む
-  Move bestMove = MOVE_INVALID;
+  Move bestMove = Move::PASS();
   OracleProver<HashEffectState,CheckHashTable> prover(table);
   const bool result = prover.proofWin(hState, path, oracle, bestMove);
   CPPUNIT_ASSERT_EQUAL(true, result);
   CPPUNIT_ASSERT_EQUAL(bestMove, record->bestMove->move);
 
   // 類似局面も詰む
-  bestMove = MOVE_INVALID;
-  ApplyMoveOfTurn::doMove(hState, newDrop(newPosition(3,7),PAWN,WHITE));
-  ApplyMoveOfTurn::doMove(hState, newDrop(newPosition(8,2),PAWN,BLACK));
+  bestMove = Move::PASS();
+  ApplyMoveOfTurn::doMove(hState, Move(Position(3,7),PAWN,WHITE));
+  ApplyMoveOfTurn::doMove(hState, Move(Position(8,2),PAWN,BLACK));
   CPPUNIT_ASSERT_EQUAL(true, prover.proofWin(hState, path, oracle, bestMove));
   CPPUNIT_ASSERT_EQUAL(bestMove, record->bestMove->move);
 
   // 駒が足りないと詰まない
   {
     HashEffectState h2 = hState;
-    ApplyMoveOfTurn::doMove(h2, newDrop(newPosition(3,8),GOLD,WHITE));
-    ApplyMoveOfTurn::doMove(h2, newDrop(newPosition(4,3),PAWN,BLACK));
+    ApplyMoveOfTurn::doMove(h2, Move(Position(3,8),GOLD,WHITE));
+    ApplyMoveOfTurn::doMove(h2, Move(Position(4,3),PAWN,BLACK));
     CPPUNIT_ASSERT_EQUAL(false, prover.proofWin(h2, path, oracle, bestMove));
   }
   
   // 玉が動いても詰まない
   {
     HashEffectState h2 = hState;
-    ApplyMoveOfTurn::doMove(h2, newDrop(newPosition(9,3),PAWN,WHITE));
-    ApplyMoveOfTurn::doMove(h2, newMove(newPosition(8,9),newPosition(7,9),KING,PTYPE_EMPTY,false,BLACK));
+    ApplyMoveOfTurn::doMove(h2, Move(Position(9,3),PAWN,WHITE));
+    ApplyMoveOfTurn::doMove(h2, Move(Position(8,9),Position(7,9),KING,PTYPE_EMPTY,false,BLACK));
     CPPUNIT_ASSERT_EQUAL(false, prover.proofWin(h2, path, oracle, bestMove));
   }
 }
@@ -657,7 +657,7 @@ void OracleProverTest::testPawnCheckmate()
   const PathEncoding path(WHITE);
   DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
   CheckHashTable& table = checker.getTable(WHITE);
-  Move checkmateMove = MOVE_INVALID;
+  Move checkmateMove = Move::PASS();
   unsigned short oracle_age = 0;
   const bool win = checker.isWinningState<WHITE>
     (500, hState, path, checkmateMove, oracle_age);
@@ -666,22 +666,22 @@ void OracleProverTest::testPawnCheckmate()
   ProofOracleAttack<WHITE> oracle(record);
 
   // 詰む局面は詰む 0088FU, 0098KY
-  Move bestMove = MOVE_INVALID;
+  Move bestMove = Move::PASS();
   OracleProver<HashEffectState,CheckHashTable> prover(table);
   CPPUNIT_ASSERT_EQUAL(true, prover.proofWin(hState, path, oracle, bestMove));
   CPPUNIT_ASSERT_EQUAL(bestMove, record->bestMove->move);
 
   // 類似局面も詰む
-  bestMove = MOVE_INVALID;
-  ApplyMoveOfTurn::doMove(hState, newDrop(newPosition(3,7),PAWN,WHITE));
-  ApplyMoveOfTurn::doMove(hState, newDrop(newPosition(4,3),PAWN,BLACK));
+  bestMove = Move::PASS();
+  ApplyMoveOfTurn::doMove(hState, Move(Position(3,7),PAWN,WHITE));
+  ApplyMoveOfTurn::doMove(hState, Move(Position(4,3),PAWN,BLACK));
   CPPUNIT_ASSERT_EQUAL(true, prover.proofWin(hState, path, oracle, bestMove));
   CPPUNIT_ASSERT_EQUAL(bestMove, record->bestMove->move);
 
   // 同じ手順では打歩詰になる
-  bestMove = MOVE_INVALID;
-  ApplyMoveOfTurn::doMove(hState, newDrop(newPosition(7,3),PAWN,WHITE));
-  ApplyMoveOfTurn::doMove(hState, newDrop(newPosition(9,9),PAWN,BLACK));
+  bestMove = Move::PASS();
+  ApplyMoveOfTurn::doMove(hState, Move(Position(7,3),PAWN,WHITE));
+  ApplyMoveOfTurn::doMove(hState, Move(Position(9,9),PAWN,BLACK));
   CPPUNIT_ASSERT_EQUAL(false, prover.proofWin(hState, path, oracle, bestMove));
 }
 
@@ -704,7 +704,7 @@ void OracleProverTest::testPawnCheckmateLose()
   const PathEncoding path(WHITE);
   DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
   CheckHashTable& table = checker.getTable(BLACK);
-  const Move lastMove = newDrop(newPosition(2,3), PAWN, BLACK);
+  const Move lastMove = Move(Position(2,3), PAWN, BLACK);
   unsigned short oracle_age = 0;
   const bool win = checker.isLosingState<WHITE>(500, hState, path, oracle_age);
   CPPUNIT_ASSERT(win);
@@ -764,8 +764,8 @@ void OracleProverTest::testCheckAfterAttack()
   CPPUNIT_ASSERT_EQUAL(true, prover.proofLose(hState, path, oracle));
 
   // 類似局面も詰む
-  ApplyMoveOfTurn::doMove(hState, newDrop(newPosition(4,3),PAWN,BLACK));
-  ApplyMoveOfTurn::doMove(hState, newDrop(newPosition(3,7),PAWN,WHITE));
+  ApplyMoveOfTurn::doMove(hState, Move(Position(4,3),PAWN,BLACK));
+  ApplyMoveOfTurn::doMove(hState, Move(Position(3,7),PAWN,WHITE));
   CPPUNIT_ASSERT_EQUAL(true, prover.proofLose(hState, path, oracle));
   CPPUNIT_ASSERT_EQUAL(true, 
 		       checker.isLosingState<BLACK>(1, hState, path, oracle_age));
@@ -773,8 +773,8 @@ void OracleProverTest::testCheckAfterAttack()
   // 玉が動くと同じ手順では詰まない
   {
     HashEffectState h2 = hState;
-    ApplyMoveOfTurn::doMove(h2, newMove(newPosition(8,9),newPosition(7,9),KING,PTYPE_EMPTY,false,BLACK));
-    ApplyMoveOfTurn::doMove(h2, newMove(newPosition(9,9),newPosition(8,9),GOLD,PTYPE_EMPTY,false,WHITE));
+    ApplyMoveOfTurn::doMove(h2, Move(Position(8,9),Position(7,9),KING,PTYPE_EMPTY,false,BLACK));
+    ApplyMoveOfTurn::doMove(h2, Move(Position(9,9),Position(8,9),GOLD,PTYPE_EMPTY,false,WHITE));
     CPPUNIT_ASSERT_EQUAL(false, prover.proofLose(h2, path ,oracle));
   }
 }

@@ -70,12 +70,12 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
   out.reserve(moves.size());
   for (size_t i=0; i<moves.size(); ++i)
   {
-    CheckMove newMove(moves[i]);
-    const Position from = getFrom(moves[i]);
-    if (! isOffBoard(from))
+    CheckMove new_move(moves[i]);
+    const Position from = moves[i].from();
+    if (! from.isPieceStand())
     {
-      const Ptype ptype = getPtype(moves[i]);
-      const Position to = getTo(moves[i]);
+      const Ptype ptype = moves[i].ptype();
+      const Position to = moves[i].to();
       // 自殺手はfilter済み
       // 本来はSafeMoveは王手のかかった状況でしか使えないはずだが，
       // たまたま正しく動くはず
@@ -85,26 +85,26 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
 #ifdef PAWN_CHECKMATE_SENSITIVE
       if (PawnCheckmateMoves::effectiveOnlyIfPawnCheckmate<P>(ptype, from, to))
       {
-	newMove.flags = MoveFlags::NoPromote;
+	new_move.flags = MoveFlags::NoPromote;
       }
 #endif
     }
 #ifdef DELAY_SACRIFICE
-    const Position to = getTo(moves[i]);
-    const Ptype capturePtype = getCapturePtype(moves[i]);
+    const Position to = moves[i].to();
+    const Ptype capturePtype = moves[i].capturePtype();
     if ((capturePtype == PTYPE_EMPTY) && state.hasEffectBy(alt(P),to))
     {
-      if ((isOffBoard(from) && (! state.hasEffectBy(P,to)))
-	  || (!isOffBoard(from)
+      if ((from.isPieceStand() && (! state.hasEffectBy(P,to)))
+	  || (!from.isPieceStand()
 	      && (! state.hasEffectNotBy(P,state.getPieceOnBoard(from),to))))
       {
-	newMove.flags.set(MoveFlags::SacrificeAttack);
+	new_move.flags.set(MoveFlags::SacrificeAttack);
       }
     }
 #endif
     check_assert(std::find(moves.begin(), moves.begin()+=i, moves[i])
 		 == (moves.begin()+=i)); // unique moves
-    out.push_back(newMove);
+    out.push_back(new_move);
   }
 }
 
@@ -178,10 +178,10 @@ CheckMoveGenerator<P>::generateEscape(const State& state, CheckMoveList& out,
   {
     const Move m = moves[i];
     CheckMove cm(m);
-    const Position to = getTo(m);
-    const Position from = getFrom(m);
-    const Ptype ptype = getPtype(m);
-    if (isOffBoard(from))
+    const Position to = m.to();
+    const Position from = m.from();
+    const Ptype ptype = m.ptype();
+    if (from.isPieceStand())
     {
 #ifdef DELAY_INTERPOSE
       if (((ptype != cheapest)
@@ -198,7 +198,7 @@ CheckMoveGenerator<P>::generateEscape(const State& state, CheckMoveList& out,
 	continue;
 #ifdef DELAY_INTERPOSE
       if ((ptype != KING)
-	  && (getCapturePtype(m) == PTYPE_EMPTY)
+	  && (m.capturePtype() == PTYPE_EMPTY)
 	  && (! state.hasEffectNotBy(alt(P), state.getPieceOnBoard(from), to)))
       {
 	// 駒を動かす中合

@@ -26,66 +26,66 @@ namespace osl
 
       EffectKing24::index2offset_t EffectKing24::white_index2offset =
       {{
-	NEW_OFFSET( 2,-2),
-	NEW_OFFSET( 1,-2),
-	NEW_OFFSET( 0,-2),
-	NEW_OFFSET(-1,-2),
-	NEW_OFFSET(-2,-2),
+	Offset( 2,-2),
+	Offset( 1,-2),
+	Offset( 0,-2),
+	Offset(-1,-2),
+	Offset(-2,-2),
 
-	NEW_OFFSET( 2,-1),
-	NEW_OFFSET( 1,-1),
-	NEW_OFFSET( 0,-1),
-	NEW_OFFSET(-1,-1),
-	NEW_OFFSET(-2,-1),
+	Offset( 2,-1),
+	Offset( 1,-1),
+	Offset( 0,-1),
+	Offset(-1,-1),
+	Offset(-2,-1),
 
-	NEW_OFFSET( 2, 0),
-	NEW_OFFSET( 1, 0),
-	NEW_OFFSET(-1, 0),
-	NEW_OFFSET(-2, 0),
+	Offset( 2, 0),
+	Offset( 1, 0),
+	Offset(-1, 0),
+	Offset(-2, 0),
 
-	NEW_OFFSET( 2, 1),
-	NEW_OFFSET( 1, 1),
-	NEW_OFFSET( 0, 1),
-	NEW_OFFSET(-1, 1),
-	NEW_OFFSET(-2, 1),
+	Offset( 2, 1),
+	Offset( 1, 1),
+	Offset( 0, 1),
+	Offset(-1, 1),
+	Offset(-2, 1),
 
-	NEW_OFFSET( 2, 2),
-	NEW_OFFSET( 1, 2),
-	NEW_OFFSET( 0, 2),
-	NEW_OFFSET(-1, 2),
-	NEW_OFFSET(-2, 2),
+	Offset( 2, 2),
+	Offset( 1, 2),
+	Offset( 0, 2),
+	Offset(-1, 2),
+	Offset(-2, 2),
       }};
 
       EffectKing24::index2offset_t EffectKing24::black_index2offset =
       {{
-	NEW_OFFSET(-2, 2),
-	NEW_OFFSET(-1, 2),
-	NEW_OFFSET( 0, 2),
-	NEW_OFFSET( 1, 2),
-	NEW_OFFSET( 2, 2),
+	Offset(-2, 2),
+	Offset(-1, 2),
+	Offset( 0, 2),
+	Offset( 1, 2),
+	Offset( 2, 2),
 
-	NEW_OFFSET(-2, 1),
-	NEW_OFFSET(-1, 1),
-	NEW_OFFSET( 0, 1),
-	NEW_OFFSET( 1, 1),
-	NEW_OFFSET( 2, 1),
+	Offset(-2, 1),
+	Offset(-1, 1),
+	Offset( 0, 1),
+	Offset( 1, 1),
+	Offset( 2, 1),
 
-	NEW_OFFSET(-2, 0),
-	NEW_OFFSET(-1, 0),
-	NEW_OFFSET( 1, 0),
-	NEW_OFFSET( 2, 0),
+	Offset(-2, 0),
+	Offset(-1, 0),
+	Offset( 1, 0),
+	Offset( 2, 0),
 
-	NEW_OFFSET(-2,-1),
-	NEW_OFFSET(-1,-1),
-	NEW_OFFSET(-0,-1),
-	NEW_OFFSET( 1,-1),
-	NEW_OFFSET( 2,-1),
+	Offset(-2,-1),
+	Offset(-1,-1),
+	Offset(-0,-1),
+	Offset( 1,-1),
+	Offset( 2,-1),
 
-	NEW_OFFSET(-2,-2),
-	NEW_OFFSET(-1,-2),
-	NEW_OFFSET(-0,-2),
-	NEW_OFFSET( 1,-2),
-	NEW_OFFSET( 2,-2),
+	Offset(-2,-2),
+	Offset(-1,-2),
+	Offset(-0,-2),
+	Offset( 1,-2),
+	Offset( 2,-2),
       }};
 
     } // namespace h_estimator
@@ -163,12 +163,12 @@ EffectKing24::estimate(Player attacker, const NumEffectState& state,
     const Offset offset = index2offset[index];
     const Position target = king_position + offset;
     assert((0 <= index) && (index <= 24));
-    if (isOnBoard(target))
+    if (target.isOnBoard())
     {
       const Piece piece = state.getPieceAt(target);
 
       // castle
-      if (isPiece(piece) && (getOwner(piece) == defender))
+      if (piece.isPiece() && (piece.owner() == defender))
       {
 	proof    += proof_weights[index];
 	disproof += disproof_weights[index];

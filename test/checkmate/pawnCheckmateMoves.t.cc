@@ -20,12 +20,12 @@ CPPUNIT_TEST_SUITE_REGISTRATION(PawnCheckmateMovesTest);
 
 void PawnCheckmateMovesTest::testPair()
 {
-  const Position from = newPosition(2,4);
-  const Position to = newPosition(2,3);
+  const Position from = Position(2,4);
+  const Position to = Position(2,3);
   
-  const Move p = newMove(from, to, PPAWN, PTYPE_EMPTY, true, BLACK);
-  const Move np = newMove(from, to, PAWN, PTYPE_EMPTY, false, BLACK);
-  CPPUNIT_ASSERT_EQUAL(np, noPromote(p));
+  const Move p = Move(from, to, PPAWN, PTYPE_EMPTY, true, BLACK);
+  const Move np = Move(from, to, PAWN, PTYPE_EMPTY, false, BLACK);
+  CPPUNIT_ASSERT_EQUAL(np, p.noPromote());
   CPPUNIT_ASSERT(PawnCheckmateMoves::hasParingNoPromote(p));
 }
 

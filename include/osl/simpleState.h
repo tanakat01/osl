@@ -26,7 +26,7 @@ namespace osl
    */
   class NotEmpty{
   public:
-    bool operator()(Position pos) const{ return false; }
+    bool operator()(Position) const{ return false; }
   };
 
   class SimpleState;
@@ -49,7 +49,7 @@ namespace osl
   protected:
     PieceMask usedMask;
     CArray<PieceMask,2> offBoardMask;
-    CArray<Piece,POSITION_SIZE> board;
+    CArray<Piece,Position::SIZE> board;
     /**
      * 以前はonboard pieceのみ登録してあったが，やめる
      */
@@ -82,7 +82,7 @@ namespace osl
      * onBoardでない場合も得られる
      */
     Piece SimpleState::getPieceOf(int num) const{
-      assert(validNum(num));
+      assert(PieceTable::validNumber(num));
       return pieces[num];
     }
     void setPieceOf(int num,Piece p) {
@@ -101,7 +101,7 @@ namespace osl
     }
     template<Player P>
     Position getKingPosition() const{
-      return getPosition(getKingPiece<P>());
+      return getKingPiece<P>().position();
     }
     Position getKingPosition(Player player) const{
       assert(isValid(player));
@@ -113,8 +113,7 @@ namespace osl
 
     void SimpleState::setBoard(Position pos,Piece piece)
     {
-      //assert(isValid(pos));
-      board[static_cast<int>(pos)]=piece;
+      board[pos.index()]=piece;
     }
     PieceMask& getOffBoardMask(Player p) {
       return offBoardMask[playerToIndex(p)];
@@ -124,30 +123,30 @@ namespace osl
       return offBoardMask[playerToIndex(p)];
     }
     const PieceMask& getUsedMask() const {return usedMask;}
-    bool isOffBoardNum(int num) const{
-      return getOffBoardMask(BLACK).isSet(num) ||
-	getOffBoardMask(WHITE).isSet(num);
+    bool isOffBoard(int num) const{
+      return getOffBoardMask(BLACK).isSet(num) 
+	|| getOffBoardMask(WHITE).isSet(num);
     }
     
     template<Player P>
     bool isPawnMaskSet(int x) const{
       Position pos=newPosition(x,(P==BLACK ? 2 : 1));
       Piece p1=getPieceAt(pos);
-      Piece p2=getPieceAt(pos+DirectionTraits<D>::blackOffset);
-      Piece p3=getPieceAt(pos+DirectionTraits<D>::blackOffset*2);
-      Piece p4=getPieceAt(pos+DirectionTraits<D>::blackOffset*3);
-      Piece p5=getPieceAt(pos+DirectionTraits<D>::blackOffset*4);
-      Piece p6=getPieceAt(pos+DirectionTraits<D>::blackOffset*5);
-      Piece p7=getPieceAt(pos+DirectionTraits<D>::blackOffset*6);
-      Piece p8=getPieceAt(pos+DirectionTraits<D>::blackOffset*7);
-      return (isPtypeOMask(p1,newPtypeO(P,PAWN)) &
-	      isPtypeOMask(p2,newPtypeO(P,PAWN)) &
-	      isPtypeOMask(p3,newPtypeO(P,PAWN)) &
-	      isPtypeOMask(p4,newPtypeO(P,PAWN)) &
-	      isPtypeOMask(p5,newPtypeO(P,PAWN)) &
-	      isPtypeOMask(p6,newPtypeO(P,PAWN)) &
-	      isPtypeOMask(p7,newPtypeO(P,PAWN)) &
-	      isPtypeOMask(p8,newPtypeO(P,PAWN)))==0;
+      Piece p2=getPieceAt(pos+DirectionTraits<D>::blackOffset());
+      Piece p3=getPieceAt(pos+DirectionTraits<D>::blackOffset()*2);
+      Piece p4=getPieceAt(pos+DirectionTraits<D>::blackOffset()*3);
+      Piece p5=getPieceAt(pos+DirectionTraits<D>::blackOffset()*4);
+      Piece p6=getPieceAt(pos+DirectionTraits<D>::blackOffset()*5);
+      Piece p7=getPieceAt(pos+DirectionTraits<D>::blackOffset()*6);
+      Piece p8=getPieceAt(pos+DirectionTraits<D>::blackOffset()*7);
+      return (p1.ptypeOMask(newPtypeO(P,PAWN))
+	      & p2.ptypeOMask(newPtypeO(P,PAWN))
+	      & p3.ptypeOMask(newPtypeO(P,PAWN))
+	      & p4.ptypeOMask(newPtypeO(P,PAWN))
+	      & p5.ptypeOMask(newPtypeO(P,PAWN))
+	      & p6.ptypeOMask(newPtypeO(P,PAWN))
+	      & p7.ptypeOMask(newPtypeO(P,PAWN))
+	      & p8.ptypeOMask(newPtypeO(P,PAWN)))==0;
     }
     bool isPawnMaskSet(Player player, int x)const {
       if (player==BLACK)
@@ -166,16 +165,16 @@ namespace osl
      */
     Piece SimpleState::getPieceAt(Position pos) const
     {
-      return board[static_cast<int>(pos)];
+      return board[pos.index()];
     }
     Piece SimpleState::getPieceOnBoard(Position pos) const
     {
-      assert(isOnBoard(pos));
+      assert(pos.isOnBoard());
       return getPieceAt(pos);
     }
 
-    bool isOnBoardNum(int num) const{
-      return isOnBoard(getPieceOf(num));
+    bool isOnBoard(int num) const {
+      return getPieceOf(num).isOnBoard();
     }
     template<Player P,Ptype T>
     bool hasPieceOnStand() const {
@@ -184,22 +183,22 @@ namespace osl
     bool hasPieceOnStand(Player player,Ptype ptype) const{
 #if OSL_WORDSIZE == 64
       /** 
-       * ptypeTable.getIndex(ptype)をconstant 0を返すように変更したので
+       * Ptype_Table.getIndex(ptype)をconstant 0を返すように変更したので
        * 場合分けは本来不要のはず
        */
       return (getOffBoardMask(player).getMask(0)
-	      & ptypeTable.getMaskLow(ptype))!=0;
+	      & Ptype_Table.getMaskLow(ptype))!=0;
 #elif OSL_WORDSIZE == 32
-      return (getOffBoardMask(player).getMask(ptypeTable.getIndex(ptype))
-	      & ptypeTable.getMaskLow(ptype))!=0;
+      return (getOffBoardMask(player).getMask(Ptype_Table.getIndex(ptype))
+	      & Ptype_Table.getMaskLow(ptype))!=0;
 #endif
     }
     /**
      * 持駒の枚数を数える
      */
     int countPiecesOnStand(Player pl,Ptype ptype) const{
-      return countBit(static_cast<mask_int_t>(getOffBoardMask(pl).getMask(ptypeTable.getIndex(ptype))
-		      & ptypeTable.getMaskLow(ptype)));
+      return countBit(static_cast<mask_int_t>(getOffBoardMask(pl).getMask(Ptype_Table.getIndex(ptype))
+		      & Ptype_Table.getMaskLow(ptype)));
     }
     /**
      * diff方向にあるPiece を求める. 
@@ -207,9 +206,9 @@ namespace osl
      */
     Piece nextPiece(Position cur, Offset diff) const
     {
-      assert(diff);
+      assert(! diff.zero());
       cur += diff;
-      while (getPieceAt(cur) == PIECE_EMPTY)
+      while (getPieceAt(cur) == Piece::EMPTY())
 	cur += diff;
       return getPieceAt(cur);
     }
@@ -262,11 +261,11 @@ namespace osl
      */
     bool isEmptyBetween(Position from, Position to,Offset offset,bool pieceExistsAtTo=false) const
     {
-      assert(isOnBoard(from));
-      assert(offset!=OFFSET_ZERO);
-      assert(offset==directionTable.getShortOffset(positionDiff(to,from)));
+      assert(from.isOnBoard());
+      assert(! offset.zero());
+      assert(offset==Direction_Table.getShortOffset(Offset32(to,from)));
       Position pos=from+offset;
-      for (; isEmpty(getPieceAt(pos)); pos+=offset) {
+      for (; getPieceAt(pos).isEmpty(); pos+=offset) {
 	if (!pieceExistsAtTo && pos==to) 
 	  return true;
       }
@@ -280,9 +279,9 @@ namespace osl
      * で，間が全部空白かをチェック
      */
     bool isEmptyBetween(Position from, Position to,bool noSpaceAtTo=false) const{
-      assert(isOnBoard(from));
-      Offset offset=directionTable.getShortOffset(positionDiff(to,from));
-      assert(offset!=OFFSET_ZERO);
+      assert(from.isOnBoard());
+      Offset offset=Direction_Table.getShortOffset(Offset32(to,from));
+      assert(! offset.zero());
       return isEmptyBetween(from,to,offset,noSpaceAtTo);
     }
     /**
@@ -295,11 +294,11 @@ namespace osl
     bool SimpleState::hasEffectFromTo(PtypeO ptypeo,Position attacker,
 				      Position target) const
     {
-      Offset32 offset32=positionDiff(target,attacker);
-      EffectContent effect=ptypeTable.getEffect(ptypeo,offset32);
+      Offset32 offset32=Offset32(target,attacker);
+      EffectContent effect=Ptype_Table.getEffect(ptypeo,offset32);
       if (!hasEffect(effect)) return false;
       if (hasUnblockableEffect(effect))return true;
-      assert(directionTable.getShortOffset(offset32) == effectOffset(effect));
+      assert(Direction_Table.getShortOffset(offset32) == effectOffset(effect));
       return isEmptyBetween(attacker,target,effectOffset(effect));
     }
     /**
@@ -309,9 +308,9 @@ namespace osl
      * @param targetPosition
      */
     bool hasEffectTo(Piece attackerPiece,Position targetPosition) const{
-      assert(isPiece(attackerPiece) && isOnBoard(targetPosition));
-      return hasEffectFromTo(getPtypeO(attackerPiece),
-			     getPosition(attackerPiece),
+      assert(attackerPiece.isPiece() && targetPosition.isOnBoard());
+      return hasEffectFromTo(attackerPiece.ptypeO(),
+			     attackerPiece.position(),
 			     targetPosition);
     }
 
@@ -322,7 +321,7 @@ namespace osl
      * 単にhasEffectByを使えば良い.
      *
      * 一つの駒による王手の場合はattckPieceにその駒を入れる
-     * 複数の駒による王手の場合はPIECE_EMPTYを入れる
+     * 複数の駒による王手の場合はPiece::EMPTY()を入れる
      * fromがoffboardの時は無条件でfalseを返す
      * @param P(template) - 現在の手番(したがって, 前回のmoveはalt(P))
      * @param setPiece(template) - attackPieceに値を入れるかどうか
@@ -330,14 +329,18 @@ namespace osl
      */
     template<Player P,bool setPiece>
     bool lastMoveIsOpenCheck(Position from,Position kingPosition,Piece &attackPiece) const{
-      if (isOffBoard(from)) return false;
-      Offset offset=directionTable.getShortOffset(positionDiff(from,kingPosition));
-      if (offset==OFFSET_ZERO || !isEmptyBetween(kingPosition,from,offset)) return false;
+      if (from.isPieceStand()) 
+	return false;
+      Offset offset=Direction_Table.getShortOffset(Offset32(from,kingPosition));
+      if (offset.zero()
+	  || !isEmptyBetween(kingPosition,from,offset)) 
+	return false;
       Piece p;
       Position pos;
-      for (pos=from+offset;isEmpty(p=getPieceAt(pos));pos+=offset);
-      if (isOnBoardByOwner<PlayerTraits<P>::opponent>(p) 
-	 && hasEffect(ptypeTable.getEffect(getPtypeO(p),pos,kingPosition)))
+      for (pos=from+offset;isEmpty(p=getPieceAt(pos));pos+=offset)
+	;
+      if (p.isOnBoardByOwner<PlayerTraits<P>::opponent>() 
+	  && hasEffect(Ptype_Table.getEffect(p.ptypeO(),pos,kingPosition)))
       {
 	if (setPiece) attackPiece=p;
 	return true;
@@ -347,25 +350,26 @@ namespace osl
 
     /**
      * 一手前の手が王手かどうか.
-     * 一つの駒による王手の場合はattckPieceにその駒を入れる
-     * 複数の駒による王手の場合はPIECE_EMPTYを入れる
+     * 一つの駒による王手の場合はattck_pieceにその駒を入れる
+     * 複数の駒による王手の場合はPiece::EMPTY()を入れる
      * @param P(template) - 現在の手番(したがって, 前回のmoveはalt(P))
      */
     template<Player P>
-    bool lastMoveIsCheck(Move lastMove,Piece &attackPiece) const{
-      assert(lastMove);
-      assert(getPlayer(lastMove)==alt(P));
-      attackPiece=PIECE_EMPTY;
-      Position kingPosition=getPosition(getPieceOf(KingTraits<P>::index));
-      Position lastTo=getTo(lastMove);
-      Position lastFrom=getFrom(lastMove);
-      Piece lastPiece=getPieceAt(lastTo);
-      if (hasEffectTo(lastPiece,kingPosition)) {
-	if (!lastMoveIsOpenCheck<P,false>(getFrom(lastMove),kingPosition,attackPiece))
-	  attackPiece=lastPiece;
+    bool lastMoveIsCheck(Move last_move, Piece& attack_piece) const{
+      assert(! last_move.isPass());
+      assert(last_move.player() == alt(P));
+      attack_piece = Piece::EMPTY();
+      const Position king_position = getPieceOf(KingTraits<P>::index).position();
+      const Position last_to   = last_move.to();
+      const Position last_from = last_move.from();
+      const Piece last_piece=getPieceAt(last_to);
+      if (hasEffectTo(last_piece, king_position)) {
+	if (! lastMoveIsOpenCheck<P,false>(last_move.from(), king_position,
+					   attack_piece))
+	  attack_piece=last_piece;
 	return true;
       }
-      return lastMoveIsOpenCheck<P,true>(lastFrom,kingPosition,attackPiece);
+      return lastMoveIsOpenCheck<P,true>(last_from,king_position,attack_piece);
     }
 
     // 繰返し
@@ -378,7 +382,7 @@ namespace osl
       for (int num=first; num<last; ++num)
       {
 	Piece p=getPieceOf(num);
-	if (isOnBoardByOwner<P>(p)) {
+	if (p.isOnBoardByOwner<P>()) {
 	  func(p);
 	}
       }
@@ -390,7 +394,7 @@ namespace osl
     void forEachEffectOfPieceDir(Position piecePosition,Action & action,Int2Type<false>) const {}
     template<Player P,Ptype Type,class Action,Direction Dir>
     void forEachEffectOfPieceDir(Position piecePosition,Action & action,Int2Type<true>) const {
-      const Offset offset=DirectionPlayerTraits<Dir,P>::offset;
+      const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
       action.template doAction<P>(getPieceAt(piecePosition),piecePosition+offset);
     }
 
@@ -406,10 +410,10 @@ namespace osl
     template<Player P,Ptype Type,class Action,Direction Dir>
     void forEachEffectOfPieceLongDir(Position piecePosition,Action & action,Int2Type<true>) const {
       Piece piece=getPieceAt(piecePosition);
-      const Offset offset=DirectionPlayerTraits<Dir,P>::offset;
-      assert(offset!=35);
+      const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
+      assert(offset.intValue() != 35);
       Position pos=piecePosition+offset;
-      for (;isEmpty(getPieceAt(pos));pos+=offset)
+      for (;getPieceAt(pos).isEmpty();pos+=offset)
 	action.template doAction<P>(piece,pos);
       action.template doAction<P>(piece,pos);
     }
@@ -458,13 +462,13 @@ namespace osl
 
     template<Player P>
     bool hasEffectBy(Position pos) const{
-      return hasEffectPiece<P>(pos)!=PIECE_EMPTY;
+      return hasEffectPiece<P>(pos) != Piece::EMPTY();
     }
     bool hasEffectBy(Player player,Position pos) const{
       if (player==BLACK)
-	return hasEffectBy<BLACK>(pos)!=PIECE_EMPTY;
+	return hasEffectBy<BLACK>(pos);
       else
-	return hasEffectBy<WHITE>(pos)!=PIECE_EMPTY;
+	return hasEffectBy<WHITE>(pos);
     }
     /**
      * 
@@ -475,7 +479,7 @@ namespace osl
     /**
      * @param P(template) - 利きをつけている側のプレイヤ
      * @param target - 利きをつけられた場所
-     * @param attackerPiece - multiple attackの場合はPIECE_EMPTY
+     * @param attackerPiece - multiple attackの場合はPiece::EMPTY()
      *        そうでないなら利きをつけている駒を返す
      */
     template<Player P>
@@ -520,10 +524,10 @@ namespace osl
 
     template<Player P,class Action>
     void forEachEffectPtypeDirection(Position pos,Action & action,Direction dir,Ptype ptype,Int2Type<true> canMove) const{
-      Position pos1=pos-directionTable.template getOffset<P>(dir);
+      Position pos1=pos-Direction_Table.template getOffset<P>(dir);
       Piece p=getPieceAt(pos1);
-      PtypeO ptypeo=getPtypeO(p);
-      if (ptypeTable.getShortMoveMask(P,ptypeo,dir)!=0 && unpromote(getPtype(ptypeo))==ptype) {
+      PtypeO ptypeo=p.ptypeO();
+      if (Ptype_Table.getShortMoveMask(P,ptypeo,dir)!=0 && unpromote(getPtype(ptypeo))==ptype) {
 	action.template doAction<P>(p,pos);
       }
     }
@@ -542,14 +546,12 @@ namespace osl
     template<Direction Dir,Player P>
     bool hasEffectDir(Position to) const{
       BOOST_STATIC_ASSERT((DirectionTraits<Dir>::isLong));
-      const Offset offset=DirectionPlayerTraits<Dir,P>::offset;
+      const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
       Piece p;
-      for (Position pos=to-offset;isEmpty(p=getPieceAt(pos));pos-=offset);
-      /**
-       * PTYPE_EDGEがきても大丈夫だが，assertが入ってしまったので
-       */
-      if (isOnBoardByOwner<P>(p) &&
-	 (ptypeTable.getMoveMask(getPtype(p))&DirectionTraits<Dir>::mask)!=0)
+      for (Position pos=to-offset;(p=getPieceAt(pos)).isEmpty();pos-=offset)
+	;
+      if (p.isOnBoardByOwner<P>() 
+	  && (Ptype_Table.getMoveMask(p.ptype())&DirectionTraits<Dir>::mask)!=0)
 	return true;
       return false;
     }
@@ -565,8 +567,8 @@ namespace osl
   template<class Action>
   void SimpleState::forEachEffectOfPiece(Piece piece,Action & action) const 
   {
-    Position piecePosition=getPosition(piece);
-    switch(getPtypeO(piece)) {
+    Position piecePosition = piece.position();
+    switch (piece.ptypeO()) {
     case NEW_PTYPEO(WHITE,PAWN): forEachEffectOfPiece<WHITE,PAWN,Action>(piecePosition,action); break;
     case NEW_PTYPEO(WHITE,LANCE): forEachEffectOfPiece<WHITE,LANCE,Action>(piecePosition,action); break;
     case NEW_PTYPEO(WHITE,KNIGHT): forEachEffectOfPiece<WHITE,KNIGHT,Action>(piecePosition,action); break;
@@ -616,15 +618,15 @@ namespace osl
       forEachEffectPtypeDirection<P,Type,U,Action>(pos,action);
     }
     else{
-      Position pos1=pos-DirectionPlayerTraits<U,P>::offset;
+      Position pos1=pos-DirectionPlayerTraits<U,P>::offset();
       Piece p=getPieceAt(pos1);
-      if (isEmpty(p)) {
-	pos1-=DirectionPlayerTraits<U,P>::offset;
-	while(isEmpty(p=getPieceAt(pos1))) {
-	  pos1-=DirectionPlayerTraits<U,P>::offset;
+      if (p.isEmpty()) {
+	pos1-=DirectionPlayerTraits<U,P>::offset();
+	while((p=getPieceAt(pos1)).isEmpty()) {
+	  pos1-=DirectionPlayerTraits<U,P>::offset();
 	}
-	PtypeO ptypeo=getPtypeO(p);
-	int moveMask=ptypeTable.getMoveMask(getPtype(ptypeo))&
+	PtypeO ptypeo=p.ptypeO();
+	int moveMask=Ptype_Table.getMoveMask(getPtype(ptypeo))&
 	  DirectionTraits<LONG_U>::mask;
 	int playerMask= (~(static_cast<signed int>(ptypeo)>>31)) ^
 	  PlayerTraits<P>::mask;
@@ -633,8 +635,8 @@ namespace osl
 	}
       }
       else{
-	PtypeO ptypeo=getPtypeO(p);
-	int moveMask=ptypeTable.getMoveMask(getPtype(ptypeo))&
+	PtypeO ptypeo=p.ptypeO();
+	int moveMask=Ptype_Table.getMoveMask(getPtype(ptypeo))&
 	  (DirectionTraits<U>::mask|DirectionTraits<LONG_U>::mask);
 	int playerMask= (~(static_cast<signed int>(ptypeo)>>31)) ^
 	  PlayerTraits<P>::mask;
@@ -646,14 +648,14 @@ namespace osl
     if (Type==BISHOP) {
       for (int num=36;num<=37;num++) {
 	Piece p=getPieceOf(num);
-	if (isOnBoardByOwner<P>(p)) {
-	  Position pos1=getPosition(p);
-	  EffectContent effect=ptypeTable.getEffectNotLongU(getPtypeO(p),pos,pos1);
+	if (p.isOnBoardByOwner<P>()) {
+	  Position pos1=p.position();
+	  EffectContent effect=Ptype_Table.getEffectNotLongU(p.ptypeO(),pos,pos1);
 	  if (hasEffect(effect)) {
 	    Offset offset=effectOffset(effect);
 	    Position pos2=pos1+offset;
 	    do{
-	      if (!isEmpty(getPieceAt(pos2))) goto retryBIshop;
+	      if (! getPieceAt(pos2).isEmpty()) goto retryBIshop;
 	      pos2+=offset;
 	    } while(pos2!=pos);
 	    action.template doAction<P>(p,pos);
@@ -665,14 +667,14 @@ namespace osl
     else if (Type==ROOK) {
       for (int num=38;num<=39;num++) {
 	Piece p=getPieceOf(num);
-	if (isOnBoardByOwner<P>(p)) {
-	  Position pos1=getPosition(p);
-	  EffectContent effect=ptypeTable.getEffectNotLongU(getPtypeO(p),pos,pos1);
+	if (p.isOnBoardByOwner<P>()) {
+	  Position pos1=p.position();
+	  EffectContent effect=Ptype_Table.getEffectNotLongU(p.ptypeO(),pos,pos1);
 	  if (hasEffect(effect)) {
 	    Offset offset=effectOffset(effect);
 	    Position pos2=pos1+offset;
 	    do{
-	      if (!isEmpty(getPieceAt(pos2))) goto retryRook;
+	      if (! getPieceAt(pos2).isEmpty()) goto retryRook;
 	      pos2+=offset;
 	    } while(pos2!=pos);
 	    action.template doAction<P>(p,pos);
@@ -706,35 +708,35 @@ namespace osl
   {
     for (int i=0;i<U;i++) {
       Direction dir=static_cast<Direction>(i);
-      Position pos1=pos-directionTable.template getOffset<P>(dir);
+      Position pos1=pos-Direction_Table.template getOffset<P>(dir);
       Piece p=getPieceAt(pos1);
-      PtypeO ptypeo=getPtypeO(p);
-      if (ptypeTable.getShortMoveMask(P,ptypeo,dir)!=0) {
+      PtypeO ptypeo=p.ptypeO();
+      if (Ptype_Table.getShortMoveMask(P,ptypeo,dir)!=0) {
 	action.template doAction<P>(p,pos);
 	if (CheckDoneIf<checkDone>::done(action)) return;
       }
     }
     for (int i=U+1;i<=SHORT_DIRECTION_MAX;i++) {
       Direction dir=static_cast<Direction>(i);
-      Position pos1=pos-directionTable.template getOffset<P>(dir);
+      Position pos1=pos-Direction_Table.template getOffset<P>(dir);
       Piece p=getPieceAt(pos1);
-      PtypeO ptypeo=getPtypeO(p);
-      if (ptypeTable.getShortMoveMask(P,ptypeo,dir)!=0) {
+      PtypeO ptypeo=p.ptypeO();
+      if (Ptype_Table.getShortMoveMask(P,ptypeo,dir)!=0) {
 	action.template doAction<P>(p,pos);
 	if (CheckDoneIf<checkDone>::done(action)) return;
       }
     }
     // U
     {
-      Position pos1=pos-DirectionPlayerTraits<U,P>::offset;
+      Position pos1=pos-DirectionPlayerTraits<U,P>::offset();
       Piece p=getPieceAt(pos1);
-      if (isEmpty(p) || positionCheck(pos1)) {
-	pos1-=DirectionPlayerTraits<U,P>::offset;
-	while(isEmpty(p=getPieceAt(pos1)) || positionCheck(pos1)) {
-	  pos1-=DirectionPlayerTraits<U,P>::offset;
+      if (p.isEmpty() || positionCheck(pos1)) {
+	pos1-=DirectionPlayerTraits<U,P>::offset();
+	while((p=getPieceAt(pos1), p.isEmpty()) || positionCheck(pos1)) {
+	  pos1-=DirectionPlayerTraits<U,P>::offset();
 	}
-	PtypeO ptypeo=getPtypeO(p);
-	int moveMask=ptypeTable.getMoveMask(getPtype(ptypeo))&
+	PtypeO ptypeo=p.ptypeO();
+	int moveMask=Ptype_Table.getMoveMask(getPtype(ptypeo))&
 	  DirectionTraits<LONG_U>::mask;
 	int playerMask= (~(static_cast<signed int>(ptypeo)>>31)) ^
 	  PlayerTraits<P>::mask;
@@ -744,8 +746,8 @@ namespace osl
 	}
       }
       else{
-	PtypeO ptypeo=getPtypeO(p);
-	int moveMask=ptypeTable.getMoveMask(getPtype(ptypeo))&
+	PtypeO ptypeo=p.ptypeO();
+	int moveMask=Ptype_Table.getMoveMask(getPtype(ptypeo))&
 	  (DirectionTraits<U>::mask|DirectionTraits<LONG_U>::mask);
 	int playerMask= (~(static_cast<signed int>(ptypeo)>>31)) ^
 	  PlayerTraits<P>::mask;
@@ -757,14 +759,14 @@ namespace osl
     }
     for (int num=36;num<=39;num++) {
       Piece p=getPieceOf(num);
-      if (isOnBoardByOwner<P>(p)) {
-	Position pos1=getPosition(p);
-	EffectContent effect=ptypeTable.getEffectNotLongU(getPtypeO(p),pos1,pos);
+      if (p.isOnBoardByOwner<P>()) {
+	Position pos1=p.position();
+	EffectContent effect=Ptype_Table.getEffectNotLongU(p.ptypeO(),pos1,pos);
 	if (hasEffect(effect)) {
 	  Offset offset=effectOffset(effect);
 	  Position pos2=pos1+offset;
 	  do{
-	    if (!isEmpty(getPieceAt(pos2)) && !positionCheck(pos2)) goto retry;
+	    if (! getPieceAt(pos2).isEmpty() && !positionCheck(pos2)) goto retry;
 	    pos2+=offset;
 	  } while(pos2!=pos);
 	  action.template doAction<P>(p,pos);
@@ -807,12 +809,12 @@ namespace osl
 			 Piece& oldPiece, int& num)
     {
       oldPiece=s.getPieceAt(from);
-      Piece newPiece=promoteWithMask(oldPiece,promoteMask);
+      Piece newPiece=oldPiece.promoteWithMask(promoteMask);
       newPiece+=(to-from);
-      num=getNum(oldPiece);
+      num=oldPiece.number();
       s.setPieceOf(num,newPiece);
       s.setBoard(to,newPiece);
-      s.setBoard(from,PIECE_EMPTY);
+      s.setBoard(from,Piece::EMPTY());
     }
     static void epilogue(SimpleState& s, Position from, Position to,
 			 Piece oldPiece, int num)
@@ -820,7 +822,7 @@ namespace osl
       // 自分自身の効きを外す
       s.setPieceOf(num,oldPiece);
       s.setBoard(from,oldPiece);
-      s.setBoard(to,PIECE_EMPTY);
+      s.setBoard(to,Piece::EMPTY());
     }
     template <typename F>
     static void doUndoSimpleMove(SimpleState& s, 
@@ -857,20 +859,20 @@ namespace osl
 #if OSL_WORDSIZE == 64
       numIndex=0;
       const mask_t ownMochigoma=
-	s.getOffBoardMask(P).getMask(0) & ptypeTable.getMaskLow(ptype);
+	s.getOffBoardMask(P).getMask(0) & Ptype_Table.getMaskLow(ptype);
       assert(ownMochigoma!=(mask_t)0 || (s.dump(), 0));
       num=numLow=bsf(ownMochigoma);
 #elif OSL_WORDSIZE == 32
-      numIndex=ptypeTable.getIndex(ptype);
+      numIndex=Ptype_Table.getIndex(ptype);
       const mask_t ownMochigoma=
-	s.getOffBoardMask(P).getMask(numIndex) & ptypeTable.getMaskLow(ptype);
+	s.getOffBoardMask(P).getMask(numIndex) & Ptype_Table.getMaskLow(ptype);
       assert(ownMochigoma!=0 || (s.dump(), 0));
       numLow=bsf(ownMochigoma);
       num=numLow|(numIndex<<5);
 #endif
       oldPiece=s.getPieceOf(num);
       Piece p=oldPiece;
-      p+=to-OFFBOARD;
+      p += to-Position::STAND();
 
       s.setPieceOf(num,p);
       s.setBoard(to,p);
@@ -882,7 +884,7 @@ namespace osl
 			 int numIndex, int numLow)
     {
       s.getOffBoardMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
-      s.setBoard(to,PIECE_EMPTY);
+      s.setBoard(to,Piece::EMPTY());
       s.setPieceOf(num,oldPiece);
     }
     template <typename F>
@@ -920,20 +922,20 @@ namespace osl
 		  Ptype& capturePtype, Piece& oldPiece, int& num0, 
 		  int& num1, int& num1Index, mask_t& num1Mask)
     {
-      capturePtype=getPtype(target);
-      num1=getNum(target);
+      capturePtype=target.ptype();
+      num1=target.number();
       num1Index=PieceMask::numToIndex(num1);
       num1Mask=PieceMask::numToMask(num1);
 
       s.getOffBoardMask(P).xorMask(num1Index,num1Mask);
       oldPiece=s.getPieceAt(from);
-      Piece newPiece=promoteWithMask(oldPiece,promoteMask);
+      Piece newPiece=oldPiece.promoteWithMask(promoteMask);
       newPiece+=(to-from);
-      num0=getNum(oldPiece);
+      num0=oldPiece.number();
       s.setPieceOf(num0,newPiece);
-      s.setPieceOf(num1,captured(target));
+      s.setPieceOf(num1,target.captured());
       s.setBoard(to,newPiece);
-      s.setBoard(from,PIECE_EMPTY);
+      s.setBoard(from,Piece::EMPTY());
     }
 
     static 

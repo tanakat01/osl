@@ -26,16 +26,16 @@ namespace osl
        */
       template<Player P,Ptype Type>
       void doActionPtype(Piece p1,Position to){
-	Position from=getPosition(p1); 
+	Position from=p1.position(); 
 	if(canPromote(Type) &&
-	   !isPromoted(p1) &&
-	   (canPromotePosition<P>(to) || canPromotePosition<P>(from))){
+	   !p1.isPromotedNotKingGold() &&
+	   (to.canPromote<P>() || from.canPromote<P>())){
 	  ac.unknownMove(from,to,state.getPieceAt(to),promote(Type),true,P);
 	}
 	if(!canPromote(Type) ||
 	   PtypePlayerTraits<Type,P>::canDropTo(to) ||
-	   isPromoted(p1)){
-	  ac.unknownMove(from,to,state.getPieceAt(to),getPtype(p1),false,P);
+	   p1.isPromotedNotKingGold()){
+	  ac.unknownMove(from,to,state.getPieceAt(to),p1.ptype(),false,P);
 	}
       }
       /**
@@ -44,11 +44,11 @@ namespace osl
       template<Player P>
       void doAction(Piece p1,Position to)
       {
-	Position from=getPosition(p1); 
-	Ptype ptype=getPtype(p1);
+	Position from=p1.position(); 
+	Ptype ptype=p1.ptype();
 	if(canPromote(ptype))
 	{
-	  if (canPromotePosition<P>(to))
+	  if (to.canPromote<P>())
 	  {
 	    ac.unknownMove(from,to,state.getPieceAt(to),promote(ptype),true,P);
 	    if(canDropTo<P>(ptype,to))
@@ -56,7 +56,7 @@ namespace osl
 	      ac.unknownMove(from,to,state.getPieceAt(to),ptype,false,P);
 	    }
 	  }
-	  else if (canPromotePosition<P>(from))
+	  else if (from.canPromote<P>())
 	  {
 	    ac.unknownMove(from,to,state.getPieceAt(to),promote(ptype),true,P);
 	    ac.unknownMove(from,to,state.getPieceAt(to),ptype,false,P);

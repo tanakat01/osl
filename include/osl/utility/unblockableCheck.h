@@ -24,13 +24,13 @@ namespace osl
 	Piece attacker_piece;
 	if (state.hasEffectBy(alt(target), king_position, attacker_piece))
 	{
-	  if (attacker_piece == PIECE_EMPTY)
+	  if (attacker_piece == Piece::EMPTY())
 	    return true;	// multiple pieces
 
 	  // sigle check
-	  const Position from = getPosition(attacker_piece);
+	  const Position from = attacker_piece.position();
 	  const EffectContent effect
-	    = ptypeTable.getEffect(getPtypeO(attacker_piece), 
+	    = Ptype_Table.getEffect(attacker_piece.ptypeO(), 
 				   from, king_position);
 	  return hasUnblockableEffect(effect);
 	}

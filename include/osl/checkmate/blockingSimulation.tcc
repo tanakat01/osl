@@ -73,7 +73,7 @@ proof(State& state, PathEncoding& path,
   for (; p!=record->moves.end(); ++p)
   {
     if (p->flags.isSet(MoveFlags::Solved)
-	&& (getTo(p->move) == getTo(move.move)))
+	&& (p->move.to() == move.move.to()))
       break;
   }
 #ifdef CHECKMATE_DEBUG
@@ -98,13 +98,13 @@ proofSibling(State& state, PathEncoding& path, CheckHashRecord *record,
 #ifdef CHECKMATE_DEBUG
   static stat::Ratio proven("blocking proof:sibling");
 #endif
-  const Position to = getTo(guide.move);
+  const Position to = guide.move.to();
   for (CheckMoveList::iterator p=record->moves.begin();
        p!=record->moves.end(); ++p)
   {
     if (! record->filter.isTarget(p->flags))
       continue;
-    if (getTo(p->move) == to)
+    if (p->move.to() == to)
     {
       if (! p->record)
       {

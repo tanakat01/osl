@@ -59,7 +59,7 @@ void RepetitionCounterTest::testEmpty()
     "P-00KA\n"
     "+\n";
   HashEffectState state((CsaString(stateString).getInitialState()));
-  const Move m = newDrop(newPosition(7,1),GOLD,BLACK);
+  const Move m = Move(Position(7,1),GOLD,BLACK);
   const HashKey new_key = state.getHash().newHashWithMove(m);
 
   RepetitionCounter counter;
@@ -252,7 +252,7 @@ void RepetitionCounterTest::testFile(const std::string& filename)
     counter.push(state, move);
     const RepetitionCounter copy(counter);
     const HashKey new_key = state.getHash().newHashWithMove(move);
-    const Player turn = getPlayer(move);
+    const Player turn = move.player();
     counter.pop(turn, new_key);
     counter.push(state, move);
     CPPUNIT_ASSERT(copy == counter);

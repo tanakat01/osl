@@ -12,7 +12,7 @@ osl::MoveStack::MoveStack()
 void osl::MoveStack::clear()
 {
   data.clear(); 
-  data.push_back(MOVE_INVALID);
+  data.push_back(Move::PASS());
 }
 
 void osl::MoveStack::dump() const

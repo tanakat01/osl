@@ -73,7 +73,7 @@ namespace osl
        * CAVEAT: -1 だと王手延長で depth が-1になった時にはまる
        */
       enum { InitialDepth = -128, };
-      QuiescenceRecord () : bestMove(MOVE_INVALID), 
+      QuiescenceRecord () : bestMove(Move::PASS()), 
 			    upper_depth(InitialDepth), lower_depth(InitialDepth),
 			    static_value_type(UNKOWN), oracle_age(0)
       {

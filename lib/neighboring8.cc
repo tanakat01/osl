@@ -1,6 +1,8 @@
 /* neighboring8.cc
  */
 #include "osl/neighboring8.h"
+#include <iostream>
+
 osl::Neighboring8::
 Table::Table()
 {
@@ -16,21 +18,26 @@ Table::init(const Player player)
     const Ptype ptype = static_cast<Ptype>(p);
     assert(isPiece(ptype));
     const PtypeO ptypeo = newPtypeO(player, ptype);
-    const int mask = ptypeTable.getMoveMask(ptype);
+    const int mask = Ptype_Table.getMoveMask(ptype);
     for (int d=DIRECTION_MIN; d<=DIRECTION_MAX; ++d)
     {
       const Direction direction = static_cast<Direction>(d);
       if (! (mask & (1<<direction)))
 	continue;
-      const Offset offset = directionTable.getOffset(player, direction);
-      const int x = getDx(offset);
-      const int y = getDy(offset);
+      const Offset offset = Direction_Table.getOffset(player, direction);
+      if (offset.zero())
+      {
+	std::cerr << player << " " << direction << "\n";
+      }
+      assert(! offset.zero());
+      const int x = offset.dx();
+      const int y = offset.dy();
       for (int dy=-1; dy<=1; ++dy)
       {
 	for (int dx=-1; dx<=1; ++dx)
 	{
-	  const Offset32 offset32 = newOffset32(x+dx, y+dy);
-	  table[ptypeOIndex(ptypeo)][offset32Index(offset32)].
+	  const Offset32 offset32 = Offset32(x+dx, y+dy);
+	  table[ptypeOIndex(ptypeo)][offset32.index()].
 	    has_unblockable_effect = true;
 	}
       }
@@ -44,9 +51,9 @@ Table::init(const Player player)
 	  const int long_y = y*i;
 	  const int target_x = x*(i+1);
 	  const int target_y = y*(i+1);
-	  const Offset32 offset32 = newOffset32(target_x, target_y);
-	  Entry& e = table[ptypeOIndex(ptypeo)][offset32Index(offset32)];
-	  e.nearest = newOffset(long_x, long_y);
+	  const Offset32 offset32 = Offset32(target_x, target_y);
+	  Entry& e = table[ptypeOIndex(ptypeo)][offset32.index()];
+	  e.nearest = Offset(long_x, long_y);
 	}
 	for (int i=1; i<9; ++i)
 	{
@@ -62,12 +69,12 @@ Table::init(const Player player)
 	      const int target_x = long_x+dx;
 	      if ((target_x < -8) || (8 < target_x))
 		continue;
-	      const Offset32 offset32 = newOffset32(target_x, target_y);
-	      Entry& e = table[ptypeOIndex(ptypeo)][offset32Index(offset32)];
+	      const Offset32 offset32 = Offset32(target_x, target_y);
+	      Entry& e = table[ptypeOIndex(ptypeo)][offset32.index()];
 	      // 近いところ優先
-	      if (! e.nearest)
+	      if (e.nearest.zero())
 	      {		
-		e.nearest = newOffset(long_x, long_y);
+		e.nearest = Offset(long_x, long_y);
 	      }
 	    }
 	  }

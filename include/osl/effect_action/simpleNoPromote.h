@@ -19,13 +19,13 @@ namespace osl
       SimpleNoPromote(Action & a) :ac(a){}
       template<Player P,Ptype Type>
       void doActionPtype(Piece p1,Position to){
-	if(!isPromoted(p1))
-	  ac.simpleMove(getPosition(p1),to,Type,false,P);
+	if(!p1.isPromoted())
+	  ac.simpleMove(p1.position(),to,Type,false,P);
       }
       template<Player P>
       void doAction(Piece p1,Position to){
-	if(!isPromoted(p1))
-	  ac.simpleMove(getPosition(p1),to,getPtype(p1),false,P);
+	if(!p1.isPromoted())
+	  ac.simpleMove(p1.position(),to,p1.ptype(),false,P);
       }
       bool done() const{ return false;}
     };

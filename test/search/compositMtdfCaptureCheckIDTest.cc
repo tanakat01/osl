@@ -50,7 +50,7 @@ struct Loader
 } loader;
 }
 
-const Move move61rook = newMove(OFFBOARD,newPosition(6,1),ROOK,PTYPE_EMPTY,false,BLACK);
+const Move move61rook = Move(Position::STAND(),Position(6,1),ROOK,PTYPE_EMPTY,false,BLACK);
 
 compositMtdfCaptureCheckIDTest::compositMtdfCaptureCheckIDTest()
 {
@@ -101,8 +101,8 @@ void compositMtdfCaptureCheckIDTest::testDriverOneMove(){
     TableAnalyzer analyzer(table,recorder.stream());
     analyzer.examineTopLevel(eState, 10);
   }
-  CPPUNIT_ASSERT_EQUAL(MOVE_INVALID, best500);
-  CPPUNIT_ASSERT_EQUAL(MOVE_INVALID, best500ID);
+  CPPUNIT_ASSERT_EQUAL(Move::PASS(), best500);
+  CPPUNIT_ASSERT_EQUAL(Move::PASS(), best500ID);
 }
 
 void compositMtdfCaptureCheckIDTest::testDriverTwoMove(){
@@ -167,8 +167,8 @@ void compositMtdfCaptureCheckIDTest::testDriverThreeMove(){
     TableAnalyzer analyzer(table,recorder.stream());
     analyzer.examineTopLevel(eState, 10);
   }
-  CPPUNIT_ASSERT_EQUAL(MOVE_INVALID, bestMove);
-  CPPUNIT_ASSERT_EQUAL(MOVE_INVALID, bestMoveID);
+  CPPUNIT_ASSERT_EQUAL(Move::PASS(), bestMove);
+  CPPUNIT_ASSERT_EQUAL(Move::PASS(), bestMoveID);
 }
 
 void compositMtdfCaptureCheckIDTest::testBugSearch(){
@@ -210,10 +210,10 @@ void compositMtdfCaptureCheckIDTest::testBugSearch(){
   CPPUNIT_ASSERT_EQUAL(bestMove, bestMoveID);
 #endif
   // iterative deepening をすると，浅い読みの結果の影響で 賢く? 75歩と突っ掛けることを避けられる
-  // const Move move77ka = newMove(newPosition(8,8),newPosition(7,7),BISHOP,PTYPE_EMPTY,false,BLACK);
+  // const Move move77ka = Move(Position(8,8),Position(7,7),BISHOP,PTYPE_EMPTY,false,BLACK);
 
   // 定跡としては 46の銀 が 57 に居るうちにしかけたほうが，-45歩が銀にあたらないので有利だが，まあ妥当な仕掛け
-  const Move move35fu = newMove(newPosition(3,6),newPosition(3,5),PAWN,PTYPE_EMPTY,false,BLACK);
+  const Move move35fu = Move(Position(3,6),Position(3,5),PAWN,PTYPE_EMPTY,false,BLACK);
   CPPUNIT_ASSERT_EQUAL(move35fu, bestMoveID);
 }
 
@@ -250,7 +250,7 @@ void compositMtdfCaptureCheckIDTest::testInfty(){
   recorder.setLogMargin(150);
   SimpleHashTable table(1000000,1);
   MtdfWithTable mtdfSearcher(eState,recorder,&table);
-  Move best500ID = mtdfSearcher.computeBestMoveIteratively(1000,MOVE_INVALID,
+  Move best500ID = mtdfSearcher.computeBestMoveIteratively(1000,Move::PASS(),
 							   200,600,10000);
   TableAnalyzer analyzer(table,recorder.stream());
   analyzer.examineTopLevel(eState, 10);
@@ -264,7 +264,7 @@ void compositMtdfCaptureCheckIDTest::testInfty(){
 
   // iteration を100づつ行うと早く終わるが，読みが貧弱になる
   // 101 づつににしても変わらない。要追求
-  CPPUNIT_ASSERT_EQUAL(newDrop(newPosition(3,3), PAWN, BLACK), best500ID);
+  CPPUNIT_ASSERT_EQUAL(Move(Position(3,3), PAWN, BLACK), best500ID);
 }
 
 /* ------------------------------------------------------------------------- */

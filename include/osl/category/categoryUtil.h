@@ -141,7 +141,7 @@ namespace osl
 	    computeDiffAfterMoveForRP(*env.state, *p);
 	  const size_t index = Category::getIndex(env, *p, diff);
 	  const int moveProb = Category::probTable[index];
-	  assert(isValid(*p));
+	  assert(p->isValid());
 	  if (! Category::isKingEscape)
 	  {
 	    if (moveProb <= limit) 
@@ -165,7 +165,7 @@ namespace osl
 	{
 	  if (PawnDropCheckmate_t::isMember(*env.state, *p))
 	    continue;
-	  assert(isValid(*p));
+	  assert(p->isValid());
 	  out.push_back(*p, Category::probTable[0]);
 	}
 	// no need to sort here

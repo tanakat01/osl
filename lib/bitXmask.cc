@@ -12,7 +12,7 @@ osl::BoardTable::BoardTable(){
   for(int x=9;x>0;x--)
     for(int y=1;y<=9;y++){
       Position pos=newPosition(x,y);
-      setMask[pos]=1<<x;
+      setMask[pos.index()]=1<<x;
     }
 }
 

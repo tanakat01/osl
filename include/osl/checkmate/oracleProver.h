@@ -43,7 +43,7 @@ namespace osl
       template <Player Attacker>
       bool proofLose(State& state, const PathEncoding& path,
 		     ProofOracleDefense<Attacker> oracle,
-		     Move lastMove=MOVE_INVALID);
+		     Move lastMove=Move::PASS());
       // private:
       template <Player P>
       void attack(CheckHashRecord *record, ProofOracleAttack<P> oracle);

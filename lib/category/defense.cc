@@ -30,7 +30,7 @@ struct osl::category::AddSupport::Test
   int value;
   Test(const CategoryEnv::effect_state_t *s, Player t)
     : state(s), turn(t),
-      result(PIECE_EMPTY), supported(1), value(0)
+      result(Piece::EMPTY()), supported(1), value(0)
   {
   }
   /**
@@ -39,8 +39,8 @@ struct osl::category::AddSupport::Test
   void operator()(Position pos)
   {
     const Piece target = state->getPieceAt(pos);
-    assert(isPiece(target));
-    if ((getOwner(target) == turn)
+    assert(target.isPiece());
+    if ((target.owner() == turn)
 	&& state->hasEffectBy(alt(turn), pos))
     {
       update(pos, target);
@@ -56,7 +56,7 @@ struct osl::category::AddSupport::Test
     const bool supported = state->hasEffectBy(turn, pos);
     if ((! this->supported) && supported)
       return;
-    const int targetVal = ptypeEvalTable.getVal(getPtype(target));
+    const int targetVal = Ptype_Eval_Table.getVal(target.ptype());
     if (((! supported) && this->supported)
 	|| (targetVal > value))
     {
@@ -74,19 +74,19 @@ struct osl::category::AddSupport::Test
 std::pair<bool,size_t> osl::category::
 AddSupport::getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
 {
-  const Player turn = getPlayer(move);
+  const Player turn = move.player();
   assert(env.state->getTurn() == turn);
   Test selector(env.state, turn);
   EffectUtil::forEachEffectPieceOfMove(*env.state, move, selector);
-  if (! isPiece(selector.result))
+  if (! selector.result.isPiece())
     return std::make_pair(false,0u);
     
   const Piece attacker 
     = EffectUtil::cheapestPiece(alt(turn), *env.state, 
-				getPosition(selector.result));
+				selector.result.position());
   const size_t index
-    = probTable.getIndex(getPtype(selector.result), selector.supported, 
-			 getPtype(attacker), pieceValue);
+    = probTable.getIndex(selector.result.ptype(), selector.supported, 
+			 attacker.ptype(), pieceValue);
   return std::make_pair(true, index);
 }
 
@@ -102,12 +102,12 @@ struct osl::category::AddEffectToLastEffect::CheckEffect
   template <Player P>
   void doAction(Piece piece, Position lastAttack)
   {
-    if (! isOnBoard(lastAttack))
+    if (! lastAttack.isOnBoard())
       return;
     const Piece attacked = state.getPieceOnBoard(lastAttack);
-    if (((attacked == PIECE_EMPTY) // 敵の駒を含める場合もあまり変わらないので後で追求
-	 || (getOwner(attacked) == state.getTurn()))
-	&& state.hasEffectFromTo(getPtypeO(move), getTo(move), lastAttack))
+    if (((attacked == Piece::EMPTY()) // 敵の駒を含める場合もあまり変わらないので後で追求
+	 || (attacked.owner() == state.getTurn()))
+	&& state.hasEffectFromTo(move.ptypeO(), move.to(), lastAttack))
       *result = true;
   }
 };
@@ -117,8 +117,8 @@ isInCategory(const CategoryEnv& env, Move move)
   if (! env.history->hasLastMove()) 
     return false;
   const Move lastMove=env.history->lastMove();
-  const Position lastTo = getTo(lastMove);
-  if (lastTo==getTo(move))
+  const Position lastTo = lastMove.to();
+  if (lastTo==move.to())
     return false;		// TakeBack は除く
   bool result = false;
   CheckEffect action(&result, *env.state, move);
@@ -139,17 +139,17 @@ struct osl::category::AntiPromotion::Test
   void operator()(Position focus)
   {
     // focus への成りを防ぐ
-    if (! canPromotePosition(opponent, focus))
+    if (! focus.canPromote(opponent))
       return;
       
-    if ((state.getPieceOnBoard(focus) == PIECE_EMPTY)
+    if ((state.getPieceOnBoard(focus) == Piece::EMPTY())
 	&& (! state.hasEffectBy(alt(opponent), focus)))
     {
       const Piece promoter = 
 	EffectUtil::promotablePiece(opponent, state, focus); 
-      if (isPiece(promoter))
+      if (promoter.isPiece())
       {
-	assert(canPromote(getPtype(promoter)));
+	assert(canPromote(promoter.ptype()));
 	result = true;
       }
     }
@@ -171,11 +171,11 @@ isInCategory(const CategoryEnv& env, Move move)
     ymin = 7;
     ymax = 10;
   }
-  const Ptype ptype = unpromote(getPtype(move));
-  const Position to = getTo(move);
+  const Ptype ptype = unpromote(move.ptype());
+  const Position to = move.to();
   if ((ptype != BISHOP) && (ptype != ROOK))
   {
-    const int toY = getY(to);
+    const int toY = to.y();
     if (opponent == BLACK)
     {
       if (toY > ymax)		// 5-9

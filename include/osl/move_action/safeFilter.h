@@ -25,10 +25,10 @@ namespace osl
     public:
       SafeFilter(const State& s, OrigAction & action) 
 	: state(s), action(action) {
-	assert((isOffBoard(state.template getKingPosition<P>()) ||
-		!state.template 
-		hasEffectBy<PlayerTraits<P>::opponent>(state.template
-						       getKingPosition<P>()))
+	assert(state.template getKingPosition<P>().isPieceStand()
+	       || !state.template 
+	       hasEffectBy<PlayerTraits<P>::opponent>(state.template
+						      getKingPosition<P>())
 	       || (state.dump(), 0));
       }
       bool isSafeMove(Ptype ptype,Position from,Position to)

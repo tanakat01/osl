@@ -64,8 +64,8 @@ public:
 			  "+\n").getInitialState());
       const PieceMask pins = Pin::make(state, BLACK);
       CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
-      const Piece p57fu = state.getPieceOnBoard(newPosition(5,7));
-      CPPUNIT_ASSERT(pins.isSet(getNum(p57fu)));
+      const Piece p57fu = state.getPieceOnBoard(Position(5,7));
+      CPPUNIT_ASSERT(pins.isSet(p57fu.number()));
     }
     {
       NumEffectState state(CsaString(	
@@ -81,8 +81,8 @@ public:
 			  "+\n").getInitialState());
       const PieceMask pins = Pin::make(state, BLACK);
       CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
-      const Piece p57fu = state.getPieceOnBoard(newPosition(5,7));
-      CPPUNIT_ASSERT(pins.isSet(getNum(p57fu)));
+      const Piece p57fu = state.getPieceOnBoard(Position(5,7));
+      CPPUNIT_ASSERT(pins.isSet(p57fu.number()));
     }
   }
   void testDown()
@@ -101,8 +101,8 @@ public:
 			  "+\n").getInitialState());
       const PieceMask pins = Pin::make(state, BLACK);
       CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
-      const Piece p53fu = state.getPieceOnBoard(newPosition(5,3));
-      CPPUNIT_ASSERT(pins.isSet(getNum(p53fu)));
+      const Piece p53fu = state.getPieceOnBoard(Position(5,3));
+      CPPUNIT_ASSERT(pins.isSet(p53fu.number()));
     }
   }
   void testNeighbor()
@@ -122,8 +122,8 @@ public:
 			  "+\n").getInitialState());
       const PieceMask pins = Pin::make(state, BLACK);
       CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
-      const Piece p45fu = state.getPieceOnBoard(newPosition(4,5));
-      CPPUNIT_ASSERT(pins.isSet(getNum(p45fu)));
+      const Piece p45fu = state.getPieceOnBoard(Position(4,5));
+      CPPUNIT_ASSERT(pins.isSet(p45fu.number()));
     }
     {
       NumEffectState state(CsaString(	
@@ -139,8 +139,8 @@ public:
 			  "+\n").getInitialState());
       const PieceMask pins = Pin::make(state, BLACK);
       CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
-      const Piece p45fu = state.getPieceOnBoard(newPosition(4,5));
-      CPPUNIT_ASSERT(pins.isSet(getNum(p45fu)));
+      const Piece p45fu = state.getPieceOnBoard(Position(4,5));
+      CPPUNIT_ASSERT(pins.isSet(p45fu.number()));
     }
     {
       NumEffectState state(CsaString(	
@@ -156,8 +156,8 @@ public:
 			  "+\n").getInitialState());
       const PieceMask pins = Pin::make(state, BLACK);
       CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
-      const Piece p45fu = state.getPieceOnBoard(newPosition(4,5));
-      CPPUNIT_ASSERT(pins.isSet(getNum(p45fu)));
+      const Piece p45fu = state.getPieceOnBoard(Position(4,5));
+      CPPUNIT_ASSERT(pins.isSet(p45fu.number()));
     }
   }
   void testDiagonal()
@@ -176,8 +176,8 @@ public:
 			  "+\n").getInitialState());
       const PieceMask pins = Pin::make(state, BLACK);
       CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
-      const Piece pin = state.getPieceOnBoard(newPosition(7,7));
-      CPPUNIT_ASSERT(pins.isSet(getNum(pin)));
+      const Piece pin = state.getPieceOnBoard(Position(7,7));
+      CPPUNIT_ASSERT(pins.isSet(pin.number()));
     }
   }
   void testEquality(const std::string& filename)
@@ -272,7 +272,7 @@ void PinTest::testCount()
 			   "P8 * +KA+OU *  *  *  * +GI * \n"
 			   "P9+KY+KE+GI+KI * +KI-HI+KE+KY\n"
 			   "+\n").getInitialState());
-    CPPUNIT_ASSERT_EQUAL(2, Pin::count(state, newPosition(5,9), BLACK));
+    CPPUNIT_ASSERT_EQUAL(2, Pin::count(state, Position(5,9), BLACK));
   }
 }
 

@@ -137,7 +137,7 @@ namespace osl
       return captureVal[ptypeO-PTYPEO_MIN];
     }
   };
-  extern const PtypeEvalTable ptypeEvalTable;
+  extern const PtypeEvalTable Ptype_Eval_Table;
 
   /**
    * 駒の価値ベースの評価関数
@@ -159,12 +159,12 @@ namespace osl
     template <class State>
     static int diffWithMove(const State&, Move move)
     {
-      const PtypeO capturePtypeO=newPtypeO(alt(getPlayer(move)),
-				     getCapturePtype(move));
-      int retVal=ptypeEvalTable.getCaptureVal(capturePtypeO);
-      if (isPromote(move))
+      const PtypeO capturePtypeO=newPtypeO(alt(move.player()),
+				     move.capturePtype());
+      int retVal=Ptype_Eval_Table.getCaptureVal(capturePtypeO);
+      if (move.isPromote())
       {
-	retVal+=ptypeEvalTable.getPromoteVal(getPtypeO(move));
+	retVal+=Ptype_Eval_Table.getPromoteVal(move.ptypeO());
       }
       return retVal;
     }
@@ -228,7 +228,7 @@ namespace osl
     /**
      * 評価値を注目する位置に関する取り返しを加味して求める
      *
-     * getTo(move) == focus だった場合 computeValWithMove(state,move)
+     * move.to() == focus だった場合 computeValWithMove(state,move)
      * の結果と state.doMove(move), computeValWithTakeBack(focus)
      * の結果は一致
      * @param P focus にある駒の所有者 alt(P)が手番で取りを始める
@@ -313,7 +313,7 @@ namespace osl
      * move による取り返し値の変化 
      *
      * - move 後のマスだけでなく他のマスも考えて一番得な場所に着手
-     *   利きはgetTo(move)に関してのみ伸びる
+     *   利きはmove.to()に関してのみ伸びる
      * - 王手などは気にしない
      * - move の後の長い利きは取り合いに考慮されないことがある
      */
@@ -337,7 +337,7 @@ namespace osl
     template<Player P,class State>
     static int computeDiffAfterMoveForRP(const State& state,Move move)
     {
-      assert(getPlayer(move)==P);
+      assert(move.player()==P);
       typedef typename State::effect_state_t effect_state_t;
       const int diff = computeDiffAfterMove<effect_state_t,P>(state,move);
       return (P==BLACK) ? diff : -diff;
@@ -345,7 +345,7 @@ namespace osl
     template<class State>
     static int computeDiffAfterMoveForRP(const State& state, Move move)
     {
-      if (getPlayer(move)==BLACK)
+      if (move.player()==BLACK)
 	return computeDiffAfterMoveForRP<BLACK,State>(state,move);
       else
 	return computeDiffAfterMoveForRP<WHITE,State>(state,move);
@@ -359,8 +359,8 @@ namespace osl
 		      int promoteMask)
     {
       const Piece p0=state.getPieceOnBoard(from);
-      const Piece newPiece=promoteWithMask(p0,promoteMask);
-      addVal(ptypeEvalTable.getVal(getPtypeO(newPiece))-ptypeEvalTable.getVal(getPtypeO(p0)));
+      const Piece newPiece=p0.promoteWithMask(promoteMask);
+      addVal(Ptype_Eval_Table.getVal(newPiece.ptypeO())-Ptype_Eval_Table.getVal(p0.ptypeO()));
     }
     void doDropMove(const SimpleState& state,Position to,Ptype ptype)
     {
@@ -369,12 +369,12 @@ namespace osl
 		       Piece target,int promoteMask)
     {
       const Piece p0=state.getPieceOnBoard(from);
-      const Piece newPiece=promoteWithMask(p0,promoteMask);
-      const PtypeO capturePtypeO=getPtypeO(target);
-      addVal(ptypeEvalTable.getVal(getPtypeO(newPiece))-
-	     ptypeEvalTable.getVal(getPtypeO(p0))+
-	     ptypeEvalTable.getVal(captured(capturePtypeO))-
-	     ptypeEvalTable.getVal(capturePtypeO));
+      const Piece newPiece=p0.promoteWithMask(promoteMask);
+      const PtypeO capturePtypeO=target.ptypeO();
+      addVal(Ptype_Eval_Table.getVal(newPiece.ptypeO())-
+	     Ptype_Eval_Table.getVal(p0.ptypeO())+
+	     Ptype_Eval_Table.getVal(captured(capturePtypeO))-
+	     Ptype_Eval_Table.getVal(capturePtypeO));
     }
 
     /**
@@ -382,7 +382,7 @@ namespace osl
      */
     static int getCaptureVal(PtypeO ptypeO)
     {
-      return ptypeEvalTable.getCaptureVal(ptypeO);
+      return Ptype_Eval_Table.getCaptureVal(ptypeO);
     }
   };
 

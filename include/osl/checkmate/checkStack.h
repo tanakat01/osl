@@ -28,7 +28,7 @@ namespace osl
 		      const HashKey&, const PathEncoding&,
 		      unsigned int proofLimit=0, 
 		      unsigned int disproofLimit=0);
-      CheckStackEntry() : move(MOVE_INVALID), name(""), record(0),
+      CheckStackEntry() : move(Move::PASS()), name(""), record(0),
 			  proofLimit(0), disproofLimit(0)
       {
       }

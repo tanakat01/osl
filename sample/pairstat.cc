@@ -62,7 +62,7 @@ int main(int argc, char **argv)
   if (error_flag || (! pairFileName))
     usage(program_name);
 
-  piecePairEvalTable.loadFromBinaryFile(pairFileName);
+  Piece_Pair_Eval_Table.loadFromBinaryFile(pairFileName);
 
   if (singleStateMode)
   {
@@ -87,13 +87,13 @@ void showPieceStat(Player player, Ptype ptype)
     {
       const Position pos1 = newPosition(x,y);
       const unsigned int index1 = PiecePairEvalTable::indexOf(pos1,ptypeo);
-      std::cout << std::setw(4) << piecePairEvalTable.valueOf(index1,index1);
+      std::cout << std::setw(4) << Piece_Pair_Eval_Table.valueOf(index1,index1);
     }
     std::cout << "\n";
   }
-  const Position pos1 = OFFBOARD;
+  const Position pos1 = Position::STAND();
   const unsigned int index1 = PiecePairEvalTable::indexOf(pos1,ptypeo);
-  std::cout << pos1 << " " << std::setw(4) << piecePairEvalTable.valueOf(index1,index1);
+  std::cout << pos1 << " " << std::setw(4) << Piece_Pair_Eval_Table.valueOf(index1,index1);
   std::cout << "\n";
 }
 
@@ -106,13 +106,13 @@ void showPairStatAgainst(Player player2, Ptype ptype2, unsigned int index1)
     {
       const Position pos2 = newPosition(x,y);
       const unsigned int index2 = PiecePairEvalTable::indexOf(pos2,ptypeo2);
-      std::cout << std::setw(4) << piecePairEvalTable.valueOf(index1,index2);
+      std::cout << std::setw(4) << Piece_Pair_Eval_Table.valueOf(index1,index2);
     }
     std::cout << "\n";
   }
-  const Position pos2 = OFFBOARD;
+  const Position pos2 = Position::STAND();
   const unsigned int index2 = PiecePairEvalTable::indexOf(pos2,ptypeo2);
-  std::cout << pos2 << " " << std::setw(4) << piecePairEvalTable.valueOf(index1,index2);
+  std::cout << pos2 << " " << std::setw(4) << Piece_Pair_Eval_Table.valueOf(index1,index2);
   std::cout << "\n";
 }
 

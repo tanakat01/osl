@@ -26,21 +26,21 @@ namespace osl{
     }
     void operator()(Piece p){
 #if 1
-      const Position from=getPosition(p);
-      const NearMask shortMask = liberty8Table.
-	getShortMask<PlayerTraits<P>::opponent>(getPtype(p), from, target);
+      const Position from=p.position();
+      const NearMask shortMask = Liberty8_Table.
+	getShortMask<PlayerTraits<P>::opponent>(p.ptype(), from, target);
       liberty.andMask(shortMask);
       if(PtypeFuns<T>::hasLongMove &&
-	 (T!=LANCE || !isPromoted(p))){
+	 (T!=LANCE || !p.isPromotedNotKingGold())){
 	LongEffect8 longEffect8=
-	  liberty8Table.
-	  getLongEffect<PlayerTraits<P>::opponent>(getPtype(p),
-						   getPosition(p),
+	  Liberty8_Table.
+	  getLongEffect<PlayerTraits<P>::opponent>(p.ptype(),
+						   p.position(),
 						   target);
 	Offset offset=longEffect8.getOffset();
-	if(offset==OFFSET_ZERO) return;
+	if(offset.zero()) return;
 	// これが引き算で良いかどうかまだ気になる
-	if(state.isEmptyBetween(from,target-makeBlackOffset<P>(offset))){
+	if(state.isEmptyBetween(from,target-offset.blackOffset<P>())){
 	  unsigned int nearMaskSpace=getNearMaskSpace(nearMask);
 	  unsigned int mask0=longEffect8.getMask(0);
 	  liberty.andMask( ~mask0);
@@ -56,8 +56,8 @@ namespace osl{
       }
       if(T==ROOK){
 	LongEffect8 longEffect8=
-	  liberty8Table.
-	  getLongEffect2<PlayerTraits<P>::opponent>(getPosition(p),
+	  Liberty8_Table.
+	  getLongEffect2<PlayerTraits<P>::opponent>(p.position(),
 						   target);
 	unsigned int mask0=longEffect8.getMask(0);
 	if(mask0==0) return;
@@ -73,18 +73,18 @@ namespace osl{
        */
       for(int i=0;i<8;i++){
 	Direction dir=static_cast<Direction>(i);
-	Position to=target-directionTable.getOffset<P>(dir);
-	if(isOnBoard(to) && 
+	Position to=target-Direction_Table.getOffset<P>(dir);
+	if(to.isOnBoard() && 
 	   state.hasEffectTo(p,to))
 	  liberty.andMask(~(1<<i));
       }
       if(state.hasEffectTo(p,target)){
 	Direction longDirection=
-	  directionTable.getLongDirection<P>(target,getPosition(p));
+	  Direction_Table.getLongDirection<P>(target,p.position());
 	// 駒がある方向に長い利きをもっていて
 	// かつ逆方向に短い利きを持っていることはないので，
 	// これで良いことにする
-	if(ptypeTable.getMoveMask(getPtype(p))&dirToMask(longDirection)){
+	if(Ptype_Table.getMoveMask(p.ptype())&dirToMask(longDirection)){
 	  liberty.andMask(~(1<<longToShort(longDirection)));
 	}
       }
@@ -161,7 +161,7 @@ Liberty8<P>::Liberty8(State const& state, Position target)
   /**
    * targetには必ず P 側の駒があるべき
    */
-  assert(isOnBoardByOwner<P>(state.getPieceAt(target)));
+  assert(state.getPieceAt(target).template isOnBoardByOwner<P>());
   /**
    * 10近傍の駒の有無を記録
    * 本当は8近傍で良いのだが

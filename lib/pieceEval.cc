@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 #include "osl/pieceEval.h"
 #include "osl/pieceEval.tcc"
 #include "osl/evalTraits.h"
@@ -32,15 +29,15 @@ osl::PieceEval::PieceEval(const SimpleState& state)
   int ret=0;
   for (int num=0;num<PIECE_SIZE;num++){
     if (state.getOffBoardMask(BLACK).isSet(num)){
-      ret+=ptypeEvalTable.getVal(newPtypeO(BLACK,numTable.getPtype(num)));
+      ret+=Ptype_Eval_Table.getVal(newPtypeO(BLACK,Piece_Table.getPtypeOf(num)));
     }
     else if (state.getOffBoardMask(WHITE).isSet(num)){
-      ret+=ptypeEvalTable.getVal(newPtypeO(WHITE,numTable.getPtype(num)));
+      ret+=Ptype_Eval_Table.getVal(newPtypeO(WHITE,Piece_Table.getPtypeOf(num)));
     }
     else{
-      assert(state.isOnBoardNum(num));
+      assert(state.isOnBoard(num));
       Piece p=state.getPieceOf(num);
-      ret+=ptypeEvalTable.getVal(getPtypeO(p));
+      ret+=Ptype_Eval_Table.getVal(p.ptypeO());
     }
   }
   val=ret;
@@ -83,9 +80,9 @@ void osl::PtypeEvalTable::init(){
     PtypeO ptypeO=static_cast<PtypeO>(i);
     PtypeO basicPtypeO=unpromote(ptypeO);
 #if 1
-    /* BUG:: don't use ptypeEvalTable in initializing ptypeEvalTable */
-    promoteVal[i-PTYPEO_MIN]=ptypeEvalTable.getVal(ptypeO)-
-      ptypeEvalTable.getVal(basicPtypeO);
+    /* BUG:: don't use Ptype_Eval_Table in initializing Ptype_Eval_Table */
+    promoteVal[i-PTYPEO_MIN]=Ptype_Eval_Table.getVal(ptypeO)-
+      Ptype_Eval_Table.getVal(basicPtypeO);
 #endif
   }
   // EMPTY¤Îcapture
@@ -94,9 +91,9 @@ void osl::PtypeEvalTable::init(){
     PtypeO ptypeO=static_cast<PtypeO>(i);
     if(isPiece(ptypeO))
 #if 1
-    /* BUG:: don't use ptypeEvalTable in initializing ptypeEvalTable */
-      captureVal[i-PTYPEO_MIN]=ptypeEvalTable.getVal(captured(ptypeO))-
-	ptypeEvalTable.getVal(ptypeO);
+    /* BUG:: don't use Ptype_Eval_Table in initializing Ptype_Eval_Table */
+      captureVal[i-PTYPEO_MIN]=Ptype_Eval_Table.getVal(captured(ptypeO))-
+	Ptype_Eval_Table.getVal(ptypeO);
 #endif
     else
       captureVal[i-PTYPEO_MIN]=0;

@@ -58,7 +58,7 @@ push(const HashEffectState& state, Move move)
 {
   HashKey key = state.getHash();
   key = key.newHashWithMove(move);
-  const Player turn = getPlayer(move);
+  const Player turn = move.player();
 
   // 指した後の王手を検出
   using namespace move_classifier;

@@ -17,31 +17,31 @@ namespace osl
 	OMove(int i) { value = i; }
 	OMove(Move m)
 	{ 
-	  const Position from = osl::getFrom(m);
-	  const Position to = osl::getTo(m);
-	  const int bitFrom = (isOffBoard(from) ? 0 : 
-			       (osl::getX(from) << 4 | osl::getY(from)));
-	  const int bitTo = (isOffBoard(to) ? 0 : 
-			     (osl::getX(to) << 12 | osl::getY(to) << 8));
+	  const Position from = m.from();
+	  const Position to = m.to();
+	  const int bitFrom = (from.isPieceStand() ? 0 : 
+			       (from.x() << 4 | from.y()));
+	  const int bitTo = (to.isPieceStand() ? 0 : 
+			     (to.x() << 12 | to.y() << 8));
 	  value = (bitFrom | bitTo |
-		   static_cast<unsigned int>(osl::isPromote(m)) << 19 |
-		   static_cast<unsigned int>(osl::getCapturePtype(m)) << 20 |
-		   static_cast<unsigned int>(osl::getPtype(m)) << 24 |
-		   static_cast<int>(osl::getPlayer(m)) << 28);
+		   static_cast<unsigned int>(m.isPromote()) << 19 |
+		   static_cast<unsigned int>(m.capturePtype()) << 20 |
+		   static_cast<unsigned int>(m.ptype()) << 24 |
+		   static_cast<int>(m.player()) << 28);
 	}
 	Position getFrom()
 	{
 	  if ((value & 0xff) == 0)
-	    return OFFBOARD;
+	    return Position::STAND();
 	  else
-	    return newPosition((value >> 4) & 0xf, value & 0xf);
+	    return Position((value >> 4) & 0xf, value & 0xf);
 	}
 	Position getTo()
 	{
 	  if (((value >> 8) & 0xff) == 0)
-	    return OFFBOARD;
+	    return Position::STAND();
 	  else
-	    return newPosition((value >> 12) & 0xf, (value >> 8) & 0xf);
+	    return Position((value >> 12) & 0xf, (value >> 8) & 0xf);
 	}
 	bool isPromote()
 	{
@@ -60,7 +60,7 @@ namespace osl
 	  return static_cast<Player>((value) >> 28);
 	}
 
-	operator Move() { return newMove(getFrom(), getTo(), getPtype(),
+	operator Move() { return Move(getFrom(), getTo(), getPtype(),
 					 getCapturePtype(), isPromote(),
 					 getPlayer()); }
 	operator int() { return value; }
@@ -118,7 +118,7 @@ namespace osl
 	void update(Move);
 	/**
 	 * 良い手を探す．状態は更新しない．
-	 * @return 定跡をはずれたら MOVE_INVALID
+	 * @return 定跡をはずれたら Move::PASS()
 	 * @param randomness ゼロ以外の場合，最良でない手も確率的に選択
 	 */
 	Move selectMove(Player turn, bool verbose, int randomness) const;

@@ -22,26 +22,26 @@ CPPUNIT_TEST_SUITE_REGISTRATION(directionTest);
   void directionTest::testTraits(){
     CPPUNIT_ASSERT(DirectionTraitsGen<LONG_D>::blackDx==0);
     CPPUNIT_ASSERT(DirectionTraitsGen<LONG_D>::blackDy==1);
-    CPPUNIT_ASSERT(DirectionTraits<LONG_D>::blackOffset==(newOffset(0,1)));
-    CPPUNIT_ASSERT((DirectionPlayerTraits<LONG_D,BLACK>::offset)==(newOffset(0,1)));
-    CPPUNIT_ASSERT((DirectionPlayerTraits<LONG_D,BLACK>::offset)!=OFFSET_ZERO);
-    CPPUNIT_ASSERT((DirectionPlayerTraits<UUR,WHITE>::offset)==(newOffset(1,2)));
-    CPPUNIT_ASSERT((DirectionPlayerTraits<UUR,WHITE>::offset)==18);
+    CPPUNIT_ASSERT(DirectionTraits<LONG_D>::blackOffset()==(Offset(0,1)));
+    CPPUNIT_ASSERT((DirectionPlayerTraits<LONG_D,BLACK>::offset())==(Offset(0,1)));
+    CPPUNIT_ASSERT((DirectionPlayerTraits<LONG_D,BLACK>::offset())!=Offset::ZERO());
+    CPPUNIT_ASSERT((DirectionPlayerTraits<UUR,WHITE>::offset())==(Offset(1,2)));
+    CPPUNIT_ASSERT((DirectionPlayerTraits<UUR,WHITE>::offset())==Offset::makeDirect(18));
   }
 
   void directionTest::testTable(){
-    CPPUNIT_ASSERT_EQUAL(directionTable.getShortOffset(newOffset32(6,0)),
-			 newOffset(1,0));
+    CPPUNIT_ASSERT_EQUAL(Direction_Table.getShortOffset(Offset32(6,0)),
+			 Offset(1,0));
     CPPUNIT_ASSERT(DirectionTraitsGen<LONG_D>::blackDy==1);
-    CPPUNIT_ASSERT(DirectionTraits<LONG_D>::blackOffset==(newOffset(0,1)));
-    CPPUNIT_ASSERT((DirectionPlayerTraits<LONG_D,BLACK>::offset)==(newOffset(0,1)));
-    CPPUNIT_ASSERT((DirectionPlayerTraits<LONG_D,BLACK>::offset)!=OFFSET_ZERO);
+    CPPUNIT_ASSERT(DirectionTraits<LONG_D>::blackOffset()==(Offset(0,1)));
+    CPPUNIT_ASSERT((DirectionPlayerTraits<LONG_D,BLACK>::offset())==(Offset(0,1)));
+    CPPUNIT_ASSERT((DirectionPlayerTraits<LONG_D,BLACK>::offset())!=Offset::ZERO());
   }
 
 template<int i>
 static void showDirect(){
   Direction d=static_cast<Direction>(i);
-  std::cout << i << "," << d << "," << DirectionTraits<static_cast<Direction>(i)>::mask << std::endl;
+  std::cerr << i << "," << d << "," << DirectionTraits<static_cast<Direction>(i)>::mask << std::endl;
 }
 void directionTest::testShow(){
   if (! isShortTest)
@@ -66,7 +66,7 @@ void directionTest::testShow(){
       showDirect<17>();
       for(int dy=-8;dy<=8;dy++){
 	for(int dx=-8;dx<=8;dx++){
-	  std::cout << "LongDirection<BLACK>(" << dx << "," << dy << ")=" << directionTable.getLongDirection<BLACK>(newOffset32(dx,dy)) << std::endl;
+	  std::cerr << "LongDirection<BLACK>(" << dx << "," << dy << ")=" << Direction_Table.getLongDirection<BLACK>(Offset32(dx,dy)) << std::endl;
 	}
       }
     }

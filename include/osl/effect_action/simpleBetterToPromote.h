@@ -19,18 +19,18 @@ namespace osl
       SimpleBetterToPromote(Action & a) :ac(a){}
       template<Player P,Ptype Type>
       void doActionPtype(Piece p1,Position to){
-	Position from=getPosition(p1);
-	Ptype ptype=getPtype(p1);
-	if(!isPromoted(ptype) && (canPromotePosition<P>(to) || canPromotePosition<P>(from)))
+	Position from=p1.position();
+	Ptype ptype=p1.ptype();
+	if(!isPromoted(ptype) && (to.canPromote<P>() || from.canPromote<P>()))
 	  ac.simpleMove(from,to,promote(Type),true,P);
 	else
 	  ac.simpleMove(from,to,ptype,false,P);
       }
       template<Player P>
       void doAction(Piece p1,Position to){
-	Position from=getPosition(p1);
-	Ptype ptype=getPtype(p1);
-	if(!isPromoted(ptype) && (canPromotePosition<P>(to) || canPromotePosition<P>(from)))
+	Position from=p1.position();
+	Ptype ptype=p1.ptype();
+	if(!isPromoted(ptype) && (to.canPromote<P>() || from.canPromote<P>()))
 	  ac.simpleMove(from,to,promote(ptype),true,P);
 	else
 	  ac.simpleMove(from,to,ptype,false,P);

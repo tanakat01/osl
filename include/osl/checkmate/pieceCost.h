@@ -34,22 +34,22 @@ template<typename State> inline
 void osl::checkmate::PieceCost::
 setAttackCost(Player attacker, const State& state, CheckMove& move)
 {
-  const Position from=getFrom(move.move);
-  const Position to=getTo(move.move);
-  const Ptype capturePtype = getCapturePtype(move.move);
+  const Position from=move.move.from();
+  const Position to=move.move.to();
+  const Ptype capturePtype = move.move.capturePtype();
   const Player defender = alt(attacker);
   // 駒取り以外で，ただでとられる駒は後回し
   // おそらく歩頭桂や送り金など良くでる手筋をセットにするとなお良い
   if ((capturePtype == PTYPE_EMPTY)
       && 
-      ((isOffBoard(from) 
+      ((from.isPieceStand() 
 	&& (state.countEffect2(attacker,to) < state.countKingEffect(defender,to)))
-       || (! isOffBoard(from) 
+       || (! from.isPieceStand() 
 	  && state.countEffect2(attacker,to) < 1+state.countKingEffect(defender,to)))
     )
   {
     {
-      const Ptype ptype = getPtype(move.move);
+      const Ptype ptype = move.move.ptype();
       move.cost_proof = attack_sacrifice_cost[ptype] /* *8 */;
     }
   }
@@ -59,8 +59,8 @@ template<typename State> inline
 void osl::checkmate::PieceCost::
 setDefenseCost(Player attacker, const State& state, CheckMove& move)
 {
-  const Position to=getTo(move.move);
-  const Ptype capturePtype = getCapturePtype(move.move);
+  const Position to=move.move.to();
+  const Ptype capturePtype = move.move.capturePtype();
 
   // ただでとれる駒は先にとる
   if (! state.hasEffectBy(attacker,to))

@@ -24,7 +24,7 @@ osl::PiecePairEval::PiecePairEval(const SimpleState& state)
 {
   for (int i=0;i<PIECE_SIZE;i++){
     for (int j=i;j<PIECE_SIZE;j++){
-      val += piecePairEvalTable.valueOf
+      val += Piece_Pair_Eval_Table.valueOf
 	(PiecePairEvalTable::getIndexOfPieceNum(state, i), 
 	 PiecePairEvalTable::getIndexOfPieceNum(state, j));
     }
@@ -35,8 +35,8 @@ void osl::PiecePairEval::
 doSimpleMove(const SimpleState& state,Position from, Position to, 
 	     int promoteMask)
 {
-  piece_pair_assert(state.getPieceAt(from) != PIECE_EMPTY);
-  piece_pair_assert(state.getPieceAt(to) == PIECE_EMPTY);
+  piece_pair_assert(state.getPieceAt(from) != Piece::EMPTY());
+  piece_pair_assert(state.getPieceAt(to) == Piece::EMPTY());
   val += diffAfterSimpleMove(state, from, to, promoteMask);
 }
 
@@ -49,7 +49,7 @@ computeValWithMove(Player, const SimpleState& state, Move move) const
 void osl::PiecePairEval::
 doDropMove(const SimpleState& state,Position to,Ptype ptype)
 {
-  piece_pair_assert(state.getPieceAt(to) == PIECE_EMPTY);
+  piece_pair_assert(state.getPieceAt(to) == Piece::EMPTY());
   const Player player = state.getTurn();
   val += diffAfterDropMove(state, to, newPtypeO(player, ptype));
 }
@@ -58,9 +58,9 @@ void osl::PiecePairEval::
 doCaptureMove(const SimpleState& state,
 	      Position from, Position to, Piece victim,int promoteMask)
 {
-  piece_pair_assert(state.getPieceAt(from) != PIECE_EMPTY);
-  piece_pair_assert(state.getPieceAt(to) != PIECE_EMPTY);
-  val += diffAfterCaptureMove(state, from, to, getPtypeO(victim), promoteMask);
+  piece_pair_assert(state.getPieceAt(from) != Piece::EMPTY());
+  piece_pair_assert(state.getPieceAt(to) != Piece::EMPTY());
+  val += diffAfterCaptureMove(state, from, to, victim.ptypeO(), promoteMask);
 }
 
 int osl::PiecePairEval::
@@ -72,12 +72,12 @@ adjustPairs(const SimpleState& state,
   {
     const unsigned int target = 
       PiecePairEvalTable::getIndexOfPieceNum(state, i);
-    diff -= piecePairEvalTable.valueOf(target, indexOld);
+    diff -= Piece_Pair_Eval_Table.valueOf(target, indexOld);
     // 以下は target==indexOld で1回以上(駒台)マッチ
-    diff += piecePairEvalTable.valueOf(target, indexNew);
+    diff += Piece_Pair_Eval_Table.valueOf(target, indexNew);
   }
-  diff -= piecePairEvalTable.valueOf(indexOld, indexNew); // 足しすぎた分
-  diff += piecePairEvalTable.valueOf(indexNew, indexNew);
+  diff -= Piece_Pair_Eval_Table.valueOf(indexOld, indexNew); // 足しすぎた分
+  diff += Piece_Pair_Eval_Table.valueOf(indexNew, indexNew);
   return diff;
 }
 
@@ -91,21 +91,21 @@ adjustPairs(const SimpleState& state,
   {
     const unsigned int target = 
       PiecePairEvalTable::getIndexOfPieceNum(state, i);
-    diff += piecePairEvalTable.valueOf(target, indexNew);
-    diff += piecePairEvalTable.valueOf(target, indexNew2);
-    diff -= piecePairEvalTable.valueOf(target, indexOld);
-    diff -= piecePairEvalTable.valueOf(target, indexOld2);
+    diff += Piece_Pair_Eval_Table.valueOf(target, indexNew);
+    diff += Piece_Pair_Eval_Table.valueOf(target, indexNew2);
+    diff -= Piece_Pair_Eval_Table.valueOf(target, indexOld);
+    diff -= Piece_Pair_Eval_Table.valueOf(target, indexOld2);
   }
 
-  diff -= piecePairEvalTable.valueOf(indexOld, indexNew);
-  diff -= piecePairEvalTable.valueOf(indexOld, indexNew2);
-  diff -= piecePairEvalTable.valueOf(indexOld2, indexNew);
-  diff -= piecePairEvalTable.valueOf(indexOld2, indexNew2);
-  diff += piecePairEvalTable.valueOf(indexOld, indexOld2);
+  diff -= Piece_Pair_Eval_Table.valueOf(indexOld, indexNew);
+  diff -= Piece_Pair_Eval_Table.valueOf(indexOld, indexNew2);
+  diff -= Piece_Pair_Eval_Table.valueOf(indexOld2, indexNew);
+  diff -= Piece_Pair_Eval_Table.valueOf(indexOld2, indexNew2);
+  diff += Piece_Pair_Eval_Table.valueOf(indexOld, indexOld2);
 
-  diff += piecePairEvalTable.valueOf(indexNew, indexNew);
-  diff += piecePairEvalTable.valueOf(indexNew, indexNew2);
-  diff += piecePairEvalTable.valueOf(indexNew2, indexNew2);
+  diff += Piece_Pair_Eval_Table.valueOf(indexNew, indexNew);
+  diff += Piece_Pair_Eval_Table.valueOf(indexNew, indexNew2);
+  diff += Piece_Pair_Eval_Table.valueOf(indexNew2, indexNew2);
   return diff;
 }
     

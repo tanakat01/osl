@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* mtdfRecorder.cc
  */
 #include "osl/search/searchRecorder.h"
@@ -232,7 +229,7 @@ SearchRecorder::tableHitUpperBound(Player p, int val, int lastF, int limit) cons
 void osl::search::
 SearchRecorder::tableStoreLowerBound(Player p, const MoveLogProb& bestMove, int val, int limit) const
 {
-  assert(isValid(bestMove.getMove()));
+  assert(bestMove.getMove().isValidOrPass());
   if (recorder->notSoDeep(limit-100)) // 末端は無視
   {
     std::ostream& os = stream();
@@ -246,7 +243,7 @@ SearchRecorder::tableStoreLowerBound(Player p, const MoveLogProb& bestMove, int 
 void osl::search::
 SearchRecorder::tableStoreUpperBound(Player p, const MoveLogProb& bestMove, int val, int limit) const
 {
-  assert(isValid(bestMove.getMove()));
+  assert(bestMove.getMove().isValidOrPass());
   if (recorder->notSoDeep(limit-100)) // 末端は無視
   {
     std::ostream& os = stream();

@@ -83,16 +83,16 @@ namespace osl
   {
   private:
     CArray<int,PTYPE_SIZE> ptype2Val;
-    CArray2d<int,PTYPEO_SIZE,POSITION_SIZE> pos2Val;
+    CArray2d<int,PTYPEO_SIZE,Position::SIZE> pos2Val;
     static const CArray<int,10> yVals;
   public:
     PtypeProgressTable();
     ~PtypeProgressTable();
     int getVal(PtypeO ptypeo,Position pos) const{
-      return pos2Val[ptypeo-PTYPEO_MIN][pos];
+      return pos2Val[ptypeo-PTYPEO_MIN][pos.index()];
     }
   };
-  extern const PtypeProgressTable ptypeProgressTable;
+  extern const PtypeProgressTable Ptype_Progress_Table;
 
   class SimpleState;
   class Progress
@@ -111,27 +111,27 @@ namespace osl
 		      int promoteMask)
     {
       const Piece moving = state.getPieceOnBoard(from);
-      const PtypeO ptypeo = getPtypeO(moving); // 現在 promote は値に影響しない
-      val += ptypeProgressTable.getVal(ptypeo,to)
-	- ptypeProgressTable.getVal(ptypeo,from);
+      const PtypeO ptypeo = moving.ptypeO(); // 現在 promote は値に影響しない
+      val += Ptype_Progress_Table.getVal(ptypeo,to)
+	- Ptype_Progress_Table.getVal(ptypeo,from);
     }
     void doDropMove(const SimpleState& state,Position to,Ptype ptype)
     {
       PtypeO ptypeo = newPtypeO(state.getTurn(), ptype);
-      val += ptypeProgressTable.getVal(ptypeo,to)
-	- ptypeProgressTable.getVal(ptypeo,OFFBOARD);
+      val += Ptype_Progress_Table.getVal(ptypeo,to)
+	- Ptype_Progress_Table.getVal(ptypeo,Position::STAND());
     }
     void doCaptureMove(const SimpleState& state,Position from, Position to, 
 		       Piece target,int promoteMask)
     {
       const Piece moving = state.getPieceOnBoard(from);
-      const PtypeO ptypeo = getPtypeO(moving); // 現在 promote は値に影響しない
-      const PtypeO capturePtypeO = getPtypeO(target);
+      const PtypeO ptypeo = moving.ptypeO(); // 現在 promote は値に影響しない
+      const PtypeO capturePtypeO = target.ptypeO();
 
-      val += ptypeProgressTable.getVal(capturePtypeO, OFFBOARD)
-	- ptypeProgressTable.getVal(capturePtypeO, to)
-	+ ptypeProgressTable.getVal(ptypeo, to)
-	- ptypeProgressTable.getVal(ptypeo, from);
+      val += Ptype_Progress_Table.getVal(capturePtypeO, Position::STAND())
+	- Ptype_Progress_Table.getVal(capturePtypeO, to)
+	+ Ptype_Progress_Table.getVal(ptypeo, to)
+	- Ptype_Progress_Table.getVal(ptypeo, from);
     }
 
     bool operator==(const Progress rhs) const { return val == rhs.val; }

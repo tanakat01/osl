@@ -44,8 +44,8 @@ void AdditionalEffectTest::testFile(const std::string& filename)
     for (int x=-1; x<2; x++)
     {
       for (int y=-1; y<2; y++){
-	Position pos = newPosition(getX(target)+x, getY(target)+y);
-	if (isOnBoard(pos))
+	Position pos = Position(target.x()+x, target.y()+y);
+	if (pos.isOnBoard())
 	  kagekiki += AdditionalEffect::count(state, turn, pos);
       }
     }
@@ -84,15 +84,15 @@ void AdditionalEffectTest::testZero()
 			 "P9+KY+KE+GI * -OU * +GI+KE+KY\n"
 			 "+\n").getInitialState());
   CPPUNIT_ASSERT_EQUAL(0, AdditionalEffect::count(state, WHITE, 
-						newPosition(5,2)));
+						Position(5,2)));
   CPPUNIT_ASSERT_EQUAL(0, AdditionalEffect::count(state, BLACK, 
-						newPosition(5,2)));
+						Position(5,2)));
   CPPUNIT_ASSERT_EQUAL(0, AdditionalEffect::count(state, BLACK, 
-						newPosition(6,6)));
+						Position(6,6)));
   CPPUNIT_ASSERT_EQUAL(0, AdditionalEffect::count(state, BLACK, 
-						newPosition(7,6)));
+						Position(7,6)));
   CPPUNIT_ASSERT_EQUAL(0, AdditionalEffect::count(state, BLACK,
-						newPosition(8,4)));
+						Position(8,4)));
 }
 
 void AdditionalEffectTest::testOne()
@@ -109,9 +109,9 @@ void AdditionalEffectTest::testOne()
 			 "P9+KY+KE+GI * -OU * +GI+KE+KY\n"
 			 "+\n").getInitialState());
   CPPUNIT_ASSERT_EQUAL(1, AdditionalEffect::count(state, BLACK, 
-						newPosition(6,6)));
+						Position(6,6)));
   CPPUNIT_ASSERT_EQUAL(1, AdditionalEffect::count(state, WHITE, 
-						newPosition(6,2)));
+						Position(6,2)));
 }
 
 void AdditionalEffectTest::testPile()
@@ -129,11 +129,11 @@ void AdditionalEffectTest::testPile()
 			 "+\n").getInitialState());
   // KYO, HI
   CPPUNIT_ASSERT_EQUAL(2, AdditionalEffect::count(state, BLACK, 
-						newPosition(1,5)));
+						Position(1,5)));
   CPPUNIT_ASSERT_EQUAL(2, AdditionalEffect::count(state, WHITE, 
-						newPosition(1,5)));
+						Position(1,5)));
   CPPUNIT_ASSERT_EQUAL(2, AdditionalEffect::count(state, BLACK, 
-						newPosition(3,3)));
+						Position(3,3)));
 }
 
 // ;;; Local Variables:

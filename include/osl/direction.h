@@ -66,7 +66,6 @@ namespace osl{
   
   template<>
   struct DirectionTraitsGen<UL>{
-      //      static const Offset blackOffset=newOffset(1,-1);
       static const int blackDx=1;
       static const int blackDy=-1;
       static const bool canPromoteTo=true;
@@ -162,7 +161,6 @@ namespace osl{
   
   template<>
     struct DirectionTraitsGen<LONG_UL>{
-      //      static const Offset blackOffset=newOffset(1,-1);
       static const bool canPromoteTo=true;
       static const Direction altDir=LONG_DR;
       static const Direction longDir=LONG_UL;
@@ -242,7 +240,7 @@ namespace osl{
     static const bool isLong=(static_cast<int>(Dir) >= LONG_UL);
     static const int blackDx=DirectionTraitsGen<Dir>::blackDx;
     static const int blackDy=DirectionTraitsGen<Dir>::blackDy;
-    static const Offset blackOffset=NEW_OFFSET(blackDx,blackDy);
+    static const Offset blackOffset() { return Offset(blackDx,blackDy); }
       static const bool canPromoteTo=DirectionTraitsGen<Dir>::canPromoteTo;
       static const Direction longDir=DirectionTraitsGen<Dir>::longDir;
     };
@@ -252,30 +250,30 @@ namespace osl{
   
   template<Direction Dir>
     struct DirectionPlayerTraits<Dir,BLACK>{
-      static const Offset offset=DirectionTraits<Dir>::blackOffset;
+      static const Offset offset() { 
+	return DirectionTraits<Dir>::blackOffset(); 
+      }
       static const Direction directionByBlack=Dir;
     };
-  template<Direction Dir> 
-  const Offset DirectionPlayerTraits<Dir,BLACK>::offset;
   template<Direction Dir> 
   const Direction DirectionPlayerTraits<Dir,BLACK>::directionByBlack;
   
   template<Direction Dir>
     struct DirectionPlayerTraits<Dir,WHITE>{
-      static const Offset offset= static_cast<Offset>(-static_cast<int>(DirectionTraits<Dir>::blackOffset));
+      static const Offset offset() { 
+	return -DirectionTraits<Dir>::blackOffset();
+      }
       static const Direction directionByBlack=DirectionTraitsGen<Dir>::altDir;
     };
-  template<Direction Dir> 
-  const Offset DirectionPlayerTraits<Dir,WHITE>::offset;
   template<Direction Dir> 
   const Direction DirectionPlayerTraits<Dir,WHITE>::directionByBlack;
   
   
   class DirectionTable
   {
-    CArray<Direction,OFFSET32_SIZE> directions;
-    CArray<Offset, OFFSET32_SIZE> shortOffsets;
-    CArray<Offset, OFFSET32_SIZE> shortOffsetsNotKnight;
+    CArray<Direction,Offset32::SIZE> directions;
+    CArray<Offset, Offset32::SIZE> shortOffsets;
+    CArray<Offset, Offset32::SIZE> shortOffsetsNotKnight;
   public:
     static const CArray<Offset, DIRECTION_SIZE> offsets;
     static const CArray<int, DIRECTION_SIZE> dxs;
@@ -301,14 +299,13 @@ namespace osl{
     }
     template<Player P>
     Offset getOffset(Direction dir) const{
-      return static_cast<Offset>
-	(static_cast<int>(getOffsetForBlack(dir))*playerToMul(P));
+      return getOffsetForBlack(dir)*playerToMul(P);
     }
     Offset getOffset(Player pl,Direction dir) const{
-      if(pl==BLACK)
-	return DirectionTable::getOffset<BLACK>(dir);
+      if (pl==BLACK)
+	return getOffset<BLACK>(dir);
       else
-	return DirectionTable::getOffset<WHITE>(dir);
+	return getOffset<WHITE>(dir);
     }
 
     /**
@@ -317,7 +314,7 @@ namespace osl{
      */
     Position nextPosition(Player P, Position pos, Direction dr) const
     {
-      assert(isOnBoard(pos));
+      assert(pos.isOnBoard());
       const Offset offset = getOffset(P, dr);
       return pos + offset;
     }
@@ -327,9 +324,9 @@ namespace osl{
     template <Player P>
     Direction getLongDirection(Offset32 offset32) const
     {
-      assert(OFFSET32_MIN <=offset32 && offset32 <= OFFSET32_MAX);
-      const Offset32 blackOffset32 = makeBlackOffset32<P>(offset32);
-      Direction ret=directions[blackOffset32-OFFSET32_MIN];
+      assert(offset32.isValid());
+      const Offset32 blackOffset32 = offset32.blackOffset32<P>();
+      Direction ret=directions[blackOffset32.index()];
       assert(isValid(ret));
       return ret;
     }
@@ -337,29 +334,29 @@ namespace osl{
     template <Player P>
     Direction getLongDirection(Position from, Position to) const
     {
-      return getLongDirection<P>(positionDiff(to,from));
+      return getLongDirection<P>(Offset32(to,from));
     }
     /**
      * Longの利きの可能性のあるoffsetの場合は, 反復に使う offsetを
      * Shortの利きのoffsetの場合はそれ自身を返す
      * 利きの可能性のない場合は0を返す
      */
-    Offset getShortOffset(Offset32 offset32) const{
-      assert(OFFSET32_MIN <=offset32 && offset32 <= OFFSET32_MAX);
-      return shortOffsets[offset32-OFFSET32_MIN];
+    const Offset getShortOffset(Offset32 offset32) const{
+      assert(offset32.isValid());
+      return shortOffsets[offset32.index()];
     }
     /**
      * Longの利きの可能性のあるoffsetの場合は, 反復に使う offsetを
      * Knight以外のShortの利きのoffsetの場合はそれ自身を返す
      * Knightの利き, 利きの可能性のない場合は0を返す
      */
-    Offset getShortOffsetNotKnight(Offset32 offset32) const{
-      assert(OFFSET32_MIN <=offset32 && offset32 <= OFFSET32_MAX);
-      return shortOffsetsNotKnight[offset32-OFFSET32_MIN];
+    const Offset getShortOffsetNotKnight(Offset32 offset32) const{
+      assert(offset32.isValid());
+      return shortOffsetsNotKnight[offset32.index()];
     }
   };
 
-  extern const DirectionTable directionTable;
+  extern const DirectionTable Direction_Table;
   
   std::ostream& operator<<(std::ostream& os,const Direction d);
 }

@@ -6,7 +6,7 @@ namespace osl
 {
   /**
    * 探索で今までにさされた指手を保存するのに使用.
-   * size() == 0 の時に lastMove は MOVE_INVALID を返す.
+   * size() == 0 の時に lastMove は Move::PASS() を返す.
    */
   class MoveStack
   {

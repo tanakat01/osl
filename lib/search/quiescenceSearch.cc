@@ -73,10 +73,10 @@ namespace osl
       }
       bool operator()(Move l, Move r) const
       {
-	const Position from_l = getFrom(l);
+	const Position from_l = l.from();
 	if (from_l == from)
 	  return true;
-	const Position from_r = getFrom(r);
+	const Position from_r = r.from();
 	if (from_r == from)
 	  return false;
 

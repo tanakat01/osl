@@ -132,7 +132,7 @@ namespace osl
 			int *r)
 	  : searcher(s), moved(md), window(w), result(r)
 	{
-	  assert(P == getPlayer(md.getMove()));
+	  assert(P == md.getMove().player());
 	}
 	void operator()(Position /*lastTo*/)
 	{
@@ -193,7 +193,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 	base_t::recorder.backFromCheckmateSearch();
 	if (lose)
 	{
-	  bestMove = MoveLogProb(MOVE_INVALID,100);
+	  bestMove = MoveLogProb(Move::PASS(),100);
 	  base_t::recordLoseByCheckmate(P, record);
 	  return base_t::winValue(alt(P));
 	}
@@ -234,7 +234,7 @@ alphaBetaSearch(const MoveLogProb& move,
   // 引数のbaseVal は，low fail の場合でもそれらしい最善手を求めるために必要
   assert(w.alpha() % 2 == 0);
   assert(w.beta() % 2 == 0);
-  assert(P == getPlayer(move.getMove()));
+  assert(P == move.getMove().player());
   assert(P == base_t::state.getTurn());
   // std::cerr << P << " " << w.beta() << " " << w.alpha() << "\n";
   assert(betterThan(P, w.beta(), w.alpha()));
@@ -267,7 +267,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, AlphaBetaWindow w,
   assert(w.alpha() % 2 == 0);
   assert(w.beta() % 2 == 0);
   assert(alt(P) == base_t::state.getTurn());
-  assert((! moved.validMove()) || (P == getPlayer(moved.getMove())));
+  assert((! moved.validMove()) || (P == moved.getMove().player()));
   assert(betterThan(P, w.beta(), w.alpha()));
 
   const Player Turn = PlayerTraits<P>::opponent;

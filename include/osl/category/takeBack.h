@@ -28,7 +28,7 @@ namespace osl
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
 	return isEffective(env) 
-	  && (getTo(env.history->lastMove()) == getTo(move));
+	  && (env.history->lastMove().to() == move.to());
       }
       static void generate(const CategoryEnv& env, MoveVector& out)
       {
@@ -37,7 +37,7 @@ namespace osl
 	move_action::Store store(out);
 	move_generator::GenerateCapture::
 	  generate(env.state->getTurn(), *env.state, 
-		   getTo(env.history->lastMove()), store);
+		   env.history->lastMove().to(), store);
       }
     };
 

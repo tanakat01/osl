@@ -60,7 +60,7 @@ testGetAllAttackMoves()
 
   {
     osl::MoveVector moves;
-    osl::Position lastTo = OFFBOARD;
+    osl::Position lastTo = Position::STAND();
     const int passLeft = 1;
 
     gam.generate<BLACK>(nState, moves, lastTo, passLeft);
@@ -70,7 +70,7 @@ testGetAllAttackMoves()
   {
     const int passLeft = 0;
     osl::MoveVector moves;
-    osl::Position lastTo = OFFBOARD;
+    osl::Position lastTo = Position::STAND();
 
     gam.generate<BLACK>(nState, moves, lastTo, passLeft);
     CPPUNIT_ASSERT(moves.size() == 5);
@@ -99,7 +99,7 @@ testGetAttackMoves()
   
     {
       osl::MoveVector moves;
-      osl::Position lastTo = OFFBOARD;
+      osl::Position lastTo = Position::STAND();
       const int passLeft = 1;
       
       gam.generate<BLACK>(nState, moves, lastTo, passLeft);
@@ -109,7 +109,7 @@ testGetAttackMoves()
     {
       const int passLeft = 0;
       osl::MoveVector moves;
-      osl::Position lastTo = OFFBOARD;
+      osl::Position lastTo = Position::STAND();
       
       gam.generate<BLACK>(nState, moves, lastTo, passLeft);
       CPPUNIT_ASSERT(moves.size() == 5);
@@ -134,7 +134,7 @@ testGetAttackMoves()
     
     {
       osl::MoveVector moves;
-      osl::Position lastTo = OFFBOARD;
+      osl::Position lastTo = Position::STAND();
       const int passLeft = 1;
       
       gam.generate<BLACK>(nState, moves, lastTo, passLeft);
@@ -144,7 +144,7 @@ testGetAttackMoves()
     {
       const int passLeft = 0;
       osl::MoveVector moves;
-      osl::Position lastTo = OFFBOARD;
+      osl::Position lastTo = Position::STAND();
       
       gam.generate<BLACK>(nState, moves, lastTo, passLeft);
       CPPUNIT_ASSERT(moves.size() == 5);
@@ -169,7 +169,7 @@ testGetAttackMoves()
     
     {
       osl::MoveVector moves;
-      osl::Position lastTo = OFFBOARD;
+      osl::Position lastTo = Position::STAND();
       const int passLeft = 1;
       
       gam.generate<BLACK>(nState, moves, lastTo, passLeft);
@@ -179,7 +179,7 @@ testGetAttackMoves()
     {
       const int passLeft = 0;
       osl::MoveVector moves;
-      osl::Position lastTo = OFFBOARD;
+      osl::Position lastTo = Position::STAND();
       
       gam.generate<BLACK>(nState, moves, lastTo, passLeft);
       CPPUNIT_ASSERT(moves.size() == 5);
@@ -209,7 +209,7 @@ testGetMultipleAttackMoves()
 
     {
       osl::MoveVector moves;
-      osl::Position lastTo = OFFBOARD;
+      osl::Position lastTo = Position::STAND();
       const int passLeft = 1;
       
       gam.generate<BLACK>(nState, moves, lastTo, passLeft);
@@ -219,7 +219,7 @@ testGetMultipleAttackMoves()
     {
       const int passLeft = 0;
       osl::MoveVector moves;
-      osl::Position lastTo = OFFBOARD;
+      osl::Position lastTo = Position::STAND();
       
       gam.generate<BLACK>(nState, moves, lastTo, passLeft);
       CPPUNIT_ASSERT(moves.size() == 5);
@@ -248,7 +248,7 @@ testGetLimitedAttackMoves()
 
   {
     osl::MoveVector moves;
-    osl::Position lastTo = OFFBOARD;
+    osl::Position lastTo = Position::STAND();
     const int passLeft = 1;
 
     gam.generate<BLACK>(nState, moves, lastTo, passLeft);
@@ -258,7 +258,7 @@ testGetLimitedAttackMoves()
   {
     const int passLeft = 0;
     osl::MoveVector moves;
-    osl::Position lastTo = OFFBOARD;
+    osl::Position lastTo = Position::STAND();
 
     gam.generate<BLACK>(nState, moves, lastTo, passLeft);
     CPPUNIT_ASSERT(moves.size() == 5);
@@ -290,7 +290,7 @@ testGetNoMoves()
 
   {
     osl::MoveVector moves;
-    osl::Position lastTo = OFFBOARD;
+    osl::Position lastTo = Position::STAND();
 
     gdm.generate<WHITE>(nState, moves, lastTo);
     CPPUNIT_ASSERT(moves.size() == 0);
@@ -318,7 +318,7 @@ testGetAllDefenseMoves()
 
   {
     osl::MoveVector moves;
-    osl::Position lastTo = OFFBOARD;
+    osl::Position lastTo = Position::STAND();
 
     gdm.generate<WHITE>(nState, moves, lastTo);
     CPPUNIT_ASSERT(moves.size() == 5 + 78 * 4 + 70 + 70 + 61);
@@ -350,7 +350,7 @@ testGetDefenseMoves()
 
   {
     osl::MoveVector moves;
-    osl::Position lastTo = OFFBOARD;
+    osl::Position lastTo = Position::STAND();
 
     gdm.generate<WHITE>(nState, moves, lastTo);
     CPPUNIT_ASSERT(moves.size() == 24);
@@ -385,7 +385,7 @@ testGetTakeBackMoves()
 
   {
     osl::MoveVector moves;
-    osl::Position lastTo = OFFBOARD;
+    osl::Position lastTo = Position::STAND();
 
     gdm.generate<WHITE>(nState, moves, lastTo);
     CPPUNIT_ASSERT(moves.size() == 0);
@@ -420,7 +420,7 @@ testGetPawnDefenseMoves()
 
   {
     osl::MoveVector moves;
-    osl::Position lastTo = OFFBOARD;
+    osl::Position lastTo = Position::STAND();
 
     gdm.generate<WHITE>(nState, moves, lastTo);
     CPPUNIT_ASSERT(moves.size() == 56);

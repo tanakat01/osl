@@ -28,10 +28,10 @@ namespace osl{
   template<typename State,Player P,Direction Dir>
   inline NearMask getNearMaskDir(State const& state,Position target){
     /** ¹¶·â¤¹¤ëÂ¦¤Î¥Þ¥¹ */
-    Position pos=target-DirectionPlayerTraits<Dir,P>::offset;
+    Position pos=target-DirectionPlayerTraits<Dir,P>::offset();
     Piece p=state.getPieceAt(pos);
-    if(canMoveOn<P>(p)){
-      if(isEmpty(p)) return 0x10001<<static_cast<int>(Dir);
+    if(p.canMoveOn<P>()){
+      if(p.isEmpty()) return 0x10001<<static_cast<int>(Dir);
       return 1<<static_cast<int>(Dir);
     }
     return 0;

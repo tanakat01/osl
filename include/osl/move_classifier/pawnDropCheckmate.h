@@ -30,29 +30,29 @@ namespace osl
       {
 	const Player Opponent = PlayerTraits<P>::opponent;
 	const Position target 
-	  = kingPosition + directionTable.getOffset(Opponent, dir);
+	  = kingPosition + Direction_Table.getOffset(Opponent, dir);
 	const Piece p = state.getPieceAt(target);
-	if (isOnBoardByOwner<Opponent>(p))
+	if (p.isOnBoardByOwner<Opponent>())
 	  return false;		// 自分の駒がいたら移動不能
-	if (! isOnBoard(target))
+	if (! target.isOnBoard())
 	  return false;
 	Piece attacker;
 	if (! state.template hasEffectBy<P>(target, attacker))
 	  return true;		// 利きがない
-	if (attacker == PIECE_EMPTY)
+	if (attacker == Piece::EMPTY())
 	  return false;		// 攻撃側に複数の利き
-	assert(getOwner(attacker) == P);
+	assert(attacker.owner() == P);
 	// drop によりふさがれた利きなら逃げられる
 	//    -OU
 	// XXX+FU+HI
 	// の場合のXXXなど．
 	const Offset shortOffset
-	  = directionTable.getShortOffsetNotKnight(positionDiff(target,dropAt));
-	if (! shortOffset)
+	  = Direction_Table.getShortOffsetNotKnight(Offset32(target,dropAt));
+	if (shortOffset.zero())
 	  return false;
-	const Position attackFrom = getPosition(attacker);
+	const Position attackFrom = attacker.position();
 	return shortOffset
-	  == directionTable.getShortOffsetNotKnight(positionDiff(dropAt,attackFrom));
+	  == Direction_Table.getShortOffsetNotKnight(Offset32(dropAt,attackFrom));
       }
       /** 王が前以外に移動可能か */
       template <class State>
@@ -62,16 +62,16 @@ namespace osl
 			   Ptype ptype,Position from,Position to)
       {
 	// 打歩
-	if (! isOffBoard(from))
+	if (! from.isPieceStand())
 	  return false;
 	if (ptype != PAWN)
 	  return false;
 	const Player Opponent = PlayerTraits<P>::opponent;
 	const Piece king = state.template getKingPiece<Opponent>();
-	const Position king_position = getPosition(king);
+	const Position king_position = king.position();
 	// DirectionPlayerTraits?
 	// 玉頭
-	if (king_position != (to + directionTable.template getOffset<P>(U)))
+	if (king_position != (to + Direction_Table.template getOffset<P>(U)))
 	  return false;
 	// 玉で取れない
 	if (! state.hasEffectBy(P, to))
@@ -79,7 +79,7 @@ namespace osl
 	// 玉以外の駒で取れない
 	if (EffectUtil::template safeCaptureNotByKing<Opponent,NumEffectState>
 	    (state, to, king)
-	    != PIECE_EMPTY)
+	    != Piece::EMPTY())
 	  return false;
 	// どこにも逃げられない
 	if (canEscape(state, king_position, UL, to))

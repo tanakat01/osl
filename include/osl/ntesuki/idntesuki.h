@@ -213,7 +213,7 @@ namespace osl
 	{
 	  const Move m = moves[i];
 #if GCC_BUG
-	  if (isValid(m))
+	  if (m.isValid())
 	  {
 	  }
 	  else
@@ -222,7 +222,7 @@ namespace osl
 	    continue;
 	  }
 #else
-	  if (!isValid(m))
+	  if (!m.isValid())
 	  {
 	    std::cerr << "warning: invalid move given to defense\n" << state << moves[i] << "\n";
 	    continue;
@@ -362,9 +362,9 @@ namespace osl
 	    
 	    //パスをする
 	    state.changeTurn();
-	    path.pushMove(MOVE_INVALID);
-	    attack<PlayerTraits<P>::opponent>(depthLeft, passLeft - 1, OFFBOARD);
-	    path.popMove(MOVE_INVALID);
+	    path.pushMove(Move::PASS());
+	    attack<PlayerTraits<P>::opponent>(depthLeft, passLeft - 1, Position::STAND());
+	    path.popMove(Move::PASS());
 	    state.changeTurn();
 	    (*record)[passLeft] = result;
 	    return;
@@ -379,7 +379,7 @@ namespace osl
 	{
 	  const Move m = moves[i];
 #if GCC_BUG
-	  if (isValid(m))
+	  if (m.isValid())
 	  {
 	  }
 	  else
@@ -388,7 +388,7 @@ namespace osl
 	    continue;
 	  }
 #else
-	  if (!isValid(m))
+	  if (!m.isValid())
 	  {
 	    std::cerr << "warning: invalid move given to defense\n" << state << moves[i] << "\n";
 	    continue;
@@ -433,7 +433,7 @@ namespace osl
 	  for (depthLimit = 0; isUnknown(result); ++depthLimit)
 	  {
 	    nodeCount = 0;
-	    attack<P>(depthLimit, passLimit, OFFBOARD);
+	    attack<P>(depthLimit, passLimit, Position::STAND());
 	  }
 	}
 	return --passLimit;

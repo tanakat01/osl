@@ -45,8 +45,8 @@ public:
 
 CPPUNIT_TEST_SUITE_REGISTRATION(MtdfTest);
 
-const Move move61rook = newMove(OFFBOARD,newPosition(6,1),ROOK,PTYPE_EMPTY,false,BLACK);
-const Move move5364uma = newMove(newPosition(5,3),newPosition(6,4),PBISHOP,PAWN,false,BLACK);
+const Move move61rook = Move(Position::STAND(),Position(6,1),ROOK,PTYPE_EMPTY,false,BLACK);
+const Move move5364uma = Move(Position(5,3),Position(6,4),PBISHOP,PAWN,false,BLACK);
 
 MtdfTest::MtdfTest() 
 {
@@ -64,8 +64,8 @@ void MtdfTest::testConstruct()
 void MtdfTest::testMoveLogProb()
 {
   const Move m8273ryu
-    = newMove(newPosition(8,2),newPosition(7,3),PROOK,PTYPE_EMPTY,false,BLACK);
-  const Move m82fu = newDrop(newPosition(8,2),PAWN,BLACK);
+    = Move(Position(8,2),Position(7,3),PROOK,PTYPE_EMPTY,false,BLACK);
+  const Move m82fu = Move(Position(8,2),PAWN,BLACK);
   MoveLogProb moveLogProb1(m8273ryu,45);
   MoveLogProb moveLogProb2(m82fu,60);
   CPPUNIT_ASSERT_EQUAL(m8273ryu, moveLogProb1.getMove());

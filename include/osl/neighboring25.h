@@ -15,7 +15,7 @@ namespace osl
 				Position target, Offset offset)
     {
       target += offset; // 25 近傍全て試すなら手番による符合変換は不要
-      return isOnBoard(target)
+      return target.isOnBoard()
 	&& state.hasEffectFromTo(ptypeo, from, target);
     }
   public:
@@ -25,16 +25,16 @@ namespace osl
     {
       const Ptype ptype = getPtype(ptypeo);
 	
-      if (! ptypeTable.hasLongMove(ptype))
+      if (! Ptype_Table.hasLongMove(ptype))
 	{
-	  if (abs(getY(from) - getY(target)) > 4)	// knight だけ4
+	  if (abs(from.y() - target.y()) > 4)	// knight だけ4
 	    return false;
-	  if (abs(getX(from) - getX(target)) > 3)
+	  if (abs(from.x() - target.x()) > 3)
 	    return false;
 	}
       else if (ptype == LANCE)
 	{
-	  if (abs(getX(from) - getX(target)) > 2)
+	  if (abs(from.x() - target.x()) > 2)
 	    return false;
 	}
 	

@@ -277,8 +277,8 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
     MoveLogProb killerMove = killerMoves[curDepth()];
     if (killerMove.validMove())
     {
-      assert(getPlayer(killerMove.getMove()) == state.getTurn());
-      assert(getPlayer(killerMove.getMove()) == P);
+      assert(killerMove.getMove().player() == state.getTurn());
+      assert(killerMove.getMove().player() == P);
       assert(killerMove.getLogProb() >= Probabilities_t::killerMove);
       if (Policy::isBestMoveExtension 
 	  && (! base_t::isWinValue(alt(P),maxVal)))
@@ -326,7 +326,7 @@ try_checkmate:
   
   // 相手を詰ますことを考える 
   {
-    Move checkmateMove=MOVE_INVALID;
+    Move checkmateMove=Move::PASS();
     unsigned short oracle_age_dummy = 0;
     base_t::recorder.gotoCheckmateSearch(state, checkmateMax);
     const bool win = checkmateSearcher.template isWinningState<P>
@@ -335,8 +335,7 @@ try_checkmate:
     base_t::recorder.backFromCheckmateSearch();
     if (win)
     {
-      assert(checkmateMove);
-      assert(isValid(checkmateMove));
+      assert(checkmateMove.isValid());
       maxVal= base_t::winValue(P);
       if (! record)
 	record = base_t::table->allocate(state.getHash(), curLimit);
@@ -431,7 +430,7 @@ move_generation_failure:
   // limit が 100 未満だった場合と，以上だったが move generator が limit 以下の手を生成できなかった場合ここに来る
 #if DONT_USE_QUIESCENCESEARCH
   maxVal = state.template computeValWithTakeBack<Opponent>
-    (getTo(history.lastMove())); 
+    (history.lastMove().to()); 
 #else
   typedef QuiescenceSearch<typename State::hash_state_t,eval_t,checkmate_t> qsearcher_t;
   qsearcher_t qs(path, state, *base_t::table, &checkmateSearcher);

@@ -25,7 +25,7 @@ namespace osl
       static const char *getName();
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
-	const Ptype target = getCapturePtype(move);
+	const Ptype target = move.capturePtype();
 	return (target != PTYPE_EMPTY) && (unpromote(target) == PTYPE);
       }
       static void generate(const CategoryEnv& env, MoveVector& out);
@@ -47,8 +47,8 @@ namespace osl
 	if (! isEffective(env))
 	  return false;
 	const Move lastLastMove=env.history->lastMove(2);
-	return (getFrom(move) == getTo(lastLastMove)) 
-	  && (getCapturePtype(move) != PTYPE_EMPTY);
+	return (move.from() == lastLastMove.to()) 
+	  && (move.capturePtype() != PTYPE_EMPTY);
       }
       struct PositionAction;
       static void generate(const CategoryEnv& env, MoveVector& out);

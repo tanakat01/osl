@@ -49,7 +49,7 @@ visit(const HashKey& key, int limit,
 	 p!=moves.end(); ++p)
     {
       assert(key.isPlayerOfTurn(BLACK)
-	     == (getPlayer(p->getMove()) == BLACK));
+	     == (p->getMove().player() == BLACK));
       const HashKey newKey = key.newHashWithMove(p->getMove());
       if (p->getMove() == bestMove.getMove())
 	visit(newKey, limit, record, bestMove);
@@ -85,7 +85,7 @@ visitQuiescence(const HashKey& key, int id,
   
   if (from) 
   {
-    assert(move);
+    assert(! move.isPass());
     writer->showArc(from, record, MoveLogProb(move,id), false);
   }
   writer->showNodeQuiescence(key.isPlayerOfTurn(BLACK), record, 0, 
@@ -96,7 +96,7 @@ visitQuiescence(const HashKey& key, int id,
   {
     const Move move = qrecord.moves[i];
     assert(key.isPlayerOfTurn(BLACK)
-	   == (getPlayer(move) == BLACK));
+	   == (move.player() == BLACK));
     const HashKey newKey = key.newHashWithMove(move);
     visitQuiescence(newKey, i, record, move);
   }
@@ -105,7 +105,7 @@ visitQuiescence(const HashKey& key, int id,
 void osl::search::analyzer::DotAnalyzerAll::
 analyzeQuiescence(const HashKey& root) const
 {
-  visitQuiescence(root, 0, 0, MOVE_INVALID);
+  visitQuiescence(root, 0, 0, Move::PASS());
 }
 
 void osl::search::analyzer::DotAnalyzerAll::

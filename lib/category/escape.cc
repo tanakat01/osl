@@ -42,14 +42,14 @@ struct osl::category::EscapeCommon::Generator
   void operator()(Piece p)
   {
     const Player myself = state->getTurn();
-    assert(getOwner(p) == myself);
-    if (state->hasEffectBy(alt(myself),getPosition(p)))
+    assert(p.owner() == myself);
+    if (state->hasEffectBy(alt(myself),p.position()))
     {
       MoveVector moves;
       move_action::Store store(moves);
       const Player opponent = alt(myself);
       const Piece attacker = 
-	EffectUtil::cheapestPiece(opponent, *state, getPosition(p));
+	EffectUtil::cheapestPiece(opponent, *state, p.position());
       if(myself==BLACK)
 	move_generator::Escape<BLACK,CategoryEnv::effect_state_t,move_action::Store>::
 	  generateMoves(*state, p, attacker, store);
@@ -63,9 +63,9 @@ struct osl::category::EscapeCommon::Generator
 	const int diff = PieceEval::
 	  computeDiffAfterMoveForRP(*state, moves[i]);
 	const bool supported 
-	  = state->hasEffectBy(myself, getPosition(p));
+	  = state->hasEffectBy(myself, p.position());
 	const size_t index = 
-	  table->getIndex(supported, getPtype(attacker), diff);
+	  table->getIndex(supported, attacker.ptype(), diff);
 	const int prob = (*table)[index];
 	if (prob <= limit)
 	{
@@ -138,7 +138,7 @@ doAction(Piece attacker, Position pos)
 {
   assert(P==alt(state->getTurn()));
   const Piece p = state->getPieceAt(pos);	   // 盤の外かもしれない
-  if (isPiece(p) && (getOwner(p) == state->getTurn()))
+  if (p.isPiece() && (p.owner() == state->getTurn()))
   {
     MoveVector moves;
     move_action::Store store(moves);
@@ -153,7 +153,7 @@ doAction(Piece attacker, Position pos)
       const bool supported 
 	= state->hasEffectBy(state->getTurn(), attackFrom);
       const size_t index = 
-	probTable.getIndex(getPtype(p), supported, getPtype(attacker), diff);
+	probTable.getIndex(p.ptype(), supported, attacker.ptype(), diff);
       const int prob = probTable[index];
       if (prob <= limit)
       {
@@ -171,10 +171,10 @@ generate(const CategoryEnv& env, MoveLogProbVector& out, int *indices)
   if (! env.history->hasLastMove()) 
     return;
   const Move lastMove=env.history->lastMove();
-  const Position pos = getTo(lastMove);
+  const Position pos = lastMove.to();
   const Piece attacker = env.state->getPieceOnBoard(pos);
-  assert(isPiece(attacker));
-  assert(getOwner(attacker) == alt(env.state->getTurn()));
+  assert(attacker.isPiece());
+  assert(attacker.owner() == alt(env.state->getTurn()));
 
   PositionAction a(env.state, pos, env.limit, &out, indices);
   env.state->forEachEffectOfPiece(attacker,a);

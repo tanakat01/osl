@@ -74,7 +74,7 @@ disproofNoPromote(State& state, PathEncoding& path,
 #ifdef CHECKMATE_DEBUG
   static stat::Ratio disproven("defense disproof:nopromote");
 #endif
-  check_assert(noPromote(guide.move) == target.move);
+  check_assert(guide.move.noPromote() == target.move);
   const bool result = disproof(state, path, table, target, guide.record);
   if (result)
   {
@@ -98,16 +98,16 @@ disproofDropSibling(State& state, PathEncoding& path, CheckHashRecord *record,
 #ifdef CHECKMATE_DEBUG
   static stat::Ratio disproven("defense disproof:drop sibling");
 #endif
-  check_assert(isOffBoard(getFrom(guide.move)));
-  const Ptype ptype = getPtype(guide.move);
+  check_assert(guide.move.isDrop());
+  const Ptype ptype = guide.move.ptype();
   for (CheckMoveList::iterator p=record->moves.begin();
        p!=record->moves.end(); ++p)
   {
     if (! record->filter.isTarget(p->flags))
       continue;
-    if (! isOffBoard(getFrom(p->move)))
+    if (! p->move.isDrop())
       continue;
-    if (getPtype(p->move) == ptype)
+    if (p->move.ptype() == ptype)
     {
       if (! p->record)
       {

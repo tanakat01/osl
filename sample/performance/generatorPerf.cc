@@ -30,13 +30,13 @@ struct DoUndoHelper
   Move move;
     
   DoUndoHelper(State& s, int level) 
-    : state(s), level(level), move(MOVE_INVALID)
+    : state(s), level(level), move(Move::PASS())
   {
   }
   void operator()(Position p)
   {
     history.push(move);
-    assert(move!=MOVE_INVALID);
+    assert(move!=Move::PASS());
     nextMoves<P,State>(state, level);
     history.pop();
   }
@@ -113,8 +113,8 @@ int main(int argc,char **argv)
   moveCount=0;
   clock_start();
 
-  Move lastMove=newMove(newPosition(4,4),newPosition(4,3),PROOK,
-			PTYPE_EMPTY,false,BLACK);
+  Move lastMove=Move(Position(4,4),Position(4,3),PROOK,
+		     PTYPE_EMPTY,false,BLACK);
   history.push(lastMove);
   if(evalMode)
   {

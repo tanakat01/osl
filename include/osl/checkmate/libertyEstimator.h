@@ -53,9 +53,9 @@ namespace osl
 				      Position target, Move attack, 
 				      Piece attack_piece)
       {
-	if (isEmpty(state.getPieceAt(target))
+	if (state.getPieceAt(target).isEmpty()
 	    && (! state.hasEffectNotBy(attacker, attack_piece, target))
-	    && (! state.hasEffectFromTo(getPtypeO(attack), getTo(attack), target)))
+	    && (! state.hasEffectFromTo(attack.ptypeO(), attack.to(), target)))
 	  ++count;
       }
       /**
@@ -66,9 +66,9 @@ namespace osl
 				      const State& state, 
 				      Position target, Move attack)
       {
-	if (isEmpty(state.getPieceAt(target))
+	if (state.getPieceAt(target).isEmpty()
 	    && (! state.hasEffectBy(attacker, target))
-	    && (! state.hasEffectFromTo(getPtypeO(attack), getTo(attack), target)))
+	    && (! state.hasEffectFromTo(attack.ptypeO(), attack.to(), target)))
 	  ++count;
       }
     };
@@ -97,9 +97,9 @@ int osl::checkmate::PureLibertyEstimator::
 safePositionsAfterAttack(const State& state, Player attacker,
 			 Move attack, Position kingPosition)
 {
-  assert(attacker == getPlayer(attack));
-  const Position from = getFrom(attack);
-  if (isOffBoard(from))
+  assert(attacker == attack.player());
+  const Position from = attack.from();
+  if (from.isPieceStand())
     return safePositionsAfterDrop(state, attacker, attack, kingPosition);
   const Piece attack_piece = state.getPieceOnBoard(from);
   return safePositionsAfterMove(state, attacker, attack, kingPosition,
@@ -113,21 +113,21 @@ safePositionsAfterMove(const State& state, Player attacker,
 {
   // 効率化は後回し
   int result = 0;
-  Position target = kingPosition + DirectionPlayerTraits<UL,BLACK>::offset;
+  Position target = kingPosition + DirectionPlayerTraits<UL,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack, attack_piece);
-  target = kingPosition + DirectionPlayerTraits<U,BLACK>::offset;
+  target = kingPosition + DirectionPlayerTraits<U,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack, attack_piece);
-  target = kingPosition + DirectionPlayerTraits<UR,BLACK>::offset;
+  target = kingPosition + DirectionPlayerTraits<UR,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack, attack_piece);
-  target = kingPosition + DirectionPlayerTraits<L,BLACK>::offset;
+  target = kingPosition + DirectionPlayerTraits<L,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack, attack_piece);
-  target = kingPosition + DirectionPlayerTraits<R,BLACK>::offset;
+  target = kingPosition + DirectionPlayerTraits<R,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack, attack_piece);
-  target = kingPosition + DirectionPlayerTraits<DL,BLACK>::offset;
+  target = kingPosition + DirectionPlayerTraits<DL,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack, attack_piece);
-  target = kingPosition + DirectionPlayerTraits<D,BLACK>::offset;
+  target = kingPosition + DirectionPlayerTraits<D,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack, attack_piece);
-  target = kingPosition + DirectionPlayerTraits<DR,BLACK>::offset;
+  target = kingPosition + DirectionPlayerTraits<DR,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack, attack_piece);
   return result;
 }
@@ -139,21 +139,21 @@ safePositionsAfterDrop(const State& state, Player attacker,
 {
   // 効率化は後回し
   int result = 0;
-  Position target = kingPosition + DirectionPlayerTraits<UL,BLACK>::offset;
+  Position target = kingPosition + DirectionPlayerTraits<UL,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack);
-  target = kingPosition + DirectionPlayerTraits<U,BLACK>::offset;
+  target = kingPosition + DirectionPlayerTraits<U,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack);
-  target = kingPosition + DirectionPlayerTraits<UR,BLACK>::offset;
+  target = kingPosition + DirectionPlayerTraits<UR,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack);
-  target = kingPosition + DirectionPlayerTraits<L,BLACK>::offset;
+  target = kingPosition + DirectionPlayerTraits<L,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack);
-  target = kingPosition + DirectionPlayerTraits<R,BLACK>::offset;
+  target = kingPosition + DirectionPlayerTraits<R,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack);
-  target = kingPosition + DirectionPlayerTraits<DL,BLACK>::offset;
+  target = kingPosition + DirectionPlayerTraits<DL,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack);
-  target = kingPosition + DirectionPlayerTraits<D,BLACK>::offset;
+  target = kingPosition + DirectionPlayerTraits<D,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack);
-  target = kingPosition + DirectionPlayerTraits<DR,BLACK>::offset;
+  target = kingPosition + DirectionPlayerTraits<DR,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack);
   return result;
 }
@@ -170,23 +170,23 @@ attackH(Player attacker, const State& state, Move move,
 			 1);
   // 功罪はあるが，速くなる問題の方が多そう
   if (state.hasEffectNotBy(defender, state.getPieceOnBoard(kingPosition),
-			   getTo(move)))
+			   move.to()))
     ++proofNumber;
 
-  const Position from=getFrom(move);
-  const Position to=getTo(move);
-  if ((isOffBoard(from) 
+  const Position from=move.from();
+  const Position to=move.to();
+  if ((from.isPieceStand() 
        && (state.countEffect2(attacker,to) >= state.countKingEffect(defender,to)))
-      || (! isOffBoard(from) 
+      || (! from.isPieceStand() 
 	  && state.countEffect2(attacker,to) > state.countKingEffect(defender,to)))
   {
     /** 取られない or 効きがある場合は先にやってみる */
     disproofNumber=2;
   }
-  else if (getCapturePtype(move)!=PTYPE_EMPTY)
+  else if (move.capturePtype()!=PTYPE_EMPTY)
   {
     /** 駒を取る */
-    Ptype capturePtype=unpromote(getCapturePtype(move));
+    Ptype capturePtype=unpromote(move.capturePtype());
     if ((capturePtype == SILVER)
 	|| (capturePtype == GOLD))
     {
@@ -211,19 +211,19 @@ defenseH(Player P, const State& state, Move move,
 		 unsigned int& proofNumber, unsigned int& disproofNumber)
 {
   /** captureは価値が高い */
-  if (getCapturePtype(move)!=PTYPE_EMPTY)
+  if (move.capturePtype()!=PTYPE_EMPTY)
   {
     proofNumber=2;
     disproofNumber=1;
   }
-  else if (getPtype(move)==KING)
+  else if (move.ptype()==KING)
   {
     proofNumber=1;
     disproofNumber=1;
   }
-  else if (! isOffBoard(getFrom(move))
-	   && state.hasEffectNotBy(alt(P),state.getPieceOnBoard(getFrom(move)),
-				    getTo(move)))
+  else if (! move.isDrop()
+	   && state.hasEffectNotBy(alt(P),state.getPieceOnBoard(move.from()),
+				    move.to()))
   {
     proofNumber=2;
     disproofNumber=1;

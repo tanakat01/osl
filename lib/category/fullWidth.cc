@@ -33,7 +33,7 @@ generate(const CategoryEnv& env, MoveVector& out)
   move_action::Store store(out);
   const Player turn = env.state->getTurn();
   const Piece kingPiece=env.state->getKingPiece(turn);
-  const Position kingPosition=getPosition(kingPiece);
+  const Position kingPosition=kingPiece.position();
   if (env.state->hasEffectBy(alt(turn), kingPosition))
   {
     assert(kingPiece == (*env.state).getPieceAt(kingPosition));

@@ -32,14 +32,14 @@ CPPUNIT_TEST_SUITE_REGISTRATION(liberty8Test);
 void liberty8Test::testShortMaskTable(){
   {
     NearMask nearMask=
-      liberty8Table.getShortMask<BLACK>(PAWN,newPosition(5,7),
-					newPosition(5,5));
+      Liberty8_Table.getShortMask<BLACK>(PAWN,Position(5,7),
+					Position(5,5));
     CPPUNIT_ASSERT_EQUAL(0xff & ~(DirectionTraits<D>::mask),nearMask);
   }
   {
     NearMask nearMask=
-      liberty8Table.getShortMask<BLACK>(GOLD,newPosition(5,7),
-					newPosition(5,5));
+      Liberty8_Table.getShortMask<BLACK>(GOLD,Position(5,7),
+					Position(5,5));
     CPPUNIT_ASSERT_EQUAL(0xff & ~(DirectionTraits<D>::mask|
 				  DirectionTraits<DL>::mask|
 				  DirectionTraits<DR>::mask),
@@ -48,8 +48,8 @@ void liberty8Test::testShortMaskTable(){
   }
   {
     NearMask nearMask=
-      liberty8Table.getShortMask<WHITE>(PROOK,newPosition(4,3),
-					newPosition(5,5));
+      Liberty8_Table.getShortMask<WHITE>(PROOK,Position(4,3),
+					Position(5,5));
     CPPUNIT_ASSERT_EQUAL(0xff & ~(DirectionTraits<D>::mask),nearMask);
     // DLは伸ばせるので除外する
   }
@@ -58,9 +58,9 @@ void liberty8Test::testShortMaskTable(){
 void liberty8Test::testLongEffectTable(){
   {
     LongEffect8 longEffect=
-      liberty8Table.getLongEffect<BLACK>(ROOK,newPosition(4,8),
-					 newPosition(5,5));
-    CPPUNIT_ASSERT_EQUAL(newOffset(-1,1),
+      Liberty8_Table.getLongEffect<BLACK>(ROOK,Position(4,8),
+					 Position(5,5));
+    CPPUNIT_ASSERT_EQUAL(Offset(-1,1),
 			 longEffect.getOffset());
     CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<DR>::mask,
 			 longEffect.getMask(0));
@@ -71,9 +71,9 @@ void liberty8Test::testLongEffectTable(){
   }
   {
     LongEffect8 longEffect=
-      liberty8Table.getLongEffect<WHITE>(PBISHOP,newPosition(1,1),
-					 newPosition(5,5));
-    CPPUNIT_ASSERT_EQUAL(newOffset(1,1),
+      Liberty8_Table.getLongEffect<WHITE>(PBISHOP,Position(1,1),
+					 Position(5,5));
+    CPPUNIT_ASSERT_EQUAL(Offset(1,1),
 			 longEffect.getOffset());
     CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<DL>::mask,
 			 longEffect.getMask(0));
@@ -84,10 +84,10 @@ void liberty8Test::testLongEffectTable(){
   }
   {
     LongEffect8 longEffect=
-      liberty8Table.getLongEffect<WHITE>(LANCE,newPosition(1,6),
-					 newPosition(1,8));
+      Liberty8_Table.getLongEffect<WHITE>(LANCE,Position(1,6),
+					 Position(1,8));
     // Dはdirect
-    CPPUNIT_ASSERT_EQUAL(newOffset(0,1),
+    CPPUNIT_ASSERT_EQUAL(Offset(0,1),
 			 longEffect.getOffset());
     CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<D>::mask,
 			 longEffect.getMask(0));
@@ -98,10 +98,10 @@ void liberty8Test::testLongEffectTable(){
   }
   {
     LongEffect8 longEffect=
-      liberty8Table.getLongEffect<BLACK>(PROOK,newPosition(3,1),
-					 newPosition(6,2));
+      Liberty8_Table.getLongEffect<BLACK>(PROOK,Position(3,1),
+					 Position(6,2));
     // Dはdirect
-    CPPUNIT_ASSERT_EQUAL(newOffset(-1,-1),
+    CPPUNIT_ASSERT_EQUAL(Offset(-1,-1),
 			 longEffect.getOffset());
     CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<UR>::mask,
 			 longEffect.getMask(0));
@@ -112,9 +112,9 @@ void liberty8Test::testLongEffectTable(){
   }
   {
     LongEffect8 longEffect=
-      liberty8Table.getLongEffect<BLACK>(ROOK,newPosition(4,4),
-					 newPosition(5,5));
-    CPPUNIT_ASSERT_EQUAL(newOffset(-1,0),
+      Liberty8_Table.getLongEffect<BLACK>(ROOK,Position(4,4),
+					 Position(5,5));
+    CPPUNIT_ASSERT_EQUAL(Offset(-1,0),
 			 longEffect.getOffset());
     CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<R>::mask,
 			 longEffect.getMask(0));
@@ -123,8 +123,8 @@ void liberty8Test::testLongEffectTable(){
     CPPUNIT_ASSERT_EQUAL(0u,
 			 longEffect.getMask(2));
     LongEffect8 longEffect2=
-      liberty8Table.getLongEffect2<BLACK>(newPosition(4,4),
-					  newPosition(5,5));
+      Liberty8_Table.getLongEffect2<BLACK>(Position(4,4),
+					  Position(5,5));
     CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<U>::mask,
 			 longEffect2.getMask(0));
     CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<UL>::mask,
@@ -247,8 +247,8 @@ static void checkKingLiberty8(State const& state, const State2& state2)
   CPPUNIT_ASSERT_EQUAL(liberty.getMask(), liberty2.getMask());
   for(int i=0;i<8;i++){
     Direction dir=static_cast<Direction>(i);
-    Position to=kingPosition-directionTable.getOffset<P>(dir);
-    if(canMoveOn<P>(state.getPieceAt(to)) &&
+    Position to=kingPosition-Direction_Table.getOffset<P>(dir);
+    if(state.getPieceAt(to).template canMoveOn<P>() &&
        !state.template 
        hasEffectByWithRemove<PlayerTraits<P>::opponent>(to,kingPosition))
     {

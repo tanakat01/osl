@@ -289,7 +289,7 @@ TreeStreamWriter::showMove(const CheckHashRecord *from,
       csaShow(*os, p->move.move);
     }
   }
-  if (record->hasBestMove() && record->bestMove->move)
+  if (record->hasBestMove() && (! record->bestMove->move.isPass()))
   {
     (*os) << " best move ";
     csaShow(*os, record->bestMove->move);

@@ -21,30 +21,30 @@ namespace osl
       SimpleMove(Action & a) :ac(a){}
       template<Player P,Ptype Type>
       void doActionPtype(Piece p1,Position to){
-	Position from=getPosition(p1); 
+	Position from=p1.position(); 
 	if(canPromote(Type) &&
-	   !isPromoted(p1) &&
-	   (canPromotePosition<P>(to) || canPromotePosition<P>(from))){
+	   !p1.isPromotedNotKingGold() &&
+	   (to.canPromote<P>() || from.canPromote<P>())){
 	  ac.simpleMove(from,to,promote(Type),true,P);
 	}
 	if(!canPromote(Type) ||
 	   PtypePlayerTraits<Type,P>::canDropTo(to) ||
-	   isPromoted(p1)){
-	  ac.simpleMove(from,to,getPtype(p1),false,P);
+	   p1.isPromotedNotKingGold()){
+	  ac.simpleMove(from,to,p1.ptype(),false,P);
 	}
       }
       template<Player P>
       void doAction(Piece p1,Position to){
-	Position from=getPosition(p1); 
-	Ptype ptype=getPtype(p1);
+	Position from=p1.position(); 
+	Ptype ptype=p1.ptype();
 	if(canPromote(ptype)){
-	  if (canPromotePosition<P>(to)){
+	  if (to.canPromote<P>()){
 	    ac.simpleMove(from,to,promote(ptype),true,P);
 	    if(canDropTo<P>(ptype,to)){
 	      ac.simpleMove(from,to,ptype,false,P);
 	    }
 	  }
-	  else if (canPromotePosition<P>(from)){
+	  else if (from.canPromote<P>()){
 	    ac.simpleMove(from,to,promote(ptype),true,P);
 	    ac.simpleMove(from,to,ptype,false,P);
 	  }

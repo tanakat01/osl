@@ -53,8 +53,8 @@ namespace osl
 	 */
 #if 1
 	if(Type==KING){
-	  assert(getOwner(p)==P && getPtype(p)==KING);
-	  Position from=getPosition(p);
+	  assert(p.owner()==P && p.ptype()==KING);
+	  Position from=p.position();
 	  Liberty8<P> libertyKing(state,from);
 	  NearMask nearMask=libertyKing.getMask();
 	  /*
@@ -65,7 +65,7 @@ namespace osl
 	    nearMask&=(nearMask-1);
 	    assert(0<=i && i<=7);
 	    Direction dir=static_cast<Direction>(i);
-	    Offset offset=directionTable.getOffset<P>(dir);
+	    Offset offset=Direction_Table.getOffset<P>(dir);
 	    // ここで得られるdirは, dirの動きをすればfromに届く点なので
 	    // -offsetする
 	    Position to=from-offset;
@@ -76,7 +76,7 @@ namespace osl
 #endif
 	{
 	  typedef move_action::NoEffectFilter<P,State,Action> CheckAction;
-	  CheckAction checkAction(state,action,getPosition(p));
+	  CheckAction checkAction(state,action,p.position());
 	  PieceOnBoardType<P,Type>::generate(state,p,checkAction);
 	}
       }
@@ -84,7 +84,7 @@ namespace osl
       template<Ptype Type>
       static void generateDrop(const State& state,Position to,Action& action){
 	if(state.template hasPieceOnStand<P,Type>()){
-	  if((Type!=PAWN || !state.isPawnMaskSet(P,getX(to))) &&
+	  if((Type!=PAWN || !state.isPawnMaskSet(P,to.x())) &&
 	     PtypePlayerTraits<Type,P>::canDropTo(to)){
 	    action.dropMove(to,Type,P);
 	  }

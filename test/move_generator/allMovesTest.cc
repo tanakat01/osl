@@ -89,8 +89,7 @@ static void testMoveFile(const std::string& fileName){
 #if 1
     // 動いた結果王が取られる手も生成してしまう．
     for(size_t j=0;j<curMoves.size();j++)
-      CPPUNIT_ASSERT(state.isValidMove(curMoves[j]) ||
-		     (std::cout << state << curMoves[j] << std::endl,0));
+      CPPUNIT_ASSERT(state.isValidMove(curMoves[j]));
 #endif
     const Move move=moves[i];
     CPPUNIT_ASSERT(curMoves.isMember(move));

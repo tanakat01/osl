@@ -88,21 +88,21 @@ void CheckTest::testShow2()
 "P8 * +KA+OU * +KI+GI * +HI * \n"
 "P9+KY+KE * +KI *  *  * +KE+KY\n"
 "+\n").getInitialState();
-  bugState.doMove(newMove(newPosition(9,6),newPosition(9,5),PAWN,PTYPE_EMPTY,false,BLACK));
-  bugState.doMove(newMove(newPosition(9,4),newPosition(9,5),PAWN,PAWN,false,WHITE));
-  bugState.doMove(newMove(newPosition(8,8),newPosition(4,4),BISHOP,PAWN,false,BLACK));
+  bugState.doMove(Move(Position(9,6),Position(9,5),PAWN,PTYPE_EMPTY,false,BLACK));
+  bugState.doMove(Move(Position(9,4),Position(9,5),PAWN,PAWN,false,WHITE));
+  bugState.doMove(Move(Position(8,8),Position(4,4),BISHOP,PAWN,false,BLACK));
   
   NumEffectState neState(bugState);
 
   MoveLogProbVector moves;
   CaptureCheckMoveGenerator action1;
   MoveStack history;
-  history.push(newDrop(newPosition(4,4),PAWN,WHITE));
+  history.push(Move(Position(4,4),PAWN,WHITE));
   action1.generate(neState,history,500, moves);
   // std::cerr << action1;
 
-  const MoveLogProb expected1(newMove(newPosition(4,3),newPosition(4,4),SILVER,BISHOP,false,WHITE),44);
-  const MoveLogProb expected2(newMove(newPosition(3,3),newPosition(4,4),BISHOP,BISHOP,false,WHITE),44);
+  const MoveLogProb expected1(Move(Position(4,3),Position(4,4),SILVER,BISHOP,false,WHITE),44);
+  const MoveLogProb expected2(Move(Position(3,3),Position(4,4),BISHOP,BISHOP,false,WHITE),44);
 
   CPPUNIT_ASSERT(std::find(moves.begin(), moves.end(), expected1));
   CPPUNIT_ASSERT(std::find(moves.begin(), moves.end(), expected2));

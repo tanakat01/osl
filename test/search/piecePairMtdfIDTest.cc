@@ -89,7 +89,7 @@ void piecePairMtdfIDTest::testDriverOneMove(){
     SimpleHashTable table(1000000,1);
     MtdfWithTable mtdfSearcher(eState,recorder,&table);
     Move best500=mtdfSearcher.computeBestMove(500);
-    CPPUNIT_ASSERT_EQUAL(newMove(newPosition(7,4),newPosition(7,3),PPAWN,PTYPE_EMPTY,true,BLACK),
+    CPPUNIT_ASSERT_EQUAL(Move(Position(7,4),Position(7,3),PPAWN,PTYPE_EMPTY,true,BLACK),
 			 best500);
   }
   {
@@ -97,9 +97,8 @@ void piecePairMtdfIDTest::testDriverOneMove(){
     SimpleHashTable table(1000000,1);
     MtdfWithTable mtdfSearcher(eState,recorder,&table);
     Move best500=mtdfSearcher.computeBestMoveIteratively(500);
-    CPPUNIT_ASSERT( newMove(newPosition(7,4),newPosition(7,3),PPAWN,PTYPE_EMPTY,true,BLACK)==best500 ||
-		    (std::cout << eState<< best500 << std::endl,0) 
-      );
+    CPPUNIT_ASSERT_EQUAL(Move(Position(7,4),Position(7,3),PPAWN,PTYPE_EMPTY,true,BLACK),
+			 best500);
   }
 }
 
@@ -113,7 +112,7 @@ void piecePairMtdfIDTest::testDriverTwoMove(){
     SimpleHashTable table(1000000,1);
     MtdfWithTable mtdfSearcher(eState,recorder,&table);
     Move best1000=mtdfSearcher.computeBestMove(1000);
-    CPPUNIT_ASSERT_EQUAL(newMove(newPosition(5,3),newPosition(6,4),PBISHOP,PAWN,false,BLACK),
+    CPPUNIT_ASSERT_EQUAL(Move(Position(5,3),Position(6,4),PBISHOP,PAWN,false,BLACK),
 			 best1000);
   }
   {
@@ -122,12 +121,12 @@ void piecePairMtdfIDTest::testDriverTwoMove(){
     SimpleHashTable table(1000000,1);
     MtdfWithTable mtdfSearcher(eState,recorder,&table);
     Move best1000=mtdfSearcher.computeBestMoveIteratively(1000);
-    // const Move expectedSoma = newMove(newPosition(5,3),newPosition(6,4),PBISHOP,PAWN,false,BLACK);
+    // const Move expectedSoma = Move(Position(5,3),Position(6,4),PBISHOP,PAWN,false,BLACK);
     // 4/28 飛車を打つ場所が71-61 で揺れるのは気になるが，
     // このログは multimap から出てきた順番によるもののようだ
-    const Move expectedSoma = newMove(OFFBOARD,newPosition(7,1),ROOK,PTYPE_EMPTY,false,BLACK);
+    const Move expectedSoma = Move(Position::STAND(),Position(7,1),ROOK,PTYPE_EMPTY,false,BLACK);
     
-    CPPUNIT_ASSERT(expectedSoma==best1000||(std::cout<<eState<<best1000,0));
+    CPPUNIT_ASSERT_EQUAL(expectedSoma,best1000);
   }
   
 }
@@ -193,7 +192,7 @@ void piecePairMtdfIDTest::testBugSearch(){
   CPPUNIT_ASSERT_EQUAL(bestMove, bestMoveID);
 #endif
   // iterative deepening をすると，浅い読みの結果の影響で 賢く? 75歩と突っ掛けることを避けられる
-  CPPUNIT_ASSERT_EQUAL(newMove(newPosition(5,6),newPosition(5,5),PAWN,PTYPE_EMPTY,false,BLACK),
+  CPPUNIT_ASSERT_EQUAL(Move(Position(5,6),Position(5,5),PAWN,PTYPE_EMPTY,false,BLACK),
 		       bestMoveID);
 }
 

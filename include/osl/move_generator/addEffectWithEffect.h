@@ -41,7 +41,7 @@ namespace osl
       }
       template<Player P>
       static void generateDropSub(const State& state,Position pos,Ptype ptype,Action& action,Int2Type<true>,Int2Type<true>){
-	if(!state.isPawnMaskSet(P,getX(pos)) &&
+	if(!state.isPawnMaskSet(P,pos.x()) &&
 	   state.template hasPieceInStand<P,PAWN>())
 	  action.dropMove(pos,PAWN,P);
       }
@@ -117,15 +117,15 @@ namespace osl
       template<Player P,Direction Dir>
       static void generateEffectDir(const State& state,Position pos,Action& action);
       /** unpomoted knights only 
-       *  (1,1)に後手の桂馬の利きがあるかをチェックする際に，OFFBOARDのposition
+       *  (1,1)に後手の桂馬の利きがあるかをチェックする際に，Position::STAND()のposition
        の升目をチェックします．この升目はPIECE_EDGEが書かれていることが想定さ
        れています．
       */
       template<Player P,Direction Dir>
       static void generateEffectDirKnight(const State& state,Position pos,Action & action){
-	Position pos1=pos-DirectionPlayerTraits<Dir,P>::offset;
+	Position pos1=pos-DirectionPlayerTraits<Dir,P>::offset();
 	Piece p=state.getPieceAt(pos1);
-	if(isEmpty(p)){
+	if(p.isEmpty()){
 	  // shortで置く手を生成する
 	  generateDrop<P,Dir,KNIGHT>(state,pos1,action);
 	  // Knightの利きがあるかどうか

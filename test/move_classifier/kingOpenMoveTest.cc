@@ -1,4 +1,5 @@
 #include "osl/move_classifier/kingOpenMove.h"
+#include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_action/store.h"
 #include "osl/move_generator/allMoves.h"
 #include "osl/record/record.h"
@@ -51,15 +52,15 @@ void KingOpenMoveTest::testIsKingOpenMove(){
 "-\n"
 ).getInitialState();
     // 開き王手ではない
-    CPPUNIT_ASSERT(!(KingOpenMove<WHITE>::isMember(state,GOLD,newPosition(3,2),newPosition(4,2))));
+    CPPUNIT_ASSERT(!(KingOpenMove<WHITE>::isMember(state,GOLD,Position(3,2),Position(4,2))));
     // 開き王手
-    CPPUNIT_ASSERT((KingOpenMove<WHITE>::isMember(state,PAWN,newPosition(4,1),newPosition(4,2))));
+    CPPUNIT_ASSERT((KingOpenMove<WHITE>::isMember(state,PAWN,Position(4,1),Position(4,2))));
   }
 }
 template<typename State> 
 static bool isKingOpenMove(State& state,Move move){
   DoUndoMoveLock lock(state, move);
-  return state.hasEffectBy(alt(getPlayer(move)),state.getKingPosition(getPlayer(move)));
+  return state.hasEffectBy(alt(move.player()),state.getKingPosition(move.player()));
 }
 
 template<class State>
@@ -81,21 +82,14 @@ static void testMoveFile(const std::string& fileName){
     for(size_t j=0;j<allMoves.size();j++){
       Move move=allMoves[j];
       // dropmoveは扱わない
-      if(!isOnBoard(getFrom(move))) continue;
+      if (move.isDrop()) 
+	  continue;
       // Kingが動く手は扱わない
-      if(getPtype(move)==KING) continue;
-      if(turn==BLACK)
-	CPPUNIT_ASSERT(isKingOpenMove(state,move) ==
-			     (KingOpenMove<BLACK>::isMember(state,getPtype(move),getFrom(move),getTo(move))) ||
-		       (std::cout << state << std::endl << move << std::endl,0));
-      else
-	CPPUNIT_ASSERT(isKingOpenMove(state,move) ==
-			     (KingOpenMove<WHITE>::isMember(state,getPtype(move),getFrom(move),getTo(move))) ||
-		       (std::cout << state << std::endl << move << std::endl
-			<< isKingOpenMove(state,move) << std::endl 
-
-
-			<< (KingOpenMove<WHITE>::isMember(state,getPtype(move),getFrom(move),getTo(move))) << std::endl ,0));
+      if (move.ptype()==KING) 
+	  continue;
+      CPPUNIT_ASSERT_EQUAL(isKingOpenMove(state,move),
+			   PlayerMoveAdaptor<KingOpenMove>
+			   ::isMember(state,move));
     }
     ApplyMoveOfTurn::doMove(state, moves[i]);
   }

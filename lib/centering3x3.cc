@@ -6,13 +6,13 @@
 osl::Centering3x3::
 Table::Table()
 {
-  centers.fill(OFFBOARD);
+  centers.fill(Position::STAND());
   for (int y=1; y<=9; ++y)
   {
     for (int x=1; x<=9; ++x)
     {
       const Position src = newPosition(x,y);
-      centers[src] = adjustCenterNaive(src);
+      centers[src.index()] = adjustCenterNaive(src);
     }
   }
 }
@@ -32,8 +32,8 @@ namespace
 osl::Position osl::
 Centering3x3::adjustCenterNaive(Position src)
 {
-  const int x = adjustCenterXY(getX(src));
-  const int y = adjustCenterXY(getY(src));
+  const int x = adjustCenterXY(src.x());
+  const int y = adjustCenterXY(src.y());
   return newPosition(x, y);
 }
 

@@ -49,7 +49,7 @@ int main(int argc,char **argv)
   for (size_t i=0; i<moves.size(); ++i)
   {
     if (move_classifier::Check<WHITE>::isMember
-	(state, getPtype(moves[i]), getFrom(moves[i]), getTo(moves[i])))
+	(state, moves[i].ptype(), moves[i].from(), moves[i].to()))
       ++count;
   }
   clock_stop("total", moves.size());

@@ -33,8 +33,8 @@ namespace osl
       static const char *getName() { return "AttackDefenceAroundKing"; }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
-	const PtypeO ptypeO = getPtypeO (move);
-	Position from = getTo (move);
+	const PtypeO ptypeO = move.ptypeO ();
+	Position from = move.to();
 	Position king = env.state->template getKingPosition <P> ();
 	
 	return Neighboring25::hasEffectToNeighboring25 (*env.state,

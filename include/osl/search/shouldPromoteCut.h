@@ -23,9 +23,9 @@ namespace osl
       template <Player P>
       static bool canIgnore(Ptype ptype, Position to)
       {
-	return canPromotePosition<P>(to) 
+	return to.canPromote<P>() 
 	  && isBasic(ptype)
-	  && ptypeTable.isBetterToPromote(ptype);
+	  && Ptype_Table.isBetterToPromote(ptype);
       }
       static bool canIgnore(Player P, Ptype ptype, Position to)
       {
@@ -39,8 +39,8 @@ namespace osl
        */
       static bool canIgnore(Move move)
       {
-	return (! isOffBoard(getFrom(move)))
-	  && canIgnore(getPlayer(move), getPtype(move), getTo(move));
+	return (! move.isDrop())
+	  && canIgnore(move.player(), move.ptype(), move.to());
       }
     };
     

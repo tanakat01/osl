@@ -17,14 +17,14 @@ namespace osl
   {
   private:
     /** 本当はconst にしたいけど初期化が手間なので後回し */
-    static CArray<signed char, POSITION_SIZE> positionToIndex;
+    static CArray<signed char, Position::SIZE> positionToIndex;
   public:
     class Initializer;
     friend class Initializer;
 
     static int compress(Position pos)
     {
-      const int result = positionToIndex[pos];
+      const int result = positionToIndex[pos.index()];
       assert(result >= 0);
       return result;
     }
@@ -33,7 +33,7 @@ namespace osl
       assert(0 <= index);
       assert(index < 82);
       if (index == 0)
-	return OFFBOARD;
+	return Position::STAND();
       --index;
       return newPosition(index/9+1, index%9+1);
     }

@@ -25,7 +25,7 @@ namespace osl
 			const CheckHashRecord *record, Table& table,
 			const CheckMove& move);
       /** 
-       * oracle で詰んだ時に，getTo(oracle.move) が同じ兄弟が
+       * oracle で詰んだ時に，oracle.move.to() が同じ兄弟が
        * 詰むかどうかをシミュレーションする．
        */
       template<class State, class Table>

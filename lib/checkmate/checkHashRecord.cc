@@ -164,7 +164,7 @@ selectBestAttackMoveMain(const PathEncoding& path,
 #ifdef PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
       if (p->record->sameBoards && (! isFinal(p->record->proofDisproof()))
 	  && (! p->record->isVisited) && (! p->findLoop(path, table)))
-	p->record->sameBoards->updateSlow<false>(getPlayer(p->move), *p->record, 
+	p->record->sameBoards->updateSlow<false>(p->move.player(), *p->record, 
 						 PathEncoding(path, p->move));
 #endif      
       const TwinEntry *loopDetected = p->findLoop(path, table);
@@ -325,7 +325,7 @@ selectBestDefenseMove(const PathEncoding& path,
       if (p->record->sameBoards && (! isFinal(p->record->proofDisproof()))
 	  && (! p->record->isVisited) && (! p->findLoop(path, table)))
       {
-	p->record->sameBoards->updateSlow<true>(alt(getPlayer(p->move)), *p->record, 
+	p->record->sameBoards->updateSlow<true>(alt(p->move.player()), *p->record, 
 						PathEncoding(path, p->move));
       }
 #endif      
@@ -405,7 +405,7 @@ void osl::checkmate::CheckHashRecord::propagateCheckmateRecursive()
   assert(proof_pieces_type == PROOF);
 #ifdef CHECKMATE_DEBUG
   static stat::Ratio ratio("propagateCheckmate");
-  if ((! moves.empty()) && (getPlayer(moves.begin()->move) == Attacker))
+  if ((! moves.empty()) && (moves.begin()->move.player() == Attacker))
   {
     // or-node
     check_assert(hasBestMove());

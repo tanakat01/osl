@@ -72,7 +72,7 @@ namespace osl
       }
       /** f の初期値を設定 */
       void setInitialGuess() { 
-	setInitialGuess(state.getVal()-ptypeEvalTable.getDelta(state.getTurn()));
+	setInitialGuess(state.getVal()-Ptype_Eval_Table.getDelta(state.getTurn()));
       }
 
       // 探索の入り口
@@ -80,18 +80,18 @@ namespace osl
        * 通常呼ばれるメソッド
        * @param limit 1400で最大14手先まで読む
        */
-      Move computeBestMove(int limit,Move lastMove=MOVE_INVALID,
+      Move computeBestMove(int limit,Move lastMove=Move::PASS(),
 			   const RealTime& timer=RealTime(60))
       {
 	this->timer = timer;
-	if (lastMove)
+	if (! lastMove.isPass())
 	  history.push(lastMove);
 	Move bestMove;
 	if (state.getTurn()==BLACK)
 	  bestMove = computeBestMoveOfPlayer<BLACK>(limit,lastMove);
 	else
 	  bestMove = computeBestMoveOfPlayer<WHITE>(limit,lastMove);
-	if (lastMove)
+	if (! lastMove.isPass())
 	  history.pop();
 	return bestMove;
       }
@@ -103,7 +103,7 @@ namespace osl
        * @param step iteration step. 
        */
       Move computeBestMoveIteratively(int limit,
-				      Move lastMove=MOVE_INVALID,
+				      Move lastMove=Move::PASS(),
 				      const int step=100, 
 				      const int initialLimit=600,
 				      int nodeLimit=1600000,
@@ -113,7 +113,7 @@ namespace osl
       // トップレベルの大きな関数
       /** メインの探索 */
       template<Player P>
-      Move computeBestMoveOfPlayer(int limit,Move lastMove=MOVE_INVALID);
+      Move computeBestMoveOfPlayer(int limit,Move lastMove=Move::PASS());
       /** 一度すべての手を眺めた後 */
       template<Player P>
       Move retryByLowerF(SimpleHashRecord *record, int limit, 

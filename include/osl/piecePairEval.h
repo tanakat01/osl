@@ -93,7 +93,7 @@ namespace osl
 
     static unsigned int indexOf(Piece piece)
     {
-      return indexOf(getPosition(piece), getPtypeO(piece));
+      return indexOf(piece.position(), piece.ptypeO());
     }
     static unsigned int indexOf(Piece p1, Piece p2)
     {
@@ -134,11 +134,11 @@ namespace osl
 #ifdef STATE_REQUIRE_OFFBOARD_CHECKING
       const PieceMask& blackPieces = s.getOffBoardMask(BLACK);
       if (blackPieces.isSet(id))
-	return indexOf(BLACK, OFFBOARD, numTable.getPtype(id));
+	return indexOf(BLACK, Position::STAND(), pieceTable.getPtypeOf(id));
 
       const PieceMask& whitePieces = s.getOffBoardMask(WHITE);
       if (whitePieces.isSet(id))
-	return indexOf(WHITE, OFFBOARD, numTable.getPtype(id));
+	return indexOf(WHITE, Position::STAND(), pieceTable.getPtypeOf(id));
 #endif
       return indexOf(s.getPieceOf(id));
     }
@@ -149,7 +149,7 @@ namespace osl
   };
 
   /** user must initialize this before use */
-  extern const PiecePairEvalTable piecePairEvalTable;
+  extern const PiecePairEvalTable Piece_Pair_Eval_Table;
 
   /**
    * 駒のペアの統計情報を元にした評価関数
@@ -203,7 +203,7 @@ namespace osl
 				   Position from, Position to, int promoteMask)
     {
       const Piece oldPiece=state.getPieceAt(from);
-      const PtypeO newPtypeO = promoteWithMask(getPtypeO(oldPiece), promoteMask);
+      const PtypeO newPtypeO = promoteWithMask(oldPiece.ptypeO(), promoteMask);
       const unsigned int indexOld = PiecePairEvalTable::indexOf(oldPiece);
       const unsigned int indexNew = PiecePairEvalTable::indexOf(to, newPtypeO);
       return adjustPairs(state, indexOld, indexNew);
@@ -212,7 +212,7 @@ namespace osl
     template <class State>
     static int diffAfterDropMove(const State& state,Position to,PtypeO ptypeo)
     {
-      const unsigned int indexOld = PiecePairEvalTable::indexOf(OFFBOARD, ptypeo);
+      const unsigned int indexOld = PiecePairEvalTable::indexOf(Position::STAND(), ptypeo);
       const unsigned int indexNew = PiecePairEvalTable::indexOf(to, ptypeo);
       return adjustPairs(state, indexOld, indexNew);
     }
@@ -223,31 +223,31 @@ namespace osl
 				    PtypeO victim,int promoteMask)
     {
       const Piece oldPiece=state.getPieceAt(from);
-      const PtypeO newPtypeO = promoteWithMask(getPtypeO(oldPiece), promoteMask);
+      const PtypeO newPtypeO = promoteWithMask(oldPiece.ptypeO(), promoteMask);
       const unsigned int indexOld = PiecePairEvalTable::indexOf(oldPiece);
       const unsigned int indexNew = PiecePairEvalTable::indexOf(to, newPtypeO);
 
       const unsigned int indexVictim = PiecePairEvalTable::indexOf(to, victim);
       const unsigned int indexCaptured = 
-	PiecePairEvalTable::indexOf(OFFBOARD, captured(victim));
+	PiecePairEvalTable::indexOf(Position::STAND(), captured(victim));
       return adjustPairs(state, indexOld, indexVictim, indexNew, indexCaptured);
     }
     template <class State>
     static int diffWithMove(const State& state, Move move)
     {
-      const Position from=getFrom(move);
-      const Position to=getTo(move);
-      if (isOffBoard(from))
-	return diffAfterDropMove(state, to,getPtypeO(move));
+      const Position from=move.from();
+      const Position to=move.to();
+      if (from.isPieceStand())
+	return diffAfterDropMove(state, to,move.ptypeO());
 
-      const Ptype ptypeCaptured=getCapturePtype(move);
+      const Ptype ptypeCaptured=move.capturePtype();
       if (ptypeCaptured != PTYPE_EMPTY)
 	return diffAfterCaptureMove(state, from, to,
-				    newPtypeO(alt(getPlayer(move)),
+				    newPtypeO(alt(move.player()),
 					      ptypeCaptured),
-				    getPromoteMask(move));
+				    move.promoteMask());
 
-      return diffAfterSimpleMove(state, from,to,getPromoteMask(move));
+      return diffAfterSimpleMove(state, from,to,move.promoteMask());
     }
   private:
     static int minusInfty(Int2Type<BLACK>)
@@ -325,9 +325,9 @@ void osl::PiecePairEvalTable::forEachRelation(F f)
 	{
 	  const Ptype p2 = static_cast<Ptype>(ptype2);
 	  const unsigned int i2 = 
-	    indexOf(OFFBOARD, newPtypeO(BLACK, p2));
+	    indexOf(Position::STAND(), newPtypeO(BLACK, p2));
 	  const unsigned int i2w = 
-	    indexOf(OFFBOARD, newPtypeO(WHITE, p2));
+	    indexOf(Position::STAND(), newPtypeO(WHITE, p2));
 
 	  f(indexOf(i1, i2));
 	  f(indexOf(i1, i2w));
@@ -343,9 +343,9 @@ void osl::PiecePairEvalTable::forEachRelation(F f)
   {
     const Ptype p1 = static_cast<Ptype>(ptype);
     const unsigned int i1 = 
-      indexOf(OFFBOARD, newPtypeO(BLACK, p1));
+      indexOf(Position::STAND(), newPtypeO(BLACK, p1));
     const unsigned int i1w = 
-      indexOf(OFFBOARD, newPtypeO(WHITE, p1));
+      indexOf(Position::STAND(), newPtypeO(WHITE, p1));
     f(indexOf(i1, i1));
     f(indexOf(i1, i1w));
     f(indexOf(i1w, i1w));
@@ -353,9 +353,9 @@ void osl::PiecePairEvalTable::forEachRelation(F f)
     {
       const Ptype p2 = static_cast<Ptype>(ptype2);
       const unsigned int i2 = 
-	indexOf(OFFBOARD, newPtypeO(BLACK, p2));
+	indexOf(Position::STAND(), newPtypeO(BLACK, p2));
       const unsigned int i2w = 
-	indexOf(OFFBOARD, newPtypeO(WHITE, p2));
+	indexOf(Position::STAND(), newPtypeO(WHITE, p2));
 
       f(indexOf(i1, i2));
       f(indexOf(i1, i2w));

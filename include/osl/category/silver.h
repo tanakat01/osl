@@ -21,22 +21,22 @@ namespace osl
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
 	const CategoryEnv::effect_state_t& state = *env.state;
-	const Player P = getPlayer(move);
+	const Player P = move.player();
 	const Piece backL = 
-	  state.getPieceAt(directionTable.nextPosition(P, getTo(move), DL));
+	  state.getPieceAt(Direction_Table.nextPosition(P, move.to(), DL));
 	const Piece backR = 
-	  state.getPieceAt(directionTable.nextPosition(P, getTo(move), DR));
-	return (getPtype(move) == SILVER)
-	  && (getFrom(move) == OFFBOARD)
-	  && isPiece(backR)
-	  && (getOwner(backR) == alt(P))
-	  && isPiece(backL)
-	  && (getOwner(backL) == alt(P))
-	  && ((getPtype(backL) == GOLD)
-	      || (getPtype(backL) == ROOK))
-	  && ((getPtype(backR) == GOLD)
-	      || (getPtype(backR) == ROOK))
-	  && (! state.hasEffectBy(alt(P), getTo(move)));
+	  state.getPieceAt(Direction_Table.nextPosition(P, move.to(), DR));
+	return (move.ptype() == SILVER)
+	  && move.isDrop()
+	  && backR.isPiece()
+	  && (backR.owner() == alt(P))
+	  && backL.isPiece()
+	  && (backL.owner() == alt(P))
+	  && ((backL.ptype() == GOLD)
+	      || (backL.ptype() == ROOK))
+	  && ((backR.ptype() == GOLD)
+	      || (backR.ptype() == ROOK))
+	  && (! state.hasEffectBy(alt(P), move.to()));
       }
     };
 
@@ -50,16 +50,16 @@ namespace osl
 
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
-	if (! ((getPtype(move) == SILVER)
-	       && (getFrom(move) == OFFBOARD)))
+	if (! ((move.ptype() == SILVER)
+	       && move.isDrop()))
 	  return false;
-	const Player P = getPlayer(move);
-	const Position to = getTo(move);
+	const Player P = move.player();
+	const Position to = move.to();
 	const Piece front = 
-	  env.state->getPieceAt(directionTable.nextPosition(P, to, U));
-	return isPiece(front)
-	  && (getOwner(front) == alt(P))
-	  && (getPtype(front) == KNIGHT);
+	  env.state->getPieceAt(Direction_Table.nextPosition(P, to, U));
+	return front.isPiece()
+	  && (front.owner() == alt(P))
+	  && (front.ptype() == KNIGHT);
       }
     };
 
@@ -79,10 +79,10 @@ namespace osl
       {
 	if (! isEffective(env))
 	  return false;
-	const Player P = getPlayer(move);
+	const Player P = move.player();
 	const Move lastMove=env.history->lastMove();
-	const Position to = getTo(move);
-	return (getTo(lastMove) == directionTable.nextPosition(P, to, U))
+	const Position to = move.to();
+	return (lastMove.to() == Direction_Table.nextPosition(P, to, U))
 	  && SilverHeadOfKnight::isInCategory(env, move);
       }
       static void generate(const CategoryEnv& env, MoveVector& moves)
@@ -90,16 +90,16 @@ namespace osl
 	if (! isEffective(env))
 	  return;
 	const Move lastMove=env.history->lastMove();
-	if (getPtype(lastMove) != KNIGHT)
+	if (lastMove.ptype() != KNIGHT)
 	  return;
 	const Player P = env.state->getTurn();
 	if (! env.state->hasPieceOnStand(P, SILVER))
 	  return;
 	const Position to
-	  = directionTable.nextPosition(alt(P), getTo(lastMove), U);
-	if (env.state->getPieceOnBoard(to) != PIECE_EMPTY)
+	  = Direction_Table.nextPosition(alt(P), lastMove.to(), U);
+	if (env.state->getPieceOnBoard(to) != Piece::EMPTY())
 	  return;
-	moves.push_back(newDrop(to, SILVER, P));
+	moves.push_back(Move(to, SILVER, P));
       }
     };
   } // namespace category

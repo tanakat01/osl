@@ -32,15 +32,15 @@ namespace osl
       static PieceStand nextStand(Player pl, PieceStand prev, Move move)
       {
 	PieceStand result = prev;
-	if (getPlayer(move) == pl)
+	if (move.player() == pl)
 	{
-	  if (const Ptype ptype = getCapturePtype(move))
+	  if (const Ptype ptype = move.capturePtype())
 	  {
 	    result.add(unpromote(ptype));
 	  }
-	  else if (isOffBoard(getFrom(move)))
+	  else if (move.isDrop())
 	  {
-	    const Ptype ptype = getPtype(move);
+	    const Ptype ptype = move.ptype();
 	    check_assert(prev.get(ptype));
 	    result.sub(ptype);
 	  }

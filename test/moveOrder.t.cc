@@ -35,12 +35,12 @@ CPPUNIT_TEST_SUITE_REGISTRATION(MoveOrderTest);
 bool MoveOrderTest::isSorted(const MoveVector& moves)
 {
   MoveVector::const_iterator p=moves.begin();
-  for (;(p!=moves.end()) && (getCapturePtype(*p) != PTYPE_EMPTY); ++p)
+  for (;(p!=moves.end()) && (p->capturePtype() != PTYPE_EMPTY); ++p)
     ;
   // 一度 取らない手が表れたら，もう取る手はない
   for (; p!=moves.end(); ++p)
   {
-    if (getCapturePtype(*p) != PTYPE_EMPTY)
+    if (p->capturePtype() != PTYPE_EMPTY)
     {
       std::cerr << moves;
       return false;

@@ -78,8 +78,8 @@ namespace osl
     inline bool isPawnDropFoul(const ProofDisproof& pdp, Move move)
     {
       return (pdp==NoEscape) 
-	&& isOffBoard(getFrom(move))
-	&& (getPtype(move)==PAWN);
+	&& move.isDrop()
+	&& (move.ptype()==PAWN);
     }
 
     /**

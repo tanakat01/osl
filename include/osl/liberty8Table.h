@@ -25,10 +25,10 @@ namespace osl
       mask[0]=mask[1]=mask[2]=0;
     }
     Offset getOffset() const{
-      return static_cast<Offset>(smallOffset);
+      return Offset::makeDirect(smallOffset);
     }
     void setOffset(Offset o){
-      smallOffset=static_cast<char>(o);
+      smallOffset=static_cast<char>(o.intValue());
     }
     unsigned int getMask(int index) const{
       return static_cast<unsigned int>(mask[index]);
@@ -38,9 +38,9 @@ namespace osl
     }
   };
   class Liberty8Table{
-    CArray<CArray<unsigned char,OFFSET32_SIZE>,PTYPE_SIZE> shortMask;
-    CArray2d<LongEffect8,PTYPE_SIZE,OFFSET32_SIZE> longEffect;
-    CArray<LongEffect8,OFFSET32_SIZE> longEffect2;
+    CArray<CArray<unsigned char,Offset32::SIZE>,PTYPE_SIZE> shortMask;
+    CArray2d<LongEffect8,PTYPE_SIZE,Offset32::SIZE> longEffect;
+    CArray<LongEffect8,Offset32::SIZE> longEffect2;
     LongEffect8 longEffectOf(Ptype ptype,int dx,int dy);
   public:
     Liberty8Table();
@@ -53,9 +53,9 @@ namespace osl
      */
      template<Player P>
     NearMask getShortMask(Ptype ptype,Position from, Position to) const{
-      assert(isValid(ptype) && isOnBoard(from) && isOnBoard(to));
-      Offset32 offset32=makeBlackOffset32<P>(positionDiff(to,from));
-      return static_cast<NearMask>(shortMask[ptype][static_cast<int>(offset32)-OFFSET32_MIN]);
+      assert(isValid(ptype) && from.isOnBoard() && to.isOnBoard());
+      Offset32 offset32=Offset32(to,from).blackOffset32<P>();
+      return static_cast<NearMask>(shortMask[ptype][offset32.index()]);
     }
     /**
      * P側のptypeのfromにある駒がtoにある Pの反対側の駒の周囲
@@ -64,10 +64,10 @@ namespace osl
      */
     template<Player P>
     LongEffect8 getLongEffect(Ptype ptype,Position from, Position to) const{
-      assert(isValid(ptype) && isOnBoard(from) && isOnBoard(to));
-      assert(ptypeTable.hasLongMove(ptype));
-      Offset32 offset32=makeBlackOffset32<P>(positionDiff(to,from));
-      return longEffect[ptype][static_cast<int>(offset32)-OFFSET32_MIN];
+      assert(isValid(ptype) && from.isOnBoard() && to.isOnBoard());
+      assert(Ptype_Table.hasLongMove(ptype));
+      Offset32 offset32=Offset32(to,from).blackOffset32<P>();
+      return longEffect[ptype][offset32.index()];
     }
     /**
      * 飛車, 龍が王の斜めの位置にいて, 両方向に長い利きを持つ場合の
@@ -75,13 +75,13 @@ namespace osl
      */
     template<Player P>
     LongEffect8 getLongEffect2(Position from, Position to) const{
-      assert(isOnBoard(from) && isOnBoard(to));
-      Offset32 offset32=makeBlackOffset32<P>(positionDiff(to,from));
-      return longEffect2[static_cast<int>(offset32)-OFFSET32_MIN];
+      assert(from.isOnBoard() && to.isOnBoard());
+      Offset32 offset32=Offset32(to,from).blackOffset32<P>();
+      return longEffect2[offset32.index()];
     }
   };
 
-  extern const Liberty8Table liberty8Table;
+  extern const Liberty8Table Liberty8_Table;
 }
 #endif /* _LIBERTY8TABLE_H */
 // ;;; Local Variables:

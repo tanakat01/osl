@@ -22,7 +22,7 @@ namespace osl
 			   Ptype ptype,Position from,Position to){
 	if (DirectCheck<P>::isMember(state,ptype,to)) 
 	  return true;
-	if (isOffBoard(from)) 
+	if (from.isPieceStand()) 
 	  return false;
 	return OpenCheck<P>::isMember(state,ptype,from,to);
       }

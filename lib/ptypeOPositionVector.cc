@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 #include "osl/ptypeOPositionVector.h"
 #include "osl/pieceEval.h"
 #include <algorithm>
@@ -14,11 +11,11 @@ namespace osl
     {
       const Ptype ptypel=unpromote(getPtype(l.first));
       const Ptype ptyper=unpromote(getPtype(r.first));
-      const int vall = ptypeEvalTable.getVal(ptypel);
-      const int valr = ptypeEvalTable.getVal(ptyper);
+      const int vall = Ptype_Eval_Table.getVal(ptypel);
+      const int valr = Ptype_Eval_Table.getVal(ptyper);
       if (vall != valr)
 	return vall < valr;
-      return l.second < r.second;
+      return l.second.uintValue() < r.second.uintValue();
     }
   };
 

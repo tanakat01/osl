@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* effectUtil.cc
  */
 #include "osl/effectUtil.h"
@@ -38,7 +35,7 @@ struct osl::EffectUtil::SelectMostValuable
   int resultValue;
   SelectMostValuable(const SimpleState& s, Player t, Position f) 
     : state(s), target(t), moveFrom(f),
-      result(PIECE_EMPTY), resultValue(0)
+      result(Piece::EMPTY()), resultValue(0)
   {
   }
   void operator()(Position pos)
@@ -46,11 +43,11 @@ struct osl::EffectUtil::SelectMostValuable
     if (pos == moveFrom)
       return;
     const Piece cur = state.getPieceOnBoard(pos);
-    assert(isPiece(cur));
-    if (getOwner(cur) == target)
+    assert(cur.isPiece());
+    if (cur.owner() == target)
     {
-      const Ptype ptype = getPtype(cur);
-      const int curValue = ptypeEvalTable.getCaptureVal(newPtypeO(WHITE,ptype));
+      const Ptype ptype = cur.ptype();
+      const int curValue = Ptype_Eval_Table.getCaptureVal(newPtypeO(WHITE,ptype));
       assert(curValue > 0);
       if ((ptype != KING) && (curValue > resultValue))
       {
@@ -64,7 +61,7 @@ struct osl::EffectUtil::SelectMostValuable
 osl::Piece osl::EffectUtil::
 mostValuableEffectOfMoveNotKing(Player target, const SimpleState& state, Move m)
 {
-  SelectMostValuable selector(state, target, getFrom(m));
+  SelectMostValuable selector(state, target, m.from());
   forEachEffectPieceOfMove(state, m, selector);
   return selector.result;
 }
@@ -83,7 +80,7 @@ struct osl::EffectUtil::SelectMostValuableN
   {
     for (int i=0; i<N; ++i)
     {
-      result[i] = PIECE_EMPTY;
+      result[i] = Piece::EMPTY();
       resultValue[i] = 0;
     }
   }
@@ -92,11 +89,11 @@ struct osl::EffectUtil::SelectMostValuableN
     if (pos == moveFrom)
       return;
     const Piece cur = state.getPieceOnBoard(pos);
-    assert(isPiece(cur));
-    if (getOwner(cur) == target)
+    assert(cur.isPiece());
+    if (cur.owner() == target)
     {
-      const Ptype ptype = getPtype(cur);
-      const int curValue = ptypeEvalTable.getCaptureVal(newPtypeO(WHITE,ptype));
+      const Ptype ptype = cur.ptype();
+      const int curValue = Ptype_Eval_Table.getCaptureVal(newPtypeO(WHITE,ptype));
       assert(curValue > 0);
       if (ptype == KING)
 	return;
@@ -122,7 +119,7 @@ void osl::EffectUtil::
 mostValuableEffectOfMoveNotKing(Player target, const SimpleState& state, 
 				Move m, CArray<Piece,2>& out)
 {
-  SelectMostValuableN<2> selector(state, target, getFrom(m), out);
+  SelectMostValuableN<2> selector(state, target, m.from(), out);
   forEachEffectPieceOfMove(state, m, selector);
 }
 

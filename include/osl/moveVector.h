@@ -6,7 +6,7 @@
 namespace osl
 {
   class SimpleState;
-  class MoveVector : public FixedCapacityVector<Move,MoveMax>
+  class MoveVector : public FixedCapacityVector<Move,Move::MaxUniqMoves>
   {
   public:
     bool isValidAll(const SimpleState& state) const;

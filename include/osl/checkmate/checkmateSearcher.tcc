@@ -370,9 +370,9 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
       check_assert(pdp != LoopDetection);
       record->addToSolvedInAttack(*bestMove, pdp);
 #ifdef DISPROOF_SIMULATION
-      if (isOffBoard(getFrom(bestMove->move)))
+      if (bestMove->move.isDrop())
       {
-	const Ptype ptype = getPtype(bestMove->move);
+	const Ptype ptype = bestMove->move.ptype();
 	if ((ptype == ROOK) || (ptype == BISHOP))
 	{
 	  DefenseSimulation<P>::disproofDropSibling(*state, path, record,
@@ -389,7 +389,7 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
 		 == PawnCheckmate)))
 	&& PawnCheckmateMoves::hasParingNoPromote(bestMove->move))
     {
-      const Move tryNoPromote = noPromote(bestMove->move);
+      const Move tryNoPromote = bestMove->move.noPromote();
       for (CheckMoveList::iterator p=record->moves.begin(); 
 	   p!=record->moves.end(); ++p)
       {
@@ -671,7 +671,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
     }
 #ifdef PROOF_SIMULATION
     if ((getProof(bestMove->record->proofDisproof())==0)
-	&& isOffBoard(getFrom(bestMove->move)))
+	&& bestMove->move.isDrop())
     {
       BlockingSimulation<P>::proofSibling(*state, path, record, table, *bestMove);
     }
@@ -718,7 +718,7 @@ hasCheckmateMove(State& s, const PathEncoding& rootPath,
     if (record->hasBestMove())
       bestMove = record->bestMove->move;
     check_assert((getProof(record->proofDisproof()) != 0) || 
-		 (record->hasBestMove() && isValid(bestMove)));
+		 (record->hasBestMove() && bestMove.isValid()));
     return record->proofDisproof();
   }
   assert(record->parent);
@@ -756,9 +756,9 @@ hasCheckmateMove(State& s, const PathEncoding& rootPath,
       if (record->hasBestMove())
       {
 	bestMove = record->bestMove->move;
-	check_assert((disproofNumber == 0) || (bestMove && isValid(bestMove)));
+	check_assert((disproofNumber == 0) || bestMove.isValid());
       }
-      check_assert((proofNumber != 0) || (record->hasBestMove() && isValid(bestMove)));
+      check_assert((proofNumber != 0) || (record->hasBestMove() && bestMove.isValid()));
       clearNodeCount();
       return record->proofDisproof();
     }

@@ -15,14 +15,14 @@ namespace osl
   {
     struct Table 
     {
-      CArray<Position,POSITION_SIZE> centers;
+      CArray<Position,Position::SIZE> centers;
       Table();
     };
     static Position adjustCenterNaive(Position);
     static const Table table;
     static Position adjustCenter(Position src)
     {
-      return table.centers[src];
+      return table.centers[src.index()];
     }
   };
 

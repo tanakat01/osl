@@ -20,21 +20,21 @@ namespace osl
       template<Player P,Ptype Type>
       void doActionPtype(Piece p1,Position to)
       {
-	Position from=getPosition(p1);
-	if (isPromoted(p1))
+	Position from=p1.position();
+	if (p1.isPromoted())
 	  ac.simpleMove(from,to,promote(Type),false,P);
 	else if (canPromote(Type) 
-		 && (canPromotePosition<P>(to) || canPromotePosition<P>(from)))
+		 && (to.canPromote<P>() || from.canPromote<P>()))
 	  ac.simpleMove(from,to,promote(Type),true,P);
       }
       template<Player P>
       void doAction(Piece p1,Position to){
-	Position from=getPosition(p1);
-	Ptype ptype=getPtype(p1);
-	if (isPromoted(ptype))
+	Position from=p1.position();
+	Ptype ptype=p1.ptype();
+	if (ptype.isPromoted())
 	  ac.simpleMove(from,to,ptype,false,P);
 	else if (canPromote(ptype) 
-		 && (canPromotePosition<P>(to) || canPromotePosition<P>(from)))
+		 && (to.canPromote<P>() || from.canPromote<P>()))
 	  ac.simpleMove(from,to,promote(ptype),true,P);
       }
       bool done() const{ return false;}

@@ -30,7 +30,7 @@ namespace osl
   template <Player P,class State>
   void RecursiveDoUndoMove<P,State>::operator()(Position lastTo)
   {
-    CPPUNIT_ASSERT_EQUAL(getTo(*cur), lastTo);
+    CPPUNIT_ASSERT_EQUAL(cur->to(), lastTo);
     CPPUNIT_ASSERT(state.isConsistent(true) ||
 		   (std::cerr << state << std::endl,0));
 

@@ -25,11 +25,11 @@ namespace osl
       {
 	const Player player = env.state->getTurn();
 	const Piece kingPiece=env.state->getKingPiece(player);
-	const Position kingPosition=getPosition(kingPiece);
+	const Position kingPosition=kingPiece.position();
 	/**
 	 * 自玉がいなくても大丈夫にする
 	 */
-	if (isOffBoard(kingPosition)) return;
+	if (kingPosition.isPieceStand()) return;
 	if (! env.state->hasEffectBy(alt(player), kingPosition))
 	  return;
 
@@ -54,8 +54,8 @@ namespace osl
 
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
-	return (getPtype(move) == KING)
-	  && canPromotePosition(getPlayer(move), getTo(move));
+	return (move.ptype() == KING)
+	  && move.to().canPromote(move.player());
       }
     };
 
@@ -70,11 +70,11 @@ namespace osl
     public:
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
-	const PtypeO ptypeo = getPtypeO(move);
-	const Position to = getTo(move);
+	const PtypeO ptypeo = move.ptypeO();
+	const Position to = move.to();
 	const Position kingPosition =
 	  env.state->getKingPosition(env.state->getTurn());
-	return Neighboring8::isNeighboring8(getTo(move),kingPosition)
+	return Neighboring8::isNeighboring8(move.to(),kingPosition)
 	  || Neighboring8::hasEffectFromNeighboring8(*env.state, ptypeo, 
 						     to, kingPosition);
       }

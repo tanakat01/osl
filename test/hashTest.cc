@@ -50,7 +50,7 @@ void HashTest::testIsPlayerOfTurn()
 {
   SimpleHashState state((SimpleState(HIRATE)));
   CPPUNIT_ASSERT_EQUAL(true, state.getHash().isPlayerOfTurn(BLACK));
-  Move m76fu = newMove(newPosition(7,7),newPosition(7,6),PAWN,
+  Move m76fu = Move(Position(7,7),Position(7,6),PAWN,
 		       PTYPE_EMPTY,false,BLACK);
   ApplyMoveOfTurn::doMove(state, m76fu);
   CPPUNIT_ASSERT_EQUAL(false, state.getHash().isPlayerOfTurn(BLACK));
@@ -212,7 +212,7 @@ void HashTest::testDoUndoMove(){
   
     size_t depth=0;
     typedef SimpleHashState state_t;
-    if(getPlayer(*moves.begin())==BLACK){
+    if (moves.begin()->player()==BLACK){
       RecursiveDoUndoMove<BLACK,state_t>
 	func(hState, &*moves.begin(), &*moves.end(), &depth);
       ApplyMove<BLACK>::doUndoMove(hState, *moves.begin(), func);
@@ -231,7 +231,7 @@ void HashTest::testMoveInvalid(){
 
   hState.changeTurn();
 
-  HashKey moveInvalidKey = hState.getHash().newHashWithMove(MOVE_INVALID);
+  HashKey moveInvalidKey = hState.getHash().newHashWithMove(Move::PASS());
   hState.changeTurn();
   HashKey changeTurnKey = hState.getHash();
   CPPUNIT_ASSERT_EQUAL(moveInvalidKey, changeTurnKey);

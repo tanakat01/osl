@@ -46,7 +46,7 @@ void fixedProbabilityMovesTest::testGenMove(){
     action.addMove(*p);
   
   CPPUNIT_ASSERT(moves.end()!=std::find(moves.begin(),moves.end(),
-				    MoveLogProb(newMove(newPosition(9,1),newPosition(9,2),PLANCE,PTYPE_EMPTY,false,BLACK),500)));
+				    MoveLogProb(Move(Position(9,1),Position(9,2),PLANCE,PTYPE_EMPTY,false,BLACK),500)));
 }
 
 void fixedProbabilityMovesTest::testOneMove(){
@@ -62,7 +62,7 @@ void fixedProbabilityMovesTest::testOneMove(){
 
   //CPPUNIT_ASSERT(moves.size()==);
   CPPUNIT_ASSERT(moves.end()!=std::find(moves.begin(),moves.end(),
-				    MoveLogProb(newMove(newPosition(9,1),newPosition(9,2),PLANCE,PTYPE_EMPTY,false,BLACK),500)));
+				    MoveLogProb(Move(Position(9,1),Position(9,2),PLANCE,PTYPE_EMPTY,false,BLACK),500)));
 }
 
 

@@ -28,9 +28,9 @@ public:
 			   "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 			   "+\n").getInitialState());
 
-    const Move m1 = newMove(newPosition(2,6), newPosition(2,3), PROOK, 
+    const Move m1 = Move(Position(2,6), Position(2,3), PROOK, 
 			    PAWN, true, BLACK);
-    const Move m2 = newMove(newPosition(5,6), newPosition(5,3), PROOK, 
+    const Move m2 = Move(Position(5,6), Position(5,3), PROOK, 
 			    PAWN, true, BLACK);
     MoveVector moves;
     moves.push_back(m1);

@@ -45,7 +45,7 @@ void osl::checkmate::h_seed::
 NearKing24::set_castle(const NumEffectState& state)
 {
   const Position pos = state.getKingPosition(defender);
-  king_position = positionForBlack(pos, defender);
+  king_position = pos.positionForBlack(defender);
 
   for (int y=2; y>=-2; --y)
   {
@@ -65,11 +65,11 @@ NearKing24::set_location(const NumEffectState& state, int dx, int dy)
   const Position target = king_position + offset;
   const int index = offset2index(offset);
 	
-  if (isOnBoard(target))
+  if (target.isOnBoard())
   {
-    const Position real_target = positionForBlack(target, defender);
+    const Position real_target = target.positionForBlack(defender);
     castle[index] = 
-      relative_ptypeo(getPtypeO(state.getPieceAt(real_target)));
+      relative_ptypeo(state.getPieceAt(real_target).ptypeO());
     attack_effect[index] = state.countEffect2(alt(defender), real_target);
   }
   else
@@ -79,10 +79,13 @@ NearKing24::set_location(const NumEffectState& state, int dx, int dy)
   }
 }
 
+// TODO: 危険なので取りさる
+#define NEW_OFFSET(dx,dy) (dx*Offset::BOARD_HEIGHT + dy)
+
 int osl::checkmate::h_seed::
 NearKing24::offset2index(Offset offset)
 {
-  switch (offset) {
+  switch (offset.intValue()) {
   case NEW_OFFSET(-2, 2): return  0;
   case NEW_OFFSET(-1, 2): return  1;
   case NEW_OFFSET( 0, 2): return  2;
@@ -157,8 +160,8 @@ NearKing24::make_instance() const
     if (attack_effect[i])
       result.push_back(SparseElement(effect_index, attack_effect[i]));
   }
-  const int x = getX(king_position);
-  const int y = getY(king_position);
+  const int x = king_position.x();
+  const int y = king_position.y();
   result.push_back(SparseElement(KING_INDEX + (x-1)*9+y-1, 1));
 
   static const CArray<Ptype,7> order = {{
@@ -206,7 +209,7 @@ osl::checkmate::h_seed::operator<<(std::ostream& os, const NearKing24& n)
   os << "\t";
   n.print_stand(os, n.defense_stand);
   os << "\t";
-  os << getX(n.king_position) << getY(n.king_position) << "  ";
+  os << n.king_position.x() << n.king_position.y() << "  ";
   for (int i=0; i<24; ++i) 
   {
     os << (int)n.castle[i] << " " << (int)n.attack_effect[i] << "  ";

@@ -40,7 +40,7 @@ namespace osl{
       for(int y=1;y<=9;y++){
 	for(int x=1;x<=9;x++){
 	  Position position=newPosition(x,y);
-	  if(isEmpty(st.getPieceAt(position)))
+	  if (st.getPieceAt(position).isEmpty())
 	    setBit(positionToOffset(position));
 	}
       }
@@ -58,9 +58,9 @@ namespace osl{
      * 香車と角の利きをなんとかするアイデアもあったのだが
      */
     static int positionToOffset(Position pos){
-      assert(isOnBoard(pos));
-      int x=getX(pos);
-      int y=getY(pos);
+      assert(pos.isOnBoard());
+      const int x=pos.x();
+      const int y=pos.y();
       return (x-1)*11+(y-1);
     }
     /**
@@ -130,40 +130,40 @@ namespace osl{
   std::ostream& operator<<(std::ostream& os,BoardBitMask const& boardBitMask);
 
   class BoardBitMaskTable{
-    CArray<BoardBitMask, POSITION_SIZE> maskOfPosition;
+    CArray<BoardBitMask, Position::SIZE> maskOfPosition;
     /**
      * lanceに関しては作らなくても良いかも
      * lanceBetweenMask[from][to] が non all 0 なら黒からの利きがある
      */
-    CArray2d<BoardBitMask,POSITION_SIZE,POSITION_SIZE> rookBetweenMask;
+    CArray2d<BoardBitMask,Position::SIZE,Position::SIZE> rookBetweenMask;
     /**
      *
      */
-    CArray2d<BoardBitMask, POSITION_SIZE,POSITION_SIZE> lanceBetweenMask;
-    CArray2d<BoardBitMask, POSITION_SIZE,POSITION_SIZE> bishopBetweenMask;
+    CArray2d<BoardBitMask, Position::SIZE,Position::SIZE> lanceBetweenMask;
+    CArray2d<BoardBitMask, Position::SIZE,Position::SIZE> bishopBetweenMask;
   private:
     void initMaskOfPosition();
     void initBetweenMask();
   public:
     BoardBitMaskTable();
     const BoardBitMask& getMask(Position pos) const{
-      assert(isOnBoard(pos));
-      return maskOfPosition[pos];
+      assert(pos.isOnBoard());
+      return maskOfPosition[pos.index()];
     }
     const BoardBitMask& getRookMask(Position from,Position to) const{
-      assert(isOnBoard(from) && isOnBoard(to));
-      return rookBetweenMask[from][to];
+      assert(from.isOnBoard() && to.isOnBoard());
+      return rookBetweenMask[from.index()][to.index()];
     }
     const BoardBitMask& getBishopMask(Position from,Position to) const{
-      assert(isOnBoard(from) && isOnBoard(to));
-      return bishopBetweenMask[from][to];
+      assert(from.isOnBoard() && to.isOnBoard());
+      return bishopBetweenMask[from.index()][to.index()];
     }
     const BoardBitMask& getLanceMask(Position from,Position to) const{
-      assert(isOnBoard(from) && isOnBoard(to));
-      return lanceBetweenMask[from][to];
+      assert(from.isOnBoard() && to.isOnBoard());
+      return lanceBetweenMask[from.index()][to.index()];
     }
   };
-  extern const BoardBitMaskTable boardBitMaskTable;
+  extern const BoardBitMaskTable Board_Bit_Mask_Table;
 }
 #endif // _BOARD_BIT_MASK_H
 // ;;; Local Variables:

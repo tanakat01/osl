@@ -23,8 +23,8 @@ public:
 
 CPPUNIT_TEST_SUITE_REGISTRATION(moveMapTest);
 
-const Move m61hi = newDrop(newPosition(6,1),ROOK,BLACK);
-const Move m6261hi = newMove(newPosition(6,2),newPosition(6,1),PTYPE_EMPTY,ROOK,false,BLACK);
+const Move m61hi = Move(Position(6,1),ROOK,BLACK);
+const Move m6261hi = Move(Position(6,2),Position(6,1),PTYPE_EMPTY,ROOK,false,BLACK);
 typedef MoveMap<MoveLogProb> map_t;
 
 void moveMapTest::testCreation()

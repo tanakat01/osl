@@ -4,6 +4,7 @@ OSL_TRACE;
 /* effectKing24.cc
  */
 #include "osl/checkmate/h_seed/effectKing24.h"
+#include "osl/checkmate/h_seed/nearKing24.h"
 #include "osl/stat/sparseInstance.h"
 #include "osl/pieceStandIO.h"
 #include <iostream>
@@ -41,7 +42,7 @@ void osl::checkmate::h_seed::
 EffectKing24::set_castle(const NumEffectState& state)
 {
   const Position raw_position = state.getKingPosition(defender);
-  const Position king_position = positionForBlack(raw_position, defender);
+  const Position king_position = raw_position.positionForBlack(defender);
 
   for (int y=2; y>=-2; --y)
   {
@@ -60,11 +61,11 @@ EffectKing24::set_location(const NumEffectState& state,
 {
   target += offset;
   const int index = offset2index(offset);
-  if (isOnBoard(target))
+  if (target.isOnBoard())
   {
-    const Position real_target = positionForBlack(target, defender);
+    const Position real_target = target.positionForBlack(defender);
     const Piece piece = state.getPieceAt(real_target);
-    castle[index] = (isPiece(piece) && (getOwner(piece) == defender)) ? 1 : 0;
+    castle[index] = (piece.isPiece() && (piece.owner() == defender)) ? 1 : 0;
     attack_effect[index] = state.countEffect(alt(defender), real_target);
     defense_effect[index] = state.countEffect(defender, real_target);
   }
@@ -79,39 +80,7 @@ EffectKing24::set_location(const NumEffectState& state,
 int osl::checkmate::h_seed::
 EffectKing24::offset2index(Offset offset)
 {
-  switch (offset) {
-  case NEW_OFFSET(-2, 2): return  0;
-  case NEW_OFFSET(-1, 2): return  1;
-  case NEW_OFFSET( 0, 2): return  2;
-  case NEW_OFFSET( 1, 2): return  3;
-  case NEW_OFFSET( 2, 2): return  4;
-
-  case NEW_OFFSET(-2, 1): return  5;
-  case NEW_OFFSET(-1, 1): return  6;
-  case NEW_OFFSET( 0, 1): return  7;
-  case NEW_OFFSET( 1, 1): return  8;
-  case NEW_OFFSET( 2, 1): return  9;
-
-  case NEW_OFFSET(-2, 0): return 10;
-  case NEW_OFFSET(-1, 0): return 11;
-  case NEW_OFFSET( 1, 0): return 12;
-  case NEW_OFFSET( 2, 0): return 13;
-
-  case NEW_OFFSET(-2,-1): return 14;
-  case NEW_OFFSET(-1,-1): return 15;
-  case NEW_OFFSET(-0,-1): return 16;
-  case NEW_OFFSET( 1,-1): return 17;
-  case NEW_OFFSET( 2,-1): return 18;
-
-  case NEW_OFFSET(-2,-2): return 19;
-  case NEW_OFFSET(-1,-2): return 20;
-  case NEW_OFFSET(-0,-2): return 21;
-  case NEW_OFFSET( 1,-2): return 22;
-  case NEW_OFFSET( 2,-2): return 23;
-
-  default: assert(0);
-  }
-  return 0;
+  return NearKing24::offset2index(offset);
 }
 
 const osl::stat::SparseInstance osl::checkmate::h_seed::

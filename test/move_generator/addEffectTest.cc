@@ -76,10 +76,10 @@ AddEffectTest::AddEffectTest()
 
 void AddEffectTest::testNear()
 {
-  const Position from = newPosition(7,4);
-  const Position target = newPosition(6,2);
+  const Position from = Position(7,4);
+  const Position target = Position(6,2);
   CPPUNIT_ASSERT_EQUAL(static_cast<NearMask>(4),
-		       addEffectTable.getNearMaskWithPromote<BLACK>(PAWN,from,target));
+		       Add_Effect_Table.getNearMaskWithPromote<BLACK>(PAWN,from,target));
 }
 
 void AddEffectTest::testShort()
@@ -87,7 +87,7 @@ void AddEffectTest::testShort()
   MoveVector moves;
   move_action::Store store(moves);
   NumEffectState state(this->state);
-  const Position target = newPosition(6,2);
+  const Position target = Position(6,2);
   NearMask nearMask=getNearMask<SimpleState,BLACK>(state,target);
   AddEffectShort<BLACK,PAWN>::generate(state, target, store, nearMask);
   CPPUNIT_ASSERT(moves.size()==1);
@@ -98,7 +98,7 @@ void AddEffectTest::testLong()
   MoveVector moves;
   move_action::Store store(moves);
   NumEffectState state(this->state);
-  const Position target = newPosition(6,2);
+  const Position target = Position(6,2);
   NearMask nearMask=getNearMask<SimpleState,BLACK>(state,target);
   AddEffectLong<BLACK,ROOK>::generate(state, target, store, nearMask);
   CPPUNIT_ASSERT(moves.size() == 11);
@@ -109,7 +109,7 @@ void AddEffectTest::testKing()
   MoveVector moves;
   move_action::Store store(moves);
   NumEffectState state(this->state);
-  const Position target = newPosition(9,7);
+  const Position target = Position(9,7);
   NearMask nearMask=getNearMask<SimpleState,BLACK>(state,target);
   AddEffect<BLACK>::generateKing(state, target, store, nearMask);
   CPPUNIT_ASSERT(moves.size() == 2);
@@ -121,27 +121,26 @@ static void testDrop(SimpleState& state){
   MoveVector moves;
   move_action::Store store(moves);
   GenerateAddEffect<>::
-    generate(BLACK,eState,newPosition(3,1),store);
+    generate(BLACK,eState,Position(3,1),store);
     {
       size_t origSize=moves.size();
       moves.unique();
       CPPUNIT_ASSERT_EQUAL(origSize,moves.size());
     }
   
-  CPPUNIT_ASSERT(moves.isMember(newDrop(newPosition(4,3),KNIGHT,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(newDrop(newPosition(4,1),GOLD,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(newDrop(newPosition(2,2),GOLD,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(newDrop(newPosition(4,1),ROOK,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(newDrop(newPosition(7,1),ROOK,BLACK)));
-  CPPUNIT_ASSERT(!moves.isMember(newDrop(newPosition(4,4),ROOK,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Position(4,3),KNIGHT,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Position(4,1),GOLD,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Position(2,2),GOLD,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Position(4,1),ROOK,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Position(7,1),ROOK,BLACK)));
+  CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,4),ROOK,BLACK)));
   for(size_t i=0;i<moves.size();i++)
-    CPPUNIT_ASSERT(eState.isValidMove(moves[i]) ||
-		   (std::cout << eState << moves[i] << std::endl,0));
+    CPPUNIT_ASSERT(eState.isValidMove(moves[i]));
   moves.clear();
   GenerateAddEffect<>::
-    generate(BLACK,eState,newPosition(5,3),store);
+    generate(BLACK,eState,Position(5,3),store);
   // 2歩は生成しない
-  CPPUNIT_ASSERT(!moves.isMember(newDrop(newPosition(5,4),PAWN,BLACK)));
+  CPPUNIT_ASSERT(!moves.isMember(Move(Position(5,4),PAWN,BLACK)));
 }
 
 void AddEffectTest::testDrop(){
@@ -174,8 +173,8 @@ static void testMove(SimpleState& state){
     Store store(moves);
   // 龍
     GenerateAddEffect<>::
-      generate(BLACK,eState,newPosition(3,1),store);
-    CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(2,3),newPosition(2,2),PROOK,BISHOP,false,BLACK)) ||
+      generate(BLACK,eState,Position(3,1),store);
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(2,3),Position(2,2),PROOK,BISHOP,false,BLACK)) ||
 		   (std::cerr << moves << std::endl,0));
   }
   {
@@ -204,8 +203,8 @@ static void testMove(SimpleState& state){
     Store store(moves);
   // 龍
     GenerateAddEffect<>::
-      generate(BLACK,eState,newPosition(4,1),store);
-    CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(2,1),newPosition(3,2),PROOK,GOLD,false,BLACK)) ||
+      generate(BLACK,eState,Position(4,1),store);
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(2,1),Position(3,2),PROOK,GOLD,false,BLACK)) ||
 		   (std::cerr << moves << std::endl,0));
   }
   State eState(state);
@@ -213,20 +212,20 @@ static void testMove(SimpleState& state){
   Store store(moves);
   // ケイマ
   GenerateAddEffect<>::
-    generate(BLACK,eState,newPosition(9,2),store);
-  CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(9,6),newPosition(8,4),KNIGHT,PTYPE_EMPTY,false,BLACK)));
+    generate(BLACK,eState,Position(9,2),store);
+  CPPUNIT_ASSERT(moves.isMember(Move(Position(9,6),Position(8,4),KNIGHT,PTYPE_EMPTY,false,BLACK)));
 
   // promoteして利きをつける
   moves.clear();
   GenerateAddEffect<>::
-    generate(BLACK,eState,newPosition(6,2),store);
-  CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(7,4),newPosition(7,3),PPAWN,PTYPE_EMPTY,true,BLACK)));
+    generate(BLACK,eState,Position(6,2),store);
+  CPPUNIT_ASSERT(moves.isMember(Move(Position(7,4),Position(7,3),PPAWN,PTYPE_EMPTY,true,BLACK)));
 
   // 銀を取って王手
   moves.clear();
   GenerateAddEffect<>::
-    generate(BLACK,eState,newPosition(3,1),store);
-  CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(5,3),newPosition(4,2),PBISHOP,SILVER,false,BLACK)) ||
+    generate(BLACK,eState,Position(3,1),store);
+  CPPUNIT_ASSERT(moves.isMember(Move(Position(5,3),Position(4,2),PBISHOP,SILVER,false,BLACK)) ||
 		 (std::cerr << moves << std::endl,0)
 		 );
 }
@@ -242,8 +241,8 @@ static void testOpen(SimpleState& state){
     MoveVector moves;
     Store store(moves);
     GenerateAddEffect<>::
-      generate(BLACK,eState,newPosition(3,3),store);
-    CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(5,3),newPosition(5,2),PBISHOP,PTYPE_EMPTY,false,BLACK))||
+      generate(BLACK,eState,Position(3,3),store);
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,3),Position(5,2),PBISHOP,PTYPE_EMPTY,false,BLACK))||
 		   (std::cerr << moves << std::endl,0));
   }
   {
@@ -263,8 +262,8 @@ static void testOpen(SimpleState& state){
     MoveVector moves;
     Store store(moves);
     GenerateAddEffect<>::
-      generate(WHITE,eState,newPosition(5,5),store);
-    CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(3,3),newPosition(3,4),PAWN,PTYPE_EMPTY,false,WHITE))||
+      generate(WHITE,eState,Position(5,5),store);
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,3),Position(3,4),PAWN,PTYPE_EMPTY,false,WHITE))||
 		   (std::cerr << moves << std::endl,0));
   }
 }
@@ -277,9 +276,9 @@ void AddEffectTest::testOpen(){
 template<typename State> 
 static bool isAddEffectMove(State& state,Position pos,Move move){
   // 自分で動いて元のpositionに利きをつける手は含まない
-  if(getFrom(move)==pos) return false;
+  if(move.from()==pos) return false;
   DoUndoMoveLock lock(state, move);
-  const bool flag=state.hasEffectBy(getPlayer(move),pos);
+  const bool flag=state.hasEffectBy(move.player(),pos);
   return flag
     && (! EffectUtil::isKingInCheck(alt(state.getTurn()), state)); // 自殺
 }
@@ -298,7 +297,7 @@ static void testMoveFile(const std::string& fileName){
 	generateMoves(state.getTurn(),state,store);
       for(int y=1;y<=9;y++)
 	for(int x=9;x>0;x--){
-	  Position pos=newPosition(x,y);
+	  Position pos=Position(x,y);
 	  // 次の1行はaddEffect.hのバグの範囲を突き止めるためのテスト
 	  //	if(state.hasEffectBy(state.getTurn(),pos)) continue;
 	  MoveVector effectMoves;
@@ -312,15 +311,12 @@ static void testMoveFile(const std::string& fileName){
 	      effectMoves.unique();
 	      CPPUNIT_ASSERT_EQUAL(origSize,effectMoves.size());
 	    }
-	    CPPUNIT_ASSERT( (effectMoves.size()==effectMoves1.size()) ||
-			    (std::cout << std::endl << state << pos << std::endl << effectMoves1 << std::endl,0));
+	    CPPUNIT_ASSERT((effectMoves.size()==effectMoves1.size()));
 	  }
 	
 	  for(size_t j=0;j<effectMoves.size();j++){
-	    CPPUNIT_ASSERT( (state.isValidMove(effectMoves[j],true)  &&
-			     isAddEffectMove<State>(state,pos,effectMoves[j]))||
-			    (std::cout << state << pos << std::endl << effectMoves[j] << std::endl,0)
-	      );
+	    CPPUNIT_ASSERT(state.isValidMove(effectMoves[j],true)  
+			   && isAddEffectMove<State>(state,pos,effectMoves[j]));
 	  }
 	  if(state.hasEffectBy(state.getTurn(),pos)) continue;
 	  // 
@@ -330,13 +326,10 @@ static void testMoveFile(const std::string& fileName){
 	    if(isAddEffectMove<State>(state,pos,allMoves[j])){
 	      tmpMoves.push_back(allMoves[j]);
 	      count++;
-	      CPPUNIT_ASSERT(effectMoves.isMember(allMoves[j])||
-			     (std::cout << state << pos << std::endl << allMoves[j] << std::endl,0));
+	      CPPUNIT_ASSERT(effectMoves.isMember(allMoves[j]));
 	    }
 	  }
-	  CPPUNIT_ASSERT(count == effectMoves.size() ||
-			 (std::cout << state << pos << std::endl << count << std::endl << tmpMoves << effectMoves << effectMoves.size() << std::endl,0)
-	    );
+	  CPPUNIT_ASSERT(count == effectMoves.size());
 	}
     }
     Move move=moves[i];

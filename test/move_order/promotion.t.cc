@@ -15,11 +15,11 @@ class MoveOrderPromotionTest : public CppUnit::TestFixture
 public:
   void testSort() 
   { 
-    const Position from = newPosition(2,8);
-    const Position to   = newPosition(2,2);
+    const Position from = Position(2,8);
+    const Position to   = Position(2,2);
     
-    const Move m1 = newMove(from, to, ROOK, PTYPE_EMPTY, false, BLACK);
-    const Move m2 = newMove(from, to, PROOK, PTYPE_EMPTY, true, BLACK);
+    const Move m1 = Move(from, to, ROOK, PTYPE_EMPTY, false, BLACK);
+    const Move m2 = Move(from, to, PROOK, PTYPE_EMPTY, true, BLACK);
     MoveVector moves;
     moves.push_back(m1);
     moves.push_back(m2);

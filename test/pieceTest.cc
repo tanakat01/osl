@@ -9,16 +9,16 @@
 
 class PieceTest : public CppUnit::TestFixture 
 {
-  CPPUNIT_TEST_SUITE( PieceTest );
-  CPPUNIT_TEST( testShow );
-  CPPUNIT_TEST( testSize );
-  CPPUNIT_TEST( testBsf );
-  CPPUNIT_TEST( testAddPosition );
-  CPPUNIT_TEST( testIsEmpty);
-  CPPUNIT_TEST( testIsEdge);
-  CPPUNIT_TEST( testIsOnBoardBy);
-  CPPUNIT_TEST( testPromote);
-  CPPUNIT_TEST( testPieceMask);
+  CPPUNIT_TEST_SUITE(PieceTest);
+  CPPUNIT_TEST(testShow);
+  CPPUNIT_TEST(testSize);
+  CPPUNIT_TEST(testBsf);
+  CPPUNIT_TEST(testAddPosition);
+  CPPUNIT_TEST(testIsEmpty);
+  CPPUNIT_TEST(testIsEdge);
+  CPPUNIT_TEST(testIsOnBoardBy);
+  CPPUNIT_TEST(testPromote);
+  CPPUNIT_TEST(testPieceMask);
   CPPUNIT_TEST_SUITE_END();
  public:
   void testSize();
@@ -45,71 +45,67 @@ void PieceTest::testShow(){
   if (! isShortTest)
   {
     for(int num=0;num<PIECE_SIZE;num++)
-      std::cerr << num << ":" << numTable.getPtype(num) 
-	//	      << "," << std::setbase(16) << numTable.getMaskLow(num) 
+      std::cerr << num << ":" << Piece_Table.getPtypeOf(num) 
 		<< std::setbase(10) << std::endl;
   }
-  //  std::cerr << newPiece(BLACK,PPAWN,0,newPosition(7,5)) << std::endl;
-  //  std::cerr << newPiece(WHITE,KING,30,newPosition(1,9)) << std::endl;
 }
 void PieceTest::testBsf(){
-  // std::cerr << std::endl << "PieceTest::testBsf()" << std::endl;
   for(unsigned int i=1;i<i+11111;i+=11111){
-    CPPUNIT_ASSERT( bsf(i)==slowbsf(i) || (std::cerr << std::setbase(16)  << "," << i << "," << bsf(i) << "," << slowbsf(i) << std::setbase(10) << std::endl,0));
+    CPPUNIT_ASSERT(bsf(i)==slowbsf(i));
   }
 }
 void PieceTest::testAddPosition(){
-  Piece p1=newPiece(BLACK,PPAWN,0,newPosition(7,5));
-  CPPUNIT_ASSERT( getPosition(p1)==newPosition(7,5));
-  p1+=newOffset(1,2);
-  CPPUNIT_ASSERT( p1==newPiece(BLACK,PPAWN,0,newPosition(8,7)));
-  p1=setPosition(p1,newPosition(6,4));
-  CPPUNIT_ASSERT( p1==newPiece(BLACK,PPAWN,0,newPosition(6,4)));
+  Piece p1=Piece(BLACK,PPAWN,0,Position(7,5));
+  CPPUNIT_ASSERT(p1.position()==Position(7,5));
+  p1+=Offset(1,2);
+  CPPUNIT_ASSERT(p1==Piece(BLACK,PPAWN,0,Position(8,7)));
+  p1.setPosition(Position(6,4));
+  CPPUNIT_ASSERT(p1==Piece(BLACK,PPAWN,0,Position(6,4)));
 }
 void PieceTest::testIsEmpty(){
-  CPPUNIT_ASSERT( !isEmpty(newPiece(BLACK,PPAWN,0,newPosition(8,7))));
-  CPPUNIT_ASSERT( !isEmpty(newPiece(WHITE,KING,30,newPosition(6,4))));
-  CPPUNIT_ASSERT( isEmpty(PIECE_EMPTY));
-  CPPUNIT_ASSERT( !isEmpty(PIECE_EDGE));
+  CPPUNIT_ASSERT(! Piece(BLACK,PPAWN,0,Position(8,7)).isEmpty());
+  CPPUNIT_ASSERT(! Piece(WHITE,KING,30,Position(6,4)).isEmpty());
+  CPPUNIT_ASSERT(Piece::EMPTY().isEmpty());
+  CPPUNIT_ASSERT(! Piece::EDGE().isEmpty());
 }
 void PieceTest::testIsEdge(){
-  CPPUNIT_ASSERT( !isEdge(newPiece(BLACK,PPAWN,0,newPosition(8,7))));
-  CPPUNIT_ASSERT( !isEdge(newPiece(WHITE,KING,30,newPosition(6,4))));
-  CPPUNIT_ASSERT( !isEdge(PIECE_EMPTY));
-  CPPUNIT_ASSERT( isEdge(PIECE_EDGE));
+  CPPUNIT_ASSERT(! Piece(BLACK,PPAWN,0,Position(8,7)).isEdge());
+  CPPUNIT_ASSERT(! Piece(WHITE,KING,30,Position(6,4)).isEdge());
+  CPPUNIT_ASSERT(! Piece::EMPTY().isEdge());
+  CPPUNIT_ASSERT(Piece::EDGE().isEdge());
 }
 void PieceTest::testIsOnBoardBy(){
-  Piece p1=newPiece(BLACK,PPAWN,0,newPosition(8,7));
-  Piece p2=newPiece(WHITE,KING,30,newPosition(6,4));
-  Piece p3=newPiece(BLACK,PAWN,0,OFFBOARD);
-  Piece p4=newPiece(WHITE,ROOK,39,OFFBOARD);
-  CPPUNIT_ASSERT( isOnBoardByOwner<BLACK>(p1));
-  CPPUNIT_ASSERT( !isOnBoardByOwner<WHITE>(p1));
-  CPPUNIT_ASSERT( !isOnBoardByOwner<BLACK>(p2));
-  CPPUNIT_ASSERT( isOnBoardByOwner<WHITE>(p2));
-  CPPUNIT_ASSERT( !isOnBoardByOwner<BLACK>(p3));
-  CPPUNIT_ASSERT( !isOnBoardByOwner<WHITE>(p3));
-  CPPUNIT_ASSERT( !isOnBoardByOwner<BLACK>(p4));
-  CPPUNIT_ASSERT( !isOnBoardByOwner<WHITE>(p4));
-  CPPUNIT_ASSERT( !isOnBoardByOwner<BLACK>(PIECE_EMPTY));
-  CPPUNIT_ASSERT( !isOnBoardByOwner<WHITE>(PIECE_EMPTY));
-  CPPUNIT_ASSERT( !isOnBoardByOwner<BLACK>(PIECE_EDGE));
-  CPPUNIT_ASSERT( !isOnBoardByOwner<WHITE>(PIECE_EDGE));
+  Piece p1=Piece(BLACK,PPAWN,0,Position(8,7));
+  Piece p2=Piece(WHITE,KING,30,Position(6,4));
+  Piece p3=Piece(BLACK,PAWN,0,Position::STAND());
+  Piece p4=Piece(WHITE,ROOK,39,Position::STAND());
+  CPPUNIT_ASSERT(p1.isOnBoardByOwner<BLACK>());
+  CPPUNIT_ASSERT(!p1.isOnBoardByOwner<WHITE>());
+  CPPUNIT_ASSERT(!p2.isOnBoardByOwner<BLACK>());
+  CPPUNIT_ASSERT(p2.isOnBoardByOwner<WHITE>());
+  CPPUNIT_ASSERT(!p3.isOnBoardByOwner<BLACK>());
+  CPPUNIT_ASSERT(!p3.isOnBoardByOwner<WHITE>());
+  CPPUNIT_ASSERT(!p4.isOnBoardByOwner<BLACK>());
+  CPPUNIT_ASSERT(!p4.isOnBoardByOwner<WHITE>());
+  CPPUNIT_ASSERT(!Piece::EMPTY().isOnBoardByOwner<BLACK>());
+  CPPUNIT_ASSERT(!Piece::EMPTY().isOnBoardByOwner<WHITE>());
+  CPPUNIT_ASSERT(!Piece::EDGE().isOnBoardByOwner<BLACK>());
+  CPPUNIT_ASSERT(!Piece::EDGE().isOnBoardByOwner<WHITE>());
 }
 void PieceTest::testPromote(){
-  Piece p1=newPiece(BLACK,PAWN,0,newPosition(8,7));
-  Piece p2=promote(p1);
-  CPPUNIT_ASSERT( p2==newPiece(BLACK,PPAWN,0,newPosition(8,7)));
-  Piece p3=unpromote(p2);
-  CPPUNIT_ASSERT( p1==p3 );
-  Piece p4=checkPromote(p1,0); 
-  CPPUNIT_ASSERT( p1==p4 );
-  Piece p5=checkPromote(p1,1); 
-  CPPUNIT_ASSERT( p2==p5 );
-  Piece p6=checkUnpromote(p2,0);
-  CPPUNIT_ASSERT( p2==p6 );
-  Piece p7=checkUnpromote(p2,1);
-  CPPUNIT_ASSERT( p1==p7 );
+  Piece p1=Piece(BLACK,PAWN,0,Position(8,7));
+  Piece p2=p1.promote();
+  CPPUNIT_ASSERT(p2==Piece(BLACK,PPAWN,0,Position(8,7)));
+  Piece p3=p2.unpromote();
+  CPPUNIT_ASSERT(p1==p3);
+  Piece p4=p1.checkPromote(0); 
+  CPPUNIT_ASSERT(p1==p4);
+  Piece p5=p1.checkPromote(1); 
+  CPPUNIT_ASSERT(p2==p5);
+  Piece p6=p2.checkUnpromote(0);
+  CPPUNIT_ASSERT(p2==p6);
+  Piece p7=p2.checkUnpromote(1);
+  CPPUNIT_ASSERT(p1==p7);
 }
 void PieceTest::testPieceMask(){
   PieceMask pm;

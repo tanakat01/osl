@@ -102,12 +102,12 @@ namespace osl
 			 Piece& oldPiece, int& num)
     {
       oldPiece=s.getPieceOnBoard(from);
-      Piece newPiece=promoteWithMask(oldPiece,promoteMask);
+      Piece newPiece=oldPiece.promoteWithMask(promoteMask);
       newPiece+=(to-from);
-      num=getNum(oldPiece);
+      num=oldPiece.number();
       s.setPieceOf(num,newPiece);
       s.setBoard(to,newPiece);
-      s.setBoard(from,PIECE_EMPTY);
+      s.setBoard(from,Piece::EMPTY());
     }
     static void epilogue(PawnMaskState& s, Position from, Position to,
 			 Piece oldPiece, int num)
@@ -115,7 +115,7 @@ namespace osl
       // 自分自身の効きを外す
       s.setPieceOf(num,oldPiece);
       s.setBoard(from,oldPiece);
-      s.setBoard(to,PIECE_EMPTY);
+      s.setBoard(to,Piece::EMPTY());
     }
     template <typename F>
     static void doUndoSimpleMove(PawnMaskState& s, 
@@ -155,15 +155,15 @@ namespace osl
     static void prologue(PawnMaskState& s, Ptype ptype, Position to,
 			 Piece& oldPiece, int& num, int& numIndex, int& numLow)
     {
-      numIndex=ptypeTable.getIndex(ptype);
+      numIndex=Ptype_Table.getIndex(ptype);
       const mask_t ownMochigoma=
-	s.getOffBoardMask(P).getMask(numIndex) & ptypeTable.getMaskLow(ptype);
+	s.getOffBoardMask(P).getMask(numIndex) & Ptype_Table.getMaskLow(ptype);
       assert(ownMochigoma!=0 || (s.dump(), 0));
       numLow=bsf(ownMochigoma);
       num=numLow|(numIndex<<5);
       oldPiece=s.getPieceOf(num);
       Piece p=oldPiece;
-      p+=to-OFFBOARD;
+      p+=to-Position::STAND();
 
       s.setPieceOf(num,p);
       s.setBoard(to,p);
@@ -174,7 +174,7 @@ namespace osl
 			 int numIndex, int numLow)
     {
       s.getOffBoardMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
-      s.setBoard(to,PIECE_EMPTY);
+      s.setBoard(to,Piece::EMPTY());
       s.setPieceOf(num,oldPiece);
     }
     template <typename F>
@@ -225,20 +225,20 @@ namespace osl
 		  Ptype& capturePtype, Piece& oldPiece, int& num0, 
 		  int& num1, int& num1Index, mask_t& num1Mask)
     {
-      capturePtype=getPtype(target);
-      num1=getNum(target);
+      capturePtype=target.ptype();
+      num1=target.number();
       num1Index=PieceMask::numToIndex(num1);
       num1Mask=PieceMask::numToMask(num1);
 
       s.getOffBoardMask(P).xorMask(num1Index,num1Mask);
       oldPiece=s.getPieceOnBoard(from);
-      Piece newPiece=promoteWithMask(oldPiece,promoteMask);
+      Piece newPiece=oldPiece.promoteWithMask(promoteMask);
       newPiece+=(to-from);
-      num0=getNum(oldPiece);
+      num0=oldPiece.number();
       s.setPieceOf(num0,newPiece);
-      s.setPieceOf(num1,captured(target));
+      s.setPieceOf(num1,target.captured());
       s.setBoard(to,newPiece);
-      s.setBoard(from,PIECE_EMPTY);
+      s.setBoard(from,Piece::EMPTY());
     }
     static 
     void epilogue(PawnMaskState& s, Position from, Position to, Piece target, 

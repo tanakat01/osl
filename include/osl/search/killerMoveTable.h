@@ -32,7 +32,7 @@ namespace osl
       void clear();
       void setMove(size_t i, const MoveLogProb& move, int prob)
       {
-	assert(isValid(move.getMove()));
+	assert(move.getMove().isValid());
 	killerMoves[i] = move;
 	killerMoves[i].setLogProbAtLeast(prob);
       }

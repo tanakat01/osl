@@ -15,8 +15,8 @@ namespace osl
     {
       bool operator()(Move l, Move r) const
       {
-	const int promotion_l = getPromoteMask(l);
-	const int promotion_r = getPromoteMask(r);
+	const int promotion_l = l.promoteMask();
+	const int promotion_r = r.promoteMask();
 
 	return promotion_l > promotion_r;
       }

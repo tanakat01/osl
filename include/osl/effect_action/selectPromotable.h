@@ -14,13 +14,13 @@ namespace osl
     struct SelectPromotable
     {
       Piece result;
-      SelectPromotable() : result(PIECE_EMPTY)
+      SelectPromotable() : result(Piece::EMPTY())
       {
       }
       template <Player P>
       void doAction(Piece cur, Position)
       {
-	if (canPromote(getPtype(cur)))
+	if (canPromote(cur.ptype()))
 	  result = cur;
       }
     };

@@ -11,31 +11,31 @@ namespace osl
       class AlwaysPromoteDir{
 	template <class State,class Action>
 	static void generateIfValid(const State& state,Piece p, Action& action, Int2Type<true> isLong, Int2Type<true>){
-	  Position pos=getPosition(p);
-	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset;
-	  //  assert(offset!=0);
+	  Position pos=p.position();
+	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
+	  assert(!offset.zero());
 	  Position toPos=pos+offset;
 	  Piece p1=state.getPieceAt(toPos);
-	  while(isEmpty(p1)){
+	  while (p1.isEmpty()){
 	    action.simpleMove(pos,toPos,PtypeFuns<T>::promotePtype,true,P);
 	    toPos=toPos+offset;
 	    p1=state.getPieceAt(toPos);
 	  }
-	  if(!noCapture && canMoveOn<P>(p1)){
+	  if (!noCapture && p1.canMoveOn<P>()){
 	    action.unknownMove(pos,toPos,p1,PtypeFuns<T>::promotePtype,true,P);
 	  }
 	}
 	// short move
 	template <class State,class Action>
 	static void generateIfValid(const State& state,Piece p, Action& action, Int2Type<false> isLong,Int2Type<true>){
-	  Position pos=getPosition(p);
-	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset;
+	  Position pos=p.position();
+	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
 	  Position toPos=pos+offset;
 	  Piece p1=state.getPieceAt(toPos);
-	  if(isEmpty(p1)){
+	  if (p1.isEmpty()){
 	    action.simpleMove(pos,toPos,PtypeFuns<T>::promotePtype,true,P);
 	  }
-	  else if(!noCapture && canMoveOn<P>(p1)){
+	  else if (!noCapture && p1.canMoveOn<P>()){
 	    action.unknownMove(pos,toPos,p1,PtypeFuns<T>::promotePtype,true,P);
 	  }
 	}
@@ -89,32 +89,32 @@ namespace osl
 	  /**
 	   * 効率的な実装ではない
 	   */
-	  Position pos=getPosition(p);
-	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset;
-	  //  assert(offset!=0);
+	  Position pos=p.position();
+	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
+	  assert(!offset.zero());
 	  Position toPos=pos+offset;
 	  Piece p1=state.getPieceAt(toPos);
-	  while(isEmpty(p1)){
-	    if(canPromotePosition<P>(toPos))
+	  while (p1.isEmpty()){
+	    if (toPos.canPromote<P>())
 	      action.simpleMove(pos,toPos,PtypeFuns<T>::promotePtype,true,P);
 	    toPos=toPos+offset;
 	    p1=state.getPieceAt(toPos);
 	  }
-	  if(!noCapture && canMoveOn<P>(p1) && canPromotePosition<P>(toPos)){
+	  if (!noCapture && p1.canMoveOn<P>() && toPos.canPromote<P>()){
 	    action.unknownMove(pos,toPos,p1,PtypeFuns<T>::promotePtype,true,P);
 	  }
 	}
 	// short move
 	template <class State,class Action>
 	static void generateIfValid(const State& state,Piece p, Action& action, Int2Type<false> isLong,Int2Type<true>){
-	  Position pos=getPosition(p);
-	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset;
+	  Position pos=p.position();
+	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
 	  Position toPos=pos+offset;
 	  Piece p1=state.getPieceAt(toPos);
-	  if(isEmpty(p1)){
+	  if (p1.isEmpty()){
 	    action.simpleMove(pos,toPos,PtypeFuns<T>::promotePtype,true,P);
 	  }
-	  else if(!noCapture && canMoveOn<P>(p1)){
+	  else if (!noCapture && p1.canMoveOn<P>()){
 	    action.unknownMove(pos,toPos,p1,PtypeFuns<T>::promotePtype,true,P);
 	  }
 	}
@@ -159,9 +159,9 @@ namespace osl
 	Action& action;
 	EachOnBoard(const State& state,Action& action):state(state),action(action){}
 	void operator()(Piece p){
-	  if(!isPromoted(p) && 
-	     PtypePlayerTraits<T,P>::mayPromote(getPosition(p))){
-	    if(canPromotePosition<P>(getPosition(p))){
+	  if (!p.isPromotedNotKingGold() && 
+	     PtypePlayerTraits<T,P>::mayPromote(p.position())){
+	    if (p.position().canPromote<P>()){
 	      AlwaysPromote<P,T,noCapture>::generate(state,p,action);
 	    }
 	    else{

@@ -74,7 +74,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
     table_t table(BLACK);
     Searcher searcher(BLACK,table,total_node_limit,! isShortTest);
     const PathEncoding path(WHITE);
-    const Move lastMove = newDrop(newPosition(1,2),PAWN,BLACK);;
+    const Move lastMove = Move(Position(1,2),PAWN,BLACK);;
     ProofDisproof proofDisproof=searcher.hasEscapeMoveSlow(hState,path,1500,lastMove);
     CPPUNIT_ASSERT_EQUAL(PawnCheckmate,proofDisproof); // bug id 1
   }
@@ -123,7 +123,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
     CheckTableAnalyzer analyzer(table.getTwinTable());
     const PathEncoding path(BLACK);
     Searcher searcher(BLACK,table,total_node_limit,! isShortTest);
-    Move checkMove=MOVE_INVALID;
+    Move checkMove=Move::PASS();
     ProofDisproof proofDisproof=searcher.hasCheckmateMoveSlow(hState,path,3000,checkMove);
     if (! isCheckmateSuccess(proofDisproof))
     {
@@ -134,7 +134,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
       analyzer.showTree(record, os, 100, true, true);
     }
     CPPUNIT_ASSERT(isCheckmateSuccess(proofDisproof));
-    const Move bestMove=newMove(newPosition(2,4),newPosition(2,3),PAWN,PAWN,false,BLACK);
+    const Move bestMove=Move(Position(2,4),Position(2,3),PAWN,PAWN,false,BLACK);
     CPPUNIT_ASSERT_EQUAL(bestMove, checkMove);
   }
   {
@@ -156,7 +156,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
     CheckTableAnalyzer analyzer(table.getTwinTable());
     const PathEncoding path(WHITE);
     Searcher searcher(BLACK,table,total_node_limit,! isShortTest);
-    Move lastMove=newMove(newPosition(2,4),newPosition(2,3),PPAWN,PAWN,true,BLACK);
+    Move lastMove=Move(Position(2,4),Position(2,3),PPAWN,PAWN,true,BLACK);
     ProofDisproof pdp=searcher.hasEscapeMoveSlow(hState,path,1500,lastMove);
     CPPUNIT_ASSERT(isCheckmateFail(pdp));
     if (pdp != PawnCheckmate)
@@ -188,7 +188,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckmate()
     table_t table(BLACK);
     CheckTableAnalyzer analyzer(table.getTwinTable());
     Searcher searcher(BLACK,table,total_node_limit,! isShortTest);
-    Move checkMove=MOVE_INVALID;
+    Move checkMove=Move::PASS();
     ProofDisproof pdp=searcher.hasCheckmateMoveSlow(hState,path,1000,checkMove);
     const HashKey& key = hState.getHash();
     const CheckHashRecord *record = table.find(key);
@@ -227,7 +227,7 @@ void CheckmateSearcherTest<Searcher>::testNoCheck()
     CheckTableAnalyzer analyzer(table.getTwinTable());
     const PathEncoding path(WHITE);
     Searcher searcher(WHITE,table,total_node_limit,! isShortTest);
-    Move checkMove=MOVE_INVALID;
+    Move checkMove=Move::PASS();
     ProofDisproof proofDisproof=searcher.hasCheckmateMoveSlow(hState,path,1000,checkMove);
     CPPUNIT_ASSERT(isUnknown(proofDisproof));
     proofDisproof=searcher.hasCheckmateMoveSlow(hState,path,100000,checkMove);
@@ -250,7 +250,7 @@ void CheckmateSearcherTest<Searcher>::testNoCheck()
     table_t table(BLACK);
     CheckTableAnalyzer analyzer(table.getTwinTable());
     Searcher searcher(BLACK,table,total_node_limit,! isShortTest);
-    Move checkMove=MOVE_INVALID;
+    Move checkMove=Move::PASS();
     CPPUNIT_ASSERT(isCheckmateFail(searcher.hasCheckmateMoveSlow(hState,path,1000,checkMove)));
   }
 }
@@ -297,25 +297,25 @@ void CheckmateSearcherTest<Searcher>::testLimit()
   Searcher searcher(BLACK,table,100,! isShortTest);
   /* すぐに詰まないことがわかる局面を読む */
   {
-    Move checkMove=MOVE_INVALID;
+    Move checkMove=Move::PASS();
     ProofDisproof proofDisproof=searcher.hasCheckmateMoveSlow(hState0,path,1000,checkMove);
     CPPUNIT_ASSERT(isCheckmateFail(proofDisproof));
   }
   /* 詰みのチェックに時間がかかる局面を読む */
   {
-    Move checkMove=MOVE_INVALID;
+    Move checkMove=Move::PASS();
     ProofDisproof proofDisproof=searcher.hasCheckmateMoveSlow(hState1,path,1000,checkMove);
     CPPUNIT_ASSERT(isUnknown(proofDisproof));
   }
   /* すぐに詰まないことがわかる局面を読む */
   {
-    Move checkMove=MOVE_INVALID;
+    Move checkMove=Move::PASS();
     ProofDisproof proofDisproof=searcher.hasCheckmateMoveSlow(hState0,path,1000,checkMove);
     CPPUNIT_ASSERT(isCheckmateFail(proofDisproof));
   }
   /* 詰みのチェックに時間がかかる局面を読む */
   {
-    Move checkMove=MOVE_INVALID;
+    Move checkMove=Move::PASS();
     ProofDisproof proofDisproof=searcher.hasCheckmateMoveSlow(hState1,path,1000,checkMove);
     CPPUNIT_ASSERT(isUnknown(proofDisproof));
   }
@@ -335,7 +335,7 @@ void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
 
   state_t hState(state);
   ProofDisproof proofDisproof;
-  Move checkMove=MOVE_INVALID;
+  Move checkMove=Move::PASS();
   const Player attacker = ((hState.getTurn()==BLACK) ^ isDefense) ? BLACK:WHITE;
   table_t& table = (attacker == BLACK) ? tableBlack : tableWhite;
   const PathEncoding path(hState.getTurn());

@@ -9,8 +9,8 @@ OSL_TRACE;
 std::string osl::record::psn::
 show(Position pos)
 {
-  const int x = getX(pos);
-  const int y = getY(pos);
+  const int x = pos.x();
+  const int y = pos.y();
   std::string result = "XX";
   result[0] = x + '0';
   result[1] = y + 'a' - 1;
@@ -38,18 +38,18 @@ show(Ptype ptype)
 std::string osl::record::psn::
 show(Move m)
 {
-  const Position from = getFrom(m);
-  const Position to = getTo(m);
-  if (isOffBoard(from))
+  const Position from = m.from();
+  const Position to = m.to();
+  if (from.isPieceStand())
   {
     std::string result = "X*";
-    result[0] = show(getPtype(m));
+    result[0] = show(m.ptype());
     result += show(to);
     return result;
   }
   std::string result = show(from);
   result += show(to);
-  if (getPromoteMask(m))
+  if (m.promoteMask())
     result += '+';
   return result;
 }
@@ -63,20 +63,20 @@ strToMove(const std::string& str, const SimpleState& s)
   if (str[1] == '*')
   {
     const Ptype ptype = charToPtype(str[0]);
-    return newDrop(to, ptype, s.getTurn());
+    return Move(to, ptype, s.getTurn());
   }
 
   const Position from = strToPos(str.substr(0,2));
-  const Ptype ptype = getPtype(s.getPieceOnBoard(from));
-  const Ptype captured = getPtype(s.getPieceOnBoard(to));
+  const Ptype ptype = s.getPieceOnBoard(from).ptype();
+  const Ptype captured = s.getPieceOnBoard(to).ptype();
   bool promotion = false;
   if (str.size() > 4)
   {
     assert(str[4] == '+');
     promotion = true;
   }
-  return newMove(from, to, (promotion ? promote(ptype) : ptype), 
-		 captured, promotion, s.getTurn());
+  return Move(from, to, (promotion ? promote(ptype) : ptype), 
+	      captured, promotion, s.getTurn());
 }
 
 osl::Position osl::record::psn::

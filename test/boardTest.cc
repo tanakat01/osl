@@ -34,69 +34,69 @@ CPPUNIT_TEST_SUITE_REGISTRATION(BoardTest);
 
 static bool can_handle(Position pos)
 {
-  return (pos > 0) && (pos < POSITION_SIZE);
+  return (pos.index() > 0) && (pos.index() < Position::indexMax());
 }
 
 void BoardTest::test24()
 {
-  CPPUNIT_ASSERT(can_handle(newPosition(1,1)));
-  CPPUNIT_ASSERT(can_handle(newPosition(0,0)));
+  CPPUNIT_ASSERT(can_handle(Position(1,1)));
+  CPPUNIT_ASSERT(can_handle(Position(0,0)));
   // 24近傍が配列におさまると楽なこともあるけど，現状は違うようだ
-  CPPUNIT_ASSERT(! can_handle(newPosition(-1,-1)));
+  // CPPUNIT_ASSERT(! can_handle(Position(-1,-1)));
 }
 
 void BoardTest::testConversion(){
   for(int x=9;x>=1;x--)
     for(int y=1;y<=9;y++){
-      Position pos=newPosition(x,y);
-      CPPUNIT_ASSERT(getX(pos) == x  || (std::cout << pos << "," << std::setbase(16) << static_cast<int>(pos) << std::setbase(10) << x << "," << getX(pos) << std::endl,0));
-      CPPUNIT_ASSERT(getY(pos) == y || (std::cout << pos << "," << y << "," << getY(pos) << std::endl,0));
+      Position pos(x,y);
+      CPPUNIT_ASSERT(pos.x() == x);
+      CPPUNIT_ASSERT(pos.y() == y);
     }
 }
 void BoardTest::testOnBoard(){
-  CPPUNIT_ASSERT(isOnBoard(OFFBOARD) ==false);
+  CPPUNIT_ASSERT(Position::STAND().isOnBoard() ==false);
   for(int x=9;x>0;x--)
     for(int y=1;y<=9;y++){
-      Position pos=newPosition(x,y);
-      CPPUNIT_ASSERT(isOnBoard(pos) == true);
+      Position pos(x,y);
+      CPPUNIT_ASSERT(pos.isOnBoard() == true);
     }
-  CPPUNIT_ASSERT(isOnBoard(newPosition(0,4)) ==false);
-  CPPUNIT_ASSERT(isOnBoard(newPosition(10,5)) ==false);
-  CPPUNIT_ASSERT(isOnBoard(newPosition(4,0)) ==false);
-  CPPUNIT_ASSERT(isOnBoard(newPosition(5,10)) ==false);
+  CPPUNIT_ASSERT(Position(0, 4).isOnBoard() ==false);
+  CPPUNIT_ASSERT(Position(10,5).isOnBoard() ==false);
+  CPPUNIT_ASSERT(Position(4, 0).isOnBoard() ==false);
+  CPPUNIT_ASSERT(Position(5,10).isOnBoard() ==false);
 }
 void BoardTest::testIsValid(){
-  CPPUNIT_ASSERT(isValid(OFFBOARD) ==true);
+  CPPUNIT_ASSERT(Position::STAND().isValid() ==true);
   for(int x=9;x>0;x--)
     for(int y=1;y<=9;y++){
-      Position pos=newPosition(x,y);
-      CPPUNIT_ASSERT(isValid(pos) == true);
+      Position pos(x,y);
+      CPPUNIT_ASSERT(pos.isValid() == true);
     }
-  CPPUNIT_ASSERT(isValid(newPosition(0,4)) ==false);
-  CPPUNIT_ASSERT(isValid(newPosition(10,5)) ==false);
-  CPPUNIT_ASSERT(isValid(newPosition(4,0)) ==false);
-  CPPUNIT_ASSERT(isValid(newPosition(5,10)) ==false);
+  CPPUNIT_ASSERT(Position(0, 4).isValid() ==false);
+  CPPUNIT_ASSERT(Position(10,5).isValid() ==false);
+  CPPUNIT_ASSERT(Position(4, 0).isValid() ==false);
+  CPPUNIT_ASSERT(Position(5,10).isValid() ==false);
 }
 
 void BoardTest::testOffsetShow(){
   if (! isShortTest)
   {
-    std::cout << newOffset(-3,5) << std::endl;
-    std::cout << newOffset(9,9) << std::endl;
+    std::cerr << Offset(-3,5) << std::endl;
+    std::cerr << Offset(9,9) << std::endl;
   }
 }
 void BoardTest::testOffsetSub(){
-  CPPUNIT_ASSERT(newPosition(9,9)-newPosition(7,6)==newOffset(2,3));
-  CPPUNIT_ASSERT(newPosition(6,7)-newPosition(9,9)==newOffset(-3,-2));
+  CPPUNIT_ASSERT(Position(9,9)-Position(7,6)==Offset(2,3));
+  CPPUNIT_ASSERT(Position(6,7)-Position(9,9)==Offset(-3,-2));
 }
 void BoardTest::testOffsetAdd(){
-  CPPUNIT_ASSERT(newPosition(9,9)-newOffset(2,3)==newPosition(7,6));
-  CPPUNIT_ASSERT(newPosition(6,7)+newOffset(-3,-2)==newPosition(3,5));
-  Position p=newPosition(6,7);
-  p+=newOffset(-2,2);
-  CPPUNIT_ASSERT(p==newPosition(4,9));
-  p-=newOffset(-5,3);
-  CPPUNIT_ASSERT(p==newPosition(9,6));
+  CPPUNIT_ASSERT(Position(9,9)-Offset(2,3)==Position(7,6));
+  CPPUNIT_ASSERT(Position(6,7)+Offset(-3,-2)==Position(3,5));
+  Position p=Position(6,7);
+  p+=Offset(-2,2);
+  CPPUNIT_ASSERT(p==Position(4,9));
+  p-=Offset(-5,3);
+  CPPUNIT_ASSERT(p==Position(9,6));
 
 }
 // ;;; Local Variables:

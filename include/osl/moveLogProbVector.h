@@ -7,7 +7,7 @@
 
 namespace osl
 {
-  typedef FixedCapacityVector<MoveLogProb,MoveMax> MoveLogProbVectorBase;
+  typedef FixedCapacityVector<MoveLogProb,Move::MaxUniqMoves> MoveLogProbVectorBase;
 
   class MoveLogProbVector : public MoveLogProbVectorBase
   {

@@ -26,8 +26,8 @@ namespace osl
       static bool
       isMember(const SimpleState& state, Move move)
       {
-	const PtypeO ptypeO = getPtypeO (move) ;
-	Position from = getTo (move);
+	const PtypeO ptypeO = move.ptypeO();
+	Position from = move.to();
 	Position king = state.template getKingPosition <P> ();
 	
 	return Neighboring25::hasEffectToNeighboring25 (state,

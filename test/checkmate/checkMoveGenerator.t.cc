@@ -46,7 +46,7 @@ void CheckMoveGeneratorTest::testBug()
     "P-00FU00FU00KE00GI00GI00KI\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  const Move lastMove = newDrop(newPosition(7,5),SILVER,WHITE);
+  const Move lastMove = Move(Position(7,5),SILVER,WHITE);
   CheckMoveList moves;
   CheckMoveGenerator<WHITE>::generateEscape(hState, moves);
   if (! isShortTest)
@@ -168,9 +168,9 @@ void CheckMoveGeneratorTest::testAttack()
   moves.clear();
   CheckMoveGenerator<BLACK>::generateAttack(hState3, moves);
   CPPUNIT_ASSERT_EQUAL((size_t)2u, moves.size());
-  const Move counter1 = newMove(newPosition(9,8),newPosition(8,7),KING,
+  const Move counter1 = Move(Position(9,8),Position(8,7),KING,
 			       PTYPE_EMPTY,false,BLACK);
-  const Move counter2 = newDrop(newPosition(5,8),BISHOP,BLACK);
+  const Move counter2 = Move(Position(5,8),BISHOP,BLACK);
   CPPUNIT_ASSERT_EQUAL(counter1, moves[0].move);
   CPPUNIT_ASSERT_EQUAL(counter2, moves[1].move);
 }

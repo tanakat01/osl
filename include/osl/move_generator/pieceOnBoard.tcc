@@ -12,13 +12,13 @@ namespace osl
     generate(const SimpleState& state,Piece p,int num,Position pos, Action& action)
     {
       //BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
-      const Offset offset=DirectionPlayerTraits<Dir,P>::offset;
-      //  assert(offset!=0);
+      const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
+      assert(!offset.zero());
       Position toPos=pos+offset;
       Piece p1=state.getPieceAt(toPos);
-      while(isEmpty(p1)){
+      while(p1.isEmpty()){
 	if(CanP==CanPromoteType
-	   || (CanP==CheckPromoteType  && canPromotePosition<P>(toPos))){
+	   || (CanP==CheckPromoteType  && toPos.canPromote<P>())){
 	  action.simpleMove(pos,toPos,PtypeFuns<Type>::promotePtype,true,P);
 	  if(PtypePlayerTraits<Type,P>::canDropTo(toPos))
 	    action.simpleMove(pos,toPos,Type,false,P);
@@ -29,9 +29,9 @@ namespace osl
 	toPos=toPos+offset;
 	p1=state.getPieceAt(toPos);
       }
-      if(canMoveOn<P>(p1)){
+      if(p1.canMoveOn<P>()){
 	if(CanP==CanPromoteType 
-	   || (CanP==CheckPromoteType && canPromotePosition<P>(toPos))){
+	   || (CanP==CheckPromoteType && toPos.canPromote<P>())){
 	  action.unknownMove(pos,toPos,p1,PtypeFuns<Type>::promotePtype,true,P);
 	  if (PtypePlayerTraits<Type,P>::canDropTo(toPos))
 	    action.unknownMove(pos,toPos,p1,Type,false,P);

@@ -86,7 +86,7 @@ namespace osl
     void tryAdd(Ptype type)
     {
       const int max 
-	= ptypeTable.getIndexLimit(type) - ptypeTable.getIndexMin(type);
+	= Ptype_Table.getIndexLimit(type) - Ptype_Table.getIndexMin(type);
       assert(max >= 0);
       if (static_cast<int>(get(type)) != max)
 	add(type);

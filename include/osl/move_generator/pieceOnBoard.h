@@ -42,13 +42,15 @@ namespace osl
 			     Position pos, Action& action)
 	{
 	  // BOOST_FUNCTION_REQUIRE(Action,osl::move_action,Concept);
-	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset;
+	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
 	  Position toPos=pos+offset;
 	  Piece p1=state.getPieceAt(toPos);
-	  if (canMoveOn<P>(p1))
+	  if (p1.canMoveOn<P>())
 	  {
 	    if (CanP==CanPromoteType 
-		|| (CanP==CheckPromoteType && DirectionTraits<Dir>::canPromoteTo && canPromotePosition<P>(toPos)))
+		|| (CanP==CheckPromoteType
+		    && DirectionTraits<Dir>::canPromoteTo 
+		    && toPos.canPromote<P>()))
 	    {
 	      action.unknownMove(pos,toPos,p1,PtypeFuns<T>::promotePtype,true,P);
 	      if (PtypePlayerTraits<T,P>::canDropTo(toPos))
@@ -160,16 +162,16 @@ namespace osl
       static void generate(const SimpleState& state,Piece p, Action& action,
 			   Int2Type<true>)
       {
-	const Position pos=getPosition(p);
-	const int num=getNum(p);
-	if (isPromoted(p))
+	const Position pos=p.position();
+	const int num=p.number();
+	if (p.isPromotedNotKingGold())
 	{
 	  PieceOnBoardTypePromotion<P,PtypeFuns<T>::promotePtype,PtypeTraits<PtypeFuns<T>::promotePtype>::moveType,NoPromoteType>::
 	    generate(state,p,num,pos,action);
 	}
 	else
 	{
-	  if (canPromotePosition<P>(pos))
+	  if (pos.canPromote<P>())
 	    PieceOnBoardTypePromotion<P,T,T,CanPromoteType>::
 	      generate(state,p,num,pos,action);
 	  else
@@ -181,8 +183,8 @@ namespace osl
       static void generate(const SimpleState& state,Piece p, Action& action,
 			   Int2Type<false>)
       {
-	const Position pos=getPosition(p);
-	const int num=getNum(p);
+	const Position pos=p.position();
+	const int num=p.number();
 	PieceOnBoardTypePromotion<P,T,T,NoPromoteType>
 	  ::generate(state,p,num,pos,action);
       }
@@ -204,17 +206,17 @@ namespace osl
       template <class Action>
       static void generateMovesPawn(const SimpleState& state,Piece p, Action& action,BitXmask& pawnMask)
       {
-	Position pos=getPosition(p);
-	int num=getNum(p);
-	if (isPromoted(p))
+	Position pos=p.position();
+	int num=p.number();
+	if (p.isPromotedNotKingGold())
 	{
 	  PieceOnBoardTypePromotion<P,PPAWN,GOLD,NoPromoteType>::
 	    generate(state,p,num,pos,action);
 	}
 	else
 	{
-	  set(pawnMask,getX(pos));
-	  if (canPromotePosition<P>(pos))
+	  set(pawnMask,pos.x());
+	  if (pos.canPromote<P>())
 	    PieceOnBoardTypePromotion<P,PAWN,PAWN,CanPromoteType>::
 	      generate(state,p,num,pos,action);
 	  else

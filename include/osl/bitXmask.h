@@ -36,29 +36,18 @@ namespace osl {
 
   class BoardTable{
   private:
-    CArray<unsigned int,POSITION_SIZE> setMask;
+    CArray<unsigned int,Position::SIZE> setMask;
   public:
     BoardTable();
     ~BoardTable();
     
     unsigned int getSetMask(Position pos) const{
-      return setMask[pos];
+      return setMask[pos.index()];
     }
   };
   
-  extern const BoardTable boardTable;
+  extern const BoardTable Board_Table;
   
-#if 0
-  template<>
-  inline void setPos(BitXmask& mask,const Position pos){
-    mask=static_cast<BitXmask>(static_cast<int>(mask)|boardTable.getSetMask(pos));
-  }
-  
-  template<>
-  inline void clearPos(BitXmask& mask,const Position pos){
-    mask=static_cast<BitXmask>(static_cast<int>(mask)& ~boardTable.getSetMask(pos));
-  }
-#endif  
   std::ostream& operator<<(std::ostream&,const BitXmask);
 }
 

@@ -64,7 +64,7 @@ namespace osl
 	if ((limit < moveInTable.getLogProb())
 	    || (! moveInTable.validMove()))
 	  return false;
-	if (! moveInTable.getMove())
+	if (moveInTable.getMove().isPass())
 	  return false;		// TODO: この条件分岐は取れそうな気がする
 	const bool valid = ValidMove::isValid(state, moveInTable.getMove());
 	if (! valid)
@@ -119,7 +119,7 @@ namespace osl
       {
 	assert(record);
 	recordCheckmateResult(P, record, winValue(alt(P)),
-			      MOVE_INVALID);
+			      Move::PASS());
       }
 
       using base_t::isWinValue;

@@ -20,8 +20,8 @@ namespace osl
       }
       /** コマをとらないMove */
       void simpleMove(Position from,Position to,Ptype ptype, bool isPromote,Player p){
-	Move move=newMove(from,to,ptype,PTYPE_EMPTY,isPromote,p);
-	assert(isValid(move));
+	Move move=Move(from,to,ptype,PTYPE_EMPTY,isPromote,p);
+	assert(move.isValid());
 	moves->push_back(move);
       }
       /** 
@@ -35,15 +35,15 @@ namespace osl
        */
       void unknownMove(Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p)
       {
-	Move move = newMove(from,to,ptype,getPtype(p1),isPromote,p);
-	assert(isValid(move));
+	Move move = Move(from,to,ptype,p1.ptype(),isPromote,p);
+	assert(move.isValid());
 	moves->push_back(move);
       }
       /** コマを打つMove */
       void dropMove(Position to,Ptype ptype,Player p)
       {
-	Move move=newDrop(to,ptype,p);
-	assert(isValid(move));
+	Move move=Move(to,ptype,p);
+	assert(move.isValid());
 	moves->push_back(move);
       }
     };
