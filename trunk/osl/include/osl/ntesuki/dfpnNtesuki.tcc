@@ -2,7 +2,6 @@
  */
 #include "osl/ntesuki/dfpnNtesuki.h"
 #include "osl/ntesuki/ntesukiSimulationSearcher.h"
-#include "osl/ntesuki/ntesukiSimulationSearcher.tcc"
 
 using namespace osl;
 using namespace osl::ntesuki;
@@ -145,6 +144,9 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
 
   PdNtesukiRecord *record =
     table.allocate(state.getHash(), Position::STAND(), distance);
+#if 0
+  std::cerr << "allocated\t" << state.getHash() << "\n";
+#endif
   ntesuki_assert(!record->isVisited());
 #ifndef NO_SIMULATION
   NtesukiSimulationSearcher<State, GetAttackMoves, GetDefenseMoves>
@@ -153,17 +155,11 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
   for (size_t i = 0; i < keys_to_try.size(); ++i)
   {
     bool result_simulation = false;
-    try
-    {
-      result_simulation = simulator.template
-	startFromAttackProof<P>(state.getHash(), keys_to_try[i],
-				passLeft, distance);
-    }
-    catch(...)
-    {
-      std::cerr << "\nkeys\t" << keys_to_try.size()
-		<< "\n" << keys_to_try[i] << std::endl;
-    }
+
+    result_simulation = simulator.template
+      startFromAttackProof<P>(state.getHash(), keys_to_try[i],
+			      passLeft, distance);
+
     if (result_simulation)
     {
       result = ProofDisproof::Checkmate();
@@ -259,9 +255,10 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
       unsigned int disproof = 1;
 
       bool is_old = false;
+      const HashKey key_child = curHashKey.newHashWithMove(moves[i]);
 
       PdNtesukiRecord *record_child =
-	table.find(curHashKey.newHashWithMove(moves[i]), moves[i].to());
+	table.find(key_child, moves[i].to());
 
       if (record_child)
       {
@@ -283,14 +280,18 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
 	if (0 == disproof)//尕腴心
 	{
 	  assert(proof >= ProofDisproof::PROOF_LIMIT);
-	  //keys.push_back(curHashKey.newHashWithMove(moves[i]));
+	  keys.push_back(key_child);
+#if 0
+	  std::cerr << "best\t" << moves[i] << "\t" <<key_child << "\n";
+#endif
+
 	  continue;
 	}
 	else if (0 == proof)//腴心
 	{
 	  assert(disproof >= ProofDisproof::DISPROOF_LIMIT);
+	  record->setBestMove(moves[i]);
 	  result = ProofDisproof::Checkmate();
-	  record->bestMove = moves[i];
 	  (*record)[passLeft] = result;
 	  return;
 	}
@@ -381,7 +382,7 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
     }
     else if (result.isCheckmateSuccess())
     {
-      record->bestMove = best_move;
+      record->setBestMove(best_move);
       result = ProofDisproof::Checkmate();
       (*record)[passLeft] = result;
       return;
@@ -446,6 +447,11 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
     bool result_simulation = simulator.template
       startFromDefenseDisproof<P>(state.getHash(), keys_to_try[i],
 				  passLeft, distance);
+#if 0
+    std::cerr << "try simulation:\n cur :"
+	      << state.getHash() << "\n orig:"
+	      << keys_to_try[i] << "\n";
+#endif
     if (result_simulation)
     {
       result = ProofDisproof::NoCheckmate();
@@ -582,8 +588,11 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
 	++blockByPass;
 	result = ProofDisproof::LoopDetection();
 	(*record)[passLeft] = result;
-
 	ntesuki_assert (record->isVisited());
+#if 0
+	std::cerr << "disproof by loop(pass)\n";
+#endif
+	record->setBestMove(pass);
 
 	return;
       }
@@ -604,6 +613,10 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
 	
 	(*record)[passLeft] = result;
 	ntesuki_assert (record->isVisited());
+#if 0
+	std::cerr << "disproof by pass\n";
+#endif
+	record->setBestMove(pass);
 	return;
       }
     }
@@ -643,8 +656,10 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
     unsigned short min_old_child_age = SHRT_MAX;
 
     KeyVector keys;
-    //if (key_pass != HashKey())
-    // keys.push_back(key_pass);
+    if (key_pass != HashKey())
+    {
+      keys.push_back(key_pass);
+    }
     for (size_t i = 0; i < moves.size(); ++i)
     {
       unsigned int proof = 1;
@@ -663,7 +678,11 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
 	  result = ProofDisproof::LoopDetection();
 	  (*record)[passLeft] = result;
 	  ntesuki_assert (record->isVisited());
-	  record->bestMove = moves[i];
+	  keys.push_back(key_child);
+#if 0
+	  std::cerr << "disproof by loop\n";
+#endif
+	  record->setBestMove(moves[i]);
 	  return;
 	}
 
@@ -671,8 +690,8 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
 	disproof = (*record_child)[passLeft].disproof();
 	if (0 == proof)//腴心
 	{
-	  //keys.push_back(key_child);
 	  ntesuki_assert(disproof >= ProofDisproof::DISPROOF_LIMIT);
+	  keys.push_back(key_child);
 	  continue;
 	}
 	else if (0 == disproof)//尕腴心
@@ -680,7 +699,10 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
 	  ntesuki_assert(proof >= ProofDisproof::PROOF_LIMIT);
 	  result = (*record_child)[passLeft];
 	  (*record)[passLeft] = result;
-	  record->bestMove = moves[i];
+#if 0
+	  std::cerr << "disproof by transposition table\n";
+#endif
+	  record->setBestMove(moves[i]);
 	  return;
 	}
 
@@ -750,14 +772,16 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
 						 disproof_child,
 						 passLeft,
 						 distance + 1,
-	 //					 keys_pass);
     						 keys);
     ApplyMoveWithPath<P>::doUndoMove(state, path, best_move, helper);
     if (result.isCheckmateFail())
     {
       (*record)[passLeft] = result;
       ntesuki_assert (record->isVisited());
-	  record->bestMove = best_move;
+#if 0
+      std::cerr << "disproof by doundo\n";
+#endif
+      record->setBestMove(best_move);
       return;
     }
   }

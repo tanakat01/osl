@@ -118,14 +118,18 @@ namespace osl
 
     public:
       Position lastTo;
+    private:
       Move bestMove;
 
+    public:
       /** root 井日及瘉羶由旦及覃峊 */
       unsigned short distance;
+      HashKey key;
       
       MoveVector moves_checkmate, moves_ntesuki;
 
-      PdNtesukiRecord(const Position& last_to, signed short distance);
+      PdNtesukiRecord(const Position& last_to, signed short distance,
+		      const HashKey& key);
 
       PdNtesukiResult& operator[](int i)
       {
@@ -167,6 +171,22 @@ namespace osl
 	return path;
       }
 
+      void setBestMove(const Move& m)
+      {
+#if 0
+	std::cerr << "setBestMove\n "
+		  << key << "\n "
+		  << m << "\n";
+	if (m.isValid())
+	  std::cerr << " " << key.newHashWithMove(m) << "\n";
+#endif
+	bestMove = m;
+      }
+
+      Move getBestMove() const
+      {
+	return bestMove;
+      }
     };
   }
 }

@@ -51,27 +51,27 @@ namespace osl
        */
       template <Player P>
       void defenseForProof(const HashKey& key,
-		   const HashKey& key_orig,
-		   const unsigned int passLeft,
-		   unsigned short distance,
-		   Position last_to);
+			   const HashKey& key_orig,
+			   const unsigned int passLeft,
+			   unsigned short distance,
+			   Position last_to);
       /**
        * Disproof 攻撃に関する計算
        */
       template <Player P>
       void attackForDisproof(const HashKey& key,
-			  const HashKey& key_orig,
-			  const unsigned int passLeft,
-			  unsigned short distance);
+			     const HashKey& key_orig,
+			     const unsigned int passLeft,
+			     unsigned short distance);
       /**
        * Disproof 防御に関する計算
        */
       template <Player P>
       void defenseForDisproof(const HashKey& key,
-		   const HashKey& key_orig,
-		   const unsigned int passLeft,
-		   unsigned short distance,
-		   Position last_to);
+			      const HashKey& key_orig,
+			      const unsigned int passLeft,
+			      unsigned short distance,
+			      Position last_to);
 
     public:
       NtesukiSimulationSearcher(State& state,
@@ -92,6 +92,12 @@ namespace osl
 			   const unsigned int passLeft,
 			   unsigned short distance)
       {
+	PdNtesukiRecord *record_orig =
+	  table.find(key_orig, Position::STAND());
+	ntesuki_assert(record_orig);
+	if (!(*record_orig)[passLeft].isCheckmateSuccess())
+	  return false;
+
 	try
 	{
 	  attackForProof<P>(key, key_orig, passLeft, distance);
@@ -115,6 +121,12 @@ namespace osl
 			      const unsigned int passLeft,
 			      unsigned short distance)
       {
+	PdNtesukiRecord *record_orig =
+	  table.find(key_orig, Position::STAND());
+	ntesuki_assert(record_orig);
+	if (!(*record_orig)[passLeft].isCheckmateFail())
+	  return false;
+
 	attackForDisproof<P>(key, key_orig, passLeft, distance);
 	return result.isCheckmateFail();
       }
@@ -130,6 +142,12 @@ namespace osl
 			       const unsigned int passLeft,
 			       unsigned short distance)
       {
+	PdNtesukiRecord *record_orig =
+	  table.find(key_orig, Position::STAND());
+	ntesuki_assert(record_orig);
+	if (!(*record_orig)[passLeft].isCheckmateFail())
+	  return false;
+
 	defenseForDisproof<P>(key, key_orig, passLeft,
 			      distance, Position::STAND());
 	return result.isCheckmateFail();

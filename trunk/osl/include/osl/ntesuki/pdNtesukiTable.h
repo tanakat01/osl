@@ -86,7 +86,7 @@ namespace osl
 	    }
 
 	    ++numEntry;
-	    record_list->push_front(PdNtesukiRecord(last_to, distance));
+	    record_list->push_front(PdNtesukiRecord(last_to, distance, key));
 	    PdNtesukiRecord *result = &(record_list->front());
 
 	    return result;
