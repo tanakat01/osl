@@ -162,7 +162,9 @@ osl::move_generator::AddEffect8Table::initMoveOffset()
 		  // 元々利きがあったなら数えない
 		  if(!hasUnblockableEffect(ptype,dx1-dx,dy1-dy) &&
 		     (!hasEffect(ptype,dx1-dx,dy1-dy) ||
-		      !sameDirection(dx1-dx0,dy1-dy0,dx1-dx,dy1-dy))){
+		      !sameDirection(dx1-dx0,dy1-dy0,dx1-dx,dy1-dy) ||
+		      (abs(dx0)<=1 && abs(dy0)<=1)
+		      )){
 		    unblockableEffect=true;
 		    effect=true;
 		  }
@@ -186,8 +188,9 @@ osl::move_generator::AddEffect8Table::initMoveOffset()
 		}
 	      }
 	    }
-	    if(unblockableEffect &&
-	       !hasUnblockableEffect(ptype,-dx0,-dy0)){
+	    if(unblockableEffect 
+	       //	       && !hasUnblockableEffect(ptype,-dx0,-dy0)
+	       ){
 	      shortMoveOffset[ptype](o32.index(),sIndex++)=Offset(dx0,dy0);
 	    }
 	    else if(effect){
@@ -195,8 +198,8 @@ osl::move_generator::AddEffect8Table::initMoveOffset()
 	      longMoveOffset[ptype](o32.index(),lIndex++)=
 		OffsetPair(Offset(dx0,dy0),Offset(dx0+effectDx,dy0+effectDy));
 	    }
-	    if(promotedUnblockableEffect &&
-	       !hasUnblockableEffect(promote(ptype),-dx0,-dy0)
+	    if(promotedUnblockableEffect 
+	       //	       &&!hasUnblockableEffect(promote(ptype),-dx0,-dy0)
 	       ){
 	      shortPromoteMoveOffset[ptype](o32.index(),spIndex++)=
 		Offset(dx0,dy0);

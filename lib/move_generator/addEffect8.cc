@@ -11,3 +11,25 @@ generate(Player player, const NumEffectState& state,
   else
     AddEffect8<WHITE>::generate(state,store);
 }
+
+void 
+osl::move_generator::GenerateAddEffect8::
+generateBigDrop(Player player, const NumEffectState& state,
+	 move_action::Store& store){
+  assert(state.getTurn()==player);
+  if(player==BLACK)
+    AddEffect8<BLACK>::generateBigDrop(state,store);
+  else
+    AddEffect8<WHITE>::generateBigDrop(state,store);
+}
+
+void 
+osl::move_generator::GenerateAddEffect8::
+generateNotBigDrop(Player player, const NumEffectState& state,
+	 move_action::Store& store){
+  assert(state.getTurn()==player);
+  if(player==BLACK)
+    AddEffect8<BLACK>::generateNotBigDrop(state,store);
+  else
+    AddEffect8<WHITE>::generateNotBigDrop(state,store);
+}

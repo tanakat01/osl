@@ -34,12 +34,32 @@ namespace osl
        * \li 自殺手は生成してしまってもよい．
        * \li 盤外に利きを付けてしまうこともある．
        * open attackは同じ手を2回生成してしまうことがある．
+       * effectUtilを使えばOK -> 未
        * open attackは王手を生成してしまうことがある．
+       * TODO: pawn等は常に成る -> DONE
+       * 2段目の香車は必ず成る -> DONE
+       * 飛車角のdrop以外と飛車角のdrop 
+       * 飛車角のdropは全部作らない
+       * - 敵の利きのない一番近いところと二番目に近いところのみ作る -> DONE
+       * -> 本当は自分のlongをふさがないものが欲しい -> 未
+       * 勝つ可能性が高いときのみ追加利きもつける -> 未
+       * 歩の前には歩以外は?? -> 未
+       * 利きの数が(敵玉も含めて)even以上の時 -> 未
        * @param state - 対象とする局面
        * @param action - 手が存在した時に呼び出すコールバック関数
        */
       template<class Action>
       static void generate(const NumEffectState& state,Action& action);
+      /**
+       * 大駒のdrop以外
+       */
+      template<class Action>
+      static void generateNotBigDrop(const NumEffectState& state,Action& action);
+      /**
+       * 大駒のdrop
+       */
+      template<class Action>
+      static void generateBigDrop(const NumEffectState& state,Action& action);
     };
 
     struct GenerateAddEffect8
@@ -50,6 +70,10 @@ namespace osl
        * Note: Action がPlayerで型付けされていると，無駄があるのでStore限定に
        */
       static void generate(Player player, const NumEffectState& state,
+			   move_action::Store& store);
+      static void generateBigDrop(Player player, const NumEffectState& state,
+			   move_action::Store& store);
+      static void generateNotBigDrop(Player player, const NumEffectState& state,
 			   move_action::Store& store);
     };
   }
