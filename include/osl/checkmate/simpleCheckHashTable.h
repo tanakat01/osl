@@ -4,6 +4,7 @@
 #define _SIMPLE_CHECK_HASHTABLE_H
 
 #include "osl/checkmate/proofDisProof.h"
+#include "osl/checkmate/checkHashRecord.h"
 #include <boost/scoped_ptr.hpp>
 
 namespace osl
@@ -12,7 +13,6 @@ namespace osl
 
   namespace checkmate
   {
-    class CheckHashRecord;
     /**
      * 詰将棋用のテーブル
      * ArrayCheckHashTable と違って類似局面の利用はできない
@@ -22,6 +22,7 @@ namespace osl
       class Table;
       boost::scoped_ptr<Table> table;
       const Player attacker;
+      CheckHashRecord rootNode;
     public:
       explicit SimpleCheckHashTable(Player attacker);
       ~SimpleCheckHashTable();
@@ -30,6 +31,7 @@ namespace osl
       CheckHashRecord *allocate(const HashKey& key);
 
       void clear();
+      CheckHashRecord *root() { return &rootNode; }
 
       const CheckHashRecord *find(const HashKey& key) const;
       size_t size() const;

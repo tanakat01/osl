@@ -39,7 +39,6 @@ namespace osl
     private:
       State *state;		// acquaintance, delete しないこと
       Table& table;
-      CheckHashRecord root;
     private:
       size_t nodeCount;
       size_t totalNodeCount;

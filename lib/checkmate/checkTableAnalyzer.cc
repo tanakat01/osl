@@ -95,8 +95,6 @@ namespace osl
 	  }
 	  if (record->isConfluence)
 	    os << " (c)";
-	  if (record->isLoopOrigin)
-	    os << " (l)";
 	  if (record->useMaxInsteadOfSum)
 	    os << " (sum/max)";
 	  os << ' ' << record << " up " << record->parent << "\n";

@@ -286,12 +286,13 @@ namespace osl
 	// 1(>0) 番目の要素をbucket の指定に使う
 	return key.value(1) % bucketSize;
       }
+      CheckHashRecord rootNode;
     public:
       explicit ArrayCheckHashTable(Player attacker);
       ~ArrayCheckHashTable();
-
       CheckHashRecord *find(const HashKey& key);
       CheckHashRecord *allocate(const HashKey& key);
+      CheckHashRecord *root() { return &rootNode; }
     private:
       void clear();		// not implemented yet
     public:
