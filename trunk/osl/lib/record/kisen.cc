@@ -40,7 +40,10 @@ namespace record
       assert(toPiece.isEmpty() || toPiece.owner()==alt(state.getTurn()));
       Ptype ptype=fromPiece.ptype();
       if(isPromote)ptype=promote(ptype);
-      move=Move(from,to,ptype,toPiece.ptype(),isPromote,state.getTurn());
+      const Ptype captured = toPiece.ptype();
+      if (captured == KING)
+	return Move::PASS();
+      move=Move(from,to,ptype,captured,isPromote,state.getTurn());
     }
     else{
       assert(0x65<=c1);
@@ -60,8 +63,7 @@ namespace record
       assert(ptype!=PTYPE_EMPTY);
       move=Move(to,ptype,state.getTurn());
     }
-    assert(state.isValidMove(move,true) ||
-	   (std::cerr << c0 << "," << c1 << std::endl,0) );
+    assert(state.isValidMove(move,true));
     return move;
   }
 
@@ -95,8 +97,9 @@ namespace record
 	turnCount++, turn=alt(turn)){
       if(turnCount==KisenFile::maxMoves || cbuf[  turnCount *2 ] == 0 || cbuf[ turnCount * 2 + 1 ] == 0 ){ break; }
       int c0=cbuf[turnCount*2], c1=cbuf[turnCount*2+1];
-      Move move=KisenUtils::convertMove(state,c0,c1);
-      //      std::cerr << "[" << turnCount << "]" << move << std::endl;
+      const Move move=KisenUtils::convertMove(state,c0,c1);
+      if (move.isPass())
+	break;
       moves.push_back(move);
       ApplyMoveOfTurn::doMove(state, move);
       assert(state.isConsistent( true ) );
