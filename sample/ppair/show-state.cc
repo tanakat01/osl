@@ -59,7 +59,7 @@ int main(int argc, char **argv)
 
 void showValues(const SimpleState& state, const PieceValues& values)
 {
-  PiecePairEvalBase::showValues(std::cout, state, values);
+  ppair::PiecePairEvalBase::showValues(std::cout, state, values);
 }
 
 void show(const SimpleState& state)

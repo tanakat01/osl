@@ -166,7 +166,8 @@ namespace osl
 	return hasMoreThan<WHITE>(other);
     }
     unsigned int getFlags() const { return flags; }
-
+    /** どれかの駒を一枚でも持っている */
+    bool any() const { return flags; }
     /**
      * 種類毎に this と other の持駒の多い方を取る
      */
