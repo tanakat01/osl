@@ -24,20 +24,24 @@ void usage(const char *prog)
 
 void search(const char *filename);
 bool verbose=false;
+unsigned long long totalCycles=0;
+size_t defaultLimit = 0;
 
 int main(int argc, char **argv)
 {
   const char *program_name = argv[0];
   bool error_flag = false;
-  // extern char *optarg;
+  extern char *optarg;
   extern int optind;
     
   char c;
-  while ((c = getopt(argc, argv, "vh")) != EOF)
+  while ((c = getopt(argc, argv, "l:vh")) != EOF)
   {
     switch(c)
     {
     case 'v':	verbose = true;
+      break;
+    case 'l':	defaultLimit = atoi(optarg);
       break;
     default:	error_flag = true;
     }
@@ -53,6 +57,7 @@ int main(int argc, char **argv)
     for (int i=0; i<argc; ++i)
     {
       search(argv[i]);
+      totalCycles = 0;
     }
   }
   catch (std::exception& e)
@@ -81,7 +86,14 @@ bool readState(std::istream& is, BitSimpleState& state, int& limit)
     ss << line << "\n";
   ss << line << "\n";		// 先手後手符合
   state = CsaString(ss.str().c_str()).getInitialState(); // str().c_str() は実装依存かもしれない?
-  
+  if (! is)
+    return false;
+  if (defaultLimit)	  // defaultLimit があればlimit は無くてもよい
+  {
+    limit = defaultLimit;
+    is.setstate(std::ios_base::eofbit); // 以降の局面は読まない
+    return true;
+  }
   std::stringstream ssl;
   std::getline(is, line);
   ssl << line;
@@ -92,8 +104,6 @@ bool readState(std::istream& is, BitSimpleState& state, int& limit)
   return result;
 }
 
-
-unsigned long long totalCycles=0;
 
 template <Player P>
 void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
