@@ -4,6 +4,7 @@
 #define CHECKEVAL_EFFECTKING24
 
 #include "osl/checkmate/h_seed/effectKing24.h"
+#include "osl/checkmate/h_estimator/effectKing24.h"
 #include "osl/stat/sparseInstance.h"
 #include "osl/numEffectState.h"
 #include "osl/pieceStand.h"
@@ -26,9 +27,7 @@ namespace osl
 	{
 	  proof_number = 1;
 	  disproof_number = 1;
-#if 1
 	  estimate(attacker, state, move, proof_number, disproof_number);
-#endif
 	}
       
 	/** 防御側の move に対する proof_number と disproof_number を予想する */
@@ -41,7 +40,7 @@ namespace osl
 	  estimate(attacker, state, move, proof_number, disproof_number);
 #endif
 	}
-	enum { wlength = EffectKing24::MAX_INDEX };
+	enum { wlength = seed_t::MAX_INDEX };
 	typedef CArray<double,wlength> weights_t;
 	static weights_t proof_weights;
 	static weights_t disproof_weights;
@@ -52,7 +51,11 @@ namespace osl
 	  const int val = static_cast<int>(v);
 	  return std::max(1, std::min(max, val));
 	}
+	/** move を指す前 */
 	static void estimate(Player attacker, NumEffectState& state, Move move, 
+			     unsigned int& proof_number, unsigned int& disproof_number);
+	/** move を指した後 */
+	static void estimate(Player attacker, const NumEffectState& state,
 			     unsigned int& proof_number, unsigned int& disproof_number);
 
 	static void load(const char *filename, weights_t& w, double& intercept);

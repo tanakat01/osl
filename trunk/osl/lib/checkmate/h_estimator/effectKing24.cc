@@ -1,0 +1,154 @@
+/* effectKing24.cc
+ */
+#include "osl/checkmate/h_estimator/effectKing24.h"
+#include "osl/doUndoMoveLock.h"
+#include <iostream>
+#include <fstream>
+
+using osl::stat::SparseElement;
+using osl::stat::SparseInstance;
+
+namespace osl
+{
+  namespace checkmate
+  {
+    namespace h_estimator
+    {
+      CArray<double,EffectKing24::wlength> EffectKing24::proof_weights;
+      CArray<double,EffectKing24::wlength> EffectKing24::disproof_weights;
+      double EffectKing24::proof_intercept = 0.0;
+      double EffectKing24::disproof_intercept = 0.0;
+      const int EffectKing24::max;
+    } // namespace h_estimator
+  } // namespace checkmate
+} // namespace osl
+
+void osl::checkmate::h_estimator::
+EffectKing24::init(const char *proof_weights_filename, 
+		   const char *disproof_weights_filename)
+{
+  load(proof_weights_filename, proof_weights, proof_intercept);
+  load(disproof_weights_filename, disproof_weights, disproof_intercept);
+}
+
+void osl::checkmate::h_estimator::
+EffectKing24::load(const char *filename, weights_t& w,
+		   double& intercept)
+{
+  std::ifstream is(filename);
+  assert(is);
+  for (int i=0; i<wlength; ++i)
+  {
+    is >> w[i];
+  }
+  assert(is);
+  is >> intercept;		// intercept may not exist
+  double dummy;
+  if (is >> dummy)
+  {
+    std::cerr << "additional data found in proof weights\n"
+	      << dummy << "\n";
+    assert(0);
+  }
+}
+
+void osl::checkmate::h_estimator::
+EffectKing24::estimate(Player attacker, const NumEffectState& state, 
+		       unsigned int& proof_number, unsigned int& disproof_number)
+{
+  const int ATTACK_STAND_INDEX = seed_t::ATTACK_STAND_INDEX;
+  const int DEFENSE_STAND_INDEX = seed_t::DEFENSE_STAND_INDEX;
+  const int ATTACK_EFFECT_INDEX = seed_t::ATTACK_EFFECT_INDEX;
+  const int DEFENSE_EFFECT_INDEX = seed_t::DEFENSE_EFFECT_INDEX;
+
+  const Player defender = alt(attacker);
+  double proof = proof_intercept;
+  double disproof = disproof_intercept;
+
+  // stand
+  for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+  {
+    const Ptype ptype = PieceStand::order[i];
+    if (const int attack_count = state.countPieceStand(attacker, ptype))
+    {
+      const int index = ATTACK_STAND_INDEX + i;
+      proof    += attack_count * proof_weights[index];
+      disproof += attack_count * disproof_weights[index];
+    }
+    if (const int defense_count = state.countPieceStand(defender, ptype))
+    {
+      const int index = DEFENSE_STAND_INDEX + i;
+      proof    += defense_count * proof_weights[index];
+      disproof += defense_count * disproof_weights[index];
+    }
+  }
+
+  // castle + effect
+  const Position raw_position = state.getKingPosition(defender);
+  const Position king_position = positionForBlack(raw_position, defender);
+
+  for (int y=2; y>=-2; --y)
+  {
+    for (int x=2; x>=-2; --x)
+    {
+      if ((y==0) && (x == 0))
+	continue;
+      {
+	const Offset offset = newOffset(x, y);
+	const Position target = king_position + offset;
+	const int index = seed_t::offset2index(offset);	
+	assert((0 <= index) && (index <= 24));
+	if (isOnBoard(target))
+	{
+	  const Position real_target = positionForBlack(target, defender);
+	  const Piece piece = state.getPieceAt(real_target);
+
+	  // castle
+	  if (isPiece(piece) && (getOwner(piece) == defender))
+	  {
+	    proof    += proof_weights[index];
+	    disproof += disproof_weights[index];
+	  }
+	  // effect
+	  if (const int attack_count 
+	       = state.countEffect(attacker, real_target))
+	  {
+	    proof    += attack_count * proof_weights   [ATTACK_EFFECT_INDEX+index];
+	    disproof += attack_count * disproof_weights[ATTACK_EFFECT_INDEX+index];
+	  }
+	  if (const int defense_count 
+	       = state.countEffect(defender, real_target))
+	  {
+	    proof    += defense_count * proof_weights   [DEFENSE_EFFECT_INDEX+index];
+	    disproof += defense_count * disproof_weights[DEFENSE_EFFECT_INDEX+index];
+	  }
+	}
+	else
+	{
+	  // castle
+	  proof    += proof_weights[index];
+	  disproof += disproof_weights[index];
+	  // effect .. empty
+	}
+      }
+    }
+  }
+
+  proof_number = saturate(proof);
+  disproof_number = saturate(disproof);
+}
+
+
+void osl::checkmate::h_estimator::
+EffectKing24::estimate(Player attacker, NumEffectState& state, Move move, 
+		       unsigned int& proof_number, unsigned int& disproof_number)
+{
+  DoUndoMoveLock lock(state, move);
+  estimate(attacker, state, proof_number, disproof_number);
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
