@@ -9,6 +9,7 @@
 #include "osl/direction.h"
 #include "osl/piece.h"
 #include "osl/effectUtil.h"
+#include "osl/numEffectState.h"
 namespace osl
 {
   namespace move_classifier
@@ -57,8 +58,7 @@ namespace osl
       template <class State>
       static bool escape7(const State& state, 
 			  Position kingPosition, Position to);
-      template <class State>
-      static bool isMember(const State& state, 
+      static bool isMember(const NumEffectState& state, 
 			   Ptype ptype,Position from,Position to)
       {
 	// 打歩
@@ -77,7 +77,7 @@ namespace osl
 	if (! state.hasEffectBy(P, to))
 	  return false;
 	// 玉以外の駒で取れない
-	if (EffectUtil::template safeCaptureNotByKing<Opponent,State>
+	if (EffectUtil::template safeCaptureNotByKing<Opponent,NumEffectState>
 	    (state, to, king)
 	    != PIECE_EMPTY)
 	  return false;
