@@ -85,14 +85,14 @@ namespace osl
     {
       const QSearch *searcher;
       MoveVector& out;
-      Piece exceptFor;
+      Piece dont_capture;
       QSearchGenerateWithCheck(const QSearch *s, MoveVector& o, Piece e)
-	: searcher(s), out(o), exceptFor(e)
+	: searcher(s), out(o), dont_capture(e)
       {
       }
       void operator()(Piece targetPiece)
       {
-	if (targetPiece != exceptFor)
+	if (targetPiece != dont_capture)
 	  (*searcher).template generateCaptureMoves<P>(targetPiece, out);
       }
     };
@@ -129,16 +129,15 @@ namespace osl
 } // namespace osl
 
 template <class State, class EvalT, class Checkmate>
-template <osl::Player P, osl::Ptype PTYPE, bool checkExceptFor> 
+template <osl::Player P, osl::Ptype PTYPE, bool has_dont_capture> 
 inline
 void osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
-generateCaptureMoves(MoveVector& moves, Piece exceptFor) const
+generateCaptureMoves(MoveVector& moves, Piece dont_capture) const
 {
-  // TODO: 駒の値段でsortする
-  if (checkExceptFor && isPiece(exceptFor) && (getPtype(exceptFor) == PTYPE))
+  if (has_dont_capture && isPiece(dont_capture) && (getPtype(dont_capture) == PTYPE))
   {
     typedef QSearchGenerateWithCheck<QuiescenceSearch,P> generator_t;
-    generator_t generator(this, moves, exceptFor);
+    generator_t generator(this, moves, dont_capture);
     state.template forEachOnBoard<PlayerTraits<P>::opponent,PTYPE,generator_t>
       (generator);
   }
@@ -149,7 +148,6 @@ generateCaptureMoves(MoveVector& moves, Piece exceptFor) const
     state.template forEachOnBoard<PlayerTraits<P>::opponent,PTYPE,generator_t>
       (generator);
   }
-  // 取る駒の成，相手の利きのあるなしで sort すると速い?
 }
 
 template <class State, class EvalT, class Checkmate>
@@ -204,17 +202,17 @@ generateAndExamineTakeBack2(MoveVector& moves, int& threat2, int& threat1,
 }
 
 template <class State, class EvalT, class Checkmate>
-template <osl::Player P, osl::Ptype PTYPE, bool hasRecord> 
+template <osl::Player P, osl::Ptype PTYPE, bool has_record> 
 inline
 bool osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 examineCapture(QuiescenceRecord *record,
 	       int& cur_val, MoveVector& moves, int& alpha, int beta, 
 	       eval_t ev, Piece last_move_piece)
 {
-  if (! isRecorded<hasRecord,Ptype>(record, PTYPE))
+  if (! isRecorded<has_record,Ptype>(record, PTYPE))
   {
     moves.clear();
-    if (hasRecord)
+    if (has_record)
       // 合流があるとTakeBackがPATHにより違うため表に保存する手は全部作る
       generateCaptureMoves<P,PTYPE,false>(moves, last_move_piece);
     else
@@ -222,22 +220,23 @@ examineCapture(QuiescenceRecord *record,
 
     SortCaptureMoves::sortByTakeBack(state, moves);
 
-    recordGeneration<hasRecord>(record, PTYPE, moves);
-    return examineMoves<P,true,hasRecord,hasRecord>
-      (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev,
+    recordGeneration<has_record>(record, PTYPE, moves);
+    return examineMoves<P,has_record,has_record>
+      (CAPTURE, record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev,
        getPosition(last_move_piece));
   }
   return false;
 }
 
 template <class State, class EvalT, class Checkmate>
-template <osl::Player P, bool allowCut, bool has_record, bool checkExceptFor> 
+template <osl::Player P, bool has_record, bool has_dont_capture> 
 bool osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
-examineMoves(QuiescenceRecord *record, int& cur_val, 
+examineMoves(MoveType move_type, QuiescenceRecord *record, int& cur_val, 
 	     const Move *first, const Move *last, 
 	     int& alpha, int beta, eval_t ev,
-	     Position exceptFor)
+	     Position dont_capture)
 {
+  // MoveType move_type を template parameter にするとなぜか遅くなる
   assert(EvalTraits<P>::notLessThan(alpha, cur_val));
   while (first != last)
   {
@@ -246,19 +245,19 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
     ApplyMoveOfTurn::doMove(new_ev, state, move);
 
     const Position to = getTo(move);
-    if (checkExceptFor && (to == exceptFor))
+    if (has_dont_capture && (to == dont_capture))
       continue;
-    if (allowCut)
+    const Ptype ptype = getPtype(move);
+    if ((move_type == CAPTURE) || (move_type == UNKNOWN))
     {
-      const Ptype ptype = getPtype(move);
-      // 成
       if (ShouldPromoteCut::canIgnore<P>(ptype, to))
 	continue;
-#if 1
-      if ((getCapturePtype(move) == PTYPE_EMPTY)
-	  && (state.countBit2(alt(P),to) >= state.countBit2(P,to)))
-	continue;		// capture 以外は乱暴な手はささない
-#endif
+    }
+    if ((move_type == PROMOTE)
+	|| ((move_type == UNKNOWN) && (getCapturePtype(move) == PTYPE_EMPTY)))
+    {
+      if (state.countBit2(alt(P),to) >= state.countBit2(P,to))
+	continue;		// 成りでは乱暴な手はささない
     }
 #ifdef QSEARCH_DEBUG
     QSearchLog::pushMove(depth(), move);
@@ -452,9 +451,8 @@ searchMain(QuiescenceRecord *record,
     if (isRecorded<has_record,QuiescenceFlags::Flags>
 	(record, QuiescenceFlags::ESCAPE))
     {
-      examineMoves<P,false,has_record,false>
-	(record, cur_val, 
-	 &*(record->moves.begin()),&*(record->moves.end()),
+      examineMoves<P,has_record,false>
+	(ESCAPE, record, cur_val, &*(record->moves.begin()),&*(record->moves.end()),
 	 alpha, beta, ev);
     }
     else
@@ -466,8 +464,8 @@ searchMain(QuiescenceRecord *record,
       MoveOrder::reorderCaptures(moves.begin(), moves.end());
       recordGeneration<has_record,QuiescenceFlags::Flags>
 	(record, QuiescenceFlags::ESCAPE, moves);
-      examineMoves<P,false,has_record,false>
-	(record, cur_val, &*moves.begin(), &*moves.end(),alpha, beta, ev);
+      examineMoves<P,has_record,false>
+	(ESCAPE, record, cur_val, &*moves.begin(), &*moves.end(),alpha, beta, ev);
     }
     if (has_record)
     {
@@ -503,6 +501,7 @@ searchMain(QuiescenceRecord *record,
   assert(alpha == EvalTraits<P>::max(alpha, cur_val));
   assert(! EvalTraits<P>::notLessThan(alpha, beta));
 
+  Piece last_capture_piece = PIECE_EMPTY;
   if (has_record)
   {
     if (record->bestMove)
@@ -512,50 +511,50 @@ searchMain(QuiescenceRecord *record,
       
       assert(moves.empty());
       moves.push_back(record->bestMove);
-      if (examineMoves<P,true,has_record,false>
-	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+      if (examineMoves<P,has_record,false>
+	  (UNKNOWN, record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
 	return cur_val;
       moves.clear();
+      last_capture_piece = state.getPieceOnBoard(getTo(record->bestMove));
     }
-    if (examineMoves<P,true,has_record,false>
-	(record, cur_val, 
+    if (examineMoves<P,has_record,false>
+	(UNKNOWN, record, cur_val, 
 	 &*(record->moves.begin()),&*(record->moves.end()), alpha, beta, ev))
       return cur_val;
   }
   
   // TakeBack 優先
   assert(moves.empty());
-  Piece last_move_piece = PIECE_EMPTY;
   if (((! has_record) || record->moves.empty())
       && last_to)
   {
-    last_move_piece = state.getPieceOnBoard(last_to);
-    generateCaptureMoves<P>(last_move_piece, moves);
-    if (examineMoves<P,true,has_record,false>
-	(record, cur_val, &*moves.begin(), &*moves.end(),alpha, beta, ev))
+    last_capture_piece = state.getPieceOnBoard(last_to);
+    generateCaptureMoves<P>(last_capture_piece, moves);
+    if (examineMoves<P,has_record,false>
+	(CAPTURE,record, cur_val, &*moves.begin(), &*moves.end(),alpha, beta, ev))
       return cur_val;
   }
   // 後は取る手
   if (examineCapture<P,ROOK,has_record>
-      (record, cur_val, moves, alpha, beta, ev, last_move_piece))
+      (record, cur_val, moves, alpha, beta, ev, last_capture_piece))
     return cur_val;
   if (examineCapture<P,BISHOP,has_record>
-      (record, cur_val, moves, alpha, beta, ev, last_move_piece))
+      (record, cur_val, moves, alpha, beta, ev, last_capture_piece))
     return cur_val;
   if (examineCapture<P,GOLD,has_record>
-      (record, cur_val, moves, alpha, beta, ev, last_move_piece))
+      (record, cur_val, moves, alpha, beta, ev, last_capture_piece))
     return cur_val;
   if (examineCapture<P,SILVER,has_record>
-      (record, cur_val, moves, alpha, beta, ev, last_move_piece))
+      (record, cur_val, moves, alpha, beta, ev, last_capture_piece))
     return cur_val;
   if (examineCapture<P,KNIGHT,has_record>
-      (record, cur_val, moves, alpha, beta, ev, last_move_piece))
+      (record, cur_val, moves, alpha, beta, ev, last_capture_piece))
     return cur_val;
   if (examineCapture<P,LANCE,has_record>
-      (record, cur_val, moves, alpha, beta, ev, last_move_piece))
+      (record, cur_val, moves, alpha, beta, ev, last_capture_piece))
     return cur_val;
   if (examineCapture<P,PAWN,has_record>
-      (record, cur_val, moves, alpha, beta, ev, last_move_piece))
+      (record, cur_val, moves, alpha, beta, ev, last_capture_piece))
     return cur_val;
   if (! isRecorded<has_record,QuiescenceFlags::Flags>
       (record, QuiescenceFlags::PROMOTE))
@@ -563,8 +562,8 @@ searchMain(QuiescenceRecord *record,
     moves.clear();
     generatePromotionMoves<P>(moves);
     recordGeneration<has_record>(record, QuiescenceFlags::PROMOTE, moves);
-    if (examineMoves<P,true,has_record,false>
-	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+    if (examineMoves<P,has_record,false>
+	(PROMOTE,record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
       return cur_val;
   }
   // cut しなかった
