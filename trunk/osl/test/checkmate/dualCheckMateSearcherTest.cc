@@ -30,6 +30,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(dualCheckMateSearcherTest);
 using namespace osl;
 using namespace osl::checkmate;
 extern bool isShortTest;
+const size_t limit = 400000;
 
 void dualCheckMateSearcherTest::testDistance()
 {
@@ -48,7 +49,7 @@ void dualCheckMateSearcherTest::testDistance()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  DualCheckMateSearcher<HashEffectState> checker;
+  DualCheckMateSearcher<HashEffectState> checker(limit, !isShortTest);
   Move checkMove = MOVE_INVALID;
   const int distance = 3;
   const PathEncoding path(BLACK, distance);
@@ -80,7 +81,7 @@ void dualCheckMateSearcherTest::testPawnCheckMate()
     "-\n").getInitialState();
   HashEffectState hStateNoEscape(stateNoEscape);
   const Move lastMove = newDrop(newPosition(2,3), PAWN, BLACK);
-  DualCheckMateSearcher<HashEffectState> checker;
+  DualCheckMateSearcher<HashEffectState> checker(limit, !isShortTest);
   const PathEncoding path(WHITE);
   CPPUNIT_ASSERT_EQUAL(false, 
 		       checker.isLosingState<WHITE>(500, hStateNoEscape, path, lastMove));
@@ -110,7 +111,7 @@ void dualCheckMateSearcherTest::testCheck()
 
   size_t rootTreeSize = 0;
   {
-    DualCheckMateSearcher<HashEffectState> checker;
+    DualCheckMateSearcher<HashEffectState> checker(limit, !isShortTest);
     Move checkMateMove = MOVE_INVALID;
     const PathEncoding path(WHITE);
     // 3 手詰なのですぐに詰めてほしいところ
@@ -132,7 +133,7 @@ void dualCheckMateSearcherTest::testCheck()
   {
     // 一手進めばすぐ詰む
     hState.doMove(newDrop(newPosition(8,8),GOLD,WHITE));
-    DualCheckMateSearcher<HashEffectState> checker;
+    DualCheckMateSearcher<HashEffectState> checker(limit, !isShortTest);
     const PathEncoding path(BLACK);
     const bool lose = checker.isLosingState<BLACK>(10, hState, path);
     CPPUNIT_ASSERT(lose);
@@ -176,7 +177,7 @@ void dualCheckMateSearcherTest::testInfty(){
 "-\n").getInitialState();
   HashEffectState hState(state);
   const PathEncoding path(WHITE);
-  DualCheckMateSearcher<HashEffectState> checker;
+  DualCheckMateSearcher<HashEffectState> checker(limit, !isShortTest);
   Move checkMateMove = MOVE_INVALID;
   const bool win = checker.isWinningState<WHITE>(400, hState, path, checkMateMove);
   CPPUNIT_ASSERT(win);
@@ -207,7 +208,7 @@ void dualCheckMateSearcherTest::testInfty2(){
   
   HashEffectState hState((NumEffectState(state)));
   const PathEncoding path(BLACK);
-  DualCheckMateSearcher<HashEffectState> checker;
+  DualCheckMateSearcher<HashEffectState> checker(limit, !isShortTest);
   const bool lose = checker.isLosingState<BLACK>(100, hState, path);
   CPPUNIT_ASSERT(! lose);
 }
