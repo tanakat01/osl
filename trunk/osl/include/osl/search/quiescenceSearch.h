@@ -3,9 +3,10 @@
 #ifndef _QUIESCENCESEARCH_H
 #define _QUIESCENCESEARCH_H
 
-#include "osl/pieceEval.h"
 #include "osl/search/searchEvalBase.h"
 #include "osl/search/searchWindow.h"
+#include "osl/search/quiescenceRecord.h"
+#include "osl/pieceEval.h"
 namespace osl
 {
   class MoveVector;
@@ -21,7 +22,7 @@ namespace osl
      * TODO:
      * - 将来は，成る手，逃げる手，有効王手も候補?
      *
-     * @param State 現在は NumEffectState が標準
+     * @param State 現在は HashEffectState が標準
      */
     template <class State, class EvalT>
     class QuiescenceSearch : protected SearchEvalBase<EvalT>
@@ -30,7 +31,7 @@ namespace osl
       State& state;
       SimpleHashTable& table;
     public:
-      static const int maxDepth = 9;
+      static const int maxDepth = 8;
       typedef typename base_t::eval_t eval_t;
       using base_t::isWinValue;
     
@@ -42,7 +43,7 @@ namespace osl
       {
 	assert(getOwner(state.getPieceOnBoard(lastTo)) == alt(P));
 	return search<P>(base_t::winValue(alt(P)), base_t::winValue(P), 
-			 maxDepth, ev, lastTo);
+			 ev, lastTo);
       }
       int search(Player P, eval_t ev, Position lastTo)
       {
@@ -59,31 +60,56 @@ namespace osl
 	  (base_t::winValue(P), 
 	   window.beta()+base_t::delta(P)
 	   +eval_t::getCaptureVal(newPtypeO(alt(P),PAWN)));
-	return search<P>(base_t::winValue(alt(P)), beta, maxDepth, ev, lastTo);
+	return search<P>(base_t::winValue(alt(P)), beta, ev, lastTo);
       }
       template <Player P>
       int search(const AlphaBetaWindow& window, eval_t ev, Position lastTo)
       {
-	return search<P>(window.alpha(), window.beta(), maxDepth, ev, lastTo);
+	return search<P>(window.alpha(), window.beta(), ev, lastTo);
+      }
+      template <Player P>
+      int search(int alpha, int beta, eval_t ev, Position lastTo)
+      {
+	return search<P>(alpha, beta, maxDepth, ev, lastTo);
       }
       template <Player P>
       int search(int alpha, int beta, int depth, eval_t ev, Position lastTo);
-      template <Player P>
-      int search(const HashKey& key,
-		 int alpha, int beta, int depth, eval_t ev, Position lastTo);
-
+    private:
+      template <Player P, bool hasRecord> inline
+      int searchMain(QuiescenceRecord *record, bool isKingInCheck, int curVal,
+		     int alpha, int beta, int depth, eval_t ev, Position lastTo);
+      template <bool hasRecord, class TYPE> inline
+      bool isRecorded(QuiescenceRecord *record, TYPE type)
+      {
+	return hasRecord && record->flags.isGenerated(type);
+      }
+      template <bool hasRecord, class TYPE> inline
+      void recordGeneration(QuiescenceRecord *record, TYPE type, 
+			    const MoveVector& moves);
       /**
+       * PTYPE を取る手を生成して examineMoves を呼ぶ
        * @return cut できるか
        */
-      template <Player P, bool allowCut>
-      bool examineMoves(int& curVal, const MoveVector& moves, int& alpha, 
-			int beta, int depth, eval_t ev);
-
+      template <Player P, Ptype PTYPE, bool hasRecord>
+      bool examineCapture(QuiescenceRecord *record,
+			  int& curVal, MoveVector& working, int& alpha, 
+			  int beta, int depth, eval_t ev, Piece lastPiece);
+    public:
+      /**
+       * @return cut できるか
+       * @param exceptFor TakeBack で試した手を後から重複して試さないために使う.
+       *   template parameter の checkExceptFor がtrue の時だけ見る
+       */
+      template <Player P, bool allowCut, bool hasRecord, bool checkExceptFor>
+      bool examineMoves(QuiescenceRecord *record, int& curVal, 
+			const Move *first, const Move *last, 
+			int& alpha, int beta, int depth, eval_t ev,
+			Position exceptFor=OFFBOARD);
       /**
        * P が敵の PTYPE を取る手を生成する．
        * @param exceptFor これを取る手は除く
        */
-      template <Player P, Ptype PTYPE>
+      template <Player P, Ptype PTYPE, bool checkExceptFor>
       void generateCaptureMoves(MoveVector& moves, Piece exceptFor) const;
       /**
        * P が敵の target を取る手を生成する．

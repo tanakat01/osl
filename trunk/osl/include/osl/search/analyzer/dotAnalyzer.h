@@ -45,11 +45,23 @@ namespace osl
 	 */
 	void analyze(const HashKey& root, int limit,
 		     const Move *first, const Move *last) const;
+	/**
+	 * ÄÌ¾ïÃµº÷¤Î¥Î¡¼¥É¤òË¬Ìä
+	 */
 	void visit(const HashKey&, int limit,
 		   const SimpleHashRecord *from, 
 		   const MoveLogProb& move) const;
+	/**
+	 * ÀÅ»ßÃµº÷¤Î¥Î¡¼¥É¤òË¬Ìä
+	 */
+	void visitQuiescence(const HashKey&, int moveId,
+			     const SimpleHashRecord *from, 
+			     Move move) const;
 	void showNode(bool blackTurn, const SimpleHashRecord *record, 
 		      int limit, const char *color=0) const;
+	void showNodeQuiescence(bool blackTurn, 
+				const SimpleHashRecord *record, 
+				int limit, const char *color=0) const;
 	void showArc(const SimpleHashRecord *from,
 		     const SimpleHashRecord *to,
 		     const MoveLogProb& move, const char *color=0) const;

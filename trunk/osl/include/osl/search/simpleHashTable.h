@@ -14,6 +14,7 @@ namespace osl
   namespace search
   {
     struct SimpleHashRecord;
+    struct QuiescenceRecord;
     /**
      * 基本的な hash table
      * とりあえず g++ (SGI STL) の hash_map を使って実装
@@ -41,10 +42,11 @@ namespace osl
       /**
        * @param capacity 表に保持する最大局面
        * @param minimumRecordLimit recordUpperBound, recordLowerBound において
-       *    limit がこれ未満のものは登録要求を無視する
+       *    limit がこれ未満のものは登録要求を無視する.
+       *    取り合いも記録する場合は0 にする
        */
       explicit SimpleHashTable(unsigned int capacity=100000, 
-			       int minimumRecordLimit=1,
+			       int minimumRecordLimit=0,
 			       bool verboseDestructor=false);
       ~SimpleHashTable();
       void clear();
@@ -61,6 +63,10 @@ namespace osl
        *   (間違っても delete しないこと)
        */
       SimpleHashRecord *allocate(const HashKey& key, int limit);
+      /**
+       * 取り合い用のエントリを返す
+       */
+      QuiescenceRecord *allocate(const HashKey& key);
       /**
        * 表を探す．新たに登録する事はない
        * @return 存在しなければ0

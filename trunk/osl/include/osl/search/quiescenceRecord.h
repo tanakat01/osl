@@ -13,16 +13,37 @@ namespace osl
     struct QuiescenceFlags
     {
       unsigned int data;
+      enum Flags { 
+	ESCAPE = KING, PROMOTE = PTYPE_EMPTY, 
+      };      
       QuiescenceFlags() : data(0)
       {
       }
+    private:
+      bool isGenerated(int type) const
+      {
+	return data & (1u << type);
+      }
+      void recordGeneration(int type)
+      {
+	data |= (1u << type);
+      }
+    public:
       bool isGenerated(Ptype ptype) const
       {
-	return data & (1u << ptype);
+	return isGenerated(static_cast<int>(ptype));
       }
       void recordGeneration(Ptype ptype)
       {
-	data |= (1u << ptype);
+	recordGeneration(static_cast<int>(ptype));
+      }
+      bool isGenerated(Flags f) const
+      {
+	return isGenerated(static_cast<int>(f));
+      }
+      void recordGeneration(Flags f)
+      {
+	recordGeneration(static_cast<int>(f));
       }
       void clear() 
       {
@@ -35,20 +56,40 @@ namespace osl
      */
     struct QuiescenceRecord
     {
-      vector<Move> captures;
-      QuiescenceFlags flags;
       int upperDepth, lowerDepth;
       int upperBound, lowerBound;
-      QuiescenceRecord () : upperDepth(-1), lowerDepth(-1)
+      vector<Move> moves;
+      QuiescenceFlags flags;
+      /**
+       * 使えない深さ
+       * CAVEAT: -1 だと王手延長で depth が-1になった時にはまる
+       */
+      enum { InitialDepth = -128, };
+      QuiescenceRecord () : upperDepth(InitialDepth), lowerDepth(InitialDepth)
       {
-	captures.reserve(8);
       }
       void clear()
       {
-	captures.clear();
+	moves.clear();
 	flags.clear();
-	upperDepth = -1;
-	lowerDepth = -1;
+	upperDepth = InitialDepth;
+	lowerDepth = InitialDepth;
+      }
+      void setLowerBound(int depth, int bound)
+      {
+	if (depth >= lowerDepth)
+	{
+	  lowerDepth = depth;
+	  lowerBound = bound;
+	}
+      }
+      void setUpperBound(int depth, int bound)
+      {
+	if (depth >= upperDepth)
+	{
+	  upperDepth = depth;
+	  upperBound = bound;
+	}
       }
     };
     

@@ -42,20 +42,60 @@ visit(const HashKey& key, int limit,
   }
   if (from) 
     showArc(from, record, move);
-  showNode(key.isPlayerOfTurn(BLACK), record, limit);
 
   const MoveLogProbSet& moves = record->moves;
   const MoveLogProb& bestMove = record->bestMove;
-  for (MoveLogProbSet::const_iterator p=moves.begin();
-       p!=moves.end(); ++p)
+  if (! moves.empty())
   {
+    showNode(key.isPlayerOfTurn(BLACK), record, limit);
+    for (MoveLogProbSet::const_iterator p=moves.begin();
+	 p!=moves.end(); ++p)
+    {
+      assert(key.isPlayerOfTurn(BLACK)
+	     == (getPlayer(p->getMove()) == BLACK));
+      const HashKey newKey = key.newHashWithMove(p->getMove());
+      if (p->getMove() == bestMove.getMove())
+	visit(newKey, limit, record, bestMove);
+      else
+	visit(newKey, limit, record, *p);
+    }
+  }
+  else
+  {
+    showNodeQuiescence(key.isPlayerOfTurn(BLACK), record, limit);
+    const QuiescenceRecord& qrecord = record->qrecord;
+    for (size_t i=0; i<qrecord.moves.size(); ++i)
+    {
+      const Move move = qrecord.moves[i];
+      assert(key.isPlayerOfTurn(BLACK)
+	     == (getPlayer(move) == BLACK));
+      const HashKey newKey = key.newHashWithMove(move);
+      visitQuiescence(newKey, limit, record, move);
+    }
+  }
+}
+
+void osl::search::analyzer::DotAnalyzer::
+visitQuiescence(const HashKey& key, int id,
+		const SimpleHashRecord *from, const Move move) const
+{
+  const SimpleHashRecord *record = table.find(key);
+  if (! record) 
+    return;
+  
+  assert(move);
+  if (from) 
+    showArc(from, record, MoveLogProb(move,id));
+  showNodeQuiescence(key.isPlayerOfTurn(BLACK), record, 0);
+
+  const QuiescenceRecord& qrecord = record->qrecord;
+  for (size_t i=0; i<qrecord.moves.size(); ++i)
+  {
+    const Move move = qrecord.moves[i];
     assert(key.isPlayerOfTurn(BLACK)
-	   == (getPlayer(p->getMove()) == BLACK));
-    const HashKey newKey = key.newHashWithMove(p->getMove());
-    if (p->getMove() == bestMove.getMove())
-      visit(newKey, limit, record, bestMove);
-    else
-      visit(newKey, limit, record, *p);
+	   == (getPlayer(move) == BLACK));
+    const HashKey newKey = key.newHashWithMove(move);
+    visitQuiescence(newKey, i, record, move);
   }
 }
 
@@ -148,6 +188,60 @@ showNode(bool blackTurn, const SimpleHashRecord *record,
 #else
   os << "N" << record << " [label=\"l=" << limit << "\\n" << range.str() 
      << "\\n" << bestMove.str()
+     << "\",color=" << color << ",shape=box]\n";
+#endif
+}
+
+// TODO: 選手権後に showNode と共通部分をまとめる
+void osl::search::analyzer::DotAnalyzer::
+showNodeQuiescence(bool blackTurn, const SimpleHashRecord *record,
+		   int limit, const char *color) const
+{
+  if (written->find(record) != written->end())
+    return;
+  written->insert(record);
+  assert(record);
+  const QuiescenceRecord *qrecord = &record->qrecord;
+  std::stringstream range;
+  int lowerLimit = qrecord->lowerDepth;
+  int lowerBound = qrecord->lowerBound;
+  int upperLimit = qrecord->upperDepth;
+  int upperBound = qrecord->upperBound;
+  if (! blackTurn)
+  {
+    std::swap(lowerLimit, upperLimit);
+    std::swap(lowerBound, upperBound);
+  }
+  int bound = 0;
+  if (lowerLimit >= 0) 
+  {
+    ++bound;
+#ifndef BOOST_FORMAT_BUG
+    range << (boost::format("%d(%d)") % lowerBound % lowerLimit);
+#else
+    range << lowerBound << "(" << lowerLimit << ")";
+#endif
+  }
+  range << '<'; 
+  if (upperLimit >= 0) 
+  {
+    ++bound;
+#ifndef BOOST_FORMAT_BUG
+    range << (boost::format("%d(%d)") % upperBound % upperLimit);
+#else
+    range << upperBound << "(" << upperLimit << ")";
+#endif
+  }
+  if (! color) 
+  {
+    color = (bound == 2) ? "magenta" : "cyan";
+  }
+#ifndef BOOST_FORMAT_BUG
+  os << (boost::format("N%x [label=\"l=%d\\n%s\",color=%s,shape=box]\n")
+	 % record % limit % range.str() 
+	 % color);
+#else
+  os << "N" << record << " [label=\"l=" << limit << "\\n" << range.str() 
      << "\",color=" << color << ",shape=box]\n";
 #endif
 }

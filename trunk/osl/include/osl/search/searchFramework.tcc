@@ -376,7 +376,7 @@ move_generation_failure:
   maxVal = state.template computeValWithTakeBack<Opponent>
     (getTo(history.lastMove())); 
 #else
-  typedef QuiescenceSearch<effect_state_t,eval_t> qsearcher_t;
+  typedef QuiescenceSearch<typename State::hash_state_t,eval_t> qsearcher_t;
   qsearcher_t qs(state, *base_t::table);
   maxVal = qs.template search<P>(policy.window(), 
 				 state.getEval(), getTo(history.lastMove()));

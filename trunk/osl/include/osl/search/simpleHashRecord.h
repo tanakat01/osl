@@ -3,6 +3,7 @@
 #ifndef _SIMPLEHASHRECORD_H
 #define _SIMPLEHASHRECORD_H
 
+#include "osl/search/quiescenceRecord.h"
 #include "osl/moveLogProb.h"
 #include "osl/moveLogProbSet.h"
 #include "osl/evalTraits.h"
@@ -33,6 +34,8 @@ namespace osl
       category::CategoryFlags usedCategories;
       /** moves を更新したときのlimit */
       int limitOfMoves;
+      /** 取り合いで使うデータ */
+      QuiescenceRecord qrecord;
 
       SimpleHashRecord() 
 	: upperLimit(-1), lowerLimit(-1), checkMateNodes(0), limitOfMoves(-1)

@@ -56,10 +56,14 @@ newHashWithMove(Move move) const
 }
   
 static long myRandom(){
+#if 1
   long ret=0u;
   for(int i=0;i<32;i++)
     ret^=(long)(osl::mtRandom()<<i);
   return ret;
+#else
+  return osl::mtRandom();
+#endif
 }
 
 

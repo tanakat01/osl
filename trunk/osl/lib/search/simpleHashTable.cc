@@ -12,6 +12,8 @@ namespace osl
 {
   namespace search
   {
+    BOOST_STATIC_ASSERT(sizeof(SimpleHashRecord) < 128);
+    
     typedef hash_map<HashKey,SimpleHashRecord,hash<HashKey>,HashKeyEqual> hash_map_t;
 
     class SimpleHashTable::Table : public hash_map_t
@@ -24,7 +26,7 @@ namespace osl
       bool verboseDestructor;
     
       Table(unsigned int c) : hash_map_t(c),
-			      minimumRecordLimit(1), capacity(c), 
+			      minimumRecordLimit(0), capacity(c), 
 			      numCacheHit(0), numRecordAfterFull(0),
 			      verboseDestructor(true)
       {
@@ -41,7 +43,7 @@ namespace osl
       void setVerbose(bool v) { verboseDestructor = v; }
       void setMinimumRecordLimit(int m)
       {
-	minimumRecordLimit = std::max(m, 1);
+	minimumRecordLimit = m;
       }
       int getMinimumRecordLimit() const { return minimumRecordLimit; }
     
@@ -59,11 +61,11 @@ namespace osl
       {
 	if (limit < getMinimumRecordLimit())
 	  return find(key);
-	if (size() < capacity)
+	const size_t currentSize = size();
+	if (currentSize < capacity)
 	{
 	  SimpleHashRecord *record = &operator[](key);
-	  if ((record->lowerLimit >= limit)
-	      || (record->upperLimit >= limit))
+	  if (currentSize == size())
 	    ++numCacheHit;
 	  return record;
 	}
@@ -74,55 +76,82 @@ namespace osl
 	return result;
       }
     };
-  
-    SimpleHashTable::SimpleHashTable(unsigned int capacity, int minimumRecordLimit, bool verboseDestructor) 
-      : table(new Table(capacity))
-    {
-      table->setMinimumRecordLimit(minimumRecordLimit);
-      table->setVerbose(verboseDestructor);
-    }
-  
-    SimpleHashTable::~SimpleHashTable() {
-    }
-    void SimpleHashTable::clear()
-    {
-      table->clear();
-    }
-    void SimpleHashTable::setMinimumRecordLimit(int newLimit)
-    {
-      table->setMinimumRecordLimit(newLimit);
-    }
-
-    SimpleHashRecord * 
-    SimpleHashTable::allocate(const HashKey& key, int limit)
-    {
-      return table->allocate(key, limit);
-    }
-    SimpleHashRecord * 
-    SimpleHashTable::find(const HashKey& key)
-    {
-      return table->find(key);
-    }
-    const SimpleHashRecord * 
-    SimpleHashTable::find(const HashKey& key) const
-    {
-      return table->find(key);
-    }
-    unsigned int SimpleHashTable::size() const
-    {
-      return table->size();
-    }
-    unsigned int SimpleHashTable::capacity() const
-    {
-      return table->capacity;
-    }
-    bool SimpleHashTable::isVerbose() const
-    {
-      return table->verboseDestructor;
-    }
-
   } // namespace search
 } // namespace osl
+  
+osl::search::SimpleHashTable::
+SimpleHashTable(unsigned int capacity, int minimumRecordLimit, bool verboseDestructor) 
+  : table(new Table(capacity))
+{
+  table->setMinimumRecordLimit(minimumRecordLimit);
+  table->setVerbose(verboseDestructor);
+}
+  
+osl::search::SimpleHashTable::
+~SimpleHashTable() {
+}
+
+void osl::search::SimpleHashTable::
+clear()
+{
+  table->clear();
+}
+void osl::search::SimpleHashTable::
+setMinimumRecordLimit(int newLimit)
+{
+  table->setMinimumRecordLimit(newLimit);
+}
+
+osl::search::SimpleHashRecord * 
+osl::search::SimpleHashTable::
+allocate(const HashKey& key, int limit)
+{
+  return table->allocate(key, limit);
+}
+
+osl::search::QuiescenceRecord *
+osl::search::SimpleHashTable::
+allocate(const HashKey& key)
+{
+  SimpleHashRecord *record = allocate(key, 0);
+  if (record)
+    return &record->qrecord;
+  else
+    return 0;
+}
+
+osl::search::SimpleHashRecord * 
+osl::search::SimpleHashTable::
+find(const HashKey& key)
+{
+  return table->find(key);
+}
+
+const osl::search::SimpleHashRecord * 
+osl::search::SimpleHashTable::
+find(const HashKey& key) const
+{
+  return table->find(key);
+}
+
+unsigned int osl::search::SimpleHashTable::
+size() const
+{
+  return table->size();
+}
+
+unsigned int osl::search::SimpleHashTable::
+capacity() const
+{
+  return table->capacity;
+}
+
+bool osl::search::SimpleHashTable::
+isVerbose() const
+{
+  return table->verboseDestructor;
+}
+
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
