@@ -455,7 +455,7 @@ void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dumpDepth) cons
 {
   if (dumpDepth <= 0)
     return;
-  os << "* CheckHashRecord::dump(" << dumpDepth << ") "
+  os << "+ CheckHashRecord::dump(" << dumpDepth << ") "
      << this << " distance " << distance << " ";
   os << proofDisProof << " " << filter;
   if (isFinal(proofDisProof))

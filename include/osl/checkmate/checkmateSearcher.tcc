@@ -168,7 +168,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
        CheckHashRecord *parent, CheckHashRecord *record)
 {
 #ifndef NDEBUG
-  CheckMateRecorder::Tracer tracer("attack ", record, state->getHash(),
+  CheckMateRecorder::Tracer tracer("attack ", record, state->getHash(), path,
 				   proofLimit, disProofLimit);
 #endif
   nodeCount++;
@@ -424,7 +424,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 	CheckHashRecord *parent, CheckHashRecord *record)
 {
 #ifndef NDEBUG
-  CheckMateRecorder::Tracer tracer("defense", record, state->getHash(),
+  CheckMateRecorder::Tracer tracer("defense", record, state->getHash(), path,
 				   proofLimit, disProofLimit);
 #endif
   nodeCount++;
