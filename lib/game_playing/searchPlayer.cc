@@ -14,7 +14,7 @@ SearchPlayer::SearchPlayer()
     table_record_limit(-5), initial_limit(600), deepening_step(200),
     total_checkmate_limit(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT),
     verbose(false),
-    recorder_ptr(new SearchRecorder("/tmp/viewer.log"))
+    recorder_ptr(new SearchRecorder("/dev/null"))
 {
 }
 
