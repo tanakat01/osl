@@ -68,8 +68,11 @@ CC = $(CXX)
 # %.o から % を勝手に作ってくれるので
 # 特別なもの以外は書く必要がない
 
-all: $(PROGRAMS)
+all: $(PROGRAMS) convert
 $(PROGRAMS): $(OSL_LIB_DIR)/libosl.a 
+
+convert: convert.o openingBookConverter.o
+openingBookConverter.o: openingBookConverter.cc openingBookConverter.h
 
 clean: 
 	rm -f core *.o $(PROGNAME) nohup.out *~
