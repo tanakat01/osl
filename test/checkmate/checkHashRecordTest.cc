@@ -45,6 +45,7 @@ void checkHashRecordTest::testTwins()
 
 void checkHashRecordTest::testSize()
 {
+  std::cerr << sizeof(CheckHashRecord) <<"\n";
   CPPUNIT_ASSERT(sizeof(CheckHashRecord) <= 128u);
 }
 
