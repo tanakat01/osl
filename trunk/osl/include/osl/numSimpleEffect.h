@@ -449,12 +449,23 @@ namespace osl
 #if OSL_WORDSIZE == 64
       mask_t mask=pieceMask.getMask(0);
       if (mask==(mask_t)0) return false;
+#if 1
+      /**
+       * mask|=0x8000000000000000ll;
+       * if((mask&(mask-1))!=0x8000000000000000ll) なら1つのif文で済む
+       */
+      if((mask&(mask-1))!=0) return true;
+      int num=bsf(mask);
+      attackerPiece=getPieceOf(num);
+      return true;
+#else
       int num=bsf(mask);
       if (mask== PieceMask::numToMask(num))
       {
 	attackerPiece=getPieceOf(num);
       }
       return true;
+#endif
 #elif OSL_WORDSIZE == 32
       mask_t mask0=pieceMask.getMask(0);
       mask_t mask1=pieceMask.getMask(1);
