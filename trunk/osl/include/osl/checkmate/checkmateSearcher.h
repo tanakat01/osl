@@ -38,8 +38,6 @@ namespace osl
       size_t totalNodeCount;
       const size_t totalNodeLimit;
       size_t searchNodeLimit;
-      /** ループ対策をするモード */
-      bool antiLoopHack;
       bool verboseDestructor;
       void clearNodeCount(){ totalNodeCount+=nodeCount; nodeCount=0; }
     public:

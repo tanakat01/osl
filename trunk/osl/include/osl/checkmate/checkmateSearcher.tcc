@@ -36,14 +36,6 @@
 #define PAWN_CHECKMATE_SENSITIVE
 
 /**
- * 定義すると合流対策で，合流の親で \sum の代わりに \max を取る
- * (長井論文参照)
- * 但し現在(6/17)の実装は，論文通りの実装ではなく，
- * また対処しようとしている問題が異なる
- */
-// #define ENABLE_CONFLUENCE_HACK
-
-/**
  * サイクル対策 (Kishimoto2003)
  */
 #define CHECK_DELAY_UPWARDS
@@ -126,7 +118,7 @@ template<osl::Player P,typename State>
 osl::checkmate::CheckmateSearcher<P,State>::
 CheckmateSearcher(CheckHashTable& t, size_t limit, bool verbose)
   : table(t), nodeCount(0), totalNodeCount(0), totalNodeLimit(limit),
-    searchNodeLimit(0), antiLoopHack(false), verboseDestructor(verbose),
+    searchNodeLimit(0), verboseDestructor(verbose),
     distance(0)
 {
   assert(t.getAttacker() == P);
@@ -195,14 +187,6 @@ selectBestAttackMove(CheckHashRecord *record,
 	  continue;
 	}
       }
-#ifdef ENABLE_CONFLUENCE_HACK
-      if (antiLoopHack 
-	  /* && (p->record->parent != record) */
-	  && (getDisProof(record->proofDisProof) <= childDisProof))
-      {
-	record->useMaxInsteadOfSum = true;
-      }
-#endif
     }
     else
     {
@@ -517,14 +501,6 @@ selectBestDefenseMove(CheckHashRecord *record,
       const ProofDisProof& childProofDisProof = p->record->proofDisProof;
       childProof=getProof(childProofDisProof);
       childDisProof=getDisProof(childProofDisProof);
-#ifdef ENABLE_CONFLUENCE_HACK
-      if (antiLoopHack 
-	  /* && (p->record->parent != record) */
-	  && (getProof(record->proofDisProof) <= childProof))
-      {
-	record->useMaxInsteadOfSum = true;
-      }
-#endif
     }
     else
     {
@@ -865,7 +841,6 @@ hasCheckmateMove(State& s, size_t searchNodeLimit, Move& bestMove)
     if (record->moves.empty())
       record = 0;
   }
-  antiLoopHack = false;
   size_t continuousNoExpandLoop = 0;
   CheckMateRecorder::rootLog("hasCheckmateMove start", table.size(),
 			     continuousNoExpandLoop);
@@ -905,7 +880,11 @@ hasCheckmateMove(State& s, size_t searchNodeLimit, Move& bestMove)
     if (nodeSizeAtRoot == table.size())
     {
       if (++continuousNoExpandLoop > toleranceForExpandFailure)
-	antiLoopHack = true;
+      {
+	CheckMateRecorder::rootLog("leave by no expansion", table.size(),
+				   continuousNoExpandLoop);
+	return record->proofDisProof;
+      }
     }
     else
     {
@@ -945,7 +924,6 @@ hasEscapeMove(State& s, size_t searchNodeLimit, Move lastMove)
     proofNumber = getProof(record->proofDisProof);
     disProofNumber = getDisProof(record->proofDisProof);
   }
-  antiLoopHack = false;
   size_t continuousNoExpandLoop = 0;
   CheckMateRecorder::rootLog("hasEscapeMove start", table.size(),
 			     continuousNoExpandLoop);
@@ -977,7 +955,11 @@ hasEscapeMove(State& s, size_t searchNodeLimit, Move lastMove)
     if (nodeSizeAtRoot == table.size())
     {
       if (++continuousNoExpandLoop > toleranceForExpandFailure)
-	antiLoopHack = true;
+      {
+	CheckMateRecorder::rootLog("leave by no expansion", table.size(),
+				   continuousNoExpandLoop);
+	return record->proofDisProof;
+      }
     }
     else
     {	

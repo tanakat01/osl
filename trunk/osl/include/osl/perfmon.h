@@ -1,7 +1,5 @@
 #ifndef _PERFMON_H
 #define _PERFMON_H
-#include <iostream>
-#include <iomanip>
 #if defined(i386) || defined(__x86_64)
 #define HAVE_TSC 1
 #endif
@@ -9,57 +7,47 @@
 #include <sys/time.h>
 #include <sys/resource.h>
 #endif
-namespace osl{
+namespace osl
+{
+  struct PerfMon
+  {
 #ifdef HAVE_TSC
-  static unsigned long long beg, end;
+    static unsigned long long beg, end;
 #else
-  static rusage beg,end;
+    static rusage beg,end;
 #endif
-
-  static inline void clock_start() {
-#ifdef HAVE_TSC
-    unsigned int ax,dx;
-    asm volatile("rdtsc\nmovl %%eax,%0\nmovl %%edx,%1":"=g"(ax),"=g"(dx)::"eax","edx");
-    beg= (static_cast<unsigned long long>(dx)<<32)+static_cast<unsigned long long>(ax);
-#else
-    int ret=getrusage(RUSAGE_SELF,&beg);
-    assert(ret==0);
-#endif
-  }
-  static inline unsigned long long clock_stop(){
+  };
+  
+  inline void clock_start() {
 #ifdef HAVE_TSC
     unsigned int ax,dx;
     asm volatile("rdtsc\nmovl %%eax,%0\nmovl %%edx,%1":"=g"(ax),"=g"(dx)::"eax","edx");
-    end= (static_cast<unsigned long long>(dx)<<32)+static_cast<unsigned long long>(ax);
-    return (end-beg);
+    PerfMon::beg =
+      (static_cast<unsigned long long>(dx)<<32)
+      + static_cast<unsigned long long>(ax);
 #else
-    int ret=getrusage(RUSAGE_SELF,&end);
+    int ret=getrusage(RUSAGE_SELF, &PerfMon::beg);
     assert(ret==0);
-    return (end.ru_utime.tv_sec-beg.ru_utime.tv_sec)*1000000+
-      (end.ru_utime.tv_usec-beg.ru_utime.tv_usec);
 #endif
   }
-
-  static inline void clock_message(unsigned long long cycles,
-				   const char *message,int loop){
+  inline unsigned long long clock_stop(){
 #ifdef HAVE_TSC
-    std::cerr << std::dec << message << " : take " << cycles << 
-      " clocks, loop= " << loop 
-	      << " clocks/loop= " <<  (cycles/loop) << "." 
-	      << std::setfill('0') << std::setw(2) 
-	      << (cycles*100/loop)-(cycles/loop)*100 
-	      << std::endl;
+    unsigned int ax,dx;
+    asm volatile("rdtsc\nmovl %%eax,%0\nmovl %%edx,%1":"=g"(ax),"=g"(dx)::"eax","edx");
+    PerfMon::end = (static_cast<unsigned long long>(dx)<<32)
+      + static_cast<unsigned long long>(ax);
+    return (PerfMon::end - PerfMon::beg);
 #else
-    std::cerr << std::dec << message << " : take " << cycles << 
-      " microSecs, loop= " << loop 
-	      << " microSecs/loop= " <<  (cycles/loop) << "." 
-	      << std::setfill('0') << std::setw(2) 
-	      << (cycles*100/loop)-(cycles/loop)*100 
-	      << std::endl;
+    int ret=getrusage(RUSAGE_SELF,&PerfMon::end);
+    assert(ret==0);
+    return (PerfMon::end.ru_utime.tv_sec - PerfMon::beg.ru_utime.tv_sec)*1000000
+      +(PerfMon::end.ru_utime.tv_usec - PerfMon::beg.ru_utime.tv_usec);
 #endif
   }
 
-  static inline void clock_stop(const char *message,int loop){
+  void clock_message(unsigned long long cycles,
+		     const char *message,int loop);
+  inline void clock_stop(const char *message,int loop){
     const unsigned long long cycles=clock_stop();
     clock_message(cycles, message, loop);
   }

@@ -41,7 +41,7 @@ CXXFLAGS = -DOSL_HOME=\"`pwd`/..\" $(CXXOPTFLAGS) $(OTHERFLAGS) $(PROF) $(INCLUD
 
 all : phony-mkdir libosl.a
 
-OBJS = 	\
+OBJS = 	perfmon.o \
 	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
 	addEffectTable.o doUndoMoveLock.o \
 	ptype.o position.o player.o board.o bitXmask.o piece.o \
