@@ -555,8 +555,6 @@ void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dump_depth) con
 	 << parent->bestMove->flags;
     if (parent->final_by_dominance)
       os << " f " << final_by_dominance;
-    if (parent->proofSimulation)
-      os << " ps " << parent->proofSimulation;
     if (parent->disproofSimulation)
       os << " ds " << parent->disproofSimulation;
     os << "\n";

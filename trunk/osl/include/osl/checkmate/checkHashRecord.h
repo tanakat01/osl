@@ -69,7 +69,7 @@ namespace osl
       /** 同じ盤面(持駒が違う)のリスト */
       SameBoardList *sameBoards;
       /** sameBoards のどれかが解けたので，simulation を試す価値がある */
-      CheckHashRecord *proofSimulation, *disproofSimulation;
+      CheckHashRecord *disproofSimulation;
       /** LoopDetection 関係(シミュレーション候補) */
       TwinList twins;
     private:
@@ -101,7 +101,7 @@ namespace osl
       CheckHashRecord() 
 	: proofDisproof(initialProofDisproof()), bestResultInSolved(BottomPdp),
 	  bestMove(0), parent(0), final_by_dominance(0), sameBoards(0),
-	  proofSimulation(0), disproofSimulation(0),
+	  disproofSimulation(0),
 	  distance(0), isConfluence(false),
 	  useMaxInsteadOfSum(false), isVisited(false), valid_proof_pieces(false)
       {
@@ -109,7 +109,7 @@ namespace osl
       CheckHashRecord(PieceStand black, PieceStand white)
 	: proofDisproof(initialProofDisproof()), bestResultInSolved(BottomPdp),
 	  bestMove(0), parent(0), final_by_dominance(0), sameBoards(0),
-	  proofSimulation(0), disproofSimulation(0),
+	  disproofSimulation(0),
 	  black_stand(black), white_stand(white),
 	  distance(0), isConfluence(false),
 	  useMaxInsteadOfSum(false), isVisited(false), valid_proof_pieces(false)

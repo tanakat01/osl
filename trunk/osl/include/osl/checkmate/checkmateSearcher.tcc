@@ -209,27 +209,6 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
     if (setUpAttackNode<P>(record))
       return;
   }
-#ifdef PROOF_SIMULATION
-  if (record->proofSimulation)
-  {
-#ifdef CHECKMATE_DEBUG
-    static stat::Ratio ratio("proofByPropagatedSimulation (attack)");
-#endif
-    ProofOracleAttack<P> oracle(record->proofSimulation);
-    assert(oracle.isValid());
-    typedef OracleProver<State,Table> prover_t;
-    prover_t prover(table);
-    Move checkMove;
-    prover.template proofWin<P>(*state, path, oracle, checkMove);
-#ifdef CHECKMATE_DEBUG
-    ratio.add(isFinal(record->proofDisproof)
-	      || record->findLoop(path, table.getTwinTable()));
-#endif      
-    if (isFinal(record->proofDisproof) || record->findLoop(path, table.getTwinTable()))
-      return;
-    record->proofSimulation = 0;
-  }
-#endif
 #ifdef DISPROOF_SIMULATION
   if (record->disproofSimulation)
   {
@@ -528,26 +507,6 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
     if (setUpDefenseNode<P>(record))
       return;
   }
-#ifdef PROOF_SIMULATION
-  if (record->proofSimulation)
-  {
-#  ifdef CHECKMATE_DEBUG
-    static stat::Ratio ratio("proofByPropagatedSimulation (defense)");
-#  endif
-    ProofOracleDefense<P> oracle(record->proofSimulation);
-    assert(oracle.isValid());
-    typedef OracleProver<State,Table> prover_t;
-    prover_t prover(table);
-    prover.template proofLose<P>
-      (*state, path, oracle, record->parent->bestMove->move);
-#  ifdef CHECKMATE_DEBUG
-    ratio.add(isFinal(record->proofDisproof)|| record->findLoop(path, table.getTwinTable()));
-#  endif      
-    if (isFinal(record->proofDisproof) || record->findLoop(path, table.getTwinTable()))
-      return;
-    record->proofSimulation = 0;
-  }
-#endif
 #ifdef DISPROOF_SIMULATION
   if (record->disproofSimulation)
   {
