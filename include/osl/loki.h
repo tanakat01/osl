@@ -6,4 +6,7 @@ struct Int2Type{
   enum { value=v };
 }; 
 
+template<typename T>
+struct Type2Type{
+}; 
 #endif

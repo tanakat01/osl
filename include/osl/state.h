@@ -74,6 +74,9 @@ namespace osl{
     explicit SimpleState(Handicap h);
     template<typename OtherXmask,typename OtherTrail>
       explicit SimpleState<Xmask,Trail>(const SimpleState<OtherXmask,OtherTrail>& otherstate);
+    // public継承させるには，virtual destructorを定義する．
+    virtual ~SimpleState();
+
     // 盤面が空の状態に初期化
     void init();
     // ハンディに応じた初期状態に初期化
@@ -97,11 +100,11 @@ namespace osl{
     const PieceMask& getOnBoardMask(int index) const {return onBoardMask[index];}
     const PieceMask& getOffBoardMask(int index) const {return offBoardMask[index];}
     const PieceMask& getUsedMask() const {return usedMask;}
-    bool isOnBoard(int num) const{
+    bool isOnBoardNum(int num) const{
       return getOnBoardMask(0).isSet(num) ||
 	getOnBoardMask(1).isSet(num);
     }
-    bool isOffBoard(int num) const{
+    bool isOffBoardNum(int num) const{
       return getOffBoardMask(0).isSet(num) ||
 	getOffBoardMask(1).isSet(num);
     }
@@ -239,6 +242,10 @@ namespace osl{
     setPiece(BLACK,newPosition(8,8),RUKE);
     setPiece(WHITE,newPosition(2,2),RUKE);
   }
+
+  template<typename Xmask, typename Trail>
+  SimpleState<Xmask,Trail>::~SimpleState(){}
+
   // setter getter
   
   template<typename Xmask, typename Trail>
