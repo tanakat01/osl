@@ -169,6 +169,7 @@ namespace osl
   
 } // namespace osl
 
+
 #if __GNUG__ >= 3
 using namespace __gnu_cxx;
 namespace __gnu_cxx
@@ -188,7 +189,6 @@ namespace std
     return val.value(0);
   }
 }
-
 
 #endif /* _HASH_KEY_H */
 // ;;; Local Variables:

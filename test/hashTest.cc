@@ -3,6 +3,7 @@
 #include "osl/simpleHashState.h"
 #include "osl/record.h"
 #include "osl/csa.h"
+#include "osl/csaString.h"
 #include <boost/scoped_array.hpp>
 #include <fstream>
 #include <iostream>
@@ -17,9 +18,49 @@ CPPUNIT_TEST_SUITE_REGISTRATION(hashTest);
 extern bool isShortTest;
 using namespace osl;
 
-void hashTest::testShow(){
-  hash_map<HashKey,int> m; 
+void hashTest::testNotEqual(){
+  SimpleHashState hState(CsaString(
+"P1-KY *  * -KI-HI *  * -KE-KY\n"
+"P2 * -OU-GI *  *  * -KI *  * \n"
+"P3-FU-FU *  *  *  *  * -FU-FU\n"
+"P4 *  * -FU * +FU * -FU *  * \n"
+"P5 *  *  * -FU+HI+FU * +FU * \n"
+"P6 *  * +FU-GI *  *  *  *  * \n"
+"P7+FU+FU+KI *  *  * +FU * +FU\n"
+"P8 * +OU+KI *  *  *  *  *  * \n"
+"P9+KY+KE *  *  *  *  * +KE+KY\n"
+"P+00FU\n"
+"P+00FU\n"
+"P+00FU\n"
+"P+00KE\n"
+"P+00GI\n"
+"P+00GI\n"
+"P-00KA\n"
+"P+00KA\n"
+"+\n").getInitialState());
+  // 角を後手の持駒にする
+  SimpleHashState hState2(CsaString(
+"P1-KY *  * -KI-HI *  * -KE-KY\n"
+"P2 * -OU-GI *  *  * -KI *  * \n"
+"P3-FU-FU *  *  *  *  * -FU-FU\n"
+"P4 *  * -FU * +FU * -FU *  * \n"
+"P5 *  *  * -FU+HI+FU * +FU * \n"
+"P6 *  * +FU-GI *  *  *  *  * \n"
+"P7+FU+FU+KI *  *  * +FU * +FU\n"
+"P8 * +OU+KI *  *  *  *  *  * \n"
+"P9+KY+KE *  *  *  *  * +KE+KY\n"
+"P+00FU\n"
+"P+00FU\n"
+"P+00FU\n"
+"P+00KE\n"
+"P+00GI\n"
+"P+00GI\n"
+"P-00KA\n"
+"P-00KA\n"
+"+\n").getInitialState());
+  CPPUNIT_ASSERT(hState.getHash() != hState2.getHash());
 }
+
 
 static void testDiffFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();

@@ -12,7 +12,7 @@ namespace osl
    * 片方の手番の持駒の枚数を記録するクラス
    * - bit field を使うべきか迷う
    * - 一応 king を持駒にして良いことにしておく
-   * レイアウト
+   * レイアウト 長さ:index
    * -  reserved : 1;31
    * -  carry    : 1;
    * -  KING     : 2;28
