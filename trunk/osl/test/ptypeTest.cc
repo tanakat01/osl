@@ -13,6 +13,7 @@ class ptypeTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testUnpromote );
   CPPUNIT_TEST( testPromoteUnpromote );
   CPPUNIT_TEST( testShow );
+  CPPUNIT_TEST( testTable );
   CPPUNIT_TEST_SUITE_END();
  public:
   void testCanDropTo();
@@ -22,6 +23,7 @@ class ptypeTest : public CppUnit::TestFixture {
   void testUnpromote();
   void testPromoteUnpromote();
   void testShow();
+  void testTable();
 };
 
 using namespace osl;
@@ -96,6 +98,34 @@ void ptypeTest::testShow(){
       }
     }
   }
+}
+
+void ptypeTest::testTable(){
+  CPPUNIT_ASSERT( ptypeTable.hasLongMove(LANCE) );
+  CPPUNIT_ASSERT( ptypeTable.hasLongMove(ROOK) );
+#ifdef FAST_INT64
+#if 0
+  CPPUNIT_ASSERT_EQUAL( PtypeFuns<PAWN>::indexMask,0x3ffffuLL);
+  CPPUNIT_ASSERT_EQUAL( PtypeFuns<ROOK>::indexMask,0xc000000000uLL);
+#endif
+  CPPUNIT_ASSERT_EQUAL( ptypeTable.getMaskLow(PAWN),(mask_t)0x3ffffuLL);
+  CPPUNIT_ASSERT_EQUAL( ptypeTable.getMaskLow(ROOK),(mask_t)0xc000000000uLL);
+#else
+#if 0
+  CPPUNIT_ASSERT_EQUAL( PtypeFuns<PAWN>::indexMask,(mask_int_t)0x3ffffu);
+  CPPUNIT_ASSERT_EQUAL( PtypeFuns<ROOK>::indexMask,(mask_int_t)0xc0u);
+#endif
+  CPPUNIT_ASSERT_EQUAL( ptypeTable.getMaskLow(PAWN),(mask_t)0x3ffffu);
+  CPPUNIT_ASSERT_EQUAL( ptypeTable.getMaskLow(ROOK),(mask_t)0xc0u);
+#endif
+ {
+   int dx= -1, dy=8;
+   Ptype ptype=ROOK;
+   EffectContent effectContent=ptypeTable.getEffect(newPtypeO(BLACK,ptype),
+						    newOffset32(dx,dy));
+   CPPUNIT_ASSERT(!hasIndirectEffect(effectContent));
+   CPPUNIT_ASSERT(!hasDirectEffect(effectContent));
+ }
 }
 // ;;; Local Variables:
 // ;;; mode:c++

@@ -1,12 +1,14 @@
 #ifndef _PTYPE_H
 #define _PTYPE_H
 
+#include "config.h"
 #include "player.h"
 #include "board.h"
 #include "direction.h"
 #include "loki.h"
 #include "carray.h"
 #include "carray2d.h"
+#include "mask.h"
 #include <algorithm>
 #include <cassert>
 #include <iosfwd>
@@ -349,22 +351,30 @@ namespace osl{
   
   template<Ptype T>
   struct PtypeFunsSub<T,true>{
-    static const unsigned int indexMask=static_cast<unsigned int>((-1<<(PtypeTraits<T>::indexMin&31))^((-1<<(((PtypeTraits<T>::indexLimit-1)&31)))<<1));
+#ifdef FAST_INT64
+    static const mask_int_t indexMask=static_cast<mask_int_t>((-1LL<<(PtypeTraits<T>::indexMin))^(-1LL<<(PtypeTraits<T>::indexLimit)));
+#else
+    static const mask_int_t indexMask=static_cast<mask_int_t>((-1<<(PtypeTraits<T>::indexMin&31))^((-1<<(((PtypeTraits<T>::indexLimit-1)&31)))<<1));
+#endif
     static const Ptype promotePtype=static_cast<Ptype>(static_cast<int>(T)-8);
   };
   
   template<Ptype T>
   struct PtypeFunsSub<T,false>{
-    static const unsigned int indexMask=0;
+    static const mask_int_t indexMask=static_cast<mask_int_t>(0);
     //    static const Ptype promotePtype=PTYPE_EMPTY;
     static const Ptype promotePtype=T;
   };
   
   template<Ptype T>
   struct PtypeFuns{
+#ifdef FAST_INT64
+    static const unsigned int indexNum=0;
+#else
     static const unsigned int indexNum=(PtypeTraits<T>::indexMin >> 5);
-    static const bool hasLongMove=(indexNum==1);
-    static const unsigned int indexMask=PtypeFunsSub<T,PtypeTraits<T>::isBasic>::indexMask;
+#endif
+    static const bool hasLongMove=(PtypeTraits<T>::indexMin>=32);
+    static const mask_int_t indexMask=PtypeFunsSub<T,PtypeTraits<T>::isBasic>::indexMask;
     static const Ptype promotePtype=PtypeFunsSub<T,PtypeTraits<T>::canPromote>::promotePtype;
   };
 
@@ -564,7 +574,7 @@ namespace osl{
   
   class PtypeTable{
   private:
-    CArray<unsigned int, PTYPE_SIZE> numMaskLows;
+    CArray<mask_t, PTYPE_SIZE> numMaskLows;
     CArray<int, PTYPE_SIZE> numIndices;
     CArray<const char *, PTYPE_SIZE> names;
     CArray<const char *, PTYPE_SIZE> csaNames;
@@ -589,14 +599,23 @@ namespace osl{
       return shortMoveMask[playerToIndex(p)][static_cast<int>(dir)] &
 	(1<<(ptypeo-PTYPEO_MIN));
     }
-    unsigned int getMaskLow(Ptype ptype) const{
+    mask_t getMaskLow(Ptype ptype) const{
       return numMaskLows[ptype];
     }
+#ifdef FAST_INT64
+    int getIndex(Ptype ptype) const{
+      return 0;
+    }
+#else
     int getIndex(Ptype ptype) const{
       return numIndices[ptype];
     }
+#endif
+    /**
+     * 遅くて良い?
+     */
     bool hasLongMove(Ptype ptype) const{
-      return getIndex(ptype)==1;
+      return getIndexMin(unpromote(ptype))>=32;
     }
     bool isBetterToPromote(Ptype ptype) const{
       return betterToPromote[ptype];

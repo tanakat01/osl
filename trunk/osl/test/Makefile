@@ -44,6 +44,7 @@ all : testBoard testSearch testAll testCategory
 
 BOARD_OBJS = boardTest.o ptypeTest.o \
 	moveSorterTest.o playerTest.o pieceTest.o \
+	pieceMaskTest.o \
 	kanjiPrintTest.o fixedCapacityVectorTest.o compositEvalTest.o  \
 	piecePairEvalTest.o \
 	evalTest.o pieceEval.t.o pawnMaskState.t.o bitXmaskTest.o hashTest.o \

@@ -217,8 +217,9 @@ namespace osl
 	      {
 		if (getPosition(p0)!=pos)
 		  {
-		    if (showError) 
-		      std::cerr << "Position " << getPosition(p0) << "!=" << pos << std::endl;
+		    if (showError) {
+		      std::cerr << p0 << " must be put at " << pos << std::endl;
+		    }
 		    return false;
 		  }
 		int num=getNum(p0);
@@ -488,7 +489,8 @@ namespace osl
   {
     Piece oldPiece;
     int num0, num1;
-    int num1Index, num1Mask;
+    int num1Index;
+    mask_t num1Mask;
     Ptype capturePtype;
     if(getTurn()==BLACK){
       ApplyDoUndoCaptureMove<BLACK,SimpleState>::

@@ -51,7 +51,11 @@ namespace osl
     }
     void runRecord()
     {
-      CPPUNIT_ASSERT(state.isConsistent(true));
+      CPPUNIT_ASSERT(state.isConsistent(true) ||
+		     (std::cerr << "stateInconsistent " <<
+		      state << std::endl <<
+		      stateByLock << std::endl,0)
+		     );
       CPPUNIT_ASSERT(stateByLock.isConsistent(true) ||
 		     (std::cerr << "stateInconsistent " <<
 		      state << std::endl <<

@@ -1,0 +1,72 @@
+#ifndef _MASK_H
+#define _MASK_H
+#include "bitOp.h"
+
+#if __WORDSIZE == 64
+#define FAST_INT64
+#endif
+#ifdef FAST_INT64
+  enum mask_t{
+    MASK_T_MAX=0x7fffffffffffffffuLL,
+  };
+  typedef unsigned long long int mask_int_t;
+#else
+  enum mask_t{
+    MASK_T_MAX=0x7fffffffuL,
+  };
+  typedef unsigned int mask_int_t;
+#endif
+static inline int bsf(mask_t const& m){
+  return bsf(static_cast<mask_int_t>(m));
+}
+  /**
+   * non-zeroのmaskのsetされているビットをLSBから探し，その番号を返す
+   * 副作用としてmaskの対応するビットをクリアする
+   * @param mask - 対象とするデータ(non-zero)
+   * @return - どのビットか
+   */
+  static inline int getOne(mask_t &mask){
+    assert(mask!=(mask_t)0);
+    int num=bsf(mask);
+    mask=static_cast<mask_t>(static_cast<mask_int_t>(mask)&
+			     ~(static_cast<mask_int_t>(1)<<num));
+    return num;
+  }
+  /**
+   * non-zeroのmaskが複数ビットセットされているかどうかを返す
+   * @param mask - 対象とするデータ(non-zero)
+   * @return - 複数ビットがセットされているか？
+   */
+  static inline bool hasMultipleBit(mask_t const &mask){
+    assert(mask!=(mask_t)0);
+    int num=bsf(mask);
+    return mask != static_cast<mask_t>((mask_int_t)1<<num);
+  }
+static inline mask_t operator|(mask_t const& l,mask_t const& r){
+  return static_cast<mask_t>(static_cast<mask_int_t>(l)|
+			     static_cast<mask_int_t>(r));
+}
+static inline mask_t operator&(mask_t const& l,mask_t const& r){
+  return static_cast<mask_t>(static_cast<mask_int_t>(l)&
+			     static_cast<mask_int_t>(r));
+}
+static inline mask_t operator^(mask_t const& l,mask_t const& r){
+  return static_cast<mask_t>(static_cast<mask_int_t>(l)^
+			     static_cast<mask_int_t>(r));
+}
+static inline mask_t operator~(mask_t const& l){
+  return static_cast<mask_t>(~static_cast<mask_int_t>(l));
+}
+static inline mask_t& operator|=(mask_t& l,mask_t const& r){
+  l=l|r;
+  return l;
+}
+static inline mask_t& operator^=(mask_t& l,mask_t const& r){
+  l=l^r;
+  return l;
+}
+static inline mask_t& operator&=(mask_t& l,mask_t const& r){
+  l=l&r;
+  return l;
+}
+#endif

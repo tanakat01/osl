@@ -192,7 +192,8 @@ void osl::PawnMaskState::doCaptureMove(Position from, Position to, Piece target,
 {
   Piece oldPiece;
   int num0, num1;
-  int num1Index, num1Mask;
+  int num1Index;
+  mask_t num1Mask;
   Ptype capturePtype;
   if(getTurn()==BLACK){
     ApplyDoUndoCaptureMove<BLACK,PawnMaskState>::

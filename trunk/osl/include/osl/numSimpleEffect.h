@@ -19,10 +19,25 @@ namespace osl
   template<class State>
   bool operator==(const NumSimpleEffectTable<State>& et1,const NumSimpleEffectTable<State>& et2);
   /**
+   * 以前の定義
    * 0-31 : 0-31の直接効き
-   * 32-39 : 32-39の短い効き，および32-39の短い間接効き
-   * 40-47 : 32-39の長い効き，および32-39の長い間接効き
+   * 32-39 : 32-39の短い効き(obsolete および32-39の短い間接効き)
+   * 40-47 : 32-39の長い効き(obsoleteおよび32-39の長い間接効き)
+   * 今後
+   * 0-39 : 0-39の利き
+   * 40-47 : 32-39の長い利き
+   * 実はこれまで，長い利きが隣接していた時は両方立てていた? そうでもない．
    */
+#ifdef FAST_INT64
+  const mask_t longEffectMask=static_cast<mask_t>(0xff0000000000uLL);
+  const int longToNumOffset=-8;
+#else
+  const mask_t longEffectMask=static_cast<mask_t>(0xff00u);
+  const int longToNumOffset=32-8;
+#endif  
+  static inline mask_t makeLongMask(int num){
+    return (mask_t)((mask_int_t)0x101<<numToOffset(num));
+  }
   template<class State>
   class NumSimpleEffectTable{
   protected:
@@ -43,9 +58,10 @@ namespace osl
 	Offset offset=DirectionPlayerTraits<Dir,BLACK>::offset;
 	assert(offset!=0);
 
+	mask_t longMask=makeLongMask(num);
 	for (;;){
 	  pos=pos+offset;
-	  effects[pos].xorNum1(num+8);
+	  effects[pos].xorMask(1,longMask);
 	  if (!isEmpty(state.getPieceAt(pos))) break;
 	}
       }
@@ -114,15 +130,15 @@ namespace osl
 	getOnBoardMask(WHITE).isSet(num);
     }
 
-    /** T は isBasic でなくても動くが unpromote(T) の結果と同じ */ 
+    /** T は isBasic でなくても動くが unpromote(T) の結果と同じ 
+     * 64bit版も問題ないはず
+     */ 
     template<Player P,Ptype T,typename F>
     void forEachOnBoard(F & func) const {
-      int onMask=getOnBoardMask(P).getMask(PtypeFuns<T>::indexNum) & PtypeFuns<T>::indexMask;
+      mask_t onMask=getOnBoardMask(P).getMask(PtypeFuns<T>::indexNum) & static_cast<mask_t>(PtypeFuns<T>::indexMask);
     
-      while (onMask){
-	int numLow=bsf(onMask);
-	onMask ^= (1<<numLow);
-	int num=numLow+((PtypeFuns<T>::indexNum)<<5);
+      while (onMask!=static_cast<mask_t>(0) ){
+	int num=getOne(onMask)+((PtypeFuns<T>::indexNum)<<5);
 	Piece p=getPieceOf(num);
 	func(p);
       }
@@ -149,24 +165,24 @@ namespace osl
     void doMove(Move move){ ApplyMoveOfTurn::doMove(*this,move); }
     /**
      * あるマスにあるDirectionでの長い利きがあるかどうか
+     * 64bit版対応済み
      */
     template<Direction Dir,Player P>
     bool hasEffectDir(Position to) const {
       BOOST_STATIC_ASSERT( (DirectionTraits<Dir>::isLong) );
       const PieceMask& onBoardMask=getOnBoardMask(P);
-      unsigned int mask1=onBoardMask.getMask(1);
+      mask_t mask1=onBoardMask.getMask(1);
       mask1&=(PtypeDirectionTraits<LANCE,Dir>::canMove ? 
-	      PtypeFuns<LANCE>::indexMask : 0) |
+	      static_cast<mask_t>(PtypeFuns<LANCE>::indexMask) : static_cast<mask_t>(0)) |
 	(PtypeDirectionTraits<BISHOP,Dir>::canMove ? 
-	 PtypeFuns<BISHOP>::indexMask : 0) |
+	 static_cast<mask_t>(PtypeFuns<BISHOP>::indexMask) : static_cast<mask_t>(0)) |
 	(PtypeDirectionTraits<ROOK,Dir>::canMove ? 
-	 PtypeFuns<ROOK>::indexMask : 0);
+	 static_cast<mask_t>(PtypeFuns<ROOK>::indexMask) : static_cast<mask_t>(0));
+      mask1=static_cast<mask_t>(static_cast<mask_int_t>(mask1)<<8);
       // 短い利きを排除
-      mask1&=effects.getEffect(to).getMask(1)>>8;
-      while (mask1!=0){
-	int num32=bsf(mask1);
-	mask1&= ~(1<<num32);
-	int num=num32+32;
+      mask1&=effects.getEffect(to).getMask(1)&longEffectMask;
+      while (mask1!=static_cast<mask_t>(0)){
+	int num=getOne(mask1)+longToNumOffset;
 	Position from=getPosition(getPieceOf(num));
 	Direction dir=directionTable.getLongDirection<BLACK>(positionDiff(to,from));
 	if (dir==DirectionPlayerTraits<Dir,P>::directionByBlack)
@@ -179,6 +195,7 @@ namespace osl
      * @param target 対象のマス
      */
     bool hasEffectBy(Player player,Position target) const {
+#if 0
       const PieceMask& onBoardMask=getOnBoardMask(player);
       unsigned int mask0=onBoardMask.getMask(0);
       unsigned int mask1=onBoardMask.getMask(1);
@@ -187,6 +204,9 @@ namespace osl
       mask0&=effect.getMask(0);
       mask1&=effect.getMask(1);
       return (mask0|mask1)!=0;
+#else
+      return !(getOnBoardMask(player)&effects.getEffect(target)).isEmpty();
+#endif
     }
 
 
@@ -200,6 +220,7 @@ namespace osl
       PieceMask onBoardMask=getOnBoardMask(player);
       int num=getNum(piece);
       onBoardMask.clearNum(num);
+#if 0
       unsigned int mask0=onBoardMask.getMask(0);
       unsigned int mask1=onBoardMask.getMask(1);
       mask1|=(mask1<<8);
@@ -207,16 +228,26 @@ namespace osl
       mask0&=effect.getMask(0);
       mask1&=effect.getMask(1);
       return (mask0|mask1)!=0;
+#else
+      return !(onBoardMask&effects.getEffect(target)).isEmpty();
+#endif
     }
     /** 
      * 二つ以上の駒から利きがある
+     * そもそも利きがあない場合も呼ばれる?
      * @param player 攻撃側
      * @param target 対象のマス
      */
     bool hasMultipleEffectBy(Player player,Position target) const {
+#if 1
+      PieceMask effectMask=getOnBoardMask(player)&effects.getEffect(target);
+      return effectMask.hasMultipleBit();
+#else
       NumBitmapEffect effect=effects.getEffect(target);
-      unsigned int mask1=effect.getMask(1);
+      mask_t mask1=effect.getMask(1);
+#if 0
       mask1|=mask1>>8;
+#endif
       const PieceMask& onBoardMask=getOnBoardMask(player);
       mask1&=onBoardMask.getMask(1);
 #if 0
@@ -237,6 +268,7 @@ namespace osl
       unsigned int mask0=effect.getMask(0);
       mask0&=onBoardMask.getMask(0);
       return mask0!=0;
+#endif
     }
 
     /**
@@ -257,8 +289,13 @@ namespace osl
     template<Player P> 
     Piece hasEffectPiece(Position p) const{
       assert(hasEffectBy(P,p));
+#ifdef FAST_INT64
+      const PieceMask pieceMask=getOnBoardMask(P)&effects.getEffect(p);
+      if(pieceMask.isEmpty()) return PIECE_EMPTY;
+      return getPieceOf(bsf(pieceMask.getMask(0)));
+#else
       const PieceMask& onBoardMask=getOnBoardMask(P);
-      unsigned int mask0=onBoardMask.getMask(0);
+      mask_t mask0=onBoardMask.getMask(0);
       NumBitmapEffect effect=effects.getEffect(p);
       mask0&=effect.getMask(0);
       if (mask0!=0){
@@ -277,6 +314,7 @@ namespace osl
 	  return PIECE_EMPTY;
 	}
       }
+#endif
     }
     Piece hasEffectPiece(Player pl,Position pos) const{
       if (pl==BLACK) return hasEffectPiece<BLACK>(pos);
@@ -288,17 +326,23 @@ namespace osl
      */
     template<Player P,Ptype Type,class Action>
     void forEachEffectPtype(Position pos,Action & action) const {
-      unsigned int mask=getEffect(pos).getMask(PtypeFuns<Type>::indexNum);
+      mask_t mask=getEffect(pos).getMask(PtypeFuns<Type>::indexNum);
+#if 0
       if (PtypeFuns<Type>::indexNum==1){
 	mask|=mask>>8;
       }
-      mask&=PtypeFuns<Type>::indexMask;
+#endif
+      mask&=static_cast<mask_t>(PtypeFuns<Type>::indexMask);
       const PieceMask& onBoardMask=getOnBoardMask(P);
       mask&=onBoardMask.getMask(PtypeFuns<Type>::indexNum);
       while (mask!=0){
+#if 0
 	int num=bsf(mask);
 	mask &= ~(1<<num);
-	num+=32*PtypeFuns<Type>::indexNum;
+	num+=(PtypeFuns<Type>::indexNum<<5);
+#else
+	int num=getOne(mask)+(PtypeFuns<Type>::indexNum<<5);
+#endif
 	action.template doActionPtype<P,Type>(getPieceOf(num),pos);
       }
     }
@@ -309,23 +353,25 @@ namespace osl
      */
     template<Player P,class Action>
     void forEachEffect(Position pos,Action & action) const {
-      const PieceMask& onBoardMask=getOnBoardMask(P);
-      unsigned int mask0=getEffect(pos).getMask(0);
-      mask0&=onBoardMask.getMask(0);
+      PieceMask pieceMask=getOnBoardMask(P)&getEffect(pos);
+#ifdef FAST_INT64
+      mask_t mask=pieceMask.getMask(0);
+      while(mask!=(mask_t)0){
+	int num=getOne(mask);
+	action.template doAction<P>(getPieceOf(num),pos);
+      }
+#else
+      mask_t mask0=pieceMask.getMask(0);
       while (mask0!=0){
-	int num=bsf(mask0);
-	mask0 &= ~(1<<num);
+	int num=getOne(mask0);
 	action.template doAction<P>(getPieceOf(num),pos);
       }
-      unsigned int mask1=getEffect(pos).getMask(1);
-      mask1|=(mask1>>8);
-      mask1&=onBoardMask.getMask(1);
+      mask_t mask1=pieceMask.getMask(1);
       while (mask1!=0){
-	int numLow=bsf(mask1);
-	mask1 &= ~(1<<numLow);
-	int num=numLow+32;
+	int num=getOne(mask1)+32;
 	action.template doAction<P>(getPieceOf(num),pos);
       }
+#endif
     }
 
     /** 
@@ -335,24 +381,28 @@ namespace osl
      */
     template<Player P,class Action>
     void forEachEffectNotBy(Position pos,Piece piece,Action & action) const {
-      PieceMask onBoardMask=getOnBoardMask(P);
-      onBoardMask.clearNum(getNum(piece));
-      unsigned int mask0=getEffect(pos).getMask(0);
-      mask0&=onBoardMask.getMask(0);
+      PieceMask pieceMask=getOnBoardMask(P);
+      pieceMask.clearNum(getNum(piece));
+      PieceMask effectMask=(PieceMask)getEffect(pos);
+      pieceMask=(pieceMask&effectMask);
+#ifdef FAST_INT64
+      mask_t mask=pieceMask.getMask(0);
+      while (mask!=0){
+	int num=getOne(mask);
+	action.template doAction<P>(getPieceOf(num),pos);
+      }
+#else	
+      mask_t mask0=pieceMask.getMask(0);
       while (mask0!=0){
-	int num=bsf(mask0);
-	mask0 &= ~(1<<num);
+	int num=getOne(mask0);
 	action.template doAction<P>(getPieceOf(num),pos);
       }
-      unsigned int mask1=getEffect(pos).getMask(1);
-      mask1|=(mask1>>8);
-      mask1&=onBoardMask.getMask(1);
+      mask_t mask1=pieceMask.getMask(1);
       while (mask1!=0){
-	int numLow=bsf(mask1);
-	mask1 &= ~(1<<numLow);
-	int num=numLow+32;
+	int num=getOne(mask1)+32;
 	action.template doAction<P>(getPieceOf(num),pos);
       }
+#endif
     }
     
 
@@ -371,6 +421,9 @@ namespace osl
     bool hasEffectTo(Piece attackerPiece,Position targetPosition) const
     {
       assert(isPiece(attackerPiece) && isOnBoard(targetPosition));
+#if 1
+      return effects.getEffect(targetPosition).isSet(getNum(attackerPiece));
+#else
       NumBitmapEffect effect=effects.getEffect(targetPosition);
       int num=getNum(attackerPiece);
       int index=numToIndex(num);
@@ -384,6 +437,7 @@ namespace osl
       mask|=((mask<<8)&(-index));
 #endif
       return (effect.getMask(index) & mask)!=0;
+#endif
     }
 
     template<Player P>
@@ -401,37 +455,39 @@ namespace osl
     template<Player P>
     bool hasEffectBy(Position target,Piece& attackerPiece) const {
       attackerPiece=PIECE_EMPTY;
-      const PieceMask& onBoardMask=getOnBoardMask(P);
-      unsigned int mask0=onBoardMask.getMask(0);
-      NumBitmapEffect effect=effects.getEffect(target);
-      mask0&=effect.getMask(0);
-      unsigned int mask1=effect.getMask(1);
-      mask1|=(mask1>>8);
-      mask1&=onBoardMask.getMask(1);
+      const PieceMask& pieceMask=getOnBoardMask(P)&effects.getEffect(target);
+#ifdef FAST_INT64
+      mask_t mask=pieceMask.getMask(0);
+      if (mask==(mask_t)0) return false;
+      int num=bsf(mask);
+      if(mask== numToMask(num)){
+	attackerPiece=getPieceOf(num);
+      }
+      return true;
+#else
+      mask_t mask0=pieceMask.getMask(0);
+      mask_t mask1=pieceMask.getMask(1);
       if (mask0!=0){
 	if(mask1!=0){
 	  return true;
 	}
 	else{
 	  int num=bsf(mask0);
-	  if((mask0 & ~(1<<num))==0){
+	  if(mask0== numToMask(num)){
 	    attackerPiece=getPieceOf(num);
-	    return true;
 	  }
-	  else{
-	    return true;
-	  }
+	  return true;
 	}
       }
       else if (mask1!=0){
 	int num=bsf(mask1);
-	if((mask1 & ~(1<<num))==0){
+	if(mask1==numToMask(num)){
 	  attackerPiece=getPieceOf(num+32);
-	  return true;
 	}
 	return true;
       }
       else return false;
+#endif
     }
     /**
      * 一手前の手が王手かどうか
@@ -554,8 +610,12 @@ namespace osl
 		  Piece& oldPiece, int& num, PtypeO& ptypeO, 
 		  int& numIndex, int& numLow)
     {
+#ifdef FAST_INT64
+      numIndex=0;
+#else
       numIndex=ptypeTable.getIndex(ptype);
-      const unsigned int ownMochigoma=
+#endif
+      const mask_t ownMochigoma=
 	s.getOffBoardMask(P).getMask(numIndex) & ptypeTable.getMaskLow(ptype);
       assert(ownMochigoma!=0);
       numLow = bsf(ownMochigoma);
@@ -568,16 +628,16 @@ namespace osl
       s.effects.xorEffect(s,ptypeO,to,num);
       s.setBoard(to,newPiece);
       s.effects.xorBlockAt(s,to,ptypeO);
-      s.getOffBoardMask(P).xorMask(numIndex,1<<numLow);
-      s.getOnBoardMask(P).xorMask(numIndex,1<<numLow);
+      s.getOffBoardMask(P).xorMask(numIndex,numToMask(numLow));
+      s.getOnBoardMask(P).xorMask(numIndex,numToMask(numLow));
     }
 
     static 
     void epilogue(state_t& s, Position to, Piece oldPiece, 
 		  int num, PtypeO ptypeO, int numIndex, int numLow)
     {
-      s.getOffBoardMask(P).xorMask(numIndex,1<<numLow);
-      s.getOnBoardMask(P).xorMask(numIndex,1<<numLow);
+      s.getOffBoardMask(P).xorMask(numIndex,numToMask(numLow));
+      s.getOnBoardMask(P).xorMask(numIndex,numToMask(numLow));
       s.setBoard(to,PIECE_EMPTY);
       s.effects.xorEffect(s,ptypeO,to,num);
       s.effects.xorBlockAt(s,to,ptypeO);
@@ -626,7 +686,7 @@ namespace osl
 		  int promoteMask,
 		  Piece& oldPiece, PtypeO& oldPtypeO, PtypeO& capturePtypeO, 
 		  PtypeO& newPtypeO, int& num0, int& num1, 
-		  int& num1Index, int& num1Mask)
+		  int& num1Index, mask_t& num1Mask)
     {
       num1=getNum(target);
       num1Index=numToIndex(num1);
@@ -656,7 +716,7 @@ namespace osl
     void epilogue(state_t& s, Position from, Position to, Piece target, 
 		  Piece oldPiece, PtypeO oldPtypeO, PtypeO capturePtypeO, 
 		  PtypeO newPtypeO, int num0, int num1, 
-		  int num1Index, int num1Mask)
+		  int num1Index, mask_t num1Mask)
     {
       s.getOffBoardMask(P).xorMask(num1Index,num1Mask);
       s.getOnBoardMask(PlayerTraits<P>::opponent).xorMask(num1Index,num1Mask);
@@ -682,7 +742,8 @@ namespace osl
   {
     Piece oldPiece;
     PtypeO oldPtypeO, capturePtypeO, newPtypeO;
-    int num0, num1, num1Index, num1Mask;
+    int num0, num1, num1Index;
+    mask_t num1Mask;
     prologue(s, from, to, target, promoteMask, oldPiece, oldPtypeO, 
 	     capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask);
 

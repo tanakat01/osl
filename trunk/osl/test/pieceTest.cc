@@ -115,8 +115,12 @@ void pieceTest::testPieceMask(){
     pm.setNum(i);
   for(int i=5;i<30;i++)
     pm.clearNum(i);
-  CPPUNIT_ASSERT(pm.getMask(0)==0xc000001f);
-  CPPUNIT_ASSERT(pm.getMask(1)==0xff);
+#ifdef FAST_INT64
+  CPPUNIT_ASSERT_EQUAL((mask_t)0xffc000001fuLL,pm.getMask(0));
+#else
+  CPPUNIT_ASSERT_EQUAL((mask_t)0xc000001f,pm.getMask(0));
+  CPPUNIT_ASSERT_EQUAL((mask_t)0xff,pm.getMask(1));
+#endif
   for(int i=0;i<5;i++)
     CPPUNIT_ASSERT(pm.isSet(i));
   for(int i=5;i<30;i++)

@@ -8,7 +8,10 @@
 #include "osl/board.h"
 #include "osl/ptype.h"
 #include "osl/piece.h"
+#if 0
 #include "osl/pieceMask.h"
+#endif
+#include "osl/mask.h"
 #include "osl/move.h"
 #include "osl/player.h"
 #include "osl/state.h"
@@ -159,7 +162,7 @@ namespace osl
 			 Piece& oldPiece, int& num, int& numIndex, int& numLow)
     {
       numIndex=ptypeTable.getIndex(ptype);
-      const unsigned int ownMochigoma=
+      const mask_t ownMochigoma=
 	s.getOffBoardMask(P).getMask(numIndex) & ptypeTable.getMaskLow(ptype);
       assert(ownMochigoma!=0 || (s.dump(), 0));
       numLow=bsf(ownMochigoma);
@@ -170,13 +173,13 @@ namespace osl
 
       s.setPieceOf(num,p);
       s.setBoard(to,p);
-      s.getOffBoardMask(P).xorMask(numIndex,1<<numLow);
+      s.getOffBoardMask(P).xorMask(numIndex,numToMask(numLow));
     }
     static void epilogue(PawnMaskState& s, Position to,
 			 Piece oldPiece, int num,
 			 int numIndex, int numLow)
     {
-      s.getOffBoardMask(P).xorMask(numIndex,1<<numLow);
+      s.getOffBoardMask(P).xorMask(numIndex,numToMask(numLow));
       s.setBoard(to,PIECE_EMPTY);
       s.setPieceOf(num,oldPiece);
     }
@@ -226,7 +229,7 @@ namespace osl
     void prologue(PawnMaskState& s, 
 		  Position from, Position to, Piece target, int promoteMask,
 		  Ptype& capturePtype, Piece& oldPiece, int& num0, 
-		  int& num1, int& num1Index, int& num1Mask)
+		  int& num1, int& num1Index, mask_t& num1Mask)
     {
       capturePtype=getPtype(target);
       num1=getNum(target);
@@ -246,7 +249,7 @@ namespace osl
     static 
     void epilogue(PawnMaskState& s, Position from, Position to, Piece target, 
 		  Piece oldPiece, int num0, 
-		  int num1, int num1Index, int num1Mask)
+		  int num1, int num1Index, mask_t num1Mask)
     {
       s.getOffBoardMask(P).xorMask(num1Index,num1Mask);
       s.setPieceOf(num0,oldPiece);
@@ -264,7 +267,8 @@ namespace osl
   {
     Piece oldPiece;
     int num0, num1;
-    int num1Index, num1Mask;
+    int num1Index;
+    mask_t num1Mask;
     Ptype capturePtype;
     prologue(s, from, to, target, promoteMask,
 	     capturePtype, oldPiece, num0, num1, num1Index, num1Mask);
@@ -327,7 +331,8 @@ namespace osl
     Piece target;
     Piece oldPiece;
     int num0, num1;
-    int num1Index, num1Mask;
+    int num1Index;
+    mask_t num1Mask;
     Ptype capturePtype;
     bool pawnPromotion, pawnCapture;
   public:

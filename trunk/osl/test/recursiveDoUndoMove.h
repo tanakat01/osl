@@ -30,7 +30,8 @@ namespace osl
   void RecursiveDoUndoMove<P,State>::operator()(Position lastTo)
   {
     CPPUNIT_ASSERT_EQUAL(getTo(*cur), lastTo);
-    CPPUNIT_ASSERT(state.isConsistent(true));
+    CPPUNIT_ASSERT(state.isConsistent(true) ||
+		   (std::cerr << state << std::endl,0));
 
     State backupState(state);
     if(++cur==last) 

@@ -78,6 +78,7 @@ namespace record
     std::vector<Move> moves;
     if (index == 172518) 	// 不良データ
 	return moves;
+    //    std::cout << "Game[" << index << "]" << std::endl;
     ifs.seekg(index*512,std::ios::beg);
     unsigned char cbuf[512];
     ifs.read(reinterpret_cast<char *>(&cbuf[0]),512);
@@ -90,6 +91,7 @@ namespace record
       if(turnCount==KisenFile::maxMoves || cbuf[  turnCount *2 ] == 0 || cbuf[ turnCount * 2 + 1 ] == 0 ){ break; }
       int c0=cbuf[turnCount*2], c1=cbuf[turnCount*2+1];
       Move move=KisenUtils::convertMove(state,c0,c1);
+      //      std::cout << "[" << turnCount << "]" << move << std::endl;
       moves.push_back(move);
       state.doMove(move);
       assert(state.isConsistent( true ) );
