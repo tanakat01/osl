@@ -9,7 +9,6 @@ void osl::eval::ppair::PiecePairEvalBase::
 showValues(std::ostream& os, 
 	   const SimpleState& state, const container::PieceValues& values)
 {
-  os << state;
   for (int y=1;y<=9;y++) {
     os << y;  
     for (int x=9;x>0;x--) {
