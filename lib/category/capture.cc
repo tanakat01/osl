@@ -3,7 +3,7 @@
 #include "osl/category/capture.h"
 #include "osl/move_generator/capture.h"
 #include "osl/move_action/store.h"
-#include "osl/stl/string.h"
+#include <string>
 
 namespace osl
 {
@@ -36,7 +36,7 @@ generate(const CategoryEnv& env, MoveVector& out)
 template <osl::Ptype PTYPE>
 const char * osl::category::Capture<PTYPE>::getName()
 {
-  static osl::string name = osl::string("Capture-")
+  static std::string name = std::string("Capture-")
     + PtypeTraits<PTYPE>::name();
   return name.c_str(); 
 }

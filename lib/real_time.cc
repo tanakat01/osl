@@ -2,12 +2,11 @@
  */
 #include "osl/real_time.h"
 #include <sstream>
-osl::string osl::RealTime::getEnd() const
+std::string osl::RealTime::getEnd() const
 {
   std::ostringstream oss;
   oss << end.tv_sec;
-  std::string result = oss.str();
-  return osl::string(result.c_str());
+  return oss.str();
 }
 
 /* ------------------------------------------------------------------------- */

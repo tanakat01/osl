@@ -12,7 +12,8 @@ namespace osl
     class Record;
 
     // use of string is intentionally avoided here in order to reduce the cost of compilation 
-    class CsaString{
+    class CsaString
+    {
     private:
       boost::scoped_ptr<Record> rec;
     public:

@@ -3,10 +3,10 @@
 #include "osl/csa_time.h"
 #include <cstdio>
 
-osl::string osl::CsaTime::
+std::string osl::CsaTime::
 getStart() const
 {
-  string result(128,'\0');
+  std::string result(128,'\0');
   snprintf(&result[0], result.size(), "%ld", start.tv_sec);
   return result;
 }

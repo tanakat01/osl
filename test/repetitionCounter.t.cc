@@ -19,7 +19,7 @@ class RepetitionCounterTest : public CppUnit::TestFixture
  public:
   void testCsaFiles();
   void testMoveInfo();
-  void testFile(const osl::string& filename);
+  void testFile(const std::string& filename);
 };
 
 using namespace osl;
@@ -61,7 +61,7 @@ void RepetitionCounterTest::testMoveInfo()
   CPPUNIT_ASSERT_EQUAL(false, EffectUtil::isKingInCheck(WHITE,state));
 }
 
-void RepetitionCounterTest::testFile(const string& filename)
+void RepetitionCounterTest::testFile(const std::string& filename)
 {
   typedef RepetitionCounter::list_t list_t;
 
@@ -118,7 +118,7 @@ void RepetitionCounterTest::testCsaFiles()
   int count=1000;
   if (isShortTest)
       count=10;
-  string filename;
+  std::string filename;
   while((ifs >> filename) && (++i<count)) {
     if(filename == "") 
 	break;

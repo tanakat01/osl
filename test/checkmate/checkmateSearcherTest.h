@@ -15,11 +15,11 @@
 
 #include "osl/record/csa.h"
 #include "osl/record/csaString.h"
-#include "osl/stl/string.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
+#include <string>
 #include <fstream>
 #include <iostream>
 
@@ -45,7 +45,7 @@ public:
 private:
   static CArray<int,2> numSolved;
   template<bool isCheck,bool isDefense>
-  void testFile(const string& fileName);
+  void testFile(const std::string& fileName);
 };
 
 static const int total_node_limit = CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT;
@@ -315,7 +315,7 @@ void CheckmateSearcherTest<Searcher>::testLimit()
 
 template <class Searcher>
 template<bool isCheck,bool isDefense>
-void CheckmateSearcherTest<Searcher>::testFile(const string& fileName)
+void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
 {
   static table_t tableBlack(BLACK);
   static table_t tableWhite(WHITE);
@@ -396,7 +396,7 @@ void CheckmateSearcherTest<Searcher>::testFilesCheck()
   int count=400;
   if (isShortTest)
     count=40;
-  string fileName;
+  std::string fileName;
   while((ifs >> fileName) && (++i<count)) {
     if(fileName == "") 
       break;
@@ -421,7 +421,7 @@ void CheckmateSearcherTest<Searcher>::testFilesNoCheck()
   int count=400;
   if (isShortTest)
       count=40;
-  string fileName;
+  std::string fileName;
   while((ifs >> fileName) && (++i<count)) {
     if(fileName == "") 
 	break;

@@ -5,7 +5,7 @@
 #include "osl/record/csa.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
-#include "osl/stl/string.h"
+#include <string>
 #include <fstream>
 #include <iostream>
 
@@ -24,7 +24,7 @@ using namespace osl;
 using namespace osl::category;
 extern bool isShortTest;
 
-static void testFile(string const& fileName)
+static void testFile(std::string const& fileName)
 {
   const Record rec=CsaFile(fileName).getRecord();
   NumEffectState state(rec.getInitialState());
@@ -44,7 +44,7 @@ void FWMoveGenTest::testCover()
 {
   std::ifstream ifs("../data/kifdat/FILES");
   CPPUNIT_ASSERT(ifs);
-  string fileName;
+  std::string fileName;
   for(int i=0;i<100 && (ifs >> fileName) ; i++){
     if(fileName == "") 
       break;

@@ -12,7 +12,7 @@
 #include "osl/effectUtil.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
-#include "osl/stl/string.h"
+#include <string>
 #include <iostream>
 #include <fstream>
 
@@ -26,7 +26,7 @@ class PawnDropCheckmateTest : public CppUnit::TestFixture
 public:
   void testOne();
   void testBlock();
-  void testFile(const osl::string& filename);
+  void testFile(const std::string& filename);
   void testFile();
 };
 
@@ -122,7 +122,7 @@ void PawnDropCheckmateTest::testOne()
 		  isMember(state, PAWN, OFFBOARD, newPosition(6,7))));
 }
 
-void PawnDropCheckmateTest::testFile(const string& filename)
+void PawnDropCheckmateTest::testFile(const std::string& filename)
 {
   Record rec=CsaFile(filename).getRecord();
   NumEffectState state((SimpleState(rec.getInitialState())));
@@ -155,7 +155,7 @@ void PawnDropCheckmateTest::testFile()
   int count=1000;
   if (isShortTest) 
     count=5;
-  string fileName;
+  std::string fileName;
   while((ifs >> fileName) && (++i<count))
   {
     if(fileName == "") 

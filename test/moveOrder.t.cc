@@ -6,7 +6,7 @@
 #include "osl/record/csa.h"
 #include "osl/moveVector.h"
 #include "osl/numEffectState.h"
-#include "osl/stl/string.h"
+#include <string>
 #include <fstream>
 #include <iostream>
 #include <set>
@@ -19,7 +19,7 @@ class MoveOrderTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testOrder);
   CPPUNIT_TEST_SUITE_END();
 public:
-  void testOrder(const osl::string& filename);
+  void testOrder(const std::string& filename);
   void testOrder();
   bool isSorted(const osl::MoveVector& moves);
   bool hasSameMember(const osl::MoveVector& l, const osl::MoveVector& r);
@@ -55,7 +55,7 @@ bool MoveOrderTest::hasSameMember(const MoveVector& l, const MoveVector& r)
   return ls == rs;
 }
 
-void MoveOrderTest::testOrder(const osl::string& fileName)
+void MoveOrderTest::testOrder(const std::string& fileName)
 {
   Record rec=CsaFile(fileName).getRecord();
   NumEffectState state(rec.getInitialState());
@@ -81,10 +81,10 @@ void MoveOrderTest::testOrder(){
   std::ifstream ifs("../data/kifdat/FILES");
   CPPUNIT_ASSERT(ifs);
   int i=0;
-  string fileName;
+  std::string fileName;
   while((ifs >> fileName) && ++i<10){
     if(fileName == "") break;
-    testOrder(osl::string("../data/kifdat/") + fileName);
+    testOrder(std::string("../data/kifdat/") + fileName);
   }
 }
 

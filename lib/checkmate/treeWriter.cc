@@ -34,7 +34,7 @@ DotWriter::~DotWriter()
   os << "}\n";
 }
 
-const osl::string osl::checkmate::
+const std::string osl::checkmate::
 DotWriter::header() const
 {
   return "  "; 
@@ -57,7 +57,7 @@ namespace osl
       return focus(record, threshold);
     }
 
-    void writeEdge(std::ostream& os, const osl::string& header,
+    void writeEdge(std::ostream& os, const std::string& header,
 		   const CheckHashRecord *from,
 		   const CheckHashRecord *to,
 		   const char *color, const char *style)
@@ -184,10 +184,10 @@ OutlineWriter::~OutlineWriter()
 {
 }
 
-const osl::string osl::checkmate::
+const std::string osl::checkmate::
 OutlineWriter::header() const
 {
-  return osl::string(getDepth(), '*'); 
+  return std::string(getDepth(), '*'); 
 }
 
 // TreeStreamWriter

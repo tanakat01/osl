@@ -62,7 +62,7 @@ namespace record
   }
 
 
-  KisenFile::KisenFile(string fileName) 
+  KisenFile::KisenFile(const std::string& fileName) 
     :ifs(fileName.c_str()),initialState(HIRATE) 
   {
     if (! ifs)

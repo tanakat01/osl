@@ -5,7 +5,7 @@
 #include "osl/checkmate/checkMoveList.h"
 #include "osl/checkmate/checkStack.h"
 #include "osl/simpleState.h"
-#include "osl/stl/string.h"
+#include <string>
 #include <iostream>
 #include <fstream>
 #include <signal.h>
@@ -60,10 +60,10 @@ namespace
        << "* root\n";
     return os;
   }
-  osl::string makeHeader(int depth)
+  std::string makeHeader(int depth)
   {
     assert(depth >= 0);
-    osl::string header(depth+1, '*');
+    std::string header(depth+1, '*');
     header += ' ';
     return header;
   }
@@ -71,9 +71,6 @@ namespace
 
 std::ostream& osl::checkmate::CheckMateRecorder::stream()
 {
-#if 0
-  return std::cerr;
-#endif
   static std::ostream& os = makeOutlineStream();
   return os;
 }

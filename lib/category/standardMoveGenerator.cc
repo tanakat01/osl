@@ -6,9 +6,6 @@
 #include "osl/category/classify.tcc"
 #include "osl/category/probTable.tcc"
 #include "osl/numEffectState.h"
-#include <string>
-#include <stdexcept>
-#include <fstream>
 
 namespace osl
 {
