@@ -351,6 +351,11 @@ static inline PtypeO newPtypeO(Player player,Ptype ptype){
    return ret;
  }
 
+inline bool isValid(PtypeO ptypeO) {
+  return static_cast<int>(ptypeO)>=PTYPEO_MIN &&
+    static_cast<int>(ptypeO)<=PTYPEO_MAX;
+}
+
 static const PtypeO PTYPEO_EMPTY=newPtypeO(BLACK,PTYPE_EMPTY);
 static const PtypeO PTYPEO_EDGE=newPtypeO(WHITE,PTYPE_EDGE);
 
