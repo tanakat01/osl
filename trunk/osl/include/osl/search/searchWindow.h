@@ -86,8 +86,8 @@ namespace osl
        * Record と比べて cut できるかどうかを判定する.
        * @return cut できるかどうか
        * @param val cut 出来る場合は upper/lower bound が入る
-       * @param bestMoveExtension 真の場合 window を越えていても
-       *   詰でないと cut しない．一度同じ深さで探索した手を，
+       * @param bestMoveExtension 真の場合，window を越えていても
+       *   かなり深く読んだ結果でないと cut しない．一度同じ深さで探索した手を，
        *   これから読む手の確率を高くとることで延長する時に使用するため
        */
       template <class Recorder>
@@ -96,28 +96,25 @@ namespace osl
 			 NullWindow w,
 			 int& val, const Recorder& recorder)
       {
+	const int lookUpLimit = (bestMoveExtension ? limit + 200 : limit);
 	int tableVal;
-	if (record.template hasGreaterLowerBound<P>(limit, w.beta(), tableVal))
+	if (record.template hasGreaterLowerBound<P>
+	    (lookUpLimit, w.beta(), tableVal))
 	{
 	  assert(eval_t::isEvalValueConsistent(tableVal));
 	  recorder.tableHitLowerBound(P, tableVal, w.beta(), limit);
-	  if ((! bestMoveExtension)
-	      || EvalBase::isWinValue(P, tableVal))
-	  {
-	    val = tableVal;
-	    return true;
-	  }
+
+	  val = tableVal;
+	  return true;
 	} 
-	if (record.template hasLesserUpperBound<P>(limit, w.alpha(), tableVal))
+	if (record.template hasLesserUpperBound<P>
+	    (lookUpLimit, w.alpha(), tableVal))
 	{
 	  assert(eval_t::isEvalValueConsistent(tableVal));
 	  recorder.tableHitUpperBound(P, tableVal, w.alpha(), limit);
-	  if ((! bestMoveExtension)
-	      || EvalBase::isWinValue(alt(P), tableVal))
-	  {
-	    val = tableVal;
-	    return true;
-	  }
+
+	  val = tableVal;
+	  return true;
 	}
 	return false;
       }

@@ -194,7 +194,14 @@ examineMoves(QuiescenceRecord *record, int& curVal,
       {
 	alpha = result;
 	if (hasRecord)
-	  record->setLowerBound(depth, curVal, move);
+	{
+	  // 取り合いの結果詰なら本当に詰
+	  if (base_t::isWinValue(P, curVal))
+	    record->setLowerBound(SearchTable::CheckMateSpecialDepth, 
+				  curVal, move);
+	  else
+	    record->setLowerBound(depth, curVal, move);
+	}
 	if (EvalTraits<P>::notLessThan(result, beta))
 	  return true;
       }
