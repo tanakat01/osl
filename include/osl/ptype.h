@@ -55,7 +55,7 @@ namespace osl{
     return static_cast<int>(ptype)>GOLD; 
   }
   
-  // promoteしていないptypeを与えてもよい
+  /** promoteしていないptypeを与えてもよい */
   inline Ptype unpromote(Ptype ptype) {
     assert(isPiece(ptype));
     Ptype ret=static_cast<Ptype>(static_cast<int>(ptype)|8); 
@@ -63,7 +63,7 @@ namespace osl{
     return ret;
   }
   
-  // promote不可のptypeを与えてはいけない．
+  /** promote不可のptypeを与えてはいけない．*/
   inline Ptype promote(Ptype ptype) {
     assert(canPromote(ptype));
     Ptype ret=static_cast<Ptype>(static_cast<int>(ptype)-8); 
