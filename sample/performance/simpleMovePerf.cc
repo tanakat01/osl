@@ -16,6 +16,7 @@
 #include "osl/generateAllMoves.tcc"
 #include "osl/applyMove.h"
 #include "osl/storeMoveAction.h"
+#include "osl/doUndoMoveLock.h"
 #include <time.h>
 #include <sys/time.h>
 
@@ -30,13 +31,14 @@ int maxVal=0;
 template<Player P,typename State,bool isMoveEval>
 void nextMoves(State& state,int level);
 
-template<Player P,bool isMoveEval>
+template<class State, Player P,bool isMoveEval>
 struct DoUndoHelper{
+  State& state;
   int level;
-  DoUndoHelper(int level):level(level){}
-  template<class State>
-  void operator()(State& s,Position p){
-    nextMoves<P,State,isMoveEval>(s,level);
+    
+  DoUndoHelper(State& s, int level) : state(s), level(level){}
+  void operator()(Position p){
+    nextMoves<P,State,isMoveEval>(state,level);
   }
 };
 
@@ -55,7 +57,7 @@ template<Player P,typename State,bool isMoveEval>
 void nextMoves(State& state,int level){
   if(level>maxLevel) return;
   MoveVector moves;
-  DoUndoHelper<PlayerTraits<P>::opponent,isMoveEval> helper(level+1);
+  DoUndoHelper<State,PlayerTraits<P>::opponent,isMoveEval> helper(state, level+1);
   StoreMoveAction action(moves);
   GenerateAllMoves<BitSimpleState,StoreMoveAction>::generateMoves(P,state,action);
   size_t size=moves.size();
@@ -69,50 +71,88 @@ void nextMoves(State& state,int level){
 template<Player P,typename State,bool isMoveEval>
 void nextMovesDirect(State& state,int level);
 
-template<Player P,bool isMoveEval>
+template<class State,Player P,bool isMoveEval>
 struct CallNextMoves{
+  State& state;
   int level;
-  CallNextMoves(int level):level(level){}
+  CallNextMoves(State& s, int level) : state(s), level(level){}
 
-  template<class State>
-  void operator()(State& s,Position p){
-    nextMovesDirect<P,State,isMoveEval>(s,level);
+  void operator()(Position p){
+    nextMovesDirect<P,State,isMoveEval>(state,level);
   }
 };
 
 template<typename State,Player P,bool isMoveEval>
 struct DirectCallAction{
+  State& state;
   int level;
-  DirectCallAction(int level):level(level){}
-  void doSimpleMove(State& state,Position from,Position to,Ptype ptype, bool isPromote,Player p){
+  DirectCallAction(State& s, int level) : state(s), level(level){}
+  typedef CallNextMoves<State,PlayerTraits<P>::opponent,isMoveEval> next_t;
+  void receiveSimpleMove(Position from,Position to,Ptype ptype, bool isPromote,Player p){
 
     moveCount++;
-    CallNextMoves<PlayerTraits<P>::opponent,isMoveEval> caller(level);
-    ApplyDoUndoSimpleMove<State>::template doUndoSimpleMove<State,CallNextMoves<PlayerTraits<P>::opponent,isMoveEval> >
+    next_t caller(state,level);
+    ApplyDoUndoSimpleMove<State>::template doUndoSimpleMove<next_t>
       (state,from,to,promoteMask(isPromote),caller);
   }
-  void doUnknownMove(State& state,Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p){
-    CallNextMoves<PlayerTraits<P>::opponent,isMoveEval>  caller(level);
+  void receiveUnknownMove(Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p){
+    next_t  caller(state,level);
     moveCount++;
     if(p1==PIECE_EMPTY)
-      ApplyDoUndoSimpleMove<State>::template doUndoSimpleMove<State,CallNextMoves<PlayerTraits<P>::opponent,isMoveEval> >
+      ApplyDoUndoSimpleMove<State>::template doUndoSimpleMove<next_t>
 	(state,from,to,promoteMask(isPromote),caller);
     else
-      ApplyDoUndoCaptureMove<State>::template doUndoCaptureMove<State,CallNextMoves<PlayerTraits<P>::opponent,isMoveEval>  >
+      ApplyDoUndoCaptureMove<State>::template doUndoCaptureMove<next_t>
 	(state,from,to,p1,promoteMask(isPromote),caller);
   }
-  void doPutMove(State& state,Position to,Ptype ptype,Player p){
+  void receivePutMove(Position to,Ptype ptype,Player p){
     moveCount++;
-    CallNextMoves<PlayerTraits<P>::opponent,isMoveEval>  caller(level);
-    ApplyDoUndoPutMove<State>::template doUndoPutMove<State,CallNextMoves<PlayerTraits<P>::opponent,isMoveEval>  >(state,to,ptype,caller);
+    next_t  caller(state, level);
+    ApplyDoUndoPutMove<State>::template doUndoPutMove<next_t>(state,to,ptype,caller);
   }
 };
 
 template<Player P,typename State,bool isMoveEval>
 void nextMovesDirect(State& state,int level){
   if(level>maxLevel) return;
-  DirectCallAction<State,P,isMoveEval> action(level+1);
+  DirectCallAction<State,P,isMoveEval> action(state, level+1);
   GenerateAllMoves<State,DirectCallAction<State,P,isMoveEval> >::template generateMoves<P>(state,action);
+}
+
+template<Player P>
+void nextMovesDirectLock(BitSimpleState& state,int level);
+template<Player P>
+struct DirectLockAction
+{
+  BitSimpleState& state;
+  int level;
+  DirectLockAction(BitSimpleState& s, int level) : state(s), level(level){}
+  void receiveSimpleMove(Position from,Position to,Ptype ptype, bool isPromote, Player)
+  {
+    moveCount++;
+    DoUndoMoveLock lock(state, newMove(from, to, ptype, PTYPE_EMPTY, isPromote, P));
+    nextMovesDirectLock<PlayerTraits<P>::opponent>(state, level);
+  }
+  void receiveUnknownMove(Position from,Position to,Piece p1,Ptype ptype,bool isPromote, Player)
+  {
+    moveCount++;
+    DoUndoMoveLock lock(state, newMove(from, to, ptype, PTYPE_EMPTY, isPromote, P));
+    nextMovesDirectLock<PlayerTraits<P>::opponent>(state, level);
+  }
+  void receivePutMove(Position to,Ptype ptype,Player)
+  {
+    moveCount++;
+    DoUndoMoveLock lock(state, newPut(to, ptype, P));
+    nextMovesDirectLock<PlayerTraits<P>::opponent>(state, level);
+  }
+};
+
+template<Player P>
+void nextMovesDirectLock(BitSimpleState& state,int level){
+  if(level>maxLevel)
+    return;
+  DirectLockAction<P> action(state, level+1);
+  GenerateAllMoves<BitSimpleState,DirectLockAction<P> >::template generateMoves<P>(state,action);
 }
 
 int main(int argc,char **argv){
@@ -121,15 +161,18 @@ int main(int argc,char **argv){
   bool hashMode=false;
   bool evalMode=false;
   bool evalMoveMode=false;
+  bool lockMode = false;
   int level=3;
   extern char *optarg;
 
   char c;
-  while ((c = getopt(argc, argv, "l:dehEm")) != EOF)
+  while ((c = getopt(argc, argv, "l:LdehEm")) != EOF)
   {
     switch(c)
     {
     case 'l':	level=atoi(optarg);
+      break;
+    case 'L':	lockMode = true;
       break;
     case 'd':	directMode=true;
       break;
@@ -215,7 +258,15 @@ int main(int argc,char **argv){
   }
   else if(directMode){
     std::cerr << "directMode" << std::endl;
-    nextMovesDirect<BLACK,BitSimpleState,false>(state,0);
+    if (lockMode)
+    {
+      std::cerr << "lockMode" << std::endl;
+      nextMovesDirectLock<BLACK>(state,0);
+    }
+    else
+    {
+      nextMovesDirect<BLACK,BitSimpleState,false>(state,0);
+    }
   }
   else{
     nextMoves<BLACK,BitSimpleState,false>(state,0);
@@ -223,3 +274,7 @@ int main(int argc,char **argv){
   std::cerr << "maxLevel=" << maxLevel << ",moveCount=" << moveCount <<
     ",putCount=" << putCount << std::endl;
 }
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

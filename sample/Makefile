@@ -6,13 +6,14 @@ GXX	 = g++
 #
 # type make RELEASE=yes to build optimized programs
 ifdef RELEASE
+OSL_LIB_DIR=../release
 else
 DEBUG = true
+OSL_LIB_DIR=../lib
 endif
 
 OSL_ADD_INCLUDE_DIR=../include
 OSL_INCLUDE_DIR=$(OSL_ADD_INCLUDE_DIR)/osl
-OSL_LIB_DIR=../lib
 INCLUDES = -I$(OSL_ADD_INCLUDE_DIR)
 
 # INCLUDES =  -I/usr/local/lib/glib/include -I/usr/lib/glib/include -I/usr/include/gtk-1.2/ -I/usr/include/glib-1.2/

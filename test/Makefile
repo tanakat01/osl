@@ -79,7 +79,7 @@ GXX=g++
 %Test: %Test.o $(OSL_LIB_DIR)/libosl.a testOne.o
 	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
 # make binary forcibly adding -O0 flags so that gdb can well trace the program
-%Test.gdb: %Test.cc %Test.o
+%Test.gdb: %Test.cc %Test.o $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(CXXFLAGS) -o $@ -O0 testOne.cc $< $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
 
 -include $(patsubst %.cc,.deps/%.d,$(SRCS))
