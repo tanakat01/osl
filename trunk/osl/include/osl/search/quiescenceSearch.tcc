@@ -146,12 +146,10 @@ examineMoves(int& curVal, const MoveVector& moves, int& alpha, int beta, int dep
 	continue;
     }
     
-    // std::cerr << "+ " << depth << " " << move << " " << alpha << " " << beta << "\n";
     int result;
     QSearchNextMove<QuiescenceSearch,P> 
       helper(result, this, alpha, beta, depth, newEv);
     ApplyMove<P>::doUndoMove(state, move, helper);
-    // std::cerr << "- " << depth << " " << move << " " << result << "\n";
     if (EvalTraits<P>::betterThan(result, curVal))
     {
       curVal = result;

@@ -23,7 +23,6 @@ class MtdfTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testProblems2);
   CPPUNIT_TEST(testProblems3);
   CPPUNIT_TEST_SUITE_END();
-  osl::search::SimpleHashTable nullTable;
 
   void testProblems(SearchRecorder& recorder,
 		    const Problem *problems, int numProblems, int depth);
@@ -35,15 +34,23 @@ public:
   void testProblems1();
   void testProblems2();
   void testProblems3();
+  bool verbose() const
+  {
+#if 1
+    extern bool isShortTest;
+    return ! isShortTest;
+#else
+    return true;
+#endif
+  }
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(MtdfTest);
 
-
 const Move move61rook = newMove(OFFBOARD,newPosition(6,1),ROOK,PTYPE_EMPTY,false,BLACK);
 const Move move5364uma = newMove(newPosition(5,3),newPosition(6,4),PBISHOP,PAWN,false,BLACK);
 
-MtdfTest::MtdfTest() : nullTable(0,0,false)
+MtdfTest::MtdfTest() 
 {
 }
 
@@ -52,6 +59,7 @@ void MtdfTest::testConstruct()
   osl::SearchRecorder recorder("MtdfTest.testShow");
   EvalHashEffectState eState((SimpleState(HIRATE)));
 
+  SimpleHashTable nullTable(0,0,verbose());
   Mtdf mtdfSearcher(eState,nullTable,recorder);
 }
 
@@ -76,6 +84,7 @@ void MtdfTest::testProblems(SearchRecorder& recorder,
   {
     recorder.setLogMargin(100);
     EvalHashEffectState eState((CsaString(problems[i].state).getInitialState()));
+    SimpleHashTable nullTable(0,0,verbose());
     Mtdf mtdfSearcher(eState, nullTable, recorder);
 
     recorder.stream() << "\nfile " << i << " limit " << depth << "\n";

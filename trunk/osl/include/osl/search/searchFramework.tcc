@@ -375,8 +375,7 @@ move_generation_failure:
   recorder.recordTerminal(maxVal, curLimit);
   if (record)
     policy.recordToTable(P, record, curLimit, MoveLogProb(), maxVal);
-  assert(eval_t::isEvalValueConsistent(maxVal)
-	 || (std::cerr << maxVal << " " << policy.window().alpha() << "\n",0));
+  assert(eval_t::isEvalValueConsistent(maxVal));
   return maxVal;
 }
 
