@@ -30,7 +30,7 @@ generate(const CategoryEnv& env, MoveLogProbVector& out, int *indices)
   const Ptype target = getPtype(env.history->lastMove());
   MoveVector moves;
   move_action::Store store(moves);
-  move_generator::AddEffect<NumEffectState,move_action::Store>::generateMoves
+  move_generator::GenerateAddEffect<false>::generate
     (env.state->getTurn(), *env.state, getTo(lastMove), store);
 
   for (size_t i=0; i<moves.size(); ++i)

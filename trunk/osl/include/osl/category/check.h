@@ -25,8 +25,8 @@ namespace osl
 	move_action::Store store(out);
 	const Position target = 
 	  env.state->getKingPosition(alt(env.state->getTurn()));
-	move_generator::AddEffect<CategoryEnv::effect_state_t,move_action::Store>::
-	  generateMoves(env.state->getTurn(), *env.state, target, store);
+	move_generator::GenerateAddEffect<false>::
+	  generate(env.state->getTurn(), *env.state, target, store);
       }
     };
 
