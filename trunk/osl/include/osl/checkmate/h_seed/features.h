@@ -16,11 +16,23 @@ namespace osl
       public:
 	virtual ~Features();
 	virtual void load(std::istream&)=0;
+	virtual void save(std::ostream&)=0;
 
 	virtual const stat::SparseInstance makeInstance() const=0;
 	virtual const char *name() const=0;
 	virtual int maxIndex() const=0;
       };
+
+      inline std::ostream& operator<<(std::ostream& os, const Features& f)
+      {
+	f.save(os);
+	return os;
+      }
+      inline std::istream& operator>>(std::istream& is, Features& f)
+      {
+	f.load(is);
+	return is;
+      }
       
     } // namespace h_seed
   } // namespace checkmate
