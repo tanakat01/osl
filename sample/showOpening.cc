@@ -7,8 +7,9 @@
 
 using namespace osl;
 using namespace osl::record;
+using namespace osl::record::opening;
 
-void printStats(OpeningBook& book, int index)
+void printStats(WinCountBook& book, int index)
 {
   std::cout << "Win: " << book.getWinCount(index)
 	    << "\t"
@@ -16,7 +17,7 @@ void printStats(OpeningBook& book, int index)
 	    << std::endl;
 }
 
-void printNextMoves(OpeningBook& book, OpeningBookTracer& tracer,
+void printNextMoves(WinCountBook& book, OpeningBookTracer& tracer,
 		    SimpleState* state)
 {
   std::cout << "<moves>" << std::endl;
@@ -48,7 +49,7 @@ void printNextMoves(OpeningBook& book, OpeningBookTracer& tracer,
 int main(int argc, char **argv)
 {
   std::string bookFilename = "../data/joseki.dat";
-  OpeningBook book(bookFilename.c_str());
+  WinCountBook book(bookFilename.c_str());
   OpeningBookTracer tracer(book);
   SimpleState state(HIRATE);
 
