@@ -3,7 +3,7 @@
 #ifndef PIECEMASK64_H
 #define PIECEMASK64_H
 
-#include "osl/mask.h"
+#include "osl/misc/mask.h"
 
 namespace osl
 {
@@ -17,18 +17,18 @@ namespace osl
     static int numToIndex(int num){ return 0; }
     static int numToOffset(int num){ return num; }
     PieceMask64() { resetAll(); }
-    explicit PieceMask64(Mask64 const& m):mask(m) {}
+    explicit PieceMask64(misc::Mask64 const& m):mask(m) {}
   protected:
-    Mask64& writableMask(int) { return mask; }
+    misc::Mask64& writableMask(int) { return mask; }
   public:
-    const Mask64& getMask(int) const { return mask; }
+    const misc::Mask64& getMask(int) const { return mask; }
     void resetAll()
     {
-      mask=Mask64::makeDirect(0uLL);
+      mask=misc::Mask64::makeDirect(0uLL);
     }
     void setAll()
     {
-      mask=Mask64::makeDirect(0xffffffffffuLL);
+      mask=misc::Mask64::makeDirect(0xffffffffffuLL);
     }
     PieceMask64& operator^=(const PieceMask64& o)
     {
