@@ -1,17 +1,4 @@
-#include "effectTest.h"
-#include "recursiveDoUndoMove.h"
-
 #include "osl/applyMove.h"
-#if 0
-#include "osl/nullPieceEffect.h"
-#include "osl/nullBoardEffect.h"
-#include "osl/numComplexEffect.h"
-#include "osl/rotBitmapEffect.h"
-#include "osl/rotEagerEffect.h"
-#endif
-#include "osl/numSimpleEffect.h"
-#include "osl/numSimpleEffect.tcc"
-
 #include "osl/numEffectState.h"
 #include "osl/record.h"
 #include "osl/csa.h"
@@ -20,12 +7,39 @@
 #include <iomanip>
 #include <fstream>
 #include <vector>
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+#include "recursiveDoUndoMove.h"
+
+class effectTest : public CppUnit::TestFixture {
+  CPPUNIT_TEST_SUITE( effectTest );
+  CPPUNIT_TEST( testShow );
+  CPPUNIT_TEST( testMove );
+  CPPUNIT_TEST( testCsaFiles );
+  CPPUNIT_TEST( testSpeed );
+  CPPUNIT_TEST( testSortedEffect );
+  CPPUNIT_TEST( testHasEffectDir );
+  CPPUNIT_TEST( testKingCanBeCaptured );
+  CPPUNIT_TEST_SUITE_END();
+ private:
+  osl::BitSimpleState state;
+ public:
+  effectTest();
+  void testShow();
+  void testCsaFiles();
+  void testMove();
+  void testSpeed();
+  void testSortedEffect();
+  void testHasEffectDir();
+  void testKingCanBeCaptured();
+};
+
 
 CPPUNIT_TEST_SUITE_REGISTRATION(effectTest);
 
 using namespace osl;
 
-void effectTest::setUp(){
+effectTest::effectTest(){
   state=CsaString(
 "P1-KY-KE *  *  *  *  *  *  * \n"
 "P2 *  *  *  *  *  * -KI-OU * \n"

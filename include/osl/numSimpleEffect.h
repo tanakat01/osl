@@ -345,7 +345,7 @@ namespace osl {
      * @param action たとえば AlwayMoveAction
      */
     template<class ActualState,Player P,class Action>
-    void forSortedEffect(Position pos,Action & action);
+    void forEachEffect(Position pos,Action & action);
 
     /** 
      * pos にある駒を取る move を生成して action の member を呼び出す
@@ -353,9 +353,36 @@ namespace osl {
      * @param piece  これ以外の駒を使う
      */
     template<class ActualState,Player P,class Action>
-    void forSortedEffectNotBy(Position pos,Piece piece,Action & action);
+    void forEachEffectNotBy(Position pos,Piece piece,Action & action);
     
+
+    /** 速度重視ではなく，実装時間重視 
+     * pos にある駒を取る move を生成して action の member を呼び出す
+     * @param action たとえば AlwayMoveAction
+     */
+    template<class ActualState,Player P,class Action>
+    void forSortedEffect(Position pos,Action & action);
+
   };
+
+  template<class State>
+  template<class ActualState,Player P,class Action>
+  void NumSimpleEffect<State>::forEachEffect(Position pos,Action & action){
+    forSortedEffect<ActualState,P,Action>(pos,action);
+  }
+
+  template<class State>
+  template<class ActualState,Player P,class Action>
+  void NumSimpleEffect<State>::forEachEffectNotBy(Position pos,Piece piece,Action & action){
+    forEachEffectNotBy<ActualState,P,PAWN,Action>(pos,piece,action);
+    forEachEffectNotBy<ActualState,P,LANCE,Action>(pos,piece,action);
+    forEachEffectNotBy<ActualState,P,KNIGHT,Action>(pos,piece,action);
+    forEachEffectNotBy<ActualState,P,SILVER,Action>(pos,piece,action);
+    forEachEffectNotBy<ActualState,P,GOLD,Action>(pos,piece,action);
+    forEachEffectNotBy<ActualState,P,BISHOP,Action>(pos,piece,action);
+    forEachEffectNotBy<ActualState,P,ROOK,Action>(pos,piece,action);
+    forEachEffectNotBy<ActualState,P,KING,Action>(pos,piece,action);
+  }
 
   template<class State>
   template<class ActualState,Player P,class Action>
@@ -369,18 +396,7 @@ namespace osl {
     forEachEffect<ActualState,P,ROOK,Action>(pos,action);
     forEachEffect<ActualState,P,KING,Action>(pos,action);
   }
-  template<class State>
-  template<class ActualState,Player P,class Action>
-  void NumSimpleEffect<State>::forSortedEffectNotBy(Position pos,Piece piece,Action & action){
-    forEachEffectNotBy<ActualState,P,PAWN,Action>(pos,piece,action);
-    forEachEffectNotBy<ActualState,P,LANCE,Action>(pos,piece,action);
-    forEachEffectNotBy<ActualState,P,KNIGHT,Action>(pos,piece,action);
-    forEachEffectNotBy<ActualState,P,SILVER,Action>(pos,piece,action);
-    forEachEffectNotBy<ActualState,P,GOLD,Action>(pos,piece,action);
-    forEachEffectNotBy<ActualState,P,BISHOP,Action>(pos,piece,action);
-    forEachEffectNotBy<ActualState,P,ROOK,Action>(pos,piece,action);
-    forEachEffectNotBy<ActualState,P,KING,Action>(pos,piece,action);
-  }
+
   template<class State>
   inline bool operator!=(const NumSimpleEffect<State>& s1,
 			 const NumSimpleEffect<State>& s2){

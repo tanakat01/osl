@@ -1,19 +1,32 @@
-#include "boardTest.h"
 #include "osl/board.h"
 #include "osl/bitXmask.h"
 #include <iomanip>
 #include <iostream>
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+
 using namespace osl;
 
-CPPUNIT_TEST_SUITE_REGISTRATION(boardTest);
+class boardTest : public CppUnit::TestFixture {
+  CPPUNIT_TEST_SUITE( boardTest );
+  CPPUNIT_TEST( testConversion );
+  CPPUNIT_TEST( testOnBoard );
+  CPPUNIT_TEST( testIsValid );
+  CPPUNIT_TEST( testOffsetShow );
+  CPPUNIT_TEST( testOffsetSub );
+  CPPUNIT_TEST( testOffsetAdd );
+  CPPUNIT_TEST_SUITE_END();
+ public:
+  void testConversion();
+  void testOnBoard();
+  void testIsValid();
+  void testOffsetShow();
+  void testOffsetSub();
+  void testOffsetAdd();
+};
 
-void boardTest::testShow(){
-  Position p0=newPosition(8,3);
-  BitXmask xMask;
-  clearAll(xMask);
-  set(xMask,getX(p0));
-  std::cout << p0 << ',' << xMask ;
-}
+
+CPPUNIT_TEST_SUITE_REGISTRATION(boardTest);
 
 void boardTest::testConversion(){
   for(int x=9;x>=1;x--)
@@ -65,13 +78,4 @@ void boardTest::testOffsetAdd(){
   p-=newOffset(-5,3);
   CPPUNIT_ASSERT( p==newPosition(9,6));
 
-}
-void boardTest::testXmaskConversion(){
-#if 0
-  for(int x=9;x>0;x--)
-    for(int y=1;y<=9;y++){
-      Position pos=newPosition(x,y);
-      CPPUNIT_ASSERT( newXmask(pos) != XMASK_NULL );
-    }
-#endif
 }
