@@ -35,6 +35,12 @@ namespace osl
     void pop_back() { --index; }
     void clear() { index = 0; }
 
+    void erase(const T& e)
+    {
+      const iterator new_end = std::remove(begin(), end(), e);
+      index -= (end() - new_end);
+    }
+
     /** 重複する要素を取り除く */
     void unique()
     {
@@ -46,7 +52,7 @@ namespace osl
     size_t size() const { return index; }
     bool empty() const { return size() == 0; }
     size_t capacity() const { return Capacity; }
-    
+
     T const& operator[] (size_t i) const
     {
       assert(i < size());
