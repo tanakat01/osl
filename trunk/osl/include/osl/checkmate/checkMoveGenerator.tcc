@@ -35,7 +35,7 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
       // TODO: 効率をなんとかする
       MoveVector attack;
       move_action::Store storeAttack(attack);
-      move_generator::AddEffect<effect_state_t, move_action::Store>::
+      move_generator::AddEffect<effect_state_t, move_action::Store,true>::
 	template generateMoves<P>(state,targetKing,storeAttack);
       MoveVector escape;
       move_action::Store storeEscape(escape);
@@ -50,7 +50,7 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
     else
     {
       move_action::Store store(moves);
-      move_generator::AddEffect<effect_state_t, move_action::Store>::
+      move_generator::AddEffect<effect_state_t, move_action::Store,true>::
 	template generateMoves<P>(state,targetKing,store);
     }
   }

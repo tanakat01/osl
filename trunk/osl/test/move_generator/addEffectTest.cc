@@ -231,6 +231,8 @@ void AddEffectTest::testOpen(){
 
 template<typename State> 
 static bool isAddEffectMove(State& state,Position pos,Move move){
+  // 自分で動いて元のpositionに利きをつける手は含まない
+  if(getFrom(move)==pos) return false;
   DoUndoMoveLock lock(state, move);
   const bool flag=state.hasEffectBy(getPlayer(move),pos);
   return flag;
@@ -250,6 +252,8 @@ static void testMoveFile(const std::string& fileName){
     for(int y=1;y<=9;y++)
       for(int x=9;x>0;x--){
 	Position pos=newPosition(x,y);
+	// 次の1行はaddEffect.hのバグの範囲を突き止めるためのテスト
+	//	if(eState.hasEffectBy(eState.getTurn(),pos)) continue;
 	MoveVector effectMoves;
 	Store storeEffect(effectMoves);
 	AddEffect<State,Store>::

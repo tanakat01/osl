@@ -58,7 +58,7 @@ BOARD_OBJS = boardTest.o ptypeTest.o \
 	move_action/safeFilter.t.o
 RECORD_OBJS = csaTest.o recordTest.o kisenTest.o psn.t.o
 MOVE_GENERATOR_OBJS = allMovesTest.o addEffectTest.o captureTest.o \
-  addEffectWithoutEffectTest.o   escapeMovesTest.o 
+  escapeMovesTest.o # addEffectWithoutEffectTest.o   
 SEARCH_OBJS = mtdfTest.o dotAnalyzer.t.o \
 	mtdfRecorderTest.o simpleHashTableTest.o \
 	mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \

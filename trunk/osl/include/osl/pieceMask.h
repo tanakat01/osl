@@ -24,11 +24,11 @@ namespace osl{
     CArray<mask_t,2> mask;
 #endif
   public:
-    PieceMask(){
+    explicit PieceMask(){
       clearAll();
     }
 #ifdef FAST_INT64
-    PieceMask(mask_t const& m):mask(m){
+    explicit PieceMask(mask_t const& m):mask(m){
     }
     mask_t& getMask(int index){
       return mask;
@@ -50,7 +50,7 @@ namespace osl{
       return ::hasMultipleBit(mask);
     }
 #else
-    PieceMask(mask_t const& m1,mask_t const& m2){
+    explicit PieceMask(mask_t const& m1,mask_t const& m2){
       mask[0]=m1; mask[1]=m2;
     }
     mask_t& getMask(int index){
