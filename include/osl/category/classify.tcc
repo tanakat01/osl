@@ -24,7 +24,7 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
     // TODO: ここで分類/確率を調べるコードを効率化したい
     // 例えば，drop moveではCaptureやPromoteはないなど
     const int max = env.limit+1;
-    const int prob = getProb(SubCategories(), env, *p, max);
+    const int prob = getMinProb(SubCategories(), env, *p, max);
     assert(prob);
     if (prob < max)
       out.push_back(*p,prob);

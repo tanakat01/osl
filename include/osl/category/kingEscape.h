@@ -7,6 +7,7 @@
 #include "osl/category/categoryTraits.h"
 #include "osl/generateEscapeMoves.h"
 #include "osl/storeMoveAction.h"
+#include "osl/neighboring8.h"
 namespace osl
 {
   namespace category
@@ -47,6 +48,40 @@ namespace osl
       static const bool cutIfGenerate = true;
     };
 
+    struct EnteringKing
+    {
+      static const ProbabilityType probType = FIXED;
+      static int fixedProb() { return 700; } // いくつか分からないが PtypePosition に任せると 2000 になるので
+      static const char *getName() { return "EnteringKing"; }
+
+      static bool isInCategory(const CategoryEnv& env, Move move)
+      {
+	return (getPtype(move) == KING)
+	  && canPromotePosition(getPlayer(move), getTo(move));
+      }
+    };
+
+    /**
+     * 動いた(drop含む)後の場所から動いた駒が自玉の8近傍に利く
+     */
+    struct DirectDefenseToKing8
+    {
+      static const ProbabilityType probType = FIXED;
+      // DirectAttackToPtypeAroundKing8 が 660-900 だったので適当に
+      static int fixedProb() { return 800; }
+      static const char *getName() { return "DirectDefenseToKing8"; }
+    public:
+      static bool isInCategory(const CategoryEnv& env, Move move)
+      {
+	const PtypeO ptypeo = getPtypeO(move);
+	const Position to = getTo(move);
+	const Position kingPosition =
+	  env.state->getKingPosition(env.state->getTurn());
+	return Neighboring8::hasEffectFromNeighboring8
+	  (*env.state, ptypeo, to, kingPosition);
+      }
+    };
+    
   } // namespace category
 } // namespace osl
 

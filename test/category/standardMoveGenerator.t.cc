@@ -7,6 +7,7 @@
 #include "osl/stat/histogram.h"
 #include "osl/stat/average.h"
 #include "osl/moveStack.h"
+#include "osl/moveLogProbSet.h"
 #include "osl/pieceEval.h"
 #include "osl/record.h"
 #include "osl/csa.h"
@@ -38,7 +39,7 @@ static void testFile(std::string const& fileName)
   NumEffectState state(rec.getInitialState());
   const std::vector<osl::Move> moves=rec.getMoves();
   MoveStack history;
-  const size_t limit = 2000;	// 本当は1000くらいに下げたい
+  const size_t limit = 1500;	// 理想は800位?
   CategoryEnv env(&state, limit, &history);
 
   stat::Histogram stat(200,10);
@@ -47,11 +48,21 @@ static void testFile(std::string const& fileName)
   for (size_t i=0; i<moves.size(); ++i)
   {
     const Move move = moves[i];
+
+    // 合法手生成のテスト
+    {
+      MoveLogProbSet allMoves;
+      CategoryListUtil::gatherAllMoves<StandardMoveGenerator>(env, allMoves);
+      for (MoveLogProbSet::iterator p=allMoves.begin(); p!=allMoves.end(); ++p)
+	CPPUNIT_ASSERT(state.isAlmostValidMove(p->getMove()));
+    }
+    // 確率のテスト
     int order=0;
     const char *category=0;
     OrderOfMove orderAnalyzer(env, move, &order, category);
     const MoveLogProb found = orderAnalyzer.generate(StandardMoveGenerator());
-    CPPUNIT_ASSERT(found.validMove());
+    CPPUNIT_ASSERT(found.validMove()
+		   || (std::cerr << state << move << "\n", 0));
     stat.add(found.getLogProb());
     // std::cerr << "order " << order << " " << category << "\n";
     orderAverage.add(order);

@@ -44,7 +44,7 @@ namespace osl
     struct ContinueCapture
     {
       static const ProbabilityType probType = FIXED;
-      static size_t fixedProb() { return 325; }
+      static int fixedProb() { return 325; }
       static const char *getName() { return "ContinueCapture"; }
       static bool isEffective(const CategoryEnv& env)
       {

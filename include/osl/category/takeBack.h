@@ -21,7 +21,7 @@ namespace osl
     {
       static const ProbabilityType probType = STANDARD;
       static size_t minProb() { return 0; }
-      // static size_t fixedProb() { return 158; }
+      // static int fixedProb() { return 158; }
       static const ProbTable probTable;
       static const char *getName() { return "TakeBack"; }
       static bool isEffective(const CategoryEnv& env)
