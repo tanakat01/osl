@@ -116,7 +116,7 @@ endif
 
 phony-mkdir:
 	-mkdir effect_action move_generator move_classifier \
-	  search search/analyzer utility \
+	  search search/analyzer utility ntesuki \
 	  checkmate checkmate/h_estimator checkmate/h_seed checkmate/analyzer \
 	  category stat record > /dev/null 2>&1 
 
