@@ -32,9 +32,9 @@ CXXFLAGS =  $(PROF) $(INCLUDES)
 
 all : mytest
 
-O_FILES = ptype.o player.o board.o piece.o state.o record.o csa.o move.o direction.o makeAllMoves.o doAllMoves.o
+O_FILES = ptype.o player.o board.o piece.o state.o record.o csa.o move.o direction.o makeAllMoves.o doAllMoves.o doAddEffectMoves.o
 
-TEST_O_FILES = mytest.o boardTest.o ptypeTest.o playerTest.o pieceTest.o stateTest.o recordTest.o csaTest.o tmpTest.o directionTest.o makeAllMovesTest.o doAllMovesTest.o
+TEST_O_FILES = mytest.o boardTest.o ptypeTest.o playerTest.o pieceTest.o stateTest.o recordTest.o csaTest.o tmpTest.o directionTest.o makeAllMovesTest.o doAllMovesTest.o doAddEffectMovesTest.o
 
 mytest.o : boardTest.h ptypeTest.h playerTest.h pieceTest.h stateTest.h recordTest.h csaTest.h tmpTest.h
 
@@ -77,6 +77,11 @@ makeAllMovesTest.o : makeAllMovesTest.h makeAllMoves.h state.h
 doAllMoves.o : doAllMoves.h state.h
 
 doAllMovesTest.o : doAllMovesTest.h doAllMoves.h state.h
+
+doAddEffectMoves.o : doAddEffectMoves.h state.h
+
+doAddEffectMovesTest.o : doAddEffectMovesTest.h doAddEffectMoves.h state.h
+
 
 csa.o : csa.h record.h
 
