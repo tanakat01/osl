@@ -36,12 +36,13 @@ void compositEvalTest::testLoad()
   CPPUNIT_ASSERT(piecePairEvalTable.loadFromBinaryFile(filename));
 }
 
-void compositEvalTest::testConsistent(){
+void compositEvalTest::testConsistent()
+{
   extern bool isShortTest;
   std::ifstream ifs("./kifdat/FILES");
   std::string fileName;
-  for(int i=0;i<(isShortTest ? 100 : 10) && (ifs >> fileName) ; i++){
-    if(fileName == "") 
+  for (int i=0;i<(isShortTest ? 100 : 10) && (ifs >> fileName) ; i++){
+    if (fileName == "") 
       break;
     fileName = "./kifdat/" + fileName;
 
@@ -51,18 +52,15 @@ void compositEvalTest::testConsistent(){
     HashEffectState hState(neState);
     CompositEvalHashEffectState eState(hState);
     std::vector<osl::Move> moves=rec.getMoves();
-    for(unsigned int i=0;i<moves.size();i++){
+    for (unsigned int i=0;i<moves.size();i++){
       Move move=moves[i];
       eState.doMove(move);
-      CPPUNIT_ASSERT( eState.isConsistent(true) 
-		      || (std::cout << eState << move << std::endl,0)
-	);
+      CPPUNIT_ASSERT(eState.isConsistent(true));
     }
-    for(int i=(int)(moves.size()-1);i>=0;i--){
+    for (int i=(int)(moves.size()-1);i>=0;i--){
       Move move=moves[i];
       eState.undoMove(move);
-      CPPUNIT_ASSERT(eState.isConsistent() 
-		     || (std::cout << eState << move << std::endl,0));
+      CPPUNIT_ASSERT(eState.isConsistent());
     }
   }
 }
@@ -75,8 +73,8 @@ void compositEvalTest::testDoUndoMove(){
   if (isShortTest)
     count=10;
   std::string fileName;
-  while((ifs >> fileName) && (++i<count)) {
-    if(fileName == "") 
+  while ((ifs >> fileName) && (++i<count)) {
+    if (fileName == "") 
       break;
     if (! isShortTest)
       std::cerr << fileName << " ";
