@@ -80,7 +80,8 @@ CHECKMATE_OBJS = dualCheckMateSearcherTest.o proofDisProofTest.o \
 	checkmateSearcherTest.o checkmateSearcherArrayTable.t.o \
 	checkmateSearcherPlain.t.o checkmateSearcherDominanceTable.t.o \
 	analyzer/proofTreeDepth.t.o \
-	h_estimator/nearKing24.t.o
+	h_estimator/nearKing24.t.o \
+	h_seed/nearKing24.t.o
 # ?	fixedDepthSearcher.t.o 
 NTESUKI_OBJS = ntesukiResult.t.o ntesukiRecord.t.o ntesukiTable.t.o idntesuki.t.o 
 # hashBoardEffectCheckmate.t.o

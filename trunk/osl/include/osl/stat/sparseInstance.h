@@ -15,9 +15,9 @@ namespace osl
     };
     struct SparseInstance : public vector<SparseElement> 
     {
-      double dot_product(const double *weight) const
+      double dot_product(const double *weight, double initial=0) const
       {
-	double sum = 0;
+	double sum = initial;
 	for (const_iterator p=begin(); p!=end(); ++p)
 	  sum += p->value * weight[p->index];
 	return sum;

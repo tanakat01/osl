@@ -1,10 +1,14 @@
 #include "recursiveDoUndoMove.h"
-#include "osl/simpleHashState.h"
 #include "osl/record/record.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
+
+#include "osl/simpleHashState.h"
 #include "osl/doUndoMoveLock.h"
+// SimpleHashState の DoUndoMoveLock 関係はinstantiate されていないので
 #include "osl/doUndoMoveLock.tcc"
+#include "osl/pawnMaskState.tcc"
+
 #include "doUndoMoveLockTest.h"
 #include <boost/scoped_array.hpp>
 #include <fstream>

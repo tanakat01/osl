@@ -1,4 +1,5 @@
 #include "osl/checkmate/h_estimator/nearKing24.h"
+#include "osl/checkmate/h_estimator/slowEval.h"
 #include "osl/record/csaString.h"
 
 #include <cppunit/TestCase.h>
@@ -7,20 +8,21 @@
 
 using namespace osl;
 using namespace osl::checkmate;
+using namespace osl::checkmate::h_seed;
 using namespace osl::checkmate::h_estimator;
 
-class NearKing24Test : public CppUnit::TestFixture 
+class EstimatorNearKing24Test : public CppUnit::TestFixture 
 {
-  CPPUNIT_TEST_SUITE(NearKing24Test);
-  CPPUNIT_TEST(testIO);
+  CPPUNIT_TEST_SUITE(EstimatorNearKing24Test);
+  CPPUNIT_TEST(testAttackH);
   CPPUNIT_TEST_SUITE_END();
 public:
-  void testIO();
+  void testAttackH();
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(NearKing24Test);
+CPPUNIT_TEST_SUITE_REGISTRATION(EstimatorNearKing24Test);
 
-void NearKing24Test::testIO()
+void EstimatorNearKing24Test::testAttackH()
 {
   NumEffectState state(CsaString(
 			      "P1+RY *  *  *  *  *  * -KE-KY\n"
@@ -36,11 +38,7 @@ void NearKing24Test::testIO()
 			      "P-00KI00KI00KE00KE00KY\n"
 			      "+\n").getInitialState());
   const NearKing24 n(state, BLACK);
-  std::ostringstream os;
-  os << n;
-  const std::string expected =
-    "0 1 2 0 2 0 0 	4 1 0 0 0 1 0 	86  0 0  0 0  0 1  0 1  -15 0  12 0  0 0  10 0  0 1  -15 0  10 0  13 0  10 2  -15 0  0 1  13 1  0 1  0 1  -15 0  0 1  -10 0  0 1  -6 0  -15 0  1350 ";
-  CPPUNIT_ASSERT_EQUAL(expected, os.str());
+  SlowEval::eval.reset(new NearKing24Squares());
 }
 
 // ;;; Local Variables:

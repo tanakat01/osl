@@ -14,10 +14,10 @@
 // 以下は lib で DoUndoMoveLock(PairEvalHashEffectState,..)
 // を instantiate していないために必要
 #include "osl/doUndoMoveLock.tcc"
-#include "osl/numSimpleEffect.tcc"
-#include "osl/hash.tcc"
-#include "osl/hash.tcc"
 #include "osl/eval.tcc"
+#include "osl/hash.tcc"
+#include "osl/numSimpleEffect.tcc"
+#include "osl/pawnMaskState.tcc"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
