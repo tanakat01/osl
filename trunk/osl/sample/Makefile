@@ -56,6 +56,7 @@ EVAL_SRCS = show-state.cc
 PPAIR_SRCS = pairdiff.cc pairedit.cc pairedit-defense.cc pairstat.cc 
 DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc \
 	printPtypeO.cc
+OPENING_SRCS = convert.cc showOpening.cc
 SRCS = generatorstat.cc make_move.cc \
 	checkstat.cc quiescencestat.cc random_play.cc \
 	showRecord.cc showOpening.cc convent.cc \
@@ -63,7 +64,8 @@ SRCS = generatorstat.cc make_move.cc \
 	$(patsubst %.cc,performance/%.cc,$(PERFORMANCE_SRCS)) \
 	$(patsubst %.cc,eval/%.cc,$(EVAL_SRCS)) \
 	$(patsubst %.cc,eval/ppair/%.cc,$(PPAIR_SRCS)) \
-	$(patsubst %.cc,debug/%.cc,$(DEBUG_SRCS))
+	$(patsubst %.cc,debug/%.cc,$(DEBUG_SRCS)) \
+	$(patsubst %.cc,opening/%.cc,$(OPENING_SRCS))
 
 
 PROGRAMS = $(SRCS:.cc=) 
@@ -76,8 +78,8 @@ CC = $(CXX)
 all: $(PROGRAMS)
 $(PROGRAMS): $(OSL_LIB_DIR)/libosl.a 
 
-convert: convert.o openingBookConverter.o
-openingBookConverter.o: openingBookConverter.cc openingBookConverter.h
+opening/convert: opening/convert.o opening/openingBookConverter.o
+opening/openingBookConverter.o: opening/openingBookConverter.cc opening/openingBookConverter.h
 
 clean: 
 	rm -f core *.o $(PROGNAME) nohup.out *~
