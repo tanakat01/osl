@@ -101,14 +101,14 @@ namespace osl{
      * の場合は特別処理をする。
      */
     template<Player P>
-    int computeDiffAfterMove(Move move) {
-      return ev.template computeDiffAfterMove<EvalState<State,EvalT>,P>(*this,move);
+    int computeDiffAfterMoveForRP(Move move) {
+      return ev.template computeDiffAfterMoveForRP<EvalState<State,EvalT>,P>(*this,move);
     }
-    int computeDiffAfterMove(Player p, Move move) {
+    int computeDiffAfterMoveForRP(Player p, Move move) {
       if (p==BLACK)
-	return computeDiffAfterMove<BLACK>(move);
+	return computeDiffAfterMoveForRP<BLACK>(move);
       else
-	return computeDiffAfterMove<WHITE>(move);
+	return computeDiffAfterMoveForRP<WHITE>(move);
     }
 
     /** SOMA なし */

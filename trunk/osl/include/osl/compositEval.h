@@ -38,10 +38,10 @@ namespace osl
     }
     /** 実現確率探索用 */
     template<class State,Player P>
-    int computeDiffAfterMove(State& state,Move move) const
+    int computeDiffAfterMoveForRP(State& state,Move move) const
     {
-      // pieceEval に任せる
-      return ev.computeDiffAfterMove<State,P>(state,move);
+      // pieceEval に任せる． composeValue してはいけない
+      return ev.computeDiffAfterMoveForRP<State,P>(state,move);
     }
 
     template<class State> 

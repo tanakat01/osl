@@ -179,7 +179,7 @@ namespace osl
 
     /** ¼Â¸½³ÎÎ¨Ãµº÷ÍÑ */
     template<class State,Player P>
-    int computeDiffAfterMove(State& state,Move move) const
+    int computeDiffAfterMoveForRP(State& state,Move move) const
     {
       return computeValWithMove<State,P>(state,move) - getVal();
     }

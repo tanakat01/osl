@@ -15,6 +15,8 @@ namespace osl
 {
   /**
    * [Position*(Player*Ptype)] ^2
+   *
+   * TODO: pieceEval にならって diffWithMove を作れば局面評価が速くなる．
    */
   class PiecePairEvalTable
   {
@@ -159,7 +161,7 @@ namespace osl
 
     /** 実現確率探索用 */
     template<class State,Player P>
-    int computeDiffAfterMove(State& state,Move move) const
+    int computeDiffAfterMoveForRP(State& state,Move move) const
     {
       // 今のところ実現確率には pieceEval しか役に立たない
       return 0;			
