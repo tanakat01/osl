@@ -563,6 +563,11 @@ namespace osl{
     int getMoveMask(Ptype ptype) const{
       return moveMasks[ptype];
     }
+    int getKingIndex(Player p) const{
+      assert(isValid(p));
+      if(p==BLACK){return KingTraits<BLACK>::index;}
+      else{return KingTraits<WHITE>::index; }
+    }
     /** ptypeo が，自分から offset のところに効きを持つか? */
     EffectContent getEffect(PtypeO ptypeo,Offset offset) const{
       assert(PTYPEO_MIN<=ptypeo && ptypeo<=PTYPEO_MAX);

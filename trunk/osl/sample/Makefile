@@ -44,6 +44,9 @@ kisenRead : kisenRead.o
 sente : sente.o config.o
 	$(CXX) $(L_FLAGS) -o $@ sente.o config.o $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a 
 
+getRpData : getRpData.o
+	$(CXX) $(L_FLAGS) -o $@ getRpData.o $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a 
+
 
 clean: 
 	rm -f core *.o $(PROGNAME) nohup.out
