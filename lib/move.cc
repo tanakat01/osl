@@ -6,6 +6,7 @@
 namespace osl{
 
 BOOST_STATIC_ASSERT(sizeof(Move) == 4);
+BOOST_STATIC_ASSERT((Move)0xffffffffuL == 0xffffffffuL);
 
 std::ostream& operator<<(std::ostream& os,const Move move){
   if (move == MOVE_INVALID)

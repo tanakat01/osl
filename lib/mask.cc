@@ -8,9 +8,10 @@ namespace osl
   // mask_t が必要なビットを表現できることの確認
 #ifdef FAST_INT64
   BOOST_STATIC_ASSERT(sizeof(mask_t) == 8);
-#if 0
-  BOOST_STATIC_ASSERT((static_cast<mask_t>(0x7fffffffffffffffuLL) == 0x7fffffffffffffffuLL)));
-#endif
+#  if 1
+  BOOST_STATIC_ASSERT((static_cast<mask_t>(0x7fffffffffffffffuLL)
+		       == 0x7fffffffffffffffuLL)));
+#  endif
 #else
   BOOST_STATIC_ASSERT(sizeof(mask_t) == 4);
   BOOST_STATIC_ASSERT((mask_t)0xffffffffuL
