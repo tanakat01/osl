@@ -4,14 +4,23 @@
 #include <cassert>
 namespace osl
 {
-#ifdef i386
-  inline int bsf(unsigned int mask){
+#ifdef __x86_64
+  inline int bsf(unsigned int mask) {
     assert(mask);
     int ret;
     __asm__("bsfl %1,%0" : "=r"(ret) : "r"(mask));
     return ret;
   }
-  inline int bsf(unsigned long long mask){
+  inline int bsf(unsigned long long mask) {
+    assert(mask);
+    long long ret;
+    __asm__("bsfq %1,%0" : "=r"(ret) : "r"(mask));
+    return static_cast<int>(ret);
+  }
+#else /* これ以下は 32bit 環境 */
+  int bsf(unsigned int mask);
+  // 64 bit 版はまとめて定義
+  inline int bsf(unsigned long long mask) {
     assert(mask);
     unsigned int mask32 = static_cast<unsigned int>(mask);
     if (mask32)
@@ -19,24 +28,19 @@ namespace osl
     mask32 = static_cast<unsigned int>(mask >> 32);
     return 32+bsf(mask32);
   }
-#elif defined __x86_64
-  inline int bsf(unsigned int mask){
+#  ifdef i386
+  inline int bsf(unsigned int mask) {
     assert(mask);
     int ret;
     __asm__("bsfl %1,%0" : "=r"(ret) : "r"(mask));
     return ret;
   }
-  inline int bsf(unsigned long long mask){
-    assert(mask);
-    long long ret;
-    __asm__("bsfq %1,%0" : "=r"(ret) : "r"(mask));
-    return static_cast<int>(ret);
-  }
-#else
-  inline int bsf(unsigned int mask){
+#  else
+  inline int bsf(unsigned int mask) {
     assert(mask);
     return __builtin_ctzl(mask);
   }
+#  endif
 #endif
 
   inline int countBit(unsigned int mask)
