@@ -40,9 +40,9 @@ class MyAction {
   int index;
 public:
   MyAction() { init(); }
+  void init() { index=0; }
   // setter, getter
   size_t size() const { return index; }
-  void init() { index=0; }
   Move& operator[](size_t i){
     return moves[i];
   }
@@ -194,15 +194,15 @@ static void testMoveFile(const std::string& fileName){
     action.init();
     DoAllMoves<BitSimpleState,MyAction>::doMoves(state,state.getTurn(),action);
     int size=action.size();
-#if 0
+#if 1
     // 動いた結果王が取られる手も生成してしまう．
     for(size_t j=0;j<action.size();j++)
-      CPPUNIT_ASSERT(state.isValidMove(action[j]));
+      CPPUNIT_ASSERT(state.isAlmostValidMove(action[j]) ||
+		     (std::cout << state << action[j] << std::endl,0));
 #endif
     Move move=moves[i];
     CPPUNIT_ASSERT( std::find(&action[0],&action[size],move)!=&action[size] ||
-		    (std::cout << state << move << action,abort(),0)
-		    );
+		    (std::cout << state << move << action,0));
     state.doMove(move);
   }
 }
