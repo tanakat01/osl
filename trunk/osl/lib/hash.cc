@@ -3,9 +3,9 @@
 // #include <cstdlib>
 #include <iomanip>
 
-static boost::mt11213b mtRandom;
 namespace osl{
 
+  static boost::mt11213b mtRandom;
   const HashGenTable hashGenTable;
 }
 

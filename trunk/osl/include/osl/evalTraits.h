@@ -13,12 +13,16 @@ namespace osl{
   struct EvalTraits<BLACK>{
     static const int delta=1;
     static const int minusInfty=-30000;
+    static inline int max(int v1,int v2){ return std::max(v1,v2); }
+    static inline int min(int v1,int v2){ return std::min(v1,v2); }
   };
 
   template<>
   struct EvalTraits<WHITE>{
     static const int delta=-1;
     static const int minusInfty=30000;
+    static inline int max(int v1,int v2){ return std::min(v1,v2); }
+    static inline int min(int v1,int v2){ return std::max(v1,v2); }
   };
 
   template<Player P>
@@ -40,19 +44,6 @@ namespace osl{
       return betterThan<BLACK>(v1,v2);
     else
       return betterThan<WHITE>(v1,v2);
-  }
-
-  template<Player P>
-  int betterBy(int v1,int v2);
-    
-  template<>
-  inline int betterBy<BLACK>(int v1,int v2){
-    return std::max(v1,v2);
-  }
-
-  template<>
-  inline int betterBy<WHITE>(int v1,int v2){
-    return std::min(v1,v2);
   }
 
   inline bool isEvalValueConsistent(int v)

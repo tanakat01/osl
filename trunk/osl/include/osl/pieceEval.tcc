@@ -71,8 +71,8 @@ namespace osl
     }
     for(int j=i-1;j>=0;j--){
       //
-      val=betterBy<P>(val,vals[j*2+1]);
-      val=betterBy<PlayerTraits<P>::opponent>(val,vals[j*2]);
+      val=EvalTraits<P>::max(val,vals[j*2+1]);
+      val=EvalTraits<PlayerTraits<P>::opponent>::max(val,vals[j*2]);
     }
     state.undoMove(move);
     assert(isEvalValueConsistent(val));
