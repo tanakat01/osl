@@ -5,44 +5,50 @@
 
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/proofDisProof.h"
-#include "osl/pieceStand.h"
 #include <ext/slist>
 
 namespace osl
 {
   namespace checkmate
   {
-    typedef std::pair<PieceStand,CheckHashRecord> SameBoardElement;
-
     /**
      * 同じ盤面(持駒は異なってよい)に関する CheckHashRecord のリスト.
      * ArrayCheckHashTable や DominanceTable が使う．
      */
-    struct SameBoardList 
+    class SameBoardList 
     {
-      typedef __gnu_cxx::slist<SameBoardElement> list_t;
+    public:
+      typedef __gnu_cxx::slist<CheckHashRecord> list_t;
+      typedef list_t::iterator iterator;
+      typedef list_t::const_iterator const_iterator;
+    private:
       list_t colleagues;
-      bool empty() const { return colleagues.empty(); }
-      size_t size() const { return colleagues.size(); }
+    public:
       ~SameBoardList();
       void clear();
+      iterator begin() { return colleagues.begin(); }
+      iterator end() { return colleagues.end(); }
+      const_iterator begin() const { return colleagues.begin(); }
+      const_iterator end()   const { return colleagues.end(); }
+
+      bool empty() const { return colleagues.empty(); }
+      size_t size() const { return colleagues.size(); }
       size_t confirmNoVisitedRecords() const;
       CheckHashRecord *find(const PieceStand& blackStand)
       {
-	for (list_t::iterator p=colleagues.begin(); p!=colleagues.end(); ++p)
+	for (iterator p=begin(); p!=end(); ++p)
 	{
-	  if (p->first == blackStand)
-	    return &p->second;
+	  if (p->blackStand == blackStand)
+	    return &*p;
 	}
 	return 0; 
       }
       const CheckHashRecord *find(const PieceStand& blackStand) const
       {
-	for (list_t::const_iterator p=colleagues.begin(); 
-	     p!=colleagues.end(); ++p)
+	for (const_iterator p=begin(); p!=end(); ++p)
 	{
-	  if (p->first == blackStand)
-	    return &p->second;
+	  if (p->blackStand == blackStand)
+	    return &*p;
 	}
 	return 0; 
       }
@@ -50,8 +56,7 @@ namespace osl
       static 
       void setMoreProvable(unsigned int& proofLL, unsigned int& disProofUL,
 			   CheckHashRecord *& finalByDominance, 
-			   CheckHashRecord& record,
-			   CheckHashRecordList& moreProvableStates)
+			   CheckHashRecord& record)
       {
 	// key の方が record より詰みにくい
 	assert(! record.isVisited);
@@ -71,15 +76,12 @@ namespace osl
 	  proofLL    = std::max(p, proofLL);
 	  disProofUL = std::min(d, disProofUL);
 	}
-	if (CheckPropagateByDominance)
-	  moreProvableStates.push_front(&record);
       }
       template <bool CheckPropagateByDominance>
       static
       void setLessProvable(unsigned int& proofUL, unsigned int& disProofLL, 
 			   CheckHashRecord *& finalByDominance,
-			   CheckHashRecord& record,
-			   CheckHashRecordList& lessProvableStates)
+			   CheckHashRecord& record)
       {
 	// key の方が record より詰みやすい
 	assert(! record.isVisited);
@@ -99,8 +101,6 @@ namespace osl
 	  proofUL    = std::min(p, proofUL);
 	  disProofLL = std::max(d, disProofLL);
 	}
-	if (CheckPropagateByDominance)
-	  lessProvableStates.push_front(&record);
       }
 
       template <Player Attacker, bool CheckPropagateByDominance>
@@ -113,41 +113,40 @@ namespace osl
 	unsigned int disProofUL=DISPROOF_MAX;
 	unsigned int disProofLL=1;
 	CheckHashRecord *finalByDominance = 0;
-	CheckHashRecordList moreProvableStates, lessProvableStates;
-	for (list_t::iterator p=colleagues.begin(); 
-	     p!=colleagues.end(); ++p)
+	for (list_t::iterator p=begin(); p!=end(); ++p)
 	{
-	  if (p->first == blackStand)
+	  if (p->blackStand == blackStand)
 	  {
-	    result = &p->second;
+	    result = &*p;
 	    if (isFinal(result->proofDisProof))
 	      return result;
 	    if (finalByDominance)
 	      break;
 	  }
-	  else if (p->second.proofDisProof == LoopDetection)
+	  else if (p->proofDisProof == LoopDetection)
 	    continue;
-	  else if (p->second.isVisited)
+	  else if (p->isVisited)
 	    continue;
-	  else if (p->first.template hasMoreThan<Attacker>(blackStand))
+	  else if (p->blackStand.template hasMoreThan<Attacker>(blackStand))
 	  {
 	    setMoreProvable<CheckPropagateByDominance>
-	      (proofLL, disProofUL, finalByDominance, p->second,
-	       moreProvableStates);
+	      (proofLL, disProofUL, finalByDominance, *p);
 	  }
-	  else if (blackStand.template hasMoreThan<Attacker>(p->first))
+	  else if (blackStand.template hasMoreThan<Attacker>(p->blackStand))
 	  {
 	    setLessProvable<CheckPropagateByDominance>
-	      (proofUL, disProofLL, finalByDominance, p->second,
-	       lessProvableStates);
+	      (proofUL, disProofLL, finalByDominance, *p);
 	  }
 	}
 	if (! result)
 	{
 	  ++counter; 
-	  colleagues.push_front(std::make_pair(blackStand,
-					       CheckHashRecord()));
-	  result = &colleagues.front().second;
+	  colleagues.push_front(CheckHashRecord());
+	  result = &colleagues.front();
+	  result->blackStand = blackStand;
+#ifdef CHECK_PROPAGATE_BY_DOMINANCE
+	  result->sameBoards = this;
+#endif
 	}
 	if (proofUL == 0)
 	{
@@ -170,21 +169,6 @@ namespace osl
 	assert(proofLL);
 	assert(disProofLL);
 	result->proofDisProof = makeProofDisProof(proofLL, disProofLL);
-	if (CheckPropagateByDominance)
-	{
-	  for (CheckHashRecordList::iterator p=moreProvableStates.begin();
-	       p!=moreProvableStates.end(); ++p)
-	  {
-	    (*p)->lessProvableStates.push_front(result);
-	  }
-	  for (CheckHashRecordList::iterator p=lessProvableStates.begin();
-	       p!=lessProvableStates.end(); ++p)
-	  {
-	    (*p)->moreProvableStates.push_front(result);
-	  }
-	  result->moreProvableStates.swap(moreProvableStates);
-	  result->lessProvableStates.swap(lessProvableStates);
-	}
 	return result;
       }
       

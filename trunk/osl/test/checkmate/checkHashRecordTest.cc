@@ -4,6 +4,7 @@
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+#include <iostream>
 
 class checkHashRecordTest : public CppUnit::TestFixture 
 {
@@ -22,7 +23,7 @@ using namespace osl::checkmate;
 
 void checkHashRecordTest::testSize()
 {
-  CPPUNIT_ASSERT(sizeof(CheckHashRecord) <= 64);
+  CPPUNIT_ASSERT(sizeof(CheckHashRecord) <= 64u);
 }
 
 void checkHashRecordTest::testFindDagOrigin()

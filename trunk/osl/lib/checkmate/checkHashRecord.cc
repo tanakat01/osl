@@ -1,12 +1,25 @@
 /* checkHashRecord.cc
  */
 #include "osl/checkmate/checkHashRecord.h"
+#include "osl/checkmate/sameBoardList.h"
 #ifdef CHECKMATE_DEBUG
 #  include "osl/stat/ratio.h"
 #endif
 #include <iostream>
 
 static const unsigned int check_extra_limit_max = 8u;
+
+namespace osl
+{
+  namespace checkmate
+  {
+    // explicit instantiation
+    template void CheckHashRecord::propagateCheckMateRecursive<BLACK>();
+    template void CheckHashRecord::propagateCheckMateRecursive<WHITE>();
+    template void CheckHashRecord::propagateNoCheckMateRecursive<BLACK>();
+    template void CheckHashRecord::propagateNoCheckMateRecursive<WHITE>();
+  }
+}
 
 osl::checkmate::CheckHashRecord::
 ~CheckHashRecord()
@@ -174,44 +187,13 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
 #endif
 }
 
+
 unsigned int osl::checkmate::CheckHashRecord::
 selectBestDefenseMove(unsigned int& childBestDisProofNumber,
 		      unsigned int& childSecondBestDisProofNumber,
 		      unsigned int& currentProofNumber,
 		      unsigned int& childBestProofNumber,
 		      CheckMove *&bestChild)
-{
-  while (true)
-  {
-    const unsigned int result = 
-      selectBestDefenseMoveMain(childBestDisProofNumber,
-				childSecondBestDisProofNumber,
-				currentProofNumber,
-				childBestProofNumber,
-				bestChild);
-    if (! bestChild)
-    {
-#if 0
-#ifdef CHECK_DELAY_UPWARDS
-      if (! filter.isTarget(MoveFlags::Upward))
-      {
-	filter.addTarget(MoveFlags::Upward);
-	useMaxInsteadOfSum = true;
-	continue;
-      }
-#endif
-#endif
-    }
-    return result;
-  }
-}
-
-unsigned int osl::checkmate::CheckHashRecord::
-selectBestDefenseMoveMain(unsigned int& childBestDisProofNumber,
-			  unsigned int& childSecondBestDisProofNumber,
-			  unsigned int& currentProofNumber,
-			  unsigned int& childBestProofNumber,
-			  CheckMove *&bestChild)
 {
   // TODO: targetUpwards でtemplate にして分けた方が良いか
   const bool targetUpwards = filter.isTarget(MoveFlags::Upward);
@@ -310,86 +292,67 @@ selectBestDefenseMoveMain(unsigned int& childBestDisProofNumber,
 #endif
 }
 
+template <osl::Player Attacker>
 void osl::checkmate::CheckHashRecord::propagateCheckMateRecursive()
 {
 #ifdef CHECKMATE_DEBUG
   static stat::Ratio ratio("propagateCheckMate");
+  static stat::Ratio ratioSim("propagateCheckMate (sim)");
 #endif
-  for (CheckHashRecordList::iterator p=moreProvableStates.begin();
-       p!=moreProvableStates.end(); ++p)
+  for (SameBoardList::iterator p=sameBoards->begin(); p!=sameBoards->end(); ++p)
   {
-#ifdef CHECKMATE_DEBUG
-    ratio.add(getProof((*p)->proofDisProof));
-#endif    
-    if (getProof((*p)->proofDisProof))
+    if (p->blackStand == blackStand)
+      continue;
+    if (p->blackStand.template hasMoreThan<Attacker>(blackStand))
     {
-      (*p)->finalByDominance = this;
-      (*p)->bestMove = bestMove;
-      (*p)->proofDisProof = proofDisProof;
+#ifdef CHECKMATE_DEBUG
+      ratio.add(getProof(p->proofDisProof));
+#endif    
+      if (getProof(p->proofDisProof))
+      {
+	p->finalByDominance = this;
+	p->bestMove = bestMove;
+	p->proofDisProof = proofDisProof;
+      }
+    }
+    else
+    {
+      // TODO: simulation here
+      // TODO: 本当はsimulation でなくて証明駒で充分
+      ratioSim.add(false);
     }
   }
 }
 
+template <osl::Player Attacker>
 void osl::checkmate::CheckHashRecord::propagateNoCheckMateRecursive()
 {
 #ifdef CHECKMATE_DEBUG
   static stat::Ratio ratio("propagateNoCheckMate");
+  static stat::Ratio ratioSim("propagateNoCheckMate (sim)");
 #endif
-  for (CheckHashRecordList::iterator p=lessProvableStates.begin();
-       p!=lessProvableStates.end(); ++p)
+  for (SameBoardList::iterator p=sameBoards->begin(); p!=sameBoards->end(); ++p)
   {
+    if (p->blackStand == blackStand)
+      continue;
+    if ((blackStand.template hasMoreThan<Attacker>(p->blackStand))
+	&& (proofDisProof != LoopDetection))
+    {
 #ifdef CHECKMATE_DEBUG
-    ratio.add(getDisProof((*p)->proofDisProof));
+      ratio.add(getDisProof(p->proofDisProof));
 #endif    
-    if (getDisProof((*p)->proofDisProof))
+      if (getDisProof(p->proofDisProof))
+      {
+	p->finalByDominance = this;
+	p->proofDisProof = proofDisProof;
+      }
+    }
+    else
     {
-      (*p)->finalByDominance = this;
-      (*p)->proofDisProof = proofDisProof;
+      // TODO: simulation here
+      ratioSim.add(false);
     }
   }
-}
-
-void osl::checkmate::CheckHashRecord::propagateProof(unsigned int proof)
-{
-#ifdef PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
-  for (CheckHashRecordList::iterator p=lessProvableStates.begin();
-       p!=lessProvableStates.end(); ++p)
-  {
-    if ((*p)->isVisited)
-      continue;
-    const unsigned int pp = getProof((*p)->proofDisProof);
-    {
-      check_assert(pp);
-      if (pp < proof)
-	(*p)->proofDisProof 
-	  = makeProofDisProof(proof, getDisProof((*p)->proofDisProof));
-    }
-  }
-#endif
-}
-
-void osl::checkmate::CheckHashRecord::propagateDisProof(unsigned int disProof)
-{
-#ifdef PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
-  for (CheckHashRecordList::iterator p=moreProvableStates.begin();
-       p!=moreProvableStates.end(); ++p)
-  {
-    if ((*p)->isVisited)
-      continue;
-    const ProofDisProof& pdp = (*p)->proofDisProof;
-    const unsigned int pd = getDisProof(pdp);
-    if (pd == 0)
-    {
-      check_assert(pdp == LoopDetection);
-      continue;
-    }
-    if (pd < disProof)
-    {
-      (*p)->proofDisProof 
-	= makeProofDisProof(getProof((*p)->proofDisProof), disProof);
-    }
-  }
-#endif
 }
 
 namespace osl

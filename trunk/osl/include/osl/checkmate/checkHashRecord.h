@@ -7,15 +7,12 @@
 #include "osl/checkmate/checkMoveList.h"
 #include "osl/checkmate/checkHashRecordList.h"
 #include "osl/checkmate/checkAssert.h"
+#include "osl/pieceStand.h"
 #include "osl/move.h"
 
 /** 定義すると局面の優越関係を記憶し，詰/不詰を伝播させる */
 #define CHECK_PROPAGATE_BY_DOMINANCE
-/** 定義すると局面の優越関係を記憶し，詰/不詰だけでなく証明数を伝播させる */
-// #define PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
-#if (defined PROOF_NUMBER_PROPAGATE_BY_DOMINANCE) && (! defined CHECK_PROPAGATE_BY_DOMINANCE)
-#  define CHECK_PROPAGATE_BY_DOMINANCE
-#endif
+
 /**
  * 内部ノードの再展開抑制のための大きめの閾値 (Kishimoto2003?)
  */
@@ -30,20 +27,29 @@ namespace osl
 {
   namespace checkmate
   {
+    struct SameBoardList;
     /** 
      * 詰将棋でノードごとにテーブルに保持するデータ
      */
     struct CheckHashRecord
     {
       ProofDisProof proofDisProof;
-      /** 詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある*/
-      CheckMove *bestMove;
+      /** 手番に*否定的*な結果が判明した指手の中で最も都合が良い結果 
+       * TODO: proof/disproof のどちらかは省略可
+       */
+      ProofDisProof bestResultInSolved;
       /** 現在探索中のリスト */
       CheckMoveList moves;
-      /** 手番に*否定的*な結果が判明した指手の中で最も都合が良い結果 */
-      ProofDisProof bestResultInSolved;
+      /** 詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある*/
+      CheckMove *bestMove;
       /** 親の一つ，合流の検出に使う */
       CheckHashRecord *parent;	// root はまとめられているので注意
+      /** 優越関係で詰/不詰が分かった場合に記録 */
+      CheckHashRecord *finalByDominance;
+      /** 同じ盤面(持駒が違う)のリスト */
+      SameBoardList *sameBoards;
+      /** 現在の局面の持駒 */
+      PieceStand blackStand;
       /** root からの最短パスの距離 */
       signed short distance;
       /** 現在対象とする指手の種類 */
@@ -55,22 +61,16 @@ namespace osl
       bool useMaxInsteadOfSum;
       /** 探索中に書き換えられる */
       bool isVisited;
-      /** 優越関係で詰/不詰が分かった場合に記録 */
-      CheckHashRecord *finalByDominance;
-// #ifdef CHECK_PROPAGATE_BY_DOMINANCE
-      CheckHashRecordList moreProvableStates, lessProvableStates;
-// #endif
       /** proofDisProof の初期値. 優越関係が見つかったら上書きされる */
       static ProofDisProof initialProofDisProof() 
       {
 	return makeProofDisProof(1,1);
       }
       CheckHashRecord() 
-	: proofDisProof(initialProofDisProof()), bestMove(0),
-	  bestResultInSolved(BottomPdp),
-	  parent(0), distance(0), isConfluence(false),
-	  useMaxInsteadOfSum(false), isVisited(false),
-	  finalByDominance(0)
+	: proofDisProof(initialProofDisProof()), bestResultInSolved(BottomPdp), 
+	  bestMove(0), parent(0), finalByDominance(0), sameBoards(0),
+	  distance(0), isConfluence(false),
+	  useMaxInsteadOfSum(false), isVisited(false)
       {
       }
       ~CheckHashRecord();
@@ -97,56 +97,33 @@ namespace osl
 	return result;
       }
     private:
+      template <Player Attacker>
       void propagateCheckMateRecursive();
+      template <Player Attacker>
       void propagateNoCheckMateRecursive();
     public:
       /** 詰の時に proofDisProof を設定し，さらに優越関係がある局面に伝播 */
-      template <bool Propagate>
+      template <Player Attacker>
       void propagateCheckMate(ProofDisProof pdp)
       {
 	check_assert(getProof(pdp)==0);
 	proofDisProof = pdp;
-	if (Propagate && (! moreProvableStates.empty()))
-	  propagateCheckMateRecursive();
-      }
-      void propagateCheckMate(ProofDisProof pdp)
-      {
-#ifdef CHECK_PROPAGATE_BY_DOMINANCE
-	const bool prop = true;
-#else
-	const bool prop = false;
-#endif
-	propagateCheckMate<prop>(pdp);
+	if (sameBoards)
+	  propagateCheckMateRecursive<Attacker>();
       }
       /** 不詰の時に proofDisProof を設定し，さらに優越関係がある局面に伝播 */
-      template <bool Propagate>
+      template <Player Attacker>
       void propagateNoCheckMate(ProofDisProof pdp)
       {
 	check_assert(getDisProof(pdp)==0);
 	proofDisProof = pdp;
-	if (Propagate && (pdp != LoopDetection)
-	    && (! lessProvableStates.empty()))
-	  propagateNoCheckMateRecursive();
+	if (sameBoards)
+	  propagateNoCheckMateRecursive<Attacker>();
       }
-      void propagateNoCheckMate(ProofDisProof pdp)
-      {
-#ifdef CHECK_PROPAGATE_BY_DOMINANCE
-	const bool prop = true;
-#else
-	const bool prop = false;
-#endif
-	propagateNoCheckMate<prop>(pdp);
-      }
-      void propagateProof(unsigned int proof);
-      void propagateDisProof(unsigned int disProof);
-      void propagateProofDisProof(unsigned int proof, unsigned int disProof)
+      void setProofDisProof(unsigned int proof, unsigned int disProof)
       {
 	check_assert(proof && disProof);
 	proofDisProof = makeProofDisProof(proof, disProof);
-#ifdef PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
-	propagateProof(proof);
-	propagateDisProof(disProof);
-#endif
       }
     public:
       /** 親が等しいことを確認 */
@@ -190,12 +167,6 @@ namespace osl
 					 unsigned int& currentProofNumber,
 					 unsigned int& currentBestProofNumber,
 					 CheckMove *&bestChild);
-      // TODO: かっこ悪いので何とかする
-      unsigned int selectBestDefenseMoveMain(unsigned int& currentBestDisProofNumber,
-					     unsigned int& currentSecondBestDisProofNumber,
-					     unsigned int& currentProofNumber,
-					     unsigned int& currentBestProofNumber,
-					     CheckMove *&bestChild);
       /** @param dumpDepth 1 以上の時に bestMove を再帰的にdumpする. */
       void dump(std::ostream& os, int dumpDepth) const; 
       void dump(int dumpDepth=1) const; 

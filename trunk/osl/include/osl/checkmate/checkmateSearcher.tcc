@@ -136,21 +136,21 @@ exceedNodeCount(unsigned int futureCost) const
 template<typename State,class Table,class HEstimator,class CostEstimator>
 template<osl::Player P>
 bool osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
-setUpAttackNode(CheckHashRecord * record)
+setUpAttackNode(CheckHashRecord *record)
 {
   check_assert(record->needMoveGeneration()); // 初めて訪れる局面    
   const Position opKingPosition
     =(*state).template getKingPosition<PlayerTraits<P>::opponent>();
   if (state->hasEffectBy(P,opKingPosition)) // 逃げる手になっていなかった
   {
-    record->propagateCheckMate(NoEscape);
+    (*record).template propagateCheckMate<P>(NoEscape);
     return true; // 詰み
   }
   const size_t moveSize = 
     generateAttackMoves<P>(opKingPosition, record);
   if (moveSize == 0)		// 王手をかける手がない
   {
-    record->propagateNoCheckMate(NoCheckMate);
+    (*record).template propagateNoCheckMate<P>(NoCheckMate);
     return true; // 不詰み
   }
   
@@ -201,7 +201,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 				   bestMove);
     if (! bestMove)
     {
-      record->propagateNoCheckMate(record->bestResultInSolved);
+      (*record).template propagateNoCheckMate<P>(record->bestResultInSolved);
       return;
     }
     check_assert(bestMove);
@@ -227,7 +227,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     {
       check_assert(! isPawnDropFoul(bestMove->record->proofDisProof, 
 				    bestMove->move));
-      record->propagateCheckMate(CheckMate);
+      (*record).template propagateCheckMate<P>(CheckMate);
       CheckMateRecorder::setLeaveReason("checkmate found");
       return; // 詰み
     }
@@ -239,8 +239,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     {
       CheckMateRecorder::setLeaveReason("limit over");
       check_assert(currentDisProofNumber <= DISPROOF_LIMIT);
-      record->propagateProofDisProof
-	(childBestProofNumber,currentDisProofNumber);
+      record->setProofDisProof(childBestProofNumber, currentDisProofNumber);
       return;
     }
 
@@ -276,7 +275,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
       if (! isPawnDropFoul(bestMove->record->proofDisProof, 
 			   bestMove->move))
       {
-	record->propagateCheckMate(CheckMate); // CheckMate instead of NoEscape
+	(*record).template propagateCheckMate<P>(CheckMate); // CheckMate instead of NoEscape
 	CheckMateRecorder::setLeaveReason("checkmate found after move");
 	return; // 詰み
       }
@@ -300,13 +299,13 @@ setUpDefenseNode(CheckHashRecord *record)
   const Position opKingPosition=(*state).template getKingPosition<P>();
   /** 王手をかけたら自玉が取られる状態になった場合 */
   if (state->hasEffectBy(alt(P),opKingPosition)){
-    record->propagateNoCheckMate(NoCheckMate);
+    (*record).template propagateNoCheckMate<P>(NoCheckMate);
     return true; // 不詰み
   }
   CheckMoveGenerator<P>::generateEscape(*state, record->moves, 
 					record->parent->bestMove->move);
   if (record->moves.empty()) { // 逃げる手がない
-    record->propagateCheckMate(NoEscape);
+    (*record).template propagateCheckMate<P>(NoEscape);
     return true; // 一手ばったり
   }
 
@@ -411,7 +410,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
       {
 	CheckMateRecorder::setLeaveReason("no unsolved moves");
 	check_assert(getProof(record->bestResultInSolved) == 0);
-	record->propagateCheckMate(record->bestResultInSolved);
+	(*record).template propagateCheckMate<P>(record->bestResultInSolved);
 	return;
       }
       continue;
@@ -435,7 +434,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     check_assert(bestMove->record);
     if (getDisProof(bestMove->record->proofDisProof)==0)
     {
-      record->propagateNoCheckMate(bestMove->record->proofDisProof);
+      (*record).template propagateNoCheckMate<P>(bestMove->record->proofDisProof);
       CheckMateRecorder::setLeaveReason("no checkmate found");
       return; // 詰みなし
     }
@@ -452,8 +451,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     {
       check_assert(currentProofNumber);
       check_assert(currentProofNumber<=PROOF_LIMIT);
-      record->propagateProofDisProof(currentProofNumber,
-				     childBestDisProofNumber);
+      record->setProofDisProof(currentProofNumber, childBestDisProofNumber);
       CheckMateRecorder::setLeaveReason("limit over");
       return;
     }
@@ -483,7 +481,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 		 || record->finalByDominance);
     if (getDisProof(bestMove->record->proofDisProof)==0)
     {
-      record->propagateNoCheckMate(bestMove->record->proofDisProof);
+      (*record).template propagateNoCheckMate<P>(bestMove->record->proofDisProof);
       CheckMateRecorder::setLeaveReason("no checkmate after move");
       return; // 不詰
     }
