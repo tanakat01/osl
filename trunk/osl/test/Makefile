@@ -40,7 +40,7 @@ test-target: testBoard testSearch testAll testCategory
 update-lib:
 	cd $(OSL_HOME)/lib; $(MAKE)
 
-BOARD_OBJS = boardTest.o ptypeTest.o \
+BOARD_OBJS = boardTest.o ptypeTest.o maskTest.o \
 	moveSorterTest.o playerTest.o pieceTest.o \
 	pieceMaskTest.o \
 	kanjiPrintTest.o fixedCapacityVectorTest.o compositEvalTest.o  \
