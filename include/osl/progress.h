@@ -6,7 +6,7 @@
 #include "osl/ptype.h"
 namespace osl
 {
-  /** ゲームの進行度 */
+  /** ゲームの進行度を測る駒の種類別の係数 */
   template<Ptype T>
   struct PtypeProgressTraits;
   // 歩
@@ -73,7 +73,9 @@ namespace osl
   struct PtypeProgressTraits<KING>{
     static const int val=15;
   };
-  //
+
+  /** ゲームの進行度を駒が自陣からどの程度前に進んでいるかの和で表現
+   */
   class PtypeProgressTable{
   private:
     int ptype2Val[PTYPE_SIZE];
