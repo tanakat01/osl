@@ -65,3 +65,13 @@ void evalTest::testConsistent(){
     testFileConsistent("./kifdat/" + fileName);
   }
 }
+
+#ifdef MAIN
+int main(int ac,char **ag){
+  CppUnit::TextTestRunner runner;
+  runner.addTest( evalTest::suite());
+  runner.run();
+  return 0;
+}
+#endif
+
