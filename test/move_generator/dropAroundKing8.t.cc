@@ -4,7 +4,6 @@
 #include "osl/record/csaRecord.h"
 #include "osl/move.h"
 #include "osl/container/moveVector.h"
-#include <iterator>
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -40,14 +39,14 @@ public:
       MoveVector moves;
       Store store(moves);
       DropAroundKing8<BLACK>::generate<>(state, store);
-      CPPUNIT_ASSERT_EQUAL(8u, moves.size());
+      CPPUNIT_ASSERT_EQUAL(8ul, moves.size());
     }
 
     {
       MoveVector moves;
       Store store(moves);
       DropAroundKing8<WHITE>::generate<>(state, store);
-      CPPUNIT_ASSERT_EQUAL(35u, moves.size());
+      CPPUNIT_ASSERT_EQUAL(35ul, moves.size());
     }
   }
 };
