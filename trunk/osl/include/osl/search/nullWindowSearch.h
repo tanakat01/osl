@@ -42,11 +42,14 @@ namespace osl
       /** 
        * entrance of null window search.
        * rootDepth, curLimit are initialized here.
+       * @param P turn
        * @return estimate of evaluation after move
        */
       template <Player P>
       int nullWindowSearch(int threshold, const SearchMove& move, 
 			   int limit);
+      int nullWindowSearchOfTurn(int threshold, const SearchMove& move, 
+				 int limit);
       /**
        * (private) 
        * 再探索を含め move を探索し，maxVal と bestMove を(可能なら)更新する.

@@ -2,6 +2,7 @@
 #define _NULLWINDOW_SEARCH_TCC
 
 #include "osl/search/nullWindowSearch.h"
+#include "osl/search/nullWindowSearchPolicy.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/searchFramework.tcc"
 
@@ -31,6 +32,16 @@ osl::search::NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 /* ------------------------------------------------------------------------- */
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+int osl::search::NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+nullWindowSearchOfTurn(int threshold, const SearchMove& move, int limit)
+{
+  if (framework_t::state.getTurn() == BLACK)
+    return nullWindowSearch<BLACK>(threshold, move, limit);
+  else
+    return nullWindowSearch<WHITE>(threshold, move, limit);
+}
+
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
 int osl::search::NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 nullWindowSearch(int threshold, const SearchMove& move, int limit)
@@ -54,56 +65,6 @@ namespace osl
   {
     namespace null_window
     {
-      /**
-       * examineMoves 経由で実行するコード
-       */
-      template <typename NullWindowSearch, Player P,
-		bool bestMoveExtension>
-      struct NullWindowSearchPolicy
-      {
-	NullWindowSearch *searcher;
-	NullWindow my_window;
-	NullWindowSearchPolicy(NullWindowSearch *s, NullWindow window) 
-	  : searcher(s), my_window(window)
-	{
-	}
-	/** @return cut できるか */
-	bool searchWithMove(const SearchMove& ml, int& maxVal, 
-			    SearchMove& best_move) const
-	{
-	  return (*searcher).template
-	    nullWindowSearch<P,bestMoveExtension>
-	    (ml, maxVal, best_move);
-	}
-	static const bool isBestMoveExtension = bestMoveExtension;
-	const NullWindow window() const { return my_window; }
-	template <class Recorder>
-	TableHit isOutOfWindow(Player p, const SimpleHashRecord& record, 
-			   int limit, int& val, const Recorder& recorder) const
-	{
-	  assert(P == p);
-	  return NullWindowUtil<P,NullWindowSearch,bestMoveExtension>::
-	    isOutOfWindow(record, limit, my_window, val, recorder);
-	}
-	void recordToTable(Player p,
-			   SimpleHashRecord *record, int limit, 
-			   const SearchMove& best_move, int val) const
-	{
-	  assert(P == p);
-	  assert(record);
-	  assert(limit >= 0);
-	  if (EvalTraits<P>::betterThan(val, my_window.alpha()))
-	  {
-	    searcher->recordLowerBound(P, record, limit, best_move, val);
-	  }
-	  else
-	  {
-	    assert(EvalTraits<P>::betterThan(my_window.alpha(), val));
-	    searcher->recordUpperBound(P, record, limit, best_move, val);
-	  }
-	}
-      };
-
       /**
        * searchWithMove から呼ばれる
        * @param P move を指す手番
@@ -134,8 +95,8 @@ namespace osl
 	  assert(cur_limit == searcher->curLimit());
 	}
       };
-    } // namespace search
-  } // namespace null_window
+    } // namespace null_window
+  } // namespace search
 } // namespace osl
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>

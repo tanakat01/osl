@@ -89,10 +89,11 @@ RECORD_OBJS = record.o csa.o csaString.o kisen.o opening/openingBook.o psn.o \
 SEARCH_OBJS = killerMoveTable.o searchRecorder.o searchMoveSorter.o \
 	simpleHashTable.o  quiescenceSearch.o validMove.o timeControl.o \
 	searchMoveSet.o threatmateState.o recordStack.o searchState.o \
-	simpleHashRecord.o quiescenceRecord.o \
+	simpleHashRecord.o quiescenceRecord.o searchMoveVector.o \
+	mtdf.o alphaBeta.o nullWindowSearch.o \
 	analyzer/dotAnalyzer.o analyzer/tableAnalyzer.o analyzer/recordSet.o \
 	analyzer/dotAnalyzerAll.o analyzer/dotAnalyzerProof.o \
-	analyzer/dotWriter.o analyzer/logWriter.o mtdf.o searchMoveVector.o
+	analyzer/dotWriter.o analyzer/logWriter.o 
 CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	simpleCheckHashTable.o arrayCheckHashTable.o \
 	proofPieces.o disproofPieces.o \
