@@ -30,7 +30,7 @@ endif
 L_FLAGS +=  -L/opt/intel/compiler70/ia32/lib
 else
 ifdef DEBUG
-CXXOPTFLAGS = -O
+CXXOPTFLAGS = -O0
 PROF = -pipe -Wall $(CXXOPTFLAGS) -g -DDEBUG # -Wno-non-template-friend
 else
 CXXOPTFLAGS = -O6

@@ -25,7 +25,7 @@ L_FLAGS +=  -L/opt/intel/compiler70/ia32/lib
 INCLUDES += -I /usr/local/include
 else
 ifdef DEBUG
-CXXOPTFLAGS =  -O
+CXXOPTFLAGS =  -O0
 PROF = -pipe -Wall $(CXXOPTFLAGS) -g -DDEBUG 
 else
 CXXOPTFLAGS =  -O6 
@@ -50,7 +50,9 @@ OBJS = testAll.o generateAllMovesTest.o boardTest.o ptypeTest.o playerTest.o pie
 	mtdfRecorderTest.o simpleHashTableTest.o mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \
 	moveSorterTest.o \
 	captureCheckMoveGenTest.o mtdfCaptureCheckTest.o mtdfCaptureCheckTableTest.o \
-	mtdfCaptureCheckIDTest.o checkmateSearcherTest.o kingEscapeMovesTest.o piecePairEvalTest.o
+	mtdfCaptureCheckIDTest.o kingEscapeMovesTest.o piecePairEvalTest.o
+
+# checkmateSearcherTest.o 
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 

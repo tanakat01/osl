@@ -178,13 +178,14 @@ namespace osl
     PtypeO ptypeO=getPtypeO(p0);
     PtypeO newPtypeO=getPtypeO(newPiece);
     PtypeO capturePtypeO=getPtypeO(p1);
+    effects.xorEffect(*this,capturePtypeO,to,num1);
     effects.xorEffect(*this,ptypeO,from,num0);
     setBoard(to,newPiece);
     effects.xorBlockAt(*this,to,capturePtypeO);
     effects.xorBlockAt(*this,to,newPtypeO);
     setBoard(from,PIECE_EMPTY);
+    // swap the following 2 lines
     effects.xorBlockAt(*this,from,ptypeO);
-    effects.xorEffect(*this,capturePtypeO,to,num1);
     effects.xorEffect(*this,newPtypeO,to,num0);
     if(promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit)
       clearPawn(getTurn(),from);

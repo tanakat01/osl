@@ -143,6 +143,7 @@ namespace osl{
   // setter getter
   template<typename Xmask, typename Trail>
   inline Piece SimpleState<Xmask,Trail>::getPieceOf(int num) const{
+    assert(isOnBoardNum(num));
     return pieces[num];
   }
   
