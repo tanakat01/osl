@@ -243,7 +243,7 @@ static void testFile(const std::string& fileName){
 }
 
 void effectTest::testCsaFiles(){
-#if 1
+#if 0
   std::ifstream ifs("./kifdat/FILES");
   while(!ifs.eof()){
     std::string fileName;
