@@ -32,10 +32,8 @@ namespace osl
       {
 	const int value  = eval.value();
 	boost::ignore_unused_variable_warning(value);
-	const int minf_black = T::template minusInfty<BLACK>();
-	boost::ignore_unused_variable_warning(minf_black);
-	const int minf_white = T::template minusInfty<WHITE>();
-	boost::ignore_unused_variable_warning(minf_white);
+	const int infty = T::infty();
+	boost::ignore_unused_variable_warning(infty);
 	const int capture_val = T::captureValue(ptypeo);
 	boost::ignore_unused_variable_warning(capture_val);
       }

@@ -16,7 +16,7 @@ namespace osl
     struct EvalTraits<BLACK>
     {
       static const int delta=1;
-      // minusInfty become specific to Evaluation class
+      // infty become specific to Evaluation class
       static int max(int v1,int v2){ return std::max(v1,v2); }
       static int min(int v1,int v2){ return std::min(v1,v2); }
 
@@ -26,6 +26,14 @@ namespace osl
       }
       static bool notLessThan(int v1,int v2) {
 	return v1 >= v2;
+      }
+      /**
+       * @param value BLACKのための値
+       */
+      static int convert(int value)
+      {
+	assert(value >= 0);
+	return value;
       }
     };
 
@@ -43,6 +51,14 @@ namespace osl
       static bool notLessThan(int v1,int v2) 
       {
 	return v1 <= v2;
+      }
+      /**
+       * @param value BLACKのための値
+       */
+      static int convert(int value)
+      {
+	assert(value >= 0);
+	return -value;
       }
     };
 
@@ -84,12 +100,22 @@ namespace osl
 	return EvalTraits<WHITE>::delta;
     }
 
+    /**
+     * @param value BLACKのための値
+     */
+    inline int convert(Player P, int value)
+    {
+      assert(value >= 0);
+      return value*delta(P);
+    }
+
     template <class Eval>
     inline bool isConsistentValue(int value)
     {
+      const int infty = Eval::infty();
       return ((value % 2) == 0)
-	&& EvalTraits<BLACK>::betterThan(value, Eval::template minusInfty<BLACK>())
-	&& EvalTraits<WHITE>::betterThan(value, Eval::template minusInfty<WHITE>());
+	&& EvalTraits<BLACK>::betterThan(value, EvalTraits<WHITE>::convert(infty))
+	&& EvalTraits<WHITE>::betterThan(value, infty);
     }
   } // namespace eval
   using eval::EvalTraits;

@@ -33,10 +33,8 @@ namespace osl
        */
       static int minusInfty(Player P)
       {
-	if (P == BLACK)
-	  return eval_t::template minusInfty<BLACK>();
-	else
-	  return eval_t::template minusInfty<WHITE>();
+	const int infty = eval_t::infty();
+	return -eval::convert(P, infty);
       }
       /**
        * æ°§Œ√Õ.

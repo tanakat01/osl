@@ -84,14 +84,11 @@ namespace osl
 	current_progress.doCaptureMove(state,from,to,victim,promote_mask);
       }
     public:
-      template <Player P>
-      static int minusInfty()
+      static int infty()
       {
-	assert(EvalTraits<P>::notLessThan
-	       (endgame_eval_t::minusInfty<P>(), 
-		opening_eval_t::minusInfty<P>()));
-	// 終盤を使用
-	return composeValue(0, endgame_eval_t::minusInfty<P>(), 15);
+	assert(endgame_eval_t::infty() <= opening_eval_t::infty());
+	// 序盤を使用
+	return composeValue(opening_eval_t::infty(), 0, 0);
       }
 
       static int captureValue(PtypeO ptypeO)

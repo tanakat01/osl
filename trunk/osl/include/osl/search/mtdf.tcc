@@ -254,8 +254,6 @@ computeBestMoveOfPlayer(int limit)
     int val = base_t::minusInfty(P);
     assert(! eval::isConsistentValue<eval_t>(val));
 
-  assert(! base_t::isWinValue(BLACK, threshold));
-  assert(! base_t::isWinValue(WHITE, threshold));
     if (testMove<P>(trying_move, val, currentVal, limit))
     {
       if (base_t::isWinValue(alt(P), currentVal))
@@ -314,8 +312,6 @@ examineMoves(const char *category_name,
       continue;
     
     int val;
-  assert(! base_t::isWinValue(BLACK, threshold));
-  assert(! base_t::isWinValue(WHITE, threshold));
     if (testMove<P>(**p, val, currentVal, limit))
     {
       threshold = currentVal + eval::delta(P);
@@ -363,6 +359,7 @@ retryByLowerF(SimpleHashRecord *record, int limit,
 					   threshold);
     if (base_t::table->isVerbose())
       std::cerr << "low fail " << threshold << "\n";
+    const int old_threshold = threshold;
     for (typename SearchMoveSorter<P>::const_iterator p=lower_moves.begin(); p!=lower_moves.end(); ++p)
       moves.push_back(p->second);
     lower_moves.clear();
@@ -371,8 +368,9 @@ retryByLowerF(SimpleHashRecord *record, int limit,
     examineMoves<P>("low fail", currentVal, limit, 
 		    moves, lower_moves, higher_moves);
     moves.clear();
-    threshold -= Eval::captureValue(newPtypeO(BLACK,PAWN))*eval::delta(P)*4; // 歩8枚さらに下げる
+    threshold += Eval::captureValue(newPtypeO(P,PAWN))*4; // 歩8枚さらに下げる
     threshold = EvalTraits<P>::max(threshold, base_t::winThreshold(alt(P)));
+    assert(old_threshold != threshold);
   }
 
   if (! higher_moves.empty())
@@ -450,8 +448,6 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
 	move_to_try.setLogProbAtMost(Probabilities::reSearch);
 
       int val,maxVal=threshold-eval::delta(P);
-  assert(! base_t::isWinValue(BLACK, threshold));
-  assert(! base_t::isWinValue(WHITE, threshold));
       if (testMove<P>(move_to_try, val, maxVal, limit))
       {
 	bestValue = val;
@@ -508,8 +504,6 @@ triageMovesSpeculatively(SearchMoveSorter<P>& higher_moves, int limit)
 
       int val;
       int maxVal=threshold-eval::delta(P);
-  assert(! base_t::isWinValue(BLACK, threshold));
-  assert(! base_t::isWinValue(WHITE, threshold));
       if (testMove<P>(*move_to_try, val, maxVal, limit))
       {
 	bestValue = val;

@@ -45,21 +45,11 @@ namespace osl
 	}
 	int value() const	{ return roundUp(val); }
 	int rawValue() const { return val; }
-      protected:
-	static int minusInfty(Int2Type<BLACK>)
+	static int infty()
 	{
-	  /** ProgressEval で足してもoverflowしない値にする */
-	  return -3000000;
-	}
-	static int minusInfty(Int2Type<WHITE>)
-	{
-	  return -minusInfty(Int2Type<BLACK>());
-	}
-      public:
-	template <Player P>
-	static int minusInfty()
-	{
-	  return minusInfty(Int2Type<P>());
+	  // ProgressEval で足してもoverflowしない値にする
+	  // PieceEval::infty() + 100*40*39/2
+	  return 150000;
 	}
 
 	static int captureValue(PtypeO ptypeo)
