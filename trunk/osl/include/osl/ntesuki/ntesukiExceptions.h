@@ -21,8 +21,8 @@ namespace osl
      */
     struct DfpnError : std::runtime_error
     {
-      DfpnError(char *message,
-		char *filename,
+      DfpnError(const char *message,
+		const char *filename,
 		int linenum) : std::runtime_error(message)
       {
 	std::cerr << message

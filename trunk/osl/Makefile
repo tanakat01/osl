@@ -1,3 +1,4 @@
+-include makefile.local
 ETAGS ?= etags
 JOBS ?= -j2
 

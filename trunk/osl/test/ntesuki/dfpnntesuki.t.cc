@@ -1,6 +1,7 @@
 /* dfpnntesuki.cc
  */
 #include "osl/ntesuki/dfpnNtesuki.h"
+#include "osl/ntesuki/dfpnNtesuki.tcc"
 #include "osl/state/hashEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
@@ -8,7 +9,6 @@
 #include "osl/move_generator/escape.h"
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include "osl/ntesuki/pdNtesukiTable.h"
-#include "osl/ntesuki/dumpPdNtesukiTable.h"
 #include "osl/checkmate/proofDisproof.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

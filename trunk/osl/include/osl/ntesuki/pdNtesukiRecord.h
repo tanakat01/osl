@@ -29,11 +29,11 @@ namespace osl
       class VisitLock
       {
 	PdNtesukiRecord* record;
-	char *file;
+	const char *file;
 	int line;
 	HashEffectState const&state;
       public:
-	VisitLock(PdNtesukiRecord* record, char *file = NULL, int line = 0,
+	VisitLock(PdNtesukiRecord* record, const char *file = NULL, int line = 0,
 		  HashEffectState const& state)
 	  : record(record), file(file), line(line), state(state)
 	{
@@ -69,11 +69,11 @@ namespace osl
       class UnVisitLock
       {
 	PdNtesukiRecord* record;
-	char *file;
+	const char *file;
 	int line;
 	HashEffectState const&state;
       public:
-	UnVisitLock(PdNtesukiRecord* record, char *file = NULL, int line = 0,
+	UnVisitLock(PdNtesukiRecord* record, const char *file = NULL, int line = 0,
 		    HashEffectState const& state)
 	  : record(record), file(file), line(line), state(state)
 	{
