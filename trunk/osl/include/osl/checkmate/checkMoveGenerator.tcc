@@ -35,7 +35,7 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
     {
       // 効率は改善，しかしチェックはまだ
       move_action::Store storeEscape(moves);
-      typedef move_action::CheckFilter<P,State,move_action::Store> check_filter_t;
+      typedef move_action::CheckFilter<P,effect_state_t,move_action::Store> check_filter_t;
       check_filter_t checkFilter(state,storeEscape);
       move_generator::Escape<P,effect_state_t,check_filter_t>::
 	generateKingEscape(state, lastMove, checkFilter);
@@ -43,7 +43,7 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
     else
     {
       move_action::Store storeEscape(moves);
-      typedef move_action::SafeFilter<P,State,move_action::Store> safe_filter_t;
+      typedef move_action::SafeFilter<P,effect_state_t,move_action::Store> safe_filter_t;
       safe_filter_t safeFilter(state,storeEscape);
       move_generator::AddEffect<effect_state_t, safe_filter_t,true>::
 	template generateMoves<P>(state,targetKing,safeFilter);

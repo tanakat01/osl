@@ -60,8 +60,38 @@ namespace osl
       default: abort();
       }
     }
+
   } // namespace move_action
 } // namespace osl
+
+template<class State,class Action>
+template<osl::Player P>
+void osl::move_generator::Open<State, Action>::
+generateOpenAttack(const State& state,Position from,Piece p,Action& action,Position to,Direction dir)
+{
+  switch(dir){
+  case UL: generateOpenAttack<P,UL>(state,from,p,action,to); break;
+  case U: generateOpenAttack<P,U>(state,from,p,action,to); break;
+  case UR: generateOpenAttack<P,UR>(state,from,p,action,to); break;
+  case L: generateOpenAttack<P,L>(state,from,p,action,to); break;
+  case R: generateOpenAttack<P,L>(state,from,p,action,to); break;
+  case DL: generateOpenAttack<P,UR>(state,from,p,action,to); break;
+  case D: generateOpenAttack<P,U>(state,from,p,action,to); break;
+  case DR: generateOpenAttack<P,UL>(state,from,p,action,to); break;
+  default: assert(0);
+  }
+}
+
+template<class State,class Action>
+void osl::move_generator::Open<State, Action>::
+generateOpenAttack(Player pl,const State& state,Position from,Piece p,Action& action,Position to,Direction dir)
+{
+  if(pl==BLACK)
+    generateOpenAttack<BLACK>(state,from,p,action,to,dir);
+  else
+    generateOpenAttack<WHITE>(state,from,p,action,to,dir);
+}
+
 #endif /* _GENERATE_OPEN_MOVES_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++
