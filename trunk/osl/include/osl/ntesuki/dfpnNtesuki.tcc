@@ -6,7 +6,6 @@
 using namespace osl;
 using namespace osl::ntesuki;
 
-
 //misc
 static
 unsigned int addWithSaturation(unsigned int limit, 
@@ -475,13 +474,14 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
    *  - そうでないなら，通常の手生成を行う
    */
   MoveVector moves;
+  KeyVector keys_pass;
+  
 
   const Position kingPosition 
     = state.template getKingPosition<P>();
   const bool underAttack
     = state.hasEffectBy(PlayerTraits<P>::opponent, kingPosition);
 
-  KeyVector keys;
   //王手のかかっている局面
   if (underAttack)
   {
@@ -530,7 +530,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
 	return;
       }
       state.changeTurn();
-      keys.push_back(state.getHash());
+      keys_pass.push_back(state.getHash());
 
       PdNtesukiRecord *record_child =
 	table.find(state.getHash(), Position::STAND());
@@ -601,6 +601,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
      */
     unsigned short min_old_child_age = SHRT_MAX;
 
+    KeyVector keys = keys_pass;
     for (size_t i = 0; i < moves.size(); ++i)
     {
       unsigned int proof = 1;
@@ -626,6 +627,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
 	disproof = (*record_child)[passLeft].disproof();
 	if (0 == proof)//詰み
 	{
+	  keys.push_back(curHashKey.newHashWithMove(moves[i]));
 	  assert(disproof >= ProofDisproof::DISPROOF_LIMIT);
 	  continue;
 	}
@@ -711,11 +713,6 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
       ntesuki_assert (record->isVisited());
       return;
     }
-    else if (result.isCheckmateSuccess())
-    {
-      keys.push_back(curHashKey.newHashWithMove(best_move));
-    }
-	      
   }
 }
       
@@ -724,8 +721,10 @@ template <Player P>
 int  osl::ntesuki::DfpnNtesukiSearcher<State, GetAttackMoves, GetDefenseMoves>::
 search()
 {
+#ifndef NDEBUG
   PdNtesukiRecord* record =
     table.allocate(state.getHash(), Position::STAND(), 0);//the root node
+#endif
   result = ProofDisproof::Bottom();
 
   for (passLimit = 0;

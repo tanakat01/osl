@@ -257,6 +257,11 @@ namespace osl
 	  return;
 	}
 
+	if (record->isVisited())
+	{
+	  result = ProofDisproof::LoopDetection();
+	  return;
+	}
 	PdNtesukiRecord::VisitLock visitLock(record, __FILE__,
 					     __LINE__, state);
 
@@ -293,7 +298,7 @@ namespace osl
 	  }
 	  else
 	  {
-	    assert(result.isCheckmateFail());
+	    result = ProofDisproof::NoCheckmate();
 	  }
 	  return;
 	}
@@ -362,9 +367,10 @@ namespace osl
 	    const HashKey key_pass_orig =
 	      key_orig.newHashWithMove(Move::PASS());
 
+#ifndef NDEBUG
 	    PdNtesukiRecord *record_child =
 	      table.find(key_pass, Position::STAND());
-
+#endif
 	    assert ((!record_child) ||
 		    (!record_child->isVisited()));
 
@@ -427,6 +433,7 @@ namespace osl
 	    return;
 	  }
 	}
+	(*record)[passLeft] = result;
 	assert(result.isCheckmateSuccess());
 	return;
       }

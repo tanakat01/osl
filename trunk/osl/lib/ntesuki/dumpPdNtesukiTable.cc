@@ -81,96 +81,44 @@ attack (int min_ntesuki,
 	const Move last_move,
 	int depth_left)
 {
-  bool show = true;
 
   assert (cur_ntesuki >= 0); 
   if (check_update_visited(hash_key, last_move)) return;
-
-
   const PdNtesukiRecord *record = table.find(hash_key, last_move.to());
   assert(record);
   assert(((*record)[cur_ntesuki]).isCheckmateSuccess() || verbose);
 
-  int proof = (*record)[cur_ntesuki].proof();
-  int disproof = (*record)[cur_ntesuki].disproof();
+  Move best_move = record->bestMove;
 
-  //if ((proof == 0 || disproof ==0) && verbose) return;
-  if ((proof < LARGE_PDP_NUM && disproof < LARGE_PDP_NUM)
-      && verbose)
-  {
-    show = false;
-  }
-
-
-  if (show)
-  {
-    print_node(hash_key, last_move, cur_ntesuki, true);
-  }
+  print_node(hash_key, last_move, cur_ntesuki, true);
   if (0 == depth_left) return;
 	
-  MoveVector moves = (0 == cur_ntesuki) ?
-    record->moves_checkmate : record->moves_ntesuki;
-
-  if (moves.empty())
+  const HashKey child_hash_key =
+    hash_key.newHashWithMove(best_move);
+  const PdNtesukiRecord *record_child =
+    table.find(child_hash_key, best_move.to());
+	  
+  int child_ntesuki;
+  for (child_ntesuki = 0; child_ntesuki < cur_ntesuki; ++child_ntesuki)
   {
-    if (0 != cur_ntesuki)
-    {
-      cur_ntesuki = 0;
-      moves = record->moves_checkmate;
-    }
+    if ((*record_child)[child_ntesuki].isCheckmateSuccess())
+      break;
   }
 
-  assert(!moves.empty() || verbose);
-  for (unsigned int i = 0; i < moves.size(); ++i)
+  if(!((*record_child)[child_ntesuki]).isCheckmateSuccess())
   {
-    const HashKey child_hash_key = hash_key.newHashWithMove(moves[i]);
-    const PdNtesukiRecord *record_child =
-      table.find(child_hash_key, moves[i].to());
-	  
-    if (!record_child) continue;
-    if (((*record_child)[0]).isPawnDropFoul(moves[i])) continue;
-	  
-    int child_ntesuki = 0;
-    for (;!((*record_child)[child_ntesuki]).isCheckmateSuccess() &&
-	   child_ntesuki < cur_ntesuki;
-	 ++child_ntesuki)
-    {
-    }
+    std::cerr << best_move << "\n";
+    abort();
+  }
 
-    if (((*record_child)[child_ntesuki]).isCheckmateSuccess())
-    {
-      if (record->bestMove != moves[i])
-	std::cerr << "not best move!?\n"
-		  << record->bestMove << "\t!=\t"
-		  << moves[i] << "\n";
-      if (show)
-      {
-	os << "\"" << hash_key
-	   << "\" -> \"" << child_hash_key
-	   << "\"\t [label=\"" << moves[i]
-	   << "\"];\n";
-	print_node(child_hash_key, moves[i], child_ntesuki, false);
-      }
+  os << "\"" << hash_key
+     << "\" -> \"" << child_hash_key
+     << "\"\t [label=\"" << best_move
+     << "\"];\n";
+  print_node(child_hash_key, best_move, child_ntesuki, false);
 
-      defense (min_ntesuki, child_ntesuki, child_hash_key,
-	       moves[i], depth_left - 1);
-      if (!verbose) return;
-    }
-    else if (verbose)
-    {
-      if (show)
-      {
-	os << "\"" << hash_key
-	   << "\" -> \"" << child_hash_key
-	   << "\"\t [label=\"" << moves[i]
-	   << "\", color=deepskyblue];\n";
-	print_node(child_hash_key, moves[i], cur_ntesuki, false);
-      }
-      defense (min_ntesuki, child_ntesuki, child_hash_key,
-	       moves[i], depth_left - 1);
-    }
-  }//for each move
-  assert(verbose);
+  defense (min_ntesuki, child_ntesuki, child_hash_key,
+	   best_move, depth_left - 1);
 }
       
 /* =============================================================================
