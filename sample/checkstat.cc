@@ -359,7 +359,8 @@ void search(const char *filename)
 {
   std::ifstream is(filename);
   typedef DualCheckmateSearcher<HashEffectState, Table, H, Cost> searcher_t;
-  searcher_t searcher(20000000, verbose);
+  searcher_t searcher(20000000);
+  searcher.setVerbose(verbose);
 
   SimpleState state;
   readCsaState(is, state);
