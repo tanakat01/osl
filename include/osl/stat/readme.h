@@ -8,7 +8,7 @@ namespace osl
   /**
    * Åý·×´Ø·¸
    */
-  namespace effect_action
+  namespace stat
   {
   }
 }
