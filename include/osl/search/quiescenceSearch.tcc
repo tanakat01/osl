@@ -221,22 +221,22 @@ examineCapture(QuiescenceRecord *record,
     SortCaptureMoves::sortByTakeBack(state, moves);
 
     recordGeneration<has_record>(record, PTYPE, moves);
-    return examineMoves<P,has_record,has_record>
-      (CAPTURE, record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev,
+    return examineMoves<P,has_record,has_record,CAPTURE>
+      (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev,
        getPosition(last_move_piece));
   }
   return false;
 }
 
 template <class State, class EvalT, class Checkmate>
-template <osl::Player P, bool has_record, bool has_dont_capture> 
+template <osl::Player P, bool has_record, bool has_dont_capture, 
+	  osl::search::QSearchTraits::MoveType move_type> 
 bool osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
-examineMoves(MoveType move_type, QuiescenceRecord *record, int& cur_val, 
+examineMoves(QuiescenceRecord *record, int& cur_val, 
 	     const Move *first, const Move *last, 
 	     int& alpha, int beta, eval_t ev,
 	     Position dont_capture)
 {
-  // MoveType move_type を template parameter にするとなぜか遅くなる
   assert(EvalTraits<P>::notLessThan(alpha, cur_val));
   while (first != last)
   {
@@ -451,8 +451,8 @@ searchMain(QuiescenceRecord *record,
     if (isRecorded<has_record,QuiescenceFlags::Flags>
 	(record, QuiescenceFlags::ESCAPE))
     {
-      examineMoves<P,has_record,false>
-	(ESCAPE, record, cur_val, &*(record->moves.begin()),&*(record->moves.end()),
+      examineMoves<P,has_record,false,ESCAPE>
+	(record, cur_val, &*(record->moves.begin()),&*(record->moves.end()),
 	 alpha, beta, ev);
     }
     else
@@ -464,8 +464,8 @@ searchMain(QuiescenceRecord *record,
       MoveOrder::reorderCaptures(moves.begin(), moves.end());
       recordGeneration<has_record,QuiescenceFlags::Flags>
 	(record, QuiescenceFlags::ESCAPE, moves);
-      examineMoves<P,has_record,false>
-	(ESCAPE, record, cur_val, &*moves.begin(), &*moves.end(),alpha, beta, ev);
+      examineMoves<P,has_record,false,ESCAPE>
+	(record, cur_val, &*moves.begin(), &*moves.end(),alpha, beta, ev);
     }
     if (has_record)
     {
@@ -511,14 +511,14 @@ searchMain(QuiescenceRecord *record,
       
       assert(moves.empty());
       moves.push_back(record->bestMove);
-      if (examineMoves<P,has_record,false>
-	  (UNKNOWN, record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+      if (examineMoves<P,has_record,false,UNKNOWN>
+	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
 	return cur_val;
       moves.clear();
       last_capture_piece = state.getPieceOnBoard(getTo(record->bestMove));
     }
-    if (examineMoves<P,has_record,false>
-	(UNKNOWN, record, cur_val, 
+    if (examineMoves<P,has_record,false,UNKNOWN>
+	(record, cur_val, 
 	 &*(record->moves.begin()),&*(record->moves.end()), alpha, beta, ev))
       return cur_val;
   }
@@ -530,8 +530,8 @@ searchMain(QuiescenceRecord *record,
   {
     last_capture_piece = state.getPieceOnBoard(last_to);
     generateCaptureMoves<P>(last_capture_piece, moves);
-    if (examineMoves<P,has_record,false>
-	(CAPTURE,record, cur_val, &*moves.begin(), &*moves.end(),alpha, beta, ev))
+    if (examineMoves<P,has_record,false,CAPTURE>
+	(record, cur_val, &*moves.begin(), &*moves.end(),alpha, beta, ev))
       return cur_val;
   }
   // 後は取る手
@@ -562,8 +562,8 @@ searchMain(QuiescenceRecord *record,
     moves.clear();
     generatePromotionMoves<P>(moves);
     recordGeneration<has_record>(record, QuiescenceFlags::PROMOTE, moves);
-    if (examineMoves<P,has_record,false>
-	(PROMOTE,record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+    if (examineMoves<P,has_record,false,PROMOTE>
+	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
       return cur_val;
   }
   // cut しなかった

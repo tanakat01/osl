@@ -156,8 +156,8 @@ namespace osl
        * @param dont_capture TakeBack で試した手を後から重複して試さないために使う.
        *   template parameter の has_dont_capture がtrue の時だけ見る
        */
-      template <Player P, bool has_record, bool has_dont_capture>
-      bool examineMoves(MoveType move_type, QuiescenceRecord *record, int& curVal, 
+      template <Player P, bool has_record, bool has_dont_capture, MoveType move_type>
+      bool examineMoves(QuiescenceRecord *record, int& curVal, 
 			const Move *first, const Move *last, 
 			int& alpha, int beta, eval_t ev,
 			Position dont_capture=OFFBOARD);
