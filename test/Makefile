@@ -51,13 +51,14 @@ BOARD_OBJS = boardTest.o ptypeTest.o maskTest.o \
 	$(patsubst %.o,move_classifier/%.o,$(MOVE_CLASSIFIER_OBJS)) \
 	$(patsubst %.o,move_order/%.o,$(MOVE_ORDER_OBJS)) \
 	move_action/safeFilter.t.o \
-	utility/pin.t.o utility/additionalEffect.t.o
+	$(patsubst %.o,utility/%.o,$(UTILITY_OBJS))
 RECORD_OBJS = csaTest.o recordTest.o kisenTest.o psn.t.o
 MOVE_GENERATOR_OBJS = allMovesTest.o addEffectTest.o captureTest.o \
   escapeMovesTest.o promoteTest.o # addEffectWithoutEffectTest.o   
 MOVE_CLASSIFIER_OBJS = checkTest.o kingOpenMoveTest.o safeMoveTest.o \
 	pawnDropCheckmate.t.o attackDefenceAroundKing.t.o
 MOVE_ORDER_OBJS = promotion.t.o cheapPtype.t.o
+UTILITY_OBJS = pin.t.o additionalEffect.t.o unblockableCheck.t.o
 
 SEARCH_OBJS = mtdfTest.o problems.o simpleHashRecord.t.o \
 	searchRecorderTest.o simpleHashTableTest.o \

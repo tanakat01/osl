@@ -429,6 +429,13 @@ namespace osl
       return hasEffectBy<P>(target, attackerPiece);
     }
     
+    bool hasEffectBy(Player P, Position target,Piece& attackerPiece) const 
+    {
+      if (P == BLACK)
+	return hasEffectBy<BLACK>(target, attackerPiece);
+      else
+	return hasEffectBy<WHITE>(target, attackerPiece);
+    }
     /**
      * @param P(template) - 利きをつけている側のプレイヤ
      * @param target - 利きをつけられた場所
