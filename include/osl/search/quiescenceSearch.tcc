@@ -206,14 +206,17 @@ namespace osl
   {
     // 汚いので選手権後になんとかする
     inline QuiescenceRecord *qallocate(SimpleHashTable& table,
-				      const NumEffectState&)
+				      const NumEffectState&, int)
     {
       return 0;
     }
     inline QuiescenceRecord *qallocate(SimpleHashTable& table,
-				      const HashEffectState& state)
+				       const HashEffectState& state,
+				       int minusDepthFromRoot)
     {
-      return table.allocate(state.getHash());
+      assert(minusDepthFromRoot <= 0);
+      SimpleHashRecord *record = table.allocate(state.getHash(), minusDepthFromRoot);
+      return record ? &record->qrecord : 0;
     }
   }
 }
@@ -246,7 +249,7 @@ search(int alpha, int beta, int depth, eval_t ev, Position lastTo)
     // 王手ではパスできない
     curVal = base_t::winValue(alt(P));
   }
-  QuiescenceRecord *record = qallocate(table, state);
+  QuiescenceRecord *record = qallocate(table, state, depth-maxDepth);
   if (record)
     return searchMain<P,true>(record, isKingInCheck, curVal,
 			      alpha, beta, depth, ev, lastTo);

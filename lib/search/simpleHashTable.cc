@@ -117,17 +117,6 @@ allocate(const HashKey& key, int limit)
   return table->allocate(key, limit);
 }
 
-osl::search::QuiescenceRecord *
-osl::search::SimpleHashTable::
-allocate(const HashKey& key)
-{
-  SimpleHashRecord *record = allocate(key, 0);
-  if (record)
-    return &record->qrecord;
-  else
-    return 0;
-}
-
 osl::search::SimpleHashRecord * 
 osl::search::SimpleHashTable::
 find(const HashKey& key)

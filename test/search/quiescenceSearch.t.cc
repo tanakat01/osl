@@ -367,7 +367,7 @@ static void testIsEvalValueConsistent(string const& fileName)
   typedef QuiescenceSearch<NumEffectState,PieceEval> qsearch_t;
   typedef QuiescenceSearch<HashEffectState,PieceEval> hash_qsearch_t;
 
-  SimpleHashTable table(100000,0,!isShortTest);
+  SimpleHashTable table(100000,-8,!isShortTest);
   qsearch_t qs(state, table);
   hash_qsearch_t hashqs(neState, table);
   PieceEval ev(state);
