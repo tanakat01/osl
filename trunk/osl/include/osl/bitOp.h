@@ -38,7 +38,11 @@ static inline int bsf(unsigned int mask){
 }
 #else
 static inline int bsf(unsigned int mask){
+#if 0
   return ffs(mask)-1;
+#else
+  return slowbsf(mask);
+#endif
 }
 #endif
 #endif
