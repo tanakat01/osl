@@ -86,14 +86,12 @@ CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
 	h_estimator/nearKing24.t.o h_estimator/nearKing24Squared.t.o h_estimator/effectKing24.t.o \
 	h_seed/nearKing24.t.o
 # ?	fixedDepthSearcher.t.o 
-# hashBoardEffectCheckmate.t.o
 NTESUKI_OBJS = pdNtesukiResult.t.o pdNtesukiRecord.t.o pdNtesukiTable.t.o \
 	ntesukiMoveGenerator.t.o dfpnntesuki.t.o ntesukiSimulationSearcher.t.o
-#idntesuki.t.o  idNtesukiResult.t.o idNtesukiRecord.t.o idNtesukiTable.t.o \
+#idntesuki.t.o  idNtesukiResult.t.o idNtesukiRecord.t.o idNtesukiTable.t.o 
 GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
 	gnuShogiClient.t.o historyToTable.t.o \
 	gameState.t.o mtdfPlayer.t.o alphaBetaPlayer.t.o
-
 CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
 	standardMoveGenerator.t.o defense.t.o capture.t.o
 OPENING_OBJS = openingBook.t.o
@@ -103,7 +101,7 @@ MISC_OBJS = misc/alarm.t.o
 # qualified objects
 Q_SEARCH_OBJS = $(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
 	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
-	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS))
+	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS)) 
 Q_NTESUKI_OBJS = $(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS))
 Q_CATEGORY_OBJS = $(patsubst %.o,category/%.o,$(CATEGORY_OBJS))
 Q_OPENING_OBJS = $(patsubst %.o,record/opening/%.o,$(OPENING_OBJS))
