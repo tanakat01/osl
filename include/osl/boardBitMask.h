@@ -70,6 +70,7 @@ namespace osl{
       assert(0<=offset && offset<=96);
       int index=offset>>6;
       unsigned long long tmpMask=1ull<<(offset&63);
+      assert((index == 0) || (index == 1));
       mask[index]|= tmpMask;
     }
     void setBit(Position pos){
@@ -82,6 +83,7 @@ namespace osl{
       assert(0<=offset && offset<=96);
       int index=offset>>6;
       unsigned long long tmpMask=1ull<<(offset&63);
+      assert((index == 0) || (index == 1));
       mask[index]&= ~tmpMask;
     }
     void clearBit(Position pos){

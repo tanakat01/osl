@@ -103,7 +103,7 @@ bool osl::PawnMaskState::isConsistent(bool showError) const
     return false;
   // pawnMask;
   {
-    BitXmask pawnMask1[2];
+    CArray<BitXmask,2> pawnMask1;
     clearAll(pawnMask1[0]);
     clearAll(pawnMask1[1]);
     for (int num=PtypeTraits<PAWN>::indexMin;

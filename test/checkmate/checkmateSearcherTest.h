@@ -308,7 +308,7 @@ void CheckmateSearcherTest<Searcher>::testLimit()
 }
 
 
-static int numSolved[2] = { 0 };
+static CArray<int,2> numSolved = { 0 };
 
 template <class Searcher>
 template<bool isCheck,bool isDefense>

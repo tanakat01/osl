@@ -7,19 +7,19 @@
 #include "osl/ptype.h"
 #include "osl/nearMask.h"
 #include <iosfwd>
-namespace osl{
-
+namespace osl
+{
   /**
    * 黒が攻めていて, 白の玉+ smallOffsetの位置が一番近い
    */
-  struct LongEffect8{
+  struct LongEffect8
+  {
     friend std::ostream& operator<<(std::ostream& os,LongEffect8 const& longEffect); 
-#if 1
     /**
      * こちらの素直な実装の方が速いようだ。
      */
     char smallOffset;
-    unsigned char mask[3];
+    CArray<unsigned char,3> mask;
   public:
     LongEffect8():smallOffset(0){
       mask[0]=mask[1]=mask[2]=0;
@@ -36,27 +36,10 @@ namespace osl{
     void setMask(int index,unsigned int val) {
       mask[index]=static_cast<unsigned char>(val);
     }
-#else
-    int val;
-  public:
-    LongEffect8():val(0){}
-    Offset getOffset() const{
-      return static_cast<Offset>(val>>24);
-    }
-    void setOffset(Offset o){
-      val=(val&0xffffff)|(o<<24);
-    }
-    unsigned int getMask(int index) const{
-      return static_cast<unsigned int>((val>>(index*8))&0xff);
-    }
-    void setMask(int index,unsigned int mask){
-      val=(val& ~(0xff<<(index*8)))|(mask<<(index*8));
-    }
-#endif
   };
   class Liberty8Table{
-    CArray<unsigned char,OFFSET32_SIZE> shortMask[PTYPE_SIZE];
-    CArray<LongEffect8,OFFSET32_SIZE> longEffect[PTYPE_SIZE];
+    CArray<CArray<unsigned char,OFFSET32_SIZE>,PTYPE_SIZE> shortMask;
+    CArray2d<LongEffect8,PTYPE_SIZE,OFFSET32_SIZE> longEffect;
     CArray<LongEffect8,OFFSET32_SIZE> longEffect2;
     LongEffect8 longEffectOf(Ptype ptype,int dx,int dy);
   public:

@@ -61,9 +61,6 @@ template<osl::Ptype T>
 void osl::NumTable::initPtype(){
   for(int num=PtypeTraits<T>::indexMin;num<PtypeTraits<T>::indexLimit;num++){
     ptypes[num]=T;
-#if 0
-    masks[num]=PtypeFuns<T>::indexMask;
-#endif
   }
 }
 osl::NumTable::NumTable(){
@@ -77,59 +74,6 @@ osl::NumTable::NumTable(){
   initPtype<ROOK>();
 }
 
-#if 0
-class NumToPtypeTable{
- private:
-  Ptype contents[PIECE_SIZE];
-  template<Ptype T>
-    void initPtype(){
-    for(int num=PtypeTraits<T>::indexMin;num<PtypeTraits<T>::indexLimit;num++)
-      contents[num]=T;
-  }
- public:
-  NumToPtypeTable() {
-    initPtype<PAWN>();
-    initPtype<LANCE>();
-    initPtype<KNIGHT>();
-    initPtype<SILVER>();
-    initPtype<GOLD>();
-    initPtype<KING>();
-    initPtype<BISHOP>();
-    initPtype<ROOK>();
-  }
-  const Ptype& operator[](int num) const{
-    assert(validNum(num));
-    return const_cast<Ptype&>(contents[num]);
-  }
-};
-extern const NumToPtypeTable numToPtype;
-
-class NumToMaskLowTable{
- private:
-  mask_t contents[PIECE_SIZE];
-  template<Ptype T>
-    void initPtype(){
-    for(int num=PtypeTraits<T>::indexMin;num<PtypeTraits<T>::indexLimit;num++)
-      contents[num]=static_cast<mask_t>(PtypeFuns<T>::indexMask);
-  }
- public:
-  NumToMaskLowTable(){
-    initPtype<PAWN>();
-    initPtype<LANCE>();
-    initPtype<KNIGHT>();
-    initPtype<SILVER>();
-    initPtype<GOLD>();
-    initPtype<KING>();
-    initPtype<BISHOP>();
-    initPtype<ROOK>();
-  }
-  const mask_t& operator[](int num) const{
-    assert(validNum(num));
-    return const_cast<mask_t&>(contents[num]);
-  }
-};
-extern const NumToMaskLowTable numToMaskLow;
-#endif
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

@@ -80,7 +80,7 @@ namespace record
 	return moves;
     //    std::cout << "Game[" << index << "]" << std::endl;
     ifs.seekg(index*512,std::ios::beg);
-    unsigned char cbuf[512];
+    CArray<unsigned char, 512> cbuf;
     ifs.read(reinterpret_cast<char *>(&cbuf[0]),512);
     SimpleState state(HIRATE);
     //

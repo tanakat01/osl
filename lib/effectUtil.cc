@@ -62,10 +62,10 @@ struct osl::EffectUtil::SelectMostValuableN
   const SimpleState& state;
   Player target;
   Position moveFrom;
-  Piece *result;
-  int resultValue[N];
+  CArray<Piece,N>& result;
+  CArray<int,N> resultValue;
   SelectMostValuableN(const SimpleState& s, Player t, Position f,
-		      Piece out[N])
+		      CArray<Piece,N>& out)
     : state(s), target(t), moveFrom(f), result(out)
   {
     for (int i=0; i<N; ++i)
@@ -107,7 +107,7 @@ struct osl::EffectUtil::SelectMostValuableN
 
 void osl::EffectUtil::
 mostValuableEffectOfMoveNotKing(Player target, const SimpleState& state, 
-				Move m, Piece out[2])
+				Move m, CArray<Piece,2>& out)
 {
   SelectMostValuableN<2> selector(state, target, getFrom(m), out);
   forEachEffectPieceOfMove(state, m, selector);
