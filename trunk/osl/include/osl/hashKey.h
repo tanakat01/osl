@@ -89,16 +89,6 @@ namespace osl
   inline bool operator!=(const HashKey& h1,const HashKey& h2){
     return !(h1==h2);
   }
-  inline HashKey operator+(const HashKey& l,const HashKey& r){
-    HashKey result(l);
-    result += r;
-    return result;
-  }
-  inline HashKey operator-(const HashKey& l,const HashKey& r){
-    HashKey result(l);
-    result -= r;
-    return result;
-  }
 
   template<typename State>
   HashKey HashKey::calcHash(State const& state){
