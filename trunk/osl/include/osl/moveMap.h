@@ -15,6 +15,7 @@ namespace osl
    * 探索でノード毎に move を保存するための入れ物
    *
    * TODO: これだと MoveLogVector をそのまま使う方が速い
+   * heap にする?
    */
   template <class T>
   class MoveMap : private std::vector<T>
