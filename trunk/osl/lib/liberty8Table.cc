@@ -152,9 +152,11 @@ namespace osl{
     std::cerr << "Liberty8Table" << OSL_WORDSIZE << "\n";
 #endif
     {
+#ifndef NDEBUG
       const Offset32 long_offset = newOffset32(-1,8);
       EffectContent const_effect=ptypeTable.getEffect(newPtypeO(BLACK,ROOK),long_offset);
       assert(const_effect == 0);
+#endif
 
       assert(ptypeTable.getEffect(newPtypeO(BLACK,PPAWN),
 				  positionDiff(newPosition(7,1),newPosition(8,1)))
