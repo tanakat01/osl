@@ -11,50 +11,6 @@
 #include <iostream>
     
 namespace osl{
-  class HashGenTable{
-    CArray2d<HashKey,POSITION_SIZE,PTYPEO_SIZE> hashKey;
-  public:
-    HashGenTable();
-    void addHashKey(HashKey& hk,Position pos,PtypeO ptypeo) const{
-      assert(isValid(pos) && isValid(ptypeo));
-      hk+=hashKey[pos][ptypeo-PTYPEO_MIN];
-    }
-    void subHashKey(HashKey& hk,Position pos,PtypeO ptypeo) const{
-      assert(isValid(pos) && isValid(ptypeo));
-      hk-=hashKey[pos][ptypeo-PTYPEO_MIN];
-    }
-  };
-  extern const HashGenTable hashGenTable;
-
-  /**
-   * どこに入れるのが適当かわからないのでここに入れる
-   * 2003.4.29 田中
-   */
-  static inline HashKey newHashWithMove(HashKey const& hash,Move move){
-    HashKey ret(hash);
-    Position from=getFrom(move);
-    Position to=getTo(move);
-    Ptype capturePtype=getCapturePtype(move);
-    PtypeO ptypeO=getPtypeO(move);
-    PtypeO oldPtypeO=getOldPtypeO(move) ;
-    if(capturePtype!=PTYPE_EMPTY){
-      PtypeO capturePtypeO=newPtypeO(alt(getPlayer(move)),capturePtype);
-      PtypeO capturedPtypeO=captured(capturePtypeO);
-
-      hashGenTable.subHashKey(ret,to,capturePtypeO);
-      hashGenTable.addHashKey(ret,OFFBOARD,capturedPtypeO);
-
-      hashGenTable.subHashKey(ret,from,oldPtypeO);
-      hashGenTable.addHashKey(ret,to,ptypeO);
-    }
-    else{
-      hashGenTable.subHashKey(ret,from,oldPtypeO);
-      hashGenTable.addHashKey(ret,to,ptypeO);
-    }
-    ret.xorPlayer();
-    return ret;
-  }
-  
   template <class State>
   struct ApplyDoUndoSimpleMove;
   template <class State>

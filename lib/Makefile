@@ -56,7 +56,7 @@ OBJS = 	generateAddEffectMoves.o generateAllMoves.o generateEscapeMoves.o \
 	csaString.o move.o direction.o  positionCompressor.o \
 	effect.o effectPass.o numBitmapEffect.o kanjiPrint.o moveSorter.o \
 	rotBitmapEffect.o xmmEffect.o hash.o openingBook.o pieceEval.o \
-	progress.o \
+	progress.o checkTableAnalyzer.o \
 	moveLogProb.o mtdfRecorder.o bitSimpleState.o evalHashEffectState.o \
 	simpleHashTable.o kisen.o fullWidth.o  kingEscapeMoves.o \
 	captureCheckMoveGen.o numEffectState.o hashEffectState.o \

@@ -26,7 +26,7 @@ static void testDiffFile(const std::string& fileName){
   SimpleHashState hState(rec.getInitialState());
   std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
-    Move move=moves[i];
+    const Move move=moves[i];
 
     // isConsistent で十分な気がするが do/undo してもhash が変わらないことを強く確認してみる
     const HashKey before = hState.getHash();
@@ -36,6 +36,7 @@ static void testDiffFile(const std::string& fileName){
     
     hState.doMove(move);
     CPPUNIT_ASSERT( hState.isConsistent() );
+    CPPUNIT_ASSERT_EQUAL(hState.getHash(), before.newHashWithMove(move));
   }
   for(int i=(int)(moves.size()-1);i>=0;i--){
     Move move=moves[i];
