@@ -79,7 +79,7 @@ namespace osl
       {
 	recorder.tableStoreLowerBound(P, best_move.moveLogProb(), val, limit);
 	MoveLogProb store_move = best_move.moveLogProb();
-	store_move.setLogProbAtLeast(Probabilities::tableMove);
+	store_move.setLogProbAtLeast(Probabilities::tableMove+1);
 	record->setLowerBound(P, limit, 
 			      SearchMove(store_move, best_move.record), val);
       }
@@ -88,8 +88,9 @@ namespace osl
 			    const SearchMove& best_move, int val) const
       {
 	recorder.tableStoreUpperBound(P, best_move.moveLogProb(), val, limit);
+
 	MoveLogProb store_move = best_move.moveLogProb();
-	store_move.setLogProbAtLeast(Probabilities::tableMove);
+	store_move.setLogProbAtLeast(Probabilities::tableMove+2);
 	record->setUpperBound(P, limit, 
 			      SearchMove(store_move, best_move.record), val);
       }
@@ -99,7 +100,7 @@ namespace osl
       {
 	assert(isWinValue(P,val) || isWinValue(alt(P),val));
 	const int limit = SearchTable::CheckmateSpecialDepth;
-	const MoveLogProb best_move(move, 100);
+	const MoveLogProb best_move(move, 101);
 	recorder.tableStoreLowerBound(P, best_move, val, limit);
 	recorder.tableStoreUpperBound(P, best_move, val, limit);
 	record->setAbsoluteValue(best_move.getMove(), val);

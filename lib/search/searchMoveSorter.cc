@@ -68,9 +68,11 @@ SearchMoveSorter<P>::dump(size_t show_elements) const
   for (typename base_t::const_iterator p=begin(); i<show_elements; ++p, ++i)
   {
     assert(p != end());
-    std::cerr << i << "\t" << p->first << "\t"
+    std::cerr << '+' << i << "\t" << p->first << "\t"
 	      << record::csa::show(p->second->getMove());
-    std::cerr << " " << p->second->getLogProb() << "\n";
+    std::cerr << " " << p->second->getLogProb() 
+	      << " " << p->second->record<< "\n";
+    assert(p->second->getMove().isValid());
   }
 }
 
@@ -85,11 +87,15 @@ template <osl::Player P>
 bool osl::search::
 SearchMoveSorter<P>::isValidAll() const
 {
-  for (typename base_t::const_iterator p=begin(); p!=end(); ++p)
+  int i=0;
+  for (typename base_t::const_iterator p=begin(); p!=end(); ++p,++i)
   {
     if (! p->second->getMove().isValid())
     {
-      std::cerr << p->second->getMove() << "\n";
+      std::cerr << "E " << i << "\t" << p->first << "\t"
+		<< record::csa::show(p->second->getMove());
+      std::cerr << " " << p->second->getLogProb() 
+		<< " " << p->second->record<< "\n";
       return false;
     }
   }
