@@ -99,12 +99,14 @@ void PieceEvalTest::testComputeDiffAfterMoveForRPBug()
       PieceEval::computeDiffAfterMoveForRP((const SimpleBoard&)state, m);
     CPPUNIT_ASSERT_EQUAL(200, rets);
 
+#if 0
     PieceVector myPieces, opponentPieces;
     TakeBackValue::
       findEffectPiecesAfterMove<NumEffectState,WHITE>
       (state, m, myPieces, opponentPieces);
     std::cerr << "candidates for 85" << myPieces 
 	      << "op " << opponentPieces << "\n";
+#endif
   }
   {
     const Position p36 = newPosition(3,6);
@@ -114,18 +116,18 @@ void PieceEvalTest::testComputeDiffAfterMoveForRPBug()
 			 PieceEval::diffWithMove(state, m));
 
     PieceVector myPieces, opponentPieces;
+#if 0
     TakeBackValue::
       findEffectPiecesAfterMove<NumEffectState,WHITE>
       (state, m, myPieces, opponentPieces);
     std::cerr << "candidates for 35" << myPieces 
 	      << "op " << opponentPieces << "\n";
-
+#endif
     const int ret = PieceEval::computeDiffAfterMoveForRP(state, m);
-    // ただ取りなので得するはずだが 0 になる (9/10)
+    // ただ取りなので得するはず
     CPPUNIT_ASSERT_EQUAL(200, ret);
     const int rets = 
       PieceEval::computeDiffAfterMoveForRP((const SimpleBoard&)state, m);
-    // こちらもだめ
     CPPUNIT_ASSERT_EQUAL(200, rets);
   }
 }

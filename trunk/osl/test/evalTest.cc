@@ -160,8 +160,6 @@ void evalTest::testBug(){
 
 
 void testIsEvalValueConsistent(std::string const& fileName){
-  int valNotMatch = 0, totalTest = 0;
-
   Record rec=CsaFile(fileName).getRecord();
   EvalHashEffectState eState(rec.getInitialState());
   std::vector<osl::Move> moves=rec.getMoves();
@@ -176,16 +174,7 @@ void testIsEvalValueConsistent(std::string const& fileName){
     CPPUNIT_ASSERT(EvalHashEffectState::eval_t::isEvalValueConsistent(eState.getVal()));
     const int valAfterMove 
       = eState.computeValWithTakeBack(getPlayer(move),getTo(move));
-    if (valWithMove != valAfterMove)
-    {
-      // 本当は一致するはずなのだが香車の利きが伸びるなどしたときは
-      // 現在の実装では一致しない
-      ++valNotMatch;
-      if (! isShortTest)
-	std::cerr << eState << move << "\n"
-		  << valWithMove << " != " << valAfterMove << "\n";
-    }
-    ++totalTest;
+    CPPUNIT_ASSERT_EQUAL(valWithMove, valAfterMove);
   }
   for(int i=(int)(moves.size()-1);i>=0;i--)
   {
@@ -193,10 +182,6 @@ void testIsEvalValueConsistent(std::string const& fileName){
     CPPUNIT_ASSERT(eState.isConsistent());
     CPPUNIT_ASSERT(EvalHashEffectState::eval_t::isEvalValueConsistent(eState.getVal()));
   }
-  CPPUNIT_ASSERT(valNotMatch < 10);
-  if (! isShortTest)
-    std::cerr << "computeValWithTakeBack " << valNotMatch << " / " << totalTest 
-	      << " = " << (double)valNotMatch/totalTest << "\n";
 }
 
 void evalTest::testIsEvalValueConsistent(){
