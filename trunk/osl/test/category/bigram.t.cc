@@ -1,7 +1,5 @@
 #include "osl/apply_move/applyMove.h"
 #include "osl/category/categoryEnv.h"
-#include "osl/category/classify.h"
-#include "osl/category/classify.tcc"
 #include "osl/category/bigramPosition.h"
 #include "osl/container/moveStack.h"
 #include "osl/container/moveLogProbVector.h"
@@ -57,26 +55,32 @@ void CategoryBigramTest::testGenerate()
   osl::category::CategoryEnv env(&state, 1000, &history, 0, 1);
   osl::category::CategoryEnv nEnv(&state, 1000, &history, 0, 4);
   osl::category::BigramHistory::setupTable(initialState, state, history);
-  typedef osl::category::Classify
-    <osl::category::CategoryList<osl::category::BigramHistory,
-    osl::category::NullCategory> > bigram_history;
-  bigram_history::generate(env, generatedMoves);
-  generatedMoves.sortByProbability();
 
   osl::container::MoveLogProbVector directMoves;;
   osl::category::BigramHistory::generate(env, directMoves);
   directMoves.sortByProbability();
 
-  CPPUNIT_ASSERT(generatedMoves.size() > 0);
-  CPPUNIT_ASSERT_EQUAL(generatedMoves.size(), directMoves.size());
-  for (size_t i = 0; i < generatedMoves.size(); i++)
+  CPPUNIT_ASSERT(directMoves.size() > 0);
+  
   {
-    CPPUNIT_ASSERT_EQUAL(generatedMoves[i], directMoves[i]);
-  }
+    std::string tmpMoves[] = {"+2726FU",
+			      "-5354FU"};
 
-  generatedMoves.clear();
-  bigram_history::generate(nEnv, generatedMoves);
-  CPPUNIT_ASSERT(generatedMoves.size() == 0);
+    osl::state::NumEffectState tmpState(state);
+    osl::container::MoveStack tmpHistory(history);
+    // table にあるはずの 2726FU が invalid になった状態でもちゃんと
+    // 生成できるか調べる
+    for (size_t i = 0; i < 2; i++)
+    {
+      osl::Move move = osl::record::csa::strToMove(tmpMoves[i], tmpState);
+      osl::ApplyMoveOfTurn::doMove(tmpState, move);
+      tmpHistory.push(move);
+    }
+    osl::category::CategoryEnv tmpEnv(&tmpState, 1000, &tmpHistory, 0, 3);
+
+    osl::category::BigramHistory::generate(tmpEnv, generatedMoves);
+    generatedMoves.clear();
+  }
 
   osl::category::BigramHistory::generate(nEnv, generatedMoves);
   CPPUNIT_ASSERT(generatedMoves.size() == 0);
@@ -103,7 +107,7 @@ void CategoryBigramTest::testGenerate()
   osl::category::BigramHistory::setupTable(initialState, state, history);
 
   osl::container::MoveLogProbVector lastMoves;
-  bigram_history::generate(env, lastMoves);
+  osl::category::BigramHistory::generate(env, lastMoves);
 
   CPPUNIT_ASSERT(lastMoves.size() > 0);
   for (size_t i = 0; i < lastMoves.size(); i++)
