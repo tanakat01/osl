@@ -186,6 +186,43 @@ nullWindowSearchAfterMove(const MoveLogProb& moved, int baseVal)
     return val;
 
   // first extension
+#if 1
+  // 多重反復深化
+  if (moved.getLogProb() > 400 + framework_t::reSearchLimitMargin) 
+  {
+    // 初めから深い読みだった時は延長しない。
+
+    framework_t::recorder.retryMove(moved,nullWindow.alpha(),framework_t::curLimit,1);
+    framework_t::curLimit -= Probabilities::reSearch;
+    assert(0 <= framework_t::curLimit);
+
+    val = framework_t::template searchAllMoves<Turn,normal_policy_t>
+      (normalPolicy, bestMove);
+
+    framework_t::curLimit += Probabilities::reSearch;
+    framework_t::recorder.recordValue(moved,val,betterThan(P, val,baseVal),
+			 framework_t::curLimit);
+    if (! betterThan(P, val, nullWindow.alpha()))
+      return val;
+  }
+  if (moved.getLogProb() > 200 + framework_t::reSearchLimitMargin) 
+  {
+    // 初めから深い読みだった時は延長しない。
+
+    framework_t::recorder.retryMove(moved,nullWindow.alpha(),framework_t::curLimit,1);
+    framework_t::curLimit -= Probabilities::reSearch;
+    assert(0 <= framework_t::curLimit);
+
+    val = framework_t::template searchAllMoves<Turn,normal_policy_t>
+      (normalPolicy, bestMove);
+
+    framework_t::curLimit += Probabilities::reSearch;
+    framework_t::recorder.recordValue(moved,val,betterThan(P, val,baseVal),
+			 framework_t::curLimit);
+    if (! betterThan(P, val, nullWindow.alpha()))
+      return val;
+  }
+#endif
   if (moved.getLogProb() > Probabilities::reSearch + framework_t::reSearchLimitMargin) 
   {
     // 初めから深い読みだった時は延長しない。
