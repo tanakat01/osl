@@ -8,6 +8,7 @@
 #include <cassert>
 namespace osl
 {
+  class SimpleState;
   /**
    * 片方の手番の持駒の枚数を記録するクラス.
    * - bit field を使うべきか迷う
@@ -47,6 +48,7 @@ namespace osl
     explicit PieceStand(unsigned int value=0) : flags(value)
     {
     }
+    explicit PieceStand(Player, const SimpleState&);
     PieceStand(int pawnCount, int lanceCount, 
 	       int knightCount, int silverCount,
 	       int goldCount, int bishopCount,
