@@ -71,7 +71,7 @@ struct osl::search::SearchRecorder::Recorder
 #if 0
     os << currentDepth << ':';
 #endif
-    for (int i=0; i<currentDepth; ++i)
+    for (int i=0; i<=currentDepth; ++i)
       os << '*';
     os << ' ';
     return os;
