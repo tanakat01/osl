@@ -4,6 +4,11 @@
 #include <algorithm>
 #include <fstream>
 
+namespace osl
+{
+  const PiecePairEvalTable piecePairEvalTable;
+}
+
 osl::PiecePairEvalTable::PiecePairEvalTable()
 {
   std::fill(values, values+maxPairIndex, 0);
@@ -30,7 +35,19 @@ void osl::PiecePairEvalTable::writeInTextFile(const char *filename) const
   }
 }
 
-
+void osl::PiecePairEvalTable::loadFromTextFile(const char *filename) const
+{
+  std::ifstream is(filename);
+  for (unsigned int i=0; i<maxPairIndex; ++i)
+  {
+    is >> values[i];
+  }
+  if (! is)
+  {
+    std::cerr << "PiecePairEvalTable read error\n";
+    abort();
+  }
+}
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
