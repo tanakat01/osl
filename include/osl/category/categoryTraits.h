@@ -42,11 +42,24 @@ namespace osl
       {
 	return Category::fixedProb();
       }
+#if 0
+      // gcc 3.3.1 or higher
       template <int T>
       static int minProb(Int2Type<T>)
       {
 	return Category::minProb();
       }
+#else
+      // atodekesu
+      static int minProb(Int2Type<STANDARD>)
+      {
+	return Category::minProb();
+      }
+      static int minProb(Int2Type<SPECIAL>)
+      {
+	return Category::minProb();
+      }
+#endif
     public:
       static int minProb()
       {
