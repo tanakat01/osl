@@ -36,7 +36,7 @@ namespace osl
   const int longToNumOffset=32-8;
 #endif  
   static inline mask_t makeLongMask(int num){
-    return (mask_t)((mask_int_t)0x101<<numToOffset(num));
+    return (mask_t)((mask_int_t)0x101<<PieceMask::numToOffset(num));
   }
   template<class State>
   class NumSimpleEffectTable{
@@ -426,8 +426,8 @@ namespace osl
 #else
       NumBitmapEffect effect=effects.getEffect(targetPosition);
       int num=getNum(attackerPiece);
-      int index=numToIndex(num);
-      int mask=numToMask(num);
+      int index=PieceMask::numToIndex(num);
+      int mask=PieceMask::numToMask(num);
 #if 1
       if (index!=0)mask|=mask<<8;
 #else
@@ -460,7 +460,7 @@ namespace osl
       mask_t mask=pieceMask.getMask(0);
       if (mask==(mask_t)0) return false;
       int num=bsf(mask);
-      if(mask== numToMask(num)){
+      if(mask== PieceMask::numToMask(num)){
 	attackerPiece=getPieceOf(num);
       }
       return true;
@@ -473,7 +473,7 @@ namespace osl
 	}
 	else{
 	  int num=bsf(mask0);
-	  if(mask0== numToMask(num)){
+	  if(mask0 == PieceMask::numToMask(num)){
 	    attackerPiece=getPieceOf(num);
 	  }
 	  return true;
@@ -481,7 +481,7 @@ namespace osl
       }
       else if (mask1!=0){
 	int num=bsf(mask1);
-	if(mask1==numToMask(num)){
+	if(mask1==PieceMask::numToMask(num)){
 	  attackerPiece=getPieceOf(num+32);
 	}
 	return true;
@@ -628,16 +628,16 @@ namespace osl
       s.effects.xorEffect(s,ptypeO,to,num);
       s.setBoard(to,newPiece);
       s.effects.xorBlockAt(s,to,ptypeO);
-      s.getOffBoardMask(P).xorMask(numIndex,numToMask(numLow));
-      s.getOnBoardMask(P).xorMask(numIndex,numToMask(numLow));
+      s.getOffBoardMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
+      s.getOnBoardMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
     }
 
     static 
     void epilogue(state_t& s, Position to, Piece oldPiece, 
 		  int num, PtypeO ptypeO, int numIndex, int numLow)
     {
-      s.getOffBoardMask(P).xorMask(numIndex,numToMask(numLow));
-      s.getOnBoardMask(P).xorMask(numIndex,numToMask(numLow));
+      s.getOffBoardMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
+      s.getOnBoardMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
       s.setBoard(to,PIECE_EMPTY);
       s.effects.xorEffect(s,ptypeO,to,num);
       s.effects.xorBlockAt(s,to,ptypeO);
@@ -689,8 +689,8 @@ namespace osl
 		  int& num1Index, mask_t& num1Mask)
     {
       num1=getNum(target);
-      num1Index=numToIndex(num1);
-      num1Mask=numToMask(num1);
+      num1Index=PieceMask::numToIndex(num1);
+      num1Mask=PieceMask::numToMask(num1);
       s.getOnBoardMask(PlayerTraits<P>::opponent).xorMask(num1Index,num1Mask);
       s.getOffBoardMask(P).xorMask(num1Index,num1Mask);
       oldPiece=s.getPieceAt(from);
