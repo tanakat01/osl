@@ -72,7 +72,8 @@ SEARCH_OBJS = mtdf.t.o problems.o simpleHashRecord.t.o fixedEval.t.o \
 	searchRecorder.t.o simpleHashTable.t.o searchMoveSorter.t.o \
 	mtdfSimpleHashTable.t.o mtdfIterativeDeepening.t.o \
 	mtdfRpID.t.o mtdfdebug.o progressMtdfRpID.t.o threatmateState.t.o \
-	quiescenceSearch.t.o quiescenceRecord.t.o dominanceCheck.t.o \
+	quiescenceSearch.t.o quiescenceRecord.t.o quiescenceGenerator.t.o \
+	dominanceCheck.t.o \
 	shouldPromoteCut.t.o searchMoveVector.t.o \
 	analyzer/dotAnalyzer.t.o analyzer/dotAnalyzerProof.t.o \
 	analyzer/tableAnalyzer.t.o 

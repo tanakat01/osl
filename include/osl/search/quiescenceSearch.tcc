@@ -575,7 +575,7 @@ searchMain(QuiescenceRecord *record,
     moves.clear();
     QuiescenceGenerator<P>::check(state.state(), moves);
     recordGeneration<has_record>(record, QuiescenceFlags::CHECK, moves);
-    if (examineMoves<P,has_record,true,CHECK>
+    if (examineMoves<P,has_record,false,CHECK>
 	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
       return cur_val;
   }
@@ -596,15 +596,28 @@ searchMain(QuiescenceRecord *record,
 	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
       return cur_val;
   }
-  if ((depthFromRoot() < 2 /*QSearchTraits::AttackKinghtDepth*/)
+  if (depthFromRoot() < QSearchTraits::EscapeDepthFromRoot)	// 試しに
+  {
+    if (! isRecorded<has_record,QuiescenceFlags::Flags>
+	(record, QuiescenceFlags::ALL_ESCAPE))
+    {
+      moves.clear();
+      QuiescenceGenerator<P>::escapeAll(state.state(), moves);
+      recordGeneration<has_record>(record, QuiescenceFlags::ALL_ESCAPE, moves);
+      if (examineMoves<P,has_record,false,ALL_ESCAPE>
+	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+	return cur_val;
+    }
+  }
+  if ((depthFromRoot() < QSearchTraits::AttackKnightDepthFromRoot)
       && (! isRecorded<has_record,QuiescenceFlags::Flags>
 	  (record, QuiescenceFlags::KNIGHT_ATTACK)))
   {
     moves.clear();
     QuiescenceGenerator<P>::attackKnightWithPawn(state.state(), moves);
     recordGeneration<has_record>(record, QuiescenceFlags::KNIGHT_ATTACK, moves);
-    if (examineMoves<P,has_record,true,KNIGHT_ATTACK>
-       (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+    if (examineMoves<P,has_record,false,KNIGHT_ATTACK>
+	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
       return cur_val;
   }
   // cut しなかった

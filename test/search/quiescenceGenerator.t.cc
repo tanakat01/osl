@@ -1,0 +1,124 @@
+#include "osl/search/quiescenceGenerator.h"
+#include "osl/state/numEffectState.h"
+#include "osl/record/csaString.h"
+
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+#include <iostream>
+using namespace osl;
+using namespace osl::search;
+
+class QuiescenceGeneratorTest : public CppUnit::TestFixture 
+{
+  CPPUNIT_TEST_SUITE(QuiescenceGeneratorTest);
+  // ここに(テストのための)メソッドを列挙する．
+  CPPUNIT_TEST(testEscape);
+  CPPUNIT_TEST(testEscapeKing);
+  CPPUNIT_TEST_SUITE_END();
+public:
+  void testEscape();
+  void testEscapeKing();
+};
+
+CPPUNIT_TEST_SUITE_REGISTRATION(QuiescenceGeneratorTest);
+
+void QuiescenceGeneratorTest::testEscape()
+{
+  {
+    NumEffectState state(CsaString(
+		    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+		    "P2 * -HI *  *  *  *  * -KA * \n"
+		    "P3-FU-FU-FU-FU * -FU-FU-FU-FU\n"
+		    "P4 *  *  *  * -FU *  *  *  * \n"
+		    "P5 *  *  *  * +KA *  *  *  * \n"
+		    "P6 *  *  *  *  *  *  *  *  * \n"
+		    "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+		    "P8 *  *  *  *  *  *  * +HI * \n"
+		    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+		    "+\n").getInitialState());
+    MoveVector moves;
+    QuiescenceGenerator<BLACK>::escapeAll(state, moves);
+    CPPUNIT_ASSERT_EQUAL((size_t)2, moves.size()); // 46, 66
+  }
+  {
+    NumEffectState state(CsaString(
+		    "P1-KY-KE-GI-KI-OU-KI-GI-KE * \n"
+		    "P2 * -HI *  *  *  *  * -KA * \n"
+		    "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+		    "P4 *  *  *  * -KY *  *  *  * \n"
+		    "P5 *  *  *  *  *  *  *  *  * \n"
+		    "P6 *  *  * +FU * +FU *  *  * \n"
+		    "P7+FU+FU+FU * +KA * +FU+FU+FU\n"
+		    "P8 *  *  *  * +KY *  * +HI * \n"
+		    "P9+KY+KE+GI+KI+OU+KI+GI+KE * \n"
+		    "P+00FU\n"
+		    "+\n").getInitialState());
+    MoveVector moves;
+    QuiescenceGenerator<BLACK>::escapeAll(state, moves);
+    // 無駄な合駒をしなければ 48, 68
+    CPPUNIT_ASSERT_EQUAL((size_t)2, moves.size());
+  }
+  {
+    NumEffectState state(CsaString(
+		    "P1-KY-KE-GI-KI-OU-KI-GI-KE * \n"
+		    "P2 * -HI *  *  *  *  * -KA * \n"
+		    "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+		    "P4 *  *  *  * -KY *  *  *  * \n"
+		    "P5 *  *  *  *  *  *  *  *  * \n"
+		    "P6 *  *  * +FU * +FU *  *  * \n"
+		    "P7+FU+FU+FU+GI+KA * +FU+FU+FU\n"
+		    "P8 *  *  *  * +KY *  * +HI * \n"
+		    "P9+KY+KE+KI * +OU+KI+GI+KE * \n"
+		    "P+00FU\n"
+		    "+\n").getInitialState());
+    MoveVector moves;
+    QuiescenceGenerator<BLACK>::escapeAll(state, moves);
+    // 無駄な合駒をしなければ 48, 68, +56FU
+    CPPUNIT_ASSERT_EQUAL((size_t)3, moves.size());
+  }
+  {
+    NumEffectState state(CsaString(
+		    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+		    "P2 *  *  *  *  *  *  * -KA * \n"
+		    "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+		    "P4 *  *  *  *  *  *  *  *  * \n"
+		    "P5-HI *  *  *  *  *  *  *  * \n"
+		    "P6 *  *  *  *  *  *  *  *  * \n"
+		    "P7 * +FU+FU+FU+FU+FU+FU+FU+FU\n"
+		    "P8 * +KY+KE *  *  *  * +HI * \n"
+		    "P9+KA * +KI+GI+OU+KI+GI+KE+KY\n"
+		    "P-00FU\n"
+		    "+\n").getInitialState());
+    MoveVector moves;
+    QuiescenceGenerator<BLACK>::escapeAll(state, moves);
+    // 逃げられないが利きはつけられる
+    CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size()); // +7989KI
+  }
+}
+
+void QuiescenceGeneratorTest::testEscapeKing()
+{
+  {
+    NumEffectState state(CsaString(
+		    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+		    "P2 *  *  *  *  *  *  * -KA * \n"
+		    "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+		    "P4 *  *  *  *  *  *  *  *  * \n"
+		    "P5 * -HI *  *  *  *  * +OU * \n"
+		    "P6 *  *  *  *  * +FU *  *  * \n"
+		    "P7+FU+FU+FU+FU+FU * +FU+FU+FU\n"
+		    "P8 * +KA *  *  *  *  * +HI * \n"
+		    "P9 * +KE+GI+KI * +KI+GI+KE+KY\n"
+		    "P+00KY\n"
+		    "+\n").getInitialState());
+    MoveVector moves;
+    QuiescenceGenerator<BLACK>::escapeKing(state, moves);
+      // 中合禁止: king 36,26,16, lance 35, 45
+    CPPUNIT_ASSERT_EQUAL((size_t)5, moves.size()); 
+  }
+}
+
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
