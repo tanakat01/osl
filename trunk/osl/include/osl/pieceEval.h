@@ -7,6 +7,7 @@
 #include "osl/ptype.h"
 #include "osl/move.h"
 #include "osl/evalTraits.h"
+#include "osl/loki.h"
 #include <cassert>
 
 // see also pieceEval.tcc
@@ -147,6 +148,26 @@ namespace osl
       }
       return retVal;
     }
+  private:
+    static int minusInfty(Int2Type<BLACK>)
+    {
+      return -45300;
+    }
+    static int minusInfty(Int2Type<WHITE>)
+    {
+      return 45300;
+    }
+  public:
+    template <Player P>
+    static int minusInfty()
+    {
+      return minusInfty(Int2Type<P>());
+    }
+    static bool isEvalValueConsistent(int v)
+    {
+      return betterThan<BLACK>(v, minusInfty<BLACK>())
+	&& betterThan<WHITE>(v, minusInfty<WHITE>());
+    }
     /**
      * SOMA
      * - 基本は価値の小さい順に調べる
@@ -201,3 +222,7 @@ namespace osl
 } // namespace osl
 
 #endif /* _PIECEEVAL_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

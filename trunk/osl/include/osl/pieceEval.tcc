@@ -42,7 +42,7 @@ namespace osl
     if (state.template kingCanBeCaptured<P>()) 
     {
       // 動いた結果王が取られたら負け
-      val = EvalTraits<P>::minusInfty+EvalTraits<P>::delta*2;
+      val = minusInfty<P>()+EvalTraits<P>::delta*2;
       goto undo_and_return_val;
     }
     else
