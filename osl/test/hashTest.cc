@@ -1,0 +1,132 @@
+#include "hashTest.h"
+#include "recursiveDoUndoMove.h"
+#include "osl/simpleHashState.h"
+#include "osl/record.h"
+#include "osl/csa.h"
+#include <boost/scoped_array.hpp>
+#include <fstream>
+#include <map>
+#if __GNUG__ >= 3
+#  include <ext/hash_map>
+#else
+#  include <hash_map>
+#endif
+
+CPPUNIT_TEST_SUITE_REGISTRATION(hashTest);
+extern bool isShortTest;
+using namespace osl;
+
+void hashTest::testShow(){
+  hash_map<HashKey,int> m; 
+}
+
+//typedef HashState<BitSimpleState,HashKey> SimpleHashState;
+static void testDiffFile(const std::string& fileName){
+  Record rec=CsaFile(fileName).getRecord();
+  SimpleHashState hState(rec.getInitialState());
+  std::vector<osl::Move> moves=rec.getMoves();
+  for(unsigned int i=0;i<moves.size();i++){
+    Move move=moves[i];
+
+    // isConsistent で十分な気がするが do/undo してもhash が変わらないことを強く確認してみる
+    const HashKey before = hState.getHash();
+    hState.doMove(move);
+    hState.undoMove(move);
+    CPPUNIT_ASSERT_EQUAL(before, hState.getHash());
+    
+    hState.doMove(move);
+    CPPUNIT_ASSERT( hState.isConsistent() );
+  }
+  for(int i=(int)(moves.size()-1);i>=0;i--){
+    Move move=moves[i];
+    hState.undoMove(move);
+    CPPUNIT_ASSERT( hState.isConsistent() );
+  }
+}
+
+
+void hashTest::testDiff(){
+  std::ifstream ifs("./kifdat/FILES");
+  int i=0;
+  std::string fileName;
+  while((ifs >> fileName) && ++i<100){
+    if(fileName == "") break;
+    testDiffFile("./kifdat/" + fileName);
+  }
+}
+
+/** 一試合分の局面をいれてもhash が衝突しない事を確かめるテスト */
+static void testHashUniqueness(const std::string& fileName){
+  typedef std::map<HashKey, SimpleHashState*> map_t;
+  map_t stateMap;
+  
+  if (!isShortTest)
+    std::cerr << fileName << "\n";
+  
+  Record rec=CsaFile(fileName).getRecord();
+  SimpleHashState hState(rec.getInitialState());
+  std::vector<osl::Move> moves=rec.getMoves();
+  for(unsigned int i=0;i<moves.size();i++){
+    Move move=moves[i];
+    hState.doMove(move);
+    CPPUNIT_ASSERT(hState.isConsistent());
+
+    const HashKey& key = hState.getHash();
+    map_t::const_iterator pos = stateMap.find(key);
+    if ((pos != stateMap.end()) && (*pos->second != hState))
+    {
+      std::cerr << "collsion detected " << key << "\n"
+		<< hState
+		<< pos->second;
+    }
+    else
+    {
+	// memory leak だけど，100MBも行かないからとりあえずいいか
+	stateMap[key] = new SimpleHashState(hState);
+    }
+  }
+}
+
+void hashTest::testHashUniqueness(){
+  std::ifstream ifs("./kifdat/FILES");
+  int i=0;
+  std::string fileName;
+  while((ifs >> fileName) && ++i<100){
+    if(fileName == "") 
+      break;
+    ::testHashUniqueness("./kifdat/" + fileName);
+  }
+}
+
+void hashTest::testDoUndoMove(){
+  extern bool isShortTest;
+  std::ifstream ifs("./kifdat/FILES");
+  int i=0;
+  int count=100;
+  if (isShortTest)
+    count=10;
+  std::string fileName;
+  while((ifs >> fileName) && (++i<count)) {
+    if(fileName == "") 
+      break;
+    if (! isShortTest)
+      std::cerr << fileName << " ";
+
+    CsaFile file("./kifdat/"+fileName);
+    Record rec=file.getRecord();
+    BitSimpleState state=rec.getInitialState();
+    SimpleHashState hState(state);
+
+    std::vector<osl::Move> moves=rec.getMoves();
+  
+    size_t depth=0;
+    RecursiveDoUndoMove func(&*moves.begin(), &*moves.end(), &depth);
+    ApplyMove::doUndoMove(hState, *moves.begin(), func);
+    CPPUNIT_ASSERT_EQUAL(moves.size(), depth);
+  }
+}
+
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
