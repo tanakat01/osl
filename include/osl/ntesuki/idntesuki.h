@@ -54,7 +54,7 @@ namespace osl
       int readUpTo;
 
 #if USE_CHECKMATER
-      DualCheckmateSearcher<State> checkmater;
+      DualCheckmateSearcher<> checkmater;
 #endif
 
       template <class Search,Player P>

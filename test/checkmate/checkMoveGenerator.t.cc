@@ -46,14 +46,14 @@ void CheckMoveGeneratorTest::testBug()
     "P-00FU00FU00KE00GI00GI00KI\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  const Move lastMove = Move(Position(7,5),SILVER,WHITE);
+  const Move last_move = Move(Position(7,5),SILVER,WHITE);
   CheckMoveList moves;
   CheckMoveGenerator<WHITE>::generateEscape(hState, moves);
   if (! isShortTest)
     std::cerr << moves;
 
   moves.clear();
-  CheckMoveGenerator<BLACK>::generateAttack(hState, moves, lastMove);
+  CheckMoveGenerator<BLACK>::generateAttack(hState, moves, last_move);
   if (! isShortTest)
     std::cerr << moves;
 }

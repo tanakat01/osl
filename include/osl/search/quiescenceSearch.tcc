@@ -367,12 +367,12 @@ namespace osl
   namespace search
   {
     inline QuiescenceRecord *qallocate(SimpleHashTable& table,
-				       const HashEffectState& state,
+				       const HashKey& key,
 				       int minusDepthFromRoot)
     {
       assert(minusDepthFromRoot <= 0);
       SimpleHashRecord *record 
-	= table.allocate(state.getHash(), minusDepthFromRoot);
+	= table.allocate(key, minusDepthFromRoot);
       return record ? &record->qrecord : 0;
     }
   }
@@ -451,7 +451,7 @@ search(int alpha, int beta, eval_t ev, Move last_move)
     return base_t::winByFoul(P);
 
   QuiescenceRecord *record
-    = qallocate(table, state.state(), depth()-QSearchTraits::MaxDepth);
+    = qallocate(table, state.currentHash(), depth()-QSearchTraits::MaxDepth);
   int result;
   if (record)
   {
@@ -705,7 +705,7 @@ searchMain(QuiescenceRecord *record,
     {
       const int result = base_t::winByCheckmate(P);
       assert(checkmate_move.isValid());
-      record = qallocate(table, state.state(), 0);
+      record = qallocate(table, state.currentHash(), 0);
       if (record)
       {
 	assert(! record->isVisited());

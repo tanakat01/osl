@@ -56,7 +56,7 @@ namespace osl
       PathEncoding path;
       PdNtesukiResult result;
       PdNtesukiTable table;
-      DualCheckmateSearcher<State ,DominanceTable> checkmate_searcher;
+      DualCheckmateSearcher<DominanceTable> checkmate_searcher;
 
       template<class Search,Player P> class AttackHelper;
       template<class Search,Player P> class DefenseHelper;
@@ -134,7 +134,7 @@ namespace osl
 	return table;
       }
 
-      DualCheckmateSearcher<State ,DominanceTable>&
+      DualCheckmateSearcher<DominanceTable>&
       getCheckmater()
       {
 	return checkmate_searcher;

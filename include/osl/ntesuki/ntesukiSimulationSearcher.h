@@ -23,7 +23,7 @@ namespace osl
       bool verbose;
       bool debug;
 
-      typedef DualCheckmateSearcher<State, DominanceTable> check_t;
+      typedef DualCheckmateSearcher<DominanceTable> check_t;
       PathEncoding path;
       PdNtesukiResult result;
       State& state;

@@ -45,9 +45,9 @@ void ProofTreeDepthTest::testZero()
     "P-00AL\n"
     "-\n").getInitialState();
   HashEffectState state(sstate);
-  DualCheckmateSearcher<HashEffectState> checker(limit);
+  DualCheckmateSearcher<> checker(limit);
   const PathEncoding path(WHITE);
-  const bool lose = checker.isLosingState(10, state, path);
+  const bool lose = checker.isLosingState(10, state, state.getHash(), path);
   CPPUNIT_ASSERT_EQUAL(true, lose);
 
   const CheckHashTable& table = checker.getTable(BLACK);
@@ -72,12 +72,12 @@ void ProofTreeDepthTest::testOne()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState state(sstate);
-  DualCheckmateSearcher<HashEffectState> checker(100);
+  DualCheckmateSearcher<> checker(100);
   const PathEncoding path(BLACK);
   Move check_move;
   AttackOracleAges oracle_age;
-  const bool win = checker.isWinningState(10, state, path, check_move,
-					      oracle_age);
+  const bool win = checker.isWinningState(10, state, state.getHash(), path, 
+					  check_move, oracle_age);
   CPPUNIT_ASSERT_EQUAL(true, win);
 
   const CheckHashTable& table = checker.getTable(BLACK);
@@ -102,12 +102,12 @@ void ProofTreeDepthTest::testThree()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState state(sstate);
-  DualCheckmateSearcher<HashEffectState> checker(100);
+  DualCheckmateSearcher<> checker(100);
   const PathEncoding path(BLACK);
   Move check_move;
   AttackOracleAges oracle_age;
-  const bool win = checker.isWinningState(50, state, path, check_move,
-					      oracle_age);
+  const bool win = checker.isWinningState(50, state, state.getHash(), path, 
+					  check_move, oracle_age);
   CPPUNIT_ASSERT_EQUAL(true, win);
 
   const CheckHashTable& table = checker.getTable(BLACK);

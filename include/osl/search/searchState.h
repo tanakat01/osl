@@ -24,9 +24,9 @@ namespace osl
     class SearchStateCore
     {
     public:
-      typedef DualCheckmateSearcher<HashEffectState> checkmate_t;
+      typedef DualCheckmateSearcher<> checkmate_t;
     private:
-      HashEffectState current_state;
+      NumEffectState current_state;
       checkmate_t& checkmate_searcher;
       // カプセル化の途中
       PathEncoding current_path;
@@ -36,7 +36,7 @@ namespace osl
       RepetitionCounter repetition_counter;
       RecordStack record_stack;
     public:
-      SearchStateCore(const HashEffectState& s, checkmate_t& checker);
+      SearchStateCore(const NumEffectState& s, checkmate_t& checker);
       virtual ~SearchStateCore();
 
       /**
@@ -45,7 +45,7 @@ namespace osl
        * this->state は探索終了後も保存されるが，探索中に exception が起こると
        * 破壊されている
        */
-      virtual void setState(const HashEffectState& s, SimpleHashRecord **parent_record=0);
+      virtual void setState(const NumEffectState& s, SimpleHashRecord **parent_record=0);
       void setHistory(const MoveStack& h);
 
       void pushPass()
@@ -103,7 +103,6 @@ namespace osl
        */
       void updateRepetitionCounterAfterMove(const HashKey& new_hash)
       {
-	assert(new_hash == current_state.getHash());
 	repetition_counter.push(new_hash, current_state);
       }
       /**
@@ -133,14 +132,13 @@ namespace osl
       const Move lastMove(int i=1) const { return move_history.lastMove(i); }
       const MoveStack& history() const { return move_history; }
       const PathEncoding& path() const { return current_path; }
-      const HashEffectState& state() const { return current_state; }
+      const NumEffectState& state() const { return current_state; }
       const checkmate_t& checkmateSearcher() const { return checkmate_searcher; }
       const RepetitionCounter& repetitionCounter() const { 
 	return repetition_counter;
       }
       const HashKey& currentHash() const
       {
-	assert(current_state.getHash() == repetition_counter.history().top());
 	return repetition_counter.history().top();
       }
 
@@ -160,8 +158,8 @@ namespace osl
       {
 	assert(P == path().turn());
 	const bool lose = 
-	  checkmate_searcher.isLosingState<P>(node_limit, current_state,
-					      path(), lastMove());
+	  checkmate_searcher.isLosingState<P>
+	  (node_limit, current_state, currentHash(), path(), lastMove());
 	return lose;
       }
       template <Player P>
@@ -170,7 +168,7 @@ namespace osl
       {
 	assert(P == path().turn());
 	const bool win = checkmate_searcher.isWinningState<P>
-	  (node_limit, current_state, path(), checkmate_move, age,
+	  (node_limit, current_state, currentHash(), path(), checkmate_move, age,
 	   lastMove());
 	return win;
       }
@@ -183,11 +181,14 @@ namespace osl
       {
 	assert(P == path().turn());
 	current_state.changeTurn();
+	HashKey threatmate_hash = currentHash();
+	threatmate_hash.changeTurn();
 	const PathEncoding threatmate_path(current_state.getTurn());
 	const Player Opponent = PlayerTraits<P>::opponent;
 	const bool threatmate 
 	  = checkmate_searcher.template isWinningState<Opponent>
-	  (node_limit, current_state, threatmate_path, threatmate_move, age);
+	  (node_limit, current_state, 
+	   threatmate_hash, threatmate_path, threatmate_move, age);
 	current_state.changeTurn();
 	return threatmate;
       }
@@ -207,10 +208,10 @@ namespace osl
       int root_limit;
       int cur_limit;
     public:
-      SearchState(const HashEffectState& s, checkmate_t& checker);
+      SearchState(const NumEffectState& s, checkmate_t& checker);
       virtual ~SearchState();
 
-      void setState(const HashEffectState& s, SimpleHashRecord **parent_record=0);
+      void setState(const NumEffectState& s, SimpleHashRecord **parent_record=0);
       
       int curDepth() const { return history().size() - root_depth; }
       int curLimit() const { return cur_limit; }
