@@ -42,8 +42,9 @@ namespace osl
     typedef HashKey HashType;
     typedef State base_t;
     
-    explicit HashState(State const& state) :State(state){
-      hash=HashKey::calcHash(*this);
+    explicit HashState(const BitSimpleState& state) 
+      : State(state), hash(HashKey::calcHash(state))
+    {
     }
     virtual ~HashState(){}
   private:

@@ -74,10 +74,7 @@ void evalTest::testShow(){
 static void testFileConsistent(std::string const& fileName){
   //  std::cout << "testFileConsistent(" << fileName << ")" << std::endl;
   Record rec=CsaFile(fileName).getRecord();
-  BitSimpleState state=rec.getInitialState();
-  NumEffectState neState(state);
-  HashEffectState hState(neState);
-  EvalHashEffectState eState(hState);
+  EvalHashEffectState eState(rec.getInitialState());
   std::vector<osl::Move> moves=rec.getMoves();
 
   DoUndoMoveLockTest<EvalHashEffectState> lockTest(eState, moves);
@@ -96,18 +93,14 @@ void evalTest::testConsistent(){
 
 
 void evalTest::testSimpleEval(){
-  NumEffectState neState(state);
-  HashEffectState hState(neState);
-  EvalHashEffectState eState(hState);
+  EvalHashEffectState eState(state);
   int ret=eState.getVal();
   CPPUNIT_ASSERT(-500==ret ||(std::cout << "ret\t" << ret << std::endl,0));
 }
 
 
 void evalTest::testSoma(){
-  NumEffectState neState(state);
-  HashEffectState hState(neState);
-  EvalHashEffectState eState(hState);
+  EvalHashEffectState eState(state);
   {
     int ret=eState.template computeValWithMove<BLACK>( newMove(newPosition(1,5),newPosition(1,4),PAWN,PAWN,false,BLACK) );
     /** 相手が取り替えさないのが最善 */
@@ -149,9 +142,7 @@ void evalTest::testBug(){
 "P9+KY+KE * +KI *  *  * +KE+KY\n"
 "P-00FU00FU\n"
 "+\n").getInitialState();
-  NumEffectState neState(bugState);
-  HashEffectState hState(neState);
-  EvalHashEffectState eState(hState);
+  EvalHashEffectState eState(bugState);
   int ret=eState.template computeValWithMove<BLACK>( newMove(newPosition(5,6),newPosition(5,5),PAWN,PTYPE_EMPTY,false,BLACK) );
   CPPUNIT_ASSERT(-400==ret ||(std::cout << "ret\t" << ret << std::endl,0));
 }
@@ -165,10 +156,7 @@ int computeValWithMove(EvalHashEffectState& state, Move move) {
 
 void testIsEvalValueConsistent(std::string const& fileName){
   Record rec=CsaFile(fileName).getRecord();
-  BitSimpleState state=rec.getInitialState();
-  NumEffectState neState(state);
-  HashEffectState hState(neState);
-  EvalHashEffectState eState(hState);
+  EvalHashEffectState eState(rec.getInitialState());
   std::vector<osl::Move> moves=rec.getMoves();
   std::vector<DoUndoMoveLock*> locks(moves.size(), 0);
   for(unsigned int i=0;i<moves.size();i++)
@@ -213,10 +201,7 @@ void evalTest::testDoUndoMove(){
 
     CsaFile file("./kifdat/"+fileName);
     Record rec=file.getRecord();
-    BitSimpleState state=rec.getInitialState();
-    NumEffectState neState(state);
-    HashEffectState hState(neState);
-    EvalHashEffectState eState(hState);
+    EvalHashEffectState eState(rec.getInitialState());
 
     std::vector<osl::Move> moves=rec.getMoves();
   
