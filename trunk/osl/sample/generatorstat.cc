@@ -33,6 +33,7 @@ void usage(const char *prog)
   using namespace std;
   cerr << "Usage: " << prog << " [-va] [-l limit] [-O order-limit] [-f skip] csafiles\n"
        << "-v verbose output\n"
+       << "-V very verbose output\n"
        << "-a analyze all legal moves\n"
        << endl;
   exit(1);
@@ -45,6 +46,7 @@ int orderLimit=0;
 /** skip first n moves */
 size_t firstSkip = 0;
 bool verbose = false;
+bool very_verbose = false;
 bool all_moves = false;
 
 stat::Average totalProbAverage, totalAllProbAverage,
@@ -157,7 +159,7 @@ int main(int argc, char **argv)
   extern int optind;
     
   char c;
-  while ((c = getopt(argc, argv, "al:f:O:svh")) != EOF)
+  while ((c = getopt(argc, argv, "al:f:O:sVvh")) != EOF)
   {
     switch(c)
     {
@@ -169,6 +171,8 @@ int main(int argc, char **argv)
       break;
     case 'O':	orderLimit = atoi(optarg);
       break;
+    case 'V':	very_verbose = true;
+      // fall through
     case 'v':	verbose = true;
       break;
     default:	error_flag = true;
@@ -202,7 +206,7 @@ int main(int argc, char **argv)
 void analyze_move(const CategoryEnv& env, const NumEffectState& state, Move move)
 {
   csaShow(std::cout, move);
-  ProbOfEachCategory::Reporter reporter(std::cout);
+  ProbOfEachCategory::Reporter reporter(std::cout, very_verbose);
   const int diff
     = PieceEval::computeDiffAfterMoveForRP(state, move);
   std::cout << " soma " << diff << "\n";

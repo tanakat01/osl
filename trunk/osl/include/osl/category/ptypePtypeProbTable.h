@@ -27,6 +27,7 @@ namespace osl
 	  + PieceValueTable::getIndex(pieceValue) + support;
       }
       void interpolate();
+      void show();
     };
     /**
      * 両取り対応確率表

@@ -30,6 +30,9 @@ struct osl::category::AddSupport::Test
       result(PIECE_EMPTY), supported(1), value(0)
   {
   }
+  /**
+   * @param pos move が利きをつけたposition
+   */
   void operator()(Position pos)
   {
     const Piece target = state->getPieceAt(pos);
@@ -81,7 +84,7 @@ AddSupport::getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
   const size_t index
     = probTable.getIndex(getPtype(selector.result), selector.supported, 
 			 getPtype(attacker), pieceValue);
-  return std::make_pair(true,index);
+  return std::make_pair(true, index);
 }
 
 struct osl::category::AddEffectToLastEffect::CheckEffect

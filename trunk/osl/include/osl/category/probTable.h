@@ -11,7 +11,7 @@ namespace osl
     /**
      * 
      */
-    template <size_t IndexMax>
+    template <int IndexMax>
     class ProbTable
     {
     protected:
@@ -23,7 +23,12 @@ namespace osl
       virtual ~ProbTable();
       ProbTable(const char *home, const char *name);
       void init(const char *filename);
-      int operator[](int i) const { assert(initialized()); return prob[i]; }
+      int operator[](int i) const 
+      {
+	assert(initialized()); 
+	assert(i < IndexMax);
+	return prob[i]; 
+      }
       int minProb() const { return min; }
       /** コンストラクタ内部で呼ぶとvirtualにする意味がないので，生成が終わってから呼ぶこと */
       virtual void interpolate();
@@ -62,15 +67,16 @@ namespace osl
       typedef ProbTable<PieceValueTableLength> base_t;
       PieceValueTable(const char *home, const char *name);
       void interpolate();
+      enum { RANGE = 2750 };
       /**
-       * -2750以上64ごとのprobを与える。
+       * -RANGE以上64ごとのprobを与える。
        * @param 取り返し値
        */
       static int getIndex(int diff)
       {
-	if (diff>=2750)
+	if (diff >= RANGE)
 	  return indexMax()-1;
-	diff += 2750;
+	diff += RANGE;
 	if (diff < 0)
 	  return 0;
 	return diff >> 6;

@@ -10,6 +10,18 @@ PtypePtypeProbTable::PtypePtypeProbTable(const char *h, const char *n)
 {
 }
 
+void osl::category::
+PtypePtypeProbTable::show()
+{
+  // 後でまともにする
+  for (int i=-PieceValueTable::RANGE; i<PieceValueTable::RANGE; i+=64)
+  {
+    const int index = getIndex(PAWN, false, ROOK, i);
+    std::cerr << i << "\t" << index << "\t" << prob[index] << "\n";
+    std::cerr << PieceValueTable::getIndex(i) << "\n";
+  }
+}
+
 void osl::category::PtypePtypeProbTable::
 interpolate()
 {
@@ -24,7 +36,7 @@ interpolate()
     }
     else
     {
-      lastVal = prob[i];
+      lastVal = std::min(prob[i], lastVal);
     }
   }
 }

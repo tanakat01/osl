@@ -92,6 +92,7 @@ namespace osl
 	  }
 	  else
 	  {
+	    assert(EvalTraits<P>::betterThan(nullWindow.alpha(), val));
 	    searcher->recordUpperBound(P, record, limit, bestMove, val);
 	  }
 	}
