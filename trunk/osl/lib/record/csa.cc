@@ -62,7 +62,7 @@ namespace osl
   {
     Record *rec=rv.getRecord();
     SimpleState* state=rv.getState();
-    //  std::cout << s << std::endl;
+    //  std::cerr << s << std::endl;
     if (s.length()==0) 
       return;
     switch(s.at(0)){
@@ -163,7 +163,7 @@ namespace osl
     std::string line;
     while (std::getline(is, line)) 
     {
-      //    std::cout << "Read: " << s << std::endl;
+      //    std::cerr << "Read: " << s << std::endl;
       // quick hack for \r
       if ((! line.empty())
 	  && (line[line.size()-1] == 13))

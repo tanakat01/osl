@@ -85,9 +85,7 @@ namespace osl{
 	// かつ逆方向に短い利きを持っていることはないので，
 	// これで良いことにする
 	if(ptypeTable.getMoveMask(getPtype(p))&dirToMask(longDirection)){
-	  //	  std::cout << "before=" << liberty << "," << longDirection << std::endl;
 	  liberty.andMask(~(1<<longToShort(longDirection)));
-	  //	  std::cout << "after=" << liberty << std::endl;
 	}
       }
 #endif      

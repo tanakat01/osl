@@ -388,7 +388,6 @@ namespace osl
       const Offset offset=DirectionPlayerTraits<Dir,P>::offset;
 #if 0
       assert(offset!=35);
-      std::cout << "P=" << P << ",Dir=" << Dir << ",Type=" << Type << ",piecePosition=" << piecePosition << ",offset=" << offset << std::endl;
 #endif
       action.template doAction<P>(getPieceAt(piecePosition),piecePosition+offset);
     }
@@ -408,9 +407,6 @@ namespace osl
       const Offset offset=DirectionPlayerTraits<Dir,P>::offset;
       assert(offset!=35);
       Position pos=piecePosition+offset;
-#if 0
-      std::cout << pos << ",offset=" << offset << std::endl;
-#endif
       for(;isEmpty(getPieceAt(pos));pos+=offset)
 	action.template doAction<P>(piece,pos);
       action.template doAction<P>(piece,pos);

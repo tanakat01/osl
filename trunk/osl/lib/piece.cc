@@ -43,7 +43,7 @@ std::ostream& csaShow(std::ostream& os, const Piece piece)
     throw std::runtime_error("csaShow oops");
   if (unpromote(getPtype(piece))!=numTable.getPtype(getNum(piece)))
   {
-    std::cout << piece << ",ptype=" << getPtype(piece) 
+    std::cerr << piece << ",ptype=" << getPtype(piece) 
 	      << ",num=" << getNum(piece) << ",numtoPtype=" 
 	      << numTable.getPtype(getNum(piece))  
 	      << ",unpromote=" <<unpromote(getPtype(piece)) 

@@ -139,12 +139,15 @@ showNode(bool blackTurn, const SimpleHashRecord *record,
   {
     color = (bound == 2) ? "red" : "black";
   }
+  std::stringstream bestMove;
+  csaShow(bestMove, record->bestMove.getMove());
 #ifndef BOOST_FORMAT_BUG
-  os << (boost::format("N%x [label=\"l=%d\\n%s\",color=%s,shape=box]\n")
-	 % record % limit % range.str() 
+  os << (boost::format("N%x [label=\"l=%d\\n%s\\n%s\",color=%s,shape=box]\n")
+	 % record % limit % range.str() % bestMove.str()
 	 % color);
 #else
   os << "N" << record << " [label=\"l=" << limit << "\\n" << range.str() 
+     << "\\n" << bestMove.str()
      << "\",color=" << color << ",shape=box]\n";
 #endif
 }

@@ -84,7 +84,7 @@ void osl::PtypeTable::init(){
   effectTable.clear();
   effectTableNotLongU.clear();
   shortMoveMask.clear();
-  //    std::cout << "moveMasks[ROOK]=" << moveMasks[ROOK] << std::endl;
+  //    std::cerr << "moveMasks[ROOK]=" << moveMasks[ROOK] << std::endl;
   for(int ptype=PTYPE_MIN;ptype<=PTYPE_MAX;ptype++){
     for(int j=DIRECTION_MIN;j<=DIRECTION_MAX;j++){
       Direction dir=static_cast<Direction>(j);
@@ -113,15 +113,15 @@ void osl::PtypeTable::init(){
 	else{
 	  shortMoveMask[0][dir]|=1<<(ptype-PTYPEO_MIN);
 	  shortMoveMask[1][dir]|=1<<(ptype-16-PTYPEO_MIN);
-	  assert(offset32-OFFSET32_MIN>=0 || ((std::cout << dir << "," << offset32 << "," << OFFSET32_MIN << std::endl),0) );
-	  assert(-offset-OFFSET32_MIN>=0 || ((std::cout << dir << "," << offset32 << "," << OFFSET32_MIN << std::endl),0) );
+	  assert(offset32-OFFSET32_MIN>=0 || ((std::cerr << dir << "," << offset32 << "," << OFFSET32_MIN << std::endl),0) );
+	  assert(-offset-OFFSET32_MIN>=0 || ((std::cerr << dir << "," << offset32 << "," << OFFSET32_MIN << std::endl),0) );
 	  effectTable[ptype-PTYPEO_MIN][offset32-OFFSET32_MIN]=directEffectVal;
 	  effectTable[ptype-16-PTYPEO_MIN][-offset32-OFFSET32_MIN]=directEffectVal;
 	}
       }
     }
   }
-  //    std::cout << "moveMasks[ROOK]=" << moveMasks[ROOK] << std::endl;
+  //    std::cerr << "moveMasks[ROOK]=" << moveMasks[ROOK] << std::endl;
 }
 // ;;; Local Variables:
 // ;;; mode:c++

@@ -101,7 +101,7 @@ namespace record
     lastMoveIndex=newMove;
 
     state->doMove(move);
-    assert(state->isConsistent() || ((std::cout << move <<"\n"<< *state),0));
+    assert(state->isConsistent() || ((std::cerr << move <<"\n"<< *state),0));
   }
   
   
@@ -152,7 +152,7 @@ namespace record
       const MoveRecord* mr=moveOf(moveIndex);
       Move move=mr->getMove();
       moves.push_back(move);
-      //    std::cout << move << "," << mr->getTime() << "," << mr->getComment() << std::endl;
+      //    std::cerr << move << "," << mr->getTime() << "," << mr->getComment() << std::endl;
       node=nodeOf(mr->getNodeIndex());
     }
     return moves;
