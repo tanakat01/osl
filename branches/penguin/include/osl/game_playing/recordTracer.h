@@ -32,9 +32,6 @@ namespace osl
       bool isOutOfBook() const;
       void popMove();
 
-      static const RecordTracer kisenRecord(const char *filename, int id,
-					    unsigned int num_moves,
-					    bool verbose);
     };
   } // namespace game_playing
 } // namespace osl

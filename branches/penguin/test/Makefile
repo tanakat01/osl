@@ -54,7 +54,7 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o \
 	$(patsubst %.o,move_order/%.o,$(MOVE_ORDER_OBJS)) \
 	move_action/safeFilter.t.o \
 	$(patsubst %.o,effect_util/%.o,$(EFFECT_UTIL_OBJS)) 
-RECORD_OBJS = csa.t.o record.t.o kisen.t.o psn.t.o kanjiPrint.t.o 
+RECORD_OBJS = csa.t.o record.t.o  psn.t.o kanjiPrint.t.o 
 MOVE_GENERATOR_OBJS = allMoves.t.o addEffect.t.o capture.t.o \
   escapeMoves.t.o promote.t.o
 MOVE_CLASSIFIER_OBJS = check.t.o kingOpenMove.t.o safeMove.t.o \

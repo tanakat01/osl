@@ -1,7 +1,6 @@
 /* recordTracer.cc
  */
 #include "osl/game_playing/recordTracer.h"
-#include "osl/record/kisen.h"
 #include "osl/record/csa.h"
 #include <iostream>
 
@@ -56,17 +55,6 @@ void osl::game_playing::
 RecordTracer::popMove()
 {
   state_index.pop();
-}
-
-const osl::game_playing::RecordTracer osl::game_playing::
-RecordTracer::kisenRecord(const char *filename, int id,
-			  unsigned int num_moves, bool verbose)
-{
-  KisenFile kisen(filename);
-  vector<Move> moves = kisen.getMoves(id);
-  if (moves.size() > num_moves)
-    moves.resize(num_moves);
-  return RecordTracer(moves, verbose);
 }
 
 /* ------------------------------------------------------------------------- */
