@@ -2,6 +2,9 @@
  */
 #include "osl/category/escape.h"
 
+const osl::category::ProbTable& osl::category::ImmediateEscape::probTable
+(osl::category::Escape::probTable);
+
 const osl::category::ProbTable osl::category::Escape::probTable={{
   1500, // -2750 0/1007
   1500, // -2718 0/1007

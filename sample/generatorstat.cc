@@ -82,7 +82,7 @@ struct CategoryRollBook : private ProbOfEachCategory::CallBack
   void show(std::ostream& os) const
   {
     sorter_t sorter;
-    os << "\name  norder  match\n";
+    os << "\nname  norder  match\n";
     for (map_t::const_iterator p=book.begin(); p!=book.end(); ++p)
     {
       if (p->second.order.numElements())
