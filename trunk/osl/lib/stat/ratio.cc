@@ -5,7 +5,7 @@
 
 osl::stat::Ratio::~Ratio()
 {
-  if (name)
+  if (name && ave.numElements())
   {
     std::cerr << name << " " << ratio() 
 	      << " " << static_cast<int>(ave.numElements() * ratio())
