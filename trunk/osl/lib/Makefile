@@ -2,7 +2,7 @@
 
  CXX = icc
 #  PROF = -DNDEBUG -O3  -wp_ipo -ipo_obj -unroll8 -I/opt/intel/compiler50/ia32/include/  # -prof_use
-  PROF = -DNDEBUG -O3  -I/opt/intel/compiler50/ia32/include/  # -prof_use
+  PROF = -w1 -DNDEBUG -O3  -I/opt/intel/compiler50/ia32/include/  # -prof_use
 # PROF = -O0 -g -I/opt/intel/compiler50/ia32/include/
 # PROF = -p -O3 -axiM -xiM -wp_ipo -ipo_obj -unroll8
 #  CXX      = g++
