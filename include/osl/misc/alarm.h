@@ -2,52 +2,29 @@
  */
 #ifndef MISC_ALARM_H
 #define MISC_ALARM_H
-#include <stdexcept>
-#include <signal.h>
-#include <unistd.h>
-#include <cassert>
 
 namespace osl
 {
   namespace misc
   {
-    struct AlarmException : std::runtime_error
-    {
-      AlarmException() : std::runtime_error("time out")
-      {
-      }
-    };
     /**
      * タイムアウトをつかまえるためのクラス.
-     * @param timout タイムアウトが発生するまでの時間
      */
     class Alarm
     {
-    public:
       static void catchSignal(int signum);
-#if 0
+      static volatile int *notify;
+    public:
       /**
-       * - .cc ファイルで定義すべき
-       * - signal handler 内でthrow して良いか 検証が必要
+       * @param timout タイムアウトが発生するまでの時間(秒)
+       * @param notify 通知先 (時間が来たら1が書き込まれる)
+       * @return 成功したか (既に設定されていたら失敗)
        */
-      static void catchSignal(int signum)
-      {
-	assert(SIGALRM == signum);
-	throw AlarmException();
-      }
-#endif
-      Alarm(int timeout)
-      {
-	alarm(timeout);
-	signal(SIGALRM, catchSignal);
-      }
-    
-      ~Alarm()
-      {
-	alarm(0);
-      }
+      static bool set(int timeout, volatile int *notify);
+      static void reset();
     };
   } // namespace misc
+  using misc::Alarm;
 } // namespace osl
 
 #endif /* MISC_ALARM_H */
