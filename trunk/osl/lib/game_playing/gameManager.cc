@@ -46,7 +46,7 @@ GameManager::load(const char *csa_filename, bool verbose)
     return;
   }
   if (verbose)
-    std::cerr << "loading " << verbose << "\n";
+    std::cerr << "loading " << csa_filename << "\n";
   CsaFile csa_file(csa_filename);
   state.reset(new GameState(csa_file.getInitialState()));
   vector<Move> moves;
