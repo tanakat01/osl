@@ -86,17 +86,14 @@ namespace osl
 	assert(record);
 	assert(((*record)[cur_ntesuki]).isCheckmateSuccess() || verbose);
 
-	int proof = (*record)[cur_ntesuki].proof();
-	int disproof = (*record)[cur_ntesuki].disproof();
-
 	os << "\"" <<hash_key;
 	if (4 == cur_ntesuki)
 	  os << "\"\t[label=\"(A, "
-	     << proof << ", " << disproof
+	     << (*record)[cur_ntesuki]
 	     <<")\", color=\"blue";
 	else
 	  os << "\"\t[label=\"(A, "
-	     << proof << ", " << disproof
+	     << (*record)[cur_ntesuki]
 	     <<")\", color=\"lightblue"  << cur_ntesuki + 1;;
 	os << "\"];\n";
       }
@@ -116,18 +113,15 @@ namespace osl
 	assert(record);
 	assert(((*record)[cur_ntesuki]).isCheckmateSuccess() || verbose);
 
-	int proof = (*record)[cur_ntesuki].proof();
-	int disproof = (*record)[cur_ntesuki].disproof();
-
 	{
 	  os << "\"" <<hash_key;
 	  if (4 == cur_ntesuki)
 	    os << "\"\t[label=\"(D, "
-	       << proof << ", " << disproof
+	       << (*record)[cur_ntesuki]
 	       << ")\", color=\"red";
 	  else
-	    os << "\"\t[label=\"(D"
-	       << proof << ", " << disproof
+	    os << "\"\t[label=\"(D, "
+	       << (*record)[cur_ntesuki]
 	       << ")\", color=\"lightpink" << cur_ntesuki + 1;
 	  os << "\"];\n";
 	}
@@ -145,6 +139,7 @@ namespace osl
 	assert (cur_ntesuki >= 0); 
 	if (check_update_visited(hash_key, last_move)) return;
 
+
 	const PdNtesukiRecord *record = table.find(hash_key, last_move.to());
 	assert(record);
 	assert(((*record)[cur_ntesuki]).isCheckmateSuccess() || verbose);
@@ -158,6 +153,7 @@ namespace osl
 	{
 	  show = false;
 	}
+
 
 	if (show) print_attack_node(hash_key, last_move, cur_ntesuki);
 	if (0 == depth_left) return;
@@ -185,7 +181,7 @@ namespace osl
 	  if (((*record_child)[0]).isPawnDropFoul(moves[i])) continue;
 	  
 	  int child_ntesuki = 0;
-	  for (;!((*record)[child_ntesuki]).isCheckmateSuccess() &&
+	  for (;!((*record_child)[child_ntesuki]).isCheckmateSuccess() &&
 		 child_ntesuki < cur_ntesuki;
 	       ++child_ntesuki)
 	  {
@@ -199,7 +195,7 @@ namespace osl
 		 << "\" -> \"" << child_hash_key
 		 << "\"\t [label=\"" << moves[i]
 		 << "\"];\n";
-	      print_defense_node(child_hash_key, moves[i], cur_ntesuki);
+	      print_defense_node(child_hash_key, moves[i], child_ntesuki);
 	    }
 
 	    defense (min_ntesuki, child_ntesuki, child_hash_key,
@@ -253,7 +249,11 @@ namespace osl
 	  show = false;
 	}
 
-	if (show) print_defense_node(hash_key, last_move, cur_ntesuki);
+	assert(((*record)[cur_ntesuki]).isCheckmateSuccess() || verbose);
+	if (show)
+	{
+	  print_defense_node(hash_key, last_move, cur_ntesuki);
+	}
 	if (0 == depth_left) return;
 	
 	//pass
