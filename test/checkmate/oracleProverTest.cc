@@ -14,8 +14,10 @@ class oracleProverTest : public CppUnit::TestFixture {
   CPPUNIT_TEST(testCheck);
   CPPUNIT_TEST(testCheckAfterAttack);
   CPPUNIT_TEST(testPawnCheckMate);
+  CPPUNIT_TEST(testAdjustMove);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testAdjustMove();
   void testNoCheck();
   void testCheck();
   void testPawnCheckMate();
@@ -41,6 +43,91 @@ static SimpleState state=CsaString(
     "P-00AL\n"
     "-\n").getInitialState();
 static HashEffectState hState((NumEffectState(state)));
+
+void oracleProverTest::testAdjustMove()
+{
+  const Move m1 = 
+    newMove(newPosition(8,9),newPosition(7,9),KING,PTYPE_EMPTY,false,BLACK);
+  Move m2 = m1;
+  setCapturePtype(m2, PAWN);
+  CPPUNIT_ASSERT(m1 != m2);
+  CPPUNIT_ASSERT_EQUAL(getFrom(m1), getFrom(m2));
+  CPPUNIT_ASSERT_EQUAL(getTo(m1), getTo(m2));
+  CPPUNIT_ASSERT_EQUAL(getPtype(m1), getPtype(m2));
+  CPPUNIT_ASSERT_EQUAL(getPromoteMask(m1), getPromoteMask(m2));
+  CPPUNIT_ASSERT_EQUAL(getPlayer(m1), getPlayer(m2));
+
+  setCapturePtype(m2, ROOK);
+  CPPUNIT_ASSERT(m1 != m2);
+  CPPUNIT_ASSERT_EQUAL(getFrom(m1), getFrom(m2));
+  CPPUNIT_ASSERT_EQUAL(getTo(m1), getTo(m2));
+  CPPUNIT_ASSERT_EQUAL(getPtype(m1), getPtype(m2));
+  CPPUNIT_ASSERT_EQUAL(getPromoteMask(m1), getPromoteMask(m2));
+  CPPUNIT_ASSERT_EQUAL(getPlayer(m1), getPlayer(m2));
+
+  setCapturePtype(m2, PPAWN);
+  CPPUNIT_ASSERT(m1 != m2);
+  CPPUNIT_ASSERT_EQUAL(getFrom(m1), getFrom(m2));
+  CPPUNIT_ASSERT_EQUAL(getTo(m1), getTo(m2));
+  CPPUNIT_ASSERT_EQUAL(getPtype(m1), getPtype(m2));
+  CPPUNIT_ASSERT_EQUAL(getPromoteMask(m1), getPromoteMask(m2));
+  CPPUNIT_ASSERT_EQUAL(getPlayer(m1), getPlayer(m2));
+
+  setCapturePtype(m2, PTYPE_EMPTY);
+  CPPUNIT_ASSERT(m1 == m2);
+  CPPUNIT_ASSERT_EQUAL(getFrom(m1), getFrom(m2));
+  CPPUNIT_ASSERT_EQUAL(getTo(m1), getTo(m2));
+  CPPUNIT_ASSERT_EQUAL(getPtype(m1), getPtype(m2));
+  CPPUNIT_ASSERT_EQUAL(getPromoteMask(m1), getPromoteMask(m2));
+  CPPUNIT_ASSERT_EQUAL(getPlayer(m1), getPlayer(m2));
+
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  * +KE * +KE\n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 * +OU *  *  *  *  *  *  * \n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  HashEffectState hState(state);
+
+  DualCheckMateSearcher<HashEffectState> checker;
+  CheckHashTable& table = checker.getTableBlack();
+  Move checkMateMove = MOVE_INVALID;
+  const bool win = checker.isWinningState<BLACK>(500, hState, checkMateMove);
+  CPPUNIT_ASSERT(win);
+  CPPUNIT_ASSERT(checkMateMove != MOVE_INVALID);
+  const CheckHashRecord *record = table.find(hState.getHash());
+  CPPUNIT_ASSERT(record);
+  ProofOracleAttack oracle(record);
+
+  // 取る駒が違っても詰む
+  SimpleState state2=CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  * -KI * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  * +KE * +KE\n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 * +OU *  *  *  *  *  *  * \n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  HashEffectState hState2(state2);
+
+  Move checkMateMove2 = MOVE_INVALID;
+  OracleProver<HashEffectState,CheckHashTable> prover(table);
+  const bool result = prover.proofWin(hState2, oracle, checkMateMove2);
+  CPPUNIT_ASSERT_EQUAL(true, result);
+  CPPUNIT_ASSERT_EQUAL(getFrom(checkMateMove), getFrom(checkMateMove2));
+  CPPUNIT_ASSERT_EQUAL(getTo(checkMateMove), getTo(checkMateMove2));
+  CPPUNIT_ASSERT_EQUAL(getPtype(checkMateMove), getPtype(checkMateMove2));
+}
 
 /** oracle なしでは 詰まない */
 void oracleProverTest::testNoCheck()
