@@ -182,6 +182,27 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     check_assert(! isFinal(record->proofDisProof));
     check_assert(! (getProof(record->proofDisProof) >= proofLimit));
     check_assert(! (getDisProof(record->proofDisProof) >= disProofLimit));
+#if 0
+    if (record->proofSimulationAvailable)
+    {
+#ifdef CHECKMATE_DEBUG
+      static stat::Ratio ratio("proofByPropagatedSimulation (attack)");
+#endif
+      ProofOracleAttack oracle(record->proofSimulationAvailable);
+      record->proofSimulationAvailable = 0;
+      assert(oracle.isValid());
+      typedef OracleProver<State,Table> prover_t;
+      prover_t prover(table);
+      Move checkMove;
+      const bool result = prover.template proofWin<P>
+	(*state, oracle, checkMove, record->distance-1);
+#ifdef CHECKMATE_DEBUG
+      ratio.add(result);
+#endif      
+      if (result)
+	return;
+    }
+#endif
   }
   check_assert(! record->needMoveGeneration());
   check_assert(! record->isVisited);
@@ -734,8 +755,6 @@ proofBySimulation(const CheckHashRecord *record, const CheckMove& move)
   
   ProofOracleAttack oracle(p->record);
   assert(oracle.isValid());
-  if (!oracle.isValid())
-    return false;
   typedef OracleProver<State,Table> prover_t;
   prover_t prover(table);
   bool result;

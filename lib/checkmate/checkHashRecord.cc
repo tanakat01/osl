@@ -297,7 +297,6 @@ void osl::checkmate::CheckHashRecord::propagateCheckMateRecursive()
 {
 #ifdef CHECKMATE_DEBUG
   static stat::Ratio ratio("propagateCheckMate");
-  static stat::Ratio ratioSim("propagateCheckMate (sim)");
 #endif
   for (SameBoardList::iterator p=sameBoards->begin(); p!=sameBoards->end(); ++p)
   {
@@ -317,9 +316,8 @@ void osl::checkmate::CheckHashRecord::propagateCheckMateRecursive()
     }
     else
     {
-      // TODO: simulation here
       // TODO: 本当はsimulation でなくて証明駒で充分
-      ratioSim.add(false);
+      p->proofSimulationAvailable = this;
     }
   }
 }
@@ -395,6 +393,15 @@ void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dumpDepth) cons
   if (bestMove)
     os << " " << bestMove->move << " " << bestMove->record;
   os << "\n";
+  if (finalByDominance)
+    os << "finalByDominance " << finalByDominance << "\n";
+  if (parent)
+  {
+    os << "parent " << parent << " " << parent->proofDisProof;
+    if (parent->bestMove)
+      os << " " << parent->bestMove->move << " " << parent->bestMove->record;
+    os << "\n";
+  }
   printMoves(os, moves);
   if (bestMove)
   {
