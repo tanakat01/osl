@@ -1,27 +1,12 @@
 OSL_HOME = ..
 -include $(OSL_HOME)/makefile.local
 -include makefile.local
+include $(OSL_HOME)/makefile.conf
 
- ARC = ar rc
- RANLIB = ranlib
-
- OSL_ADD_INCLUDE_DIR=$(OSL_HOME)/include
- OSL_INCLUDE_DIR=$(OSL_ADD_INCLUDE_DIR)/osl
-
-CPUTYPE ?= athlon
-GXX ?= g++
-CXX ?= $(GXX)
-# CXX = icc
-#
 # type (cd osl/release; make) to build optimized library
 ifdef RELEASE
 else
 DEBUG = true
-endif
-
-INCLUDES = -I$(OSL_ADD_INCLUDE_DIR)
-ifdef CXX_HOME
-INCLUDES += -I$(CXX_HOME)/include
 endif
 
 ifdef PROFILE
@@ -39,11 +24,11 @@ OTHERFLAGS =  -w1 -DNDEBUG
 #-wp_ipo -prof_use
 endif
 else
-OTHERFLAGS =  -Wall -g -DDEBUG
+OTHERFLAGS =  -Wall -g -march=$(CPUTYPE)
 ifdef DEBUG
-CXXOPTFLAGS ?= -O0 -march=$(CPUTYPE)
+CXXOPTFLAGS ?= -O0 -DDEBUG 
 else
-CXXOPTFLAGS = -O2 -frename-registers -funroll-loops -march=$(CPUTYPE) -finline-limit=8000
+CXXOPTFLAGS = -O2 -frename-registers -funroll-loops -finline-limit=8000 -DNDEBUG
 ifndef PROF
 CXXOPTFLAGS += -fomit-frame-pointer
 endif
@@ -82,12 +67,6 @@ OBJS = 	generateAddEffectMoves.o generateAllMoves.o generateEscapeMoves.o \
 # 対戦では使わないので libosl からは分けるべき?
 PPAIR_OBJS = probability.o table.o pairDifference.o
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
-
-.deps/%.d: %.cc
-	if [ ! -d `dirname $@` ]; then mkdir -p `dirname $@`; fi; \
-	set -e; $(GXX) -MM $(CXXFLAGS) $< \
-		| sed -e 's/^.*\.o[ :]*/$(subst /,\/,$(<:.cc=.o)) $(subst /,\/,$@) : /g' -e 's/..\/lib\///' > $@; \
-		  sync; [ -s $@ ] || rm -f $@
 
 -include $(patsubst %.cc,.deps/%.d,$(SRCS))
 
