@@ -68,7 +68,8 @@ void CheckTest::testCount()
   CategoryUtil<Check>::generate(env,moves);
   if (! isShortTest)
     std::cout << moves;
-  CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(2u), moves.size());
+  CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(3u), moves.size());
+// Drop(+,ROOK,Position(51)) 取り返されないと認識していれば生成できる
 // Drop(+,ROOK,Position(61))
 // Drop(+,ROOK,Position(71))
 }

@@ -23,6 +23,17 @@ namespace osl
     {
       static bool isMember(const SimpleState& state, 
 			   Ptype ptype,Position from,Position to);
+      /**
+       * @param exceptFor ここからの利きは除外
+       */
+      static bool isMember(const SimpleState& state, 
+			   Ptype ptype,Position from,Position to,
+			   Position exceptFor);
+    private:
+      template <bool hasException>
+      static bool isMember(const SimpleState& state, 
+			   Ptype ptype,Position from,Position to,
+			   Position exceptFor);
     };
   } // namespace move_classifier
 } // namespace osl

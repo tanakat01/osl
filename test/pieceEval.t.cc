@@ -15,10 +15,6 @@
 class PieceEvalTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(PieceEvalTest);
-#if 0
-  // これから実装
-  CPPUNIT_TEST(testGetVal);
-#endif
   CPPUNIT_TEST(testComputeDiffAfterMoveForRPBug030910);
   CPPUNIT_TEST(testComputeDiffAfterMoveForRP);
   CPPUNIT_TEST(testComputeDiffAfterTakeBack);
@@ -29,7 +25,6 @@ class PieceEvalTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE_END();
 public:
   void testCannotTake();
-  void testGetVal();
   void testComputeDiffAfterMoveForRP();
   void testComputeDiffAfterMoveForRPBug030910();
   void testComputeDiffAfterTakeBack();
@@ -44,11 +39,6 @@ using namespace osl;
 extern bool isShortTest;
 
 void PieceEvalTest::testCannotTake()
-{
-
-}
-
-void PieceEvalTest::testGetVal()
 {
   CPPUNIT_ASSERT_EQUAL(0, ptypeEvalTable.getVal(PTYPE_EMPTY));
   NumEffectState state(CsaString(
@@ -422,6 +412,12 @@ static void testIsEvalValueConsistent(std::string const& fileName){
 		  << valWithMoveMulti << " " << valAfterMoveMulti << "\n";
 	std::cerr << move << "\n" << state << "\n";
       }
+    }
+    if (valWithMove != valAfterMove)
+    {
+	std::cerr << valWithMove << " " << valAfterMove << " "
+		  << valWithMoveMulti << " " << valAfterMoveMulti << "\n";
+	std::cerr << move << "\n" << state << "\n";
     }
     CPPUNIT_ASSERT_EQUAL(valWithMove, valAfterMove);
     // まだ長い利きがふさがれり，伸びたりした時に一致しない

@@ -11,7 +11,6 @@
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/pieceEval.h"
-#include "osl/pieceEval.tcc"
 #include <algorithm>
 #include <cassert>
 
