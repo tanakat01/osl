@@ -193,8 +193,8 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
   MoveLogProbSet moveSet;
   const category::CategoryEnv env(&state, limit, &history);
   CategoryListUtil::gatherAllMoves<MoveGenerator>(env, moveSet);
-#ifndef NDEBUG
-  if (record)	// 分析用: 効率が悪いので DNDEBUGでない時のみ
+#if 1
+  if (record)	// 分析用: 効率を追及する時にははずしても良い
     record->moves = moveSet;
 #endif
   // すべての手を試す
