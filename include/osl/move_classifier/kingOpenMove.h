@@ -11,11 +11,11 @@ namespace osl
   namespace move_classifier
   {
     /**
-     * - P$B$N2&$r(Bopen check$B$K$9$k<j$G$J$$$3$H$r%A%'%C%/(B
-     *   P==move player$B$N;~$O<+;&<j$+$I$&$+$N%A%'%C%/$K;H$&(B
-     *      $B2&$,F0$/>l9g$K$O8F$P$J$$(B
-     *   P!=move player$B$N;~$ODL>o$N(Bopen check$B$+$I$&$+$K;H$&(B
-     *  DropMove$B$N;~$K$O8F$P$J$$(B
+     * - P¤Î²¦¤òopen check¤Ë¤¹¤ë¼ê¤Ç¤Ê¤¤¤³¤È¤ò¥Á¥§¥Ã¥¯
+     *   P==move player¤Î»þ¤Ï¼«»¦¼ê¤«¤É¤¦¤«¤Î¥Á¥§¥Ã¥¯¤Ë»È¤¦
+     *      ²¦¤¬Æ°¤¯¾ì¹ç¤Ë¤Ï¸Æ¤Ð¤Ê¤¤
+     *   P!=move player¤Î»þ¤ÏÄÌ¾ï¤Îopen check¤«¤É¤¦¤«¤Ë»È¤¦
+     *  DropMove¤Î»þ¤Ë¤Ï¸Æ¤Ð¤Ê¤¤
      */
     template <Player P,class State>
     struct KingOpenMove
@@ -26,16 +26,16 @@ namespace osl
 	assert(! isOffBoard(from));
 	Position kingPosition=state.template getKingPosition<P>();
 	/**
-	 * $B<i$C$F$$$k6L$,F0$/>u67$G$O8F$P$J$$(B
+	 * ¼é¤Ã¤Æ¤¤¤ë¶Ì¤¬Æ°¤¯¾õ¶·¤Ç¤Ï¸Æ¤Ð¤Ê¤¤
 	 */
 	assert(kingPosition != from);
 	/**
-	 * open$B$K$J$C$F$7$^$&$+$I$&$+$N%A%'%C%/(B
+	 * open¤Ë¤Ê¤Ã¤Æ¤·¤Þ¤¦¤«¤É¤¦¤«¤Î¥Á¥§¥Ã¥¯
 	 */
 	Offset offset=directionTable.getShortOffsetNotKnight(positionDiff(kingPosition,from));
 	/**
-	 * $B0\F085$,2&$N(B8$BJ}8~$G$J$$$+(B
-	 * open$B$K$J$i$J$$(B
+	 * °ÜÆ°¸µ¤¬²¦¤Î8Êý¸þ¤Ç¤Ê¤¤¤«
+	 * open¤Ë¤Ê¤é¤Ê¤¤
 	 */
 	if(offset==OFFSET_ZERO ||
 	   offset==directionTable.getShortOffsetNotKnight(positionDiff(kingPosition,to)))
@@ -47,8 +47,8 @@ namespace osl
 	  assert(isOnBoard(pos));
 	}
 	/**
-	 * $B$=$N(Bptypeo$B$,$=$N(Boffset$B$rF0$-$H$7$F;}$D$+(B
-	 * $BCm(B: $B;}$D(B => safe $B$G$J$$(B => false $B$rJV$9(B
+	 * ¤½¤Îptypeo¤¬¤½¤Îoffset¤òÆ°¤­¤È¤·¤Æ»ý¤Ä¤«
+	 * Ãí: »ý¤Ä => safe ¤Ç¤Ê¤¤ => false ¤òÊÖ¤¹
 	 */
 	if (!isOnBoardBy<PlayerTraits<P>::opponent>(p))
 	  return false;
