@@ -98,6 +98,24 @@ namespace osl
       assert((0 <= index) && (index < maxPairIndex));
       return values[index];
     }
+
+    /**
+     * Note: SimpleState 依存
+     * SimpleState は id が onboard にないと，getPieceOf(id) が無効なので workaround
+     */
+    template <class State>
+    static unsigned int getIndexOf(State& s, int id)
+    {
+      const PieceMask& blackPieces = s.getOffBoardMask(BLACK);
+      if (blackPieces.isSet(id))
+	return indexOf(BLACK, OFFBOARD, numTable.getPtype(id));
+
+      const PieceMask& whitePieces = s.getOffBoardMask(WHITE);
+      if (whitePieces.isSet(id))
+	return indexOf(WHITE, OFFBOARD, numTable.getPtype(id));
+
+      return indexOf(s.getPieceOf(id));
+    }
   };
 
   /** user must initialize this befor use */
