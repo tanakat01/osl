@@ -12,6 +12,7 @@
 
 #include <cstdlib>
 #include <iostream>
+#include <iomanip>
 namespace osl{
   // HashKeyのクラス
   // とりあえず96bitでやってみる?
@@ -109,11 +110,11 @@ namespace osl{
       HashT v(0,0,0);
       for(int num=0;num<40;num++){
 	if(state.getOffBoardMask(0).isSet(num)){
-	  hashGenTable.addHashKey(v,newPosition(0,0),
+	  hashGenTable.addHashKey(v,OFFBOARD,
 				  newPtypeO(BLACK,numTable.getPtype(num)));
 	}
 	else if(state.getOffBoardMask(1).isSet(num)){
-	  hashGenTable.addHashKey(v,newPosition(0,0),
+	  hashGenTable.addHashKey(v,OFFBOARD,
 				  newPtypeO(WHITE,numTable.getPtype(num)));
 	}
 	else{
@@ -139,7 +140,6 @@ namespace osl{
       assert(oldPtypeo==getPtypeO(getPieceAt(from)));
       hashGenTable.subHashKey(hash,to,ptypeo);
       hashGenTable.addHashKey(hash,from,oldPtypeo);
-      
     }
     void doPutMove(Position to,Ptype ptype);
     void undoPutMove(Position to,Ptype ptype);

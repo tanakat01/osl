@@ -354,14 +354,14 @@ static inline PtypeO newPtypeO(Player player,Ptype ptype){
  // pieceをpromoteさせるためのもの
  // promoteMaskは0x80000 か0
  static inline PtypeO promoteWithMask(PtypeO ptypeO,int promoteMask) {
-   PtypeO ret=static_cast<PtypeO>(static_cast<int>(ptypeO)-(promotemask>>16)); 
+   PtypeO ret=static_cast<PtypeO>(static_cast<int>(ptypeO)-(promoteMask>>16)); 
    return ret;
  }
 
  // pieceをpromoteさせるためのもの
  // promoteMaskは0x80000 か0
  static inline PtypeO unpromoteWithMask(PtypeO ptypeO,int promoteMask) {
-   PtypeO ret=static_cast<PtypeO>(static_cast<int>(ptypeO)+(promotemask>>16)); 
+   PtypeO ret=static_cast<PtypeO>(static_cast<int>(ptypeO)+(promoteMask>>16)); 
    return ret;
  }
 

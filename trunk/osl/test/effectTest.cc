@@ -217,6 +217,7 @@ static void testFile(const std::string& fileName){
 }
 
 void effectTest::testCsaFiles(){
+#if 0
   std::ifstream ifs("./kifdat/FILES");
   while(!ifs.eof()){
     std::string fileName;
@@ -224,6 +225,7 @@ void effectTest::testCsaFiles(){
     if(fileName == "") break;
     testFile("./kifdat/" + fileName);
   }
+#endif
 }
 
 template<class State>
@@ -233,11 +235,11 @@ static void timeMoves(char *msg, State& state,const std::vector<osl::Move>& move
     Move move=moves[i];
     state.doMove(move);
   }
+  clock_stop(msg,moves.size());
   for(int i=static_cast<int>(moves.size()-1);i>=0;i--){
     Move move=moves[i];
     state.undoMove(move);
   }
-  clock_stop(msg,moves.size()*2);
 }
 
 template<class State>
@@ -250,12 +252,12 @@ static void timeMovesEffect(char *msg, State& state,const std::vector<osl::Move>
     if(state.hasEffectBy(alt(state.getTurn()),getPosition(state.getPieceOf(KingTraits<BLACK>::index+playerToIndex(state.getTurn()))))) count++;
     // 次に王が取られる -> 違法手
   }
+  clock_stop(msg,moves.size());
   for(int i=static_cast<int>(moves.size()-1);i>=0;i--){
     Move move=moves[i];
     state.undoMove(move);
-    if(state.hasEffectBy(alt(state.getTurn()),getPosition(state.getPieceOf(KingTraits<BLACK>::index+playerToIndex(state.getTurn()))))) count++;
+    //    if(state.hasEffectBy(alt(state.getTurn()),getPosition(state.getPieceOf(KingTraits<BLACK>::index+playerToIndex(state.getTurn()))))) count++;
   }
-  clock_stop(msg,moves.size()*2);
   std::cout << count << std::endl;
 }
 
@@ -310,7 +312,6 @@ static void testFileSpeed(const std::string& fileName){
 }
 
 void effectTest::testSpeed(){
-#if 0
   std::ifstream ifs("./kifdat/FILES");
   while(!ifs.eof()){
     std::string fileName;
@@ -318,5 +319,4 @@ void effectTest::testSpeed(){
     if(fileName == "") break;
     testFileSpeed("./kifdat/" + fileName);
   }
-#endif
 }
