@@ -18,6 +18,9 @@ namespace osl
     /**
      * recorder of MTDF/AlphaBeta
      *
+     * destructor はvirtualにすることで管理を容易にする．
+     * method はvirtualに*しない*ことで，キャストしたら上位クラスとして
+     * 振る舞うようにする．
      * TODO: mutable を駆逐
      */
     class NullRecorder
