@@ -273,6 +273,7 @@ examine_moves:
     }
     if (p->record->isVisited)
     {
+      record->bestMove = &*p;
       record->proofDisProof = LoopDetection;
       return;
     }
@@ -286,11 +287,17 @@ examine_moves:
       record->proofDisProof = p->record->proofDisProof; // TODO: Àµ³Î¤Ë
       return;
     }
-    record->updateBestResultInSolvedDefense(p->record->proofDisProof);
+    record->addToSolvedInDefense(*p, p->record->proofDisProof);
   }
   if (! record->filter.isTarget(MoveFlags::Interpose))
   {
     record->filter.addTarget(MoveFlags::Interpose);
+    goto examine_moves;
+  }
+  if (! record->filter.isTarget(MoveFlags::Upward))
+  {
+    record->filter.addTarget(MoveFlags::Upward);
+    record->useMaxInsteadOfSum = true;
     goto examine_moves;
   }
   record->proofDisProof = record->bestResultInSolved;

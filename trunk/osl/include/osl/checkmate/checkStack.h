@@ -3,7 +3,7 @@
 #ifndef _CHECKSTACK_H
 #define _CHECKSTACK_H
 
-#include "osl/move.h"
+#include "osl/checkmate/checkMove.h"
 #include "osl/fixedCapacityVector.h"
 #include <iosfwd>
 namespace osl
@@ -14,7 +14,7 @@ namespace osl
     class CheckMove;
     struct CheckStackEntry
     {
-      Move move;
+      CheckMove move;
       const char *name;
       const CheckHashRecord *record;
       unsigned int proofLimit, disProofLimit;

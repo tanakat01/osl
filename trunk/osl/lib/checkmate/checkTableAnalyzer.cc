@@ -408,6 +408,7 @@ namespace osl
       catch (CorruptCheckTable& t)
       {
 	std::cerr << "corrupt tree was " << t.record << "\n";
+	t.record->dump();
 	std::cerr << "current stack was \n" << checkAnalyzeStack;
 	const char *filename = "checkmate-oops.log";
 	std::ofstream os(filename);

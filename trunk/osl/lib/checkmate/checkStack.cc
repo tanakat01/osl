@@ -10,7 +10,7 @@ CheckStackEntry(const CheckMove *nextMove,
 		const CheckHashRecord *r, 
 		unsigned int proofLimit, 
 		unsigned int disProofLimit)
-  : move(nextMove ? nextMove->move : MOVE_INVALID),
+  : move(nextMove ? *nextMove : CheckMove()),
     name(name), record(r), 
     proofLimit(proofLimit), disProofLimit(disProofLimit)
 {
@@ -29,9 +29,12 @@ operator<<(std::ostream& os, const CheckStack& s)
 std::ostream& osl::checkmate::
 operator<<(std::ostream& os, const CheckStackEntry& e)
 {
-  csaShow(os, e.move);
-  os << " " << e.name << " " << e.record
-     << " p" << e.proofLimit << " d" << e.disProofLimit;
+  csaShow(os, e.move.move);
+  os << " " << e.move.flags << " " << e.name << " " << e.record;
+  if (e.proofLimit)
+    os << " pl" << e.proofLimit;
+  if (e.disProofLimit)
+    os << " dl" << e.disProofLimit;
   if (e.record)
   {
     os << " depth " << e.record->distance
@@ -46,6 +49,13 @@ operator<<(std::ostream& os, const CheckStackEntry& e)
     if (e.record->noPromoteMoves.size())
       os << " n " << e.record->noPromoteMoves.size();
 #endif
+    os << " p " << getProof(e.record->proofDisProof) 
+       << " d " << getDisProof(e.record->proofDisProof)
+       << " " << e.record->filter;
+    if (e.record->finalByDominance)
+      os << " dom by " << e.record->finalByDominance;
+    if (e.record->proofSimulationAvailable)
+      os << " sim " << e.record->proofSimulationAvailable;
   }
   return os;
 }
