@@ -172,13 +172,9 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
     MoveLogProb tryingMove=*bestMoveInTable;
     tryingMove.setLogProbAtMost(Probabilities::tableMove);
 
-#ifndef NDEBUG
     int val = base_t::minusInfty(P);
-    // 万一この値が更新されなかったら後で検出できるように
     assert(! base_t::eval_t::isEvalValueConsistent(val));
-#else
-    int val;
-#endif
+
     if (testMove<P>(tryingMove, val, currentVal, limit))
     {
       lastF = currentVal + base_t::delta(P);
@@ -341,9 +337,10 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
     examineMoves<P>("high fail", currentVal, limit,
 		    movesMayBeBeyondF, lowerMoves, higherMoves);
   }
-
+#if 0
+  // 効果不明
   triageMovesSpeculatively<P>(higherMoves, limit);
-  
+#endif  
   while (higherMoves.size() > 1)
   {
     if (base_t::table->isVerbose())
@@ -419,7 +416,7 @@ triageMovesSpeculatively(MtdfMoveSorter<P>& higherMoves, int limit)
       if (testMove<P>(moveToTry, val, maxVal, limit))
       {
 	bestValue = val;
-	nextJobs.insert(std::make_pair(val, moveToTry)); // トップ交替
+	nextJobs.insert(std::make_pair(val, moveToTry)); // 閾値更新
       }
       ++p;
     }
