@@ -34,8 +34,18 @@ namespace osl
 
     /** 読み込むときに log スケーリングする 
      * @return successful load
+     * @param sameOwnerPairBonus 同じ所有者の駒同士の関係に 
+     *   BLACK なら +, WHITE なら - する (駒台以外)
+     * @param sameOwnerPairBonusOffBoard 同駒台
+     * @param differentOwnerAdjustment 異なる所有者の駒同士の関係に 
+     *   元の値が正なら +, 負なら - する (駒台以外)
+     * @param differentOwnerAdjustmentOffBoard 同駒台
      */
-    bool loadFromTextFile(const char *filename, int sameOwnerPairBonus=0) const;
+    bool loadFromTextFile(const char *filename, 
+			  int sameOwnerPairBonus=0, 
+			  int sameOwnerPairBonusOffBoard=0, 
+			  int differentOwnerAdjustment=0,
+			  int differentOwnerAdjustmentOffBoard=0) const;
     void writeInTextFile(const char *filename) const;
     
     static unsigned int indexOf(unsigned int i1, unsigned int i2)
