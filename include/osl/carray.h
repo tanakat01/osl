@@ -118,6 +118,11 @@ namespace osl
     typedef CArrayIterator<const T> const_iterator;
     const_iterator begin() const { return &elements[0]; }
     const_iterator end()   const { return &elements[Capacity]; }
+
+    bool operator==(const CArray& other) const
+    {
+      return std::equal(begin(), end(), other.begin());
+    }
   };
 }
 

@@ -55,7 +55,7 @@ setAttackCost(Player attacker, const State& state, CheckMove& move)
   {
     {
       const Ptype ptype = getPtype(move.move);
-      move.costProof = sacrificeCost[ptype] /* *8 */;
+      move.cost_proof = sacrificeCost[ptype] /* *8 */;
     }
   }
 }
@@ -78,7 +78,7 @@ setDefenseCost(Player attacker, const State& state, CheckMove& move)
   // ただでとれる駒は先にとる
   if (! state.hasEffectBy(attacker,to))
   {
-    move.costDisproof = captureCost[capturePtype];
+    move.cost_disproof = captureCost[capturePtype];
   }
 }
 

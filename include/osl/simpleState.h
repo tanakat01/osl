@@ -46,6 +46,7 @@ namespace osl
     typedef SimpleState state_t;
   public:
     static const bool hasPawnMask=false;
+  protected:
     PieceMask usedMask;
     CArray<PieceMask,2> offBoardMask;
     CArray<Piece,POSITION_SIZE> board;
@@ -317,7 +318,11 @@ namespace osl
     }
 
     /**
-     * 一手前の手が開き王手かどうか.
+     * 一手前の手が開き王手かどうかを判定する.
+     *
+     * 利きを持つState(e.g., NumEffectState)の場合は，
+     * 単にhasEffectByを使えば良い.
+     *
      * 一つの駒による王手の場合はattckPieceにその駒を入れる
      * 複数の駒による王手の場合はPIECE_EMPTYを入れる
      * fromがoffboardの時は無条件でfalseを返す

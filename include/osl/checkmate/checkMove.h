@@ -78,31 +78,31 @@ namespace osl
     struct CheckMove
     {
       /** move を指した後のrecord */
-      CheckHashRecord *record;
-      Move move;
-      MoveFlags flags;
+      CheckHashRecord *record;	// 8 byte
+      Move move;		// 4 byte
+      MoveFlags flags;		// 1 byte
       /** cost */
-      signed char costProof, costDisproof;
+      signed char cost_proof, cost_disproof; // 2 byte
       /** H. record == 0 の時だけ使う */
-      unsigned short hProof, hDisproof;
+      unsigned short h_proof, h_disproof;	// 4 byte
       explicit CheckMove(Move m=MOVE_INVALID, CheckHashRecord *r=0) 
 	: record(r), move(m), 
-	  costProof(0), costDisproof(0), hProof(1), hDisproof(1)
+	  cost_proof(0), cost_disproof(0), h_proof(1), h_disproof(1)
       {
       }
       void addCost(unsigned& proof, unsigned int& disproof) const
       {
 	assert(proof && disproof);
-	assert(costProof >= 0);
-	assert(costDisproof >= 0);
-	proof += costProof;
-	disproof += costDisproof;
+	assert(cost_proof >= 0);
+	assert(cost_disproof >= 0);
+	proof += cost_proof;
+	disproof += cost_disproof;
 	assert(proof < PROOF_LIMIT);
 	assert(disproof < DISPROOF_LIMIT);
 #if 0
 	// cost が負の場合の対策
-	proof = std::max(1, (int)proof + costProof);
-	disproof = std::max(1, (int)disproof + costDisproof);
+	proof = std::max(1, (int)proof + cost_proof);
+	disproof = std::max(1, (int)disproof + cost_disproof);
 #endif
       }
       /**

@@ -16,7 +16,7 @@ namespace osl
     namespace h_seed
     {
       /**
-       * 5x5近傍+利き+持駒
+       * 5x5近傍の利き+持駒
        */
       class EffectKing24 : public Features
       {
