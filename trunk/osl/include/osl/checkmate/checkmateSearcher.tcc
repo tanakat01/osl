@@ -260,7 +260,9 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     }
 
     check_assert(bestMove->record && (! bestMove->record->isVisited));
+#ifndef NDEBUG
     const ProofDisProof& pdp = bestMove->record->proofDisProof;
+#endif
     check_assert(! isFinal(pdp));
     check_assert(record->useMaxInsteadOfSum
 		 || (bestMove->record->distance > record->distance));
