@@ -18,7 +18,8 @@ namespace osl
   }
 } // namespace osl
 
-osl::HashKey osl::HashKey::calcHash(const SimpleState& state)
+osl::HashKey osl::HashKey::
+calcHash(const SimpleState& state)
 {
   HashKey v;
   for(int num=0;num<40;num++){
@@ -29,7 +30,8 @@ osl::HashKey osl::HashKey::calcHash(const SimpleState& state)
   return v;
 }
 
-osl::HashKey osl::HashKey::newHashWithMove(Move move) const
+osl::HashKey osl::HashKey::
+newHashWithMove(Move move) const
 {
   HashKey ret(*this);
   Position from=getFrom(move);
@@ -57,7 +59,8 @@ osl::HashKey osl::HashKey::newHashWithMove(Move move) const
 }
   
 
-void osl::HashKey::setRandom()
+void osl::HashKey::
+setRandom()
 {
   v[0]=((unsigned int)mtRandom() & (~1)); // 下位一ビットは手番用途に開けておく
   v[1]=(unsigned int)mtRandom(); 

@@ -74,11 +74,6 @@ namespace osl
       unsigned int capacity() const;
     };
     
-    template <>
-    struct TableTraits<SimpleHashTable>
-    {
-      static const bool available = true;
-    };
   } // namespace search
 
   using search::SimpleHashTable;

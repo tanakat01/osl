@@ -25,6 +25,7 @@ namespace osl
 {
   namespace search
   {
+    class SimpleHashTable;
     /**
      * MTDF
      *
@@ -38,7 +39,8 @@ namespace osl
      * null window 探索は AlphaBeta に任せ，
      * ここにはroot ノード付近のメソッドだけ書く
      */
-    template<typename State, typename MoveGenerator, typename Table=void, 
+    template<typename State, typename MoveGenerator,
+	     typename Table=SimpleHashTable,
 	     typename Recorder=NullRecorder, 
 	     typename Probabilities=RealizationProbability>
     class MTDF 
@@ -55,7 +57,8 @@ namespace osl
       MoveStack history;
       alpha_beta_t alphaBetaSearcher;
     public:
-      explicit MTDF(State const& s, const Recorder& r=Recorder(), Table *t=0);
+      explicit MTDF(State const& s, Table& t,
+		    const Recorder& r=Recorder());
       ~MTDF();
 
       /**
@@ -159,7 +162,7 @@ namespace osl
       bool lookUpTable(const State& state, int limit, 
 		       const MoveLogProb **bestMove, int& val) const
       {
-	const SimpleHashRecord *record = TableUtil::find(table, state.getHash());
+	const SimpleHashRecord *record = table->find(state.getHash());
 	if (! record)
 	  return false;
 	NullWindow w(lastF);

@@ -1,4 +1,3 @@
-#include "hashTest.h"
 #include "recursiveDoUndoMove.h"
 #include "osl/simpleHashState.h"
 #include "osl/record/record.h"
@@ -17,11 +16,42 @@
 #  include <hash_map>
 #endif
 
-CPPUNIT_TEST_SUITE_REGISTRATION(hashTest);
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+
+class HashTest : public CppUnit::TestFixture 
+{
+  CPPUNIT_TEST_SUITE(HashTest);
+  CPPUNIT_TEST(testIsPlayerOfTurn);
+  CPPUNIT_TEST(testNotEqual);
+  CPPUNIT_TEST(testDiff);
+  CPPUNIT_TEST(testHashUniqueness);
+  CPPUNIT_TEST(testDoUndoMove);
+  CPPUNIT_TEST_SUITE_END();
+ public:
+  void testIsPlayerOfTurn();
+  void testNotEqual();
+  void testDiff();
+  void testHashUniqueness();
+  void testDoUndoMove();
+};
+
+CPPUNIT_TEST_SUITE_REGISTRATION(HashTest);
 extern bool isShortTest;
 using namespace osl;
 
-void hashTest::testNotEqual(){
+void HashTest::testIsPlayerOfTurn()
+{
+  SimpleHashState state((SimpleState(HIRATE)));
+  CPPUNIT_ASSERT_EQUAL(true, state.getHash().isPlayerOfTurn(BLACK));
+  Move m76fu = newMove(newPosition(7,7),newPosition(7,6),PAWN,
+		       PTYPE_EMPTY,false,BLACK);
+  ApplyMoveOfTurn::doMove(state, m76fu);
+  CPPUNIT_ASSERT_EQUAL(false, state.getHash().isPlayerOfTurn(BLACK));
+}
+
+void HashTest::testNotEqual()
+{
   SimpleHashState hState(CsaString(
 "P1-KY *  * -KI-HI *  * -KE-KY\n"
 "P2 * -OU-GI *  *  * -KI *  * \n"
@@ -86,18 +116,18 @@ static void testDiffFile(const std::string& fileName){
     CPPUNIT_ASSERT_EQUAL(before, hState.getHash());
     
     locks[i] = new DoUndoMoveLock(hState, move); // doMove
-    CPPUNIT_ASSERT( hState.isConsistent() );
+    CPPUNIT_ASSERT(hState.isConsistent());
     CPPUNIT_ASSERT_EQUAL(hState.getHash(), before.newHashWithMove(move));
   }
   for(int i=(int)(moves.size()-1);i>=0;i--)
   {
     delete locks[i]; // undoMove
-    CPPUNIT_ASSERT( hState.isConsistent() );
+    CPPUNIT_ASSERT(hState.isConsistent());
   }
 }
 
 
-void hashTest::testDiff(){
+void HashTest::testDiff(){
   std::ifstream ifs("../data/kifdat/FILES");
   CPPUNIT_ASSERT(ifs);
   int i=0;
@@ -140,7 +170,7 @@ static void testHashUniqueness(const std::string& fileName){
   }
 }
 
-void hashTest::testHashUniqueness(){
+void HashTest::testHashUniqueness(){
   std::ifstream ifs("../data/kifdat/FILES");
   CPPUNIT_ASSERT(ifs);
   int i=0;
@@ -152,7 +182,7 @@ void hashTest::testHashUniqueness(){
   }
 }
 
-void hashTest::testDoUndoMove(){
+void HashTest::testDoUndoMove(){
   extern bool isShortTest;
   std::ifstream ifs("../data/kifdat/FILES");
   CPPUNIT_ASSERT(ifs);

@@ -45,7 +45,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(mtdfCaptureCheckIDTest);
 using namespace osl;
 
 typedef MTDF<EvalHashEffectState,StandardMoveGenerator,
-	     SimpleHashTable,SearchRecorder,RealizationProbability> RpMtdfWithTable;
+	     SimpleHashTable,SearchRecorder,RealizationProbability> RpMtdf;
 
 const Move move61rook = newMove(OFFBOARD,newPosition(6,1),ROOK,PTYPE_EMPTY,false,BLACK);
 const Move move51rook = newMove(OFFBOARD,newPosition(5,1),ROOK,PTYPE_EMPTY,false,BLACK);
@@ -81,7 +81,7 @@ void mtdfCaptureCheckIDTest::testDriverOneMove(){
     recorder.stream() << "\ntestDriverOneMove + SOMA + TABLE\n";
     recorder.setLogMargin(100);
     SimpleHashTable table(1000000,1);
-    RpMtdfWithTable mtdfSearcher(eState,recorder,&table);
+    RpMtdf mtdfSearcher(eState,table,recorder);
     const Move best500=mtdfSearcher.computeBestMove(500);
 
     TableAnalyzer analyzer(table,recorder.stream());
@@ -92,7 +92,7 @@ void mtdfCaptureCheckIDTest::testDriverOneMove(){
   {
     recorder.stream() << "\ntestDriverOneMove + SOMA + ID\n";
     SimpleHashTable table(1000000,1);
-    RpMtdfWithTable mtdfSearcher(eState,recorder,&table);
+    RpMtdf mtdfSearcher(eState,table,recorder);
     Move best500=mtdfSearcher.computeBestMoveIteratively(500);
     //  newMove(newPosition(7,4),newPosition(7,3),PPAWN,PTYPE_EMPTY,true,BLACK)
 
@@ -115,7 +115,7 @@ void mtdfCaptureCheckIDTest::testDriverTwoMove(){
     recorder.setLogMargin(100);
     
     SimpleHashTable table(700000,1);
-    RpMtdfWithTable mtdfSearcher(eState,recorder,&table);
+    RpMtdf mtdfSearcher(eState,table,recorder);
     bestMoveWithoutID=mtdfSearcher.computeBestMove(700);
 
     TableAnalyzer analyzer(table,recorder.stream());
@@ -127,7 +127,7 @@ void mtdfCaptureCheckIDTest::testDriverTwoMove(){
     recorder.stream() << eState;
 
     SimpleHashTable table(700000,1);
-    RpMtdfWithTable mtdfSearcher(eState,recorder,&table);
+    RpMtdf mtdfSearcher(eState,table,recorder);
     bestMoveWithID=mtdfSearcher.computeBestMoveIteratively(700);
 
     TableAnalyzer analyzer(table,recorder.stream());
@@ -147,7 +147,7 @@ void mtdfCaptureCheckIDTest::testDriverThreeMove(){
   {
     recorder.stream() << "\ntestDriverThreeMove 800 + SOMA + TABLE\n";
     SimpleHashTable table(1000000,501);
-    RpMtdfWithTable mtdfSearcher(eState,recorder,&table);
+    RpMtdf mtdfSearcher(eState,table,recorder);
     bestMove=mtdfSearcher.computeBestMove(800);
 
     TableAnalyzer analyzer(table,recorder.stream());
@@ -157,7 +157,7 @@ void mtdfCaptureCheckIDTest::testDriverThreeMove(){
     recorder.stream() << "\ntestDriverThreeMove 800 + SOMA + TABLE + ID\n";
     //recorder.setLogMargin(300);
     SimpleHashTable table(1000000,501);
-    RpMtdfWithTable mtdfSearcher(eState,recorder,&table);
+    RpMtdf mtdfSearcher(eState,table,recorder);
     bestMoveID=mtdfSearcher.computeBestMoveIteratively(800);
 
     TableAnalyzer analyzer(table,recorder.stream());
@@ -186,7 +186,7 @@ void mtdfCaptureCheckIDTest::testBugSearch(){
   {
     recorder.stream() << "\ntestBugSearch 1200\n";
     SimpleHashTable table(3000000,501);
-    RpMtdfWithTable mtdfSearcher(eState,recorder,&table);
+    RpMtdf mtdfSearcher(eState,table,recorder);
     bestMove=mtdfSearcher.computeBestMove(1200); // 2500
 
     TableAnalyzer analyzer(table,recorder.stream());
@@ -197,7 +197,7 @@ void mtdfCaptureCheckIDTest::testBugSearch(){
     recorder.stream() << "\ntestBugSearch 1200 + ID\n";
     // recorder.setLogMargin(1000);
     SimpleHashTable table(3000000,501);
-    RpMtdfWithTable mtdfSearcher(eState,recorder,&table);
+    RpMtdf mtdfSearcher(eState,table,recorder);
     bestMoveID=mtdfSearcher.computeBestMoveIteratively(1200); // 2500
 
     TableAnalyzer analyzer(table,recorder.stream());

@@ -136,8 +136,9 @@ namespace osl
   extern const HashGenTable hashGenTable;
 
   inline 
-  PtypeO HashKey::doSimpleMove(const SimpleState& state,
-			       Position from, Position to, int promoteMask) 
+  PtypeO HashKey::
+  doSimpleMove(const SimpleState& state,
+	       Position from, Position to, int promoteMask) 
   {
     const PtypeO ptypeo=getPtypeO(state.getPieceAt(from));
     const PtypeO newPtypeo=promoteWithMask(ptypeo,promoteMask);
@@ -146,15 +147,17 @@ namespace osl
     return newPtypeo;
   }
   inline
-  void HashKey::doDropMove(const SimpleState& state, Position to,Ptype ptype)
+  void HashKey::
+  doDropMove(const SimpleState& state, Position to,Ptype ptype)
   {
     const Player p=state.getTurn();
     hashGenTable.subHashKey(*this,OFFBOARD,newPtypeO(p,ptype));
     hashGenTable.addHashKey(*this,to,newPtypeO(p,ptype));
   }
   inline
-  void HashKey::doCaptureMove(const SimpleState& state,
-			      Position from, Position to, Piece p1, int promoteMask)
+  void HashKey::
+  doCaptureMove(const SimpleState& state,
+		Position from, Position to, Piece p1, int promoteMask)
   {
     const Ptype capturePtype=getPtype(p1);
     const Piece p0=state.getPieceAt(from);

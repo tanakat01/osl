@@ -13,7 +13,7 @@
  * Iterative deepening のある無しで 指し手が変わらないことを確認する
  *
  * 同点の指し手が複数ある場合，
- * - id あり 前回のiteration の最善種優先
+ * - id あり 前回のiteration の最善手優先
  * - id なし move generator が最初に作った手が優先
  * という違いがでる
  */
@@ -68,14 +68,14 @@ void mtdfIterativeDeepeningTest::testDriverOneMove(){
   {
     recorder.stream() << "\ntestDriverOneMove + SOMA + TABLE\n";
     SimpleHashTable table(1000000,1);
-    MtdfWithTable mtdfSearcher(eState,recorder,&table);
+    Mtdf mtdfSearcher(eState,table,recorder);
     Move best500=mtdfSearcher.computeBestMove(500);
     CPPUNIT_ASSERT_EQUAL(m5364um, best500);
   }
   {
     recorder.stream() << "\ntestDriverOneMove + SOMA + ID\n";
     SimpleHashTable table(1000000,1);
-    MtdfWithTable mtdfSearcher(eState,recorder,&table);
+    Mtdf mtdfSearcher(eState,table,recorder);
     Move best500=mtdfSearcher.computeBestMoveIteratively(500);
     CPPUNIT_ASSERT_EQUAL(m5364um, best500);
   }
@@ -90,14 +90,14 @@ void mtdfIterativeDeepeningTest::testDriverTwoMove(){
   {
     recorder.stream() << "\ntestDriverTwoMove 1000 + SOMA + TABLE\n";
     SimpleHashTable table(1000000,1);
-    MtdfWithTable mtdfSearcher(eState,recorder,&table);
+    Mtdf mtdfSearcher(eState,table,recorder);
     best1000=mtdfSearcher.computeBestMove(1000);
   }
   {
     recorder.stream() << "\ntestDriverTwoMove 1000 + SOMA + TABLE + ID\n";
     recorder.setLogMargin(1000);
     SimpleHashTable table(1000000,1);
-    MtdfWithTable mtdfSearcher(eState,recorder,&table);
+    Mtdf mtdfSearcher(eState,table,recorder);
     best1000Id=mtdfSearcher.computeBestMoveIteratively(1000,MOVE_INVALID,500);
   }
   CPPUNIT_ASSERT_EQUAL(best1000, best1000Id);
@@ -113,17 +113,17 @@ void mtdfIterativeDeepeningTest::testDriverThreeMove(){
   {
     recorder.stream() << "\ntestDriverThreeMove 1500 + SOMA + TABLE\n";
     SimpleHashTable table(1000000,501);
-    MtdfWithTable mtdfSearcher(eState,recorder,&table);
+    Mtdf mtdfSearcher(eState,table,recorder);
     bestMove=mtdfSearcher.computeBestMove(1500);
   }
   {
     recorder.stream() << "\ntestDriverThreeMove 1500 + SOMA + TABLE + ID\n";
     SimpleHashTable table(1000000,501);
-    MtdfWithTable mtdfSearcher(eState,recorder,&table);
+    Mtdf mtdfSearcher(eState,table,recorder);
     // recorder.setLogMargin(1500);
     recorder.stream() << "win values are "
-		      << MtdfWithTable::winValue(BLACK) << " "
-		      << MtdfWithTable::winValue(WHITE) << "\n";
+		      << Mtdf::winValue(BLACK) << " "
+		      << Mtdf::winValue(WHITE) << "\n";
     bestMoveID=mtdfSearcher.computeBestMoveIteratively(1500,MOVE_INVALID,500);
   }
   CPPUNIT_ASSERT_EQUAL(bestMove, bestMoveID);
@@ -149,7 +149,7 @@ void mtdfIterativeDeepeningTest::testBugSearch(){
   {
     recorder.stream() << "\ntestBugSearch 2500\n";
     SimpleHashTable table(3000000,501);
-    MtdfWithTable mtdfSearcher(eState,recorder,&table);
+    Mtdf mtdfSearcher(eState,table,recorder);
     bestMove=mtdfSearcher.computeBestMove(1600); // 2500
   }
   Move bestMoveID;
@@ -157,7 +157,7 @@ void mtdfIterativeDeepeningTest::testBugSearch(){
     recorder.stream() << "\ntestBugSearch 2500 + ID\n";
     recorder.setLogMargin(100);
     SimpleHashTable table(3000000,501);
-    MtdfWithTable mtdfSearcher(eState,recorder,&table);
+    Mtdf mtdfSearcher(eState,table,recorder);
     bestMoveID=mtdfSearcher.computeBestMoveIteratively(1600,MOVE_INVALID,500); // 2500
   }
   CPPUNIT_ASSERT_EQUAL(bestMove, bestMoveID);

@@ -7,21 +7,23 @@
 #include "osl/search/searchRecorder.h"
 #include "osl/search/realizationProbability.h"
 #include "osl/search/simpleHashRecord.h"
-#include "osl/search/tableUtil.h"
 #include "osl/search/searchWindow.h"
-
+#include <cassert>
 namespace osl
 {
   namespace search
   {
+    class SimpleHashTable;
     /**
      * MTDF と AlphaBeta に共通の
      * 小物のメソッドを定義
      */
-    template<typename State, typename MoveGenerator, typename Table=void, 
+    template<typename State, typename MoveGenerator, 
+	     typename Table=SimpleHashTable, 
 	     typename Recorder=NullRecorder,
 	     typename Probabilities=RealizationProbability>
-    struct SearchBase : protected SearchEvalBase<typename State::eval_t>
+    struct SearchBase :
+      protected SearchEvalBase<typename State::eval_t>
     {
       // types
       typedef SearchEvalBase<typename State::eval_t> base_t;
@@ -36,8 +38,10 @@ namespace osl
       const Recorder& recorder;
       Table *table;		// acquaintance
     public:
-      SearchBase(const Recorder& r, Table *t) : recorder(r), table(t)
+      SearchBase(const Recorder& r, Table *t) 
+	: recorder(r), table(t)
       {
+	assert(table);
       }
       virtual ~SearchBase() {}
     
@@ -54,9 +58,9 @@ namespace osl
       {
 	if ((limit < bestMoveInTable.getLogProb())
 	    || (limit < Probabilities::tableMove)
-	    || (! bestMoveInTable.validMove())) 
+	    || (! bestMoveInTable.validMove())
+	    || (! bestMoveInTable.getMove()))
 	  return false;
-	assert(bestMoveInTable.getMove());
 	const bool valid = 
 	  state.template isAlmostValidMove<false>(bestMoveInTable.getMove());
 	if (! valid)
@@ -136,11 +140,11 @@ namespace osl
 
       SimpleHashRecord* findRecord(const HashKey& key) const
       {
-	return TableUtil::find(table, key);
+	return table->find(key);
       }
       SimpleHashRecord* allocateRecord(const HashKey& key, int limit) const
       {
-	return TableUtil::allocate(table, key, limit);
+	return table->allocate(key, limit);
       }
 
       /** SimpleHashRecord* を知らない時のinterface */
@@ -149,8 +153,8 @@ namespace osl
 			 const MoveLogProb& bestMove, int val) const
       {
 	assert(eval_t::isEvalValueConsistent(val));
-	SimpleHashRecord *record = 
-	  TableUtil::allocate(table, state.getHash(), limit);
+	SimpleHashRecord *record =
+	  table->allocate(state.getHash(), limit);
 	if (record)
 	  recordToTable(state.getTurn(), record, limit, w, bestMove, val);
       }

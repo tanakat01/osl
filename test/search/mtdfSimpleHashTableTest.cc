@@ -22,6 +22,7 @@ class mtdfSimpleHashTableTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE_END();
 private:
   osl::SimpleState state,state1;
+  osl::search::SimpleHashTable nullTable;
 public:
   mtdfSimpleHashTableTest();
   void testDriverOneMove();
@@ -37,6 +38,7 @@ using namespace osl::search;
 using namespace osl;
 
 mtdfSimpleHashTableTest::mtdfSimpleHashTableTest()
+  : nullTable(0,0,false)
 {
   state=CsaString(endGameState).getInitialState();
   state1=CsaString(
@@ -64,13 +66,13 @@ void mtdfSimpleHashTableTest::testDriverOneMove(){
   Move bestMove, bestMoveTable;
   recorder.stream() << "\ntestDriverOneMove + SOMA\n";
   {
-    Mtdf mtdfSearcher(eState,recorder);
+    Mtdf mtdfSearcher(eState,nullTable,recorder);
     bestMove = mtdfSearcher.computeBestMove(500);
   }
   {
     recorder.stream() << "\ntestDriverOneMove + SOMA + TABLE\n";
     SimpleHashTable table(1000000,1);
-    MtdfWithTable mtdfSearcher(eState,recorder,&table);
+    Mtdf mtdfSearcher(eState,table,recorder);
     bestMoveTable = mtdfSearcher.computeBestMove(500);
   }
   CPPUNIT_ASSERT_EQUAL(bestMove, bestMoveTable);
@@ -85,13 +87,13 @@ void mtdfSimpleHashTableTest::testDriverTwoMove(){
   Move best1000, best1000table;
   {
     recorder.stream() << "\ntestDriverTwoMove 1000 + SOMA\n";
-    Mtdf mtdfSearcher(eState,recorder);
+    Mtdf mtdfSearcher(eState,nullTable,recorder);
     best1000 = mtdfSearcher.computeBestMove(1000);
   }
   {
     recorder.stream() << "\ntestDriverTwoMove 1000 + SOMA + TABLE\n";
     SimpleHashTable table(1000000,1);
-    MtdfWithTable mtdfSearcher(eState,recorder,&table);
+    Mtdf mtdfSearcher(eState,table,recorder);
     best1000table = mtdfSearcher.computeBestMove(1000);
   }
 #if 0
@@ -112,13 +114,13 @@ void mtdfSimpleHashTableTest::testDriverThreeMove(){
   Move bestMove, bestMoveTable;
   {
     recorder.stream() << "\ntestDriverThreeMove 1500 + SOMA\n";
-    Mtdf mtdfSearcher(eState,recorder);
+    Mtdf mtdfSearcher(eState,nullTable,recorder);
     bestMove=mtdfSearcher.computeBestMove(1500);
   }
   {
     recorder.stream() << "\ntestDriverThreeMove 1500 + SOMA + TABLE\n";
     SimpleHashTable table(1000000,501);
-    MtdfWithTable mtdfSearcher(eState,recorder,&table);
+    Mtdf mtdfSearcher(eState,table,recorder);
     bestMoveTable=mtdfSearcher.computeBestMove(1500);
   }
   CPPUNIT_ASSERT_EQUAL(bestMove, bestMoveTable);
@@ -144,7 +146,7 @@ void mtdfSimpleHashTableTest::testBugSearch(){
   Move bestMove, bestMoveTable;
   {
     recorder.stream() << "\ntestBugSearch 2500 + SOMA\n";
-    Mtdf mtdfSearcher(eState,recorder);
+    Mtdf mtdfSearcher(eState,nullTable,recorder);
     bestMove=mtdfSearcher.computeBestMove(2500);
   }
   
@@ -152,7 +154,7 @@ void mtdfSimpleHashTableTest::testBugSearch(){
     recorder.stream() << "\ntestBugSearch 2500\n";
     recorder.setLogMargin(100);
     SimpleHashTable table(3000000,501);
-    MtdfWithTable mtdfSearcher(eState,recorder,&table);
+    Mtdf mtdfSearcher(eState,table,recorder);
     bestMoveTable=mtdfSearcher.computeBestMove(2500);
   }
   CPPUNIT_ASSERT_EQUAL(bestMove, bestMoveTable);

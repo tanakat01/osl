@@ -27,7 +27,6 @@ void osl::search::DotAnalyzer::
 visit(const HashKey& key, int depth,
       const SimpleHashRecord *from, const MoveLogProb& move) const
 {
-  os << "// " << depth << " " << from << " " << move << "\n";
   const SimpleHashRecord *record = table.find(key);
   if (! record) 
     return;
@@ -35,15 +34,16 @@ visit(const HashKey& key, int depth,
   if (from) 
     showArc(from, record, move);
   
-  showNode(record, depth);
+  showNode(key.isPlayerOfTurn(BLACK), record, depth);
   if (depth < 1)
     return;
 
   const MoveLogProbSet& moves = record->moves;
-  os << "// moves " << moves.size() << "\n";
   for (MoveLogProbSet::const_iterator p=moves.begin();
        p!=moves.end(); ++p)
   {
+    assert(key.isPlayerOfTurn(BLACK)
+	   == (getPlayer(p->getMove()) == BLACK));
     const HashKey& newKey = key.newHashWithMove(p->getMove());
     visit(newKey, depth-1, record, *p);
   }
@@ -57,15 +57,37 @@ analyze(const HashKey& key, int depth) const
 }
 
 void osl::search::DotAnalyzer::
-showNode(const SimpleHashRecord *record, int depth) const
+showNode(bool blackTurn, const SimpleHashRecord *record, int depth) const
 {
   assert(record);
-  os << (boost::format("N%x [label=\"d=%d\\n%d(%d)<%d(%d)\",shape=box]\n")
-	 % record % depth 
-	 % record->lowerBound
-	 % record->lowerLimit
-	 % record->upperBound
-	 % record->upperLimit);
+  std::stringstream range;
+  int lowerLimit = record->lowerLimit;
+  int lowerBound = record->lowerBound;
+  int upperLimit = record->upperLimit;
+  int upperBound = record->upperBound;
+  if (! blackTurn)
+  {
+    std::swap(lowerLimit, upperLimit);
+    std::swap(lowerBound, upperBound);
+  }
+  int bound = 0;
+  if (record->lowerLimit >= 0) 
+  {
+    ++bound;
+    range << (boost::format("%d(%d)") 
+	   % record->lowerBound % record->lowerLimit);
+  }
+  range << '<'; 
+  if (record->upperLimit >= 0) 
+  {
+    ++bound;
+    range << (boost::format("%d(%d)") 
+	   % record->upperBound
+	   % record->upperLimit);
+  }
+  os << (boost::format("N%x [label=\"d=%d\\n%s\",color=%s,shape=box]\n")
+	 % record % depth % range.str() 
+	 % ((bound == 2) ? "red" : "black"));
 }
 
 void osl::search::DotAnalyzer::
@@ -74,10 +96,11 @@ showArc(const SimpleHashRecord *from, const SimpleHashRecord *to,
 {
   assert(from);
   assert(to);
-  std::stringstream ss;
-  csaShow(ss, move.getMove());
-  os << (boost::format("N%x -> N%x [label=\"%s (%d)\", style=bold]\n")
-	 % from % to % ss.str() % move.getLogProb());
+  std::stringstream move_string;
+  csaShow(move_string, move.getMove());
+  os << (boost::format("N%x -> N%x [label=\"%s (%d)\", color=%s, style=bold]\n")
+	 % from % to % move_string.str() % move.getLogProb()
+	 % ((move.getLogProb() <= 100) ? "red" : "black"));
 }
 
 /* ------------------------------------------------------------------------- */

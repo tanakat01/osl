@@ -16,12 +16,13 @@
 
 namespace osl
 {
-  class SimpleHashRecord;
   class MoveStack;
   class MoveLogProbSet;
   class MoveLogProbVector;
   namespace search
   {
+    class SimpleHashRecord;
+    class SimpleHashTable;
     /**
      * ¼Â¸½³ÎÎ¨¤òÍÑ¤¤¤¿ alpha beta Ãµº÷.
      *
@@ -57,7 +58,8 @@ namespace osl
      *   - alpha beta search (alpha beta Ãµº÷ + Ãµº÷±äÄ¹)
      *   
      */
-    template<typename State, typename MoveGenerator, typename Table=void, 
+    template<typename State, typename MoveGenerator,
+	     typename Table=SimpleHashTable, 
 	     typename Recorder=NullRecorder, 
 	     typename Probabilities=RealizationProbability>
     class AlphaBeta
@@ -96,8 +98,8 @@ namespace osl
       int getCurLimit() const { return curLimit; }
     public:
       explicit AlphaBeta(const State& s, checkmate_t& checker,
-			 MoveStack& moves,
-			 const Recorder& r=Recorder(), Table *t=0);
+			 MoveStack& moves, Table *t,
+			 const Recorder& r=Recorder());
       ~AlphaBeta();
 
       /**

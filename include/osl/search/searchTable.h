@@ -13,11 +13,6 @@ namespace osl
       static const int CheckMateSpecialDepth = 10000;
     };
 
-    template <class T>
-    struct TableTraits
-    {
-      static const bool available = false;
-    };
   } // namespace search
 } // namespace osl
 
