@@ -70,10 +70,12 @@ int main(int argc, char **argv)
 
 void show_composit(const SimpleState& state)
 {
+  std::cout << state;
 }
 
 void show(const SimpleState& state, const std::string& eval_type)
 {
+  std::cout << state;
   if (eval_type == "composit")
   {
     show_composit(state);
