@@ -1,6 +1,4 @@
 #include "osl/effectPass.h"
-#include <iostream>
-#include <iomanip>
 void osl::PtypeOToEffectPass::init(){
 #if 0
   std::fill(masks.begin(), masks.end(), static_cast<EffectPass>(0));
@@ -36,7 +34,9 @@ void osl::PtypeOToEffectPass::init(){
 	  }
 	  mask=newMask;
 	}
+#if 0
 	std::cout << "mask of " << ptypeO << "=" << std::setbase(16) << mask << std::endl << std::setbase(10);
+#endif
 	masks[static_cast<int>(ptypeO)-PTYPEO_MIN]=
 	  static_cast<EffectPass>((((mask>>LONG_UL)&0xff)|((mask&0xff)<<8))<<(16*plIndex));
       }
