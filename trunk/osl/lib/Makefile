@@ -63,7 +63,8 @@ OBJS = 	generateAddEffectMoves.o generateAllMoves.o generateEscapeMoves.o \
 	moveVector.o moveLogProbVector.o killerMoveTable.o \
 	piecePairEval.o pairEvalHashEffectState.o \
 	simpleCheckHashTable.o arrayCheckHashTable.o compositEvalHashEffectState.o\
-	limitToCheckCount.o checkmateSearcher.o checkMateRecorder.o checkHashRecord.o \
+	limitToCheckCount.o checkmateSearcher.o checkMateRecorder.o \
+	checkHashRecord.o checkMoveGenerator.o \
 	captureEscapeMoveGen.o otherMoveGen.o tableAnalyzer.o  \
 	boardEffectState.o pieceVector.o proofDisProof.o otherProbTable.o \
 	$(PPAIR_OBJS)
