@@ -3,6 +3,7 @@
 #include "osl/search/analyzer/dotWriter.h"
 #include "osl/search/analyzer/recordSet.h"
 #include "osl/search/simpleHashRecord.h"
+#include "osl/record/csa.h"
 #include <boost/format.hpp>
 #include <sstream>
 #include <iostream>

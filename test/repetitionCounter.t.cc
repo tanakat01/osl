@@ -1,5 +1,5 @@
 #include "osl/repetitionCounter.h"
-#include "osl/record/csa.h"
+#include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
 #include "osl/move_classifier/check.h"
 #include "osl/move_classifier/moveAdaptor.h"

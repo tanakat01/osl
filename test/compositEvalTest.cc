@@ -4,7 +4,7 @@
 #include "osl/compositEval.h"
 #include "osl/compositEvalHashEffectState.h"
 #include "osl/record/csaString.h"
-#include "osl/record/csa.h"
+#include "osl/record/csaRecord.h"
 #include "osl/doUndoMoveLock.h"
 #include "doUndoMoveLockTest.h"
 

@@ -3,6 +3,7 @@
 #include "osl/search/mtdf.h"
 #include "osl/search/shouldPromoteCut.h"
 #include "osl/category/categoryListUtil.h"
+#include "osl/record/csa.h"
 #include <stdexcept>
 #include <iostream>
 

@@ -1,40 +1,35 @@
 #include "osl/record/csaString.h"
-#include "osl/record/csa.h"
+#include "osl/record/csaRecord.h"
 #include <cassert>
-
-#if __GNUC__ == 2
-#include <strstream>
-#else
 #include <sstream>
-#endif
 
-namespace osl
+osl::record::csa::
+CsaString::CsaString(const char *recordString) : rec(new Record())
 {
-namespace record
+  std::istringstream 
+    iss(recordString);
+  ICsaRecordStream irs(iss);
+  irs.load(&*rec);
+}
+
+osl::record::csa::
+CsaString::~CsaString() 
 {
-  CsaString::CsaString(const char *recordString) : rec(new Record) {
-#if __GNUC__==2
-    std::istrstream 
-#else
-    std::istringstream 
-#endif
-      iss(recordString);
-    ICsaRecordStream irs(iss);
-    irs.load(&*rec);
-  }
-  CsaString::~CsaString() {
-  }
+}
 
-  Record const& CsaString::getRecord() const{
-    return *rec;
-  }
-  SimpleState const& CsaString::getInitialState() const{
-    return rec->getInitialState();
-  }
+osl::Record const& osl::record::csa::
+CsaString::getRecord() const
+{
+  return *rec;
+}
+
+osl::SimpleState const& osl::record::csa::
+CsaString::getInitialState() const
+{
+  return rec->getInitialState();
+}
 
 
-} // namespace record
-} // namespace osl
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

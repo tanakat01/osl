@@ -2,6 +2,7 @@
 #define _NUM_SIMPLE_EFFECT_TCC
 
 #include "osl/numSimpleEffect.h"
+#include "osl/record/csa.h"
 #include <iostream>
 namespace osl
 {
@@ -260,22 +261,19 @@ namespace osl
       os << 'P' << y;  
       for(int x=9;x>0;x--){
 	Position pos=newPosition(x,y);
-	csaShow(os,state.getPieceAt(pos));
-	os<<state.getEffect(pos);
+	os << record::csa::show(state.getPieceAt(pos)) << state.getEffect(pos);
       }
       os << std::endl;
     }
     // 持ち駒の表示
     for(int num=0;num<PIECE_SIZE;num++){
       if (state.getOffBoardMask(BLACK).isSet(num)){
-	os << "P+00";
-	csaShow(os,numTable.getPtype(num));
-	os << std::endl;
+	os << "P+00" << record::csa::show(numTable.getPtype(num))
+	   << std::endl;
       }
       else if (state.getOffBoardMask(WHITE).isSet(num)){
-	os << "P-00";
-	csaShow(os,numTable.getPtype(num));
-	os << std::endl;
+	os << "P-00" << record::csa::show(numTable.getPtype(num))
+	   << std::endl;
       }
     }
     return os;

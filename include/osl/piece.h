@@ -197,7 +197,6 @@ namespace osl{
   }
 
   std::ostream& operator<<(std::ostream& os,const Piece piece);
-  std::ostream& csaShow(std::ostream& os,const Piece piece);
 
   const int PIECE_SIZE=40;
 

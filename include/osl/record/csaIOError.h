@@ -10,14 +10,17 @@ namespace osl
 {
   namespace record
   {
-    struct CsaIOError : public std::runtime_error
+    namespace csa
     {
-      CsaIOError(const std::string& w) : std::runtime_error(w)
+      struct CsaIOError : public std::runtime_error
       {
-      }
-    };
+	CsaIOError(const std::string& w) : std::runtime_error(w)
+	{
+	}
+      };
+    } // namespace csa
   } // namespace record
-  using record::CsaIOError;
+  using record::csa::CsaIOError;
 } // namespace osl
 
 #endif /* _CSAIOERROR_H */

@@ -1,6 +1,7 @@
 #ifndef _OPENING_BOOK_H
 #define _OPENING_BOOK_H
-#include "osl/record/csa.h"
+#include "osl/move.h"
+#include "osl/stl/vector.h"
 #include <fstream>
 
 namespace osl

@@ -13,7 +13,7 @@
 #include "osl/checkmate/pieceCost.h"
 #include "osl/checkmate/nullCost.h"
 #include "osl/record/csaString.h"
-#include "osl/record/csa.h"
+#include "osl/record/csaRecord.h"
 #include "osl/hashEffectState.h"
 #include "osl/perfmon.h"
 
@@ -27,7 +27,7 @@
 using namespace osl;
 using namespace osl::checkmate;
 using osl::checkmate::analyzer::ProofTreeDepth;
-using record::ICsaRecordStream;
+using record::csa::ICsaRecordStream;
 void usage(const char *prog)
 {
   using namespace std;
@@ -198,7 +198,7 @@ void searchFile(const char *filename)
 void readCsaState(std::istream& is, SimpleState& state)
 {
   record::Record rec;
-  record::ICsaRecordStream irs(is);
+  ICsaRecordStream irs(is);
   irs.load(&rec);
   state = rec.getInitialState();
 }

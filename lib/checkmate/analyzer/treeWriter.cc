@@ -6,6 +6,7 @@
 #include "osl/checkmate/checkMove.h"
 #include "osl/checkmate/sameBoardList.h"
 #include "osl/moveVector.h"
+#include "osl/record/csa.h"
 
 // TreeWriter
 

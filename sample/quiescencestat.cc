@@ -7,8 +7,7 @@
 #include "osl/search/analyzer/dotAnalyzerAll.h"
 #include "osl/hashEffectState.h"
 #include "osl/record/csaString.h"
-#include "osl/record/record.h"
-#include "osl/record/csa.h"
+#include "osl/record/csaRecord.h"
 #include "osl/perfmon.h"
 
 #include <iostream>

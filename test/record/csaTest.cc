@@ -1,23 +1,50 @@
-#include "csaTest.h"
+#include "osl/record/csaRecord.h"
+#include "osl/record/csa.h"
+#include "osl/stl/vector.h"
 #include "osl/record/csaString.h"
 #include "osl/simpleState.h"
 #include "osl/doUndoMoveLock.h"
+
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+
 #include <fstream>
+
+class CsaTest : public CppUnit::TestFixture 
+{
+  CPPUNIT_TEST_SUITE( CsaTest );
+  CPPUNIT_TEST( testShow );
+  CPPUNIT_TEST( testSpeed );
+  CPPUNIT_TEST( testSpeedGame );
+  CPPUNIT_TEST_SUITE_END();
+ private:
+  osl::Record rec;
+  osl::SimpleState state;
+  osl::vector<osl::Move> moves;
+
+ public:
+  void setUp();
+  void testShow();
+  void testLoad();
+  void testSpeed();
+  void testSpeedGame();
+};
+
+CPPUNIT_TEST_SUITE_REGISTRATION(CsaTest);
+
 using namespace osl;
 using namespace osl::record;
 
-CPPUNIT_TEST_SUITE_REGISTRATION(csaTest);
-
-void csaTest::setUp(){
+void CsaTest::setUp(){
   rec=CsaFile("../test/kcc2.csa").getRecord();
   state=rec.getInitialState();
   moves=rec.getMoves();
 }
 
-void csaTest::testShow(){
+void CsaTest::testShow(){
 }
 
-void csaTest::testLoad(){
+void CsaTest::testLoad(){
   //  std::cout << rec << std::endl;
   // st/d::cout << irs.getState() << std::endl;
 }
@@ -32,7 +59,7 @@ struct posToInt {
 inline void myStateTest(SimpleState& state){
   // std::cout << state << std::endl;
   {
-    const Position pos0=csaStrToPos("55"),pos1=csaStrToPos("54");
+    const Position pos0=csa::strToPos("55"),pos1=csa::strToPos("54");
     const Move move=newMove(pos0,pos1,
 			    PAWN,PTYPE_EMPTY,false,BLACK);
     const SimpleState stateCopy(state);
@@ -47,7 +74,7 @@ inline void myStateTest(SimpleState& state){
     }
   }
   {
-    const Position pos1=csaStrToPos("99");
+    const Position pos1=csa::strToPos("99");
     const Move move=newDrop(pos1,PAWN,BLACK);
     const SimpleState stateCopy(state);
     {
@@ -61,7 +88,7 @@ inline void myStateTest(SimpleState& state){
     }
   }
   {
-    const Position pos0=csaStrToPos("53"),pos1=csaStrToPos("42");
+    const Position pos0=csa::strToPos("53"),pos1=csa::strToPos("42");
     const Move move=newMove(pos0,pos1,
 			    PBISHOP,SILVER,false,BLACK);
     const SimpleState stateCopy(state);
@@ -77,7 +104,7 @@ inline void myStateTest(SimpleState& state){
   }
 }
 
-void csaTest::testSpeed(){
+void CsaTest::testSpeed(){
   Record rec=CsaString(
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
@@ -96,7 +123,7 @@ void csaTest::testSpeed(){
   //  std::cout << state0;
   // std::cout << "BitXmask" << std::endl;
   {
-    const Position pos0=csaStrToPos("55"),pos1=csaStrToPos("54");
+    const Position pos0=csa::strToPos("55"),pos1=csa::strToPos("54");
     const Move move=newMove(pos0,pos1,
 			    PAWN,PTYPE_EMPTY,false,BLACK);
     const SimpleState stateCopy(state0);
@@ -111,7 +138,7 @@ void csaTest::testSpeed(){
     }
   }
   {
-    const Position pos1=csaStrToPos("99");
+    const Position pos1=csa::strToPos("99");
     const Move move=newDrop(pos1,PAWN,BLACK);
     const SimpleState stateCopy(state0);
     {
@@ -125,7 +152,7 @@ void csaTest::testSpeed(){
     }
   }
   {
-    const Position pos0=csaStrToPos("53"),pos1=csaStrToPos("42");
+    const Position pos0=csa::strToPos("53"),pos1=csa::strToPos("42");
     const Move move=newMove(pos0,pos1,
 			     PBISHOP,SILVER,false,BLACK);
     const SimpleState stateCopy(state0);
@@ -141,7 +168,7 @@ void csaTest::testSpeed(){
   }
 }
 
-void csaTest::testSpeedGame(){
+void CsaTest::testSpeedGame(){
 }
 // ;;; Local Variables:
 // ;;; mode:c++

@@ -1,7 +1,7 @@
 #include "osl/category/fWMoveGen.h"
 #include "osl/category/categoryListUtil.h"
 #include "osl/moveLogProbSet.h"
-#include "osl/record/record.h"
+#include "osl/record/csaRecord.h"
 #include "osl/record/csa.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

@@ -28,7 +28,7 @@ namespace osl{
     }
     void init();
     EffectPass getEffectPass(PtypeO ptypeo) const{
-      isValidPtypeO(ptypeo);
+      assert(isValidPtypeO(ptypeo));
       return masks[ptypeo-PTYPEO_MIN];
     }
   };

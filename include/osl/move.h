@@ -14,7 +14,8 @@
 #  define move_assert(x) 
 #endif
 
-namespace osl{
+namespace osl
+{
 /**
  * 圧縮していない moveの表現 
  * Pieceとpromotepをそろえる 
@@ -144,26 +145,13 @@ namespace osl{
     move = static_cast<Move>(result);
   }
 
-  inline bool isValid(Move m)
-  {
-    const Position from = getFrom(m);
-    if (! (isOffBoard(from) || isOnBoard(from)))
-      return false;
-    const Position to = getFrom(m);
-    if (! (isOffBoard(to) || isOnBoard(to)))
-      return false;
-    return isValid(getPtype(m))
-      && isValid(getCapturePtype(m))
-      && getCapturePtype(m)!=KING
-      && isValid(getPlayer(m));
-  }
+  bool isValid(Move m);
 
   inline bool operator<(Move lhs,Move rhs){
     return static_cast<int>(lhs) < static_cast<int>(rhs);
   }
 
-  std::ostream& operator<<(std::ostream& os,const Move move);
-  std::ostream& csaShow(std::ostream& os,const Move move);
+  std::ostream& operator<<(std::ostream& os, Move move);
 }
 #endif /* _MOVE_H */
 // ;;; Local Variables:

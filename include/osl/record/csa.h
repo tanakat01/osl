@@ -1,45 +1,44 @@
 #ifndef _CSA_H
 #define _CSA_H
 
-#include "osl/record/record.h"
+#include "osl/piece.h"
+#include "osl/move.h"
 #include <string>
 #include <iosfwd>
 namespace osl
 {
+  class SimpleState;
   namespace record
   {
-    struct CsaIOError;
+    /**
+     * CSA形式.
+     * CSA形式の定義 http://www.computer-shogi.org/wcsc12/record.html
+     */
+    namespace csa
+    {
+      struct CsaIOError;
 
-    /** CSA形式の定義 http://www.computer-shogi.org/wcsc12/record.html */
-    class ICsaRecordStream : public IRecordStream{
-    private:
-      std::istream& is;
-      SimpleState state;
-      RecordVisitor rv;
-    public:
-      ICsaRecordStream(std::istream& is);
-      virtual ~ICsaRecordStream();
+      Move strToMove(const std::string& s,const SimpleState& st);
+      Player charToPlayer(char c);
+      Position strToPos(const std::string& s);
+      Ptype strToPtype(const std::string& s);
 
-      /** @throw CsaIOError */
-      virtual void load(Record*);
-      SimpleState getState() const { return state;}
-    };
+      std::string show(Move);
+      std::string show(Position);
+      std::string show(Ptype);
+      std::string show(Piece);
+      std::string show(Player);
 
-    class CsaFile{
-    private:
-      Record rec;
-    public:
-      CsaFile(std::string fileName);
-      Record const& getRecord() const;
-      SimpleState const& getInitialState() const;
-    };
-
-    Move csaStrToMove(const std::string& s,const SimpleState& st);
-    Player csaCharToPlayer(char c);
-    Position csaStrToPos(const std::string& s);
-    Ptype csaStrToPtype(const std::string& s);
+    } // namespace csa
   } // namespace record
-  using record::CsaFile;
+
+  // obsolete functions,
+  // only for backward compatibility
+  std::ostream& csaShow(std::ostream& os, Move move);
+  std::ostream& csaShow(std::ostream&, Position);
+  std::ostream& csaShow(std::ostream& os, Piece piece);
+  std::ostream& csaShow(std::ostream& os, Ptype ptype);
+
 } // namespace osl
 #endif /* _CSA_H */
 // ;;; Local Variables:

@@ -1,6 +1,7 @@
 /* moveSorter.cc
  */
 #include "osl/moveSorter.h"
+#include "osl/record/csa.h"
 #include <iostream>
 namespace osl
 {
@@ -55,8 +56,8 @@ namespace osl
     for (typename base_t::const_iterator p=begin(); i<showElements; ++p, ++i)
     {
       assert(p != end());
-      std::cerr << i << "\t" << p->first << "\t";
-      csaShow(std::cerr, p->second.getMove());
+      std::cerr << i << "\t" << p->first << "\t"
+		<< record::csa::show(p->second.getMove());
       std::cerr << " " << p->second.getLogProb() << "\n";
     }
   }

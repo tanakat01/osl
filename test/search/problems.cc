@@ -1,6 +1,7 @@
 /* problems.cc
  */
 #include "problems.h"
+#include "osl/record/csa.h"
 #include <sstream>
 #include <iostream>
 

@@ -2,8 +2,7 @@
  * 
  */
 
-#include "osl/record/record.h"
-#include "osl/record/csa.h"
+#include "osl/record/csaRecord.h"
 #include "osl/record/kisen.h"
 #include "osl/numEffectState.h"
 #include "osl/effectUtil.h"

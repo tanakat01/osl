@@ -53,7 +53,7 @@ void ProofTreeDepthTest::testZero()
   const CheckHashTable& table = checker.getTable(BLACK);
   const CheckHashRecord *record = table.find(state.getHash());
   ProofTreeDepth depth_analyzer;
-  CPPUNIT_ASSERT_EQUAL(0u, depth_analyzer.depth(record, false));
+  CPPUNIT_ASSERT_EQUAL(0, depth_analyzer.depth(record, false));
 }
 
 void ProofTreeDepthTest::testOne()
@@ -81,7 +81,7 @@ void ProofTreeDepthTest::testOne()
   const CheckHashTable& table = checker.getTable(BLACK);
   const CheckHashRecord *record = table.find(state.getHash());
   ProofTreeDepth depth_analyzer;
-  CPPUNIT_ASSERT_EQUAL(1u, depth_analyzer.depth(record, true));
+  CPPUNIT_ASSERT_EQUAL(1, depth_analyzer.depth(record, true));
 }
 
 void ProofTreeDepthTest::testThree()
@@ -109,7 +109,7 @@ void ProofTreeDepthTest::testThree()
   const CheckHashTable& table = checker.getTable(BLACK);
   const CheckHashRecord *record = table.find(state.getHash());
   ProofTreeDepth depth_analyzer;
-  CPPUNIT_ASSERT_EQUAL(3u, depth_analyzer.depth(record, true));
+  CPPUNIT_ASSERT_EQUAL(3, depth_analyzer.depth(record, true));
 }
 
 // ;;; Local Variables:

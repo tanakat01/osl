@@ -13,7 +13,7 @@
 #include "osl/checkmate/oracleDisprover.tcc"
 #include "osl/checkmate/analyzer/checkTableAnalyzer.h"
 
-#include "osl/record/csa.h"
+#include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
 
 #include <cppunit/TestCase.h>
