@@ -40,7 +40,7 @@ void fixedProbabilityMovesTest::testGenMove(){
 
   MoveLogProbVector moves;
   FixedProbabilityMoves action(&moves, 500);
-  GenerateAllMoves<BitSimpleState,StoreMoveAction>::generateMoves(BLACK,state,store);
+  GenerateAllMoves<SimpleBoard,StoreMoveAction>::generateMoves(BLACK,state,store);
 
   for (MoveVector::const_iterator p=rawMoves.begin(); p!=rawMoves.end(); ++p)
     action.addMove(*p);
@@ -55,7 +55,7 @@ void fixedProbabilityMovesTest::testOneMove(){
 
   MoveLogProbVector moves;
   FixedProbabilityMoves action(&moves, 500);
-  GenerateAllMoves<BitSimpleState,StoreMoveAction>::generateMoves(BLACK,state,store);
+  GenerateAllMoves<SimpleBoard,StoreMoveAction>::generateMoves(BLACK,state,store);
 
   for (MoveVector::const_iterator p=rawMoves.begin(); p!=rawMoves.end(); ++p)
     action.addMove(*p);

@@ -10,7 +10,7 @@ namespace osl
 {
   /**
    * EffectState を活用するためのメソッド
-   * NumSimpleEffect や NullBoardEffect などの公開インターフェースで
+   * NumSimpleEffect などの公開インターフェースで
    * 使って書けるコード
    */
   struct EffectUtil
