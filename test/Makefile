@@ -25,23 +25,23 @@ L_FLAGS +=  -L/opt/intel/compiler70/ia32/lib
 INCLUDES += -I /usr/local/include
 else
 ifdef DEBUG
-PROF = -pipe -Wall -Wno-non-template-friend -O -g -DDEBUG 
+PROF = -pipe -Wall -O -g -DDEBUG 
 else
-PROF = -pipe -Wall -Wno-non-template-friend -O6 -march=athlon -fomit-frame-pointer -finline-limit=1200 -DNDEBUG
-# PROF = -Wall -Wno-non-template-friend -O6 -march=athlon -fomit-frame-pointer -freg-struct-return -finline-limit=600 -DNDEBUG
-# PROF = -Wall -Wno-non-template-friend -O3 -finline-limit=9600 -DNDEBUG
+PROF = -pipe -Wall  -O6 -march=athlon -fomit-frame-pointer -finline-limit=1200 -DNDEBUG
+# PROF = -Wall  -O6 -march=athlon -fomit-frame-pointer -freg-struct-return -finline-limit=600 -DNDEBUG
+# PROF = -Wall  -O3 -finline-limit=9600 -DNDEBUG
 endif
 L_FLAGS +=  -L/usr/local/lib
 endif
 
 ifdef PROFILE
-PROF = -Wall -Wno-non-template-friend -O6 -march=athlon -finline-limit=1200 -DNDEBUG -pg
+PROF = -Wall  -O6 -march=athlon -finline-limit=1200 -DNDEBUG -pg
 endif
 CXXFLAGS =  $(PROF) $(INCLUDES)
 
 all : testAll
 
-OBJS = testAll.o boardTest.o ptypeTest.o playerTest.o pieceTest.o stateTest.o recordTest.o csaTest.o directionTest.o doAllMovesTest.o doAddEffectMovesTest.o effectTest.o rpMoveGenTest.o hashTest.o evalTest.o mtdfTest.o doEscapeMovesTest.o
+OBJS = testAll.o doAllMovesTest.o boardTest.o ptypeTest.o playerTest.o pieceTest.o doAddEffectMovesTest.o stateTest.o recordTest.o csaTest.o directionTest.o effectTest.o rpMoveGenTest.o hashTest.o evalTest.o mtdfTest.o doEscapeMovesTest.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
@@ -56,9 +56,11 @@ GXX=g++
 		| sed 's/\($$*\)\.o[ :]*/\1.o $(subst /,\/,$@) : /g' > $@; \
 		  [ -s $@ ] || rm -f $@
 
-%: %.o
+%Test: %Test.o
 	$(CXX) $(CXXFLAGS) -D_TESTHEADER_=\"$@.h\" -D_TESTCLASS_=$@ -o $@ testOne.cc $< $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
-
+# make binary forcibly adding -O0 flags so that gdb can well trace the program
+%Test.gdb: %Test.cc
+	$(CXX) $(CXXFLAGS) -D_TESTHEADER_=\"$(@:.gdb=.h)\" -D_TESTCLASS_=$(@:.gdb=) -o $@ -O0 testOne.cc $< $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
 
 -include $(patsubst %.cc,.deps/%.d,$(SRCS))
 
