@@ -33,6 +33,11 @@ const size_t MoveMax=600;
 inline Move newMove(Position from, Position to, Ptype ptype,
 			   Ptype capturePtype, bool isPromoteMove,
 			   Player player){
+  assert(isValid(from));
+  assert(isValid(to));
+  assert(isValid(ptype));
+  assert(isValid(capturePtype));
+  assert(isValid(player));
   return static_cast<Move>(static_cast<unsigned int>(from)|
 			   (static_cast<unsigned int>(to)<<8)|
 			   (static_cast<unsigned int>(isPromoteMove)<<19)|
@@ -42,15 +47,22 @@ inline Move newMove(Position from, Position to, Ptype ptype,
 }
 
 inline Move newPut(Position to,Ptype ptype,Player player){
+  assert(isValid(to));
+  assert(isValid(ptype));
+  assert(isValid(player));
   return newMove(OFFBOARD,to,ptype,PTYPE_EMPTY,false,player);
 }
 
 inline Position getFrom(Move move){
-  return static_cast<Position>(static_cast<int>(move)&0xff);
+  const Position result = static_cast<Position>(static_cast<int>(move)&0xff);
+  assert(isValid(result));
+  return result;
 }
 
 inline Position getTo(Move move){
-  return static_cast<Position>((static_cast<int>(move)>>8)&0xff);
+  const Position result = static_cast<Position>((static_cast<int>(move)>>8)&0xff);
+  assert(isValid(result));
+  return result;
 }
 
  inline int getPromoteMask(Move move){
@@ -64,23 +76,33 @@ inline bool isPromote(Move move){
   return (static_cast<int>(move)&(1<<19))!=0;
 }
 inline Ptype getPtype(Move move){
-  return static_cast<Ptype>((static_cast<int>(move)>>24)&0xf);
+  const Ptype result = static_cast<Ptype>((static_cast<int>(move)>>24)&0xf);
+  assert(isValid(result));
+  return result;
 }
 
 inline PtypeO getPtypeO(Move move){
-  return static_cast<PtypeO>(static_cast<int>(move)>>24);
+  const PtypeO result = static_cast<PtypeO>(static_cast<int>(move)>>24);
+  assert(isValid(result));
+  return result;
 }
 
 inline PtypeO getOldPtypeO(Move move){
-  return static_cast<PtypeO>((static_cast<int>(move)>>24)+((static_cast<int>(move)>>(19-3))&8));
+  const PtypeO result = static_cast<PtypeO>((static_cast<int>(move)>>24)+((static_cast<int>(move)>>(19-3))&8));
+  assert(isValid(result));
+  return result;
 }
 
 inline Ptype getCapturePtype(Move move){
-  return static_cast<Ptype>((static_cast<int>(move)>>20)&0xf);
+  const Ptype result = static_cast<Ptype>((static_cast<int>(move)>>20)&0xf);
+  assert(isValid(result));
+  return result;
 }
 
 inline Player getPlayer(Move move){
-  return static_cast<Player>(static_cast<int>(move)>>28);
+  const Player result = static_cast<Player>(static_cast<int>(move)>>28);
+  assert(isValid(result));
+  return result;
 }
 
   inline Move noPromote(Move move){
