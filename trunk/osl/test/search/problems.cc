@@ -28,7 +28,7 @@ const osl::Problem osl::problems1[] =
     "P4 *  *  *  *  *  *  *  *  * \n"
     "P5 *  *  *  *  *  *  *  *  * \n"
     "P6 *  *  *  *  *  *  *  *  * \n"
-    "P7 * -GI *  *  *  *  *  *  * \n"
+    "P7 * -GI * +GI *  *  *  *  * \n"
     "P8 * -FU *  *  *  *  *  *  * \n"
     "P9+OU *  *  *  *  *  *  *  * \n"
     "P-00FU\n"

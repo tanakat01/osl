@@ -15,10 +15,7 @@ KillerMoveTable::~KillerMoveTable()
 void osl::search::
 KillerMoveTable::clear()
 {
-  for (int i=0; i<KillerMoveMax; ++i)
-  {
-    killerMoves[i] = MoveLogProb();
-  }
+  killer_moves.fill(Move::INVALID());
 }
 
 /* ------------------------------------------------------------------------- */

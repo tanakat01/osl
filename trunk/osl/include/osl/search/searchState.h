@@ -4,6 +4,7 @@
 #define SEARCHSTATE_H
 
 #include "osl/search/killerMoveTable.h"
+#include "osl/search/bigramKillerMove.h"
 #include "osl/search/recordStack.h"
 #include "osl/search/firstMoveThreatmate.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
@@ -32,18 +33,22 @@ namespace osl
       // カプセル化の途中
       PathEncoding current_path;
       MoveStack move_history;
-    protected:
       KillerMoveTable killer_moves;
+      BigramKillerMove bigram_killers;
+      int root_depth;
+    protected:
       RepetitionCounter repetition_counter;
       RecordStack record_stack;
       /**
-       * 0以外の値が書き込まれていたら探索中止
+       * 値によっては探索中止
        */
       volatile int stop_flag;
     public:
       SearchStateCore(const NumEffectState& s, checkmate_t& checker);
       virtual ~SearchStateCore();
+      int curDepth() const { return history().size() - root_depth; }
 
+      // timer 関係
       const AlarmSwitch alarmSwitch() { return AlarmSwitch(&stop_flag); }
       void setTimeOut(int seconds);
       void resetTimeOut();
@@ -64,6 +69,39 @@ namespace osl
       virtual void setState(const NumEffectState& s, SimpleHashRecord **parent_record=0);
       void setHistory(const MoveStack& h);
 
+      // killer move
+      void setKillerMove(Move best_move)
+      {
+	if (best_move.isPass())
+	  return;
+	killer_moves.setMove(curDepth(), best_move);
+	const Move last_move = lastMove();
+	if (! last_move.isInvalid())
+	{
+	  bigram_killers.setMove(last_move, best_move);
+	}
+      }
+      void getBigramKillerMoves(MoveVector& moves) const
+      {
+	const Move last_move = lastMove();
+	if (! last_move.isInvalid())
+	{
+	  const Move bigram_move = bigram_killers[last_move];
+	  if ((! bigram_move.isInvalid())
+	      && current_state.isAlmostValidMove<false>(bigram_move))
+	    moves.push_back(bigram_move);
+	}
+      }
+      void getKillerMoves(MoveVector& moves) const
+      {
+	getBigramKillerMoves(moves);	
+	const Move killer_move = killer_moves[curDepth()];
+	if ((! killer_move.isInvalid())
+	    && current_state.isAlmostValidMove<false>(killer_move))
+	  moves.push_back(killer_move);
+      }
+      
+      // doUndo
       void pushPass()
       {
 	const Move pass = Move::PASS(current_state.getTurn());
@@ -220,7 +258,6 @@ namespace osl
       /** 再探索や，指手生成でより確率の高い手があったときに無視する範囲 */
       static const int ReSearchLimitMargin = 80;
     protected:
-      int root_depth;
       int root_limit;
       int cur_limit;
     public:
@@ -229,7 +266,6 @@ namespace osl
 
       void setState(const NumEffectState& s, SimpleHashRecord **parent_record=0);
       
-      int curDepth() const { return history().size() - root_depth; }
       int curLimit() const { return cur_limit; }
 
       bool abort(Move) const;
@@ -253,7 +289,6 @@ namespace osl
        */
       void setRoot(int limit)
       {
-	root_depth = history().size();
 	root_limit = limit;
 	cur_limit = limit;
       }

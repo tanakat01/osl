@@ -215,7 +215,10 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
 	  }
 	}
 	if (EvalTraits<P>::notLessThan(result, beta))
+	{
+	  state.setKillerMove(move);
 	  return true;
+	}
       }
     }
   }
@@ -477,8 +480,18 @@ searchMain(QuiescenceRecord *record,
   assert(EvalTraits<P>::notLessThan(beta, alpha));
 
   Piece last_capture_piece = Piece::EMPTY();
-  if (has_record)
+  if (! has_record)
   {
+    state.getBigramKillerMoves(moves);
+    if (examineMoves<P,has_record,false,UNKNOWN>
+	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+      return cur_val;
+    moves.clear();
+  }
+  else		
+  {
+    // has_record
+    // best move
     if (record->bestMove().isNormal())
     {
       assert(state.state().template isAlmostValidMove<false>(record->bestMove()));
@@ -490,6 +503,31 @@ searchMain(QuiescenceRecord *record,
       moves.clear();
       last_capture_piece = state.state().getPieceOnBoard(record->bestMove().to());
     }
+    // killer moves
+    MoveVector killer_moves;
+    state.getBigramKillerMoves(killer_moves);
+    for (MoveVector::const_iterator p=killer_moves.begin(); 
+	 p!=killer_moves.end(); ++p)
+    {
+      if (*p != record->bestMove())
+	moves.push_back(*p);
+    }
+    if (examineMoves<P,has_record,false,UNKNOWN>
+	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+    {
+      // record if not recorded yet
+      killer_moves.clear();
+      for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+      {
+	if (std::find(record->moves().begin(), record->moves().end(), *p)
+	    == record->moves().end())
+	  killer_moves.push_back(*p);
+      }
+      record->addKillerMoves(killer_moves);
+      return cur_val;
+    }
+    moves.clear();
+    // already generated moves
     if (examineMoves<P,has_record,false,UNKNOWN>
 	(record, cur_val, 
 	 &*(record->moves().begin()),&*(record->moves().end()), alpha, beta, ev))

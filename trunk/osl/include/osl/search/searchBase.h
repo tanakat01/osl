@@ -9,9 +9,9 @@
 #include "osl/search/realizationProbability.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/searchWindow.h"
-#include "osl/search/validMove.h"
 #include "osl/hash/hashCollision.h"
 #include "osl/hash/hashKey.h"
+#include "osl/state/numEffectState.h"
 #include <cassert>
 namespace osl
 {
@@ -53,18 +53,19 @@ namespace osl
        * ことに注意
        */
       bool validTableMove(const NumEffectState& state,
-			  const MoveLogProb& moveInTable, int limit) const
+			  const MoveLogProb& move, int limit) const
       {
-	if ((limit < moveInTable.getLogProb())
-	    || (! moveInTable.validMove()))
+	if ((limit < move.getLogProb()) || (! move.validMove()))
 	  return false;
-	if (moveInTable.getMove().isPass())
+	if (move.getMove().isPass())
 	  return false;		// TODO: この条件分岐は取れそうな気がする
-	const bool valid = ValidMove::isValid(state, moveInTable.getMove());
+	const bool valid
+	  = ((move.getMove().player() != state.getTurn())
+	     || state.isAlmostValidMove<false>(move.getMove()));
 	if (! valid)
 	{
 	  // 本来ここに来てはいけない
-	  recorder.recordInvalidMoveInTable(moveInTable, limit);
+	  recorder.recordInvalidMoveInTable(move, limit);
 	  throw hash::HashCollision();
 	}
 	return valid;

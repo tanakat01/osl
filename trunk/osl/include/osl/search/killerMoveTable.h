@@ -3,7 +3,7 @@
 #ifndef _KILLERMOVETABLE_H
 #define _KILLERMOVETABLE_H
 
-#include "osl/moveLogProb.h"
+#include "osl/move.h"
 #include "osl/misc/carray.h"
 #include <cstddef>
 #include <cassert>
@@ -23,22 +23,21 @@ namespace osl
     class KillerMoveTable
     {
     public:
-      static const int KillerMoveMax = 30;
+      static const int KillerMoveMax = 64;
     private:
-      CArray<MoveLogProb,KillerMoveMax> killerMoves;
+      CArray<Move,KillerMoveMax> killer_moves;
     public:
       KillerMoveTable();
       ~KillerMoveTable();
       void clear();
-      void setMove(size_t i, const MoveLogProb& move, int prob)
+      void setMove(size_t depth, const Move& move)
       {
-	assert(move.getMove().isValid());
-	killerMoves[i] = move;
-	killerMoves[i].setLogProbAtLeast(prob);
+	assert(move.isValid());
+	killer_moves[depth] = move;
       }
-      const MoveLogProb& operator[](size_t i) const
+      const Move operator[](size_t depth) const
       {
-	return killerMoves[i];
+	return killer_moves[depth];
       }
     };
   } // namespace search

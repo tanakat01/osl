@@ -82,7 +82,7 @@ namespace osl
        */
       const Move computeBestMoveIteratively(int limit,
 					    const int step=100, 
-					    const int initialLimit=600,
+					    const int initialLimit=400,
 					    int nodeLimit=1600000,
 					    const misc::RealTime& timer
 					    =misc::RealTime(60));

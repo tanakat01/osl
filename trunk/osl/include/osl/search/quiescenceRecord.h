@@ -161,14 +161,24 @@ namespace osl
 	this->best_move = best_move;
 	setHistoryValue(value);
       }
+    private:
+      void addMoves(const MoveVector& new_moves)
+      {
+	move_cache.reserve(move_cache.size()+new_moves.size());
+	move_cache.insert(move_cache.end(), 
+			  new_moves.begin(), new_moves.end());
+      }
+    public:
+      void addKillerMoves(const MoveVector& new_moves)
+      {
+	addMoves(new_moves);
+      }
       template <class MOVE_TYPE>
       void addMoves(MOVE_TYPE type, const MoveVector& new_moves)
       {
 	assert(! flags.isGenerated(type));
 	flags.recordGeneration(type);
-	move_cache.reserve(move_cache.size()+new_moves.size());
-	move_cache.insert(move_cache.end(), 
-			  new_moves.begin(), new_moves.end());
+	addMoves(new_moves);
       }
 
       StaticValueType staticValueType() const { 
