@@ -170,22 +170,6 @@ namespace osl
       }
       int value() const	{ return roundUp(val); }
       int rawValue() const { return val; }
-#if 0
-      /**
-       * TODO: SOMA 相当のコードを書くと重いだろうか?
-       */
-      template<class State,Player P>
-      int computeValWithMove(const State& state,Move move) const
-      {
-	return computeValWithMove(P, state, move);
-      }
-      int computeValWithMove(Player P, const SimpleState& state,Move move) const;
-      template<class State,Player P>
-      int computeValWithTakeBack(const State&, Position) const
-      {
-	return value();
-      }
-#endif
       /**
        * 駒が indexOld から indexNew に動いたときの値の差分
        * @param state 動く前の局面

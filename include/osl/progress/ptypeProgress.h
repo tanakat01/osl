@@ -73,6 +73,7 @@ namespace osl
     };
     std::ostream& operator<<(std::ostream& os, PtypeProgress prog);
   } // namespace progress
+  using progress::PtypeProgress;
 } // namespace osl
 
 
