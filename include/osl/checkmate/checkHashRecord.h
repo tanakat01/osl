@@ -129,33 +129,6 @@ namespace osl
 #  endif
 #endif
       }
-      /** origin --> ... --> this --> origin というloop に印をつける */
-      void markLoop(CheckHashRecord *origin)
-      {
-	/** loop を探す長さのlimit 無限ループのとりあえずの対策
-	 * 本当に必要かどうかは後で追求 */
-	const int maxTraverse = 100;
-	if (origin->isLoopOrigin && useMaxInsteadOfSum)
-	  return;
-	useMaxInsteadOfSum = true;
-	origin->useMaxInsteadOfSum = true;
-	origin->isLoopOrigin = true;
-	assert(this != origin);
-	assert(parent);
-	CheckHashRecord *cur = this->parent;
-	int traverse=0;
-	while (cur != origin)
-	{
-	  assert(! cur->finalByDominance);
-	  if (! cur)		// kisenCheckMate の2題目でおこる後回し
-	    return;
-	  assert(cur);
-	  cur->useMaxInsteadOfSum = true;
-	  cur = cur->parent;
-	  if (++traverse > maxTraverse)
-	    return;
-	}
-      }
     public:
       /** 親が等しいことを確認 */
       void confirmParent(CheckHashRecord *parent, int distance, bool isAttackNode)
