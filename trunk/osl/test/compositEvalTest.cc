@@ -33,20 +33,21 @@ using namespace osl;
 
 void compositEvalTest::testLoad()
 {
-  const char *filename = "../nodist/data/sibling.pair";
+  const char *filename = "../data/sibling.pair";
   CPPUNIT_ASSERT(piecePairEvalTable.loadFromBinaryFile(filename));
 }
 
 void compositEvalTest::testConsistent()
 {
   extern bool isShortTest;
-  std::ifstream ifs("./kifdat/FILES");
+  std::ifstream ifs("../data/kifdat/FILES");
+  CPPUNIT_ASSERT(ifs);
   std::string fileName;
   for (int i=0;i<(isShortTest ? 100 : 10) && (ifs >> fileName) ; i++)
   {
     if (fileName == "") 
       break;
-    fileName = "./kifdat/" + fileName;
+    fileName = "../data/kifdat/" + fileName;
 
     Record rec=CsaFile(fileName).getRecord();
     CompositEvalHashEffectState eState(rec.getInitialState());
@@ -71,7 +72,8 @@ void compositEvalTest::testConsistent()
 
 void compositEvalTest::testDoUndoMove(){
   extern bool isShortTest;
-  std::ifstream ifs("./kifdat/FILES");
+  std::ifstream ifs("../data/kifdat/FILES");
+  CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
   if (isShortTest)
@@ -83,7 +85,7 @@ void compositEvalTest::testDoUndoMove(){
     if (! isShortTest)
       std::cerr << fileName << " ";
 
-    CsaFile file("./kifdat/"+fileName);
+    CsaFile file("../data/kifdat/"+fileName);
     Record rec=file.getRecord();
     CompositEvalHashEffectState eState(rec.getInitialState());
 

@@ -132,7 +132,8 @@ static void testFile(const std::string& fileName){
 
 void generateCaptureMovesTest::testFile(){
   extern bool isShortTest;
-  std::ifstream ifs("./kifdat/FILES");
+  std::ifstream ifs("../data/kifdat/FILES");
+  CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
   if (isShortTest) 
@@ -143,6 +144,6 @@ void generateCaptureMovesTest::testFile(){
       break;
     if (! isShortTest)
       std::cerr << fileName << " ";
-    ::testFile<test_state_t>("./kifdat/" + fileName);
+    ::testFile<test_state_t>("../data/kifdat/" + fileName);
   }
 }

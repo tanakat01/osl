@@ -39,7 +39,7 @@ struct Loader
 {
   Loader()
   {
-    const char *filename = "../nodist/data/sibling.pair";
+    const char *filename = "../data/sibling.pair";
     CPPUNIT_ASSERT(piecePairEvalTable.loadFromBinaryFile(filename));
   }
 } loader;

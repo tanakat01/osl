@@ -14,7 +14,7 @@ template <bool findAfter, bool findAgain>
 void test(size_t n)
 {
   // stack に置くには大きすぎる
-  boost::scoped_ptr<CheckHashTable> table(new CheckHashTable());
+  boost::scoped_ptr<CheckHashTable> table(new CheckHashTable(BLACK));
   clock_start();
   for (size_t i=0; i<n; ++i)
   {

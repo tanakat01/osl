@@ -305,7 +305,8 @@ static void testFile(const std::string& fileName)
 
 void effectTest::testCsaFiles(){
   extern bool isShortTest;
-  std::ifstream ifs("./kifdat/FILES");
+  std::ifstream ifs("../data/kifdat/FILES");
+  CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
   if (isShortTest)
@@ -316,7 +317,7 @@ void effectTest::testCsaFiles(){
 	break;
     if (! isShortTest)
       std::cerr << fileName << " ";
-    testFile("./kifdat/" + fileName);
+    testFile("../data/kifdat/" + fileName);
   }
 }
 

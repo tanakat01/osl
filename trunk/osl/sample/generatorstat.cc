@@ -14,6 +14,7 @@
 #include "osl/record/csaIOError.h"
 #include "osl/kanjiPrint.h"
 #include <boost/format.hpp>
+#include <iostream>
 #include <string>
 #include <map>
 using namespace osl;

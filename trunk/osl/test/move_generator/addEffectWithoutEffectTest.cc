@@ -425,7 +425,8 @@ static void testMoveFile(const std::string& fileName){
 
 void AddEffectWithoutEffectTest::testMoveMember(){
   extern bool isShortTest;
-  std::ifstream ifs("./kifdat/FILES");
+  std::ifstream ifs("../data/kifdat/FILES");
+  CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=20;
   if (isShortTest) 
@@ -436,7 +437,7 @@ void AddEffectWithoutEffectTest::testMoveMember(){
       break;
     if (! isShortTest)
       std::cerr << fileName << " ";
-    testMoveFile<test_state_t>("./kifdat/" + fileName);
+    testMoveFile<test_state_t>("../data/kifdat/" + fileName);
   }
 }
 // ;;; Local Variables:

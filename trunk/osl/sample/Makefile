@@ -44,16 +44,16 @@ endif
 
 LDFLAGS += $(PROF)
 
-CXXFLAGS =  -DJOSEKIFILE=\"`pwd`/joseki.dat\"  \
-	$(PROF) $(OTHERFLAGS) $(CXXOPTFLAGS) $(INCLUDES) $(ADDITIONALFLAGS)
+CXXFLAGS =  $(PROF) $(OTHERFLAGS) $(CXXOPTFLAGS) $(INCLUDES) $(ADDITIONALFLAGS)
 
-SRCS = sente.cc getRpData.cc getPiecePairData.cc getCheckProblems.cc \
-	caseBasedPlay.cc checkMovePerf.cc checkHashPerf.cc testCategories.cc \
-	kisenCheckMate.cc extractStates.cc generatorPerf.cc
+PERFORMANCE_SRCS = checkHashPerf.cc generatorPerf.cc checkMovePerf.cc \
+	simpleMovePerf.cc
+DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc
+SRCS = generatorstat.cc pairstat.cc checkstat.cc \
+	$(patsubst %.cc,performance/%.cc,$(PERFORMANCE_SRCS)) \
+	$(patsubst %.cc,debug/%.cc,$(DEBUG_SRCS)) 
 
-PROGRAMS= sente getRpData getPiecePairData getCheckProblems testCategories \
-	extractStates kisenCheckMate generatorPerf
-$(PROGRAMS): $(OSL_LIB_DIR)/libosl.a 
+PROGRAMS = $(SRCS:.cc=)
 CC = $(CXX)
 
 # CC, LDFLAGS, LOADLIBES を定義しておくと
@@ -61,21 +61,11 @@ CC = $(CXX)
 # 特別なもの以外は書く必要がない
 
 all: $(PROGRAMS)
-
-sente : sente.o config.o $(OSL_LIB_DIR)/libosl.a 
-	$(CXX) $(LDFLAGS) -o $@ sente.o config.o $(LOADLIBES) 
-
-simpleMovePerf : simpleMovePerf.o
-	$(CXX) $(LDFLAGS) -o $@ simpleMovePerf.o $(LOADLIBES) 
+$(PROGRAMS): $(OSL_LIB_DIR)/libosl.a 
 
 clean: 
 	rm -f core *.o $(PROGNAME) nohup.out *~
 distclean: clean 
 	rm -f *~
-
-### data
-check1024.txt:
-	./kisenCheckMate -S 30 -l 1024 -o $@
-
 
 -include $(patsubst %.cc,.deps/%.d,$(SRCS))

@@ -171,8 +171,9 @@ namespace osl
     std::ifstream ifs(fileName.c_str());
     if (! ifs)
     {
-      std::cerr << "CsaFile::CsaFile file cannot read " << fileName << "\n";
-      abort();
+      const std::string msg = "CsaFile::CsaFile file cannot read ";
+      std::cerr << msg << fileName << "\n";
+      throw CsaIOError(msg + fileName);
     }
     ICsaRecordStream irs(ifs);
     irs.load(&rec);

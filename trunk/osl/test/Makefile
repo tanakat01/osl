@@ -49,8 +49,7 @@ BOARD_OBJS = boardTest.o ptypeTest.o \
 	ptypeListTest.o moveStackTest.o effectUtil.t.o moveSignatureTest.o \
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
 	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS))
-RECORD_OBJS = csaTest.o recordTest.o
-# kisenTest.o
+RECORD_OBJS = csaTest.o recordTest.o kisenTest.o
 MOVE_GENERATOR_OBJS = allMovesTest.o addEffectTest.o captureTest.o \
   addEffectWithoutEffectTest.o   escapeMovesTest.o 
 SEARCH_OBJS = mtdfTest.o \
