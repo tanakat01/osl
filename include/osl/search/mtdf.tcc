@@ -341,7 +341,9 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
     examineMoves<P>("high fail", currentVal, limit,
 		    movesMayBeBeyondF, lowerMoves, higherMoves);
   }
-    
+
+  triageMovesSpeculatively<P>(higherMoves, limit);
+  
   while (higherMoves.size() > 1)
   {
     if (base_t::table->isVerbose())
@@ -385,6 +387,47 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
   base_t::recorder.finishSearch(bestMove, bestValue, base_t::table->isVerbose());
   lastF = bestValue - base_t::delta(P);
   return bestMove.getMove();
+}
+
+/**
+ * 新たな閾値を与えて higherMoves を絞る.
+ * ちまちま選別すると遅いので大雑把に閾値をあげていき，
+ * upperbound が定まってから真面目に行う
+ */
+template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <osl::Player P>
+void osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
+triageMovesSpeculatively(MtdfMoveSorter<P>& higherMoves, int limit)
+{
+  while (higherMoves.size() > 1)
+  {
+    if (base_t::table->isVerbose())
+      higherMoves.dump(5);
+
+    MtdfMoveSorter<P> nextJobs;
+    typename MtdfMoveSorter<P>::iterator p = higherMoves.begin();
+    int bestValue = p->first;
+    while (p != higherMoves.end())
+    {
+      lastF = bestValue + state.pawnValue() + base_t::delta(P);
+
+      MoveLogProb moveToTry = p->second; // copy
+      if (higherMoves.size() <= 3)
+	moveToTry.setLogProbAtMost(Probabilities::reSearch);
+
+      int val,maxVal=lastF-base_t::delta(P);
+      if (testMove<P>(moveToTry, val, maxVal, limit))
+      {
+	bestValue = val;
+	nextJobs.insert(std::make_pair(val, moveToTry)); // トップ交替
+      }
+      ++p;
+    }
+    if (nextJobs.empty())
+      return;
+    
+    higherMoves.swap(nextJobs);
+  }
 }
 
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
