@@ -3,6 +3,11 @@
 #include "osl/checkmate/checkHashRecord.h"
 #include <iostream>
 
+osl::checkmate::CheckHashRecord::
+~CheckHashRecord()
+{
+}
+
 unsigned int osl::checkmate::CheckHashRecord::
 selectBestAttackMove(unsigned int& childBestProofNumber,
 		     unsigned int& childSecondBestProofNumber,

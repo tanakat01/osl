@@ -17,16 +17,22 @@ namespace osl
 {
   namespace checkmate
   {
+    inline size_t limitToCheckCount(size_t limit){
+      extern CArray<size_t,32> limitToCheckCountTable;
+      return limitToCheckCountTable[limit>>7];
+    }
+
     /**
      * Î¾Êý¤Î Player ¤ÎµÍ¤ß¤ò°·¤¨¤ëµÍ¾­´ý
      */
-    template <class State>
+    template <class State, class Table=CheckHashTable>
     class DualCheckMateSearcher
     {
     public:
-      typedef CheckmateSearcher<State> checkmate_t;
+      typedef CheckmateSearcher<State, Table> checkmate_t;
+      typedef Table table_t;
     private:
-      CheckHashTable tableBlack, tableWhite;
+      table_t tableBlack, tableWhite;
       checkmate_t checkmateBlack;
       checkmate_t checkmateWhite;
       OraclePool blackOracles, blackOraclesAfterAttack, 
@@ -38,22 +44,17 @@ namespace osl
       explicit DualCheckMateSearcher(size_t totalNodeCount=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, bool verboseDestructor=true);
       ~DualCheckMateSearcher();
     
-      static size_t limitToCheckCount(size_t limit){
-	extern CArray<size_t,32> limitToCheckCountTable;
-	return limitToCheckCountTable[limit>>7];
-      }
-
     private:
       template <Player P, class Searcher>
       bool isWinningState(State& state, int nodeLimit, Move& bestMove,
 			  Searcher& searcher, 
-			  CheckHashTable& table, OraclePool& oracles)
+			  table_t& table, OraclePool& oracles)
       {
 #ifdef USE_ORACLE
 	ProofOracleAttack oracle(oracles.findOracle(state));
 	if (oracle.isValid())
 	{
-	  OracleProver<State,CheckHashTable> prover(table);
+	  OracleProver<State,table_t> prover(table);
 	  if (prover.template proofWin<P>(state, oracle, bestMove))
 	  {
 	    ++proofByOracle;
@@ -108,14 +109,14 @@ namespace osl
       template <Player P>
       bool isLosingState(State& state, int nodeLimit,
 			 checkmate_t& searcher, 
-			 CheckHashTable& table, OraclePool& oracles)
+			 table_t& table, OraclePool& oracles)
       {
 	const Player attacker = PlayerTraits<P>::opponent;
 #ifdef USE_ORACLE
 	ProofOracleDefense oracle(oracles.findOracle(state));
 	if (oracle.isValid())
 	{
-	  OracleProver<State,CheckHashTable> prover(table);
+	  OracleProver<State,table_t> prover(table);
 	  if (prover.template proofLose<attacker>(state, oracle))
 	  {
 	    ++proofByOracle;
@@ -163,11 +164,11 @@ namespace osl
       const checkmate_t& black() const { return checkmateBlack; }
       const checkmate_t& white() const { return checkmateWhite; }
 
-      CheckHashTable& getTableBlack()  { return tableBlack; }
-      CheckHashTable& getTableWhite()  { return tableWhite; }
-      const CheckHashTable& getTableBlack() const { return tableBlack; }
-      const CheckHashTable& getTableWhite() const { return tableWhite; }
-      const CheckHashTable& getTable(Player P) const 
+      table_t& getTableBlack()  { return tableBlack; }
+      table_t& getTableWhite()  { return tableWhite; }
+      const table_t& getTableBlack() const { return tableBlack; }
+      const table_t& getTableWhite() const { return tableWhite; }
+      const table_t& getTable(Player P) const 
       {
 	if (P == BLACK)
 	  return tableBlack; 
