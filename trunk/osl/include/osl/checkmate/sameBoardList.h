@@ -22,10 +22,8 @@ namespace osl
     {
       typedef __gnu_cxx::slist<SameBoardElement> list_t;
       list_t colleagues;
-      bool empty() const
-      {
-	return colleagues.empty();
-      }
+      bool empty() const { return colleagues.empty(); }
+      size_t size() const { return colleagues.size(); }
       ~SameBoardList();
       void clear();
       size_t confirmNoVisitedRecords() const;

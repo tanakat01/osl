@@ -8,15 +8,22 @@
 class checkHashRecordTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(checkHashRecordTest);
+  CPPUNIT_TEST(testSize);
   CPPUNIT_TEST(testFindDagOrigin);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testSize();
   void testFindDagOrigin();
 };
 CPPUNIT_TEST_SUITE_REGISTRATION(checkHashRecordTest);
 
 using namespace osl;
 using namespace osl::checkmate;
+
+void checkHashRecordTest::testSize()
+{
+  CPPUNIT_ASSERT(sizeof(CheckHashRecord) <= 64);
+}
 
 void checkHashRecordTest::testFindDagOrigin()
 {

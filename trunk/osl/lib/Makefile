@@ -86,7 +86,7 @@ CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	pawn.o silver.o fullWidth.o ptypePtypeProbTable.o
 STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \
 	preconditioner.o matrixMultiplier.o sparseRegressionMultiplier.o \
-	twoDimensionalStatistics.o histogram.o
+	twoDimensionalStatistics.o histogram.o ratio.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 DEPS = $(patsubst %.cc,.deps/%.d,$(SRCS))

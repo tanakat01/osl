@@ -238,7 +238,7 @@ void search(const char *filename)
 {
   std::ifstream is(filename);
   typedef DualCheckMateSearcher<HashEffectState, Table> searcher_t;
-  searcher_t searcher(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, verbose);
+  searcher_t searcher(20000000, verbose);
 
   SimpleState state;
   readCsaState(is, state);
