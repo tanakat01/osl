@@ -66,6 +66,10 @@ namespace osl
     }
   };
   bool operator==(const PieceMask &m1, const PieceMask &m2);
+  inline bool operator!=(const PieceMask &m1, const PieceMask &m2)
+  {
+    return ! (m1 == m2);
+  }
   PieceMask operator&(const PieceMask &m1, const PieceMask &m2);
   std::ostream& operator<<(std::ostream& os,PieceMask const& pieceMask);
 }

@@ -1,19 +1,27 @@
 #include "osl/utility/pin.h"
 #include "osl/record/csaString.h"
+#include "osl/record/record.h"
+#include "osl/record/csa.h"
+#include "osl/applyMove.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+#include <fstream>
+#include <iostream>
 
 using namespace osl;
 using namespace osl::utility;
 
-class TemplateTest : public CppUnit::TestFixture 
+extern bool isShortTest;
+
+class PinTest : public CppUnit::TestFixture 
 {
-  CPPUNIT_TEST_SUITE(TemplateTest);
+  CPPUNIT_TEST_SUITE(PinTest);
   CPPUNIT_TEST(testNoPin);
   CPPUNIT_TEST(testUp);
   CPPUNIT_TEST(testDown);
   CPPUNIT_TEST(testDiagonal);
+  CPPUNIT_TEST(testEquality);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testNoPin() 
@@ -116,9 +124,53 @@ public:
       CPPUNIT_ASSERT(pins.isSet(getNum(pin)));
     }
   }
+  void testEquality(const std::string& filename)
+  {
+    Record rec=CsaFile(filename).getRecord();
+    SimpleState state(rec.getInitialState());
+    const vector<osl::Move> moves=rec.getMoves();
+
+    size_t i=0;
+    while (true)
+    {
+      const PieceMask black_pins = Pin::makeNaive(state, BLACK);
+      const PieceMask black_pins2 = Pin::makeByPiece(state, BLACK);
+      if (black_pins != black_pins2)
+	std::cerr << state;
+      CPPUNIT_ASSERT_EQUAL(black_pins, black_pins2);
+
+      const PieceMask white_pins = Pin::makeNaive(state, WHITE);
+      const PieceMask white_pins2 = Pin::makeByPiece(state, WHITE);
+      if (white_pins != white_pins2)
+	std::cerr << state;
+      CPPUNIT_ASSERT_EQUAL(white_pins, white_pins2);
+
+      if (i >= moves.size())
+	break;
+      const Move move = moves[i++];
+      ApplyMoveOfTurn::doMove(state, move);
+    } 
+  }
+  void testEquality()
+  {
+    std::ifstream ifs("../data/kifdat/FILES");
+    CPPUNIT_ASSERT(ifs);
+    int i=0;
+    int count=100;
+    if (isShortTest)
+      count=10;
+    std::string file_name;
+    while ((ifs >> file_name) && (++i<count)) {
+      if (file_name == "") 
+	break;
+      if (! isShortTest)
+	std::cerr << file_name << " ";
+      testEquality("../data/kifdat/" + file_name);
+    }
+  }
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(TemplateTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(PinTest);
 
 // ;;; Local Variables:
 // ;;; mode:c++
