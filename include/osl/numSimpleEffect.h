@@ -348,6 +348,7 @@ namespace osl {
 	action.template doActionPtype<P,Type>(reinterpret_cast<ActualState&>(*this),getPieceOf(num),pos);
       }
     }
+#if 0
     /**
      * @param P 攻撃側
      * @param Type 攻撃駒
@@ -369,6 +370,7 @@ namespace osl {
 	  action.template doActionPtype<P,Type>(reinterpret_cast<ActualState&>(*this),getPieceOf(num),pos);
       }
     }
+#endif
     /** 速度重視ではなく，実装時間重視 
      * pos にある駒を取る move を生成して action の member を呼び出す
      * @param action たとえば AlwayMoveAction
