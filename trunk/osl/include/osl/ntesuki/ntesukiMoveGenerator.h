@@ -15,6 +15,7 @@
 #include "osl/move_generator/kingWalk.h"
 #include "osl/move_generator/openKingRoad.h"
 #include "osl/move_generator/dropAroundKing8.h"
+#include "osl/move_generator/captureEffectToAroundKing8.h"
 #include "osl/move_classifier/check.h"
 #include "osl/move_action/store.h"
 #include "osl/container/moveVector.h"
@@ -77,10 +78,10 @@ namespace osl {
     {
 #if OSL_WORDSIZE == 64
       const PieceMask bigPieceMask (container::PieceMaskBase(
-						  PieceMask::numToMask (PtypeTraits<ROOK>::indexMin)
-						  | PieceMask::numToMask (PtypeTraits<ROOK>::indexMin + 1)
-						  | PieceMask::numToMask (PtypeTraits<BISHOP>::indexMin)
-						  | PieceMask::numToMask (PtypeTraits<BISHOP>::indexMin + 1)));
+							     PieceMask::numToMask (PtypeTraits<ROOK>::indexMin)
+							     | PieceMask::numToMask (PtypeTraits<ROOK>::indexMin + 1)
+							     | PieceMask::numToMask (PtypeTraits<BISHOP>::indexMin)
+							     | PieceMask::numToMask (PtypeTraits<BISHOP>::indexMin + 1)));
       
       const PieceMask pieceMask = (state.getOnBoardMask (player)
 				   & state.getEffect (pos)
@@ -297,7 +298,7 @@ namespace osl {
 	for (unsigned int i=0; i<all_moves.size(); ++i)
 	{
 	  const Move m = all_moves[i];
-      	  const Position from = m.from();
+	  const Position from = m.from();
       
 	  if (move_classifier::canAttackInThreeMoves (m.player(),
 						      m.ptype(),
@@ -683,9 +684,9 @@ namespace osl {
      * -- 取り返し
      * -- 玉を動かす
      * -- 玉のまわり 8近傍に駒を打つ
-     * - 未実装
      * -- 玉の逃げ道を空ける     
-     * -- 玉のまわり 25近傍の駒を取る(8近傍に利きをつけている駒)
+     * -- 玉のまわり8近傍に利きをつけている駒(25近傍の駒?)を取る
+     * - 未実装
      * -- 玉のまわり 8近傍の駒を取る
      * -- 玉のまわり 8近傍に(守りの)利きをつけるによる defense
      * -- 最後に動かした大駒から八近傍へ利きがある場合、
@@ -716,12 +717,16 @@ namespace osl {
 	move_generator::OpenKingRoad<P>::
 	  generate(static_cast<const SimpleState &>(state),
 		   store_candidates);
+	move_generator::CaptureEffectToAroundKing8<P>::
+	  generate(state, store_candidates);
+#if 0
 	if (!lastTo.isPieceStand())
 	{
 	  move_generator::Capture<P>::
 	    generate(static_cast<const NumEffectState &>(state), lastTo,
 		     store_candidates);
 	}
+#endif
 	
 	//these are non drop moves that could be 'non safe moves'
 	using namespace osl::move_classifier;
@@ -735,13 +740,12 @@ namespace osl {
 	  }
 	}
 
-	
-	move_action::Store store(moves);
 	//drop moves that are always safe
+	move_action::Store store(moves);
 	move_generator::DropAroundKing8<P>::
 	  generate(static_cast<const SimpleState &>(state), store);
 
-
+	moves.unique();
       }  
     };
   } //ntesuki

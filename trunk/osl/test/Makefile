@@ -58,7 +58,7 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 RECORD_OBJS = csa.t.o record.t.o kisen.t.o psn.t.o kanjiPrint.t.o 
 MOVE_GENERATOR_OBJS = allMoves.t.o addEffect.t.o capture.t.o \
   escapeMoves.t.o promote.t.o kingWalk.t.o dropAroundKing8.t.o \
-  openKingRoad.t.o
+  openKingRoad.t.o captureEffectToAroundKing8.t.o
 MOVE_CLASSIFIER_OBJS = check.t.o kingOpenMove.t.o safeMove.t.o \
 	pawnDropCheckmate.t.o attackDefenceAroundKing.t.o
 MOVE_ORDER_OBJS = promotion.t.o cheapPtype.t.o captureSort.t.o \
