@@ -297,7 +297,7 @@ namespace osl {
      * 利きがある時に1つだけpieceを返す
      * ない時はPIECE_EMPTYを返す
      */
-    Piece hasEffectPiece(Player player,Position p){
+    Piece hasEffectPiece(Player player,Position p) const{
       assert(hasEffectBy(player,p));
       const PieceMask& onBoardMask=getOnBoardMask(player);
       unsigned int mask0=onBoardMask.getMask(0);
