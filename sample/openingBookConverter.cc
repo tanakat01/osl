@@ -87,8 +87,8 @@ OpeningBookConverter::writeInNewFormat(std::ofstream& ofs)
       weights[i + it->getOBMoveIndex()] = (int)(raw_weight[i] / total_weight
 						* 10000);
     }
-    // writeint(ofs, it->getBlackWinCount());
-    // writeInt(ofs, it->getWhiteWinCount());
+    osl::record::writeInt(ofs, it->getBlackWinCount());
+    osl::record::writeInt(ofs, it->getWhiteWinCount());
   }
   int i = 0;
   for (osl::vector<osl::record::opening::OBMove>::const_iterator it = moves.begin();
