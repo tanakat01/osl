@@ -1,3 +1,4 @@
+#include "osl/game_playing/winCountTracer.h"
 #include "osl/record/openingBook.h"
 #include "osl/record/psn.h"
 #include "osl/simpleState.h"
@@ -6,6 +7,7 @@
 #include <iostream>
 
 using namespace osl;
+using namespace osl::game_playing;
 using namespace osl::record;
 using namespace osl::record::opening;
 
@@ -31,7 +33,7 @@ void printNextMoves(WinCountBook& book, WinCountTracer& tracer,
     {
       std::cout << "<move>" << std::endl;
       std::cout << psn::show(moves[i].getMove()) << std::endl;
-      printStats(book, moves[i].stateIndex());
+      printStats(book, moves[i].getStateIndex());
 
       if (state != NULL)
 	{
