@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 #include "osl/ptype.h"
 #include "osl/direction.h"
 #include "osl/liberty8Table.h"

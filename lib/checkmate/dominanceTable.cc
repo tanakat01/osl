@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* dominanceTable.cc
  */
 #include "osl/checkmate/dominanceTable.h"

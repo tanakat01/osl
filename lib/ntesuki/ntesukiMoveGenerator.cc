@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* ntesukiMoveGenerator.cc
  */
 #include "osl/ntesuki/ntesukiMoveGenerator.h"

@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 #include "osl/board.h"
 #include "osl/position.h"
 #include <iostream>

@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 #include "osl/moveVector.h"
 #include "osl/simpleState.h"
 #include <iostream>

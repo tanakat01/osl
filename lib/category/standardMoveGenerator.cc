@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* standardMoveGenerator.cc
  */
 #include "osl/category/standardMoveGenerator.h"

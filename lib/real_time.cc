@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* real_time.cc
  */
 #include "osl/real_time.h"

@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* pathEncoding.cc
  */
 #include "osl/pathEncoding.h"

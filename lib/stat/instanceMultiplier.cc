@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 #include "osl/stat/instanceMultiplier.h"
 #include "osl/stat/activityCount.h"
 #include <iostream>

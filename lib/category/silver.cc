@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* silver.cc
  */
 #include "osl/category/silver.h"

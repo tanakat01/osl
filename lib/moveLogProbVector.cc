@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 #include "osl/moveLogProbVector.h"
 #include <algorithm>
 #include <iostream>

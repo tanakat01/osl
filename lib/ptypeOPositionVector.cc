@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 #include "osl/ptypeOPositionVector.h"
 #include "osl/pieceEval.h"
 #include <algorithm>

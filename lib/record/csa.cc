@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 #include "osl/record/csa.h"
 #include "osl/record/csaIOError.h"
 #include "osl/simpleState.h"

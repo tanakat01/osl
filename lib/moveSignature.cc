@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 #include "osl/moveSignature.h"
 #include "osl/loki.h"
 #include <iostream>

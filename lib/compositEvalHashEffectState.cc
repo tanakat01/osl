@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* compositEvalHashEffectState.cc
  */
 #include "osl/compositEvalHashEffectState.h"

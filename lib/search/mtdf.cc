@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* mtdf.cc
  */
 #include "osl/search/mtdf.tcc"

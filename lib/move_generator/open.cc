@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 #include "osl/move_generator/open.h"
 #include "osl/move_generator/open.tcc"
 #include "osl/move_action/store.h"

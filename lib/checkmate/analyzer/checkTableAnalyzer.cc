@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* checkTableAnalyzer.cc
  */
 #include "osl/checkmate/analyzer/checkTableAnalyzer.h"

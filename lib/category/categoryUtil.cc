@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* categoryUtil.cc
  */
 #include "osl/category/categoryUtil.h"

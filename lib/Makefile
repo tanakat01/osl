@@ -41,7 +41,7 @@ CXXFLAGS = -DOSL_HOME=\"$(shell dirname `pwd`)\" $(CXXOPTFLAGS) $(OTHERFLAGS) \
 all : phony-mkdir update-headers
 	$(MAKE) libosl.a
 
-OBJS = 	boardKey.o \
+OBJS = 	trace.o boardKey.o \
 	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
 	$(patsubst %.o,move_classifier/%.o,$(MOVE_CLASSIFIER_OBJS)) \
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \

@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* oracleProver.cc
  */
 #include "osl/checkmate/oracleProver.h"

@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 #include "osl/simpleState.h"
 #include "osl/piece.h"
 #include "osl/progress.h"

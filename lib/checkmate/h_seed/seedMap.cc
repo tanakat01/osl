@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* seedMap.cc
  */
 #include "osl/checkmate/h_seed/seedMap.h"

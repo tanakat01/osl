@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 #include "osl/liberty8Table.h"
 #include "osl/stl/vector.h"
 #include <iostream>

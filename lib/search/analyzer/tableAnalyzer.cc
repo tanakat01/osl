@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* tableAnalyzer.cc
  */
 #include "osl/search/analyzer/tableAnalyzer.h"

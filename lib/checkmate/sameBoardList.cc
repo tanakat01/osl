@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* sameBoardList.cc
  */
 #include "osl/checkmate/sameBoardList.h"

@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* csa_time.cc
  */
 #include "osl/csa_time.h"

@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* pieceStand.cc
  */
 #include "osl/pieceStand.h"

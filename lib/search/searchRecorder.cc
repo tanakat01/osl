@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* mtdfRecorder.cc
  */
 #include "osl/search/searchRecorder.h"

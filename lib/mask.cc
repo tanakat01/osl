@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 #include "osl/mask.h"
 #include <boost/static_assert.hpp>
 #include <iostream>

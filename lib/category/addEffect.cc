@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* addEffect.cc
  */
 #include "osl/category/addEffect.h"

@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 #include "osl/boardBitMask.h"
 #include "osl/ptype.h"
 #include <iostream>

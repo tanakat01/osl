@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* killerMoveTable.cc
  */
 #include "osl/search/killerMoveTable.h"

@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* mate.cc
  */
 #include "osl/category/mate.h"

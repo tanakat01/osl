@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* sparseInstance.cc
  */
 #include "osl/stat/sparseInstance.h"

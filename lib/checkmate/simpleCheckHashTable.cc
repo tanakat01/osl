@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 #include "osl/checkmate/simpleCheckHashTable.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/stl/hash_map.h"

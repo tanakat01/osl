@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 #include "osl/checkmate/proofDisproof.h"
 #include <boost/static_assert.hpp>
 #include <iostream>

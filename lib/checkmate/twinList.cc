@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* twinList.cc
  */
 #include "osl/checkmate/twinList.h"

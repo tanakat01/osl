@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 /* showAllTree.cc
  */
 #include "osl/checkmate/analyzer/showAllTree.h"

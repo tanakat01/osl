@@ -1,3 +1,6 @@
+#include "osl/trace.h"
+OSL_TRACE;
+
 #include "osl/effectPass.h"
 void osl::PtypeOToEffectPass::init()
 {
