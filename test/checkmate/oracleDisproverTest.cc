@@ -405,7 +405,6 @@ void OracleDisproverTest::testNoCheckLong()
 		   "P-00FU00FU00KA\n"
 		   "P+00FU00FU00FU00GI00KI00KA\n"
 		   "+\n"));
-#if 1
   CPPUNIT_ASSERT(isNoCheckMate(
 		   "P1+RY *  *  *  *  * -KI-KE-OU\n"
 		   "P2 * -FU+RY * +NG * -KI-GI-KY\n"
@@ -419,8 +418,8 @@ void OracleDisproverTest::testNoCheckLong()
 		   "P+00FU00FU00FU00KA\n"
 		   "P-00FU00FU00GI00KI00KY\n"
 		   "-\n",
-		   "P1+RY *  *  *  *  * -KI-KE-KY\n"
-		   "P2 * -FU+RY * +NG * -KI-GI-OU\n"
+		   "P1+RY *  *  *  *  * -KI-OU-KE\n"
+		   "P2 * -FU+RY * +NG * -KI-GI-KY\n"
 		   "P3 * -KE *  * -FU *  * -FU-FU\n"
 		   "P4-FU-KA * +FU *  * -FU *  * \n"
 		   "P5 *  *  *  *  *  *  *  *  * \n"
@@ -431,7 +430,6 @@ void OracleDisproverTest::testNoCheckLong()
 		   "P+00FU00FU00FU00KA\n"
 		   "P-00FU00FU00GI00KI00KY\n"
 		   "-\n"));
-#endif
   CPPUNIT_ASSERT(isNoCheckMate(
 		   "P1-KY-KE *  *  * -OU *  * -KY\n"
 		   "P2 *  *  *  * -KI * -KI-GI * \n"

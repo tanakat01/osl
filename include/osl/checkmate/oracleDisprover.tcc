@@ -234,6 +234,7 @@ examine_moves:
       if (! newOracle.isValid())
       {
 	CheckMateRecorder::setLeaveReason("invalid oracle");
+	CheckMateRecorder::stream() << p->move << "\n";
 	return;
       }
       OracleDisproverDefense<P,OracleDisprover> 

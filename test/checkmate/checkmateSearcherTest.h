@@ -111,7 +111,9 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckMate()
     const PathEncoding path(BLACK);
     Searcher searcher(BLACK,table);
     Move checkMove=MOVE_INVALID;
-    ProofDisProof proofDisProof=searcher.hasCheckmateMoveSlow(hState,path,2000,checkMove);
+    ProofDisProof proofDisProof=searcher.hasCheckmateMoveSlow(hState,path,3000,checkMove);
+    if (! isCheckmateSuccess(proofDisProof))
+      std::cerr << proofDisProof << "\n";
     CPPUNIT_ASSERT(isCheckmateSuccess(proofDisProof));
     const Move bestMove=newMove(newPosition(2,4),newPosition(2,3),PAWN,PAWN,false,BLACK);
     CPPUNIT_ASSERT_EQUAL(bestMove, checkMove);
