@@ -62,6 +62,7 @@ namespace osl
       void setMoreProvable(unsigned int& proofLL, unsigned int& disProofUL,
 			   CheckHashRecord *& finalByDominance, 
 			   CheckHashRecord *& proofSimulation,
+			   CheckHashRecord *& disproofSimulation,
 			   CheckHashRecord& record)
       {
 	// key の方が record より詰みにくい
@@ -76,7 +77,7 @@ namespace osl
 #endif
 	if (d == 0)
 	{
-	  disProofUL = d;
+	  disProofUL = d;	// 不詰
 	  if (proofLL < p)
 	  {
 	    proofLL = p;
@@ -90,6 +91,8 @@ namespace osl
 #ifdef SAMEBOARDLIST_STAT
 	  ratio.add(p == 0);
 #endif	  
+	  if (! record.twins.empty())
+	    disproofSimulation = &record;
 	  if (p == 0)
 	    proofSimulation = &record;
 	}
@@ -113,7 +116,7 @@ namespace osl
 #endif
 	if (p == 0)
 	{
-	  proofUL = p;
+	  proofUL = p;		// 詰
 	  if (disProofLL < d)
 	  {
 	    disProofLL = d;
@@ -127,7 +130,9 @@ namespace osl
 #ifdef SAMEBOARDLIST_STAT
 	  ratio.add(d == 0);
 #endif	  
-	  if (d == 0)
+	  if ((! disproofSimulation)
+	      && ((d == 0)
+		  || (! record.twins.empty())))
 	    disproofSimulation = &record;
 	}
       }
@@ -162,7 +167,8 @@ namespace osl
 	      continue;
 	    }
 	    setMoreProvable<CheckPropagateByDominance>
-	      (proofLL, disProofUL, finalByDominance, proofSimulation, *p);
+	      (proofLL, disProofUL, finalByDominance, 
+	       proofSimulation, disproofSimulation, *p);
 	  }
 	  else if ((! p->isVisited)
 		   && (blackStand.template hasMoreThan<Attacker>(p->blackStand)))
@@ -170,13 +176,6 @@ namespace osl
 	    setLessProvable<CheckPropagateByDominance>
 	      (proofUL, disProofLL, finalByDominance, disproofSimulation, *p);
 	  }
-#if 1
-	  // TODO: enable
-	  if ((disproofSimulation == 0) && (! p->twins.empty()))
-	  {
-	    disproofSimulation = &*p;
-	  }
-#endif
 	}
 	if (result)
 	{
