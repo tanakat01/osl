@@ -21,10 +21,11 @@ namespace osl
     public:
       typedef PiecePairPieceEval opening_eval_t;
       typedef endgame::AttackDefense endgame_eval_t;
+      typedef progress::Effect5x3 progress_t;
     private:
       opening_eval_t opening_eval;
       endgame_eval_t endgame_eval;
-      progress::Effect5x3 current_progress;
+      progress_t current_progress;
     public:
       ProgressEval(const NumEffectState& state) 
 	: opening_eval(state), endgame_eval(state),
@@ -57,11 +58,9 @@ namespace osl
 	return composeValue(opening_eval.value(), endgame_eval.value(), 
 			    progress16()); 
       }
-      /** 歩1枚の価値 MTDF が使う */
-      static int pawnValue()
-      {
-	return PieceEval::pawnValue();
-      }
+      static void setValues(const SimpleState&, int progress16,
+			    container::PieceValues&);
+      static void setValues(const SimpleState& s, container::PieceValues& o);
 
       void doSimpleMove(const NumEffectState& state,
 			Position from, Position to,  int promote_mask)

@@ -113,11 +113,6 @@ namespace osl
 	  && EvalTraits<BLACK>::betterThan(v, minusInfty<BLACK>())
 	  && EvalTraits<WHITE>::betterThan(v, minusInfty<WHITE>());
       }
-      /** 歩1枚の価値 MTDF が使う */
-      static int pawnValue()
-      {
-	return PtypeEvalTraits<PAWN>::val;
-      }
     
       /**
        * move 後の評価値を取り返しを加味して求める
