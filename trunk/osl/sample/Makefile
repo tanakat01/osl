@@ -41,7 +41,8 @@ endif
 
 CXXFLAGS =   -DJOSEKIFILE=\"`pwd`/joseki.dat\" $(PROF) $(INCLUDES)
 
-SRCS = sente.cc getRpData.cc getPiecePairData.cc getCheckProblems.cc
+SRCS = sente.cc getRpData.cc getPiecePairData.cc getCheckProblems.cc \
+	caseBasedPlay.cc
 
 all: sente getRpData getPiecePairData getCheckProblems
 
