@@ -1,7 +1,9 @@
 /* nearKing24.cc
  */
 #include "osl/checkmate/h_estimator/nearKing24.h"
-#include "osl/doUndoMoveLock.h"
+#include "osl/checkmate/h_estimator/effectKing24.h"
+#include "osl/checkmate/h_estimator/callEstimate.h"
+#include "osl/applyMove.h"
 #include <iostream>
 #include <fstream>
 
@@ -53,6 +55,79 @@ namespace osl
       double NearKing24::proof_intercept = 0.0;
       double NearKing24::disproof_intercept = 0.0;
       const int NearKing24::max;
+
+      NearKing24::relative_ptypeo_t NearKing24::reverse_ptypeo = 
+      {{
+	PTYPEO_EMPTY,
+	PTYPEO_EDGE,
+	NEW_PTYPEO(BLACK,PPAWN),
+	NEW_PTYPEO(BLACK,PLANCE),
+	NEW_PTYPEO(BLACK,PKNIGHT),
+	NEW_PTYPEO(BLACK,PSILVER),
+	NEW_PTYPEO(BLACK,PBISHOP),
+	NEW_PTYPEO(BLACK,PROOK),
+	NEW_PTYPEO(BLACK,KING),
+	NEW_PTYPEO(BLACK,GOLD),
+	NEW_PTYPEO(BLACK,PAWN),
+	NEW_PTYPEO(BLACK,LANCE),
+	NEW_PTYPEO(BLACK,KNIGHT),
+	NEW_PTYPEO(BLACK,SILVER),
+	NEW_PTYPEO(BLACK,BISHOP),
+	NEW_PTYPEO(BLACK,ROOK),
+
+	PTYPEO_EMPTY,
+	PTYPEO_EDGE,
+	NEW_PTYPEO(WHITE,PPAWN),
+	NEW_PTYPEO(WHITE,PLANCE),
+	NEW_PTYPEO(WHITE,PKNIGHT),
+	NEW_PTYPEO(WHITE,PSILVER),
+	NEW_PTYPEO(WHITE,PBISHOP),
+	NEW_PTYPEO(WHITE,PROOK),
+	NEW_PTYPEO(WHITE,KING),
+	NEW_PTYPEO(WHITE,GOLD),
+	NEW_PTYPEO(WHITE,PAWN),
+	NEW_PTYPEO(WHITE,LANCE),
+	NEW_PTYPEO(WHITE,KNIGHT),
+	NEW_PTYPEO(WHITE,SILVER),
+	NEW_PTYPEO(WHITE,BISHOP),
+	NEW_PTYPEO(WHITE,ROOK),
+      }};
+      NearKing24::relative_ptypeo_t NearKing24::identical_ptypeo = 
+      {{
+	PTYPEO_EMPTY,
+	PTYPEO_EDGE,
+	NEW_PTYPEO(WHITE,PPAWN),
+	NEW_PTYPEO(WHITE,PLANCE),
+	NEW_PTYPEO(WHITE,PKNIGHT),
+	NEW_PTYPEO(WHITE,PSILVER),
+	NEW_PTYPEO(WHITE,PBISHOP),
+	NEW_PTYPEO(WHITE,PROOK),
+	NEW_PTYPEO(WHITE,KING),
+	NEW_PTYPEO(WHITE,GOLD),
+	NEW_PTYPEO(WHITE,PAWN),
+	NEW_PTYPEO(WHITE,LANCE),
+	NEW_PTYPEO(WHITE,KNIGHT),
+	NEW_PTYPEO(WHITE,SILVER),
+	NEW_PTYPEO(WHITE,BISHOP),
+	NEW_PTYPEO(WHITE,ROOK),
+
+	PTYPEO_EMPTY,
+	PTYPEO_EDGE,
+	NEW_PTYPEO(BLACK,PPAWN),
+	NEW_PTYPEO(BLACK,PLANCE),
+	NEW_PTYPEO(BLACK,PKNIGHT),
+	NEW_PTYPEO(BLACK,PSILVER),
+	NEW_PTYPEO(BLACK,PBISHOP),
+	NEW_PTYPEO(BLACK,PROOK),
+	NEW_PTYPEO(BLACK,KING),
+	NEW_PTYPEO(BLACK,GOLD),
+	NEW_PTYPEO(BLACK,PAWN),
+	NEW_PTYPEO(BLACK,LANCE),
+	NEW_PTYPEO(BLACK,KNIGHT),
+	NEW_PTYPEO(BLACK,SILVER),
+	NEW_PTYPEO(BLACK,BISHOP),
+	NEW_PTYPEO(BLACK,ROOK),
+      }};
     } // namespace h_estimator
   } // namespace checkmate
 } // namespace osl
@@ -87,18 +162,205 @@ NearKing24::load(const char *filename, weights_t& w,
 }
 
 void osl::checkmate::h_estimator::
+NearKing24::makeFixedIndex(Player attacker, const NumEffectState& state,
+			   fixed_instance_t& array)
+{
+  // NearKing24Squared の重みを (a,b) = (b,a) にするまでは順番に注意
+  assert(array.empty());
+  const int ATTACK_STAND_INDEX = seed_t::ATTACK_STAND_INDEX;
+  const int DEFENSE_STAND_INDEX = seed_t::DEFENSE_STAND_INDEX;
+  const int EFFECT_INDEX = seed_t::EFFECT_INDEX;
+  const int MATERIAL_INDEX = seed_t::MATERIAL_INDEX;
+  const int KING_INDEX = seed_t::KING_INDEX;
+
+  const Player defender = alt(attacker);
+
+  // castle + effect
+  const Position king_position = state.getKingPosition(defender);
+  const EffectKing24::index2offset_t& index2offset 
+    = (defender == BLACK)
+    ? EffectKing24::black_index2offset
+    : EffectKing24::white_index2offset;
+  const relative_ptypeo_t& relative_ptypeo
+    = (defender == BLACK) ? identical_ptypeo : reverse_ptypeo;
+
+  for (unsigned int index=0; index<index2offset.capacity(); ++index)
+  {
+    const Offset offset = index2offset[index];
+    const Position target = king_position + offset;
+    assert((0 <= index) && (index <= 24));
+    if (isOnBoard(target))
+    {
+      const Piece piece = state.getPieceAt(target);
+      const PtypeO ptypeo
+	= relative_ptypeo[getPtypeO(piece)-PTYPEO_MIN];
+
+      const int castle_index = (ptypeo - PTYPEO_MIN) + index*PTYPEO_SIZE;
+      assert(castle_index < EFFECT_INDEX);
+
+      array.push_back(SparseElement(castle_index, 1));
+
+      // effect
+      if (const int attack_count 
+	  = state.countEffect2(attacker, target))
+      {
+	array.push_back(SparseElement(EFFECT_INDEX+index, attack_count));
+      }
+    }
+    else
+    {
+      // castle
+      const int castle_index = (PTYPEO_EDGE - PTYPEO_MIN) + index*PTYPEO_SIZE;
+      assert(castle_index < EFFECT_INDEX);
+
+      array.push_back(SparseElement(castle_index, 1));
+      // effect .. empty
+    }
+  }
+
+  // king position
+  const Position relative_king_position = positionForBlack(king_position, defender);
+  const int x = getX(relative_king_position);
+  const int y = getY(relative_king_position);
+  const int king_index = KING_INDEX + (x-1)*9+y-1;
+  array.push_back(SparseElement(king_index, 1));
+
+  // stand
+  static const CArray<Ptype,7> order = {{
+    PAWN, LANCE, KNIGHT, SILVER, GOLD, BISHOP, ROOK, 
+  }};
+  for (unsigned int i=0; i<order.capacity(); ++i)
+  {
+    const Ptype ptype = order[i];
+    if (const int attack_count = state.countPieceStand(attacker, ptype))
+    {
+      const int index = ATTACK_STAND_INDEX + i;
+      array.push_back(SparseElement(index, attack_count));
+    }
+    if (const int defense_count = state.countPieceStand(defender, ptype))
+    {
+      const int index = DEFENSE_STAND_INDEX + i;
+      array.push_back(SparseElement(index, defense_count));
+    }
+  }
+
+  // material_balance
+  const PieceEval eval(state);
+  const int material_balance
+    = (defender == BLACK) ? -eval.getVal() : eval.getVal();
+  if (material_balance)
+    array.push_back(SparseElement(MATERIAL_INDEX, material_balance));
+}
+
+void osl::checkmate::h_estimator::
+NearKing24::estimate(Player attacker, const NumEffectState& state, 
+		     unsigned int& proof_number, unsigned int& disproof_number)
+{
+  const int ATTACK_STAND_INDEX = seed_t::ATTACK_STAND_INDEX;
+  const int DEFENSE_STAND_INDEX = seed_t::DEFENSE_STAND_INDEX;
+  const int EFFECT_INDEX = seed_t::EFFECT_INDEX;
+  const int MATERIAL_INDEX = seed_t::MATERIAL_INDEX;
+  const int KING_INDEX = seed_t::KING_INDEX;
+
+  const Player defender = alt(attacker);
+  double proof = proof_intercept;
+  double disproof = disproof_intercept;
+
+  // material_balance
+  const PieceEval eval(state);
+  const int material_balance
+    = (defender == BLACK) ? -eval.getVal() : eval.getVal();
+  proof    += material_balance * proof_weights[MATERIAL_INDEX];
+  disproof += material_balance * disproof_weights[MATERIAL_INDEX];
+
+  // stand
+  static const CArray<Ptype,7> order = {{
+    PAWN, LANCE, KNIGHT, SILVER, GOLD, BISHOP, ROOK, 
+  }};
+  for (unsigned int i=0; i<order.capacity(); ++i)
+  {
+    const Ptype ptype = order[i];
+    if (const int attack_count = state.countPieceStand(attacker, ptype))
+    {
+      const int index = ATTACK_STAND_INDEX + i;
+      proof    += attack_count * proof_weights[index];
+      disproof += attack_count * disproof_weights[index];
+    }
+    if (const int defense_count = state.countPieceStand(defender, ptype))
+    {
+      const int index = DEFENSE_STAND_INDEX + i;
+      proof    += defense_count * proof_weights[index];
+      disproof += defense_count * disproof_weights[index];
+    }
+  }
+
+  // king position
+  const Position king_position = state.getKingPosition(defender);
+  const Position relative_king_position = positionForBlack(king_position, defender);
+  const int x = getX(relative_king_position);
+  const int y = getY(relative_king_position);
+  const int king_index = KING_INDEX + (x-1)*9+y-1;
+  proof += proof_weights[king_index];
+  disproof += disproof_weights[king_index];
+
+  // castle + effect
+  const EffectKing24::index2offset_t& index2offset 
+    = (defender == BLACK)
+    ? EffectKing24::black_index2offset
+    : EffectKing24::white_index2offset;
+  const relative_ptypeo_t& relative_ptypeo
+    = (defender == BLACK) ? identical_ptypeo : reverse_ptypeo;
+
+  for (unsigned int index=0; index<index2offset.capacity(); ++index)
+  {
+    const Offset offset = index2offset[index];
+    const Position target = king_position + offset;
+    assert((0 <= index) && (index <= 24));
+    if (isOnBoard(target))
+    {
+      const Piece piece = state.getPieceAt(target);
+      const PtypeO ptypeo
+	= relative_ptypeo[getPtypeO(piece)-PTYPEO_MIN];
+
+      const int castle_index = (ptypeo - PTYPEO_MIN) + index*PTYPEO_SIZE;
+      assert(castle_index < EFFECT_INDEX);
+
+      proof    += proof_weights[castle_index];
+      disproof += disproof_weights[castle_index];
+
+      // effect
+      if (const int attack_count 
+	  = state.countEffect2(attacker, target))
+      {
+	proof    += attack_count * proof_weights   [EFFECT_INDEX+index];
+	disproof += attack_count * disproof_weights[EFFECT_INDEX+index];
+      }
+    }
+    else
+    {
+      // castle
+      const int castle_index = (PTYPEO_EDGE - PTYPEO_MIN) + index*PTYPEO_SIZE;
+      assert(castle_index < EFFECT_INDEX);
+
+      proof    += proof_weights[castle_index];
+      disproof += disproof_weights[castle_index];
+      // effect .. empty
+    }
+  }
+
+  proof_number = saturate(proof);
+  disproof_number = saturate(disproof);
+}
+
+void osl::checkmate::h_estimator::
 NearKing24::estimate(Player attacker, NumEffectState& state, Move move, 
 		     unsigned int& proof_number, unsigned int& disproof_number)
 {
-  DoUndoMoveLock lock(state, move);
-  seed_t castle;
-  castle.init(state, alt(attacker));
-  const SparseInstance a = castle.makeInstance();
-
-  // direct mapping
-  proof_number = saturate(a.dot_product(&proof_weights[0], proof_intercept));
-  disproof_number = saturate(a.dot_product(&disproof_weights[0], 
-					   disproof_intercept));
+  CallEstimate<NearKing24> helper = 
+    {
+      attacker, state, proof_number, disproof_number
+    };
+  ApplyMoveOfTurn::doUndoMove(state, move, helper);
 }
 
 /* ------------------------------------------------------------------------- */

@@ -47,6 +47,8 @@ namespace osl
 	}
 	static void estimate(Player attacker, NumEffectState& state, Move move, 
 			     unsigned int& proof_number, unsigned int& disproof_number);
+	static void estimate(Player attacker, const NumEffectState& state, 
+			     unsigned int& proof_number, unsigned int& disproof_number);
 
 	static void load(const char *filename, weights_t& w, double& intercept);
 	static void init(const char *proof_weights_filename, 
