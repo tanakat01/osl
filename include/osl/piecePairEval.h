@@ -16,7 +16,9 @@ namespace osl
   /**
    * [Position*(Player*Ptype)] ^2
    *
-   * TODO: PtypeO を使って書き直す
+   * TODO:
+   * - PtypeO を使って書き直す
+   * - 格納形式を signed char にして読込を速くする
    */
   class PiecePairEvalTable
   {
