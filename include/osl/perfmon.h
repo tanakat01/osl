@@ -21,7 +21,7 @@ namespace osl
   inline void clock_start() {
 #ifdef HAVE_TSC
     unsigned int ax,dx;
-    asm volatile("rdtsc\nmovl %%eax,%0\nmovl %%edx,%1":"=g"(ax),"=g"(dx)::"eax","edx");
+    asm volatile("rdtsc\nmovl %%eax,%0\nmovl %%edx,%1":"=g"(ax),"=g"(dx): :"eax","edx");
     PerfMon::beg =
       (static_cast<unsigned long long>(dx)<<32)
       + static_cast<unsigned long long>(ax);
@@ -33,7 +33,7 @@ namespace osl
   inline unsigned long long clock_stop(){
 #ifdef HAVE_TSC
     unsigned int ax,dx;
-    asm volatile("rdtsc\nmovl %%eax,%0\nmovl %%edx,%1":"=g"(ax),"=g"(dx)::"eax","edx");
+    asm volatile("rdtsc\nmovl %%eax,%0\nmovl %%edx,%1":"=g"(ax),"=g"(dx): :"eax","edx");
     PerfMon::end = (static_cast<unsigned long long>(dx)<<32)
       + static_cast<unsigned long long>(ax);
     return (PerfMon::end - PerfMon::beg);
