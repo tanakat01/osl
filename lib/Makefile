@@ -130,8 +130,8 @@ endif
 -include $(DEPS) $(HEADER_DEPS)
 
 phony-mkdir:
-	-mkdir apply_move effect effect_action move_generator move_classifier \
-	  search search/analyzer utility ntesuki \
+	-mkdir apply_move effect move_generator move_classifier \
+	  search search/analyzer ntesuki \
 	  checkmate checkmate/h_estimator checkmate/h_seed checkmate/analyzer \
 	  category stat record ntesuki game_playing stl > /dev/null 2>&1 
 

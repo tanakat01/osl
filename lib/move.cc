@@ -28,19 +28,30 @@ std::ostream& osl::operator<<(std::ostream& os,const Move move)
   if (move.isPass())
     return os << "MOVE_PASS";
   const Player turn = move.player();
-  if (move.from().isPieceStand()) {
-    os << "Drop(" << turn << "," << move.ptype() << "," << move.to() << ")";
+  if (move.isValid())
+  {
+    if (move.from().isPieceStand()) 
+    {
+      os << "Drop(" << turn << "," << move.ptype() << "," << move.to() << ")";
+    }
+    else
+    {
+      const Ptype capture_ptype=move.capturePtype();
+      os << "Move(" << turn << "," << move.ptype() << "," 
+	 << move.from() << "->" << move.to() ;
+      if (move.promoteMask())
+	os << ",promote";
+      if (capture_ptype != PTYPE_EMPTY)
+	os << ",capture=" << capture_ptype;
+      os << ")";
+    }
   }
   else
   {
-    const Ptype capture_ptype=move.capturePtype();
-    os << "Move(" << turn << "," << move.ptype() << "," 
-       << move.from() << "->" << move.to() ;
-    if (move.promoteMask())
-      os << ",promote";
-    if (capture_ptype != PTYPE_EMPTY)
-      os << ",capture=" << capture_ptype;
-    os << ")";
+    os << "InvalidMove " << move.from() << " " << move.to() 
+       << " " << move.ptypeO() << " " << move.oldPtypeO()
+       << " " << move.promoteMask()
+       << " " << move.capturePtype() << "\n";
   }
   return os;
 }

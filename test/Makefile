@@ -33,7 +33,7 @@ test-target: testBoard testSearch testAll testCategory testOpening
 update-lib:
 	cd $(OSL_HOME)/lib; $(MAKE)
 
-BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o \
+BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o \
 	centering3x3.t.o neighboring8.t.o direction.t.o ptypeList.t.o \
 	pathEncoding.t.o pieceStand.t.o pieceStandIO.t.o \
 	container/pieceMask.t.o container/bitXmask.t.o \
@@ -100,7 +100,7 @@ Q_SEARCH_OBJS = $(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
 	$(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS)) \
 	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS))
 Q_CATEGORY_OBJS = $(patsubst %.o,category/%.o,$(CATEGORY_OBJS))
-Q_OPENING_OBJS = $(patsubst %.o,record/%.o,$(OPENING_OBJS))
+Q_OPENING_OBJS = $(patsubst %.o,record/opening/%.o,$(OPENING_OBJS))
 TEST_OBJS = $(BOARD_OBJS) $(Q_SEARCH_OBJS) $(Q_CATEGORY_OBJS) $(Q_OPENING_OBJS) $(MISC_OBJS)
 OBJS = testAll.o $(TEST_OBJS)
 SRCS = $(patsubst %.o,%.cc,$(OBJS))

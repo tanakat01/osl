@@ -161,10 +161,11 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
   ProofOracleDefense<P> newOracle = oracle.expandOracle();
   if (! newOracle.isValid())
     return;
-  Move checkMove = oracle.oracle();
-  check_assert(checkMove.player() == P);
-  checkMove.setCapturePtype(state->getPieceOnBoard(checkMove.to()).ptype());
-  if (! (*state).template isAlmostValidMove<false>(checkMove))
+  Move check_move = oracle.oracle();
+  check_assert(check_move.player() == P);
+  if (! check_move.isDrop())
+    check_move.setCapturePtype(state->getPieceOnBoard(check_move.to()).ptype());
+  if (! (*state).template isAlmostValidMove<false>(check_move))
     return;
 
   if (record->moves.empty())
@@ -174,7 +175,7 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
   for (CheckMoveList::iterator p=record->moves.begin();
        p!=record->moves.end(); ++p)
   {
-    if (p->move == checkMove)
+    if (p->move == check_move)
     {
       if (! p->flags.isSet(MoveFlags::Solved))
 	record->bestMove = &*p;
@@ -187,10 +188,10 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
     goto failure_end;
 
   check_assert(record->hasBestMove()
-	       && (record->getBestMove()->move == checkMove));
+	       && (record->getBestMove()->move == check_move));
   if (! record->getBestMove()->record)
   {
-    CheckTableUtil::allocateNext(checkMove, record->getBestMove()->record, 
+    CheckTableUtil::allocateNext(check_move, record->getBestMove()->record, 
 				 table, state->getHash(), path, record);
   }
 
@@ -203,9 +204,9 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
       OracleProverDefense<P,OracleProver> 
 	oracleProver(this, record->getBestMove()->record, newOracle);
       CheckmateRecorder::setNextMove(&*record->getBestMove());
-      ApplyMoveWithPath<P>::doUndoMove(*state, path, checkMove, oracleProver);
+      ApplyMoveWithPath<P>::doUndoMove(*state, path, check_move, oracleProver);
     }
-    if (pdp.isCheckmateSuccess() && (! pdp.isPawnDropFoul(checkMove)))
+    if (pdp.isCheckmateSuccess() && (! pdp.isPawnDropFoul(check_move)))
     {
       if (! record->proofDisproof().isCheckmateSuccess()) 
       {
