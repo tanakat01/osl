@@ -29,7 +29,7 @@ namespace osl
       void showTimeLeft(const TimeKeeper&);
       void writeComment(const char *comment);
       void resign();
-      void inputError();
+      void inputError(const char *);
       void breakGame();
       void endByRepetition();
     private:

@@ -151,15 +151,8 @@ namespace record
   
   const vector<Move> Record::getMoves() const {
     vector<Move> moves;
-    const NodeRecord* node=nodeOf(0);
-    while(node->size()>0){
-      int moveIndex=node->at(0);
-      const MoveRecord* mr=moveOf(moveIndex);
-      Move move=mr->getMove();
-      moves.push_back(move);
-      //    std::cerr << move << "," << mr->getTime() << "," << mr->getComment() << std::endl;
-      node=nodeOf(mr->getNodeIndex());
-    }
+    vector<int> dummy_time;
+    getMoves(moves, dummy_time);
     return moves;
   }
 
@@ -187,6 +180,21 @@ namespace record
 
 } // namespace record
 } // namespace osl
+
+void osl::record::
+Record::getMoves(vector<Move>& moves, vector<int>& times) const 
+{
+  const NodeRecord* node=nodeOf(0);
+  while(node->size()>0){
+    const int moveIndex=node->at(0);
+    const MoveRecord* mr=moveOf(moveIndex);
+    const Move move=mr->getMove();
+    moves.push_back(move);
+    times.push_back(mr->getTime());
+    node=nodeOf(mr->getNodeIndex());
+  }
+}
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

@@ -1,10 +1,10 @@
 /* csaClient.cc
  */
 #include "osl/game_playing/csaClient.h"
-
 #include "osl/game_playing/gnuShogiClient.h"
 #include "osl/game_playing/gameState.h"
 #include "osl/game_playing/csaLogger.h"
+#include "osl/game_playing/csaStopwatch.h"
 #include "osl/record/csa.h"
 #include "osl/record/csaIOError.h"
 #include <iostream>
@@ -25,8 +25,10 @@ CsaClient::~CsaClient()
 void osl::game_playing::
 CsaClient::readAndProcessCommand()
 {
+  CsaStopwatch timer;
   std::string line;
   std::getline(is, line);
+  const long op_think_time = timer.read();
   if (! is)
   {
     throw EndGame();
@@ -34,17 +36,18 @@ CsaClient::readAndProcessCommand()
   
   if (line == "%TORYO")
   {
+    logger.resign();
     throw EndGame();
   }
 
   // TODO: %MATTA, %CHUDAN
-  const long op_think_time = csa_time.makeOpMove();
   try
   {
     const Move op_move=record::csa::strToMove(line, state->state());
     if (! state->state().isValidMove(op_move, false))
     {
       // TODO: ≤¶ºÍ¡«»¥§≠•¡•ß•√•Ø
+      logger.inputError(line.c_str());
       return;
     }
     const Sennichite result = pushMove(op_move, op_think_time);
@@ -58,6 +61,7 @@ CsaClient::readAndProcessCommand()
   catch (record::csa::CsaIOError&)
   {
     std::cerr << "bad input: " << line << "\n";
+    logger.inputError(line.c_str());
   }
   return;
 }

@@ -3,6 +3,7 @@
 #include "osl/game_playing/gnuShogiClient.h"
 #include "osl/game_playing/gameState.h"
 #include "osl/game_playing/csaLogger.h"
+#include "osl/game_playing/csaStopwatch.h"
 #include "osl/record/psn.h"
 #include <iostream>
 
@@ -22,15 +23,19 @@ GnuShogiClient::~GnuShogiClient()
 void osl::game_playing::
 GnuShogiClient::readAndProcessCommand()
 {
+  CsaStopwatch timer;
   std::string line;
   std::getline(is, line);
+  const long op_think_time = timer.read();
   if (! is)
   {
+    logger.inputError("(stream not available)");
     throw EndGame();
   }
 
   if (line == "undo")
   {
+    logger.popMove();
     popMove();
     return;
   }
@@ -56,10 +61,10 @@ GnuShogiClient::readAndProcessCommand()
     goto ignore;
   if (isdigit(line[0]) || line[1] == '*') // FIXME
   {
-    const long op_think_time = csa_time.makeOpMove();
     const Move op_move=record::psn::strToMove(line, state->state());
     if (! state->state().isValidMove(op_move))
     {
+      logger.inputError(line.c_str());
       return;
     }
     const Sennichite result = pushMove(op_move, op_think_time);
@@ -80,10 +85,11 @@ ignore:
 void osl::game_playing::
 GnuShogiClient::processComputerMove(Move best_move, int my_think_time)
 {
+  const Player turn = state->state().getTurn();
   if ((best_move.isPass())
       || (! state->state().isValidMove(best_move)))
   {
-    os << ((alt(state->state().getTurn()) == BLACK) ? "Black" : "White")
+    os << ((alt(turn) == BLACK) ? "Black" : "White")
 	      << " mates!\n";
     logger.resign();
     throw EndGame();
@@ -91,7 +97,8 @@ GnuShogiClient::processComputerMove(Move best_move, int my_think_time)
 
   const int ply = state->ply();
   os << ply << ". ... " << record::psn::show(best_move)
-	    << "  " << csa_time.getMyLeft() << std::endl << std::flush;
+     << "  " << time_keeper.timeLeft(turn) - my_think_time
+     << std::endl << std::flush;
 
   const Sennichite result = pushMove(best_move, my_think_time);
   if (result != NORMAL)

@@ -4,14 +4,14 @@
 #include "osl/game_playing/gameState.h"
 #include "osl/game_playing/computerPlayer.h"
 #include "osl/game_playing/csaLogger.h"
+#include "osl/game_playing/csaStopwatch.h"
 #include "osl/record/csaRecord.h"
 #include <iostream>
 
 osl::game_playing::
 GameManager::GameManager(ComputerPlayer *black, ComputerPlayer *white,
 			 CsaLogger& l)
-  : state(new GameState(SimpleState(HIRATE))), 
-    logger(l), csa_time(1500)  /** default: 25 min  */
+  : state(new GameState(SimpleState(HIRATE))), logger(l)
 {
   players[playerToIndex(BLACK)] = black;
   players[playerToIndex(WHITE)] = white;
@@ -22,6 +22,12 @@ GameManager::GameManager(ComputerPlayer *black, ComputerPlayer *white,
 osl::game_playing::
 GameManager::~GameManager()
 {
+}
+
+void osl::game_playing::
+GameManager::setTimeLeft(int black_time, int white_time)
+{
+  time_keeper.reset(black_time, white_time);
 }
 
 void osl::game_playing::
@@ -36,13 +42,17 @@ GameManager::load(const char *csa_filename, bool verbose)
     std::cerr << "loading " << verbose << "\n";
   CsaFile csa_file(csa_filename);
   state.reset(new GameState(csa_file.getInitialState()));
-  const vector<Move> moves = csa_file.getRecord().getMoves();
+  vector<Move> moves;
+  vector<int> times;
+  csa_file.getRecord().getMoves(moves, times);
+  assert(moves.size() == times.size());
   for (size_t i=0; i<moves.size(); ++i)
   {
     if (verbose)
-      std::cerr << record::csa::show(moves[i]) << "\n";
+      std::cerr << record::csa::show(moves[i]) << "\n"
+		<< "T" << times[i] << "\n";
     if ((! state->state().isValidMove(moves[i]))
-	|| (pushMove(moves[i],0) != NORMAL))
+	|| (pushMove(moves[i], times[i]) != NORMAL))
     {
       std::cerr << "invalid move " << i << " " << moves[i] << "\n";
       break;
@@ -55,9 +65,10 @@ GameManager::computerMove(int& consumed)
 {
   const Player turn = state->state().getTurn();
   const int time_left = time_keeper.timeLeft(turn);
+  CsaStopwatch timer;
   const Move best_move
     = player(turn)->selectBestMove(*state, time_left);
-  consumed = csa_time.makeMyMove();
+  consumed = timer.read();
   return best_move;
 }
 
