@@ -5,6 +5,9 @@
 
 #include "osl/piece.h"
 
+#ifndef NDEBUG
+#  define HASH_KEY_128_BIT
+#endif
 namespace osl
 {
   /**
@@ -14,7 +17,7 @@ namespace osl
   class HashKey{
   private:
     /** v[0] の下位一ビットは手番用途に開けておく */
-#ifndef NDEBUG
+#ifdef HASH_KEY_128_BIT
     unsigned int v[4];
 #else
     unsigned int v[3];
@@ -39,7 +42,7 @@ namespace osl
       v[0] += r.v[0];
       v[1] += r.v[1];
       v[2] += r.v[2];
-#ifndef NDEBUG
+#ifdef HASH_KEY_128_BIT
       v[3] += r.v[3];
 #endif
       return *this;
@@ -48,7 +51,7 @@ namespace osl
       v[0] -= r.v[0];
       v[1] -= r.v[1];
       v[2] -= r.v[2];
-#ifndef NDEBUG
+#ifdef HASH_KEY_128_BIT
       v[3] -= r.v[3];
 #endif
       return *this;
@@ -64,7 +67,7 @@ namespace osl
     return (l.value(0)==r.value(0))
       && (l.value(1)==r.value(1))
       && (l.value(2)==r.value(2))
-#ifndef NDEBUG
+#ifdef HASH_KEY_128_BIT
       && (l.value(3)==r.value(3))
 #endif
       ;
