@@ -3,6 +3,7 @@
 #include "osl/numEffectState.h"
 #include "osl/effectUtil.h"
 #include "osl/moveVector.h"
+#include "osl/applyMove.h"
 #include "osl/record/csa.h"
 #include "osl/utility/legalMoves.h"
 #include <boost/random/mersenne_twister.hpp>
@@ -63,7 +64,7 @@ int main()
     }
     const Move my_move = selectMove(state, moves);
     assert(state.isValidMove(my_move));
-    state.doMove(my_move);
+    ApplyMoveOfTurn::doMove(state, my_move);
 
     showState(state);
     csaShow(std::cout, my_move);
@@ -83,7 +84,7 @@ int main()
     if (! state.isValidMove(op_move))
       break;
     
-    state.doMove(op_move);
+    ApplyMoveOfTurn::doMove(state, op_move);
 
     showState(state);
     csaShow(std::cout, op_move);

@@ -8,6 +8,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/numEffectState.h"
 #include "osl/moveVector.h"
+#include "osl/applyMove.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -135,7 +136,7 @@ static void testFile(const std::string& fileName)
     }
 
     Move move=moves[i];
-    state.doMove(move);
+    ApplyMoveOfTurn::doMove(state, move);
   }
 }
 

@@ -100,7 +100,7 @@ CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
         attackDefenceAroundKing.o
 STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \
 	preconditioner.o matrixMultiplier.o sparseRegressionMultiplier.o \
-	twoDimensionalStatistics.o histogram.o ratio.o
+	twoDimensionalStatistics.o histogram.o ratio.o activityCount.o
 UTILITY_OBJS = legalMoves.o indirectEffect.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))

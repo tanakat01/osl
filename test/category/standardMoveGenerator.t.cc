@@ -10,6 +10,8 @@
 #include "osl/pieceEval.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
+#include "osl/applyMove.h"
+
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <boost/scoped_array.hpp>
@@ -148,7 +150,7 @@ static void testFile(std::string const& fileName)
     }
     CPPUNIT_ASSERT(found.getLogProb() < 1600);
 
-    state.doMove(move);
+    ApplyMoveOfTurn::doMove(state, move);
     history.push(move);
   }
   if (! isShortTest)

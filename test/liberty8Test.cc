@@ -3,7 +3,7 @@
 #include "osl/numEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
-#include <iostream>
+#include "osl/applyMove.h"
 #include <fstream>
 #include <iomanip>
 #include <cppunit/TestCase.h>
@@ -86,7 +86,6 @@ void liberty8Test::testLongEffectTable(){
     LongEffect8 longEffect=
       liberty8Table.getLongEffect<WHITE>(LANCE,newPosition(1,6),
 					 newPosition(1,8));
-    //    std::cout << longEffect << std::endl;
     // Dはdirect
     CPPUNIT_ASSERT_EQUAL(newOffset(0,1),
 			 longEffect.getOffset());
@@ -101,7 +100,6 @@ void liberty8Test::testLongEffectTable(){
     LongEffect8 longEffect=
       liberty8Table.getLongEffect<BLACK>(PROOK,newPosition(3,1),
 					 newPosition(6,2));
-    //    std::cout << longEffect << std::endl;
     // Dはdirect
     CPPUNIT_ASSERT_EQUAL(newOffset(-1,-1),
 			 longEffect.getOffset());
@@ -160,14 +158,9 @@ void liberty8Test::testBasic(){
 		   (DirectionTraits<UR>::mask|
 		    DirectionTraits<U>::mask|
 		    DirectionTraits<UL>::mask|
-		    DirectionTraits<R>::mask)
-		   ||
-		   (std::cout << liberty8White << std::endl,0)
-		   );
+		    DirectionTraits<R>::mask));
     Liberty8<BLACK> liberty8Black(state,state.getKingPosition<BLACK>());
-    CPPUNIT_ASSERT(liberty8Black.getMask() == DirectionTraits<R>::mask
-		   ||(std::cout << liberty8Black << std::endl,0)
-		   );
+    CPPUNIT_ASSERT(liberty8Black.getMask() == DirectionTraits<R>::mask);
   }
   {
     SimpleState state=CsaString(
@@ -192,10 +185,7 @@ void liberty8Test::testBasic(){
 ).getInitialState();
     Liberty8<WHITE> liberty8White(state,state.getKingPosition<WHITE>());
     CPPUNIT_ASSERT(liberty8White.getMask()==
-		   DirectionTraits<U>::mask
-		   ||
-		   (std::cout << liberty8White << std::endl,0)
-		   );
+		   DirectionTraits<U>::mask);
   }
   {
     SimpleState state=CsaString(
@@ -222,10 +212,7 @@ void liberty8Test::testBasic(){
 ).getInitialState();
     Liberty8<WHITE> liberty8White(state,state.getKingPosition<WHITE>());
     CPPUNIT_ASSERT(liberty8White.getMask()==
-		   DirectionTraits<L>::mask
-		   ||
-		   (std::cout << liberty8White << std::endl,0)
-		   );
+		   DirectionTraits<L>::mask);
   }
   {
     // 竜が2方向に長い利きを持つ珍しい例
@@ -247,10 +234,7 @@ void liberty8Test::testBasic(){
 ).getInitialState();
     Liberty8<BLACK> liberty8White(state,state.getKingPosition<BLACK>());
     CPPUNIT_ASSERT(liberty8White.getMask()==
-		   DirectionTraits<DR>::mask
-		   ||
-		   (std::cout << liberty8White << std::endl,0)
-		   );
+		   DirectionTraits<DR>::mask);
   }
 }
 
@@ -268,16 +252,12 @@ static void checkKingLiberty8(State const& state, const State2& state2)
        !state.template 
        hasEffectByWithRemove<PlayerTraits<P>::opponent>(to,kingPosition))
     {
-      CPPUNIT_ASSERT((liberty.getMask()&(1<<i))!=0 ||
-		     (std::cout << std::endl <<state << state.getPieceAt(kingPosition) << "," << dir << std::endl << to << "," << liberty <<std::endl,0)
-		     );
+      CPPUNIT_ASSERT((liberty.getMask()&(1<<i))!=0);
       CPPUNIT_ASSERT((liberty2.getMask()&(1<<i))!=0);
     }
     else
     {
-      CPPUNIT_ASSERT((liberty.getMask()&(1<<i))==0 ||
-		     (std::cout << std::endl <<state << state.getPieceAt(kingPosition) << "," << dir << std::endl << to << "," << liberty <<std::endl,0)
-		     );
+      CPPUNIT_ASSERT((liberty.getMask()&(1<<i))==0);
       CPPUNIT_ASSERT((liberty.getMask()&(1<<i))==0);
     }
   }
@@ -296,7 +276,7 @@ static void testFile(const std::string& fileName)
     checkKingLiberty8<State,State2,BLACK>(state1, state2);
     checkKingLiberty8<State,State2,WHITE>(state1, state2);
     Move move=moves[i];
-    state.doMove(move);
+    ApplyMoveOfTurn::doMove(state, move);
   }
 }
 
@@ -317,3 +297,8 @@ void liberty8Test::testCsaFiles(){
     testFile<SimpleState, NumEffectState>("../data/kifdat/" + fileName);
   }
 }
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

@@ -10,21 +10,17 @@
 #include "osl/pieceMask.h"
 #include "osl/move.h"
 #include "osl/player.h"
-#include "osl/state.h"
 #include "osl/loki.h"
 #include "osl/handicap.h"
 #include "osl/carray.h"
-#include "osl/doUndoMoveLock.h"
 #include "osl/effect_action/pieceFilter.h"
+#include "osl/applyDoUndoXMove.h"
+#include "osl/doUndoMoveLockForward.h"
 
 #include <iosfwd>
 
 namespace osl
 {
-
-  template <class State>  struct DoUndoMoveLockSimple;
-  template <class State>  struct DoUndoMoveLockCapture;
-  template <class State>  struct DoUndoMoveLockDrop;
   /**
    * 常に偽となる functor
    */
@@ -558,8 +554,6 @@ namespace osl
 
     /** dump: 自分を cerr に表示する。abort 前などにデバッグに使う */
     bool dump() const;
-    /** */
-    void doMove(Move move);
     void doSimpleMove(Position from, Position to, int promoteMask);
     void doDropMove(Position to,Ptype ptype);
     void doCaptureMove(Position from, Position to, Piece target,int promoteMask);
@@ -973,52 +967,9 @@ namespace osl
     epilogue(s, from, to, target, oldPiece, num0, num1, num1Index, num1Mask);
   }
 
-  template<>
-  class DoUndoMoveLockSimple<SimpleState> : public DoUndoMoveLockCleanUp
-  {
-    SimpleState& state;
-    Position from, to;
-    Piece oldPiece;
-    int num;
-  public:
-    DoUndoMoveLockSimple(SimpleState& s, 
-			 Position f, Position t, int promoteMask);
-    ~DoUndoMoveLockSimple();
-  };
-
-  template<>
-  class DoUndoMoveLockDrop<SimpleState> : public DoUndoMoveLockCleanUp
-  {
-    SimpleState& state;
-    Position to;
-    Piece oldPiece;
-    int num, numIndex, numLow;
-  public:
-    DoUndoMoveLockDrop(SimpleState& state, 
-		       Position to, Ptype ptype);
-    ~DoUndoMoveLockDrop();
-  };
-  
-  template<>
-  class DoUndoMoveLockCapture<SimpleState> : public DoUndoMoveLockCleanUp
-  {
-    SimpleState& state;
-    Position from, to;
-    Piece target;
-    Piece oldPiece;
-    int num0, num1;
-    int num1Index;
-    mask_t num1Mask;
-    Ptype capturePtype;
-  public:
-    DoUndoMoveLockCapture(SimpleState& state, 
-			  Position from, Position to, Piece target,
-			  int promoteMask);
-    ~DoUndoMoveLockCapture();
-  };
-
-
-  
+  template<> class DoUndoMoveLockSimple<SimpleState>;
+  template<> class DoUndoMoveLockDrop<SimpleState>;
+  template<> class DoUndoMoveLockCapture<SimpleState>;
 
 } // namespace osl
 

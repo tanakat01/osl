@@ -7,7 +7,6 @@
 #include "osl/numSimpleEffect.tcc"
 #include "osl/doUndoMoveLock.h"
 #include "osl/doUndoMoveLock.tcc"
-#include "osl/state.h"
 
 namespace osl
 {

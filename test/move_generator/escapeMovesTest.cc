@@ -7,6 +7,7 @@
 #include "osl/moveVector.h"
 #include "osl/numEffectState.h"
 #include "osl/doUndoMoveLock.h"
+#include "osl/applyMove.h"
 
 // typedef osl::SimpleState test_state_t;
 typedef osl::NumEffectState test_state_t;
@@ -415,7 +416,7 @@ static void testMoveFile(const std::string& fileName){
     }
     Move move=moves[i];
     //    std::cerr << "Before : " << neState.pawnMask[0] << "," << neState.pawnMask[1] << std::endl;
-    neState.doMove(move);
+    ApplyMoveOfTurn::doMove(neState, move);
     //    std::cerr << "After : " << neState.pawnMask[0] << "," << neState.pawnMask[1] << std::endl;
     assert(neState.isConsistent(true) ||
 	   (std::cerr << move << std::endl << neState << std::endl,0)

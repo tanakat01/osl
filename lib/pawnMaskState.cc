@@ -153,11 +153,6 @@ std::ostream& osl::operator<<(std::ostream& os,const PawnMaskState& state){
   return os;
 }
 
-void osl::PawnMaskState::doMove(Move move)
-{
-  ApplyMoveOfTurn::doMove(*this,move);
-}
-  
 void osl::PawnMaskState::doSimpleMove(Position from, Position to, int promoteMask)
 {
   Piece oldPiece;

@@ -6,6 +6,7 @@
 #include "osl/record/kisen.h"
 #include "osl/numEffectState.h"
 #include "osl/effectUtil.h"
+#include "osl/applyMove.h"
 
 #include <iostream>
 #include <cstdlib>
@@ -34,7 +35,7 @@ void processKifu (osl::vector<Move> const& moves)
 	std::cerr << "e"; // state;
 	break;
       }
-      state.doMove(moves[i]);
+      ApplyMoveOfTurn::doMove(state, moves[i]);
       std::cout << state << std::endl;
     }
   std::cout << state << std::endl;

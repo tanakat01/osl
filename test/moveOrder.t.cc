@@ -6,6 +6,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/moveVector.h"
 #include "osl/numEffectState.h"
+#include "osl/applyMove.h"
 #include <string>
 #include <fstream>
 #include <iostream>
@@ -73,7 +74,7 @@ void MoveOrderTest::testOrder(const std::string& fileName)
     CPPUNIT_ASSERT(hasSameMember(sorted, curMoves));
 
     const Move move=moves[i];
-    state.doMove(move);
+    ApplyMoveOfTurn::doMove(state, move);
   }
 }
 

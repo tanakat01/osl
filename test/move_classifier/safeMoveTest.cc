@@ -6,6 +6,7 @@
 #include "osl/moveVector.h"
 #include "osl/numEffectState.h"
 #include "osl/doUndoMoveLock.h"
+#include "osl/applyMove.h"
 #include <iostream>
 #include <fstream>
 #include <cppunit/TestCase.h>
@@ -136,7 +137,7 @@ static void testMoveFile(const std::string& fileName){
 
 			<< (SafeMove<WHITE>::isMember(state,getPtype(move),getFrom(move),getTo(move))) << std::endl ,0));
     }
-    state.doMove(moves[i]);
+    ApplyMoveOfTurn::doMove(state, moves[i]);
   }
 }
 void SafeMoveTest::testFile(){

@@ -11,6 +11,7 @@
 #include "osl/hashEffectState.h"
 #include "osl/moveVector.h"
 #include "osl/effectUtil.h"
+#include "osl/applyMove.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <string>
@@ -156,7 +157,7 @@ void PawnDropCheckmateTest::testFile(const std::string& filename)
   vector<osl::Move> moves = rec.getMoves();
   for (size_t i=0; i<moves.size(); i++)
   {
-    state.doMove(moves[i]);
+    ApplyMoveOfTurn::doMove(state, moves[i]);
     const Player turn = state.getTurn();
     if (EffectUtil::isKingInCheck(turn, state))
       break;

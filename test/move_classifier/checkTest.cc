@@ -7,6 +7,7 @@
 #include "osl/moveVector.h"
 #include "osl/numEffectState.h"
 #include "osl/doUndoMoveLock.h"
+#include "osl/applyMove.h"
 #include <iostream>
 #include <fstream>
 #include <cppunit/TestCase.h>
@@ -101,7 +102,7 @@ static void testMoveFile(const std::string& fileName){
 		     || (std::cerr << state << std::endl << move 
 			 << std::endl,0));
     }
-    state.doMove(moves[i]);
+    ApplyMoveOfTurn::doMove(state, moves[i]);
   }
 }
 void CheckTest::testFile(){

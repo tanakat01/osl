@@ -4,6 +4,7 @@
 #include "osl/move_classifier/check.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/effectUtil.h"
+#include "osl/applyMove.h"
 #include <iostream>
 #include <fstream>
 #include <iomanip>
@@ -125,7 +126,7 @@ void RepetitionCounterTest::testDraw()
     else
       CPPUNIT_ASSERT_EQUAL(DRAW, counter.isSennichite(state, m));
     counter.push(state, m);
-    state.doMove(m);
+    ApplyMoveOfTurn::doMove(state, m);
   }
 }
 
@@ -175,7 +176,7 @@ void RepetitionCounterTest::testLose()
     else
       CPPUNIT_ASSERT_EQUAL(BLACK_LOSE, counter.isSennichite(state, m));
     counter.push(state, m);
-    state.doMove(m);
+    ApplyMoveOfTurn::doMove(state, m);
   }
 }
 
@@ -224,7 +225,7 @@ void RepetitionCounterTest::testLose2()
     else
       CPPUNIT_ASSERT_EQUAL(BLACK_LOSE, counter.isSennichite(state, m));
     counter.push(state, m);
-    state.doMove(m);
+    ApplyMoveOfTurn::doMove(state, m);
   }
 }
 
@@ -255,7 +256,7 @@ void RepetitionCounterTest::testFile(const std::string& filename)
     counter.pop(turn, new_key);
     counter.push(state, move);
     CPPUNIT_ASSERT(copy == counter);
-    state.doMove(move);
+    ApplyMoveOfTurn::doMove(state, move);
     states.push_back(state);
     const int repeated = counter.countRepetition(key);
     if (repeated > 1)

@@ -151,7 +151,7 @@ static void testHashUniqueness(const std::string& fileName){
   vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     Move move=moves[i];
-    hState.doMove(move);
+    ApplyMoveOfTurn::doMove(hState, move);
     CPPUNIT_ASSERT(hState.isConsistent());
 
     const HashKey& key = hState.getHash();

@@ -462,10 +462,6 @@ namespace osl
     return std::cerr << *this << "\n";
   }
   
-  void SimpleState::doMove(Move move){
-    ApplyMoveOfTurn::doMove(*this,move);
-  }
-
   void SimpleState::doSimpleMove(Position from, Position to, int promoteMask)
   {
     Piece oldPiece;
@@ -552,6 +548,51 @@ namespace osl
     os << state.getTurn() << std::endl;
     return os;
   }
+
+  template<>
+  class DoUndoMoveLockSimple<SimpleState> : public DoUndoMoveLockCleanUp
+  {
+    SimpleState& state;
+    Position from, to;
+    Piece oldPiece;
+    int num;
+  public:
+    DoUndoMoveLockSimple(SimpleState& s, 
+			 Position f, Position t, int promoteMask);
+    ~DoUndoMoveLockSimple();
+  };
+
+  template<>
+  class DoUndoMoveLockDrop<SimpleState> : public DoUndoMoveLockCleanUp
+  {
+    SimpleState& state;
+    Position to;
+    Piece oldPiece;
+    int num, numIndex, numLow;
+  public:
+    DoUndoMoveLockDrop(SimpleState& state, 
+		       Position to, Ptype ptype);
+    ~DoUndoMoveLockDrop();
+  };
+  
+  template<>
+  class DoUndoMoveLockCapture<SimpleState> : public DoUndoMoveLockCleanUp
+  {
+    SimpleState& state;
+    Position from, to;
+    Piece target;
+    Piece oldPiece;
+    int num0, num1;
+    int num1Index;
+    mask_t num1Mask;
+    Ptype capturePtype;
+  public:
+    DoUndoMoveLockCapture(SimpleState& state, 
+			  Position from, Position to, Piece target,
+			  int promoteMask);
+    ~DoUndoMoveLockCapture();
+  };
+
 
   DoUndoMoveLockSimple<SimpleState>::
   DoUndoMoveLockSimple(SimpleState& s, 

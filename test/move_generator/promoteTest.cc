@@ -10,6 +10,7 @@
 #include "osl/move.h"
 #include "osl/moveVector.h"
 #include "osl/numEffectState.h"
+#include "osl/applyMove.h"
 typedef osl::NumEffectState test_state_t;
 #include <fstream>
 #include <iostream>
@@ -219,7 +220,7 @@ static void testFile(const std::string& fileName)
 			);
       }
     }
-    eState.doMove(moves[i]);
+    ApplyMoveOfTurn::doMove(eState, moves[i]);
   }
 }
 

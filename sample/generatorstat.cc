@@ -14,6 +14,7 @@
 #include "osl/record/csaIOError.h"
 #include "osl/kanjiPrint.h"
 #include "osl/utility/legalMoves.h"
+#include "osl/applyMove.h"
 #include <boost/format.hpp>
 #include <iostream>
 #include <string>
@@ -295,7 +296,7 @@ void testFile(const char *filename)
 	totalAllProbAverage.add(p->getLogProb());
       }
     }
-    state.doMove(move);
+    ApplyMoveOfTurn::doMove(state, move);
     history.push(move);
   }
   if (verbose)

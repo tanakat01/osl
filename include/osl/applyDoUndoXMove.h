@@ -1,13 +1,14 @@
-/* simple.h
+/* applyDoUndoXMove.h
  */
-#ifndef _STATE_H
-#define _STATE_H
-#include "osl/move.h"
-#include "osl/piece.h"
+#ifndef _APPLYDOUNDOXMOVE_H
+#define _APPLYDOUNDOXMOVE_H
 #include "osl/player.h"
 
 namespace osl
 {
+  // Implementations are specifyc for evrey States.
+  // It is important not to provide default implementations,
+  // so as to detect missing implementation in compilation error
   template <Player P,class State>
   struct ApplyDoUndoSimpleMove;
   template <Player P,class State>
@@ -16,7 +17,7 @@ namespace osl
   struct ApplyDoUndoDropMove;
 
 }
-#endif /* _STATE_H */
+#endif /* _APPLYDOUNDOXMOVE_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

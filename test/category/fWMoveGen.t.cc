@@ -3,6 +3,8 @@
 #include "osl/moveLogProbSet.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csa.h"
+#include "osl/applyMove.h"
+
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <string>
@@ -36,7 +38,7 @@ static void testFile(std::string const& fileName)
     MoveLogProbSet generated;
     CategoryListUtil::gatherAllMoves<FWMoveGen>(env, generated);
     CPPUNIT_ASSERT(generated.find(moves[i]));
-    state.doMove(moves[i]);
+    ApplyMoveOfTurn::doMove(state, moves[i]);
   }
 }
 

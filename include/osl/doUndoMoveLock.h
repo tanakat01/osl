@@ -3,18 +3,12 @@
 #ifndef _DOUNDOMOVELOCK_H
 #define _DOUNDOMOVELOCK_H
 
+#include "osl/doUndoMoveLockForward.h"
 #include "osl/move.h"
 #include <boost/scoped_ptr.hpp>
 namespace osl
 {
   class SimpleState;
-
-  // Implementations are provided for evrey States.
-  // It is important not to provide default implementations,
-  // so as to detect missing implementation in compilation error
-  template <class State>  struct DoUndoMoveLockSimple;
-  template <class State>  struct DoUndoMoveLockCapture;
-  template <class State>  struct DoUndoMoveLockDrop;
 
   struct DoUndoMoveLockCleanUp
   {

@@ -6,11 +6,18 @@
 #include "osl/pairEvalHashEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
+
 #include "osl/doUndoMoveLock.h"
-#include "osl/doUndoMoveLock.tcc"
-#include "osl/eval.tcc"
 #include "osl/doUndoMoveStack.h"
 #include "doUndoMoveLockTest.h"
+
+// 以下は lib で DoUndoMoveLock(PairEvalHashEffectState,..)
+// を instantiate していないために必要
+#include "osl/doUndoMoveLock.tcc"
+#include "osl/numSimpleEffect.tcc"
+#include "osl/hash.tcc"
+#include "osl/hash.tcc"
+#include "osl/eval.tcc"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

@@ -6,8 +6,8 @@
 #include "osl/simpleState.h"
 #include "osl/numBitmapEffect.h"
 #include "osl/carray.h"
-#include "osl/doUndoMoveLock.h"
-#include "osl/applyMove.h"
+#include "osl/doUndoMoveLockForward.h"
+#include "osl/applyDoUndoXMove.h"
 
 #include <boost/static_assert.hpp>
 
@@ -100,13 +100,6 @@ namespace osl
     return !(et1==et2);
   }
 
-  template <Player P,class State>
-  struct ApplyDoUndoSimpleMove;
-  template <Player P,class State>
-  struct ApplyDoUndoCaptureMove;
-  template <Player P,class State>
-  struct ApplyDoUndoDropMove;
-
   template<class State>
   class NumSimpleEffect;
   template<class State>
@@ -177,8 +170,6 @@ namespace osl
      * captureのnumが得られないので駄目
      */
     void doCaptureMove(Position from, Position to, Piece target,int promoteMask);
-    void doMove(Move move)
-    { ApplyMoveOfTurn::doMove(*this,move); }
     /**
      * あるマスにあるDirectionでの長い利きがあるかどうか.
      * 64bit版対応済み
@@ -785,6 +776,13 @@ namespace osl
 	     num0, num1, num1Index,num1Mask);
   }
 
+  template <class BaseState>
+  class DoUndoMoveLockSimple<NumSimpleEffect<BaseState> >;
+  template <class BaseState>
+  class DoUndoMoveLockDrop<NumSimpleEffect<BaseState> >;
+  template <class BaseState>
+  class DoUndoMoveLockCapture<NumSimpleEffect<BaseState> >;
+  
 }
 #endif // _NUM_SIMPLE_EFFECT_H
 // ;;; Local Variables:
