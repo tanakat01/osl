@@ -117,6 +117,7 @@ namespace osl
       template <Player P>
       int search(eval_t ev, Move last_move)
       {
+	assert(last_move.player() == alt(P));
 	assert(state.getTurn() == P);
 	return search<P>(base_t::windowMax(alt(P)), base_t::windowMax(P), 
 			 ev, last_move);
@@ -132,6 +133,7 @@ namespace osl
       template <Player P>
       int search(NullWindow window, eval_t ev, Move last_move)
       {
+	assert(last_move.player() == alt(P));
 	const int pawn_value = eval_t::captureValue(newPtypeO(alt(P),PAWN));
 	const int alpha = EvalTraits<P>::max
 	  (base_t::windowMax(alt(P)), 
@@ -144,6 +146,7 @@ namespace osl
       template <Player P>
       int search(const AlphaBetaWindow& window, eval_t ev, Move last_move)
       {
+	assert(last_move.player() == alt(P));
 	return search<P>(window.alpha(), window.beta(), ev, last_move);
       }
       template <Player P>
