@@ -11,6 +11,7 @@
 #include "osl/record/csa.h"
 #include "osl/pieceTable.h"
 #include <iostream>
+#include <stdexcept>
 
 namespace osl 
 {
@@ -136,6 +137,10 @@ void osl::SimpleState::init() {
 
 void osl::SimpleState::init(Handicap h) {
   init();
+  if (h != HIRATE) {
+    std::cerr << "unsupported handicap\n";
+    throw std::runtime_error("unsupported handicap");
+  }
   // Êâ
   for (int x=9;x>0;x--) {
     setPiece(BLACK,Position(x,7),PAWN);

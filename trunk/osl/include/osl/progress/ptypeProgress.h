@@ -22,7 +22,7 @@ namespace osl
     public:
       PtypeProgressTable();
       ~PtypeProgressTable();
-      int getVal(PtypeO ptypeo,Position pos) const{
+      int progress(PtypeO ptypeo,Position pos) const{
 	return pos2Val[ptypeo-PTYPEO_MIN][pos.index()];
       }
     };
@@ -33,38 +33,40 @@ namespace osl
       int val;
     public:
       explicit PtypeProgress(SimpleState const& state);
-      int getVal() const{ return val; }
+      int progress() const{ return val; }
+    private:
       void addVal(int d) { val+=d; }
+    public:
       static int getProgress(const SimpleState& state)
       {
 	const PtypeProgress progress(state);
-	return progress.getVal();
+	return progress.progress();
       }
       void doSimpleMove(const SimpleState& state,Position from, Position to, 
-			int promoteMask)
+			int /*promote_mask*/)
       {
 	const Piece moving = state.getPieceOnBoard(from);
 	const PtypeO ptypeo = moving.ptypeO(); // 現在 promote は値に影響しない
-	val += Ptype_Progress_Table.getVal(ptypeo,to)
-	  - Ptype_Progress_Table.getVal(ptypeo,from);
+	val += Ptype_Progress_Table.progress(ptypeo,to)
+	  - Ptype_Progress_Table.progress(ptypeo,from);
       }
       void doDropMove(const SimpleState& state,Position to,Ptype ptype)
       {
 	PtypeO ptypeo = newPtypeO(state.getTurn(), ptype);
-	val += Ptype_Progress_Table.getVal(ptypeo,to)
-	  - Ptype_Progress_Table.getVal(ptypeo,Position::STAND());
+	val += Ptype_Progress_Table.progress(ptypeo,to)
+	  - Ptype_Progress_Table.progress(ptypeo,Position::STAND());
       }
       void doCaptureMove(const SimpleState& state,Position from, Position to, 
-			 Piece target,int promoteMask)
+			 Piece target,int /*promote_mask*/)
       {
 	const Piece moving = state.getPieceOnBoard(from);
 	const PtypeO ptypeo = moving.ptypeO(); // 現在 promote は値に影響しない
 	const PtypeO capturePtypeO = target.ptypeO();
 
-	val += Ptype_Progress_Table.getVal(capturePtypeO, Position::STAND())
-	  - Ptype_Progress_Table.getVal(capturePtypeO, to)
-	  + Ptype_Progress_Table.getVal(ptypeo, to)
-	  - Ptype_Progress_Table.getVal(ptypeo, from);
+	val += Ptype_Progress_Table.progress(capturePtypeO, Position::STAND())
+	  - Ptype_Progress_Table.progress(capturePtypeO, to)
+	  + Ptype_Progress_Table.progress(ptypeo, to)
+	  - Ptype_Progress_Table.progress(ptypeo, from);
       }
 
       bool operator==(const PtypeProgress rhs) const { return val == rhs.val; }

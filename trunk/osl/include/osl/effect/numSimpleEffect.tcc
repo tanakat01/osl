@@ -9,7 +9,8 @@
 
 template<class State>
 void osl::effect::
-NumSimpleEffectTable<State>::xorBlockAt(const State& state,Position pos,PtypeO ptypeo)
+NumSimpleEffectTable<State>::xorBlockAt(const State& state,Position pos,
+					PtypeO /*ptypeo*/)
 {
   mask_t mask1 =((effects[pos.index()].getMask(1))
 		 & NumSimpleEffectUtil::longEffectMask());

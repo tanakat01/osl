@@ -54,7 +54,7 @@ setInitialGuess()
 
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 osl::Move osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
-computeBestMoveIteratively(int limit, Move lastMove, const int step, 
+computeBestMoveIteratively(int limit, Move last_move, const int step, 
 			   const int initialLimit, int nodeLimit, 
 			   const RealTime& timer)
 {
@@ -69,7 +69,7 @@ computeBestMoveIteratively(int limit, Move lastMove, const int step,
       if (base_t::table->isVerbose())
 	std::cerr << "iteration " << limitIterative 
 		  << " " << timer.getTimeLeftApprox() << " left\n";
-      bestMove = computeBestMove(limitIterative,lastMove,timer);
+      bestMove = computeBestMove(limitIterative,last_move,timer);
 #ifndef DONT_USE_CHECKMATE
       base_t::recorder.checkmateStatus(checkmateSearcher.searcher(BLACK).getTotalNodeCount());
       base_t::recorder.checkmateStatus(checkmateSearcher.searcher(WHITE).getTotalNodeCount());
@@ -88,7 +88,7 @@ computeBestMoveIteratively(int limit, Move lastMove, const int step,
     if (base_t::table->isVerbose())
       std::cerr << "final iteration " << limit
 		<< " " << timer.getTimeLeftApprox() << " left\n";
-    return computeBestMove(limit,lastMove,timer);
+    return computeBestMove(limit,last_move,timer);
   }
   catch (std::exception& e)
   {
@@ -109,7 +109,7 @@ computeBestMoveIteratively(int limit, Move lastMove, const int step,
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
 osl::Move osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
-computeBestMoveOfPlayer(int limit, Move lastMove)
+computeBestMoveOfPlayer(int limit)
 {
   assert(lastF % 2);
   base_t::recorder.startSearch(limit);

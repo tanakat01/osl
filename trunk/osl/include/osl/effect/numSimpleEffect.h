@@ -507,10 +507,10 @@ namespace osl
      * @param P(template) - 現在の手番(したがって, 前回のmoveはalt(P))
      */
     template<Player P>
-    bool lastMoveIsCheck(Move lastMove,Piece &attackPiece) const
+    bool lastMoveIsCheck(Move /*last_move*/,  Piece& attack_piece) const
     {
       return hasEffectBy<PlayerTraits<P>::opponent>
-	(getPieceOf(KingTraits<P>::index).position(),attackPiece);
+	(getPieceOf(KingTraits<P>::index).position(),attack_piece);
     }
   };
 

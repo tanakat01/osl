@@ -123,7 +123,7 @@ namespace osl
       void addMask(State const& state,Position target,NearMask nearMask,U);
 
       template<typename State>
-      void addMask(State const& state,Position target,NearMask nearMask,ptl::NullPtype){}
+      void addMask(State const&, Position, NearMask, ptl::NullPtype){}
 
       template<typename State,Ptype T,typename Tail>
       void addMask(State const& state,Position target,NearMask nearMask,ptl::PtypeList<T,Tail>){

@@ -10,7 +10,7 @@ namespace osl
 template <osl::Player P>
 template <bool hasException>
 bool osl::move_classifier::KingOpenMove<P>::
-isMember(const SimpleState& state, Ptype ptype,Position from, Position to,
+isMember(const SimpleState& state, Ptype, Position from, Position to,
 	 Position exceptFor)
 {
   assert(! from.isPieceStand());

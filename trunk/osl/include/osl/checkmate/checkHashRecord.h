@@ -279,7 +279,7 @@ namespace osl
       }
     public:
       /** 親が等しいことを確認 */
-      void confirmParent(CheckHashRecord *parent, bool isAttackNode)
+      void confirmParent(CheckHashRecord *parent)
       {
 	check_assert(this->parent && parent);
 	if (this->parent != parent)

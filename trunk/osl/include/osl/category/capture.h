@@ -23,7 +23,7 @@ namespace osl
       static Interpolator<PieceValueTable> probTable;
       BOOST_STATIC_ASSERT(PtypeTraits<PTYPE>::isBasic);	// ºÍ»¥§≠
       static const char *getName();
-      static bool isInCategory(const CategoryEnv& env, Move move)
+      static bool isInCategory(const CategoryEnv& /*env*/, Move move)
       {
 	const Ptype target = move.capturePtype();
 	return (target != PTYPE_EMPTY) && (unpromote(target) == PTYPE);

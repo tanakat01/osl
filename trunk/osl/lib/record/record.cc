@@ -40,7 +40,7 @@ namespace record
   void Record::load(IRecordStream& irs){
     irs.load(this);
   }
-  void Record::save(ORecordStream& irs){
+  void Record::save(ORecordStream& /*irs*/){
     // irs.save(this);
   }
   

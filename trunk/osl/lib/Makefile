@@ -23,7 +23,9 @@ OTHERFLAGS =  -w1 -DNDEBUG
 endif
 else
 # gcc
-OTHERFLAGS = -pipe -Wall -Werror $(DEBUGFLAGS) $(CPUOPTION)
+OTHERFLAGS = -pipe -Wall -Wwrite-strings -Wcast-qual -Werror $(DEBUGFLAGS) $(CPUOPTION)
+# -W 反引分釐恟及煞屢互請月
+# OTHERFLAGS = -pipe -Wall -W $(DEBUGFLAGS) $(CPUOPTION)
 ifdef DEBUG
 CXXOPTFLAGS ?= -O0 -DDEBUG  -DCHECKMATE_DEBUG
 else
@@ -67,7 +69,7 @@ OBJS = 	\
 	state/numEffectState.o state/hashEffectState.o \
 	state/pairEvalHashEffectState.o state/simpleState.o \
 	state/compositEvalHashEffectState.o \
-	progress/ptypeProgress.o \
+	progress/ptypeProgress.o progress/effect5x3.o \
 	ptypeList.o ptype.o position.o player.o piece.o \
 	offset.o offset32.o pieceTable.o boardTable.o ptypeTable.o \
 	move.o direction.o  positionCompressor.o \

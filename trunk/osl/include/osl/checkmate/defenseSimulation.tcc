@@ -32,7 +32,7 @@ namespace osl
 	: result(r), prover(p), state(s), oracle(o), path(pa), lastMove(last)
       {
       }
-      void operator()(Position p)
+      void operator()(Position)
       {
 	Move escapeMove; // 本当は不要 interface 増やす?
 	*result = (*prover).template proofEscape<P>

@@ -14,10 +14,10 @@ namespace osl
   protected:
     misc::Mask64 mask;
   public:
-    static int numToIndex(int num){ return 0; }
-    static int numToOffset(int num){ return num; }
+    static int numToIndex(int) { return 0; }
+    static int numToOffset(int num) { return num; }
     PieceMask64() { resetAll(); }
-    explicit PieceMask64(misc::Mask64 const& m):mask(m) {}
+    explicit PieceMask64(misc::Mask64 const& m) : mask(m) {}
   protected:
     misc::Mask64& writableMask(int) { return mask; }
   public:

@@ -77,7 +77,7 @@ namespace record
 
   const vector<Move> KisenFile::getMoves(size_t index)
   {
-    assert(0<=index && index<size());
+    assert(index<size());
     vector<Move> moves;
     if (index == 172518) 	// 不良データ
 	return moves;

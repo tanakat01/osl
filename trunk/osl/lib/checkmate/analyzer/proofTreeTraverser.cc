@@ -18,7 +18,7 @@ ProofTreeTraverser::~ProofTreeTraverser()
 }
 
 void osl::checkmate::analyzer::
-ProofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
+ProofTreeTraverser::orNode(Move, const CheckHashRecord *record,
 			   const HashKey& key, const PathEncoding& path)
 {
   assert(! analyzerStack.findNotLast(record));

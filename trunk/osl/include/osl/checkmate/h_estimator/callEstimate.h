@@ -16,7 +16,7 @@ namespace osl
 	const NumEffectState& state;
 	unsigned int& proof_number;
 	unsigned int& disproof_number;
-	void operator()(Position last_to)
+	void operator()(Position /*last_to*/)
 	{
 	  Esitmator::estimate(attacker, state, proof_number, disproof_number);
 	}

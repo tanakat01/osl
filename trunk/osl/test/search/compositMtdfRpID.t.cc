@@ -29,6 +29,7 @@ class CompositMtdfRpIDTest : public CppUnit::TestFixture
   void testProblems(SearchRecorder& recorder,
 		    const Problem *problems, int numProblems, int depth);
 public:
+  void tryLoad();
   void testProblems1();
   void testProblems2();
   void testProblems3();
@@ -41,16 +42,12 @@ public:
 
 CPPUNIT_TEST_SUITE_REGISTRATION(CompositMtdfRpIDTest);
 
-namespace
+void CompositMtdfRpIDTest::tryLoad()
 {
-struct Loader
-{
-  Loader()
-  {
-    const char *filename = "../data/sibling.pair";
+  const char *filename = "../data/sibling.pair";
+  static bool loaded = false;
+  if (! loaded)
     CPPUNIT_ASSERT(eval::Piece_Pair_Eval_Table.loadFromBinaryFile(filename));
-  }
-} loader;
 }
 
 typedef MTDF<CompositEvalHashEffectState,StandardMoveGenerator,

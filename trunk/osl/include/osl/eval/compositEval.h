@@ -21,7 +21,7 @@ namespace osl
 
     static const int pieceBias = 1;
     static const int progressMax = 300;
-    static int composeValue(int val, int valPair, int progress)
+    static int composeValue(int val, int valPair, int /*progress*/)
     {
       // minusInfty の計算に使うので律儀にここで max をとるか，
       // 絶対に越えない値を progressMax に指定する必要がある．
@@ -34,7 +34,7 @@ namespace osl
       assert(result % 2 == 0);
       return result;
     }
-    int getProgress() const { return progress.getVal(); }
+    int getProgress() const { return progress.progress(); }
     int getVal() const
     {
       return composeValue(pieceEv.getVal(), pairEv.getVal(), 

@@ -254,7 +254,7 @@ TreeStreamWriter::showMove(const CheckMove& m)
 }
 
 void osl::checkmate::analyzer::
-TreeStreamWriter::showMove(const CheckHashRecord *from,
+TreeStreamWriter::showMove(const CheckHashRecord */*from*/,
 			   const CheckMove& move)
 {
   if (simpleMove)

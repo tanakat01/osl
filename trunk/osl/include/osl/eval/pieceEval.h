@@ -220,9 +220,8 @@ namespace eval
      *
      */
     template<class State,Player P>
-    int computeValWithTakeBack(const State& state, Position focus) const
+    int computeValWithTakeBack(const State& state, Position /*focus*/) const
     {
-      // return computeValWithTakeBackLimited<State,P>(state,focus);
       return computeValWithTakeBackMulti<State,P>(state);
     }
 
@@ -356,18 +355,18 @@ namespace eval
     void addVal(int d) { val+=d; }
     // 駒の増減はなし
     // しかし，promote時は変化
-    void doSimpleMove(const SimpleState& state,Position from, Position to, 
+    void doSimpleMove(const SimpleState& state,Position from, Position /*to*/, 
 		      int promoteMask)
     {
       const Piece p0=state.getPieceOnBoard(from);
       const Piece newPiece=p0.promoteWithMask(promoteMask);
       addVal(Ptype_Eval_Table.getVal(newPiece.ptypeO())-Ptype_Eval_Table.getVal(p0.ptypeO()));
     }
-    void doDropMove(const SimpleState& state,Position to,Ptype ptype)
+    void doDropMove(const SimpleState&, Position, Ptype)
     {
     }
-    void doCaptureMove(const SimpleState& state,Position from, Position to, 
-		       Piece target,int promoteMask)
+    void doCaptureMove(const SimpleState& state,Position from, Position /*to*/, 
+		       Piece target, int promoteMask)
     {
       const Piece p0=state.getPieceOnBoard(from);
       const Piece newPiece=p0.promoteWithMask(promoteMask);

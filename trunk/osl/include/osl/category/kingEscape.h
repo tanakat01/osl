@@ -52,7 +52,7 @@ namespace osl
       static FixedValueTable probTable; // 700;
       static const char *getName() { return "EnteringKing"; }
 
-      static bool isInCategory(const CategoryEnv& env, Move move)
+      static bool isInCategory(const CategoryEnv& /*env*/, Move move)
       {
 	return (move.ptype() == KING)
 	  && move.to().canPromote(move.player());
