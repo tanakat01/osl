@@ -25,7 +25,7 @@ namespace osl
 	while (true)
 	{
 	  if (! record)
-	    return;
+	    break;
 	  const SearchMove best_move = record->bestMove;
 	  if ((! best_move.validMove())
 	      || (dejavu.find(record) != dejavu.end()))
