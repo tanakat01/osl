@@ -250,7 +250,7 @@ computeBestMoveOfPlayer(int limit)
   if (base_t::validTableMove(state, best_move_in_table.moveLogProb(), limit))
   {
     SearchMove trying_move = best_move_in_table;
-    trying_move.setLogProbAtMost(Probabilities::tableMove+3);
+    trying_move.setLogProbAtMost(Probabilities::TableMove+3);
 
     int val = base_t::minusInfty(P);
 
@@ -447,7 +447,7 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
       const SearchMove *target = p->second;
       SearchMove move_to_try = *target;
       if (higher_moves.size() <= 3)
-	move_to_try.setLogProbAtMost(Probabilities::reSearch);
+	move_to_try.setLogProbAtMost(Probabilities::ReSearch);
 
       int val,maxVal=threshold-eval::delta(P);
       if (testMove<P>(move_to_try, val, maxVal, limit))
@@ -502,7 +502,7 @@ triageMovesSpeculatively(SearchMoveSorter<P>& higher_moves, int limit)
       
       SearchMove *move_to_try = p->second; // copy
       if (higher_moves.size() <= 3)
-	move_to_try->setLogProbAtMost(Probabilities::reSearch);
+	move_to_try->setLogProbAtMost(Probabilities::ReSearch);
 
       int val;
       int maxVal=threshold-eval::delta(P);

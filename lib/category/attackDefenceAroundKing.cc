@@ -14,15 +14,15 @@ namespace osl
   {
     template <Player P>
     const FixedValueTable 
-    AttackDefenceAroundKing<P>::probTable(search::FullWidthMoveProbability::defaultProb);
+    AttackDefenceAroundKing<P>::probTable(search::FullWidthMoveProbability::DefaultProb);
 
     template <>
     const FixedValueTable 
-    AttackDefenceAroundKing<BLACK>::probTable(search::FullWidthMoveProbability::defaultProb);
+    AttackDefenceAroundKing<BLACK>::probTable(search::FullWidthMoveProbability::DefaultProb);
 
     template <>
     const FixedValueTable 
-    AttackDefenceAroundKing<WHITE>::probTable(search::FullWidthMoveProbability::defaultProb);
+    AttackDefenceAroundKing<WHITE>::probTable(search::FullWidthMoveProbability::DefaultProb);
   }
 }
 

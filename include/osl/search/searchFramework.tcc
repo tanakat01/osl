@@ -255,7 +255,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
       max_val= base_t::winByCheckmate(P);
       base_t::recordWinByCheckmate(P, record, checkmate_move);
       const MoveLogProb best_move = MoveLogProb(checkmate_move,100);
-      killer_moves.setMove(curDepth(), best_move, Probabilities_t::killerMove);
+      killer_moves.setMove(curDepth(), best_move, Probabilities_t::KillerMove);
       return max_val;
     }
 #endif
@@ -288,9 +288,9 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
 			     curLimit()))
   {
     MoveLogProb ml=best_move_in_table.moveLogProb();
-    assert(ml.getLogProb() >= Probabilities_t::tableMove);
+    assert(ml.getLogProb() >= Probabilities_t::TableMove);
     if (Policy::isBestMoveExtension)
-      ml.setLogProbAtMost(Probabilities_t::reSearch);
+      ml.setLogProbAtMost(Probabilities_t::ReSearch);
     SearchMove trying_move(ml, best_move_in_table.record);
     SearchMoveVector moves;
     moves.push_back(&trying_move);
@@ -312,10 +312,10 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     {
       assert(killerMove.getMove().player() == state.getTurn());
       assert(killerMove.getMove().player() == P);
-      assert(killerMove.getLogProb() >= Probabilities_t::killerMove);
+      assert(killerMove.getLogProb() >= Probabilities_t::KillerMove);
       if (Policy::isBestMoveExtension 
 	  && (! base_t::isWinValue(alt(P),max_val)))
-	killerMove.setLogProbAtMost(Probabilities_t::reSearch);
+	killerMove.setLogProbAtMost(Probabilities_t::ReSearch);
       if (ValidMove::isValid(state, killerMove.getMove())
 	  && (curLimit()>=killerMove.getLogProb()))
       {
@@ -378,7 +378,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
       max_val= base_t::winByCheckmate(P);
       base_t::recordWinByCheckmate(P, record, checkmate_move);
       const MoveLogProb best_move(checkmate_move,100);
-      killer_moves.setMove(curDepth(), best_move, Probabilities_t::killerMove);
+      killer_moves.setMove(curDepth(), best_move, Probabilities_t::KillerMove);
       return max_val;
     }
   }
@@ -452,7 +452,8 @@ checkmate_done:
   if (! history.lastMove().isPass())
   {
     MoveLogProbVector moves;
-    moves.push_back(MoveLogProb(Move::PASS(), std::min(200, curLimit())));
+    const int limit = std::min((int)Probabilities_t::NullMove, curLimit());
+    moves.push_back(MoveLogProb(Move::PASS(), limit));
     const bool try_next 
       = examineMoves<P,Policy,false>
       ("pass", moves, policy, best_move, max_val, record->moves());
@@ -498,7 +499,7 @@ register_table:
   {
     if (! best_move.getMove().isPass())
       killer_moves.setMove(curDepth(), best_move.moveLogProb(),
-			   Probabilities_t::killerMove);
+			   Probabilities_t::KillerMove);
   }
   if (record_memorize)
     policy.recordToTable(P, record_memorize, curLimit(), best_move, max_val);

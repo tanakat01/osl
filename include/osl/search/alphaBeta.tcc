@@ -367,13 +367,13 @@ alphaBetaSearchAfterMove(const SearchMove& moved, AlphaBetaWindow w,
 
   // 最善手を更新したら再探索
   base_t::recorder.retryMove(moved.moveLogProb(), w.alpha(), base_t::curLimit(), 1);
-  base_t::subLimit(Probabilities::reSearch);
+  base_t::subLimit(Probabilities::ReSearch);
 
   ab_policy_t abPolicy(this, w.flipPlayer());
   val = framework_t::template searchAllMoves<Turn,ab_policy_t>
     (moved.record, abPolicy, bestMove);
 
-  base_t::addLimit(Probabilities::reSearch);
+  base_t::addLimit(Probabilities::ReSearch);
   base_t::recorder.recordValue(moved.moveLogProb(), val, 
 			       eval::betterThan(P, val, w.alpha()),
 			       base_t::curLimit());
