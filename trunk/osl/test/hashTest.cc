@@ -1,4 +1,5 @@
 #include "hashTest.h"
+#include "recursiveDoUndoMove.h"
 #include "osl/simpleHashState.h"
 #include "osl/record.h"
 #include "osl/csa.h"
@@ -94,6 +95,34 @@ void hashTest::testHashUniqueness(){
     if(fileName == "") 
       break;
     ::testHashUniqueness("./kifdat/" + fileName);
+  }
+}
+
+void hashTest::testDoUndoMove(){
+  extern bool isShortTest;
+  std::ifstream ifs("./kifdat/FILES");
+  int i=0;
+  int count=100;
+  if (isShortTest)
+    count=10;
+  std::string fileName;
+  while((ifs >> fileName) && (++i<count)) {
+    if(fileName == "") 
+      break;
+    if (! isShortTest)
+      std::cerr << fileName << " ";
+
+    CsaFile file("./kifdat/"+fileName);
+    Record rec=file.getRecord();
+    BitSimpleState state=rec.getInitialState();
+    SimpleHashState hState(state);
+
+    std::vector<osl::Move> moves=rec.getMoves();
+  
+    size_t depth=0;
+    RecursiveDoUndoMove func(&*moves.begin()+1, &*moves.end(), &depth);
+    ApplyMove::doUndoMove(hState, *moves.begin(), func);
+    CPPUNIT_ASSERT_EQUAL(moves.size(), depth);
   }
 }
 

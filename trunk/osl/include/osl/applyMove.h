@@ -5,6 +5,7 @@
 
 #include "osl/position.h"
 #include "osl/move.h"
+#include "osl/piece.h"
 namespace osl
 {
   template <class State>
@@ -19,7 +20,7 @@ namespace osl
    * 
    * ApplyMove::doUndoMove(state, move, recCallTest);
    * のように使う。
-   * 各State は ApplyDoUndoSimpleMove<State> の特殊化版を実装して高速化できる。
+   * 各State は ApplyDoUndoSimpleMove<State> (など)の特殊化版を実装すれば高速化できる。
    */  
   struct ApplyMove
   {
@@ -46,6 +47,7 @@ namespace osl
   };
 
   // default implementations
+  // 
   template <class State>
   struct ApplyDoUndoSimpleMove
   {
