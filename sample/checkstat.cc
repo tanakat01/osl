@@ -222,10 +222,11 @@ void testWinOrLose(const char *curFilename,
 #if 0
     std::cerr << " done\n";
 #endif
+    const HashKey& key = state.getHash();
     if (verbose)
     {
       const table_t& table = searcher.getTable(alt(P));
-      const CheckHashRecord *record = table.find(state.getHash());
+      const CheckHashRecord *record = table.find(key);
       CheckTableAnalyzer analyzer(useOutlineFormat);
       dumpTree(analyzer, record);
       if (lose)
@@ -233,7 +234,7 @@ void testWinOrLose(const char *curFilename,
 	++numCheckmate;
 	size_t leaf_size;
 	const size_t tree_size 
-	  = analyzer.proofTreeSize(record,path,false,leaf_size);
+	  = analyzer.proofTreeSize(record,key,path,false,leaf_size);
 	ProofTreeDepth depth_analyzer;
 	const unsigned int depth = depth_analyzer.depth(record, false);
 	std::cerr << "lose\n";
@@ -245,7 +246,7 @@ void testWinOrLose(const char *curFilename,
 	  *tree_size_out << tree_size << " " << table.size() << "\n";
 	}
 	if (showProofTree)
-	  analyzer.showProofTree(record,path,false,*treeOut);
+	  analyzer.showProofTree(record,key,path,false,*treeOut);
 	return;
       }
       else
@@ -259,7 +260,7 @@ void testWinOrLose(const char *curFilename,
 	  ++numEscape;
 	  size_t leaf_size;
 	  const size_t tree_size 
-	    = analyzer.disproofTreeSize(record,path,true, leaf_size);
+	    = analyzer.disproofTreeSize(record,key,path,true, leaf_size);
 	  std::cerr << "escape\n";
 	  std::cerr << "disproof tree " << tree_size 
 		    << " leaf " << leaf_size << "\n";
@@ -267,7 +268,7 @@ void testWinOrLose(const char *curFilename,
 	    *tree_size_out << tree_size << " " << table.size() << "\n";
 
 	  if (showProofTree)
-	    analyzer.showProofTree(record,path,true,*treeOut);
+	    analyzer.showProofTree(record,key,path,true,*treeOut);
 	  return;
 	}
 	else
@@ -290,6 +291,7 @@ void testWinOrLose(const char *curFilename,
 #if 0
     std::cerr << " done\n";
 #endif
+    const HashKey& key = state.getHash();
     if (verbose)
     {
       const table_t& table = searcher.getTable(P);
@@ -304,7 +306,7 @@ void testWinOrLose(const char *curFilename,
       {
 	++numCheckmate;
 	size_t leaf_size;
-	const size_t tree_size = analyzer.proofTreeSize(record,path,true,
+	const size_t tree_size = analyzer.proofTreeSize(record,key,path,true,
 						       leaf_size);
 	ProofTreeDepth depth_analyzer;
 	const unsigned int depth = depth_analyzer.depth(record, true);
@@ -315,7 +317,7 @@ void testWinOrLose(const char *curFilename,
 	if (tree_size_out)
 	  *tree_size_out << tree_size << " " << table.size() << "\n";
 	if (showProofTree)
-	  analyzer.showProofTree(record,path,true,*treeOut);
+	  analyzer.showProofTree(record,key,path,true,*treeOut);
 	return;
       }
       else
@@ -326,15 +328,15 @@ void testWinOrLose(const char *curFilename,
 	{
 	  ++numEscape;
 	  size_t leaf_size;
-	  const size_t tree_size = analyzer.disproofTreeSize(record,path,false,
-							    leaf_size);
+	  const size_t tree_size 
+	    = analyzer.disproofTreeSize(record,key,path,false, leaf_size);
 	  std::cerr << "no checkmate\n";
 	  std::cerr << "disproof tree " << tree_size 
 		    << " leaf " << leaf_size << "\n";
 	  if (tree_size_out)
 	    *tree_size_out << tree_size << " " << table.size() << "\n";
 	  if (showProofTree)
-	    analyzer.showProofTree(record,path,false,*treeOut);
+	    analyzer.showProofTree(record,key,path,false,*treeOut);
 	  return;
 	}
 	else

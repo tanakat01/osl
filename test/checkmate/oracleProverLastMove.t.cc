@@ -51,7 +51,7 @@ static bool isCheckmate(const char *orginal_str, Move last_move,
   {
     CheckTableAnalyzer analyzer;
     std::ofstream os("oracleProverLastMove.t.log");
-    analyzer.showProofTree(record,path,true,os);
+    analyzer.showProofTree(record,similar.getHash(),path,true,os);
   }
 
   return result;

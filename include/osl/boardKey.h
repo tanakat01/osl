@@ -6,17 +6,26 @@
 #include "osl/pieceStand.h"
 #include <cstddef>
 
-namespace osl{
+namespace osl
+{
   /**
-   * 手番を含んだ盤面の状態のハッシュ値を保持するためのクラス
-   * 64bit プロセッサでは unsigned long long, 2 (衝突がなければ1も)
-   * 32bit プロセッサでは unsigned int, 4 
-   * を想定
+   * 手番を含んだ盤面の状態のハッシュ値を保持するためのクラス.
+   *
+   * - 64bit プロセッサでは unsigned long long, 2 (衝突がなければ1も)
+   * - 32bit プロセッサでは unsigned int, 4 
+   * を想定.
+   *
+   * elements[0] の最下位bit をplayer bit とする．
    */
   template<typename Integer,size_t SIZE>
-  class GeneralBoardKey{
+  class GeneralBoardKey
+  {
     CArray<Integer,SIZE> elements;
   public:
+    GeneralBoardKey()
+    {
+      elements.clear(0);
+    }
     typedef Integer int_t;
     size_t size() const{ 
       return SIZE; 
@@ -28,19 +37,21 @@ namespace osl{
       return elements[i];
     }
     /**
-     * rのplayer bitは必ずしも0でなくても良いことにする
+     * メモリ破壊を検出するためにrのplayer bitが0であることを確認
      */
     GeneralBoardKey& operator+=(const GeneralBoardKey& r)
     {
+      assert(r.playerBit() == 0);
       for(size_t i=0;i<SIZE;i++)
 	elements[i]+=r.elements[i];
       return *this;
     }
     /**
-     * rのplayer bitは必ずしも0でなくても良いことにする
+     * メモリ破壊を検出するためにrのplayer bitが0であることを確認
      */
     GeneralBoardKey& operator-=(const GeneralBoardKey& r)
     {
+      assert(r.playerBit() == 0);
       for(size_t i=0;i<SIZE;i++)
 	elements[i]-=r.elements[i];
       return *this;
@@ -56,9 +67,13 @@ namespace osl{
     { 
       elements[0]=(elements[0]& ~static_cast<int_t>(1))|playerToIndex(p);
     }
+    bool playerBit() const
+    {
+      return (static_cast<int>(elements[0]) & 1);
+    }
     bool isPlayerOfTurn(Player p) const
     {
-      return (static_cast<int>(elements[0]) & 1) == playerToIndex(p);
+      return playerBit() == playerToIndex(p);
     }
     /**
      * elements[0]の最下位ビットは0にする
@@ -94,7 +109,7 @@ namespace osl{
   }
 
   /**
-   * hashのkeyも含んだBoardKeyの定義
+   * BoardKey + hash table用のsignature
    */
   template<typename BoardKeyBase>
   class GeneralSignatureBoardKey
@@ -103,9 +118,12 @@ namespace osl{
     typedef BoardKeyBase base_t;
     typedef typename BoardKeyBase::int_t int_t;
   private:
-    BoardKeyBase key;
+    BoardKeyBase board_key;
     unsigned int signature;
   public:
+    GeneralSignatureBoardKey() : signature(0)
+    {
+    }
     unsigned int getSignature() const
     {
       return signature;
@@ -114,39 +132,39 @@ namespace osl{
     {
       signature=s;
     }
-    const BoardKeyBase& getKey() const{ return key; }
+    const BoardKeyBase& getBoardKey() const{ return board_key; }
     size_t size() const{ 
-      return key.size(); 
+      return board_key.size(); 
     }
     int_t operator[](size_t i) const{
-      return key[i];
+      return board_key[i];
     }
     int_t& operator[](size_t i){
-      return key[i];
+      return board_key[i];
     }
     GeneralSignatureBoardKey& operator+=(const GeneralSignatureBoardKey& r)
     {
-      key+=r.key;
+      board_key+=r.board_key;
       signature+=r.signature;
       return *this;
     }
     GeneralSignatureBoardKey& operator-=(const GeneralSignatureBoardKey& r)
     {
-      key-=r.key;
+      board_key-=r.board_key;
       signature-=r.signature;
       return *this;
     }
     void changeTurn()
     {
-      key.changeTurn();
+      board_key.changeTurn();
     }
     void setPlayer(Player p) 
     { 
-      key.setPlayer(p);
+      board_key.setPlayer(p);
     }
     bool isPlayerOfTurn(Player p) const
     {
-      return key.isPlayerOfTurn(p);
+      return board_key.isPlayerOfTurn(p);
     }
     void setRandom();
   };
@@ -159,7 +177,7 @@ namespace osl{
      * signatureが違う場合の方が多いだろう
      */
     return l.getSignature() == r.getSignature() &&
-      l.getKey() == r.getKey();
+      l.getBoardKey() == r.getBoardKey();
   }
   template<typename T>
   inline bool operator!=(const GeneralSignatureBoardKey<T>& l,
@@ -168,7 +186,7 @@ namespace osl{
     return !(l==r);
   }
   /**
-   * set等で使うためのみの不等号
+   * set等で使うためのみの不等号.
    * full orderであること以外に深い意味はない
    */
   template<typename T>
@@ -177,11 +195,11 @@ namespace osl{
   {
     if(l.getSignature() < r.getSignature()) return true;
     else if(r.getSignature() < l.getSignature()) return false;
-    return l.getKey() < r.getKey();
+    return l.getBoardKey() < r.getBoardKey();
   }
 
   /**
-   * 駒台(piece stand)の情報も含んだもの
+   * SignatureBoardKey + 駒台(piece stand)
    */
   template<typename SignatureBoardKeyBase>
   struct GeneralHashKey
@@ -192,6 +210,9 @@ namespace osl{
 
     typedef typename SignatureBoardKeyBase::int_t int_t;
 
+    GeneralHashKey()
+    {
+    }
     const base_t& getSignatureKey() const{
       return signatureKey;
     }

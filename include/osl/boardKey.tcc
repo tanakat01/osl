@@ -16,7 +16,7 @@ void osl::GeneralBoardKey<T,SIZE>::setRandom()
 template<typename BoardKeyBase>
 void osl::GeneralSignatureBoardKey<BoardKeyBase>::setRandom()
 {
-  key.setRandom();
+  board_key.setRandom();
   signature=random();
 }
 

@@ -35,6 +35,7 @@ namespace osl
 
 
     static void examineProofTree(const CheckHashRecord *record,
+				 const HashKey& key,
 				 const PathEncoding& path,
 				 bool orNode, TreeWriter& writer,
 				 size_t& tree_size, size_t& leaf_size)
@@ -45,14 +46,15 @@ namespace osl
       assert(isCheckmateSuccess(record->proofDisproof));
       ProofTreeTraverser traverser(writer);
       if (orNode)			// 手番側が詰めた
-	traverser.traverseOrNode(MOVE_INVALID, record, path);
+	traverser.traverseOrNode(MOVE_INVALID, record, key, path);
       else			// 手番側が詰まされた
-	traverser.traverseAndNode(MOVE_INVALID, record, path);
+	traverser.traverseAndNode(MOVE_INVALID, record, key, path);
       tree_size = traverser.getVisited().size();
       leaf_size = traverser.getLeaves();
     }
 
     static void examineDisproofTree(const CheckHashRecord *record,
+				    const HashKey& key,
 				    const PathEncoding& path,
 				    bool orNode, bool isPartialStack,
 				    TreeWriter& writer,
@@ -72,14 +74,15 @@ namespace osl
       }
       DisproofTreeTraverser traverser(writer, isPartialStack);
       if (orNode)			// 手番側が詰を逃れた
-	traverser.traverseOrNode(MOVE_INVALID, record, path);
+	traverser.traverseOrNode(MOVE_INVALID, record, key, path);
       else			// 手番側が逃げられた
-	traverser.traverseAndNode(MOVE_INVALID, record, path);
+	traverser.traverseAndNode(MOVE_INVALID, record, key, path);
       tree_size = traverser.getVisited().size();
       leaf_size = traverser.getLeaves();
     }
     
     static void examineTreeGuess(const CheckHashRecord *record,
+				 const HashKey& key,
 				 const PathEncoding& path,
 				 bool orNode, bool isPartialStack,
 				 TreeWriter& writer,
@@ -101,12 +104,12 @@ namespace osl
       if (isCheckmateFail(record->proofDisproof)
 	  || record->findLoop(path))
       {
-	examineDisproofTree(record, path, orNode, isPartialStack, 
+	examineDisproofTree(record, key, path, orNode, isPartialStack, 
 			    writer, tree_size, leaf_size);
       }
       else
       {
-	examineProofTree(record, path, orNode, writer, tree_size, leaf_size);
+	examineProofTree(record, key, path, orNode, writer, tree_size, leaf_size);
       }
     }
   } // namespace checkmate
@@ -146,21 +149,22 @@ CheckTableAnalyzer::treeSize(const CheckHashRecord *record) const
 }
 
 size_t osl::checkmate::analyzer::CheckTableAnalyzer::
-proofTreeSize(const CheckHashRecord *record, const PathEncoding& path, 
-	      bool orNode) const
+proofTreeSize(const CheckHashRecord *record, const HashKey& key, 
+	      const PathEncoding& path, bool orNode) const
 {
   size_t leaf_size;
-  return proofTreeSize(record, path, orNode, leaf_size);
+  return proofTreeSize(record, key, path, orNode, leaf_size);
 }
 size_t osl::checkmate::analyzer::CheckTableAnalyzer::
-proofTreeSize(const CheckHashRecord *record, const PathEncoding& path, 
+proofTreeSize(const CheckHashRecord *record, 
+	      const HashKey& key, const PathEncoding& path, 
 	      bool orNode, size_t& leaf_size) const
 {
   try
   {
     TreeWriter writer;
     size_t tree_size;
-    examineProofTree(record, path, orNode, writer, tree_size, leaf_size);
+    examineProofTree(record, key, path, orNode, writer, tree_size, leaf_size);
     return tree_size;
   }
   catch (CorruptCheckTable& t)
@@ -172,22 +176,24 @@ proofTreeSize(const CheckHashRecord *record, const PathEncoding& path,
 }
 
 size_t osl::checkmate::analyzer::CheckTableAnalyzer::
-disproofTreeSize(const CheckHashRecord *record, const PathEncoding& path, 
+disproofTreeSize(const CheckHashRecord *record, 
+		 const HashKey& key, const PathEncoding& path, 
 		 bool orNode, bool isPartialStack) const
 {
   size_t leaf_size;
-  return disproofTreeSize(record, path, orNode, leaf_size, isPartialStack);
+  return disproofTreeSize(record, key, path, orNode, leaf_size, isPartialStack);
 }
 
 size_t osl::checkmate::analyzer::CheckTableAnalyzer::
-disproofTreeSize(const CheckHashRecord *record, const PathEncoding& path, 
+disproofTreeSize(const CheckHashRecord *record, 
+		 const HashKey& key, const PathEncoding& path, 
 		 bool orNode, size_t& leaf_size, bool isPartialStack) const
 {
   try
   {
     TreeWriter writer;
     size_t tree_size;
-    examineDisproofTree(record, path, orNode, isPartialStack, writer,
+    examineDisproofTree(record, key, path, orNode, isPartialStack, writer,
 			tree_size, leaf_size);
     return tree_size;
   }
@@ -200,17 +206,19 @@ disproofTreeSize(const CheckHashRecord *record, const PathEncoding& path,
 }
 
 size_t osl::checkmate::analyzer::CheckTableAnalyzer::
-proofOrDisproofTreeSize(const CheckHashRecord *record, const PathEncoding& path, 
+proofOrDisproofTreeSize(const CheckHashRecord *record, const HashKey& key, 
+			const PathEncoding& path, 
 			bool orNode, bool isPartialStack) const
 {
   size_t leaf_size;
-  return proofOrDisproofTreeSize(record, path, orNode, 
+  return proofOrDisproofTreeSize(record, key, path, orNode, 
 				 leaf_size, isPartialStack);
   
 }
 
 size_t osl::checkmate::analyzer::CheckTableAnalyzer::
-proofOrDisproofTreeSize(const CheckHashRecord *record, const PathEncoding& path, 
+proofOrDisproofTreeSize(const CheckHashRecord *record, 
+			const HashKey& key, const PathEncoding& path, 
 			bool orNode, size_t& leaf_size, 
 			bool isPartialStack) const
 {
@@ -218,7 +226,7 @@ proofOrDisproofTreeSize(const CheckHashRecord *record, const PathEncoding& path,
   {
     TreeWriter writer;
     size_t tree_size;
-    examineTreeGuess(record, path, orNode, isPartialStack, writer, 
+    examineTreeGuess(record, key, path, orNode, isPartialStack, writer, 
 		     tree_size, leaf_size);
     return tree_size;
   }
@@ -236,7 +244,8 @@ proofOrDisproofTreeSize(const CheckHashRecord *record, const PathEncoding& path,
 }
 
 size_t osl::checkmate::analyzer::CheckTableAnalyzer::
-showProofTree(const CheckHashRecord *record, const PathEncoding& path,
+showProofTree(const CheckHashRecord *record, const HashKey& key, 
+	      const PathEncoding& path,
 	      bool orNode, std::ostream& os, bool isPartialStack) const
 {
   boost::scoped_ptr<TreeWriter> writer;
@@ -245,7 +254,7 @@ showProofTree(const CheckHashRecord *record, const PathEncoding& path,
   else 
     writer.reset(new DotWriter(os));
   size_t tree_size, leaf_size;
-  examineTreeGuess(record, path, orNode, isPartialStack, *writer,
+  examineTreeGuess(record, key, path, orNode, isPartialStack, *writer,
 		   tree_size, leaf_size);
   return tree_size;
 }

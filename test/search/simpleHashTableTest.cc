@@ -130,7 +130,8 @@ void simpleHashTableTest::testCapacity() {
   
   for (unsigned int i=1; i<=capacity*5; ++i)
   {
-    const HashKey k(i,2,3,4,5,6);
+    HashKey k;
+    k.setRandom();
     const int limit = i;
     // const int value = i*2;
     if (table.size() < capacity)

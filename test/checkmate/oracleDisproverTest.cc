@@ -360,7 +360,7 @@ static bool isNoCheckmate(const char *org, const char *similar)
   CPPUNIT_ASSERT(isCheckmateFail(record->proofDisproof)
 		 || record->findLoop(path));
   CheckTableAnalyzer analyzer;
-  CPPUNIT_ASSERT(analyzer.disproofTreeSize(record, path, false));
+  CPPUNIT_ASSERT(analyzer.disproofTreeSize(record, hState.getHash(), path, false));
 
   SimpleState state2=CsaString(similar).getInitialState();
   HashEffectState hState2(state2);
@@ -371,7 +371,7 @@ static bool isNoCheckmate(const char *org, const char *similar)
   {
     CheckTableAnalyzer analyzer;
     std::ofstream os("oracleDisproverTest.log");
-    analyzer.showProofTree(record,path,false,os);
+    analyzer.showProofTree(record,hState2.getHash(),path,false,os);
     // analyzer.showTree(record,os,100,true,true);
 
     logNoCheckmate(table, hState2, path, record, path);

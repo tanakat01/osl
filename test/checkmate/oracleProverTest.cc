@@ -93,7 +93,7 @@ static bool isCheckmate(const char *org, const char *similar)
   {
     CheckTableAnalyzer analyzer;
     std::ofstream os("oracleProverTest.log");
-    analyzer.showProofTree(record,path,true,os);
+    analyzer.showProofTree(record,hState.getHash(),path,true,os);
 
     CheckmateRecorder::DepthTracer::maxVerboseLogDepth = 20;
     prover.proofWin(hState2, path, record, bestMove);
