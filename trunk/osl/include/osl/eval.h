@@ -199,9 +199,10 @@ namespace osl{
     int getVal() const{ return val; }
     int diffWithMove(Move move) const{
       int retVal=0;
-      PtypeO capturePtypeO=newPtypeO(alt(getPlayer(move)),
-				     getCapturePtype(move));
-      if(capturePtypeO!=PTYPEO_EMPTY){
+      Ptype capturePtype=getCapturePtype(move);
+      if(capturePtype!=PTYPE_EMPTY){
+	PtypeO capturePtypeO=newPtypeO(alt(getPlayer(move)),
+				       capturePtype);
 	retVal+=ptypeEvalTable.getVal(captured(capturePtypeO))-
 	  ptypeEvalTable.getVal(capturePtypeO);
       }
