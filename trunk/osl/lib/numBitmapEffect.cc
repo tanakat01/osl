@@ -1,0 +1,11 @@
+#include <iostream>
+#include <iomanip>
+#include <osl/numBitmapEffect.h>
+namespace osl{
+  std::ostream& operator<<(std::ostream& os,const NumBitmapEffect& effectMask){
+    return os << '(' << std::hex << std::setfill('0') 
+	      << std::setw(4) << effectMask.getMask(1)
+	      << std::setw(8) << effectMask.getMask(0) << ')';
+  }
+  
+}

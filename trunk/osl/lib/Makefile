@@ -38,7 +38,7 @@ CXXFLAGS =  $(PROF) $(INCLUDES)
 
 all : libosl.a
 
-O_FILES = ptype.o player.o board.o piece.o state.o record.o csa.o move.o direction.o makeAllMoves.o doAllMoves.o doAddEffectMoves.o effect.o hash.o
+O_FILES = ptype.o player.o board.o piece.o state.o record.o csa.o move.o direction.o makeAllMoves.o doAllMoves.o doAddEffectMoves.o effect.o effectPass.o numBitmapEffect.o rotBitmapEffect.o xmmEffect.o hash.o
 
 ptype.o : $(OSL_INCLUDE_DIR)/ptype.h
 
@@ -61,6 +61,15 @@ doAllMoves.o : $(OSL_INCLUDE_DIR)/doAllMoves.h $(OSL_INCLUDE_DIR)/state.h
 doAddEffectMoves.o : $(OSL_INCLUDE_DIR)/doAddEffectMoves.h $(OSL_INCLUDE_DIR)/state.h
 
 effect.o : $(OSL_INCLUDE_DIR)/effect.h
+
+numBitmapEffect.o : $(OSL_INCLUDE_DIR)/effect.h $(OSL_INCLUDE_DIR)/effectPass.h $(OSL_INCLUDE_DIR)/numBitmapEffect.h
+
+rotBitmapEffect.o : $(OSL_INCLUDE_DIR)/effect.h $(OSL_INCLUDE_DIR)/effectPass.h $(OSL_INCLUDE_DIR)/rotBitmapEffect.h
+
+xmmEffect.o : $(OSL_INCLUDE_DIR)/effect.h $(OSL_INCLUDE_DIR)/effectPass.h $(OSL_INCLUDE_DIR)/xmmEffect.h
+
+effectPass.o : $(OSL_INCLUDE_DIR)/effectPass.h
+
 
 csa.o : $(OSL_INCLUDE_DIR)/csa.h $(OSL_INCLUDE_DIR)/record.h
 
