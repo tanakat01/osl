@@ -22,7 +22,7 @@ namespace osl
 
       static const ProbabilityType probType = SPECIAL;
       static int minProb() { return 0; }
-      static const char *getName() { return "classify"; }
+      static const char *getName() { return "*classify*"; }
       static void generate(const CategoryEnv& env, MoveLogProbVector& out);
       /** 最初に該当したカテゴリの値を返す */
       template <class Head, class Tail>

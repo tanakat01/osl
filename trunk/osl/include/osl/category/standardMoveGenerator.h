@@ -12,6 +12,9 @@
 #include "osl/category/promote.h"
 #include "osl/category/escape.h"
 #include "osl/category/ptypePosition.h"
+#include "osl/category/pawn.h"
+#include "osl/category/silver.h"
+#include "osl/category/mate.h"
 #include "osl/category/classify.h"
 
 #define CL CategoryList
@@ -27,6 +30,27 @@ namespace osl
     CL<TakeBack, 
        CL<KingEscape, 
 	  CL<Check, 
+	     CL<SilverHeadOfLastKnight,
+		CL<Classify<	// ここで GenerateAllMoves
+      CL<Capture,
+	 CL<Escape,
+	    CL<JoiningPawns,
+	       CL<StabInTheBack,
+		  CL<Promote,
+		     CL<AddEffect,
+			CL<DirectAttackToKing8,
+			   CL<SilverHeadOfKnight,
+			      CL<PtypePosition> > > > > > > > >
+    > > > > > >
+    StandardMoveGenerator;
+
+    /**
+     * 2003年の選手権後にしばらく使っていた MoveGenerator
+     */
+    typedef 
+    CL<TakeBack, 
+       CL<KingEscape, 
+	  CL<Check, 
 	     CL<Classify<	// ここで GenerateAllMoves
       CL<Capture,
 	 CL<Escape,
@@ -34,7 +58,7 @@ namespace osl
 	       CL<AddEffect,
 		  CL<PtypePosition> > > > > > 
     > > > >
-      StandardMoveGenerator;
+    OldMoveGenerator;
   } // namespace category
 
   using category::StandardMoveGenerator;
