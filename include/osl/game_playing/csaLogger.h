@@ -40,6 +40,7 @@ namespace osl
     private:
       void writeLine(const char *line);
       void writeWinner(Player winner);
+      void writeCurrentDate();
     };
 
   } // namespace game_playing

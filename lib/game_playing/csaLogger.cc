@@ -6,6 +6,8 @@
 #include "osl/record/csa.h"
 #include "osl/sennichite.h"
 #include <iostream>
+#include <sys/time.h>
+#include <time.h>
 
 osl::game_playing::
 CsaLogger::CsaLogger(std::ostream& os)
@@ -24,6 +26,7 @@ CsaLogger::init(const char *black, const char *white,
   output << "N+" << black << std::endl
 	 << "N-" << white << std::endl;
   output << state << std::flush;
+  writeCurrentDate();
 }
 
 void osl::game_playing::
@@ -59,10 +62,18 @@ CsaLogger::writeComment(const char *comment)
 }
 
 void osl::game_playing::
+CsaLogger::writeCurrentDate()
+{
+  const time_t t = time(0);
+  output << "'" << ctime(&t);	// ctime returns string with "\n"
+}
+
+void osl::game_playing::
 CsaLogger::resign(Player resigned)
 {
   output << "%TORYO" << std::endl;
   writeWinner(alt(resigned));
+  writeCurrentDate();
 }
 
 void osl::game_playing::
@@ -80,7 +91,14 @@ CsaLogger::breakGame()
 void osl::game_playing::
 CsaLogger::endByRepetition(const Sennichite& result)
 {
-  output << "%SENNICHITE" << std::endl << std::flush;
+  output << "%SENNICHITE" << std::endl;
+  output << "'" << result << std::endl << std::flush;
+  assert(! result.isNormal());
+  if (result.hasWinner())
+    writeWinner(result.winner());
+  else
+    writeComment("draw");
+  writeCurrentDate();
 }
 
 void osl::game_playing::
