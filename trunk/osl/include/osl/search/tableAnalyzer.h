@@ -1,7 +1,7 @@
 /* tableAnalyzer.h
  */
-#ifndef _TABLE_HANALYZER_H
-#define _TABLE_HANALYZER_H
+#ifndef _TABLE_ANALYZER_H
+#define _TABLE_ANALYZER_H
 
 #include "osl/hashEffectState.h"
 #include <iosfwd>
@@ -52,7 +52,7 @@ namespace osl
   using search::TableAnalyzer;
 } // namespace osl
 
-#endif /* _TABLE_HANALYZER_H */
+#endif /* _TABLE_ANALYZER_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

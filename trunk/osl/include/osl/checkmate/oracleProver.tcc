@@ -9,6 +9,10 @@
 #include "osl/checkmate/checkMateRecorder.h"
 #include "osl/applyMove.h"
 
+#ifdef CHECKMATE_DEBUG
+#  include "osl/checkmate/checkTableAnalyzer.h"
+#endif
+
 // 不変条件: (! record->needMoveGeneration()) の時は手生成が終了していること
 namespace osl
 {
@@ -21,10 +25,10 @@ namespace osl
     struct OracleProverDefense
     {
       Prover *prover;
-      CheckHashRecord *& record;
+      CheckHashRecord *record;
       ProofOracleDefense oracle;
       OracleProverDefense(Prover *p, 
-			  CheckHashRecord *&r, ProofOracleDefense o)
+			  CheckHashRecord *r, ProofOracleDefense o)
 	: prover(p), record(r), oracle(o)
       {
       }
@@ -42,10 +46,10 @@ namespace osl
     struct OracleProverAttack
     {
       Prover *prover;
-      CheckHashRecord *& record;
+      CheckHashRecord *record;
       ProofOracleAttack oracle;
       OracleProverAttack(Prover *p, 
-			 CheckHashRecord *&r, ProofOracleAttack o)
+			 CheckHashRecord *r, ProofOracleAttack o)
 	: prover(p), record(r), oracle(o)
       {
       }
@@ -84,6 +88,12 @@ proofWin(State& state, ProofOracleAttack oracle,
   if (! oracle.isValid())
     return false;
   check_assert(state.getTurn() == P);
+#ifdef CHECKMATE_DEBUG
+  {
+    CheckTableAnalyzer analyzer;
+    analyzer.proofTreeSize(oracle.guide, true);
+  }
+#endif
   this->state = &state;
   CheckHashRecord *record = table.find(state.getHash());
   if (! record)
@@ -115,6 +125,12 @@ proofLose(State& state, ProofOracleDefense oracle, int distance)
   if (! oracle.isValid())
     return false;
   check_assert(state.getTurn() == alt(P));
+#ifdef CHECKMATE_DEBUG
+  {
+    CheckTableAnalyzer analyzer;
+    analyzer.proofTreeSize(oracle.guide, false);
+  }
+#endif
   this->state = &state;
   CheckHashRecord *record = table.find(state.getHash());
   if (! record)
@@ -145,7 +161,6 @@ attack(CheckHashRecord *record, ProofOracleAttack oracle)
   check_assert(record);
   check_assert(! record->isVisited);
   record->isVisited = true;
-
   if (isFinal(record->proofDisProof))
     return;
   ProofOracleDefense newOracle = oracle.expandOracle();
