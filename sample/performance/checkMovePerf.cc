@@ -7,8 +7,8 @@
 #define NO_SAFE_MOVE_ACTION_IN_LIBOSL
 
 #ifdef NO_SAFE_MOVE_ACTION_IN_LIBOSL
-#  include "osl/generateOpenMoves.tcc"
-#  include "osl/generateAllMoves.tcc"
+#  include "osl/move_generator/open.tcc"
+#  include "osl/move_generator/allMoves.tcc"
 #endif
 
 #define SIMPLE_STATE_ONLY
@@ -18,26 +18,28 @@
 #endif
 
 #if 0
-#include "osl/generateAddEffectMoves.h"
-#include "osl/generateAddEffectMoves.tcc"
+#include "osl/move_generator/addEffect.h"
+#include "osl/move_generator/addEffect.tcc"
 #endif
 
-#include "osl/generateAddEffectMovesWithoutEffect.h"
-#include "osl/generateEscapeMoves.h"
+#include "osl/move_generator/addEffectWithoutEffect.h"
+#include "osl/move_generator/escape.h"
 #if 0
-#include "osl/generateEscapeMoves.tcc"
-#include "osl/generateCaptureMoves.tcc"
-#include "osl/generateOpenMoves.tcc"
-#include "osl/generateAllMoves.tcc"
+#include "osl/move_generator/escape.tcc"
+#include "osl/move_generator/capture.tcc"
+#include "osl/move_generator/open.tcc"
+#include "osl/move_generator/allMoves.tcc"
 #endif
 #include "osl/applyMove.h"
-#include "osl/storeMoveAction.h"
-#include "osl/safeMoveAction.h"
+#include "osl/move_action/store.h"
+#include "osl/move_action/safeFilter.h"
 #include "osl/perfmon.h"
 #include <time.h>
 #include <sys/time.h>
 
 using namespace osl;
+using namespace osl::move_generator;
+using namespace osl::move_action;
 
 int moveCount;
 int maxLevel;
@@ -69,10 +71,10 @@ void nextMoves(State& state,int level,Move lastMove)
   MoveVector moves;
   typedef DoUndoHelper<State,PlayerTraits<P>::opponent,!isAttack,withoutEffect> helper_t;
   helper_t helper(state, level+1);
-  StoreMoveAction store(moves);
+  Store store(moves);
   if (isAttack)
   {
-    typedef SafeMoveAction<P,typename State::simple_board_t,StoreMoveAction> action_t;
+    typedef SafeFilter<P,typename State::simple_board_t,Store> action_t;
     action_t safeAction(state,store);
     const Position opKingPosition
       =state.template getKingPosition<PlayerTraits<P>::opponent>();
@@ -83,11 +85,11 @@ void nextMoves(State& state,int level,Move lastMove)
     assert(!state.hasEffectBy(P,opKingPosition));
 #endif
     if(withoutEffect)
-      GenerateAddEffectMovesWithoutEffect<typename State::simple_board_t,action_t>::
+      AddEffectWithoutEffect<typename State::simple_board_t,action_t>::
 	generateMoves(P,(effect_t)state,opKingPosition,safeAction);
 #if 0
     else
-      GenerateAddEffectMoves<typename State::simple_board_t,action_t>::
+      AddEffect<typename State::simple_board_t,action_t>::
 	generateMoves(state,lastMove,safeAction);
 #endif
   }
@@ -106,7 +108,7 @@ void nextMoves(State& state,int level,Move lastMove)
     Piece myKing=state.template getKingPiece<P>();
     Piece attackPiece=state.hasEffectPiece(alt(P),getPosition(myKing));
 #endif
-    GenerateEscapeMoves<P,typename State::simple_board_t,StoreMoveAction>::
+    Escape<P,typename State::simple_board_t,Store>::
       generateKingEscape((effect_t)state, lastMove,store);
   }
   
