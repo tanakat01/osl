@@ -7,10 +7,20 @@ namespace osl
 {
   namespace ntesuki
   {
+    template struct GetMultipleAttackMoves <NumEffectState>;
     template struct GetAttackMoves <NumEffectState>;
     template struct GetLimitedAttackMoves <NumEffectState>;
   }
 }
+
+
+template <>
+unsigned int
+osl::ntesuki::GetMultipleAttackMoves<osl::NumEffectState>::allMovesCount;
+
+template <>
+unsigned int
+osl::ntesuki::GetMultipleAttackMoves<osl::NumEffectState>::reducedMovesCount;
 
 template <>
 unsigned int

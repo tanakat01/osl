@@ -7,7 +7,6 @@
 #include "osl/utility/noMoves.h"
 #include "osl/move_generator/escape.h"
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
-
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
@@ -45,13 +44,15 @@ using namespace osl::ntesuki;
 extern bool isShortTest;
 const size_t limit = 40000;
 
-typedef  GetAttackMoves<NumEffectState> gam;
-//typedef  GetAllMoves<NumEffectState> gam;
+typedef  GetMultipleAttackMoves<NumEffectState> gam;
+//typedef  GetAttackMoves<NumEffectState> gam;
+//typedef  GetAllAttackMoves<NumEffectState> gam;
+
 typedef  GetNoMoves<NumEffectState> gdm;
 
 static void results()
 {
-#if 1
+#if 0
   if (!isShortTest)
   {
     std::cerr << "Move reduction(all/used):\t" << gam::allMovesCount
@@ -81,7 +82,7 @@ void dfpnNtesukiTest::test0tesuki0()
   HashEffectState hState(state);
   DfpnNtesukiSearcher<HashEffectState, gam, gdm> searcher (hState, limit, !isShortTest);
 
-  const int ntesuki_num = searcher.searchSlow (hState.getTurn());
+  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
   results();
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 }
@@ -103,7 +104,7 @@ void dfpnNtesukiTest::test0tesuki1()
   HashEffectState hState(state);
   DfpnNtesukiSearcher<HashEffectState, gam, gdm> searcher (hState, limit, !isShortTest);
 
-  const int ntesuki_num = searcher.searchSlow (hState.getTurn());
+  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
   results();
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 }
@@ -126,7 +127,7 @@ void dfpnNtesukiTest::test1tesuki0()
   HashEffectState hState(state);
   DfpnNtesukiSearcher<HashEffectState, gam, gdm> searcher (hState, limit, !isShortTest);
 
-  const int ntesuki_num = searcher.searchSlow (hState.getTurn());
+  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
   results();
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
@@ -148,7 +149,7 @@ void dfpnNtesukiTest::test1tesuki1()
   HashEffectState hState(state);
   DfpnNtesukiSearcher<HashEffectState, gam, gdm> searcher (hState, limit, !isShortTest);
 
-  const int ntesuki_num = searcher.searchSlow (hState.getTurn());
+  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
   results();
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
@@ -171,7 +172,7 @@ void dfpnNtesukiTest::test2tesuki0()
   HashEffectState hState(state);
   DfpnNtesukiSearcher<HashEffectState, gam, gdm> searcher (hState, limit, !isShortTest);
 
-  const int ntesuki_num = searcher.searchSlow (hState.getTurn());
+  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
   results();
   CPPUNIT_ASSERT_EQUAL(2, ntesuki_num);
 }
@@ -193,7 +194,7 @@ void dfpnNtesukiTest::test2tesuki1()
   HashEffectState hState(state);
   DfpnNtesukiSearcher<HashEffectState, gam, gdm> searcher (hState, limit, !isShortTest);
 
-  const int ntesuki_num = searcher.searchSlow (hState.getTurn());
+  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
   results();
   CPPUNIT_ASSERT_EQUAL(2, ntesuki_num);
 }
@@ -216,7 +217,7 @@ void dfpnNtesukiTest::test3tesuki0()
   HashEffectState hState(state);
   DfpnNtesukiSearcher<HashEffectState, gam, gdm> searcher (hState, limit, !isShortTest);
 
-  const int ntesuki_num = searcher.searchSlow (hState.getTurn());
+  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
   results();
   CPPUNIT_ASSERT_EQUAL(3, ntesuki_num);
 }
@@ -237,7 +238,7 @@ void dfpnNtesukiTest::test3tesuki1()
   HashEffectState hState(state);
   DfpnNtesukiSearcher<HashEffectState, gam, gdm> searcher (hState, limit, !isShortTest);
 
-  const int ntesuki_num = searcher.searchSlow (hState.getTurn());
+  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
   results();
   CPPUNIT_ASSERT_EQUAL(3, ntesuki_num);
 }
