@@ -190,8 +190,8 @@ namespace osl
      */
     template<class State> 
     void doSimpleMove(State const& state,Position from, Position to, int promoteMask){
-      assert(state.getPieceAt(from) != PIECE_EMPTY);
-      assert(state.getPieceAt(to) == PIECE_EMPTY);
+      assert(getPieceAt(from) != PIECE_EMPTY);
+      assert(getPieceAt(to) == PIECE_EMPTY);
       const Piece oldPiece=state.getPieceAt(from);
       const Piece newPiece=promoteWithMask(oldPiece,promoteMask); // pos が不正確
       const Player player = getOwner(oldPiece);
