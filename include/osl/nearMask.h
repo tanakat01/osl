@@ -79,11 +79,9 @@ namespace osl
     /**
      * on の bit を一つoffにし，そのindexを返す
      */
-    unsigned int takeOneBit()
+    int takeOneBit()
     {
-      const int n=bsf(mask);
-      mask &= (mask-1);
-      return n;
+      return BitOp::takeOneBit(mask);
     }
     bool any() const { return mask; }
     unsigned int uintValue() const { return mask; }

@@ -52,7 +52,7 @@ void PieceTest::testShow(){
 }
 void PieceTest::testBsf(){
   for(unsigned int i=1;i<i+11111;i+=11111){
-    CPPUNIT_ASSERT(bsf(i)==slowbsf(i));
+    CPPUNIT_ASSERT(BitOp::bsf(i)==slowbsf(i));
   }
 }
 void PieceTest::testAddPosition(){

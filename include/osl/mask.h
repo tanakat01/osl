@@ -23,7 +23,7 @@ namespace osl
   typedef unsigned int mask_int_t;
 #endif
   inline int bsf(mask_t m){
-    return bsf(static_cast<mask_int_t>(m));
+    return BitOp::bsf(static_cast<mask_int_t>(m));
   }
   /**
    * non-zeroのmaskのsetされているビットをLSBから探し，その番号を返す
@@ -31,13 +31,10 @@ namespace osl
    * @param mask - 対象とするデータ(non-zero)
    * @return - どのビットか
    */
-  inline int getOne(mask_t &mask){
-    assert(mask!=(mask_t)0);
-    int num=bsf(mask);
-    mask=static_cast<mask_t>(static_cast<mask_int_t>(mask)
-			     & (static_cast<mask_int_t>(mask)-1));
-    return num;
+  inline int takeOneBit(mask_t& mask){
+    return BitOp::takeOneBit((mask_int_t&)mask);
   }
+  
   /**
    * non-zeroのmaskが複数ビットセットされているかどうかを返す.
    * @param mask - 対象とするデータ(non-zero)
@@ -63,7 +60,7 @@ namespace osl
    * あまり速くない．
    */
   inline int countBit(mask_t mask){
-    return countBit(static_cast<mask_int_t>(mask));
+    return BitOp::countBit(static_cast<mask_int_t>(mask));
   }
   inline mask_t operator|(mask_t l, mask_t r){
     return static_cast<mask_t>(static_cast<mask_int_t>(l)

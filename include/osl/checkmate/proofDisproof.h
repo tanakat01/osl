@@ -65,6 +65,8 @@ namespace osl
 	assert((proof == 0) ^ (disproof < DISPROOF_LIMIT));
 	assert((disproof == 0) ^ (proof < PROOF_LIMIT));
       }
+      static const ProofDisproof makeDirect(unsigned long long value) { return ProofDisproof(value); }
+
       // constants
       static const ProofDisproof NoEscape()  { return ProofDisproof(0, NO_ESCAPE_DISPROOF); }
       static const ProofDisproof Checkmate() { return ProofDisproof(0, CHECK_MATE_DISPROOF); }
