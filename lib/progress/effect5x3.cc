@@ -1,4 +1,4 @@
-/* effect5x3.h
+/* effect5x3.cc
  */
 #include "osl/progress/effect5x3.h"
 

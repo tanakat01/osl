@@ -33,8 +33,8 @@ test-target: testBoard testSearch testAll testCategory testOpening
 update-lib:
 	cd $(OSL_HOME)/lib; $(MAKE)
 
-BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o \
-	centering3x3.t.o neighboring8.t.o direction.t.o ptypeList.t.o \
+BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
+	centering3x3.t.o centering5x3.t.o neighboring8.t.o ptypeList.t.o \
 	pathEncoding.t.o pieceStand.t.o pieceStandIO.t.o \
 	container/pieceMask.t.o container/bitXmask.t.o \
 	container/linearMoveMap.t.o container/moveStack.t.o \
