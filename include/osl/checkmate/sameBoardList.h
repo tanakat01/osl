@@ -187,7 +187,9 @@ namespace osl
 	  assert(disProofUL && finalByDominance);
 	  assert(disProofLL > DISPROOF_LIMIT);
 	  result->proofDisProof = makeProofDisProof(proofUL, disProofLL);
-	  result->finalByDominance = finalByDominance;
+	  result->finalByDominance 
+	    = (finalByDominance->finalByDominance 
+	       ? finalByDominance->finalByDominance : finalByDominance);
 	  result->bestMove = finalByDominance->bestMove;
 	  return result;
 	}
@@ -196,7 +198,9 @@ namespace osl
 	  assert(finalByDominance);
 	  assert(proofLL > PROOF_LIMIT);
 	  result->proofDisProof = makeProofDisProof(proofLL, disProofUL);
-	  result->finalByDominance = finalByDominance;
+	  result->finalByDominance
+	    = (finalByDominance->finalByDominance 
+	       ? finalByDominance->finalByDominance : finalByDominance);
 	  result->bestMove = finalByDominance->bestMove;
 	  return result;
 	}

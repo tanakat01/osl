@@ -19,7 +19,7 @@
 #include <algorithm>
 
 
-// #define DISPROOF_SIMULATION
+#define DISPROOF_SIMULATION
 
 /** root で未展開のままだったら打切る閾値 */
 #define ROOT_NOEXPAND_TOL 100u

@@ -10,21 +10,20 @@ BOOST_STATIC_ASSERT(sizeof(Move) == 4);
 std::ostream& operator<<(std::ostream& os,const Move move){
   if (move == MOVE_INVALID)
       return os << "MOVE_INVALID";
-  Player turn=getPlayer(move);
-  Ptype capturePtype=getCapturePtype(move);
+  const Player turn=getPlayer(move);
   if(getFrom(move)==OFFBOARD){
     os << "Drop(" << turn << "," << getPtype(move) << "," << getTo(move) << ")";
   }
-  else if(capturePtype==PTYPE_EMPTY){
+  else
+  {
+    const Ptype capturePtype=getCapturePtype(move);
     os << "Move(" << turn << "," << getPtype(move) << "," 
-       << getFrom(move) << "->" << getTo(move) 
-       << ",promote=" << getPromoteMask(move) << ")";
-  }
-  else{
-    os << "Move(" << turn << "," << getPtype(move) << "," 
-       << "capture=" << capturePtype << "," 
-       << getFrom(move) << "->" << getTo(move) 
-       << ",promote=" << getPromoteMask(move) << ")";
+       << getFrom(move) << "->" << getTo(move) ;
+    if (getPromoteMask(move))
+      os << ",promote";
+    if (capturePtype!=PTYPE_EMPTY)
+      os << ",capture=" << capturePtype;
+    os << ")";
   }
   return os;
 }

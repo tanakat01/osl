@@ -239,6 +239,7 @@ defense(CheckHashRecord *record, ProofOracleDefense oracle)
   const Position attackKingPosition=(*state).template getKingPosition<P>();
   const Position defenseKingPosition=(*state).template getKingPosition<PlayerTraits<P>::opponent>();
   // 王手をかけたら自玉が取られる状態 or 王手になっていなかった場合
+  // (oracle なのでありうる)
   if (state->hasEffectBy(alt(P),attackKingPosition)
       || (! state->hasEffectBy(P,defenseKingPosition)))
   {
