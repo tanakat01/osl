@@ -162,26 +162,24 @@ attackH(Player attacker, const State& state, Move move,
   proofNumber = std::max(PureLibertyEstimator::
 			 safePositionsAfterAttack(state, attacker, move, kingPosition),
 			 1);
-#if 1
   // 功罪はあるが，速くなる問題の方が多そう
   if (state.hasEffectNotBy(defender, state.getPieceOnBoard(kingPosition),
 			   getTo(move)))
     ++proofNumber;
-#endif
 
-  /** 取られない or 効きがある場合は先にやってみる */
-  Position from=getFrom(move);
-  Position to=getTo(move);
-  if (!state.hasEffectBy(alt(attacker),to)
-      || (isOffBoard(from) && state.hasEffectBy(attacker,to))
-      || (!isOffBoard(from) 
-	  && state.hasEffectNotBy(attacker,state.getPieceOnBoard(from),to)))
+  const Position from=getFrom(move);
+  const Position to=getTo(move);
+  if ((isOffBoard(from) 
+       && (state.countEffect2(attacker,to) >= state.countKingEffect(defender,to)))
+      || (! isOffBoard(from) 
+	  && state.countEffect2(attacker,to) > state.countKingEffect(defender,to)))
   {
+    /** 取られない or 効きがある場合は先にやってみる */
     disProofNumber=2;
   }
-  /** 駒を取る */
   else if (getCapturePtype(move)!=PTYPE_EMPTY)
   {
+    /** 駒を取る */
     Ptype capturePtype=unpromote(getCapturePtype(move));
     if ((capturePtype == SILVER)
 	|| (capturePtype == GOLD))

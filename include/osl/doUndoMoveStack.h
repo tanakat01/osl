@@ -12,34 +12,38 @@ namespace osl
   template <class State>
   class DoUndoMoveStack
   {
-    stack<DoUndoMoveLock*> moveStack;
+    stack<DoUndoMoveLock*> move_stack;
   public:
     DoUndoMoveStack();
-    ~DoUndoMoveStack()
-    {
-      clear();
-    }
+    ~DoUndoMoveStack();
     void push(State& s, Move m)
     {
       DoUndoMoveLock *l = new DoUndoMoveLock(s, m);
-      moveStack.push(l);
+      move_stack.push(l);
     }
     void pop()
     {
-      DoUndoMoveLock *l = moveStack.top();
+      DoUndoMoveLock *l = move_stack.top();
       delete l;
-      moveStack.pop();
+      move_stack.pop();
     }
     void clear()
     {
-      while (! moveStack.empty())
+      while (! move_stack.empty())
 	pop();
     }
+
+    bool empty() const { return move_stack.empty(); }
   };
 
   template <class State>
   DoUndoMoveStack<State>::DoUndoMoveStack()
   {
+  } 
+  template <class State>
+  DoUndoMoveStack<State>::~DoUndoMoveStack()
+  {
+    clear();
   } 
 } // namespace osl
 

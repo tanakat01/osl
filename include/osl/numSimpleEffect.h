@@ -253,6 +253,14 @@ namespace osl
 	= getOnBoardMask(player) & effects.getEffect(target);
       return pieces.countBit2();
     }
+  private:
+    int countKingEffect(Player P, PieceMask pieces) const 
+    {
+      if (pieces.isSet(PtypeTable::getKingIndex(P)))
+	return pieces.countBit2();
+      return pieces.isEmpty() ? 0 : 2;
+    }
+  public:
     /**
      * 玉の利きの有無とそれ以外の駒の利きを2まで数える
      * @return 0 なにも利きなし, 1 玉の利きのみ, 2 それ以外の利きが1つ以上あり
@@ -261,9 +269,13 @@ namespace osl
     {
       const PieceMask pieces
 	= getOnBoardMask(P) & effects.getEffect(target);
-      if (pieces.isSet(PtypeTable::getKingIndex(P)))
-	return pieces.countBit2();
-      return pieces.isEmpty() ? 0 : 2;
+      return countKingEffect(P, pieces);
+    }
+    int countKingEffect(Player P, Position target, PieceMask dont_use) const 
+    {
+      PieceMask pieces = getOnBoardMask(P);
+      pieces ^= dont_use;
+      return countKingEffect(P, pieces & effects.getEffect(target));
     }
     /**
      * 利きがある時に1つだけpieceを返す．
