@@ -21,6 +21,7 @@ public:
     {
       CPPUNIT_ASSERT_EQUAL(makeProofDisproof(1, 1), nr[i]);
     }
+    CPPUNIT_ASSERT(!nr.isVisited());
   }
 
   void testModify()

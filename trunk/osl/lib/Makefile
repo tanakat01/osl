@@ -72,7 +72,7 @@ OBJS = 	boardKey.o \
 
 MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \
 	pieceOnBoard.o capture.o promote.o
-MOVE_CLASSIFIER_OBJS = check.o safeMove.o kingOpenMove.o 
+MOVE_CLASSIFIER_OBJS = check.o safeMove.o kingOpenMove.o canAttackInNMoves.o
 RECORD_OBJS = record.o csa.o csaString.o kisen.o openingBook.o psn.o \
 	csaRecord.o
 SEARCH_OBJS = killerMoveTable.o searchRecorder.o \
@@ -94,7 +94,7 @@ CHECKMATE_OBJS = dualCheckmateSearcher.o \
 	h_estimator/slowEval.o h_estimator/nearKing24.o \
 	h_seed/features.o h_seed/nearKing24.o h_seed/seedMap.o \
 	h_seed/effectKing24.o
-NTESUKI_OBJS = idNtesukiResult.o idNtesukiRecord.o idNtesukiTable.o pdNtesukiRecord.o pdNtesukiTable.o
+NTESUKI_OBJS = idNtesukiResult.o idNtesukiRecord.o idNtesukiTable.o pdNtesukiRecord.o pdNtesukiTable.o ntesukiMoveGenerator.o
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
 	probOfEachCategory.o mate.o defense.o probTable.o kingEscape.o \

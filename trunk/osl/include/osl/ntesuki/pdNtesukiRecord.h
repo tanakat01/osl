@@ -2,6 +2,7 @@
 #define _NTESUKI_PD_NTESUKI_RECORD_H
 #include "osl/ntesuki/pdNtesukiResult.h"
 #include "osl/carray.h"
+#include "osl/checkmate/checkAssert.h"
 #include <iostream>
 
 namespace osl
@@ -15,8 +16,7 @@ namespace osl
     class PdNtesukiRecord
     {
     public:
-      static const int SIZE = 5;
-      bool visited;
+      static const unsigned int SIZE = 5;
 
       class VisitLock
       {
@@ -24,14 +24,17 @@ namespace osl
       public:
 	VisitLock(PdNtesukiRecord* record): record(record)
 	{
+	  check_assert (!record->isVisited());
+	  record->setVisited();
 	}
 	~VisitLock()
 	{
-	  record->visited = false;
+	  record->resetVisited();
 	}
       };
     private:
       CArray<PdNtesukiResult, SIZE> elements;
+      bool visited;
 
     public:
       PdNtesukiRecord();
@@ -44,6 +47,18 @@ namespace osl
       PdNtesukiResult operator[](int i) const
       {
 	return elements[i];
+      }
+
+      bool isVisited() const { return visited; }
+      void setVisited()
+      {
+	check_assert (!visited);
+	visited = true;
+      }
+      void resetVisited()
+      {
+	check_assert (visited);
+	visited = false;
       }
 
     };
