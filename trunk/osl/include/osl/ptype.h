@@ -756,10 +756,17 @@ namespace osl
       assert(isOnBoard(from) && isOnBoard(to));
       return getEffect(ptypeo,positionDiff(to,from));
     }
-    EffectContent getEffect(PtypeO ptypeo,Offset32 offset32) const
+    const EffectContent& getEffect(PtypeO ptypeo,Offset32 offset32) const
     {
       assert(isValidPtypeO(ptypeo));
       return effectTable[ptypeo-PTYPEO_MIN][offset32-OFFSET32_MIN];
+    }
+    EffectContent& effect(PtypeO ptypeo,Offset32 offset32)
+    {
+      assert(isValidPtypeO(ptypeo));
+      const int i1 = ptypeo-PTYPEO_MIN;
+      const int i2 = offset32-OFFSET32_MIN;
+      return effectTable[i1][i2];
     }
 
     /** ptypeo が，自分から offset のところに効きを持つか? U除く */

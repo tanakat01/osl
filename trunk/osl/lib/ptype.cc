@@ -72,6 +72,10 @@ std::ostream& osl::operator<<(std::ostream& os,const osl::PtypeO ptypeO)
 osl::PtypeTable::PtypeTable()
 {
   init();
+
+  const Offset32 long_offset = newOffset32(-1,8);
+  EffectContent effectContent=getEffect(newPtypeO(BLACK,ROOK),long_offset);
+  assert(effectContent == 0);
 }
 
 template<osl::Ptype T>
@@ -131,6 +135,27 @@ void osl::PtypeTable::init()
   effectTable.fill();
   effectTableNotLongU.fill();
   shortMoveMask.fill();
+
+  const int bad_i1 = newPtypeO(BLACK,ROOK)-PTYPEO_MIN;
+  const int bad_i2 = newOffset32(-1,8)-OFFSET32_MIN;
+  std::cerr << "---" << "\n";
+  std::cerr << this << "\n";
+  std::cerr << "black rook\n";
+  std::cerr <<    &effect(newPtypeO(BLACK,ROOK),newOffset32(-1,8)) << "\n";
+  std::cerr << &getEffect(newPtypeO(BLACK,ROOK),newOffset32(-1,8)) << "\n";
+  std::cerr << &effectTable[bad_i1][bad_i2] << "\n";
+  std::cerr << &const_cast<const PtypeTable*>(this)->effectTable[bad_i1][bad_i2] << "\n";
+  std::cerr <<    &effect(newPtypeO(BLACK,ROOK),newOffset32(2,8)) << "\n";
+  std::cerr << &getEffect(newPtypeO(BLACK,ROOK),newOffset32(2,8)) << "\n";
+  std::cerr << "white rook\n";
+  std::cerr <<    &effect(newPtypeO(WHITE,ROOK),newOffset32(-1,8)) << "\n";
+  std::cerr << &getEffect(newPtypeO(WHITE,ROOK),newOffset32(-1,8)) << "\n";
+  std::cerr <<    &effect(newPtypeO(WHITE,ROOK),newOffset32(2,8)) << "\n";
+  std::cerr << &getEffect(newPtypeO(WHITE,ROOK),newOffset32(2,8)) << "\n";
+  std::cerr << "---" << "\n";
+  assert(&effect(newPtypeO(WHITE,ROOK),newOffset32(2,8))
+	 == &getEffect(newPtypeO(WHITE,ROOK),newOffset32(2,8)));
+ 
   //    std::cerr << "moveMasks[ROOK]=" << moveMasks[ROOK] << std::endl;
   for(int ptype=PTYPE_MIN;ptype<=PTYPE_MAX;ptype++){
     for(int j=DIRECTION_MIN;j<=DIRECTION_MAX;j++){

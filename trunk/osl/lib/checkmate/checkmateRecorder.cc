@@ -37,7 +37,7 @@ namespace osl
     void print_check_stack(int)
     {
       printf("oops\n");
-      printf("stack size %ld\n", checkStack.size());
+      printf("stack size %ld\n", (long int)checkStack.size());
       CheckmateRecorder::dumpStack();
     }
     class CheckSignalInitializer
