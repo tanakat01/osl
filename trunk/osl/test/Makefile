@@ -37,7 +37,7 @@ CXXFLAGS =  $(PROF) $(INCLUDES)
 
 all : mytest
 
-OBJS = mytest.o boardTest.o ptypeTest.o playerTest.o pieceTest.o stateTest.o recordTest.o csaTest.o tmpTest.o directionTest.o makeAllMovesTest.o doAllMovesTest.o doAddEffectMovesTest.o effectTest.o hashTest.o evalTest.o mtdfTest.o
+OBJS = mytest.o boardTest.o ptypeTest.o playerTest.o pieceTest.o stateTest.o recordTest.o csaTest.o tmpTest.o directionTest.o makeAllMovesTest.o doAllMovesTest.o doAddEffectMovesTest.o effectTest.o hashTest.o evalTest.o mtdfTest.o rpMoveGenTest.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
@@ -68,6 +68,9 @@ evalTest: evalTest.cc ../lib/libosl.a
 
 mtdfTest: mtdfTest.cc
 	$(CXX) $(CXXFLAGS) -DMAIN -o $@ mtdfTest.cc $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
+
+rpMoveGenTest: rpMoveGenTest.cc
+	$(CXX) $(CXXFLAGS) -DMAIN -o $@ rpMoveGenTest.cc $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
 
 
 clean: 
