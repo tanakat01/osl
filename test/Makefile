@@ -1,6 +1,6 @@
 OSL_HOME = ..
--include $(OSL_HOME)/makefile.local
 -include makefile.local
+-include $(OSL_HOME)/makefile.local
 include $(OSL_HOME)/makefile.conf
 
 ifdef RELEASE
