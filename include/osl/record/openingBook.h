@@ -2,6 +2,7 @@
 #define _OPENING_BOOK_H
 #include "osl/move.h"
 #include "osl/stl/vector.h"
+#include "osl/simpleState.h"
 #include <fstream>
 
 namespace osl
@@ -84,10 +85,10 @@ namespace osl
        * ファイル形式
        * state数 - 4byte
        * State - 16byte * state数
-       *   + OBMoveの開始index
-       *   + OBMoveの数 
        *   + 黒のwinCount
        *   + 白のwinCount
+       *   + OBMoveの数 
+       *   + OBMoveの開始index
        * OBMove - 8byte * OBMove数
        *   + Move (4byte)
        *   + Stateのindex
@@ -128,7 +129,63 @@ namespace osl
 	int getStateIndex() const { return stateIndex; }
 	bool isOutOfBook() const { return stateIndex < 0; }
       };
-    }   
+
+      class WMove
+      {
+	Move move;
+	int stateIndex;
+	int weight;
+      public:
+	WMove() {}
+	WMove(Move m, int i, int w)
+	  : move(m), stateIndex(i), weight(w) {}
+	Move getMove() const { return move; }
+	int getStateIndex() const { return stateIndex; }
+	int getWeight() const { return weight; }
+	friend std::ostream& operator<<(std::ostream& os, const WMove& w);
+	friend std::istream& operator>>(std::istream& is, WMove& w);
+      };
+
+      /**
+       * StateとWMoveを保持する
+       * Stateはvector<WMove>を保持する
+       * WMoveはMoveとそのMoveを採用した時のStateのindexと手番から見た
+       * Moveの重み(0-1000)をもつ
+       * ファイル形式
+       * version番号 - 4byte
+       * state数 - 4byte
+       * move数 - 4byte
+       * 開始state index - 4byte
+       * State - 8byte * state数
+       *   + WMoveの開始index
+       *   + WMoveの数 
+       * WMove - 12byte * WMove数
+       *   + Move (4byte)
+       *   + Stateのindex
+       *   + Weight
+       * CompactBoard形式の盤面 - 164byte * state数
+       */
+      class WeightedBook
+      {
+	int nStates;
+	int nMoves;
+	int startState;
+	std::ifstream ifs;
+      public:
+	WeightedBook(const char *filename);
+	~WeightedBook();
+	vector<WMove> getMoves(int stateIndex);
+	SimpleState getBoard(int stateIndex);
+	int getTotalState() const { return nStates; }
+	void validate();
+      private:
+	void seek(int offset);
+	static const int HEADER_SIZE = 16;
+	static const int STATE_SIZE = 8;
+	static const int MOVE_SIZE = 12;
+	static const int BOARD_SIZE = 41 * 4;
+      };
+    }
   } // namespace record
 } // namespace osl
 #endif // _OPENING_BOOK_H
