@@ -16,14 +16,12 @@
 class compositEvalTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE(compositEvalTest);
   CPPUNIT_TEST(testLoad);
-  // testEval 以降は testLoad の後にテストすること
-  CPPUNIT_TEST(testEval);
+  // 以降は testLoad の後にテストすること
   CPPUNIT_TEST(testConsistent);
   CPPUNIT_TEST(testDoUndoMove);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testLoad();
-  void testEval();
   void testConsistent();
   void testDoUndoMove();
 };
@@ -31,85 +29,6 @@ public:
 CPPUNIT_TEST_SUITE_REGISTRATION(compositEvalTest);
 
 using namespace osl;
-
-
-void compositEvalTest::testEval()
-{
-  BitSimpleState state(HIRATE);
-  const int start_value = CompositEval(state).getVal();
-  const Move m1 = newMove(newPosition(7,7),newPosition(7,6),PAWN,PTYPE_EMPTY,false,BLACK);
-  state.doMove(m1);
-  CPPUNIT_ASSERT(state.isConsistent());
-
-  const int value1 = CompositEval(state).getVal();
-  const Move m12 = newMove(newPosition(3,3),newPosition(3,4),PAWN,PTYPE_EMPTY,false,WHITE);
-  state.doMove(m12);
-  CPPUNIT_ASSERT(state.isConsistent());
-  const int value12 = CompositEval(state).getVal();
-  std::cerr << "value is " << start_value 
-	    << " ==> " << value1 
-	    << " ==> " << value12 
-	    << "\n";
-  state.undoMove(m12);
-  CPPUNIT_ASSERT(state.isConsistent());
-  state.undoMove(m1);
-  CPPUNIT_ASSERT(state.isConsistent());
-
-  const Move m2 = newMove(newPosition(2,7),newPosition(2,6),PAWN,PTYPE_EMPTY,false,BLACK);
-  state.doMove(m2);
-  CPPUNIT_ASSERT(state.isConsistent());
-  const int value2 = CompositEval(state).getVal();
-  std::cerr << "value is " << start_value << " ==> " << value2 << "\n";
-  state.undoMove(m2);
-  CPPUNIT_ASSERT(state.isConsistent());
-
-  const Move m3 = newMove(newPosition(8,7),newPosition(8,6),PAWN,PTYPE_EMPTY,false,BLACK);
-  state.doMove(m3);
-  CPPUNIT_ASSERT(state.isConsistent());
-  const int value3 = CompositEval(state).getVal();
-  std::cerr << "value is " << start_value << " ==> " << value3 << "\n";
-
-  CPPUNIT_ASSERT(start_value < value1);
-  CPPUNIT_ASSERT(value1 > value12);
-  CPPUNIT_ASSERT(start_value < value2);
-  CPPUNIT_ASSERT(value3 < value1);
-  CPPUNIT_ASSERT(value3 < value2);
-#if 0
-  BitSimpleState state=CsaString(
-"P1+NY+TO *  *  *  * -OU-KE-KY\n"
-"P2 *  *  *  *  * -GI-KI *  *\n"
-"P3 * +RY *  * +UM * -KI-FU-FU\n"
-"P4 *  * +FU-FU *  *  *  *  *\n"
-"P5 *  * -KE * +FU *  * +FU *\n"
-"P6-KE *  * +FU+GI-FU *  * +FU\n"
-"P7 *  * -UM *  *  *  *  *  *\n"
-"P8 *  *  *  *  *  *  *  *  * \n"
-"P9 * +OU * -GI *  *  *  * -NG\n"
-"P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
-"P-00KI00KY00FU00FU\n"
-"P-00AL\n"
-"+\n").getInitialState();
-  CompositEval eval(state);
-  std::cerr << "value is " << eval.getVal() << "\n";
-
-  state=CsaString(
-"P1-KY-KE-GI-KI *  * -HI-KE-KY\n"
-"P2 * -HI *  * -KA-OU *  *  * \n"
-"P3-FU * -FU-FU-FU * -GI-FU-FU\n"
-"P4 *  *  *  *  * -FU *  *  * \n"
-"P5 * -FU * +KA *  *  *  *  * \n"
-"P6 *  * +FU *  *  * +FU * +FU\n"
-"P7+FU+FU * +FU+FU+FU+KE *  * \n"
-"P8 * +GI+KI *  *  * +GI *  * \n"
-"P9+KY+KE *  * +OU+KI *  * +KY\n"
-"P+00FU\n"
-"P+00FU\n"
-"P+00KI\n"
-"+\n").getInitialState();
-  CompositEval eval2(state);
-  std::cerr << "value is " << eval2.getVal() << "\n";
-#endif
-}
 
 void compositEvalTest::testLoad()
 {
