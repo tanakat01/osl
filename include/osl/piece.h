@@ -62,7 +62,7 @@ static inline bool isOnBoard(Piece piece){
 
  //
   template<Player P>
-  bool onBoardBy(Piece piece);
+  static inline bool onBoardBy(Piece piece);
 
 
   template<> inline
