@@ -9,8 +9,8 @@ namespace osl
 #ifdef FAST_INT64
   BOOST_STATIC_ASSERT(sizeof(mask_t) == 8);
 #  if 1
-  BOOST_STATIC_ASSERT((static_cast<mask_t>(0x7fffffffffffffffuLL)
-		       == 0x7fffffffffffffffuLL)));
+  BOOST_STATIC_ASSERT((mask_t)0x7fffffffffffffffuLL
+		       == 0x7fffffffffffffffuLL);
 #  endif
 #else
   BOOST_STATIC_ASSERT(sizeof(mask_t) == 4);
