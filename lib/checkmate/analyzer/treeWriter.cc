@@ -1,26 +1,26 @@
 /* treeWriter.cc
  */
-#include "osl/checkmate/treeWriter.h"
+#include "osl/checkmate/analyzer/treeWriter.h"
+#include "osl/checkmate/analyzer/recordSet.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/checkMove.h"
 #include "osl/checkmate/sameBoardList.h"
-#include "osl/checkmate/recordSet.h"
 #include "osl/moveVector.h"
 
 // TreeWriter
 
-osl::checkmate::
+osl::checkmate::analyzer::
 TreeWriter::TreeWriter()
   : depth(1)
 {
 }
-osl::checkmate::
+osl::checkmate::analyzer::
 TreeWriter::~TreeWriter()
 {
 }
 
 // DotWriter
-osl::checkmate::
+osl::checkmate::analyzer::
 DotWriter::DotWriter(std::ostream& o, size_t m, const char *name)
   : os(o), visited(new RecordSet()), minimumPdp(m)
 {
@@ -28,13 +28,13 @@ DotWriter::DotWriter(std::ostream& o, size_t m, const char *name)
   os << "digraph " << (name ? name : "OSL_DotWriter") << " {\n";
 }
 
-osl::checkmate::
+osl::checkmate::analyzer::
 DotWriter::~DotWriter()
 {
   os << "}\n";
 }
 
-const std::string osl::checkmate::
+const std::string osl::checkmate::analyzer::
 DotWriter::header() const
 {
   return "  "; 
@@ -68,7 +68,7 @@ namespace osl
   }
 }
 
-void osl::checkmate::
+void osl::checkmate::analyzer::
 DotWriter::showRecord(const CheckHashRecord *record)
 {
   if (! visited->insert(record).second)
@@ -119,7 +119,7 @@ DotWriter::showRecord(const CheckHashRecord *record)
   }
 }
 
-void osl::checkmate::
+void osl::checkmate::analyzer::
 DotWriter::showMove(const CheckHashRecord *from, const CheckMove& move)
 {
   if (! focus(*from, minimumPdp))
@@ -152,7 +152,7 @@ DotWriter::showMove(const CheckHashRecord *from, const CheckMove& move)
   os << "]\n";
 }
 
-void osl::checkmate::
+void osl::checkmate::analyzer::
 DotWriter::showMoves(const MoveVector& moves)
 {
   if (moves.size() == 0)
@@ -166,7 +166,7 @@ DotWriter::showMoves(const MoveVector& moves)
   os << "\n";
 }
 
-void osl::checkmate::
+void osl::checkmate::analyzer::
 DotWriter::writeln(const char *msg)
 {
   os << "// " << msg << "\n";
@@ -174,17 +174,17 @@ DotWriter::writeln(const char *msg)
 
 // OutlineWriter
 
-osl::checkmate::
+osl::checkmate::analyzer::
 OutlineWriter::OutlineWriter()
 {
 }
 
-osl::checkmate::
+osl::checkmate::analyzer::
 OutlineWriter::~OutlineWriter()
 {
 }
 
-const std::string osl::checkmate::
+const std::string osl::checkmate::analyzer::
 OutlineWriter::header() const
 {
   return std::string(getDepth(), '*'); 
@@ -192,17 +192,17 @@ OutlineWriter::header() const
 
 // TreeStreamWriter
 
-osl::checkmate::
+osl::checkmate::analyzer::
 TreeStreamWriter::TreeStreamWriter(std::ostream *o, bool s)
   : os(o), simpleMove(s)
 {
 }
-osl::checkmate::
+osl::checkmate::analyzer::
 TreeStreamWriter::~TreeStreamWriter()
 {
 }
 
-void osl::checkmate::
+void osl::checkmate::analyzer::
 TreeStreamWriter::showRecord(const CheckHashRecord *record)
 {
   (*os) << header() << ' ' << record->proofDisProof << ' ' << record->filter;
@@ -229,7 +229,7 @@ TreeStreamWriter::showRecord(const CheckHashRecord *record)
   }
 }
 
-void osl::checkmate::
+void osl::checkmate::analyzer::
 TreeStreamWriter::showMove(const CheckMove& m)
 {
   (*os) << header() << ' ';
@@ -252,7 +252,7 @@ TreeStreamWriter::showMove(const CheckMove& m)
   (*os) << "\n";
 }
 
-void osl::checkmate::
+void osl::checkmate::analyzer::
 TreeStreamWriter::showMove(const CheckHashRecord *from,
 			   const CheckMove& move)
 {
@@ -308,7 +308,7 @@ TreeStreamWriter::showMove(const CheckHashRecord *from,
   }
 }
 
-void osl::checkmate::
+void osl::checkmate::analyzer::
 TreeStreamWriter::showMoves(const MoveVector& moves)
 {
   if (moves.size() == 0)
@@ -322,7 +322,7 @@ TreeStreamWriter::showMoves(const MoveVector& moves)
   (*os) << "\n";
 }
 
-void osl::checkmate::
+void osl::checkmate::analyzer::
 TreeStreamWriter::writeln(const char *msg)
 {
   (*os) << msg << "\n";

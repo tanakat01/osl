@@ -1,14 +1,15 @@
 /* checkTableAnalyzer.cc
  */
-#include "osl/checkmate/checkTableAnalyzer.h"
-#include "osl/checkmate/treeWriter.h"
-#include "osl/checkmate/treeTraverser.h"
+#include "osl/checkmate/analyzer/checkTableAnalyzer.h"
+#include "osl/checkmate/analyzer/treeWriter.h"
+#include "osl/checkmate/analyzer/proofTreeTraverser.h"
+#include "osl/checkmate/analyzer/disproofTreeTraverser.h"
+#include "osl/checkmate/analyzer/recordSet.h"
+#include "osl/checkmate/analyzer/showAllTree.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/checkMoveList.h"
 #include "osl/checkmate/proofDisProof.h"
 #include "osl/checkmate/corruptCheckTable.h"
-#include "osl/checkmate/recordSet.h"
-#include "osl/checkmate/showAllTree.h"
 #include <boost/scoped_ptr.hpp>
 #include <iostream>
 #include <fstream>
@@ -17,6 +18,7 @@ namespace osl
 {
   namespace checkmate
   {
+    using namespace analyzer;
     static void traverse(const CheckHashRecord *record, RecordSet& out)
     {
       if (! record)
@@ -94,18 +96,18 @@ namespace osl
   } // namespace checkmate
 } // namespace osl
 
-osl::checkmate::
+osl::checkmate::analyzer::
 CheckTableAnalyzer::CheckTableAnalyzer(bool outline)
   : useOutlineFormat(outline)
 {
 }
   
-osl::checkmate::
+osl::checkmate::analyzer::
 CheckTableAnalyzer::~CheckTableAnalyzer()
 {
 }
 
-void osl::checkmate::CheckTableAnalyzer::
+void osl::checkmate::analyzer::CheckTableAnalyzer::
 showTree(const CheckHashRecord *record, std::ostream& os,
 	 int maxDepth, bool expandFinalState, bool showTerminalMoves,
 	 size_t threshold) const
@@ -119,7 +121,7 @@ showTree(const CheckHashRecord *record, std::ostream& os,
     traverser.showDot(record, threshold);
 }
 
-size_t osl::checkmate::
+size_t osl::checkmate::analyzer::
 CheckTableAnalyzer::treeSize(const CheckHashRecord *record) const
 {
   RecordSet nodes;
@@ -127,7 +129,7 @@ CheckTableAnalyzer::treeSize(const CheckHashRecord *record) const
   return nodes.size();
 }
 
-size_t osl::checkmate::CheckTableAnalyzer::
+size_t osl::checkmate::analyzer::CheckTableAnalyzer::
 proofTreeSize(const CheckHashRecord *record, const PathEncoding& path, 
 	      bool orNode) const
 {
@@ -144,7 +146,7 @@ proofTreeSize(const CheckHashRecord *record, const PathEncoding& path,
   }
 }
 
-size_t osl::checkmate::CheckTableAnalyzer::
+size_t osl::checkmate::analyzer::CheckTableAnalyzer::
 disproofTreeSize(const CheckHashRecord *record, const PathEncoding& path, 
 		 bool orNode, bool isPartialStack) const
 {
@@ -161,7 +163,7 @@ disproofTreeSize(const CheckHashRecord *record, const PathEncoding& path,
   }
 }
 
-size_t osl::checkmate::CheckTableAnalyzer::
+size_t osl::checkmate::analyzer::CheckTableAnalyzer::
 proofOrDisproofTreeSize(const CheckHashRecord *record, const PathEncoding& path, 
 			bool orNode, bool isPartialStack) const
 {
@@ -183,7 +185,7 @@ proofOrDisproofTreeSize(const CheckHashRecord *record, const PathEncoding& path,
   }
 }
 
-size_t osl::checkmate::CheckTableAnalyzer::
+size_t osl::checkmate::analyzer::CheckTableAnalyzer::
 showProofTree(const CheckHashRecord *record, const PathEncoding& path,
 	      bool orNode, std::ostream& os, bool isPartialStack) const
 {

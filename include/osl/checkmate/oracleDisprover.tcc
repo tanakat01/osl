@@ -13,7 +13,7 @@
 #include <iostream>
 
 #ifdef CHECKMATE_DEBUG
-#  include "osl/checkmate/checkTableAnalyzer.h"
+#  include "osl/checkmate/analyzer/checkTableAnalyzer.h"
 #endif
 
 // 不変条件: (! record->needMoveGeneration()) の時は手生成が終了していること

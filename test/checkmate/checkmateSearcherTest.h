@@ -11,7 +11,7 @@
 #include "osl/checkmate/checkmateSearcher.tcc"
 #include "osl/checkmate/oracleProver.tcc"
 #include "osl/checkmate/oracleDisprover.tcc"
-#include "osl/checkmate/checkTableAnalyzer.h"
+#include "osl/checkmate/analyzer/checkTableAnalyzer.h"
 
 #include "osl/record/csa.h"
 #include "osl/record/csaString.h"

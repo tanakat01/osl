@@ -65,8 +65,8 @@ void showState(const NumEffectState& state)
 Move selectMove(const NumEffectState& state, const MoveVector& moves)
 {
   static boost::mt11213b generator(random());
-//  return moves[generator() % moves.size()];
-#if 1
+  return moves[generator() % moves.size()];
+#if 0
   boost::uniform_int<boost::mt11213b> random(generator, 0, moves.size());
   return moves[random()];
 #endif

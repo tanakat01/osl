@@ -17,11 +17,14 @@ namespace osl
 {
   namespace checkmate
   {
-    struct RecordSet : public PointerSet<CheckHashRecord>
+    namespace analyzer
     {
-      RecordSet();
-      ~RecordSet();
-    };
+      struct RecordSet : public PointerSet<CheckHashRecord>
+      {
+	RecordSet();
+	~RecordSet();
+      };
+    } // namespace analyzer
   } // namespace checkmate
 } // namespace osl
 

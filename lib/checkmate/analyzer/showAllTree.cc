@@ -1,8 +1,8 @@
 /* showAllTree.cc
  */
-#include "osl/checkmate/showAllTree.h"
-#include "osl/checkmate/treeWriter.h"
-#include "osl/checkmate/recordSet.h"
+#include "osl/checkmate/analyzer/showAllTree.h"
+#include "osl/checkmate/analyzer/treeWriter.h"
+#include "osl/checkmate/analyzer/recordSet.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/sameBoardList.h"
 #include "osl/moveVector.h"
@@ -16,13 +16,13 @@ namespace osl
   }
 }
 
-osl::checkmate::
+osl::checkmate::analyzer::
 ShowAllTree::ShowAllTree(std::ostream& o, int m, bool e, bool s)
   : os(o), maxDepth(m), expandFinalState(e), showTerminalMoves(s)
 {
 }
 
-bool osl::checkmate::
+bool osl::checkmate::analyzer::
 ShowAllTree::isTerminal(const CheckHashRecord *record)
 {
   return (! record) 
@@ -34,21 +34,21 @@ ShowAllTree::isTerminal(const CheckHashRecord *record)
     ;
 }
 
-void osl::checkmate::
+void osl::checkmate::analyzer::
 ShowAllTree::showOutline(const CheckHashRecord *record) const
 {
   TreeStreamWriter writer(&os, false);
   show(writer, record);
 }
 
-void osl::checkmate::
+void osl::checkmate::analyzer::
 ShowAllTree::showDot(const CheckHashRecord *record, size_t threshold) const
 {
   DotWriter writer(os, threshold);
   show(writer, record);
 }
 
-void osl::checkmate::
+void osl::checkmate::analyzer::
 ShowAllTree::show(TreeWriter& writer, const CheckHashRecord *record) const
 {
   RecordSet visited;
@@ -65,7 +65,7 @@ ShowAllTree::show(TreeWriter& writer, const CheckHashRecord *record) const
   writer.decDepth();
 }
 
-void osl::checkmate::
+void osl::checkmate::analyzer::
 ShowAllTree::show(const CheckHashRecord *record, 
 		  TreeWriter& writer, RecordSet& visited) const
 {
