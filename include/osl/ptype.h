@@ -96,6 +96,7 @@ namespace osl{
   struct PtypeTraits<GOLD>{
     static const bool isBasic=true;
     static const bool canPromote=false;
+    static const Ptype moveType=GOLD;
     static const char *name(){ return "GOLD";}
     static const char *csaName(){ return "KI";}
     static const int indexMin=26;
@@ -112,6 +113,7 @@ namespace osl{
   struct PtypeTraits<PAWN>{
     static const bool isBasic=true;
     static const bool canPromote=true;
+    static const Ptype moveType=PAWN;
     static const char *name(){ return "PAWN";}
     static const char *csaName(){ return "FU";}
     static const int indexMin=0;
@@ -137,6 +139,7 @@ namespace osl{
   struct PtypeTraits<LANCE>{
     static const bool isBasic=true;
     static const bool canPromote=true;
+    static const Ptype moveType=LANCE;
     static const char *name(){ return "LANCE";}
     static const char *csaName(){ return "KY";}
     static const int indexMin=32;
@@ -162,6 +165,7 @@ namespace osl{
   struct PtypeTraits<KNIGHT>{
     static const bool isBasic=true;
     static const bool canPromote=true;
+    static const Ptype moveType=KNIGHT;
     static const char *name(){ return "KNIGHT";}
     static const char *csaName(){ return "KE";}
     static const int indexMin=18;
@@ -187,6 +191,7 @@ namespace osl{
   struct PtypeTraits<SILVER>{
     static const bool isBasic=true;
     static const bool canPromote=true;
+    static const Ptype moveType=SILVER;
     static const char *name(){ return "SILVER";}
     static const char *csaName(){ return "GI";}
     static const int indexMin=22;
@@ -215,6 +220,7 @@ namespace osl{
   struct PtypeTraits<BISHOP>{
     static const bool isBasic=true;
     static const bool canPromote=true;
+    static const Ptype moveType=BISHOP;
     static const char *name(){ return "BISHOP";}
     static const char *csaName(){ return "KA";}
     static const int indexMin=36;
@@ -246,6 +252,7 @@ namespace osl{
   struct PtypeTraits<ROOK>{
     static const bool isBasic=true;
     static const bool canPromote=true;
+    static const Ptype moveType=ROOK;
     static const char *name(){ return "ROOK";}
     static const char *csaName(){ return "HI";}
     static const int indexMin=38;
@@ -278,6 +285,7 @@ namespace osl{
   struct PtypeTraits<KING>{
     static const bool isBasic=true;
     static const bool canPromote=false;
+    static const Ptype moveType=KING;
     static const char *name(){ return "KING";}
     static const char *csaName(){ return "OU";}
     static const int indexMin=30;
