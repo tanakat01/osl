@@ -65,7 +65,8 @@ absoluteBound(unsigned int depth,
 			<< depth << "\n";
 	    continue;
 	  }
-	  absoluteBound(depth+1, is_lower, bound, newKey, limit, record, *p);
+	  absoluteBound(depth+1, is_lower, record->absoluteLowerBound(turn),
+			newKey, limit, record, *p);
 	}
 	else
 	{
@@ -77,7 +78,8 @@ absoluteBound(unsigned int depth,
 			<< depth << "\n";
 	    continue;
 	  }
-	  absoluteBound(depth+1, is_lower, bound, newKey, limit, record, *p);
+	  absoluteBound(depth+1, is_lower, record->absoluteUpperBound(turn), 
+			newKey, limit, record, *p);
 	}
       }
     }
@@ -107,7 +109,7 @@ analyze(const HashKey& key, int limit) const
   std::cerr << "bound was " << bound << "\n";
   MoveLogProb dummy;
   absoluteBound(0, true, bound, key, limit, 0, dummy);
-  absoluteBound(0, false, bound, key, limit, 0, dummy);
+  // absoluteBound(0, false, bound, key, limit, 0, dummy);
 }
 
 void osl::search::analyzer::DotAnalyzerProof::
@@ -116,6 +118,7 @@ analyze(const HashKey& root, int limit, const Move *first, const Move *last) con
   const SimpleHashRecord *record = table.find(root);
   if (! record) 
     return;
+
   writer->showNode(root.isPlayerOfTurn(BLACK), record, limit, true);
   HashKey key = root;
   for (; first != last; ++first) 
