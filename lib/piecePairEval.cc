@@ -33,6 +33,8 @@ void osl::PiecePairEvalTable::loadFromTextFile(const char *filename) const
 {
   int absMax = 0;
   double average = 0;
+  int nonZeroEntries = 0;
+  int overTwentyEntries = 10;
   std::cerr << "PiecePairEvalTable loading  " << filename << "\n";
   std::ifstream is(filename);
   for (unsigned int i=0; i<maxPairIndex; ++i)
@@ -45,6 +47,12 @@ void osl::PiecePairEvalTable::loadFromTextFile(const char *filename) const
       absMax = absVal;
     const double diff = values[i] - average;
     average += diff/(i+1);
+    if (values[i])
+    {
+      ++nonZeroEntries;
+      if (values[i]>20)
+	++overTwentyEntries;
+    }
   }
   if (! is)
   {
@@ -53,6 +61,10 @@ void osl::PiecePairEvalTable::loadFromTextFile(const char *filename) const
   }
   std::cerr << "absolute max " << absMax << "\n";
   std::cerr << "     average " << average << "\n";
+  std::cerr << "   non-zeros " << nonZeroEntries 
+	    << " / " << maxPairIndex << " = " << (double)nonZeroEntries/maxPairIndex << "\n";
+  std::cerr << "    over-20s " << overTwentyEntries
+	    << " / " << maxPairIndex << " = " << (double)overTwentyEntries/maxPairIndex << "\n";
   for (unsigned int i=0; i<maxPairIndex; ++i)
   {
     values[i] /= 10; // log でも取る? static_cast<int>(values[i]*EvalTraits<WHITE>::minusInfty/absMax);

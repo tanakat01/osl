@@ -67,6 +67,7 @@ GXX=g++
 -include $(patsubst %.cc,.deps/%.d,$(SRCS))
 
 libosl.a : $(OBJS)
+	-rm $@
 	$(ARC) libosl.a $(OBJS)
 	-$(RANLIB) libosl.a
 

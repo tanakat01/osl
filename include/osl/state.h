@@ -217,6 +217,7 @@ namespace osl{
   
   template<typename State>
   inline void doMoveFun(State & state,Move move){
+    assert(state.isAlmostValidMove(move));
     Position from=getFrom(move);
     Position to=getTo(move);
     if(from==OFFBOARD){
