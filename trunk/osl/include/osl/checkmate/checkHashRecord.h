@@ -9,7 +9,7 @@
 #include "osl/move.h"
 
 /** 定義すると局面の優越関係を記憶し，詰/不詰だけでなく証明数を伝播させる */
-// #define PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
+#define PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
 /** 定義すると局面の優越関係を記憶し，詰/不詰を伝播させる */
 // #define CHECK_PROPAGATE_BY_DOMINANCE
 #if (defined PROOF_NUMBER_PROPAGATE_BY_DOMINANCE) && (! defined CHECK_PROPAGATE_BY_DOMINANCE)

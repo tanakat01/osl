@@ -32,7 +32,11 @@ namespace osl
      * @param P 攻撃側プレイヤー (プレイヤ専用)
      */
     template<typename State,class Table=CheckHashTable>
-    class CheckmateSearcher{
+    class CheckmateSearcher
+    {
+    public:
+      typedef State state_t;
+    private:
       State *state;		// acquaintance, delete しないこと
       Table& table;
     public:

@@ -1,0 +1,350 @@
+/* checkmateSearcherTest.h
+ */
+#ifndef _CHECKMATESEARCHERTEST_H
+#define _CHECKMATESEARCHERTEST_H
+
+#define CHECKMATE_DEBUG
+
+#include "osl/checkmate/checkmateSearcher.h"
+#include "osl/checkmate/checkmateSearcher.tcc"
+
+#include "osl/record/csa.h"
+#include "osl/record/csaString.h"
+
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+
+#include <fstream>
+#include <iostream>
+
+/**
+ * 様々な CheckmateSearcher をテストするためのテンプレート
+ */
+template <class Searcher>
+class CheckmateSearcherTest 
+{
+public:
+  typedef typename Searcher::state_t State;
+  void testNoCheck();
+  void test30c();
+  void testFilesCheck();
+  void testFilesNoCheck();
+  void testLimit();
+private:
+  template<bool isCheck,bool isDefense>
+  void testFile(const std::string& fileName);
+};
+
+using namespace osl;
+extern bool isShortTest;
+
+template <class Searcher>
+void CheckmateSearcherTest<Searcher>::testNoCheck()
+{
+  {
+    SimpleState state=CsaString(
+"P1 *  *  *  * -KI *  * -KE-KY\n"
+"P2 * -OU *  *  *  *  * -HI * \n"
+"P3 * -FU * -KI-FU-FU-GI * -FU\n"
+"P4+FU * +FU-FU *  *  *  *  * \n"
+"P5-FU *  *  *  *  *  * -FU * \n"
+"P6 * -UM *  * +UM *  *  * +FU\n"
+"P7 *  *  * +FU+FU+FU+FU+FU * \n"
+"P8 *  *  * +KI *  *  * +HI * \n"
+"P9+KY *  *  * +OU * +GI+KE+KY\n"
+"P+00FU\n"
+"P-00FU\n"
+"P-00FU\n"
+"P+00KE\n"
+"P-00KE\n"
+"P-00GI\n"
+"P-00GI\n"
+"P-00KI\n"
+"P+00KY\n"
+"-\n").getInitialState();
+    State hState(state);
+    CheckHashTable table(WHITE);
+    CheckmateSearcher<State> searcher(WHITE,table);
+    Move checkMove=MOVE_INVALID;
+    ProofDisProof proofDisProof=searcher.hasCheckmateMove(hState,1000,checkMove);
+    CPPUNIT_ASSERT(isUnknown(proofDisProof));
+    proofDisProof=searcher.hasCheckmateMove(hState,100000,checkMove);
+    CPPUNIT_ASSERT(!isCheckmateSuccess(proofDisProof));
+  }
+  {
+    SimpleState state=CsaString(
+"P1 *  *  *  *  *  *  * -KE-OU\n"
+"P2 *  *  *  *  *  *  *  *  * \n"
+"P3 *  *  *  *  *  *  * +TO-FU\n"
+"P4 *  *  *  *  *  * +RY *  * \n"
+"P5 *  *  *  *  *  *  *  *  * \n"
+"P6 *  *  *  *  *  *  *  *  * \n"
+"P7 *  *  *  *  *  *  *  *  * \n"
+"P8 *  *  *  *  *  *  *  *  * \n"
+"P9 *  * +OU *  *  *  *  *  * \n"
+"P+00FU\n"
+"P-00AL\n"
+"+\n").getInitialState();
+    State hState(state);
+    CheckHashTable table(BLACK);
+    CheckmateSearcher<State> searcher(BLACK,table);
+    Move lastMove=newMove(newPosition(2,4),newPosition(2,3),PPAWN,PAWN,true,BLACK);
+    ProofDisProof proofDisProof=searcher.hasCheckmateMove(hState,1500,lastMove);
+    CPPUNIT_ASSERT_EQUAL(PawnCheckMate,proofDisProof);
+  }
+  {
+    SimpleState state=CsaString(
+"P1 *  *  *  *  *  *  * -KE * \n"
+"P2 *  *  *  *  *  *  * -OU * \n"
+"P3 *  *  *  *  *  *  * -FU-FU\n"
+"P4 *  *  *  *  *  * +RY+FU * \n"
+"P5 *  *  *  *  *  *  *  *  * \n"
+"P6 *  *  *  *  *  *  *  *  * \n"
+"P7 *  *  *  *  *  *  *  *  * \n"
+"P8 *  *  *  *  *  *  *  *  * \n"
+"P9 *  * +OU *  *  *  *  *  * \n"
+"P-00AL\n"
+"+\n").getInitialState();
+    // typename State::effect_state_t efState(state);
+    State hState(state);
+    CheckHashTable table(BLACK);
+    CheckmateSearcher<State> searcher(BLACK,table);
+    Move checkMove=MOVE_INVALID;
+    ProofDisProof proofDisProof=searcher.hasCheckmateMove(hState,2000,checkMove);
+    CPPUNIT_ASSERT(isCheckmateSuccess(proofDisProof) ||
+		   (std::cout << hState,abort(),0));
+  }
+  {
+    SimpleState state=CsaString(
+"P1 *  *  *  *  *  *  * -KE * \n"
+"P2 *  *  *  *  *  *  * -OU * \n"
+"P3 *  *  *  *  *  *  * +TO-FU\n"
+"P4 *  *  *  *  *  * +RY *  * \n"
+"P5 *  *  *  *  *  *  *  *  * \n"
+"P6 *  *  *  *  *  *  *  *  * \n"
+"P7 *  *  *  *  *  *  *  *  * \n"
+"P8 *  *  *  *  *  *  *  *  * \n"
+"P9 *  * +OU *  *  *  *  *  * \n"
+"P+00FU\n"
+"P-00AL\n"
+"-\n").getInitialState();
+    State hState(state);
+    CheckHashTable table(BLACK);
+    CheckmateSearcher<State> searcher(BLACK,table);
+    Move lastMove=newMove(newPosition(2,4),newPosition(2,3),PPAWN,PAWN,true,BLACK);
+    ProofDisProof proofDisProof=searcher.hasEscapeMove(hState,1500,lastMove);
+    CPPUNIT_ASSERT_EQUAL(PawnCheckMate,proofDisProof);
+  }
+  {
+    SimpleState state=CsaString(
+"P1-KY-KE * -KI *  *  * -KE-KY\n"
+"P2 * -OU-GI * -KI * -HI *  * \n"
+"P3 * -FU *  * -FU-GI-KA-FU-FU\n"
+"P4-FU * -FU-FU * -FU-FU *  * \n"
+"P5 *  *  *  *  *  *  * +FU * \n"
+"P6+FU * +FU * +FU+GI+FU * +FU\n"
+"P7 * +FU * +FU * +FU *  *  * \n"
+"P8 * +KA+OU * +KI+GI * +HI * \n"
+"P9+KY+KE * +KI *  *  * +KE+KY\n"
+"+\n").getInitialState();
+    State hState(state);
+    CheckHashTable table(BLACK);
+    CheckmateSearcher<State> searcher(BLACK,table);
+    Move checkMove=MOVE_INVALID;
+    CPPUNIT_ASSERT(isCheckmateFail(searcher.hasCheckmateMove(hState,1000,checkMove)));
+  }
+  {
+    SimpleState state=CsaString(
+"P1 *  *  *  *  *  *  * -KE-OU\n"
+"P2 *  *  *  *  *  *  *  *  * \n"
+"P3 *  *  *  *  *  *  * +TO-FU\n"
+"P4 *  *  *  *  *  * +RY *  * \n"
+"P5 *  *  *  *  *  *  *  *  * \n"
+"P6 *  *  *  *  *  *  *  *  * \n"
+"P7 *  *  *  *  *  *  *  *  * \n"
+"P8 *  *  *  *  *  *  *  *  * \n"
+"P9 *  * +OU *  *  *  *  *  * \n"
+"P+00FU\n"
+"P-00AL\n"
+"+\n").getInitialState();
+    State hState(state);
+    CheckHashTable table(BLACK);
+    CheckmateSearcher<State> searcher(BLACK,table);
+    Move checkMove=MOVE_INVALID;
+    ProofDisProof proofDisProof=searcher.hasCheckmateMove(hState,1000,checkMove);
+    CPPUNIT_ASSERT(proofDisProof==PawnCheckMate);
+  }
+}
+
+/**
+ * 
+ */
+template <class Searcher>
+void CheckmateSearcherTest<Searcher>::testLimit()
+{
+  SimpleState state0=CsaString(
+"P1-KY-KE * -KI *  *  * -KE-KY\n"
+"P2 * -OU-GI * -KI * -HI *  * \n"
+"P3 * -FU *  * -FU-GI-KA-FU-FU\n"
+"P4-FU * -FU-FU * -FU-FU *  * \n"
+"P5 *  *  *  *  *  *  * +FU * \n"
+"P6+FU * +FU * +FU+GI+FU * +FU\n"
+"P7 * +FU * +FU * +FU *  *  * \n"
+"P8 * +KA+OU * +KI+GI * +HI * \n"
+"P9+KY+KE * +KI *  *  * +KE+KY\n"
+"+\n").getInitialState();
+  State hState0(state0);
+
+
+  SimpleState state1=CsaString(
+"P1+NY+TO *  *  *  * -OU-KE-KY\n"
+"P2 *  *  *  *  * -GI-KI *  *\n"
+"P3 * +RY *  * +UM * -KI-FU-FU\n"
+"P4 *  * +FU-FU *  *  *  *  *\n"
+"P5 *  * -KE * +FU *  * +FU *\n"
+"P6-KE *  * +FU+GI-FU *  * +FU\n"
+"P7 *  * -UM *  *  *  *  *  *\n"
+"P8 *  *  *  *  *  *  *  *  * \n"
+"P9 * +OU * -GI *  *  *  * -NG\n"
+"P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
+"P-00KI00KY00FU00FU\n"
+"P-00AL\n"
+"+\n").getInitialState();
+  State hState1(state1);
+
+  CheckHashTable table(BLACK);
+  CheckmateSearcher<State> searcher(BLACK,table,100);
+  /* すぐに詰まないことがわかる局面を読む */
+  {
+    Move checkMove=MOVE_INVALID;
+    ProofDisProof proofDisProof=searcher.hasCheckmateMove(hState0,1000,checkMove);
+    CPPUNIT_ASSERT(isCheckmateFail(proofDisProof));
+  }
+  /* 詰みのチェックに時間がかかる局面を読む */
+  {
+    Move checkMove=MOVE_INVALID;
+    ProofDisProof proofDisProof=searcher.hasCheckmateMove(hState1,1000,checkMove);
+    CPPUNIT_ASSERT(isUnknown(proofDisProof));
+  }
+  /* すぐに詰まないことがわかる局面を読む */
+  {
+    Move checkMove=MOVE_INVALID;
+    ProofDisProof proofDisProof=searcher.hasCheckmateMove(hState0,1000,checkMove);
+    CPPUNIT_ASSERT(isCheckmateFail(proofDisProof));
+  }
+  /* 詰みのチェックに時間がかかる局面を読む */
+  {
+    Move checkMove=MOVE_INVALID;
+    ProofDisProof proofDisProof=searcher.hasCheckmateMove(hState1,1000,checkMove);
+    CPPUNIT_ASSERT(isUnknown(proofDisProof));
+  }
+}
+
+
+static int numSolved[2] = { 0 };
+
+template <class Searcher>
+template<bool isCheck,bool isDefense>
+void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
+{
+  Record rec=CsaFile(fileName).getRecord();
+  std::vector<osl::Move> moves=rec.getMoves();
+  SimpleState state=rec.getInitialState();
+
+  State hState(state);
+  ProofDisProof proofDisProof;
+  Move checkMove=MOVE_INVALID;
+  const Player attacker = ((hState.getTurn()==BLACK) ^ isDefense) ? BLACK:WHITE;
+  CheckHashTable table(attacker);
+  CheckmateSearcher<State> 
+    searcher(attacker,table,CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT,false);
+  if (isDefense)
+    proofDisProof=searcher.hasEscapeMove(hState,100000,checkMove);
+  else
+    proofDisProof=searcher.hasCheckmateMove(hState,100000,checkMove);
+
+  if ((proofDisProof != NoCheckMate)
+      && (proofDisProof != CheckMate))
+    std::cout << "proof=" <<getProof(proofDisProof)
+	      << ",disProof=" << getDisProof(proofDisProof) << std::endl;
+  else if (! isShortTest)
+    std::cout << std::endl;
+  if(isFinal(proofDisProof)){
+    ++numSolved[isCheck];
+    if(isCheck){
+      CPPUNIT_ASSERT(isCheckmateSuccess(proofDisProof) ||
+		     (std::cout << fileName << "\n" << hState, abort(), 0));
+      
+      if((! moves.empty()) && (checkMove!=moves[0]))
+      {
+	std::cout << "different solution in " << fileName << "\n";
+#if 0
+	std::cout << "checkMove=" << checkMove << ",correct answer=" << moves[0] << std::endl;
+	std::cout << state;
+#endif
+      }
+    }
+    else{
+      CPPUNIT_ASSERT(isCheckmateFail(proofDisProof) ||
+		     (std::cout << hState,0));
+    }
+  }
+}
+
+template <class Searcher>
+void CheckmateSearcherTest<Searcher>::test30c()
+{
+  if (! isShortTest)
+    std::cerr << "testFilesCheck: 30c.csa" << std::endl;
+  testFile<true,true>("../data/ProblemProgress2/checkmate/30c.csa");
+}
+
+template <class Searcher>
+void CheckmateSearcherTest<Searcher>::testFilesCheck()
+{
+  std::ifstream ifs("../data/kisenCheckProblems/FILES");
+  CPPUNIT_ASSERT(ifs);
+  int i=0;
+  int count=300;
+  if (isShortTest)
+      count=20;
+  std::string fileName;
+  while((ifs >> fileName) && (++i<count)) {
+    if(fileName == "") 
+	break;
+    if (! isShortTest)
+      std::cerr << "testFilesCheck: " << fileName << " ";
+    testFile<true,false>("../data/kisenCheckProblems/" + fileName);
+  }
+  std::cerr << numSolved[true] << " / " << i << " = " 
+	    << (double)numSolved[true]/i << "\n";
+}
+
+template <class Searcher>
+void CheckmateSearcherTest<Searcher>::testFilesNoCheck()
+{
+  std::ifstream ifs("../data/kisenNoCheckProblems/FILES");
+  CPPUNIT_ASSERT(ifs);
+  int i=0;
+  int count=300;
+  if (isShortTest)
+      count=20;
+  std::string fileName;
+  while((ifs >> fileName) && (++i<count)) {
+    if(fileName == "") 
+	break;
+    if (! isShortTest)
+      std::cerr << "testFilesNoCheck: " << fileName << " ";
+    testFile<false,false>("../data/kisenNoCheckProblems/" + fileName);
+  }
+  std::cerr << numSolved[false] << " / " << i << " = " 
+	    << (double)numSolved[false]/i << "\n";
+}
+
+
+
+#endif /* _CHECKMATESEARCHERTEST_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
