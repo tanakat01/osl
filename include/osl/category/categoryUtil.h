@@ -118,7 +118,7 @@ namespace osl
 	for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
 	{
 	  const int diff = PieceEval::
-	    computeDiffAfterMoveForRP(*env.state, env.state->getTurn(), *p);
+	    computeDiffAfterMoveForRP(*env.state, *p);
 	  const size_t index = Category::getIndex(env, *p, diff);
 	  const int moveProb = Category::probTable[index];
 	  if (moveProb <= env.limit) 
@@ -170,7 +170,7 @@ namespace osl
 	for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
 	{
 	  const int diff = PieceEval::
-	    computeDiffAfterMoveForRP(*env.state, env.state->getTurn(), *p);
+	    computeDiffAfterMoveForRP(*env.state, *p);
 	  const size_t index = Category::getIndex(env, *p, diff);
 	  const int moveProb = Category::probTable[index];
 	  if (moveProb <= env.limit) 

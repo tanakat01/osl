@@ -190,38 +190,69 @@ namespace osl
     }
     
     /**
-     * SOMA
-     * - 基本は価値の小さい順に調べる
-     * - 順番に関して，PROMOTE の有無は考えていない
-     * - 駒が味方の駒を飛び越える手も考える
+     * move 後の評価値を取り返しを加味して求める
      */
     template<class State,Player P>
     int computeValWithMove(const State& state,Move move) const
     {
       typedef typename State::effect_state_t effect_state_t;
-      return computeDiffAfterMoveForRPAbs<effect_state_t,P>(state,move) + getVal();
+      return computeDiffAfterMove<effect_state_t,P>(state,move) + getVal();
     }
-    /** 実現確率探索用 
+    /**
+     * 評価値を注目する位置に関する取り返しを加味して求める
+     *
+     * getTo(move) == focus だった場合 computeValWithMove(state,move)
+     * の結果と state.doMove(move), computeValWithTakeBack(focus)
+     * の結果は一致
+     * @param P focus にある駒の所有者 alt(P)が手番
+     */
+    template<class State,Player P>
+    int computeValWithTakeBack(const State& state, Position focus) const
+    {
+      typedef typename State::effect_state_t effect_state_t;
+      return computeDiffAfterTakeBack<effect_state_t,P>(state,move) + getVal();
+    }
+    template<class State,Player P>
+    static int computeDiffAfterTakeBack(const State& state, Position focus);
+    template<class State>
+    static int computeDiffAfterTakeBack(Player P, const State& state, Position focus)
+    {
+      if (P == BLACK)
+	return PieceEval::template 
+	  computeDiffAfterTakeBack<State,BLACK>(state, focus);
+      else
+	return PieceEval::template 
+	  computeDiffAfterTakeBack<State,WHITE>(state, focus);
+    }
+    
+    /** 
+     * move による取り返し値の変化 (SOMA)
+     *
+     * - 基本は価値の小さい順に調べる
+     * - 順番に関して，PROMOTE の有無は考えていない
+     * - 駒が味方の駒を飛び越える手も考える
      * Abs: 絶対値 (Player による補正をしていない)
      */
     template<class State,Player P>
-    static int computeDiffAfterMoveForRPAbs(const State& state,Move move);
+    static int computeDiffAfterMove(const State& state,Move move);
     /**
+     * 実現確率探索用取り返し値
+     * 
      * 現在の局面の評価値と move 後の局面の差分(Pが得する場合が正とな
      * るよう符合を補正)を返す．
-     * 実現確率探索用。
      */
     template<Player P,class State>
     static int computeDiffAfterMoveForRP(const State& state,Move move)
     {
+      assert(getPlayer(move)==P);
       typedef typename State::effect_state_t effect_state_t;
-      const int diff = computeDiffAfterMoveForRPAbs<effect_state_t,P>(state,move);
+      const int diff = computeDiffAfterMove<effect_state_t,P>(state,move);
       return (P==BLACK) ? diff : -diff;
     }
     template<class State>
-    static int computeDiffAfterMoveForRP(const State& state, Player p, Move move)
+    static int computeDiffAfterMoveForRP(const State& state, Move move)
     {
-      if (p==BLACK)
+      if (getPlayer(move)==BLACK)
 	return computeDiffAfterMoveForRP<BLACK,State>(state,move);
       else
 	return computeDiffAfterMoveForRP<WHITE,State>(state,move);

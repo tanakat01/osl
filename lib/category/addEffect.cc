@@ -36,7 +36,7 @@ generate(const CategoryEnv& env, MoveLogProbVector& out, int *indices)
   for (size_t i=0; i<moves.size(); ++i)
   {
     const int pieceValue = PieceEval::
-      computeDiffAfterMoveForRP(*env.state, env.state->getTurn(), moves[i]);
+      computeDiffAfterMoveForRP(*env.state, moves[i]);
     if (pieceValue < pieceValueLimit)
       continue;
     const size_t index = probTable.getIndex(target,getPtype(moves[i]),pieceValue);

@@ -51,8 +51,7 @@ namespace osl
       const char *getCategoryName(Classify<SubCategories>, MoveLogProb move)
       {
 	const int diff = PieceEval::
-	  computeDiffAfterMoveForRP(*env.state, env.state->getTurn(), 
-				    move.getMove());
+	  computeDiffAfterMoveForRP(*env.state, move.getMove());
 	return getNameInClassify(SubCategories(), move, diff);
       }
       template <typename T>

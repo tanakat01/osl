@@ -83,7 +83,24 @@ namespace osl
   };
 
   template<class State,Player P>
-  int PieceEval::computeDiffAfterMoveForRPAbs(const State& state,Move move)
+  int PieceEval::computeDiffAfterTakeBack(const State& state, Position focus)
+  {
+    const Piece target = state.getPieceOnBoard(focus);
+    assert(isPiece(target));
+    assert(P == getOwner(target));
+
+    PieceVector myPieces,opponentPieces;
+    TakeBackValue::findEffectPieces<State,P>(state, focus, 
+					     myPieces, opponentPieces);
+    myPieces.sort();
+    opponentPieces.sort();
+
+    return TakeBackValue::computeValue<P>(focus, getPtypeO(target), 
+					  myPieces, opponentPieces);
+  }
+
+  template<class State,Player P>
+  int PieceEval::computeDiffAfterMove(const State& state,Move move)
   {
     /** getTo(move) に利きのある駒を集める */
     PieceVector myPieces,opponentPieces;
