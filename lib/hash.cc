@@ -55,20 +55,27 @@ newHashWithMove(Move move) const
   return ret;
 }
   
+static long myRandom(){
+  long ret=0u;
+  for(int i=0;i<32;i++)
+    ret^=(long)(osl::mtRandom()<<i);
+  return ret;
+}
+
 
 void osl::HashKey::
 setRandom()
 {
 #ifdef FAST_INT64
-  setValue(0,(((unsigned long long)mtRandom()&0xffffffffuLL)<<32)|
-    (((unsigned long long)mtRandom()&0xffffffffuLL) & (~1))); // 下位一ビットは手番用途に開けておく
-  setValue(1,(((unsigned long long)mtRandom()&0xffffffffuLL)<<32)); // reserved for PieceStand
+  setValue(0,(((unsigned long long)myRandom()&0xffffffffuLL)<<32)|
+    (((unsigned long long)myRandom()&0xffffffffuLL) & (~1))); // 下位一ビットは手番用途に開けておく
+  setValue(1,(((unsigned long long)myRandom()&0xffffffffuLL)<<32)); // reserved for PieceStand
 #else
-  setValue(0,((unsigned int)mtRandom() & (~1))); // 下位一ビットは手番用途に開けておく
-  setValue(1,(unsigned int)mtRandom()); 
+  setValue(0,((unsigned int)myRandom() & (~1))); // 下位一ビットは手番用途に開けておく
+  setValue(1,(unsigned int)myRandom()); 
   setValue(2,0);			// reserved for PieceStand
 #ifdef HASH_KEY_128_BIT
-  setValue(3,(unsigned int)mtRandom());
+  setValue(3,(unsigned int)myRandom());
 #endif
 #endif
 }
