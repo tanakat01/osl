@@ -218,7 +218,7 @@ attack(CheckHashRecord *record, DisproofOracleAttack<P> oracle)
   record->filter = MoveFilter(); // danger?
   ProofDisproof bestResultInSolved = record->bestResultInSolved;
 examine_moves:
-  // int disproved = 0, failed = 0;
+  int disproved = 0, failed = 0;
   for (CheckMoveList::iterator p=record->moves.begin(); 
        p!=record->moves.end(); ++p)
   {
@@ -252,6 +252,7 @@ examine_moves:
 	record->bestResultInSolved 
 	  = betterForAttack(record->bestResultInSolved, PawnCheckmate);
       bestResultInSolved = betterForAttack(bestResultInSolved, LoopDetection);
+      ++disproved;
       continue;
     }
     if (! isFinal(p->record->proofDisproof))
@@ -277,26 +278,40 @@ examine_moves:
     {
       check_assert(p->record->proofDisproof != LoopDetection);
       record->addToSolvedInAttack(*p, p->record->proofDisproof);
+      ++disproved;
       continue;
     }
     if (isPawnDropFoul(p->record->proofDisproof, p->move))
     {
       record->addToSolvedInAttack(*p, PawnCheckmate);
+      ++disproved;
       continue;
     }
     if (p->findLoop(path, table.getTwinTable()))
     {
       bestResultInSolved = betterForAttack(bestResultInSolved, LoopDetection);
+      ++disproved;
       continue;
     }
     assert(! isCheckmateFail(p->record->proofDisproof));
-    CheckmateRecorder::setLeaveReason("no-nocheckmate move found");
-#ifdef CHECKMATE_DEBUG
-    CheckmateRecorder::DepthTracer::stream() << p->move << "\n";
-#endif
     record->bestMove = &*p;
+    if (isCheckmateSuccess(p->record->proofDisproof))
+    {
+      CheckmateRecorder::setLeaveReason("no-nocheckmate move found");
+#ifdef CHECKMATE_DEBUG
+      CheckmateRecorder::DepthTracer::stream() << p->move << "\n";
+#endif
+      return;
+    }
+    ++failed;
+  }
+  if (failed && (disproved == 0))
+  {
+    CheckmateRecorder::setLeaveReason("no-nocheckmate found");
     return;
   }
+  if (failed)
+    goto examine_moves;
 #ifdef DELAY_SACRIFICE
   if (! record->filter.isTarget(MoveFlags::SacrificeAttack))
   {
@@ -339,7 +354,7 @@ examine_moves:
   }
   else
   {
-    record->proofDisproof = record->bestResultInSolved;
+    record->template propagateNoCheckmate<P>(record->bestResultInSolved);
     record->twins.clear();
   }
   return;
