@@ -1,11 +1,4 @@
-#include <osl/hash.h>
-#if 0
-#  if __GNUG__ >= 3
-#    include <ext/hash_map>
-#  else
-#    include <hash_map>
-#  endif
-#endif
+#include "osl/hash.h"
 #include <cstdlib>
 #include <iomanip>
 
