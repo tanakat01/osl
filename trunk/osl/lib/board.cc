@@ -2,7 +2,7 @@
 std::ostream& operator<<(std::ostream& os,const Position pos){
   if(pos==OFFBOARD)
     return os << "OFF";
-  return os << getX(pos) << '-' << getY(pos);
+  return os << "Position(" << (10-getX(pos)) << getY(pos) << ")";
 }
 
 std::ostream& operator<<(std::ostream& os,const Offset off){

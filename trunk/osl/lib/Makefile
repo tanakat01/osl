@@ -1,24 +1,37 @@
 # Makefile.mf
 
+#  CXX      = g++
  CXX = icc
-#  PROF = -DNDEBUG -O3  -wp_ipo -ipo_obj -unroll8 -I/opt/intel/compiler60/ia32/include/  # -prof_use
-  PROF = -w1 -DNDEBUG -O3  -I/opt/intel/compiler60/ia32/include/  # -prof_use
-# PROF = -O0 -g -I/opt/intel/compiler50/ia32/include/
-# PROF = -p -O3 -axiM -xiM -wp_ipo -ipo_obj -unroll8
-  CXX      = g++
- PROF    =  -DNDEBUG -Wall -O2
-# PROF    = -Wall -g -DDEBUG
-C_FLAGS =  $(PROF) -I. -I/usr/local/include -I/usr/local/lib/glib/include -I/usr/lib/glib/include -I/usr/include/gtk-1.2/ -I/usr/include/glib-1.2/ # -DDEBUG
-CXXFLAGS =  $(PROF)  -I/usr/local/include -I/usr/local/lib/glib/include -I/usr/lib/glib/include -I/usr/include/gtk-1.2/ -I/usr/include/glib-1.2/ # -DDEBUG
- L_FLAGS =  $(PROF) -L/usr/X11R6/lib -L/usr/local/lib -L/usr/local/lib/glib/include -L/usr/lib/glib/include 
-#L_FLAGS =  $(PROF) -L/usr/X11R6/lib -L/opt/intel/compiler60/ia32/lib -L/usr/local/lib/glib/include -L/usr/lib/glib/include 
-#L_FLAGS =  $(PROF) -L/usr/X11R6/lib -L/usr/local/lib -L/opt/intel/compiler60/ia32/lib -L/usr/local/lib/glib/include -L/usr/lib/glib/include 
-# L_POSTFLAGS = -lpthread -lgtk -lgdk -lglib -lXext -lX11 -lm -lgmodule -ldl -lcprts
-L_POSTFLAGS = -lpthread -lgtk -lgdk -lglib -lXext -lX11 -lm -lgmodule -ldl
+#
+# DEBUG = true
+
+
+INCLUDES =  -I/usr/local/lib/glib/include -I/usr/lib/glib/include -I/usr/include/gtk-1.2/ -I/usr/include/glib-1.2/
+L_FLAGS =  -L/usr/X11R6/lib
+# L_POSTFLAGS = -lpthread -lgtk -lgdk -lglib -lXext -lX11 -lm -lgmodule -ldl
+L_POSTFLAGS = -lm 
+
+ifeq ($(CXX),icc)
+ifdef DEBUG
+PROF = -w1 -O0  -DDEBUG
+else
+PROF = -w1 -O3 -wp_ipo -ipo_obj -unroll8 -DNDEBUG
+endif
+L_FLAGS +=  -L/opt/intel/compiler60/ia32/lib
+else
+ifdef DEBUG
+PROF = -Wall -O0 -g -DDEBUG
+else
+PROF = -Wall -O2 -g -DNDEBUG
+endif
+L_FLAGS =  -L/usr/local/lib
+endif
+
+CXXFLAGS =  $(PROF) $(INCLUDES)
 
 all : mytest
 
-TEST_O_FILES = mytest.o boardTest.o ptypeTest.o ptype.o playerTest.o player.o board.o piece.o pieceTest.o state.o stateTest.o record.o recordTest.o csa.o csaTest.o
+TEST_O_FILES = mytest.o boardTest.o ptypeTest.o ptype.o playerTest.o player.o board.o piece.o pieceTest.o state.o stateTest.o record.o recordTest.o csa.o csaTest.o move.o
 
 mytest.o : boardTest.h ptypeTest.h playerTest.h pieceTest.h stateTest.h recordTest.h csaTest.h
 

@@ -1,3 +1,4 @@
+#include <iostream>
 #include "piece.h"
 
 const Ptype numToPtype[40]={
@@ -39,7 +40,17 @@ std::ostream& csaShow(std::ostream& os, const Piece piece){
     return os << " * ";
   }
   os << getOwner(piece);
+#if 0
   assert( unpromote(getPtype(piece))==numToPtype[getNum(piece)] );
+#else
+  if( unpromote(getPtype(piece))!=numToPtype[getNum(piece)] ){
+    std::cout << piece << ",ptype=" << getPtype(piece) 
+	      << ",unpromote=" <<unpromote(getPtype(piece)) 
+	      << "num=" << getNum(piece) << ",numtoPtype=" 
+	      << numToPtype[getNum(piece)]  << std::endl;
+    assert(0);
+  }
+#endif
   return csaShow(os,getPtype(piece));
 }
 
