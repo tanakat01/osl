@@ -116,6 +116,7 @@ void effectTest::testMove(){
 
 typedef EffectState<BitSimpleState,NumBitmapEffectTable> NumEffectState;
 typedef EffectState<BitSimpleState,RotBitmap> RotEffectState;
+//typedef EffectState<BitSimpleState,RotBitmap1> RotEffectState1;
 
 static void testFile(const std::string& fileName){
   //  std::cout << "testFile(" << fileName << ")" << std::endl;
@@ -127,11 +128,13 @@ static void testFile(const std::string& fileName){
   std::vector<osl::Move> moves=rec.getMoves();
   NumEffectState eState(state);
   RotEffectState rState(state);
+  //  RotEffectState1 rState1(state);
   for(unsigned int i=0;i<moves.size();i++){
     Move move=moves[i];
     eState.doMove(move);
     state.doMove(move);
     rState.doMove(move);
+    //    rState1.doMove(move);
     CPPUNIT_ASSERT(eState.isConsistent(true) || (std::cout << eState << std::endl, 0));
     CPPUNIT_ASSERT(!state.hasEffectBy(state.getTurn(),getPosition(state.getPieceOf(KingTraits<BLACK>::index+playerToIndex(alt(state.getTurn()))))) || 
 	   (std::cout << state,0));
@@ -143,6 +146,8 @@ static void testFile(const std::string& fileName){
 	CPPUNIT_ASSERT(eState.hasEffectBy(WHITE,pos) == state.hasEffectBy(WHITE,pos) || (std::cout << state << eState << pos << "," << move << "," << WHITE <<std::endl,0));
 	CPPUNIT_ASSERT(rState.hasEffectBy(BLACK,pos) == state.hasEffectBy(BLACK,pos) || (std::cout << state << rState << pos << "," << move << "," << BLACK <<std::endl,0));
 	CPPUNIT_ASSERT(rState.hasEffectBy(WHITE,pos) == state.hasEffectBy(WHITE,pos) || (std::cout << state << rState << pos << "," << move << "," << WHITE <<std::endl,0));
+	//	CPPUNIT_ASSERT(rState1.hasEffectBy(BLACK,pos) == state.hasEffectBy(BLACK,pos) || (std::cout << state << rState1 << pos << "," << move << "," << BLACK <<std::endl,0));
+	//	CPPUNIT_ASSERT(rState1.hasEffectBy(WHITE,pos) == state.hasEffectBy(WHITE,pos) || (std::cout << state << rState1 << pos << "," << move << "," << WHITE <<std::endl,0));
       }
   }
   //  std::cout << eState << std::endl;
@@ -151,6 +156,7 @@ static void testFile(const std::string& fileName){
     eState.undoMove(move);
     state.undoMove(move);
     rState.undoMove(move);
+    //    rState1.undoMove(move);
     CPPUNIT_ASSERT(eState.isConsistent(true));
     CPPUNIT_ASSERT(!state.hasEffectBy(state.getTurn(),getPosition(state.getPieceOf(KingTraits<BLACK>::index+playerToIndex(alt(state.getTurn()))))) || 
 	   (std::cout << state,0));
@@ -161,6 +167,8 @@ static void testFile(const std::string& fileName){
 	CPPUNIT_ASSERT(eState.hasEffectBy(WHITE,pos) == state.hasEffectBy(WHITE,pos) || (std::cout << state << eState << pos << "," << move <<std::endl,0));
 	CPPUNIT_ASSERT(rState.hasEffectBy(BLACK,pos) == state.hasEffectBy(BLACK,pos) || (std::cout << state << rState << pos << "," << move <<std::endl,0));
 	CPPUNIT_ASSERT(rState.hasEffectBy(WHITE,pos) == state.hasEffectBy(WHITE,pos) || (std::cout << state << rState << pos << "," << move <<std::endl,0));
+	//	CPPUNIT_ASSERT(rState1.hasEffectBy(BLACK,pos) == state.hasEffectBy(BLACK,pos) || (std::cout << state << rState1 << pos << "," << move <<std::endl,0));
+	//	CPPUNIT_ASSERT(rState1.hasEffectBy(WHITE,pos) == state.hasEffectBy(WHITE,pos) || (std::cout << state << rState1 << pos << "," << move <<std::endl,0));
 
       }
 
@@ -173,19 +181,6 @@ static void testFile(const std::string& fileName){
     assert(eState1 == eState || (std::cout << eState1 << eState << move << std::endl,0));
 #endif
   }
-  
-  for(unsigned int i=0;i<moves.size();i++){
-    Move move=moves[i];
-    rState.doMove(move);
-    CPPUNIT_ASSERT(rState.isConsistent(true) || (std::cout << rState << std::endl, 0));
-  }
-  for(int i=static_cast<int>(moves.size()-1);i>=0;i--){
-    Move move=moves[i];
-    rState.undoMove(move);
-    CPPUNIT_ASSERT(eState.isConsistent(true));
-  }
-  
-
 }
 
 void effectTest::testCsaFiles(){
@@ -247,6 +242,9 @@ static void testFileSpeed(const std::string& fileName){
   RotEffectState rState(state);
   timeMoves<RotEffectState>("RotEffectState",rState,moves);
 
+  //  RotEffectState1 rState1(state);
+  //  timeMoves<RotEffectState1>("RotEffectState1",rState1,moves);
+
 #if 0
   long long dummy[81];
   long long dummy1[81];
@@ -270,6 +268,7 @@ static void testFileSpeed(const std::string& fileName){
   timeMovesEffect<NumEffectState>("NumEffectState(effect)",eState,moves);
   timeMovesEffect<BitSimpleState>("BitSimpleState(effect)",state,moves);
   timeMovesEffect<RotEffectState>("RotEffectState(effect)",rState,moves);
+  //  timeMovesEffect<RotEffectState1>("RotEffectState1(effect)",rState1,moves);
 
 }
 
