@@ -9,37 +9,19 @@
 #include "osl/moveVector.h"
 #include "osl/moveLogProbVector.h"
 #include "osl/moveStack.h"
+#include "osl/category/ptypePtypeProbTable.h"
 #include <utility>
 
 namespace osl
 {
   namespace category
   {
-    class AddEffectProbTable : public ProbTable<16*16*PieceValueTableLength>
-    {
-      typedef ProbTable<16*16*PieceValueTableLength> base_t;
-    public:
-      AddEffectProbTable(const char *h, const char *n)
-	: base_t(h,n)
-      {
-      }
-      static size_t getIndex(Ptype targetPtype,
-			     Ptype attackerPtype,
-			     int pieceValue)
-      {
-	const size_t ptypeIndex = static_cast<int>(targetPtype)*16
-	  + static_cast<int>(attackerPtype);
-	return ptypeIndex*PieceValueTable::indexMax()
-	  + PieceValueTable::getIndex(pieceValue);
-      }
-    };
-
     /**
      * 敵の駒に利きをつける
      */
     struct AddEffect : public TableProbabilityCategory
     {
-      static AddEffectProbTable probTable;
+      static PtypePtypeProbTable probTable;
       static const char *getName() { return "AddEffect"; }
       static std::pair<bool,size_t> 
       getIndexIf(const CategoryEnv& env, Move move, Ptype target, 
@@ -86,7 +68,7 @@ namespace osl
 	Ptype targetPtype=getPtype(p);
 	GenerateAddEffectMoves<effect_state_t,StoreMoveAction>::
 	  generateMoves(state.getTurn(), state, to, store);
-	AddEffectProbTable::
+	PtypePtypeProbTable::
 	  addProbability(rawMoves,limit,targetPtype,moves);
       }
 #endif
@@ -102,7 +84,7 @@ namespace osl
      */
     struct AddEffectToLastMove : public TableProbabilityCategory
     {
-      static AddEffectProbTable probTable;
+      static PtypePtypeProbTable probTable;
       static const char *getName();
       static const int minProb() { return 381; }
       static const int pieceValueLimit;

@@ -31,6 +31,11 @@ namespace osl
        * default は false
        */
       static const bool cutIfGenerate = false;
+      /** 
+       * 先に使うカテゴリに当てはまっていたら使わない
+       * PtypePosition のみ真
+       */
+      static const bool firstMatchOnly = false;
     };
     
     /** カテゴリの確率に関する種類 */

@@ -10,27 +10,34 @@ LDFLAGS =  -L$(OSL_LIB_DIR)
 LOADLIBES = -losl -lm 
 
 ifeq ($(CXX),icc)
+INCLUDES += -I/usr/local/include
+OTHERFLAGS = -w1
 ifndef RELEASE
-PROF = -w1 -O  -DDEBUG
+CXXOPTFLAGS = -O
+OTHERFLAGS +=  -DDEBUG
 else
-PROF = -w1 -O3 -wp_ipo -ipo_obj -unroll8 -DNDEBUG # -prof_use
+CXXOPTFLAGS = -O3
+OTHERFLAGS += -wp_ipo -ipo_obj -unroll8 -DNDEBUG
+#PROF = -prof_use
 endif
 LDFLAGS +=  -L/opt/intel/compiler70/ia32/lib
 else
+OTHERFLAGS = -pipe -Wall -march=$(CPUTYPE)
 ifdef DEBUG
 CXXOPTFLAGS = -O0
-PROF = -pipe -Wall $(CXXOPTFLAGS) -g -DDEBUG
+OTHERFLAGS += -g -DDEBUG
 else
-CXXOPTFLAGS = -O2 -frename-registers -funroll-loops -Winline
-PROF = -pipe -Wall $(CXXOPTFLAGS) -march=$(CPUTYPE) -fomit-frame-pointer -finline-limit=12000
+CXXOPTFLAGS = -O2 
+OTHERFLAGS += -frename-registers -funroll-loops -Winline -fomit-frame-pointer -finline-limit=12000
 ifdef RELEASE
-PROF += -DNDEBUG
+OTHERFLAGS += -DNDEBUG
 endif
 endif
 LDFLAGS +=  -L$(CXX_HOME)/lib -Wl,-rpath,$(CXX_HOME)/lib
 endif
 
-CXXFLAGS =   -DJOSEKIFILE=\"`pwd`/joseki.dat\" $(PROF) $(INCLUDES)
+CXXFLAGS =  -DJOSEKIFILE=\"`pwd`/joseki.dat\"  \
+	$(PROF) $(OTHERFLAGS) $(CXXOPTFLAGS) $(INCLUDES)
 
 SRCS = sente.cc getRpData.cc getPiecePairData.cc getCheckProblems.cc \
 	caseBasedPlay.cc checkMovePerf.cc checkHashPerf.cc testCategories.cc \

@@ -1,38 +1,61 @@
 /* escape.cc
  */
 #include "osl/category/escape.h"
+#include "osl/category/probTable.tcc"
 #include "osl/storeMoveAction.h"
 #include "osl/generateEscapeMoves.h"
 #include "osl/pieceEval.h"
+#include "osl/moveLogProbVector.h"
 #include <string>
 
 namespace osl
 {
   namespace category
   {
-    DEF_CATEGORY_TABLE(PieceValueTable, ImmediateEscape);
+    DEF_CATEGORY_TABLE(PtypePtypeProbTable, ImmediateEscape);
     template <Ptype PTYPE> 
-    DEF_CATEGORY_TABLE(PieceValueTable, Escape<PTYPE>);
+    DEF_CATEGORY_TABLE(PtypeValueTable, Escape<PTYPE>);
   }
 }
 
 struct osl::category::EscapeCommon::Generator
 {
   const CategoryEnv::effect_state_t *state;
-  StoreMoveAction *out;
-  Generator(const CategoryEnv::effect_state_t *s, StoreMoveAction *o)
-    : state(s), out(o)
+  const PtypeValueTable *table;
+  int limit;
+  MoveLogProbVector *out;
+  int *indices;
+  Generator(const CategoryEnv::effect_state_t *s, const PtypeValueTable *t,
+	    int l, MoveLogProbVector *o, int *io)
+    : state(s), table(t), limit(l), out(o), indices(io)
   {
   }
+  /** @param p 逃げる駒 */
   void operator()(Piece p)
   {
+    assert(getOwner(p) == state->getTurn());
     if (state->hasEffectBy(alt(state->getTurn()),getPosition(p)))
     {
+      MoveVector moves;
+      StoreMoveAction store(moves);
+      const Player opponent = alt(state->getTurn());
+      const Piece attacker = 
+	EffectUtil::cheapestPiece(opponent, *state, getPosition(p));
       GenerateEscapeMoves<CategoryEnv::effect_state_t,StoreMoveAction>::
-	generateMoves(*state,state->getTurn(), p, *out);
-#if 0
-      // 成績が落ちるのは利きを付けるのは別のカテゴリに移す予定 8/31
-#endif
+	generateMoves(*state, state->getTurn(), p, getPosition(attacker), store);
+      for (size_t i=0; i<moves.size(); ++i)
+      {
+	const int diff = PieceEval::
+	  computeDiffAfterMoveForRP(*state, state->getTurn(), moves[i]);
+	const size_t index = table->getIndex(getPtype(attacker), diff);
+	const int prob = (*table)[index];
+	if (prob <= limit)
+	{
+	  out->push_back(moves[i], prob);
+	  if (indices)
+	    *indices++ = index;
+	}
+      }
     }
   }
 };
@@ -48,14 +71,22 @@ template struct osl::category::Escape<osl::PAWN>;
 
 template <osl::Ptype PTYPE>
 void osl::category::Escape<PTYPE>::
-generate(const CategoryEnv& env, MoveVector& out)
+generate(const CategoryEnv& env, MoveLogProbVector& out, int *indices)
 {
-  StoreMoveAction store(out);
-  EscapeCommon::Generator gen(env.state, &store);
+  EscapeCommon::Generator gen(env.state, &probTable, env.limit, &out, indices);
   if (env.state->getTurn() == BLACK)
-    (*env.state).template forEachOnBoard<BLACK,PTYPE,EscapeCommon::Generator>(gen);
+    (*env.state).template forEachOnBoard<BLACK,PTYPE,EscapeCommon::Generator>
+      (gen);
   else
-    (*env.state).template forEachOnBoard<WHITE,PTYPE,EscapeCommon::Generator>(gen);
+    (*env.state).template forEachOnBoard<WHITE,PTYPE,EscapeCommon::Generator>
+      (gen);
+}
+
+template <osl::Ptype PTYPE>
+void osl::category::Escape<PTYPE>::
+generate(const CategoryEnv& env, MoveLogProbVector& out)
+{
+  generate(env, out, 0);
 }
 
 template <osl::Ptype PTYPE>
@@ -71,10 +102,12 @@ struct osl::category::ImmediateEscape::PositionAction
 {
   const CategoryEnv::effect_state_t *state;
   Position attackFrom;
-  StoreMoveAction *store;
+  int limit;
+  MoveLogProbVector *out;
+  int *indexOut;
   PositionAction(const CategoryEnv::effect_state_t *s, Position from,
-		 StoreMoveAction *out)
-    : state(s), attackFrom(from), store(out)
+		 int l, MoveLogProbVector *o, int *iout)
+    : state(s), attackFrom(from), limit(l), out(o), indexOut(iout)
   {
   }
   template<Player P>
@@ -83,22 +116,31 @@ struct osl::category::ImmediateEscape::PositionAction
     const Piece p = state->getPieceAt(pos);	   // 盤の外かもしれない
     if (isPiece(p) && (getOwner(p) == state->getTurn()))
     {
+      MoveVector moves;
+      StoreMoveAction store(moves);
       GenerateEscapeMoves<CategoryEnv::effect_state_t,StoreMoveAction>::
 	generateMoves(*state, state->getTurn(), p,
-		      attackFrom, *store);
-#if 0
-      // 成績が落ちるので別のカテゴリに移す予定 8/31
-      if (ptypeEvalTable.getVal(getPtype(attacker)) 
-	  >= ptypeEvalTable.getVal(getPtype(p)))
-	GenerateAddEffectMoves<CategoryEnv::effect_state_t, StoreMoveAction>::
-	  generateMoves(state->getTurn(), *state, pos, *store);
-#endif
+		      attackFrom, store);
+      for (size_t i=0; i<moves.size(); ++i)
+      {
+	const int diff = PieceEval::
+	  computeDiffAfterMoveForRP(*state, state->getTurn(), moves[i]);
+	const size_t index = 
+	  probTable.getIndex(getPtype(p), getPtype(attacker), diff);
+	const int prob = probTable[index];
+	if (prob <= limit)
+	{
+	  out->push_back(moves[i], prob);
+	  if (indexOut)		// FIXME: 遅いけどまあいいや
+	    *indexOut++ = index;
+	}
+      }
     }
   }
 };
 
 void osl::category::ImmediateEscape::
-generate(const CategoryEnv& env, MoveVector& out)
+generate(const CategoryEnv& env, MoveLogProbVector& out, int *indices)
 {
   if (! env.history->hasLastMove()) 
     return;
@@ -108,9 +150,14 @@ generate(const CategoryEnv& env, MoveVector& out)
   assert(isPiece(attacker));
   assert(getOwner(attacker) == alt(env.state->getTurn()));
 
-  StoreMoveAction store(out);
-  PositionAction a(env.state, pos, &store);
+  PositionAction a(env.state, pos, env.limit, &out, indices);
   env.state->forEachEffectOfPiece(attacker,a);
+}
+
+void osl::category::ImmediateEscape::
+generate(const CategoryEnv& env, MoveLogProbVector& out)
+{
+  generate(env, out, 0);
 }
 
 /* ------------------------------------------------------------------------- */

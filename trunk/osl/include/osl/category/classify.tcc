@@ -59,7 +59,8 @@ getProb(CategoryList<Head,NullCategory>, const CategoryEnv& env, Move m,
 {
   if (MinProb<Head>::minProb() < cur)
   {
-    const std::pair<bool,int> r = CategoryUtil<Head>::getProbIf(env,m);
+    const std::pair<bool,int> 
+      r = CategoryUtil<Head>::getProbIf(env,m,pieceValue);
     if (r.first)
       return r.second;
   }
