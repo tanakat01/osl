@@ -31,6 +31,7 @@ SearchMoveSorter<P>::insert(const pair_t& data)
 {
   assert(data.second->getLogProb() < 2000);
   assert(data.second->getMove().isValid());
+  assert(! data.second->getMove().isPass());
   base_t::insert(data);
 }
 
@@ -80,6 +81,20 @@ SearchMoveSorter<P>::swap(SearchMoveSorter& o)
   base_t::swap(o);
 }
 
+template <osl::Player P>
+bool osl::search::
+SearchMoveSorter<P>::isValidAll() const
+{
+  for (typename base_t::const_iterator p=begin(); p!=end(); ++p)
+  {
+    if (! p->second->getMove().isValid())
+    {
+      std::cerr << p->second->getMove() << "\n";
+      return false;
+    }
+  }
+  return true;
+}
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
