@@ -190,8 +190,6 @@ WeightedBook::validate()
       osl::SimpleState newState(state);
       osl::ApplyMoveOfTurn::doMove(newState, moves[i].getMove());
       const int nextIndex = moves[i].getStateIndex();
-      if (nextIndex == 369)
-	std::cout << newState << std::endl;
 
       osl::SimpleState stateInFile = getBoard(nextIndex);
       assert(newState == stateInFile);
