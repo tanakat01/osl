@@ -372,12 +372,12 @@ void osl::checkmate::CheckHashRecord::propagateNoCheckMateRecursive()
   static stat::Ratio ratio("propagateNoCheckMate");
 #endif
   check_assert(finalByDominance == 0);
+  check_assert(proofDisProof != LoopDetection);
   for (SameBoardList::iterator p=sameBoards->begin(); p!=sameBoards->end(); ++p)
   {
     if (p->blackStand == blackStand)
       continue;
-    if ((proofDisProof != LoopDetection)
-	&& blackStand.template hasMoreThan<Attacker>(p->blackStand))
+    if (blackStand.template hasMoreThan<Attacker>(p->blackStand))
     {
 #ifdef CHECKMATE_DEBUG
       ratio.add(getDisProof(p->proofDisProof));
@@ -389,6 +389,7 @@ void osl::checkmate::CheckHashRecord::propagateNoCheckMateRecursive()
 	p->finalByDominance = this;
 	p->bestMove = bestMove;
 	p->proofDisProof = proofDisProof;
+	p->twins.clear();
       }
     }
     else

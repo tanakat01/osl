@@ -80,6 +80,53 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
   }
 }
 
+namespace osl
+{
+  namespace checkmate
+  {
+    template <class State>
+    Ptype getCheapestDrop(Player turn, const State& state)
+    {
+      if (state.hasOffBoard(turn, PAWN))
+	return PAWN;
+      if (state.hasOffBoard(turn, LANCE))
+	return LANCE;
+      if (state.hasOffBoard(turn, KNIGHT))
+	return KNIGHT;
+      if (state.hasOffBoard(turn, SILVER))
+	return SILVER;
+      if (state.hasOffBoard(turn, GOLD))
+	return GOLD;
+      if (state.hasOffBoard(turn, BISHOP))
+	return BISHOP;
+      if (state.hasOffBoard(turn, ROOK))
+	return ROOK;
+      return PTYPE_EMPTY;
+    }
+    template <class State>
+    Ptype getSecondCheapestDrop(Player turn, const State& state,
+				Ptype cheapest)
+    {
+      if (cheapest == PAWN)
+      {
+	if (state.hasOffBoard(turn, LANCE))
+	  return LANCE;
+	if (state.hasOffBoard(turn, KNIGHT))
+	  return KNIGHT;
+	if (state.hasOffBoard(turn, SILVER))
+	  return SILVER;
+	if (state.hasOffBoard(turn, GOLD))
+	  return GOLD;
+	if (state.hasOffBoard(turn, BISHOP))
+	  return BISHOP;
+	if (state.hasOffBoard(turn, ROOK))
+	  return ROOK;
+      }
+      return PTYPE_EMPTY;
+    }
+  }
+}
+
 template <osl::Player P>
 template <class State>
 void osl::checkmate::
@@ -95,6 +142,10 @@ CheckMoveGenerator<P>::generateEscape(const State& state, CheckMoveList& out,
   }
   assert(out.empty());
   out.reserve(moves.size());
+#ifdef DELAY_INTERPOSE
+  const Ptype cheapest = getCheapestDrop(alt(P), state);
+  const Ptype secondCheapest = getSecondCheapestDrop(alt(P), state, cheapest);
+#endif
   for (size_t i=0; i<moves.size(); ++i)
   {
     const Move m = moves[i];
@@ -105,10 +156,10 @@ CheckMoveGenerator<P>::generateEscape(const State& state, CheckMoveList& out,
     if (isOffBoard(from))
     {
 #ifdef DELAY_INTERPOSE
-      // drop の中合
-      if ((ptype != PAWN)
-	  && state.hasEffectBy(P, to)
-	  && (! state.hasEffectBy(alt(P), to)))
+      if (((ptype != cheapest)
+	   && (ptype != secondCheapest))
+	  || ((! state.hasEffectBy(alt(P), to))	// 自分の利きがない
+	      && (! state.hasMultipleEffectBy(P, to))))	// 焦点でもない
 	cm.flags = MoveFlags::Interpose;
 #endif
     }
@@ -118,9 +169,8 @@ CheckMoveGenerator<P>::generateEscape(const State& state, CheckMoveList& out,
 	  ::isSafeMove(state, ptype, from, to))
 	continue;
 #ifdef DELAY_INTERPOSE
-      if ((ptype != PAWN)
+      if ((ptype != KING)
 	  && (getCapturePtype(m) == PTYPE_EMPTY)
-	  && state.hasEffectBy(P, to)
 	  && (! state.hasEffectNotBy(alt(P), state.getPieceOnBoard(from), to)))
       {
 	// 駒を動かす中合

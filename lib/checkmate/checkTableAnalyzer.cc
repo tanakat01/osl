@@ -42,12 +42,13 @@ namespace osl
 	  &&  (! record->isLoopDetection(path)))
 	return 0;
 
-      if (isCheckmateSuccess(record->proofDisProof))
+      if (isCheckmateFail(record->proofDisProof)
+	  || record->isLoopDetection(path))
       {
-	TreeTraverser traverser(writer, true); // 詰の時は isPartialStack は関係ない
-	if (orNode)			// 手番側が詰めた
+	TreeTraverser traverser(writer, false, isPartialStack);
+	if (orNode)			// 手番側が詰を逃れた
 	  traverser.orNode(MOVE_INVALID, record, path);
-	else			// 手番側が詰まされた
+	else			// 手番側が逃げられた
 	{
 	  writer.incDepth();
 	  traverser.andNode(MOVE_INVALID, record, path);
@@ -57,12 +58,11 @@ namespace osl
       }
       else
       {
-	assert(isCheckmateFail(record->proofDisProof)
-	       || record->isLoopDetection(path));
-	TreeTraverser traverser(writer, false, isPartialStack);
-	if (orNode)			// 手番側が詰を逃れた
+	assert(isCheckmateSuccess(record->proofDisProof));
+	TreeTraverser traverser(writer, true); // 詰の時は isPartialStack は関係ない
+	if (orNode)			// 手番側が詰めた
 	  traverser.orNode(MOVE_INVALID, record, path);
-	else			// 手番側が逃げられた
+	else			// 手番側が詰まされた
 	{
 	  writer.incDepth();
 	  traverser.andNode(MOVE_INVALID, record, path);

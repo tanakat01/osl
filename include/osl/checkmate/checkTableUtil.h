@@ -18,7 +18,7 @@ namespace osl
 			  const HashKey& key, const PathEncoding& path,
 			  CheckHashRecord *parent)
       {
-	assert(record == 0);
+	check_assert(record == 0);
 	record = table.allocate(key, path);
 	if (! record->parent)
 	{
