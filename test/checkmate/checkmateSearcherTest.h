@@ -65,7 +65,7 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckMate()
     Searcher searcher(BLACK,table);
     const Move lastMove = newDrop(newPosition(1,2),PAWN,BLACK);;
     ProofDisProof proofDisProof=searcher.hasEscapeMove(hState,1500,lastMove);
-    CPPUNIT_ASSERT_EQUAL(PawnCheckMate,proofDisProof);
+    CPPUNIT_ASSERT_EQUAL(PawnCheckMate,proofDisProof); // bug id 1
   }
   {
     SimpleState state=CsaString(

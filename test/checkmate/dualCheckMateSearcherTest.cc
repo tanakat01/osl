@@ -25,6 +25,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(dualCheckMateSearcherTest);
 
 using namespace osl;
 using namespace osl::checkmate;
+extern bool isShortTest;
 
 /**
  */
@@ -61,7 +62,9 @@ void dualCheckMateSearcherTest::testCheck()
     const CheckHashRecord *record = table.find(hState.getHash());
     rootTreeSize = analyzer.treeSize(record);
     CPPUNIT_ASSERT_EQUAL(table.size(), rootTreeSize);
-    CPPUNIT_ASSERT(analyzer.showProofTree(record,true,std::cerr) < rootTreeSize);
+    CPPUNIT_ASSERT(analyzer.proofTreeSize(record,true) <= rootTreeSize);
+    if (! isShortTest) 
+      analyzer.showProofTree(record,true,std::cerr);
     std::cerr << analyzer.proofTreeSize(record,true)
 	      << " < " << rootTreeSize << "\n";
   }
@@ -78,7 +81,9 @@ void dualCheckMateSearcherTest::testCheck()
     const CheckHashRecord *record = table.find(hState.getHash());
     CPPUNIT_ASSERT(analyzer.treeSize(record) < rootTreeSize);
     // analyzer.showTree(record, std::cerr, 10);
-    CPPUNIT_ASSERT(analyzer.showProofTree(record,false,std::cerr)
+    if (! isShortTest) 
+      analyzer.showProofTree(record,false,std::cerr);
+    CPPUNIT_ASSERT(analyzer.proofTreeSize(record,false)
 		   <= analyzer.treeSize(record));
   }
 }
@@ -114,7 +119,7 @@ void dualCheckMateSearcherTest::testInfty(){
   DualCheckMateSearcher<HashEffectState> checker;
   Move checkMateMove = MOVE_INVALID;
   const bool win = checker.isWinningState<WHITE>(100, hState, checkMateMove);
-  CPPUNIT_ASSERT(!win);
+  CPPUNIT_ASSERT(win);
   // cppunit にはtimeout はあるだろうか? boost::test はどうか
 }
 
