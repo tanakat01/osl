@@ -77,17 +77,12 @@ std::ostream& operator<<(std::ostream& os,MyAction<State> action){
 }
 
 
-typedef EffectState<BitSimpleState,NumBitmapEffectTable<BitSimpleState> > NumEffectState;
+typedef EffectState<BitSimpleState,NumSimpleEffectTable<BitSimpleState> > NumEffectState;
 class SimpleState1{};
 
 void doAddEffectMovesTest::testPut(){
   NumEffectState eState(state);
 
-#if 0
-  SimpleState1 state1;
-  EffectState<SimpleState1,NumBitmapEffectTable<SimpleState1> > eState1(state1);
-  eState1.t3(Int2Type<BLACK>());
-#endif
 
   MyAction<NumEffectState> moves;
   DoAddEffectMoves<NumEffectState,MyAction>::
