@@ -53,6 +53,22 @@ namespace osl
       }
     };
 
+    inline void findAndSplice(CheckHashRecord *record, CheckMoveList& list,
+			      Move checkMove)
+    {
+      assert((&list == &record->noPromoteMoves)
+	     || (&list == &record->upwardMoves));
+      for (CheckMoveList::iterator p=list.begin(); p!=list.end(); ++p)
+      {
+	if (p->move == checkMove)
+	{
+	  record->moves.splice(record->moves.begin(),
+			       list, p);
+	  record->bestMove = p;
+	  break;
+	}
+      }
+    }
   } // namespace checkmate
 } // namespace osl
 
@@ -156,20 +172,9 @@ attack(CheckHashRecord *record, ProofOracleAttack oracle)
       }
     }
     if (! record->hasBestMove())
-    {
-      // TODO: upward も探す
-      for (CheckMoveList::iterator p=record->noPromoteMoves.begin(); 
-	   p!=record->noPromoteMoves.end(); ++p)
-      {
-	if (p->move == checkMove)
-	{
-	  record->moves.splice(record->moves.begin(),
-			       record->noPromoteMoves, p);
-	  record->bestMove = p;
-	  break;
-	}
-      }
-    }
+      findAndSplice(record, record->noPromoteMoves, checkMove);
+    if (! record->hasBestMove())
+      findAndSplice(record, record->upwardMoves, checkMove);
     if (! record->hasBestMove()) // 合法な王手でなかった場合
       return;
   }
