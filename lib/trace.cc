@@ -1,14 +1,14 @@
 /* trace.cc
  */
 #include "osl/trace.h"
-#ifndef RELEASE
+#ifndef NDEBUG
 #  include <iostream>
 #endif
 
 osl::StaticInitializeTracer::
 StaticInitializeTracer(const char *filename)
 {
-#ifndef RELEASE
+#ifndef NDEBUG
   std::cerr << "init " << filename << "\n";
 #endif
 }

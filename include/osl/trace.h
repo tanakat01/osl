@@ -3,6 +3,10 @@
 #ifndef _TRACE_H
 #define _TRACE_H
 
+#ifndef NDEBUG
+#  include <iostream>
+#endif
+
 namespace osl
 {
   struct StaticInitializeTracer
