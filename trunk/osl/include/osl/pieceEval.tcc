@@ -48,18 +48,16 @@ namespace osl
 	    ;
 	  if (isOnBoardBy<P>(p)){
 	    // 利きあり
-	    int moveMask=ptypeTable.getMoveMask(getPtype(p));
-	    const Offset blackOffset = shortOffset*playerToMul(P);
-	    Direction dir=directionTable.getLongDirection(blackOffset);
+	    const int moveMask=ptypeTable.getMoveMask(getPtype(p));
+	    Direction dir=directionTable.getLongDirection<P>(shortOffset);
 	    if ((moveMask&dirToMask(dir))!=0){
 	      myPieces.push_back(p);
 	    }
 	  }
 	  else if (isOnBoardBy<Opponent>(p)){
 	    // 利きあり
-	    int moveMask=ptypeTable.getMoveMask(getPtype(p));
-	    const Offset blackOffset = -shortOffset*playerToMul(P);
-	    Direction dir=directionTable.getLongDirection(blackOffset);
+	    const int moveMask=ptypeTable.getMoveMask(getPtype(p));
+	    Direction dir=directionTable.getLongDirection<P>(-shortOffset);
 	    if ((moveMask&dirToMask(dir))!=0){
 	      opponentPieces.push_back(p);
 	    }

@@ -31,7 +31,7 @@ namespace osl{
 	 * 一直線の利きの間が block されているものは除く 
 	 * その場合は別のルーチンで処理する
 	 */
-	Direction dir1=directionTable.getLongDirection(offset);
+	Direction dir1=directionTable.getLongDirection<BLACK>(offset);
 	/** dir1がshortか，またはdirと方向の違うlong */
 	if((ptypeTable.getMoveMask(ptype) &(1<<dir1))==0 ||
 	   longToShort(dir1)!=dir){
@@ -77,10 +77,10 @@ namespace osl{
 	Offset offset2=newOffset(x,y);
 	Offset offset3=directionTable.getShortOffset(offset2);
 	if(offset3==0) continue;
-	Direction dir1=directionTable.getLongDirection(offset3);
+	Direction dir1=directionTable.getLongDirection<BLACK>(offset3);
 	/** offset3がnon-nullでも桂馬のoffsetのことがある */
 	if(dir1==longDir || 
-	   longDir==directionTable.getLongDirection(-offset3))
+	   longDir==directionTable.getLongDirection<BLACK>(-offset3))
 	  goto retry;
 	if(isShort(dir1)) continue;
 	if(offset2==offset3 &&

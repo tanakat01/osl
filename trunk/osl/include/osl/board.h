@@ -245,14 +245,17 @@ namespace osl {
     else return canPromotePosition<WHITE>(pos);
   }
 
+  /**
+   * Player P からみた offset を黒番のものに変更する
+   */
   template<Player P>
-  inline Offset offsetBy(Offset offset);
+  inline Offset makeBlackOffset(Offset offset);
   template<>
-  inline Offset offsetBy<BLACK>(Offset offset){ 
+  inline Offset makeBlackOffset<BLACK>(Offset offset){ 
     return offset;
   }
   template<>
-  inline Offset offsetBy<WHITE>(Offset offset){ 
+  inline Offset makeBlackOffset<WHITE>(Offset offset){ 
     return static_cast<Offset>(-static_cast<int>(offset));
   }
 
