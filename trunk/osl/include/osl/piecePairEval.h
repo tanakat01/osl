@@ -14,26 +14,36 @@
 
 namespace osl
 {
+  /**
+   * [Position*(Player*Ptype)] ^2
+   */
   class PiecePairEvalTable
   {
   public:
-    static const unsigned int maxPieceIndex = 82*(PTYPE_MAX-1)*2;
+    static const unsigned int maxPositionIndex = 82;
+    static const unsigned int maxPlayerPtypeIndex = (PTYPE_MAX-1)*2;
+    static const unsigned int maxPieceIndex = maxPositionIndex*maxPlayerPtypeIndex;
     static const unsigned int maxPairIndex = maxPieceIndex*maxPieceIndex;
   private:
+    /** const object に対して，データの変更は不可，読み込みは許可するために
+     * mutable にする．
+     */
     mutable int values[maxPairIndex];
   public:
     PiecePairEvalTable();
     ~PiecePairEvalTable();
 
-    /** 適当にスケーリングすること */
-    void loadFromTextFile(const char *filename) const;
+    /** 読み込むときに log スケーリングする 
+     * @return successful load
+     */
+    bool loadFromTextFile(const char *filename) const;
     void writeInTextFile(const char *filename) const;
     
     static unsigned int indexOf(unsigned int i1, unsigned int i2)
     {
       return i1*maxPieceIndex + i2;
     }
-    static unsigned int indexOf(Player player, Position pos, Ptype ptype)
+    static unsigned int positionIndexOf(Position pos)
     {
       int positionIndex = 0;
       if (pos)
@@ -42,8 +52,16 @@ namespace osl
 	const int y = getY(pos); // 1..9
 	positionIndex = ((x-1)*9+y); // 1..81
       }
+      return positionIndex;
+    }
+    static unsigned int playerPtypeIndexOf(Player player, Ptype ptype)
+    {
       const int playerBias = (player == BLACK) ? 0 : (PTYPE_MAX-1);
-      const int result = positionIndex+82*(ptype-2 + playerBias);
+      return ptype-2 + playerBias;
+    }
+    static unsigned int indexOf(Player player, Position pos, Ptype ptype)
+    {
+      const int result = positionIndexOf(pos)+maxPositionIndex*playerPtypeIndexOf(player, ptype);
       return result;
     }
     static unsigned int indexOf(Piece piece)
