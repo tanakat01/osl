@@ -4,22 +4,28 @@
 #include <cassert>
 namespace osl
 {
+  /**
+   * 探索で今までにさされた指手を保存するのに使用.
+   * size() == 0 の時に lastMove は MOVE_INVALID を返す.
+   */
   class MoveStack
   {
     MoveVector data;
   public:
     MoveStack();
-    void clear() { data.clear(); }
+    void clear();
     void push(Move m) { data.push_back(m); }
     void pop() { data.pop_back(); }
     /** @param last lastLastMove if 2 */
     bool hasLastMove(size_t last=1) const { return size()>=last; }
     Move lastMove(size_t last=1) const
     {
+      assert(last > 0);
+      --last;
       assert(hasLastMove(last));
       return data[size()-last];
     }
-    size_t size() const { return data.size(); }
+    size_t size() const { return data.size()-1; }
   };
 } 
 #endif // _MOVE_STACK_H

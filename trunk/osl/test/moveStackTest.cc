@@ -23,6 +23,7 @@ void moveStackTest::testPush()
   CPPUNIT_ASSERT_EQUAL(false, s.hasLastMove());
   CPPUNIT_ASSERT_EQUAL(false, s.hasLastMove(1));
   CPPUNIT_ASSERT_EQUAL(false, s.hasLastMove(2));
+  CPPUNIT_ASSERT_EQUAL(MOVE_INVALID, s.lastMove());
   
   const Move move71rook = 
     newMove(OFFBOARD,newPosition(7,1),ROOK,PTYPE_EMPTY,false,BLACK);
