@@ -5,6 +5,7 @@
 
 #include "osl/container/linearMoveMap.h"
 #include "osl/search/searchMove.h"
+#include <iosfwd>
 
 namespace osl
 {
@@ -35,7 +36,7 @@ namespace osl
 	return insertNoCheck(SearchMove(move));
       }
       bool isValidAll() const;
-      void dump() const;
+      void dump(std::ostream&) const;
     };
 
   } // namespace search

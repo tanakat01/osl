@@ -337,8 +337,11 @@ searchAllMoves(SimpleHashRecord *& record,
       {
 	MoveLogProbVector moves;
 	moves.push_back(killerMove);
-	const bool try_next = examineMoves<P,Policy,false>
-	  ("killer move", moves, policy, best_move, max_val);
+	const bool try_next = record 
+	  ? (examineMoves<P,Policy,false>
+	     ("killer move", moves, policy, best_move, max_val,record->moves()))
+	  : (examineMoves<P,Policy,false>
+	     ("killer move", moves, policy, best_move, max_val));
 	if (! try_next)
 	{
 	  assert(best_move.validMove());
