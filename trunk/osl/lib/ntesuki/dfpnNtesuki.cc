@@ -1,5 +1,6 @@
 #include "osl/ntesuki/dfpnNtesuki.tcc"
-#include "osl/ntesuki/ntesukiSimulationSearcher.tcc"
+#include "osl/ntesuki/ntesukiSimulationSearcherProof.tcc"
+#include "osl/ntesuki/ntesukiSimulationSearcherDisproof.tcc"
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 
 typedef osl::HashEffectState state_t;

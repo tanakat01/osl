@@ -6,6 +6,7 @@
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/checkmate/dominanceTable.h"
 #include "ntesukiExceptions.h"
+#include "ntesukiCheckmateReason.h"
 
 namespace osl
 {
@@ -29,7 +30,17 @@ namespace osl
       State& state;
       PdNtesukiTable& table;
       check_t& checkmate_searcher;
+      NtesukiCheckmateReason& ntesukiCheckmateReason;
 
+      /* An utility
+       */
+      bool find_move(const Move& move, const MoveVector &moves)
+      {
+	for (size_t i = 0; i < moves.size(); ++i)
+	  if (move == moves[i]) return true;
+	return false;
+      }
+      
       /*
        * helpers
        */
@@ -78,6 +89,7 @@ namespace osl
 				PdNtesukiTable& table,
 				PathEncoding path,
 				check_t& checkmate_searcher,
+				NtesukiCheckmateReason& ntesukiCheckmateReason,
 				bool verbose = false);
       ~NtesukiSimulationSearcher();
 
@@ -90,28 +102,21 @@ namespace osl
       startFromAttackProof(const HashKey& key,
 			   const HashKey& key_orig,
 			   const unsigned int passLeft,
-			   unsigned short distance)
-      {
-	PdNtesukiRecord *record_orig =
-	  table.find(key_orig, Position::STAND());
-	ntesuki_assert(record_orig);
-	if (!(*record_orig)[passLeft].isCheckmateSuccess())
-	  return false;
-
-	try
-	{
-	  attackForProof<P>(key, key_orig, passLeft, distance);
-	}
-	catch(ReadNodeLimit err)
-	{
-	  std::cerr << "start from attack:\t" << passLeft << "\n"
-		    << state;
-	}
-	return result.isCheckmateSuccess();
-      }
+			   unsigned short distance);
 
       /**
        * Start simulation to proof, P as Attacker.
+       * @return true, if the simulation succeeds
+       */
+      template <Player P>
+      bool
+      startFromDefenseProof(const HashKey& key,
+			    const HashKey& key_orig,
+			    const unsigned int passLeft,
+			    unsigned short distance);
+
+      /**
+       * Start simulation to disproof, P as Attacker.
        * @return true, if nocheckmate is proven
        */
       template <Player P>
@@ -132,7 +137,7 @@ namespace osl
       }
 
       /**
-       * Start simulation to proof, P as Attacker.
+       * Start simulation to disproof, P as Attacker.
        * @return true, if nocheckmate is proven
        */
       template <Player P>
@@ -153,6 +158,7 @@ namespace osl
 	return result.isCheckmateFail();
       }
 
+      unsigned int nodeCount() const { return node_count; }
     };
   } //ntesuki
 } //osl
