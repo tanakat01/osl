@@ -54,6 +54,11 @@ namespace osl
       assert(i < Capacity1);
       return const_proxy_t(elements[i]);
     }
+    
+    void clear(){
+      for(size_t j=0; j<Capacity1;j++)
+	std::fill(&elements[j][0],&elements[j][Capacity2],T());
+    }
     const T& operator()(size_t i, size_t j) const
     {
       assert(i < Capacity1);

@@ -3,6 +3,7 @@
 #include "osl/ptype.h"
 #include "osl/board.h"
 #include "osl/carray.h"
+#include "osl/carray2d.h"
 
 namespace osl{
   /**
@@ -22,11 +23,11 @@ namespace osl{
     CArray<NearMask,(8*BOARD_WIDTH+8)*2+1> nearMaskWithPromote[PTYPE_SIZE];
     CArray<NearMask,(8*BOARD_WIDTH+8)*2+1> nearMaskLong[PTYPE_SIZE];
     /** 実は 4 bit * 8 のテーブルにするのが自然だった */
-    CArray<CArray<Offset,8>,(8*BOARD_WIDTH+8)*2+1> offsetLong[PTYPE_SIZE];
+    CArray2d<Offset,(8*BOARD_WIDTH+8)*2+1,8> offsetLong[PTYPE_SIZE];
     CArray<NearMask,(8*BOARD_WIDTH+8)*2+1> nearMaskPBISHOP;
-    CArray<CArray<Offset,8>,(8*BOARD_WIDTH+8)*2+1> offsetPBISHOP;
+    CArray2d<Offset,(8*BOARD_WIDTH+8)*2+1,8> offsetPBISHOP;
     CArray<NearMask,(8*BOARD_WIDTH+8)*2+1> nearMaskPROOK;
-    CArray<CArray<Offset,8>,(8*BOARD_WIDTH+8)*2+1> offsetPROOK;
+    CArray2d<Offset,(8*BOARD_WIDTH+8)*2+1,8> offsetPROOK;
     void setNearMaskLong(Ptype ptype,Offset offset);
   public:
     AddEffectTable();
@@ -44,21 +45,21 @@ namespace osl{
     }
     Offset getOffsetLong(Ptype ptype,Offset offset,int n){
       assert(isValid(ptype) && 0<=n && n<8);
-      return offsetLong[ptype][static_cast<int>(offset)+8*BOARD_WIDTH+8][n];
+      return offsetLong[ptype](static_cast<int>(offset)+8*BOARD_WIDTH+8,n);
     }
     NearMask getNearMaskPBISHOP(Offset offset) const{
       return nearMaskPBISHOP[static_cast<int>(offset)+8*BOARD_WIDTH+8];
     }
     Offset getOffsetPBISHOP(Offset offset,int n){
       assert(0<=n && n<8);
-      return offsetPBISHOP[static_cast<int>(offset)+8*BOARD_WIDTH+8][n];
+      return offsetPBISHOP(static_cast<int>(offset)+8*BOARD_WIDTH+8,n);
     }
     NearMask getNearMaskPROOK(Offset offset) const{
       return nearMaskPROOK[static_cast<int>(offset)+8*BOARD_WIDTH+8];
     }
     Offset getOffsetPROOK(Offset offset,int n){
       assert(0<=n && n<8);
-      return offsetPROOK[static_cast<int>(offset)+8*BOARD_WIDTH+8][n];
+      return offsetPROOK(static_cast<int>(offset)+8*BOARD_WIDTH+8,n);
     }
   };
 
