@@ -198,10 +198,8 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
 	       && (record->getBestMove()->move == checkMove));
   if (! record->getBestMove()->record)
   {
-    const HashKey& newKey 
-      = state->getHash().newHashWithMove(checkMove);
-    CheckTableUtil::allocateRecord(record->getBestMove()->record, table, newKey, 
-				   PathEncoding(path, checkMove), record);
+    CheckTableUtil::allocateRecord(checkMove, record->getBestMove()->record, 
+				   table, state->getHash(), path, record);
   }
 
   if ((! record->getBestMove()->record->isVisited)
@@ -271,10 +269,8 @@ examine_moves:
       continue;
     if (! p->record)
     {
-      const HashKey& newKey 
-	= state->getHash().newHashWithMove(p->move);
-      CheckTableUtil::allocateRecord(p->record, table, newKey, 
-				     PathEncoding(path, p->move), record);
+      CheckTableUtil::allocateRecord(p->move, p->record, table, 
+				     state->getHash(), path, record);
     }
     if (p->record->isVisited || p->isLoopDetection(path))
     {

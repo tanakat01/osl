@@ -36,7 +36,7 @@ namespace osl
       bool proofNoCheckmate(State& state, const PathEncoding& path,
 			    DisproofOracleAttack<Attacker> oracle);
       /** 
-       * oracle に基づき詰んでいるかどうかを判定する.
+       * oracle に基づき詰んでいないかどうかを判定する.
        * 手番は受方
        * @param bestMove 不詰の場合に逃れる手で上書きする
        * @param state に alt(Attacker) に対して王手がかかっていること

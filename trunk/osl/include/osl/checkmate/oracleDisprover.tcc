@@ -231,10 +231,8 @@ examine_moves:
       continue;
     if (! p->record)
     {
-      const HashKey& newKey 
-	= state->getHash().newHashWithMove(p->move);
-      CheckTableUtil::allocateRecord(p->record, table, newKey, 
-				     PathEncoding(path, p->move), record);
+      CheckTableUtil::allocateRecord(p->move, p->record, table, 
+				     state->getHash(), path, record);
     }
     const TwinEntry *loopDetected = p->findLoop(path);
     if (loopDetected)
@@ -374,10 +372,8 @@ confirmNoEscape(CheckHashRecord *record)
     }
     else
     {
-      const HashKey& newKey 
-	= state->getHash().newHashWithMove(p->move);
-      CheckTableUtil::allocateRecord(p->record, table, newKey, 
-				     PathEncoding(path, p->move), record);
+      CheckTableUtil::allocateRecord(p->move, p->record, table, 
+				     state->getHash(), path, record);
     }
 
     bool isNoEscape;
@@ -470,10 +466,8 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
 	       && (record->getBestMove()->move == escapeMove));
   if (! record->getBestMove()->record)
   {
-    const HashKey& newKey 
-      = state->getHash().newHashWithMove(escapeMove);
-    CheckTableUtil::allocateRecord(record->getBestMove()->record, table, newKey, 
-				   PathEncoding(path, escapeMove), record);
+    CheckTableUtil::allocateRecord(escapeMove, record->getBestMove()->record, 
+				   table, state->getHash(), path, record);
   }
 
   if (record->getBestMove()->record->isVisited

@@ -301,10 +301,8 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 
     if (! bestMove->record)
     {
-      CheckTableUtil::allocateRecord
-	(bestMove->record, table, 
-	 state->getHash().newHashWithMove(bestMove->move), 
-	 PathEncoding(path, bestMove->move), record);
+      CheckTableUtil::allocateRecord(bestMove->move, bestMove->record, table,
+				     state->getHash(), path, record);
       if (bestMove->record->isVisited
 	  || bestMove->isLoopDetection(path)
 	  || isPawnDropFoul(bestMove->record->proofDisProof, 
@@ -563,9 +561,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 	    if (! p->record)
 	    {
 	      CheckTableUtil::allocateRecord
-		(p->record, table, 
-		 state->getHash().newHashWithMove(p->move), 
-		 PathEncoding(path, p->move), record);
+		(p->move, p->record, table, state->getHash(), path, record);
 	    }
 #ifdef PROOF_SIMULATION
 	    if (InterposeSimulation<P>::proof(*state, path, record, table, *p))
@@ -596,10 +592,8 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 
     if (! bestMove->record)
     {
-      CheckTableUtil::allocateRecord
-	(bestMove->record, table, 
-	 state->getHash().newHashWithMove(bestMove->move), 
-	 PathEncoding(path, bestMove->move), record);
+      CheckTableUtil::allocateRecord(bestMove->move, bestMove->record, table,
+				     state->getHash(), path, record);
       if ((! bestMove->record->isVisited)
 	  && (! bestMove->isLoopDetection(path))
 	  && getDisProof(bestMove->record->proofDisProof)
