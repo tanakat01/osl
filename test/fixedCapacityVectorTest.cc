@@ -1,22 +1,24 @@
-/* fixedCapacityVectorTest.cc
+/* FixedCapacityVectorTest.cc
  */
 #include "osl/fixedCapacityVector.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <set>
 
-class fixedCapacityVectorTest : public CppUnit::TestFixture {
-  CPPUNIT_TEST_SUITE(fixedCapacityVectorTest);
+class FixedCapacityVectorTest : public CppUnit::TestFixture {
+  CPPUNIT_TEST_SUITE(FixedCapacityVectorTest);
   CPPUNIT_TEST(testUniq);
+  CPPUNIT_TEST(testErase);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testUniq();
+  void testErase();
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(fixedCapacityVectorTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(FixedCapacityVectorTest);
 using namespace osl;
 
-void fixedCapacityVectorTest::testUniq()
+void FixedCapacityVectorTest::testUniq()
 {
   std::multiset<int> s;
   FixedCapacityVector<int,1000> v;
@@ -35,6 +37,23 @@ void fixedCapacityVectorTest::testUniq()
   CPPUNIT_ASSERT(std::equal(u.begin(), u.end(), v.begin()));
 }
 
+void FixedCapacityVectorTest::testErase()
+{
+  FixedCapacityVector<int,4> v;
+  v.push_back(1);
+  v.push_back(2);
+  v.push_back(3);
+  v.push_back(1);
+  CPPUNIT_ASSERT_EQUAL((size_t)4, v.size());
+  v.erase(1);
+  CPPUNIT_ASSERT_EQUAL((size_t)2, v.size());
+  CPPUNIT_ASSERT_EQUAL(2, v[0]);
+  CPPUNIT_ASSERT_EQUAL(3, v[1]);
+  v.erase(3);
+  CPPUNIT_ASSERT_EQUAL((size_t)1, v.size());
+  v.erase(2);
+  CPPUNIT_ASSERT_EQUAL((size_t)0, v.size());
+}
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

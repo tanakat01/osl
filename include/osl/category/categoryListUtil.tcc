@@ -5,7 +5,11 @@
 
 #include "osl/category/categoryListUtil.h"
 #include "osl/category/categoryUtil.h"
+#include "osl/move_classifier/moveAdaptor.h"
+#include "osl/move_classifier/pawnDropCheckmate.h"
+#include "osl/move_classifier/safeMove.h"
 #include "osl/moveLogProbSet.h"
+
 namespace osl
 {
   namespace category
@@ -13,8 +17,10 @@ namespace osl
     struct CategoryListUtilGatherAll
     {
       MoveLogProbSet *out;
-      CategoryListUtilGatherAll(MoveLogProbSet *o)
-	: out(o)
+      const NumEffectState& state;
+      CategoryListUtilGatherAll(MoveLogProbSet *o,
+				const NumEffectState& s)
+	: out(o), state(s)
       {
       }
       template <bool isKingEscape>
@@ -24,7 +30,16 @@ namespace osl
 	for (MoveLogProbVector::const_iterator p=moves.begin(); 
 	     p!=moves.end(); ++p)
 	{
-	  out->assignIfBetter(*p);
+	  using namespace osl::move_classifier;
+	  const Move m = p->getMove();
+	  if (isOffBoard(getFrom(m))
+	      || PlayerMoveAdaptor<SafeMove>::isMember(state, m))
+	  {
+	    if (! PlayerMoveAdaptor<PawnDropCheckmate>::isMember(state, m))
+	    {
+	      out->assignIfBetter(*p);
+	    }
+	  }
 	}
 	return true;
       }
@@ -36,7 +51,8 @@ template <typename Categories>
 void osl::category::CategoryListUtil::
 gatherAllMoves(const CategoryEnv& env, MoveLogProbSet& out)
 {
-  forEachCategory(Categories(), env, CategoryListUtilGatherAll(&out));
+  forEachCategory(Categories(), env, 
+		  CategoryListUtilGatherAll(&out, *env.state));
 }
 
 template <class Generator>

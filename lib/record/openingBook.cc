@@ -97,9 +97,9 @@ OpeningBookTracer::selectMove(Player turn, bool verbose, bool isRandom) const
   for (size_t index=0; index<moves.size(); ++index)
   {
     Move move=moves[index].getMove();
-    int curIndex = moves[index].getStateIndex();
-    int winNum = book.getWinCount(curIndex);
-    int loseNum = book.getLoseCount(curIndex);
+    const int curIndex = moves[index].getStateIndex();
+    const int winNum = book.getWinCount(curIndex);
+    const int loseNum = book.getLoseCount(curIndex);
     if (verbose)
       std::cerr << move << "," << winNum << "/" << loseNum << std::endl;
     if (turn == BLACK) 
