@@ -23,9 +23,11 @@ namespace osl
     public:
       ShowAllTree(std::ostream& os, int maxDepth, 
 		  bool expandFinalState=true, bool showTerminalMoves=false);
-      void show(const CheckHashRecord *record) const;
+      void showOutline(const CheckHashRecord *record) const;
+      void showDot(const CheckHashRecord *record) const;
       static bool isTerminal(const CheckHashRecord *record);
     private:
+      void show(TreeWriter& writer, const CheckHashRecord *record) const;
       void show(const CheckHashRecord *record, TreeWriter& writer,
 		RecordSet& visited) const;
     };
