@@ -3,7 +3,7 @@
 using namespace osl;
 
 void boardTest::testShow(){
-  Position p0=newPosition(2,3);
+  Position p0=newPosition(8,3);
   BitXmask xMask;
   clearAll(xMask);
   set(xMask,getX(p0));
@@ -11,7 +11,7 @@ void boardTest::testShow(){
 }
 
 void boardTest::testConversion(){
-  for(int x=1;x<=9;x++)
+  for(int x=9;x>=1;x--)
     for(int y=1;y<=9;y++){
       Position pos=newPosition(x,y);
       CPPUNIT_ASSERT( getX(pos) == x  || (std::cout << pos << "," << std::setbase(16) << static_cast<int>(pos) << std::setbase(10) << x << "," << getX(pos) << std::endl,0));
@@ -20,7 +20,7 @@ void boardTest::testConversion(){
 }
 void boardTest::testOnBoard(){
   CPPUNIT_ASSERT( isOnBoard(OFFBOARD) ==false);
-  for(int x=1;x<=9;x++)
+  for(int x=9;x>0;x--)
     for(int y=1;y<=9;y++){
       Position pos=newPosition(x,y);
       CPPUNIT_ASSERT( isOnBoard(pos) == true );
@@ -32,7 +32,7 @@ void boardTest::testOnBoard(){
 }
 void boardTest::testIsValid(){
   CPPUNIT_ASSERT( isValid(OFFBOARD) ==true);
-  for(int x=1;x<=9;x++)
+  for(int x=9;x>0;x--)
     for(int y=1;y<=9;y++){
       Position pos=newPosition(x,y);
       CPPUNIT_ASSERT( isValid(pos) == true );
@@ -63,7 +63,7 @@ void boardTest::testOffsetAdd(){
 }
 void boardTest::testXmaskConversion(){
 #if 0
-  for(int x=1;x<=9;x++)
+  for(int x=9;x>0;x--)
     for(int y=1;y<=9;y++){
       Position pos=newPosition(x,y);
       CPPUNIT_ASSERT( newXmask(pos) != XMASK_NULL );

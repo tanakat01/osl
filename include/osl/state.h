@@ -17,7 +17,7 @@ namespace osl{
     friend inline std::ostream& operator<<(std::ostream& os,const SimpleState<Xmask,Trail>& state){
       for(int y=1;y<=9;y++){
 	os << 'P' << y;  
-	for(int x=1;x<=9;x++){
+	for(int x=9;x>0;x--){
 	  csaShow(os,state.getPieceAt(newPosition(x,y)));
 	}
 	os << std::endl;
@@ -45,7 +45,7 @@ namespace osl{
       if(st1.pawnMask[0]!=st2.pawnMask[0]) return false;
       if(st1.pawnMask[1]!=st2.pawnMask[1]) return false;
       for(int y=1;y<=9;y++)
-	for(int x=1;x<=9;x++){
+	for(int x=9;x>0;x--){
 	  Piece p1=st1.getPieceAt(newPosition(x,y));
 	  Piece p2=st2.getPieceAt(newPosition(x,y));
 	  if(getPtypeO(p1)!=getPtypeO(p2)) return false;
@@ -191,7 +191,7 @@ namespace osl{
       setBoard(static_cast<Position>(ipos),PIECE_EDGE);
     }
     for(int y=1;y<=9;y++)
-      for(int x=1;x<=9;x++){
+      for(int x=9;x>0;x--){
 	setBoard(newPosition(x,y),PIECE_EMPTY);
       }
     clearAll(pawnMask[0]);
@@ -208,7 +208,7 @@ namespace osl{
     inline void SimpleState<Xmask,Trail>::init(Handicap h){
     init();
     //  ‚
-    for(int x=1;x<=9;x++){
+    for(int x=9;x>0;x--){
       setPiece(BLACK,newPosition(x,7),PAWN);
       setPiece(WHITE,newPosition(x,3),PAWN);
     }
@@ -236,11 +236,11 @@ namespace osl{
     setPiece(BLACK,newPosition(5,9),KING);
     setPiece(WHITE,newPosition(5,1),KING);
     //
-    setPiece(BLACK,newPosition(2,8),BISHOP);
-    setPiece(WHITE,newPosition(8,2),BISHOP);
+    setPiece(BLACK,newPosition(2,2),BISHOP);
+    setPiece(WHITE,newPosition(8,8),BISHOP);
     //
-    setPiece(BLACK,newPosition(8,8),RUKE);
-    setPiece(WHITE,newPosition(2,2),RUKE);
+    setPiece(BLACK,newPosition(2,8),RUKE);
+    setPiece(WHITE,newPosition(8,2),RUKE);
   }
 
   template<typename Xmask, typename Trail>

@@ -184,7 +184,7 @@ namespace osl {
     }
     friend bool operator==(const NumBitmapEffectTable& et1,const NumBitmapEffectTable& et2){
       for(int y=1;y<=9;y++)
-	for(int x=1;x<=9;x++){
+	for(int x=9;x>0;x--){
 	  Position pos=newPosition(x,y);
 	  if(!(et1.getEffect(pos)==et2.getEffect(pos))) return false;
 	}
@@ -196,7 +196,7 @@ namespace osl {
     friend std::ostream& operator<<(std::ostream& os,const NumBitmapEffectTable & effectTable){
       os << "EffectPass" << std::endl;
       for(int y=1;y<=9;y++){
-	for(int x=1;x<=9;x++){
+	for(int x=9;x>0;x--){
 	  Position pos=newPosition(x,y);
 	  os << static_cast<unsigned int>(effectTable.getEffectPass(pos)) << " ";
 	}
@@ -204,7 +204,7 @@ namespace osl {
       }
       os << "Effect" << std::endl;
       for(int y=1;y<=9;y++){
-	for(int x=1;x<=9;x++){
+	for(int x=9;x>0;x--){
 	  Position pos=newPosition(x,y);
 	  os << effectTable.getEffect(pos) << " ";
 	}
@@ -222,7 +222,7 @@ namespace osl {
       os<< static_cast<State const&>(state);
       for(int y=1;y<=9;y++){
 	os << 'P' << y;  
-	for(int x=1;x<=9;x++){
+	for(int x=9;x>0;x--){
 	  Position pos=newPosition(x,y);
 	  csaShow(os,state.getPieceAt(pos));
 	  os<<state.effects.getEffect(pos);
@@ -252,7 +252,7 @@ namespace osl {
       assert(st2.isConsistent(false));
       if(st1.getTurn()!=st2.getTurn()) return false;
       for(int y=1;y<=9;y++)
-	for(int x=1;x<=9;x++){
+	for(int x=9;x>0;x--){
 	  Piece p1=st1.getPieceAt(newPosition(x,y));
 	  Piece p2=st2.getPieceAt(newPosition(x,y));
 	  if(getPtypeO(p1)!=getPtypeO(p2)) return false;
@@ -289,7 +289,7 @@ namespace osl {
 	if(showError){
 	  std::cout << "Effect error 1" << std::endl;
 	  for(int y=1;y<=9;y++)
-	    for(int x=1;x<=9;x++){
+	    for(int x=9;x>0;x--){
 	      Position pos=newPosition(x,y);
 	      if(!(effects1.getEffect(pos)==effects.getEffect(pos))){
 		std::cout << pos << ",real=" << effects.getEffect(pos) << ",ideal=" << effects1.getEffect(pos) << std::endl;
@@ -592,7 +592,7 @@ namespace osl {
     }
     friend bool operator==(const NumSimpleEffectTable& et1,const NumSimpleEffectTable& et2){
       for(int y=1;y<=9;y++)
-	for(int x=1;x<=9;x++){
+	for(int x=9;x>0;x--){
 	  Position pos=newPosition(x,y);
 	  if(!(et1.getEffect(pos)==et2.getEffect(pos))) return false;
 	}
@@ -604,7 +604,7 @@ namespace osl {
     friend std::ostream& operator<<(std::ostream& os,const NumSimpleEffectTable & effectTable){
       os << "EffectPass" << std::endl;
       for(int y=1;y<=9;y++){
-	for(int x=1;x<=9;x++){
+	for(int x=9;x>0;x--){
 	  Position pos=newPosition(x,y);
 	  os << static_cast<unsigned int>(effectTable.getEffectPass(pos)) << " ";
 	}
@@ -612,7 +612,7 @@ namespace osl {
       }
       os << "Effect" << std::endl;
       for(int y=1;y<=9;y++){
-	for(int x=1;x<=9;x++){
+	for(int x=9;x>0;x--){
 	  Position pos=newPosition(x,y);
 	  os << effectTable.getEffect(pos) << " ";
 	}
@@ -630,7 +630,7 @@ namespace osl {
       os<< static_cast<State const&>(state);
       for(int y=1;y<=9;y++){
 	os << 'P' << y;  
-	for(int x=1;x<=9;x++){
+	for(int x=9;x>0;x--){
 	  Position pos=newPosition(x,y);
 	  csaShow(os,state.getPieceAt(pos));
 	  os<<state.effects.getEffect(pos);
@@ -664,7 +664,7 @@ namespace osl {
       if(st1.getPawnMask(1)!=st2.getPawnMask(1)) return false;
 #endif
       for(int y=1;y<=9;y++)
-	for(int x=1;x<=9;x++){
+	for(int x=9;x>0;x--){
 	  Piece p1=st1.getPieceAt(newPosition(x,y));
 	  Piece p2=st2.getPieceAt(newPosition(x,y));
 	  if(getPtypeO(p1)!=getPtypeO(p2)) return false;
@@ -706,7 +706,7 @@ namespace osl {
 	  std::cout << "Effect error 1" << std::endl;
 	  std::cout << *this;
 	  for(int y=1;y<=9;y++)
-	    for(int x=1;x<=9;x++){
+	    for(int x=9;x>0;x--){
 	      Position pos=newPosition(x,y);
 	      if(!(effects1.getEffect(pos)==effects.getEffect(pos))){
 		std::cout << pos << ",real=" << effects.getEffect(pos) << ",ideal=" << effects1.getEffect(pos) << std::endl;

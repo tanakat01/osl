@@ -96,47 +96,47 @@ void effectTest::testMove(){
 #if 0
   // まずは，simple moveを
   // 先手玉を動かす
-  eState.doSimpleMove(newPosition(2,9),newPosition(1,8),0);
+  eState.doSimpleMove(newPosition(8,9),newPosition(9,8),0);
   eState.setTurn(alt(eState.getTurn()));
   std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
 
   // knightをpromote
-  eState.doSimpleMove(newPosition(1,6),newPosition(2,8),0x80000);
+  eState.doSimpleMove(newPosition(9,6),newPosition(8,8),0x80000);
   eState.setTurn(alt(eState.getTurn()));
   std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
 
   // goldをput
-  eState.doPutMove(newPosition(2,9),GOLD);
+  eState.doPutMove(newPosition(8,9),GOLD);
   eState.setTurn(alt(eState.getTurn()));
   std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
 
   // knightでGOLDを取る
-  eState.doCaptureMove(newPosition(2,8),newPosition(2,9),eState.getPieceAt(newPosition(2,9)),0);
+  eState.doCaptureMove(newPosition(8,8),newPosition(8,9),eState.getPieceAt(newPosition(8,9)),0);
   eState.setTurn(alt(eState.getTurn()));
   std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
 
   eState.setTurn(alt(eState.getTurn()));
-  eState.undoCaptureMove(newPosition(2,8),newPosition(2,9),GOLD,0);
+  eState.undoCaptureMove(newPosition(8,8),newPosition(8,9),GOLD,0);
   std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
 
 
 
   eState.setTurn(alt(eState.getTurn()));
-  eState.undoPutMove(newPosition(2,9),GOLD);
+  eState.undoPutMove(newPosition(8,9),GOLD);
   std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
   eState.setTurn(alt(eState.getTurn()));
 
-  eState.undoSimpleMove(newPosition(1,6),newPosition(2,8),0x80000);
+  eState.undoSimpleMove(newPosition(9,6),newPosition(8,8),0x80000);
   std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
   eState.setTurn(alt(eState.getTurn()));
-  eState.undoSimpleMove(newPosition(2,9),newPosition(1,8),0);
+  eState.undoSimpleMove(newPosition(8,9),newPosition(8,8),0);
   std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
 #endif
@@ -184,7 +184,7 @@ static void testFile(const std::string& fileName){
     //    RotEager<BitSimpleState> r(state);
     //    std::cout << state;
     for(int y=1;y<=9;y++)
-      for(int x=1;x<=9;x++){
+      for(int x=9;x>0;x--){
 	Position pos=newPosition(x,y);
 	CPPUNIT_ASSERT(bState.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << bState << pos << "," << move << "," << BLACK <<std::endl,0));
 	CPPUNIT_ASSERT(bState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << bState << pos << "," << move << "," << WHITE <<std::endl,0));
@@ -219,7 +219,7 @@ static void testFile(const std::string& fileName){
     CPPUNIT_ASSERT(!pState.hasEffectBy(pState.getTurn(),getPosition(pState.getPieceOf(KingTraits<BLACK>::index+playerToIndex(alt(pState.getTurn()))))) || 
 	   (std::cout << state,0));
     for(int y=1;y<=9;y++)
-      for(int x=1;x<=9;x++){
+      for(int x=9;x>0;x--){
 	Position pos=newPosition(x,y);
 	CPPUNIT_ASSERT(bState.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << bState << pos << "," << move <<std::endl,0));
 	CPPUNIT_ASSERT(bState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << bState << pos << "," << move <<std::endl,0));

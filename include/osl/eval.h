@@ -263,7 +263,7 @@ namespace osl{
       for(int i=PTYPE_MIN;i<=PTYPE_MAX;i++){
 	Ptype ptype=static_cast<Ptype>(i);
 	for(int y=1;y<10;y++){
-	  for(int x=1;x<10;x++){
+	  for(int x=9;x>0;x--){
 	    pos2Val[newPtypeO(BLACK,ptype)-PTYPEO_MIN][newPosition(x,y)]=
 	      ptype2Val[i]*yVals[y];
 	    pos2Val[newPtypeO(WHITE,ptype)-PTYPEO_MIN][newPosition(x,10-y)]=
