@@ -33,7 +33,7 @@ endif
 L_FLAGS +=  -L/usr/local/lib 
 endif
 
-CXXFLAGS =  $(PROF) $(INCLUDES)
+CXXFLAGS =   -DJOSEKIFILE=\"`pwd`/joseki.dat\" $(PROF) $(INCLUDES)
 
 evalPiece : evalPiece.o
 	$(CXX) $(L_FLAGS) -o evalPiece evalPiece.o $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a 
