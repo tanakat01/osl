@@ -48,6 +48,7 @@ namespace osl {
   
   extern const BoardTable boardTable;
   
+#if 0
   template<>
   inline void setPos(BitXmask& mask,const Position pos){
     mask=static_cast<BitXmask>(static_cast<int>(mask)|boardTable.getSetMask(pos));
@@ -57,7 +58,7 @@ namespace osl {
   inline void clearPos(BitXmask& mask,const Position pos){
     mask=static_cast<BitXmask>(static_cast<int>(mask)& ~boardTable.getSetMask(pos));
   }
-  
+#endif  
   std::ostream& operator<<(std::ostream&,const BitXmask);
 }
 

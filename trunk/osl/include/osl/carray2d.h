@@ -2,6 +2,7 @@
  */
 #ifndef _CARRAY2D_H
 #define _CARRAY2D_H
+#include <algorithm>
 #include <cstddef>
 #include <cassert>
 

@@ -1,6 +1,7 @@
 #ifndef _BITOP_H
 #define _BITOP_H
 
+namespace osl{
 // non-0 の時に呼ぶべし
 // やはりどう考えても遅い
 inline int slowbsf(unsigned int mask){
@@ -67,5 +68,5 @@ inline int countBit(unsigned long long int mask){
   }
   return count;
 }
-
+}
 #endif // _BITOP_H

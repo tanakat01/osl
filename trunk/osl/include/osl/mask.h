@@ -3,7 +3,9 @@
 #include "bitOp.h"
 #include <stdint.h>
 #include <cassert>
+#include <iosfwd>
 
+namespace osl{
 #if __WORDSIZE == 64
 #define FAST_INT64
 #endif
@@ -39,7 +41,7 @@ static inline int bsf(mask_t const& m){
    * @param mask - 対象とするデータ(non-zero)
    * @return - 複数ビットがセットされているか？
    */
-  static inline bool hasMultipleBit(mask_t const &mask){
+static inline bool hasMultipleBit(mask_t const &mask){
     assert(mask!=(mask_t)0);
     int num=bsf(mask);
     return mask != static_cast<mask_t>((mask_int_t)1<<num);
@@ -70,5 +72,7 @@ static inline mask_t& operator^=(mask_t& l,mask_t const& r){
 static inline mask_t& operator&=(mask_t& l,mask_t const& r){
   l=l&r;
   return l;
+}
+  std::ostream& operator<<(std::ostream& os,const mask_t& mask);
 }
 #endif
