@@ -16,7 +16,7 @@
 /**
  * 内部ノードの再展開抑制のための大きめの閾値 (Kishimoto2003?)
  */
-// #define CHECK_EXTRA_LIMIT
+#define CHECK_EXTRA_LIMIT
 
 /**
  * サイクル対策 (Kishimoto2003)
@@ -68,8 +68,6 @@ namespace osl
       bool isVisited;
       /** 同じ盤面で，駒の損得がある局面へのループの発見による打切 */
       bool finalByLoopToDominance;
-      /** Oracle などで手生成が不完全な場合に真 */
-      bool partialMoves;
       /** proofDisProof の初期値. 優越関係が見つかったら上書きされる */
       static ProofDisProof initialProofDisProof() 
       {
@@ -80,8 +78,7 @@ namespace osl
 	  bestMove(0), parent(0), finalByDominance(0), sameBoards(0),
 	  proofSimulation(0), disproofSimulation(0),
 	  distance(0), isConfluence(false),
-	  useMaxInsteadOfSum(false), isVisited(false), finalByLoopToDominance(false),
-	  partialMoves(false)
+	  useMaxInsteadOfSum(false), isVisited(false), finalByLoopToDominance(false)
       {
       }
       ~CheckHashRecord();
@@ -96,10 +93,7 @@ namespace osl
 	check_assert(hasBestMove());
 	return bestMove;
       }
-      bool needMoveGeneration() const
-      {
-	return moves.empty() || partialMoves;
-      }
+      bool needMoveGeneration() const { return moves.empty(); }
       unsigned int add(unsigned int a, unsigned int b)
       {
 	const unsigned int result = (useMaxInsteadOfSum) ? std::max(a,b) : a+b;

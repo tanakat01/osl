@@ -195,7 +195,7 @@ attack(CheckHashRecord *record, DisproofOracleAttack<P> oracle)
     return;
   }
 
-  if (record->moves.empty())
+  if (record->needMoveGeneration())
   {
     CheckMoveGenerator<P>::generateAttack(*state, record->moves);
     if (record->moves.empty()) 
@@ -388,33 +388,29 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
     return;
   }
   
-  bool addOneMove = false;
   if (record->moves.empty())
+    CheckMoveGenerator<P>::generateEscape(*state, record->moves);
+
+  record->bestMove = 0;
+  for (CheckMoveList::iterator p=record->moves.begin();
+       p!=record->moves.end(); ++p)
   {
-    record->moves.push_back(CheckMove(escapeMove));
-    record->bestMove = &*record->moves.begin();
-    addOneMove = true;
-    record->partialMoves = true;
-  }
-  else
-  {
-    record->bestMove = 0;
-    for (CheckMoveList::iterator p=record->moves.begin();
-	 p!=record->moves.end(); ++p)
+    if (p->move == escapeMove)
     {
-      if (p->move == escapeMove)
-      {
-	if (! p->flags.isSet(MoveFlags::Solved))
-	  record->bestMove = &*p;
-	break;
-      }
-    }
-    if (! record->hasBestMove()) // 合法な王手でなかった場合など
-    {
-      CheckMateRecorder::setLeaveReason("oracle not found");
-      return;
+      if (! p->flags.isSet(MoveFlags::Solved))
+	record->bestMove = &*p;
+      break;
     }
   }
+  if (! record->hasBestMove()) // 合法な王手でなかった場合など
+  {
+    CheckMateRecorder::setLeaveReason("oracle not found");
+    CheckMateRecorder::stream() << escapeMove << " " << path << " " << oracle.path << "\n";
+    oracle.guide->dump(0);
+    record->dump(0);
+    return;
+  }
+
   check_assert(record->hasBestMove()
 	       && (record->getBestMove()->move == escapeMove));
   if (! record->getBestMove()->record)
@@ -459,8 +455,6 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
     return;
   }
   
-  if (addOneMove)
-    record->moves.clear();	// TODO: CheckmateSearcher での再利用 pdp だけでも?
   record->bestMove = 0;
   return;
 }
