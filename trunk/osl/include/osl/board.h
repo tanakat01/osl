@@ -163,6 +163,9 @@ inline Offset& operator-=(Offset& off1,const Offset off2){
   off1=static_cast<Offset>(static_cast<int>(off1)-static_cast<int>(off2));
   return off1;
 }
+inline Offset operator*(const Offset off1,const Offset off2){
+  return static_cast<Offset>(static_cast<int>(off1)*static_cast<int>(off2));
+}
 
 template<Player P>
 inline bool canPromotePosition(const Position pos);
