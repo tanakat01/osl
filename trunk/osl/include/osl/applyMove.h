@@ -9,6 +9,9 @@
 
 namespace osl
 {
+  // Implementations are provided for evrey States.
+  // It is important not to provide default implementations,
+  // so as to detect missing implementation in compilation error
   template <class State>
   struct ApplyDoUndoSimpleMove;
   template <class State>
@@ -38,10 +41,10 @@ namespace osl
       }
       else{
 	assert(state.getPieceAt(from) != PIECE_EMPTY);
-	Piece p1=state.getPieceAt(to);
-	if(p1 != PIECE_EMPTY){
+	Piece captured=state.getPieceAt(to);
+	if(captured != PIECE_EMPTY){
 	  ApplyDoUndoCaptureMove<State>::template doUndoCaptureMove<Func>
-	    (state,from,to,p1,getPromoteMask(move),f);
+	    (state,from,to,captured,getPromoteMask(move),f);
 	}
 	else{
 	  ApplyDoUndoSimpleMove<State>::template doUndoSimpleMove<Func>
@@ -51,53 +54,6 @@ namespace osl
     }
   };
 
-  // default implementations
-  // 
-  template <class State>
-  struct ApplyDoUndoSimpleMove
-  {
-    /**
-     * doMove と undoMove 相当の処理をState 型に関して処理を行う
-     */
-    template <typename F>
-    static void doUndoSimpleMove(State& s, 
-				 Position from, Position to, int promoteMask,F func)
-    {
-      s.doSimpleMove(from,to,promoteMask);
-      s.setTurn(alt(s.getTurn()));
-      func(to);
-      s.setTurn(alt(s.getTurn()));
-      s.undoSimpleMove(from,to,promoteMask);
-    }
-  };
-  template <class State>
-  struct ApplyDoUndoDropMove
-  {
-    template <typename F>
-    static void doUndoDropMove(State& s, Position to, Ptype ptype,F func)
-    {
-      s.doDropMove(to,ptype);
-      s.setTurn(alt(s.getTurn()));
-      func(to);
-      s.setTurn(alt(s.getTurn()));
-      s.undoDropMove(to,ptype);
-    }
-  };
-  template <class State>
-  struct ApplyDoUndoCaptureMove
-  {
-    template <typename F>
-    static void doUndoCaptureMove(State& s, Position from, Position to, Piece victim, 
-				  int promoteMask, F func)
-    {
-      Ptype capturePtype=getPtype(victim);
-      s.doCaptureMove(from,to,victim,promoteMask);
-      s.setTurn(alt(s.getTurn()));
-      func(to);
-      s.setTurn(alt(s.getTurn()));
-      s.undoCaptureMove(from,to,capturePtype,promoteMask);
-    }
-  };
 }
 
 

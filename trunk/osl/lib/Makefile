@@ -39,9 +39,6 @@ endif
 
 CXXFLAGS =  $(CXXOPTFLAGS) $(OTHERFLAGS) $(PROF) $(INCLUDES)
 
-%.s: %.cc %.o
-	$(CXX) -S $(CXXFLAGS) $<
-
 all : libosl.a
 
 OBJS = 	generateAddEffectMoves.o generateAllMoves.o generateEscapeMoves.o \
