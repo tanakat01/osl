@@ -40,10 +40,10 @@ namespace osl
       {
 	const int x = getX(pos);
 	const int y = getY(pos); // 1..9
-	positionIndex = ((x-1)*9+y);
+	positionIndex = ((x-1)*9+y); // 1..81
       }
       const int playerBias = (player == BLACK) ? 0 : (PTYPE_MAX-1);
-      const int result = positionIndex*(ptype-2 + playerBias);
+      const int result = positionIndex+82*(ptype-2 + playerBias);
       return result;
     }
     static unsigned int indexOf(Piece piece)
