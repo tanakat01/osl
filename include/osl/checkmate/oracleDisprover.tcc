@@ -218,6 +218,7 @@ attack(CheckHashRecord *record, DisproofOracleAttack<P> oracle)
   record->filter = MoveFilter(); // danger?
   ProofDisproof bestResultInSolved = record->bestResultInSolved;
 examine_moves:
+  // int disproved = 0, failed = 0;
   for (CheckMoveList::iterator p=record->moves.begin(); 
        p!=record->moves.end(); ++p)
   {
