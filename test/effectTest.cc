@@ -2,12 +2,13 @@
 #include "osl/record.h"
 #include "osl/csa.h"
 #include "osl/csaString.h"
-#if 1
+#if 0
 #  include "osl/numEffectState.h"
 typedef osl::NumEffectState state_t;
 #else
-#    include "osl/simpleBoard.h"
-typedef osl::SimpleBoard state_t;
+#    include "osl/bitSimpleState.h"
+// typedef osl::SimpleBoard state_t;
+typedef osl::BitSimpleState state_t;
 #endif
 
 #include "osl/pieceVector.h"

@@ -107,6 +107,11 @@ namespace osl
 	&& EvalTraits<BLACK>::betterThan(v, minusInfty<BLACK>())
 	&& EvalTraits<WHITE>::betterThan(v, minusInfty<WHITE>());
     }
+
+    static int getCaptureVal(PtypeO ptypeO)
+    {
+      return composeValue(PieceEval::getCaptureVal(ptypeO), 0, progressMax);
+    }
   };
 
   template<class State>
