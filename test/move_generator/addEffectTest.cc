@@ -36,7 +36,7 @@ class AddEffectTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(AddEffectTest);
   CPPUNIT_TEST(testShort);
-#if 0
+#if 1
   CPPUNIT_TEST(testMove);
   CPPUNIT_TEST(testDrop);
   CPPUNIT_TEST(testOpen);
@@ -60,7 +60,8 @@ using namespace osl;
 using namespace osl::move_action;
 using namespace osl::move_generator;
 
-AddEffectTest::AddEffectTest(){
+AddEffectTest::AddEffectTest()
+{
   state=CsaString(
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
@@ -76,6 +77,10 @@ AddEffectTest::AddEffectTest(){
 "P-00AL\n"
 "+\n"
 ).getInitialState();
+}
+
+void AddEffectTest::testShort()
+{
 }
 
 template<typename State>
