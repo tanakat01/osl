@@ -38,12 +38,15 @@ namespace osl
     int computeValWithMove(const State& state,Move move) const
     {
       const int valEv = ev.computeValWithMove<State,P>(state,move);
-      // 自玉に王手なら pairEv の方は計算する必要がない
-      if (valEv == ev.minusInfty<P>() + EvalTraits<P>::delta*2)
-	return minusInfty<P>() + EvalTraits<P>::delta*2;
-
       return composeValue(valEv, 
 			  pairEv.computeValWithMove<State,P>(state,move));
+    }
+    template<class State,Player P>
+    int computeValWithTakeBack(const State& state, Position focus) const
+    {
+      const int valEv = ev.computeValWithTakeBack<State,P>(state,focus);
+      return composeValue(valEv, 
+			  pairEv.computeValWithTakeBack<State,P>(state,focus));
     }
 
     template <class State>

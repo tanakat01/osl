@@ -175,7 +175,11 @@ namespace osl
       return computeValWithMove(P, state, move);
     }
     int computeValWithMove(Player P, const BitSimpleState& state,Move move) const;
-
+    template<class State,Player P>
+    int computeValWithTakeBack(const State&, Position) const
+    {
+      return getVal();
+    }
     /**
      * 駒が indexOld から indexNew に動いたときの値の差分
      * @param state 動く前の局面

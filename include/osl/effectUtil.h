@@ -4,7 +4,7 @@
 #include "osl/piece.h"
 #include "osl/position.h"
 
-#include "osl/pieceEval.h"
+#include <iosfwd>
 #include <cassert>
 namespace osl
 {
@@ -45,6 +45,12 @@ namespace osl
       const Position kingPosition=state.getKingPosition(P);
       return state.hasEffectBy(alt(P), kingPosition);
     }
+    /** 
+     * target にある利きを全て表示する
+     */
+    template <class EffectState>
+    static void showEffect(const EffectState& state, Position target,
+			   std::ostream&);
 
     /**
      * forEachEffect の Player のtemplate 引数を通常の引数にしたバージョン
@@ -60,8 +66,10 @@ namespace osl
       else
 	state.template forEachEffect<WHITE>(pos,a);
     }
+
     struct SelectCheapest;
     struct SelectPromotable;
+    struct ShowEffect;
   };
 
   
