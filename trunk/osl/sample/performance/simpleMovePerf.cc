@@ -9,6 +9,7 @@
 #include "osl/numSimpleEffect.h"
 #include "osl/numSimpleEffect.tcc"
 #include "osl/numEffectState.h"
+#include "osl/evalHashEffectState.h"
 
 #include "osl/player.h"
 #include "osl/generateAllMoves.h"
@@ -24,90 +25,107 @@ int moveCount;
 int putCount;
 int maxLevel;
 
-template<Player P,typename State>
+int maxVal=0;
+
+template<Player P,typename State,bool isMoveEval>
 void nextMoves(State& state,int level);
 
-template<Player P>
+template<Player P,bool isMoveEval>
 struct DoUndoHelper{
   int level;
   DoUndoHelper(int level):level(level){}
   template<class State>
   void operator()(State& s,Position p){
-    nextMoves<P,State>(s,level);
+    nextMoves<P,State,isMoveEval>(s,level);
   }
 };
 
 template<Player P,typename State>
+void callValWithMove(State& state,Move move,Int2Type<false>){
+}
+
+template<Player P,typename State>
+void callValWithMove(State& state,Move move,Int2Type<true>){
+  int ret=state.template computeValWithMove<P>(move);
+  if(ret>maxVal){maxVal=ret;}
+}
+
+
+template<Player P,typename State,bool isMoveEval>
 void nextMoves(State& state,int level){
   if(level>maxLevel) return;
   MoveVector moves;
-  DoUndoHelper<PlayerTraits<P>::opponent> helper(level+1);
+  DoUndoHelper<PlayerTraits<P>::opponent,isMoveEval> helper(level+1);
   StoreMoveAction action(moves);
   GenerateAllMoves<BitSimpleState,StoreMoveAction>::generateMoves(P,state,action);
   size_t size=moves.size();
   for(size_t i=0;i<size;i++){
+    callValWithMove<P,State>(state,moves[i],Int2Type<isMoveEval>());
     moveCount++;
     ApplyMove::doUndoMove(state,moves[i],helper);
   }
 }
 
-template<Player P,typename State>
+template<Player P,typename State,bool isMoveEval>
 void nextMovesDirect(State& state,int level);
 
-template<Player P>
+template<Player P,bool isMoveEval>
 struct CallNextMoves{
   int level;
   CallNextMoves(int level):level(level){}
 
   template<class State>
   void operator()(State& s,Position p){
-    nextMovesDirect<P,State>(s,level);
+    nextMovesDirect<P,State,isMoveEval>(s,level);
   }
 };
 
-template<typename State,Player P>
+template<typename State,Player P,bool isMoveEval>
 struct DirectCallAction{
   int level;
   DirectCallAction(int level):level(level){}
   void doSimpleMove(State& state,Position from,Position to,Ptype ptype, bool isPromote,Player p){
 
     moveCount++;
-    CallNextMoves<PlayerTraits<P>::opponent> caller(level);
-    ApplyDoUndoSimpleMove<State>::template doUndoSimpleMove<State,CallNextMoves<PlayerTraits<P>::opponent>  >
+    CallNextMoves<PlayerTraits<P>::opponent,isMoveEval> caller(level);
+    ApplyDoUndoSimpleMove<State>::template doUndoSimpleMove<State,CallNextMoves<PlayerTraits<P>::opponent,isMoveEval> >
       (state,from,to,promoteMask(isPromote),caller);
   }
   void doUnknownMove(State& state,Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p){
-    CallNextMoves<PlayerTraits<P>::opponent>  caller(level);
+    CallNextMoves<PlayerTraits<P>::opponent,isMoveEval>  caller(level);
     moveCount++;
     if(p1==PIECE_EMPTY)
-      ApplyDoUndoSimpleMove<State>::template doUndoSimpleMove<State,CallNextMoves<PlayerTraits<P>::opponent>  >
+      ApplyDoUndoSimpleMove<State>::template doUndoSimpleMove<State,CallNextMoves<PlayerTraits<P>::opponent,isMoveEval> >
 	(state,from,to,promoteMask(isPromote),caller);
     else
-      ApplyDoUndoCaptureMove<State>::template doUndoCaptureMove<State,CallNextMoves<PlayerTraits<P>::opponent>  >
+      ApplyDoUndoCaptureMove<State>::template doUndoCaptureMove<State,CallNextMoves<PlayerTraits<P>::opponent,isMoveEval>  >
 	(state,from,to,p1,promoteMask(isPromote),caller);
   }
   void doPutMove(State& state,Position to,Ptype ptype,Player p){
     moveCount++;
-    CallNextMoves<PlayerTraits<P>::opponent>  caller(level);
-    ApplyDoUndoPutMove<State>::template doUndoPutMove<State,CallNextMoves<PlayerTraits<P>::opponent>  >(state,to,ptype,caller);
+    CallNextMoves<PlayerTraits<P>::opponent,isMoveEval>  caller(level);
+    ApplyDoUndoPutMove<State>::template doUndoPutMove<State,CallNextMoves<PlayerTraits<P>::opponent,isMoveEval>  >(state,to,ptype,caller);
   }
 };
 
-template<Player P,typename State>
+template<Player P,typename State,bool isMoveEval>
 void nextMovesDirect(State& state,int level){
   if(level>maxLevel) return;
-  DirectCallAction<State,P> action(level+1);
-  GenerateAllMoves<State,DirectCallAction<State,P> >::template generateMoves<P>(state,action);
+  DirectCallAction<State,P,isMoveEval> action(level+1);
+  GenerateAllMoves<State,DirectCallAction<State,P,isMoveEval> >::template generateMoves<P>(state,action);
 }
 
 int main(int argc,char **argv){
   bool directMode=false;
   bool effectMode=false;
+  bool hashMode=false;
+  bool evalMode=false;
+  bool evalMoveMode=false;
   int level=3;
   extern char *optarg;
 
   char c;
-  while ((c = getopt(argc, argv, "l:de")) != EOF)
+  while ((c = getopt(argc, argv, "l:dehEm")) != EOF)
   {
     switch(c)
     {
@@ -116,6 +134,12 @@ int main(int argc,char **argv){
     case 'd':	directMode=true;
       break;
     case 'e':	effectMode=true;
+      break;
+    case 'h':	hashMode=true;
+      break;
+    case 'E':	evalMode=true;
+      break;
+    case 'm':	evalMoveMode=true;
       break;
     }
   }
@@ -135,24 +159,65 @@ int main(int argc,char **argv){
   maxLevel=level;
   moveCount=0;
   putCount=0;
-  if(effectMode){
+  if(evalMoveMode){
+    std::cerr << evalMode << std::endl;
+    NumEffectState neState(state);
+    HashEffectState hState(neState);
+    EvalHashEffectState eState(hState);
+    
+    if(directMode){
+      std::cerr << directMode << std::endl;
+      nextMovesDirect<BLACK,EvalHashEffectState,true>(eState,0);
+    }
+    else{
+      nextMoves<BLACK,EvalHashEffectState,true>(eState,0);
+    }
+  }
+  else if(evalMode){
+    std::cerr << evalMode << std::endl;
+    NumEffectState neState(state);
+    HashEffectState hState(neState);
+    EvalHashEffectState eState(hState);
+    
+    if(directMode){
+      std::cerr << directMode << std::endl;
+      nextMovesDirect<BLACK,EvalHashEffectState,false>(eState,0);
+    }
+    else{
+      nextMoves<BLACK,EvalHashEffectState,false>(eState,0);
+    }
+  }
+  else if(hashMode){
+    std::cerr << hashMode << std::endl;
+    NumEffectState neState(state);
+    HashEffectState hState(neState);
+    
+    if(directMode){
+      std::cerr << directMode << std::endl;
+      nextMovesDirect<BLACK,HashEffectState,false>(hState,0);
+    }
+    else{
+      nextMoves<BLACK,HashEffectState,false>(hState,0);
+    }
+  }
+  else if(effectMode){
     std::cerr << effectMode << std::endl;
     NumEffectState neState(state);
     
     if(directMode){
       std::cerr << directMode << std::endl;
-      nextMovesDirect<BLACK,NumEffectState>(neState,0);
+      nextMovesDirect<BLACK,NumEffectState,false>(neState,0);
     }
     else{
-      nextMoves<BLACK,NumEffectState>(neState,0);
+      nextMoves<BLACK,NumEffectState,false>(neState,0);
     }
   }
   else if(directMode){
     std::cerr << directMode << std::endl;
-    nextMovesDirect<BLACK,BitSimpleState>(state,0);
+    nextMovesDirect<BLACK,BitSimpleState,false>(state,0);
   }
   else{
-    nextMoves<BLACK,BitSimpleState>(state,0);
+    nextMoves<BLACK,BitSimpleState,false>(state,0);
   }
   std::cerr << "maxLevel=" << maxLevel << ",moveCount=" << moveCount <<
     ",putCount=" << putCount << std::endl;
