@@ -1,5 +1,5 @@
-#ifndef _NTESUKI_NTESUKIRESULT_H
-#define _NTESUKI_NTESUKIRESULT_H
+#ifndef _NTESUKI_RESULT_H
+#define _NTESUKI_RESULT_H
 #include <cassert>
 #include <iosfwd>
 
@@ -113,7 +113,7 @@ namespace osl{
     std::ostream& operator<<(std::ostream& os, NtesukiResult nr);
   }
 }
-#endif /* _NTESUKI_NTESUKIRESULT_H */
+#endif /* _NTESUKI_RESULT_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
