@@ -229,36 +229,36 @@ namespace osl
       struct MapDiscriminant
       {
 	static unsigned int truncate;
-	static unsigned int range;
+	static unsigned int proofRange;
+	static unsigned int disproofRange;
 	static unsigned int libertyMode;
 	
 	static void mapDisciriminant(double d, 
 				     unsigned int& proofNumber, 
 				     unsigned int& disProofNumber)
 	{
-	  proofNumber    = std::max(1,static_cast<int>((d+1)*range));
-	  disProofNumber = std::max(1,static_cast<int>((d-1)*-range));
 #if 0
+	  proofNumber    = std::max(1,static_cast<int>((d+1)*proofRange));
+	  disProofNumber = std::max(1,static_cast<int>((d-1)*-disproofRange));
 	  if (d > 0)
-	    disProofNumber += std::max(1,static_cast<int>((d+1)*range));
+	    disProofNumber += std::max(1,static_cast<int>((d+1)*disproofRange));
 	  else if (d < 0)
-	    proofNumber    += std::max(1,static_cast<int>((d-1)*range));
+	    proofNumber    += std::max(1,static_cast<int>((d-1)*-proofRange));
 #endif
-#if 0
 	  if (d > 0) 
 	  {
 	    // std::max(truncate, static_cast<unsigned int>(1/d));;
 	    proofNumber = 1;
 	    disProofNumber = 
 	      std::max(1u, std::min(truncate,
-				   static_cast<unsigned int>(range*d)));
+				   static_cast<unsigned int>(disproofRange*d)));
 	  }
 	  else if (d < 0)
 	  {
 	    d = -d;
 	    // std::max(truncate, static_cast<unsigned int>(1/d));
 	    proofNumber = 
-	      std::max(1u, std::min(static_cast<unsigned int>(range*d),
+	      std::max(1u, std::min(static_cast<unsigned int>(proofRange*d),
 				    truncate));
 	    disProofNumber = 1;
 	  }
@@ -267,7 +267,6 @@ namespace osl
 	    proofNumber = 1;
 	    disProofNumber = 1;
 	  }
-#endif
 	}
 	
 	template <class State>
@@ -308,7 +307,9 @@ namespace osl
       template <class Discriminant>
       unsigned int MapDiscriminant<Discriminant>::truncate = 1024;
       template <class Discriminant>
-      unsigned int MapDiscriminant<Discriminant>::range = 128;
+      unsigned int MapDiscriminant<Discriminant>::proofRange = 32;
+      template <class Discriminant>
+      unsigned int MapDiscriminant<Discriminant>::disproofRange = 16;
       template <class Discriminant>
       unsigned int MapDiscriminant<Discriminant>::libertyMode = 0;
       
