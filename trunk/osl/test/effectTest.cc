@@ -114,6 +114,9 @@ void effectTest::testMove(){
 #endif
 }
 
+typedef EffectState<BitSimpleState,NumBitmapEffectTable> NumEffectState;
+typedef EffectState<BitSimpleState,RotBitmap> RotEffectState;
+
 static void testFile(const std::string& fileName){
   //  std::cout << "testFile(" << fileName << ")" << std::endl;
   std::ifstream ifs(fileName.c_str());
@@ -122,19 +125,24 @@ static void testFile(const std::string& fileName){
   irs.load(&rec);
   BitSimpleState state=rec.getInitialState();
   std::vector<osl::Move> moves=rec.getMoves();
-  EffectState<BitSimpleState,NumBitmapEffectTable> eState(state);
+  NumEffectState eState(state);
+  RotEffectState rState(state);
   for(unsigned int i=0;i<moves.size();i++){
     Move move=moves[i];
     eState.doMove(move);
     state.doMove(move);
+    rState.doMove(move);
     CPPUNIT_ASSERT(eState.isConsistent(true) || (std::cout << eState << std::endl, 0));
     CPPUNIT_ASSERT(!state.hasEffectBy(state.getTurn(),getPosition(state.getPieceOf(KingTraits<BLACK>::index+playerToIndex(alt(state.getTurn()))))) || 
 	   (std::cout << state,0));
+    //    std::cout << state;
     for(int y=1;y<=9;y++)
       for(int x=1;x<=9;x++){
 	Position pos=newPosition(x,y);
-	CPPUNIT_ASSERT(eState.hasEffectBy(BLACK,pos) == state.hasEffectBy(BLACK,pos) || (std::cout << state << eState << pos << "," << move <<std::endl,0));
-	CPPUNIT_ASSERT(eState.hasEffectBy(WHITE,pos) == state.hasEffectBy(WHITE,pos) || (std::cout << state << eState << pos << "," << move <<std::endl,0));
+	CPPUNIT_ASSERT(eState.hasEffectBy(BLACK,pos) == state.hasEffectBy(BLACK,pos) || (std::cout << state << eState << pos << "," << move << "," << BLACK << std::endl,0));
+	CPPUNIT_ASSERT(eState.hasEffectBy(WHITE,pos) == state.hasEffectBy(WHITE,pos) || (std::cout << state << eState << pos << "," << move << "," << WHITE <<std::endl,0));
+	CPPUNIT_ASSERT(rState.hasEffectBy(BLACK,pos) == state.hasEffectBy(BLACK,pos) || (std::cout << state << rState << pos << "," << move << "," << BLACK <<std::endl,0));
+	CPPUNIT_ASSERT(rState.hasEffectBy(WHITE,pos) == state.hasEffectBy(WHITE,pos) || (std::cout << state << rState << pos << "," << move << "," << WHITE <<std::endl,0));
       }
   }
   //  std::cout << eState << std::endl;
@@ -142,6 +150,7 @@ static void testFile(const std::string& fileName){
     Move move=moves[i];
     eState.undoMove(move);
     state.undoMove(move);
+    rState.undoMove(move);
     CPPUNIT_ASSERT(eState.isConsistent(true));
     CPPUNIT_ASSERT(!state.hasEffectBy(state.getTurn(),getPosition(state.getPieceOf(KingTraits<BLACK>::index+playerToIndex(alt(state.getTurn()))))) || 
 	   (std::cout << state,0));
@@ -150,6 +159,9 @@ static void testFile(const std::string& fileName){
 	Position pos=newPosition(x,y);
 	CPPUNIT_ASSERT(eState.hasEffectBy(BLACK,pos) == state.hasEffectBy(BLACK,pos) || (std::cout << state << eState << pos << "," << move <<std::endl,0));
 	CPPUNIT_ASSERT(eState.hasEffectBy(WHITE,pos) == state.hasEffectBy(WHITE,pos) || (std::cout << state << eState << pos << "," << move <<std::endl,0));
+	CPPUNIT_ASSERT(rState.hasEffectBy(BLACK,pos) == state.hasEffectBy(BLACK,pos) || (std::cout << state << rState << pos << "," << move <<std::endl,0));
+	CPPUNIT_ASSERT(rState.hasEffectBy(WHITE,pos) == state.hasEffectBy(WHITE,pos) || (std::cout << state << rState << pos << "," << move <<std::endl,0));
+
       }
 
 #if 0
@@ -162,7 +174,6 @@ static void testFile(const std::string& fileName){
 #endif
   }
   
-  EffectState<BitSimpleState,RotBitmap> rState(state);
   for(unsigned int i=0;i<moves.size();i++){
     Move move=moves[i];
     rState.doMove(move);
@@ -220,9 +231,6 @@ static void timeMovesEffect(char *msg, State& state,const std::vector<osl::Move>
   std::cout << count << std::endl;
 }
 
-
-typedef EffectState<BitSimpleState,NumBitmapEffectTable> NumEffectState;
-typedef EffectState<BitSimpleState,RotBitmap> RotEffectState;
 
 static void testFileSpeed(const std::string& fileName){
   std::cout << "testSpeed(" << fileName << ")" << std::endl;
