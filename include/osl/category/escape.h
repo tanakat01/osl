@@ -7,8 +7,6 @@
 #include "osl/category/categoryTraits.h"
 #include "osl/category/probTable.h"
 #include "osl/moveStack.h"
-#include "osl/pieceVector.h"
-#include "osl/storePieceVector.h"
 #include "osl/storeMoveAction.h"
 #include "osl/generateEscapeMoves.h"
 
@@ -49,8 +47,8 @@ namespace osl
 
     /**
      * 直前の駒による(openでない)attackをかけられた駒が動く
-     * 逃げているかどうかはチェックしていない
      * FIXME: 
+     * - isInCategory では逃げているかどうかはチェックしていない
      * - 本当は直前の攻撃が深刻かどうかを取り返し値を見て評価すべき
      * - とりあえず Escape の表を借りている
      */
@@ -71,31 +69,41 @@ namespace osl
 	return env.state->hasEffectFromTo
 	  (getPtypeO(lastMove),getTo(lastMove),getFrom(move));
       }
+      struct PositionAction
+      {
+	const CategoryEnv::effect_state_t *state;
+	Position attackFrom;
+	StoreMoveAction *store;
+	PositionAction(const CategoryEnv::effect_state_t *s, Position from,
+		       StoreMoveAction *out)
+	  : state(s), attackFrom(from), store(out)
+	{
+	}
+	template<Player P>
+	void doAction(Piece, Position pos)
+	{
+	  const Piece p = state->getPieceAt(pos);
+	  if (isPiece(p) && (getOwner(p) == state->getTurn()))
+	  {
+	    GenerateEscapeMoves<CategoryEnv::effect_state_t,StoreMoveAction>::
+	      generateMoves(*state, state->getTurn(), p,
+			    attackFrom, *store);
+	  }
+	}
+      };
       static void generate(const CategoryEnv& env, MoveVector& out)
       {
-	// need testing
-	if (!env.history->hasLastMove()) 
+	if (! env.history->hasLastMove()) 
 	  return;
 	const Move lastMove=env.history->lastMove();
 	const Piece attacker = env.state->getPieceAt(getTo(lastMove));
 	const Player me = env.state->getTurn();
 	assert(isPiece(attacker));
 	assert(getOwner(attacker) == alt(me));
-	PieceVector pieces;
-	{
-	  StorePieceVector store(&pieces);
-	  env.state->forEachEffectOfPiece(attacker,store);
-	}
+
 	StoreMoveAction store(out);
-	for (size_t i=0; i<pieces.size(); ++i)
-	{
-	  if (getOwner(pieces[i]) == me)
-	  {
-	    GenerateEscapeMoves<CategoryEnv::effect_state_t,StoreMoveAction>::
-	      generateMoves(*env.state, me, pieces[i],
-			    getTo(lastMove), store);
-	  }
-	}
+	PositionAction a(env.state, getTo(lastMove), &store);
+	env.state->forEachEffectOfPiece(attacker,a);
       }
       
     };
