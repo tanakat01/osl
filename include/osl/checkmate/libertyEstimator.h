@@ -14,35 +14,35 @@ namespace osl
       /** @return move 後の玉のまわりの利きのないマス(の予想) */
       template <class State>
       static void attackH(Player attacker, const State& state, Move move, 
-			  unsigned int& proofNumber, 
-			  unsigned int& disproofNumber)
+			  unsigned int& proof_number, 
+			  unsigned int& disproof_number)
       {
 	const Player defender = alt(attacker);
-	const Position kingPosition = state.getKingPosition(defender);
-	proofNumber = std::max(safePositionsAfterAttack(state, attacker, move, kingPosition),
+	const Position king_position = state.getKingPosition(defender);
+	proof_number = std::max(safePositionsAfterAttack(state, attacker, move, king_position),
 			       1);
-	disproofNumber = 1;
+	disproof_number = 1;
       }
       /** @return move 後の玉のまわりの利きのあるマス(の予想) */
       template <class State>
       static void defenseH(Player attacker, const State&, Move move, 
-			   unsigned int& proofNumber, 
-			   unsigned int& disproofNumber)
+			   unsigned int& proof_number, 
+			   unsigned int& disproof_number)
       {
-	proofNumber = 1;
-	disproofNumber = 1;
+	proof_number = 1;
+	disproof_number = 1;
       }
 
       template <class State>
       static int safePositionsAfterAttack(const State& state, Player,
-					  Move attack, Position kingPosition);
+					  Move attack, Position king_position);
       template <class State>
       static int safePositionsAfterMove(const State& state, Player,
-					Move attack, Position kingPosition,
+					Move attack, Position king_position,
 					Piece attack_piece);
       template <class State>
       static int safePositionsAfterDrop(const State& state, Player,
-					Move attack, Position kingPosition);
+					Move attack, Position king_position);
     private:
       /**
        * attack_piece が動いた場合
@@ -79,14 +79,14 @@ namespace osl
     struct LibertyEstimator
     {
 
-      /** 攻撃側の move に対する proofNumber と disproofNumber を予想する */
+      /** 攻撃側の move に対する proof_number と disproof_number を予想する */
       template <class State>
       static void attackH(Player attacker, const State&, Move move, 
-			  unsigned int& proofNumber, unsigned int& disproofNumber);
-      /** 防御側の move に対する proofNumber と disproofNumber を予想する */
+			  unsigned int& proof_number, unsigned int& disproof_number);
+      /** 防御側の move に対する proof_number と disproof_number を予想する */
       template <class State>
       static void defenseH(Player attacker, const State&, Move move, 
-			   unsigned int& proofNumber, unsigned int& disproofNumber);
+			   unsigned int& proof_number, unsigned int& disproof_number);
     };
 
   } // namespace checkmate
@@ -95,39 +95,39 @@ namespace osl
 template<typename State> inline
 int osl::checkmate::PureLibertyEstimator::
 safePositionsAfterAttack(const State& state, Player attacker,
-			 Move attack, Position kingPosition)
+			 Move attack, Position king_position)
 {
   assert(attacker == attack.player());
   const Position from = attack.from();
   if (from.isPieceStand())
-    return safePositionsAfterDrop(state, attacker, attack, kingPosition);
+    return safePositionsAfterDrop(state, attacker, attack, king_position);
   const Piece attack_piece = state.getPieceOnBoard(from);
-  return safePositionsAfterMove(state, attacker, attack, kingPosition,
+  return safePositionsAfterMove(state, attacker, attack, king_position,
 				attack_piece);
 }
 
 template<typename State> inline
 int osl::checkmate::PureLibertyEstimator::
 safePositionsAfterMove(const State& state, Player attacker,
-		       Move attack, Position kingPosition, Piece attack_piece)
+		       Move attack, Position king_position, Piece attack_piece)
 {
   // 効率化は後回し
   int result = 0;
-  Position target = kingPosition + DirectionPlayerTraits<UL,BLACK>::offset();
+  Position target = king_position + DirectionPlayerTraits<UL,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack, attack_piece);
-  target = kingPosition + DirectionPlayerTraits<U,BLACK>::offset();
+  target = king_position + DirectionPlayerTraits<U,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack, attack_piece);
-  target = kingPosition + DirectionPlayerTraits<UR,BLACK>::offset();
+  target = king_position + DirectionPlayerTraits<UR,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack, attack_piece);
-  target = kingPosition + DirectionPlayerTraits<L,BLACK>::offset();
+  target = king_position + DirectionPlayerTraits<L,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack, attack_piece);
-  target = kingPosition + DirectionPlayerTraits<R,BLACK>::offset();
+  target = king_position + DirectionPlayerTraits<R,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack, attack_piece);
-  target = kingPosition + DirectionPlayerTraits<DL,BLACK>::offset();
+  target = king_position + DirectionPlayerTraits<DL,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack, attack_piece);
-  target = kingPosition + DirectionPlayerTraits<D,BLACK>::offset();
+  target = king_position + DirectionPlayerTraits<D,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack, attack_piece);
-  target = kingPosition + DirectionPlayerTraits<DR,BLACK>::offset();
+  target = king_position + DirectionPlayerTraits<DR,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack, attack_piece);
   return result;
 }
@@ -135,25 +135,25 @@ safePositionsAfterMove(const State& state, Player attacker,
 template<typename State> inline
 int osl::checkmate::PureLibertyEstimator::
 safePositionsAfterDrop(const State& state, Player attacker,
-		       Move attack, Position kingPosition)
+		       Move attack, Position king_position)
 {
   // 効率化は後回し
   int result = 0;
-  Position target = kingPosition + DirectionPlayerTraits<UL,BLACK>::offset();
+  Position target = king_position + DirectionPlayerTraits<UL,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack);
-  target = kingPosition + DirectionPlayerTraits<U,BLACK>::offset();
+  target = king_position + DirectionPlayerTraits<U,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack);
-  target = kingPosition + DirectionPlayerTraits<UR,BLACK>::offset();
+  target = king_position + DirectionPlayerTraits<UR,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack);
-  target = kingPosition + DirectionPlayerTraits<L,BLACK>::offset();
+  target = king_position + DirectionPlayerTraits<L,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack);
-  target = kingPosition + DirectionPlayerTraits<R,BLACK>::offset();
+  target = king_position + DirectionPlayerTraits<R,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack);
-  target = kingPosition + DirectionPlayerTraits<DL,BLACK>::offset();
+  target = king_position + DirectionPlayerTraits<DL,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack);
-  target = kingPosition + DirectionPlayerTraits<D,BLACK>::offset();
+  target = king_position + DirectionPlayerTraits<D,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack);
-  target = kingPosition + DirectionPlayerTraits<DR,BLACK>::offset();
+  target = king_position + DirectionPlayerTraits<DR,BLACK>::offset();
   countIfSafePosition(result, attacker, state, target, attack);
   return result;
 }
@@ -161,27 +161,25 @@ safePositionsAfterDrop(const State& state, Player attacker,
 template<typename State>
 void osl::checkmate::LibertyEstimator::
 attackH(Player attacker, const State& state, Move move, 
-		unsigned int& proofNumber, unsigned int& disproofNumber)
+	unsigned int& proof_number, unsigned int& disproof_number)
 {
   const Player defender = alt(attacker);
-  const Position kingPosition = state.getKingPosition(defender);
-  proofNumber = std::max(PureLibertyEstimator::
-			 safePositionsAfterAttack(state, attacker, move, kingPosition),
+  const Position king_position = state.getKingPosition(defender);
+  proof_number = std::max(PureLibertyEstimator::safePositionsAfterAttack
+			  (state, attacker, move, king_position),
 			 1);
   // 功罪はあるが，速くなる問題の方が多そう
-  if (state.hasEffectNotBy(defender, state.getPieceOnBoard(kingPosition),
-			   move.to()))
-    ++proofNumber;
+  if (state.hasMultipleEffectBy(defender, move.to()))
+    ++proof_number;
 
   const Position from=move.from();
   const Position to=move.to();
-  if ((from.isPieceStand() 
-       && (state.countEffect2(attacker,to) >= state.countKingEffect(defender,to)))
-      || (! from.isPieceStand() 
-	  && state.countEffect2(attacker,to) > state.countKingEffect(defender,to)))
+  const int attack_support = state.countEffect(attacker,to);
+  const int defense_support = state.countEffect(defender,to);
+  if ((attack_support + (from.isPieceStand() ? 1 : 0)) > defense_support)
   {
-    /** 取られない or 効きがある場合は先にやってみる */
-    disproofNumber=2;
+    /** 効きが上回っていれば先にやってみる */
+    disproof_number=2;
   }
   else if (move.capturePtype()!=PTYPE_EMPTY)
   {
@@ -190,49 +188,49 @@ attackH(Player attacker, const State& state, Move move,
     if ((capturePtype == SILVER)
 	|| (capturePtype == GOLD))
     {
-      disproofNumber=2;
+      disproof_number=2;
     }
     else
     {
-      proofNumber+=1;
-      disproofNumber=1;
+      proof_number+=1;
+      disproof_number=1;
     }
   }
   else
   {
-    proofNumber+=1;
-    disproofNumber=1;
+    proof_number+=1;
+    disproof_number=1;
   }
 }
 
 template<typename State>
 void osl::checkmate::LibertyEstimator::
-defenseH(Player P, const State& state, Move move, 
-		 unsigned int& proofNumber, unsigned int& disproofNumber)
+defenseH(Player attacker, const State& state, Move move, 
+		 unsigned int& proof_number, unsigned int& disproof_number)
 {
   /** captureは価値が高い */
   if (move.capturePtype()!=PTYPE_EMPTY)
   {
-    proofNumber=2;
-    disproofNumber=1;
+    proof_number=2;
+    disproof_number=1;
+    return;
   }
-  else if (move.ptype()==KING)
+  if (move.ptype()==KING)
   {
-    proofNumber=1;
-    disproofNumber=1;
+    proof_number=1;
+    disproof_number=1;
+    return;
   }
-  else if (! move.isDrop()
-	   && state.hasEffectNotBy(alt(P),state.getPieceOnBoard(move.from()),
-				    move.to()))
+  const Position to = move.to();
+  if ((state.countEffect(attacker,to) + (move.isDrop() ? 1 : 0))
+      <= state.countEffect(alt(attacker),to))
   {
-    proofNumber=2;
-    disproofNumber=1;
+    proof_number=2;
+    disproof_number=1;
+    return;
   }
-  else
-  {
-    proofNumber=1;
-    disproofNumber = 2;
-  }
+  proof_number=1;
+  disproof_number = 2;
 }
 
 #endif /* _LIBERTYESTIMATOR_H */

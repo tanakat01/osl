@@ -92,11 +92,13 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
 #ifdef DELAY_SACRIFICE
     const Position to = moves[i].to();
     const Ptype capturePtype = moves[i].capturePtype();
-    if ((capturePtype == PTYPE_EMPTY) && state.hasEffectBy(alt(P),to))
-    {
-      if ((from.isPieceStand() && (! state.hasEffectBy(P,to)))
-	  || (!from.isPieceStand()
-	      && (! state.hasEffectNotBy(P,state.getPieceOnBoard(from),to))))
+    if (capturePtype == PTYPE_EMPTY)
+    { 
+      const int defense = state.countEffect(alt(P),to);
+      int offense = state.hasEffectBy(P,to);
+      if (from.isPieceStand())
+	--offense;
+      if (defense > offense)
       {
 	new_move.flags.set(MoveFlags::SacrificeAttack);
       }
@@ -199,7 +201,7 @@ CheckMoveGenerator<P>::generateEscape(const State& state, CheckMoveList& out,
 #ifdef DELAY_INTERPOSE
       if ((ptype != KING)
 	  && (m.capturePtype() == PTYPE_EMPTY)
-	  && (! state.hasEffectNotBy(alt(P), state.getPieceOnBoard(from), to)))
+	  && (! state.hasMultipleEffectBy(alt(P), to)))
       {
 	// 駒を動かす中合
 	cm.flags = MoveFlags::BlockingBySacrifice;
