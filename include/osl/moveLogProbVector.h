@@ -12,6 +12,9 @@ namespace osl
     void add(Move move,int prob) {
       base_t::add(MoveLogProb(move,prob));
     }
+    void add(const MoveLogProb& move) {
+      base_t::add(move);
+    }
   };
   std::ostream& operator<<(std::ostream& os,MoveLogProbVector const& mv);
 
