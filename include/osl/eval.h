@@ -71,8 +71,15 @@ namespace osl
     int computeValWithTakeBack(Position lastTo) {
       return ev.template computeValWithTakeBack<EvalState,P>(*this,lastTo);
     }
-    int computeValWithMove(Player p, Move move) {
-      if (p==BLACK)
+    int computeValWithTakeBack(Player P, Position lastTo) {
+      if (P == BLACK)
+	return computeValWithTakeBack<BLACK>(lastTo);
+      else
+	return computeValWithTakeBack<WHITE>(lastTo);
+    }
+    int computeValWithMove(Move move) 
+    {
+      if (getPlayer(move)==BLACK)
 	return computeValWithMove<BLACK>(move);
       else
 	return computeValWithMove<WHITE>(move);
