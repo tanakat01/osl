@@ -1,7 +1,6 @@
 #ifndef _MOVE_GENERATOR_ADD_EFFECT_H
 #define _MOVE_GENERATOR_ADD_EFFECT_H
 #include "osl/move_generator/drop.h"
-#include "osl/move_generator/open.h"
 #include "osl/move_generator/addEffectTable.h"
 #include <boost/static_assert.hpp>
 

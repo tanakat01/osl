@@ -12,15 +12,38 @@ class QuiescenceGeneratorTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(QuiescenceGeneratorTest);
   // ここに(テストのための)メソッドを列挙する．
+  CPPUNIT_TEST(testOpenCheck);
   CPPUNIT_TEST(testEscape);
   CPPUNIT_TEST(testEscapeKing);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testEscape();
   void testEscapeKing();
+  void testOpenCheck();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(QuiescenceGeneratorTest);
+
+void QuiescenceGeneratorTest::testOpenCheck()
+{
+  {
+    NumEffectState state(CsaString(
+		    "P1-KY-KE-GI-KI * -KI-GI-KE-KY\n"
+		    "P2 *  *  *  * -FU *  * -KA * \n"
+		    "P3-FU-FU-FU-FU-OU-FU-FU-FU-FU\n"
+		    "P4 *  *  *  *  *  *  *  *  * \n"
+		    "P5 *  *  * +KY *  * -HI *  * \n"
+		    "P6 *  *  * +GI+KI+KE *  *  * \n"
+		    "P7+FU+FU+FU+FU+HI+FU+FU+FU+FU\n"
+		    "P8 * +KA *  * +FU *  *  *  * \n"
+		    "P9+KY+KE+GI+KI+OU *  *  *  * \n"
+		    "+\n").getInitialState());
+    MoveVector moves;
+    QuiescenceGenerator<BLACK>::check(state, moves);
+    // 一見ただでも玉が逃げている間に飛車がとれる
+    CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size()); // +5645KI
+  }
+}
 
 void QuiescenceGeneratorTest::testEscape()
 {
