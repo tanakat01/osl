@@ -1,0 +1,28 @@
+#include <iostream>
+#include "directionTest.h"
+
+template<int i>
+static void showDirect(){
+  Direction d=static_cast<Direction>(i);
+  std::cout << i << "," << d << "," << DirectionTraits<static_cast<Direction>(i)>::mask << std::endl;
+}
+void directionTest::testShow(){
+  showDirect<0>();
+  showDirect<1>();
+  showDirect<2>();
+  showDirect<3>();
+  showDirect<4>();
+  showDirect<5>();
+  showDirect<6>();
+  showDirect<7>();
+  showDirect<8>();
+  showDirect<9>();
+  showDirect<10>();
+  showDirect<11>();
+  showDirect<12>();
+  showDirect<13>();
+  showDirect<14>();
+  showDirect<15>();
+  showDirect<16>();
+  showDirect<17>();
+}

@@ -1,0 +1,64 @@
+#include <iomanip>
+#include "ptypeTest.h"
+
+void ptypeTest::testIsPromoted(){
+  CPPUNIT_ASSERT( isPromoted(PPAWN) == true);
+  CPPUNIT_ASSERT( isPromoted(PRUKE) == true);
+  CPPUNIT_ASSERT( isPromoted(KING) == false);
+  CPPUNIT_ASSERT( isPromoted(RUKE) == false);
+}
+static void checkCanPromote(Ptype ptype){
+  if(isPromoted(ptype) || ptype==GOLD || ptype==KING){
+    CPPUNIT_ASSERT( canPromote(ptype) == false);
+  }
+  else {
+    CPPUNIT_ASSERT( canPromote(ptype) == true);
+  }
+}
+void ptypeTest::testCanPromote(){
+  for_each_piece_ptype(checkCanPromote);
+}
+void ptypeTest::testPromote(){
+  CPPUNIT_ASSERT( promote(PAWN) == PPAWN);
+  CPPUNIT_ASSERT( promote(RUKE) == PRUKE);
+}
+void ptypeTest::testUnpromote(){
+  CPPUNIT_ASSERT( unpromote(PPAWN) == PAWN);
+  CPPUNIT_ASSERT( unpromote(PRUKE) == RUKE);
+  CPPUNIT_ASSERT( unpromote(KING) == KING);
+  CPPUNIT_ASSERT( unpromote(RUKE) == RUKE);
+}
+// promote可能なら
+static void checkPromoteUnpromote(Ptype ptype){
+  if(canPromote(ptype)){
+    CPPUNIT_ASSERT( unpromote(promote(ptype)) == ptype);
+  }
+}
+void ptypeTest::testPromoteUnpromote(){
+  for_each_piece_ptype(checkPromoteUnpromote);
+}
+static void checkTable(Ptype ptype){
+  std::cout << ptype << ",Index=" << ptypeTable.getIndex(ptype) 
+	    << ",maskLow=" << ptypeTable.getMaskLow(ptype) 
+	    << ",moveMask=" << std::setbase(16) 
+	    << ptypeTable.getMoveMask(ptype) 
+	    << std::setbase(10) << std::endl;
+}
+
+void ptypeTest::testTable(){
+  for_each_piece_ptype(checkTable);
+  for(int i=0;i<2;i++){
+    Player p=static_cast<Player>(-i);
+    for(int j=0;j<SHORT_DIRECTION_SIZE;j++){
+      Direction dir=static_cast<Direction>(j);
+      for(int k=PPAWN;k<=PTYPE_MAX;k++){
+	Ptype ptype=static_cast<Ptype>(k);
+	std::cout << p << "," << dir << "," << ptype << "," << std::setbase(16) 
+		  << ptypeTable.getShortMoveMask(p,static_cast<PtypeO>(k),dir)
+		  << ","
+		  << ptypeTable.getShortMoveMask(p,static_cast<PtypeO>(k-16),dir)
+		  << std::setbase(10) << std::endl;
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+#include <iomanip>
+#include "pieceTest.h"
+
+void pieceTest::testShow(){
+  for(int num=0;num<PIECE_SIZE;num++)
+    std::cout << num << ":" << numTable.getPtype(num) 
+      //	      << "," << std::setbase(16) << numTable.getMaskLow(num) 
+	      << std::setbase(10) << std::endl;
+  //  std::cout << newPiece(BLACK,PPAWN,0,newPosition(3,5)) << std::endl;
+  //  std::cout << newPiece(WHITE,KING,30,newPosition(9,9)) << std::endl;
+}
+void pieceTest::testBsf(){
+  std::cout << "pieceTest::testBsf()" << std::endl;
+  for(unsigned int i=1;i<i+11111;i+=11111){
+    CPPUNIT_ASSERT( bsf(i)==slowbsf(i) || (std::cout << std::setbase(16)  << "," << i << "," << bsf(i) << "," << slowbsf(i) << std::setbase(10) << std::endl,0));
+  }
+}
+void pieceTest::testAddPosition(){
+  Piece p1=newPiece(BLACK,PPAWN,0,newPosition(3,5));
+  CPPUNIT_ASSERT( getPosition(p1)==newPosition(3,5));
+  p1+=newOffset(-1,2);
+  CPPUNIT_ASSERT( p1==newPiece(BLACK,PPAWN,0,newPosition(2,7)));
+  p1=setPosition(p1,newPosition(4,4));
+  CPPUNIT_ASSERT( p1==newPiece(BLACK,PPAWN,0,newPosition(4,4)));
+}
+void pieceTest::testIsEmpty(){
+  CPPUNIT_ASSERT( !isEmpty(newPiece(BLACK,PPAWN,0,newPosition(2,7))));
+  CPPUNIT_ASSERT( !isEmpty(newPiece(WHITE,KING,30,newPosition(4,4))));
+  CPPUNIT_ASSERT( isEmpty(PIECE_EMPTY));
+  CPPUNIT_ASSERT( !isEmpty(PIECE_EDGE));
+}
+void pieceTest::testIsEdge(){
+  CPPUNIT_ASSERT( !isEdge(newPiece(BLACK,PPAWN,0,newPosition(2,7))));
+  CPPUNIT_ASSERT( !isEdge(newPiece(WHITE,KING,30,newPosition(4,4))));
+  CPPUNIT_ASSERT( !isEdge(PIECE_EMPTY));
+  CPPUNIT_ASSERT( isEdge(PIECE_EDGE));
+}
+void pieceTest::testPromote(){
+  Piece p1=newPiece(BLACK,PAWN,0,newPosition(2,7));
+  Piece p2=promote(p1);
+  CPPUNIT_ASSERT( p2==newPiece(BLACK,PPAWN,0,newPosition(2,7)));
+  Piece p3=unpromote(p2);
+  CPPUNIT_ASSERT( p1==p3 );
+  Piece p4=checkPromote(p1,0); 
+  CPPUNIT_ASSERT( p1==p4 );
+  Piece p5=checkPromote(p1,1); 
+  CPPUNIT_ASSERT( p2==p5 );
+  Piece p6=checkUnpromote(p2,0);
+  CPPUNIT_ASSERT( p2==p6 );
+  Piece p7=checkUnpromote(p2,1);
+  CPPUNIT_ASSERT( p1==p7 );
+}
+void pieceTest::testPieceMask(){
+  PieceMask pm;
+  std::cout << pm << std::endl;
+  for(int i=0;i<40;i++)
+    pm.setNum(i);
+  for(int i=5;i<30;i++)
+    pm.clearNum(i);
+  std::cout << "numMask[0]=" 
+    //	    << numTable.getMaskLow(0) 
+	    << std::endl;
+  std::cout << pm << std::endl;
+}
