@@ -12,6 +12,7 @@
 #include "osl/move_classifier/safeMove.h"
 #include "osl/move_generator/addEffect.h"
 #include "osl/move_generator/drop.h"
+#include "osl/move_generator/kingWalk.h"
 #include "osl/move_classifier/check.h"
 #include "osl/move_action/store.h"
 #include "osl/container/moveVector.h"
@@ -630,7 +631,50 @@ namespace osl {
 	}
       }  
     };
-    
+
+    /**
+     * 取り返しと玉を動かすことによる defense
+     */
+    struct
+    GetTakeBackKingWalkMoves
+    {
+      bool verbose;
+      GetTakeBackKingWalkMoves(bool verbose = false)
+	: verbose(verbose) {}
+
+      typedef move_action::Store action_t;
+
+      template <Player P>
+      void generate(const ntesuki_ng_state_t& state,
+		    MoveVector& moves,
+		    Position lastTo)
+      {
+	assert (state.getTurn() == P);
+
+	MoveVector moveCandidates;
+	move_action::Store store(moveCandidates);
+
+	move_generator::KingWalk<P>::generate(static_cast<const SimpleState &>(state),
+					      store);
+	if (!lastTo.isPieceStand())
+	{
+	  move_generator::Capture<P>::generate(static_cast<const NumEffectState &>(state), 
+					       lastTo, store);
+	}
+
+	using namespace osl::move_classifier;
+
+	for (unsigned int i = 0; i < moveCandidates.size(); ++i)
+	{
+	  const Move m = moveCandidates[i];
+
+	  if (PlayerMoveAdaptor<SafeMove>::isMember(state, m))
+	  {
+	    moves.push_back(m);
+	  }
+	}
+      }  
+    };
   } //ntesuki
 } //osl
 #endif /* _NTEUSKI_MOVE_GENERATOR_H */
