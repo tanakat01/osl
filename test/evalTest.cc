@@ -14,6 +14,7 @@ class evalTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE( evalTest );
   CPPUNIT_TEST( testSoma );
   CPPUNIT_TEST( testBug );
+  CPPUNIT_TEST( testHashBug );
   CPPUNIT_TEST( testShow );
   CPPUNIT_TEST( testConsistent );
   CPPUNIT_TEST( testSimpleEval );
@@ -25,6 +26,7 @@ private:
 public:
   void setUp();
   void testBug();
+  void testHashBug();
   void testShow();
   void testConsistent();
   void testSimpleEval();
@@ -157,6 +159,27 @@ void evalTest::testBug(){
   EvalHashEffectState eState(bugState);
   int ret=eState.computeValWithMove<BLACK>( newMove(newPosition(5,6),newPosition(5,5),PAWN,PTYPE_EMPTY,false,BLACK) );
   CPPUNIT_ASSERT(-400==ret ||(std::cout << "ret\t" << ret << std::endl,0));
+}
+
+void evalTest::testHashBug(){
+  SimpleState bugState=CsaString(
+"P1-KY-KE * -KI *  *  * -KE-KY\n"
+"P2 * -OU-GI * -KI * -HI *  * \n"
+"P3 * -FU *  * -FU-GI-KA * -FU\n"
+"P4 *  * -FU-FU * -FU-FU-FU * \n"
+"P5-FU *  *  *  *  *  *  *  * \n"
+"P6 *  * +FU * +FU+GI+FU * +FU\n"
+"P7 * +FU * +FU * +FU *  *  * \n"
+"P8 * +KA+OU * +KI+GI * +HI * \n"
+"P9+KY+KE * +KI *  *  * +KE+KY\n"
+"P-00FU00FU\n"
+"+\n").getInitialState();
+  EvalHashEffectState eState(bugState);
+  {
+    HashKey h=eState.getHash();
+    DoUndoMoveLock(eState,newMove(newPosition(5,6),newPosition(5,5),PAWN,PTYPE_EMPTY,false,BLACK));
+    CPPUNIT_ASSERT(h!=eState.getHash());
+  }
 }
 
 
