@@ -4,13 +4,15 @@
 #include "osl/ptype.h"
 #include "osl/numBitmapEffect.h"
 #include "osl/carray.h"
+#include "osl/doUndoMoveLock.h"
 
 #include <boost/static_assert.hpp>
 #include <iostream>
 
 // Note: no-inline (and no-template-member) functions are moved into numSimpleEffect.tcc
 
-namespace osl {
+namespace osl 
+{
   template<class State>
   class NumSimpleEffectTable;
   template<class State>

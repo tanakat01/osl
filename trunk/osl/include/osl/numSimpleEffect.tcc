@@ -214,6 +214,7 @@ namespace osl
     if (promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit)
       clearPawn(getTurn(),from);
   }
+
   template<class State>
   void NumSimpleEffect<State>::
   undoCaptureMove(Position from, Position to, Ptype capturePtype, int promoteMask){
@@ -339,8 +340,114 @@ namespace osl
     }
     return os;
   }
-} // namespace osl
 
+  template <class BaseState>
+  class DoUndoMoveLockSimple<NumSimpleEffect<BaseState> >
+    : public DoUndoMoveLockCleanUp
+  {
+    typedef NumSimpleEffect<BaseState> state_t;
+    state_t& state;
+    Position from, to;
+    Piece oldPiece;
+    PtypeO oldPtypeO, newPtypeO;
+    int num;
+    bool pawnPromotion;
+  public:
+    DoUndoMoveLockSimple(state_t& s, 
+			 Position f, Position t, int promoteMask)
+      : state(s), from(f), to(t)
+    {
+      ApplyDoUndoSimpleMove<NumSimpleEffect<BaseState> >::
+	prologue(s, from, to, promoteMask, oldPiece, num, oldPtypeO, newPtypeO);
+      pawnPromotion = (promoteMask!=0) && (num < PtypeTraits<PAWN>::indexLimit);
+      if (pawnPromotion)
+	s.clearPawn(s.getTurn(),from);
+    }
+    ~DoUndoMoveLockSimple()
+    {
+      if (pawnPromotion)
+	state.setPawn(state.getTurn(),from);
+      ApplyDoUndoSimpleMove<NumSimpleEffect<BaseState> >::
+	epilogue(state, from, to, oldPiece, num, oldPtypeO, newPtypeO);
+    }
+
+  };
+
+  template <class BaseState>
+  class DoUndoMoveLockDrop<NumSimpleEffect<BaseState> >
+    : public DoUndoMoveLockCleanUp
+  {
+    typedef NumSimpleEffect<BaseState> state_t;
+    state_t& state;
+    Position to;
+    Piece oldPiece;
+    PtypeO ptypeO;
+    int num, numIndex, numLow;
+    bool pawnDrop;
+  public:
+    DoUndoMoveLockDrop(state_t& s, 
+		       Position t, Ptype ptype)
+      : state(s), to(t)
+    {
+      ApplyDoUndoDropMove<NumSimpleEffect<BaseState> >::
+	prologue(s, to, ptype, oldPiece, num, ptypeO, numIndex, numLow);
+      pawnDrop = (ptype==PAWN);
+      if (pawnDrop)
+	s.setPawn(s.getTurn(),to);
+    }
+    ~DoUndoMoveLockDrop()
+    {
+      if (pawnDrop)
+	state.clearPawn(state.getTurn(),to);
+      ApplyDoUndoDropMove<NumSimpleEffect<BaseState> >::
+	epilogue(state, to, oldPiece, num, ptypeO, numIndex, numLow);
+    }
+  };
+
+  template <class BaseState>
+  class DoUndoMoveLockCapture<NumSimpleEffect<BaseState> >
+    : public DoUndoMoveLockCleanUp
+  {
+    typedef NumSimpleEffect<BaseState> state_t;
+    state_t& state;
+    Position from, to;
+    Piece target;
+    Piece oldPiece;
+    PtypeO oldPtypeO, capturePtypeO, newPtypeO;
+    int num0, num1;
+    int num1Index, num1Mask;
+    Ptype capturePtype;
+    bool pawnPromotion, pawnCapture;
+  public:
+    DoUndoMoveLockCapture(state_t& s,
+			  Position f, Position t, Piece target,
+			  int promoteMask)
+      : state(s), from(f), to(t)
+    {
+      ApplyDoUndoCaptureMove<NumSimpleEffect<BaseState> >::
+	prologue(s, from, to, target, promoteMask, oldPiece, oldPtypeO, 
+		 capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask);
+      capturePtype=getPtype(target);
+      pawnCapture = (capturePtype==PAWN);
+      if (pawnCapture)
+	s.clearPawn(alt(s.getTurn()),to);
+      pawnPromotion = (promoteMask!=0) && (num0<PtypeTraits<PAWN>::indexLimit);
+      if (pawnPromotion)
+	s.clearPawn(s.getTurn(),from);
+    }
+    ~DoUndoMoveLockCapture()
+    {
+      if (pawnPromotion)
+	state.setPawn(state.getTurn(),from);
+      if (pawnCapture)
+	state.setPawn(alt(state.getTurn()),to);
+      ApplyDoUndoCaptureMove<NumSimpleEffect<BaseState> >::
+	epilogue(state, from, to, target, oldPiece, 
+		 oldPtypeO, capturePtypeO, newPtypeO, 
+		 num0, num1, num1Index,num1Mask);
+    }
+  };
+} // namespace osl
 
 #endif /* _NUM_SIMPLE_EFFECT_TCC */
 // ;;; Local Variables:
