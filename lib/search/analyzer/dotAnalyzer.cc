@@ -1,6 +1,6 @@
 /* dotAnalyzer.cc
  */
-#include "osl/search/dotAnalyzer.h"
+#include "osl/search/analyzer/dotAnalyzer.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/hashKey.h"
@@ -9,21 +9,21 @@
 #include <sstream>
 #include <cassert>
 
-osl::search::DotAnalyzer::
+osl::search::analyzer::DotAnalyzer::
 DotAnalyzer(const SimpleHashTable& t, std::ostream& o)
     : table(t), os(o)
 {
   os << "digraph OSL_DotAnalyzer {\n";
 }
 
-osl::search::DotAnalyzer::
+osl::search::analyzer::DotAnalyzer::
 ~DotAnalyzer()
 {
   os << "}\n" << std::flush;
 }
 
 
-void osl::search::DotAnalyzer::
+void osl::search::analyzer::DotAnalyzer::
 visit(const HashKey& key, int limit,
       const SimpleHashRecord *from, const MoveLogProb& move) const
 {
@@ -56,21 +56,21 @@ visit(const HashKey& key, int limit,
   }
 }
 
-void osl::search::DotAnalyzer::
+void osl::search::analyzer::DotAnalyzer::
 analyze(const HashKey& key, int limit) const
 {
   MoveLogProb dummy;
   visit(key, limit, 0, dummy);
 }
 
-void osl::search::DotAnalyzer::
+void osl::search::analyzer::DotAnalyzer::
 analyze(const HashKey& root, int limit, const Move *first, const Move *last) const
 {
   analyze(root, limit);
 }
 
 
-void osl::search::DotAnalyzer::
+void osl::search::analyzer::DotAnalyzer::
 showNode(bool blackTurn, const SimpleHashRecord *record,
 	 int limit) const
 {
@@ -102,7 +102,7 @@ showNode(bool blackTurn, const SimpleHashRecord *record,
 	 % ((bound == 2) ? "red" : "black"));
 }
 
-void osl::search::DotAnalyzer::
+void osl::search::analyzer::DotAnalyzer::
 showArc(const SimpleHashRecord *from, const SimpleHashRecord *to,
 	const MoveLogProb& move) const
 {

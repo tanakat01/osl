@@ -12,8 +12,8 @@
 #include "osl/move_action/concept.h"
 #include <boost/static_assert.hpp>
 
-// AddEffectWithEffect<NumEffectState, StoreMoveAction> $B0J30$NAH$_9g$o$;$G;H$&$H$-$O(B
-// generateAddEffectWithEffectMoves.tcc $B$b(Binclude $B$9$k$3$H(B ($BC"$7%3%s%Q%$%k;~4V$,$+$+$k$N$G?d>)$7$J$$(B)
+// AddEffectWithEffect<NumEffectState, StoreMoveAction> °Ê³°¤ÎÁÈ¤ß¹ç¤ï¤»¤Ç»È¤¦¤È¤­¤Ï
+// generateAddEffectWithEffectMoves.tcc ¤âinclude ¤¹¤ë¤³¤È (Ã¢¤·¥³¥ó¥Ñ¥¤¥ë»þ´Ö¤¬¤«¤«¤ë¤Î¤Ç¿ä¾©¤·¤Ê¤¤)
 
 namespace osl
 {
@@ -21,7 +21,7 @@ namespace osl
   {
     using namespace effect_action;
     /**
-     * $BMx$-$r$D$1$k<j$r@8@.(B
+     * Íø¤­¤ò¤Ä¤±¤ë¼ê¤òÀ¸À®
      */
     template<class State,class Action>
     class AddEffectWithEffect
@@ -30,8 +30,8 @@ namespace osl
       BOOST_STATIC_ASSERT(sizeof(typename State::effect_state_t));
     public:
       /**
-       * @param $B:G=i$N(BInt2Type : Direction$B$K(BType$B$,Mx$-$r;}$D$+(B
-       * @param $B<!$N(BInt2Type ; pawn$B$+$I$&$+(B
+       * @param ºÇ½é¤ÎInt2Type : Direction¤ËType¤¬Íø¤­¤ò»ý¤Ä¤«
+       * @param ¼¡¤ÎInt2Type ; pawn¤«¤É¤¦¤«
        */
       template<Player P>
       static void generateDropSub(const State& state,Position pos,Ptype ptype,Action& action,Int2Type<false>,Int2Type<true>){
@@ -117,19 +117,19 @@ namespace osl
       template<Player P,Direction Dir>
       static void generateEffectDir(const State& state,Position pos,Action& action);
       /** unpomoted knights only 
-       *  (1,1)$B$K8e<j$N7KGO$NMx$-$,$"$k$+$r%A%'%C%/$9$k:]$K!$(BOFFBOARD$B$N(Bposition
-       $B$N>#L\$r%A%'%C%/$7$^$9!%$3$N>#L\$O(BPIECE_EDGE$B$,=q$+$l$F$$$k$3$H$,A[Dj$5(B
-       $B$l$F$$$^$9!%(B
+       *  (1,1)¤Ë¸å¼ê¤Î·ËÇÏ¤ÎÍø¤­¤¬¤¢¤ë¤«¤ò¥Á¥§¥Ã¥¯¤¹¤ëºÝ¤Ë¡¤OFFBOARD¤Îposition
+       ¤Î¾£ÌÜ¤ò¥Á¥§¥Ã¥¯¤·¤Þ¤¹¡¥¤³¤Î¾£ÌÜ¤ÏPIECE_EDGE¤¬½ñ¤«¤ì¤Æ¤¤¤ë¤³¤È¤¬ÁÛÄê¤µ
+       ¤ì¤Æ¤¤¤Þ¤¹¡¥
       */
       template<Player P,Direction Dir>
       static void generateEffectDirKnight(const State& state,Position pos,Action & action){
 	Position pos1=pos-DirectionPlayerTraits<Dir,P>::offset;
 	Piece p=state.getPieceAt(pos1);
 	if(isEmpty(p)){
-	  // short$B$GCV$/<j$r@8@.$9$k(B
+	  // short¤ÇÃÖ¤¯¼ê¤òÀ¸À®¤¹¤ë
 	  generateDrop<P,Dir,KNIGHT>(state,pos1,action);
-	  // Knight$B$NMx$-$,$"$k$+$I$&$+(B
-	  // $B$+$D(Bpromote$B$7$F$$$J$$$+$I$&$+(B
+	  // Knight¤ÎÍø¤­¤¬¤¢¤ë¤«¤É¤¦¤«
+	  // ¤«¤Äpromote¤·¤Æ¤¤¤Ê¤¤¤«¤É¤¦¤«
 	  SimpleNoPromote<Action> ac(action);
 	  state.template forEachEffectPtype<P,KNIGHT,SimpleNoPromote<Action>  >(pos1,ac);
 	}
@@ -140,27 +140,33 @@ namespace osl
       }
       template<Player P>
       static void generateMoves(const State& state,Position pos,Action& action);
-      static void generateMoves(Player p, const State& state, Position pos, Action& action);
+      static void generateMoves(Player p, const State& state, Position pos, Action& action)
+      {
+	if (p == BLACK)
+	  generateMoves<BLACK>(state, pos, action);
+	else
+	  generateMoves<WHITE>(state, pos, action);
+      }
     };				// AddEffectWithEffect
 
     template<class State,class Action>
     template<Player P,Direction Dir,Ptype Type>
     inline
     void AddEffectWithEffect<State,Action>::generateSimpleMovesTo(const State& state,Position from,Action& action){
-      // promote$B:Q$_$J$iMx$/$,(Bpromote$B$J$7$G$OMx$+$J$$(B
-      // $BF0$1$l$PMx$/(B
-      // promote$B:Q$_$J$iMx$+$J$$$,(Bpromote$B$9$k$HMx$+$J$$(B
-      // $B$I$A$i$G$bMx$+$J$$(B
+      // promoteºÑ¤ß¤Ê¤éÍø¤¯¤¬promote¤Ê¤·¤Ç¤ÏÍø¤«¤Ê¤¤
+      // Æ°¤±¤ì¤ÐÍø¤¯
+      // promoteºÑ¤ß¤Ê¤éÍø¤«¤Ê¤¤¤¬promote¤¹¤ë¤ÈÍø¤«¤Ê¤¤
+      // ¤É¤Á¤é¤Ç¤âÍø¤«¤Ê¤¤
       generateSimpleMovesToSub<P,Type>(state,from,action,Int2Type<PtypeDirectionTraits<Type,Dir>::moveType >());
     }
     template<class State,class Action>
     template<Player P,Direction Dir,Ptype Type>
     inline
     void AddEffectWithEffect<State,Action>::generateCaptureMovesTo(const State& state,Position from,Action& action){
-      // promote$B:Q$_$J$iMx$/$,(Bpromote$B$J$7$G$OMx$+$J$$(B
-      // $BF0$1$l$PMx$/(B
-      // promote$B:Q$_$J$iMx$+$J$$$,(Bpromote$B$9$k$HMx$+$J$$(B
-      // $B$I$A$i$G$bMx$+$J$$(B
+      // promoteºÑ¤ß¤Ê¤éÍø¤¯¤¬promote¤Ê¤·¤Ç¤ÏÍø¤«¤Ê¤¤
+      // Æ°¤±¤ì¤ÐÍø¤¯
+      // promoteºÑ¤ß¤Ê¤éÍø¤«¤Ê¤¤¤¬promote¤¹¤ë¤ÈÍø¤«¤Ê¤¤
+      // ¤É¤Á¤é¤Ç¤âÍø¤«¤Ê¤¤
       generateCaptureMovesToSub<P,Type>
 	(state,from,action,
 	 Int2Type<PtypeDirectionTraits<Type,Dir>::moveType >());

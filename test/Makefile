@@ -59,10 +59,11 @@ BOARD_OBJS = boardTest.o ptypeTest.o \
 RECORD_OBJS = csaTest.o recordTest.o kisenTest.o psn.t.o
 MOVE_GENERATOR_OBJS = allMovesTest.o addEffectTest.o captureTest.o \
   escapeMovesTest.o # addEffectWithoutEffectTest.o   
-SEARCH_OBJS = mtdfTest.o dotAnalyzer.t.o \
+SEARCH_OBJS = mtdfTest.o \
 	mtdfRecorderTest.o simpleHashTableTest.o \
 	mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \
-	mtdfCaptureCheckIDTest.o mtdfdebug.o quiescenceSearch.t.o
+	mtdfCaptureCheckIDTest.o mtdfdebug.o quiescenceSearch.t.o \
+	analyzer/dotAnalyzer.t.o 
 # mtdfCaptureCheckTest.o mtdfCaptureCheckTableTest.o 
 CHECKMATE_OBJS = dualCheckMateSearcherTest.o proofDisProofTest.o \
 	checkHashRecordTest.o oracleProverTest.o oracleDisproverTest.o \
