@@ -1,18 +1,13 @@
 #ifndef _BOARD_H
 #define _BOARD_H
 #include "player.h"
+#include "position.h"
 #include <algorithm>
 #include <cassert>
 #include <iosfwd>
 
 namespace osl {
 
-  enum Position{
-    OFFBOARD=0,
-    POSITION_MIN=0,
-    POSITION_SIZE=0x100
-  };
-  
 #define BOARD_WIDTH 17
 #if BOARD_WIDTH==16 
   /*        盤面のインデックス                                */
@@ -65,7 +60,7 @@ namespace osl {
   /* X, Yも1-9の範囲で表す */
   /* なお持ち駒は0 */
 #endif
-  
+
   inline Position newPosition(const int x,const int y){
     return static_cast<Position>(((y+1)*BOARD_WIDTH)+x);
   }
@@ -206,172 +201,9 @@ namespace osl {
     
   }
   
-  
-  std::ostream& operator<<(std::ostream&,const Position);
   std::ostream& operator<<(std::ostream&,const Offset);
+  std::ostream& operator<<(std::ostream&,const Position);
   std::ostream& csaShow(std::ostream&,const Position);
-  
-  enum BitXmask{
-    XMASK_NULL=0,
-    XMASK_MAX=0x3fe
-  };
-  
-  inline void clearAll(BitXmask& mask){
-    mask=static_cast<BitXmask>(0);
-  }
-  
-  inline void set(BitXmask& mask,const int x){
-    mask=static_cast<BitXmask>(static_cast<int>(mask)|(1<<x));
-  }
-  
-  inline unsigned int *addr(BitXmask& mask,Position pos){
-    return (unsigned int *)(&mask);
-  }
-  
-  inline void clear(BitXmask& mask,const int x){
-    mask=static_cast<BitXmask>(static_cast<int>(mask)& ~(1<<x));
-  }
-  
-  inline bool isSet(const BitXmask mask,const int x){
-    return (static_cast<int>(mask)&(1<<x))!=0;
-  }
-  
-  enum BitXmask1{
-  };
-  
-  inline void clearAll(BitXmask1& mask){
-    mask=static_cast<BitXmask1>(0);
-  }
-  
-  inline void set(BitXmask1& mask,const int x){
-    mask=static_cast<BitXmask1>(static_cast<int>(mask)|(1<<x));
-  }
-  
-  inline unsigned int *addr(BitXmask1& mask,Position pos){
-    return (unsigned int *)(&mask);
-  }
-  
-  inline void clear(BitXmask1& mask,const int x){
-    mask=static_cast<BitXmask1>(static_cast<int>(mask)& ~(1<<x));
-  }
-  
-  inline bool isSet(const BitXmask1 mask,const int x){
-    return (static_cast<int>(mask)&(1<<x))!=0;
-  }
-  
-  template<typename Xmask>
-  inline void setPos(Xmask& mask,const Position pos){
-    set(mask,getX(pos));
-  }
-  
-  
-  template<typename Xmask>
-  inline void clearPos(Xmask& mask,const Position pos){
-    clear(mask,getX(pos));
-  }
-  
-  std::ostream& operator<<(std::ostream&,const BitXmask);
-  
-  
-  class WordXmask{
-  private:
-    int mask[10];
-  public:
-    int get(int index)const { 
-      assert(0<= index && index<10);
-      return mask[index]; 
-    }
-    void set(int index,int value){ 
-      assert(0<= index && index<10);
-      mask[index]=value;
-    }
-    unsigned int *addr(int index){ 
-      assert(0<= index && index<10);
-      return (unsigned int *)(&mask[index]);
-    }
-  };
-  
-  inline void clearAll(WordXmask& mask){
-    for(int i=0;i<10;i++)
-      mask.set(i,0);
-  }
-  
-  inline void set(WordXmask& mask,const int x){
-    mask.set(x,1);
-  }
-  
-  inline unsigned int *addr(WordXmask& mask,Position pos){
-    return mask.addr(getX(pos));
-  }
-  
-  inline void clear(WordXmask& mask,const int x){
-    mask.set(x,0);
-  }
-  
-  inline bool isSet(const WordXmask &mask,const int x) {
-    return mask.get(x)!=0;
-  }
-  
-  class ByteXmask{
-  private:
-    char mask[10];
-  public:
-    char get(int index)const { 
-      assert(0<= index && index<10);
-      return mask[index]; 
-    }
-    void set(int index,char value){ 
-      assert(0<= index && index<10);
-      mask[index]=value;
-    }
-    unsigned int *addr(int index){ 
-      assert(0<= index && index<10);
-      return (unsigned int *)((unsigned int)(&mask[index])& ~3);
-    }
-  };
-  
-  inline void clearAll(ByteXmask& mask){
-    for(int i=0;i<10;i++)
-      mask.set(i,0);
-  }
-  
-  inline void set(ByteXmask& mask,const int x){
-    mask.set(x,1);
-  }
-  
-  inline unsigned int *addr(ByteXmask& mask,Position pos){
-    return mask.addr(getX(pos));
-  }
-  
-  inline void clear(ByteXmask& mask,const int x){
-    mask.set(x,0);
-  }
-  
-  inline bool isSet(const ByteXmask &mask,const int x) {
-    return mask.get(x)!=0;
-  }
-  
-  class BoardTable{
-  private:
-    unsigned int setMask[POSITION_SIZE];
-  public:
-    BoardTable();
-    unsigned int getSetMask(Position pos) const{
-      return setMask[pos];
-    }
-  };
-  
-  extern const BoardTable boardTable;
-  
-  template<>
-  inline void setPos(BitXmask& mask,const Position pos){
-    mask=static_cast<BitXmask>(static_cast<int>(mask)|boardTable.getSetMask(pos));
-  }
-  
-  template<>
-  inline void clearPos(BitXmask& mask,const Position pos){
-    mask=static_cast<BitXmask>(static_cast<int>(mask)& ~boardTable.getSetMask(pos));
-  }
   
   //static const int BOARD_SIZE=0x100;
 }
