@@ -89,7 +89,7 @@ proofWin(State& state, const PathEncoding& rootPath,
     CheckTableUtil::allocateRecord(record, table, state.getHash(), path, root);
   }
   if (! isFinal(record->proofDisProof)
-      && (! record->isLoopDetection(path)))
+      && (! record->findLoop(path)))
   {
     const bool visitedBeforeAttack = record->isVisited;
     CheckMateRecorder::setNextMove(0);
@@ -132,7 +132,7 @@ proofLose(State& state, const PathEncoding& rootPath,
     root->distance = path.getDepth()-1;
     CheckTableUtil::allocateRecord(record, table, state.getHash(), path, root);
   }
-  if (record->isLoopDetection(path))
+  if (record->findLoop(path))
     return false;
   if (! isFinal(record->proofDisProof))
   {
@@ -159,7 +159,7 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
   check_assert(state->getTurn() == P);
   check_assert(record);
   check_assert(! isFinal(record->proofDisProof));
-  check_assert(! record->isLoopDetection(path));
+  check_assert(! record->findLoop(path));
   check_assert(! record->isVisited);
   record->isVisited = true;
 #ifdef CHECKMATE_DEBUG
@@ -203,7 +203,7 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
   }
 
   if ((! record->getBestMove()->record->isVisited)
-      && (! record->getBestMove()->isLoopDetection(path)))
+      && (! record->getBestMove()->findLoop(path)))
   {
     const ProofDisProof& pdp = record->getBestMove()->record->proofDisProof;
     if (! isFinal(pdp))
@@ -234,7 +234,7 @@ defense(CheckHashRecord *record, ProofOracleDefense<P> oracle)
 #endif
   check_assert(oracle.isValid());
   check_assert(record);
-  check_assert(! record->isLoopDetection(path));
+  check_assert(! record->findLoop(path));
   check_assert(! isFinal(record->proofDisProof));
   check_assert(! record->isVisited);
   record->isVisited = true;
@@ -272,10 +272,16 @@ examine_moves:
       CheckTableUtil::allocateRecord(p->move, p->record, table, 
 				     state->getHash(), path, record);
     }
-    if (p->record->isVisited || p->isLoopDetection(path))
+    if (p->record->isVisited)
     {
       record->bestMove = &*p;
-      record->setLoopDetection(path, *p);
+      record->setLoopDetection(path, *p, p->record);
+      return;
+    }
+    if (const TwinEntry *loop = p->findLoop(path))
+    {
+      record->bestMove = &*p;
+      record->template setLoopDetectionTryMerge<P>(path, *p, loop->loopTo);
       return;
     }
     const ProofDisProof& pdp = p->record->proofDisProof;

@@ -147,7 +147,7 @@ namespace osl
 	unsigned int disProofLL=1;
 	CheckHashRecord *finalByDominance = 0;
 	CheckHashRecord *proofSimulation = 0, *disproofSimulation = 0;
-	bool ineffectiveDropLoop = false;
+	const CheckHashRecord *ineffectiveDropLoop = 0;
 	for (list_t::iterator p=begin(); p!=end(); ++p)
 	{
 	  if (p->blackStand == blackStand)
@@ -161,7 +161,7 @@ namespace osl
 	  {
 	    if (p->isVisited)	// わざわざ持駒を少なくした
 	    {
-	      ineffectiveDropLoop = true;
+	      ineffectiveDropLoop = &*p;
 	      continue;
 	    }
 	    setMoreProvable(proofLL, disProofUL, finalByDominance, 
@@ -177,7 +177,7 @@ namespace osl
 	if (result)
 	{
 	  if (ineffectiveDropLoop)
-	    result->setLoopDetection(path);
+	    result->setLoopDetection(path, ineffectiveDropLoop);
 	  return result;
 	}
 	if (! result)
@@ -223,7 +223,7 @@ namespace osl
 	result->proofSimulation = proofSimulation;
 	result->disproofSimulation = disproofSimulation;
 	if (ineffectiveDropLoop)
-	  result->setLoopDetection(path);
+	  result->setLoopDetection(path, ineffectiveDropLoop);
 	return result;
       }
       
@@ -296,14 +296,16 @@ namespace osl
 	  }
 	  const bool skipAncestor = (p->distance < record.distance)
 	    || ((p->distance == record.distance) && p->useMaxInsteadOfSum);
+#ifdef CHECKMATE_DEBUG
 	  ratio.add(skipAncestor);
+#endif
 	  if (skipAncestor)// loop と合流で無限ポンプができるため，TODO: 条件はもっと絞れるかも
 	    continue;		
 	  if (p->blackStand.template hasMoreThan<Attacker>(blackStand))
 	  {
 	    if (p->isVisited)	// わざわざ持駒を少なくした
 	    {
-	      record.setLoopDetection(path);
+	      record.setLoopDetection(path, &*p);
 	      return;
 	    }
 	    setMoreProvable(proofLL, disProofUL, record.finalByDominance, 

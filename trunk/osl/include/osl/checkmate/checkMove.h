@@ -108,14 +108,9 @@ namespace osl
       /**
        * path の後に this を指した後に LoopDetection かどうか
        * CheckHashRecord.h で定義
-       */
-      inline bool isLoopDetection(const PathEncoding& path) const;
-      /**
-       * path の後に this を指した後に LoopDetection だったら
-       * entry を返す．
        * @return 見つからなければ0
        */
-      const TwinEntry* findLoop(const PathEncoding& path) const;
+      inline const TwinEntry* findLoop(const PathEncoding& path) const;
     };
     inline bool operator==(const CheckMove& l, const CheckMove& r)
     {

@@ -23,6 +23,11 @@
  */
 #define CHECK_DELAY_UPWARDS
 
+/**
+ * LoopDetection の伝播制限 (bug 45)
+ */
+#define CHECK_ABSORB_LOOP
+
 namespace osl
 {
   namespace checkmate
@@ -225,27 +230,80 @@ namespace osl
 	check_assert(getProof(pdp) == 0);
 	addToSolved(move, pdp, false);
       }
-      void setLoopDetection(const PathEncoding& path, const CheckMove& move)
+      void setLoopDetection(const PathEncoding& path, const CheckMove& move,
+			    const CheckHashRecord *loopTo)
       {
 	check_assert(! isFinal(proofDisProof));
 	proofDisProof = CheckUnknown;
-	twins.addLoopDetection(path, move);
+	twins.addLoopDetection(path, move, loopTo);
       }
-      void setLoopDetection(const PathEncoding& path)
+      template <Player Attacker>
+      void setLoopDetectionTryMerge(const PathEncoding& path, 
+				    CheckMove& move,
+				    const CheckHashRecord *loopTo)
       {
-	setLoopDetection(path, CheckMove());
+	check_assert(Attacker == alt(getPlayer(move.move)));
+#ifdef CHECK_ABSORB_LOOP
+	if (loopTo == this)
+	{
+	  check_assert(move.record);
+	  const ProofDisProof& pdp = move.record->bestResultInSolved;
+	  const ProofDisProof nocheck = betterForAttack(pdp, NoCheckMate);
+	  check_assert(getDisProof(nocheck) == 0);
+	  bestMove = &move;
+	  twins.clear();
+	  propagateNoCheckMate<Attacker>(nocheck);
+	  return;
+	}
+#endif
+	setLoopDetection(path, move, loopTo);
       }
-      /**
-       * path で this に到達した時に LoopDetection かどうか
-       * TODO: 一手先の検索がほとんどなので，一手前のものを保存するのが良い?
-       */
-      bool isLoopDetection(const PathEncoding& path) const
+      void setLoopDetection(const PathEncoding& path, 
+			    const CheckHashRecord *loopTo)
       {
-	TwinList::const_iterator pos = twins.find(path);
-	return pos != twins.end();
+	setLoopDetection(path, CheckMove(), loopTo);
+      }
+      template <Player Attacker>
+      void setLoopDetectionInAttack(const PathEncoding& path)
+      {
+#ifdef CHECK_ABSORB_LOOP
+	const CheckHashRecord *loopTo = 0;
+	for (CheckMoveList::iterator p=moves.begin(); p!=moves.end(); ++p)
+	{
+	  if (! filter.isTarget(p->flags))
+	    continue;
+	  if (const TwinEntry *curLoop = p->findLoop(path))
+	  {
+	    if (curLoop->loopTo == this)
+	    {
+	      p->flags.set(MoveFlags::Solved);
+	      continue;
+	    }
+	    if ((curLoop->loopTo == 0)
+		|| (loopTo && (loopTo != curLoop->loopTo)))
+	      goto multiple_loops;
+	    loopTo = curLoop->loopTo;
+	  }
+	}
+	if (loopTo == 0)
+	{
+	  twins.clear();
+	  const ProofDisProof nocheck
+	    = betterForAttack(bestResultInSolved, NoCheckMate);
+	  check_assert(getDisProof(nocheck) == 0);
+	  propagateNoCheckMate<Attacker>(nocheck);
+	  return;
+	}
+	setLoopDetection(path, CheckMove(), loopTo);
+	return;
+      multiple_loops:
+#endif
+	setLoopDetection(path, CheckMove(), 0);
+	return;
       }
       /**
        * path で this に到達した時に LoopDetection ならば TwinEntryを返す
+       * TODO: 一手先の検索がほとんどなので，一手前のものを保存するのが良い?
        */
       const TwinEntry* findLoop(const PathEncoding& path) const
       {
@@ -257,14 +315,8 @@ namespace osl
     };
 
 
-    inline bool CheckMove::isLoopDetection(const PathEncoding& path) const
-    {
-      check_assert(record);
-      PathEncoding newPath = path;
-      newPath.pushMove(move);
-      return record->isLoopDetection(newPath);
-    }
-    inline const TwinEntry *CheckMove::findLoop(const PathEncoding& path) const
+    inline const TwinEntry*
+    CheckMove::findLoop(const PathEncoding& path) const
     {
       check_assert(record);
       PathEncoding newPath = path;

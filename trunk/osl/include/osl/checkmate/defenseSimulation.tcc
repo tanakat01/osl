@@ -80,7 +80,7 @@ disproofNoPromote(State& state, PathEncoding& path,
     if (isCheckmateFail(target.record->proofDisProof))
       record->addToSolvedInAttack(target, target.record->proofDisProof);
     else
-      check_assert(target.isLoopDetection(path));
+      check_assert(target.findLoop(path));
   }
 #ifdef CHECKMATE_DEBUG
   disproven.add(result);
@@ -120,7 +120,7 @@ disproofDropSibling(State& state, PathEncoding& path, CheckHashRecord *record,
 	if (isCheckmateFail(p->record->proofDisProof))
 	  record->addToSolvedInAttack(*p, p->record->proofDisProof);
 	else
-	  check_assert(p->isLoopDetection(path));
+	  check_assert(p->findLoop(path));
       }
 #ifdef CHECKMATE_DEBUG
       disproven.add(result);

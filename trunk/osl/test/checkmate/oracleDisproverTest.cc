@@ -359,7 +359,7 @@ static bool isNoCheckMate(const char *org, const char *similar)
   const CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT(isCheckmateFail(record->proofDisProof)
-		 || record->isLoopDetection(path));
+		 || record->findLoop(path));
   CheckTableAnalyzer analyzer;
   CPPUNIT_ASSERT(analyzer.proofTreeSize(record, path, false));
 
@@ -586,7 +586,7 @@ void OracleDisproverTest::testPawnCheckMate()
   const CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT(isCheckmateFail(record->proofDisProof)
-		 || record->isLoopDetection(path));
+		 || record->findLoop(path));
   CPPUNIT_ASSERT((PawnCheckMate == record->proofDisProof)
 		 || record->filter.isTarget(MoveFlags::NoPromote));
   DisproofOracleAttack<BLACK> oracle(record,path);

@@ -37,15 +37,15 @@ namespace osl
     {
     public:
       ~CheckStack();
-      const_iterator findLoop(const CheckHashRecord *record);
+      const_iterator findLoop(const CheckHashRecord *record) const;
       /** 同一盤面で attacker の持駒が多いものが存在するか */
       const_iterator findCover(Player attacker, 
 			       const HashKey& hash,
-			       const CheckHashRecord *record);
+			       const CheckHashRecord *record) const;
       /**
        * 最後のエントリ以外に存在するか
        */
-      bool findNotLast(const CheckHashRecord *record)
+      bool findNotLast(const CheckHashRecord *record) const
       {
 	const_iterator pos = findLoop(record);
 	return (pos - begin()) < (int)size()-1;
