@@ -121,6 +121,9 @@ namespace osl
   
     std::ostream& operator<<(std::ostream&,const MoveRecord &);
     std::ostream& operator<<(std::ostream&,Record &);
+
+    int readInt(std::istream& is);
+    void writeInt(std::ostream& os, int n);
   } // namespace record
   using record::Record;
 } // namespace osl
