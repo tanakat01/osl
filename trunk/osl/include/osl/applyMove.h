@@ -22,7 +22,7 @@ namespace osl
   /**
    * doUndoMove を呼ぶためのインターフェース
    * 
-   * ApplyMove::doUndoMove(state, move, function);
+   * ApplyMove<BLACK>::doUndoMove(state, move, function);
    * のように使う。
    * 各State は ApplyDoUndoXXXMove<State> の特殊化版を実装する
    */  
@@ -59,7 +59,19 @@ namespace osl
     }
   };
 
-}
+  struct ApplyMoveOfTurn
+  {
+    template <class State, class Func>
+    static void doUndoMove(State& state, Move move, Func &f)
+    {
+      assert(state.getTurn() == getPlayer(move));
+      if (getPlayer(move) == BLACK)
+	ApplyMove<BLACK>::doUndoMove(state, move, f);
+      else
+	ApplyMove<WHITE>::doUndoMove(state, move, f);
+    }
+  };
+} // namespace osl
 
 
 #endif /* _APPLY_MOVE_H */
