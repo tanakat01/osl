@@ -19,6 +19,14 @@ osl::checkmate::CheckMove *osl::checkmate::CheckMateRecorder::nextMove;
 const char * osl::checkmate::CheckMateRecorder::leaveReason=0;
 const osl::SimpleState* osl::checkmate::CheckMateRecorder::currentState=0;
 
+std::ostream& osl::checkmate::CheckMateRecorder::DepthTracer::stream()
+{
+  static std::ofstream nullStream("/dev/null");
+  if (DepthTracer::maxVerboseLogDepth <= depth)
+    return nullStream;
+  return CheckMateRecorder::stream();
+}
+
 namespace osl
 {
   namespace checkmate
@@ -106,6 +114,8 @@ void osl::checkmate::CheckMateRecorder::writeRootLog(const char *msg, unsigned i
 				     unsigned int continuousNoExpandLoop)
 {
 #ifdef CHECKMATE_DEBUG
+  if (DepthTracer::maxVerboseLogDepth <= 1)
+    return;
   stream() << msg << " table " << tableSize
 	   << " continuousNoExpandLoop "<< continuousNoExpandLoop << "\n"
 	   << std::flush;

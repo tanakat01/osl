@@ -225,6 +225,7 @@ namespace osl
       }
       void setLoopDetection(const PathEncoding& path, const CheckMove& move)
       {
+	check_assert(! isFinal(proofDisProof));
 	proofDisProof = CheckUnknown;
 	twins.addLoopDetection(path, move);
       }
@@ -241,12 +242,24 @@ namespace osl
 	TwinList::const_iterator pos = twins.find(path);
 	return pos != twins.end();
       }
+      /**
+       * path で this に到達した時に LoopDetection ならば TwinEntryを返す
+       */
+      const TwinEntry* find(const PathEncoding& path) const
+      {
+	TwinList::const_iterator pos = twins.find(path);
+	if (pos != twins.end())
+	  return &*pos;
+	return 0;
+      }
+#if 0
       const CheckMove& bestMoveToLoop(const PathEncoding& path) const
       {
 	TwinList::const_iterator pos = twins.find(path);
 	check_assert(pos != twins.end());
 	return pos->move;
       }
+#endif
     };
 
 
@@ -256,6 +269,13 @@ namespace osl
       PathEncoding newPath = path;
       newPath.pushMove(move);
       return record->isLoopDetection(newPath);
+    }
+    inline const TwinEntry *CheckMove::find(const PathEncoding& path) const
+    {
+      check_assert(record);
+      PathEncoding newPath = path;
+      newPath.pushMove(move);
+      return record->find(newPath);
     }
   } // namespace checkmate
 

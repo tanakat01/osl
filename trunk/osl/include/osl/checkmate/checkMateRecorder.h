@@ -76,6 +76,8 @@ namespace osl
 	static int depth;
 	static int maxLogDepth;
 	static int maxVerboseLogDepth;
+	static std::ostream& stream();
+
 	CheckHashRecord *record;
 	const char *name;
 	DepthTracer(const char *n, 

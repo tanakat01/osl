@@ -114,7 +114,22 @@ selectBestAttackMoveMain(const PathEncoding& path,
     unsigned int childProof, childDisProof;
     if (p->record)
     {
-      if (p->isLoopDetection(path) || p->record->isVisited)
+      const TwinEntry *loopDetected = p->find(path);
+      if (loopDetected)
+      {
+#ifdef PAWN_CHECKMATE_SENSITIVE
+	if ((bestResultInSolved != PawnCheckMate)
+	    && loopDetected->record
+	    && (loopDetected->record->bestResultInSolved == PawnCheckMate))
+	{
+	  this->bestResultInSolved 
+	    = betterForAttack(this->bestResultInSolved, PawnCheckMate);
+	}
+#endif
+	bestResultInSolved = betterForAttack(bestResultInSolved, LoopDetection);
+	continue;
+      }
+      if (p->record->isVisited)
       {
 	bestResultInSolved = betterForAttack(bestResultInSolved, LoopDetection);
 	continue;
@@ -317,6 +332,7 @@ void osl::checkmate::CheckHashRecord::propagateCheckMateRecursive()
 #ifdef CHECKMATE_DEBUG
   static stat::Ratio ratio("propagateCheckMate");
 #endif
+  check_assert(finalByDominance == 0);
   for (SameBoardList::iterator p=sameBoards->begin(); p!=sameBoards->end(); ++p)
   {
     if (p->blackStand == blackStand)
@@ -330,7 +346,7 @@ void osl::checkmate::CheckHashRecord::propagateCheckMateRecursive()
 		   (p->proofDisProof==LoopDetection)); // GHI
       if (getProof(p->proofDisProof))
       {
-	check_assert(finalByDominance == 0);
+	check_assert(p->finalByDominance == 0);
 	p->finalByDominance = this;
 	p->bestMove = bestMove;
 	p->proofDisProof = proofDisProof;
@@ -353,6 +369,7 @@ void osl::checkmate::CheckHashRecord::propagateNoCheckMateRecursive()
 #ifdef CHECKMATE_DEBUG
   static stat::Ratio ratio("propagateNoCheckMate");
 #endif
+  check_assert(finalByDominance == 0);
   for (SameBoardList::iterator p=sameBoards->begin(); p!=sameBoards->end(); ++p)
   {
     if (p->blackStand == blackStand)
@@ -366,7 +383,7 @@ void osl::checkmate::CheckHashRecord::propagateNoCheckMateRecursive()
       check_assert(getProof(p->proofDisProof));
       if (getDisProof(p->proofDisProof))
       {
-	check_assert(finalByDominance == 0);
+	check_assert((p->finalByDominance == 0) || (p->dump(), 0));
 	p->finalByDominance = this;
 	p->bestMove = bestMove;
 	p->proofDisProof = proofDisProof;
@@ -451,7 +468,7 @@ void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dumpDepth) cons
   if (finalByDominance)
   {
     os << "--- finalByDominance " << finalByDominance << "\n";
-    finalByDominance->dump(os, 0);
+    finalByDominance->dump(os, 1);
     os << "+++ finalByDominance\n";
   }
   if (parent)
