@@ -140,15 +140,11 @@ namespace osl
       return (piece&(1<<19))==0;
     }
 
-    bool isEmpty() const { return *this == EMPTY(); }
-    bool isEdge() const { return *this == EDGE(); }
+    bool isEmpty() const;
+    bool isEdge() const;
+    bool isPiece() const;
+    Player owner() const;
 
-    bool isPiece() const { return !isEmpty() && !isEdge(); }
-
-    Player owner() const {
-      assert(isPiece());
-      return static_cast<Player>(piece>>20);
-    }
   private:
     /**
      * PIECE_EMPTY 0x00000000
@@ -210,6 +206,16 @@ namespace osl
   {
     return ! (l == r);
   }
+
+  inline bool Piece::isEmpty() const { return *this == EMPTY(); }
+  inline bool Piece::isEdge() const { return *this == EDGE(); }
+  inline bool Piece::isPiece() const { return !isEmpty() && !isEdge(); }
+  inline Player Piece::owner() const
+  {
+    assert(isPiece());
+    return static_cast<Player>(piece>>20);
+  }
+
 
   std::ostream& operator<<(std::ostream& os,const Piece piece);
 }
