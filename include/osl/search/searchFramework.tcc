@@ -447,9 +447,10 @@ checkmate_done:
       goto register_table;
     }
   }
-#ifdef NULL_MOVE_CUT_ALPHA_TEST
   // PASS ¤ò»î¤¹
-  if (! history.lastMove().isPass())
+  if ((! is_king_is_check) 
+      && (! record->threatmate.maybeThreatmate())
+      && (! history.lastMove().isPass()))
   {
     MoveLogProbVector moves;
     const int limit = std::min((int)Probabilities_t::NullMove, curLimit());
@@ -464,7 +465,6 @@ checkmate_done:
       goto register_table;
     }
   }
-#endif
   // ¥«¥Æ¥´¥ê¤ò½ç¤Ë»î¤¹
   {
     const category::CategoryEnv env(&state, curLimit(), &history);
@@ -481,7 +481,13 @@ checkmate_done:
       goto move_generation_failure;
     }
   }
-
+  if (! record->moves().empty())
+  {
+    // goto quiescence search if tried move is only null move
+    SearchMoveSet::const_iterator p = record->moves().begin();
+    if (p->getMove().isPass() && (++p == record->moves().end()))
+      goto move_generation_failure;
+  }
 register_table:
   assert(best_move.validMove());
   assert(eval::isConsistentValue(max_val));
