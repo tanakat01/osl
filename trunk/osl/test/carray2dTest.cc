@@ -33,15 +33,17 @@ void CArray2dTest::testCover()
 {
   const size_t c1 = 4, c2 = 3;
   CArray2d<int,c1,c2> a;
-  int c = 0;
-  for (size_t i=0; i<c1; ++i)
   {
-    for (size_t j=0; j<c2; ++j)
+    int c = 0;
+    for (size_t i=0; i<c1; ++i)
     {
-      a[i][j] = c++;
+      for (size_t j=0; j<c2; ++j)
+      {
+	a[i][j] = c++;
+      }
     }
   }
-
+  const CArray2d<int,c1,c2>& c = a;
   for (size_t i=0; i<c1; ++i)
   {
     for (size_t j=0; j<c2; ++j)
@@ -51,9 +53,21 @@ void CArray2dTest::testCover()
 	for (size_t j2=0; j2<c2; ++j2)
 	{
 	  if ((i==i2) && (j == j2))
+	  {
+	    CPPUNIT_ASSERT_EQUAL(a(i,j), a(i2,j2));
+	    CPPUNIT_ASSERT_EQUAL(a(i,j), c(i2,j2));
+	    CPPUNIT_ASSERT_EQUAL(c(i,j), c(i2,j2));
+
 	    CPPUNIT_ASSERT_EQUAL(a[i][j], a[i2][j2]);
+	    CPPUNIT_ASSERT_EQUAL(a[i][j], c[i2][j2]);
+	    CPPUNIT_ASSERT_EQUAL(c[i][j], c[i2][j2]);
+	  }
 	  else
+	  {
 	    CPPUNIT_ASSERT(a[i][j] != a[i2][j2]);
+	    CPPUNIT_ASSERT(a[i][j] != c[i2][j2]);
+	    CPPUNIT_ASSERT(c[i][j] != c[i2][j2]);
+	  }
 	}
       }
     }
