@@ -30,12 +30,12 @@ namespace osl
     /**
      * Î¾Êý¤Î Player ¤ÎµÍ¤ß¤ò°·¤¨¤ëµÍ¾­´ý
      */
-    template <class State, class Table=CheckHashTable>
+    template <class State, class Table=CheckHashTable, class HEstimator=LibertyEstimator, class CostEstimator=PieceCost>
     class DualCheckMateSearcher
     {
     public:
       typedef Table table_t;
-      typedef CheckmateSearcher<State, table_t> checkmate_t;
+      typedef CheckmateSearcher<State, table_t, HEstimator, CostEstimator> checkmate_t;
       typedef OracleProver<State,table_t> prover_t;
     private:
       table_t tableBlack, tableWhite;

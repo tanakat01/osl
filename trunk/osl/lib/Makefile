@@ -74,11 +74,11 @@ RECORD_OBJS = record.o csa.o csaString.o kisen.o openingBook.o
 SEARCH_OBJS = killerMoveTable.o searchRecorder.o \
 	simpleHashTable.o  \
 	tableAnalyzer.o quiescenceSearch.o 
-CHECKMATE_OBJS = \
+CHECKMATE_OBJS = dualCheckMateSearcher.o \
 	simpleCheckHashTable.o arrayCheckHashTable.o \
 	checkmateSearcher.o checkMateRecorder.o checkMove.o oracleDisprover.o \
 	checkHashRecord.o checkMoveGenerator.o oraclePool.o oracleProver.o \
-	dualCheckMateSearcher.o proofDisProof.o dominanceTable.o \
+	proofDisProof.o dominanceTable.o \
 	checkTableAnalyzer.o limitToCheckCount.o checkStack.o sameBoardList.o \
 	treeWriter.o showAllTree.o treeTraverser.o
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
