@@ -4,6 +4,7 @@
 #include "osl/csa.h"
 #include "osl/perfmon.h"
 #include "osl/doAllMoves.h"
+#include "osl/numSimpleEffect.h"
 #include <algorithm>
 #include <fstream>
 using namespace osl;
@@ -52,18 +53,24 @@ public:
   }
   Move* begin() { return &moves[0]; }
   Move* end() { return &moves[index]; }
+  //
+  bool isMember(Move move){
+      return std::find(begin(),end(),move)!=end();
+  }
+  void addMove(Move move){
+    if(!isMember(move))
+      moves[index++]=move;
+    assert(size()<MoveMax);
+  }
   // 
   void doSimpleMove(State& state,Position from,Position to,Ptype ptype, bool isPromote,Player p){
-    moves[index++]=newMove(from,to,ptype,PTYPE_EMPTY,isPromote,p);
-    assert(size()<MoveMax);
+    addMove(newMove(from,to,ptype,PTYPE_EMPTY,isPromote,p));
   }
   void doUnknownMove(State& state,Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p){
-    moves[index++]=newMove(from,to,ptype,getPtype(p1),isPromote,p);
-    assert(size()<MoveMax);
+    addMove(newMove(from,to,ptype,getPtype(p1),isPromote,p));
   }
   void doPutMove(State& state,Position to,Ptype ptype,Player p){
-    moves[index++]=newPut(to,ptype,p);
-    assert(size()<MoveMax);
+    addMove(newPut(to,ptype,p));
   }
 };
 
@@ -86,18 +93,12 @@ void doAddEffectMovesTest::testPut(){
   MyAction<NumEffectState> moves;
   DoAddEffectMoves<NumEffectState,MyAction>::
     doMoves(eState,BLACK,newPosition(3,1),moves);
-  CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
-			   newPut(newPosition(4,3),KNIGHT,BLACK))!=moves.end());
-  CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
-			   newPut(newPosition(4,1),GOLD,BLACK))!=moves.end());
-  CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
-			   newPut(newPosition(2,2),GOLD,BLACK))!=moves.end());
-  CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
-			   newPut(newPosition(4,1),ROOK,BLACK))!=moves.end());
-  CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
-			   newPut(newPosition(7,1),ROOK,BLACK))!=moves.end());
-  CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
-			   newPut(newPosition(4,4),ROOK,BLACK))==moves.end());
+  CPPUNIT_ASSERT(moves.isMember(newPut(newPosition(4,3),KNIGHT,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(newPut(newPosition(4,1),GOLD,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(newPut(newPosition(2,2),GOLD,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(newPut(newPosition(4,1),ROOK,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(newPut(newPosition(7,1),ROOK,BLACK)));
+  CPPUNIT_ASSERT(!moves.isMember(newPut(newPosition(4,4),ROOK,BLACK)));
   for(size_t i=0;i<moves.size();i++)
     CPPUNIT_ASSERT(eState.isAlmostValidMove(moves[i]) ||
 		   (std::cout << eState << moves[i] << std::endl,0));
@@ -105,8 +106,7 @@ void doAddEffectMovesTest::testPut(){
   DoAddEffectMoves<NumEffectState,MyAction>::
     doMoves(eState,BLACK,newPosition(5,3),moves);
   // 2歩は生成しない
-  CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
-			   newPut(newPosition(5,4),PAWN,BLACK))==moves.end());
+  CPPUNIT_ASSERT(!moves.isMember(newPut(newPosition(5,4),PAWN,BLACK)));
 }
 
 void doAddEffectMovesTest::testMove(){
@@ -115,22 +115,19 @@ void doAddEffectMovesTest::testMove(){
   // ケイマ
   DoAddEffectMoves<NumEffectState,MyAction>::
     doMoves(eState,BLACK,newPosition(9,2),moves);
-  CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
-			   newMove(newPosition(9,6),newPosition(8,4),KNIGHT,PTYPE_EMPTY,false,BLACK))!=moves.end());
+  CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(9,6),newPosition(8,4),KNIGHT,PTYPE_EMPTY,false,BLACK)));
 
   // promoteして利きをつける
   moves.init();
   DoAddEffectMoves<NumEffectState,MyAction>::
     doMoves(eState,BLACK,newPosition(6,2),moves);
-  CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
-			   newMove(newPosition(7,4),newPosition(7,3),PPAWN,PTYPE_EMPTY,true,BLACK))!=moves.end());
+  CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(7,4),newPosition(7,3),PPAWN,PTYPE_EMPTY,true,BLACK)));
 
   // 銀を取って王手
   moves.init();
   DoAddEffectMoves<NumEffectState,MyAction>::
     doMoves(eState,BLACK,newPosition(3,1),moves);
-  CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
-			   newMove(newPosition(5,3),newPosition(4,2),PBISHOP,SILVER,false,BLACK))!=moves.end());
+  CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(5,3),newPosition(4,2),PBISHOP,SILVER,false,BLACK)));
 }
 
 // 開き王手
@@ -139,8 +136,7 @@ void doAddEffectMovesTest::testOpen(){
   MyAction<NumEffectState> moves;
   DoAddEffectMoves<NumEffectState,MyAction>::
     doMoves(eState,BLACK,newPosition(3,3),moves);
-  CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
-			   newMove(newPosition(5,3),newPosition(5,2),PBISHOP,PTYPE_EMPTY,false,BLACK))!=moves.end());
+  CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(5,3),newPosition(5,2),PBISHOP,PTYPE_EMPTY,false,BLACK)));
 }
 
 template<typename State> 
@@ -168,20 +164,25 @@ static void testMoveFile(const std::string& fileName){
 	MyAction<NumEffectState> effectMoves;
 	DoAddEffectMoves<NumEffectState,MyAction>::
 	  doMoves(eState,eState.getTurn(),pos,effectMoves);
-	for(size_t j=0;j<effectMoves.size();j++)
-	  CPPUNIT_ASSERT( eState.isAlmostValidMove(effectMoves[j],true) ||
+	for(size_t j=0;j<effectMoves.size();j++){
+	  CPPUNIT_ASSERT( (eState.isAlmostValidMove(effectMoves[j],true)  &&
+			   isAddEffectMove(eState,pos,effectMoves[j]))||
 			  (std::cout << eState << effectMoves[j] << std::endl,0)
 			  );
+	}
+	if(eState.hasEffectByBoard(eState.getTurn(),pos)) continue;
 	// 
 	size_t count=0;
 	for(size_t j=0;j<allMoves.size();j++){
 	  if(isAddEffectMove(eState,pos,allMoves[j])){
 	    count++;
-	    CPPUNIT_ASSERT(std::find(effectMoves.begin(),effectMoves.end(),allMoves[j])!=effectMoves.end() ||
+	    CPPUNIT_ASSERT(effectMoves.isMember(allMoves[j])||
 			   (std::cout << eState << pos << std::endl << allMoves[j] << std::endl,0));
 	  }
 	}
-	CPPUNIT_ASSERT(count == effectMoves.size());
+	CPPUNIT_ASSERT(count == effectMoves.size() ||
+		       (std::cout << eState << count << std::endl << effectMoves << effectMoves.size() << std::endl,0)
+		       );
       }
     Move move=moves[i];
     eState.doMove(move);

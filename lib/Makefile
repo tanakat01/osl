@@ -27,15 +27,15 @@ else
 ifdef DEBUG
 PROF = -pipe -Wall -O0 -g -DDEBUG # -Wno-non-template-friend
 else
-PROF = -pipe -Wall -Wno-non-template-friend -O6 -mcpu=athlon -fomit-frame-pointer -finline-limit=600 -DNDEBUG
-# PROF = -Wall -Wno-non-template-friend -O6 -mcpu=athlon -fomit-frame-pointer -freg-struct-return -finline-limit=600 -DNDEBUG
+PROF = -pipe -Wall -Wno-non-template-friend -O6 -march=athlon -fomit-frame-pointer -finline-limit=600 -DNDEBUG
+# PROF = -Wall -Wno-non-template-friend -O6 -march=athlon -fomit-frame-pointer -freg-struct-return -finline-limit=600 -DNDEBUG
 # PROF = -Wall -Wno-non-template-friend -O3 -finline-limit=9600 -DNDEBUG
 endif
 L_FLAGS =  -L/usr/local/lib
 endif
 
 ifdef PROFILE
-PROF = -Wall -Wno-non-template-friend -O6 -mcpu=athlon -finline-limit=600 -DNDEBUG -pg
+PROF = -Wall -Wno-non-template-friend -O6 -march=athlon -finline-limit=600 -DNDEBUG -pg
 endif
 CXXFLAGS =  $(PROF) $(INCLUDES)
 

@@ -60,11 +60,11 @@ namespace osl{
     static HashKey calcHash(State const& state){
       HashKey v(0,0,0);
       for(int num=0;num<40;num++){
-	if(state.getOffBoardMask(0).isSet(num)){
+	if(state.getOffBoardMask(BLACK).isSet(num)){
 	  hashGenTable.addHashKey(v,OFFBOARD,
 				  newPtypeO(BLACK,numTable.getPtype(num)));
 	}
-	else if(state.getOffBoardMask(1).isSet(num)){
+	else if(state.getOffBoardMask(WHITE).isSet(num)){
 	  hashGenTable.addHashKey(v,OFFBOARD,
 				  newPtypeO(WHITE,numTable.getPtype(num)));
 	}

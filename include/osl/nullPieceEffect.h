@@ -15,7 +15,7 @@ namespace osl {
     template<Player P>
       bool hasEffectPos(Position pos){
       // short
-      int onMask0=getOnBoardMask(playerToIndex(P)).getMask(0);
+      int onMask0=getOnBoardMask(P).getMask(0);
       while(onMask0){
 	int num=bsf(onMask0);
 	onMask0 ^= (1<<num);
@@ -26,7 +26,7 @@ namespace osl {
       }
       
       // long
-      int onMask1=getOnBoardMask(playerToIndex(P)).getMask(1);
+      int onMask1=getOnBoardMask(P).getMask(1);
       while(onMask1){
 	int num=bsf(onMask1);
 	onMask1 ^= (1<<num);

@@ -2,7 +2,8 @@
 #include "osl/effect.h"
 #include "osl/nullPieceEffect.h"
 #include "osl/nullBoardEffect.h"
-#include "osl/numBitmapEffect.h"
+#include "osl/numSimpleEffect.h"
+#include "osl/numComplexEffect.h"
 #include "osl/rotBitmapEffect.h"
 #include "osl/rotEagerEffect.h"
 #include "osl/record.h"
@@ -67,7 +68,7 @@ typedef EffectState<BitTrailState,NullBoardEffect> BoardTrailState;
 typedef EffectState<BitSimpleState,NullPieceEffect> PieceEffectState;
 typedef EffectState<BitSimpleState,NullBoardEffect> BoardEffectState;
 
-typedef EffectState<BitSimpleState,NumBitmapEffectTable<BitSimpleState> > NumEffectState;
+typedef EffectState<BitSimpleState,NumComplexEffectTable<BitSimpleState> > NumEffectState;
 typedef EffectState<BitSimpleState,NumSimpleEffectTable<BitSimpleState> > NumSimpleState;
 typedef EffectState<BitSimpleState,RotBitmap<BitSimpleState> > RotEffectState;
 typedef EffectState<BitSimpleState,RotEager<BitSimpleState> > EagerEffectState;
@@ -225,7 +226,7 @@ static void testFile(const std::string& fileName){
       }
 
 #if 0
-    EffectState<BitSimpleState,NumBitmapEffectTable> eState1(state);
+    EffectState<BitSimpleState,NumComplexEffectTable> eState1(state);
     for(int j=0;j<i;j++){
       Move move1=moves[j];
       eState1.doMove(move1);
@@ -456,7 +457,7 @@ void effectTest::testSpeed(){
 
 void effectTest::testHasEffectDir(){
   NumSimpleState neState(state);
-  CPPUNIT_ASSERT( (neState.template hasEffectDir<LONG_DR,WHITE>(newPosition(9,7)) == true ));
-  CPPUNIT_ASSERT( (neState.template hasEffectDir<LONG_UL,BLACK>(newPosition(7,7)) == true));
-  CPPUNIT_ASSERT( (!neState.template hasEffectDir<LONG_UL,BLACK>(newPosition(4,8)) == true));
+  CPPUNIT_ASSERT( (neState.template hasEffectDir<LONG_DR,WHITE>(newPosition(9,7))));
+  CPPUNIT_ASSERT( (neState.template hasEffectDir<LONG_UL,BLACK>(newPosition(7,7))));
+  CPPUNIT_ASSERT( (!neState.template hasEffectDir<LONG_UL,BLACK>(newPosition(4,8))));
 }

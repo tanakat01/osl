@@ -182,10 +182,10 @@ namespace osl{
    PieceEval(State const& state){
       int ret=0;
       for(int num=0;num<PIECE_SIZE;num++){
-	if(state.getOffBoardMask(playerToIndex(BLACK)).isSet(num)){
+	if(state.getOffBoardMask(BLACK).isSet(num)){
 	  ret+=ptypeEvalTable.getVal(newPtypeO(BLACK,numTable.getPtype(num)));
 	}
-	else if(state.getOffBoardMask(playerToIndex(WHITE)).isSet(num)){
+	else if(state.getOffBoardMask(WHITE).isSet(num)){
 	  ret+=ptypeEvalTable.getVal(newPtypeO(WHITE,numTable.getPtype(num)));
 	}
 	else{
