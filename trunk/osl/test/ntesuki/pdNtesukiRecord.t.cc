@@ -1,4 +1,5 @@
 #include "osl/ntesuki/pdNtesukiRecord.h"
+#include "osl/move.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -22,6 +23,10 @@ public:
       CPPUNIT_ASSERT_EQUAL(ProofDisproof(1, 1), nr[i]);
     }
     CPPUNIT_ASSERT(!nr.isVisited());
+    CPPUNIT_ASSERT(nr.needMoveGeneration());
+    nr.moves_checkmate.push_back(Move(Position(5,5), KNIGHT, WHITE));
+    nr.moves_ntesuki.push_back(Move(Position(5,5), KNIGHT, WHITE));
+    CPPUNIT_ASSERT(!nr.needMoveGeneration());
   }
 
   void testModify()

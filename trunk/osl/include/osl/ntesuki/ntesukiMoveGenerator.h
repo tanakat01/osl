@@ -571,6 +571,65 @@ namespace osl {
 	}//drop
       }  
     };
+
+    /**
+     * 取り返しと歩を打つことによる defense
+     */
+    struct
+    GetTakeBackPawnDropMoves
+    {
+      bool verbose;
+      GetTakeBackPawnDropMoves(bool verbose = false)
+	: verbose(verbose) {}
+
+      typedef move_action::Store action_t;
+
+      template <Player P>
+      void generate(const ntesuki_ng_state_t& state,
+		    MoveVector& moves,
+		    Position lastTo)
+      {
+	assert (state.getTurn() == P);
+	action_t store(moves);
+
+	//Pawn drop move
+	if(state.template hasPieceOnStand<P, PAWN>())
+	{
+	  for (int x = 9; x > 0; --x)
+	  {
+	    if (!state.isPawnMaskSet(P, x))
+	    {
+	      for (int y = 2; y <= 9; ++y)
+	      {
+		Position pos(x,y);
+		Piece p = state.getPieceAt(pos);
+		if (p == Piece::EMPTY())
+		{
+		  store.dropMove(pos,PAWN, P);
+		}
+	      }
+	    }
+	  }
+	}
+	if (lastTo.isPieceStand()) return;
+	
+	MoveVector moveCandidates;
+	move_action::Store store1(moveCandidates);
+	move_generator::Capture<P>::generate(static_cast<const NumEffectState &>(state), 
+					     lastTo, store1);
+	
+	using namespace osl::move_classifier;
+	for (unsigned int i = 0; i < moveCandidates.size(); ++i)
+	{
+	  const Move m = moveCandidates[i];
+
+	  if (PlayerMoveAdaptor<SafeMove>::isMember(state, m))
+	  {
+	    moves.push_back(m);
+	  }
+	}
+      }  
+    };
     
   } //ntesuki
 } //osl
