@@ -56,7 +56,9 @@ OBJS = 	generateAddEffectMoves.o generateDropMoves.o generateAllMoves.o generate
 	numEffectState.o hashEffectState.o \
 	moveVector.o moveLogProbVector.o killerMoveTable.o \
 	piecePairEval.o pairEvalHashEffectState.o \
-	simpleCheckHashTable.o arrayCheckHashTable.o compositEvalHashEffectState.o\
+	simpleCheckHashTable.o arrayCheckHashTable.o\
+	simpleBoard.o \
+	 compositEvalHashEffectState.o\
 	limitToCheckCount.o checkmateSearcher.o checkMateRecorder.o \
 	checkHashRecord.o checkMoveGenerator.o oraclePool.o oracleProver.o \
 	dualCheckMateSearcher.o pieceStand.o \

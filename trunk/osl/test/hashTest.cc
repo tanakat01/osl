@@ -172,9 +172,17 @@ void hashTest::testDoUndoMove(){
     std::vector<osl::Move> moves=rec.getMoves();
   
     size_t depth=0;
-    RecursiveDoUndoMove<SimpleHashState>
-      func(hState, &*moves.begin(), &*moves.end(), &depth);
-    ApplyMove::doUndoMove(hState, *moves.begin(), func);
+    typedef SimpleHashState state_t;
+    if(getPlayer(*moves.begin())==BLACK){
+      RecursiveDoUndoMove<BLACK,state_t>
+	func(hState, &*moves.begin(), &*moves.end(), &depth);
+      ApplyMove<BLACK>::doUndoMove(hState, *moves.begin(), func);
+    }
+    else{
+      RecursiveDoUndoMove<WHITE,state_t>
+	func(hState, &*moves.begin(), &*moves.end(), &depth);
+      ApplyMove<WHITE>::doUndoMove(hState, *moves.begin(), func);
+    }
     CPPUNIT_ASSERT_EQUAL(moves.size(), depth);
   }
 }

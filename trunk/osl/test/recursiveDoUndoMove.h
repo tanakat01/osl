@@ -10,7 +10,7 @@
 #include <cstddef>
 namespace osl
 {
-  template <class State>
+  template <Player P,class State>
   struct RecursiveDoUndoMove
   {
     State& state;
@@ -26,8 +26,8 @@ namespace osl
     void operator()(Position lastTo);
   };
 
-  template <class State>
-  void RecursiveDoUndoMove<State>::operator()(Position lastTo)
+  template <Player P,class State>
+  void RecursiveDoUndoMove<P,State>::operator()(Position lastTo)
   {
     CPPUNIT_ASSERT((getTo(*cur) == lastTo)
 		   || (std::cerr << state, 0));
@@ -37,8 +37,10 @@ namespace osl
     if(++cur==last) 
       return;
     CPPUNIT_ASSERT(state.isValidMove(*cur));
-    RecursiveDoUndoMove nextCall(state, cur,last, depth);
-    ApplyMove::doUndoMove(state, *cur,nextCall);
+    typedef RecursiveDoUndoMove<PlayerTraits<P>::opponent,State> next_t;
+    next_t nextCall(state, cur,last, depth);
+    ApplyMove<PlayerTraits<P>::opponent>::doUndoMove
+      (state, *cur,nextCall);
     CPPUNIT_ASSERT(state.isConsistent(true));
     CPPUNIT_ASSERT(state == backupState);
   }

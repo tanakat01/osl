@@ -5,13 +5,19 @@
  * という結果だった．
  */
 #include "osl/csaString.h"
+#include "osl/simpleBoard.h"
 #include "osl/bitSimpleState.h"
+#define SIMPLE_STATE_ONLY
+
+#ifndef SIMPLE_STATE_ONLY
 #include "osl/numSimpleEffect.h"
 #if 0
 #include "osl/numSimpleEffect.tcc"
 #endif
 #include "osl/numEffectState.h"
 #include "osl/evalHashEffectState.h"
+
+#endif // SIMPLE_STAFF_ONLY
 
 #include "osl/player.h"
 #include "osl/generateAllMoves.h"
@@ -63,12 +69,14 @@ void nextMoves(State& state,int level){
   MoveVector moves;
   DoUndoHelper<State,PlayerTraits<P>::opponent,isMoveEval> helper(state, level+1);
   StoreMoveAction action(moves);
-  GenerateAllMoves<BitSimpleState,StoreMoveAction>::generateMoves(P,state,action);
+  typedef GenerateAllMoves<State,StoreMoveAction> generate_t ;
+  generate_t generateAllMoves;
+  generateAllMoves.generateMoves(P,state,action);
   size_t size=moves.size();
   for(size_t i=0;i<size;i++){
     callValWithMove<P,State>(state,moves[i],Int2Type<isMoveEval>());
     moveCount++;
-    ApplyMove::doUndoMove(state,moves[i],helper);
+    ApplyMove::template doUndoMove<P,State>(state,moves[i],helper);
   }
 }
 
@@ -96,23 +104,23 @@ struct DirectCallAction{
 
     moveCount++;
     next_t caller(state,level);
-    ApplyDoUndoSimpleMove<State>::template doUndoSimpleMove<next_t>
+    ApplyDoUndoSimpleMove<P,State>::template doUndoSimpleMove<next_t>
       (state,from,to,promoteMask(isPromote),caller);
   }
   void receiveUnknownMove(Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p){
     next_t  caller(state,level);
     moveCount++;
     if(p1==PIECE_EMPTY)
-      ApplyDoUndoSimpleMove<State>::template doUndoSimpleMove<next_t>
+      ApplyDoUndoSimpleMove<P,State>::template doUndoSimpleMove<next_t>
 	(state,from,to,promoteMask(isPromote),caller);
     else
-      ApplyDoUndoCaptureMove<State>::template doUndoCaptureMove<next_t>
+      ApplyDoUndoCaptureMove<P,State>::template doUndoCaptureMove<next_t>
 	(state,from,to,p1,promoteMask(isPromote),caller);
   }
   void receiveDropMove(Position to,Ptype ptype,Player p){
     moveCount++;
     next_t  caller(state, level);
-    ApplyDoUndoDropMove<State>::template doUndoDropMove<next_t>(state,to,ptype,caller);
+    ApplyDoUndoDropMove<P,State>::template doUndoDropMove<next_t>(state,to,ptype,caller);
   }
 };
 
@@ -120,7 +128,9 @@ template<Player P,typename State,bool isMoveEval>
 void nextMovesDirect(State& state,int level){
   if(level>maxLevel) return;
   DirectCallAction<State,P,isMoveEval> action(state, level+1);
-  GenerateAllMoves<State,DirectCallAction<State,P,isMoveEval> >::template generateMoves<P>(state,action);
+  typedef GenerateAllMoves<State,DirectCallAction<State,P,isMoveEval> > generate_t ;
+  generate_t generateAllMoves;
+  generateAllMoves.template generateMoves<P>(state,action);
 }
 
 int main(int argc,char **argv){
@@ -129,11 +139,12 @@ int main(int argc,char **argv){
   bool hashMode=false;
   bool evalMode=false;
   bool evalMoveMode=false;
+  bool simpleMode=false;
   int level=3;
   extern char *optarg;
 
   char c;
-  while ((c = getopt(argc, argv, "l:dehEm")) != EOF)
+  while ((c = getopt(argc, argv, "l:dehEms")) != EOF)
   {
     switch(c)
     {
@@ -148,6 +159,8 @@ int main(int argc,char **argv){
     case 'E':	evalMode=true;
       break;
     case 'm':	evalMoveMode=true;
+      break;
+    case 's':	simpleMode=true;
       break;
     default:
       std::cerr << "unknown option\n";
@@ -228,6 +241,19 @@ int main(int argc,char **argv){
   }
   else
 #endif /* SIMPLE_STATE_ONLY */
+  if(simpleMode){
+    std::cerr << "simpleMode" << std::endl;
+    SimpleBoard sState(state);
+    
+    if(directMode){
+      std::cerr << "directMode" << std::endl;
+      nextMovesDirect<BLACK,SimpleBoard,false>(sState,0);
+    }
+    else{
+      nextMoves<BLACK,SimpleBoard,false>(sState,0);
+    }
+  }
+  else
   if(directMode){
     std::cerr << "directMode" << std::endl;
     nextMovesDirect<BLACK,BitSimpleState,false>(state,0);

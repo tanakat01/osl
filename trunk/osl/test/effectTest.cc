@@ -259,9 +259,16 @@ static void testFile(const std::string& fileName)
   lockTest.run();
 
   size_t depth=0;
-  RecursiveDoUndoMove<state_t>
-    func(neState, &*moves.begin(), &*moves.end(), &depth);
-  ApplyMove::doUndoMove(neState, *moves.begin(), func);
+  if(getPlayer(*moves.begin())==BLACK){
+    RecursiveDoUndoMove<BLACK,state_t>
+      func(neState, &*moves.begin(), &*moves.end(), &depth);
+    ApplyMove<BLACK>::doUndoMove(neState, *moves.begin(), func);
+  }
+  else{
+    RecursiveDoUndoMove<WHITE,state_t>
+      func(neState, &*moves.begin(), &*moves.end(), &depth);
+    ApplyMove<WHITE>::doUndoMove(neState, *moves.begin(), func);
+  }
   CPPUNIT_ASSERT_EQUAL(moves.size(), depth);
 }
 

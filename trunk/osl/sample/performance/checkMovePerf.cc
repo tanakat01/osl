@@ -2,12 +2,18 @@
  * 詰将棋の指手生成の速さを見る
  */
 #include "osl/csaString.h"
-#include "osl/numEffectState.h"
 #include "osl/nullBoardEffect.h"
+#define SIMPLE_STATE_ONLY
+#ifndef SIMPLE_STATE_ONLY
 #include "osl/evalHashEffectState.h"
+#include "osl/numEffectState.h"
+#endif
 
+#if 0
 #include "osl/generateAddEffectMoves.h"
 #include "osl/generateAddEffectMoves.tcc"
+#endif
+
 #include "osl/generateAddEffectMovesWithoutEffect.h"
 #include "osl/generateEscapeMoves.h"
 #include "osl/generateEscapeMoves.tcc"
@@ -48,7 +54,8 @@ void nextMoves(State& state,int level)
   if (level>maxLevel) 
     return;
   MoveVector moves;
-  DoUndoHelper<State,PlayerTraits<P>::opponent,!isAttack,withoutEffect> helper(state, level+1);
+  typedef DoUndoHelper<State,PlayerTraits<P>::opponent,!isAttack,withoutEffect> helper_t;
+  helper_t helper(state, level+1);
   StoreMoveAction store(moves);
   if (isAttack)
   {
@@ -65,9 +72,11 @@ void nextMoves(State& state,int level)
     if(withoutEffect)
       GenerateAddEffectMovesWithoutEffect<typename State::simple_state_t,action_t>::
 	generateMoves(P,state,opKingPosition,safeAction);
+#if 0
     else
       GenerateAddEffectMoves<typename State::effect_state_t,action_t>::
 	generateMoves(P,state,opKingPosition,safeAction);
+#endif
   }
   else
   {
@@ -91,21 +100,22 @@ void nextMoves(State& state,int level)
   for(size_t i=0;i<size;i++){
     // std::cerr << i << " " << moves[i] << "\n";
     moveCount++;
-    ApplyMove::doUndoMove(state,moves[i],helper);
+    ApplyMove::doUndoMove<P,State,helper_t>(state,moves[i],helper);
   }
 }
 
 int main(int argc,char **argv){
-  bool effectMode=true;
+  bool effectMode=false;
   bool hashMode=false;
   bool evalMode=false;
   bool nullMode=false;
   bool withoutEffectMode=false;
+  bool simpleMode=false;
   int level=3;
   extern char *optarg;
 
   char c;
-  while ((c = getopt(argc, argv, "l:dehEnw")) != EOF)
+  while ((c = getopt(argc, argv, "l:dehEnws")) != EOF)
   {
     switch(c)
     {
@@ -120,6 +130,8 @@ int main(int argc,char **argv){
     case 'n':	nullMode=true;
       break;
     case 'w':	withoutEffectMode=true;
+      break;
+    case 's':	simpleMode=true;
       break;
     default:
       std::cerr << "unknown option\n";
@@ -143,6 +155,7 @@ int main(int argc,char **argv){
   moveCount=0;
   clock_start();
 
+#if 0
   if(evalMode)
   {
     std::cerr << "evalMode" << std::endl;
@@ -166,13 +179,7 @@ int main(int argc,char **argv){
     else
       nextMoves<WHITE,HashEffectState,false,false>(hState,0);
   }
-  else if(nullMode){
-    std::cerr << "nullBoardEffectMode" << std::endl;
-    typedef NullBoardEffect<BitSimpleState> effect_state_t;
-    effect_state_t neState(state);
-    nextMoves<WHITE,effect_state_t,false,true>(neState,0);
-  }
-  else 
+  else if(effectMode);
   {
     assert(effectMode);
     
@@ -183,6 +190,20 @@ int main(int argc,char **argv){
     else
       nextMoves<WHITE,NumEffectState,false,false>(neState,0);
   }
+  else 
+#endif
+    if(nullMode){
+    std::cerr << "nullBoardEffectMode" << std::endl;
+    typedef NullBoardEffect<BitSimpleState> effect_state_t;
+    effect_state_t neState(state);
+    nextMoves<WHITE,effect_state_t,false,true>(neState,0);
+  }
+    else if(simpleMode){
+      std::cerr << "nullBoardEffectMode" << std::endl;
+      typedef NullBoardEffect<SimpleBoard> effect_state_t;
+      effect_state_t neState(state);
+      nextMoves<WHITE,effect_state_t,false,true>(neState,0);
+    }
   clock_stop("total", moveCount+1);
   std::cerr << "maxLevel=" << maxLevel << ",moveCount=" << moveCount 
 	    << std::endl;

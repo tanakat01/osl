@@ -52,7 +52,11 @@ namespace osl
     void runRecord()
     {
       CPPUNIT_ASSERT(state.isConsistent(true));
-      CPPUNIT_ASSERT(stateByLock.isConsistent(true));
+      CPPUNIT_ASSERT(stateByLock.isConsistent(true) ||
+		     (std::cerr << "stateInconsistent " <<
+		      state << std::endl <<
+		      stateByLock << std::endl,0)
+		     );
       CPPUNIT_ASSERT_EQUAL(state, stateByLock);
       if (depth >= limit)
 	return;
@@ -60,13 +64,21 @@ namespace osl
 	if (verbose)
 	  std::cerr << ">> " << depth << " " << moves[depth] << "\n";
 	DoUndoMoveLock lock(stateByLock, moves[depth]);
-	ApplyMove::doUndoMove(state, moves[depth], Helper(this)); // ここでdepth 増える
+	Helper helper(this);
+	if(getPlayer(moves[depth])==BLACK)
+	  ApplyMove<BLACK>::doUndoMove(state, moves[depth], helper); // ここでdepth 増える
+	else
+	  ApplyMove<WHITE>::doUndoMove(state, moves[depth], helper); // ここでdepth 増える
 	--depth;
 	if (verbose)
 	  std::cerr << "<< " << depth << "\n";
       }
       CPPUNIT_ASSERT(state.isConsistent(true));
-      CPPUNIT_ASSERT(stateByLock.isConsistent(true));
+      CPPUNIT_ASSERT(stateByLock.isConsistent(true) ||
+		     (std::cerr << "stateInconsistent " <<
+		      state << std::endl <<
+		      stateByLock << std::endl,0)
+		     );
       CPPUNIT_ASSERT_EQUAL(state, stateByLock);
     }
   };

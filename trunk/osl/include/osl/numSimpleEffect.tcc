@@ -168,9 +168,16 @@ namespace osl
     Piece oldPiece;
     int num;
     PtypeO oldPtypeO, newPtypeO;
-    ApplyDoUndoSimpleMove<NumSimpleEffect<State> >
-      ::prologue(*this, from, to, promoteMask, 
-		 oldPiece, num, oldPtypeO, newPtypeO);
+    if(getTurn()==BLACK){
+      ApplyDoUndoSimpleMove<BLACK,NumSimpleEffect<State> >
+	::prologue(*this, from, to, promoteMask, 
+		   oldPiece, num, oldPtypeO, newPtypeO);
+    }
+    else{
+      ApplyDoUndoSimpleMove<WHITE,NumSimpleEffect<State> >
+	::prologue(*this, from, to, promoteMask, 
+		   oldPiece, num, oldPtypeO, newPtypeO);
+    }
     if (promoteMask!=0 && num < PtypeTraits<PAWN>::indexLimit)
       clearPawn(getTurn(),from);
   }
@@ -181,9 +188,16 @@ namespace osl
     Piece oldPiece;
     PtypeO oldPtypeO, capturePtypeO, newPtypeO;
     int num0, num1, num1Index, num1Mask;
-    ApplyDoUndoCaptureMove<NumSimpleEffect<State> >
-      ::prologue(*this, from, to, target, promoteMask, oldPiece, oldPtypeO, 
-		 capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask);
+    if(getTurn()==BLACK){
+      ApplyDoUndoCaptureMove<BLACK,NumSimpleEffect<State> >
+	::prologue(*this, from, to, target, promoteMask, oldPiece, oldPtypeO, 
+		   capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask);
+    }
+    else{
+      ApplyDoUndoCaptureMove<WHITE,NumSimpleEffect<State> >
+	::prologue(*this, from, to, target, promoteMask, oldPiece, oldPtypeO, 
+		   capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask);
+    }
     const Ptype capturePtype=getPtype(target);
     if (capturePtype==PAWN)
       clearPawn(alt(getTurn()),to);
@@ -197,12 +211,17 @@ namespace osl
     Piece oldPiece;
     PtypeO ptypeO;
     int num, numIndex, numLow;
-    ApplyDoUndoDropMove<NumSimpleEffect<State> >
-      ::prologue(*this, to, ptype, oldPiece, num, ptypeO, numIndex, numLow);
+    if(getTurn()==BLACK){
+      ApplyDoUndoDropMove<BLACK,NumSimpleEffect<State> >
+	::prologue(*this, to, ptype, oldPiece, num, ptypeO, numIndex, numLow);
+    }
+    else{
+      ApplyDoUndoDropMove<WHITE,NumSimpleEffect<State> >
+	::prologue(*this, to, ptype, oldPiece, num, ptypeO, numIndex, numLow);
+    }
     if (ptype==PAWN)
       setPawn(getTurn(),to);
   }
-
   template<class State>
   bool NumSimpleEffect<State>::isConsistent(bool showError) const
   {
@@ -279,8 +298,14 @@ namespace osl
 			 Position f, Position t, int promoteMask)
       : state(s), from(f), to(t)
     {
-      ApplyDoUndoSimpleMove<NumSimpleEffect<BaseState> >::
-	prologue(s, from, to, promoteMask, oldPiece, num, oldPtypeO, newPtypeO);
+      if(state.getTurn()==BLACK){
+	ApplyDoUndoSimpleMove<BLACK,NumSimpleEffect<BaseState> >::
+	  prologue(s, from, to, promoteMask, oldPiece, num, oldPtypeO, newPtypeO);
+      }
+      else{
+	ApplyDoUndoSimpleMove<WHITE,NumSimpleEffect<BaseState> >::
+	  prologue(s, from, to, promoteMask, oldPiece, num, oldPtypeO, newPtypeO);
+      }
       pawnPromotion = (promoteMask!=0) && (num < PtypeTraits<PAWN>::indexLimit);
       if (pawnPromotion)
 	s.clearPawn(s.getTurn(),from);
@@ -289,8 +314,14 @@ namespace osl
     {
       if (pawnPromotion)
 	state.setPawn(state.getTurn(),from);
-      ApplyDoUndoSimpleMove<NumSimpleEffect<BaseState> >::
-	epilogue(state, from, to, oldPiece, num, oldPtypeO, newPtypeO);
+      if(state.getTurn()==BLACK){
+	ApplyDoUndoSimpleMove<BLACK,NumSimpleEffect<BaseState> >::
+	  epilogue(state, from, to, oldPiece, num, oldPtypeO, newPtypeO);
+      }
+      else{
+	ApplyDoUndoSimpleMove<WHITE,NumSimpleEffect<BaseState> >::
+	  epilogue(state, from, to, oldPiece, num, oldPtypeO, newPtypeO);
+      }
     }
 
   };
@@ -310,8 +341,14 @@ namespace osl
     DoUndoMoveLockDrop(state_t& s, Position t, Ptype ptype)
       : state(s), to(t)
     {
-      ApplyDoUndoDropMove<NumSimpleEffect<BaseState> >::
-	prologue(s, to, ptype, oldPiece, num, ptypeO, numIndex, numLow);
+      if(state.getTurn()==BLACK){
+	ApplyDoUndoDropMove<BLACK,NumSimpleEffect<BaseState> >::
+	  prologue(s, to, ptype, oldPiece, num, ptypeO, numIndex, numLow);
+      }
+      else{
+	ApplyDoUndoDropMove<WHITE,NumSimpleEffect<BaseState> >::
+	  prologue(s, to, ptype, oldPiece, num, ptypeO, numIndex, numLow);
+      }
       pawnDrop = (ptype==PAWN);
       if (pawnDrop)
 	s.setPawn(s.getTurn(),to);
@@ -320,8 +357,14 @@ namespace osl
     {
       if (pawnDrop)
 	state.clearPawn(state.getTurn(),to);
-      ApplyDoUndoDropMove<NumSimpleEffect<BaseState> >::
-	epilogue(state, to, oldPiece, num, ptypeO, numIndex, numLow);
+      if(state.getTurn()==BLACK){
+	ApplyDoUndoDropMove<BLACK,NumSimpleEffect<BaseState> >::
+	  epilogue(state, to, oldPiece, num, ptypeO, numIndex, numLow);
+      }
+      else{
+	ApplyDoUndoDropMove<WHITE,NumSimpleEffect<BaseState> >::
+	  epilogue(state, to, oldPiece, num, ptypeO, numIndex, numLow);
+      }
     }
   };
 
@@ -344,9 +387,16 @@ namespace osl
 			  int promoteMask)
       : state(s), from(f), to(t), target(tg)
     {
-      ApplyDoUndoCaptureMove<NumSimpleEffect<BaseState> >::
-	prologue(s, from, to, target, promoteMask, oldPiece, oldPtypeO, 
-		 capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask);
+      if(state.getTurn()==BLACK){
+	ApplyDoUndoCaptureMove<BLACK,NumSimpleEffect<BaseState> >::
+	  prologue(s, from, to, target, promoteMask, oldPiece, oldPtypeO, 
+		   capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask);
+      }
+      else{
+	ApplyDoUndoCaptureMove<WHITE,NumSimpleEffect<BaseState> >::
+	  prologue(s, from, to, target, promoteMask, oldPiece, oldPtypeO, 
+		   capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask);
+      }
       capturePtype=getPtype(target);
       pawnCapture = (capturePtype==PAWN);
       if (pawnCapture)
@@ -361,10 +411,18 @@ namespace osl
 	state.setPawn(state.getTurn(),from);
       if (pawnCapture)
 	state.setPawn(alt(state.getTurn()),to);
-      ApplyDoUndoCaptureMove<NumSimpleEffect<BaseState> >::
-	epilogue(state, from, to, target, oldPiece, 
-		 oldPtypeO, capturePtypeO, newPtypeO, 
-		 num0, num1, num1Index,num1Mask);
+      if(state.getTurn()==BLACK){
+	ApplyDoUndoCaptureMove<BLACK,NumSimpleEffect<BaseState> >::
+	  epilogue(state, from, to, target, oldPiece, 
+		   oldPtypeO, capturePtypeO, newPtypeO, 
+		   num0, num1, num1Index,num1Mask);
+      }
+      else{
+	ApplyDoUndoCaptureMove<WHITE,NumSimpleEffect<BaseState> >::
+	  epilogue(state, from, to, target, oldPiece, 
+		   oldPtypeO, capturePtypeO, newPtypeO, 
+		   num0, num1, num1Index,num1Mask);
+      }
     }
   };
 } // namespace osl

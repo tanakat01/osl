@@ -22,7 +22,7 @@ CXXOPTFLAGS = -O0
 PROF = -pipe -Wall $(CXXOPTFLAGS) -g -DDEBUG
 else
 CXXOPTFLAGS = -O2 -frename-registers -funroll-loops -Winline
-PROF = -pipe -Wall $(CXXOPTFLAGS) -march=$(CPUTYPE) -fomit-frame-pointer -finline-limit=8000
+PROF = -pipe -Wall $(CXXOPTFLAGS) -march=$(CPUTYPE) -fomit-frame-pointer -finline-limit=12000
 ifdef RELEASE
 PROF += -DNDEBUG
 endif

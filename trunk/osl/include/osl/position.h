@@ -11,6 +11,10 @@ namespace osl {
     POSITION_SIZE=0x100
   };
   
+  static inline bool isOffBoard(Position pos){
+    return pos==OFFBOARD;
+  }
+
   template<typename Xmask>
   inline void setPos(Xmask& mask,const Position pos){
     set(mask,getX(pos));

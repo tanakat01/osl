@@ -6,9 +6,9 @@
 
 namespace osl
 {
-  template <class State>  struct ApplyDoUndoSimpleMove;
-  template <class State>  struct ApplyDoUndoCaptureMove;
-  template <class State>  struct ApplyDoUndoDropMove;
+  template <Player P,class State>  struct ApplyDoUndoSimpleMove;
+  template <Player P,class State>  struct ApplyDoUndoCaptureMove;
+  template <Player P,class State>  struct ApplyDoUndoDropMove;
   template <class State>  struct DoUndoMoveLockSimple;
   template <class State>  struct DoUndoMoveLockCapture;
   template <class State>  struct DoUndoMoveLockDrop;
@@ -24,9 +24,12 @@ namespace osl
   private:
     EvalT ev;
 
-    friend class ApplyDoUndoSimpleMove<EvalState>;
-    friend class ApplyDoUndoCaptureMove<EvalState>;
-    friend class ApplyDoUndoDropMove<EvalState>;
+    friend class ApplyDoUndoSimpleMove<BLACK,EvalState>;
+    friend class ApplyDoUndoCaptureMove<BLACK,EvalState>;
+    friend class ApplyDoUndoDropMove<BLACK,EvalState>;
+    friend class ApplyDoUndoSimpleMove<WHITE,EvalState>;
+    friend class ApplyDoUndoCaptureMove<WHITE,EvalState>;
+    friend class ApplyDoUndoDropMove<WHITE,EvalState>;
     friend class DoUndoMoveLockSimple<EvalState>;
     friend class DoUndoMoveLockCapture<EvalState>;
     friend class DoUndoMoveLockDrop<EvalState>;
@@ -49,7 +52,7 @@ namespace osl
       ev.doCaptureMove(*this,from,to,p1,promoteMask);
       State::doCaptureMove(from,to,p1,promoteMask);
     }
-    void doMove(Move move){ doMoveFun(*this,move);  }
+    void doMove(Move move){ doMoveFun(*this,move); }
     bool isConsistent(bool showError=true) const;
     int getVal() const { return ev.getVal(); }
     int pawnValue() const { return ev.pawnValue(); }
@@ -106,23 +109,23 @@ namespace osl
    * default 版に比べて 評価関数の再計算をサボっている 
    * EvalT にコピーに向かないものを使いたくなった時は memento パターンなどを使うのだろう
    */
-  template <typename Base, typename EvalT>
-  struct ApplyDoUndoSimpleMove<EvalState<Base,EvalT> >
+  template <Player P,typename Base, typename EvalT>
+  struct ApplyDoUndoSimpleMove<P,EvalState<Base,EvalT> >
   {
     typedef EvalState<Base,EvalT> state_t;
     template <typename F>
     static void doUndoSimpleMove(state_t& s,
-				 Position from, Position to, int promoteMask,F func)
+				 Position from, Position to, int promoteMask,F& func)
     {
       EvalT oldEval = s.ev;
       s.ev.doSimpleMove(s,from, to, promoteMask);
-      ApplyDoUndoSimpleMove<Base>::template doUndoSimpleMove<F>
+      ApplyDoUndoSimpleMove<P,Base>::template doUndoSimpleMove<F>
 	(s,from,to,promoteMask,func);
       s.ev = oldEval;
     }
   };
-  template <class Base, class EvalT>
-  struct ApplyDoUndoDropMove<EvalState<Base,EvalT> >
+  template <Player P,class Base, class EvalT>
+  struct ApplyDoUndoDropMove<P,EvalState<Base,EvalT> >
   {
     typedef EvalState<Base,EvalT> state_t;
     template <typename F>
@@ -131,13 +134,13 @@ namespace osl
     {
       EvalT oldEval = s.ev;
       s.ev.doDropMove(s,to,ptype);
-      ApplyDoUndoDropMove<Base>::template doUndoDropMove<F>
+      ApplyDoUndoDropMove<P,Base>::template doUndoDropMove<F>
 	(s,to,ptype,func);
       s.ev = oldEval;
     }
   };
-  template <class Base, class EvalT>
-  struct ApplyDoUndoCaptureMove<EvalState<Base,EvalT> >
+  template <Player P,class Base, class EvalT>
+  struct ApplyDoUndoCaptureMove<P,EvalState<Base,EvalT> >
   {
     typedef EvalState<Base,EvalT> state_t;
     template <typename F>
@@ -146,7 +149,7 @@ namespace osl
     {
       EvalT oldEval = s.ev;
       s.ev.doCaptureMove(s, from, to, p1, promoteMask);
-      ApplyDoUndoCaptureMove<Base>::template doUndoCaptureMove<F>
+      ApplyDoUndoCaptureMove<P,Base>::template doUndoCaptureMove<F>
 	(s, from, to, p1, promoteMask, func);
       s.ev = oldEval;
     }

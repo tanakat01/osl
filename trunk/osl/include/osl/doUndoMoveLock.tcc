@@ -7,6 +7,7 @@
 #include "osl/piece.h"
 #include "osl/position.h"
 #include "osl/ptype.h"
+#include "osl/player.h"
 
 template <class State>
 osl::DoUndoMoveLock::DoUndoMoveLock(State& s, osl::Move move) : state(s)
@@ -27,15 +28,15 @@ osl::DoUndoMoveLock::DoUndoMoveLock(State& s, osl::Move move) : state(s)
     if (captured != PIECE_EMPTY)
     {
       cleaner.reset(new DoUndoMoveLockCapture<State>
-		    (s,from,to,captured,getPromoteMask(move)));
+		      (s,from,to,captured,getPromoteMask(move)));
     }
     else
     {
       cleaner.reset(new DoUndoMoveLockSimple<State>
-		    (s,from,to,getPromoteMask(move)));
+		      (s,from,to,getPromoteMask(move)));
     }
   }
-  state.setTurn(alt(state.getTurn()));
+  state.changeTurn();
 }
 
 #endif /* _DOUNDOMOVELOCK_TCC */
