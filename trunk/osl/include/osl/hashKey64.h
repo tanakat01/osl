@@ -8,6 +8,7 @@
 #include "osl/pieceStand.h"
 #include "osl/simpleState.h"
 #include "osl/carray.h"
+#include "osl/mtRandom.h"
 
 namespace osl
 {
@@ -25,7 +26,7 @@ namespace osl
   {
   private:
     CArray<unsigned long long,2> v;
-    // public: 
+  public: 
     // HashKey32 に比べてビット数が少ないので直すまで使用禁止
     /** make zero initialized key */
     HashKey64()
@@ -33,7 +34,8 @@ namespace osl
       v[0]=0uLL;
       v[1]=0uLL;
     }
-    HashKey64(unsigned int v0,unsigned int v1,unsigned int v2, unsigned int v3)
+    HashKey64(unsigned int v0,unsigned int v1,unsigned int v2, 
+	      unsigned int v3,unsigned int v4,unsigned int v5)
     {
       v[0]=(static_cast<unsigned long long>(v1)<<32uLL)|
 	static_cast<unsigned long long>(v0);
@@ -80,13 +82,13 @@ namespace osl
       assert(i<2);
       return v[i]; 
     }
-    void setValue(int i,unsigned long long val) {
-      assert(i<2);
-      v[i]=val; 
-    }
-
     int size() const{
       return 2;
+    }
+    void setRandom(){
+      v[0]=(((unsigned long long)mtRandom()&0xffffffffuLL)<<32)|
+    (((unsigned long long)mtRandom()&0xffffffffuLL) & (~1)); // 下位一ビットは手番用途に開けておく
+      v[1]=(((unsigned long long)mtRandom()&0xffffffffuLL)<<32); // reserved for PieceStand
     }
     static HashKey64 calcHash(const SimpleState& state);
 

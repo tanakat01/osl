@@ -3,6 +3,7 @@
 #ifndef _HASH_KEY32_H
 #define _HASH_KEY32_H
 
+#include "osl/mtRandom.h"
 #include "osl/piece.h"
 #include "osl/move.h"
 #include "osl/pieceStand.h"
@@ -84,12 +85,18 @@ namespace osl
       assert(i<v.capacity()); 
       return v[i]; 
     }
-    void setValue(int i,unsigned int val) { v[i]=val; }
     size_t size() const
     {
       return v.capacity();
     }
-
+    void setRandom(){
+      v[0]=((unsigned int)mtRandom() & (~1)); // 下位一ビットは手番用途に開けておく
+      v[1]=(unsigned int)mtRandom(); 
+      v[2]=0;			// reserved for PieceStand
+      v[3]=(unsigned int)mtRandom();
+      v[4]=(unsigned int)mtRandom();
+      v[5]=(unsigned int)mtRandom();
+    }
   };
 
   inline bool operator==(const HashKey32& l,const HashKey32& r)

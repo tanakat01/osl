@@ -3,8 +3,10 @@
 #include "osl/addEffectTable.h"
 #include "osl/effectPass.h"
 #include "osl/liberty8Table.h"
+#include "osl/mtRandom.h"
 
 namespace osl{
+  boost::mt11213b mtRandom;
   PtypeTable ptypeTable;
   DirectionTable directionTable;
 // ptypeTable -> ptypeOToEffectPass
