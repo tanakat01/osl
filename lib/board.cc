@@ -1,4 +1,5 @@
 #include "board.h"
+BoardTable const boardTable;
 std::ostream& operator<<(std::ostream& os,const Position pos){
   if(pos==OFFBOARD)
     return os << "OFF";

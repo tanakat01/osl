@@ -1,9 +1,9 @@
 # Makefile.mf
 
-  CXX      = g++
+ CXX      = g++
 # CXX = icc
 #
- DEBUG = true
+# DEBUG = true
 
 
 INCLUDES =  -I/usr/local/lib/glib/include -I/usr/lib/glib/include -I/usr/include/gtk-1.2/ -I/usr/include/glib-1.2/
@@ -15,7 +15,7 @@ ifeq ($(CXX),icc)
 ifdef DEBUG
 PROF = -w1 -O0  -DDEBUG
 else
-PROF = -w1 -O3 -wp_ipo -ipo_obj -unroll8 -DNDEBUG -prof_gen
+PROF = -w1 -O3 -wp_ipo -ipo_obj -unroll8 -DNDEBUG -prof_use
 endif
 L_FLAGS +=  -L/opt/intel/compiler60/ia32/lib
 else
