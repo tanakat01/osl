@@ -11,17 +11,29 @@
 #else
 #  error "slist?"
 #endif
+#include <cassert>
+
 namespace osl
 {
   struct MoveMapKey
   {
     static size_t makeKey(Move m)
     {
+      assert(m);
       const Position from = getFrom(m);
       if (from)
-	return PositionCompressor::compress(from);
-      const Ptype ptype = getPtype(m);
-      return 82 + ptype - GOLD;	// 王は持駒にならない
+	return PositionCompressor::compress(from) - 1;
+      // drop
+      return PositionCompressor::compress(getTo(m)) - 1;
+    }
+  };
+
+  template <class T>
+  struct DefaultConstruction
+  {
+    T operator()() const
+    {
+      return T();
     }
   };
   
@@ -30,19 +42,31 @@ namespace osl
    * T は getMove() で move が帰ってくる型．
    * 例えば MoveLogProb
    *
+   * pair<Move,X> の様にしなかったのは，X の中にMove を中に置いたほう
+   * が object layout で得をする事があるかもしれないという判断。
+   *
    * chain hash のようなデータ構造で
-   * key は move の from ([0,81]移動の場合)もしくは駒の種類([82,89]駒打の場合)
+   * key は [0,80] で move の from (移動の場合)もしくは to (駒打の場合)
+   * (1,1) を 0, (9,9) を 80 に対応させる
+   *
+   * MOVE_INVALID を sentinel にしているので要素としては使用不可。
    */
-  template <class T>
+  template <class T, class SentinelMaker = DefaultConstruction<T> >
   class MoveMap
   {
   public:
     typedef __gnu_cxx::slist<T> list_t;
-    static const size_t MaxIndex = 89;
+    static const size_t MaxIndex = 81;
   private:
-    typedef CArray<list_t, MaxIndex> array_t;
+    typedef CArray<list_t, MaxIndex+1> array_t;	// 最後は番兵
     array_t array;
   public:
+    MoveMap()
+    {
+      const T sentinel = SentinelMaker()();
+      assert(sentinel.getMove() == MOVE_INVALID);
+      array[MaxIndex].push_front(sentinel);
+    }
     /**
      * 既に同じ要素がないことを前提に，新規にエントリを作る
      * 前提が満たされていない場合 map としては破綻する
@@ -58,7 +82,7 @@ namespace osl
     /**
      * 既に同じ要素があれば上書きする，なければ新規に作る
      */
-    T* insertOrAssign(const T& element)
+    T* assign(const T& element)
     {
       const Move m = element.getMove();
       const int index = MoveMapKey::makeKey(m);
@@ -96,23 +120,63 @@ namespace osl
       }
       return 0;
     }
-#if 0
+#if 1
     class iterator;
     friend class iterator;
     struct iterator
     {
-      typename array_t::iterator array_iter;
-      typename list_t::iterator list_iter;
+      typedef list_t* array_iter_t;
+      typedef typename list_t::iterator list_iter_t;
+      array_iter_t array_iter;
+      list_iter_t list_iter;
+
+      void advance()
+      {
+	while (list_iter == array_iter->end())
+	{
+	  ++array_iter;
+	  list_iter = array_iter->begin();
+	}
+	if (list_iter->getMove() == MOVE_INVALID)
+	  list_iter = array_iter->end();
+      }
+
+      explicit iterator(array_iter_t a)	// begin 用
+	: array_iter(a), list_iter(a->begin())
+      {
+	advance();
+      }
+      explicit iterator(list_iter_t l)	// begin 用
+	: array_iter(0), list_iter(l)
+      {
+      }
+
       T& operator*() { return *list_iter; }
       T& operator->() { return *list_iter; }
       iterator& operator++()
       {
-	eeto;
+	++list_iter;
+	advance();
 	return *this;
       }
+      bool operator==(const iterator& r)
+      {
+	return list_iter == r.list_iter;
+      }
+      bool operator!=(const iterator& r)
+      {
+	return ! (operator==(r));
+      }
     };				// iterator
-#endif      
-    
+    iterator begin()
+    {
+      return iterator(array.begin());
+    }
+    iterator end()
+    {
+      return iterator((array.begin()+MaxIndex)->end());
+    }
+#endif
   };
 } // namespace osl
 

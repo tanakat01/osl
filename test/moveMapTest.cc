@@ -11,11 +11,15 @@ class moveMapTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testCreation);
   CPPUNIT_TEST(testInsert);
   CPPUNIT_TEST(testKey);
+#if 1
+  CPPUNIT_TEST(testIteration);
+#endif
   CPPUNIT_TEST_SUITE_END();
 public:
   void testCreation();
   void testInsert();
   void testKey();
+  void testIteration();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(moveMapTest);
@@ -31,12 +35,12 @@ void moveMapTest::testInsert()
   const Move m61hi = newDrop(newPosition(6,1),ROOK,BLACK);
   MoveLogProb m1(m61hi, 100);
   CPPUNIT_ASSERT(! map.find(m1.getMove()));
-  map.insertOrAssign(m1);
+  map.assign(m1);
   CPPUNIT_ASSERT(map.find(m1.getMove()));
   CPPUNIT_ASSERT_EQUAL(m1, *map.find(m1.getMove()));
 
   MoveLogProb m2(m61hi, 200);
-  map.insertOrAssign(m2);
+  map.assign(m2);
   CPPUNIT_ASSERT_EQUAL(m2, *map.find(m2.getMove()));
 }
 
@@ -56,17 +60,18 @@ void moveMapTest::testKey()
       const size_t index = MoveMapKey::makeKey(m);
       CPPUNIT_ASSERT(s.find(index) == s.end());
       s.insert(index);
+      const Move md = newDrop(pos, PAWN, BLACK);
+      CPPUNIT_ASSERT_EQUAL(index, MoveMapKey::makeKey(md));
     }
   }
-  for (int p=GOLD; p<=ROOK; ++p)
-  {
-    const Move m = newDrop(newPosition(5,5), static_cast<Ptype>(p), BLACK);
-    const size_t index = MoveMapKey::makeKey(m);
-    CPPUNIT_ASSERT(s.find(index) == s.end());
-    s.insert(index);
-  }
 }
-
+#if 1
+void moveMapTest::testIteration()
+{
+  MoveMap<MoveLogProb> map;
+  CPPUNIT_ASSERT(map.begin() == map.end());
+}
+#endif
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
