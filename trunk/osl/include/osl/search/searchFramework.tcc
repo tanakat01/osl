@@ -215,7 +215,7 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
        : 1);
 #else
   int checkMateMax = 1;
-  if (record && (curDepth() == 1))
+  if (record && (curDepth() == 1) && (rootLimit >= 800))
     checkMateMax = checkmate::limitToCheckCount(3500);
   else if (record && (curDepth() == 2))
     checkMateMax = 1000;
