@@ -1,7 +1,7 @@
 #include <iterator>
-#include "piece.h"
-#include "move.h"
-
+#include <osl/piece.h>
+#include <osl/move.h>
+namespace osl{
 std::ostream& operator<<(std::ostream& os,const Move move){
   Player turn=getPlayer(move);
   Ptype capturePtype=getCapturePtype(move);
@@ -27,3 +27,5 @@ std::ostream& operator<<(std::ostream& os,const std::vector<Move>& moves){
   copy(moves.begin(),moves.end(),std::ostream_iterator<Move>(os,"\n  "));
   return os << ")" << std::endl;
 }
+
+} //namespace osl

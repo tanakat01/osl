@@ -1,5 +1,6 @@
 #include <iostream>
 #include "directionTest.h"
+using namespace osl;
 
 template<int i>
 static void showDirect(){

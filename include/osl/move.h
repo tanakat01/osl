@@ -1,0 +1,71 @@
+#ifndef _MOVE_H
+#define _MOVE_H
+#include <iostream>
+#include <vector>
+#include "board.h"
+#include "player.h"
+#include "ptype.h"
+namespace osl{
+/* 圧縮していない moveの表現 */
+/* Pieceとpromotepをそろえる */
+/* 下位から */
+/* from     : 8 bit */
+/* to       : 8 bit */
+/* dummy    : 3 bit */
+/* promote? : 1 bit  */
+/* capture ptype    : 4 bit */
+/* ptype    : 4 bit */
+/* owner    : signed */
+
+enum Move{
+  MOVE_MIN=0x8000000,
+  MOVE_MAX=0x7ffffff,
+};
+
+inline Move newMove(Position from, Position to, Ptype ptype,
+			   Ptype capturePtype, bool isPromoteMove,
+			   Player player){
+  return static_cast<Move>(static_cast<unsigned int>(from)|
+			   (static_cast<unsigned int>(to)<<8)|
+			   (static_cast<unsigned int>(isPromoteMove)<<19)|
+			   (static_cast<unsigned int>(capturePtype)<<20)|
+			   (static_cast<unsigned int>(ptype)<<24)|
+			   (static_cast<int>(player)<<28));
+}
+
+inline Move newPut(Position to,Ptype ptype,Player player){
+  return newMove(OFFBOARD,to,ptype,PTYPE_EMPTY,false,player);
+}
+
+inline Position getFrom(Move move){
+  return static_cast<Position>(static_cast<int>(move)&0xff);
+}
+
+inline Position getTo(Move move){
+  return static_cast<Position>((static_cast<int>(move)>>8)&0xff);
+}
+
+inline int getPromoteMask(Move move){
+  return (static_cast<int>(move)&(1<<19));
+}
+
+inline Ptype getPtype(Move move){
+  return static_cast<Ptype>((static_cast<int>(move)>>24)&0xf);
+}
+
+inline Ptype getCapturePtype(Move move){
+  return static_cast<Ptype>((static_cast<int>(move)>>20)&0xf);
+}
+
+inline Player getPlayer(Move move){
+  return static_cast<Player>(static_cast<int>(move)>>28);
+}
+
+inline bool operator<(Move lhs,Move rhs){
+  return static_cast<int>(lhs) < static_cast<int>(rhs);
+}
+
+std::ostream& operator<<(std::ostream& os,const Move move);
+std::ostream& operator<<(std::ostream& os,const std::vector<Move>& moves);
+}
+#endif /* _MOVE_H */

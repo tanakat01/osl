@@ -1,6 +1,6 @@
 #include <iostream>
-#include "piece.h"
-
+#include <osl/piece.h>
+namespace osl{
 const NumTable numTable;
 #if 0
 const NumToPtypeTable numToPtype;
@@ -71,3 +71,4 @@ std::ostream& operator<<(std::ostream& os,const PieceMask pieceMask){
   return os << ')';
 }
 
+} // namespace osl

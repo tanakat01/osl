@@ -1,5 +1,6 @@
 #include <iomanip>
 #include "boardTest.h"
+using namespace osl;
 
 void boardTest::testShow(){
   Position p0=newPosition(2,3);
