@@ -46,7 +46,7 @@ namespace osl
     
     T const& operator[] (size_t i) const
     {
-      assert(i < Capacity);
+      assert(i < size());
       return elements[i];
     }
     const_iterator begin() const { return &elements[0]; }
@@ -56,7 +56,7 @@ namespace osl
      * この操作をおこなうとuniqueではなくなる
      */
     void replace(size_t i,T const& element){
-      assert(i < Capacity);
+      assert(i < size());
       element[i]=element;
     }
 

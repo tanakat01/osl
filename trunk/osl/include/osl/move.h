@@ -20,9 +20,9 @@ namespace osl{
 enum Move{
   MOVE_INVALID=0,
   /** 32bit 確保するためのおまじない */
-  MOVE_MIN=-0x7ffffff,
+  MOVE_MIN=-0x7fffffff,
   /** 32bit 確保するためのおまじない */
-  MOVE_MAX=0x7ffffff,
+  MOVE_MAX=0x7fffffff,
 };
 
 /** 一局面辺りの合法手の最大値 
