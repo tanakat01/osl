@@ -29,6 +29,7 @@ namespace osl
 	}
 	~VisitLock()
 	{
+	  check_assert (record->isVisited()||std::cerr << record << "\n");
 	  record->resetVisited();
 	}
       };
