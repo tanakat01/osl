@@ -44,7 +44,6 @@ namespace osl
       }
       /** 
        * oracle に基づき詰んでいるかどうかを判定する
-       * TODO: lastMove
        * @param P 攻撃側
        * @param state に alt(P) に対して王手がかかっていること
        */

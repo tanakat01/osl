@@ -385,6 +385,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
       if (! record->filter.isTarget(MoveFlags::Interpose))
       {
 	record->filter.addTarget(MoveFlags::Interpose);
+	record->useMaxInsteadOfSum = true;
 	for (CheckMoveList::iterator p=record->moves.begin(); 
 	     p!=record->moves.end(); ++p)
 	{
@@ -400,9 +401,16 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 	  }
 	}
       }
+      if ((! bestMove) && (! record->filter.isTarget(MoveFlags::Upward)))
+      {
+	record->filter.addTarget(MoveFlags::Upward);
+	record->useMaxInsteadOfSum = true;
+	continue;
+      }
       if (! bestMove)
       {
 	CheckMateRecorder::setLeaveReason("no unsolved moves");
+	check_assert(getProof(record->bestResultInSolved) == 0);
 	record->propagateCheckMate(record->bestResultInSolved);
 	return;
       }
