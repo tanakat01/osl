@@ -78,6 +78,7 @@ void effectTest::testShow(){
 typedef EffectState<BitSimpleState,NullPieceEffect> PieceEffectState;
 typedef EffectState<BitSimpleState,NullBoardEffect> BoardEffectState;
 typedef EffectState<BitSimpleState,NumBitmapEffectTable<BitSimpleState> > NumEffectState;
+typedef EffectState<BitSimpleState,NumSimpleEffectTable<BitSimpleState> > NumSimpleState;
 typedef EffectState<BitSimpleState,RotBitmap<BitSimpleState> > RotEffectState;
 typedef EffectState<BitSimpleState,RotEager<BitSimpleState> > EagerEffectState;
 
@@ -154,6 +155,7 @@ static void testFile(const std::string& fileName){
   PieceEffectState pState(state);
   BoardEffectState bState(state);
   NumEffectState eState(state);
+  NumSimpleState nState(state);
   RotEffectState rState(state);
   EagerEffectState reState(state);
   //  RotEffectState1 rState1(state);
@@ -162,11 +164,13 @@ static void testFile(const std::string& fileName){
     pState.doMove(move);
     bState.doMove(move);
     eState.doMove(move);
+    nState.doMove(move);
     //state.doMove(move);
     rState.doMove(move);
     reState.doMove(move);
     //    rState1.doMove(move);
     CPPUNIT_ASSERT(eState.isConsistent(true) || (std::cout << eState << std::endl, 0));
+    CPPUNIT_ASSERT(nState.isConsistent(true) || (std::cout << nState << std::endl, 0));
     CPPUNIT_ASSERT(bState.isConsistent(true) || (std::cout << bState << std::endl, 0));
     CPPUNIT_ASSERT(rState.isConsistent(true) || (std::cout << rState << std::endl, 0));
     CPPUNIT_ASSERT(reState.isConsistent(true) || (std::cout << reState << std::endl, 0));
@@ -183,6 +187,8 @@ static void testFile(const std::string& fileName){
 	CPPUNIT_ASSERT(reState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << dummy(state) << reState << pos << "," << move << "," << WHITE <<std::endl,0));
 	CPPUNIT_ASSERT(eState.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << eState << pos << "," << move << "," << BLACK << std::endl,0));
 	CPPUNIT_ASSERT(eState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << eState << pos << "," << move << "," << WHITE <<std::endl,0));
+	CPPUNIT_ASSERT(nState.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << eState << pos << "," << move << "," << BLACK << std::endl,0));
+	CPPUNIT_ASSERT(nState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << eState << pos << "," << move << "," << WHITE <<std::endl,0));
 	CPPUNIT_ASSERT(rState.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << rState << pos << "," << move << "," << BLACK <<std::endl,0));
 	CPPUNIT_ASSERT(rState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << rState << pos << "," << move << "," << WHITE <<std::endl,0));
 	//	CPPUNIT_ASSERT(rState1.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << rState1 << pos << "," << move << "," << BLACK <<std::endl,0));
@@ -198,6 +204,8 @@ static void testFile(const std::string& fileName){
     CPPUNIT_ASSERT(bState.isConsistent(true));
     eState.undoMove(move);
     CPPUNIT_ASSERT(eState.isConsistent(true));
+    nState.undoMove(move);
+    CPPUNIT_ASSERT(nState.isConsistent(true));
     rState.undoMove(move);
     //    rState1.undoMove(move);
     CPPUNIT_ASSERT(rState.isConsistent(true) || (std::cout << rState << std::endl, 0));
@@ -212,6 +220,8 @@ static void testFile(const std::string& fileName){
 	CPPUNIT_ASSERT(bState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << bState << pos << "," << move <<std::endl,0));
 	CPPUNIT_ASSERT(eState.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << eState << pos << "," << move <<std::endl,0));
 	CPPUNIT_ASSERT(eState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << eState << pos << "," << move <<std::endl,0));
+	CPPUNIT_ASSERT(nState.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << nState << pos << "," << move <<std::endl,0));
+	CPPUNIT_ASSERT(nState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << nState << pos << "," << move <<std::endl,0));
 	CPPUNIT_ASSERT(rState.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << rState << pos << "," << move <<std::endl,0));
 	CPPUNIT_ASSERT(rState.hasEffectBy(WHITE,pos) == pState.hasEffectBy(WHITE,pos) || (std::cout << state << rState << pos << "," << move <<std::endl,0));
 	CPPUNIT_ASSERT(reState.hasEffectBy(BLACK,pos) == pState.hasEffectBy(BLACK,pos) || (std::cout << state << reState << pos << "," << move <<std::endl,0));
@@ -233,7 +243,7 @@ static void testFile(const std::string& fileName){
 }
 
 void effectTest::testCsaFiles(){
-#if 0
+#if 1
   std::ifstream ifs("./kifdat/FILES");
   while(!ifs.eof()){
     std::string fileName;
@@ -296,6 +306,9 @@ static void testFileSpeed(const std::string& fileName){
   NumEffectState eState(state);
   timeMoves<NumEffectState>("NumEffectState",eState,moves);
 
+  NumSimpleState nState(state);
+  timeMoves<NumSimpleState>("NumSimpleState",nState,moves);
+
   RotEffectState rState(state);
   timeMoves<RotEffectState>("RotEffectState",rState,moves);
 
@@ -328,6 +341,7 @@ static void testFileSpeed(const std::string& fileName){
   timeMovesEffect<PieceEffectState>("PieceEffectState(effect)",pState,moves);
   timeMovesEffect<BoardEffectState>("BoardEffectState(effect)",bState,moves);
   timeMovesEffect<NumEffectState>("NumEffectState(effect)",eState,moves);
+  timeMovesEffect<NumSimpleState>("NumSimpleState(effect)",nState,moves);
   //  timeMovesEffect<BitSimpleState>("BitSimpleState(effect)",state,moves);
   timeMovesEffect<RotEffectState>("RotEffectState(effect)",rState,moves);
   timeMovesEffect<EagerEffectState>("EagerEffectState(effect)",reState,moves);
