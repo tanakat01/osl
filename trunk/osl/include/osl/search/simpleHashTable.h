@@ -44,7 +44,7 @@ namespace osl
        * @param capacity 表に保持する最大局面
        * @param minimumRecordLimit recordUpperBound, recordLowerBound において
        *    limit がこれ未満のものは登録要求を無視する.
-       *    取り合いも記録する場合は0 にする
+       *    末端の静止探索も記録する場合はマイナスにする
        */
       explicit SimpleHashTable(unsigned int capacity=100000, 
 			       int minimumRecordLimit=0,
@@ -65,10 +65,6 @@ namespace osl
        * @throw TableFull
        */
       SimpleHashRecord *allocate(const HashKey& key, int limit);
-      /**
-       * 取り合い用のエントリを返す
-       */
-      QuiescenceRecord *allocate(const HashKey& key);
       /**
        * 表を探す．新たに登録する事はない
        * @return 存在しなければ0

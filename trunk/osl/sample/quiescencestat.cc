@@ -24,19 +24,21 @@ void usage(const char *program_name)
   exit(1);
 }
 
+int depth = -4;
 int main(int argc, char **argv)
 {
   const char *program_name = argv[0];
   bool error_flag = false;
 
-  // extern char *optarg;
+  extern char *optarg;
   extern int optind;
-    
   char c;
-  while ((c = getopt(argc, argv, "vh")) != EOF)
+  while ((c = getopt(argc, argv, "d:vh")) != EOF)
   {
     switch(c)
     {
+    case 'd':	depth = atoi(optarg);
+      break;
     default:	error_flag = true;
     }
   }
@@ -46,6 +48,7 @@ int main(int argc, char **argv)
   if (error_flag || (argc < 1))
     usage(program_name);
 
+  std::cerr << "using table record depth " << depth << "\n";
   for (int i=0; i<argc; ++i)
   {
     qsearch(argv[i]);
@@ -60,7 +63,7 @@ void qsearch(const char *filename)
 
   typedef QuiescenceSearch<HashEffectState,PieceEval> qsearch_t;
 
-  SimpleHashTable table(100000,0,true);
+  SimpleHashTable table(100000,depth,true);
   SimpleHashTable nulltable(0,0,true);
   qsearch_t qs(state, table);
   qsearch_t qsnull(state, nulltable);
