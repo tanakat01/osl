@@ -4,6 +4,7 @@
 #define _CHECKMATE_FUNCTIONS_H
 
 #include "osl/move.h"
+#include "osl/checkmate/libertyEstimator.h"
 #include <iosfwd>
 namespace osl
 {
@@ -147,10 +148,20 @@ namespace osl
 			    unsigned int& proofNumber, 
 			    unsigned int& disProofNumber)
 	{
+#if 0	  
 	  double p, d;
 	  Estimator::attackH(attacker, s, move, p, d);
 	  proofNumber = truncate(p);
 	  disProofNumber = truncate(d);
+#endif
+#if 1
+	  {
+	    unsigned int p, d;
+	    PureLibertyEstimator::attackH(attacker, s, move, p, d);
+	    proofNumber = p;
+	    disProofNumber = d;
+	  }
+#endif
 	}
 	template <class State>
 	static void defenseH(Player attacker, const State& s, Move move, 

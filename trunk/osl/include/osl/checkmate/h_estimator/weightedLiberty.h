@@ -38,16 +38,6 @@ namespace osl
 	  result += value(effect, DR);
 	  return result;
 	}
-      };
-      
-      /**
-       * 玉の周りの利きに基づいた予想.
-       * TODO: 指手の後の利きを求める高速なルーチンがほしい
-       * そうすれば，const_cast が不要に．
-       */
-      struct WeightedLiberty3x3
-      {
-	static LibertyWeight3x3 proofWeights, disproofWeights;
 	template <class State>
 	static bool getEffect(const State& state, Player attacker, Player defender,
 			      Position kingPosition, Direction dir)
@@ -72,14 +62,24 @@ namespace osl
 	  effect[D]  = getEffect(state, attacker, defender, pos, D);
 	  effect[DR] = getEffect(state, attacker, defender, pos, DR);
 	}
-
+      };
+      
+      /**
+       * 玉の周りの利きに基づいた予想.
+       * TODO: 指手の後の利きを求める高速なルーチンがほしい
+       * そうすれば，const_cast が不要に．
+       */
+      struct WeightedLiberty3x3
+      {
+	static LibertyWeight3x3 proofWeights, disproofWeights;
 	template <class State>
 	static void attackH(Player attacker, const State& state, Move move, 
 			    double& proofNumber, 
 			    double& disProofNumber)
 	{
 	  bool effect[SHORT_DIRECTION_MAX];
-	  getEffect(attacker, const_cast<State&>(state), move, effect);
+	  LibertyWeight3x3::getEffect
+	    (attacker, const_cast<State&>(state), move, effect);
 
 	  proofNumber = proofWeights.eval(effect);
 	  disProofNumber = disproofWeights.eval(effect);
@@ -91,7 +91,8 @@ namespace osl
 			     double& disProofNumber)
 	{
 	  bool effect[SHORT_DIRECTION_MAX];
-	  getEffect(attacker, const_cast<State&>(state), move, effect);
+	  LibertyWeight3x3::getEffect
+	    (attacker, const_cast<State&>(state), move, effect);
 
 	  proofNumber = proofWeights.eval(effect);
 	  disProofNumber = disproofWeights.eval(effect);
