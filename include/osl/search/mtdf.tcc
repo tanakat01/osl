@@ -542,7 +542,13 @@ triageMovesSpeculatively(SearchMoveSorter<P>& higher_moves, int limit,
     SearchMoveSorter<P> next_jobs;
     typename SearchMoveSorter<P>::iterator p = higher_moves.begin();
     const int best_value = p->first;
-    threshold = (best_value + jump + eval::delta(P));
+    if (base_t::isWinValue(P, best_value))
+    {
+      // 十分高ければもうどの手でも良い(現在は詰みを見つけたとき)
+      break;
+    }
+    threshold = EvalTraits<P>::min(base_t::winThreshold(alt(P)),
+				   best_value + jump + eval::delta(P));
 
     if (base_t::table->isVerbose())
     {
