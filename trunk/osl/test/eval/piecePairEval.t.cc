@@ -1,6 +1,7 @@
 /* piecePairEvalTest.cc
  */
-#include "recursiveDoUndoMove.h"
+#include "../recursiveDoUndoMove.h"
+#include "../doUndoMoveLockTest.h"
 #define PIECE_PAIR_EXTRA_DEBUG
 #include "osl/eval/piecePairEval.h"
 #include "osl/state/pairEvalHashEffectState.h"
@@ -9,7 +10,6 @@
 
 #include "osl/apply_move/doUndoMoveLock.h"
 #include "osl/apply_move/doUndoMoveStack.h"
-#include "doUndoMoveLockTest.h"
 
 // 以下は lib で DoUndoMoveLock(PairEvalHashEffectState,..)
 // を instantiate していないために必要

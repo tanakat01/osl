@@ -1,10 +1,10 @@
-#include "recursiveDoUndoMove.h"
+#include "../recursiveDoUndoMove.h"
+#include "../doUndoMoveLockTest.h"
 #include "osl/state/simpleState.h"
 #include "osl/state/evalHashEffectState.h"
 #include "osl/record/record.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
-#include "doUndoMoveLockTest.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
