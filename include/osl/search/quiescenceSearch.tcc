@@ -384,7 +384,7 @@ search(int alpha, int beta, eval_t ev, Move last_move)
   
   // 自殺手を手生成でフィルタすると遅くなるので動かしてからチェック
   if (EffectUtil::isKingInCheck(alt(P), state))
-    return base_t::winByCheckmate(P);
+    return base_t::minusInfty(alt(P));
 
   QuiescenceRecord *record = qallocate(table, state, depth()-QSearchTraits::MaxDepth);
   int result;
@@ -739,7 +739,7 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
   ++node_count;
   assert(EvalTraits<P>::notLessThan(beta, alpha));
   if (EffectUtil::isKingInCheck(alt(P), state))
-    return base_t::winByCheckmate(P);
+    return base_t::minusInfty(alt(P));
 
   const Position last_to = last_move.to();
   MoveVector moves;

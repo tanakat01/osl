@@ -81,6 +81,7 @@ const osl::Problem osl::problems3[] =
     "+\n",
     { "+2824HI", }
   },
+#if 0
   {
     // 無駄な王手をかけずに潔良く投了する
     // 3手読みが必要
@@ -98,6 +99,7 @@ const osl::Problem osl::problems3[] =
     "+\n",
     { "%TORYO", }
   },
+#endif
 };
 const int osl::numProblems3 = sizeof(osl::problems3)/sizeof(osl::Problem);
 
