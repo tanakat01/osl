@@ -1,6 +1,7 @@
 #include "osl/dualCheckMateSearcher.h"
 #include "osl/hashEffectState.h"
 #include "osl/checkTableAnalyzer.h"
+#include "osl/checkHashTable.h"
 #include "osl/checkHashRecord.h"
 #include "osl/csaString.h"
 #include "osl/perfmon.h"
@@ -130,7 +131,7 @@ void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
       {
 	std::cerr << "lose\n";
 	CheckTableAnalyzer analyzer;
-	const SimpleCheckHashTable& table = searcher.getTable(alt(P));
+	const CheckHashTable& table = searcher.getTable(alt(P));
 	const CheckHashRecord *record = table.find(state.getHash());
 	std::cerr << "proof tree " << analyzer.proofTreeSize(record,false)
 		  << "\n";
@@ -140,7 +141,7 @@ void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
       }
       else
       {
-	const SimpleCheckHashTable& table = searcher.getTable(alt(P));
+	const CheckHashTable& table = searcher.getTable(alt(P));
 	const CheckHashRecord *record = table.find(state.getHash());
 	assert(record);
 	if (isFinal(record->proofDisProof))
@@ -170,7 +171,7 @@ void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
       {
 	std::cerr << "win by " << checkMateMove << "\n";
 	CheckTableAnalyzer analyzer;
-	const SimpleCheckHashTable& table = searcher.getTable(P);
+	const CheckHashTable& table = searcher.getTable(P);
 	const CheckHashRecord *record = table.find(state.getHash());
 	std::cerr << "proof tree " << analyzer.proofTreeSize(record,true)
 		  << "\n";
@@ -180,7 +181,7 @@ void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
       }
       else
       {
-	const SimpleCheckHashTable& table = searcher.getTable(P);
+	const CheckHashTable& table = searcher.getTable(P);
 	const CheckHashRecord *record = table.find(state.getHash());
 	assert(record);
 	if (isFinal(record->proofDisProof))

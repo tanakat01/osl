@@ -81,6 +81,8 @@ GXX=g++
 		  sync; [ -s $@ ] || rm -f $@ 
 # [ -s $@ ] || rm -f $@ を使うとたまに(タイミングの関係で?)無限ループになる
 
+mt%Test: mt%Test.o $(OSL_LIB_DIR)/libosl.a testOne.o mtdfdebug.o
+	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< mtdfdebug.o $(LDFLAGS) $(LOADLIBES) 
 %Test: %Test.o $(OSL_LIB_DIR)/libosl.a testOne.o
 	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< $(LDFLAGS) $(LOADLIBES) 
 # make binary forcibly adding -O0 flags so that gdb can well trace the program
