@@ -74,7 +74,7 @@ GXX=g++
 	if [ ! -d .deps ]; then mkdir .deps; fi; \
 	set -e; $(GXX) -MM $(CXXFLAGS) $< \
 		| sed 's/\($$*\)\.o[ :]*/\1.o $(subst /,\/,$@) : /g' > $@; \
-		  [ -r $@ ] || rm -f $@
+		  sync; [ -s $@ ] || rm -f $@ 
 # [ -s $@ ] || rm -f $@ を使うとたまに(タイミングの関係で?)無限ループになる
 
 %Test: %Test.o $(OSL_LIB_DIR)/libosl.a testOne.o
