@@ -35,9 +35,9 @@ namespace osl
 	if (! isEffective(env))
 	  return;
 	move_action::Store store(out);
-	move_generator::Capture<CategoryEnv::effect_state_t,move_action::Store>::
-	  generateMoves(env.state->getTurn(), *env.state, 
-			getTo(env.history->lastMove()), store);
+	move_generator::GenerateCapture::
+	  generate(env.state->getTurn(), *env.state, 
+		   getTo(env.history->lastMove()), store);
       }
     };
 

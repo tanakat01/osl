@@ -5,15 +5,16 @@
 #include "osl/record/csa.h"
 #include "osl/record/csaString.h"
 #include "osl/moveVector.h"
-#include "osl/simpleState.h"
+#include "osl/pawnMaskState.h"
 #include "osl/doUndoMoveLock.h"
 #include <iostream>
 #include <fstream>
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
-typedef osl::SimpleState test_state_t;
+typedef osl::PawnMaskState test_state_t;
 
-class CheckTest : public CppUnit::TestFixture {
+class CheckTest : public CppUnit::TestFixture 
+{
   CPPUNIT_TEST_SUITE( CheckTest );
   CPPUNIT_TEST( testIsOpenCheck );
   CPPUNIT_TEST( testIsDirectCheck );
@@ -56,7 +57,7 @@ static void testMoveFile(const std::string& fileName){
     MoveVector allMoves;
     Store store(allMoves);
     Player turn=state.getTurn();
-    AllMoves<SimpleState,Store>::
+    AllMoves<PawnMaskState,Store>::
       generateMoves(turn,state,store);
     for(size_t j=0;j<allMoves.size();j++){
       Move move=allMoves[j];

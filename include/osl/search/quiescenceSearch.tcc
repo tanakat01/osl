@@ -99,8 +99,7 @@ void osl::search::QuiescenceSearch<State,EvalT>::
 generateCaptureMoves(Piece target, MoveVector& moves) const
 {
   move_action::Store store(moves);
-  move_generator::Capture<State,move_action::Store>::template
-    generateMoves<P>(state, getPosition(target), store);
+  move_generator::Capture<P>::generate(state, getPosition(target), store);
 }
 
 template <class State, class EvalT>

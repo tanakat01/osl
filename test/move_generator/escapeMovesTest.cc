@@ -4,10 +4,11 @@
 #include "osl/record/csa.h"
 #include "osl/record/csaString.h"
 #include "osl/moveVector.h"
-#include "osl/simpleState.h"
+#include "osl/numEffectState.h"
 #include "osl/doUndoMoveLock.h"
 
-typedef osl::SimpleState test_state_t;
+// typedef osl::SimpleState test_state_t;
+typedef osl::NumEffectState test_state_t;
 
 #include <algorithm>
 #include <iostream>
@@ -289,7 +290,7 @@ static void testMoveFile(const std::string& fileName){
     MoveVector allMoves;
     Store store(allMoves);
     //    std::cerr << "Before AllGene: " << neState.pawnMask[0] << "," << neState.pawnMask[1] << std::endl;
-    AllMoves<SimpleState,Store >::
+    AllMoves<PawnMaskState,Store>::
       generateMoves(neState.getTurn(),neState,store);
     //    std::cerr << "After AllGene: " << neState.pawnMask[0] << "," << neState.pawnMask[1] << std::endl;
     {

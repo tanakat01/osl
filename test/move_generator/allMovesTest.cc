@@ -8,7 +8,7 @@
 #include "osl/perfmon.h"
 #include "osl/move.h"
 #include "osl/moveVector.h"
-#include <iostream>
+#include "osl/pawnMaskState.h"
 #include <fstream>
 #include <iostream>
 #include <cppunit/TestCase.h>
@@ -20,7 +20,7 @@ class generateAllMovesTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testMoveMember );
   CPPUNIT_TEST_SUITE_END();
  private:
-  osl::SimpleState state;
+  osl::PawnMaskState state;
  public:
   generateAllMovesTest::generateAllMovesTest();
   void testMoveGen();
@@ -33,8 +33,9 @@ using namespace osl::move_action;
 
 CPPUNIT_TEST_SUITE_REGISTRATION(generateAllMovesTest);
 
-generateAllMovesTest::generateAllMovesTest(){
-  state=CsaString(
+generateAllMovesTest::generateAllMovesTest()
+{
+  state=PawnMaskState(CsaString(
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -47,12 +48,12 @@ generateAllMovesTest::generateAllMovesTest(){
 "P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
 "P-00KI00KY00FU00FU\n"
 "P-00AL\n"
-"+\n").getInitialState();
+"+\n").getInitialState());
 }
 
 template<class State>
 static void myStateTest(State& state0){
-  typedef AllMoves<typename State::simple_board_t,Store> DoAll;
+  typedef AllMoves<State,Store> DoAll;
 
   MoveVector moves;
   Store action(moves);
@@ -72,18 +73,18 @@ static void myStateTest(State& state0){
 
 void generateAllMovesTest::testMoveGen(){
   // std::cerr << std::endl << " generateAllMovesTest::testMoveGen" << std::endl;
-  SimpleState state1(state);
-  myStateTest<SimpleState>(state1);
+  PawnMaskState state1(state);
+  myStateTest(state1);
 }
 
 static void testMoveFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
-  SimpleState state=rec.getInitialState();
+  PawnMaskState state(rec.getInitialState());
   const std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     MoveVector curMoves;
     Store action(curMoves);
-    AllMoves<SimpleState,Store>::generateMoves(state.getTurn(),state,action);
+    AllMoves<PawnMaskState,Store>::generateMoves(state.getTurn(),state,action);
     curMoves.unique();
 #if 1
     // 動いた結果王が取られる手も生成してしまう．
