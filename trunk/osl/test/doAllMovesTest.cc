@@ -4,6 +4,8 @@
 #include "osl/csa.h"
 #include "osl/perfmon.h"
 #include "osl/move.h"
+#include "osl/genMovesAction.h"
+#include "osl/nullAction.h"
 #include <fstream>
 using namespace osl;
 
@@ -25,65 +27,12 @@ void doAllMovesTest::setUp(){
 }
 
 template<class State>
-class MyAction {
-  static const size_t MoveMax=600;
-  Move moves[MoveMax];
-  int index;
-public:
-  MyAction() { init(); }
-  void init() { index=0; }
-  // setter, getter
-  size_t size() const { return index; }
-  Move& operator[](size_t i){
-    return moves[i];
-  }
-  Move* begin() { return &moves[0]; }
-  Move* end() { return &moves[index]; }
-  // 
-  void doSimpleMove(State& state,Position from,Position to,Ptype ptype, bool isPromote,Player p){
-    moves[index++]=newMove(from,to,ptype,PTYPE_EMPTY,isPromote,p);
-    assert(size()<MoveMax);
-  }
-  void doUnknownMove(State& state,Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p){
-    moves[index++]=newMove(from,to,ptype,getPtype(p1),isPromote,p);
-    assert(size()<MoveMax);
-  }
-  void doPutMove(State& state,Position to,Ptype ptype,Player p){
-    moves[index++]=newPut(to,ptype,p);
-    assert(size()<MoveMax);
-  }
-};
-
-template<class State>
-std::ostream& operator<<(std::ostream& os,MyAction<State> action){
-  os << "Action:" << std::endl;
-  for(size_t i=0;i<action.size();i++)
-    os << i << ":" << action[i] << std::endl;
-  return os << std::endl;
-}
-
-template<class State>
-class NullAction {
-public:
-  void doSimpleMove(State& state,Position from,Position to,Ptype ptype, bool isPromote,Player p){
-    state.incCounter();
-  }
-  void doUnknownMove(State& state,Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p){
-    state.incCounter();
-  }
-  void doPutMove(State& state,Position to,Ptype ptype,Player p){
-    state.incCounter();
-  }
-};
-
-
-template<class State>
 static void myStateTest(State& state0){
-  typedef DoAllMoves<State,MyAction> DoAll;
+  typedef DoAllMoves<State,GenMovesAction> DoAll;
   int size;
 
-  MyAction<State> action;
-  DoAllMoves<State,MyAction>::doMoves(state0,BLACK,action);
+  GenMovesAction<State> action;
+  DoAllMoves<State,GenMovesAction>::doMoves(state0,BLACK,action);
   size=action.size();
   std::cout << state0 << std::endl;
   for(int i=0;i<size;i++)
@@ -91,7 +40,7 @@ static void myStateTest(State& state0){
   clock_start();
   for(int i=0;i<10000;i++){
     action.init();
-    DoAllMoves<State,MyAction>::doMoves(state0,BLACK,action);
+    DoAllMoves<State,GenMovesAction>::doMoves(state0,BLACK,action);
     size=action.size();
   }
   clock_stop("makeMoves 0", 10000*size);
@@ -100,7 +49,7 @@ static void myStateTest(State& state0){
   clock_start();
   for(int i=0;i<10000;i++){
     action.init();
-    DoAllMoves<State,MyAction>::doMoves(state0,WHITE,action);
+    DoAllMoves<State,GenMovesAction>::doMoves(state0,WHITE,action);
     size=action.size();
   }
   clock_stop("makeMoves 1", 10000*size);
@@ -180,9 +129,9 @@ static void testMoveFile(const std::string& fileName){
   BitSimpleState state=rec.getInitialState();
   std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
-    MyAction<BitSimpleState> action;
+    GenMovesAction<BitSimpleState> action;
     action.init();
-    DoAllMoves<BitSimpleState,MyAction>::doMoves(state,state.getTurn(),action);
+    DoAllMoves<BitSimpleState,GenMovesAction>::doMoves(state,state.getTurn(),action);
     int size=action.size();
 #if 1
     // 動いた結果王が取られる手も生成してしまう．
