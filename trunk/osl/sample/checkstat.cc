@@ -227,9 +227,12 @@ void search(const char *filename)
 	testWinOrLose<WHITE>(searcher, state, limit);
     }
   }
-  clock_message(totalCycles, "checkmate", 
+  clock_message(totalCycles, "total ", 
 		searcher.black().getTotalNodeCount()
 		+ searcher.white().getTotalNodeCount());
+  clock_message(totalCycles, "unique", 
+		searcher.getTableBlack().size()
+		+ searcher.getTableWhite().size());
 }
 
 
