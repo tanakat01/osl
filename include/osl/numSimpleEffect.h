@@ -296,8 +296,8 @@ namespace osl {
       }
     }
     /** 速度重視ではなく，実装時間重視 
-     * pos ni aru komawo toru move wo seisei site action no member wo yobi dasu
-     * @param action tatoeba AlwaysMoveAction
+     * pos にある駒を取る move を生成して action の member を呼び出す
+     * @param action たとえば AlwayMoveAction
      */
     template<class ActualState,Player P,class Action>
     void forSortedEffect(Position pos,Action & action);
