@@ -10,6 +10,7 @@
 #include "osl/move_action/safeFilter.h"
 #include "osl/applyMoveWithPath.h"
 #include "osl/checkmate/checkmateRecorder.h"
+#include "helper.h"
 
 //Table 等の使い方に関しては oracle prover が参考になりそう
 //ApplyMove 系は quiescenceSearch が参考になりそう
@@ -26,7 +27,7 @@ namespace osl
 {
   namespace ntesuki
   {
-    
+#if 0
     inline
     unsigned int addWithSaturation(unsigned int limit, 
 				   unsigned int l, unsigned int r)
@@ -42,7 +43,7 @@ namespace osl
       assert(r <= sum);
       return sum;
     }
-
+#endif
     template <typename State, typename GetAttackMoves, typename GetDefenseMoves>
     class
     DfpnNtesukiSearcher
@@ -58,6 +59,7 @@ namespace osl
       PdNtesukiTable table;
     public:
       static const int NtesukiNotFound = -1;
+#if 0
     private:
       template <class Search,Player P>
       class AttackHelper
@@ -93,7 +95,7 @@ namespace osl
 	}
       };// DefenseHelper
 
-
+#endif
     public:
 
       DfpnNtesukiSearcher(State& state, unsigned int nodeLimit, bool verbose, int maxPass = PdNtesukiRecord::SIZE)

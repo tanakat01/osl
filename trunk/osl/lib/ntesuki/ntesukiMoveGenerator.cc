@@ -8,6 +8,7 @@ namespace osl
   namespace ntesuki
   {
     template struct GetAttackMoves <NumEffectState>;
+    template struct GetLimitedAttackMoves <NumEffectState>;
   }
 }
 
@@ -18,6 +19,14 @@ osl::ntesuki::GetAttackMoves<osl::NumEffectState>::allMovesCount;
 template <>
 unsigned int
 osl::ntesuki::GetAttackMoves<osl::NumEffectState>::reducedMovesCount;
+
+template <>
+unsigned int
+osl::ntesuki::GetLimitedAttackMoves<osl::NumEffectState>::allMovesCount;
+
+template <>
+unsigned int
+osl::ntesuki::GetLimitedAttackMoves<osl::NumEffectState>::reducedMovesCount;
 
 // ;;; Local Variables:
 // ;;; mode:c++
