@@ -139,6 +139,10 @@ attack (int min_ntesuki,
 
     if (((*record_child)[child_ntesuki]).isCheckmateSuccess())
     {
+      if (record->bestMove != moves[i])
+	std::cerr << "not best move!?\n"
+		  << record->bestMove << "\t!=\t"
+		  << moves[i] << "\n";
       if (show)
       {
 	os << "\"" << hash_key

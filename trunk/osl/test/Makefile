@@ -1,7 +1,7 @@
 OSL_HOME = ..
 -include makefile.local
 -include $(OSL_HOME)/makefile.local
-include $(OSL_HOME)/makefile.conf
+-include $(OSL_HOME)/makefile.conf
 
 #OSL_DATADIR = $(OSL_HOME)/data
 OSL_DATADIR = $(shell dirname `pwd`)/data/
@@ -87,9 +87,9 @@ CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
 	h_seed/nearKing24.t.o
 # ?	fixedDepthSearcher.t.o 
 # hashBoardEffectCheckmate.t.o
-NTESUKI_OBJS = idNtesukiResult.t.o idNtesukiRecord.t.o idNtesukiTable.t.o \
-        pdNtesukiResult.t.o pdNtesukiRecord.t.o pdNtesukiTable.t.o \
-	idntesuki.t.o dfpnntesuki.t.o ntesukiMoveGenerator.t.o
+NTESUKI_OBJS = pdNtesukiResult.t.o pdNtesukiRecord.t.o pdNtesukiTable.t.o \
+	ntesukiMoveGenerator.t.o dfpnntesuki.t.o ntesukiSimulationSearcher.t.o
+#idntesuki.t.o  idNtesukiResult.t.o idNtesukiRecord.t.o idNtesukiTable.t.o \
 GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
 	gnuShogiClient.t.o historyToTable.t.o \
 	gameState.t.o mtdfPlayer.t.o alphaBetaPlayer.t.o

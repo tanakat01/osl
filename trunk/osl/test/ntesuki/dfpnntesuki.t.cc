@@ -1,7 +1,6 @@
 /* dfpnntesuki.cc
  */
 #include "osl/ntesuki/dfpnNtesuki.h"
-#include "osl/ntesuki/dfpnNtesuki.tcc"
 #include "osl/state/hashEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
@@ -20,17 +19,20 @@ class dfpnNtesukiTest : public CppUnit::TestFixture {
   CPPUNIT_TEST(test0tesuki0);
   CPPUNIT_TEST(test1tesuki0);
   CPPUNIT_TEST(test2tesuki0);
-#if 0
-  CPPUNIT_TEST(test3tesuki0);
-#endif
+
   CPPUNIT_TEST(test0tesuki1);
   CPPUNIT_TEST(test1tesuki1);
   CPPUNIT_TEST(test2tesuki1);
-#if 0
-  CPPUNIT_TEST(test3tesuki1);
-#endif
+
   CPPUNIT_TEST(testRecognizeAttackBack0);
   CPPUNIT_TEST(testRecognizeAttackBack1);
+
+  CPPUNIT_TEST(test1tesukiTest18);
+  CPPUNIT_TEST(test1tesukiTest22);
+#if 0
+  CPPUNIT_TEST(test3tesuki0);
+  CPPUNIT_TEST(test3tesuki1);
+#endif
 
   CPPUNIT_TEST_SUITE_END();
 public:
@@ -40,10 +42,15 @@ public:
   void test1tesuki1();
   void test2tesuki0();
   void test2tesuki1();
-  void test3tesuki0();
-  void test3tesuki1();
   void testRecognizeAttackBack0();
   void testRecognizeAttackBack1();
+  void test1tesukiTest18();
+  void test1tesukiTest22();
+    
+#if 0
+  void test3tesuki0();
+  void test3tesuki1();
+#endif
   //void test2tesukiWithEscape();
 };
 CPPUNIT_TEST_SUITE_REGISTRATION(dfpnNtesukiTest);
@@ -51,11 +58,13 @@ CPPUNIT_TEST_SUITE_REGISTRATION(dfpnNtesukiTest);
 using namespace osl;
 using namespace osl::ntesuki;
 extern bool isShortTest;
-const size_t limit = 40000;
+const size_t limit = 400000;
 
-typedef  GetMultipleAttackMoves attack_t;
-typedef  GetAttackMoves less_attack_t;
-typedef  GetNoMoves defense_t;
+typedef  GetMultipleAttackMoves more_attack_t;
+typedef  GetNoMoves no_defense_t;
+typedef  GetAttackMoves attack_t;
+typedef  GetRichDefenseMoves defense_t;
+
 
 void dfpnNtesukiTest::test0tesuki0()
 {
@@ -71,27 +80,6 @@ void dfpnNtesukiTest::test0tesuki0()
     "P9 *  * +OU *  *  *  *  *  * \n"
     "P+00KI\n"
     "P-00AL\n"
-    "+\n").getInitialState();
-  HashEffectState hState(state);
-  DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t> searcher (hState, limit, !isShortTest);
-
-  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
-  CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
-}
-
-void dfpnNtesukiTest::test0tesuki1()
-{
-  SimpleState state=CsaString(
-    "P1-KY-KE-GI-KI-OU-KI+UM-KE-KY\n"
-    "P2 * -HI *  * +KA *  *  *  * \n"
-    "P3-FU-FU-FU-FU-FU-FU * -FU-FU\n"
-    "P4 *  *  *  *  *  * -FU *  * \n"
-    "P5 *  *  *  *  *  *  *  *  * \n"
-    "P6 *  * +FU *  *  *  *  *  * \n"
-    "P7+FU+FU * +FU+FU+FU+FU+FU+FU\n"
-    "P8 *  *  *  *  *  *  * +HI * \n"
-    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
-    "P+00GI\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
   DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t> searcher (hState, limit, !isShortTest);
@@ -116,33 +104,12 @@ void dfpnNtesukiTest::test1tesuki0()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t> searcher (hState, limit, !isShortTest);
+  DfpnNtesukiSearcher<HashEffectState, attack_t, no_defense_t>
+    searcher(hState, limit, !isShortTest);
 
   const int ntesuki_num = searcher.searchSlow(hState.getTurn());
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
-
-void dfpnNtesukiTest::test1tesuki1()
-{
-  SimpleState state=CsaString(
-    "P1-KY-KE-GI-KI-OU-KI+UM-KE-KY\n"
-    "P2 * -HI *  *  *  *  *  *  * \n"
-    "P3-FU-FU-FU-FU-FU-FU * -FU-FU\n"
-    "P4 *  *  *  *  *  * -FU *  * \n"
-    "P5 *  *  *  *  *  *  *  *  * \n"
-    "P6 *  * +FU *  *  *  *  *  * \n"
-    "P7+FU+FU * +FU+FU+FU+FU+FU+FU\n"
-    "P8 *  *  *  *  *  *  * +HI * \n"
-    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
-    "P+00GI00KA\n"
-    "+\n").getInitialState();
-  HashEffectState hState(state);
-  DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t> searcher (hState, limit, !isShortTest);
-
-  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
-  CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
-}
-
 
 void dfpnNtesukiTest::test2tesuki0()
 {
@@ -160,11 +127,56 @@ void dfpnNtesukiTest::test2tesuki0()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t> searcher (hState, limit, !isShortTest);
+  DfpnNtesukiSearcher<HashEffectState, attack_t, no_defense_t>
+    searcher(hState, limit, !isShortTest);
 
   const int ntesuki_num = searcher.searchSlow(hState.getTurn());
   CPPUNIT_ASSERT_EQUAL(2, ntesuki_num);
 }
+
+void dfpnNtesukiTest::test0tesuki1()
+{
+  SimpleState state=CsaString(
+    "P1-KY-KE-GI-KI-OU-KI+UM-KE-KY\n"
+    "P2 * -HI *  * +KA *  *  *  * \n"
+    "P3-FU-FU-FU-FU-FU-FU * -FU-FU\n"
+    "P4 *  *  *  *  *  * -FU *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  * +FU *  *  *  *  *  * \n"
+    "P7+FU+FU * +FU+FU+FU+FU+FU+FU\n"
+    "P8 *  *  *  *  *  *  * +HI * \n"
+    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+    "P+00GI\n"
+    "+\n").getInitialState();
+  HashEffectState hState(state);
+  DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t> searcher (hState, limit, !isShortTest);
+
+  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
+  CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
+}
+
+void dfpnNtesukiTest::test1tesuki1()
+{
+  SimpleState state=CsaString(
+    "P1-KY-KE-GI-KI-OU-KI+UM-KE-KY\n"
+    "P2 * -HI *  *  *  *  *  *  * \n"
+    "P3-FU-FU-FU-FU-FU-FU * -FU-FU\n"
+    "P4 *  *  *  *  *  * -FU *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  * +FU *  *  *  *  *  * \n"
+    "P7+FU+FU * +FU+FU+FU+FU+FU+FU\n"
+    "P8 *  *  *  *  *  *  * +HI * \n"
+    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+    "P+00GI00KA\n"
+    "+\n").getInitialState();
+  HashEffectState hState(state);
+  DfpnNtesukiSearcher<HashEffectState, attack_t, no_defense_t>
+    searcher (hState, limit, !isShortTest);
+
+  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
+  CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
+}
+
 
 void dfpnNtesukiTest::test2tesuki1()
 {
@@ -181,12 +193,99 @@ void dfpnNtesukiTest::test2tesuki1()
     "P+00KA\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t> searcher (hState, limit, !isShortTest);
+  DfpnNtesukiSearcher<HashEffectState, attack_t, no_defense_t>
+    searcher(hState, limit, !isShortTest);
 
   const int ntesuki_num = searcher.searchSlow(hState.getTurn());
   CPPUNIT_ASSERT_EQUAL(2, ntesuki_num);
 }
 
+void dfpnNtesukiTest::testRecognizeAttackBack0()
+{
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  * +FU * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  * -FU *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  HashEffectState hState(state);
+  DfpnNtesukiSearcher<HashEffectState, attack_t, no_defense_t>
+    searcher(hState, limit, !isShortTest, 3);
+
+  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
+  CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
+}
+
+void dfpnNtesukiTest::testRecognizeAttackBack1()
+{
+  CsaFile file(OSL_DATADIR "grimbergen_testset/test12.csa");
+  SimpleState state = file.getInitialState ();
+  const osl::vector<Move> moves=file.getRecord().getMoves();
+  HashEffectState hState(state);
+  HashKey key = hState.getHash().
+    newHashWithMove(Move(Position(6,2), BISHOP, BLACK));
+
+  DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t>
+    searcher(hState, limit, !isShortTest);
+
+  try
+  {
+    const int ntesuki_num = searcher.searchSlow(hState.getTurn());
+    CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
+  }
+  catch(ReadNodeLimit err)
+  {
+    if (!isShortTest) std::cerr << "ReadNodeLimit\n";
+    const PdNtesukiTable& table = searcher.getTable();
+    const PdNtesukiRecord *record = table.find(key, Position(6, 2));
+    if (record)
+    {
+      CPPUNIT_ASSERT_EQUAL(checkmate::ProofDisproof::AttackBack(),
+			   (*record)[1]);
+    }
+    else
+    {
+      std::cerr << "node not seached\n";
+    }
+  }
+}
+
+void dfpnNtesukiTest::
+test1tesukiTest18()
+{
+  CsaFile file(OSL_DATADIR "grimbergen_testset/test18.csa");
+  SimpleState state = file.getInitialState ();
+  const osl::vector<Move> moves=file.getRecord().getMoves();
+  HashEffectState hState(state);
+
+  DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t>
+    searcher(hState, limit, !isShortTest);
+  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
+  CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
+}
+
+void dfpnNtesukiTest::
+test1tesukiTest22()
+{
+  CsaFile file(OSL_DATADIR "grimbergen_testset/test22.csa");
+  SimpleState state = file.getInitialState ();
+  const osl::vector<Move> moves=file.getRecord().getMoves();
+  HashEffectState hState(state);
+
+  DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t>
+    searcher(hState, limit, !isShortTest);
+  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
+  CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
+}
+
+#if 0
 void dfpnNtesukiTest::test3tesuki0()
 {
   SimpleState state=CsaString(
@@ -203,7 +302,8 @@ void dfpnNtesukiTest::test3tesuki0()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t> searcher (hState, limit, !isShortTest, 4);
+  DfpnNtesukiSearcher<HashEffectState, more_attack_t, no_defense_t>
+    searcher(hState, limit, !isShortTest, 4);
 
   const int ntesuki_num = searcher.searchSlow(hState.getTurn());
   CPPUNIT_ASSERT_EQUAL(3, ntesuki_num);
@@ -223,7 +323,8 @@ void dfpnNtesukiTest::test3tesuki1()
 			      "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 			      "+\n").getInitialState();
   HashEffectState hState(state);
-  DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t> searcher (hState, limit, !isShortTest, 4);
+  DfpnNtesukiSearcher<HashEffectState, more_attack_t, no_defense_t>
+    searcher(hState, limit, !isShortTest, 4);
 
   const int ntesuki_num =
     searcher.searchSlow(hState.getTurn());
@@ -231,63 +332,7 @@ void dfpnNtesukiTest::test3tesuki1()
   CPPUNIT_ASSERT_EQUAL(3, ntesuki_num);
 
 }
-
-void dfpnNtesukiTest::testRecognizeAttackBack0()
-{
-  SimpleState state=CsaString(
-    "P1 *  *  *  *  *  *  * -OU * \n"
-    "P2 *  *  *  *  *  *  *  *  * \n"
-    "P3 *  *  *  *  *  *  *  *  * \n"
-    "P4 *  *  *  *  *  *  * +FU * \n"
-    "P5 *  *  *  *  *  *  *  *  * \n"
-    "P6 *  *  *  *  *  *  *  *  * \n"
-    "P7 *  * -FU *  *  *  *  *  * \n"
-    "P8 *  *  *  *  *  *  *  *  * \n"
-    "P9 *  * +OU *  *  *  *  *  * \n"
-    "P+00KI\n"
-    "P-00AL\n"
-    "+\n").getInitialState();
-  HashEffectState hState(state);
-  DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t> searcher (hState, limit, !isShortTest, 3);
-
-  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
-  CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
-}
-
-void dfpnNtesukiTest::testRecognizeAttackBack1()
-{
-  CsaFile file(OSL_DATADIR "grimbergen_testset/test12.csa");
-  SimpleState state = file.getInitialState ();
-  const osl::vector<Move> moves=file.getRecord().getMoves();
-  HashEffectState hState(state);
-  HashKey key = hState.getHash().
-    newHashWithMove(Move(Position(6,2), BISHOP, BLACK));
-
-  DfpnNtesukiSearcher<HashEffectState, less_attack_t, defense_t>
-    searcher(hState, 1000000, !isShortTest);
-
-  try
-  {
-    const int ntesuki_num = searcher.searchSlow(hState.getTurn());
-    CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
-  }
-  catch(ReadNodeLimit err)
-  {
-    if (!isShortTest) std::cerr << "ReadNodeLimit\n";
-    const PdNtesukiTable& table = searcher.getTable();
-    const PdNtesukiRecord *record = table.find(key, Position(6, 2));
-    if (record)
-    {
-      CPPUNIT_ASSERT_EQUAL(checkmate::ProofDisproof::AttackBack(), (*record)[1]);
-    }
-    else
-    {
-      std::cerr << "node not seached\n";
-    }
-  }
- 
-  //Table
-}
+#endif
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

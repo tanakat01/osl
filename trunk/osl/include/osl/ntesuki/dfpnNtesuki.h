@@ -25,7 +25,6 @@
 #include <unistd.h>
 #include <sstream>
 
-#define NTESUKI_CHECK_FOR_CHECKMATES_BY_OPPONENT 1
 #define DOMINANCE_BY_DEFENDERS_LAST_TO 1
 //#define GHI
 //#define GHI0
@@ -61,10 +60,12 @@ namespace osl
       PathEncoding path;
       PdNtesukiResult result;
       PdNtesukiTable table;
-#if NTESUKI_CHECK_FOR_CHECKMATES_BY_OPPONENT
       DualCheckmateSearcher<State ,DominanceTable> checkmate_searcher;
-#endif
+
     public:
+      unsigned int blockByAttackBack;
+      unsigned int blockByPass;
+
       static const int NtesukiNotFound = -1;
       static const unsigned int INITIAL_PROOF_LIMIT =
         ProofDisproof::PROOF_LIMIT - 1;
@@ -95,14 +96,16 @@ namespace osl
        * @param record 設定をすべきノード
        */
       template <Player P>
-      void setUpDefenseNode(PdNtesukiRecord *record, int passLeft, Position last_to);
+      void setUpDefenseNode(PdNtesukiRecord *record, int passLeft,
+			    Position last_to);
 
       /**
        * 防御に関する計算
        */
       template <Player P>
       void defense(unsigned int proofLimit, unsigned int disproofLimit,
-		   unsigned int passLeft, Position last_to, unsigned short distance);
+		   unsigned int passLeft, Position last_to,
+		   unsigned short distance);
       
       template <Player P>
       int search();
@@ -117,7 +120,17 @@ namespace osl
       }
 
       int getNodeCount() const { return node_count; }
-      PdNtesukiTable const& getTable() const { return table; }
+
+      PdNtesukiTable& getTable()
+      {
+	return table;
+      }
+
+      DualCheckmateSearcher<State ,DominanceTable>&
+      getCheckmater()
+      {
+	return checkmate_searcher;
+      }
     };
   } //ntesuki
 } //osl
