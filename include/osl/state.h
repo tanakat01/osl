@@ -148,6 +148,7 @@ namespace osl{
       undoCaptureMove(from,to,capturePtype,promoteMask);
       return ret;
     }
+    /** R は boost::function_traits<F>::result_type で推測可能のはず */
     template <typename F,typename R>
     R doUndoMove(Move move,F func){
       return doUndoMoveFun(*this,move,func,Type2Type<R>());
