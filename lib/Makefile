@@ -100,7 +100,7 @@ DEPS = $(patsubst %.cc,.deps/%.d,$(SRCS))
 -include $(DEPS)
 
 phony-mkdir:
-	-mkdir effect_action move_generator search checkmate checkmate/h_estimator category stat record > /dev/null 2>&1 
+	-mkdir effect_action move_generator move_classifier search search/analyzer checkmate checkmate/h_estimator category stat record > /dev/null 2>&1 
 
 
 libosl.a : $(OBJS)
