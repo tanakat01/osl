@@ -14,6 +14,7 @@
 #include "osl/generateAllMoves.tcc"
 #include "osl/applyMove.h"
 #include "osl/storeMoveAction.h"
+#include "osl/safeMoveAction.h"
 #include "osl/perfmon.h"
 #include <time.h>
 #include <sys/time.h>
@@ -49,6 +50,8 @@ void nextMoves(State& state,int level)
   StoreMoveAction store(moves);
   if (isAttack)
   {
+    typedef SafeMoveAction<State,StoreMoveAction> action_t;
+    action_t safeAction(state,store);
     const Position opKingPosition
       =state.template getKingPosition<PlayerTraits<P>::opponent>();
 #if 1
@@ -58,11 +61,11 @@ void nextMoves(State& state,int level)
     assert(!state.hasEffectBy(P,opKingPosition));
 #endif
     if(withoutEffect)
-      GenerateAddEffectMovesWithoutEffect<typename State::simple_state_t,StoreMoveAction>::
-	generateMoves(P,state,opKingPosition,store);
+      GenerateAddEffectMovesWithoutEffect<typename State::simple_state_t,action_t>::
+	generateMoves(P,state,opKingPosition,safeAction);
     else
-      GenerateAddEffectMoves<typename State::effect_state_t,StoreMoveAction>::
-	generateMoves(P,state,opKingPosition,store);
+      GenerateAddEffectMoves<typename State::effect_state_t,action_t>::
+	generateMoves(P,state,opKingPosition,safeAction);
   }
   else
   {
