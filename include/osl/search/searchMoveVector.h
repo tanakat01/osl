@@ -22,10 +22,10 @@ namespace osl
       }
       /**
        * 点数の良い順にsort 
-       * @param threshold 閾値前回の点数が記録されていない手の参考にする
+       * @param default 前回の点数が記録されていない手の値
        */
       template <Player P>
-      void sortByValue(int threshold);
+      void sortByValue(int default_value);
       /** 確率が高い順にsort */
       void sortByProbability();
       /** 確率が低い順にsort */

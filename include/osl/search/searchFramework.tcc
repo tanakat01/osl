@@ -313,8 +313,11 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   }
 
   // killer move ¤ò»î¤¹
-  if (! is_king_in_check)
+  if ((! is_king_in_check)
+      && (curLimit() >= Probabilities_t::KillerMove))
   {
+    MoveLogProbVector moves;
+    // killer move
     MoveLogProb killer_move = killer_moves[curDepth()];
     if (killer_move.validMove())
     {
@@ -327,25 +330,26 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
       if (ValidMove::isValid(state(), killer_move.getMove())
 	  && (curLimit()>=killer_move.getLogProb()))
       {
-	MoveLogProbVector moves;
 	moves.push_back(killer_move);
-	// QuiescenceSearch ¤Îbest move
-	if (record->qrecord.bestMove().isNormal())
-	{
-	  const MoveLogProb quiescence_move(record->qrecord.bestMove(),
-					    Probabilities_t::KillerMove);
-	  if (curLimit() >= quiescence_move.getLogProb())
-	    moves.push_back(quiescence_move);
-	}
-	const bool try_next 
-	  = examineMoves<P,Policy,false>
-	  ("killer move", moves, policy, best_move, max_val,record->moves());
-	if (! try_next)
-	{
-	  assert(best_move.validMove());
-	  assert(! base_t::isWinValue(alt(P),max_val));
-	  goto register_table;
-	}
+      }
+    }
+    // QuiescenceSearch ¤Îbest move
+    if (record->qrecord.bestMove().isNormal())
+    {
+      const MoveLogProb quiescence_move(record->qrecord.bestMove(),
+					Probabilities_t::KillerMove);
+      moves.push_back(quiescence_move);
+    }
+    if (! moves.empty())
+    {
+      const bool try_next 
+	= examineMoves<P,Policy,false>
+	("killer move", moves, policy, best_move, max_val,record->moves());
+      if (! try_next)
+      {
+	assert(best_move.validMove());
+	assert(! base_t::isWinValue(alt(P),max_val));
+	goto register_table;
       }
     }
   }
@@ -446,8 +450,12 @@ checkmate_done:
       if (p->getLogProb() <= curLimit())
 	moves.push_back(&*p);
     }
-    // ËÜÅö¤ÏÉ¾²ÁÃÍ½ç¤ËÊÂ¤Ù¤¿¤¤¤È¤³¤í
-    moves.sortByProbability();
+    // É¾²ÁÃÍ½ç¤ËÊÂ¤Ù¤ë
+    //
+    const int default_value 
+      = ((policy.window().alpha()+policy.window().beta())/2 
+	 + Eval::captureValue(newPtypeO(P,PAWN)));
+    moves.sortByValue<P>(default_value);
     const bool try_next
       = examineMoves<P,Policy>("recorded", moves, policy, best_move, max_val);
     if (! try_next)

@@ -86,9 +86,9 @@ SearchMoveVector::sortByProbabilityReverse()
 
 template <osl::Player P>
 void osl::search::
-SearchMoveVector::sortByValue(int threshold)
+SearchMoveVector::sortByValue(int default_value)
 {
-  std::sort(begin(), end(), SearchValueCompare<P>(threshold*3/4));
+  std::sort(begin(), end(), SearchValueCompare<P>(default_value));
 }
 
 // ;;; Local Variables:
