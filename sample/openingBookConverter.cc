@@ -4,37 +4,26 @@
 #include <osl/stl/vector.h>
 #include <osl/record/openingBook.h>
 #include <osl/record/compactBoard.h>
+#include <osl/record/record.h>
 #include "openingBookConverter.h"
-
-int
-OpeningBookConverter::readInt(std::ifstream& ifs)
-{
-  int ret=0;
-  char cs[4];
-  ifs.read(cs,4);
-  for (int i=0;i<4;i++) {
-    ret = (ret<<8)|(cs[i]&255);
-  }
-  return ret;
-}
 
 OpeningBookConverter::OpeningBookConverter(const char *filename)
 {
   std::ifstream ifs(filename);
-  int nStates = readInt(ifs);
+  int nStates = osl::record::readInt(ifs);
   states.reserve(nStates);
   for (int i = 0 ; i < nStates; i++)
   {
-    int blackWin = readInt(ifs);
-    int whiteWin = readInt(ifs);
-    int nMove = readInt(ifs);
-    int index = readInt(ifs);
+    int blackWin = osl::record::readInt(ifs);
+    int whiteWin = osl::record::readInt(ifs);
+    int nMove = osl::record::readInt(ifs);
+    int index = osl::record::readInt(ifs);
     states.push_back(OBState(index, nMove, blackWin, whiteWin));
   }
   while (true)
   {
-    osl::Move move=osl::Move::makeDirect(readInt(ifs));
-    int stateIndex=readInt(ifs);
+    osl::Move move=osl::Move::makeDirect(osl::record::readInt(ifs));
+    int stateIndex=osl::record::readInt(ifs);
     if (!ifs)
       break;
     moves.push_back(osl::record::opening::OBMove(move,stateIndex));
@@ -42,35 +31,23 @@ OpeningBookConverter::OpeningBookConverter(const char *filename)
 }
 
 void
-OpeningBookConverter::writeInt(std::ofstream& ofs, int n)
-{
-  char buf[4];
-  for (int i = 0; i < 4; i++)
-  {
-    // Ã¯¤«2¹à±é»»»Ò¤ÎÍ¥Àè½ç°Ì¤ò...
-    buf[i] = (n >> (8 * (4 - i - 1))) & 255;
-  }
-  ofs.write(buf, 4);
-}
-
-void
 OpeningBookConverter::write(const char* filename)
 {
   std::ofstream ofs(filename);
-  writeInt(ofs, states.size());
+  osl::record::writeInt(ofs, states.size());
   for (osl::vector<OBState>::const_iterator it = states.begin();
        it != states.end(); ++it)
   {
-    writeInt(ofs, it->getOBMoveIndex());
-    writeInt(ofs, it->getNOBMove());
-    writeInt(ofs, it->getBlackWinCount());
-    writeInt(ofs, it->getWhiteWinCount());
+    osl::record::writeInt(ofs, it->getOBMoveIndex());
+    osl::record::writeInt(ofs, it->getNOBMove());
+    osl::record::writeInt(ofs, it->getBlackWinCount());
+    osl::record::writeInt(ofs, it->getWhiteWinCount());
   }
   for (osl::vector<osl::record::opening::OBMove>::const_iterator it = moves.begin();
        it != moves.end(); ++it)
   {
-    writeInt(ofs, it->getMove().intValue());
-    writeInt(ofs, it->getStateIndex());
+    osl::record::writeInt(ofs, it->getMove().intValue());
+    osl::record::writeInt(ofs, it->getStateIndex());
   }
 }
 
@@ -78,15 +55,15 @@ void
 OpeningBookConverter::writeInNewFormat(std::ofstream& ofs)
 {
   int weights[moves.size()];
-  writeInt(ofs, 1);		// version number
-  writeInt(ofs, states.size());
-  writeInt(ofs, moves.size());
-  writeInt(ofs, 0);		// Start state index
+  osl::record::writeInt(ofs, 1);		// version number
+  osl::record::writeInt(ofs, states.size());
+  osl::record::writeInt(ofs, moves.size());
+  osl::record::writeInt(ofs, 0);		// Start state index
   for (osl::vector<OBState>::const_iterator it = states.begin();
        it != states.end(); ++it)
   {
-    writeInt(ofs, it->getOBMoveIndex());
-    writeInt(ofs, it->getNOBMove());
+    osl::record::writeInt(ofs, it->getOBMoveIndex());
+    osl::record::writeInt(ofs, it->getNOBMove());
     osl::vector<double> raw_weight;
     double total_weight = 0;
     raw_weight.reserve(it->getNOBMove());
@@ -117,10 +94,10 @@ OpeningBookConverter::writeInNewFormat(std::ofstream& ofs)
   for (osl::vector<osl::record::opening::OBMove>::const_iterator it = moves.begin();
        it != moves.end(); ++it, ++i)
   {
-    osl::record::opening::OMove om(it->getMove());
-    writeInt(ofs, static_cast<int>(om));
-    writeInt(ofs, it->getStateIndex());
-    writeInt(ofs, weights[i]);
+    osl::record::opening::WMove wmove(it->getMove(),
+				      it->getStateIndex(),
+				      weights[i]);
+    ofs << wmove;
   }
 }
 
