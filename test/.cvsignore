@@ -5,3 +5,5 @@ testAll
 testBoard
 testCategory
 testSearch
+*.t
+*.gdb

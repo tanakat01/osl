@@ -151,6 +151,7 @@ namespace osl
   template<class State,Player P>
   int PieceEval::computeDiffAfterMove(const State& state,Move move)
   {
+    assert(P == state.getTurn());
     /** getTo(move) に利きのある駒を集める */
     PieceVector myPieces,opponentPieces;
     /**

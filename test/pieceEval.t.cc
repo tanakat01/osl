@@ -11,13 +11,13 @@
 class PieceEvalTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(PieceEvalTest);
-  CPPUNIT_TEST(testComputeDiffAfterMoveForRPBug);
+  CPPUNIT_TEST(testComputeDiffAfterMoveForRPBug030910);
   CPPUNIT_TEST(testComputeDiffAfterMoveForRP);
   CPPUNIT_TEST(testComputeDiffAfterTakeBack);
   CPPUNIT_TEST_SUITE_END();
 public:
     void testComputeDiffAfterMoveForRP();
-    void testComputeDiffAfterMoveForRPBug();
+    void testComputeDiffAfterMoveForRPBug030910();
     void testComputeDiffAfterTakeBack();
 };
 
@@ -50,18 +50,19 @@ void PieceEvalTest::testComputeDiffAfterMoveForRP()
     CPPUNIT_ASSERT_EQUAL(200, ret);
   }
   {
-    Move m = newMove(newPosition(8,5),newPosition(8,6),PAWN,PTYPE_EMPTY,false,WHITE);
-    const int ret
-      = PieceEval::computeDiffAfterMoveForRP(state, m);
-    // ただ捨て
-    CPPUNIT_ASSERT_EQUAL(-200, ret);
-  }
-  {
     Move m = newMove(newPosition(8,4),newPosition(7,2),PKNIGHT,PTYPE_EMPTY,true,BLACK);
     const int ret
       = PieceEval::computeDiffAfterMoveForRP(state, m);
     // ただ捨て
     CPPUNIT_ASSERT_EQUAL(-800, ret);
+  }
+  state.changeTurn();
+  {
+    Move m = newMove(newPosition(8,5),newPosition(8,6),PAWN,PTYPE_EMPTY,false,WHITE);
+    const int ret
+      = PieceEval::computeDiffAfterMoveForRP(state, m);
+    // ただ捨て
+    CPPUNIT_ASSERT_EQUAL(-200, ret);
   }
   {
     Move m = newMove(newPosition(8,2),newPosition(8,4),ROOK,KNIGHT,false,WHITE);
@@ -72,7 +73,7 @@ void PieceEvalTest::testComputeDiffAfterMoveForRP()
   }
 }
 
-void PieceEvalTest::testComputeDiffAfterMoveForRPBug()
+void PieceEvalTest::testComputeDiffAfterMoveForRPBug030910()
 {
   NumEffectState state(CsaString(
 			 "P1 *  *  *  *  *  * -HI-KE-KY\n"
@@ -96,7 +97,7 @@ void PieceEvalTest::testComputeDiffAfterMoveForRPBug()
     const int ret = PieceEval::computeDiffAfterMoveForRP(state, m);
     CPPUNIT_ASSERT_EQUAL(200, ret);
     const int rets = 
-      PieceEval::computeDiffAfterMoveForRP((const SimpleBoard&)state, m);
+      PieceEval::computeDiffAfterMoveForRP((const BitSimpleState&)state, m);
     CPPUNIT_ASSERT_EQUAL(200, rets);
 
 #if 0
@@ -115,8 +116,8 @@ void PieceEvalTest::testComputeDiffAfterMoveForRPBug()
     CPPUNIT_ASSERT_EQUAL(-200, 
 			 PieceEval::diffWithMove(state, m));
 
-    PieceVector myPieces, opponentPieces;
 #if 0
+    PieceVector myPieces, opponentPieces;
     TakeBackValue::
       findEffectPiecesAfterMove<NumEffectState,WHITE>
       (state, m, myPieces, opponentPieces);
@@ -127,7 +128,7 @@ void PieceEvalTest::testComputeDiffAfterMoveForRPBug()
     // ただ取りなので得するはず
     CPPUNIT_ASSERT_EQUAL(200, ret);
     const int rets = 
-      PieceEval::computeDiffAfterMoveForRP((const SimpleBoard&)state, m);
+      PieceEval::computeDiffAfterMoveForRP((const BitSimpleState&)state, m);
     CPPUNIT_ASSERT_EQUAL(200, rets);
   }
 }
