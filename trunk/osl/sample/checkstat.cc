@@ -1,0 +1,146 @@
+#include "osl/dualCheckMateSearcher.h"
+#include "osl/hashEffectState.h"
+#include "osl/csaString.h"
+
+#include <sstream>
+#include <string>
+#include <iostream>
+#include <fstream>
+#include <cstdlib>
+#include <unistd.h>
+
+using namespace osl;
+
+void usage(const char *prog)
+{
+  using namespace std;
+  cerr << "Usage: " << prog << " csa-filenames "
+       << endl
+       << endl;
+  exit(1);
+}
+
+void search(const char *filename);
+
+int main(int argc, char **argv)
+{
+  const char *program_name = argv[0];
+  bool error_flag = false;
+  // extern char *optarg;
+  extern int optind;
+    
+  char c;
+  while ((c = getopt(argc, argv, "vh")) != EOF)
+  {
+    switch(c)
+    {
+    default:	error_flag = true;
+    }
+  }
+  argc -= optind;
+  argv += optind;
+
+  if (error_flag || (argc < 1))
+    usage(program_name);
+
+  try
+  {
+    for (int i=0; i<argc; ++i)
+    {
+      search(argv[i]);
+    }
+  }
+  catch (std::exception& e)
+  {
+    std::cerr << e.what() << "\n";
+    return 1;
+  }
+}
+
+/**
+ * MtdfRecorder が作る currentCheck.csa は局面以外は CSA 形式でないの
+ * で特殊な読み方をする．本当は interface を決めて IO関数 を lib に用
+ * 意するのが良い．今のところ
+ *
+ * 局面
+ * limit
+ * "done"
+ * 
+ * の繰り返し．
+ */
+bool readState(std::istream& is, BitSimpleState& state, int& limit)
+{
+  std::string line;
+  std::ostringstream ss;
+  while (std::getline(is, line) && (line[0] == 'P'))
+    ss << line << "\n";
+  ss << line << "\n";		// 先手後手符合
+  state = CsaString(ss.str().c_str()).getInitialState(); // str().c_str() は実装依存かもしれない?
+  
+  std::stringstream ssl;
+  std::getline(is, line);
+  ssl << line;
+  ssl >> limit;
+  
+  std::getline(is, line);	// done
+  return is;
+}
+
+
+
+template <Player P>
+void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
+		   const BitSimpleState& sstate, int limit)
+{
+  HashEffectState state((NumEffectState(sstate)));
+
+  if(state.hasEffectBy(alt(P),state.template getKingPosition<P>()))
+  {
+    // 相手から王手がかかっている
+    const bool lose = searcher.
+      template isLosingState<P>(state, limit);
+    if (lose)
+    {
+      std::cerr << "lose\n";
+      return;
+    }
+  }
+  else
+  {
+    Move checkMateMove;
+    const bool win = searcher.
+      template isWinningState<P>(state, limit, checkMateMove);
+    if (win)
+    {
+      std::cerr << "win by " << checkMateMove << "\n";
+      return;
+    }
+  }
+  std::cerr << "unknown\n";
+}
+
+void search(const char *filename)
+{
+  std::ifstream is(filename);
+  DualCheckMateSearcher<HashEffectState> searcher;
+  
+  while (is)
+  {
+    BitSimpleState state;
+    int limit;
+    if (readState(is, state, limit))
+    {
+      if (state.getTurn() == BLACK)
+	testWinOrLose<BLACK>(searcher, state, limit);
+      else
+	testWinOrLose<WHITE>(searcher, state, limit);
+    }
+  }
+}
+
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
