@@ -24,40 +24,48 @@ osl::search::DotAnalyzer::
 
 
 void osl::search::DotAnalyzer::
-visit(const HashKey& key, int depth,
+visit(const HashKey& key, int limit,
       const SimpleHashRecord *from, const MoveLogProb& move) const
 {
   const SimpleHashRecord *record = table.find(key);
   if (! record) 
     return;
   
+  if (move.validMove()) 
+  {
+    limit -= move.getLogProb();
+    if (limit < 0)
+      return;
+  }
   if (from) 
     showArc(from, record, move);
-  
-  showNode(key.isPlayerOfTurn(BLACK), record, depth);
-  if (depth < 1)
-    return;
+  showNode(key.isPlayerOfTurn(BLACK), record, limit);
 
   const MoveLogProbSet& moves = record->moves;
+  const MoveLogProb& bestMove = record->bestMove;
   for (MoveLogProbSet::const_iterator p=moves.begin();
        p!=moves.end(); ++p)
   {
     assert(key.isPlayerOfTurn(BLACK)
 	   == (getPlayer(p->getMove()) == BLACK));
     const HashKey& newKey = key.newHashWithMove(p->getMove());
-    visit(newKey, depth-1, record, *p);
+    if (p->getMove() == bestMove.getMove())
+      visit(newKey, limit, record, bestMove);
+    else
+      visit(newKey, limit, record, *p);
   }
 }
 
 void osl::search::DotAnalyzer::
-analyze(const HashKey& key, int depth) const
+analyze(const HashKey& key, int limit) const
 {
   MoveLogProb dummy;
-  visit(key, depth, 0, dummy);
+  visit(key, limit, 0, dummy);
 }
 
 void osl::search::DotAnalyzer::
-showNode(bool blackTurn, const SimpleHashRecord *record, int depth) const
+showNode(bool blackTurn, const SimpleHashRecord *record,
+	 int limit) const
 {
   assert(record);
   std::stringstream range;
@@ -85,8 +93,8 @@ showNode(bool blackTurn, const SimpleHashRecord *record, int depth) const
 	   % record->upperBound
 	   % record->upperLimit);
   }
-  os << (boost::format("N%x [label=\"d=%d\\n%s\",color=%s,shape=box]\n")
-	 % record % depth % range.str() 
+  os << (boost::format("N%x [label=\"l=%d\\n%s\",color=%s,shape=box]\n")
+	 % record % limit % range.str() 
 	 % ((bound == 2) ? "red" : "black"));
 }
 

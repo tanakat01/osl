@@ -25,12 +25,15 @@ namespace osl
       DotAnalyzer(const SimpleHashTable&, std::ostream&);
       ~DotAnalyzer();
 
-      void analyze(const HashKey&, int depth=1) const;
-      void visit(const HashKey&, int depth,
+      /**
+       * root から limit までの手をグラフ化
+       */
+      void analyze(const HashKey&, int limit=100) const;
+      void visit(const HashKey&, int limit,
 		 const SimpleHashRecord *from, 
 		 const MoveLogProb& move) const;
       void showNode(bool blackTurn,
-		    const SimpleHashRecord *record, int depth) const;
+		    const SimpleHashRecord *record, int limit) const;
       void showArc(const SimpleHashRecord *from,
 		   const SimpleHashRecord *to,
 		   const MoveLogProb& move) const;
