@@ -46,7 +46,6 @@ namespace osl
       typedef misc::RealTime RealTime;
       typedef DualCheckmateSearcher<HashEffectState> checkmate_t;
     private:
-      HashEffectState state;
       int threshold;
       checkmate_t& checkmate_searcher;
       tester_t memory_tester;
@@ -79,7 +78,7 @@ namespace osl
       {
 	this->timer = timer;
 	Move best_move;
-	if (state.getTurn()==BLACK)
+	if (memory_tester.state().getTurn()==BLACK)
 	  best_move = computeBestMoveOfPlayer<BLACK>(limit);
 	else
 	  best_move = computeBestMoveOfPlayer<WHITE>(limit);
