@@ -6,7 +6,6 @@
 #include "osl/checkmate/oracleProver.tcc"
 #include "osl/checkmate/simpleCheckHashTable.h"
 #include "osl/checkmate/dominanceTable.h"
-#include "osl/checkmate/nullEstimator.h"
 #include "osl/checkmate/nullCost.h"
 #include "osl/hashEffectState.h"
 
@@ -16,12 +15,12 @@ namespace osl
   {
     // explicit template instantiation
     template DualCheckMateSearcher<HashEffectState,DominanceTable,LibertyEstimator,PieceCost>;
-    template DualCheckMateSearcher<HashEffectState,DominanceTable,NullEstimator,NullCost>;
+    template DualCheckMateSearcher<HashEffectState,DominanceTable,PureLibertyEstimator,NullCost>;
 
     // TODO: SimpleCheckHashTable は test と checkstat しか使ってないはずなので，
     // コンパイル時間節約のために移動して良い
     template DualCheckMateSearcher<HashEffectState,SimpleCheckHashTable,LibertyEstimator,PieceCost>;
-    template DualCheckMateSearcher<HashEffectState,SimpleCheckHashTable,NullEstimator,NullCost>;
+    template DualCheckMateSearcher<HashEffectState,SimpleCheckHashTable,PureLibertyEstimator,NullCost>;
   }
 }
 

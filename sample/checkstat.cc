@@ -128,14 +128,14 @@ int main(int argc, char **argv)
 	if (useHeuristics)
 	  search<DominanceTable,LibertyEstimator,PieceCost>(argv[i]);
 	else
-	  search<DominanceTable,NullEstimator,NullCost>(argv[i]);
+	  search<DominanceTable,PureLibertyEstimator,NullCost>(argv[i]);
       }
       else
       {
 	if (useHeuristics)
 	  search<SimpleCheckHashTable,LibertyEstimator,PieceCost>(argv[i]);
 	else
-	  search<SimpleCheckHashTable,NullEstimator,NullCost>(argv[i]);
+	  search<SimpleCheckHashTable,PureLibertyEstimator,NullCost>(argv[i]);
       }
       totalCycles = 0;
     }
