@@ -1,0 +1,52 @@
+/* tableAnalyzer.h
+ */
+#ifndef _TABLE_HANALYZER_H
+#define _TABLE_HANALYZER_H
+
+#include <iosfwd>
+#include <cstddef>
+namespace osl
+{
+  namespace checkmate
+  {
+    class CheckHashRecord;
+    /**
+     * 詰将棋探索後のテーブルの分析
+     *
+     * 探索した木の大きさと、見つけた証明に必要な木の大きさ
+     * (最小証明木とは限らない)、証明に必要な持駒などを求める
+     */
+    class CheckTableAnalyzer
+    {
+    public:
+      CheckTableAnalyzer();
+      ~CheckTableAnalyzer();
+    
+      /**
+       * record を root とする木を書き出す
+       */
+      void showTree(const CheckHashRecord *record, std::ostream& os,
+		    int maxDepth, bool expandFinalState=true, bool showTerminalMoves=false) const;
+      /**
+       * テーブルの中でstate から到達可能な局面の数を調べる
+       */
+      size_t treeSize(const CheckHashRecord *record) const;
+      /**
+       * テーブルの中でstate の証明するのに必要な局面の数を調べる
+       * @return state が 詰みでも不詰でもなければ 0 が帰る
+       */
+      size_t proofTreeSize(const CheckHashRecord *record, bool orNode) const;
+      /**
+       * テーブルの中でstate の証明するのに必要な木を表示する
+       */
+      size_t showProofTree(const CheckHashRecord *record, bool orNode, std::ostream& os) const;
+    };
+  } // namespace checkmate
+  using checkmate::CheckTableAnalyzer;
+} // namespace osl
+
+#endif /* _TABLE_HANALYZER_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

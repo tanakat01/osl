@@ -1,0 +1,84 @@
+/* probTable.h
+ */
+#ifndef _PROBTABLE_H
+#define _PROBTABLE_H
+
+#include "osl/carray.h"
+namespace osl
+{
+  namespace category
+  {
+    /**
+     * 
+     */
+    template <size_t IndexMax>
+    class ProbTable
+    {
+    protected:
+      CArray<int,IndexMax> prob;
+      int min;
+    public:
+      ProbTable();
+      virtual ~ProbTable() {}
+      explicit ProbTable(const char *home,const char *name);
+      void init(const char *filename);
+      int operator[](int i) const { return prob[i]; }
+      int minProb() const { return min; }
+      /** init から呼ばれる */
+      virtual void interpolate();
+      static size_t indexMax() { return IndexMax; }
+      /** 0 を0 に保存したまま32 刻みにしようかと思ったけど保留 */
+      static int roundUp(int val) { return val; /*(val + 31) & (~31);*/ }
+    };
+
+    /** 
+     * 取り返し値によらない固定確率
+     */
+    struct FixedValueTable : public ProbTable<1>
+    {
+      typedef ProbTable<1> base_t;
+      FixedValueTable(const char *home, const char *name)
+	: base_t(home, name)
+      {
+      }
+      FixedValueTable(size_t val)
+      {
+	prob[0] = val;
+	min = val;
+      }
+    };
+
+    const size_t PieceValueTableLength = 86;
+    /**
+     * 標準の確率表
+     */
+    struct PieceValueTable : public ProbTable<PieceValueTableLength>
+    {
+      typedef ProbTable<PieceValueTableLength> base_t;
+      PieceValueTable(const char *home, const char *name);
+      void interpolate();
+      /**
+       * -2750以上64ごとのprobを与える。
+       * @param 取り返し値
+       */
+      static int getIndex(int diff)
+      {
+	if (diff>=2750)
+	  return indexMax()-1;
+	diff += 2750;
+	if (diff < 0)
+	  return 0;
+	return diff >> 6;
+      }
+    };
+    
+  } // namespace category
+} // osl
+
+#define DEF_CATEGORY_TABLE(T,C) T C::probTable(OSL_HOME, C::getName())
+
+#endif /* _PROBTABLE_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
