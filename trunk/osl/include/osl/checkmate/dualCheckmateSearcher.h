@@ -8,6 +8,7 @@
 #include "osl/checkmate/oraclePool.h"
 #include "osl/checkmate/oraclePoolLastMove.h"
 #include "osl/checkmate/oracleProver.h"
+#include "osl/checkmate/oracleDisprover.h"
 
 #ifdef CHECKMATE_DEBUG
 #  include "osl/checkmate/analyzer/checkTableAnalyzer.h"
@@ -38,22 +39,19 @@ namespace osl
       typedef Table table_t;
       typedef CheckmateSearcher<State, table_t, HEstimator, CostEstimator> checkmate_t;
       typedef OracleProver<State,table_t> prover_t;
+      typedef OracleDisprover<State,table_t> disprover_t;
       struct CheckmatorWithOracle
       {
 	table_t table;
 	checkmate_t searcher;
 	prover_t prover;
+	disprover_t disprover;
 	OraclePool oracles;
 	OraclePoolLastMove oracles_last_move;
 	OraclePool oracles_after_attack;
 	CheckmatorWithOracle(Player attacker, 
-			     size_t totalNodeCount, bool verboseDestructor)
-	  : table(attacker), 
-	    searcher(attacker, table, totalNodeCount, verboseDestructor),
-	    prover(table), oracles(attacker), oracles_last_move(attacker),
-	    oracles_after_attack(attacker)
-	{
-	}
+			     size_t total_nodecount, bool verbose_destructor);
+	void showOracleStatus() const;
       };
     private:
       CheckmatorWithOracle black, white;
@@ -65,8 +63,9 @@ namespace osl
       {
 	return (attacker == BLACK) ? black : white;
       }
+      static const int disproof_oracle_record_limit = 500;
       // statistics
-      unsigned int proofByOracle, unknownByOracle;
+      unsigned int proofByOracle, unknownByOracle, disproofByOracle;
       unsigned int proofBySearch, unknownBySearch, disproofBySearch;
     public:
       /**
@@ -96,6 +95,22 @@ namespace osl
 	}
 	return false;
       }
+      template <Player P>
+      bool isNotWinningStateByOracle(State& state, const PathEncoding& path,
+				     DisproofOracleAttack<P> oracle)
+      {
+	if (oracle.isValid())
+	{
+	  if (get(P).disprover.proofNoCheckmate(state, path, oracle))
+	  {
+	    ++disproofByOracle;
+	    return true;
+	  }
+	  ++unknownByOracle;
+	  return false;
+	}
+	return false;
+      }
     public:
       /**
        * @return 詰かどうか
@@ -112,6 +127,22 @@ namespace osl
 	return isWinningStateByOracle(state, path, best_move, oracle);
       }
       /**
+       * @param oracle_age 同じoracleを2度試さないための栞
+       * @return 不詰かどうか
+       */
+      template <Player P>
+      bool isNotWinningStateByOracle(State& state, const PathEncoding& path,
+				     unsigned short& oracle_age)
+      {
+	assert(state.getTurn() == P);
+	const PieceStand black_stand = state.getHash().blackStand();
+	const CheckHashRecord *guide 
+	  = get(P).oracles.findDisproofOracle(state, black_stand, oracle_age);
+	DisproofOracleAttack<P> oracle(guide);
+	return isNotWinningStateByOracle(state, path, oracle);
+      }
+      /**
+       * @param oracle_age 同じoracleを2度試さないための栞
        * @return 詰かどうか
        */
       template <Player P>
@@ -158,6 +189,12 @@ namespace osl
 	  return true;
 	if (isWinningStateByOracle<P>(state, path, best_move, castle_oracle_age))
 	  return true;
+	if (node_limit > disproof_oracle_record_limit)
+	{
+	  unsigned short disproof_age=0; // TODO
+	  if (isNotWinningStateByOracle<P>(state, path, disproof_age))
+	    return false;
+	}
 #endif
 	const ProofDisproof proof_disproof 
 	  = get(P).searcher.template hasCheckmateMove<P>(state, path, node_limit, best_move);
@@ -178,9 +215,22 @@ namespace osl
 	  return true;
 	}
 	if (proof_disproof.isCheckmateFail())
+	{
 	  ++disproofBySearch;
+#ifdef USE_ORACLE
+	  if (node_limit > disproof_oracle_record_limit)
+	  {
+	    const CheckHashRecord *record 
+	      = get(P).searcher.getTable().find(state.getHash());
+	    assert(record);
+	    get(P).oracles.addDisproofOracle(state, record);
+	  }
+#endif
+	}
 	else
+	{
 	  ++unknownBySearch;
+	}
 	return false;
       }
       bool isWinningStateSlow(int node_limit, State& state, const PathEncoding& path,

@@ -65,9 +65,18 @@ struct osl::checkmate::OraclePool::Table
   template <bool is_attack>
   const CheckHashRecord * find(const SimpleState& state, PieceStand stand,
 			       unsigned short& age) const;
-  size_t size() const
+  size_t keySize() const
   {
     return table.size();
+  }
+  size_t totalSize() const
+  {
+    size_t result = 0;
+    for (hash_map_t::const_iterator p=table.begin(); p!=table.end(); ++p)
+    {
+      result += p->second.size();
+    }
+    return result;
   }
 };
 
@@ -95,6 +104,8 @@ Table::find(const SimpleState& state, PieceStand stand,
     }
     else
     {
+      if (! record->hasDisproofPieces())
+	return record;		// TODO: loop でも持たせると効率向上
       if (stand.hasMoreThan<BLACK>(record->disproofPieces()))
 	return record;
     }
@@ -125,7 +136,8 @@ void osl::checkmate::
 OraclePool::addDisproofOracle(const SimpleState& state, 
 			      const CheckHashRecord* oracle)
 {
-  assert(oracle->hasProofPieces());
+  assert(oracle->proofDisproof().isCheckmateFail()
+	 || (! oracle->twins.empty()));
   disproof_oracles->addOracle(state, oracle);
 }
   
@@ -136,7 +148,7 @@ OraclePool::findProofOracle(const SimpleState& state, PieceStand black_stand,
 {
   const PieceStand attack_stand 
     = (proof_oracles->defender == WHITE) ? black_stand : PieceStand(WHITE, state);
-  return proof_oracles->find<true>(state, black_stand, age);
+  return proof_oracles->find<true>(state, attack_stand, age);
 }
 
 const osl::checkmate::CheckHashRecord *
@@ -146,13 +158,19 @@ OraclePool::findDisproofOracle(const SimpleState& state, PieceStand black_stand,
 {
   const PieceStand defense_stand 
     = (disproof_oracles->defender == BLACK) ? black_stand : PieceStand(WHITE, state);
-  return disproof_oracles->find<false>(state, black_stand, age);
+  return disproof_oracles->find<false>(state, defense_stand, age);
 }
 
 size_t osl::checkmate::
-OraclePool::size() const
+OraclePool::totalSize() const
 {
-  return proof_oracles->size() + disproof_oracles->size();
+  return proof_oracles->totalSize() + disproof_oracles->totalSize();
+}
+
+size_t osl::checkmate::
+OraclePool::keySize() const
+{
+  return proof_oracles->keySize() + disproof_oracles->keySize();
 }
   
 /* ------------------------------------------------------------------------- */
