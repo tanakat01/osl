@@ -20,7 +20,7 @@ namespace osl
     void pop() { data.pop_back(); }
     /** @param last lastLastMove if 2 */
     bool hasLastMove(size_t last=1) const { return size()>=last; }
-    Move lastMove(size_t last=1) const
+    const Move lastMove(size_t last=1) const
     {
       assert(last > 0);
       --last;
