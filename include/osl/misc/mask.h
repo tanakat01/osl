@@ -11,40 +11,40 @@ namespace osl
   namespace misc
   {
     template <class Integer>
-    class GenealMask
+    class GeneralMask
     {
       Integer mask;
     private:
-      GenealMask(Integer value) : mask(value) {}
+      GeneralMask(Integer value) : mask(value) {}
     public:
-      GenealMask() : mask(0) {}
-      static const GenealMask makeDirect(Integer value) { return GenealMask(value); }
-      GenealMask& operator&=(const GenealMask& r)
+      GeneralMask() : mask(0) {}
+      static const GeneralMask makeDirect(Integer value) { return GeneralMask(value); }
+      GeneralMask& operator&=(const GeneralMask& r)
       {
 	mask &= r.mask;
 	return *this;
       }
-      GenealMask& operator|=(const GenealMask& r)
+      GeneralMask& operator|=(const GeneralMask& r)
       {
 	mask |= r.mask;
 	return *this;
       }
-      GenealMask& operator^=(const GenealMask& r)
+      GeneralMask& operator^=(const GeneralMask& r)
       {
 	mask ^= r.mask;
 	return *this;
       }
-      GenealMask& operator<<=(int shift)
+      GeneralMask& operator<<=(int shift)
       {
 	mask <<= shift;
 	return *this;
       }
-      GenealMask& operator>>=(int shift)
+      GeneralMask& operator>>=(int shift)
       {
 	mask >>= shift;
 	return *this;
       }
-      const GenealMask operator~() const { return GenealMask(~mask); }
+      const GeneralMask operator~() const { return GeneralMask(~mask); }
 
       int bsf() const { return BitOp::bsf(mask); }
       /**
@@ -81,52 +81,52 @@ namespace osl
     };
 
     template <class Integer> inline
-    bool operator==(const GenealMask<Integer>& l, const GenealMask<Integer>& r)
+    bool operator==(const GeneralMask<Integer>& l, const GeneralMask<Integer>& r)
     {
       return l.value() == r.value();
     }
     template <class Integer> inline
-    bool operator!=(const GenealMask<Integer>& l, const GenealMask<Integer>& r)
+    bool operator!=(const GeneralMask<Integer>& l, const GeneralMask<Integer>& r)
     {
       return ! (l == r);
     }
     template <class Integer> inline
-    bool operator<(const GenealMask<Integer>& l, const GenealMask<Integer>& r)
+    bool operator<(const GeneralMask<Integer>& l, const GeneralMask<Integer>& r)
     {
       return l.value() < r.value();
     }
 
     template <class Integer> inline
-    const GenealMask<Integer> operator&(GenealMask<Integer> l,
-					GenealMask<Integer> r) {
-      GenealMask<Integer> result = l;
+    const GeneralMask<Integer> operator&(GeneralMask<Integer> l,
+					GeneralMask<Integer> r) {
+      GeneralMask<Integer> result = l;
       return result &= r;
     }
     template <class Integer> inline
-    const GenealMask<Integer> operator|(GenealMask<Integer> l,
-					GenealMask<Integer> r) {
-      GenealMask<Integer> result = l;
+    const GeneralMask<Integer> operator|(GeneralMask<Integer> l,
+					GeneralMask<Integer> r) {
+      GeneralMask<Integer> result = l;
       return result |= r;
     }
     template <class Integer> inline
-    const GenealMask<Integer> operator^(GenealMask<Integer> l,
-					GenealMask<Integer> r) {
-      GenealMask<Integer> result = l;
+    const GeneralMask<Integer> operator^(GeneralMask<Integer> l,
+					GeneralMask<Integer> r) {
+      GeneralMask<Integer> result = l;
       return result ^= r;
     }
     template <class Integer> inline
-    const GenealMask<Integer> operator<<(GenealMask<Integer> m, int shift) {
-      GenealMask<Integer> result = m;
+    const GeneralMask<Integer> operator<<(GeneralMask<Integer> m, int shift) {
+      GeneralMask<Integer> result = m;
       return result <<= shift;
     }
     template <class Integer> inline
-    const GenealMask<Integer> operator>>(GenealMask<Integer> m, int shift) {
-      GenealMask<Integer> result = m;
+    const GeneralMask<Integer> operator>>(GeneralMask<Integer> m, int shift) {
+      GeneralMask<Integer> result = m;
       return result >>= shift;
     }
   
-    typedef GenealMask<unsigned long long> Mask64;
-    typedef GenealMask<unsigned int> Mask32;
+    typedef GeneralMask<unsigned long long> Mask64;
+    typedef GeneralMask<unsigned int> Mask32;
 
 
 #if OSL_WORDSIZE == 64
@@ -134,7 +134,7 @@ namespace osl
 #elif OSL_WORDSIZE == 32
     typedef unsigned int mask_int_t;
 #endif
-    typedef GenealMask<mask_int_t> mask_t;
+    typedef GeneralMask<mask_int_t> mask_t;
 
     std::ostream& operator<<(std::ostream&, const mask_t&);
   } // namespace misc
