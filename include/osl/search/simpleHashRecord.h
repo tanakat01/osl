@@ -76,8 +76,10 @@ namespace osl
       category::CategoryFlags& prepareGenerate(int new_limit, int margin)
       {
 	if (limit_of_moves + margin < new_limit)
+	{
 	  used_categories.clear();
-	limit_of_moves = new_limit;
+	  limit_of_moves = new_limit;
+	}
 	return used_categories;
       }
 
