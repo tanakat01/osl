@@ -1,4 +1,5 @@
 #include "evalTest.h"
+#include "recursiveDoUndoMove.h"
 #include "osl/record.h"
 #include "osl/csaString.h"
 #include "osl/csa.h"
@@ -147,6 +148,37 @@ void evalTest::testIsEvalValueConsistent(){
     ::testIsEvalValueConsistent("./kifdat/" + fileName);
   }
 }
+
+void evalTest::testDoUndoMove(){
+  extern bool isShortTest;
+  std::ifstream ifs("./kifdat/FILES");
+  int i=0;
+  int count=100;
+  if (isShortTest)
+    count=10;
+  std::string fileName;
+  while((ifs >> fileName) && (++i<count)) {
+    if(fileName == "") 
+      break;
+    if (! isShortTest)
+      std::cerr << fileName << " ";
+
+    CsaFile file("./kifdat/"+fileName);
+    Record rec=file.getRecord();
+    BitSimpleState state=rec.getInitialState();
+    NumEffectState neState(state);
+    HashEffectState hState(neState);
+    EvalHashEffectState eState(hState);
+
+    std::vector<osl::Move> moves=rec.getMoves();
+  
+    size_t depth=0;
+    RecursiveDoUndoMove func(&*moves.begin()+1, &*moves.end(), &depth);
+    ApplyMove::doUndoMove(eState, *moves.begin(), func);
+    CPPUNIT_ASSERT_EQUAL(moves.size(), depth);
+  }
+}
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
