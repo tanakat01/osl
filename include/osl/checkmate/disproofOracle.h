@@ -33,11 +33,11 @@ namespace osl
 	{
 	  if (guide->hasBestMove() 
 	      && guide->getBestMove()->record 
-	      && isCheckmateFail(guide->getBestMove()->record->proofDisproof()))
+	      && guide->getBestMove()->record->proofDisproof().isCheckmateFail())
 	  {
 	    next_guide = guide->getBestMove()->record;
 	    best_move = guide->getBestMove()->move;
-	    if (! isCheckmateFail(guide->proofDisproof()))
+	    if (! guide->proofDisproof().isCheckmateFail())
 	    {
 	      g->setDisproofPiecesDefense(alt(Attacker));
 	      g->propagateNoCheckmate<Attacker>(g->getBestMove()->record->proofDisproof());
@@ -55,11 +55,11 @@ namespace osl
 	      setValidTwins();
 	    }
 	  }
-	  check_assert((isCheckmateFail(guide->proofDisproof())
+	  check_assert((guide->proofDisproof().isCheckmateFail()
 			&& guide->hasBestMove() 
 			&& (guide->getBestMove()->move.player()==alt(Attacker)))
 		       || (guide->findLoopInList(path))
-		       || (guide->proofDisproof() == NoEscape)
+		       || (guide->proofDisproof() == ProofDisproof::NoEscape())
 		       || (guide->dump(), 0));
 	}
       }
@@ -70,11 +70,11 @@ namespace osl
 	{
 	  if (guide->hasBestMove() && guide->getBestMove()->record)
 	  {
-	    if (isCheckmateFail(guide->getBestMove()->record->proofDisproof()))
+	    if (guide->getBestMove()->record->proofDisproof().isCheckmateFail())
 	    {
 	      next_guide = guide->getBestMove()->record;
 	      best_move = guide->getBestMove()->move;
-	      if (! isCheckmateFail(guide->proofDisproof()))
+	      if (! guide->proofDisproof().isCheckmateFail())
 	      {
 		g->setDisproofPiecesDefense(alt(Attacker));
 		g->propagateNoCheckmate<Attacker>(g->getBestMove()->record->proofDisproof());
@@ -95,10 +95,10 @@ namespace osl
 	  check_assert((! guide->hasBestMove())
 		       || guide->getBestMove()->move.player()==alt(Attacker));
 	  check_assert((guide->hasBestMove() 
-			&& (isCheckmateFail(guide->getBestMove()->record->proofDisproof())
+			&& (guide->getBestMove()->record->proofDisproof().isCheckmateFail()
 			    || (guide->getBestMove()->findLoopInList(path))))
 		       || (guide->findLoopInList(path))
-		       || (guide->proofDisproof() == NoEscape)
+		       || (guide->proofDisproof() == ProofDisproof::NoEscape())
 		       || (guide->dump(), 0));
 	}
       }
@@ -141,7 +141,7 @@ namespace osl
 	: guide(g), path(p)
       {
 	if (guide && 
-	    (! (isCheckmateFail(guide->proofDisproof())
+	    (! (guide->proofDisproof().isCheckmateFail()
 		|| guide->findLoopInList(path))))
 	{
 	  // TODO: ここに来るのは LoopDetection に失敗した時だけなので
@@ -149,20 +149,20 @@ namespace osl
 	  guide = 0;
 	}
 	check_assert((!guide) 
-		     || isCheckmateFail(guide->proofDisproof())
+		     || guide->proofDisproof().isCheckmateFail()
 		     || guide->findLoopInList(path)
 		     || (g->dump(), 0));
       }
       DisproofOracleAttack(const CheckHashRecord *g)
 	: guide(g), path(Attacker)
       {
-	if (guide && (! isCheckmateFail(guide->proofDisproof()))
+	if (guide && (! guide->proofDisproof().isCheckmateFail())
 	    && (! guide->twins.empty()))
 	{
 	  path = guide->twins.begin()->path;
 	}
 	check_assert((!guide) 
-		     || isCheckmateFail(guide->proofDisproof())
+		     || guide->proofDisproof().isCheckmateFail()
 		     || guide->findLoopInList(path)
 		     || (g->dump(), 0));
       }
@@ -171,9 +171,9 @@ namespace osl
 	if (! move.record)
 	  return true;
 	const ProofDisproof& pdp = move.record->proofDisproof();
-	return (! isCheckmateFail(pdp))
-	  && (! (guide->bestResultInSolved == PawnCheckmate
-		 && (pdp == NoEscape)))
+	return (! pdp.isCheckmateFail())
+	  && (! (guide->bestResultInSolved == ProofDisproof::PawnCheckmate()
+		 && (pdp == ProofDisproof::NoEscape())))
 	  && move.record->twins.empty();
       }
       DisproofOracleDefense<Attacker> makeOracle(const CheckMove& move) const
@@ -184,8 +184,8 @@ namespace osl
 #endif
 	const PathEncoding new_path(path, move.move);
 	check_assert((! move.record->twins.empty())
-		     || (isCheckmateFail(pdp) && move.record->hasBestMove())
-		     || (move.record->proofDisproof() == NoEscape)
+		     || (pdp.isCheckmateFail() && move.record->hasBestMove())
+		     || (move.record->proofDisproof() == ProofDisproof::NoEscape())
 		     || (guide->dump(), 0));
 	return DisproofOracleDefense<Attacker>(move.record, new_path);
       }
@@ -194,7 +194,7 @@ namespace osl
       DisproofOracleDefense<Attacker> expandOracle(Move attack) const
       {
 	check_assert(guide);
-	check_assert(isCheckmateFail(guide->proofDisproof())
+	check_assert(guide->proofDisproof().isCheckmateFail()
 		     || guide->findLoopInList(path));
 	check_assert(attack.player() == Attacker);
 	const CheckMoveList& moves 

@@ -81,8 +81,8 @@ namespace osl
 	     Position lastTo)
       {
 	assert(P == state.getTurn());
-	assert (proofLimit < PROOF_LIMIT);
-	assert (disproofLimit < DISPROOF_LIMIT);
+	assert (proofLimit    < ProofDisproof::PROOF_LIMIT);
+	assert (disproofLimit < ProofDisproof::DISPROOF_LIMIT);
 	++nodeCount;
 	if (nodeCount > readNodeLimit) throw ReadNodeLimit();
 
@@ -101,28 +101,28 @@ namespace osl
 	PdNtesukiRecord::VisitLock visitLock(record,
 					     __FILE__, __LINE__,
 					     state);
-	if ((getProof((*record)[passLeft]) >= proofLimit)
-	    || (getDisproof((*record)[passLeft]) >= disproofLimit))
+	if (((*record)[passLeft].proof() >= proofLimit)
+	    || ((*record)[passLeft].disproof() >= disproofLimit))
 	{
 	  return;
 	}
 
 	/* 結果を Hash に格納
 	 */
-	result = makeProofDisproof(proofLimit, disproofLimit);
+	result = ProofDisproof(proofLimit, disproofLimit);
 	(*record)[passLeft] = result;
 	    
 	//n が少ないときの結果を参照
 	if (passLeft > 0)
 	{
-	  if (proofLimit >= (getProof((*record)[passLeft - 1])) ||
-	      (disproofLimit >= getDisproof((*record)[passLeft - 1])))
+	  if (proofLimit >= ((*record)[passLeft - 1].proof()) ||
+	      (disproofLimit >= (*record)[passLeft - 1].disproof()))
 	  {
 	    PdNtesukiRecord::UnVisitLock unVisitLock(record, __FILE__, __LINE__, state);
 	    attack<P>(proofLimit, disproofLimit, passLeft - 1, lastTo);
 	  }
 
-	  if (isCheckmateSuccess((*record)[passLeft - 1]))
+	  if ((*record)[passLeft - 1].isCheckmateSuccess())
 	  {
 	    result = (*record)[passLeft - 1];
 	    (*record)[passLeft] = result;
@@ -143,7 +143,7 @@ namespace osl
 	/* 攻め手がなくなる→失敗 */
 	if (moves.empty())
 	{
-	  result = NoCheckmate;
+	  result = ProofDisproof::NoCheckmate();
 	  (*record)[passLeft] = result;
 	  return;
 	}
@@ -153,10 +153,10 @@ namespace osl
 	for (;;)
 	{
 	  assert (record->isVisited());
-	  unsigned int minProof = BigProofNumber, sumDisproof = 0;
-	  unsigned int proofChild = BigProofNumber,
-	    proofChild2 = BigProofNumber,
-	    disproofChild = BigProofNumber;
+	  unsigned int minProof = ProofDisproof::BigProofNumber, sumDisproof = 0;
+	  unsigned int proofChild = ProofDisproof::BigProofNumber,
+	    proofChild2   = ProofDisproof::BigProofNumber,
+	    disproofChild = ProofDisproof::BigProofNumber;
 	  Move bestMove = Move::PASS();
 
 	  /* minProof, sumDisproof, selectChild
@@ -176,8 +176,7 @@ namespace osl
 		loop = true;
 		continue; /* ループ発見 : この先は読まず */
 	      }
-	      else if(isPawnDropFoul((*childRecord)[passLeft], 
-				     moves[i]))
+	      else if((*childRecord)[passLeft].isPawnDropFoul(moves[i]))
 	      {
 		continue;
 	      }
@@ -188,19 +187,19 @@ namespace osl
 						      m.from(),
 						      m.to()))
 	      {
-		curProof = getProof ((*childRecord)[passLeft]);
-		curDisproof = getDisproof ((*childRecord)[passLeft]);
+		curProof    = (*childRecord)[passLeft].proof();
+		curDisproof = (*childRecord)[passLeft].disproof();
 	      }
 	      else
 	      {
 		assert(passLeft);
-		curProof = getProof ((*childRecord)[passLeft - 1]);
-		curDisproof = getDisproof ((*childRecord)[passLeft - 1]);
+		curProof    = (*childRecord)[passLeft - 1].proof();
+		curDisproof = (*childRecord)[passLeft - 1].disproof();
 	      }
 	    }
 
 	    minProof = std::min (curProof, minProof);
-	    sumDisproof = addWithSaturation(DISPROOF_LIMIT,
+	    sumDisproof = addWithSaturation(ProofDisproof::DISPROOF_LIMIT,
 					    curDisproof,
 					    sumDisproof);
 
@@ -223,13 +222,13 @@ namespace osl
 	  {
 	    if (loop) /* ループがあった */
 	    {
-	      result = LoopDetection;
+	      result = ProofDisproof::LoopDetection();
 	      (*record)[passLeft] = result;
 	      return;
 	    }
 	    else /* 打ち歩詰めしかない */
 	    {
-	      result = PawnCheckmate;
+	      result = ProofDisproof::PawnCheckmate();
 	      (*record)[passLeft] = result;
 	      return;
 	    }
@@ -237,7 +236,7 @@ namespace osl
 	  /* Quick Hack : sum が (普通の手で)saturate したときには
 	   * PROOF_LIMIT だと問題
 	   */
-	  if (minProof != 0 && sumDisproof >= DISPROOF_LIMIT)
+	  if (minProof != 0 && sumDisproof >= ProofDisproof::DISPROOF_LIMIT)
 	  {
 #ifndef NDEBUG
 	    for (size_t i = 0; i < moves.size(); ++i)
@@ -245,10 +244,10 @@ namespace osl
 	      PdNtesukiRecord *childRecord =
 		table.allocate(curHashKey.newHashWithMove(moves[i]));
 		
-	      unsigned int curProof = getProof ((*childRecord)[passLeft]);
-	      unsigned int curDisproof = getDisproof ((*childRecord)[passLeft]);
+	      unsigned int curProof    = (*childRecord)[passLeft].proof();
+	      unsigned int curDisproof = (*childRecord)[passLeft].disproof();
 	      assert (curProof != 0);
-	      assert (curDisproof < DISPROOF_LIMIT);
+	      assert (curDisproof < ProofDisproof::DISPROOF_LIMIT);
 	    }
 #endif
 	    //	    sumProof = PROOF_LIMIT - 1;
@@ -258,15 +257,16 @@ namespace osl
 	  if ((proofLimit <= minProof) ||
 	      (disproofLimit <= sumDisproof))
 	  {
-	    assert ((minProof == 0) ^ (sumDisproof < DISPROOF_LIMIT));
-	    result = makeProofDisproof(minProof, sumDisproof);
+	    assert ((minProof == 0) ^ (sumDisproof < ProofDisproof::DISPROOF_LIMIT));
+	    result = ProofDisproof(minProof, sumDisproof);
 	    (*record)[passLeft] = result;
 	    return;
 	  }
 
 	  proofChild = std::min(proofLimit, proofChild2 + 1);
 	  assert (disproofLimit > sumDisproof);// disproofChild
-	  disproofChild = addWithSaturation(DISPROOF_LIMIT, disproofLimit, disproofChild) - sumDisproof;
+	  disproofChild = addWithSaturation(ProofDisproof::DISPROOF_LIMIT, 
+					    disproofLimit, disproofChild) - sumDisproof;
 
 
 	  if (move_classifier::Check<P>::isMember(state,
@@ -283,11 +283,11 @@ namespace osl
 	    AttackHelper<DfpnNtesukiNopassSearcher, P> helper(this, proofChild, disproofChild, passLeft - 1);
 	    ApplyMoveWithPath<P>::doUndoMove(state, path, bestMove, helper);
 	  }
-	  if (isPawnDropFoul(result, bestMove))
+	  if (result.isPawnDropFoul(bestMove))
 	  {
-	    result = PawnCheckmate;
+	    result = ProofDisproof::PawnCheckmate();
 	  }
-	  else if (isCheckmateSuccess(result))
+	  else if (result.isCheckmateSuccess())
 	  {
 	    (*record)[passLeft] = result;
 	    return;
@@ -304,8 +304,8 @@ namespace osl
       defense(unsigned int proofLimit, unsigned int disproofLimit, unsigned int passLeft, Position lastTo)
       {
 	assert(P == state.getTurn());
-	assert (proofLimit < PROOF_LIMIT);
-	assert (disproofLimit < DISPROOF_LIMIT);
+	assert (proofLimit    < ProofDisproof::PROOF_LIMIT);
+	assert (disproofLimit < ProofDisproof::DISPROOF_LIMIT);
 	++nodeCount;
 	if (nodeCount > readNodeLimit) throw ReadNodeLimit();
 
@@ -332,7 +332,7 @@ namespace osl
 
 	if (invalidAttack)
 	{
-	  result =  NoCheckmate;
+	  result =  ProofDisproof::NoCheckmate();
 	  (*record)[passLeft] = result;
 	  return;
 	}
@@ -340,8 +340,8 @@ namespace osl
 	PdNtesukiRecord::VisitLock visitLock(record, __FILE__, __LINE__, state);
 
 #if 1
-	if ((getProof((*record)[passLeft]) >= proofLimit)
-	    || (getDisproof((*record)[passLeft]) >= disproofLimit))
+	if (((*record)[passLeft].proof() >= proofLimit)
+	    || ((*record)[passLeft].disproof() >= disproofLimit))
 	{
 	  return;
 	}
@@ -350,20 +350,20 @@ namespace osl
 	assert(getDisproof((*record)[passLeft]) < disproofLimit);
 #endif
 
-	result = makeProofDisproof(proofLimit, disproofLimit);
+	result = ProofDisproof(proofLimit, disproofLimit);
 	(*record)[passLeft] = result;
 	    
 	//n が少ないときの結果を参照
 	if (passLeft > 0)
 	{
-	  if (proofLimit >= (getProof((*record)[passLeft - 1])) ||
-	      (disproofLimit >= getDisproof((*record)[passLeft - 1])))
+	  if (proofLimit >= ((*record)[passLeft - 1].proof()) ||
+	      (disproofLimit >= (*record)[passLeft - 1].disproof()))
 	  {
 	    PdNtesukiRecord::UnVisitLock unVisitLock(record, __FILE__, __LINE__, state);
 	    defense<P>(proofLimit, disproofLimit, passLeft - 1, lastTo);
 	  }
 
-	  if (isCheckmateSuccess((*record)[passLeft - 1]))
+	  if ((*record)[passLeft - 1].isCheckmateSuccess())
 	  {
 	    result = (*record)[passLeft - 1];
 	    (*record)[passLeft] = result;
@@ -391,7 +391,7 @@ namespace osl
 
 	  if (moves.empty())
 	  {
-	    result = NoEscape;
+	    result = ProofDisproof::NoEscape();
 	    (*record)[passLeft] = result;
 	    assert (record->isVisited());
 	    return;
@@ -405,7 +405,7 @@ namespace osl
 	  if (childRecord && childRecord->isVisited())//ループを見つける
 	  {
 	    //GHI 未対策
-	    result = LoopDetection;
+	    result = ProofDisproof::LoopDetection();
 	    (*record)[passLeft] = result;
 	    return;
 	  }
@@ -421,10 +421,10 @@ namespace osl
 	 */
 	for (;;)
 	{
-	  unsigned int minDisproof = BigProofNumber, sumProof = 0;
-	  unsigned int disproofChild = BigProofNumber,
-	    disproofChild2 = BigProofNumber,
-	    proofChild = BigProofNumber;
+	  unsigned int minDisproof   = ProofDisproof::BigProofNumber, sumProof = 0;
+	  unsigned int disproofChild = ProofDisproof::BigProofNumber,
+	    disproofChild2 = ProofDisproof::BigProofNumber,
+	    proofChild     = ProofDisproof::BigProofNumber;
 	  Move bestMove = Move::PASS();
 
 	  /* minDisproof と sumProof を求めつつ、
@@ -445,22 +445,23 @@ namespace osl
 	      {
 		/* ループ発見 : ふづみ(!!!GHI 問題アリ!!!)
 		 */
-		result = LoopDetection;
+		result = ProofDisproof::LoopDetection();
 		(*record)[passLeft] = result;
 		assert (record->isVisited());
 		return;
 	      }
 
-	      curProof = getProof ((*childRecord)[passLeft]);
-	      curDisproof = getDisproof ((*childRecord)[passLeft]);
+	      curProof    = (*childRecord)[passLeft].proof();
+	      curDisproof = (*childRecord)[passLeft].disproof();
 	    }
 
 	    minDisproof = std::min (curDisproof, minDisproof);
-	    sumProof = addWithSaturation(PROOF_LIMIT, curProof, sumProof);
+	    sumProof = addWithSaturation(ProofDisproof::PROOF_LIMIT, 
+					 curProof, sumProof);
 	    /* Quick Hack : sum が (普通の手で)saturate したときには
 	     * PROOF_LIMIT だと問題
 	     */
-	    if (minDisproof != 0 && sumProof >= PROOF_LIMIT)
+	    if (minDisproof != 0 && sumProof >= ProofDisproof::PROOF_LIMIT)
 	    {
 #ifndef NDEBUG
 	      for (size_t i = 0; i < moves.size(); ++i)
@@ -468,9 +469,9 @@ namespace osl
 		PdNtesukiRecord *childRecord =
 		  table.allocate(curHashKey.newHashWithMove(moves[i]));
 		
-		unsigned int curDisproof = getDisproof ((*childRecord)[passLeft]);
-		unsigned int curProof = getProof ((*childRecord)[passLeft]);
-		assert (curProof < PROOF_LIMIT);
+		unsigned int curDisproof = (*childRecord)[passLeft].disproof();
+		unsigned int curProof = (*childRecord)[passLeft].proof();
+		assert (curProof < ProofDisproof::PROOF_LIMIT);
 		assert (curDisproof != 0);
 	      }
 #endif
@@ -498,7 +499,7 @@ namespace osl
 	  if ((disproofLimit <= minDisproof) ||
 	      (proofLimit <= sumProof))
 	  {
-	    result = makeProofDisproof(sumProof, minDisproof);
+	    result = ProofDisproof(sumProof, minDisproof);
 	    (*record)[passLeft] = result;
 	    assert (record->isVisited());
 	    return;
@@ -506,7 +507,8 @@ namespace osl
 
 	  /* 子供を呼ぶ CALL_CHILD
 	   */
-	  proofChild = addWithSaturation(DISPROOF_LIMIT, proofLimit, proofChild) - sumProof;
+	  proofChild = addWithSaturation(ProofDisproof::DISPROOF_LIMIT,
+					 proofLimit, proofChild) - sumProof;
 	  disproofChild = std::min(disproofLimit, disproofChild2 + 1);
 
 	  if (Move::PASS() == bestMove)//PASS
@@ -524,7 +526,7 @@ namespace osl
 	    DefenseHelper<DfpnNtesukiNopassSearcher, P> helper(this, proofChild, disproofChild, passLeft);
 	    ApplyMoveWithPath<P>::doUndoMove(state, path, bestMove, helper);
 	  }
-	  if (isCheckmateFail(result))//GHI unsafe
+	  if (result.isCheckmateFail())//GHI unsafe
 	  {
 	    (*record)[passLeft] = result;
 	    assert (record->isVisited());
@@ -538,9 +540,9 @@ namespace osl
       search()
       {
 	PdNtesukiRecord* record = table.allocate(state.getHash());
-	result = BottomPdp;
+	result = ProofDisproof::Bottom();
 	for (passLimit = 0;
-	     !isCheckmateSuccess(result)
+	     !result.isCheckmateSuccess()
 	       && passLimit < maxPass;
 	     ++passLimit)
 	{
@@ -558,7 +560,8 @@ namespace osl
 	    //defense<PlayerTraits<P>::opponent >(PROOF_LIMIT / 2 - 1, DISPROOF_LIMIT / 2 - 1, passLimit, Position::STAND());
 	    defense<PlayerTraits<P>::opponent >(table.capacity(), table.capacity(), passLimit, Position::STAND());
 	  }
-	  if (isCheckmateSuccess(result)) return passLimit;
+	  if (result.isCheckmateSuccess()) 
+	    return passLimit;
 	}
 	assert (passLimit == maxPass);
 

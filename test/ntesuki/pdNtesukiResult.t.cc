@@ -18,9 +18,9 @@ public:
   void testGenerate()
   {
     PdNtesukiResult nr;
-    nr = NoCheckmate;
-    nr = Checkmate;
-    nr = makeProofDisproof(1, 1);
+    nr = ProofDisproof::NoCheckmate();
+    nr = ProofDisproof::Checkmate();
+    nr = ProofDisproof(1, 1);
   }
 };
 

@@ -18,34 +18,35 @@ CPPUNIT_TEST_SUITE_REGISTRATION(ProofDisproofTest);
 
 void ProofDisproofTest::testOrder()
 {
-  CPPUNIT_ASSERT(isBetterForAttack(PawnCheckmate, NoCheckmate));
-  CPPUNIT_ASSERT(isBetterForAttack(LoopDetection, PawnCheckmate));
-  CPPUNIT_ASSERT(isBetterForAttack(CheckUnknown, LoopDetection));
-  CPPUNIT_ASSERT(isBetterForAttack(NoEscape, CheckUnknown));
+  CPPUNIT_ASSERT(ProofDisproof::PawnCheckmate().isBetterForAttack(ProofDisproof::NoCheckmate()));
+  CPPUNIT_ASSERT(ProofDisproof::LoopDetection().isBetterForAttack(ProofDisproof::PawnCheckmate()));
+  CPPUNIT_ASSERT(ProofDisproof::Unknown ().isBetterForAttack(ProofDisproof::LoopDetection()));
+  CPPUNIT_ASSERT(ProofDisproof::NoEscape     ().isBetterForAttack(ProofDisproof::Unknown()));
   // (1) 下の(2)との両立が難しいのでアルゴリズムで対処する
   // SafeMoveFilter 導入したので大丈夫のはず?
   // CPPUNIT_ASSERT(isBetterForAttack(Checkmate, NoEscape));
 
-  CPPUNIT_ASSERT(isBetterForDefense(NoCheckmate, PawnCheckmate));
-  CPPUNIT_ASSERT(isBetterForDefense(PawnCheckmate, LoopDetection));
-  CPPUNIT_ASSERT(isBetterForDefense(LoopDetection, CheckUnknown));
-  CPPUNIT_ASSERT(isBetterForDefense(CheckUnknown, Checkmate));
+  CPPUNIT_ASSERT(ProofDisproof::NoCheckmate  ().isBetterForDefense(ProofDisproof::PawnCheckmate()));
+  CPPUNIT_ASSERT(ProofDisproof::PawnCheckmate().isBetterForDefense(ProofDisproof::LoopDetection()));
+  CPPUNIT_ASSERT(ProofDisproof::LoopDetection().isBetterForDefense(ProofDisproof::Unknown()));
+  CPPUNIT_ASSERT(ProofDisproof::Unknown      ().isBetterForDefense(ProofDisproof::Checkmate()));
   // (2) NoEscape の手はルール上指せないので Checkmate の方が好ましいとしておく
-  CPPUNIT_ASSERT(isBetterForDefense(Checkmate, NoEscape));
+  CPPUNIT_ASSERT(ProofDisproof::Checkmate().isBetterForDefense(ProofDisproof::NoEscape()));
 
-  CPPUNIT_ASSERT(isBetterForAttack(NoCheckmate, BottomPdp));
-  CPPUNIT_ASSERT(isBetterForAttack(Checkmate, BottomPdp));
-  CPPUNIT_ASSERT(isBetterForDefense(NoCheckmate, BottomPdp));
-  CPPUNIT_ASSERT(isBetterForDefense(Checkmate, BottomPdp));
+  CPPUNIT_ASSERT(ProofDisproof::NoCheckmate().isBetterForAttack(ProofDisproof::Bottom()));
+  CPPUNIT_ASSERT(ProofDisproof::Checkmate  ().isBetterForAttack(ProofDisproof::Bottom()));
+
+  CPPUNIT_ASSERT(ProofDisproof::NoCheckmate().isBetterForDefense(ProofDisproof::Bottom()));
+  CPPUNIT_ASSERT(ProofDisproof::Checkmate  ().isBetterForDefense(ProofDisproof::Bottom()));
 }
 
 void ProofDisproofTest::testFinal()
 {
-  CPPUNIT_ASSERT(isFinal(NoCheckmate));
-  CPPUNIT_ASSERT(isFinal(Checkmate));
+  CPPUNIT_ASSERT(ProofDisproof::NoCheckmate().isFinal());
+  CPPUNIT_ASSERT(ProofDisproof::Checkmate  ().isFinal());
 
-  CPPUNIT_ASSERT(getProof(PawnCheckmate) > 0);
-  CPPUNIT_ASSERT(getDisproof(PawnCheckmate) == 0);
+  CPPUNIT_ASSERT(ProofDisproof::PawnCheckmate().proof() > 0);
+  CPPUNIT_ASSERT(ProofDisproof::PawnCheckmate().disproof() == 0);
 }
 // ;;; Local Variables:
 // ;;; mode:c++

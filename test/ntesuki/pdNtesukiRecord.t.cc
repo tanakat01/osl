@@ -19,7 +19,7 @@ public:
 
     for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
     {
-      CPPUNIT_ASSERT_EQUAL(makeProofDisproof(1, 1), nr[i]);
+      CPPUNIT_ASSERT_EQUAL(ProofDisproof(1, 1), nr[i]);
     }
     CPPUNIT_ASSERT(!nr.isVisited());
   }
@@ -29,14 +29,14 @@ public:
     PdNtesukiRecord nr;
     const PdNtesukiRecord& nrc = nr;
 
-    nr[0] = NoCheckmate;
-    CPPUNIT_ASSERT_EQUAL(NoCheckmate, nrc[0]);
+    nr[0] = ProofDisproof::NoCheckmate();
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof::NoCheckmate(), nrc[0]);
 
-    nr[1] = Checkmate;
-    CPPUNIT_ASSERT_EQUAL(Checkmate, nrc[1]);
+    nr[1] = ProofDisproof::Checkmate();
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof::Checkmate(), nrc[1]);
 
-    nr[2] = makeProofDisproof(1, 1);
-    CPPUNIT_ASSERT_EQUAL(makeProofDisproof(1, 1), nrc[2]);
+    nr[2] = ProofDisproof(1, 1);
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof(1, 1), nrc[2]);
   }
 
 };

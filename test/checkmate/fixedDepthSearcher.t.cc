@@ -10,7 +10,7 @@ using namespace osl::checkmate;
 class CheckmateFixedDepthSearcherTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(CheckmateFixedDepthSearcherTest);
-  // $B$3$3$K(B($B%F%9%H$N$?$a$N(B)$B%a%=%C%I$rNs5s$9$k!%(B
+  // ¤³¤³¤Ë(¥Æ¥¹¥È¤Î¤¿¤á¤Î)¥á¥½¥Ã¥É¤òÎóµó¤¹¤ë¡¥
   CPPUNIT_TEST(testZero);
   CPPUNIT_TEST(testOne);
   CPPUNIT_TEST(testSuicide);
@@ -42,7 +42,7 @@ void CheckmateFixedDepthSearcherTest::testZero()
     SimpleState state(sstate);
     FixedDepthSearcher searcher(state);
     ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(0);
-    CPPUNIT_ASSERT_EQUAL(makeProofDisproof(1,3),pdp);
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof(1,3),pdp);
     CPPUNIT_ASSERT_EQUAL(1,searcher.getCount());
   }
   {
@@ -64,7 +64,7 @@ void CheckmateFixedDepthSearcherTest::testZero()
     Move lastMove=Move(Position(2,4),Position(2,3),PPAWN,
 			  PTYPE_EMPTY,false,BLACK);
     ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,0);
-    CPPUNIT_ASSERT_EQUAL(makeProofDisproof(2,1),pdp);
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof(2,1),pdp);
     CPPUNIT_ASSERT_EQUAL(1,searcher.getCount());
   }
   {
@@ -108,7 +108,7 @@ void CheckmateFixedDepthSearcherTest::testOne()
     SimpleState state(sstate);
     FixedDepthSearcher searcher(state);
     ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(1);
-    CPPUNIT_ASSERT_EQUAL(makeProofDisproof(1,2),pdp);
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof(1,2),pdp);
     CPPUNIT_ASSERT_EQUAL(4,searcher.getCount());
   }
   {
@@ -130,7 +130,7 @@ void CheckmateFixedDepthSearcherTest::testOne()
     Move lastMove=Move(Position(2,4),Position(3,3),PPAWN,
 			  PTYPE_EMPTY,false,BLACK);
     ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,1);
-    CPPUNIT_ASSERT_EQUAL(makeProofDisproof(4,2),pdp);
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof(4,2),pdp);
     CPPUNIT_ASSERT_EQUAL(5,searcher.getCount());
   }
   {
@@ -157,7 +157,7 @@ void CheckmateFixedDepthSearcherTest::testOne()
 void CheckmateFixedDepthSearcherTest::testSuicide()
 {
   {
-    // $BF($2$k$D$b$j$,F($2$F$$$J$$<j$O@8@.$7$J$$(B
+    // Æ¨¤²¤ë¤Ä¤â¤ê¤¬Æ¨¤²¤Æ¤¤¤Ê¤¤¼ê¤ÏÀ¸À®¤·¤Ê¤¤
     SimpleState sstate=CsaString(
       "P1 *  *  *  *  *  * +KI+KI-OU\n"
       "P2 *  *  *  *  *  *  * -KI * \n"
@@ -178,7 +178,7 @@ void CheckmateFixedDepthSearcherTest::testSuicide()
     CPPUNIT_ASSERT_EQUAL(NoEscape,pdp);
   }
   {
-    // $BF($2$k$D$b$j$,F($2$F$$$J$$<j$O@8@.$7$J$$(B
+    // Æ¨¤²¤ë¤Ä¤â¤ê¤¬Æ¨¤²¤Æ¤¤¤Ê¤¤¼ê¤ÏÀ¸À®¤·¤Ê¤¤
     SimpleState sstate=CsaString(
       "P1 *  *  *  *  * +KI+HI-OU * \n"
       "P2 *  *  *  *  *  * -FU-FU-FU\n"
@@ -199,7 +199,7 @@ void CheckmateFixedDepthSearcherTest::testSuicide()
     CPPUNIT_ASSERT_EQUAL(NoEscape,pdp);
   }
   {
-    // open$B$J<+;&<j(B
+    // open¤Ê¼«»¦¼ê
     SimpleState sstate=CsaString(
       "P1 *  *  *  *  *  *  * -OU-KA\n"
       "P2 *  *  *  *  *  *  *  *  * \n"
@@ -215,16 +215,16 @@ void CheckmateFixedDepthSearcherTest::testSuicide()
     SimpleState state(sstate);
     FixedDepthSearcher searcher(state);
     ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(0);
-    // makeProofDisproof(1,1)
-    // $B$,@5$7$$$,!$;EMM$K$h$j0J2<$N$h$&$K$J$k$O$:!%(B
-    CPPUNIT_ASSERT_EQUAL(makeProofDisproof(1,2),pdp);
+    // ProofDisproof(1,1)
+    // ¤¬Àµ¤·¤¤¤¬¡¤»ÅÍÍ¤Ë¤è¤ê°Ê²¼¤Î¤è¤¦¤Ë¤Ê¤ë¤Ï¤º¡¥
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof(1,2),pdp);
     pdp=searcher.hasCheckmateMove<BLACK>(1);
-    //    CPPUNIT_ASSERT_EQUAL(makeProofDisproof(2,1),pdp);
-    // $B:G=*%l%Y%k$G$O2&$,F0$/$b$N$7$+D4$Y$J$$(B
-    CPPUNIT_ASSERT_EQUAL(makeProofDisproof(1,1),pdp);
+    //    CPPUNIT_ASSERT_EQUAL(ProofDisproof(2,1),pdp);
+    // ºÇ½ª¥ì¥Ù¥ë¤Ç¤Ï²¦¤¬Æ°¤¯¤â¤Î¤·¤«Ä´¤Ù¤Ê¤¤
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof(1,1),pdp);
   }
   {
-    // $B2&$,F0$/<+;&<j(B
+    // ²¦¤¬Æ°¤¯¼«»¦¼ê
     SimpleState sstate=CsaString(
       "P1 *  *  * -KY * -KY * -OU * \n"
       "P2 *  *  *  *  *  *  *  *  * \n"
@@ -240,12 +240,12 @@ void CheckmateFixedDepthSearcherTest::testSuicide()
     SimpleState state(sstate);
     FixedDepthSearcher searcher(state);
     ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(0);
-    // makeProofDisproof(1,2)
-    // $B$,@5$7$$$,!$;EMM$K$h$j0J2<$N$h$&$K$J$k$O$:!%(B
-    CPPUNIT_ASSERT_EQUAL(makeProofDisproof(1,6),pdp);
+    // ProofDisproof(1,2)
+    // ¤¬Àµ¤·¤¤¤¬¡¤»ÅÍÍ¤Ë¤è¤ê°Ê²¼¤Î¤è¤¦¤Ë¤Ê¤ë¤Ï¤º¡¥
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof(1,6),pdp);
     pdp=searcher.hasCheckmateMove<BLACK>(1);
-    //    CPPUNIT_ASSERT_EQUAL(makeProofDisproof(4+7+7+7+1+1,2),pdp);
-    CPPUNIT_ASSERT_EQUAL(makeProofDisproof(4,2),pdp);
+    //    CPPUNIT_ASSERT_EQUAL(ProofDisproof(4+7+7+7+1+1,2),pdp);
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof(4,2),pdp);
   }
 }
 // ;;; Local Variables:

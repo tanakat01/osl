@@ -48,7 +48,7 @@ namespace osl
 	  move_action::Count moveCount;
 	  move_generator::AddEffect<P,true>::generate
 	    (state,targetKing,moveCount);
-	  return makeProofDisproof(1,moveCount.count);
+	  return ProofDisproof(1,moveCount.count);
 	}
       else
 	{
@@ -68,27 +68,27 @@ namespace osl
 	  helper.move=moves[0];
 	  ApplyMove<P>::doUndoMove(state,moves[0],helper);
 	  //	  pdp=helper.pdp;
-	  int minProof=getProof(pdp);
+	  int minProof=pdp.proof();
 	  if (minProof==0) {return Checkmate;}
-	  int sumDisproof=getDisproof(pdp);
+	  int sumDisproof=pdp.disproof();
 	  for(size_t i=1;i<moves.size();i++){
 	    helper.move=moves[i];
 	    ApplyMove<P>::doUndoMove(state,moves[i],helper);
 	    //	    pdp=helper.pdp;
 	    //	std::cerr << moves[i] << "," << pdp << std::endl;
-	    int proof=getProof(pdp);
+	    int proof=pdp.proof();
 	    if (proof<minProof){
 	      if (proof==0) return Checkmate;
 	      minProof=proof;
 	    }
-	    sumDisproof+=getDisproof(pdp);
+	    sumDisproof+=pdp.disproof();
 	  }
-	  return makeProofDisproof(minProof,sumDisproof);
+	  return ProofDisproof(minProof,sumDisproof);
 	}
     }
 
     /**
-     * P$B$OF0$+$9B&$G$O$J$/967bB&(B
+     * P¤ÏÆ°¤«¤¹Â¦¤Ç¤Ï¤Ê¤¯¹¶·âÂ¦
      */
     template<Player P>
     struct FixedDefenseHelper{
@@ -116,7 +116,7 @@ namespace osl
 	  const Position attackerKing
 	    = state.template getKingPosition<P>();
 	  /**
-	   * $BD>A0$N96$aJ}$N<j$,<+;&<j(B
+	   * Ä¾Á°¤Î¹¶¤áÊý¤Î¼ê¤¬¼«»¦¼ê
 	   */
 	  if (state.hasEffectBy<PlayerTraits<P>::opponent>(attackerKing))
 	    return NoCheckmate;
@@ -128,16 +128,16 @@ namespace osl
 	  move_generator::Escape<PlayerTraits<P>::opponent,SimpleState,move_action::Count>::generateKingEscape(state,lastMove,moveCount);
 	  if (moveCount.count==0){
 	    if (lastMove.isDrop() && lastMove.ptype()==PAWN)
-	      return PawnCheckmate;
-	    return NoEscape;
+	      return ProofDisproof::PawnCheckmate();
+	    return ProofDisproof::NoEscape();
 	  }
-	  return makeProofDisproof(moveCount.count,1);
+	  return ProofDisproof(moveCount.count,1);
 #else
 	  Liberty8<PlayerTraits<P>::opponent> libertyKing(state,targetKing);
 	  int c=libertyKing.count();
 	  if (c>0){
 	    //	    std::cerr << "(" << c << "," << "1)" << std::endl;
-	    return makeProofDisproof(c,1);
+	    return ProofDisproof(c,1);
 	  }
 	  Piece p=state.getPieceAt(targetKing);
 	  Piece attackerPiece;
@@ -154,11 +154,11 @@ namespace osl
 
 	  if (moveCount.count==0){
 	    if (lastMove.isDrop() && lastMove.ptype()==PAWN)
-	      return PawnCheckmate;
-	    return NoEscape;
+	      return ProofDisproof::PawnCheckmate();
+	    return ProofDisproof::NoEscape();
 	  }
 	  //	  std::cerr << "(" << moveCount.count << "," << "1)" << std::endl;
-	  return makeProofDisproof(moveCount.count,1);
+	  return ProofDisproof(moveCount.count,1);
 #endif
 	}
       else{
@@ -169,7 +169,7 @@ namespace osl
 	  "lastMove=" << lastMove << std::endl;
 #endif
 	/**
-	 * $BD>A0$N96$aJ}$N<j$,<+;&<j(B
+	 * Ä¾Á°¤Î¹¶¤áÊý¤Î¼ê¤¬¼«»¦¼ê
 	 */
 	const Position attackerKing
 	  = state.template getKingPosition<P>();
@@ -187,28 +187,28 @@ namespace osl
 	move_generator::Escape<PlayerTraits<P>::opponent,SimpleState,move_action::Store>::generateKingEscape(state,lastMove,store);
 	if (moves.size()==0){
 	  if (lastMove.isDrop() && lastMove.ptype()==PAWN)
-	    return PawnCheckmate;
-	  return NoEscape;
+	    return ProofDisproof::PawnCheckmate();
+	  return ProofDisproof::NoEscape();
 	}
 	typedef FixedDefenseHelper<P> helper_t;
 	ProofDisproof pdp;
 	helper_t helper(*this,depth,pdp);
 	ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(state,moves[0],helper);
-	int minDisproof=getDisproof(pdp);
+	int minDisproof=pdp.disproof();
 	if (minDisproof==0) {return NoCheckmate;}
-	int sumProof=getProof(pdp);
+	int sumProof=pdp.proof();
 	for(size_t i=1;i<moves.size();i++){
 	  ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(state,moves[i],helper);
 	  //	  ProofDisproof pdp=helper.pdp;
-	  int disproof=getDisproof(pdp);
+	  int disproof=pdp.disproof();
 	  if (disproof<minDisproof){
 	    if (disproof==0) return NoCheckmate;
 	    minDisproof=disproof;
 	  }
-	  sumProof+=getProof(pdp);
+	  sumProof+=pdp.proof();
 	}
 	//	std::cerr << "(" << sumProof << "," << minDisproof << ")" << std::endl;
-	return makeProofDisproof(sumProof,minDisproof);
+	return ProofDisproof(sumProof,minDisproof);
       }
     }
 

@@ -112,8 +112,8 @@ namespace osl
 	assert(cost_disproof >= 0);
 	proof += cost_proof;
 	disproof += cost_disproof;
-	assert(proof < PROOF_LIMIT);
-	assert(disproof < DISPROOF_LIMIT);
+	assert(proof < ProofDisproof::PROOF_LIMIT);
+	assert(disproof < ProofDisproof::DISPROOF_LIMIT);
       }
       /**
        * path の後に this を指した後に LoopDetection かどうか
