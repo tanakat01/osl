@@ -4,13 +4,14 @@
 #include "osl/search/analyzer/recordSet.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/simpleHashRecord.h"
+#include "osl/search/searchMoveList.h"
 #include "osl/eval/evalCompareLarger.h"
 #include "osl/record/csa.h"
-#include <iostream>
-#include <iomanip>
+
 #include <map>
-#include <set>
-#include <list>
+#include <iostream>
+#include <sstream>
+#include <iomanip>
 
 namespace osl
 {
@@ -18,21 +19,9 @@ namespace osl
   {
     namespace analyzer
     {
-    /**
-     * TableAnalyzer private namespace.
-     * 一般的な名前のクラスがあるので osl からは隠す
-     * しかし機能が怪しくなったら，いつでも分離してテストできるように
-     * 真面目に機能別にクラスを作る
-     */ 
-    namespace TA
-    {
-      struct MoveList : public std::list<SearchMove>
+      void makeBestMoveList(const SimpleHashRecord *record, SearchMoveList& moves)
       {
-      };
-
-      void makeBestMoveList(const SimpleHashRecord *record,
-			    MoveList& moves, RecordSet& dejavu)
-      {
+	RecordSet dejavu;
 	while (true)
 	{
 	  if (! record)
@@ -40,30 +29,31 @@ namespace osl
 	  const SearchMove best_move = record->bestMove;
 	  if ((! best_move.validMove())
 	      || (dejavu.find(record) != dejavu.end()))
-	    return;
-	  moves.push_back(best_move); // 自玉詰の情報は MOVE_INVALID だが記録する
+	    break;
+	  moves.push_front(best_move); // 自玉詰の情報は MOVE_INVALID だが記録する
 	  if (best_move.getMove().isPass())
-	    return;
+	    break;
 	  dejavu.insert(record);
 	  record = best_move.record;
 	}
+	moves.reverse();
       }
 
       const int INVALID_VALUE = -1; // FIXME: 検出用 とりあえず奇数
       struct MoveEntry 
       {
 	Move best_move;
-	Move next_best_move;
 	int upper_bound, lower_bound;
 	int upper_limit, lower_limit;
 	const SimpleHashRecord *record;
 	MoveEntry(Move b, const SimpleHashRecord *r) 
-	  : best_move(b), upper_bound(INVALID_VALUE), lower_limit(INVALID_VALUE),
+	  : best_move(b), 
+	    upper_bound(INVALID_VALUE), lower_bound(INVALID_VALUE),
+	    upper_limit(0), lower_limit(0),
 	    record(r)
 	{
 	  if (record)
 	  {
-	    next_best_move = record->bestMove.getMove();
 	    upper_limit = record->upperLimit;
 	    if (upper_limit > 0)
 	      upper_bound = record->upperBound;
@@ -73,40 +63,57 @@ namespace osl
 	  }
 	}
       };
-      template <Player P>
       struct MoveMap 
-	: public std::multimap<int,MoveEntry,eval::EvalCompareLarger<P> > 
+	: public std::multimap<int,MoveEntry,eval::EvalCompareLargerNT> 
       {
+	typedef std::multimap<int,MoveEntry,eval::EvalCompareLargerNT> map_t;
+	explicit MoveMap(Player player) : map_t(player)
+	{
+	}
       };
 
-      template <Player P>
       struct TopLevelAnalyzer
       {
 	const SimpleHashTable *table;
-	typedef MoveMap<P> map_t;
-	map_t sorter;
+	MoveMap sorter;
 	int num_print_moves;
 	std::ostream& os;
-
-	TopLevelAnalyzer(const SimpleHashTable *t, int num, std::ostream& o) 
-	  : table(t), num_print_moves(num), os(o)
+	Player player;
+	TopLevelAnalyzer(Player p, 
+			 const SimpleHashTable *t, int num, std::ostream& o) 
+	  : table(t), sorter(p), num_print_moves(num), os(o), player(p)
 	{
 	}
 	void examineAll(const SimpleHashRecord *record);
 	void showMoves();
       };
 
-    } // namespace TA
-  } // namespace analyzer
+      const std::string limitToString(int limit)
+      {
+	if (limit < 0)
+	  return "*";
+	std::ostringstream ss;
+	ss << limit;
+	return ss.str();
+      }
+      const std::string valueToString(int value)
+      {
+	if (value == INVALID_VALUE)
+	  return "*";
+	std::ostringstream ss;
+	ss << value;
+	return ss.str();
+      }
+
+    } // namespace analyzer
   } // namespace search
 } // namespace osl
 
-template <osl::Player P>
-void osl::search::analyzer::TA::TopLevelAnalyzer<P>::
-showMoves()
+void osl::search::analyzer::
+TopLevelAnalyzer::showMoves()
 {
   int num_printed = 0;
-  for (typename map_t::const_iterator p=sorter.begin(); 
+  for (MoveMap::const_iterator p=sorter.begin(); 
        (p!=sorter.end())&&(num_printed < num_print_moves); ++p, ++num_printed)
   {
     os 
@@ -114,18 +121,16 @@ showMoves()
       << std::setw(5) << p->first << " "
 #endif
       << "[" 
-      << std::setw(5) << p->second.lower_bound << "(" 
-      << std::setw(4) << p->second.lower_limit << ") < " 
-      << std::setw(5) << p->second.upper_bound << "("
-      << std::setw(4) << p->second.upper_limit << ") " 
+      << std::setw(5) << valueToString(p->second.lower_bound) << "(" 
+      << std::setw(4) << limitToString(p->second.lower_limit) << ") < " 
+      << std::setw(5) << valueToString(p->second.upper_bound) << "("
+      << std::setw(4) << limitToString(p->second.upper_limit) << ") " 
       << "] \t";
     csaShow(os, p->second.best_move);
     os << " ";
-    // csaShow(os, p->second.next_best_move);
-    MoveList best_moves;
-    RecordSet dejavu;
-    makeBestMoveList(p->second.record, best_moves, dejavu);
-    for (MoveList::const_iterator p=best_moves.begin(); 
+    SearchMoveList best_moves;
+    makeBestMoveList(p->second.record, best_moves);
+    for (SearchMoveList::const_iterator p=best_moves.begin(); 
 	 p!=best_moves.end(); ++p)
     {
       if (! p->getMove().isPass())
@@ -146,9 +151,8 @@ showMoves()
   }
 }
 
-template <osl::Player P>
-void osl::search::analyzer::TA::TopLevelAnalyzer<P>::
-examineAll(const SimpleHashRecord *record)
+void osl::search::analyzer::
+TopLevelAnalyzer::examineAll(const SimpleHashRecord *record)
 {
   assert(record);
   const SearchMoveSet& moves = record->moves;
@@ -161,7 +165,7 @@ examineAll(const SimpleHashRecord *record)
     if (cur_move.getMove() == record->bestMove.getMove())
     {
       if (next_record && next_record->hasUpperBound(1))
-	value = next_record->upperBound+EvalTraits<P>::delta*2;
+	value = next_record->upperBound + eval::delta(player)*2;
     }
     else
     {
@@ -203,20 +207,11 @@ TableAnalyzer::examineTopLevel(const HashKey& key, int num_print_moves) const
       os << "win by checkmate " << record->bestMove.getMove() << "\n";
     else
       os << "lose by checkmate\n";
+    return;
   }
-  else
-  {
-    if (key.getTurn() == BLACK)
-    {
-      TA::TopLevelAnalyzer<BLACK> helper(&table, num_print_moves, os);
-      helper.examineAll(record);
-    }
-    else
-    {
-      TA::TopLevelAnalyzer<WHITE> helper(&table, num_print_moves, os);
-      helper.examineAll(record);
-    }
-  }
+
+  TopLevelAnalyzer helper(key.getTurn(), &table, num_print_moves, os);
+  helper.examineAll(record);
 }
 void osl::search::analyzer::
 TableAnalyzer::examineUpperBounds(const HashKey& key, int num_print_moves) const
@@ -229,16 +224,8 @@ TableAnalyzer::examineUpperBounds(const HashKey& key, int num_print_moves) const
     return;
   }
 
-  if (key.getTurn() == BLACK)
-  {
-    TA::TopLevelAnalyzer<BLACK> helper(&table, num_print_moves, os);
-    helper.examineAll(record);
-  }
-  else
-  {
-    TA::TopLevelAnalyzer<WHITE> helper(&table, num_print_moves, os);
-    helper.examineAll(record);
-  }
+  TopLevelAnalyzer helper(key.getTurn(), &table, num_print_moves, os);
+  helper.examineAll(record);
 }
 
 /* ------------------------------------------------------------------------- */
