@@ -233,12 +233,16 @@ namespace osl {
       }
       return false;
     }
-    bool hasEffectBy(Player player,Position p){
+    /** 
+     * @param player ¹¶·âÂ¦
+     * @param target ÂÐ¾Ý¤Î¥Þ¥¹
+     */
+    bool hasEffectBy(Player player,Position target){
       const PieceMask& onBoardMask=getOnBoardMask(player);
       unsigned int mask0=onBoardMask.getMask(0);
       unsigned int mask1=onBoardMask.getMask(1);
       mask1|=(mask1<<8);
-      NumBitmapEffect effect=effects.getEffect(p);
+      NumBitmapEffect effect=effects.getEffect(target);
       mask0&=effect.getMask(0);
       mask1&=effect.getMask(1);
       return (mask0|mask1)!=0;
