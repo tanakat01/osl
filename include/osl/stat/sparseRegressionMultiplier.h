@@ -16,21 +16,23 @@ namespace osl
      */
     class SparseRegressionMultiplier : public MatrixMultiplier
     {
-      size_t m_dimA, m_dimX;
+      /** 調整する重みの dimension.  訓練例の数は直接管理しない */
+      size_t m_dimA;
     public:
       // CREATORS
-      SparseRegressionMultiplier(size_t dimA, size_t dimX);
+      explicit SparseRegressionMultiplier(size_t dimA);
       ~SparseRegressionMultiplier();
       // MANIPULATORS
       // ACCESSORS
       void prod(const double *p, double *out) const;
       size_t dim() const;
-      size_t dimX() const { return m_dimX; }
       /**
-       * @return number of non-zero-elements
+       * @return false if the end of sequence (the next call must return
+       *   (the beginning of the sequence)
        */
-      virtual size_t getVectorX(size_t *non_zero_indices, 
-				double *non_zero_values) const =0;
+      virtual bool getVectorX(size_t& num_elements,
+			      size_t *non_zero_indices, 
+			      double *non_zero_values) const =0;
       virtual void newIteration() const;
       /** partially compute X^tX*p and add to out where non_zero_{indices,values} reperesent one row in X */
       void addProduct(size_t non_zeros,
