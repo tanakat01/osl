@@ -21,7 +21,7 @@
 
 namespace osl {
   namespace ntesuki {
-    typedef NumEffectState state_t;
+    typedef NumEffectState ntesuki_ng_state_t;
 
 #if 0
     /* ----------------------------------------------------------------------
@@ -40,10 +40,10 @@ namespace osl {
 	: verbose(verbose) {}
       
       template <Player P>
-      void generate(const state_t& state,
-			   osl::MoveVector& moves,
-			   osl::Position lastTo,
-			   int passLeft);
+      void generate(const ntesuki_ng_state_t& state,
+		    osl::MoveVector& moves,
+		    osl::Position lastTo,
+		    int passLeft);
     };
 
     struct
@@ -55,9 +55,9 @@ namespace osl {
 	: verbose(verbose) {}
 
       template <Player P>
-      void generate(const state_t& state,
-			   osl::MoveVector& moves,
-			   osl::Position lastTo);
+      void generate(const ntesuki_ng_state_t& state,
+		    osl::MoveVector& moves,
+		    osl::Position lastTo);
     };
 #endif
     /* ----------------------------------------------------------------------
@@ -148,11 +148,11 @@ namespace osl {
 
       
       template <Player P>
-      void generate(const state_t& state,
-			   osl::MoveVector& moves,
-			   osl::Position lastTo,
-			   int passLeft
-			   )
+      void generate(const ntesuki_ng_state_t& state,
+		    osl::MoveVector& moves,
+		    osl::Position lastTo,
+		    int passLeft
+		    )
       {
 	assert (state.getTurn() == P);
 	if (0 == passLeft)
@@ -188,11 +188,11 @@ namespace osl {
       ~GetAttackMoves();
       
       template <Player P>
-      void generate(const state_t& state,
-			   osl::MoveVector& moves,
-			   osl::Position lastTo,
-			   int passLeft
-			   )
+      void generate(const ntesuki_ng_state_t& state,
+		    osl::MoveVector& moves,
+		    osl::Position lastTo,
+		    int passLeft
+		    )
       {
 	assert (state.getTurn() == P);
 	if (0 == passLeft)
@@ -271,11 +271,11 @@ namespace osl {
       virtual ~GetMultipleAttackMoves();
 
       template <Player P>
-      void generate(const state_t& state,
-			   osl::MoveVector& moves,
-			   osl::Position lastTo,
-			   int passLeft
-			   )
+      void generate(const ntesuki_ng_state_t& state,
+		    osl::MoveVector& moves,
+		    osl::Position lastTo,
+		    int passLeft
+		    )
       {
 	assert (state.getTurn() == P);
 	if (0 == passLeft)
@@ -346,11 +346,11 @@ namespace osl {
       ~GetLimitedAttackMoves();
 
       template <Player P>
-      void generate(const state_t& state,
-			   osl::MoveVector& moves,
-			   osl::Position lastTo,
-			   int passLeft
-			   )
+      void generate(const ntesuki_ng_state_t& state,
+		    osl::MoveVector& moves,
+		    osl::Position lastTo,
+		    int passLeft
+		    )
       {
 	assert (state.getTurn() == P);
 	if (0 == passLeft)
@@ -416,9 +416,9 @@ namespace osl {
 	: verbose(verbose) {}
 
       template <Player P>
-      void generate (const state_t& state,
-			    osl::MoveVector& moves,
-			    osl::Position lastTo)
+      void generate (const ntesuki_ng_state_t& state,
+		     osl::MoveVector& moves,
+		     osl::Position lastTo)
       {
 	return;
       }
@@ -435,9 +435,9 @@ namespace osl {
 	: verbose(verbose) {}
 
       template <Player P>
-      void generate(const state_t& state,
-			   osl::MoveVector& moves,
-			   osl::Position lastTo)
+      void generate(const ntesuki_ng_state_t& state,
+		    osl::MoveVector& moves,
+		    osl::Position lastTo)
       {
 	assert (state.getTurn() == P);
 	utility::LegalMoves::generate(state, moves);
@@ -457,9 +457,9 @@ namespace osl {
 	: verbose(verbose) {}
 
       template <Player P>
-      void generate(const state_t& state,
-			   MoveVector& moves,
-			   Position lastTo)
+      void generate(const ntesuki_ng_state_t& state,
+		    MoveVector& moves,
+		    Position lastTo)
       {
 	assert (state.getTurn() == P);
 	
@@ -507,9 +507,9 @@ namespace osl {
 	: verbose(verbose) {}
 
       template <Player P>
-      void generate(const state_t& state,
-			   MoveVector& moves,
-			   Position lastTo)
+      void generate(const ntesuki_ng_state_t& state,
+		    MoveVector& moves,
+		    Position lastTo)
       {
 	assert (state.getTurn() == P);
 	if (lastTo.isPieceStand()) return;
@@ -546,14 +546,15 @@ namespace osl {
       template <Player P>
       struct EachOnBoard
       {
-	const state_t& state;
+	const ntesuki_ng_state_t& state;
 	action_t& action;
 
-	EachOnBoard(const state_t& state, action_t& action)
+	EachOnBoard(const ntesuki_ng_state_t& state, action_t& action)
 	  : state(state), action(action){}
 
 	void operator()(Piece p)
 	{
+	  if (p.ptype() == PtypeFuns<PAWN>::promotePtype) return;//dont look at promoted pawns
 	  const Position pos = p.position();
 	  const Offset offset = DirectionPlayerTraits<U, P>::offset();
 	  const Position toPos=pos + offset;
@@ -561,19 +562,21 @@ namespace osl {
 
 	  if (pieceTo.isEmpty())
 	  {
-	    action.simpleMove(pos, toPos, PtypeFuns<PAWN>::promotePtype, true, P);
+	    //action.simpleMove(pos, toPos, PtypeFuns<PAWN>::promotePtype, true, P);
+	    action.simpleMove(pos, toPos, PAWN, false, P);
 	  }
 	  else if(pieceTo.canMoveOn<P>())
 	  {
-	    action.unknownMove(pos, toPos, pieceTo, PtypeFuns<PAWN>::promotePtype, true, P);
+	    //action.simpleMove(pos, toPos, PtypeFuns<PAWN>::promotePtype, true, P);
+	    action.unknownMove(pos, toPos, pieceTo, PAWN, false, P);
 	  }
 	}
       };
 
       template <Player P>
-      void generate(const state_t& state,
-			   MoveVector& moves,
-			   Position lastTo)
+      void generate(const ntesuki_ng_state_t& state,
+		    MoveVector& moves,
+		    Position lastTo)
       {
 	assert (state.getTurn() == P);
 	action_t store(moves);

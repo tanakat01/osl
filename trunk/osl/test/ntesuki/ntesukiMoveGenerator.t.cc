@@ -4,6 +4,8 @@
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
+#include <iostream>
+
 using namespace osl;
 using namespace osl::ntesuki;
 
@@ -33,6 +35,15 @@ public:
 };
 
 extern bool isShortTest;
+
+static bool
+checkIfValid(NumEffectState const& nState, Move const& move)
+{
+  if (isShortTest)
+    return nState.isAlmostValidMove<false>(move);
+  else
+    return nState.isAlmostValidMove<true>(move);
+}
 
 //-----------------------------------------------------------------------------
 // Attack
@@ -402,7 +413,8 @@ testGetTakeBackMoves()
 void NtesukiMoveGeneratorTest::
 testGetPawnDefenseMoves()
 {
-  SimpleState state=CsaString(
+  {
+    SimpleState state=CsaString(
     "P1 *  *  *  *  *  *  * -OU * \n"
     "P2 *  *  *  *  *  *  *  *  * \n"
     "P3-FU *  *  *  *  * -FU *  * \n"
@@ -415,15 +427,50 @@ testGetPawnDefenseMoves()
     "P+00KI\n"
     "P-00AL\n"
     "-\n").getInitialState();
-  NumEffectState nState(state);
-  GetPawnDefenseMoves gdm(!isShortTest);
-
+    NumEffectState nState(state);
+    GetPawnDefenseMoves gdm(!isShortTest);
+    
+    {
+      osl::MoveVector moves;
+      osl::Position lastTo = Position::STAND();
+      
+      gdm.generate<WHITE>(nState, moves, lastTo);
+      CPPUNIT_ASSERT(moves.size() == 56);
+    }
+  }
   {
-    osl::MoveVector moves;
-    osl::Position lastTo = Position::STAND();
-
-    gdm.generate<WHITE>(nState, moves, lastTo);
-    CPPUNIT_ASSERT(moves.size() == 56);
+    SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -KE-KY\n"
+    "P2-KY *  * +HI *  * -KI-OU * \n"
+    "P3 * +TO *  * -FU * -GI-FU * \n"
+    "P4-FU *  * -KI *  * -FU * -FU\n"
+    "P5 * -KE *  * +FU * +FU+FU * \n"
+    "P6+FU * +FU+FU * +GI *  * +FU\n"
+    "P7 * -FU * -TO * +OU *  *  * \n"
+    "P8 *  *  *  *  *  * +GI+HI * \n"
+    "P9+KY-KI *  *  * +FU * +KE+KY \n"
+    "P+00FU\n"
+    "P+00FU\n"
+    "P+00KE\n"
+    "P-00GI\n"
+    "P-00KI\n"
+    "P-00KA\n"
+    "P+00KA\n"
+    "+\n").getInitialState();
+    NumEffectState nState(state);
+    GetPawnDefenseMoves gdm(!isShortTest);
+    
+    {
+      osl::MoveVector moves;
+      osl::Position lastTo = Position::STAND();
+      
+      gdm.generate<BLACK>(nState, moves, lastTo);
+      for (unsigned int i = 0; i < moves.size(); ++i)
+      {
+	CPPUNIT_ASSERT(checkIfValid(nState, moves[i]));
+      }
+      CPPUNIT_ASSERT(moves.size() == 12);
+    }
   }
 }
 
