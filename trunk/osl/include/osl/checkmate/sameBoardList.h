@@ -312,8 +312,10 @@ namespace osl
 	    setMoreProvable(proofLL, disproofUL, final_by_dominance, 
 			    record.proofSimulation, 
 			    record.disproofSimulation, *p);
-	    record.setFinalByDominance(final_by_dominance->finalByDominance()
-	      ? final_by_dominance->finalByDominance() : final_by_dominance);
+	    if (final_by_dominance)
+	      record.setFinalByDominance(final_by_dominance->finalByDominance()
+					 ? final_by_dominance->finalByDominance() 
+					 : final_by_dominance);
 	  }
 	  else if ((! p->isVisited)
 		   && (blackStand.template hasMoreThan<Attacker>(p->blackStand)))
@@ -321,8 +323,10 @@ namespace osl
 	    const CheckHashRecord *final_by_dominance = record.finalByDominance();
 	    setLessProvable(proofUL, disproofLL, final_by_dominance, 
 			    record.disproofSimulation, *p);
-	    record.setFinalByDominance(final_by_dominance->finalByDominance()
-	      ? final_by_dominance->finalByDominance() : final_by_dominance);
+	    if (final_by_dominance)
+	      record.setFinalByDominance(final_by_dominance->finalByDominance()
+					 ? final_by_dominance->finalByDominance() 
+					 : final_by_dominance);
 	  }
 	}
 #ifdef CHECKMATE_DEBUG
