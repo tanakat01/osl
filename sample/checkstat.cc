@@ -63,6 +63,8 @@ int main(int argc, char **argv)
   {
     for (int i=0; i<argc; ++i)
     {
+      if (verbose)
+	std::cerr << "\nsolving " << argv[i] << "\n";
       search(argv[i]);
       totalCycles = 0;
     }
