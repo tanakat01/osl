@@ -235,7 +235,9 @@ examine_moves:
       if (! newOracle.isValid())
       {
 	CheckMateRecorder::setLeaveReason("invalid oracle");
+#ifdef CHECKMATE_DEBUG
 	CheckMateRecorder::stream() << p->move << "\n";
+#endif
 	return;
       }
       OracleDisproverDefense<P,OracleDisprover> 
@@ -261,6 +263,9 @@ examine_moves:
     }
     assert(! isCheckmateFail(p->record->proofDisProof));
     CheckMateRecorder::setLeaveReason("no-nocheckmate move found");
+#ifdef CHECKMATE_DEBUG
+    CheckMateRecorder::stream() << p->move << "\n";
+#endif
     record->bestMove = &*p;
     return;
   }
@@ -379,7 +384,11 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
     return;
   }
   if (! oracle.bestMove)
+  {
+    // TODO: この分岐は事前にとれそうな気がする
+    CheckMateRecorder::setLeaveReason("empty defense oracle");
     return;
+  }
   Move escapeMove = oracle.bestMove;
   check_assert(getPlayer(escapeMove) == alt(P));
   setCapturePtype(escapeMove, 
@@ -404,13 +413,11 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
       break;
     }
   }
-  if (! record->hasBestMove()) // 合法な王手でなかった場合など
+  if (! record->hasBestMove()) // 合法な受手でなかった場合など
   {
     CheckMateRecorder::setLeaveReason("oracle not found");
+#ifdef CHECKMATE_DEBUG
     CheckMateRecorder::stream() << escapeMove << " " << path << " " << oracle.path << "\n";
-#if 0
-    oracle.guide->dump(0);
-    record->dump(0);
 #endif
     return;
   }

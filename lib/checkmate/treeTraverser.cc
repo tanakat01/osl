@@ -127,9 +127,9 @@ TreeTraverser::traverseOrNodeList(const CheckHashRecord *record,
 	&& (! isCheckmateFail(p->record->proofDisProof)))
     {
       if (checkAnalyzeStack.find(p->record) != checkAnalyzeStack.end())
-	return;
+	continue;
       if (isPartialStack)
-	return; // 反証した時には p->record->isVisited だったと思われる
+	continue; // 反証した時には p->record->isVisited だったと思われる
 #ifdef CHECKMATE_DEBUG
       std::cerr << "stack inspection problem in and-node?\n";
 #endif
