@@ -5,10 +5,10 @@
 
 #include "osl/search/quiescenceRecord.h"
 #include "osl/search/searchTable.h"
-#include "osl/container/moveLogProbSet.h"
+#include "osl/container/searchMoveSet.h"
 #include "osl/eval/evalTraits.h"
 #include "osl/category/categoryFlags.h"
-#include "osl/moveLogProb.h"
+#include "osl/search/searchMove.h"
 #include <cassert>
 
 namespace osl
@@ -28,11 +28,11 @@ namespace osl
       int upperBound;
       /** 手番のプレイヤからみた評価値の下限 */
       int lowerBound;
-      MoveLogProb bestMove;
+      SearchMove bestMove;
       /** 今までに詰将棋で探したノード数 */
       int checkmateNodes;
       /** 今までに生成した手，本当は評価値とセットで取り出せるようにしたい */
-      MoveLogProbSet moves;
+      SearchMoveSet moves;
       /** moves を作った時に使ったカテゴリ */
       category::CategoryFlags usedCategories;
       /** moves を更新したときのlimit */
@@ -102,7 +102,7 @@ namespace osl
 	lowerBound = value;
 	upperLimit = limit;
 	upperBound = value;
-	bestMove = MoveLogProb(best_move, value);
+	bestMove = SearchMove(MoveLogProb(best_move, value));
       }
 
       /**
@@ -113,13 +113,13 @@ namespace osl
        * mtdf で最初はたまたま F を更新したから 100 で読んだが
        * 次回は 500 で読んでより範囲が狭まっている場合など．
        */
-      void setLowerBound(Player P, int limit, const MoveLogProb& bestMove, 
+      void setLowerBound(Player P, int limit, const SearchMove& bestMove, 
 			 int value)
       {
 	assert((value % 2) == 0);
 	if (limit < lowerLimit)
 	  return;
-	if ((! this->bestMove.validMove())
+	if ((! this->bestMove.moveLogProb().validMove())
 	    || (! hasLowerBound(0))
 	    || eval::betterThan(P, value, lowerBound))
 	  this->bestMove= bestMove;
@@ -129,13 +129,13 @@ namespace osl
 	  makeConsistent<true>(P);
       }
 
-      void setUpperBound(Player P, int limit, const MoveLogProb& bestMove, 
+      void setUpperBound(Player P, int limit, const SearchMove& bestMove, 
 			 int value)
       {
 	assert((value % 2) == 0);
 	if (limit < upperLimit)
 	  return;
-	if ((! this->bestMove.validMove())
+	if ((! this->bestMove.moveLogProb().validMove())
 	    || (! hasUpperBound(0))
 	    || eval::betterThan(P, upperBound , value))
 	  this->bestMove= bestMove;

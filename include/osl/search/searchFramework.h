@@ -17,7 +17,7 @@ namespace osl
   namespace container
   {
     class MoveStack;
-    class MoveLogProbSet;
+    class SearchMoveSet;
     class MoveLogProbVector;
   }
   namespace search
@@ -26,6 +26,7 @@ namespace osl
 
     class SimpleHashRecord;
     class SimpleHashTable;
+    class SearchMoveVector;
     /**
      * 実現確率を用いた 探索の骨組.
      *
@@ -36,7 +37,7 @@ namespace osl
      * - searchAllMoves:
      *   - 全ての指手を作って評価をする．
      *   - カテゴリ毎に examineMoves を呼び出す．
-     * - examineMoves: 各指手毎に引数で与えられた policy を呼ぶ．
+     * - examineMoves: 各指手毎に引数で与えられた policy.searchWithMove を呼ぶ．
      * - policy はヘルパクラスで、本体のメソッド fooSearch を呼ぶ．
      *   fooSearch はカット出来るかどうかを返す
      * - fooSearch は searchWithMove 経由で ApplyMove::doUndoMove を行ない，
@@ -120,14 +121,17 @@ namespace osl
        * @param maxval P の手を試した上での評価値
        * @param P 手番
        * @param Policy examineMoves でどのメソッドを呼ぶかを抽象化したもの。
+       * @param record 現在の局面のrecord (0 なら必要に応じてallocateされる)
        * @param best_move 最善手 反則勝の時などでは代入されない。
        * @return 最善手の評価値
        */
       template<Player P, class Policy>
-      int searchAllMoves(const Policy&, MoveLogProb& best_move);
+      int searchAllMoves(SimpleHashRecord *& record,
+			 const Policy&, SearchMove& best_move);
 
       /**
        * (private) moves を全部試して，結果を bestmove と max_value に代入する.
+       * recordがある場合
        *
        * @param moves 手の塊。多くの場合一つのカテゴリが作ったもの
        * @param tried 既にその手を読んだかどうかを確かめる
@@ -139,11 +143,22 @@ namespace osl
        */
       template<Player P, class Helper, bool isKingEscape>
       bool examineMoves(const char *category_name, const MoveLogProbVector& moves,
-			const Helper&,
-			MoveLogProb& best_move, int& max_value, MoveLogProbSet& tried);
+			const Helper&, SearchMove& best_move, 
+			int& max_value, SearchMoveSet& tried);
+      /**
+       * (private) moves を全部試して，結果を bestmove と max_value に代入する.
+       * 既にrecordにある指手．
+       */
+      template<Player P, class Helper>
+      bool examineMoves(const char *category_name, const SearchMoveVector& moves,
+			const Helper&, SearchMove& best_move, int& max_value);
+      /**
+       * (private) moves を全部試して，結果を bestmove と max_value に代入する.
+       * recordがない場合
+       */
       template<Player P, class Helper, bool isKingEscape>
       bool examineMoves(const char *category_name, const MoveLogProbVector& moves,
-			const Helper&, MoveLogProb& best_move, int& max_value);
+			const Helper&, SearchMove& best_move, int& max_value);
     }; // class AlphaBeta
   } // namespace search
 } // namespace osl

@@ -10,15 +10,25 @@ namespace osl
   namespace search
   {
     class SimpleHashRecord;
-    struct SearchMove
+    struct SearchMove : private MoveLogProb
     {
-      MoveLogProb move_log_prob;
-      SimpleHashRecord *record;
-      SearchMove : record(0)
+      mutable SimpleHashRecord *record;
+      SearchMove() : record(0)
       {
       }
-      const Move getMove() const { return move_log_prob.getMove(); }
-      const MoveLogProb moveLogProb() const { return move_log_prob; }
+      explicit SearchMove(const MoveLogProb& move, SimpleHashRecord *r=0) 
+	: MoveLogProb(move), record(r)
+      {
+      }
+      using MoveLogProb::getMove;
+      using MoveLogProb::getLogProb;
+      using MoveLogProb::validMove;
+      using MoveLogProb::setLogProbAtMost;
+      using MoveLogProb::setLogProbAtLeast;
+
+      const MoveLogProb moveLogProb() const { 
+	return static_cast<MoveLogProb>(*this);
+      }
     };
   } // namespace search
 

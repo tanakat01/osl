@@ -26,6 +26,7 @@ namespace osl
     using base_t::begin;
     using base_t::end;
     using base_t::const_iterator;
+    using base_t::iterator;
     using base_t::size;
     using base_t::empty;
 

@@ -15,11 +15,6 @@
 
 namespace osl
 {
-  namespace container
-  {
-    class MoveLogProbSet;
-    class MoveLogProbVector;
-  }
   namespace search
   {
     class SimpleHashRecord;
@@ -97,15 +92,15 @@ namespace osl
 
       /** (private) */
       template <Player P>
-      bool alphaBetaSearch(const MoveLogProb& move, AlphaBetaWindow& window, 
-			   int& baseVal, MoveLogProb& best_move);
+      bool alphaBetaSearch(const SearchMove& move, AlphaBetaWindow& window, 
+			   int& baseVal, SearchMove& best_move);
       /** (private) 
        * 注意: nullWindow は破壊される
        */
       template <Player P>
-      int alphaBetaSearchAfterMove(const MoveLogProb& move, 
+      int alphaBetaSearchAfterMove(const SearchMove& move, 
 				   AlphaBetaWindow window, 
-				   MoveLogProb& best_move);
+				   SearchMove& best_move);
 
     }; // class AlphaBeta
   } // namespace search

@@ -1,17 +1,11 @@
 /* tableAnalyzer.cc
  */
 #include "osl/search/analyzer/tableAnalyzer.h"
+#include "osl/search/analyzer/recordSet.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/simpleHashRecord.h"
-#include "osl/search/searchTable.h"
-#include "osl/move_generator/allMoves.h"
-#include "osl/move_action/store.h"
-#include "osl/apply_move/applyMove.h"
-#include "osl/apply_move/doUndoMoveStack.h"
-#include "osl/container/moveVector.h"
 #include "osl/eval/evalCompareLarger.h"
 #include "osl/record/csa.h"
-#include "osl/moveLogProb.h"
 #include <iostream>
 #include <iomanip>
 #include <map>
@@ -22,8 +16,8 @@ namespace osl
 {
   namespace search
   {
-    typedef std::set<HashKey> KeySet;
-
+    namespace analyzer
+    {
     /**
      * TableAnalyzer private namespace.
      * 一般的な名前のクラスがあるので osl からは隠す
@@ -32,60 +26,50 @@ namespace osl
      */ 
     namespace TA
     {
-      MoveLogProb getBestMove(const SimpleHashTable& table, HashEffectState& state)
-      {
-	const SimpleHashRecord *record = table.find(state.getHash());
-
-	if (record)
-	  return record->bestMove;
-	return MoveLogProb();
-      }
-
-      struct MoveList : public std::list<MoveLogProb>
+      struct MoveList : public std::list<SearchMove>
       {
       };
 
-      void getBestMoveListAfterMove(const SimpleHashTable& table, 
-				    HashEffectState& state, 
-				    MoveList& moves, Move m, KeySet& dejavu)
+      void makeBestMoveList(const SimpleHashRecord *record,
+			    MoveList& moves, RecordSet& dejavu)
       {
-	DoUndoMoveStack<HashEffectState> locks;
 	while (true)
 	{
-	  assert(state.isValidMove(m, true));
-	  locks.push(state, m);
-
-	  const MoveLogProb bestMove = getBestMove(table, state);
-	  if ((! bestMove.validMove())
-	      || (dejavu.find(state.getHash()) != dejavu.end()))
+	  if (! record)
 	    return;
-	  moves.push_back(bestMove); // 自玉詰の情報は MOVE_INVALID だが記録する
-	  if (bestMove.getMove().isPass())
+	  const SearchMove best_move = record->bestMove;
+	  if ((! best_move.validMove())
+	      || (dejavu.find(record) != dejavu.end()))
 	    return;
-	  dejavu.insert(state.getHash());
-	  m = bestMove.getMove();
+	  moves.push_back(best_move); // 自玉詰の情報は MOVE_INVALID だが記録する
+	  if (best_move.getMove().isPass())
+	    return;
+	  dejavu.insert(record);
+	  record = best_move.record;
 	}
       }
 
       const int INVALID_VALUE = -1; // FIXME: 検出用 とりあえず奇数
       struct MoveEntry 
       {
-	Move bestMove;
-	Move nextBestMove;
-	int upperBound, lowerBound;
-	int upperLimit, lowerLimit;
-	MoveEntry(Move b, const SimpleHashRecord *record) 
-	  : bestMove(b), upperBound(INVALID_VALUE), lowerLimit(INVALID_VALUE)
+	Move best_move;
+	Move next_best_move;
+	int upper_bound, lower_bound;
+	int upper_limit, lower_limit;
+	const SimpleHashRecord *record;
+	MoveEntry(Move b, const SimpleHashRecord *r) 
+	  : best_move(b), upper_bound(INVALID_VALUE), lower_limit(INVALID_VALUE),
+	    record(r)
 	{
 	  if (record)
 	  {
-	    nextBestMove = record->bestMove.getMove();
-	    upperLimit = record->upperLimit;
-	    if (upperLimit > 0)
-	      upperBound = record->upperBound;
-	    lowerLimit = record->lowerLimit;
-	    if (lowerLimit > 0)
-	      lowerBound = record->lowerBound;
+	    next_best_move = record->bestMove.getMove();
+	    upper_limit = record->upperLimit;
+	    if (upper_limit > 0)
+	      upper_bound = record->upperBound;
+	    lower_limit = record->lowerLimit;
+	    if (lower_limit > 0)
+	      lower_bound = record->lowerBound;
 	  }
 	}
       };
@@ -100,99 +84,49 @@ namespace osl
       {
 	const SimpleHashTable *table;
 	typedef MoveMap<P> map_t;
-	MoveVector unexaminedMoves;
 	map_t sorter;
-	int numBestMoves;
-	Move curMove;
+	int num_print_moves;
 	std::ostream& os;
 
 	TopLevelAnalyzer(const SimpleHashTable *t, int num, std::ostream& o) 
-	  : table(t), numBestMoves(num), os(o)
+	  : table(t), num_print_moves(num), os(o)
 	{
 	}
-	void examineAll(HashEffectState& state, const MoveVector& moves, const Move bestMove);
+	void examineAll(const SimpleHashRecord *record);
+	void showMoves();
       };
 
     } // namespace TA
+  } // namespace analyzer
   } // namespace search
 } // namespace osl
 
 template <osl::Player P>
-void osl::search::TA::TopLevelAnalyzer<P>::
-examineAll(HashEffectState& state, const MoveVector& moves,
-	   const Move bestMove)
+void osl::search::analyzer::TA::TopLevelAnalyzer<P>::
+showMoves()
 {
-  for (size_t i=0; i<moves.size(); ++i)
-  {
-    const Move curMove = moves[i];
-
-    /** 表に登録されていたかどうかの判定に使っている */
-    int value=INVALID_VALUE;
-    /** 表になくかつ合法手 */
-    bool dangerouslyUnexamined=false; 
-
-    DoUndoMoveLock lock(state, curMove);
-    const SimpleHashRecord *record = table->find(state.getHash());
-    if (curMove == bestMove)
-    {
-      if (record && record->hasUpperBound(1))
-	value = record->upperBound+EvalTraits<P>::delta*2;
-      else
-	dangerouslyUnexamined = true;
-    }
-    else
-    {
-      // P の着手後なので LowerBound が P にとっての UpperBound
-      if (record && record->hasLowerBound(1))
-	value = record->lowerBound;
-      else 
-      {
-	// error 候補
-	const Position myKingPosition
-	  = state.getKingPosition(alt(state.getTurn()));
-	if (! state.hasEffectBy(state.getTurn(), myKingPosition))
-	  dangerouslyUnexamined = true;
-      }
-    }
-    if (value != INVALID_VALUE)
-      sorter.insert(std::make_pair
-		    (value, MoveEntry(curMove, record)));
-    if (dangerouslyUnexamined)
-      unexaminedMoves.push_back(curMove);
-  }
-#ifndef NDEBUG
-  if ((! bestMove.isPass()) && (! sorter.empty()) 
-      && (sorter.begin()->second.bestMove != bestMove))
-  {
-    os << "possible search bug\n";
-    os << sorter.begin()->second.bestMove 
-       << " " << sorter.begin()->first
-       << " != " << bestMove << "\n";
-    os << state;
-  }
-#endif      
-  int numPrinted = 0;
+  int num_printed = 0;
   for (typename map_t::const_iterator p=sorter.begin(); 
-       (p!=sorter.end())&&(numPrinted < numBestMoves); ++p, ++numPrinted)
+       (p!=sorter.end())&&(num_printed < num_print_moves); ++p, ++num_printed)
   {
     os 
 #if 0
       << std::setw(5) << p->first << " "
 #endif
       << "[" 
-      << std::setw(5) << p->second.lowerBound << "(" 
-      << std::setw(4) << p->second.lowerLimit << ") < " 
-      << std::setw(5) << p->second.upperBound << "("
-      << std::setw(4) << p->second.upperLimit << ") " 
+      << std::setw(5) << p->second.lower_bound << "(" 
+      << std::setw(4) << p->second.lower_limit << ") < " 
+      << std::setw(5) << p->second.upper_bound << "("
+      << std::setw(4) << p->second.upper_limit << ") " 
       << "] \t";
-    csaShow(os, p->second.bestMove);
+    csaShow(os, p->second.best_move);
     os << " ";
-    // csaShow(os, p->second.nextBestMove);
-    MoveList bestMoves;
-    KeySet dejavu;
-    getBestMoveListAfterMove(*table, state, bestMoves, p->second.bestMove,
-			     dejavu);
-    for (MoveList::const_iterator p=bestMoves.begin(); p!=bestMoves.end(); ++p)
+    // csaShow(os, p->second.next_best_move);
+    MoveList best_moves;
+    RecordSet dejavu;
+    makeBestMoveList(p->second.record, best_moves, dejavu);
+    for (MoveList::const_iterator p=best_moves.begin(); 
+	 p!=best_moves.end(); ++p)
     {
       if (! p->getMove().isPass())
       {
@@ -210,20 +144,36 @@ examineAll(HashEffectState& state, const MoveVector& moves,
     }
     os << "\n";
   }
+}
 
-#ifndef NDEBUG
-  // TODO: 詰将棋で勝を見つけていたら表示しなくてよい
-  if (unexaminedMoves.size())
+template <osl::Player P>
+void osl::search::analyzer::TA::TopLevelAnalyzer<P>::
+examineAll(const SimpleHashRecord *record)
+{
+  assert(record);
+  const SearchMoveSet& moves = record->moves;
+  for (SearchMoveSet::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
-    os << "possible move generation failure ";
-    for (size_t i=0; i<unexaminedMoves.size(); ++i)
+    const SearchMove& cur_move = *p;
+    /** 表に登録されていたかどうかの判定に使っている */
+    int value=INVALID_VALUE;
+    const SimpleHashRecord *next_record = cur_move.record;
+    if (cur_move.getMove() == record->bestMove.getMove())
     {
-      csaShow(os, unexaminedMoves[i]);
-      os << " ";
+      if (next_record && next_record->hasUpperBound(1))
+	value = next_record->upperBound+EvalTraits<P>::delta*2;
     }
-    os << "\n";
+    else
+    {
+      // P の着手後なので Lower_bound が P にとっての Upper_bound
+      if (next_record && next_record->hasLowerBound(1))
+	value = next_record->lowerBound;
+    }
+    if (value != INVALID_VALUE)
+      sorter.insert(std::make_pair
+		    (value, MoveEntry(cur_move.getMove(), next_record)));
   }
-#endif
+  showMoves();
 }
   
 osl::search::analyzer::
@@ -237,11 +187,17 @@ TableAnalyzer::~TableAnalyzer()
 }
   
 void osl::search::analyzer::
-TableAnalyzer::examineTopLevel(HashEffectState& state, int numBestMoves) const
+TableAnalyzer::examineTopLevel(const HashKey& key, int num_print_moves) const
 {
   os << "analysis of root node\n";
-  const SimpleHashRecord *record = table.find(state.getHash());
-  if (record && record->lowerLimit == SearchTable::CheckmateSpecialDepth)
+  const SimpleHashRecord *record = table.find(key);
+  if (! record)
+  {
+    os << "record not found\n";
+    return;
+  }
+
+  if (record->lowerLimit == SearchTable::CheckmateSpecialDepth)
   {
     if (! record->bestMove.getMove().isPass())
       os << "win by checkmate " << record->bestMove.getMove() << "\n";
@@ -250,45 +206,38 @@ TableAnalyzer::examineTopLevel(HashEffectState& state, int numBestMoves) const
   }
   else
   {
-    const MoveLogProb bestMove = TA::getBestMove(table, state);
-    MoveVector moves;
+    if (key.getTurn() == BLACK)
     {
-      move_action::Store store(moves);
-      move_generator::AllMoves<NumEffectState, move_action::Store>::
-	generateMoves(state.getTurn(),state,store);
-    }
-    if (state.getTurn() == BLACK)
-    {
-      TA::TopLevelAnalyzer<BLACK> helper(&table, numBestMoves, os);
-      helper.examineAll(state, moves, bestMove.getMove());
+      TA::TopLevelAnalyzer<BLACK> helper(&table, num_print_moves, os);
+      helper.examineAll(record);
     }
     else
     {
-      TA::TopLevelAnalyzer<WHITE> helper(&table, numBestMoves, os);
-      helper.examineAll(state, moves, bestMove.getMove());
+      TA::TopLevelAnalyzer<WHITE> helper(&table, num_print_moves, os);
+      helper.examineAll(record);
     }
   }
 }
 void osl::search::analyzer::
-TableAnalyzer::examineUpperBounds(HashEffectState& state, int numBestMoves) const
+TableAnalyzer::examineUpperBounds(const HashKey& key, int num_print_moves) const
 {
   os << "analysis of a node after the best move\n";
-  MoveVector moves;
+  const SimpleHashRecord *record = table.find(key);
+  if (! record)
   {
-    move_action::Store store(moves);
-    move_generator::AllMoves<NumEffectState, move_action::Store>::
-      generateMoves(state.getTurn(),state,store);
+    os << "record not found\n";
+    return;
   }
-  const Move bestMove = Move::PASS();
-  if (state.getTurn() == BLACK)
+
+  if (key.getTurn() == BLACK)
   {
-    TA::TopLevelAnalyzer<BLACK> helper(&table, numBestMoves, os);
-    helper.examineAll(state, moves, bestMove);
+    TA::TopLevelAnalyzer<BLACK> helper(&table, num_print_moves, os);
+    helper.examineAll(record);
   }
   else
   {
-    TA::TopLevelAnalyzer<WHITE> helper(&table, numBestMoves, os);
-    helper.examineAll(state, moves, bestMove);
+    TA::TopLevelAnalyzer<WHITE> helper(&table, num_print_moves, os);
+    helper.examineAll(record);
   }
 }
 

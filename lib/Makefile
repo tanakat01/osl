@@ -84,11 +84,11 @@ MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \
 MOVE_CLASSIFIER_OBJS = check.o safeMove.o kingOpenMove.o canAttackInNMoves.o
 RECORD_OBJS = record.o csa.o csaString.o kisen.o opening/openingBook.o psn.o \
 	csaRecord.o compactBoard.o kanjiPrint.o 
-SEARCH_OBJS = killerMoveTable.o searchRecorder.o moveSorter.o \
+SEARCH_OBJS = killerMoveTable.o searchRecorder.o searchMoveSorter.o \
 	simpleHashTable.o  quiescenceSearch.o validMove.o timeControl.o \
 	analyzer/dotAnalyzer.o analyzer/tableAnalyzer.o analyzer/recordSet.o \
 	analyzer/dotAnalyzerAll.o analyzer/dotAnalyzerProof.o \
-	analyzer/dotWriter.o analyzer/logWriter.o mtdf.o
+	analyzer/dotWriter.o analyzer/logWriter.o mtdf.o searchMoveVector.o
 CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	simpleCheckHashTable.o arrayCheckHashTable.o \
 	proofPieces.o disproofPieces.o \
