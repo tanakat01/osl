@@ -236,6 +236,15 @@ namespace osl
      */
     template<class State,Player P>
     static int computeDiffAfterMove(const State& state,Move move);
+    template<class State>
+    static int computeDiffAfterMove(Player P, const State& state,Move move)
+    {
+      if (P == BLACK)
+	return computeDiffAfterMove<State,BLACK>(state,move);
+      else
+	return computeDiffAfterMove<State,WHITE>(state,move);
+    }
+    
     /**
      * 実現確率探索用取り返し値
      * 
