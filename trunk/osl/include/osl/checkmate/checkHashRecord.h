@@ -105,7 +105,7 @@ namespace osl
       }
       void setFinalByDominance(const CheckHashRecord *dominance) 
       { 
-	assert((dominance == 0) || dominance->final_by_dominance == 0);
+	check_assert((dominance == 0) || dominance->final_by_dominance == 0);
 	final_by_dominance = dominance;
       }
 
