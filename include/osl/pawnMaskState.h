@@ -29,19 +29,22 @@ namespace osl
   std::ostream& operator<<(std::ostream& os,const PawnMaskState& state);
   bool operator==(const PawnMaskState& st1,const PawnMaskState& st2);
 
+
+  /**
+   * PawnMask を持つState
+   */
   class PawnMaskState : public SimpleState
   {
   public:
     /** 継承したクラスから 先祖を取り出すために使用する */
-    typedef PawnMaskState simple_state_t;
-    typedef PawnMaskState effect_state_t;
+    typedef PawnMaskState pawn_mask_state_t;
+    typedef SimpleState simple_state_t;
+    typedef SimpleState effect_state_t;
     static const bool hasPawnMask=true;
   private:
     friend std::ostream& operator<<(std::ostream& os,const PawnMaskState& state);
     friend bool operator==(const PawnMaskState& st1,const PawnMaskState& st2);
     typedef PawnMaskState state_t;
-  public: // for Debug 
-    Player turn;
     CArray<BitXmask,2> pawnMask;
     
     friend class ApplyDoUndoSimpleMove<BLACK,PawnMaskState>;
@@ -79,44 +82,15 @@ namespace osl
 
     void setPiece(Player player,Position pos,Ptype ptype);
     void setPieceAll(Player player);
-    void PawnMaskState::setTurn(Player player){
-      turn=player;
-    }
-    Player PawnMaskState::getTurn() const{
-      return turn;
-    }
-    /**
-     * 手番を変更する
-     */
-    void changeTurn(){
-      osl::changeTurn(turn);
-    }
 
     // check
     bool isConsistent(bool showError=true) const;
-    /** エラー表示をするかどうかをtemplateパラメータにした高速化版 */
-    template <bool showError>
-    bool isAlmostValidMove(Move move) const;
-    /**
-     * 合法手かどうかを簡単に検査する．局面に依存するチェックのみ．
-     * ルール上指せない手である可能性がある場合は，isValidMove を用いる．
-     *
-     * 局面に依存する検査でも，玉の素抜きや王手を防いでいるか，
-     * 千日手，打歩詰かどうかは検査しない．
-     */
-    bool isAlmostValidMove(Move move,bool showError=true) const;
-    /**
-     * 合法手かどうかを厳密に検査する．isAlmostValidMove の検査を含む．
-     */
-    bool isValidMove(Move move,bool showError=true) const;
     // move methods
     void doSimpleMove(Position from, Position to, int promoteMask);
     void doDropMove(Position to,Ptype ptype);
     void doCaptureMove(Position from, Position to, Piece target,int promoteMask);
     void doMove(Move move);
 
-    /** dump: 自分を cerr に表示する。abort 前などにデバッグに使う */
-    bool dump();
   };
 
 

@@ -5,7 +5,7 @@
 
 #include "osl/piecePairEval.h"
 #include "osl/record/csaString.h"
-#include "osl/bitSimpleState.h"
+#include "osl/pawnMaskState.h"
 #include <iostream>
 #include <iomanip>
 #include <cstdlib>
