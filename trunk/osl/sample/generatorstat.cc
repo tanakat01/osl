@@ -67,26 +67,40 @@ struct CategoryRollBook : private ProbOfEachCategory::CallBack
     ProbOfEachCategory a(env, move, this);
     a.analyze(MG());
   }
+  typedef std::multimap<int, std::pair<std::string, double>, std::greater<int> >
+    sorter_t;
+  void show(std::ostream& os, const sorter_t& sorter) const
+  {
+    for (sorter_t::const_iterator p=sorter.begin(); p!=sorter.end(); ++p)
+    {
+	os << boost::format("%22s  % 5.1f  % 8d\n") 
+	  % p->second.first 
+	  % p->second.second
+	  % p->first;
+    }
+  }
   void show(std::ostream& os) const
   {
-    os << "\norder\n";
+    sorter_t sorter;
+    os << "\name  norder  match\n";
     for (map_t::const_iterator p=book.begin(); p!=book.end(); ++p)
     {
       if (p->second.order.numElements())
-	os << boost::format("%22s  % 5.1f  % 8d\n") 
-	  % p->first 
-	  % p->second.order.getAverage()
-	  % p->second.order.numElements();
+	sorter.insert(std::make_pair(p->second.order.numElements(),
+				     std::make_pair(p->first,
+						    p->second.order.getAverage())));
     }
-    os << "\nprob.\n";
+    show(os, sorter);
+    sorter.clear();
+    os << "\nname prob.  match\n";
     for (map_t::const_iterator p=book.begin(); p!=book.end(); ++p)
     {
       if (p->second.prob.numElements())
-	os << boost::format("%22s  % 5.1f  % 8d\n") 
-	  % p->first
-	  % p->second.prob.getAverage()
-	  % p->second.prob.numElements();
+	sorter.insert(std::make_pair(p->second.prob.numElements(),
+				     std::make_pair(p->first,
+						    p->second.prob.getAverage())));
     }
+    show(os, sorter);
   }
 };
 

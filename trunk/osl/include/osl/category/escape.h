@@ -6,11 +6,33 @@
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryTraits.h"
 #include "osl/category/probTable.h"
+#include "osl/moveStack.h"
 
 namespace osl
 {
   namespace category
   {
+    /**
+     * 直前の駒による(openでない)attackをかけられた駒が動く
+     * 逃げているかどうかはチェックしていない
+     * FIXME: 本当は直前の攻撃が深刻かどうかを取り返し値を見て評価すべき
+     */
+    struct ImmediateEscape
+    {
+      static const ProbabilityType probType = FIXED;
+      static int fixedProb() { return 437; }
+      static const char *getName() { return "ImmediateEscape"; }
+      static bool isInCategory(const CategoryEnv& env, Move move)
+      {
+	if (!env.history->hasLastMove()) 
+	  return false;
+	if (getFrom(move)==OFFBOARD) 
+	  return false;
+	const Move lastMove=env.history->lastMove();
+	return env.state->hasEffectFromTo
+	  (getPtypeO(lastMove),getTo(lastMove),getFrom(move));
+      }
+    };
     /**
      * 普通の escape
      */

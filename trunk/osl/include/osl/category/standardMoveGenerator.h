@@ -30,19 +30,22 @@ namespace osl
     CL<TakeBack, 
        CL<KingEscape, 
 	  CL<Check, 
-	     CL<SilverHeadOfLastKnight,
-		CL<Classify<	// ここで GenerateAllMoves
-      CL<Capture,
-	 CL<Escape,
-	    CL<JoiningPawns,
+	     CL<JoiningPawns,
+		CL<SilverHeadOfLastKnight,
+		   CL<Classify<	// ここで GenerateAllMoves
+      CL<ImmediateEscape,
+	 CL<Capture,
+	    CL<Escape,
 	       CL<StabInTheBack,
 		  CL<Promote,
 		     CL<AddEffect,
 			CL<DirectAttackToKing8,
-			   CL<SilverHeadOfKnight,
-			      CL<SlowPPawn,
-				 CL<PtypePosition> > > > > > > > > >
-    > > > > > >
+			   CL<DirectDefenseToKing8,
+			      CL<SilverHeadOfKnight,
+				 CL<SlowApproach,
+				    CL<EnteringKing,
+				       CL<PtypePosition> > > > > > > > > > > >
+    > > > > > > >
     StandardMoveGenerator;
 
     /**

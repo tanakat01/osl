@@ -5,6 +5,13 @@
 
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryTraits.h"
+#include "osl/neighboring8.h"
+
+/**
+ * @file
+ * 寄せ関係のカテゴリ
+ */
+
 namespace osl
 {
   namespace category
@@ -16,17 +23,8 @@ namespace osl
     {
       static const ProbabilityType probType = FIXED;
       // DirectAttackToPtypeAroundKing8 が 660-900 だったので適当に
-      static size_t fixedProb() { return 800; }
+      static int fixedProb() { return 800; }
       static const char *getName() { return "DirectAttackToKing8"; }
-    private:
-      static bool hasEffectFromTo(const CategoryEnv& env,
-				  PtypeO ptypeo, Position from, 
-				  Position target, Direction d)
-      {
-	target += directionTable.getOffsetForBlack(d); // 8 近傍全て試すなら手番による符合変換は不要
-	return isOnBoard(target)
-	  && env.state->hasEffectFromTo(ptypeo, from, target);
-      }
     public:
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
@@ -34,46 +32,40 @@ namespace osl
 	const Position to = getTo(move);
 	const Position opKingPosition =
 	  env.state->getKingPosition(alt(env.state->getTurn()));
-	if (hasEffectFromTo(env, ptypeo, to, opKingPosition, UL))
-	  return true;
-	if (hasEffectFromTo(env, ptypeo, to, opKingPosition, U))
-	  return true;
-	if (hasEffectFromTo(env, ptypeo, to, opKingPosition, UR))
-	  return true;
-	if (hasEffectFromTo(env, ptypeo, to, opKingPosition, L))
-	  return true;
-	if (hasEffectFromTo(env, ptypeo, to, opKingPosition, R))
-	  return true;
-	if (hasEffectFromTo(env, ptypeo, to, opKingPosition, DL))
-	  return true;
-	if (hasEffectFromTo(env, ptypeo, to, opKingPosition, D))
-	  return true;
-	if (hasEffectFromTo(env, ptypeo, to, opKingPosition, DR))
-	  return true;
-	return false;
+	return Neighboring8::hasEffectFromNeighboring8
+	  (*env.state, ptypeo, to, opKingPosition);
       }
     };
 
     /**
-     * と金のおそはや
+     * と金のおそはや など
      */
-    struct SlowPPawn
+    struct SlowApproach
     {
       static const ProbabilityType probType = FIXED;
       static int fixedProb() { return 900; } // いくつか分からないが PtypePosition に任せると 2000 になるので
-      static const char *getName() { return "SlowPPawn"; }
+      static const char *getName() { return "SlowApproach"; }
 
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
 	if (getCapturePtype(move) != PTYPE_EMPTY)
 	  return false;
-	if (getPtype(move) != PPAWN) // PLANCE, PKNIGHT?
+	if ((getPtype(move) != PPAWN)
+	    && (getPtype(move) != PLANCE)
+	    && (getPtype(move) != PKNIGHT)
+	    && (getPtype(move) != KNIGHT)
+	    && (getPtype(move) != GOLD)
+	    && (getPtype(move) != SILVER)
+	    && (getPtype(move) != PSILVER)
+	    && (getPtype(move) != PBISHOP)
+	  )
 	  return false;
 	const Position from = getFrom(move);
 	const Position to = getTo(move);
 	const Position opKingPosition =
 	  env.state->getKingPosition(alt(env.state->getTurn()));
-	return approaching(from, to, opKingPosition);
+	return approaching(from, to, opKingPosition)
+	  || (directionTable.nextPosition(getPlayer(move), from, D) == to);
       }
       /** 相手玉に近付いているかどうか */
       static bool approaching(Position from, Position to, Position target)
@@ -85,8 +77,9 @@ namespace osl
 	int toY = getY(to);
 	int targetX = getX(target);
 	int targetY = getY(target);
-	return (abs(toX-targetX) < abs(fromX-targetX))
-	  || (abs(toY-targetY) < abs(fromY-targetY));
+	return (abs(toY-targetY) < 4)
+	  && ((abs(toX-targetX) < abs(fromX-targetX)) // 現実的には敵陣かその直前
+	      || (abs(toY-targetY) < abs(fromY-targetY)));
       }
     };
   } // namespace category

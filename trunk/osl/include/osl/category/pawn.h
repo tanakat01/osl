@@ -6,6 +6,7 @@
 #include "osl/category/categoryTraits.h"
 #include "osl/category/categoryEnv.h"
 #include "osl/moveStack.h"
+#include "osl/moveVector.h"
 namespace osl
 {
   namespace category
@@ -17,12 +18,10 @@ namespace osl
     struct JoiningPawns
     {
       static const ProbabilityType probType = FIXED;
-      static size_t fixedProb() { return 263; } //0.161904
+      static int fixedProb() { return 263; } //0.161904
       static const char *getName() { return "JoiningPawns"; }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
-	if (! env.history->hasLastMove())
-	  return false;
 	const Move lastMove=env.history->lastMove();
 	return (getFrom(move) == OFFBOARD) 
 	  && (getPtype(move) == PAWN)
@@ -30,6 +29,23 @@ namespace osl
 	  && (directionTable.nextPosition(getPlayer(move), getTo(move) ,U)
 	      == getTo(lastMove));
       }
+      static void generate(const CategoryEnv& env, MoveVector& moves)
+      {
+	if (! env.history->hasLastMove())
+	  return;
+	const Move lastMove=env.history->lastMove();
+	if (getCapturePtype(lastMove) != PAWN)
+	  return;
+	const Player P = env.state->getTurn();
+	if (! env.state->hasOffBoard(P, PAWN))
+	  return;
+	const Position to
+	  = directionTable.nextPosition(alt(P), getTo(lastMove), U);
+	if (env.state->getPieceAt(to) != PIECE_EMPTY)
+	  return;
+	moves.push_back(newDrop(to, PAWN, P));
+      }
+
     };
 
   } // namespace category
