@@ -22,6 +22,7 @@ struct PlayerTraits<BLACK>{
   static const int offsetMul=1;
   static const int index=0;
   static const int mask=0;
+  static const Player opponent=WHITE;
 };
 
 template<>
@@ -29,6 +30,7 @@ struct PlayerTraits<WHITE>{
   static const int offsetMul=-1;
   static const int index=1;
   static const int mask= -1;
+  static const Player opponent=BLACK;
 };
 
 std::ostream& operator<<(std::ostream& os,Player player);

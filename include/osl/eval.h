@@ -4,6 +4,19 @@
 #include <osl/state.h>
 namespace osl{
   template<Player P>
+  struct EvalTraits;
+
+  template<>
+  struct EvalTraits<BLACK>{
+    static const int delta=1;
+  };
+
+  template<>
+  struct EvalTraits<WHITE>{
+    static const int delta=-1;
+  };
+
+  template<Player P>
   static inline bool betterThan(int v1,int v2);
 
   template<>
@@ -92,8 +105,12 @@ namespace osl{
   class PtypeEvalTable{
   private:
     int ptypeO2Val[PTYPEO_SIZE];
+    int delta[2];
   public:
-    PtypeEvalTable(){
+    PtypeEvalTable(){ init();}
+    void init(){
+      delta[playerToIndex(BLACK)]=EvalTraits<BLACK>::delta;
+      delta[playerToIndex(WHITE)]=EvalTraits<WHITE>::delta;
       ptypeO2Val[PAWN-PTYPEO_MIN]=PtypeEvalTraits<PAWN>::val;
       ptypeO2Val[PPAWN-PTYPEO_MIN]=PtypeEvalTraits<PPAWN>::val;
       ptypeO2Val[LANCE-PTYPEO_MIN]=PtypeEvalTraits<LANCE>::val;
@@ -116,6 +133,9 @@ namespace osl{
     }
     int getVal(PtypeO ptypeo) const{
       return ptypeO2Val[ptypeo-PTYPEO_MIN];
+    }
+    int getDelta(Player player) const{
+      return delta[playerToIndex(player)];
     }
   };
   extern const PtypeEvalTable ptypeEvalTable;
