@@ -11,7 +11,8 @@
 namespace osl 
 {
   /**
-   * 安全な指手を選ぶ
+   * 安全な指手を選ぶ.
+   * 単純な素抜きは考慮するが正確ではない
    * @param P 指手を指すプレイヤ
    */
   template <Player P>

@@ -24,7 +24,7 @@ namespace osl
        */
       template <class State>
       static bool canEscape(const State& state, Position kingPosition, 
-			    Direction dir) 
+			    Direction dir, Position dropAt) 
       {
 	const Player Opponent = PlayerTraits<P>::opponent;
 	const Position target 
@@ -32,8 +32,25 @@ namespace osl
 	const Piece p = state.getPieceAt(target);
 	if (isOnBoardBy<Opponent>(p))
 	  return false;		// 自分の駒がいたら移動不能
-	return isOnBoard(target)
-	  && (! state.template hasEffectBy<P>(target));
+	if (! isOnBoard(target))
+	  return false;
+	Piece attacker;
+	if (! state.template hasEffectBy<P>(target, attacker))
+	  return true;		// 利きがない
+	if (attacker == PIECE_EMPTY)
+	  return false;		// 攻撃側に複数の利き
+	assert(getOwner(attacker) == P);
+	// drop によりふさがれた利きなら逃げられる
+	//    -OU
+	// XXX+FU+HI
+	// の場合のXXXなど．
+	const Offset shortOffset
+	  = directionTable.getShortOffsetNotKnight(positionDiff(target,dropAt));
+	if (! shortOffset)
+	  return false;
+	const Position attackFrom = getPosition(attacker);
+	return shortOffset
+	  == directionTable.getShortOffsetNotKnight(positionDiff(dropAt,attackFrom));
       }
       template <class State>
       static bool isMember(const State& state, 
@@ -58,20 +75,20 @@ namespace osl
 	if (state.hasMultipleEffectBy(Opponent, to))
 	  return false;
 	// どこにも逃げられない
-	if (canEscape(state, kingPosition, UL))
+	if (canEscape(state, kingPosition, UL, to))
 	  return false;
 	// U は歩
-	if (canEscape(state, kingPosition, UR))
+	if (canEscape(state, kingPosition, UR, to))
 	  return false;
-	if (canEscape(state, kingPosition, L))
+	if (canEscape(state, kingPosition, L, to))
 	  return false;
-	if (canEscape(state, kingPosition, R))
+	if (canEscape(state, kingPosition, R, to))
 	  return false;
-	if (canEscape(state, kingPosition, DL))
+	if (canEscape(state, kingPosition, DL, to))
 	  return false;
-	if (canEscape(state, kingPosition, D))
+	if (canEscape(state, kingPosition, D, to))
 	  return false;
-	if (canEscape(state, kingPosition, DR))
+	if (canEscape(state, kingPosition, DR, to))
 	  return false;
 	return true;
       }
