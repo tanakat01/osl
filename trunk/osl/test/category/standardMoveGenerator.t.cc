@@ -54,18 +54,17 @@ static void testFile(std::string const& fileName)
       MoveLogProbSet allMoves;
       CategoryListUtil::gatherAllMoves<StandardMoveGenerator>(env, allMoves);
       for (MoveLogProbSet::iterator p=allMoves.begin(); p!=allMoves.end(); ++p)
-	CPPUNIT_ASSERT(state.isAlmostValidMove(p->getMove()));
+	CPPUNIT_ASSERT(state.isValidMove(p->getMove()));
     }
     // 確率のテスト
-    int order=0, generated=0;
-    const char *category=0;
-    OrderOfMove orderAnalyzer(env, move, &order, &generated, category);
+    OrderOfMove::Output order;
+    OrderOfMove orderAnalyzer(env, move, order);
     const MoveLogProb found = orderAnalyzer.generate(StandardMoveGenerator());
     CPPUNIT_ASSERT(found.validMove()
 		   || (std::cerr << state << move << "\n", 0));
     stat.add(found.getLogProb());
     // std::cerr << "order " << order << " " << category << "\n";
-    orderAverage.add(order);
+    orderAverage.add(order.order);
 
     if ((! isShortTest) && (found.getLogProb() > 1500))
     {
@@ -74,17 +73,17 @@ static void testFile(std::string const& fileName)
       a.analyze(StandardMoveGenerator());
       std::cerr << "\n";
     }
-    // CPPUNIT_ASSERT(found.getLogProb() < 1500);
+    CPPUNIT_ASSERT(found.getLogProb() < 1500);
 
     state.doMove(move);
     history.push(move);
   }
   if (! isShortTest)
   {
-    std::cout << "arevage order " << orderAverage.getAverage() << "\n";
+    std::cout << "average order " << orderAverage.getAverage() << "\n";
     stat.show(std::cout);
   }
-  CPPUNIT_ASSERT(orderAverage.getAverage() < 20);
+  CPPUNIT_ASSERT(orderAverage.getAverage() < 24);
 }
 
 void StandardMoveGeneratorTest::testCover()

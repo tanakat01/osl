@@ -7,8 +7,6 @@
 #include "osl/category/categoryTraits.h"
 #include "osl/category/probTable.h"
 #include "osl/moveStack.h"
-#include "osl/storeMoveAction.h"
-#include "osl/generateEscapeMoves.h"
 
 namespace osl
 {
@@ -16,6 +14,8 @@ namespace osl
   {
     /**
      * 普通の escape
+     * FIX: 
+     * - isInCategory では効きを付けて守る手などはチェックしていない
      */
     struct Escape
     {
@@ -28,21 +28,17 @@ namespace osl
 	const Position from = getFrom(move);
 	return env.state->hasEffectBy(alt(getPlayer(move)),from);
       }
-#if 0
+
+      struct Generator;
       static void generate(const CategoryEnv& env, MoveVector& out)
       {
-	if ((getOwner(p)==state.getTurn())
-	    && (state.hasEffectBy(alt(state.getTurn()),to)))
-	{
-	  const Piece attackPiece=state.
-	    hasEffectPiece(alt(state.getTurn()),to);
-	  GenerateEscapeMoves<effect_state_t,StoreMoveAction>::
-	    generateMoves(state,state.getTurn(),p,
-			  getPosition(attackPiece),store);
-
-	}
+	if (env.state->getTurn() == BLACK)
+	  generate<BLACK>(env,out);
+	else
+	  generate<WHITE>(env,out);
       }
-#endif
+      template <Player P>
+      static void generate(const CategoryEnv& env, MoveVector& out);
     };
 
     /**
@@ -69,45 +65,24 @@ namespace osl
 	return env.state->hasEffectFromTo
 	  (getPtypeO(lastMove),getTo(lastMove),getFrom(move));
       }
-      struct PositionAction
-      {
-	const CategoryEnv::effect_state_t *state;
-	Position attackFrom;
-	StoreMoveAction *store;
-	PositionAction(const CategoryEnv::effect_state_t *s, Position from,
-		       StoreMoveAction *out)
-	  : state(s), attackFrom(from), store(out)
-	{
-	}
-	template<Player P>
-	void doAction(Piece, Position pos)
-	{
-	  const Piece p = state->getPieceAt(pos);
-	  if (isPiece(p) && (getOwner(p) == state->getTurn()))
-	  {
-	    GenerateEscapeMoves<CategoryEnv::effect_state_t,StoreMoveAction>::
-	      generateMoves(*state, state->getTurn(), p,
-			    attackFrom, *store);
-	  }
-	}
-      };
-      static void generate(const CategoryEnv& env, MoveVector& out)
-      {
-	if (! env.history->hasLastMove()) 
-	  return;
-	const Move lastMove=env.history->lastMove();
-	const Position pos = getTo(lastMove);
-	const Piece attacker = env.state->getPieceAt(pos);
-	const Player me = env.state->getTurn();
-	assert(isPiece(attacker));
-	assert(getOwner(attacker) == alt(me));
-
-	StoreMoveAction store(out);
-	PositionAction a(env.state, pos, &store);
-	env.state->forEachEffectOfPiece(attacker,a);
-      }
-      
+      struct PositionAction;
+      static void generate(const CategoryEnv& env, MoveVector& out);
     };
+
+    /**
+     * 利きをつけて守る手
+     * 確率は escape を借りる もっと低くて良いか
+     */
+    struct AddEffectToLastEffect 
+    {
+      static const ProbabilityType probType = STANDARD;
+      static const ProbTable& probTable;
+      static const int minProb() { return Escape::minProb(); }
+      static const char *getName() { return "AddEffectToLastEffect"; }
+      struct CheckEffect;
+      static bool isInCategory(const CategoryEnv& env, Move move);
+    };
+
   } // namespace category
 } // namespace osl
 

@@ -1,9 +1,142 @@
 /* escape.cc
  */
 #include "osl/category/escape.h"
+#include "osl/storeMoveAction.h"
+#include "osl/generateEscapeMoves.h"
+#include "osl/generateAddEffectMoves.h"
+#include "osl/pieceEval.h"
 
 const osl::category::ProbTable& osl::category::ImmediateEscape::probTable
 (osl::category::Escape::probTable);
+const osl::category::ProbTable& osl::category::AddEffectToLastEffect::probTable
+(osl::category::Escape::probTable);
+
+struct osl::category::Escape::Generator
+{
+  const CategoryEnv::effect_state_t *state;
+  StoreMoveAction *out;
+  Generator(const CategoryEnv::effect_state_t *s, StoreMoveAction *o)
+    : state(s), out(o)
+  {
+  }
+  void operator()(Piece p)
+  {
+    if (state->hasEffectBy(alt(state->getTurn()),getPosition(p)))
+    {
+      GenerateEscapeMoves<CategoryEnv::effect_state_t,StoreMoveAction>::
+	generateMoves(*state,state->getTurn(), p, *out);
+#if 0
+      const Piece attacker =
+	state->hasEffectPiece(alt(state->getTurn()),getPosition(p));
+      assert(alt(state->getTurn()) == getOwner(attacker));
+      if (ptypeEvalTable.getVal(getPtype(attacker)) 
+	  >= ptypeEvalTable.getVal(getPtype(p)))
+	GenerateAddEffectMoves<CategoryEnv::effect_state_t, StoreMoveAction>::
+	  generateMoves(state->getTurn(), *state, getPosition(p), *out);
+#endif
+    }
+  }
+};
+
+template 
+void osl::category::Escape::generate<osl::BLACK>
+(const CategoryEnv& env, MoveVector& out);
+template 
+void osl::category::Escape::generate<osl::WHITE>
+(const CategoryEnv& env, MoveVector& out);
+
+
+template <osl::Player P>
+void osl::category::Escape::
+generate(const CategoryEnv& env, MoveVector& out)
+{
+  StoreMoveAction store(out);
+  Generator gen(env.state, &store);
+  (*env.state).template forEachOnBoard<P,ROOK,Generator>(gen);
+  (*env.state).template forEachOnBoard<P,BISHOP,Generator>(gen);
+  (*env.state).template forEachOnBoard<P,GOLD,Generator>(gen);
+  (*env.state).template forEachOnBoard<P,SILVER,Generator>(gen);
+  (*env.state).template forEachOnBoard<P,KNIGHT,Generator>(gen);
+  (*env.state).template forEachOnBoard<P,LANCE,Generator>(gen);
+  (*env.state).template forEachOnBoard<P,PAWN,Generator>(gen);
+}
+
+struct osl::category::ImmediateEscape::PositionAction
+{
+  const CategoryEnv::effect_state_t *state;
+  Position attackFrom;
+  StoreMoveAction *store;
+  PositionAction(const CategoryEnv::effect_state_t *s, Position from,
+		 StoreMoveAction *out)
+    : state(s), attackFrom(from), store(out)
+  {
+  }
+  template<Player P>
+  void doAction(Piece attacker, Position pos)
+  {
+    const Piece p = state->getPieceAt(pos);
+    if (isPiece(p) && (getOwner(p) == state->getTurn()))
+    {
+      GenerateEscapeMoves<CategoryEnv::effect_state_t,StoreMoveAction>::
+	generateMoves(*state, state->getTurn(), p,
+		      attackFrom, *store);
+#if 0
+      if (ptypeEvalTable.getVal(getPtype(attacker)) 
+	  >= ptypeEvalTable.getVal(getPtype(p)))
+	GenerateAddEffectMoves<CategoryEnv::effect_state_t, StoreMoveAction>::
+	  generateMoves(state->getTurn(), *state, pos, *store);
+#endif
+    }
+  }
+};
+
+void osl::category::ImmediateEscape::
+generate(const CategoryEnv& env, MoveVector& out)
+{
+  if (! env.history->hasLastMove()) 
+    return;
+  const Move lastMove=env.history->lastMove();
+  const Position pos = getTo(lastMove);
+  const Piece attacker = env.state->getPieceAt(pos);
+  assert(isPiece(attacker));
+  assert(getOwner(attacker) == alt(env.state->getTurn()));
+
+  StoreMoveAction store(out);
+  PositionAction a(env.state, pos, &store);
+  env.state->forEachEffectOfPiece(attacker,a);
+}
+
+struct osl::category::AddEffectToLastEffect::CheckEffect
+{
+  bool *result;
+  const BitSimpleState& state;
+  Move move;
+  CheckEffect(bool *r, const BitSimpleState& s, Move m)
+    : result(r), state(s), move(m)
+  {
+  }
+  template <Player P>
+  void doAction(Piece piece, Position lastAttack)
+  {
+    if (isOnBoard(lastAttack)
+	&& state.hasEffectFromTo(getPtypeO(move), getTo(move), lastAttack))
+      *result = true;
+  }
+};
+bool osl::category::AddEffectToLastEffect::
+isInCategory(const CategoryEnv& env, Move move)
+{
+  if (! env.history->hasLastMove()) 
+    return false;
+  const Move lastMove=env.history->lastMove();
+  const Position lastTo = getTo(lastMove);
+  if (lastTo==getTo(move))
+    return false;		// TakeBack ¤Ï½ü¤¯
+  bool result = false;
+  CheckEffect action(&result, *env.state, move);
+  env.state->forEachEffectOfPiece(env.state->getPieceAt(lastTo), action);
+  return result;
+}
 
 const osl::category::ProbTable osl::category::Escape::probTable={{
   1500, // -2750 0/1007

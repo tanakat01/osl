@@ -45,9 +45,49 @@ namespace osl
 	  return;
 	moves.push_back(newDrop(to, PAWN, P));
       }
-
     };
 
+    /**
+     * 相手の歩を動かした後の歩打
+     */
+    struct DropAfterOpposingPawn
+    {
+      static const ProbabilityType probType = FIXED;
+      static int fixedProb() { return 385; } // 0.0692099
+      static const char *getName() { return "DropAfterOpposingPawn"; }
+      static bool isInCategory(const CategoryEnv& env, Move move)
+      {
+	if (! env.history->hasLastMove()) 
+	  return false;
+	const Move lastMove=env.history->lastMove();
+	const Player P = getPlayer(move);
+	return (getFrom(move) == OFFBOARD) 
+	  && (getPtype(move) == PAWN)
+	  && canPromotePosition(P, directionTable.nextPosition(P,getTo(move),U))
+	  && (directionTable.nextPosition(alt(P),getFrom(lastMove),U)
+	      == getTo(lastMove))
+	  && (getCapturePtype(lastMove) == PAWN)
+	  && (getTo(move) == getFrom(lastMove));
+      }
+      static void generate(const CategoryEnv& env, MoveVector& out)
+      {
+	if (! env.history->hasLastMove()) 
+	  return;
+	const Move lastMove=env.history->lastMove();
+	const Player P = env.state->getTurn();
+	const Position to = getFrom(lastMove);
+	if (canPromotePosition(P, directionTable.nextPosition(P, to, U))
+	    && (directionTable.nextPosition(alt(P),getFrom(lastMove),U)
+		== getTo(lastMove))
+	    && (getCapturePtype(lastMove) == PAWN)
+	    && env.state->hasOffBoard(P, PAWN)
+	    && (env.state->getPieceAt(to) == PIECE_EMPTY)
+	    && (canDropTo(P, PAWN, to)))
+	{
+	  out.push_back(newDrop(to, PAWN, P));
+	}
+      }
+    };
   } // namespace category
 } // namespace osl
 

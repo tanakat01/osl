@@ -17,34 +17,74 @@ namespace osl
     {
       const CategoryEnv& env;
       Move target;
-      int *order;
-      int *generated;
-      const char *& name;
     public:
-      OrderOfMove(const CategoryEnv& e, Move t, int *o, int *g, const char *& n)
-	: env(e), target(t), order(o), generated(g), name(n)
+      struct Output
       {
-	*order = 0;
+	int order;
+	int generated;
+	const char *name;
+	Output() : order(0), generated(0), name(0)
+	{
+	}
+	virtual ~Output()
+	{
+	}
+	virtual void generatorOfEachMove(const char *n, const MoveLogProb&)
+	{
+	  name = n;		// 最後に代入 == target を作った人
+	}
+      };
+    private:
+      Output& out;
+    public:
+      OrderOfMove(const CategoryEnv& e, Move t, Output& o)
+	: env(e), target(t), out(o)
+      {
       }
       template <typename Head, typename Tail>
       MoveLogProb generate(CategoryList<Head, Tail>)
       {
 	MoveLogProbVector moves;
 	CategoryUtil<Head>::generate(env,moves);
-	*generated += moves.size();
-	for (size_t i=0; i<moves.size(); ++i, ++(*order))
+	out.generated += moves.size();
+	for (size_t i=0; i<moves.size(); ++i, ++(out.order))
 	{
 	  if (moves[i].getMove() == target)
 	  {
-	    name = Head::getName();
+	    out.generatorOfEachMove(getCategoryName(Head(), moves[i]), moves[i]);
 	    return moves[i];
 	  }
+	  out.generatorOfEachMove(getCategoryName(Head(), moves[i]), moves[i]);
 	}
 	return generate(Tail());
       }
       MoveLogProb generate(NullCategory)
       {
 	return MoveLogProb();
+      }
+      template <typename SubCategories>
+      const char *getCategoryName(Classify<SubCategories>, MoveLogProb move)
+      {
+	return getNameInClassify(SubCategories(), move);
+      }
+      template <typename Head, typename Tail>
+      const char* getNameInClassify(CategoryList<Head,Tail>, MoveLogProb move)
+      {
+	const std::pair<bool,int> r = 
+	  CategoryUtil<Head>::getProbIf(env, move.getMove());
+	if (r.first && (r.second == move.getLogProb()))
+	  return Head::getName();
+	return getNameInClassify(Tail(), move);
+      }
+      const char *getNameInClassify(NullCategory, MoveLogProb)
+      {
+	return "null?!";
+      }
+
+      template <typename T>
+      const char *getCategoryName(T, MoveLogProb)
+      {
+	return T::getName();
       }
     };
 

@@ -66,6 +66,7 @@ namespace osl
 
     /**
      * 動いた(drop含む)後の場所から動いた駒が自玉の8近傍に利く
+     * もしくは8近傍を固める
      */
     struct DirectDefenseToKing8
     {
@@ -80,8 +81,9 @@ namespace osl
 	const Position to = getTo(move);
 	const Position kingPosition =
 	  env.state->getKingPosition(env.state->getTurn());
-	return Neighboring8::hasEffectFromNeighboring8
-	  (*env.state, ptypeo, to, kingPosition);
+	return Neighboring8::isNeighboring8(kingPosition - getTo(move))
+	  || Neighboring8::hasEffectFromNeighboring8(*env.state, ptypeo, 
+						     to, kingPosition);
       }
     };
     

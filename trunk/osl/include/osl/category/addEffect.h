@@ -50,6 +50,7 @@ namespace osl
 	}
       }
     };
+
     /**
      * 敵の駒に利きをつける
      */
@@ -106,7 +107,6 @@ namespace osl
       }
 #endif
     };
-
 
   } // namespace category
 } // namespace osl

@@ -16,14 +16,19 @@ namespace osl
 {
   namespace category
   {
+    class ProbTable;
     /**
      * 動いた(drop含む)後の場所から動いた駒が相手玉の8近傍に利く
+     * 試しに Check の確率を借りてみる 
+     * (高すぎると思うが Promote の確率を使うより成績が良い)
      */
     struct DirectAttackToKing8
     {
-      static const ProbabilityType probType = FIXED;
+      static const ProbabilityType probType = STANDARD;
       // DirectAttackToPtypeAroundKing8 が 660-900 だったので適当に
-      static int fixedProb() { return 800; }
+      // static int fixedProb() { return 700; }
+      static const ProbTable& probTable;
+      static const int minProb() { return 0; }
       static const char *getName() { return "DirectAttackToKing8"; }
     public:
       static bool isInCategory(const CategoryEnv& env, Move move)
@@ -33,17 +38,26 @@ namespace osl
 	const Position opKingPosition =
 	  env.state->getKingPosition(alt(env.state->getTurn()));
 	return Neighboring8::hasEffectFromNeighboring8
-	  (*env.state, ptypeo, to, opKingPosition);
+	  (*env.state, ptypeo, to, opKingPosition)
+#if 0
+	  && (env.state->hasEffectBy(env.state->getTurn(), to)
+	      // FIXME: 本来は取り返し値を使うべき
+	      || (! env.state->hasEffectBy(alt(env.state->getTurn()), to)))
+#endif
+	  ;
       }
     };
 
     /**
      * と金のおそはや など
+     * promote のテーブルを借りてみる
      */
     struct SlowApproach
     {
-      static const ProbabilityType probType = FIXED;
-      static int fixedProb() { return 900; } // いくつか分からないが PtypePosition に任せると 2000 になるので
+      static const ProbabilityType probType = STANDARD;
+      static const ProbTable& probTable;
+      static const int minProb() { return 296; }
+      // static int fixedProb() { return 900; } // いくつか分からないが PtypePosition に任せると 2000 になるので
       static const char *getName() { return "SlowApproach"; }
 
       static bool isInCategory(const CategoryEnv& env, Move move)
@@ -58,9 +72,12 @@ namespace osl
 	    && (getPtype(move) != SILVER)
 	    && (getPtype(move) != PSILVER)
 	    && (getPtype(move) != PBISHOP)
+	    && (getPtype(move) != PROOK)
 	  )
 	  return false;
 	const Position from = getFrom(move);
+	if (from == OFFBOARD)
+	  return false;
 	const Position to = getTo(move);
 	const Position opKingPosition =
 	  env.state->getKingPosition(alt(env.state->getTurn()));
