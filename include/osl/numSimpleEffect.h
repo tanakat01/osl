@@ -440,7 +440,28 @@ namespace osl {
      */
     template<Player P,class Action>
     void forSortedEffect(Position pos,Action & action) const ;
-
+        /**
+     * attackerPieceがtargetPositionに利きを持つかどうか
+     * targetPositionは空白でも良い
+     * @param attackerPiece
+     * @param targetPosition
+     */
+    bool pieceHasEffectTo(Piece attackerPiece,Position targetPosition){
+      assert(isPiece(attackerPiece) && isOnBoard(targetPosition));
+      NumBitmapEffect effect=effects.getEffect(targetPosition);
+      int num=getNum(attackerPiece);
+      int index=numToIndex(num);
+      int mask=numToMask(num);
+#if 1
+      if(index!=0)mask|=mask<<8;
+#else
+      /** 下のコードは条件分岐がないが，呼び出され方次第では遅そうなので
+       *  復活させるなら実験してから
+       */
+      mask|=((mask<<8)&(-index));
+#endif
+      return (effect.getMask(index) & mask)!=0;
+    }
   };
 
   template<class State>
