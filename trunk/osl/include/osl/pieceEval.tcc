@@ -2,13 +2,62 @@
  */
 #ifndef _PIECEEVAL_TCC
 #define _PIECEEVAL_TCC
+#include "osl/effect_action/storePtypeOPosition.h"
+#include "osl/move_classifier/kingOpenMove.h"
 #include "osl/ptype.h"
 #include "osl/pieceEval.h"
 #include "osl/pieceVector.h"
 #include "osl/applyMove.h"
-#include "osl/effect_action/storePtypeOPosition.h"
 namespace osl 
 {
+  /**
+   * 安全な指手を選ぶ
+   * @param P 指手を指すプレイヤ
+   */
+  template <Player P>
+  struct SelectSafePieces
+  {
+    template <class State>
+    static void select(const State& state, Position target,
+		       const PtypeOPositionVector& src,
+		       PtypeOPositionVector& out)
+    {
+      for (size_t i=0; i<src.size(); ++i)
+      {
+	assert(P == getOwner(src[i].first));
+	const Ptype ptype = getPtype(src[i].first);
+	const Position from = src[i].second;
+	if ((ptype == KING)	// 王は無条件でいれておく
+	    || (! move_classifier::KingOpenMove<P>::
+		isMember(state,ptype,from,target)))
+	{
+	  out.push_back(src[i]);
+	}
+      }
+    }
+    /**
+     * @param exceptFor ここからの利きは除外
+     */
+    template <class State>
+    static void select(const State& state, Position target,
+		       const PtypeOPositionVector& src,
+		       PtypeOPositionVector& out, Position exceptFor)
+    {
+      for (size_t i=0; i<src.size(); ++i)
+      {
+	assert(P == getOwner(src[i].first));
+	const Ptype ptype = getPtype(src[i].first);
+	const Position from = src[i].second;
+	if ((ptype == KING)	// 王は無条件でいれておく
+	    || (! move_classifier::KingOpenMove<P>::
+		isMember(state,ptype,from,target,exceptFor)))
+	{
+	  out.push_back(src[i]);
+	}
+      }
+    }
+  };
+  
   struct TakeBackValue
   {
     /** effectTo に利きのある駒を全て集める */
@@ -84,7 +133,7 @@ namespace osl
      * PtypeOPositionVector をもとに取り返し値を計算する
      * 
      * FIXME: 利きを延ばすコードを入れる前に PtypeOPositionVector を 
-     * PtypeO,Position のベクタにに変更する必要がある． 
+     * PtypeO,Position のベクタに変更する必要がある． 
      * computeDiffAfterMoveMulti などで駒を動かさずに，
      * move 後の取り合いを考えている時に，getPosition(piece) が必ずしも
      * 取り合いのためのposition ではないため．
@@ -168,15 +217,22 @@ computeDiffAfterTakeBackLimited(const State& state, Position focus)
   if (oppPieces.empty())
     return 0;
 
-  myPieces.sort();
-  oppPieces.sort();
+  PtypeOPositionVector mySafePieces, oppSafePieces;
+  SelectSafePieces<P>::
+    select(state, focus, myPieces, mySafePieces);
+  SelectSafePieces<PlayerTraits<P>::opponent>::
+    select(state, focus, oppPieces, oppSafePieces);
+  
+  mySafePieces.sort();
+  oppSafePieces.sort();
 
   return TakeBackValue::computeValue<P>(focus, getPtypeO(target), 
-					myPieces, oppPieces);
+					mySafePieces, oppSafePieces);
 }
 
 template<class State, osl::Player P>
-int osl::PieceEval::computeDiffAfterMove(const State& state,Move move)
+int osl::PieceEval::
+computeDiffAfterMove(const State& state, Move move)
 {
   assert(P == state.getTurn());
   assert(state.isAlmostValidMove(move));
@@ -207,12 +263,27 @@ int osl::PieceEval::computeDiffAfterMove(const State& state,Move move)
   if (oppPieces.empty())
     return val;
 
-  /** pieceVectorに対するsortをする */
-  myPieces.sort();
-  oppPieces.sort();
+  PtypeOPositionVector mySafePieces, oppSafePieces;
+  if (isOffBoard(from))
+  {
+    SelectSafePieces<P>::
+      select(state, to, myPieces, mySafePieces);
+    SelectSafePieces<PlayerTraits<P>::opponent>::
+      select(state, to, oppPieces, oppSafePieces);
+  }
+  else
+  {
+    SelectSafePieces<P>::
+      select(state, to, myPieces, mySafePieces, from);
+    SelectSafePieces<PlayerTraits<P>::opponent>::
+      select(state, to, oppPieces, oppSafePieces, from);
+  }
+  
+  mySafePieces.sort();
+  oppSafePieces.sort();
 
   return val + TakeBackValue::
-    computeValue<P>(to,getPtypeO(move), myPieces, oppPieces);
+    computeValue<P>(to, getPtypeO(move), mySafePieces, oppSafePieces);
 }
 
 namespace osl
@@ -267,13 +338,19 @@ namespace osl
       {
 	myPieces.push_back(std::make_pair(movedType, moveTo));
       }
-	
-      myPieces.sort();
-      oppPieces.sort();
+      // CAVEAT: この辺動いた後だと，素抜きの計算を変更する必要がある
+      PtypeOPositionVector mySafePieces, oppSafePieces;
+      SelectSafePieces<P>::
+	select(state, target, myPieces, mySafePieces);
+      SelectSafePieces<PlayerTraits<P>::opponent>::
+	select(state, target, oppPieces, oppSafePieces);
+  
+      mySafePieces.sort();
+      oppSafePieces.sort();
 
       const int cur
 	= TakeBackValue::computeValue<P>
-	(target, getPtypeO(targetPiece), myPieces, oppPieces);
+	(target, getPtypeO(targetPiece), mySafePieces, oppSafePieces);
 
       if (EvalTraits<PlayerTraits<P>::opponent>::betterThan(cur, bestValue))
 	bestValue = cur;
