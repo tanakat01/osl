@@ -7,8 +7,8 @@ namespace osl
 {
   namespace category
   {
-DEF_CATEGORY_TABLE(FixedValueTable, AddSupport);
-DEF_CATEGORY_TABLE(FixedValueTable, AntiPromotion);
+DEF_CATEGORY_TABLE(PieceValueTable, AddSupport);
+DEF_CATEGORY_TABLE(PieceValueTable, AntiPromotion);
 DEF_CATEGORY_TABLE(PieceValueTable, AddEffectToLastEffect);
   }
 }

@@ -45,23 +45,18 @@ namespace osl
 	min = val;
       }
     };
-    
+
+    const size_t PieceValueTableLength = 86;
     /**
      * 標準の確率表
-     * TODO:
-     * - 32 毎でなくて64毎で良さそう
-     * - +- 90 の区間を考慮に居れて確率とする
      */
-    struct PieceValueTable : public ProbTable<172>
+    struct PieceValueTable : public ProbTable<PieceValueTableLength>
     {
-      typedef ProbTable<172> base_t;
-      PieceValueTable(const char *home, const char *name)
-	: base_t(home, name)
-      {
-      }
+      typedef ProbTable<PieceValueTableLength> base_t;
+      PieceValueTable(const char *home, const char *name);
       void interpolate();
       /**
-       * -2750以上32ごとのprobを与える。
+       * -2750以上64ごとのprobを与える。
        * @param 取り返し値
        */
       static int getIndex(int diff)
@@ -71,7 +66,7 @@ namespace osl
 	diff += 2750;
 	if (diff < 0)
 	  return 0;
-	return diff >> 5;
+	return diff >> 6;
       }
     };
     

@@ -37,7 +37,7 @@ interpolate()
   {
     if (prob[i] == 0)
     {
-      // 0 だったらほとんど指さない
+      // 出現 0 だったらほとんど指さない
       prob[i] = CategoryTraits::maxProb();
     }
   }
@@ -49,11 +49,29 @@ init(const char *filename)
 {
   std::cerr << "loading " << filename << "\n";
   min = CategoryTraits::maxProb();
+  size_t i=0;
   FILE *fp = fopen(filename, "r");
   if (! fp)
     goto error;
-
-  for (size_t i=0; i<indexMax(); ++i)
+  for (; i+4<indexMax(); i+=4)
+  {
+    int v0,v1,v2,v3;
+    if (fscanf(fp, "%d %d %d %d", &v0,&v1,&v2,&v3) < 4)
+      goto error;
+    if (v0)
+      min = std::min(min, v0);
+    if (v1)
+      min = std::min(min, v1);
+    if (v2)
+      min = std::min(min, v2);
+    if (v3)
+      min = std::min(min, v3);
+    prob[i  ] = v0;
+    prob[i+1] = v1;
+    prob[i+2] = v2;
+    prob[i+3] = v3;
+  }
+  for (; i<indexMax(); ++i)
   {
     int val;
     if (fscanf(fp, "%d", &val) < 1)

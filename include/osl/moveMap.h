@@ -109,17 +109,7 @@ namespace osl
       l.push_front(element);
       return &l.front();
     }
-    T* find(Move key)
-    {
-      const int index = MoveMapKey::makeKey(key);
-      list_t& l = array[index];
-      for (typename list_t::iterator p=l.begin(); p!=l.end(); ++p)
-      {
-	if (p->getMove() == key)
-	  return &*p;
-      }
-      return 0;
-    }
+    T* find(Move key);
     const T* find(Move key) const
     {
       const int index = MoveMapKey::makeKey(m);
@@ -188,6 +178,18 @@ namespace osl
       return iterator((array.begin()+MaxIndex)->end());
     }
   };
+  template <class T, class SentinelMaker>
+  T* MoveMap<T,SentinelMaker>::find(Move key)
+  {
+    const int index = MoveMapKey::makeKey(key);
+    list_t& l = array[index];
+    for (typename list_t::iterator p=l.begin(); p!=l.end(); ++p)
+    {
+      if (p->getMove() == key)
+	return &*p;
+    }
+    return 0;
+  }
 } // namespace osl
 
 

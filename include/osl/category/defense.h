@@ -15,9 +15,9 @@ namespace osl
      * - 取り返し値を使いたいが escape の表だと確率が高すぎて逆効果
      * - 攻撃駒の価値と守備駒の価値の差を加えるべき
      */
-    struct AddSupport : public FixedProbabilityCategory
+    struct AddSupport : public StandardProbabilityCategory
     {
-      static FixedValueTable probTable; // 850;
+      static PieceValueTable probTable; // 850;
       static const char *getName() { return "AddSupport"; }
       struct Test;
       static bool isInCategory(const CategoryEnv& env, Move move);
@@ -42,9 +42,9 @@ namespace osl
     /**
      * 成りを防ぐ手
      */
-    struct AntiPromotion : public FixedProbabilityCategory
+    struct AntiPromotion : public StandardProbabilityCategory
     {
-      static FixedValueTable probTable; // 650; 
+      static PieceValueTable probTable; // 650; 
       static const char *getName() { return "AntiPromotion"; }
       struct Test;
       static bool isInCategory(const CategoryEnv& env, Move move);
