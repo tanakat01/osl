@@ -158,6 +158,7 @@ namespace osl{
     static const int indexLimit=18;
     static const int dropBlackFromY=2;
     static const int dropBlackToY=9;
+    static const int mayPromoteToY=4;
     static const int moveMask=DirectionTraits<U>::mask;
   };
   
@@ -187,6 +188,7 @@ namespace osl{
     static const int indexLimit=36;
     static const int dropBlackFromY=2;
     static const int dropBlackToY=9;
+    static const int mayPromoteToY=9;
     static const int moveMask=DirectionTraits<LONG_U>::mask;
   };
   
@@ -215,6 +217,7 @@ namespace osl{
     static const int indexLimit=22;
     static const int dropBlackFromY=3;
     static const int dropBlackToY=9;
+    static const int mayPromoteToY=5;
     static const int moveMask=DirectionTraits<UUL>::mask|DirectionTraits<UUR>::mask;
   };
   
@@ -243,6 +246,7 @@ namespace osl{
     static const int indexLimit=26;
     static const int dropBlackFromY=1;
     static const int dropBlackToY=9;
+    static const int mayPromoteToY=4;
     static const int moveMask=
     DirectionTraits<UL>::mask|DirectionTraits<U>::mask
     |DirectionTraits<UR>::mask|DirectionTraits<DL>::mask
@@ -274,6 +278,7 @@ namespace osl{
     static const int indexLimit=38;
     static const int dropBlackFromY=1;
     static const int dropBlackToY=9;
+    static const int mayPromoteToY=9;
     static const int moveMask=
     DirectionTraits<LONG_UL>::mask|DirectionTraits<LONG_UR>::mask
     |DirectionTraits<LONG_DL>::mask|DirectionTraits<LONG_DR>::mask;
@@ -309,6 +314,7 @@ namespace osl{
     static const int indexLimit=40;
     static const int dropBlackFromY=1;
     static const int dropBlackToY=9;
+    static const int mayPromoteToY=9;
     static const int moveMask=
     DirectionTraits<LONG_U>::mask|DirectionTraits<LONG_L>::mask
     |DirectionTraits<LONG_R>::mask|DirectionTraits<LONG_D>::mask;
@@ -469,6 +475,23 @@ namespace osl{
     }
     static inline bool canDropTo(Position pos){
       return canDropTo(pos,Int2Type<PtypeTraits<T>::isBasic>());
+    }
+    /**
+     * posにある駒がpromoteする可能性があるか?
+     * 先手BISHOPが49,58,59,69などにいる場合は可能性がないが，この時点では排除しない
+     */
+    static inline bool mayPromote(Position pos,Int2Type<true>){
+      if(PtypeTraits<T>::mayPromoteToY == 9)
+	return true; 
+      else if(P==BLACK){
+	return getY(pos)<=PtypeTraits<T>::mayPromoteToY;
+      }
+      else
+	return getY(pos)>=reverseY(PtypeTraits<T>::mayPromoteToY);
+    }
+    static inline bool mayPromote(Position pos){
+      return mayPromote(pos,Int2Type<PtypeTraits<T>::isBasic &&
+		       PtypeTraits<T>::canPromote>());
     }
   };
   

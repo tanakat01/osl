@@ -7,6 +7,7 @@
 class ptypeTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE( ptypeTest );
   CPPUNIT_TEST( testCanDropTo );
+  CPPUNIT_TEST( testMayPromote );
   CPPUNIT_TEST( testIsPromoted );
   CPPUNIT_TEST( testCanPromote );
   CPPUNIT_TEST( testPromote );
@@ -17,6 +18,7 @@ class ptypeTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE_END();
  public:
   void testCanDropTo();
+  void testMayPromote();
   void testIsPromoted();
   void testCanPromote();
   void testPromote();
@@ -34,6 +36,43 @@ CPPUNIT_TEST_SUITE_REGISTRATION(ptypeTest);
 void ptypeTest::testCanDropTo(){
   CPPUNIT_ASSERT_EQUAL( false, (PtypePlayerTraits<PAWN,BLACK>::canDropTo(newPosition(4,1))));
   CPPUNIT_ASSERT_EQUAL( false, canDropTo(BLACK,PAWN,newPosition(4,1)));
+}
+void ptypeTest::testMayPromote(){
+  CPPUNIT_ASSERT((PtypePlayerTraits<PAWN,BLACK>::mayPromote(newPosition(9,2))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<PAWN,BLACK>::mayPromote(newPosition(8,4))));
+  CPPUNIT_ASSERT((!PtypePlayerTraits<PAWN,BLACK>::mayPromote(newPosition(1,5))));
+
+  CPPUNIT_ASSERT((PtypePlayerTraits<PAWN,WHITE>::mayPromote(newPosition(9,8))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<PAWN,WHITE>::mayPromote(newPosition(8,6))));
+  CPPUNIT_ASSERT((!PtypePlayerTraits<PAWN,WHITE>::mayPromote(newPosition(1,5))));
+
+  CPPUNIT_ASSERT((PtypePlayerTraits<SILVER,BLACK>::mayPromote(newPosition(9,2))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<SILVER,BLACK>::mayPromote(newPosition(8,4))));
+  CPPUNIT_ASSERT((!PtypePlayerTraits<SILVER,BLACK>::mayPromote(newPosition(1,5))));
+
+  CPPUNIT_ASSERT((PtypePlayerTraits<SILVER,WHITE>::mayPromote(newPosition(9,8))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<SILVER,WHITE>::mayPromote(newPosition(8,6))));
+  CPPUNIT_ASSERT((!PtypePlayerTraits<SILVER,WHITE>::mayPromote(newPosition(1,5))));
+
+  CPPUNIT_ASSERT((PtypePlayerTraits<KNIGHT,BLACK>::mayPromote(newPosition(9,3))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<KNIGHT,BLACK>::mayPromote(newPosition(8,5))));
+  CPPUNIT_ASSERT((!PtypePlayerTraits<KNIGHT,BLACK>::mayPromote(newPosition(1,6))));
+
+  CPPUNIT_ASSERT((PtypePlayerTraits<KNIGHT,WHITE>::mayPromote(newPosition(9,7))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<KNIGHT,WHITE>::mayPromote(newPosition(8,6))));
+  CPPUNIT_ASSERT((!PtypePlayerTraits<KNIGHT,WHITE>::mayPromote(newPosition(1,2))));
+
+  CPPUNIT_ASSERT((PtypePlayerTraits<LANCE,BLACK>::mayPromote(newPosition(1,9))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<LANCE,WHITE>::mayPromote(newPosition(8,2))));
+
+  CPPUNIT_ASSERT((PtypePlayerTraits<ROOK,BLACK>::mayPromote(newPosition(1,9))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<ROOK,WHITE>::mayPromote(newPosition(8,2))));
+
+  CPPUNIT_ASSERT((PtypePlayerTraits<BISHOP,BLACK>::mayPromote(newPosition(1,9))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<BISHOP,WHITE>::mayPromote(newPosition(8,2))));
+  // 先手BISHOPが49,58,59,69などにいる場合はこれではチェックはできない．
+  CPPUNIT_ASSERT((PtypePlayerTraits<BISHOP,BLACK>::mayPromote(newPosition(5,9))));
+
 }
 void ptypeTest::testIsPromoted(){
   CPPUNIT_ASSERT( isPromoted(PPAWN) == true);
