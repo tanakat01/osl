@@ -6,7 +6,9 @@
 namespace osl {
 enum Position{
   OFFBOARD=0,
-  POSITION_MAX=0x100
+  POSITION_MIN=0,
+  POSITION_MAX=0x100,
+  POSITION_SIZE=0x100
 };
 
 #define BOARD_WIDTH 17
@@ -111,6 +113,11 @@ inline int reverseY(int y){
 
 static const int onBoardMax=newPosition(9,9);
 static const int onBoardMin=newPosition(1,1);
+
+ static inline Position& operator++(Position& pos){
+   pos=static_cast<Position>(static_cast<int>(pos)+1);
+   return pos;
+ }
 
 enum Offset{
   OFFSET_MIN=-0x100,
@@ -276,10 +283,10 @@ inline bool isSet(const ByteXmask &mask,const int x) {
 
 class BoardTable{
  private:
-  unsigned int setMask[POSITION_MAX];
+  unsigned int setMask[POSITION_SIZE];
  public:
   BoardTable(){
-    std::fill(setMask,&setMask[POSITION_MAX],0);
+    std::fill(setMask,&setMask[POSITION_SIZE],0);
     for(int x=1;x<=9;x++)
       for(int y=1;y<=9;y++){
 	Position pos=newPosition(x,y);
@@ -303,6 +310,6 @@ inline void clearPos(BitXmask& mask,const Position pos){
   mask=static_cast<BitXmask>(static_cast<int>(mask)& ~boardTable.getSetMask(pos));
 }
 
-static const int BOARD_SIZE=0x100;
+//static const int BOARD_SIZE=0x100;
 }
 #endif /* _BOARD_H */

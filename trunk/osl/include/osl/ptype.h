@@ -323,13 +323,26 @@ struct PtypePlayerTraits{
 
 
 enum PtypeO{
-  PTYPEO_MIN= PPAWN-16,
+  PTYPEO_MIN= PTYPE_EDGE-16,
   PTYPEO_MAX= 15,
 };
 
 static inline PtypeO newPtypeO(Player player,Ptype ptype){
   return static_cast<PtypeO>(static_cast<int>(ptype)-(16&static_cast<int>(player)));
 }
+
+ static inline Player getOwner(PtypeO ptypeO){
+   return static_cast<Player>(static_cast<int>(ptypeO)>>31);
+ }
+
+ static inline Ptype getPtype(PtypeO ptypeO){
+   return static_cast<Ptype>(static_cast<int>(ptypeO)& 15);
+ }
+
+static const PtypeO PTYPEO_EMPTY=newPtypeO(BLACK,PTYPE_EMPTY);
+static const PtypeO PTYPEO_EDGE=newPtypeO(WHITE,PTYPE_EDGE);
+
+std::ostream& operator<<(std::ostream& os,const PtypeO ptypeO);
 
 static const int PTYPEO_SIZE=PTYPEO_MAX-PTYPEO_MIN+1;
 
@@ -388,6 +401,11 @@ class PtypeTable{
   }
  public:
   PtypeTable(){
+    init();
+  }
+  void init(){
+    int onBoardMax=newPosition(9,9);
+    int onBoardMin=newPosition(1,1);
     std::fill(numMaskLows,&numMaskLows[PTYPE_SIZE],0);
     std::fill(numIndices,&numIndices[PTYPE_SIZE],0);
      initPtype<PTYPE_EMPTY>(); 
@@ -410,6 +428,7 @@ class PtypeTable{
     memset(effectTableNotLongU,0,sizeof(effectTableNotLongU));
     memset(shortMoveMask,0,sizeof(shortMoveMask));
     directionTable.init();
+    //    std::cout << "moveMasks[RUKE]=" << moveMasks[RUKE] << std::endl;
     for(int ptype=PTYPE_MIN;ptype<=PTYPE_MAX;ptype++){
       for(int dir=DIRECTION_MIN;dir<=DIRECTION_MAX;dir++){
 	if((moveMasks[ptype]&(1<<dir))!=0){
@@ -420,6 +439,8 @@ class PtypeTable{
 	    effectTable[ptype-PTYPEO_MIN][offset-(onBoardMin-onBoardMax)]=directEffectVal;
 	    effectTable[ptype-16-PTYPEO_MIN][-offset-(onBoardMin-onBoardMax)]=directEffectVal;
 	    for(int i=2;i<9;i++){
+	      assert(offset*i-(onBoardMin-onBoardMax)>=0);
+	      assert(-offset*i-(onBoardMin-onBoardMax)>=0);
 	      effectTable[ptype-PTYPEO_MIN][offset*i-(onBoardMin-onBoardMax)]=offsetEffectVal(offset);
 	      effectTable[ptype-16-PTYPEO_MIN][-offset*i-(onBoardMin-onBoardMax)]=offsetEffectVal(-offset);
 	      if(static_cast<int>(dir)!=LONG_U){
@@ -431,12 +452,15 @@ class PtypeTable{
 	  else{
 	    shortMoveMask[0][dir]|=1<<(ptype-PTYPEO_MIN);
 	    shortMoveMask[1][dir]|=1<<(ptype-16-PTYPEO_MIN);
+	    assert(offset-(onBoardMin-onBoardMax)>=0 || ((std::cout << dir << "," << offset << "," << onBoardMin << "," << onBoardMax << std::endl),0) );
+	    assert(-offset-(onBoardMin-onBoardMax)>=0 || ((std::cout << dir << "," << offset << "," << onBoardMin << "," << onBoardMax << std::endl),0) );
 	    effectTable[ptype-PTYPEO_MIN][offset-(onBoardMin-onBoardMax)]=directEffectVal;
 	    effectTable[ptype-16-PTYPEO_MIN][-offset-(onBoardMin-onBoardMax)]=directEffectVal;
 	  }
 	}
       }
     }
+    //    std::cout << "moveMasks[RUKE]=" << moveMasks[RUKE] << std::endl;
   }
   unsigned int getShortMoveMask(Player p,PtypeO ptypeo,Direction dir) const{
     return shortMoveMask[playerToIndex(p)][static_cast<int>(dir)] &
@@ -471,7 +495,7 @@ class PtypeTable{
   }
 };
 
-extern const PtypeTable ptypeTable;
+extern PtypeTable ptypeTable;
 }
 
 #endif /* _PTYPE_H */
