@@ -59,7 +59,7 @@ OBJS = 	generateAddEffectMoves.o generateAllMoves.o generateEscapeMoves.o genera
 	captureCheckMoveGen.o numEffectState.o hashEffectState.o \
 	moveVector.o moveLogProbVector.o killerMoveTable.o \
 	piecePairEval.o pairEvalHashEffectState.o \
-	simpleCheckHashTable.o soma.o compositEvalHashEffectState.o\
+	simpleCheckHashTable.o compositEvalHashEffectState.o\
 	limitToCheckCount.o checkmateSearcher.o \
 	captureEscapeMoveGen.o otherMoveGen.o tableAnalyzer.o  \
 	boardEffectState.o pieceVector.o proofDisProof.o otherProbTable.o
