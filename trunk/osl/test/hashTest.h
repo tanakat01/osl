@@ -5,14 +5,14 @@
 
 class hashTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE( hashTest );
-  CPPUNIT_TEST( testShow );
+  CPPUNIT_TEST( testNotEqual );
   CPPUNIT_TEST( testDiff );
   CPPUNIT_TEST( testHashUniqueness );
   CPPUNIT_TEST( testDoUndoMove );
   CPPUNIT_TEST_SUITE_END();
  private:
  public:
-  void testShow();
+  void testNotEqual();
   void testDiff();
   void testHashUniqueness();
   void testDoUndoMove();
