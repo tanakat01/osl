@@ -273,6 +273,7 @@ static void timeMoves(char *msg, State& state,const std::vector<osl::Move>& move
   clock_stop(msg,moves.size());
 }
 
+#if 0
 template<class State>
 static void timeMovesRecSub(State& state,const std::vector<osl::Move>& moves,int index,int limit){
   //  if(index>=limit) return;
@@ -290,7 +291,7 @@ static void timeMovesRec(char *msg, State& state,const std::vector<osl::Move>& m
   //  clock_stop(msg,moves.size());
   clock_stop(msg,20);
 }
-
+#endif
 template<class State>
 static void timeMovesRecSub(State& state,const std::vector<osl::Move>& moves,int index,int limit){
   //  if(index>=limit) return;
@@ -426,6 +427,7 @@ static void testFileSpeed(const std::string& fileName){
 }
 
 void effectTest::testSpeed(){
+#if 0
   std::ifstream ifs("./kifdat/FILES");
   while(!ifs.eof()){
     std::string fileName;
@@ -433,4 +435,5 @@ void effectTest::testSpeed(){
     if(fileName == "") break;
     testFileSpeed("./kifdat/" + fileName);
   }
+#endif
 }

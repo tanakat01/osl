@@ -49,6 +49,10 @@ inline int getPromoteMask(Move move){
   return (static_cast<int>(move)&(1<<19));
 }
 
+inline bool isPromote(Move move){
+  return (static_cast<int>(move)&(1<<19))!=0;
+}
+
 inline Ptype getPtype(Move move){
   return static_cast<Ptype>((static_cast<int>(move)>>24)&0xf);
 }

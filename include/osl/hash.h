@@ -73,16 +73,37 @@ namespace osl{
 	  hashKey[i][j].setRandom();
       }
     }
-    void addHashKey(HashKey& hk,Position pos,PtypeO ptypeo){
+    void addHashKey(HashKey& hk,Position pos,PtypeO ptypeo) const{
       assert(isValid(pos) && isValid(ptypeo));
       hk+=hashKey[pos][ptypeo-PTYPEO_MIN];
     }
-    void subHashKey(HashKey& hk,Position pos,PtypeO ptypeo){
+    void subHashKey(HashKey& hk,Position pos,PtypeO ptypeo) const{
       assert(isValid(pos) && isValid(ptypeo));
       hk-=hashKey[pos][ptypeo-PTYPEO_MIN];
     }
   };
   extern const HashGenTable hashGenTable;
+
+  template<typename State,typename HashT>
+    HashT calculateHash(State const& state){
+    HashT v(0,0,0);
+    for(int num=0;num<40;num++){
+      if(state.getOffBoardMask(0).isSet(num)){
+	hashGenTable.addHashKey(v,OFFBOARD,
+				newPtypeO(BLACK,numTable.getPtype(num)));
+      }
+      else if(state.getOffBoardMask(1).isSet(num)){
+	hashGenTable.addHashKey(v,OFFBOARD,
+				newPtypeO(WHITE,numTable.getPtype(num)));
+      }
+      else{
+	Piece p=state.getPieceOf(num);
+	//	PtypeO ptypeo=getPtypeO(p);
+	hashGenTable.addHashKey(v,getPosition(p),getPtypeO(p));
+      }
+    }
+    return v;
+  }
 
   template<class State,class HashT>
   class HashState : public State{
@@ -105,24 +126,6 @@ namespace osl{
     //    explicit HashState();
     explicit HashState(State& state) :State(state){
       hash=calculateHash(*this);
-    }
-    static HashT calculateHash(State& state){
-      HashT v(0,0,0);
-      for(int num=0;num<40;num++){
-	if(state.getOffBoardMask(0).isSet(num)){
-	  hashGenTable.addHashKey(v,OFFBOARD,
-				  newPtypeO(BLACK,numTable.getPtype(num)));
-	}
-	else if(state.getOffBoardMask(1).isSet(num)){
-	  hashGenTable.addHashKey(v,OFFBOARD,
-				  newPtypeO(WHITE,numTable.getPtype(num)));
-	}
-	else{
-	  Piece p=state.getPieceOf(num);
-	  PtypeO ptypeo=getPtypeO(p);
-	  hashGenTable.addHashKey(v,getPosition(p),getPtypeO(p));
-	}
-      }
     }
     // move methods
     void doSimpleMove(Position from, Position to, int promoteMask){
@@ -155,6 +158,7 @@ namespace osl{
     T doUndoCaptureMove(F func,Position from, Position to, Piece p1,int promoteMask);
     template<class T,class F>
     T doUndoMove(F func,Move move);
+    HashT getHash() const{ return hash;}
   };
 }
 #if __GNUG__ >= 3

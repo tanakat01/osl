@@ -3,7 +3,7 @@
  CXX      = g++
 # CXX = icc
 #
-# DEBUG = true
+DEBUG = true
 
 OSL_ADD_INCLUDE_DIR=../include
 OSL_INCLUDE_DIR=$(OSL_ADD_INCLUDE_DIR)/osl
@@ -57,7 +57,8 @@ mytest: $(OBJS) $(OSL_LIB_DIR)/libosl.a
 
 #	$(CXX) $(L_FLAGS) -o mytest $(OBJS) $(L_POSTFLAGS) -losl -lcppunit
 
-
+stateTest: stateTest.o
+	$(CXX) $(CXXFLAGS) -DMAIN -o $@ stateTest.cc $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
 
 clean: 
 	rm -f core *.o $(PROGNAME) nohup.out
