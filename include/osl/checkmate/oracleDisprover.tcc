@@ -132,6 +132,7 @@ proofEscape(State& state, const PathEncoding& rootPath,
   catch(...)
   {
     std::cerr << "OracleDisprover::proofEscape confirmation failed\n";
+    check_assert(0);
     throw;
   }
 #endif
@@ -377,7 +378,8 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
     confirmNoEscape<P>(record);
     return;
   }
-  check_assert(oracle.bestMove);
+  if (! oracle.bestMove)
+    return;
   Move escapeMove = oracle.bestMove;
   check_assert(getPlayer(escapeMove) == alt(P));
   setCapturePtype(escapeMove, 

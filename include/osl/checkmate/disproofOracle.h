@@ -42,7 +42,9 @@ namespace osl
 	  else
 	  {
 	    TwinList::const_iterator p = guide->twins.find(path);
-	    if (p != guide->twins.end()) // LoopDetection
+	    if ((p != guide->twins.end()) // LoopDetection
+		&& (p->move.isLoopDetection(path)
+		    || p->move.record->isVisited))
 	    {
 	      nextGuide = p->move.record;
 	      check_assert(nextGuide);
@@ -72,11 +74,18 @@ namespace osl
 	  }
 	  else if (! guide->twins.empty())
 	  {
-	    TwinList::const_iterator p = guide->twins.begin();
-	    path = p->path;
-	    bestMove = p->move.move;
-	    nextGuide = p->move.record;
-	    check_assert(nextGuide);
+	    for (TwinList::const_iterator p=guide->twins.begin();
+		 p!=guide->twins.end(); ++p)
+	    {
+	      if (p->move.isLoopDetection(path) || p->move.record->isVisited)
+	      {
+		path = p->path;
+		bestMove = p->move.move;
+		nextGuide = p->move.record;
+		check_assert(nextGuide);
+		break;
+	      }
+	    }
 	  }
 	  check_assert((isCheckmateFail(guide->proofDisProof)
 			&& guide->hasBestMove() 

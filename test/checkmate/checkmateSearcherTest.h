@@ -383,6 +383,7 @@ void CheckmateSearcherTest<Searcher>::testFilesCheck()
 template <class Searcher>
 void CheckmateSearcherTest<Searcher>::testFilesNoCheck()
 {
+  // CheckMateRecorder::DepthTracer::maxVerboseLogDepth=5;
   std::ifstream ifs("../data/kisenNoCheckProblems/FILES");
   CPPUNIT_ASSERT(ifs);
   int i=0;

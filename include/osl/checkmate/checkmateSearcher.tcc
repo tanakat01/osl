@@ -24,7 +24,7 @@
 /** 反証のシミュレーションを有効に */
 #define DISPROOF_SIMULATION
 /** twin ノードを利用した反証のシミュレーションを有効に */
-// #define DISPROOF_TWIN_SIMULATION
+#define DISPROOF_TWIN_SIMULATION
 
 /** root で未展開のままだったら打切る閾値 */
 #define ROOT_NOEXPAND_TOL 100u

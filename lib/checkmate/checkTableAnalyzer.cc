@@ -45,11 +45,11 @@ namespace osl
       {
 	TreeTraverser traverser(writer, true);
 	if (orNode)			// 手番側が詰めた
-	  traverser.traverseOrNode(MOVE_INVALID, record, path);
+	  traverser.orNode(MOVE_INVALID, record, path);
 	else			// 手番側が詰まされた
 	{
 	  writer.incDepth();
-	  traverser.traverseAndNode(MOVE_INVALID, record, path);
+	  traverser.andNode(MOVE_INVALID, record, path);
 	  writer.decDepth();
 	}
 	return traverser.getVisited().size();
@@ -60,11 +60,11 @@ namespace osl
 	       || record->isLoopDetection(path));
 	TreeTraverser traverser(writer, false);
 	if (orNode)			// 手番側が詰を逃れた
-	  traverser.traverseOrNode(MOVE_INVALID, record, path);
+	  traverser.orNode(MOVE_INVALID, record, path);
 	else			// 手番側が逃げられた
 	{
 	  writer.incDepth();
-	  traverser.traverseAndNode(MOVE_INVALID, record, path);
+	  traverser.andNode(MOVE_INVALID, record, path);
 	  writer.decDepth();
 	}
 	return traverser.getVisited().size();
@@ -112,7 +112,7 @@ proofTreeSize(const CheckHashRecord *record, const PathEncoding& path,
   }
   catch (CorruptCheckTable& t)
   {
-    std::cerr << "corrupt tree was " << t.record << "\n";
+    std::cerr << t.what() << ", corrupt tree was " << t.record << "\n";
     t.record->dump();
     const char *filename = "checkmate-oops.log";
     std::ofstream os(filename);
