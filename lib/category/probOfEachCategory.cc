@@ -3,7 +3,7 @@
 #include "osl/category/probOfEachCategory.h"
 
 osl::category::ProbOfEachCategory::
-Reporter::Reporter(std::ostream& o) : os(o)
+Reporter::Reporter(std::ostream& o, bool v) : os(o), verbose(v)
 {
 }
 
@@ -15,7 +15,8 @@ Reporter::found(const char *name, int prob)
 void osl::category::ProbOfEachCategory::
 Reporter::notFound(const char *name)
 {
-    os << name << " N/A\n";
+    if (verbose)
+	os << name << " N/A\n";
 }
 
 /* ------------------------------------------------------------------------- */

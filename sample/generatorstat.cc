@@ -13,6 +13,7 @@
 #include "osl/record/csa.h"
 #include "osl/record/csaIOError.h"
 #include "osl/kanjiPrint.h"
+#include "osl/utility/legalMoves.h"
 #include <boost/format.hpp>
 #include <iostream>
 #include <string>
@@ -30,7 +31,9 @@ using namespace osl::category;
 void usage(const char *prog)
 {
   using namespace std;
-  cerr << "Usage: " << prog << " [-l limit] [-O order-limit] [-f skip] csafiles"
+  cerr << "Usage: " << prog << " [-va] [-l limit] [-O order-limit] [-f skip] csafiles\n"
+       << "-v verbose output\n"
+       << "-a analyze all legal moves\n"
        << endl;
   exit(1);
 }
@@ -42,6 +45,7 @@ int orderLimit=0;
 /** skip first n moves */
 size_t firstSkip = 0;
 bool verbose = false;
+bool all_moves = false;
 
 stat::Average totalProbAverage, totalAllProbAverage,
   totalOrderAverage, totalGeneratedAverage;
@@ -153,10 +157,12 @@ int main(int argc, char **argv)
   extern int optind;
     
   char c;
-  while ((c = getopt(argc, argv, "l:f:O:svh")) != EOF)
+  while ((c = getopt(argc, argv, "al:f:O:svh")) != EOF)
   {
     switch(c)
     {
+    case 'a':	all_moves = true;
+      break;
     case 'l':	limit = atoi(optarg);
       break;
     case 'f':	firstSkip = atoi(optarg);
@@ -193,6 +199,28 @@ int main(int argc, char **argv)
   book.show(std::cout);
 }
 
+void analyze_move(const CategoryEnv& env, const NumEffectState& state, Move move)
+{
+  csaShow(std::cout, move);
+  ProbOfEachCategory::Reporter reporter(std::cout);
+  const int diff
+    = PieceEval::computeDiffAfterMoveForRP(state, move);
+  std::cout << " soma " << diff << "\n";
+  ProbOfEachCategory a(env, move, &reporter);
+  a.analyze(StandardMoveGenerator());
+  std::cout << "\n";
+}
+void analyze_all_moves(const CategoryEnv& env, const NumEffectState& state)
+{
+  MoveVector moves;
+  utility::LegalMoves::generate(state, moves);
+
+  for (unsigned int i=0; i<moves.size(); ++i)
+  {
+    analyze_move(env, state, moves[i]);
+  }
+}
+
 void testFile(const char *filename)
 {
   Record rec;
@@ -222,7 +250,6 @@ void testFile(const char *filename)
   stat::Histogram orderHistogram(ohWidth, ohLength);
   stat::Histogram generatedHistogram(ohWidth, ohLength);
   stat::Average orderAverage, generatedAverage, probAverage;
-  ProbOfEachCategory::Reporter reporter(std::cout);
 
   for (size_t i=0; i<moves.size(); ++i)
   {
@@ -249,12 +276,10 @@ void testFile(const char *filename)
       {
 	printer.print(state);
 	std::cout << found << "\n";
-	const int diff
-	  = PieceEval::computeDiffAfterMoveForRP(state, move);
-	std::cout << "soma " << diff << "\n";
-	ProbOfEachCategory a(env, move, &reporter);
-	a.analyze(StandardMoveGenerator());
-	std::cout << "\n";
+	if (all_moves)
+	  analyze_all_moves(env, state);
+	else
+	  analyze_move(env, state, move);
       }
 
       MoveLogProbSet allMoves;
