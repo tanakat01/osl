@@ -57,7 +57,8 @@ namespace osl
     }};
     inline int multiply(int value, int bonus)
     {
-      return (value * bonus / 100) & (~1);
+      // yss では持駒の付加価値が2割程度あるため1.2で割る
+      return (value * bonus / 120) & (~1); 
     }
   } // anonymous namespace
 } // namespace osl
@@ -91,11 +92,9 @@ Table::Table()
 	  for (int attack_y=1; attack_y<=9; ++attack_y)
 	  {
 	    const Position attacker(attack_x, attack_y);
-	    if ((basic_type == ROOK) || (basic_type == BISHOP)
-		|| (basic_type == KING))
+	    if (basic_type == KING)
 	    {
 	      // 玉はそのまま
-	      // 大駒もとりあえずそのまま 
 	      valueOf(king, BLACK, attacker, ptype) = -ptype_value;
 	      valueOf(king, WHITE, attacker, ptype) = ptype_value;
 	      continue;
@@ -118,6 +117,15 @@ Table::Table()
 	    const int black_attack =  multiply(ptype_value,bonus_white_king);
 	    const int white_attack = -multiply(ptype_value,bonus_black_king);
 
+	    if ((basic_type == ROOK) || (basic_type == BISHOP))
+	    {
+	      // 大駒は max を取る
+	      valueOf(king, BLACK, attacker, ptype) 
+		= EvalTraits<WHITE>::max(-ptype_value, white_attack);
+	      valueOf(king, WHITE, attacker, ptype) 
+		= EvalTraits<BLACK>::max(ptype_value, black_attack);
+	      continue;
+	    }
 	    valueOf(king, BLACK, attacker, ptype) = white_attack;
 	    valueOf(king, WHITE, attacker, ptype) = black_attack;
 	  }

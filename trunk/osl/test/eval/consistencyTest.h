@@ -30,10 +30,10 @@ void consistencyTest()
       break;
     file_name = CSAFILES "/" + file_name;
 
-    const Record rec=CsaFile(file_name).getRecord();
-    const vector<osl::Move> moves=rec.getMoves();
+    const Record record=CsaFile(file_name).getRecord();
+    const vector<osl::Move> moves=record.getMoves();
 
-    NumEffectState state(rec.getInitialState());
+    NumEffectState state(record.getInitialState());
     Eval eval(state);
     
     for (unsigned int i=0; i<moves.size(); i++)

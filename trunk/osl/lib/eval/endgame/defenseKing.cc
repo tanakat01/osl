@@ -53,9 +53,14 @@ namespace osl
       50,  50,  50,  50,  50,  50,  50,  50,  50,
       50,  50,  50,  50,  50,  50,  50,  50,  50,
     }};
+    /** 入玉用 */
+    const CArray<int,9> yss_king_bonus = {{
+      0, 0, 0, 150, 450, 900,1300,1550,1600
+    }};
     inline int multiply(int value, int bonus)
     {
-      return (value * bonus / 100) & (~1);
+      // yss では持駒の付加価値が2割程度あるため1.2で割る
+      return (value * bonus / 120) & (~1);
     }
   } // anonymous namespace
 } // namespace osl
@@ -83,17 +88,25 @@ Table::Table()
 	valueOf(king, BLACK, Position::STAND(), ptype) = ptype_value;
 	valueOf(king, WHITE, Position::STAND(), ptype) = -ptype_value;
 	// 盤上
+	if (basic_type == KING)
+	{
+	  // 玉は入玉を考慮
+	  valueOf(king, BLACK, king, ptype) 
+	    = ptype_value + yss_king_bonus[9-king_y];
+	  valueOf(king, WHITE, king, ptype) 
+	    = -ptype_value - yss_king_bonus[king_y-1];
+	  continue;
+	}
+	      
 	for (int defense_x=1; defense_x<=9; ++defense_x)
 	{
 	  const int relative_x = abs(king_x - defense_x);
 	  for (int defense_y=1; defense_y<=9; ++defense_y)
 	  {
 	    const Position defender(defense_x, defense_y);
-	    if ((basic_type == ROOK) || (basic_type == BISHOP)
-		|| (basic_type == KING))
+	    if ((basic_type == ROOK) || (basic_type == BISHOP))
 	    {
-	      // 玉はそのまま
-	      // 大駒もとりあえずそのまま 
+	      // 大駒はとりあえずそのまま 
 	      valueOf(king, BLACK, defender, ptype) = ptype_value;
 	      valueOf(king, WHITE, defender, ptype) = -ptype_value;
 	      continue;
