@@ -39,7 +39,7 @@ void PdNtesukiTableTest::testAllocate()
   HashKey k;
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
 
-  PdNtesukiRecord *record = table.allocate(k);
+  PdNtesukiRecord *record = table.allocate(k, Position::STAND());
   CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT_EQUAL(1u, table.size());
 }
@@ -50,10 +50,15 @@ void PdNtesukiTableTest::testFind()
   HashKey k;
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
 
-  PdNtesukiRecord *record = table.allocate(k);
+  PdNtesukiRecord *record = table.allocate(k, Position::STAND());
+  CPPUNIT_ASSERT(record);
 
-  PdNtesukiRecord *newrecord = table.find(k);
+  PdNtesukiRecord *newrecord = table.find(k, Position::STAND());
+  CPPUNIT_ASSERT(newrecord);
   CPPUNIT_ASSERT_EQUAL(record, newrecord);
+
+  newrecord = table.find(k, Position::makeDirect(10));
+  CPPUNIT_ASSERT(!newrecord);
 }
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PdNtesukiTableTest);

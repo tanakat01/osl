@@ -4,6 +4,7 @@
 
 #include "osl/ntesuki/pdNtesukiTable.h"
 #include "osl/ntesuki/pdNtesukiRecord.h"
+#include "osl/ntesuki/ntesukiExceptions.h"
 #include "osl/container/moveVector.h"
 #include "osl/move_generator/escape.h"
 #include "osl/move_action/store.h"
@@ -25,15 +26,6 @@ namespace osl
 {
   namespace ntesuki
   {
-#ifndef READ_NODE_LIMIT
-#define READ_NODE_LIMIT
-    struct ReadNodeLimit : std::runtime_error
-    {
-      ReadNodeLimit() : std::runtime_error("read node limit")
-      {
-      }
-    };
-#endif
     /**
      * パスを考えるかわりに「王手ではない手はパスと同じ」と考えて探索する.
      *

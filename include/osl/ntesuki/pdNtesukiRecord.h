@@ -5,12 +5,14 @@
 #include "osl/misc/carray.h"
 #include "osl/state/hashEffectState.h"
 #include "osl/container/moveVector.h"
+#include "osl/pathEncoding.h"
 #include <iostream>
 
 namespace osl
 {
   namespace ntesuki
   {
+
     /**
      * ある局面について，その局面を n手すきで探索した場合の
      * 結果を保持しておくクラス
@@ -111,8 +113,12 @@ namespace osl
     private:
       CArray<PdNtesukiResult, SIZE> elements;
       bool visited;
+      PathEncoding path;
 
     public:
+      /** root からの最短パスの距離 */
+      signed short distance;
+      
       MoveVector moves_checkmate, moves_ntesuki;
 
       PdNtesukiRecord();
@@ -145,6 +151,16 @@ namespace osl
       {
 	return (0 == passLeft) ?
 	  moves_checkmate.empty() : moves_ntesuki.empty();
+      }
+
+      void setPath(const PathEncoding& p)
+      {
+	path = p;
+      }
+
+      PathEncoding getPath() const
+      {
+	return path;
       }
 
     };
