@@ -282,24 +282,18 @@ namespace osl {
      * @param target 対象のマス
      */
     bool hasMultipleEffectBy(Player player,Position target) const {
-      const PieceMask& onBoardMask=getOnBoardMask(player);
-      unsigned int mask0=onBoardMask.getMask(0);
-      unsigned int mask1=onBoardMask.getMask(1);
-      mask1|=(mask1<<8);
       NumBitmapEffect effect=effects.getEffect(target);
-      mask0&=effect.getMask(0);
-      mask1&=effect.getMask(1);
-      if(mask0!=0){
-	if(mask1!=0) return true;
-	// mask0だけの中で複数の利きがあるか？
-	int num=bsf(mask0);
-	if(mask0!=(1u<<num)) return true;
-      }
-      else{ // mask1だけの中で複数の利きがあるか？
-	int num=bsf(mask1);
-	if(mask1!=(1u<<num)) return true;
-      }
-      return false;
+      unsigned int mask1=effect.getMask(1);
+      mask1|=mask1>>8;
+      const PieceMask& onBoardMask=getOnBoardMask(player);
+      mask1&=onBoardMask.getMask(1);
+      /** 短い利きだけで複数の利きを作ることはできない */
+      if(mask1==0) return false;
+      int num=bsf(mask1);
+      if(mask1!=(1u<<num)) return true;
+      unsigned int mask0=effect.getMask(0);
+      mask0&=onBoardMask.getMask(0);
+      return mask0!=0;
     }
     /**
      * 利きがある時に1つだけpieceを返す
