@@ -61,7 +61,7 @@ namespace osl{
   template <class State>
   struct ApplyDoUndoCaptureMove;
   template <class State>
-  struct ApplyDoUndoPutMove;
+  struct ApplyDoUndoDropMove;
 
   template<class State>
   class HashState : public State{
@@ -78,7 +78,7 @@ namespace osl{
     }
     friend class ApplyDoUndoSimpleMove<HashState>;
     friend class ApplyDoUndoCaptureMove<HashState>;
-    friend class ApplyDoUndoPutMove<HashState>;
+    friend class ApplyDoUndoDropMove<HashState>;
   public:
     typedef HashKey HashType;
     typedef State base_t;
@@ -96,7 +96,7 @@ namespace osl{
       hash.xorPlayer();
       return newPtypeo;
     }
-    void modifyHashPutMove(Position to,Ptype ptype){
+    void modifyHashDropMove(Position to,Ptype ptype){
       const Player p=getTurn();
       hashGenTable.subHashKey(hash,OFFBOARD,newPtypeO(p,ptype));
       hashGenTable.addHashKey(hash,to,newPtypeO(p,ptype));
@@ -134,13 +134,13 @@ namespace osl{
       hashGenTable.addHashKey(hash,from,oldPtypeo);
       hash.xorPlayer();
     }
-    void doPutMove(Position to,Ptype ptype){
-      modifyHashPutMove(to,ptype);
-      State::doPutMove(to,ptype);
+    void doDropMove(Position to,Ptype ptype){
+      modifyHashDropMove(to,ptype);
+      State::doDropMove(to,ptype);
     }
-    void undoPutMove(Position to,Ptype ptype){
+    void undoDropMove(Position to,Ptype ptype){
       const Player p=getTurn();
-      State::undoPutMove(to,ptype);
+      State::undoDropMove(to,ptype);
       hashGenTable.addHashKey(hash,OFFBOARD,newPtypeO(p,ptype));
       hashGenTable.subHashKey(hash,to,newPtypeO(p,ptype));
       hash.xorPlayer();
@@ -190,16 +190,16 @@ namespace osl{
   };
 
   template <class Base>
-  struct ApplyDoUndoPutMove<HashState<Base> >
+  struct ApplyDoUndoDropMove<HashState<Base> >
   {
     typedef HashState<Base> state_t;
     template <typename F>
-    static void doUndoPutMove(state_t& s,
+    static void doUndoDropMove(state_t& s,
 			      Position to, Ptype ptype,F func)
     {
       HashKey oldHash = s.hash;
-      s.modifyHashPutMove(to,ptype);
-      ApplyDoUndoPutMove<Base>::template doUndoPutMove<F>
+      s.modifyHashDropMove(to,ptype);
+      ApplyDoUndoDropMove<Base>::template doUndoDropMove<F>
 	(s,to,ptype,func);
       s.hash = oldHash;
     }

@@ -241,20 +241,20 @@ namespace osl
       val += adjustPairs(state, indexOld, indexNew);
     }
     template<class State> 
-    void doPutMove(State const& state,Position to,Ptype ptype){
+    void doDropMove(State const& state,Position to,Ptype ptype){
       piece_pair_assert(state.getPieceAt(to) == PIECE_EMPTY);
       const Player player = state.getTurn();
-      val += diffAfterPutMove(state, to, newPtypeO(player, ptype));
+      val += diffAfterDropMove(state, to, newPtypeO(player, ptype));
     }
     template<class State> 
-    static int diffAfterPutMove(State const& state,Position to,PtypeO ptypeo)
+    static int diffAfterDropMove(State const& state,Position to,PtypeO ptypeo)
     {
       const unsigned int indexOld = PiecePairEvalTable::indexOf(OFFBOARD, ptypeo);
       const unsigned int indexNew = PiecePairEvalTable::indexOf(to, ptypeo);
       return adjustPairs(state, indexOld, indexNew);
     }
     template<class State> 
-    void undoPutMove(State const& state,Position to,Ptype ptype){
+    void undoDropMove(State const& state,Position to,Ptype ptype){
       piece_pair_assert(state.getPieceAt(to) != PIECE_EMPTY);
       const Player player = state.getTurn();
       const unsigned int indexOld = PiecePairEvalTable::indexOf(state.getPieceAt(to));
@@ -305,7 +305,7 @@ namespace osl
       const Position from=getFrom(move);
       const Position to=getTo(move);
       if (from==OFFBOARD)
-	return diffAfterPutMove(state, to,getPtypeO(move));
+	return diffAfterDropMove(state, to,getPtypeO(move));
 
       const Ptype ptypeCaptured=getCapturePtype(move);
       if (ptypeCaptured != PTYPE_EMPTY)

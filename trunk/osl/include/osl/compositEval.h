@@ -78,14 +78,14 @@ namespace osl
       pairEv.undoSimpleMove(state,from,to,promoteMask);
     }
     template<class State> 
-    void doPutMove(State const& state,Position to,Ptype ptype){
-      ev.doPutMove(state,to,ptype);
-      pairEv.doPutMove(state,to,ptype);
+    void doDropMove(State const& state,Position to,Ptype ptype){
+      ev.doDropMove(state,to,ptype);
+      pairEv.doDropMove(state,to,ptype);
     }
     template<class State> 
-    void undoPutMove(State const& state,Position to,Ptype ptype){
-      ev.undoPutMove(state,to,ptype);
-      pairEv.undoPutMove(state,to,ptype);
+    void undoDropMove(State const& state,Position to,Ptype ptype){
+      ev.undoDropMove(state,to,ptype);
+      pairEv.undoDropMove(state,to,ptype);
     }
     template<class State> 
     void doCaptureMove(State const& state,Position from, Position to, Piece victim,int promoteMask){

@@ -11,7 +11,7 @@ namespace osl{
   template <class State>
   struct ApplyDoUndoCaptureMove;
   template <class State>
-  struct ApplyDoUndoPutMove;
+  struct ApplyDoUndoDropMove;
 
   /**
    * @param EvalT can be PieceEval
@@ -25,11 +25,11 @@ namespace osl{
 
     friend class ApplyDoUndoSimpleMove<EvalState>;
     friend class ApplyDoUndoCaptureMove<EvalState>;
-    friend class ApplyDoUndoPutMove<EvalState>;
+    friend class ApplyDoUndoDropMove<EvalState>;
   public:
     explicit EvalState(State const& state);
     virtual ~EvalState();
-    /** この辺のメソッドの内容を変えたら ApplyDoUndo{Simple,Put,Capture}Move の内容も変更すること */
+    /** この辺のメソッドの内容を変えたら ApplyDoUndo{Simple,Drop,Capture}Move の内容も変更すること */
     void doSimpleMove(Position from, Position to, int promoteMask){
       ev.template doSimpleMove<State>(*this,from,to,promoteMask);
       State::doSimpleMove(from,to,promoteMask);
@@ -38,13 +38,13 @@ namespace osl{
       ev.template undoSimpleMove<State>(*this,from,to,promoteMask);
       State::undoSimpleMove(from,to,promoteMask);
     }
-    void doPutMove(Position to,Ptype ptype){
-      ev.template doPutMove<State>(*this,to,ptype);
-      State::doPutMove(to,ptype);
+    void doDropMove(Position to,Ptype ptype){
+      ev.template doDropMove<State>(*this,to,ptype);
+      State::doDropMove(to,ptype);
     }
-    void undoPutMove(Position to,Ptype ptype){
-      ev.template undoPutMove<State>(*this,to,ptype);
-      State::undoPutMove(to,ptype);
+    void undoDropMove(Position to,Ptype ptype){
+      ev.template undoDropMove<State>(*this,to,ptype);
+      State::undoDropMove(to,ptype);
     }
     void doCaptureMove(Position from, Position to, Piece p1,int promoteMask){
       ev.template doCaptureMove<State>(*this,from,to,p1,promoteMask);
@@ -148,16 +148,16 @@ namespace osl{
     }
   };
   template <class Base, class EvalT>
-  struct ApplyDoUndoPutMove<EvalState<Base,EvalT> >
+  struct ApplyDoUndoDropMove<EvalState<Base,EvalT> >
   {
     typedef EvalState<Base,EvalT> state_t;
     template <typename F>
-    static void doUndoPutMove(state_t& s,
+    static void doUndoDropMove(state_t& s,
 			      Position to, Ptype ptype,F func)
     {
       EvalT oldEval = s.ev;
-      s.ev.doPutMove(s,to,ptype);
-      ApplyDoUndoPutMove<Base>::template doUndoPutMove<F>
+      s.ev.doDropMove(s,to,ptype);
+      ApplyDoUndoDropMove<Base>::template doUndoDropMove<F>
 	(s,to,ptype,func);
       s.ev = oldEval;
     }

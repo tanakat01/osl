@@ -223,10 +223,10 @@ namespace osl
       addVal(ptypeEvalTable.getVal(getPtypeO(oldPiece))-ptypeEvalTable.getVal(getPtypeO(p0)));
     }
     template<class State> 
-    void doPutMove(State const& state,Position to,Ptype ptype){
+    void doDropMove(State const& state,Position to,Ptype ptype){
     }
     template<class State> 
-    void undoPutMove(State const& state,Position to,Ptype ptype){
+    void undoDropMove(State const& state,Position to,Ptype ptype){
     }
     template<class State> 
     void doCaptureMove(State const& state,Position from, Position to, Piece p1,int promoteMask){

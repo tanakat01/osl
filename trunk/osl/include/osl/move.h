@@ -56,7 +56,7 @@ inline Move newMove(Position from, Position to, Ptype ptype,
 			   (static_cast<int>(player)<<28));
 }
 
-inline Move newPut(Position to,Ptype ptype,Player player){
+inline Move newDrop(Position to,Ptype ptype,Player player){
   move_assert(isValid(to));
   move_assert(isValid(ptype));
   move_assert(isValid(player));

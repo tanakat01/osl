@@ -10,7 +10,7 @@ namespace osl{
   template <class State>
   struct ApplyDoUndoCaptureMove;
   template <class State>
-  struct ApplyDoUndoPutMove;
+  struct ApplyDoUndoDropMove;
 
   template<typename State>
   inline void doMoveFun(State & state,Move move){
@@ -20,7 +20,7 @@ namespace osl{
     Position from=getFrom(move);
     Position to=getTo(move);
     if(from==OFFBOARD){
-      state.doPutMove(to,getPtype(move));
+      state.doDropMove(to,getPtype(move));
     }
     else{
       Piece p1=state.getPieceAt(to);
@@ -40,7 +40,7 @@ namespace osl{
     Position from=getFrom(move);
     Position to=getTo(move);
     if(from==OFFBOARD){
-      state.undoPutMove(to,getPtype(move));
+      state.undoDropMove(to,getPtype(move));
     }
     else{
       Ptype capturePtype=getCapturePtype(move);
