@@ -1,7 +1,7 @@
 OSL_HOME = ..
-include $(OSL_HOME)/makefile.conf
--include $(OSL_HOME)/makefile.local
 -include makefile.local
+-include $(OSL_HOME)/makefile.local
+include $(OSL_HOME)/makefile.conf
 
 # type make RELEASE=yes to build optimized programs
 # type make DEBUG=yes to build programs for debugging
