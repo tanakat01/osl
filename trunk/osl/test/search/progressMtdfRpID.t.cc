@@ -64,11 +64,12 @@ testProblems(SearchRecorder& recorder,
     HashEffectState state((CsaString(problems[i].state).getInitialState()));
     SimpleHashTable table(100000,-4,verbose());
     RpMtdf::checkmate_t checkmate;
-    RpMtdf mtdfSearcher(state, checkmate, table, recorder);
+    RpMtdf mtdf_searcher(state, checkmate, table, recorder);
+
     recorder.stream() << "\nfile " << i << " limit " << depth << "\n";
     recorder.stream() << state;
-    mtdfSearcher.setInitialGuess();
-    const Move bestMove = mtdfSearcher.computeBestMoveIteratively(depth);
+    mtdf_searcher.setInitialGuess();
+    const Move bestMove = mtdf_searcher.computeBestMoveIteratively(depth);
 
     if (! problems[i].acceptable(bestMove))
     {
