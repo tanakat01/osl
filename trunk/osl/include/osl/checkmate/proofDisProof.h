@@ -79,7 +79,7 @@ namespace osl
     {
       return (pdp==NoEscape) 
 	&& isOffBoard(getFrom(move))
-	&& getPtype(move)==PAWN;
+	&& (getPtype(move)==PAWN);
     }
 
     /**

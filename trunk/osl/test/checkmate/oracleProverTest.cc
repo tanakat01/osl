@@ -14,6 +14,7 @@ class oracleProverTest : public CppUnit::TestFixture {
   CPPUNIT_TEST(testCheck);
   CPPUNIT_TEST(testCheckAfterAttack);
   CPPUNIT_TEST(testPawnCheckMate);
+  CPPUNIT_TEST(testPawnCheckMateLose);
   CPPUNIT_TEST(testAdjustMove);
   CPPUNIT_TEST_SUITE_END();
 public:
@@ -21,6 +22,7 @@ public:
   void testNoCheck();
   void testCheck();
   void testPawnCheckMate();
+  void testPawnCheckMateLose();
   void testCheckAfterAttack();
 };
 CPPUNIT_TEST_SUITE_REGISTRATION(oracleProverTest);
@@ -208,7 +210,7 @@ void oracleProverTest::testPawnCheckMate()
   const CheckHashRecord *record = table.find(hState.getHash());
   ProofOracleAttack oracle(record);
 
-  // 詰む局面は詰む
+  // 詰む局面は詰む 0088FU, 0098KY
   Move bestMove = MOVE_INVALID;
   OracleProver<HashEffectState,CheckHashTable> prover(table);
   CPPUNIT_ASSERT_EQUAL(true, prover.proofWin(hState, oracle, bestMove));
@@ -226,6 +228,51 @@ void oracleProverTest::testPawnCheckMate()
   hState.doMove(newDrop(newPosition(7,3),PAWN,WHITE));
   hState.doMove(newDrop(newPosition(9,9),PAWN,BLACK));
   CPPUNIT_ASSERT_EQUAL(false, prover.proofWin(hState, oracle, bestMove));
+}
+
+void oracleProverTest::testPawnCheckMateLose()
+{
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -KE * \n"
+    "P2 *  *  *  *  *  *  * -OU * \n"
+    "P3 *  *  *  *  *  *  * +FU-FU\n"
+    "P4 *  *  *  *  *  * +RY *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "-\n").getInitialState();
+  HashEffectState hState(state);
+  DualCheckMateSearcher<HashEffectState> checker;
+  CheckHashTable& table = checker.getTableBlack();
+  Move lastMove = newDrop(newPosition(2,3), PAWN, BLACK);
+  const bool win = checker.isLosingState<WHITE>(500, hState);
+  CPPUNIT_ASSERT(win);
+
+  const CheckHashRecord *record = table.find(hState.getHash());
+  ProofOracleDefense oracle(record);
+  OracleProver<HashEffectState,CheckHashTable> prover(table);
+  CPPUNIT_ASSERT_EQUAL(true, prover.proofLose(hState, oracle, lastMove));
+
+  // 今度は逃げられないので打歩詰 (bug 33)
+  SimpleState stateNoEscape=CsaString(
+    "P1 *  *  *  *  *  *  * -KE-KY\n"
+    "P2 *  *  *  *  *  *  * -OU-KE\n"
+    "P3 *  *  *  *  *  *  * +FU-FU\n"
+    "P4 *  *  *  *  *  * +RY *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "-\n").getInitialState();
+  HashEffectState hStateNoEscape(stateNoEscape);
+  CPPUNIT_ASSERT_EQUAL(false, prover.proofLose(hStateNoEscape, oracle, lastMove));
 }
 
 void oracleProverTest::testCheckAfterAttack()
