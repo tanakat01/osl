@@ -18,7 +18,7 @@ namespace osl
   /**
    * doUndoMove を呼ぶためのインターフェース
    * 
-   * ApplyMove::doUndoMove(state, move, recCallTest);
+   * ApplyMove::doUndoMove(state, move, function);
    * のように使う。
    * 各State は ApplyDoUndoSimpleMove<State> (など)の特殊化版を実装すれば高速化できる。
    */  

@@ -30,13 +30,15 @@ namespace osl
   template <class State>
   void RecursiveDoUndoMove::operator()(State& state,Position lastTo)
   {
-    if(cur==last) 
-      return;
+    CPPUNIT_ASSERT((getTo(*cur) == lastTo)
+		   || (std::cerr << state, 0));
     CPPUNIT_ASSERT(state.isConsistent(true)
 		   || (std::cerr << state << "index=" << depth << ",move=" << *cur << "\n",0));
     State backupState(state);
-    RecursiveDoUndoMove nextCall(cur+1,last, depth);
-    ApplyMove::doUndoMove(state, *cur, nextCall);
+    if(++cur==last) 
+      return;
+    RecursiveDoUndoMove nextCall(cur,last, depth);
+    ApplyMove::doUndoMove(state, *cur,nextCall);
     CPPUNIT_ASSERT(state.isConsistent(true));
     CPPUNIT_ASSERT(state == backupState);
   }

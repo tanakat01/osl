@@ -120,7 +120,7 @@ void hashTest::testDoUndoMove(){
     std::vector<osl::Move> moves=rec.getMoves();
   
     size_t depth=0;
-    RecursiveDoUndoMove func(&*moves.begin()+1, &*moves.end(), &depth);
+    RecursiveDoUndoMove func(&*moves.begin(), &*moves.end(), &depth);
     ApplyMove::doUndoMove(hState, *moves.begin(), func);
     CPPUNIT_ASSERT_EQUAL(moves.size(), depth);
   }
