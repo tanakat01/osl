@@ -44,6 +44,9 @@ namespace osl{
       }
       return true;
     }
+    friend bool operator!=(const HashKey& h1,const HashKey& h2){
+      return !(h1==h2);
+    }
     friend HashKey operator+(const HashKey& h1,const HashKey& h2){
       return HashKey(h1.v[0]+h2.v[0],h1.v[1]+h2.v[1],h1.v[2]+h2.v[2]);
     }
@@ -85,7 +88,7 @@ namespace osl{
   extern const HashGenTable hashGenTable;
 
   template<typename State,typename HashT>
-    HashT calculateHash(State const& state){
+    HashT calculateHash(State const& state,Type2Type<HashT>){
     HashT v(0,0,0);
     for(int num=0;num<40;num++){
       if(state.getOffBoardMask(0).isSet(num)){
@@ -124,8 +127,8 @@ namespace osl{
     }
   public:
     //    explicit HashState();
-    explicit HashState(State& state) :State(state){
-      hash=calculateHash(*this);
+    explicit HashState(State const& state) :State(state){
+      hash=calculateHash(*this,Type2Type<HashT>());
     }
     // move methods
     void doSimpleMove(Position from, Position to, int promoteMask){
@@ -159,6 +162,14 @@ namespace osl{
     template<class T,class F>
     T doUndoMove(F func,Move move);
     HashT getHash() const{ return hash;}
+    bool isConsistent(bool showError=true) const{
+      if(!State::isConsistent(showError)) return false;
+      if(hash != calculateHash(*this,Type2Type<HashT>())){
+	if(showError) std::cout << "hash missmatch" << std::endl;
+	return false;
+      }
+      return true;
+    }
   };
 }
 #if __GNUG__ >= 3
