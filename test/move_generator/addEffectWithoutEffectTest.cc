@@ -1,3 +1,6 @@
+#ifdef __APPLE_CC__
+#include "osl/move_generator/open.tcc"
+#endif
 #include "osl/move_generator/addEffectWithoutEffect.h"
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"

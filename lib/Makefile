@@ -90,6 +90,8 @@ SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
 phony-mkdir:
 	-mkdir effect_action move_generator effecrecord search checkmate category stat ppair record > /dev/null 2>&1 
+
+
 libosl.a : $(OBJS)
 	-rm $@
 	$(ARC) $@ $(OBJS)

@@ -25,6 +25,8 @@ private:
   PawnMaskState state;
 public:
   generateCaptureMovesTest();
+  template<typename State>
+  void testMove(PawnMaskState& state);
   void testMove();
   void testFile();
 };
@@ -54,7 +56,7 @@ generateCaptureMovesTest::generateCaptureMovesTest(){
 }
 
 template<typename State>
-static void testMove(PawnMaskState& state){
+void generateCaptureMovesTest::testMove(PawnMaskState& state){
   State eState(state);
 
   MoveVector moves;
@@ -86,7 +88,7 @@ void generateCaptureMovesTest::testMove(){
     generateMoves<BLACK>(eState,newPosition(6,4),store);
 #endif
 #if 1
-  ::testMove<test_state_t>(state);
+  testMove<test_state_t>(state);
 #endif
 }
 
