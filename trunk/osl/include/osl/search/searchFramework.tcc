@@ -165,11 +165,6 @@ examineMoves(const char *category_name, const MoveLogProbVector& moves,
       continue;
     if (policy.searchWithMove(*p, max_val, best_move))
     {
-      if (base_t::isWinValue(alt(Turn),max_val))
-      {
-	std::cerr << state << category_name << " " << moves << "\n";
-	history.dump();
-      }
       assert(! base_t::isWinValue(alt(Turn),max_val));
       return false;
     }
