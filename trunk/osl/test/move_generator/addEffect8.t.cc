@@ -18,14 +18,16 @@
 class AddEffect8Test : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(AddEffect8Test);
+  CPPUNIT_TEST(testIsAddEffect8);
+  CPPUNIT_TEST(testLong);
   CPPUNIT_TEST(testDropLong);
   CPPUNIT_TEST(testDropShort);
   CPPUNIT_TEST(testDropMember);
   CPPUNIT_TEST(testShort);
-  CPPUNIT_TEST(testLong);
   CPPUNIT_TEST(testMoveMember);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testIsAddEffect8();
   void testDropShort();
   void testDropLong();
   void testDropMember();
@@ -98,10 +100,11 @@ void AddEffect8Test::testDropLong()
     MoveVector moves;
     move_action::Store store(moves);
     GenerateAddEffect8::generate(BLACK,eState,store);
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(2,2),ROOK,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,2),ROOK,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(2,2),LANCE,BLACK)));
 
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(4,3),ROOK,BLACK)));
+    // 飛車のただ捨て
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,3),ROOK,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,3),LANCE,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,4),ROOK,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,4),LANCE,BLACK)));
@@ -110,46 +113,51 @@ void AddEffect8Test::testDropLong()
 
     CPPUNIT_ASSERT(moves.isMember(Move(Position(5,2),ROOK,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(6,2),ROOK,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(7,2),ROOK,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(8,2),ROOK,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(9,2),ROOK,BLACK)));
+
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(7,2),ROOK,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(8,2),ROOK,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(9,2),ROOK,BLACK)));
 
     CPPUNIT_ASSERT(moves.isMember(Move(Position(1,1),BISHOP,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,3),BISHOP,BLACK)));
+    //
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,3),BISHOP,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,4),BISHOP,BLACK)));
 
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(4,3),BISHOP,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,4),BISHOP,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(6,5),BISHOP,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(7,6),BISHOP,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(8,7),BISHOP,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(9,8),BISHOP,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(4,1),BISHOP,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,3),BISHOP,BLACK)));
 
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(2,4),BISHOP,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,4),BISHOP,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(6,5),BISHOP,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(7,6),BISHOP,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(8,7),BISHOP,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(9,8),BISHOP,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,1),BISHOP,BLACK)));
+
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,4),BISHOP,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(1,5),BISHOP,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,1),BISHOP,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(5,1),BISHOP,BLACK)));
 
     CPPUNIT_ASSERT(moves.isMember(Move(Position(5,2),BISHOP,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(6,3),BISHOP,BLACK)));
 
     // direct系
     CPPUNIT_ASSERT(moves.isMember(Move(Position(1,1),ROOK,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,3),ROOK,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,3),ROOK,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(3,3),LANCE,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(3,4),ROOK,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(3,4),LANCE,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(3,5),ROOK,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(3,5),LANCE,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,6),ROOK,BLACK)));
+    // 2つ以上は生成しない
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,6),ROOK,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,7),ROOK,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,8),ROOK,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,9),ROOK,BLACK)));
+
     CPPUNIT_ASSERT(moves.isMember(Move(Position(3,6),LANCE,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,7),ROOK,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(3,7),LANCE,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,8),ROOK,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(3,8),LANCE,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,9),ROOK,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(3,9),LANCE,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,3),BISHOP,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(5,3),BISHOP,BLACK)));
 
 
     // 王手はproduceしない
@@ -167,6 +175,30 @@ void AddEffect8Test::testDropLong()
 
 void AddEffect8Test::testShort()
 {
+  {
+    SimpleState state=
+      CsaString(
+		"P1 *  *  *  *  *  *  *  *  *\n"
+		"P2 *  *  *  *  *  *  *  *  * \n"
+		"P3+NY *  *  *  *  * -OU-KE-KY\n"
+		"P4 * +HI *  * -FU-GI-KI-FU *\n"
+		"P5 * +RY *  * +UM-FU-KI * -FU\n"
+		"P6 *  * +FU-FU *  *  * +FU *\n"
+		"P7 *  * -KE * +FU+KY *  *  *\n"
+		"P8+KE * +KA+FU+GI *  *  * +FU\n"
+		"P9 *  * +OU-GI *  *  *  * -NG\n"
+		"P+00KI00KE00FU00FU00FU00FU00FU00FU\n"
+		"P-00KI00KY00FU\n"
+		"P-00AL\n"
+		"+\n"
+		).getInitialState();
+    NumEffectState eState(state);
+    MoveVector moves;
+    move_action::Store store(moves);
+    GenerateAddEffect8::generate(BLACK,eState,store);
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(8,4),Position(5,4),ROOK,PAWN,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(7,8),Position(4,5),BISHOP,PAWN,false,BLACK)));
+  }
   {
     SimpleState state=
       CsaString(
@@ -197,9 +229,89 @@ void AddEffect8Test::testShort()
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,3),KNIGHT,BLACK)));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,2),GOLD,BLACK)));
   }
+  {
+    SimpleState state=
+      CsaString(
+		"P1+NY *  *  *  *  * -OU-KE-KY\n"
+		"P2 * +HI *  * -FU-GI-KI-FU *\n"
+		"P3 * +RY *  * +UM-FU-KI * -FU\n"
+		"P4 *  * +FU-FU *  *  * +FU *\n"
+		"P5 *  * -KE * +FU+KY *  *  *\n"
+		"P6+KE * +KA+FU+GI *  *  * +FU\n"
+		"P7 *  *  *  *  *  *  *  *  *\n"
+		"P8 *  *  *  *  *  *  *  *  * \n"
+		"P9 * +OU * -GI *  *  *  * -NG\n"
+		"P+00KI00KE00FU00FU00FU00FU00FU00FU\n"
+		"P-00KI00KY00FU\n"
+		"P-00AL\n"
+		"+\n"
+		).getInitialState();
+    NumEffectState eState(state);
+    MoveVector moves;
+    move_action::Store store(moves);
+    GenerateAddEffect8::generate(BLACK,eState,store);
+    // 二段目に香車が成らない手はだめ
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,5),Position(4,2),LANCE,SILVER,false,BLACK)));
+    // 歩は常に成る
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(2,4),Position(2,3),PPAWN,PTYPE_EMPTY,true,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,4),Position(2,3),PAWN,PTYPE_EMPTY,false,BLACK)));
+    // 飛車も常に成る
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(8,2),Position(5,2),PROOK,PAWN,true,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(8,2),Position(5,2),ROOK,PAWN,false,BLACK)));
+    // 角も常に成る
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(7,6),Position(4,3),PBISHOP,PAWN,true,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(7,6),Position(4,3),BISHOP,PAWN,false,BLACK)));
+  }
 }
 void AddEffect8Test::testLong()
 {
+  {
+    SimpleState state=
+      CsaString(
+		"P1-KY-KE * -KI *  *  *  * +RY\n"
+		"P2 * -OU-GI * -KI *  *  *  * \n"
+		"P3 * -FU-FU-FU-FU-FU * -FU * \n"
+		"P4-FU *  *  * +KE-GI *  * +FU\n"
+		"P5 * +FU *  *  *  * -FU+FU * \n"
+		"P6+FU * -KY * +FU+FU *  *  * \n"
+		"P7 * +GI+KA+FU *  * +FU *  * \n"
+		"P8 * +OU+KI+GI *  *  *  *  * \n"
+		"P9+KY+KE *  * +KI *  *  * -RY\n"
+		"P+00KA00KY\n"
+		"P-00KE00FU00FU\n"
+		"-\n"
+		).getInitialState();
+    NumEffectState eState(state);
+    MoveVector moves;
+    move_action::Store store(moves);
+    GenerateAddEffect8::generate(WHITE,eState,store);
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(7,6),Position(7,7),LANCE,BISHOP,false,WHITE)));
+  }
+  {
+    SimpleState state=
+      CsaString(
+		"P1-KY-KE * -KI *  * -GI+RY-KY\n"
+		"P2 *  *  * -OU *  * -KI *  * \n"
+		"P3-FU * -GI-FU-FU-FU *  * -FU\n"
+		"P4 *  * -FU *  *  *  *  *  * \n"
+		"P5 *  *  *  * +KA *  *  *  * \n"
+		"P6 *  *  *  *  *  *  *  *  * \n"
+		"P7+FU * +FU+FU+FU+FU+FU * +FU\n"
+		"P8 * +GI+KI *  *  *  *  *  * \n"
+		"P9+KY+KE *  * +OU+KI+GI * +KY\n"
+		"P+00KE00FU00FU\n"
+		"P-00HI00KA00KE00FU00FU00FU\n"
+		"+\n"
+		).getInitialState();
+    NumEffectState eState(state);
+    MoveVector moves;
+    move_action::Store store(moves);
+    GenerateAddEffect8::generate(BLACK,eState,store);
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,5),Position(6,4),BISHOP,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,5),Position(4,4),BISHOP,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,5),Position(3,3),PBISHOP,PTYPE_EMPTY,true,BLACK)));
+  }
+
   {
     SimpleState state=
       CsaString(
@@ -228,7 +340,7 @@ void AddEffect8Test::testLong()
     CPPUNIT_ASSERT(moves.isMember(Move(Position(8,3),Position(8,2),PROOK,PTYPE_EMPTY,false,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(8,3),Position(7,2),PROOK,PTYPE_EMPTY,false,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(8,3),Position(9,2),PROOK,PTYPE_EMPTY,false,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(2,2),ROOK,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,2),ROOK,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(2,2),LANCE,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,5),LANCE,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,4),LANCE,BLACK)));
@@ -291,23 +403,104 @@ static bool isAddEffect8Move(NumEffectState& state,Move move){
   Player pl=state.getTurn();
   Position kingPosition=state.getKingPosition(alt(pl));
   NumEffectState savedState(state);
+  Ptype ptype=move.ptype();
+  if(!move.from().isOnBoard() && (ptype==ROOK || ptype==BISHOP) &&
+     state.hasEffectBy(alt(pl),move.to())) return false;
   DoUndoMoveLock lock(state, move);
   // なるべく王手は生成したくないが，生成してしまうこともある．
   if(state.hasEffectBy(pl,kingPosition)) return false;
-  return true;
   for(int i=0;i<8;i++){
     Direction d=static_cast<Direction>(i);
     Position pos=kingPosition+Board_Table.getOffsetForBlack(d);
-    if(!pos.isOnBoard()) continue;
+    if(!pos.isOnBoard()){
+      PtypeO ptypeO=newPtypeO(pl,ptype);
+      // 盤外であっても短い利きが増えたらOK
+      Position from=move.from();
+      Position to=move.to();
+      if(move.from().isOnBoard() &&
+	 (abs(from.x()-pos.x())>1 ||
+	  abs(from.y()-pos.y())>1 ||
+	 !Ptype_Table.getEffect(ptypeO,Offset32(pos,move.from())).hasUnblockableEffect()) &&
+	 abs(to.x()-pos.x())<=1 &&
+	 abs(to.y()-pos.y())<=1 &&
+	 Ptype_Table.getEffect(ptypeO,Offset32(pos,move.to())).hasUnblockableEffect() &&
+	 (!(ptype==ROOK || ptype==BISHOP || ptype==PAWN) ||
+	  !(move.from().canPromote(pl) || move.to().canPromote(pl)))){
+	//	std::cerr << "returning true,d=" << d << ",ptype=" << ptype << ",move=" << move << std::endl;
+	return true;
+      }
+      continue;
+    }
     for(int num=0;num<40;num++){
       Piece p=state.getPieceOf(num);
       if(p.ptype()==KING) continue;
       if(p.isOnBoardByOwner(pl) &&
-	 state.hasEffectByPiece(p,pos))
-	return true;
+	 state.hasEffectByPiece(p,pos)){
+	if(!savedState.hasEffectByPiece(savedState.getPieceOf(num),pos) &&
+	   ((p.position()!=move.to() && move.to() != pos)||
+	    !move.from().isOnBoard() ||
+	    !(ptype==ROOK || ptype==BISHOP || ptype==PAWN) ||
+	    !(move.from().canPromote(pl) || move.to().canPromote(pl)))){
+	  //	  std::cerr << "returning true,d=" << d << ",ptype=" << ptype << ",move=" << move << std::endl;
+	  //	  std::cerr << "p=" << p << std::endl;
+	  // ただ捨ての飛車，角のdropは生成しない
+	  return true;
+	}
+	// PROOKが斜めに動いて斜めに利きをつける場合は
+	// 元々長い利きがある場合もあるが，常にtrueにする．
+	if(p.position()==move.to() && ptype==PROOK && 
+	   abs(move.from().x()-move.to().x())==1 &&
+	   abs(move.from().y()-move.to().y())==1 &&
+	   abs(move.to().x()-pos.x())==1 &&
+	   abs(move.to().y()-pos.y())==1){
+	  return true;
+	}
+      }
     }
   }
   return false;
+}
+
+void AddEffect8Test::testIsAddEffect8()
+{
+  {
+    SimpleState state=
+      CsaString(
+"P1-KY-KE-OU-KY+RY *  *  *  * \n"
+"P2 *  * -KI-KI *  *  *  *  * \n"
+"P3 * +GI-FU *  * +TO * -FU * \n"
+"P4-FU *  *  * -FU *  *  * +FU\n"
+"P5 * +KE * -KA *  * -FU+FU * \n"
+"P6+FU * +KY * +FU *  *  *  * \n"
+"P7 * +OU * +FU+KA * +FU *  * \n"
+"P8 *  *  * +GI *  *  *  *  * \n"
+"P9+KY *  *  * +KI *  *  * -RY\n"
+"P+00GI00KE00FU00FU\n"
+"P-00KI00GI00KE00FU00FU00FU00FU\n"
+"+\n"
+		).getInitialState();
+    NumEffectState eState(state);
+    CPPUNIT_ASSERT(!isAddEffect8Move(eState,Move(Position(5,1),Position(4,2),PROOK,PTYPE_EMPTY,false,BLACK)));
+  }
+  {
+    SimpleState state=
+      CsaString(
+		"P1 *  * +RY-KE *  *  * -KE-KY\n"
+		"P2 *  *  * +GI * -OU-KI *  * \n"
+		"P3-FU * -FU-FU * -KI *  *  * \n"
+		"P4 *  *  * -UM * -FU+FU * -FU\n"
+		"P5+OU *  *  *  *  *  *  *  * \n"
+		"P6 *  * +FU-KI *  * +KY *  * \n"
+		"P7+FU+FU *  * +FU+FU *  * +FU\n"
+		"P8 * +KI *  *  *  *  *  *  * \n"
+		"P9+KY+KE *  * -RY *  *  * +KY\n"
+		"P+00GI00KE00FU\n"
+		"P-00KA00GI00GI00FU00FU00FU00FU00FU\n"
+		"+\n"
+		).getInitialState();
+    NumEffectState eState(state);
+    CPPUNIT_ASSERT(!isAddEffect8Move(eState,Move(Position(3,4),Position(3,3),PAWN,PTYPE_EMPTY,false,BLACK)));
+  }
 }
 
 
@@ -319,6 +512,10 @@ static bool isAddEffect8Drop(NumEffectState& state,Move move){
   NumEffectState savedState(state);
   DoUndoMoveLock lock(state, move);
   if(state.hasEffectBy(pl,kingPosition)) return false;
+  // ただ捨ての飛車角
+  if(!move.from().isOnBoard() && 
+     (move.ptype()==ROOK || move.ptype()==BISHOP) &&
+     state.hasEffectBy(alt(pl),move.to())) return false;
   for(int i=0;i<8;i++){
     Direction d=static_cast<Direction>(i);
     Position pos=kingPosition+Board_Table.getOffsetForBlack(d);
@@ -358,8 +555,10 @@ static void testDropFile(const std::string& fileName){
       for(size_t j=0;j<effectMoves.size();j++){
 	if(effectMoves[j].isDrop()){
 	  count1++;
-	  CPPUNIT_ASSERT(state.isValidMove(effectMoves[j],true)  
-			 && isAddEffect8Drop(state,effectMoves[j]));
+	  CPPUNIT_ASSERT((state.isValidMove(effectMoves[j],true)  
+			 && isAddEffect8Drop(state,effectMoves[j])) ||
+			 (std::cerr << std::endl << state  << std::endl << effectMoves[j],0)
+			 );
 	}
       }
       // 
@@ -370,12 +569,14 @@ static void testDropFile(const std::string& fileName){
 	  tmpMoves.push_back(allMoves[j]);
 	  count++;
 	  CPPUNIT_ASSERT(effectMoves.isMember(allMoves[j]) ||
+			 ((allMoves[j].ptype()==ROOK ||allMoves[j].ptype()==BISHOP) &&
+			  !allMoves[j].from().isOnBoard()) ||
 			 (std::cerr << allMoves[j] << std::endl <<
 			  state << std::endl,0)
 			 );
 	}
       }
-      CPPUNIT_ASSERT(count == count1);
+      //      CPPUNIT_ASSERT(count == count1);
     }
     Move move=moves[i];
     ApplyMoveOfTurn::doMove(state, move);
@@ -420,13 +621,21 @@ static void testMoveFile(const std::string& fileName){
       
       for(size_t j=0;j<effectMoves.size();j++){
 	CPPUNIT_ASSERT((state.isValidMove(effectMoves[j],true)  
-					&& (isAddEffect8Move(state,effectMoves[j]) ||
-					    isCheckMove(state,effectMoves[j]))
-			    ) ||
-		       (std::cerr << state << std::endl << effectMoves[j] << std::endl,0)
+			&& (isAddEffect8Move(state,effectMoves[j]) ||
+			    isCheckMove(state,effectMoves[j]))
+			) ||
+		       (std::cerr << std::endl << state << std::endl << effectMoves[j] << std::endl,0)
 		       );
       }
       // 
+      for(size_t j=0;j<allMoves.size();j++){
+	if(isAddEffect8Move(state,allMoves[j]))
+	  CPPUNIT_ASSERT(effectMoves.isMember(allMoves[j]) ||
+			 ((allMoves[j].ptype()==ROOK ||allMoves[j].ptype()==BISHOP) &&
+			  !allMoves[j].from().isOnBoard()) ||
+			 (std::cerr << std::endl << state << std::endl << allMoves[j] << std::endl,0)
+			 );
+      }
     }
     Move move=moves[i];
     ApplyMoveOfTurn::doMove(state, move);

@@ -32,6 +32,8 @@ namespace osl
 	  pos=pos.positionForBlack<P>();
 	  if(state.getPieceAt(pos).isEmpty() &&
 	     (T!=PAWN || !state.isPawnMaskSet<P>(pos.x()))){
+	    if((T==BISHOP || T==ROOK) && 
+	       state.hasEffectBy<PlayerTraits<P>::opponent>(pos)) continue;
 	    action.dropMove(pos,T,P);
 	  }
 	}
@@ -60,8 +62,12 @@ namespace osl
 	  Position pos=target+offset;
 	  if(state.getPieceAt(pos).isEmpty()) continue;
 	  pos+=offset;
+	  int count=0;
 	  for(;state.getPieceAt(pos).isEmpty();pos+=offset){
-	    action.dropMove(pos,T,P);
+	    if(T==LANCE ||
+	       (!state.hasEffectBy<PlayerTraits<P>::opponent>(pos) &&
+		++count<=2))
+	      action.dropMove(pos,T,P);
 	  }
 	}
 	for(int i=0;;i++){
@@ -70,8 +76,12 @@ namespace osl
 	  Position pos=po.first.positionForBlack<P>();
 	  Offset offset=po.second.blackOffset<P>();
 	  assert(!offset.zero());
+	  int count=0;
 	  for(;state.getPieceAt(pos).isEmpty();pos+=offset){
-	    action.dropMove(pos,T,P);
+	    if(T==LANCE ||
+	       (!state.hasEffectBy<PlayerTraits<P>::opponent>(pos) &&
+	       ++count<=2))
+	      action.dropMove(pos,T,P);
 	  }
 	}
 	if(T==BISHOP){
@@ -80,18 +90,27 @@ namespace osl
 	    if(poo.first.isPieceStand()) break;
 	    Position pos=poo.first.positionForBlack<P>();
 	    if(state.getPieceAt(pos).isEmpty()){
-	      action.dropMove(pos,T,P);
+	      int count=0;
+	      if(!state.hasEffectBy<PlayerTraits<P>::opponent>(pos)){
+		++count;
+		action.dropMove(pos,T,P);
+	      }
 	      Offset offset1=poo.second.first.blackOffset<P>();
 	      assert(!offset1.zero());
 	      for(Position pos1=pos+offset1;
 		  state.getPieceAt(pos1).isEmpty();pos1+=offset1){
-		action.dropMove(pos1,T,P);
+		if(!state.hasEffectBy<PlayerTraits<P>::opponent>(pos1) &&
+		   ++count<=2)
+		  action.dropMove(pos1,T,P);
 	      }
 	      Offset offset2=poo.second.second.blackOffset<P>();
 	      assert(!offset2.zero());
+	      count=1;
 	      for(Position pos1=pos+offset2;
 		  state.getPieceAt(pos1).isEmpty();pos1+=offset2){
-		action.dropMove(pos1,T,P);
+		if(!state.hasEffectBy<PlayerTraits<P>::opponent>(pos1) &&
+		   ++count<=2)
+		  action.dropMove(pos1,T,P);
 	      }
 	    }
 	  }
@@ -121,8 +140,9 @@ namespace osl
 	     !from.canPromote<P>() &&
 	     !pos.canPromote<P>()) continue;
 	  if(!isPromote && 
-	     (PtypeTraits<T>::isBasic 
-	      && !PtypePlayerTraits<T,P>::canDropTo(pos)))
+	     (T==PAWN ? pos.canPromote<P>() :
+	      (PtypeTraits<T>::isBasic 
+	       && !PtypePlayerTraits<T,P>::canDropTo(pos))))
 	    continue;
 	  Piece p=state.getPieceAt(pos);
 	  if(p.template canMoveOn<P>()){
@@ -155,20 +175,21 @@ namespace osl
 	  Position pos=target+op.first.blackOffset<P>();
 	  Offset offset=op.second.blackOffset<P>();
 	  if(pos.isOnBoard()){
-	    Position pos1=pos;
+	    Position pos1=pos-offset;
 	    Piece p;
 	    for(;(p=state.getPieceAt(pos1)).isEmpty();pos1-=offset);
 	    if(state.hasEffectByPiece(attacker,pos1)){
 	      if(p.canMoveOn<P>()){  // emptyではないので，相手の駒
 		// ROOK, BISHOPは成らないで利きが付くときは成っても付く
-		if(pos+offset+offset!=target || // 王手は避ける
-		   !state.getPieceAt(pos+offset).isEmpty()){
+		if(pos+offset!=target || // 王手は避ける
+		   !state.getPieceAt(pos).isEmpty()){
 		  if(canPromote && T!=LANCE && 
 		     (from.canPromote<P>() || pos1.canPromote<P>())){
 		    action.unknownMove(from,pos1,state.getPieceAt(pos1),
 				       PtypeFuns<T>::promotePtype,true,P);
 		  }
-		  action.unknownMove(from,pos1,state.getPieceAt(pos1),T,false,P);
+		  else if (T!=LANCE || PtypePlayerTraits<KNIGHT,P>::canDropTo(pos1))
+		    action.unknownMove(from,pos1,state.getPieceAt(pos1),T,false,P);
 		}
 	      }
 	      else{
@@ -185,8 +206,13 @@ namespace osl
 	  Offset o=Add_Effect8_Table.getShortMoveOffset(false,T,o32,i);
 	  if(o.zero()) break;
 	  Position pos=target+o.blackOffset<P>();
-	  if(pos.isOnBoard() && state.getPieceAt(pos).template canMoveOn<P>() &&
-	     state.hasEffectByPiece(attacker,pos)
+	  if(pos.isOnBoard() && 
+	     (T==LANCE || !canPromote || 
+	      (!from.canPromote<P>() && (!pos.canPromote<P>()))) &&
+	     state.getPieceAt(pos).template canMoveOn<P>() &&
+	     state.hasEffectByPiece(attacker,pos) &&
+	     // 2段目に成らずに香車が動くことはない
+	     (T!=LANCE || PtypePlayerTraits<KNIGHT,P>::canDropTo(pos))
 	     ){
 	    action.unknownMove(from,pos,state.getPieceAt(pos),
 			       T,false,P);
@@ -221,7 +247,7 @@ namespace osl
 		action.unknownMove(from,pos1,state.getPieceAt(pos1),
 				   PtypeFuns<T>::promotePtype,true,P);
 	      }
-	      action.unknownMove(from,pos1,state.getPieceAt(pos1),T,false,P);
+	      else action.unknownMove(from,pos1,state.getPieceAt(pos1),T,false,P);
 	    }
 	  }
 	}
@@ -336,10 +362,6 @@ namespace osl
 	typedef LongPieceAction<P,T,Action> action_t;
 	action_t gkAction(state,target,action);
 	state.template forEachOnBoard<P,T,action_t>(gkAction);
-	/** drop move */
-	if (state.template hasPieceOnStand<P,T>()){
-	  generateLongDrop<P,T,Action>(state,target,action);
-	}
       }
 
       template<Player P,class Action>
@@ -359,17 +381,43 @@ namespace osl
     template<Player P>
     template<class Action>
     void AddEffect8<P>::
-    generate(const NumEffectState& state,Action& action)
+    generateBigDrop(const NumEffectState& state,Action& action)
+    {
+      Position target=state.getKingPosition<PlayerTraits<P>::opponent>();
+      if (state.template hasPieceOnStand<P,BISHOP>()){
+	generateLongDrop<P,BISHOP,Action>(state,target,action);
+      }
+      if (state.template hasPieceOnStand<P,ROOK>()){
+	generateLongDrop<P,ROOK,Action>(state,target,action);
+      }
+    }
+
+    template<Player P>
+    template<class Action>
+    void AddEffect8<P>::
+    generateNotBigDrop(const NumEffectState& state,Action& action)
     {
       Position target=state.getKingPosition<PlayerTraits<P>::opponent>();
       generateShort<P,PAWN,Action>(state,target,action);
       generateLong<P,LANCE,Action>(state,target,action);
+      if (state.template hasPieceOnStand<P,LANCE>()){
+	generateLongDrop<P,LANCE,Action>(state,target,action);
+      }
       generateShort<P,KNIGHT,Action>(state,target,action);
       generateShort<P,SILVER,Action>(state,target,action);
       generateGold<P,Action>(state,target,action);
       // no king move
       generateLong<P,BISHOP,Action>(state,target,action);
       generateLong<P,ROOK,Action>(state,target,action);
+    }
+
+    template<Player P>
+    template<class Action>
+    void AddEffect8<P>::
+    generate(const NumEffectState& state,Action& action)
+    {
+      generateNotBigDrop(state,action);
+      generateBigDrop(state,action);
     }
   }
 }
