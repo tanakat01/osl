@@ -36,7 +36,7 @@ PROF = -Wall $(CXXOPTFLAGS) -march=$(CPUTYPE) -finline-limit=1200 -DNDEBUG -pg
 endif
 CXXFLAGS =  $(PROF) $(INCLUDES)
 
-all : testBoard testSearch testAll
+all : testBoard testSearch testAll testCategory
 
 BOARD_OBJS = generateAllMovesTest.o generateAddEffectMovesTest.o \
 	generateAddEffectMovesWithoutEffectTest.o \

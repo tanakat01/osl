@@ -70,8 +70,7 @@ namespace osl
 
       static bool isEffective(const CategoryEnv& env)
       {
-	if (!env.history->hasLastMove()) 
-	  return false;
+	return env.history->hasLastMove();	
       }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
