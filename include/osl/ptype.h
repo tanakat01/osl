@@ -418,7 +418,10 @@ namespace osl{
     }
   };
   
-  /** Player + Ptype [-15, 15] */
+  /**
+   * Player + Ptype [-15, 15] 
+   * PtypeO ¤Î O ¤Ï Owner ¤Î O
+   */
   enum PtypeO{
     PTYPEO_MIN= PTYPE_EMPTY-16,
     PTYPEO_MAX= 15,
