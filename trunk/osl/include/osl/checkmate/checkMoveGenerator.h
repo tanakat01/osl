@@ -8,21 +8,25 @@
 #include <cstddef>
 
 /**
+ * @def DELAY_INTERPOSE
  * 定義すると必要になるまで中合いを考慮しない.
  * (CheckmateSearcher と CheckMoveGenerator の両方の協調が必要)
  */
 #define DELAY_INTERPOSE
-/** 打歩詰と普通の不詰を区別するときに定義.
+/** 
+ * @def PAWN_CHECKMATE_SENSITIVE
+ * 打歩詰と普通の不詰を区別するときに定義.
  * 定義しないと PawnCheckMate を返すべきところで NoCheckMate が帰ることがある
  * 定義すると，打歩詰になるまで，飛角歩が成らない手は読まない最適化を行う
  * (CheckmateSearcher と CheckMoveGenerator の両方の協調が必要)
  */
 #define PAWN_CHECKMATE_SENSITIVE
 
-/**
- * 捨駒を後回し
- * 調整必要
- */
+// /**
+//  * @def DELAY_SACRIFICE
+//  * 捨駒を後回し.
+//  * 調整必要
+//  */
 // #define DELAY_SACRIFICE
 
 namespace osl
