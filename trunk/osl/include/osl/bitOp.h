@@ -77,6 +77,11 @@ namespace osl
       }
       return count;
     }
+    template <class Integer>
+    static bool hasMultipleBit(Integer mask){
+      assert(mask);
+      return (mask & (mask-1));
+    }
   };
   
 #if 0
