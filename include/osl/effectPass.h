@@ -4,6 +4,7 @@
 #include "ptype.h"
 #include "piece.h"
 #include "board.h"
+#include <iomanip>
 namespace osl{
   // 黒の効き
   // ビット 0-7は各方向のパスが抜けるかどうか?
