@@ -19,7 +19,7 @@ using namespace osl;
 void moveStackTest::testPush()
 {
   MoveStack s;
-  CPPUNIT_ASSERT_EQUAL(0u, s.size());
+  CPPUNIT_ASSERT_EQUAL(0ul, s.size());
   CPPUNIT_ASSERT_EQUAL(false, s.hasLastMove());
   CPPUNIT_ASSERT_EQUAL(false, s.hasLastMove(1));
   CPPUNIT_ASSERT_EQUAL(false, s.hasLastMove(2));
@@ -28,7 +28,7 @@ void moveStackTest::testPush()
     newMove(OFFBOARD,newPosition(7,1),ROOK,PTYPE_EMPTY,false,BLACK);
   s.push(move71rook);
 
-  CPPUNIT_ASSERT_EQUAL(1u, s.size());
+  CPPUNIT_ASSERT_EQUAL(1ul, s.size());
   CPPUNIT_ASSERT_EQUAL(true, s.hasLastMove());
   CPPUNIT_ASSERT_EQUAL(true, s.hasLastMove(1));
   CPPUNIT_ASSERT_EQUAL(false, s.hasLastMove(2));
@@ -37,7 +37,7 @@ void moveStackTest::testPush()
 
   s.pop();
 
-  CPPUNIT_ASSERT_EQUAL(0u, s.size());
+  CPPUNIT_ASSERT_EQUAL(0ul, s.size());
   CPPUNIT_ASSERT_EQUAL(false, s.hasLastMove());
   CPPUNIT_ASSERT_EQUAL(false, s.hasLastMove(1));
   CPPUNIT_ASSERT_EQUAL(false, s.hasLastMove(2));

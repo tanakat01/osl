@@ -48,7 +48,7 @@ void CheckTest::testCount()
   MoveLogProbVector moves;
   CategoryEnv env(&neState, 1000, 0);
   CategoryUtil<Check>::generate(env,moves);
-  CPPUNIT_ASSERT_EQUAL(8u, moves.size());
+  CPPUNIT_ASSERT_EQUAL(8ul, moves.size());
   if (! isShortTest)
     std::cout << moves;
 // Drop(+,GOLD,Position(22))
@@ -63,7 +63,7 @@ void CheckTest::testCount()
 
   env.limit = 500;
   CategoryUtil<Check>::generate(env,moves);
-  CPPUNIT_ASSERT_EQUAL(2u, moves.size());
+  CPPUNIT_ASSERT_EQUAL(2ul, moves.size());
 // Drop(+,ROOK,Position(61))
 // Drop(+,ROOK,Position(71))
 }
