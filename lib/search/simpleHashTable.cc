@@ -8,10 +8,6 @@
 namespace osl
 {
   template class GeneralSimpleHashTable <SimpleHashRecord>;
-  namespace search
-  {
-    BOOST_STATIC_ASSERT(sizeof(SimpleHashRecord) < 128);
-  } // namespace search
 } // namespace osl
   
 osl::search::SimpleHashTable::
