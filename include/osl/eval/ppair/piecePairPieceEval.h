@@ -28,7 +28,7 @@ namespace osl
       };
 
       /**
-       * PiecePairPieceEval PiecePairRawEval + PieceEval の点数を加えたもの
+       * 評価関数: PiecePairRawEval + PieceEval の点数を加えたもの
        */
       class PiecePairPieceEval : public PiecePairEval<PiecePairPieceTable>
       {

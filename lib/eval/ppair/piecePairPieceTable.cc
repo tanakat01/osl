@@ -5,7 +5,6 @@
 #include "osl/eval/ppair/piecePairEval.tcc"
 #include "osl/eval/pieceEval.h"
 #include <boost/static_assert.hpp>
-#include <algorithm>
 
 namespace osl
 {
@@ -46,13 +45,25 @@ setUp(const char *filename) const
     for (int x=1; x<=9; ++x)
     {
       const Position position(x,y);
-      for (int p=PTYPEO_MIN; p<PTYPEO_MAX; ++p)
+      for (int p=PTYPEO_MIN; p<=PTYPEO_MAX; ++p)
       {
 	const PtypeO ptypeo = static_cast<PtypeO>(p);
+	if (! isPiece(ptypeo))
+	  continue;
 	const unsigned int index = indexOf(position, ptypeo);
 	values[indexOf(index, index)] += Ptype_Eval_Table.value(ptypeo);
       }
     }
+  }
+  for (int p=PTYPEO_MIN; p<=PTYPEO_MAX; ++p)
+  {
+    const PtypeO ptypeo = static_cast<PtypeO>(p);
+    if (! isPiece(ptypeo))
+      continue;
+    if (isPromoted(ptypeo))
+      continue;
+    const unsigned int index = indexOf(Position::STAND(), ptypeo);
+    values[indexOf(index, index)] += Ptype_Eval_Table.value(ptypeo);
   }
   return true;
 }
