@@ -40,24 +40,9 @@ namespace osl
     class PdNtesukiTable
     {
     public:
-      typedef std::pair<Position, PdNtesukiRecord> RecordListEntry;
-      typedef slist<RecordListEntry> RecordList;
+      typedef slist<PdNtesukiRecord> RecordList;
     private:
       typedef hash_map<HashKey, RecordList> ntesuki_hash_map;
-
-      struct CompareEntryAndPosition
-      {
-	Position position;
-	CompareEntryAndPosition(Position const& position)
-	  : position(position)
-	{
-	}
-
-	bool operator()(RecordListEntry const& entry)
-	{
-	  return entry.first == position;
-	}
-      };
 
     public:
       class Table : public ntesuki_hash_map
@@ -80,7 +65,7 @@ namespace osl
 	 * @return 対応する PdNtesukiRecord へのポインタ.
 	 *         (外部から delete 等してはならない)
 	 */
-	PdNtesukiRecord *allocate(const HashKey& key, Position last_to)
+	PdNtesukiRecord *allocate(const HashKey& key, Position last_to, signed short distance)
 	{
 	  //last_to = Position::STAND();
 
@@ -91,21 +76,23 @@ namespace osl
 	    for (RecordList::iterator p = record_list->begin();
 		 p != record_list->end(); ++p)
 	    {
-	      if (last_to == p->first)
+	      if (last_to == p->last_to)
 	      {
 		++numCacheHit;
-		return &(p->second);
+		return &(*p);
 	      }
 	    }
 
 	    ++numEntry;
-	    record_list->push_front(RecordListEntry(last_to,
-						    PdNtesukiRecord()));
-	    return &(record_list->front().second);
+	    record_list->push_front(PdNtesukiRecord(last_to, distance));
+	    PdNtesukiRecord *result = &(record_list->front());
+	    
+	    return result;
 	  }
 
 	  // サイズを増やさないように探す
 	  PdNtesukiRecord *result = find(key, last_to);
+	  
 	  if ((result == 0) && (numRecordAfterFull++ == 0) && capacity)
 	  {
 	    throw TableFull();
@@ -152,9 +139,11 @@ namespace osl
 	  for (RecordList::iterator p = hit->second.begin();
 	       p != hit->second.end(); ++p)
 	  {
-	    ++numCacheHit;
-	    if (last_to == p->first)
-	      return &(p->second);
+	    if (last_to == p->last_to)
+	    {
+	      ++numCacheHit;
+	      return &(*p);
+	    }
 	  }
 	  return 0;
 	}
@@ -203,9 +192,9 @@ namespace osl
 	return table->end();
       }
       
-      PdNtesukiRecord *allocate(const HashKey& key, const Position last_to)
+      PdNtesukiRecord *allocate(const HashKey& key, const Position last_to, signed short distance)
       {
-	return table->allocate(key, last_to);
+	return table->allocate(key, last_to, distance);
       }
 
       PdNtesukiRecord *find(const HashKey& key, const Position last_to)

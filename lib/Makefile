@@ -104,7 +104,8 @@ CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	h_estimator/slowEval.o h_estimator/nearKing24.o h_estimator/nearKing24Squared.o h_estimator/effectKing24.o  \
 	h_seed/features.o h_seed/nearKing24.o h_seed/seedMap.o \
 	h_seed/effectKing24.o
-NTESUKI_OBJS = idNtesukiResult.o idNtesukiRecord.o idNtesukiTable.o pdNtesukiRecord.o pdNtesukiTable.o ntesukiMoveGenerator.o
+NTESUKI_OBJS = idNtesukiResult.o idNtesukiRecord.o idNtesukiTable.o pdNtesukiRecord.o pdNtesukiTable.o ntesukiMoveGenerator.o \
+	dumpPdNtesukiTable.o
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
 	probOfEachCategory.o mate.o defense.o probTable.o kingEscape.o \
