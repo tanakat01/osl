@@ -255,7 +255,6 @@ namespace osl{
   inline Piece SimpleState<Xmask,Trail>::getPieceAt(Position pos) const{
     return board[static_cast<int>(pos)];
   }
-#if 0  
   template<typename Xmask, typename Trail>
   void SimpleState<Xmask,Trail>::setPiece(Player player,Position pos,Ptype ptype){
     int num;
@@ -280,7 +279,6 @@ namespace osl{
     }
     assert(0);
   }
-#endif  
   template<typename Xmask, typename Trail>
   void SimpleState<Xmask,Trail>::setPieceAll(Player player){
     for(int num=0;num<40;num++){
