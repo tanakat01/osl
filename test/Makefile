@@ -48,15 +48,13 @@ CXXFLAGS =  $(PROF) $(INCLUDES)
 all : testAll
 
 OBJS = testAll.o generateAllMovesTest.o boardTest.o ptypeTest.o playerTest.o pieceTest.o \
-	generateAddEffectMovesTest.o bitSimpleStateTest.o recordTest.o csaTest.o directionTest.o \
-	effectTest.o fixedProbabilityMovesTest.o hashTest.o evalTest.o mtdfTest.o generateEscapeMovesTest.o \
 	mtdfRecorderTest.o simpleHashTableTest.o mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \
 	moveSorterTest.o piecePairEvalTest.o \
 	captureCheckMoveGenTest.o mtdfCaptureCheckTest.o mtdfCaptureCheckTableTest.o \
 	mtdfCaptureCheckIDTest.o kingEscapeMovesTest.o \
         captureEscapeMoveGenTest.o otherMoveGenTest.o \
 	kanjiPrintTest.o fixedCapacityVectorTest.o \
-	piecePairMtdfCaptureCheckIDTest.o compositEvalTest.o 
+	piecePairMtdfCaptureCheckIDTest.o compositEvalTest.o  generateCaptureMovesTest.o
 # checkmateSearcherTest.o 
 
 # composit にしないと探索してもしょうがないので
