@@ -25,11 +25,11 @@ public:
   {
     for (int i=0; i<NearKing24::wlength; ++i)
     {
-      NearKing24::proof_weights[i] = abs(osl::random() % 4) / 16.0;
-      NearKing24::disproof_weights[i] = abs(osl::random() % 4) / 128.0;
+      NearKing24::proof_weights[i] = abs(osl::random() % 4) / 256.0;
+      NearKing24::disproof_weights[i] = abs(osl::random() % 4) / 378.0;
     }
-    NearKing24::proof_intercept = abs(osl::random() % 4) / 16.0;
-    NearKing24::disproof_intercept = abs(osl::random() % 4) / 128.0;
+    NearKing24::proof_intercept = -1.9;
+    NearKing24::disproof_intercept = -2.4;
 
     SlowEval::eval.reset(new h_seed::NearKing24Linear());
     SlowEval::attack_proof 
@@ -53,8 +53,8 @@ public:
     CPPUNIT_ASSERT_EQUAL(slow_proof, proof);
     CPPUNIT_ASSERT_EQUAL(slow_disproof, disproof);
 #if 0
-    std::cerr << slow_proof << " " << proof << "\n";
-    std::cerr << slow_disproof << " " << disproof << "\n";
+    std::cerr << "p " << slow_proof << " " << proof << "\n";
+    std::cerr << "d " << slow_disproof << " " << disproof << "\n";
 #endif
     return ! ((slow_proof > 1)	// 1 だとテストにならないので．
 	      && (slow_disproof > 1)
@@ -119,8 +119,10 @@ void EstimatorNearKing24Test::testAttackHFiles()
       }
       ApplyMoveOfTurn::doMove(state, moves[i]);
     }
-    if (! isShortTest)
+    if ((! isShortTest) || (! (out_of_range < total)))
+    {
       std::cerr << total << " " << out_of_range << "\n";
+    }
     CPPUNIT_ASSERT(out_of_range < total);
   }
 }

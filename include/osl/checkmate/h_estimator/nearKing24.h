@@ -45,7 +45,7 @@ namespace osl
 	static weights_t proof_weights;
 	static weights_t disproof_weights;
 	static double proof_intercept, disproof_intercept;
-	static const int max = 20;
+	static int max;
 
 	typedef stat::SparseInstanceFixed<24+24+1+7+7> fixed_instance_t;
 	static void makeFixedIndex(Player attacker, const NumEffectState&,
