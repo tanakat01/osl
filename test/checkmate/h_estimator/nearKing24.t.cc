@@ -36,12 +36,11 @@ void NearKing24Test::testIO()
 			      "P-00KI00KI00KE00KE00KY\n"
 			      "+\n").getInitialState());
   const NearKing24 n(state, BLACK);
-  std::istringstream is(
-"0 1 2 0 2 0 0  4 1 0 0 0 1 0   86  0 0  0 0  0 1  0 1  -15 0  12 0  0 0  10 0  0 1  -15 0  10 0  13 0  10 2  -15 0  0 1  13 1  0 1  0 1  -15 0  0 1  -10 0  0 1  -6 0  -15 0  1350"
-    );
-  NearKing24 n2;
-  is >> n2;
-  CPPUNIT_ASSERT_EQUAL(n, n2);
+  std::ostringstream os;
+  os << n;
+  const std::string expected =
+    "0 1 2 0 2 0 0 	4 1 0 0 0 1 0 	86  0 0  0 0  0 1  0 1  -15 0  12 0  0 0  10 0  0 1  -15 0  10 0  13 0  10 2  -15 0  0 1  13 1  0 1  0 1  -15 0  0 1  -10 0  0 1  -6 0  -15 0  1350 ";
+  CPPUNIT_ASSERT_EQUAL(expected, os.str());
 }
 
 // ;;; Local Variables:

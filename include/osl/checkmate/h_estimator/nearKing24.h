@@ -139,6 +139,7 @@ namespace osl
 	typedef CArray<double,wlength> weights_t;
 	static weights_t proof_weights;
 	static weights_t disproof_weights;
+	static double proof_intercept, disproof_intercept;
 	static int saturate(double v)
 	{
 	  const int val = static_cast<int>(v);
@@ -147,12 +148,11 @@ namespace osl
 	static void estimate(Player attacker, NumEffectState& state, Move move, 
 			     unsigned int& proof_number, unsigned int& disproof_number);
 
-	static void load(const char *filename, weights_t& w);
+	static void load(const char *filename, weights_t& w, double& intercept);
 	static void init(const char *proof_weights_filename, 
 			 const char *disproof_weights_filename);
       };
 
-      bool operator==(const NearKing24& l, const NearKing24& r);
     } // namespace h_estimator
   } // namespace checkmate
 } // namespace osl
