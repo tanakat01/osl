@@ -40,24 +40,38 @@ namespace osl
 	size_t treeSize(const CheckHashRecord *record) const;
 	/**
 	 * record の証明するのに必要な局面の数を調べる
+	 * @param fake_disproof 証明木のleafのdisproof number が1
+	 *    だと仮定した時の disproof number.
 	 */
 	size_t proofTreeSize(const CheckHashRecord *record, 
 			     const PathEncoding& path, 
-			     bool orNode, size_t *leaf_size=0) const;
+			     bool orNode) const;
+	size_t proofTreeSize(const CheckHashRecord *record, 
+			     const PathEncoding& path, 
+			     bool orNode, 
+			     size_t &leaf_size, size_t& fake_disproof) const;
 	/**
 	 * record の反証するのに必要な局面の数を調べる
 	 */
 	size_t disproofTreeSize(const CheckHashRecord *record, 
 				const PathEncoding& path, 
-				bool orNode, bool isPartialStack=false,
-				size_t *leaf_size=0) const;
+				bool orNode, bool isPartialStack=false) const;
+	size_t disproofTreeSize(const CheckHashRecord *record, 
+				const PathEncoding& path, 
+				bool orNode, 
+				size_t& leaf_size, size_t& fake_proof,
+				bool isPartialStack=false) const;
 	/**
 	 * @return state が 詰みでも不詰でもなければ 0 が帰る
 	 */
 	size_t proofOrDisproofTreeSize(const CheckHashRecord *record, 
 				       const PathEncoding& path, 
-				       bool orNode, bool isPartialStack=false,
-				       size_t *leaf_size=0) const;
+				       bool orNode, bool isPartialStack=false) const;
+	size_t proofOrDisproofTreeSize(const CheckHashRecord *record, 
+				       const PathEncoding& path, 
+				       bool orNode, 
+				       size_t& leaf_size, size_t& fake,
+				       bool isPartialStack=false) const;
 
 	/**
 	 * テーブルの中でstate の証明するのに必要な木を表示する
@@ -65,8 +79,7 @@ namespace osl
 	size_t showProofTree(const CheckHashRecord *record, 
 			     const PathEncoding& path, 
 			     bool orNode, std::ostream& os,
-			     bool isPartialStack=false,
-			     size_t *leaf_size=0) const;
+			     bool isPartialStack=false) const;
       };
     } // namespace analyzer
   } // namespace checkmate

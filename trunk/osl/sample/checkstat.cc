@@ -229,11 +229,13 @@ void testWinOrLose(const char *curFilename,
       if (lose)
       {
 	++numCheckMate;
-	size_t leaf_size;
-	const size_t treeSize = analyzer.proofTreeSize(record,path,false,&leaf_size);
+	size_t leaf_size, fake_disproof;
+	const size_t treeSize 
+	  = analyzer.proofTreeSize(record,path,false,leaf_size,fake_disproof);
 	std::cerr << "lose\n";
 	std::cerr << "proof tree " << treeSize 
-		  << " leaf " << leaf_size << "\n";
+		  << " leaf " << leaf_size
+		  << " fake_disproof " << fake_disproof << "\n";
 	if (treeSizeOut)
 	{
 	  *treeSizeOut << treeSize << " " << table.size() << "\n";
@@ -251,12 +253,13 @@ void testWinOrLose(const char *curFilename,
 	    || record->findLoop(path))
 	{
 	  ++numEscape;
-	  size_t leaf_size;
-	  const size_t treeSize = analyzer.disproofTreeSize(record,path,true,
-							    false, &leaf_size);
+	  size_t leaf_size, fake_proof;
+	  const size_t treeSize 
+	    = analyzer.disproofTreeSize(record,path,true, leaf_size, fake_proof);
 	  std::cerr << "escape\n";
 	  std::cerr << "disproof tree " << treeSize 
-		    << " leaf " << leaf_size << "\n";
+		    << " leaf " << leaf_size
+		    << " fake_proof " << fake_proof << "\n";
 	  if (treeSizeOut)
 	    *treeSizeOut << treeSize << " " << table.size() << "\n";
 
@@ -297,12 +300,13 @@ void testWinOrLose(const char *curFilename,
       if (win)
       {
 	++numCheckMate;
-	size_t leaf_size;
+	size_t leaf_size, fake_disproof;
 	const size_t treeSize = analyzer.proofTreeSize(record,path,true,
-						       &leaf_size);
+						       leaf_size, fake_disproof);
 	std::cerr << "win by " << checkMateMove << "\n";
 	std::cerr << "proof tree " << treeSize 
-		  << " leaf " << leaf_size << "\n";
+		  << " leaf " << leaf_size
+		  << " fake_disproof " << fake_disproof << "\n";
 	if (treeSizeOut)
 	  *treeSizeOut << treeSize << " " << table.size() << "\n";
 	if (showProofTree)
@@ -316,12 +320,13 @@ void testWinOrLose(const char *curFilename,
 	    || record->findLoop(path))
 	{
 	  ++numEscape;
-	  size_t leaf_size;
+	  size_t leaf_size, fake_proof;
 	  const size_t treeSize = analyzer.disproofTreeSize(record,path,false,
-							    false, &leaf_size);
+							    leaf_size, fake_proof);
 	  std::cerr << "no checkmate\n";
 	  std::cerr << "disproof tree " << treeSize 
-		    << " leaf " << leaf_size << "\n";
+		    << " leaf " << leaf_size
+		    << " fake_proof " << fake_proof << "\n";
 	  if (treeSizeOut)
 	    *treeSizeOut << treeSize << " " << table.size() << "\n";
 	  if (showProofTree)

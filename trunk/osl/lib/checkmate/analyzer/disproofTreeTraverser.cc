@@ -26,6 +26,7 @@ DisproofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
     if (! record->isConfluence)
       writer.writeln("UNRECOGNIZED confluence!");
     ++leaves;
+    ++fake;
     return;
   }
 
@@ -33,12 +34,14 @@ DisproofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
   {
     writer.writeln("loop detection");
     ++leaves;
+    ++fake;
     return;
   }
   if (record->finalByDominance)
   {
     writer.writeln("finalByDominance");
     ++leaves;
+    ++fake;
     return;
   }
   if (! record->twins.empty())
@@ -49,6 +52,7 @@ DisproofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
     {
       writer.writeln("loop detection (drop)");
       ++leaves;
+      ++fake;
       return;
     }
   }
@@ -64,10 +68,12 @@ DisproofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
   if (record->moves.empty())
   {
     ++leaves;
+    ++fake;
     return;
   }
 
   const CheckMoveList& l = record->moves;
+  bool disproof_move_found = false;
   // ここはOrNode なのでどれか一つを選ぶ
   for (CheckMoveList::const_iterator p=l.begin(); p!=l.end(); ++p)
   {
@@ -89,9 +95,18 @@ DisproofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
       DisproofTreeTraverser::andNode(p->move, p->record, newKey, newPath);
       analyzerStack.pop_back();
       writer.decDepth();
-      return;		// disproof found
+      disproof_move_found = true;
+    }
+    else 
+    {
+      if (! isFinal(p->record->proofDisProof))
+      {
+	fake += p->record->proofDisProof;
+      }
     }
   }
+  if (disproof_move_found)
+    return;
 
   // 反証に必要な指手を見つけられなかった
   if (isPartialStack && (loopFound || loopToStackFound))
@@ -110,6 +125,7 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
     if (! record->isConfluence)
       writer.writeln("UNRECOGNIZED confluence!");
     ++leaves;
+    ++fake;
     return;
   }
 
@@ -117,6 +133,7 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
   {
     writer.writeln("loop detection");
     ++leaves;
+    ++fake;
     return;
   }
   if (! record->twins.empty())
@@ -126,6 +143,7 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
     {
       writer.writeln("loop detection (drop)");
       ++leaves;
+      ++fake;
       return;
     }
   }
@@ -138,6 +156,7 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
   {
     writer.writeln("finalByDominance");
     ++leaves;
+    ++fake;
     return;
   }
 
@@ -145,6 +164,7 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
   if (l.empty())
   {
     ++leaves;
+    ++fake;
     return;
   }
   
