@@ -25,7 +25,6 @@ typedef osl::NumEffectState test_state_t;
 typedef osl::BoardEffectState test_state_t;
 #endif
 
-
 #include <algorithm>
 #include <iostream>
 #include <fstream>
@@ -36,18 +35,22 @@ class AddEffectTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(AddEffectTest);
   CPPUNIT_TEST(testShort);
-#if 1
+  CPPUNIT_TEST(testNear);
+  CPPUNIT_TEST(testLong);
+  CPPUNIT_TEST(testKing);
   CPPUNIT_TEST(testMove);
   CPPUNIT_TEST(testDrop);
   CPPUNIT_TEST(testOpen);
   CPPUNIT_TEST(testMoveMember);
-#endif
   CPPUNIT_TEST_SUITE_END();
 private:
   osl::SimpleState state;
 public:
   AddEffectTest();
   void testShort();
+  void testNear();
+  void testLong();
+  void testKing();
   void testMove();
   void testDrop();
   void testOpen();
@@ -79,8 +82,45 @@ AddEffectTest::AddEffectTest()
 ).getInitialState();
 }
 
+void AddEffectTest::testNear()
+{
+  const Position from = newPosition(7,4);
+  const Position target = newPosition(6,2);
+  CPPUNIT_ASSERT_EQUAL(static_cast<NearMask>(4),
+		       addEffectTable.getNearMaskWithPromote<BLACK>(PAWN,from,target));
+}
+
 void AddEffectTest::testShort()
 {
+  MoveVector moves;
+  move_action::Store store(moves);
+  PawnMaskState state(this->state);
+  const Position target = newPosition(6,2);
+  NearMask nearMask=getNearMask<SimpleState,BLACK>(state,target);
+  AddEffectShort<BLACK,PAWN>::generate(state, target, store, nearMask);
+  CPPUNIT_ASSERT(moves.size()==1);
+}
+
+void AddEffectTest::testLong()
+{
+  MoveVector moves;
+  move_action::Store store(moves);
+  PawnMaskState state(this->state);
+  const Position target = newPosition(6,2);
+  NearMask nearMask=getNearMask<SimpleState,BLACK>(state,target);
+  AddEffectLong<BLACK,ROOK>::generate(state, target, store, nearMask);
+  CPPUNIT_ASSERT(moves.size() == 11);
+}
+
+void AddEffectTest::testKing()
+{
+  MoveVector moves;
+  move_action::Store store(moves);
+  PawnMaskState state(this->state);
+  const Position target = newPosition(9,7);
+  NearMask nearMask=getNearMask<SimpleState,BLACK>(state,target);
+  AddEffect<BLACK>::generateKing(state, target, store, nearMask);
+  CPPUNIT_ASSERT(moves.size() == 2);
 }
 
 template<typename State>
