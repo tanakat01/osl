@@ -1,26 +1,106 @@
 /* effectUtil.t.cc
  */
 #include "osl/effectUtil.h"
+#include "osl/effectUtil.tcc"
 #include "osl/numEffectState.h"
 #include "osl/csaString.h"
+#include "osl/fixedCapacityVector.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+#include <iostream>
 
 class EffectUtilTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(EffectUtilTest);
+  CPPUNIT_TEST(testForEachEffectOfMove);
   CPPUNIT_TEST(testCheapest);
   CPPUNIT_TEST(testPromotable);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testCheapest();
   void testPromotable();
+  void testForEachEffectOfMove();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(EffectUtilTest);
 
 using namespace osl;
+
+struct PositionVector : public FixedCapacityVector<Position,81>
+{
+  
+};
+
+std::ostream& operator<<(std::ostream& os, const PositionVector& vec)
+{
+  for (size_t i=0; i<vec.size(); ++i)
+  {
+    os << vec[i] << "\n";
+  }
+  return os;
+}
+
+struct StorePosition
+{
+  PositionVector& out;
+  StorePosition(PositionVector& o) : out(o)
+  {
+  }
+  void operator()(Position pos)
+  {
+    out.push_back(pos);
+  }
+};
+
+void EffectUtilTest::testForEachEffectOfMove()
+{
+  const BitSimpleState state(CsaString(
+			       "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+			       "P2 * -HI *  *  *  *  * -KA * \n"
+			       "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+			       "P4 *  *  *  *  *  *  *  *  * \n"
+			       "P5 *  *  *  *  *  *  *  *  * \n"
+			       "P6 *  *  *  *  *  *  *  *  * \n"
+			       "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+			       "P8 * +KA *  *  *  *  * +HI * \n"
+			       "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+			       "+\n").getInitialState());
+  PositionVector result;
+  StorePosition store(result);
+  const Move m2726 = newMove(newPosition(2,7),newPosition(2,6),
+			     PAWN,PTYPE_EMPTY,false,BLACK);
+  EffectUtil::forEachEffectOfMove(state, m2726, store);
+  CPPUNIT_ASSERT_EQUAL(1u, result.size());
+  CPPUNIT_ASSERT_EQUAL(newPosition(2,5), result[0]);
+  
+  // validMove でなくても動くので手抜き
+  const Move m3334 = newMove(newPosition(3,3),newPosition(3,4),
+			     PAWN,PTYPE_EMPTY,false,WHITE);
+  result.clear();
+  EffectUtil::forEachEffectOfMove(state, m3334, store);
+  CPPUNIT_ASSERT_EQUAL(1u, result.size());
+  CPPUNIT_ASSERT_EQUAL(newPosition(3,5), result[0]);
+
+  const Move m55gin = newDrop(newPosition(5,5), SILVER, BLACK);
+  result.clear();
+  EffectUtil::forEachEffectOfMove(state, m55gin, store);
+  CPPUNIT_ASSERT_EQUAL(5u, result.size());
+
+  const Move m15ryu = newMove(newPosition(1,4), newPosition(1,5), 
+			      PROOK, PTYPE_EMPTY, false, WHITE);
+  result.clear();
+  EffectUtil::forEachEffectOfMove(state, m15ryu, store);
+  CPPUNIT_ASSERT_EQUAL(14u, result.size());
+
+  const Move m37ke = newMove(newPosition(2,9), newPosition(3,7), 
+			     KNIGHT, PTYPE_EMPTY, false, BLACK);
+  result.clear();
+  EffectUtil::forEachEffectOfMove(state, m37ke, store);
+  CPPUNIT_ASSERT_EQUAL(2u, result.size());
+  CPPUNIT_ASSERT_EQUAL(newPosition(4,5), result[0]);
+  CPPUNIT_ASSERT_EQUAL(newPosition(2,5), result[1]);
+}
 
 void EffectUtilTest::testCheapest()
 {

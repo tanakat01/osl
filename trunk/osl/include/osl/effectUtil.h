@@ -3,6 +3,7 @@
 
 #include "osl/piece.h"
 #include "osl/position.h"
+#include "osl/move.h"
 
 #include <iosfwd>
 #include <cassert>
@@ -51,6 +52,12 @@ namespace osl
     template <class EffectState>
     static void showEffect(const EffectState& state, Position target,
 			   std::ostream&);
+
+    /**
+     * Move m を指した後の利き(open を除く)を全て列挙し Position を f に渡す
+     */
+    template <class State, class Function>
+    static void forEachEffectOfMove(const State& state, Move m, Function& f);
 
     /**
      * forEachEffect の Player のtemplate 引数を通常の引数にしたバージョン

@@ -231,12 +231,20 @@ namespace osl{
       static const Offset offset=DirectionTraits<Dir>::blackOffset;
       static const Direction directionByBlack=Dir;
     };
+  template<Direction Dir> 
+  const Offset DirectionPlayerTraits<Dir,BLACK>::offset;
+  template<Direction Dir> 
+  const Direction DirectionPlayerTraits<Dir,BLACK>::directionByBlack;
   
   template<Direction Dir>
     struct DirectionPlayerTraits<Dir,WHITE>{
       static const Offset offset= static_cast<Offset>(-static_cast<int>(DirectionTraits<Dir>::blackOffset));
       static const Direction directionByBlack=DirectionTraitsGen<Dir>::altDir;
     };
+  template<Direction Dir> 
+  const Offset DirectionPlayerTraits<Dir,WHITE>::offset;
+  template<Direction Dir> 
+  const Direction DirectionPlayerTraits<Dir,WHITE>::directionByBlack;
   
   
   class DirectionTable

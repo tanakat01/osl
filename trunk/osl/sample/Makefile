@@ -23,12 +23,18 @@ endif
 LDFLAGS +=  -L/opt/intel/compiler70/ia32/lib
 else
 OTHERFLAGS = -pipe -Wall -march=$(CPUTYPE)
+ifdef PROFILE
+PROF = -g -pg
+endif
 ifdef DEBUG
 CXXOPTFLAGS = -O0
 OTHERFLAGS += -g -DDEBUG
 else
 CXXOPTFLAGS = -O2 
-OTHERFLAGS += -frename-registers -funroll-loops -Winline -fomit-frame-pointer -finline-limit=12000
+OTHERFLAGS += -frename-registers -funroll-loops -Winline -finline-limit=12000
+ifndef PROF
+OTHERFLAGS += -fomit-frame-pointer
+endif
 ifdef RELEASE
 OTHERFLAGS += -DNDEBUG
 endif
@@ -36,15 +42,17 @@ endif
 LDFLAGS +=  -L$(CXX_HOME)/lib -Wl,-rpath,$(CXX_HOME)/lib
 endif
 
+LDFLAGS += $(PROF)
+
 CXXFLAGS =  -DJOSEKIFILE=\"`pwd`/joseki.dat\"  \
 	$(PROF) $(OTHERFLAGS) $(CXXOPTFLAGS) $(INCLUDES)
 
 SRCS = sente.cc getRpData.cc getPiecePairData.cc getCheckProblems.cc \
 	caseBasedPlay.cc checkMovePerf.cc checkHashPerf.cc testCategories.cc \
-	kisenCheckMate.cc extractStates.cc
+	kisenCheckMate.cc extractStates.cc generatorPerf.cc
 
 PROGRAMS= sente getRpData getPiecePairData getCheckProblems testCategories \
-	extractStates kisenCheckMate
+	extractStates kisenCheckMate generatorPerf
 $(PROGRAMS): $(OSL_LIB_DIR)/libosl.a 
 CC = $(CXX)
 
