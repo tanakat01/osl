@@ -87,8 +87,8 @@ namespace osl
       QuiescenceFlags flags;
       Move best_move;
       int static_value;
-      /** upper_bound, lower_bound を探索した深さ */
-      char upper_depth, lower_depth;
+      /** upper_bound, lower_bound, static_value を探索した深さ */
+      char upper_depth, lower_depth, static_value_depth;
       char static_value_type;
       bool visited;
     public:
@@ -100,9 +100,11 @@ namespace osl
        * CAVEAT: -1 だと王手延長で depth が-1になった時にはまる
        */
       enum { InitialDepth = -128, };
-      QuiescenceRecord () : best_move(Move::INVALID()), 
-			    upper_depth(InitialDepth), lower_depth(InitialDepth),
-			    static_value_type(UNKOWN), visited(false)
+      QuiescenceRecord () 
+	: best_move(Move::INVALID()), 
+	  upper_depth(InitialDepth), lower_depth(InitialDepth),
+	  static_value_depth(InitialDepth), 
+	  static_value_type(UNKOWN), visited(false)
       {
       }
       void setVisited(bool value=true) { 
@@ -114,13 +116,15 @@ namespace osl
       {
 	move_cache.clear();
 	flags.clear();
-	upper_depth = InitialDepth;
-	lower_depth = InitialDepth;
+	upper_depth = lower_depth = static_value_depth = InitialDepth;
       }
-      void setStaticValue(StaticValueType type, int value)
+      void setStaticValue(StaticValueType type, int value, int depth)
       {
+	assert((depth <= QSearchTraits::MaxDepth)
+	       || (depth == QSearchTraits::CheckmateSpecialDepth));
 	static_value_type = type;
 	static_value = value;
+	static_value_depth = depth;
       }
       void setLowerBound(int depth, int bound, Move best_move)
       {
@@ -168,6 +172,7 @@ namespace osl
       }
       bool hasStaticValue() const { return staticValueType() != UNKOWN; }
       int staticValue() const { assert(hasStaticValue()); return static_value; }
+      int staticValueDepth() const { return static_value_depth; }
       int upperDepth() const { return upper_depth; }
       int lowerDepth() const { return lower_depth; }
       int upperBound() const { return upper_bound; }

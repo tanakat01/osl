@@ -4,20 +4,14 @@
 #define _QUIESCENCESEARCH_TCC
 
 #include "osl/search/quiescenceSearch.h"
+#include "osl/search/quiescenceGenerator.h"
 #include "osl/search/quiescenceLog.h"
 #include "osl/search/searchTable.h"
-#include "osl/search/shouldPromoteCut.h"
 #include "osl/search/simpleHashTable.h"
-#include "osl/move_generator/addEffect.h"
-#include "osl/move_generator/capture.h"
-#include "osl/move_generator/escape.h"
-#include "osl/move_generator/promote.h"
-#include "osl/move_action/store.h"
 #include "osl/hash/hashCollision.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/effect_util/effectUtil.h"
-#include "osl/effect_util/additionalEffect.h"
 #include "osl/move_order/captureSort.h"
 
 #include "osl/state/hashEffectState.h"
@@ -70,38 +64,6 @@ namespace osl
     };
 
     template <class QSearch, Player P>
-    struct QSearchGenerate
-    {
-      const QSearch *searcher;
-      MoveVector& out;
-      QSearchGenerate(const QSearch *s, MoveVector& o)
-	: searcher(s), out(o)
-      {
-      }
-      void operator()(Piece target_piece)
-      {
-	(*searcher).template generateCaptureMoves<P>(target_piece, out);
-      }
-    };
-
-    template <class QSearch, Player P>
-    struct QSearchGenerateWithCheck
-    {
-      const QSearch *searcher;
-      MoveVector& out;
-      Piece dont_capture;
-      QSearchGenerateWithCheck(const QSearch *s, MoveVector& o, Piece e)
-	: searcher(s), out(o), dont_capture(e)
-      {
-      }
-      void operator()(Piece target_piece)
-      {
-	if (target_piece != dont_capture)
-	  (*searcher).template generateCaptureMoves<P>(target_piece, out);
-      }
-    };
-
-    template <class QSearch, Player P>
     struct QSearchGenerateAndTakeBack
     {
       QSearch *searcher;
@@ -121,7 +83,8 @@ namespace osl
 	if (! result)
 	{
 	  assert(moves.empty());
-	  searcher->template generateCaptureMoves<P>(target_piece, moves);
+	  QuiescenceGenerator<P>::capture
+	    (searcher->currentState(), target_piece, moves);
 	  SortCaptureMoves::sortByMovingPiece(moves);
 	  result = searcher->template examineTakeBack2<P,false,true>
 	    (moves, threat2, threat1, beta1, beta2, ev);
@@ -132,87 +95,6 @@ namespace osl
   } // namespace search
 } // namespace osl
 
-template <class EvalT>
-template <osl::Player P, osl::Ptype PTYPE, bool has_dont_capture> 
-inline
-void osl::search::QuiescenceSearch<EvalT>::
-generateCaptureMoves(MoveVector& moves, Piece dont_capture) const
-{
-  if (has_dont_capture && dont_capture.isPiece() && (dont_capture.ptype() == PTYPE))
-  {
-    typedef QSearchGenerateWithCheck<QuiescenceSearch,P> generator_t;
-    generator_t generator(this, moves, dont_capture);
-    state.state().template forEachOnBoard<PlayerTraits<P>::opponent,PTYPE,generator_t>
-      (generator);
-  }
-  else
-  {
-    typedef QSearchGenerate<QuiescenceSearch,P> generator_t;
-    generator_t generator(this, moves);
-    state.state().template forEachOnBoard<PlayerTraits<P>::opponent,PTYPE,generator_t>
-      (generator);
-  }
-}
-
-template <class EvalT>
-template <osl::Player P> 
-inline
-void osl::search::QuiescenceSearch<EvalT>::
-generateCaptureMoves(Piece target, MoveVector& moves) const
-{
-  using namespace move_action;
-  MoveVector all_moves;
-  Store store(all_moves);
-  move_generator::Capture<P>::generate
-    (static_cast<const effect_state_t&>(state.state()), target.position(), store);
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
-  {
-    if (ShouldPromoteCut::canIgnoreMove<P>(*p))
-      continue;
-    moves.push_back(*p);
-  }
-}
-
-template <class EvalT>
-template <osl::Player P> 
-inline
-void osl::search::QuiescenceSearch<EvalT>::
-generatePromotionMoves(MoveVector& moves) const
-{
-  assert(moves.empty());
-  using namespace move_action;
-  MoveVector all_moves;
-  Store store(all_moves);
-  move_generator::Promote<P,effect_state_t,Store>::
-    generateMoves(state.state(), store);
-  
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
-  {
-    const Position to = p->to();
-    const int defense = state.state().countEffect(alt(P),to);
-    const int offense = state.state().countEffect(P,to);
-    if (defense > offense)
-      continue;		// 成りではあまり乱暴な手は指さない
-    if ((defense == offense)
-	&& (unpromote(p->ptype()) != PAWN)
-	&& (! AdditionalEffect::hasEffect(state.state(), to, P)))
-      continue;
-    moves.push_back(*p);
-  }
-}
-
-template <class EvalT>
-template <osl::Player P, osl::Ptype PTYPE> 
-inline
-void osl::search::QuiescenceSearch<EvalT>::
-generatePromotionPtype(MoveVector& moves) const
-{
-  assert(moves.empty());
-  using namespace move_action;
-  Store store(moves);
-  move_generator::Promote<P,effect_state_t,Store>
-    ::template generateMovesPtype<PTYPE>(state.state(), store);
-}
 
 template <class EvalT>
 template <osl::Player P, osl::Ptype PTYPE> 
@@ -228,50 +110,6 @@ generateAndExamineTakeBack2(MoveVector& moves, int& threat2, int& threat1,
   return generator.result;
 }
 
-template <class EvalT>
-template <osl::Player P>
-inline
-void osl::search::QuiescenceSearch<EvalT>::
-generateCheckMoves(MoveVector& moves) const
-{
-  assert(moves.empty());
-  using namespace move_action;
-  MoveVector all_moves;
-  Store store(all_moves);
-  move_generator::GenerateAddEffect<true>::generate<effect_state_t>
-    (P, state.state(), state.state().getKingPosition(alt(P)), store);
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
-       ++p)
-  {
-    // 取る手，成る手は重複
-    if (p->isPromote() || ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
-      continue;
-    const Position to = p->to();
-    const Ptype captured = p->capturePtype();
-    if (depth() >= QSearchTraits::KnightCaptureDepth)
-    {
-      if (captured != PTYPE_EMPTY)
-	continue;
-    }
-    else
-    {
-      if (eval::Ptype_Eval_Table.value(captured)
-	  >= eval::PtypeEvalTraits<KNIGHT>::val)
-	continue;
-    }
-
-    const int defense = state.state().countEffect(alt(P),to);
-    const int offense = state.state().countEffect(P,to) 
-      + (p->isDrop() ? 1 : 0);
-    if (defense > offense)
-      continue;		// 乱暴な王手は指さない
-    if ((defense == offense)
-	&& (unpromote(p->ptype()) != PAWN)
-	&& (! AdditionalEffect::hasEffect(state.state(), to, P)))
-      continue;
-    moves.push_back(*p);
-  }
-}
 
 template <class EvalT>
 template <osl::Player P, osl::Ptype PTYPE, bool has_record> 
@@ -289,9 +127,9 @@ examineCapture(QuiescenceRecord *record,
     moves.clear();
     if (has_record)
       // 合流があるとTakeBackがPATHにより違うため表に保存する手は全部作る
-      generateCaptureMoves<P,PTYPE,false>(moves, last_move_piece);
+      QuiescenceGenerator<P>::template capture<PTYPE,false>(state.state(), moves, last_move_piece);
     else
-      generateCaptureMoves<P,PTYPE,true>(moves, last_move_piece);
+      QuiescenceGenerator<P>::template capture<PTYPE,true>(state.state(), moves, last_move_piece);
 
     SortCaptureMoves::sortByTakeBack(state.state(), moves);
 
@@ -425,19 +263,23 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
     {      
       const int result = ev.value() + base_t::threatmatePenalty(P);
       assert(checkmate_move.isValid());
-      record->setStaticValue(QuiescenceRecord::EXACT, result);
+      record->setStaticValue(QuiescenceRecord::EXACT, result,
+			     QSearchTraits::CheckmateSpecialDepth);
       return result;
     }
   }
 #endif
-
   if (has_record)
   {
-    if (record->staticValueType() == QuiescenceRecord::EXACT)
-      return record->staticValue();
-    if ((record->staticValueType() == QuiescenceRecord::UPPER_BOUND)
-	&& EvalTraits<P>::betterThan(alpha, record->staticValue()))
-      return record->staticValue();
+    if (record->hasStaticValue())
+    {
+      // upper bound は depth に寄らない
+      if (EvalTraits<P>::betterThan(alpha, record->staticValue()))
+	return record->staticValue();
+      if ((record->staticValueType() == QuiescenceRecord::EXACT)
+	  && (record->staticValueDepth() >= depth()))
+	return record->staticValue();
+    }
   }
   const int eval_alpha = alpha;
   const int result = staticValueWithThreat<P>(ev, eval_alpha);
@@ -446,7 +288,7 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
     record->setStaticValue(EvalTraits<P>::betterThan(eval_alpha, result) 
 			   ? QuiescenceRecord::UPPER_BOUND
 			   : QuiescenceRecord::EXACT,
-			   result);
+			   result, depth());
   }
   return result;
 }
@@ -589,9 +431,7 @@ searchMain(QuiescenceRecord *record,
     }
     else
     {
-      move_action::Store store(moves);
-      GenerateEscape<P>::generate(static_cast<const effect_state_t&>(state.state()),
-				  state.state().template getKingPiece<P>(), store);
+      QuiescenceGenerator<P>::escape(state.state(), moves);
       // GenerateEscape は玉で取る手が逃げる手より後回しになることがあるので
       move_order::CaptureSort::sort(moves.begin(), moves.end());
       recordGeneration<has_record,QuiescenceFlags::Flags>
@@ -662,7 +502,7 @@ searchMain(QuiescenceRecord *record,
       && (! last_to.isPieceStand()))
   {
     last_capture_piece = state.state().getPieceOnBoard(last_to);
-    generateCaptureMoves<P>(last_capture_piece, moves);
+    QuiescenceGenerator<P>::capture(state.state(), last_capture_piece, moves);
     if (examineMoves<P,has_record,false,CAPTURE>
 	(record, cur_val, &*moves.begin(), &*moves.end(),alpha, beta, ev))
       return cur_val;
@@ -695,7 +535,7 @@ searchMain(QuiescenceRecord *record,
       (record, QuiescenceFlags::CHECK))
   {
     moves.clear();
-    generateCheckMoves<P>(moves);
+    QuiescenceGenerator<P>::check(state.state(), moves);
     recordGeneration<has_record>(record, QuiescenceFlags::CHECK, moves);
     if (examineMoves<P,has_record,true,CHECK>
 	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
@@ -712,7 +552,7 @@ searchMain(QuiescenceRecord *record,
       (record, QuiescenceFlags::PROMOTE))
   {
     moves.clear();
-    generatePromotionMoves<P>(moves);
+    QuiescenceGenerator<P>::promote(state.state(), moves);
     recordGeneration<has_record>(record, QuiescenceFlags::PROMOTE, moves);
     if (examineMoves<P,has_record,false,PROMOTE>
 	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
@@ -770,10 +610,6 @@ examineTakeBack(const MoveVector& moves,
   assert(EvalTraits<P>::notLessThan(beta, alpha));
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
-    // TODO: 生成段階で充分
-    if (ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
-      continue;
-
 #ifdef QSEARCH_DEBUG
     QuiescenceLog::pushMove(depth(), *p, 0);
 #endif
@@ -815,8 +651,7 @@ examineTakeBack2(const MoveVector& moves,
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
     const Position to = p->to();
-    if (ShouldPromoteCut::canIgnoreMove<P>(*p))
-      continue;
+    assert(! ShouldPromoteCut::canIgnoreMove<P>(*p));
     if (calm_move_only 
 	&& (state.state().countEffect(alt(P),to) > state.state().countEffect(P,to)))
       continue;
@@ -889,9 +724,7 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
   {
     MoveVector escapes;		// 王手回避
     cur_val = base_t::winByCheckmate(alt(P));
-    move_action::Store store(escapes);
-    move_generator::Escape<P,effect_state_t,move_action::Store>::
-      generateKingEscape(state.state(), last_move, store);
+    QuiescenceGenerator<P>::escape(state.state(), escapes);
     Position last_drop_to = Position::STAND();
     for (MoveVector::const_iterator p=escapes.begin(); p!=escapes.end(); ++p)
     {
@@ -941,7 +774,7 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
     cur_val = ev.value();
     if (EvalTraits<P>::betterThan(cur_val, beta)) // generate の省略
       return cur_val;
-    generateCaptureMoves<P>(last_move_piece, moves);
+    QuiescenceGenerator<P>::capture(state.state(), last_move_piece, moves);
   }
   if (EvalTraits<P>::betterThan(cur_val, alpha))
   {
@@ -968,6 +801,7 @@ template <osl::Player P>
 int osl::search::QuiescenceSearch<EvalT>::
 staticValueWithThreat(eval_t ev, int alpha)
 {
+  // TODO: threat1 と threat2 の保存
   assert(alpha % 2);
   assert(! EffectUtil::isKingInCheck(P, state.state()));
   const int static_value = ev.value();
@@ -1004,27 +838,31 @@ staticValueWithThreat(eval_t ev, int alpha)
     goto finish;
   if (generateAndExamineTakeBack2<O,SILVER>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
-  if (generateAndExamineTakeBack2<O,KNIGHT>(moves, threat2, threat1, o_beta1, o_beta2, ev))
-    goto finish;
-  if (generateAndExamineTakeBack2<O,LANCE>(moves, threat2, threat1, o_beta1, o_beta2, ev))
-    goto finish;
-
+  if (depth() >= QSearchTraits::KnightCaptureDepth)
+  {
+    if (generateAndExamineTakeBack2<O,KNIGHT>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+      goto finish;
+    if (generateAndExamineTakeBack2<O,LANCE>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+      goto finish;
+  }
   // 成る手は飛車と角と歩だけ
-  generatePromotionPtype<O,ROOK>(moves);
+  QuiescenceGenerator<O>::template promote<ROOK>(state.state(), moves);
   if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
   moves.clear();
-  generatePromotionPtype<O,BISHOP>(moves);
+  QuiescenceGenerator<O>::template promote<BISHOP>(state.state(), moves);
   if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
   moves.clear();
-  generatePromotionPtype<O,PAWN>(moves);
+  QuiescenceGenerator<O>::template promote<PAWN>(state.state(), moves);
   if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
   moves.clear();
-
-  if (generateAndExamineTakeBack2<O,PAWN>(moves, threat2, threat1, o_beta1, o_beta2, ev))
-    goto finish;
+  if (depth() >= QSearchTraits::KnightCaptureDepth)
+  {
+    if (generateAndExamineTakeBack2<O,PAWN>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+      goto finish;
+  }
 finish:
   state.popPass();
 

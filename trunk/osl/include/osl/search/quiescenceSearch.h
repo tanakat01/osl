@@ -169,23 +169,6 @@ namespace osl
 			int& alpha, int beta, eval_t ev,
 			Position dont_capture=Position::STAND());
       /**
-       * P が敵の PTYPE を取る手を生成する．
-       * @param dont_capture これを取る手は除く
-       */
-      template <Player P, Ptype PTYPE, bool has_dont_capture>
-      void generateCaptureMoves(MoveVector& moves, Piece dont_capture) const;
-      /**
-       * P が敵の target を取る手を生成する．
-       */
-      template <Player P>
-      void generateCaptureMoves(Piece target, MoveVector& moves) const;
-      template <Player P>
-      void generatePromotionMoves(MoveVector& moves) const;
-      template <Player P, Ptype PTYPE>
-      void generatePromotionPtype(MoveVector& moves) const;
-      template <Player P>
-      void generateCheckMoves(MoveVector& moves) const;
-      /**
        * 単純な取り返しの探索.
        * PieceEval::computeDiffAfterMoveForRP と異なり，盤面を動かす．
        * 王手を正確に判定し，利きも伸びる
@@ -231,6 +214,7 @@ namespace osl
 	  return staticValueWithThreat<WHITE>(ev);
       }
       int nodeCount() const { return node_count; }
+      const NumEffectState& currentState() const { return state.state(); }
     };
 
     /**
