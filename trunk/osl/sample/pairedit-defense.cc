@@ -19,7 +19,7 @@ void usage(const char *prog)
   exit(1);
 }
 
-void adjust(PiecePairEvalTable& table, 
+void adjust(PiecePairRawTable& table, 
 	    Position pos1, PtypeO ptypeo1, // king
 	    Position pos2, PtypeO ptypeo2, // defender
 	    int bonus)
@@ -44,7 +44,7 @@ void adjust(PiecePairEvalTable& table,
   table.valueOf(index2, index1) = val;
 }
 
-void adjustDual(PiecePairEvalTable& table, 
+void adjustDual(PiecePairRawTable& table, 
 		Position king, Position defender, Ptype defenderType,
 		int blackBonus, int whiteBonus)
 {
@@ -84,7 +84,7 @@ int main(int argc, char **argv)
   if (error_flag || (! readPairFileName) || (! writePairFileName))
     usage(program_name);
 
-  PiecePairEvalTable table;
+  PiecePairRawTable table;
   table.loadFromBinaryFile(readPairFileName);
 
   // ÄÌ¾ï¤Î5x5¤ÎÈÏ°Ï

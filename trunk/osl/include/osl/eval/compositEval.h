@@ -13,7 +13,7 @@ namespace osl
   class CompositEval
   {
     PieceEval pieceEv;
-    PiecePairEval pairEv;
+    PiecePairRawEval pairEv;
     progress::PtypeProgress progress;
   public:
     template<class State>
@@ -50,7 +50,7 @@ namespace osl
     {
       assert(progress::PtypeProgress::getProgress(state) == getProgress());
       return composeValue(PieceEval::diffWithMove(state, move),
-			  PiecePairEval::diffWithMove(state, move),
+			  PiecePairRawEval::diffWithMove(state, move),
 			  getProgress());
     }
     template<class State> 
@@ -81,7 +81,7 @@ namespace osl
     static int minusInfty()
     {
       return composeValue(PieceEval::minusInfty<P>(),
-			  PiecePairEval::minusInfty<P>(),
+			  PiecePairRawEval::minusInfty<P>(),
 			  progressMax);
     }
 

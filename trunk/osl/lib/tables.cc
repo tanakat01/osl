@@ -100,7 +100,7 @@ namespace osl
 
   const effect::MoveSignatureTable effect::Move_Signature_Table;
   const PathEncodingTable Path_Encoding_Table;
-  const eval::PiecePairEvalTable eval::Piece_Pair_Eval_Table;
+  const eval::PiecePairRawTable eval::PiecePairRawTable::Table;
   const progress::PtypeProgressTable progress::Ptype_Progress_Table;
 
   const Centering3x3::Table Centering3x3::table;
