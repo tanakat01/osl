@@ -79,7 +79,9 @@ static void testFileConsistent(std::string const& fileName){
   for(unsigned int i=0;i<moves.size();i++){
     Move move=moves[i];
     eState.doMove(move);
-    CPPUNIT_ASSERT( eState.isConsistent() );
+    CPPUNIT_ASSERT( eState.isConsistent(true) ||
+		    (std::cout << eState << move << std::endl,0)
+		    );
   }
   for(int i=(int)(moves.size()-1);i>=0;i--){
     Move move=moves[i];

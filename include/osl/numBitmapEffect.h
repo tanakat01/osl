@@ -324,6 +324,8 @@ namespace osl {
       setBoard(to,newPiece);
       setBoard(from,PIECE_EMPTY);
       setPieceOf(num,newPiece);
+      if(promoteMask!=0 && num < PtypeTraits<PAWN>::indexLimit)
+	clearPawn(getTurn(),from);
     }
     
     void undoSimpleMove(Position from, Position to, int promoteMask){
@@ -344,6 +346,9 @@ namespace osl {
       setBoard(from,oldPiece);
       setBoard(to,PIECE_EMPTY);
       setPieceOf(num,oldPiece);
+      if(promoteMask!=0 && num<PtypeTraits<PAWN>::indexLimit){
+	setPawn(getTurn(),from);
+      }
     }
     
     void doPutMove(Position to,Ptype ptype){
@@ -412,6 +417,8 @@ namespace osl {
       effects.xorBlockAt(*this,from,ptypeO);
       effects.xorEffect(capturePtypeO,to,num1);
       effects.xorEffect(newPtypeO,to,num0);
+      if(promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit)
+	clearPawn(getTurn(),from);
     }
     void undoCaptureMove(Position from, Position to, Ptype capturePtype,int promoteMask){
       if(capturePtype==PAWN)
@@ -447,6 +454,8 @@ namespace osl {
       effects.xorBlockAt(*this,to,ptypeO);
       effects.xorBlockAt(*this,to,capturePtypeO);
       effects.xorEffect(oldPtypeO,from,num0);
+      if(promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit)
+	setPawn(getTurn(),from);
     }
     void doMove(Move move){ doMoveFun(*this,move);  }
     void undoMove(Move move){ undoMoveFun(*this,move);  }

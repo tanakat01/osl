@@ -142,13 +142,16 @@ void effectTest::testMove(){
 #endif
 }
 
+#if 0
 static int dummy(const BitSimpleState& state){
   // only for break point
   RotEager<BitSimpleState> r(state);
   std::cout << r << std::endl;
   return 0;
 }
+#endif
 
+#if 0
 static void testFile(const std::string& fileName){
   //  std::cout << "testFile(" << fileName << ")" << std::endl;
   std::ifstream ifs(fileName.c_str());
@@ -246,6 +249,7 @@ static void testFile(const std::string& fileName){
 #endif
   }
 }
+#endif
 
 void effectTest::testCsaFiles(){
 #if 0
@@ -354,6 +358,7 @@ static void timeMovesEffect(char *msg, State& state,const std::vector<osl::Move>
 }
 
 
+#if 0
 static void testFileSpeed(const std::string& fileName){
   std::cout << "testSpeed(" << fileName << ")" << std::endl;
   std::ifstream ifs(fileName.c_str());
@@ -425,7 +430,7 @@ static void testFileSpeed(const std::string& fileName){
   //  timeMovesEffect<RotEffectState1>("RotEffectState1(effect)",rState1,moves);
 
 }
-
+#endif
   class MyAction{
     std::vector<Piece> pieces;
   public:
