@@ -154,9 +154,10 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
   check_assert(oracle.isValid());
   check_assert(state->getTurn() == P);
   check_assert(record);
+  check_assert(! isFinal(record->proofDisProof));
+  check_assert(! record->isLoopDetection(path));
   check_assert(! record->isVisited);
   record->isVisited = true;
-  check_assert(! isFinal(record->proofDisProof));
 #ifdef CHECKMATE_DEBUG
   const Position targetKingPosition
     =(*state).template getKingPosition<PlayerTraits<P>::opponent>();
@@ -237,9 +238,10 @@ defense(CheckHashRecord *record, ProofOracleDefense<P> oracle)
 #endif
   check_assert(oracle.isValid());
   check_assert(record);
+  check_assert(! record->isLoopDetection(path));
+  check_assert(! isFinal(record->proofDisProof));
   check_assert(! record->isVisited);
   record->isVisited = true;
-  check_assert(! isFinal(record->proofDisProof));
 
   const Position attackKingPosition=(*state).template getKingPosition<P>();
   const Position defenseKingPosition=(*state).template getKingPosition<PlayerTraits<P>::opponent>();
@@ -275,10 +277,10 @@ examine_moves:
 	= state->getHash().newHashWithMove(p->move);
       CheckTableUtil::allocateRecord(p->record, table, newKey, record);
     }
-    if (p->record->isVisited)
+    if (p->record->isVisited || p->isLoopDetection(path))
     {
       record->bestMove = &*p;
-      record->proofDisProof = LoopDetection;
+      record->setLoopDetection(path, *p);
       return;
     }
     const ProofDisProof& pdp = p->record->proofDisProof;

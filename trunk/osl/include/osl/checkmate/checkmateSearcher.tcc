@@ -20,7 +20,7 @@
 
 
 /** 証明のシミュレーションを有効に */
-// #define PROOF_SIMULATION
+#define PROOF_SIMULATION
 /** 反証のシミュレーションを有効に */
 // #define DISPROOF_SIMULATION
 
@@ -173,11 +173,14 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 #ifndef NDEBUG
   CheckMateRecorder::Tracer tracer("attack ", record, proofLimit, disProofLimit);
 #endif
+  nodeCount++;
+
   check_assert(proofLimit < PROOF_LIMIT);
   check_assert(disProofLimit < DISPROOF_LIMIT);
-
-  nodeCount++;
   check_assert(record && parent && record->parent);
+  check_assert(! record->isVisited);
+  check_assert(! record->isLoopDetection(path));
+
   record->confirmParent(parent, true);
   if (record->needMoveGeneration()) // 初めて訪れる局面
   {
@@ -232,11 +235,11 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 
   check_assert(! record->needMoveGeneration());
   check_assert(! record->isVisited);
-  check_assert(! record->isLoopDetection(path));
   record->isVisited = true;
   record->proofDisProof = makeProofDisProof(proofLimit, disProofLimit);
   for (;;)
   {
+    check_assert(! record->isLoopDetection(path));
     unsigned int childBestProofNumber, childSecondBestProofNumber;
     unsigned int currentDisProofNumber, childBestDisProofNumber;
     CheckMove *bestMove;
@@ -302,9 +305,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
       return;
     }
 
-#ifndef NDEBUG
     const ProofDisProof& pdp = bestMove->record->proofDisProof;
-#endif
     check_assert(! isFinal(pdp));
     check_assert(record->useMaxInsteadOfSum
 		 || (bestMove->record->distance > record->distance));
@@ -329,10 +330,9 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     check_assert(bestMove->record->isConfluence
 		 || (bestMove->record->parent == record));
 
-    if (getProof(bestMove->record->proofDisProof) == 0)
+    if (getProof(pdp) == 0)
     {
-      if (! isPawnDropFoul(bestMove->record->proofDisProof, 
-			   bestMove->move))
+      if (! isPawnDropFoul(pdp, bestMove->move))
       {
 	(*record).template propagateCheckMate<P>(CheckMate); // CheckMate instead of NoEscape
 	CheckMateRecorder::setLeaveReason("checkmate found after move");
@@ -342,9 +342,10 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
       record->addToSolvedInAttack(*bestMove, PawnCheckMate);
       // record->filter.addTarget(MoveFlags::NoPromote);
     }
-    else if (getDisProof(bestMove->record->proofDisProof) == 0) // 不詰
+    else if (getDisProof(pdp) == 0) // 不詰
     {
-      record->addToSolvedInAttack(*bestMove, bestMove->record->proofDisProof);
+      check_assert(pdp != LoopDetection);
+      record->addToSolvedInAttack(*bestMove, pdp);
       continue;
     }
   }
@@ -405,13 +406,14 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 #ifndef NDEBUG
   CheckMateRecorder::Tracer tracer("defense", record, proofLimit, disProofLimit);
 #endif
+  nodeCount++;
+
   check_assert(proofLimit < PROOF_LIMIT);
   check_assert(disProofLimit < DISPROOF_LIMIT);
-
-  nodeCount++;
   check_assert(record && parent && record->parent);
-  check_assert(! record->isVisited);
   check_assert(! record->isLoopDetection(path));
+  check_assert(! record->isVisited);
+
   record->confirmParent(parent, false);
   if (record->needMoveGeneration())
   {
@@ -442,6 +444,8 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 #endif      
     if (isFinal(record->proofDisProof))
       return;
+    if (record->isLoopDetection(path))
+      return;
     record->proofSimulation = 0;
   }
 #endif
@@ -463,6 +467,8 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 #endif      
     if (isFinal(record->proofDisProof))
       return;
+    if (record->isLoopDetection(path))
+      return;
     record->disproofSimulation = 0;
   }
 #endif
@@ -472,6 +478,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
   record->proofDisProof = makeProofDisProof(proofLimit, disProofLimit);
   for (;;)
   {
+    check_assert(! record->isLoopDetection(path));
     unsigned int childBestDisProofNumber, childSecondBestDisProofNumber;
     unsigned int currentProofNumber, childBestProofNumber;
     ProofDisProof bestResultInSolved;

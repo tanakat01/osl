@@ -26,6 +26,7 @@ osl::checkmate::CheckHashRecord::
 {
   if (finalByDominance)
     assert(finalByDominance->finalByDominance == 0);
+  assert(proofDisProof != LoopDetection);
 }
 
 unsigned int osl::checkmate::CheckHashRecord::
@@ -139,6 +140,7 @@ selectBestAttackMoveMain(const PathEncoding& path,
       }
       else if (childDisProof == 0)
       {
+	check_assert(childProofDisProof != LoopDetection);
 	addToSolvedInAttack(*p, childProofDisProof);
 	continue;
       }

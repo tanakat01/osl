@@ -127,14 +127,13 @@ void testWinOrLose(const char *curFilename,
   // limit = searcher.limitToCheckCount(limit); // quick hack ノード数に変換
   std::cerr << "limit " << limit << "\n";
   HashEffectState state((NumEffectState(sstate)));
-
+  const PathEncoding path(state.getTurn());
   if ((! forceAttack) 
       && state.hasEffectBy(alt(P),state.template getKingPosition<P>()))
   {
     // 相手から王手がかかっている
     clock_start();
-    const bool lose = searcher.
-      template isLosingState<P>(limit, state);
+    const bool lose = searcher.template isLosingState<P>(limit, state, path);
     totalCycles += clock_stop();
     std::cerr << " done\n";
     if (verbose)
@@ -150,10 +149,10 @@ void testWinOrLose(const char *curFilename,
       {
 	++numCheckMate;
 	std::cerr << "lose\n";
-	std::cerr << "proof tree " << analyzer.proofTreeSize(record,false)
+	std::cerr << "proof tree " << analyzer.proofTreeSize(record,path,false)
 		  << "\n";
 	if (showProofTree)
-	  analyzer.showProofTree(record,false,std::cerr);
+	  analyzer.showProofTree(record,path,false,std::cerr);
 	return;
       }
       else
@@ -166,10 +165,10 @@ void testWinOrLose(const char *curFilename,
 	  ++numEscape;
 	  std::cerr << "escape\n";
 	  assert(isCheckmateFail(record->proofDisProof));
-	  std::cerr << "disproof tree " << analyzer.proofTreeSize(record,true)
+	  std::cerr << "disproof tree " << analyzer.proofTreeSize(record,path,true)
 		    << "\n";
 	  if (showProofTree)
-	    analyzer.showProofTree(record,true,std::cerr);
+	    analyzer.showProofTree(record,path,true,std::cerr);
 	  return;
 	}
 	else
@@ -186,7 +185,7 @@ void testWinOrLose(const char *curFilename,
     Move checkMateMove;
     clock_start();
     const bool win = searcher.
-      template isWinningState<P>(limit, state, checkMateMove);
+      template isWinningState<P>(limit, state, path, checkMateMove);
     totalCycles += clock_stop();
     std::cerr << " done\n";
     if (verbose)
@@ -206,10 +205,10 @@ void testWinOrLose(const char *curFilename,
       {
 	++numCheckMate;
 	std::cerr << "win by " << checkMateMove << "\n";
-	std::cerr << "proof tree " << analyzer.proofTreeSize(record,true)
+	std::cerr << "proof tree " << analyzer.proofTreeSize(record,path,true)
 		  << "\n";
 	if (showProofTree)
-	  analyzer.showProofTree(record,true,std::cerr);
+	  analyzer.showProofTree(record,path,true,std::cerr);
 	return;
       }
       else
@@ -220,10 +219,10 @@ void testWinOrLose(const char *curFilename,
 	  ++numEscape;
 	  std::cerr << "no checkmate\n";
 	  assert(isCheckmateFail(record->proofDisProof));
-	  std::cerr << "disproof tree " << analyzer.proofTreeSize(record,false)
+	  std::cerr << "disproof tree " << analyzer.proofTreeSize(record,path,false)
 		    << "\n";
 	  if (showProofTree)
-	    analyzer.showProofTree(record,false,std::cerr);
+	    analyzer.showProofTree(record,path,false,std::cerr);
 	  return;
 	}
 	else

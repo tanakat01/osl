@@ -211,6 +211,7 @@ namespace osl
 	check_assert(std::find(moves.begin(), moves.end(), move) != moves.end());
 	check_assert(isFinal(pdp));
 	check_assert(isFinal(move.record->proofDisProof));
+	check_assert(pdp != LoopDetection);
 	if (isAttack)
 	  updateBestResultInSolvedAttack(pdp);
 	else
@@ -220,12 +221,12 @@ namespace osl
       void addToSolvedInAttack(CheckMove& move, const ProofDisProof& pdp)
       {
 	check_assert(getDisProof(pdp) == 0);
+	check_assert(pdp != LoopDetection);
 	addToSolved(move, pdp, true);
       }
       void addToSolvedInDefense(CheckMove& move, const ProofDisProof& pdp)
       {
 	check_assert(getProof(pdp) == 0);
-	check_assert(pdp != LoopDetection);
 	addToSolved(move, pdp, false);
       }
       void setLoopDetection(const PathEncoding& path, const CheckMove& move)

@@ -5,6 +5,7 @@
 
 #include "osl/checkmate/proofDisProof.h"
 #include "osl/checkmate/checkMove.h"
+#include "osl/checkmate/checkAssert.h"
 #include "osl/pathEncoding.h"
 #include <ext/slist>
 
@@ -47,7 +48,7 @@ namespace osl
       /** @param move 受方の場合のloopに導く手 */
       void addLoopDetection(const PathEncoding& path, const CheckMove& move)
       {
-	assert(find(path) == end());
+	check_assert(find(path) == end());
 	push_front(TwinEntry(path, move));
       }
     };
