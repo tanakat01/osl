@@ -1,6 +1,7 @@
 #ifndef _MTDF_TCC
 #define _MTDF_TCC
 #include "osl/search/alphaBeta.tcc"
+#include "osl/search/shouldPromoteCut.h"
 #include "osl/category/categoryListUtil.h"
 
 /* ------------------------------------------------------------------------- */
@@ -201,7 +202,9 @@ examineMoves(const char *categoryName,
       assert(! higherMoves.empty());
       return;
     }
-
+    if (ShouldPromoteCut::canIgnore(p->getMove()))
+      continue;
+    
     int val;
     if (testMove<P>(*p, val, currentVal, limit))
     {
@@ -268,7 +271,8 @@ retryByLowerF(int limit, MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter<P>& highe
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
 osl::Move osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
-selectBestMoveByHigherF(int limit, MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter<P>& higherMoves)
+selectBestMoveByHigherF(int limit, MtdfMoveSorter<P>& lowerMoves, 
+			MtdfMoveSorter<P>& higherMoves)
 {
   recorder.recordTopLevelHighFail(higherMoves.begin()->second, lastF);
   // lowerMoves から可能性のある手を拾う
@@ -290,7 +294,7 @@ selectBestMoveByHigherF(int limit, MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter
     
   while (higherMoves.size() > 1)
   {
-    higherMoves.dump();		// TODO: nextHigherMoves を作って swap する形式にしないと出力がうるさい
+    higherMoves.dump(5);
     typename MtdfMoveSorter<P>::iterator p = higherMoves.begin();
     const int bestValue = p->first;
     if (isWinValue(P, bestValue))
@@ -298,31 +302,22 @@ selectBestMoveByHigherF(int limit, MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter
       // 十分高ければもうどの手でも良い(現在は詰みを見つけたとき)
       break;
     }
-    ++p;			// now p points to the second best move
-    while (p != higherMoves.end())
+
+    MtdfMoveSorter<P> nextJobs;
+    nextJobs.insert(*p);
+    while (++p != higherMoves.end())
     {
       lastF = bestValue + delta(P);
 
       MoveLogProb moveToTry = p->second; // copy
-      // 効果はあるが遅いので3つ以内とか制限?
-      // moveToTry.setLogProbAtMost(Probabilities::tableMove);
-      ++p;
+      if (higherMoves.size() <= 3)
+	moveToTry.setLogProbAtMost(Probabilities::tableMove);
 
       int val,maxVal=lastF-delta(P);
       if (testMove<P>(moveToTry, val, maxVal, limit))
-      {
-	// トップ交替
-	higherMoves.erase(++higherMoves.begin(), p); 
-	// 先頭は残し，先頭からpの手前(==たった今読んだ手を含む)までを削除
-	higherMoves.insert(higherMoves.begin(), std::make_pair(val, moveToTry));
-	goto next_loop;
-      }
-
+	nextJobs.insert(std::make_pair(val, moveToTry)); // トップ交替
     }
-    // 先頭の次から最後まで見た場合
-    break;	
-  next_loop:
-    ;
+    higherMoves.swap(nextJobs);
   }
   higherMoves.dump(1);
   const MoveLogProb& bestMove = higherMoves.begin()->second;

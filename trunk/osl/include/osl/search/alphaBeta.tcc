@@ -1,6 +1,7 @@
 #include "osl/search/searchTable.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/quiescenceSearch.h"
+#include "osl/search/shouldPromoteCut.h"
 #include "osl/moveStack.h"
 #include "osl/moveLogProbSet.h"
 #include "osl/moveLogProbVector.h"
@@ -111,6 +112,7 @@ examineMoves(const char *categoryName, const MoveLogProbVector& moves,
 	     const Policy& policy,
 	     MoveLogProb& bestMove, int& maxVal, MoveLogProbSet& triedMoves)
 {
+  assert(P == state.getTurn());
   recorder.newCategory(categoryName, curLimit);
   for(MoveLogProbVector::const_iterator p=moves.begin(); p!=moves.end(); p++)
   {
@@ -125,6 +127,8 @@ examineMoves(const char *categoryName, const MoveLogProbVector& moves,
       if (! triedMoves.assignIfBetter(*p, 0))
 	continue;
     }
+    if (ShouldPromoteCut::canIgnore(p->getMove()))
+      continue;
       
     if (policy.searchWithMove(*p, maxVal, bestMove))
       return false;
@@ -139,9 +143,12 @@ bool osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
 examineMoves(const char *categoryName, const MoveLogProbVector& moves, 
 	     const Policy& policy, MoveLogProb& bestMove, int& maxVal)
 {
+  assert(P == state.getTurn());
   recorder.newCategory(categoryName, curLimit);
   for(MoveLogProbVector::const_iterator p=moves.begin(); p!=moves.end(); p++)
   {
+    if (ShouldPromoteCut::canIgnore(p->getMove()))
+      continue;
     if (policy.searchWithMove(*p, maxVal, bestMove))
       return false;
   }

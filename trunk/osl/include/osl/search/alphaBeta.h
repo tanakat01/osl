@@ -221,6 +221,7 @@ namespace osl
        * @param helper 各指手毎に実行するコード
        *   null window search の場合は nullWindowSearch が呼ばれる
        * @param isKingEscape 王手を避ける手
+       * @param P turn
        * @return 次のカテゴリを試す必要があるか
        */
       template<Player P, class Helper, bool isKingEscape>

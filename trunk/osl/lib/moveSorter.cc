@@ -21,6 +21,8 @@ namespace osl
   template<Player P>
   void MtdfMoveSorter<P>::insert(const std::pair<int,MoveLogProb>& data)
   {
+    assert(data.second.getLogProb() < 2000);
+    assert(isValid(data.second.getMove()));
     base_t::insert(data);
   }
 
@@ -45,15 +47,25 @@ namespace osl
   template<Player P>
   void MtdfMoveSorter<P>::dump(size_t showElements) const
   {
-    if (showElements == 0)
+    if ((showElements == 0)
+	|| (showElements > size()))
       showElements = size();
+    
     size_t i=0;
     for (typename base_t::const_iterator p=begin(); i<showElements; ++p, ++i)
     {
-      std::cerr << i << "\t" << p->first << "\t" << p->second << "\n";
+      assert(p != end());
+      std::cerr << i << "\t" << p->first << "\t";
+      csaShow(std::cerr, p->second.getMove());
+      std::cerr << " " << p->second.getLogProb() << "\n";
     }
   }
-  
+
+  template<Player P>
+  void MtdfMoveSorter<P>::swap(MtdfMoveSorter& o)
+  {
+    base_t::swap(o);
+  }
 } // namespace osl
 
 
