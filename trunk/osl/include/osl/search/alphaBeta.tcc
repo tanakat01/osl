@@ -610,7 +610,7 @@ namespace osl
 	AlphaBeta *searcher;
 	mutable AlphaBetaWindow abWindow;	
 	AlphaBetaSearchPolicy(AlphaBeta *s, AlphaBetaWindow w) 
-	  : searcher(s), abWindow(w.flipPlayer()) 
+	  : searcher(s), abWindow(w) 
 	{
 	}
 	/** @return cut できるか */
@@ -661,6 +661,8 @@ template <osl::Player P>
 int osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
 alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 {
+  assert(window.alpha() % 2 == 0);
+  assert(window.beta() % 2 == 0);
   rootDepth = history.size()-1;
  	// nullWindowSearch と詰将棋の深さを揃えるための細工
   rootLimit = limit;
@@ -723,9 +725,10 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
   }
 #endif
 
-  MoveLogProb moved(MOVE_INVALID, 0);		// dummy
-  const Player Opponent = PlayerTraits<P>::opponent;
-  return alphaBetaSearchAfterMove<Opponent>(moved, window.flipPlayer(), bestMove);
+  typedef alpha_beta::AlphaBetaSearchPolicy<AlphaBeta,P>
+    ab_policy_t;
+  ab_policy_t abPolicy(this, window);
+  return searchAllMoves<P,ab_policy_t>(abPolicy, bestMove);
 }
 
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
@@ -736,6 +739,7 @@ alphaBetaSearch(const MoveLogProb& move,
 {
   // 引数のbaseVal は，low fail の場合でもそれらしい最善手を求めるために必要
   assert(w.alpha() % 2 == 0);
+  assert(w.beta() % 2 == 0);
   assert(P == getPlayer(move.getMove()));
   assert(P == state.getTurn());
   // std::cerr << P << " " << w.beta() << " " << w.alpha() << "\n";
@@ -766,6 +770,8 @@ int osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
 alphaBetaSearchAfterMove(const MoveLogProb& moved, AlphaBetaWindow w,
 			 MoveLogProb& bestMove)
 {
+  assert(w.alpha() % 2 == 0);
+  assert(w.beta() % 2 == 0);
   assert(alt(P) == state.getTurn());
   assert((! moved.validMove()) || (P == getPlayer(moved.getMove())));
   assert(betterThan(P, w.beta(), w.alpha()));
@@ -798,7 +804,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, AlphaBetaWindow w,
   curLimit -= Probabilities::reSearch;
   assert(0 <= curLimit);
 
-  ab_policy_t abPolicy(this, w);
+  ab_policy_t abPolicy(this, w.flipPlayer());
   val = searchAllMoves<Turn,ab_policy_t>(abPolicy, bestMove);
 
   curLimit += Probabilities::reSearch;

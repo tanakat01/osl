@@ -179,7 +179,7 @@ namespace osl
       {
 	MoveLogProb storeMove = bestMove;
 	storeMove.setLogProbAtLeast(Probabilities::tableMove);
-	if (! betterThan(P, val, w.alpha()))
+	if (betterThan(P, w.alpha(), val))
 	{
 	  recorder.tableStoreUpperBound(P, bestMove, val, w.alpha(), limit);
 	  record->setUpperBound(P, limit, storeMove, val);

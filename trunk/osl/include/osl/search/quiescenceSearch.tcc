@@ -166,6 +166,9 @@ template <osl::Player P>
 int osl::search::QuiescenceSearch<State,EvalT>::
 search(int alpha, int beta, int depth, eval_t ev, Position lastTo)
 {
+  assert((alpha % 2) ==0);
+  assert((beta % 2) == 0);
+  
   if (EffectUtil::isKingInCheck(alt(P), state))
     return winValue(P);
 
