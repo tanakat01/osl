@@ -123,6 +123,8 @@ namespace osl{
     static const char *name(){ return "PPAWN";}
     static const char *csaName(){ return "TO";}
     static const int moveMask=PtypeTraits<GOLD>::moveMask;
+    static const Ptype basicType=PAWN;
+    static const int indexMin=PtypeTraits<basicType>::indexMin;
   };
   
   template <>
@@ -144,6 +146,8 @@ namespace osl{
     static const char *name(){ return "PLANCE";}
     static const char *csaName(){ return "NY";}
     static const int moveMask=PtypeTraits<GOLD>::moveMask;
+    static const Ptype basicType=LANCE;
+    static const int indexMin=PtypeTraits<basicType>::indexMin;
   };
   
   template <>
@@ -165,6 +169,8 @@ namespace osl{
     static const char *name(){ return "PKNIGHT";}
     static const char *csaName(){ return "NK";}
     static const int moveMask=PtypeTraits<GOLD>::moveMask;
+    static const Ptype basicType=KNIGHT;
+    static const int indexMin=PtypeTraits<basicType>::indexMin;
   };
   
   template <>
@@ -189,6 +195,8 @@ namespace osl{
     static const char *name(){ return "PSILVER";}
     static const char *csaName(){ return "NG";}
     static const int moveMask=PtypeTraits<GOLD>::moveMask;
+    static const Ptype basicType=SILVER;
+    static const int indexMin=PtypeTraits<basicType>::indexMin;
   };
   
   template <>
@@ -216,6 +224,8 @@ namespace osl{
     |DirectionTraits<LONG_DL>::mask|DirectionTraits<LONG_DR>::mask
     |DirectionTraits<U>::mask|DirectionTraits<L>::mask
     |DirectionTraits<R>::mask|DirectionTraits<D>::mask;
+    static const Ptype basicType=BISHOP;
+    static const int indexMin=PtypeTraits<basicType>::indexMin;
   };
   
   template <>
@@ -243,6 +253,8 @@ namespace osl{
     |DirectionTraits<LONG_R>::mask|DirectionTraits<LONG_D>::mask
     |DirectionTraits<UL>::mask|DirectionTraits<UR>::mask
     |DirectionTraits<DL>::mask|DirectionTraits<DR>::mask;
+    static const Ptype basicType=RUKE;
+    static const int indexMin=PtypeTraits<basicType>::indexMin;
   };
   
   
@@ -270,6 +282,26 @@ namespace osl{
      DirectionTraits<DirectionTraits<D>::longDir>::mask)!=0;
   };
   
+#if 0
+  template<Ptype T,bool IsBasic>
+  struct BasicPtypeSub{};
+
+  template<Ptype T>
+  struct BasicPtypeSub<T,true>{ 
+    static const Ptype type=T;
+  };
+
+  template<Ptype T>
+  struct BasicPtypeSub<T,false>{ 
+    static const Ptype type=PtypeTraits<T>::basicPtype;
+  };
+  template<Ptype T>
+  struct BasicPtype{
+    static const Ptype type=BasicPtypeSub<T,PtypeTraits<T>::isBasic>::type;
+  };
+
+#endif
+
   template<Ptype T,bool IsBasic>
   struct PtypeFunsSub;
   
@@ -287,6 +319,7 @@ namespace osl{
   
   template<Ptype T>
   struct PtypeFuns{
+    static const unsigned int indexNum=(PtypeTraits<T>::indexMin >> 5);
     static const unsigned int indexMask=PtypeFunsSub<T,PtypeTraits<T>::isBasic>::indexMask;
     static const Ptype promotePtype=PtypeFunsSub<T,PtypeTraits<T>::isBasic>::promotePtype;
   };
@@ -432,10 +465,10 @@ namespace osl{
     void initPtypeSub(Int2Type<true>){
       initPtypeSub<T>(Int2Type<false>());
       numMaskLows[static_cast<int>(T)]=PtypeFuns<T>::indexMask;
-      numIndices[static_cast<int>(T)]=PtypeTraits<T>::indexMin >> 5;
+      numIndices[static_cast<int>(T)]=PtypeFuns<T>::indexNum;
       if(canPromote(T)){
 	numMaskLows[static_cast<int>(promote(T))]=PtypeFuns<T>::indexMask;
-	numIndices[static_cast<int>(promote(T))]=PtypeTraits<T>::indexMin >> 5;
+	numIndices[static_cast<int>(promote(T))]=PtypeFuns<T>::indexNum;
       }
     }
     template<Ptype T>

@@ -120,7 +120,7 @@ namespace osl{
     template<Player P,Ptype T>
     bool hasOffBoard(){
 #if 1
-      return (getOffBoardMask(playerToIndex(P)).getMask(PtypeTraits<T>::indexMin >> 5 ) & PtypeFuns<T>::indexMask)!=0;
+      return (getOffBoardMask(playerToIndex(P)).getMask(PtypeFuns<T>::indexNum) & PtypeFuns<T>::indexMask)!=0;
 #else
       return (getOffBoardMask(playerToIndex(P)).getMask(0) &  PtypeTraits<T>::indexMask) !=0;
 #endif
@@ -731,8 +731,8 @@ namespace osl{
     Piece p=getPieceAt(to);
     int num=getNum(p);
     
-    int numIndex=num>>5;
-    int numLow=num&31;
+    int numIndex=numToIndex(num);
+    int numLow=numToOffset(num);
     
     offBoardMask[playerToIndex(turn)].xorMask(numIndex,1<<numLow);
     onBoardMask[playerToIndex(turn)].xorMask(numIndex,1<<numLow);

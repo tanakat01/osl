@@ -95,12 +95,41 @@ void doAddEffectMovesTest::testPut(){
 			   newPut(newPosition(7,1),RUKE,BLACK))!=moves.end());
   CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
 			   newPut(newPosition(4,4),RUKE,BLACK))==moves.end());
+  for(size_t i=0;i<moves.size();i++)
+    CPPUNIT_ASSERT(eState.isAlmostValidMove(moves[i]) ||
+		   (std::cout << eState << moves[i] << std::endl,0));
   moves.init();
   DoAddEffectMoves<NumEffectState,MyAction>::
     doMoves(eState,BLACK,newPosition(5,3),moves);
   // 2歩は生成しない
   CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
 			   newPut(newPosition(5,4),PAWN,BLACK))==moves.end());
+}
+
+void doAddEffectMovesTest::testMove(){
+  NumEffectState eState(state);
+  MyAction<NumEffectState> moves;
+  // 銀を取って王手
+  DoAddEffectMoves<NumEffectState,MyAction>::
+    doMoves(eState,BLACK,newPosition(3,1),moves);
+  CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
+			   newMove(newPosition(5,3),newPosition(4,2),PBISHOP,SILVER,false,BLACK))!=moves.end());
+  // promoteして利きをつける
+  moves.init();
+  DoAddEffectMoves<NumEffectState,MyAction>::
+    doMoves(eState,BLACK,newPosition(6,2),moves);
+  CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
+			   newMove(newPosition(7,4),newPosition(7,3),PPAWN,PTYPE_EMPTY,true,BLACK))!=moves.end());
+}
+
+// 開き王手
+void doAddEffectMovesTest::testOpen(){
+  NumEffectState eState(state);
+  MyAction<NumEffectState> moves;
+  DoAddEffectMoves<NumEffectState,MyAction>::
+    doMoves(eState,BLACK,newPosition(3,3),moves);
+  CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
+			   newMove(newPosition(5,3),newPosition(5,2),PBISHOP,PTYPE_EMPTY,false,BLACK))!=moves.end());
 }
 
 template<typename State> 
