@@ -13,7 +13,7 @@ using namespace osl::ntesuki;
   TRY_DFPN;\
   if ((*record)[passLeft].isFinal())\
     ntesukiCheckmateReason.isInSimulation(key);\
-  CATCH_DFPN;
+  CATCH_DFPN; \
   return
 #define IS_RECORDED \
   TRY_DFPN;\
