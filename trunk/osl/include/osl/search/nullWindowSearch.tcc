@@ -186,7 +186,7 @@ nullWindowSearchAfterMove(const MoveLogProb& moved, int baseVal)
     return val;
 
   // first extension
-#if 1
+#if 0
   // Â¿½ÅÈ¿Éü¿¼²½
   if (moved.getLogProb() > 400 + framework_t::reSearchLimitMargin) 
   {
@@ -202,8 +202,10 @@ nullWindowSearchAfterMove(const MoveLogProb& moved, int baseVal)
     framework_t::curLimit += Probabilities::reSearch;
     framework_t::recorder.recordValue(moved,val,betterThan(P, val,baseVal),
 			 framework_t::curLimit);
+#if 0
     if (! betterThan(P, val, nullWindow.alpha()))
       return val;
+#endif
   }
   if (moved.getLogProb() > 200 + framework_t::reSearchLimitMargin) 
   {
@@ -219,8 +221,10 @@ nullWindowSearchAfterMove(const MoveLogProb& moved, int baseVal)
     framework_t::curLimit += Probabilities::reSearch;
     framework_t::recorder.recordValue(moved,val,betterThan(P, val,baseVal),
 			 framework_t::curLimit);
+#if 0
     if (! betterThan(P, val, nullWindow.alpha()))
       return val;
+#endif
   }
 #endif
   if (moved.getLogProb() > Probabilities::reSearch + framework_t::reSearchLimitMargin) 

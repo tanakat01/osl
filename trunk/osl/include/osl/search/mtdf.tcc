@@ -63,7 +63,8 @@ computeBestMoveIteratively(int limit, Move lastMove, const int step,
 #endif
       // depth を 200 増やすと8倍くらいになるだろうという読み
       // 終盤は20倍になることもある
-      if (base_t::recorder.currentNodeCount() *8 > nodeLimit)
+      if ((base_t::recorder.currentNodeCount() *8 > nodeLimit)
+	  || (timer.getTimeLeftApprox() <= 1))
       {
 	if (base_t::table->isVerbose())
 	  std::cerr << "iteration stop\n";

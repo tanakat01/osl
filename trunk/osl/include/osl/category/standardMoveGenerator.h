@@ -36,20 +36,22 @@ namespace osl
 	       CL(AddEffectToLastEffect,
 		  CL(StabInTheBack,
 		     CL(Promote,
-			CL(AddEffect,
-			   CL(AddSupport,
-			      CL(DirectAttackToKing8,
-				 CL(DirectDefenseToKing8,
-				    CL(SilverHeadOfKnight,
-				       CL(SlowApproach,
-					  CL(Escape<KNIGHT>,
-					     CL(Escape<LANCE>,
-						CL(Escape<PAWN>,
-						   CL(AntiPromotion,
-						      CL(EnteringKing,
-							 CL(PtypePosition,
-							    NullCategory
-							   ))))))))))))))))))>    
+			CL(SideAttack,
+			   CL(SideAttackDrop,
+			      CL(AddEffect,
+				 CL(AddSupport,
+				    CL(DirectAttackToKing8,
+				       CL(DirectDefenseToKing8,
+					  CL(SilverHeadOfKnight,
+					     CL(SlowApproach,
+						CL(Escape<KNIGHT>,
+						   CL(Escape<LANCE>,
+						      CL(Escape<PAWN>,
+							 CL(AntiPromotion,
+							    CL(EnteringKing,
+							       CL(PtypePosition,
+								  NullCategory
+								 ))))))))))))))))))))>    
     StandardClassifier;
     
     /**
