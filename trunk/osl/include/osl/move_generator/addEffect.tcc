@@ -89,9 +89,9 @@ namespace osl
 	  ptypeTable.getEffect(newPtypeO(BLACK,unpromote(T)),makeBlackOffset32<P>(positionDiff(target,from)));
 	if (isAttackToKing)
 	{
-	  assert(!hasDirectEffect(effectContent));
+	  assert(! hasUnblockableEffect(effectContent));
 	}
-	else if (hasDirectEffect(effectContent))
+	else if (hasUnblockableEffect(effectContent))
 	  return;
 	if (hasEffect(effectContent))
 	{

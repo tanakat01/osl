@@ -480,13 +480,13 @@ static void testIsEvalValueConsistent(std::string const& fileName)
 
 void QuiescenceSearchTest::testEquality()
 {
-  std::ifstream ifs("../data/kifdat/FILES");
+  std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);
   std::string fileName;
   for (int i=0;i<100 && (ifs >> fileName); i++){
     if (fileName == "") 
       break;
-    ::testIsEvalValueConsistent("../data/kifdat/" + fileName);
+    ::testIsEvalValueConsistent(CSAFILES "/" + fileName);
   }
   CPPUNIT_ASSERT(error_count < 5);
   // CPPUNIT_ASSERT_EQUAL(0, error_count);

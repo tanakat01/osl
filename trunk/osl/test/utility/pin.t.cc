@@ -208,7 +208,7 @@ public:
   }
   void testEquality()
   {
-    std::ifstream ifs("../data/kifdat/FILES");
+    std::ifstream ifs(CSAFILES "/FILES");
     CPPUNIT_ASSERT(ifs);
     int i=0;
     int count=100;
@@ -220,7 +220,7 @@ public:
 	break;
       if (! isShortTest)
 	std::cerr << file_name << " ";
-      testEquality("../data/kifdat/" + file_name);
+      testEquality(CSAFILES "/" + file_name);
     }
   }
 };

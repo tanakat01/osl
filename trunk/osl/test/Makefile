@@ -3,6 +3,9 @@ OSL_HOME = ..
 -include $(OSL_HOME)/makefile.local
 include $(OSL_HOME)/makefile.conf
 
+# CSAFILES = $(OSL_HOME)/data/kifdat
+CSAFILES = $(shell dirname `pwd`)/../data/kifdat
+
 ifdef RELEASE
 else
 DEBUG = true
@@ -31,7 +34,7 @@ ifdef PROFILE
 CXXOPTFLAGS =  -O2 
 PROF = -Wall $(CXXOPTFLAGS) $(CPUOPTION) -finline-limit=1200 -DNDEBUG -pg
 endif
-CXXFLAGS =  -DOSL_HOME=\"$(shell dirname `pwd`)\" $(PROF) $(GCH_INCLUDES) $(INCLUDES)
+CXXFLAGS = -DCSAFILES=\"$(CSAFILES)\" $(PROF) $(GCH_INCLUDES) $(INCLUDES)
 
 all : 
 	$(MAKE) update-lib
@@ -58,7 +61,7 @@ BOARD_OBJS = boardTest.o ptypeTest.o maskTest.o \
 	$(patsubst %.o,move_classifier/%.o,$(MOVE_CLASSIFIER_OBJS)) \
 	$(patsubst %.o,move_order/%.o,$(MOVE_ORDER_OBJS)) \
 	move_action/safeFilter.t.o \
-	utility/pin.t.o utility/indirectEffect.t.o
+	utility/pin.t.o utility/additionalEffect.t.o
 RECORD_OBJS = csaTest.o recordTest.o kisenTest.o psn.t.o
 MOVE_GENERATOR_OBJS = allMovesTest.o addEffectTest.o captureTest.o \
   escapeMovesTest.o promoteTest.o # addEffectWithoutEffectTest.o   
@@ -127,8 +130,9 @@ testSearch: $(Q_SEARCH_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
 testCategory: $(Q_CATEGORY_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(LDFLAGS) -o $@ $(Q_CATEGORY_OBJS) testAll.o $(LOADLIBES) 
 
-clean: 
-	-rm -f core *.o $(OBJS) $(PROGNAME) nohup.out checkmate.log
+light-clean:
 	-rm -rf .deps 
+clean: light-clean
+	-rm -f core *.o $(OBJS) $(PROGNAME) nohup.out checkmate.log
 distclean: clean 
 	rm -f *~

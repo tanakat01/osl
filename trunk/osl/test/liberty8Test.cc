@@ -282,7 +282,7 @@ static void testFile(const std::string& fileName)
 
 void liberty8Test::testCsaFiles(){
   extern bool isShortTest;
-  std::ifstream ifs("../data/kifdat/FILES");
+  std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
@@ -294,7 +294,7 @@ void liberty8Test::testCsaFiles(){
 	break;
     if (! isShortTest)
       std::cerr << fileName << " ";
-    testFile<SimpleState, NumEffectState>("../data/kifdat/" + fileName);
+    testFile<SimpleState, NumEffectState>(CSAFILES "/" + fileName);
   }
 }
 /* ------------------------------------------------------------------------- */

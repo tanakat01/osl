@@ -426,7 +426,7 @@ static void testMoveFile(const std::string& fileName){
 
 void EscapeMovesTest::testMoveMember(){
   extern bool isShortTest;
-  std::ifstream ifs("../data/kifdat/FILES");
+  std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
@@ -436,7 +436,7 @@ void EscapeMovesTest::testMoveMember(){
   while((ifs >> fileName) && ++i<count){
     if (fileName == "") 
 	break;
-    testMoveFile<test_state_t>("../data/kifdat/" + fileName);
+    testMoveFile<test_state_t>(CSAFILES "/" + fileName);
   }
 }
 

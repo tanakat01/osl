@@ -299,7 +299,7 @@ namespace osl
       Offset32 offset32=positionDiff(target,attacker);
       EffectContent effect=ptypeTable.getEffect(ptypeo,offset32);
       if (!hasEffect(effect)) return false;
-      if (hasDirectEffect(effect))return true;
+      if (hasUnblockableEffect(effect))return true;
       assert(directionTable.getShortOffset(offset32) == effectOffset(effect));
       return isEmptyBetween(attacker,target,effectOffset(effect));
     }

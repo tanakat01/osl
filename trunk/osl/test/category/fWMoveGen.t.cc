@@ -44,13 +44,13 @@ static void testFile(std::string const& fileName)
 
 void FWMoveGenTest::testCover()
 {
-  std::ifstream ifs("../data/kifdat/FILES");
+  std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);
   std::string fileName;
   for(int i=0;i<100 && (ifs >> fileName) ; i++){
     if(fileName == "") 
       break;
-    testFile("../data/kifdat/" + fileName);
+    testFile(CSAFILES "/" + fileName);
   }
 }
 

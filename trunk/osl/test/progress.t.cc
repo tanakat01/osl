@@ -27,7 +27,7 @@ using namespace osl;
 void ProgressTest::testConsistent()
 {
   extern bool isShortTest;
-  std::ifstream ifs("../data/kifdat/FILES");
+  std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);
   int max=100;
   if (isShortTest)
@@ -38,7 +38,7 @@ void ProgressTest::testConsistent()
   {
     if (! isShortTest)
       std::cerr << fileName << " ";
-    std::string fullFileName = "../data/kifdat/";
+    std::string fullFileName = CSAFILES "/";
     fullFileName += fileName;
 
     Record rec=CsaFile(fullFileName).getRecord();

@@ -79,13 +79,13 @@ void MoveOrderTest::testOrder(const std::string& fileName)
 }
 
 void MoveOrderTest::testOrder(){
-  std::ifstream ifs("../data/kifdat/FILES");
+  std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);
   int i=0;
   std::string fileName;
   while((ifs >> fileName) && ++i<10){
     if(fileName == "") break;
-    testOrder(std::string("../data/kifdat/") + fileName);
+    testOrder(std::string(CSAFILES "/") + fileName);
   }
 }
 

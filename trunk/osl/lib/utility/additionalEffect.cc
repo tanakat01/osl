@@ -1,8 +1,8 @@
-#include "osl/utility/indirectEffect.h"
+#include "osl/utility/additionalEffect.h"
 #include "osl/pieceVector.h"
 #include "osl/effectUtil.h"
 void osl::utility::
-IndirectEffect::find(const NumEffectState& state, Position target, 
+AdditionalEffect::find(const NumEffectState& state, Position target, 
 		     const PieceVector& direct_effects,
 		     PieceVector& black, PieceVector& white)
 {
@@ -36,7 +36,7 @@ IndirectEffect::find(const NumEffectState& state, Position target,
 }
 
 void osl::utility::
-IndirectEffect::find(const NumEffectState& state, Position target, 
+AdditionalEffect::find(const NumEffectState& state, Position target, 
 		     PieceVector& black, PieceVector& white)
 {
   PieceVector direct_pieces;
@@ -49,7 +49,7 @@ IndirectEffect::find(const NumEffectState& state, Position target,
 }
 
 void osl::utility::
-IndirectEffect::count(const NumEffectState& state, Position target,
+AdditionalEffect::count(const NumEffectState& state, Position target,
 		      int& black, int& white)
 {
   PieceVector black_pieces, white_pieces;

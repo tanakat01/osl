@@ -291,7 +291,7 @@ void RepetitionCounterTest::testFile(const std::string& filename)
 void RepetitionCounterTest::testCsaFiles()
 {
   extern bool isShortTest;
-  std::ifstream ifs("../data/kifdat/FILES");
+  std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=1000;
@@ -303,7 +303,7 @@ void RepetitionCounterTest::testCsaFiles()
 	break;
     if (! isShortTest)
       std::cerr << filename << " ";
-    testFile("../data/kifdat/" + filename);
+    testFile(CSAFILES "/" + filename);
   }
 }
 
