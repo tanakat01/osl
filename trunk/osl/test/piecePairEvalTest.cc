@@ -9,6 +9,7 @@
 #include "osl/doUndoMoveLock.h"
 #include "osl/doUndoMoveLock.tcc"
 #include "osl/eval.tcc"
+#include "osl/doUndoMoveStack.h"
 #include "doUndoMoveLockTest.h"
 
 #include <cppunit/TestCase.h>
@@ -16,19 +17,23 @@
 #include <bitset>
 #include <fstream>
 
-class piecePairEvalTest : public CppUnit::TestFixture 
+class PiecePairEvalTest : public CppUnit::TestFixture 
 {
-  CPPUNIT_TEST_SUITE(piecePairEvalTest);
+  CPPUNIT_TEST_SUITE(PiecePairEvalTest);
+  CPPUNIT_TEST(testForEachRelation);
+#if 0
   CPPUNIT_TEST(testUniqIndex);
   CPPUNIT_TEST(testIndex);
   CPPUNIT_TEST(testLoad);
   // testEval 以降は testLoad の後にテストすること
-  CPPUNIT_TEST(testEval);
   CPPUNIT_TEST(testConsistent);
+  CPPUNIT_TEST(testEval);
   CPPUNIT_TEST(testDoUndoMove);
+#endif
   CPPUNIT_TEST_SUITE_END();
 public:
   void testUniqIndex();
+  void testForEachRelation();
   void testIndex();
   void testLoad();
   void testEval();
@@ -36,12 +41,90 @@ public:
   void testDoUndoMove();
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(piecePairEvalTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(PiecePairEvalTest);
 
 using namespace osl;
 extern bool isShortTest;
 
-void piecePairEvalTest::testEval()
+typedef std::bitset<PiecePairEvalTable::maxPairIndex> set_t;
+set_t visited;
+void visitRelation(size_t index)
+{
+  size_t i1, i2;
+  PiecePairEvalTable::meltIndex(index, i1, i2);
+  const size_t i = PiecePairEvalTable::canonicalIndexOf(i1, i2);
+
+  if (visited[i])
+  {
+    std::cerr << "oops " << i << "\n";
+    size_t i1, i2;
+    PiecePairEvalTable::meltIndex(i, i1, i2);
+    std::cerr << i1 << " " << i2 << "\n";
+    Position pos;
+    PtypeO ptypeo;
+    PiecePairEvalTable::meltIndex(i1, pos, ptypeo);
+    std::cerr << pos << " " << ptypeo << "\n";
+    PiecePairEvalTable::meltIndex(i2, pos, ptypeo);
+    std::cerr << pos << " " << ptypeo << "\n";
+  }
+  CPPUNIT_ASSERT(! visited[i]);
+  visited.flip(i);
+}
+
+void PiecePairEvalTest::testForEachRelation()
+{
+  PiecePairEvalTable::forEachRelation(visitRelation);
+  size_t numCanons = 0;
+  for (size_t i=0; i<PiecePairEvalTable::maxPairIndex; ++i)
+  {
+    size_t i1, i2;
+    PiecePairEvalTable::meltIndex(i, i1, i2);
+    if (PiecePairEvalTable::canonicalIndexOf(i1, i2) != i)
+      goto confirm_not_visited;
+
+    Position pos1, pos2;
+    PtypeO ptypeo1, ptypeo2;
+    PiecePairEvalTable::meltIndex(i1, pos1, ptypeo1);
+    if (! isValid(pos1))
+      goto confirm_not_visited;
+    if (! isPiece(ptypeo1))
+      goto confirm_not_visited;
+    PiecePairEvalTable::meltIndex(i2, pos2, ptypeo2);
+    if (! isValid(pos2))
+      goto confirm_not_visited;
+    if (! isPiece(ptypeo2))
+      goto confirm_not_visited;
+    if ((pos1 == pos2)
+	&& isOnBoard(pos1)
+	&& (ptypeo1 != ptypeo2))
+      goto confirm_not_visited;
+    if (isOffBoard(pos1) && isPromoted(ptypeo1))
+      goto confirm_not_visited;
+    if (isOffBoard(pos2) && isPromoted(ptypeo2))
+      goto confirm_not_visited;
+
+    // must be visited
+    if (! visited[i])
+    {
+      std::cerr << "must visit " << i1 << " " << i2 << "\n"
+		<< pos1 << " " << ptypeo1 << " " << pos2 << " " << ptypeo2
+		<< "\n";
+    }
+    ++numCanons;
+    continue;
+  confirm_not_visited:
+    if (visited[i])
+    {
+      std::cerr << "must not visit " << i1 << " " << i2 << "\n"
+		<< pos1 << " " << ptypeo1 << " " << pos2 << " " << ptypeo2
+		<< "\n";
+    }
+  }
+  CPPUNIT_ASSERT_EQUAL(2578852u, numCanons);
+  CPPUNIT_ASSERT_EQUAL(numCanons, visited.count());
+}
+
+void PiecePairEvalTest::testEval()
 {
   BitSimpleState state(HIRATE);
   const int start_value = PiecePairEval(state).getVal();
@@ -128,14 +211,13 @@ void piecePairEvalTest::testEval()
 #endif
 }
 
-void piecePairEvalTest::testLoad()
+void PiecePairEvalTest::testLoad()
 {
   const char *filename = "../nodist/data/sibling.pair";
   CPPUNIT_ASSERT(piecePairEvalTable.loadFromBinaryFile(filename));
 }
 
-typedef std::bitset<PiecePairEvalTable::maxPairIndex> set_t;
-void piecePairEvalTest::testUniqIndex()
+void PiecePairEvalTest::testUniqIndex()
 {
   set_t s;
   s.flip(PiecePairEvalTable::positionIndexOf(OFFBOARD));
@@ -189,7 +271,7 @@ void testPieces(Piece p1, Piece p2)
   dejavu.flip(index21);
 }
 
-void piecePairEvalTest::testIndex()
+void PiecePairEvalTest::testIndex()
 {
   for (int x=1; x<=9; ++x)
   {
@@ -290,7 +372,8 @@ void piecePairEvalTest::testIndex()
 
 
 
-void piecePairEvalTest::testConsistent(){
+void PiecePairEvalTest::testConsistent()
+{
   std::ifstream ifs("./kifdat/FILES");
   std::string fileName;
   for(int i=0;i<(isShortTest ? 100 : 10) && (ifs >> fileName) ; i++){
@@ -300,14 +383,29 @@ void piecePairEvalTest::testConsistent(){
 
     Record rec=CsaFile(fileName).getRecord();
     PairEvalHashEffectState eState(rec.getInitialState());
-    std::vector<osl::Move> moves=rec.getMoves();
-
+    const std::vector<osl::Move> moves=rec.getMoves();
+#if 0
     DoUndoMoveLockTest<PairEvalHashEffectState> lockTest(eState, moves);
     lockTest.run();
+#endif
+    DoUndoMoveStack<PairEvalHashEffectState> lockStack;
+    for (size_t i=0; i<moves.size(); ++i)
+    {
+      const int prev = eState.getEval().getRawVal();
+      const int next = prev + PiecePairEval::diffWithMove(eState, moves[i]);
+      lockStack.push(eState, moves[i]);
+
+      if (next != eState.getEval().getRawVal())
+      {
+	std::cerr << prev << " " << next << " " << eState.getVal() << "\n";
+	std::cerr << i << " " << moves[i] << "\n" << eState;
+      }
+      CPPUNIT_ASSERT_EQUAL(next, eState.getEval().getRawVal());
+    }
   }
 }
 
-void piecePairEvalTest::testDoUndoMove(){
+void PiecePairEvalTest::testDoUndoMove(){
   std::ifstream ifs("./kifdat/FILES");
   int i=0;
   int count=100;

@@ -28,7 +28,7 @@ namespace osl
       size_t dim() const;
       /**
        * @return false if the end of sequence (the next call must return
-       *   (the beginning of the sequence)
+       *   the beginning of the sequence)
        */
       virtual bool getVectorX(size_t& num_elements,
 			      size_t *non_zero_indices, 
