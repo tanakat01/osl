@@ -194,10 +194,6 @@ selectBestAttackMove(CheckHashRecord *record,
     unsigned int childProof, childDisProof;
     if (p->record)		// move を指した後のrecord
     {
-#ifndef CHECK_DELAY_UPWARDS
-      if (p->record->isVisited)
-	record->markLoop(p->record);
-#endif
       const ProofDisProof& childProofDisProof = p->record->proofDisProof;
       childProof=getProof(childProofDisProof);
       childDisProof=getDisProof(childProofDisProof);
@@ -548,10 +544,6 @@ selectBestDefenseMove(CheckHashRecord *record,
     unsigned int childProof, childDisProof;
     if (p->record)
     {
-#ifndef CHECK_DELAY_UPWARDS
-      if (p->record->isVisited)
-	record->markLoop(p->record);
-#endif
       const ProofDisProof& childProofDisProof = p->record->proofDisProof;
       childProof=getProof(childProofDisProof);
       childDisProof=getDisProof(childProofDisProof);
