@@ -7,12 +7,9 @@ namespace osl
   template<class State>
   void NumSimpleEffectTable<State>::xorBlockAt(const State& state,Position pos,PtypeO ptypeo){
     //EffectPass effectPass=ptypeOToEffectPass.getEffectPass(ptypeo);
-    unsigned int mask1=(effects[pos].getMask(1))>>8;
-    while (mask1!=0){
-      int num32=bsf(mask1);
-      int mask3= 1<<num32;
-      int num=num32+32;
-      mask1&= ~mask3;
+    mask_t mask1=(effects[pos].getMask(1))&longEffectMask;
+    while (mask1!=(mask_t)0){
+      int num=getOne(mask1)+longToNumOffset;
       Piece p1=state.getPieceOf(num);
       //	Player pl1=getOwner(p1);
       assert(getPtype(p1)!=PPAWN);
@@ -20,7 +17,7 @@ namespace osl
       Direction dir0=directionTable.getLongDirection<BLACK>(positionDiff(pos,pos1));
       Offset offset0=directionTable.getOffsetForBlack(dir0);
       assert(offset0!=0);
-      int mask4Long=(1<<(num32+8));
+      mask_t mask4Long=makeLongMask(num);
       Position pos2=pos+offset0;
       effects[pos2].xorMask(1,mask4Long);
       for(;;){
@@ -187,7 +184,8 @@ namespace osl
   {
     Piece oldPiece;
     PtypeO oldPtypeO, capturePtypeO, newPtypeO;
-    int num0, num1, num1Index, num1Mask;
+    int num0, num1, num1Index;
+    mask_t num1Mask;
     if(getTurn()==BLACK){
       ApplyDoUndoCaptureMove<BLACK,NumSimpleEffect<State> >
 	::prologue(*this, from, to, target, promoteMask, oldPiece, oldPtypeO, 
@@ -379,7 +377,8 @@ namespace osl
     Piece oldPiece;
     PtypeO oldPtypeO, capturePtypeO, newPtypeO;
     int num0, num1;
-    int num1Index, num1Mask;
+    int num1Index;
+    mask_t num1Mask;
     Ptype capturePtype;
     bool pawnPromotion, pawnCapture;
   public:

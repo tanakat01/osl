@@ -8,31 +8,6 @@ namespace osl{
 BOOST_STATIC_ASSERT(sizeof(Piece) == 4);
 
 const NumTable numTable;
-#if 0
-const NumToPtypeTable numToPtype;
-
-#if 1
-const NumToMaskLowTable numToMaskLow;
-#else
-// 本当は singleton patternを使って書くべきだが
-const unsigned int numToMaskLow[40]={
-#if 1
-  PtypeTraits<PAWN>::indexMask,
-#else
-  0x3ffff, 
-#endif
-  0x3ffff, 0x3ffff, 0x3ffff, 0x3ffff, 0x3ffff, 0x3ffff, 0x3ffff, 0x3ffff,
-  0x3ffff, 0x3ffff, 0x3ffff, 0x3ffff, 0x3ffff, 0x3ffff, 0x3ffff, 0x3ffff, 0x3ffff,
-
-  0x3c0000, 0x3c0000, 0x3c0000, 0x3c0000,
-  0x3c00000, 0x3c00000, 0x3c00000, 0x3c00000, 
-  0x3c000000, 0x3c000000, 0x3c000000, 0x3c000000, 
-  0xc0000000, 0xc0000000, 
-  0xf, 0xf, 0xf, 0xf, 
-  0x30, 0x30, 0xc0, 0xc0,
-};
-#endif
-#endif
 
 const CArray<unsigned int, 16> ptypeToNum = {{
   0,0,0,0,0,0,0,0,
@@ -131,11 +106,11 @@ extern const NumToPtypeTable numToPtype;
 
 class NumToMaskLowTable{
  private:
-  unsigned int contents[PIECE_SIZE];
+  mask_t contents[PIECE_SIZE];
   template<Ptype T>
     void initPtype(){
     for(int num=PtypeTraits<T>::indexMin;num<PtypeTraits<T>::indexLimit;num++)
-      contents[num]=PtypeFuns<T>::indexMask;
+      contents[num]=static_cast<mask_t>(PtypeFuns<T>::indexMask);
   }
  public:
   NumToMaskLowTable(){
@@ -148,9 +123,9 @@ class NumToMaskLowTable{
     initPtype<BISHOP>();
     initPtype<ROOK>();
   }
-  const unsigned int& operator[](int num) const{
+  const mask_t& operator[](int num) const{
     assert(validNum(num));
-    return const_cast<unsigned int&>(contents[num]);
+    return const_cast<mask_t&>(contents[num]);
   }
 };
 extern const NumToMaskLowTable numToMaskLow;

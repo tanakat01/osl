@@ -2,7 +2,7 @@
 #include "osl/record/record.h"
 #include "osl/record/csa.h"
 #include "osl/record/csaString.h"
-#if 0
+#if 1
 #  include "osl/numEffectState.h"
 typedef osl::NumEffectState state_t;
 #else

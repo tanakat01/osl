@@ -36,6 +36,11 @@ inline int bsf(unsigned int mask){
   __asm__("bsfl %1,%0" : "=r"(ret) : "r"(mask));
   return ret;
 }
+inline int bsf(unsigned long long mask){
+  long long ret;
+  __asm__("bsfq %1,%0" : "=r"(ret) : "r"(mask));
+  return static_cast<int>(ret);
+}
 #else
 inline int bsf(unsigned int mask){
 #if 0
@@ -49,6 +54,14 @@ inline int bsf(unsigned int mask){
 inline int countBit(unsigned int mask){
   int count=0;
   for(int i=0;i<32;i++){
+    count+=(mask&1);
+    mask>>=1;
+  }
+  return count;
+}
+inline int countBit(unsigned long long int mask){
+  int count=0;
+  for(int i=0;i<64;i++){
     count+=(mask&1);
     mask>>=1;
   }

@@ -30,10 +30,10 @@ template<osl::Ptype T> inline
 void osl::PtypeTable::initPtypeSub(Int2Type<true> isBasic)
 {
   initPtypeSub<T>(Int2Type<false>());
-  numMaskLows[static_cast<int>(T)]=PtypeFuns<T>::indexMask;
+  numMaskLows[static_cast<int>(T)]=static_cast<mask_t>(PtypeFuns<T>::indexMask);
   numIndices[static_cast<int>(T)]=PtypeFuns<T>::indexNum;
   if(canPromote(T)){
-    numMaskLows[static_cast<int>(promote(T))]=PtypeFuns<T>::indexMask;
+    numMaskLows[static_cast<int>(promote(T))]=static_cast<mask_t>(PtypeFuns<T>::indexMask);
     numIndices[static_cast<int>(promote(T))]=PtypeFuns<T>::indexNum;
   }
   /** ¹õ */

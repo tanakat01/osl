@@ -183,18 +183,27 @@ namespace osl
     }
     template<Player P,Ptype T>
     bool hasOffBoard() const {
-      return (getOffBoardMask(P).getMask(PtypeFuns<T>::indexNum) & PtypeFuns<T>::indexMask)!=0;
+      return (getOffBoardMask(P).getMask(PtypeFuns<T>::indexNum) & static_cast<mask_t>(PtypeFuns<T>::indexMask))!=0;
     }
     bool hasOffBoard(Player player,Ptype ptype) const{
+#ifdef FAST_INT64
+      /** 
+       * ptypeTable.getIndex(ptype)をconstant 0を返すように変更したので
+       * 場合分けは本来不要のはず
+       */
+      return (getOffBoardMask(player).getMask(0)
+	      & ptypeTable.getMaskLow(ptype))!=0;
+#else
       return (getOffBoardMask(player).getMask(ptypeTable.getIndex(ptype))
 	      & ptypeTable.getMaskLow(ptype))!=0;
+#endif
     }
     /**
      * データ収集用？
      */
     int countOffBoard(Player pl,Ptype ptype) const{
-      return countBit(getOffBoardMask(pl).getMask(ptypeTable.getIndex(ptype))
-		      & ptypeTable.getMaskLow(ptype));
+      return countBit(static_cast<mask_int_t>(getOffBoardMask(pl).getMask(ptypeTable.getIndex(ptype))
+		      & ptypeTable.getMaskLow(ptype)));
     }
     
     void setTurn(Player player){
@@ -838,29 +847,41 @@ namespace osl
   {
     typedef SimpleState state_t;
 
+    /**
+     * FAST_INT64の時は，numIndex, numLowよりも
+     * getOffBoardMaskの方を保存した方が良い
+     */
     static void prologue(SimpleState& s, Ptype ptype, Position to,
 			 Piece& oldPiece, int& num, int& numIndex, int& numLow)
     {
+#ifdef FAST_INT64
+      numIndex=0;
+      const mask_t ownMochigoma=
+	s.getOffBoardMask(P).getMask(0) & ptypeTable.getMaskLow(ptype);
+      assert(ownMochigoma!=(mask_t)0 || (s.dump(), 0));
+      num=numLow=bsf(ownMochigoma);
+#else
       numIndex=ptypeTable.getIndex(ptype);
-      const unsigned int ownMochigoma=
+      const mask_t ownMochigoma=
 	s.getOffBoardMask(P).getMask(numIndex) & ptypeTable.getMaskLow(ptype);
       assert(ownMochigoma!=0 || (s.dump(), 0));
       numLow=bsf(ownMochigoma);
       num=numLow|(numIndex<<5);
+#endif
       oldPiece=s.getPieceOf(num);
       Piece p=oldPiece;
       p+=to-OFFBOARD;
 
       s.setPieceOf(num,p);
       s.setBoard(to,p);
-      s.getOffBoardMask(P).xorMask(numIndex,1<<numLow);
+      s.getOffBoardMask(P).xorMask(numIndex,numToMask(numLow));
     }
 
     static void epilogue(SimpleState& s, Position to,
 			 Piece oldPiece, int num,
 			 int numIndex, int numLow)
     {
-      s.getOffBoardMask(P).xorMask(numIndex,1<<numLow);
+      s.getOffBoardMask(P).xorMask(numIndex,numToMask(numLow));
       s.setBoard(to,PIECE_EMPTY);
       s.setPieceOf(num,oldPiece);
     }
@@ -897,7 +918,7 @@ namespace osl
     void prologue(SimpleState& s, 
 		  Position from, Position to, Piece target, int promoteMask,
 		  Ptype& capturePtype, Piece& oldPiece, int& num0, 
-		  int& num1, int& num1Index, int& num1Mask)
+		  int& num1, int& num1Index, mask_t& num1Mask)
     {
       capturePtype=getPtype(target);
       num1=getNum(target);
@@ -918,7 +939,7 @@ namespace osl
     static 
     void epilogue(SimpleState& s, Position from, Position to, Piece target, 
 		  Piece oldPiece, int num0, 
-		  int num1, int num1Index, int num1Mask)
+		  int num1, int num1Index, mask_t num1Mask)
     {
       s.getOffBoardMask(P).xorMask(num1Index,num1Mask);
       s.setPieceOf(num0,oldPiece);
@@ -937,7 +958,8 @@ namespace osl
   {
     Piece oldPiece;
     int num0, num1;
-    int num1Index, num1Mask;
+    int num1Index;
+    mask_t num1Mask;
     Ptype capturePtype;
     prologue(s, from, to, target, promoteMask,
 	     capturePtype, oldPiece, num0, num1, num1Index, num1Mask);
@@ -979,7 +1001,8 @@ namespace osl
     Piece target;
     Piece oldPiece;
     int num0, num1;
-    int num1Index, num1Mask;
+    int num1Index;
+    mask_t num1Mask;
     Ptype capturePtype;
   public:
     DoUndoMoveLockCapture(SimpleState& state, 

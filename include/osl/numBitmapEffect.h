@@ -23,7 +23,8 @@ namespace osl {
       clearAll();
     }
   };
+#if 0
   std::ostream& operator<<(std::ostream& os,const NumBitmapEffect& effectMask);
-
+#endif
 }
 #endif // _NUM_BITMAP_EFFECT_H
