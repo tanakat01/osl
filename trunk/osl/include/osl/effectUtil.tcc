@@ -5,6 +5,7 @@
 #include "osl/effect_action/selectCheapest.h"
 #include "osl/effect_action/selectPromotable.h"
 #include "osl/effect_action/showEffect.h"
+#include "osl/move_classifier/kingOpenMove.h"
 #include <boost/static_assert.hpp>
 
 template <class EffectState>
@@ -119,6 +120,36 @@ forEachEffectOfMove(const State& state, Move move, Function& f)
   CheckEffectOfMove<interestEmpty,LONG_DR>::checkLong(P, state, mask, from, f);
 }
 
+template <class EffectState>
+struct osl::EffectUtil::SafeCapture
+{
+  const EffectState& state;
+  Piece safe_one;
+  SafeCapture(const EffectState& s) : state(s), safe_one(PIECE_EMPTY)
+  {
+  }
+  template <Player P>
+  void doAction(Piece effect_piece, Position target)
+  {
+    if (move_classifier::KingOpenMove<P>::isMember
+	(state, getPtype(effect_piece), getPosition(effect_piece), target))
+      return;
+    safe_one = effect_piece;
+  }
+};
+
+template <osl::Player P, class EffectState>
+osl::Piece
+osl::EffectUtil::safeCaptureNotByKing(const EffectState& state, Position target,
+				      Piece king)
+{
+  assert(getOwner(king) == P);
+  assert(getPtype(king) == KING);
+  SafeCapture<EffectState> safe_captures(state);
+  state.template forEachEffectNotBy<P>(target, king, safe_captures);
+  
+  return safe_captures.safe_one;
+}
 
 #endif /* _EFFECTUTIL_TCC */
 // ;;; Local Variables:

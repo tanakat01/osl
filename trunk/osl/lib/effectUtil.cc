@@ -14,6 +14,8 @@ namespace osl
   EffectUtil::promotablePiece(Player, const NumEffectState&, Position);
   template void
   EffectUtil::showEffect(const NumEffectState&, Position, std::ostream&);
+  template Piece
+  EffectUtil::safeCaptureNotByKing(Player, const NumEffectState&, Position);
 }
 
 struct osl::EffectUtil::SelectMostValuable
