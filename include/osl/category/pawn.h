@@ -48,6 +48,139 @@ namespace osl
     };
 
     /**
+     * 端攻
+     *
+     * 歩を打つ
+     */
+    struct SideAttackDrop : public FixedProbabilityCategory
+    {
+      static FixedValueTable probTable; // { return 263; } //0.161904
+      static const char *getName() { return "SideAttackDrop"; }
+      static bool isInCategory(const CategoryEnv& env, Move move)
+      {
+	if (getPtype(move) != PAWN) 
+	  return false;
+	if (! isOffBoard(getFrom(move)))
+	  return false;
+
+	if (getPlayer(move) == BLACK)
+	{
+	  const Position king = env.state->getKingPosition<WHITE>();
+	  if ((getX(king) >= 8) && (getY(king) <= 3))
+	  {
+	    return (getX(getTo(move)) == 9)
+	      && (getY(getTo(move)) <= 4);
+	  }
+	  if ((getX(king) <= 2) && (getY(king) <= 3))
+	  {
+	    return (getX(getTo(move)) == 1)
+	      && (getY(getTo(move)) <= 4);
+	  }
+	  return false;
+	}
+	else
+	{
+	  assert(getPlayer(move) == WHITE);
+	  const Position king = env.state->getKingPosition<BLACK>();
+	  if ((getX(king) >= 8) && (getY(king) >= 7))
+	  {
+	    return (getX(getTo(move)) == 9)
+	      && (getY(getTo(move)) >= 6);
+	  }
+	  if ((getX(king) <= 2) && (getY(king) >= 7))
+	  {
+	    return (getX(getTo(move)) == 1)
+	      && (getY(getTo(move)) >= 6);
+	  }
+	  return false;
+	}
+      }
+    };
+    
+    /**
+     * 端攻
+     *
+     * まず突捨
+     */
+    struct SideAttack : public FixedProbabilityCategory
+    {
+      static FixedValueTable probTable; // { return 263; } //0.161904
+      static const char *getName() { return "SideAttack"; }
+      static bool isInCategory(const CategoryEnv& env, Move move)
+      {
+	if (getPtype(move) != PAWN) 
+	  return false;
+	if (getPlayer(move) == BLACK)
+	{
+	  const Position king = env.state->getKingPosition<WHITE>();
+	  if ((getX(king) >= 8) && (getY(king) <= 3))
+	  {
+	    if (getFrom(move) == newPosition(9,5))
+	    {
+	      return getPtype(env.state->getPieceOnBoard(newPosition(9,3)))
+		== PAWN;
+	    }
+	    if (getFrom(move) == newPosition(9,6))
+	    {
+	      return getPtype(env.state->getPieceOnBoard(newPosition(9,4)))
+		== PAWN;
+	    }
+	    return false;
+	  }
+	  if ((getX(king) <= 2) && (getY(king) <= 3))
+	  {
+	    if (getFrom(move) == newPosition(1,5))
+	    {
+	      return getPtype(env.state->getPieceOnBoard(newPosition(1,3)))
+		== PAWN;
+	    }
+	    if (getFrom(move) == newPosition(1,6))
+	    {
+	      return getPtype(env.state->getPieceOnBoard(newPosition(1,4)))
+		== PAWN;
+	    }
+	    return false;
+	  }
+	  return false;
+	}
+	else
+	{
+	  assert(getPlayer(move) == WHITE);
+	  const Position king = env.state->getKingPosition<BLACK>();
+	  if ((getX(king) >= 8) && (getY(king) >= 7))
+	  {
+	    if (getFrom(move) == newPosition(9,5))
+	    {
+	      return getPtype(env.state->getPieceOnBoard(newPosition(9,7)))
+		== PAWN;
+	    }
+	    if (getFrom(move) == newPosition(9,4))
+	    {
+	      return getPtype(env.state->getPieceOnBoard(newPosition(9,6)))
+		== PAWN;
+	    }
+	    return false;
+	  }
+	  if ((getX(king) <= 2) && (getY(king) >= 7))
+	  {
+	    if (getFrom(move) == newPosition(1,5))
+	    {
+	      return getPtype(env.state->getPieceOnBoard(newPosition(1,7)))
+		== PAWN;
+	    }
+	    if (getFrom(move) == newPosition(1,4))
+	    {
+	      return getPtype(env.state->getPieceOnBoard(newPosition(1,6)))
+		== PAWN;
+	    }
+	    return false;
+	  }
+	  return false;
+	}
+      }
+    };
+
+    /**
      * 相手の歩を動かした後の歩打
      */
     struct DropAfterOpposingPawn : public FixedProbabilityCategory
