@@ -120,6 +120,9 @@ void nextMovesDirect(State& state,int level){
 }
 
 template<Player P>
+void nextMovesDirectLock(BitSimpleState& state,int level);
+
+template<Player P>
 struct DirectLockAction
 {
   BitSimpleState& state;
