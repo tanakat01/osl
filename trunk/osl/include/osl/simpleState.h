@@ -193,8 +193,8 @@ namespace osl
      * 持駒の枚数を数える
      */
     int countPiecesOnStand(Player pl,Ptype ptype) const{
-      return countBit(static_cast<mask_int_t>(standMask(pl).getMask(Ptype_Table.getIndex(ptype))
-		      & Ptype_Table.getMaskLow(ptype)));
+      return countBit(standMask(pl).getMask(Ptype_Table.getIndex(ptype))
+		      & Ptype_Table.getMaskLow(ptype));
     }
     /**
      * diff方向にあるPiece を求める. 

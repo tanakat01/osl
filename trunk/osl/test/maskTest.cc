@@ -32,7 +32,7 @@ void maskTest::testBsf(){
 void maskTest::testGetOne(){
   {
     mask_t mask=(mask_t)((mask_int_t)0x44442222);
-    int num=getOne(mask);
+    int num=takeOneBit(mask);
     CPPUNIT_ASSERT_EQUAL(num,1);
     CPPUNIT_ASSERT_EQUAL((mask_t)0x44442220,mask);
   }

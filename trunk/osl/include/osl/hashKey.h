@@ -4,7 +4,6 @@
 #define _HASH_KEY_H
 
 #include "osl/config.h"
-#include "osl/mask.h"
 #include "osl/boardKey.h"
 #include "osl/piece.h"
 #include "osl/move.h"

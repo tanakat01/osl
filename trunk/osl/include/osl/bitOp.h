@@ -4,64 +4,81 @@
 #include <cassert>
 namespace osl
 {
+  /**
+   * x86 bsf 命令
+   */
+  template <class Integer> struct Bsf;
+
+  template <> 
+  struct Bsf<unsigned int>
+  {
+    static int bsf(unsigned int mask)
+    {
+      assert(mask);
 #ifdef __x86_64
-  inline int bsf(unsigned int mask) {
-    assert(mask);
-    int ret;
-    __asm__("bsfl %1,%0" : "=r"(ret) : "r"(mask));
-    return ret;
-  }
-  inline int bsf(unsigned long long mask) {
-    assert(mask);
-    long long ret;
-    __asm__("bsfq %1,%0" : "=r"(ret) : "r"(mask));
-    return static_cast<int>(ret);
-  }
+      int ret;
+      __asm__("bsfl %1,%0" : "=r"(ret) : "r"(mask));
+      return ret;
 #else /* これ以下は 32bit 環境 */
 #  ifdef i386
-  inline int bsf(unsigned int mask) {
-    assert(mask);
-    int ret;
-    __asm__("bsfl %1,%0" : "=r"(ret) : "r"(mask));
-    return ret;
-  }
+      int ret;
+      __asm__("bsfl %1,%0" : "=r"(ret) : "r"(mask));
+      return ret;
 #  else
-  inline int bsf(unsigned int mask) {
-    assert(mask);
-    return __builtin_ctzl(mask);
-  }
+      return __builtin_ctzl(mask);
 #  endif
-  // 64 bit 版はまとめて定義
-  inline int bsf(unsigned long long mask) {
-    assert(mask);
-    unsigned int mask32 = static_cast<unsigned int>(mask);
-    if (mask32)
-      return bsf(mask32);
-    mask32 = static_cast<unsigned int>(mask >> 32);
-    return 32+bsf(mask32);
-  }
 #endif
+    }
+  };
+  
+  template <> 
+  struct Bsf<unsigned long long>
+  {
+    static int bsf(unsigned long long mask)
+    {
+      assert(mask);
+#ifdef __x86_64
+      long long ret;
+      __asm__("bsfq %1,%0" : "=r"(ret) : "r"(mask));
+      return static_cast<int>(ret);
+#else /* これ以下は 32bit 環境 */
+      unsigned int mask32 = static_cast<unsigned int>(mask);
+      if (mask32)
+	return Bsf<unsigned int>::bsf(mask32);
+      mask32 = static_cast<unsigned int>(mask >> 32);
+      return 32+Bsf<unsigned int>::bsf(mask32);
+#endif
+    }
+  };
+  
+  struct BitOp
+  {
+    template <class Integer>
+    static int bsf(Integer mask)
+    {
+      return Bsf<Integer>::bsf(mask);
+    }
+    template <class Integer>
+    static int takeOneBit(Integer& mask){
+      assert(mask);
+      const int num=bsf(mask);
+      mask &= mask-1;
+      return num;
+    }
 
-  inline int countBit(unsigned int mask)
-  {
-    int count=0;
-    while (mask) 
+    template <class Integer>
+    static int countBit(Integer mask)
     {
-      ++count;
-      mask &= (mask-1);
+      int count=0;
+      while (mask) 
+      {
+	++count;
+	mask &= (mask-1);
+      }
+      return count;
     }
-    return count;
-  }
-  inline int countBit(unsigned long long int mask)
-  {
-    int count=0;
-    while (mask) 
-    {
-      ++count;
-      mask &= (mask-1);
-    }
-    return count;
-  }
+  };
+  
 #if 0
   /**
    * bit数が多い時は?

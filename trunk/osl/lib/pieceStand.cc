@@ -52,7 +52,7 @@ void osl::PieceStand::tryAdd(Ptype type)
 
 bool osl::PieceStand::atMostOneKind() const
 {
-  return countBit(getFlags()) <= 1;
+  return BitOp::countBit(getFlags()) <= 1;
 }
 
 bool osl::PieceStand::

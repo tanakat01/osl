@@ -7,17 +7,17 @@ using namespace osl;
 using namespace osl::checkmate;
 int main()
 {
-  std::cout << "Checkmate "     << (long)Checkmate << "\n";
-  std::cout << "NoEscape "      << (long)NoEscape << "\n";
-  std::cout << "ProofLimit "    << (long)PROOF_LIMIT << "\n";
-  std::cout << "NoCheckmate "   << (long)NoCheckmate << "\n";
-  std::cout << "LoopDetection " << (long)LoopDetection << "\n";
-  std::cout << "PawnCheckmate " << (long)PawnCheckmate << "\n";
-  std::cout << "DisproofLimit " << (long)DISPROOF_LIMIT << "\n";
+  std::cout << "Checkmate "     << ProofDisproof::Checkmate()    .ulonglongValue() << "\n";
+  std::cout << "NoEscape "      << ProofDisproof::NoEscape()     .ulonglongValue() << "\n";
+  std::cout << "NoCheckmate "   << ProofDisproof::NoCheckmate()  .ulonglongValue() << "\n";
+  std::cout << "LoopDetection " << ProofDisproof::LoopDetection().ulonglongValue() << "\n";
+  std::cout << "PawnCheckmate " << ProofDisproof::PawnCheckmate().ulonglongValue() << "\n";
+  std::cout << "ProofLimit "    << ProofDisproof::PROOF_LIMIT    << "\n";
+  std::cout << "DisproofLimit " << ProofDisproof::DISPROOF_LIMIT << "\n";
   unsigned long long pdp;
   while (std::cin >> pdp)
   {
-    std::cout << (ProofDisproof)pdp << "\n";
+    std::cout << ProofDisproof::makeDirect(pdp) << "\n";
   }
 }
 

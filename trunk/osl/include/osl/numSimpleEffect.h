@@ -149,7 +149,7 @@ namespace osl
     
       while (onMask!=static_cast<mask_t>(0) )
       {
-	int num=getOne(onMask)+((PtypeFuns<T>::indexNum)<<5);
+	int num=takeOneBit(onMask)+((PtypeFuns<T>::indexNum)<<5);
 	Piece p = getPieceOf(num);
 	func(p);
       }
@@ -185,7 +185,7 @@ namespace osl
       mask1&=getEffect(to).getMask(1)&longEffectMask;
       while (mask1!=static_cast<mask_t>(0))
       {
-	int num=getOne(mask1)+longToNumOffset;
+	int num=takeOneBit(mask1)+longToNumOffset;
 	Position from = getPieceOf(num).position();
 	Direction dir=Direction_Table.getLongDirection<BLACK>(Offset32(to,from));
 	if (dir==DirectionPlayerTraits<Dir,P>::directionByBlack)
@@ -335,7 +335,7 @@ namespace osl
       mask&=onBoardMask.getMask(PtypeFuns<Type>::indexNum);
       while (mask!=0)
       {
-	int num=getOne(mask)+(PtypeFuns<Type>::indexNum<<5);
+	int num=takeOneBit(mask)+(PtypeFuns<Type>::indexNum<<5);
 	action.template doActionPtype<P,Type>(getPieceOf(num),pos);
       }
     }
@@ -352,20 +352,20 @@ namespace osl
       mask_t mask=pieceMask.getMask(0);
       while (mask!=(mask_t)0)
       {
-	const int num=getOne(mask);
+	const int num=takeOneBit(mask);
 	action.template doAction<P>(getPieceOf(num),pos);
       }
 #elif OSL_WORDSIZE == 32
       mask_t mask0=pieceMask.getMask(0);
       while (mask0!=0)
       {
-	const int num=getOne(mask0);
+	const int num=takeOneBit(mask0);
 	action.template doAction<P>(getPieceOf(num),pos);
       }
       mask_t mask1=pieceMask.getMask(1);
       while (mask1!=0)
       {
-	const int num=getOne(mask1)+32;
+	const int num=takeOneBit(mask1)+32;
 	action.template doAction<P>(getPieceOf(num),pos);
       }
 #endif
@@ -386,20 +386,20 @@ namespace osl
       mask_t mask=pieceMask.getMask(0);
       while (mask!=0)
       {
-	int num=getOne(mask);
+	int num=takeOneBit(mask);
 	action.template doAction<P>(getPieceOf(num),pos);
       }
 #elif OSL_WORDSIZE == 32
       mask_t mask0=pieceMask.getMask(0);
       while (mask0!=0)
       {
-	int num=getOne(mask0);
+	int num=takeOneBit(mask0);
 	action.template doAction<P>(getPieceOf(num),pos);
       }
       mask_t mask1=pieceMask.getMask(1);
       while (mask1!=0)
       {
-	int num=getOne(mask1)+32;
+	int num=takeOneBit(mask1)+32;
 	action.template doAction<P>(getPieceOf(num),pos);
       }
 #endif

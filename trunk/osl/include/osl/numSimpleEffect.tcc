@@ -13,7 +13,7 @@ namespace osl
   {
     mask_t mask1=(effects[pos.index()].getMask(1))&longEffectMask;
     while (mask1!=(mask_t)0){
-      int num=getOne(mask1)+longToNumOffset;
+      int num=takeOneBit(mask1)+longToNumOffset;
       Piece p1=state.getPieceOf(num);
       //	Player pl1=p1.owner();
       assert(p1.ptype()!=PPAWN);
