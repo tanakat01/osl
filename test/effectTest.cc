@@ -1,5 +1,6 @@
 #include <osl/record.h>
 #include <osl/csa.h>
+#include <osl/perfmon.h>
 #include <iomanip>
 #include <fstream>
 #include <vector>
@@ -92,7 +93,7 @@ void effectTest::testMove(){
 }
 
 static void testFile(const std::string& fileName){
-  std::cout << "testFile(" << fileName << ")" << std::endl;
+  //  std::cout << "testFile(" << fileName << ")" << std::endl;
   std::ifstream ifs(fileName.c_str());
   ICsaRecordStream irs(ifs);
   Record rec;
@@ -120,5 +121,48 @@ void effectTest::testCsaFiles(){
     ifs >> fileName;
     if(fileName == "") break;
     testFile("./kifdat/" + fileName);
+  }
+}
+
+static void testFileSpeed(const std::string& fileName){
+  std::cout << "testSpeed(" << fileName << ")" << std::endl;
+  std::ifstream ifs(fileName.c_str());
+  ICsaRecordStream irs(ifs);
+  Record rec;
+  irs.load(&rec);
+  BitSimpleState state=rec.getInitialState();
+  EffectState<BitXmask,NumBitmapEffectTable> eState(state);
+  std::vector<osl::Move> moves=rec.getMoves();
+  clock_start();
+  for(unsigned int i=0;i<moves.size();i++){
+    Move move=moves[i];
+    eState.doMove(move);
+  }
+  for(int i=static_cast<int>(moves.size()-1);i>=0;i--){
+    Move move=moves[i];
+    eState.undoMove(move);
+  }
+  clock_stop("effect",moves.size()*2);
+
+  clock_start();
+  for(unsigned int i=0;i<moves.size();i++){
+    Move move=moves[i];
+    state.doMove(move);
+  }
+  for(int i=static_cast<int>(moves.size()-1);i>=0;i--){
+    Move move=moves[i];
+    state.undoMove(move);
+  }
+  clock_stop("No effect",moves.size()*2);
+
+}
+
+void effectTest::testSpeed(){
+  std::ifstream ifs("./kifdat/FILES");
+  while(!ifs.eof()){
+    std::string fileName;
+    ifs >> fileName;
+    if(fileName == "") break;
+    testFileSpeed("./kifdat/" + fileName);
   }
 }
