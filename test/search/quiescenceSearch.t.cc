@@ -379,8 +379,8 @@ void QuiescenceSearchTest::testCaptureWhite()
 			    "P5 *  *  *  *  *  *  *  *  * \n"
 			    "P6 * -HI *  *  *  *  *  *  * \n"
 			    "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
-			    "P8 * +KA *  *  *  *  * +HI * \n"
-			    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+			    "P8 * +KA *  *  *  * +HI+GI+KI\n"
+			    "P9+KY+KE *  * +OU+KI+GI+KE+KY\n"
 			    "-\n").getInitialState());
     SearchStateCore sstate(state1, checkmate_searcher);
     qsearch_t searcher1(sstate, table);
@@ -459,7 +459,7 @@ void QuiescenceSearchTest::testCaptureCheck()
   {
     state_t state2(CsaString(
 		     "P1-KY-KE * -KI *  *  * +RY-KY\n"
-		     "P2 * -GI-OU-FU *  *  *  *  * \n"
+		     "P2-KA-GI-OU-FU *  *  *  *  * \n"
 		     "P3-FU-FU * -KI *  *  *  *  * \n"
 		     "P4 *  *  *  * +FU *  * -FU-FU\n"
 		     "P5 *  *  * +FU *  *  *  *  * \n"
@@ -468,7 +468,7 @@ void QuiescenceSearchTest::testCaptureCheck()
 		     "P8 *  *  *  *  * -RY+FU+OU * \n"
 		     "P9+KY+KE *  *  *  * -GI+KE+KY\n"
 		     "P+00FU00FU00KI00KA\n"
-		     "P-00FU00FU00FU00FU00KE00KA00GI\n"
+		     "P-00FU00FU00FU00FU00KE00GI\n"
 		     "+\n"
 		     ).getInitialState());
     // +2818OU -6354KI +2111RY で損なので後手は2手目でパス
