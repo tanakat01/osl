@@ -52,7 +52,13 @@ namespace osl
     {
       return i1*maxPieceIndex + i2;
     }
-  public:
+    /** µ’ —¥π */
+    static void meltIndex(unsigned int index, 
+			  unsigned int& i1, unsigned int& i2)
+    {
+      i1 = index / maxPieceIndex;
+      i2 = index % maxPieceIndex;
+    }
     static unsigned int positionIndexOf(Position pos)
     {
       unsigned int result = PositionCompressor::compress(pos);
@@ -69,6 +75,13 @@ namespace osl
 	+ maxPtypeOIndex*positionIndexOf(pos);
       return result;
     }
+    /** µ’ —¥π */
+    static void meltIndex(unsigned int index, Position& pos, PtypeO& ptypeo)
+    {
+      ptypeo = static_cast<PtypeO>(index % maxPtypeOIndex);
+      pos    = static_cast<Position>(index / maxPtypeOIndex);
+    }
+
     static unsigned int indexOf(Piece piece)
     {
       return indexOf(getPosition(piece), getPtypeO(piece));
