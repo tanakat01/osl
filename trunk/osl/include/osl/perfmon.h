@@ -5,10 +5,18 @@
 namespace osl{
   static unsigned long long beg, end;
   static inline void clock_start() {
+#if 0
     asm volatile(".byte 0x0f,0x31":"=A"(beg));
+#else
+    asm volatile("rdtsc":"=A"(beg));
+#endif
   }
   static inline unsigned long long clock_stop(){
+#if 0
     asm volatile(".byte 0x0f,0x31":"=A"(end));
+#else
+    asm volatile("rdtsc":"=A"(end));
+#endif
     return (end-beg);
   }
 
