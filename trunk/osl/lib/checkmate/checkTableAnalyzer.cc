@@ -33,7 +33,8 @@ namespace osl
 
     static size_t examineProofTree(const CheckHashRecord *record,
 				   const PathEncoding& path,
-				   bool orNode, TreeWriter& writer)
+				   bool orNode, bool isPartialStack,
+				   TreeWriter& writer)
     {
       if (! record)
 	return 0;
@@ -43,7 +44,7 @@ namespace osl
 
       if (isCheckmateSuccess(record->proofDisProof))
       {
-	TreeTraverser traverser(writer, true);
+	TreeTraverser traverser(writer, true); // 詰の時は isPartialStack は関係ない
 	if (orNode)			// 手番側が詰めた
 	  traverser.orNode(MOVE_INVALID, record, path);
 	else			// 手番側が詰まされた
@@ -58,7 +59,7 @@ namespace osl
       {
 	assert(isCheckmateFail(record->proofDisProof)
 	       || record->isLoopDetection(path));
-	TreeTraverser traverser(writer, false);
+	TreeTraverser traverser(writer, false, isPartialStack);
 	if (orNode)			// 手番側が詰を逃れた
 	  traverser.orNode(MOVE_INVALID, record, path);
 	else			// 手番側が逃げられた
@@ -103,12 +104,12 @@ CheckTableAnalyzer::treeSize(const CheckHashRecord *record) const
 
 size_t osl::checkmate::CheckTableAnalyzer::
 proofTreeSize(const CheckHashRecord *record, const PathEncoding& path, 
-	      bool orNode) const
+	      bool orNode, bool isPartialStack) const
 {
   try
   {
     TreeWriter writer;
-    return examineProofTree(record, path, orNode, writer);
+    return examineProofTree(record, path, orNode, isPartialStack, writer);
   }
   catch (CorruptCheckTable& t)
   {
@@ -125,10 +126,10 @@ proofTreeSize(const CheckHashRecord *record, const PathEncoding& path,
 
 size_t osl::checkmate::CheckTableAnalyzer::
 showProofTree(const CheckHashRecord *record, const PathEncoding& path,
-	      bool orNode, std::ostream& os) const
+	      bool orNode, std::ostream& os, bool isPartialStack) const
 {
   TreeStreamWriter writer(&os);
-  return examineProofTree(record, path, orNode, writer);
+  return examineProofTree(record, path, orNode, isPartialStack, writer);
 }
 
 /* ------------------------------------------------------------------------- */

@@ -40,13 +40,14 @@ namespace osl
        */
       size_t proofTreeSize(const CheckHashRecord *record, 
 			   const PathEncoding& path, 
-			   bool orNode) const;
+			   bool orNode, bool isPartialStack=false) const;
       /**
        * テーブルの中でstate の証明するのに必要な木を表示する
        */
       size_t showProofTree(const CheckHashRecord *record, 
 			   const PathEncoding& path, 
-			   bool orNode, std::ostream& os) const;
+			   bool orNode, std::ostream& os,
+			   bool isPartialStack=false) const;
     };
   } // namespace checkmate
   using checkmate::CheckTableAnalyzer;

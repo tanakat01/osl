@@ -22,8 +22,10 @@ namespace osl
       RecordSet visited;
       CheckStack checkAnalyzeStack;
       bool isProof;
+      /** root から呼んでいない場合，isVisitedの判定ができないことがある*/
+      bool isPartialStack;
     public:
-      TreeTraverser(TreeWriter&, bool isProof);
+      TreeTraverser(TreeWriter&, bool isProof, bool isPartialStack=false);
       ~TreeTraverser();
 
       void orNode(Move m, const CheckHashRecord *record,
