@@ -16,7 +16,7 @@
 #include "osl/container/moveLogProbVector.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/apply_move/applyMoveWithPath.h"
-
+#include <iostream>
 /* ------------------------------------------------------------------------- */
 /*	Constructors							     */
 /* ------------------------------------------------------------------------- */
@@ -249,17 +249,40 @@ searchAllMoves(SimpleHashRecord *& record,
     return max_val;
   }
 
-  // テーブルにある値を調べる
   const SearchMove *best_move_in_table=0;
   if (! record)
     record = base_t::table->find(state.getHash());
+  // テーブルにある値を調べる
   if (record)
   {
-    if (policy.isOutOfWindow(P, *record, curLimit, max_val, base_t::recorder))
+    const TableHit hit = policy.isOutOfWindow(P, *record, curLimit, max_val, base_t::recorder);
+    if (hit == LOWER_HIT)
       return max_val;
-      
-    assert(max_val == base_t::minusInfty(P));
-    best_move_in_table = &(record->bestMove);
+#ifndef DONT_USE_CHECKMATE
+    if (record)
+    {
+      // try simulation
+      Move checkmate_move=Move::PASS();
+      base_t::recorder.gotoCheckmateSearch(state, 0);
+      const bool win = checkmateSearcher.template isWinningState<P>
+	(0, state, path, checkmate_move, record->oracle_age, history.lastMove());
+      base_t::recorder.backFromCheckmateSearch();
+      if (win)
+      {
+	assert(checkmate_move.isValid());
+	max_val= base_t::winValue(P);
+	base_t::recordWinByCheckmate(P, record, checkmate_move);
+	const MoveLogProb best_move = MoveLogProb(checkmate_move,100);
+	killerMoves.setMove(curDepth(), best_move, Probabilities_t::killerMove);
+	return max_val;
+      }
+    }
+#endif
+    if (NO_HIT) 
+    {
+      assert(max_val == base_t::minusInfty(P));
+      best_move_in_table = &(record->bestMove);
+    }
   }
 
   /** 詰将棋に渡す深さ root の下だけ大きめに．あまり深い時はoracle だけ */
@@ -346,10 +369,9 @@ try_checkmate:
   if (record)
   {
     // 詰将棋はある程度深さが増えたときだけ呼ぶ
-    // oracle は試しても良いかもしれないがただではないので試してから
     checkmateMax -= record->checkmateNodes;
     if (checkmateMax <= 0)
-      checkmateMax = 0;
+      goto checkmate_done;
     else
       record->checkmateNodes += checkmateMax;
   }
@@ -360,29 +382,30 @@ try_checkmate:
   
   // 相手を詰ますことを考える 
   {
-    Move checkmateMove=Move::PASS();
+    Move checkmate_move=Move::PASS();
     unsigned short oracle_age_dummy = 0;
     base_t::recorder.gotoCheckmateSearch(state, checkmateMax);
     const bool win = checkmateSearcher.template isWinningState<P>
-      (checkmateMax, state, path, checkmateMove, 
+      (checkmateMax, state, path, checkmate_move, 
        (record ? record->oracle_age : oracle_age_dummy), history.lastMove());
     base_t::recorder.backFromCheckmateSearch();
     if (win)
     {
-      assert(checkmateMove.isValid());
+      assert(checkmate_move.isValid());
       max_val= base_t::winValue(P);
       if (! record)
 	record = base_t::table->allocate(state.getHash(), curLimit);
       if (record)
-	base_t::recordWinByCheckmate(P, record, checkmateMove);
-      const MoveLogProb best_move = MoveLogProb(checkmateMove,100);
+	base_t::recordWinByCheckmate(P, record, checkmate_move);
+      const MoveLogProb best_move = MoveLogProb(checkmate_move,100);
       killerMoves.setMove(curDepth(), best_move, Probabilities_t::killerMove);
       return max_val;
     }
   }
   // 詰めろを考える
   if ((curDepth() == 1)
-      && (! EffectUtil::isKingInCheck(P, state)))
+      && (! EffectUtil::isKingInCheck(P, state))
+      && (! (record && record->threatmate)))
   {
     Move threatmate_move;
     unsigned short oracle_age_dummy = 0;
@@ -390,11 +413,21 @@ try_checkmate:
     state.changeTurn();
     PathEncoding threatmate_path(state.getTurn());
     base_t::recorder.gotoCheckmateSearch(state, checkmateMax);
-    checkmateSearcher.template isWinningState<PlayerTraits<P>::opponent>
+    const bool threatmate
+      = checkmateSearcher.template isWinningState<PlayerTraits<P>::opponent>
       (checkmateMax, state, threatmate_path, threatmate_move, oracle_age_dummy);
     base_t::recorder.backFromCheckmateSearch();
     state.changeTurn();
+    if (threatmate)
+    {
+      if (record)
+	record->threatmate = true;
+      if (base_t::table->isVerbose())
+	std::cerr << "threatmate after " << history.lastMove() 
+		  << " " << threatmate_move << "\n";
+    }
   }
+checkmate_done:
 #endif
   if (curLimit < 100)
     goto move_generation_failure;

@@ -8,6 +8,7 @@ namespace osl
 {
   namespace search
   {
+    enum TableHit { NO_HIT, LOWER_HIT, UPPER_HIT };
     struct AlphaBetaWindow
     {
       int alphaValue, betaValue;
@@ -33,7 +34,7 @@ namespace osl
        */
       template <class Recorder>
       static
-      bool isOutOfWindow(const SimpleHashRecord& record, int limit, 
+      TableHit isOutOfWindow(const SimpleHashRecord& record, int limit, 
 			 AlphaBetaWindow& w, int& val,
 			 const Recorder& recorder) 
       {
@@ -46,7 +47,7 @@ namespace osl
 	  {
 	    recorder.tableHitLowerBound(P, tableVal, w.beta(), limit);
 	    val = tableVal;
-	    return true;
+	    return LOWER_HIT;
 	  }
 	} 
 	if (record.template hasLesserUpperBound<P>(limit, w.beta(), tableVal))
@@ -57,10 +58,10 @@ namespace osl
 	  {
 	    recorder.tableHitUpperBound(P, tableVal, w.alpha(), limit);
 	    val = tableVal;
-	    return true;
+	    return UPPER_HIT;
 	  }
 	}
-	return false;
+	return NO_HIT;
       }
     };
     
@@ -92,7 +93,7 @@ namespace osl
        */
       template <class Recorder>
       static
-      bool isOutOfWindow(const SimpleHashRecord& record, int limit, 
+      TableHit isOutOfWindow(const SimpleHashRecord& record, int limit, 
 			 NullWindow w,
 			 int& val, const Recorder& recorder)
       {
@@ -105,7 +106,7 @@ namespace osl
 	  recorder.tableHitLowerBound(P, tableVal, w.beta(), limit);
 
 	  val = tableVal;
-	  return true;
+	  return LOWER_HIT;
 	} 
 	if (record.template hasLesserUpperBound<P>
 	    (lookUpLimit, w.alpha(), tableVal))
@@ -114,9 +115,9 @@ namespace osl
 	  recorder.tableHitUpperBound(P, tableVal, w.alpha(), limit);
 
 	  val = tableVal;
-	  return true;
+	  return UPPER_HIT;
 	}
-	return false;
+	return NO_HIT;
       }
 
     };

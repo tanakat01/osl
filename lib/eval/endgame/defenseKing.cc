@@ -59,6 +59,11 @@ namespace osl
     }};
     inline int multiply(int value, int bonus)
     {
+      // http://www32.ocn.ne.jp/~yss/book.html#SEC3
+      // > 追記：2005年01月22日
+      // > 自玉の近くの点数は高すぎるので、現在は＋を3分の1の値まで下げています
+      if (bonus > 100)
+	bonus = (bonus - 100)/3 + 100;
       // yss では持駒の付加価値が2割程度あるため1.2で割る
       return (value * bonus / 120) & (~1);
     }

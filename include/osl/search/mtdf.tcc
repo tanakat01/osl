@@ -203,7 +203,8 @@ computeBestMoveOfPlayer(int limit)
 	}
       }
       // 詰めろを考える
-      if (! my_king_in_check)
+      if ((! my_king_in_check)
+	  && (! (record && record->threatmate)))
       {
 	Move threatmate_move;
 	unsigned short oracle_age_dummy = 0;
@@ -211,11 +212,19 @@ computeBestMoveOfPlayer(int limit)
 	state.changeTurn();
 	PathEncoding threatmate_path(state.getTurn());
 	base_t::recorder.gotoCheckmateSearch(state, rootCheckmateLimit);
-	checkmateSearcher.template isWinningState<PlayerTraits<P>::opponent>
+	const bool threatmate 
+	  = checkmateSearcher.template isWinningState<PlayerTraits<P>::opponent>
 	  (rootCheckmateLimit, state, threatmate_path, threatmate_move,
 	   oracle_age_dummy);
 	base_t::recorder.backFromCheckmateSearch();
 	state.changeTurn();
+	if (threatmate)
+	{
+	  if (record)
+	    record->threatmate = true;
+	  if (base_t::table->isVerbose())
+	    std::cerr << "root threatmate " << threatmate_move << "\n";
+	}
       }
     }
   }
