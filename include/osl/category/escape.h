@@ -45,7 +45,7 @@ namespace osl
 	const Player myself = getPlayer(move);
 	const Player opponent = alt(myself);
 	if ((unpromote(getPtype(move)) == PTYPE)
-	    && env.state->hasEffectBy(opponent,from))
+	    && !isOffBoard(from) && env.state->hasEffectBy(opponent,from))
 	{
 	  const bool supported 
 	    = env.state->hasEffectBy(myself, from);

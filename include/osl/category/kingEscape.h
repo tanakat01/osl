@@ -26,6 +26,10 @@ namespace osl
 	const Player player = env.state->getTurn();
 	const Piece kingPiece=env.state->getKingPiece(player);
 	const Position kingPosition=getPosition(kingPiece);
+	/**
+	 * 自玉がいなくても大丈夫にする
+	 */
+	if (isOffBoard(kingPosition)) return;
 	if (! env.state->hasEffectBy(alt(player), kingPosition))
 	  return;
 
