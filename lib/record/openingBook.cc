@@ -7,20 +7,20 @@ OSL_TRACE;
 #include <algorithm>
 #include <iostream>
 
-osl::record::
-OpeningBook::OpeningBook(const char *filename)
+osl::record::opening::
+WinCountBook::WinCountBook(const char *filename)
   : ifs(filename)
 {
   nStates=readInt();
 }
 
-osl::record::
-OpeningBook::~OpeningBook()
+osl::record::opening::
+WinCountBook::~WinCountBook()
 {
 }
 
-int osl::record::
-OpeningBook::readInt()
+int osl::record::opening::
+WinCountBook::readInt()
 {
   int ret=0;
   char cs[4];
@@ -31,14 +31,14 @@ OpeningBook::readInt()
   return ret;
 }
 
-void osl::record::
-OpeningBook::seek(int offset)
+void osl::record::opening::
+WinCountBook::seek(int offset)
 {
   ifs.seekg(offset,std::ios::beg);
 }
 
-osl::vector<osl::record::OBMove> osl::record::
-OpeningBook::getMoves(int stateIndex)
+osl::vector<osl::record::opening::OBMove> osl::record::opening::
+WinCountBook::getMoves(int stateIndex)
 {
   assert(stateIndex >= 0);
   seek(4+16*stateIndex+8);
@@ -56,27 +56,27 @@ OpeningBook::getMoves(int stateIndex)
   return moves;
 }
 
-int osl::record::
-OpeningBook::getWinCount(int stateIndex)
+int osl::record::opening::
+WinCountBook::getWinCount(int stateIndex)
 {
   seek(4+16*stateIndex);
   return readInt();
 }
 
-int osl::record::
-OpeningBook::getLoseCount(int stateIndex)
+int osl::record::opening::
+WinCountBook::getLoseCount(int stateIndex)
 {
   seek(4+16*stateIndex+4);
   return readInt();
 }
 
-osl::record::
-OpeningBookTracer::OpeningBookTracer(OpeningBook& b)
+osl::record::opening::
+OpeningBookTracer::OpeningBookTracer(WinCountBook& b)
   : book(b), stateIndex(0)
 {
 }
 
-void osl::record::
+void osl::record::opening::
 OpeningBookTracer::update(Move move)
 {
   vector<OBMove> moves = book.getMoves(stateIndex);
@@ -91,7 +91,7 @@ OpeningBookTracer::update(Move move)
   stateIndex = -1;
 }
 
-osl::Move osl::record::
+osl::Move osl::record::opening::
 OpeningBookTracer::
 selectMove(Player turn, bool verbose, int randomness) const
 {
