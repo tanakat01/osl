@@ -211,6 +211,14 @@ namespace osl
       void dump(std::ostream& os, int dumpDepth) const; 
       void dump(int dumpDepth=1) const; 
 
+      void updateBestResultInSolvedAttack(const ProofDisProof& pdp)
+      {
+	bestResultInSolved = betterForAttack(bestResultInSolved, pdp);
+      }
+      void updateBestResultInSolvedDefense(const ProofDisProof& pdp)
+      {
+	bestResultInSolved = betterForDefense(bestResultInSolved, pdp);
+      }
       /**
        * p を solvedMoves に移動する．
        * @param 攻方
@@ -221,9 +229,10 @@ namespace osl
 	check_assert(std::find(moves.begin(), moves.end(), *p) != moves.end());
 	check_assert(isFinal(pdp));
 	check_assert(isFinal(p->record->proofDisProof));
-	bestResultInSolved = (isAttack 
-			      ? betterForAttack(bestResultInSolved, pdp)
-			      : betterForDefense(bestResultInSolved, pdp));
+	if (isAttack)
+	  updateBestResultInSolvedAttack(pdp);
+	else
+	  updateBestResultInSolvedDefense(pdp);
 	solvedMoves.splice(solvedMoves.begin(), moves, p);
       }
       void addToSolvedInAttack(CheckMoveList::iterator& p, 

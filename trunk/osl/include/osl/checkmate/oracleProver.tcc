@@ -228,7 +228,7 @@ attack(CheckHashRecord *record, ProofOracleAttack oracle)
     const ProofDisProof& pdp = record->getBestMove()->record->proofDisProof;
     if (isCheckmateSuccess(pdp) && (! isPawnDropFoul(pdp, checkMove)))
     {
-      record->proofDisProof = pdp;
+      record->proofDisProof = CheckMate;
       return;
     }
   }
@@ -299,10 +299,11 @@ examine_moves:
     ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(*state, p->move,oracleProver);
     if (! isCheckmateSuccess(p->record->proofDisProof))
     {
-      // TODO: isPawnDropFoul?
       record->bestMove = &*p;
-      return;			// TODO: proof number を計算する
+      record->proofDisProof = p->record->proofDisProof; // TODO: 正確に
+      return;
     }
+    record->updateBestResultInSolvedDefense(p->record->proofDisProof);
   }
   if (! record->interposeMoves.empty())
   {
@@ -310,7 +311,8 @@ examine_moves:
     record->moves.splice(record->moves.begin(), record->interposeMoves);
     goto examine_moves;
   }
-  record->proofDisProof = CheckMate; // oops
+  record->proofDisProof = record->bestResultInSolved;
+  check_assert(isCheckmateSuccess(record->proofDisProof));
   return;
 }
 
