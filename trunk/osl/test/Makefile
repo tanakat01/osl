@@ -94,7 +94,7 @@ testCategory: $(CATEGORY_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(LDFLAGS) -o $@ $(CATEGORY_OBJS) testAll.o $(LOADLIBES) 
 
 clean: 
-	rm -f core *.o $(PROGNAME) nohup.out
-	-rm -rf .deps
+	-rm -f core *.o $(OBJS) $(PROGNAME) nohup.out
+	-rm -rf .deps 
 distclean: clean 
 	rm -f *~

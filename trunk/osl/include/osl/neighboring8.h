@@ -23,6 +23,21 @@ namespace osl
 					  PtypeO ptypeo, Position from, 
 					  Position target)
     {
+      const Ptype ptype = getPtype(ptypeo);
+      if (! ptypeTable.hasLongMove(ptype))
+      {
+	if (abs(getY(from) - getY(target)) > 3)	// knight だけ3
+	  return false;
+	if (abs(getX(from) - getX(target)) > 2)
+	  return false;
+      }
+      else if (ptype == LANCE)
+      {
+	if (abs(getX(from) - getX(target)) > 1)
+	  return false;
+      }
+
+      // naive な実装
       return hasEffectFromTo(state, ptypeo, from, target, UL)
 	|| hasEffectFromTo(state, ptypeo, from, target, U)
 	|| hasEffectFromTo(state, ptypeo, from, target, UR)

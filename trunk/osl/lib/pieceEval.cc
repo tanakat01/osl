@@ -33,6 +33,8 @@ osl::PtypeEvalTable::~PtypeEvalTable(){
 void osl::PtypeEvalTable::init(){
   delta[playerToIndex(BLACK)]=EvalTraits<BLACK>::delta;
   delta[playerToIndex(WHITE)]=EvalTraits<WHITE>::delta;
+  ptypeO2Val[PTYPE_EMPTY-PTYPEO_MIN]=0;
+  ptypeO2Val[PTYPE_EDGE-PTYPEO_MIN]=0;
   ptypeO2Val[PAWN-PTYPEO_MIN]=PtypeEvalTraits<PAWN>::val;
   ptypeO2Val[PPAWN-PTYPEO_MIN]=PtypeEvalTraits<PPAWN>::val;
   ptypeO2Val[LANCE-PTYPEO_MIN]=PtypeEvalTraits<LANCE>::val;

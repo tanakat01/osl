@@ -7,8 +7,11 @@
 
 #include <iosfwd>
 #include <cassert>
+
 namespace osl
 {
+  class SimpleBoard;
+
   /**
    * EffectState を活用するためのメソッド
    * NumSimpleEffect などの公開インターフェースで
@@ -55,9 +58,29 @@ namespace osl
 
     /**
      * Move m を指した後の利き(open を除く)を全て列挙し Position を f に渡す
+     * 長い利きは自分が動く前の影に邪魔されて不正確に止まる
+     * @param interestEmpty 空白のマスに興味があるか
      */
-    template <class State, class Function>
+    template <class State, class Function, bool interestEmpty>
     static void forEachEffectOfMove(const State& state, Move m, Function& f);
+    template <class State, class Function>
+    static void forEachEffectPositionOfMove(const State& state, Move m, Function& f)
+    {
+      forEachEffectOfMove<State,Function,true>(state, m, f);
+    }
+    template <class State, class Function>
+    static void forEachEffectPieceOfMove(const State& state, Move m, Function& f)
+    {
+      forEachEffectOfMove<State,Function,false>(state, m, f);
+    }
+    
+    /**
+     * Move m を指した後の，Player target の駒への利き(open を除く)を
+     * 調べて(KING 以外で)最も価値の高い駒を返す．
+     * 無ければ PIECE_EMPTY を返す．
+     */
+    static Piece mostValuableEffectOfMoveNotKing(Player target, 
+						 const SimpleBoard& state, Move m);
 
     /**
      * forEachEffect の Player のtemplate 引数を通常の引数にしたバージョン
@@ -77,6 +100,7 @@ namespace osl
     struct SelectCheapest;
     struct SelectPromotable;
     struct ShowEffect;
+    struct SelectMostValuable;
   };
 
   

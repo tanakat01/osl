@@ -142,6 +142,13 @@ namespace osl
       return val;
     }
   };
+
+  /** P が PTYPE の駒を取った時の値 */
+  template <Ptype PTYPE> inline int captureVal(Player P)
+  {
+    // unpromote(PTYPE) を定数で求められれば即値に出来る
+    return ptypeEvalTable.getCaptureVal(newPtypeO(alt(P),PTYPE));
+  }
 } // namespace osl
 
 template<class State, osl::Player P>
