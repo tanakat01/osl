@@ -53,8 +53,8 @@ namespace osl
       ProofOracleAttack expandOracle(Move defense)
       {
 	check_assert(guide);
-	for (CheckMoveList::const_iterator p=guide->solvedMoves.begin();
-	     p!=guide->solvedMoves.end(); ++p)
+	for (CheckMoveList::const_iterator p=guide->moves.begin();
+	     p!=guide->moves.end(); ++p)
 	{
 	  if (p->move == defense)
 	  {

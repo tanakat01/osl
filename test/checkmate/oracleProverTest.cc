@@ -101,8 +101,8 @@ void oracleProverTest::testDistance()
   CPPUNIT_ASSERT_EQUAL(true, result);
 
   const CheckHashRecord *recordSimilar = table.find(hStateSimilar.getHash());
-  CPPUNIT_ASSERT_EQUAL(distance+1, record->distance);
-  CPPUNIT_ASSERT_EQUAL(distanceSimilar+1, recordSimilar->distance);
+  CPPUNIT_ASSERT_EQUAL(distance+1, static_cast<int>(record->distance));
+  CPPUNIT_ASSERT_EQUAL(distanceSimilar+1, static_cast<int>(recordSimilar->distance));
 }
 
 void oracleProverTest::testAdjustMove()

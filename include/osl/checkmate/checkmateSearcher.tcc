@@ -191,7 +191,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
   {
     unsigned int childBestProofNumber, childSecondBestProofNumber;
     unsigned int currentDisProofNumber, childBestDisProofNumber;
-    CheckMoveList::iterator bestMove;
+    CheckMove *bestMove;
 #ifdef CHECK_EXTRA_LIMIT
     const unsigned int proofAverage =
 #endif
@@ -199,26 +199,13 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 				   childSecondBestProofNumber,
 				   currentDisProofNumber, childBestDisProofNumber,
 				   bestMove);
-    if (bestMove == record->moves.end())
+    if (! bestMove)
     {
-      if ((record->bestResultInSolved == PawnCheckMate)
-	  && (! record->noPromoteMoves.empty()))
-      {
-	const CheckMoveList::iterator nextMove = record->noPromoteMoves.begin();
-	record->moves.splice(record->moves.begin(), record->noPromoteMoves,
-			     nextMove);
-	CheckTableUtil::allocateRecord
-	  (nextMove->record, table,
-	   state->getHash().newHashWithMove(nextMove->move), record);
-	continue;
-      }
-
       record->propagateNoCheckMate(record->bestResultInSolved);
       return;
     }
-
-    check_assert(bestMove != record->moves.end());
-    record->bestMove = &*bestMove;
+    check_assert(bestMove);
+    record->bestMove = bestMove;
 
     if (! bestMove->record)
     {
@@ -282,8 +269,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 	     record, bestMove->record);
     ApplyMove<P>::doUndoMove(*state,bestMove->move,helper);
     check_assert(bestMove->record->isConfluence
-		 || (bestMove->record->parent == record)
-		 || record->finalByDominance);
+		 || (bestMove->record->parent == record));
 
     if (getProof(bestMove->record->proofDisProof) == 0)
     {
@@ -295,12 +281,11 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 	return; // 詰み
       }
       // 打歩詰め
-      record->addToSolvedInAttack(bestMove, PawnCheckMate);
-      continue;
+      record->addToSolvedInAttack(*bestMove, PawnCheckMate);
     }
-    if (getDisProof(bestMove->record->proofDisProof) == 0) // 不詰
+    else if (getDisProof(bestMove->record->proofDisProof) == 0) // 不詰
     {
-      record->addToSolvedInAttack(bestMove, bestMove->record->proofDisProof);
+      record->addToSolvedInAttack(*bestMove, bestMove->record->proofDisProof);
       continue;
     }
   }
@@ -318,11 +303,9 @@ setUpDefenseNode(CheckHashRecord *record)
     record->propagateNoCheckMate(NoCheckMate);
     return true; // 不詰み
   }
-  const size_t moveSize = 
-    CheckMoveGenerator<P>::generateEscape(*state, record->moves, 
-					  record->interposeMoves,
-					  record->parent->bestMove->move);
-  if (moveSize == 0) { // 逃げる手がない
+  CheckMoveGenerator<P>::generateEscape(*state, record->moves, 
+					record->parent->bestMove->move);
+  if (record->moves.empty()) { // 逃げる手がない
     record->propagateCheckMate(NoEscape);
     return true; // 一手ばったり
   }
@@ -386,11 +369,10 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
   {
     unsigned int childBestDisProofNumber, childSecondBestDisProofNumber;
     unsigned int currentProofNumber, childBestProofNumber;
-    CheckMoveList::iterator bestMove;
+    CheckMove *bestMove;
 #ifdef CHECK_EXTRA_LIMIT
     unsigned int disProofAverage;
 #endif
-  selection_again:
 #ifdef CHECK_EXTRA_LIMIT
     disProofAverage =
 #endif
@@ -398,24 +380,35 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 				    childSecondBestDisProofNumber,
 				    currentProofNumber, childBestProofNumber,
 				    bestMove);
-    if (bestMove == record->moves.end())
+    if (! bestMove)
     {
-      while (! record->interposeMoves.empty())
+      if (! record->filter.isTarget(MoveFlags::Interpose))
       {
-	bestMove = record->interposeMoves.begin();
-	record->moves.splice(record->moves.begin(), record->interposeMoves,
-			     bestMove);
-	CheckTableUtil::allocateRecord
-	  (bestMove->record, table, 
-	   state->getHash().newHashWithMove(bestMove->move), record);
-	if (! proofBySimulation<P>(record, *bestMove))
-	  goto selection_again;
+	record->filter.addTarget(MoveFlags::Interpose);
+	for (CheckMoveList::iterator p=record->moves.begin(); 
+	     p!=record->moves.end(); ++p)
+	{
+	  if (p->flags.isSet(MoveFlags::Interpose))
+	  {
+	    CheckTableUtil::allocateRecord
+	      (p->record, table, 
+	       state->getHash().newHashWithMove(p->move), record);
+	    if (proofBySimulation<P>(record, *p))
+	      p->flags = MoveFlags::Solved;
+	    else
+	      bestMove = &*p;
+	  }
+	}
       }
-      CheckMateRecorder::setLeaveReason("no unsolved moves");
-      record->propagateCheckMate(record->bestResultInSolved);
-      return;
+      if (! bestMove)
+      {
+	CheckMateRecorder::setLeaveReason("no unsolved moves");
+	record->propagateCheckMate(record->bestResultInSolved);
+	return;
+      }
+      continue;
     }
-    check_assert(bestMove != record->moves.end());
+    check_assert(bestMove);
     record->bestMove = &*bestMove;
 
     if (! bestMove->record)
@@ -541,7 +534,6 @@ hasCheckmateMove(State& s, size_t searchNodeLimit, Move& bestMove, int distance)
   for (;;){
     const size_t nodeSizeAtRoot = table.size();
     CheckMateRecorder::setNextMove(0);
-    // attack<P>(proofNumber+1, disProofNumber+1, record->parent, record);
     attack<P>(ROOT_PROOF_TOL, ROOT_DISPROOF_TOL, record->parent, record);
     record->isVisited = false;
     proofNumber=getProof(record->proofDisProof);
@@ -594,7 +586,7 @@ hasEscapeMove(State& s, size_t searchNodeLimit, Move lastMove, int distance)
     CheckHashRecord *root = table.root();
     root->distance = distance;
     root->moves.clear();
-    root->moves.push_front(CheckMove(lastMove));
+    root->moves.push_back(CheckMove(lastMove));
     root->bestMove = &*root->moves.begin();
     CheckTableUtil::allocateRecord(record, table, state->getHash(), root);
   }
@@ -613,7 +605,6 @@ hasEscapeMove(State& s, size_t searchNodeLimit, Move lastMove, int distance)
     const size_t nodeSizeAtRoot = table.size();
     CheckMateRecorder::setNextMove(0);
     defense<P>(ROOT_PROOF_TOL, ROOT_DISPROOF_TOL, record->parent, record);
-    // defense<P>(ROOT_PROOF_TOL, disProofNumber+1, record->parent, record);
     record->isVisited = false;
     proofNumber=getProof(record->proofDisProof);
     disProofNumber=getDisProof(record->proofDisProof);
@@ -641,7 +632,6 @@ size_t osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
 generateAttackMoves(Position opKingPosition, CheckHashRecord *record)
 {
   CheckMoveList& out = record->moves;
-  CheckMoveList& noPromotionOut = record->noPromoteMoves;
   
   check_assert(out.empty());
   typedef typename State::effect_state_t effect_state_t;
@@ -651,7 +641,7 @@ generateAttackMoves(Position opKingPosition, CheckHashRecord *record)
     generateMoves(P,*state,opKingPosition,store);
 
   size_t numMoves = 0;
-  // out.reserve(moves.size());
+  out.reserve(moves.size());
   for (size_t i=0; i<moves.size(); ++i)
   {
     const Ptype ptype = getPtype(moves[i]);
@@ -666,9 +656,7 @@ generateAttackMoves(Position opKingPosition, CheckHashRecord *record)
 	&& (canPromotePosition<P>(from)
 	    || canPromotePosition<P>(to)))
     {
-      CostEstimator::setAttackCost(P, *state, newMove);
-      noPromotionOut.push_back(newMove);
-      continue;
+      newMove.flags = MoveFlags::NoPromote;
     }
 #endif
     check_assert(std::find(moves.begin(), moves.begin()+i, moves[i]) 
@@ -725,16 +713,17 @@ proofBySimulation(const CheckHashRecord *record, const CheckMove& move)
   static stat::Ratio oracleFound("proofBySimulation:oracle found"), 
     proven("proofBySimulation:proven");
 #endif
-  CheckMoveList::const_iterator p=record->solvedMoves.begin();
-  for (; p!=record->solvedMoves.end(); ++p)
+  CheckMoveList::const_iterator p=record->moves.begin();
+  for (; p!=record->moves.end(); ++p)
   {
-    if (getTo(p->move) == getTo(move.move))
+    if (p->flags.isSet(MoveFlags::Solved)
+	&& (getTo(p->move) == getTo(move.move)))
       break;
   }
 #ifdef CHECKMATE_DEBUG
-  oracleFound.add(p != record->solvedMoves.end());
+  oracleFound.add(p != record->moves.end());
 #endif    
-  if (p == record->solvedMoves.end())
+  if (p == record->moves.end())
     return false;
   
   ProofOracleAttack oracle(p->record);

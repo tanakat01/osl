@@ -36,13 +36,16 @@ operator<<(std::ostream& os, const CheckStackEntry& e)
   {
     os << " depth " << e.record->distance
       // << " " << e.record->proofDisProof
-       << " m " << e.record->moves.size()
+       << " m " << e.record->moves.size();
+#if 0
+      // TODO: ∆‚Ãı
        << " s " << e.record->solvedMoves.size()
        << " u " << e.record->upwardMoves.size();
     if (e.record->interposeMoves.size())
       os << " i " << e.record->interposeMoves.size();
     if (e.record->noPromoteMoves.size())
       os << " n " << e.record->noPromoteMoves.size();
+#endif
   }
   return os;
 }

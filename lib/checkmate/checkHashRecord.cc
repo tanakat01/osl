@@ -18,9 +18,8 @@ selectBestAttackMove(unsigned int& childBestProofNumber,
 		     unsigned int& childSecondBestProofNumber,
 		     unsigned int& currentDisProofNumber,
 		     unsigned int& childBestDisProofNumber,
-		     CheckMoveList::iterator& bestChild)
+		     CheckMove *& bestChild)
 {
-  bestChild = moves.end();
   while (true)
   {
     const unsigned int result = 
@@ -28,12 +27,18 @@ selectBestAttackMove(unsigned int& childBestProofNumber,
 			       childSecondBestProofNumber,
 			       currentDisProofNumber,
 			       childBestDisProofNumber, bestChild);
-    if (bestChild == moves.end())
+    if (! bestChild)
     {
-#ifdef CHECK_DELAY_UPWARDS
-      if (! upwardMoves.empty())
+      if ((bestResultInSolved == PawnCheckMate)
+	  && (! filter.isTarget(MoveFlags::NoPromote)))
       {
-	moves.splice(moves.begin(), upwardMoves);
+	filter.addTarget(MoveFlags::NoPromote);
+	continue;
+      }
+#ifdef CHECK_DELAY_UPWARDS
+      if (! filter.isTarget(MoveFlags::Upward))
+      {
+	filter.addTarget(MoveFlags::Upward);
 	useMaxInsteadOfSum = true;
 	continue;
       }
@@ -48,89 +53,82 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
 			 unsigned int& childSecondBestProofNumber,
 			 unsigned int& currentDisProofNumber,
 			 unsigned int& childBestDisProofNumber,
-			 CheckMoveList::iterator& bestChild)
+			 CheckMove*& bestChild)
 {
-  {
-#ifdef CHECK_DELAY_UPWARDS
-    // cleanup of moves
-    const bool skipUpwardCheck = 
-      upwardMoves.empty() && useMaxInsteadOfSum;
-#endif
-    CheckMoveList::iterator p=moves.begin();
-    CheckMoveList::iterator nextP=p;
-    for (; nextP!=moves.end(); p=nextP)
-    {
-      nextP = p; ++nextP;
-      if (! p->record)
-	continue;
-      
-      const ProofDisProof& pdp = p->record->proofDisProof;
-      if ((pdp == PawnCheckMate) || isPawnDropFoul(pdp, p->move))
-      {
-	// 打不詰
-	addToSolvedInAttack(p, PawnCheckMate);
-      }
-      else if (getDisProof(pdp) == 0) // 不詰
-      {
-	addToSolvedInAttack(p, pdp);
-      }
-#ifdef CHECK_DELAY_UPWARDS
-      else if ((! skipUpwardCheck)
-	       && (p->record->distance <= distance))
-      {
-	upwardMoves.splice(upwardMoves.begin(), 
-			   moves, p);
-      }
-#endif
-    }
-  }
-
-  for (CheckMoveList::iterator p=upwardMoves.begin(); 
-       p!=upwardMoves.end(); ++p)
-  {
-    assert(p->record);
-    const ProofDisProof& childProofDisProof = p->record->proofDisProof;
-    const unsigned int childProof=getProof(childProofDisProof);
-    if ((childProof==0)
-	&& (! isPawnDropFoul(childProofDisProof, p->move)))
-    {
-      bestChild = p;
-      return 0;
-    }
-  }
-
   childBestProofNumber=BigProofNumber;
   childSecondBestProofNumber=BigProofNumber;
   currentDisProofNumber=0;
   childBestDisProofNumber=BigProofNumber;
-  bestChild = moves.end();
+  bestChild = 0;
   unsigned int sumProofs = 0;
+
+  // TODO: targetUpwards でtemplate にして分けた方が良いか
+  const bool targetUpwards = filter.isTarget(MoveFlags::Upward);
   for (CheckMoveList::iterator p=moves.begin(); p!=moves.end(); ++p)
   {
-#ifndef NDEBUG
-    const Move move=p->move;
+#ifdef CHECK_DELAY_UPWARDS
+    if ((! targetUpwards) && (p->flags.isSet(MoveFlags::Upward)))
+    {
+      check_assert(p->record);
+      const ProofDisProof& pdp = p->record->proofDisProof;
+      if (getProof(pdp)==0)
+      {
+	if (! isPawnDropFoul(pdp, p->move))
+	{
+	  bestChild = &*p;
+	  return 0;
+	}
+	else
+	{
+	  p->flags.flags = MoveFlags::Solved;
+	}
+      }
+      continue;
+    }
 #endif
+    if (! filter.isTarget(p->flags))
+      continue;
+
     unsigned int childProof, childDisProof;
     if (p->record)
     {
       if (p->record->isVisited)
       {
 	updateBestResultInSolvedAttack(LoopDetection);
+	p->flags = MoveFlags::Solved;
 	continue;
       }
-      if (distance > p->record->distance)
+      if (targetUpwards && (distance > p->record->distance))
 	distance = p->record->distance;
 
       const ProofDisProof& childProofDisProof = p->record->proofDisProof;
       childProof=getProof(childProofDisProof);
       childDisProof=getDisProof(childProofDisProof);
-      if (childProof==0)
+      if (childProof == 0)
       {
-	assert(! isPawnDropFoul(childProofDisProof, move));
-	// 合流があって別のルートで詰と分かった場合
-	bestChild = p;
-	return 0;
+	if (! isPawnDropFoul(childProofDisProof, p->move))
+	{
+	  bestChild = &*p;
+	  return 0;
+	}
+	else
+	{
+	  p->flags.flags = MoveFlags::Solved;
+	  continue;
+	}
       }
+      else if (childDisProof == 0)
+      {
+	addToSolvedInAttack(*p, childProofDisProof);
+	continue;
+      }
+#ifdef CHECK_DELAY_UPWARDS
+      else if ((!targetUpwards) && (p->record->distance <= distance))
+      {
+	p->flags.set(MoveFlags::Upward);
+	continue;
+      }
+#endif
     }
     else
     {
@@ -138,8 +136,8 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
       childDisProof = p->hDisProof;
     }
     
-    assert(childProof != 0);
-    assert(childDisProof != 0);
+    check_assert(childProof != 0);
+    check_assert(childDisProof != 0);
 
     p->addCost(childProof,childDisProof);
     sumProofs += childProof;
@@ -150,7 +148,7 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
 	  || ((childProof == childBestProofNumber)
 	      && (childDisProof < childBestDisProofNumber)))
       {
-	bestChild=p;
+	bestChild=&*p;
 	childSecondBestProofNumber=childBestProofNumber;
 	childBestProofNumber=childProof;
 	childBestDisProofNumber=childDisProof;
@@ -182,9 +180,8 @@ selectBestDefenseMove(unsigned int& childBestDisProofNumber,
 		      unsigned int& childSecondBestDisProofNumber,
 		      unsigned int& currentProofNumber,
 		      unsigned int& childBestProofNumber,
-		      CheckMoveList::iterator& bestChild)
+		      CheckMove *&bestChild)
 {
-  bestChild = moves.end();
   while (true)
   {
     const unsigned int result = 
@@ -193,12 +190,12 @@ selectBestDefenseMove(unsigned int& childBestDisProofNumber,
 				currentProofNumber,
 				childBestProofNumber,
 				bestChild);
-    if (bestChild == moves.end())
+    if (! bestChild)
     {
 #ifdef CHECK_DELAY_UPWARDS
-      if (! upwardMoves.empty())
+      if (! filter.isTarget(MoveFlags::Upward))
       {
-	moves.splice(moves.begin(), upwardMoves);
+	filter.addTarget(MoveFlags::Upward);
 	useMaxInsteadOfSum = true;
 	continue;
       }
@@ -213,58 +210,36 @@ selectBestDefenseMoveMain(unsigned int& childBestDisProofNumber,
 			  unsigned int& childSecondBestDisProofNumber,
 			  unsigned int& currentProofNumber,
 			  unsigned int& childBestProofNumber,
-			  CheckMoveList::iterator& bestChild)
+			  CheckMove *&bestChild)
 {
-  {
-    const bool skipUpwardCheck = 
-      upwardMoves.empty() && useMaxInsteadOfSum;
-    // cleanup of moves
-    CheckMoveList::iterator p=moves.begin();
-    while (p != moves.end())
-    {
-      CheckMoveList::iterator nextP = p;
-      ++nextP;
-      if (! p->record)
-	goto next;
-
-      if (getProof(p->record->proofDisProof) == 0) // 詰
-      {
-	addToSolvedInDefense(p, p->record->proofDisProof);
-      }
-#ifdef CHECK_DELAY_UPWARDS
-      else if ((! skipUpwardCheck) && (p->record->distance <= distance))
-      {
-	upwardMoves.splice(upwardMoves.begin(), 
-			   moves, p);
-      }
-#endif
-    next:
-      p = nextP;
-    }
-  }
-
-  for (CheckMoveList::iterator p=upwardMoves.begin();p!=upwardMoves.end(); ++p)
-  {
-    assert(p->record);
-    const ProofDisProof& childProofDisProof = p->record->proofDisProof;
-    const unsigned int childDisProof=getDisProof(childProofDisProof);
-    if ((childDisProof==0) || p->record->isVisited)
-    {
-      bestChild = p;
-      return 0;
-    }
-  }
-
+  // TODO: targetUpwards でtemplate にして分けた方が良いか
+  const bool targetUpwards = filter.isTarget(MoveFlags::Upward);
   childBestDisProofNumber=BigProofNumber;
   childSecondBestDisProofNumber=BigProofNumber;
   currentProofNumber=0;
   childBestProofNumber=BigProofNumber;
-  bestChild = moves.end();
+  bestChild = 0;
   unsigned int sumDisProofs = 0;
+
   for (CheckMoveList::iterator p=moves.begin(); p!=moves.end(); ++p)
   {
-    unsigned int childProof, childDisProof;
+#ifdef CHECK_DELAY_UPWARDS
+    if ((! targetUpwards) && (p->flags.isSet(MoveFlags::Upward)))
+    {
+      check_assert(p->record);
+      const ProofDisProof& pdp = p->record->proofDisProof;
+      if ((getDisProof(pdp)==0) || p->record->isVisited) // 不詰
+      {
+	bestChild = &*p;
+	return 0;
+      }
+      continue;
+    }
+#endif
+    if (! filter.isTarget(p->flags))
+      continue;
 
+    unsigned int childProof, childDisProof;
     if (p->record)
     {
       if (distance > p->record->distance)
@@ -274,29 +249,40 @@ selectBestDefenseMoveMain(unsigned int& childBestDisProofNumber,
       childProof=getProof(childProofDisProof);
       childDisProof=getDisProof(childProofDisProof);
 
-      if ((childDisProof==0) || p->record->isVisited)
+      if ((childDisProof==0) || p->record->isVisited) // 不詰
       {
-	bestChild=p; // 合流があるとここで不詰が分かる場合がある
+	bestChild = &*p;
 	return 0;
       }
+      else if (childProof == 0) // 詰
+      {
+	addToSolvedInDefense(*p, p->record->proofDisProof);
+	continue;
+      }
+#ifdef CHECK_DELAY_UPWARDS
+      else if ((! targetUpwards) && (p->record->distance <= distance))
+      {
+	p->flags.set(MoveFlags::Upward);
+	continue;
+      }
+#endif
     }
     else
     {
       childProof = p->hProof;
       childDisProof = p->hDisProof;
     }
-
-    if (childProof != 0)
-    {
-      p->addCost(childProof, childDisProof);
-      sumDisProofs += childDisProof;
-    }
+    assert(childProof);
+    assert(childDisProof);
+    
+    p->addCost(childProof, childDisProof);
+    sumDisProofs += childDisProof;
 
     if ((childDisProof < childBestDisProofNumber)
 	|| ((childDisProof == childBestDisProofNumber)
 	    && (childProof < childBestProofNumber)))
     {
-      bestChild=p;
+      bestChild = &*p;
 
       childSecondBestDisProofNumber=childBestDisProofNumber;
       childBestDisProofNumber=childDisProof;
@@ -411,16 +397,15 @@ namespace osl
   {
     namespace
     {
-      void printMoves(std::ostream& os, const char *title, 
-		      const CheckMoveList& moves)
+      void printMoves(std::ostream& os, const CheckMoveList& moves)
       {
 	if (moves.empty())
 	  return;
-	os << title << " size " << moves.size() << "\n";
+	os << "moves size " << moves.size() << "\n";
 	for (CheckMoveList::const_iterator p=moves.begin();
 	     p!=moves.end(); ++p)
 	{
-	  os << "moves = " << p->move;
+	  os << "moves = " << p->move << " " << (int)p->flags.flags;
 	  if (p->record)
 	  {
 	    os << " " << p->record->proofDisProof
@@ -442,12 +427,10 @@ void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dumpDepth) cons
 {
   os << "* CheckHashRecord::dump() " << this << " distance " << distance << " ";
   os << proofDisProof << "\n"
-     << "bestMove " << &*(bestMove) << " " << bestMove->move << " " << bestMove->record << "\n";
-  printMoves(os, "moves", moves);
-  printMoves(os, "noPromoteMoves", noPromoteMoves);
-  printMoves(os, "interposeMoves", interposeMoves);
-  printMoves(os, "solvedMoves", solvedMoves);
-  printMoves(os, "upwardMoves", upwardMoves);
+     << "bestMove " << &*(bestMove) << " " 
+     << (bestMove ? bestMove->move : MOVE_INVALID)
+     << " " << bestMove->record << "\n";
+  printMoves(os, moves);
   os <<dumpDepth << " " << bestMove->record << "\n";
   if ((dumpDepth > 0) && (bestMove->record))
     bestMove->record->dump(os, dumpDepth-1);
