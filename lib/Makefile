@@ -69,12 +69,15 @@ OBJS = 	generateOpenMoves.o generateAddEffectMoves.o generateDropMoves.o \
 	$(patsubst %.o,ppair/%.o,$(PPAIR_OBJS)) \
 	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS)) \
 	$(patsubst %.o,stat/%.o,$(STAT_OBJS))
-PPAIR_OBJS = probability.o table.o pairDifference.o activity.o
+PPAIR_OBJS = probability.o table.o pairDifference.o activity.o \
+	discriminationInstance.o siblingUtil.o
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
 	probOfEachCategory.o mate.o defense.o probTable.o kingEscape.o \
 	pawn.o silver.o fullWidth.o
-STAT_OBJS = histogram.o
+STAT_OBJS = histogram.o diagonalPreconditioner.o  iterativeLinearSolver.o \
+	preconditioner.o matrixMultiplier.o sparseRegressionMultiplier.o
+
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
 -include $(patsubst %.cc,.deps/%.d,$(SRCS))

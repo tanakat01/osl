@@ -115,6 +115,11 @@ namespace osl
       {
 	MoveVector moves;
 	Category::generate(env, moves);
+	// 玉が逃げる手は作る時は全部作らないと探索がうまく動かない
+	// かつ 駒損をする手も相手が取る深さを残す必要
+	const int limit = (Category::isKingEscape 
+			   ? std::min(env.limit, 250)
+			   : env.limit);
 	for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
 	{
 	  const int diff = PieceEval::
@@ -123,13 +128,12 @@ namespace osl
 	  const int moveProb = Category::probTable[index];
 	  if (! Category::isKingEscape)
 	  {
-	    if (moveProb <= env.limit) 
+	    if (moveProb <= limit) 
 	      out.push_back(*p, moveProb);
 	  }
 	  else
 	  {
-	    // 玉が逃げる手は作る時は全部作らないと探索がうまく動かない
-	    out.push_back(*p, std::min(moveProb, env.limit));
+	    out.push_back(*p, std::min(moveProb, limit));
 	  }
 	}
 	out.sortByProbability();
