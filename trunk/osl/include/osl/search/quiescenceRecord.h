@@ -23,6 +23,7 @@ namespace osl
 	/** ¶ðÂ»¥ë¡¼¥×¤Î¿¼¤µ */
 	HistorySpecialDepth = 126,
       };
+      enum { KnightCaptureDepth = 3 };
       enum { FirstThreat = 6, SecondThreat = 2 };
       enum MoveType { UNKNOWN, ESCAPE, CAPTURE, PROMOTE, CHECK };
     };

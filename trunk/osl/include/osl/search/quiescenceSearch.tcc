@@ -244,22 +244,32 @@ generateCheckMoves(MoveVector& moves) const
        ++p)
   {
     // 取る手，成る手は重複
+    if (p->isPromote() || ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
+      continue;
     const Position to = p->to();
-    if ((p->capturePtype() == PTYPE_EMPTY)
-	&& (! p->isPromote())
-	&& (! ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p)))
+    const Ptype captured = p->capturePtype();
+    if (depth() >= QSearchTraits::KnightCaptureDepth)
     {
-      const int defense = state.state().countEffect(alt(P),to);
-      const int offense = state.state().countEffect(P,to) 
-	+ (p->isDrop() ? 1 : 0);
-      if (defense > offense)
-	continue;		// 乱暴な王手は指さない
-      if ((defense == offense)
-	  && (unpromote(p->ptype()) != PAWN)
-	  && (! AdditionalEffect::hasEffect(state.state(), to, P)))
+      if (captured != PTYPE_EMPTY)
 	continue;
-      moves.push_back(*p);
     }
+    else
+    {
+      if (eval::Ptype_Eval_Table.value(captured)
+	  >= eval::PtypeEvalTraits<KNIGHT>::val)
+	continue;
+    }
+
+    const int defense = state.state().countEffect(alt(P),to);
+    const int offense = state.state().countEffect(P,to) 
+      + (p->isDrop() ? 1 : 0);
+    if (defense > offense)
+      continue;		// 乱暴な王手は指さない
+    if ((defense == offense)
+	&& (unpromote(p->ptype()) != PAWN)
+	&& (! AdditionalEffect::hasEffect(state.state(), to, P)))
+      continue;
+    moves.push_back(*p);
   }
 }
 
@@ -657,7 +667,7 @@ searchMain(QuiescenceRecord *record,
 	(record, cur_val, &*moves.begin(), &*moves.end(),alpha, beta, ev))
       return cur_val;
   }
-  // 後は取る手
+  // 取る手
   if (examineCapture<P,ROOK,has_record>
       (record, cur_val, moves, alpha, beta, ev, last_capture_piece))
     return cur_val;
@@ -670,13 +680,17 @@ searchMain(QuiescenceRecord *record,
   if (examineCapture<P,SILVER,has_record>
       (record, cur_val, moves, alpha, beta, ev, last_capture_piece))
     return cur_val;
-  if (examineCapture<P,KNIGHT,has_record>
-      (record, cur_val, moves, alpha, beta, ev, last_capture_piece))
-    return cur_val;
-  if (examineCapture<P,LANCE,has_record>
-      (record, cur_val, moves, alpha, beta, ev, last_capture_piece))
-    return cur_val;
-#if 1
+  if (depth() >= QSearchTraits::KnightCaptureDepth)
+  {
+    if (examineCapture<P,KNIGHT,has_record>
+	(record, cur_val, moves, alpha, beta, ev, last_capture_piece))
+      return cur_val;
+    if (examineCapture<P,LANCE,has_record>
+	(record, cur_val, moves, alpha, beta, ev, last_capture_piece))
+      return cur_val;
+  }
+
+  // 王手
   if (! isRecorded<has_record,QuiescenceFlags::Flags>
       (record, QuiescenceFlags::CHECK))
   {
@@ -687,10 +701,13 @@ searchMain(QuiescenceRecord *record,
 	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
       return cur_val;
   }
-#endif
-  if (examineCapture<P,PAWN,has_record>
-      (record, cur_val, moves, alpha, beta, ev, last_capture_piece))
-    return cur_val;
+
+  if (depth() >= QSearchTraits::KnightCaptureDepth)
+  {
+    if (examineCapture<P,PAWN,has_record>
+	(record, cur_val, moves, alpha, beta, ev, last_capture_piece))
+      return cur_val;
+  }
   if (! isRecorded<has_record,QuiescenceFlags::Flags>
       (record, QuiescenceFlags::PROMOTE))
   {
