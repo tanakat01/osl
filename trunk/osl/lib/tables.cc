@@ -9,13 +9,14 @@
 #include "osl/pathEncoding.h"
 #include "osl/effect/moveSignature.h"
 
+#include "osl/centering3x3.h"
+#include "osl/centering5x3.h"
+#include "osl/neighboring8.h"
+
 #include "osl/eval/pieceEval.h"
 #include "osl/eval/ppair/piecePairRawEval.h"
 #include "osl/eval/ppair/piecePairPieceEval.h"
 #include "osl/eval/ppair/endgameEval.h"
-
-#include "osl/centering3x3.h"
-#include "osl/neighboring8.h"
 
 namespace osl
 {
@@ -107,6 +108,7 @@ namespace osl
   const progress::PtypeProgressTable progress::Ptype_Progress_Table;
 
   const Centering3x3::Table Centering3x3::table;
+  const Centering5x3::Table Centering5x3::table;
   const Neighboring8::Table Neighboring8::table;
 
   const eval::ppair::PiecePairRawTable eval::ppair::PiecePairRawTable::Table;

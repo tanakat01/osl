@@ -74,7 +74,7 @@ OBJS = 	\
 	ptypeList.o ptype.o position.o player.o piece.o \
 	offset.o offset32.o pieceTable.o boardTable.o ptypeTable.o \
 	move.o direction.o  positionCompressor.o sennichite.o \
-	centering3x3.o neighboring8.o \
+	centering3x3.o centering5x3.o neighboring8.o \
 	moveLogProb.o pieceStand.o pieceStandIO.o pathEncoding.o \
 	tables.o repetitionCounter.o \
 	misc/mask.o misc/trace.o misc/realTime.o misc/random.o misc/perfmon.o 
