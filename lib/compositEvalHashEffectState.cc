@@ -10,8 +10,7 @@
 namespace osl
 {
   // 後で移動すること
-  int CompositEval::pieceBias=16;
-
+  int CompositEval::pieceBias=8;
 
   // explicit template instantiation
   template EvalState<HashEffectState,CompositEval>;
