@@ -117,6 +117,9 @@ namespace osl{
     setKnightDirections<UUR>();
   }
   DirectionTable::DirectionTable(){
+#ifndef NDEBUG
+    std::cerr << "DirectionTable\n";
+#endif
     init();
   }
 }

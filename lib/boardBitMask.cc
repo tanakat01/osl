@@ -17,7 +17,6 @@ namespace osl{
     return os << "]";
   }
   
-  BoardBitMaskTable boardBitMaskTable;
 
   void BoardBitMaskTable::initMaskOfPosition(){
     for(int i=0;i<POSITION_SIZE;i++){

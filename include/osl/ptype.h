@@ -779,7 +779,7 @@ namespace osl
     }
   };
   
-  extern PtypeTable ptypeTable;
+  extern const PtypeTable ptypeTable;
 
   template<Player P> 
   inline bool canDropTo(Ptype ptype,Position pos);

@@ -3,7 +3,6 @@
 #include "osl/progress.h"
 #include <iostream>
 
-osl::PtypeProgressTable const osl::ptypeProgressTable;
 /** y 座標に対応した進行度の係数、最初は0 (使用しない)*/
 const osl::CArray<int,10> osl::PtypeProgressTable::yVals =
 {

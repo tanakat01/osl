@@ -32,7 +32,7 @@ namespace osl{
       return masks[ptypeo-PTYPEO_MIN];
     }
   };
-  extern PtypeOToEffectPass ptypeOToEffectPass;
+  extern const PtypeOToEffectPass ptypeOToEffectPass;
   
 }
 #endif // _EFFECT_PASS_H

@@ -5,7 +5,6 @@
 namespace osl
 {
   BOOST_STATIC_ASSERT(sizeof(HashKey) >= sizeof(int)*6);
-  const HashGenTable hashGenTable;
 
   std::ostream& operator<<(std::ostream& os,const osl::HashKey& h)
   {

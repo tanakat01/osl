@@ -7,8 +7,6 @@
 typedef boost::mt19937 random_t;
 static random_t mtRandom;
 
-osl::PathEncodingTable osl::pathEncodingTable;
-
 osl::PathEncodingTable::
 PathEncodingTable()
 {

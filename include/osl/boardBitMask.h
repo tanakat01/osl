@@ -163,7 +163,7 @@ namespace osl{
       return lanceBetweenMask[from][to];
     }
   };
-  extern BoardBitMaskTable boardBitMaskTable;
+  extern const BoardBitMaskTable boardBitMaskTable;
 }
 #endif // _BOARD_BIT_MASK_H
 // ;;; Local Variables:

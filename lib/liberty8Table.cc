@@ -35,9 +35,16 @@ namespace osl{
 					 newOffset32(dx1,dy1));
       return ! hasBlockableEffect(effectContent);
     }
-    else if (hasBlockableEffect(effectContent) &&
-	    dx0==getDx(offset) && dy0==getDy(offset))
-      return true;
+    else if (hasBlockableEffect(effectContent))
+    {
+      if (! offset)
+	std::cerr << ptype << " " << dx << " " << dy << " " 
+		  << dx0 << " " << dy0 << " " << offset << " " 
+		  << long_offset << " " << effectContent << "\n";
+      assert(offset);
+      if (dx0==getDx(offset) && dy0==getDy(offset))
+	return true;
+    }
     return false;
   }
   /**
@@ -138,6 +145,9 @@ namespace osl{
     return ret;
   }
   Liberty8Table::Liberty8Table(){
+#ifndef NDEBUG
+    std::cerr << "Liberty8Table\n";
+#endif
 #if 0
     /** 
      * これらのテーブルは初期化されている必要があるが，init を呼んでもだめ
@@ -172,3 +182,7 @@ namespace osl{
     return os << "])";
   }
 }
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

@@ -8,8 +8,6 @@ namespace osl{
 BOOST_STATIC_ASSERT(sizeof(Piece) == 4);
 // BOOST_STATIC_ASSERT((Piece)0xffffffffuL == 0xffffffffuL);
 
-const NumTable numTable;
-
 const CArray<unsigned int, 16> ptypeToNum = {{
   0,0,0,0,0,0,0,0,
   30,26,0,32,18,22,36,38,
