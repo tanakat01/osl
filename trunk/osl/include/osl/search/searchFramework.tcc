@@ -178,8 +178,6 @@ int osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilitie
 searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
 {
   const int MaxLimit = 4096;
-  /** limit がこれ以下の詰は信用しない */
-  const int LowestCheckmateConfidence = 400;
   assert(curLimit < MaxLimit);
   int maxVal=base_t::minusInfty(P);
   const Player Opponent = PlayerTraits<P>::opponent;
@@ -408,16 +406,10 @@ check_mate_done:
       goto move_generation_failure;
     }
   }
-  if (base_t::isWinValue(alt(P),maxVal)
-      && curLimit < LowestCheckmateConfidence)
-  {
-    // 詰将棋以外の負けの手は，手生成失敗かもしれない
-    goto move_generation_failure;
-  }
 register_table:
   assert(bestMove.validMove());
-  assert((! base_t::isWinValue(alt(P),maxVal))
-	 || (curLimit >= LowestCheckmateConfidence));
+  // 詰将棋以外の負けの手は，手生成失敗かもしれないが，再探索に期待
+  // assert(! base_t::isWinValue(alt(P),maxVal));
   assert(eval_t::isEvalValueConsistent(maxVal));
 
   if (! record) // killer move から飛んでくることがあるので．あとで整理
