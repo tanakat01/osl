@@ -80,8 +80,8 @@ namespace osl
      */
     bool isOnBoard() const { 
       unsigned int x=position-0x12;
-      x=(x&0xff)+(x&0xf0);
-      return ((0x318-x)&0x210)==0x210;
+      x=(x&0x1ff)+(x&0x1f0);
+      return ((0x718-x)&0x610)==0x610;
     }
     bool isValid() const;
 
@@ -91,14 +91,12 @@ namespace osl
     const Position positionForBlack(Int2Type<BLACK>) const{
       assert(isOnBoard());
       Position ret=*this;
-      assert(ret==positionForBlackSlow(BLACK));
       return ret;
     }
 
     const Position positionForBlack(Int2Type<WHITE>) const{
       assert(isOnBoard());
       Position ret=makeDirect(Position(9,9).uintValue()+Position(1,1).uintValue()-uintValue());
-      assert(ret==positionForBlackSlow(WHITE));
       return ret;
     }
     /** 

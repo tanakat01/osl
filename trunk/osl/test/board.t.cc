@@ -12,6 +12,7 @@ class BoardTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE(BoardTest);
   CPPUNIT_TEST(testConversion);
   CPPUNIT_TEST(testOnBoard);
+  CPPUNIT_TEST(testPositionForBlack);
   CPPUNIT_TEST(testIsValid);
   CPPUNIT_TEST(testOffsetShow);
   CPPUNIT_TEST(testOffsetSub);
@@ -21,6 +22,7 @@ class BoardTest : public CppUnit::TestFixture
  public:
   void testConversion();
   void testOnBoard();
+  void testPositionForBlack();
   void testIsValid();
   void testOffsetShow();
   void testOffsetSub();
@@ -68,6 +70,16 @@ void BoardTest::testOnBoard(){
   CPPUNIT_ASSERT(Position(4, 0).isOnBoard() ==false);
   CPPUNIT_ASSERT(Position(5,10).isOnBoard() ==false);
 }
+
+void BoardTest::testPositionForBlack(){
+  for(int x=1;x<=9;x++)
+    for(int y=1;y<=9;y++){
+      Position pos(x,y);
+      CPPUNIT_ASSERT(pos.positionForBlack(BLACK)==pos.positionForBlackSlow(BLACK));
+      CPPUNIT_ASSERT(pos.positionForBlack(WHITE)==pos.positionForBlackSlow(WHITE));
+    }
+}
+
 void BoardTest::testIsValid(){
   CPPUNIT_ASSERT(Position::STAND().isValid() ==true);
   for(int x=9;x>0;x--)
