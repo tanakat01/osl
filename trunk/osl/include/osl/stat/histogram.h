@@ -18,15 +18,23 @@ namespace osl
       boost::scoped_array<size_t> data;
       size_t length;
       size_t width;
+      int start;
     public:
-      Histogram(size_t w, size_t len);
+      Histogram(size_t w, size_t len, int start=0);
       ~Histogram();
       size_t safeIndex(size_t i) const
       {
 	return (i >= length) ? length-1 : i;
       }
       size_t& frequency(size_t i) { return data[safeIndex(i)]; }
-      void add(size_t value) { ++frequency(value/width); }
+      void add(int value) 
+      {
+	if (value < start)
+	  value = 0;
+	else
+	  value -= start;
+	++frequency(value/width); 
+      }
       size_t frequency(size_t i) const { return data[safeIndex(i)]; }
       void show(std::ostream& os) const;
 
