@@ -34,6 +34,16 @@ namespace osl
 	mask ^= r.mask;
 	return *this;
       }
+      GeneralMask& operator-=(const GeneralMask& r)
+      {
+	mask -= r.mask;
+	return *this;
+      }
+      GeneralMask& operator+=(const GeneralMask& r)
+      {
+	mask += r.mask;
+	return *this;
+      }
       GeneralMask& operator<<=(int shift)
       {
 	mask <<= shift;
