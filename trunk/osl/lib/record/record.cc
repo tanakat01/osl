@@ -101,6 +101,7 @@ namespace record
     nodeIndex=newNode;
     lastMoveIndex=newMove;
 
+    assert(state->isConsistent() || ((std::cerr << move <<"\n"<< *state),0));
     ApplyMoveOfTurn::doMove(*state, move);
     assert(state->isConsistent() || ((std::cerr << move <<"\n"<< *state),0));
   }

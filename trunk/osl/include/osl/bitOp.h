@@ -1,32 +1,42 @@
 #ifndef _BITOP_H
 #define _BITOP_H
 
+#include <cassert>
 namespace osl
 {
-
 #ifdef i386
   inline int bsf(unsigned int mask){
-    int ret;
-    __asm__("bsfl %1,%0" : "=r"(ret) : "r"(mask));
-    return ret;
-  }
-#else
-# ifdef __x86_64
-  inline int bsf(unsigned int mask){
+    assert(mask);
     int ret;
     __asm__("bsfl %1,%0" : "=r"(ret) : "r"(mask));
     return ret;
   }
   inline int bsf(unsigned long long mask){
+    assert(mask);
+    unsigned int mask32 = static_cast<unsigned int>(mask);
+    if (mask32)
+      return bsf(mask32);
+    mask32 = static_cast<unsigned int>(mask >> 32);
+    return 32+bsf(mask32);
+  }
+#elif defined __x86_64
+  inline int bsf(unsigned int mask){
+    assert(mask);
+    int ret;
+    __asm__("bsfl %1,%0" : "=r"(ret) : "r"(mask));
+    return ret;
+  }
+  inline int bsf(unsigned long long mask){
+    assert(mask);
     long long ret;
     __asm__("bsfq %1,%0" : "=r"(ret) : "r"(mask));
     return static_cast<int>(ret);
   }
-#  else
+#else
   inline int bsf(unsigned int mask){
+    assert(mask);
     return __builtin_ctzl(mask);
   }
-#  endif
 #endif
 
   inline int countBit(unsigned int mask)
