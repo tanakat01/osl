@@ -64,7 +64,7 @@ OBJS = 	generateAddEffectMoves.o generateDropMoves.o generateAllMoves.o generate
 	dualCheckMateSearcher.o pieceStand.o \
 	tableAnalyzer.o  \
 	boardEffectState.o pieceVector.o proofDisProof.o \
-	boardBitMask.o\
+	boardBitMask.o effectUtil.o \
 	$(patsubst %.o,ppair/%.o,$(PPAIR_OBJS)) \
 	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS)) \
 	$(patsubst %.o,stat/%.o,$(STAT_OBJS))
