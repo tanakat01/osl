@@ -4,8 +4,8 @@
 using namespace osl;
 using namespace osl::checkmate;
 
-class proofDisproofTest : public CppUnit::TestFixture {
-  CPPUNIT_TEST_SUITE(proofDisproofTest);
+class ProofDisproofTest : public CppUnit::TestFixture {
+  CPPUNIT_TEST_SUITE(ProofDisproofTest);
   CPPUNIT_TEST(testFinal);
   CPPUNIT_TEST(testOrder);
   CPPUNIT_TEST_SUITE_END();
@@ -14,9 +14,9 @@ class proofDisproofTest : public CppUnit::TestFixture {
   void testOrder();
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(proofDisproofTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(ProofDisproofTest);
 
-void proofDisproofTest::testOrder()
+void ProofDisproofTest::testOrder()
 {
   CPPUNIT_ASSERT(isBetterForAttack(PawnCheckmate, NoCheckmate));
   CPPUNIT_ASSERT(isBetterForAttack(LoopDetection, PawnCheckmate));
@@ -39,7 +39,7 @@ void proofDisproofTest::testOrder()
   CPPUNIT_ASSERT(isBetterForDefense(Checkmate, BottomPdp));
 }
 
-void proofDisproofTest::testFinal()
+void ProofDisproofTest::testFinal()
 {
   CPPUNIT_ASSERT(isFinal(NoCheckmate));
   CPPUNIT_ASSERT(isFinal(Checkmate));

@@ -78,8 +78,8 @@ disproofNoPromote(State& state, PathEncoding& path,
   const bool result = disproof(state, path, table, target, guide.record);
   if (result)
   {
-    if (isCheckmateFail(target.record->proofDisproof))
-      record->addToSolvedInAttack(target, target.record->proofDisproof);
+    if (isCheckmateFail(target.record->proofDisproof()))
+      record->addToSolvedInAttack(target, target.record->proofDisproof());
     else
       check_assert(target.findLoop(path, table.getTwinTable()));
   }
@@ -118,8 +118,8 @@ disproofDropSibling(State& state, PathEncoding& path, CheckHashRecord *record,
 	disproof(state, path, table, *p, guide.record);
       if (result)
       {
-	if (isCheckmateFail(p->record->proofDisproof))
-	  record->addToSolvedInAttack(*p, p->record->proofDisproof);
+	if (isCheckmateFail(p->record->proofDisproof()))
+	  record->addToSolvedInAttack(*p, p->record->proofDisproof());
 	else
 	  check_assert(p->findLoop(path, table.getTwinTable()));
       }

@@ -183,7 +183,7 @@ void OracleDisproverTest::testAdjustAttack()
   CPPUNIT_ASSERT(! win);
   CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT(record);
-  CPPUNIT_ASSERT(isCheckmateFail(record->proofDisproof));
+  CPPUNIT_ASSERT(isCheckmateFail(record->proofDisproof()));
   DisproofOracleAttack<BLACK> oracle(record);
   OracleDisprover<HashEffectState,CheckHashTable> disprover(table);
 
@@ -357,7 +357,7 @@ static bool isNoCheckmate(const char *org, const char *similar)
   CPPUNIT_ASSERT(! win);
   const CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT(record);
-  CPPUNIT_ASSERT(isCheckmateFail(record->proofDisproof)
+  CPPUNIT_ASSERT(isCheckmateFail(record->proofDisproof())
 		 || record->findLoop(path, table.getTwinTable()));
   CheckTableAnalyzer analyzer(table.getTwinTable());
   CPPUNIT_ASSERT(analyzer.disproofTreeSize(record, hState.getHash(), path, false));
@@ -586,9 +586,9 @@ void OracleDisproverTest::testPawnCheckmate()
   CPPUNIT_ASSERT(! win);
   const CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT(record);
-  CPPUNIT_ASSERT(isCheckmateFail(record->proofDisproof)
+  CPPUNIT_ASSERT(isCheckmateFail(record->proofDisproof())
 		 || record->findLoop(path, table.getTwinTable()));
-  CPPUNIT_ASSERT((PawnCheckmate == record->proofDisproof)
+  CPPUNIT_ASSERT((PawnCheckmate == record->proofDisproof())
 		 || record->filter.isTarget(MoveFlags::NoPromote));
   DisproofOracleAttack<BLACK> oracle(record,path);
 

@@ -82,7 +82,7 @@ static bool isCheckmate(const char *org, const char *similar)
   CPPUNIT_ASSERT(win);
   const CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT(record);
-  CPPUNIT_ASSERT(isCheckmateSuccess(record->proofDisproof));
+  CPPUNIT_ASSERT(isCheckmateSuccess(record->proofDisproof()));
 
   SimpleState state2=CsaString(similar).getInitialState();
   HashEffectState hState2(state2);
@@ -757,7 +757,7 @@ void OracleProverTest::testCheckAfterAttack()
   {
     HashEffectState h2 = hState;
     ApplyMoveOfTurn::doMove(h2, newMove(newPosition(8,9),newPosition(7,9),KING,PTYPE_EMPTY,false,BLACK));
-    ApplyMoveOfTurn::doMove(h2, newDrop(newPosition(9,3),PAWN,WHITE));
+    ApplyMoveOfTurn::doMove(h2, newMove(newPosition(9,9),newPosition(8,9),GOLD,PTYPE_EMPTY,false,WHITE));
     CPPUNIT_ASSERT_EQUAL(false, prover.proofLose(h2, path ,oracle));
   }
 }

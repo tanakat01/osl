@@ -8,19 +8,26 @@ const osl::PieceStand osl::checkmate::
 DisproofPieces::attack(const CheckMoveList& moves, const SimpleState& state,
 		       const PieceStand max)
 {
-  // 作りかけ 10/29/2004
-  CheckMoveList::const_iterator p=moves.begin();
-  assert(p != moves.end());
-  assert(p->record);
-  PieceStand result; // = p->record->disproofPieces();
-  ++p;
-  for (; p!=moves.end(); ++p)
+  PieceStand result = PieceStand();
+  for (CheckMoveList::const_iterator p=moves.begin();
+       p!=moves.end(); ++p)
   {
-    assert(p->record);
-    // twin list も見ないと?
-    // result = result.max(p->record->disproofPieces());
+    assert(p->record || p->flags.isSet(MoveFlags::NoPromote));
+    if (p->record)
+    {
+      if (! isCheckmateFail(p->record->proofDisproof()))
+      {
+	// 打歩詰の場合
+	assert(p->record->proofDisproof() == NoEscape);
+	continue;
+      }
+      check_assert(p->record->hasDisproofPieces()
+		   || (p->record->dump(2),0));
+      result = result.max(p->record->disproofPieces());
+    }
   }
-  ProofPiecesUtil::addMonopolizedPieces(state, alt(state.getTurn()), max, result);
+  ProofPiecesUtil::addMonopolizedPieces(state, alt(state.getTurn()), max, 
+					result);
   return result;
 }
 

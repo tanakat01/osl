@@ -61,9 +61,9 @@ DisproofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
 
   const bool loopFound = record->findLoop(path, table);
   const bool loopToStackFound = findLoopToStack(record->twins);
-  if ((! isCheckmateFail(record->proofDisproof))
+  if ((! isCheckmateFail(record->proofDisproof()))
       && (! loopFound) && (! loopToStackFound)
-      && (! isPawnDropFoul(record->proofDisproof, lastMove)))
+      && (! isPawnDropFoul(record->proofDisproof(), lastMove)))
     throw CorruptCheckTable(record, "! isCheckmateFail in disproof");
 
   // 指手がない時は信用
@@ -80,7 +80,7 @@ DisproofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
     if (! p->record)
       continue;
     const PathEncoding newPath(path, p->move);
-    if (isCheckmateFail(p->record->proofDisproof)
+    if (isCheckmateFail(p->record->proofDisproof())
 	|| p->findLoop(path, table)
 	|| p->record->isVisited
 	|| findLoopToStack(p->record->twins)
@@ -136,7 +136,7 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
     }
   }
 
-  assert(isCheckmateFail(record->proofDisproof)
+  assert(isCheckmateFail(record->proofDisproof())
 	 || findLoopToStack(record->twins)
 	 || record->findLoop(path, table));
 
@@ -154,11 +154,11 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
     return;
   }
   
-  const bool nowLoopDetection = ! isCheckmateFail(record->proofDisproof);
+  const bool nowLoopDetection = ! isCheckmateFail(record->proofDisproof());
 
   for (CheckMoveList::const_iterator p=l.begin(); p!=l.end(); ++p)
   {
-    if ((record->proofDisproof != PawnCheckmate)
+    if ((record->proofDisproof() != PawnCheckmate)
 	&& p->flags.isSet(MoveFlags::NoPromote))
       continue; // NoPromote は試す必要がない
 
@@ -172,18 +172,18 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
       continue;
     const bool loopToStack = findLoopToStack(p->record->twins);
 
-    if (isPawnDropFoul(p->record->proofDisproof, p->move))
+    if (isPawnDropFoul(p->record->proofDisproof(), p->move))
       continue;
 
     // 基本的に Solved マークがついているはず
     if ((! p->flags.isSet(MoveFlags::Solved))
-	&& isCheckmateFail(record->proofDisproof)
+	&& isCheckmateFail(record->proofDisproof())
 	&& (! loopToStack))
     {
       if (isPartialStack)
 	continue;		// 本来はloopToStack だった可能性あり
 #ifdef CHECK_ABSORB_LOOP
-      if (isCheckmateFail(p->record->proofDisproof))
+      if (isCheckmateFail(p->record->proofDisproof()))
       {
 	// CHECK_ABSORB_LOOP 関係で Solved をつけ忘れることがあるらしい
       }
@@ -204,9 +204,9 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
 
     const TwinEntry *loopInNextMove = p->findLoop(path, table);
     // isCheckmateFail だったら子供もそうあるべき
-    if (isCheckmateFail(p->record->proofDisproof))
+    if (isCheckmateFail(p->record->proofDisproof()))
     {
-      if ((! isCheckmateFail(p->record->proofDisproof))
+      if ((! isCheckmateFail(p->record->proofDisproof()))
 	  && (! loopToStack))
       {
 	std::cerr << "path " << path << " -> " << PathEncoding(path, p->move)
@@ -226,7 +226,7 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
     {
       // ループによる反証
       if ((! loopInNextMove)
-	  && (! isCheckmateFail(p->record->proofDisproof))
+	  && (! isCheckmateFail(p->record->proofDisproof()))
 	  && (! loopToStack))
       {
 	// loop detection は isPartialStack の時は確認できなくてもしょうがない

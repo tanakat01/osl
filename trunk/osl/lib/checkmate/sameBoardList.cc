@@ -41,8 +41,8 @@ SameBoardList::setMoreProvable(unsigned int& proofLL, unsigned int& disproofUL,
 #ifdef SAMEBOARDLIST_STAT
   static stat::Ratio ratioDom("SameBoardList: disproof by dominance");
 #endif
-  const unsigned int p = getProof(record.proofDisproof);
-  const unsigned int d = getDisproof(record.proofDisproof);
+  const unsigned int p = getProof(record.proofDisproof());
+  const unsigned int d = getDisproof(record.proofDisproof());
 #ifdef SAMEBOARDLIST_STAT
   ratioDom.add(d == 0);
 #endif
@@ -68,16 +68,14 @@ SameBoardList::setMoreProvable(unsigned int& proofLL, unsigned int& disproofUL,
 void osl::checkmate::
 SameBoardList::setLessProvable(unsigned int& proofUL, unsigned int& disproofLL, 
 			       const CheckHashRecord *& final_by_dominance,
-			       CheckHashRecord *& disproofSimulation,
 			       CheckHashRecord& record)
 {
 #ifdef SAMEBOARDLIST_STAT
   static stat::Ratio ratioDom("SameBoardList: proof by dominance");
-  static stat::Ratio ratio("SameBoardList: disproof by sim");
 #endif	
   // key の方が record より詰みやすい
-  const unsigned int p = getProof(record.proofDisproof);
-  const unsigned int d = getDisproof(record.proofDisproof);
+  const unsigned int p = getProof(record.proofDisproof());
+  const unsigned int d = getDisproof(record.proofDisproof());
 #ifdef SAMEBOARDLIST_STAT
   ratioDom.add(p == 0);
 #endif
@@ -95,13 +93,6 @@ SameBoardList::setLessProvable(unsigned int& proofUL, unsigned int& disproofLL,
   {
     proofUL    = std::min(p, proofUL);
     disproofLL = std::max(d, disproofLL);
-#ifdef SAMEBOARDLIST_STAT
-    ratio.add(d == 0);
-#endif	  
-    if ((! disproofSimulation)
-	&& ((d == 0)
-	    || (! record.twins.empty())))
-      disproofSimulation = &record;
   }
 }
 
@@ -143,7 +134,7 @@ SameBoardList::allocate(const PieceStand& black_stand,
     if (p->stand(BLACK) == black_stand)
     {
       result = &*p;
-      if (isFinal(result->proofDisproof))
+      if (isFinal(result->proofDisproof()))
 	return result;
       if ((proofUL == 0) || (disproofUL == 0))
 	break;
@@ -154,9 +145,9 @@ SameBoardList::allocate(const PieceStand& black_stand,
     if (p->hasProofPieces()
 	&& attack_stand.hasMoreThan<BLACK>(p->proofPieces()))
     {
-      assert(isCheckmateSuccess(p->proofDisproof));
+      assert(isCheckmateSuccess(p->proofDisproof()));
       proofUL = 0;		// 詰
-      disproofLL = getDisproof(p->proofDisproof);
+      disproofLL = getDisproof(p->proofDisproof());
       final_by_dominance = &*p;
       if (result)
 	break;
@@ -176,8 +167,7 @@ SameBoardList::allocate(const PieceStand& black_stand,
     else if ((! p->isVisited)
 	     && (black_stand.template hasMoreThan<Attacker>(p->stand(BLACK))))
     {
-      setLessProvable(proofUL, disproofLL, final_by_dominance, 
-		      disproofSimulation, *p);
+      setLessProvable(proofUL, disproofLL, final_by_dominance, *p);
     }
   }
   if (result)
@@ -196,38 +186,20 @@ SameBoardList::allocate(const PieceStand& black_stand,
   }
   if (proofUL == 0)
   {
-    assert(disproofUL && final_by_dominance);
-    assert(disproofLL > DISPROOF_LIMIT);
-    result->proofDisproof = makeProofDisproof(proofUL, disproofLL);
-    check_assert(final_by_dominance->hasProofPieces());
-    result->setProofPieces(final_by_dominance->proofPieces());
-    result->setFinalByDominance
-      (final_by_dominance->finalByDominance() 
-       ? final_by_dominance->finalByDominance() : final_by_dominance);
-    check_assert(! result->finalByDominance()->finalByDominance());
-    result->bestMove = final_by_dominance->bestMove;
+    assert(disproofUL);
+    result->setProofByDominance(disproofLL, final_by_dominance);
     return result;
   }
   if (disproofUL == 0)
   {
-    assert(proofLL > PROOF_LIMIT);
-    result->proofDisproof = makeProofDisproof(proofLL, disproofUL);
-    assert(final_by_dominance);
-    assert(isCheckmateFail(final_by_dominance->proofDisproof));
-
-    result->setFinalByDominance
-      (final_by_dominance->finalByDominance() 
-       ? final_by_dominance->finalByDominance() : final_by_dominance);
-    check_assert((! result->finalByDominance()->finalByDominance())
-		 || (final_by_dominance->dump(),0));
-    result->bestMove = final_by_dominance->bestMove;
-
+    assert(proofUL);
+    result->setDisproofByDominance(proofLL, final_by_dominance);
     return result;
   }
   assert(proofLL);
   assert(disproofLL);
   // TODO: loop がらみのlower limit は不当に高い場合がある?
-  result->proofDisproof = makeProofDisproof(proofLL, disproofLL);
+  result->setProofDisproof(makeProofDisproof(proofLL, disproofLL));
   result->disproofSimulation = disproofSimulation;
   if (ineffectiveDropLoop)
     result->setLoopDetection(path, ineffectiveDropLoop);
@@ -252,9 +224,9 @@ SameBoardList::update(CheckHashRecord& record, const PathEncoding& path)
   static stat::Ratio ratio("SameBoardList: skip update by ancestor");
 #endif
   unsigned int proofUL=PROOF_MAX; // upper limit
-  unsigned int proofLL=getProof(record.proofDisproof);	// lower limit
+  unsigned int proofLL=getProof(record.proofDisproof());	// lower limit
   unsigned int disproofUL=DISPROOF_MAX;
-  unsigned int disproofLL=getDisproof(record.proofDisproof);
+  unsigned int disproofLL=getDisproof(record.proofDisproof());
   check_assert(proofLL);
   check_assert(disproofLL);
   const PieceStand black_stand = record.stand(BLACK);
@@ -278,9 +250,9 @@ SameBoardList::update(CheckHashRecord& record, const PathEncoding& path)
     if (p->hasProofPieces()
 	&& attack_stand.hasMoreThan<BLACK>(p->proofPieces()))
     {
-      assert(isCheckmateSuccess(p->proofDisproof));
+      assert(isCheckmateSuccess(p->proofDisproof()));
       proofUL = 0;		// 詰
-      disproofLL = getDisproof(p->proofDisproof);
+      disproofLL = getDisproof(p->proofDisproof());
       final_by_dominance = &*p;
       break;
     }
@@ -307,8 +279,7 @@ SameBoardList::update(CheckHashRecord& record, const PathEncoding& path)
 	     && (black_stand
 		 .template hasMoreThan<Attacker>(p->stand(BLACK))))
     {
-      setLessProvable(proofUL, disproofLL, final_by_dominance, 
-		      record.disproofSimulation, *p);
+      setLessProvable(proofUL, disproofLL, final_by_dominance, *p);
     }
   }
 #ifdef CHECKMATE_DEBUG
@@ -317,47 +288,19 @@ SameBoardList::update(CheckHashRecord& record, const PathEncoding& path)
   if (proofUL == 0)
   {
     check_assert(disproofUL);
-    check_assert(final_by_dominance);
-    check_assert(disproofLL > DISPROOF_LIMIT);
-    record.proofDisproof = makeProofDisproof(proofUL, disproofLL);
-    check_assert(isCheckmateSuccess(final_by_dominance->proofDisproof));
-    record.bestMove = final_by_dominance->bestMove;
-    record.setProofPieces(final_by_dominance->proofPieces());
-    record.setFinalByDominance(final_by_dominance->finalByDominance()
-			       ? final_by_dominance->finalByDominance() 
-			       : final_by_dominance);
+    record.setProofByDominance(disproofLL, final_by_dominance);
     return;
   }
   if (disproofUL == 0)
   {
-    check_assert(proofLL > PROOF_LIMIT);
-    check_assert(final_by_dominance);
-    record.proofDisproof = makeProofDisproof(proofLL, disproofUL);
-    check_assert(isCheckmateFail(final_by_dominance->proofDisproof));
-
-    record.bestMove = final_by_dominance->bestMove;
-    record.setFinalByDominance(final_by_dominance->finalByDominance()
-			       ? final_by_dominance->finalByDominance() 
-			       : final_by_dominance);
+    check_assert(proofUL);
+    record.setDisproofByDominance(proofLL, final_by_dominance);
     return;
   }
   check_assert(proofUL);
   check_assert(disproofUL);
   // TODO: loop がらみのlower limit は不当に高い場合がある?
-  record.proofDisproof
-    = makeProofDisproof(proofLL, disproofLL);
-#if 0
-  if (isAttack)
-  {
-    record.proofDisproof
-      = makeProofDisproof(getProof(record.proofDisproof), disproofLL);
-  }
-  else
-  {
-    record.proofDisproof
-      = makeProofDisproof(proofLL, getDisproof(record.proofDisproof));
-  }
-#endif
+  record.setProofDisproof(proofLL, disproofLL);
 }
 
 /* ------------------------------------------------------------------------- */

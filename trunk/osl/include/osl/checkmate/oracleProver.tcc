@@ -82,7 +82,7 @@ proofWin(State& state, const PathEncoding& rootPath,
     CheckTableUtil::allocate(record, table, state.getHash(), 
 			     white_stand, path, root);
   }
-  if (! isFinal(record->proofDisproof)
+  if (! isFinal(record->proofDisproof())
       && (! record->findLoop(path, table.getTwinTable())))
   {
     const bool visitedBeforeAttack = record->isVisited;
@@ -91,7 +91,7 @@ proofWin(State& state, const PathEncoding& rootPath,
     attack<P>(record, oracle);
     record->isVisited = visitedBeforeAttack;
   }
-  if (isCheckmateSuccess(record->proofDisproof))
+  if (isCheckmateSuccess(record->proofDisproof()))
   {
     check_assert(record->hasBestMove());
     bestMove = record->getBestMove()->move;
@@ -124,7 +124,7 @@ proofLose(State& state, const PathEncoding& rootPath,
   }
   if (record->findLoop(path, table.getTwinTable()))
     return false;
-  if (! isFinal(record->proofDisproof))
+  if (! isFinal(record->proofDisproof()))
   {
     const bool visitedBeforeDefense = record->isVisited;
     CheckmateRecorder::setNextMove(0);
@@ -132,9 +132,9 @@ proofLose(State& state, const PathEncoding& rootPath,
     defense<P>(record, oracle);
     record->isVisited = visitedBeforeDefense;
   }
-  if (isPawnDropFoul(record->proofDisproof, lastMove))
+  if (isPawnDropFoul(record->proofDisproof(), lastMove))
     return false;
-  return isCheckmateSuccess(record->proofDisproof);
+  return isCheckmateSuccess(record->proofDisproof());
 }
 
 template <class State, class Table>
@@ -149,7 +149,7 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
   check_assert(oracle.isValid());
   check_assert(state->getTurn() == P);
   check_assert(record);
-  check_assert(! isFinal(record->proofDisproof));
+  check_assert(! isFinal(record->proofDisproof()));
   check_assert(! record->findLoop(path, table.getTwinTable()));
   check_assert(! record->isVisited);
   record->isVisited = true;
@@ -183,7 +183,7 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
     }
   }
   if (! record->hasBestMove()) // 合法な王手でなかった場合など
-    return;
+    goto failure_end;
 
   check_assert(record->hasBestMove()
 	       && (record->getBestMove()->move == checkMove));
@@ -196,7 +196,7 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
   if ((! record->getBestMove()->record->isVisited)
       && (! record->getBestMove()->findLoop(path, table.getTwinTable())))
   {
-    const ProofDisproof& pdp = record->getBestMove()->record->proofDisproof;
+    const ProofDisproof& pdp = record->getBestMove()->record->proofDisproof();
     if (! isFinal(pdp))
     {
       OracleProverDefense<P,OracleProver> 
@@ -213,6 +213,17 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
     }
   }
   record->bestMove = 0;
+failure_end:
+  if (record->moves.empty())
+  {
+    record->setDisproofPieces(DisproofPieces::leaf(*state, alt(P), 
+						   record->stand(alt(P))));
+    record->template propagateNoCheckmate<P>(NoCheckmate);
+  }
+  else
+  {
+    record->setProofDisproof(1, std::max(1u, record->moves.size()));
+  }
   return;
 }
 
@@ -228,20 +239,16 @@ defense(CheckHashRecord *record, ProofOracleDefense<P> oracle)
   check_assert(oracle.isValid());
   check_assert(record);
   check_assert(! record->findLoop(path, table.getTwinTable()));
-  check_assert(! isFinal(record->proofDisproof));
+  check_assert(! isFinal(record->proofDisproof()));
   check_assert(! record->isVisited);
   record->isVisited = true;
 
   const Position attackKingPosition=(*state).template getKingPosition<P>();
   const Position defenseKingPosition=(*state).template getKingPosition<PlayerTraits<P>::opponent>();
   // 王手をかけたら自玉が取られる状態 or 王手になっていなかった場合
-  // (oracle なのでありうる)
-  if (state->hasEffectBy(alt(P),attackKingPosition)
-      || (! state->hasEffectBy(P,defenseKingPosition)))
-  {
-    record->proofDisproof = NoCheckmate;
-    return;
-  }
+  // 今はないはず
+  check_assert((! state->hasEffectBy(alt(P),attackKingPosition))
+	       && state->hasEffectBy(P,defenseKingPosition));
 
   if (record->needMoveGeneration())
   {
@@ -249,11 +256,11 @@ defense(CheckHashRecord *record, ProofOracleDefense<P> oracle)
     if (record->moves.empty()) 
     {
       record->setProofPieces(ProofPieces::leaf(*state, P, record->stand(P)));
-      record->proofDisproof = NoEscape;
+      record->template propagateCheckmate<P>(NoEscape);
       return;
     }
   }
-  record->proofDisproof = makeProofDisproof(record->moves.size(), 1);
+  record->setProofDisproof(record->moves.size(), 1);
 examine_moves:
   int proved = 0, failed = 0;
   for (CheckMoveList::iterator p=record->moves.begin(); 
@@ -279,7 +286,7 @@ examine_moves:
       record->template setLoopDetectionTryMerge<P>(path, *p, loop->loopTo);
       return;
     }
-    const ProofDisproof& pdp = p->record->proofDisproof;
+    const ProofDisproof& pdp = p->record->proofDisproof();
     if (! isFinal(pdp))
     {
       ProofOracleAttack<P> newOracle = oracle.expandOracle(p->move);
@@ -306,7 +313,7 @@ examine_moves:
       continue;
     }
     ++proved;
-    record->addToSolvedInDefense(*p, p->record->proofDisproof);
+    record->addToSolvedInDefense(*p, p->record->proofDisproof());
   }
   if (failed && (proved == 0))
   {
@@ -330,7 +337,7 @@ examine_moves:
   record->setProofPieces(ProofPieces::defense(record->moves, *state,
 					      record->stand(P)));
   record->template propagateCheckmate<P>(record->bestResultInSolved);
-  check_assert(isCheckmateSuccess(record->proofDisproof));
+  check_assert(isCheckmateSuccess(record->proofDisproof()));
   return;
 }
 

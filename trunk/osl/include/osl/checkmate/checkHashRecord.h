@@ -9,6 +9,7 @@
 #include "osl/checkmate/twinList.h"
 #include "osl/checkmate/twinTable.h"
 #include "osl/checkmate/proofPieces.h"
+#include "osl/checkmate/disproofPieces.h"
 #include "osl/pieceStand.h"
 #include "osl/move.h"
 
@@ -51,7 +52,9 @@ namespace osl
      */
     struct CheckHashRecord
     {
-      ProofDisproof proofDisproof;
+    private:
+      ProofDisproof proof_disproof;
+    public:
       /** 手番に*否定的*な結果が判明した指手の中で最も都合が良い結果.
        * 但し， LoopDetection は除く
        * TODO: メモリ節約: proof/disproof のどちらかは省略可
@@ -76,8 +79,8 @@ namespace osl
     private:
       /** 現在の局面の持駒 */
       PieceStand black_stand, white_stand;
-      /** 証明駒: 詰の場合のみセットされる */
-      PieceStand proof_pieces;
+      /** 証明駒または反証駒: 詰(不詰)の場合のみセットされる */
+      PieceStand proof_disproof_pieces;
     public:
       /** root からの最短パスの距離 */
       signed short distance;
@@ -91,8 +94,11 @@ namespace osl
       /** 探索中に書き換えられる */
       bool isVisited;
     private:
-      /** proof pieces をセットしたら真. */
-      bool valid_proof_pieces;
+      enum ProofPiecesType {
+	UNSET = 0, PROOF, DISPROOF,
+      };
+      /** proof (disproof) pieces をセットしたかどうか. */
+      char proof_pieces_type;
     public:
       /** proofDisproof の初期値. 優越関係が見つかったら上書きされる */
       static ProofDisproof initialProofDisproof() 
@@ -100,31 +106,72 @@ namespace osl
 	return makeProofDisproof(1,1);
       }
       CheckHashRecord() 
-	: proofDisproof(initialProofDisproof()), bestResultInSolved(BottomPdp),
+	: proof_disproof(initialProofDisproof()), bestResultInSolved(BottomPdp),
 	  bestMove(0), parent(0), final_by_dominance(0), sameBoards(0),
 	  disproofSimulation(0),
 	  distance(0), isConfluence(false),
-	  useMaxInsteadOfSum(false), isVisited(false), valid_proof_pieces(false)
+	  useMaxInsteadOfSum(false), isVisited(false), 
+	  proof_pieces_type(UNSET)
       {
       }
       CheckHashRecord(PieceStand black, PieceStand white)
-	: proofDisproof(initialProofDisproof()), bestResultInSolved(BottomPdp),
+	: proof_disproof(initialProofDisproof()), bestResultInSolved(BottomPdp),
 	  bestMove(0), parent(0), final_by_dominance(0), sameBoards(0),
 	  disproofSimulation(0),
 	  black_stand(black), white_stand(white),
 	  distance(0), isConfluence(false),
-	  useMaxInsteadOfSum(false), isVisited(false), valid_proof_pieces(false)
+	  useMaxInsteadOfSum(false), isVisited(false), 
+	  proof_pieces_type(UNSET)
       {
       }
       ~CheckHashRecord();
 
+      void setProofDisproof(const ProofDisproof& pdp)
+      {
+	check_assert(! isFinal(pdp));
+	proof_disproof = pdp;
+      }
+      void setProofDisproof(unsigned int proof, unsigned int disproof)
+      {
+	check_assert(proof && disproof);
+	setProofDisproof(makeProofDisproof(proof, disproof));
+      }
+      const ProofDisproof& proofDisproof() const { return proof_disproof; }
+
+      void setProofByDominance(unsigned int disproof, 
+			       const CheckHashRecord *final_by_dominance)
+      {
+	assert(disproof > DISPROOF_LIMIT);
+	assert(final_by_dominance);
+	proof_disproof = makeProofDisproof(0, disproof);
+	check_assert(final_by_dominance->hasProofPieces());
+	setProofPieces(final_by_dominance->proofPieces());
+	setFinalByDominance(final_by_dominance->finalByDominance() 
+			    ? final_by_dominance->finalByDominance() : final_by_dominance);
+	check_assert(! finalByDominance()->finalByDominance());
+	bestMove = final_by_dominance->bestMove;
+      }
+      void setDisproofByDominance(unsigned int proof,
+				  const CheckHashRecord *final_by_dominance)
+      {
+	assert(proof > PROOF_LIMIT);
+	proof_disproof = makeProofDisproof(proof, 0);
+	assert(isCheckmateFail(final_by_dominance->proofDisproof()));
+	check_assert(final_by_dominance->hasDisproofPieces()
+		     || (final_by_dominance->dump(), 0));
+	setDisproofPieces(final_by_dominance->disproofPieces());
+	setFinalByDominance
+	  (final_by_dominance->finalByDominance() 
+	   ? final_by_dominance->finalByDominance() : final_by_dominance);
+	check_assert((! finalByDominance()->finalByDominance())
+		     || (final_by_dominance->dump(),0));
+	bestMove = final_by_dominance->bestMove;
+      }
       void setFinalByDominance(const CheckHashRecord *dominance) 
       { 
 	check_assert((dominance == 0) || dominance->final_by_dominance == 0);
-	// 証明駒をセットしてから
-	check_assert((dominance == 0) 
-		     || (! isCheckmateSuccess(dominance->proofDisproof))
-		     || valid_proof_pieces);
+	// 証明駒/反証駒をセットしてから
+	check_assert((dominance == 0) || proof_pieces_type);
 	final_by_dominance = dominance;
       }
 
@@ -138,10 +185,11 @@ namespace osl
       }
       void setProofPieces(PieceStand new_stand)
       {
-	assert(! valid_proof_pieces);
-	valid_proof_pieces = true;
-	proof_pieces = new_stand;
+	assert(proof_pieces_type == UNSET);
+	proof_pieces_type = PROOF;
+	proof_disproof_pieces = new_stand;
       }
+      /** bestMove をもとに証明駒を設定 */
       void setProofPiecesAttack(Player attacker)
       {
 	check_assert(bestMove && bestMove->record);
@@ -151,11 +199,33 @@ namespace osl
 				stand(attacker));
 	setProofPieces(proof_pieces);
       }
-      bool hasProofPieces() const { return valid_proof_pieces; }
+      void setDisproofPieces(PieceStand new_stand)
+      {
+	assert(proof_pieces_type == UNSET);
+	proof_pieces_type = DISPROOF;
+	proof_disproof_pieces = new_stand;
+      }
+      /** bestMove をもとに反証駒を設定 */
+      void setDisproofPiecesDefense(Player defense)
+      {
+	check_assert(bestMove && bestMove->record);
+	check_assert(bestMove->record->hasDisproofPieces());
+	const PieceStand disproof_pieces 
+	  = DisproofPieces::defense(bestMove->record->disproofPieces(), bestMove->move,
+				    stand(defense));
+	setDisproofPieces(disproof_pieces);
+      }
+      bool hasProofPieces() const { return proof_pieces_type == PROOF; }
+      bool hasDisproofPieces() const { return proof_pieces_type == DISPROOF; }
       const PieceStand proofPieces() const 
       {
-	assert(valid_proof_pieces);
-	return proof_pieces; 
+	check_assert(proof_pieces_type == PROOF);
+	return proof_disproof_pieces; 
+      }
+      const PieceStand disproofPieces() const 
+      {
+	check_assert(proof_pieces_type == DISPROOF);
+	return proof_disproof_pieces; 
       }
       bool hasBestMove() const { return bestMove; }
       CheckMove* getBestMove()
@@ -187,7 +257,7 @@ namespace osl
       void propagateCheckmate(ProofDisproof pdp)
       {
 	check_assert(getProof(pdp)==0);
-	proofDisproof = pdp;
+	proof_disproof = pdp;
 #ifdef CHECK_PROPAGATE_BY_DOMINANCE
 	if (sameBoards)
 	  propagateCheckmateRecursive<Attacker>();
@@ -199,16 +269,11 @@ namespace osl
       {
 	check_assert(getDisproof(pdp)==0);
 	check_assert(pdp != LoopDetection);
-	proofDisproof = pdp;
+	proof_disproof = pdp;
 #ifdef CHECK_PROPAGATE_BY_DOMINANCE
 	if (sameBoards)
 	  propagateNoCheckmateRecursive<Attacker>();
 #endif
-      }
-      void setProofDisproof(unsigned int proof, unsigned int disproof)
-      {
-	check_assert(proof && disproof);
-	proofDisproof = makeProofDisproof(proof, disproof);
       }
     public:
       /** 親が等しいことを確認 */
@@ -286,7 +351,7 @@ namespace osl
       {
 	check_assert(std::find(moves.begin(), moves.end(), move) != moves.end());
 	check_assert(isFinal(pdp));
-	check_assert(isFinal(move.record->proofDisproof));
+	check_assert(isFinal(move.record->proofDisproof()));
 	check_assert(pdp != LoopDetection);
 	if (isAttack)
 	  updateBestResultInSolvedAttack(pdp);
@@ -308,8 +373,8 @@ namespace osl
       void setLoopDetection(const PathEncoding& path, const CheckMove& move,
 			    const CheckHashRecord *loopTo)
       {
-	check_assert(! isFinal(proofDisproof));
-	proofDisproof = CheckUnknown;
+	check_assert(! isFinal(proofDisproof()));
+	proof_disproof = CheckUnknown;
 	twins.addLoopDetection(path, move, loopTo);
       }
       template <Player Attacker>

@@ -80,7 +80,7 @@ ShowAllTree::show(const CheckHashRecord *record,
     return;
   }
   if ((! expandFinalState) 
-      && (isFinal(record->proofDisproof)
+      && (isFinal(record->proofDisproof())
 	  || (! record->twins.empty())))
   {
     // writer.writeln("final");
@@ -108,7 +108,7 @@ ShowAllTree::show(const CheckHashRecord *record,
 	 p!=record->moves.end(); ++p)
     {
       if (! isTerminal(p->record))
-	m.insert(std::make_pair(getProof(p->record->proofDisproof), &*p));
+	m.insert(std::make_pair(getProof(p->record->proofDisproof()), &*p));
     }
     for (CheckMoveMap::const_iterator p=m.begin(); p!=m.end(); ++p)
     {

@@ -114,7 +114,7 @@ proofSibling(State& state, PathEncoding& path, CheckHashRecord *record,
       const bool result =
 	proof(state, path, table, *p, guide.record);
       if (result)
-	record->addToSolvedInDefense(*p, p->record->proofDisproof);
+	record->addToSolvedInDefense(*p, p->record->proofDisproof());
 #ifdef CHECKMATE_DEBUG
       proven.add(result);
 #endif

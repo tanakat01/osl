@@ -104,7 +104,7 @@ namespace osl
        *   0 以外で渡すと attack の中でテーブルをひかずに利用する
        *   0 で渡すと attack の中で新たにレコードを作った場合そのポインタが帰る
        *   ポインタの参照なので注意
-       *   ProofDisproof は record->proofDisproof に格納されて帰る
+       *   ProofDisproof は record->proofDisproof() に格納されて帰る
        * @param parent 親ノードのポインタ。合流チェック用。
        */
       template <Player P>
@@ -116,7 +116,7 @@ namespace osl
        * @param record そのノードの CheckHashRecord のデータ
        *   0 以外で渡すと attack の中でテーブルをひかずに利用する
        *   0 で渡すと attack の中で新たにレコードを作った場合そのポインタが帰る
-       *   ProofDisproof は record->proofDisproof に格納されて帰る
+       *   ProofDisproof は record->proofDisproof() に格納されて帰る
        */
       template <Player P>
       void defense(unsigned int proofLimit, unsigned int disproofLimit,

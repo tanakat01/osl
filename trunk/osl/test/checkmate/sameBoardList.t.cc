@@ -87,11 +87,11 @@ void SameBoardListTest::testAllocateBlack()
     = table.allocate<BLACK>(state.getHash().blackStand(), white_stand,
 			    path_black, counter);
   CPPUNIT_ASSERT(record);
-  CPPUNIT_ASSERT_EQUAL(1u, getProof(record->proofDisproof));
-  CPPUNIT_ASSERT_EQUAL(1u, getDisproof(record->proofDisproof));
+  CPPUNIT_ASSERT_EQUAL(1u, getProof(record->proofDisproof()));
+  CPPUNIT_ASSERT_EQUAL(1u, getDisproof(record->proofDisproof()));
   CPPUNIT_ASSERT_EQUAL((size_t)1u, counter);
 
-  record->proofDisproof = normalPdp;
+  record->setProofDisproof(normalPdp);
 
   HashEffectState state2(CsaString( // 先手の歩が1枚少ない
 			   "P1+NY+TO *  *  *  * -OU-KE-KY\n"
@@ -115,8 +115,8 @@ void SameBoardListTest::testAllocateBlack()
   CPPUNIT_ASSERT(record2 != record);
   CPPUNIT_ASSERT_EQUAL((size_t)2u, counter);
 
-  CPPUNIT_ASSERT_EQUAL(3u, getProof(record2->proofDisproof));
-  CPPUNIT_ASSERT_EQUAL(1u, getDisproof(record2->proofDisproof));
+  CPPUNIT_ASSERT_EQUAL(3u, getProof(record2->proofDisproof()));
+  CPPUNIT_ASSERT_EQUAL(1u, getDisproof(record2->proofDisproof()));
 
   HashEffectState state3(CsaString( // 後手の歩が1枚少ない
 			   "P1+NY+TO *  *  *  * -OU-KE-KY\n"
@@ -138,49 +138,54 @@ void SameBoardListTest::testAllocateBlack()
 			    path_black, counter);
   CPPUNIT_ASSERT(record3);
   CPPUNIT_ASSERT(record3 != record);
-  CPPUNIT_ASSERT_EQUAL(1u, getProof(record3->proofDisproof));
-  CPPUNIT_ASSERT_EQUAL(5u, getDisproof(record3->proofDisproof));
+  CPPUNIT_ASSERT_EQUAL(1u, getProof(record3->proofDisproof()));
+  CPPUNIT_ASSERT_EQUAL(5u, getDisproof(record3->proofDisproof()));
   CPPUNIT_ASSERT_EQUAL((size_t)3u, counter);
 
   // propagate test
 
   record3->setProofPieces(record3->stand(BLACK));
   record3->propagateCheckmate<BLACK>(Checkmate);
-  CPPUNIT_ASSERT_EQUAL(Checkmate, record3->proofDisproof);
-  CPPUNIT_ASSERT(record2->proofDisproof != Checkmate);
-  CPPUNIT_ASSERT(record->proofDisproof != Checkmate);
+  CPPUNIT_ASSERT_EQUAL(Checkmate, record3->proofDisproof());
+  CPPUNIT_ASSERT(record2->proofDisproof() != Checkmate);
+  CPPUNIT_ASSERT(record->proofDisproof() != Checkmate);
   
   record2->setProofPieces(record2->stand(BLACK));
   record2->propagateCheckmate<BLACK>(Checkmate);
-  CPPUNIT_ASSERT_EQUAL(Checkmate, record2->proofDisproof);
-  CPPUNIT_ASSERT_EQUAL(Checkmate, record->proofDisproof);
+  CPPUNIT_ASSERT_EQUAL(Checkmate, record2->proofDisproof());
+  CPPUNIT_ASSERT_EQUAL(Checkmate, record->proofDisproof());
 
   // reset
   SameBoardList *same_boards = record->sameBoards;
   *record  = CheckHashRecord(record->stand(BLACK),  record->stand(WHITE));
   *record2 = CheckHashRecord(record2->stand(BLACK), record2->stand(WHITE));
   *record3 = CheckHashRecord(record3->stand(BLACK), record3->stand(WHITE));
-  record->proofDisproof = record2->proofDisproof = record3->proofDisproof
-    = normalPdp;
+  record->setProofDisproof(normalPdp);
+  record2->setProofDisproof(normalPdp);
+  record3->setProofDisproof(normalPdp);
   record->sameBoards = record2->sameBoards = record->sameBoards
     = same_boards;
   
   record->setProofPieces(record->stand(BLACK));
   record->propagateCheckmate<BLACK>(Checkmate);
-  CPPUNIT_ASSERT_EQUAL(Checkmate, record->proofDisproof);
-  CPPUNIT_ASSERT_EQUAL(normalPdp, record2->proofDisproof);
-  CPPUNIT_ASSERT_EQUAL(Checkmate, record3->proofDisproof);
+  CPPUNIT_ASSERT_EQUAL(Checkmate, record->proofDisproof());
+  CPPUNIT_ASSERT_EQUAL(normalPdp, record2->proofDisproof());
+  CPPUNIT_ASSERT_EQUAL(Checkmate, record3->proofDisproof());
 
-  record->proofDisproof = record2->proofDisproof = record3->proofDisproof
-    = normalPdp;
-  record->setFinalByDominance(0);
-  record2->setFinalByDominance(0);
-  record3->setFinalByDominance(0);
+  *record  = CheckHashRecord(record->stand(BLACK),  record->stand(WHITE));
+  *record2 = CheckHashRecord(record2->stand(BLACK), record2->stand(WHITE));
+  *record3 = CheckHashRecord(record3->stand(BLACK), record3->stand(WHITE));
+  record->setProofDisproof(normalPdp);
+  record2->setProofDisproof(normalPdp);
+  record3->setProofDisproof(normalPdp);
+  record->sameBoards = record2->sameBoards = record->sameBoards
+    = same_boards;
 
+  record->setDisproofPieces(record->stand(WHITE));
   record->propagateNoCheckmate<BLACK>(NoCheckmate);
-  CPPUNIT_ASSERT_EQUAL(NoCheckmate, record->proofDisproof);
-  CPPUNIT_ASSERT_EQUAL(NoCheckmate, record2->proofDisproof);
-  CPPUNIT_ASSERT_EQUAL(normalPdp, record3->proofDisproof);
+  CPPUNIT_ASSERT_EQUAL(NoCheckmate, record->proofDisproof());
+  CPPUNIT_ASSERT_EQUAL(NoCheckmate, record2->proofDisproof());
+  CPPUNIT_ASSERT_EQUAL(normalPdp, record3->proofDisproof());
 }
 
 /** 後手番 */
@@ -208,10 +213,10 @@ void SameBoardListTest::testAllocateWhite()
     = table.allocate<WHITE>(state.getHash().blackStand(), white_stand,
 			    path_white, counter);
   CPPUNIT_ASSERT(record);
-  CPPUNIT_ASSERT_EQUAL(1u, getProof(record->proofDisproof));
-  CPPUNIT_ASSERT_EQUAL(1u, getDisproof(record->proofDisproof));
+  CPPUNIT_ASSERT_EQUAL(1u, getProof(record->proofDisproof()));
+  CPPUNIT_ASSERT_EQUAL(1u, getDisproof(record->proofDisproof()));
   CPPUNIT_ASSERT_EQUAL((size_t)1u, counter);
-  record->proofDisproof = makeProofDisproof(3,5);
+  record->setProofDisproof(3,5);
 
   HashEffectState state2(CsaString( // 先手の歩が1枚少ない
 			   "P1+NY+TO *  *  *  * -OU-KE-KY\n"
@@ -233,8 +238,8 @@ void SameBoardListTest::testAllocateWhite()
 			    path_white, counter);
   CPPUNIT_ASSERT(record2);
   CPPUNIT_ASSERT(record2 != record);
-  CPPUNIT_ASSERT_EQUAL(1u, getProof(record2->proofDisproof));
-  CPPUNIT_ASSERT_EQUAL(5u, getDisproof(record2->proofDisproof));
+  CPPUNIT_ASSERT_EQUAL(1u, getProof(record2->proofDisproof()));
+  CPPUNIT_ASSERT_EQUAL(5u, getDisproof(record2->proofDisproof()));
   CPPUNIT_ASSERT_EQUAL((size_t)2u, counter);
 
   HashEffectState state3(CsaString( // 後手の歩が1枚少ない
@@ -257,48 +262,53 @@ void SameBoardListTest::testAllocateWhite()
 			    path_white, counter);
   CPPUNIT_ASSERT(record3);
   CPPUNIT_ASSERT(record3 != record);
-  CPPUNIT_ASSERT_EQUAL(3u, getProof(record3->proofDisproof));
-  CPPUNIT_ASSERT_EQUAL(1u, getDisproof(record3->proofDisproof));
+  CPPUNIT_ASSERT_EQUAL(3u, getProof(record3->proofDisproof()));
+  CPPUNIT_ASSERT_EQUAL(1u, getDisproof(record3->proofDisproof()));
   CPPUNIT_ASSERT_EQUAL((size_t)3u, counter);
 
   // propagate test
   record2->setProofPieces(record2->stand(WHITE));
   record2->propagateCheckmate<WHITE>(Checkmate);
-  CPPUNIT_ASSERT_EQUAL(Checkmate, record2->proofDisproof);
-  CPPUNIT_ASSERT(record3->proofDisproof != Checkmate);
-  CPPUNIT_ASSERT(record->proofDisproof != Checkmate);
+  CPPUNIT_ASSERT_EQUAL(Checkmate, record2->proofDisproof());
+  CPPUNIT_ASSERT(record3->proofDisproof() != Checkmate);
+  CPPUNIT_ASSERT(record->proofDisproof() != Checkmate);
   
   record3->setProofPieces(record3->stand(WHITE));
   record3->propagateCheckmate<WHITE>(Checkmate);
-  CPPUNIT_ASSERT_EQUAL(Checkmate, record3->proofDisproof);
-  CPPUNIT_ASSERT_EQUAL(Checkmate, record->proofDisproof);
+  CPPUNIT_ASSERT_EQUAL(Checkmate, record3->proofDisproof());
+  CPPUNIT_ASSERT_EQUAL(Checkmate, record->proofDisproof());
 
   // reset
   SameBoardList *same_boards = record->sameBoards;
   *record  = CheckHashRecord(record->stand(BLACK),  record->stand(WHITE));
   *record2 = CheckHashRecord(record2->stand(BLACK), record2->stand(WHITE));
   *record3 = CheckHashRecord(record3->stand(BLACK), record3->stand(WHITE));
-  record->proofDisproof = record2->proofDisproof = record3->proofDisproof
-    = normalPdp;
+  record->setProofDisproof(normalPdp);
+  record2->setProofDisproof(normalPdp);
+  record3->setProofDisproof(normalPdp);
   record->sameBoards = record2->sameBoards = record->sameBoards
     = same_boards;
   
   record->setProofPieces(record->stand(WHITE));
   record->propagateCheckmate<WHITE>(Checkmate);
-  CPPUNIT_ASSERT_EQUAL(Checkmate, record->proofDisproof);
-  CPPUNIT_ASSERT_EQUAL(Checkmate, record2->proofDisproof);
-  CPPUNIT_ASSERT_EQUAL(normalPdp, record3->proofDisproof);
+  CPPUNIT_ASSERT_EQUAL(Checkmate, record->proofDisproof());
+  CPPUNIT_ASSERT_EQUAL(Checkmate, record2->proofDisproof());
+  CPPUNIT_ASSERT_EQUAL(normalPdp, record3->proofDisproof());
 
-  record->proofDisproof = record2->proofDisproof = record3->proofDisproof
-    = normalPdp;
-  record->setFinalByDominance(0);
-  record2->setFinalByDominance(0);
-  record3->setFinalByDominance(0);
+  *record  = CheckHashRecord(record->stand(BLACK),  record->stand(WHITE));
+  *record2 = CheckHashRecord(record2->stand(BLACK), record2->stand(WHITE));
+  *record3 = CheckHashRecord(record3->stand(BLACK), record3->stand(WHITE));
+  record->setProofDisproof(normalPdp);
+  record2->setProofDisproof(normalPdp);
+  record3->setProofDisproof(normalPdp);
+  record->sameBoards = record2->sameBoards = record->sameBoards
+    = same_boards;
 
+  record->setDisproofPieces(record->stand(BLACK));
   record->propagateNoCheckmate<WHITE>(NoCheckmate);
-  CPPUNIT_ASSERT_EQUAL(NoCheckmate, record->proofDisproof);
-  CPPUNIT_ASSERT_EQUAL(normalPdp, record2->proofDisproof);
-  CPPUNIT_ASSERT_EQUAL(NoCheckmate, record3->proofDisproof);
+  CPPUNIT_ASSERT_EQUAL(NoCheckmate, record->proofDisproof());
+  CPPUNIT_ASSERT_EQUAL(normalPdp, record2->proofDisproof());
+  CPPUNIT_ASSERT_EQUAL(NoCheckmate, record3->proofDisproof());
 }
 
 // ;;; Local Variables:
