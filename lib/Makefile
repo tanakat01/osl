@@ -15,26 +15,11 @@ L_FLAGS =  $(PROF) -L/usr/X11R6/lib -L/opt/intel/comipler50/ia32/lib -L/usr/loca
 # L_POSTFLAGS = -lpthread -lgtk -lgdk -lglib -lXext -lX11 -lm -lgmodule -ldl -lcprts
 L_POSTFLAGS = -lpthread -lgtk -lgdk -lglib -lXext -lX11 -lm -lgmodule -ldl
 
-PROGNAME = mytest
-
-LIB_O_FILES = csa.o board.o record.o err.o  move.o time.o  hash.o effect.o move_gen.o check.o
-
-CATEGORIZE_O_FILES = categorize.o  $(LIB_O_FILES)
-ANALYZE_O_FILES = analyze.o  $(LIB_O_FILES)
-CHECKTEST_O_FILES = checktest.o  $(LIB_O_FILES)
-
-O_FILES = shogi.o csa.o board.o file_dialogue.o promote_dialogue.o communication.o record.o start_dialogue.o comm_dialogue.o comp_move.o transposition.o err.o  move.o move_gen.o time.o ids.o eval.o effect.o
-
-
-HEADERS = shogi.h board.h piece.h move.h effect.h comp.h record.h csa.h comm.h err.h proto.h transposition.h eval.h
-
 all : mytest
 
-$(O_FILES) : $(HEADERS)
+TEST_O_FILES = mytest.o boardTest.o ptypeTest.o ptype.o playerTest.o player.o board.o piece.o pieceTest.o state.o stateTest.o record.o recordTest.o csa.o csaTest.o
 
-TEST_O_FILES = mytest.o boardTest.o ptypeTest.o ptype.o playerTest.o player.o board.o piece.o pieceTest.o state.o stateTest.o
-
-mytest.o : boardTest.h ptypeTest.h playerTest.h pieceTest.h stateTest.h
+mytest.o : boardTest.h ptypeTest.h playerTest.h pieceTest.h stateTest.h recordTest.h csaTest.h
 
 boardTest.o : boardTest.h board.h
 
@@ -55,6 +40,18 @@ state.o : state.h
 state.h : board.h ptype.h piece.h
 
 stateTest.o : stateTest.h state.h
+
+record.h : move.h
+
+recordTest.o : recordTest.h record.h
+
+record.o : record.h
+
+csa.h : record.h
+
+csaTest.o : csaTest.h csa.h
+
+csa.o : csa.h
 
 mytest: $(TEST_O_FILES)
 	$(CXX) $(L_FLAGS) -o mytest $(TEST_O_FILES) $(L_POSTFLAGS) -lcppunit
