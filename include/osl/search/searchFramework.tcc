@@ -11,6 +11,7 @@
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/category/categoryListUtil.h"
+#include "osl/record/csa.h"
 #include "osl/container/moveStack.h"
 #include "osl/container/moveLogProbSet.h"
 #include "osl/container/moveLogProbVector.h"
@@ -251,7 +252,7 @@ searchAllMoves(SimpleHashRecord *& record,
 
   const SearchMove *best_move_in_table=0;
   if (! record)
-    record = base_t::table->find(state.getHash());
+    record = base_t::table->allocate(state.getHash(), curLimit);
   // テーブルにある値を調べる
   if (record)
   {
@@ -267,7 +268,7 @@ searchAllMoves(SimpleHashRecord *& record,
       (0, state, path, checkmate_move, record->oracle_age, history.lastMove());
     base_t::recorder.backFromCheckmateSearch();
     if (win)
-    {
+    {      
       assert(checkmate_move.isValid());
       max_val= base_t::winValue(P);
       base_t::recordWinByCheckmate(P, record, checkmate_move);
@@ -305,9 +306,8 @@ searchAllMoves(SimpleHashRecord *& record,
   if (curLimit < 100)
   {
     // 手を生成できそうにないが，王手とテーブルのチェックだけはした
-    // 一応シミュレーションも毎回呼ぶ
-    // 呼びたくなければ goto move_generation_failure;
-    goto try_checkmate;
+    // シミュレーション済
+    goto move_generation_failure;
   }
 
   // テーブルにある手を試す
@@ -360,7 +360,6 @@ searchAllMoves(SimpleHashRecord *& record,
     }
   }
 
-try_checkmate:    
 #ifndef DONT_USE_CHECKMATE
   if ((! record) && (checkmateMax > 1))
     record = base_t::table->allocate(state.getHash(), curLimit);

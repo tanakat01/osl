@@ -1,4 +1,5 @@
 #include "osl/container/moveStack.h"
+#include "osl/record/csa.h"
 #include <iostream>
 
 osl::MoveStack::MoveStack()
@@ -12,12 +13,17 @@ void osl::MoveStack::clear()
   data.push_back(Move::PASS());
 }
 
-void osl::MoveStack::dump() const
+void osl::MoveStack::dump(size_t last_n) const
 {
+  const size_t start = (last_n == 0) ? 0 : size() - last_n;
   std::cerr << "move stack";
-  for (MoveVector::const_iterator p=data.begin(); p!=data.end(); ++p)
+  MoveVector::const_iterator p=data.begin();
+  ++p;				// skip first element, pass
+  for (size_t i=0; p!=data.end(); ++p, ++i)
   {
-    std::cerr << " " << *p;
+    if (i < start)
+      continue;
+    std::cerr << " " << record::csa::show(*p);
   }
   std::cerr << "\n";
 }
