@@ -181,44 +181,45 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     check_assert(! isFinal(record->proofDisProof));
     check_assert(! (getProof(record->proofDisProof) >= proofLimit));
     check_assert(! (getDisProof(record->proofDisProof) >= disProofLimit));
-    if (record->proofSimulation)
-    {
-#ifdef CHECKMATE_DEBUG
-      static stat::Ratio ratio("proofByPropagatedSimulation (attack)");
-#endif
-      ProofOracleAttack oracle(record->proofSimulation);
-      assert(oracle.isValid());
-      typedef OracleProver<State,Table> prover_t;
-      prover_t prover(table);
-      Move checkMove;
-      prover.template proofWin<P>(*state, oracle, checkMove, record->distance-1);
-#ifdef CHECKMATE_DEBUG
-      ratio.add(isFinal(record->proofDisProof));
-#endif      
-      if (isFinal(record->proofDisProof))
-	return;
-      record->proofSimulation = 0;
-    }
-#ifdef DISPROOF_SIMULATION
-    if (record->disproofSimulation)
-    {
-#ifdef CHECKMATE_DEBUG
-      static stat::Ratio ratio("disproofByPropagatedSimulation (attack)");
-#endif
-      DisproofOracleAttack oracle(record->disproofSimulation);
-      assert(oracle.isValid());
-      typedef OracleDisprover<State,Table> disprover_t;
-      disprover_t disprover(table);
-      disprover.template proofNoCheckmate<P>(*state, oracle, record->distance-1);
-#ifdef CHECKMATE_DEBUG
-      ratio.add(isFinal(record->proofDisProof));
-#endif      
-      if (isFinal(record->proofDisProof))
-	return;
-      record->disproofSimulation = 0;
-    }
-#endif
   }
+  if (record->proofSimulation)
+  {
+#ifdef CHECKMATE_DEBUG
+    static stat::Ratio ratio("proofByPropagatedSimulation (attack)");
+#endif
+    ProofOracleAttack<P> oracle(record->proofSimulation);
+    assert(oracle.isValid());
+    typedef OracleProver<State,Table> prover_t;
+    prover_t prover(table);
+    Move checkMove;
+    prover.template proofWin<P>(*state, oracle, checkMove, record->distance-1);
+#ifdef CHECKMATE_DEBUG
+    ratio.add(isFinal(record->proofDisProof));
+#endif      
+    if (isFinal(record->proofDisProof))
+      return;
+    record->proofSimulation = 0;
+  }
+#ifdef DISPROOF_SIMULATION
+  if (record->disproofSimulation)
+  {
+#ifdef CHECKMATE_DEBUG
+    static stat::Ratio ratio("disproofByPropagatedSimulation (attack)");
+#endif
+    DisproofOracleAttack<P> oracle(record->disproofSimulation);
+    assert(oracle.isValid());
+    typedef OracleDisprover<State,Table> disprover_t;
+    disprover_t disprover(table);
+    disprover.proofNoCheckmate(*state, oracle, record->distance-1);
+#ifdef CHECKMATE_DEBUG
+    ratio.add(isFinal(record->proofDisProof));
+#endif      
+    if (isFinal(record->proofDisProof))
+      return;
+    record->disproofSimulation = 0;
+  }
+#endif
+
   check_assert(! record->needMoveGeneration());
   check_assert(! record->isVisited);
   record->isVisited = true;
@@ -394,47 +395,48 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     check_assert(! isFinal(record->proofDisProof));
     check_assert(! (getProof(record->proofDisProof)>proofLimit));
     check_assert(! (getDisProof(record->proofDisProof)>disProofLimit));
-
-    if (record->proofSimulation)
-    {
-#ifdef CHECKMATE_DEBUG
-      static stat::Ratio ratio("proofByPropagatedSimulation (defense)");
-#endif
-      ProofOracleDefense oracle(record->proofSimulation);
-      assert(oracle.isValid());
-      typedef OracleProver<State,Table> prover_t;
-      prover_t prover(table);
-      prover.template proofLose<P>
-	(*state, oracle, record->parent->bestMove->move, record->distance-1);
-#ifdef CHECKMATE_DEBUG
-      ratio.add(isFinal(record->proofDisProof));
-#endif      
-      if (isFinal(record->proofDisProof))
-	return;
-      record->proofSimulation = 0;
-    }
-#ifdef DISPROOF_SIMULATION
-    if (record->disproofSimulation)
-    {
-#ifdef CHECKMATE_DEBUG
-      static stat::Ratio ratio("disproofByPropagatedSimulation (defense)");
-#endif
-      DisproofOracleDefense oracle(record->disproofSimulation);
-      assert(oracle.isValid());
-      typedef OracleDisprover<State,Table> disprover_t;
-      disprover_t prover(table);
-      Move escapeMove;
-      prover.template proofEscape<P>
-	(*state, oracle, escapeMove, record->parent->bestMove->move, record->distance-1);
-#ifdef CHECKMATE_DEBUG
-      ratio.add(isFinal(record->proofDisProof));
-#endif      
-      if (isFinal(record->proofDisProof))
-	return;
-      record->disproofSimulation = 0;
-    }
-#endif
   }
+
+  if (record->proofSimulation)
+  {
+#ifdef CHECKMATE_DEBUG
+    static stat::Ratio ratio("proofByPropagatedSimulation (defense)");
+#endif
+    ProofOracleDefense<P> oracle(record->proofSimulation);
+    assert(oracle.isValid());
+    typedef OracleProver<State,Table> prover_t;
+    prover_t prover(table);
+    prover.template proofLose<P>
+      (*state, oracle, record->parent->bestMove->move, record->distance-1);
+#ifdef CHECKMATE_DEBUG
+    ratio.add(isFinal(record->proofDisProof));
+#endif      
+    if (isFinal(record->proofDisProof))
+      return;
+    record->proofSimulation = 0;
+  }
+#ifdef DISPROOF_SIMULATION
+  if (record->disproofSimulation)
+  {
+#ifdef CHECKMATE_DEBUG
+    static stat::Ratio ratio("disproofByPropagatedSimulation (defense)");
+#endif
+    DisproofOracleDefense<P> oracle(record->disproofSimulation);
+    assert(oracle.isValid());
+    typedef OracleDisprover<State,Table> disprover_t;
+    disprover_t prover(table);
+    Move escapeMove;
+    prover.proofEscape(*state, oracle, escapeMove, 
+		       record->parent->bestMove->move, record->distance-1);
+#ifdef CHECKMATE_DEBUG
+    ratio.add(isFinal(record->proofDisProof));
+#endif      
+    if (isFinal(record->proofDisProof))
+      return;
+    record->disproofSimulation = 0;
+  }
+#endif
+
   check_assert(! record->needMoveGeneration());
   record->isVisited = true;
   record->proofDisProof = makeProofDisProof(proofLimit, disProofLimit);
@@ -719,10 +721,10 @@ namespace osl
       bool *result;
       Prover *prover;
       state_t *state;
-      ProofOracleAttack oracle;
+      ProofOracleAttack<P> oracle;
       int distance;
       CallProver(bool *r, Prover *p, state_t *s, 
-		 ProofOracleAttack o, int d)
+		 ProofOracleAttack<P> o, int d)
 	: result(r), prover(p), state(s), oracle(o), distance(d)
       {
       }
@@ -758,7 +760,7 @@ proofBySimulation(const CheckHashRecord *record, const CheckMove& move)
   if (p == record->moves.end())
     return false;
   
-  ProofOracleAttack oracle(p->record);
+  ProofOracleAttack<P> oracle(p->record);
   assert(oracle.isValid());
   typedef OracleProver<State,Table> prover_t;
   prover_t prover(table);

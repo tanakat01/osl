@@ -10,12 +10,14 @@ namespace osl
 {
   namespace checkmate
   {
+    template <Player Attacker>
     struct ProofOracleDefense;
   
     /**
      * 詰む類似局面 (攻方).
      * OracleProver が使用
      */
+    template <Player Attacker>
     struct ProofOracleAttack
     {
       const CheckHashRecord *guide;
@@ -23,23 +25,25 @@ namespace osl
       {
 	check_assert((!guide) 
 		     || ((isCheckmateSuccess(guide->proofDisProof)
-			  && ((guide->proofDisProof == NoEscape)
-			      || guide->hasBestMove()))
+			  && (guide->hasBestMove() 
+			      && getPlayer(guide->getBestMove()->move) == Attacker))
 			 || (guide->dump(), 0)));
+	// (guide->proofDisProof == NoEscape)
       }
       Move oracle() 
       {
 	check_assert(guide && guide->hasBestMove());
 	return guide->getBestMove()->move;
       }
-      inline ProofOracleDefense expandOracle();
+      inline ProofOracleDefense<Attacker> expandOracle();
       bool isValid() const { return guide; }
     };
 
     /**
      * 詰む類似局面 (受方).
-     * OracleProver や将来的には CheckmateSearcher が使用
+     * OracleProver や CheckmateSearcher が使用
      */
+    template <Player Attacker>
     struct ProofOracleDefense
     {
       const CheckHashRecord *guide;
@@ -51,9 +55,10 @@ namespace osl
       }
       
       /** bestMove の後に受方が defense をしたときのoracle */
-      ProofOracleAttack expandOracle(Move defense)
+      ProofOracleAttack<Attacker> expandOracle(Move defense)
       {
 	check_assert(guide);
+	check_assert(alt(getPlayer(defense)) == Attacker);
 	const CheckMoveList& moves 
 	  = (guide->finalByDominance 
 	     ? guide->finalByDominance->moves
@@ -66,20 +71,21 @@ namespace osl
 	    check_assert(p->record || (guide->dump(), 0));
 	    check_assert(isCheckmateSuccess(p->record->proofDisProof)
 			 || (guide->dump(), 0));
-	    return ProofOracleAttack(p->record);
+	    return ProofOracleAttack<Attacker>(p->record);
 	  }
 	}
-	return ProofOracleAttack(0);
+	return ProofOracleAttack<Attacker>(0);
       }
       bool isValid() const { return guide; }
     };
 
-    inline ProofOracleDefense ProofOracleAttack::expandOracle()
+    template <Player Attacker> inline
+    ProofOracleDefense<Attacker> ProofOracleAttack<Attacker>::expandOracle()
     {
       check_assert(guide);
       const CheckHashRecord *nextGuide 
 	= guide->hasBestMove() ? guide->getBestMove()->record : 0;
-      return ProofOracleDefense(nextGuide);
+      return ProofOracleDefense<Attacker>(nextGuide);
     }
   } // namespace checkmate
 } // namespace osl

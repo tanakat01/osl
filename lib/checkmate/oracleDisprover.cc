@@ -16,27 +16,6 @@ namespace osl
   }
 }
 
-template <class State, class Table>
-bool osl::checkmate::OracleDisprover<State,Table>::
-proofNoCheckmateSlow(State& state, DisproofOracleAttack oracle, int distance)
-{
-  if (attacker == BLACK)
-    return proofNoCheckmate<BLACK>(state, oracle, distance);
-  else
-    return proofNoCheckmate<WHITE>(state, oracle, distance);
-}
-
-template <class State, class Table>
-bool osl::checkmate::OracleDisprover<State,Table>::
-proofEscapeSlow(State& state, DisproofOracleDefense oracle,
-		Move& bestMove, Move lastMove, int distance)
-{
-  if (attacker == BLACK)
-    return proofEscape<BLACK>(state, oracle, bestMove, lastMove, distance);
-  else
-    return proofEscape<WHITE>(state, oracle, bestMove, lastMove, distance);
-}
-
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

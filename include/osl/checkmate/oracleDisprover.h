@@ -29,31 +29,30 @@ namespace osl
       /** 
        * oracle に基づき逃げられるかどうかを判定する.
        * 手番は攻方
-       * @param P 攻撃側
        */
-      template <Player P>
-      bool proofNoCheckmate(State& state, DisproofOracleAttack oracle, 
+      template <Player Attacker>
+      bool proofNoCheckmate(State& state, DisproofOracleAttack<Attacker> oracle,
 			    int distance=0);
-      bool proofNoCheckmateSlow(State& state, DisproofOracleAttack oracle, 
-				int distance=0);
       /** 
        * oracle に基づき詰んでいるかどうかを判定する.
        * 手番は受方
-       * @param P 攻撃側
        * @param bestMove 不詰の場合に逃れる手で上書きする
-       * @param state に alt(P) に対して王手がかかっていること
+       * @param state に alt(Attacker) に対して王手がかかっていること
        */
-      template <Player P>
-      bool proofEscape(State& state, DisproofOracleDefense oracle,
+      template <Player Attacker>
+      bool proofEscape(State& state, DisproofOracleDefense<Attacker> oracle,
 		       Move& bestMove, Move lastMove=MOVE_INVALID, int distance=0);
-      bool proofEscapeSlow(State& state, DisproofOracleDefense oracle,
-			   Move& bestMove, Move lastMove=MOVE_INVALID, 
-			   int distance=0);
       // private:
       template <Player P>
-      void attack(CheckHashRecord *record, DisproofOracleAttack oracle);
+      void attack(CheckHashRecord *record, DisproofOracleAttack<P> oracle);
       template <Player P>
-      void defense(CheckHashRecord *record, DisproofOracleDefense oracle);
+      void defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle);
+
+      // テスト兼用template instantiation 用
+      bool proofNoCheckmate(State& state, const CheckHashRecord *oracle, 
+			    int distance=0);
+      bool proofEscape(State& state, const CheckHashRecord *oracle,
+		       Move&, Move lastMove=MOVE_INVALID, int distance=0);
     private:
       template <Player P>
       void confirmNoEscape(CheckHashRecord *record);

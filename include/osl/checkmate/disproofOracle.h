@@ -12,12 +12,14 @@ namespace osl
 {
   namespace checkmate
   {
+    template <Player Attacker>
     struct DisproofOracleAttack;
   
     /**
      * 詰まない類似局面 (受方).
      * OracleDisrover が使用
      */
+    template <Player Attacker>
     struct DisproofOracleDefense
     {
       const CheckHashRecord *guide;
@@ -25,7 +27,8 @@ namespace osl
       {
 	check_assert((!guide) 
 		     ||(isCheckmateFail(guide->proofDisProof)
-			&& guide->hasBestMove())
+			&& guide->hasBestMove() 
+			&& (getPlayer(guide->getBestMove()->move)==alt(Attacker)))
 		     || (guide->isVisited)
 		     || (guide->proofDisProof == NoEscape)
 		     || (guide->proofDisProof == LoopDetection)
@@ -40,7 +43,7 @@ namespace osl
        * expandOracle する前に，guind->bestMove() の record を確保して
        * isVisited でないかなどを確認すること
        */
-      inline DisproofOracleAttack expandOracle();
+      inline DisproofOracleAttack<Attacker> expandOracle();
       bool isValid() const { return guide; }
     };
 
@@ -48,6 +51,7 @@ namespace osl
      * 詰まない類似局面 (攻方).
      * OracleDisprover が使用
      */
+    template <Player Attacker>
     struct DisproofOracleAttack
     {
       const CheckHashRecord *guide;
@@ -60,10 +64,11 @@ namespace osl
       }
       
       /** 攻方が attack をしたときのoracle */
-      DisproofOracleDefense expandOracle(Move attack)
+      DisproofOracleDefense<Attacker> expandOracle(Move attack)
       {
 	check_assert(guide);
 	check_assert(isCheckmateFail(guide->proofDisProof));
+	check_assert(getPlayer(attack) == Attacker);
 	const CheckMoveList& moves 
 	  = (guide->finalByDominance 
 	     ? guide->finalByDominance->moves
@@ -74,29 +79,35 @@ namespace osl
 	  if (p->move == attack)
 	  {
 	    const ProofDisProof& pdp = p->record->proofDisProof;
-	    check_assert(p->record || (std::cerr << "oops " << p->move, guide->dump(), 0));
-	    check_assert((isCheckmateFail(pdp)
-			  && p->record->hasBestMove())
+	    check_assert(p->record);
+	    if (! isFinal(pdp))
+	    {
+	      check_assert(guide->proofDisProof == LoopDetection);
+	      break;
+	    }
+	    check_assert((isCheckmateFail(pdp) && p->record->hasBestMove())
 			 || (p->record->proofDisProof == NoEscape)
-			 || (guide->proofDisProof == LoopDetection)
 			 || (std::cerr << "oops " << p->move, guide->dump(), 0));
-	    return DisproofOracleDefense(isCheckmateFail(pdp) ? p->record : 0);
+	    return DisproofOracleDefense<Attacker>(p->record);
 	  }
 	}
-	return DisproofOracleDefense(0);
+	return DisproofOracleDefense<Attacker>(0);
       }
       bool isValid() const { return guide; }
     };
 
-    inline DisproofOracleAttack DisproofOracleDefense::expandOracle()
+    template <Player Attacker>
+    inline DisproofOracleAttack<Attacker> 
+    DisproofOracleDefense<Attacker>::expandOracle()
     {
       check_assert(guide);
       const CheckHashRecord *nextGuide = 0;
+      // NoEscape ははじきたい． 他の条件は?
       if (guide->hasBestMove() 
 	  && guide->getBestMove()->record 
 	  && isCheckmateFail(guide->getBestMove()->record->proofDisProof))
 	nextGuide = guide->getBestMove()->record;
-      return DisproofOracleAttack(nextGuide);
+      return DisproofOracleAttack<Attacker>(nextGuide);
     }
   } // namespace checkmate
 } // namespace osl

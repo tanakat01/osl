@@ -28,29 +28,29 @@ namespace osl
       }
       /** 
        * oracle に基づき詰められるかどうかを判定する
-       * @param P 攻撃側
        * @param bestMove 詰む場合に詰ます手で上書きする
        */
-      template <Player P>
-      bool proofWin(State& state, ProofOracleAttack oracle, Move& bestMove, 
-		    int distance=0);
-      bool proofWinSlow(State& state, ProofOracleAttack oracle, 
-			Move& bestMove, int distance=0);
+      template <Player Attacker>
+      bool proofWin(State& state, ProofOracleAttack<Attacker> oracle, 
+		    Move& bestMove, int distance=0);
       /** 
        * oracle に基づき詰んでいるかどうかを判定する
-       * @param P 攻撃側
-       * @param state に alt(P) に対して王手がかかっていること
+       * @param state に alt(Attacker) に対して王手がかかっていること
        */
-      template <Player P>
-      bool proofLose(State& state, ProofOracleDefense oracle,
+      template <Player Attacker>
+      bool proofLose(State& state, ProofOracleDefense<Attacker> oracle,
 		     Move lastMove=MOVE_INVALID, int distance=0);
-      bool proofLoseSlow(State& state, ProofOracleDefense oracle,
-			 Move lastMove=MOVE_INVALID, int distance=0);
       // private:
       template <Player P>
-      void attack(CheckHashRecord *record, ProofOracleAttack oracle);
+      void attack(CheckHashRecord *record, ProofOracleAttack<P> oracle);
       template <Player P>
-      void defense(CheckHashRecord *record, ProofOracleDefense oracle);
+      void defense(CheckHashRecord *record, ProofOracleDefense<P> oracle);
+    private:
+      // template instantiation 用途
+      bool proofWin(State& state, const CheckHashRecord *oracle, 
+		    Move& bestMove, int distance);
+      bool proofLose(State& state, const CheckHashRecord *oracle,
+		     Move lastMove, int distance);
     };
 
   } // namespace checkmate

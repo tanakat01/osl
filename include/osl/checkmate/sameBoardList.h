@@ -5,6 +5,7 @@
 
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/proofDisProof.h"
+#include "osl/checkmate/checkAssert.h"
 #ifdef CHECKMATE_DEBUG
 #  include "osl/stat/ratio.h"
 #endif
@@ -59,9 +60,10 @@ namespace osl
       static 
       void setMoreProvable(unsigned int& proofLL, unsigned int& disProofUL,
 			   CheckHashRecord *& finalByDominance, 
+			   // CheckHashRecord *& proofSimulation,
 			   CheckHashRecord& record)
       {
-#ifdef SAMEBOARDLIST_STAT
+#ifdef SAMEBOARDLIST_STTA
 	static stat::Ratio ratioDom("SameBoardList: disproof by dominance");
 	static stat::Ratio ratio("SameBoardList: proof by sim");
 #endif
@@ -94,12 +96,17 @@ namespace osl
 #ifdef SAMEBOARDLIST_STAT
 	  ratio.add(p == 0);
 #endif	  
+#if 0
+	  if (p == 0)
+	    proofSimulation = &record;
+#endif
 	}
       }
       template <bool CheckPropagateByDominance>
       static
       void setLessProvable(unsigned int& proofUL, unsigned int& disProofLL, 
 			   CheckHashRecord *& finalByDominance,
+			   // CheckHashRecord *& disproofSimulation,
 			   CheckHashRecord& record)
       {
 #ifdef SAMEBOARDLIST_STAT
@@ -128,6 +135,10 @@ namespace osl
 #ifdef SAMEBOARDLIST_STAT
 	  ratio.add(d == 0);
 #endif	  
+#if 0
+	  if (d == 0)
+	    disproofSimulation = &*record;
+#endif
 	}
       }
 
@@ -141,7 +152,7 @@ namespace osl
 	unsigned int disProofUL=DISPROOF_MAX;
 	unsigned int disProofLL=1;
 	CheckHashRecord *finalByDominance = 0;
-	CheckHashRecord *disProofSimulation = 0;
+	CheckHashRecord *disproofSimulation = 0;
 	for (list_t::iterator p=begin(); p!=end(); ++p)
 	{
 	  if (p->blackStand == blackStand)
@@ -154,7 +165,7 @@ namespace osl
 	  }
 	  else if (p->proofDisProof == LoopDetection)
 	  {
-	    disProofSimulation = &*p;
+	    disproofSimulation = &*p;
 	    continue;
 	  }
 #if 1
@@ -190,6 +201,7 @@ namespace osl
 	  result->finalByDominance 
 	    = (finalByDominance->finalByDominance 
 	       ? finalByDominance->finalByDominance : finalByDominance);
+	  check_assert(! result->finalByDominance->finalByDominance);
 	  result->bestMove = finalByDominance->bestMove;
 	  return result;
 	}
@@ -201,12 +213,15 @@ namespace osl
 	  result->finalByDominance
 	    = (finalByDominance->finalByDominance 
 	       ? finalByDominance->finalByDominance : finalByDominance);
+	  check_assert((! result->finalByDominance->finalByDominance)
+		       || (finalByDominance->dump(),0));
 	  result->bestMove = finalByDominance->bestMove;
 	  return result;
 	}
 	assert(proofLL);
 	assert(disProofLL);
 	result->proofDisProof = makeProofDisProof(proofLL, disProofLL);
+	result->disproofSimulation = disproofSimulation;
 	return result;
       }
       
