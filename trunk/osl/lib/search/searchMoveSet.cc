@@ -51,7 +51,7 @@ SearchMoveSet::dump(std::ostream& os) const
 	os << "*";
     }
     os << "\n";
-    assert(p->getMove().isValid());
+    assert(p->getMove().isValidOrPass());
   }
 }
 
