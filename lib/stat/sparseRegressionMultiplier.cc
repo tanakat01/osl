@@ -43,7 +43,7 @@ SparseRegressionMultiplier::prod(const double *x, double *out) const
 }
 
 size_t osl::stat::SparseRegressionMultiplier::
-computeXtY(const double *y, double *xty, double *diag_inv) const
+computeXtY(DoubleReader& y, double *xty, double *diag_inv) const
 {
   boost::scoped_array<size_t> indices(new size_t[dim()]);
   boost::scoped_array<double> values(new double[dim()]);
@@ -56,13 +56,13 @@ computeXtY(const double *y, double *xty, double *diag_inv) const
   while (true)
   {
     const bool go_next = getVectorX(non_zeros, &indices[0], &values[0]);
-
+    const double cur_y = y.read();
     for (size_t ip=0; ip<non_zeros; ++ip)
     {
       const size_t p = indices[ip];
       const double vp = values[ip];
       assert(p < dim());
-      xty[p] += vp*y[instance_id];
+      xty[p] += vp * cur_y;
       diag_inv[p] += vp*vp;
     }
     ++instance_id;
