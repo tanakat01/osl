@@ -8,6 +8,7 @@
 #include "osl/checkmate/oraclePool.h"
 #include "osl/checkmate/oraclePoolLastMove.h"
 #include "osl/checkmate/oracleProver.h"
+#include "osl/checkmate/oracleProverLight.h"
 #include "osl/checkmate/oracleDisprover.h"
 #include "osl/checkmate/oracleAges.h"
 
@@ -82,11 +83,14 @@ namespace osl
       }
     private:
       template <Player P>
-      bool isWinningStateByOracle(NumEffectState& state, 
+      bool isWinningStateByOracle(bool memorize, NumEffectState& state, 
 				  const HashKey& key, const PathEncoding& path,
 				  Move& best_move, ProofOracleAttack<P> oracle)
       {
-	if (oracle.isValid())
+	if (! oracle.isValid())
+	  return false;
+
+	if (memorize)
 	{
 	  if (get(P).prover.proofWin(state, key, path, oracle, best_move))
 	  {
@@ -94,9 +98,20 @@ namespace osl
 	    assert(best_move.isValid());
 	    return true;
 	  }
-	  ++unknown_by_oracle;
-	  return false;
 	}
+	else 
+	{
+	  OracleProverLight<P> prover;
+	  const bool result = prover.proofWin(state, oracle, best_move);
+	  simulation_node_count += prover.nodeCount();
+	  if (result)
+	  {
+	    ++proof_by_oracle;
+	    assert(best_move.isValid());
+	    return true;
+	  }
+	}
+	++unknown_by_oracle;
 	return false;
       }
       template <Player P>
@@ -123,7 +138,8 @@ namespace osl
       template <Player P>
       bool isWinningStateByOracle(NumEffectState& state, 
 				  const HashKey& key, const PathEncoding& path,
-				  Move& best_move, unsigned short& oracle_age)
+				  Move& best_move, unsigned short& oracle_age,
+				  bool memorize=false)
       {
 	assert(state.getTurn() == P);
 	const PieceStand black_stand = key.blackStand();
@@ -138,7 +154,7 @@ namespace osl
 	    break;
 	  assert(old_age < oracle_age);
 	  ProofOracleAttack<P> oracle(guide);
-	  if (isWinningStateByOracle(state, key, path, best_move, oracle))
+	  if (isWinningStateByOracle(memorize, state, key, path, best_move, oracle))
 	    return true;
 	  if (oracle_age == 1)
 	    break;
@@ -169,7 +185,8 @@ namespace osl
       bool isWinningStateByOracleLastMove(NumEffectState& state, 
 					  const HashKey& key, const PathEncoding& path,
 					  Move& best_move, Move last_move,
-					  unsigned short& oracle_age)
+					  unsigned short& oracle_age,
+					  bool memorize=false)
       {
 	assert(state.getTurn() == P);
 	if ((! last_move.isNormal()) || last_move.isDrop())
@@ -180,7 +197,8 @@ namespace osl
 	  = get(P).oracles_last_move.findOracle(state, last_move, black_stand,
 						oracle_age);
 	ProofOracleAttack<P> oracle(guide);
-	return isWinningStateByOracle(state, key, path, best_move, oracle);
+	return isWinningStateByOracle(memorize,
+				      state, key, path, best_move, oracle);
       }
       bool isWinningStateByOracleLastMove(NumEffectState& state, 
 					  const HashKey& key, const PathEncoding& path,
@@ -207,10 +225,13 @@ namespace osl
 	assert(state.getTurn() == P);
 	assert(path.turn() == P);
 #ifdef USE_ORACLE
+	const bool memorize = (node_limit > 10);
 	if (isWinningStateByOracleLastMove<P>(state, key, path, best_move, last_move,
-					      oracle_age.proof_last_move))
+					      oracle_age.proof_last_move,
+					      memorize))
 	  return true;
-	if (isWinningStateByOracle<P>(state, key, path, best_move,oracle_age.proof))
+	if (isWinningStateByOracle<P>(state, key, path, best_move,oracle_age.proof,
+				      memorize))
 	  return true;
 	if (node_limit == 0)
 	  return false;
@@ -328,7 +349,8 @@ namespace osl
       table_t& getTable(Player P)  { return get(P).table; }
       size_t totalNodeCount() const
       {
-	return (searcher(BLACK).totalNodeCount() 
+	return (simulation_node_count
+		+ searcher(BLACK).totalNodeCount() 
 		+ searcher(WHITE).totalNodeCount()
 		+ get(BLACK).prover.nodeCount()
 		+ get(WHITE).prover.nodeCount()

@@ -32,8 +32,8 @@ CheckmatorWithOracle::showOracleStatus() const
 template <class Table,class HEstimator,class CostEstimator>
 osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
 DualCheckmateSearcher(size_t total_nodecount)
-  : black(BLACK, total_nodecount), 
-    white(WHITE, total_nodecount),
+  : black(BLACK, total_nodecount), white(WHITE, total_nodecount), 
+    simulation_node_count(0),
     proof_by_oracle(0), unknown_by_oracle(0), disproof_by_oracle(0),
     proof_by_search(0), unknown_by_search(0), disproof_by_search(0)
 {

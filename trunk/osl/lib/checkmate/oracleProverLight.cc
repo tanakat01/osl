@@ -1,0 +1,155 @@
+/* oracleProverLight.cc
+ */
+#include "osl/checkmate/oracleProverLight.h"
+#include "osl/effect_util/effectUtil.h"
+#include "osl/container/moveVector.h"
+#include "osl/move_generator/escape.h"
+#include "osl/move_action/store.h"
+#include "osl/apply_move/applyMove.h"
+
+namespace osl
+{
+  namespace checkmate
+  {
+    template class OracleProverLight<BLACK>;
+    template class OracleProverLight<WHITE>;
+  }
+}
+
+namespace osl
+{
+  namespace checkmate
+  {
+    /**
+     * OracleProverLight::defense を呼ぶhelper
+     */
+    template <Player Attacker>
+    struct OracleProverLightDefense
+    {
+      OracleProverLight<Attacker> *prover;
+      ProofOracleDefense<Attacker> oracle;
+      ProofDisproof result;
+      void operator()(Position)
+      {
+	result = prover->defense(oracle);
+      }
+    };
+
+    /**
+     * OracleProverLight::attack を呼ぶhelper
+     */
+    template <Player Attacker>
+    struct OracleProverLightAttack
+    {
+      OracleProverLight<Attacker> *prover;
+      ProofOracleAttack<Attacker> oracle;
+      ProofDisproof result;
+      void operator()(Position)
+      {
+	result = prover->attack(oracle);
+      }
+    };
+
+  } // namespace checkmate
+} // namespace osl
+
+template <osl::Player Attacker>
+bool osl::checkmate::OracleProverLight<Attacker>::
+proofWin(state_t& state, ProofOracleAttack<Attacker> oracle, Move& best_move)
+{
+  check_assert(oracle.isValid());
+  check_assert(state.getTurn() == Attacker);
+  this->state = &state;
+
+  const ProofDisproof result = attack(oracle);
+  if (! result.isCheckmateSuccess())
+    return false;
+  best_move = oracle.guide->bestMove->move;
+  return true;
+}
+
+template <osl::Player Attacker>
+bool osl::checkmate::OracleProverLight<Attacker>::
+proofLose(state_t& state, ProofOracleDefense<Attacker> oracle, Move last_move)
+{
+  check_assert(oracle.isValid());
+  check_assert(state.getTurn() == alt(Attacker));
+  this->state = &state;
+
+  const ProofDisproof result = defense(oracle);
+  if (result.isPawnDropFoul(last_move))
+    return false;
+  return result.isCheckmateSuccess();
+}
+
+template <osl::Player Attacker>
+const osl::checkmate::ProofDisproof
+osl::checkmate::OracleProverLight<Attacker>::
+attack(ProofOracleAttack<Attacker> oracle)
+{
+  ++node_count;
+  check_assert(oracle.isValid());
+  check_assert(state->getTurn() == Attacker);
+  ProofOracleDefense<Attacker> new_oracle = oracle.expandOracle();
+  if (! new_oracle.isValid())
+    return ProofDisproof::Unknown();
+  Move check_move = oracle.oracle();
+  check_assert(check_move.player() == Attacker);
+  assert(check_move.isValid());
+  if (! check_move.isDrop())
+  {
+    const Ptype existing = state->getPieceOnBoard(check_move.to()).ptype();
+    if (existing == KING)
+      return ProofDisproof::Unknown();
+    check_move.setCapturePtype(existing);
+  }
+  if (! (*state).template isAlmostValidMove<false>(check_move))
+    return ProofDisproof::Unknown();
+
+  OracleProverLightDefense<Attacker> oracle_prover = {this, new_oracle};
+  ApplyMove<Attacker>::doUndoMove(*state, check_move, oracle_prover);
+  if (oracle_prover.result.isPawnDropFoul(check_move))
+    return ProofDisproof::Unknown();
+  return oracle_prover.result;
+}
+
+template <osl::Player Attacker>
+const osl::checkmate::ProofDisproof
+osl::checkmate::OracleProverLight<Attacker>::
+defense(ProofOracleDefense<Attacker> oracle)
+{
+  ++node_count;
+  check_assert(oracle.isValid());
+  const Player Defense = PlayerTraits<Attacker>::opponent;
+
+  const bool illegal = EffectUtil::isKingInCheck(Attacker, *state);
+  if (illegal)
+    return ProofDisproof::Unknown();
+
+  MoveVector moves;
+  {
+    move_action::Store store(moves);
+    const Piece king_piece=state->getKingPiece<Defense>();
+    move_generator::Escape<Defense,NumEffectState,move_action::Store>::
+      generateMoves(*state,king_piece,store);
+  }
+  if (moves.empty())
+    return ProofDisproof::NoEscape();
+  for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+  {
+    ProofOracleAttack<Attacker> new_oracle = oracle.expandOracle(*p);
+    if (! new_oracle.isValid())
+      return ProofDisproof::Unknown();
+    OracleProverLightAttack<Attacker> oracle_prover = {this, new_oracle };
+    ApplyMove<Defense>::doUndoMove(*state, *p, oracle_prover);
+    
+    if (! oracle_prover.result.isCheckmateSuccess())
+      return oracle_prover.result;
+  }
+  return ProofDisproof::Checkmate();
+}
+
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
