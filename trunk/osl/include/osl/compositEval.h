@@ -18,14 +18,18 @@ namespace osl
     template<class State>
     CompositEval(State const& state);
 
-    static const int piecePairBias = 1;
+    static const int pieceBias = 128*128;
     static const int progressMax = 300;
     static int composeValue(int val, int valPair, int progress)
     {
       // minusInfty の計算に使うので律儀にここで max をとるか，
       // 絶対に越えない値を progressMax に指定する必要がある．
-      const int result = val
-	+ valPair*std::max(progress, progressMax)*piecePairBias;
+      const int result = val*pieceBias
+	+ valPair 
+#if 0
+	*std::max(progress, progressMax)
+#endif
+	;
       assert(result % 2 == 0);
       return result;
     }

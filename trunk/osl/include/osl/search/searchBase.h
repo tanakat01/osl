@@ -162,7 +162,14 @@ namespace osl
       {
 	MoveLogProb storeMove = bestMove;
 	storeMove.setLogProbAtLeast(Probabilities::tableMove);
-	if (betterThan(P, val, w.alpha()))
+	if (isWinValue(P,val) || isWinValue(alt(P),val))
+	{
+	  recorder.tableStoreLowerBound(P, bestMove, val, w.alpha(), limit);
+	  record->setLowerBound(P, limit, storeMove, val);
+	  recorder.tableStoreUpperBound(P, bestMove, val, w.alpha(), limit);
+	  record->setUpperBound(P, limit, storeMove, val);
+	}
+	else if (betterThan(P, val, w.alpha()))
 	{
 	  recorder.tableStoreLowerBound(P, bestMove, val, w.alpha(), limit);
 	  record->setLowerBound(P, limit, storeMove, val);
@@ -179,7 +186,14 @@ namespace osl
       {
 	MoveLogProb storeMove = bestMove;
 	storeMove.setLogProbAtLeast(Probabilities::tableMove);
-	if (betterThan(P, w.alpha(), val))
+	if (isWinValue(P,val) || isWinValue(alt(P),val))
+	{
+	  recorder.tableStoreUpperBound(P, bestMove, val, w.beta(), limit);
+	  record->setUpperBound(P, limit, storeMove, val);
+	  recorder.tableStoreLowerBound(P, bestMove, val, w.alpha(), limit);
+	  record->setLowerBound(P, limit, storeMove, val);
+	}
+	else if (betterThan(P, w.alpha(), val))
 	{
 	  recorder.tableStoreUpperBound(P, bestMove, val, w.alpha(), limit);
 	  record->setUpperBound(P, limit, storeMove, val);
