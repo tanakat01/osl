@@ -15,10 +15,15 @@
 
 namespace osl
 {
+#ifdef FAST_INT64
+  typedef HashKey64 HashKeyBase;
+  typedef BoardKey64 BoardKey;
+  typedef SignatureKey64 SignatureKey;
+#else
   typedef HashKey32 HashKeyBase;
   typedef BoardKey32 BoardKey;
   typedef SignatureKey32 SignatureKey;
-
+#endif
   class HashKey : public HashKeyBase
   {
   public:
