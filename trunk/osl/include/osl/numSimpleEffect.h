@@ -282,7 +282,10 @@ namespace osl {
 	action.template doAction<P,Type>(reinterpret_cast<ActualState&>(*this),getPieceOf(num),pos);
       }
     }
-    /** 速度重視ではなく，実装時間重視 */
+    /** 速度重視ではなく，実装時間重視 
+     * pos ni aru komawo toru move wo seisei site action no member wo yobi dasu
+     * @param action tatoeba AlwaysMoveAction
+     */
     template<class ActualState,Player P,class Action>
     void forSortedEffect(Position pos,Action & action);
   };
