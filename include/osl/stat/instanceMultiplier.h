@@ -9,17 +9,13 @@ namespace osl
   {
     class ActivityCount;
     typedef std::valarray<double> valarray_t;
+
+    /**
+     * instance が全部メモリに載る場合用.
+     * dimension -1 を定数項として扱う.
+     */
     class InstanceMultiplier : public SparseRegressionMultiplier
     {
-    public:
-      struct CorrelationIntercept
-      {
-	double correlation;
-	double intercept;
-	CorrelationIntercept(double c, double i) : correlation(c), intercept(i)
-	{
-	}
-      };
     protected:
       const SparseInstanceVector& instances;
       const ActivityCount& activity;
@@ -32,7 +28,10 @@ namespace osl
       const unsigned int reserve_for_validation;
       const char *filename;
     public:
-      InstanceMultiplier(unsigned int dimension, 
+      /**
+       * @param dimension intercept を含めたdimension
+       */
+      InstanceMultiplier(unsigned int dimension,
 			 unsigned int reserve_for_validation,
 			 const SparseInstanceVector& instances,
 			 const ActivityCount& activity,
@@ -40,9 +39,10 @@ namespace osl
       ~InstanceMultiplier();
       void printCurrentDate() const;
       void newIteration() const;
-      bool getVectorX(size_t& num_elements, size_t *non_zero_indices, 
+      bool getVectorX(unsigned int& num_elements, 
+		      unsigned int *non_zero_indices, 
 		      double *non_zero_values) const;
-      virtual CorrelationIntercept validate() const = 0;
+      virtual double validate() const = 0;
     };
 
   } // namespace stat

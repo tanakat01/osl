@@ -20,10 +20,10 @@ namespace osl
       ~ActivityCount();
 
       void clear();
-      void add(unsigned int index)
+      void add(unsigned int index, unsigned int count=1)
       {
 	assert(index < length);
-	counts[index]++;
+	counts[index] += count;
       }
       void show(const char *filename) const;
       /**

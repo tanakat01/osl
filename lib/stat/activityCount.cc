@@ -25,10 +25,20 @@ ActivityCount::clear()
 void osl::stat::
 ActivityCount::setBinary(int threshold)
 {
+  unsigned int actives = 0;
   for (unsigned int i=0; i<length; ++i)
   {
-    counts[i] = (counts[i] >= threshold) ? 1 : 0;
+    if (counts[i] >= threshold)
+    {
+      ++actives;
+      counts[i] = 1;
+    }
+    else
+    {
+      counts[i] = 0;
+    }
   }
+  fprintf(stderr, "active count %d\n", actives);
 }
 
 void osl::stat::
