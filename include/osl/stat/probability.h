@@ -11,8 +11,8 @@ namespace osl
   {
     struct Probability
     {
-      unsigned int numerator, denominator;
-      explicit Probability(unsigned int n=0, unsigned int d=0)
+      unsigned long numerator, denominator;
+      explicit Probability(unsigned long n=0, unsigned long d=0)
 	: numerator(n), denominator(d)
       {
       }
