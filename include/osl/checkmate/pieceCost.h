@@ -3,6 +3,7 @@
 #ifndef _PIECECOST_H
 #define _PIECECOST_H
 
+#include "osl/checkmate/checkMove.h"
 namespace osl
 {
   namespace checkmate
@@ -15,22 +16,20 @@ namespace osl
     {
       /** 攻撃側の move に対する cost を計算する */
       template <class State>
-      static void attackCost(Player attacker, const State&, Move move, 
-			     int& proof, int& disproof);
+      static void setAttackCost(Player attacker, const State&, 
+				CheckMove& move);
       /** 防御側の move に対する cost を計算する */
       template <class State>
-      static void defenseCost(Player attacker, const State&, Move move, 
-			      int& proof, int& disproof);
+      static void setDefenseCost(Player attacker, const State&, 
+				 CheckMove& move);
     };
   } // namespace checkmate
 } // namespace osl
 
 template<typename State> inline
 void osl::checkmate::PieceCost::
-attackCost(Player attacker, const State& state, Move move, int& proof, int& disProof)
+setAttackCost(Player attacker, const State& state, CheckMove& move)
 {
-  proof = 0;
-  disProof = 0;
   static const signed char sacrificeCost[PTYPE_MAX+1] = 
     { 0, 0,			// empty, edge
       0, 1, 1, 1,		// ppawn - psilver
@@ -39,9 +38,9 @@ attackCost(Player attacker, const State& state, Move move, int& proof, int& disP
       0, 1, 1, 1,
       2, 1,
     };
-  const Position from=getFrom(move);
-  const Position to=getTo(move);
-  const Ptype capturePtype = getCapturePtype(move);
+  const Position from=getFrom(move.move);
+  const Position to=getTo(move.move);
+  const Ptype capturePtype = getCapturePtype(move.move);
   // 駒取り以外で，ただでとられる駒は後回し
   // おそらく歩頭桂や送り金など良くでる手筋をセットにするとなお良い
   if ((capturePtype == PTYPE_EMPTY)
@@ -52,20 +51,18 @@ attackCost(Player attacker, const State& state, Move move, int& proof, int& disP
 	|| (!isOffBoard(from)
 	    && (! state.hasEffectNotBy(attacker,state.getPieceOnBoard(from),to))))
     {
-      const Ptype ptype = getPtype(move);
-      proof = sacrificeCost[ptype];
+      const Ptype ptype = getPtype(move.move);
+      move.costProof = sacrificeCost[ptype];
     }
   }
 }
 
 template<typename State> inline
 void osl::checkmate::PieceCost::
-defenseCost(Player attacker, const State& state, Move move, int& proof, int& disProof)
+setDefenseCost(Player attacker, const State& state, CheckMove& move)
 {
-  proof = 0;
-  disProof = 0;
-  const Position to=getTo(move);
-  const Ptype capturePtype = getCapturePtype(move);
+  const Position to=getTo(move.move);
+  const Ptype capturePtype = getCapturePtype(move.move);
 
   static const signed char captureCost[PTYPE_MAX+1] = 
     { 0, 0,			// empty, edge
@@ -78,7 +75,7 @@ defenseCost(Player attacker, const State& state, Move move, int& proof, int& dis
   // ただでとれる駒は先にとる
   if (! state.hasEffectBy(attacker,to))
   {
-    disProof += captureCost[capturePtype];
+    move.costDisproof = captureCost[capturePtype];
   }
 }
 

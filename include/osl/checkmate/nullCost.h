@@ -7,24 +7,19 @@ namespace osl
 {
   namespace checkmate
   {
+    struct CheckMove;
     /** plain df-pn のためのCostの予想 */
     struct NullCost
     {
       /** 攻撃側の move に対する cost を計算する */
       template <class State>
-      static void attackCost(Player attacker, const State&, Move move, 
-			     int& proof, int& disproof)
+      static void setAttackCost(Player attacker, const State&, CheckMove&)
       {
-	proof = 0;
-	disproof = 0;
       }
       /** 防御側の move に対する cost を計算する */
       template <class State>
-      static void defenseCost(Player attacker, const State&, Move move, 
-			      int& proof, int& disproof)
+      static void setDefenseCost(Player attacker, const State&, CheckMove&)
       {
-	proof = 0;
-	disproof = 0;
       }
     };
   } // namespace checkmate
