@@ -23,7 +23,27 @@ namespace osl
 
     template<Player P,class State,class Action>
     void Escape<P,State,Action>::
-    generateBlocking(const State& state,Piece p,Position from,Action& action)
+    generateBlockingKing(const State& state,Piece p,Position from,Action &action,move_action::NotKingOpenFilter<P,State,Action>& safe_action)
+    {
+      Position to=getPosition(p);
+      Offset offset=directionTable.getShortOffset(positionDiff(from,to));
+      assert(offset!=0);
+      for(Position pos=to+offset;pos!=from;pos+=offset){
+	assert(isEmpty(state.getPieceAt(pos)) ||
+	       (std::cerr << state << pos <<std::endl,0) 
+	  );
+	// 駒を動かして
+	typedef effect_action::SimpleMove<move_action::NotKingOpenFilter<P,State,Action> > simple_action_t;
+	simple_action_t simpleAction(safe_action);
+	state.template forEachEffectNotBy<P ,simple_action_t>(pos,p,simpleAction);
+	// 駒を置いて
+	generateDropAll(state,pos,action);
+      }
+    }
+
+    template<Player P,class State,class Action>
+    void Escape<P,State,Action>::
+    generateBlocking(const State& state,Piece p,Position from,Action &action)
     {
       Position to=getPosition(p);
       Offset offset=directionTable.getShortOffset(positionDiff(from,to));
@@ -49,6 +69,16 @@ namespace osl
       if(attackerPiece==PIECE_EMPTY){
 	/** escape only */
 	generateEscape<Type>(state,p,action);
+      }
+      else if(Type == KING){
+	Position attackFrom=getPosition(attackerPiece);
+	move_action::NotKingOpenFilter<P,State,Action> safe_action(state,action);
+
+	generateCaptureKing( state, p, attackFrom, safe_action );
+	/** escape */
+	generateEscape<Type>( state,p,action);
+	/** 合い駒 */
+	generateBlockingKing(state,p,attackFrom,action,safe_action);
       }
       else{
 	Position attackFrom=getPosition(attackerPiece);

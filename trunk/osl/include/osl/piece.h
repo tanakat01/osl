@@ -156,6 +156,9 @@ namespace osl{
     return piece==PIECE_EDGE;
   }
 
+  /**
+   * 速度は求めない
+   */
   inline bool isPiece(Piece piece){
     return !isEmpty(piece) && !isEdge(piece);
   }

@@ -29,7 +29,6 @@ typedef osl::BoardEffectState test_state_t;
 #include <algorithm>
 #include <iostream>
 #include <fstream>
-#include <iostream>
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
@@ -81,7 +80,11 @@ static void testDrop(SimpleState& state){
   move_action::Store store(moves);
   AddEffect<State,Store>::
     generateMoves(BLACK,eState,newPosition(3,1),store);
-  moves.unique();
+    {
+      size_t origSize=moves.size();
+      moves.unique();
+      CPPUNIT_ASSERT_EQUAL(origSize,moves.size());
+    }
   
   CPPUNIT_ASSERT(moves.isMember(newDrop(newPosition(4,3),KNIGHT,BLACK)));
   CPPUNIT_ASSERT(moves.isMember(newDrop(newPosition(4,1),GOLD,BLACK)));
@@ -260,7 +263,11 @@ static void testMoveFile(const std::string& fileName){
 	  generateMoves(eState.getTurn(),eState,pos,storeEffect);
 	{
 	  MoveVector effectMoves1=effectMoves;
-	  effectMoves.unique();
+	  {
+	    size_t origSize=effectMoves.size();
+	    effectMoves.unique();
+	    CPPUNIT_ASSERT_EQUAL(origSize,effectMoves.size());
+	  }
 	  CPPUNIT_ASSERT( (effectMoves.size()==effectMoves1.size()) ||
 			  (std::cout << std::endl << eState << pos << std::endl << effectMoves1 << std::endl,0));
 	}

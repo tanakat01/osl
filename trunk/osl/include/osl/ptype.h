@@ -43,29 +43,49 @@ namespace osl{
   std::ostream& operator<<(std::ostream& os,const Ptype ptype);
   std::ostream& csaShow(std::ostream& os,const Ptype ptype);
   
+  /**
+   * int等からcastして作ったptypeが，正しい範囲に入っているかどうかのチェック
+   */
   inline bool isValid(Ptype ptype) {
     return static_cast<int>(ptype)>=PTYPE_MIN &&
       static_cast<int>(ptype)<=PTYPE_MAX;
   }
+  /**
+   * ptypeが空白やEDGEでないかのチェック
+   */
   inline bool isPiece(Ptype ptype) {
     assert(isValid(ptype));
     return static_cast<int>(ptype)>=PTYPE_PIECE_MIN;
   }
+  /**
+   * ptypeが基本型(promoteしていない)かのチェック
+   */
   inline bool isBasic(Ptype ptype) {
     assert(isValid(ptype));
     return static_cast<int>(ptype)>PROOK;
   }
   
+  /**
+   * ptypeがpromote後の型かどうかのチェック
+   */
   inline bool isPromoted(Ptype ptype) {
     assert(isPiece(ptype));
     return static_cast<int>(ptype)<KING; 
   }
+
+  /**
+   * ptypeがpromote可能な型かどうかのチェック
+   * promote済みの場合はfalseを返す
+   */
   inline bool canPromote(Ptype ptype) {
     assert(isPiece(ptype));
     return static_cast<int>(ptype)>GOLD; 
   }
   
-  /** promoteしていないptypeを与えてもよい */
+  /** 
+   * ptypeがpromote後の型の時に，promote前の型を返す．
+   * promoteしていない型の時はそのまま返す
+   */
   inline Ptype unpromote(Ptype ptype) {
     assert(isPiece(ptype));
     Ptype ret=static_cast<Ptype>(static_cast<int>(ptype)|8); 
@@ -73,7 +93,10 @@ namespace osl{
     return ret;
   }
   
-  /** promote不可のptypeを与えてはいけない．*/
+  /** 
+   * promote可能なptypeに対して，promote後の型を返す
+   * promote不可のptypeを与えてはいけない．
+   */
   inline Ptype promote(Ptype ptype) {
     assert(canPromote(ptype));
     Ptype ret=static_cast<Ptype>(static_cast<int>(ptype)-8); 
@@ -142,6 +165,7 @@ namespace osl{
   struct PtypeTraits<PPAWN>{
     static const bool isBasic=false;
     static const bool canPromote=false;
+    // 疑問 falseの方がよいのでは?
     static const bool betterToPromote=true;
     static const Ptype moveType=GOLD;
     static const char *name(){ return "PPAWN";}
@@ -259,6 +283,7 @@ namespace osl{
   struct PtypeTraits<PBISHOP>{
     static const bool isBasic=false;
     static const bool canPromote=false;
+    // 疑問 falseの方がよいのでは?
     static const bool betterToPromote=true;
     static const Ptype moveType=PBISHOP;
     static const char *name(){ return "PBISHOP";}
@@ -293,6 +318,7 @@ namespace osl{
   struct PtypeTraits<PROOK>{
     static const bool isBasic=false;
     static const bool canPromote=false;
+    // 疑問 falseの方がよいのでは?
     static const bool betterToPromote=true;
     static const Ptype moveType=PROOK;
     static const char *name(){ return "PROOK";}
@@ -478,6 +504,7 @@ namespace osl{
    * promoteMaskは0x80000 か0
    */
   inline PtypeO promoteWithMask(PtypeO ptypeO,int promoteMask) {
+    assert(promoteMask==0 || promoteMask==0x80000);
     PtypeO ret=static_cast<PtypeO>(static_cast<int>(ptypeO)-(promoteMask>>16)); 
     return ret;
   }
@@ -492,19 +519,10 @@ namespace osl{
    * promoteMaskは0x80000 か0
    */
   inline PtypeO unpromoteWithMask(PtypeO ptypeO,int promoteMask) {
+    assert(promoteMask==0 || promoteMask==0x80000);
     PtypeO ret=static_cast<PtypeO>(static_cast<int>(ptypeO)+(promoteMask>>16)); 
     return ret;
   }
-
-  /** unpromoteすると共に，ownerを反転する． */
-  inline PtypeO captured(PtypeO ptypeO){
-    return static_cast<PtypeO>((static_cast<int>(ptypeO)|8)^(~15));
-  }
-  
-  inline bool canPromote(PtypeO ptypeO){
-    return canPromote(getPtype(ptypeO));
-  }
-
   inline bool isValid(PtypeO ptypeO) {
     return static_cast<int>(ptypeO)>=PTYPEO_MIN &&
       static_cast<int>(ptypeO)<=PTYPEO_MAX;
@@ -523,6 +541,17 @@ namespace osl{
     return static_cast<Player>(static_cast<int>(ptypeO)>>31);
   }
   
+
+  /** unpromoteすると共に，ownerを反転する． */
+  inline PtypeO captured(PtypeO ptypeO){
+    assert(isPiece(ptypeO));
+    return static_cast<PtypeO>((static_cast<int>(ptypeO)|8)^(~15));
+  }
+  
+  inline bool canPromote(PtypeO ptypeO){
+    return canPromote(getPtype(ptypeO));
+  }
+
 
   /**
    * ptypeOが promote済みかどうか

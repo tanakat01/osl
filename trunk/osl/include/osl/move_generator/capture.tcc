@@ -23,7 +23,7 @@ namespace osl
     template<class State,class Action>
     template<Player P>
     void Capture<State,Action>::
-    generateMovesNotBy(const State& state,Position target,Piece piece,Action& action)
+    escapeByCapture(const State& state,Position target,Piece piece,Action& action)
     {
       AlwaysMove<State,Action> captureAction(state, action);
       state.template forEachEffectNotBy<P,AlwaysMove<State,Action> >(target,piece,captureAction);
@@ -41,12 +41,12 @@ namespace osl
 
     template<class State,class Action>
     void Capture<State,Action>::
-    generateMovesNotBy(Player p, const State& state,Position target,Piece piece,Action& action)
+    escapeByCapture(Player p, const State& state,Position target,Piece piece,Action& action)
     {
       if (p == BLACK)
-	Capture<State,Action>::template generateMovesNotBy<BLACK>(state,target,piece,action);
+	Capture<State,Action>::template escapeByCapture<BLACK>(state,target,piece,action);
       else
-	Capture<State,Action>::template generateMovesNotBy<WHITE>(state,target,piece,action);
+	Capture<State,Action>::template escapeByCapture<WHITE>(state,target,piece,action);
     }
   } // namespace move_generator
 } // namespace osl

@@ -250,14 +250,16 @@ namespace osl
      * @param offset - fromからtoへのshort offset
      * fromとtoがクイーンで利きがある位置関係にあるという前提
      * で，間が全部空白かをチェック
+     * 現在の実装ではtoが空白でも動くが，
+     * pieceExistsAtTo - toに必ず駒がある
      */
-    bool isEmptyBetween(Position from, Position to,Offset offset) const{
+    bool isEmptyBetween(Position from, Position to,Offset offset,bool pieceExistsAtTo=false) const{
       assert(offset!=OFFSET_ZERO);
       assert(offset==directionTable.getShortOffset(positionDiff(to,from)));
       Position pos=from+offset;
       for(;isEmpty(getPieceAt(pos));pos+=offset){
 	assert(isOnBoard(pos));
-	if(pos==to) return true;
+	if(!pieceExistsAtTo && pos==to) return true;
       }
       return pos==to;
       
@@ -268,13 +270,13 @@ namespace osl
      * fromとtoがクイーンで利きがある位置関係にあるという前提
      * で，間が全部空白かをチェック
      */
-    bool isEmptyBetween(Position from, Position to) const{
+    bool isEmptyBetween(Position from, Position to,bool noSpaceAtTo=false) const{
       // 以下の条件ははずす
       //      assert(isOnBoard(from) && isOnBoard(to));
       // positionDiffがまともな値なら良い
       Offset offset=directionTable.getShortOffset(positionDiff(to,from));
       assert(offset!=OFFSET_ZERO);
-      return isEmptyBetween(from,to,offset);
+      return isEmptyBetween(from,to,offset,noSpaceAtTo);
     }
     /**
      * attackerにptypeoの駒がいると仮定した場合にtargetに利きがあるかどうか
@@ -313,6 +315,7 @@ namespace osl
      * fromがoffboardの時は無条件でfalseを返す
      * @param P(template) - 現在の手番(したがって, 前回のmoveはalt(P))
      * @param setPiece(template) - attackPieceに値を入れるかどうか
+     * safeMove::isSafeMoveと共有できるところ多そう
      */
     template<Player P,bool setPiece>
     bool lastMoveIsOpenCheck(Position from,Position kingPosition,Piece &attackPiece) const{
@@ -322,7 +325,15 @@ namespace osl
       Piece p;
       Position pos;
       for(pos=from+offset;isEmpty(p=getPieceAt(pos));pos+=offset);
+#if 0
+      /** バグあり，これでは玉方のopenも見てしまう 
+       * hasEffectFromToでもう一度，isEmptyBetweenを呼んでしまう．
+       */
       if(!isEdge(p) && hasEffectFromTo(getPtypeO(p),pos,kingPosition)){
+#else
+      if(isOnBoardBy<PlayerTraits<P>::opponent>(p) && 
+	 hasEffect(ptypeTable.getEffect(getPtypeO(p),pos,kingPosition))){
+#endif
 	if(setPiece) attackPiece=p;
 	return true;
       }

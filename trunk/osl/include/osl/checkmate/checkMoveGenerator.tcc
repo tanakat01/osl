@@ -11,6 +11,7 @@
 #include "osl/move_generator/addEffect.h"
 #include "osl/move_action/store.h"
 #include "osl/move_action/safeFilter.h"
+#include "osl/move_action/checkFilter.h"
 #include "osl/moveVector.h"
 
 // TODO: 専用の move_action を作って高速化する
@@ -32,26 +33,20 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
   {
     if (counterCheck)
     {
-      // TODO: 効率をなんとかする
-      MoveVector attack;
-      move_action::Store storeAttack(attack);
-      move_generator::AddEffect<effect_state_t, move_action::Store,true>::
-	template generateMoves<P>(state,targetKing,storeAttack);
-      MoveVector escape;
-      move_action::Store storeEscape(escape);
-      move_generator::Escape<P,effect_state_t,move_action::Store>::
-	generateKingEscape(state, lastMove, storeEscape);
-      for (size_t i=0; i<escape.size(); ++i)
-      {
-	if (attack.isMember(escape[i]))
-	  moves.push_back(escape[i]);
-      }
+      // 効率は改善，しかしチェックはまだ
+      move_action::Store storeEscape(moves);
+      typedef move_action::CheckFilter<P,State,move_action::Store> check_filter_t;
+      check_filter_t checkFilter(state,storeEscape);
+      move_generator::Escape<P,effect_state_t,check_filter_t>::
+	generateKingEscape(state, lastMove, checkFilter);
     }
     else
     {
       move_action::Store store(moves);
-      move_generator::AddEffect<effect_state_t, move_action::Store,true>::
-	template generateMoves<P>(state,targetKing,store);
+      typedef move_action::SafeFilter<P,State,move_action::Store> safe_filter_t;
+      safe_filter_t safeFilter(state,storeEscape);
+      move_generator::AddEffect<effect_state_t, safe_filter_t,true>::
+	template generateMoves<P>(state,targetKing,safeFilter);
     }
   }
   
@@ -64,8 +59,15 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
     {
       const Ptype ptype = getPtype(moves[i]);
       const Position to = getTo(moves[i]);
-      if (! move_action::SafeMove<P>::isSafeMove(state, ptype, from, to))
+#if 1
+      // 自殺手はfilter済み
+      // 本来はSafeMoveは王手のかかった状況でしか使えないはずだが，
+      // たまたま正しく動くはず
+      assert ( move_classifier::SafeMove<P,State>::isSafeMove(state, ptype, from, to));
+#else
+      if (! move_classifier::SafeMove<P,State>::isSafeMove(state, ptype, from, to))
 	continue;
+#endif
 #ifdef PAWN_CHECKMATE_SENSITIVE
       if (PawnCheckmateMoves::effectiveOnlyIfPawnCheckmate<P>(ptype, from, to))
       {
@@ -177,7 +179,7 @@ CheckMoveGenerator<P>::generateEscape(const State& state, CheckMoveList& out,
     }
     else 
     {  
-      if (! move_action::SafeMove<PlayerTraits<P>::opponent>
+      if (! move_classifier::SafeMove<PlayerTraits<P>::opponent,State>
 	  ::isSafeMove(state, ptype, from, to))
 	continue;
 #ifdef DELAY_INTERPOSE
