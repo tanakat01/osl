@@ -124,7 +124,7 @@ void PathEncodingTest::testUniq()
       for (int k=0; k<PTYPE_SIZE; ++k)
       {
 	const unsigned long long value
-	  = Path_Encoding_Table.get(i, Position::ith(j), (Ptype)(k+PTYPE_MIN));
+	  = Path_Encoding_Table.get(i, Position::nth(j), (Ptype)(k+PTYPE_MIN));
 	const unsigned int h = value >> 32;
 	const unsigned int l = (unsigned int)value;
 	CPPUNIT_ASSERT(l);

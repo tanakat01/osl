@@ -55,7 +55,7 @@ void BoardTest::testConversion(){
 void BoardTest::testOnBoard(){
   CPPUNIT_ASSERT(Position::STAND().isOnBoard() ==false);
   for(unsigned int i=0;i<Position::SIZE;i++){
-    Position pos=Position::ith(i);
+    Position pos=Position::nth(i);
     if(1<=pos.x() && pos.x()<=9 && 1<=pos.y() && pos.y()<=9){
       CPPUNIT_ASSERT(pos.isOnBoard() == true);
     }
