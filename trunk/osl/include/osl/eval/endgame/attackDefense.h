@@ -24,10 +24,32 @@ namespace osl
        */
       class AttackDefense
       {
-	int current_value;
+	int black_value;
+	int white_value;
+	void reset()
+	{
+	  black_value = white_value = 0;
+	}
+	void addValue(Player owner, int value)
+	{
+	  if (owner == BLACK)
+	    black_value += value;
+	  else
+	    white_value += value;
+	}
+	void addValue(Piece king_black, Piece king_white, Piece target)
+	{
+	  assert(king_black.ptype() == KING);
+	  assert(king_white.ptype() == KING);
+	  assert(king_black.owner() == BLACK);
+	  assert(king_white.owner() == WHITE);
+	  addValue(target.owner(), valueOf(king_black, king_white, target));
+	}
       public:
 	explicit AttackDefense(const SimpleState&);
-	int value() const { return current_value; }
+	int value() const { return black_value + white_value; }
+	int blackValue() const { return black_value; }
+	int whiteValue() const { return white_value; }
 	void doSimpleMove(const SimpleState& state,
 			  Position from, Position to, int promote_mask)
 	{
@@ -42,23 +64,25 @@ namespace osl
 	    = promoteWithMask(old_piece.ptypeO(), promote_mask);
 	  const Piece black_king = state.getKingPiece<BLACK>();
 	  const Piece white_king = state.getKingPiece<WHITE>();
-	    
+
 	  const int inc = valueOf(black_king, white_king, 
 				  new_ptypeo, to);
 	  const int dec = valueOf(black_king, white_king, 
 				  old_piece.ptypeO(), from);
-	  current_value += inc - dec;
+	  const Player player = old_piece.owner();
+	  addValue(player, inc - dec);
 	}
 	void doDropMove(const SimpleState& state, Position to, Ptype ptype)
 	{
 	  assert(ptype != KING);
 	  const Piece black_king = state.getKingPiece<BLACK>();
 	  const Piece white_king = state.getKingPiece<WHITE>();
-	  const PtypeO ptypeo = newPtypeO(state.getTurn(), ptype);
+	  const Player player = state.getTurn();
+	  const PtypeO ptypeo = newPtypeO(player, ptype);
 	  const int inc = valueOf(black_king, white_king, ptypeo, to);
 	  const int dec = valueOf(black_king, white_king, ptypeo, 
 				  Position::STAND());
-	  current_value += inc - dec;
+	  addValue(player, inc - dec);
 	}
 	void doCaptureMove(const SimpleState& state, Position from, 
 			   Position to, Piece target, int promote_mask)
@@ -77,7 +101,9 @@ namespace osl
 		      Position::STAND());
 	  const int dec_capture
 	    = valueOf(black_king, white_king, target.ptypeO(), to);
-	  current_value += inc_capture - dec_capture;
+	  const Player player = old_piece.owner();
+	  addValue(player, inc_capture);
+	  addValue(alt(player), -dec_capture);
 
 	  const PtypeO new_ptypeo 
 	    = promoteWithMask(old_piece.ptypeO(), promote_mask);
@@ -85,7 +111,7 @@ namespace osl
 	    = valueOf(black_king, white_king, new_ptypeo, to);
 	  const int dec 
 	    = valueOf(black_king, white_king, old_piece.ptypeO(), from);
-	  current_value += inc - dec;
+	  addValue(player, inc - dec);
 	}
       private:
 	void updateKingMove(const SimpleState&, Position from, Position to);
