@@ -1,8 +1,8 @@
 #include "osl/move_generator/addEffect8Table.h"
 #include "osl/ptypeTable.h"
-using namespace osl;
-using namespace move_generator;
 
+namespace osl
+{
 namespace {
   bool sameDirection(int dx0, int dy0, int dx1, int dy1)
   {
@@ -30,6 +30,7 @@ namespace {
     if(std::abs(dx)>8 || std::abs(dy)>8) return false;
     return Ptype_Table.getEffect(newPtypeO(BLACK,ptype),Offset32(dx,dy)).hasEffect();
   }
+}
 }
 
 void
