@@ -1,5 +1,6 @@
 *Test
 *Test.test*
+makefile.local
 testAll
 testBoard
 testSearch
