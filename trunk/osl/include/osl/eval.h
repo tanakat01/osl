@@ -122,15 +122,39 @@ namespace osl{
   class PtypeEvalTable{
   private:
     int ptypeO2Val[PTYPEO_SIZE];
+    int promoteVal[PTYPEO_SIZE];
+    int captureVal[PTYPEO_SIZE];
     int delta[2];
   public:
     PtypeEvalTable(){ init();}
     void init();
-    int getVal(PtypeO ptypeo) const{
-      return ptypeO2Val[ptypeo-PTYPEO_MIN];
+    /**
+     * 先手から見たptypeOの駒の価値
+     */
+    int getVal(PtypeO ptypeO) const{
+      assert(isValid(ptypeO));
+      return ptypeO2Val[ptypeO-PTYPEO_MIN];
     }
+    /**
+     * playerにとってちょっと高い値
+     */
     int getDelta(Player player) const{
+      assert(isValid(player));
       return delta[playerToIndex(player)];
+    }
+    /**
+     * ptypeOにpromoteした時の評価値の増減
+     */
+    int getPromoteVal(PtypeO ptypeO) const{
+      assert(isPromoted(ptypeO));
+      return promoteVal[ptypeO-PTYPEO_MIN];
+    }
+    /**
+     * ownerのptypeOがcaptureされた時の評価値の増減
+     */
+    int getCaptureVal(PtypeO ptypeO) const{
+      assert(isValid(ptypeO));
+      return captureVal[ptypeO-PTYPEO_MIN];
     }
   };
   extern const PtypeEvalTable ptypeEvalTable;
@@ -198,19 +222,11 @@ namespace osl{
     }
     int getVal() const{ return val; }
     int diffWithMove(Move move) const{
-      int retVal=0;
-      Ptype capturePtype=getCapturePtype(move);
-      if(capturePtype!=PTYPE_EMPTY){
-	PtypeO capturePtypeO=newPtypeO(alt(getPlayer(move)),
-				       capturePtype);
-	retVal+=ptypeEvalTable.getVal(captured(capturePtypeO))-
-	  ptypeEvalTable.getVal(capturePtypeO);
-      }
+      PtypeO capturePtypeO=newPtypeO(alt(getPlayer(move)),
+				     getCapturePtype(move));
+      int retVal=ptypeEvalTable.getCaptureVal(capturePtypeO);
       if(isPromote(move)){
-	PtypeO promotedPtypeO=getPtypeO(move);
-	PtypeO basicPtypeO=unpromote(promotedPtypeO);
-	retVal+=ptypeEvalTable.getVal(promotedPtypeO)-
-	  ptypeEvalTable.getVal(basicPtypeO);
+	retVal+=ptypeEvalTable.getPromoteVal(getPtypeO(move));
       }
       return retVal;
     }
@@ -234,32 +250,28 @@ namespace osl{
       for(i=0;i<opponentPieces.size();i++){
 	vals[i*2]=val;
 	// opponentMove
-	val+=ptypeEvalTable.getVal(captured(ptypeO))-
-	  ptypeEvalTable.getVal(ptypeO);
+	val+=ptypeEvalTable.getCaptureVal(ptypeO);
 	Piece oppPiece=opponentPieces[i];
 	ptypeO=getPtypeO(oppPiece);
 	if(canPromote(ptypeO) &&
 	   (canPromotePosition<PlayerTraits<P>::opponent>(to) ||
 	    canPromotePosition<PlayerTraits<P>::opponent>(getPosition(oppPiece)))){
-	  val+=ptypeEvalTable.getVal(promote(ptypeO))-
-	    ptypeEvalTable.getVal(ptypeO);
 	  ptypeO=promote(ptypeO);
+	  val+=ptypeEvalTable.getPromoteVal(ptypeO);
 	}
 	vals[i*2+1]=val;
 	// myMove
 	if(i>=myPieces.size()){
 	  break;
 	}
-	val+=ptypeEvalTable.getVal(captured(ptypeO))-
-	  ptypeEvalTable.getVal(ptypeO);
+	val+=ptypeEvalTable.getCaptureVal(ptypeO);
 	Piece myPiece=myPieces[i];
 	ptypeO=getPtypeO(myPiece);
 	if(canPromote(ptypeO) &&
 	   (canPromotePosition<P>(to) ||
 	    canPromotePosition<P>(getPosition(myPiece)))){
-	  val+=ptypeEvalTable.getVal(promote(ptypeO))-
-	    ptypeEvalTable.getVal(ptypeO);
 	  ptypeO=promote(ptypeO);
+	  val+=ptypeEvalTable.getPromoteVal(ptypeO);
 	}
       }
       for(int j=i-1;j>=0;j--){

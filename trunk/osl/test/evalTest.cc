@@ -21,35 +21,21 @@ void evalTest::setUp(){
 "+\n").getInitialState();
 }
 
-static void testFileShow(std::string const& fileName){
-  std::cout << "testFileShow(" << fileName << ")" << std::endl;
-  Record rec=CsaFile(fileName).getRecord();
-  BitSimpleState state=rec.getInitialState();
-  NumEffectState neState(state);
-  HashEffectState hState(neState);
-  EvalHashEffectState eState(hState);
-  std::vector<osl::Move> moves=rec.getMoves();
-  for(unsigned int i=0;i<moves.size();i++){
-    Move move=moves[i];
-    eState.doMove(move);
-    std::cout << eState;
-    std::cout << eState.getVal() << std::endl;
-    std::cout << Progress(eState).getVal() << std::endl << std::endl;
-  }
-}
-
 void evalTest::testShow(){
-  std::ifstream ifs("./kifdat/FILES");
-  for(int i=0;i<5 && !ifs.eof() ; i++){
-    std::string fileName;
-    ifs >> fileName;
-    if(fileName == "") break;
-    testFileShow("./kifdat/" + fileName);
+  for(int i=PTYPEO_MIN;i<=PTYPEO_MAX;i++){
+    PtypeO ptypeO=static_cast<PtypeO>(i);
+    std::cout << ptypeO << ",val=" << ptypeEvalTable.getVal(ptypeO);
+    if(isPiece(ptypeO)){
+      std::cout << ", captureVal=" <<  ptypeEvalTable.getCaptureVal(ptypeO) << std::endl;
+      if(isPromoted(ptypeO))
+	std::cout << ", promoteVal=" <<  ptypeEvalTable.getPromoteVal(ptypeO);
+    }
+    std::cout << std::endl;
   }
 }
 
 static void testFileConsistent(std::string const& fileName){
-  std::cout << "testFileConsistent(" << fileName << ")" << std::endl;
+  //  std::cout << "testFileConsistent(" << fileName << ")" << std::endl;
   Record rec=CsaFile(fileName).getRecord();
   BitSimpleState state=rec.getInitialState();
   NumEffectState neState(state);
