@@ -57,10 +57,19 @@ namespace osl
     int getVal() const { return ev.getVal(); }
     int pawnValue() const { return ev.pawnValue(); }
     const EvalT& getEval() const { return ev; }
-    /** SOMA */
-    template<Player P>
+    /** SOMA 
+     * @param P 手番
+     */
+    template <Player P>
     int computeValWithMove(Move move) {
-      return ev.template computeValWithMove<EvalState<State,EvalT>,P>(*this,move);
+      return ev.template computeValWithMove<EvalState,P>(*this,move);
+    }
+    /** SOMA
+     * @param P 手番でないほう
+     */
+    template <Player P>
+    int computeValWithTakeBack(Position lastTo) {
+      return ev.template computeValWithTakeBack<EvalState,P>(*this,lastTo);
     }
     int computeValWithMove(Player p, Move move) {
       if (p==BLACK)
@@ -73,17 +82,6 @@ namespace osl
     {
       return getVal() + EvalT::diffWithMove(*this, move);
     }
-    /** SOMA の使用を第二引数の型で制御 */
-    template<Player P>
-    int computeValWithMove(Move move, Int2Type<true> useSoma) {
-      return computeValWithMove<P>(move);
-    }
-    /** SOMA の使用を第二引数の型で制御 */
-    template<Player P>
-    int computeValWithMove(Move move, Int2Type<false> useSoma) {
-      return computeValWithMoveWithoutSoma(move);
-    }
-
   };
 
   // doUndoMoves
