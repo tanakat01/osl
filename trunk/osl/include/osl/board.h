@@ -120,6 +120,7 @@ namespace osl {
     case NEW_OFFSET(1,2): return 1;
     default: assert(0);
     }
+    return 0;
   }
 
   /** 
@@ -142,6 +143,7 @@ namespace osl {
     case NEW_OFFSET(1,2): return 2;
     default: assert(0);
     }
+    return 0;
   }
 
   inline Offset operator-(const Position pos0){

@@ -34,7 +34,7 @@ namespace osl
       template <Player P>
       bool proofWin(State& state, ProofOracleAttack oracle, Move& bestMove, 
 		    int distance=0);
-      bool proofWin(State& state, ProofOracleAttack oracle, Move& bestMove, 
+      bool proofWinSlow(State& state, ProofOracleAttack oracle, Move& bestMove, 
 		    int distance=0)
       {
 	if (attacker == BLACK)
@@ -51,7 +51,7 @@ namespace osl
       template <Player P>
       bool proofLose(State& state, ProofOracleDefense oracle,
 		     Move lastMove=MOVE_INVALID, int distance=0);
-      bool proofLose(State& state, ProofOracleDefense oracle,
+      bool proofLoseSlow(State& state, ProofOracleDefense oracle,
 		     Move lastMove=MOVE_INVALID, int distance=0)
       {
 	if (attacker == BLACK)

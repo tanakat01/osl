@@ -1,16 +1,16 @@
+#include "osl/liberty8Table.h"
 #include <iostream>
 #include <iomanip>
 #include <algorithm>
 #include <vector>
-#include "osl/liberty8Table.h"
 
 namespace osl{
   /**
-   * $B9u$N96$aJ}$N6p(Bptype $B$+$i(B dx, dy$B$N0LCV$K(BdirectMove$B$,$"$k$+!)(B
+   * ¹õ¤Î¹¶¤áÊý¤Î¶ðptype ¤«¤é dx, dy¤Î°ÌÃÖ¤ËdirectMove¤¬¤¢¤ë¤«¡©
    */
   static bool hasShortMove(Ptype ptype,int dx, int dy,int dx0, int dy0){
     if(dx<-8 || 8<dx || dy<-8 || 8<dy) return false;
-    // 1$B%^%9N%$l$?$H$3$m$K$bMx$-$r;}$A$&$k$+(B?
+    // 1¥Þ¥¹Î¥¤ì¤¿¤È¤³¤í¤Ë¤âÍø¤­¤ò»ý¤Á¤¦¤ë¤«?
     EffectContent effectContent=ptypeTable.getEffect(newPtypeO(BLACK,ptype),
 						     newOffset32(dx,dy));
     Offset offset=directionTable.getShortOffset(newOffset32(dx,dy));
@@ -18,7 +18,7 @@ namespace osl{
       assert(offset!=OFFSET_ZERO);
       int dx1=dx+getDx(offset);
       int dy1=dy+getDy(offset);
-      // short$B$K$7$FNI$$(B
+      // short¤Ë¤·¤ÆÎÉ¤¤
       if(abs(dx0-dx1)>1 || abs(dy0-dy1)>1) return true;
       //
       if(dx1<-8 || 8<dx1 || dy1<-8 || 8<dy1) return true;
@@ -32,9 +32,9 @@ namespace osl{
     return false;
   }
   /**
-   * $B9u$N96$aJ}$N6p(Bptype $B$+$i(B dx, dy$B$N0LCV$K(BInDirectMove$B$,$"$k$+!)(B
-   * $B$?$@$7!$NY$G?-$P$7$?@h$,(B8$B6aK5Fb$KL5$$>l9g$O(B shortMove$B$K$9$k(B
-   * $B$^$?!$L\E*$N$A$g$&$IBP>N$N;~$b(BshortMove$B$K$9$k(B
+   * ¹õ¤Î¹¶¤áÊý¤Î¶ðptype ¤«¤é dx, dy¤Î°ÌÃÖ¤ËInDirectMove¤¬¤¢¤ë¤«¡©
+   * ¤¿¤À¤·¡¤ÎÙ¤Ç¿­¤Ð¤·¤¿Àè¤¬8¶áËµÆâ¤ËÌµ¤¤¾ì¹ç¤Ï shortMove¤Ë¤¹¤ë
+   * ¤Þ¤¿¡¤ÌÜÅª¤Î¤Á¤ç¤¦¤ÉÂÐ¾Î¤Î»þ¤âshortMove¤Ë¤¹¤ë
    */
   static bool hasLongMove(Ptype ptype,int dx, int dy,int dx0,int dy0){
     if(dx<-8 || 8<dx || dy<-8 || 8<dy) return false;
@@ -44,14 +44,14 @@ namespace osl{
     return hasEffect(effectContent);
   }
   /**
-   * $B9u$N96$aJ}$N6p(Bptype $B$+$i(B dx, dy$B$N0LCV$K$$$kGr6L$N(B
-   * $B6aNY(B Dir($BGr6L$KGr$NL\$+$i8+$F(BDir$B$NF0$-E~C#2DG=$J%^%9(B) $B$K(B
-   * $BMx$-$r;}$D>l9g$O(B dirToMask(Dir)$B$,(B0, $B$=$&$G$J$$>l9g$O(B1
+   * ¹õ¤Î¹¶¤áÊý¤Î¶ðptype ¤«¤é dx, dy¤Î°ÌÃÖ¤Ë¤¤¤ëÇò¶Ì¤Î
+   * ¶áÎÙ Dir(Çò¶Ì¤ËÇò¤ÎÌÜ¤«¤é¸«¤ÆDir¤ÎÆ°¤­ÅþÃ£²ÄÇ½¤Ê¥Þ¥¹) ¤Ë
+   * Íø¤­¤ò»ý¤Ä¾ì¹ç¤Ï dirToMask(Dir)¤¬0, ¤½¤¦¤Ç¤Ê¤¤¾ì¹ç¤Ï1
    */
   static unsigned char shortMaskOf(Ptype ptype,int dx,int dy){
     unsigned int mask=0xff;
     /**
-     * $B<+J,$,F0$$$F85$N%^%9$KMx$-$r$D$1$k<j$O@8@.$7$J$$(B
+     * ¼«Ê¬¤¬Æ°¤¤¤Æ¸µ¤Î¥Þ¥¹¤ËÍø¤­¤ò¤Ä¤±¤ë¼ê¤ÏÀ¸À®¤·¤Ê¤¤
      */
     if(dx==0 && dy==0)
       return mask;
@@ -65,24 +65,24 @@ namespace osl{
     return mask;
   }
   /**
-   * -dx, -dy$B$NF0$-$,9u$K<h$C$F(B, dir $B$G$"$k$H$-$K(B
-   * 1<<dir$B$rJV$9(B
-   * dx, dy$B$O(B 8$B6aK5$NF0$-$N$_5v$9(B
+   * -dx, -dy¤ÎÆ°¤­¤¬¹õ¤Ë¼è¤Ã¤Æ, dir ¤Ç¤¢¤ë¤È¤­¤Ë
+   * 1<<dir¤òÊÖ¤¹
+   * dx, dy¤Ï 8¶áËµ¤ÎÆ°¤­¤Î¤ßµö¤¹
    */
   static unsigned int directionOf(int dx, int dy){
     Direction dir=directionTable.getLongDirection<BLACK>(newOffset32(-dx,-dy));
     return 1<<(longToShort(dir));
   }
   /**
-   * $B9u$N96$aJ}$N6p(Bptype $B$+$i(B dx, dy$B$N0LCV$K$$$kGr6L$N(B
-   * $B6aNY(B Dir($BGr6L$KGr$NL\$+$i8+$F(BDir$B$NF0$-E~C#2DG=$J%^%9(B) $B$K(B
-   * $BMx$-$r;}$D>l9g$O(B dirToMask(Dir)$B$,(B0, $B$=$&$G$J$$>l9g$O(B1
+   * ¹õ¤Î¹¶¤áÊý¤Î¶ðptype ¤«¤é dx, dy¤Î°ÌÃÖ¤Ë¤¤¤ëÇò¶Ì¤Î
+   * ¶áÎÙ Dir(Çò¶Ì¤ËÇò¤ÎÌÜ¤«¤é¸«¤ÆDir¤ÎÆ°¤­ÅþÃ£²ÄÇ½¤Ê¥Þ¥¹) ¤Ë
+   * Íø¤­¤ò»ý¤Ä¾ì¹ç¤Ï dirToMask(Dir)¤¬0, ¤½¤¦¤Ç¤Ê¤¤¾ì¹ç¤Ï1
    */
   LongEffect8 Liberty8Table::longEffectOf(Ptype ptype,int dx,int dy){
     assert(ptypeTable.hasLongMove(ptype));
     LongEffect8 ret;
     /**
-     * $B<+J,$,F0$$$F85$N%^%9$KMx$-$r$D$1$k<j$O@8@.$7$J$$(B
+     * ¼«Ê¬¤¬Æ°¤¤¤Æ¸µ¤Î¥Þ¥¹¤ËÍø¤­¤ò¤Ä¤±¤ë¼ê¤ÏÀ¸À®¤·¤Ê¤¤
      */
     if(dx==0 && dy==0)
       return ret;
@@ -112,7 +112,7 @@ namespace osl{
       int dx2=dx+dx1;
       int dy2=dy+dy1;
       if(hasLongMove(ptype,dx2,dy2,dx,dy)){
-	// $B%^%s%O%C%?%s5wN%(B
+	// ¥Þ¥ó¥Ï¥Ã¥¿¥óµ÷Î¥
 	int len=abs(dx2)+abs(dy2);
 	Offset offset=newOffset(dx1,dy1);
 	unsigned char mask=(1<<i);
@@ -130,14 +130,14 @@ namespace osl{
   }
   Liberty8Table::Liberty8Table(){
     /** 
-     * $B%F!<%V%k$N=i4|2=(B
+     * ¥Æ¡¼¥Ö¥ë¤Î½é´ü²½
      */
     directionTable.init();
     ptypeTable.init();
     for(int i=PTYPE_MAX;i>=PTYPE_PIECE_MIN;i--){
       Ptype ptype=static_cast<Ptype>(i);
       /** 
-       * $B$^$:$O%/%j%"(B()
+       * ¤Þ¤º¤Ï¥¯¥ê¥¢()
        */
       shortMask[i].clear();
       for(int dx= -8;dx<=8;dx++){

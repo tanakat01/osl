@@ -10,8 +10,32 @@ namespace osl
   namespace checkmate
   {
     class CheckHashRecord;
+
+    struct MoveFlags
+    {
+      unsigned char flags;
+      enum {
+	Solved=1,
+	Interpose=2,
+	NoPromote=4,
+	Upward=8,
+      };
+      CheckMoveFlags() : flags(0) {}
+    };
+    struct MoveSelector
+    {
+      unsigned char mask;
+      MoveSelector() : mask(15)
+      {
+      }
+      bool isTarget(MoveFlags flags) const
+      {
+	return (mask & flags) == 0;
+      }
+    };
+    
     /** 
-     * 詰将棋で使う指し手のリスト
+     * 詰将棋で使う指手
      */
     struct CheckMove
     {
