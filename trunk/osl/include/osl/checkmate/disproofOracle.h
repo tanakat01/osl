@@ -36,6 +36,10 @@ namespace osl
 	check_assert(guide && guide->hasBestMove());
 	return guide->getBestMove()->move;
       }
+      /**
+       * expandOracle する前に，guind->bestMove() の record を確保して
+       * isVisited でないかなどを確認すること
+       */
       inline DisproofOracleAttack expandOracle();
       bool isValid() const { return guide; }
     };
@@ -59,6 +63,7 @@ namespace osl
       DisproofOracleDefense expandOracle(Move attack)
       {
 	check_assert(guide);
+	check_assert(isCheckmateFail(guide->proofDisProof));
 	const CheckMoveList& moves 
 	  = (guide->finalByDominance 
 	     ? guide->finalByDominance->moves
@@ -68,16 +73,14 @@ namespace osl
 	{
 	  if (p->move == attack)
 	  {
-	    check_assert(p->record || (guide->dump(), 0));
-	    if (isCheckmateFail(p->record->proofDisProof)
-		&& (! p->record->hasBestMove()))
-	      break;		// TODO: SafeMoveFilter ?
-	    check_assert((isCheckmateFail(p->record->proofDisProof)
+	    const ProofDisProof& pdp = p->record->proofDisProof;
+	    check_assert(p->record || (std::cerr << "oops " << p->move, guide->dump(), 0));
+	    check_assert((isCheckmateFail(pdp)
 			  && p->record->hasBestMove())
 			 || (p->record->proofDisProof == NoEscape)
-			 || (p->record->isVisited)
+			 || (guide->proofDisProof == LoopDetection)
 			 || (std::cerr << "oops " << p->move, guide->dump(), 0));
-	    return DisproofOracleDefense(p->record);
+	    return DisproofOracleDefense(isCheckmateFail(pdp) ? p->record : 0);
 	  }
 	}
 	return DisproofOracleDefense(0);
@@ -88,8 +91,11 @@ namespace osl
     inline DisproofOracleAttack DisproofOracleDefense::expandOracle()
     {
       check_assert(guide);
-      const CheckHashRecord *nextGuide 
-	= guide->hasBestMove() ? guide->getBestMove()->record : 0;
+      const CheckHashRecord *nextGuide = 0;
+      if (guide->hasBestMove() 
+	  && guide->getBestMove()->record 
+	  && isCheckmateFail(guide->getBestMove()->record->proofDisProof))
+	nextGuide = guide->getBestMove()->record;
       return DisproofOracleAttack(nextGuide);
     }
   } // namespace checkmate

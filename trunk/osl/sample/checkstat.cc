@@ -136,6 +136,7 @@ void testWinOrLose(const char *curFilename,
     const bool lose = searcher.
       template isLosingState<P>(limit, state);
     totalCycles += clock_stop();
+    std::cerr << " done\n";
     if (verbose)
     {
       const table_t& table = searcher.getTable(alt(P));
@@ -187,6 +188,7 @@ void testWinOrLose(const char *curFilename,
     const bool win = searcher.
       template isWinningState<P>(limit, state, checkMateMove);
     totalCycles += clock_stop();
+    std::cerr << " done\n";
     if (verbose)
     {
       const table_t& table = searcher.getTable(P);

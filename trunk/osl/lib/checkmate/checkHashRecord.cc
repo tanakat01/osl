@@ -24,6 +24,8 @@ namespace osl
 osl::checkmate::CheckHashRecord::
 ~CheckHashRecord()
 {
+  if (finalByDominance)
+    assert(finalByDominance->finalByDominance == 0);
 }
 
 unsigned int osl::checkmate::CheckHashRecord::
@@ -373,7 +375,7 @@ namespace osl
 	for (CheckMoveList::const_iterator p=moves.begin();
 	     p!=moves.end(); ++p)
 	{
-	  os << "moves = " << p->move << " " << (int)p->flags.flags;
+	  os << "moves " << p->flags << " " << p->move;
 	  if (p->record)
 	  {
 	    os << " " << p->record->proofDisProof
@@ -394,17 +396,24 @@ void osl::checkmate::CheckHashRecord::dump(int dumpDepth) const
 void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dumpDepth) const
 {
   os << "* CheckHashRecord::dump() " << this << " distance " << distance << " ";
-  os << proofDisProof << "\n"
-     << filter << " bestMove " << &*(bestMove);
+  os << proofDisProof << " " << filter;
+  if (isFinal(proofDisProof))
+    os << " " << bestResultInSolved;
+  os << "\n"
+     << " bestMove " << &*(bestMove);
   if (bestMove)
     os << " " << bestMove->move << " " << bestMove->record;
   os << "\n";
   if (finalByDominance)
-    os << "finalByDominance " << finalByDominance << "\n";
+  {
+    os << "--- finalByDominance " << finalByDominance << "\n";
+    finalByDominance->dump(os, 0);
+    os << "+++ finalByDominance\n";
+  }
   if (parent)
   {
     os << "parent " << parent << " " << parent->proofDisProof;
-    os << parent->filter ;
+    os << " " << parent->filter;
     if (parent->bestMove)
       os << " " << parent->bestMove->move << " " << parent->bestMove->record
 	 << parent->bestMove->flags;
@@ -413,7 +422,7 @@ void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dumpDepth) cons
     if (parent->proofSimulation)
       os << " ps " << parent->proofSimulation;
     if (parent->disproofSimulation)
-      os << " ps " << parent->disproofSimulation;
+      os << " ds " << parent->disproofSimulation;
     os << "\n";
   }
   printMoves(os, moves);

@@ -93,17 +93,20 @@ namespace osl
 	  csaShow(os, m);
 	  os << ' ';
 	  fancyShow(os, record->proofDisProof);
+	  if (record->isVisited)
+	    os << " (v)";
+	  if (record->isConfluence)
+	    os << " (c)";
+	  if (record->useMaxInsteadOfSum)
+	    os << " (sum/max)";
+	  os << ' ' << record << " up " << record->parent << " ";
 	  if (record->hasBestMove() && record->bestMove->move)
 	  {
 	    os << " best move ";
 	    csaShow(os, record->bestMove->move);
 	    os << "(" << record->bestMove->record << ")";
 	  }
-	  if (record->isConfluence)
-	    os << " (c)";
-	  if (record->useMaxInsteadOfSum)
-	    os << " (sum/max)";
-	  os << ' ' << record << " up " << record->parent << "\n";
+	  os << "\n";
 	}
 	void showMoves(const MoveVector& moves)
 	{
@@ -311,9 +314,29 @@ namespace osl
 	    writer->showMove(*p);
 	    writer->writeln("possible BUG\n");
 	  }
+	  if (! p->record)
+	    continue;
+	}
+	if ((record->proofDisProof == LoopDetection)
+	    && ((! p->record)
+		|| (! isCheckmateFail(p->record->proofDisProof))))
+	{
+	  if (writer)
+	  {
+	    writer->showMove(*p);
+	    writer->writeln("cannot check loop detection here\n");
+	  }
+	  continue;
 	}
 	if (! p->record)
+	{
+	  if ((!isProof) && (record->proofDisProof != PawnCheckMate)
+	      && p->flags.isSet(MoveFlags::NoPromote))
+	    continue;
+	  std::cerr << "or-node list?\n";
+	  record->dump();
 	  continue;
+	}
 	if (writer)
 	{
 	  writer->showMove(*p);
