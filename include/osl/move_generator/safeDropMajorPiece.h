@@ -14,15 +14,13 @@ namespace osl
       template <class State, class Action>
       static void generate(const State& state, Action& action)
       {
-	bool has_bishop, has_rook;
-	int start_y;
-
-	has_bishop = (state.countPiecesOnStand(P, BISHOP) > 0);
-	has_rook = (state.countPiecesOnStand(P, ROOK) > 0);
+	const bool has_bishop = state.hasPieceOnStand(P, BISHOP);
+	const bool has_rook = state.hasPieceOnStand(P, ROOK);
 
 	if (!(has_rook || has_bishop))
 	  return;
 
+	int start_y;
 	if (P == BLACK)
 	  start_y = 1;
 	else
