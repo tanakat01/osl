@@ -60,6 +60,15 @@ namespace osl{
     void setPieceOf(int num,Piece p){
       pieces[num]=p;
     }
+    template<Player P>
+    Piece getKingPiece() const{
+      return getPieceOf(KingTraits<P>::index);
+    }
+    template<Player P>
+    Position getKingPosition() const{
+      return getPosition(getKingPiece<P>());
+    }
+
     void setBoard(Position pos,Piece piece);
     bool isPawnMaskSet(Player player, int x)const {return isSet(pawnMask[playerToIndex(player)],x);}
     void clearPawn(Player pl,Position pos){
