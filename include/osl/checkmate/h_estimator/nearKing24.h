@@ -87,11 +87,11 @@ namespace osl
 	/**
 	 * 1次のベクトル
 	 */
-	stat::SparseInstance make_instance() const;
+	const stat::SparseInstance make_instance() const;
 	/**
 	 * 2次
 	 */
-	static stat::SparseInstance make_instance2(const stat::SparseInstance& a);
+	static const stat::SparseInstance make_instance2(const stat::SparseInstance& a);
       
       };
 

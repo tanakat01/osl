@@ -1,0 +1,33 @@
+#ifndef _CHECKMATE_H_SEEED_FEATURES_H
+#define _CHECKMATE_H_SEEED_FEATURES_H
+#include <iosfwd>
+namespace osl
+{
+  namespace stat
+  {
+    class SparseInstance;
+  } // namespace stat
+  namespace checkmate
+  {
+    namespace h_seed
+    {
+      class Features
+      {
+      public:
+	virtual ~Features();
+	virtual void load(std::istream&)=0;
+
+	virtual const stat::SparseInstance makeInstance() const=0;
+	virtual const char *name() const=0;
+	virtual int maxIndex() const=0;
+      };
+      
+    } // namespace h_seed
+  } // namespace checkmate
+} // namespace osl
+
+#endif /* _CHECKMATE_H_SEEED_FEATURES_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

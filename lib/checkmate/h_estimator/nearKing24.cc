@@ -228,7 +228,7 @@ NearKing24::input_stand(std::istream& is, PieceStand& stand)
   if (is >> val) stand.add(ROOK, val);
 }
 
-osl::stat::SparseInstance osl::checkmate::h_estimator::
+const osl::stat::SparseInstance osl::checkmate::h_estimator::
 NearKing24::make_instance() const
 {
   SparseInstance result;
@@ -263,7 +263,7 @@ NearKing24::make_instance() const
   return result;
 }
 
-osl::stat::SparseInstance
+const osl::stat::SparseInstance
 osl::checkmate::h_estimator::
 NearKing24::make_instance2(const stat::SparseInstance& a)
 {
