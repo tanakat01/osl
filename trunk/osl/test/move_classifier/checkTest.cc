@@ -1,4 +1,5 @@
 #include "osl/move_classifier/check.h"
+#include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_action/store.h"
 #include "osl/move_generator/allMoves.h"
 #include "osl/record/record.h"
@@ -39,6 +40,30 @@ void CheckTest::testIsOpenCheck(){
 void CheckTest::testIsDirectCheck(){
 }
 void CheckTest::testIsCheck(){
+  const char *stateString = 
+    "P1-KY *  *  *  *  *  * +NY * \n"
+    "P2 * -OU-KI-KI *  *  *  * +RY\n"
+    "P3 * -GI-KE+KI *  *  *  * +HI\n"
+    "P4 *  * -FU-KY-FU *  * -FU * \n"
+    "P5-FU-FU * -KE * -FU *  *  * \n"
+    "P6 *  * +FU-FU+FU * -FU *  * \n"
+    "P7+FU+FU *  *  *  *  *  *  * \n"
+    "P8+KY+GI+GI-UM *  *  *  *  * \n"
+    "P9+OU+KE *  *  *  *  * +KE * \n"
+    "P-00FU\n"
+    "P-00FU\n"
+    "P-00FU\n"
+    "P-00FU\n"
+    "P-00FU\n"
+    "P-00FU\n"
+    "P-00GI\n"
+    "P+00KI\n"
+    "P-00KA\n"
+    "+\n";
+  NumEffectState state((CsaString(stateString).getInitialState()));
+  const Move m = newDrop(newPosition(7,1),GOLD,BLACK);
+  using namespace move_classifier;
+  CPPUNIT_ASSERT_EQUAL(false, PlayerMoveAdaptor<Check>::isMember(state, m));
 }
 
 template<typename State> 
