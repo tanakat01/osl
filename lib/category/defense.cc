@@ -37,10 +37,11 @@ struct osl::category::AddSupport::Test
     if (state->hasEffectBy(opponent, target)
 	&& state->hasEffectFromTo(ptypeo, supportFrom, target))	// fixme: open attack
     {
+      const bool supported = state->hasEffectBy(getOwner(p), target);
       const Piece attacker 
 	= EffectUtil::cheapestPiece(opponent, *state, target);
       *result = true;
-      *index = probTable.getIndex(getPtype(p), getPtype(attacker),
+      *index = probTable.getIndex(getPtype(p), supported, getPtype(attacker),
 				 pieceValue);
     }
   }

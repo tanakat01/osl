@@ -9,19 +9,22 @@ namespace osl
 {
   namespace category
   {
-    class PtypePtypeProbTable : public ProbTable<16*16*PieceValueTableLength>
+    class PtypePtypeProbTable : public ProbTable<2*16*16*PieceValueTableLength>
     {
-      typedef ProbTable<16*16*PieceValueTableLength> base_t;
+      typedef ProbTable<2*16*16*PieceValueTableLength> base_t;
     public:
       PtypePtypeProbTable(const char *h, const char *n);
       static size_t getIndex(Ptype targetPtype,
+			     bool targetHasSupport,
 			     Ptype attackerPtype,
 			     int pieceValue)
       {
+	const size_t support = targetHasSupport*16*16*PieceValueTableLength;
 	const size_t ptypeIndex = static_cast<int>(targetPtype)*16
 	  + static_cast<int>(attackerPtype);
-	return ptypeIndex*PieceValueTable::indexMax() // ≥›ªª§ŒΩÁ»÷ —ππ? √¢§∑ interpolate §œ £ª®§À§ §Î
-	  + PieceValueTable::getIndex(pieceValue);
+	// ≥›ªª§ŒΩÁ»÷ —ππ? √¢§∑ interpolate §œ £ª®§À§ §Î
+	return ptypeIndex*PieceValueTable::indexMax() 
+	  + PieceValueTable::getIndex(pieceValue) + support;
       }
       void interpolate();
     };
