@@ -2,6 +2,7 @@
 #include "osl/ptype.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+#include <iostream>
 using namespace osl;
 
 class CArray2dTest : public CppUnit::TestFixture 
@@ -18,6 +19,7 @@ public:
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(CArray2dTest);
+extern bool isShortTest;
 
 void CArray2dTest::testAddress()
 {
@@ -53,17 +55,31 @@ void CArray2dTest::testExhaustive()
     {
       for (size_t i2=0; i2<c1; ++i2)
       {
+	if (isShortTest && (i2 % 3))
+	  continue;
+	  
 	for (size_t j2=0; j2<c2; ++j2)
 	{
+	  if (isShortTest && (j2 % 5))
+	    continue;
+
 	  if ((i==i2) && (j == j2))
 	  {
 	    CPPUNIT_ASSERT_EQUAL(a(i,j), a(i2,j2));
 	    CPPUNIT_ASSERT_EQUAL(a(i,j), c(i2,j2));
 	    CPPUNIT_ASSERT_EQUAL(c(i,j), c(i2,j2));
 
+	    CPPUNIT_ASSERT(&a(i,j) == &a(i2,j2));
+	    CPPUNIT_ASSERT(&a(i,j) == &c(i2,j2));
+	    CPPUNIT_ASSERT(&c(i,j) == &c(i2,j2));
+
 	    CPPUNIT_ASSERT_EQUAL(a[i][j], a[i2][j2]);
 	    CPPUNIT_ASSERT_EQUAL(a[i][j], c[i2][j2]);
 	    CPPUNIT_ASSERT_EQUAL(c[i][j], c[i2][j2]);
+
+	    CPPUNIT_ASSERT(&a[i][j] == &a[i2][j2]);
+	    CPPUNIT_ASSERT(&a[i][j] == &c[i2][j2]);
+	    CPPUNIT_ASSERT(&c[i][j] == &c[i2][j2]);
 	  }
 	  else
 	  {
@@ -71,9 +87,17 @@ void CArray2dTest::testExhaustive()
 	    CPPUNIT_ASSERT(a(i,j) != c(i2,j2));
 	    CPPUNIT_ASSERT(c(i,j) != c(i2,j2));
 
+	    CPPUNIT_ASSERT(&a(i,j) != &a(i2,j2));
+	    CPPUNIT_ASSERT(&a(i,j) != &c(i2,j2));
+	    CPPUNIT_ASSERT(&c(i,j) != &c(i2,j2));
+
 	    CPPUNIT_ASSERT(a[i][j] != a[i2][j2]);
 	    CPPUNIT_ASSERT(a[i][j] != c[i2][j2]);
 	    CPPUNIT_ASSERT(c[i][j] != c[i2][j2]);
+
+	    CPPUNIT_ASSERT(&a[i][j] != &a[i2][j2]);
+	    CPPUNIT_ASSERT(&a[i][j] != &c[i2][j2]);
+	    CPPUNIT_ASSERT(&c[i][j] != &c[i2][j2]);
 	  }
 	}
       }
@@ -83,7 +107,7 @@ void CArray2dTest::testExhaustive()
 
 void CArray2dTest::testExhaustiveEnum()
 {
-  const size_t c1 = 4, c2 = 3;
+  const size_t c1 = PTYPEO_SIZE, c2 = OFFSET32_SIZE;
   CArray2d<EffectContent,c1,c2> a;
   {
     int c = 0;
@@ -98,6 +122,7 @@ void CArray2dTest::testExhaustiveEnum()
   const CArray2d<EffectContent,c1,c2>& c = a;
   for (size_t i=0; i<c1; ++i)
   {
+    std::cerr << i << " ";
     for (size_t j=0; j<c2; ++j)
     {
       for (size_t i2=0; i2<c1; ++i2)
@@ -106,23 +131,23 @@ void CArray2dTest::testExhaustiveEnum()
 	{
 	  if ((i==i2) && (j == j2))
 	  {
-	    CPPUNIT_ASSERT_EQUAL(a(i,j), a(i2,j2));
 	    CPPUNIT_ASSERT_EQUAL(a(i,j), c(i2,j2));
-	    CPPUNIT_ASSERT_EQUAL(c(i,j), c(i2,j2));
 
-	    CPPUNIT_ASSERT_EQUAL(a[i][j], a[i2][j2]);
+	    CPPUNIT_ASSERT(&a(i,j) == &c(i2,j2));
+
 	    CPPUNIT_ASSERT_EQUAL(a[i][j], c[i2][j2]);
-	    CPPUNIT_ASSERT_EQUAL(c[i][j], c[i2][j2]);
+
+	    CPPUNIT_ASSERT(&a[i][j]== &c[i2][j2]);
 	  }
 	  else
 	  {
-	    CPPUNIT_ASSERT(a(i,j) != a(i2,j2));
 	    CPPUNIT_ASSERT(a(i,j) != c(i2,j2));
-	    CPPUNIT_ASSERT(c(i,j) != c(i2,j2));
 
-	    CPPUNIT_ASSERT(a[i][j] != a[i2][j2]);
+	    CPPUNIT_ASSERT(&a(i,j) != &c(i2,j2));
+
 	    CPPUNIT_ASSERT(a[i][j] != c[i2][j2]);
-	    CPPUNIT_ASSERT(c[i][j] != c[i2][j2]);
+
+	    CPPUNIT_ASSERT(&a[i][j] != &c[i2][j2]);
 	  }
 	}
       }
