@@ -98,6 +98,8 @@ namespace osl
 	  return;
 	const Position to
 	  = directionTable.nextPosition(alt(P), getTo(lastMove), U);
+	if (env.state->getPieceAt(to) != PIECE_EMPTY)
+	  return;
 	moves.push_back(newDrop(to, SILVER, P));
       }
     };
