@@ -7,7 +7,7 @@
 CXX      = g++
 # CXX = icc
 #
-# DEBUG = true
+DEBUG = true
 
 
 INCLUDES = -I$(OSL_ADD_INCLUDE_DIR)
@@ -20,7 +20,7 @@ ifeq ($(CXX),icc)
 ifdef DEBUG
 PROF = -w1 -O0  -DDEBUG
 else
-PROF = -w1 -O3 -opo_c -ipo_obj -unroll8 -DNDEBUG #-wp_ipo -prof_use
+PROF = -w1 -O3 -ipo_c -ipo_obj -unroll8 -DNDEBUG #-wp_ipo -prof_use
 endif
 L_FLAGS +=  -L/opt/intel/compiler70/ia32/lib
 else
@@ -34,6 +34,9 @@ endif
 L_FLAGS =  -L/usr/local/lib
 endif
 
+ifdef PROFILE
+PROF = -Wall -Wno-non-template-friend -O6 -mcpu=athlon -finline-limit=600 -DNDEBUG -pg
+endif
 CXXFLAGS =  $(PROF) $(INCLUDES)
 
 all : libosl.a

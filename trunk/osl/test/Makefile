@@ -34,6 +34,9 @@ endif
 L_FLAGS +=  -L/usr/local/lib
 endif
 
+ifdef PROFILE
+PROF = -Wall -Wno-non-template-friend -O6 -mcpu=athlon -finline-limit=1200 -DNDEBUG -pg
+endif
 CXXFLAGS =  $(PROF) $(INCLUDES)
 
 all : mytest
