@@ -33,7 +33,7 @@ void SameBoardListTest::testFindIneffectiveDropLoop()
   PathEncoding path;
   size_t counter;
   CheckHashRecord *blackSilverRecord
-    = l.allocate<BLACK, true>(blackSilver, path, counter);
+    = l.allocate<BLACK>(blackSilver, path, counter);
   CPPUNIT_ASSERT(blackSilverRecord);
 
   CPPUNIT_ASSERT(l.findIneffectiveDropLoop<BLACK>(blackSilver) == 0);
@@ -51,7 +51,7 @@ void SameBoardListTest::testFindIneffectiveDropLoop()
 
   blackSilverRecord->isVisited = false;
   CheckHashRecord *emptyRecord
-    = l.allocate<BLACK, true>(empty, path, counter);
+    = l.allocate<BLACK>(empty, path, counter);
   emptyRecord->isVisited = true;
   CPPUNIT_ASSERT(l.findIneffectiveDropLoop<BLACK>(blackSilver) == 0);
   CPPUNIT_ASSERT(l.findIneffectiveDropLoop<BLACK>(empty) == 0);
@@ -84,7 +84,7 @@ void SameBoardListTest::testAllocateBlack()
   size_t counter = 0;
   SameBoardList table;
   CheckHashRecord *record 
-    = table.allocate<BLACK,true>(hState.getHash().blackStand(), pathBlack, counter);
+    = table.allocate<BLACK>(hState.getHash().blackStand(), pathBlack, counter);
   CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT_EQUAL(1u, getProof(record->proofDisProof));
   CPPUNIT_ASSERT_EQUAL(1u, getDisProof(record->proofDisProof));
@@ -108,7 +108,7 @@ void SameBoardListTest::testAllocateBlack()
 "+\n").getInitialState();
   HashEffectState hState2(state2);
   CheckHashRecord *record2 
-    = table.allocate<BLACK,true>(hState2.getHash().blackStand(), pathBlack, counter);
+    = table.allocate<BLACK>(hState2.getHash().blackStand(), pathBlack, counter);
   CPPUNIT_ASSERT(record2);
   CPPUNIT_ASSERT(record2 != record);
   CPPUNIT_ASSERT_EQUAL(2u, counter);
@@ -132,7 +132,7 @@ void SameBoardListTest::testAllocateBlack()
 "+\n").getInitialState();
   HashEffectState hState3(state3);
   CheckHashRecord *record3 
-    = table.allocate<BLACK,true>(hState3.getHash().blackStand(), pathBlack, counter);
+    = table.allocate<BLACK>(hState3.getHash().blackStand(), pathBlack, counter);
   CPPUNIT_ASSERT(record3);
   CPPUNIT_ASSERT(record3 != record);
   CPPUNIT_ASSERT_EQUAL(1u, getProof(record3->proofDisProof));
@@ -193,7 +193,7 @@ void SameBoardListTest::testAllocateWhite()
   SameBoardList table;
   size_t counter = 0;
   CheckHashRecord *record 
-    = table.allocate<WHITE,true>(hState.getHash().blackStand(), pathWhite, counter);
+    = table.allocate<WHITE>(hState.getHash().blackStand(), pathWhite, counter);
   CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT_EQUAL(1u, getProof(record->proofDisProof));
   CPPUNIT_ASSERT_EQUAL(1u, getDisProof(record->proofDisProof));
@@ -216,7 +216,7 @@ void SameBoardListTest::testAllocateWhite()
 "-\n").getInitialState();
   HashEffectState hState2((NumEffectState(state2)));
   CheckHashRecord *record2
-    = table.allocate<WHITE,true>(hState2.getHash().blackStand(), pathWhite, counter);
+    = table.allocate<WHITE>(hState2.getHash().blackStand(), pathWhite, counter);
   CPPUNIT_ASSERT(record2);
   CPPUNIT_ASSERT(record2 != record);
   CPPUNIT_ASSERT_EQUAL(1u, getProof(record2->proofDisProof));
@@ -239,7 +239,7 @@ void SameBoardListTest::testAllocateWhite()
 "-\n").getInitialState();
   HashEffectState hState3((NumEffectState(state3)));
   CheckHashRecord *record3 
-    = table.allocate<WHITE,true>(hState3.getHash().blackStand(), pathWhite, counter);
+    = table.allocate<WHITE>(hState3.getHash().blackStand(), pathWhite, counter);
   CPPUNIT_ASSERT(record3);
   CPPUNIT_ASSERT(record3 != record);
   CPPUNIT_ASSERT_EQUAL(3u, getProof(record3->proofDisProof));

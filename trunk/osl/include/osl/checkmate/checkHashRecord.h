@@ -111,8 +111,10 @@ namespace osl
       {
 	check_assert(getProof(pdp)==0);
 	proofDisProof = pdp;
+#ifdef CHECK_PROPAGATE_BY_DOMINANCE
 	if (sameBoards)
 	  propagateCheckMateRecursive<Attacker>();
+#endif
       }
       /** 不詰の時に proofDisProof を設定し，さらに優越関係がある局面に伝播 */
       template <Player Attacker>
@@ -121,8 +123,10 @@ namespace osl
 	check_assert(getDisProof(pdp)==0);
 	check_assert(pdp != LoopDetection);
 	proofDisProof = pdp;
+#ifdef CHECK_PROPAGATE_BY_DOMINANCE
 	if (sameBoards)
 	  propagateNoCheckMateRecursive<Attacker>();
+#endif
       }
       void setProofDisProof(unsigned int proof, unsigned int disProof)
       {

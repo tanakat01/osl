@@ -61,12 +61,7 @@ namespace osl
 	CheckHashRecord *allocate(const HashKey& key, 
 				  const PathEncoding& path, size_t& counter)
 	{
-#ifdef CHECK_PROPAGATE_BY_DOMINANCE
-	  const bool prop = true;
-#else
-	  const bool prop = false;
-#endif
-	  return colleagues.template allocate<Attacker,prop>
+	  return colleagues.template allocate<Attacker>
 	    (key.blackStand(), path, counter);
 	}
       };

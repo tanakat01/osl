@@ -93,15 +93,10 @@ osl::checkmate::CheckHashRecord * osl::checkmate::
 DominanceTable::allocate(const HashKey& key, const PathEncoding& path)
 {
   size_t newlyAllocated = 0;
-#ifdef CHECK_PROPAGATE_BY_DOMINANCE
-  const bool prop = true;
-#else
-  const bool prop = false;
-#endif
   if (attacker == BLACK)
-    return (*table)[key].allocate<BLACK,prop>(key.blackStand(), path, newlyAllocated);
+    return (*table)[key].allocate<BLACK>(key.blackStand(), path, newlyAllocated);
   else
-    return (*table)[key].allocate<WHITE,prop>(key.blackStand(), path, newlyAllocated);
+    return (*table)[key].allocate<WHITE>(key.blackStand(), path, newlyAllocated);
 }
 
 void osl::checkmate::  
