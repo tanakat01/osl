@@ -4,6 +4,7 @@
 #define _CHECKMATE_FUNCTIONS_H
 
 #include "osl/move.h"
+#include <iosfwd>
 namespace osl
 {
   namespace checkmate
@@ -11,8 +12,51 @@ namespace osl
     namespace h_estimator
     {
       /**
+       * 二つの予想の和を作る
+       */
+      template <class L, class R>
+      struct Sum
+      {
+	template <class State>
+	static void attackH(Player attacker, const State& state, Move move, 
+			    double& proofNumber, double& disProofNumber)
+	{
+	  double pl, dl;
+	  L::attackH(attacker, state, move, pl, dl);
+	  double pr, dr;
+	  R::attackH(attacker, state, move, pr, dr);
+	  proofNumber    = pl + pr;
+	  disProofNumber = dl + dr;
+	}
+      
+	template <class State>
+	static void defenseH(Player attacker, const State& state, Move move, 
+			     double& proofNumber, double& disProofNumber)
+	{
+	  double pl, dl;
+	  L::defenseH(attacker, state, move, pl, dl);
+	  double pr, dr;
+	  R::defenseH(attacker, state, move, pr, dr);
+	  proofNumber    = pl + pr;
+	  disProofNumber = dl + dr;
+	}
+
+	static void readProof(std::istream& is)
+	{
+	  L::readProof(is);
+	  R::readProof(is);
+	}
+	static void readDisproof(std::istream& is)
+	{
+	  L::readDisproof(is);
+	  R::readDisproof(is);
+	}
+      };
+      
+
+      /**
        * Intercept.
-       * 定数を加える．インスタンスを作りたいところ
+       * 定数を加える．型毎に一つでは辛いのでインスタンスを作りたいところ
        */
       template <class Estimator>
       struct Intercept
@@ -37,9 +81,9 @@ namespace osl
 	}
       };
       template <class Estimator>
-      double Intercept<Estimator>::proof;
+      double Intercept<Estimator>::proof = 0.0;
       template <class Estimator>
-      double Intercept<Estimator>::disproof;
+      double Intercept<Estimator>::disproof = 0.0;
 
       template <class Estimator, unsigned int MaxEstimation=1024>
       struct Inverse
@@ -84,7 +128,7 @@ namespace osl
 	  disProofNumber = pow(2.0, disProofNumber);
 	}
       };
-      
+
       /**
        * double を予想する Estimator の出力を [1,1024] の範囲におさめる
        */
@@ -117,7 +161,36 @@ namespace osl
 	  disProofNumber = truncate(d);
 	}
       };
-    
+
+      /**
+       * unsigned int を予想する Estimator を double を期待する
+       * フィルタにつなげる wrapper. 普通は不要
+       */
+      template <class Estimator>
+      struct Unsigned2Double
+      {
+	template <class State>
+	static void attackH(Player attacker, const State& s, Move move, 
+			    double& proofNumber, 
+			    double& disProofNumber)
+	{
+	  unsigned int p, d;
+	  Estimator::attackH(attacker, s, move, p, d);
+	  proofNumber = static_cast<double>(p);
+	  disProofNumber = static_cast<double>(d);
+	}
+	template <class State>
+	static void defenseH(Player attacker, const State& s, Move move, 
+			     double& proofNumber, 
+			     double& disProofNumber)
+	{
+	  unsigned int p, d;
+	  Estimator::defenseH(attacker, s, move, p, d);
+	  proofNumber = static_cast<double>(p);
+	  disProofNumber = static_cast<double>(d);
+	}
+      };
+      
     } // namespace h_estimator
   } // namespace checkmate
 } // namespace osl

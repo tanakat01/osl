@@ -23,23 +23,22 @@ StandWeight::readText(std::istream& is)
 }
 
 osl::checkmate::h_estimator::
-StandWeightFirstPieceBonus::StandWeightFirstPieceBonus()
+StandBinaryWeight::StandBinaryWeight()
 {
   for (int i=0; i<PTYPE_MAX; ++i)
-    firstPieceBonus[i] = 0.0;
+    weights[i] = 0.0;
 }
 
 void osl::checkmate::h_estimator::
-StandWeightFirstPieceBonus::readText(std::istream& is)
+StandBinaryWeight::readText(std::istream& is)
 {
-  is >> firstPieceBonus[PAWN];
-  is >> firstPieceBonus[LANCE];
-  is >> firstPieceBonus[KNIGHT];
-  is >> firstPieceBonus[SILVER];
-  is >> firstPieceBonus[GOLD];
-  is >> firstPieceBonus[BISHOP];
-  is >> firstPieceBonus[ROOK];
-  normalWeights.readText(is);
+  is >> weights[PAWN];
+  is >> weights[LANCE];
+  is >> weights[KNIGHT];
+  is >> weights[SILVER];
+  is >> weights[GOLD];
+  is >> weights[BISHOP];
+  is >> weights[ROOK];
 }
 
 
