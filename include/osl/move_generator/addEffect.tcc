@@ -3,6 +3,7 @@
 
 #include "osl/move_generator/addEffect.h"
 #include "osl/move_action/safeFilter.h"
+#include "osl/move_generator/open.h"
 namespace osl
 {
   namespace move_generator

@@ -181,8 +181,9 @@ check(const NumEffectState& state, MoveVector& moves)
   using namespace move_action;
   MoveVector all_moves;
   Store store(all_moves);
+  const Position king_position = state.getKingPosition(alt(P));
   move_generator::GenerateAddEffect<true>::generate<NumEffectState>
-    (P, state, state.getKingPosition(alt(P)), store);
+    (P, state, king_position, store);
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
        ++p)
   {
@@ -191,20 +192,25 @@ check(const NumEffectState& state, MoveVector& moves)
       continue;
     const Position to = p->to();
     const Ptype captured = p->capturePtype();
+    
     if ((captured != PTYPE_EMPTY)
 	&& (eval::Ptype_Eval_Table.value(captured)
 	    >= eval::PtypeEvalTraits<KNIGHT>::val))
       continue;
-
-    const int defense = state.countEffect(alt(P),to);
-    const int offense = state.countEffect(P,to) 
-      + (p->isDrop() ? 1 : 0);
-    if (defense > offense)
-      continue;		// 乱暴な王手は指さない
-    if ((defense == offense)
-	&& (unpromote(p->ptype()) != PAWN)
-	&& (! AdditionalEffect::hasEffect(state, to, P)))
-      continue;
+    const bool is_open
+      = ! state.hasEffectFromTo(p->ptypeO(), p->to(), king_position);
+    if (! is_open)
+    {
+      const int defense = state.countEffect(alt(P),to);
+      const int offense = state.countEffect(P,to) 
+	+ (p->isDrop() ? 1 : 0);
+      if (defense > offense)
+	continue;		// 乱暴な王手は指さない
+      if ((defense == offense)
+	  && (unpromote(p->ptype()) != PAWN)
+	  && (! AdditionalEffect::hasEffect(state, to, P)))
+	continue;
+    }
     moves.push_back(*p);
   }
 }
