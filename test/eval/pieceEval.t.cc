@@ -48,7 +48,11 @@ extern bool isShortTest;
 
 const int Gold = PtypeEvalTraits<GOLD>::val;
 const int Rook = PtypeEvalTraits<ROOK>::val;
+const int Knight = PtypeEvalTraits<KNIGHT>::val;
 const int Pawn = PtypeEvalTraits<PAWN>::val;
+const int Pknight = PtypeEvalTraits<PKNIGHT>::val;
+const int Bishop = PtypeEvalTraits<BISHOP>::val;
+const int Pbishop = PtypeEvalTraits<PBISHOP>::val;
 
 void PieceEvalTest::testSoma()
 {
@@ -67,39 +71,39 @@ void PieceEvalTest::testSoma()
 			    "P+00KI\n"
 			    "+\n").getInitialState());
   const PieceEval ev(state);
-  // const int base_value = ev.value();
+  const int base_value = ev.value();
   {
     int ret=ev.computeValWithMove
       (state, Move(Position(1,5),Position(1,4),PAWN,PAWN,false,BLACK));
     /** 相手が取り替えさないのが最善 */
-    CPPUNIT_ASSERT_EQUAL(-300, ret);
+    CPPUNIT_ASSERT_EQUAL(base_value+Pawn*2, ret);
   }
   {
     int ret=ev.computeValWithMove
       (state, Move(Position(6,5),Position(9,2),PBISHOP,PTYPE_EMPTY,true,BLACK));
     /** 香車取り返し only */
-    CPPUNIT_ASSERT_EQUAL(-2100, ret);
+    CPPUNIT_ASSERT_EQUAL(base_value-Bishop*2, ret);
   }
   {
     int ret=ev.computeValWithMove
       (state, Move(Position(6,5),Position(8,3),PBISHOP,PTYPE_EMPTY,true,BLACK));
     /** 成り得 */
-    CPPUNIT_ASSERT_EQUAL(-150, ret);
+    CPPUNIT_ASSERT_EQUAL(base_value+Pbishop-Bishop, ret);
   }
   {
     int ret=ev.computeValWithMove
       (state, Move(Position(6,5),Position(2,1),PBISHOP,KNIGHT,true,BLACK));
-    CPPUNIT_ASSERT_EQUAL(-1300, ret);
+    CPPUNIT_ASSERT_EQUAL(base_value+Knight*2-Bishop*2, ret);
   }
   {
     int ret=ev.computeValWithMove
       (state, Move(Position(8,4),Position(7,2),PKNIGHT,PTYPE_EMPTY,true,BLACK));
-    CPPUNIT_ASSERT_EQUAL(-1300, ret);
+    CPPUNIT_ASSERT_EQUAL(base_value-Knight*2, ret);
   }
   {
     int ret1=ev.computeValWithMove
       (state, Move(Position(6,5),Position(5,4),BISHOP,PTYPE_EMPTY,false,BLACK));
-    CPPUNIT_ASSERT_EQUAL(-2100, ret1);
+    CPPUNIT_ASSERT_EQUAL(base_value-Bishop*2, ret1);
   }
 }
 
@@ -176,7 +180,7 @@ void PieceEvalTest::testComputeDiffAfterMoveForRP()
     const int ret
       = PieceEval::computeDiffAfterMoveForRP(state, m);
     // ただ捨て
-    CPPUNIT_ASSERT_EQUAL(-800, ret);
+    CPPUNIT_ASSERT_EQUAL(-Knight*2, ret);
   }
   state.changeTurn();
   {
@@ -184,14 +188,14 @@ void PieceEvalTest::testComputeDiffAfterMoveForRP()
     const int ret
       = PieceEval::computeDiffAfterMoveForRP(state, m);
     // ただ捨て
-    CPPUNIT_ASSERT_EQUAL(-200, ret);
+    CPPUNIT_ASSERT_EQUAL(-Pawn*2, ret);
   }
   {
     Move m = Move(Position(8,2),Position(8,4),ROOK,KNIGHT,false,WHITE);
     const int ret
       = PieceEval::computeDiffAfterMoveForRP(state, m);
     // ただ取り
-    CPPUNIT_ASSERT_EQUAL(800, ret);
+    CPPUNIT_ASSERT_EQUAL(Knight*2, ret);
   }
 }
 
@@ -265,7 +269,7 @@ void PieceEvalTest::testComputeDiffAfterTakeBack()
   {
     const int ret
       = PieceEval::computeDiffAfterTakeBackLimited(WHITE, state, Position(8,6));
-    CPPUNIT_ASSERT_EQUAL(200, ret);
+    CPPUNIT_ASSERT_EQUAL(Pawn*2, ret);
   }
   {
     // とらない方が得
@@ -290,12 +294,12 @@ void PieceEvalTest::testComputeDiffAfterTakeBack()
     // とる方が得 金がただ + 成桂
     const int ret
       = PieceEval::computeDiffAfterTakeBackLimited(WHITE, state, Position(8,3));
-    CPPUNIT_ASSERT_EQUAL(1400, ret);
+    CPPUNIT_ASSERT_EQUAL(Gold*2+Pknight-Knight, ret);
   }
   {
     const int ret
       = PieceEval::computeDiffAfterTakeBackLimited(BLACK, state, Position(2,4));
-    CPPUNIT_ASSERT_EQUAL(-200, ret);
+    CPPUNIT_ASSERT_EQUAL(-Pawn*2, ret);
   }
   {
     const Position p15 = Position(1,5);
