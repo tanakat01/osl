@@ -24,28 +24,42 @@ namespace osl
     struct DisproofOracleDefense
     {
       const CheckHashRecord *guide;
+      const CheckHashRecord *nextGuide;
       PathEncoding path;
+      Move bestMove;
       DisproofOracleDefense(const CheckHashRecord *g, const PathEncoding& p)
-	: guide(g), path(p)
+	: guide(g), nextGuide(0), path(p), bestMove(MOVE_INVALID)
       {
-	check_assert((!guide) 
-		     ||(isCheckmateFail(guide->proofDisProof)
+	if (guide)
+	{
+	  TwinList::const_iterator p = guide->twins.find(path);
+	  if (p != guide->twins.end()) // LoopDetection
+	  {
+	    nextGuide = p->move.record;
+	    check_assert(nextGuide);
+	    bestMove = p->move.move;
+	  }
+	  else if (guide->hasBestMove() 
+		   && guide->getBestMove()->record 
+		   && isCheckmateFail(guide->getBestMove()->record->proofDisProof))
+	  {
+	    nextGuide = guide->getBestMove()->record;
+	    bestMove = guide->getBestMove()->move;
+	  }
+	  check_assert((isCheckmateFail(guide->proofDisProof)
 			&& guide->hasBestMove() 
 			&& (getPlayer(guide->getBestMove()->move)==alt(Attacker)))
-		     || (guide->isLoopDetection(path))
-		     || (guide->isVisited)
-		     || (guide->proofDisProof == NoEscape)
-		     || (guide->dump(), 0));
+		       || (guide->isLoopDetection(path))
+		       || (guide->isVisited)
+		       || (guide->proofDisProof == NoEscape)
+		       || (guide->dump(), 0));
+	}
       }
       Move oracle() 
       {
-	check_assert(guide && guide->hasBestMove());
-	return guide->getBestMove()->move;
+	check_assert(guide && nextGuide);
+	return bestMove;
       }
-      /**
-       * expandOracle する前に，guind->bestMove() の record を確保して
-       * isVisited でないかなどを確認すること
-       */
       inline DisproofOracleAttack<Attacker> expandOracle() const;
       bool isValid() const { return guide; }
     };
@@ -111,24 +125,8 @@ namespace osl
     inline DisproofOracleAttack<Attacker> 
     DisproofOracleDefense<Attacker>::expandOracle() const
     {
-      check_assert(guide);
-      const CheckHashRecord *nextGuide = 0;
-      // NoEscape ははじきたい． 他の条件は?
-      TwinList::const_iterator p = guide->twins.find(path);
       PathEncoding newPath = path;
-      if (p != guide->twins.end()) // LoopDetection
-      {
-	nextGuide = p->move.record;
-	check_assert(nextGuide);
-	newPath.pushMove(p->move.move);
-      }
-      if (guide->hasBestMove() 
-	  && guide->getBestMove()->record 
-	  && isCheckmateFail(guide->getBestMove()->record->proofDisProof))
-      {
-	nextGuide = guide->getBestMove()->record;
-	newPath.pushMove(guide->getBestMove()->move);
-      }
+      newPath.pushMove(bestMove);
       return DisproofOracleAttack<Attacker>(nextGuide, newPath);
     }
   } // namespace checkmate

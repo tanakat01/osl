@@ -100,6 +100,7 @@ proofNoCheckmate(State& state, const PathEncoding& rootPath,
   }
 
   if ((! isFinal(record->proofDisProof))
+      && (! record->isLoopDetection(path))
       && (! oracle.guide->finalByLoopToDominance))
   {
     const bool visitedBeforeAttack = record->isVisited;
@@ -107,7 +108,8 @@ proofNoCheckmate(State& state, const PathEncoding& rootPath,
     attack<P>(record, oracle);
     record->isVisited = visitedBeforeAttack;
   }
-  if (isCheckmateFail(record->proofDisProof))
+  if (isCheckmateFail(record->proofDisProof)
+      || record->isLoopDetection(path))
     return true;
 
   return false;
@@ -145,6 +147,7 @@ proofEscape(State& state, const PathEncoding& rootPath,
   }
 
   if ((! isFinal(record->proofDisProof))
+      && (! record->isLoopDetection(path))
       && (! oracle.guide->finalByLoopToDominance))
   {
     const bool visitedBeforeDefense = record->isVisited;
@@ -152,7 +155,8 @@ proofEscape(State& state, const PathEncoding& rootPath,
     defense<P>(record, oracle);
     record->isVisited = visitedBeforeDefense;
   }
-  if (isCheckmateFail(record->proofDisProof))
+  if (isCheckmateFail(record->proofDisProof)
+      || record->isLoopDetection(path))
   {
     check_assert(record->hasBestMove());
     bestMove = record->getBestMove()->move;
@@ -177,6 +181,7 @@ attack(CheckHashRecord *record, DisproofOracleAttack<P> oracle)
   check_assert(state->getTurn() == P);
   check_assert(record);
   check_assert(! record->isVisited);
+  check_assert(! record->isLoopDetection(path));
   record->isVisited = true;
   check_assert(! isFinal(record->proofDisProof));
 
@@ -358,6 +363,7 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
   check_assert(! record->isVisited);
   record->isVisited = true;
   check_assert(! isFinal(record->proofDisProof));
+  check_assert(! record->isLoopDetection(path));
 #ifdef CHECKMATE_DEBUG
   const Position attackKingPosition=(*state).template getKingPosition<P>();
   const Position defenseKingPosition=(*state).template getKingPosition<PlayerTraits<P>::opponent>();
@@ -369,15 +375,17 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
     confirmNoEscape<P>(record);
     return;
   }
-  // TODO! twins!!!
-  check_assert(oracle.guide->hasBestMove());
-  Move escapeMove = oracle.guide->getBestMove()->move;
+  check_assert(oracle.bestMove);
+  Move escapeMove = oracle.bestMove;
   check_assert(getPlayer(escapeMove) == alt(P));
   setCapturePtype(escapeMove, 
 		  getPtype(state->getPieceOnBoard(getTo(escapeMove))));
   if (! (*state).template isAlmostValidMove<false>(escapeMove))
+  {
+    CheckMateRecorder::setLeaveReason("invalid defense oracle");
     return;
-
+  }
+  
   bool addOneMove = false;
   if (record->moves.empty())
   {
@@ -400,7 +408,10 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
       }
     }
     if (! record->hasBestMove()) // 合法な王手でなかった場合など
+    {
+      CheckMateRecorder::setLeaveReason("oracle not found");
       return;
+    }
   }
   check_assert(record->hasBestMove()
 	       && (record->getBestMove()->move == escapeMove));
@@ -415,6 +426,7 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
       || record->getBestMove()->isLoopDetection(path))
   {
     record->setLoopDetection(path, *record->getBestMove());
+    CheckMateRecorder::setLeaveReason("loop confirmation");
     return;
   }
 
@@ -434,12 +446,17 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
   }
   if (isCheckmateFail(pdp))
   {
-    if (pdp == LoopDetection)
-      record->setLoopDetection(path, *record->getBestMove());
-    else
-      record->proofDisProof = pdp;
+    check_assert(pdp != LoopDetection);
+    record->proofDisProof = pdp;
     return;
   }
+  if (record->getBestMove()->isLoopDetection(path))
+  {
+    record->setLoopDetection(path, *record->getBestMove());
+    CheckMateRecorder::setLeaveReason("loop confirmation after move");
+    return;
+  }
+  
   if (addOneMove)
     record->moves.clear();	// TODO: CheckmateSearcher での再利用 pdp だけでも?
   record->bestMove = 0;
