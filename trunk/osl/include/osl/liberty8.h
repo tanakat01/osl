@@ -41,15 +41,15 @@ namespace osl{
 	if(offset.zero()) return;
 	// これが引き算で良いかどうかまだ気になる
 	if(state.isEmptyBetween(from,target-offset.blackOffset<P>())){
-	  unsigned int nearMaskSpace=getNearMaskSpace(nearMask);
+	  unsigned int nearMaskSpace=nearMask.spaceMask();
 	  unsigned int mask0=longEffect8.getMask(0);
-	  liberty.andMask( ~mask0);
+	  liberty.andMask(NearMask::makeDirect(~mask0));
 	  if((mask0&nearMaskSpace)!=0){
 	    unsigned int mask1=longEffect8.getMask(1);
-	    liberty.andMask( ~mask1);
+	    liberty.andMask(NearMask::makeDirect(~mask1));
 	    if( T!=BISHOP && (mask1&nearMaskSpace)!=0){
 	      unsigned int mask2=longEffect8.getMask(2);
-	      liberty.andMask( ~mask2);
+	      liberty.andMask(NearMask::makeDirect(~mask2));
 	    }
 	  }
 	}
@@ -61,11 +61,11 @@ namespace osl{
 						   target);
 	unsigned int mask0=longEffect8.getMask(0);
 	if(mask0==0) return;
-	unsigned int nearMaskSpace=getNearMaskSpace(nearMask);
-	liberty.andMask( ~mask0);
+	unsigned int nearMaskSpace=nearMask.spaceMask();
+	liberty.andMask(NearMask::makeDirect(~mask0));
 	if((mask0&nearMaskSpace)==0) return;
 	unsigned int mask1=longEffect8.getMask(1);
-	liberty.andMask( ~mask1);
+	liberty.andMask(NearMask::makeDirect(~mask1));
       }
 #else
       /**
@@ -144,8 +144,9 @@ namespace osl{
      */
     int count() const{
       int ret=0;
-      for(int i=0;i<8;i++)
-	if(((mask>>i)&1)!=0) ret++;
+      for (int i=0;i<8;i++)
+	if (mask.isSet(i))
+	  ret++;
       return ret;
     }
   };
@@ -166,11 +167,12 @@ Liberty8<P>::Liberty8(State const& state, Position target)
    * 10近傍の駒の有無を記録
    * 本当は8近傍で良いのだが
    */
-  NearMask nearMask=getNearMask<State,P>(state,target);
+  NearMask nearMask=NearMask::make<State,P>(state,target);
   /**
    * 下位8ビットのみで良い
+   * TODO: これの型は NearMask とは別であるべき?
    */
-  mask=nearMask&0xff;
+  mask = NearMask::makeDirect(nearMask.uintValue() & 0xff);
   addMask(state,target,nearMask,ptl::PtypeListIsBasic());
 }
 

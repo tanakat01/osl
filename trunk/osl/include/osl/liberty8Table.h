@@ -56,7 +56,7 @@ namespace osl
     NearMask getShortMask(Ptype ptype,Position from, Position to) const{
       assert(isValid(ptype) && from.isOnBoard() && to.isOnBoard());
       Offset32 offset32=Offset32(to,from).blackOffset32<P>();
-      return static_cast<NearMask>(shortMask[ptype][offset32.index()]);
+      return NearMask::makeDirect(shortMask[ptype][offset32.index()]);
     }
     /**
      * P礎及ptype及from卞丐月塔互to卞丐月 P及�螞陔忖庤薴弮�區

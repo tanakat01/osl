@@ -96,6 +96,9 @@ TEST_OBJS = $(BOARD_OBJS) $(Q_SEARCH_OBJS) $(Q_CATEGORY_OBJS) $(OPENING_OBJS) $(
 OBJS = testAll.o $(TEST_OBJS)
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
+$(OSL_LIB_DIR)/libosl.a:
+	cd $(OSL_LIB_DIR); $(MAKE) libosl.a
+
 mt%Test: mt%Test.o $(OSL_LIB_DIR)/libosl.a testOne.o search/mtdfdebug.o search/problems.o
 	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< search/mtdfdebug.o search/problems.o $(LDFLAGS) $(LOADLIBES) 
 %Test: %Test.o $(OSL_LIB_DIR)/libosl.a testOne.o

@@ -78,7 +78,7 @@ void AddEffectTest::testNear()
 {
   const Position from = Position(7,4);
   const Position target = Position(6,2);
-  CPPUNIT_ASSERT_EQUAL(static_cast<NearMask>(4),
+  CPPUNIT_ASSERT_EQUAL(NearMask::makeDirect(4),
 		       Add_Effect_Table.getNearMaskWithPromote<BLACK>(PAWN,from,target));
 }
 
@@ -88,7 +88,7 @@ void AddEffectTest::testShort()
   move_action::Store store(moves);
   NumEffectState state(this->state);
   const Position target = Position(6,2);
-  NearMask nearMask=getNearMask<SimpleState,BLACK>(state,target);
+  NearMask nearMask=NearMask::make<SimpleState,BLACK>(state,target);
   AddEffectShort<BLACK,PAWN>::generate(state, target, store, nearMask);
   CPPUNIT_ASSERT(moves.size()==1);
 }
@@ -99,7 +99,7 @@ void AddEffectTest::testLong()
   move_action::Store store(moves);
   NumEffectState state(this->state);
   const Position target = Position(6,2);
-  NearMask nearMask=getNearMask<SimpleState,BLACK>(state,target);
+  NearMask nearMask=NearMask::make<SimpleState,BLACK>(state,target);
   AddEffectLong<BLACK,ROOK>::generate(state, target, store, nearMask);
   CPPUNIT_ASSERT(moves.size() == 11);
 }
@@ -110,7 +110,7 @@ void AddEffectTest::testKing()
   move_action::Store store(moves);
   NumEffectState state(this->state);
   const Position target = Position(9,7);
-  NearMask nearMask=getNearMask<SimpleState,BLACK>(state,target);
+  NearMask nearMask=NearMask::make<SimpleState,BLACK>(state,target);
   AddEffect<BLACK>::generateKing(state, target, store, nearMask);
   CPPUNIT_ASSERT(moves.size() == 2);
 }
