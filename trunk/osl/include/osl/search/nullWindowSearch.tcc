@@ -76,7 +76,7 @@ namespace osl
 	static const bool isBestMoveExtension = bestMoveExtension;
 	const NullWindow window() const { return my_window; }
 	template <class Recorder>
-	bool isOutOfWindow(Player p, const SimpleHashRecord& record, 
+	TableHit isOutOfWindow(Player p, const SimpleHashRecord& record, 
 			   int limit, int& val, const Recorder& recorder) const
 	{
 	  assert(P == p);

@@ -40,10 +40,11 @@ namespace osl
       unsigned short oracle_age;
       /** 取り合いで使うデータ */
       QuiescenceRecord qrecord;
+      bool threatmate;
 
       SimpleHashRecord() 
 	: upperLimit(-1), lowerLimit(-1), checkmateNodes(0), limitOfMoves(-1),
-	  oracle_age(0)
+	  oracle_age(0), threatmate(false)
       {
       }
       bool hasUpperBound(int limit) const
