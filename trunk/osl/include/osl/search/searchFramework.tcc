@@ -404,15 +404,11 @@ register_table:
 move_generation_failure:
   // 手を生成できなかった
   // limit が 100 未満だった場合と，以上だったが move generator が limit 以下の手を生成できなかった場合ここに来る
-#if DONT_USE_QUIESCENCESEARCH
-  max_val = state.template computeValWithTakeBack<Opponent>
-    (history.lastMove().to()); 
-#else
   typedef QuiescenceSearch<hash_state_t,eval_t,checkmate_t> qsearcher_t;
   qsearcher_t qs(path, state, *base_t::table, &checkmateSearcher);
   max_val = qs.template search<P>
     (policy.window(), eval, history.lastMove());
-#endif
+
   base_t::recorder.recordTerminal(max_val, curLimit);
   if (record)
     policy.recordToTable(P, record, curLimit, MoveLogProb(), max_val);

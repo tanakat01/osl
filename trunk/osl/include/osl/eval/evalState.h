@@ -58,38 +58,6 @@ namespace osl
       int getVal() const { return ev.value(); }
       int pawnValue() const { return ev.pawnValue(); }
       const EvalT& getEval() const { return ev; }
-      /** SOMA 
-       * @param P 手番
-       */
-      template <Player P>
-      int computeValWithMove(Move move) {
-	return ev.template computeValWithMove<EvalState,P>(*this,move);
-      }
-      /** SOMA
-       * @param P 手番でないほう
-       */
-      template <Player P>
-      int computeValWithTakeBack(Position lastTo) {
-	return ev.template computeValWithTakeBack<EvalState,P>(*this,lastTo);
-      }
-      int computeValWithTakeBack(Player P, Position lastTo) {
-	if (P == BLACK)
-	  return computeValWithTakeBack<BLACK>(lastTo);
-	else
-	  return computeValWithTakeBack<WHITE>(lastTo);
-      }
-      int computeValWithMove(Move move) 
-      {
-	if (move.player()==BLACK)
-	  return computeValWithMove<BLACK>(move);
-	else
-	  return computeValWithMove<WHITE>(move);
-      }
-      /** SOMA なし */
-      int computeValWithMoveWithoutSoma(Move move) const
-      {
-	return getVal() + ev.diffWithMove(*this, move);
-      }
     };
 
   } // namespace eval
