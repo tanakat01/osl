@@ -53,6 +53,19 @@ namespace osl
   } // namespace checkmate
 } // namespace osl
 
+template <osl::Player Attacker> inline
+const osl::Move osl::checkmate::OracleProverLight<Attacker>::
+adjustMove(Move candidate) const
+{
+  assert(candidate.isValid());
+  if (! candidate.isDrop())
+  {
+    const Ptype existing = state->getPieceOnBoard(candidate.to()).ptype();
+    candidate.setCapturePtype(existing);
+  }
+  return candidate;
+}
+
 template <osl::Player Attacker>
 bool osl::checkmate::OracleProverLight<Attacker>::
 proofWin(state_t& state, ProofOracleAttack<Attacker> oracle, Move& best_move)
@@ -65,6 +78,8 @@ proofWin(state_t& state, ProofOracleAttack<Attacker> oracle, Move& best_move)
   if (! result.isCheckmateSuccess())
     return false;
   best_move = oracle.guide->bestMove->move;
+  best_move = adjustMove(best_move);
+  assert(best_move.capturePtype() != KING);
   return true;
 }
 
@@ -96,13 +111,9 @@ attack(ProofOracleAttack<Attacker> oracle)
   Move check_move = oracle.oracle();
   check_assert(check_move.player() == Attacker);
   assert(check_move.isValid());
-  if (! check_move.isDrop())
-  {
-    const Ptype existing = state->getPieceOnBoard(check_move.to()).ptype();
-    if (existing == KING)
-      return ProofDisproof::Unknown();
-    check_move.setCapturePtype(existing);
-  }
+  check_move = adjustMove(check_move);
+  if (check_move.capturePtype() == KING)
+    return ProofDisproof::Unknown();
   if (! (*state).template isAlmostValidMove<false>(check_move))
     return ProofDisproof::Unknown();
 
@@ -125,6 +136,9 @@ defense(ProofOracleDefense<Attacker> oracle)
   const bool illegal = EffectUtil::isKingInCheck(Attacker, *state);
   if (illegal)
     return ProofDisproof::Unknown();
+  const bool check = EffectUtil::isKingInCheck(Defense, *state);
+  if (! check)
+    return ProofDisproof::NoCheckmate();
 
   MoveVector moves;
   {
