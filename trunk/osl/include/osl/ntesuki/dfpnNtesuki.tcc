@@ -503,21 +503,21 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
   //王手のかかっていない局面
   else// !underAttack
   {
-    //パスができるか確認
-    //できないのなら、ここは必死 (n), n > 0 ではない
+    /* パスができるか確認
+     * できないのなら、ここは必死 (n), n > 0 ではない
+     * (できないのは Pass の直後のみ)
+     */
     if (0 == passLeft)
     {
-      //パスできない! → 攻撃は失敗
       result = ProofDisproof::NoCheckmate();
       (*record)[passLeft] = result;
       ntesuki_assert (record->isVisited());
       return;
     }
-    else //パスをしてみる
+    
+    /* ここで、受け方が反撃の即詰がないか調べる
+     */
     {
-      /*
-       * ここで、受け方が反撃の即詰がないか調べる
-       */
       Move attack_back;
       unsigned short oracle_age = 0;
       bool checkmate = checkmate_searcher.
@@ -530,12 +530,16 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
 	(*record)[passLeft] = result;
 	return;
       }
+    }
+    /* ここでパスをしてみる
+     */
+    {
       state.changeTurn();
       keys_pass.push_back(state.getHash());
-
+      
       PdNtesukiRecord *record_child =
 	table.find(state.getHash(), Position::STAND());
-
+      
       if (record_child &&
 	  record_child->isVisited())
       {
@@ -556,16 +560,16 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
       passCount--;
       path.popMove(Move::PASS());
       state.changeTurn();
-    }
-
-    if (!result.isCheckmateSuccess())
-    {
-      if (!result.isCheckmateFail())
-	++blockByPass;
-
-      (*record)[passLeft] = result;
-      ntesuki_assert (record->isVisited());
-      return;
+  
+      if (!result.isCheckmateSuccess())
+      {
+	if (!result.isCheckmateFail())
+	  ++blockByPass;
+	
+	(*record)[passLeft] = result;
+	ntesuki_assert (record->isVisited());
+	return;
+      }
     }
 
     if (record->needMoveGeneration(1))
@@ -621,6 +625,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
 	  result = ProofDisproof::LoopDetection();
 	  (*record)[passLeft] = result;
 	  ntesuki_assert (record->isVisited());
+	  record->bestMove = moves[i];
 	  return;
 	}
 
@@ -629,14 +634,15 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
 	if (0 == proof)//詰み
 	{
 	  //keys.push_back(curHashKey.newHashWithMove(moves[i]));
-	  assert(disproof >= ProofDisproof::DISPROOF_LIMIT);
+	  ntesuki_assert(disproof >= ProofDisproof::DISPROOF_LIMIT);
 	  continue;
 	}
 	else if (0 == disproof)//不詰み
 	{
-	  assert(proof >= ProofDisproof::PROOF_LIMIT);
+	  ntesuki_assert(proof >= ProofDisproof::PROOF_LIMIT);
 	  result = (*record_child)[passLeft];
 	  (*record)[passLeft] = result;
+	  record->bestMove = moves[i];
 	  return;
 	}
 
@@ -713,6 +719,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
     {
       (*record)[passLeft] = result;
       ntesuki_assert (record->isVisited());
+	  record->bestMove = best_move;
       return;
     }
   }
