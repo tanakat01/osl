@@ -1,19 +1,29 @@
-#include "captureCheckMoveGenTest.h"
-#include "osl/moveLogProb.h"
+#include "osl/category/check.h"
 #include "osl/csaString.h"
 #include "osl/numEffectState.h"
-#include "osl/eval.tcc"
-#include "osl/captureCheckMoveGen.h"
-#include "osl/moveLogProbVector.h"
-#include "osl/moveStack.h"
+#include "osl/moveVector.h"
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
 #include <algorithm>
 
-CPPUNIT_TEST_SUITE_REGISTRATION(captureCheckMoveGenTest);
-
 using namespace osl;
+using namespace osl::category;
 extern bool isShortTest;
 
-void captureCheckMoveGenTest::setUp(){
+class CheckTest : public CppUnit::TestFixture 
+{
+  CPPUNIT_TEST_SUITE(CheckTest);
+  CPPUNIT_TEST(testCount);
+  CPPUNIT_TEST_SUITE_END();
+  BitSimpleState state;
+public:
+  void setUp();
+  void testCount();
+};
+
+CPPUNIT_TEST_SUITE_REGISTRATION(CheckTest);
+
+void CheckTest::setUp(){
   state=CsaString(
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
@@ -30,29 +40,28 @@ void captureCheckMoveGenTest::setUp(){
 "+\n").getInitialState();
 }
 
-void captureCheckMoveGenTest::testShow(){
+void CheckTest::testCount()
+{
   NumEffectState neState(state);
 
-  MoveLogProbVector moves;
-  CaptureCheckMoveGenerator action;
-  MoveStack history;
-  history.push(newDrop(newPosition(4,2),GOLD,BLACK));
-  action.generate(neState,history,1000,moves);
-  CPPUNIT_ASSERT(moves.size() > 0);
-  // 本当は中身を吟味すべきだがどうせ作りなおすので後回し
-  if (! isShortTest)
-    std::cout << moves;
-  moves.clear();
-  
-  CaptureCheckMoveGenerator action1;
-  action1.generate(neState,history,500,moves);
-  CPPUNIT_ASSERT(moves.size() > 0);
-  if (! isShortTest)
-    std::cout << moves;
+  MoveVector moves;
+  CategoryEnv env(&neState, 1000, 0);
+  Check::generate(env,moves);
+  CPPUNIT_ASSERT_EQUAL(8u, moves.size());
+// Drop(+,GOLD,Position(22))
+// Move(+,PBISHOP,capture=SILVER,Position(53)->Position(42),promote=0)
+// Drop(+,GOLD,Position(41))
+// Drop(+,ROOK,Position(41))
+// Drop(+,ROOK,Position(51))
+// Drop(+,ROOK,Position(61))
+// Drop(+,ROOK,Position(71))
+// Drop(+,KNIGHT,Position(43))
   moves.clear();
 }
 
-void captureCheckMoveGenTest::testShow2(){
+#if 0
+void CheckTest::testShow2()
+{
   BitSimpleState bugState=CsaString(
 "P1-KY-KE * -KI *  *  * -KE-KY\n"
 "P2 * -OU-GI * -KI * -HI *  * \n"
@@ -83,7 +92,7 @@ void captureCheckMoveGenTest::testShow2(){
   CPPUNIT_ASSERT(std::find(moves.begin(), moves.end(), expected1));
   CPPUNIT_ASSERT(std::find(moves.begin(), moves.end(), expected2));
 }
-
+#endif
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

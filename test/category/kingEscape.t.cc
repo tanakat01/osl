@@ -1,34 +1,30 @@
-#include "osl/kingEscapeMoves.h"
-#include "osl/kingEscapeMoves.tcc"
+#include "osl/category/kingEscape.h"
 #include "osl/csaString.h"
 #include "osl/numEffectState.h"
-#include "osl/moveStack.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
-#include <boost/scoped_ptr.hpp>
 #include <iostream>
 
-class kingEscapeMovesTest : public CppUnit::TestFixture {
-  CPPUNIT_TEST_SUITE( kingEscapeMovesTest );
+class kingEscapeTest : public CppUnit::TestFixture 
+{
+  CPPUNIT_TEST_SUITE(kingEscapeTest);
   CPPUNIT_TEST(testCount);
   CPPUNIT_TEST_SUITE_END();
-private:
 public:
   void testCount();
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(kingEscapeMovesTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(kingEscapeTest);
 
 using namespace osl;
+using namespace osl::category;
 
 int countEscapeMoves(const char *str)
 {
-  BitSimpleState state=CsaString(str).getInitialState();
-  NumEffectState neState(state);
-  MoveLogProbVector moves;
-  KingEscapeMoves gen;
-  MoveStack history;
-  gen.generate(neState,history,1000,moves);
+  NumEffectState neState(CsaString(str).getInitialState());
+  MoveVector moves;
+  CategoryEnv env(&neState, 1000, 0);
+  KingEscape::generate(env,moves);
 #if 0
   std::cerr << std::endl;
   for (size_t i=0; i<moves.size(); ++i)
@@ -41,7 +37,7 @@ int countEscapeMoves(const char *str)
   return moves.size();
 }
 
-void kingEscapeMovesTest::testCount()
+void kingEscapeTest::testCount()
 {
   const int count1 = countEscapeMoves(
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"

@@ -57,13 +57,17 @@ SEARCH_OBJS = mtdfTest.o proofDisProofTest.o dualCheckMateSearcherTest.o \
 # mtdfCaptureCheckTest.o mtdfCaptureCheckTableTest.o 
 PPAIR_OBJS = $(patsubst %.o,ppair/%.o,$(PLAIN_PPAIR_OBJS))
 PLAIN_PPAIR_OBJS = pairDifferenceTest.o
+CATEGORY_OBJS = $(patsubst %.o,category/%.o,$(PLAIN_CATEGORY_OBJS))
+PLAIN_CATEGORY_OBJS = kingEscape.t.o check.t.o
 
-OBJS = testAll.o $(BOARD_OBJS) $(SEARCH_OBJS) $(PPAIR_OBJS)
+OBJS = testAll.o $(BOARD_OBJS) $(SEARCH_OBJS) $(PPAIR_OBJS) $(CATEGORY_OBJS)
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
 mt%Test: mt%Test.o $(OSL_LIB_DIR)/libosl.a testOne.o mtdfdebug.o
 	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< mtdfdebug.o $(LDFLAGS) $(LOADLIBES) 
 %Test: %Test.o $(OSL_LIB_DIR)/libosl.a testOne.o
+	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< $(LDFLAGS) $(LOADLIBES) 
+%.t: %.t.o $(OSL_LIB_DIR)/libosl.a testOne.o
 	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< $(LDFLAGS) $(LOADLIBES) 
 # make binary forcibly adding -O0 flags so that gdb can well trace the program
 mt%Test.gdb: mt%Test.o $(OSL_LIB_DIR)/libosl.a mtdfdebug.cc
@@ -81,6 +85,8 @@ testSearch: $(SEARCH_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(LDFLAGS) -o $@ $(SEARCH_OBJS) testAll.o $(LOADLIBES) 
 testPPair: $(PPAIR_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(LDFLAGS) -o $@ $(PPAIR_OBJS) testAll.o $(LOADLIBES) 
+testCategory: $(CATEGORY_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(LDFLAGS) -o $@ $(CATEGORY_OBJS) testAll.o $(LOADLIBES) 
 
 clean: 
 	rm -f core *.o $(PROGNAME) nohup.out
