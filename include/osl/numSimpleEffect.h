@@ -135,18 +135,13 @@ namespace osl
     bool isConsistent(bool showError) const;
     // 
     void doSimpleMove(Position from, Position to, int promoteMask);
-    void undoSimpleMove(Position from, Position to, int promoteMask);
-    
     void doDropMove(Position to,Ptype ptype);
-    void undoDropMove(Position to,Ptype ptype);
     /**
      * SimpleStateのdoCaptureMoveを使いたくても，
      * captureのnumが得られないので駄目
      */
     void doCaptureMove(Position from, Position to, Piece p1,int promoteMask);
-    void undoCaptureMove(Position from, Position to, Ptype capturePtype,int promoteMask);
     void doMove(Move move){ doMoveFun(*this,move);  }
-    void undoMove(Move move){ undoMoveFun(*this,move);  }
     /**
      * あるマスにあるDirectionでの長い利きがあるかどうか
      */

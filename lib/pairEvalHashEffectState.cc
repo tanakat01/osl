@@ -23,20 +23,10 @@ namespace osl
   void PiecePairEval::doCaptureMove<EvalState<HashEffectState,PiecePairEval> >
   (const EvalState<HashEffectState,PiecePairEval>&,Position,Position,Piece,int) const;
   template
-  void PiecePairEval::undoCaptureMove<EvalState<HashEffectState,PiecePairEval> >
-  (const EvalState<HashEffectState,PiecePairEval>&,Position,Position,Ptype,int) const;
-  template
   void PiecePairEval::doDropMove<EvalState<HashEffectState,PiecePairEval> >
   (const EvalState<HashEffectState,PiecePairEval>&,Position,Ptype) const;
   template
-  void PiecePairEval::undoDropMove<EvalState<HashEffectState,PiecePairEval> >
-  (const EvalState<HashEffectState,PiecePairEval>&,Position,Ptype) const;
-
-  template
   void PiecePairEval::doSimpleMove<EvalState<HashEffectState,PiecePairEval> >
-  (const EvalState<HashEffectState,PiecePairEval>&,Position,Position,int) const;
-  template
-  void PiecePairEval::undoSimpleMove<EvalState<HashEffectState,PiecePairEval> >
   (const EvalState<HashEffectState,PiecePairEval>&,Position,Position,int) const;
 }
 

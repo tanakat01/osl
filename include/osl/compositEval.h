@@ -61,37 +61,24 @@ namespace osl
     }
 
     template<class State> 
-    void doSimpleMove(State const& state,Position from, Position to, int promoteMask){
+    void doSimpleMove(State const& state,Position from, Position to, 
+		      int promoteMask)
+    {
       ev.doSimpleMove(state,from,to,promoteMask);
       pairEv.doSimpleMove(state,from,to,promoteMask);
     }
-    /** この時 state は undo する前 
-     * from から to に戻るので undoSimpleMove とは from と to の扱いが逆
-     */
     template<class State> 
-    void undoSimpleMove(State const& state,Position from, Position to, int promoteMask){
-      ev.undoSimpleMove(state,from,to,promoteMask);
-      pairEv.undoSimpleMove(state,from,to,promoteMask);
-    }
-    template<class State> 
-    void doDropMove(State const& state,Position to,Ptype ptype){
+    void doDropMove(State const& state,Position to,Ptype ptype)
+    {
       ev.doDropMove(state,to,ptype);
       pairEv.doDropMove(state,to,ptype);
     }
     template<class State> 
-    void undoDropMove(State const& state,Position to,Ptype ptype){
-      ev.undoDropMove(state,to,ptype);
-      pairEv.undoDropMove(state,to,ptype);
-    }
-    template<class State> 
-    void doCaptureMove(State const& state,Position from, Position to, Piece victim,int promoteMask){
+    void doCaptureMove(State const& state,Position from, Position to, 
+		       Piece victim,int promoteMask)
+    {
       ev.doCaptureMove(state,from,to,victim,promoteMask);
       pairEv.doCaptureMove(state,from,to,victim,promoteMask);
-    }
-    template<class State> 
-    void undoCaptureMove(State const& state,Position from, Position to, Ptype capturePtype,int promoteMask){
-      ev.undoCaptureMove(state,from,to,capturePtype,promoteMask);
-      pairEv.undoCaptureMove(state,from,to,capturePtype,promoteMask);
     }
   public:
     template <Player P>
