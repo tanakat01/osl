@@ -134,22 +134,7 @@ namespace osl{
 
   public:
     template<typename State>
-    Liberty8(State const& state,Position target){
-      /**
-       * targetには必ず P 側の駒があるべき
-       */
-      assert(isOnBoardBy<P>(state.getPieceAt(target)));
-      /**
-       * 10近傍の駒の有無を記録
-       * 本当は8近傍で良いのだが
-       */
-      NearMask nearMask=getNearMask<State,P>(state,target);
-      /**
-       * 下位8ビットのみで良い
-       */
-      mask=nearMask&0xff;
-      addMask(state,target,nearMask,ptl::PtypeListIsBasic());
-    }
+    Liberty8(State const& state,Position target);
     void andMask(NearMask m){
       mask&=m;
     }
@@ -169,6 +154,28 @@ namespace osl{
   template<Player P>
   std::ostream& operator<<(std::ostream& os,Liberty8<P> const& liberty);
 }
+
+template<osl::Player P>
+template<typename State>
+osl::
+Liberty8<P>::Liberty8(State const& state, Position target)
+{
+  /**
+   * targetには必ず P 側の駒があるべき
+   */
+  assert(isOnBoardBy<P>(state.getPieceAt(target)));
+  /**
+   * 10近傍の駒の有無を記録
+   * 本当は8近傍で良いのだが
+   */
+  NearMask nearMask=getNearMask<State,P>(state,target);
+  /**
+   * 下位8ビットのみで良い
+   */
+  mask=nearMask&0xff;
+  addMask(state,target,nearMask,ptl::PtypeListIsBasic());
+}
+
 #endif /* _LIBERTY8_H */
 // ;;; Local Variables:
 // ;;; mode:c++

@@ -204,10 +204,10 @@ ProofTreeTraverser::andNode(Move, const CheckHashRecord *record,
       writer.writeln("possible BUG\n");
       throw CorruptCheckTable(record, "unexamined move in proof and-node");
     }
-
+#ifndef NDEBUG
     const TwinEntry *loopInNextMove = p->findLoop(path);
     assert(! loopInNextMove);
-    
+#endif
     writer.showMove(record, *p);
     writer.incDepth();
 

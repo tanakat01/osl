@@ -7,19 +7,23 @@ namespace osl
   namespace move_generator
   {
     template<class State>
+    inline
     bool isPawnMaskSet(State const& state,int x,BitXmask pawnMask,Int2Type<BLACK>){
       return isSet(pawnMask,x);
     }
     template<class State>
+    inline
     bool isPawnMaskSet(State const& state,int x,BitXmask pawnMask,Int2Type<WHITE>){
       return isSet(pawnMask,x);
     }
 
     template<class State>
+    inline
     bool isPawnMaskSet(State const& state,int x,EmptyType pawnMask,Int2Type<BLACK>){
       return state.template isPawnMaskSet<BLACK>(x);
     }
     template<class State>
+    inline
     bool isPawnMaskSet(State const& state,int x,EmptyType pawnMask,Int2Type<WHITE>){
       return state.template isPawnMaskSet<WHITE>(x);
     }
@@ -176,6 +180,42 @@ namespace osl
 
   } // namespace move_generator
 } // namespace osl
+
+template<class State,class Action>
+template<osl::Player P>
+void osl::move_generator::Drop<State,Action>::
+generateMoves(const State& state,Action& action)
+{
+  if(state.template hasOffBoard<P,PAWN>())
+    generateDropMovesPawn<P,EmptyType,true>(state,action,EmptyType());
+  else
+    generateDropMovesPawn<P,EmptyType,false>(state,action,EmptyType());
+}
+
+template<class State,class Action>
+template<osl::Player P,typename PawnMaskT,
+	 bool hasPawn,bool hasLance,bool hasKnight,bool hasSilver,bool hasGold>
+void osl::move_generator::Drop<State,Action>::
+generateDropMovesGold(const State& state,Action& action,PawnMaskT pawnMask)
+{
+  if(state.template hasOffBoard<P,BISHOP>())
+    generateDropMovesBishop<P,PawnMaskT,hasPawn,hasLance,hasKnight,hasSilver,hasGold,true>(state,action,pawnMask);
+  else
+    generateDropMovesBishop<P,PawnMaskT,hasPawn,hasLance,hasKnight,hasSilver,hasGold,false>(state,action,pawnMask);
+}
+
+
+template<class State,class Action>
+template<osl::Player P>
+void osl::move_generator::Drop<State,Action>::
+generateMovesWithPawnMask(const State& state,Action& action,BitXmask pawnMask)
+{
+  if(state.template hasOffBoard<P,PAWN>())
+    generateDropMovesPawn<P,BitXmask,true>(state,action,pawnMask);
+  else
+    generateDropMovesPawn<P,BitXmask,false>(state,action,pawnMask);
+}
+
 #endif /* _GENERATE_DROP_MOVES_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++
