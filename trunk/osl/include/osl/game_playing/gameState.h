@@ -34,7 +34,6 @@ namespace osl
   } // namespace game_playing
 } // namespace osl
 
-
 #endif /* _GAMESTATE_H */
 // ;;; Local Variables:
 // ;;; mode:c++

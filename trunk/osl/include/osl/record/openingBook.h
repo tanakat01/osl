@@ -2,7 +2,6 @@
 #define _OPENING_BOOK_H
 #include "osl/move.h"
 #include "osl/stl/vector.h"
-#include "osl/stl/stack.h"
 #include "osl/simpleState.h"
 #include <fstream>
 
@@ -107,43 +106,6 @@ namespace osl
       private:
 	int readInt();
 	void seek(int offset);
-      };
-
-      class OpeningBookTracer
-      {
-      public:
-	virtual ~OpeningBookTracer();
-	/** 指した手に対応して状態を更新する． */
-	virtual void update(Move)=0;
-	/**
-	 * 良い手を探す．状態は更新しない．
-	 * @return 定跡をはずれたら Move::PASS()
-	 */
-	virtual Move selectMove() const=0;
-	virtual bool isOutOfBook() const=0;
-	/**
-	 * 一手前の状態に戻す
-	 */
-	virtual void popMove()=0;
-      };
-
-      class WinCountTracer : public OpeningBookTracer
-      {
-	WinCountBook& book;
-	int state_index;
-	Player turn;
-	int randomness;
-	bool verbose;
-	osl::stack<int> state_stack;
-      public:
-	/* @param randomness ゼロ以外の場合，最良でない手も確率的に選択 */
-	WinCountTracer(WinCountBook&, int randomness, bool verbose);
-	void update(Move);
-	Move selectMove() const;
-
-	int getStateIndex() const { return state_index; }
-	bool isOutOfBook() const { return state_index < 0; }
-	void popMove();
       };
 
       class WMove

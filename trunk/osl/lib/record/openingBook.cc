@@ -73,112 +73,20 @@ WinCountBook::getLoseCount(int stateIndex)
   return readInt();
 }
 
-osl::record::opening::
-OpeningBookTracer::~OpeningBookTracer()
+std::ostream& osl::record::opening::operator<<(std::ostream& os, const WMove& w)
 {
+  osl::record::writeInt(os, osl::record::opening::OMove(w.getMove()));
+  osl::record::writeInt(os, w.getStateIndex());
+  osl::record::writeInt(os, w.getWeight());
+  return os;
 }
 
-osl::record::opening::
-WinCountTracer::WinCountTracer(WinCountBook& b, int r, bool v)
-  : book(b), state_index(0), turn(BLACK), randomness(r), verbose(v)
+std::istream& osl::record::opening::operator>>(std::istream& is, WMove& w)
 {
-  if (randomness < 0)
-    randomness = 0;
-}
-
-void osl::record::opening::
-WinCountTracer::update(Move move)
-{
-  state_stack.push(state_index);
-  if (move.player() == turn)
-  {
-    changeTurn(turn);
-    vector<OBMove> moves = book.getMoves(state_index);
-    for (size_t i=0; i<moves.size(); i++)
-    {
-      if(moves[i].getMove() == move)
-      {
-	state_index=moves[i].getStateIndex();
-	return;
-      }
-    }
-  }
-  state_index = -1;
-}
-
-void osl::record::opening::
-WinCountTracer::popMove()
-{
-  state_index = state_stack.top();
-  state_stack.pop();
-}
-
-osl::Move osl::record::opening::
-WinCountTracer::
-selectMove() const
-{
-  static boost::mt11213b generator(random());
-  assert(randomness >= 0);
-
-  int maxWin = -1, maxIndex = -1;
-  vector<OBMove> moves = book.getMoves(state_index);
-  
-  for (size_t index=0; index<moves.size(); ++index)
-  {
-    Move move=moves[index].getMove();
-    const int curIndex = moves[index].getStateIndex();
-    const int winNum = book.getWinCount(curIndex) + (generator() % randomness);
-    const int loseNum = book.getLoseCount(curIndex) + (generator() % randomness);
-    if (verbose)
-      std::cerr << move << "," << winNum << "/" << loseNum << std::endl;
-    if (turn == BLACK) 
-    {
-      if (winNum >= maxWin + randomness)
-      {
-	maxWin=winNum;
-	maxIndex=index;
-      }
-    }
-    else 
-    {
-      if (loseNum >= maxWin + randomness)
-      {
-	maxWin=winNum;
-	maxIndex=index; 
-      }
-    }
-  }
-  if (verbose)
-    std::cerr << std::endl;
-
-  if (maxIndex >= 0)
-    return moves[maxIndex].getMove();
-  return Move::PASS();
-}
-
-namespace osl
-{
-  namespace record
-  {
-    namespace opening
-    {
-      std::ostream& operator<<(std::ostream& os, const WMove& w)
-      {
-	osl::record::writeInt(os, osl::record::opening::OMove(w.getMove()));
-	osl::record::writeInt(os, w.getStateIndex());
-	osl::record::writeInt(os, w.getWeight());
-	return os;
-      }
-
-      std::istream& operator>>(std::istream& is, WMove& w)
-      {
-	w.move = OMove(readInt(is)).operator Move();
-	w.stateIndex = readInt(is);
-	w.weight = readInt(is);
-	return is;
-      }
-    }
-  }
+  w.move = OMove(readInt(is)).operator Move();
+  w.stateIndex = readInt(is);
+  w.weight = readInt(is);
+  return is;
 }
 
 

@@ -17,7 +17,7 @@ void printStats(WinCountBook& book, int index)
 	    << std::endl;
 }
 
-void printNextMoves(WinCountBook& book, OpeningBookTracer& tracer,
+void printNextMoves(WinCountBook& book, WinCountTracer& tracer,
 		    SimpleState* state)
 {
   std::cout << "<moves>" << std::endl;
@@ -50,7 +50,7 @@ int main(int argc, char **argv)
 {
   std::string bookFilename = "../data/joseki.dat";
   WinCountBook book(bookFilename.c_str());
-  OpeningBookTracer tracer(book);
+  WinCountTracer tracer(book);
   SimpleState state(HIRATE);
 
   char *programName = argv[0];

@@ -1,10 +1,13 @@
 checkstat
+convert
 generatorstat
 pairdiff
 pairedit
+pairedit-defense
 pairstat
 quiescencestat
 quiescencestat.dot
 random_play
+showOpening
 showRecord
 timer

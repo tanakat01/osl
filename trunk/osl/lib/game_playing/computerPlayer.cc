@@ -2,7 +2,7 @@
  */
 #include "osl/game_playing/computerPlayer.h"
 #include "osl/game_playing/gameState.h"
-#include "osl/record/openingBook.h"
+#include "osl/game_playing/openingBookTracer.h"
 #include "osl/search/mtdf.h"
 #include "osl/search/mtdf.tcc"
 #include "osl/search/nullWindowSearch.tcc"
@@ -88,8 +88,7 @@ MtdfPlayer::selectBestMove(const GameState& gs)
 
 osl::game_playing::
 ComputerPlayerWithBook::
-ComputerPlayerWithBook(record::opening::OpeningBookTracer* b,
-		       ComputerPlayer* s)
+ComputerPlayerWithBook(OpeningBookTracer* b, ComputerPlayer* s)
   : book(b), searcher(s)
 {
 }

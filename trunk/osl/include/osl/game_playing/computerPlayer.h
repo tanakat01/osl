@@ -7,16 +7,10 @@
 #include <boost/scoped_ptr.hpp>
 namespace osl
 {
-  namespace record
-  {
-    namespace opening
-    {
-      class OpeningBookTracer;
-    } // namespace opening
-  } // namespace record
   namespace game_playing
   {
     class GameState;
+    class OpeningBookTracer;
     class ComputerPlayer
     {
     public:
@@ -50,12 +44,11 @@ namespace osl
 
     class ComputerPlayerWithBook : public ComputerPlayer
     {
-      boost::scoped_ptr<record::opening::OpeningBookTracer> book;
+      boost::scoped_ptr<OpeningBookTracer> book;
       boost::scoped_ptr<ComputerPlayer> searcher;
     public:
       /** 所有権移転: new したものを渡すこと */
-      ComputerPlayerWithBook(record::opening::OpeningBookTracer*,
-			     ComputerPlayer*);
+      ComputerPlayerWithBook(OpeningBookTracer*, ComputerPlayer*);
       ~ComputerPlayerWithBook();
       void pushMove(Move m);
       void popMove();
