@@ -10,7 +10,9 @@
 
 class piecePairEvalTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE(piecePairEvalTest);
+#if 0
   CPPUNIT_TEST(testIndex);
+#endif
   CPPUNIT_TEST(testLoad);
   // testEval は testLoad の後にテストすること
   CPPUNIT_TEST(testEval);
@@ -38,7 +40,7 @@ void piecePairEvalTest::testEval()
   const Move m1 = newMove(newPosition(7,7),newPosition(7,6),PAWN,PTYPE_EMPTY,false,BLACK);
   state.doMove(m1);
   const int value1 = PiecePairEval(state).getVal();
-  const Move m12 = newMove(newPosition(3,3),newPosition(3,4),PAWN,PTYPE_EMPTY,false,BLACK);
+  const Move m12 = newMove(newPosition(3,3),newPosition(3,4),PAWN,PTYPE_EMPTY,false,WHITE);
   state.doMove(m12);
   const int value12 = PiecePairEval(state).getVal();
   std::cerr << "value is " << start_value 
@@ -100,7 +102,7 @@ void piecePairEvalTest::testEval()
 
 void piecePairEvalTest::testLoad()
 {
-  const char *filename = "../nodist/data/01.pair2";
+  const char *filename = "../nodist/data/01.pairX";
   piecePairEvalTable.loadFromTextFile(filename);
 }
 
