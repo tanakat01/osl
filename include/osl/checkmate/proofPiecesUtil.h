@@ -1,0 +1,47 @@
+/* proofPiecesUtil.h
+ */
+#ifndef _PROOFPIECESUTIL_H
+#define _PROOFPIECESUTIL_H
+
+#include "osl/pieceStand.h"
+#include "osl/simpleState.h"
+
+namespace osl
+{
+  namespace checkmate
+  {
+    class CheckMoveList;
+    /**
+     * ProofPieces と DisproofPieces に共通の関数
+     */
+    struct ProofPiecesUtil
+    {
+      /**
+       * alt(player) が持っていない種類の持駒を playerが持っていたら
+       * out に1枚加算する．
+       */
+      static 
+      void addMonopolizedPieces(const SimpleState& state, Player player,
+				PieceStand& out)
+      {
+	const Player opponent = alt(player);
+	for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+	{
+	  const Ptype ptype = PieceStand::order[i];
+	  if ((! state.hasPieceInStand(opponent, ptype))
+	      && (state.hasPieceInStand(player, ptype)))
+	  {
+	      out.tryAdd(ptype);
+	  }
+	}
+      }
+    };
+  
+  } // namespace checkmate
+} // osl
+
+#endif /* _PROOFPIECESUTIL_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

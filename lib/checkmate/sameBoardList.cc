@@ -49,11 +49,12 @@ SameBoardList::setMoreProvable(unsigned int& proofLL, unsigned int& disproofUL,
   if (d == 0)
   {
     disproofUL = d;	// 不詰
-    if (proofLL < p)
+    if (proofLL <= p)
     {
       proofLL = p;
       final_by_dominance = &record;
     }
+    check_assert(final_by_dominance);
   }
   else
   {
@@ -83,11 +84,12 @@ SameBoardList::setLessProvable(unsigned int& proofUL, unsigned int& disproofLL,
   if (p == 0)
   {
     proofUL = p;		// 詰
-    if (disproofLL < d)
+    if (disproofLL <= d)
     {
       disproofLL = d;
       final_by_dominance = &record;
     }
+    check_assert(final_by_dominance);
   }
   else
   {
@@ -273,13 +275,6 @@ SameBoardList::update(CheckHashRecord& record, const PathEncoding& path)
 #endif
       continue;
     }
-    const bool skip_ancestor = (p->distance < record.distance)
-      || ((p->distance == record.distance) && p->useMaxInsteadOfSum);
-#ifdef CHECKMATE_DEBUG
-    ratio.add(skip_ancestor);
-#endif
-    if (skip_ancestor)// loop と合流で無限ポンプができるため，TODO: 条件はもっと絞れるかも
-      continue;		
     // 証明駒
     if (p->hasProofPieces()
 	&& attack_stand.hasMoreThan<BLACK>(p->proofPieces()))
@@ -292,6 +287,13 @@ SameBoardList::update(CheckHashRecord& record, const PathEncoding& path)
     }
     // 反証駒
     // 普通の持駒
+    const bool skip_ancestor = (p->distance < record.distance)
+      || ((p->distance == record.distance) && p->useMaxInsteadOfSum);
+#ifdef CHECKMATE_DEBUG
+    ratio.add(skip_ancestor);
+#endif
+    if (skip_ancestor)
+      continue; // loopと合流で無限ポンプができるため，TODO: 条件を絞れるかも
     if (p->blackStand().template hasMoreThan<Attacker>(black_stand))
     {
       if (p->isVisited)	// わざわざ持駒を少なくした
@@ -306,7 +308,6 @@ SameBoardList::update(CheckHashRecord& record, const PathEncoding& path)
 	     && (black_stand
 		 .template hasMoreThan<Attacker>(p->blackStand())))
     {
-      const CheckHashRecord *final_by_dominance = record.finalByDominance();
       setLessProvable(proofUL, disproofLL, final_by_dominance, 
 		      record.disproofSimulation, *p);
     }
@@ -316,10 +317,11 @@ SameBoardList::update(CheckHashRecord& record, const PathEncoding& path)
 #endif
   if (proofUL == 0)
   {
-    assert(disproofUL && final_by_dominance);
-    assert(disproofLL > DISPROOF_LIMIT);
+    check_assert(disproofUL);
+    check_assert(final_by_dominance);
+    check_assert(disproofLL > DISPROOF_LIMIT);
     record.proofDisproof = makeProofDisproof(proofUL, disproofLL);
-    assert(isCheckmateSuccess(final_by_dominance->proofDisproof));
+    check_assert(isCheckmateSuccess(final_by_dominance->proofDisproof));
     record.bestMove = final_by_dominance->bestMove;
     record.setProofPieces(final_by_dominance->proofPieces());
     record.setFinalByDominance(final_by_dominance->finalByDominance()
@@ -329,10 +331,10 @@ SameBoardList::update(CheckHashRecord& record, const PathEncoding& path)
   }
   if (disproofUL == 0)
   {
-    assert(proofLL > PROOF_LIMIT);
-    assert(final_by_dominance);
+    check_assert(proofLL > PROOF_LIMIT);
+    check_assert(final_by_dominance);
     record.proofDisproof = makeProofDisproof(proofLL, disproofUL);
-    assert(isCheckmateFail(final_by_dominance->proofDisproof));
+    check_assert(isCheckmateFail(final_by_dominance->proofDisproof));
 
     record.bestMove = final_by_dominance->bestMove;
     record.setFinalByDominance(final_by_dominance->finalByDominance()

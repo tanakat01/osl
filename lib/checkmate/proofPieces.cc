@@ -17,6 +17,7 @@ ProofPieces::defense(const CheckMoveList& moves, const SimpleState& state)
     assert(p->record);
     result = result.max(p->record->proofPieces());
   }
+  ProofPiecesUtil::addMonopolizedPieces(state, alt(state.getTurn()), result);
   return result;
 }
 

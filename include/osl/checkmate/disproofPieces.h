@@ -1,0 +1,51 @@
+/* disproofPieces.h
+ */
+#ifndef _DISPROOFPIECES_H
+#define _DISPROOFPIECES_H
+
+#include "osl/checkmate/proofPiecesUtil.h"
+namespace osl
+{
+  namespace checkmate
+  {
+    class CheckMoveList;
+    struct DisproofPieces
+    {
+      static const PieceStand leaf(const SimpleState& state, Player defender)
+      {
+	assert(state.getTurn() != defender);
+	PieceStand result;
+	ProofPiecesUtil::addMonopolizedPieces(state, defender, result);
+	return result;
+      }
+      static const PieceStand
+      defense(Move move, PieceStand prev)
+      {
+	PieceStand result = prev;
+	if (isOffBoard(getFrom(move)))
+	{
+	  result.tryAdd(getPtype(move));
+	}
+	else 
+	{
+	  const Ptype captured = getCapturePtype(move);
+	  if (isPiece(captured))
+	  {
+	    const Ptype ptype = unpromote(captured);
+	    result.trySub(ptype);
+	  }
+	}
+	return result;
+      }
+      static const PieceStand
+      attack(const CheckMoveList& moves, const SimpleState& state);
+    };
+  
+  } // namespace checkmate
+} // osl
+
+#endif /* _DISPROOFPIECES_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
