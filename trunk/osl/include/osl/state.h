@@ -20,7 +20,7 @@ namespace osl
     assert(state.isAlmostValidMove(move));
     Position from=getFrom(move);
     Position to=getTo(move);
-    if(from==OFFBOARD){
+    if(isOffBoard(from)){
       state.doDropMove(to,getPtype(move));
     }
     else{

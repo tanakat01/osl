@@ -76,7 +76,7 @@ void nextMoves(State& state,int level){
   for(size_t i=0;i<size;i++){
     callValWithMove<P,State>(state,moves[i],Int2Type<isMoveEval>());
     moveCount++;
-    ApplyMove::template doUndoMove<P,State>(state,moves[i],helper);
+    ApplyMove<P>::doUndoMove(state,moves[i],helper);
   }
 }
 
