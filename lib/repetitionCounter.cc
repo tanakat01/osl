@@ -32,7 +32,7 @@ osl::RepetitionCounter::
 RepetitionCounter() : table(new Table())
 {
   clear();
- }
+}
 
 osl::RepetitionCounter::
 RepetitionCounter(const RepetitionCounter& c)

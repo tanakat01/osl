@@ -113,7 +113,7 @@ namespace osl
        * @return 評価値
        */
       template<Player P, class Helper>
-      void searchWithMove(const MoveLogProb& move, Helper& helper);
+      int searchWithMove(const MoveLogProb& move, Helper& helper);
     public:
       /**
        * (private)指手を作って評価する

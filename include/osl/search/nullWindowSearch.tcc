@@ -111,20 +111,24 @@ namespace osl
       {
 	NullWindowSearch *searcher;
 	const SearchMove& moved;
-	int *maxVal;
-	DoUndoNullWindow(NullWindowSearch *s, const SearchMove& md, int *m)
+	int maxVal;
+	int *result;
+	DoUndoNullWindow(NullWindowSearch *s, const SearchMove& md, int m)
 	  : searcher(s), moved(md), maxVal(m)
 	{
 	  assert(P == md.getMove().player());
+	}
+	void setResultAddress(int *result)
+	{
+	  this->result = result;
 	}
 	void operator()(Position /*last_to*/)
 	{
 #ifndef NDEBUG
 	  const int curLimit = searcher->getCurLimit();
 #endif
-	  *maxVal = (*searcher).template 
-	    nullWindowSearchAfterMove<P,bestMoveExtension>
-	    (moved, *maxVal);
+	  *result = (*searcher).template 
+	    nullWindowSearchAfterMove<P,bestMoveExtension>(moved, maxVal);
 	  assert(curLimit == searcher->getCurLimit());
 	}
       };
@@ -143,26 +147,9 @@ nullWindowSearch(const SearchMove& move, int& max_val, SearchMove& best_move)
     
   typedef null_window::DoUndoNullWindow<NullWindowSearch,P,bestMoveExtension> 
     helper_t;
-  int value = max_val;
-
-  const HashKey new_hash
-    = framework_t::state.getHash().newHashWithMove(move.getMove());
-  const Sennichite next_sennichite
-    = framework_t::repetition_counter.isAlmostSennichite(new_hash);
-  if (next_sennichite.isDraw())
-  {
-    value = framework_t::drawValue();
-  }
-  else if (next_sennichite.hasWinner())
-  {
-    value = framework_t::winValue(next_sennichite.winner());
-  }
-  else
-  {
-    assert(next_sennichite.isNormal());
-    helper_t helper(this, move, &value);
-    framework_t::template searchWithMove<P,helper_t>(move.moveLogProb(), helper);
-  }
+  helper_t helper(this, move, max_val);
+  const int value
+    = framework_t::template searchWithMove<P,helper_t>(move.moveLogProb(), helper);
   if (eval::betterThan(P, value, max_val))
   {
     max_val = value;
