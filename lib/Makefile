@@ -44,7 +44,7 @@ recordTest.o : recordTest.h record.h move.h
 
 record.o : record.h move.h state.h player.h 
 
-csaTest.o : csaTest.h csa.h record.h
+csaTest.o : csaTest.h csa.h record.h state.h perfmon.h 
 
 csa.o : csa.h record.h
 
