@@ -10,20 +10,22 @@ namespace osl
     struct RealizationProbability
     {
       enum {
-	defaultProb = 1,
-	reSearch    = 105,
-	killerMove  = 200,
-	tableMove   = 106,
+	DefaultProb = 500,
+	ReSearch    = 105,
+	KillerMove  = 200,
+	TableMove   = 106,
+	NullMove    = 201,
       };
     };
 
     struct FullWidthMoveProbability
     {
       enum {
-	defaultProb = 500,
-	reSearch    = 500,
-	killerMove  = 500,
-	tableMove   = 500,
+	DefaultProb = 500,
+	ReSearch    = 500,
+	KillerMove  = 500,
+	TableMove   = 500,
+	NullMove    = 500,
       };
     };
   } // namespace search

@@ -175,9 +175,9 @@ nullWindowSearchAfterMove(const SearchMove& moved, int baseVal)
   // first extension
   // 多重反復深化
   if (moved.getLogProb() 
-      > Probabilities::reSearch*4 + framework_t::ReSearchLimitMargin) 
+      > Probabilities::ReSearch*4 + framework_t::ReSearchLimitMargin) 
   {
-    val = normalSearch<P>(moved, Probabilities::reSearch*4, baseVal, best_move);
+    val = normalSearch<P>(moved, Probabilities::ReSearch*4, baseVal, best_move);
     if (! eval::betterThan(P, val, baseVal))
       return val;
     if ((! bestMoveExtension)
@@ -185,9 +185,9 @@ nullWindowSearchAfterMove(const SearchMove& moved, int baseVal)
       return val;
   }
   if (moved.getLogProb() 
-      > Probabilities::reSearch*2 + framework_t::ReSearchLimitMargin) 
+      > Probabilities::ReSearch*2 + framework_t::ReSearchLimitMargin) 
   {
-    val = normalSearch<P>(moved, Probabilities::reSearch*2, baseVal, best_move);
+    val = normalSearch<P>(moved, Probabilities::ReSearch*2, baseVal, best_move);
     if (! eval::betterThan(P, val, baseVal))
       return val;
     if ((! bestMoveExtension) 
@@ -195,9 +195,9 @@ nullWindowSearchAfterMove(const SearchMove& moved, int baseVal)
       return val;
   }
   if (moved.getLogProb() 
-      > Probabilities::reSearch + framework_t::ReSearchLimitMargin) 
+      > Probabilities::ReSearch + framework_t::ReSearchLimitMargin) 
   {
-    val = normalSearch<P>(moved, Probabilities::reSearch, baseVal, best_move);
+    val = normalSearch<P>(moved, Probabilities::ReSearch, baseVal, best_move);
   }
   
   if (bestMoveExtension)
@@ -208,13 +208,13 @@ nullWindowSearchAfterMove(const SearchMove& moved, int baseVal)
   // second extension
 #ifndef NO_BEST_MOVE_EXTENSION
   // 再々探索 相手の最善手はカットがおこらなくても延長するモードに入る
-  if (Probabilities::defaultProb != Probabilities::reSearch)
+  if (Probabilities::DefaultProb != Probabilities::ReSearch)
   {
     extend_policy_t extendPolicy(this, nullWindow());
 
     framework_t::recorder.retryMove(moved.moveLogProb(), null_window.alpha(),
 				    framework_t::curLimit(),2);
-    const int log_prob = std::min(moved.getLogProb(), (int)Probabilities::reSearch);
+    const int log_prob = std::min(moved.getLogProb(), (int)Probabilities::ReSearch);
     framework_t::subLimit(log_prob);
 
     val = framework_t::template searchAllMoves<Turn,extend_policy_t>

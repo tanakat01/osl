@@ -64,7 +64,7 @@ struct osl::search::SearchRecorder::Recorder
   Recorder(const char *filename) 
     : os(filename),
       current_depth(0), initial_limit(0),
-      log_margin(RealizationProbability::tableMove)
+      log_margin(RealizationProbability::TableMove)
   {
   }
   std::ostream& stream()
