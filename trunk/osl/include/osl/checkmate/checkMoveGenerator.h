@@ -39,13 +39,14 @@ namespace osl
       static void generateEscape(const State& state, 
 				 CheckMoveList& out, 
 				 Move lastMove=MOVE_INVALID);
-    
+      
       /** 
        * 攻撃側の move を生成し out に書き出す 
        * @return 生成した手の数
        */
       template <class State>
-      static void generateAttack(const State& state, CheckMoveList& out);
+      static void generateAttack(const State& state, CheckMoveList& out,
+				 Move lastMove=MOVE_INVALID);
     
     };
   } // namespace checkmate

@@ -153,16 +153,11 @@ attack(CheckHashRecord *record, ProofOracleAttack oracle)
   check_assert(! record->isVisited);
   record->isVisited = true;
   check_assert(! isFinal(record->proofDisProof));
-
+#ifdef CHECKMATE_DEBUG
   const Position targetKingPosition
     =(*state).template getKingPosition<PlayerTraits<P>::opponent>();
-  /** 逃げる手になっていなかった場合 */
-  if (state->hasEffectBy(P,targetKingPosition))
-  {
-    record->proofDisProof = NoEscape;
-    return;
-  }
-
+  check_assert(! state->hasEffectBy(P,targetKingPosition)); // 逃げる手になっていなかった
+#endif
   ProofOracleDefense newOracle = oracle.expandOracle();
   if (! newOracle.isValid())
     return;
