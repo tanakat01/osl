@@ -31,6 +31,8 @@ namespace osl
 #ifdef RIGID_SORT_OF_MOVE
       }
       return l.getMove() > r.getMove();
+#else
+      return true;
 #endif
     }
   };
