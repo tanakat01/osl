@@ -1,5 +1,6 @@
 #ifndef _BOARD_H
 #define _BOARD_H
+#include "osl/config.h"
 #include "osl/player.h"
 #include "osl/position.h"
 #include <algorithm>
