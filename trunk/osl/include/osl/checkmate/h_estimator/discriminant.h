@@ -238,10 +238,12 @@ namespace osl
 	{
 	  proofNumber    = std::max(1,static_cast<int>((d+1)*range));
 	  disProofNumber = std::max(1,static_cast<int>((d-1)*-range));
+#if 0
 	  if (d > 0)
 	    disProofNumber += std::max(1,static_cast<int>((d+1)*range));
 	  else if (d < 0)
 	    proofNumber    += std::max(1,static_cast<int>((d-1)*range));
+#endif
 #if 0
 	  if (d > 0) 
 	  {
