@@ -410,7 +410,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
 		    "-\n").getInitialState());
     qsearch_t searcher(state, table);
     PieceEval ev(state);
-    const int val1 = searcher.search(WHITE, ev, Move(Position(8,2),GOLD,WHITE));
+    const int val1 = searcher.search(WHITE, ev, Move(Position(8,2),GOLD,BLACK));
     CPPUNIT_ASSERT_EQUAL(Pawn*2, val1);
   }
   {

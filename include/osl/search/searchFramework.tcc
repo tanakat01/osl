@@ -522,8 +522,11 @@ move_generation_failure:
   {
     typedef QuiescenceSearch<HashEffectState,eval_t,checkmate_t> qsearcher_t;
     qsearcher_t qs(path, state, *base_t::table, &checkmate_searcher);
+    Move last_move = history.lastMove();
+    if (last_move.isInvalid())
+      last_move = Move::PASS(alt(P));
     max_val = qs.template search<P>
-      (policy.window(), eval, history.lastMove());
+      (policy.window(), eval, last_move);
   }
   base_t::recorder.recordTerminal(max_val, curLimit());
   if (record_memorize)
