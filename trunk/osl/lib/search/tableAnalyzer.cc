@@ -176,9 +176,9 @@ examineAll(HashEffectState& state, const MoveVector& moves,
       << std::setw(5) << p->first << " "
 #endif
       << "[" 
-      << std::setw(5) << p->second.lowerBound << " (" 
-      << std::setw(4) << p->second.lowerLimit << ") " 
-      << std::setw(5) << p->second.upperBound << " ("
+      << std::setw(5) << p->second.lowerBound << "(" 
+      << std::setw(4) << p->second.lowerLimit << ") < " 
+      << std::setw(5) << p->second.upperBound << "("
       << std::setw(4) << p->second.upperLimit << ") " 
       << "] \t";
     csaShow(os, p->second.bestMove);

@@ -100,8 +100,7 @@ void mtdfTest::testDriverOneMove(){
   recorder.stream() << eState;
   mtdfSearcher.setInitialGuess();
   Move best500Soma=mtdfSearcher.computeBestMove(500);
-  CPPUNIT_ASSERT_EQUAL(newMove(newPosition(7,4),newPosition(7,3),PPAWN,PTYPE_EMPTY,true,BLACK),
-		       best500Soma);
+  CPPUNIT_ASSERT_EQUAL(move5364uma, best500Soma);
 }
 
 void mtdfTest::testDriverTwoMove(){
