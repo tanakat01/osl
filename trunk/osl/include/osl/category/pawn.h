@@ -65,7 +65,7 @@ namespace osl
 	  && (directionTable.nextPosition(alt(P),getFrom(lastMove),U)
 	      == getTo(lastMove))
 	  && (getCapturePtype(lastMove) == PAWN)
-	  && (getTo(move) == getFrom(lastMove));
+	  && (getTo(move) == getFrom(lastMove)); // bug?
       }
       static void generate(const CategoryEnv& env, MoveVector& out)
       {
