@@ -201,10 +201,12 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
       // 詰まされなければ，相手を詰ますことを考える 
       {
 	Move checkmateMove;
+	unsigned short oracle_age_dummy = 0;
 	base_t::recorder.gotoCheckmateSearch(base_t::state, rootCheckmateLimit);
 	const bool win = base_t::checkmateSearcher.
 	  template isWinningState<P>
-	  (rootCheckmateLimit, base_t::state, path, checkmateMove);
+	  (rootCheckmateLimit, base_t::state, path, checkmateMove,
+	   (record ? record->oracle_age : oracle_age_dummy));
 	base_t::recorder.backFromCheckmateSearch();
 	if (win)
 	{

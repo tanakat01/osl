@@ -163,7 +163,9 @@ namespace osl
 	Move checkmatemove;
 	if ((*record)[passLeft] != newIdNtesukiUnknown(0))
 	{
-	  if (checkmater.template isWinningState<P>(20, state, path, checkmatemove))
+	  unsigned short oracle_age_dummy = 0;
+	  if (checkmater.template isWinningState<P>
+	      (20, state, path, checkmatemove, oracle_age_dummy))
 	  {
 	    result = newIdNtesukiSuccess();
 	    (*record)[passLeft] = result;

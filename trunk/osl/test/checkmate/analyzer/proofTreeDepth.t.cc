@@ -47,7 +47,8 @@ void ProofTreeDepthTest::testZero()
   HashEffectState state(sstate);
   DualCheckmateSearcher<HashEffectState> checker(limit, false);
   const PathEncoding path(WHITE);
-  const bool lose = checker.isLosingStateSlow(10, state, path);
+  unsigned short oracle_age = 0;
+  const bool lose = checker.isLosingStateSlow(10, state, path, oracle_age);
   CPPUNIT_ASSERT_EQUAL(true, lose);
 
   const CheckHashTable& table = checker.getTable(BLACK);
@@ -75,7 +76,9 @@ void ProofTreeDepthTest::testOne()
   DualCheckmateSearcher<HashEffectState> checker(100, false);
   const PathEncoding path(BLACK);
   Move check_move;
-  const bool win = checker.isWinningStateSlow(10, state, path, check_move);
+  unsigned short oracle_age = 0;
+  const bool win = checker.isWinningStateSlow(10, state, path, check_move,
+					      oracle_age);
   CPPUNIT_ASSERT_EQUAL(true, win);
 
   const CheckHashTable& table = checker.getTable(BLACK);
@@ -103,7 +106,9 @@ void ProofTreeDepthTest::testThree()
   DualCheckmateSearcher<HashEffectState> checker(100, false);
   const PathEncoding path(BLACK);
   Move check_move;
-  const bool win = checker.isWinningStateSlow(50, state, path, check_move);
+  unsigned short oracle_age = 0;
+  const bool win = checker.isWinningStateSlow(50, state, path, check_move,
+					      oracle_age);
   CPPUNIT_ASSERT_EQUAL(true, win);
 
   const CheckHashTable& table = checker.getTable(BLACK);

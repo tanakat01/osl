@@ -327,9 +327,11 @@ try_checkmate:
   // 相手を詰ますことを考える 
   {
     Move checkmateMove=MOVE_INVALID;
+    unsigned short oracle_age_dummy = 0;
     base_t::recorder.gotoCheckmateSearch(state, checkmateMax);
     const bool win = checkmateSearcher.template isWinningState<P>
-      (checkmateMax, state, path, checkmateMove, history.lastMove());
+      (checkmateMax, state, path, checkmateMove, 
+       (record ? record->oracle_age : oracle_age_dummy), history.lastMove());
     base_t::recorder.backFromCheckmateSearch();
     if (win)
     {

@@ -66,6 +66,8 @@ namespace osl
       /** upper_bound, lower_bound を探索した深さ */
       char upper_depth, lower_depth;
       char static_value_type;
+      /**  oracle を試した数 */
+      unsigned short oracle_age;
       /**
        * 使えない深さ.
        * CAVEAT: -1 だと王手延長で depth が-1になった時にはまる
@@ -73,7 +75,7 @@ namespace osl
       enum { InitialDepth = -128, };
       QuiescenceRecord () : bestMove(MOVE_INVALID), 
 			    upper_depth(InitialDepth), lower_depth(InitialDepth),
-			    static_value_type(UNKOWN)
+			    static_value_type(UNKOWN), oracle_age(0)
       {
       }
       void clear()

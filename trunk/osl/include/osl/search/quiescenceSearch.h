@@ -21,7 +21,8 @@ namespace osl
     struct NullCheckmater
     {
       template <Player P>
-      bool isWinningStateByOracleLastMove(State&, PathEncoding, Move&, Move)
+      bool isWinningStateByOracleLastMove(State&, PathEncoding, Move&, Move,
+					  unsigned short&)
       {
 	return false;
       }

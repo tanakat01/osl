@@ -55,7 +55,7 @@ OBJS = 	trace.o boardKey.o \
 	ptype.o position.o player.o board.o bitXmask.o piece.o \
 	move.o direction.o  positionCompressor.o pieceMask.o \
 	effectPass.o numBitmapEffect.o kanjiPrint.o moveSorter.o \
-	hash.o random.o pieceEval.o \
+	hash.o random.o pieceEval.o centering3x3.o \
 	progress.o csa_time.o real_time.o \
 	moveLogProb.o pawnMaskState.o evalHashEffectState.o \
 	moveStack.o \

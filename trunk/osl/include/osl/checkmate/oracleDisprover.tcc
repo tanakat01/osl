@@ -616,10 +616,10 @@ failure_end:
   {
     check_assert(best_move_proof < PROOF_LIMIT);
     check_assert(best_move_disproof < DISPROOF_LIMIT);
-    record->setProofDisproof(std::max(getProof(record->proofDisproof()),
+    record->setProofDisproof(std::max((size_t)getProof(record->proofDisproof()),
 				      best_move_proof + record->moves.size()), 
 			     std::max(getDisproof(record->proofDisproof()),
-				      best_move_disproof));
+				      best_move_disproof/4));
   }
 
   return;

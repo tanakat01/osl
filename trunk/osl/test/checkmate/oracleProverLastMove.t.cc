@@ -35,8 +35,10 @@ static bool isCheckmate(const char *orginal_str, Move last_move,
   CheckHashTable& table = checker.getTable(original.getTurn());
   Move check_move;
   PathEncoding path(original.getTurn());
+  unsigned short oracle_age = 0;
   const bool win = 
-    checker.isWinningStateSlow(limit, original, path, check_move, last_move);
+    checker.isWinningStateSlow(limit, original, path, check_move, oracle_age,
+			       last_move);
   CPPUNIT_ASSERT(win);
   const CheckHashRecord *record = table.find(original.getHash());
   CPPUNIT_ASSERT(record);
@@ -46,7 +48,8 @@ static bool isCheckmate(const char *orginal_str, Move last_move,
   Move bestMove;
   const bool result 
     = checker.isWinningStateByOracleLastMove(similar, path, bestMove, 
-					     last_move_similar);
+					     last_move_similar,
+					     oracle_age);
   if (! result)
   {
     CheckTableAnalyzer analyzer(table.getTwinTable());

@@ -5,6 +5,7 @@
 
 #include "osl/position.h"
 #include "osl/player.h"
+#include "osl/pieceStand.h"
 #include <boost/scoped_ptr.hpp>
 #include <cstddef>
 
@@ -24,7 +25,9 @@ namespace osl
       ~OraclePool();
 
       void addOracle(const SimpleState&, const CheckHashRecord*);
-      const CheckHashRecord *findOracle(const SimpleState&) const;
+      const CheckHashRecord *findOracle(const SimpleState&, 
+					PieceStand black_stand,
+					unsigned short& oracle_age) const;
       size_t size() const;
     };
 

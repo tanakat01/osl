@@ -142,12 +142,14 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
     {
       PathEncoding path(state.getTurn(), history.size()); // TODO: path 管理
       record->checkmateNodes = rootCheckmateMax;
-      if(state.hasEffectBy(alt(P),state.template getKingPosition<P>()))
+      if (state.hasEffectBy(alt(P),state.template getKingPosition<P>()))
       {
 	// 相手から王手がかかっている
+	unsigned short oracle_age_dummy = 0;
 	base_t::recorder.gotoCheckmateSearch(state, rootCheckmateLimit);
 	const bool lose = checkmateSearcher.template isLosingState<P>
-	  (rootCheckmateLimit, state, path, history.lastMove());
+	  (rootCheckmateLimit, state, path, 
+	   (record ? record->oracle_age : oracle_age_dummy), history.lastMove());
 	base_t::recorder.backFromCheckmateSearch();
 	if (lose)
 	{
@@ -159,9 +161,11 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
       // 詰まされなければ，相手を詰ますことを考える 
       {
 	Move checkmateMove;
+	unsigned short oracle_age_dummy = 0;
 	base_t::recorder.gotoCheckmateSearch(state, rootCheckmateLimit);
 	const bool win = checkmateSearcher.template isWinningState<P>
-	  (rootCheckmateLimit, state, path, checkmateMove);
+	  (rootCheckmateLimit, state, path, checkmateMove,
+	   (record ? record->oracle_age : oracle_age_dummy));
 	base_t::recorder.backFromCheckmateSearch();
 	if (win)
 	{

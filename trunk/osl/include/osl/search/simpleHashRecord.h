@@ -36,11 +36,13 @@ namespace osl
       category::CategoryFlags usedCategories;
       /** moves を更新したときのlimit */
       int limitOfMoves;
+      unsigned short oracle_age;
       /** 取り合いで使うデータ */
       QuiescenceRecord qrecord;
 
       SimpleHashRecord() 
-	: upperLimit(-1), lowerLimit(-1), checkmateNodes(0), limitOfMoves(-1)
+	: upperLimit(-1), lowerLimit(-1), checkmateNodes(0), limitOfMoves(-1),
+	  oracle_age(0)
       {
       }
       bool hasUpperBound(int limit) const

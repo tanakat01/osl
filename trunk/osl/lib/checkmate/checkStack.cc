@@ -91,8 +91,6 @@ operator<<(std::ostream& os, const CheckStackEntry& e)
        << " " << e.record->filter;
     if (e.record->finalByDominance())
       os << " dom by " << e.record->finalByDominance();
-    if (e.record->disproofSimulation)
-      os << " sim-d " << e.record->disproofSimulation;
     if (! e.record->twins.empty())
     {
       os << " twins " << e.record->twins.size();

@@ -55,8 +55,9 @@ void DualCheckmateSearcherTest::testDistance()
   Move checkMove = MOVE_INVALID;
   const int distance = 3;
   const PathEncoding path(BLACK, distance);
+  unsigned short oracle_age = 0;
   const bool win = checker.isWinningState<BLACK>
-    (10, hState, path, checkMove);
+    (10, hState, path, checkMove, oracle_age);
   CPPUNIT_ASSERT_EQUAL(true, win);
   CPPUNIT_ASSERT_EQUAL(newDrop(newPosition(2,2),GOLD,BLACK), checkMove);
 
@@ -85,8 +86,10 @@ void DualCheckmateSearcherTest::testPawnCheckmate()
   const Move lastMove = newDrop(newPosition(2,3), PAWN, BLACK);
   DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
   const PathEncoding path(WHITE);
+  unsigned short oracle_age = 0;
   CPPUNIT_ASSERT_EQUAL(false, 
-		       checker.isLosingState<WHITE>(500, hStateNoEscape, path, lastMove));
+		       checker.isLosingState<WHITE>(500, hStateNoEscape, path, 
+						    oracle_age, lastMove));
 }
 
 /**
@@ -112,12 +115,14 @@ void DualCheckmateSearcherTest::testCheck()
   HashEffectState hState(state);
 
   size_t rootTreeSize = 0;
+  unsigned short oracle_age = 0;
   {
     DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
     Move checkmateMove = MOVE_INVALID;
     const PathEncoding path(WHITE);
     // 3 手詰なのですぐに詰めてほしいところ
-    const bool win = checker.isWinningState<WHITE>(70, hState, path, checkmateMove);
+    const bool win = checker.isWinningState<WHITE>
+      (70, hState, path, checkmateMove, oracle_age);
     CPPUNIT_ASSERT(win);
     CPPUNIT_ASSERT(checkmateMove);
     const CheckHashTable& table = checker.getTable(WHITE);
@@ -139,7 +144,7 @@ void DualCheckmateSearcherTest::testCheck()
     ApplyMoveOfTurn::doMove(hState, newDrop(newPosition(8,8),GOLD,WHITE));
     DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
     const PathEncoding path(BLACK);
-    const bool lose = checker.isLosingState<BLACK>(10, hState, path);
+    const bool lose = checker.isLosingState<BLACK>(10, hState, path, oracle_age);
     CPPUNIT_ASSERT(lose);
     const CheckHashTable& table = checker.getTable(WHITE);
     CheckTableAnalyzer analyzer(table.getTwinTable());
@@ -154,8 +159,8 @@ void DualCheckmateSearcherTest::testCheck()
   }
 }
 
-void DualCheckmateSearcherTest::testInfty(){
-
+void DualCheckmateSearcherTest::testInfty()
+{
   SimpleState state=CsaString(
 "P1-KY * -KI-KE *  *  *  * +UM\n"
 "P2 *  *  *  * -OU * -GI *  * \n"
@@ -184,12 +189,14 @@ void DualCheckmateSearcherTest::testInfty(){
   const PathEncoding path(WHITE);
   DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
   Move checkmateMove = MOVE_INVALID;
-  const bool win = checker.isWinningState<WHITE>(400, hState, path, checkmateMove);
+  unsigned short oracle_age = 0;
+  const bool win = checker.isWinningState<WHITE>
+    (400, hState, path, checkmateMove, oracle_age);
   CPPUNIT_ASSERT(win);
-  // cppunit にはtimeout はあるだろうか? boost::test はどうか
 }
 
-void DualCheckmateSearcherTest::testInfty2(){
+void DualCheckmateSearcherTest::testInfty2()
+{
   SimpleState state=CsaString(
 "P1-KY-KE *  *  * -OU * -KE+KA\n"
 "P2 *  * +FU * -KI *  *  *  * \n"
@@ -214,7 +221,8 @@ void DualCheckmateSearcherTest::testInfty2(){
   HashEffectState hState((NumEffectState(state)));
   const PathEncoding path(BLACK);
   DualCheckmateSearcher<HashEffectState> checker(limit, !isShortTest);
-  const bool lose = checker.isLosingState<BLACK>(100, hState, path);
+  unsigned short oracle_age = 0;
+  const bool lose = checker.isLosingState<BLACK>(100, hState, path, oracle_age);
   CPPUNIT_ASSERT(! lose);
 }
 

@@ -43,6 +43,7 @@ namespace osl
       using TwinTable::clearTwins;
       using TwinTable::findTwin;
       using TwinTable::size;
+      using TwinTable::allocateTwin;
 
       const TwinTable& getTwinTable() const { return *this; }
       void addLoopDetection(const PathEncoding& path, const CheckMove& move,

@@ -4,6 +4,7 @@
 #define _ORACLEPOOL_LASTMOVE_H
 
 #include "osl/move.h"
+#include "osl/pieceStand.h"
 #include <boost/scoped_ptr.hpp>
 #include <cstddef>
 
@@ -27,8 +28,10 @@ namespace osl
       explicit OraclePoolLastMove(Player attacker);
       ~OraclePoolLastMove();
 
-      void addOracle(Position king_position, Move last_move, const CheckHashRecord*);
-      const CheckHashRecord *findOracle(Position king_position, Move last_move) const;
+      void addOracle(const SimpleState&,Move last_move, const CheckHashRecord*);
+      const CheckHashRecord *findOracle(const SimpleState&, Move last_move,
+					PieceStand black_stand,
+					unsigned short& oracle_age) const;
       size_t size() const;
     };
 

@@ -98,10 +98,12 @@ namespace osl
        */
       template <Player P>
       bool isWinningStateByOracle(State& state, const PathEncoding& path,
-				  Move& best_move)
+				  Move& best_move, unsigned short& oracle_age)
       {
 	assert(state.getTurn() == P);
-	const CheckHashRecord *guide = get(P).oracles.findOracle(state);
+	const PieceStand black_stand = state.getHash().blackStand();
+	const CheckHashRecord *guide 
+	  = get(P).oracles.findOracle(state, black_stand, oracle_age);
 	ProofOracleAttack<P> oracle(guide);
 	return isWinningStateByOracle(state, path, best_move, oracle);
       }
@@ -110,38 +112,46 @@ namespace osl
        */
       template <Player P>
       bool isWinningStateByOracleLastMove(State& state, const PathEncoding& path,
-					  Move& best_move, Move last_move)
+					  Move& best_move, Move last_move,
+					  unsigned short& oracle_age)
       {
 	assert(state.getTurn() == P);
 	if (isOffBoard(getFrom(last_move)))
 	  return false;
 
-	const Position king_position = state.getKingPosition(alt(P));
+	const PieceStand black_stand = state.getHash().blackStand();
 	const CheckHashRecord *guide 
-	  = get(P).oracles_last_move.findOracle(king_position, last_move);
+	  = get(P).oracles_last_move.findOracle(state, last_move, black_stand,
+						oracle_age);
 	ProofOracleAttack<P> oracle(guide);
 	return isWinningStateByOracle(state, path, best_move, oracle);
       }
       bool isWinningStateByOracleLastMove(State& state, const PathEncoding& path,
-					  Move& best_move, Move last_move)
+					  Move& best_move, Move last_move,
+					  unsigned short& age)
       {
 	if (state.getTurn() == BLACK)
-	  return isWinningStateByOracleLastMove<BLACK>(state, path, best_move, last_move);
-	return isWinningStateByOracleLastMove<WHITE>(state, path, best_move, last_move);
+	  return isWinningStateByOracleLastMove<BLACK>
+	    (state, path, best_move, last_move, age);
+	return isWinningStateByOracleLastMove<WHITE>
+	  (state, path, best_move, last_move, age);
       }
       /**
        * @return 相手玉が詰み
        */
       template <Player P>
       bool isWinningState(int node_limit, State& state, const PathEncoding& path,
-			  Move& best_move, Move last_move=MOVE_INVALID)
+			  Move& best_move, unsigned short& castle_oracle_age,
+			  Move last_move=MOVE_INVALID)
       {
 	assert(state.getTurn() == P);
 	assert(path.getTurn() == P);
+	unsigned short last_move_oracle_age = 0;
 #ifdef USE_ORACLE
-	if (isWinningStateByOracleLastMove<P>(state, path, best_move, last_move))
+	if (isWinningStateByOracleLastMove<P>(state, path, best_move, last_move,
+					      last_move_oracle_age))
 	  return true;
-	if (isWinningStateByOracle<P>(state, path, best_move))
+	if (isWinningStateByOracle<P>(state, path, best_move, castle_oracle_age))
 	  return true;
 #endif
 	const ProofDisproof proof_disproof 
@@ -158,8 +168,7 @@ namespace osl
 	  get(P).oracles.addOracle(state, record);
 	  if (! isOffBoard(getFrom(last_move)))
 	  {
-	    const Position king_position = state.getKingPosition(alt(P));
-	    get(P).oracles_last_move.addOracle(king_position, last_move, record);
+	    get(P).oracles_last_move.addOracle(state, last_move, record);
 	  }
 #endif
 	  return true;
@@ -171,14 +180,16 @@ namespace osl
 	return false;
       }
       bool isWinningStateSlow(int node_limit, State& state, const PathEncoding& path,
-			      Move& best_move, Move last_move=MOVE_INVALID);
+			      Move& best_move, unsigned short& castle_oracle_age,
+			      Move last_move=MOVE_INVALID);
       /**
        * @return 自玉が詰み
        * 条件: 自玉に王手がかかっていること
        * @param P 手番 
        */
       template <Player P>
-      bool isLosingState(int node_limit, State& state, const PathEncoding& path, 
+      bool isLosingState(int node_limit, State& state, const PathEncoding& path,
+			 unsigned short& castle_oracle_age,
 			 Move last_move=MOVE_INVALID)
       {
 	assert(state.getTurn() == P);
@@ -186,7 +197,9 @@ namespace osl
 	const Player attacker = PlayerTraits<P>::opponent;
 	OraclePool& oracles = get(attacker).oracles_after_attack;
 #ifdef USE_ORACLE
-	const CheckHashRecord *guide = oracles.findOracle(state);
+	const PieceStand black_stand = state.getHash().blackStand();
+	const CheckHashRecord *guide 
+	  = oracles.findOracle(state, black_stand, castle_oracle_age);
 	ProofOracleDefense<attacker> oracle(guide);
 	if (oracle.isValid())
 	{
@@ -215,7 +228,9 @@ namespace osl
 	return false;
       }
       bool isLosingStateSlow(int node_limit, State& state, 
-			     const PathEncoding& path, Move last_move=MOVE_INVALID);
+			     const PathEncoding& path, 
+			     unsigned short& castle_oracle_age,
+			     Move last_move=MOVE_INVALID);
 
       const checkmate_t& searcher(Player P) const { return get(P).searcher; }
       const table_t& getTable(Player P) const { return get(P).table; }

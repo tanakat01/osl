@@ -211,32 +211,17 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
       return;
   }
 #ifdef DISPROOF_SIMULATION
-  if (record->disproofSimulation)
-  {
-#ifdef CHECKMATE_DEBUG
-    static stat::Ratio ratio("disproofByPropagatedSimulation (attack)");
-#endif
-    DisproofOracleAttack<P> oracle(record->disproofSimulation);
-    assert(oracle.isValid());
-    typedef OracleDisprover<State,Table> disprover_t;
-    disprover_t disprover(table);
-    disprover.proofNoCheckmate(*state, path, oracle);
-#ifdef CHECKMATE_DEBUG
-    ratio.add(isFinal(record->proofDisproof()) || record->findLoop(path, table.getTwinTable()));
-#endif      
-    if (isFinal(record->proofDisproof()) || record->findLoop(path, table.getTwinTable()))
-      return;
-    record->disproofSimulation = 0;
-  }
 #  ifdef DISPROOF_TWIN_SIMULATION
   if (! record->twins.empty())
   {
 #    ifdef CHECKMATE_DEBUG
     static stat::Ratio ratio("disproof by twins (attack)");
 #    endif
-    // TODO: 一度したsimulation は記憶しておく?
+    TwinAgeEntry& age = table.allocateTwin(path);
+    check_assert(! age.hasTwinEntry());
     for (TwinList::const_iterator p=record->twins.begin(); 
-	 p!=record->twins.end(); ++p)
+	 (p!=record->twins.end()) && ((size_t)age.age < record->twins.size()); 
+	 ++p, ++age.age)
     {
 #    ifdef CHECKMATE_DEBUG
       ratio.add(isFinal(record->proofDisproof())|| record->findLoop(path, table.getTwinTable()));
@@ -511,34 +496,17 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
       return;
   }
 #ifdef DISPROOF_SIMULATION
-  if (record->disproofSimulation)
-  {
-#  ifdef CHECKMATE_DEBUG
-    static stat::Ratio ratio("disproofByPropagatedSimulation (defense)");
-#  endif
-    DisproofOracleDefense<P> oracle(record->disproofSimulation);
-    assert(oracle.isValid());
-    typedef OracleDisprover<State,Table> disprover_t;
-    disprover_t prover(table);
-    Move escapeMove;
-    const bool disproved = prover.proofEscape(*state, path, oracle, escapeMove, 
-					      record->parent->bestMove->move);
-#  ifdef CHECKMATE_DEBUG
-    ratio.add(disproved);
-#  endif      
-    if (disproved)
-      return;
-    record->disproofSimulation = 0;
-  }
 #  ifdef DISPROOF_TWIN_SIMULATION
   if (! record->twins.empty())
   {
 #    ifdef CHECKMATE_DEBUG
     static stat::Ratio ratio("disproof by twins (defense)");
 #    endif
-    // TODO: 一度したsimulation は記憶しておく?
+    TwinAgeEntry& age = table.allocateTwin(path);
+    check_assert(! age.hasTwinEntry());
     for (TwinList::const_iterator p=record->twins.begin(); 
-	 p!=record->twins.end(); ++p)
+	 (p!=record->twins.end()) && ((size_t)age.age < record->twins.size()); 
+	 ++p, ++age.age)
     {
       DisproofOracleDefense<P> oracle(record, p->path);
       assert(oracle.isValid());
