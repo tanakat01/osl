@@ -20,7 +20,7 @@ charToPlayer(char c)
   throw CsaIOError("not a csa PlayerCharacter "+std::string(1,c));
 }
 
-osl::Position osl::record::csa::
+const osl::Position osl::record::csa::
 strToPos(const std::string& s)
 {
   int x=s.at(0)-'0';
@@ -40,7 +40,7 @@ strToPtype(const std::string& s)
   throw CsaIOError("unknown std::string in csa::strToPtype "+s);
 }
 
-osl::Move osl::record::csa::
+const osl::Move osl::record::csa::
 strToMove(const std::string& s,const SimpleState& state)
 {
   Player pl=csa::charToPlayer(s.at(0));
@@ -65,7 +65,7 @@ strToMove(const std::string& s,const SimpleState& state)
 }
 
 /* ------------------------------------------------------------------------- */
-std::string osl::record::csa::
+const std::string osl::record::csa::
 show(Player player)
 {
   if (player==BLACK)
@@ -74,7 +74,7 @@ show(Player player)
     return "-";
 }
 
-std::string osl::record::csa::
+const std::string osl::record::csa::
 show(Move move)
 {
   if (move.isPass())
@@ -85,7 +85,7 @@ show(Move move)
     + show(move.ptype());
 }
 
-std::string osl::record::csa::
+const std::string osl::record::csa::
 show(Position pos)
 {
   if (pos.isPieceStand())
@@ -98,13 +98,13 @@ show(Position pos)
   return result;
 }
 
-std::string osl::record::csa::
+const std::string osl::record::csa::
 show(Ptype ptype)
 {
   return Ptype_Table.getCsaName(ptype);
 }
 
-std::string osl::record::csa::
+const std::string osl::record::csa::
 show(Piece piece)
 {
   if (piece.isEdge())

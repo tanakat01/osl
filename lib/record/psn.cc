@@ -1,12 +1,9 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* psn.cc
  */
 #include "osl/record/psn.h"
 #include "osl/simpleState.h"
 
-std::string osl::record::psn::
+const std::string osl::record::psn::
 show(Position pos)
 {
   const int x = pos.x();
@@ -35,7 +32,7 @@ show(Ptype ptype)
   }
 }
 
-std::string osl::record::psn::
+const std::string osl::record::psn::
 show(Move m)
 {
   const Position from = m.from();
@@ -55,7 +52,7 @@ show(Move m)
 }
 
 
-osl::Move osl::record::psn::
+const osl::Move osl::record::psn::
 strToMove(const std::string& str, const SimpleState& s)
 {
   assert(str.size() >= 4);
@@ -79,7 +76,7 @@ strToMove(const std::string& str, const SimpleState& s)
 	      captured, promotion, s.getTurn());
 }
 
-osl::Position osl::record::psn::
+const osl::Position osl::record::psn::
 strToPos(const std::string& str)
 {
   assert(str.size() == 2);
