@@ -62,7 +62,7 @@ OBJS = 	\
 	piecePairEval.o pairEvalHashEffectState.o \
 	simpleState.o moveSignature.o \
 	compositEvalHashEffectState.o \
-	pieceStand.o \
+	pieceStand.o pathEncoding.o \
 	pieceVector.o ptypeOPositionVector.o \
 	boardBitMask.o effectUtil.o \
 	signatureEffect.o \

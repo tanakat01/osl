@@ -3,6 +3,7 @@
 #include "osl/checkmate/proofDisProof.h"
 #include "osl/checkmate/checkHashTable.h"
 #include "osl/checkmate/checkHashRecord.h"
+#include "osl/pathEncoding.h"
 #include "osl/move.h"
 #include <cstddef>
 
@@ -39,6 +40,8 @@ namespace osl
     private:
       State *state;		// acquaintance, delete しないこと
       Table& table;
+      PathEncoding path;
+      int depth;
     private:
       size_t nodeCount;
       size_t totalNodeCount;

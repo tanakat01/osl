@@ -51,7 +51,7 @@ BOARD_OBJS = boardTest.o ptypeTest.o \
 	carray2dTest.o moveMapTest.o pieceStandTest.o \
 	boardBitMaskTest.o progress.t.o \
 	ptypeListTest.o moveStackTest.o effectUtil.t.o moveSignatureTest.o \
-	liberty8Test.o \
+	liberty8Test.o pathEncoding.t.o \
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
 	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
 	move_action/safeFilter.t.o

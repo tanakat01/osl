@@ -309,7 +309,8 @@ void osl::checkmate::CheckHashRecord::propagateCheckMateRecursive()
 #ifdef CHECKMATE_DEBUG
       ratio.add(getProof(p->proofDisProof));
 #endif    
-      check_assert(getDisProof(p->proofDisProof));
+      check_assert(getDisProof(p->proofDisProof) || 
+		   (p->proofDisProof==LoopDetection)); // GHI
       if (getProof(p->proofDisProof))
       {
 	check_assert(finalByDominance == 0);
@@ -402,6 +403,8 @@ void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dumpDepth) cons
 {
   os << "* CheckHashRecord::dump() " << this << " distance " << distance << " ";
   os << proofDisProof << " " << filter;
+  if (finalByLoopToDominance)
+    os << " loopToDominance";
   if (isFinal(proofDisProof))
     os << " " << bestResultInSolved;
   os << "\n"

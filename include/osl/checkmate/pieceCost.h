@@ -32,11 +32,11 @@ setAttackCost(Player attacker, const State& state, CheckMove& move)
 {
   static const signed char sacrificeCost[PTYPE_MAX+1] = 
     { 0, 0,			// empty, edge
-      0, 1, 1, 1,		// ppawn - psilver
-      2, 2,			// pbishop, prook
-      0, 2, 			// king, gold
-      0, 1, 1, 1,
-      2, 1,
+      2, 4, 4, 4,		// ppawn - psilver
+      8, 8,			// pbishop, prook
+      0, 8, 			// king, gold
+      1, 4, 4, 4,
+      6, 6,
     };
   const Position from=getFrom(move.move);
   const Position to=getTo(move.move);
@@ -52,7 +52,7 @@ setAttackCost(Player attacker, const State& state, CheckMove& move)
 	    && (! state.hasEffectNotBy(attacker,state.getPieceOnBoard(from),to))))
     {
       const Ptype ptype = getPtype(move.move);
-      move.costProof = sacrificeCost[ptype];
+      move.costProof = sacrificeCost[ptype]*8;
     }
   }
 }

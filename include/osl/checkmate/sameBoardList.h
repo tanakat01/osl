@@ -60,7 +60,7 @@ namespace osl
       static 
       void setMoreProvable(unsigned int& proofLL, unsigned int& disProofUL,
 			   CheckHashRecord *& finalByDominance, 
-			   // CheckHashRecord *& proofSimulation,
+			   CheckHashRecord *& proofSimulation,
 			   CheckHashRecord& record)
       {
 #ifdef SAMEBOARDLIST_STTA
@@ -96,17 +96,15 @@ namespace osl
 #ifdef SAMEBOARDLIST_STAT
 	  ratio.add(p == 0);
 #endif	  
-#if 0
 	  if (p == 0)
 	    proofSimulation = &record;
-#endif
 	}
       }
       template <bool CheckPropagateByDominance>
       static
       void setLessProvable(unsigned int& proofUL, unsigned int& disProofLL, 
 			   CheckHashRecord *& finalByDominance,
-			   // CheckHashRecord *& disproofSimulation,
+			   CheckHashRecord *& disproofSimulation,
 			   CheckHashRecord& record)
       {
 #ifdef SAMEBOARDLIST_STAT
@@ -135,10 +133,8 @@ namespace osl
 #ifdef SAMEBOARDLIST_STAT
 	  ratio.add(d == 0);
 #endif	  
-#if 0
 	  if (d == 0)
-	    disproofSimulation = &*record;
-#endif
+	    disproofSimulation = &record;
 	}
       }
 
@@ -152,7 +148,7 @@ namespace osl
 	unsigned int disProofUL=DISPROOF_MAX;
 	unsigned int disProofLL=1;
 	CheckHashRecord *finalByDominance = 0;
-	CheckHashRecord *disproofSimulation = 0;
+	CheckHashRecord *proofSimulation = 0, *disproofSimulation = 0;
 	for (list_t::iterator p=begin(); p!=end(); ++p)
 	{
 	  if (p->blackStand == blackStand)
@@ -175,12 +171,12 @@ namespace osl
 	  else if (p->blackStand.template hasMoreThan<Attacker>(blackStand))
 	  {
 	    setMoreProvable<CheckPropagateByDominance>
-	      (proofLL, disProofUL, finalByDominance, *p);
+	      (proofLL, disProofUL, finalByDominance, proofSimulation, *p);
 	  }
 	  else if (blackStand.template hasMoreThan<Attacker>(p->blackStand))
 	  {
 	    setLessProvable<CheckPropagateByDominance>
-	      (proofUL, disProofLL, finalByDominance, *p);
+	      (proofUL, disProofLL, finalByDominance, disproofSimulation, *p);
 	  }
 	}
 	if (! result)
@@ -207,20 +203,29 @@ namespace osl
 	}
 	if (disProofUL == 0)
 	{
-	  assert(finalByDominance);
 	  assert(proofLL > PROOF_LIMIT);
 	  result->proofDisProof = makeProofDisProof(proofLL, disProofUL);
-	  result->finalByDominance
-	    = (finalByDominance->finalByDominance 
-	       ? finalByDominance->finalByDominance : finalByDominance);
-	  check_assert((! result->finalByDominance->finalByDominance)
-		       || (finalByDominance->dump(),0));
-	  result->bestMove = finalByDominance->bestMove;
+	  assert(finalByDominance);
+	  if (isCheckmateFail(finalByDominance->proofDisProof))
+	  {
+	    result->finalByDominance
+	      = (finalByDominance->finalByDominance 
+		 ? finalByDominance->finalByDominance : finalByDominance);
+	    check_assert((! result->finalByDominance->finalByDominance)
+			 || (finalByDominance->dump(),0));
+	    result->bestMove = finalByDominance->bestMove;
+	  }
+	  else
+	  {
+	    assert(result->proofDisProof == LoopDetection);
+	    result->finalByLoopToDominance = true;
+	  }
 	  return result;
 	}
 	assert(proofLL);
 	assert(disProofLL);
 	result->proofDisProof = makeProofDisProof(proofLL, disProofLL);
+	result->proofSimulation = proofSimulation;
 	result->disproofSimulation = disproofSimulation;
 	return result;
       }

@@ -32,6 +32,23 @@ namespace osl
 {
   namespace checkmate
   {
+    template <Player P>
+    struct CheckApplyMove
+    {
+      template <class State, class Helper>
+      static 
+      void doUndoMove(State& state, int& depth, PathEncoding& path, Move move, Helper& h)
+      {
+	PathEncoding oldPath = path;
+	++depth;
+	path.pushMove(depth, move);
+	ApplyMove<P>::doUndoMove(state,move,h);
+	path = oldPath;
+	--depth;
+      }
+    };
+
+
     template<Player P, class CheckMateSearcher>
     struct ChildDefenseHelper
     {
@@ -99,7 +116,7 @@ namespace osl
 template<typename State,class Table,class HEstimator,class CostEstimator>
 osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
 CheckmateSearcher(Player a, Table& t, size_t limit, bool verbose)
-  : state(0), table(t), 
+  : state(0), table(t), depth(0),
     nodeCount(0), totalNodeCount(0), totalNodeLimit(limit),
     searchNodeLimit(0), verboseDestructor(verbose),
     attacker(a)
@@ -303,7 +320,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
       helper(*this, nextProofLimit, nextDisProofLimit, 
 	     record, bestMove->record);
     CheckMateRecorder::setNextMove(&*bestMove);
-    ApplyMove<P>::doUndoMove(*state,bestMove->move,helper);
+    CheckApplyMove<P>::doUndoMove(*state,depth,path,bestMove->move,helper);
     check_assert(bestMove->record->isConfluence
 		 || (bestMove->record->parent == record));
 
@@ -551,7 +568,8 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
       helper(*this, nextProofLimit, nextDisProofLimit, 
 	     record, bestMove->record);
     CheckMateRecorder::setNextMove(&*bestMove);
-    ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(*state,bestMove->move,helper);
+    CheckApplyMove<PlayerTraits<P>::opponent>::doUndoMove
+      (*state,depth,path,bestMove->move,helper);
     check_assert(bestMove->record->isConfluence
 		 || (bestMove->record->parent == record)
 		 || record->finalByDominance);
@@ -614,7 +632,9 @@ hasCheckmateMove(State& s, size_t searchNodeLimit, Move& bestMove, int distance)
   size_t continuousNoExpandLoop = 0;
   CheckMateRecorder::rootLog("hasCheckmateMove start", table.size(),
 			     continuousNoExpandLoop);
+  depth = distance;
   for (;;){
+    assert(depth == distance);
     const size_t nodeSizeAtRoot = table.size();
     CheckMateRecorder::setNextMove(0);
     attack<P>(ROOT_PROOF_TOL, ROOT_DISPROOF_TOL, record->parent, record);
@@ -684,9 +704,11 @@ hasEscapeMove(State& s, size_t searchNodeLimit, Move lastMove, int distance)
   size_t continuousNoExpandLoop = 0;
   CheckMateRecorder::rootLog("hasEscapeMove start", table.size(),
 			     continuousNoExpandLoop);
+  depth = distance;
   for (;;)
   {
     const size_t nodeSizeAtRoot = table.size();
+    check_assert(depth == distance);
     CheckMateRecorder::setNextMove(0);
     defense<P>(ROOT_PROOF_TOL, ROOT_DISPROOF_TOL, record->parent, record);
     record->isVisited = false;
@@ -766,7 +788,8 @@ proofBySimulation(const CheckHashRecord *record, const CheckMove& move)
   prover_t prover(table);
   bool result;
   CallProver<prover_t,P> helper(&result, &prover, state, oracle, record->distance);
-  ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(*state, move.move, helper);
+  CheckApplyMove<PlayerTraits<P>::opponent>::doUndoMove
+    (*state, depth, path, move.move, helper);
 #ifdef CHECKMATE_DEBUG
   proven.add(result);
 #endif

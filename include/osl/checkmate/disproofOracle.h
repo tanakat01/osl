@@ -78,9 +78,10 @@ namespace osl
 	{
 	  if (p->move == attack)
 	  {
+	    check_assert(p->record
+			 || (std::cerr << "oops " << p->move, guide->dump(), 0));
 	    const ProofDisProof& pdp = p->record->proofDisProof;
-	    check_assert(p->record);
-	    if (! isFinal(pdp))
+	    if ((! isFinal(pdp)) || p->record->finalByLoopToDominance)
 	    {
 	      check_assert(guide->proofDisProof == LoopDetection);
 	      break;
