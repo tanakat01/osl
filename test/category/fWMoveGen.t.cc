@@ -26,13 +26,17 @@ extern bool isShortTest;
 static void testFile(std::string const& fileName)
 {
   const Record rec=CsaFile(fileName).getRecord();
-  const NumEffectState state(rec.getInitialState());
+  NumEffectState state(rec.getInitialState());
   const std::vector<osl::Move> moves=rec.getMoves();
   CategoryEnv env(&state, 500, 0);
-  MoveLogProbSet generated;
-  
-  CategoryListUtil::gatherAllMoves<FWMoveGen>(env, generated);
 
+  for (size_t i=0; i<moves.size(); ++i)
+  {
+    MoveLogProbSet generated;
+    CategoryListUtil::gatherAllMoves<FWMoveGen>(env, generated);
+    CPPUNIT_ASSERT(generated.find(moves[i]));
+    state.doMove(moves[i]);
+  }
 }
 
 void FWMoveGenTest::testCover()

@@ -24,7 +24,7 @@ namespace osl
       static int minProb() { return 0; }
       static const char *getName() { return "classify"; }
       static void generate(const CategoryEnv& env, MoveLogProbVector& out);
-      /** 最初に見付かったカテゴリの最小値を返す */
+      /** 最初に該当したカテゴリの値を返す */
       template <class Head, class Tail>
       static int getProb(CategoryList<Head,Tail>, 
 			 const CategoryEnv& env, Move m, int cur);
