@@ -42,9 +42,21 @@ void CheckTest::testIsCheck(){
 }
 
 template<typename State> 
-static bool isCheck(State& state,Move move){
+static bool isCheckDoUndo(State& state,Move move)
+{
   DoUndoMoveLock lock(state, move);
   return state.hasEffectBy(getPlayer(move),state.getKingPosition(alt(getPlayer(move))));
+}
+
+template<typename State> 
+static bool isCheck(Player turn, const State& state,Move move)
+{
+  if(turn==BLACK)
+    return Check<BLACK>::
+      isMember(state,getPtype(move),getFrom(move),getTo(move));
+  else
+    return Check<WHITE>::
+      isMember(state,getPtype(move),getFrom(move),getTo(move));
 }
 
 template<class State>
@@ -61,18 +73,9 @@ static void testMoveFile(const std::string& fileName){
       generateMoves(turn,state,store);
     for(size_t j=0;j<allMoves.size();j++){
       Move move=allMoves[j];
-      if(turn==BLACK)
-	CPPUNIT_ASSERT(isCheck(state,move) ==
-			     (Check<BLACK>::isMember(state,getPtype(move),getFrom(move),getTo(move))) ||
-		       (std::cout << state << std::endl << move << std::endl,0));
-      else
-	CPPUNIT_ASSERT(isCheck(state,move) ==
-			     (Check<WHITE>::isMember(state,getPtype(move),getFrom(move),getTo(move))) ||
-		       (std::cout << state << std::endl << move << std::endl
-			<< isCheck(state,move) << std::endl 
-
-
-			<< (Check<WHITE>::isMember(state,getPtype(move),getFrom(move),getTo(move))) << std::endl ,0));
+      CPPUNIT_ASSERT((isCheckDoUndo(state,move) == isCheck(turn, state,move))
+		     || (std::cerr << state << std::endl << move 
+			 << std::endl,0));
     }
     state.doMove(moves[i]);
   }
@@ -94,3 +97,7 @@ void CheckTest::testFile(){
     testMoveFile<test_state_t>("../data/kifdat/" + fileName);
   }
 }
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
