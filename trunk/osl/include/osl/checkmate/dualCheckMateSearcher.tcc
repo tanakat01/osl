@@ -48,6 +48,16 @@ isWinningStateSlow(int nodeLimit, State& state, Move& bestMove, int distance)
     return isWinningState<WHITE>(nodeLimit, state, bestMove, distance);
 }
 
+template <class State, class Table>
+bool osl::checkmate::DualCheckMateSearcher<State,Table>::
+isLosingStateSlow(int nodeLimit, State& state, Move lastMove, int distance)
+{
+  if (state.getTurn() == BLACK)
+    return isLosingState<BLACK>(nodeLimit, state, lastMove, distance);
+  else
+    return isLosingState<WHITE>(nodeLimit, state, lastMove, distance);
+}
+
 #endif /* _DUALCHECKMATESEARCHER_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++

@@ -35,6 +35,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(OracleDisproverTest);
 
 using namespace osl;
 using namespace osl::checkmate;
+extern bool isShortTest;
 
 void OracleDisproverTest::testDistance()
 {
@@ -245,10 +246,11 @@ static bool isNoCheckMate(const char *org, const char *similar)
   SimpleState state=CsaString(org).getInitialState();
   HashEffectState hState(state);
 
-  DualCheckMateSearcher<HashEffectState> checker;
+  const size_t limit = 100000;
+  DualCheckMateSearcher<HashEffectState> checker(limit, isShortTest);
   CheckHashTable& table = checker.getTable(state.getTurn());
   Move checkMove;
-  const bool win = checker.isWinningStateSlow(100000, hState, checkMove);
+  const bool win = checker.isWinningStateSlow(limit, hState, checkMove);
   CPPUNIT_ASSERT(! win);
   const CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT(record);

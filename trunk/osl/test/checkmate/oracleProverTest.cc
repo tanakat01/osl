@@ -2,15 +2,18 @@
  */
 #include "osl/checkmate/oracleProver.h"
 #include "osl/checkmate/dualCheckMateSearcher.h"
+#include "osl/checkmate/checkTableAnalyzer.h"
+#include "osl/checkmate/checkMateRecorder.h"
 #include "osl/record/csaString.h"
 #include "osl/hashEffectState.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
-
+#include <fstream>
 class OracleProverTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(OracleProverTest);
+  CPPUNIT_TEST(testCheckLong);
   CPPUNIT_TEST(testDistance);
   CPPUNIT_TEST(testNoCheck);
   CPPUNIT_TEST(testCheck);
@@ -22,6 +25,7 @@ class OracleProverTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testInvalidDefenseLose);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testCheckLong();
   void testInvalidDefense();
   void testInvalidDefenseLose();
   void testDistance();
@@ -36,6 +40,193 @@ CPPUNIT_TEST_SUITE_REGISTRATION(OracleProverTest);
 
 using namespace osl;
 using namespace osl::checkmate;
+extern bool isShortTest;
+static bool isCheckMate(const char *org, const char *similar)
+{
+  SimpleState state=CsaString(org).getInitialState();
+  HashEffectState hState(state);
+
+  const size_t limit = 100000;
+  DualCheckMateSearcher<HashEffectState> checker(limit, isShortTest);
+  CheckHashTable& table = checker.getTable(state.getTurn());
+  Move checkMove;
+  const bool win = checker.isWinningStateSlow(limit, hState, checkMove);
+  CPPUNIT_ASSERT(win);
+  const CheckHashRecord *record = table.find(hState.getHash());
+  CPPUNIT_ASSERT(record);
+  CPPUNIT_ASSERT(isCheckmateSuccess(record->proofDisProof));
+#if 0
+  {
+    CheckTableAnalyzer analyzer;
+    std::ofstream os("oracleProverTest.log");
+    analyzer.showProofTree(record,true,os);
+  }
+#endif  
+
+  SimpleState state2=CsaString(similar).getInitialState();
+  HashEffectState hState2(state2);
+  // CheckMateRecorder::DepthTracer::maxVerboseLogDepth = 20;
+  OracleProver<HashEffectState,CheckHashTable> prover(table);
+  Move bestMove;
+  const bool result = prover.proofWin(hState2, record, bestMove);
+  // CheckMateRecorder::DepthTracer::maxVerboseLogDepth = 1;
+  return result;
+}
+
+void OracleProverTest::testCheckLong()
+{
+  CPPUNIT_ASSERT(! isCheckMate(
+		   "P1 *  *  *  *  *  *  * -KE-OU\n"
+		   "P2 *  *  *  *  *  *  * -KA-KY\n"
+		   "P3 *  *  *  *  *  *  *  *  * \n"
+		   "P4 *  *  *  *  *  *  *  *  * \n"
+		   "P5 *  *  *  *  *  *  *  *  * \n"
+		   "P6 *  *  *  *  *  *  *  *  * \n"
+		   "P7 *  *  *  *  *  *  *  *  * \n"
+		   "P8 *  *  *  *  *  *  *  *  * \n"
+		   "P9 *  * +OU *  *  *  *  *  * \n"
+		   "P+00KE\n"
+		   "P-00AL\n"
+		   "+\n",
+		   "P1 *  *  *  *  *  *  * -KE-OU\n"
+		   "P2 *  *  *  *  *  *  * -FU-KY\n"
+		   "P3 *  *  *  *  *  *  *  *  * \n"
+		   "P4 *  *  *  *  *  *  *  *  * \n"
+		   "P5 *  *  *  *  *  *  *  *  * \n"
+		   "P6 *  *  *  *  *  *  *  *  * \n"
+		   "P7 *  *  *  *  *  *  *  *  * \n"
+		   "P8 *  *  *  *  *  *  *  *  * \n"
+		   "P9 *  * +OU *  *  *  *  *  * \n"
+		   "P+00KE\n"
+		   "P-00AL\n"
+		   "+\n"));
+  CPPUNIT_ASSERT(isCheckMate(
+		   "P1-KY-KE+GI *  *  *  *  * -KY\n"
+		   "P2-OU-KE-GI * -KI *  *  *  * \n"
+		   "P3 * -FU *  *  *  * +TO * -FU\n"
+		   "P4+FU * -FU-GI *  *  *  *  * \n"
+		   "P5 *  *  *  *  *  * -KA *  * \n"
+		   "P6 *  * +FU+FU-FU *  *  *  * \n"
+		   "P7+KE+FU+KA+KI *  *  *  * +FU\n"
+		   "P8 *  * +OU *  * +KI *  *  * \n"
+		   "P9+KY *  *  * +FU *  * +KE+KY\n"
+		   "P+00FU00FU00FU00FU00FU00GI00HI\n"
+		   "P-00FU00FU00KI00HI\n"
+		   "+\n",
+		   "P1-KY-KE+GI *  *  *  *  * -KY\n"
+		   "P2-OU-KE-GI * -KI *  *  *  * \n"
+		   "P3 * -FU *  *  *  * +TO * -FU\n"
+		   "P4+FU * -FU-GI *  *  *  *  * \n"
+		   "P5 *  *  *  *  *  * -KA *  * \n"
+		   "P6 *  * +FU+FU-FU *  *  *  * \n"
+		   "P7+KE+FU+KA+KI *  *  *  * +FU\n"
+		   "P8 *  * +OU * +FU+KI *  *  * \n"
+		   "P9+KY *  *  *  *  *  * +KE+KY\n"
+		   "P+00FU00FU00FU00FU00FU00GI00HI\n"
+		   "P-00FU00FU00KI00HI\n"
+		   "+\n"));
+  CPPUNIT_ASSERT(isCheckMate(
+		   "P1 *  *  *  * -KI *  *  * -KY\n"
+		   "P2 * +NG+TO *  * -KI-OU *  * \n"
+		   "P3 *  *  * -FU-FU-FU-KE+FU-FU\n"
+		   "P4-FU *  *  * -KE * -KY-GI * \n"
+		   "P5 *  *  * +UM *  *  *  *  * \n"
+		   "P6+FU *  *  * +HI *  *  *  * \n"
+		   "P7 * +FU * +FU+FU+FU+FU * +FU\n"
+		   "P8 *  *  *  *  * +OU *  *  * \n"
+		   "P9+KY+KE-TO *  * +KI * +GI+KY\n"
+		   "P-00FU00FU00FU00KE00GI00KI00KA\n"
+		   "P+00HI\n"
+		   "-\n",
+		   "P1 *  *  *  * -KI *  *  * -KY\n"
+		   "P2 * +NG+TO *  * -KI-OU *  * \n"
+		   "P3 *  *  * -FU-FU-FU-KE+FU-FU\n"
+		   "P4-FU *  *  * -KE * -KY-GI * \n"
+		   "P5 *  *  * +UM *  *  *  *  * \n"
+		   "P6+FU *  *  * +HI *  *  *  * \n"
+		   "P7 * +FU * +FU+FU+FU+FU * +FU\n"
+		   "P8+KY *  *  *  * +OU *  *  * \n"
+		   "P9 * +KE-TO *  * +KI * +GI+KY\n"
+		   "P-00FU00FU00FU00KE00GI00KI00KA\n"
+		   "P+00HI\n"
+		   "-\n"));
+  CPPUNIT_ASSERT(isCheckMate(
+		   "P1 *  *  * -KI *  *  *  * -KY\n"
+		   "P2 * +KI-GI *  *  *  *  *  * \n"
+		   "P3+GI-FU-FU *  *  *  *  * -FU\n"
+		   "P4-FU * -KE *  * -FU-FU-FU * \n"
+		   "P5 *  * +KA *  *  *  *  *  * \n"
+		   "P6 *  *  *  * -FU *  *  *  * \n"
+		   "P7 * +FU+KE+FU * +KA-OU * +FU\n"
+		   "P8 *  * +OU+GI-NG *  *  *  * \n"
+		   "P9 *  * +KI *  * +KY *  * +KY\n"
+		   "P-00FU00FU00FU00FU00FU00FU00KE00KI00KY00HI\n"
+		   "P+00FU00KE00HI\n"
+		   "+\n",
+		   "P1 *  *  * -KI *  *  *  * -KY\n"
+		   "P2 * +KI-GI *  *  *  *  *  * \n"
+		   "P3+GI-FU-FU *  *  *  *  * -FU\n"
+		   "P4-FU * -KE *  * -FU-FU-FU * \n"
+		   "P5 *  * +KA *  *  *  *  *  * \n"
+		   "P6 * +FU *  * -FU *  *  *  * \n"
+		   "P7 *  * +KE+FU * +KA-OU * +FU\n"
+		   "P8 *  * +OU+GI-NG *  *  *  * \n"
+		   "P9 *  * +KI *  * +KY *  * +KY\n"
+		   "P-00FU00FU00FU00FU00FU00FU00KE00KI00KY00HI\n"
+		   "P+00FU00KE00HI\n"
+		   "+\n"));
+  CPPUNIT_ASSERT(isCheckMate(
+		   "P1-KY *  * +TO-KI-OU *  *  * \n"
+		   "P2 *  * +RY-GI *  * -KI *  * \n"
+		   "P3-FU * -FU-FU *  *  * -GI-FU\n"
+		   "P4 *  *  *  * -KE-FU *  *  * \n"
+		   "P5 *  *  *  *  * -KE-FU *  * \n"
+		   "P6 * +FU+FU *  *  *  *  * +FU\n"
+		   "P7+FU+OU * +FU * +FU+GI *  * \n"
+		   "P8 *  *  *  * -RY *  *  *  * \n"
+		   "P9+KY+KE+KE *  *  * -UM * +KY\n"
+		   "P+00FU00FU00FU00GI00KY00KA\n"
+		   "P-00FU00FU00KI00KI\n"
+		   "-\n",
+		   "P1-KY *  * +TO-KI-OU *  *  * \n"
+		   "P2 *  * +RY-GI * -KI *  *  * \n"
+		   "P3-FU * -FU-FU *  *  * -GI-FU\n"
+		   "P4 *  *  *  * -KE-FU *  *  * \n"
+		   "P5 *  *  *  *  * -KE-FU *  * \n"
+		   "P6 * +FU+FU *  *  *  *  * +FU\n"
+		   "P7+FU+OU * +FU * +FU+GI *  * \n"
+		   "P8 *  *  *  * -RY *  *  *  * \n"
+		   "P9+KY+KE+KE *  *  * -UM * +KY\n"
+		   "P+00FU00FU00FU00GI00KY00KA\n"
+		   "P-00FU00FU00KI00KI\n"
+		   "-\n"));
+  CPPUNIT_ASSERT(isCheckMate(
+		   "P1-KY * -OU-KI *  *  *  * -KY\n"
+		   "P2 *  *  *  *  *  * -KI *  * \n"
+		   "P3-FU-FU+NK * -FU-FU *  *  * \n"
+		   "P4 *  *  *  *  * -HI *  * -FU\n"
+		   "P5+FU+FU * -GI * -KE-KE *  * \n"
+		   "P6+HI *  *  * +FU+KI * -FU+FU\n"
+		   "P7 *  * -FU+FU+KA * +FU *  * \n"
+		   "P8 *  * +KI *  *  *  * +FU * \n"
+		   "P9+KY *  * +OU *  *  * +KE+KY\n"
+		   "P-00FU00FU00FU00GI00GI\n"
+		   "P+00FU00GI00KA\n"
+		   "-\n",
+		   "P1-KY * -OU-KI *  *  *  * -KY\n"
+		   "P2 *  *  *  *  *  * -KI *  * \n"
+		   "P3-FU-FU+NK * -FU-FU *  *  * \n"
+		   "P4 *  *  *  *  * -HI *  * -FU\n"
+		   "P5+FU+FU * -GI * -KE-KE *  * \n"
+		   "P6+HI *  *  * +FU+KI * -FU+FU\n"
+		   "P7 *  * -FU+FU+KA * +FU *  * \n"
+		   "P8 *  * +KI *  *  *  * +FU * \n"
+		   "P9+KY *  * +OU *  *  * +KE+KY\n"
+		   "P-00FU00FU00FU00GI00GI\n"
+		   "P+00FU00GI00KA\n"
+		   "-\n"));
+
+}
 
 void OracleProverTest::testInvalidDefense()
 {

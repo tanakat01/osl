@@ -45,12 +45,12 @@ namespace osl
       void attack(CheckHashRecord *record, ProofOracleAttack<P> oracle);
       template <Player P>
       void defense(CheckHashRecord *record, ProofOracleDefense<P> oracle);
-    private:
-      // template instantiation Õ—≈”
+
+      // •∆•π•»∑Ûtemplate instantiation Õ—≈”
       bool proofWin(State& state, const CheckHashRecord *oracle, 
-		    Move& bestMove, int distance);
+		    Move& bestMove, int distance=0);
       bool proofLose(State& state, const CheckHashRecord *oracle,
-		     Move lastMove, int distance);
+		     Move lastMove, int distance=0);
     };
 
   } // namespace checkmate
