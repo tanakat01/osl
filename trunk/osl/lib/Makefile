@@ -1,0 +1,51 @@
+# Makefile.mf
+
+ CXX = icc
+  PROF = -O3  -wp_ipo -ipo_obj -unroll8 -I/opt/intel/compiler50/ia32/include/  # -prof_use
+# PROF = -O0 -g -I/opt/intel/compiler50/ia32/include/
+# PROF = -p -O3 -axiM -xiM -wp_ipo -ipo_obj -unroll8
+#  CXX      = g++
+#  PROF    =  -Wall -O2
+# PROF    = -Wall -g -DDEBUG
+C_FLAGS =  $(PROF) -L/usr/local/include -I. -I/usr/local/include -I/usr/local/lib/glib/include -I/usr/lib/glib/include -I/usr/include/gtk-1.2/ -I/usr/include/glib-1.2/ # -DDEBUG
+CXXFLAGS =  $(PROF) -L/usr/local/include  -I. -I/usr/local/include -I/usr/local/lib/glib/include -I/usr/lib/glib/include -I/usr/include/gtk-1.2/ -I/usr/include/glib-1.2/ # -DDEBUG
+L_FLAGS =  $(PROF) -L/usr/X11R6/lib -L/usr/local/lib -L/usr/local/lib/glib/include -L/usr/lib/glib/include
+L_POSTFLAGS = -lpthread -lgtk -lgdk -lglib -lXext -lX11 -lm -lgmodule -ldl -lcprts
+
+PROGNAME = shogi
+
+LIB_O_FILES = csa.o board.o record.o err.o  move.o time.o  hash.o effect.o move_gen.o check.o
+
+CATEGORIZE_O_FILES = categorize.o  $(LIB_O_FILES)
+ANALYZE_O_FILES = analyze.o  $(LIB_O_FILES)
+CHECKTEST_O_FILES = checktest.o  $(LIB_O_FILES)
+
+O_FILES = shogi.o csa.o board.o file_dialogue.o promote_dialogue.o communication.o record.o start_dialogue.o comm_dialogue.o comp_move.o transposition.o err.o  move.o move_gen.o time.o ids.o eval.o effect.o
+
+
+HEADERS = shogi.h board.h piece.h move.h effect.h comp.h record.h csa.h comm.h err.h proto.h ui.h ui_proto.h transposition.h eval.h
+
+all : $(PROGNAME)
+
+$(O_FILES) : $(HEADERS)
+
+$(PROGNAME): $(O_FILES)
+	rm -f $(PROGNAME)
+	$(CC) $(L_FLAGS) -o $(PROGNAME) $(O_FILES) $(L_POSTFLAGS)
+
+analyze: $(ANALYZE_O_FILES)
+	$(CXX) $(L_FLAGS) -o analyze $(ANALYZE_O_FILES) $(L_POSTFLAGS)
+
+categorize: $(CATEGORIZE_O_FILES)
+	$(CXX) $(L_FLAGS) -o categorize $(CATEGORIZE_O_FILES) $(L_POSTFLAGS)
+
+checktest: $(CHECKTEST_O_FILES)
+	$(CXX) $(L_FLAGS) -o checktest $(CHECKTEST_O_FILES) $(L_POSTFLAGS)
+
+.c.o: 
+	$(CC) -c $(C_FLAGS) $<
+
+clean: 
+	rm -f core *.o $(PROGNAME) nohup.out
+distclean: clean 
+	rm -f *~
