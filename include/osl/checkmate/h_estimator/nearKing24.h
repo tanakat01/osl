@@ -7,7 +7,7 @@
 #include "osl/pieceStand.h"
 #include "osl/pieceEval.h"
 #include "osl/carray.h"
-#include "osl/stl/vector.h"
+#include "osl/stat/sparseInstance.h"
 #include <iosfwd>
 
 namespace osl
@@ -84,31 +84,14 @@ namespace osl
 	static void print_stand(std::ostream& os, PieceStand stand);
 	static void input_stand(std::istream& is, PieceStand& stand);
 
-	typedef CArray<signed char, NearKing24::MAX_INDEX> instance_t;
-	typedef vector<std::pair<int,int> > instance2_t;
-
 	/**
 	 * 1次のベクトル
 	 */
-	instance_t make_instance() const;
-	static double dot_product(const instance_t& a, const double *w)
-	{
-	  double sum = 0;
-	  for (int i=0; i<NearKing24::MAX_INDEX; ++i)
-	    sum += a[i]*w[i];
-	  return sum;
-	}
+	stat::SparseInstance make_instance() const;
 	/**
 	 * 2次
 	 */
-	static instance2_t make_instance2(const instance_t& a);
-	static double dot_product(const instance2_t& a2, const double *w)
-	{
-	  double sum = 0;
-	  for (unsigned int i=0; i<a2.size(); ++i)
-	    sum += a2[i].second*w[a2[i].first];
-	  return sum;
-	}
+	static stat::SparseInstance make_instance2(const stat::SparseInstance& a);
       
       };
 

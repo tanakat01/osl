@@ -4,6 +4,12 @@
 #include <iostream>
 #include <fstream>
 
+using osl::stat::SparseElement;
+using osl::stat::SparseInstance;
+
+BOOST_STATIC_ASSERT((osl::checkmate::h_estimator::NearKing24::MAX_INDEX
+		     == 24*osl::PTYPEO_SIZE + 24 + 81 + 7*2 +1));
+
 #if 0
 // ¸å¤ÇÉü³è
 struct ValueMapping
@@ -226,58 +232,53 @@ NearKing24::input_stand(std::istream& is, PieceStand& stand)
   if (is >> val) stand.add(ROOK, val);
 }
 
-osl::checkmate::h_estimator::NearKing24::instance_t
-osl::checkmate::h_estimator::
+osl::stat::SparseInstance osl::checkmate::h_estimator::
 NearKing24::make_instance() const
 {
-  instance_t a = {0};
+  SparseInstance result;
   for (int i=0; i<24; ++i)
   {
     const PtypeO ptypeo = castle[i];
     const int castle_index = (ptypeo - PTYPEO_MIN) + i*PTYPEO_SIZE;
     assert(castle_index < NearKing24::EFFECT_INDEX);
-    a[castle_index] = 1;
+    result.push_back(SparseElement(castle_index, 1));
     const int effect_index = NearKing24::EFFECT_INDEX + i;
     assert(effect_index < NearKing24::KING_INDEX);
-    a[effect_index] = attack_effect[i];
+    result.push_back(SparseElement(effect_index, attack_effect[i]));
   }
   const int x = getX(king_position);
   const int y = getY(king_position);
-  a[KING_INDEX + (x-1)*9+y-1] = 1;
-  a[ATTACK_STAND_INDEX + 0]  = attack_stand.get(PAWN);
-  a[ATTACK_STAND_INDEX + 1]  = attack_stand.get(LANCE);
-  a[ATTACK_STAND_INDEX + 2]  = attack_stand.get(KNIGHT);
-  a[ATTACK_STAND_INDEX + 3]  = attack_stand.get(SILVER);
-  a[ATTACK_STAND_INDEX + 4]  = attack_stand.get(GOLD);
-  a[ATTACK_STAND_INDEX + 5]  = attack_stand.get(BISHOP);
-  a[ATTACK_STAND_INDEX + 6]  = attack_stand.get(ROOK);
-  a[DEFENSE_STAND_INDEX + 0] = defense_stand.get(PAWN);
-  a[DEFENSE_STAND_INDEX + 1] = defense_stand.get(LANCE);
-  a[DEFENSE_STAND_INDEX + 2] = defense_stand.get(KNIGHT);
-  a[DEFENSE_STAND_INDEX + 3] = defense_stand.get(SILVER);
-  a[DEFENSE_STAND_INDEX + 4] = defense_stand.get(GOLD);
-  a[DEFENSE_STAND_INDEX + 5] = defense_stand.get(BISHOP);
-  a[DEFENSE_STAND_INDEX + 6] = defense_stand.get(ROOK);
-  a[MATERIAL_INDEX] = material_balance;
-  return a;
+  result.push_back(SparseElement(KING_INDEX + (x-1)*9+y-1, 1));
+
+  static const CArray<Ptype,7> order = {{
+    PAWN, LANCE, KNIGHT, SILVER, GOLD, BISHOP, ROOK, 
+  }};
+  for (int i=0; i<7; ++i)
+  {
+    const Ptype ptype = order[i];
+    const int attack_count = attack_stand.get(ptype);
+    if (attack_count)
+      result.push_back(SparseElement(ATTACK_STAND_INDEX + i, attack_count));
+    const int defense_count = attack_stand.get(ptype);
+    if (defense_count)
+      result.push_back(SparseElement(ATTACK_STAND_INDEX + i, defense_count));
+  }
+  result.push_back(SparseElement(MATERIAL_INDEX, material_balance));
+  return result;
 }
 
-osl::checkmate::h_estimator::NearKing24::instance2_t
+osl::stat::SparseInstance
 osl::checkmate::h_estimator::
-NearKing24::make_instance2(const instance_t& a)
+NearKing24::make_instance2(const stat::SparseInstance& a)
 {
-  instance2_t result;
-  for (int i=0; i<MAX_INDEX; ++i)
+  SparseInstance result;
+  for (SparseInstance::const_iterator p=a.begin(); p!=a.end(); ++p)
   {
-    if (! a[i])
-      continue;
-    for (int j=i; j<MAX_INDEX; ++j)
+    for (SparseInstance::const_iterator q=p; q!=a.end(); ++q)
     {
-      if (! a[j])
-	continue;
-      const int index = i*MAX_INDEX+j;
-      const int value = (i==j) ? a[i] : a[i]*a[j];
-      result.push_back(std::make_pair(index, value));
+      const int index = p->index*MAX_INDEX + q->index;
+      const int value = (p==q) ? p->value : p->value*q->value;
+      result.push_back(SparseElement(index, value));
     }
   }
   return result;
@@ -369,13 +370,13 @@ NearKing24Estimator2::estimate(Player attacker, NumEffectState& state, Move move
 {
   DoUndoMoveLock lock(state, move);
   NearKing24 castle(state, alt(attacker));
-  const NearKing24::instance_t a = castle.make_instance();
-  const NearKing24::instance2_t a2 = castle.make_instance2(a);
+  const SparseInstance a = castle.make_instance();
+  const SparseInstance a2 = castle.make_instance2(a);
 
   // direct mapping
-  proof_number = saturate(NearKing24::dot_product(a2, &proof_weights[0])
+  proof_number = saturate(a2.dot_product(&proof_weights[0])
 			  + proof_intercept);
-  disproof_number = saturate(NearKing24::dot_product(a2, &disproof_weights[0])
+  disproof_number = saturate(a2.dot_product(&disproof_weights[0])
 			     + disproof_intercept);
 }
 
