@@ -1,3 +1,4 @@
+#include <iterator>
 #include "piece.h"
 #include "move.h"
 
@@ -19,4 +20,10 @@ std::ostream& operator<<(std::ostream& os,const Move move){
        << ",promote=" << getPromoteMask(move) << ")";
   }
   return os;
+}
+
+std::ostream& operator<<(std::ostream& os,const std::vector<Move>& moves){
+  os << "Moves(";
+  copy(moves.begin(),moves.end(),std::ostream_iterator<Move>(os," "));
+  return os << ")" << std::endl;
 }
