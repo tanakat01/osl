@@ -48,6 +48,7 @@ namespace osl
   template<Player P>
   Piece SimpleState::hasEffectPiece(Position target) const
   {
+    assert(isOnBoard(target));
     Piece ret=PIECE_EMPTY;
     typedef effect_action::GetPiece<SimpleState> action_t;
     action_t getPieceAction(ret);
