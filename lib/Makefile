@@ -54,7 +54,8 @@ OBJS = ptype.o position.o player.o board.o bitXmask.o piece.o state.o record.o c
 	rotBitmapEffect.o xmmEffect.o hash.o trail.o openingBook.o pieceEval.o progress.o \
 	moveLogProb.o mtdfRecorder.o bitSimpleState.o evalHashEffectState.o \
 	simpleHashTable.o kisen.o fullWidth.o  kingEscapeMoves.o \
-	captureCheckMoveGen.o hashEffectState.o pairEvalHashEffectState.o moveLogProbVector.o
+	captureCheckMoveGen.o numEffectState.o hashEffectState.o \
+	pairEvalHashEffectState.o moveLogProbVector.o
 #piecePairEval.o
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
