@@ -39,28 +39,39 @@ void piecePairEvalTest::testEval()
   const int start_value = PiecePairEval(state).getVal();
   const Move m1 = newMove(newPosition(7,7),newPosition(7,6),PAWN,PTYPE_EMPTY,false,BLACK);
   state.doMove(m1);
+  CPPUNIT_ASSERT(state.isConsistent());
+
   const int value1 = PiecePairEval(state).getVal();
   const Move m12 = newMove(newPosition(3,3),newPosition(3,4),PAWN,PTYPE_EMPTY,false,WHITE);
   state.doMove(m12);
+  CPPUNIT_ASSERT(state.isConsistent());
   const int value12 = PiecePairEval(state).getVal();
   std::cerr << "value is " << start_value 
 	    << " ==> " << value1 
 	    << " ==> " << value12 
 	    << "\n";
-  CPPUNIT_ASSERT(start_value < value1);
-  CPPUNIT_ASSERT(value1 > value12);
   state.undoMove(m12);
+  CPPUNIT_ASSERT(state.isConsistent());
   state.undoMove(m1);
+  CPPUNIT_ASSERT(state.isConsistent());
+
   const Move m2 = newMove(newPosition(2,7),newPosition(2,6),PAWN,PTYPE_EMPTY,false,BLACK);
   state.doMove(m2);
+  CPPUNIT_ASSERT(state.isConsistent());
   const int value2 = PiecePairEval(state).getVal();
   std::cerr << "value is " << start_value << " ==> " << value2 << "\n";
-  CPPUNIT_ASSERT(start_value < value2);
   state.undoMove(m2);
+  CPPUNIT_ASSERT(state.isConsistent());
+
   const Move m3 = newMove(newPosition(8,7),newPosition(8,6),PAWN,PTYPE_EMPTY,false,BLACK);
   state.doMove(m3);
+  CPPUNIT_ASSERT(state.isConsistent());
   const int value3 = PiecePairEval(state).getVal();
   std::cerr << "value is " << start_value << " ==> " << value3 << "\n";
+
+  CPPUNIT_ASSERT(start_value < value1);
+  CPPUNIT_ASSERT(value1 > value12);
+  CPPUNIT_ASSERT(start_value < value2);
   CPPUNIT_ASSERT(value3 < value1);
   CPPUNIT_ASSERT(value3 < value2);
 #if 0

@@ -55,8 +55,8 @@ OBJS = ptype.o position.o player.o board.o bitXmask.o piece.o state.o record.o c
 	moveLogProb.o mtdfRecorder.o bitSimpleState.o evalHashEffectState.o \
 	simpleHashTable.o kisen.o fullWidth.o  kingEscapeMoves.o \
 	captureCheckMoveGen.o numEffectState.o hashEffectState.o \
-	pairEvalHashEffectState.o moveLogProbVector.o
-#piecePairEval.o
+	pairEvalHashEffectState.o moveLogProbVector.o \
+	piecePairEval.o
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
 # by kaneko@graco.c.u-tokyo.ac.jp

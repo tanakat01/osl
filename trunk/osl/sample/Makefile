@@ -28,18 +28,20 @@ endif
 L_FLAGS +=  -L/opt/intel/compiler70/ia32/lib
 else
 ifdef DEBUG
-PROF = -pipe -Wall -Wno-non-template-friend -O -g -DDEBUG
+PROF = -pipe -Wall  -O -g -DDEBUG
 else
-PROF = -pipe -Wall -Wno-non-template-friend -O6 -march=athlon -fomit-frame-pointer -finline-limit=600 -DNDEBUG
-# PROF = -Wall -Wno-non-template-friend -O6 -march=athlon -fomit-frame-pointer -freg-struct-return -finline-limit=600 -DNDEBUG
-# PROF = -Wall -Wno-non-template-friend -O3 -finline-limit=9600 -DNDEBUG
+PROF = -pipe -Wall  -O6 -march=athlon -fomit-frame-pointer -finline-limit=600 -DNDEBUG
+# PROF = -Wall  -O6 -march=athlon -fomit-frame-pointer -freg-struct-return -finline-limit=600 -DNDEBUG
+# PROF = -Wall  -O3 -finline-limit=9600 -DNDEBUG
 endif
 L_FLAGS +=  -L/usr/local/lib 
 endif
 
 CXXFLAGS =   -DJOSEKIFILE=\"`pwd`/joseki.dat\" $(PROF) $(INCLUDES)
 
-all: sente getRpData
+SRCS = sente.cc getRpData.cc getPiecePairData.cc
+
+all: sente getRpData getPiecePairData
 
 evalPiece : evalPiece.o
 	$(CXX) $(L_FLAGS) -o evalPiece evalPiece.o $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a 
@@ -60,3 +62,10 @@ clean:
 	rm -f core *.o $(PROGNAME) nohup.out
 distclean: clean 
 	rm -f *~
+
+.deps/%.d: %.cc
+	mkdir .deps > /dev/null 2>&1; \
+	set -e; $(GXX) -MM $(CXXFLAGS) $< \
+		| sed 's/\($$*\)\.o[ :]*/\1.o $(subst /,\/,$@) : /g' > $@; \
+		  [ -s $@ ] || rm -f $@
+-include $(patsubst %.cc,.deps/%.d,$(SRCS))
