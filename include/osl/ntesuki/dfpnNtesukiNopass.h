@@ -88,17 +88,19 @@ namespace osl
 
 	PdNtesukiRecord *record = table.allocate(state.getHash());
 	assert (!record->isVisited());
-	if (DFPN_NTESUKI_DEBUG)
-	  std::cerr << "\nattack\n"
-		    << lastTo << "\t"
-		    << (*record)[passLeft] << "\t"
-		    << proofLimit << "\t"
-		    << disproofLimit << "\t"
-		    << path.getDepth() << "\t"
-		    << passLeft << "\n"
-		    << state;
-
-	PdNtesukiRecord::VisitLock visitLock(record, __FILE__, __LINE__, state);
+#if DFPN_NTESUKI_DEBUG
+	std::cerr << "\nattack\n"
+		  << lastTo << "\t"
+		  << (*record)[passLeft] << "\t"
+		  << proofLimit << "\t"
+		  << disproofLimit << "\t"
+		  << path.getDepth() << "\t"
+		  << passLeft << "\n"
+		  << state;
+#endif
+	PdNtesukiRecord::VisitLock visitLock(record,
+					     __FILE__, __LINE__,
+					     state);
 	if ((getProof((*record)[passLeft]) >= proofLimit)
 	    || (getDisproof((*record)[passLeft]) >= disproofLimit))
 	{
@@ -382,7 +384,8 @@ namespace osl
 
 	if (underAttack)
 	{
-	  GenerateEscapeKing::generate(static_cast<const NumEffectState&>(state),moves);
+	  GenerateEscapeKing::generate(static_cast<const NumEffectState&>(state),
+				       moves);
 
 	  if (moves.empty())
 	  {
@@ -394,11 +397,6 @@ namespace osl
 	}
 	else// !underAttack
 	{
-	  if (0 == passLeft)
-	  {
-	    result = NoCheckmate;
-	    return;
-	  }
 	  /* ¥Ñ¥¹ */
 	  PdNtesukiRecord *childRecord =
 	    table.find(curHashKey.newHashWithMove(MOVE_INVALID));
