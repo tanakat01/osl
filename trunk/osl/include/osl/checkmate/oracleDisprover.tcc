@@ -7,6 +7,7 @@
 #include "osl/checkmate/checkMoveGenerator.h"
 #include "osl/checkmate/checkTableUtil.h"
 #include "osl/checkmate/checkMateRecorder.h"
+#include "osl/checkmate/sameBoardList.h"
 #include "osl/applyMoveWithPath.h"
 #include <iostream>
 
@@ -196,6 +197,14 @@ attack(CheckHashRecord *record, DisproofOracleAttack<P> oracle)
     return;
   }
 
+  if (record->sameBoards && (*record->sameBoards).template 
+      findIneffectiveDropLoop<P>(state->getHash().blackStand()))
+  {
+    record->setLoopDetection(path);
+    CheckMateRecorder::setLeaveReason("loop confirmation (drop)");
+    return;
+  }
+  
   if (record->needMoveGeneration())
   {
     CheckMoveGenerator<P>::generateAttack(*state, record->moves);
@@ -399,6 +408,15 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
     confirmNoEscape<P>(record);
     return;
   }
+
+  if (record->sameBoards && (*record->sameBoards).template
+      findIneffectiveDropLoop<P>(state->getHash().blackStand()))
+  {
+    record->setLoopDetection(path);
+    CheckMateRecorder::setLeaveReason("loop confirmation (drop)");
+    return;
+  }
+
   if (! oracle.bestMove)
   {
     // TODO: この分岐は事前にとれそうな気がする

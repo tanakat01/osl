@@ -12,6 +12,7 @@
 #include "osl/checkmate/pieceCost.h"
 #include "osl/checkmate/oracleProver.h"
 #include "osl/checkmate/oracleDisprover.h"
+#include "osl/checkmate/sameBoardList.h"
 #include "osl/applyMoveWithPath.h"
 #ifdef CHECKMATE_DEBUG
 #  include "osl/stat/ratio.h"
@@ -182,6 +183,13 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
   check_assert((getProof(record->proofDisProof) < proofLimit));
   check_assert((getDisProof(record->proofDisProof) < disProofLimit));
   record->confirmParent(parent, true);
+  if (record->sameBoards && (*record->sameBoards).template
+      findIneffectiveDropLoop<P>(state->getHash().blackStand()))
+  {
+    record->setLoopDetection(path);
+    CheckMateRecorder::setLeaveReason("loop confirmation (drop)");
+    return;
+  }
   if (record->needMoveGeneration()) // 初めて訪れる局面
   {
     if (setUpAttackNode<P>(record))
@@ -439,6 +447,13 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
   check_assert(! (getDisProof(record->proofDisProof)>disProofLimit));
 
   record->confirmParent(parent, false);
+  if (record->sameBoards && (*record->sameBoards).template
+      findIneffectiveDropLoop<P>(state->getHash().blackStand()))
+  {
+    record->setLoopDetection(path);
+    CheckMateRecorder::setLeaveReason("loop confirmation (drop)");
+    return;
+  }
   if (record->needMoveGeneration())
   {
     if (setUpDefenseNode<P>(record))

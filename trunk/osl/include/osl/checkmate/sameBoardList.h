@@ -56,6 +56,7 @@ namespace osl
 	}
 	return 0; 
       }
+
       template <bool CheckPropagateByDominance>
       static 
       void setMoreProvable(unsigned int& proofLL, unsigned int& disProofUL,
@@ -233,6 +234,27 @@ namespace osl
 	return result;
       }
       
+      /**
+       * 盤面が同じで攻方の持駒が多くisVisitedな CheckHashRecord があれば
+       * 返す．
+       */
+      template <Player Attacker>
+      const CheckHashRecord *findIneffectiveDropLoop(const PieceStand& blackStand) const
+      {
+	for (list_t::const_iterator p=begin(); p!=end(); ++p)
+	{
+	  if (p->blackStand == blackStand)
+	    continue;
+	  if (p->blackStand.template hasMoreThan<Attacker>(blackStand))
+	  {
+	    if (p->isVisited)	// わざわざ持駒を少なくした
+	    {
+	      return &*p;
+	    }
+	  }
+	}
+	return 0;
+      }
     };
 
   } // namespace checkmate
