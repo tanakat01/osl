@@ -49,6 +49,7 @@ OBJS = 	\
 	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
 	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS)) \
 	$(patsubst %.o,stat/%.o,$(STAT_OBJS)) \
+	$(patsubst %.o,utility/%.o,$(UTILITY_OBJS)) \
 	effect_action/showEffect.o \
 	addEffectTable.o doUndoMoveLock.o perfmon.o \
 	ptype.o position.o player.o board.o bitXmask.o piece.o \
@@ -98,6 +99,7 @@ CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \
 	preconditioner.o matrixMultiplier.o sparseRegressionMultiplier.o \
 	twoDimensionalStatistics.o histogram.o ratio.o
+UTILITY_OBJS = legalMoves.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 DEPS = $(patsubst %.cc,.deps/%.cc.d,$(SRCS))
@@ -109,7 +111,7 @@ endif
 
 phony-mkdir:
 	-mkdir effect_action move_generator move_classifier \
-	  search search/analyzer \
+	  search search/analyzer utility \
 	  checkmate checkmate/h_estimator checkmate/analyzer \
 	  category stat record > /dev/null 2>&1 
 

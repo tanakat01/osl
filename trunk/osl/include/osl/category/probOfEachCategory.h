@@ -82,7 +82,8 @@ namespace osl
       struct Reporter : public ProbOfEachCategory::CallBack
       {
 	std::ostream& os;
-	explicit Reporter(std::ostream&);
+	bool verbose;
+	explicit Reporter(std::ostream&, bool verbose=false);
 	void found(const char *name, int prob);
 	void notFound(const char *name);
       };

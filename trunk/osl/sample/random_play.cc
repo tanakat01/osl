@@ -2,13 +2,9 @@
  */
 #include "osl/numEffectState.h"
 #include "osl/effectUtil.h"
-#include "osl/move_generator/allMoves.h"
-#include "osl/move_generator/escape.h"
-#include "osl/move_classifier/moveAdaptor.h"
-#include "osl/move_classifier/pawnDropCheckmate.h"
-#include "osl/move_classifier/safeMove.h"
 #include "osl/moveVector.h"
 #include "osl/record/csa.h"
+#include "osl/utility/legalMoves.h"
 #include <boost/random/mersenne_twister.hpp>
 // #include <boost/random/uniform_int.hpp>
 #include <string>
@@ -18,37 +14,6 @@ using namespace osl;
 /**
  * @file ランダムプレイヤ
  */
-
-void getAllMoves(const NumEffectState& state, MoveVector& moves)
-{
-  if (EffectUtil::isKingInCheck(state.getTurn(), state))
-  {
-    // 王手がかかっている時は防ぐ手のみを生成
-    GenerateEscapeKing::generate(state, moves);
-    std::cout << moves;
-  }
-  else
-  {
-    // そうでなければ全ての手を生成
-    MoveVector all_moves;
-    GenerateAllMoves::generate(state.getTurn(), state, all_moves);
-    // この指手は，玉の素抜きがあったり，打歩詰の可能性があるので
-    // 確認が必要
-    using namespace osl::move_classifier;
-    for (unsigned int i=0; i<all_moves.size(); ++i)
-    {
-      const Move m = all_moves[i];
-      if (isOffBoard(getFrom(m))
-	  || PlayerMoveAdaptor<SafeMove>::isMember(state, m))
-      {
-	if (! PlayerMoveAdaptor<PawnDropCheckmate>::isMember(state, m))
-	{
-	  moves.push_back(m);
-	}
-      }
-    }
-  }
-}
 
 void showState(const NumEffectState& state)
 {
@@ -90,7 +55,7 @@ int main()
   {
     // 自分の手を指す
     MoveVector moves;
-    getAllMoves(state, moves);
+    utility::LegalMoves::generate(state, moves);
     if (moves.empty())
     {
       std::cerr << "make masita\n";
