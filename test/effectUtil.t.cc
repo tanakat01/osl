@@ -3,7 +3,7 @@
 #include "osl/effectUtil.h"
 #include "osl/effectUtil.tcc"
 #include "osl/numEffectState.h"
-#include "osl/csaString.h"
+#include "osl/record/csaString.h"
 #include "osl/fixedCapacityVector.h"
 
 #include <cppunit/TestCase.h>

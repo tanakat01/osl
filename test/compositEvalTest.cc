@@ -2,9 +2,9 @@
  */
 #include "recursiveDoUndoMove.h"
 #include "osl/compositEval.h"
-#include "osl/csaString.h"
 #include "osl/compositEvalHashEffectState.h"
-#include "osl/csa.h"
+#include "osl/record/csaString.h"
+#include "osl/record/csa.h"
 #include "osl/doUndoMoveLock.h"
 #include "doUndoMoveLockTest.h"
 

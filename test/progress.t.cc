@@ -4,7 +4,7 @@
 #include "osl/progress.h"
 #include "osl/applyMove.h"
 #include "osl/bitSimpleState.h"
-#include "osl/csa.h"
+#include "osl/record/csa.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

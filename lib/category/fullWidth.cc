@@ -2,7 +2,7 @@
  */
 
 #include "osl/category/fullWidth.h"
-#include "osl/realizationProbability.h"
+#include "osl/search/realizationProbability.h"
 
 namespace osl
 {

@@ -1,0 +1,86 @@
+/* simpleHashTable.h
+ */
+#ifndef _SIMPLE_HASHTABLE_H
+#define _SIMPLE_HASHTABLE_H
+
+#include "osl/search/searchTable.h"
+#include <boost/scoped_ptr.hpp>
+
+namespace osl
+{
+  class MoveLogProb;
+  class HashKey;
+
+  struct SimpleHashRecord;
+  /**
+   * 基本的な hash table
+   * とりあえず g++ (SGI STL) の hash_map を使って実装
+   *
+   * 機能:
+   * - lower bound と upper bound を登録する。
+   * - もし既に登録されている局面に再び登録があったら，全て上書きする
+   * - メモリがあふれたら単に無視する
+   * - upperBound と lowerBound は player 依存(betterThan)なので
+   *   手番の違う同一局面があると破綻する
+   * - 最善手の登録
+   *
+   * ある程度基本的な機能を実装したら，自分で実装しなおすほうがbetter。
+   * この hash_map では GCを実装することは困難と思われるため
+   *
+   * find, allocate で ポインタを返すため，要素を追加しても，既存の要素の
+   * アドレスが変化しないデータ構造を用いる必要がある．
+   */
+  class SimpleHashTable
+  {
+  private:
+    class Table;
+    boost::scoped_ptr<Table> table;
+  public:
+    /**
+     * @param capacity 表に保持する最大局面
+     * @param minimumRecordLimit recordUpperBound, recordLowerBound において
+     *    limit がこれ未満のものは登録要求を無視する
+     */
+    explicit SimpleHashTable(unsigned int capacity=1000, 
+			     int minimumRecordLimit=1,
+			     bool verboseDestructor=true);
+    ~SimpleHashTable();
+    void clear();
+    /**
+     * @param newLimit recordUpperBound, recordLowerBound において 
+     *   limit がこれ未満のものは登録要求を無視する
+     */
+    void setMinimumRecordLimit(int newLimit);
+
+    /**
+     * 表を探し，登録されてなければ新規エントリを登録する
+     * @return テーブルがいっぱいだったりlimit が小さすぎると0。
+     *   そうでなければ内部で確保した場所へのポインタ
+     *   (間違っても delete しないこと)
+     */
+    SimpleHashRecord *allocate(const HashKey& key, int limit);
+    /**
+     * 表を探す．新たに登録する事はない
+     * @return 存在しなければ0
+     *   そうでなければ内部で確保した場所へのポインタ
+     *   (間違っても delete しないこと)
+     */
+    SimpleHashRecord *find(const HashKey& key);
+    const SimpleHashRecord *find(const HashKey& key) const;
+
+    unsigned int size() const;
+    unsigned int capacity() const;
+  };
+    
+  template <>
+  struct TableTraits<SimpleHashTable>
+  {
+    static const bool available = true;
+  };
+} // namespace osl
+
+#endif /* _SIMPLE_HASHTABLE_H_ */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

@@ -116,12 +116,7 @@ namespace osl
 	MoveVector moves;
 	Category::generate(env, moves);
 	assert(isValidAll(*env.state,moves));
-	// 玉が逃げる手は作る時は全部作らないと探索がうまく動かない
-	// かつ 駒損をする手も相手が取る深さを残す必要
-	// QuiescenceSearch 導入により削除可能?
-	const int limit = (Category::isKingEscape 
-			   ? std::min(env.limit-1, 250)
-			   : env.limit);
+	const int limit = env.limit;
 	for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
 	{
 	  const int diff = PieceEval::
@@ -136,6 +131,7 @@ namespace osl
 	  }
 	  else
 	  {
+	    // 玉が逃げる手は作る時は全部作らないと探索がうまく動かない
 	    out.push_back(*p, std::min(moveProb, limit));
 	  }
 	}

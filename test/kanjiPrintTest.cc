@@ -1,6 +1,6 @@
 #include "osl/kanjiPrint.h"
 #include "osl/bitSimpleState.h"
-#include "osl/csaString.h"
+#include "osl/record/csaString.h"
 #include <iostream>
 
 #include <cppunit/TestCase.h>
