@@ -3,6 +3,7 @@
 #include "osl/search/analyzer/tableAnalyzer.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/simpleHashRecord.h"
+#include "osl/search/searchTable.h"
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
 #include "osl/moveVector.h"

@@ -3,6 +3,7 @@
 #ifndef _QUIESCENCESEARCH_TCC
 #define _QUIESCENCESEARCH_TCC
 
+#include "osl/search/searchTable.h"
 #include "osl/search/quiescenceSearch.h"
 #include "osl/search/shouldPromoteCut.h"
 #include "osl/search/simpleHashTable.h"
