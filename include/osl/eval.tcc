@@ -25,24 +25,6 @@ namespace osl
     return true;
   }
 
-  struct GetValueAfterMove 
-  {
-    int *result;
-    GetValueAfterMove(int *r) : result(r) {}
-    template <class State>
-    void operator()(State& state, Position)
-    {
-      *result = state.getVal();
-    }
-  };
-  template<typename State,typename EvalT> inline
-  int EvalState<State,EvalT>::computeValWithMoveWithoutSoma(Move move)
-  {
-    int val;
-    ApplyMove::doUndoMove(*this, move, GetValueAfterMove(&val));
-    return val;
-  }
-
 } // namespace osl
 
 #endif /* _EVAL_TCC */

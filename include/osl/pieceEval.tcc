@@ -30,20 +30,20 @@ namespace osl
   }
 
   /** PieceEval::computeValWithMove で doUndoMove を使うための補助クラス */
-  template <Player P>
+  template<class State, Player P>
   struct PieceEvalDoUndoMoveHelper
   {
+    State& state;
     /** 評価値を格納する場所 */
     int *val;
     Move move;
     const PieceEval *evaluator;
-    PieceEvalDoUndoMoveHelper(int *v, Move lastMove, const PieceEval *e)
-      : val(v), move(lastMove), evaluator(e)
+    PieceEvalDoUndoMoveHelper(State& s, int *v, Move lastMove, const PieceEval *e)
+      : state(s), val(v), move(lastMove), evaluator(e)
     {
     }
     /** move 後の *val の値を計算する。*/
-    template<class State>
-    void operator()(State& state, Position to)
+    void operator()(Position to)
     {
       if (state.template kingCanBeCaptured<P>()) 
       {
@@ -75,13 +75,14 @@ namespace osl
     
     if ((! state.hasEffectBy(alt(P),to))
 	&& (! kingIsInCheck)) {
-      const int val = getVal()+diffWithMove(move);
+      const int val = getVal()+diffWithMove(state, move);
       assert(isEvalValueConsistent(val));
       return val;
     }
     int val = getVal();
+    typedef PieceEvalDoUndoMoveHelper<State,P> helper_t;
     ApplyMove::doUndoMove(state, move, 
-			  PieceEvalDoUndoMoveHelper<P>(&val, move, this));
+			  helper_t(state, &val, move, this));
     assert(isEvalValueConsistent(val));
     return val;
   }

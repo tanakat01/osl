@@ -316,7 +316,8 @@ void piecePairEvalTest::testDoUndoMove(){
     std::vector<osl::Move> moves=rec.getMoves();
   
     size_t depth=0;
-    RecursiveDoUndoMove func(&*moves.begin(), &*moves.end(), &depth);
+    RecursiveDoUndoMove<PairEvalHashEffectState>
+      func(eState, &*moves.begin(), &*moves.end(), &depth);
     ApplyMove::doUndoMove(eState, *moves.begin(), func);
     CPPUNIT_ASSERT_EQUAL(moves.size(), depth);
   }

@@ -57,6 +57,13 @@ namespace osl
       return ev.computeDiffAfterMoveForRP<State,P>(state,move);
     }
 
+    template <class State>
+    int diffWithMove(const State& state, Move move) const
+    {
+      return composeValue(ev.diffWithMove(state, move),
+			  pairEv.diffWithMove(state, move));
+    }
+
     template<class State> 
     void doSimpleMove(State const& state,Position from, Position to, int promoteMask){
       ev.doSimpleMove(state,from,to,promoteMask);

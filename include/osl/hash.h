@@ -7,10 +7,6 @@
 #include "osl/piece.h"
 #include "osl/move.h"
 
-#ifdef APPLY_MOVE_DEBUG
-#  include <boost/type_traits/is_base_and_derived.hpp>
-#  include <boost/static_assert.hpp>
-#endif
 #include <iostream>
     
 namespace osl{
@@ -36,30 +32,16 @@ namespace osl{
    * 2003.4.29 ÅÄÃæ
    */
   static inline HashKey newHashWithMove(HashKey const& hash,Move move){
-#if 0
-    std::cerr << "hash=" << hash << std::endl;
-#endif
     HashKey ret(hash);
-#if 0
-    std::cerr << "ret=" << ret << std::endl;
-#endif
     Position from=getFrom(move);
     Position to=getTo(move);
     Ptype capturePtype=getCapturePtype(move);
     PtypeO ptypeO=getPtypeO(move);
     PtypeO oldPtypeO=getOldPtypeO(move) ;
-#if 0
-    std::cerr << "move= " << move << ",from=" << from <<
-      ",to=" << to << ",capturePtype=" << capturePtype << ",ptypeO="
-	      << ptypeO << ",oldPtypeO="<<oldPtypeO << std::endl;
-#endif
     if(capturePtype!=PTYPE_EMPTY){
       PtypeO capturePtypeO=newPtypeO(alt(getPlayer(move)),capturePtype);
       PtypeO capturedPtypeO=captured(capturePtypeO);
-#if 0      
-      std::cerr << "capturePtypeO= " << capturePtypeO << 
-	",capturedPtypeO=" << capturedPtypeO << std::endl;
-#endif
+
       hashGenTable.subHashKey(ret,to,capturePtypeO);
       hashGenTable.addHashKey(ret,OFFBOARD,capturedPtypeO);
 
@@ -71,9 +53,6 @@ namespace osl{
       hashGenTable.addHashKey(ret,to,ptypeO);
     }
     ret.xorPlayer();
-#if 0
-    std::cerr << "final ret=" << ret << std::endl;
-#endif
     return ret;
   }
   
@@ -198,18 +177,14 @@ namespace osl{
   struct ApplyDoUndoSimpleMove<HashState<Base> >
   {
     typedef HashState<Base> state_t;
-    template <class ActualState, typename F>
-    static void doUndoSimpleMove(ActualState& realState,
-				 Position from, Position to, int promoteMask,F func){
-#ifdef APPLY_MOVE_DEBUG
-      BOOST_STATIC_ASSERT((boost::is_base_and_derived<state_t,ActualState>::value));
-#endif
-      state_t& s(realState);
-      
+    template <typename F>
+    static void doUndoSimpleMove(state_t& s,
+				 Position from, Position to, int promoteMask,F func)
+    {
       HashKey oldHash = s.hash;
       s.modifyHashSimpleMove(from, to, promoteMask);
-      ApplyDoUndoSimpleMove<Base>::template doUndoSimpleMove<ActualState,F>
-	(realState,from,to,promoteMask,func);
+      ApplyDoUndoSimpleMove<Base>::template doUndoSimpleMove<F>
+	(s,from,to,promoteMask,func);
       s.hash = oldHash;
     }
   };
@@ -218,18 +193,14 @@ namespace osl{
   struct ApplyDoUndoPutMove<HashState<Base> >
   {
     typedef HashState<Base> state_t;
-    template <class ActualState, typename F>
-    static void doUndoPutMove(ActualState& realState,
-			      Position to, Ptype ptype,F func){
-#ifdef APPLY_MOVE_DEBUG
-      BOOST_STATIC_ASSERT((boost::is_base_and_derived<state_t,ActualState>::value));
-#endif
-      state_t& s(realState);
-      
+    template <typename F>
+    static void doUndoPutMove(state_t& s,
+			      Position to, Ptype ptype,F func)
+    {
       HashKey oldHash = s.hash;
       s.modifyHashPutMove(to,ptype);
-      ApplyDoUndoPutMove<Base>::template doUndoPutMove<ActualState,F>
-	(realState,to,ptype,func);
+      ApplyDoUndoPutMove<Base>::template doUndoPutMove<F>
+	(s,to,ptype,func);
       s.hash = oldHash;
     }
   };
@@ -237,18 +208,14 @@ namespace osl{
   struct ApplyDoUndoCaptureMove<HashState<Base> >
   {
     typedef HashState<Base> state_t;
-    template <class ActualState, typename F>
-    static void doUndoCaptureMove(ActualState& realState,
-				  Position from, Position to, Piece p1, int promoteMask, F func){
-#ifdef APPLY_MOVE_DEBUG
-      BOOST_STATIC_ASSERT((boost::is_base_and_derived<state_t,ActualState>::value));
-#endif
-      state_t& s(realState);
-      
+    template <typename F>
+    static void doUndoCaptureMove(state_t& s,
+				  Position from, Position to, Piece p1, int promoteMask, F func)
+    {
       HashKey oldHash = s.hash;
       s.modifyHashCaptureMove(from, to, p1, promoteMask);
-      ApplyDoUndoCaptureMove<Base>::template doUndoCaptureMove<ActualState,F>
-	(realState, from, to, p1, promoteMask, func);
+      ApplyDoUndoCaptureMove<Base>::template doUndoCaptureMove<F>
+	(s, from, to, p1, promoteMask, func);
       s.hash = oldHash;
     }
   };

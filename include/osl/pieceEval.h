@@ -139,7 +139,8 @@ namespace osl
     template<class State>
     PieceEval(State const& state);
     int getVal() const{ assert(isEvalValueConsistent(val)); return val; }
-    int diffWithMove(Move move) const{
+    template <class State>
+    int diffWithMove(const State&, Move move) const{
       PtypeO capturePtypeO=newPtypeO(alt(getPlayer(move)),
 				     getCapturePtype(move));
       int retVal=ptypeEvalTable.getCaptureVal(capturePtypeO);
