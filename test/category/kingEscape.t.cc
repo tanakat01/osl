@@ -1,23 +1,56 @@
 #include "osl/category/kingEscape.h"
 #include "osl/csaString.h"
 #include "osl/numEffectState.h"
+#include "osl/moveLogProbVector.h"
+#include "osl/category/categoryUtil.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <iostream>
 
-class kingEscapeTest : public CppUnit::TestFixture 
+class KingEscapeTest : public CppUnit::TestFixture 
 {
-  CPPUNIT_TEST_SUITE(kingEscapeTest);
+  CPPUNIT_TEST_SUITE(KingEscapeTest);
+  CPPUNIT_TEST(testBug030926);
   CPPUNIT_TEST(testCount);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testBug030926();
   void testCount();
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(kingEscapeTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(KingEscapeTest);
 
 using namespace osl;
 using namespace osl::category;
+
+void KingEscapeTest::testBug030926()
+{
+  NumEffectState state(CsaString(
+			 "P1-KY-KE * -KI *  *  * +RY * \n"
+			 "P2 * -OU-GI *  *  *  *  * -KY\n"
+			 "P3 * -FU *  * -KI *  * -FU * \n"
+			 "P4-FU * -FU-FU *  *  *  * -FU\n"
+			 "P5 *  *  *  *  *  *  * +FU * \n"
+			 "P6+FU * +FU+GI-FU *  *  * +FU\n"
+			 "P7 * +FU * +FU *  * +KI *  * \n"
+			 "P8 * +OU *  *  * +FU *  *  * \n"
+			 "P9+KY+KE-UM *  *  *  * -RY+KY\n"
+			 "P+00FU\n"
+			 "P+00FU\n"
+			 "P+00FU\n"
+			 "P-00FU\n"
+			 "P+00KE\n"
+			 "P-00KE\n"
+			 "P+00GI\n"
+			 "P+00GI\n"
+			 "P+00KI\n"
+			 "P+00KA\n"
+			 "+\n").getInitialState());
+  MoveLogProbVector moves;
+  CategoryEnv env(&state, 213, 0);
+  CategoryUtil<KingEscape>::generate(env, moves);
+  std::cerr << moves << "\n";
+}
 
 int countEscapeMoves(const char *str)
 {
@@ -37,7 +70,7 @@ int countEscapeMoves(const char *str)
   return moves.size();
 }
 
-void kingEscapeTest::testCount()
+void KingEscapeTest::testCount()
 {
   const int count1 = countEscapeMoves(
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
