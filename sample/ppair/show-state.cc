@@ -4,6 +4,7 @@
 #include "osl/eval/ppair/piecePairPieceEval.h"
 #include "osl/eval/ppair/piecePairRawEval.h"
 #include "osl/eval/ppair/endgameEval.h"
+#include "osl/eval/compositEval.h"
 #include "osl/container/pieceValues.h"
 #include "osl/record/csaRecord.h"
 #include "osl/state/pawnMaskState.h"
@@ -20,7 +21,7 @@ using namespace osl::eval;
 void usage(const char *prog)
 {
   using namespace std;
-  cerr << "Usage: " << prog << " [-a] [-t raw|piece|endgame|progress] [-f pair-file-name] csa-filename"
+  cerr << "Usage: " << prog << " [-a] [-t raw|piece|endgame|composit] [-f pair-file-name] csa-filename"
        << endl;
   exit(1);
 }
@@ -67,8 +68,18 @@ int main(int argc, char **argv)
   }
 }
 
+void show_composit(const SimpleState& state, const std::string& eval_type)
+{
+}
+
 void show(const SimpleState& state, const std::string& eval_type)
 {
+  if (eval_type == "composit")
+  {
+    show_composit(state);
+    return;
+  }
+
   PieceValues values;
   if (eval_type == "piece")
     PiecePairPieceEval::setValues(state, values);

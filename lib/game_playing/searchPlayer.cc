@@ -4,6 +4,7 @@
 #include "osl/game_playing/historyToTable.h"
 #include "osl/search/searchRecorder.h"
 #include "osl/search/simpleHashTable.h"
+#include "osl/search/timeControl.h"
 
 osl::game_playing::
 SearchPlayer::SearchPlayer()
@@ -74,6 +75,13 @@ SearchPlayer::popMove()
 {
 }
 
+const osl::Move osl::game_playing::
+SearchPlayer::selectBestMove(const GameState& state, int total_seconds)
+{
+  const int seconds_for_this_move = 
+	search::TimeControl::secondsForThisMove(total_seconds);
+  return searchWithSecondsForThisMove(state, seconds_for_this_move);
+}
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

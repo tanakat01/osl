@@ -131,9 +131,19 @@ namespace osl
 	 */
 	static void setValues(const SimpleState&, container::PieceValues&);
 
+      private:
+	static bool& initializationFlag()
+	{
+	  static bool flag = false;
+	  return flag;
+	}
+      public:
+	static bool initialized() { return initializationFlag(); } // read only
 	static bool setUp(const char *filename)
 	{
-	  return Table::Table.setUp(filename);
+	  bool& result = initializationFlag();
+	  result = Table::Table.setUp(filename);
+	  return result;
 	}
       };
 
