@@ -198,6 +198,12 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
   {
     CheckTableUtil::allocateNext(check_move, record->getBestMove()->record, 
 				 table, state->getHash(), path, record);
+    if (record->proofDisproof().isFinal())
+    {
+      if (record->proofDisproof().isCheckmateSuccess())
+	check_assert(record->hasBestMove());
+      return;
+    }
   }
 
   if ((! record->getBestMove()->record->isVisited)
@@ -210,6 +216,12 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
 	oracleProver(this, record->getBestMove()->record, newOracle);
       CheckmateRecorder::setNextMove(&*record->getBestMove());
       ApplyMoveWithPath<P>::doUndoMove(*state, path, check_move, oracleProver);
+      if (record->proofDisproof().isFinal())
+      {
+	if (record->proofDisproof().isCheckmateSuccess())
+	  check_assert(record->hasBestMove());
+	return;
+      }
     }
     if (pdp.isCheckmateSuccess() && (! pdp.isPawnDropFoul(check_move)))
     {
@@ -240,6 +252,7 @@ failure_end:
   {
     check_assert(best_move_proof < ProofDisproof::PROOF_LIMIT);
     check_assert(best_move_disproof < ProofDisproof::DISPROOF_LIMIT);
+    check_assert(! record->proofDisproof().isFinal());
     record->setProofDisproof(std::max(record->proof(),
 				      best_move_proof/4), 
 			     std::max((size_t)record->disproof(),
@@ -280,6 +293,7 @@ defense(CheckHashRecord *record, ProofOracleDefense<P> oracle)
       record->template propagateCheckmate<P>(ProofDisproof::NoEscape());
       return;
     }
+    check_assert(record->moves.size());
     record->setProofDisproof(record->moves.size(), 1);
   }
 examine_moves:
@@ -352,6 +366,7 @@ examine_moves:
     CheckmateRecorder::setLeaveReason("no checkmate found");
     assert(min_disproof < ProofDisproof::DISPROOF_LIMIT);
     assert(sum_proof < ProofDisproof::PROOF_LIMIT);
+    check_assert(! record->proofDisproof().isFinal());
     record->setProofDisproof(std::max(record->proof(), sum_proof),
 			     std::max(record->disproof(), min_disproof));
     return;

@@ -243,6 +243,7 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
 
   check_assert(! record->needMoveGeneration());
   check_assert(! record->isVisited);
+  check_assert(proofLimit && disproofLimit);
   record->isVisited = true;
   record->setProofDisproof(proofLimit, disproofLimit);
   for (;;)
@@ -317,6 +318,7 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
     {
       CheckmateRecorder::setLeaveReason("limit over");
       check_assert(currentDisproofNumber <= ProofDisproof::DISPROOF_LIMIT);
+      check_assert(childBestProofNumber && currentDisproofNumber);
       record->setProofDisproof(childBestProofNumber, currentDisproofNumber);
       return;
     }
@@ -525,6 +527,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
 #endif
 
   check_assert(! record->needMoveGeneration());
+  check_assert(proofLimit && disproofLimit);
   record->isVisited = true;
   record->setProofDisproof(proofLimit, disproofLimit);
   for (;;)
@@ -628,6 +631,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
     {
       check_assert(currentProofNumber);
       check_assert(currentProofNumber<=ProofDisproof::PROOF_LIMIT);
+      check_assert(childBestDisproofNumber);
       record->setProofDisproof(currentProofNumber, childBestDisproofNumber);
       CheckmateRecorder::setLeaveReason("limit over");
       return;
