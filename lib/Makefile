@@ -1,15 +1,20 @@
-CPUTYPE ?= athlon
+OSL_HOME = ..
+-include $(OSL_HOME)/makefile.local
+-include makefile.local
 
 # Makefile.mf
  ARC = ar rc
  RANLIB = ranlib
 
- OSL_ADD_INCLUDE_DIR=../include
+ OSL_ADD_INCLUDE_DIR=$(OSL_HOME)/include
  OSL_INCLUDE_DIR=$(OSL_ADD_INCLUDE_DIR)/osl
-CXX      = g++
+
+CPUTYPE ?= athlon
+GXX ?= g++
+CXX ?= $(GXX)
 # CXX = icc
 #
-# type (cd osl/release; make) build optimized library
+# type (cd osl/release; make) to build optimized library
 ifdef RELEASE
 else
 DEBUG = true
@@ -24,7 +29,7 @@ endif
 ifeq ($(CXX),icc)
 INCLUDES += -I/usr/local/include
 ifdef DEBUG
-CXXOPTFLAGS = -O
+CXXOPTFLAGS ?= -O
 OTHERFLAGS = -w1 -DDEBUG
 else
 CXXOPTFLAGS = -O3 -ipo_c -ipo_obj -unroll8
@@ -33,7 +38,7 @@ OTHERFLAGS =  -w1 -DNDEBUG
 endif
 else
 ifdef DEBUG
-CXXOPTFLAGS = -O0 -march=$(CPUTYPE)
+CXXOPTFLAGS ?= -O0 -march=$(CPUTYPE)
 OTHERFLAGS =  -pipe -Wall -g -DDEBUG
 else
 CXXOPTFLAGS = -O2 -frename-registers -funroll-loops -march=$(CPUTYPE) -finline-limit=4000
@@ -74,10 +79,6 @@ OBJS = 	generateAddEffectMoves.o generateAllMoves.o generateEscapeMoves.o \
 # 対戦では使わないので libosl からは分けるべき?
 PPAIR_OBJS = probability.o table.o pairDifference.o
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
-
-# by kaneko@graco.c.u-tokyo.ac.jp
-# 2002/12/11
-GXX=g++
 
 .deps/%.d: %.cc
 	if [ ! -d `dirname $@` ]; then mkdir -p `dirname $@`; fi; \

@@ -1,6 +1,11 @@
-# Makefile.mf
+OSL_HOME = ..
+-include $(OSL_HOME)/makefile.local
+-include makefile.local
 
-CXX      = g++
+CPUTYPE ?= athlon
+GXX ?= g++
+CXX ?= g++
+CXX_HOME ?= /usr/local
 # CXX = icc
 #
 ifdef RELEASE
@@ -8,12 +13,12 @@ else
 DEBUG = true
 endif
 
-OSL_ADD_INCLUDE_DIR=../include
+OSL_ADD_INCLUDE_DIR=$(OSL_HOME)/include
 OSL_INCLUDE_DIR=$(OSL_ADD_INCLUDE_DIR)/osl
-OSL_LIB_DIR=../lib
-INCLUDES = -I$(OSL_ADD_INCLUDE_DIR)
+OSL_LIB_DIR=$(OSL_HOME)/lib
+INCLUDES += -I$(OSL_ADD_INCLUDE_DIR)
 
-LDFLAGS =  -L$(OSL_LIB_DIR)
+LDFLAGS +=  -L$(OSL_LIB_DIR)
 LOADLIBES = $(OSL_LIB_DIR)/libosl.a -lcppunit -lm 
 
 ifeq ($(CXX),icc)
@@ -27,15 +32,13 @@ LDFLAGS +=  -L/opt/intel/compiler70/ia32/lib
 INCLUDES += -I /usr/local/include
 else
 ifdef DEBUG
-CXXOPTFLAGS =  -O0
+CXXOPTFLAGS ?=  -O0
 PROF = -pipe -Wall $(CXXOPTFLAGS) -g -DDEBUG 
 else
 CXXOPTFLAGS =  -O2 
 PROF = -pipe -Wall $(CXXOPTFLAGS) -march=athlon -fomit-frame-pointer -finline-limit=2000 -DNDEBUG
-# PROF = -Wall  -O6 -march=athlon -fomit-frame-pointer -freg-struct-return -finline-limit=600 -DNDEBUG
-# PROF = -Wall  -O3 -finline-limit=9600 -DNDEBUG
 endif
-LDFLAGS +=  -L/usr/local/lib -Wl,-rpath,/usr/local/lib
+LDFLAGS +=  -L$(CXX_HOME)/lib -Wl,-rpath,$(CXX_HOME)/lib
 endif
 
 ifdef PROFILE
@@ -69,11 +72,6 @@ PLAIN_PPAIR_OBJS = pairDifferenceTest.o
 
 OBJS = testAll.o $(BOARD_OBJS) $(SEARCH_OBJS) $(PPAIR_OBJS)
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
-
-# by kaneko@graco.c.u-tokyo.ac.jp
-# 2002/12/11
-
-GXX=g++
 
 .deps/%.d: %.cc
 	if [ ! -d `dirname $@` ]; then mkdir -p `dirname $@`; fi; \
