@@ -315,20 +315,28 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   // killer move ¤ò»î¤¹
   if (! is_king_in_check)
   {
-    MoveLogProb killerMove = killer_moves[curDepth()];
-    if (killerMove.validMove())
+    MoveLogProb killer_move = killer_moves[curDepth()];
+    if (killer_move.validMove())
     {
-      assert(killerMove.getMove().player() == state().getTurn());
-      assert(killerMove.getMove().player() == P);
-      assert(killerMove.getLogProb() >= Probabilities_t::KillerMove);
+      assert(killer_move.getMove().player() == state().getTurn());
+      assert(killer_move.getMove().player() == P);
+      assert(killer_move.getLogProb() >= Probabilities_t::KillerMove);
       if (Policy::isBestMoveExtension 
 	  && (! base_t::isWinValue(alt(P),max_val)))
-	killerMove.setLogProbAtMost(Probabilities_t::ReSearch);
-      if (ValidMove::isValid(state(), killerMove.getMove())
-	  && (curLimit()>=killerMove.getLogProb()))
+	killer_move.setLogProbAtMost(Probabilities_t::ReSearch);
+      if (ValidMove::isValid(state(), killer_move.getMove())
+	  && (curLimit()>=killer_move.getLogProb()))
       {
 	MoveLogProbVector moves;
-	moves.push_back(killerMove);
+	moves.push_back(killer_move);
+	// QuiescenceSearch ¤Îbest move
+	if (record->qrecord.bestMove().isNormal())
+	{
+	  const MoveLogProb quiescence_move(record->qrecord.bestMove(),
+					    Probabilities_t::KillerMove);
+	  if (curLimit() >= quiescence_move.getLogProb())
+	    moves.push_back(quiescence_move);
+	}
 	const bool try_next 
 	  = examineMoves<P,Policy,false>
 	  ("killer move", moves, policy, best_move, max_val,record->moves());
