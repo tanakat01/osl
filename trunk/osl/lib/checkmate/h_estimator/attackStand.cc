@@ -22,11 +22,25 @@ StandWeight::readText(std::istream& is)
   is >> weights[ROOK];
 }
 
-osl::checkmate::h_estimator::StandWeight 
-osl::checkmate::h_estimator::AttackStand::proofWeights;
+osl::checkmate::h_estimator::
+StandWeightFirstPieceBonus::StandWeightFirstPieceBonus()
+{
+  for (int i=0; i<PTYPE_MAX; ++i)
+    firstPieceBonus[i] = 0.0;
+}
 
-osl::checkmate::h_estimator::StandWeight 
-osl::checkmate::h_estimator::AttackStand::disproofWeights;
+void osl::checkmate::h_estimator::
+StandWeightFirstPieceBonus::readText(std::istream& is)
+{
+  is >> firstPieceBonus[PAWN];
+  is >> firstPieceBonus[LANCE];
+  is >> firstPieceBonus[KNIGHT];
+  is >> firstPieceBonus[SILVER];
+  is >> firstPieceBonus[GOLD];
+  is >> firstPieceBonus[BISHOP];
+  is >> firstPieceBonus[ROOK];
+  normalWeights.readText(is);
+}
 
 
 // ;;; Local Variables:

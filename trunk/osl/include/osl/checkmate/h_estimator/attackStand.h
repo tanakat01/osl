@@ -12,6 +12,9 @@ namespace osl
   {
     namespace h_estimator
     {
+      /**
+       * 持駒の枚数に対する重み.
+       */
       struct StandWeight
       {
 	double weights[PTYPE_MAX];
@@ -64,100 +67,42 @@ namespace osl
 	  return result;
 	}
       };
+      /**
+       * 1枚目の持駒にボーナスのある重み.
+       */
+      struct StandWeightFirstPieceBonus
+      {
+	StandWeight normalWeights;
+	double firstPieceBonus[PTYPE_MAX];
+	StandWeightFirstPieceBonus();
+	void readText(std::istream&);
+	double bonus(Ptype ptype, PieceStand stand)
+	{
+	  assert(isBasic(ptype));
+	  return stand.get(ptype) ? firstPieceBonus[ptype] : 0.0;
+	}
+	double eval(PieceStand stand)
+	{
+	  double result = normalWeights.eval(stand);
+	  result += bonus(GOLD, stand);
+	  result += bonus(PAWN, stand);
+	  result += bonus(LANCE, stand);
+	  result += bonus(KNIGHT, stand);
+	  result += bonus(SILVER, stand);
+	  result += bonus(BISHOP, stand);
+	  result += bonus(ROOK, stand);
+	  return result;
+	}
+      };
 
       /**
-       * Intercept.
-       * 定数を加える．インスタンスを作りたいところ
-       */
-      template <class Estimator>
-      struct Intercept
-      {
-	static double proof, disproof;
-	template <class State>
-	static void attackH(Player attacker, const State& state, Move move, 
-			    double& proofNumber, double& disProofNumber)
-	{
-	  Estimator::attackH(attacker, state, move, proofNumber, disProofNumber);
-	  proofNumber += proof;
-	  disProofNumber += disproof;
-	}
-      
-	template <class State>
-	static void defenseH(Player attacker, const State& state, Move move, 
-			     double& proofNumber, double& disProofNumber)
-	{
-	  Estimator::defenseH(attacker, state, move, proofNumber, disProofNumber);
-	  proofNumber += proof;
-	  disProofNumber += disproof;
-	}
-      };
-      template <class Estimator>
-      double Intercept<Estimator>::proof;
-      template <class Estimator>
-      double Intercept<Estimator>::disproof;
-
-      template <class Estimator, unsigned int MaxEstimation=1024>
-      struct Inverse
-      {
-	template <class State>
-	static void attackH(Player attacker, const State& state, Move move, 
-			    double& proofNumber, double& disProofNumber)
-	{
-	  Estimator::attackH(attacker, state, move, proofNumber, disProofNumber);
-	  proofNumber = 1.0/std::max(1.0/MaxEstimation, proofNumber);
-	  disProofNumber = 1.0/std::max(1.0/MaxEstimation, disProofNumber);
-	}
-      
-	template <class State>
-	static void defenseH(Player attacker, const State& state, Move move, 
-			     double& proofNumber, double& disProofNumber)
-	{
-	  Estimator::defenseH(attacker, state, move, proofNumber, disProofNumber);
-	  proofNumber = 1.0/std::max(1.0/MaxEstimation, proofNumber);
-	  disProofNumber = 1.0/std::max(1.0/MaxEstimation, disProofNumber);
-	}
-      };
-      
-      /**
-       * double を予想する Estimator の出力を [1,1024] の範囲におさめる
-       */
-      template <class Estimator, unsigned int MaxEstimation=1024>
-      struct Truncate
-      {
-	static unsigned int truncate(double val)
-	{
-	  return std::min(MaxEstimation, 
-			  static_cast<unsigned int>(std::max(1.0, val)));
-	}
-	template <class State>
-	static void attackH(Player attacker, const State& s, Move move, 
-			    unsigned int& proofNumber, 
-			    unsigned int& disProofNumber)
-	{
-	  double p, d;
-	  Estimator::attackH(attacker, s, move, p, d);
-	  proofNumber = truncate(p);
-	  disProofNumber = truncate(d);
-	}
-	template <class State>
-	static void defenseH(Player attacker, const State& s, Move move, 
-			     unsigned int& proofNumber, 
-			     unsigned int& disProofNumber)
-	{
-	  double p, d;
-	  Estimator::defenseH(attacker, s, move, p, d);
-	  proofNumber = truncate(p);
-	  disProofNumber = truncate(d);
-	}
-      };
-    
-      /**
-       * 攻方の持駒による予想.
+       * 攻方の持駒による予想用template.
        * TODO: 持駒はstateと一緒にincremental に更新するほうが速いだろう．
        */
-      struct AttackStand
+      template <class Weight>
+      struct StandEval
       {
-	static StandWeight proofWeights, disproofWeights;
+	static Weight proofWeights, disproofWeights;
 	template <class State>
 	static void attackH(Player attacker, const State& state, Move move, 
 			    double& proofNumber, 
@@ -179,7 +124,20 @@ namespace osl
 	  disProofNumber = disproofWeights.eval(stand);
 	}
       };
-    }
+      template <class Weight> Weight StandEval<Weight>::proofWeights;
+      template <class Weight> Weight StandEval<Weight>::disproofWeights;
+
+      /**
+       * 攻方の持駒の枚数による予想.
+       */
+      typedef StandEval<StandWeight> AttackStand;
+
+      /**
+       * 攻方の持駒の枚数とあるかないかを重視した予想.
+       */
+      typedef StandEval<StandWeightFirstPieceBonus>
+      AttackStandFirstPieceImportance;
+    } // namespace h_estimator
   } // namespace checkmate
 } // namespace osl
 
