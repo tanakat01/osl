@@ -23,10 +23,14 @@ public:
       CPPUNIT_ASSERT_EQUAL(ProofDisproof(1, 1), nr[i]);
     }
     CPPUNIT_ASSERT(!nr.isVisited());
-    CPPUNIT_ASSERT(nr.needMoveGeneration());
+    CPPUNIT_ASSERT(nr.needMoveGeneration(0));
+    CPPUNIT_ASSERT(nr.needMoveGeneration(1));
     nr.moves_checkmate.push_back(Move(Position(5,5), KNIGHT, WHITE));
+    CPPUNIT_ASSERT(!nr.needMoveGeneration(0));
+    CPPUNIT_ASSERT(nr.needMoveGeneration(1));
     nr.moves_ntesuki.push_back(Move(Position(5,5), KNIGHT, WHITE));
-    CPPUNIT_ASSERT(!nr.needMoveGeneration());
+    CPPUNIT_ASSERT(!nr.needMoveGeneration(0));
+    CPPUNIT_ASSERT(!nr.needMoveGeneration(1));
   }
 
   void testModify()
