@@ -14,6 +14,7 @@ namespace osl
       bool verbose;
       
     public:
+      typedef PdNtesukiRecord record_t;
       /**
        * @param capacity 表に保持する最大局面
        */

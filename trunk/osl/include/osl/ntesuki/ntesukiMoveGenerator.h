@@ -8,6 +8,8 @@
 #include "osl/move_generator/escape.h"
 #include "osl/move_classifier/canAttackInNMoves.h"
 #include "osl/move_classifier/safeMove.h"
+#include "osl/move_classifier/moveAdaptor.h"
+#include "osl/move_action/store.h"
 #include "osl/moveVector.h"
 #include "osl/position.h"
 
@@ -151,8 +153,37 @@ namespace osl {
 	return;
       }
     };
-  };
-};
+
+    /**
+     * 取り返すだけの move generator
+     */
+    template <typename state_t>
+    struct
+    GetTakeBackMoves
+    {
+      static void generate(const state_t& state, MoveVector& moves, Position lastTo)
+      {
+	if (isOffBoard(lastTo)) return;
+	
+	MoveVector moveCandidates;
+	move_action::Store store(moveCandidates);
+	move_generator::GenerateCapture::
+	  generate<NumEffectState>(state.getTurn(),
+				   static_cast<const NumEffectState &>(state), 
+				   lastTo, store);
+	
+	using namespace osl::move_classifier;
+	for (unsigned int i = 0; i < moveCandidates.size(); ++i)
+	{
+	  const Move m = moveCandidates[i];
+	  if (PlayerMoveAdaptor<SafeMove>::isMember(state, m))
+	    moves.push_back(m);
+	}
+      }  
+    };
+    
+  } //ntesuki
+} //osl
 #endif /* _NTEUSKI_MOVE_GENERATOR_H */
 // ;;; Local Variables:
 // ;;; mode:c++

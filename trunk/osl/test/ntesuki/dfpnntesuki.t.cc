@@ -6,6 +6,7 @@
 #include "osl/utility/legalMoves.h"
 #include "osl/utility/noMoves.h"
 #include "osl/move_generator/escape.h"
+#include "osl/ntesuki/ntesukiMoveGenerator.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
