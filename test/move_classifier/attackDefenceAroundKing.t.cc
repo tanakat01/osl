@@ -5,7 +5,7 @@
 #include <iostream>
 #include <fstream>
 
-#include "osl/move_classifier/neighboring25.h"
+#include "osl/neighboring25.h"
 #include "osl/move_classifier/attackDefenceAroundKing.h"
 
 #include <cppunit/TestCase.h>
@@ -226,6 +226,8 @@ AttackDefenceAroundKingTest::test25Black ()
 		  hasEffectToNeighboring25 (state,newPtypeO (BLACK, BISHOP),
 				  newPosition(6,5),newPosition(4,1)));
 }
+
+using namespace osl::move_classifier;
 
 void
 AttackDefenceAroundKingTest::testAttackBlackKing ()
