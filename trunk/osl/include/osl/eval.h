@@ -170,6 +170,7 @@ namespace osl{
 
     SortedPieces():index(0){}
 
+    template<Player P,Ptype Type>
     void doAction(State& state,Piece p,Position pos){
       add(p);
     }

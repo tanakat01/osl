@@ -3,6 +3,7 @@
 #include "osl/effect.h"
 #include "osl/effectPass.h"
 #include "osl/numBitmapEffect.h"
+#include "osl/alwaysMoveAction.h"
 #include <iostream>
 #include <boost/static_assert.hpp>
 namespace osl {
@@ -358,7 +359,7 @@ namespace osl {
 	int num=bsf(mask);
 	mask &= ~(1<<num);
 	num+=32*PtypeFuns<Type>::indexNum;
-	action.doAction(reinterpret_cast<ActualState&>(*this),getPieceOf(num),pos);
+	action.template doAction<P,Type>(reinterpret_cast<ActualState&>(*this),getPieceOf(num),pos);
       }
     }
     /** 速度重視ではなく，実装時間重視 */
