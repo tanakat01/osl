@@ -50,7 +50,7 @@ namespace osl{
     // 生成に関するもの
     explicit SimpleState();
     template<typename OtherXmask>
-      explicit SimpleState<Xmask>(const SimpleState<OtherXmask>& otherstate);
+      explicit SimpleState<Xmask>(SimpleState<OtherXmask>& otherstate);
     void init();
     // setter getter
     Piece getPieceOf(int num) const;
@@ -67,7 +67,7 @@ namespace osl{
     }
     PieceMask& getOnBoardMask(int index) {return onBoardMask[index];}
     PieceMask& getOffBoardMask(int index) {return offBoardMask[index];}
-    PieceMask& getUsedMask() const{return usedMask;}
+    PieceMask& getUsedMask() {return usedMask;}
     void setPiece(Player player,Position pos,Ptype ptype);
     void setPieceAll(Player player);
     void setTurn(Player player);
@@ -113,7 +113,7 @@ namespace osl{
   
   template<typename Xmask>
     template<typename OtherXmask>
-    inline SimpleState<Xmask>::SimpleState(const SimpleState<OtherXmask>& state){
+    inline SimpleState<Xmask>::SimpleState(SimpleState<OtherXmask>& state){
     turn=state.getTurn();
     onBoardMask[0]=state.getOnBoardMask(0);
     onBoardMask[1]=state.getOnBoardMask(1);
@@ -260,10 +260,16 @@ namespace osl{
 	    return false;
 	  }
 	  Position pos=getPosition(p0);
-	  if(!isOnBoard(pos)) return false;
+	  if(!isOnBoard(pos)) {
+	    if(showError) std::cout << "position " << pos << " is not onboard" << std::endl;
+	    return false;
+	  }
 	  Piece p1=getPieceAt(pos);
 	  int num1=getNum(p1);
-	  if(num0 !=num1) return false;
+	  if(num0 !=num1){
+	    if(showError) std::cout << "pieces[" << num0 << "]=" << p0 << ",board[" << pos << "] is " << p1 << std::endl;
+	    return false;
+	  }
 	}
 	//      Player owner=getOwner(p0);
 	// pawnMask;

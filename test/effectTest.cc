@@ -45,22 +45,45 @@ void effectTest::testMove(){
   // まずは，simple moveを
   // 先手玉を動かす
   eState.doSimpleMove(newPosition(2,9),newPosition(1,8),0);
+  eState.setTurn(alt(eState.getTurn()));
   std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
+
   // knightをpromote
   eState.doSimpleMove(newPosition(1,6),newPosition(2,8),0x80000);
+  eState.setTurn(alt(eState.getTurn()));
   std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
+
   // goldをput
   eState.doPutMove(newPosition(2,9),GOLD);
+  eState.setTurn(alt(eState.getTurn()));
   std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
+
+  // knightでGOLDを取る
+  eState.doCaptureMove(newPosition(2,8),newPosition(2,9),eState.getPieceAt(newPosition(2,9)),0);
+  eState.setTurn(alt(eState.getTurn()));
+  std::cout << eState;
+  CPPUNIT_ASSERT(eState.isConsistent(true));
+
+  eState.setTurn(alt(eState.getTurn()));
+  eState.undoCaptureMove(newPosition(2,8),newPosition(2,9),GOLD,0);
+  std::cout << eState;
+  CPPUNIT_ASSERT(eState.isConsistent(true));
+
+
+
+  eState.setTurn(alt(eState.getTurn()));
   eState.undoPutMove(newPosition(2,9),GOLD);
   std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
+  eState.setTurn(alt(eState.getTurn()));
+
   eState.undoSimpleMove(newPosition(1,6),newPosition(2,8),0x80000);
   std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
+  eState.setTurn(alt(eState.getTurn()));
   eState.undoSimpleMove(newPosition(2,9),newPosition(1,8),0);
   std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
