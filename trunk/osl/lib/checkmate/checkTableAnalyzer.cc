@@ -46,21 +46,21 @@ namespace osl
       if (isCheckmateFail(record->proofDisProof)
 	  || record->findLoop(path))
       {
-	TreeTraverser traverser(writer, false, isPartialStack);
+	DisproofTreeTraverser traverser(writer, isPartialStack);
 	if (orNode)			// 手番側が詰を逃れた
-	  traverser.orNode(MOVE_INVALID, record, path);
+	  traverser.traverseOrNode(MOVE_INVALID, record, path);
 	else			// 手番側が逃げられた
-	  traverser.andNode(MOVE_INVALID, record, path);
+	  traverser.traverseAndNode(MOVE_INVALID, record, path);
 	return traverser.getVisited().size();
       }
       else
       {
 	assert(isCheckmateSuccess(record->proofDisProof));
-	TreeTraverser traverser(writer, true); // 詰の時は isPartialStack は関係ない
+	ProofTreeTraverser traverser(writer);
 	if (orNode)			// 手番側が詰めた
-	  traverser.orNode(MOVE_INVALID, record, path);
+	  traverser.traverseOrNode(MOVE_INVALID, record, path);
 	else			// 手番側が詰まされた
-	  traverser.andNode(MOVE_INVALID, record, path);
+	  traverser.traverseAndNode(MOVE_INVALID, record, path);
 	return traverser.getVisited().size();
       }
     }

@@ -18,30 +18,57 @@ namespace osl
     struct CorruptCheckTable;
     class TreeTraverser
     {
+    protected:
       TreeWriter& writer;
       RecordSet visited;
-      CheckStack checkAnalyzeStack;
-      bool isProof;
+      CheckStack analyzerStack;
+    public:
+      TreeTraverser(TreeWriter&);
+
+      const RecordSet& getVisited() const { return visited; }
+
+      void traverseOrNode(Move lastMove, const CheckHashRecord *record,
+		  const PathEncoding& path);
+      void traverseAndNode(Move, const CheckHashRecord *record,
+		   const PathEncoding& path);
+    protected:
+      virtual ~TreeTraverser();
+      virtual void orNode(Move m, const CheckHashRecord *record, const HashKey& key, 
+			  const PathEncoding& path)=0;
+      virtual void andNode(Move, const CheckHashRecord *record, const HashKey& key, 
+			   const PathEncoding& path)=0;
+    };
+
+    /**
+     * proof tree を検証
+     */
+    class ProofTreeTraverser : public TreeTraverser
+    {
+    public:
+      ProofTreeTraverser(TreeWriter&);
+      ~ProofTreeTraverser();
+    protected:      
+      void orNode(Move m, const CheckHashRecord *record, const HashKey& key, 
+		  const PathEncoding& path);
+      void andNode(Move, const CheckHashRecord *record, const HashKey& key, 
+		   const PathEncoding& path);
+    };
+
+    /**
+     * disproof tree を検証
+     */
+    class DisproofTreeTraverser : public TreeTraverser
+    {
       /** root から呼んでいない場合，isVisitedの判定ができないことがある*/
       bool isPartialStack;
     public:
-      TreeTraverser(TreeWriter&, bool isProof, bool isPartialStack=false);
-      ~TreeTraverser();
-
-      void orNode(Move lastMove, const CheckHashRecord *record,
+      DisproofTreeTraverser(TreeWriter&, bool isPartialStack=false);
+      ~DisproofTreeTraverser();
+    protected:      
+      void orNode(Move m, const CheckHashRecord *record, const HashKey& key, 
 		  const PathEncoding& path);
-      void andNode(Move, const CheckHashRecord *record,
+      void andNode(Move, const CheckHashRecord *record, const HashKey& key, 
 		   const PathEncoding& path);
-      const RecordSet& getVisited() const { return visited; }
-    private:      
-      bool traverseAndNodeList(const CheckHashRecord *record, const HashKey& key, 
-			       const PathEncoding& path, const CheckMoveList& l);
-      void traverseOrNode(Move m, const CheckHashRecord *record, const HashKey& key, 
-			  const PathEncoding& path);
-      void traverseOrNodeList(const CheckHashRecord *record, const HashKey& key, 
-			      const PathEncoding& path, const CheckMoveList& l);
-      void traverseAndNode(Move, const CheckHashRecord *record, const HashKey& key, 
-			   const PathEncoding& path);
     };
   } // namespace checkmate
 } // namespace osl

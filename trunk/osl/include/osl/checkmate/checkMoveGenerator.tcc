@@ -86,8 +86,8 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
       }
     }
 #endif
-    check_assert(std::find(moves.begin(), moves.begin()+i, moves[i]) 
-		 == moves.begin()+i); // unique moves
+    check_assert(std::find(moves.begin(), moves.begin()+=i, moves[i])
+		 == (moves.begin()+=i)); // unique moves
     out.push_back(newMove);
   }
 }
