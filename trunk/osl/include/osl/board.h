@@ -137,12 +137,19 @@ inline Offset operator-(const Position pos0,const Position pos1){
 inline Position operator+(const Position pos,const Offset offset){
   return static_cast<Position>(static_cast<int>(pos)+static_cast<int>(offset));
 }
+inline Offset operator+(const Offset offset0,const Offset offset1){
+  return static_cast<Offset>(static_cast<int>(offset0)+static_cast<int>(offset1));
+}
 inline Position operator-(const Position pos,const Offset offset){
   return static_cast<Position>(static_cast<int>(pos)-static_cast<int>(offset));
 }
 inline Position& operator+=(Position& pos,const Offset offset){
   pos=pos+offset;
   return pos;
+}
+inline Offset& operator+=(Offset& offset0,const Offset offset1){
+  offset0=offset0+offset1;
+  return offset0;
 }
 inline Position& operator-=(Position& pos,const Offset offset){
   pos=pos-offset;

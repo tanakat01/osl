@@ -54,6 +54,9 @@ class SimpleState{
   void init();
   // setter getter
   Piece getPieceOf(int num) const;
+  void setPieceOf(int num,Piece p){
+    pieces[num]=p;
+  }
   void setBoard(Position pos,Piece piece);
   bool isPawnMaskSet(int index, int x)const {return isSet(pawnMask[index],x);}
   PieceMask getOnBoardMask(int index) const{return onBoardMask[index];}
@@ -112,9 +115,9 @@ inline SimpleState<Xmask>::SimpleState(const SimpleState<OtherXmask>& state){
   offBoardMask[1]=state.getOffBoardMask(1);
   usedMask=state.getUsedMask();
   for(int pos=0;pos<POSITION_SIZE;pos++)
-    board[pos]=state.getPieceAt(static_cast<Position>(pos));
+    setBoard(static_cast<Position>(pos),state.getPieceAt(static_cast<Position>(pos)));
   for(int num=0;num<PIECE_SIZE;num++)
-    pieces[num]=state.getPieceOf(num);
+    setPieceOf(num,state.getPieceOf(num));
   clearAll(pawnMask[0]);
   for(int i=0;i<10;i++)
     if(state.isPawnMaskSet(0,i))
@@ -129,11 +132,11 @@ template<typename Xmask>
 inline void SimpleState<Xmask>::init(){
   turn=BLACK;
   for(int ipos=0;ipos<POSITION_SIZE;ipos++){
-    board[ipos]=PIECE_EDGE;
+    setBoard(static_cast<Position>(ipos),PIECE_EDGE);
   }
   for(int y=1;y<=9;y++)
     for(int x=1;x<=9;x++){
-      board[newPosition(x,y)]=PIECE_EMPTY;
+      setBoard(newPosition(x,y),PIECE_EMPTY);
     }
   clearAll(pawnMask[0]);
   clearAll(pawnMask[1]);
@@ -186,7 +189,7 @@ inline void SimpleState<Xmask>::setPiece(Player player,Position pos,Ptype ptype)
       //std::cout << "offBoardMask[1]=" << offBoardMask[1] << std::endl;
 
       Piece p=newPiece(player,ptype,num,pos);
-      pieces[num]=p;
+      setPieceOf(num,p);
       setBoard(pos,p);
       if(pos==OFFBOARD)
 	offBoardMask[playerToIndex(player)].setNum(num);
@@ -216,7 +219,7 @@ template<typename Xmask>
 inline bool SimpleState<Xmask>::isConsistent(bool showError){
   // board上の要素のconsistency
   for(int i=0;i<POSITION_SIZE;i++){
-    Piece p0=board[i];
+    Piece p0=getPieceAt(static_cast<Position>(i));
     if(isPiece(p0)){
       if(getPosition(p0)!=static_cast<Position>(i)){
 	if(showError) std::cout << "Position" << getPosition(p0) << "!=" << static_cast<Position>(i) << std::endl;
@@ -227,7 +230,7 @@ inline bool SimpleState<Xmask>::isConsistent(bool showError){
 	if(showError) std::cout << "NotUsed, num=" << num << std::endl;
 	return false;
       }
-      Piece p1=pieces[num];
+      Piece p1=getPieceOf(num);
       if(p0!=p1){
 	if(showError) std::cout << "board[" << static_cast<Position>(i) << "]!=" 
 			       << "piece[" << num << "]" << std::endl;
@@ -238,7 +241,7 @@ inline bool SimpleState<Xmask>::isConsistent(bool showError){
   // piecesのconsistency
   for(int num0=0;num0<PIECE_SIZE;num0++){
     if(usedMask.isSet(num0)){
-      Piece p0=pieces[num0];
+      Piece p0=getPieceOf(num0);
       Ptype ptype=getPtype(p0);
       if( unpromote(ptype)!=numTable.getPtype(num0)){
 	if(showError) std::cout << "ptype of piece[" << num0 << "]=" 
@@ -252,7 +255,7 @@ inline bool SimpleState<Xmask>::isConsistent(bool showError){
 	}
 	Position pos=getPosition(p0);
 	if(!isOnBoard(pos)) return false;
-	Piece p1=board[pos];
+	Piece p1=getPieceAt(pos);
 	int num1=getNum(p1);
 	if(num0 !=num1) return false;
       }
@@ -270,19 +273,19 @@ inline bool SimpleState<Xmask>::isConsistent(bool showError){
 template<typename Xmask>
   template <class T,class F>
  inline  T SimpleState<Xmask>::doUndoSimpleMove(F func,Position from, Position to, int promoteMask){
-  Piece p0=board[from];
+  Piece p0=getPieceAt(from);
   Piece newPiece=promoteWithMask(p0,promoteMask);
   newPiece+=(to-from);
   int num0=getNum(p0);
-  board[from]=PIECE_EMPTY;
-  board[to]=newPiece;
-  pieces[num0]=newPiece;
+  setBoard(from,PIECE_EMPTY);
+  setBoard(to,newPiece);
+  setPieceOf(num0,newPiece);
   turn=alt(turn);
   T ret=func();
   turn=alt(turn);
-  board[from]=p0;
-  board[to]=PIECE_EMPTY;
-  pieces[num0]=p0;
+  setBoard(from,p0);
+  setBoard(to,PIECE_EMPTY);
+  setPieceOf(num0,p0);
   return ret;
   }
 
@@ -299,7 +302,8 @@ inline T SimpleState<Xmask>::doUndoPutMove(F func,Position to, Ptype ptype){
   int num=numLow|(numIndex<<5);
   Piece p=newPiece(turn,ptype,num,to);
   int numMask=1<< numLow;
-  pieces[num]=board[to]=p;
+  setPieceOf(num,p);
+  setBoard(to,p);
   offBoardMask[playerToIndex(turn)].xorMask(numIndex,numMask);
   onBoardMask[playerToIndex(turn)].xorMask(numIndex,numMask);
 
@@ -318,7 +322,7 @@ inline T SimpleState<Xmask>::doUndoPutMove(F func,Position to, Ptype ptype){
   }
   offBoardMask[playerToIndex(turn)].xorMask(numIndex,numMask);
   onBoardMask[playerToIndex(turn)].xorMask(numIndex,numMask);
-  board[to]=PIECE_EMPTY;
+  setBoard(to,PIECE_EMPTY);
   //
   return ret;
 }
@@ -328,13 +332,13 @@ inline T SimpleState<Xmask>::doUndoCaptureMove(F func,Position from, Position to
   T ret;
   
   Ptype capturePtype=getPtype(p1);
-  Piece p0=board[from];
+  Piece p0=getPieceOf(from);
   Piece newPiece=promoteWithMask(p0,promoteMask);
   newPiece+=(to-from);
   int num0=getNum(p0);
-  board[from]=PIECE_EMPTY;
-  pieces[num0]=newPiece;
-  board[to]=newPiece;
+  setBoard(from,PIECE_EMPTY);
+  setPieceOf(num0,newPiece);
+  setBoard(to,newPiece);
   
   int num1=getNum(p1);
   int num1Index=numToIndex(num1);
@@ -355,10 +359,10 @@ inline T SimpleState<Xmask>::doUndoCaptureMove(F func,Position from, Position to
   }
   onBoardMask[playerToIndex(alt(turn))].xorMask(num1Index,num1Mask);
   offBoardMask[playerToIndex(turn)].xorMask(num1Index,num1Mask);
-  board[from]=p0;
-  pieces[num0]=p0;
-  board[to]=p1;
-  pieces[num1]=p1;
+  setBoard(from,p0);
+  setPieceOf(num0,p0);
+  setBoard(to,p1);
+  setPieceOf(num1,p1);
   
   return ret;
 }
@@ -382,23 +386,23 @@ inline T SimpleState<Xmask>::doUndoMove(F func,Move move){
 }
 template<typename Xmask>
 inline void SimpleState<Xmask>::doSimpleMove(Position from, Position to, int promoteMask){
-  Piece p0=board[from];
+  Piece p0=getPieceAt(from);
   Piece newPiece=promoteWithMask(p0,promoteMask);
   newPiece+=(to-from);
   int num0=getNum(p0);
-  board[from]=PIECE_EMPTY;
-  board[to]=newPiece;
-  pieces[num0]=newPiece;
+  setBoard(from,PIECE_EMPTY);
+  setBoard(to,newPiece);
+  setPieceOf(num0,newPiece);
 }
 template<typename Xmask>
 inline void SimpleState<Xmask>::undoSimpleMove(Position from, Position to, int promoteMask){
-  Piece p0=board[to];
+  Piece p0=getPieceAt(to);
   Piece oldPiece=unpromoteWithMask(p0,promoteMask);
   oldPiece+=(from-to);
   int num0=getNum(p0);
-  board[from]=oldPiece;
-  board[to]=PIECE_EMPTY;
-  pieces[num0]=oldPiece;
+  setBoard(from,oldPiece);
+  setBoard(to,PIECE_EMPTY);
+  setPieceOf(num0,oldPiece);
 }
 
 template<typename Xmask>
@@ -447,8 +451,8 @@ inline void SimpleState<Xmask>::doPutMove(Position to,Ptype ptype){
   int numLow=bsf(ownMochigoma);
   int num=numLow|(numIndex<<5);
   Piece p=newPiece(turn,ptype,num,to);
-  board[to]=p;
-  pieces[num]=p;
+  setBoard(to,p);
+  setPieceOf(num,p);
   offBoardMask[playerToIndex(turn)].xorMask(numIndex,1<<numLow);
   onBoardMask[playerToIndex(turn)].xorMask(numIndex,1<<numLow);
   if(ptype==PAWN)
@@ -457,7 +461,7 @@ inline void SimpleState<Xmask>::doPutMove(Position to,Ptype ptype){
 
 template<typename Xmask>
 inline void SimpleState<Xmask>::undoPutMove(Position to,Ptype ptype){
-  Piece p=board[to];
+  Piece p=getPieceAt(to);
   int num=getNum(p);
   
   int numIndex=num>>5;
@@ -465,7 +469,7 @@ inline void SimpleState<Xmask>::undoPutMove(Position to,Ptype ptype){
   
   offBoardMask[playerToIndex(turn)].xorMask(numIndex,1<<numLow);
   onBoardMask[playerToIndex(turn)].xorMask(numIndex,1<<numLow);
-  board[to]=PIECE_EMPTY;
+  setBoard(to,PIECE_EMPTY);
   if(ptype==PAWN)
     clearPos(pawnMask[playerToIndex(turn)],to);
 }
@@ -480,13 +484,13 @@ inline void SimpleState<Xmask>::doCaptureMove(Position from, Position to, Piece 
   int num1Mask=numToMask(num1);
   onBoardMask[playerToIndex(alt(turn))].xorMask(num1Index,num1Mask);
   offBoardMask[playerToIndex(turn)].xorMask(num1Index,num1Mask);
-  Piece p0=board[from];
+  Piece p0=getPieceAt(from);
   Piece newPiece=promoteWithMask(p0,promoteMask);
   newPiece+=(to-from);
   int num0=getNum(p0);
-  board[from]=PIECE_EMPTY;
-  pieces[num0]=newPiece;
-  board[to]=newPiece;
+  setBoard(from,PIECE_EMPTY);
+  setPieceOf(num0,newPiece);
+  setBoard(to,newPiece);
 }
 
 template<typename Xmask>
@@ -503,14 +507,14 @@ inline void SimpleState<Xmask>::undoCaptureMove(Position from, Position to, Ptyp
   Piece p1=newPiece(turn,capturePtype,num1,to);
   offBoardMask[playerToIndex(turn)].xorMask(numIndex,numMask);
   onBoardMask[playerToIndex(alt(turn))].xorMask(numIndex,numMask);
-  Piece p0=board[to];
+  Piece p0=getPieceAt(to);
   Piece oldPiece=unpromoteWithMask(p0,promoteMask);
   oldPiece+=(from-to);
   int num0=getNum(p0);
-  board[from]=oldPiece;
-  pieces[num0]=oldPiece;
-  board[to]=p1;
-  pieces[num1]=p1;
+  setBoard(from,oldPiece);
+  setPieceOf(num0,oldPiece);
+  setBoard(to,p1);
+  setPieceOf(num1,p1);
 }
 
 // effect
