@@ -8,6 +8,7 @@ namespace osl
 {
   namespace checkmate
   {
+    class CheckHashRecord;
     struct CorruptCheckTable : std::runtime_error
     {
       const CheckHashRecord *record;

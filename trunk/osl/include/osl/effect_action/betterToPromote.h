@@ -40,7 +40,7 @@ namespace osl
 	else
 	  ac.unknownMove(from,to,state.getPieceAt(to),ptype,false,P);
       }
-      bool done() const{ return false(); }
+      bool done() const{ return false; }
     };
   } // namespace effect_action
 } // namespace osl

@@ -1,6 +1,7 @@
 #ifndef _CATEGORYFLAGS_H_
 #define _CATEGORYFLAGS_H_
-
+#include <cassert>
+#include <cstddef>
 namespace osl
 {
   namespace category

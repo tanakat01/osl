@@ -3,6 +3,7 @@
 #ifndef _ORACLEDISPROVER_TCC
 #define _ORACLEDISPROVER_TCC
 
+#include "osl/checkmate/oracleDisprover.h"
 #include "osl/checkmate/checkHashTable.h"
 #include "osl/checkmate/checkMoveGenerator.h"
 #include "osl/checkmate/checkTableUtil.h"

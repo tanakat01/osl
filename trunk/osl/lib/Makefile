@@ -24,7 +24,7 @@ OTHERFLAGS =  -w1 -DNDEBUG
 #-wp_ipo -prof_use
 endif
 else
-OTHERFLAGS = -pipe -Wall -g $(CPUOPTION)
+OTHERFLAGS = -pipe -Wall -g $(CPUOPTION) -Winvalid-pch
 ifdef DEBUG
 CXXOPTFLAGS ?= -O0 -DDEBUG  -DCHECKMATE_DEBUG
 else
@@ -39,7 +39,8 @@ endif
 
 CXXFLAGS = -DOSL_HOME=\"`pwd`/..\" $(CXXOPTFLAGS) $(OTHERFLAGS) $(PROF) $(INCLUDES)
 
-all : phony-mkdir libosl.a
+all : phony-mkdir update-headers
+	$(MAKE) libosl.a
 
 OBJS = 	\
 	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
@@ -95,9 +96,10 @@ STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \
 	twoDimensionalStatistics.o histogram.o ratio.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
-DEPS = $(patsubst %.cc,.deps/%.d,$(SRCS))
+DEPS = $(patsubst %.cc,.deps/%.cc.d,$(SRCS))
+HEADER_DEPS = $(patsubst %,.deps/%.d,$(HEADERS))
 
--include $(DEPS)
+-include $(DEPS) $(HEADER_DEPS)
 
 phony-mkdir:
 	-mkdir effect_action move_generator move_classifier \
@@ -118,7 +120,15 @@ libosl.a : $(OBJS)
 
 clean: 
 	-rm -f libosl.a $(OBJS)
-	-rm -rf .deps .objs
+	-rm -rf .deps .objs .gch
 distclean: clean 
 	rm -f *~
 
+.gch/%.h.gch: $(OSL_HOME)/include/%.h
+	if [ ! -d `dirname $@` ]; then mkdir -p `dirname $@`; fi; 
+	$(GXX) -o $@ -c $(CXX_CPP_FLAGS) $< 
+.gch/%.tcc.gch: $(OSL_HOME)/include/%.tcc
+	if [ ! -d `dirname $@` ]; then mkdir -p `dirname $@`; fi; 
+	$(GXX) -o $@ -c $(CXX_CPP_FLAGS) $< 
+
+update-headers: $(patsubst %,.gch/%.gch,$(HEADERS))

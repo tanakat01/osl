@@ -4,6 +4,9 @@
 #define _ORDEROFMOVE_H
 
 #include "osl/category/categoryEnv.h"
+#include "osl/category/categoryList.h"
+#include "osl/category/classify.h"
+#include "osl/pieceEval.h"
 #include "osl/moveLogProbVector.h"
 namespace osl
 {

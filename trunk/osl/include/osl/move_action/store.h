@@ -3,6 +3,7 @@
 #ifndef _STOREMOVEACTION_H
 #define _STOREMOVEACTION_H
 #include "osl/moveVector.h"
+#include "osl/piece.h"
 namespace osl
 {
   namespace move_action

@@ -1,6 +1,7 @@
 #ifndef _VOID_ACTION_H
 #define _VOID_ACTION_H
 
+#include "osl/piece.h"
 namespace osl
 {
   namespace move_action

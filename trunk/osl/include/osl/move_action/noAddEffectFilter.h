@@ -4,6 +4,7 @@
 #define _NOADDEFFECTFILTER_H
 
 #include "osl/simpleState.h"
+#include "osl/move_action/concept.h"
 namespace osl
 {
   namespace move_action

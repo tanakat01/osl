@@ -4,6 +4,7 @@
 #define _LIBERTYESTIMATOR_H
 
 #include "osl/piece.h"
+#include "osl/move.h"
 namespace osl
 {
   namespace checkmate

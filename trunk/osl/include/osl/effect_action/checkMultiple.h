@@ -3,6 +3,7 @@
 #ifndef _CHECKMULTIPLE_H
 #define _CHECKMULTIPLE_H
 
+#include "osl/piece.h"
 namespace osl
 {
   namespace effect_action

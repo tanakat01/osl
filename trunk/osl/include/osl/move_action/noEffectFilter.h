@@ -3,6 +3,8 @@
 #ifndef _NO_EFFECT_FILTER_H
 #define _NO_EFFECT_FILTER_H
 
+#include "osl/player.h"
+#include "osl/move_action/concept.h"
 namespace osl
 {
   namespace move_action
