@@ -60,10 +60,11 @@ BOARD_OBJS = generateAllMovesTest.o generateAddEffectMovesTest.o \
 SEARCH_OBJS = mtdfTest.o proofDisProofTest.o dualCheckMateSearcherTest.o \
 	mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \
 	mtdfCaptureCheckIDTest.o compositMtdfCaptureCheckIDTest.o mtdfdebug.o \
-	checkHashRecordTest.o oracleProverTest.o 
+	checkHashRecordTest.o oracleProverTest.o arrayCheckHashTableTest.o \
+	checkmateSearcherTest.o 
 # mtdfCaptureCheckTest.o mtdfCaptureCheckTableTest.o 
 #	
-# checkmateSearcherTest.o 
+# 
 # composit にしないと探索してもしょうがないので
 # piecePairMtdfIDTest.o 
 
