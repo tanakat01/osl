@@ -1,18 +1,13 @@
 #include <iostream>
 #include "piece.h"
 
+const NumTable numTable;
 #if 0
-const Ptype numToPtype[40]={
-  PAWN,PAWN,PAWN,PAWN,PAWN,PAWN,PAWN,PAWN,PAWN,
-  PAWN,PAWN,PAWN,PAWN,PAWN,PAWN,PAWN,PAWN,PAWN,
-  KNIGHT,KNIGHT,KNIGHT,KNIGHT,SILVER,SILVER,SILVER,SILVER,
-  GOLD,GOLD,GOLD,GOLD,KING,KING,
-  LANCE,LANCE,LANCE,LANCE,BISHOP,BISHOP,RUKE,RUKE,
-};
-#else
 const NumToPtypeTable numToPtype;
-#endif
 
+#if 1
+const NumToMaskLowTable numToMaskLow;
+#else
 // 本当は singleton patternを使って書くべきだが
 const unsigned int numToMaskLow[40]={
 #if 1
@@ -30,6 +25,8 @@ const unsigned int numToMaskLow[40]={
   0xf, 0xf, 0xf, 0xf, 
   0x30, 0x30, 0xc0, 0xc0,
 };
+#endif
+#endif
 
 const unsigned int ptypeToNum[16]={
   0,0,0,0,0,0,0,0,
@@ -53,11 +50,11 @@ std::ostream& csaShow(std::ostream& os, const Piece piece){
 #if 0
   assert( unpromote(getPtype(piece))==numToPtype[getNum(piece)] );
 #else
-  if( unpromote(getPtype(piece))!=numToPtype[getNum(piece)] ){
+  if( unpromote(getPtype(piece))!=numTable.getPtype(getNum(piece)) ){
     std::cout << piece << ",ptype=" << getPtype(piece) 
 	      << ",unpromote=" <<unpromote(getPtype(piece)) 
 	      << "num=" << getNum(piece) << ",numtoPtype=" 
-	      << numToPtype[getNum(piece)]  << std::endl;
+	      << numTable.getPtype(getNum(piece))  << std::endl;
     assert(0);
   }
 #endif
