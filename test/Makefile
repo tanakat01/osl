@@ -116,6 +116,9 @@ $(OSL_LIB_DIR)/libosl.a:
 mt%.t: mt%.t.o $(OSL_LIB_DIR)/libosl.a testOne.o search/mtdfdebug.o search/problems.o
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
 	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ testOne.o $< search/mtdfdebug.o search/problems.o $(LDFLAGS) $(LOADLIBES) 
+progressMt%.t: progressMt%.t.o $(OSL_LIB_DIR)/libosl.a testOne.o search/mtdfdebug.o search/problems.o
+	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
+	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ testOne.o $< search/mtdfdebug.o search/problems.o $(LDFLAGS) $(LOADLIBES) 
 %.t: %.t.o $(OSL_LIB_DIR)/libosl.a testOne.o
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
 	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ testOne.o $< $(LDFLAGS) $(LOADLIBES) 
