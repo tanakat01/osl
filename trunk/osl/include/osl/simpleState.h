@@ -291,13 +291,15 @@ namespace osl
      * 一手前の手が開き王手かどうか
      * 一つの駒による王手の場合はattckPieceにその駒を入れる
      * 複数の駒による王手の場合はPIECE_EMPTYを入れる
+     * fromがoffboardの時は無条件でfalseを返す
      * @param P(template) - 現在の手番(したがって, 前回のmoveはalt(P))
      * @param setPiece(template) - attackPieceに値を入れるかどうか
      */
     template<Player P,bool setPiece>
     bool lastMoveIsOpenCheck(Position from,Position kingPosition,Piece &attackPiece) const{
+      if(isOffBoard(from)) return false;
       Offset offset=directionTable.getShortOffset(positionDiff(from,kingPosition));
-      if(!isEmptyBetween(kingPosition,from,offset)) return false;
+      if(offset==OFFSET_ZERO || !isEmptyBetween(kingPosition,from,offset)) return false;
       Piece p;
       Position pos;
       for(pos=from+offset;isEmpty(p=getPieceAt(pos));pos+=offset);
@@ -327,10 +329,7 @@ namespace osl
 	  attackPiece=lastPiece;
 	return true;
       }
-      else if(!isOffBoard(lastFrom))
-	return lastMoveIsOpenCheck<P,true>(lastFrom,kingPosition,attackPiece);
-      else
-	return false;
+      return lastMoveIsOpenCheck<P,true>(lastFrom,kingPosition,attackPiece);
     }
 
     // 繰返し
