@@ -300,12 +300,15 @@ examine_moves:
     record->bestMove = &*p;
     if (pdp.isCheckmateSuccess())
     {
-      CheckmateRecorder::setLeaveReason("no-nocheckmate move found");
+      CheckmateRecorder::setLeaveReason("checkmate move found in attack");
 #ifdef CHECKMATE_DEBUG
       CheckmateRecorder::DepthTracer::stream() << p->move << "\n";
 #endif
-      record->setProofPiecesAttack(P);
-      record->template propagateCheckmate<P>(pdp);
+      if (! record->proofDisproof().isCheckmateSuccess())
+      {
+	record->setProofPiecesAttack(P);
+	record->template propagateCheckmate<P>(pdp);
+      }
       return;
     }
     sum_disproof += pdp.disproof();
