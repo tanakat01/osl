@@ -78,9 +78,6 @@ CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
 	checkmateSearcher.t.o checkmateSearcherArrayTable.t.o \
 	checkmateSearcherPlain.t.o checkmateSearcherDominanceTable.t.o \
 	analyzer/proofTreeDepth.t.o 
-NTESUKI_OBJS = idNtesukiResult.t.o idNtesukiRecord.t.o idNtesukiTable.t.o \
-        pdNtesukiResult.t.o pdNtesukiRecord.t.o pdNtesukiTable.t.o \
-	idntesuki.t.o dfpnntesuki.t.o dfpnntesukiNopass.t.o ntesukiMoveGenerator.t.o
 GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
 	gnuShogiClient.t.o repetitionCounter.t.o
 
@@ -93,7 +90,6 @@ MISC_OBJS = misc/alarm.t.o
 # qualified objects
 Q_SEARCH_OBJS = $(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
 	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
-	$(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS)) \
 	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS))
 Q_CATEGORY_OBJS = $(patsubst %.o,category/%.o,$(CATEGORY_OBJS))
 Q_OPENING_OBJS = $(patsubst %.o,record/%.o,$(OPENING_OBJS))

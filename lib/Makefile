@@ -47,7 +47,6 @@ OBJS = 	\
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
 	$(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
 	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
-	$(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS)) \
 	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS)) \
 	$(patsubst %.o,stat/%.o,$(STAT_OBJS)) \
 	$(patsubst %.o,effect_util/%.o,$(EFFECT_UTIL_OBJS)) \
@@ -97,7 +96,6 @@ CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	analyzer/treeWriter.o analyzer/recordSet.o analyzer/treeTraverser.o \
 	analyzer/proofTreeTraverser.o analyzer/disproofTreeTraverser.o \
 	analyzer/proofTreeDepth.o 
-NTESUKI_OBJS = idNtesukiResult.o idNtesukiRecord.o idNtesukiTable.o pdNtesukiRecord.o pdNtesukiTable.o ntesukiMoveGenerator.o
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
 	probOfEachCategory.o mate.o defense.o probTable.o kingEscape.o \
@@ -124,9 +122,9 @@ endif
 
 phony-mkdir:
 	-mkdir effect_action move_generator move_classifier \
-	  search search/analyzer utility ntesuki \
+	  search search/analyzer utility \
 	  checkmate checkmate/h_estimator checkmate/h_seed checkmate/analyzer \
-	  category stat record ntesuki game_playing stl > /dev/null 2>&1 
+	  category stat record game_playing stl > /dev/null 2>&1 
 
 libosl.a : $(OBJS)
 	-mkdir .objs
