@@ -38,7 +38,18 @@ namespace osl
     bool validMove() const { return logProb > 0; }
   };
   std::ostream& operator<<(std::ostream& os,MoveLogProb const& moveLogProb);
-  bool operator==(MoveLogProb const& lhs,MoveLogProb const& rhs);
+
+  inline bool operator==(MoveLogProb const& lhs,MoveLogProb const& rhs)
+  {
+    return lhs.getMove()==rhs.getMove() && lhs.getLogProb()==rhs.getLogProb();
+  }
+  inline bool operator<(MoveLogProb const& lhs,MoveLogProb const& rhs)
+  {
+    if (lhs.getMove() != rhs.getMove())
+      return lhs.getMove() < rhs.getMove();
+    return lhs.getLogProb() < rhs.getLogProb();
+  }
+
 } // namespace ostream
 
 

@@ -27,10 +27,11 @@ namespace osl
     void add(const MoveLogProb& move) {
       base_t::add(move);
     }
-    void sort()
+    void sortByProbability()
     {
-      std::stable_sort(begin(), end(), LogProbLess());
-      // need safty check: std::sort(begin(), end(), LogProbLess());
+      // std::stable_sort(begin(), end(), LogProbLess());
+      // need safty check: 
+      std::sort(begin(), end(), LogProbLess());
     }
   };
   std::ostream& operator<<(std::ostream& os,MoveLogProbVector const& mv);
