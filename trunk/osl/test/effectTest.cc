@@ -105,8 +105,8 @@ static void testFile(const std::string& fileName){
     eState.doMove(move);
     CPPUNIT_ASSERT(eState.isConsistent(true) || (std::cout << eState << std::endl, 0));
   }
-  std::cout << eState << std::endl;
-  for(unsigned int i=moves.size()-1;i>=0;i--){
+  //  std::cout << eState << std::endl;
+  for(int i=static_cast<int>(moves.size()-1);i>=0;i--){
     Move move=moves[i];
     eState.undoMove(move);
     CPPUNIT_ASSERT(eState.isConsistent(true));
