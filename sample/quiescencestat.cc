@@ -1,6 +1,7 @@
 /* quiescencestat.cc
  */
 #include "osl/search/quiescenceSearch.h"
+#include "osl/search/quiescenceSearch.tcc"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/analyzer/dotAnalyzer.h"
 #include "osl/hashEffectState.h"
