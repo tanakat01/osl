@@ -4,6 +4,7 @@
 #define _HASH_KEY_H
 
 #include "osl/piece.h"
+#include "osl/move.h"
 
 #ifndef NDEBUG
 #  define HASH_KEY_128_BIT
@@ -60,6 +61,8 @@ namespace osl
     unsigned int value(int i) const { return v[i]; }
     template<typename State>
     static HashKey calcHash(State const& state);
+
+    HashKey newHashWithMove(Move move) const;
   };
 
   std::ostream& operator<<(std::ostream& os,const HashKey& h);
@@ -73,10 +76,15 @@ namespace osl
       ;
   }
   inline bool operator<(const HashKey& l,const HashKey& r){
-    for (int i=0; i<3; ++i)
+#ifdef HASH_KEY_128_BIT
+    const int maxid = 3;
+#else
+    const int maxid = 2;
+#endif    
+    for (int i=0; i<maxid; ++i)
       if (l.value(i)!=r.value(i))
 	return l.value(i)<r.value(i);
-    return l.value(3)<r.value(3);
+    return l.value(maxid)<r.value(maxid);
   }
   inline bool operator!=(const HashKey& h1,const HashKey& h2){
     return !(h1==h2);
@@ -113,6 +121,51 @@ namespace osl
     v.setPlayer(state.getTurn());
     return v;
   }
+
+  class HashGenTable{
+    CArray2d<HashKey,POSITION_SIZE,PTYPEO_SIZE> hashKey;
+  public:
+    HashGenTable();
+    void addHashKey(HashKey& hk,Position pos,PtypeO ptypeo) const{
+      assert(isValid(pos) && isValid(ptypeo));
+      hk+=hashKey[pos][ptypeo-PTYPEO_MIN];
+    }
+    void subHashKey(HashKey& hk,Position pos,PtypeO ptypeo) const{
+      assert(isValid(pos) && isValid(ptypeo));
+      hk-=hashKey[pos][ptypeo-PTYPEO_MIN];
+    }
+  };
+  extern const HashGenTable hashGenTable;
+
+  /**
+   * hash.h から移動し、メンバ関数にする
+   */
+  inline HashKey HashKey::newHashWithMove(Move move) const
+  {
+    HashKey ret(*this);
+    Position from=getFrom(move);
+    Position to=getTo(move);
+    Ptype capturePtype=getCapturePtype(move);
+    PtypeO ptypeO=getPtypeO(move);
+    PtypeO oldPtypeO=getOldPtypeO(move) ;
+    if(capturePtype!=PTYPE_EMPTY){
+      PtypeO capturePtypeO=newPtypeO(alt(getPlayer(move)),capturePtype);
+      PtypeO capturedPtypeO=captured(capturePtypeO);
+
+      hashGenTable.subHashKey(ret,to,capturePtypeO);
+      hashGenTable.addHashKey(ret,OFFBOARD,capturedPtypeO);
+
+      hashGenTable.subHashKey(ret,from,oldPtypeO);
+      hashGenTable.addHashKey(ret,to,ptypeO);
+    }
+    else{
+      hashGenTable.subHashKey(ret,from,oldPtypeO);
+      hashGenTable.addHashKey(ret,to,ptypeO);
+    }
+    ret.xorPlayer();
+    return ret;
+  }
+  
 } // namespace osl
 
 #if __GNUG__ >= 3
