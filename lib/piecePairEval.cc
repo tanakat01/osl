@@ -40,7 +40,11 @@ void osl::PiecePairEvalTable::loadFromTextFile(const char *filename) const
   for (unsigned int i=0; i<maxPairIndex; ++i)
   {
     is >> values[i];
-
+    if (values[i])
+    {
+      int sign = (values[i] >= 0) ? 1 : -1;
+      values[i] = sign*std::max(1, static_cast<int>(log(abs(values[i])))); 
+    }
     // スケーリングのための統計情報 avarage は必要ないが参考に
     const int absVal = abs(values[i]);
     if (absMax < absVal)
@@ -67,9 +71,13 @@ void osl::PiecePairEvalTable::loadFromTextFile(const char *filename) const
 	    << " / " << maxPairIndex << " = " << (double)overTwentyEntries/maxPairIndex << "\n";
   for (unsigned int i=0; i<maxPairIndex; ++i)
   {
-    values[i] /= 10; // log でも取る? static_cast<int>(values[i]*EvalTraits<WHITE>::minusInfty/absMax);
     if (values[i] % 2)
-      values[i] += 1;
+    {
+      if (values[i] > 0)
+	values[i] += 1;
+      else
+	values[i] -= 1;
+    }
   }
 }
 
