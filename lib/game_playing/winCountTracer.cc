@@ -19,18 +19,24 @@ void osl::game_playing::
 WinCountTracer::update(Move move)
 {
   state_stack.push(state_index);
-  if (move.player() == turn)
+  assert(move.player() == turn);
+  changeTurn(turn);
+  if (! isOutOfBook())
   {
-    changeTurn(turn);
-    vector<record::opening::OBMove> moves = book.getMoves(state_index);
+    const vector<record::opening::OBMove>& moves = book.getMoves(state_index);
     for (size_t i=0; i<moves.size(); i++)
     {
       if(moves[i].getMove() == move)
       {
-	state_index=moves[i].getStateIndex();
+	state_index = moves[i].getStateIndex();
+	if (verbose)
+	  std::cerr << "book: " 
+		    << state_stack.top() << "->" << state_index << "\n";
 	return;
       }
     }
+    if (verbose)
+      std::cerr << "book: end" << "\n";
   }
   state_index = -1;
 }
@@ -40,9 +46,16 @@ WinCountTracer::popMove()
 {
   state_index = state_stack.top();
   state_stack.pop();
+  changeTurn(turn);
 }
 
-osl::Move osl::game_playing::
+bool osl::game_playing::
+WinCountTracer::isOutOfBook() const
+{
+  return state_index < 0; 
+}
+
+const osl::Move osl::game_playing::
 WinCountTracer::selectMove() const
 {
   assert(randomness >= 0);
@@ -54,8 +67,10 @@ WinCountTracer::selectMove() const
   {
     Move move=moves[index].getMove();
     const int curIndex = moves[index].getStateIndex();
-    const int winNum = book.getWinCount(curIndex) + (random() % randomness);
-    const int loseNum = book.getLoseCount(curIndex) + (random() % randomness);
+    const int winNum = (book.getWinCount(curIndex)
+			+ (randomness ? (random() % randomness) : 0));
+    const int loseNum = (book.getLoseCount(curIndex)
+			+ (randomness ? (random() % randomness) : 0));
     if (verbose)
       std::cerr << move << "," << winNum << "/" << loseNum << std::endl;
     if (turn == BLACK) 

@@ -25,17 +25,21 @@ GnuShogiClient::readAndProcessCommand()
 {
   std::string line;
   std::getline(is, line);
+  if (! is)
+  {
+    throw EndGame();
+  }
+
   if (line == "undo")
   {
-    state.popMove();
-    logger.popMove();
+    popMove();
     return;
   }
   if (line == "force")
   {
     setComputerPlayer(BLACK, false);
     setComputerPlayer(WHITE, false);
-    logger.writeLine("%CHUDAN");
+    logger.breakGame();
     return;
   }
   if ((line == "black"))
@@ -54,20 +58,16 @@ GnuShogiClient::readAndProcessCommand()
   if (isdigit(line[0]) || line[1] == '*') // FIXME
   {
     const long op_think_time = csa_time.makeOpMove();
-    std::cerr << line 
-	      << "\nOp used:\t" << op_think_time << std::endl;
     const Move op_move=record::psn::strToMove(line, state.state());
-    if (! state.state().isValidMove(op_move, true))
+    if (! state.state().isValidMove(op_move))
     {
-      std::cerr << "Illegal move " << std::endl;
       return;
     }
     const Sennichite result = pushMove(op_move, op_think_time);
     if (result != NORMAL)
     {
       os << "%SENNICHITE" << std::endl; // TODO
-      logger.writeLine("%SENNICHITE");
-      std::cerr << "ÀéÆü¼ê" << std::endl;
+      logger.endByRepetition();
       throw EndGame();
     }
     return;
@@ -82,23 +82,19 @@ void osl::game_playing::
 GnuShogiClient::processComputerMove(Move best_move, int my_think_time)
 {
   if ((best_move.isPass())
-      || (! state.state().isValidMove(best_move, true)))
+      || (! state.state().isValidMove(best_move)))
   {
     os << ((alt(state.state().getTurn()) == BLACK) ? "Black" : "White")
 	      << " mates!\n";
-    logger.writeLine("%TORYO");
-    return;
+    logger.resign();
+    throw EndGame();
   }
 
-  std::cerr << "Chose:\t" << record::psn::show(best_move) << std::endl;
   const int ply = state.ply();
   os << ply << ". ... " << record::psn::show(best_move)
 	    << "  " << csa_time.getMyLeft() << std::endl << std::flush;
 
   const Sennichite result = pushMove(best_move, my_think_time);
-  std::cerr << "Used:\t" << my_think_time << std::endl;
-  std::cerr << "Time Left:\t" << csa_time.getMyLeft() << std::endl;
-
   if (result != NORMAL)
     throw EndGame();
 }

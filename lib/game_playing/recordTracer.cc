@@ -1,0 +1,56 @@
+/* recordTracer.cc
+ */
+#include "osl/game_playing/recordTracer.h"
+
+osl::game_playing::
+RecordTracer::RecordTracer(const vector<Move>& m)
+  : moves(m)
+{
+  state_index.push(moves.empty() ? -1 : 0);
+}
+
+osl::game_playing::
+RecordTracer::~RecordTracer()
+{
+}
+
+void osl::game_playing::
+RecordTracer::update(Move move)
+{
+  if ((! isOutOfBook())
+      && (move == moves.at(stateIndex())))
+  {
+    const size_t next_index = stateIndex()+1;
+    if (next_index < moves.size())
+    {
+      state_index.push(next_index);
+      return;
+    }
+  }
+  state_index.push(-1);
+}
+
+const osl::Move osl::game_playing::
+RecordTracer::selectMove() const
+{
+  if (isOutOfBook())
+    return Move::PASS();
+  return moves.at(stateIndex());
+}
+
+bool osl::game_playing::
+RecordTracer::isOutOfBook() const 
+{
+  return stateIndex() < 0; 
+}
+void osl::game_playing::
+RecordTracer::popMove()
+{
+  state_index.pop();
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

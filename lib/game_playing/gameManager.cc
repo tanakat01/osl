@@ -25,7 +25,7 @@ const osl::Move osl::game_playing::
 GameManager::computerMove(int& seconds)
 {
   const Move best_move
-    = players[state.state().getTurn()]->selectBestMove(state);
+    = player(state.state().getTurn())->selectBestMove(state);
   seconds = csa_time.makeMyMove();
   return best_move;
 }
@@ -33,9 +33,25 @@ GameManager::computerMove(int& seconds)
 osl::Sennichite osl::game_playing::
 GameManager::pushMove(Move move, int seconds)
 {
+  assert(state.state().isValidMove(move));
   logger.pushMove(move, seconds);
   const Sennichite result = state.pushMove(move);
+  if (player(BLACK))
+    player(BLACK)->pushMove(move);
+  if (player(WHITE))
+    player(WHITE)->pushMove(move);
   return result;
+}
+
+void osl::game_playing::
+GameManager::popMove()
+{
+  logger.popMove();
+  state.popMove();
+  if (player(BLACK))
+    player(BLACK)->popMove();
+  if (player(WHITE))
+    player(WHITE)->popMove();
 }
 
 /* ------------------------------------------------------------------------- */

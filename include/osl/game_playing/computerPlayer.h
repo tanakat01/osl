@@ -1,7 +1,7 @@
 /* computerPlayer.h
  */
-#ifndef _COMPUTERPLAYER_H
-#define _COMPUTERPLAYER_H
+#ifndef GAME_PLAYING_COMPUTERPLAYER_H
+#define GAME_PLAYING_COMPUTERPLAYER_H
 
 #include "osl/move.h"
 #include <boost/scoped_ptr.hpp>
@@ -10,7 +10,6 @@ namespace osl
   namespace game_playing
   {
     class GameState;
-    class OpeningBookTracer;
     class ComputerPlayer
     {
     public:
@@ -20,7 +19,22 @@ namespace osl
       virtual const Move selectBestMove(const GameState&)=0;
     };
 
-    class RandomPlayer
+    /**
+     * 常に投了する
+     */
+    class ResignPlayer : public ComputerPlayer
+    {
+    public:
+      ~ResignPlayer();
+      void pushMove(Move m);
+      void popMove();
+      const Move selectBestMove(const GameState&);
+    };
+
+    /**
+     * 合法手をランダムに指す
+     */
+    class RandomPlayer : public ComputerPlayer
     {
     public:
       ~RandomPlayer();
@@ -29,37 +43,10 @@ namespace osl
       const Move selectBestMove(const GameState&);
     };
 
-    class MtdfPlayer : public ComputerPlayer
-    {
-      int limit;
-      int node_limit;
-      int table_size;
-    public:
-      MtdfPlayer();
-      ~MtdfPlayer();
-      void pushMove(Move m);
-      void popMove();
-      const Move selectBestMove(const GameState&);
-    };
-
-    class ComputerPlayerWithBook : public ComputerPlayer
-    {
-      boost::scoped_ptr<OpeningBookTracer> book;
-      boost::scoped_ptr<ComputerPlayer> searcher;
-    public:
-      /** 所有権移転: new したものを渡すこと */
-      ComputerPlayerWithBook(OpeningBookTracer*, ComputerPlayer*);
-      ~ComputerPlayerWithBook();
-      void pushMove(Move m);
-      void popMove();
-      const Move selectBestMove(const GameState&);
-    };
-
-    
   } // namespace game_playing
 } // namespace osl
 
-#endif /* _COMPUTERPLAYER_H */
+#endif /* GAME_PLAYING_COMPUTERPLAYER_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

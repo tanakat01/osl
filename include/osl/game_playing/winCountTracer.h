@@ -36,10 +36,10 @@ namespace osl
       explicit WinCountTracer(WinCountBook&, 
 			      int randomness=0, bool verbose=false);
       void update(Move);
-      Move selectMove() const;
+      const Move selectMove() const;
 
-      int getStateIndex() const { return state_index; }
-      bool isOutOfBook() const { return state_index < 0; }
+      int stateIndex() const { return state_index; }
+      bool isOutOfBook() const;
       void popMove();
     };
   } // namespace game_playing

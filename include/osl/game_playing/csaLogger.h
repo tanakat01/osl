@@ -24,8 +24,13 @@ namespace osl
 		const SimpleState& state);
       void pushMove(const Move& move, int seconds);
       void popMove();
-      void writeLine(const char *line);
       void writeComment(const char *comment);
+      void resign();
+      void inputError();
+      void breakGame();
+      void endByRepetition();
+    private:
+      void writeLine(const char *line);
     };
 
   } // namespace game_playing

@@ -21,7 +21,7 @@ void printNextMoves(WinCountBook& book, WinCountTracer& tracer,
 		    SimpleState* state)
 {
   std::cout << "<moves>" << std::endl;
-  vector<OBMove> moves = book.getMoves(tracer.getStateIndex());
+  vector<OBMove> moves = book.getMoves(tracer.stateIndex());
   if (moves.size() == 0)
     {
       std::cout << "No more moves in the book" << std::endl;
@@ -31,7 +31,7 @@ void printNextMoves(WinCountBook& book, WinCountTracer& tracer,
     {
       std::cout << "<move>" << std::endl;
       std::cout << psn::show(moves[i].getMove()) << std::endl;
-      printStats(book, moves[i].getStateIndex());
+      printStats(book, moves[i].stateIndex());
 
       if (state != NULL)
 	{
@@ -118,7 +118,7 @@ int main(int argc, char **argv)
     }
 
   std::cout << "<total>" << std::endl;
-  printStats(book, tracer.getStateIndex());
+  printStats(book, tracer.stateIndex());
   if (showBoards)
     {
       std::cout << "<board>" << std::endl;

@@ -24,6 +24,11 @@ namespace osl
       GameState& state;
       CsaLogger& logger;
       CsaTime csa_time;
+
+      ComputerPlayer *player(Player turn) const
+      {
+	return players[playerToIndex(turn)];
+      }
     public:
       struct EndGame {};
       /**
@@ -38,12 +43,13 @@ namespace osl
       }
       bool isComputer(Player turn) const 
       {
-	return computers[playerToIndex(turn)] && players[playerToIndex(turn)]; 
+	return computers[playerToIndex(turn)] && player(turn); 
       }
       const Move computerMove(int& seconds);
       int eval(Player turn, Move m);
     protected:
       Sennichite pushMove(Move, int seconds);
+      void popMove();
     };
 
   } // namespace game_playing
