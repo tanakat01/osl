@@ -7,7 +7,7 @@
 CXX      = g++
 # CXX = icc
 #
-# type make RELEASE=yes to build optimized library
+# type (cd osl/release; make) build optimized library
 ifdef RELEASE
 else
 DEBUG = true
