@@ -61,13 +61,17 @@ namespace osl{
     Piece pieces[PIECE_SIZE];
     // for test
     int counter;
-    Trail trail;
     
+    Trail trail;
     public:
+    typedef typename Trail::ptr TrailPtr;
+    TrailPtr getPtr() const{return trail.getPtr();}
+    void unwind(TrailPtr ptr){ trail.unwind(ptr); }
+
     // 生成に関するもの
     explicit SimpleState();
-    template<typename OtherXmask>
-      explicit SimpleState<Xmask,Trail>(const SimpleState<OtherXmask,Trail>& otherstate);
+    template<typename OtherXmask,typename OtherTrail>
+      explicit SimpleState<Xmask,Trail>(const SimpleState<OtherXmask,OtherTrail>& otherstate);
     void init();
     // setter getter
     Piece getPieceOf(int num) const;
@@ -134,8 +138,8 @@ namespace osl{
   
   
   template<typename Xmask, typename Trail>
-    template<typename OtherXmask>
-    inline SimpleState<Xmask,Trail>::SimpleState(const SimpleState<OtherXmask,Trail>& state){
+    template<typename OtherXmask,typename OtherTrail>
+    inline SimpleState<Xmask,Trail>::SimpleState(const SimpleState<OtherXmask,OtherTrail>& state){
     turn=state.getTurn();
     onBoardMask[0]=state.getOnBoardMask(0);
     onBoardMask[1]=state.getOnBoardMask(1);

@@ -22,6 +22,10 @@ namespace osl {
       return s1.state!=s2.state;
     }
   public:
+    typedef typename State::TrailPtr TrailPtr;
+    TrailPtr getPtr() const{return state.getPtr();}
+    void unwind(TrailPtr ptr){ state.unwind(ptr); }
+
     //    explicit EffectState();
     explicit EffectState(State& st):state(st){
     }

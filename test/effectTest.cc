@@ -75,8 +75,13 @@ void effectTest::testShow(){
       ptypeOToEffectPass.getEffectPass(ptypeO) << std::endl;
   }
 }
+
+typedef SimpleState<BitXmask,ArrayTrail> BitTrailState;
+
 typedef EffectState<BitSimpleState,NullPieceEffect> PieceEffectState;
 typedef EffectState<BitSimpleState,NullBoardEffect> BoardEffectState;
+typedef EffectState<BitTrailState,NullBoardEffect> BoardTrailState;
+
 typedef EffectState<BitSimpleState,NumBitmapEffectTable<BitSimpleState> > NumEffectState;
 typedef EffectState<BitSimpleState,NumSimpleEffectTable<BitSimpleState> > NumSimpleState;
 typedef EffectState<BitSimpleState,RotBitmap<BitSimpleState> > RotEffectState;
@@ -285,6 +290,27 @@ static void timeMovesRec(char *msg, State& state,const std::vector<osl::Move>& m
 }
 
 template<class State>
+static void timeMovesTrailRecSub(State& state,const std::vector<osl::Move>& moves,int index,int limit){
+  if(index>=limit) return;
+  Move move=moves[index];
+  typename State::TrailPtr p=state.getPtr(); 
+  //  BitSimpleState::TrailType tr0;
+  //  EffectState<BitSimpleState,NullBoardEffect>::TrailType tr1; 
+  //  BoardTrailState::TrailType tr2; 
+  //  typename State::TrailType tr3;
+  state.doMove(move);
+  timeMovesRecSub(state,moves,index+1,limit);
+  state.unwind(p);
+}
+
+template<class State>
+static void timeMovesTrailRec(char *msg, State& state,const std::vector<osl::Move>& moves){
+  clock_start();
+  timeMovesTrailRecSub(state,moves,0,moves.size());
+  clock_stop(msg,moves.size());
+}
+
+template<class State>
 static void timeMovesEffect(char *msg, State& state,const std::vector<osl::Move>& moves){
   int count=0;
   clock_start();
@@ -314,13 +340,20 @@ static void testFileSpeed(const std::string& fileName){
   std::vector<osl::Move> moves=rec.getMoves();
 
   PieceEffectState pState(state);
-  timeMovesRec<PieceEffectState>("PieceEffectStateRec",pState,moves);
-
   //  PieceEffectState pState(state);
   timeMoves<PieceEffectState>("PieceEffectState",pState,moves);
 
   BoardEffectState bState(state);
   timeMoves<BoardEffectState>("BoardEffectState",bState,moves);
+
+  timeMovesRec<BoardEffectState>("BoardEffectStateRec",bState,moves);
+
+  typedef SimpleState<BitXmask,ArrayTrail> BitTrailState;
+  BitTrailState bts(state);
+  BoardTrailState btState(bts);
+  timeMovesTrailRec<BoardTrailState>("BoardTrailStateRec",btState,moves);
+
+
 
   NumEffectState eState(state);
   timeMoves<NumEffectState>("NumEffectState",eState,moves);
