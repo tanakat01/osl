@@ -131,8 +131,8 @@ testSearch: $(Q_SEARCH_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(LDFLAGS) -o $@ $(Q_SEARCH_OBJS) testAll.o $(LOADLIBES) 
 testCategory: $(Q_CATEGORY_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(LDFLAGS) -o $@ $(Q_CATEGORY_OBJS) testAll.o $(LOADLIBES) 
-testOpening: $(OPENING_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
-	$(CXX) $(LDFLAGS) -o $@ $(OPENING_OBJS) testAll.o  $(LOADLIBES) 
+testOpening: $(Q_OPENING_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(LDFLAGS) -o $@ $(Q_OPENING_OBJS) testAll.o  $(LOADLIBES) 
 
 light-clean:
 	-rm -rf .deps 
