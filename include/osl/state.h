@@ -7,7 +7,6 @@
 #include "move.h"
 #include "player.h"
 #include "loki.h"
-#include "trail.h"
 #include "handicap.h"
 #include <iostream>
 namespace osl{
@@ -885,6 +884,5 @@ namespace osl{
     return os;
   }
   
-  typedef SimpleState<BitXmask,NullTrail> BitSimpleState;
 }
 #endif /* _STATE_H */

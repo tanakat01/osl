@@ -1,5 +1,6 @@
 #include "boardTest.h"
 #include "osl/board.h"
+#include "osl/bitXmask.h"
 #include <iomanip>
 #include <iostream>
 using namespace osl;

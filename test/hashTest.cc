@@ -1,5 +1,5 @@
 #include "hashTest.h"
-#include "osl/hash.h"
+#include "osl/simpleHashState.h"
 #include "osl/record.h"
 #include "osl/csa.h"
 #include <fstream>

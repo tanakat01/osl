@@ -5,7 +5,6 @@
 #include "osl/ptype.h"
 #include "osl/piece.h"
 #include "osl/move.h"
-#include "osl/state.h"
 
 #include <iostream>
 
@@ -175,8 +174,6 @@ namespace osl{
     bool isConsistent(bool showError=true) const;
     void print(std::ostream&) const;
   };
-
-  typedef HashState<BitSimpleState,HashKey> SimpleHashState;
 }
 #if __GNUG__ >= 3
 using namespace __gnu_cxx;
