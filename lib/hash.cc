@@ -2,8 +2,8 @@
 #include <boost/random/mersenne_twister.hpp>
 #include <iomanip>
 
-namespace osl{
-
+namespace osl
+{
   static boost::mt11213b mtRandom;
   const HashGenTable hashGenTable;
 
@@ -16,40 +16,43 @@ namespace osl{
 #endif
     return os << ':' << std::setbase(10);
   }
+} // namespace osl
 
-  void osl::HashKey::setRandom(){
-    v[0]=((unsigned int)mtRandom() & (~1)); // 下位一ビットは手番用途に開けておく
-    v[1]=(unsigned int)mtRandom(); 
-    v[2]=0;			// reserved for PieceStand
+void osl::HashKey::setRandom()
+{
+  v[0]=((unsigned int)mtRandom() & (~1)); // 下位一ビットは手番用途に開けておく
+  v[1]=(unsigned int)mtRandom(); 
+  v[2]=0;			// reserved for PieceStand
 #ifdef HASH_KEY_128_BIT
-    v[3]=(unsigned int)mtRandom();
+  v[3]=(unsigned int)mtRandom();
 #endif
-  }
+}
 
-  osl::HashGenTable::HashGenTable(){
-    for(int j=0;j<PTYPEO_SIZE;j++)
+osl::HashGenTable::HashGenTable()
+{
+  for(int j=0;j<PTYPEO_SIZE;j++)
+  {
+    const PtypeO pjo = (PtypeO)(j+PTYPEO_MIN);
+    for(int i=0;i<POSITION_SIZE;i++)
     {
-      const PtypeO pjo = (PtypeO)(j+PTYPEO_MIN);
-      for(int i=0;i<POSITION_SIZE;i++)
+      if ((Position)i == OFFBOARD)
       {
-	if ((Position)i == OFFBOARD)
+	const Ptype pj = getPtype(pjo);
+	if (isBasic(pj) && (getOwner(pjo) == BLACK))
 	{
-	  const Ptype pj = getPtype(pjo);
-	  if (isBasic(pj) && (getOwner(pjo) == BLACK))
-	  {
-	    PieceStand stand;
-	    stand.add(pj);
-	    hashKey[i][j] = HashKey(0,0,stand.getFlags(),0);
-	  }
+	  PieceStand stand;
+	  stand.add(pj);
+	  hashKey[i][j] = HashKey(0,0,stand.getFlags(),0);
 	}
-	else
-	{
-	  hashKey[i][j].setRandom();
-	}
+      }
+      else
+      {
+	hashKey[i][j].setRandom();
       }
     }
   }
 }
+
 
 // ;;; Local Variables:
 // ;;; mode:c++

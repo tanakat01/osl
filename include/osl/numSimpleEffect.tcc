@@ -385,8 +385,7 @@ namespace osl
     int num, numIndex, numLow;
     bool pawnDrop;
   public:
-    DoUndoMoveLockDrop(state_t& s, 
-		       Position t, Ptype ptype)
+    DoUndoMoveLockDrop(state_t& s, Position t, Ptype ptype)
       : state(s), to(t)
     {
       ApplyDoUndoDropMove<NumSimpleEffect<BaseState> >::
@@ -419,8 +418,7 @@ namespace osl
     Ptype capturePtype;
     bool pawnPromotion, pawnCapture;
   public:
-    DoUndoMoveLockCapture(state_t& s,
-			  Position f, Position t, Piece target,
+    DoUndoMoveLockCapture(state_t& s, Position f, Position t, Piece target,
 			  int promoteMask)
       : state(s), from(f), to(t)
     {
