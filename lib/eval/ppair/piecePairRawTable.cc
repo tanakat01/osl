@@ -20,7 +20,8 @@ namespace osl
 			  == 0);
       BOOST_STATIC_ASSERT(PiecePairEvalBase::ROUND_UP >= 2);
 
-      template class PiecePairEval<PiecePairRawTable>;
+      template class PiecePairEvalTableBase<PiecePairRawTable>;
+      template class PiecePairEval<PiecePairRawEval,PiecePairRawTable>;
     } // namespace ppair
   } // namespace eval
 } // namespace osl

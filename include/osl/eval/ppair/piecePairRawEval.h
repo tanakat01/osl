@@ -35,10 +35,10 @@ namespace osl
       /**
        * 関係の価値は[-127,127]点の評価関数.
        */
-      class PiecePairRawEval : public PiecePairEval<PiecePairRawTable>
+      class PiecePairRawEval : public PiecePairEval<PiecePairRawEval,PiecePairRawTable>
       {
       public:
-	typedef PiecePairEval<PiecePairRawTable> base_t;
+	typedef PiecePairEval<PiecePairRawEval,PiecePairRawTable> base_t;
 	explicit PiecePairRawEval(const SimpleState& state) 
 	  : base_t(state)
 	{

@@ -5,6 +5,7 @@
 
 #include "osl/eval/ppair/piecePairEval.h"
 #include "osl/eval/ppair/piecePairTable.h"
+#include "osl/eval/pieceEval.h"
 
 namespace osl
 {
@@ -29,15 +30,35 @@ namespace osl
 
       /**
        * 評価関数: PiecePairRawEval + PieceEval の点数を加えたもの
+       * - 持駒の点数は表以外で管理 (同じ種類の駒を複数もっていると問題が起こるため)
        */
-      class PiecePairPieceEval : public PiecePairEval<PiecePairPieceTable>
+      class PiecePairPieceEval : public PiecePairEval<PiecePairPieceEval,PiecePairPieceTable>
       {
       public:
-	typedef PiecePairEval<PiecePairPieceTable> base_t;
+	typedef PiecePairEval<PiecePairPieceEval, PiecePairPieceTable> base_t;
 	explicit PiecePairPieceEval(const SimpleState& state) 
 	  : base_t(state)
 	{
+	  for (int i=0; i<Piece::SIZE; i++) 
+	  {
+	    const Piece piece = state.getPieceOf(i);
+	    if (piece.isOnBoard())
+	      continue;
+	    base_t::val += Ptype_Eval_Table.value(piece.ptypeO());
+	  }
 	}
+	static int diffAfterDropMove(const SimpleState& state,Position to,PtypeO ptypeo)
+	{
+	  return base_t::diffAfterDropMove(state,to,ptypeo) - Ptype_Eval_Table.value(ptypeo);
+	}
+	static int diffAfterCaptureMove(const SimpleState& state,
+					Position from, Position to, 
+					PtypeO victim,int promote_mask)
+	{
+	  return base_t::diffAfterCaptureMove(state,from,to,victim,promote_mask) 
+	    - Ptype_Eval_Table.value(unpromote(victim));
+	}
+	static void setValues(const SimpleState&, container::PieceValues&);
       };
     } // namespace ppair
     using ppair::PiecePairPieceTable;

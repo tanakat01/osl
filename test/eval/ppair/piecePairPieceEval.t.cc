@@ -89,7 +89,7 @@ void PiecePairPieceEvalTest::testValues()
     PiecePairPieceEval sum_eval(state);
     PiecePairPieceEval::setValues(state, values);
     
-    // 1/2 の切り捨てがあるので合計が一致するてゃ限らない
+    // 1/2 の切り捨てがあるので合計が一致するとは限らない
     CPPUNIT_ASSERT((sum_eval.rawValue() - values.sum()) < 40);
     
     for (unsigned int i=0; i<moves.size(); i++)
@@ -141,6 +141,11 @@ void PiecePairPieceEvalTest::testSum()
 	std::cerr << state << "\n";
 	std::cerr << piece_eval.value() << " + " << raw_eval.rawValue()
 		  << " != " << sum_eval.rawValue();
+	PieceValues values;
+	PiecePairPieceEval::setValues(state, values);
+	PiecePairPieceEval::showValues(std::cerr, state, values);
+	PiecePairRawEval::setValues(state, values);
+	PiecePairRawEval::showValues(std::cerr, state, values);
       }
       CPPUNIT_ASSERT_EQUAL(piece_eval.value() + raw_eval.rawValue(),
 			   sum_eval.rawValue());

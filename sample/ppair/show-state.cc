@@ -59,38 +59,7 @@ int main(int argc, char **argv)
 
 void showValues(const SimpleState& state, const PieceValues& values)
 {
-  std::cout << state;
-  for (int y=1;y<=9;y++) {
-    std::cout << y;  
-    for (int x=9;x>0;x--) {
-      const Piece piece = state.getPieceOnBoard(Position(x,y));
-      std::cout << std::setw(6);
-      if (piece.isEmpty())
-	std::cout << 0;
-      else
-	std::cout << values[piece.number()];
-    }
-    std::cout << std::endl;
-  }
-  std::cout << "black stand: ";
-  for (int i=0; i<Piece::SIZE; ++i)
-  {
-    const Piece piece = state.getPieceOf(i);
-    if ((piece.owner() == BLACK)
-	&& (piece.position().isPieceStand()))
-      std::cout << piece.ptype() << " " << values[piece.number()] << " ";
-  }
-  std::cout << "\n";
-  std::cout << "white stand: ";
-  for (int i=0; i<Piece::SIZE; ++i)
-  {
-    const Piece piece = state.getPieceOf(i);
-    if ((piece.owner() == WHITE)
-	&& (piece.position().isPieceStand()))
-      std::cout << piece.ptype() << " " << values[piece.number()] << " ";
-  }
-  std::cout << "\n";
-  std::cout << "total: " << values.sum() << "\n";
+  PiecePairEvalBase::showValues(std::cout, state, values);
 }
 
 void show(const SimpleState& state)
