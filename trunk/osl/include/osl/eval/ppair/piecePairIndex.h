@@ -10,84 +10,89 @@ namespace osl
 {
   namespace eval
   {
-    /**
-     * PiecePairEvalTable の添字計算
-     */
-    struct PiecePairIndex
+    namespace ppair
     {
-      static const unsigned int maxPositionIndex = 82;
-      static const unsigned int maxPtypeOIndex = PTYPEO_SIZE;
-      static const unsigned int maxPieceIndex = maxPositionIndex*maxPtypeOIndex;
-      static const unsigned int maxPairIndex = maxPieceIndex*maxPieceIndex;
+      /**
+       * PiecePairEvalTable の添字計算
+       */
+      struct PiecePairIndex
+      {
+	static const unsigned int maxPositionIndex = 82;
+	static const unsigned int maxPtypeOIndex = PTYPEO_SIZE;
+	static const unsigned int maxPieceIndex = maxPositionIndex*maxPtypeOIndex;
+	static const unsigned int maxPairIndex = maxPieceIndex*maxPieceIndex;
 
-      static unsigned int indexOf(unsigned int i1, unsigned int i2)
-      {
-	assert(i1 < maxPieceIndex);
-	assert(i2 < maxPieceIndex);
-	return i1*maxPieceIndex + i2;
-      }
-      static unsigned int canonicalIndexOf(unsigned int i1, unsigned int i2)
-      {
-	if (i1 > i2)
-	  std::swap(i1,i2);
-	return indexOf(i1,i2);
-      }
-      /** 逆変換 */
-      static void meltIndex(size_t index, 
-			    size_t& i1, size_t& i2)
-      {
-	i1 = index / maxPieceIndex;
-	i2 = index % maxPieceIndex;
-      }
-      static unsigned int positionIndexOf(Position pos)
-      {
-	unsigned int result = PositionCompressor::compress(pos);
-	assert(result < maxPositionIndex);
-	return result;
-      }
-      static unsigned int ptypeOIndexOf(PtypeO ptypeo)
-      {
-	return ptypeo - PTYPEO_MIN;
-      }
-      static unsigned int indexOf(Position pos, PtypeO ptypeo)
-      {
-	const int result = ptypeOIndexOf(ptypeo)
-	  + maxPtypeOIndex*positionIndexOf(pos);
-	return result;
-      }
-      /** 逆変換 */
-      static void meltIndex(size_t index, Position& pos, PtypeO& ptypeo)
-      {
-	ptypeo = static_cast<PtypeO>((index % maxPtypeOIndex)+PTYPEO_MIN);
-	pos    = PositionCompressor::melt(index / maxPtypeOIndex);
-      }
+	static unsigned int indexOf(unsigned int i1, unsigned int i2)
+	{
+	  assert(i1 < maxPieceIndex);
+	  assert(i2 < maxPieceIndex);
+	  return i1*maxPieceIndex + i2;
+	}
+	static unsigned int canonicalIndexOf(unsigned int i1, unsigned int i2)
+	{
+	  if (i1 > i2)
+	    std::swap(i1,i2);
+	  return indexOf(i1,i2);
+	}
+	/** 逆変換 */
+	static void meltIndex(size_t index, 
+			      size_t& i1, size_t& i2)
+	{
+	  i1 = index / maxPieceIndex;
+	  i2 = index % maxPieceIndex;
+	}
+	static unsigned int positionIndexOf(Position pos)
+	{
+	  unsigned int result = PositionCompressor::compress(pos);
+	  assert(result < maxPositionIndex);
+	  return result;
+	}
+	static unsigned int ptypeOIndexOf(PtypeO ptypeo)
+	{
+	  return ptypeo - PTYPEO_MIN;
+	}
+	static unsigned int indexOf(Position pos, PtypeO ptypeo)
+	{
+	  const int result = ptypeOIndexOf(ptypeo)
+	    + maxPtypeOIndex*positionIndexOf(pos);
+	  return result;
+	}
+	/** 逆変換 */
+	static void meltIndex(size_t index, Position& pos, PtypeO& ptypeo)
+	{
+	  ptypeo = static_cast<PtypeO>((index % maxPtypeOIndex)+PTYPEO_MIN);
+	  pos    = PositionCompressor::melt(index / maxPtypeOIndex);
+	}
 
-      static unsigned int indexOf(Piece piece)
-      {
-	return indexOf(piece.position(), piece.ptypeO());
-      }
-      static unsigned int indexOf(Piece p1, Piece p2)
-      {
-	return indexOf(indexOf(p1), indexOf(p2));
-      }
+	static unsigned int indexOf(Piece piece)
+	{
+	  return indexOf(piece.position(), piece.ptypeO());
+	}
+	static unsigned int indexOf(Piece p1, Piece p2)
+	{
+	  return indexOf(indexOf(p1), indexOf(p2));
+	}
 
-      static unsigned int indexOfPieceNum(const SimpleState& s, int id)
-      {
-	return indexOf(s.getPieceOf(id));
-      }
+	static unsigned int indexOfPieceNum(const SimpleState& s, int id)
+	{
+	  return indexOf(s.getPieceOf(id));
+	}
 
 
-      /** 全ての関係についてfを実行する．重複する関係は訪れない */
-      template <class F>
-      static void forEachRelation(F f);
-    };
+	/** 全ての関係についてfを実行する．重複する関係は訪れない */
+	template <class F>
+	static void forEachRelation(F f);
+      };
     
+    } // namespace ppair
+    using ppair::PiecePairIndex;
   } // namespace eval
 } // namespace osl
 
 
 template <class F>
-void osl::eval::PiecePairIndex::forEachRelation(F f)
+void osl::eval::ppair::
+PiecePairIndex::forEachRelation(F f)
 {
   for (int x=1; x<=9; ++x)
   {

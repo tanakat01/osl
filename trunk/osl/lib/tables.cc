@@ -2,11 +2,11 @@
 #include "osl/direction.h"
 #include "osl/effect/liberty8Table.h"
 #include "osl/pieceTable.h"
-#include "osl/eval/pieceEval.h"
 #include "osl/hash/hashKey.h"
 
 #include "osl/move_generator/addEffectTable.h"
-#include "osl/eval/piecePairEval.h"
+#include "osl/eval/pieceEval.h"
+#include "osl/eval/ppair/piecePairRawEval.h"
 #include "osl/progress/ptypeProgress.h"
 #include "osl/pathEncoding.h"
 #include "osl/effect/moveSignature.h"
@@ -100,7 +100,7 @@ namespace osl
 
   const effect::MoveSignatureTable effect::Move_Signature_Table;
   const PathEncodingTable Path_Encoding_Table;
-  const eval::PiecePairRawTable eval::PiecePairRawTable::Table;
+  const eval::ppair::PiecePairRawTable eval::ppair::PiecePairRawTable::Table;
   const progress::PtypeProgressTable progress::Ptype_Progress_Table;
 
   const Centering3x3::Table Centering3x3::table;

@@ -1,9 +1,9 @@
-/* piecePairEvalTest.cc
+/* piecePairIndexTest.cc
  */
-#define PIECE_PAIR_EXTRA_DEBUG
-#include "osl/eval/piecePairEval.h"
+#include "osl/eval/ppair/piecePairIndex.h"
+#include "osl/eval/ppair/piecePairRawEval.h"
 #include "osl/apply_move/doUndoMoveLock.h"
-#include "consistencyTest.h"
+#include "../consistencyTest.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -11,9 +11,9 @@
 #include <iostream>
 #include <fstream>
 
-class PiecePairEvalTest : public CppUnit::TestFixture 
+class PiecePairIndexTest : public CppUnit::TestFixture 
 {
-  CPPUNIT_TEST_SUITE(PiecePairEvalTest);
+  CPPUNIT_TEST_SUITE(PiecePairIndexTest);
   CPPUNIT_TEST(testForEachRelation);
   CPPUNIT_TEST(testUniqIndex);
   CPPUNIT_TEST(testIndex);
@@ -31,10 +31,11 @@ public:
   void testConsistent();
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(PiecePairEvalTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(PiecePairIndexTest);
 
 using namespace osl;
 using namespace osl::eval;
+using namespace osl::eval::ppair;
 extern bool isShortTest;
 
 typedef std::bitset<PiecePairIndex::maxPairIndex> set_t;
@@ -62,7 +63,7 @@ void visitRelation(size_t index)
   visited.flip(i);
 }
 
-void PiecePairEvalTest::testForEachRelation()
+void PiecePairIndexTest::testForEachRelation()
 {
   PiecePairIndex::forEachRelation(visitRelation);
   size_t numCanons = 0;
@@ -116,7 +117,7 @@ void PiecePairEvalTest::testForEachRelation()
   CPPUNIT_ASSERT_EQUAL(numCanons, visited.count());
 }
 
-void PiecePairEvalTest::testEval()
+void PiecePairIndexTest::testEval()
 {
   PawnMaskState state(HIRATE);
   const int start_value = PiecePairRawEval(state).value();
@@ -203,13 +204,13 @@ void PiecePairEvalTest::testEval()
 #endif
 }
 
-void PiecePairEvalTest::testLoad()
+void PiecePairIndexTest::testLoad()
 {
   const char *filename = "../data/sibling.pair";
   CPPUNIT_ASSERT(PiecePairRawTable::Table.loadFromBinaryOnce(filename));
 }
 
-void PiecePairEvalTest::testUniqIndex()
+void PiecePairIndexTest::testUniqIndex()
 {
   set_t s;
   s.flip(PiecePairIndex::positionIndexOf(Position::STAND()));
@@ -263,7 +264,7 @@ void testPieces(Piece p1, Piece p2)
   dejavu.flip(index21);
 }
 
-void PiecePairEvalTest::testIndex()
+void PiecePairIndexTest::testIndex()
 {
   for (int x=1; x<=9; ++x)
   {
@@ -362,7 +363,7 @@ void PiecePairEvalTest::testIndex()
 #endif
 }
 
-void PiecePairEvalTest::testConsistent()
+void PiecePairIndexTest::testConsistent()
 {
   consistencyTest<PiecePairRawEval>();
 }

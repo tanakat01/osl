@@ -3,10 +3,11 @@
 #ifndef EVAL_PIECE_PAIR_EVAL_TCC
 #define EVAL_PIECE_PAIR_EVAL_TCC
 
-#include "osl/eval/piecePairEval.h"
+#include "osl/eval/ppair/piecePairEval.h"
+#include "osl/eval/ppair/piecePairAssert.h"
 
 template <class Table>
-osl::eval::
+osl::eval::ppair::
 PiecePairEval<Table>::PiecePairEval(const SimpleState& state) 
 {
   for (int i=0; i<Piece::SIZE; i++) {
@@ -19,7 +20,7 @@ PiecePairEval<Table>::PiecePairEval(const SimpleState& state)
 }
 
 template <class Table>
-void osl::eval::PiecePairEval<Table>::
+void osl::eval::ppair::PiecePairEval<Table>::
 doSimpleMove(const SimpleState& state,Position from, Position to, 
 	     int promote_mask)
 {
@@ -30,7 +31,7 @@ doSimpleMove(const SimpleState& state,Position from, Position to,
 
 
 template <class Table>
-void osl::eval::PiecePairEval<Table>::
+void osl::eval::ppair::PiecePairEval<Table>::
 doDropMove(const SimpleState& state,Position to,Ptype ptype)
 {
   piece_pair_assert(state.getPieceAt(to) == Piece::EMPTY());
@@ -39,7 +40,7 @@ doDropMove(const SimpleState& state,Position to,Ptype ptype)
 }
 
 template <class Table>
-void osl::eval::PiecePairEval<Table>::
+void osl::eval::ppair::PiecePairEval<Table>::
 doCaptureMove(const SimpleState& state,
 	      Position from, Position to, Piece victim,int promote_mask)
 {
@@ -49,7 +50,7 @@ doCaptureMove(const SimpleState& state,
 }
 
 template <class Table>
-int osl::eval::PiecePairEval<Table>::
+int osl::eval::ppair::PiecePairEval<Table>::
 adjustPairs(const SimpleState& state,
 	    unsigned int old_index, unsigned int new_index)
 {
@@ -68,7 +69,7 @@ adjustPairs(const SimpleState& state,
 }
 
 template <class Table>
-int osl::eval::PiecePairEval<Table>::
+int osl::eval::ppair::PiecePairEval<Table>::
 adjustPairs(const SimpleState& state, 
 	    unsigned int old_index, unsigned int old_index2, 
 	    unsigned int new_index, unsigned int new_index2)
