@@ -24,7 +24,7 @@ CXXOPTFLAGS =  -O2
 PROF = -Wall -Werror $(CXXOPTFLAGS) $(CPUOPTION) -finline-limit=1200 -DNDEBUG -pg
 endif
 endif
-CXXFLAGS = -DCSAFILES=\"$(CSAFILES)\" $(PROF) $(GCH_INCLUDES) $(INCLUDES)
+CXXFLAGS = -DPPAIRFILE=\"../data/sibling.pair\" -DCSAFILES=\"$(CSAFILES)\" $(PROF) $(GCH_INCLUDES) $(INCLUDES)
 
 all : 
 	$(MAKE) update-lib
@@ -42,7 +42,7 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o \
 	misc/fixedCapacityVector.t.o misc/carray.t.o misc/carray2d.t.o \
 	misc/mask.t.o \
 	eval/evalState.t.o eval/pieceEval.t.o eval/compositEval.t.o  \
-	eval/ppair/piecePairIndex.t.o \
+	eval/ppair/piecePairIndex.t.o eval/ppair/piecePairRawEval.t.o \
 	state/pawnMaskState.t.o state/simpleHashState.t.o \
 	state/numEffectState.t.o effect/moveSignature.t.o \
 	effect/liberty8.t.o \
