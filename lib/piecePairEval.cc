@@ -111,7 +111,7 @@ adjustPairs(const SimpleState& state,
 
 osl::PiecePairEvalTable::PiecePairEvalTable()
 {
-  values.clear();
+  values.fill();
 }
 
 osl::PiecePairEvalTable::~PiecePairEvalTable()

@@ -1,7 +1,7 @@
 #include "osl/effectPass.h"
 void osl::PtypeOToEffectPass::init()
 {
-  masks.clear();
+  masks.fill();
 
   masks[PTYPEO_EMPTY-PTYPEO_MIN]=EFFECT_PASS_EMPTY;
   for(int pl= -1;pl<=0;pl++){

@@ -129,10 +129,10 @@ namespace osl{
     return ret;
   }
   Liberty8Table::Liberty8Table(){
-    /** 
-     * テーブルの初期化
-     */
 #if 0
+    /** 
+     * これらのテーブルは初期化されている必要があるが，init を呼んでもだめ
+     */
     directionTable.init();
     ptypeTable.init();
 #endif
@@ -141,7 +141,7 @@ namespace osl{
       /** 
        * まずはクリア()
        */
-      shortMask[i].clear();
+      shortMask[i].fill();
       for(int dx= -8;dx<=8;dx++){
 	for(int dy= -8;dy<=8;dy++){
 	  Offset32 offset32=newOffset32(dx,dy);

@@ -102,8 +102,8 @@ namespace osl{
     shortOffsets[-offset32-OFFSET32_MIN]= -offset;
   }
   void DirectionTable::init(){
-    directions.clear();
-    shortOffsetsNotKnight.clear();
+    directions.fill();
+    shortOffsetsNotKnight.fill();
 
     setDirections<LONG_UL>();
     setDirections<LONG_U>();

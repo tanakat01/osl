@@ -119,24 +119,22 @@ namespace osl{
   }
   AddEffectTable::AddEffectTable(){
     /**
-     * 中で使うテーブルを初期化
+     * 中で使うテーブルは初期化されている必要があるが，
+     * init を呼んだところでC++としては規約違反
      */
 #if 0
     directionTable.init();
 #endif
-    /** 
-     * まずはクリア
-     * carrayでは不要? */
-    nearMaskPBISHOP.clear();
-    offsetPBISHOP.clear();
-    nearMaskPROOK.clear();
-    offsetPROOK.clear();
+    nearMaskPBISHOP.fill();
+    offsetPBISHOP.fill();
+    nearMaskPROOK.fill();
+    offsetPROOK.fill();
     for(int i=PTYPE_MAX;i>=PTYPE_PIECE_MIN;i--){
       Ptype ptype=static_cast<Ptype>(i);
-      nearMask[i].clear();
-      nearMaskWithPromote[i].clear();
-      nearMaskLong[i].clear();
-      offsetLong[i].clear();
+      nearMask[i].fill();
+      nearMaskWithPromote[i].fill();
+      nearMaskLong[i].fill();
+      offsetLong[i].fill();
       for(int dx= -8;dx<=8;dx++){
 	for(int dy= -8;dy<=8;dy++){
 	  Offset32 offset32=newOffset32(dx,dy);
