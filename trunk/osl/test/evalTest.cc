@@ -1,25 +1,50 @@
-#include "evalTest.h"
 #include "recursiveDoUndoMove.h"
+#include "osl/bitSimpleState.h"
 #include "osl/record.h"
 #include "osl/csaString.h"
 #include "osl/csa.h"
 #include "osl/evalHashEffectState.h"
 #include <fstream>
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+
+class evalTest : public CppUnit::TestFixture {
+  CPPUNIT_TEST_SUITE( evalTest );
+  CPPUNIT_TEST( testSoma );
+  CPPUNIT_TEST( testBug );
+  CPPUNIT_TEST( testShow );
+  CPPUNIT_TEST( testConsistent );
+  CPPUNIT_TEST( testSimpleEval );
+  CPPUNIT_TEST( testIsEvalValueConsistent );
+  CPPUNIT_TEST( testDoUndoMove );
+  CPPUNIT_TEST_SUITE_END();
+private:
+  osl::BitSimpleState state;
+ public:
+  void setUp();
+  void testBug();
+  void testShow();
+  void testConsistent();
+  void testSimpleEval();
+  void testSoma();
+  void testIsEvalValueConsistent();
+  void testDoUndoMove();
+};
 
 CPPUNIT_TEST_SUITE_REGISTRATION(evalTest);
 
 using namespace osl;
 void evalTest::setUp(){
   state=CsaString(
-"P1-KY-KE-GI-KI *  * -HI-KE-KY\n"
+"P1-KY-KE-GI-KI *  * -HI-KE * \n"
 "P2 * -HI *  * -KA-OU *  *  * \n"
-"P3-FU * -FU-FU-FU * -GI-FU-FU\n"
-"P4 *  *  *  *  * -FU *  *  * \n"
-"P5 * -FU * +KA *  *  *  *  * \n"
-"P6 *  * +FU *  *  * +FU * +FU\n"
-"P7+FU+FU * +FU+FU+FU+KE *  * \n"
+"P3-FU * -FU-FU-FU * -GI-FU-KY\n"
+"P4 * +KE *  *  * -FU *  * -FU\n"
+"P5 * -FU+KE+KA *  *  *  * +FU\n"
+"P6 *  * +FU *  *  * +FU *  * \n"
+"P7+FU+FU * +FU+FU+FU *  *  * \n"
 "P8 * +GI+KI *  *  * +GI *  * \n"
-"P9+KY+KE *  * +OU+KI *  * +KY\n"
+"P9+KY *  *  * +OU+KI *  * +KY\n"
 "P+00FU\n"
 "P+00FU\n"
 "P+00KI\n"
@@ -85,10 +110,29 @@ void evalTest::testSoma(){
   NumEffectState neState(state);
   HashEffectState hState(neState);
   EvalHashEffectState eState(hState);
-  int ret=eState.template computeValWithMove<BLACK>( newMove(newPosition(6,5),newPosition(2,1),PBISHOP,KNIGHT,true,BLACK) );
-  CPPUNIT_ASSERT(-1300==ret ||(std::cout << "ret\t" << ret << std::endl,0));
-  int ret1=eState.template computeValWithMove<BLACK>( newMove(newPosition(6,5),newPosition(5,4),BISHOP,PTYPE_EMPTY,false,BLACK) );
-  CPPUNIT_ASSERT(-2100==ret1 ||(std::cout << "ret\t" << ret1 << std::endl,0));
+  {
+    int ret=eState.template computeValWithMove<BLACK>( newMove(newPosition(1,5),newPosition(1,4),PAWN,PAWN,false,BLACK) );
+    /** 相手が取り替えさないのが最善 */
+    CPPUNIT_ASSERT(-300==ret ||(std::cout << "ret\t" << ret << std::endl,0));
+  }
+  {
+    int ret=eState.template computeValWithMove<BLACK>( newMove(newPosition(6,5),newPosition(9,2),PBISHOP,PTYPE_EMPTY,true,BLACK) );
+    /** 香車取り返し only */
+    CPPUNIT_ASSERT(-2100==ret ||(std::cout << "ret\t" << ret << std::endl,0));
+  }
+  {
+    int ret=eState.template computeValWithMove<BLACK>( newMove(newPosition(6,5),newPosition(8,3),PBISHOP,PTYPE_EMPTY,true,BLACK) );
+    /** 成り得 */
+    CPPUNIT_ASSERT(-150==ret ||(std::cout << "ret\t" << ret << std::endl,0));
+  }
+  {
+    int ret=eState.template computeValWithMove<BLACK>( newMove(newPosition(6,5),newPosition(2,1),PBISHOP,KNIGHT,true,BLACK) );
+    CPPUNIT_ASSERT(-1300==ret ||(std::cout << "ret\t" << ret << std::endl,0));
+  }
+  {
+    int ret1=eState.template computeValWithMove<BLACK>( newMove(newPosition(6,5),newPosition(5,4),BISHOP,PTYPE_EMPTY,false,BLACK) );
+    CPPUNIT_ASSERT(-2100==ret1 ||(std::cout << "ret\t" << ret1 << std::endl,0));
+  }
 }
 void evalTest::testBug(){
   BitSimpleState bugState=CsaString(

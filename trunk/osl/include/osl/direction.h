@@ -30,15 +30,33 @@ namespace osl{
     DIRECTION_SIZE=18
   };
   
-  static bool inline isLongDirection(Direction d){
+  static bool inline isShort(Direction d){
+    return d<LONG_UL;
+  }
+
+  static bool inline isLong(Direction d){
     return d>=LONG_UL;
   }
   
-  static inline Direction longDirToShortDir(Direction d){
-    if(isLongDirection(d)) return static_cast<Direction>(static_cast<int>(d)-LONG_UL);
-    else return d;
+  static inline Direction longToShort(Direction d){
+    assert(isLong(d));
+    return static_cast<Direction>(static_cast<int>(d)-LONG_UL);
   }
   
+  /**
+   * 引数に longDirを与えてはいけない
+   */
+  static inline Direction shortToLong(Direction d){
+    assert(isShort(d));
+    return static_cast<Direction>(static_cast<int>(d)+LONG_UL);
+  }
+
+#define DIR_TO_MASK(dir) (1<<static_cast<int>(dir))
+
+  static inline int dirToMask(Direction dir){
+    return DIR_TO_MASK(dir);
+  }
+
   template<Direction Dir>
     struct DirectionTraitsGen;
   
@@ -222,6 +240,7 @@ namespace osl{
   class DirectionTable{
     Direction directions[(8*BOARD_WIDTH+8)*2+1];
     Offset shortOffsets[(8*BOARD_WIDTH+8)*2+1];
+    Offset shortOffsetsNotKnight[(8*BOARD_WIDTH+8)*2+1];
     static const Offset offsets[DIRECTION_SIZE];
     void setDirections(Offset offset,Direction dir);
     void init();
@@ -230,13 +249,17 @@ namespace osl{
       return offsets[static_cast<int>(dir)];
     }
     DirectionTable();
-    Direction getDirection(Offset offset) const{
+    Direction getLongDirection(Offset offset) const{
       assert(-((8*BOARD_WIDTH)+8)<=offset && offset<=8*BOARD_WIDTH+8);
       return directions[static_cast<int>(offset)+8*BOARD_WIDTH+8];
     }
     Offset getShortOffset(Offset offset) const{
       assert(-((8*BOARD_WIDTH)+8)<=offset && offset<=8*BOARD_WIDTH+8);
       return shortOffsets[static_cast<int>(offset)+8*BOARD_WIDTH+8];
+    }
+    Offset getShortOffsetNotKnight(Offset offset) const{
+      assert(-((8*BOARD_WIDTH)+8)<=offset && offset<=8*BOARD_WIDTH+8);
+      return shortOffsetsNotKnight[static_cast<int>(offset)+8*BOARD_WIDTH+8];
     }
   };
   
