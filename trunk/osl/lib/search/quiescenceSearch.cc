@@ -13,6 +13,8 @@ namespace osl
 #ifdef __APPLE__
   template int osl::search::QuiescenceSearch<osl::HashState<osl::NumSimpleEffect<osl::PawnMaskState> >, osl::PieceEval, osl::checkmate::DualCheckMateSearcher<osl::HashState<osl::NumSimpleEffect<osl::PawnMaskState> >, osl::checkmate::DominanceTable, osl::checkmate::LibertyEstimator, osl::checkmate::PieceCost> >::search<(osl::Player)0>(int, int, int, osl::PieceEval, osl::Move);
   template int osl::search::QuiescenceSearch<osl::HashState<osl::NumSimpleEffect<osl::PawnMaskState> >, osl::PieceEval, osl::checkmate::DualCheckMateSearcher<osl::HashState<osl::NumSimpleEffect<osl::PawnMaskState> >, osl::checkmate::DominanceTable, osl::checkmate::LibertyEstimator, osl::checkmate::PieceCost> >::search<(osl::Player)-1>(int, int, int, osl::PieceEval, osl::Move);
+  template int osl::search::QuiescenceSearch<osl::HashState<osl::NumSimpleEffect<osl::PawnMaskState> >, osl::CompositEval, osl::checkmate::DualCheckMateSearcher<osl::HashState<osl::NumSimpleEffect<osl::PawnMaskState> >, osl::checkmate::DominanceTable, osl::checkmate::LibertyEstimator, osl::checkmate::PieceCost> >::search<(osl::Player)0>(int, int, int, osl::CompositEval, osl::Move);
+  template int osl::search::QuiescenceSearch<osl::HashState<osl::NumSimpleEffect<osl::PawnMaskState> >, osl::CompositEval, osl::checkmate::DualCheckMateSearcher<osl::HashState<osl::NumSimpleEffect<osl::PawnMaskState> >, osl::checkmate::DominanceTable, osl::checkmate::LibertyEstimator, osl::checkmate::PieceCost> >::search<(osl::Player)-1>(int, int, int, osl::CompositEval, osl::Move);
 #endif
 }
 
