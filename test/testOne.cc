@@ -1,10 +1,16 @@
-#include _TESTHEADER_
-#include <cppunit/TextTestRunner.h>
+#include <cppunit/ui/text/TestRunner.h>
+#include <cppunit/extensions/TestFactoryRegistry.h>
+#include <iostream>
 
 bool isShortTest=false;
-int main(int ac,char **ag){
-  CppUnit::TextTestRunner runner;
-  runner.addTest( _TESTCLASS_ ::suite());
+int main(int /* argc */, char /* **argv */)
+{
+  CppUnit::TextUi::TestRunner runner;
+
+  CppUnit::TestFactoryRegistry &registry 
+    = CppUnit::TestFactoryRegistry::getRegistry();
+  runner.addTest(registry.makeTest());
+
   runner.run();
   return 0;
 }

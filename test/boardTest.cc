@@ -4,6 +4,8 @@
 #include <iostream>
 using namespace osl;
 
+CPPUNIT_TEST_SUITE_REGISTRATION(boardTest);
+
 void boardTest::testShow(){
   Position p0=newPosition(8,3);
   BitXmask xMask;

@@ -3,6 +3,8 @@
 #include <iomanip>
 using namespace osl;
 
+CPPUNIT_TEST_SUITE_REGISTRATION(ptypeTest);
+
 void ptypeTest::testIsPromoted(){
   CPPUNIT_ASSERT( isPromoted(PPAWN) == true);
   CPPUNIT_ASSERT( isPromoted(PROOK) == true);

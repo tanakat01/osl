@@ -13,6 +13,8 @@
 #include <fstream>
 #include <vector>
 
+CPPUNIT_TEST_SUITE_REGISTRATION(effectTest);
+
 using namespace osl;
 
 void effectTest::setUp(){

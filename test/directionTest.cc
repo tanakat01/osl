@@ -3,6 +3,8 @@
 #include <iostream>
 using namespace osl;
 
+CPPUNIT_TEST_SUITE_REGISTRATION(directionTest);
+
 template<int i>
 static void showDirect(){
   Direction d=static_cast<Direction>(i);

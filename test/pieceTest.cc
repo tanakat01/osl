@@ -3,6 +3,8 @@
 #include <iomanip>
 using namespace osl;
 
+CPPUNIT_TEST_SUITE_REGISTRATION(pieceTest);
+
 void pieceTest::testShow(){
   for(int num=0;num<PIECE_SIZE;num++)
     std::cout << num << ":" << numTable.getPtype(num) 
