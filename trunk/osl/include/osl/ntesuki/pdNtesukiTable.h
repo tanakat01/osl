@@ -127,7 +127,7 @@ namespace osl
 	 *   そうでなければ内部で確保した場所へのポインタ
 	 *   (間違っても delete しないこと)
 	 */
-	PdNtesukiRecord *find(const HashKey& key, Position last_to)
+	PdNtesukiRecord *find(const HashKey& key, Position)
 	{
 	  ntesuki_hash_map::iterator hit =
 	    ntesuki_hash_map::find(key);

@@ -114,9 +114,9 @@ namespace osl
       };
       struct NullTracer
       {
-	NullTracer(const char *n, const CheckHashRecord * r,
+	NullTracer(const char *, const CheckHashRecord *,
 		   const HashKey&, const PathEncoding&,
-		   unsigned int proofLimit, unsigned int disproofLimit)
+		   unsigned int, unsigned int)
 	{
 	}
 	~NullTracer()
