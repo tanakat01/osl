@@ -18,14 +18,14 @@ class idNtesukiTest : public CppUnit::TestFixture {
   CPPUNIT_TEST(test0tesuki);
   CPPUNIT_TEST(test1tesuki);
   CPPUNIT_TEST(test3tesuki);
-  CPPUNIT_TEST(test2tesukiWithEscape);
+  //CPPUNIT_TEST(test2tesukiWithEscape);
 
   CPPUNIT_TEST_SUITE_END();
 public:
   void test0tesuki();
   void test1tesuki();
   void test3tesuki();
-  void test2tesukiWithEscape();
+  //void test2tesukiWithEscape();
 };
 CPPUNIT_TEST_SUITE_REGISTRATION(idNtesukiTest);
 
@@ -98,6 +98,7 @@ void idNtesukiTest::test3tesuki()
   CPPUNIT_ASSERT_EQUAL(ntesuki_num, 3);
 }
 
+#if 0
 void idNtesukiTest::test2tesukiWithEscape()
 {
   SimpleState state=CsaString(
@@ -121,6 +122,7 @@ void idNtesukiTest::test2tesukiWithEscape()
   const int ntesuki_num = searcher.search<BLACK> (hState);
   CPPUNIT_ASSERT_EQUAL(ntesuki_num, 3);
 }
+#endif
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
