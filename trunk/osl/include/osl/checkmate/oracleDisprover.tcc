@@ -169,6 +169,7 @@ template <osl::Player P>
 void osl::checkmate::OracleDisprover<State,Table>::
 attack(CheckHashRecord *record, const DisproofOracleAttack<P>& oracle)
 {
+  ++node_count;
 #ifndef NDEBUG
   CheckmateRecorder::Tracer tracer("disproof oracle attack ", record, 
 				   state->getHash(), path, 0, 0);
@@ -445,6 +446,7 @@ template <osl::Player P>
 void osl::checkmate::OracleDisprover<State,Table>::
 defense(CheckHashRecord *record, const DisproofOracleDefense<P>& oracle)
 {
+  ++node_count;
 #ifndef NDEBUG
   CheckmateRecorder::Tracer tracer("disproof oracle defense", record, 
 				   state->getHash(), path, 0, 0);

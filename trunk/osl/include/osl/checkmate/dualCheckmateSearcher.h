@@ -65,6 +65,7 @@ namespace osl
       }
       static const int disproof_oracle_record_limit = 500;
       // statistics
+      size_t simulation_node_count;
       unsigned int proof_by_oracle, unknown_by_oracle, disproof_by_oracle;
       unsigned int proof_by_search, unknown_by_search, disproof_by_search;
     public:
@@ -309,6 +310,15 @@ namespace osl
       const checkmate_t& searcher(Player P) const { return get(P).searcher; }
       const table_t& getTable(Player P) const { return get(P).table; }
       table_t& getTable(Player P)  { return get(P).table; }
+      size_t totalNodeCount() const
+      {
+	return (searcher(BLACK).totalNodeCount() 
+		+ searcher(WHITE).totalNodeCount()
+		+ get(BLACK).prover.nodeCount()
+		+ get(WHITE).prover.nodeCount()
+		+ get(BLACK).disprover.nodeCount()
+		+ get(WHITE).disprover.nodeCount());
+      }
     };
 
   } // namespace checkmate

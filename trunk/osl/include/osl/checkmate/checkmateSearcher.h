@@ -60,7 +60,7 @@ namespace osl
       CheckmateSearcher(Player attacker, Table& t,
 			size_t limit=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT);
       ~CheckmateSearcher();
-      size_t getTotalNodeCount() const { return total_node_count; }
+      size_t totalNodeCount() const { return total_node_count; }
       bool verbose() const { return verbose_destructor; }
       void setVerbose(bool verbose=true) { verbose_destructor = verbose; }
       /**

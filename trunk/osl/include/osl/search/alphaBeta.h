@@ -29,7 +29,7 @@ namespace osl
      */
     template<typename Eval, typename MoveGenerator,
 	     typename Table=SimpleHashTable, 
-	     typename Recorder=NullRecorder, 
+	     typename Recorder=CountRecorder, 
 	     typename Probabilities=RealizationProbability>
     class AlphaBeta
       : public NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>

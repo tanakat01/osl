@@ -4,6 +4,7 @@
 #define _MTDF_RECORDER_H
 
 #include "osl/player.h"
+#include "osl/move.h"
 #include <boost/scoped_ptr.hpp>
 #include <iosfwd>
 namespace osl
@@ -22,19 +23,20 @@ namespace osl
      * method はvirtualに*しない*ことで，キャストしたら上位クラスとして
      * 振る舞うようにする．
      */
-    class NullRecorder
+    class CountRecorder
     {
       int node_count;
       int quiescence_count;
       int checkmate_count;
     public:
-      NullRecorder();
-      virtual ~NullRecorder();
+      CountRecorder();
+      virtual ~CountRecorder();
 
       /** 探索の途中終了で使えるように必ず数える */
       void addNodeCount(int count=1) { node_count += count; }
       void addQuiescenceCount(int count=1) { quiescence_count += count; }
       void addCheckmateCount(int count=1) { checkmate_count += count; }
+      void setCheckmateCount(int count=1) { checkmate_count = count; }
 
       void resetNodeCount();
       int nodeCount() const { return node_count; }
@@ -63,8 +65,8 @@ namespace osl
 
       void startSearch(int /*limit*/) const {}
       /** これは遅くても気にしない */
-      virtual void finishSearch(const MoveLogProb& /* best */, int /*last_f*/,
-				bool /*verbose*/) const {}
+      virtual void finishSearch(Move best, double seconds_consumed,
+				bool verbose) const;
 
       void recordInvalidMoveInTable(const MoveLogProb&, int /*limit*/) const {}
       void newCategory(const char */*name*/, int /*limit*/) const {}
@@ -72,17 +74,9 @@ namespace osl
       /** 詰将棋無限ループ発見用 */
       void gotoCheckmateSearch(const state::SimpleState&, int) const {}
       void backFromCheckmateSearch() const {}
-    };
-
-    class CountRecorder : public NullRecorder
-    {
-    public:
-      CountRecorder();
-      ~CountRecorder();
-
+    protected:
+      void reportCount(std::ostream&, double seconds) const;
       void reportCount(std::ostream&) const;
-      void finishSearch(const MoveLogProb& bestMove, int last_f,
-			bool verbose) const;
     };
 
     class SearchRecorder : public CountRecorder
@@ -106,14 +100,14 @@ namespace osl
       void tableHitLowerBound(Player p, int val, int last_f, int limit) const;
       void tableHitUpperBound(Player p, int val, int last_f, int limit) const;
 
-      void tableStoreLowerBound(Player p, const MoveLogProb& bestMove, int val, int limit) const;
-      void tableStoreUpperBound(Player p, const MoveLogProb& bestMove, int val, int limit) const;
+      void tableStoreLowerBound(Player p, const MoveLogProb& best_move, int val, int limit) const;
+      void tableStoreUpperBound(Player p, const MoveLogProb& best_move, int val, int limit) const;
 
       void recordTopLevelLowFail(const MoveLogProb& /* best */, int last_f) const;
-      void recordTopLevelHighFail(const MoveLogProb& bestMove, int last_f) const;
+      void recordTopLevelHighFail(const MoveLogProb& best_move, int last_f) const;
 
       void startSearch(int limit) const;
-      void finishSearch(const MoveLogProb& bestMove, int last_f, bool verbose) const;
+      void finishSearch(Move best_move, double seconds_consumed, bool verbose) const;
 
       void recordInvalidMoveInTable(const MoveLogProb& move, int limit) const;
       void newCategory(const char *name, int limit) const;
@@ -126,7 +120,6 @@ namespace osl
     };
   } // namespace search
 
-  using search::NullRecorder;
   using search::CountRecorder;
   using search::SearchRecorder;
 } // namespace osl

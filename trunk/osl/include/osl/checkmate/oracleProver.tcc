@@ -142,6 +142,7 @@ template <osl::Player P>
 void osl::checkmate::OracleProver<State,Table>::
 attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
 {
+  ++node_count;
 #ifndef NDEBUG
   CheckmateRecorder::Tracer tracer("oracle attack ", record, 
 				   state->getHash(), path, 0, 0);
@@ -267,6 +268,7 @@ template <osl::Player P>
 void osl::checkmate::OracleProver<State,Table>::
 defense(CheckHashRecord *record, ProofOracleDefense<P> oracle)
 {
+  ++node_count;
 #ifndef NDEBUG
   CheckmateRecorder::Tracer tracer("oracle defense", record, 
 				   state->getHash(), path, 0, 0);

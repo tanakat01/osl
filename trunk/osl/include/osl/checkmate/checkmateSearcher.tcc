@@ -376,8 +376,8 @@ attack(unsigned int proof_limit, unsigned int disproof_limit,
 	const Ptype ptype = bestMove->move.ptype();
 	if ((ptype == ROOK) || (ptype == BISHOP))
 	{
-	  DefenseSimulation<P>::disproofDropSibling(*state, path, record,
-						    table, *bestMove);
+	  DefenseSimulation<P>::disproofDropSibling
+	    (*state, path, record, table, *bestMove, node_count);
 	}
       }
 #endif
@@ -402,8 +402,8 @@ attack(unsigned int proof_limit, unsigned int disproof_limit,
 	    CheckTableUtil::allocateNext
 	      (p->move, p->record, table, state->getHash(), path, record);
 #ifdef DISPROOF_SIMULATION
-	    DefenseSimulation<P>::disproofNoPromote(*state, path, record,
-						    table, *p, *bestMove);
+	    DefenseSimulation<P>::disproofNoPromote
+	      (*state, path, record, table, *p, *bestMove, node_count);
 #endif	    
 	  }
 	  break;
@@ -561,7 +561,8 @@ defense(unsigned int proof_limit, unsigned int disproof_limit,
 		(p->move, p->record, table, state->getHash(), path, record);
 	    }
 #ifdef PROOF_SIMULATION
-	    if (BlockingSimulation<P>::proof(*state, path, record, table, *p))
+	    if (BlockingSimulation<P>::proof(*state, path, record, table, *p,
+					     node_count))
 	      p->flags = MoveFlags::Solved;
 	    else
 #endif
@@ -676,7 +677,8 @@ defense(unsigned int proof_limit, unsigned int disproof_limit,
     if ((bestMove->record->proof()==0)
 	&& bestMove->move.isDrop())
     {
-      BlockingSimulation<P>::proofSibling(*state, path, record, table, *bestMove);
+      BlockingSimulation<P>::proofSibling(*state, path, record, table, 
+					  *bestMove, node_count);
     }
 #endif
   }

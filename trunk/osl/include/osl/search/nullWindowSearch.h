@@ -20,8 +20,8 @@ namespace osl
      *   - ºÆ¡¹Ãµº÷
      */
     template<typename Eval, typename MoveGenerator,
-	     typename Table=SimpleHashTable, 
-	     typename Recorder=NullRecorder, 
+	     typename Table, 
+	     typename Recorder, 
 	     typename Probabilities=RealizationProbability>
     class NullWindowSearch
       : public SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>

@@ -43,8 +43,7 @@ namespace osl
      *   fooSearchAfterMove は再帰的に searchAllMoves を呼び，最善手の評価値を返す．
      */
     template<typename Eval, typename MoveGenerator,
-	     typename Table=SimpleHashTable, 
-	     typename Recorder=NullRecorder, 
+	     typename Table, typename Recorder, 
 	     typename Probabilities=RealizationProbability>
     class SearchFramework
       : public SearchBase<Eval,MoveGenerator,Table,Recorder,Probabilities>,
