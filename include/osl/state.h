@@ -164,15 +164,30 @@ namespace osl{
     bool hasEffectByBoard(Player player,Position p);
     // ·«ÊÖ¤·
     //
+#if 0
     template<Player P,Ptype T,typename F>
-    void forEachOnBoard(F func){
-      for(int num=PtypeTraits<T>::indexMin;num<PlayerTraits<T>::indexLimit;num++){
+    void forEachOnBoard(F & func){
+      for(int num=PtypeTraits<T>::indexMin;num<PtypeTraits<T>::indexLimit;num++){
 	Piece p=getPieceOf(num);
 	if(onBoardBy<P>(p)){
 	  func(p);
 	}
       }
     }
+#else
+    template<Player P,Ptype T,typename F>
+    void forEachOnBoard(F & func){
+      int onMask=getOnBoardMask(P).getMask(PtypeFuns<T>::indexNum) & PtypeFuns<T>::indexMask;
+    
+      while(onMask){
+	int numLow=bsf(onMask);
+	onMask ^= (1<<numLow);
+	int num=numLow+((PtypeFuns<T>::indexNum)<<5);
+	Piece p=getPieceOf(num);
+	func(p);
+      }
+    }
+#endif
   };
   
   /** 
