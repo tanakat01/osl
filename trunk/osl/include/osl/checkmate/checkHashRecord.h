@@ -183,7 +183,7 @@ namespace osl
       }
       void setProofPieces(PieceStand new_stand)
       {
-	assert(proof_pieces_type == UNSET);
+	check_assert(proof_pieces_type == UNSET);
 	proof_pieces_type = PROOF;
 	proof_disproof_pieces = new_stand;
       }
@@ -199,7 +199,7 @@ namespace osl
       }
       void setDisproofPieces(PieceStand new_stand)
       {
-	assert(proof_pieces_type == UNSET);
+	check_assert(proof_pieces_type == UNSET);
 	proof_pieces_type = DISPROOF;
 	proof_disproof_pieces = new_stand;
       }
