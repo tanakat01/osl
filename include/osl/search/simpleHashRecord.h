@@ -23,7 +23,9 @@ namespace osl
       signed short upperLimit;
       /** lowerBound を記録したときのlimit */
       signed short lowerLimit;
+      /** 手番のプレイヤからみた評価値の上限 */
       int upperBound;
+      /** 手番のプレイヤからみた評価値の下限 */
       int lowerBound;
       MoveLogProb bestMove;
       /** 今までに詰将棋で探したノード数 */
@@ -48,6 +50,22 @@ namespace osl
       bool hasLowerBound(int limit) const
       {
 	return (lowerLimit >= limit);
+      }
+      bool hasAbsoluteUpperBound(Player p, int limit) const
+      {
+	return (p == BLACK) ? hasUpperBound(limit) : hasLowerBound(limit);
+      }
+      bool hasAbsoluteLowerBound(Player p, int limit) const
+      {
+	return (p == BLACK) ? hasLowerBound(limit) : hasUpperBound(limit);
+      }
+      bool absoluteUpperBound(Player p) const
+      {
+	return (p == BLACK) ? upperBound : lowerBound;
+      }
+      bool absoluteLowerBound(Player p) const
+      {
+	return (p == BLACK) ? lowerBound : upperBound;
       }
     
       /** high fail するか */

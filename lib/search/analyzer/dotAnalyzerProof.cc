@@ -6,7 +6,7 @@
 #include "osl/search/simpleHashRecord.h"
 #include "osl/moveLogProb.h"
 #include "osl/hashKey.h"
-
+#include <iostream>
 osl::search::analyzer::DotAnalyzerProof::
 DotAnalyzerProof(const SimpleHashTable& t, std::ostream& o)
   : DotAnalyzer(t, o)
@@ -18,6 +18,62 @@ osl::search::analyzer::DotAnalyzerProof::
 {
 }
 
+void osl::search::analyzer::DotAnalyzerProof::
+absoluteLowerBound(int bound, const HashKey& key, int limit,
+		   const SimpleHashRecord *from, const MoveLogProb& move) const
+{
+  const SimpleHashRecord *record = table.find(key);
+  if (! record) 
+    return;
+  
+  if (move.validMove()) 
+  {
+    limit -= move.getLogProb();
+    if (limit < 0)
+      return;
+  }
+  if (from) 
+    writer->showArc(from, record, move, false);
+
+  const MoveLogProbSet& moves = record->moves;
+  const MoveLogProb& bestMove = record->bestMove;
+  if (! moves.empty())
+  {
+    writer->showNode(key.isPlayerOfTurn(BLACK), record, limit, false);
+    const Player turn = key.isPlayerOfTurn(BLACK) ? BLACK : WHITE;
+    const bool or_node = (turn == BLACK);
+    unsigned int num_drawn;
+    for (MoveLogProbSet::const_iterator p=moves.begin();
+	 p!=moves.end(); ++p)
+    {
+      assert(turn == getPlayer(p->getMove()));
+      const HashKey newKey = key.newHashWithMove(p->getMove());
+      if (p->getMove() == bestMove.getMove()) 
+      {
+	++num_drawn;
+	absoluteLowerBound(bound, newKey, limit, record, bestMove);
+      }
+      else 
+      {
+	if (! record->hasAbsoluteLowerBound(turn, limit))
+	{
+	  if (! or_node)
+	    std::cerr << "warning: proof failure\n";
+	  continue;
+	}
+	if (record->absoluteLowerBound(turn) < bound)
+	{
+	  ++num_drawn;
+	  absoluteLowerBound(bound, newKey, limit, record, *p);
+	}
+      }
+    }
+  }
+  else
+  {
+    writer->showNodeQuiescence(key.isPlayerOfTurn(BLACK), record, limit, false);
+  }
+}
 
 void osl::search::analyzer::DotAnalyzerProof::
 visit(const HashKey& key, int limit,
