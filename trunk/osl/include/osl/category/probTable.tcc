@@ -58,6 +58,10 @@ init(const char *filename)
     int v0,v1,v2,v3;
     if (fscanf(fp, "%d %d %d %d", &v0,&v1,&v2,&v3) < 4)
       goto error;
+    v0 = roundUp(v0);
+    v1 = roundUp(v1);
+    v2 = roundUp(v2);
+    v3 = roundUp(v3);
     if (v0)
       min = std::min(min, v0);
     if (v1)
@@ -76,6 +80,7 @@ init(const char *filename)
     int val;
     if (fscanf(fp, "%d", &val) < 1)
       goto error;
+    val = roundUp(val);
     if (val)
       min = std::min(min, val);
     prob[i] = val;
