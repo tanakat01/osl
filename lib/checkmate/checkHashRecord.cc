@@ -107,9 +107,10 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
       bestResultInSolved = betterForAttack(bestResultInSolved, LoopDetection);
       continue;
     }
+#ifndef NDEBUG
     const Move move=p->move;
+#endif
     unsigned int childProof, childDisProof;
-
     if (p->record)
     {
       const ProofDisProof& childProofDisProof = p->record->proofDisProof;
