@@ -1,7 +1,7 @@
 # Makefile.mf
 
-#  CXX      = g++
- CXX = icc
+  CXX      = g++
+# CXX = icc
 #
 # DEBUG = true
 
