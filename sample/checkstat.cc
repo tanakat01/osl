@@ -371,8 +371,7 @@ void search(const char *filename)
 
 
   PerfMon::message(totalCycles, "total ", 
-		   searcher.searcher(BLACK).getTotalNodeCount()
-		   + searcher.searcher(WHITE).getTotalNodeCount());
+		   searcher.totalNodeCount());
   PerfMon::message(totalCycles, "unique", 
 		   searcher.getTable(BLACK).size()
 		   + searcher.getTable(WHITE).size());

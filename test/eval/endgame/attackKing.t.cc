@@ -15,11 +15,13 @@ class EndgameAttackKingTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE(EndgameAttackKingTest);
   // CPPUNIT_TEST(testShow);
   CPPUNIT_TEST(testStand);
+  CPPUNIT_TEST(testPawnLance);
   CPPUNIT_TEST(testDirection);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testShow();
   void testStand();
+  void testPawnLance();
   void testDirection(Ptype ptype);
   void testDirection() {
     testDirection(GOLD);
@@ -28,6 +30,43 @@ public:
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(EndgameAttackKingTest);
+
+void EndgameAttackKingTest::testPawnLance()
+{
+  const Position king_position(5,5);
+  const Piece black_king = Piece::makeKing(BLACK, king_position);
+  const Piece white_king = Piece::makeKing(WHITE, king_position);
+
+  const Position p58(5,8);
+  const Position p52(5,2);
+  // 1つしか動けない香は歩と同じ点数
+  CPPUNIT_ASSERT_EQUAL(AttackKing::valueOf(black_king, newPtypeO(WHITE,PAWN), 
+					   p58),
+		       AttackKing::valueOf(black_king, newPtypeO(WHITE,LANCE), 
+					   p58));
+  CPPUNIT_ASSERT(AttackKing::valueOf(black_king, newPtypeO(WHITE,PAWN), p52)
+		 > AttackKing::valueOf(black_king, newPtypeO(WHITE,LANCE), p52));
+  CPPUNIT_ASSERT_EQUAL(AttackKing::valueOf(black_king, newPtypeO(BLACK,PAWN), 
+					   p52),
+		       AttackKing::valueOf(black_king, newPtypeO(BLACK,LANCE), 
+					   p52));
+  CPPUNIT_ASSERT(AttackKing::valueOf(black_king, newPtypeO(BLACK,PAWN), p58)
+		<= AttackKing::valueOf(black_king, newPtypeO(BLACK,LANCE), p58));
+
+  // 後手玉でも同じ
+  CPPUNIT_ASSERT_EQUAL(AttackKing::valueOf(white_king, newPtypeO(WHITE,PAWN), 
+					   p58),
+		       AttackKing::valueOf(white_king, newPtypeO(WHITE,LANCE), 
+					   p58));
+  CPPUNIT_ASSERT(AttackKing::valueOf(white_king, newPtypeO(WHITE,PAWN), p52)
+		 >= AttackKing::valueOf(white_king, newPtypeO(WHITE,LANCE), p52));
+  CPPUNIT_ASSERT_EQUAL(AttackKing::valueOf(white_king, newPtypeO(BLACK,PAWN), 
+					   p52),
+		       AttackKing::valueOf(white_king, newPtypeO(BLACK,LANCE), 
+					   p52));
+  CPPUNIT_ASSERT(AttackKing::valueOf(white_king, newPtypeO(BLACK,PAWN), p58)
+		 < AttackKing::valueOf(white_king, newPtypeO(BLACK,LANCE), p58));
+}
 
 void EndgameAttackKingTest::testDirection(Ptype ptype)
 {

@@ -15,6 +15,7 @@ class EndgameDefenseKingTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testDirection);
   CPPUNIT_TEST(testStand);
   CPPUNIT_TEST(testKing);
+  CPPUNIT_TEST(testPawnLance);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testStand();
@@ -26,9 +27,47 @@ public:
     directionTest(KNIGHT, false);
   }
   void testKing();
+  void testPawnLance();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(EndgameDefenseKingTest);
+
+void EndgameDefenseKingTest::testPawnLance()
+{
+  const Position king_position(5,5);
+  const Piece black_king = Piece::makeKing(BLACK, king_position);
+  const Piece white_king = Piece::makeKing(WHITE, king_position);
+
+  const Position p58(5,8);
+  const Position p52(5,2);
+  // 1つしか動けない香は歩と同じ点数
+  CPPUNIT_ASSERT_EQUAL(DefenseKing::valueOf(black_king, newPtypeO(WHITE,PAWN), 
+					   p58),
+		       DefenseKing::valueOf(black_king, newPtypeO(WHITE,LANCE), 
+					   p58));
+  CPPUNIT_ASSERT(DefenseKing::valueOf(black_king, newPtypeO(WHITE,PAWN), p52)
+		 >= DefenseKing::valueOf(black_king, newPtypeO(WHITE,LANCE), p52));
+  CPPUNIT_ASSERT_EQUAL(DefenseKing::valueOf(black_king, newPtypeO(BLACK,PAWN), 
+					   p52),
+		       DefenseKing::valueOf(black_king, newPtypeO(BLACK,LANCE), 
+					   p52));
+  CPPUNIT_ASSERT(DefenseKing::valueOf(black_king, newPtypeO(BLACK,PAWN), p58)
+		< DefenseKing::valueOf(black_king, newPtypeO(BLACK,LANCE), p58));
+
+  // 後手玉でも同じ
+  CPPUNIT_ASSERT_EQUAL(DefenseKing::valueOf(white_king, newPtypeO(WHITE,PAWN), 
+					   p58),
+		       DefenseKing::valueOf(white_king, newPtypeO(WHITE,LANCE), 
+					   p58));
+  CPPUNIT_ASSERT(DefenseKing::valueOf(white_king, newPtypeO(WHITE,PAWN), p52)
+		 > DefenseKing::valueOf(white_king, newPtypeO(WHITE,LANCE), p52));
+  CPPUNIT_ASSERT_EQUAL(DefenseKing::valueOf(white_king, newPtypeO(BLACK,PAWN), 
+					   p52),
+		       DefenseKing::valueOf(white_king, newPtypeO(BLACK,LANCE), 
+					   p52));
+  CPPUNIT_ASSERT(DefenseKing::valueOf(white_king, newPtypeO(BLACK,PAWN), p58)
+		 <= DefenseKing::valueOf(white_king, newPtypeO(BLACK,LANCE), p58));
+}
 
 void EndgameDefenseKingTest::testKing()
 {
