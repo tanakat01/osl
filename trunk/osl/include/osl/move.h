@@ -64,7 +64,7 @@ namespace osl
 	 Ptype capture_ptype, bool is_promote, Player player)
     {
       move_assert(from.isValid());
-      move_assert(to.isValid());
+      move_assert(to.isOnBoard());
       move_assert(isValid(ptype));
       move_assert(isValid(capture_ptype));
       move_assert(isValid(player));
@@ -75,7 +75,7 @@ namespace osl
      */
     Move(Position to, Ptype ptype, Player player)
     {
-      move_assert(to.isValid());
+      move_assert(to.isOnBoard());
       move_assert(isValid(ptype));
       move_assert(isValid(player));
       init(Position::STAND(), to, ptype, PTYPE_EMPTY, false, player);
