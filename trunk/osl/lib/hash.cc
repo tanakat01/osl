@@ -1,7 +1,8 @@
 #include <osl/hash.h>
-using namespace osl;
+namespace osl{
 
-const HashGenTable hashGenTable;
+  const HashGenTable hashGenTable;
 
-hash_map<int,int> ii;
-hash_map<HashKey,int> m;
+  hash_map<int,int> ii;
+  hash_map<HashKey,int> m;
+}

@@ -38,6 +38,9 @@ CXXFLAGS =  $(PROF) $(INCLUDES)
 evalPiece : evalPiece.o
 	$(CXX) $(L_FLAGS) -o evalPiece evalPiece.o $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a 
 
+kisenRead : kisenRead.o
+	$(CXX) $(L_FLAGS) -o $@ kisenRead.o $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a 
+
 clean: 
 	rm -f core *.o $(PROGNAME) nohup.out
 distclean: clean 

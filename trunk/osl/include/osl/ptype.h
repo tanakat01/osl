@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cassert>
 #include <iostream>
+#include "player.h"
 #include "board.h"
 #include "direction.h"
 #include "loki.h"
@@ -522,6 +523,22 @@ class PtypeTable{
     return effectTableNotLongU[ptypeo-PTYPEO_MIN][offset-(onBoardMin()-onBoardMax())];
   }
 };
+
+ template<Player P> 
+   bool canPutToBy(Ptype ptype,Position pos){
+   switch(ptype){
+   case PAWN: return PtypePlayerTraits<PAWN,P>::canPutTo(pos);
+   case LANCE: return PtypePlayerTraits<LANCE,P>::canPutTo(pos);
+   case KNIGHT: return PtypePlayerTraits<KNIGHT,P>::canPutTo(pos);
+   case SILVER: return PtypePlayerTraits<SILVER,P>::canPutTo(pos);
+   case GOLD: return PtypePlayerTraits<GOLD,P>::canPutTo(pos);
+   case BISHOP: return PtypePlayerTraits<BISHOP,P>::canPutTo(pos);
+   case RUKE: return PtypePlayerTraits<RUKE,P>::canPutTo(pos);
+   default: // king も含めてputできない
+     return false;
+   }
+ }
+ bool canPutTo(Player pl,Ptype ptype,Position pos);
 
 extern PtypeTable ptypeTable;
 }
