@@ -257,6 +257,7 @@ static void testMoveFile(const std::string& fileName){
 	    Escape<WHITE,test_state_t::effect_state_t,Store >::
 	      generateMoves(neState,p,p1,storeEscape);
 	  //	  std::cerr << "After GenEscape: " << pos << neState.pawnMask[0] << "," << neState.pawnMask[1] << std::endl;
+	  // 逃げる手は全部生成する
 	  for (size_t i=0;i<allMoves.size();i++)
 	  {
 	    DoUndoMoveLock lock(neState, allMoves[i]);
@@ -268,6 +269,19 @@ static void testMoveFile(const std::string& fileName){
 			     (std::cerr << std::endl << neState << allMoves[i] << std::endl << escapeMoves << p << std::endl << p1 << std::endl << canSelfCapture << std::endl,0));
 	    }
 	  }
+	  // 王手の場合は生成した手は全部逃げる手
+#if 0
+	  // このテストはまだ通らないので後回しにしておく
+	  if(getPtype(p)==KING){
+	    for (size_t i=0;i<escapeMoves.size();i++){
+	      DoUndoMoveLock lock(neState, escapeMoves[i]);
+	      CPPUNIT_ASSERT(!neState.
+			     hasEffectBy(neState.getTurn(),
+					 getPosition(neState.getPieceOf(num)))
+			     			     || (std::cout << std::endl << neState << escapeMoves[i] << std::endl << escapeMoves << std::endl,0));
+	    }
+	  }
+#endif
 	}
       }
     }
