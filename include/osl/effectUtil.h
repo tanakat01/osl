@@ -34,6 +34,18 @@ namespace osl
     template <class EffectState>
     static Piece promotablePiece(Player P, const EffectState&, 
 				 Position effectTarget);
+
+
+    /** 
+     * Player P の王に敵から利きがあるかどうかを調べる
+     */
+    template <class EffectState>
+    static bool isKingInCheck(Player P, const EffectState& state)
+    {
+      const Position kingPosition=state.getKingPosition(P);
+      return state.hasEffectBy(alt(P), kingPosition);
+    }
+
     /**
      * forEachEffect の Player のtemplate 引数を通常の引数にしたバージョン
      * @param P 探す対象の駒の所有者

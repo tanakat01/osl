@@ -13,6 +13,7 @@ namespace osl
   {
     /**
      * 継ぎ歩 
+     *
      * 継ぎ歩は相手が歩だけの様な気もするが連続する叩きもかねて
      */
     struct JoiningPawns : public FixedProbabilityCategory
@@ -89,6 +90,7 @@ namespace osl
 
     /**
      * 垂れ歩を受ける
+     *
      * 垂れ歩の先に駒があっても気にしない方が性能が良いらしい
      */
     struct ImmediateAntiPawnPromotion : public FixedProbabilityCategory
