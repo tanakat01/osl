@@ -658,6 +658,7 @@ takeBackValue(int alpha, int beta, eval_t ev, Position last_to)
     return cur_val;
 
   // cut しなかった
+#if 0
 #ifndef DONT_USE_CHECKMATE
   // しょうがないので詰将棋 (シミュレーションのみ) を呼ぶ
   {
@@ -668,6 +669,7 @@ takeBackValue(int alpha, int beta, eval_t ev, Position last_to)
     if (win_found_pair.first)
       return base_t::winValue(P);
   }
+#endif
 #endif
   return cur_val;
 }
