@@ -205,6 +205,18 @@ namespace osl
       return countBit(static_cast<mask_int_t>(getOffBoardMask(pl).getMask(ptypeTable.getIndex(ptype))
 		      & ptypeTable.getMaskLow(ptype)));
     }
+    /**
+     * diff方向にあるPiece を求める. 
+     * @return 盤外ならPTYPE_EDGE
+     */
+    Piece nextPiece(Position cur, Offset diff) const
+    {
+      assert(diff);
+      cur += diff;
+      while (getPieceAt(cur) == PIECE_EMPTY)
+	cur += diff;
+      return getPieceAt(cur);
+    }
     
     void setTurn(Player player){
       turn=player;
@@ -280,7 +292,7 @@ namespace osl
     }
     /**
      * attackerにptypeoの駒がいると仮定した場合にtargetに利きがあるかどうか
-     * を stateをupdateしないで確かめる
+     * を stateをupdateしないで確かめる.
      * targetPositionは空白でも良い
      * 盤上の駒を動かす事を検討しているときはに，
      * 自分自身の陰に入って利かないと見なされることがある
@@ -296,7 +308,7 @@ namespace osl
       return isEmptyBetween(attacker,target,effectOffset(effect));
     }
     /**
-     * attackerPieceがtargetPositionに利きを持つかどうか
+     * attackerPieceがtargetPositionに利きを持つかどうか.
      * targetPositionは空白でも良い
      * @param attackerPiece
      * @param targetPosition
@@ -309,7 +321,7 @@ namespace osl
     }
 
     /**
-     * 一手前の手が開き王手かどうか
+     * 一手前の手が開き王手かどうか.
      * 一つの駒による王手の場合はattckPieceにその駒を入れる
      * 複数の駒による王手の場合はPIECE_EMPTYを入れる
      * fromがoffboardの時は無条件でfalseを返す
@@ -335,7 +347,7 @@ namespace osl
     }
 
     /**
-     * 一手前の手が王手かどうか
+     * 一手前の手が王手かどうか.
      * 一つの駒による王手の場合はattckPieceにその駒を入れる
      * 複数の駒による王手の場合はPIECE_EMPTYを入れる
      * @param P(template) - 現在の手番(したがって, 前回のmoveはalt(P))

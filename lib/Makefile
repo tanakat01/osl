@@ -51,7 +51,6 @@ OBJS = 	\
 	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS)) \
 	$(patsubst %.o,stat/%.o,$(STAT_OBJS)) \
 	$(patsubst %.o,utility/%.o,$(UTILITY_OBJS)) \
-	effect_action/showEffect.o \
 	addEffectTable.o doUndoMoveLock.o perfmon.o \
 	ptype.o position.o player.o board.o bitXmask.o piece.o \
 	move.o direction.o  positionCompressor.o pieceMask.o \

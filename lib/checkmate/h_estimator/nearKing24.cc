@@ -4,6 +4,80 @@
 #include <iostream>
 #include <fstream>
 
+#if 0
+// 後で復活
+struct ValueMapping
+{
+  enum { STEPS = 20};
+  
+  CArray<int, STEPS> proofs;
+  CArray<int, STEPS> disproofs;
+  static int index(const double& val) 
+  {
+    const int result = static_cast<int>(floor((val+1.0)*10));
+    return std::max(0, std::min(STEPS-1, result));
+  }
+  void mapTo(const double& value, unsigned int& proof, unsigned int& disproof)
+  {
+    const int index = ValueMapping::index(value);
+    proof = proofs[index];
+    disproof = disproofs[index];
+  }
+  void load(const char *filename)
+  {
+    std::ifstream is(filename);
+    assert(is);
+    for (int i=0; i<STEPS; ++i)
+    {
+      is >> proofs[i] >> disproofs[i];
+    }
+    assert(is);
+  }
+};
+struct NearKing24Estimator
+{
+  /** 攻撃側の move に対する proof_number と disproof_number を予想する */
+  static void attackH(Player attacker, SimpleState& state, Move move, 
+		      unsigned int& proof_number, unsigned int& disproof_number)
+  {
+    proof_number = 1;
+    disproof_number = 1;
+    // estimate(attacker, state, move, proof_number, disproof_number);
+  }
+      
+  /** 防御側の move に対する proof_number と disproof_number を予想する */
+  static void defenseH(Player attacker, SimpleState& state, Move move, 
+		       unsigned int& proof_number, unsigned int& disproof_number)
+  {
+    estimate(attacker, state, move, proof_number, disproof_number);
+  }
+  static CArray<double,NearKing24::MAX_INDEX> weights;
+  static void estimate(Player attacker, SimpleState& state, Move move, 
+		       unsigned int& proof_number, unsigned int& disproof_number)
+  {
+    DoUndoMoveLock lock(state, move);
+    NearKing24 castle(state, alt(attacker));
+    NearKing24::instance_t a = castle.make_instance();
+    const double value = NearKing24::dot_product(a, &weights[0]);
+    mapping.mapTo(value, proof_number, disproof_number);
+  }
+
+  static void init(const char *weights_filename, const char *mapping_filename)
+  {
+    std::ifstream is(weights_filename);
+    assert(is);
+    for (int i=0; i<NearKing24::MAX_INDEX; ++i)
+    {
+      is >> weights[i];
+    }
+    assert(is);
+    mapping.load(mapping_filename);
+  }
+};
+CArray<double,NearKing24::MAX_INDEX> NearKing24Estimator::weights;
+ValueMapping NearKing24Estimator::mapping;
+#endif
+
 void osl::checkmate::h_estimator::
 NearKing24::init(const NumEffectState& state, const Player defender)
 {

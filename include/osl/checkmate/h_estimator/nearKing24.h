@@ -142,7 +142,7 @@ namespace osl
 	static int saturate(double v)
 	{
 	  const int val = static_cast<int>(v);
-	  return std::max(1, std::min(10, val));
+	  return std::max(1, std::min(20, val));
 	}
 	static void estimate(Player attacker, NumEffectState& state, Move move, 
 			     unsigned int& proof_number, unsigned int& disproof_number);
