@@ -50,7 +50,7 @@ namespace osl
       void operator()(Position p)
       {
 	(*searcher).template attack<PlayerTraits<P>::opponent>
-	  (proofLimit, disproofLimit, passLeft, p, distance);
+	  (proofLimit, disproofLimit, passLeft,distance);
       }
     };// DefenseHelper
 

@@ -27,6 +27,7 @@
 #include <sstream>
 
 #define NTESUKI_CHECK_FOR_CHECKMATES_BY_OPPONENT 1
+#define DOMINANCE_BY_DEFENDERS_LAST_TO 1
 //#define GHI
 //#define GHI0
 
@@ -98,16 +99,16 @@ if (!(assertion))\
        */
       template <Player P>
       void
-      setUpAttackNode(PdNtesukiRecord *record, int passLeft, Position last_to)
+      setUpAttackNode(PdNtesukiRecord *record, int passLeft)
       {
 	record->setPath(path);
  	GetAttackMoves gam;
 	if (0 == passLeft)
 	  gam.template generate<P>(static_cast<const NumEffectState&>(state),
-				   record->moves_checkmate, last_to, 0);
+				   record->moves_checkmate, Position::STAND(), 0);
 	else
 	  gam.template generate<P>(static_cast<const NumEffectState&>(state),
-				   record->moves_ntesuki, last_to, passLeft);
+				   record->moves_ntesuki, Position::STAND(), passLeft);
       }
 
       /**
@@ -116,9 +117,8 @@ if (!(assertion))\
       template <Player P>
       void
       attack(unsigned int proofLimit, unsigned int disproofLimit,
-	     const unsigned int passLeft, Position last_to, unsigned short distance)
+	     const unsigned int passLeft, unsigned short distance)
       {
-
 	++node_count;
 	if (node_count > read_node_limit)
 	{
@@ -126,11 +126,11 @@ if (!(assertion))\
 	}
 
 	ntesuki_assert(P == state.getTurn());
-	ntesuki_assert (proofLimit < ProofDisproof::PROOF_LIMIT);
-	ntesuki_assert (disproofLimit < ProofDisproof::DISPROOF_LIMIT);
+	ntesuki_assert(proofLimit < ProofDisproof::PROOF_LIMIT);
+	ntesuki_assert(disproofLimit < ProofDisproof::DISPROOF_LIMIT);
 
-	PdNtesukiRecord *record = table.allocate(state.getHash(), last_to, distance);
-	ntesuki_assert (!record->isVisited());
+	PdNtesukiRecord *record = table.allocate(state.getHash(), Position::STAND(), distance);
+	ntesuki_assert(!record->isVisited());
 	PdNtesukiRecord::VisitLock visitLock(record, __FILE__,
 					     __LINE__, state);
 	ntesuki_assert (record->isVisited());
@@ -156,7 +156,7 @@ if (!(assertion))\
 	  {
 	    PdNtesukiRecord::UnVisitLock unVisitLock(record, __FILE__,
 						     __LINE__, state);
-	    attack<P>(proofLimit, disproofLimit, passLeft - 1, last_to, distance);
+	    attack<P>(proofLimit, disproofLimit, passLeft - 1, distance);
 	  }
 	  
 	  if ((*record)[passLeft - 1].isCheckmateSuccess())
@@ -172,7 +172,7 @@ if (!(assertion))\
 	 */
 	if (record->needMoveGeneration(passLeft))
 	{
-	  setUpAttackNode<P>(record, passLeft, last_to);
+	  setUpAttackNode<P>(record, passLeft);
 	}
 	MoveVector& moves = (0 == passLeft) ?
 	  record->moves_checkmate : record->moves_ntesuki;
@@ -369,7 +369,6 @@ if (!(assertion))\
       defense(unsigned int proofLimit, unsigned int disproofLimit,
 	      unsigned int passLeft, Position last_to, unsigned short distance)
       {
-
 	++node_count;
 	if (node_count > read_node_limit)
 	{
@@ -379,7 +378,17 @@ if (!(assertion))\
 	ntesuki_assert(P == state.getTurn());
 	ntesuki_assert (proofLimit    < ProofDisproof::PROOF_LIMIT);
 	ntesuki_assert (disproofLimit < ProofDisproof::DISPROOF_LIMIT);
-
+#ifdef DOMINANCE_BY_DEFENDERS_LAST_TO
+	{
+	  PdNtesukiRecord* record_no_take_back =
+	    table.find(state.getHash(), Position::STAND());
+	  if (record_no_take_back && (*record_no_take_back)[passLeft].isCheckmateFail())
+	  {
+	    result =  (*record_no_take_back)[passLeft];
+	    return;
+	  }
+	}
+#endif
 	PdNtesukiRecord* record = table.allocate(state.getHash(), last_to, distance);
 	ntesuki_assert (!record->isVisited());
 	PdNtesukiRecord::VisitLock visitLock(record, __FILE__, __LINE__, state);
@@ -512,7 +521,6 @@ if (!(assertion))\
 	    attack<PlayerTraits<P>::opponent>(proofLimit,
 					      disproofLimit,
 					      passLeft - 1,
-					      Position::STAND(),
 					      distance + 1);
 	    passCount--;
 	    path.popMove(Move::PASS());
@@ -587,7 +595,7 @@ if (!(assertion))\
 	    bool is_old = false;
 
 	    PdNtesukiRecord *record_child =
-	      table.find(curHashKey.newHashWithMove(moves[i]), moves[i].to());
+	      table.find(curHashKey.newHashWithMove(moves[i]), Position::STAND());
 
 	    if (record_child)
 	    {
@@ -653,7 +661,6 @@ if (!(assertion))\
 	    /*
 	     * ここで、受け方が反撃の即詰がないか調べる
 	     */
-	    DualCheckmateSearcher<State ,DominanceTable> checkmate_searcher(10000, false);
 	    Move attack_back;
 	    unsigned short oracle_age = 0;
 	    bool checkmate = checkmate_searcher.
@@ -726,7 +733,7 @@ if (!(assertion))\
 	  if (P == state.getTurn())
 	  {
 	    attack<P>(INITIAL_PROOF_LIMIT, INITIAL_DISPROOF_LIMIT,
-		      passLimit, Position::STAND(), 0);
+		      passLimit, 0);
 	  }
 	  else//P != state.getTurn()
 	  {
