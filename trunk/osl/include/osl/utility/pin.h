@@ -151,6 +151,20 @@ namespace osl
       {
 	return makeByPiece(state, state.getKingPosition(defense), defense);
       }
+      /**
+       * defense の王について pin されている駒を計算する
+       */
+      static int count(const NumEffectState& state, Player defense)
+      {
+	const PieceMask pins = make(state, defense);
+	return pins.countBit();
+      }
+      static int count(const NumEffectState& state, Position target, 
+		       Player defense)
+      {
+	const PieceMask pins = make(state, target, defense);
+	return pins.countBit();
+      }
     };
     
     

@@ -22,6 +22,7 @@ class PinTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testNeighbor);
   CPPUNIT_TEST(testDiagonal);
   CPPUNIT_TEST(testEquality);
+  CPPUNIT_TEST(testCount);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testNoPin() 
@@ -223,9 +224,57 @@ public:
       testEquality(CSAFILES "/" + file_name);
     }
   }
+  void testCount();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PinTest);
+
+void PinTest::testCount()
+{
+  {
+    NumEffectState state(CsaString(	
+			   "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+			   "P2 *  *  *  *  *  *  * -KA * \n"
+			   "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  * -HI *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+			   "P8 * +KA *  *  *  *  * +HI * \n"
+			   "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+			   "+\n").getInitialState());
+    CPPUNIT_ASSERT_EQUAL(1, Pin::count(state, BLACK));
+  }
+  {
+    NumEffectState state(CsaString(	
+			   "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+			   "P2 *  *  *  *  *  *  * -KA * \n"
+			   "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  * -HI *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+			   "P8 * +KA *  *  *  *  * +GI * \n"
+			   "P9+KY+KE+GI+KI+OU+KI-HI+KE+KY\n"
+			   "+\n").getInitialState());
+    CPPUNIT_ASSERT_EQUAL(2, Pin::count(state, BLACK));
+  }
+  {
+    // target は玉でなくても良い
+    NumEffectState state(CsaString(	
+			   "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+			   "P2 *  *  *  *  *  *  * -KA * \n"
+			   "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  * -HI *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+			   "P8 * +KA+OU *  *  *  * +GI * \n"
+			   "P9+KY+KE+GI+KI * +KI-HI+KE+KY\n"
+			   "+\n").getInitialState());
+    CPPUNIT_ASSERT_EQUAL(2, Pin::count(state, newPosition(5,9), BLACK));
+  }
+}
 
 // ;;; Local Variables:
 // ;;; mode:c++
