@@ -1,7 +1,7 @@
-/* noAddEffectFilter.h
+/* noEffectFilter.h
  */
-#ifndef _NOADDEFFECTFILTER_H
-#define _NOADDEFFECTFILTER_H
+#ifndef _NO_EFFECT_FILTER_H
+#define _NO_EFFECT_FILTER_H
 
 namespace osl
 {
@@ -40,7 +40,7 @@ namespace osl
 } // namespace osl
 
 
-#endif /* _NOADDEFFECTFILTER_H */
+#endif /* _NO_EFFECT_FILTER_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
