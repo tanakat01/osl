@@ -10,6 +10,9 @@ namespace osl
   {
     /**
      * 標準の確率表
+     * TODO:
+     * - 32 毎でなくて64毎で良さそう
+     * - +- 90 の区間を考慮に居れて確率とする
      */
     struct PieceValueTable
     {

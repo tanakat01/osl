@@ -7,37 +7,38 @@
 #include "osl/category/categoryTraits.h"
 #include "osl/category/probTable.h"
 #include "osl/moveStack.h"
-
+#include <boost/static_assert.hpp>
 namespace osl
 {
   namespace category
   {
     /**
+     * Escape のための準備クラス
+     */
+    struct EscapeCommon : public StandardProbabilityCategory
+    {
+      static const PieceValueTable probTable;
+      static const int minProb() { return 292; }
+      struct Generator;
+    };
+    /**
      * 普通の escape.
      * 効きを付けて守る手は別のカテゴリ
      * FIX: 
      * - isInCategory では相駒や攻撃駒を取る手はチェックしていない
+     * @param PTYPE この種類の駒が逃げる
      */
-    struct Escape : public StandardProbabilityCategory
+    template <Ptype PTYPE>
+    struct Escape : public EscapeCommon
     {
-      static const PieceValueTable probTable;
-      static const char *getName() { return "Escape"; }
-      static const int minProb() { return 292; }
+      BOOST_STATIC_ASSERT(PtypeTraits<PTYPE>::isBasic);	// 手抜き
+      static const char *getName();
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
 	const Position from = getFrom(move);
-	return env.state->hasEffectBy(alt(getPlayer(move)),from);
+	return (unpromote(getPtype(move)) == PTYPE)
+	  && env.state->hasEffectBy(alt(getPlayer(move)),from);
       }
-
-      struct Generator;
-      static void generate(const CategoryEnv& env, MoveVector& out)
-      {
-	if (env.state->getTurn() == BLACK)
-	  generate<BLACK>(env,out);
-	else
-	  generate<WHITE>(env,out);
-      }
-      template <Player P>
       static void generate(const CategoryEnv& env, MoveVector& out);
     };
 
@@ -69,7 +70,7 @@ namespace osl
     struct ImmediateEscape : public StandardProbabilityCategory
     {
       static const PieceValueTable& probTable;
-      static const int minProb() { return Escape::minProb(); }
+      static const int minProb() { return EscapeCommon::minProb(); }
       // static int fixedProb() { return 437; }
       static const char *getName() { return "Escape!"; }
       static bool isInCategory(const CategoryEnv& env, Move move)
@@ -88,12 +89,14 @@ namespace osl
 
     /**
      * 利きをつけて守る手
-     * 確率は escape を借りる もっと低くて良いか
+     * 確率は escape を借りる 
+     * FIXME: 味方を守るのは AddSupport! に任せて
+     * 空白(と敵の駒?) を考える
      */
     struct AddEffectToLastEffect : public StandardProbabilityCategory
     {
       static const PieceValueTable& probTable;
-      static const int minProb() { return Escape::minProb(); }
+      static const int minProb() { return EscapeCommon::minProb(); }
       static const char *getName() { return "AddEffectToLastEffect"; }
       struct CheckEffect;
       static bool isInCategory(const CategoryEnv& env, Move move);

@@ -1,6 +1,40 @@
 /* addEffect.cc
  */
 #include "osl/category/addEffect.h"
+#include "osl/generateAddEffectMoves.h"
+#include "osl/storeMoveAction.h"
+#include "osl/pieceEval.h"
+#include <string>
+
+void osl::category::AddEffectToLastMove::
+generate(const CategoryEnv& env, MoveLogProbVector& out)
+{
+  if (! env.history->hasLastMove())
+    return;
+  const Move lastMove = env.history->lastMove();
+  const Ptype target = getPtype(env.history->lastMove());
+  MoveVector moves;
+  StoreMoveAction store(moves);
+  GenerateAddEffectMoves<NumEffectState,StoreMoveAction>::generateMoves
+    (env.state->getTurn(), *env.state, getTo(lastMove), store);
+
+  for (size_t i=0; i<moves.size(); ++i)
+  {
+    const int pieceValue = PieceEval::
+      computeDiffAfterMoveForRP(*env.state, env.state->getTurn(), moves[i]);
+    if (pieceValue < 0)
+      continue;
+
+    const size_t index = probTable.getIndex(target,getPtype(moves[i]));
+    out.push_back(moves[i], probTable[index]);
+  }
+}
+
+const char * osl::category::AddEffectToLastMove::
+getName() 
+{
+  return "AddEffect!";
+}
 
 const osl::CArray<int,16*16> osl::category::AddEffectProbTable::prob={{
 /* (PTYPE_EMPTY,*) */

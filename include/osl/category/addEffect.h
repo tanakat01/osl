@@ -1,13 +1,14 @@
 /* addEffect.h
  */
-#ifndef _ADDEFFECT_H
-#define _ADDEFFECT_H
+#ifndef _CATEGORY_ADDEFFECT_H
+#define _CATEGORY_ADDEFFECT_H
 
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryTraits.h"
 #include "osl/carray.h"
 #include "osl/moveVector.h"
 #include "osl/moveLogProbVector.h"
+#include "osl/moveStack.h"
 #include <utility>
 
 namespace osl
@@ -70,10 +71,6 @@ namespace osl
 	}
 	return std::make_pair(false,0u);
       }
-      static bool isInCategory(const CategoryEnv& env, Move move)
-      {
-	return getIndexIf(env,move,0).first;
-      }
       static std::pair<bool,size_t> 
       getIndexIf(const CategoryEnv& env, Move move, int /*pieceValue*/)
       {
@@ -91,23 +88,6 @@ namespace osl
       }
 
 #if 0
-      static void addProbability(const MoveVector& rawMoves, 
-				 int limit, Ptype targetPtype,
-				 MoveLogProbVector& moves)
-      {
-	for (MoveVector::const_iterator p=rawMoves.begin(); p!=rawMoves.end();
-	     ++p)
-	{
-	  /**
-	   * tableを作る時はpromote前のptypeだったが良とする．
-	   */
-	  const Ptype attackerPtype=getPtype(*p);
-	  const int moveProb
-	    = operator[](getIndex(targetPtype, attackerPtype));
-	  if (moveProb <= limit) 
-	    moves.push_back(*p, moveProb);
-	}
-      }
       static void generate(const CategoryEnv& env, MoveVector& out)
       {
 	Ptype targetPtype=getPtype(p);
@@ -119,10 +99,42 @@ namespace osl
 #endif
     };
 
+    /**
+     * 直前に動いた敵の駒に利きをつける
+     * ここでは駒損しないもののみを対象にする
+     * (それらは後の方で AddEffect が拾う)
+     * 
+     * FIXME: isInCategory では hasEffectFromTo を使っているため
+     * generate と 一貫性が無い
+     */
+    struct AddEffectToLastMove : public TableProbabilityCategory
+    {
+      static const AddEffectProbTable probTable;
+      static const char *getName();
+      static const int minProb() { return 381; }
+      static int indexMax() { return AddEffectProbTable::maxIndex; }
+      static std::pair<bool,size_t> 
+      getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
+      {
+	if ((! env.history->hasLastMove())
+	    || (pieceValue < 0))
+	  return std::make_pair(false,0u);
+	if (env.state->hasEffectFromTo(getPtypeO(move),getTo(move),
+				       getTo(env.history->lastMove())))
+	{
+	  const Ptype target = getPtype(env.history->lastMove());
+	    const size_t index = probTable.getIndex(target,getPtype(move));
+	    return std::make_pair(true,index);
+	}
+	return std::make_pair(false,0u);
+      }
+      static void generate(const CategoryEnv& env, MoveLogProbVector& out);
+    };
+
   } // namespace category
 } // namespace osl
 
-#endif /* _ADDEFFECT_H */
+#endif /* _CATEGORY_ADDEFFECT_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

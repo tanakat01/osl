@@ -4,15 +4,16 @@
 #include "osl/storeMoveAction.h"
 #include "osl/generateEscapeMoves.h"
 #include "osl/pieceEval.h"
+#include <string>
 
 // const osl::category::PieceValueTable& osl::category::AddSupport::probTable
 // (osl::category::Escape::probTable);
 const osl::category::PieceValueTable& osl::category::ImmediateEscape::probTable
-(osl::category::Escape::probTable);
+(osl::category::EscapeCommon::probTable);
 const osl::category::PieceValueTable& osl::category::AddEffectToLastEffect::probTable
-(osl::category::Escape::probTable);
+(osl::category::EscapeCommon::probTable);
 
-struct osl::category::Escape::Generator
+struct osl::category::EscapeCommon::Generator
 {
   const CategoryEnv::effect_state_t *state;
   StoreMoveAction *out;
@@ -40,26 +41,33 @@ struct osl::category::Escape::Generator
   }
 };
 
-template 
-void osl::category::Escape::generate<osl::BLACK>
-(const CategoryEnv& env, MoveVector& out);
-template 
-void osl::category::Escape::generate<osl::WHITE>
-(const CategoryEnv& env, MoveVector& out);
+template struct osl::category::Escape<osl::ROOK>;
+template struct osl::category::Escape<osl::BISHOP>;
+template struct osl::category::Escape<osl::GOLD>;
+template struct osl::category::Escape<osl::SILVER>;
+template struct osl::category::Escape<osl::KNIGHT>;
+template struct osl::category::Escape<osl::LANCE>;
+template struct osl::category::Escape<osl::PAWN>;
 
-template <osl::Player P>
-void osl::category::Escape::
+
+template <osl::Ptype PTYPE>
+void osl::category::Escape<PTYPE>::
 generate(const CategoryEnv& env, MoveVector& out)
 {
   StoreMoveAction store(out);
   Generator gen(env.state, &store);
-  (*env.state).template forEachOnBoard<P,ROOK,Generator>(gen);
-  (*env.state).template forEachOnBoard<P,BISHOP,Generator>(gen);
-  (*env.state).template forEachOnBoard<P,GOLD,Generator>(gen);
-  (*env.state).template forEachOnBoard<P,SILVER,Generator>(gen);
-  (*env.state).template forEachOnBoard<P,KNIGHT,Generator>(gen);
-  (*env.state).template forEachOnBoard<P,LANCE,Generator>(gen);
-  (*env.state).template forEachOnBoard<P,PAWN,Generator>(gen);
+  if (env.state->getTurn() == BLACK)
+    (*env.state).template forEachOnBoard<BLACK,PTYPE,Generator>(gen);
+  else
+    (*env.state).template forEachOnBoard<WHITE,PTYPE,Generator>(gen);
+}
+
+template <osl::Ptype PTYPE>
+const char * osl::category::Escape<PTYPE>::getName()
+{
+  static std::string name = std::string("Escape-")
+    + PtypeTraits<PTYPE>::name();
+  return name.c_str(); 
 }
 
 
@@ -191,7 +199,11 @@ struct osl::category::AddEffectToLastEffect::CheckEffect
   template <Player P>
   void doAction(Piece piece, Position lastAttack)
   {
-    if (isOnBoard(lastAttack)
+    if (! isOnBoard(lastAttack))
+      return;
+    const Piece attacked = state.getPieceAt(lastAttack);
+    if (((attacked == PIECE_EMPTY) // 敵の駒を含める場合もあまり変わらないので後で追求
+	 || (getOwner(attacked) == state.getTurn()))
 	&& state.hasEffectFromTo(getPtypeO(move), getTo(move), lastAttack))
       *result = true;
   }
@@ -211,7 +223,7 @@ isInCategory(const CategoryEnv& env, Move move)
   return result;
 }
 
-const osl::category::PieceValueTable osl::category::Escape::probTable={{
+const osl::category::PieceValueTable osl::category::EscapeCommon::probTable={{
   1500, // -2750 0/1007
   1500, // -2718 0/1007
   1537, // -2686 1/42613
