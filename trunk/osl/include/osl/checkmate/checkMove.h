@@ -38,6 +38,11 @@ namespace osl
 	assert((flags & flag) == 0);
 	flags |= flag;
       }
+      void unset(Constant flag)
+      {
+	assert(flags & flag);
+	flags ^= flag;
+      }
       bool isSet(Constant flag) const
       {
 	return flags & flag;

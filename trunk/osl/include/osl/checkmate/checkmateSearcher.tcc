@@ -17,6 +17,7 @@
 #include "osl/checkmate/interposeSimulation.tcc"
 #include "osl/checkmate/defenseSimulation.h"
 #include "osl/checkmate/defenseSimulation.tcc"
+#include "osl/checkmate/pawnCheckmateMoves.h"
 #include "osl/applyMoveWithPath.h"
 #ifdef CHECKMATE_DEBUG
 #  include "osl/stat/ratio.h"
@@ -394,8 +395,36 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 	}
       }
 #endif
-      continue;
     }
+#ifdef PAWN_CHECKMATE_SENSITIVE
+    const TwinEntry *loopDetected = bestMove->findLoop(path);
+    if (((pdp == PawnCheckMate) 
+	 || (loopDetected && loopDetected->move.record
+	     && (loopDetected->move.record->bestResultInSolved
+		 == PawnCheckMate)))
+	&& PawnCheckmateMoves::hasParingNoPromote(bestMove->move))
+    {
+      const Move tryNoPromote = noPromote(bestMove->move);
+      for (CheckMoveList::iterator p=record->moves.begin(); 
+	   p!=record->moves.end(); ++p)
+      {
+	if (p->move == tryNoPromote)
+	{
+	  if (! p->record)
+	  {
+	    p->flags.unset(MoveFlags::NoPromote); // 一つだけ候補に加える
+	    CheckTableUtil::allocateRecord
+	      (p->move, p->record, table, state->getHash(), path, record);
+#ifdef DISPROOF_SIMULATION
+	    DefenseSimulation<P>::disproofNoPromote(*state, path, record,
+						    table, *p, *bestMove);
+#endif	    
+	  }
+	  break;
+	}
+      }
+    }
+#endif
   }
 }
 

@@ -25,6 +25,15 @@ namespace osl
       static void disproofDropSibling(State& state, PathEncoding& path,
 				      CheckHashRecord *record, Table& table,
 				      const CheckMove& oracle);
+      /**
+       * NoPromote 用:
+       * target を指した後，guide と同様に反証できるかどうかを確かめる
+       */
+      template<class State, class Table>
+      static bool disproofNoPromote(State& state, PathEncoding& path, 
+				    CheckHashRecord *record, Table& table, 
+				    CheckMove& target, 
+				    const CheckMove& guide);
     private:
       /**
        * target を指した後，guide と同様に反証できるかどうかを確かめる
