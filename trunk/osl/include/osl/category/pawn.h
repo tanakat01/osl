@@ -48,6 +48,25 @@ namespace osl
     };
 
     /**
+     * 歩の前に歩を打つ
+     * 値は適当
+     */
+    struct PawnBeforePawn : public FixedProbabilityCategory
+    {
+      static FixedValueTable probTable; // 200
+      static const char *getName() { return "PawnBeforePawn"; }
+      static bool isInCategory(const CategoryEnv& env, Move move)
+      {
+	if (env.limit < 1000)
+	  return false;
+
+	return move.ptype() == PAWN
+	  && env.state->getPieceAt(Board_Table.nextPosition(move.player(), move.to(), U)).ptype()
+	  == PAWN;
+      }
+    };
+
+    /**
      * 端攻
      *
      * 歩を打つ
