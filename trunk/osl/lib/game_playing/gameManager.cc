@@ -68,7 +68,7 @@ GameManager::load(const char *csa_filename, bool verbose)
 }
 
 const osl::Move osl::game_playing::
-GameManager::computerMove(int& consumed)
+GameManager::computeMove(int& consumed)
 {
   const Player turn = state->state().getTurn();
   const int time_left = time_keeper.timeLeft(turn);
