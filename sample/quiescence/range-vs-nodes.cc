@@ -270,7 +270,6 @@ public:
 
 /**
  * [0-min_range, max(0+min_range, ev.value()-frontier_range] で探索.
- * root 付近は範囲をせばめる?
  */
 class ExtendToCenter : public FixedCenter
 {
@@ -287,10 +286,6 @@ public:
   const std::pair<int,int> alphaBeta(Player turn, int pawn_value, int real_value) const
   {
     const int root_value = eval.value();
-    if (abs(root_value - center_value) < 2*abs(halfRange(pawn_value)))
-    {
-      return near_root.alphaBeta(turn, pawn_value, real_value);
-    }
     const int extend_range = pawn_value * extend_multiplier;
     const std::pair<int,int> alpha_beta
       = FixedCenter::alphaBeta(turn, pawn_value, real_value);

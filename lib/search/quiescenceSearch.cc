@@ -1,5 +1,6 @@
 #include "osl/search/quiescenceSearch.h"
 #include "osl/search/quiescenceSearch.tcc"
+#include "osl/search/quiescenceWindow.tcc"
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/move_order/captureEstimation.h"
 #include "osl/move_order/cheapPtype.h"
@@ -9,9 +10,16 @@
 
 namespace osl
 {
-  template class search::QuiescenceSearch<HashEffectState,eval::PieceEval,DualCheckmateSearcher<HashEffectState> >;
-  template class search::QuiescenceSearch<HashEffectState,eval::PiecePairPieceEval,DualCheckmateSearcher<HashEffectState> >;
-  template class search::QuiescenceSearch<HashEffectState,eval::ProgressEval,DualCheckmateSearcher<HashEffectState> >;
+  namespace search
+  {
+    template class QuiescenceSearch<HashEffectState,eval::PieceEval,DualCheckmateSearcher<HashEffectState> >;
+    template class QuiescenceSearch<HashEffectState,eval::PiecePairPieceEval,DualCheckmateSearcher<HashEffectState> >;
+    template class QuiescenceSearch<HashEffectState,eval::ProgressEval,DualCheckmateSearcher<HashEffectState> >;
+
+    template class QuiescenceWindow<NullWindow,eval::PieceEval>;
+    template class QuiescenceWindow<NullWindow,eval::PiecePairPieceEval>;
+    template class QuiescenceWindow<NullWindow,eval::ProgressEval>;
+  }
 }
 
 void osl::search::SortCaptureMoves::sortByMovingPiece(MoveVector& moves)
