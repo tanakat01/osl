@@ -18,6 +18,7 @@ HistoryToTable::adjustDominance(const HashKey& key,
 				const Move& good_move)
 {
   const PieceStand black_stand = key.getPieceStand();
+  const Player turn = key.turn();
   for (size_t i=0; i<PieceStand::order.capacity(); ++i)
   {
     const Ptype ptype = PieceStand::order[i];
@@ -29,7 +30,8 @@ HistoryToTable::adjustDominance(const HashKey& key,
       HashKey new_key = key;
       new_key.setPieceStand(new_stand);
       SimpleHashRecord *record = table.allocate(new_key, LIMIT);
-      record->setAbsoluteValue(good_move, white_win, LIMIT);
+      const Move record_move = (turn == WHITE) ? good_move : Move::INVALID();
+      record->setAbsoluteValue(record_move, white_win, LIMIT);
     }
     if (black_stand.canAdd(ptype))
     {
@@ -42,7 +44,8 @@ HistoryToTable::adjustDominance(const HashKey& key,
       HashKey new_key = key;
       new_key.setPieceStand(new_stand);
       SimpleHashRecord *record = table.allocate(new_key, LIMIT);
-      record->setAbsoluteValue(good_move, black_win, LIMIT);
+      const Move record_move = (turn == BLACK) ? good_move : Move::INVALID();
+      record->setAbsoluteValue(record_move, black_win, LIMIT);
     }
   }
 }
