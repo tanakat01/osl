@@ -126,6 +126,7 @@ namespace osl
 	    computeDiffAfterMoveForRP(*env.state, *p);
 	  const size_t index = Category::getIndex(env, *p, diff);
 	  const int moveProb = Category::probTable[index];
+	  assert(isValid(*p));
 	  if (! Category::isKingEscape)
 	  {
 	    if (moveProb <= limit) 
@@ -146,6 +147,7 @@ namespace osl
 	Category::generate(env, moves);
 	for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
 	{
+	  assert(isValid(*p));
 	  out.push_back(*p, Category::probTable[0]);
 	}
 	// no need to sort here
