@@ -32,6 +32,16 @@ namespace osl
       const Move searchWithSecondsForThisMove(const GameState&, int seconds);
     };
 
+    /**
+     * CompositEval を使うもの
+     */
+    class CompositAlphaBetaPlayer : public SearchPlayer
+    {
+    public:
+      CompositAlphaBetaPlayer();
+      ~CompositAlphaBetaPlayer();
+      const Move searchWithSecondsForThisMove(const GameState&, int seconds);
+    };
   } // namespace game_playing
 } // namespace osl
 

@@ -8,6 +8,7 @@
 #include "osl/search/shouldPromoteCut.h"
 #include "osl/search/searchMoveVector.h"
 #include "osl/search/dominanceCheck.h"
+#include "osl/search/firstMoveThreatmate.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/category/categoryListUtil.h"
@@ -402,7 +403,9 @@ searchAllMoves(SimpleHashRecord *& record,
   // 詰めろを考える
   if ((curDepth() == 1)
       && (! EffectUtil::isKingInCheck(P, state))
-      && (! (record && record->threatmate)))
+      && (! (record && record->threatmate))
+      && (FirstMoveThreatmate::isMember(history.lastMove(),
+					state.getKingPosition(P))))
   {
     Move threatmate_move;
     unsigned short oracle_age_dummy = 0;
@@ -422,8 +425,9 @@ searchAllMoves(SimpleHashRecord *& record,
       if (record)
 	record->threatmate = true;
       if (base_t::table->isVerbose())
-	std::cerr << "threatmate after " << history.lastMove() 
-		  << " " << threatmate_move << "\n";
+	std::cerr << "threatmate by " << record::csa::show(threatmate_move)
+		  << " after " << record::csa::show(history.lastMove())
+		  << "\n";
     }
   }
 checkmate_done:

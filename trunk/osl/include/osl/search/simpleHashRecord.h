@@ -121,7 +121,7 @@ namespace osl
 	if (limit < lowerLimit)
 	  return;
 	if ((! this->bestMove.moveLogProb().validMove())
-	    || (! hasLowerBound(0))
+	    || (! hasLowerBound(limit+1))
 	    || eval::betterThan(P, value, lowerBound))
 	  this->bestMove= bestMove;
 	lowerLimit = limit;
@@ -138,7 +138,7 @@ namespace osl
 	if (limit < upperLimit)
 	  return;
 	if ((! this->bestMove.moveLogProb().validMove())
-	    || (! hasUpperBound(0))
+	    || (! hasUpperBound(limit+1))
 	    || eval::betterThan(P, upperBound , value))
 	  this->bestMove= bestMove;
 	upperLimit = limit;
