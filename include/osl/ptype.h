@@ -370,6 +370,7 @@ namespace osl{
 
   template<Ptype T,Direction D>
   struct PtypeDirectionTraits{
+    static const bool hasMove=(PtypeTraits<T>::moveMask & DirectionTraits<D>::mask)!=0;
     static const bool canMove=
          (PtypeTraits<T>::moveMask & DirectionTraits<D>::mask)!=0 ||
          (PtypeTraits<T>::moveMask & 
