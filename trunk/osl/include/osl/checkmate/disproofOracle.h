@@ -5,6 +5,8 @@
 
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/checkAssert.h"
+
+#include <iostream>
 #include <cstddef>
 namespace osl
 {
@@ -74,7 +76,7 @@ namespace osl
 			  && p->record->hasBestMove())
 			 || (p->record->proofDisProof == NoEscape)
 			 || (p->record->isVisited)
-			 || (guide->dump(), 0));
+			 || (std::cerr << "oops " << p->move, guide->dump(), 0));
 	    return DisproofOracleDefense(p->record);
 	  }
 	}

@@ -65,7 +65,6 @@ namespace osl
 	static stat::Ratio ratioDom("SameBoardList: disproof by dominance");
 	static stat::Ratio ratio("SameBoardList: proof by sim");
 #endif
-#if 0
 	// key の方が record より詰みにくい
 	if (record.isVisited)	// わざわざ持駒を少なくした
 	{
@@ -74,7 +73,6 @@ namespace osl
 	  disProofUL = 0;
 	  return;
 	}
-#endif
 	const unsigned int p = getProof(record.proofDisProof);
 	const unsigned int d = getDisProof(record.proofDisProof);
 #ifdef SAMEBOARDLIST_STAT
@@ -143,6 +141,7 @@ namespace osl
 	unsigned int disProofUL=DISPROOF_MAX;
 	unsigned int disProofLL=1;
 	CheckHashRecord *finalByDominance = 0;
+	CheckHashRecord *disProofSimulation = 0;
 	for (list_t::iterator p=begin(); p!=end(); ++p)
 	{
 	  if (p->blackStand == blackStand)
@@ -153,10 +152,15 @@ namespace osl
 	    if (finalByDominance)
 	      break;
 	  }
-	  else if (p->proofDisProof == LoopDetection) // TODO: simulation
+	  else if (p->proofDisProof == LoopDetection)
+	  {
+	    disProofSimulation = &*p;
 	    continue;
+	  }
+#if 1
 	  else if (p->isVisited) // TODO: remove
 	    continue;
+#endif
 	  else if (p->blackStand.template hasMoreThan<Attacker>(blackStand))
 	  {
 	    setMoreProvable<CheckPropagateByDominance>
