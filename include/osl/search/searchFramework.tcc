@@ -409,7 +409,7 @@ checkmate_done:
       && (! (record && record->threatmate.isThreatmate()))
       && tryThreatmate())
   {
-    int threatmate_limit = std::max(1000-curDepth()*400, 100);
+    int threatmate_limit = std::max(4500-curDepth()*1000, 100);
     if (record)
     {
       threatmate_limit = record->threatmateNodesLeft(threatmate_limit);
@@ -434,7 +434,7 @@ checkmate_done:
       if (record)
 	record->threatmate.setThreatmate();
 #ifndef NDEBUG
-      if (base_t::table->isVerbose() && curDepth() < 4)
+      if (base_t::table->isVerbose() && curDepth() < 3)
       {
 	std::cerr << "threatmate by " << record::csa::show(threatmate_move)
 		  << " ";
