@@ -249,6 +249,9 @@ template <class Searcher>
 template<bool isCheck,bool isDefense>
 void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
 {
+  static table_t tableBlack(BLACK);
+  static table_t tableWhite(WHITE);
+
   Record rec=CsaFile(fileName).getRecord();
   std::vector<osl::Move> moves=rec.getMoves();
   SimpleState state=rec.getInitialState();
@@ -257,7 +260,8 @@ void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
   ProofDisProof proofDisProof;
   Move checkMove=MOVE_INVALID;
   const Player attacker = ((hState.getTurn()==BLACK) ^ isDefense) ? BLACK:WHITE;
-  table_t table(attacker);
+  table_t& table = (attacker == BLACK) ? tableBlack : tableWhite;
+  table.clear();
   Searcher 
     searcher(attacker,table,CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT,false);
   if (isDefense)

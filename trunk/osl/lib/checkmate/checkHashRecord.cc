@@ -90,6 +90,9 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
   for (CheckMoveList::iterator p=moves.begin(); 
        p!=moves.end(); ++p)
   {
+    if (p->record->isVisited)
+      continue;
+
     const Move move=p->move;
     unsigned int childProof, childDisProof;
 
@@ -139,16 +142,14 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
   for (CheckMoveList::iterator p=upwardMoves.begin(); 
        p!=upwardMoves.end(); ++p)
   {
-    if (p->record)
+    assert(p->record);
+    const ProofDisProof& childProofDisProof = p->record->proofDisProof;
+    const unsigned int childProof=getProof(childProofDisProof);
+    if ((childProof==0)
+	&& (! isPawnDropFoul(childProofDisProof, p->move)))
     {
-      const ProofDisProof& childProofDisProof = p->record->proofDisProof;
-      const unsigned int childProof=getProof(childProofDisProof);
-      if ((childProof==0)
-	  && (! isPawnDropFoul(childProofDisProof, p->move)))
-      {
-	bestChild = p;
-	return 0;
-      }
+      bestChild = p;
+      return 0;
     }
   }
   // (分母が)いい加減な平均
@@ -252,7 +253,7 @@ selectBestDefenseMoveMain(unsigned int& childBestDisProofNumber,
     childProof=getProof(childProofDisProof);
     childDisProof=getDisProof(childProofDisProof);
       
-    if (childDisProof==0)
+    if ((childDisProof==0) || p->record->isVisited)
     {
       bestChild=p; // 合流があるとここで不詰が分かる場合がある
       return 0;
@@ -286,15 +287,13 @@ selectBestDefenseMoveMain(unsigned int& childBestDisProofNumber,
   for (CheckMoveList::iterator p=upwardMoves.begin(); 
        p!=upwardMoves.end(); ++p)
   {
-    if (p->record)
+    assert(p->record);
+    const ProofDisProof& childProofDisProof = p->record->proofDisProof;
+    const unsigned int childDisProof=getDisProof(childProofDisProof);
+    if ((childDisProof==0) || p->record->isVisited)
     {
-      const ProofDisProof& childProofDisProof = p->record->proofDisProof;
-      const unsigned int childDisProof=getDisProof(childProofDisProof);
-      if (childDisProof==0)
-      {
-	bestChild = p;
-	return 0;
-      }
+      bestChild = p;
+      return 0;
     }
   }
 

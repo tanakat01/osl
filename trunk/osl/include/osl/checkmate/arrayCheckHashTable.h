@@ -293,9 +293,8 @@ namespace osl
       CheckHashRecord *find(const HashKey& key);
       CheckHashRecord *allocate(const HashKey& key);
       CheckHashRecord *root() { return &rootNode; }
-    private:
-      void clear();		// not implemented yet
-    public:
+      void clear();
+
       const CheckHashRecord *find(const HashKey& key) const;
       size_t size() const { return numElements; }
       Player getAttacker() const { return attacker; }

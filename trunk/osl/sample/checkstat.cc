@@ -34,7 +34,7 @@ void usage(const char *prog)
 void search(const char *filename);
 bool verbose=false;
 unsigned long long totalCycles=0;
-size_t defaultLimit = 3900;
+size_t defaultLimit = 409600; // 3900;
 bool showProofTree = false;
 int showAllTreeDepth = 0;
 int showTreeDepth = 0;
@@ -158,7 +158,7 @@ void testWinOrLose(const char *curFilename,
 		   DualCheckMateSearcher<HashEffectState>& searcher,
 		   const SimpleState& sstate, int limit)
 {
-  limit = searcher.limitToCheckCount(limit); // quick hack ノード数に変換
+  // limit = searcher.limitToCheckCount(limit); // quick hack ノード数に変換
   std::cerr << "limit " << limit << "\n";
   HashEffectState state((NumEffectState(sstate)));
 

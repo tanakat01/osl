@@ -128,6 +128,10 @@ namespace osl
 	{
 	}
 	void traverse(const CheckHashRecord *record);
+	static bool isTerminal(const CheckHashRecord *record)
+	{
+	  return (! record) || record->needMoveGeneration();
+	}
       };
       void TreeTraverser::traverse(const CheckHashRecord *record)
       {
@@ -150,13 +154,13 @@ namespace osl
 	    for (CheckMoveList::const_iterator p=record->moves.begin(); 
 		 p!=record->moves.end(); ++p)
 	    {
-	      if ((! p->record) || p->record->needMoveGeneration())
+	      if (isTerminal(p->record))
 		moves.push_back(p->move);
 	    }
 	    for (CheckMoveList::const_iterator p=record->solvedMoves.begin(); 
 		 p!=record->solvedMoves.end(); ++p)
 	    {
-	      if ((! p->record) || p->record->needMoveGeneration())
+	      if (isTerminal(p->record))
 		moves.push_back(p->move);
 	    }
 	    writer.showMoves(moves);
@@ -166,13 +170,13 @@ namespace osl
 	  for (CheckMoveList::const_iterator p=record->moves.begin(); 
 	       p!=record->moves.end(); ++p)
 	  {
-	    if (p->record && (! p->record->needMoveGeneration()))
+	    if (! isTerminal(p->record))
 	      m.insert(std::make_pair(getProof(p->record->proofDisProof), &*p));
 	  }
 	  for (CheckMoveList::const_iterator p=record->solvedMoves.begin(); 
 	       p!=record->solvedMoves.end(); ++p)
 	  {
-	    if (p->record && (! p->record->needMoveGeneration()))
+	    if (! isTerminal(p->record))
 	      m.insert(std::make_pair(getProof(p->record->proofDisProof), &*p));
 	  }
 	  for (CheckMoveMap::const_iterator p=m.begin(); p!=m.end(); ++p)
@@ -281,7 +285,10 @@ namespace osl
 	return;
       std::cerr << "corrupt (dis)proof tree\n";
       record->dump(std::cerr,2);
-      throw CorruptCheckTable(record, "best move not fond in or-node");
+      if (isProof)
+	throw CorruptCheckTable(record, "best move not fond in or-node");
+      else
+	std::cerr << "GHI or possible bug!\n";
     }
 
 
