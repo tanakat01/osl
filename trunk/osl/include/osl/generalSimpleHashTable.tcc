@@ -6,28 +6,29 @@
 
 namespace osl
 {
-  /*
-   * Object larger than 128 will cause malloc at each allocation.
-   */
-  //BOOST_STATIC_ASSERT(sizeof(GeneralSimpleHashRecord) < 128);
-    
   template <typename Record>
-  class GeneralSimpleHashTable<Record>::Table : public hash_map<HashKey, Record>
+  struct GeneralSimpleHashTable<Record>::Table 
+    : public hash_map<HashKey, Record>
   {
-  public:
+    /*
+     * Object larger than 128 will cause malloc at each allocation.
+     */
+    BOOST_STATIC_ASSERT(sizeof(Record) < 128);
     /** icc のhash_map がcapacity を持っていなかった気がするので自分で持つ */
     const unsigned int capacity;
     int numCacheHit, numRecordAfterFull;
     
-    Table(unsigned int c) : hash_map<HashKey, Record>(c),
-			    capacity(c), 
+    Table(unsigned int c) : hash_map<HashKey, Record>(c), capacity(c), 
 			    numCacheHit(0), numRecordAfterFull(0)
     {
     }
     ~Table()
     {
     }
-    
+    size_t size() const
+    {
+      return hash_map<HashKey, Record>::size();
+    }
     Record *find(const HashKey& key)
     {
       typename hash_map<HashKey, Record>::iterator pos = hash_map<HashKey, Record>::find(key);
