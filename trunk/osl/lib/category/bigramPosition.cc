@@ -3,6 +3,7 @@
 #include "osl/apply_move/applyMove.h"
 #include "osl/category/bigramPosition.h"
 #include "osl/container/moveLogProbVector.h"
+#include "osl/effect_util/neighboring8Direct.h"
 #include <fstream>
 #include <iostream>
 #include <stdexcept>
@@ -13,6 +14,8 @@ namespace osl
   {
     BigramTable BigramPosition::probTable(OSL_HOME, "prev");
     BigramTable SamePlayerBigramPosition::probTable(OSL_HOME, "prev-prev");
+    KingNeighborBigramTable BigramAttack::probTable(OSL_HOME, "attack");
+    KingNeighborBigramTable BigramDefense::probTable(OSL_HOME, "defense");
     BigramHistoryTable BigramHistory::probTable(1);
     static BigramHelper bigramHelper = BigramHelper();
   }
@@ -44,6 +47,19 @@ moveToIndex(osl::Move move, osl::Player player)
 {
   assert(move.isNormal());
   int value = (moveToIndex(move, true) << 8
+	       | (moveToIndex(move, false)));
+  if (player == osl::BLACK)
+    value |= 1 << 31;
+
+  return value;
+}
+
+int osl::category::BigramHelper::
+toIndex(osl::Position pos, osl::Move move, osl::Player player)
+{
+  assert(move.isNormal());
+  int value = ((pos.x() * 10 + pos.y()) << 16 
+	       | moveToIndex(move, true) << 8
 	       | (moveToIndex(move, false)));
   if (player == osl::BLACK)
     value |= 1 << 31;
@@ -177,7 +193,6 @@ generate(const CategoryEnv& env, MoveLogProbVector& out, int back)
       const Move move = bigramHelper.indexToMove(moves[i].first, *env.state);
       if (move.isInvalid())
 	continue;
-      out.push_back(move, moves[i].second);
       if (!move.from().isPieceStand()
 	  && move.ptype() != KING
 	  && move.ptype() != GOLD
@@ -193,6 +208,7 @@ generate(const CategoryEnv& env, MoveLogProbVector& out, int back)
 	out.push_back(promoted_move,
 		      moves[i].second);
       }
+      out.push_back(move, moves[i].second);
     }
   }
 }
@@ -212,7 +228,7 @@ setupTable(const SimpleState& initialState,
   CategoryEnv::effect_state_t state(initialState);
   container::MoveStack genHistory;
 
-  for (size_t i = 0; i < history.size(); i++)
+  for (size_t i = 0; ; i++)
   {
     const int decay = DECAY_VALUE * (history.size() - i) / 2;
     if (eState.getTurn() == state.getTurn()
@@ -237,11 +253,13 @@ setupTable(const SimpleState& initialState,
 	}
       }
     }
+    // 3手目以降用に通常の bigram と重なるが現在の局面からの手も登録する
+    if (i == history.size())
+      break;
     const Move move = history.lastMove(history.size() - i);
     apply_move::ApplyMoveOfTurn::doMove(state, move);
     genHistory.push(move);
   }
-  // 最後の現在の局面は BigramPosition にまかせる
 }
 
 void osl::category::BigramHistoryTable::
@@ -279,6 +297,144 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
   }
 }
 
+osl::category::KingNeighborBigramTable::
+KingNeighborBigramTable() : table(new map_t)
+{
+}
+
+osl::category::KingNeighborBigramTable::
+KingNeighborBigramTable(const char *oslHome, const char *name) : table(new map_t)
+{
+  std::string path(oslHome);
+
+  path += "/data/bigram/";
+  path += name;
+  path += ".txt";
+  init(path.c_str());
+}
+
+void osl::category::KingNeighborBigramTable::
+init(const char *filename)
+{
+  min = osl::category::CategoryTraits::maxProb();
+  FILE *fp = fopen(filename, "r");
+  if (!fp)
+  {
+    std::cerr << "Failed to open bigram table " << filename << std::endl;
+    return;
+  }
+
+  while (true)
+  {
+    char turn[2];
+    int king, from1, to1, from2, to2, value;
+    int ret;
+    ret = fscanf(fp, "%1s %d %d %d %d %d %d\n", &turn,
+		 &king, &from1, &to1, &from2, &to2, &value);
+    if (ret == EOF)
+      break;
+    else if (ret < 7)
+    {
+      std::cerr << "Unknown Entry " << from1 << " " << to1 << std::endl;
+    }
+    min = std::min(min, value);
+
+    int key = (king << 16) | (from1 << 8) | to1;
+    int pos = (from2 << 8) | to2;
+    if (turn[0] == '+')
+    {
+      key |= 1 << 31;
+    }
+
+    (*table)[key].push_back(std::make_pair(pos, value));
+  }
+  if (fp)
+    fclose(fp);
+}
+
+bool osl::category::KingNeighborBigramTable::
+isIn5x5(const osl::Position kingPosition,
+	const osl::Position targetPosition)
+{
+  int x = kingPosition.x();
+  int y = kingPosition.y();
+
+  // X 軸は補正する
+  if (x < 3)
+    x = 3;
+  if (x > 7)
+    x = 7;
+
+  return ((x - 2 <= targetPosition.x() && targetPosition.x() <= x + 2)
+	  && (y - 2 <= targetPosition.y() && targetPosition.y() <= y + 2));
+}
+
+
+bool osl::category::KingNeighborBigramTable::
+isAttackByMajorPiece(const osl::category::CategoryEnv::effect_state_t& state,
+		     const osl::Position pos,
+		     const osl::Ptype ptype,
+		     const osl::Player turn)
+{
+  return ((unpromote(ptype) == osl::ROOK
+	   && pos.canPromote(alt(turn)))
+	  || (unpromote(ptype) == osl::BISHOP
+	      && osl::effect_util::Neighboring8Direct::hasEffect(state,
+								 osl::newPtypeO(state.getTurn(), ptype),
+								 pos, state.getKingPosition(turn))));
+								 
+									    
+}
+
+void osl::category::KingNeighborBigramTable::
+generate(const CategoryEnv& env, MoveLogProbVector& out,
+	 int back)
+{
+  assert(back == 1 || back == 2);
+  const osl::Move key_move = env.history->lastMove(back);
+
+  if (!key_move.isNormal())
+    return;
+  const osl::Player kingTurn = back == 2 ? alt(env.state->getTurn()) : env.state->getTurn();
+  const osl::Position kingPosition = env.state->getKingPosition(kingTurn);
+
+  if (!isIn5x5(kingPosition, key_move.to())
+      && !isAttackByMajorPiece(*env.state, key_move.to(), key_move.ptype(),
+			       kingTurn))
+    return;
+  int index = bigramHelper.toIndex(kingPosition, key_move, env.state->getTurn());
+  if (table->find(index) != table->end())
+  {
+    typedef osl::stl::vector<std::pair<int, int> > vector_t;
+    vector_t moves = table->find(index)->second;
+    for (size_t i = 0; i < moves.size(); i++)
+    {
+      if (moves[i].second > env.limit)
+	break;
+      
+      // 大駒で正確でないのを生成するのは許容する
+      const Move move = bigramHelper.indexToMove(moves[i].first, *env.state);
+      if (move.isInvalid())
+	continue;
+      out.push_back(move, moves[i].second);
+      if (!move.from().isPieceStand()
+	  && move.ptype() != KING
+	  && move.ptype() != GOLD
+	  && !isPromoted(move.ptype())
+	  && (move.from().canPromote(move.player())
+	      || move.to().canPromote(move.player())))
+      {
+	const Move promoted_move(move.from(), move.to(),
+				 promote(move.ptype()),
+				 move.capturePtype(), true,
+				 move.player());
+	assert(env.state->isAlmostValidMove(promoted_move));
+	out.push_back(promoted_move,
+		      moves[i].second);
+      }
+    }
+  }
+}
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
