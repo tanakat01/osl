@@ -16,6 +16,8 @@ IndirectEffect::find(const NumEffectState& state, Position target,
       continue;
     // 利きが8方向の場合
     Piece candidate=state.nextPiece(from, step);
+    if (! isPiece(candidate))
+      continue;
     const Offset32 diff_reverse = positionDiff(target,getPosition(candidate));
     for (; isPiece(candidate); 
 	 candidate=state.nextPiece(getPosition(candidate), step))
