@@ -2,34 +2,29 @@
  * 詰将棋の指手生成の速さを見る
  */
 #include "osl/record/csaString.h"
-#include "osl/boardBitEffect.h"
 
 #define NO_SAFE_MOVE_ACTION_IN_LIBOSL
+#define SIMPLE_STATE_ONLY
+
+#include "osl/move_generator/addEffect.h"
+#include "osl/move_generator/addEffectWithEffect.h"
+#include "osl/move_generator/escape.h"
 
 #ifdef NO_SAFE_MOVE_ACTION_IN_LIBOSL
 #  include "osl/move_generator/open.tcc"
 #  include "osl/move_generator/allMoves.tcc"
+#  include "osl/move_generator/escape.tcc"
+#  include "osl/move_generator/capture.tcc"
+#  include "osl/move_generator/addEffect.tcc"
+#  include "osl/move_generator/addEffectWithEffect.tcc"
 #endif
 
-// #define SIMPLE_STATE_ONLY
 #ifndef SIMPLE_STATE_ONLY
-#include "osl/evalHashEffectState.h"
-#include "osl/numEffectState.h"
+#  include "osl/boardBitEffect.h"
+#  include "osl/evalHashEffectState.h"
+#  include "osl/numEffectState.h"
 #endif
 
-#if 1
-#include "osl/move_generator/addEffect.h"
-#include "osl/move_generator/addEffect.tcc"
-#endif
-
-#include "osl/move_generator/addEffectWithoutEffect.h"
-#include "osl/move_generator/escape.h"
-#if 1
-#include "osl/move_generator/escape.tcc"
-#include "osl/move_generator/capture.tcc"
-#include "osl/move_generator/open.tcc"
-#include "osl/move_generator/allMoves.tcc"
-#endif
 #include "osl/applyMove.h"
 #include "osl/move_action/store.h"
 #include "osl/move_action/safeFilter.h"
@@ -44,10 +39,10 @@ using namespace osl::move_action;
 int moveCount;
 int maxLevel;
 
-template<Player P,typename State, bool isAttack,bool withoutEffect>
+template<Player P,typename State, bool isAttack,bool withEffect>
 void nextMoves(State& state,int level,Move lastMove);
 
-template<class State, Player P, bool isAttack,bool withoutEffect>
+template<class State, Player P, bool isAttack,bool withEffect>
 struct DoUndoHelper
 {
   State& state;
@@ -58,18 +53,18 @@ struct DoUndoHelper
   void operator()(Position p)
   {
     assert(move!=MOVE_INVALID);
-    nextMoves<P,State,isAttack,withoutEffect>(state,level,move);
+    nextMoves<P,State,isAttack,withEffect>(state,level,move);
   }
 };
 
-template <Player P, typename State, bool isAttack,bool withoutEffect>
+template <Player P, typename State, bool isAttack,bool withEffect>
 void nextMoves(State& state,int level,Move lastMove)
 {
   typedef typename State::effect_state_t effect_t;
   if (level>maxLevel) 
     return;
   MoveVector moves;
-  typedef DoUndoHelper<State,PlayerTraits<P>::opponent,!isAttack,withoutEffect> helper_t;
+  typedef DoUndoHelper<State,PlayerTraits<P>::opponent,!isAttack,withEffect> helper_t;
   helper_t helper(state, level+1);
   Store store(moves);
   if (isAttack)
@@ -84,8 +79,8 @@ void nextMoves(State& state,int level,Move lastMove)
 #else
     assert(!state.hasEffectBy(P,opKingPosition));
 #endif
-    if(withoutEffect)
-      AddEffectWithoutEffect<typename State::effect_state_t,action_t>::
+    if(withEffect)
+      AddEffectWithEffect<typename State::effect_state_t,action_t>::
 	generateMoves(P,(effect_t)state,opKingPosition,safeAction);
 #if 1
     else
@@ -95,19 +90,8 @@ void nextMoves(State& state,int level,Move lastMove)
   }
   else
   {
-#if 0
-    const Position opKingPosition
-      =state.template getKingPosition<PlayerTraits<P>::opponent>();
-    if (state.hasEffectBy(P,opKingPosition)) // 王手をかけたら自玉が取られ
-      return; // 不詰み
-#else
     assert(!state.hasEffectBy(P,state.template getKingPosition<PlayerTraits<P>::opponent>()));
-#endif
 
-#if 0
-    Piece myKing=state.template getKingPiece<P>();
-    Piece attackPiece=state.hasEffectPiece(alt(P),getPosition(myKing));
-#endif
     Escape<P,typename State::effect_state_t,Store>::
       generateKingEscape((effect_t)state, lastMove,store);
   }
@@ -126,7 +110,7 @@ int main(int argc,char **argv){
   bool hashMode=false;
   bool evalMode=false;
   bool nullMode=false;
-  bool withoutEffectMode=false;
+  bool withEffectMode=false;
   bool simpleMode=false;
   bool boardBitMode=false;
   int level=3;
@@ -147,7 +131,7 @@ int main(int argc,char **argv){
       break;
     case 'n':	nullMode=true;
       break;
-    case 'w':	withoutEffectMode=true;
+    case 'w':	withEffectMode=true;
       break;
     case 's':	simpleMode=true;
       break;
@@ -175,7 +159,7 @@ int main(int argc,char **argv){
   moveCount=0;
   clock_start();
 
-#if 1
+#ifndef SIMPLE_STATE_ONLY
   if(evalMode)
   {
     std::cerr << "evalMode" << std::endl;
@@ -186,7 +170,7 @@ int main(int argc,char **argv){
     Move lastMove=newMove(newPosition(4,4),newPosition(4,3),PROOK,
 			  PTYPE_EMPTY,false,BLACK);
 
-    if(withoutEffectMode)
+    if(withEffectMode)
       nextMoves<WHITE,EvalHashEffectState,false,true>(eState,0,lastMove);
     else
       nextMoves<WHITE,EvalHashEffectState,false,false>(eState,0,lastMove);
@@ -199,7 +183,7 @@ int main(int argc,char **argv){
     
     Move lastMove=newMove(newPosition(4,4),newPosition(4,3),PROOK,
 			  PTYPE_EMPTY,false,BLACK);
-    if(withoutEffectMode)
+    if(withEffectMode)
       nextMoves<WHITE,HashEffectState,false,true>(hState,0,lastMove);
     else
       nextMoves<WHITE,HashEffectState,false,false>(hState,0,lastMove);
@@ -212,12 +196,11 @@ int main(int argc,char **argv){
     NumEffectState neState(state);
     Move lastMove=newMove(newPosition(4,4),newPosition(4,3),PROOK,
 			  PTYPE_EMPTY,false,BLACK);
-    if(withoutEffectMode)
+    if(withEffectMode)
       nextMoves<WHITE,NumEffectState,false,true>(neState,0,lastMove);
     else
       nextMoves<WHITE,NumEffectState,false,false>(neState,0,lastMove);
   }
-#endif
 #if 0
   else 
     if(boardBitMode){
@@ -238,7 +221,10 @@ int main(int argc,char **argv){
 			  PTYPE_EMPTY,false,BLACK);
     nextMoves<WHITE,effect_state_t,false,true>(neState,0,lastMove);
   }
-    else if(simpleMode){
+#endif
+    else 
+#else /*  SIMPLE_STATE_ONLY */
+      if(simpleMode){
       std::cerr << "nullBoardEffectMode" << std::endl;
       typedef SimpleState effect_state_t;
       effect_state_t neState(state);
