@@ -3,7 +3,6 @@
 #include "osl/evalHashEffectState.h"
 #include "osl/eval.tcc"
 #include "osl/piecePairEval.h"
-#include "osl/piecePairEval.tcc"
 #include "osl/hash.tcc"
 #include "osl/numSimpleEffect.tcc"
 
