@@ -10,8 +10,8 @@
 #include <iostream>
 
 namespace osl{
-/* 駒の種類を4ビットでコード化する */
 
+  /** 駒の種類を4ビットでコード化する */
   enum Ptype{
     PTYPE_EMPTY=0,
     PTYPE_EDGE=1,
@@ -432,14 +432,16 @@ namespace osl{
     return static_cast<PtypeO>(static_cast<int>(ptypeO)|8); 
   }
 
-  // pieceをpromoteさせるためのもの
-  // promoteMaskは0x80000 か0
+  /**
+   * pieceをpromoteさせるためのもの
+   * promoteMaskは0x80000 か0
+   */
   static inline PtypeO unpromoteWithMask(PtypeO ptypeO,int promoteMask) {
     PtypeO ret=static_cast<PtypeO>(static_cast<int>(ptypeO)+(promoteMask>>16)); 
     return ret;
   }
 
-  // unpromoteすると共に，ownerを反転する．
+  /** unpromoteすると共に，ownerを反転する． */
   static inline PtypeO captured(PtypeO ptypeO){
     return static_cast<PtypeO>((static_cast<int>(ptypeO)|8)^(~15));
   }
@@ -514,9 +516,7 @@ namespace osl{
       initPtypeSub<T>(Int2Type<PtypeTraits<T>::isBasic>());
     }
   public:
-    PtypeTable(){
-      init();
-    }
+    PtypeTable();
     void init();
     unsigned int getShortMoveMask(Player p,PtypeO ptypeo,Direction dir) const{
       return shortMoveMask[playerToIndex(p)][static_cast<int>(dir)] &
@@ -537,13 +537,13 @@ namespace osl{
     int getMoveMask(Ptype ptype) const{
       return moveMasks[ptype];
     }
-    // ptypeo が，自分から offset のところに効きを持つか?
+    /** ptypeo が，自分から offset のところに効きを持つか? */
     EffectContent getEffect(PtypeO ptypeo,Offset offset) const{
       assert(PTYPEO_MIN<=ptypeo && ptypeo<=PTYPEO_MAX);
       assert((onBoardMin()-onBoardMax())<=offset && offset<=(onBoardMax()-onBoardMin()));
       return effectTable[ptypeo-PTYPEO_MIN][offset-(onBoardMin()-onBoardMax())];
     }
-    // ptypeo が，自分から offset のところに効きを持つか? U除く
+    /** ptypeo が，自分から offset のところに効きを持つか? U除く */
     EffectContent getEffectNotLongU(PtypeO ptypeo,Offset offset) const{
       assert(PTYPEO_MIN<=ptypeo && ptypeo<=PTYPEO_MAX);
       assert((onBoardMin()-onBoardMax())<=offset && offset<=(onBoardMax()-onBoardMin()));

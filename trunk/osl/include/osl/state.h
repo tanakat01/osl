@@ -11,31 +11,16 @@
 #include "handicap.h"
 #include <iostream>
 namespace osl{
-#if 1
   template<typename Xmask,typename Trail>
   class SimpleState;
   template<typename Xmask,typename Trail>
   std::ostream& operator<<(std::ostream& os,const SimpleState<Xmask,Trail>& state);
-#endif
+
   template<typename Xmask,typename Trail>
   class SimpleState{
-    friend /* inline */ std::ostream& operator<< <>(std::ostream& os,const SimpleState& state);
+    friend std::ostream& operator<< <>(std::ostream& os,const SimpleState& state);
+    friend bool operator== <>(const SimpleState& st1,const SimpleState& st2);
   private:
-    friend inline bool operator==(const SimpleState& st1,const SimpleState& st2){
-      assert(st1.isConsistent(false));
-      assert(st2.isConsistent(false));
-      if(st1.turn!=st2.turn) return false;
-      if(st1.pawnMask[0]!=st2.pawnMask[0]) return false;
-      if(st1.pawnMask[1]!=st2.pawnMask[1]) return false;
-      for(int y=1;y<=9;y++)
-	for(int x=9;x>0;x--){
-	  Piece p1=st1.getPieceAt(newPosition(x,y));
-	  Piece p2=st2.getPieceAt(newPosition(x,y));
-	  if(getPtypeO(p1)!=getPtypeO(p2)) return false;
-	}
-      return true;
-      
-    }
     Player turn;
     Xmask pawnMask[2];
     PieceMask onBoardMask[2];
@@ -152,18 +137,18 @@ namespace osl{
   // 生成
   
   template<typename Xmask, typename Trail>
-  /* inline */ SimpleState<Xmask,Trail>::SimpleState(){
+  SimpleState<Xmask,Trail>::SimpleState(){
     init();
   }
   
   template<typename Xmask, typename Trail>
-  /* inline */ SimpleState<Xmask,Trail>::SimpleState(Handicap h){
+  SimpleState<Xmask,Trail>::SimpleState(Handicap h){
     init(h);
   }
   
   template<typename Xmask, typename Trail>
   template<typename OtherXmask,typename OtherTrail>
-  /* inline */ SimpleState<Xmask,Trail>::SimpleState(const SimpleState<OtherXmask,OtherTrail>& state){
+  SimpleState<Xmask,Trail>::SimpleState(const SimpleState<OtherXmask,OtherTrail>& state){
     turn=state.getTurn();
     onBoardMask[playerToIndex(BLACK)]=state.getOnBoardMask(BLACK);
     onBoardMask[playerToIndex(WHITE)]=state.getOnBoardMask(WHITE);
@@ -185,7 +170,7 @@ namespace osl{
   }
   
   template<typename Xmask, typename Trail>
-  /* inline */ void SimpleState<Xmask,Trail>::init(){
+  void SimpleState<Xmask,Trail>::init(){
     turn=BLACK;
     for(int ipos=0;ipos<POSITION_SIZE;ipos++){
       setBoard(static_cast<Position>(ipos),PIECE_EDGE);
@@ -205,7 +190,7 @@ namespace osl{
   }
   
   template<typename Xmask, typename Trail>
-  /* inline */ void SimpleState<Xmask,Trail>::init(Handicap h){
+  void SimpleState<Xmask,Trail>::init(Handicap h){
     init();
     // 歩
     for(int x=9;x>0;x--){
@@ -270,9 +255,9 @@ namespace osl{
   inline Piece SimpleState<Xmask,Trail>::getPieceAt(Position pos) const{
     return board[static_cast<int>(pos)];
   }
-  
+#if 0  
   template<typename Xmask, typename Trail>
-  inline void SimpleState<Xmask,Trail>::setPiece(Player player,Position pos,Ptype ptype){
+  void SimpleState<Xmask,Trail>::setPiece(Player player,Position pos,Ptype ptype){
     int num;
     for(num=0;num<40;num++){
       if(!usedMask.isSet(num) && numTable.getPtype(num)==unpromote(ptype)
@@ -295,9 +280,9 @@ namespace osl{
     }
     assert(0);
   }
-  
+#endif  
   template<typename Xmask, typename Trail>
-  inline void SimpleState<Xmask,Trail>::setPieceAll(Player player){
+  void SimpleState<Xmask,Trail>::setPieceAll(Player player){
     for(int num=0;num<40;num++){
       if(!usedMask.isSet(num)){
 	offBoardMask[playerToIndex(player)].setNum(num);
@@ -308,7 +293,7 @@ namespace osl{
   // check
   
   template<typename Xmask, typename Trail>
-  /* inline */ bool SimpleState<Xmask,Trail>::isConsistent(bool showError) const{
+  bool SimpleState<Xmask,Trail>::isConsistent(bool showError) const{
     // board上の要素のconsistency
     for(int i=0;i<POSITION_SIZE;i++){
       Piece p0=getPieceAt(static_cast<Position>(i));
@@ -386,11 +371,12 @@ namespace osl{
     }
     return true;
   }
-  
-  // Killer move 等が合法手かどうか
-  // 王手は考えない
+  /**
+   * Killer move 等が合法手かどうか
+   * 王手は考えない
+   */
   template<typename Xmask, typename Trail>
-  inline bool SimpleState<Xmask,Trail>::isAlmostValidMove(Move move,bool showError) const{
+  bool SimpleState<Xmask,Trail>::isAlmostValidMove(Move move,bool showError) const{
     assert(getTurn() == getPlayer(move) ||
 	   (std::cout << *this << move << std::endl,0));
     Position from=getFrom(move);
@@ -468,11 +454,13 @@ namespace osl{
     }
     return true;
   }
-  // 合法手かどうか
-  // 千日手，打ち歩詰めかどうかはチェックせず
-  // 直後に王が取られる手かどうかはチェックせず
+  /**
+   * 合法手かどうか
+   * 千日手，打ち歩詰めかどうかはチェックせず
+   * 直後に王が取られる手かどうかはチェックせず
+   */
   template<typename Xmask, typename Trail>
-  inline bool SimpleState<Xmask,Trail>::isValidMove(Move move,bool showError) const{
+  bool SimpleState<Xmask,Trail>::isValidMove(Move move,bool showError) const{
     // 手番が一致しているかどうか
     if(getTurn() != getPlayer(move)){
       if(showError) std::cout << "invalid player move : " << move << std::endl;
@@ -492,12 +480,14 @@ namespace osl{
     }
     return true;
   }
-  
-  // moveによるstateを変化させるメソッド群
-  // 別ファイルに移した方がよいかも
+
+  /**  
+   * moveによるstateを変化させるメソッド群
+   * 別ファイルに移した方がよいかも
+   */
   template<typename Xmask, typename Trail>
   template <class T,class F>
-  inline  T SimpleState<Xmask,Trail>::doUndoSimpleMove(F func,Position from, Position to, int promoteMask){
+  T SimpleState<Xmask,Trail>::doUndoSimpleMove(F func,Position from, Position to, int promoteMask){
     Piece p0=getPieceAt(from);
     Piece newPiece=promoteWithMask(p0,promoteMask);
     newPiece+=(to-from);
@@ -517,7 +507,7 @@ namespace osl{
   
   template<typename Xmask, typename Trail>
   template <class T,class F>
-  inline T SimpleState<Xmask,Trail>::doUndoPutMove(F func,Position to, Ptype ptype){
+  T SimpleState<Xmask,Trail>::doUndoPutMove(F func,Position to, Ptype ptype){
     T ret;
     int numIndex=ptypeTable.getIndex(ptype);
     unsigned int ownMochigoma=
@@ -553,7 +543,7 @@ namespace osl{
   }
   template<typename Xmask, typename Trail>
   template <class T,class F>
-  inline T SimpleState<Xmask,Trail>::doUndoCaptureMove(F func,Position from, Position to, Piece p1,int promoteMask){
+  T SimpleState<Xmask,Trail>::doUndoCaptureMove(F func,Position from, Position to, Piece p1,int promoteMask){
     T ret;
     
     Ptype capturePtype=getPtype(p1);
@@ -689,7 +679,7 @@ namespace osl{
   }
   
   template<typename Xmask, typename Trail>
-  inline void SimpleState<Xmask,Trail>::doPutMove(Position to,Ptype ptype){
+  void SimpleState<Xmask,Trail>::doPutMove(Position to,Ptype ptype){
     int numIndex=ptypeTable.getIndex(ptype);
     unsigned int ownMochigoma=
       offBoardMask[playerToIndex(turn)].getMask(numIndex) & ptypeTable.getMaskLow(ptype);
@@ -727,7 +717,7 @@ namespace osl{
   }
   
   template<typename Xmask, typename Trail>
-  inline void SimpleState<Xmask,Trail>::doCaptureMove(Position from, Position to, Piece p1,int promoteMask){
+  void SimpleState<Xmask,Trail>::doCaptureMove(Position from, Position to, Piece p1,int promoteMask){
     Ptype capturePtype=getPtype(p1);
     if(capturePtype==PAWN){
       trail.push(addr(pawnMask[playerToIndex(alt(turn))],to));
@@ -757,7 +747,7 @@ namespace osl{
   }
   
   template<typename Xmask, typename Trail> 
-  inline void SimpleState<Xmask,Trail>::undoCaptureMove(Position from, Position to, Ptype capturePtype,int promoteMask){
+  void SimpleState<Xmask,Trail>::undoCaptureMove(Position from, Position to, Ptype capturePtype,int promoteMask){
     if(capturePtype==PAWN)
       setPos(pawnMask[playerToIndex(alt(turn))],to);
     int numIndex=ptypeTable.getIndex(capturePtype);
@@ -849,7 +839,7 @@ namespace osl{
     return false;
   }
   template<typename Xmask, typename Trail> 
-  bool SimpleState<Xmask,Trail>::hasEffectByBoard(Player player,Position pos){
+  inline bool SimpleState<Xmask,Trail>::hasEffectByBoard(Player player,Position pos){
     if(player==BLACK)
       return hasEffectPosBoard<BLACK>(pos);
     else
@@ -857,7 +847,23 @@ namespace osl{
   }
 
   template<typename Xmask, typename Trail> 
-  /* inline */ std::ostream& operator<<(std::ostream& os,const SimpleState<Xmask,Trail>& state){
+  bool operator==(const SimpleState<Xmask,Trail>& st1,const SimpleState<Xmask,Trail>& st2){
+      assert(st1.isConsistent(false));
+      assert(st2.isConsistent(false));
+      if(st1.turn!=st2.turn) return false;
+      if(st1.pawnMask[0]!=st2.pawnMask[0]) return false;
+      if(st1.pawnMask[1]!=st2.pawnMask[1]) return false;
+      for(int y=1;y<=9;y++)
+	for(int x=9;x>0;x--){
+	  Piece p1=st1.getPieceAt(newPosition(x,y));
+	  Piece p2=st2.getPieceAt(newPosition(x,y));
+	  if(getPtypeO(p1)!=getPtypeO(p2)) return false;
+	}
+      return true;
+      
+    }
+  template<typename Xmask, typename Trail> 
+  std::ostream& operator<<(std::ostream& os,const SimpleState<Xmask,Trail>& state){
     for(int y=1;y<=9;y++){
 	os << 'P' << y;  
 	for(int x=9;x>0;x--){
