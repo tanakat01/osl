@@ -193,8 +193,8 @@ void testWinOrLose(const char *curFilename,
       const CheckHashRecord *record = table.find(state.getHash());
       CheckTableAnalyzer analyzer;
       if ((record->proofDisProof != CheckMate)
-	  && (record->proofDisProof != NoCheckMate)
-	  std::cerr << record->proofDisProof << "\n";
+	  && (record->proofDisProof != NoCheckMate))
+	std::cerr << record->proofDisProof << "\n";
       // std::cerr << record->bestResultInSolved << "\n";
       if (showAllTreeDepth)
 	analyzer.showTree(record,std::cout,showAllTreeDepth,true);

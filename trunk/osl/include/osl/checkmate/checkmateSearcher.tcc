@@ -381,7 +381,6 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 
     if (record->proofSimulationAvailable)
     {
-#if 0
 #ifdef CHECKMATE_DEBUG
       static stat::Ratio ratio("proofByPropagatedSimulation (defense)");
 #endif
@@ -389,16 +388,14 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
       assert(oracle.isValid());
       typedef OracleProver<State,Table> prover_t;
       prover_t prover(table);
-      Move checkMove;
-      const bool result = prover.template proofWin<P>
-	(*state, oracle, checkMove, record->distance-1);
+      prover.template proofLose<P>
+	(*state, oracle, record->parent->bestMove->move, record->distance-1);
 #ifdef CHECKMATE_DEBUG
-      ratio.add(result);
+      ratio.add(isFinal(record->proofDisProof));
 #endif      
-      if (result)
+      if (isFinal(record->proofDisProof))
 	return;
       record->proofSimulationAvailable = 0;
-#endif
     }
   }
   check_assert(! record->needMoveGeneration());
