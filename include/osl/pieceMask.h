@@ -3,12 +3,12 @@
 #include <stdint.h>
 #include "osl/config.h"
 
+#include "osl/mask.h"
 #ifdef FAST_INT64
 #  include "osl/pieceMask64.h"
 #else
 #  include "osl/pieceMask32.h"
 #endif
-#include "osl/mask.h"
 
 namespace osl
 {

@@ -42,7 +42,7 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
     }
     else
     {
-      move_action::Store store(moves);
+      move_action::Store storeEscape(moves);
       typedef move_action::SafeFilter<P,State,move_action::Store> safe_filter_t;
       safe_filter_t safeFilter(state,storeEscape);
       move_generator::AddEffect<effect_state_t, safe_filter_t,true>::
@@ -63,7 +63,7 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
       // 自殺手はfilter済み
       // 本来はSafeMoveは王手のかかった状況でしか使えないはずだが，
       // たまたま正しく動くはず
-      assert ( move_classifier::SafeMove<P,State>::isSafeMove(state, ptype, from, to));
+      assert ((move_classifier::SafeMove<P,State>::isSafeMove(state, ptype, from, to)));
 #else
       if (! move_classifier::SafeMove<P,State>::isSafeMove(state, ptype, from, to))
 	continue;
