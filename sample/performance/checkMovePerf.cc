@@ -11,20 +11,20 @@
 #  include "osl/move_generator/allMoves.tcc"
 #endif
 
-#define SIMPLE_STATE_ONLY
+// #define SIMPLE_STATE_ONLY
 #ifndef SIMPLE_STATE_ONLY
 #include "osl/evalHashEffectState.h"
 #include "osl/numEffectState.h"
 #endif
 
-#if 0
+#if 1
 #include "osl/move_generator/addEffect.h"
 #include "osl/move_generator/addEffect.tcc"
 #endif
 
 #include "osl/move_generator/addEffectWithoutEffect.h"
 #include "osl/move_generator/escape.h"
-#if 0
+#if 1
 #include "osl/move_generator/escape.tcc"
 #include "osl/move_generator/capture.tcc"
 #include "osl/move_generator/open.tcc"
@@ -65,7 +65,7 @@ struct DoUndoHelper
 template <Player P, typename State, bool isAttack,bool withoutEffect>
 void nextMoves(State& state,int level,Move lastMove)
 {
-  typedef typename State::simple_board_t effect_t;
+  typedef typename State::effect_state_t effect_t;
   if (level>maxLevel) 
     return;
   MoveVector moves;
@@ -74,7 +74,7 @@ void nextMoves(State& state,int level,Move lastMove)
   Store store(moves);
   if (isAttack)
   {
-    typedef SafeFilter<P,typename State::simple_board_t,Store> action_t;
+    typedef SafeFilter<P,typename State::effect_state_t,Store> action_t;
     action_t safeAction(state,store);
     const Position opKingPosition
       =state.template getKingPosition<PlayerTraits<P>::opponent>();
@@ -85,12 +85,12 @@ void nextMoves(State& state,int level,Move lastMove)
     assert(!state.hasEffectBy(P,opKingPosition));
 #endif
     if(withoutEffect)
-      AddEffectWithoutEffect<typename State::simple_board_t,action_t>::
+      AddEffectWithoutEffect<typename State::effect_state_t,action_t>::
 	generateMoves(P,(effect_t)state,opKingPosition,safeAction);
-#if 0
+#if 1
     else
-      AddEffect<typename State::simple_board_t,action_t>::
-	generateMoves(state,lastMove,safeAction);
+      AddEffect<typename State::effect_state_t,action_t>::
+	generateMoves(P,state,opKingPosition,safeAction);
 #endif
   }
   else
@@ -108,7 +108,7 @@ void nextMoves(State& state,int level,Move lastMove)
     Piece myKing=state.template getKingPiece<P>();
     Piece attackPiece=state.hasEffectPiece(alt(P),getPosition(myKing));
 #endif
-    Escape<P,typename State::simple_board_t,Store>::
+    Escape<P,typename State::effect_state_t,Store>::
       generateKingEscape((effect_t)state, lastMove,store);
   }
   
@@ -175,7 +175,7 @@ int main(int argc,char **argv){
   moveCount=0;
   clock_start();
 
-#if 0
+#if 1
   if(evalMode)
   {
     std::cerr << "evalMode" << std::endl;
@@ -217,34 +217,36 @@ int main(int argc,char **argv){
     else
       nextMoves<WHITE,NumEffectState,false,false>(neState,0,lastMove);
   }
-  else 
 #endif
+#if 0
+  else 
     if(boardBitMode){
     std::cerr << "boardBitEffectMode" << std::endl;
-    typedef BoardBitEffect<SimpleState> effect_board_t;
-    effect_board_t neState(state);
+    typedef BoardBitEffect<SimpleState> effect_state_t;
+    effect_state_t neState(state);
     Move lastMove=newMove(newPosition(4,4),newPosition(4,3),PROOK,
 			  PTYPE_EMPTY,false,BLACK);
-    nextMoves<WHITE,effect_board_t,false,true>(neState,0,lastMove);
+    nextMoves<WHITE,effect_state_t,false,true>(neState,0,lastMove);
   }
+#endif
 #if 0
   else if(nullMode){
     std::cerr << "nullBoardEffectMode" << std::endl;
-    typedef NullBoardEffect<SimpleState> effect_board_t;
-    effect_board_t neState(state);
+    typedef NullBoardEffect<SimpleState> effect_state_t;
+    effect_state_t neState(state);
     Move lastMove=newMove(newPosition(4,4),newPosition(4,3),PROOK,
 			  PTYPE_EMPTY,false,BLACK);
-    nextMoves<WHITE,effect_board_t,false,true>(neState,0,lastMove);
+    nextMoves<WHITE,effect_state_t,false,true>(neState,0,lastMove);
   }
-#endif
     else if(simpleMode){
       std::cerr << "nullBoardEffectMode" << std::endl;
-      typedef SimpleState effect_board_t;
-      effect_board_t neState(state);
+      typedef SimpleState effect_state_t;
+      effect_state_t neState(state);
     Move lastMove=newMove(newPosition(4,4),newPosition(4,3),PROOK,
 			  PTYPE_EMPTY,false,BLACK);
-      nextMoves<WHITE,effect_board_t,false,true>(neState,0,lastMove);
+      nextMoves<WHITE,effect_state_t,false,true>(neState,0,lastMove);
     }
+#endif
   clock_stop("total", moveCount+1);
   std::cerr << "maxLevel=" << maxLevel << ",moveCount=" << moveCount 
 	    << std::endl;

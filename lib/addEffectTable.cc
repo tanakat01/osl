@@ -45,8 +45,19 @@ namespace osl{
    * offsetForBlackは pos - from
    */
   void AddEffectTable::setNearMaskLong(Ptype ptype,int offsetX, int offsetY){
-    unsigned int maskLong=0,maskPBISHOP=0,maskPROOK=0;
+    /**
+     * 自分が動いて元のマスに利きをつける手は生成しない
+     */
+    if(offsetX==0 && offsetY==0)
+      return;
     Offset32 offset32ForBlack=newOffset32(offsetX,offsetY);
+    /**
+     * 既に短い利きがある時は手を生成しない．
+     */
+    EffectContent effectContent=ptypeTable.getEffect(newPtypeO(BLACK,ptype),
+						     offset32ForBlack);
+    if (hasDirectEffect(effectContent)) return;
+    unsigned int maskLong=0,maskPBISHOP=0,maskPROOK=0;
     for(int i=0;i<=SHORT_DIRECTION_MAX;i++){
       /* まずはその方向から利きがあるか? */
       Direction dir=static_cast<Direction>(i);
