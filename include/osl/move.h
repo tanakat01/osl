@@ -51,18 +51,16 @@ inline Position getTo(Move move){
   return static_cast<Position>((static_cast<int>(move)>>8)&0xff);
 }
 
-inline int getPromoteMask(Move move){
+ inline int getPromoteMask(Move move){
   return (static_cast<int>(move)&(1<<19));
 }
 
   inline int promoteMask(bool isPromote){
     return isPromote<<19;
   }
-
 inline bool isPromote(Move move){
   return (static_cast<int>(move)&(1<<19))!=0;
 }
-
 inline Ptype getPtype(Move move){
   return static_cast<Ptype>((static_cast<int>(move)>>24)&0xf);
 }
@@ -82,6 +80,17 @@ inline Ptype getCapturePtype(Move move){
 inline Player getPlayer(Move move){
   return static_cast<Player>(static_cast<int>(move)>>28);
 }
+
+  inline Move noPromote(Move move){
+    assert(isPromote(move) && isPromoted(getPtype(move)));
+    return static_cast<Move>(static_cast<int>(move)^((1<<19)|(1<<27)));
+  }
+
+  inline Move addTo(Move move,Offset offset){
+    return static_cast<Move>(static_cast<int>(move)+(static_cast<int>(offset)<<8));
+  }
+
+
 
 inline bool operator<(Move lhs,Move rhs){
   return static_cast<int>(lhs) < static_cast<int>(rhs);

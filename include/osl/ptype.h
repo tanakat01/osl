@@ -561,6 +561,9 @@ namespace osl{
     int getIndex(Ptype ptype) const{
       return numIndices[ptype];
     }
+    bool hasLongMove(Ptype ptype) const{
+      return getIndex(ptype)==1;
+    }
     int getCanPutLimit(Player player,Ptype ptype) const{
       assert(isValid(ptype) && !isPromoted(ptype));
       return canPutLimit[playerToIndex(player)][ptype];
