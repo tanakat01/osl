@@ -94,6 +94,7 @@ NearKing24::init(const NumEffectState& state, const Player defender)
 void osl::checkmate::h_estimator::
 NearKing24::set_stands(const NumEffectState& state)
 {
+  // TODO: ここは countOffBoard を使えば高速化可能
   const Player attacker = alt(defender);
   attack_stand  = PieceStand();
   defense_stand = PieceStand();
@@ -317,15 +318,6 @@ osl::checkmate::h_estimator::operator>>(std::istream& is, NearKing24& n)
   return is;
 }
 
-bool osl::checkmate::h_estimator::
-operator==(const NearKing24& l, const NearKing24& r)
-{
-  return std::equal(reinterpret_cast<const char*>(&l),
-		    reinterpret_cast<const char*>(&l) + sizeof(NearKing24),
-		    reinterpret_cast<const char*>(&r));
-}
-
-
 /* ------------------------------------------------------------------------- */
 
 namespace osl
@@ -336,6 +328,8 @@ namespace osl
     {
       CArray<double,NearKing24Estimator2::wlength> NearKing24Estimator2::proof_weights;
       CArray<double,NearKing24Estimator2::wlength> NearKing24Estimator2::disproof_weights;
+      double NearKing24Estimator2::proof_intercept = 0.0;
+      double NearKing24Estimator2::disproof_intercept = 0.0;
     } // namespace h_estimator
   } // namespace checkmate
 } // namespace osl
@@ -344,12 +338,13 @@ void osl::checkmate::h_estimator::
 NearKing24Estimator2::init(const char *proof_weights_filename, 
 			   const char *disproof_weights_filename)
 {
-  load(proof_weights_filename, proof_weights);
-  load(disproof_weights_filename, disproof_weights);
+  load(proof_weights_filename, proof_weights, proof_intercept);
+  load(disproof_weights_filename, disproof_weights, disproof_intercept);
 }
 
 void osl::checkmate::h_estimator::
-NearKing24Estimator2::load(const char *filename, weights_t& w)
+NearKing24Estimator2::load(const char *filename, weights_t& w,
+			   double& intercept)
 {
   std::ifstream is(filename);
   assert(is);
@@ -358,6 +353,7 @@ NearKing24Estimator2::load(const char *filename, weights_t& w)
     is >> w[i];
   }
   assert(is);
+  is >> intercept;		// intercept may not exist
   double dummy;
   if (is >> dummy)
   {
@@ -377,8 +373,10 @@ NearKing24Estimator2::estimate(Player attacker, NumEffectState& state, Move move
   const NearKing24::instance2_t a2 = castle.make_instance2(a);
 
   // direct mapping
-  proof_number = saturate(NearKing24::dot_product(a2, &proof_weights[0]));
-  disproof_number = saturate(NearKing24::dot_product(a2, &disproof_weights[0]));
+  proof_number = saturate(NearKing24::dot_product(a2, &proof_weights[0])
+			  + proof_intercept);
+  disproof_number = saturate(NearKing24::dot_product(a2, &disproof_weights[0])
+			     + disproof_intercept);
 }
 
 /* ------------------------------------------------------------------------- */
