@@ -5,6 +5,7 @@
 #include "osl/ntesuki/pdNtesukiTable.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/checkmate/dominanceTable.h"
+#include "ntesukiExceptions.h"
 
 namespace osl
 {
@@ -75,6 +76,7 @@ namespace osl
     public:
       NtesukiSimulationSearcher(State& state,
 				PdNtesukiTable& table,
+				PathEncoding path,
 				check_t& checkmate_searcher,
 				bool verbose = false);
       ~NtesukiSimulationSearcher();
@@ -90,7 +92,15 @@ namespace osl
 			   const unsigned int passLeft,
 			   unsigned short distance)
       {
-	attackForProof<P>(key, key_orig, passLeft, distance);
+	try
+	{
+	  attackForProof<P>(key, key_orig, passLeft, distance);
+	}
+	catch(ReadNodeLimit err)
+	{
+	  std::cerr << "start from attack:\t" << passLeft << "\n"
+		    << state;
+	}
 	return result.isCheckmateSuccess();
       }
 
@@ -106,6 +116,22 @@ namespace osl
 			      unsigned short distance)
       {
 	attackForDisproof<P>(key, key_orig, passLeft, distance);
+	return result.isCheckmateFail();
+      }
+
+      /**
+       * Start simulation to proof, P as Attacker.
+       * @return true, if nocheckmate is proven
+       */
+      template <Player P>
+      bool
+      startFromDefenseDisproof(const HashKey& key,
+			       const HashKey& key_orig,
+			       const unsigned int passLeft,
+			       unsigned short distance)
+      {
+	defenseForDisproof<P>(key, key_orig, passLeft,
+			      distance, Position::STAND());
 	return result.isCheckmateFail();
       }
 

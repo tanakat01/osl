@@ -39,6 +39,7 @@ static void compare_simulation(SimpleState& sstate_orig,
 			       const int ntesuki_correct,
 			       const bool correct)
 {
+  PathEncoding path;
   HashEffectState state_orig(sstate_orig);
   DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t>
     searcher(state_orig, 100000, !isShortTest);
@@ -49,8 +50,8 @@ static void compare_simulation(SimpleState& sstate_orig,
   HashEffectState state(sstate);
 
   NtesukiSimulationSearcher<HashEffectState, attack_t, defense_t>
-    simulator(state, searcher.getTable(), searcher.getCheckmater(),
-	      !isShortTest);
+    simulator(state, searcher.getTable(), path,
+	      searcher.getCheckmater(), !isShortTest);
   
   bool result = simulator.startFromAttackProof<BLACK>(state.getHash(),
 						      state_orig.getHash(),
@@ -157,6 +158,7 @@ test0Tesuki2()
 void NtesukiSimulationSearcherTest::
 test1Tesuki0()
 {
+  PathEncoding path;
   SimpleState sstate_orig = CsaString(
 				      "P1-KY *  * -KI *  *  *  * -KY\n"
 				      "P2-OU * -GI *  *  *  *  *  * \n"
@@ -194,8 +196,8 @@ test1Tesuki0()
     HashEffectState state(sstate);
 
     NtesukiSimulationSearcher<HashEffectState, attack_t, defense_t>
-      simulator(state, searcher.getTable(), searcher.getCheckmater(),
-		!isShortTest);
+      simulator(state, searcher.getTable(), path,
+		searcher.getCheckmater(), !isShortTest);
   
     bool result = simulator.startFromAttackProof<BLACK>(state.getHash(),
 							state_orig.getHash(),
@@ -225,8 +227,8 @@ test1Tesuki0()
     HashEffectState state(sstate);
 
     NtesukiSimulationSearcher<HashEffectState, attack_t, defense_t>
-      simulator(state, searcher.getTable(), searcher.getCheckmater(),
-		!isShortTest);
+      simulator(state, searcher.getTable(), path,
+		searcher.getCheckmater(), !isShortTest);
   
     bool result = simulator.startFromAttackProof<BLACK>(state.getHash(),
 							state_orig.getHash(),
@@ -252,8 +254,8 @@ test1Tesuki0()
     HashEffectState state(sstate);
 
     NtesukiSimulationSearcher<HashEffectState, attack_t, defense_t>
-      simulator(state, searcher.getTable(), searcher.getCheckmater(),
-		!isShortTest);
+      simulator(state, searcher.getTable(), path,
+		searcher.getCheckmater(), !isShortTest);
   
     bool result = simulator.startFromAttackProof<BLACK>(state.getHash(),
 							state_orig.getHash(),
@@ -284,6 +286,7 @@ test1Tesuki0Fail()
   const int ntesuki_num = searcher.searchSlow(state_orig.getTurn());
   CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
     
+  PathEncoding path(state_orig.getTurn());
     
   {
     SimpleState sstate = CsaString(
@@ -301,8 +304,8 @@ test1Tesuki0Fail()
     HashEffectState state(sstate);
 
     NtesukiSimulationSearcher<HashEffectState, attack_t, defense_t>
-      simulator(state, searcher.getTable(), searcher.getCheckmater(),
-		!isShortTest);
+      simulator(state, searcher.getTable(), path,
+		searcher.getCheckmater(), !isShortTest);
   
     bool result = simulator.startFromAttackDisproof<BLACK>(state.getHash(),
 						   state_orig.getHash(),
@@ -328,8 +331,8 @@ test1Tesuki0Fail()
     HashEffectState state(sstate);
 
     NtesukiSimulationSearcher<HashEffectState, attack_t, defense_t>
-      simulator(state, searcher.getTable(), searcher.getCheckmater(),
-		!isShortTest);
+      simulator(state, searcher.getTable(), path,
+		searcher.getCheckmater(), !isShortTest);
   
     bool result = simulator.startFromAttackDisproof<BLACK>(state.getHash(),
 						   state_orig.getHash(),

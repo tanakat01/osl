@@ -46,8 +46,6 @@ namespace osl
 
       /** root node の何手すきを調べているのか */
       unsigned int passLimit;
-      /** 現在何手すきの探索であるか */
-      unsigned int  passCount;
 
       /** root node で最大何手すきを調べるのか */
       unsigned int maxPass;
@@ -112,7 +110,7 @@ namespace osl
       template <Player P>
       void defense(unsigned int proofLimit, unsigned int disproofLimit,
 		   unsigned int passLeft, Position last_to,
-		   unsigned short distance);
+		   unsigned short distance, const KeyVector& keys);
 
       /* ======================
        * 外から呼ばれる関数
