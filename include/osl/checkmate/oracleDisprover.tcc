@@ -211,6 +211,7 @@ attack(CheckHashRecord *record, DisproofOracleAttack<P> oracle)
       CheckmateRecorder::setLeaveReason("no attack moves");
       return;
     }
+    check_assert(record->moves.size());
     record->setProofDisproof(1, record->moves.size());
   }
   record->filter = MoveFilter(); // danger?
@@ -319,6 +320,7 @@ examine_moves:
     CheckmateRecorder::setLeaveReason("no new nocheckmate found");
     assert(min_proof < ProofDisproof::PROOF_LIMIT);
     assert(sum_disproof < ProofDisproof::DISPROOF_LIMIT);
+    check_assert(! record->proofDisproof().isFinal());
     record->setProofDisproof(std::max(record->proof(), min_proof),
 			     std::max(record->disproof(), sum_disproof));
     return;
@@ -531,6 +533,8 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
   {
     CheckTableUtil::allocateNext(escape_move, record->getBestMove()->record, 
 				 table, state->getHash(), path, record);
+    if (record->proofDisproof().isFinal())
+      return;
   }
 
   if (record->getBestMove()->record->isVisited)
@@ -579,6 +583,8 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
 	CheckmateRecorder::setNextMove(&*record->getBestMove());
 	ApplyMoveWithPath<PlayerTraits<P>::opponent>::doUndoMove
 	  (*state, path, escape_move,oracleDisprover);
+	if (record->proofDisproof().isFinal())
+	  return;
       }
     }
     if (pdp.isCheckmateFail())
@@ -621,6 +627,8 @@ failure_end:
 #ifdef CHECKMATE_DEBUG
   CheckmateRecorder::DepthTracer::stream() << escape_move << " " << path << " " << oracle.path << "\n";
 #endif
+  if (record->proofDisproof().isFinal())
+    return;
   if (record->moves.empty())
   {
     record->setProofPieces(ProofPieces::leaf(*state, P, record->stand(P)));
@@ -630,6 +638,7 @@ failure_end:
   {
     check_assert(best_move_proof < ProofDisproof::PROOF_LIMIT);
     check_assert(best_move_disproof < ProofDisproof::DISPROOF_LIMIT);
+    check_assert(! record->proofDisproof().isFinal());
     record->setProofDisproof(std::max((size_t)record->proof(),
 				      best_move_proof + record->moves.size()), 
 			     std::max(record->disproof(),
