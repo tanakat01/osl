@@ -12,6 +12,7 @@ class QuiescenceGeneratorTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(QuiescenceGeneratorTest);
   CPPUNIT_TEST(testOpenCheck);
+  CPPUNIT_TEST(testCheck);
   CPPUNIT_TEST(testEscape);
   CPPUNIT_TEST(testPromote);
   CPPUNIT_TEST(testEscapeKing);
@@ -24,6 +25,7 @@ public:
   void testEscapeKing();
   void testEscapeKingInTakeBack();
   void testOpenCheck();
+  void testCheck();
   void testAdvanceBishop();
 };
 
@@ -113,6 +115,30 @@ void QuiescenceGeneratorTest::testOpenCheck()
     QuiescenceGenerator<BLACK>::check(state, moves);
     // 一見ただでも玉が逃げている間に飛車がとれる
     CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size()); // +5645KI
+  }
+}
+
+void QuiescenceGeneratorTest::testCheck()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE * -KI *  *  *  * +RY\n"
+			   "P2 * -OU *  * -GI *  * +NG-KY\n"
+			   "P3 * -FU *  *  *  *  * -FU * \n"
+			   "P4-FU *  *  * -FU * -FU * -FU\n"
+			   "P5 * +FU *  *  *  *  * +FU * \n"
+			   "P6+FU * -FU+KE+FU * +FU *  * \n"
+			   "P7 *  *  * +KI *  *  * +KE+FU\n"
+			   "P8 *  *  * +KI * -UM *  *  * \n"
+			   "P9+KY+OU+KI *  *  *  *  * -RY\n"
+			   "P+00GI00KY\n"
+			   "P-00KA00GI00FU00FU00FU00FU00FU00KE\n"
+			   "+\n").getInitialState());
+    MoveVector moves;
+    std::cerr << moves;
+    QuiescenceGenerator<BLACK>::check(state, moves);
+    // 74桂は指してね
+    CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size());
   }
 }
 
