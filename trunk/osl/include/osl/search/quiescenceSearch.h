@@ -68,7 +68,7 @@ namespace osl
       typedef container::MoveVector MoveVector;
     
       QuiescenceSearch(SearchStateCore& s, SimpleHashTable& t)
-	: state(s), table(t), root_depth(s.path().getDepth())
+	: state(s), table(t), root_depth(s.path().getDepth()),
 	  max_depth(QSearchTraits::MaxDepth), node_count(0)
       {
       }
