@@ -7,7 +7,7 @@
 #include <boost/static_assert.hpp>
 namespace osl
 {
-  /** PTypeList namespace */
+  /** Ptype の template による list */
   namespace ptl{
 
     class NullPtype{

@@ -68,7 +68,8 @@ SEARCH_OBJS = mtdf.t.o problems.o simpleHashRecord.t.o \
 	mtdfSimpleHashTable.t.o mtdfIterativeDeepening.t.o \
 	mtdfRpID.t.o mtdfdebug.o compositMtdfRpID.t.o \
 	quiescenceSearch.t.o quiescenceRecord.t.o \
-	analyzer/dotAnalyzer.t.o analyzer/dotAnalyzerProof.t.o 
+	analyzer/dotAnalyzer.t.o analyzer/dotAnalyzerProof.t.o \
+	analyzer/tableAnalyzer.t.o 
 CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
 	checkHashRecord.t.o oracleProver.t.o oracleDisprover.t.o \
 	oracleProverLastMove.t.o proofPieces.t.o \
