@@ -46,13 +46,17 @@ CXXFLAGS =  $(PROF) $(INCLUDES)
 
 all : testBoard testSearch testAll
 
-BOARD_OBJS = generateAllMovesTest.o boardTest.o ptypeTest.o \
+BOARD_OBJS = generateAllMovesTest.o generateAddEffectMovesTest.o \
+	generateEscapeMovesTest.o boardTest.o ptypeTest.o \
 	moveSorterTest.o playerTest.o pieceTest.o \
 	mtdfRecorderTest.o simpleHashTableTest.o tableUtilTest.o \
 	captureCheckMoveGenTest.o kingEscapeMovesTest.o \
         captureEscapeMoveGenTest.o otherMoveGenTest.o \
 	kanjiPrintTest.o fixedCapacityVectorTest.o compositEvalTest.o  \
-	generateCaptureMovesTest.o piecePairEvalTest.o 
+	generateCaptureMovesTest.o piecePairEvalTest.o \
+	evalTest.o bitSimpleStateTest.o bitXmaskTest.o hashTest.o \
+	csaTest.o directionTest.o effectTest.o fixedProbabilityMovesTest.o \
+	kisenTest.o recordTest.o 
 SEARCH_OBJS = mtdfTest.o dualCheckMateSearcherTest.o \
 	mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \
 	mtdfCaptureCheckIDTest.o compositMtdfCaptureCheckIDTest.o 
