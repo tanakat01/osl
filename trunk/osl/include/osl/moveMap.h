@@ -72,7 +72,7 @@ namespace osl
       for (size_t i=0; i<MaxIndex; ++i)
 	array[i].swap(r.array[i]);
     }
-    void clear(MoveMap& r)
+    void clear()
     {
       for (size_t i=0; i<MaxIndex; ++i)
 	array[i].clear();
