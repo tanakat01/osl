@@ -172,16 +172,6 @@ namespace osl
     template<class State,Player P>
     int computeValWithMove(const State& state,Move move) const;
 
-    /** 実現確率探索用 
-     * Abs: 絶対値 (Player による補正をしていない)
-     */
-    template<class State,Player P>
-    int computeDiffAfterMoveForRPAbs(const State& state,Move move) const
-    {
-      // 今のところ実現確率には pieceEval しか役に立たない
-      return 0;			
-    }
-
     /**
      * 駒が indexOld から indexNew に動いたときの値の差分
      * @param state 動く前の局面
@@ -272,7 +262,7 @@ namespace osl
       return adjustPairs(state, indexOld, indexVictim, indexNew, indexCaptured);
     }
     template <class State>
-    int diffWithMove(const State& state, Move move) const
+    static int diffWithMove(const State& state, Move move)
     {
       const Position from=getFrom(move);
       const Position to=getTo(move);

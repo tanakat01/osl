@@ -83,7 +83,7 @@ namespace osl
     /** SOMA なし */
     int computeValWithMoveWithoutSoma(Move move) const
     {
-      return getVal() + ev.diffWithMove(*this, move);
+      return getVal() + EvalT::diffWithMove(*this, move);
     }
     /** SOMA の使用を第二引数の型で制御 */
     template<Player P>
@@ -94,26 +94,6 @@ namespace osl
     template<Player P>
     int computeValWithMove(Move move, Int2Type<false> useSoma) {
       return computeValWithMoveWithoutSoma(move);
-    }
-    /**
-     * 現在の局面の評価値と move 後の局面の差分(Pが得する場合が正とな
-     * るよう符合を補正)を返す．
-     * 実現確率探索用。通常は (getValWithMove() - getVal())*符合 だが
-     * 実現確率を測定した評価関数と異なる評価関数(例: compositEval)
-     * の場合は特別処理が実装されている。
-     */
-    template<Player P>
-    int computeDiffAfterMoveForRP(Move move) const
-    {
-      const int diff = ev.template computeDiffAfterMoveForRPAbs<EvalState<State,EvalT>,P>(*this,move);
-      return (P==BLACK) ? diff : -diff;
-    }
-    int computeDiffAfterMoveForRP(Player p, Move move) const
-    {
-      if (p==BLACK)
-	return computeDiffAfterMoveForRP<BLACK>(move);
-      else
-	return computeDiffAfterMoveForRP<WHITE>(move);
     }
 
   };
