@@ -146,6 +146,15 @@ class PieceMask{
   inline void setNum1(int num){
     mask[1]|=(1<<(num&31));
   }
+  inline void xorNum(int num){
+    mask[(num>>5)]^=(1<<(num&31));
+  }
+  inline void xorNum0(int num){
+    mask[0]^=(1<<num);
+  }
+  inline void xorNum1(int num){
+    mask[1]^=(1<<(num&31));
+  }
   inline void clearNum(int num){
     mask[(num>>5)]&= ~(1<<(num&31));
   }
