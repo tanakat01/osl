@@ -21,7 +21,8 @@ void osl::search::
 SearchStateCore::setState(const NumEffectState& s, 
 			  SimpleHashRecord **parent_record)
 {
-  current_state = s;
+  if (&current_state != &s)
+    current_state = s;
   current_path = PathEncoding(s.getTurn(), move_history.size());
   killer_moves.clear();
   repetition_counter.clear();
