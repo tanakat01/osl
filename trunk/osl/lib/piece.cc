@@ -33,7 +33,7 @@ const unsigned int numToMaskLow[40]={
 #endif
 #endif
 
-const unsigned int ptypeToNum[16]={
+const CArray<unsigned int, 16> ptypeToNum={
   0,0,0,0,0,0,0,0,
   30,26,0,32,18,22,36,38,
 };

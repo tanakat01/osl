@@ -1,3 +1,5 @@
+#include "osl/bitSimpleState.h"
+#include "osl/piece.h"
 #include "osl/progress.h"
 
 osl::PtypeProgressTable const osl::ptypeProgressTable;
