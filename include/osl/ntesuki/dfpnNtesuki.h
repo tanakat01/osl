@@ -136,7 +136,9 @@ namespace osl
 	 * - 与えられた Move Generator で 手生成
 	 */
 	MoveVector moves;
-	GetAttackMoves::generate(static_cast<const NumEffectState&>(state), moves, lastTo, passLeft);
+	GetAttackMoves gam;
+	gam.template generate<P>(static_cast<const NumEffectState&>(state),
+				 moves, lastTo, passLeft);
 
 	/* 攻め手がなくなる→失敗 */
 	if (moves.empty())
@@ -251,6 +253,7 @@ namespace osl
 	      assert (curDisproof < DISPROOF_LIMIT);
 	    }
 #endif
+	    //sumDisproof = DISPROOF_LIMIT - 1;
 	  }
 
 	  if ((proofLimit <= minProof) ||
@@ -456,7 +459,9 @@ namespace osl
 	    return;
 	  }
 
-	  GetDefenseMoves::generate(static_cast<const NumEffectState&>(state), moves, lastTo);
+	  GetDefenseMoves gdm;
+	  gdm.template generate<P>(static_cast<const NumEffectState&>(state),
+				   moves, lastTo);
 	  if (moves.empty())
 	  {
 	    /**
@@ -549,6 +554,7 @@ namespace osl
 		assert (curDisproof != 0);
 	      }
 #endif
+	      //sumProof = PROOF_LIMIT - 1;
 	    }
 
 	    if (curDisproof < disproofChild)
@@ -568,6 +574,15 @@ namespace osl
 	  if ((disproofLimit <= minDisproof) ||
 	      (proofLimit <= sumProof))
 	  {
+	    if (minDisproof == 0)
+	    {
+	      assert(sumProof >= ((0xffffffffu / 16) - 4));
+	    }
+	    else
+	    {
+	      assert(sumProof < ((0xffffffffu / 16) - 4));
+	    }
+	    assert ((minDisproof == 0) ^ (sumProof < ((0xffffffffu / 16) - 4)));
 	    result = makeProofDisproof(sumProof, minDisproof);
 	    (*record)[passLeft] = result;
 	    assert (record->isVisited());
@@ -616,12 +631,14 @@ namespace osl
 	  if (P == state.getTurn())
 	  {
 	    //!!!POSSIBLE BUG?
-	    attack<P>(PROOF_LIMIT / 2 - 1, DISPROOF_LIMIT / 2 - 1, passLimit, OFFBOARD);
+	    //	    attack<P>(PROOF_LIMIT / 2 - 1, DISPROOF_LIMIT / 2 - 1, passLimit, OFFBOARD);
+	    attack<P>(table.capacity(), table.capacity(), passLimit, OFFBOARD);
 	  }
 	  else//P != state.getTurn()
 	  {
 	    //!!!POSSIBLE BUG?
-	    defense<PlayerTraits<P>::opponent >(PROOF_LIMIT / 2 - 1, DISPROOF_LIMIT / 2 - 1, passLimit, OFFBOARD);
+	    //defense<PlayerTraits<P>::opponent >(PROOF_LIMIT / 2 - 1, DISPROOF_LIMIT / 2 - 1, passLimit, OFFBOARD);
+	    defense<PlayerTraits<P>::opponent >(table.capacity(), table.capacity(), passLimit, OFFBOARD);
 	  }
 	  if (isCheckmateSuccess(result)) return passLimit;
 	}

@@ -9,31 +9,57 @@
 #include "osl/neighboring25.h"
 #include "osl/move_generator/escape.h"
 #include "osl/move_classifier/canAttackInNMoves.h"
-#include "osl/move_classifier/safeMove.h"
 #include "osl/move_classifier/moveAdaptor.h"
+#include "osl/move_classifier/safeMove.h"
 #include "osl/move_generator/addEffect.h"
+#include "osl/move_generator/drop.h"
 #include "osl/move_classifier/check.h"
 #include "osl/move_action/store.h"
 #include "osl/moveVector.h"
+#include "osl/numEffectState.h"
 #include "osl/position.h"
 
 namespace osl {
   namespace ntesuki {
+    typedef NumEffectState state_t;
 
+#if 0
+    /* ----------------------------------------------------------------------
+     * Super classes
+     * ----------------------------------------------------------------------
+     */
     /**
      * ntesuki で使う move generator の base class.
-     * このクラスを継承して...欲しかったなぁ...
      */
-    template <typename state_t>
     struct
-    NtesukiMoveGenerator
+    NtesukiAttackMoveGenerator
     {
-      static void generate(const state_t& state,
+      bool verbose;
+
+      NtesukiAttackMoveGenerator(bool verbose = false)
+	: verbose(verbose) {}
+      
+      template <Player P>
+      void generate(const state_t& state,
 			   osl::MoveVector& moves,
-			   osl::Position lastTo);
-      virtual ~NtesukiMoveGenerator();
+			   osl::Position lastTo,
+			   int passLeft);
     };
 
+    struct
+    NtesukiDefenseMoveGenerator
+    {
+      bool verbose;
+
+      NtesukiDefenseMoveGenerator(bool verbose = false)
+	: verbose(verbose) {}
+
+      template <Player P>
+      void generate(const state_t& state,
+			   osl::MoveVector& moves,
+			   osl::Position lastTo);
+    };
+#endif
     /* ----------------------------------------------------------------------
      * Utility
      * ----------------------------------------------------------------------
@@ -112,16 +138,22 @@ namespace osl {
     /**
      * 主にテストで使うための move generator. 全ての手を生成する.
      */
-    template <typename state_t>
     struct
-    GetAllAttackMoves
+    GetAllAttackMoves// : public NtesukiAttackMoveGenerator
     {
-      static void generate(const state_t& state,
+      bool verbose;
+
+      GetAllAttackMoves(bool verbose = false)
+	: verbose(verbose) {}
+
+      template <Player P>
+      void generate(const state_t& state,
 			   osl::MoveVector& moves,
 			   osl::Position lastTo,
 			   int passLeft
 			   )
       {
+	assert (state.getTurn() == P);
 	if (0 == passLeft)
 	{
 	  getCheckMoves (state, moves);
@@ -136,19 +168,40 @@ namespace osl {
 
     /**
      * 通常使う関数、ただし 1手{すき,必死}専用.
+     * 次の手を生成する:
+     *  - 王に迫る可能性のある手(25近傍に利きをつける手)
+     *  - 角道・飛車道を空ける手 (CHECK)
+     *  - 取る手
      */
-    template <typename state_t>
     struct
-    GetAttackMoves
+    GetAttackMoves// : public NtesukiAttackMoveGenerator
     {
-      static unsigned int allMovesCount, reducedMovesCount;
+      bool verbose;
+      unsigned int allMovesCount, reducedMovesCount;
 
-      static void generate(const state_t& state,
+      GetAttackMoves(bool verbose = false)
+	: verbose(verbose), allMovesCount(0u), reducedMovesCount(0u)
+      {
+      }
+
+      ~GetAttackMoves()
+      {
+	if (verbose)
+	{
+	  std::cerr << "GetAttackMoves\t"
+		    << reducedMovesCount << "/"
+		    << allMovesCount << "\n";
+	}
+      }
+      
+      template <Player P>
+      void generate(const state_t& state,
 			   osl::MoveVector& moves,
 			   osl::Position lastTo,
 			   int passLeft
 			   )
       {
+	assert (state.getTurn() == P);
 	if (0 == passLeft)
 	{
 	  getCheckMoves (state, moves);
@@ -169,8 +222,7 @@ namespace osl {
       
 	  /*
 	   * 次の手を生成する
-	   *  - 打つ手
-	   *  - 王に迫る可能性のある手
+	   *  - 王に迫る可能性のある手(25近傍に利きをつける手)
 	   *  - 角道・飛車道を空ける手 (CHECK)
 	   *  - 取る手
 	   */
@@ -206,20 +258,41 @@ namespace osl {
     };
 
     /**
-     * 通常使う関数、3手すきまで
+     * 通常使う関数、3手で敵玉に攻撃できるような手を生成.
+     * 次の手を生成する:
+     *  - 3手で王に迫る可能性のある手(3手で 25近傍に利きをつける手)
+     *  - 角道・飛車道を空ける手 (CHECK)
+     *  - 取る手
      */
-    template <typename state_t>
     struct
-    GetMultipleAttackMoves
+    GetMultipleAttackMoves// : public NtesukiAttackMoveGenerator
     {
-      static unsigned int allMovesCount, reducedMovesCount;
+      bool verbose;
+      unsigned int allMovesCount, reducedMovesCount;
 
-      static void generate(const state_t& state,
+      GetMultipleAttackMoves(bool verbose = false)
+	: verbose(verbose), allMovesCount(0u), reducedMovesCount(0u)
+      {
+      }
+
+      virtual ~GetMultipleAttackMoves()
+      {
+	if (verbose)
+	{
+	  std::cerr << "GetMultipleAttackMoves\t"
+		    << reducedMovesCount << "/"
+		    << allMovesCount << "\n";
+	}
+      }
+
+      template <Player P>
+      void generate(const state_t& state,
 			   osl::MoveVector& moves,
 			   osl::Position lastTo,
 			   int passLeft
 			   )
       {
+	assert (state.getTurn() == P);
 	if (0 == passLeft)
 	{
 	  getCheckMoves (state, moves);
@@ -237,15 +310,7 @@ namespace osl {
 	for (unsigned int i=0; i<all_moves.size(); ++i)
 	{
 	  const Move m = all_moves[i];
-      
-	  /*
-	   * 次の手を生成する
-	   *  - 打つ手
-	   *  - 王に迫る可能性のある手
-	   *  - 角道・飛車道を空ける手 (CHECK)
-	   *  - 取る手
-	   */
-	  const Position from = getFrom (m);
+      	  const Position from = getFrom (m);
       
 	  if (move_classifier::canAttackInThreeMoves (getPlayer(m),
 						      getPtype(m),
@@ -277,19 +342,40 @@ namespace osl {
 
     /**
      * 通常使う関数より僅かに少ない手を生成する
+     * 次の手を生成する
+     *  - 王に迫る可能性のある手(8近傍)
+     *  - 角道・飛車道を空ける手 (CHECK)
+     *  - 取る手
      */
-    template <typename state_t>
     struct
-    GetLimitedAttackMoves
+    GetLimitedAttackMoves// : public NtesukiAttackMoveGenerator
     {
-      static unsigned int allMovesCount, reducedMovesCount;
+      bool verbose;
+      unsigned int allMovesCount, reducedMovesCount;
 
-      static void generate(const state_t& state,
+      GetLimitedAttackMoves(bool verbose = false)
+	: verbose(verbose), allMovesCount(0u), reducedMovesCount(0u)
+      {
+      }
+
+      ~GetLimitedAttackMoves()
+      {
+	if (verbose)
+	{
+	  std::cerr << "GetLimitedAttackMoves\t"
+		    << reducedMovesCount << "/"
+		    << allMovesCount << "\n";
+	}
+      }
+
+      template <Player P>
+      void generate(const state_t& state,
 			   osl::MoveVector& moves,
 			   osl::Position lastTo,
 			   int passLeft
 			   )
       {
+	assert (state.getTurn() == P);
 	if (0 == passLeft)
 	{
 	  getCheckMoves (state, moves);
@@ -307,14 +393,6 @@ namespace osl {
 	for (unsigned int i=0; i<all_moves.size(); ++i)
 	{
 	  const Move m = all_moves[i];
-      
-	  /*
-	   * 次の手を生成する
-	   *  - 打つ手
-	   *  - 王に迫る可能性のある手
-	   *  - 角道・飛車道を空ける手 (CHECK)
-	   *  - 取る手
-	   */
 	  const Position from = getFrom (m);
       
 	  if (Neighboring8::hasEffectFromNeighboring8(state,
@@ -353,11 +431,15 @@ namespace osl {
     /**
      * 主にテストで使うための move generator. 手を生成しない.
      */
-    template <typename state_t>
     struct
-    GetNoMoves : public NtesukiMoveGenerator<state_t>
+    GetNoMoves// : public NtesukiDefenseMoveGenerator
     {
-      static void generate (const state_t& state,
+      bool verbose;
+      GetNoMoves(bool verbose = false)
+	: verbose(verbose) {}
+
+      template <Player P>
+      void generate (const state_t& state,
 			    osl::MoveVector& moves,
 			    osl::Position lastTo)
       {
@@ -368,14 +450,19 @@ namespace osl {
     /**
      * 主にテストで使うための move generator. 全ての手を生成する.
      */
-    template <typename state_t>
     struct
-    GetAllDefenseMoves
+    GetAllDefenseMoves// : public NtesukiDefenseMoveGenerator
     {
-      static void generate(const state_t& state,
+      bool verbose;
+      GetAllDefenseMoves(bool verbose = false)
+	: verbose(verbose) {}
+
+      template <Player P>
+      void generate(const state_t& state,
 			   osl::MoveVector& moves,
 			   osl::Position lastTo)
       {
+	assert (state.getTurn() == P);
 	utility::LegalMoves::generate(state, moves);
       }
     };
@@ -385,22 +472,24 @@ namespace osl {
      * - 取り返す手
      * - 自玉付近に利きをつける手
      */
-    template <typename state_t>
     struct
-    GetDefenseMoves
+    GetDefenseMoves // : public NtesukiDefenseMoveGenerator
     {
-      static void generate(const state_t& state,
+      bool verbose;
+      GetDefenseMoves(bool verbose = false)
+	: verbose(verbose) {}
+
+      template <Player P>
+      void generate(const state_t& state,
 			   MoveVector& moves,
 			   Position lastTo)
       {
-	if (isOffBoard(lastTo)) return;
+	assert (state.getTurn() == P);
 	
 	MoveVector moveCandidates;
 	move_action::Store store(moveCandidates);
-	move_generator::GenerateCapture::
-	  generate<NumEffectState>(state.getTurn(),
-				   static_cast<const NumEffectState &>(state), 
-				   lastTo, store);
+	move_generator::Capture<P>::generate(static_cast<const NumEffectState &>(state),
+					     lastTo, store);
 	
 	using namespace osl::move_classifier;
 	for (unsigned int i = 0; i < moveCandidates.size(); ++i)
@@ -418,7 +507,7 @@ namespace osl {
 	  const Move m = all_moves[i];
 	  
 	  const Position myKingPosition =
-	    state.getKingPosition (state.getTurn ());
+	    state.getKingPosition (P);
 	  if (Neighboring25::hasEffectToNeighboring25(state,
 						      getPtypeO(m),
 						      getTo(m),
@@ -433,22 +522,25 @@ namespace osl {
     /**
      * 取り返すだけの move generator
      */
-    template <typename state_t>
     struct
-    GetTakeBackMoves
+    GetTakeBackMoves // : public NtesukiDefenseMoveGenerator
     {
-      static void generate(const state_t& state,
+      bool verbose;
+      GetTakeBackMoves(bool verbose = false)
+	: verbose(verbose) {}
+
+      template <Player P>
+      void generate(const state_t& state,
 			   MoveVector& moves,
 			   Position lastTo)
       {
+	assert (state.getTurn() == P);
 	if (isOffBoard(lastTo)) return;
 	
 	MoveVector moveCandidates;
 	move_action::Store store(moveCandidates);
-	move_generator::GenerateCapture::
-	  generate<NumEffectState>(state.getTurn(),
-				   static_cast<const NumEffectState &>(state), 
-				   lastTo, store);
+	move_generator::Capture<P>::generate(static_cast<const NumEffectState &>(state), 
+					     lastTo, store);
 	
 	using namespace osl::move_classifier;
 	for (unsigned int i = 0; i < moveCandidates.size(); ++i)
@@ -459,6 +551,79 @@ namespace osl {
 	    moves.push_back(m);
 	  }
 	}
+      }  
+    };
+
+    /**
+     * 歩を動かすことによる defense move
+     */
+    struct
+    GetPawnDefenseMoves// : public NtesukiDefenseMoveGenerator
+    {
+      bool verbose;
+      GetPawnDefenseMoves(bool verbose = false)
+	: verbose(verbose) {}
+
+      typedef move_action::Store action_t;
+
+      template <Player P>
+      struct EachOnBoard
+      {
+	const state_t& state;
+	action_t& action;
+
+	EachOnBoard(const state_t& state, action_t& action)
+	  : state(state), action(action){}
+
+	void operator()(Piece p)
+	{
+	  const Position pos = getPosition (p);
+	  const Offset offset = DirectionPlayerTraits<U, P>::offset;
+	  const Position toPos=pos + offset;
+	  Piece pieceTo = state.getPieceAt(toPos);
+
+	  if (isEmpty(pieceTo))
+	  {
+	    action.simpleMove(pos, toPos, PtypeFuns<PAWN>::promotePtype, true, P);
+	  }
+	  else if(canMoveOn<P>(pieceTo))
+	  {
+	    action.unknownMove(pos, toPos, pieceTo, PtypeFuns<PAWN>::promotePtype, true, P);
+	  }
+	}
+      };
+
+      template <Player P>
+      void generate(const state_t& state,
+			   MoveVector& moves,
+			   Position lastTo)
+      {
+	assert (state.getTurn() == P);
+	action_t store(moves);
+
+	//Drop Move
+	if(state.template hasPieceOnStand<P, PAWN>())
+	{
+	  for (int x = 9; x > 0; --x)
+	  {
+	    if (!state.isPawnMaskSet(P, x))
+	    {
+	      for (int y = 2; y <= 9; ++y)
+	      {
+		Position pos = newPosition(x,y);
+		Piece p = state.getPieceAt(pos);
+		if (p == PIECE_EMPTY)
+		{
+		  store.dropMove(pos,PAWN, P);
+		}
+	      }
+	    }
+	  }
+	}//drop
+
+	//Onboard move
+	EachOnBoard<P> eachOnBoard (state, store);
+	state.template forEachOnBoard<P, PAWN, EachOnBoard<P> > (eachOnBoard);
       }  
     };
     

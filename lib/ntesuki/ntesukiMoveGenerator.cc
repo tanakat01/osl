@@ -6,6 +6,7 @@ OSL_TRACE;
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include "osl/numEffectState.h"
 
+#if 0
 namespace osl
 {
   namespace ntesuki
@@ -40,7 +41,8 @@ osl::ntesuki::GetLimitedAttackMoves<osl::NumEffectState>::allMovesCount;
 template <>
 unsigned int
 osl::ntesuki::GetLimitedAttackMoves<osl::NumEffectState>::reducedMovesCount;
-
+#else
+#endif
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

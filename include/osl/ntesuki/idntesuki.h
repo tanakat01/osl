@@ -40,6 +40,9 @@ namespace osl
     IdNtesukiSearcher
     {
       State& state;
+      GetAttackMoves gam;
+      GetDefenseMoves gdm;
+
       int nodeCount, nodeLimit;
       int depthLimit, passLimit;
       bool verbose;
@@ -89,8 +92,12 @@ namespace osl
       };
       
     public:
-      IdNtesukiSearcher(State& state, int nodeLimit, bool verbose, int readUpTo = (IdNtesukiRecord::SIZE - 1))
-	: state(state), nodeLimit(nodeLimit), verbose(verbose),
+      IdNtesukiSearcher(State& state,
+			int nodeLimit, bool verbose,
+			int readUpTo = (IdNtesukiRecord::SIZE - 1)
+			)
+	: state(state), gam(verbose), gdm(verbose),
+	  nodeLimit(nodeLimit), verbose(verbose),
 	  path(state.getTurn()), table(nodeLimit, verbose), readUpTo(readUpTo)
 #if USE_CHECKMATER
 	,checkmater(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, verbose)
@@ -187,7 +194,9 @@ namespace osl
 	  = state.hasEffectBy(PlayerTraits<P>::opponent, kingPosition);
 
 	if (!underAttack)
-	  GetAttackMoves::generate(state, moves, lastTo);
+	{
+	  gam.template generate<P>(state, moves, lastTo, passLeft);
+	}
 	else
 	  GenerateEscapeKing::generate(static_cast<NumEffectState>(state),moves);
 
@@ -331,7 +340,7 @@ namespace osl
 	else// !underAttack
 #endif
 	{
-	  GetDefenseMoves::generate(state, moves, lastTo);
+	  gdm.template generate<P>(state, moves, lastTo);
 	  if (moves.empty())
 	  {
 #if USE_CHECKMATER

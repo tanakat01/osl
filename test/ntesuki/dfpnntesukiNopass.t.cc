@@ -44,11 +44,11 @@ using namespace osl::ntesuki;
 extern bool isShortTest;
 const size_t limit = 40000;
 
-typedef  GetMultipleAttackMoves<NumEffectState> gam;
-//typedef  GetAttackMoves<NumEffectState> gam;
-//typedef  GetAllAttackMoves<NumEffectState> gam;
+typedef  GetMultipleAttackMoves gam;
+//typedef  GetAttackMoves gam;
+//typedef  GetAllAttackMoves gam;
 
-typedef  GetNoMoves<NumEffectState> gdm;
+typedef  GetNoMoves gdm;
 
 static void results()
 {
