@@ -1046,19 +1046,17 @@ generateAttackMoves(Position opKingPosition,
       continue;
     }
 #endif
-    if (std::find(moves.begin(), moves.begin()+i, moves[i]) 
-	== moves.begin()+i)
-    {
-      ++numMoves;
-      out.push_back(CheckMove(moves[i]));
+    check_assert(std::find(moves.begin(), moves.begin()+i, moves[i]) 
+		 == moves.begin()+i); // unique moves
+    ++numMoves;
+    out.push_back(CheckMove(moves[i]));
 #ifdef ENABLE_ATTACK_COST
-      CheckMove& added = out.back();
-      int proof, disProof;
-      CostEstimator::attackCost(P, *state, added.move, proof, disProof);
-      added.costProof = proof;
-      added.costDisProof = disProof;
+    CheckMove& added = out.back();
+    int proof, disProof;
+    CostEstimator::attackCost(P, *state, added.move, proof, disProof);
+    added.costProof = proof;
+    added.costDisProof = disProof;
 #endif
-    }
   }
   return numMoves;
 }
