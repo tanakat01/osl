@@ -43,7 +43,7 @@ int main(int argc, char **argv)
     states[stateIndex] = true;
 
     osl::state::SimpleState state = book.getBoard(stateIndex);
-    int value = qsearch(state, osl::Move::PASS());
+    int value = qsearch(state, osl::Move::INVALID());
 
     const osl::stl::vector<WMove> moves = book.getMoves(stateIndex);
     for (size_t i = 0; i < moves.size(); i++)

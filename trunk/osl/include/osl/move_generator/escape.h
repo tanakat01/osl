@@ -100,7 +100,7 @@ namespace osl
       static void generateBlocking(const State& state,Piece p,Position from,Action& action);
       static void generateBlockingKing(const State& state,Piece p,Position from,Action& action,safe_action_t& safe_action);
     public:
-      static void generateKingEscape(const State& state,Move lastMove,Action& action);
+      static void generateKingEscape(const State& state,Move last_move,Action& action);
 
       /** 
        * @param p 例えば king
@@ -108,7 +108,7 @@ namespace osl
       template<Ptype Type>
       static void generateMovesBy(const State& state,Piece p,Piece attackerPiece,Action& action);
       template<Ptype Type>
-      static void generateMovesBy(const State& state,Piece p,Move lastMove,Action& action);
+      static void generateMovesBy(const State& state,Piece p,Move last_move,Action& action);
       template<Ptype Type>
       static void generateMovesBy(const State& state,Piece p,Action& action);
     
@@ -119,14 +119,14 @@ namespace osl
        * 修正する予定
        * @param p 逃げるplayer
        * @param piece 逃げる駒
-       * @param lastMove - 前の手
+       * @param last_move - 前の手
        */
-      static /* inline */ void generateMoves(const State& state,Piece piece,Move lastMove,Action& action);
+      static /* inline */ void generateMoves(const State& state,Piece piece,Move last_move,Action& action);
       /**
        */
       static /* inline */ void generateMoves(const State& state,Piece piece,const Piece attackerPiece,Action& action);
       /**
-       * lastMove以前からで利きを逃れる
+       * last_move以前からで利きを逃れる
        */
       static /* inline */ void generateMoves(const State& state,Piece piece,Action& action);
     };

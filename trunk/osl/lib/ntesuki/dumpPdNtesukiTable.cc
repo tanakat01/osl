@@ -4,7 +4,7 @@
 #include "osl/ntesuki/dumpPdNtesukiTable.h"
 
 /* =============================================================================
- * $B:Y!9$H$7$?=hM}(B
+ * ºÙ¡¹¤È¤·¤¿½èÍý
  */
 osl::ntesuki::DumpPdNtesukiTable::
 DumpPdNtesukiTable(std::ostream& os, PdNtesukiTable const& table,
@@ -71,7 +71,7 @@ print_node(const HashKey& hash_key,
 }
 
 /* =============================================================================
- * $B967bB&$N=hM}(B
+ * ¹¶·âÂ¦¤Î½èÍý
  */
 void
 osl::ntesuki::DumpPdNtesukiTable::
@@ -122,7 +122,7 @@ attack (int min_ntesuki,
 }
       
 /* =============================================================================
- * $BKI8fB&$N%N!<%I$N=hM}(B
+ * ËÉ¸æÂ¦¤Î¥Î¡¼¥É¤Î½èÍý
  */
 
 void osl::ntesuki::DumpPdNtesukiTable::
@@ -162,7 +162,8 @@ defense(int min_ntesuki,
   //pass
   if (0 != cur_ntesuki && cur_ntesuki != min_ntesuki)
   {
-    const HashKey pass_hash_key = hash_key.newHashWithMove(Move::PASS());
+    const Player turn = hash_key.turn();
+    const HashKey pass_hash_key = hash_key.newHashWithMove(Move::PASS(turn));
     const PdNtesukiRecord *record_pass = table.find(pass_hash_key, Position::STAND());
 
     if(record_pass)
@@ -172,8 +173,8 @@ defense(int min_ntesuki,
 	os << "\"" << hash_key
 	   << "\" -> \"" << pass_hash_key
 	   << "\"\t[color=gray, label=\"PASS\"];\n";
-	print_node(pass_hash_key, Move::PASS(), cur_ntesuki - 1, true);
-	attack(min_ntesuki, cur_ntesuki - 1, pass_hash_key, Move::PASS(), depth_left - 1);
+	print_node(pass_hash_key, Move::PASS(turn), cur_ntesuki - 1, true);
+	attack(min_ntesuki, cur_ntesuki - 1, pass_hash_key, Move::PASS(turn), depth_left - 1);
       }
     }
     else
@@ -227,7 +228,7 @@ defense(int min_ntesuki,
 }
 
 /* =============================================================================
- * $B30$+$i8F$S=P$5$l$k4X?t(B
+ * ³°¤«¤é¸Æ¤Ó½Ð¤µ¤ì¤ë´Ø¿ô
  */
 void osl::ntesuki::DumpPdNtesukiTable::
 dump(int min_ntesuki, int depth,
@@ -245,7 +246,7 @@ dump(int min_ntesuki, int depth,
 
   if (PdNtesukiRecord::SIZE == cur_ntesuki)
   {
-    //ntesuki $B$,$J$+$C$?(B
+    //ntesuki ¤¬¤Ê¤«¤Ã¤¿
     if (!verbose)
       return;
     else
@@ -253,12 +254,17 @@ dump(int min_ntesuki, int depth,
   }
   os << "digraph ntesuki {\n"
      << "	  node [color=lightblue2, style=filled];\n";
+  const Player last_turn = alt(hash_key.turn());
   if (start_from_attack)
     attack(min_ntesuki, cur_ntesuki,
-	   hash_key, Move::PASS(), depth);
+	   hash_key, Move::PASS(last_turn), depth);
   else
     defense(min_ntesuki, cur_ntesuki,
-	    hash_key, Move::PASS(), depth);
+	    hash_key, Move::PASS(last_turn), depth);
 
   os << "}\n";
 }
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

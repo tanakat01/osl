@@ -104,7 +104,7 @@ void EscapeMovesTest::testBug()
 
   moves.clear();
   Escape<BLACK,test_state_t,Store>::
-    generateKingEscape(eState,Move::PASS(),store);
+    generateKingEscape(eState, Move::INVALID(), store);
   assertSafe(eState, moves);
   CPPUNIT_ASSERT_EQUAL((size_t)2, moves.size());
 }

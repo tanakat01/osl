@@ -233,7 +233,7 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
     unsigned int proof_child = ProofDisproof::BigProofNumber,
       proof_child2   = ProofDisproof::BigProofNumber,
       disproof_child = ProofDisproof::BigProofNumber;
-    Move best_move = Move::PASS();
+    Move best_move = Move::PASS(state.getTurn());
 
     /* min_proof, sum_disproof, selectChild
      */
@@ -313,7 +313,7 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
       }
     }//selectChild
 
-    if (best_move == Move::PASS())
+    if (best_move.isPass())
     {
       if (loop) /* ループがあった */
       {
@@ -535,6 +535,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
     /* ここでパスをしてみる
      */
     {
+      const Player turn = state.getTurn();
       state.changeTurn();
       key_pass = state.getHash();
       
@@ -551,7 +552,8 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
 	ntesuki_assert (record->isVisited());
 	return;
       }
-      path.pushMove(Move::PASS());
+      const Move pass = Move::PASS(turn);
+      path.pushMove(pass);
       passCount++;
       attack<PlayerTraits<P>::opponent>(proofLimit,
 					disproofLimit,
@@ -559,7 +561,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
 					distance + 1,
 					KeyVector());
       passCount--;
-      path.popMove(Move::PASS());
+      path.popMove(pass);
       state.changeTurn();
   
       if (!result.isCheckmateSuccess())
@@ -601,7 +603,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
     unsigned int disproof_child = ProofDisproof::BigProofNumber,
       disproof_child2 = ProofDisproof::BigProofNumber,
       proof_child     = ProofDisproof::BigProofNumber;
-    Move best_move = Move::PASS();
+    Move best_move = Move::PASS(state.getTurn());
 
     /* min_disproof, sum_proof, selectChild を実行
      */
@@ -680,7 +682,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
       }
     }//selectChild
 
-    if (best_move == Move::PASS())
+    if (best_move.isPass())
     {
       result = ProofDisproof::Checkmate();
       (*record)[passLeft] = result;

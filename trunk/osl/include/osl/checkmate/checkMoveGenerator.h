@@ -48,16 +48,16 @@ namespace osl
       template <class State>
       static void generateEscape(const State& state, 
 				 CheckMoveList& out, 
-				 Move lastMove=Move::PASS());
+				 Move last_move=Move::INVALID());
       
       /** 
        * 攻撃側の move を生成し out に書き出す.
-       * lastMove がないと，王手がかかっている状況で安全でない手を作ることがある
+       * last_move がないと，王手がかかっている状況で安全でない手を作ることがある
        * @return 生成した手の数
        */
       template <class State>
       static void generateAttack(const State& state, CheckMoveList& out,
-				 Move lastMove=Move::PASS());
+				 Move last_move=Move::INVALID());
     
     };
   } // namespace checkmate

@@ -72,7 +72,7 @@ void OracleDisproverTest::testDistance()
   const PathEncoding path(BLACK, distance);
   DualCheckmateSearcher<HashEffectState> checker(limit);
   checker.setVerbose(!isShortTest);
-  Move checkMove = Move::PASS();
+  Move checkMove = Move::INVALID();
   unsigned short oracle_age = 0;
   const bool win = checker.isWinningState<BLACK>(100, hState, path, checkMove,
 						 oracle_age);
@@ -597,7 +597,7 @@ void OracleDisproverTest::testPawnCheckmate()
   DualCheckmateSearcher<HashEffectState> checker(limit);
   checker.setVerbose(!isShortTest);
   CheckHashTable& table = checker.getTable(BLACK);
-  Move checkMove = Move::PASS();
+  Move checkMove = Move::INVALID();
   unsigned short oracle_age = 0;
   const bool win = checker.isWinningState<BLACK>(500, hState, path, checkMove,
 						 oracle_age);

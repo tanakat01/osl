@@ -81,7 +81,7 @@ namespace osl
       getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
       {
 	const Move last_move=env.history->lastMove();
-	if (last_move.isPass()) 
+	if (! last_move.isNormal()) 
 	  return std::make_pair(false,0u);
 	if (move.from()==Position::STAND()) 
 	  return std::make_pair(false,0u);

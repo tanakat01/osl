@@ -31,13 +31,13 @@ struct DoUndoHelper
   Move move;
     
   DoUndoHelper(State& s, int level) 
-    : state(s), level(level), move(Move::PASS())
+    : state(s), level(level), move(Move::INVALID())
   {
   }
   void operator()(Position p)
   {
     history.push(move);
-    assert(move!=Move::PASS());
+    assert(move.isNormal());
     nextMoves<P,State>(state, level);
     history.pop();
   }

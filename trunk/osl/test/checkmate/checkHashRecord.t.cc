@@ -67,11 +67,11 @@ void checkHashRecordTest::testFindDagOrigin()
     //  \ /   
     //   d    
     CheckHashRecord a, b, c, d;
-    a.moves.push_back(CheckMove(Move::PASS(), &b));
-    a.moves.push_back(CheckMove(Move::PASS(), &c));
-    b.moves.push_back(CheckMove(Move::PASS(), &d));
+    a.moves.push_back(CheckMove(Move::INVALID(), &b));
+    a.moves.push_back(CheckMove(Move::INVALID(), &c));
+    b.moves.push_back(CheckMove(Move::INVALID(), &d));
     b.parent = &a;
-    c.moves.push_back(CheckMove(Move::PASS(), &d));
+    c.moves.push_back(CheckMove(Move::INVALID(), &d));
     c.parent = &a;
     CPPUNIT_ASSERT_EQUAL((CheckHashRecord*)0, b.findDagOrigin(&c,true));
   }
@@ -84,11 +84,11 @@ void checkHashRecordTest::testFindDagOrigin()
     //  \ /   
     //   f  
     CheckHashRecord a, b, c, d, e, f;
-    a.moves.push_back(CheckMove(Move::PASS(), &b));
-    a.moves.push_back(CheckMove(Move::PASS(), &c));
-    b.moves.push_back(CheckMove(Move::PASS(), &d));
+    a.moves.push_back(CheckMove(Move::INVALID(), &b));
+    a.moves.push_back(CheckMove(Move::INVALID(), &c));
+    b.moves.push_back(CheckMove(Move::INVALID(), &d));
     b.parent = &a;
-    c.moves.push_back(CheckMove(Move::PASS(), &e));
+    c.moves.push_back(CheckMove(Move::INVALID(), &e));
     c.parent = &a;
     d.parent = &b;
     e.parent = &c;

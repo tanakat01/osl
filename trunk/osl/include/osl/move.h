@@ -37,7 +37,7 @@ namespace osl
     explicit Move(int value) : move(value)
     {
     }
-    enum { PASS_VALUE=0, INVALID_VALUE=1 };
+    enum { INVALID_VALUE = 1, BLACK_PASS = 0, WHITE_PASS = (-1)<<28 };
   public:
     int intValue() const { return move; }
     /** 一局面辺りの合法手の最大値 
@@ -61,10 +61,12 @@ namespace osl
     }
     /** INVALID でも PASS でもない. isValid()かどうかは分からない．*/
     bool isNormal() const { 
-      return (move != INVALID_VALUE) && (move != PASS_VALUE);
+      // PASS や INVALID は to() が 00
+      return move & 0xff00; 
     }
+    bool isPass() const { return (move & 0xffff) == 0; }
     static const Move makeDirect(int value) { return Move(value); }
-    static const Move PASS() { return Move(PASS_VALUE); }
+    static const Move PASS(Player P) { return Move(P<<28); }
     static const Move INVALID() { return Move(INVALID_VALUE); }
     /**
      * 移動
@@ -123,13 +125,13 @@ namespace osl
     }
     /** 移動後のPtype, i.e., 成る手だった場合成った後 */
     PtypeO ptypeO() const {
-      assert(isNormal());
+      assert(! isInvalid());
       const PtypeO result = static_cast<PtypeO>(move >> 24);
       return result;
     }
     /** 移動前のPtypeO, i.e., 成る手だった場合成る前 */
     PtypeO oldPtypeO() const {
-      assert(isNormal());
+      assert(! isInvalid());
       const PtypeO result = static_cast<PtypeO>((move>>24)+((move >> (19-3))&8));
       return result;
     }
@@ -147,7 +149,7 @@ namespace osl
     }
 
     Player player() const {
-      assert(isNormal());
+      assert(! isInvalid());
       const Player result = static_cast<Player>(move>>28);
       return result;
     }
@@ -168,7 +170,6 @@ namespace osl
 
     bool isValid() const;
     bool isInvalid() const { return move == INVALID_VALUE; }
-    bool isPass() const { return move == PASS_VALUE; }
     bool isValidOrPass() const { return isPass() || isValid(); }
   };
 

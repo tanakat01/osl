@@ -43,7 +43,7 @@ public:
     const Move m26fu(Position(2,7),Position(2,6),PAWN,PTYPE_EMPTY,false,BLACK);
     white.pushMove(m26fu);
     state.pushMove(m26fu);
-    CPPUNIT_ASSERT_EQUAL(Move::PASS(), white.selectBestMove(state, 10));
+    CPPUNIT_ASSERT_EQUAL(Move::INVALID(), white.selectBestMove(state, 10));
   }
 };
 

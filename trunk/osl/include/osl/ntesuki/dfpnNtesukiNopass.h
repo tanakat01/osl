@@ -149,7 +149,7 @@ namespace osl
 	  unsigned int proofChild = ProofDisproof::BigProofNumber,
 	    proofChild2   = ProofDisproof::BigProofNumber,
 	    disproofChild = ProofDisproof::BigProofNumber;
-	  Move bestMove = Move::PASS();
+	  Move bestMove = Move::PASS(state.getTurn()); // INVALID()?
 
 	  /* minProof, sumDisproof, selectChild
 	   */
@@ -210,7 +210,7 @@ namespace osl
 
 	  /* 全ての手がループであった... GHI
 	   */
-	  if (Move::PASS() == bestMove)
+	  if (bestMove.isPass())
 	  {
 	    if (loop) /* ループがあった */
 	    {
@@ -392,8 +392,9 @@ namespace osl
 	else// !underAttack
 	{
 	  /* パス */
+	  const Move pass = Move::PASS(curHashKey.turn());
 	  PdNtesukiRecord *childRecord =
-	    table.find(curHashKey.newHashWithMove(Move::PASS()));
+	    table.find(curHashKey.newHashWithMove(pass));
 	  if (childRecord && childRecord->isVisited())//ループを見つける
 	  {
 	    //GHI 未対策
@@ -401,7 +402,7 @@ namespace osl
 	    (*record)[passLeft] = result;
 	    return;
 	  }
-	  moves.push_back (Move::PASS());
+	  moves.push_back (pass);
 	  /* 通常の返し手 */
 	  GetDefenseMoves gdm;
 	  gdm.template generate<P>(static_cast<const NumEffectState&>(state), moves, lastTo);
@@ -417,7 +418,7 @@ namespace osl
 	  unsigned int disproofChild = ProofDisproof::BigProofNumber,
 	    disproofChild2 = ProofDisproof::BigProofNumber,
 	    proofChild     = ProofDisproof::BigProofNumber;
-	  Move bestMove = Move::PASS();
+	  Move bestMove = Move::PASS(state.getTurn());
 
 	  /* minDisproof と sumProof を求めつつ、
 	   * selectChild を実行
@@ -477,14 +478,14 @@ namespace osl
 	      disproofChild = curDisproof;
 	      proofChild = curProof;
 
-	      bestMoveIsPass = (bestMove == Move::PASS());
+	      bestMoveIsPass = (bestMove.isPass());
 	    }
 	    else if (curDisproof < disproofChild2)
 	    {
 	      disproofChild2 = curDisproof;
 	    }
 	  }//selectChild
-	  assert (bestMove != Move::PASS() || bestMoveIsPass);
+	  assert (bestMove.isNormal() || bestMoveIsPass);
 
 	  /* 終了条件 TERMINAL
 	   */
@@ -503,13 +504,13 @@ namespace osl
 					 proofLimit, proofChild) - sumProof;
 	  disproofChild = std::min(disproofLimit, disproofChild2 + 1);
 
-	  if (Move::PASS() == bestMove)//PASS
+	  if (bestMove.isPass())//PASS
 	  {
 	    passCount++;
 	    state.changeTurn();
-	    path.pushMove(Move::PASS());
+	    path.pushMove(bestMove);
 	    attack<PlayerTraits<P>::opponent>(proofLimit, disproofLimit, passLeft, Position::STAND());
-	    path.popMove(Move::PASS());
+	    path.popMove(bestMove);
 	    state.changeTurn();
 	    passCount--;
 	  }

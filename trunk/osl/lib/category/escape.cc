@@ -160,7 +160,7 @@ void osl::category::ImmediateEscape::
 generate(const CategoryEnv& env, MoveLogProbVector& out, int *indices)
 {
   const Move last_move=env.history->lastMove();
-  if (last_move.isPass()) 
+  if (! last_move.isNormal()) 
     return;
   const Position pos = last_move.to();
   const Piece attacker = env.state->getPieceOnBoard(pos);

@@ -40,7 +40,7 @@ namespace osl
 	const RecordSet& getLeaveSet() const { return leaves; }
 	unsigned int getLeaves() const { return leaves.size(); }
 
-	void traverseOrNode(Move lastMove, const CheckHashRecord *record,
+	void traverseOrNode(Move last_move, const CheckHashRecord *record,
 			    const HashKey& key, const PathEncoding& path);
 	void traverseAndNode(Move, const CheckHashRecord *record,
 			     const HashKey& key, const PathEncoding& path);

@@ -356,7 +356,7 @@ namespace osl
        */
       template<Player P>
       bool lastMoveIsCheck(Move last_move, Piece& attack_piece) const{
-	assert(! last_move.isPass());
+	assert(last_move.isNormal());
 	assert(last_move.player() == alt(P));
 	attack_piece = Piece::EMPTY();
 	const Position king_position = getPieceOf(KingTraits<P>::index).position();

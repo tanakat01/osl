@@ -30,7 +30,7 @@ namespace osl
       }
       void operator()(Position p)
       {
-	assert(move!=Move::PASS());
+	assert(move.isNormal());
 	pdp=searcher.hasEscapeMove<P>(move,depth-1);
 	//	std::cerr << state << std::endl << pdp << std::endl;
       }

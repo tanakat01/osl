@@ -39,7 +39,7 @@ namespace record
       if(isPromote)ptype=promote(ptype);
       const Ptype captured = toPiece.ptype();
       if (captured == KING)
-	return Move::PASS();
+	return Move::INVALID();
       move=Move(from,to,ptype,captured,isPromote,state.getTurn());
     }
     else{

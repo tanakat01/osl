@@ -27,7 +27,7 @@ namespace osl
       PathEncoding path;
       Move best_move;
       DisproofOracleDefense(CheckHashRecord *g, const PathEncoding& p)
-	: guide(g), next_guide(0), path(p), best_move(Move::PASS())
+	: guide(g), next_guide(0), path(p), best_move(Move::INVALID())
       {
 	if (guide)
 	{
@@ -64,7 +64,7 @@ namespace osl
 	}
       }
       explicit DisproofOracleDefense(CheckHashRecord *g)
-	: guide(g), next_guide(0), path(alt(Attacker)), best_move(Move::PASS())
+	: guide(g), next_guide(0), path(alt(Attacker)), best_move(Move::INVALID())
       {
 	if (guide)
 	{
@@ -108,8 +108,9 @@ namespace osl
 	for (TwinList::const_iterator p=guide->twins.begin();
 	     p!=guide->twins.end(); ++p)
 	{
-	  if (best_move.isPass())
+	  if (best_move.isInvalid())
 	  {
+	    assert(! best_move.isPass());
 	    path = p->path;
 	    best_move = p->move.move;
 	    next_guide = p->move.record;

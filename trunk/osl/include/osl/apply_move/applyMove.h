@@ -39,6 +39,7 @@ namespace osl
       template <class State, class Func>
       static void doUndoMoveOrPass(State& state, Move move, Func &f)
       {
+	assert(state.getTurn() == move.player());
 	if (move.isPass())
 	  ApplyPass::doUndoPass(state, f);
 	else
@@ -88,12 +89,12 @@ namespace osl
       template <class State, class Func>
       static void doUndoMove(State& state, Move move, Func &f)
       {
+	assert(state.getTurn() == move.player());
 	if (move.isPass())
 	{
 	  ApplyPass::doUndoPass(state, f);
 	  return;
 	}
-	assert(state.getTurn() == move.player());
 	if (move.player() == BLACK)
 	  ApplyMove<BLACK>::doUndoMove(state, move, f);
 	else
@@ -106,6 +107,7 @@ namespace osl
       template<typename State>
       static void doMove(State& state, Move move)
       {
+	assert(state.getTurn() == move.player());
 	if (! move.isPass())
 	{
 	  assert(state.isAlmostValidMove(move));
@@ -141,6 +143,7 @@ namespace osl
       template<typename Eval, typename State>
       static void doMove(Eval& e, const State& state, Move move)
       {
+	assert(state.getTurn() == move.player());
 	if (move.isPass())
 	  return;
 	const Position from = move.from();

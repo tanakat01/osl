@@ -188,7 +188,7 @@ attackForProof(const HashKey& key,
     table.find(key_orig, Position::STAND());
 
   /* defense で元のシナリオにない手があった */
-  if (!record_orig || record_orig->bestMove == Move::PASS())
+  if (!record_orig || record_orig->bestMove.isInvalid())
   {
     result = ProofDisproof::NoCheckmate();
     if (debug) std::cerr << "\nno such move in original scenario\n";
@@ -421,11 +421,11 @@ defenseForProof(const HashKey& key,
 	if (debug) std::cerr << "\nattack back\n";
 	return;
       }
-
+      const Player turn = state.getTurn();
       const HashKey key_pass =
-	key.newHashWithMove(Move::PASS());
+	key.newHashWithMove(Move::PASS(turn));
       const HashKey key_pass_orig =
-	key_orig.newHashWithMove(Move::PASS());
+	key_orig.newHashWithMove(Move::PASS(turn));
 
 #ifndef NDEBUG
       PdNtesukiRecord *record_child =
@@ -435,12 +435,12 @@ defenseForProof(const HashKey& key,
 	      (!record_child->isVisited()));
 
       state.changeTurn();
-      path.pushMove(Move::PASS());
+      path.pushMove(Move::PASS(turn));
       attackForProof<PlayerTraits<P>::opponent>(key_pass,
 						key_pass_orig,
 						passLeft - 1,
 						distance + 1);
-      path.popMove(Move::PASS());
+      path.popMove(Move::PASS(turn));
       state.changeTurn();
     }
 
@@ -680,7 +680,7 @@ defenseForDisproof(const HashKey& key,
   /* 以前の bestMove を実行
    */	
   Move best_move = record->bestMove;
-  if (Move::PASS() != best_move)
+  if (! best_move.isPass())
   {
     if (!state.template isAlmostValidMove<false>(best_move))
     {
@@ -737,10 +737,11 @@ defenseForDisproof(const HashKey& key,
   /* パスを試してみる
    */
   {
+    const Move pass = Move::PASS(key.turn());
     const HashKey key_pass =
-      key.newHashWithMove(Move::PASS());
+      key.newHashWithMove(pass);
     const HashKey key_pass_orig =
-      key_orig.newHashWithMove(Move::PASS());
+      key_orig.newHashWithMove(pass);
 
 #ifndef NDEBUG
     PdNtesukiRecord *record_child =
@@ -750,12 +751,12 @@ defenseForDisproof(const HashKey& key,
 	    (!record_child->isVisited()));
 
     state.changeTurn();
-    path.pushMove(Move::PASS());
+    path.pushMove(pass);
     attackForDisproof<PlayerTraits<P>::opponent>(key_pass,
 						 key_pass_orig,
 						 passLeft - 1,
 						 distance + 1);
-    path.popMove(Move::PASS());
+    path.popMove(pass);
     state.changeTurn();
 
     if (result.isCheckmateFail())

@@ -13,8 +13,10 @@ class HashKeyTest : public CppUnit::TestFixture
 public:
   void testPass() { 
     const HashKey key;
-    const HashKey key_apfter_pass = key.newHashWithMove(Move::PASS());
-    CPPUNIT_ASSERT(key != key_apfter_pass); 
+    const HashKey key_black_pass = key.newHashWithMove(Move::PASS(BLACK));
+    CPPUNIT_ASSERT(key != key_black_pass); 
+    const HashKey key_white_pass = key.newHashWithMove(Move::PASS(WHITE));
+    CPPUNIT_ASSERT(key != key_white_pass); 
   }
 };
 

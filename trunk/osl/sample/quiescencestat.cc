@@ -95,7 +95,7 @@ void qsearch(const char *filename)
     {
       qsearch_t qs(state, table);
       qsearch_t qsnull(state, nulltable);
-      const Move last_move = (i > 0) ? moves[i-1] : Move::PASS();
+      const Move last_move = (i > 0) ? moves[i-1] : Move::PASS(alt(moves[0].player()));
       if (verbose)
 	std::cerr << i << " " << last_move << "\n";
       if (verbose)

@@ -18,7 +18,7 @@ public:
     vector<Move> moves;
     RecordTracer tracer(moves);
     CPPUNIT_ASSERT_EQUAL(true, tracer.isOutOfBook());
-    CPPUNIT_ASSERT_EQUAL(Move::PASS(), tracer.selectMove());
+    CPPUNIT_ASSERT_EQUAL(Move::INVALID(), tracer.selectMove());
   }
   void testTrace() 
   {
@@ -43,7 +43,7 @@ public:
     tracer.update(m34fu);
     
     CPPUNIT_ASSERT_EQUAL(true, tracer.isOutOfBook());
-    CPPUNIT_ASSERT_EQUAL(Move::PASS(), tracer.selectMove());
+    CPPUNIT_ASSERT_EQUAL(Move::INVALID(), tracer.selectMove());
 
     tracer.popMove();
     
@@ -58,7 +58,7 @@ public:
     tracer.update(m26fu);
 
     CPPUNIT_ASSERT_EQUAL(true, tracer.isOutOfBook());
-    CPPUNIT_ASSERT_EQUAL(Move::PASS(), tracer.selectMove());
+    CPPUNIT_ASSERT_EQUAL(Move::INVALID(), tracer.selectMove());
   }
 };
 

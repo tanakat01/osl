@@ -66,7 +66,7 @@ template <class State, class Table>
 template <osl::Player P>
 bool osl::checkmate::OracleProver<State,Table>::
 proofWin(State& state, const PathEncoding& rootPath, 
-	 ProofOracleAttack<P> oracle, Move& bestMove)
+	 ProofOracleAttack<P> oracle, Move& best_move)
 {
   check_assert(oracle.isValid());
   check_assert(state.getTurn() == P);
@@ -94,9 +94,9 @@ proofWin(State& state, const PathEncoding& rootPath,
   if (record->proofDisproof().isCheckmateSuccess())
   {
     check_assert(record->hasBestMove());
-    bestMove = record->getBestMove()->move;
-    check_assert(bestMove.isValid());
-    check_assert(bestMove.player() == P);
+    best_move = record->getBestMove()->move;
+    check_assert(best_move.isValid());
+    check_assert(best_move.player() == P);
     return true;
   }
   return false;
@@ -106,7 +106,7 @@ template <class State, class Table>
 template <osl::Player P>
 bool osl::checkmate::OracleProver<State,Table>::
 proofLose(State& state, const PathEncoding& rootPath, 
-	  ProofOracleDefense<P> oracle, Move lastMove)
+	  ProofOracleDefense<P> oracle, Move last_move)
 {
   check_assert(oracle.isValid());
   check_assert(state.getTurn() == alt(P));
@@ -132,7 +132,7 @@ proofLose(State& state, const PathEncoding& rootPath,
     defense<P>(record, oracle);
     record->isVisited = visitedBeforeDefense;
   }
-  if (record->proofDisproof().isPawnDropFoul(lastMove))
+  if (record->proofDisproof().isPawnDropFoul(last_move))
     return false;
   return record->proofDisproof().isCheckmateSuccess();
 }
@@ -396,34 +396,34 @@ examine_moves:
 template <class State, class Table>
 bool osl::checkmate::OracleProver<State,Table>::
 proofWin(State& state, const PathEncoding& path,
-	 const CheckHashRecord *record, Move& bestMove)
+	 const CheckHashRecord *record, Move& best_move)
 {
   if (state.getTurn() == BLACK)
   {
     ProofOracleAttack<BLACK> oracle(record);
-    return proofWin(state, path, oracle, bestMove);
+    return proofWin(state, path, oracle, best_move);
   }
   else
   {
     ProofOracleAttack<WHITE> oracle(record);
-    return proofWin(state, path, oracle, bestMove);
+    return proofWin(state, path, oracle, best_move);
   }
 }
 
 template <class State, class Table>
 bool osl::checkmate::OracleProver<State,Table>::
 proofLose(State& state, const PathEncoding& path,
-	  const CheckHashRecord *record, Move lastMove=Move::PASS())
+	  const CheckHashRecord *record, Move last_move=Move::INVALID())
 {
   if (state.getTurn() == BLACK)
   {
     ProofOracleDefense<WHITE> oracle(record);
-    return proofLose(state, path, oracle, lastMove);
+    return proofLose(state, path, oracle, last_move);
   }
   else
   {
     ProofOracleDefense<BLACK> oracle(record);
-    return proofLose(state, path, oracle, lastMove);
+    return proofLose(state, path, oracle, last_move);
   }
 }
 

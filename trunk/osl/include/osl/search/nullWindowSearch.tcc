@@ -79,7 +79,7 @@ namespace osl
 	DoUndoNullWindow(NullWindowSearch *s, const SearchMove& md, int m)
 	  : searcher(s), moved(md), maxVal(m)
 	{
-	  assert(md.getMove().isPass() || P == md.getMove().player());
+	  assert(P == md.getMove().player());
 	}
 	void setResultAddress(int *result)
 	{
@@ -104,7 +104,7 @@ template <osl::Player P, bool bestMoveExtension>
 bool osl::search::NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 nullWindowSearch(const SearchMove& move, int& max_val, SearchMove& best_move)
 {
-  assert(move.getMove().isPass() || P == move.getMove().player());
+  assert(P == move.getMove().player());
   assert(P == framework_t::state.getTurn());
   assert(eval::betterThan(P, null_window.beta(), max_val));
     
@@ -154,7 +154,7 @@ int osl::search::NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilitie
 nullWindowSearchAfterMove(const SearchMove& moved, int baseVal)
 {
   assert(alt(P) == framework_t::state.getTurn());
-  assert(moved.getMove().isPass() || P == moved.getMove().player());
+  assert(P == moved.getMove().player());
   assert(eval::betterThan(P, null_window.alpha(), baseVal));
   assert(moved.getLogProb() <= framework_t::curLimit());
 
