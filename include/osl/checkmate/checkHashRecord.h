@@ -72,8 +72,12 @@ namespace osl
       CheckHashRecord *proofSimulation, *disproofSimulation;
       /** LoopDetection 関係(シミュレーション候補) */
       TwinList twins;
+    private:
       /** 現在の局面の持駒 */
-      PieceStand blackStand;
+      PieceStand black_stand;
+      /** 証明駒: 詰の場合のみセットされる */
+      PieceStand proof_pieces;
+    public:
       /** root からの最短パスの距離 */
       signed short distance;
       /** 現在対象とする指手の種類 */
@@ -91,25 +95,39 @@ namespace osl
 	return makeProofDisproof(1,1);
       }
       CheckHashRecord() 
-	: proofDisproof(initialProofDisproof()), bestResultInSolved(BottomPdp), 
+	: proofDisproof(initialProofDisproof()), bestResultInSolved(BottomPdp),
 	  bestMove(0), parent(0), final_by_dominance(0), sameBoards(0),
 	  proofSimulation(0), disproofSimulation(0),
 	  distance(0), isConfluence(false),
 	  useMaxInsteadOfSum(false), isVisited(false)
       {
       }
+      explicit CheckHashRecord(PieceStand stand)
+	: proofDisproof(initialProofDisproof()), bestResultInSolved(BottomPdp),
+	  bestMove(0), parent(0), final_by_dominance(0), sameBoards(0),
+	  proofSimulation(0), disproofSimulation(0), black_stand(stand),
+	  distance(0), isConfluence(false),
+	  useMaxInsteadOfSum(false), isVisited(false)
+      {
+      }
       ~CheckHashRecord();
 
-      const CheckHashRecord *finalByDominance() const 
-      { 
-	return final_by_dominance;
-      }
       void setFinalByDominance(const CheckHashRecord *dominance) 
       { 
 	check_assert((dominance == 0) || dominance->final_by_dominance == 0);
 	final_by_dominance = dominance;
       }
 
+      const CheckHashRecord *finalByDominance() const 
+      { 
+	return final_by_dominance;
+      }
+      const PieceStand blackStand() const { return black_stand; }
+      void setProofPieces(PieceStand new_stand)
+      {
+	proof_pieces = new_stand;
+      }
+      const PieceStand proofPieces() const { return proof_pieces; }
       bool hasBestMove() const { return bestMove; }
       CheckMove* getBestMove()
       {

@@ -25,7 +25,7 @@ SameBoardList::confirmNoVisitedRecords() const
     if (q->isVisited)
     {
       ++visited;
-      std::cerr << q->blackStand << " " << &*q << "\n";
+      std::cerr << q->blackStand() << " " << &*q << "\n";
     }
   }
   return visited;

@@ -1,4 +1,4 @@
-/* DualCheckmateSearcherTest.cc
+/* dualCheckmateSearcher.t.cc
  */
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/checkmate/analyzer/checkTableAnalyzer.h"
@@ -11,7 +11,8 @@
 
 #include <iostream>
 
-class DualCheckmateSearcherTest : public CppUnit::TestFixture {
+class DualCheckmateSearcherTest : public CppUnit::TestFixture 
+{
   CPPUNIT_TEST_SUITE(DualCheckmateSearcherTest);
   CPPUNIT_TEST(testCheck);
   CPPUNIT_TEST(testDistance);

@@ -81,7 +81,7 @@ SEARCH_OBJS = killerMoveTable.o searchRecorder.o \
 	analyzer/dotAnalyzerAll.o analyzer/dotAnalyzerProof.o \
 	analyzer/dotWriter.o analyzer/logWriter.o mtdf.o
 CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
-	simpleCheckHashTable.o arrayCheckHashTable.o \
+	simpleCheckHashTable.o arrayCheckHashTable.o proofPieces.o \
 	checkmateSearcher.o checkmateRecorder.o checkMove.o oracleDisprover.o \
 	checkHashRecord.o checkMoveGenerator.o \
 	oraclePool.o oraclePoolLastMove.o oracleProver.o \

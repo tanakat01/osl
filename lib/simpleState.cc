@@ -333,7 +333,7 @@ namespace osl
 	  return false;
 	}
 	// そもそもその駒を持っているか?
-	if (!hasOffBoard(turn,ptype)){
+	if (! hasPieceInStand(turn,ptype)){
 	  if (showError) std::cerr << turn << " don't have : " << ptype << std::endl;
 	  return false;
 	}

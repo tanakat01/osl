@@ -413,9 +413,9 @@ void osl::checkmate::CheckHashRecord::propagateCheckmateRecursive()
   check_assert(final_by_dominance == 0);
   for (SameBoardList::iterator p=sameBoards->begin(); p!=sameBoards->end(); ++p)
   {
-    if (p->blackStand == blackStand)
+    if (p->blackStand() == black_stand)
       continue;
-    if (p->blackStand.template hasMoreThan<Attacker>(blackStand))
+    if (p->blackStand().template hasMoreThan<Attacker>(black_stand))
     {
 #ifdef CHECKMATE_DEBUG
       ratio.add(getProof(p->proofDisproof));
@@ -451,9 +451,9 @@ void osl::checkmate::CheckHashRecord::propagateNoCheckmateRecursive()
   check_assert(proofDisproof != LoopDetection);
   for (SameBoardList::iterator p=sameBoards->begin(); p!=sameBoards->end(); ++p)
   {
-    if (p->blackStand == blackStand)
+    if (p->blackStand() == black_stand)
       continue;
-    if (blackStand.template hasMoreThan<Attacker>(p->blackStand))
+    if (black_stand.template hasMoreThan<Attacker>(p->blackStand()))
     {
 #ifdef CHECKMATE_DEBUG
       ratio.add(getDisproof(p->proofDisproof));
