@@ -71,7 +71,8 @@ namespace osl
 template <class State, class Table>
 template <osl::Player P>
 bool osl::checkmate::OracleDisprover<State,Table>::
-proofNoCheckmate(State& state, DisproofOracleAttack<P> oracle, int distance)
+proofNoCheckmate(State& state, const PathEncoding& rootPath,
+		 DisproofOracleAttack<P> oracle)
 {
   check_assert(oracle.isValid());
   check_assert(state.getTurn() == P);
@@ -79,7 +80,7 @@ proofNoCheckmate(State& state, DisproofOracleAttack<P> oracle, int distance)
   try
   {
     CheckTableAnalyzer analyzer;
-    analyzer.proofTreeSize(oracle.guide, false);
+    analyzer.proofTreeSize(oracle.guide, oracle.path, false);
   }
   catch(...)
   {
@@ -87,13 +88,14 @@ proofNoCheckmate(State& state, DisproofOracleAttack<P> oracle, int distance)
     throw;
   }
 #endif
+  path = rootPath;
   this->state = &state;
   CheckMateRecorder::setState(&state);
   CheckHashRecord *record = table.find(state.getHash());
   if (! record)
   {
     CheckHashRecord *root = table.root();
-    root->distance = distance;
+    root->distance = path.getDepth()-1;
     CheckTableUtil::allocateRecord(record, table, state.getHash(), root);
   }
 
@@ -114,8 +116,8 @@ proofNoCheckmate(State& state, DisproofOracleAttack<P> oracle, int distance)
 template <class State, class Table>
 template <osl::Player P>
 bool osl::checkmate::OracleDisprover<State,Table>::
-proofEscape(State& state, DisproofOracleDefense<P> oracle,  
-	    Move& bestMove, Move lastMove, int distance)
+proofEscape(State& state, const PathEncoding& rootPath,
+	    DisproofOracleDefense<P> oracle, Move& bestMove, Move lastMove)
 {
   check_assert(oracle.isValid());
   check_assert(state.getTurn() == alt(P));
@@ -123,7 +125,7 @@ proofEscape(State& state, DisproofOracleDefense<P> oracle,
   try
   {
     CheckTableAnalyzer analyzer;
-    analyzer.proofTreeSize(oracle.guide, true);
+    analyzer.proofTreeSize(oracle.guide, oracle.path, true);
   }
   catch(...)
   {
@@ -131,13 +133,14 @@ proofEscape(State& state, DisproofOracleDefense<P> oracle,
     throw;
   }
 #endif
+  path = rootPath;
   this->state = &state;
   CheckMateRecorder::setState(&state);
   CheckHashRecord *record = table.find(state.getHash());
   if (! record)
   {
     CheckHashRecord *root = table.root();
-    root->distance = distance;
+    root->distance = path.getDepth()-1;
     CheckTableUtil::allocateRecord(record, table, state.getHash(), root);
   }
 
@@ -199,6 +202,7 @@ attack(CheckHashRecord *record, DisproofOracleAttack<P> oracle)
   }
   record->proofDisProof = makeProofDisProof(1, record->moves.size());
   record->filter = MoveFilter(); // danger?
+  ProofDisProof bestResultInSolved = record->bestResultInSolved;
 examine_moves:
   for (CheckMoveList::iterator p=record->moves.begin(); 
        p!=record->moves.end(); ++p)
@@ -212,9 +216,10 @@ examine_moves:
 	= state->getHash().newHashWithMove(p->move);
       CheckTableUtil::allocateRecord(p->record, table, newKey, record);
     }
-    if (p->record->isVisited)
+    if (p->record->isVisited
+	|| p->isLoopDetection(path))
     {
-      record->addToSolvedInAttack(*p, LoopDetection);
+      bestResultInSolved = betterForAttack(bestResultInSolved, LoopDetection);
       continue;
     }
     if ((! isFinal(p->record->proofDisProof))
@@ -229,11 +234,16 @@ examine_moves:
       OracleDisproverDefense<P,OracleDisprover> 
 	oracleDisprover(this, p->record, newOracle);
       CheckMateRecorder::setNextMove(&*p);
-      ApplyMove<P>::doUndoMove(*state, p->move,oracleDisprover);
+      ApplyMove<P>::doUndoMove(*state, path, p->move,oracleDisprover);
     }
     if (isCheckmateFail(p->record->proofDisProof))
     {
       record->addToSolvedInAttack(*p, p->record->proofDisProof);
+      continue;
+    }
+    if (p->isLoopDetection(path))
+    {
+      bestResultInSolved = betterForAttack(bestResultInSolved, LoopDetection);
       continue;
     }
     if (isPawnDropFoul(p->record->proofDisProof, p->move))
@@ -263,8 +273,13 @@ examine_moves:
     record->useMaxInsteadOfSum = true;
     goto examine_moves;
   }
-  record->proofDisProof = record->bestResultInSolved;
-  check_assert(isCheckmateFail(record->proofDisProof));
+  bestResultInSolved = betterForAttack(bestResultInSolved, 
+				       record->bestResultInSolved);
+  check_assert(isCheckmateFail(record->bestResultInSolved));
+  if (bestResultInSolved == LoopDetection)
+    record->setLoopDetection(path);
+  else
+    record->proofDisProof = record->bestResultInSolved;
   return;
 }
 
@@ -321,7 +336,7 @@ confirmNoEscape(CheckHashRecord *record)
     bool isNoEscape;
     ConfirmNoEscape<State,P> confirm(state, &isNoEscape);
     ApplyMove<PlayerTraits<P>::opponent>::doUndoMove
-      (*state, p->move, confirm);
+      (*state, path, p->move, confirm);
     if (! isNoEscape)
       return;
   }
@@ -354,7 +369,7 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
     confirmNoEscape<P>(record);
     return;
   }
-
+  // TODO! twins!!!
   check_assert(oracle.guide->hasBestMove());
   Move escapeMove = oracle.guide->getBestMove()->move;
   check_assert(getPlayer(escapeMove) == alt(P));
@@ -369,6 +384,7 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
     record->moves.push_back(CheckMove(escapeMove));
     record->bestMove = &*record->moves.begin();
     addOneMove = true;
+    record->partialMoves = true;
   }
   else
   {
@@ -395,9 +411,10 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
     CheckTableUtil::allocateRecord(record->getBestMove()->record, table, newKey, record);
   }
 
-  if (record->getBestMove()->record->isVisited)
+  if (record->getBestMove()->record->isVisited
+      || record->getBestMove()->isLoopDetection(path))
   {
-    record->proofDisProof = LoopDetection;
+    record->setLoopDetection(path, *record->getBestMove());
     return;
   }
 
@@ -411,12 +428,16 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
       OracleDisproverAttack<P,OracleDisprover> 
 	oracleDisprover(this, record->getBestMove()->record, newOracle);
       CheckMateRecorder::setNextMove(&*record->getBestMove());
-      ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(*state, escapeMove,oracleDisprover);
+      ApplyMove<PlayerTraits<P>::opponent>::doUndoMove
+	(*state, path, escapeMove,oracleDisprover);
     }
   }
   if (isCheckmateFail(pdp))
   {
-    record->proofDisProof = pdp;
+    if (pdp == LoopDetection)
+      record->setLoopDetection(path, *record->getBestMove());
+    else
+      record->proofDisProof = pdp;
     return;
   }
   if (addOneMove)
@@ -427,34 +448,36 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
 
 template <class State, class Table>
 bool osl::checkmate::OracleDisprover<State,Table>::
-proofNoCheckmate(State& state, const CheckHashRecord *record, int distance)
+proofNoCheckmate(State& state, const PathEncoding& path,
+		 const CheckHashRecord *record, const PathEncoding& opath)
 {
   if (state.getTurn() == BLACK)
   {
-    DisproofOracleAttack<BLACK> oracle(record);
-    return proofNoCheckmate(state, oracle, distance);
+    DisproofOracleAttack<BLACK> oracle(record, opath);
+    return proofNoCheckmate(state, path, oracle);
   }
   else
   {
-    DisproofOracleAttack<WHITE> oracle(record);
-    return proofNoCheckmate(state, oracle, distance);
+    DisproofOracleAttack<WHITE> oracle(record, opath);
+    return proofNoCheckmate(state, path, oracle);
   }
 }
 
 template <class State, class Table>
 bool osl::checkmate::OracleDisprover<State,Table>::
-proofEscape(State& state, const CheckHashRecord *record,
-	    Move& bestMove, Move lastMove, int distance)
+proofEscape(State& state, const PathEncoding& path,
+	    const CheckHashRecord *record, const PathEncoding& opath,
+	    Move& bestMove, Move lastMove)
 {
   if (state.getTurn() == BLACK)
   {
-    DisproofOracleDefense<WHITE> oracle(record);
-    return proofEscape(state, oracle, bestMove, lastMove, distance);
+    DisproofOracleDefense<WHITE> oracle(record, opath);
+    return proofEscape(state, path, oracle, bestMove, lastMove);
   }
   else
   {
-    DisproofOracleDefense<BLACK> oracle(record);
-    return proofEscape(state, oracle, bestMove, lastMove, distance);
+    DisproofOracleDefense<BLACK> oracle(record, opath);
+    return proofEscape(state, path, oracle, bestMove, lastMove);
   }
 }
 

@@ -5,6 +5,7 @@
 
 #include "osl/move.h"
 #include "osl/carray2d.h"
+#include <iosfwd>
 namespace osl
 {
   class PathEncodingTable
@@ -36,19 +37,23 @@ namespace osl
   class PathEncoding
   {
     unsigned long long path;
+    int depth;
   public:
-    PathEncoding() : path(0)
+    explicit PathEncoding(int d=0) : path(0), depth(d)
     {
     }
-    void pushMove(size_t depth, Move m)
+    void pushMove(Move m)
     {
       path += pathEncodingTable.get(depth, m);
+      ++depth;
     }
-    void popMove(size_t depth, Move m)
+    void popMove(Move m)
     {
       path -= pathEncodingTable.get(depth, m);
+      --depth;
     }
     unsigned long long getPath() const { return path; }
+    int getDepth() const { return depth; }
   };
 
   inline bool operator==(const PathEncoding& l, const PathEncoding& r)
@@ -59,6 +64,7 @@ namespace osl
   {
     return !(l == r);
   }
+  std::ostream& operator<<(std::ostream&, const PathEncoding&);
 } // namespace osl
 
 #endif /* _PATH_ENCODING_H */

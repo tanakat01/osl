@@ -231,17 +231,28 @@ namespace osl
 
     template <bool isProof>
     static bool traverseAndNodeList(const CheckHashRecord *record, 
+				    const PathEncoding& path,
 				    const CheckMoveList& l,
 				    RecordSet& out, TreeWriter *writer);
 
     template <bool isProof>
     static void traverseOrNode(Move m, const CheckHashRecord *record,
+			       const PathEncoding& path,
 			       RecordSet& out, TreeWriter *writer=0)
     {
+      if (checkAnalyzeStack.findNotLast(record))
+      {
+	if (writer)
+	  writer->writeln("loop detection");
+	assert(! isProof);
+	return;
+      }
+
       if (isProof && (! isCheckmateSuccess(record->proofDisProof)))
 	throw CorruptCheckTable(record, "! isCheckmateSuccess in proof");
       if ((! isProof) 
 	  && (! isCheckmateFail(record->proofDisProof))
+	  && (! record->isLoopDetection(path))
 	  && (! isPawnDropFoul(record->proofDisProof, m)))
 	throw CorruptCheckTable(record, "! isCheckmateFail in disproof");
 
@@ -265,8 +276,7 @@ namespace osl
 	  writer->writeln("finalByDominance");
 	return;
       }
-      if ((! isProof)
-	  && (record->proofDisProof == LoopDetection))
+      if ((! isProof) && record->isLoopDetection(path))
       {
 	if (record->finalByLoopToDominance)
 	{
@@ -274,21 +284,12 @@ namespace osl
 	    writer->writeln("loopToDominance");
 	  return;
 	}
-	assert(record->bestMove);
-	assert(record->bestMove->record);
-	if (checkAnalyzeStack.find(record->bestMove->record)
-	    != checkAnalyzeStack.end())
-	{
-	  if (writer)
-	    writer->writeln("loop detection");
-	  return;
-	}
       }
 #if 0
       if (writer)
 	writer->showRecord(record);
 #endif
-      if (traverseAndNodeList<isProof>(record, record->moves, out, writer))
+      if (traverseAndNodeList<isProof>(record, path, record->moves, out, writer))
 	return;
       std::cerr << "corrupt (dis)proof tree\n";
       record->dump(std::cerr,2);
@@ -304,12 +305,15 @@ namespace osl
 
     template <bool isProof>
     static void traverseOrNodeList(const CheckHashRecord *record, 
+				   const PathEncoding& path,
 				   const CheckMoveList& l,
 				   RecordSet& out, TreeWriter *writer)
     {
       for (CheckMoveList::const_iterator p=l.begin(); p!=l.end(); ++p)
       {
-	if ((! p->flags.isSet(MoveFlags::Solved)) && writer)
+	if ((! p->flags.isSet(MoveFlags::Solved)) 
+	    && (isProof || (! p->record) || (! p->isLoopDetection(path)))
+	    && writer)
 	{
 	  if (isProof
 	      || (! ((record->proofDisProof != PawnCheckMate)
@@ -321,17 +325,6 @@ namespace osl
 	  }
 	  if (! p->record)
 	    continue;
-	}
-	if ((record->proofDisProof == LoopDetection)
-	    && ((! p->record)
-		|| (! isCheckmateFail(p->record->proofDisProof))))
-	{
-	  if (writer)
-	  {
-	    writer->showMove(*p);
-	    writer->writeln("cannot check loop detection here\n");
-	  }
-	  continue;
 	}
 	if (! p->record)
 	{
@@ -348,7 +341,9 @@ namespace osl
 	  writer->incDepth();
 	}
 	checkAnalyzeStack.push_back(CheckStackEntry(&*p, "OR", p->record));
-	traverseOrNode<isProof>(p->move, p->record, out, writer);
+	PathEncoding newPath = path;
+	newPath.pushMove(p->move);
+	traverseOrNode<isProof>(p->move, p->record, newPath, out, writer);
 	checkAnalyzeStack.pop_back();
 	if (writer)
 	  writer->decDepth();
@@ -357,10 +352,23 @@ namespace osl
 
     template <bool isProof>
     static void traverseAndNode(Move, const CheckHashRecord *record,
+				const PathEncoding& path,
 				RecordSet& out, TreeWriter *writer=0)
     {
-      assert((isProof && isCheckmateSuccess(record->proofDisProof))
-	     || ((!isProof) && isCheckmateFail(record->proofDisProof)));
+      if (checkAnalyzeStack.findNotLast(record))
+      {
+	if (writer)
+	  writer->writeln("loop detection");
+	assert(! isProof);
+	return;
+      }
+
+      if (isProof)
+	assert(isCheckmateSuccess(record->proofDisProof));
+      else
+	assert(isCheckmateFail(record->proofDisProof)
+	       || record->isLoopDetection(path));
+
       if (! out.insert(record).second)
       {
 	if (writer)
@@ -381,11 +389,12 @@ namespace osl
       if (writer)
 	writer->showRecord(record);
 #endif
-      traverseOrNodeList<isProof>(record, record->moves, out, writer);
+      traverseOrNodeList<isProof>(record, path, record->moves, out, writer);
     }
 
     template <bool isProof>
     static bool traverseAndNodeList(const CheckHashRecord *record, 
+				    const PathEncoding& path,
 				    const CheckMoveList& l,
 				    RecordSet& out, TreeWriter *writer)
     {
@@ -393,15 +402,18 @@ namespace osl
       {
 	if ((isProof && (p->move == record->bestMove->move))
 	    || ((!isProof) && p->record 
-		&& isCheckmateFail(p->record->proofDisProof)))
+		&& (isCheckmateFail(p->record->proofDisProof)
+		    || p->isLoopDetection(path))))
 	{
 	  if (writer)
 	  {
 	    writer->showMove(*p);
 	    writer->incDepth();
 	  }
+	  PathEncoding newPath = path;
+	  newPath.pushMove(p->move);
 	  checkAnalyzeStack.push_back(CheckStackEntry(&*p, "AND", p->record));
-	  traverseAndNode<isProof>(p->move, p->record, out, writer);
+	  traverseAndNode<isProof>(p->move, p->record, newPath, out, writer);
 	  checkAnalyzeStack.pop_back();
 	  if (writer)
 	    writer->decDepth();
@@ -413,71 +425,78 @@ namespace osl
 
 
     static size_t examineProofTree(const CheckHashRecord *record,
-				   bool win, TreeWriter *writer)
+				   const PathEncoding& path,
+				   bool orNode, TreeWriter *writer)
     {
       if (! record)
 	return 0;
-      if (! isFinal(record->proofDisProof))
+      if ((! isFinal(record->proofDisProof))
+	  &&  (! record->isLoopDetection(path)))
 	return 0;
 
       RecordSet nodes;
       if (isCheckmateSuccess(record->proofDisProof))
       {
-	if (win)			// 手番側が詰めた
-	  traverseOrNode<true>(MOVE_INVALID, record, nodes, writer);
+	if (orNode)			// 手番側が詰めた
+	  traverseOrNode<true>(MOVE_INVALID, record, path, nodes, writer);
 	else			// 手番側が詰まされた
 	{
 	  if (writer)
 	    writer->incDepth();
-	  traverseAndNode<true>(MOVE_INVALID, record, nodes, writer);
+	  traverseAndNode<true>(MOVE_INVALID, record, path, nodes, writer);
 	  if (writer)
 	    writer->decDepth();
 	}
       }
       else
       {
-	if (win)			// 手番側が詰を逃れた
-	  traverseOrNode<false>(MOVE_INVALID, record, nodes, writer);
+	assert(isCheckmateFail(record->proofDisProof)
+	       || record->isLoopDetection(path));
+	if (orNode)			// 手番側が詰を逃れた
+	  traverseOrNode<false>(MOVE_INVALID, record, path, nodes, writer);
 	else			// 手番側が逃げられた
 	{
 	  if (writer)
 	    writer->incDepth();
-	  traverseAndNode<false>(MOVE_INVALID, record, nodes, writer);
+	  traverseAndNode<false>(MOVE_INVALID, record, path, nodes, writer);
 	  if (writer)
 	    writer->decDepth();
 	}
       }
       return nodes.size();
     }
-
-    size_t CheckTableAnalyzer::proofTreeSize(const CheckHashRecord *record,
-					     bool win) const
-    {
-      try
-      {
-	return examineProofTree(record, win, 0);
-      }
-      catch (CorruptCheckTable& t)
-      {
-	std::cerr << "corrupt tree was " << t.record << "\n";
-	t.record->dump();
-	std::cerr << "current stack was \n" << checkAnalyzeStack;
-	const char *filename = "checkmate-oops.log";
-	std::ofstream os(filename);
-	std::cerr << "entire tree is being written in " << filename << "\n";
-	CheckTableAnalyzer a;
-	a.showTree(record, os, 100, true, true);
-	throw;
-      }
-    }
-    size_t CheckTableAnalyzer::showProofTree(const CheckHashRecord *record,
-					     bool win, std::ostream& os) const
-    {
-      TreeWriter writer(os);
-      return examineProofTree(record, win, &writer);
-    }
   } // namespace checkmate
 } // namespace osl
+
+size_t osl::checkmate::CheckTableAnalyzer::
+proofTreeSize(const CheckHashRecord *record, const PathEncoding& path, 
+	      bool orNode) const
+{
+  try
+  {
+    return examineProofTree(record, path, orNode, 0);
+  }
+  catch (CorruptCheckTable& t)
+  {
+    std::cerr << "corrupt tree was " << t.record << "\n";
+    t.record->dump();
+    std::cerr << "current stack was \n" << checkAnalyzeStack;
+    const char *filename = "checkmate-oops.log";
+    std::ofstream os(filename);
+    std::cerr << "entire tree is being written in " << filename << "\n";
+    CheckTableAnalyzer a;
+    a.showTree(record, os, 100, true, true);
+    throw;
+  }
+}
+
+size_t osl::checkmate::CheckTableAnalyzer::
+showProofTree(const CheckHashRecord *record, const PathEncoding& path,
+	      bool orNode, std::ostream& os) const
+{
+  TreeWriter writer(os);
+  return examineProofTree(record, path, orNode, &writer);
+}
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

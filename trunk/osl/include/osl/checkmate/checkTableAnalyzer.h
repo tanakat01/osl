@@ -7,6 +7,7 @@
 #include <cstddef>
 namespace osl
 {
+  class PathEncoding;
   namespace checkmate
   {
     class CheckHashRecord;
@@ -35,11 +36,15 @@ namespace osl
        * テーブルの中でstate の証明するのに必要な局面の数を調べる
        * @return state が 詰みでも不詰でもなければ 0 が帰る
        */
-      size_t proofTreeSize(const CheckHashRecord *record, bool orNode) const;
+      size_t proofTreeSize(const CheckHashRecord *record, 
+			   const PathEncoding& path, 
+			   bool orNode) const;
       /**
        * テーブルの中でstate の証明するのに必要な木を表示する
        */
-      size_t showProofTree(const CheckHashRecord *record, bool orNode, std::ostream& os) const;
+      size_t showProofTree(const CheckHashRecord *record, 
+			   const PathEncoding& path, 
+			   bool orNode, std::ostream& os) const;
     };
   } // namespace checkmate
   using checkmate::CheckTableAnalyzer;

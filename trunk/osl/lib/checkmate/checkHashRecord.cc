@@ -29,19 +29,22 @@ osl::checkmate::CheckHashRecord::
 }
 
 unsigned int osl::checkmate::CheckHashRecord::
-selectBestAttackMove(unsigned int& childBestProofNumber,
+selectBestAttackMove(const PathEncoding& path,
+		     unsigned int& childBestProofNumber,
 		     unsigned int& childSecondBestProofNumber,
 		     unsigned int& currentDisProofNumber,
 		     unsigned int& childBestDisProofNumber,
+		     ProofDisProof& bestResultInSolved,
 		     CheckMove *& bestChild)
 {
   while (true)
   {
     const unsigned int result = 
-      selectBestAttackMoveMain(childBestProofNumber,
+      selectBestAttackMoveMain(path, childBestProofNumber,
 			       childSecondBestProofNumber,
 			       currentDisProofNumber,
-			       childBestDisProofNumber, bestChild);
+			       childBestDisProofNumber, 
+			       bestResultInSolved, bestChild);
     if (! bestChild)
     {
       if ((bestResultInSolved == PawnCheckMate)
@@ -64,16 +67,19 @@ selectBestAttackMove(unsigned int& childBestProofNumber,
 }
 
 unsigned int osl::checkmate::CheckHashRecord::
-selectBestAttackMoveMain(unsigned int& childBestProofNumber,
+selectBestAttackMoveMain(const PathEncoding& path,
+			 unsigned int& childBestProofNumber,
 			 unsigned int& childSecondBestProofNumber,
 			 unsigned int& currentDisProofNumber,
 			 unsigned int& childBestDisProofNumber,
+			 ProofDisProof& bestResultInSolved,
 			 CheckMove*& bestChild)
 {
   childBestProofNumber=BigProofNumber;
   childSecondBestProofNumber=BigProofNumber;
   currentDisProofNumber=0;
   childBestDisProofNumber=BigProofNumber;
+  bestResultInSolved = this->bestResultInSolved;
   bestChild = 0;
   unsigned int sumProofs = 0;
 
@@ -107,10 +113,10 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
     unsigned int childProof, childDisProof;
     if (p->record)
     {
-      if (p->record->isVisited)
+      if (p->isLoopDetection(path) || p->record->isVisited)
       {
-	updateBestResultInSolvedAttack(LoopDetection);
-	continue;		// GHI 回避のために p を捨てることはできない
+	bestResultInSolved = betterForAttack(bestResultInSolved, LoopDetection);
+	continue;
       }
       if (targetUpwards && (distance > p->record->distance))
 	distance = p->record->distance;
@@ -179,6 +185,8 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
       = add(childDisProof, currentDisProofNumber);
   }
 
+  bestResultInSolved
+    = betterForAttack(bestResultInSolved, this->bestResultInSolved);
 #ifdef CHECK_EXTRA_LIMIT
   // (分母が)いい加減な平均
   const unsigned int proofAverage = 
@@ -191,10 +199,12 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
 
 
 unsigned int osl::checkmate::CheckHashRecord::
-selectBestDefenseMove(unsigned int& childBestDisProofNumber,
+selectBestDefenseMove(const PathEncoding& path,
+		      unsigned int& childBestDisProofNumber,
 		      unsigned int& childSecondBestDisProofNumber,
 		      unsigned int& currentProofNumber,
 		      unsigned int& childBestProofNumber,
+		      ProofDisProof& bestResultInSolved,
 		      CheckMove *&bestChild)
 {
   // TODO: targetUpwards でtemplate にして分けた方が良いか
@@ -204,6 +214,7 @@ selectBestDefenseMove(unsigned int& childBestDisProofNumber,
   currentProofNumber=0;
   childBestProofNumber=BigProofNumber;
   bestChild = 0;
+  bestResultInSolved = this->bestResultInSolved;
   unsigned int sumDisProofs = 0;
 
   for (CheckMoveList::iterator p=moves.begin(); p!=moves.end(); ++p)
@@ -213,7 +224,8 @@ selectBestDefenseMove(unsigned int& childBestDisProofNumber,
     {
       check_assert(p->record);
       const ProofDisProof& pdp = p->record->proofDisProof;
-      if ((getDisProof(pdp)==0) || p->record->isVisited) // 不詰
+      if ((getDisProof(pdp)==0) || p->record->isVisited // 不詰
+	  || p->isLoopDetection(path))
       {
 	bestChild = &*p;
 	return 0;
@@ -234,14 +246,15 @@ selectBestDefenseMove(unsigned int& childBestDisProofNumber,
       childProof=getProof(childProofDisProof);
       childDisProof=getDisProof(childProofDisProof);
 
-      if ((childDisProof==0) || p->record->isVisited) // 不詰
+      if ((childDisProof==0) || p->record->isVisited // 不詰
+	  || p->isLoopDetection(path))
       {
 	bestChild = &*p;
 	return 0;
       }
       else if (childProof == 0) // 詰
       {
-	addToSolvedInDefense(*p, p->record->proofDisProof);
+	addToSolvedInDefense(*p, childProofDisProof);
 	continue;
       }
 #ifdef CHECK_DELAY_UPWARDS
@@ -285,6 +298,8 @@ selectBestDefenseMove(unsigned int& childBestDisProofNumber,
     }
   }
 
+  bestResultInSolved 
+    = betterForDefense(bestResultInSolved, this->bestResultInSolved);
 #ifdef CHECK_EXTRA_LIMIT
   const unsigned int disProofAverage
     = 1 + (sumDisProofs / (moves.size() +1)); // guard against div by 0 
@@ -372,7 +387,6 @@ namespace osl
   {
     namespace
     {
-
       void printMoves(std::ostream& os, const CheckMoveList& moves)
       {
 	if (moves.empty())
@@ -386,6 +400,22 @@ namespace osl
 	  {
 	    os << " " << p->record->proofDisProof
 	       << " " << p->record << " parent " << p->record->parent;
+	  }
+	  os << "\n";
+	}
+      }
+      void printTwins(std::ostream& os, const TwinList& twins)
+      {
+	if (twins.empty())
+	  return;
+	os << "twins size " << twins.size() << "\n";
+	for (TwinList::const_iterator p=twins.begin(); p!=twins.end(); ++p)
+	{
+	  os << "twins " << p->path << " " << p->move.move;
+	  if (p->move.record)
+	  {
+	    os << " " << p->move.record->proofDisProof
+	       << " " << p->move.record; 
 	  }
 	  os << "\n";
 	}
@@ -434,6 +464,7 @@ void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dumpDepth) cons
     os << "\n";
   }
   printMoves(os, moves);
+  printTwins(os, twins);
   if (bestMove)
   {
     os <<dumpDepth << " " << bestMove->record << "\n";

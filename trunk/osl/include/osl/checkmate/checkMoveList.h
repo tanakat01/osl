@@ -19,12 +19,6 @@ namespace osl
     class CheckMoveList : public CheckMoveListBase
     {
     public:
-#if 0
-      CheckMoveList()
-      {
-	reserve(128);
-      }
-#endif
     };
   } // namespace checkmate
 } // namespace osl

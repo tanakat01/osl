@@ -33,6 +33,14 @@ namespace osl
     public:
       ~CheckStack();
       const_iterator find(const CheckHashRecord *record);
+      /**
+       * 最後のエントリ以外に存在するか
+       */
+      bool findNotLast(const CheckHashRecord *record)
+      {
+	const_iterator pos = find(record);
+	return (pos - begin()) < (int)size()-1;
+      }
     };
 
     std::ostream& operator<<(std::ostream& os, const CheckStack& s);

@@ -86,13 +86,14 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
     int rootCheckMateLimit = rootCheckMateMax - record->checkMateNodes;
     if (rootCheckMateLimit >= 0)
     {
+      PathEncoding path(history.size()); // TODO: path 管理
       record->checkMateNodes = rootCheckMateMax;
       if(state.hasEffectBy(alt(P),state.template getKingPosition<P>()))
       {
 	// 相手から王手がかかっている
 	recorder.gotoCheckMateSearch(state, rootCheckMateLimit);
 	const bool lose = checkmateSearcher.template isLosingState<P>
-	  (rootCheckMateLimit, state, history.lastMove(), history.size());
+	  (rootCheckMateLimit, state, path, history.lastMove());
 	recorder.backFromCheckMateSearch();
 	if (lose)
 	{
@@ -107,7 +108,7 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
 	Move checkMateMove;
 	recorder.gotoCheckMateSearch(state, rootCheckMateLimit);
 	const bool win = checkmateSearcher.template isWinningState<P>
-	  (rootCheckMateLimit, state, checkMateMove, history.size());
+	  (rootCheckMateLimit, state, path, checkMateMove);
 	recorder.backFromCheckMateSearch();
 	if (win)
 	{
