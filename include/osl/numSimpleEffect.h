@@ -252,6 +252,31 @@ namespace osl {
       mask1&=effect.getMask(1);
       return (mask0|mask1)!=0;
     }
+    /** 
+     * 二つ以上の駒から利きがある
+     * @param player 攻撃側
+     * @param target 対象のマス
+     */
+    bool hasMultipleEffectBy(Player player,Position target) const {
+      const PieceMask& onBoardMask=getOnBoardMask(player);
+      unsigned int mask0=onBoardMask.getMask(0);
+      unsigned int mask1=onBoardMask.getMask(1);
+      mask1|=(mask1<<8);
+      NumBitmapEffect effect=effects.getEffect(target);
+      mask0&=effect.getMask(0);
+      mask1&=effect.getMask(1);
+      if(mask0!=0){
+	if(mask1!=0) return true;
+	// mask0だけの中で複数の利きがあるか？
+	int num=bsf(mask0);
+	if(mask0!=(1<<num)) return true;
+      }
+      else{ // mask1だけの中で複数の利きがあるか？
+	int num=bsf(mask1);
+	if(mask1!=(1<<num)) return true;
+      }
+      return false;
+    }
     /**
      * 利きがある時に1つだけpieceを返す
      */
@@ -295,12 +320,42 @@ namespace osl {
 	action.template doAction<P,Type>(reinterpret_cast<ActualState&>(*this),getPieceOf(num),pos);
       }
     }
+    /**
+     * @param P 攻撃側
+     * @param Type 攻撃駒
+     */
+    template<class ActualState,Player P,Ptype Type,class Action>
+    void forEachEffectNotBy(Position pos,Piece p,Action & action){
+      unsigned int mask=getEffect(pos).getMask(PtypeFuns<Type>::indexNum);
+      if(PtypeFuns<Type>::indexNum==1){
+	mask|=mask>>8;
+      }
+      mask&=PtypeFuns<Type>::indexMask;
+      const PieceMask& onBoardMask=getOnBoardMask(P);
+      mask&=onBoardMask.getMask(PtypeFuns<Type>::indexNum);
+      while(mask!=0){
+	int num=bsf(mask);
+	mask &= ~(1<<num);
+	num+=32*PtypeFuns<Type>::indexNum;
+	if(num!=getNum(p))
+	  action.template doAction<P,Type>(reinterpret_cast<ActualState&>(*this),getPieceOf(num),pos);
+      }
+    }
     /** 速度重視ではなく，実装時間重視 
      * pos にある駒を取る move を生成して action の member を呼び出す
      * @param action たとえば AlwayMoveAction
      */
     template<class ActualState,Player P,class Action>
     void forSortedEffect(Position pos,Action & action);
+
+    /** 
+     * pos にある駒を取る move を生成して action の member を呼び出す
+     * @param action たとえば AlwayMoveAction
+     * @param piece  これ以外の駒を使う
+     */
+    template<class ActualState,Player P,class Action>
+    void forSortedEffectNotBy(Position pos,Piece piece,Action & action);
+    
   };
 
   template<class State>
@@ -314,6 +369,18 @@ namespace osl {
     forEachEffect<ActualState,P,BISHOP,Action>(pos,action);
     forEachEffect<ActualState,P,ROOK,Action>(pos,action);
     forEachEffect<ActualState,P,KING,Action>(pos,action);
+  }
+  template<class State>
+  template<class ActualState,Player P,class Action>
+  void EffectState<State,NumSimpleEffectTable<State> >::forSortedEffectNotBy(Position pos,Piece piece,Action & action){
+    forEachEffectNotBy<ActualState,P,PAWN,Action>(pos,piece,action);
+    forEachEffectNotBy<ActualState,P,LANCE,Action>(pos,piece,action);
+    forEachEffectNotBy<ActualState,P,KNIGHT,Action>(pos,piece,action);
+    forEachEffectNotBy<ActualState,P,SILVER,Action>(pos,piece,action);
+    forEachEffectNotBy<ActualState,P,GOLD,Action>(pos,piece,action);
+    forEachEffectNotBy<ActualState,P,BISHOP,Action>(pos,piece,action);
+    forEachEffectNotBy<ActualState,P,ROOK,Action>(pos,piece,action);
+    forEachEffectNotBy<ActualState,P,KING,Action>(pos,piece,action);
   }
   template<class State>
   inline bool operator!=(const EffectState<State,NumSimpleEffectTable<State> >& s1,
