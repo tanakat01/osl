@@ -11,6 +11,23 @@ osl::search::ThreatmateState::transition = {{
   /*MAY_HAVE_CHECKMATE*/ UNKNOWN, UNKNOWN,
 }};
 
+std::ostream& osl::search::operator<<(std::ostream& os, ThreatmateState s)
+{
+  switch (s.status())
+  {
+  case ThreatmateState::THREATMATE:
+    return os << "THREATMATE";
+  case ThreatmateState::MAYBE_THREATMATE:
+    return os << "maybe threatmate";
+  case ThreatmateState::MAY_HAVE_CHECKMATE:
+    return os << "may have checkmate";
+  case ThreatmateState::CHECK_AFTER_THREATMATE:
+    return os << "check after threatmate";
+  default:
+    return os << "unkown";
+  }
+}
+
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

@@ -11,6 +11,9 @@ SimpleHashRecord::dump(std::ostream& os) const
   os << "best move " << record::csa::show(best_move.getMove())
 	    << " " << best_move.getLogProb()
 	    << " " << best_move.record << "\t";
+  os << "threatmate " << threatmate << "\n";
+  os << "checkmate reead " << checkmate_nodes << "\t"
+     << "threatmate reead " << threatmate_nodes << "\n";
   if (hasLowerBound(0))
     os <<  lowerBound();
   else 

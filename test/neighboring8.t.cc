@@ -18,14 +18,37 @@ class Neighboring8Test : public CppUnit::TestFixture
   CPPUNIT_TEST(testTable);
   CPPUNIT_TEST(testEqual);
   CPPUNIT_TEST(testRook);
+  CPPUNIT_TEST(testBishop);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testTable();
   void testEqual();
   void testRook();
+  void testBishop();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(Neighboring8Test);
+
+void Neighboring8Test::testBishop()
+{
+  const SimpleState state(CsaString(
+			    "P1-KY+HI *  *  *  *  * -KE-KY\n"
+			    "P2 *  * +UM-FU *  *  *  *  * \n"
+			    "P3-KE-KI *  * +UM-GI-FU+FU-FU\n"
+			    "P4 * -GI-OU * -FU *  * -FU * \n"
+			    "P5-FU *  *  *  * +GI *  *  * \n"
+			    "P6 * +FU-FU *  *  *  *  *  * \n"
+			    "P7+FU *  *  *  *  * +FU * +FU\n"
+			    "P8+KY+KI+KI *  *  *  *  *  * \n"
+			    "P9+OU+KE *  *  *  *  * +KE+KY\n"
+			    "P+00KI\n"
+			    "P-00HI00GI00FU00FU00FU00FU00FU00FU\n"
+			    "-\n").getInitialState());
+  CPPUNIT_ASSERT(Neighboring8::hasEffectFromNeighboring8
+		 (state, newPtypeO(BLACK,PBISHOP), Position(7,2), Position(7,4)));
+  
+}
+
 
 void Neighboring8Test::testRook()
 {

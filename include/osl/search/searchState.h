@@ -5,10 +5,12 @@
 
 #include "osl/search/killerMoveTable.h"
 #include "osl/search/recordStack.h"
+#include "osl/search/firstMoveThreatmate.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/state/hashEffectState.h"
 #include "osl/container/moveStack.h"
 #include "osl/repetitionCounter.h"
+#include "osl/neighboring8.h"
 
 namespace osl
 {
@@ -50,6 +52,17 @@ namespace osl
        */
       void setState(const HashEffectState& s, SimpleHashRecord **parent_record=0);
       virtual bool abort(Move) const;
+
+      bool tryThreatmate() const 
+      {
+	const Move last_move = history.lastMove();
+	const Position king = state.getKingPosition(state.getTurn());
+	if (curDepth() == 1)
+	  return FirstMoveThreatmate::isMember(last_move, king);
+	return Neighboring8::hasEffectFromNeighboring8
+	  (state, last_move.ptypeO(), last_move.to(), king);
+
+      }
     protected:
       /**
        * root で limitを閾値に探索を始めることを設定

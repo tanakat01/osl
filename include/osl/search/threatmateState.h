@@ -4,6 +4,7 @@
 #define SEARCH_THREATMATESTATE_H
 
 #include "osl/misc/carray.h"
+#include <iosfwd>
 namespace osl
 {
   namespace search
@@ -54,7 +55,7 @@ namespace osl
 	return transition[current_status*2+is_check];
       }
     };
-    
+    std::ostream& operator<<(std::ostream&, ThreatmateState);
   } // namespace search
 } // osl
 

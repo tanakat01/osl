@@ -53,6 +53,13 @@ namespace osl
 	return minusInfty(alt(P)) - eval::delta(P)*4;
       }
       /**
+       * 探索して意味がある範囲
+       */
+      static int windowMax(Player P) 
+      {
+	return loopWinValue(P);
+      }
+      /**
        * 勝かどうか. loopWinValueも含める
        */
       static int isWinValue(Player P, int val) 

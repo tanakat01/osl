@@ -25,11 +25,11 @@ namespace osl
       signed short lower_limit;
       int upper_bound;
       int lower_bound;
-      /** 今までに詰将棋で探したノード数 */
       int checkmate_nodes;
       SearchMove best_move;
       /** 今までに生成した手 */
       SearchMoveSet move_cache;
+      int threatmate_nodes;
       /** moves を作った時に使ったカテゴリ */
       category::CategoryFlags used_categories;
       /** moves を更新したときのlimit */
@@ -42,16 +42,34 @@ namespace osl
 
       SimpleHashRecord() 
 	: upper_limit(-1), lower_limit(-1), checkmate_nodes(0), 
+	  threatmate_nodes(0),
 	  limit_of_moves(-1), oracle_age(0)
       {
       }
-
+      /**
+       * @param max このrecordで使って良いノード数
+       * @return 詰将棋に使えるノード数を返す
+       */
       int checkmateNodesLeft(int max)
       {
 	if (max > checkmate_nodes)
 	{
 	  const int left = max - checkmate_nodes;
 	  checkmate_nodes = max;
+	  return left;
+	}
+	return 0;
+      }
+      /**
+       * @param max このrecordで使って良いノード数
+       * @return 詰めろ確認の詰将棋に使えるノード数を返す
+       */
+      int threatmateNodesLeft(int max)
+      {
+	if (max > threatmate_nodes)
+	{
+	  const int left = max - threatmate_nodes;
+	  threatmate_nodes = max;
 	  return left;
 	}
 	return 0;
@@ -157,6 +175,8 @@ namespace osl
       int lowerLimit() const { return lower_limit; }
       /** 手番のプレイヤからみた評価値の下限 */
       int lowerBound() const { return lower_bound; }
+      /** 今までに詰将棋で探したノード数 */
+      int checkmateNodes() const { return checkmate_nodes; }
       const SearchMove& bestMove() const { return best_move; }
       SearchMoveSet& moves() { return move_cache; }
       const SearchMoveSet& moves() const { return move_cache; }
