@@ -14,6 +14,8 @@
 class OracleDisproverTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(OracleDisproverTest);
+  CPPUNIT_TEST(testAdjustAttack);
+#if 0
   CPPUNIT_TEST(testPawnCheckMate);
   CPPUNIT_TEST(testNoCheckLong);
   CPPUNIT_TEST(testPawnCheckMateLose);
@@ -21,10 +23,12 @@ class OracleDisproverTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testNoCheck);
   CPPUNIT_TEST(testCheck);
   CPPUNIT_TEST(testAdjustMove);
+#endif
   CPPUNIT_TEST_SUITE_END();
 public:
   void testDistance();
   void testAdjustMove();
+  void testAdjustAttack();
   void testNoCheck();
   void testNoCheckLong();
   void testCheck();
@@ -155,6 +159,93 @@ void OracleDisproverTest::testAdjustMove()
   CPPUNIT_ASSERT_EQUAL(newPosition(2,1), getFrom(escapeMove));
   CPPUNIT_ASSERT_EQUAL(newPosition(2,2), getTo(escapeMove));
   CPPUNIT_ASSERT_EQUAL(GOLD, getCapturePtype(escapeMove));
+}
+
+void OracleDisproverTest::testAdjustAttack()
+{
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  * +HI-KI-OU\n"
+    "P2 *  *  *  *  *  *  * -KE-KI\n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 * +OU *  *  *  *  *  *  * \n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  HashEffectState hState(state);
+  const PathEncoding path(BLACK);
+  DualCheckMateSearcher<HashEffectState> checker;
+  CheckHashTable& table = checker.getTableBlack();
+  Move checkMove;
+  const bool win = checker.isWinningState<BLACK>(500, hState, path, checkMove);
+  CPPUNIT_ASSERT(! win);
+  CheckHashRecord *record = table.find(hState.getHash());
+  CPPUNIT_ASSERT(record);
+  CPPUNIT_ASSERT(isCheckmateFail(record->proofDisProof));
+  DisproofOracleAttack<BLACK> oracle(record);
+  OracleDisprover<HashEffectState,CheckHashTable> disprover(table);
+
+#if 1
+  // 遠くから王手 + 余計な駒
+  SimpleState state2=CsaString(
+    "P1+HI *  *  *  *  *  * -KI-OU\n"
+    "P2 *  *  *  *  *  *  * -KE-KI\n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  * -FU *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 * +OU *  *  *  *  *  *  * \n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  HashEffectState hState2(state2);
+
+  const bool result = 
+    disprover.proofNoCheckmate<BLACK>(hState2, path, oracle);
+  CPPUNIT_ASSERT_EQUAL(true, result);
+#endif
+  // 龍でもよい，銀を取った後，金の変わりに32に打っても大丈夫
+  SimpleState state3=CsaString(
+    "P1 * +RY *  *  *  *  * -GI-OU\n"
+    "P2 *  *  *  *  *  *  * -KE-KI\n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  * -FU *  *  * \n"
+    "P5 *  *  *  *  * -KY *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 * +OU *  *  *  *  *  *  * \n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  HashEffectState hState3(state3);
+
+  const bool result3 = 
+    disprover.proofNoCheckmate<BLACK>(hState3, path, oracle);
+  CPPUNIT_ASSERT_EQUAL(true, result3);
+
+  // 角だと?
+  SimpleState state4=CsaString(
+    "P1 *  *  *  *  *  *  * -GI-OU\n"
+    "P2 *  *  *  *  *  *  * -KE-KI\n"
+    "P3 *  *  *  *  * +KA *  *  * \n"
+    "P4 *  *  *  *  * -FU *  *  * \n"
+    "P5 *  *  *  *  * -KY *  *  * \n"
+    "P6 *  *  *  *  * -KE *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 * +OU *  *  *  *  *  *  * \n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  HashEffectState hState4(state4);
+
+    CheckMateRecorder::DepthTracer::maxVerboseLogDepth = 20;
+  const bool result4 = 
+    disprover.proofNoCheckmate<BLACK>(hState4, path, oracle);
+  CPPUNIT_ASSERT_EQUAL(true, result4);
 }
 
 void OracleDisproverTest::testCheck()

@@ -141,6 +141,27 @@ namespace osl
 		     || guide->isLoopDetection(path)
 		     || (g->dump(), 0));
       }
+      bool invalidNextOracle(const CheckMove& move) const
+      {
+	if (! move.record)
+	  return true;
+	const ProofDisProof& pdp = move.record->proofDisProof;
+	return (! isCheckmateFail(pdp))
+	  && (! (guide->bestResultInSolved == PawnCheckMate
+		 && (pdp == NoEscape)))
+	  && (! move.isLoopDetection(path));
+      }
+      DisproofOracleDefense<Attacker> makeOracle(const CheckMove& move) const
+      {
+	check_assert(move.record);
+	const ProofDisProof& pdp = move.record->proofDisProof;
+	const PathEncoding newPath(path, move.move);
+	check_assert(move.record->isLoopDetection(newPath)
+		     || (isCheckmateFail(pdp) && move.record->hasBestMove())
+		     || (move.record->proofDisProof == NoEscape)
+		     || (std::cerr << "oops " << move.move, guide->dump(), 0));
+	return DisproofOracleDefense<Attacker>(move.record, newPath);
+      }
       
       /** 攻方が attack をしたときのoracle */
       DisproofOracleDefense<Attacker> expandOracle(Move attack) const
@@ -158,26 +179,56 @@ namespace osl
 	{
 	  if (p->move == attack)
 	  {
-	    if (! p->record)
-	      break;
-	    const ProofDisProof& pdp = p->record->proofDisProof;
-	    if ((pdp != NoCheckMate)
-		&& (pdp != PawnCheckMate)
-		&& (! (guide->bestResultInSolved == PawnCheckMate
-		       && (pdp == NoEscape)))
-		&& (! p->isLoopDetection(path)))
-	    {
-	      break;
-	    }
-	    PathEncoding newPath = path;
-	    newPath.pushMove(p->move);
-	    check_assert(p->record->isLoopDetection(newPath)
-			 || (isCheckmateFail(pdp) && p->record->hasBestMove())
-			 || (p->record->proofDisProof == NoEscape)
-			 || (std::cerr << "oops " << p->move, guide->dump(), 0));
-	    return DisproofOracleDefense<Attacker>(p->record, newPath);
+	    if (invalidNextOracle(*p))
+	      goto not_found;
+	    return makeOracle(*p);
 	  }
 	}
+	{
+	  // 似た手を探す
+	  const Position from = getFrom(attack);
+	  const Position to = getTo(attack);
+	  const Ptype ptype = getPtype(attack);
+	  if (isOffBoard(from))
+	  {
+	    // 打った手
+	    for (CheckMoveList::const_iterator p=moves.begin();
+		 p!=moves.end(); ++p)
+	    {
+	      if (! isOffBoard(getFrom(p->move)))
+		continue;
+	      if (getTo(p->move) == to) // ptype が違う drop 
+	      {
+		if (! invalidNextOracle(*p))
+		  return makeOracle(*p);
+	      } 
+	      else if (getPtype(p->move) == ptype) // ptype が同じで，場所が違うdrop
+	      {
+		// 大駒を遠くから打ったような場合
+		// TODO: 方向が同じことを確認，桂馬も含む?
+		if (! invalidNextOracle(*p))
+		  return makeOracle(*p);
+	      }
+	    }
+	  }
+	  else
+	  {
+	    // 動いた手
+	    const CheckMove *ignorePtype = 0;
+	    for (CheckMoveList::const_iterator p=moves.begin();
+		 p!=moves.end(); ++p)
+	    {
+	      if ((getTo(p->move) != to) || invalidNextOracle(*p))
+		continue;
+	      if (unpromote(getPtype(p->move)) == unpromote(ptype))
+		return makeOracle(*p);
+	      ignorePtype = &*p;	// 最後の手段
+	    }
+	    if (ignorePtype)
+	      return makeOracle(*ignorePtype);
+	  }
+	}
+      not_found:
 	return DisproofOracleDefense<Attacker>(0,PathEncoding());
       }
       bool isValid() const { return guide; }
