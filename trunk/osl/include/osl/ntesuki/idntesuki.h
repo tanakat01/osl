@@ -14,6 +14,8 @@
 #define NTESUKI_DEBUG_0 1
 #define USE_CHECKMATER 1
 
+#define GCC_BUG 1
+
 #if USE_CHECKMATER
 #include "osl/checkmate/dualCheckmateSearcher.h"
 using namespace osl::checkmate;
@@ -44,6 +46,8 @@ namespace osl
       PathEncoding path;
       IdNtesukiResult result;
       IdNtesukiTable table;
+
+      int readUpTo;
 
 #if USE_CHECKMATER
       DualCheckmateSearcher<State> checkmater;
@@ -84,13 +88,15 @@ namespace osl
       };
       
     public:
-      IdNtesukiSearcher(State& state, int nodeLimit, bool verbose)
+      IdNtesukiSearcher(State& state, int nodeLimit, bool verbose, int readUpTo = (IdNtesukiRecord::SIZE - 1))
 	: state(state), nodeLimit(nodeLimit), verbose(verbose),
-	  path(state.getTurn()), table(nodeLimit, verbose)
+	  path(state.getTurn()), table(nodeLimit, verbose), readUpTo(readUpTo)
 #if USE_CHECKMATER
 	,checkmater(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, verbose)
 #endif
-      {}
+      {
+	assert (readUpTo < IdNtesukiRecord::SIZE);
+      }
 
       /**
        * ¹¶¤á¤ëÂ¦¤Î¼ê
@@ -101,6 +107,16 @@ namespace osl
       {
 	assert(P == state.getTurn());
 	++nodeCount;
+
+	const Position opKingPosition 
+	  = state.template getKingPosition<PlayerTraits<P>::opponent>();
+	const bool inAttack
+	  = state.hasEffectBy(P, opKingPosition);
+	if (inAttack)
+	{
+	  std::cerr << "warning: invalid state given to attack\n" << state << lastTo << "\n";
+	  return;
+	}
 
 	IdNtesukiRecord *record = table.find(state.getHash());
 	if (! record)
@@ -183,8 +199,26 @@ namespace osl
 	bool unknown = false;
 	for (size_t i=0; i < moves.size(); ++i)
 	{
+	  const Move m = moves[i];
+#if GCC_BUG
+	  if (isValid(m))
+	  {
+	  }
+	  else
+	  {
+	    std::cerr << "warning: invalid move given to defense\n" << state << moves[i] << "\n";
+	    continue;
+	  }
+#else
+	  if (!isValid(m))
+	  {
+	    std::cerr << "warning: invalid move given to defense\n" << state << moves[i] << "\n";
+	    continue;
+	  }
+#endif
+
 	  AttackHelper<IdNtesukiSearcher, P> helper(this, depthLeft, passLeft);
-	  ApplyMoveWithPath<P>::doUndoMove(state, path, moves[i], helper);
+	  ApplyMoveWithPath<P>::doUndoMove(state, path, m, helper);
 	  if (isSucceed(result))
 	  {
 	    (*record)[passLeft] = result;
@@ -215,6 +249,16 @@ namespace osl
       {
 	assert(P == state.getTurn());
 	++nodeCount;
+
+	const Position opKingPosition 
+	  = state.template getKingPosition<PlayerTraits<P>::opponent>();
+	const bool inAttack
+	  = state.hasEffectBy(P, opKingPosition);
+	if (inAttack)
+	{
+	  std::cerr << "warning: invalid state given to defense\n" << state << lastTo << "\n";
+	  return;
+	}
 
 	IdNtesukiRecord *record = table.find(state.getHash());
 	if (! record)
@@ -321,8 +365,25 @@ namespace osl
 	bool unknown = false;
 	for (size_t i = 0; i < moves.size(); ++i)
 	{
+	  const Move m = moves[i];
+#if GCC_BUG
+	  if (isValid(m))
+	  {
+	  }
+	  else
+	  {
+	    std::cerr << "warning: invalid move given to defense\n" << state << moves[i] << "\n";
+	    continue;
+	  }
+#else
+	  if (!isValid(m))
+	  {
+	    std::cerr << "warning: invalid move given to defense\n" << state << moves[i] << "\n";
+	    continue;
+	  }
+#endif
 	  DefenseHelper<IdNtesukiSearcher, P> helper(this, depthLeft, passLeft);
-	  ApplyMoveWithPath<P>::doUndoMove(state, path, moves[i], helper);
+	  ApplyMoveWithPath<P>::doUndoMove(state, path, m, helper);
 	  if (isFail(result))
 	  {
 	    (*record)[passLeft] = result;
@@ -355,7 +416,7 @@ namespace osl
 	result = newIdNtesukiUnknown(0);
 	for (passLimit = 0; !isSucceed(result); ++passLimit)
 	{
-	  if (passLimit >= IdNtesukiRecord.size) return -1;
+	  if (passLimit >= readUpTo) return -1;
 	  result = newIdNtesukiUnknown(0);
 	  for (depthLimit = 0; isUnknown(result); ++depthLimit)
 	  {
