@@ -664,6 +664,18 @@ searchMain(QuiescenceRecord *record,
   if (examineCapture<P,LANCE,has_record>
       (record, cur_val, moves, alpha, beta, ev, last_capture_piece))
     return cur_val;
+#if 1
+  if (! isRecorded<has_record,QuiescenceFlags::Flags>
+      (record, QuiescenceFlags::CHECK))
+  {
+    moves.clear();
+    generateCheckMoves<P>(moves);
+    recordGeneration<has_record>(record, QuiescenceFlags::CHECK, moves);
+    if (examineMoves<P,has_record,true,CHECK>
+	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+      return cur_val;
+  }
+#endif
   if (examineCapture<P,PAWN,has_record>
       (record, cur_val, moves, alpha, beta, ev, last_capture_piece))
     return cur_val;
@@ -677,18 +689,6 @@ searchMain(QuiescenceRecord *record,
 	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
       return cur_val;
   }
-#if 1
-  if (! isRecorded<has_record,QuiescenceFlags::Flags>
-      (record, QuiescenceFlags::CHECK))
-  {
-    moves.clear();
-    generateCheckMoves<P>(moves);
-    recordGeneration<has_record>(record, QuiescenceFlags::CHECK, moves);
-    if (examineMoves<P,has_record,true,CHECK>
-	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
-      return cur_val;
-  }
-#endif
   // cut しなかった
   assert(EvalTraits<P>::betterThan(beta, cur_val));
 #ifndef DONT_USE_CHECKMATE
