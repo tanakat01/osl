@@ -260,7 +260,9 @@ namespace osl
      * で，間が全部空白かをチェック
      */
     bool isEmptyBetween(Position from, Position to) const{
-      assert(isOnBoard(from) && isOnBoard(to));
+      // 以下の条件ははずす
+      //      assert(isOnBoard(from) && isOnBoard(to));
+      // positionDiffがまともな値なら良い
       Offset offset=directionTable.getShortOffset(positionDiff(to,from));
       assert(offset!=OFFSET_ZERO);
       return isEmptyBetween(from,to,offset);

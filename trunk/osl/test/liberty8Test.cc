@@ -13,10 +13,14 @@ typedef osl::SimpleState test_state_t;
 
 class liberty8Test : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE( liberty8Test );
+  CPPUNIT_TEST( testShortMaskTable );
+  CPPUNIT_TEST( testLongEffectTable );
   CPPUNIT_TEST( testBasic );
   CPPUNIT_TEST( testCsaFiles );
   CPPUNIT_TEST_SUITE_END();
  public:
+  void testShortMaskTable();
+  void testLongEffectTable();
   void testBasic();
   void testCsaFiles();
 };
@@ -27,35 +31,112 @@ extern bool isShortTest;
 
 CPPUNIT_TEST_SUITE_REGISTRATION(liberty8Test);
 
-void liberty8Test::testBasic(){
+void liberty8Test::testShortMaskTable(){
   {
-    SimpleState state=CsaString(
-"P1-KY-KE+GI+KA *  * +RY * -KY\n"
-"P2 *  * -OU * -KI * +NK *  * \n"
-"P3-FU * -GI-FU-FU-FU *  * -FU\n"
-"P4 *  * -FU *  *  *  *  *  * \n"
-"P5 *  *  *  * +KA *  *  *  * \n"
-"P6 *  *  *  *  *  *  *  *  * \n"
-"P7+FU * +FU+FU+FU+FU+FU * +FU\n"
-"P8 *  * -NK * +OU *  *  *  * \n"
-"P9+KY+KE * -HI * +KI+GI * +KY\n"
-"P+00FU\n"
-"P+00FU\n"
-"P+00FU\n"
-"P-00FU\n"
-"P-00FU\n"
-"P-00GI\n"
-"P-00KI\n"
-"P-00KI\n"
-"-\n"
-).getInitialState();
-    Liberty8<WHITE> liberty8White(state,state.getKingPosition<WHITE>());
-    CPPUNIT_ASSERT(liberty8White.getMask()==
-		   DirectionTraits<U>::mask
-		   ||
-		   (std::cout << liberty8White << std::endl,0)
-		   );
+    NearMask nearMask=
+      liberty8Table.getShortMask<BLACK>(PAWN,newPosition(5,7),
+					newPosition(5,5));
+    CPPUNIT_ASSERT_EQUAL(0xff & ~(DirectionTraits<D>::mask),nearMask);
   }
+  {
+    NearMask nearMask=
+      liberty8Table.getShortMask<BLACK>(GOLD,newPosition(5,7),
+					newPosition(5,5));
+    CPPUNIT_ASSERT_EQUAL(0xff & ~(DirectionTraits<D>::mask|
+				  DirectionTraits<DL>::mask|
+				  DirectionTraits<DR>::mask),
+			 nearMask);
+
+  }
+  {
+    NearMask nearMask=
+      liberty8Table.getShortMask<WHITE>(PROOK,newPosition(4,3),
+					newPosition(5,5));
+    CPPUNIT_ASSERT_EQUAL(0xff & ~(DirectionTraits<D>::mask),nearMask);
+    // DLは伸ばせるので除外する
+  }
+}
+
+void liberty8Test::testLongEffectTable(){
+  {
+    LongEffect8 longEffect=
+      liberty8Table.getLongEffect<BLACK>(ROOK,newPosition(4,8),
+					 newPosition(5,5));
+    CPPUNIT_ASSERT_EQUAL(newOffset(-1,1),
+			 longEffect.getOffset());
+    CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<DR>::mask,
+			 longEffect.getMask(0));
+    CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<R>::mask,
+			 longEffect.getMask(1));
+    CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<UR>::mask,
+			 longEffect.getMask(2));
+  }
+  {
+    LongEffect8 longEffect=
+      liberty8Table.getLongEffect<WHITE>(PBISHOP,newPosition(1,1),
+					 newPosition(5,5));
+    CPPUNIT_ASSERT_EQUAL(newOffset(1,1),
+			 longEffect.getOffset());
+    CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<DL>::mask,
+			 longEffect.getMask(0));
+    CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<UR>::mask,
+			 longEffect.getMask(1));
+    CPPUNIT_ASSERT_EQUAL(0u,
+			 longEffect.getMask(2));
+  }
+  {
+    LongEffect8 longEffect=
+      liberty8Table.getLongEffect<WHITE>(LANCE,newPosition(1,6),
+					 newPosition(1,8));
+    //    std::cout << longEffect << std::endl;
+    // Dはdirect
+    CPPUNIT_ASSERT_EQUAL(newOffset(0,1),
+			 longEffect.getOffset());
+    CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<D>::mask,
+			 longEffect.getMask(0));
+    CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<U>::mask,
+			 longEffect.getMask(1));
+    CPPUNIT_ASSERT_EQUAL(0u,
+			 longEffect.getMask(2));
+  }
+  {
+    LongEffect8 longEffect=
+      liberty8Table.getLongEffect<BLACK>(PROOK,newPosition(3,1),
+					 newPosition(6,2));
+    //    std::cout << longEffect << std::endl;
+    // Dはdirect
+    CPPUNIT_ASSERT_EQUAL(newOffset(-1,-1),
+			 longEffect.getOffset());
+    CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<UR>::mask,
+			 longEffect.getMask(0));
+    CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<U>::mask,
+			 longEffect.getMask(1));
+    CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<UL>::mask,
+			 longEffect.getMask(2));
+  }
+  {
+    LongEffect8 longEffect=
+      liberty8Table.getLongEffect<BLACK>(ROOK,newPosition(4,4),
+					 newPosition(5,5));
+    CPPUNIT_ASSERT_EQUAL(newOffset(-1,0),
+			 longEffect.getOffset());
+    CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<R>::mask,
+			 longEffect.getMask(0));
+    CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<DR>::mask,
+			 longEffect.getMask(1));
+    CPPUNIT_ASSERT_EQUAL(0u,
+			 longEffect.getMask(2));
+    LongEffect8 longEffect2=
+      liberty8Table.getLongEffect2<BLACK>(newPosition(4,4),
+					  newPosition(5,5));
+    CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<U>::mask,
+			 longEffect2.getMask(0));
+    CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<UL>::mask,
+			 longEffect2.getMask(1));
+  }
+}
+
+void liberty8Test::testBasic(){
   {
     SimpleState state=CsaString(
 "P1-KY-KE *  *  *  *  *  *  * \n"
@@ -88,6 +169,89 @@ void liberty8Test::testBasic(){
     Liberty8<BLACK> liberty8Black(state,state.getKingPosition<BLACK>());
     CPPUNIT_ASSERT(liberty8Black.getMask() == DirectionTraits<R>::mask
 		   ||(std::cout << liberty8Black << std::endl,0)
+		   );
+  }
+  {
+    SimpleState state=CsaString(
+"P1-KY-KE+GI+KA *  * +RY * -KY\n"
+"P2 *  * -OU * -KI * +NK *  * \n"
+"P3-FU * -GI-FU-FU-FU *  * -FU\n"
+"P4 *  * -FU *  *  *  *  *  * \n"
+"P5 *  *  *  * +KA *  *  *  * \n"
+"P6 *  *  *  *  *  *  *  *  * \n"
+"P7+FU * +FU+FU+FU+FU+FU * +FU\n"
+"P8 *  * -NK * +OU *  *  *  * \n"
+"P9+KY+KE * -HI * +KI+GI * +KY\n"
+"P+00FU\n"
+"P+00FU\n"
+"P+00FU\n"
+"P-00FU\n"
+"P-00FU\n"
+"P-00GI\n"
+"P-00KI\n"
+"P-00KI\n"
+"-\n"
+).getInitialState();
+    Liberty8<WHITE> liberty8White(state,state.getKingPosition<WHITE>());
+    CPPUNIT_ASSERT(liberty8White.getMask()==
+		   DirectionTraits<U>::mask
+		   ||
+		   (std::cout << liberty8White << std::endl,0)
+		   );
+  }
+  {
+    SimpleState state=CsaString(
+"P1-KY-KE *  *  *  * +RY * -KY\n"
+"P2 *  *  * -OU-KI * +NK *  * \n"
+"P3-FU * -GI-FU-FU-FU *  * -FU\n"
+"P4 *  * -FU *  *  *  *  *  * \n"
+"P5 *  *  *  * +KA *  *  *  * \n"
+"P6 *  *  *  *  *  *  *  *  * \n"
+"P7+FU * +FU+FU+FU+FU+FU * +FU\n"
+"P8 *  * -NK * +OU *  *  *  * \n"
+"P9+KY+KE * -HI * +KI+GI * +KY\n"
+"P+00FU\n"
+"P+00FU\n"
+"P+00FU\n"
+"P-00FU\n"
+"P-00FU\n"
+"P+00GI\n"
+"P-00GI\n"
+"P-00KI\n"
+"P-00KI\n"
+"P+00KA\n"
+"+\n"
+).getInitialState();
+    Liberty8<WHITE> liberty8White(state,state.getKingPosition<WHITE>());
+    CPPUNIT_ASSERT(liberty8White.getMask()==
+		   DirectionTraits<L>::mask
+		   ||
+		   (std::cout << liberty8White << std::endl,0)
+		   );
+  }
+  {
+    // 竜が2方向に長い利きを持つ珍しい例
+    SimpleState state=CsaString(
+"P1+RY *  *  *  *  * -KA-KE-KY\n"
+"P2 *  *  *  * +TO * -KI * -OU\n"
+"P3 *  * -KE *  * -KI-GI-GI * \n"
+"P4-FU *  *  * -FU-FU-FU-FU-FU\n"
+"P5 * -FU+FU *  *  *  * +FU * \n"
+"P6+FU+FU * +GI * +FU+FU * +FU\n"
+"P7 *  *  *  *  * +KI+KE+GI+OU\n"
+"P8+KY-TO *  *  *  *  * -RY * \n"
+"P9 * +KE *  *  *  *  * -KI+KY\n"
+"P+00FU\n"
+"P-00FU\n"
+"P+00KY\n"
+"P+00KA\n"
+"+\n"
+).getInitialState();
+    Liberty8<BLACK> liberty8White(state,state.getKingPosition<BLACK>());
+    CPPUNIT_ASSERT(liberty8White.getMask()==
+		   DirectionTraits<DR>::mask
+		   ||
+		   (std::cout << liberty8White << std::endl,0)
 		   );
   }
 }

@@ -10,6 +10,9 @@
 #include "osl/liberty8Table.h"
 #include <iosfwd>
 namespace osl{
+  /**
+   * Pは defense側
+   */
   template<typename Liberty,typename State,Player P,Ptype T>
   class AddMaskAction{
     Liberty & liberty;
@@ -19,14 +22,49 @@ namespace osl{
   public:
     AddMaskAction(Liberty& liberty,State const& state,Position target,NearMask nearMask) :liberty(liberty),state(state),target(target),nearMask(nearMask){}
     void operator()(Piece p){
-#if 0
-      // longの場合は
-      if(PtypeFuns<T>::hasLongMove){
+#if 1
+      Position from=getPosition(p);
+      liberty.andMask(liberty8Table.
+		      getShortMask<PlayerTraits<P>::opponent>(getPtype(p),
+							      from,
+							      target));
+      if(PtypeFuns<T>::hasLongMove &&
+	 (T!=LANCE || !isPromoted(p))){
+	LongEffect8 longEffect8=
+	  liberty8Table.
+	  getLongEffect<PlayerTraits<P>::opponent>(getPtype(p),
+						   getPosition(p),
+						   target);
+	Offset offset=longEffect8.getOffset();
+	if(offset==OFFSET_ZERO) return;
+	// これが引き算で良いかどうかまだ気になる
+	if(state.isEmptyBetween(from,target-makeBlackOffset<P>(offset))){
+	  unsigned int nearMaskSpace=getNearMaskSpace(nearMask);
+	  unsigned int mask0=longEffect8.getMask(0);
+	  liberty.andMask( ~mask0);
+	  if((mask0&nearMaskSpace)!=0){
+	    unsigned int mask1=longEffect8.getMask(1);
+	    liberty.andMask( ~mask1);
+	    if( T!=BISHOP && (mask1&nearMaskSpace)!=0){
+	      unsigned int mask2=longEffect8.getMask(2);
+	      liberty.andMask( ~mask2);
+	    }
+	  }
+	}
       }
-      // shortの場合は
-      else 
-	liberty.andMask(liberty8Table.getShortMask<P>(getPtype(p),
-						  getPosition(p),target));
+      if(T==ROOK){
+	LongEffect8 longEffect8=
+	  liberty8Table.
+	  getLongEffect2<PlayerTraits<P>::opponent>(getPosition(p),
+						   target);
+	unsigned int mask0=longEffect8.getMask(0);
+	if(mask0==0) return;
+	unsigned int nearMaskSpace=getNearMaskSpace(nearMask);
+	liberty.andMask( ~mask0);
+	if((mask0&nearMaskSpace)==0) return;
+	unsigned int mask1=longEffect8.getMask(1);
+	liberty.andMask( ~mask1);
+      }
 #else
       /**
        * 遅いけれどもほとんど動くバージョン
