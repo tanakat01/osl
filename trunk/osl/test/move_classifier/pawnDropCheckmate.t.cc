@@ -23,7 +23,7 @@ class PawnDropCheckmateTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE(PawnDropCheckmateTest);
   CPPUNIT_TEST(testOne);
   CPPUNIT_TEST(testBlock);
-  // CPPUNIT_TEST(testFile);
+  CPPUNIT_TEST(testFile);
   CPPUNIT_TEST(testKingExposure);
   CPPUNIT_TEST_SUITE_END();
 public:
@@ -104,17 +104,17 @@ void PawnDropCheckmateTest::testKingExposure()
     "P6 *  *  *  *  *  *  *  *  * \n"
     "P7 *  *  *  *  *  *  *  *  * \n"
     "P8 *  *  *  *  *  *  *  *  * \n"
-    "P9 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  *  *  *  *  *  *  * +OU\n"
     "P+00FU\n"
     "P-00AL\n"
     "+\n";
   NumEffectState state((CsaString(problem).getInitialState()));
   // 92歩は金でとれるが打歩詰
-  const Position target = newPosition(9,8);
-  CPPUNIT_ASSERT((PawnDropCheckmate<BLACK>::
-		  isMember(state, PAWN, OFFBOARD, target)));
+  const Position target = newPosition(9,2);
   const Move m = newDrop(target, PAWN, BLACK);
   CPPUNIT_ASSERT(isPawnCheckMate(state, m));
+  CPPUNIT_ASSERT((PawnDropCheckmate<BLACK>::
+		  isMember(state, PAWN, OFFBOARD, target)));
 }
 
 void PawnDropCheckmateTest::testOne()
