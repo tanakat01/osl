@@ -52,7 +52,7 @@ void CheckTest::testCount()
   CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(8u), moves.size());
 #if 0
   if (! isShortTest)
-    std::cout << moves;
+    std::cerr << moves;
 #endif
 // Drop(+,GOLD,Position(22))
 // Move(+,PBISHOP,capture=SILVER,Position(53)->Position(42),promote=0)
@@ -64,10 +64,10 @@ void CheckTest::testCount()
 // Drop(+,KNIGHT,Position(43))
   moves.clear();
 
-  env.limit = 420;
+  env.limit = 400;
   CategoryUtil<Check>::generate(env,moves);
   if (! isShortTest)
-    std::cout << moves;
+    std::cerr << moves;
   CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(3u), moves.size());
 // Drop(+,ROOK,Position(51)) 取り返されないと認識していれば生成できる
 // Drop(+,ROOK,Position(61))
@@ -99,7 +99,7 @@ void CheckTest::testShow2()
   MoveStack history;
   history.push(newDrop(newPosition(4,4),PAWN,WHITE));
   action1.generate(neState,history,500, moves);
-  // std::cout << action1;
+  // std::cerr << action1;
 
   const MoveLogProb expected1(newMove(newPosition(4,3),newPosition(4,4),SILVER,BISHOP,false,WHITE),44);
   const MoveLogProb expected2(newMove(newPosition(3,3),newPosition(4,4),BISHOP,BISHOP,false,WHITE),44);

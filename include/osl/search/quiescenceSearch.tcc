@@ -5,6 +5,7 @@
 
 #include "osl/search/quiescenceSearch.h"
 #include "osl/search/shouldPromoteCut.h"
+#include "osl/search/simpleHashTable.h"
 #include "osl/move_generator/capture.h"
 #include "osl/move_generator/escape.h"
 #include "osl/move_action/store.h"
@@ -12,7 +13,10 @@
 #include "osl/applyMove.h"
 #include "osl/effectUtil.h"
 #include "osl/neighboring8.h"
+#include "osl/moveOrder.h"
 
+#include "osl/hashEffectState.h"
+#include "osl/stat/ratio.h"
 namespace osl
 {
   namespace search
@@ -71,12 +75,12 @@ namespace osl
 } // namespace osl
 
 template <class State, class EvalT>
-template <osl::Player P, osl::Ptype PTYPE> 
+template <osl::Player P, osl::Ptype PTYPE, bool checkExceptFor> 
 inline
 void osl::search::QuiescenceSearch<State,EvalT>::
 generateCaptureMoves(MoveVector& moves, Piece exceptFor) const
 {
-  if (isPiece(exceptFor) && (getPtype(exceptFor) == PTYPE))
+  if (checkExceptFor && isPiece(exceptFor) && (getPtype(exceptFor) == PTYPE))
   {
     typedef QSearchGenerateWithCheck<QuiescenceSearch,P> generator_t;
     generator_t generator(this, moves, exceptFor);
@@ -100,49 +104,75 @@ generateCaptureMoves(Piece target, MoveVector& moves) const
 {
   using namespace move_action;
   Store store(moves);
-  move_generator::Capture<P>::generate(state, getPosition(target), store);
+  move_generator::Capture<P>::generate
+    (static_cast<const NumEffectState&>(state), getPosition(target), store);
 }
 
 template <class State, class EvalT>
-template <osl::Player P, bool allowCut> 
+template <osl::Player P, osl::Ptype PTYPE, bool hasRecord> 
 inline
 bool osl::search::QuiescenceSearch<State,EvalT>::
-examineMoves(int& curVal, const MoveVector& moves, int& alpha, int beta, 
-	     int depth, eval_t ev)
+examineCapture(QuiescenceRecord *record,
+	       int& curVal, MoveVector& moves, int& alpha, int beta, 
+	       int depth, eval_t ev, Piece lastMovePiece)
 {
+  if (! isRecorded<hasRecord,Ptype>(record, PTYPE))
+  {
+    moves.clear();
+    if (hasRecord)
+      // 合流があるとTakeBackがPATHにより違うため表に保存する手は全部作る
+      generateCaptureMoves<P,PTYPE,false>(moves, lastMovePiece);
+    else
+      generateCaptureMoves<P,PTYPE,true>(moves, lastMovePiece);
+    recordGeneration<hasRecord>(record, PTYPE, moves);
+    return examineMoves<P,true,hasRecord,hasRecord>
+      (record, curVal, &*moves.begin(), &*moves.end(), alpha, beta, depth, ev,
+       getPosition(lastMovePiece));
+  }
+  return false;
+}
+
+template <class State, class EvalT>
+template <osl::Player P, bool allowCut, bool hasRecord, bool checkExceptFor> 
+inline
+bool osl::search::QuiescenceSearch<State,EvalT>::
+examineMoves(QuiescenceRecord *record, int& curVal, 
+	     const Move *first, const Move *last, 
+	     int& alpha, int beta, int depth, eval_t ev,
+	     Position exceptFor)
+{
+  using namespace move_classifier;
   assert(EvalTraits<P>::notLessThan(alpha, curVal));
-  const Player Opponent = PlayerTraits<P>::opponent;
-  const Position myKing = state.template getKingPosition<P>();
-  const Position opKing = state.template getKingPosition<Opponent>();
-  
-  for (size_t i=0; i<moves.size(); ++i)
+  while (first != last)
   {
     eval_t newEv = ev;
-    const Move move = moves[i];
+    const Move move = *first++;
     ApplyMoveOfTurn::doMove(newEv, state, move);
 
+    const Position to = getTo(move);
+    if (checkExceptFor && (to == exceptFor))
+      continue;
     if (allowCut)
     {
       // この辺枝刈の基準が決まったら専用の手生成コードを書くと速そう
-
-      // 王手がらみでないと連続して取れる可能性が低いので，価値の低い取りは枝刈
-      const Position to = getTo(move);
-      // 王手は枝刈りしないようにする
-      // 王手の判定は move_classifier::Check::isCheckを使うようにする
-      if (EvalTraits<P>::notLessThan(curVal, newEv.getVal())
-	  && (! Neighboring8::isNeighboring8(to, myKing))
-	  && (! state.hasEffectFromTo(getPtypeO(move), to, opKing)))
-	continue;
-
-      // 損がほぼ確実な駒取りは枝刈 (開き王手とか素抜きがあると不正確)
-      // TODO: computeValWithMove を呼ぶかどうか検討
-      if (state.hasEffectBy(Opponent, to)
-	  && (ptypeEvalTable.getVal(getOldPtype(move))
-	      > ptypeEvalTable.getVal(getCapturePtype(move)))
-	  && (! state.hasEffectNotBy(P, state.
-				     getPieceOnBoard(getFrom(move)), to)))
-	continue;
       const Ptype ptype = getPtype(move);
+#if 0
+      // Check::isMember は 140 clockくらい 
+      // 動かしてから判定するのとどちらが速いかは実験してから
+      if (EvalTraits<P>::notLessThan(curVal, newEv.getVal())
+ 	  && (! Neighboring8::isNeighboring8(to, myKing))
+ 	  && (! state.hasEffectFromTo(getPtypeO(move), to, opKing)))
+ 	continue;
+ 
+      // 開き王手とか素抜きを考えると getShortOffset が0 でないものは
+      // 考慮しても良いだろう．
+      if (state.hasEffectBy(Opponent, to)
+ 	  && (ptypeEvalTable.getVal(getOldPtype(move))
+ 	      > ptypeEvalTable.getVal(getCapturePtype(move)))
+ 	  && (! state.hasEffectNotBy(P, state.
+ 				     getPieceOnBoard(getFrom(move)), to)))
+ 	continue;
+#endif
       // 成
       if (ShouldPromoteCut::canIgnore<P>(ptype, to))
 	continue;
@@ -158,12 +188,32 @@ examineMoves(int& curVal, const MoveVector& moves, int& alpha, int beta,
       if (EvalTraits<P>::betterThan(result, alpha))
       {
 	alpha = result;
+	if (hasRecord)
+	  record->setLowerBound(depth, curVal);
 	if (EvalTraits<P>::notLessThan(result, beta))
 	  return true;
       }
     }
   }
   return false;
+}
+
+namespace osl
+{
+  namespace search
+  {
+    // 汚いので選手権後になんとかする
+    inline QuiescenceRecord *qallocate(SimpleHashTable& table,
+				      const NumEffectState&)
+    {
+      return 0;
+    }
+    inline QuiescenceRecord *qallocate(SimpleHashTable& table,
+				      const HashEffectState& state)
+    {
+      return table.allocate(state.getHash());
+    }
+  }
 }
 
 template <class State, class EvalT>
@@ -179,66 +229,173 @@ search(int alpha, int beta, int depth, eval_t ev, Position lastTo)
   if (EffectUtil::isKingInCheck(alt(P), state))
     return base_t::winValue(P);
 
-  MoveVector moves;
-  if (EffectUtil::isKingInCheck(P, state))
+  const bool isKingInCheck = EffectUtil::isKingInCheck(P, state);
+  // 王手でなければパスを認めるので最初に getVal() する
+  int curVal = ev.getVal();
+  if (! isKingInCheck)
   {
-    int curVal = base_t::winValue(alt(P));
+    if ((depth <= 0)
+	|| (EvalTraits<P>::notLessThan(curVal, beta)))
+      return curVal;
+    alpha = EvalTraits<P>::max(alpha, curVal);
+  }
+  else
+  {
+    // 王手ではパスできない
+    curVal = base_t::winValue(alt(P));
+  }
+  QuiescenceRecord *record = qallocate(table, state);
+  if (record)
+    return searchMain<P,true>(record, isKingInCheck, curVal,
+			      alpha, beta, depth, ev, lastTo);
+  else
+    return searchMain<P,false>(0, isKingInCheck, curVal,
+			       alpha, beta, depth, ev, lastTo);
+}
+
+template <class State, class EvalT>
+template <bool hasRecord, class MOVE_TYPE> 
+void osl::search::QuiescenceSearch<State,EvalT>::
+recordGeneration(QuiescenceRecord *record, MOVE_TYPE type, 
+		 const MoveVector& moves)
+{
+  if (hasRecord)
+  {
+    assert(! record->flags.isGenerated(type));
+    record->flags.recordGeneration(type);
+    record->moves.reserve(moves.size());
+    record->moves.insert(record->moves.end(), 
+			 moves.begin(), moves.end());
+  }
+}
+
+template <class State, class EvalT>
+template <osl::Player P, bool hasRecord>
+int osl::search::QuiescenceSearch<State,EvalT>::
+searchMain(QuiescenceRecord *record, bool isKingInCheck, int curVal,
+	   int alpha, int beta, int depth, eval_t ev, Position lastTo)
+{
+#ifndef NDEBUG
+  static stat::Ratio ratio("QSearch: cut");
+#endif
+  assert(isKingInCheck || (depth > 0));
+  assert((! hasRecord) || record);
+  if (hasRecord)
+  {
+    if (record->lowerDepth >= depth)
+    {
+      if (EvalTraits<P>::notLessThan(record->lowerBound, alpha))
+      {
+	alpha  = record->lowerBound;
+	curVal = record->lowerBound;
+	if (EvalTraits<P>::notLessThan(record->lowerBound, beta))
+	{
+#ifndef NDEBUG
+	  ratio.add(true);
+#endif
+	  return record->lowerBound;
+	}
+      }
+    }
+    if (record->upperDepth >= depth)
+    {
+      if (EvalTraits<P>::notLessThan(beta, record->upperBound))
+      {
+	beta = record->upperBound;
+	if (EvalTraits<P>::notLessThan(alpha, record->upperBound))
+	{
+#ifndef NDEBUG
+	  ratio.add(true);
+#endif
+	  return record->upperBound;
+	}
+      }
+    }
+#ifndef NDEBUG
+    ratio.add(false);
+#endif
+  }
+
+  MoveVector moves;
+  if (isKingInCheck)
+  {
     // 王手がかかっている時はきちんと逃げる
-    move_action::Store store(moves);
-    GenerateEscape<P>::generate(state, state.template getKingPiece<P>(), store);
-    examineMoves<P,false>(curVal, moves, alpha, beta, depth, ev);
     // 打歩詰はdrop の王手が無ければ気にしなくて良い
+    if (isRecorded<hasRecord,QuiescenceFlags::Flags>
+	(record, QuiescenceFlags::ESCAPE))
+    {
+      examineMoves<P,false,hasRecord,false>
+	(record, curVal, 
+	 &*(record->moves.begin()),&*(record->moves.end()),
+	 alpha, beta, depth, ev);
+    }
+    else
+    {
+      move_action::Store store(moves);
+      GenerateEscape<P>::generate(static_cast<const NumEffectState&>(state),
+				  state.template getKingPiece<P>(), store);
+      // GenerateEscape は玉で取る手が逃げる手より後回しになることがあるので
+      MoveOrder::reorderCaptures(moves.begin(), moves.end());
+      recordGeneration<hasRecord,QuiescenceFlags::Flags>
+	(record, QuiescenceFlags::ESCAPE, moves);
+      examineMoves<P,false,hasRecord,false>
+	(record, curVal, &*moves.begin(), &*moves.end(),alpha, beta, depth, ev);
+    }
+    if (hasRecord && EvalTraits<P>::notLessThan(beta, curVal))
+    {
+      record->setUpperBound(depth, curVal);
+    }
     return curVal;
   }
 
-  // 王手でなければパスを認めるので最初に getVal() する
-  int curVal = ev.getVal();
-  if (depth <= 0)
-    return curVal;
-  alpha = EvalTraits<P>::max(alpha, curVal);
-  if (EvalTraits<P>::notLessThan(alpha, beta))
-    return curVal;
+  // 反映済のはず
+  assert(alpha == EvalTraits<P>::max(alpha, curVal));
+  assert(! EvalTraits<P>::notLessThan(alpha, beta));
 
-  // TakeBack 優先
-  const Piece lastPiece = state.getPieceOnBoard(lastTo);
-  generateCaptureMoves<P>(lastPiece, moves);
-  if (examineMoves<P,true>(curVal, moves, alpha, beta, depth, ev))
+  if (hasRecord)
+  {
+    if (examineMoves<P,true,hasRecord,false>
+	(record, curVal, 
+	 &*(record->moves.begin()),&*(record->moves.end()),
+	 alpha, beta, depth, ev))
       return curVal;
+  }
   
+  // TakeBack 優先
+  assert(moves.empty());
+  const Piece lastMovePiece = state.getPieceOnBoard(lastTo);
+  generateCaptureMoves<P>(lastMovePiece, moves);
+  if (examineMoves<P,true,hasRecord,false>
+      (record, curVal, &*moves.begin(), &*moves.end(),alpha, beta, depth, ev))
+    return curVal;
+
   // 後は取る手
-  moves.clear();
-  generateCaptureMoves<P,ROOK>(moves, lastPiece);
-  if (examineMoves<P,true>(curVal, moves, alpha, beta, depth, ev))
+  if (examineCapture<P,ROOK,hasRecord>
+      (record, curVal, moves, alpha, beta, depth, ev, lastMovePiece))
+    return curVal;
+  if (examineCapture<P,BISHOP,hasRecord>
+      (record, curVal, moves, alpha, beta, depth, ev, lastMovePiece))
+    return curVal;
+  if (examineCapture<P,GOLD,hasRecord>
+      (record, curVal, moves, alpha, beta, depth, ev, lastMovePiece))
+    return curVal;
+  if (examineCapture<P,SILVER,hasRecord>
+      (record, curVal, moves, alpha, beta, depth, ev, lastMovePiece))
+    return curVal;
+  if (examineCapture<P,KNIGHT,hasRecord>
+      (record, curVal, moves, alpha, beta, depth, ev, lastMovePiece))
+    return curVal;
+  if (examineCapture<P,LANCE,hasRecord>
+      (record, curVal, moves, alpha, beta, depth, ev, lastMovePiece))
+    return curVal;
+  if (examineCapture<P,PAWN,hasRecord>
+      (record, curVal, moves, alpha, beta, depth, ev, lastMovePiece))
     return curVal;
 
-  moves.clear();
-  generateCaptureMoves<P,BISHOP>(moves, lastPiece);
-  if (examineMoves<P,true>(curVal, moves, alpha, beta, depth, ev))
-    return curVal;
-
-  moves.clear();
-  generateCaptureMoves<P,GOLD>(moves, lastPiece);
-  if (examineMoves<P,true>(curVal, moves, alpha, beta, depth, ev))
-    return curVal;
-
-  moves.clear();
-  generateCaptureMoves<P,SILVER>(moves, lastPiece);
-  if (examineMoves<P,true>(curVal, moves, alpha, beta, depth, ev))
-    return curVal;
-
-  moves.clear();
-  generateCaptureMoves<P,KNIGHT>(moves, lastPiece);
-  if (examineMoves<P,true>(curVal, moves, alpha, beta, depth, ev))
-    return curVal;
-
-  moves.clear();
-  generateCaptureMoves<P,LANCE>(moves, lastPiece);
-  if (examineMoves<P,true>(curVal, moves, alpha, beta, depth, ev))
-    return curVal;
-
-  moves.clear();
-  generateCaptureMoves<P,PAWN>(moves, lastPiece);
-  examineMoves<P,true>(curVal, moves, alpha, beta, depth, ev);
+  // cut しなかった
+  assert(EvalTraits<P>::notLessThan(beta, curVal));
+  if (hasRecord)
+    record->setUpperBound(depth, curVal);
   return curVal;
 }
 

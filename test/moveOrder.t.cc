@@ -1,0 +1,94 @@
+#include "osl/moveOrder.h"
+#include "osl/move_generator/allMoves.h"
+#include "osl/move_action/store.h"
+#include "osl/record/record.h"
+#include "osl/record/csaString.h"
+#include "osl/record/csa.h"
+#include "osl/moveVector.h"
+#include "osl/numEffectState.h"
+#include "osl/stl/string.h"
+#include <fstream>
+#include <iostream>
+#include <set>
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+
+class MoveOrderTest : public CppUnit::TestFixture 
+{
+  CPPUNIT_TEST_SUITE(MoveOrderTest);
+  CPPUNIT_TEST(testOrder);
+  CPPUNIT_TEST_SUITE_END();
+public:
+  void testOrder(const osl::string& filename);
+  void testOrder();
+  bool isSorted(const osl::MoveVector& moves);
+  bool hasSameMember(const osl::MoveVector& l, const osl::MoveVector& r);
+};
+
+using namespace osl;
+using namespace osl::move_generator;
+using namespace osl::move_action;
+
+CPPUNIT_TEST_SUITE_REGISTRATION(MoveOrderTest);
+
+bool MoveOrderTest::isSorted(const MoveVector& moves)
+{
+  MoveVector::const_iterator p=moves.begin();
+  for (;(p!=moves.end()) && (getCapturePtype(*p) != PTYPE_EMPTY); ++p)
+    ;
+  // 一度 取らない手が表れたら，もう取る手はない
+  for (; p!=moves.end(); ++p)
+  {
+    if (getCapturePtype(*p) != PTYPE_EMPTY)
+    {
+      std::cerr << moves;
+      return false;
+    }
+  }
+  return true;
+}
+
+bool MoveOrderTest::hasSameMember(const MoveVector& l, const MoveVector& r)
+{
+  typedef std::set<Move> set_t;
+  set_t ls(l.begin(), l.end()), rs(r.begin(), r.end());
+  return ls == rs;
+}
+
+void MoveOrderTest::testOrder(const osl::string& fileName)
+{
+  Record rec=CsaFile(fileName).getRecord();
+  NumEffectState state(rec.getInitialState());
+  const vector<osl::Move> moves=rec.getMoves();
+  for (unsigned int i=0;i<moves.size();i++)
+  {
+    MoveVector curMoves;
+    Store action(curMoves);
+    AllMoves<NumEffectState,Store>::generateMoves(state.getTurn(),state,action);
+    curMoves.unique();
+
+    MoveVector sorted = curMoves;
+    MoveOrder::reorderCaptures(sorted.begin(), sorted.end());
+    CPPUNIT_ASSERT(isSorted(sorted));
+    CPPUNIT_ASSERT(hasSameMember(sorted, curMoves));
+
+    const Move move=moves[i];
+    state.doMove(move);
+  }
+}
+
+void MoveOrderTest::testOrder(){
+  std::ifstream ifs("../data/kifdat/FILES");
+  CPPUNIT_ASSERT(ifs);
+  int i=0;
+  string fileName;
+  while((ifs >> fileName) && ++i<10){
+    if(fileName == "") break;
+    testOrder(osl::string("../data/kifdat/") + fileName);
+  }
+}
+
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

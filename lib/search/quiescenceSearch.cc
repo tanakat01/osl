@@ -1,12 +1,11 @@
 #include "osl/search/quiescenceSearch.h"
 #include "osl/search/quiescenceSearch.tcc"
-#include "osl/numEffectState.h"
 #include "osl/compositEval.h"
 
 namespace osl
 {
-  template class search::QuiescenceSearch<NumEffectState,PieceEval>;
-  template class search::QuiescenceSearch<NumEffectState,CompositEval>;
+  template class search::QuiescenceSearch<HashEffectState,PieceEval>;
+  template class search::QuiescenceSearch<HashEffectState,CompositEval>;
 }
 // ;;; Local Variables:
 // ;;; mode:c++

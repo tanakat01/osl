@@ -50,9 +50,9 @@ BOARD_OBJS = boardTest.o ptypeTest.o \
 	evalTest.o pieceEval.t.o pawnMaskState.t.o bitXmaskTest.o hashTest.o \
 	directionTest.o effectTest.o fixedProbabilityMovesTest.o \
 	carray2dTest.o moveMapTest.o pieceStandTest.o \
-	boardBitMaskTest.o progress.t.o \
+	boardBitMaskTest.o progress.t.o moveOrder.t.o \
 	ptypeListTest.o moveStackTest.o effectUtil.t.o moveSignatureTest.o \
-	liberty8Test.o pathEncoding.t.o \
+	liberty8Test.o pathEncoding.t.o moveLogProbVector.t.o \
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
 	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
 	$(patsubst %.o,move_classifier/%.o,$(MOVE_CLASSIFIER_OBJS)) \

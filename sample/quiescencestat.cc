@@ -1,0 +1,95 @@
+/* quiescencestat.cc
+ */
+#include "osl/search/quiescenceSearch.h"
+#include "osl/search/simpleHashTable.h"
+#include "osl/search/analyzer/dotAnalyzer.h"
+#include "osl/hashEffectState.h"
+#include "osl/record/csaString.h"
+#include "osl/record/record.h"
+#include "osl/record/csa.h"
+
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+
+#include <iostream>
+#include <fstream>
+
+using namespace osl;
+using namespace osl::search;
+
+void qsearch(const char *filename);
+
+void usage(const char *program_name)
+{
+  exit(1);
+}
+
+int main(int argc, char **argv)
+{
+  const char *program_name = argv[0];
+  bool error_flag = false;
+
+  // extern char *optarg;
+  extern int optind;
+    
+  char c;
+  while ((c = getopt(argc, argv, "vh")) != EOF)
+  {
+    switch(c)
+    {
+    default:	error_flag = true;
+    }
+  }
+  argc -= optind;
+  argv += optind;
+
+  if (error_flag || (argc < 1))
+    usage(program_name);
+
+  for (int i=0; i<argc; ++i)
+  {
+    qsearch(argv[i]);
+  }
+}
+
+void qsearch(const char *filename)
+{
+  Record rec=CsaFile(filename).getRecord();
+  HashEffectState state(rec.getInitialState());
+  const vector<osl::Move> moves=rec.getMoves();
+
+  typedef QuiescenceSearch<HashEffectState,PieceEval> qsearch_t;
+
+  SimpleHashTable table(100000,0,true);
+  SimpleHashTable nulltable(0,0,true);
+  qsearch_t qs(state, table);
+  qsearch_t qsnull(state, nulltable);
+  PieceEval ev(state);
+  size_t i=0;
+  while (true)
+  {
+    const Position lastTo = (i > 0) 
+      ? getTo(moves[i-1]) 
+      : state.getKingPosition(alt(state.getTurn()));
+    const int val = qs.search(state.getTurn(), ev, lastTo);
+    const int valnull = qsnull.search(state.getTurn(), ev, lastTo);
+    if ((i >= moves.size()) || (valnull != val))
+    {
+      std::cerr << state << "\n";
+      std::cerr << ev.getVal() << " " << val << " " << valnull << "\n";
+      std::ofstream os("quiescencestat.dot");
+      search::analyzer::DotAnalyzer analyzer(table, os);
+      analyzer.analyze(state.getHash(), 1);
+      break;
+    }
+    const Move move = moves[i++];
+    ApplyMoveOfTurn::doMove(ev, state, move);
+    ApplyMoveOfTurn::doMove(state, move);
+  } 
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

@@ -3,15 +3,17 @@
 #include "osl/search/quiescenceSearch.h"
 #include "osl/search/quiescenceSearch.tcc"
 #include "osl/search/simpleHashTable.h"
-#include "osl/numEffectState.h"
+#include "osl/hashEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/record/record.h"
 #include "osl/record/csa.h"
 
+#if 0
 // SimpleState での Escape も同時に実験するため
-#include "osl/move_generator/escape.tcc"
-#include "osl/move_generator/capture.tcc"
-#include "osl/move_generator/pieceOnBoard.tcc"
+#  include "osl/move_generator/escape.tcc"
+#  include "osl/move_generator/capture.tcc"
+#  include "osl/move_generator/pieceOnBoard.tcc"
+#endif
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -35,8 +37,11 @@ public:
   void testCaptureWhite();
   void testCaptureCheck();
   void testCaptureCheckMate();
-  /** SimpleState と NumEffectState で同じ結果が出ることを確認する 
-   * (手生成の順番が違う)
+  /** 
+   * NumEffectState と HashEffectState で同じ結果が出ることを確認する 
+   * (表を使うかどうか)
+   * // 今はやめ: SimpleState と HashEffectState で同じ結果が出ることを確認する 
+   * // (手生成の順番が違う)
    */
   void testEquality();
 };
@@ -47,7 +52,7 @@ using namespace osl;
 using namespace osl::search;
 extern bool isShortTest;
 
-typedef NumEffectState state_t;
+typedef HashEffectState state_t;
 typedef QuiescenceSearch<state_t,PieceEval> qsearch_t;
 
 void QuiescenceSearchTest::testNoCapture()
@@ -63,7 +68,7 @@ void QuiescenceSearchTest::testNoCapture()
 			 "P8 * +KA *  *  *  *  * +HI * \n"
 			 "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 			 "+\n").getInitialState());
-  SimpleHashTable table;
+  SimpleHashTable table(0);
   qsearch_t searcher(state, table);
   PieceEval ev(state);
   const int val1 = searcher.search(BLACK, ev, newPosition(8,2));
@@ -72,7 +77,7 @@ void QuiescenceSearchTest::testNoCapture()
 
 void QuiescenceSearchTest::testCaptureBlack()
 {
-  SimpleHashTable table;
+  SimpleHashTable table(0);
   {
     state_t state1(CsaString(
 			    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
@@ -108,7 +113,7 @@ void QuiescenceSearchTest::testCaptureBlack()
     const int val2 = searcher2.search(BLACK, ev2, newPosition(8,6));
     CPPUNIT_ASSERT_EQUAL(PtypeEvalTraits<BISHOP>::val*2, val2);
 
-    NullWindow w(101);
+    NullWindow w(PtypeEvalTraits<BISHOP>::val*2-1);
     const int val2null = searcher2.search<BLACK>(w, ev2, newPosition(8,6));
     CPPUNIT_ASSERT_EQUAL(PtypeEvalTraits<BISHOP>::val*2, val2null);
   }
@@ -116,7 +121,7 @@ void QuiescenceSearchTest::testCaptureBlack()
 
 void QuiescenceSearchTest::testCaptureWhite()
 {
-  SimpleHashTable table;
+  SimpleHashTable table(0);
   {
     state_t state1(CsaString(
 			    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
@@ -159,7 +164,7 @@ void QuiescenceSearchTest::testCaptureWhite()
 
 void QuiescenceSearchTest::testCaptureCheck()
 {
-  SimpleHashTable table;
+  SimpleHashTable table(0);
   {
     // 銀を取ると金が素抜きなので歩を取る
     state_t state0(CsaString(
@@ -214,10 +219,13 @@ void QuiescenceSearchTest::testCaptureCheck()
 		     "P-00FU00FU00FU00FU00FU00KE00KA\n"
 		     "+\n"
 		     ).getInitialState());
+    // +2818OU -6364FU +2111RY で損なので後手は2手目でパス
     qsearch_t searcher2(state2, table);
     PieceEval ev(state2);
+    if (! isShortTest)
+      std::cerr << ev.getVal() << "\n";
     const int val2 = searcher2.search(BLACK, ev, newPosition(3,9));
-    const int val2n = searcher2.search<BLACK>(-1102, -1098, 0, ev, newPosition(3,9));
+    const int val2n = searcher2.search<BLACK>(-1102, -1098, ev, newPosition(3,9));
     CPPUNIT_ASSERT_EQUAL(val2, val2n);
   }
   {
@@ -237,18 +245,19 @@ void QuiescenceSearchTest::testCaptureCheck()
 		     ).getInitialState());
     qsearch_t searcher3(state3, table);
     PieceEval ev(state3);
+    if (! isShortTest)
+      std::cerr << ev.getVal() << "\n";
+    // +2818OU -4938NG PASS
     const int val3  = searcher3.search(BLACK, ev, newPosition(3,9));
-    const int val3n = searcher3.search<BLACK>(-1102, -1098, 0, ev, newPosition(3,9));
-#if 0
-	// in debugging
+    const int val3n = searcher3.search<BLACK>(-1352, -1348, ev, newPosition(3,9));
+    // window を狭めても結果が同じ
     CPPUNIT_ASSERT_EQUAL(val3, val3n);
-#endif
   }
 }
 
 void QuiescenceSearchTest::testCaptureCheckMate()
 {
-  SimpleHashTable table;
+  SimpleHashTable table(0);
   {
     // 詰
     state_t state(CsaString(
@@ -347,19 +356,20 @@ void QuiescenceSearchTest::testCaptureCheckMate()
   }
 }
 
+static int error_count = 0;
 static void testIsEvalValueConsistent(string const& fileName)
 {
   Record rec=CsaFile(fileName).getRecord();
-  PawnMaskState state(rec.getInitialState());
-  NumEffectState neState(state);
+  NumEffectState state(rec.getInitialState());
+  HashEffectState neState(state);
   const vector<osl::Move> moves=rec.getMoves();
 
-  typedef QuiescenceSearch<PawnMaskState,PieceEval> qsearch_t;
-  typedef QuiescenceSearch<NumEffectState,PieceEval> ne_qsearch_t;
+  typedef QuiescenceSearch<NumEffectState,PieceEval> qsearch_t;
+  typedef QuiescenceSearch<HashEffectState,PieceEval> hash_qsearch_t;
 
-  SimpleHashTable table;
+  SimpleHashTable table(100000,0,!isShortTest);
   qsearch_t qs(state, table);
-  ne_qsearch_t neqs(neState, table);
+  hash_qsearch_t hashqs(neState, table);
   PieceEval ev(state);
   for(unsigned int i=0;i<moves.size();i++)
   {
@@ -367,15 +377,19 @@ static void testIsEvalValueConsistent(string const& fileName)
     {
       const Position lastTo = getTo(moves[i-1]);
       const int val = qs.search(state.getTurn(), ev, lastTo);
-      const int neval = neqs.search(state.getTurn(), ev, lastTo);
+      const int neval = hashqs.search(state.getTurn(), ev, lastTo);
       if (val != neval)
       {
-	std::cerr << fileName << " " << i << "\n" << state;
+	if (! isShortTest)
+	  std::cerr << fileName << " " << i // << "\n" << state
+		    << "\n" << ev.getVal() << " " << val << " " << neval << "\n";
+	CPPUNIT_ASSERT_EQUAL(val, neval);
+	++error_count;
       }
     
-      CPPUNIT_ASSERT_EQUAL(val, neval);
       CPPUNIT_ASSERT(PieceEval::isEvalValueConsistent(val));
 
+      // CPPUNIT_ASSERT_EQUAL(val, neval);
       CPPUNIT_ASSERT(state.isConsistent(true));
       CPPUNIT_ASSERT(neState.isConsistent(true));
     }
@@ -397,6 +411,7 @@ void QuiescenceSearchTest::testEquality()
       break;
     ::testIsEvalValueConsistent("../data/kifdat/" + fileName);
   }
+  CPPUNIT_ASSERT_EQUAL(0, error_count);
 }
 
 /* ------------------------------------------------------------------------- */
