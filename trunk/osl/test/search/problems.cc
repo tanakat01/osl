@@ -62,6 +62,19 @@ const osl::Problem osl::problems1[] =
     "+\n",
     { "+0095KA", }
   },
+  {
+    "P1-KY-KE-GI-KI-OU-KI * -KE-KY\n"
+    "P2 * -HI *  *  * -GI * -KA * \n"
+    "P3-FU-FU-FU-FU-FU-FU * -FU-FU\n"
+    "P4 *  *  *  *  *  * -FU *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  * +FU *  *  *  *  *  * \n"
+    "P7+FU+FU * +FU+FU+FU+FU+FU+FU\n"
+    "P8 * +KA *  *  *  *  * +HI * \n"
+    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+    "+\n",
+    { "+8822UM", }
+  },
 };
 const int osl::numProblems1 = sizeof(osl::problems1)/sizeof(osl::Problem);
 
