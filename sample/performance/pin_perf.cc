@@ -85,13 +85,13 @@ void run(const char *filename)
       const PieceMask black_pins_naive = Pin::makeNaive(state, BLACK);
       const PieceMask white_pins_naive = Pin::makeNaive(state, WHITE);
       total_cycles_naive += clock_stop();
+      ++positions;
     }
     if (i >= moves.size())
       break;
     const Move move = moves[i++];
     ApplyMoveOfTurn::doMove(state, move);
   } 
-  positions += i;
   std::cerr << "p " << total_cycles << " / " << positions << " = " 
 	    << total_cycles/(double)positions << "\n";
   std::cerr << "n " << total_cycles_naive << " / " << positions << " = " 
