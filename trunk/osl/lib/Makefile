@@ -60,7 +60,7 @@ doAllMoves.o : $(OSL_INCLUDE_DIR)/doAllMoves.h $(OSL_INCLUDE_DIR)/state.h
 
 doAddEffectMoves.o : $(OSL_INCLUDE_DIR)/doAddEffectMoves.h $(OSL_INCLUDE_DIR)/state.h
 
-effect.o : $(OSL_INCLUDE_DIR)/effect.h
+effect.o : $(OSL_INCLUDE_DIR)/effect.h $(OSL_INCLUDE_DIR)/rotEagerEffect.h
 
 numBitmapEffect.o : $(OSL_INCLUDE_DIR)/effect.h $(OSL_INCLUDE_DIR)/effectPass.h $(OSL_INCLUDE_DIR)/numBitmapEffect.h
 

@@ -7,6 +7,7 @@
 #include "effectTest.h"
 #include <osl/numBitmapEffect.h>
 #include <osl/rotBitmapEffect.h>
+#include <osl/rotEagerEffect.h>
 
 using namespace osl;
 
@@ -54,9 +55,16 @@ void effectTest::setUp(){
   Record rec;
   irs.load(&rec);
   state=irs.getState();
+  RotEager<BitSimpleState> r(state);
+  std::cout << state;
+  std::cout << r;
 }
 
 void effectTest::testShow(){
+  std::cout << "ptypeOToDirMask= " << std::endl;
+  std::cout << ptypeOToDirMask;
+  //  std::cout << "maskTable= " << std::endl;
+  //  std::cout << maskTable;
   std::cout << "Ruke Mask=0x" << std::setbase(16) << PtypeTraits<RUKE>::moveMask << std::endl;
   std::cout << "Ruke Mask=0x" << std::setbase(16) << ptypeTable.getMoveMask(RUKE)<< std::endl;
   for(int i=PTYPEO_MIN;i<=PTYPEO_MAX;i++){
@@ -72,6 +80,9 @@ typedef EffectState<BitSimpleState,RotBitmap<BitSimpleState> > RotEffectState;
 void effectTest::testMove(){
   NumEffectState eState(state);
   std::cout << eState;
+  RotEager<BitSimpleState> r(state);
+  std::cout << state;
+  std::cout << r;
 #if 0
   // まずは，simple moveを
   // 先手玉を動かす
@@ -277,6 +288,7 @@ static void testFileSpeed(const std::string& fileName){
 }
 
 void effectTest::testSpeed(){
+#if 0
   std::ifstream ifs("./kifdat/FILES");
   while(!ifs.eof()){
     std::string fileName;
@@ -284,4 +296,5 @@ void effectTest::testSpeed(){
     if(fileName == "") break;
     testFileSpeed("./kifdat/" + fileName);
   }
+#endif
 }
