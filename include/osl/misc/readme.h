@@ -6,7 +6,7 @@
 namespace osl
 {
   /**
-   * 将棋には関係ないが必要なもの
+   * 特に将棋と関係ない基礎的なコード
    */
   namespace misc
   {
