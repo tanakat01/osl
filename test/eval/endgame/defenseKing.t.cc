@@ -14,6 +14,7 @@ class EndgameDefenseKingTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE(EndgameDefenseKingTest);
   CPPUNIT_TEST(testDirection);
   CPPUNIT_TEST(testStand);
+  CPPUNIT_TEST(testKing);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testStand();
@@ -24,9 +25,27 @@ public:
     // ·Ë¹á¤Ï²¼¤«¤é
     directionTest(KNIGHT, false);
   }
+  void testKing();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(EndgameDefenseKingTest);
+
+void EndgameDefenseKingTest::testKing()
+{
+  const Position p11(1,1);
+  const Position p19(1,9);
+  const Piece black_king11 = Piece::makeKing(BLACK, p11);
+  const Piece black_king19 = Piece::makeKing(BLACK, p19);
+  CPPUNIT_ASSERT(EvalTraits<BLACK>::betterThan
+		 (DefenseKing::valueOf(black_king11, black_king11),
+		  DefenseKing::valueOf(black_king19, black_king19)));
+
+  const Piece white_king11 = Piece::makeKing(WHITE, p11);
+  const Piece white_king19 = Piece::makeKing(WHITE, p19);
+  CPPUNIT_ASSERT(EvalTraits<WHITE>::betterThan
+		 (DefenseKing::valueOf(white_king19, white_king19),
+		  DefenseKing::valueOf(white_king11, white_king11)));
+}
 
 void EndgameDefenseKingTest::directionTest(Ptype ptype, bool up_is_better)
 {
