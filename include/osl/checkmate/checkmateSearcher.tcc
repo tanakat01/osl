@@ -371,18 +371,12 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     ApplyMoveWithPath<P>::doUndoMove(*state,path,bestMove->move,helper);
     check_assert(bestMove->record->isConfluence
 		 || (bestMove->record->parent == record));
-    if (isFinal(record->proofDisProof))
-    {
-      check_assert(record->finalByDominance);
+    if (record->finalByDominance)
       return;
-    }
     if (getProof(pdp) == 0)
     {
       if (! isPawnDropFoul(pdp, bestMove->move))
       {
-	if (record->bestMove == 0) // TODO: 誰が書きかえているか追及 2147棋譜 52手付近
-
-	  record->bestMove = bestMove;
 	check_assert(bestMove == record->bestMove);
 	(*record).template propagateCheckMate<P>(CheckMate); // CheckMate instead of NoEscape
 	CheckMateRecorder::setLeaveReason("checkmate found after move");
@@ -721,11 +715,8 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     check_assert(bestMove->record->isConfluence
 		 || (bestMove->record->parent == record)
 		 || record->finalByDominance);
-    if (isFinal(record->proofDisProof))
-    {
-      check_assert(record->finalByDominance); // TODO: 4638:95 付近
+    if (record->finalByDominance)
       return;
-    }
     if (getDisProof(bestMove->record->proofDisProof)==0)
     {
       record->twins.clear();

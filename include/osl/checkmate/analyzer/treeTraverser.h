@@ -25,11 +25,16 @@ namespace osl
 	RecordSet visited;
 	CheckStack analyzerStack;
 	unsigned int leaves;
+	/**
+	 * @see CheckTableAnalyzer::proofTreeSize
+	 */
+	unsigned int fake;
       public:
 	explicit TreeTraverser(TreeWriter&);
 
 	const RecordSet& getVisited() const { return visited; }
 	unsigned int getLeaves() const { return leaves; }
+	unsigned int getFake() const { return fake; }
 
 	void traverseOrNode(Move lastMove, const CheckHashRecord *record,
 			    const PathEncoding& path);

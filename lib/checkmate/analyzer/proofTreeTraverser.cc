@@ -33,6 +33,7 @@ ProofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
   if (record->moves.empty())
   {
     ++leaves;
+    ++fake;
     return;	// isProof で，前の手が逃げる手になっていなかった時とか
   }
   
@@ -53,6 +54,7 @@ ProofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
 
   const CheckMoveList& l = record->moves;
   // ここはOrNode なのでどれか一つを選ぶ
+  bool check_move_found = false;
   for (CheckMoveList::const_iterator p=l.begin(); p!=l.end(); ++p)
   {
     if (p->move == record->bestMove->move)
@@ -64,17 +66,26 @@ ProofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
       const PathEncoding newPath(path, p->move);
       const HashKey newKey = key.newHashWithMove(p->move);
       analyzerStack.push_back(CheckStackEntry(&*p, "P-AND", p->record, 
-						  newKey, newPath));
+					      newKey, newPath));
       ProofTreeTraverser::andNode(p->move, p->record, newKey, newPath);
       analyzerStack.pop_back();
       writer.decDepth();
-      return;		// (dis)proof found
+      check_move_found = true;
+    }
+    else if (p->record)
+    {
+      if (! isFinal(p->record->proofDisProof))
+	fake += getDisProof(p->record->proofDisProof);
+      // ここで disproof tree を探す? 再帰は必要か?
     }
   }
 
   // 証明に必要な指手を見つけられなかった
-  std::cerr << "corrupt proof tree\n";
-  throw CorruptCheckTable(record, "best move not found in proof or-node");
+  if (! check_move_found)
+  {
+    std::cerr << "corrupt proof tree\n";
+    throw CorruptCheckTable(record, "best move not found in proof or-node");
+  }
 }
 
 
@@ -105,6 +116,7 @@ ProofTreeTraverser::andNode(Move, const CheckHashRecord *record,
   if (record->finalByDominance)
   {
     ++leaves;
+    ++fake;
     writer.writeln("finalByDominance");
     return;
   }  
@@ -113,6 +125,7 @@ ProofTreeTraverser::andNode(Move, const CheckHashRecord *record,
   if (l.empty())
   {
     ++leaves;
+    ++fake;
     return;
   }
   

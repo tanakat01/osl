@@ -5,7 +5,7 @@
 #include <iostream>
 
 osl::checkmate::analyzer::
-TreeTraverser::TreeTraverser(TreeWriter& w) : writer(w), leaves(0)
+TreeTraverser::TreeTraverser(TreeWriter& w) : writer(w), leaves(0), fake(0)
 {
 }
 

@@ -16,7 +16,7 @@ namespace osl
       class ProofTreeTraverser : public TreeTraverser
       {
       public:
-	ProofTreeTraverser(TreeWriter&);
+	explicit ProofTreeTraverser(TreeWriter&);
 	~ProofTreeTraverser();
       protected:      
 	void orNode(Move m, const CheckHashRecord *record, const HashKey& key, 
