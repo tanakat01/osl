@@ -1,0 +1,17 @@
+/* check.cc
+ */
+#include "osl/category/check.h"
+
+namespace osl
+{
+  namespace category
+  {
+    DEF_CATEGORY_TABLE(PieceValueTable, Check);
+  }
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

@@ -1,0 +1,17 @@
+/* takeBack.cc
+ */
+#include "osl/category/takeBack.h"
+
+namespace osl
+{
+  namespace category
+  {
+    DEF_CATEGORY_TABLE(PieceValueTable, TakeBack);
+  }
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
