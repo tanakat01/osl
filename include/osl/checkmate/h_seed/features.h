@@ -16,7 +16,7 @@ namespace osl
       public:
 	virtual ~Features();
 	virtual void load(std::istream&)=0;
-	virtual void save(std::ostream&)=0;
+	virtual void save(std::ostream&) const=0;
 
 	virtual const stat::SparseInstance makeInstance() const=0;
 	virtual const char *name() const=0;
