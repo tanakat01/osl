@@ -24,6 +24,54 @@ namespace osl
       state.template forEachEffect<PlayerTraits<P>::opponent,StorePieceVector>
 	(effectTo, opponentPiecesStore);
     }
+    /** move 後に getTo(move) に利きのある駒を全て集める */
+    template <class State, Player P>
+    static void findEffectPiecesAfterMove(const State& state, Move move, 
+					  PieceVector& myPieces, 
+					  PieceVector& opponentPieces)
+    {
+      const Position from=getFrom(move);
+      const Position to=getTo(move);
+      {
+	// moveの結果目的のマスの利きが変わるのを調節
+	/** この部分は effectの種類によっては高速に求まるかもしれない */
+	Offset offset=to-from;
+	/** offsetからshortを求める */
+	/** knight moveは0にしたいが，directionTableには対応するものはない */
+	Offset shortOffset=directionTable.getShortOffsetNotKnight(offset);
+	// knightの場合は変わらない
+	if (shortOffset!=OFFSET_ZERO){
+	  Piece p;
+	  for (Position pos=from-shortOffset;isEmpty(p=state.getPieceAt(pos));
+	       pos-=shortOffset)
+	    ;
+	  if (isOnBoardBy<P>(p)){
+	    // 利きあり
+	    int moveMask=ptypeTable.getMoveMask(getPtype(p));
+	    Direction dir=directionTable.getLongDirection(shortOffset);
+	    if ((moveMask&dirToMask(dir))!=0){
+	      myPieces.push_back(p);
+	    }
+	  }
+	  else if (isOnBoardBy<PlayerTraits<P>::opponent>(p)){
+	    // 利きあり
+	    int moveMask=ptypeTable.getMoveMask(getPtype(p));
+	    Direction dir=directionTable.getLongDirection(-shortOffset);
+	    if ((moveMask&dirToMask(dir))!=0){
+	      opponentPieces.push_back(p);
+	    }
+	  }
+	}
+      }
+      StorePieceVector myPiecesStore(&myPieces), 
+	opponentPiecesStore(&opponentPieces);
+      Piece movePiece=state.getPieceAt(from);
+      state.template forEachEffectNotBy<P,StorePieceVector>
+	(to, movePiece,myPiecesStore);
+      state.template forEachEffect<PlayerTraits<P>::opponent,StorePieceVector>
+	(to, opponentPiecesStore);
+    }
+    
     /**
      * PieceVector をもとに取り返し値を計算する
      * 
@@ -108,13 +156,11 @@ namespace osl
      * moveの結果, 延びる効きがあるか
      */ 
     const Position from=getFrom(move);
-    int val=0; 
     const Position to=getTo(move);
+    int val=0; 
     /**
      * 現状で自分を除くすべての駒
      */
-    StorePieceVector myPiecesStore(&myPieces), 
-      opponentPiecesStore(&opponentPieces);
     if (isOffBoard(from)) // drop moveは簡単
     {
       TakeBackValue::findEffectPieces<State,P>(state, to, 
@@ -123,40 +169,8 @@ namespace osl
     else
     {
       val+=diffWithMove(state,move);
-      {
-	// moveの結果目的のマスの利きが変わるのを調節
-	/** この部分は effectの種類によっては高速に求まるかもしれない */
-	Offset offset=to-from;
-	/** offsetからshortを求める */
-	/** knight moveは0にしたいが，directionTableには対応するものはない */
-	Offset shortOffset=directionTable.getShortOffsetNotKnight(offset);
-	// knightの場合は変わらない
-	if (shortOffset!=OFFSET_ZERO){
-	  Piece p;
-	  for (Position pos=from-shortOffset;isEmpty(p=state.getPieceAt(pos));pos-=shortOffset);
-	  if (isOnBoardBy<P>(p)){
-	    // 利きあり
-	    int moveMask=ptypeTable.getMoveMask(getPtype(p));
-	    Direction dir=directionTable.getLongDirection(shortOffset);
-	    if ((moveMask&dirToMask(dir))!=0){
-	      myPieces.push_back(p);
-	    }
-	  }
-	  else if (isOnBoardBy<PlayerTraits<P>::opponent>(p)){
-	    // 利きあり
-	    int moveMask=ptypeTable.getMoveMask(getPtype(p));
-	    Direction dir=directionTable.getLongDirection(-shortOffset);
-	    if ((moveMask&dirToMask(dir))!=0){
-	      opponentPieces.push_back(p);
-	    }
-	  }
-	}
-      }
-      Piece movePiece=state.getPieceAt(from);
-      state.template forEachEffectNotBy<P,StorePieceVector>
-	(to, movePiece,myPiecesStore);
-      state.template forEachEffect<PlayerTraits<P>::opponent,StorePieceVector>
-	(to, opponentPiecesStore);
+      TakeBackValue::
+	findEffectPiecesAfterMove<State,P>(state, move, myPieces, opponentPieces);
     }
     /** pieceVectorに対するsortをする */
     myPieces.sort();
