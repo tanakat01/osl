@@ -107,7 +107,8 @@ error:
 	      << "\n" << filename << "\n";
   }
 close:
-  fclose(fp);
+  if (fp)
+    fclose(fp);
 }
 
 #endif /* _PROBTABLE_TCC */
