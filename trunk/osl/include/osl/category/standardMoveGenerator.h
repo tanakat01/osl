@@ -78,7 +78,7 @@ namespace osl
 						       CL(AddEffectToLastMove,
 							  CL(StandardClassifier,
 							     NullCategory
-							    )))))))))))))))))))   
+							    )))))))))))))))))))
       StandardMoveGenerator;
 
     /**
