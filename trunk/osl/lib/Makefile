@@ -65,7 +65,10 @@ OBJS = 	generateAddEffectMoves.o generateAllMoves.o generateEscapeMoves.o \
 	simpleCheckHashTable.o arrayCheckHashTable.o compositEvalHashEffectState.o\
 	limitToCheckCount.o checkmateSearcher.o checkMateRecorder.o \
 	captureEscapeMoveGen.o otherMoveGen.o tableAnalyzer.o  \
-	boardEffectState.o pieceVector.o proofDisProof.o otherProbTable.o
+	boardEffectState.o pieceVector.o proofDisProof.o otherProbTable.o \
+	$(PPAIR_OBJS)
+# 対戦では使わないので libosl からは分けるべき?
+PPAIR_OBJS = ppair/probability.o ppair/table.o
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
 # by kaneko@graco.c.u-tokyo.ac.jp
@@ -73,7 +76,7 @@ SRCS = $(patsubst %.o,%.cc,$(OBJS))
 GXX=g++
 
 .deps/%.d: %.cc
-	if [ ! -d .deps ]; then mkdir .deps; fi; \
+	if [ ! -d `dirname $@` ]; then mkdir -p `dirname $@`; fi; \
 	set -e; $(GXX) -MM $(CXXFLAGS) $< \
 		| sed 's/\($$*\)\.o[ :]*/\1.o $(subst /,\/,$@) : /g' > $@; \
 		  sync; [ -s $@ ] || rm -f $@
