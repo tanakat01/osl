@@ -11,7 +11,6 @@
 #include "osl/compositEvalHashEffectState.h"
 #include "osl/evalHashEffectState.h"
 #include "osl/category/standardMoveGenerator.h"
-#include "osl/real_time.h"
 
 osl::game_playing::
 MtdfPlayer::MtdfPlayer()	// TODO
@@ -73,7 +72,7 @@ MtdfPlayer::search(const GameState& state, Searcher& searcher, int seconds)
 					history.lastMove(),
 					deepening_step, initial_limit,
 					node_limit,
-					RealTime(seconds_for_this_move));
+					misc::RealTime(seconds_for_this_move));
   return best_move;
 }
 

@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* legalMoves.cc
  */
 #include "osl/utility/legalMoves.h"

@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 #include "osl/record/record.h"
 #include "osl/record/csaIOError.h"
 #include "osl/doUndoMoveLock.h"

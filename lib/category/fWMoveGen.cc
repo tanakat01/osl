@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* fWMoveGen.cc
  */
 #include "osl/category/fWMoveGen.h"

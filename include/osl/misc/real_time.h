@@ -7,6 +7,8 @@
 
 namespace osl
 {
+namespace misc
+{
   struct NoMoreTime : std::runtime_error
   {
     NoMoreTime() : std::runtime_error("time limit over")
@@ -86,9 +88,10 @@ namespace osl
       return ret;
     }
 
-    std::string getEnd() const;
+    const std::string getEnd() const;
   };
-}
+} // namespace misc
+} // namespace osl
 
 
 #endif //_REAL_TIME

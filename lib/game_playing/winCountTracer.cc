@@ -4,7 +4,7 @@
 #include "osl/game_playing/openingBookTracer.h"
 #include "osl/record/openingBook.h"
 #include "osl/stl/vector.h"
-#include "osl/random.h"
+#include "osl/misc/random.h"
 #include <iostream>
 
 osl::game_playing::

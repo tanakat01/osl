@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* SparseRegressionMultiplier.cc
  */
 #include "osl/stat/sparseRegressionMultiplier.h"

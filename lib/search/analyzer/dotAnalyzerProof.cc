@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* dotAnalyzerProof.cc
  */
 #include "osl/search/analyzer/dotAnalyzerProof.h"

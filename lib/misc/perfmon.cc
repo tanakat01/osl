@@ -1,20 +1,11 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* perfmon.cc
  */
-#include "osl/perfmon.h"
+#include "osl/misc/perfmon.h"
 #include <iostream>
 #include <iomanip>
 
-#ifdef HAVE_TSC
-unsigned long long osl::PerfMon::beg, osl::PerfMon::end;
-#else
-rusage osl::PerfMon::beg, osl::PerfMon::end;
-#endif
-
-void osl::clock_message(unsigned long long cycles,
-			const char *message,int loop)
+void osl::misc::PerfMon::message(unsigned long long cycles,
+				 const char *message,int loop)
 {
 #ifdef HAVE_TSC
   const char *unit = "clocks";
@@ -30,7 +21,7 @@ void osl::clock_message(unsigned long long cycles,
   std::cerr << std::endl;
 }
 
-osl::MeasureTimeLock::~MeasureTimeLock ()
+osl::misc::MeasureTimeLock::~MeasureTimeLock ()
 {
   timeval end;
   assert (0 == gettimeofday(&end, NULL));

@@ -6,15 +6,14 @@
 #include "osl/search/searchFramework.h"
 #include "osl/search/nullWindowSearch.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
+#include "osl/misc/real_time.h"
 #include "osl/moveLogProbVector.h"
 #include "osl/evalTraits.h"
-#include "osl/loki.h"
 #include "osl/applyMove.h"
 #include "osl/moveSorter.h"
 #include "osl/category/categoryList.h"
 #include "osl/moveLogProbSet.h"
 #include "osl/moveStack.h"
-#include "osl/real_time.h"
 
 // for ptypeEvalTable in setInitialGuess()
 #include "osl/pieceEval.h"
@@ -49,6 +48,7 @@ namespace osl
     public:
       typedef MTDF<State,MoveGenerator,Table,Recorder,Probabilities> mtdf_t;
       typedef NullWindowSearch<State,MoveGenerator,Table,Recorder,Probabilities> tester_t;
+      typedef misc::RealTime RealTime;
     private:
       State state;
       int lastF;
@@ -107,7 +107,8 @@ namespace osl
 				      const int step=100, 
 				      const int initialLimit=600,
 				      int nodeLimit=1600000,
-				      const RealTime& timer=RealTime(60));
+				      const misc::RealTime& timer
+				      =misc::RealTime(60));
 
     private:
       // トップレベルの大きな関数

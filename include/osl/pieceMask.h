@@ -2,7 +2,7 @@
 #define _PIECE_MASK_H
 #include "osl/config.h"
 
-#include "osl/mask.h"
+#include "osl/misc/mask.h"
 #if OSL_WORDSIZE == 64
 #  include "osl/pieceMask64.h"
 #elif OSL_WORDSIZE == 32

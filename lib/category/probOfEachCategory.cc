@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* probOfEachCategory.cc
  */
 #include "osl/category/probOfEachCategory.h"

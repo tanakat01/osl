@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* probTable.cc
  */
 #include "osl/category/probTable.h"

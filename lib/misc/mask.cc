@@ -1,4 +1,4 @@
-#include "osl/mask.h"
+#include "osl/misc/mask.h"
 #include <boost/static_assert.hpp>
 #include <iostream>
 #include <iomanip>
@@ -13,7 +13,7 @@ namespace osl
 #endif
 }
 
-std::ostream& osl::operator<<(std::ostream& os,const osl::mask_t& mask)
+std::ostream& osl::misc::operator<<(std::ostream& os,const osl::mask_t& mask)
 {
   return os << "mask(0x" << std::setbase(16) <<
     mask.value() << std::setbase(10) << ')';

@@ -1,6 +1,6 @@
 #ifndef _GENERATE_ALL_MOVES_H
 #define _GENERATE_ALL_MOVES_H
-#include "osl/loki.h"
+#include "osl/misc/loki.h"
 #include "osl/player.h"
 #include "osl/ptype.h"
 #include "osl/position.h"

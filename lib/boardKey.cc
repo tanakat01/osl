@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 #include "osl/boardKey.tcc"
 
 template struct osl::GeneralBoardKey<unsigned int,4>;

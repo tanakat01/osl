@@ -33,18 +33,19 @@ test-target: testBoard testSearch testAll testCategory testOpening
 update-lib:
 	cd $(OSL_HOME)/lib; $(MAKE)
 
-BOARD_OBJS = boardTest.o ptypeTest.o maskTest.o \
-	moveSorterTest.o playerTest.o pieceTest.o \
-	pieceMaskTest.o centering3x3.t.o neighboring8.t.o \
-	kanjiPrintTest.o fixedCapacityVectorTest.o compositEvalTest.o  \
-	piecePairEvalTest.o \
-	evalTest.o pieceEval.t.o pawnMaskState.t.o bitXmaskTest.o hashTest.o \
+BOARD_OBJS = board.t.o ptype.t.o mask.t.o \
+	moveSorter.t.o player.t.o piece.t.o \
+	pieceMask.t.o centering3x3.t.o neighboring8.t.o \
+	kanjiPrint.t.o fixedCapacityVector.t.o compositEval.t.o  \
+	piecePairEval.t.o \
+	eval.t.o pieceEval.t.o pawnMaskState.t.o bitXmask.t.o hash.t.o \
 	boardKey.t.o \
-	directionTest.o effectTest.o fixedProbabilityMovesTest.o \
-	carray.t.o carray2dTest.o moveMapTest.o pieceStand.t.o pieceStandIO.t.o \
-	progress.t.o moveOrder.t.o \
-	ptypeListTest.o moveStackTest.o effectUtil.t.o moveSignatureTest.o \
-	liberty8Test.o pathEncoding.t.o moveLogProbVector.t.o \
+	direction.t.o effect.t.o fixedProbabilityMoves.t.o \
+	carray.t.o carray2d.t.o moveMap.t.o pieceStand.t.o pieceStandIO.t.o \
+	progress/ptypeProgress.t.o \
+	moveOrder.t.o \
+	ptypeList.t.o moveStack.t.o effectUtil.t.o moveSignature.t.o \
+	liberty8.t.o pathEncoding.t.o moveLogProbVector.t.o \
 	repetitionCounter.t.o \
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
 	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
@@ -52,26 +53,26 @@ BOARD_OBJS = boardTest.o ptypeTest.o maskTest.o \
 	$(patsubst %.o,move_order/%.o,$(MOVE_ORDER_OBJS)) \
 	move_action/safeFilter.t.o \
 	$(patsubst %.o,utility/%.o,$(UTILITY_OBJS)) 
-RECORD_OBJS = csaTest.o recordTest.o kisenTest.o psn.t.o
-MOVE_GENERATOR_OBJS = allMovesTest.o addEffectTest.o captureTest.o \
-  escapeMovesTest.o promoteTest.o # addEffectWithoutEffectTest.o   
-MOVE_CLASSIFIER_OBJS = checkTest.o kingOpenMoveTest.o safeMoveTest.o \
+RECORD_OBJS = csa.t.o record.t.o kisen.t.o psn.t.o
+MOVE_GENERATOR_OBJS = allMoves.t.o addEffect.t.o capture.t.o \
+  escapeMoves.t.o promote.t.o # addEffectWithoutEffect.t.o   
+MOVE_CLASSIFIER_OBJS = check.t.o kingOpenMove.t.o safeMove.t.o \
 	pawnDropCheckmate.t.o attackDefenceAroundKing.t.o
 MOVE_ORDER_OBJS = promotion.t.o cheapPtype.t.o
 UTILITY_OBJS = pin.t.o additionalEffect.t.o unblockableCheck.t.o
 
-SEARCH_OBJS = mtdfTest.o problems.o simpleHashRecord.t.o \
-	searchRecorderTest.o simpleHashTableTest.o \
-	mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \
-	mtdfCaptureCheckIDTest.o mtdfdebug.o \
+SEARCH_OBJS = mtdf.t.o problems.o simpleHashRecord.t.o \
+	searchRecorder.t.o simpleHashTable.t.o \
+	mtdfSimpleHashTable.t.o mtdfIterativeDeepening.t.o \
+	mtdfCaptureCheckID.t.o mtdfdebug.o \
 	quiescenceSearch.t.o quiescenceRecord.t.o \
 	analyzer/dotAnalyzer.t.o analyzer/dotAnalyzerProof.t.o 
 CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
-	checkHashRecordTest.o oracleProverTest.o oracleDisproverTest.o \
+	checkHashRecord.t.o oracleProver.t.o oracleDisprover.t.o \
 	oracleProverLastMove.t.o proofPieces.t.o \
-	arrayCheckHashTableTest.o checkMoveGenerator.t.o \
+	arrayCheckHashTable.t.o checkMoveGenerator.t.o \
 	dominanceTable.t.o sameBoardList.t.o pawnCheckmateMoves.t.o \
-	checkmateSearcherTest.o checkmateSearcherArrayTable.t.o \
+	checkmateSearcher.t.o checkmateSearcherArrayTable.t.o \
 	checkmateSearcherPlain.t.o checkmateSearcherDominanceTable.t.o \
 	analyzer/proofTreeDepth.t.o \
 	h_estimator/nearKing24.t.o h_estimator/nearKing24Squared.t.o h_estimator/effectKing24.t.o \
@@ -85,7 +86,7 @@ GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o gnuShogiClient
 # hashBoardEffectCheckmate.t.o
 CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
 	standardMoveGenerator.t.o defense.t.o
-OPENING_OBJS = openingBookTest.o
+OPENING_OBJS = openingBook.t.o
 
 MISC_OBJS = alarm.t.o
 
@@ -103,17 +104,13 @@ SRCS = $(patsubst %.o,%.cc,$(OBJS))
 $(OSL_LIB_DIR)/libosl.a:
 	cd $(OSL_LIB_DIR); $(MAKE) libosl.a
 
-mt%Test: mt%Test.o $(OSL_LIB_DIR)/libosl.a testOne.o search/mtdfdebug.o search/problems.o
+mt%.t: mt%.t.o $(OSL_LIB_DIR)/libosl.a testOne.o search/mtdfdebug.o search/problems.o
 	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< search/mtdfdebug.o search/problems.o $(LDFLAGS) $(LOADLIBES) 
-%Test: %Test.o $(OSL_LIB_DIR)/libosl.a testOne.o
-	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< $(LDFLAGS) $(LOADLIBES) 
 %.t: %.t.o $(OSL_LIB_DIR)/libosl.a testOne.o
 	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< $(LDFLAGS) $(LOADLIBES) 
 # make binary forcibly adding -O0 flags so that gdb can well trace the program
-mt%Test.gdb: mt%Test.o $(OSL_LIB_DIR)/libosl.a mtdfdebug.cc
+mt%.t.gdb: mt%.t.o $(OSL_LIB_DIR)/libosl.a mtdfdebug.cc
 	$(CXX) $(CXXFLAGS) -o $@ -O0 testOne.cc mtdfdebug.cc $< $(LDFLAGS) $(LOADLIBES) 
-%Test.gdb: %Test.cc %Test.o $(OSL_LIB_DIR)/libosl.a
-	$(CXX) $(CXXFLAGS) -o $@ -O0 testOne.cc $< $(LDFLAGS) $(LOADLIBES) 
 %.t.gdb: %.t.cc %.t.o $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(CXXFLAGS) -o $@ -O0 testOne.cc $< $(LDFLAGS) $(LOADLIBES) 
 

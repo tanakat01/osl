@@ -5,12 +5,12 @@
 
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryTraits.h"
+#include "osl/misc/loki.h"
+#include "osl/move_classifier/pawnDropCheckmate.h"
+#include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move.h"
 #include "osl/moveVector.h"
 #include "osl/moveLogProbVector.h"
-#include "osl/loki.h"
-#include "osl/move_classifier/pawnDropCheckmate.h"
-#include "osl/move_classifier/moveAdaptor.h"
 #include <utility>
 
 // 後で何とかする

@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 #include "osl/checkmate/arrayCheckHashTable.h"
 #include <iostream>
 

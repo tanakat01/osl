@@ -5,6 +5,8 @@
 
 namespace osl
 {
+  namespace misc
+  {
   /**
    * non-0 の時に呼ぶべし.
    * やはりどう考えても遅い
@@ -23,7 +25,8 @@ namespace osl
     return 31+(mask0&0xfffffff0)+(mask1&0xfffffff8)+
       (mask2&0xfffffffc)+(mask3&0xfffffffe)+mask4;
   }
-}
+} // namespace misc
+} // namespace osl
 
 #endif /* _SLOWBSF_H */
 // ;;; Local Variables:

@@ -2,8 +2,8 @@
  */
 #ifndef _BOARD_KEY_TCC
 #define _BOARD_KEY_TCC
+#include "osl/misc/random.h"
 #include "osl/boardKey.h"
-#include "osl/random.h"
 
 template<typename T,size_t SIZE>
 osl::GeneralBoardKey<T,SIZE>::
@@ -15,9 +15,9 @@ GeneralBoardKey()
 template<typename T,size_t SIZE>
 void osl::GeneralBoardKey<T,SIZE>::setRandom()
 {
-  elements[0]=osl::Random<T>::getVal() & ~static_cast<T>(1);
+  elements[0]=misc::Random<T>::newValue() & ~static_cast<T>(1);
   for(size_t i=1;i<SIZE;i++)
-    elements[i]=osl::Random<T>::getVal();
+    elements[i]=misc::Random<T>::newValue();
 }
 
 template<typename BoardKeyBase>

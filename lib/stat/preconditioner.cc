@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* Preconditioner.cc
  */
 #include "osl/stat/preconditioner.h"

@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* ratio.cc
  */
 #include "osl/stat/ratio.h"

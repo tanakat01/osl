@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 #include "osl/moveLogProb.h"
 #include <iostream>
 #include <cassert>

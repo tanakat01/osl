@@ -3,6 +3,7 @@
 #ifndef _SIMPLE_STATE_H
 #define _SIMPLE_STATE_H
 
+#include "osl/misc/loki.h"
 #include "osl/direction.h"
 #include "osl/directionTable.h"
 #include "osl/ptype.h"
@@ -12,7 +13,6 @@
 #include "osl/effectContent.h"
 #include "osl/move.h"
 #include "osl/player.h"
-#include "osl/loki.h"
 #include "osl/handicap.h"
 #include "osl/carray.h"
 #include "osl/effect_action/pieceFilter.h"

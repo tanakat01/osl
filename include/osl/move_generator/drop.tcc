@@ -19,12 +19,12 @@ namespace osl
 
     template<class State>
     inline
-    bool isPawnMaskSet(State const& state,int x,EmptyType pawnMask,Int2Type<BLACK>){
+    bool isPawnMaskSet(State const& state,int x,misc::EmptyType pawnMask,Int2Type<BLACK>){
       return state.template isPawnMaskSet<BLACK>(x);
     }
     template<class State>
     inline
-    bool isPawnMaskSet(State const& state,int x,EmptyType pawnMask,Int2Type<WHITE>){
+    bool isPawnMaskSet(State const& state,int x,misc::EmptyType pawnMask,Int2Type<WHITE>){
       return state.template isPawnMaskSet<WHITE>(x);
     }
 
@@ -187,9 +187,9 @@ void osl::move_generator::Drop<State,Action>::
 generateMoves(const State& state,Action& action)
 {
   if(state.template hasPieceOnStand<P,PAWN>())
-    generateDropMovesPawn<P,EmptyType,true>(state,action,EmptyType());
+    generateDropMovesPawn<P,misc::EmptyType,true>(state,action,misc::EmptyType());
   else
-    generateDropMovesPawn<P,EmptyType,false>(state,action,EmptyType());
+    generateDropMovesPawn<P,misc::EmptyType,false>(state,action,misc::EmptyType());
 }
 
 template<class State,class Action>

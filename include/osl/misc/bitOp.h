@@ -1,9 +1,11 @@
-#ifndef _BITOP_H
-#define _BITOP_H
+#ifndef MISC_BITOP_H
+#define MISC_BITOP_H
 
 #include <cassert>
 namespace osl
 {
+  namespace misc
+  {
   /**
    * x86 bsf Ì¿Îá
    */
@@ -107,6 +109,7 @@ namespace osl
     return ((mask>>16)+mask)&0x3f;
   }
 #endif
+  } // namespace misc
 } // namespace osl
 #endif // _BITOP_H
 // ;;; Local Variables:

@@ -6,7 +6,7 @@
 #include "osl/move_action/store.h"
 #include "osl/move_classifier/check.h"
 #include "osl/record/csaString.h"
-#include "osl/perfmon.h"
+#include "osl/misc/perfmon.h"
 #include <iostream>
 using namespace osl;
 
@@ -45,14 +45,14 @@ int main(int argc,char **argv)
     generateMoves(state.getTurn(),state,store);
 
   int count = 0;
-  clock_start();
+  misc::PerfMon clock;
   for (size_t i=0; i<moves.size(); ++i)
   {
     if (move_classifier::Check<WHITE>::isMember
 	(state, moves[i].ptype(), moves[i].from(), moves[i].to()))
       ++count;
   }
-  clock_stop("total", moves.size());
+  clock.stop("total", moves.size());
   std::cerr << "checks " << count << " / " << moves.size() << "\n";
 }
 // ;;; Local Variables:

@@ -1,6 +1,6 @@
 #include "osl/pieceStand.h"
 #include "osl/ptypeTable.h"
-#include "osl/random.h"
+#include "osl/misc/random.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

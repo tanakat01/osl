@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* activityCount.cc
  */
 #include "osl/stat/activityCount.h"

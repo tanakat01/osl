@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* pawn.cc
  */
 #include "osl/category/pawn.h"

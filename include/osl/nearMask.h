@@ -1,9 +1,9 @@
 #ifndef _NEARMASKE_H
 #define _NEARMASKE_H
+#include "osl/misc/bitOp.h"
 #include "osl/ptypeTraits.h"
 #include "osl/direction.h"
 #include "osl/piece.h"
-#include "osl/bitOp.h"
 #include <iosfwd>
 
 namespace osl
@@ -81,7 +81,7 @@ namespace osl
      */
     int takeOneBit()
     {
-      return BitOp::takeOneBit(mask);
+      return misc::BitOp::takeOneBit(mask);
     }
     bool any() const { return mask; }
     unsigned int uintValue() const { return mask; }

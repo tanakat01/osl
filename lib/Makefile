@@ -41,7 +41,7 @@ CXXFLAGS = -DOSL_HOME=\"$(shell dirname `pwd`)\" $(CXXOPTFLAGS) $(OTHERFLAGS) \
 all : phony-mkdir update-headers
 	$(MAKE) libosl.a
 
-OBJS = 	trace.o boardKey.o \
+OBJS = 	boardKey.o \
 	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
 	$(patsubst %.o,move_classifier/%.o,$(MOVE_CLASSIFIER_OBJS)) \
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
@@ -53,13 +53,13 @@ OBJS = 	trace.o boardKey.o \
 	$(patsubst %.o,utility/%.o,$(UTILITY_OBJS)) \
 	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS)) \
 	stl/pool_allocator.o \
-	addEffectTable.o doUndoMoveLock.o perfmon.o ptypeList.o \
+	addEffectTable.o doUndoMoveLock.o ptypeList.o \
 	offset.o offset32.o pieceTable.o directionTable.o ptypeTable.o \
 	ptype.o position.o player.o bitXmask.o piece.o \
 	move.o direction.o  positionCompressor.o pieceMask.o \
-	numBitmapEffect.o kanjiPrint.o moveSorter.o \
-	hash.o random.o pieceEval.o centering3x3.o neighboring8.o \
-	progress.o csa_time.o real_time.o \
+	numBitmapEffect.o moveSorter.o \
+	hash.o pieceEval.o centering3x3.o neighboring8.o \
+	progress/ptypeProgress.o csa_time.o \
 	moveLogProb.o pawnMaskState.o evalHashEffectState.o \
 	moveStack.o \
 	numEffectState.o hashEffectState.o \
@@ -71,13 +71,14 @@ OBJS = 	trace.o boardKey.o \
 	pieceVector.o ptypeOPositionVector.o \
 	boardBitMask.o effectUtil.o \
 	signatureEffect.o nearMask.o \
-	liberty8.o liberty8Table.o tables.o mask.o repetitionCounter.o
+	liberty8.o liberty8Table.o tables.o repetitionCounter.o \
+	misc/mask.o misc/trace.o misc/real_time.o misc/random.o misc/perfmon.o 
 
 MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \
 	pieceOnBoard.o capture.o promote.o 
 MOVE_CLASSIFIER_OBJS = check.o safeMove.o kingOpenMove.o canAttackInNMoves.o
 RECORD_OBJS = record.o csa.o csaString.o kisen.o openingBook.o psn.o \
-	csaRecord.o compactBoard.o
+	csaRecord.o compactBoard.o kanjiPrint.o 
 SEARCH_OBJS = killerMoveTable.o searchRecorder.o \
 	simpleHashTable.o  quiescenceSearch.o validMove.o timeControl.o \
 	analyzer/dotAnalyzer.o analyzer/tableAnalyzer.o analyzer/recordSet.o \

@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* IterativeLinearSolver.cc
  */
 #include "osl/stat/iterativeLinearSolver.h"

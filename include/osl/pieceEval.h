@@ -3,11 +3,11 @@
 #ifndef _PIECEEVAL_H
 #define _PIECEEVAL_H
 
+#include "osl/misc/loki.h"
 #include "osl/piece.h"
 #include "osl/ptype.h"
 #include "osl/move.h"
 #include "osl/evalTraits.h"
-#include "osl/loki.h"
 #include "osl/carray.h"
 #include "osl/simpleState.h"
 #include <cassert>

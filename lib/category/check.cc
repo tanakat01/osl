@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* check.cc
  */
 #include "osl/category/check.h"

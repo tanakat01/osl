@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* proofTreeTraverser.cc
  */
 #include "osl/checkmate/analyzer/proofTreeTraverser.h"

@@ -1,7 +1,7 @@
 #ifndef _GENERATE_PIECE_MOVES_H
 #define _GENERATE_PIECE_MOVES_H
 #include "osl/move_action/concept.h"
-#include "osl/loki.h"
+#include "osl/misc/loki.h"
 #include "osl/player.h"
 #include "osl/ptype.h"
 #include "osl/position.h"

@@ -2,7 +2,7 @@
 #include "osl/checkmate/h_estimator/slowEval.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
-#include "osl/random.h"
+#include "osl/misc/random.h"
 #include "osl/applyMove.h"
 
 #include <cppunit/TestCase.h>

@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 #include "osl/record/kisen.h"
 #include "osl/record/csaIOError.h"
 #include "osl/applyMove.h"

@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* nearKing24Squared.cc
  */
 #include "osl/checkmate/h_estimator/nearKing24Squared.h"

@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 #include "osl/move_generator/promote.h"
 #include "osl/move_generator/promote.tcc"
 #include "osl/move_action/store.h"

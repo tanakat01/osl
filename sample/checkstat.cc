@@ -15,7 +15,7 @@
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 #include "osl/hashEffectState.h"
-#include "osl/perfmon.h"
+#include "osl/misc/perfmon.h"
 
 #include <boost/scoped_ptr.hpp>
 #include <string>
@@ -26,6 +26,7 @@
 
 using namespace osl;
 using namespace osl::checkmate;
+using namespace osl::misc;
 using osl::checkmate::analyzer::ProofTreeDepth;
 using record::csa::ICsaRecordStream;
 void usage(const char *prog)
@@ -217,10 +218,10 @@ void testWinOrLose(const char *curFilename,
   {
     // 相手から王手がかかっている
     unsigned short age = 0;
-    clock_start();
+    misc::PerfMon clock;
     const bool lose
       = searcher.template isLosingState<P>(limit, state, path, age);
-    totalCycles += clock_stop();
+    totalCycles += clock.stop();
 #if 0
     std::cerr << " done\n";
 #endif
@@ -286,11 +287,11 @@ void testWinOrLose(const char *curFilename,
   else
   {
     Move checkmateMove;
-    clock_start();
+    PerfMon clock;
     unsigned short age = 0;
     const bool win = searcher.
       template isWinningState<P>(limit, state, path, checkmateMove, age);
-    totalCycles += clock_stop();
+    totalCycles += clock.stop();
 #if 0
     std::cerr << " done\n";
 #endif
@@ -369,12 +370,12 @@ void search(const char *filename)
     testWinOrLose<WHITE,searcher_t>(filename, searcher, state, limit);
 
 
-  clock_message(totalCycles, "total ", 
-		searcher.searcher(BLACK).getTotalNodeCount()
-		+ searcher.searcher(WHITE).getTotalNodeCount());
-  clock_message(totalCycles, "unique", 
-		searcher.getTable(BLACK).size()
-		+ searcher.getTable(WHITE).size());
+  PerfMon::message(totalCycles, "total ", 
+		   searcher.searcher(BLACK).getTotalNodeCount()
+		   + searcher.searcher(WHITE).getTotalNodeCount());
+  PerfMon::message(totalCycles, "unique", 
+		   searcher.getTable(BLACK).size()
+		   + searcher.getTable(WHITE).size());
 }
 
 

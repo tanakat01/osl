@@ -1,7 +1,6 @@
 #ifndef _GENERATE_DROP_MOVES_H
 #define _GENERATE_DROP_MOVES_H
 
-#include "osl/loki.h"
 #include "osl/player.h"
 #include "osl/ptype.h"
 #include "osl/position.h"

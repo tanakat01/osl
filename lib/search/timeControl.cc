@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* timeControl.cc
  */
 #include "osl/search/timeControl.h"

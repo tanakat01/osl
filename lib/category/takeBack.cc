@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* takeBack.cc
  */
 #include "osl/category/takeBack.h"

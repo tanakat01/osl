@@ -1,7 +1,7 @@
-/* progress.t.cc
+/* ptypeProgress.t.cc
  */
 
-#include "osl/progress.h"
+#include "osl/progress/ptypeProgress.h"
 #include "osl/applyMove.h"
 #include "osl/pawnMaskState.h"
 #include "osl/record/csaRecord.h"
@@ -11,20 +11,21 @@
 #include <iostream>
 #include <fstream>
 
-class ProgressTest : public CppUnit::TestFixture 
+class PtypeProgressTest : public CppUnit::TestFixture 
 {
-  CPPUNIT_TEST_SUITE(ProgressTest);
+  CPPUNIT_TEST_SUITE(PtypeProgressTest);
   CPPUNIT_TEST(testConsistent);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testConsistent();
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(ProgressTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(PtypeProgressTest);
 
 using namespace osl;
+using namespace osl::progress;
 
-void ProgressTest::testConsistent()
+void PtypeProgressTest::testConsistent()
 {
   extern bool isShortTest;
   std::ifstream ifs(CSAFILES "/FILES");
@@ -44,12 +45,12 @@ void ProgressTest::testConsistent()
     Record rec=CsaFile(full_filename).getRecord();
     PawnMaskState state(rec.getInitialState());
     const vector<osl::Move> moves=rec.getMoves();
-    Progress incremental(state);
+    PtypeProgress incremental(state);
     for (size_t i=0; i<moves.size(); ++i)
     {
       ApplyMoveOfTurn::doMove(incremental, state, moves[i]);
       ApplyMoveOfTurn::doMove(state, moves[i]);
-      const Progress batch(state);
+      const PtypeProgress batch(state);
       CPPUNIT_ASSERT_EQUAL(incremental, batch);
     }
   }

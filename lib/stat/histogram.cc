@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* histogram.cc
  */
 #include "osl/stat/histogram.h"

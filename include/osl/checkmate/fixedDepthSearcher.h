@@ -5,7 +5,6 @@
 #include "osl/move.h"
 #include "osl/simpleState.h"
 #include "osl/checkmate/proofDisproof.h"
-#include "osl/loki.h"
 
 namespace osl
 {

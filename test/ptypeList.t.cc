@@ -1,6 +1,6 @@
 #include "osl/ptypeList.h"
 #include "osl/ptypeList.tcc"
-#include "osl/loki.h"
+#include "osl/misc/loki.h"
 #include <iostream>
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
