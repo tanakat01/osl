@@ -33,6 +33,7 @@ namespace osl
 
 osl::PieceStand::
 PieceStand(Player pl, const SimpleState& state)
+  : flags(0)
 {
   for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
   {

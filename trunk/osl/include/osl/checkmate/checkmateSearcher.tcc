@@ -314,8 +314,8 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
 
     if (! bestMove->record)
     {
-      CheckTableUtil::allocateRecord(bestMove->move, bestMove->record, table,
-				     state->getHash(), path, record);
+      CheckTableUtil::allocateNext(bestMove->move, bestMove->record, table,
+				   state->getHash(), path, record);
       if (bestMove->record->isVisited
 	  || bestMove->findLoop(path, table.getTwinTable())
 	  || isPawnDropFoul(bestMove->record->proofDisproof, 
@@ -337,6 +337,7 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
       if (record->bestMove == 0)
 	record->bestMove = bestMove;
       check_assert(bestMove == record->bestMove);
+      check_assert(bestMove->record->hasProofPieces());
       record->setProofPieces(ProofPieces::attack(bestMove->move, bestMove->record->proofPieces()));
       (*record).template propagateCheckmate<P>(Checkmate);
       CheckmateRecorder::setLeaveReason("checkmate found");
@@ -387,6 +388,7 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
 	if (record->bestMove == 0) // TODO: 2057:72
 	  record->bestMove = bestMove;
 	check_assert(bestMove == record->bestMove);
+	check_assert(bestMove->record->hasProofPieces());
 	record->setProofPieces(ProofPieces::attack(bestMove->move, bestMove->record->proofPieces()));
 	(*record).template propagateCheckmate<P>(Checkmate); // Checkmate instead of NoEscape
 	CheckmateRecorder::setLeaveReason("checkmate found after move");
@@ -429,7 +431,7 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
 	  if (! p->record)
 	  {
 	    p->flags.unset(MoveFlags::NoPromote); // 一つだけ候補に加える
-	    CheckTableUtil::allocateRecord
+	    CheckTableUtil::allocateNext
 	      (p->move, p->record, table, state->getHash(), path, record);
 #ifdef DISPROOF_SIMULATION
 	    DefenseSimulation<P>::disproofNoPromote(*state, path, record,
@@ -623,7 +625,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
 	  {
 	    if (! p->record)
 	    {
-	      CheckTableUtil::allocateRecord
+	      CheckTableUtil::allocateNext
 		(p->move, p->record, table, state->getHash(), path, record);
 	    }
 #ifdef PROOF_SIMULATION
@@ -656,8 +658,8 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
 
     if (! bestMove->record)
     {
-      CheckTableUtil::allocateRecord(bestMove->move, bestMove->record, table,
-				     state->getHash(), path, record);
+      CheckTableUtil::allocateNext(bestMove->move, bestMove->record, table,
+				   state->getHash(), path, record);
       if ((! bestMove->record->isVisited)
 	  && (! bestMove->findLoop(path, table.getTwinTable()))
 	  && getDisproof(bestMove->record->proofDisproof)
@@ -771,9 +773,12 @@ hasCheckmateMove(State& s, const PathEncoding& rootPath,
   CheckHashRecord *record = table.find(state->getHash());
   if (! record)
   {
+    const PieceStand white_stand(WHITE, *state);
+
     CheckHashRecord *root = table.root();
     root->distance = path.getDepth()-1;
-    CheckTableUtil::allocateRecord(record, table, state->getHash(), path, root);
+    CheckTableUtil::allocate(record, table, state->getHash(), white_stand,
+			     path, root);
   }
   if (isFinal(record->proofDisproof))
   {
@@ -849,12 +854,14 @@ hasEscapeMove(State& s, const PathEncoding& rootPath,
   CheckHashRecord *record = table.find(state->getHash());
   if (! record)
   {
+    const PieceStand white_stand(WHITE, *state);
     CheckHashRecord *root = table.root();
     root->distance = path.getDepth()-1;
     root->moves.clear();
     root->moves.push_back(CheckMove(lastMove));
     root->bestMove = &*root->moves.begin();
-    CheckTableUtil::allocateRecord(record, table, state->getHash(), path, root);
+    CheckTableUtil::allocate(record, table, state->getHash(), white_stand,
+			     path, root);
   }
   if (isFinal(record->proofDisproof))
   {

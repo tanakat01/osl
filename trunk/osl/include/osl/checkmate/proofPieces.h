@@ -49,7 +49,8 @@ namespace osl
 	for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
 	{
 	  const Ptype ptype = PieceStand::order[i];
-	  if (! state.hasPieceInStand(alt(attacker), ptype))
+	  if ((! state.hasPieceInStand(alt(attacker), ptype))
+	      && (state.hasPieceInStand(attacker, ptype)))
 	  {
 	    const int max 
 	      = ptypeTable.getIndexLimit(ptype) - ptypeTable.getIndexMin(ptype);

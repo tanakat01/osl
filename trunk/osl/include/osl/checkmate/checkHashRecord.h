@@ -74,7 +74,7 @@ namespace osl
       TwinList twins;
     private:
       /** 現在の局面の持駒 */
-      PieceStand black_stand;
+      PieceStand black_stand, white_stand;
       /** 証明駒: 詰の場合のみセットされる */
       PieceStand proof_pieces;
     public:
@@ -89,6 +89,10 @@ namespace osl
       bool useMaxInsteadOfSum;
       /** 探索中に書き換えられる */
       bool isVisited;
+    private:
+      /** proof pieces をセットしたら真. */
+      bool valid_proof_pieces;
+    public:
       /** proofDisproof の初期値. 優越関係が見つかったら上書きされる */
       static ProofDisproof initialProofDisproof() 
       {
@@ -99,15 +103,16 @@ namespace osl
 	  bestMove(0), parent(0), final_by_dominance(0), sameBoards(0),
 	  proofSimulation(0), disproofSimulation(0),
 	  distance(0), isConfluence(false),
-	  useMaxInsteadOfSum(false), isVisited(false)
+	  useMaxInsteadOfSum(false), isVisited(false), valid_proof_pieces(false)
       {
       }
-      explicit CheckHashRecord(PieceStand stand)
+      CheckHashRecord(PieceStand black, PieceStand white)
 	: proofDisproof(initialProofDisproof()), bestResultInSolved(BottomPdp),
 	  bestMove(0), parent(0), final_by_dominance(0), sameBoards(0),
-	  proofSimulation(0), disproofSimulation(0), black_stand(stand),
+	  proofSimulation(0), disproofSimulation(0),
+	  black_stand(black), white_stand(white),
 	  distance(0), isConfluence(false),
-	  useMaxInsteadOfSum(false), isVisited(false)
+	  useMaxInsteadOfSum(false), isVisited(false), valid_proof_pieces(false)
       {
       }
       ~CheckHashRecord();
@@ -115,6 +120,10 @@ namespace osl
       void setFinalByDominance(const CheckHashRecord *dominance) 
       { 
 	check_assert((dominance == 0) || dominance->final_by_dominance == 0);
+	// 証明駒をセットしてから
+	check_assert((dominance == 0) 
+		     || (! isCheckmateSuccess(dominance->proofDisproof))
+		     || valid_proof_pieces);
 	final_by_dominance = dominance;
       }
 
@@ -123,11 +132,19 @@ namespace osl
 	return final_by_dominance;
       }
       const PieceStand blackStand() const { return black_stand; }
+      const PieceStand whiteStand() const { return white_stand; }
       void setProofPieces(PieceStand new_stand)
       {
+	assert(! valid_proof_pieces);
+	valid_proof_pieces = true;
 	proof_pieces = new_stand;
       }
-      const PieceStand proofPieces() const { return proof_pieces; }
+      bool hasProofPieces() const { return valid_proof_pieces; }
+      const PieceStand proofPieces() const 
+      {
+	assert(valid_proof_pieces);
+	return proof_pieces; 
+      }
       bool hasBestMove() const { return bestMove; }
       CheckMove* getBestMove()
       {

@@ -15,33 +15,57 @@ namespace osl
     {
       template <class Table>
       static
-      void allocateRecord(CheckHashRecord*& record, Table& table, 
-			  const HashKey& key, const PathEncoding& path,
-			  CheckHashRecord *parent)
+      void allocate(CheckHashRecord*& record, Table& table, 
+		    const HashKey& key, PieceStand white_stand,
+		    const PathEncoding& path,
+		    CheckHashRecord *parent)
       {
 	check_assert(record == 0);
-	record = table.allocate(key, path);
+	record = table.allocate(key, white_stand, path);
 	if (! record->parent)
 	{
 	  record->parent = parent;
 	  record->distance = parent->distance+1;
 	}
       }
+
+      static PieceStand nextStand(Player pl, PieceStand prev, Move move)
+      {
+	PieceStand result = prev;
+	if (getPlayer(move) == pl)
+	{
+	  if (const Ptype ptype = getCapturePtype(move))
+	  {
+	    result.add(unpromote(ptype));
+	  }
+	  else if (isOffBoard(getFrom(move)))
+	  {
+	    const Ptype ptype = getPtype(move);
+	    check_assert(prev.get(ptype));
+	    result.sub(ptype);
+	  }
+	}
+	return result;
+      }
+
       /**
        * keyBefore と pathBefore に nextMove を指した後のものにしてから
        * record を確保する
        */
       template <class Table>
       static
-      void allocateRecord(Move nextMove, 
-			  CheckHashRecord*& record, Table& table, 
-			  const HashKey& keyBefore, 
-			  const PathEncoding& pathBefore,
-			  CheckHashRecord *parent)
+      void allocateNext(Move next_move, 
+			CheckHashRecord*& record, Table& table, 
+			const HashKey& key_before, 
+			const PathEncoding& path_before,
+			CheckHashRecord *parent)
       {
-	return allocateRecord(record, table, 
-			      keyBefore.newHashWithMove(nextMove), 
-			      PathEncoding(pathBefore, nextMove), parent);
+	assert(parent);
+	const PieceStand white_stand = nextStand(WHITE, parent->whiteStand(),
+						 next_move);
+	return allocate(record, table, key_before.newHashWithMove(next_move), 
+			white_stand,
+			PathEncoding(path_before, next_move), parent);
       }
     };
 

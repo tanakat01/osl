@@ -402,6 +402,7 @@ selectBestDefenseMove(const PathEncoding& path,
 template <osl::Player Attacker>
 void osl::checkmate::CheckHashRecord::propagateCheckmateRecursive()
 {
+  assert(valid_proof_pieces);
 #ifdef CHECKMATE_DEBUG
   static stat::Ratio ratio("propagateCheckmate");
   if ((! moves.empty()) && (getPlayer(moves.begin()->move) == Attacker))
@@ -415,28 +416,22 @@ void osl::checkmate::CheckHashRecord::propagateCheckmateRecursive()
   {
     if (p->blackStand() == black_stand)
       continue;
-    if (p->blackStand().template hasMoreThan<Attacker>(black_stand))
+    const PieceStand& attack_stand 
+      = (Attacker == BLACK) ? p->black_stand : p->white_stand;
+    if (attack_stand.template hasMoreThan<BLACK>(proof_pieces))
     {
 #ifdef CHECKMATE_DEBUG
       ratio.add(getProof(p->proofDisproof));
 #endif    
-      check_assert(getDisproof(p->proofDisproof) || 
-		   (p->proofDisproof==LoopDetection)); // GHI
+      check_assert(getDisproof(p->proofDisproof));
       if (getProof(p->proofDisproof))
       {
 	check_assert(p->final_by_dominance == 0);
-	p->final_by_dominance = this;
+	p->setProofPieces(proofPieces());
+	p->setFinalByDominance(this);
 	p->bestMove = bestMove;
 	p->proofDisproof = proofDisproof;
       }
-    }
-    else
-    {
-      // TODO: 本当はsimulation でなくて証明駒で充分
-#ifdef CHECKMATE_DEBUG
-      if (! isFinal(p->proofDisproof))
-#endif
-	p->proofSimulation = this;
     }
   }
 }
@@ -542,6 +537,8 @@ void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dump_depth) con
      << " bestMove " << &*(bestMove);
   if (bestMove)
     os << " " << bestMove->move << " " << bestMove->record;
+  if (hasProofPieces())
+    os << " pp " << proof_pieces;
   os << "\n";
   if (final_by_dominance)
   {
