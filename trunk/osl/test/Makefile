@@ -89,7 +89,8 @@ Q_SEARCH_OBJS = $(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
 	$(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS))
 Q_CATEGORY_OBJS = $(patsubst %.o,category/%.o,$(CATEGORY_OBJS))
 
-OBJS = testAll.o $(BOARD_OBJS) $(Q_SEARCH_OBJS) $(Q_CATEGORY_OBJS)
+TEST_OBJS = $(BOARD_OBJS) $(Q_SEARCH_OBJS) $(Q_CATEGORY_OBJS)
+OBJS = testAll.o $(TEST_OBJS)
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
 mt%Test: mt%Test.o $(OSL_LIB_DIR)/libosl.a testOne.o search/mtdfdebug.o search/problems.o
@@ -110,6 +111,9 @@ mt%Test.gdb: mt%Test.o $(OSL_LIB_DIR)/libosl.a mtdfdebug.cc
 
 testAll: $(OBJS) $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(LDFLAGS) -o $@ $(OBJS) $(LOADLIBES) 
+testLong: testOne.o $(TEST_OBJS) $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(LDFLAGS) -o $@ testOne.o $(TEST_OBJS) $(LOADLIBES) 
+
 testBoard: $(BOARD_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(LDFLAGS) -o $@ $(BOARD_OBJS) testAll.o  $(LOADLIBES) 
 testSearch: $(Q_SEARCH_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a

@@ -5,10 +5,10 @@
 
 #include "osl/config.h"
 #include "osl/mask.h"
-// バグを直してから
 #ifdef FAST_INT64
-//#define USE_HASHKEY64
-#define USE_HASHKEY_MIX
+// バグを直してから
+// #define USE_HASHKEY64
+// #define USE_HASHKEY_MIX
 #endif
 
 #ifdef USE_HASHKEY_MIX

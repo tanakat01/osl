@@ -85,7 +85,7 @@ namespace osl
       assert(i<v.capacity()); 
       return v[i]; 
     }
-    size_t size() const
+    unsigned int size() const
     {
       return v.capacity();
     }

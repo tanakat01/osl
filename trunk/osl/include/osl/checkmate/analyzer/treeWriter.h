@@ -41,9 +41,8 @@ namespace osl
 	/**
 	 * move から帰った時に呼ばれる
 	 */
-	virtual void showMove(const CheckHashRecord *from,
-			      const CheckMove& move,
-			      int tree_size, int leaf_size) {}
+	virtual void showMoveAfter(const CheckHashRecord *from,
+				   const CheckMove& move) {}
 	virtual void showMoves(const MoveVector& moves) {}
 	virtual void writeln(const char *msg) {}
       };

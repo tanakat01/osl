@@ -82,8 +82,8 @@ namespace osl
       assert(i<2);
       return v[i]; 
     }
-    int size() const{
-      return 2;
+    unsigned int size() const{
+      return v.capacity();
     }
     void setRandom(){
       v[0]=(((unsigned long long)mtRandom()&0xffffffffuLL)<<32)|
