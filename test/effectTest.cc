@@ -52,10 +52,10 @@ void effectTest::testMove(){
   std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
   // gold¤òput
-  eState.doPutMove(newPosition(1,8),GOLD);
+  eState.doPutMove(newPosition(2,9),GOLD);
   std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
-  eState.undoPutMove(newPosition(1,8),GOLD);
+  eState.undoPutMove(newPosition(2,9),GOLD);
   std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
   eState.undoSimpleMove(newPosition(1,6),newPosition(2,8),0x80000);
