@@ -23,11 +23,7 @@ namespace osl {
   template<class State>
   class NumSimpleEffectTable{
   protected:
-#if 0
-    NumBitmapEffect effects[POSITION_SIZE];
-#else
     CArray<NumBitmapEffect, POSITION_SIZE> effects;
-#endif
   public:
     template<Player P,Ptype T,Direction Dir>
     inline void xorEffectShort(Position pos,int num){
@@ -99,11 +95,7 @@ namespace osl {
     friend class ApplyDoUndoSimpleMove<NumSimpleEffect>;
     friend class ApplyDoUndoCaptureMove<NumSimpleEffect>;
     friend class ApplyDoUndoDropMove<NumSimpleEffect>;
-#if 0
-    PieceMask onBoardMask[2];
-#else
     CArray<PieceMask,2> onBoardMask;
-#endif
   public:
     PieceMask& getOnBoardMaskRef(Player p) {
       return onBoardMask[playerToIndex(p)];

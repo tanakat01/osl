@@ -227,11 +227,7 @@ class PieceMask{
     mask[index]=val;
   }
   // private:
-#if 0
-  unsigned int mask[2];
-#else
   CArray<unsigned int,2> mask;
-#endif
 };
  bool operator==(const PieceMask &m1, const PieceMask &m2);
 
@@ -241,11 +237,7 @@ std::ostream& operator<<(std::ostream& os,const PieceMask pieceMask);
 
 class NumTable{
  private:
-#if 0
-  Ptype ptypes[PIECE_SIZE];
-#else
   CArray<Ptype, PIECE_SIZE> ptypes;
-#endif
   template<Ptype T>
   void initPtype();
  public:

@@ -21,11 +21,7 @@ namespace osl{
   
   class PtypeOToEffectPass{
   protected:
-#if 0
-    EffectPass masks[PTYPEO_SIZE];
-#else
     CArray<EffectPass, PTYPEO_SIZE> masks;
-#endif
   public:
     PtypeOToEffectPass(){
       init();

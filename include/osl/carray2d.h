@@ -7,26 +7,26 @@
 
 namespace osl
 {
-  template <typename Array, typename T>
+  template <typename T, size_t Capacity2>
   struct CArray2dProxy
   {
-    typedef Array array_t;
-    // ここを T* にしても遅い
-    array_t& a;
-    size_t i;
-    CArray2dProxy(array_t *ia, size_t ii) : a(*ia), i(ii)
+    T* a;
+    explicit CArray2dProxy(T *ia) : a(ia)
     {
     }
     T& operator[](size_t j) const
     {
-      return a(i,j);
+      assert(j < Capacity2);
+      return a[j];
     }
   };
 
   /**
    * CArray の2次元版
    *
-   * 1次元 と違ってなかなか速いものを作れない
+   * [][] でアクセスすると普通の2次元配列とは生成されるコードがちょっと違う
+   * (see junk/multi_array.cc)
+   * operator()(i,j) ならもちろん全く同じ
    */
   template <typename T, size_t Capacity1, size_t Capacity2>
   class CArray2d
@@ -34,13 +34,13 @@ namespace osl
     T elements[Capacity1][Capacity2];
   public:
     typedef CArray2d<T,Capacity1,Capacity2> array_t;
-    typedef CArray2dProxy<array_t,T> proxy_t;
-    typedef CArray2dProxy<const array_t, const T> const_proxy_t;
+    typedef CArray2dProxy<T,Capacity2> proxy_t;
+    typedef CArray2dProxy<const T,Capacity2> const_proxy_t;
     
     const proxy_t operator[] (size_t i) 
     {
       assert(i < Capacity1);
-      return proxy_t(this,i);
+      return proxy_t(elements[i]);
     }
     T& operator()(size_t i, size_t j)
     {
@@ -52,7 +52,7 @@ namespace osl
     const const_proxy_t operator[] (size_t i) const
     {
       assert(i < Capacity1);
-      return const_proxy_t(this,i);
+      return const_proxy_t(elements[i]);
     }
     const T& operator()(size_t i, size_t j) const
     {
