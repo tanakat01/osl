@@ -7,8 +7,10 @@
 CXX      = g++
 # CXX = icc
 #
-#DEBUG = true
-
+ifdef RELEASE
+else
+DEBUG = true
+endif
 
 INCLUDES = -I$(OSL_ADD_INCLUDE_DIR)
 # INCLUDES =  -I/usr/local/lib/glib/include -I/usr/lib/glib/include -I/usr/include/gtk-1.2/ -I/usr/include/glib-1.2/
@@ -27,8 +29,9 @@ else
 ifdef DEBUG
 PROF = -pipe -Wall -O -g -DDEBUG # -Wno-non-template-friend
 else
-PROF = -pipe -Wall -Wno-non-template-friend -O6 -march=athlon -fomit-frame-pointer -finline-limit=600 -DNDEBUG
-# PROF = -Wall -Wno-non-template-friend -O6 -march=athlon -fomit-frame-pointer -freg-struct-return -finline-limit=600 -DNDEBUG
+PROF = -pipe -Wall -Wno-non-template-friend -O6 -march=athlon -fomit-frame-pointer -finline-limit=2000 -DNDEBUG
+#-finline-limit=600
+# PROF = -Wall -Wno-non-template-friend -O6 -march=athlon -fomit-frame-pointer -freg-struct-return -DNDEBUG
 # PROF = -Wall -Wno-non-template-friend -O3 -finline-limit=9600 -DNDEBUG
 endif
 L_FLAGS =  -L/usr/local/lib
