@@ -36,6 +36,16 @@ namespace osl
 	}
       }
     };
+    inline bool operator==(const CheckMove& l, const CheckMove& r)
+    {
+      if (l.move == r.move)
+      {
+	assert(l.record == r.record);
+	return true;
+      }
+      assert(l.record != r.record);
+      return false;
+    }
   } // namespace checkmate
 } // namespace osl
 

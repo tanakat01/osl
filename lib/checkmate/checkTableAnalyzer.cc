@@ -4,9 +4,8 @@
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/checkMoveList.h"
 #include "osl/checkmate/checkStack.h"
+#include "osl/checkmate/proofDisProof.h"
 #include "osl/moveVector.h"
-// isPawnDropFoul のためだけなので分離したほうが良いかも
-#include "osl/checkmate/checkmateSearcher.h"
 #include <set>
 #include <map>
 #include <string>
@@ -44,6 +43,9 @@ namespace osl
       case PawnCheckMate:
 	os << "PawnCheckMate";
 	break;
+      case LoopDetection:
+	os << "LoopDetection";
+	break;
       default:
 	os << "(" << getProof(pdp) << "," << getDisProof(pdp) << ")";
       }
@@ -76,10 +78,13 @@ namespace osl
 	  }
 	  os << "\n";
 	}
-	void showMove(Move m)
+	void showMove(const CheckMove& m)
 	{
 	  os << header() << ' ';
-	  csaShow(os, m);
+	  csaShow(os, m.move);
+	  os << " ";
+	  if (m.record)
+	    fancyShow(os, m.record->proofDisProof);
 	  os << "\n";
 	}
 	void showMoveAndRecord(Move m, const CheckHashRecord *record)
@@ -262,8 +267,9 @@ namespace osl
       {
 	if (writer)
 	{
-	  assert(record->isConfluence);
 	  writer->writeln("confluence");
+	  if (! record->isConfluence)
+	    writer->writeln("UNRECOGNIZED confluence!");
 	}
 	return;
       }
@@ -288,7 +294,10 @@ namespace osl
       if (isProof)
 	throw CorruptCheckTable(record, "best move not fond in or-node");
       else
+      {
 	std::cerr << "GHI or possible bug!\n";
+	std::cerr << "current stack was \n" << checkAnalyzeStack;
+      }
     }
 
 
@@ -304,7 +313,7 @@ namespace osl
 	  continue;
 	if (writer)
 	{
-	  writer->showMove(p->move);
+	  writer->showMove(*p);
 	  writer->incDepth();
 	}
 	checkAnalyzeStack.push_back(CheckStackEntry(&*p, "OR", p->record));
@@ -327,7 +336,7 @@ namespace osl
 	for (CheckMoveList::const_iterator p=record->upwardMoves.begin(); 
 	     p!=record->upwardMoves.end(); ++p)
 	{
-	  writer->showMove(p->move);
+	  writer->showMove(*p);
 	}
 	writer->writeln("possible BUG\n");
       }
@@ -369,7 +378,7 @@ namespace osl
 	{
 	  if (writer)
 	  {
-	    writer->showMove(p->move);
+	    writer->showMove(*p);
 	    writer->incDepth();
 	  }
 	  checkAnalyzeStack.push_back(CheckStackEntry(&*p, "AND", p->record));

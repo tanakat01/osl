@@ -64,16 +64,14 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
       
       {
 	const ProofDisProof& pdp = p->record->proofDisProof;
-	if (((getDisProof(pdp) == 0) && (pdp == PawnCheckMate))
-	    || ((getProof(pdp) == 0) && isPawnDropFoul(pdp, p->move)))
+	if ((pdp == PawnCheckMate) || isPawnDropFoul(pdp, p->move))
 	{
 	  // ÂÇÉÔµÍ
-	  hasPawnCheckMate = true;
-	  solvedMoves.splice(solvedMoves.begin(), moves, p);
+	  addToSolvedInAttack(p, PawnCheckMate);
 	}
 	else if (getDisProof(pdp) == 0) // ÉÔµÍ
 	{
-	  solvedMoves.splice(solvedMoves.begin(), moves, p);
+	  addToSolvedInAttack(p, pdp);
 	}
 #ifdef CHECK_DELAY_UPWARDS
 	else if ((! skipUpwardCheck)
@@ -105,8 +103,10 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
        p!=moves.end(); ++p)
   {
     if (p->record && p->record->isVisited)
+    {
+      bestResultInSolved = betterForAttack(bestResultInSolved, LoopDetection);
       continue;
-
+    }
     const Move move=p->move;
     unsigned int childProof, childDisProof;
 
@@ -246,10 +246,7 @@ selectBestDefenseMoveMain(unsigned int& childBestDisProofNumber,
 
       if (getProof(p->record->proofDisProof) == 0) // µÍ
       {
-	if (p->record->proofDisProof == CheckMate)
-	  hasCheckMate = true;
-	solvedMoves.splice(solvedMoves.begin(), 
-			   moves, p);
+	addToSolvedInDefense(p, p->record->proofDisProof);
       }
 #ifdef CHECK_DELAY_UPWARDS
       else if ((! skipUpwardCheck) && (p->record->distance <= distance))

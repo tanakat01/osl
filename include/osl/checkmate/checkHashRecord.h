@@ -44,19 +44,18 @@ namespace osl
       /** 現在探索中のリスト */
       CheckMoveList moves;
       /** 
-       * 手番に否定的な結果が判明した指手リスト.
+       * 手番に*否定的*な結果が判明した指手リスト.
        * 優越関係で他のノードが内部へのポインタを持つ場合がある(?)
        */
       CheckMoveList solvedMoves;
-      /** CheckMate か NoEscape か (solvedMoves の中にあるものの種類) */
-      bool hasCheckMate;
-      /** NoCheckMate か PawnCheckMate か (solvedMoves の中にあるものの種類) */
-      bool hasPawnCheckMate;
-      /** 攻撃側で打歩詰があったときだけ使う，歩飛角の不成の指手リスト */
+      /** solvedMoves の中で最も都合が良い結果 */
+      ProofDisProof bestResultInSolved;
+      /** 歩飛角の不成の指手. 攻撃側で打歩詰があったときだけ使う. */
       CheckMoveList noPromoteMoves;
-      /** 守備側で詰があった時だけ使う，歩以外の中合いリスト */
+      /** 歩以外の中合いリスト. 守備側で詰があった時だけ使う， */
       CheckMoveList interposeMoves;
-      /** 深さの浅い子供へのリンク，ループのもと．他の指手が全て詰/不詰の時だけ使用 */
+      /** 深さの浅い子供へのリンク.
+       * ループなどのもと．他の指手が全て詰/不詰の時だけ使用 */
       CheckMoveList upwardMoves;
       /** 親の一つ，合流の検出に使う */
       CheckHashRecord *parent;
@@ -79,7 +78,7 @@ namespace osl
       }
       CheckHashRecord() 
 	: proofDisProof(initialProofDisProof()), bestMove(0),
-	  distance(0), hasCheckMate(false), hasPawnCheckMate(false),
+	  distance(0), bestResultInSolved(BottomPdp),
 	  parent(0), isConfluence(false),
 	  useMaxInsteadOfSum(false), isVisited(false),
 	  finalByDominance(0)
@@ -121,7 +120,7 @@ namespace osl
 	if (Propagate && (! moreProvableStates.empty()))
 	  propagateCheckMateRecursive();
       }
-      void propagateCheckMate(ProofDisProof pdp=CheckMate)
+      void propagateCheckMate(ProofDisProof pdp)
       {
 #ifdef CHECK_PROPAGATE_BY_DOMINANCE
 	const bool prop = true;
@@ -140,7 +139,7 @@ namespace osl
 	    && (! lessProvableStates.empty()))
 	  propagateNoCheckMateRecursive();
       }
-      void propagateNoCheckMate(ProofDisProof pdp=NoCheckMate)
+      void propagateNoCheckMate(ProofDisProof pdp)
       {
 #ifdef CHECK_PROPAGATE_BY_DOMINANCE
 	const bool prop = true;
@@ -190,6 +189,7 @@ namespace osl
       /**
        * 攻撃側の moves を一通り眺め，各種(dis)proof number を集計し，最善の手を bestChild に保存する.
        * 
+       * - NoEscape より CheckMate を選ぶ
        * @return 反証されていない子供の proof number のだいたいの平均
        */
       unsigned int selectBestAttackMove(unsigned int& currentBestProofNumber,
@@ -206,9 +206,8 @@ namespace osl
       /**
        * 防御側の moves を一通り眺め，各種(dis)proof number を集計し，最善の手を bestChild に保存する.
        * 
-       * proof number が同じならdisproof number が小さい方を選ぶ
-       * => NoEscape より NoCheckMate を選ぶ
-       * CheckMate を NoEscape よりも優先する => 打歩詰対策
+       * finalでない時，proof number が同じならdisproof number が小さい方を選ぶ
+       * - CheckMate より NoEscape を選ぶ (打歩詰の可能性があるから)
        * @param confluence 手数の短い合流(この経路で読むべきでない場合)があったときにポインタを保存
        * @return 証明されていない子供の disProof number のだいたいの平均
        */
@@ -226,6 +225,32 @@ namespace osl
       /** @param dumpDepth 1 以上の時に bestMove を再帰的にdumpする. */
       void dump(std::ostream& os, int dumpDepth) const; 
       void dump(int dumpDepth=1) const; 
+
+      /**
+       * p を solvedMoves に移動する．
+       * @param 攻方
+       */
+      void addToSolved(CheckMoveList::iterator& p, const ProofDisProof& pdp,
+		       bool isAttack)
+      {
+	check_assert(std::find(moves.begin(), moves.end(), *p) != moves.end());
+	check_assert(isFinal(pdp));
+	check_assert(isFinal(p->record->proofDisProof));
+	bestResultInSolved = (isAttack 
+			      ? betterForAttack(bestResultInSolved, pdp)
+			      : betterForDefense(bestResultInSolved, pdp));
+	solvedMoves.splice(solvedMoves.begin(), moves, p);
+      }
+      void addToSolvedInAttack(CheckMoveList::iterator& p, 
+			       const ProofDisProof& pdp)
+      {
+	addToSolved(p, pdp, true);
+      }
+      void addToSolvedInDefense(CheckMoveList::iterator& p, 
+				const ProofDisProof& pdp)
+      {
+	addToSolved(p, pdp, false);
+      }
     };
 
   } // namespace checkmate
