@@ -4,23 +4,23 @@
 #define _CATEGORYENV_H
 
 #include "osl/numEffectState.h"
-#include "osl/MoveStack.h"
+#include "osl/moveStack.h"
 namespace osl
 {
   namespace category
   {
-    class CategoryEnv
+    struct CategoryEnv
     {
       typedef NumEffectState effect_state_t;
-      const effect_state_t& curState;
-      MoveStack& curMoves;
-    public:
-      CategoryEnv(const effect_state_t& s, const MoveStack& m)
-	: curState(s), curMoves(m)
+      const effect_state_t *state;
+      int limit;
+      const MoveStack *history;
+      // KillerMoveTable *killers ...
+
+      CategoryEnv(const effect_state_t *s, int l, const MoveStack *h)
+	: state(s), limit(l), history(h)
       {
       }
-      const MoveStack& moves() const { return curMoves; }
-      const NumEffectState& state() const { return curState; }
     };
   } // namespace category
 } // namespace osl

@@ -52,20 +52,21 @@ OBJS = 	generateAddEffectMoves.o generateDropMoves.o generateAllMoves.o generate
 	rotBitmapEffect.o xmmEffect.o hash.o openingBook.o pieceEval.o \
 	progress.o checkTableAnalyzer.o \
 	moveLogProb.o mtdfRecorder.o bitSimpleState.o evalHashEffectState.o \
-	simpleHashTable.o kisen.o fullWidth.o  kingEscapeMoves.o \
-	captureCheckMoveGen.o numEffectState.o hashEffectState.o \
+	simpleHashTable.o kisen.o kingEscapeMoves.o \
+	numEffectState.o hashEffectState.o \
 	moveVector.o moveLogProbVector.o killerMoveTable.o \
 	piecePairEval.o pairEvalHashEffectState.o \
 	simpleCheckHashTable.o arrayCheckHashTable.o compositEvalHashEffectState.o\
 	limitToCheckCount.o checkmateSearcher.o checkMateRecorder.o \
 	checkHashRecord.o checkMoveGenerator.o oraclePool.o oracleProver.o \
 	dualCheckMateSearcher.o pieceStand.o \
-	captureEscapeMoveGen.o otherMoveGen.o tableAnalyzer.o  \
-	boardEffectState.o pieceVector.o proofDisProof.o otherProbTable.o \
+	tableAnalyzer.o  \
+	boardEffectState.o pieceVector.o proofDisProof.o \
 	$(patsubst %.o,ppair/%.o,$(PPAIR_OBJS)) \
 	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS))
 PPAIR_OBJS = probability.o table.o pairDifference.o
-CATEGORY_OBJS = standardMoveGenerator.o
+CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
+	capture.o escape.o promote.o addEffect.o ptypePosition.o
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
 -include $(patsubst %.cc,.deps/%.d,$(SRCS))
