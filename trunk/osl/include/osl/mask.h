@@ -1,6 +1,7 @@
 #ifndef _MASK_H
 #define _MASK_H
 #include "bitOp.h"
+#include <cassert>
 
 #if __WORDSIZE == 64
 #define FAST_INT64
