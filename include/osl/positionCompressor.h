@@ -4,6 +4,7 @@
 #define _POSITIONCOMPRESSOR_H
 
 #include "osl/position.h"
+#include "osl/board.h"
 #include "osl/carray.h"
 namespace osl
 {
