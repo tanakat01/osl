@@ -20,19 +20,19 @@ namespace osl
 
       struct HashPathEncoding
       {
-	long long operator()(PathEncoding const& pe) const
+	unsigned long operator()(PathEncoding const& pe) const
 	{
 	  return pe.getPath();
 	}
       };
       typedef hash_set<PathEncoding, HashPathEncoding> PathSet;
       /**
-       * Loop $B$K$J$C$?$H$-$N(B PATH $B$r$7$^$C$F$*$/$?$a$N(B Set
+       * Loop ¤Ë¤Ê¤Ã¤¿¤È¤­¤Î PATH ¤ò¤·¤Þ¤Ã¤Æ¤ª¤¯¤¿¤á¤Î Set
        */
       CArray<PathSet, record_t::SIZE> loopPathSet;
 
       /**
-       * @param capacity $BI=$KJ];}$9$k:GBg6ILL(B
+       * @param capacity É½¤ËÊÝ»ý¤¹¤ëºÇÂç¶ÉÌÌ
        */
       explicit PdNtesukiTable(unsigned int capacity=20000000, 
 			      bool verbose=false);
@@ -41,10 +41,10 @@ namespace osl
       using GeneralSimpleHashTable <PdNtesukiRecord>::clear;
       using GeneralSimpleHashTable <PdNtesukiRecord>::allocate;
       /**
-       * $BI=$rC5$9!%?7$?$KEPO?$9$k;v$O$J$$(B
-       * @return $BB8:_$7$J$1$l$P(B0
-       *   $B$=$&$G$J$1$l$PFbIt$G3NJ]$7$?>l=j$X$N%]%$%s%?(B
-       *   ($B4V0c$C$F$b(B delete $B$7$J$$$3$H(B)
+       * É½¤òÃµ¤¹¡¥¿·¤¿¤ËÅÐÏ¿¤¹¤ë»ö¤Ï¤Ê¤¤
+       * @return Â¸ºß¤·¤Ê¤±¤ì¤Ð0
+       *   ¤½¤¦¤Ç¤Ê¤±¤ì¤ÐÆâÉô¤Ç³ÎÊÝ¤·¤¿¾ì½ê¤Ø¤Î¥Ý¥¤¥ó¥¿
+       *   (´Ö°ã¤Ã¤Æ¤â delete ¤·¤Ê¤¤¤³¤È)
        */
       using GeneralSimpleHashTable <PdNtesukiRecord>::find;
 
