@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* showAllTree.cc
  */
 #include "osl/checkmate/analyzer/showAllTree.h"
@@ -108,7 +105,7 @@ ShowAllTree::show(const CheckHashRecord *record,
 	 p!=record->moves.end(); ++p)
     {
       if (! isTerminal(p->record))
-	m.insert(std::make_pair(p->record->proofDisproof().proof(), &*p));
+	m.insert(std::make_pair(p->record->proof(), &*p));
     }
     for (CheckMoveMap::const_iterator p=m.begin(); p!=m.end(); ++p)
     {

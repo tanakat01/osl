@@ -37,8 +37,8 @@ SameBoardList::setMoreProvable(unsigned int& proofLL, unsigned int& disproofUL,
 #ifdef SAMEBOARDLIST_STAT
   static stat::Ratio ratioDom("SameBoardList: disproof by dominance");
 #endif
-  const unsigned int p = record.proofDisproof().proof();
-  const unsigned int d = record.proofDisproof().disproof();
+  const unsigned int p = record.proof();
+  const unsigned int d = record.disproof();
 #ifdef SAMEBOARDLIST_STAT
   ratioDom.add(d == 0);
 #endif
@@ -68,8 +68,8 @@ SameBoardList::setLessProvable(unsigned int& proofUL, unsigned int& disproofLL,
   static stat::Ratio ratioDom("SameBoardList: proof by dominance");
 #endif	
   // key の方が record より詰みやすい
-  const unsigned int p = record.proofDisproof().proof();
-  const unsigned int d = record.proofDisproof().disproof();
+  const unsigned int p = record.proof();
+  const unsigned int d = record.disproof();
 #ifdef SAMEBOARDLIST_STAT
   ratioDom.add(p == 0);
 #endif
@@ -140,7 +140,7 @@ SameBoardList::allocate(const PieceStand& black_stand,
     {
       assert(p->proofDisproof().isCheckmateSuccess());
       proofUL = 0;		// 詰
-      disproofLL = p->proofDisproof().disproof();
+      disproofLL = p->disproof();
       final_by_dominance = &*p;
       if (result)
 	break;
@@ -215,9 +215,9 @@ SameBoardList::update(CheckHashRecord& record, const PathEncoding& path)
   static stat::Ratio ratio("SameBoardList: skip update by ancestor");
 #endif
   unsigned int proofUL=ProofDisproof::PROOF_MAX; // upper limit
-  unsigned int proofLL=record.proofDisproof().proof();	// lower limit
+  unsigned int proofLL=record.proof();	// lower limit
   unsigned int disproofUL=ProofDisproof::DISPROOF_MAX;
-  unsigned int disproofLL=record.proofDisproof().disproof();
+  unsigned int disproofLL=record.disproof();
   check_assert(proofLL);
   check_assert(disproofLL);
   const PieceStand black_stand = record.stand(BLACK);
@@ -243,7 +243,7 @@ SameBoardList::update(CheckHashRecord& record, const PathEncoding& path)
     {
       assert(p->proofDisproof().isCheckmateSuccess());
       proofUL = 0;		// 詰
-      disproofLL = p->proofDisproof().disproof();
+      disproofLL = p->disproof();
       final_by_dominance = &*p;
       break;
     }

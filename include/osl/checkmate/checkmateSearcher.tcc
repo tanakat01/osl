@@ -190,8 +190,8 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
   check_assert(! record->isVisited);
   check_assert(! record->findLoop(path, table.getTwinTable()));
   check_assert(! record->proofDisproof().isFinal());
-  check_assert((record->proofDisproof().proof() < proofLimit));
-  check_assert((record->proofDisproof().disproof() < disproofLimit));
+  check_assert((record->proof() < proofLimit));
+  check_assert((record->disproof() < disproofLimit));
   record->confirmParent(parent, true);
   if (record->sameBoards)
   {
@@ -286,7 +286,7 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
       if (bestMove->record->isVisited
 	  || bestMove->findLoop(path, table.getTwinTable())
 	  || bestMove->record->proofDisproof().isPawnDropFoul(bestMove->move)
-	  || (bestMove->record->proofDisproof().proof()
+	  || (bestMove->record->proof()
 	      && ((bestMove->record->proofDisproof()
 		   != CheckHashRecord::initialProofDisproof())
 		  || (bestMove->record->distance <= record->distance))))
@@ -296,7 +296,7 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
     check_assert(bestMove->record);
     check_assert(! bestMove->record->isVisited);
     check_assert(! bestMove->findLoop(path, table.getTwinTable()));
-    if (bestMove->record->proofDisproof().proof()==0)
+    if (bestMove->record->proof()==0)
     {
       check_assert(! (bestMove->record->proofDisproof()
 		      .isPawnDropFoul(bestMove->move)));
@@ -473,8 +473,8 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
   check_assert(! record->findLoop(path, table.getTwinTable()));
   check_assert(! record->isVisited);
   check_assert(! record->proofDisproof().isFinal());
-  check_assert(! (record->proofDisproof().proof()>proofLimit));
-  check_assert(! (record->proofDisproof().disproof()>disproofLimit));
+  check_assert(! (record->proof()>proofLimit));
+  check_assert(! (record->disproof()>disproofLimit));
 
   record->confirmParent(parent, false);
   if (record->sameBoards)
@@ -592,7 +592,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
 				   state->getHash(), path, record);
       if ((! bestMove->record->isVisited)
 	  && (! bestMove->findLoop(path, table.getTwinTable()))
-	  && bestMove->record->proofDisproof().disproof()
+	  && bestMove->record->disproof()
 	  && ((bestMove->record->proofDisproof() 
 	       != CheckHashRecord::initialProofDisproof())
 	      || (bestMove->record->distance <= record->distance)))
@@ -600,7 +600,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
     }
 
     check_assert(bestMove->record);
-    if (bestMove->record->proofDisproof().disproof()==0)
+    if (bestMove->record->disproof()==0)
     {
       record->setDisproofPiecesDefense(alt(P));
       record->twins.clear();
@@ -660,7 +660,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
 		 || record->finalByDominance());
     if (record->proofDisproof().isFinal())
       return;
-    if (bestMove->record->proofDisproof().disproof()==0)
+    if (bestMove->record->disproof()==0)
     {
       record->setDisproofPiecesDefense(alt(P));
       record->twins.clear();
@@ -669,7 +669,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
       return; // ит╣м
     }
 #ifdef PROOF_SIMULATION
-    if ((bestMove->record->proofDisproof().proof()==0)
+    if ((bestMove->record->proof()==0)
 	&& bestMove->move.isDrop())
     {
       BlockingSimulation<P>::proofSibling(*state, path, record, table, *bestMove);
@@ -716,7 +716,7 @@ hasCheckmateMove(State& s, const PathEncoding& rootPath,
   {
     if (record->hasBestMove())
       bestMove = record->bestMove->move;
-    check_assert((record->proofDisproof().proof() != 0) || 
+    check_assert((record->proof() != 0) || 
 		 (record->hasBestMove() && bestMove.isValid()));
     return record->proofDisproof();
   }
@@ -727,8 +727,8 @@ hasCheckmateMove(State& s, const PathEncoding& rootPath,
     return ProofDisproof::Unknown();
   searchNodeLimit=std::min(searchNodeLimit,totalNodeLimit-totalNodeCount);
   this->searchNodeLimit = searchNodeLimit;
-  unsigned int proofNumber = record->proofDisproof().proof();
-  unsigned int disproofNumber = record->proofDisproof().disproof();
+  unsigned int proofNumber = record->proof();
+  unsigned int disproofNumber = record->disproof();
   size_t continuousNoExpandLoop = 0;
   CheckmateRecorder::rootLog("hasCheckmateMove start", table.size(),
 			     continuousNoExpandLoop);
@@ -745,8 +745,8 @@ hasCheckmateMove(State& s, const PathEncoding& rootPath,
       clearNodeCount();
       return ProofDisproof::LoopDetection();
     }
-    proofNumber=record->proofDisproof().proof();
-    disproofNumber=record->proofDisproof().disproof();
+    proofNumber=record->proof();
+    disproofNumber=record->disproof();
     check_assert(!(proofNumber==0 && disproofNumber==0));
     if (proofNumber == 0 || disproofNumber==0 
 	|| exceedNodeCount(proofNumber)
@@ -808,8 +808,8 @@ hasEscapeMove(State& s, const PathEncoding& rootPath,
   searchNodeLimit=std::min(searchNodeLimit,totalNodeLimit-totalNodeCount);
   this->searchNodeLimit = searchNodeLimit;
 
-  unsigned int proofNumber = record->proofDisproof().proof();
-  unsigned int disproofNumber = record->proofDisproof().disproof();
+  unsigned int proofNumber = record->proof();
+  unsigned int disproofNumber = record->disproof();
   size_t continuousNoExpandLoop = 0;
   CheckmateRecorder::rootLog("hasEscapeMove start", table.size(),
 			     continuousNoExpandLoop);
@@ -821,8 +821,8 @@ hasEscapeMove(State& s, const PathEncoding& rootPath,
     CheckmateRecorder::setNextMove(0);
     defense<P>(ROOT_PROOF_TOL, ROOT_DISPROOF_TOL, record->parent, record);
     record->isVisited = false;
-    proofNumber=record->proofDisproof().proof();
-    disproofNumber=record->proofDisproof().disproof();
+    proofNumber=record->proof();
+    disproofNumber=record->disproof();
     check_assert(!(proofNumber==0 && disproofNumber==0));
     if (record->findLoop(path, table.getTwinTable()))
     {

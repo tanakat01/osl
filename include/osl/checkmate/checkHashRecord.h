@@ -137,6 +137,8 @@ namespace osl
 	setProofDisproof(ProofDisproof(proof, disproof));
       }
       const ProofDisproof& proofDisproof() const { return proof_disproof; }
+      unsigned int proof() const { return proof_disproof.proof(); }
+      unsigned int disproof() const { return proof_disproof.disproof(); }
 
       void setProofByDominance(unsigned int disproof, 
 			       const CheckHashRecord *final_by_dominance)

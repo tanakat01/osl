@@ -420,10 +420,10 @@ void osl::checkmate::CheckHashRecord::propagateCheckmateRecursive()
     if (attack_stand.template hasMoreThan<BLACK>(proofPieces()))
     {
 #ifdef CHECKMATE_DEBUG
-      ratio.add(p->proofDisproof().proof());
+      ratio.add(p->proof());
 #endif    
-      check_assert(p->proofDisproof().disproof());
-      if (p->proofDisproof().proof())
+      check_assert(p->disproof());
+      if (p->proof())
       {
 	check_assert(p->final_by_dominance == 0);
 	p->setProofPieces(proofPieces());
@@ -453,11 +453,11 @@ void osl::checkmate::CheckHashRecord::propagateNoCheckmateRecursive()
     if (defense_stand.template hasMoreThan<BLACK>(disproofPieces()))
     {
 #ifdef CHECKMATE_DEBUG
-      ratio.add(p->proofDisproof().disproof());
+      ratio.add(p->disproof());
 #endif    
-      check_assert(p->proofDisproof().proof()
+      check_assert(p->proof()
 		   || (p->dump(), dump(), std::cerr << Attacker << "\n", 0));
-      if (p->proofDisproof().disproof())
+      if (p->disproof())
       {
 	check_assert((p->final_by_dominance == 0) || (p->dump(), 0));
 	p->setDisproofPieces(disproofPieces());

@@ -234,9 +234,9 @@ failure_end:
   {
     check_assert(best_move_proof < ProofDisproof::PROOF_LIMIT);
     check_assert(best_move_disproof < ProofDisproof::DISPROOF_LIMIT);
-    record->setProofDisproof(std::max(record->proofDisproof().proof(),
+    record->setProofDisproof(std::max(record->proof(),
 				      best_move_proof/4), 
-			     std::max((size_t)record->proofDisproof().disproof(),
+			     std::max((size_t)record->disproof(),
 				      best_move_disproof + record->moves.size()));
   }
   return;
@@ -343,8 +343,8 @@ examine_moves:
     CheckmateRecorder::setLeaveReason("no checkmate found");
     assert(min_disproof < ProofDisproof::DISPROOF_LIMIT);
     assert(sum_proof < ProofDisproof::PROOF_LIMIT);
-    record->setProofDisproof(std::max(record->proofDisproof().proof(), sum_proof),
-			     std::max(record->proofDisproof().disproof(), min_disproof));
+    record->setProofDisproof(std::max(record->proof(), sum_proof),
+			     std::max(record->disproof(), min_disproof));
     return;
   }
   if (sum_proof)
