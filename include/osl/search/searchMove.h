@@ -31,9 +31,7 @@ namespace osl
       }
     };
   } // namespace search
-
 } // namespace osl
-
 
 #endif /* _SEARCHMOVE_H */
 // ;;; Local Variables:

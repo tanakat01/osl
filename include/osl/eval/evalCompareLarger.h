@@ -9,16 +9,31 @@ namespace osl
 {
   namespace eval
   {
-  /**
-   * 络きい界に事べる孺秤
-   */
-  template <Player P> struct EvalCompareLarger
-  {
-    bool operator()(int l, int r) const
+    /**
+     * 删擦の光い界に事べる孺秤
+     */
+    template <Player P> struct EvalCompareLarger
     {
-      return EvalTraits<P>::betterThan(l, r);
-    }
-  };
+      bool operator()(int l, int r) const
+      {
+	return EvalTraits<P>::betterThan(l, r);
+      }
+    };
+
+    /**
+     * 删擦の光い界に事べる孺秤
+     */
+    struct EvalCompareLargerNT
+    {
+      const Player player;
+      EvalCompareLargerNT(Player p) : player(p)
+      {
+      }
+      bool operator()(int l, int r) const
+      {
+	return betterThan(player, l, r);
+      }
+    };
   } // namespace eval
 } // namespace osl
 
