@@ -71,7 +71,7 @@ osl::hash::HashGenTable::HashGenTable()
     const PtypeO pjo = (PtypeO)(j+PTYPEO_MIN);
     for(int i=0;i<Position::SIZE;i++)
     {
-      if (Position::ith(i) == Position::STAND())
+      if (Position::nth(i) == Position::STAND())
       {
 	const Ptype pj = getPtype(pjo);
 	if (isBasic(pj) && (getOwner(pjo) == BLACK))

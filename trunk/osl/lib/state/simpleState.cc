@@ -123,7 +123,7 @@ bool osl::SimpleState::hasEffectNotBy(Piece piece,Position target) const
 void osl::SimpleState::init() {
   turn=BLACK;
   for (int ipos=0;ipos<Position::SIZE;ipos++) {
-    setBoard(Position::ith(ipos),Piece::EDGE());
+    setBoard(Position::nth(ipos),Piece::EDGE());
   }
   for (int y=1;y<=9;y++)
     for (int x=9;x>0;x--) {

@@ -55,7 +55,7 @@ namespace osl
     {
       assert(position < SIZE);
     }
-    static const Position ith(unsigned int i) { return Position(i+MIN); }
+    static const Position nth(unsigned int i) { return Position(i+MIN); }
     /**
      * 将棋としてのX座標を返す. Positionの内部表現に依存しない．
      */
