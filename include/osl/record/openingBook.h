@@ -18,6 +18,11 @@ namespace osl
       int getStateIndex() const { return stateIndex; }
     };
 
+    /**
+     * StateとOBMoveを保持する
+     * Stateはvector<OBMove>と黒から見たwinCount, loseCountを保持する
+     * OBMoveはMoveとそのMoveを採用した時のStateのindex
+     */
     class OpeningBook
     {
       int nStates;
