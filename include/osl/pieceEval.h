@@ -234,7 +234,7 @@ namespace osl
     void doSimpleMove(const BitSimpleState& state,Position from, Position to, 
 		      int promoteMask)
     {
-      const Piece p0=state.getPieceAt(from);
+      const Piece p0=state.getPieceOnBoard(from);
       const Piece newPiece=promoteWithMask(p0,promoteMask);
       addVal(ptypeEvalTable.getVal(getPtypeO(newPiece))-ptypeEvalTable.getVal(getPtypeO(p0)));
     }
@@ -242,11 +242,11 @@ namespace osl
     {
     }
     void doCaptureMove(const BitSimpleState& state,Position from, Position to, 
-		       Piece p1,int promoteMask)
+		       Piece target,int promoteMask)
     {
-      const Piece p0=state.getPieceAt(from);
+      const Piece p0=state.getPieceOnBoard(from);
       const Piece newPiece=promoteWithMask(p0,promoteMask);
-      const PtypeO capturePtypeO=getPtypeO(p1);
+      const PtypeO capturePtypeO=getPtypeO(target);
       addVal(ptypeEvalTable.getVal(getPtypeO(newPiece))-
 	     ptypeEvalTable.getVal(getPtypeO(p0))+
 	     ptypeEvalTable.getVal(captured(capturePtypeO))-
