@@ -20,7 +20,7 @@ namespace osl
       static size_t fixedProb() { return 158; }
       static const ProbTable *probTable;
       static const char *getName() { return "TakeBack"; }
-      static bool hasMoves(const CategoryEnv& env)
+      static bool isEffective(const CategoryEnv& env)
       {
 	return env.hasLastMove();
       }
@@ -30,7 +30,7 @@ namespace osl
       }
       static void generate(const CategoryEnv& env, int limit, MoveVector& out)
       {
-	assert(hasMoves());
+	assert(isEffective());
 	StoreMoveAction store(out);
 	GenerateCaptureMoves<effect_state_t,StoreMoveAction>::
 	  generateMoves(env.getTurn(), env.state(), to(env), store);
@@ -38,7 +38,7 @@ namespace osl
       static void addProbability(const MoveVector& moves, int limit, 
 				 MoveLogProbVector& out)
       {
-	assert(hasMoves());
+	assert(isEffective());
 	probTable->addProbability(moves, out);
       }
     };
@@ -54,7 +54,7 @@ namespace osl
       static size_t fixedProb() { return 325; }
       static const ProbTable *probTable;
       const char *getName() const { return "ContinueCapture"; }
-      static bool hasMoves(const CategoryEnv& env)
+      static bool isEffective(const CategoryEnv& env)
       {
 	return env.hasLastLastMove();
       }

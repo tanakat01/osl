@@ -18,7 +18,7 @@ namespace osl
       static size_t minimumProb() { return 274; } // 0.149371
       static size_t fixedProb() { return 274; }
       static const char *getName() const { return "StabInTheBack"; }
-      static bool hasMoves(const CategoryEnv& env) { return true; }
+      static bool isEffective(const CategoryEnv& env) { return true; }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
 	CategoryEnv::state_t& state = env.state();
