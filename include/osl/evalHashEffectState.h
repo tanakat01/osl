@@ -1,6 +1,6 @@
 #ifndef _EVAL_HASH_EFFECT_STATE_H
-#define  _EVAL_HASH_EFFECT_STATE_H
-#include "osl/state.h"
+#define _EVAL_HASH_EFFECT_STATE_H
+#include "osl/bitSimpleState.h"
 #include "osl/numSimpleEffect.h"
 #include "osl/hash.h"
 #include "osl/eval.h"
