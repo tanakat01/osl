@@ -65,7 +65,7 @@ OBJS = 	\
 	container/moveVector.o container/moveLogProbVector.o \
 	container/pieceVector.o container/ptypeOPositionVector.o \
 	container/nearMask.o container/pieceValues.o \
-	eval/pieceEval.o \
+	eval/pieceEval.o eval/progressEval.o \
 	eval/endgame/attackKing.o eval/endgame/defenseKing.o \
 	eval/endgame/kingPieceTable.o eval/endgame/attackDefense.o \
 	eval/ppair/piecePairRawTable.o eval/ppair/piecePairPieceTable.o \

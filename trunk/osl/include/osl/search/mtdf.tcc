@@ -371,7 +371,7 @@ retryByLowerF(SimpleHashRecord *record, int limit,
     examineMoves<P>("low fail", currentVal, limit, 
 		    moves, lower_moves, higher_moves);
     moves.clear();
-    threshold -= Eval::pawnValue()*eval::delta(P)*8; // 歩8枚さらに下げる
+    threshold -= Eval::captureValue(newPtypeO(BLACK,PAWN))*eval::delta(P)*4; // 歩8枚さらに下げる
     threshold = EvalTraits<P>::max(threshold, base_t::winThreshold(alt(P)));
   }
 

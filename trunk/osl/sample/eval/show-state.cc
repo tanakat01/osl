@@ -74,12 +74,9 @@ void show(const SimpleState& state, const std::string& eval_type)
 {
   std::cout << state;
   PieceValues values;
-#if 0
   if (eval_type == "progress")
     ProgressEval::setValues(state, values);
-  /*else*/
-#endif
-  if (eval_type == "endgame")
+  else if (eval_type == "endgame")
     AttackDefense::setValues(state, values);
   else if (eval_type == "attack")
     KingPieceValues<AttackKing>::setValues(state, values);

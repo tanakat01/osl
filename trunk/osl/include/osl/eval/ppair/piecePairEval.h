@@ -62,11 +62,6 @@ namespace osl
 	  return minusInfty(Int2Type<P>());
 	}
 
-	/**  ‚1ÀÁ§Œ≤¡√Õ */
-	static int pawnValue()
-	{
-	  return PtypeEvalTraits<PAWN>::val; 
-	}
 	static int captureValue(PtypeO ptypeo)
 	{
 	  return PieceEval::captureValue(ptypeo); 

@@ -413,8 +413,6 @@ checkmate_done:
     if (record)
     {
       threatmate_limit = record->threatmateNodesLeft(threatmate_limit);
-      if (threatmate_limit <= 0)
-	goto threatmate_done;
     }
     else
     {
@@ -445,7 +443,6 @@ checkmate_done:
 #endif
     }
   }
-threatmate_done:
 #endif
   if (curLimit() < 100)
     goto move_generation_failure;

@@ -15,7 +15,6 @@ namespace osl
     {
     public:
       int getVal() const;
-      static int pawnValue();
     };
 
     /**
@@ -33,8 +32,6 @@ namespace osl
       {
 	const int value  = eval.value();
 	boost::ignore_unused_variable_warning(value);
-	const int pawn_value = T::pawnValue();
-	boost::ignore_unused_variable_warning(pawn_value);
 	const int minf_black = T::template minusInfty<BLACK>();
 	boost::ignore_unused_variable_warning(minf_black);
 	const int minf_white = T::template minusInfty<WHITE>();
