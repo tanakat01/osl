@@ -19,7 +19,7 @@
 #include <cstdlib>
 #include <unistd.h>
 
-#define DFPN_NTESUKI_DEBUG 0
+#define DFPN_NTESUKI_NOPASS_DEBUG 0
 
 namespace osl
 {
@@ -88,7 +88,7 @@ namespace osl
 
 	PdNtesukiRecord *record = table.allocate(state.getHash());
 	assert (!record->isVisited());
-#if DFPN_NTESUKI_DEBUG
+#if DFPN_NTESUKI_NOPASS_DEBUG
 	std::cerr << "\nattack\n"
 		  << lastTo << "\t"
 		  << (*record)[passLeft] << "\t"
@@ -313,7 +313,7 @@ namespace osl
 	PdNtesukiRecord *record = table.allocate(curHashKey);
 	assert (!record->isVisited());
 
-	if (DFPN_NTESUKI_DEBUG)
+	if (DFPN_NTESUKI_NOPASS_DEBUG)
 	  std::cerr << "\ndefense\n"
 		    << lastTo << "\t"
 		    << (*record)[passLeft] << "\t"

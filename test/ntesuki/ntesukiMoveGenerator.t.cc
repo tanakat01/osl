@@ -21,6 +21,7 @@ class NtesukiMoveGeneratorTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testGetDefenseMoves);
   CPPUNIT_TEST(testGetTakeBackMoves);
   CPPUNIT_TEST(testGetPawnDefenseMoves);
+  CPPUNIT_TEST(testGetTakeBackPawnDropMoves);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testGetAllAttackMoves();
@@ -32,6 +33,7 @@ public:
   void testGetDefenseMoves();
   void testGetTakeBackMoves();
   void testGetPawnDefenseMoves();
+  void testGetTakeBackPawnDropMoves();
 };
 
 extern bool isShortTest;
@@ -474,6 +476,101 @@ testGetPawnDefenseMoves()
   }
 }
 
+void NtesukiMoveGeneratorTest::
+testGetTakeBackPawnDropMoves()
+{
+  {
+    SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3-FU *  *  *  *  * -FU *  * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  * +FU * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "-\n").getInitialState();
+    NumEffectState nState(state);
+    GetTakeBackPawnDropMoves gdm(!isShortTest);
+    
+    {
+      osl::MoveVector moves;
+      osl::Position lastTo = Position::STAND();
+      
+      gdm.generate<WHITE>(nState, moves, lastTo);
+      CPPUNIT_ASSERT(moves.size() == 54);
+    }
+  }
+  {
+    SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  * +KI * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+    "P6+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "-\n").getInitialState();
+    NumEffectState nState(state);
+    GetTakeBackPawnDropMoves gdm(!isShortTest);
+    
+    {
+      osl::MoveVector moves;
+      osl::Position lastTo = Position::STAND();
+      
+      gdm.generate<WHITE>(nState, moves, lastTo);
+      CPPUNIT_ASSERT(moves.size() == 0);
+    }
+    {
+      osl::MoveVector moves;
+      osl::Position lastTo(2, 2);
+      
+      gdm.generate<WHITE>(nState, moves, lastTo);
+      CPPUNIT_ASSERT(moves.size() == 1);
+    }
+  }
+  {
+    SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -KE-KY\n"
+    "P2-KY *  * +HI *  * -KI-OU * \n"
+    "P3 * +TO *  * -FU * -GI-FU * \n"
+    "P4-FU *  * -KI *  * -FU * -FU\n"
+    "P5 * -KE *  * +FU * +FU+FU * \n"
+    "P6+FU * +FU+FU * +GI *  * +FU\n"
+    "P7 * -FU * -TO * +OU *  *  * \n"
+    "P8 *  *  *  *  *  * +GI+HI * \n"
+    "P9+KY-KI *  *  * +FU * +KE+KY \n"
+    "P+00FU\n"
+    "P+00FU\n"
+    "P+00KE\n"
+    "P-00GI\n"
+    "P-00KI\n"
+    "P-00KA\n"
+    "P+00KA\n"
+    "+\n").getInitialState();
+    NumEffectState nState(state);
+    GetTakeBackPawnDropMoves gdm(!isShortTest);
+    
+    {
+      osl::MoveVector moves;
+      osl::Position lastTo = Position(3, 4);
+      
+      gdm.generate<BLACK>(nState, moves, lastTo);
+      for (unsigned int i = 0; i < moves.size(); ++i)
+      {
+	CPPUNIT_ASSERT(checkIfValid(nState, moves[i]));
+      }
+      CPPUNIT_ASSERT(moves.size() == 5);
+    }
+  }
+}
 
 
 

@@ -4,6 +4,7 @@
 #include "osl/checkmate/checkAssert.h"
 #include "osl/misc/carray.h"
 #include "osl/state/hashEffectState.h"
+#include "osl/container/moveVector.h"
 #include <iostream>
 
 namespace osl
@@ -112,6 +113,8 @@ namespace osl
       bool visited;
 
     public:
+      MoveVector moves_checkmate, moves_ntesuki;
+
       PdNtesukiRecord();
 
       PdNtesukiResult& operator[](int i)
@@ -136,6 +139,12 @@ namespace osl
       {
 	check_assert (visited);
 	visited = false;
+      }
+
+      bool needMoveGeneration(int passLeft) const
+      {
+	return (0 == passLeft) ?
+	  moves_checkmate.empty() : moves_ntesuki.empty();
       }
 
     };

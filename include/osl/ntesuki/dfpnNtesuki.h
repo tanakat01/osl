@@ -59,7 +59,27 @@ namespace osl
 	  path(state.getTurn()), table(nodeLimit, verbose)
       {
       }
-      
+
+      /**
+       * 初めて訪ずれた攻撃側のノードの設定
+       * @param record 設定をすべきノード
+       */
+      template <Player P>
+      void
+      setUpAttackNode(PdNtesukiRecord *record, int passLeft, Position lastTo)
+      {
+	GetAttackMoves gam;
+	if (0 == passLeft)
+	  gam.template generate<P>(static_cast<const NumEffectState&>(state),
+				   record->moves_checkmate, lastTo, 0);
+	else
+	  gam.template generate<P>(static_cast<const NumEffectState&>(state),
+				   record->moves_ntesuki, lastTo, passLeft);
+      }
+
+      /**
+       * 攻撃側の処理
+       */
       template <Player P>
       void
       attack(unsigned int proofLimit, unsigned int disproofLimit,
@@ -72,6 +92,7 @@ namespace osl
 	if (nodeCount > readNodeLimit) throw ReadNodeLimit();
 
 	PdNtesukiRecord *record = table.allocate(state.getHash());
+
 	assert (!record->isVisited());
 #if DFPN_NTESUKI_DEBUG
 	std::cerr << " -> " << state.getHash() << "\n";
@@ -130,15 +151,17 @@ namespace osl
 	  //この手順では前ループしていた
 	}
 #endif
-
 	/**
 	 * 攻め手の生成
 	 * - 与えられた Move Generator で 手生成
 	 */
-	MoveVector moves;
-	GetAttackMoves gam;
-	gam.template generate<P>(static_cast<const NumEffectState&>(state),
-				 moves, lastTo, passLeft);
+	if (record->needMoveGeneration(passLeft))
+	{
+	  setUpAttackNode<P>(record, passLeft, lastTo);
+	}
+
+	MoveVector& moves = (0 == passLeft) ?
+	  record->moves_checkmate : record->moves_ntesuki;
 
 	/* 攻め手がなくなる→失敗 */
 	if (moves.empty())
@@ -288,6 +311,30 @@ namespace osl
 	}
       }
 
+      /**
+       * 初めて訪ずれた防御側のノードの設定
+       * @param record 設定をすべきノード
+       */
+      template <Player P>
+      void
+      setUpDefenceNode(PdNtesukiRecord *record, int passLeft, Position lastTo)
+      {
+	if (0 == passLeft)
+	{
+	  GenerateEscapeKing::generate(static_cast<const NumEffectState&>(state),
+				       record->moves_checkmate);
+	}
+	else
+	{
+	  GetDefenseMoves gdm;
+	  gdm.template generate<P>(static_cast<const NumEffectState&>(state),
+				   record->moves_ntesuki, lastTo);
+	}
+      }
+
+      /**
+       * 防御に関する計算
+       */
       template <Player P>
       void
       defense(unsigned int proofLimit, unsigned int disproofLimit, unsigned int passLeft, Position lastTo)
@@ -298,7 +345,7 @@ namespace osl
 	++nodeCount;
 	if (nodeCount > readNodeLimit) throw ReadNodeLimit();
 
-	PdNtesukiRecord *record = table.allocate(state.getHash());
+	PdNtesukiRecord* record = table.allocate(state.getHash());
 	assert (!record->isVisited());
 
 #if DFPN_NTESUKI_DEBUG
@@ -383,7 +430,11 @@ namespace osl
 
 	if (underAttack)
 	{
-	  GenerateEscapeKing::generate(static_cast<const NumEffectState&>(state),moves);
+	  if (record->needMoveGeneration(0))
+	  {
+	    setUpDefenceNode<P>(record, 0, lastTo);
+	  }
+	  moves = record->moves_checkmate;
 
 	  if (moves.empty())
 	  {
@@ -418,19 +469,19 @@ namespace osl
 	    if (table.loopFindPath(childPath, passLeft)
 		|| childRecord->isVisited())
 #else
-	    if (childRecord->isVisited())
+	      if (childRecord->isVisited())
 #endif
-	    {
-	      result = ProofDisproof::LoopDetection();
+	      {
+		result = ProofDisproof::LoopDetection();
 #ifdef GHI
-	      table.loopSetPath(path, passLeft);
+		table.loopSetPath(path, passLeft);
 #else
-	      (*record)[passLeft] = result;
+		(*record)[passLeft] = result;
 #endif
-	      state.changeTurn();
-	      assert (record->isVisited());
-	      return;
-	    }
+		state.changeTurn();
+		assert (record->isVisited());
+		return;
+	      }
 	    path.pushMove(Move::PASS());
 	    passCount++;
 #if DFPN_NTESUKI_DEBUG
@@ -443,7 +494,7 @@ namespace osl
 	    passCount--;
 	    path.popMove(Move::PASS());
 	    state.changeTurn();
-	  }
+	  }//パス成功
 
 #ifdef GHI0
 	  if (LoopDetection == result)
@@ -454,15 +505,18 @@ namespace osl
 	  else
 #endif
 	    if (!result.isCheckmateSuccess())
-	  {
-	    (*record)[passLeft] = result;
-	    assert (record->isVisited());
-	    return;
-	  }
+	    {
+	      (*record)[passLeft] = result;
+	      assert (record->isVisited());
+	      return;
+	    }
 
-	  GetDefenseMoves gdm;
-	  gdm.template generate<P>(static_cast<const NumEffectState&>(state),
-				   moves, lastTo);
+	  if (record->needMoveGeneration(1))
+	  {
+	    setUpDefenceNode<P>(record, 1, lastTo);
+	  }
+	  moves = record->moves_ntesuki;
+
 	  if (moves.empty())
 	  {
 	    /**
@@ -609,11 +663,11 @@ namespace osl
 	  else
 #endif
 	    if (result.isCheckmateFail())
-	  {
-	    (*record)[passLeft] = result;
-	    assert (record->isVisited());
-	    return;
-	  }
+	    {
+	      (*record)[passLeft] = result;
+	      assert (record->isVisited());
+	      return;
+	    }
 	}
       }
       
