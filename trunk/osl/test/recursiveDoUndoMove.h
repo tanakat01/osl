@@ -37,9 +37,11 @@ namespace osl
     State backupState(state);
     if(++cur==last) 
       return;
+    std::cerr << *depth << ", " << *cur << std::endl;
     RecursiveDoUndoMove nextCall(cur,last, depth);
     ApplyMove::doUndoMove(state, *cur,nextCall);
-    CPPUNIT_ASSERT(state.isConsistent(true));
+    std::cerr << *depth << ", " << *cur << std::endl;
+    CPPUNIT_ASSERT(state.isConsistent(true) || (assert(0),0));
     CPPUNIT_ASSERT(state == backupState);
   }
 

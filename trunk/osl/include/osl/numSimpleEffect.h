@@ -69,6 +69,13 @@ namespace osl {
     return !(et1==et2);
   }
 
+  template <class State>
+  struct ApplyDoUndoSimpleMove;
+  template <class State>
+  struct ApplyDoUndoCaptureMove;
+  template <class State>
+  struct ApplyDoUndoPutMove;
+
   template<class State>
   class EffectState<State,NumSimpleEffectTable<State> >;
   template<class State>
@@ -81,6 +88,9 @@ namespace osl {
     friend bool operator==<>(const EffectState& st1,
 			     const EffectState& st2);
     typedef EffectState<State,NumSimpleEffectTable<State> > state_t;
+    friend class ApplyDoUndoSimpleMove<EffectState>;
+    friend class ApplyDoUndoCaptureMove<EffectState>;
+    friend class ApplyDoUndoPutMove<EffectState>;
   public:
     typedef typename State::TrailPtr TrailPtr;
     TrailPtr getPtr() const{return getPtr();}
@@ -291,6 +301,60 @@ namespace osl {
 			 const EffectState<State,NumSimpleEffectTable<State> >& s2){
     return !(s1==s2);
   }
-
+  
+  /**
+   * 
+   * 
+   */
+#if 1
+  template<typename State>
+  struct ApplyDoUndoSimpleMove<EffectState<State,NumSimpleEffectTable<State> > >
+  {
+    template <typename F>
+    static void doUndoSimpleMove(EffectState<State,NumSimpleEffectTable<State> > & s, 
+				 Position from, Position to, int promoteMask,F func){
+      Piece oldPiece=s.getPieceAt(from);
+      Piece newPiece=promoteWithMask(oldPiece,promoteMask);
+      newPiece+=(to-from);
+      int num=getNum(oldPiece);
+      std::cerr << num << "," << oldPiece << std::endl;
+      PtypeO oldPtypeO=getPtypeO(oldPiece);
+      PtypeO newPtypeO=getPtypeO(newPiece);
+      // 自分自身の効きを外す
+      s.setPieceOf(num,newPiece);
+      s.effects.xorEffect(s,oldPtypeO,from,num);
+      // 自分自身がブロックしていたpromoteの延長
+      // あるいは自分自身のブロック
+      s.setBoard(to,newPiece);
+      s.effects.xorBlockAt(s,to,newPtypeO);
+      s.setBoard(from,PIECE_EMPTY);
+      s.effects.xorBlockAt(s,from,oldPtypeO);
+      // 
+      s.effects.xorEffect(s,newPtypeO,to,num);
+      if(promoteMask!=0 && num < PtypeTraits<PAWN>::indexLimit){
+	s.clearPawn(s.getTurn(),from);
+	s.setTurn(alt(s.getTurn()));
+	func(s,to);
+	s.setTurn(alt(s.getTurn()));
+	s.setPawn(s.getTurn(),from);
+      }
+      else{
+	s.setTurn(alt(s.getTurn()));
+	func(s,to);
+	s.setTurn(alt(s.getTurn()));
+      }
+      // 自分自身の効きを外す
+      std::cerr << num << "," << oldPiece << std::endl;
+      s.setPieceOf(num,oldPiece);
+      s.effects.xorEffect(s,newPtypeO,to,num);
+      s.setBoard(from,oldPiece);
+      s.effects.xorBlockAt(s,from,oldPtypeO);
+      s.setBoard(to,PIECE_EMPTY);
+      s.effects.xorBlockAt(s,to,newPtypeO);
+      // 
+      s.effects.xorEffect(s,oldPtypeO,from,num);
+    }
+  };
+#endif
 }
 #endif // _NUM_SIMPLE_EFFECT_H
