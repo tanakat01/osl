@@ -136,8 +136,8 @@ namespace osl {
     return 10-y;
   }
   
-  static Position onBoardMax(){ return newPosition(9,9);}
-  static Position onBoardMin(){return newPosition(1,1);}
+  static inline Position onBoardMax(){ return newPosition(9,9);}
+  static inline Position onBoardMin(){return newPosition(1,1);}
   
   static inline Position& operator++(Position& pos){
     pos=static_cast<Position>(static_cast<int>(pos)+1);
