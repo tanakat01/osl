@@ -62,7 +62,7 @@ testSimple0()
 void CaptureEffectToAroundKing8Test::
 testTest11()
 {
-  CsaFile file("../data/grimbergen_testset/test11.csa");
+  CsaFile file(OSL_DATADIR "grimbergen_testset/test11.csa");
   SimpleState sstate = file.getInitialState ();
   const osl::vector<Move> moves=file.getRecord().getMoves();
   NumEffectState state(sstate);

@@ -398,13 +398,13 @@ void CheckmateSearcherTest<Searcher>::test30c()
 {
   if (! isShortTest)
     std::cerr << "testFilesCheck: 30c.csa" << std::endl;
-  testFile<true,true>("../data/ProblemProgress2/checkmate/30c.csa");
+  testFile<true,true>(OSL_DATADIR "ProblemProgress2/checkmate/30c.csa");
 }
 
 template <class Searcher>
 void CheckmateSearcherTest<Searcher>::testFilesCheck()
 {
-  std::ifstream ifs("../data/kisenCheckProblems/FILES");
+  std::ifstream ifs(OSL_DATADIR "kisenCheckProblems/FILES");
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=400;
@@ -416,7 +416,7 @@ void CheckmateSearcherTest<Searcher>::testFilesCheck()
       break;
     if (! isShortTest)
       std::cerr << "testFilesCheck: " << fileName << " ";
-    testFile<true,false>("../data/kisenCheckProblems/" + fileName);
+    testFile<true,false>(OSL_DATADIR "kisenCheckProblems/" + fileName);
   }
   const double ratio = (double)numSolved[true]/i;
   if (! isShortTest)
@@ -429,7 +429,7 @@ template <class Searcher>
 void CheckmateSearcherTest<Searcher>::testFilesNoCheck()
 {
   // CheckmateRecorder::DepthTracer::maxVerboseLogDepth=5;
-  std::ifstream ifs("../data/kisenNoCheckProblems/FILES");
+  std::ifstream ifs(OSL_DATADIR "kisenNoCheckProblems/FILES");
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=400;
@@ -441,7 +441,7 @@ void CheckmateSearcherTest<Searcher>::testFilesNoCheck()
 	break;
     if (! isShortTest)
       std::cerr << "testFilesNoCheck: " << fileName << " ";
-    testFile<false,false>("../data/kisenNoCheckProblems/" + fileName);
+    testFile<false,false>(OSL_DATADIR "kisenNoCheckProblems/" + fileName);
   }
   const double ratio = (double)numSolved[false]/i;
   std::cerr << numSolved[false] << " / " << i << " = " 
