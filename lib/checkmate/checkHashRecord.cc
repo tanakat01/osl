@@ -347,8 +347,10 @@ void osl::checkmate::CheckHashRecord::propagateNoCheckMateRecursive()
     }
     else
     {
+#ifdef CHECKMATE_DEBUG
       // TODO: simulation here
       ratioSim.add(false);
+#endif
     }
   }
 }
