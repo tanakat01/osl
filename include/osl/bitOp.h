@@ -45,10 +45,14 @@ namespace osl
   }
 #else
   inline int bsf(unsigned int mask){
+#if 1
+    return __builtin_ctzl(mask);
+#else
 #if 0
     return ffs(mask)-1;
 #else
     return slowbsf(mask);
+#endif
 #endif
   }
 #endif
