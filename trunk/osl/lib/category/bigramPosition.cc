@@ -1,6 +1,10 @@
 /* bigramPosition.cc
  */
+#include "osl/apply_move/applyMove.h"
 #include "osl/category/bigramPosition.h"
+#include "osl/category/classify.h"
+#include "osl/category/classify.tcc"
+#include "osl/container/moveLogProbVector.h"
 #include <fstream>
 #include <iostream>
 #include <stdexcept>
@@ -11,6 +15,8 @@ namespace osl
   {
     BigramTable BigramPosition::probTable(OSL_HOME, "prev");
     BigramTable SamePlayerBigramPosition::probTable(OSL_HOME, "prev-prev");
+    BigramHistoryTable BigramHistory::probTable(1);
+    const Move BigramHistory::keyMove = Move(Position(9,9), ROOK, WHITE);
   }
 }
 
@@ -21,6 +27,7 @@ BigramTable() : table(new map_t)
   {
     pieceMap[osl::PieceStand::order[i]] = i;
   }
+  min = 100;
 }
 
 osl::category::BigramTable::
@@ -108,6 +115,121 @@ exist(osl::Move move1, osl::Move move2)
   else
     return false;
 }
+
+osl::category::BigramHistoryTable::BigramHistoryTable(int)
+  : BigramTable(), history_length(0)
+{
+}
+
+osl::Move osl::category::BigramHistoryTable::
+indexToMove(int value, const CategoryEnv::effect_state_t& state)
+{
+  int from, to, mask;
+  mask = (1 << 8) - 1;
+  from = (value >> 8) & mask;
+  to = value & mask;
+  Position toP(to / 10, to % 10);
+  if (from >= 100)
+  {
+    if (!state.getPieceAt(toP).isEmpty())
+      return Move::INVALID();
+    Ptype type = PieceStand::order[from - 100];
+    Move move(toP, type, state.getTurn());
+    if (state.isAlmostValidMove<false>(move))
+      return move;
+    else
+      return Move::INVALID();
+  }
+  else
+  {
+    Position fromP(from / 10, from % 10);
+    Piece p = state.getPieceAt(fromP);
+    Piece toPiece = state.getPieceAt(toP);
+
+    if (p.isEmpty() || p.owner() != state.getTurn()
+	|| (!toPiece.isEmpty() && toPiece.owner() == state.getTurn()))
+      return Move::INVALID();
+    Move move(fromP, toP, p.ptype(),
+	      toPiece.ptype(), false, state.getTurn());
+    if (state.isAlmostValidMove<false>(move))
+      return move;
+    else
+      return Move::INVALID();
+  }
+}
+
+void osl::category::BigramHistoryTable::
+setupTable(const SimpleState& initialState,
+	   const CategoryEnv::effect_state_t& eState,
+	   const container::MoveStack& history,
+	   const osl::Move keyMove)
+{
+  table->clear();
+
+  CategoryEnv::effect_state_t state(initialState);
+  container::MoveStack genHistory;
+
+  for (size_t i = 0; i < history.size(); i++)
+  {
+    const int decay = DECAY_VALUE * (history.size() - i) / 2;
+    if (eState.getTurn() == state.getTurn()
+	&& RETAIN_REALIZATION_PROBABILITY > decay)
+    {
+      CategoryEnv env(&state, 200, &genHistory);
+      container::MoveLogProbVector moves;
+      Classify<CategoryList<BigramPosition,
+	CategoryList<SamePlayerBigramPosition, NullCategory> > >::generate(env, moves);
+
+      for (size_t i = 0; i < moves.size(); i++)
+      {
+	int index = moveToIndex(keyMove, moves[i].getMove());
+	if (moves[i].getLogProb() + decay < RETAIN_REALIZATION_PROBABILITY
+	    && (table->find(index) == table->end()
+		|| (*table)[index] > moves[i].getLogProb() + decay)
+	    && indexToMove(index, eState).isValid())
+	{
+	  (*table)[index] = moves[i].getLogProb() + decay;
+	}
+      }
+    }
+    const Move move = history.lastMove(history.size() - i);
+    apply_move::ApplyMoveOfTurn::doMove(state, move);
+    genHistory.push(move);
+  }
+  // 最後の現在の局面は BigramPosition にまかせる
+}
+
+void osl::category::BigramHistoryTable::
+generate(const CategoryEnv& env, MoveLogProbVector& out)
+{
+  if (env.depth > 3 || env.depth == 0)
+    return;
+
+  for (map_t::iterator it = table->begin();
+       it != table->end();
+       ++it)
+  {
+    assert(indexToMove(it->first, *env.state).isValid());
+    if (it->second <= env.limit)
+    {
+      const Move move = indexToMove(it->first, *env.state);
+      out.push_back(move, it->second);
+      if (!move.from().isPieceStand()
+	  && move.ptype() != KING
+	  && move.ptype() != GOLD
+	  && !isPromoted(move.ptype())
+	  && (move.from().canPromote(move.player())
+	      || move.to().canPromote(move.player())))
+      {
+	out.push_back(Move(move.from(), move.to(), promote(move.ptype()),
+			   move.capturePtype(), true, move.player()),
+		      it->second);
+      }
+    }
+  }
+}
+
+
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

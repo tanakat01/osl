@@ -64,19 +64,20 @@ namespace osl
     typedef 
     CL(KingEscape, 
        CL(BigramClassifier,
-	  CL(Capture<ROOK>,
-	     CL(Capture<BISHOP>,
-		CL(Pass,
-		   CL(Check,
-		      CL(Escape<ROOK>,
-			 CL(Escape<BISHOP>,
-			    CL(Capture<GOLD>,
-			       CL(Capture<SILVER>,
-				  CL(Capture<KNIGHT>,
-				     CL(Capture<LANCE>,
-					CL(NewClassifier,
-					   NullCategory
-					  )))))))))))))
+	  CL(BigramHistory,
+	     CL(Capture<ROOK>,
+		CL(Capture<BISHOP>,
+		   CL(Pass,
+		      CL(Check,
+			 CL(Escape<ROOK>,
+			    CL(Escape<BISHOP>,
+			       CL(Capture<GOLD>,
+				  CL(Capture<SILVER>,
+				     CL(Capture<KNIGHT>,
+					CL(Capture<LANCE>,
+					   CL(NewClassifier,
+					      NullCategory
+					     ))))))))))))))
       NewMoveGenerator;
 
     /**
