@@ -108,7 +108,7 @@ namespace osl
        * entry を返す．
        * @return 見つからなければ0
        */
-      const TwinEntry* find(const PathEncoding& path) const;
+      const TwinEntry* findLoop(const PathEncoding& path) const;
     };
     inline bool operator==(const CheckMove& l, const CheckMove& r)
     {

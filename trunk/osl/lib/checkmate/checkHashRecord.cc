@@ -2,6 +2,8 @@
  */
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/sameBoardList.h"
+// TODO: PAWN_CHECKMATE_SENSITIVE のためだけなので分離
+#include "osl/checkmate/checkMoveGenerator.h"
 #ifdef CHECKMATE_DEBUG
 #  include "osl/stat/ratio.h"
 #endif
@@ -114,13 +116,13 @@ selectBestAttackMoveMain(const PathEncoding& path,
     unsigned int childProof, childDisProof;
     if (p->record)
     {
-      const TwinEntry *loopDetected = p->find(path);
+      const TwinEntry *loopDetected = p->findLoop(path);
       if (loopDetected)
       {
 #ifdef PAWN_CHECKMATE_SENSITIVE
-	if ((bestResultInSolved != PawnCheckMate)
-	    && loopDetected->record
-	    && (loopDetected->record->bestResultInSolved == PawnCheckMate))
+	if ((this->bestResultInSolved != PawnCheckMate)
+	    && loopDetected->move.record
+	    && (loopDetected->move.record->bestResultInSolved == PawnCheckMate))
 	{
 	  this->bestResultInSolved 
 	    = betterForAttack(this->bestResultInSolved, PawnCheckMate);

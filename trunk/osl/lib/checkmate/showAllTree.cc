@@ -32,12 +32,17 @@ ShowAllTree::show(const CheckHashRecord *record) const
 {
   RecordSet visited;
   TreeStreamWriter writer(&os);
+  writer.incDepth();
   if (! record)
   {
     writer.writeln("null tree");
-    return;
   }
-  show(record, writer, visited);
+  else
+  {
+    writer.showRecord(record);
+    show(record, writer, visited);
+  }
+  writer.decDepth();
 }
 
 void osl::checkmate::
@@ -78,7 +83,7 @@ ShowAllTree::show(const CheckHashRecord *record,
     }
     for (CheckMoveMap::const_iterator p=m.begin(); p!=m.end(); ++p)
     {
-      writer.showMoveAndRecord(p->second->move, p->second->record);
+      writer.showMoveAndRecord(*p->second, p->second->record);
       show(p->second->record, writer, visited);
     }
   }

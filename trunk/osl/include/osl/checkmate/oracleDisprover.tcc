@@ -175,7 +175,8 @@ void osl::checkmate::OracleDisprover<State,Table>::
 attack(CheckHashRecord *record, DisproofOracleAttack<P> oracle)
 {
 #ifndef NDEBUG
-  CheckMateRecorder::Tracer tracer("disproof oracle attack ", record, 0, 0);
+  CheckMateRecorder::Tracer tracer("disproof oracle attack ", record, 
+				   state->getHash(), 0, 0);
 #endif
   check_assert(oracle.isValid());
   check_assert(state->getTurn() == P);
@@ -222,8 +223,22 @@ examine_moves:
       CheckTableUtil::allocateRecord(p->record, table, newKey, 
 				     PathEncoding(path, p->move), record);
     }
-    if (p->record->isVisited
-	|| p->isLoopDetection(path))
+    const TwinEntry *loopDetected = p->findLoop(path);
+    if (loopDetected)
+    {
+#ifdef PAWN_CHECKMATE_SENSITIVE
+      if ((record->bestResultInSolved != PawnCheckMate)
+	  && loopDetected->move.record
+	  && (loopDetected->move.record->bestResultInSolved == PawnCheckMate))
+      {
+	record->bestResultInSolved 
+	  = betterForAttack(record->bestResultInSolved, PawnCheckMate);
+      }
+#endif
+      bestResultInSolved = betterForAttack(bestResultInSolved, LoopDetection);
+      continue;
+    }
+    if (p->record->isVisited)
     {
       bestResultInSolved = betterForAttack(bestResultInSolved, LoopDetection);
       continue;
@@ -250,14 +265,14 @@ examine_moves:
       record->addToSolvedInAttack(*p, p->record->proofDisProof);
       continue;
     }
-    if (p->isLoopDetection(path))
-    {
-      bestResultInSolved = betterForAttack(bestResultInSolved, LoopDetection);
-      continue;
-    }
     if (isPawnDropFoul(p->record->proofDisProof, p->move))
     {
       record->addToSolvedInAttack(*p, PawnCheckMate);
+      continue;
+    }
+    if (p->isLoopDetection(path))
+    {
+      bestResultInSolved = betterForAttack(bestResultInSolved, LoopDetection);
       continue;
     }
     assert(! isCheckmateFail(p->record->proofDisProof));
@@ -364,7 +379,8 @@ void osl::checkmate::OracleDisprover<State,Table>::
 defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
 {
 #ifndef NDEBUG
-  CheckMateRecorder::Tracer tracer("disproof oracle defense", record, 0, 0);
+  CheckMateRecorder::Tracer tracer("disproof oracle defense", record, 
+				   state->getHash(), 0, 0);
 #endif
   check_assert(oracle.isValid());
   check_assert(record);

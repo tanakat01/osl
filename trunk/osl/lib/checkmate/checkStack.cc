@@ -6,10 +6,11 @@
 
 osl::checkmate::CheckStackEntry::
 CheckStackEntry(const CheckMove *nextMove, const char *name, 
-		const CheckHashRecord *r, const PathEncoding& path,
+		const CheckHashRecord *r, 
+		const HashKey& h, const PathEncoding& path, 
 		unsigned int proofLimit, unsigned int disProofLimit)
   : move(nextMove ? *nextMove : CheckMove()),
-    name(name), record(r), path(path),
+    name(name), record(r), hash(h), path(path), 
     proofLimit(proofLimit), disProofLimit(disProofLimit)
 {
 }
@@ -21,7 +22,7 @@ osl::checkmate::CheckStack::
 }
 
 osl::checkmate::CheckStack::const_iterator osl::checkmate::CheckStack::
-find(const CheckHashRecord *record)
+findLoop(const CheckHashRecord *record)
 {
   for (const_iterator p=begin(); p!=end(); ++p)
   {
@@ -32,12 +33,16 @@ find(const CheckHashRecord *record)
 }
 
 osl::checkmate::CheckStack::const_iterator osl::checkmate::CheckStack::
-findCover(Player attacker, const CheckHashRecord *record)
+findCover(Player attacker, const HashKey& hash, const CheckHashRecord *record)
 {
   for (const_iterator p=begin(); p!=end(); ++p)
   {
-    if (p->record->blackStand.hasMoreThan(attacker, record->blackStand))
-      return p;			// 盤面が同じことを確認したい
+    assert(p->record);
+    if (! p->hash.isSameBoard(hash))
+      continue;
+    if (p->record->blackStand.hasMoreThan(attacker, record->blackStand)
+	&& (p->record->blackStand != record->blackStand))
+      return p;
   }
   return end();
 }

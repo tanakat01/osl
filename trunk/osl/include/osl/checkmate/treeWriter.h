@@ -30,7 +30,7 @@ namespace osl
       int getDepth() const { return depth; }
       virtual void showRecord(const CheckHashRecord *record) {}
       virtual void showMove(const CheckMove& m) {}
-      virtual void showMoveAndRecord(Move m, const CheckHashRecord *record) {}
+      virtual void showMoveAndRecord(const CheckMove& move, const CheckHashRecord *record) {}
       virtual void showMoves(const MoveVector& moves) {}
       virtual void writeln(const char *msg) {}
     };
@@ -44,7 +44,7 @@ namespace osl
       ~TreeStreamWriter();
       void showRecord(const CheckHashRecord *record);
       void showMove(const CheckMove& m);
-      void showMoveAndRecord(Move m, const CheckHashRecord *record);
+      void showMoveAndRecord(const CheckMove& move, const CheckHashRecord *record);
       void showMoves(const MoveVector& moves);
       void writeln(const char *msg);
     };

@@ -48,6 +48,12 @@ namespace osl
 #endif
     }
 
+    bool isSameBoard(const HashKey& key) const
+    {
+      return (v[0] == key.v[0])
+	&& (v[1] == key.v[1]);
+    }
+
     void setRandom();
     void xorPlayer() { v[0]^=1; }
     void setPlayer(Player p) { v[0] |= playerToIndex(p); }

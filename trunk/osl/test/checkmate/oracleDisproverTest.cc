@@ -485,7 +485,10 @@ void OracleDisproverTest::testPawnCheckMate()
   CPPUNIT_ASSERT(! win);
   const CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT(record);
-  CPPUNIT_ASSERT_EQUAL(PawnCheckMate, record->proofDisProof);
+  CPPUNIT_ASSERT(isCheckmateFail(record->proofDisProof)
+		 || record->isLoopDetection(path));
+  CPPUNIT_ASSERT((PawnCheckMate == record->proofDisProof)
+		 || record->filter.isTarget(MoveFlags::NoPromote));
   DisproofOracleAttack<BLACK> oracle(record,path);
 
   SimpleState state2=CsaString(

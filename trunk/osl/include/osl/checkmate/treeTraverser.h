@@ -22,25 +22,25 @@ namespace osl
       RecordSet visited;
       CheckStack checkAnalyzeStack;
       bool isProof;
-      /** root $B$+$i8F$s$G$$$J$$>l9g!$(BisVisited$B$NH=Dj$,$G$-$J$$$3$H$,$"$k(B*/
+      /** root ¤«¤é¸Æ¤ó¤Ç¤¤¤Ê¤¤¾ì¹ç¡¤isVisited¤ÎÈ½Äê¤¬¤Ç¤­¤Ê¤¤¤³¤È¤¬¤¢¤ë*/
       bool isPartialStack;
     public:
       TreeTraverser(TreeWriter&, bool isProof, bool isPartialStack=false);
       ~TreeTraverser();
 
-      void orNode(Move m, const CheckHashRecord *record,
+      void orNode(Move lastMove, const CheckHashRecord *record,
 		  const PathEncoding& path);
       void andNode(Move, const CheckHashRecord *record,
 		   const PathEncoding& path);
       const RecordSet& getVisited() const { return visited; }
     private:      
-      bool traverseAndNodeList(const CheckHashRecord *record,
+      bool traverseAndNodeList(const CheckHashRecord *record, const HashKey& key, 
 			       const PathEncoding& path, const CheckMoveList& l);
-      void traverseOrNode(Move m, const CheckHashRecord *record,
+      void traverseOrNode(Move m, const CheckHashRecord *record, const HashKey& key, 
 			  const PathEncoding& path);
-      void traverseOrNodeList(const CheckHashRecord *record, 
+      void traverseOrNodeList(const CheckHashRecord *record, const HashKey& key, 
 			      const PathEncoding& path, const CheckMoveList& l);
-      void traverseAndNode(Move, const CheckHashRecord *record,
+      void traverseAndNode(Move, const CheckHashRecord *record, const HashKey& key, 
 			   const PathEncoding& path);
     };
   } // namespace checkmate

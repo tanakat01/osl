@@ -4,6 +4,7 @@
 #define _CHECKSTACK_H
 
 #include "osl/checkmate/checkMove.h"
+#include "osl/hashKey.h"
 #include "osl/fixedCapacityVector.h"
 #include "osl/pathEncoding.h"
 #include <iosfwd>
@@ -18,12 +19,13 @@ namespace osl
       CheckMove move;
       const char *name;
       const CheckHashRecord *record;
+      HashKey hash;
       PathEncoding path;
       unsigned int proofLimit, disProofLimit;
       CheckStackEntry(const CheckMove *nextMove,
 		      const char *name, 
 		      const CheckHashRecord *record, 
-		      const PathEncoding&,
+		      const HashKey&, const PathEncoding&,
 		      unsigned int proofLimit=0, 
 		      unsigned int disProofLimit=0);
       CheckStackEntry() : move(MOVE_INVALID), name(""), record(0),
@@ -35,14 +37,17 @@ namespace osl
     {
     public:
       ~CheckStack();
-      const_iterator find(const CheckHashRecord *record);
-      const_iterator findCover(Player attacker, const CheckHashRecord *record);
+      const_iterator findLoop(const CheckHashRecord *record);
+      /** 同一盤面で attacker の持駒が多いものが存在するか */
+      const_iterator findCover(Player attacker, 
+			       const HashKey& hash,
+			       const CheckHashRecord *record);
       /**
        * 最後のエントリ以外に存在するか
        */
       bool findNotLast(const CheckHashRecord *record)
       {
-	const_iterator pos = find(record);
+	const_iterator pos = findLoop(record);
 	return (pos - begin()) < (int)size()-1;
       }
     };
