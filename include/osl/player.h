@@ -1,5 +1,6 @@
 #ifndef _PLAYER_H
 #define _PLAYER_H
+#include <cassert>
 #include <iosfwd>
 namespace osl{
   enum Player{
@@ -12,6 +13,14 @@ namespace osl{
   }
   static inline int playerToIndex(Player player){
     return -static_cast<int>(player);
+  }
+  static inline int playerToMul(Player player){
+    int ret=1+(static_cast<int>(player)<<1);
+    assert(ret==1 || ret== -1);
+    return ret;
+  }
+  static inline int playerToMask(Player player){
+    return static_cast<int>(player);
   }
   
   /**
