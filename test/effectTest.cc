@@ -132,19 +132,19 @@ void effectTest::testPieceHasEffectTo(){
   {
     // (7,9)╓нго
     Piece p=eState.getPieceAt(newPosition(7,9));
-    CPPUNIT_ASSERT(eState.pieceHasEffectTo(p,newPosition(3,5)));
-    CPPUNIT_ASSERT(eState.pieceHasEffectTo(p,newPosition(8,9)));
-    CPPUNIT_ASSERT(eState.pieceHasEffectTo(p,newPosition(9,7)));
-    CPPUNIT_ASSERT(!eState.pieceHasEffectTo(p,newPosition(7,9)));
-    CPPUNIT_ASSERT(!eState.pieceHasEffectTo(p,newPosition(2,4)));
-    CPPUNIT_ASSERT(!eState.pieceHasEffectTo(p,newPosition(9,9)));
+    CPPUNIT_ASSERT(eState.hasEffectTo(p,newPosition(3,5)));
+    CPPUNIT_ASSERT(eState.hasEffectTo(p,newPosition(8,9)));
+    CPPUNIT_ASSERT(eState.hasEffectTo(p,newPosition(9,7)));
+    CPPUNIT_ASSERT(!eState.hasEffectTo(p,newPosition(7,9)));
+    CPPUNIT_ASSERT(!eState.hasEffectTo(p,newPosition(2,4)));
+    CPPUNIT_ASSERT(!eState.hasEffectTo(p,newPosition(9,9)));
   }
   {
     Piece p=eState.getPieceAt(newPosition(2,2));
-    CPPUNIT_ASSERT(eState.pieceHasEffectTo(p,newPosition(1,3)));
-    CPPUNIT_ASSERT(eState.pieceHasEffectTo(p,newPosition(1,1)));
-    CPPUNIT_ASSERT(!eState.pieceHasEffectTo(p,newPosition(2,2)));
-    CPPUNIT_ASSERT(!eState.pieceHasEffectTo(p,newPosition(4,4)));
+    CPPUNIT_ASSERT(eState.hasEffectTo(p,newPosition(1,3)));
+    CPPUNIT_ASSERT(eState.hasEffectTo(p,newPosition(1,1)));
+    CPPUNIT_ASSERT(!eState.hasEffectTo(p,newPosition(2,2)));
+    CPPUNIT_ASSERT(!eState.hasEffectTo(p,newPosition(4,4)));
   }
 }
 

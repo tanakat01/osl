@@ -81,7 +81,7 @@ namespace osl
 	if (getFrom(move)==OFFBOARD) 
 	  return std::make_pair(false,0u);
 	const Move lastMove=env.history->lastMove();
-	if (env.state->pieceHasEffectTo
+	if (env.state->hasEffectTo
 	    (env.state->getPieceOnBoard(getTo(lastMove)), getFrom(move)))
 	{
 	  const bool supported 

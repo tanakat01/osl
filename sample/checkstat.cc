@@ -15,7 +15,7 @@
 #include <unistd.h>
 
 using namespace osl;
-
+using record::ICsaRecordStream;
 void usage(const char *prog)
 {
   using namespace std;
