@@ -33,6 +33,34 @@ const osl::Problem osl::problems1[] = {
     "+\n",
     { "+2423TO", }
   },
+  {
+    "P1-KY-KE-GI-KI-OU * -GI-KE-KY\n"
+    "P2 * -HI *  *  *  * -KI-KA * \n"
+    "P3-FU * -FU-FU-FU-FU-FU-FU-FU\n"
+    "P4 * -FU *  *  *  *  * +FU * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7+FU+FU+FU+FU+FU+FU+FU * +FU\n"
+    "P8 * +KA *  *  *  *  * +HI * \n"
+    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+    "-\n",
+    { "-2324FU", }
+  },
+  {
+    "P1-KY-KE-GI-KI-OU-KI * -KE-KY\n"
+    "P2 *  *  *  *  *  *  * -GI * \n"
+    "P3-FU *  * -FU-FU-FU * -FU-FU\n"
+    "P4 *  * -FU *  *  * -FU *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 * -HI *  *  *  *  *  *  * \n"
+    "P7+FU *  * +FU+FU+FU+FU+FU+FU\n"
+    "P8 *  * +HI *  * +OU *  *  * \n"
+    "P9+KY+KE+GI+KI * +KI+GI+KE+KY\n"
+    "P+00KA00FU\n"
+    "P-00KA00FU00FU\n"
+    "+\n",
+    { "+0095KA", }
+  },
 };
 const int osl::numProblems1 = sizeof(osl::problems1)/sizeof(osl::Problem);
 

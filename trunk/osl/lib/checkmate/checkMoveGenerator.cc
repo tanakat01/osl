@@ -3,12 +3,6 @@
 
 #include "osl/checkmate/checkMoveGenerator.h"
 #include "osl/checkmate/checkMoveGenerator.tcc"
-#if 0
-#include "osl/move_generator/escape.tcc"
-#include "osl/move_generator/addEffect.tcc"
-#include "osl/move_generator/capture.tcc"
-#include "osl/move_generator/open.tcc"
-#endif
 #include "osl/hashEffectState.h"
 
 namespace osl

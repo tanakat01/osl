@@ -66,7 +66,6 @@ SEARCH_OBJS = mtdfTest.o problems.o \
 	mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \
 	mtdfCaptureCheckIDTest.o mtdfdebug.o quiescenceSearch.t.o \
 	analyzer/dotAnalyzer.t.o 
-# mtdfCaptureCheckTest.o mtdfCaptureCheckTableTest.o 
 CHECKMATE_OBJS = dualCheckMateSearcherTest.o proofDisProofTest.o \
 	checkHashRecordTest.o oracleProverTest.o oracleDisproverTest.o \
 	arrayCheckHashTableTest.o checkMoveGenerator.t.o \

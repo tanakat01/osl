@@ -43,9 +43,9 @@ namespace osl
        * @param minimumRecordLimit recordUpperBound, recordLowerBound において
        *    limit がこれ未満のものは登録要求を無視する
        */
-      explicit SimpleHashTable(unsigned int capacity=1000, 
+      explicit SimpleHashTable(unsigned int capacity=100000, 
 			       int minimumRecordLimit=1,
-			       bool verboseDestructor=true);
+			       bool verboseDestructor=false);
       ~SimpleHashTable();
       void clear();
       /**
