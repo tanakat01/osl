@@ -41,11 +41,11 @@ CXXFLAGS = -DOSL_HOME=\"`pwd`/..\" $(CXXOPTFLAGS) $(OTHERFLAGS) $(PROF) $(INCLUD
 
 all : libosl.a
 
-OBJS = 	generateAddEffectMoves.o generateDropMoves.o generateAllMoves.o generateEscapeMoves.o \
+OBJS = 	generateOpenMoves.o generateAddEffectMoves.o generateDropMoves.o \
+	generateAllMoves.o generateEscapeMoves.o \
 	generatePieceMoves.o \
 	generateCaptureMoves.o generateAddEffectMovesWithoutEffect.o\
 	addEffectTable.o doUndoMoveLock.o \
-	generateOpenMoves.o \
 	ptype.o position.o player.o board.o bitXmask.o piece.o record.o csa.o \
 	csaString.o move.o direction.o  positionCompressor.o pieceMask.o \
 	effect.o effectPass.o numBitmapEffect.o kanjiPrint.o moveSorter.o \

@@ -42,22 +42,7 @@ namespace osl
       {
       }
       template <typename Head, typename Tail>
-      MoveLogProb generate(CategoryList<Head, Tail>)
-      {
-	MoveLogProbVector moves;
-	CategoryUtil<Head>::generate(env,moves);
-	out.generated += moves.size();
-	for (size_t i=0; i<moves.size(); ++i, ++(out.order))
-	{
-	  if (moves[i].getMove() == target)
-	  {
-	    out.generatorOfEachMove(getCategoryName(Head(), moves[i]), moves[i]);
-	    return moves[i];
-	  }
-	  out.generatorOfEachMove(getCategoryName(Head(), moves[i]), moves[i]);
-	}
-	return generate(Tail());
-      }
+      MoveLogProb generate(CategoryList<Head, Tail>);
       MoveLogProb generate(NullCategory)
       {
 	return MoveLogProb();
@@ -93,6 +78,24 @@ namespace osl
 
   } // namespace category
 } // namespace osl
+
+template <typename Head, typename Tail>
+osl::MoveLogProb osl::category::OrderOfMove::generate(CategoryList<Head, Tail>)
+{
+  MoveLogProbVector moves;
+  CategoryUtil<Head>::generate(env,moves);
+  out.generated += moves.size();
+  for (size_t i=0; i<moves.size(); ++i, ++(out.order))
+  {
+    if (moves[i].getMove() == target)
+    {
+      out.generatorOfEachMove(getCategoryName(Head(), moves[i]), moves[i]);
+      return moves[i];
+    }
+    out.generatorOfEachMove(getCategoryName(Head(), moves[i]), moves[i]);
+  }
+  return generate(Tail());
+}
 
 #endif /* _ORDEROFMOVE_H */
 // ;;; Local Variables:
