@@ -5,6 +5,7 @@
 #include "osl/category/categoryConcept.h"
 #include "osl/category/categoryList.h"
 #include "osl/category/categoryTraits.h"
+#include "osl/category/categoryEnv.h"
 #include "osl/loki.h"
 
 namespace osl
@@ -23,46 +24,42 @@ namespace osl
        * @return cut が起こった(もしくは王手回避)かどうか
        * @param State 標準的なカテゴリでは effect_state が必要 eval, hash は不要
        */
-      template <typename Head, typename Tail, typename State, typename Function>
-      static bool forEachCategory(CategoryList<Head,Tail>, const State& state,
-				  const MoveStack& history, 
-				  int limit, Function f)
+      template <typename Head, typename Tail, typename Function>
+      static bool forEachCategory(CategoryList<Head,Tail>, 
+				  const CategoryEnv& env, Function f)
       {
 	const bool tryNext = 
-	  useOneCategory(Head(), state, history, limit, f);
+	  useOneCategory<Head,Function>(env, f);
 	if (! tryNext)
 	  return true;
 
-	return forEachCategory(Tail(), state, history, limit, f);
+	return forEachCategory(Tail(), env, f);
       }
       /**
        * CategoryList の最後の場合
        */
-      template <typename State, typename Function>
-      static bool forEachCategory(NullCategory, const State&,
-				  const MoveStack&, int, Function)
+      template <typename Function>
+      static bool forEachCategory(NullCategory, const CategoryEnv&, Function)
       {
 	return false;
       }
       /**
        * 全てのカテゴリの手を生成し out に貯める
        */
-      template <typename Categories, typename State>
-      static void gatherAllMoves(Categories, const State& state, const MoveStack&,
-				 int limit, MoveLogProbSet& out);
+      template <typename Categories>
+      static void gatherAllMoves(const CategoryEnv& env, MoveLogProbSet& out);
     private:
       /**
        * 一つのカテゴリの手を試す
        * @return 次のカテゴリを試す必要があるかどうか
        */
-      template <typename Category, typename State, typename Function>
-      static bool useOneCategory(Category, const State& state, const MoveStack& history,
-				 int limit, Function f)
+      template <typename Category, typename Function>
+      static bool useOneCategory(const CategoryEnv& env, Function f)
       {
-	if (category::MinProb<Category>::minProb() >= limit)
+	if (category::MinProb<Category>::minProb() >= env.limit)
 	  return true;
 	MoveLogProbVector moves;
-	generate<Category,State>(state, moves, history, limit);
+	generate<Category>(env, moves);
 	if (moves.size() == 0)
 	  return true;
       
@@ -74,9 +71,8 @@ namespace osl
       /** 
        * Generator を使って out に指手を作る。
        */
-      template <class Generator, class State>
-      static void generate(const State& state, MoveLogProbVector& out, 
-			   const MoveStack& history, int limit);
+      template <class Generator>
+      static void generate(const CategoryEnv&, MoveLogProbVector& out);
     };
   } // namespace category
   using category::CategoryListUtil;

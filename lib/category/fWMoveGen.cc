@@ -9,10 +9,9 @@
 namespace osl
 {
   // explicit instantiation
+  // explicit instantiation
   template void CategoryListUtil::
-  gatherAllMoves(FWMoveGen, const NumEffectState& state, 
-		 const MoveStack&, int limit, MoveLogProbSet& out);
-						  
+  gatherAllMoves<FWMoveGen>(const CategoryEnv&, MoveLogProbSet&);
 }
 
 /* ------------------------------------------------------------------------- */

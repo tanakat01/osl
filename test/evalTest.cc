@@ -6,9 +6,9 @@
 #include "osl/evalHashEffectState.h"
 #include "doUndoMoveLockTest.h"
 
-#include <fstream>
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+#include <fstream>
 
 class evalTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE( evalTest );

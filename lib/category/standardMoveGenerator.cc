@@ -11,9 +11,7 @@ namespace osl
 {
   // explicit instantiation
   template void CategoryListUtil::
-  gatherAllMoves(StandardMoveGenerator, const NumEffectState& state, 
-		 const MoveStack&, int limit, MoveLogProbSet& out);
-						  
+  gatherAllMoves<StandardMoveGenerator>(const CategoryEnv&, MoveLogProbSet&);
 }
 
 /* ------------------------------------------------------------------------- */

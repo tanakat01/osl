@@ -58,7 +58,7 @@ SEARCH_OBJS = mtdfTest.o proofDisProofTest.o dualCheckMateSearcherTest.o \
 PPAIR_OBJS = $(patsubst %.o,ppair/%.o,$(PLAIN_PPAIR_OBJS))
 PLAIN_PPAIR_OBJS = pairDifferenceTest.o
 CATEGORY_OBJS = $(patsubst %.o,category/%.o,$(PLAIN_CATEGORY_OBJS))
-PLAIN_CATEGORY_OBJS = kingEscape.t.o check.t.o
+PLAIN_CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o
 
 OBJS = testAll.o $(BOARD_OBJS) $(SEARCH_OBJS) $(PPAIR_OBJS) $(CATEGORY_OBJS)
 SRCS = $(patsubst %.o,%.cc,$(OBJS))

@@ -32,24 +32,19 @@ namespace osl
   } // namespace category
 } // namespace osl
 
-template <typename Categories, typename State>
+template <typename Categories>
 void osl::category::CategoryListUtil::
-gatherAllMoves(Categories cl, const State& state, 
-	       const MoveStack& history, int limit, MoveLogProbSet& out)
+gatherAllMoves(const CategoryEnv& env, MoveLogProbSet& out)
 {
-  forEachCategory(cl, state, history, limit, 
-		  CategoryListUtilGatherAll(&out));
-  
+  forEachCategory(Categories(), env, CategoryListUtilGatherAll(&out));
 }
 
-template <class Generator, class State>
+template <class Generator>
 void osl::category::CategoryListUtil::
-generate(const State& state, MoveLogProbVector& out, 
-	 const MoveStack& history, int limit)
+generate(const CategoryEnv& env, MoveLogProbVector& out)
 {
   boost::function_requires<category::CategoryConcept<Generator> >();
-  const category::CategoryEnv env(&state, limit, &history);
-  category::CategoryUtil<Generator>::generate(env, out);
+  CategoryUtil<Generator>::generate(env, out);
 }
 
 #endif /* _CATEGORYLISTUTIL_TCC */
