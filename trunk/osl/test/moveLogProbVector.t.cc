@@ -17,6 +17,7 @@ class MoveLogProbVectorTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE_END();
  public:
   void testSortByProbability();
+  bool isSorted(const osl::MoveLogProbVector& moves) const;
 };
 
 using namespace osl;
@@ -32,6 +33,18 @@ bool sameElements(const MoveLogProbVector& l, const MoveLogProbVector& r)
   CPPUNIT_ASSERT_EQUAL(s1.size(), l.size());
   CPPUNIT_ASSERT_EQUAL(s2.size(), r.size());
   return s1 == s2;
+}
+
+bool MoveLogProbVectorTest::isSorted(const MoveLogProbVector& moves) const
+{
+  int limit = 8000;
+  for (MoveLogProbVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+  {
+    if (limit < p->getLogProb())
+      return false;
+    limit = p->getLogProb();
+  }
+  return true;
 }
 
 void MoveLogProbVectorTest::testSortByProbability()
@@ -70,12 +83,14 @@ void MoveLogProbVectorTest::testSortByProbability()
   // ごちゃごちゃしても指手が消えたりしないことの確認
   CPPUNIT_ASSERT(sameElements(v, v2));
   v.sortByProbability();
+  assert(isSorted(v));
   CPPUNIT_ASSERT(sameElements(v, v2));
   v.sortByProbability();
   CPPUNIT_ASSERT(sameElements(v, v2));
   v.sortByProbabilityReverse();
   CPPUNIT_ASSERT(sameElements(v, v2));
   v.sortByProbability();
+  assert(isSorted(v));
   CPPUNIT_ASSERT(sameElements(v, v2));
   v.sortByProbabilityReverse();
   CPPUNIT_ASSERT(sameElements(v, v2));

@@ -158,7 +158,7 @@ examineAll(HashEffectState& state, const MoveVector& moves,
     if (dangerouslyUnexamined)
       unexaminedMoves.push_back(curMove);
   }
-
+#ifndef NDEBUG
   if (bestMove && (sorter.begin()->second.bestMove != bestMove))
   {
     os << "possible search bug\n";
@@ -167,7 +167,7 @@ examineAll(HashEffectState& state, const MoveVector& moves,
        << " != " << bestMove << "\n";
     os << state;
   }
-      
+#endif      
   int numPrinted = 0;
   for (typename map_t::const_iterator p=sorter.begin(); 
        (p!=sorter.end())&&(numPrinted < numBestMoves); ++p, ++numPrinted)
@@ -208,6 +208,8 @@ examineAll(HashEffectState& state, const MoveVector& moves,
     os << "\n";
   }
 
+#ifndef NDEBUG
+  // TODO: 詰将棋で勝を見つけていたら表示しなくてよい
   if (unexaminedMoves.size())
   {
     os << "possible move generation failure ";
@@ -218,6 +220,7 @@ examineAll(HashEffectState& state, const MoveVector& moves,
     }
     os << "\n";
   }
+#endif
 }
   
 osl::search::analyzer::
@@ -241,7 +244,14 @@ TableAnalyzer::examineTopLevel(HashEffectState& state, int numBestMoves) const
     move_generator::AllMoves<NumEffectState, move_action::Store>::
       generateMoves(state.getTurn(),state,store);
   }
-  if (state.getTurn() == BLACK)
+  if (bestMove.getLogProb() == SearchTable::CheckMateSpecialDepth)
+  {
+    if (bestMove.getMove())
+      os << "win by checkmate " << bestMove.getMove() << "\n";
+    else
+      os << "lose by checkmate\n";
+  }
+  else if (state.getTurn() == BLACK)
   {
     TA::TopLevelAnalyzer<BLACK> helper(&table, numBestMoves, os);
     helper.examineAll(state, moves, bestMove.getMove());
