@@ -7,7 +7,7 @@
 #include <boost/scoped_ptr.hpp>
 namespace osl
 {
-  class BitSimpleState;
+  class PawnMaskState;
 
   // Implementations are provided for evrey States.
   // It is important not to provide default implementations,
@@ -31,7 +31,7 @@ namespace osl
    */
   class DoUndoMoveLock
   {
-    BitSimpleState& state;
+    PawnMaskState& state;
     boost::scoped_ptr<DoUndoMoveLockCleanUp> cleaner;
   public:
     template<class State>

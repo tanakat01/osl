@@ -57,7 +57,7 @@ struct StorePosition
 
 void EffectUtilTest::testForEachEffectOfMove()
 {
-  const BitSimpleState state(CsaString(
+  const PawnMaskState state(CsaString(
 			       "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
 			       "P2 * -HI *  *  *  *  * -KA * \n"
 			       "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
@@ -120,7 +120,7 @@ void EffectUtilTest::testMostValuableEffectOfMoveNotKing()
   "P-00KI00KY00FU\n"
   "P-00AL\n"
   "+\n";
-  const BitSimpleState state(CsaString(endGameState).getInitialState());
+  const PawnMaskState state(CsaString(endGameState).getInitialState());
   const Move m64um = newMove(newPosition(5,3), newPosition(5,4), 
 			     PBISHOP, PTYPE_EMPTY, false, BLACK);
   {

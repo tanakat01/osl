@@ -55,10 +55,10 @@ namespace record
   std::string Record::getPlayer(Player player) const{
     return playerNames[playerToIndex(player)];
   }
-  void Record::setInitialState(const BitSimpleState& state){
+  void Record::setInitialState(const PawnMaskState& state){
     initialState=state;
   }
-  BitSimpleState const& Record::getInitialState() const {
+  PawnMaskState const& Record::getInitialState() const {
     if (! initialState.isConsistent(true))
     {
       const char *msg = "Record: bad initial state";
@@ -116,7 +116,7 @@ namespace record
        << ",BLACK=" << r.getPlayer(BLACK)
        << ",WHITE=" << r.getPlayer(WHITE);
     os << ",initial=" << std:: endl << r.getInitialState() << std::endl;
-    BitSimpleState state=r.getInitialState();
+    PawnMaskState state=r.getInitialState();
     RecordVisitor visitor;
     std::stack<DoUndoMoveLock*> moveStack;
     visitor.setState(&state);

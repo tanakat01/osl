@@ -18,7 +18,7 @@ namespace osl
   BOOST_STATIC_ASSERT(PiecePairEval::ROUND_UP >= 2);
 }
 
-osl::PiecePairEval::PiecePairEval(const BitSimpleState& state) 
+osl::PiecePairEval::PiecePairEval(const PawnMaskState& state) 
   : val(0)
 {
   for (int i=0;i<PIECE_SIZE;i++){
@@ -31,7 +31,7 @@ osl::PiecePairEval::PiecePairEval(const BitSimpleState& state)
 }
 
 void osl::PiecePairEval::
-doSimpleMove(const BitSimpleState& state,Position from, Position to, 
+doSimpleMove(const PawnMaskState& state,Position from, Position to, 
 	     int promoteMask)
 {
   piece_pair_assert(state.getPieceAt(from) != PIECE_EMPTY);
@@ -40,13 +40,13 @@ doSimpleMove(const BitSimpleState& state,Position from, Position to,
 }
 
 int osl::PiecePairEval::    
-computeValWithMove(Player, const BitSimpleState& state, Move move) const
+computeValWithMove(Player, const PawnMaskState& state, Move move) const
 {
   return roundUp(val + diffWithMove(state, move));
 }
 
 void osl::PiecePairEval::
-doDropMove(const BitSimpleState& state,Position to,Ptype ptype)
+doDropMove(const PawnMaskState& state,Position to,Ptype ptype)
 {
   piece_pair_assert(state.getPieceAt(to) == PIECE_EMPTY);
   const Player player = state.getTurn();
@@ -54,7 +54,7 @@ doDropMove(const BitSimpleState& state,Position to,Ptype ptype)
 }
 
 void osl::PiecePairEval::
-doCaptureMove(const BitSimpleState& state,
+doCaptureMove(const PawnMaskState& state,
 	      Position from, Position to, Piece victim,int promoteMask)
 {
   piece_pair_assert(state.getPieceAt(from) != PIECE_EMPTY);
@@ -63,7 +63,7 @@ doCaptureMove(const BitSimpleState& state,
 }
 
 int osl::PiecePairEval::
-adjustPairs(const SimpleBoard& state,
+adjustPairs(const SimpleState& state,
 	    unsigned int indexOld, unsigned int indexNew)
 {
   int diff = 0;
@@ -81,7 +81,7 @@ adjustPairs(const SimpleBoard& state,
 }
 
 int osl::PiecePairEval::
-adjustPairs(const SimpleBoard& state, 
+adjustPairs(const SimpleState& state, 
 	    unsigned int indexOld, unsigned int indexOld2, 
 	    unsigned int indexNew, unsigned int indexNew2)
 {

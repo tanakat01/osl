@@ -1,5 +1,5 @@
 #include "osl/moveVector.h"
-#include "osl/simpleBoard.h"
+#include "osl/simpleState.h"
 #include <iostream>
 
 namespace osl
@@ -13,7 +13,7 @@ namespace osl
     return os<<std::endl;
   }
 
-  bool MoveVector::isValidAll(const SimpleBoard& state) const
+  bool MoveVector::isValidAll(const SimpleState& state) const
   {
 #if 0
     std::cerr <<  "moves.size=" << moves.size() << std::endl;

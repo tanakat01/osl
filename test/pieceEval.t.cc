@@ -114,7 +114,7 @@ void PieceEvalTest::testComputeDiffAfterMoveForRPBug030910()
     const int ret = PieceEval::computeDiffAfterMoveForRP(state, m);
     CPPUNIT_ASSERT_EQUAL(200, ret);
     const int rets = 
-      PieceEval::computeDiffAfterMoveForRP((const BitSimpleState&)state, m);
+      PieceEval::computeDiffAfterMoveForRP((const PawnMaskState&)state, m);
     CPPUNIT_ASSERT_EQUAL(200, rets);
 
 #if 0
@@ -145,7 +145,7 @@ void PieceEvalTest::testComputeDiffAfterMoveForRPBug030910()
     // ただ取りなので得するはず
     CPPUNIT_ASSERT_EQUAL(200, ret);
     const int rets = 
-      PieceEval::computeDiffAfterMoveForRP((const BitSimpleState&)state, m);
+      PieceEval::computeDiffAfterMoveForRP((const PawnMaskState&)state, m);
     CPPUNIT_ASSERT_EQUAL(200, rets);
   }
 }

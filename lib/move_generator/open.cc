@@ -2,12 +2,12 @@
 #include "osl/move_generator/open.tcc"
 #include "osl/move_generator/allMoves.tcc"
 #include "osl/move_action/store.h"
-#include "osl/bitSimpleState.h"
+#include "osl/pawnMaskState.h"
 #include "osl/boardBitEffect.h"
 
 namespace osl{
   // explicit template instantiation
-  template move_generator::Open<SimpleBoard, move_action::Store>;
+  template move_generator::Open<SimpleState, move_action::Store>;
 }
 // ;;; Local Variables:
 // ;;; mode:c++

@@ -166,7 +166,7 @@ void hashTest::testDoUndoMove(){
 
     CsaFile file("./kifdat/"+fileName);
     Record rec=file.getRecord();
-    BitSimpleState state=rec.getInitialState();
+    PawnMaskState state=rec.getInitialState();
     SimpleHashState hState(state);
 
     std::vector<osl::Move> moves=rec.getMoves();

@@ -17,7 +17,7 @@ class CheckTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE(CheckTest);
   CPPUNIT_TEST(testCount);
   CPPUNIT_TEST_SUITE_END();
-  BitSimpleState state;
+  PawnMaskState state;
 public:
   void setUp();
   void testCount();
@@ -76,7 +76,7 @@ void CheckTest::testCount()
 #if 0
 void CheckTest::testShow2()
 {
-  BitSimpleState bugState=CsaString(
+  PawnMaskState bugState=CsaString(
 "P1-KY-KE * -KI *  *  * -KE-KY\n"
 "P2 * -OU-GI * -KI * -HI *  * \n"
 "P3 * -FU *  * -FU-GI-KA-FU-FU\n"

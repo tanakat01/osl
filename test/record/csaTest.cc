@@ -1,7 +1,7 @@
 #include "csaTest.h"
 #include "osl/record/csaString.h"
 #include "osl/perfmon.h"
-#include "osl/bitSimpleState.h"
+#include "osl/pawnMaskState.h"
 #include "osl/doUndoMoveLock.h"
 #include <fstream>
 using namespace osl;
@@ -30,13 +30,13 @@ struct posToInt {
 };
 
 
-inline void myStateTest(BitSimpleState& state){
+inline void myStateTest(PawnMaskState& state){
   // std::cout << state << std::endl;
   {
     const Position pos0=csaStrToPos("55"),pos1=csaStrToPos("54");
     const Move move=newMove(pos0,pos1,
 			    PAWN,PTYPE_EMPTY,false,BLACK);
-    const BitSimpleState stateCopy(state);
+    const PawnMaskState stateCopy(state);
     {
       DoUndoMoveLock lock(state, move);
     }
@@ -50,7 +50,7 @@ inline void myStateTest(BitSimpleState& state){
   {
     const Position pos1=csaStrToPos("99");
     const Move move=newDrop(pos1,PAWN,BLACK);
-    const BitSimpleState stateCopy(state);
+    const PawnMaskState stateCopy(state);
     {
       DoUndoMoveLock lock(state, move);
     }
@@ -65,7 +65,7 @@ inline void myStateTest(BitSimpleState& state){
     const Position pos0=csaStrToPos("53"),pos1=csaStrToPos("42");
     const Move move=newMove(pos0,pos1,
 			    PBISHOP,SILVER,false,BLACK);
-    const BitSimpleState stateCopy(state);
+    const PawnMaskState stateCopy(state);
     {
       DoUndoMoveLock lock(state, move);
     }
@@ -93,14 +93,14 @@ void csaTest::testSpeed(){
 "P-00KI00KY00FU00FU\n"
 "P-00AL\n"
 "+\n").getRecord();
-  BitSimpleState state0=rec.getInitialState();
+  PawnMaskState state0=rec.getInitialState();
   //  std::cout << state0;
   // std::cout << "BitXmask" << std::endl;
   {
     const Position pos0=csaStrToPos("55"),pos1=csaStrToPos("54");
     const Move move=newMove(pos0,pos1,
 			    PAWN,PTYPE_EMPTY,false,BLACK);
-    const BitSimpleState stateCopy(state0);
+    const PawnMaskState stateCopy(state0);
     {
       DoUndoMoveLock lock(state0, move);
     }
@@ -114,7 +114,7 @@ void csaTest::testSpeed(){
   {
     const Position pos1=csaStrToPos("99");
     const Move move=newDrop(pos1,PAWN,BLACK);
-    const BitSimpleState stateCopy(state0);
+    const PawnMaskState stateCopy(state0);
     {
       DoUndoMoveLock lock(state0, move);
     }
@@ -129,7 +129,7 @@ void csaTest::testSpeed(){
     const Position pos0=csaStrToPos("53"),pos1=csaStrToPos("42");
     const Move move=newMove(pos0,pos1,
 			     PBISHOP,SILVER,false,BLACK);
-    const BitSimpleState stateCopy(state0);
+    const PawnMaskState stateCopy(state0);
     {
       DoUndoMoveLock lock(state0, move);
     }

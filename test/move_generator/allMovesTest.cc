@@ -1,7 +1,7 @@
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
 #include "osl/move_action/voidAction.h"
-#include "osl/bitSimpleState.h"
+#include "osl/pawnMaskState.h"
 #include "osl/record/record.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csa.h"
@@ -18,7 +18,7 @@ class generateAllMovesTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testMoveMember );
   CPPUNIT_TEST_SUITE_END();
  private:
-  osl::BitSimpleState state;
+  osl::PawnMaskState state;
  public:
   generateAllMovesTest::generateAllMovesTest();
   void testMoveGen();
@@ -70,18 +70,18 @@ static void myStateTest(State& state0){
 
 void generateAllMovesTest::testMoveGen(){
   // std::cerr << std::endl << " generateAllMovesTest::testMoveGen" << std::endl;
-  BitSimpleState state1(state);
-  myStateTest<BitSimpleState>(state1);
+  PawnMaskState state1(state);
+  myStateTest<PawnMaskState>(state1);
 }
 
 static void testMoveFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
-  BitSimpleState state=rec.getInitialState();
+  PawnMaskState state=rec.getInitialState();
   const std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     MoveVector curMoves;
     Store action(curMoves);
-    AllMoves<SimpleBoard,Store>::generateMoves(state.getTurn(),state,action);
+    AllMoves<SimpleState,Store>::generateMoves(state.getTurn(),state,action);
     curMoves.unique();
 #if 1
     // 動いた結果王が取られる手も生成してしまう．

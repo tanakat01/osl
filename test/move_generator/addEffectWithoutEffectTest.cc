@@ -2,8 +2,8 @@
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
 #include "osl/moveVector.h"
-#include "osl/bitSimpleState.h"
-typedef osl::BitSimpleState test_state_t;
+#include "osl/pawnMaskState.h"
+typedef osl::PawnMaskState test_state_t;
 #include "osl/record/csa.h"
 #include "osl/record/csaString.h"
 #include "osl/moveVector.h"
@@ -25,7 +25,7 @@ class AddEffectWithoutEffectTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testMoveMember );
   CPPUNIT_TEST_SUITE_END();
 private:
-  osl::BitSimpleState state0,state1,state2,state3,state4;
+  osl::PawnMaskState state0,state1,state2,state3,state4;
 public:
   AddEffectWithoutEffectTest();
   void testShortMove();
@@ -123,25 +123,25 @@ AddEffectWithoutEffectTest::AddEffectWithoutEffectTest(){
 }
 
 void AddEffectWithoutEffectTest::testShortMove(){
-  typedef osl::BitSimpleState State;
+  typedef osl::PawnMaskState State;
   MoveVector moves;
   Store store(moves);
   {
     // gold
-    AddEffectWithoutEffect<SimpleBoard,Store>::
+    AddEffectWithoutEffect<SimpleState,Store>::
       generateMoves(BLACK,state0,newPosition(3,1),store);
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(5,2),newPosition(4,1),GOLD,PTYPE_EMPTY,false,BLACK)));
   }
   {
     // ケイマ
-    AddEffectWithoutEffect<SimpleBoard,Store>::
+    AddEffectWithoutEffect<SimpleState,Store>::
       generateMoves(BLACK,state0,newPosition(9,2),store);
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(9,6),newPosition(8,4),KNIGHT,PTYPE_EMPTY,false,BLACK)));
   }
   moves.clear();
   {
     // promoteして利きをつける
-    AddEffectWithoutEffect<SimpleBoard,Store>::
+    AddEffectWithoutEffect<SimpleState,Store>::
       generateMoves(BLACK,state0,newPosition(6,2),store);
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(7,4),newPosition(7,3),PPAWN,PTYPE_EMPTY,true,BLACK)));
   }
@@ -149,7 +149,7 @@ void AddEffectWithoutEffectTest::testShortMove(){
   moves.clear();
   {
     // 銀を取って王手
-    AddEffectWithoutEffect<SimpleBoard,Store>::
+    AddEffectWithoutEffect<SimpleState,Store>::
       generateMoves(BLACK,state0,newPosition(3,1),store);
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(5,3),newPosition(4,2),PBISHOP,SILVER,false,BLACK)) ||
 		   (std::cerr << moves << std::endl,0)
@@ -160,7 +160,7 @@ void AddEffectWithoutEffectTest::testShortMove(){
   moves.clear();
   {
     // 銀
-    AddEffectWithoutEffect<SimpleBoard,Store>::
+    AddEffectWithoutEffect<SimpleState,Store>::
       generateMoves(WHITE,state1,newPosition(8,9),store);
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(6,9),newPosition(7,8),SILVER,PTYPE_EMPTY,false,WHITE)));
     CPPUNIT_ASSERT(!moves.isMember(newMove(newPosition(6,9),newPosition(7,9),PSILVER,PTYPE_EMPTY,true,WHITE)));
@@ -169,14 +169,14 @@ void AddEffectWithoutEffectTest::testShortMove(){
   moves.clear();
   {
     // promoteできないpositionでは
-    AddEffectWithoutEffect<SimpleBoard,Store>::
+    AddEffectWithoutEffect<SimpleState,Store>::
       generateMoves(WHITE,state1,newPosition(6,3),store);
     CPPUNIT_ASSERT(!moves.isMember(newMove(newPosition(4,2),newPosition(5,3),PSILVER,PBISHOP,true,WHITE)));
   }
   moves.clear();
   {
     // promoteできないpositionでは
-    AddEffectWithoutEffect<SimpleBoard,Store>::
+    AddEffectWithoutEffect<SimpleState,Store>::
       generateMoves(WHITE,state1,newPosition(6,6),store);
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(4,7),newPosition(5,6),PSILVER,PTYPE_EMPTY,true,WHITE)));
   }
@@ -186,7 +186,7 @@ void AddEffectWithoutEffectTest::testShortDrop(){
   MoveVector moves;
   Store store(moves);
   {
-    AddEffectWithoutEffect<SimpleBoard,Store>::
+    AddEffectWithoutEffect<SimpleState,Store>::
       generateMoves(BLACK,state0,newPosition(3,1),store);
     // 金
     CPPUNIT_ASSERT(moves.isMember(newDrop(newPosition(4,1),GOLD,BLACK)));
@@ -201,7 +201,7 @@ void AddEffectWithoutEffectTest::testShortDrop(){
   moves.clear();
   {
     // 銀
-    AddEffectWithoutEffect<SimpleBoard,Store>::
+    AddEffectWithoutEffect<SimpleState,Store>::
       generateMoves(WHITE,state1,newPosition(8,9),store);
     CPPUNIT_ASSERT(moves.isMember(newDrop(newPosition(8,8),PAWN,WHITE)));
   }
@@ -228,11 +228,11 @@ void AddEffectWithoutEffectTest::testAddEffectTable(){
 }
 
 void AddEffectWithoutEffectTest::testLongMove(){
-  typedef osl::BitSimpleState State;
+  typedef osl::PawnMaskState State;
   MoveVector moves;
   Store store(moves);
   {
-    AddEffectWithoutEffect<SimpleBoard,Store>::
+    AddEffectWithoutEffect<SimpleState,Store>::
       generateMoves(BLACK,state0,newPosition(5,2),store);
     // 竜
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(8,3),newPosition(8,2),PROOK,PTYPE_EMPTY,false,BLACK)));
@@ -242,7 +242,7 @@ void AddEffectWithoutEffectTest::testLongMove(){
   }
   moves.clear();
   {
-    AddEffectWithoutEffect<SimpleBoard,Store>::
+    AddEffectWithoutEffect<SimpleState,Store>::
       generateMoves(WHITE,state1,newPosition(8,9),store);
     /** 馬 */
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(7,7),newPosition(6,7),PBISHOP,PTYPE_EMPTY,false,WHITE)));
@@ -251,7 +251,7 @@ void AddEffectWithoutEffectTest::testLongMove(){
   }
   moves.clear();
   {
-    BitSimpleState state=CsaString(
+    PawnMaskState state=CsaString(
 "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
 "P2 * -HI *  *  *  *  * -KA * \n"
 "P3-FU-FU-FU-FU-FU-FU * -FU-FU\n"
@@ -263,7 +263,7 @@ void AddEffectWithoutEffectTest::testLongMove(){
 "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 "+\n"
 ).getInitialState();
-    AddEffectWithoutEffect<SimpleBoard,Store>::
+    AddEffectWithoutEffect<SimpleState,Store>::
       generateMoves(BLACK,state,newPosition(3,1),store);
     /** 角が成る */
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(8,8),newPosition(2,2),PBISHOP,BISHOP,true,BLACK)) ||
@@ -271,25 +271,25 @@ void AddEffectWithoutEffectTest::testLongMove(){
   }
 }
 void AddEffectWithoutEffectTest::testLongOpen(){
-  typedef osl::BitSimpleState State;
+  typedef osl::PawnMaskState State;
   MoveVector moves;
   Store store(moves);
   {
-    AddEffectWithoutEffect<SimpleBoard,Store>::
+    AddEffectWithoutEffect<SimpleState,Store>::
       generateMoves(BLACK,state3,newPosition(7,1),store);
     // 竜のopen
     CPPUNIT_ASSERT(moves.size() == 8);
   }
   moves.clear();
   {
-    AddEffectWithoutEffect<SimpleBoard,Store>::
+    AddEffectWithoutEffect<SimpleState,Store>::
       generateMoves(BLACK,state2,newPosition(7,1),store);
     // 間が空いた飛車
     CPPUNIT_ASSERT(!moves.isMember(newMove(newPosition(2,8),newPosition(7,8),ROOK,PTYPE_EMPTY,false,BLACK)));
   }
   moves.clear();
   {
-    AddEffectWithoutEffect<SimpleBoard,Store>::
+    AddEffectWithoutEffect<SimpleState,Store>::
       generateMoves(BLACK,state0,newPosition(3,3),store);
     // 竜をblockしている馬
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(5,3),newPosition(5,4),PBISHOP,PTYPE_EMPTY,false,BLACK)));
@@ -302,7 +302,7 @@ void AddEffectWithoutEffectTest::testLongOpen(){
   }
   moves.clear();
   {
-    AddEffectWithoutEffect<SimpleBoard,Store>::
+    AddEffectWithoutEffect<SimpleState,Store>::
       generateMoves(WHITE,state4,newPosition(5,5),store);
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(3,3),newPosition(3,4),PAWN,PTYPE_EMPTY,false,WHITE))||
 		   (std::cerr << moves << std::endl,0));
@@ -310,11 +310,11 @@ void AddEffectWithoutEffectTest::testLongOpen(){
   }
 }
 void AddEffectWithoutEffectTest::testLongDrop(){
-  typedef osl::BitSimpleState State;
+  typedef osl::PawnMaskState State;
   MoveVector moves;
   Store store(moves);
   {
-    AddEffectWithoutEffect<SimpleBoard,Store>::
+    AddEffectWithoutEffect<SimpleState,Store>::
       generateMoves(BLACK,state0,newPosition(3,1),store);
     // 飛車
     CPPUNIT_ASSERT(moves.isMember(newDrop(newPosition(4,1),ROOK,BLACK)));
@@ -334,7 +334,7 @@ void AddEffectWithoutEffectTest::testLongDrop(){
   }
   moves.clear();
   {
-    AddEffectWithoutEffect<SimpleBoard,Store>::
+    AddEffectWithoutEffect<SimpleState,Store>::
       generateMoves(WHITE,state1,newPosition(8,9),store);
     /** 香車 */
     CPPUNIT_ASSERT(moves.isMember(newDrop(newPosition(8,8),LANCE,WHITE)));
@@ -366,13 +366,13 @@ static bool isAddEffectMove(Player pl,State& state,Position pos,Move move)
 template<typename State>
 static void testMoveFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
-  BitSimpleState state=rec.getInitialState();
+  PawnMaskState state=rec.getInitialState();
   State eState(state);
   std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     MoveVector allMoves;
     Store store(allMoves);
-    AllMoves<SimpleBoard,Store>::
+    AllMoves<SimpleState,Store>::
       generateMoves(eState.getTurn(),eState,store);
     for(int y=1;y<=9;y++)
       for(int x=9;x>0;x--){
@@ -387,7 +387,7 @@ static void testMoveFile(const std::string& fileName){
 	/**
 	 * KINGも利きをつけるのでfalse
 	 */
-	AddEffectWithoutEffect<SimpleBoard,Store,false>::
+	AddEffectWithoutEffect<SimpleState,Store,false>::
 	  generateMoves(eState.getTurn(),eState,pos,storeEffect);
 	{
 	  MoveVector effectMovesUnique=effectMoves;

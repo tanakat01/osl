@@ -3,7 +3,7 @@
 #include "osl/move_generator/pieceOnBoard.h"
 #include "osl/move_action/concept.h"
 #include <boost/static_assert.hpp>
-// Open<SimpleBoard, StoreMoveAction> 以外の組み合わせで使うときは
+// Open<SimpleState, StoreMoveAction> 以外の組み合わせで使うときは
 // generateOpenMoves.tcc もinclude すること (但しコンパイル時間がかかるので推奨しない)
 
 namespace osl

@@ -11,7 +11,7 @@
 #include "osl/bitXmask.h"
 #include <boost/static_assert.hpp>
 
-// AllMoves<BitSimpleState, StoreMoveAction> 以外の組み合わせで使う場合は
+// AllMoves<PawnMaskState, StoreMoveAction> 以外の組み合わせで使う場合は
 // generateAllMoves.tcc も include すること (但しコンパイル時間がかかるので推奨しない)
 
 // 無駄な instantiate を抑えるために，本当に必要な定義だけをここに書くこと

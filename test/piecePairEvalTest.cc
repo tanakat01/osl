@@ -126,7 +126,7 @@ void PiecePairEvalTest::testForEachRelation()
 
 void PiecePairEvalTest::testEval()
 {
-  BitSimpleState state(HIRATE);
+  PawnMaskState state(HIRATE);
   const int start_value = PiecePairEval(state).getVal();
   int value1, value12, value2;
   const Move m1 = newMove(newPosition(7,7),newPosition(7,6),PAWN,PTYPE_EMPTY,false,BLACK);
@@ -175,7 +175,7 @@ void PiecePairEvalTest::testEval()
     CPPUNIT_ASSERT(value3 < value2);
   }
 #if 0
-  BitSimpleState state=CsaString(
+  PawnMaskState state=CsaString(
     "P1+NY+TO *  *  *  * -OU-KE-KY\n"
     "P2 *  *  *  *  * -GI-KI *  *\n"
     "P3 * +RY *  * +UM * -KI-FU-FU\n"

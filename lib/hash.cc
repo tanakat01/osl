@@ -18,7 +18,7 @@ namespace osl
   }
 } // namespace osl
 
-osl::HashKey osl::HashKey::calcHash(const BitSimpleState& state)
+osl::HashKey osl::HashKey::calcHash(const PawnMaskState& state)
 {
   HashKey v;
   for(int num=0;num<40;num++){

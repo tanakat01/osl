@@ -77,7 +77,7 @@ namespace osl
   };
 
   template<typename State,typename EvalT>
-  EvalState<State,EvalT>::EvalState(const BitSimpleState& state) 
+  EvalState<State,EvalT>::EvalState(const PawnMaskState& state) 
     : State(state), ev(state)
   {
   }

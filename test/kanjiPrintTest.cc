@@ -1,5 +1,5 @@
 #include "osl/kanjiPrint.h"
-#include "osl/bitSimpleState.h"
+#include "osl/pawnMaskState.h"
 #include "osl/record/csaString.h"
 #include <iostream>
 
@@ -20,7 +20,7 @@ using namespace osl;
 extern bool isShortTest;
 
 void kanjiPrintTest::testShow(){
-  BitSimpleState state=CsaString(
+  PawnMaskState state=CsaString(
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -38,7 +38,7 @@ void kanjiPrintTest::testShow(){
   KanjiPrint printer(std::cerr);
   if (! isShortTest)
     printer.print(state);
-  BitSimpleState state1(HIRATE);
+  PawnMaskState state1(HIRATE);
   if (! isShortTest)
     printer.print(state1);
 }

@@ -3,13 +3,13 @@
 #ifndef _SIMPLEHASHSTATE_H
 #define _SIMPLEHASHSTATE_H
 
-#include "osl/bitSimpleState.h"
+#include "osl/pawnMaskState.h"
 #include "osl/hash.h"
 #include "osl/hash.tcc"
 
 namespace osl
 {
-  typedef HashState<BitSimpleState> SimpleHashState;
+  typedef HashState<PawnMaskState> SimpleHashState;
 }
 
 

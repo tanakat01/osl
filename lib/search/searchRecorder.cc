@@ -3,7 +3,7 @@
 #include "osl/search/searchRecorder.h"
 #include "osl/moveLogProb.h"
 #include "osl/evalTraits.h"
-#include "osl/bitSimpleState.h"
+#include "osl/pawnMaskState.h"
 #include "osl/search/realizationProbability.h"
 #include <fstream>
 #include <iostream>
@@ -284,7 +284,7 @@ SearchRecorder::finishSearch(const MoveLogProb& bestMove, int lastF) const
 }
 
 void osl::search::
-SearchRecorder::gotoCheckMateSearch(const BitSimpleState& state, int nodeLimit) const
+SearchRecorder::gotoCheckMateSearch(const PawnMaskState& state, int nodeLimit) const
 {
 #ifdef CHECKMATE_SEARCHER_DEBUG
   std::ofstream os(checkMateFileName, std::ios::app);

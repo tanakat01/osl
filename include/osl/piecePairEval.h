@@ -9,7 +9,7 @@
 #include "osl/evalTraits.h"
 #include "osl/positionCompressor.h"
 #include "osl/carray.h"
-#include "osl/bitSimpleState.h"
+#include "osl/pawnMaskState.h"
 #include <cassert>
 
 #ifdef PIECE_PAIR_EXTRA_DEBUG
@@ -127,7 +127,7 @@ namespace osl
      * 以前は SimpleState は id が onboard にないと，getPieceOf(id) が無効だったが
      * 今は常に使えるようになった。
      */
-    static unsigned int getIndexOfPieceNum(const SimpleBoard& s, int id)
+    static unsigned int getIndexOfPieceNum(const SimpleState& s, int id)
     {
 #ifdef STATE_REQUIRE_OFFBOARD_CHECKING
       const PieceMask& blackPieces = s.getOffBoardMask(BLACK);
@@ -158,7 +158,7 @@ namespace osl
   {
     int val;
   public:
-    PiecePairEval(const BitSimpleState& state);
+    PiecePairEval(const PawnMaskState& state);
 
     /** roundup は 2^n であること */
     static const int ROUND_UP = 64;
@@ -176,7 +176,7 @@ namespace osl
     {
       return computeValWithMove(P, state, move);
     }
-    int computeValWithMove(Player P, const BitSimpleState& state,Move move) const;
+    int computeValWithMove(Player P, const PawnMaskState& state,Move move) const;
     template<class State,Player P>
     int computeValWithTakeBack(const State&, Position) const
     {
@@ -188,14 +188,14 @@ namespace osl
      * @param indexOld 駒+移動元
      * @param indexNew 駒+移動先
      */
-    static int adjustPairs(const SimpleBoard& state,
+    static int adjustPairs(const SimpleState& state,
 			   unsigned int indexOld, unsigned int indexNew);    
-    static int adjustPairs(const SimpleBoard& state, 
+    static int adjustPairs(const SimpleState& state, 
 			   unsigned int indexOld, unsigned int indexOld2, 
 			   unsigned int indexNew, unsigned int indexNew2);
     /** この時 state は move する前
      */
-    void doSimpleMove(const BitSimpleState& state,Position from, Position to, int promoteMask);
+    void doSimpleMove(const PawnMaskState& state,Position from, Position to, int promoteMask);
     template <class State>
     static int diffAfterSimpleMove(const State& state,
 				   Position from, Position to, int promoteMask)
@@ -206,7 +206,7 @@ namespace osl
       const unsigned int indexNew = PiecePairEvalTable::indexOf(to, newPtypeO);
       return adjustPairs(state, indexOld, indexNew);
     }
-    void doDropMove(const BitSimpleState& state,Position to,Ptype ptype);
+    void doDropMove(const PawnMaskState& state,Position to,Ptype ptype);
     template <class State>
     static int diffAfterDropMove(const State& state,Position to,PtypeO ptypeo)
     {
@@ -214,7 +214,7 @@ namespace osl
       const unsigned int indexNew = PiecePairEvalTable::indexOf(to, ptypeo);
       return adjustPairs(state, indexOld, indexNew);
     }
-    void doCaptureMove(const BitSimpleState& state,Position from, Position to, Piece victim,int promoteMask);
+    void doCaptureMove(const PawnMaskState& state,Position from, Position to, Piece victim,int promoteMask);
     template <class State>
     static int diffAfterCaptureMove(const State& state,
 				    Position from, Position to, 

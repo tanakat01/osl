@@ -6,9 +6,9 @@
 #  include "osl/numEffectState.h"
 typedef osl::NumEffectState state_t;
 #else
-#    include "osl/bitSimpleState.h"
-// typedef osl::SimpleBoard state_t;
-typedef osl::BitSimpleState state_t;
+#    include "osl/pawnMaskState.h"
+// typedef osl::SimpleState state_t;
+typedef osl::PawnMaskState state_t;
 #endif
 
 #include "osl/pieceVector.h"
@@ -49,7 +49,7 @@ class effectTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testCsaFiles );
   CPPUNIT_TEST_SUITE_END();
  private:
-  osl::BitSimpleState state;
+  osl::PawnMaskState state;
   state_t eState;
  public:
   effectTest();
@@ -189,7 +189,7 @@ void effectTest::testForeachEffectNotBy(){
 }
 
 void effectTest::testForeachEffectOfPiece(){
-  BitSimpleState state1(CsaString(
+  PawnMaskState state1(CsaString(
 "P1+NY * +TO *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  * \n"
 "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -282,7 +282,7 @@ void effectTest::testHasEffectDir(){
 static void testFile(const std::string& fileName)
 {
   Record rec=CsaFile(fileName).getRecord();
-  BitSimpleState state=rec.getInitialState();
+  PawnMaskState state=rec.getInitialState();
   state_t neState(state);
   const std::vector<osl::Move> moves=rec.getMoves();
 
@@ -356,7 +356,7 @@ bool kingCanBeCaptured(Player P, state_t& s)
 
 void effectTest::testKingCanBeCaptured()
 {
-  BitSimpleState state=CsaString(
+  PawnMaskState state=CsaString(
     "P1+NY+TO *  *  *  * -OU-KE-KY\n"
     "P2 *  *  *  *  * -GI-KI *  *\n"
     "P3 * +RY *  * +UM * -KI-FU-FU\n"

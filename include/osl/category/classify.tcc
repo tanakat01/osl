@@ -19,7 +19,7 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
 {
   MoveVector moves;
   move_action::Store store(moves);
-  move_generator::AllMoves<SimpleBoard,move_action::Store>::
+  move_generator::AllMoves<SimpleState,move_action::Store>::
     generateMoves(env.state->getTurn(),*env.state, store);
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {

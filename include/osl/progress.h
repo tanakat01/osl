@@ -4,7 +4,7 @@
 #define _PROGRESS_H
 
 #include "osl/ptype.h"
-#include "osl/bitSimpleState.h"
+#include "osl/pawnMaskState.h"
 #include <iosfwd>
 namespace osl
 {
@@ -92,20 +92,20 @@ namespace osl
   };
   extern const PtypeProgressTable ptypeProgressTable;
 
-  class BitSimpleState;
+  class PawnMaskState;
   class Progress
   {
     int val;
   public:
-    explicit Progress(BitSimpleState const& state);
+    explicit Progress(PawnMaskState const& state);
     int getVal() const{ return val; }
     void addVal(int d) { val+=d; }
-    static int getProgress(const BitSimpleState& state)
+    static int getProgress(const PawnMaskState& state)
     {
       const Progress progress(state);
       return progress.getVal();
     }
-    void doSimpleMove(const BitSimpleState& state,Position from, Position to, 
+    void doSimpleMove(const PawnMaskState& state,Position from, Position to, 
 		      int promoteMask)
     {
       const Piece moving = state.getPieceOnBoard(from);
@@ -113,13 +113,13 @@ namespace osl
       val += ptypeProgressTable.getVal(ptypeo,to)
 	- ptypeProgressTable.getVal(ptypeo,from);
     }
-    void doDropMove(const BitSimpleState& state,Position to,Ptype ptype)
+    void doDropMove(const PawnMaskState& state,Position to,Ptype ptype)
     {
       PtypeO ptypeo = newPtypeO(state.getTurn(), ptype);
       val += ptypeProgressTable.getVal(ptypeo,to)
 	- ptypeProgressTable.getVal(ptypeo,OFFBOARD);
     }
-    void doCaptureMove(const BitSimpleState& state,Position from, Position to, 
+    void doCaptureMove(const PawnMaskState& state,Position from, Position to, 
 		       Piece target,int promoteMask)
     {
       const Piece moving = state.getPieceOnBoard(from);

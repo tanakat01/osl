@@ -1,7 +1,7 @@
 /* kanjiPrint.cc
  */
 #include "osl/kanjiPrint.h"
-#include "osl/bitSimpleState.h"
+#include "osl/pawnMaskState.h"
 #include "osl/ptype.h"
 #include <iostream>
 #include <map>
@@ -41,7 +41,7 @@ const char *osl::KanjiPrint::kanji(PtypeO ptypeo)
 }
 
 void osl::KanjiPrint::
-print(const BitSimpleState& state)
+print(const PawnMaskState& state)
 {
   for(int y=1;y<=9;y++){
     os << 'P' << y;  

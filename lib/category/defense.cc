@@ -87,9 +87,9 @@ AddSupport::getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
 struct osl::category::AddEffectToLastEffect::CheckEffect
 {
   bool *result;
-  const BitSimpleState& state;
+  const PawnMaskState& state;
   Move move;
-  CheckEffect(bool *r, const BitSimpleState& s, Move m)
+  CheckEffect(bool *r, const PawnMaskState& s, Move m)
     : result(r), state(s), move(m)
   {
   }

@@ -9,12 +9,12 @@ namespace osl
   namespace move_generator
   {
   // explicit template instantiation
-  template Escape<BLACK,SimpleBoard, move_action::Store>;
-  template Escape<WHITE,SimpleBoard, move_action::Store>;
+  template Escape<BLACK,SimpleState, move_action::Store>;
+  template Escape<WHITE,SimpleState, move_action::Store>;
 
-  // 将来的には SimpleBoard と BitSimpleState はどちらかでよい
-  template Escape<BLACK,BitSimpleState, move_action::Store>;
-  template Escape<WHITE,BitSimpleState, move_action::Store>;
+  // 将来的には SimpleState と PawnMaskState はどちらかでよい
+  template Escape<BLACK,PawnMaskState, move_action::Store>;
+  template Escape<WHITE,PawnMaskState, move_action::Store>;
 
   template Escape<BLACK,NumEffectState, move_action::Store>;
   template Escape<WHITE,NumEffectState, move_action::Store>;

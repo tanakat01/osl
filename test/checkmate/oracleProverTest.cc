@@ -26,7 +26,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(oracleProverTest);
 using namespace osl;
 using namespace osl::checkmate;
 
-static BitSimpleState state=CsaString(
+static PawnMaskState state=CsaString(
     "P1+NY+TO *  *  *  * -OU-KE-KY\n"
     "P2+FU *  *  *  * -GI-KI *  *\n"
     "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -97,7 +97,7 @@ void oracleProverTest::testCheck()
 
 void oracleProverTest::testPawnCheckMate()
 {
-  BitSimpleState state=CsaString(
+  PawnMaskState state=CsaString(
     "P1+NY+TO *  *  *  * -OU-KE-KY\n"
     "P2 *  *  *  *  * -GI-KI *  *\n"
     "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -143,7 +143,7 @@ void oracleProverTest::testPawnCheckMate()
 
 void oracleProverTest::testCheckAfterAttack()
 {
-  BitSimpleState state=CsaString(
+  PawnMaskState state=CsaString(
     "P1+NY+TO *  *  *  * -OU-KE-KY\n"
     "P2+FU *  *  *  * -GI-KI *  *\n"
     "P3 * +RY *  * +UM * -KI-FU-FU\n"

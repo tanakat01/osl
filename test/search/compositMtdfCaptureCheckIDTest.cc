@@ -23,7 +23,7 @@ class compositMtdfCaptureCheckIDTest : public CppUnit::TestFixture {
 #endif
   CPPUNIT_TEST_SUITE_END();
 private:
-  osl::BitSimpleState state,state1;
+  osl::PawnMaskState state,state1;
 public:
   compositMtdfCaptureCheckIDTest();
   void testDriverOneMove();
@@ -175,7 +175,7 @@ void compositMtdfCaptureCheckIDTest::testBugSearch(){
   std::cerr << "\n testBugSearch\n";
   osl::SearchRecorder recorder("compositMtdfCaptureCheckIDTest.testBugSearch");
 
-  BitSimpleState bugState=CsaString(
+  PawnMaskState bugState=CsaString(
     "P1-KY-KE * -KI *  *  * -KE-KY\n"
     "P2 * -OU-GI * -KI * -HI *  * \n"
     "P3 * -FU *  * -FU-GI-KA-FU-FU\n"
@@ -221,7 +221,7 @@ void compositMtdfCaptureCheckIDTest::testInfty(){
   std::cerr << "\n testInfty\n";
   osl::SearchRecorder recorder("compositMtdfCaptureCheckIDTest.testInfty");
 
-  BitSimpleState state=CsaString(
+  PawnMaskState state=CsaString(
     "P1-KY * -KI-KE *  *  *  * -KY\n"
     "P2 *  *  *  * -OU * -GI+UM * \n"
     "P3-FU * -KE-FU-FU-FU * -KA-FU\n"
