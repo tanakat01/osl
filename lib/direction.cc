@@ -1,5 +1,7 @@
 #include "direction.h"
 
+DirectionTable directionTable;
+
 std::ostream& operator<<(std::ostream& os,Direction d){
   static char* names[]={
     "UL","U","UR","L","R","DL","D","DR","UUL","UUR","LONG_UL",

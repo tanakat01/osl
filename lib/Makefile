@@ -1,7 +1,7 @@
 # Makefile.mf
 
-#  CXX      = g++
- CXX = icc
+  CXX      = g++
+# CXX = icc
 #
  DEBUG = true
 
@@ -15,14 +15,14 @@ ifeq ($(CXX),icc)
 ifdef DEBUG
 PROF = -w1 -O0  -DDEBUG
 else
-PROF = -w1 -O3 -Qoption,c,-ip_ninl_max_total_stats=1000 -Qoption,c,-ip_ninl_min_stats=100 -wp_ipo -ipo_obj -unroll8 -DNDEBUG -prof_use
+PROF = -w1 -O3 -wp_ipo -ipo_obj -unroll8 -DNDEBUG -prof_gen
 endif
 L_FLAGS +=  -L/opt/intel/compiler60/ia32/lib
 else
 ifdef DEBUG
-PROF = -Wall -O0 -g -DDEBUG
+PROF = -Wall -Wno-non-template-friend -O0 -g -DDEBUG
 else
-PROF = -Wall -O2 -g -DNDEBUG
+PROF = -Wall -Wno-non-template-friend -O3 -DNDEBUG
 endif
 L_FLAGS =  -L/usr/local/lib
 endif
