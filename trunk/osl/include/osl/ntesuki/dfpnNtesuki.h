@@ -11,7 +11,13 @@
 #include "osl/move_action/safeFilter.h"
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/checkmate/checkmateRecorder.h"
+
+#include "osl/record/csaString.h"
+
 #include "helper.h"
+
+#include "osl/checkmate/dualCheckmateSearcher.h"
+#include "osl/checkmate/dominanceTable.h"
 
 #include <string>
 #include <iostream>
@@ -20,6 +26,7 @@
 #include <unistd.h>
 #include <sstream>
 
+#define NTESUKI_CHECK_FOR_CHECKMATES_BY_OPPONENT 1
 //#define GHI
 //#define GHI0
 
@@ -58,10 +65,13 @@ if (!(assertion))\
       
       /** 経過をどこまで表示するか */
       bool verbose;
-
+      
       PathEncoding path;
       PdNtesukiResult result;
       PdNtesukiTable table;
+#if NTESUKI_CHECK_FOR_CHECKMATES_BY_OPPONENT
+      //DualCheckmateSearcher<State ,DominanceTable> checkmate_searcher;
+#endif
     public:
       static const int NtesukiNotFound = -1;
       static const unsigned int INITIAL_PROOF_LIMIT =
@@ -76,6 +86,9 @@ if (!(assertion))\
 	: state(state), node_count(0), passCount (0),
 	  maxPass(maxPass),  verbose(verbose),
 	  path(state.getTurn()), table(table_limit, verbose)
+#if NTESUKI_CHECK_FOR_CHECKMATES_BY_OPPONENT
+	//,checkmate_searcher(10000, verbose)
+#endif
       {
       }
 
@@ -103,7 +116,7 @@ if (!(assertion))\
       template <Player P>
       void
       attack(unsigned int proofLimit, unsigned int disproofLimit,
-	     const unsigned int passLeft, Position last_to, int distance)
+	     const unsigned int passLeft, Position last_to, unsigned short distance)
       {
 
 	++node_count;
@@ -188,12 +201,12 @@ if (!(assertion))\
 	  unsigned int proof_child = ProofDisproof::BigProofNumber,
 	    proof_child2   = ProofDisproof::BigProofNumber,
 	    disproof_child = ProofDisproof::BigProofNumber;
-	  Move bestMove = Move::PASS();
+	  record->bestMove = Move::PASS();
 
 	  /* min_proof, sum_disproof, selectChild
 	   */
 	  bool loop = false;
-	  signed short min_old_child_age = SHRT_MAX;
+	  unsigned short min_old_child_age = SHRT_MAX;
 
 	  for (size_t i = 0; i < moves.size(); ++i)
 	  {
@@ -255,7 +268,7 @@ if (!(assertion))\
 
 	    if (proof < proof_child)
 	    {
-	      bestMove = moves[i];
+	      record->bestMove = moves[i];
 	      proof_child2 = proof_child;
 	      proof_child = proof;
 	      disproof_child = disproof;
@@ -266,7 +279,7 @@ if (!(assertion))\
 	    }
 	  }//selectChild
 
-	  if (bestMove == Move::PASS())
+	  if (record->bestMove == Move::PASS())
 	  {
 	    if (loop) /* ループがあった */
 	    {
@@ -311,8 +324,8 @@ if (!(assertion))\
 						      disproof_child,
 						      passLeft,
 						      distance + 1);
-	  ApplyMoveWithPath<P>::doUndoMove(state, path, bestMove, helper);
-	  if (result.isPawnDropFoul(bestMove))
+	  ApplyMoveWithPath<P>::doUndoMove(state, path, record->bestMove, helper);
+	  if (result.isPawnDropFoul(record->bestMove))
 	  {
 	    result = ProofDisproof::PawnCheckmate();
 	  }
@@ -353,7 +366,8 @@ if (!(assertion))\
        */
       template <Player P>
       void
-      defense(unsigned int proofLimit, unsigned int disproofLimit, unsigned int passLeft, Position last_to, int distance)
+      defense(unsigned int proofLimit, unsigned int disproofLimit,
+	      unsigned int passLeft, Position last_to, unsigned short distance)
       {
 
 	++node_count;
@@ -411,6 +425,22 @@ if (!(assertion))\
 	    
 	  if ((*record)[passLeft - 1].isCheckmateSuccess())
 	  {
+#if 0 //NTESUKI_CHECK_FOR_CHECKMATES_BY_OPPONENT
+	    DualCheckmateSearcher<State ,DominanceTable> checkmate_searcher(10000, false);
+	    /*
+	     * ここで、受け方が反撃の即詰がないか調べる
+	     */
+	    Move attack_back;
+	    bool checkmate = checkmate_searcher.
+	      //template isWinningState<P>(100000, state, path, attack_back, record->distance);
+	      template isWinningStateSlow(100000, state, path, attack_back);
+	    if (checkmate)
+	    {
+	      result = ProofDisproof::AttackBack();
+	      (*record)[passLeft] = result;
+	      return;
+	    }
+#endif  /* NTESUKI_CHECK_FOR_CHECKMATES_BY_OPPONENT */
 	    result = (*record)[passLeft - 1];
 	    (*record)[passLeft] = result;
 	    ntesuki_assert (record->isVisited());
@@ -504,12 +534,33 @@ if (!(assertion))\
 
 	  if (moves.empty())
 	  {
-	    /**
-	     * ここは
-	     * - Checkmate にするべきか(もう逃げる手がなくなった).
-	     * - NoCheckmate にするべきか(このラインで読んだのは失敗).
-	     * 迷うところ.
+	    /*
+	     * 反撃の手がない状態(反撃の手が足りないだけのことが多い)
 	     */
+#if NTESUKI_CHECK_FOR_CHECKMATES_BY_OPPONENT
+	    /*
+	     * ここで、受け方が反撃の即詰がないか調べる
+	     */
+	    DualCheckmateSearcher<State ,DominanceTable> checkmate_searcher(10000, false);
+	    Move attack_back;
+	    bool checkmate = checkmate_searcher.
+	      //template isWinningState<P>(100000, state, path, attack_back, record->distance);
+	      template isWinningStateSlow(100000, state, path, attack_back);
+	    //DEBUG-------------------->
+	    if (0 && (distance == 1 || record->distance == 1))
+	    {
+	      std::cerr << "\n" << distance << "\t" << record->distance << "\n"
+			<< state
+			<< "result\t" << checkmate;
+	    }
+	    //<--------------------DEBUG
+	    if (checkmate)
+	    {
+	      result = ProofDisproof::AttackBack();
+	      (*record)[passLeft] = result;
+	      return;
+	    }
+#endif  /* NTESUKI_CHECK_FOR_CHECKMATES_BY_OPPONENT */
 	    result = ProofDisproof::Checkmate();
 	    (*record)[passLeft] = result;
 	    ntesuki_assert (record->isVisited());
@@ -530,11 +581,11 @@ if (!(assertion))\
 	  unsigned int disproof_child = ProofDisproof::BigProofNumber,
 	    disproof_child2 = ProofDisproof::BigProofNumber,
 	    proof_child     = ProofDisproof::BigProofNumber;
-	  Move bestMove = Move::PASS();
+	  record->bestMove = Move::PASS();
 
 	  /* min_disproof, sum_proof, selectChild を実行
 	   */
-	  signed short min_old_child_age = SHRT_MAX;
+	  unsigned short min_old_child_age = SHRT_MAX;
 
 	  for (size_t i = 0; i < moves.size(); ++i)
 	  {
@@ -593,7 +644,7 @@ if (!(assertion))\
 
 	    if (disproof < disproof_child)
 	    {
-	      bestMove = moves[i];
+	      record->bestMove = moves[i];
 	      disproof_child2 = disproof_child;
 	      disproof_child = disproof;
 	      proof_child = proof;
@@ -604,8 +655,32 @@ if (!(assertion))\
 	    }
 	  }//selectChild
 
-	  if (bestMove == Move::PASS())
+	  if (record->bestMove == Move::PASS())
 	  {
+#if NTESUKI_CHECK_FOR_CHECKMATES_BY_OPPONENT
+	    /*
+	     * ここで、受け方が反撃の即詰がないか調べる
+	     */
+	    DualCheckmateSearcher<State ,DominanceTable> checkmate_searcher(10000, false);
+	    Move attack_back;
+	    bool checkmate = checkmate_searcher.
+	      template isWinningStateSlow(100000, state, path, attack_back);
+	    //template isWinningState<P>(100000, state, path, attack_back, record->distance);
+	    //DEBUG-------------------->
+	    if (0 &&(distance == 1 || record->distance == 1))
+	    {
+	      std::cerr << "\n" << distance << "\t" << record->distance << "\n"
+			<< state
+			<< "result\t" << checkmate;
+	    }
+	    //<--------------------DEBUG
+	    if (checkmate)
+	    {
+	      result = ProofDisproof::AttackBack();
+	      (*record)[passLeft] = result;
+	      return;
+	    }
+#endif  /* NTESUKI_CHECK_FOR_CHECKMATES_BY_OPPONENT */
 	    result = ProofDisproof::Checkmate();
 	    (*record)[passLeft] = result;
 	    return;
@@ -629,7 +704,7 @@ if (!(assertion))\
 	  }
 
 	  proof_child = addWithSaturation(ProofDisproof::DISPROOF_LIMIT, 
-					 proofLimit, proof_child) - sum_proof;
+					  proofLimit, proof_child) - sum_proof;
 	  ntesuki_assert (proofLimit > sum_proof);// disproof_child
 	  disproof_child = std::min(disproofLimit, disproof_child2 + 1);
 
@@ -638,7 +713,7 @@ if (!(assertion))\
 						       disproof_child,
 						       passLeft,
 						       distance + 1);
-	  ApplyMoveWithPath<P>::doUndoMove(state, path, bestMove, helper);
+	  ApplyMoveWithPath<P>::doUndoMove(state, path, record->bestMove, helper);
 	  if (result.isCheckmateFail())
 	  {
 	    (*record)[passLeft] = result;

@@ -117,11 +117,11 @@ namespace osl
       PdNtesukiRecord();
 
     public:
-      Position last_to;
-      Move best_move;
+      Position lastTo;
+      Move bestMove;
 
       /** root 井日及瘉羶由旦及覃峊 */
-      signed short distance;
+      unsigned short distance;
       
       MoveVector moves_checkmate, moves_ntesuki;
 

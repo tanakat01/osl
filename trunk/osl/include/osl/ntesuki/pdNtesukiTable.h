@@ -76,7 +76,7 @@ namespace osl
 	    for (RecordList::iterator p = record_list->begin();
 		 p != record_list->end(); ++p)
 	    {
-	      if (last_to == p->last_to)
+	      if (last_to == p->lastTo)
 	      {
 		++numCacheHit;
 		return &(*p);
@@ -139,7 +139,7 @@ namespace osl
 	  for (RecordList::iterator p = hit->second.begin();
 	       p != hit->second.end(); ++p)
 	  {
-	    if (last_to == p->last_to)
+	    if (last_to == p->lastTo)
 	    {
 	      ++numCacheHit;
 	      return &(*p);
