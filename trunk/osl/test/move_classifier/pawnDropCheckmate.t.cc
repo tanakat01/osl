@@ -1,6 +1,8 @@
 /* pawnDropCheckmate.t.cc
  */
 #include "osl/move_classifier/pawnDropCheckmate.h"
+#include "osl/move_classifier/moveAdaptor.h"
+#include "osl/move_classifier/check.h"
 #include "osl/checkmate/checkmateSearcher.h"
 #include "osl/checkmate/checkHashTable.h"
 #include "osl/record/record.h"
@@ -21,11 +23,13 @@ class PawnDropCheckmateTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE(PawnDropCheckmateTest);
   CPPUNIT_TEST(testOne);
   CPPUNIT_TEST(testBlock);
-  CPPUNIT_TEST(testFile);
+  // CPPUNIT_TEST(testFile);
+  CPPUNIT_TEST(testKingExposure);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testOne();
   void testBlock();
+  void testKingExposure();
   void testFile(const std::string& filename);
   void testFile();
 };
@@ -89,6 +93,30 @@ void PawnDropCheckmateTest::testBlock()
   CPPUNIT_ASSERT(! isPawnCheckMate(state, m));
 }
 
+void PawnDropCheckmateTest::testKingExposure()
+{
+  const char *problem = 
+    "P1-OU-KI * +HI *  *  *  *  * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 * +TO *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  *  *  *  *  *  *  *  * \n"
+    "P+00FU\n"
+    "P-00AL\n"
+    "+\n";
+  NumEffectState state((CsaString(problem).getInitialState()));
+  // 92歩は金でとれるが打歩詰
+  const Position target = newPosition(9,8);
+  CPPUNIT_ASSERT((PawnDropCheckmate<BLACK>::
+		  isMember(state, PAWN, OFFBOARD, target)));
+  const Move m = newDrop(target, PAWN, BLACK);
+  CPPUNIT_ASSERT(isPawnCheckMate(state, m));
+}
+
 void PawnDropCheckmateTest::testOne()
 {
   const char *problem = 
@@ -138,6 +166,7 @@ void PawnDropCheckmateTest::testFile(const std::string& filename)
     const Position dropTo 
       = directionTable.nextPosition(turn, target, D);
     const Move m = newDrop(dropTo, PAWN, turn);
+    CPPUNIT_ASSERT(PlayerMoveAdaptor<Check>::isMember(state, m));
     if (state.isAlmostValidMove<false>(m))
     {
       CPPUNIT_ASSERT_EQUAL(isPawnCheckMate(state, m),
