@@ -3,7 +3,7 @@
 #ifndef _PROGRESS_H
 #define _PROGRESS_H
 
-#include "osl/bitSimpleState.h"
+#include "osl/ptype.h"
 namespace osl
 {
   /** ゲームの進行度 */
@@ -88,6 +88,7 @@ namespace osl
   };
   extern const PtypeProgressTable ptypeProgressTable;
 
+  class BitSimpleState;
   class Progress{
     int val;
   public:

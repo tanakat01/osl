@@ -1,9 +1,10 @@
 #ifndef _EFFECT_PASS_H
 #define _EFFECT_PASS_H
-#include "direction.h"
-#include "ptype.h"
-#include "piece.h"
-#include "board.h"
+#include "osl/direction.h"
+#include "osl/ptype.h"
+#include "osl/piece.h"
+#include "osl/board.h"
+#include "osl/carray.h"
 
 namespace osl{
   // ¹õ¤Î¸ú¤­
@@ -20,7 +21,11 @@ namespace osl{
   
   class PtypeOToEffectPass{
   protected:
+#if 0
     EffectPass masks[PTYPEO_SIZE];
+#else
+    CArray<EffectPass, PTYPEO_SIZE> masks;
+#endif
   public:
     PtypeOToEffectPass(){
       init();

@@ -4,6 +4,7 @@
 #define _BITXMASK_H
 
 #include "osl/position.h"
+#include "osl/carray.h"
 #include <iosfwd>
 
 namespace osl {
@@ -35,7 +36,11 @@ namespace osl {
 
   class BoardTable{
   private:
+#if 0
     unsigned int setMask[POSITION_SIZE];
+#else
+    CArray<unsigned int,POSITION_SIZE> setMask;
+#endif
   public:
     BoardTable();
     ~BoardTable();

@@ -89,7 +89,7 @@ namespace osl
   }
   template<class State>
   void NumSimpleEffectTable<State>::init(const State& state){
-    std::fill(&effects[0],&effects[POSITION_SIZE],NumBitmapEffect());
+    std::fill(effects.begin(), effects.end(), NumBitmapEffect());
     for(int num=0;num<40;num++){
       if(state.isOnBoardNum(num)){
 	xorEffect(state,state.getPieceOf(num));

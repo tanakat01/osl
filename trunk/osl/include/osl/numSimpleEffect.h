@@ -1,9 +1,9 @@
 #ifndef _NUM_SIMPLE_EFFECT_H
 #define _NUM_SIMPLE_EFFECT_H
 
-#include "ptype.h"
-#include "osl/effectPass.h"
+#include "osl/ptype.h"
 #include "osl/numBitmapEffect.h"
+#include "osl/carray.h"
 
 #include <boost/static_assert.hpp>
 #include <iostream>
@@ -23,7 +23,11 @@ namespace osl {
   template<class State>
   class NumSimpleEffectTable{
   protected:
+#if 0
     NumBitmapEffect effects[POSITION_SIZE];
+#else
+    CArray<NumBitmapEffect, POSITION_SIZE> effects;
+#endif
   public:
     template<Player P,Ptype T,Direction Dir>
     inline void xorEffectShort(Position pos,int num){
@@ -95,7 +99,11 @@ namespace osl {
     friend class ApplyDoUndoSimpleMove<NumSimpleEffect>;
     friend class ApplyDoUndoCaptureMove<NumSimpleEffect>;
     friend class ApplyDoUndoPutMove<NumSimpleEffect>;
+#if 0
     PieceMask onBoardMask[2];
+#else
+    CArray<PieceMask,2> onBoardMask;
+#endif
   public:
     PieceMask& getOnBoardMaskRef(Player p) {
       return onBoardMask[playerToIndex(p)];
