@@ -99,14 +99,17 @@ Table::Table()
 
 	    const int relative_y_black_king 
 	      = (((ptype == KNIGHT)||(ptype == LANCE))
+		 ? king_y - attack_y - 1 // ∑Àπ·§œ∞Ï√ ±Û§Ø§´§È…æ≤¡
+		 : king_y - attack_y);
+	    const int relative_y_white_king 
+	      = (((ptype == KNIGHT)||(ptype == LANCE))
 		 ? attack_y - king_y - 1 // ∑Àπ·§œ∞Ï√ ±Û§Ø§´§È…æ≤¡
 		 : attack_y - king_y);
-	    const int relative_y_white_king = - relative_y_black_king;
 
 	    const int bonus_black_king
-	      = yss_bonus[relative_x + (relative_y_black_king+9)*9];
+	      = yss_bonus[relative_x + (-relative_y_black_king+9)*9];
 	    const int bonus_white_king
-	      = yss_bonus[relative_x + (relative_y_white_king+9)*9];
+	      = yss_bonus[relative_x + (-relative_y_white_king+9)*9];
 
 	    const int black_attack =  ptype_value*bonus_white_king/100;
 	    const int white_attack = -ptype_value*bonus_black_king/100;
