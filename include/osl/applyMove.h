@@ -24,7 +24,7 @@ namespace osl
    * 
    * ApplyMove::doUndoMove(state, move, function);
    * のように使う。
-   * 各State は ApplyDoUndoSimpleMove<State> (など)の特殊化版を実装すれば高速化できる。
+   * 各State は ApplyDoUndoXXXMove<State> の特殊化版を実装する
    */  
   struct ApplyMove
   {
@@ -35,18 +35,22 @@ namespace osl
       assert(move && isValid(move));
       Position from=getFrom(move);
       Position to=getTo(move);
-      if(from==OFFBOARD){
+      if (from==OFFBOARD)
+      {
 	assert(state.getPieceAt(to) == PIECE_EMPTY);
 	ApplyDoUndoDropMove<State>::template doUndoDropMove<Func>(state,to,getPtype(move),f);
       }
-      else{
+      else
+      {
 	assert(state.getPieceAt(from) != PIECE_EMPTY);
 	Piece captured=state.getPieceAt(to);
-	if(captured != PIECE_EMPTY){
+	if (captured != PIECE_EMPTY)
+	{
 	  ApplyDoUndoCaptureMove<State>::template doUndoCaptureMove<Func>
 	    (state,from,to,captured,getPromoteMask(move),f);
 	}
-	else{
+	else
+	{
 	  ApplyDoUndoSimpleMove<State>::template doUndoSimpleMove<Func>
 	    (state,from,to,getPromoteMask(move),f);
 	}
