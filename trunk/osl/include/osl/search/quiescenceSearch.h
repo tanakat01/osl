@@ -20,10 +20,9 @@ namespace osl
     struct NullCheckMater
     {
       template <Player P>
-      std::pair<bool,bool>
-      isWinningStateByOracle(State&, PathEncoding, Move&)
+      bool isWinningStateByOracleLastMove(State&, PathEncoding, Move&, Move)
       {
-	return std::make_pair(false,false);
+	return false;
       }
     };
 
@@ -82,45 +81,45 @@ namespace osl
       {
       }
       template <Player P>
-      int search(eval_t ev, Position lastTo)
+      int search(eval_t ev, Move last_move)
       {
-	assert(getOwner(state.getPieceOnBoard(lastTo)) == alt(P));
+	assert(state.getTurn() == P);
 	return search<P>(base_t::winValue(alt(P)), base_t::winValue(P), 
-			       ev, lastTo);
+			       ev, last_move);
       }
-      int search(Player P, eval_t ev, Position lastTo)
+      int search(Player P, eval_t ev, Move last_move)
       {
 	if (P == BLACK)
-	  return search<BLACK>(ev, lastTo);
+	  return search<BLACK>(ev, last_move);
 	else
-	  return search<WHITE>(ev, lastTo);
+	  return search<WHITE>(ev, last_move);
       }
 
       template <Player P>
-      int search(NullWindow window, eval_t ev, Position lastTo)
+      int search(NullWindow window, eval_t ev, Move last_move)
       {
 	const int beta = EvalTraits<P>::min
 	  (base_t::winValue(P), 
 	   window.beta()+base_t::delta(P)
 	   +eval_t::getCaptureVal(newPtypeO(alt(P),PAWN)));
-	return search<P>(base_t::winValue(alt(P)), beta, ev, lastTo);
+	return search<P>(base_t::winValue(alt(P)), beta, ev, last_move);
       }
       template <Player P>
-      int search(const AlphaBetaWindow& window, eval_t ev, Position lastTo)
+      int search(const AlphaBetaWindow& window, eval_t ev, Move last_move)
       {
-	return search<P>(window.alpha(), window.beta(), ev, lastTo);
+	return search<P>(window.alpha(), window.beta(), ev, last_move);
       }
       template <Player P>
-      int search(int alpha, int beta, eval_t ev, Position lastTo)
+      int search(int alpha, int beta, eval_t ev, Move last_move)
       {
-	return search<P>(alpha, beta, QSearchTraits::MaxDepth, ev, lastTo);
+	return search<P>(alpha, beta, QSearchTraits::MaxDepth, ev, last_move);
       }
       template <Player P>
-      int search(int alpha, int beta, int depth, eval_t ev, Position lastTo);
+      int search(int alpha, int beta, int depth, eval_t ev, Move last_move);
     private:
       template <Player P, bool hasRecord> inline
       int searchMain(QuiescenceRecord *record, bool isKingInCheck, int curVal,
-		     int alpha, int beta, int depth, eval_t ev, Position lastTo);
+		     int alpha, int beta, int depth, eval_t ev, Move last_move);
       template <bool hasRecord, class TYPE> inline
       bool isRecorded(QuiescenceRecord *record, TYPE type)
       {
@@ -169,7 +168,7 @@ namespace osl
        * 王手を正確に判定し，利きも伸びる
        */
       template <Player P>
-      int takeBackValue(int alpha, int beta, eval_t ev, Position last_to);
+      int takeBackValue(int alpha, int beta, eval_t ev, Move last_move);
       template <Player P>
       bool examineTakeBack(const MoveVector& moves,
 			   int& cur_val, int& alpha, int beta, eval_t ev);

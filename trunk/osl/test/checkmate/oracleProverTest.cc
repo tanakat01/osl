@@ -270,7 +270,7 @@ void OracleProverTest::testInvalidDefense()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState hState2(state2);
-  CheckHashTable& table = checker.getTableBlack();
+  CheckHashTable& table = checker.getTable(BLACK);
   OracleProver<HashEffectState,CheckHashTable> prover(table);
   const CheckHashRecord *record = table.find(hState.getHash());
   ProofOracleAttack<BLACK> oracle(record);
@@ -352,7 +352,7 @@ void OracleProverTest::testInvalidDefenseLose()
     "P-00AL\n"
     "-\n").getInitialState();
   HashEffectState hState2(state2);
-  CheckHashTable& table = checker.getTableBlack();
+  CheckHashTable& table = checker.getTable(BLACK);
   OracleProver<HashEffectState,CheckHashTable> prover(table);
   const CheckHashRecord *record = table.find(hState.getHash());
   ProofOracleDefense<BLACK> oracle(record);
@@ -436,7 +436,7 @@ void OracleProverTest::testDistance()
     "+\n").getInitialState();
   HashEffectState hStateSimilar(stateSimilar);
 
-  CheckHashTable& table = checker.getTableBlack();
+  CheckHashTable& table = checker.getTable(BLACK);
   OracleProver<HashEffectState,CheckHashTable> prover(table);
   const CheckHashRecord *record = table.find(hState.getHash());
   ProofOracleAttack<BLACK> oracle(record);
@@ -506,7 +506,7 @@ void OracleProverTest::testAdjustMove()
   HashEffectState hState(state);
 
   DualCheckMateSearcher<HashEffectState> checker(limit, !isShortTest);
-  CheckHashTable& table = checker.getTableBlack();
+  CheckHashTable& table = checker.getTable(BLACK);
   Move checkMateMove = MOVE_INVALID;
   PathEncoding path(BLACK);
   const bool win = checker.isWinningState<BLACK>(500, hState, path, checkMateMove);
@@ -573,7 +573,7 @@ static HashEffectState hState((NumEffectState(state)));
 void OracleProverTest::testCheck()
 {
   DualCheckMateSearcher<HashEffectState> checker(limit, !isShortTest);
-  CheckHashTable& table = checker.getTableWhite();
+  CheckHashTable& table = checker.getTable(WHITE);
   Move checkMateMove = MOVE_INVALID;
   const PathEncoding path(hState.getTurn());
   const bool win = checker.isWinningState<WHITE>(500, hState, path, checkMateMove);
@@ -633,7 +633,7 @@ void OracleProverTest::testPawnCheckMate()
 
   const PathEncoding path(WHITE);
   DualCheckMateSearcher<HashEffectState> checker(limit, !isShortTest);
-  CheckHashTable& table = checker.getTableWhite();
+  CheckHashTable& table = checker.getTable(WHITE);
   Move checkMateMove = MOVE_INVALID;
   const bool win = checker.isWinningState<WHITE>(500, hState, path, checkMateMove);
   CPPUNIT_ASSERT(win);
@@ -678,7 +678,7 @@ void OracleProverTest::testPawnCheckMateLose()
   HashEffectState hState(state);
   const PathEncoding path(WHITE);
   DualCheckMateSearcher<HashEffectState> checker(limit, !isShortTest);
-  CheckHashTable& table = checker.getTableBlack();
+  CheckHashTable& table = checker.getTable(BLACK);
   const Move lastMove = newDrop(newPosition(2,3), PAWN, BLACK);
   const bool win = checker.isLosingState<WHITE>(500, hState, path);
   CPPUNIT_ASSERT(win);
@@ -726,7 +726,7 @@ void OracleProverTest::testCheckAfterAttack()
   const PathEncoding path(BLACK);
 
   DualCheckMateSearcher<HashEffectState> checker(limit, !isShortTest);
-  CheckHashTable& table = checker.getTableWhite();
+  CheckHashTable& table = checker.getTable(WHITE);
   const bool lose = checker.isLosingState<BLACK>(500, hState, path);
   CPPUNIT_ASSERT(lose);
   const CheckHashRecord *record = table.find(hState.getHash());

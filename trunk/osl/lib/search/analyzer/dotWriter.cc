@@ -103,33 +103,33 @@ showNodeQuiescence(bool blackTurn, const SimpleHashRecord *record,
   assert(record);
   const QuiescenceRecord *qrecord = &record->qrecord;
   std::stringstream range;
-  int lowerLimit = qrecord->lowerDepth;
-  int lowerBound = qrecord->lowerBound;
-  int upperLimit = qrecord->upperDepth;
-  int upperBound = qrecord->upperBound;
+  int lower_limit = qrecord->lower_depth;
+  int lower_bound = qrecord->lower_bound;
+  int upper_limit = qrecord->upper_depth;
+  int upper_bound = qrecord->upper_bound;
   if (! blackTurn)
   {
-    std::swap(lowerLimit, upperLimit);
-    std::swap(lowerBound, upperBound);
+    std::swap(lower_limit, upper_limit);
+    std::swap(lower_bound, upper_bound);
   }
   int bound = 0;
-  if (lowerLimit >= 0) 
+  if (lower_limit >= 0) 
   {
     ++bound;
 #ifndef BOOST_FORMAT_BUG
-    range << (boost::format("%d(%d)") % lowerBound % lowerLimit);
+    range << (boost::format("%d(%d)") % lower_bound % lower_limit);
 #else
-    range << lowerBound << "(" << lowerLimit << ")";
+    range << lower_bound << "(" << lower_limit << ")";
 #endif
   }
   range << '<'; 
-  if (upperLimit >= 0) 
+  if (upper_limit >= 0) 
   {
     ++bound;
 #ifndef BOOST_FORMAT_BUG
-    range << (boost::format("%d(%d)") % upperBound % upperLimit);
+    range << (boost::format("%d(%d)") % upper_bound % upper_limit);
 #else
-    range << upperBound << "(" << upperLimit << ")";
+    range << upper_bound << "(" << upper_limit << ")";
 #endif
   }
   const char *color = 0;

@@ -1,0 +1,158 @@
+/* oracleProverLastMove.t.cc
+ */
+#include "osl/checkmate/oracleProver.h"
+#include "osl/checkmate/oraclePoolLastMove.h"
+#include "osl/checkmate/dualCheckMateSearcher.h"
+#include "osl/checkmate/analyzer/checkTableAnalyzer.h"
+#include "osl/checkmate/checkMateRecorder.h"
+#include "osl/record/csaString.h"
+#include "osl/hashEffectState.h"
+
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+#include <fstream>
+class OracleProverLastMoveTest : public CppUnit::TestFixture 
+{
+  CPPUNIT_TEST_SUITE(OracleProverLastMoveTest);
+  CPPUNIT_TEST(testCheckmate);
+  CPPUNIT_TEST_SUITE_END();
+public:
+  void testCheckmate();
+};
+CPPUNIT_TEST_SUITE_REGISTRATION(OracleProverLastMoveTest);
+
+using namespace osl;
+using namespace osl::checkmate;
+extern bool isShortTest;
+
+const size_t limit = 400000;
+static bool isCheckMate(const char *orginal_str, Move last_move,
+			const char *similar_str, Move last_move_similar)
+{
+  HashEffectState original(CsaString(orginal_str).getInitialState());
+
+  DualCheckMateSearcher<HashEffectState> checker(limit, ! isShortTest);
+  CheckHashTable& table = checker.getTable(original.getTurn());
+  Move check_move;
+  PathEncoding path(original.getTurn());
+  const bool win = 
+    checker.isWinningStateSlow(limit, original, path, check_move, last_move);
+  CPPUNIT_ASSERT(win);
+  const CheckHashRecord *record = table.find(original.getHash());
+  CPPUNIT_ASSERT(record);
+  CPPUNIT_ASSERT(isCheckmateSuccess(record->proofDisProof));
+
+  HashEffectState similar(CsaString(similar_str).getInitialState());
+  Move bestMove;
+  const bool result 
+    = checker.isWinningStateByOracleLastMove(similar, path, bestMove, 
+					     last_move_similar);
+  if (! result)
+  {
+    CheckTableAnalyzer analyzer;
+    std::ofstream os("oracleProverLastMove.t.log");
+    analyzer.showProofTree(record,path,true,os);
+  }
+
+  return result;
+}
+
+void OracleProverLastMoveTest::testCheckmate()
+{
+  CPPUNIT_ASSERT(isCheckMate(
+		   "P1 *  *  *  *  *  *  * -KE-OU\n"
+		   "P2 *  *  *  *  *  *  * -KA-KY\n"
+		   "P3 *  *  *  *  *  *  *  *  * \n"
+		   "P4 *  *  *  *  *  *  *  *  * \n"
+		   "P5 *  *  *  *  *  *  *  *  * \n"
+		   "P6 *  *  *  * -KA  *  *  *  * \n"
+		   "P7 *  * +GI *  *  *  *  *  * \n"
+		   "P8 *  *  *  *  *  *  *  *  * \n"
+		   "P9 *  * +OU *  *  *  *  *  * \n"
+		   "P-00KI\n"
+		   "P+00AL\n"
+		   "-\n",
+		   newMove(newPosition(7,8),newPosition(7,7),SILVER,GOLD,
+			   false,BLACK),
+		   "P1 *  *  *  *  *  *  * -KE-OU\n"
+		   "P2 *  *  *  *  *  *  * -KA-KY\n"
+		   "P3 *  *  *  *  *  *  *  *  * \n"
+		   "P4 *  *  *  *  *  *  *  *  * \n"
+		   "P5 *  *  *  *  *  *  *  *  * \n"
+		   "P6 *  *  *  * -KA  *  *  *  * \n"
+		   "P7 *  * +GI *  *  *  *  *  * \n"
+		   "P8 *  *  *  *  *  *  *  *  * \n"
+		   "P9 *  * +OU *  *  *  *  *  * \n"
+		   "P-00KI\n"
+		   "P+00AL\n"
+		   "-\n",
+		   newMove(newPosition(7,8),newPosition(7,7),SILVER,ROOK,
+			   false,BLACK)
+		   ));		// 違うものを取っても詰
+  CPPUNIT_ASSERT(! isCheckMate(
+		   "P1 *  *  *  *  *  *  * -KE-OU\n"
+		   "P2 *  *  *  *  *  *  * -KA-KY\n"
+		   "P3 *  *  *  *  *  *  *  *  * \n"
+		   "P4 *  *  *  *  *  *  *  *  * \n"
+		   "P5 *  *  *  *  *  *  *  *  * \n"
+		   "P6 *  *  *  * -KA  *  *  *  * \n"
+		   "P7 *  * +GI *  *  *  *  *  * \n"
+		   "P8 *  *  *  *  *  *  *  *  * \n"
+		   "P9 *  * +OU *  *  *  *  *  * \n"
+		   "P-00KI\n"
+		   "P+00AL\n"
+		   "-\n",
+		   newMove(newPosition(7,8),newPosition(7,7),SILVER,GOLD,
+			   false,BLACK),
+		   "P1 *  *  *  *  *  *  * -KE-OU\n"
+		   "P2 *  *  *  *  *  *  * -KA-KY\n"
+		   "P3 *  *  *  *  *  *  *  *  * \n"
+		   "P4 *  *  *  *  *  *  *  *  * \n"
+		   "P5 *  *  *  *  *  *  *  *  * \n"
+		   "P6 *  *  *  * -KA  *  *  *  * \n"
+		   "P7 *  * +KI *  *  *  *  *  * \n"
+		   "P8 *  *  *  *  *  *  *  *  * \n"
+		   "P9 *  * +OU *  *  *  *  *  * \n"
+		   "P-00KI\n"
+		   "P+00AL\n"
+		   "-\n",
+		   newMove(newPosition(7,8),newPosition(7,7),GOLD,ROOK,
+			   false,BLACK)
+		   ));		// 金は後ろに効いている
+  CPPUNIT_ASSERT(! isCheckMate(
+		   "P1 *  *  *  *  *  *  * -KE-OU\n"
+		   "P2 *  *  *  *  *  *  * -KA-KY\n"
+		   "P3 *  *  *  *  *  *  *  *  * \n"
+		   "P4 *  *  *  *  *  *  *  *  * \n"
+		   "P5 *  *  *  *  *  *  *  *  * \n"
+		   "P6 *  *  *  * -KA  *  *  *  * \n"
+		   "P7 *  * +GI *  *  *  *  *  * \n"
+		   "P8 *  *  *  *  *  *  *  *  * \n"
+		   "P9 *  * +OU *  *  *  *  *  * \n"
+		   "P-00KI\n"
+		   "P+00AL\n"
+		   "-\n",
+		   newMove(newPosition(7,8),newPosition(7,7),SILVER,GOLD,
+			   false,BLACK),
+		   "P1 *  *  *  *  *  *  * -KE-OU\n"
+		   "P2 *  *  *  *  *  *  * -KA-KY\n"
+		   "P3 *  *  *  *  *  *  *  *  * \n"
+		   "P4 *  *  *  *  *  *  *  *  * \n"
+		   "P5 *  *  *  *  *  *  *  *  * \n"
+		   "P6 *  *  *  * -KA  *  *  *  * \n"
+		   "P7 * +KI *  *  *  *  *  *  * \n"
+		   "P8 *  *  *  *  *  *  *  *  * \n"
+		   "P9 *  * +OU *  *  *  *  *  * \n"
+		   "P-00KI\n"
+		   "P+00AL\n"
+		   "-\n",
+		   newMove(newPosition(7,8),newPosition(8,7),GOLD,KNIGHT,
+			   false,BLACK)
+		   ));		// 違う駒だとだめ
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

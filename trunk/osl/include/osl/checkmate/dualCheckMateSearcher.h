@@ -6,6 +6,7 @@
 #include "osl/checkmate/checkmateSearcher.h"
 #include "osl/checkmate/checkHashTable.h"
 #include "osl/checkmate/oraclePool.h"
+#include "osl/checkmate/oraclePoolLastMove.h"
 #include "osl/checkmate/oracleProver.h"
 
 #ifdef CHECKMATE_DEBUG
@@ -37,136 +38,157 @@ namespace osl
       typedef Table table_t;
       typedef CheckmateSearcher<State, table_t, HEstimator, CostEstimator> checkmate_t;
       typedef OracleProver<State,table_t> prover_t;
+      struct CheckmatorWithOracle
+      {
+	table_t table;
+	checkmate_t searcher;
+	prover_t prover;
+	OraclePool oracles;
+	OraclePoolLastMove oracles_last_move;
+	OraclePool oracles_after_attack;
+	CheckmatorWithOracle(Player attacker, 
+			     size_t totalNodeCount, bool verboseDestructor)
+	  : table(attacker), 
+	    searcher(attacker, table, totalNodeCount, verboseDestructor),
+	    prover(table), oracles(attacker), oracles_last_move(attacker),
+	    oracles_after_attack(attacker)
+	{
+	}
+      };
     private:
-      table_t tableBlack, tableWhite;
-      checkmate_t checkmateBlack;
-      checkmate_t checkmateWhite;
-      prover_t proverBlack, proverWhite;
-      OraclePool blackOracles, blackOraclesAfterAttack, 
-	whiteOracles, whiteOraclesAfterAttack;
+      CheckmatorWithOracle black, white;
+      CheckmatorWithOracle& get(Player attacker)
+      {
+	return (attacker == BLACK) ? black : white;
+      }
+      const CheckmatorWithOracle& get(Player attacker) const
+      {
+	return (attacker == BLACK) ? black : white;
+      }
       // statistics
       unsigned int proofByOracle, unknownByOracle;
       unsigned int proofBySearch, unknownBySearch, disProofBySearch;
     public:
-      explicit DualCheckMateSearcher(size_t totalNodeCount=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, bool verboseDestructor=true);
+      explicit DualCheckMateSearcher(size_t totalNodeCount=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, 
+				     bool verboseDestructor=true);
       ~DualCheckMateSearcher();
-    
+
     private:
-      /**
-       * @return pair(詰かどうか, oracleが見つかったかどうか)
-       */
       template <Player P>
-      std::pair<bool,bool>
-      isWinningStateByOracle(State& state, const PathEncoding& path,
-			     Move& bestMove, 
-			     prover_t& prover, OraclePool& oracles)
+      bool isWinningStateByOracle(State& state, const PathEncoding& path,
+				  Move& best_move, ProofOracleAttack<P> oracle)
       {
-	const CheckHashRecord *guide = oracles.findOracle(state);
-	ProofOracleAttack<P> oracle(guide);
 	if (oracle.isValid())
 	{
-	  if (prover.proofWin(state, path, oracle, bestMove))
+	  if (get(P).prover.proofWin(state, path, oracle, best_move))
 	  {
 	    ++proofByOracle;
-	    assert(bestMove);
-	    isValid(bestMove);
-	    return std::make_pair(true,true);
+	    assert(best_move);
+	    assert(isValid(best_move));
+	    return true;
 	  }
 	  ++unknownByOracle;
-	  return std::make_pair(false,true);
+	  return false;
 	}
-	return std::make_pair(false,false);
-      }
-      template <Player P>
-      bool isWinningState(State& state, const PathEncoding& path,
-			  int nodeLimit, Move& bestMove,
-			  checkmate_t& searcher, 
-			  prover_t& prover, OraclePool& oracles)
-      {
-#ifdef USE_ORACLE
-	if (isWinningStateByOracle<P>(state, path, bestMove, prover, oracles)
-	    .first)
-	  return true;
-#endif
-	const ProofDisProof proofDisProof = searcher.template hasCheckmateMove
-	  <P>(state, path, nodeLimit, bestMove);
-	if (isCheckmateSuccess(proofDisProof))
-	{
-	  assert(bestMove);
-	  isValid(bestMove);
-	  ++proofBySearch;
-#ifdef USE_ORACLE
-	  const CheckHashRecord *record 
-	    = searcher.getTable().find(state.getHash());
-	  assert(record);
-	  oracles.addOracle(state, record);
-#endif
-	  return true;
-	}
-	if (isCheckmateFail(proofDisProof))
-	  ++disProofBySearch;
-	else
-	  ++unknownBySearch;
 	return false;
       }
     public:
       /**
-       * @return pair(詰かどうか, oracleが見つかったかどうか)
+       * @return 詰かどうか
        */
       template <Player P>
-      std::pair<bool,bool>
-      isWinningStateByOracle(State& state, 
-			     const PathEncoding& path, Move& bestMove)
+      bool isWinningStateByOracle(State& state, const PathEncoding& path,
+				  Move& best_move)
       {
 	assert(state.getTurn() == P);
-	if (P == BLACK)
-	{
-	  return isWinningStateByOracle<P>(state, path, bestMove, proverBlack, 
-					   blackOracles);
-	}
-	else
-	{
-	  return isWinningStateByOracle<P>(state, path, bestMove, proverWhite, 
-					   whiteOracles);
-	}
+	const CheckHashRecord *guide = get(P).oracles.findOracle(state);
+	ProofOracleAttack<P> oracle(guide);
+	return isWinningStateByOracle(state, path, best_move, oracle);
+      }
+      /**
+       * @return 詰かどうか
+       */
+      template <Player P>
+      bool isWinningStateByOracleLastMove(State& state, const PathEncoding& path,
+					  Move& best_move, Move last_move)
+      {
+	assert(state.getTurn() == P);
+	if (isOffBoard(getFrom(last_move)))
+	  return false;
+
+	const Position king_position = state.getKingPosition(alt(P));
+	const CheckHashRecord *guide 
+	  = get(P).oracles_last_move.findOracle(king_position, last_move);
+	ProofOracleAttack<P> oracle(guide);
+	return isWinningStateByOracle(state, path, best_move, oracle);
+      }
+      bool isWinningStateByOracleLastMove(State& state, const PathEncoding& path,
+					  Move& best_move, Move last_move)
+      {
+	if (state.getTurn() == BLACK)
+	  return isWinningStateByOracleLastMove<BLACK>(state, path, best_move, last_move);
+	return isWinningStateByOracleLastMove<WHITE>(state, path, best_move, last_move);
       }
       /**
        * @return 相手玉が詰み
        */
       template <Player P>
-      bool isWinningState(int nodeLimit, State& state, 
-			  const PathEncoding& path, Move& bestMove)
+      bool isWinningState(int node_limit, State& state, const PathEncoding& path,
+			  Move& best_move, Move last_move=MOVE_INVALID)
       {
 	assert(state.getTurn() == P);
-	if (P == BLACK)
+#ifdef USE_ORACLE
+	if (isWinningStateByOracleLastMove<P>(state, path, best_move, last_move))
+	  return true;
+	if (isWinningStateByOracle<P>(state, path, best_move))
+	  return true;
+#endif
+	const ProofDisProof proof_disproof 
+	  = get(P).searcher.template hasCheckmateMove<P>(state, path, node_limit, best_move);
+	if (isCheckmateSuccess(proof_disproof))
 	{
-	  return isWinningState<BLACK>
-	    (state, path, nodeLimit, bestMove, checkmateBlack,
-	     proverBlack, blackOracles);
+	  assert(best_move);
+	  assert(isValid(best_move));
+	  ++proofBySearch;
+#ifdef USE_ORACLE
+	  const CheckHashRecord *record 
+	    = get(P).searcher.getTable().find(state.getHash());
+	  assert(record);
+	  get(P).oracles.addOracle(state, record);
+	  if (! isOffBoard(getFrom(last_move)))
+	  {
+	    const Position king_position = state.getKingPosition(alt(P));
+	    get(P).oracles_last_move.addOracle(king_position, last_move, record);
+	  }
+#endif
+	  return true;
 	}
+	if (isCheckmateFail(proof_disproof))
+	  ++disProofBySearch;
 	else
-	{
-	  return isWinningState<WHITE>
-	    (state, path, nodeLimit, bestMove, checkmateWhite, 
-	     proverWhite, whiteOracles);
-	}
+	  ++unknownBySearch;
+	return false;
       }
-      bool isWinningStateSlow(int nodeLimit, State& state, 
-			      const PathEncoding& path, Move& bestMove);
-    private:
-      /** @param P 手番 */
+      bool isWinningStateSlow(int node_limit, State& state, const PathEncoding& path,
+			      Move& best_move, Move last_move=MOVE_INVALID);
+      /**
+       * @return 自玉が詰み
+       * 条件: 自玉に王手がかかっていること
+       * @param P 手番 
+       */
       template <Player P>
-      bool isLosingState(State& state, const PathEncoding& path, 
-			 int nodeLimit, Move lastMove, checkmate_t& searcher, 
-			 prover_t& prover, OraclePool& oracles)
+      bool isLosingState(int node_limit, State& state, const PathEncoding& path, 
+			 Move last_move=MOVE_INVALID)
       {
+	assert(state.getTurn() == P);
 	const Player attacker = PlayerTraits<P>::opponent;
+	OraclePool& oracles = get(attacker).oracles_after_attack;
 #ifdef USE_ORACLE
 	const CheckHashRecord *guide = oracles.findOracle(state);
 	ProofOracleDefense<attacker> oracle(guide);
 	if (oracle.isValid())
 	{
-	  if (prover.proofLose(state, path, oracle, lastMove))
+	  if (get(attacker).prover.proofLose(state, path, oracle, last_move))
 	  {
 	    ++proofByOracle;
 	    return true;
@@ -174,14 +196,14 @@ namespace osl
 	  ++unknownByOracle;
 	}
 #endif
-	const ProofDisProof proofDisProof = searcher.template 
-	  hasEscapeMove<attacker>(state, path, nodeLimit, lastMove);
-	if (isCheckmateSuccess(proofDisProof))
+	const ProofDisProof proof_disproof = get(attacker).searcher.template 
+	  hasEscapeMove<attacker>(state, path, node_limit, last_move);
+	if (isCheckmateSuccess(proof_disproof))
 	{
 	  ++proofBySearch;
 #ifdef USE_ORACLE
 	  const CheckHashRecord *record
-	    = searcher.getTable().find(state.getHash());
+	    = get(attacker).searcher.getTable().find(state.getHash());
 	  assert(record);
 	  oracles.addOracle(state, record);
 #endif
@@ -190,53 +212,12 @@ namespace osl
 	++unknownBySearch;
 	return false;
       }
-    public:
-      /**
-       * @return 自玉が詰み
-       * 条件: 自玉に王手がかかっていること
-       */
-      template <Player P>
-      bool isLosingState(int nodeLimit, State& state, 
-			 const PathEncoding& path, Move lastMove=MOVE_INVALID)
-      {
-	assert(state.getTurn() == P);
-	if (P == BLACK)
-	{
-	  return isLosingState<P>
-	    (state, path, nodeLimit, lastMove, checkmateWhite, proverWhite, 
-	     whiteOraclesAfterAttack);
-	}
-	else
-	{
-	  return isLosingState<P>
-	    (state, path, nodeLimit, lastMove, checkmateBlack, proverBlack, 
-	     blackOraclesAfterAttack);
-	}
-      }
-      bool isLosingStateSlow(int nodeLimit, State& state, 
-			     const PathEncoding& path, Move lastMove=MOVE_INVALID);
+      bool isLosingStateSlow(int node_limit, State& state, 
+			     const PathEncoding& path, Move last_move=MOVE_INVALID);
 
-      const checkmate_t& black() const { return checkmateBlack; }
-      const checkmate_t& white() const { return checkmateWhite; }
-
-      table_t& getTableBlack()  { return tableBlack; }
-      table_t& getTableWhite()  { return tableWhite; }
-      const table_t& getTableBlack() const { return tableBlack; }
-      const table_t& getTableWhite() const { return tableWhite; }
-      const table_t& getTable(Player P) const 
-      {
-	if (P == BLACK)
-	  return tableBlack; 
-	else
-	  return tableWhite; 
-      }
-      table_t& getTable(Player P)
-      {
-	if (P == BLACK)
-	  return tableBlack; 
-	else
-	  return tableWhite; 
-      }
+      const checkmate_t& searcher(Player P) const { return get(P).searcher; }
+      const table_t& getTable(Player P) const { return get(P).table; }
+      table_t& getTable(Player P)  { return get(P).table; }
     };
 
   } // namespace checkmate

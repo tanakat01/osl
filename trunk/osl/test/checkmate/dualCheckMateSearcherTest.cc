@@ -58,7 +58,7 @@ void dualCheckMateSearcherTest::testDistance()
   CPPUNIT_ASSERT_EQUAL(true, win);
   CPPUNIT_ASSERT_EQUAL(newDrop(newPosition(2,2),GOLD,BLACK), checkMove);
 
-  const CheckHashTable& table = checker.getTableBlack();
+  const CheckHashTable& table = checker.getTable(BLACK);
   const CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT_EQUAL(distance, static_cast<int>(record->distance));
 }
@@ -119,7 +119,7 @@ void dualCheckMateSearcherTest::testCheck()
     CPPUNIT_ASSERT(win);
     CPPUNIT_ASSERT(checkMateMove);
     CheckTableAnalyzer analyzer;
-    const CheckHashTable& table = checker.getTableWhite();
+    const CheckHashTable& table = checker.getTable(WHITE);
     const CheckHashRecord *record = table.find(hState.getHash());
     rootTreeSize = analyzer.treeSize(record);
     CPPUNIT_ASSERT_EQUAL(table.size(), rootTreeSize);
@@ -137,7 +137,7 @@ void dualCheckMateSearcherTest::testCheck()
     const PathEncoding path(BLACK);
     const bool lose = checker.isLosingState<BLACK>(10, hState, path);
     CPPUNIT_ASSERT(lose);
-    const CheckHashTable& table = checker.getTableWhite();
+    const CheckHashTable& table = checker.getTable(WHITE);
     CheckTableAnalyzer analyzer;
     const CheckHashRecord *record = table.find(hState.getHash());
     CPPUNIT_ASSERT(analyzer.treeSize(record) < rootTreeSize);

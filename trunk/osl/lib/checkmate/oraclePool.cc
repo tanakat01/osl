@@ -23,7 +23,7 @@ namespace osl
       {
       }
       template <Direction DIR>
-      void addKey(HashKey& key, const SimpleState& state, Position target)
+      void addKey(HashKey& key, const SimpleState& state, Position target) const
       {
 	const Offset offset = directionTable.getOffsetForBlack(DIR);
 	target += offset;	// 8 近傍全て試すなら手番による符合変換は不要
@@ -33,7 +33,7 @@ namespace osl
 	  hashGenTable.addHashKey(key, target, getPtypeO(p));
 	}
       }
-      const CheckHashRecord *& operator[](const SimpleState& state)
+      HashKey makeKey(const SimpleState& state) const
       {
 	const Position targetKing=state.getKingPosition(defense);
 
@@ -47,7 +47,20 @@ namespace osl
 	addKey<DL>(key, state, targetKing);
 	addKey<D>(key, state, targetKing);
 	addKey<DR>(key, state, targetKing);
+	return key;
+      }
+      const CheckHashRecord *& operator[](const SimpleState& state)
+      {
+	const HashKey key = makeKey(state);
 	return table[key];
+      }
+      const CheckHashRecord * find(const SimpleState& state) const
+      {
+	const HashKey key = makeKey(state);
+	hash_map_t::const_iterator pos = table.find(key);
+	if (pos != table.end())
+	  return pos->second;
+	return 0;
       }
       size_t size() const
       {
@@ -72,7 +85,7 @@ namespace osl
   
     const CheckHashRecord *OraclePool::findOracle(const SimpleState& state) const
     {
-      return (*oracles)[state];
+      return oracles->find(state);
     }
 
     size_t OraclePool::size() const
