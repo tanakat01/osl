@@ -7,7 +7,7 @@ int main(int argc, char **argv)
       fprintf(stderr, "Usage: %s old-file new-file\n", argv[0]);
       return 1;
     }
-  OpeningBookReaderWriter rw(argv[1]);
+  OpeningBookConverter rw(argv[1]);
   // rw.write(argv[2]);
   rw.writeInNewFormat(argv[2]);
   return 0;

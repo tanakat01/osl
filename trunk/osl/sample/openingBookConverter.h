@@ -20,13 +20,13 @@ class OBState
     int getWhiteWinCount() const { return whiteWinCount; }
 };
 
-class OpeningBookReaderWriter
+class OpeningBookConverter
 {
   osl::vector<OBState> states;
   osl::vector<osl::record::OBMove> moves;
  public:
-  OpeningBookReaderWriter(const char* filename);
-  ~OpeningBookReaderWriter() {};
+  OpeningBookConverter(const char* filename);
+  ~OpeningBookConverter() {};
   void write(const char* filename);
   void writeInNewFormat(const char* filename);
  private:
