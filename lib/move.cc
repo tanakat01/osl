@@ -8,10 +8,10 @@ namespace osl{
 BOOST_STATIC_ASSERT(sizeof(Move) == 4);
 
 std::ostream& operator<<(std::ostream& os,const Move move){
-  Player turn=getPlayer(move);
-  Ptype capturePtype=getCapturePtype(move);
   if (move == MOVE_INVALID)
       return os << "MOVE_INVALID";
+  Player turn=getPlayer(move);
+  Ptype capturePtype=getCapturePtype(move);
   if(getFrom(move)==OFFBOARD){
     os << "Drop(" << turn << "," << getPtype(move) << "," << getTo(move) << ")";
   }
