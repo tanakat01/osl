@@ -151,6 +151,7 @@ namespace osl{
       s.hash = oldHash;
     }
   };
+
   template <class State, class HashT>
   struct ApplyDoUndoPutMove<HashState<State,HashT> >
   {

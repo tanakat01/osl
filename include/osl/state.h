@@ -293,7 +293,6 @@ namespace osl{
     else
       return hasEffectPosBoard<WHITE>(pos);
   }
-
 }
 #endif /* _STATE_H */
 // ;;; Local Variables:
