@@ -84,6 +84,36 @@ Table::init(const Player player)
   }
 }
 
+bool osl::Neighboring8::
+hasEffectFromNeighboring8Naive(const SimpleState& state,
+			       PtypeO ptypeo, Position from, 
+			       Position target)
+{
+  const Ptype ptype = getPtype(ptypeo);
+  if (! Ptype_Table.hasLongMove(ptype))
+  {
+    if (abs(from.y() - target.y()) > 3)	// knight だけ3
+      return false;
+    if (abs(from.x() - target.x()) > 2)
+      return false;
+  }
+  else if (ptype == LANCE)
+  {
+    if (abs(from.x() - target.x()) > 1)
+      return false;
+  }
+
+  // naive な実装
+  return hasEffectFromTo(state, ptypeo, from, target, UL)
+    || hasEffectFromTo(state, ptypeo, from, target, U)
+    || hasEffectFromTo(state, ptypeo, from, target, UR)
+    || hasEffectFromTo(state, ptypeo, from, target, L)
+    || hasEffectFromTo(state, ptypeo, from, target, R)
+    || hasEffectFromTo(state, ptypeo, from, target, DL)
+    || hasEffectFromTo(state, ptypeo, from, target, D)
+    || hasEffectFromTo(state, ptypeo, from, target, DR);
+}
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
