@@ -2,7 +2,8 @@
  */
 #ifndef _CHECKMATE_FIXED_DEPTH_SERCHER_TCC
 #define _CHECKMATE_FIXED_DEPTH_SERCHER_TCC
-#include "osl/moveVector.h"
+#include "osl/state/simpleState.tcc"
+#include "osl/container/moveVector.h"
 #include "osl/move_action/store.h"
 #include "osl/move_action/count.h"
 #include "osl/move_action/safeFilter.h"
@@ -10,9 +11,9 @@
 #include "osl/move_generator/escape.tcc"
 #include "osl/move_generator/capture.tcc"
 #include "osl/move_generator/open.tcc"
-#include "osl/applyMove.h"
+#include "osl/apply_move/applyMove.h"
 #include "osl/checkmate/fixedDepthSearcher.h"
-#include "osl/liberty8.h"
+#include "osl/effect/liberty8.h"
 #include <iostream>
 
 namespace osl
@@ -61,7 +62,7 @@ namespace osl
 	  move_generator::AddEffect<P,true>::generate
 	    (state,targetKing,store);
 	  if (moves.size()==0)
-	    return NoCheckmate;
+	    return ProofDisproof::NoCheckmate();
 	  typedef FixedAttackHelper<P> helper_t;
 	  ProofDisproof pdp;
 	  helper_t helper(*this,depth,pdp);
@@ -69,7 +70,7 @@ namespace osl
 	  ApplyMove<P>::doUndoMove(state,moves[0],helper);
 	  //	  pdp=helper.pdp;
 	  int minProof=pdp.proof();
-	  if (minProof==0) {return Checkmate;}
+	  if (minProof==0) {return ProofDisproof::Checkmate();}
 	  int sumDisproof=pdp.disproof();
 	  for(size_t i=1;i<moves.size();i++){
 	    helper.move=moves[i];
@@ -78,7 +79,7 @@ namespace osl
 	    //	std::cerr << moves[i] << "," << pdp << std::endl;
 	    int proof=pdp.proof();
 	    if (proof<minProof){
-	      if (proof==0) return Checkmate;
+	      if (proof==0) return ProofDisproof::Checkmate();
 	      minProof=proof;
 	    }
 	    sumDisproof+=pdp.disproof();
@@ -119,7 +120,7 @@ namespace osl
 	   * 直前の攻め方の手が自殺手
 	   */
 	  if (state.hasEffectBy<PlayerTraits<P>::opponent>(attackerKing))
-	    return NoCheckmate;
+	    return ProofDisproof::NoCheckmate();
 	  const Position targetKing
 	    = state.template getKingPosition<PlayerTraits<P>::opponent>();
 	  assert(state.hasEffectBy<P>(targetKing));
@@ -133,7 +134,7 @@ namespace osl
 	  }
 	  return ProofDisproof(moveCount.count,1);
 #else
-	  Liberty8<PlayerTraits<P>::opponent> libertyKing(state,targetKing);
+	  effect::Liberty8<PlayerTraits<P>::opponent> libertyKing(state,targetKing);
 	  int c=libertyKing.count();
 	  if (c>0){
 	    //	    std::cerr << "(" << c << "," << "1)" << std::endl;
@@ -175,7 +176,7 @@ namespace osl
 	  = state.template getKingPosition<P>();
 	if (state.hasEffectBy<PlayerTraits<P>::opponent>(attackerKing)){
 	  //	std::cerr << "attacker's suicide move " << std::endl;
-	  return NoCheckmate;
+	  return ProofDisproof::NoCheckmate();
 	}
 #ifndef NDEBUG
 	const Position targetKing
@@ -195,14 +196,14 @@ namespace osl
 	helper_t helper(*this,depth,pdp);
 	ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(state,moves[0],helper);
 	int minDisproof=pdp.disproof();
-	if (minDisproof==0) {return NoCheckmate;}
+	if (minDisproof==0) {return ProofDisproof::NoCheckmate();}
 	int sumProof=pdp.proof();
 	for(size_t i=1;i<moves.size();i++){
 	  ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(state,moves[i],helper);
 	  //	  ProofDisproof pdp=helper.pdp;
 	  int disproof=pdp.disproof();
 	  if (disproof<minDisproof){
-	    if (disproof==0) return NoCheckmate;
+	    if (disproof==0) return ProofDisproof::NoCheckmate();
 	    minDisproof=disproof;
 	  }
 	  sumProof+=pdp.proof();

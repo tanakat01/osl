@@ -3,7 +3,7 @@
 #ifndef _CHECKMATE_FIXED_DEPTH_SERCHER_H
 #define _CHECKMATE_FIXED_DEPTH_SERCHER_H
 #include "osl/move.h"
-#include "osl/simpleState.h"
+#include "osl/state/simpleState.h"
 #include "osl/checkmate/proofDisproof.h"
 
 namespace osl
