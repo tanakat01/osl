@@ -29,7 +29,7 @@ else
 ifdef DEBUG
 PROF = -pipe -Wall -O -g -DDEBUG # -Wno-non-template-friend
 else
-PROF = -pipe -Wall -Wno-non-template-friend -O6 -march=athlon -fomit-frame-pointer -finline-limit=2000 -DNDEBUG
+PROF = -pipe -Wall -O6 -march=athlon -fomit-frame-pointer -finline-limit=2000 -DNDEBUG
 #-finline-limit=600
 # PROF = -Wall -Wno-non-template-friend -O6 -march=athlon -fomit-frame-pointer -freg-struct-return -DNDEBUG
 # PROF = -Wall -Wno-non-template-friend -O3 -finline-limit=9600 -DNDEBUG
