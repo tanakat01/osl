@@ -5,7 +5,10 @@
 
 osl::PtypeProgressTable const osl::ptypeProgressTable;
 /** y 座標に対応した進行度の係数、最初は0 (使用しない)*/
-const int osl::PtypeProgressTable::yVals[]={0,4,4,4,3,2,1,0,0,0};
+const osl::CArray<int,10> osl::PtypeProgressTable::yVals =
+{
+  0,4,4,4,3,2,1,0,0,0
+};
 
 osl::
 Progress::Progress(SimpleState const& state)

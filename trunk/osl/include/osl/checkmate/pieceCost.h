@@ -4,6 +4,7 @@
 #define _PIECECOST_H
 
 #include "osl/checkmate/checkMove.h"
+#include "osl/carray.h"
 namespace osl
 {
   namespace checkmate
@@ -30,7 +31,7 @@ template<typename State> inline
 void osl::checkmate::PieceCost::
 setAttackCost(Player attacker, const State& state, CheckMove& move)
 {
-  static const signed char sacrificeCost[PTYPE_MAX+1] = 
+  static const CArray<signed char,PTYPE_MAX+1> sacrificeCost = 
     { 0, 0,			// empty, edge
       2, 4, 4, 4,		// ppawn - psilver
       8, 8,			// pbishop, prook
@@ -64,7 +65,7 @@ setDefenseCost(Player attacker, const State& state, CheckMove& move)
   const Position to=getTo(move.move);
   const Ptype capturePtype = getCapturePtype(move.move);
 
-  static const signed char captureCost[PTYPE_MAX+1] = 
+  static const CArray<signed char, PTYPE_MAX+1> captureCost = 
     { 0, 0,			// empty, edge
       0, -2, -2, -2,		// ppawn - psilver
       -3, -3,			// pbishop, prook

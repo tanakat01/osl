@@ -7,6 +7,7 @@
 #include "osl/move.h"
 #include "osl/pieceStand.h"
 #include "osl/simpleState.h"
+#include "osl/carray.h"
 
 #ifndef NDEBUG
 #  define HASH_KEY_128_BIT
@@ -25,9 +26,9 @@ namespace osl
   {
   private:
 #ifdef HASH_KEY_128_BIT
-    unsigned int v[4];
+    CArray<unsigned int,4> v;
 #else
-    unsigned int v[3];
+    CArray<unsigned int,3> v;
 #endif
   public:
     /** make zero initialized key */

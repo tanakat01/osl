@@ -116,12 +116,7 @@ namespace osl
 	}
       };
       static const size_t bucketSize = 786433ul; // 1572869ul;
-#if 0
-      // stack に置ける量ではないので，扱いが面倒になる
-      ElementList buckets[bucketSize];
-#else
       boost::scoped_array<ElementList> buckets;
-#endif
       size_t numElements;
       const Player attacker;
       static unsigned int makeHash(const HashKey& key)

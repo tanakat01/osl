@@ -21,7 +21,7 @@ namespace osl
     static const int initial_capacity = 1000000;
     struct BoardKey
     {
-      unsigned int v[2];
+      CArray<unsigned int,2> v;
       BoardKey(const HashKey& key)
       {
 	v[0] = key.value(0);

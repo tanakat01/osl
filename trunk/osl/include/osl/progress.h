@@ -5,6 +5,7 @@
 
 #include "osl/ptype.h"
 #include "osl/simpleState.h"
+#include "osl/carray.h"
 #include <iosfwd>
 namespace osl
 {
@@ -78,11 +79,12 @@ namespace osl
 
   /** ゲームの進行度を駒が自陣からどの程度前に進んでいるかの和で表現
    */
-  class PtypeProgressTable{
+  class PtypeProgressTable
+  {
   private:
-    int ptype2Val[PTYPE_SIZE];
-    int pos2Val[PTYPEO_SIZE][POSITION_SIZE];
-    static const int yVals[];
+    CArray<int,PTYPE_SIZE> ptype2Val;
+    CArray2d<int,PTYPEO_SIZE,POSITION_SIZE> pos2Val;
+    static const CArray<int,10> yVals;
   public:
     PtypeProgressTable();
     ~PtypeProgressTable();

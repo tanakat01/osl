@@ -5,12 +5,12 @@
 
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryTraits.h"
+#include "osl/category/ptypePtypeProbTable.h"
 #include "osl/carray.h"
 #include "osl/moveVector.h"
 #include "osl/moveLogProbVector.h"
 #include "osl/moveStack.h"
 #include "osl/effectUtil.h"
-#include "osl/category/ptypePtypeProbTable.h"
 #include <utility>
 
 namespace osl
@@ -28,12 +28,12 @@ namespace osl
       getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
       {
 	const Player opponent = alt(env.state->getTurn());
-	Piece highest[2]; 
+	CArray<Piece,2> highest; 
 	EffectUtil::mostValuableEffectOfMoveNotKing
 	  (opponent, *env.state, move, highest);
 	if (highest[0] != PIECE_EMPTY)
 	{
-	  bool supported[2];
+	  CArray<bool,2> supported;
 	  supported[0] = 
 	    env.state->hasEffectBy(opponent, getPosition(highest[0]));
 	  supported[1] = 

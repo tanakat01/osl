@@ -4,6 +4,7 @@
 #include "osl/piece.h"
 #include "osl/position.h"
 #include "osl/move.h"
+#include "osl/carray.h"
 
 #include <iosfwd>
 #include <cassert>
@@ -89,7 +90,7 @@ namespace osl
      */
     static void mostValuableEffectOfMoveNotKing(Player target, 
 						const SimpleState& state, 
-						Move m, Piece out[2]);
+						Move m, CArray<Piece,2>& out);
 
     /**
      * forEachEffect の Player のtemplate 引数を通常の引数にしたバージョン

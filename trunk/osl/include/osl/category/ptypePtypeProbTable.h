@@ -38,7 +38,7 @@ namespace osl
       PtypePtype2ProbTable(const char *h, const char *n);
       static size_t getIndex(Ptype targetPtype0,
 			     Ptype targetPtype1,
-			     bool targetHasSupport[2],
+			     const CArray<bool,2>& targetHasSupport,
 			     Ptype attackerPtype,
 			     int pieceValue)
       {
