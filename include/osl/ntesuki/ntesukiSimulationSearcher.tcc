@@ -425,22 +425,15 @@ defenseForProof(const HashKey& key,
 	key_orig.newHashWithMove(pass);
 
 #ifndef NDEBUG
-      PdNtesukiRecord *record_child =
-	table.find(key_pass, Position::STAND());
-      assert ((!record_child) ||
-	      (!record_child->isVisited()));
-      PdNtesukiRecord *record_child_orig =
+      PdNtesukiRecord *record_pass_orig =
 	table.find(key_pass_orig, Position::STAND());
-      ntesuki_assert (record_child_orig);
-
+      if (!record_pass_orig)
       {
-	PdNtesukiRecord *record_orig =
-	  table.find(key_pass_orig, Position::STAND());
-	
-	ntesuki_assert(record_orig);
-	ntesuki_assert(record_orig->getBestMove() != Move::INVALID());
-	ntesuki_assert((*record_orig)[passLeft - 1].isCheckmateSuccess());
+	std::cerr << state;
+	std::cerr << (*record_orig)[passLeft] << "\n";
+	std::cerr << "passLeft\t" << passLeft << "\n";
       }
+      ntesuki_assert (record_pass_orig);
 #endif
 
       DefenseHelperProof<NtesukiSimulationSearcher, P> helper(this,
@@ -453,10 +446,10 @@ defenseForProof(const HashKey& key,
 
     if (result.isCheckmateFail())
     {
-      if (debug) std::cerr << "(no valid pass any more)\n";
+      if (debug) std::cerr << "(pass now blocks this attack)\n";
       return;
     }
-    assert(result.isCheckmateSuccess());
+    ntesuki_assert(result.isCheckmateSuccess());
 
     if (record->needMoveGeneration(1))
     {
@@ -828,9 +821,9 @@ defenseForDisproof(const HashKey& key,
       {
 	result = ProofDisproof::NoCheckmate();
 	(*record)[passLeft] = result;
-#if 0
+
 	std::cerr << "\nsimulation(pass)\t" << state.getHash() << "\n";
-#endif
+
 	record->setBestMove(pass);
 	return;
       }
