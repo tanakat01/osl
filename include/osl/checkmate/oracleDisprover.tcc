@@ -597,7 +597,7 @@ failure_end:
   }
   else
   {
-    record->setProofDisproof(std::max(1u,record->moves.size()), 1);
+    record->setProofDisproof(std::max((size_t)1,record->moves.size()), 1);
   }
 
   return;

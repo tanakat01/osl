@@ -222,7 +222,7 @@ failure_end:
   }
   else
   {
-    record->setProofDisproof(1, std::max(1u, record->moves.size()));
+    record->setProofDisproof(1, std::max((size_t)1, record->moves.size()));
   }
   return;
 }
@@ -242,14 +242,14 @@ defense(CheckHashRecord *record, ProofOracleDefense<P> oracle)
   check_assert(! isFinal(record->proofDisproof()));
   check_assert(! record->isVisited);
   record->isVisited = true;
-
+#ifndef NDEBUG
   const Position attackKingPosition=(*state).template getKingPosition<P>();
   const Position defenseKingPosition=(*state).template getKingPosition<PlayerTraits<P>::opponent>();
   // 王手をかけたら自玉が取られる状態 or 王手になっていなかった場合
   // 今はないはず
   check_assert((! state->hasEffectBy(alt(P),attackKingPosition))
 	       && state->hasEffectBy(P,defenseKingPosition));
-
+#endif
   if (record->needMoveGeneration())
   {
     CheckMoveGenerator<P>::generateEscape(*state, record->moves);
