@@ -68,6 +68,8 @@ computeBestMoveIteratively(int limit, const int step,
 	std::cerr << "iteration " << limit_iterative 
 		  << " " << timer.getTimeLeftApprox() << " left\n";
       best_move = computeBestMove(limit_iterative, timer);
+      if (base_t::table->isVerbose())
+	std::cerr << "selected " << record::csa::show(best_move) << "\n";
 #ifndef DONT_USE_CHECKMATE
       base_t::recorder.checkmateStatus(checkmateSearcher.searcher(BLACK).getTotalNodeCount());
       base_t::recorder.checkmateStatus(checkmateSearcher.searcher(WHITE).getTotalNodeCount());
@@ -103,18 +105,18 @@ computeBestMoveIteratively(int limit, const int step,
       if (base_t::table->isVerbose())
 	std::cerr << "extend limit to " << limit << " before resign\n";
     }
-    return best_move;
   }
   catch (std::exception& e)
   {
     std::cerr << "std exception " << e.what() << "\n";
-    return best_move;
   }
   catch (...)
   {
     std::cerr << "unkown exception\n";
-    return best_move;
   }
+  if (base_t::table->isVerbose())
+    std::cerr << "selected " << record::csa::show(best_move) << "\n";
+  return best_move;
 }
 
 /**
@@ -453,8 +455,6 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
     }
     higher_moves.swap(next_jobs);
   }
-  if (base_t::table->isVerbose())
-    higher_moves.dump(1);
   const SearchMove *best_move = higher_moves.begin()->second;
   const int bestValue = higher_moves.begin()->first;
   if (record)
@@ -462,6 +462,7 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
     // base_t::recordUpperBound(P, record, limit, *best_move, threshold-eval::delta(P));
     assert(limit >= 0);
     base_t::recordLowerBound(P, record, limit, *best_move, bestValue);
+    assert(record->bestMove.getMove() == best_move->getMove());
   }
   base_t::recorder.finishSearch(best_move->moveLogProb(), 
 				bestValue, base_t::table->isVerbose());

@@ -41,16 +41,23 @@ computeBestMoveIteratively(int limit, const int step,
   this->timer = timer;
   base_t::recorder.resetNodeCount();
   int limit_iterative = initial_limit;
-  MoveLogProb last_best_move;
+  Move last_best_move = Move::PASS();
 
   try
   {
     MoveLogProb search_move;
     while (limit_iterative < limit)
     {
+      if (base_t::table->isVerbose())
+	std::cerr << "iteration " << limit_iterative 
+		  << " " << timer.getTimeLeftApprox() << " left\n";
       base_t::recorder.startSearch(limit_iterative);
       const int best_value = alphaBetaSearch(search_move, limit_iterative);
       base_t::recorder.finishSearch(search_move, best_value, base_t::table->isVerbose());
+
+      if (base_t::table->isVerbose())
+	std::cerr << "selected " 
+		  << record::csa::show(search_move.getMove()) << "\n";
 #ifndef DONT_USE_CHECKMATE
       base_t::recorder.checkmateStatus(base_t::checkmateSearcher.searcher(BLACK).getTotalNodeCount());
       base_t::recorder.checkmateStatus(base_t::checkmateSearcher.searcher(WHITE).getTotalNodeCount());
@@ -62,14 +69,14 @@ computeBestMoveIteratively(int limit, const int step,
 	return search_move.getMove();
       }
       limit_iterative += step;
-      last_best_move = search_move; // copy
+      last_best_move = search_move.getMove();
     }
     if (base_t::table->isVerbose())
       std::cerr << "go to final iteration\n";
     base_t::recorder.startSearch(limit_iterative);
     const int best_value = alphaBetaSearch(search_move, limit_iterative);
     base_t::recorder.finishSearch(search_move, best_value, base_t::table->isVerbose());
-    last_best_move = search_move; // copy
+    last_best_move = search_move.getMove();
   }
   catch (std::exception& e)
   {
@@ -79,7 +86,9 @@ computeBestMoveIteratively(int limit, const int step,
   {
     std::cerr << "unkown exception\n";
   }
-  return last_best_move.getMove();
+  if (base_t::table->isVerbose())
+    std::cerr << "selected " << record::csa::show(last_best_move) << "\n";
+  return last_best_move;
 }
 
 namespace osl
@@ -179,10 +188,9 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
   assert(P == base_t::state.getTurn());
   assert(window.alpha() % 2 == 0);
   assert(window.beta() % 2 == 0);
-  base_t::rootDepth = history.size()-1;
- 	// nullWindowSearch と詰将棋の深さを揃えるための細工
+  base_t::rootDepth = history.size();
   base_t::rootLimit = limit;
-  assert(base_t::curDepth() == 1);
+  assert(base_t::curDepth() == 0);
   base_t::curLimit = limit;
 
   // まずテーブルを牽く
@@ -208,7 +216,9 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
       PathEncoding path(base_t::state.getTurn(), history.size()); // TODO: path 管理
       assert(path.getTurn() == base_t::state.getTurn());
       record->checkmateNodes = rootCheckmateMax;
-      if(base_t::state.hasEffectBy(alt(P),base_t::state.template getKingPosition<P>()))
+      const bool my_king_in_check
+	= base_t::state.hasEffectBy(alt(P),base_t::state.getKingPosition(P));
+      if (my_king_in_check)
       {
 	// 相手から王手がかかっている
 	base_t::recorder.gotoCheckmateSearch(base_t::state, rootCheckmateLimit);
@@ -239,6 +249,31 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 	  return base_t::winValue(P);
 	}
       }
+      // 詰めろを考える
+      if ((! my_king_in_check)
+	  && (! (record && record->threatmate)))
+      {
+	Move threatmate_move;
+	unsigned short oracle_age_dummy = 0;
+
+	base_t::state.changeTurn();
+	PathEncoding threatmate_path(base_t::state.getTurn());
+	base_t::recorder.gotoCheckmateSearch(base_t::state, rootCheckmateLimit);
+	const bool threatmate 
+	  = base_t::checkmateSearcher.template isWinningState<PlayerTraits<P>::opponent>
+	  (rootCheckmateLimit, base_t::state, threatmate_path, threatmate_move,
+	   oracle_age_dummy);
+	base_t::recorder.backFromCheckmateSearch();
+	base_t::state.changeTurn();
+	if (threatmate)
+	{
+	  if (record)
+	    record->threatmate = true;
+	  if (base_t::table->isVerbose())
+	    std::cerr << "root threatmate " << threatmate_move << "\n";
+	}
+      }
+
     }
   }
 #endif
