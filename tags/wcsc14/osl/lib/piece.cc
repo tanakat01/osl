@@ -1,0 +1,81 @@
+#include "osl/piece.h"
+#include <boost/static_assert.hpp>
+#include <iostream>
+#include <stdexcept>
+
+namespace osl{
+
+BOOST_STATIC_ASSERT(sizeof(Piece) == 4);
+// BOOST_STATIC_ASSERT((Piece)0xffffffffuL == 0xffffffffuL);
+
+const NumTable numTable;
+
+const CArray<unsigned int, 16> ptypeToNum = {{
+  0,0,0,0,0,0,0,0,
+  30,26,0,32,18,22,36,38,
+}};
+
+std::ostream& operator<<(std::ostream& os,const Piece piece)
+{
+  if (isPiece(piece))
+    os << "Piece(" << getOwner(piece) << "," << getPtype(piece) 
+	       << ",num=" << getNum(piece) 
+	       << ",position=" << getPosition(piece) << ')';
+  else if (piece == PIECE_EMPTY)
+    os << "PIECE_EMPTY";
+  else if (piece == PIECE_EDGE)
+    os << "PIECE_EDGE";
+  else
+    os << "unkown piece?!";
+  return os;
+}
+
+std::ostream& csaShow(std::ostream& os, const Piece piece)
+{
+  if(isEdge(piece)){
+    return os << "   ";
+  }
+  else if(isEmpty(piece)){
+    return os << " * ";
+  }
+  os << getOwner(piece);
+#ifndef NDEBUG
+  if ((! isPiece(piece)) || (! isPiece(getPtype(piece))))
+    throw std::runtime_error("csaShow oops");
+  if (unpromote(getPtype(piece))!=numTable.getPtype(getNum(piece)))
+  {
+    std::cerr << piece << ",ptype=" << getPtype(piece) 
+	      << ",num=" << getNum(piece) << ",numtoPtype=" 
+	      << numTable.getPtype(getNum(piece))  
+	      << ",unpromote=" <<unpromote(getPtype(piece)) 
+	      << std::endl;
+    assert(0);
+  }
+#endif
+  return csaShow(os,getPtype(piece));
+}
+
+
+} // namespace osl
+
+template<osl::Ptype T>
+void osl::NumTable::initPtype(){
+  for(int num=PtypeTraits<T>::indexMin;num<PtypeTraits<T>::indexLimit;num++){
+    ptypes[num]=T;
+  }
+}
+osl::NumTable::NumTable(){
+  initPtype<PAWN>();
+  initPtype<LANCE>();
+  initPtype<KNIGHT>();
+  initPtype<SILVER>();
+  initPtype<GOLD>();
+  initPtype<KING>();
+  initPtype<BISHOP>();
+  initPtype<ROOK>();
+}
+
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

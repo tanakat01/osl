@@ -1,0 +1,35 @@
+/* checkMove.cc
+ */
+#include "osl/checkmate/checkMove.h"
+#include <iostream>
+using namespace osl;
+using namespace osl::checkmate;
+namespace
+{
+  void show_flags(std::ostream& os, int flags)
+  {
+    os << ((flags & MoveFlags::Upward) ? 'u' : '-')
+       << ((flags & MoveFlags::NoPromote) ? 'n' : '-')
+       << ((flags & MoveFlags::Sacrifice) ? 's' : '-')
+       << ((flags & MoveFlags::Interpose) ? 'i' : '-')
+       << ((flags & MoveFlags::Solved) ? 'S' : '-');
+  }
+}
+
+std::ostream& osl::checkmate::operator<<(std::ostream& os, MoveFlags f)
+{
+  show_flags(os, f.flags);
+  return os;
+}
+
+std::ostream& osl::checkmate::operator<<(std::ostream& os, MoveFilter f)
+{
+  show_flags(os, ~f.mask);
+  return os;
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

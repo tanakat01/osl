@@ -1,0 +1,88 @@
+#include "problems.h"
+#include "osl/search/mtdf.h"
+
+#include "osl/search/mtdf.tcc"
+#include "osl/search/nullWindowSearch.tcc"
+
+#include "osl/search/searchRecorder.h"
+#include "osl/search/simpleHashTable.h"
+#include "osl/search/analyzer/tableAnalyzer.h"
+#include "osl/category/standardMoveGenerator.h"
+#include "osl/evalHashEffectState.h"
+#include "osl/category/fWMoveGen.h"
+#include "osl/record/csaString.h"
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+
+using namespace osl;
+
+class MtdfCaptureCheckIDTest : public CppUnit::TestFixture 
+{
+  CPPUNIT_TEST_SUITE(MtdfCaptureCheckIDTest);
+  CPPUNIT_TEST(testProblems1);
+  CPPUNIT_TEST(testProblems2);
+  CPPUNIT_TEST(testProblems3);
+  CPPUNIT_TEST_SUITE_END();
+  void testProblems(SearchRecorder& recorder,
+		    const Problem *problems, int numProblems, int depth);
+public:
+  void testProblems1();
+  void testProblems2();
+  void testProblems3();
+  bool verbose() const
+  {
+#if 1
+    extern bool isShortTest;
+    return ! isShortTest;
+#else
+    return true;
+#endif
+  }
+};
+
+CPPUNIT_TEST_SUITE_REGISTRATION(MtdfCaptureCheckIDTest);
+
+typedef MTDF<EvalHashEffectState,StandardMoveGenerator,
+	     SimpleHashTable,SearchRecorder,RealizationProbability> RpMtdf;
+
+void MtdfCaptureCheckIDTest::
+testProblems(SearchRecorder& recorder,
+	     const Problem *problems, int numProblems, int depth)
+{
+  for (int i=0; i<numProblems; ++i)
+  {
+    recorder.setLogMargin(100);
+    EvalHashEffectState eState((CsaString(problems[i].state).getInitialState()));
+    SimpleHashTable table(100000,-4,verbose());
+    RpMtdf mtdfSearcher(eState, table, recorder);
+
+    recorder.stream() << "\nfile " << i << " limit " << depth << "\n";
+    recorder.stream() << eState;
+    mtdfSearcher.setInitialGuess();
+
+    const Move bestMove = mtdfSearcher.computeBestMoveIteratively(depth);
+    CPPUNIT_ASSERT(problems[i].acceptable(bestMove));
+  }
+}
+
+void MtdfCaptureCheckIDTest::testProblems1()
+{
+  osl::SearchRecorder recorder("MtdfCaptureCheckIDTest.testProblems500");
+  testProblems(recorder, problems1, numProblems1, 500);
+}
+void MtdfCaptureCheckIDTest::testProblems2()
+{
+  osl::SearchRecorder recorder("MtdfCaptureCheckIDTest.testProblems800");
+  testProblems(recorder, problems1, numProblems1, 800);
+}
+void MtdfCaptureCheckIDTest::testProblems3()
+{
+  osl::SearchRecorder recorder("MtdfCaptureCheckIDTest.testProblems1200");
+  testProblems(recorder, problems1, numProblems1, 1200);
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

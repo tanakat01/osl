@@ -1,0 +1,72 @@
+/* oracleDisprover.h
+ */
+#ifndef _ORACLEDISPROVER_H
+#define _ORACLEDISPROVER_H
+
+#include "osl/checkmate/disproofOracle.h"
+#include "osl/player.h"
+#include "osl/pathEncoding.h"
+namespace osl
+{
+  namespace checkmate
+  {
+    /**
+     * Simulationによる不詰の確認.
+     * 受方は類似局面で不詰となる手のみを試す．
+     */
+    template <class State, class Table>
+    class OracleDisprover
+    {
+    public:
+      typedef State state_t;
+    private:
+      Table& table;
+      State *state;
+      PathEncoding path;
+      Player attacker;
+    public:
+      explicit OracleDisprover(Table& t) : table(t), attacker(t.getAttacker())
+      {
+      }
+      /** 
+       * oracle に基づき逃げられるかどうかを判定する.
+       * 手番は攻方
+       */
+      template <Player Attacker>
+      bool proofNoCheckmate(State& state, const PathEncoding& path,
+			    DisproofOracleAttack<Attacker> oracle);
+      /** 
+       * oracle に基づき詰んでいないかどうかを判定する.
+       * 手番は受方
+       * @param bestMove 不詰の場合に逃れる手で上書きする
+       * @param state に alt(Attacker) に対して王手がかかっていること
+       */
+      template <Player Attacker>
+      bool proofEscape(State& state, const PathEncoding& path,
+		       DisproofOracleDefense<Attacker> oracle,
+		       Move& bestMove, Move lastMove=MOVE_INVALID);
+      // private:
+      template <Player P>
+      void attack(CheckHashRecord *record, DisproofOracleAttack<P> oracle);
+      template <Player P>
+      void defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle);
+
+      // テスト兼用template instantiation 用
+      bool proofNoCheckmate(State& state,  const PathEncoding& path,
+			    const CheckHashRecord *oracle, const PathEncoding&);
+      bool proofEscape(State& state, const PathEncoding& path,
+		       CheckHashRecord *oracle, const PathEncoding&,
+		       Move&, Move lastMove=MOVE_INVALID);
+    private:
+      template <Player P>
+      void confirmNoEscape(CheckHashRecord *record);
+    };
+
+  } // namespace checkmate
+} // namespace osl
+
+#endif /* _ORACLEDISPROVER_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

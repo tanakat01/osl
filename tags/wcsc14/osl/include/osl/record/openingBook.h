@@ -1,0 +1,63 @@
+#ifndef _OPENING_BOOK_H
+#define _OPENING_BOOK_H
+#include "osl/record/csa.h"
+#include <fstream>
+
+namespace osl
+{
+  namespace record
+  {
+    class OBMove
+    {
+      Move move;
+      int stateIndex;
+    public:
+      OBMove(Move m,int i) :move(m),stateIndex(i) {}
+      Move getMove() const { return move; }
+      int getStateIndex() const { return stateIndex; }
+    };
+
+    class OpeningBook
+    {
+      int nStates;
+      std::ifstream ifs;
+    public:
+      OpeningBook(const char *filename);
+      ~OpeningBook();
+      int getWinCount(int stateIndex);
+      int getLoseCount(int stateIndex);
+      vector<OBMove> getMoves(int stateIndex);
+    private:
+      int readInt();
+      void seek(int offset);
+    };
+
+    class OpeningBookTracer
+    {
+      OpeningBook& book;
+      int stateIndex;
+    public:
+      explicit OpeningBookTracer(OpeningBook&);
+      /** 指した手に対応して状態を更新する． */
+      void update(Move);
+      /**
+       * 良い手を探す．状態は更新しない．
+       * @return 定跡をはずれたら MOVE_INVALID
+       */
+      Move selectMove(Player turn, bool verbose, bool isRandom) const;
+      void setStateIndex(int index)
+      {
+	stateIndex = index;
+      }
+      int getStateIndex() const { return stateIndex; }
+      bool isOutOfBook() const { return stateIndex < 0; }
+    };
+      
+  } // namespace record
+  using record::OpeningBook;
+} // namespace osl
+#endif // _OPENING_BOOK_H
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
