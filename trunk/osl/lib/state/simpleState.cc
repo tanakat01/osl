@@ -10,6 +10,7 @@
 #include "osl/apply_move/applyMove.h"
 #include "osl/record/csa.h"
 #include "osl/pieceTable.h"
+#include "osl/pieceStand.h"
 #include <iostream>
 #include <stdexcept>
 
@@ -557,6 +558,30 @@ bool osl::state::operator==(const SimpleState& st1,const SimpleState& st2)
       
 }
 
+namespace osl
+{
+  namespace 
+  {
+    void showStand(std::ostream& os, Player player, PieceStand stand)
+    {
+      using namespace osl::record;
+      if (! stand.any())
+	return;
+      
+      os << "P" << csa::show(player);
+      for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+      {
+	const Ptype ptype = PieceStand::order[i];
+	for (unsigned int j=0; j<stand.get(ptype); ++j)
+	{
+	  os << "00" << csa::show(ptype);
+	}
+      }
+      os << "\n";
+    }
+  } // anonymous namespace
+} // namespace osl
+
 std::ostream& osl::state::operator<<(std::ostream& os,const SimpleState& state)
 {
   for (int y=1;y<=9;y++) {
@@ -567,18 +592,11 @@ std::ostream& osl::state::operator<<(std::ostream& os,const SimpleState& state)
     os << std::endl;
   }
   // 持ち駒の表示
-  for (int num=0; num<Piece::SIZE; num++) {
-    if (state.stand_mask[0].test(num)) {
-      os << "P+00";
-      csaShow(os,Piece_Table.getPtypeOf(num));
-      os << std::endl;
-    }
-    else if (state.stand_mask[1].test(num)) {
-      os << "P-00";
-      csaShow(os,Piece_Table.getPtypeOf(num));
-      os << std::endl;
-    }
-  }
+  const PieceStand black_stand(BLACK, state);
+  const PieceStand white_stand(WHITE, state);
+  showStand(os, BLACK, black_stand);
+  showStand(os, WHITE, white_stand);
+  
   os << state.getTurn() << std::endl;
   return os;
 }

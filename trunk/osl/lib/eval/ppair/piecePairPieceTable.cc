@@ -71,7 +71,7 @@ showValues(std::ostream& os, const SimpleState& state, const container::PieceVal
     os << y;  
     for (int x=9;x>0;x--) {
       const Piece piece = state.getPieceOnBoard(Position(x,y));
-      os << std::setw(6);
+      os << std::setw(7);
       if (piece.isEmpty())
 	os << 0;
       else
