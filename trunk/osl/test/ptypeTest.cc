@@ -186,16 +186,14 @@ void PtypeTest::testTable(){
   CPPUNIT_ASSERT( Ptype_Table.hasLongMove(ROOK) );
 #if OSL_WORDSIZE == 64
 #if 0
-  CPPUNIT_ASSERT_EQUAL( PtypeFuns<PAWN>::indexMask,0x3ffffuLL);
-  CPPUNIT_ASSERT_EQUAL( PtypeFuns<ROOK>::indexMask,0xc000000000uLL);
+  CPPUNIT_ASSERT_EQUAL((unsigned long long)PtypeFuns<PAWN>::indexMask,0x3ffffuLL);
+  CPPUNIT_ASSERT_EQUAL((unsigned long long)PtypeFuns<ROOK>::indexMask,0xc000000000uLL);
 #endif
   CPPUNIT_ASSERT_EQUAL(Ptype_Table.getMaskLow(PAWN),mask_t::makeDirect(0x3ffffuLL));
   CPPUNIT_ASSERT_EQUAL(Ptype_Table.getMaskLow(ROOK),mask_t::makeDirect(0xc000000000uLL));
 #elif OSL_WORDSIZE == 32
-#if 0
-  CPPUNIT_ASSERT_EQUAL( PtypeFuns<PAWN>::indexMask,(mask_int_t)0x3ffffu);
-  CPPUNIT_ASSERT_EQUAL( PtypeFuns<ROOK>::indexMask,(mask_int_t)0xc0u);
-#endif
+  CPPUNIT_ASSERT_EQUAL((mask_int_t)PtypeFuns<PAWN>::indexMask,(mask_int_t)0x3ffffu);
+  CPPUNIT_ASSERT_EQUAL((mask_int_t)PtypeFuns<ROOK>::indexMask,(mask_int_t)0xc0u);
   CPPUNIT_ASSERT_EQUAL(Ptype_Table.getMaskLow(PAWN),mask_t::makeDirect(0x3ffffu));
   CPPUNIT_ASSERT_EQUAL(Ptype_Table.getMaskLow(ROOK),mask_t::makeDirect(0xc0u));
 #endif
