@@ -21,7 +21,7 @@ namespace osl
        * promote move の時 ptypeはpromote後のもの
        */
       static bool isDirectCheck(const State& state, 
-				Ptype ptype,Position from,Position to){
+				Ptype ptype,Position to){
 	/**
 	 * 最初から王手ということはない．
 	 */
@@ -33,14 +33,14 @@ namespace osl
 	 * だったとして矛盾するのでOK
 	 */
        return state.hasEffectFromTo(newPtypeO(P,ptype),to,
-				     state.template getKingPosition<PlayerTraits<P>::opponent>());
+				    state.template getKingPosition<PlayerTraits<P>::opponent>());
       }
       /**
        * promote move の時 ptypeはpromote後のもの
        */
       static bool isCheck(const State& state, 
 			  Ptype ptype,Position from,Position to){
-	if(isDirectCheck(state,ptype,from,to)) return true;
+	if(isDirectCheck(state,ptype,to)) return true;
 	if(isOffBoard(from)) return false;
 	return isOpenCheck(state,ptype,from,to);
       }

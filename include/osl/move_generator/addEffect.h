@@ -4,7 +4,6 @@
 #include "osl/move_generator/drop.h"
 #include "osl/move_generator/open.h"
 #include "osl/addEffectTable.h"
-#include <iostream>
 #include <boost/static_assert.hpp>
 
 namespace osl
@@ -98,10 +97,9 @@ namespace osl
 	Piece p;
 	Position pos1=target-o1;
 	for(;isEmpty(p=state.getPieceAt(pos1));pos1-=o1) ;
-	//	assert(pos1!=from || (std::cout << state << std::endl,0) );
 	// 既に利きがある場合は動かさない．
 	if(isAttackToKing){
-	  assert(pos1!=from || (std::cout << state << std::endl,0) );
+	  assert(pos1!=from);
 	}
 	else if(pos1==from) return;
 	Position pos2=pos1-o1;
