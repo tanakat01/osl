@@ -8,11 +8,7 @@
 #include "osl/checkmate/checkTableUtil.h"
 #include "osl/applyMove.h"
 
-// todo:
-// 玉方がvisited に逃れられるようにする
-// capture の有無くらい違っても良いと思う
-
-// 変わったはず?? 不変条件: parent->record != 0 の時は子供ノードの手生成が終了していること
+// 不変条件: (! record->needMoveGeneration()) の時は手生成が終了していること
 namespace osl
 {
   namespace checkmate
@@ -136,7 +132,9 @@ attack(CheckHashRecord *record, ProofOracleAttack oracle)
     return;
   }
 
-  const Move checkMove = oracle.oracle();
+  Move checkMove = oracle.oracle();
+  setCapturePtype(checkMove, 
+		  getPtype(state->getPieceOnBoard(getTo(checkMove))));
   if ((checkMove == MOVE_INVALID)
       || (! (*state).template isAlmostValidMove<false>(checkMove)))
     return;

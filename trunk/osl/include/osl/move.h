@@ -131,6 +131,15 @@ namespace osl{
     return static_cast<Move>(static_cast<int>(move)+(static_cast<int>(offset)<<8));
   }
 
+  inline void setCapturePtype(Move& move, Ptype capturePtype)
+  {
+    assert(move);
+    unsigned int result = static_cast<unsigned int>(move);
+    result &= ~(15 << 20);
+    result += static_cast<unsigned int>(capturePtype) << 20;
+    move = static_cast<Move>(result);
+  }
+
   inline bool isValid(Move m)
   {
     const Position from = getFrom(m);
