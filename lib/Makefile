@@ -64,9 +64,8 @@ OBJS = 	\
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
 	$(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
 	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
-	$(patsubst %.o,ppair/%.o,$(PPAIR_OBJS)) \
 	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS)) \
-	$(patsubst %.o,stat/%.o,$(STAT_OBJS))
+	stat/histogram.o
 
 MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \
 	pieceOnBoard.o capture.o addEffectWithoutEffect.o
@@ -80,18 +79,10 @@ CHECKMATE_OBJS = \
 	checkHashRecord.o checkMoveGenerator.o oraclePool.o oracleProver.o \
 	dualCheckMateSearcher.o proofDisProof.o \
 	checkTableAnalyzer.o limitToCheckCount.o
-PPAIR_OBJS = probability.o table.o pairDifference.o activity.o \
-	discriminationInstance.o siblingUtil.o siblingUtilGenerator.o \
-	quiescenceGenerator.o captureAnnotations.o
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
 	probOfEachCategory.o mate.o defense.o probTable.o kingEscape.o \
 	pawn.o silver.o fullWidth.o
-STAT_OBJS = histogram.o diagonalPreconditioner.o  iterativeLinearSolver.o \
-	preconditioner.o matrixMultiplier.o sparseRegressionMultiplier.o \
-	twoDimensionalStatistics.o
-
-EXPERIMENTAL_OBJS = rotBitmapEffect.o xmmEffect.o effect.o 
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
