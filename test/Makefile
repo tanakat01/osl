@@ -66,7 +66,7 @@ SEARCH_OBJS = mtdfTest.o proofDisProofTest.o dualCheckMateSearcherTest.o \
 # composit にしないと探索してもしょうがないので
 # piecePairMtdfIDTest.o 
 
-OBJS = testAll.o $(BOARD_OBJS) $(SEARCH_OBJS)
+OBJS = testAll.o $(BOARD_OBJS) $(SEARCH_OBJS) checkmateSearcherTest.o
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
 # by kaneko@graco.c.u-tokyo.ac.jp
