@@ -4,15 +4,6 @@
 #include "osl/bitSimpleState.h"
 #include "osl/numEffectState.h"
 
-namespace osl
-{
-  // explicit template instantiation
-  template int PieceEval::computeDiffAfterMoveForRPAbs<NumEffectState, BLACK>
-  (const NumEffectState&, Move);
-  template int PieceEval::computeDiffAfterMoveForRPAbs<NumEffectState, WHITE>
-  (const NumEffectState&, Move);
-}
-
 osl::PtypeEvalTable const osl::ptypeEvalTable;
 
 osl::PieceEval::PieceEval(const BitSimpleState& state)

@@ -3,7 +3,6 @@
 #include "recursiveDoUndoMove.h"
 #define PIECE_PAIR_EXTRA_DEBUG
 #include "osl/piecePairEval.h"
-#include "osl/piecePairEval.tcc"
 #include "osl/csaString.h"
 #include "osl/pairEvalHashEffectState.h"
 #include "osl/csa.h"

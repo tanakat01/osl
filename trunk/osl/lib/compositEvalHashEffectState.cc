@@ -2,9 +2,7 @@
  */
 #include "osl/compositEvalHashEffectState.h"
 #include "osl/eval.tcc"
-#include "osl/pieceEval.tcc"
 #include "osl/piecePairEval.h"
-#include "osl/piecePairEval.tcc"
 #include "osl/hash.tcc"
 #include "osl/numSimpleEffect.tcc"
 #include "osl/doUndoMoveLock.h"
