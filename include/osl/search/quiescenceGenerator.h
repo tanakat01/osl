@@ -219,7 +219,7 @@ check(const NumEffectState& state, MoveVector& moves)
 	+ (p->isDrop() ? 1 : 0);
       if (defense > offense)
 	continue;		// 乱暴な王手は指さない
-      if ((defense == offense)
+      if (defense && (defense == offense)
 	  && (unpromote(p->ptype()) != PAWN)
 	  && (! AdditionalEffect::hasEffect(state, to, P)))
 	continue;
