@@ -1,22 +1,44 @@
-#include "pieceTest.h"
 #include "osl/piece.h"
 #include <iomanip>
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+
+class pieceTest : public CppUnit::TestFixture {
+  CPPUNIT_TEST_SUITE( pieceTest );
+  CPPUNIT_TEST( testShow );
+  CPPUNIT_TEST( testBsf );
+  CPPUNIT_TEST( testAddPosition );
+  CPPUNIT_TEST( testIsEmpty);
+  CPPUNIT_TEST( testIsEdge);
+  CPPUNIT_TEST( testPromote);
+  CPPUNIT_TEST( testPieceMask);
+  CPPUNIT_TEST_SUITE_END();
+ public:
+  void testShow();
+  void testBsf();
+  void testAddPosition();
+  void testIsEmpty();
+  void testIsEdge();
+  void testPromote();
+  void testPieceMask();
+};
+
 using namespace osl;
 
 CPPUNIT_TEST_SUITE_REGISTRATION(pieceTest);
 
 void pieceTest::testShow(){
   for(int num=0;num<PIECE_SIZE;num++)
-    std::cout << num << ":" << numTable.getPtype(num) 
+    std::cerr << num << ":" << numTable.getPtype(num) 
       //	      << "," << std::setbase(16) << numTable.getMaskLow(num) 
 	      << std::setbase(10) << std::endl;
-  //  std::cout << newPiece(BLACK,PPAWN,0,newPosition(7,5)) << std::endl;
-  //  std::cout << newPiece(WHITE,KING,30,newPosition(1,9)) << std::endl;
+  //  std::cerr << newPiece(BLACK,PPAWN,0,newPosition(7,5)) << std::endl;
+  //  std::cerr << newPiece(WHITE,KING,30,newPosition(1,9)) << std::endl;
 }
 void pieceTest::testBsf(){
-  std::cout << "pieceTest::testBsf()" << std::endl;
+  std::cerr << std::endl << "pieceTest::testBsf()" << std::endl;
   for(unsigned int i=1;i<i+11111;i+=11111){
-    CPPUNIT_ASSERT( bsf(i)==slowbsf(i) || (std::cout << std::setbase(16)  << "," << i << "," << bsf(i) << "," << slowbsf(i) << std::setbase(10) << std::endl,0));
+    CPPUNIT_ASSERT( bsf(i)==slowbsf(i) || (std::cerr << std::setbase(16)  << "," << i << "," << bsf(i) << "," << slowbsf(i) << std::setbase(10) << std::endl,0));
   }
 }
 void pieceTest::testAddPosition(){
@@ -56,13 +78,13 @@ void pieceTest::testPromote(){
 }
 void pieceTest::testPieceMask(){
   PieceMask pm;
-  std::cout << pm << std::endl;
+  std::cerr << pm << std::endl;
   for(int i=0;i<40;i++)
     pm.setNum(i);
   for(int i=5;i<30;i++)
     pm.clearNum(i);
-  std::cout << "numMask[0]=" 
+  std::cerr << "numMask[0]=" 
     //	    << numTable.getMaskLow(0) 
 	    << std::endl;
-  std::cout << pm << std::endl;
+  std::cerr << pm << std::endl;
 }

@@ -1,6 +1,26 @@
-#include "ptypeTest.h"
 #include "osl/ptype.h"
 #include <iomanip>
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+
+class ptypeTest : public CppUnit::TestFixture {
+  CPPUNIT_TEST_SUITE( ptypeTest );
+  CPPUNIT_TEST( testIsPromoted );
+  CPPUNIT_TEST( testCanPromote );
+  CPPUNIT_TEST( testPromote );
+  CPPUNIT_TEST( testUnpromote );
+  CPPUNIT_TEST( testPromoteUnpromote );
+  CPPUNIT_TEST( testTable );
+  CPPUNIT_TEST_SUITE_END();
+ public:
+  void testIsPromoted();
+  void testCanPromote();
+  void testPromote();
+  void testUnpromote();
+  void testPromoteUnpromote();
+  void testTable();
+};
+
 using namespace osl;
 
 CPPUNIT_TEST_SUITE_REGISTRATION(ptypeTest);
