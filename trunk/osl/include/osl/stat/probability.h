@@ -19,12 +19,12 @@ namespace osl
       double probability(double stabilizer=1.0) const
       {
 	return std::max(stabilizer,numerator-stabilizer)
-	  / (std::max(stabilizer,static_cast<double>(denominator)));
+	  / std::max(stabilizer,static_cast<double>(denominator));
       }
-      double minusLogProbability(unsigned int stabilizer=1u) const
+      double logProb(unsigned int stabilizer=1u) const
       {
 	const double prob = probability(stabilizer);
-	return -log(prob)/log(2.0);
+	return log(prob)/log(0.5)*100;
       }
     };
   } // namespace ppair
