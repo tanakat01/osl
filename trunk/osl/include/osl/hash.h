@@ -51,53 +51,71 @@ namespace osl{
     void doSimpleMove(Position from, Position to, int promoteMask){
       PtypeO ptypeo=getPtypeO(getPieceAt(from));
       PtypeO newPtypeo=promoteWithMask(ptypeo,promoteMask);
+      const Player p=getTurn();
+      hash.xorPlayer(p);
       State::doSimpleMove(from,to,promoteMask);
       assert(newPtypeo==getPtypeO(getPieceAt(to)));
       hashGenTable.subHashKey(hash,from,ptypeo);
       hashGenTable.addHashKey(hash,to,newPtypeo);
+      hash.xorPlayer(alt(p));
     }
     void undoSimpleMove(Position from, Position to, int promoteMask){
       PtypeO ptypeo=getPtypeO(getPieceAt(to));
       PtypeO oldPtypeo=unpromoteWithMask(ptypeo,promoteMask);
+      const Player p=getTurn();
+      hash.xorPlayer(alt(p));
       State::undoSimpleMove(from,to,promoteMask);
       assert(oldPtypeo==getPtypeO(getPieceAt(from)));
       hashGenTable.subHashKey(hash,to,ptypeo);
       hashGenTable.addHashKey(hash,from,oldPtypeo);
+      hash.xorPlayer(p);
     }
     void doPutMove(Position to,Ptype ptype){
+      const Player p=getTurn();
+      hash.xorPlayer(p);
       State::doPutMove(to,ptype);
-      hashGenTable.subHashKey(hash,OFFBOARD,newPtypeO(getTurn(),ptype));
-      hashGenTable.addHashKey(hash,to,newPtypeO(getTurn(),ptype));
+      hashGenTable.subHashKey(hash,OFFBOARD,newPtypeO(p,ptype));
+      hashGenTable.addHashKey(hash,to,newPtypeO(p,ptype));
+      hash.xorPlayer(alt(p));
     }
     void undoPutMove(Position to,Ptype ptype){
+      const Player p=getTurn();
+      hash.xorPlayer(alt(p));
       State::undoPutMove(to,ptype);
-      hashGenTable.addHashKey(hash,OFFBOARD,newPtypeO(getTurn(),ptype));
-      hashGenTable.subHashKey(hash,to,newPtypeO(getTurn(),ptype));
+      hashGenTable.addHashKey(hash,OFFBOARD,newPtypeO(p,ptype));
+      hashGenTable.subHashKey(hash,to,newPtypeO(p,ptype));
+      hash.xorPlayer(p);
     }
     void doCaptureMove(Position from, Position to, Piece p1,int promoteMask){
       Ptype capturePtype=getPtype(p1);
       Piece p0=getPieceAt(from);
       Piece newPiece=promoteWithMask(p0,promoteMask);
+      const Player p=getTurn();
+      hash.xorPlayer(p);
       State::doCaptureMove(from,to,p1,promoteMask);
       // 取った駒
-      hashGenTable.subHashKey(hash,to,newPtypeO(alt(getTurn()),capturePtype));
-      hashGenTable.addHashKey(hash,OFFBOARD,newPtypeO(getTurn(),unpromote(capturePtype)));
+      hashGenTable.subHashKey(hash,to,newPtypeO(alt(p),capturePtype));
+      hashGenTable.addHashKey(hash,OFFBOARD,newPtypeO(p,unpromote(capturePtype)));
       // 移動した駒
       hashGenTable.subHashKey(hash,from,getPtypeO(p0));
       hashGenTable.addHashKey(hash,to,getPtypeO(newPiece));
+      hash.xorPlayer(alt(p));
     }
     void undoCaptureMove(Position from, Position to, Ptype capturePtype,int promoteMask){
       Piece p0=getPieceAt(to);
       Piece oldPiece=unpromoteWithMask(p0,promoteMask);
+      const Player p=getTurn();
+      hash.xorPlayer(alt(p));
       State::undoCaptureMove(from,to,capturePtype,promoteMask);
       // 取った駒
-      hashGenTable.subHashKey(hash,OFFBOARD,newPtypeO(getTurn(),unpromote(capturePtype)));
-      hashGenTable.addHashKey(hash,to,newPtypeO(alt(getTurn()),capturePtype));
+      hashGenTable.subHashKey(hash,OFFBOARD,newPtypeO(p,unpromote(capturePtype)));
+      hashGenTable.addHashKey(hash,to,newPtypeO(alt(p),capturePtype));
       // 移動した駒
       hashGenTable.subHashKey(hash,to,getPtypeO(p0));
       hashGenTable.addHashKey(hash,from,getPtypeO(oldPiece));
+      hash.xorPlayer(p);
     }
-    void doMove(Move move){ doMoveFun(*this,move);  }
+    void doMove(Move move){ doMoveFun(*this,move); }
     void undoMove(Move move){ undoMoveFun(*this,move);  }
     template <class T,class F>
     T doUndoSimpleMove(F func,Position from, Position to, int promoteMask);
