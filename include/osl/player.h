@@ -8,28 +8,28 @@ namespace osl{
     WHITE= -1
   };
   
-  static inline Player alt(Player player){
+  inline Player alt(Player player){
     return static_cast<Player>(-1-static_cast<int>(player));
   }
-  static inline void changeTurn(Player &player){
+  inline void changeTurn(Player &player){
     player= alt(player);
   }
-  static inline int playerToIndex(Player player){
+  inline int playerToIndex(Player player){
     return -static_cast<int>(player);
   }
-  static inline int playerToMul(Player player){
+  inline int playerToMul(Player player){
     int ret=1+(static_cast<int>(player)<<1);
     assert(ret==1 || ret== -1);
     return ret;
   }
-  static inline int playerToMask(Player player){
+  inline int playerToMask(Player player){
     return static_cast<int>(player);
   }
   
   /**
    * cast等で作られたplayerが正しいかどうかを返す
    */
-  static inline bool isValid(Player player){
+  inline bool isValid(Player player){
     return player==BLACK || player==WHITE; 
   }
     
@@ -55,3 +55,7 @@ namespace osl{
   std::ostream& operator<<(std::ostream& os,Player player);
 }
 #endif /* _PLAYER_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

@@ -25,15 +25,15 @@ namespace osl{
     PIECE_MAX=  0x7fffffff,
   };
 
-  static inline Piece newPiece(Player owner,Ptype ptype,int num,Position position){
+  inline Piece newPiece(Player owner,Ptype ptype,int num,Position position){
     return static_cast<Piece>(NEW_PIECE(owner,ptype,num,position));
   }
 
-  static inline Ptype getPtype(Piece piece){
+  inline Ptype getPtype(Piece piece){
     return static_cast<Ptype>((static_cast<int>(piece)>>16)&0xf);
   }
 
-  static inline PtypeO getPtypeO(Piece piece){
+  inline PtypeO getPtypeO(Piece piece){
     return static_cast<PtypeO>(static_cast<int>(piece)>>16);
   }
 
@@ -41,7 +41,7 @@ namespace osl{
    * pのgetPtypeOがptypeOと一致していたら0を
    * 一致していなかった負の値を返す
    */
-  static inline unsigned int isPtypeOMask(Piece p,PtypeO ptypeO){
+  inline unsigned int isPtypeOMask(Piece p,PtypeO ptypeO){
     int ret= -((static_cast<int>(p)&0x00ff0000)^
 	       ((static_cast<int>(ptypeO)<<16)&0x00ff0000));
     assert( (getPtypeO(p)==ptypeO && ret==0) ||
@@ -49,11 +49,11 @@ namespace osl{
     return static_cast<unsigned int>(ret);
   }
 
-  static inline int getNum(Piece piece){
+  inline int getNum(Piece piece){
     return (static_cast<int>(piece)>>8)&0xff;
   }
 
-  static inline Position getPosition(Piece piece){
+  inline Position getPosition(Piece piece){
     return static_cast<Position>(static_cast<int>(piece)&0xff);
   }
 
@@ -63,11 +63,11 @@ namespace osl{
     return piece;
   }
 
-  static inline Piece setPosition(Piece piece,int position){
+  inline Piece setPosition(Piece piece,int position){
     return static_cast<Piece>((static_cast<int>(piece)&0xfffffe00)+position);
   }
 
-  static inline bool isOnBoard(Piece piece){
+  inline bool isOnBoard(Piece piece){
     return !isOffBoard(getPosition(piece));
   }
 
@@ -78,7 +78,7 @@ namespace osl{
    * @param piece - 
    */
   template<Player P>
-  static inline bool isOnBoardBy(Piece piece);
+  inline bool isOnBoardBy(Piece piece);
 
 
   template<> inline
@@ -92,17 +92,17 @@ namespace osl{
   }
 
 
-  static inline bool validNum(int num){
+  inline bool validNum(int num){
     return 0<=num && num<=39;
   }
 
   /* PROMOTE不可なpieceに適用するとバグが出る */
-  static inline Piece promote(Piece piece){
+  inline Piece promote(Piece piece){
     return static_cast<Piece>(static_cast<int>(piece)-0x80000);
   }
 
   /* PROMOTE不可なpieceに適用してもOK  */
-  static inline Piece unpromote(Piece piece){
+  inline Piece unpromote(Piece piece){
     return (Piece)((int)piece|0x80000);
   }
 
@@ -110,30 +110,30 @@ namespace osl{
    * 取られたpieceは unpromoteして，Positionは0に
    * 相手の持ちものになる
    */
-  static inline Piece captured(Piece piece){
+  inline Piece captured(Piece piece){
     // return (Piece)((((int)piece|0x80000)&0xffffff00)^0xfff00000);
     // をoptimizeする
     return static_cast<Piece>((static_cast<int>(piece)&0xfff7ff00)^0xfff80000);
   }
 
-  static inline Piece unCaptured(Piece piece,Position to,Ptype ptype){
+  inline Piece unCaptured(Piece piece,Position to,Ptype ptype){
     piece+=to-OFFBOARD;
     return static_cast<Piece>((static_cast<int>(piece)^0xfff00000)&((static_cast<int>(ptype)<<(19-3))|0xfff7ffff));
   }
 
 
-  static inline Piece promoteWithMask(Piece piece,int promoteMask){
+  inline Piece promoteWithMask(Piece piece,int promoteMask){
     return static_cast<Piece>(static_cast<int>(piece)-promoteMask);
   }
-  static inline Piece unpromoteWithMask(Piece piece,int promoteMask){
+  inline Piece unpromoteWithMask(Piece piece,int promoteMask){
     return static_cast<Piece>(static_cast<int>(piece)+promoteMask);
   }
 
-  static inline Piece checkPromote(Piece piece,int promotep){
+  inline Piece checkPromote(Piece piece,int promotep){
     return promoteWithMask(piece,promotep<<19);
   }
 
-  static inline Piece checkUnpromote(Piece piece,int promotep){
+  inline Piece checkUnpromote(Piece piece,int promotep){
     return unpromoteWithMask(piece,promotep<<19);
   }
 
@@ -141,26 +141,26 @@ namespace osl{
    * promote可能な種類の駒がpromoteしているかどうかをチェックする
    * @param piece - チェックする駒(金, 王以外)
    */
-  static inline bool isPromoted(Piece piece){
+  inline bool isPromoted(Piece piece){
     assert(getPtype(piece)!=KING && getPtype(piece)!=GOLD);
     return (static_cast<int>(piece)&(1<<19))==0;
   }
 
 
 
-  static inline bool isEmpty(Piece piece){
+  inline bool isEmpty(Piece piece){
     return piece==PIECE_EMPTY;
   }
 
-  static inline bool isEdge(Piece piece){
+  inline bool isEdge(Piece piece){
     return piece==PIECE_EDGE;
   }
 
-  static inline bool isPiece(Piece piece){
+  inline bool isPiece(Piece piece){
     return !isEmpty(piece) && !isEdge(piece);
   }
 
-  static inline Player getOwner(Piece piece){
+  inline Player getOwner(Piece piece){
     assert(isPiece(piece));
     return static_cast<Player>(static_cast<int>(piece)>>20);
   }

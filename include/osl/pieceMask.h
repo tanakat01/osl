@@ -4,9 +4,9 @@
 
 namespace osl{
 
-  static inline int numToIndex(int num){ return num>>5; }
-  static inline int numToOffset(int num){ return num&31; }
-  static inline int numToMask(int num){ return 1<<(num&31); }
+  inline int numToIndex(int num){ return num>>5; }
+  inline int numToOffset(int num){ return num&31; }
+  inline int numToMask(int num){ return 1<<(num&31); }
 
   class PieceMask{
     // private:

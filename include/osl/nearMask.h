@@ -12,7 +12,7 @@ namespace osl{
    */
   typedef unsigned int  NearMask;
 
-  static inline unsigned int getNearMaskSpace(NearMask nearMask){
+  inline unsigned int getNearMaskSpace(NearMask nearMask){
     return nearMask>>16;
   }
 

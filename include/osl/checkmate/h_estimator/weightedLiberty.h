@@ -18,7 +18,7 @@ namespace osl
        */
       struct LibertyWeight3x3
       {
-	double weights[SHORT_DIRECTION_MAX];
+	CArray<double, SHORT_DIRECTION_MAX> weights;
 	LibertyWeight3x3();
 	void readText(std::istream&);
 	double value(const bool effect[SHORT_DIRECTION_MAX], Direction dir) const
@@ -48,7 +48,7 @@ namespace osl
 	}
 	template <class State>
 	static void getEffect(Player attacker, State& state, Move move, 
-			      bool effect[SHORT_DIRECTION_MAX])
+			      CArray<bool, SHORT_DIRECTION_MAX>&  effect)
 	{
 	  DoUndoMoveLock lock(state, move);
 	  const Player defender = alt(attacker);
@@ -77,7 +77,7 @@ namespace osl
 			    double& proofNumber, 
 			    double& disProofNumber)
 	{
-	  bool effect[SHORT_DIRECTION_MAX];
+	  CArray<bool, SHORT_DIRECTION_MAX> effect = {0};
 	  LibertyWeight3x3::getEffect
 	    (attacker, const_cast<State&>(state), move, effect);
 
@@ -90,7 +90,7 @@ namespace osl
 			     double& proofNumber, 
 			     double& disProofNumber)
 	{
-	  bool effect[SHORT_DIRECTION_MAX];
+	  CArray<bool, SHORT_DIRECTION_MAX> effect = {0};
 	  LibertyWeight3x3::getEffect
 	    (attacker, const_cast<State&>(state), move, effect);
 

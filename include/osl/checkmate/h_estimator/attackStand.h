@@ -6,6 +6,7 @@
 #include "osl/checkmate/h_estimator/functions.h"
 #include "osl/pieceStand.h"
 #include "osl/move.h"
+#include "osl/carray.h"
 #include <iosfwd>
 namespace osl
 {
@@ -18,7 +19,7 @@ namespace osl
        */
       struct StandWeight
       {
-	double weights[PTYPE_MAX];
+	CArray<double, PTYPE_MAX> weights;
 	StandWeight();
 	void readText(std::istream&);
 	double value(Ptype ptype, PieceStand stand) const
@@ -73,7 +74,7 @@ namespace osl
        */
       struct StandBinaryWeight
       {
-	double weights[PTYPE_MAX];
+	CArray<double, PTYPE_MAX> weights;
 	StandBinaryWeight();
 	void readText(std::istream&);
 	double value(Ptype ptype, PieceStand stand)
