@@ -21,15 +21,14 @@ namespace osl
       template <class State,Player P,Ptype T,class Action,bool isPromote>
       void generateMove(State const& state,Position from,Position target, NearMask nearMask,Action& action)
       {
-	NearMask targetMask = 
+	NearMask target_mask = 
 	  (isPromote 
 	   ? Add_Effect_Table.getNearMaskWithPromote<P>(PtypeTraits<T>::moveType,from,target)
 	   : Add_Effect_Table.getNearMask<P>(PtypeTraits<T>::moveType,from,target));
-	targetMask &= nearMask;
-	while (targetMask!=0)
+	target_mask &= nearMask;
+	while (target_mask.any())
 	{
-	  int n=bsf(targetMask);
-	  targetMask&= (targetMask-1);
+	  const int n =target_mask.takeOneBit();
 	  Direction dir=static_cast<Direction>(n);
 	  Position to=target-Direction_Table.template getOffset<P>(dir);
 	  if (!isPromote || 
@@ -41,11 +40,10 @@ namespace osl
       template <class State,Player P,Ptype T,class Action>
       void generateLongMoveDirectNoPromote(State const& state,Position from,Position target, NearMask nearMask,Action& action)
       {
-	NearMask targetMask=Add_Effect_Table.getNearMask<P>(T,from,target) &nearMask;
-	while (targetMask!=0)
+	NearMask target_mask=Add_Effect_Table.getNearMask<P>(T,from,target) &nearMask;
+	while (target_mask.any())
 	{
-	  int n=bsf(targetMask);
-	  targetMask&= (targetMask-1);
+	  const int n = target_mask.takeOneBit();
 	  Direction dir=static_cast<Direction>(n);
 	  Position to=target-Direction_Table.template getOffset<P>(dir);
 	  /** 
@@ -59,12 +57,11 @@ namespace osl
       template <class State,Player P,Ptype T,class Action>
       void generateLongMoveDirectCanPromote(State const& state,Position from,Position target, NearMask nearMask,Action& action)
       {
-	NearMask targetMask=Add_Effect_Table.getNearMaskWithPromote<P>(T,from,target) &nearMask;
-	NearMask targetMaskNoPromote=Add_Effect_Table.getNearMask<P>(T,from,target) &nearMask;
-	while (targetMask!=0)
+	NearMask target_mask=Add_Effect_Table.getNearMaskWithPromote<P>(T,from,target) &nearMask;
+	NearMask target_mask_no_promote=Add_Effect_Table.getNearMask<P>(T,from,target) &nearMask;
+	while (target_mask.any())
 	{
-	  int n=bsf(targetMask);
-	  targetMask&= (targetMask-1);
+	  const int n = target_mask.takeOneBit();
 	  Direction dir=static_cast<Direction>(n);
 	  Position to=target-Direction_Table.template getOffset<P>(dir);
 	  /** 
@@ -74,7 +71,7 @@ namespace osl
 	  {
 	    if (to.canPromote<P>()||from.canPromote<P>())
 	      action.unknownMove(from,to,state.getPieceAt(to),PtypeFuns<T>::promotePtype,true,P);
-	    if ((targetMaskNoPromote&(1<<n))!=0)
+	    if ((target_mask_no_promote.isSet(n))!=0)
 	      action.unknownMove(from,to,state.getPieceAt(to),T,false,P);
 	  }
 	}
@@ -156,11 +153,10 @@ namespace osl
 	  {
 	    /** 一方向1position */
 	    {
-	      NearMask targetMask=Add_Effect_Table.getNearMaskLong<P>(T,from,target)&nearMask;
-	      while (targetMask!=0)
+	      NearMask target_mask=Add_Effect_Table.getNearMaskLong<P>(T,from,target)&nearMask;
+	      while (target_mask.any())
 	      {
-		int n=bsf(targetMask);
-		targetMask&= (targetMask-1);
+		const int n = target_mask.takeOneBit();
 		Offset offset=Add_Effect_Table.getOffsetLong<P>(T,from,target,n&15);
 		Position mid=target+offset.blackOffset<P>();
 		/** 中間地点が範囲外のこともある */
@@ -181,11 +177,10 @@ namespace osl
 	    /** 一方向2position */
 	    if (T==PBISHOP)
 	    {
-	      NearMask targetMask=Add_Effect_Table.getNearMaskPBISHOP<P>(from,target)&nearMask;
-	      while (targetMask!=0)
+	      NearMask target_mask=Add_Effect_Table.getNearMaskPBISHOP<P>(from,target)&nearMask;
+	      while (target_mask.any())
 	      {
-		int n=bsf(targetMask);
-		targetMask&= (targetMask-1);
+		const int n = target_mask.takeOneBit();
 		Offset offset=Add_Effect_Table.getOffsetPBISHOP<P>(from,target,n&15);
 		Position mid=target+offset.blackOffset<P>();
 		/** */
@@ -215,11 +210,10 @@ namespace osl
 	    /** 一方向3position */
 	    if (T==PROOK)
 	    {
-	      NearMask targetMask=Add_Effect_Table.getNearMaskPROOK<P>(from,target)&nearMask;
-	      while (targetMask!=0)
+	      NearMask target_mask=Add_Effect_Table.getNearMaskPROOK<P>(from,target)&nearMask;
+	      while (target_mask.any())
 	      {
-		int n=bsf(targetMask);
-		targetMask&= (targetMask-1);
+		const int n = target_mask.takeOneBit();
 		Offset offset=Add_Effect_Table.getOffsetPROOK<P>(from,target,n&15);
 		Position mid=target+offset.blackOffset<P>();
 		/** */
@@ -254,12 +248,14 @@ namespace osl
       template <class State,Player P,Ptype T,class Action,bool isLong>
       void generateDrop(State const& state,Position target, NearMask nearMask,Action& action)
       {
-	NearMask targetMask=((isLong ? (PtypeTraits<T>::moveMask>>10) : 
-			      PtypeTraits<T>::moveMask)<<16) &nearMask;
-	while (targetMask!=0)
+	NearMask target_mask
+	  = (NearMask::makeDirect((isLong 
+				  ? (PtypeTraits<T>::moveMask>>10) 
+				  : PtypeTraits<T>::moveMask)<<16)
+	     & nearMask);
+	while (target_mask.any())
 	{
-	  int n=bsf(targetMask);
-	  targetMask&= (targetMask-1);
+	  const int n = target_mask.takeOneBit();
 	  Direction dir=static_cast<Direction>(n&15);
 	  Offset offset=Direction_Table.template getOffset<P>(dir);
 	  Position to=target-offset;
@@ -434,7 +430,7 @@ template <class State,class Action>
 void osl::move_generator::AddEffect<P,isAttackToKing>::
 generate(const State& state,Position target,Action& action)
 {
-  NearMask nearMask=getNearMask<State,P>(state,target);
+  NearMask nearMask=NearMask::make<State,P>(state,target);
   /* 各種類によるmove */
   AddEffectShort<P,PAWN,isAttackToKing>::generate(state,target,action,nearMask);
   AddEffectLong<P,LANCE,isAttackToKing>::generate(state,target,action,nearMask);

@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* liberty8.cc
  */
 
@@ -10,7 +7,8 @@ OSL_TRACE;
 namespace osl{
   template<Player P>
   std::ostream& operator<<(std::ostream& os,Liberty8<P> const& liberty){
-    return os << "0x" << std::setbase(16) << liberty.getMask() << std::setbase(10);
+    return os << "0x" << std::setbase(16) << liberty.getMask().uintValue()
+	      << std::setbase(10);
   }
   template std::ostream& operator<<(std::ostream& os,Liberty8<BLACK> const& liberty);
   template std::ostream& operator<<(std::ostream& os,Liberty8<WHITE> const& liberty);
@@ -21,3 +19,7 @@ namespace osl{
   template Liberty8<WHITE>::Liberty8(SimpleState const&,Position);
 
 }
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

@@ -60,9 +60,8 @@ namespace osl
 	  /*
 	   * 以下のルーチンは8個の条件文の方が速いかもしれない
 	   */
-	  while(nearMask!=0){
-	    int i=bsf(nearMask);
-	    nearMask&=(nearMask-1);
+	  while(nearMask.any()){
+	    const int i=nearMask.takeOneBit();
 	    assert(0<=i && i<=7);
 	    Direction dir=static_cast<Direction>(i);
 	    Offset offset=Direction_Table.getOffset<P>(dir);

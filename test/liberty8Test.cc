@@ -34,23 +34,26 @@ void liberty8Test::testShortMaskTable(){
     NearMask nearMask=
       Liberty8_Table.getShortMask<BLACK>(PAWN,Position(5,7),
 					Position(5,5));
-    CPPUNIT_ASSERT_EQUAL(0xff & ~(DirectionTraits<D>::mask),nearMask);
+    CPPUNIT_ASSERT(NearMask::makeDirect(0xff & ~(DirectionTraits<D>::mask))
+		   == nearMask);
   }
   {
     NearMask nearMask=
       Liberty8_Table.getShortMask<BLACK>(GOLD,Position(5,7),
 					Position(5,5));
-    CPPUNIT_ASSERT_EQUAL(0xff & ~(DirectionTraits<D>::mask|
-				  DirectionTraits<DL>::mask|
-				  DirectionTraits<DR>::mask),
-			 nearMask);
+    CPPUNIT_ASSERT(NearMask::makeDirect(0xff 
+					& ~(DirectionTraits<D>::mask|
+					    DirectionTraits<DL>::mask|
+					    DirectionTraits<DR>::mask))
+		   == nearMask);
 
   }
   {
     NearMask nearMask=
       Liberty8_Table.getShortMask<WHITE>(PROOK,Position(4,3),
 					Position(5,5));
-    CPPUNIT_ASSERT_EQUAL(0xff & ~(DirectionTraits<D>::mask),nearMask);
+    CPPUNIT_ASSERT(NearMask::makeDirect(0xff & ~(DirectionTraits<D>::mask))
+		   == nearMask);
     // DLは伸ばせるので除外する
   }
 }
@@ -154,13 +157,14 @@ void liberty8Test::testBasic(){
 "+\n"
 ).getInitialState();
     Liberty8<WHITE> liberty8White(state,state.getKingPosition<WHITE>());
-    CPPUNIT_ASSERT(liberty8White.getMask()==
-		   (DirectionTraits<UR>::mask|
-		    DirectionTraits<U>::mask|
-		    DirectionTraits<UL>::mask|
-		    DirectionTraits<R>::mask));
+    CPPUNIT_ASSERT(NearMask::makeDirect(DirectionTraits<UR>::mask
+					| DirectionTraits<U>::mask
+					| DirectionTraits<UL>::mask
+					| DirectionTraits<R>::mask)
+		   == liberty8White.getMask());
     Liberty8<BLACK> liberty8Black(state,state.getKingPosition<BLACK>());
-    CPPUNIT_ASSERT(liberty8Black.getMask() == DirectionTraits<R>::mask);
+    CPPUNIT_ASSERT(NearMask::makeDirect(DirectionTraits<R>::mask)
+		   == liberty8Black.getMask());
   }
   {
     SimpleState state=CsaString(
@@ -185,7 +189,7 @@ void liberty8Test::testBasic(){
 ).getInitialState();
     Liberty8<WHITE> liberty8White(state,state.getKingPosition<WHITE>());
     CPPUNIT_ASSERT(liberty8White.getMask()==
-		   DirectionTraits<U>::mask);
+		   NearMask::makeDirect(DirectionTraits<U>::mask));
   }
   {
     SimpleState state=CsaString(
@@ -212,7 +216,7 @@ void liberty8Test::testBasic(){
 ).getInitialState();
     Liberty8<WHITE> liberty8White(state,state.getKingPosition<WHITE>());
     CPPUNIT_ASSERT(liberty8White.getMask()==
-		   DirectionTraits<L>::mask);
+		   NearMask::makeDirect(DirectionTraits<L>::mask));
   }
   {
     // 竜が2方向に長い利きを持つ珍しい例
@@ -234,7 +238,7 @@ void liberty8Test::testBasic(){
 ).getInitialState();
     Liberty8<BLACK> liberty8White(state,state.getKingPosition<BLACK>());
     CPPUNIT_ASSERT(liberty8White.getMask()==
-		   DirectionTraits<DR>::mask);
+		   NearMask::makeDirect(DirectionTraits<DR>::mask));
   }
 }
 
@@ -252,13 +256,13 @@ static void checkKingLiberty8(State const& state, const State2& state2)
 	&& (!state.template 
 	    hasEffectByWithRemove<PlayerTraits<P>::opponent>(to,kingPosition)))
     {
-      CPPUNIT_ASSERT((liberty.getMask()&(1<<i))!=0);
-      CPPUNIT_ASSERT((liberty2.getMask()&(1<<i))!=0);
+      CPPUNIT_ASSERT(liberty.getMask().isSet(i));
+      CPPUNIT_ASSERT(liberty2.getMask().isSet(i));
     }
     else
     {
-      CPPUNIT_ASSERT((liberty.getMask()&(1<<i))==0);
-      CPPUNIT_ASSERT((liberty.getMask()&(1<<i))==0);
+      CPPUNIT_ASSERT(! (liberty.getMask().isSet(i)));
+      CPPUNIT_ASSERT(! (liberty.getMask().isSet(i)));
     }
   }
 }

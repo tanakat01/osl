@@ -68,7 +68,7 @@ OBJS = 	trace.o boardKey.o \
 	pieceStand.o pieceStandIO.o pathEncoding.o \
 	pieceVector.o ptypeOPositionVector.o \
 	boardBitMask.o effectUtil.o \
-	signatureEffect.o \
+	signatureEffect.o nearMask.o \
 	liberty8.o liberty8Table.o tables.o mask.o repetitionCounter.o
 
 MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \

@@ -6,13 +6,13 @@ namespace osl{
   /**
    * nearMaskLong, nearMaskPBISHOP, nearMaskPROOKも定義すべし
    */
-  static unsigned int nearMaskOf(Ptype ptype,int dx, int dy,bool isPromote){
+  static const NearMask nearMaskOf(Ptype ptype,int dx, int dy,bool isPromote){
     unsigned int mask=0;
     /**
      * 自分が動いて元のマスに利きをつける手は生成しない
      */
     if (dx==0 && dy==0)
-      return mask;
+      return NearMask::makeDirect(mask);
     for (int i=0;i<=SHORT_DIRECTION_MAX;i++){
       /* まずはその方向から利きがあるか? */
       Direction dir=static_cast<Direction>(i);
@@ -42,7 +42,7 @@ namespace osl{
 	}
       }
     }
-    return mask;
+    return NearMask::makeDirect(mask);
   }
   /**
    * offsetForBlackは pos - from
@@ -115,11 +115,11 @@ namespace osl{
       }
     retry:;
     }
-    nearMaskLong[ptype][offset32ForBlack.index()]=maskLong;
+    nearMaskLong[ptype][offset32ForBlack.index()]=NearMask::makeDirect(maskLong);
     if (ptype==PBISHOP)
-      nearMaskPBISHOP[offset32ForBlack.index()]=maskPBISHOP;
+      nearMaskPBISHOP[offset32ForBlack.index()]=NearMask::makeDirect(maskPBISHOP);
     else if (ptype==PROOK)
-      nearMaskPROOK[offset32ForBlack.index()]=maskPROOK;
+      nearMaskPROOK[offset32ForBlack.index()]=NearMask::makeDirect(maskPROOK);
   }
   AddEffectTable::AddEffectTable()
   {
