@@ -552,16 +552,18 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
       if (! record->filter.isTarget(MoveFlags::Interpose))
       {
 	record->filter.addTarget(MoveFlags::Interpose);
-	record->useMaxInsteadOfSum = true;
 	for (CheckMoveList::iterator p=record->moves.begin(); 
 	     p!=record->moves.end(); ++p)
 	{
 	  if (p->flags.isSet(MoveFlags::Interpose))
 	  {
-	    CheckTableUtil::allocateRecord
-	      (p->record, table, 
-	       state->getHash().newHashWithMove(p->move), 
-	       PathEncoding(path, p->move), record);
+	    if (! p->record)
+	    {
+	      CheckTableUtil::allocateRecord
+		(p->record, table, 
+		 state->getHash().newHashWithMove(p->move), 
+		 PathEncoding(path, p->move), record);
+	    }
 #ifdef PROOF_SIMULATION
 	    if (proofBySimulation<P>(record, *p))
 	      p->flags = MoveFlags::Solved;

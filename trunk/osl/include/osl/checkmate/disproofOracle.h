@@ -161,7 +161,11 @@ namespace osl
 	    if (! p->record)
 	      break;
 	    const ProofDisProof& pdp = p->record->proofDisProof;
-	    if ((! isFinal(pdp)) && (! p->isLoopDetection(path)))
+	    if ((pdp != NoCheckMate)
+		&& (pdp != PawnCheckMate)
+		&& (! (guide->proofDisProof == PawnCheckMate
+		       && (pdp == NoEscape)))
+		&& (! p->isLoopDetection(path)))
 	    {
 	      break;
 	    }

@@ -224,8 +224,10 @@ namespace osl
 	}
 	assert(proofLL);
 	assert(disProofLL);
+#if 1
 	// TODO: loop がらみのlower limit は不当に高い場合がある
 	result->proofDisProof = makeProofDisProof(proofLL, disProofLL);
+#endif
 	result->proofSimulation = proofSimulation;
 	result->disproofSimulation = disproofSimulation;
 	if (ineffectiveDropLoop)
