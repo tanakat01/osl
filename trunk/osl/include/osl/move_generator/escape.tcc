@@ -3,7 +3,8 @@
 
 #include "osl/move_generator/escape.h"
 #include "osl/move_action/concept.h"
-#include <iostream>
+#include "osl/move_action/store.h"
+#include "osl/moveVector.h"
 namespace osl
 {
   namespace move_generator
@@ -29,9 +30,7 @@ namespace osl
       Offset offset=directionTable.getShortOffset(positionDiff(from,to));
       assert(offset!=0);
       for(Position pos=to+offset;pos!=from;pos+=offset){
-	assert(isEmpty(state.getPieceAt(pos)) ||
-	       (std::cerr << state << pos <<std::endl,0) 
-	  );
+	assert(isEmpty(state.getPieceAt(pos))); 
 	// 駒を動かして
 	typedef effect_action::SimpleMove<move_action::NotKingOpenFilter<P,State,Action> > simple_action_t;
 	simple_action_t simpleAction(safe_action);
@@ -49,9 +48,7 @@ namespace osl
       Offset offset=directionTable.getShortOffset(positionDiff(from,to));
       assert(offset!=0);
       for(Position pos=to+offset;pos!=from;pos+=offset){
-	assert(isEmpty(state.getPieceAt(pos)) ||
-	       (std::cerr << state << pos <<std::endl,0) 
-	  );
+	assert(isEmpty(state.getPieceAt(pos)));
 	// 駒を動かして
 	typedef effect_action::SimpleMove<Action> simple_action_t;
 	simple_action_t simpleAction(action);
@@ -149,6 +146,15 @@ namespace osl
       generateMoves(state,piece,attackerPiece,action);
     }
   } // namespace move_generator
+
+  template <class State>
+  void GenerateEscapeKing::generate(const State& state, MoveVector& out)
+  {
+    typedef move_action::Store store_t;
+    store_t store(out);
+    const Piece king =state.getKingPiece(state.getTurn());
+    move_generator::GenerateEscapeOfTurn::generate(state, king, store);
+  }
 } // namespace osl
 
 #endif // _GENERATE_ESCAPE_MOVES_TCC
