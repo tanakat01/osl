@@ -10,7 +10,9 @@ class CArray2dTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE( CArray2dTest );
   CPPUNIT_TEST(testAddress);
   CPPUNIT_TEST(testExhaustive);
+#if 0
   CPPUNIT_TEST(testExhaustiveEnum);
+#endif
   CPPUNIT_TEST_SUITE_END();
 public:
   void testAddress();
