@@ -8,3 +8,7 @@ namespace osl{
 }
 
 #endif //  _HASH_EFFECT_STATE_H
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
