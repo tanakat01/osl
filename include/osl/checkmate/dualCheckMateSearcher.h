@@ -53,14 +53,14 @@ namespace osl
     
     private:
       template <Player P>
-      bool isWinningStateByOracle(State& state, Move& bestMove,
+      bool isWinningStateByOracle(State& state, Move& bestMove, int distance,
 				  prover_t& prover, OraclePool& oracles)
       {
 	const CheckHashRecord *guide = oracles.findOracle(state);
 	ProofOracleAttack oracle(guide);
 	if (oracle.isValid())
 	{
-	  if (prover.template proofWin<P>(state, oracle, bestMove))
+	  if (prover.template proofWin<P>(state, oracle, bestMove, distance))
 	  {
 	    ++proofByOracle;
 	    assert(bestMove);
@@ -73,15 +73,16 @@ namespace osl
       }
       template <Player P>
       bool isWinningState(State& state, int nodeLimit, Move& bestMove,
-			  checkmate_t& searcher, 
+			  int distance, checkmate_t& searcher, 
 			  prover_t& prover, OraclePool& oracles)
       {
 #ifdef USE_ORACLE
-	if (isWinningStateByOracle<P>(state, bestMove, prover, oracles))
+	if (isWinningStateByOracle<P>(state, bestMove, distance, 
+				      prover, oracles))
 	  return true;
 #endif
-	const ProofDisProof proofDisProof
-	  = searcher.template hasCheckmateMove<P>(state, nodeLimit, bestMove);
+	const ProofDisProof proofDisProof = searcher.template hasCheckmateMove
+	  <P>(state, nodeLimit, bestMove, distance);
 	if (isCheckmateSuccess(proofDisProof))
 	{
 	  assert(bestMove);
@@ -112,19 +113,20 @@ namespace osl
        * @return 相手玉が詰み
        */
       template <Player P>
-      bool isWinningState(int nodeLimit, State& state, Move& bestMove)
+      bool isWinningState(int nodeLimit, State& state, Move& bestMove,
+			  int distance=0)
       {
 	assert(state.getTurn() == P);
 	if (P == BLACK)
 	{
 	  return isWinningState<BLACK>
-	    (state, nodeLimit, bestMove, checkmateBlack,
+	    (state, nodeLimit, bestMove, distance, checkmateBlack,
 	     proverBlack, blackOracles);
 	}
 	else
 	{
 	  return isWinningState<WHITE>
-	    (state, nodeLimit, bestMove, checkmateWhite, 
+	    (state, nodeLimit, bestMove, distance, checkmateWhite, 
 	     proverWhite, whiteOracles);
 	}
       }
@@ -132,7 +134,7 @@ namespace osl
       /** @param P 手番 */
       template <Player P>
       bool isLosingState(State& state, int nodeLimit, Move lastMove,
-			 checkmate_t& searcher, 
+			 int distance, checkmate_t& searcher, 
 			 prover_t& prover, OraclePool& oracles)
       {
 	const Player attacker = PlayerTraits<P>::opponent;
@@ -141,7 +143,7 @@ namespace osl
 	ProofOracleDefense oracle(guide);
 	if (oracle.isValid())
 	{
-	  if (prover.template proofLose<attacker>(state, oracle, lastMove))
+	  if (prover.template proofLose<attacker>(state, oracle, lastMove, distance))
 	  {
 	    ++proofByOracle;
 	    return true;
@@ -150,7 +152,7 @@ namespace osl
 	}
 #endif
 	const ProofDisProof proofDisProof = searcher.template 
-	  hasEscapeMove<attacker>(state, nodeLimit, lastMove);
+	  hasEscapeMove<attacker>(state, nodeLimit, lastMove, distance);
 	if (isCheckmateSuccess(proofDisProof))
 	{
 	  ++proofBySearch;
@@ -177,19 +179,20 @@ namespace osl
        * 条件: 自玉に王手がかかっていること
        */
       template <Player P>
-      bool isLosingState(int nodeLimit, State& state, Move lastMove=MOVE_INVALID)
+      bool isLosingState(int nodeLimit, State& state, 
+			 Move lastMove=MOVE_INVALID, int distance=0)
       {
 	assert(state.getTurn() == P);
 	if (P == BLACK)
 	{
 	  return isLosingState<P>
-	    (state, nodeLimit, lastMove, checkmateWhite, proverWhite, 
+	    (state, nodeLimit, lastMove, distance, checkmateWhite, proverWhite, 
 	     whiteOraclesAfterAttack);
 	}
 	else
 	{
 	  return isLosingState<P>
-	    (state, nodeLimit, lastMove, checkmateBlack, proverBlack, 
+	    (state, nodeLimit, lastMove, distance, checkmateBlack, proverBlack, 
 	     blackOraclesAfterAttack);
 	}
       }

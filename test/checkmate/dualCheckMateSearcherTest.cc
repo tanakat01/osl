@@ -13,11 +13,13 @@
 class dualCheckMateSearcherTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE(dualCheckMateSearcherTest);
   CPPUNIT_TEST(testCheck);
+  CPPUNIT_TEST(testDistance);
   CPPUNIT_TEST(testInfty);
   CPPUNIT_TEST(testInfty2);
   CPPUNIT_TEST(testPawnCheckMate);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testDistance();
   void testCheck();
   void testInfty();
   void testInfty2();
@@ -28,6 +30,36 @@ CPPUNIT_TEST_SUITE_REGISTRATION(dualCheckMateSearcherTest);
 using namespace osl;
 using namespace osl::checkmate;
 extern bool isShortTest;
+
+void dualCheckMateSearcherTest::testDistance()
+{
+  // bug 35
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  * +FU * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  HashEffectState hState(state);
+  DualCheckMateSearcher<HashEffectState> checker;
+  Move checkMove = MOVE_INVALID;
+  const int distance = 3;
+  const bool win = checker.isWinningState<BLACK>
+    (10, hState, checkMove, distance);
+  CPPUNIT_ASSERT_EQUAL(true, win);
+  CPPUNIT_ASSERT_EQUAL(newDrop(newPosition(2,2),GOLD,BLACK), checkMove);
+
+  const CheckHashTable& table = checker.getTableBlack();
+  const CheckHashRecord *record = table.find(hState.getHash());
+  CPPUNIT_ASSERT_EQUAL(distance+1, record->distance);
+}
 
 void dualCheckMateSearcherTest::testPawnCheckMate()
 {

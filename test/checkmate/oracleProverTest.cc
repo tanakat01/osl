@@ -10,6 +10,7 @@
 
 class oracleProverTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE(oracleProverTest);
+  CPPUNIT_TEST(testDistance);
   CPPUNIT_TEST(testNoCheck);
   CPPUNIT_TEST(testCheck);
   CPPUNIT_TEST(testCheckAfterAttack);
@@ -18,6 +19,7 @@ class oracleProverTest : public CppUnit::TestFixture {
   CPPUNIT_TEST(testAdjustMove);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testDistance();
   void testAdjustMove();
   void testNoCheck();
   void testCheck();
@@ -45,6 +47,63 @@ static SimpleState state=CsaString(
     "P-00AL\n"
     "-\n").getInitialState();
 static HashEffectState hState((NumEffectState(state)));
+
+void oracleProverTest::testDistance()
+{
+  // bug 35
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  * +FU * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  HashEffectState hState(state);
+  DualCheckMateSearcher<HashEffectState> checker;
+  Move checkMove = MOVE_INVALID;
+  const int distance = 3;
+  const bool win = checker.isWinningState<BLACK>
+    (10, hState, checkMove, distance);
+  CPPUNIT_ASSERT_EQUAL(true, win);
+  CPPUNIT_ASSERT_EQUAL(newDrop(newPosition(2,2),GOLD,BLACK), checkMove);
+
+  SimpleState stateSimilar=CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  * -FU+FU * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  HashEffectState hStateSimilar(stateSimilar);
+
+  CheckHashTable& table = checker.getTableBlack();
+  OracleProver<HashEffectState,CheckHashTable> prover(table);
+  const CheckHashRecord *record = table.find(hState.getHash());
+  ProofOracleAttack oracle(record);
+
+  Move checkMateMove2 = MOVE_INVALID;
+  const int distanceSimilar = 30;
+  const bool result = prover.proofWin(hStateSimilar, oracle, checkMateMove2,
+				      distanceSimilar);
+  CPPUNIT_ASSERT_EQUAL(checkMove, checkMateMove2);
+  CPPUNIT_ASSERT_EQUAL(true, result);
+
+  const CheckHashRecord *recordSimilar = table.find(hStateSimilar.getHash());
+  CPPUNIT_ASSERT_EQUAL(distance+1, record->distance);
+  CPPUNIT_ASSERT_EQUAL(distanceSimilar+1, recordSimilar->distance);
+}
 
 void oracleProverTest::testAdjustMove()
 {

@@ -72,9 +72,9 @@ namespace osl
 				     Move& bestMove, int distance=0)
       {
 	if (attacker == BLACK)
-	  return hasCheckmateMove<BLACK>(state, searchNodeLimit, bestMove);
+	  return hasCheckmateMove<BLACK>(state, searchNodeLimit, bestMove, distance);
 	else
-	  return hasCheckmateMove<WHITE>(state, searchNodeLimit, bestMove);
+	  return hasCheckmateMove<WHITE>(state, searchNodeLimit, bestMove, distance);
       }
       /**
        * stateがPによって詰んでいる局面かを返す
@@ -92,9 +92,9 @@ namespace osl
 				  Move lastMove, int distance=0)
       {
 	if (attacker == BLACK)
-	  return hasEscapeMove<BLACK>(state, searchNodeLimit, lastMove);
+	  return hasEscapeMove<BLACK>(state, searchNodeLimit, lastMove, distance);
 	else
-	  return hasEscapeMove<WHITE>(state, searchNodeLimit, lastMove);
+	  return hasEscapeMove<WHITE>(state, searchNodeLimit, lastMove, distance);
       }
       /**
        * attack側
