@@ -7,7 +7,18 @@
  * @mainpage
  * Open Shogi Library
  * 
- * http://gps.tanaka.ecc.u-tokyo.ac.jp/osl/
+ * 初めての方は，以下のあたりからどうぞ:
+ * - random_play.cc ランダムプレイヤ
+ * - <a href="namespaces.html">ネームスペース一覧</a>
+ *
+ * 
+ * 公式ページに戻る http://gps.tanaka.ecc.u-tokyo.ac.jp/osl/
+ */
+
+/**
+ * osl 一般
+ * 
+ * 将棋盤や基本的なデータ型など．
  */
 namespace osl
 {
