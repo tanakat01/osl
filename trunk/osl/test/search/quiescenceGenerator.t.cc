@@ -13,17 +13,66 @@ class QuiescenceGeneratorTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE(QuiescenceGeneratorTest);
   CPPUNIT_TEST(testOpenCheck);
   CPPUNIT_TEST(testEscape);
+  CPPUNIT_TEST(testPromote);
   CPPUNIT_TEST(testEscapeKing);
+  CPPUNIT_TEST(testEscapeKingInTakeBack);
   CPPUNIT_TEST(testAdvanceBishop);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testPromote();
   void testEscape();
   void testEscapeKing();
+  void testEscapeKingInTakeBack();
   void testOpenCheck();
   void testAdvanceBishop();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(QuiescenceGeneratorTest);
+
+void QuiescenceGeneratorTest::testPromote()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1+HI *  *  *  *  * -KI-KE-OU\n"
+			   "P2 *  *  *  *  *  * -KI-GI-KY\n"
+			   "P3 *  *  *  *  *  * -FU-FU-FU\n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7-FU-GI * +GI *  *  *  *  * \n"
+			   "P8 * -FU *  *  *  *  *  *  * \n"
+			   "P9+OU *  *  *  *  *  *  *  * \n"
+			   "P+00AL\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    QuiescenceGenerator<WHITE>::promote(state, moves);
+    // 98成銀をcheck は省くのでpromoteで生成していないと読まない
+    CPPUNIT_ASSERT_EQUAL((size_t)3, moves.size());     
+  }
+}
+
+void QuiescenceGeneratorTest::testEscapeKingInTakeBack()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  * -KI-KE-OU\n"
+			   "P2 *  *  *  *  *  * -KI-GI-KY\n"
+			   "P3 *  *  *  *  *  * -FU-FU-FU\n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 * -GI *  *  *  *  *  *  * \n"
+			   "P8-TO-FU *  *  *  *  *  *  * \n"
+			   "P9+OU *  *  *  *  *  *  *  * \n"
+			   "P+00AL\n"
+			   "+\n").getInitialState());
+    MoveVector moves;
+    const bool has_safe_move 
+      = QuiescenceGenerator<BLACK>::escapeKingInTakeBack(state, moves, false);
+    CPPUNIT_ASSERT_EQUAL((size_t)0, moves.size());     
+    CPPUNIT_ASSERT_EQUAL(false, has_safe_move);     
+  }
+}
 
 void QuiescenceGeneratorTest::testAdvanceBishop()
 {

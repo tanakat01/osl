@@ -41,6 +41,10 @@ namespace osl
       static void promote(const NumEffectState&, MoveVector& moves);
       static void check(const NumEffectState&, MoveVector& moves);
       static void escapeKing(const NumEffectState& state, MoveVector& moves); 
+      /**
+       * @return existance of safe (in takeback) move
+       */
+      static bool escapeKingInTakeBack(const NumEffectState& state, MoveVector& moves, bool check_by_lance); 
       static void dropMajorPiece(const NumEffectState& state, MoveVector& moves); 
 
       static void attackMajorPieceSecondSelection(const NumEffectState& state,
@@ -176,6 +180,7 @@ promote(const NumEffectState& state, MoveVector& moves)
   Store store(moves);
   move_generator::Promote<P,NumEffectState,Store>
     ::template generateMovesPtype<PTYPE>(state, store);
+  return;
 }
 
 
@@ -239,22 +244,82 @@ escapeKing(const NumEffectState& state, MoveVector& moves)
     if (p->isDrop())
     {
       // 焦点以外の中合は読まない
-      if ((! state.hasEffectBy<P>(to))
-	  && (! state.hasMultipleEffectBy(alt(P), to)))
-	continue;
+      if (! state.hasEffectBy<P>(to))
+      {
+	if (! ((p->ptype() == PAWN)
+	       && state.hasMultipleEffectBy(alt(P), to)))
+	  continue;
+      }
     }
     else if (p->ptype() != KING)
     {
       // 焦点以外の中合は読まない
       if (p->capturePtype() == PTYPE_EMPTY)
       {
-	if ((! state.hasMultipleEffectBy(P, to))
-	    && (! state.hasMultipleEffectBy(alt(P), to)))
-	  continue;
+	if (! state.hasMultipleEffectBy(P, to))
+	{
+	  if (! ((p->ptype() == PAWN)
+		 && state.hasMultipleEffectBy(alt(P), to)))
+	    continue;
+	}
       }
     }
     moves.push_back(*p);
   }
+}
+
+template <osl::Player P>
+inline
+bool osl::search::QuiescenceGenerator<P>::
+escapeKingInTakeBack(const NumEffectState& state, MoveVector& moves,
+		     bool check_by_lance) 
+{
+  bool has_safe_move = false;
+  assert(moves.empty());
+  MoveVector all_moves;
+  move_action::Store store(all_moves);
+  GenerateEscape<P>::generate(state, state.template getKingPiece<P>(), store);
+  Position last_drop_to = Position::STAND();
+  MoveVector drops;
+  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
+       ++p)
+  {
+    const Position to = p->to();
+    if (p->ptype() == KING)
+    {
+      // TODO: 何か犠牲があるはず
+      has_safe_move = true; // KFEND 流: 逃げる場所があれば良しとする
+      continue;
+    }
+    if (p->capturePtype() != PTYPE_EMPTY)
+    {
+      moves.push_back(*p);
+      continue;
+    }
+    // 無駄合は読まない
+    const int attack_count = state.countEffect(alt(P),to);
+    const int defense_count 
+      = state.countEffect(P,to) + (p->isDrop() ? 1 : 0);
+    if (defense_count <= attack_count)
+      continue;
+    if ((attack_count == 1) && (! check_by_lance))
+    {
+      // 大駒の攻撃に対して自分の利きが充分なら良いとする
+      has_safe_move = true;
+      continue;
+    }
+
+    // 攻方がこれ以上drop の王手をかけないので合駒は1手で詰の判定には充分
+    // TODO: 一番安い駒にする
+    if (to != last_drop_to)
+    {
+      last_drop_to = to;
+      drops.push_back(*p);
+    }
+  }
+  if (! has_safe_move)
+    moves.push_back(drops.begin(), drops.end());
+  return has_safe_move;
 }
 
 template <osl::Player P>
