@@ -55,7 +55,8 @@ namespace osl
 
       void startSearch(int limit) const {}
       /** これは遅くても気にしない */
-      virtual void finishSearch(const MoveLogProb& /* best */, int lastF) const {}
+      virtual void finishSearch(const MoveLogProb& /* best */, int lastF,
+				bool verbose) const {}
 
       void recordInvalidMoveInTable(const MoveLogProb& move, int limit) const {}
       void newCategory(const char *name, int limit) const {}
@@ -89,7 +90,8 @@ namespace osl
       {
 	numTerminalNodes = numLeafNodes = numTotalNodes = 0;
       }
-      void finishSearch(const MoveLogProb& bestMove, int lastF) const;
+      void finishSearch(const MoveLogProb& bestMove, int lastF,
+			bool verbose) const;
     };
 
     class SearchRecorder : public CountRecorder
@@ -121,7 +123,7 @@ namespace osl
       void recordTopLevelHighFail(const MoveLogProb& bestMove, int lastF) const;
 
       void startSearch(int limit) const;
-      void finishSearch(const MoveLogProb& bestMove, int lastF) const;
+      void finishSearch(const MoveLogProb& bestMove, int lastF, bool verbose) const;
       void checkMateStatus(int nodeCount) const;
 
       void recordInvalidMoveInTable(const MoveLogProb& move, int limit) const;

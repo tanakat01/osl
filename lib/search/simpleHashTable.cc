@@ -126,6 +126,10 @@ namespace osl
     {
       return table->capacity;
     }
+    bool SimpleHashTable::isVerbose() const
+    {
+      return table->verboseDestructor;
+    }
 
   } // namespace search
 } // namespace osl

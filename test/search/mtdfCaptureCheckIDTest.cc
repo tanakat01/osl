@@ -29,6 +29,15 @@ public:
   void testProblems1();
   void testProblems2();
   void testProblems3();
+  bool verbose() const
+  {
+#if 1
+    extern bool isShortTest;
+    return ! isShortTest;
+#else
+    return true;
+#endif
+  }
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(MtdfCaptureCheckIDTest);
@@ -44,7 +53,7 @@ testProblems(SearchRecorder& recorder,
   {
     recorder.setLogMargin(100);
     EvalHashEffectState eState((CsaString(problems[i].state).getInitialState()));
-    SimpleHashTable table;
+    SimpleHashTable table(100000,1,verbose());
     RpMtdf mtdfSearcher(eState, table, recorder);
 
     recorder.stream() << "\nfile " << i << " limit " << depth << "\n";

@@ -72,6 +72,7 @@ namespace osl
 
       unsigned int size() const;
       unsigned int capacity() const;
+      bool isVerbose() const;
     };
     
   } // namespace search

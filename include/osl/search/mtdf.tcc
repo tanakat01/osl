@@ -34,7 +34,8 @@ computeBestMoveIteratively(int limit, Move lastMove, const int step,
   int limitIterative=initialLimit;
   while (limitIterative < limit)
   {
-    std::cerr << "iteration " << limitIterative << "\n";
+    if (table->isVerbose())
+      std::cerr << "iteration " << limitIterative << "\n";
     const Move bestMove = computeBestMove(limitIterative,lastMove);
 #ifndef DONT_USE_CHECKMATE
     recorder.checkMateStatus(checkmateSearcher.black().getTotalNodeCount());
@@ -44,12 +45,14 @@ computeBestMoveIteratively(int limit, Move lastMove, const int step,
     // 終盤は20倍になることもある
     if (recorder.currentNodeCount() *8 > nodeLimit)
     {
-      std::cerr << "iteration stop\n";
+      if (table->isVerbose())
+	std::cerr << "iteration stop\n";
       return bestMove;
     }
     limitIterative += step;
   }
-  std::cerr << "go to final iteration\n";
+  if (table->isVerbose())
+    std::cerr << "go to final iteration\n";
   return computeBestMove(limit,lastMove);
 }
 
@@ -246,7 +249,8 @@ retryByLowerF(SimpleHashRecord *record, int limit,
   while (higherMoves.empty() && (lowerMoves.size() > 1))
   {
     recorder.recordTopLevelLowFail(lowerMoves.begin()->second, lastF);
-    std::cerr << "low fail " << lastF << "\n";
+    if (table->isVerbose())
+      std::cerr << "low fail " << lastF << "\n";
     for (typename MtdfMoveSorter<P>::const_iterator p=lowerMoves.begin(); p!=lowerMoves.end(); ++p)
       moves.push_back(p->second);
     lowerMoves.clear();
@@ -270,7 +274,7 @@ retryByLowerF(SimpleHashRecord *record, int limit,
   const int val = lowerMoves.begin()->first;
   if (record)
     recordLowerBound(P, record, limit, bestMove, val);
-  recorder.finishSearch(bestMove, val);
+  recorder.finishSearch(bestMove, val, table->isVerbose());
   lastF = val - delta(P);
   return bestMove.getMove();
 }
@@ -302,7 +306,8 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
     
   while (higherMoves.size() > 1)
   {
-    higherMoves.dump(5);
+    if (table->isVerbose())
+      higherMoves.dump(5);
     typename MtdfMoveSorter<P>::iterator p = higherMoves.begin();
     int bestValue = p->first;
     if (isWinValue(P, bestValue))
@@ -330,7 +335,8 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
     }
     higherMoves.swap(nextJobs);
   }
-  higherMoves.dump(1);
+  if (table->isVerbose())
+    higherMoves.dump(1);
   const MoveLogProb& bestMove = higherMoves.begin()->second;
   const int bestValue = higherMoves.begin()->first;
   if (record)
@@ -338,7 +344,7 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
     recordUpperBound(P, record, limit, bestMove, lastF-delta(P));
     recordLowerBound(P, record, limit, bestMove, bestValue);
   }
-  recorder.finishSearch(bestMove, bestValue);
+  recorder.finishSearch(bestMove, bestValue, table->isVerbose());
   lastF = bestValue - delta(P);
   return bestMove.getMove();
 }

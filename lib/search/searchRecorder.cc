@@ -34,7 +34,8 @@ osl::search::CountRecorder::~CountRecorder()
 }
 
 void osl::search::
-CountRecorder::finishSearch(const MoveLogProb& bestMove, int lastF) const
+CountRecorder::finishSearch(const MoveLogProb& bestMove, int lastF,
+			    bool verbose) const
 {
 #if 0
   // iterative deepening をするとちょっとうるさい
@@ -43,7 +44,8 @@ CountRecorder::finishSearch(const MoveLogProb& bestMove, int lastF) const
   std::cerr << "      leaf: " << numLeafNodes << "\n";
   std::cerr << "     total: " << numTotalNodes << "\n";
 #endif
-  std::cerr << "total number of nodes: " << numTotalNodes << "\n";
+  if (verbose)
+    std::cerr << "total number of nodes: " << numTotalNodes << "\n";
 }
 
 /* ------------------------------------------------------------------------- */
@@ -272,13 +274,14 @@ SearchRecorder::startSearch(int limit) const
   CountRecorder::startSearch(limit);
 }
 void osl::search::
-SearchRecorder::finishSearch(const MoveLogProb& bestMove, int lastF) const
+SearchRecorder::finishSearch(const MoveLogProb& bestMove, int lastF,
+			     bool verbose) const
 {
   stream() << "search finished\t" << bestMove << "\t" << lastF << "\n";
   stream() << "  terminal: " << numTerminalNodes << "\n";
   stream() << "      leaf: " << numLeafNodes << "\n";
   stream() << "     total: " << numTotalNodes << "\n";
-  CountRecorder::finishSearch(bestMove, lastF);
+  CountRecorder::finishSearch(bestMove, lastF, verbose);
 }
 
 void osl::search::
