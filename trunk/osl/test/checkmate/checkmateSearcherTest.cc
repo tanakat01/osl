@@ -12,12 +12,12 @@ struct CheckmateSearcherTestStandard
     public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(CheckmateSearcherTestStandard);
-  CPPUNIT_TEST(testNoCheck);
   CPPUNIT_TEST(testPawnCheckMate);
   CPPUNIT_TEST(testLimit);
   CPPUNIT_TEST(test30c);
   CPPUNIT_TEST(testFilesNoCheck);
   CPPUNIT_TEST(testFilesCheck);
+  CPPUNIT_TEST(testNoCheck);
   CPPUNIT_TEST_SUITE_END();
 };
 CPPUNIT_TEST_SUITE_REGISTRATION(CheckmateSearcherTestStandard);

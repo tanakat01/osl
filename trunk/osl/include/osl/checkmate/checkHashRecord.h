@@ -126,6 +126,9 @@ namespace osl
       void propagateDisProof(unsigned int disProof);
       void propagateProofDisProof(unsigned int proof, unsigned int disProof)
       {
+	assert(proof < PROOF_LIMIT);
+	assert(disProof < DISPROOF_LIMIT);
+	
 	proofDisProof = makeProofDisProof(proof, disProof);
 #ifdef CHECK_PROPAGATE_BY_DOMINANCE
 	if (proof == 0)

@@ -244,9 +244,14 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 	|| exceedNodeCountInternal(childBestProofNumber))
     {
       CheckMateRecorder::setLeaveReason("limit over");
+#if 0
       record->propagateProofDisProof
 	(childBestProofNumber, 
 	 std::min(currentDisProofNumber,DISPROOF_LIMIT));
+#else
+      record->propagateProofDisProof
+	(childBestProofNumber,currentDisProofNumber);
+#endif
       return;
     }
 
@@ -449,8 +454,13 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     {
       check_assert(currentProofNumber);
       check_assert(currentProofNumber<=PROOF_LIMIT);
+#if 0
       record->propagateProofDisProof(std::min(currentProofNumber,PROOF_LIMIT),
 				     childBestDisProofNumber);
+#else
+      record->propagateProofDisProof(currentProofNumber,
+				     childBestDisProofNumber);
+#endif
       CheckMateRecorder::setLeaveReason("limit over");
       return;
     }
