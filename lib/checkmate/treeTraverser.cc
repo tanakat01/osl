@@ -140,9 +140,10 @@ TreeTraverser::traverseOrNodeList(const CheckHashRecord *record,
 				  const HashKey& key, const PathEncoding& path,
 				  const CheckMoveList& l)
 {
-  const bool nowLoopDetection = (! isCheckmateFail(record->proofDisProof))
-    && record->findLoop(path);
-  if (nowLoopDetection && isProof)
+  const bool nowLoopDetection = (! isProof)
+    && (! isCheckmateFail(record->proofDisProof))
+    && (! record->twins.empty());
+  if (record->findLoop(path) && isProof)
   {
     throw CorruptCheckTable(record, "loop detection in proof?");
   }
