@@ -224,7 +224,7 @@ namespace osl{
 	    pos2Val[newPtypeO(BLACK,ptype)-PTYPEO_MIN][newPosition(x,y)]=
 	      ptype2Val[i]*yVals[y];
 	    pos2Val[newPtypeO(WHITE,ptype)-PTYPEO_MIN][newPosition(x,10-y)]=
-	      -ptype2Val[i]*yVals[y];
+	      ptype2Val[i]*yVals[y];
 	  }
 	}
       }
@@ -236,7 +236,11 @@ namespace osl{
   extern PtypeProgressTable ptypeProgressTable;
 
   class Progress{
-    int progress(BitSimpleState const& state);
+    int val;
+  public:
+    Progress(BitSimpleState const& state);
+    int getVal() const{ return val; }
+    void addVal(int d) { val+=d; }
   };
 
   // 
