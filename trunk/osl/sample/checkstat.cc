@@ -160,11 +160,11 @@ void testWinOrLose(const char *curFilename,
 	assert(record);
 	if (showEscapeFilename)
 	  std::cerr << curFilename << "\n";
-	if (isFinal(record->proofDisProof))
+	if (isCheckmateFail(record->proofDisProof)
+	    || record->isLoopDetection(path))
 	{
 	  ++numEscape;
 	  std::cerr << "escape\n";
-	  assert(isCheckmateFail(record->proofDisProof));
 	  std::cerr << "disproof tree " << analyzer.proofTreeSize(record,path,true)
 		    << "\n";
 	  if (showProofTree)
@@ -173,6 +173,7 @@ void testWinOrLose(const char *curFilename,
 	}
 	else
 	{
+	  assert(! isFinal(record->proofDisProof));
 	  ++numUnkown;
 	  std::cerr << "unknown " << record->proofDisProof << "\n";
 	  return;
