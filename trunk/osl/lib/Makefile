@@ -91,7 +91,8 @@ CHECKMATE_OBJS = dualCheckMateSearcher.o \
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
 	probOfEachCategory.o mate.o defense.o probTable.o kingEscape.o \
-	pawn.o silver.o fullWidth.o ptypePtypeProbTable.o categoryUtil.o
+	pawn.o silver.o fullWidth.o ptypePtypeProbTable.o categoryUtil.o \
+        attackDefenceAroundKing.o
 STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \
 	preconditioner.o matrixMultiplier.o sparseRegressionMultiplier.o \
 	twoDimensionalStatistics.o histogram.o ratio.o
