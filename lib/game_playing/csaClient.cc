@@ -6,6 +6,7 @@
 #include "osl/game_playing/gameState.h"
 #include "osl/game_playing/csaLogger.h"
 #include "osl/record/csa.h"
+#include "osl/record/csaIOError.h"
 #include <iostream>
 
 osl::game_playing::
@@ -31,46 +32,32 @@ CsaClient::readAndProcessCommand()
     throw EndGame();
   }
   
-  if (line == "%TORYO")		// TODO
+  if (line == "%TORYO")
   {
     throw EndGame();
   }
-  
-  if (line == "undo")
-  {
-    popMove();
-    return;
-  }
-  if (line == "force")
-  {
-    setComputerPlayer(BLACK, false);
-    setComputerPlayer(WHITE, false);
-    logger.breakGame();
-    return;
-  }
-  if ((line == "black"))
-  {
-    setComputerPlayer(BLACK, true);
-    return;
-  }
-  if ((line == "white"))
-  {
-    setComputerPlayer(WHITE, true);
-    return;
-  }
-  
+
+  // TODO: %MATTA, %CHUDAN
   const long op_think_time = csa_time.makeOpMove();
-  const Move op_move=record::csa::strToMove(line, state->state());
-  if (! state->state().isValidMove(op_move, false))
+  try
   {
-    return;
+    const Move op_move=record::csa::strToMove(line, state->state());
+    if (! state->state().isValidMove(op_move, false))
+    {
+      // TODO: ≤¶ºÍ¡«»¥§≠•¡•ß•√•Ø
+      return;
+    }
+    const Sennichite result = pushMove(op_move, op_think_time);
+    if (result != NORMAL)
+    {
+      os << "%SENNICHITE" << std::endl;
+      logger.endByRepetition();
+      throw EndGame();
+    }
   }
-  const Sennichite result = pushMove(op_move, op_think_time);
-  if (result != NORMAL)
+  catch (record::csa::CsaIOError&)
   {
-    os << "%SENNICHITE" << std::endl;
-    logger.endByRepetition();
-    throw EndGame();
+    std::cerr << "bad input: " << line << "\n";
   }
   return;
 }

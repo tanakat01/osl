@@ -16,7 +16,10 @@ namespace osl
       virtual ~ComputerPlayer();
       virtual void pushMove(Move m)=0;
       virtual void popMove()=0;
-      virtual const Move selectBestMove(const GameState&)=0;
+      /**
+       * @param seconds 残り持ち時間
+       */
+      virtual const Move selectBestMove(const GameState&, int seconds)=0;
     };
 
     /**
@@ -28,7 +31,7 @@ namespace osl
       ~ResignPlayer();
       void pushMove(Move m);
       void popMove();
-      const Move selectBestMove(const GameState&);
+      const Move selectBestMove(const GameState&, int);
     };
 
     /**
@@ -40,7 +43,7 @@ namespace osl
       ~RandomPlayer();
       void pushMove(Move m);
       void popMove();
-      const Move selectBestMove(const GameState&);
+      const Move selectBestMove(const GameState&, int);
     };
 
   } // namespace game_playing

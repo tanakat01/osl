@@ -30,6 +30,19 @@ namespace osl
       virtual void popMove()=0;
     };
 
+    /**
+     * ÄêÀ×Ìµ¤·
+     */
+    class NullBook : public OpeningBookTracer
+    {
+    public:
+      ~NullBook();
+      void update(Move);
+      const Move selectMove() const;
+      bool isOutOfBook() const;
+      void popMove();
+    };
+    
   } // namespace game_playing
 } // namespace osl
 

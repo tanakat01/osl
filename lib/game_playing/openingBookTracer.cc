@@ -8,6 +8,35 @@ OpeningBookTracer::~OpeningBookTracer()
 }
 
 /* ------------------------------------------------------------------------- */
+
+osl::game_playing::
+NullBook::~NullBook()
+{
+}
+
+void osl::game_playing::
+NullBook::update(Move)
+{
+}
+
+const osl::Move osl::game_playing::
+NullBook::selectMove() const
+{
+  return Move::PASS();
+}
+
+bool osl::game_playing::
+NullBook::isOutOfBook() const
+{
+  return true;
+}
+
+void osl::game_playing::
+NullBook::popMove()
+{
+}
+
+/* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

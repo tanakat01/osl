@@ -30,7 +30,7 @@ BookPlayer::popMove()
 }
 
 const osl::Move osl::game_playing::
-BookPlayer::selectBestMove(const GameState& state)
+BookPlayer::selectBestMove(const GameState& state, int seconds)
 {
   if (! book->isOutOfBook())
   {
@@ -39,7 +39,7 @@ BookPlayer::selectBestMove(const GameState& state)
 	&& state.state().isValidMove(best_move))
       return best_move;
   }
-  return searcher->selectBestMove(state);
+  return searcher->selectBestMove(state, seconds);
 }
 
 /* ------------------------------------------------------------------------- */

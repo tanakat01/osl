@@ -18,11 +18,24 @@ namespace osl
       int limit;
       int node_limit;
       int table_size;
+      int table_record_limit;
+      int initial_limit;
+      int deepening_step;
+      bool verbose;
     public:
       MtdfPlayer();
       ~MtdfPlayer();
+
+      void setDepthLimit(int limit, int initial_limit, int deepening_step);
+      void setNodeLimit(int node_limit);
+      void setTableLimit(int size, int record_limit);
+      void setVerbose(bool verbose=true);
+
       void pushMove(Move m);
       void popMove();
+    protected:
+      template <class Searcher>
+      const Move search(const GameState&, Searcher&, int);
     };
 
     /**
@@ -33,7 +46,7 @@ namespace osl
     public:
       PlainMtdfPlayer();
       ~PlainMtdfPlayer();
-      const Move selectBestMove(const GameState&);
+      const Move selectBestMove(const GameState&, int seconds);
     };
 
     /**
@@ -44,7 +57,7 @@ namespace osl
     public:
       PairMtdfPlayer();
       ~PairMtdfPlayer();
-      const Move selectBestMove(const GameState&);
+      const Move selectBestMove(const GameState&, int seconds);
     };
 
   } // namespace game_playing

@@ -7,6 +7,7 @@
 #include "osl/search/nullWindowSearch.tcc"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/simpleHashRecord.h"
+#include "osl/search/timeControl.h"
 #include "osl/compositEvalHashEffectState.h"
 #include "osl/evalHashEffectState.h"
 #include "osl/category/standardMoveGenerator.h"
@@ -14,7 +15,8 @@
 
 osl::game_playing::
 MtdfPlayer::MtdfPlayer()	// TODO
-  : limit(1200), node_limit(200000), table_size(1000000)
+  : limit(1200), node_limit(200000), table_size(1000000),
+    table_record_limit(-5), initial_limit(600), deepening_step(200)
 {
 }
 
@@ -22,6 +24,34 @@ osl::game_playing::
 MtdfPlayer::~MtdfPlayer()
 {
 }
+
+void osl::game_playing::
+MtdfPlayer::setDepthLimit(int l, int il, int ds)
+{
+  limit = l;
+  initial_limit = il;
+  deepening_step = ds;
+}
+
+void osl::game_playing::
+MtdfPlayer::setNodeLimit(int nl)
+{
+  node_limit = nl;
+}
+
+void osl::game_playing::
+MtdfPlayer::setTableLimit(int size, int record_limit)
+{
+  table_size = size;
+  table_record_limit = record_limit;
+}
+
+void osl::game_playing::
+MtdfPlayer::setVerbose(bool v)
+{
+  verbose = v;
+}
+
 void osl::game_playing::
 MtdfPlayer::pushMove(Move)
 {
@@ -29,6 +59,22 @@ MtdfPlayer::pushMove(Move)
 void osl::game_playing::
 MtdfPlayer::popMove()
 {
+}
+
+template <class Searcher>
+const osl::Move osl::game_playing::
+MtdfPlayer::search(const GameState& state, Searcher& searcher, int seconds)
+{
+  const MoveStack& history = state.moveHistory();
+  const int seconds_for_this_move = 
+	search::TimeControl::secondsForThisMove(seconds);
+  const Move best_move = 
+    searcher.computeBestMoveIteratively(limit,
+					history.lastMove(),
+					deepening_step, initial_limit,
+					node_limit,
+					RealTime(seconds_for_this_move));
+  return best_move;
 }
 
 /* ------------------------------------------------------------------------- */
@@ -44,22 +90,16 @@ PlainMtdfPlayer::~PlainMtdfPlayer()
 }
 
 const osl::Move osl::game_playing::
-PlainMtdfPlayer::selectBestMove(const GameState& gs)
+PlainMtdfPlayer::selectBestMove(const GameState& gs, int seconds)
 {
-  SimpleHashTable table(table_size,-5);
+  SimpleHashTable table(table_size, table_record_limit, verbose);
   CountRecorder recorder;
 
   typedef MTDF<EvalHashEffectState,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
   EvalHashEffectState state(gs.state());
-  mtdf_t searcher(state, table, recorder);
-  const Move best_move =
-    searcher.computeBestMoveIteratively(limit,
-					    Move::PASS(),
-					    200,600,
-					    node_limit,
-					    RealTime(5));
-  return best_move;
+  mtdf_t searcher(state, table, recorder);  
+  return search(gs, searcher, seconds);
 }
 
 /* ------------------------------------------------------------------------- */
@@ -76,22 +116,16 @@ PairMtdfPlayer::~PairMtdfPlayer()
 
 
 const osl::Move osl::game_playing::
-PairMtdfPlayer::selectBestMove(const GameState& gs)
+PairMtdfPlayer::selectBestMove(const GameState& gs, int seconds)
 {
-  SimpleHashTable table(table_size,-5);
+  SimpleHashTable table(table_size, table_record_limit, verbose);
   CountRecorder recorder;
 
   typedef MTDF<CompositEvalHashEffectState,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
   CompositEvalHashEffectState state(gs.state());
   mtdf_t searcher(state, table, recorder);
-  const Move best_move =
-    searcher.computeBestMoveIteratively(limit,
-					    Move::PASS(),
-					    200,600,
-					    node_limit,
-					    RealTime(5));
-  return best_move;
+  return search(gs, searcher, seconds);
 }
 
 /* ------------------------------------------------------------------------- */
