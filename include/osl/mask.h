@@ -41,9 +41,7 @@ namespace osl
    * @return - 複数ビットがセットされているか？
    */
   inline bool hasMultipleBit(mask_t mask){
-    assert(mask!=(mask_t)0);
-    return (static_cast<mask_int_t>(mask)&(static_cast<mask_int_t>(mask)-1))
-      !=0;
+    return BitOp::hasMultipleBit(static_cast<mask_int_t>(mask));
   }
   /**
    * non-zeroのmaskにセットされているビットの数を2まで数える．

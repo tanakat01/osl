@@ -308,7 +308,7 @@ namespace osl
 	mask1&=onBoardMask.getMask(1);
 	if (mask1!=0)
 	{
-	  int num=bsf(mask1)+32;
+	  int num=BitOp::bsf(mask1)+32;
 	  assert(32<=num && num<=39);
 	  return getPieceOf(num);
 	}
@@ -450,51 +450,36 @@ namespace osl
 #if OSL_WORDSIZE == 64
       mask_t mask=pieceMask.getMask(0);
       if (mask==(mask_t)0) return false;
-#if 1
       /**
        * mask|=0x8000000000000000ll;
        * if((mask&(mask-1))!=0x8000000000000000ll) なら1つのif文で済む
        */
-      if((mask&(mask-1))!=0) return true;
+      if (hasMultipleBit(mask))
+	return true;
       int num=bsf(mask);
       attackerPiece=getPieceOf(num);
       return true;
-#else
-      int num=bsf(mask);
-      if (mask== PieceMask::numToMask(num))
-      {
-	attackerPiece=getPieceOf(num);
-      }
-      return true;
-#endif
 #elif OSL_WORDSIZE == 32
       mask_t mask0=pieceMask.getMask(0);
       mask_t mask1=pieceMask.getMask(1);
       if (mask0!=0)
       {
 	if (mask1!=0)
-	{
 	  return true;
-	}
-	else{
-	  int num=bsf(mask0);
-	  if (mask0 == PieceMask::numToMask(num))
-	  {
-	    attackerPiece=getPieceOf(num);
-	  }
-	  return true;
-	}
+	int num=bsf(mask0);
+	if (mask0 == PieceMask::numToMask(num))
+	  attackerPiece=getPieceOf(num);
+	return true;
       }
       else if (mask1!=0)
       {
 	int num=bsf(mask1);
 	if (mask1==PieceMask::numToMask(num))
-	{
 	  attackerPiece=getPieceOf(num+32);
-	}
 	return true;
       }
-      else return false;
+      else 
+	return false;
 #endif
     }
     /**
