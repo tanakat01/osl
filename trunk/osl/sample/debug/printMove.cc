@@ -6,7 +6,7 @@
 using namespace osl;
 int main()
 {
-    unsigned int move;
+    int move;
     while (std::cin >> move)
     {
 	Move m = static_cast<Move>(move);

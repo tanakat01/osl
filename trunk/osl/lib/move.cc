@@ -38,6 +38,8 @@ std::ostream& operator<<(std::ostream& os,const std::vector<Move>& moves){
 #endif
 
 std::ostream& csaShow(std::ostream& os,const Move move){
+  if (move == MOVE_INVALID)
+    return os << "%TORYO";
   os << getPlayer(move);
   csaShow(os,getFrom(move));
   csaShow(os,getTo(move));

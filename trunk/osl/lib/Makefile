@@ -21,11 +21,12 @@ OTHERFLAGS = -w1 -DDEBUG
 else
 CXXOPTFLAGS ?= -O3 -ipo_c -ipo_obj -unroll8
 OTHERFLAGS =  -w1 -DNDEBUG
-#-wp_ipo -prof_use
 endif
 else
 # gcc
+ifeq ($(USE_GCH),yes)
 GCH_INCLUDES = -I.gch
+endif
 OTHERFLAGS = -pipe -Wall -g $(CPUOPTION) -Winvalid-pch
 ifdef DEBUG
 CXXOPTFLAGS ?= -O0 -DDEBUG  -DCHECKMATE_DEBUG
@@ -35,7 +36,6 @@ ifndef PROF
 CXXOPTFLAGS += -fomit-frame-pointer
 endif
 OTHERFLAGS +=  -Winline
-#-finline-limit=600
 endif
 endif
 
@@ -100,7 +100,9 @@ STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 DEPS = $(patsubst %.cc,.deps/%.cc.d,$(SRCS))
+ifeq ($(USE_GCH),yes)
 HEADER_DEPS = $(patsubst %,.deps/%.d,$(HEADERS))
+endif
 
 -include $(DEPS) $(HEADER_DEPS)
 
@@ -134,4 +136,8 @@ distclean: clean
 	if [ ! -d `dirname $@` ]; then mkdir -p `dirname $@`; fi; 
 	$(GXX) -o $@ -c $(CXX_CPP_FLAGS) $< 
 
+ifeq ($(USE_GCH),yes)
 update-headers: $(patsubst %,.gch/%.gch,$(HEADERS))
+else
+update-headers: 
+endif
