@@ -35,6 +35,85 @@ void osl::HashState<State>::print(std::ostream& os) const {
   os<<static_cast<State>(*this);
 }
 
+template<class State>
+void osl::HashState<State>::
+doSimpleMove(Position from, Position to, int promoteMask)
+{
+#ifndef NDEBUG
+  PtypeO newPtypeo = 
+#endif
+    modifyHashSimpleMove(from,to,promoteMask);
+  State::doSimpleMove(from,to,promoteMask);
+  assert(newPtypeo==getPtypeO(getPieceAt(to)));
+}
+
+template<class State>
+void osl::HashState<State>::
+undoSimpleMove(Position from, Position to, int promoteMask)
+{
+  PtypeO ptypeo=getPtypeO(getPieceAt(to));
+  PtypeO oldPtypeo=unpromoteWithMask(ptypeo,promoteMask);
+  State::undoSimpleMove(from,to,promoteMask);
+  assert(oldPtypeo==getPtypeO(getPieceAt(from)));
+  hashGenTable.subHashKey(hash,to,ptypeo);
+  hashGenTable.addHashKey(hash,from,oldPtypeo);
+  hash.xorPlayer();
+}
+
+template<class State>
+void osl::HashState<State>::
+doDropMove(Position to,Ptype ptype)
+{
+  modifyHashDropMove(to,ptype);
+  State::doDropMove(to,ptype);
+}
+template<class State>
+void osl::HashState<State>::
+undoDropMove(Position to,Ptype ptype)
+{
+  const Player p=getTurn();
+  State::undoDropMove(to,ptype);
+  hashGenTable.addHashKey(hash,OFFBOARD,newPtypeO(p,ptype));
+  hashGenTable.subHashKey(hash,to,newPtypeO(p,ptype));
+  hash.xorPlayer();
+}
+template<class State>
+void osl::HashState<State>::
+doCaptureMove(Position from, Position to, Piece p1,int promoteMask)
+{
+  modifyHashCaptureMove(from,to,p1,promoteMask);
+  State::doCaptureMove(from,to,p1,promoteMask);
+}
+template<class State>
+void osl::HashState<State>::
+undoCaptureMove(Position from, Position to, Ptype capturePtype,int promoteMask)
+{
+  Piece p0=getPieceAt(to);
+  Piece oldPiece=unpromoteWithMask(p0,promoteMask);
+  const Player p=getTurn();
+  State::undoCaptureMove(from,to,capturePtype,promoteMask);
+  // 取った駒
+  hashGenTable.subHashKey(hash,OFFBOARD,newPtypeO(p,unpromote(capturePtype)));
+  hashGenTable.addHashKey(hash,to,newPtypeO(alt(p),capturePtype));
+  // 移動した駒
+  hashGenTable.subHashKey(hash,to,getPtypeO(p0));
+  hashGenTable.addHashKey(hash,from,getPtypeO(oldPiece));
+  hash.xorPlayer();
+}
+
+template<class State>
+void osl::HashState<State>::
+doMove(Move move)
+{
+  doMoveFun(*this,move); 
+}
+template<class State>
+void osl::HashState<State>::
+undoMove(Move move)
+{
+  undoMoveFun(*this,move);  
+}
+
 template<class State> inline
 bool operator!=(const osl::HashState<State>& s1, const osl::HashState<State>& s2){
   return !(s1==s2);

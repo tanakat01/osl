@@ -44,7 +44,7 @@ OTHERFLAGS =  -pipe -Wall -g -DDEBUG
 ifdef DEBUG
 CXXOPTFLAGS ?= -O0 -march=$(CPUTYPE)
 else
-CXXOPTFLAGS = -O2 -frename-registers -funroll-loops -march=$(CPUTYPE) -finline-limit=4000
+CXXOPTFLAGS = -O2 -frename-registers -funroll-loops -march=$(CPUTYPE) -finline-limit=8000
 ifndef PROF
 CXXOPTFLAGS += -fomit-frame-pointer
 endif
@@ -87,7 +87,7 @@ SRCS = $(patsubst %.o,%.cc,$(OBJS))
 .deps/%.d: %.cc
 	if [ ! -d `dirname $@` ]; then mkdir -p `dirname $@`; fi; \
 	set -e; $(GXX) -MM $(CXXFLAGS) $< \
-		| sed 's/^.*\.o[ :]*/$(subst /,\/,$(<:.cc=.o)) $(subst /,\/,$@) : /g' > $@; \
+		| sed -e 's/^.*\.o[ :]*/$(subst /,\/,$(<:.cc=.o)) $(subst /,\/,$@) : /g' -e 's/..\/lib\///' > $@; \
 		  sync; [ -s $@ ] || rm -f $@
 
 -include $(patsubst %.cc,.deps/%.d,$(SRCS))

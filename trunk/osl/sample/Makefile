@@ -2,7 +2,7 @@ OSL_HOME = ..
 -include $(OSL_HOME)/makefile.local
 -include makefile.local
 
-CPUTYPE ?= athlon
+CPUTYPE  ?= athlon
 GXX	 ?= g++
 CXX      ?= $(GXX)
 CXX_HOME ?= /usr/local
@@ -35,8 +35,8 @@ ifdef DEBUG
 CXXOPTFLAGS = -O
 PROF = -pipe -Wall $(CXXOPTFLAGS) -g -DDEBUG
 else
-CXXOPTFLAGS = -O2 -frename-registers -funroll-loops 
-PROF = -pipe -Wall $(CXXOPTFLAGS) -march=$(CPUTYPE) -fomit-frame-pointer -finline-limit=2000 -DNDEBUG
+CXXOPTFLAGS = -O2 -frename-registers -funroll-loops -Winline
+PROF = -pipe -Wall $(CXXOPTFLAGS) -march=$(CPUTYPE) -fomit-frame-pointer -finline-limit=8000 -DNDEBUG
 endif
 LDFLAGS +=  -L$(CXX_HOME)/lib -Wl,-rpath,$(CXX_HOME)/lib
 endif

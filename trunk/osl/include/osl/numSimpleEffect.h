@@ -179,49 +179,9 @@ namespace osl {
       }
     }
     
-    void doDropMove(Position to,Ptype ptype){
-      int numIndex=ptypeTable.getIndex(ptype);
-      unsigned int ownMochigoma=
-	getOffBoardMask(getTurn()).getMask(numIndex) & ptypeTable.getMaskLow(ptype);
-      assert(ownMochigoma!=0 || (std::cerr << *this << std::endl, 0));
-      int numLow=bsf(ownMochigoma);
-      int num=numLow|(numIndex<<5);
-#if 0
-      Piece p=newPiece(getTurn(),ptype,num,to);
-#else
-      Piece p=getPieceOf(num);
-      p+=to-OFFBOARD;
-#endif
-      PtypeO ptypeO=getPtypeO(p);
-      setPieceOf(num,p);
-      effects.xorEffect(*this,ptypeO,to,num);
-      setBoard(to,p);
-      effects.xorBlockAt(*this,to,ptypeO);
-      getOffBoardMaskRef(getTurn()).xorMask(numIndex,1<<numLow);
-      getOnBoardMaskRef(getTurn()).xorMask(numIndex,1<<numLow);
-      if(ptype==PAWN)
-	setPawn(getTurn(),to);
-    }
-    
-    void undoDropMove(Position to,Ptype ptype){
-      Piece p=getPieceAt(to);
-      int num=getNum(p);
-      PtypeO ptypeO=getPtypeO(p);
-      int numIndex=numToIndex(num);
-      int numLow=num&31;
-#if 1
-    p+=OFFBOARD-to;
-    setPieceOf(num,p);
-#endif
-      
-      getOffBoardMaskRef(getTurn()).xorMask(numIndex,1<<numLow);
-      getOnBoardMaskRef(getTurn()).xorMask(numIndex,1<<numLow);
-      setBoard(to,PIECE_EMPTY);
-      effects.xorEffect(*this,ptypeO,to,num);
-      effects.xorBlockAt(*this,to,ptypeO);
-      if(ptype==PAWN)
-	clearPawn(getTurn(),to);
-    }
+    void doDropMove(Position to,Ptype ptype);
+    void undoDropMove(Position to,Ptype ptype);
+
     /**
      * SimpleStateのdoCaptureMoveを使いたくても，
      * captureのnumが得られないので駄目
