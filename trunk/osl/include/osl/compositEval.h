@@ -6,7 +6,6 @@
 #include "osl/pieceEval.h"
 #include "osl/piecePairEval.h"
 #include "osl/progress.h"
-
 namespace osl
 {
   class CompositEval
@@ -18,7 +17,7 @@ namespace osl
     template<class State>
     CompositEval(State const& state);
 
-    static const int pieceBias = 128*128;
+    static const int pieceBias = 1;
     static const int progressMax = 300;
     static int composeValue(int val, int valPair, int progress)
     {
