@@ -101,10 +101,7 @@ CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	probOfEachCategory.o mate.o defense.o probTable.o kingEscape.o \
 	pawn.o silver.o fullWidth.o ptypePtypeProbTable.o categoryUtil.o \
         attackDefenceAroundKing.o
-STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \
-	preconditioner.o matrixMultiplier.o sparseRegressionMultiplier.o \
-	twoDimensionalStatistics.o histogram.o ratio.o activityCount.o \
-	instanceMultiplier.o sparseInstance.o
+STAT_OBJS = twoDimensionalStatistics.o histogram.o ratio.o activityCount.o 
 EFFECT_UTIL_OBJS = additionalEffect.o effectUtil.o
 GAME_PLAYING_OBJS = gameState.o computerPlayer.o csaLogger.o \
 	gameManager.o gnuShogiClient.o csaClient.o cuiClient.o \
