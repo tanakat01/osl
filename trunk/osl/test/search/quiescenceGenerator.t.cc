@@ -11,18 +11,40 @@ using namespace osl::search;
 class QuiescenceGeneratorTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(QuiescenceGeneratorTest);
-  // ここに(テストのための)メソッドを列挙する．
   CPPUNIT_TEST(testOpenCheck);
   CPPUNIT_TEST(testEscape);
   CPPUNIT_TEST(testEscapeKing);
+  CPPUNIT_TEST(testAdvanceBishop);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testEscape();
   void testEscapeKing();
   void testOpenCheck();
+  void testAdvanceBishop();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(QuiescenceGeneratorTest);
+
+void QuiescenceGeneratorTest::testAdvanceBishop()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY *  * -KI *  *  *  *  * \n"
+			   "P2 * -OU-GI *  * -KA-HI * -KY\n"
+			   "P3 * -FU * -KI-KE-GI * -FU * \n"
+			   "P4-FU * -FU-KE-FU * -FU * -FU\n"
+			   "P5 *  *  * -FU * +GI * +FU * \n"
+			   "P6+FU+FU+FU * +FU+FU+FU *  * \n"
+			   "P7 * +GI+KI+FU+KA *  *  * +FU\n"
+			   "P8 *  * +KI *  * +KE * +HI * \n"
+			   "P9+KY+OU *  *  *  *  *  * +KY\n"
+			   "P+00KE00FU\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    QuiescenceGenerator<WHITE>::advanceBishop(state, moves);
+    CPPUNIT_ASSERT_EQUAL((size_t)2, moves.size());     // 15角が痛い
+  }
+}
 
 void QuiescenceGeneratorTest::testOpenCheck()
 {

@@ -27,6 +27,7 @@ namespace osl
       enum MoveType { 
 	UNKNOWN, ESCAPE, CAPTURE, PROMOTE, CHECK,
 	DROP, ALL_ESCAPE, MAJOR_PIECE_ATTACK, KNIGHT_ATTACK,
+	ADVANCE_BISHOP,
       };
     };
 
@@ -40,6 +41,7 @@ namespace osl
 	 */
 	ESCAPE = KING, PROMOTE = PTYPE_EMPTY, CHECK = PTYPE_EDGE,
 	DROP = PTYPE_SIZE, ALL_ESCAPE, MAJOR_PIECE_ATTACK, KNIGHT_ATTACK,
+	ADVANCE_BISHOP,
       };      
       QuiescenceFlags() : data(0)
       {

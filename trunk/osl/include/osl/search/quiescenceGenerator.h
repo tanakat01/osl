@@ -63,6 +63,14 @@ namespace osl
 				    bool add_support_only=false); 
       static void attackKnightWithPawn(const NumEffectState& state,
 				       MoveVector& moves); 
+      /**
+       * 角が前に進む. 覗いて成を受けにくい読み抜けを防ぐ
+       */
+      static void advanceBishop(const NumEffectState& state, 
+				MoveVector& moves); 
+      template <Direction DIR>
+      static void advanceBishop(const NumEffectState& state, 
+				const Position from, MoveVector& moves); 
 
       struct CaptureGenerator
       {
@@ -460,7 +468,8 @@ escapeNormalPiece(const NumEffectState& state,
   // 紐をつける
   if (unpromote(attack_piece.ptype()) == PAWN)
     return;
-  if (eval::Ptype_Eval_Table.value(escape.ptype()) > attack_ptype_value)
+  if ((eval::Ptype_Eval_Table.value(escape.ptype()) - attack_ptype_value)
+      >= (eval::PtypeEvalTraits<BISHOP>::val - eval::PtypeEvalTraits<KNIGHT>::val))
     return;
   if (state.hasEffectBy<P>(escape.position())
       || (state.countEffect(alt(P), escape.position()) != 1))
@@ -474,7 +483,8 @@ escapeNormalPiece(const NumEffectState& state,
     const Position to = p->to();
     if (p->isDrop())
     {
-      if (! state.hasEffectBy<P>(to))
+      if (state.hasEffectBy<PlayerTraits<P>::opponent>(to)
+	  && (! state.hasEffectBy<P>(to)))
 	continue;
       // 打つ手は歩か香車だけ
       if ((p->ptype() != PAWN) && (p->ptype() != LANCE))
@@ -594,6 +604,51 @@ escapeAll(const NumEffectState& state, MoveVector& moves)
 finish:
   return;
 }
+
+template <osl::Player P>
+inline
+void osl::search::QuiescenceGenerator<P>::
+advanceBishop(const NumEffectState& state, MoveVector& moves) 
+{
+  for (int i = PtypeTraits<BISHOP>::indexMin;
+       i < PtypeTraits<BISHOP>::indexLimit; ++i)
+  {
+    const Piece bishop = state.getPieceOf(i);
+    if (! bishop.isOnBoardByOwner<P>())
+      continue;
+    if (bishop.ptype() != BISHOP)
+      continue;
+    const Position from = bishop.position();
+    if (state.hasEffectBy<PlayerTraits<P>::opponent>(from))
+      continue;			// escape は重複
+    advanceBishop<UL>(state, from, moves);
+    advanceBishop<UR>(state, from, moves);
+  }
+}
+
+template <osl::Player P>
+template <osl::Direction DIR>
+inline
+void osl::search::QuiescenceGenerator<P>::
+advanceBishop(const NumEffectState& state, 
+	      const Position from, MoveVector& moves)
+{
+  const Offset offset = DirectionPlayerTraits<DIR,P>::offset();
+  for (Position to=from+offset;; to+=offset)
+  {
+    if (! state.getPieceAt(to).isEmpty())
+      break;		// capture は重複．ついでに盤外判定
+    if (to.canPromote<P>())
+      break;		// promote は重複
+    if (state.hasEffectBy<PlayerTraits<P>::opponent>(to))
+      continue;
+    const Move move(from, to, BISHOP, PTYPE_EMPTY, false, P);
+    assert(state.isAlmostValidMove<false>(move));
+    moves.push_back(move);
+  }
+}
+      
+
 #endif /* QUIESCENCEGENERATOR_H */
 // ;;; Local Variables:
 // ;;; mode:c++
