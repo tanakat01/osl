@@ -342,7 +342,7 @@ void effectTest::testHasEffectDir(){
 
 
 
-static void testFile(const string& fileName)
+static void testFile(const std::string& fileName)
 {
   Record rec=CsaFile(fileName).getRecord();
   SimpleState state=rec.getInitialState();
@@ -374,7 +374,7 @@ void effectTest::testCsaFiles(){
   int count=100;
   if (isShortTest)
       count=10;
-  string fileName;
+  std::string fileName;
   while((ifs >> fileName) && (++i<count)) {
     if(fileName == "") 
 	break;

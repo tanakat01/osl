@@ -5,7 +5,7 @@
 #include "osl/simpleState.h"
 #include "osl/carray.h"
 #include "osl/stl/vector.h"
-#include "osl/stl/string.h"
+#include <string>
 #include <iosfwd>
 namespace osl
 {
@@ -48,45 +48,45 @@ namespace osl
       Move move;
       int nodeIndex;
       int time;
-      string comment;
+      std::string comment;
     public:
       MoveRecord(const Move& mv, int ni):move(mv),nodeIndex(ni){} 
       Move getMove() const;
       int getNodeIndex() const;
       void setTime(int t);
       int getTime() const{ return time; }
-      string getComment() const{ return comment; }
+      const std::string& getComment() const{ return comment; }
     };
   
     class NodeRecord{
     private:
       NodeType type;
       vector<int> moves;
-      string comment;
+      std::string comment;
     public:
       NodeRecord():type(MOVE){}
       NodeType getType() const{ return type; }
       int size() const { return moves.size(); }
       int at(int index) const{ return moves.at(index); }
-      void setComment(string com){ comment=com; }
-      string getComment() const{ return comment; }
+      void setComment(std::string com){ comment=com; }
+      std::string getComment() const{ return comment; }
       void addMoveRecord(int moveIndex);
     };
   
     class Record{
     private:
-      string version;
-      CArray<string,2> playerNames;
+      std::string version;
+      CArray<std::string,2> playerNames;
       vector<NodeRecord> nrs;
       vector<MoveRecord> mrs;
       SimpleState initialState;
     public:
       Record();
       void init();
-      void setVersion(const string& str);
-      string getVersion() const;
-      void setPlayer(Player player,const string& str);
-      string getPlayer(Player player) const;
+      void setVersion(const std::string& str);
+      std::string getVersion() const;
+      void setPlayer(Player player,const std::string& str);
+      std::string getPlayer(Player player) const;
       void setInitialState(const SimpleState& state);
       SimpleState const& getInitialState() const;
       int addNodeRecord();

@@ -8,7 +8,7 @@
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/pieceEval.h"
 #include "osl/moveLogProbVector.h"
-#include "osl/stl/string.h"
+#include <string>
 
 namespace osl
 {
@@ -107,7 +107,7 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
 template <osl::Ptype PTYPE>
 const char * osl::category::Escape<PTYPE>::getName()
 {
-  static string name = string("Escape-")
+  static std::string name = std::string("Escape-")
     + PtypeTraits<PTYPE>::name();
   return name.c_str(); 
 }

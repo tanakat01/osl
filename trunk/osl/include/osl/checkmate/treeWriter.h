@@ -4,10 +4,9 @@
 #define _CHECK_TREEWRITER_H
 
 #include "osl/move.h"
-#include "osl/stl/string.h"
 #include <boost/scoped_ptr.hpp>
+#include <string>
 #include <iosfwd>
-#include <fstream>
 
 namespace osl
 {
@@ -27,7 +26,7 @@ namespace osl
       virtual ~TreeWriter();
       void incDepth() { ++depth; }
       void decDepth() { --depth; }
-      virtual const string header() { return ""; }
+      virtual const std::string header() { return ""; }
       int getDepth() const { return depth; }
       virtual void showRecord(const CheckHashRecord *record) {}
       virtual void showMove(const CheckHashRecord *from,
@@ -52,7 +51,7 @@ namespace osl
     public:
       explicit DotWriter(std::ostream&, size_t min=0, const char *graphname=0);
       ~DotWriter();
-      const string header() const;
+      const std::string header() const;
       void showRecord(const CheckHashRecord *record);
       void showMove(const CheckHashRecord *from, const CheckMove& move);
       void showMoves(const MoveVector& moves);
@@ -68,7 +67,7 @@ namespace osl
     public:
       OutlineWriter();
       virtual ~OutlineWriter();
-      const string header() const;
+      const std::string header() const;
     };
 
     class TreeStreamWriter : public OutlineWriter

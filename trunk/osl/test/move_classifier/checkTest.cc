@@ -85,7 +85,7 @@ static bool isCheck(Player turn, const State& state,Move move)
 }
 
 template<class State>
-static void testMoveFile(const string& fileName){
+static void testMoveFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
   SimpleState sState=rec.getInitialState();
   State state(sState);
@@ -113,7 +113,7 @@ void CheckTest::testFile(){
   int count=50;
   if (isShortTest) 
     count=5;
-  string fileName;
+  std::string fileName;
   while((ifs >> fileName) && ++i<count){
     if(fileName == "") 
       break;

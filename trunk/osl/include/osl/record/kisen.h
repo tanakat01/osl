@@ -4,9 +4,8 @@
 #include "osl/record/record.h"
 #include "osl/position.h"
 #include "osl/carray.h"
-#include "osl/stl/string.h"
+#include <string>
 #include <iosfwd>
-#include <sstream>
 #include <fstream>
 namespace osl
 {
@@ -39,7 +38,7 @@ namespace osl
       SimpleState const initialState;
     public:
       static const size_t maxMoves=256;
-      KisenFile(string fileName);
+      KisenFile(const std::string& fileName);
       size_t size() const{ return numberOfGames; }
       SimpleState const& getInitialState() const{ return initialState; }
       vector<Move> getMoves(size_t index);

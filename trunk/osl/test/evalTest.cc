@@ -82,7 +82,7 @@ void evalTest::testShow(){
   }
 }
 
-static void testFileConsistent(string const& fileName){
+static void testFileConsistent(std::string const& fileName){
   //  std::cout << "testFileConsistent(" << fileName << ")" << std::endl;
   Record rec=CsaFile(fileName).getRecord();
   EvalHashEffectState eState(rec.getInitialState());
@@ -95,7 +95,7 @@ static void testFileConsistent(string const& fileName){
 void evalTest::testConsistent(){
   std::ifstream ifs("../data/kifdat/FILES");
   CPPUNIT_ASSERT(ifs);
-  string fileName;
+  std::string fileName;
   for(int i=0;i<100 && (ifs >> fileName) ; i++){
     if(fileName == "") 
       break;
@@ -161,7 +161,7 @@ void evalTest::testBug(){
 
 
 static 
-void testIsEvalValueConsistent(string const& fileName){
+void testIsEvalValueConsistent(std::string const& fileName){
   Record rec=CsaFile(fileName).getRecord();
   EvalHashEffectState eState(rec.getInitialState());
   vector<osl::Move> moves=rec.getMoves();
@@ -192,7 +192,7 @@ void evalTest::testIsEvalValueConsistent()
 {
   std::ifstream ifs("../data/kifdat/FILES");
   CPPUNIT_ASSERT(ifs);
-  string fileName;
+  std::string fileName;
   for(int i=0;i<100 && (ifs >> fileName); i++){
     if(fileName == "") 
       break;
@@ -208,7 +208,7 @@ void evalTest::testDoUndoMove(){
   int count=100;
   if (isShortTest)
     count=10;
-  string fileName;
+  std::string fileName;
   while((ifs >> fileName) && (++i<count)) {
     if(fileName == "") 
       break;

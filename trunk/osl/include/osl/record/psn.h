@@ -4,7 +4,7 @@
 #define _PSN_H
 
 #include "osl/move.h"
-#include "osl/stl/string.h"
+#include <string>
 namespace osl
 {
   class SimpleState;
@@ -16,12 +16,12 @@ namespace osl
      */
     namespace psn
     {
-      Move strToMove(const string&, const SimpleState&);
-      Position strToPos(const string&);
+      Move strToMove(const std::string&, const SimpleState&);
+      Position strToPos(const std::string&);
       Ptype charToPtype(char);
 
-      string show(Move);
-      string show(Position);
+      std::string show(Move);
+      std::string show(Position);
       char show(Ptype);
     }
   } // record

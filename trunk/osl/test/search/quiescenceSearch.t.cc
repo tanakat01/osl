@@ -357,7 +357,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
 }
 
 static int error_count = 0;
-static void testIsEvalValueConsistent(string const& fileName)
+static void testIsEvalValueConsistent(std::string const& fileName)
 {
   Record rec=CsaFile(fileName).getRecord();
   NumEffectState state(rec.getInitialState());
@@ -405,7 +405,7 @@ void QuiescenceSearchTest::testEquality()
 {
   std::ifstream ifs("../data/kifdat/FILES");
   CPPUNIT_ASSERT(ifs);
-  string fileName;
+  std::string fileName;
   for(int i=0;i<100 && (ifs >> fileName); i++){
     if(fileName == "") 
       break;

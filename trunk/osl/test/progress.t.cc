@@ -32,13 +32,13 @@ void ProgressTest::testConsistent()
   int max=100;
   if (isShortTest)
       max=10;
-  string fileName;
+  std::string fileName;
   int i=0;
   while((ifs >> fileName) && (++i<max)) 
   {
     if (! isShortTest)
       std::cerr << fileName << " ";
-    string fullFileName = "../data/kifdat/";
+    std::string fullFileName = "../data/kifdat/";
     fullFileName += fileName;
 
     Record rec=CsaFile(fullFileName).getRecord();

@@ -356,8 +356,7 @@ check_mate_done:
     if (! tryNext)
     {
       assert(bestMove.validMove());
-      assert(((! base_t::isWinValue(alt(P),maxVal))
-	      || (history.dump(), std::cerr << bestMove << " " << maxVal << "\n", 0)));
+      assert((! base_t::isWinValue(alt(P),maxVal)));
       if (base_t::isWinValue(alt(P),maxVal))
 	goto move_generation_failure;
       goto register_table;

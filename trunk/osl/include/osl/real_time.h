@@ -1,6 +1,6 @@
 #ifndef _REAL_TIME_H
 #define _REAL_TIME_H
-#include "osl/stl/string.h"
+#include <string>
 #include <sys/time.h>
 #include <stdexcept>
 #include <cassert>
@@ -86,7 +86,7 @@ namespace osl
       return ret;
     }
 
-    string getEnd() const;
+    std::string getEnd() const;
   };
 }
 
