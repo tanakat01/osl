@@ -16,17 +16,11 @@ namespace osl
     /**
      * 既に王手がかかっているときに逃げる手を生成する
      */
-    struct KingEscape : public FixedProbabilityCategory
+    struct KingEscape : public StandardProbabilityCategory
     {
-      static const ProbabilityType probType = FIXED;
-      static FixedValueTable probTable; // 200; 
+      static PieceValueTable probTable;
       static const char *getName() { return "KingEscape"; }
-      static const bool cutIfGenerate = true;
-#if 0
-      static bool isInCategory(const CategoryEnv& env, Move move)
-      {
-      }
-#endif
+      static const bool isKingEscape = true;
       static void generate(const CategoryEnv& env, MoveVector& out)
       {
 	const Player player = env.state->getTurn();

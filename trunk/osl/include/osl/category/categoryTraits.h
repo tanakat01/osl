@@ -32,7 +32,7 @@ namespace osl
        *
        * 王手回避，詰将棋など．default は false
        */
-      static const bool cutIfGenerate = false;
+      static const bool isKingEscape = false;
       /** 
        * 先に使うカテゴリに当てはまっていたら使わない
        *
