@@ -16,7 +16,7 @@ namespace osl
      */
     class RecordStack
     {
-      static const int SEARCH_DEPTH_MAX = 64;
+      static const int SEARCH_DEPTH_MAX = 128;
       FixedCapacityVector<SimpleHashRecord**, SEARCH_DEPTH_MAX> data;
       static SimpleHashRecord *null_record;
     public:
