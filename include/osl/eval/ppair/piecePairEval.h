@@ -120,6 +120,11 @@ namespace osl
 	  return adjustPairs(state, old_index, indexVictim, 
 			     new_index, indexCaptured);
 	}
+	/**
+	 * 関係の値をPiece 毎の価値に変換する.
+	 * - 駒Aの価値は r(A,A) + \sum_B(r(A+B)/2)
+	 * - 但し，A,Bのどちらか(のみ)玉の時には，玉でない方に関係の点数を集める
+	 */
 	static void setValues(const SimpleState&, container::PieceValues&);
       };
 

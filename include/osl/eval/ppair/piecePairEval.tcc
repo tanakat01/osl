@@ -6,6 +6,7 @@
 #include "osl/eval/ppair/piecePairEval.h"
 #include "osl/eval/ppair/piecePairAssert.h"
 #include "osl/container/pieceValues.h"
+#include "osl/pieceTable.h"
 
 template <class Table>
 osl::eval::ppair::
@@ -75,14 +76,23 @@ setValues(const SimpleState& state, container::PieceValues& values)
   values.fill(0);
   // 速度は無視
   for (int i=0; i<Piece::SIZE; i++) {
+    const bool i_is_king = (Piece_Table.getPtypeOf(i) == KING);
     for (int j=0; j<Piece::SIZE; j++) {
       if (i==j)
 	continue;
+      const bool j_is_king = (Piece_Table.getPtypeOf(j) == KING);
       
       const int relation_value = Table::Table.valueOf
 	(PiecePairIndex::indexOfPieceNum(state, i), 
 	 PiecePairIndex::indexOfPieceNum(state, j));
-      values[i] += relation_value;
+      if (i_is_king && (! j_is_king))
+      {
+	values[j] += relation_value;
+      }
+      else
+      {
+	values[i] += relation_value;
+      }
     }
   }
   for (int i=0; i<Piece::SIZE; i++) 
