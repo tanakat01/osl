@@ -26,6 +26,22 @@ namespace osl
 	  record->distance = parent->distance+1;
 	}
       }
+      /**
+       * keyBefore と pathBefore に nextMove を指した後のものにしてから
+       * record を確保する
+       */
+      template <class Table>
+      static
+      void allocateRecord(Move nextMove, 
+			  CheckHashRecord*& record, Table& table, 
+			  const HashKey& keyBefore, 
+			  const PathEncoding& pathBefore,
+			  CheckHashRecord *parent)
+      {
+	return allocateRecord(record, table, 
+			      keyBefore.newHashWithMove(nextMove), 
+			      PathEncoding(pathBefore, nextMove), parent);
+      }
     };
 
   } // namespace checkmate

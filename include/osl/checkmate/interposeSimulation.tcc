@@ -108,8 +108,7 @@ proofSibling(State& state, PathEncoding& path, CheckHashRecord *record,
       if (! p->record)
       {
 	CheckTableUtil::allocateRecord
-	  (p->record, table, state.getHash().newHashWithMove(p->move), 
-	   PathEncoding(path, p->move), record);
+	  (p->move, p->record, table, state.getHash(), path, record);
       }
       const bool result =
 	proof(state, path, table, *p, guide.record);
