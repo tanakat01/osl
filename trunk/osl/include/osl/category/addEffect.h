@@ -27,6 +27,7 @@ namespace osl
       getIndexIf(const CategoryEnv& env, Move move, Ptype target, 
 		 int pieceValue)
       {
+	const Player opponent = alt(env.state->getTurn());
 	for (int num=ptypeTable.getIndexMin(target);
 	     num<ptypeTable.getIndexLimit(target);
 	     ++num)
@@ -34,12 +35,14 @@ namespace osl
 	  const Piece p=env.state->getPieceOf(num);
 	  if (isPiece(p) 
 	      && isOnBoard(p) 
-	      && (getOwner(p)==alt(env.state->getTurn())) 
+	      && (getOwner(p)==opponent) 
 	      && env.state->hasEffectFromTo(getPtypeO(move),getTo(move),
 					    getPosition(p)))
 	  {
-	    const size_t index = probTable.getIndex(target,getPtype(move),
-						    pieceValue);
+	    const bool supported 
+	      = env.state->hasEffectBy(opponent, getPosition(p));
+	    const size_t index = 
+	      probTable.getIndex(target, supported, getPtype(move), pieceValue);
 	    return std::make_pair(true,index);
 	  }
 	}
@@ -98,10 +101,13 @@ namespace osl
 	if (env.state->hasEffectFromTo(getPtypeO(move),getTo(move),
 				       getTo(env.history->lastMove())))
 	{
-	  const Ptype target = getPtype(env.history->lastMove());
-	    const size_t index 
-	      = probTable.getIndex(target,getPtype(move), pieceValue);
-	    return std::make_pair(true,index);
+	  const Move lastMove = env.history->lastMove();
+	  const Ptype target = getPtype(lastMove);
+	  const bool supported 
+	    = env.state->hasEffectBy(alt(getPlayer(lastMove)),getTo(lastMove));
+	  const size_t index 
+	    = probTable.getIndex(target, supported,getPtype(move), pieceValue);
+	  return std::make_pair(true,index);
 	}
 	return std::make_pair(false,0u);
       }

@@ -60,11 +60,10 @@ namespace osl
     };
 
     /**
-     * 直前の駒による(openでない)attackをかけられた駒が動く.
+     * 直前の駒による attack をかけられた駒が動く.
      * FIXME: 
      * - isInCategory では逃げているかどうかはチェックしていない
      * - 本当は直前の攻撃が深刻かどうかを取り返し値を見て評価すべき
-     * - とりあえず Escape の表を借りている
      */
     struct ImmediateEscape : public TableProbabilityCategory
     {
@@ -78,11 +77,14 @@ namespace osl
 	if (getFrom(move)==OFFBOARD) 
 	  return std::make_pair(false,0u);
 	const Move lastMove=env.history->lastMove();
-	if (env.state->pieceHasEffectTo(env.state->getPieceOnBoard(getTo(lastMove)),
-					getFrom(move)))
+	if (env.state->pieceHasEffectTo
+	    (env.state->getPieceOnBoard(getTo(lastMove)), getFrom(move)))
 	{
+	  const bool supported 
+	    = env.state->hasEffectBy(env.state->getTurn(), getTo(lastMove));
 	  const size_t index = 
-	    probTable.getIndex(getPtype(move), getPtype(lastMove), pieceValue);
+	    probTable.getIndex(getPtype(move), supported,
+			       getPtype(lastMove), pieceValue);
 	  return std::make_pair(true,index);
 	}
 	return std::make_pair(false,0u);

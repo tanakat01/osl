@@ -39,7 +39,10 @@ generate(const CategoryEnv& env, MoveLogProbVector& out, int *indices)
       computeDiffAfterMoveForRP(*env.state, moves[i]);
     if (pieceValue < pieceValueLimit)
       continue;
-    const size_t index = probTable.getIndex(target,getPtype(moves[i]),pieceValue);
+    const bool supported 
+      = env.state->hasEffectBy(alt(getPlayer(lastMove)),getTo(lastMove));
+    const size_t index = 
+      probTable.getIndex(target,supported, getPtype(moves[i]),pieceValue);
     const int prob = probTable[index];
     if (prob <= env.limit)
     {

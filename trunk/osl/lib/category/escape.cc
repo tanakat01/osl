@@ -129,8 +129,10 @@ struct osl::category::ImmediateEscape::PositionAction
       {
 	const int diff = PieceEval::
 	  computeDiffAfterMoveForRP(*state, moves[i]);
+	const bool supported 
+	  = state->hasEffectBy(state->getTurn(), attackFrom);
 	const size_t index = 
-	  probTable.getIndex(getPtype(p), getPtype(attacker), diff);
+	  probTable.getIndex(getPtype(p), supported, getPtype(attacker), diff);
 	const int prob = probTable[index];
 	if (prob <= limit)
 	{
