@@ -404,6 +404,76 @@ namespace osl {
       }//generate
     };
 
+    /**
+     * 通常使う関数より遥かに少ない手を生成する
+     * 次の手を生成する
+     *  - 王に迫る可能性のある手(8近傍)
+     *  - 取る手
+     */
+    struct
+    GetVeryLimitedAttackMoves// : public NtesukiAttackMoveGenerator
+    {
+      bool verbose;
+      unsigned int allMovesCount, reducedMovesCount;
+
+      GetVeryLimitedAttackMoves(bool verbose = false)
+	: verbose(verbose), allMovesCount(0u), reducedMovesCount(0u)
+      {
+      }
+
+      ~GetVeryLimitedAttackMoves();
+
+      template <Player P>
+      void generate(const ntesuki_ng_state_t& state,
+		    osl::MoveVector& moves,
+		    osl::Position lastTo,
+		    int passLeft
+		    )
+      {
+	assert (state.getTurn() == P);
+	if (0 == passLeft)
+	{
+	  getCheckMoves (state, moves);
+	  return;
+	}
+
+	MoveVector all_moves;
+	LegalMoves::generate(state, all_moves);
+
+	allMovesCount += all_moves.size();
+
+	const Position opKingPosition =
+	  state.getKingPosition (alt(state.getTurn ()));
+
+	for (unsigned int i=0; i<all_moves.size(); ++i)
+	{
+	  const Move m = all_moves[i];
+	  const Position from = m.from();
+      
+	  if (Neighboring8::hasEffectFromNeighboring8(state,
+						      m.ptypeO(),
+						      m.to(),
+						      opKingPosition))
+	  {
+	    ++reducedMovesCount;
+	    moves.push_back(m);
+	  }
+	  else
+	  {
+	    const Position to = m.to();
+	    const Piece atTo = state.getPieceOnBoard (to);
+	    
+	    if ((atTo.isPiece())
+		&& (atTo.owner() == alt (state.getTurn ())))
+	    {
+	      ++reducedMovesCount;
+	      moves.push_back(m);
+	    }
+	  }
+	}//for each move in all_moves
+      }//generate
+    };
+
     /* ----------------------------------------------------------------------
      * DEFENSE
      * ----------------------------------------------------------------------
