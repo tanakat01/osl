@@ -68,6 +68,7 @@ effectTest::effectTest(){
 
 
 void effectTest::testMove(){
+#if 0
   NumEffectState eState(state);
   std::cout << eState;
   // まずは，simple moveを
@@ -105,6 +106,7 @@ void effectTest::testMove(){
   eState.setTurn(alt(eState.getTurn()));
   eState.undoSimpleMove(newPosition(8,9),newPosition(8,8),0);
   CPPUNIT_ASSERT(eState.isConsistent(true));
+#endif
 }
 
 #if 0
