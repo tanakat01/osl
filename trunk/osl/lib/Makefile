@@ -57,9 +57,7 @@ OBJS = 	generateAddEffectMoves.o generateAllMoves.o generateEscapeMoves.o genera
 	simpleCheckHashTable.o soma.o compositEvalHashEffectState.o\
 	limitToCheckCount.o checkmateSearcher.o \
 	captureEscapeMoveGen.o otherMoveGen.o tableAnalyzer.o  \
-	boardEffectState.o doUndoMoveLock.o pieceVector.o 
-# cvs add をお願いします
-# proofDisProof.o
+	boardEffectState.o pieceVector.o proofDisProof.o
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
 # by kaneko@graco.c.u-tokyo.ac.jp
