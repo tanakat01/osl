@@ -40,7 +40,8 @@ visit(const HashKey& key, int limit,
   const MoveLogProb& bestMove = record->bestMove;
   if (! moves.empty())
   {
-    writer->showNode(key.isPlayerOfTurn(BLACK), record, limit, false);
+    writer->showNode(key.isPlayerOfTurn(BLACK), record, limit, 
+		     LogWriter::NORMAL);
     for (MoveLogProbSet::const_iterator p=moves.begin();
 	 p!=moves.end(); ++p)
     {
@@ -55,7 +56,8 @@ visit(const HashKey& key, int limit,
   }
   else
   {
-    writer->showNodeQuiescence(key.isPlayerOfTurn(BLACK), record, limit, false);
+    writer->showNodeQuiescence(key.isPlayerOfTurn(BLACK), record, limit, 
+			       LogWriter::NORMAL);
 #if 0
     const QuiescenceRecord& qrecord = record->qrecord;
     for (size_t i=0; i<qrecord.moves.size(); ++i)
@@ -81,7 +83,8 @@ visitQuiescence(const HashKey& key, int id,
   assert(move);
   if (from) 
     writer->showArc(from, record, MoveLogProb(move,id), false);
-  writer->showNodeQuiescence(key.isPlayerOfTurn(BLACK), record, 0, false);
+  writer->showNodeQuiescence(key.isPlayerOfTurn(BLACK), record, 0, 
+			     LogWriter::NORMAL);
 
   const QuiescenceRecord& qrecord = record->qrecord;
   for (size_t i=0; i<qrecord.moves.size(); ++i)
@@ -114,7 +117,8 @@ analyze(const HashKey& root, int limit, const Move *first, const Move *last) con
   const SimpleHashRecord *record = table.find(root);
   if (! record) 
     return;
-  writer->showNode(root.isPlayerOfTurn(BLACK), record, limit, true);
+  writer->showNode(root.isPlayerOfTurn(BLACK), record, limit, 
+		   LogWriter::IMPORTANT);
   HashKey key = root;
   for (; first != last; ++first) 
   {
@@ -132,7 +136,8 @@ analyze(const HashKey& root, int limit, const Move *first, const Move *last) con
     }
     writer->showArc(record, nextRecord, ml, true);
     record = nextRecord;
-    writer->showNode(key.isPlayerOfTurn(BLACK), record, limit, true);
+    writer->showNode(key.isPlayerOfTurn(BLACK), record, limit,
+		     LogWriter::IMPORTANT);
   }
 
   analyze(root, limit);

@@ -24,8 +24,14 @@ osl::search::analyzer::DotWriter::
 }
 
 void osl::search::analyzer::DotWriter::
+showComment(const char *line) const
+{
+  os << "// " << line << "\n";
+}
+
+void osl::search::analyzer::DotWriter::
 showNode(bool blackTurn, const SimpleHashRecord *record,
-	 int limit, bool important) const
+	 int limit, NodeType type) const
 {
   if (written->find(record) != written->end())
     return;
@@ -62,10 +68,17 @@ showNode(bool blackTurn, const SimpleHashRecord *record,
 #endif
   }
   const char *color = 0;
-  if (important)
+  switch (type)
+  {
+  case IMPORTANT:
     color = "blue";
-  else
+    break;
+  case ABNORMAL:
+    color = "magenta";
+    break;
+  default:
     color = (bound == 2) ? "red" : "black";
+  }
   std::stringstream bestMove;
   csaShow(bestMove, record->bestMove.getMove());
 #ifndef BOOST_FORMAT_BUG
@@ -82,7 +95,7 @@ showNode(bool blackTurn, const SimpleHashRecord *record,
 // TODO: 選手権後に showNode と共通部分をまとめる
 void osl::search::analyzer::DotWriter::
 showNodeQuiescence(bool blackTurn, const SimpleHashRecord *record,
-		   int limit, bool important) const
+		   int limit, NodeType type) const
 {
   if (written->find(record) != written->end())
     return;
@@ -120,10 +133,17 @@ showNodeQuiescence(bool blackTurn, const SimpleHashRecord *record,
 #endif
   }
   const char *color = 0;
-  if (important)
+  switch (type)
+  {
+  case IMPORTANT:
     color = "blue";
-  else
-    color = (bound == 2) ? "magenta" : "cyan";
+    break;
+  case ABNORMAL:
+    color = "magenta";
+    break;
+  default:
+    color = (bound == 2) ? "burlywood" : "cyan";
+  }
 #ifndef BOOST_FORMAT_BUG
   os << (boost::format("N%x [label=\"l=%d\\n%s\",color=%s,shape=box]\n")
 	 % record % limit % range.str() 

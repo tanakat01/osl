@@ -15,10 +15,12 @@ public:
   {
     search::SimpleHashRecord record;
     const int limit = 100;
+    const int value = 300;
     CPPUNIT_ASSERT_EQUAL(false, record.hasLowerBound(limit));
     CPPUNIT_ASSERT_EQUAL(false, record.hasUpperBound(limit));
 
     record.lowerLimit = limit;
+    record.lowerBound = value;
     CPPUNIT_ASSERT_EQUAL(true, record.hasLowerBound(limit));
     CPPUNIT_ASSERT_EQUAL(false, record.hasUpperBound(limit));
     
@@ -27,12 +29,19 @@ public:
     CPPUNIT_ASSERT_EQUAL(false, record.hasAbsoluteUpperBound(BLACK, limit));
     CPPUNIT_ASSERT_EQUAL(true, record.hasAbsoluteUpperBound(WHITE, limit));
 
+    CPPUNIT_ASSERT_EQUAL(value, record.absoluteLowerBound(BLACK));
+    CPPUNIT_ASSERT_EQUAL(value, record.absoluteUpperBound(WHITE));
+
     record.lowerLimit = 0;
     record.upperLimit = 100;
+    record.upperBound = -value;
     CPPUNIT_ASSERT_EQUAL(false, record.hasAbsoluteLowerBound(BLACK, limit));
     CPPUNIT_ASSERT_EQUAL(true, record.hasAbsoluteLowerBound(WHITE, limit));
     CPPUNIT_ASSERT_EQUAL(true, record.hasAbsoluteUpperBound(BLACK, limit));
     CPPUNIT_ASSERT_EQUAL(false, record.hasAbsoluteUpperBound(WHITE, limit));
+
+    CPPUNIT_ASSERT_EQUAL(-value, record.absoluteLowerBound(WHITE));
+    CPPUNIT_ASSERT_EQUAL(-value, record.absoluteUpperBound(BLACK));
   }
 };
 
