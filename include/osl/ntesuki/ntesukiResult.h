@@ -6,7 +6,11 @@
 namespace osl{
   namespace ntesuki{
     /**
-     * 
+     * n ºÍ§π§≠§Ú√µ∫˜§∑§ø∑Î≤Ã§Ú ›¬∏§∑§∆§™§Ø§ø§·§Œ∑ø.
+     * - NTESUKI_YES §œ nºÍ§π§≠§¨§¢§Î§≥§»§¨§Ô§´§√§∆§§§ÎæÏπÁ°•
+     * - NTESUKI_NO nºÍ§π§≠§¨§ §§§≥§»§¨§Ô§´§√§∆§§§ÎæÏπÁ°•
+     * - §Ω§Ï∞ ≥∞§œ NTESUKI_UNKNOWN(d) §«°§§≥§≥§´§Èøº§µ d §Œ
+     *   √µ∫˜§Úπ‘§√§ø∑Î≤Ã°§nºÍ§π§≠§ŒÕ≠Ãµ§Ú»Ω Ã§«§≠§ §´§√§øæÏπÁ
      */
     enum NtesukiResult
     {
@@ -17,6 +21,11 @@ namespace osl{
       NTESUKI_MAX = 1000
     };
 
+    /**
+     * øº§µ depth §Úºı§±§»§Í°§NTESUKI_UNKNOWN(depth) §Ú ÷§π
+     * @param depth - øº§µ
+     * @return - NTESUKI_UNKNOWN(depth)
+     */
     static NtesukiResult newNtesukiUnkown (int depth)
     {
       assert(depth >= 0);
@@ -25,23 +34,40 @@ namespace osl{
       return static_cast<NtesukiResult>(depth + NTESUKI_UNKNOWN_MIN);
     }
 
+    /**
+     * Õø§®§È§Ï§ø NtesukiResult §¨ NTESUKI_UNKNOWN §«§¢§Î§´§Ú»Ω Ã§π§Î
+     * @param nr - »Ω Ã§∑§ø§§ NtesukiResult
+     * @return - »Ω Ã§Œ∑Î≤Ã
+     */
     static bool isUnknown (NtesukiResult nr)
     {
       assert(nr <= NTESUKI_MAX);
       //return nr >= NTESUKI_UNKNOWN_MIN && nr <= NTESUKI_UNKNOWN_MAX;
       /*
-       * $B2<$N$h$&$K=q$1$P!$Hf3S$,0l2s$G:Q$`(B
+       * ≤º§Œ§Ë§¶§ÀΩÒ§±§–°§»Ê≥”§¨∞Ï≤Û§«∫—§‡
        */
       return static_cast<unsigned int>(nr - NTESUKI_UNKNOWN_MIN)
 	<= static_cast<unsigned int>(NTESUKI_UNKNOWN_MAX - NTESUKI_UNKNOWN_MIN);
     }
 
+    /**
+     * Õø§®§È§Ï§ø NTESUKI_UNKNOWN(d) §Œ d §Ú ÷§π.
+     * NTESUKI_YES §‰ NTESUKI_NO §œÕø§®§∆§œ§ §È§ §§°•
+     * @param nr - NTESUKI_UNKNOWN(d)
+     * @return - d
+     */
     static int getDepth (NtesukiResult nr)
     {
       assert(isUnknown(nr));
       return nr - NTESUKI_UNKNOWN_MIN;
     }
 
+    /**
+     * NtesukiResult §ÚΩ–Œœ§π§Î
+     * @param os - Ω–Œœ§∑§ø§§ stream
+     * @param nr - Ω–Œœ§∑§ø§§ NtesukiResult
+     * @return - os §Ú ÷§π
+     */
     std::ostream& operator<<(std::ostream& os, NtesukiResult nr);
   }
 }
