@@ -20,7 +20,7 @@
 
 #define DFPN_NTESUKI_DEBUG 0
 //#define GHI
-#define GHI0
+//#define GHI0
 
 namespace osl
 {
@@ -600,9 +600,16 @@ namespace osl
 	{
 	  if (verbose) std::cerr << "passlimit\t" << passLimit << std::endl;
 	  assert (!record->isVisited());
-	  assert (P == state.getTurn());
-	  //!!!POSSIBLE BUG?
-	  attack<P>(PROOF_LIMIT / 2 - 1, DISPROOF_LIMIT / 2 - 1, passLimit, OFFBOARD);
+	  if (P == state.getTurn())
+	  {
+	    //!!!POSSIBLE BUG?
+	    attack<P>(PROOF_LIMIT / 2 - 1, DISPROOF_LIMIT / 2 - 1, passLimit, OFFBOARD);
+	  }
+	  else//P != state.getTurn()
+	  {
+	    //!!!POSSIBLE BUG?
+	    defense<PlayerTraits<P>::opponent >(PROOF_LIMIT / 2 - 1, DISPROOF_LIMIT / 2 - 1, passLimit, OFFBOARD);
+	  }
 	  if (isCheckmateSuccess(result)) return passLimit;
 	}
 	assert (passLimit == maxPass);
