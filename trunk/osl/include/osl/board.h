@@ -123,6 +123,7 @@ namespace osl {
 	    1<=slowGetY(pos) && slowGetY(pos) <=9);
   }
   
+
   inline bool isValid(const Position pos){
     return static_cast<int>(pos)==0 ||
       isOnBoard(pos);
@@ -148,6 +149,14 @@ namespace osl {
   static inline Position onBoardMax(){ return newPosition(9,9);}
   static inline Position onBoardMin(){return newPosition(1,1);}
   
+  /**
+   * posがONBOARD_MINとONBOARD_MAXの間にある
+   */
+  inline bool isOnBoardRegion(const Position pos){
+    return static_cast<unsigned int>(pos-onBoardMin()) <=
+      static_cast<unsigned int>(onBoardMax()-onBoardMin());
+  }
+
   static inline Position& operator++(Position& pos){
     pos=static_cast<Position>(static_cast<int>(pos)+1);
     return pos;
@@ -209,7 +218,7 @@ namespace osl {
   }
 
   inline int getY(Offset offset){
-    return ((static_cast<int>(offset)+(8*BOARD_WIDTH+8))/17)-9;
+    return ((static_cast<int>(offset)+(8*BOARD_WIDTH+8))/17)-8;
   }
 
   template<Player P>
