@@ -62,8 +62,12 @@ void effectTest::testShow(){
       ptypeOToEffectPass.getEffectPass(ptypeO) << std::endl;
   }
 }
+typedef EffectState<BitSimpleState,NumBitmapEffectTable<BitSimpleState> > NumEffectState;
+typedef EffectState<BitSimpleState,RotBitmap<BitSimpleState> > RotEffectState;
+//typedef EffectState<BitSimpleState,RotBitmap1> RotEffectState1;
+
 void effectTest::testMove(){
-  EffectState<BitSimpleState,NumBitmapEffectTable> eState(state);
+  NumEffectState eState(state);
   std::cout << eState;
 #if 0
   // まずは，simple moveを
@@ -114,9 +118,6 @@ void effectTest::testMove(){
 #endif
 }
 
-typedef EffectState<BitSimpleState,NumBitmapEffectTable> NumEffectState;
-typedef EffectState<BitSimpleState,RotBitmap> RotEffectState;
-//typedef EffectState<BitSimpleState,RotBitmap1> RotEffectState1;
 
 static void testFile(const std::string& fileName){
   //  std::cout << "testFile(" << fileName << ")" << std::endl;
