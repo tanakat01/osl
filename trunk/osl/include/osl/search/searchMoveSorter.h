@@ -33,6 +33,8 @@ namespace osl
     
       void insert(const pair_t&);
       void insert(typename base_t::iterator hint, const pair_t&);
+      void insert(typename base_t::iterator first, 
+		  typename base_t::iterator last);
       void erase(typename base_t::iterator first, typename base_t::iterator last);
       void clear();
       void swap(SearchMoveSorter& o);

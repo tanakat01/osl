@@ -246,7 +246,7 @@ computeBestMoveOfPlayer(int limit)
   if (base_t::validTableMove(state, best_move_in_table.moveLogProb(), limit))
   {
     SearchMove trying_move = best_move_in_table;
-    trying_move.setLogProbAtMost(Probabilities::TableMove+3);
+    trying_move.setLogProbAtMost(Probabilities::TableMove);
 
     int val = base_t::minusInfty(P);
 
@@ -425,17 +425,19 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
     examineMoves<P>("high fail", currentVal, limit,
 		    moves_maybe_beyond_f, lower_moves, higher_moves);
   }
-#if 0
-  // 効果不明
+
   triageMovesSpeculatively<P>(higher_moves, limit);
-#endif  
+
   while (higher_moves.size() > 1)
   {
     if (base_t::table->isVerbose())
-      higher_moves.dump(5);
+    {
+      std::cerr << "higher " << higher_moves.size() << "\n";
+      higher_moves.dump(3);
+    }
     typename SearchMoveSorter<P>::iterator p = higher_moves.begin();
-    int bestValue = p->first;
-    if (base_t::isWinValue(P, bestValue))
+    int best_value = p->first;
+    if (base_t::isWinValue(P, best_value))
     {
       // 十分高ければもうどの手でも良い(現在は詰みを見つけたとき)
       break;
@@ -445,19 +447,19 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
     next_jobs.insert(*p);
     while (++p != higher_moves.end())
     {
-      threshold = bestValue + eval::delta(P);
+      threshold = best_value + eval::delta(P);
 
       const SearchMove *target = p->second;
       SearchMove move_to_try = *target;
       if (higher_moves.size() <= 3)
 	move_to_try.setLogProbAtMost(Probabilities::ReSearch);
 
-      int val,maxVal=threshold-eval::delta(P);
-      if (testMove<P>(move_to_try, val, maxVal, limit))
+      int val,max_value=threshold-eval::delta(P);
+      if (testMove<P>(move_to_try, val, max_value, limit))
       {
-	bestValue = val;
+	best_value = val;
 	next_jobs.insert(std::make_pair(val, target)); // トップ交替
-	if (base_t::isWinValue(P, bestValue))
+	if (base_t::isWinValue(P, best_value))
 	{
 	  // 十分高ければもうどの手でも良い(現在は詰みを見つけたとき)
 	  break;
@@ -467,11 +469,11 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
     higher_moves.swap(next_jobs);
   }
   const SearchMove *best_move = higher_moves.begin()->second;
-  const int bestValue = higher_moves.begin()->first;
+  const int best_value = higher_moves.begin()->first;
   assert(limit >= 0);
   if (record)
   {
-    base_t::recordLowerBound(P, record, limit, *best_move, bestValue);
+    base_t::recordLowerBound(P, record, limit, *best_move, best_value);
     assert(record->bestMove().getMove() == best_move->getMove());
   }
 
@@ -482,7 +484,7 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
 /**
  * 新たな閾値を与えて higher_moves を絞る.
  * ちまちま選別すると遅いので大雑把に閾値をあげていき，
- * upperbound が定まってから真面目に行う
+ * upperbound が定まってから真面目に選別
  */
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
@@ -491,30 +493,35 @@ triageMovesSpeculatively(SearchMoveSorter<P>& higher_moves, int limit)
 {
   while (higher_moves.size() > 1)
   {
-    if (base_t::table->isVerbose())
-      higher_moves.dump(5);
-
     SearchMoveSorter<P> next_jobs;
     typename SearchMoveSorter<P>::iterator p = higher_moves.begin();
-    int bestValue = p->first;
-    while (p != higher_moves.end())
+    const int best_value = p->first;
+    threshold = (best_value + Eval::captureValue(newPtypeO(alt(P),PAWN))/2 
+		 + eval::delta(P));
+
+    if (base_t::table->isVerbose())
     {
-      threshold = bestValue + eval::delta(P)*Eval::pawnValue() + eval::delta(P);
-      
-      SearchMove *move_to_try = p->second; // copy
+      std::cerr << "triage " << higher_moves.size() << " " << threshold << "\n";
+      higher_moves.dump(3);
+    }
+    next_jobs.insert(*p);	// 最初の手は試さずにいれる
+    while (++p != higher_moves.end())
+    {
+      const SearchMove *target = p->second;
+      SearchMove move_to_try = *target;
       if (higher_moves.size() <= 3)
-	move_to_try->setLogProbAtMost(Probabilities::ReSearch);
+	move_to_try.setLogProbAtMost(Probabilities::ReSearch);
 
       int val;
-      int maxVal=threshold-eval::delta(P);
-      if (testMove<P>(*move_to_try, val, maxVal, limit))
+      int max_value=threshold-eval::delta(P);
+      if (testMove<P>(move_to_try, val, max_value, limit))
       {
-	bestValue = val;
-	next_jobs.insert(std::make_pair(val, move_to_try)); // 閾値更新
+	next_jobs.insert(std::make_pair(val, target)); // 閾値更新
+	next_jobs.insert(++p, higher_moves.end());
+	break;
       }
-      ++p;
     }
-    if (next_jobs.empty())
+    if (next_jobs.size() <= 1)
       return;
     
     higher_moves.swap(next_jobs);
@@ -524,11 +531,11 @@ triageMovesSpeculatively(SearchMoveSorter<P>& higher_moves, int limit)
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
 bool osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
-testMove(const SearchMove& move, int& val, int& maxVal, int limit)
+testMove(const SearchMove& move, int& val, int& max_value, int limit)
 {
   assert(P == move.getMove().player());
   assert(P == state.getTurn());
-  assert(eval::betterThan(P, threshold,maxVal));
+  assert(eval::betterThan(P, threshold,max_value));
   assert(threshold % 2);
   assert(! base_t::isWinValue(BLACK, threshold));
   assert(! base_t::isWinValue(WHITE, threshold));
@@ -538,9 +545,9 @@ testMove(const SearchMove& move, int& val, int& maxVal, int limit)
     throw misc::NoMoreTime();
 
   val = memory_tester.template nullWindowSearch<P>(threshold, move, limit);
-  if (eval::betterThan(P, val,maxVal))
+  if (eval::betterThan(P, val,max_value))
   {
-    maxVal = val;
+    max_value = val;
     if (eval::betterThan(P, val,threshold))
       return true;
     // fall thru
