@@ -147,10 +147,9 @@ computeBestMoveOfPlayer(int limit)
   if (record_in_table)
   {
     best_move_in_table = record->bestMove();
-    int tableVal;
-    if (NullWindowUtil<P,base_t>::isOutOfWindow(*record, limit, 
-						NullWindow(threshold), 
-						tableVal, base_t::recorder))
+    int table_value;
+    if (NullWindowUtil<P,base_t,false>::isOutOfWindow
+	(*record, limit, NullWindow(threshold), table_value, base_t::recorder))
       return best_move_in_table.getMove();
   }
 

@@ -118,11 +118,11 @@ namespace osl
 	{
 	}
 	/** @return cut できるか */
-	bool searchWithMove(const SearchMove& ml, int& maxVal, 
-			    SearchMove& bestMove) const
+	bool searchWithMove(const SearchMove& ml, int& max_value, 
+			    SearchMove& best_move) const
 	{
 	  return (*searcher).template
-	    alphaBetaSearch<P>(ml, abWindow, maxVal, bestMove);
+	    alphaBetaSearch<P>(ml, abWindow, max_value, best_move);
 	}
 	static const bool isBestMoveExtension = false;
 	AlphaBetaWindow& window() const { return abWindow; }
@@ -135,18 +135,18 @@ namespace osl
 	    isOutOfWindow(record, limit, abWindow, val, recorder);
 	}
 	void recordToTable(Player p, SimpleHashRecord *record, int limit, 
-			   const SearchMove& bestMove, int val) const
+			   const SearchMove& best_move, int val) const
 	{
 	  assert(P == p);
 	  assert(record);
 	  assert(limit >= 0);
 	  if (EvalTraits<P>::betterThan(abWindow.beta(), val))
 	  {
-	    searcher->recordUpperBound(P, record, limit, bestMove, val);
+	    searcher->recordUpperBound(P, record, limit, best_move, val);
 	  }
 	  if (EvalTraits<P>::betterThan(abWindow.alpha(), val))
 	  {
-	    searcher->recordLowerBound(P, record, limit, bestMove, val);
+	    searcher->recordLowerBound(P, record, limit, best_move, val);
 	  }
 	}
       };
@@ -189,7 +189,7 @@ namespace osl
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
 int osl::search::AlphaBeta<Eval,MoveGenerator,Table,Recorder,Probabilities>::
-alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
+alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move, int limit)
 {
   assert(P == base_t::state.getTurn());
   assert(window.alpha() % 2 == 0);
@@ -201,12 +201,12 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
   SimpleHashRecord *record = base_t::table->find(base_t::state.getHash());
   if (record)
   {
-    int tableVal;
+    int table_value;
     if (AlphaBetaWindowUtil<P,base_t>::isOutOfWindow
-	(*record, limit, window, tableVal, base_t::recorder))
+	(*record, limit, window, table_value, base_t::recorder))
     {
-      bestMove = record->bestMove().moveLogProb();
-      return tableVal;
+      best_move = record->bestMove().moveLogProb();
+      return table_value;
     }
   }
 #ifndef DONT_USE_CHECKMATE
@@ -230,7 +230,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 	base_t::recorder.backFromCheckmateSearch();
 	if (lose)
 	{
-	  bestMove = MoveLogProb(Move::INVALID(),102);
+	  best_move = MoveLogProb(Move::INVALID(),102);
 	  base_t::recordLoseByCheckmate(P, record);
 	  return base_t::winByCheckmate(alt(P));
 	}
@@ -246,7 +246,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 	base_t::recorder.backFromCheckmateSearch();
 	if (win)
 	{
-	  bestMove = MoveLogProb(checkmateMove,103);
+	  best_move = MoveLogProb(checkmateMove,103);
 	  base_t::recordWinByCheckmate(P, record, checkmateMove);
 	  return base_t::winByCheckmate(P);
 	}
@@ -289,7 +289,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
     (record, abPolicy, best_search_move);
 
   base_t::record_stack.pop();
-  bestMove = best_search_move.moveLogProb();
+  best_move = best_search_move.moveLogProb();
   return result;
 }
 
@@ -297,16 +297,16 @@ template <class Eval,typename MoveGenerator, typename Table, typename Recorder, 
 template <osl::Player P>
 bool osl::search::AlphaBeta<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 alphaBetaSearch(const SearchMove& move, 
-		AlphaBetaWindow& w, int& baseVal, SearchMove& bestMove)
+		AlphaBetaWindow& w, int& base_value, SearchMove& best_move)
 {
-  // 引数のbaseVal は，low fail の場合でもそれらしい最善手を求めるために必要
+  // 引数のbase_value は，low fail の場合でもそれらしい最善手を求めるために必要
   assert(w.alpha() % 2 == 0);
   assert(w.beta() % 2 == 0);
   assert(P == move.getMove().player());
   assert(P == base_t::state.getTurn());
   // std::cerr << P << " " << w.beta() << " " << w.alpha() << "\n";
   assert(eval::betterThan(P, w.beta(), w.alpha()));
-  assert(! eval::betterThan(P, baseVal, w.alpha()));
+  assert(! eval::betterThan(P, base_value, w.alpha()));
 
   if (! timer.timeLeft())
     throw misc::NoMoreTime();
@@ -316,10 +316,10 @@ alphaBetaSearch(const SearchMove& move,
   const int value
     = framework_t::template searchWithMove<P,helper_t>(move, helper);
 
-  if (eval::betterThan(P, value, baseVal))
+  if (eval::betterThan(P, value, base_value))
   {
-    baseVal = value;
-    bestMove = move;
+    base_value = value;
+    best_move = move;
     if (eval::betterThan(P, value, w.alpha()))
     {
       w.alpha() = value;
@@ -334,7 +334,7 @@ template <class Eval,typename MoveGenerator, typename Table, typename Recorder, 
 template <osl::Player P>
 int osl::search::AlphaBeta<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 alphaBetaSearchAfterMove(const SearchMove& moved, AlphaBetaWindow w,
-			 SearchMove& bestMove)
+			 SearchMove& best_move)
 {
   assert(w.alpha() % 2 == 0);
   assert(w.beta() % 2 == 0);
@@ -357,7 +357,7 @@ alphaBetaSearchAfterMove(const SearchMove& moved, AlphaBetaWindow w,
 
   null_policy_t nullPolicy(this, base_t::nullWindow());
   int val = framework_t::template searchAllMoves<Turn,null_policy_t>
-    (moved.record, nullPolicy, bestMove);
+    (moved.record, nullPolicy, best_move);
 
   base_t::addLimit(moved.getLogProb());
   base_t::recorder.recordValue(moved.moveLogProb(),
@@ -373,7 +373,7 @@ alphaBetaSearchAfterMove(const SearchMove& moved, AlphaBetaWindow w,
 
   ab_policy_t abPolicy(this, w.flipPlayer());
   val = framework_t::template searchAllMoves<Turn,ab_policy_t>
-    (moved.record, abPolicy, bestMove);
+    (moved.record, abPolicy, best_move);
 
   base_t::addLimit(Probabilities::ReSearch);
   base_t::recorder.recordValue(moved.moveLogProb(), val, 

@@ -14,7 +14,7 @@ namespace osl
        * examineMoves 経由で実行するコード
        */
       template <typename NullWindowSearch, Player P,
-		bool bestMoveExtension>
+		bool best_move_extension>
       struct NullWindowSearchPolicy
       {
 	NullWindowSearch *searcher;
@@ -24,21 +24,21 @@ namespace osl
 	{
 	}
 	/** @return cut できるか */
-	bool searchWithMove(const SearchMove& ml, int& maxVal, 
+	bool searchWithMove(const SearchMove& ml, int& max_value, 
 			    SearchMove& best_move) const
 	{
 	  return (*searcher).template
-	    nullWindowSearch<P,bestMoveExtension>
-	    (ml, maxVal, best_move);
+	    nullWindowSearch<P,best_move_extension>
+	    (ml, max_value, best_move);
 	}
-	static const bool isBestMoveExtension = bestMoveExtension;
+	static const bool isBestMoveExtension = best_move_extension;
 	const NullWindow window() const { return my_window; }
 	template <class Recorder>
 	TableHit isOutOfWindow(Player p, const SimpleHashRecord& record, 
 			   int limit, int& val, const Recorder& recorder) const
 	{
 	  assert(P == p);
-	  return NullWindowUtil<P,NullWindowSearch,bestMoveExtension>::
+	  return NullWindowUtil<P,NullWindowSearch,best_move_extension>::
 	    isOutOfWindow(record, limit, my_window, val, recorder);
 	}
 	void recordToTable(Player p,

@@ -146,13 +146,13 @@ namespace osl
 		       SearchMoveSet& out);
     private:
       /**
-       * move を探索し，maxVal を(可能なら)更新する
+       * move を探索し，max_value を(可能なら)更新する
        * @return cut できるか
        * @param val その move の val
-       * @param maxVal max(val,maxVal) に更新される
+       * @param max_value max(val,max_value) に更新される
        */
       template<Player P>
-      bool testMove(const SearchMove& move, int& val, int& maxVal, int limit);
+      bool testMove(const SearchMove& move, int& val, int& max_value, int limit);
     public:
       const DualCheckmateSearcher<HashEffectState>&
       checkmateSearcher() const { return checkmate_searcher; }

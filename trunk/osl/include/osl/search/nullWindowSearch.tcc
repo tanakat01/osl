@@ -53,10 +53,10 @@ nullWindowSearch(int threshold, const SearchMove& move, int limit)
   null_window = NullWindow(threshold);
   framework_t::setRoot(limit);
   assert(framework_t::curDepth() == 0);
-  int maxVal = framework_t::minusInfty(P);
-  SearchMove bestMove;
-  nullWindowSearch<P,false>(move, maxVal, bestMove);
-  return maxVal;
+  int max_value = framework_t::minusInfty(P);
+  SearchMove best_move;
+  nullWindowSearch<P,false>(move, max_value, best_move);
+  return max_value;
 }
 
 namespace osl
@@ -69,15 +69,15 @@ namespace osl
        * searchWithMove から呼ばれる
        * @param P move を指す手番
        */
-      template <typename NullWindowSearch, Player P, bool bestMoveExtension>
+      template <typename NullWindowSearch, Player P, bool best_move_extension>
       struct DoUndoNullWindow
       {
 	NullWindowSearch *searcher;
 	const SearchMove& moved;
-	int maxVal;
+	int max_value;
 	int *result;
 	DoUndoNullWindow(NullWindowSearch *s, const SearchMove& md, int m)
-	  : searcher(s), moved(md), maxVal(m)
+	  : searcher(s), moved(md), max_value(m)
 	{
 	  assert(P == md.getMove().player());
 	}
@@ -91,7 +91,7 @@ namespace osl
 	  const int cur_limit = searcher->curLimit();
 #endif
 	  *result = (*searcher).template 
-	    nullWindowSearchAfterMove<P,bestMoveExtension>(moved, maxVal);
+	    nullWindowSearchAfterMove<P,best_move_extension>(moved, max_value);
 	  assert(cur_limit == searcher->curLimit());
 	}
       };
@@ -100,7 +100,7 @@ namespace osl
 } // namespace osl
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-template <osl::Player P, bool bestMoveExtension>
+template <osl::Player P, bool best_move_extension>
 bool osl::search::NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 nullWindowSearch(const SearchMove& move, int& max_val, SearchMove& best_move)
 {
@@ -108,7 +108,7 @@ nullWindowSearch(const SearchMove& move, int& max_val, SearchMove& best_move)
   assert(P == framework_t::state.getTurn());
   assert(eval::betterThan(P, null_window.beta(), max_val));
     
-  typedef null_window::DoUndoNullWindow<NullWindowSearch,P,bestMoveExtension> 
+  typedef null_window::DoUndoNullWindow<NullWindowSearch,P,best_move_extension> 
     helper_t;
   helper_t helper(this, move, max_val);
   const int value
@@ -127,7 +127,7 @@ template <class Eval,typename MoveGenerator, typename Table, typename Recorder, 
 template <osl::Player P> inline
 int osl::search::NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 normalSearch(const SearchMove& moved, 
-	     int logprob, int baseVal, SearchMove& best_move)
+	     int logprob, int base_value, SearchMove& best_move)
 {
   const Player Turn = PlayerTraits<P>::opponent;
   typedef null_window::NullWindowSearchPolicy<NullWindowSearch,Turn,false>
@@ -143,19 +143,19 @@ normalSearch(const SearchMove& moved,
 
   framework_t::addLimit(logprob);
   framework_t::recorder.recordValue(moved.moveLogProb(),
-				    val,eval::betterThan(P, val,baseVal),
+				    val,eval::betterThan(P, val,base_value),
 				    framework_t::curLimit());
   return val;
 }
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-template <osl::Player P, bool bestMoveExtension>
+template <osl::Player P, bool best_move_extension>
 int osl::search::NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>::
-nullWindowSearchAfterMove(const SearchMove& moved, int baseVal)
+nullWindowSearchAfterMove(const SearchMove& moved, int base_value)
 {
   assert(alt(P) == framework_t::state.getTurn());
   assert(P == moved.getMove().player());
-  assert(eval::betterThan(P, null_window.alpha(), baseVal));
+  assert(eval::betterThan(P, null_window.alpha(), base_value));
   assert(moved.getLogProb() <= framework_t::curLimit());
 
   const Player Turn = PlayerTraits<P>::opponent;
@@ -164,11 +164,11 @@ nullWindowSearchAfterMove(const SearchMove& moved, int baseVal)
   SearchMove best_move;
 
   // normal search
-  int val = normalSearch<P>(moved, moved.getLogProb(), baseVal, best_move);
+  int val = normalSearch<P>(moved, moved.getLogProb(), base_value, best_move);
 
-  if (! eval::betterThan(P, val, baseVal))
+  if (! eval::betterThan(P, val, base_value))
     return val;
-  if ((! bestMoveExtension) 
+  if ((! best_move_extension) 
       && (! eval::betterThan(P, val, null_window.alpha())))
     return val;
 
@@ -177,30 +177,30 @@ nullWindowSearchAfterMove(const SearchMove& moved, int baseVal)
   if (moved.getLogProb() 
       > Probabilities::ReSearch*4 + framework_t::ReSearchLimitMargin) 
   {
-    val = normalSearch<P>(moved, Probabilities::ReSearch*4, baseVal, best_move);
-    if (! eval::betterThan(P, val, baseVal))
+    val = normalSearch<P>(moved, Probabilities::ReSearch*4, base_value, best_move);
+    if (! eval::betterThan(P, val, base_value))
       return val;
-    if ((! bestMoveExtension)
+    if ((! best_move_extension)
 	&& (! eval::betterThan(P, val, null_window.alpha())))
       return val;
   }
   if (moved.getLogProb() 
       > Probabilities::ReSearch*2 + framework_t::ReSearchLimitMargin) 
   {
-    val = normalSearch<P>(moved, Probabilities::ReSearch*2, baseVal, best_move);
-    if (! eval::betterThan(P, val, baseVal))
+    val = normalSearch<P>(moved, Probabilities::ReSearch*2, base_value, best_move);
+    if (! eval::betterThan(P, val, base_value))
       return val;
-    if ((! bestMoveExtension) 
+    if ((! best_move_extension) 
 	&& (! eval::betterThan(P, val, null_window.alpha())))
       return val;
   }
   if (moved.getLogProb() 
       > Probabilities::ReSearch + framework_t::ReSearchLimitMargin) 
   {
-    val = normalSearch<P>(moved, Probabilities::ReSearch, baseVal, best_move);
+    val = normalSearch<P>(moved, Probabilities::ReSearch, base_value, best_move);
   }
   
-  if (bestMoveExtension)
+  if (best_move_extension)
     return val;
   if (! eval::betterThan(P, val, null_window.alpha()))
     return val;
@@ -222,7 +222,7 @@ nullWindowSearchAfterMove(const SearchMove& moved, int baseVal)
 
     framework_t::addLimit(log_prob);
     framework_t::recorder.recordValue(moved.moveLogProb(), val, 
-				      eval::betterThan(P, val,baseVal),
+				      eval::betterThan(P, val,base_value),
 				      framework_t::curLimit());
   }
 #endif
