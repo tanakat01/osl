@@ -255,10 +255,20 @@ namespace osl{
       assert(-((8*BOARD_WIDTH)+8)<=offset && offset<=8*BOARD_WIDTH+8);
       return directions[static_cast<int>(offset)+8*BOARD_WIDTH+8];
     }
+    /**
+     * Longの利きの可能性のあるoffsetの場合は, 反復に使う offsetを
+     * Shortの利きのoffsetの場合はそれ自身を返す
+     * 利きの可能性のない場合は0を返す
+     */
     Offset getShortOffset(Offset offset) const{
       assert(-((8*BOARD_WIDTH)+8)<=offset && offset<=8*BOARD_WIDTH+8);
       return shortOffsets[static_cast<int>(offset)+8*BOARD_WIDTH+8];
     }
+    /**
+     * Longの利きの可能性のあるoffsetの場合は, 反復に使う offsetを
+     * Knight以外のShortの利きのoffsetの場合はそれ自身を返す
+     * Knightの利き, 利きの可能性のない場合は0を返す
+     */
     Offset getShortOffsetNotKnight(Offset offset) const{
       assert(-((8*BOARD_WIDTH)+8)<=offset && offset<=8*BOARD_WIDTH+8);
       return shortOffsetsNotKnight[static_cast<int>(offset)+8*BOARD_WIDTH+8];
