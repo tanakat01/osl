@@ -4,7 +4,7 @@
 #include "osl/hash.h"
 
 namespace osl{
-  typedef HashState<NumEffectState,HashKey> HashEffectState;
+  typedef HashState<NumEffectState> HashEffectState;
 }
 
 #endif //  _HASH_EFFECT_STATE_H
