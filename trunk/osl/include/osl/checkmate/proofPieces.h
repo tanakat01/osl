@@ -4,6 +4,7 @@
 #define _PROOFPIECES_H
 
 #include "osl/checkmate/proofPiecesUtil.h"
+#include "osl/utility/unblockableCheck.h"
 namespace osl
 {
   namespace checkmate
@@ -11,13 +12,13 @@ namespace osl
     class CheckMoveList;
     struct ProofPieces
     {
-      static const PieceStand leaf(const SimpleState& state, Player attacker,
-				   const PieceStand max)
+      static const PieceStand leaf(const NumEffectState& state, 
+				   Player attacker, const PieceStand max)
       {
 	assert(state.getTurn() != attacker);
 	PieceStand result;
-	// TODO: 本当は blockable effect 以外は調整不要
-	ProofPiecesUtil::addMonopolizedPieces(state, attacker, max, result);
+	if (! utility::UnblockableCheck::isMember(alt(attacker), state))
+	  ProofPiecesUtil::addMonopolizedPieces(state, attacker, max, result);
 	return result;
       }
       static const PieceStand
@@ -42,7 +43,7 @@ namespace osl
 	return result;
       }
       static const PieceStand
-      defense(const CheckMoveList& moves, const SimpleState& state,
+      defense(const CheckMoveList& moves, const NumEffectState& state,
 	      PieceStand max);
     };
   

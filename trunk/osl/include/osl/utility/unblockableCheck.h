@@ -12,7 +12,7 @@ namespace osl
     struct UnblockableCheck
     {
       /**
-       * 合駒可能でない王手がかかっているかどうか.
+       * target の王に合駒可能でない王手がかかっているかどうか.
        * - 両王手 => 真
        * - unblockable な利きだけ => 真
        * - blockable な利きだけ => 偽
