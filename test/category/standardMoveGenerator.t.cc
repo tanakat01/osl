@@ -94,11 +94,11 @@ static void testFile(std::string const& fileName)
 
 void StandardMoveGeneratorTest::testCover()
 {
-  std::ifstream ifs("./kifdat/FILES");
+  std::ifstream ifs("../data/kifdat/FILES");
   CPPUNIT_ASSERT(ifs);
   std::string fileName;
   for(int i=0;i<100 && (ifs >> fileName) ; i++){
-    testFile("./kifdat/" + fileName);
+    testFile("../data/kifdat/" + fileName);
   }
 }
 

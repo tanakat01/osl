@@ -340,11 +340,12 @@ static void testFile(const std::string& fileName){
 void checkmateSearcherTest::test30c(){
   if (! isShortTest)
     std::cerr << "testFilesCheck: 30c.csa" << std::endl;
-  testFile<state_t,true,true>("../nodist/data/ProblemProgress2/checkmate/30c.csa");
+  testFile<state_t,true,true>("../data/ProblemProgress2/checkmate/30c.csa");
 }
 
 void checkmateSearcherTest::testFilesCheck(){
-  std::ifstream ifs("../nodist/data/kisenCheckProblems/FILES");
+  std::ifstream ifs("../data/kisenCheckProblems/FILES");
+  CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
   if (! isShortTest)
@@ -355,14 +356,15 @@ void checkmateSearcherTest::testFilesCheck(){
 	break;
     if (! isShortTest)
       std::cerr << "testFilesCheck: " << fileName << " ";
-    testFile<state_t,true,false>("../nodist/data/kisenCheckProblems/" + fileName);
+    testFile<state_t,true,false>("../data/kisenCheckProblems/" + fileName);
   }
   std::cerr << numSolved[true] << " / " << i << " = " 
 	    << (double)numSolved[true]/i << "\n";
 }
 
 void checkmateSearcherTest::testFilesNoCheck(){
-  std::ifstream ifs("../nodist/data/kisenNoCheckProblems/FILES");
+  std::ifstream ifs("../data/kisenNoCheckProblems/FILES");
+  CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
   if (! isShortTest)
@@ -373,7 +375,7 @@ void checkmateSearcherTest::testFilesNoCheck(){
 	break;
     if (! isShortTest)
       std::cerr << "testFilesNoCheck: " << fileName << " ";
-    testFile<state_t,false,false>("../nodist/data/kisenNoCheckProblems/" + fileName);
+    testFile<state_t,false,false>("../data/kisenNoCheckProblems/" + fileName);
   }
   std::cerr << numSolved[false] << " / " << i << " = " 
 	    << (double)numSolved[false]/i << "\n";

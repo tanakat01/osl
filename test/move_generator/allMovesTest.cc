@@ -97,12 +97,13 @@ static void testMoveFile(const std::string& fileName){
 
 void generateAllMovesTest::testMoveMember(){
   // std::cerr << std::endl << " generateAllMovesTest::testMoveMember" << std::endl;
-  std::ifstream ifs("./kifdat/FILES");
+  std::ifstream ifs("../data/kifdat/FILES");
+  CPPUNIT_ASSERT(ifs);
   int i=0;
   std::string fileName;
   while((ifs >> fileName) && ++i<100){
     if(fileName == "") break;
-    testMoveFile("./kifdat/" + fileName);
+    testMoveFile("../data/kifdat/" + fileName);
   }
 }
 

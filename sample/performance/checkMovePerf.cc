@@ -158,7 +158,7 @@ int main(int argc,char **argv){
       return 1;
     }
   }
-  BitSimpleState state=CsaString(
+  PawnMaskState state=CsaString(
 "P1-KY *  *  * -KY * -FU-KE * \n"
 "P2 *  *  *  * -OU *  *  *  * \n"
 "P3 *  *  * -FU-FU+RY *  * -KY\n"
@@ -221,7 +221,7 @@ int main(int argc,char **argv){
 #endif
     if(boardBitMode){
     std::cerr << "boardBitEffectMode" << std::endl;
-    typedef BoardBitEffect<SimpleBoard> effect_board_t;
+    typedef BoardBitEffect<SimpleState> effect_board_t;
     effect_board_t neState(state);
     Move lastMove=newMove(newPosition(4,4),newPosition(4,3),PROOK,
 			  PTYPE_EMPTY,false,BLACK);
@@ -230,7 +230,7 @@ int main(int argc,char **argv){
 #if 0
   else if(nullMode){
     std::cerr << "nullBoardEffectMode" << std::endl;
-    typedef NullBoardEffect<BitSimpleState> effect_board_t;
+    typedef NullBoardEffect<PawnMaskState> effect_board_t;
     effect_board_t neState(state);
     Move lastMove=newMove(newPosition(4,4),newPosition(4,3),PROOK,
 			  PTYPE_EMPTY,false,BLACK);
@@ -239,7 +239,7 @@ int main(int argc,char **argv){
 #endif
     else if(simpleMode){
       std::cerr << "nullBoardEffectMode" << std::endl;
-      typedef SimpleBoard effect_board_t;
+      typedef SimpleState effect_board_t;
       effect_board_t neState(state);
     Move lastMove=newMove(newPosition(4,4),newPosition(4,3),PROOK,
 			  PTYPE_EMPTY,false,BLACK);

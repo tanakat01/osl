@@ -216,7 +216,8 @@ void pawnMaskStateTest::testDoUndoMove(){
 
 
 void pawnMaskStateTest::testDoUndoMoveFiles(){
-  std::ifstream ifs("./kifdat/FILES");
+  std::ifstream ifs("../data/kifdat/FILES");
+  CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
   if (isShortTest)
@@ -228,7 +229,7 @@ void pawnMaskStateTest::testDoUndoMoveFiles(){
     if (! isShortTest)
       std::cerr << fileName << " ";
 
-    fileName = "./kifdat/" + fileName;
+    fileName = "../data/kifdat/" + fileName;
     Record rec=CsaFile(fileName).getRecord();
     PawnMaskState state=rec.getInitialState();
     std::vector<osl::Move> moves=rec.getMoves();

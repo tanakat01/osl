@@ -93,12 +93,13 @@ static void testFileConsistent(std::string const& fileName){
 }
 
 void evalTest::testConsistent(){
-  std::ifstream ifs("./kifdat/FILES");
+  std::ifstream ifs("../data/kifdat/FILES");
+  CPPUNIT_ASSERT(ifs);
   std::string fileName;
   for(int i=0;i<100 && (ifs >> fileName) ; i++){
     if(fileName == "") 
       break;
-    testFileConsistent("./kifdat/" + fileName);
+    testFileConsistent("../data/kifdat/" + fileName);
   }
 }
 
@@ -189,18 +190,20 @@ void testIsEvalValueConsistent(std::string const& fileName){
 
 void evalTest::testIsEvalValueConsistent()
 {
-  std::ifstream ifs("./kifdat/FILES");
+  std::ifstream ifs("../data/kifdat/FILES");
+  CPPUNIT_ASSERT(ifs);
   std::string fileName;
   for(int i=0;i<100 && (ifs >> fileName); i++){
     if(fileName == "") 
       break;
-    ::testIsEvalValueConsistent("./kifdat/" + fileName);
+    ::testIsEvalValueConsistent("../data/kifdat/" + fileName);
   }
 }
 
 void evalTest::testDoUndoMove(){
   extern bool isShortTest;
-  std::ifstream ifs("./kifdat/FILES");
+  std::ifstream ifs("../data/kifdat/FILES");
+  CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
   if (isShortTest)
@@ -212,7 +215,7 @@ void evalTest::testDoUndoMove(){
     if (! isShortTest)
       std::cerr << fileName << " ";
 
-    CsaFile file("./kifdat/"+fileName);
+    CsaFile file("../data/kifdat/"+fileName);
     Record rec=file.getRecord();
     EvalHashEffectState eState(rec.getInitialState());
 

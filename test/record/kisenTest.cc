@@ -7,8 +7,10 @@ extern bool isShortTest;
 void kisenTest::setUp(){
 }
 
+const char *filename = "../data/kisen/01.kif";
+
 void kisenTest::testShow(){
-  KisenFile kisenFile( "../nodist/data/kisen/01.kif" );
+  KisenFile kisenFile(filename);
   moves = kisenFile.getMoves(0);  
   CPPUNIT_ASSERT( !moves.empty() );
   if (! isShortTest)
@@ -17,7 +19,7 @@ void kisenTest::testShow(){
 }
 
 void kisenTest::testConsistent(){
-  KisenFile kisenFile("../nodist/data/kisen/01.kif");
+  KisenFile kisenFile(filename);
   extern bool isShortTest;
   size_t count=kisenFile.size();
   if (isShortTest)

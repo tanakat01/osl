@@ -1,4 +1,5 @@
 #include "osl/record/kisen.h"
+#include "osl/record/csaIOError.h"
 #include <iostream>
 
 namespace osl
@@ -62,7 +63,10 @@ namespace record
 
 
   KisenFile::KisenFile(std::string fileName) 
-    :ifs(fileName.c_str()),initialState(HIRATE) {
+    :ifs(fileName.c_str()),initialState(HIRATE) 
+  {
+    if (! ifs)
+      throw CsaIOError("KisenFile not found");
     ifs.seekg(0,std::ios::end);
     assert((ifs.tellg() % 512)==0);
     numberOfGames=ifs.tellg()/512;
@@ -94,3 +98,8 @@ namespace record
   }
 } // namespace record
 } // namespace osl
+
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

@@ -6,8 +6,8 @@
  * という結果だった．
  */
 #include "osl/record/csaString.h"
-#include "osl/simpleBoard.h"
-#include "osl/bitSimpleState.h"
+#include "osl/simpleState.h"
+#include "osl/pawnMaskState.h"
 #include "osl/boardBitEffect.h"
 #include "osl/signatureEffect.h"
 
@@ -196,7 +196,7 @@ int main(int argc,char **argv){
       return 1;
     }
   }
-  BitSimpleState state=CsaString(
+  PawnMaskState state=CsaString(
 "P1+RY *  *  *  *  *  * -KE-KY\n"
 "P2 *  *  * +GI * -KI-KI-OU *\n"
 "P3 *  * +TO *  *  * -GI-FU-FU\n"
@@ -281,8 +281,8 @@ int main(int argc,char **argv){
 #ifndef PPAIR_PERF
   if(signatureMode){
     std::cerr << "signatureMode" << std::endl;
-    SimpleBoard sState(state);
-    typedef SignatureEffect<BoardBitEffect<SimpleBoard> > state_t;
+    SimpleState sState(state);
+    typedef SignatureEffect<BoardBitEffect<SimpleState> > state_t;
     state_t bState(sState);
     
     if(directMode){
@@ -298,8 +298,8 @@ int main(int argc,char **argv){
   else
   if(boardBitMode){
     std::cerr << "boardBitMode" << std::endl;
-    SimpleBoard sState(state);
-    typedef BoardBitEffect<SimpleBoard> state_t;
+    SimpleState sState(state);
+    typedef BoardBitEffect<SimpleState> state_t;
     state_t bState(sState);
     
     if(directMode){
@@ -316,28 +316,28 @@ int main(int argc,char **argv){
 #endif /* ifndef PPAIR_PERF */
   if(simpleMode){
     std::cerr << "simpleMode" << std::endl;
-    SimpleBoard sState(state);
+    SimpleState sState(state);
     
     if(directMode){
       std::cerr << "directMode" << std::endl;
 #ifdef ENABLE_DIRECT_MODE
-      nextMovesDirect<BLACK,SimpleBoard,false>(sState,0);
+      nextMovesDirect<BLACK,SimpleState,false>(sState,0);
 #endif
     }
     else{
-      nextMoves<BLACK,SimpleBoard,false>(sState,0);
+      nextMoves<BLACK,SimpleState,false>(sState,0);
     }
   }
   else
   if(directMode){
     std::cerr << "directMode" << std::endl;
 #ifdef ENABLE_DIRECT_MODE
-    nextMovesDirect<BLACK,BitSimpleState,false>(state,0);
+    nextMovesDirect<BLACK,PawnMaskState,false>(state,0);
 #endif
   }
   else
   {
-    nextMoves<BLACK,BitSimpleState,false>(state,0);
+    nextMoves<BLACK,PawnMaskState,false>(state,0);
   }
   clock_stop("total", moveCount+1);
   std::cerr << "maxLevel=" << maxLevel << ",moveCount=" << moveCount <<

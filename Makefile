@@ -6,9 +6,9 @@ all :
 	$(MAKE) -j 4 -C sample
 prof : 
 	$(MAKE) PROFILE=true -j 4 -C lib
-	$(MAKE) PROFILE=true -j 4 -C test mtdfTest
-	./test/mtdfTest 1>mtdfTest.log 2> mtdfTest.err
-	gprof ./test/mtdfTest > ./mtdfTest.prof
+#	$(MAKE) PROFILE=true -j 4 -C test mtdfTest
+#	./test/mtdfTest 1>mtdfTest.log 2> mtdfTest.err
+#	gprof ./test/mtdfTest > ./mtdfTest.prof
 clean:
 	$(MAKE) -C lib clean
 	$(MAKE) -C test clean
