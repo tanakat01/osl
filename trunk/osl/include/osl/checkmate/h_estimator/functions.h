@@ -135,8 +135,10 @@ namespace osl
       template <class Estimator, unsigned int MaxEstimation=1024>
       struct Truncate
       {
+	static unsigned int divide;
 	static unsigned int truncate(double val)
 	{
+	  val /= divide;
 	  return std::min(MaxEstimation, 
 			  static_cast<unsigned int>(std::max(1.0, val)));
 	}
@@ -161,6 +163,40 @@ namespace osl
 	  disProofNumber = truncate(d);
 	}
       };
+      template <class Estimator, unsigned int MaxEstimation>
+      unsigned int Truncate<Estimator, MaxEstimation>::divide=1;
+
+      template <class Estimator>
+      struct LimitPair
+      {
+	static unsigned int tolerance;
+	template <class State>
+	static void attackH(Player attacker, const State& s, Move move, 
+			    unsigned int& proofNumber, 
+			    unsigned int& disProofNumber)
+	{
+	  Estimator::attackH(attacker, s, move, proofNumber, disProofNumber);
+	  adjust(proofNumber, disProofNumber);
+	}
+	template <class State>
+	static void defenseH(Player attacker, const State& s, Move move, 
+			     unsigned int& proofNumber, 
+			     unsigned int& disProofNumber)
+	{
+	  Estimator::defenseH(attacker, s, move, proofNumber, disProofNumber);
+	  adjust(proofNumber, disProofNumber);
+	}
+	static void adjust(unsigned int& proofNumber, unsigned int& disProofNumber)
+	{
+	  if (proofNumber > disProofNumber*tolerance)
+	    proofNumber = disProofNumber*tolerance;
+	  else if (disProofNumber > proofNumber*tolerance)
+	    disProofNumber = proofNumber*tolerance;
+	}
+      };
+      template <class Estimator> 
+      unsigned int LimitPair<Estimator>::tolerance=1024;
+
 
       /**
        * unsigned int を予想する Estimator を double を期待する
