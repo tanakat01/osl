@@ -30,7 +30,8 @@ namespace osl
       virtual void load(Record*);
       virtual ~IKisenStream(){};
     };
-
+    // ’¡Ö.kif’¡×’¤È’¤¤’¤¦’³È’Ä¥’»Ò’¤ò’»ý’¤Ä’´ý’Àô’·Á’¼°’¥Õ’¥¡’¥¤’¥ë
+    // ’¼ê’¤Î’¤ß’¤Î’¾ð’Êó’¤¬’Æþ’¤Ã’¤Æ’¤¤’¤ë
     class KisenFile{
     private:
       std::ifstream ifs;
@@ -43,8 +44,21 @@ namespace osl
       SimpleState const& getInitialState() const{ return initialState; }
       const vector<Move> getMoves(size_t index);
     };
+    // ’¡Ö.ipx’¡×’¤È’¤¤’¤¦’³È’Ä¥’»Ò’¤ò’»ý’¤Ä’´ý’Àô’·Á’¼°’¥Õ’¥¡’¥¤’¥ë
+    // ’ÂÐ’¶É’¼Ô’¤Ë’´Ø’¤¹’¤ë’¾ð’Êó(’¡Ö’¥×’¥ì’¥¤’¥ä’¡¼’Ì¾’¡×’¡¤’¡Ö’¥ì’¡¼’¥Æ’¥£’¥ó’¥°’¡×)
+    // ’¤¬’Ê¬’¤«’¤Ã’¤Æ’¤¤’¤ë’¡¥
+    class KisenIpxFile{
+      std::ifstream ifs;
+      size_t numberOfGames;
+    public:
+      explicit KisenIpxFile(std::string const& fileName);
+      size_t size() const{ return numberOfGames; }
+      const std::string getPlayer(size_t index,Player pl);
+      unsigned int getRating(size_t index,Player pl);
+    };
   } // namespace record
   using record::KisenFile;
+  using record::KisenIpxFile;
 } // namespace osl
 #endif // _KISEN_H 
 // ;;; Local Variables:
