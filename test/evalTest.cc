@@ -33,7 +33,7 @@ void evalTest::setUp(){
 
 typedef EffectState<BitSimpleState,NumBitmapEffectTable<BitSimpleState> > NumEffectState;
 typedef HashState<NumEffectState,HashKey> EffectHashState;
-typedef EvalState<EffectHashState,PieceEval<EffectHashState> > EffectEvalState; 
+typedef EvalState<EffectHashState,PieceEval > EffectEvalState; 
 
 static void testFileShow(std::string const& fileName){
   std::cout << "testFileShow(" << fileName << ")" << std::endl;
@@ -114,4 +114,6 @@ void evalTest::testSoma(){
   EffectEvalState eState(hState);
   int ret=eState.template getValWithMove<BLACK>( newMove(newPosition(6,5),newPosition(2,1),PBISHOP,KNIGHT,true,BLACK) );
   CPPUNIT_ASSERT(-1300==ret ||(std::cout << "ret\t" << ret << std::endl,0));
+  int ret1=eState.template getValWithMove<BLACK>( newMove(newPosition(6,5),newPosition(5,4),BISHOP,PTYPE_EMPTY,false,BLACK) );
+  CPPUNIT_ASSERT(-2100==ret1 ||(std::cout << "ret\t" << ret1 << std::endl,0));
 }

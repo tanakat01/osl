@@ -441,7 +441,7 @@ void effectTest::testSortedEffect()
 {
   NumEffectState nState(state);
   MyAction action;
-  nState.forSortedEffect<BLACK,MyAction>( newPosition(3,7) , action);
+  nState.forSortedEffect<NumEffectState,BLACK,MyAction>( newPosition(3,7) , action);
   std::vector<Piece> pieces=action.getPieces();
   CPPUNIT_ASSERT( pieces.size() == 4 );
   CPPUNIT_ASSERT( pieces[0] == nState.getPieceAt(newPosition(2,9)));

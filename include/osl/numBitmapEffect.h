@@ -217,6 +217,8 @@ namespace osl {
 
   template<class State>
   class EffectState<State,NumBitmapEffectTable<State> > : public State{
+//      BOOST_STATIC_ASSERT( ( typeof(EffectState<State,NumBitmapEffectTable<State> >) == 
+//      typeof( EffectState< SimpleState<Xmask,Trail>,NumBitmapEffectTable<SimpleState<Xmask,Trail> > > ) );
     //    State state;
     NumBitmapEffectTable<State> effects;
     friend inline std::ostream& operator<<(std::ostream& os,const EffectState& state){
@@ -474,7 +476,7 @@ namespace osl {
     //    void t3(Int2Type< 0 >){}
     //    void t4(Int2Type< 0 >){}
 
-    template<Player P,Ptype Type,class Action>
+    template<class ActualState,Player P,Ptype Type,class Action>
     void forEachEffect(Position pos,Action & action){
       unsigned int mask=getEffect(pos).getMask(PtypeFuns<Type>::indexNum);
       if(PtypeFuns<Type>::indexNum==1){
@@ -487,32 +489,22 @@ namespace osl {
 	int num=bsf(mask);
 	mask &= ~(1<<num);
 	num+=32*PtypeFuns<Type>::indexNum;
-	action.doAction(*this,getPieceOf(num),pos);
+	action.doAction(reinterpret_cast<ActualState&>(*this),getPieceOf(num),pos);
       }
     }
     //速度重視ではなく，実装時間重視
-    template<Player P,class Action>
+    template<class ActualState,Player P,class Action>
     void forSortedEffect(Position pos,Action & action){
-      forEachEffect<P,PAWN,Action>(pos,action);
-      forEachEffect<P,LANCE,Action>(pos,action);
-      forEachEffect<P,KNIGHT,Action>(pos,action);
-      forEachEffect<P,SILVER,Action>(pos,action);
-      forEachEffect<P,GOLD,Action>(pos,action);
-      forEachEffect<P,BISHOP,Action>(pos,action);
-      forEachEffect<P,ROOK,Action>(pos,action);
-      forEachEffect<P,KING,Action>(pos,action);
+      forEachEffect<ActualState,P,PAWN,Action>(pos,action);
+      forEachEffect<ActualState,P,LANCE,Action>(pos,action);
+      forEachEffect<ActualState,P,KNIGHT,Action>(pos,action);
+      forEachEffect<ActualState,P,SILVER,Action>(pos,action);
+      forEachEffect<ActualState,P,GOLD,Action>(pos,action);
+      forEachEffect<ActualState,P,BISHOP,Action>(pos,action);
+      forEachEffect<ActualState,P,ROOK,Action>(pos,action);
+      forEachEffect<ActualState,P,KING,Action>(pos,action);
     }
   };
-#if 0
-  template<class State,Player P,Ptype Type,class A>
-  void forEachEffect(State& state,Position pos,A & a){
-  }
-
-  template<class Parent,Player P,Ptype Type,class A>
-  void forEachEffect(EffectState<Parent,NumBitmapEffectTable<Parent> >& state,Position pos,A & a){
-    abort();
-  }
-#endif
 
 
 
