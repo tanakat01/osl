@@ -492,12 +492,29 @@ register_table:
   if (base_t::isWinValue(alt(P),max_val))
   {
     // 詰将棋以外でalt(P)の勝 => この局面が必死
-    // 手生成失敗かもしれないが，再探索に期待
-    // 
+    // もう一度，相手を詰ますことを考える 
+    {
+      Move checkmate_move=Move::INVALID();
+      checkmate_limit += 100;
+      if (record_memorize)
+	checkmate_limit = record->checkmateNodesLeft(checkmate_limit*2);
+      base_t::recorder.gotoCheckmateSearch(state(), checkmate_limit);
+      const bool win = isWinningState<P>
+	(checkmate_limit, checkmate_move, record->qrecord.attack_oracle);
+      base_t::recorder.backFromCheckmateSearch();
+      if (win)
+      {
+	assert(checkmate_move.isValid());
+	max_val= base_t::winByCheckmate(P);
+	base_t::recordWinByCheckmate(P, record, checkmate_move);
+	setKillerMove(checkmate_move);
+	return max_val;
+      }
+    }
     // TODO: 直前の着手が(やけくそ)王手の連続だった場合
     // 必死ではなくて詰扱いの方が良い可能性はある
     // 逆に，まともな王手だったら取り合いを呼んだ方が良い
-    max_val = brinkmatePenalty(P, curLimit());
+    max_val = brinkmatePenalty(P, curLimit()) + eval.value();
   }
   else
   {
