@@ -1,7 +1,6 @@
 #ifndef _MASK_H
 #define _MASK_H
 #include "osl/bitOp.h"
-#include <iosfwd>
 #include <stdint.h>
 #include <cassert>
 #include <iosfwd>
@@ -25,7 +24,7 @@ namespace osl
   };
   typedef unsigned int mask_int_t;
 #endif
-  inline int bsf(mask_t const& m){
+  inline int bsf(mask_t m){
     return bsf(static_cast<mask_int_t>(m));
   }
   /**
@@ -37,8 +36,8 @@ namespace osl
   inline int getOne(mask_t &mask){
     assert(mask!=(mask_t)0);
     int num=bsf(mask);
-    mask=static_cast<mask_t>(static_cast<mask_int_t>(mask)&
-			     (static_cast<mask_int_t>(mask)-1));
+    mask=static_cast<mask_t>(static_cast<mask_int_t>(mask)
+			     & (static_cast<mask_int_t>(mask)-1));
     return num;
   }
   /**
@@ -46,7 +45,7 @@ namespace osl
    * @param mask - 対象とするデータ(non-zero)
    * @return - 複数ビットがセットされているか？
    */
-  inline bool hasMultipleBit(mask_t const &mask){
+  inline bool hasMultipleBit(mask_t mask){
     assert(mask!=(mask_t)0);
     return (static_cast<mask_int_t>(mask)&(static_cast<mask_int_t>(mask)-1))
       !=0;
@@ -56,35 +55,42 @@ namespace osl
    * @param mask - 対象とするデータ(non-zero)
    * @return 1,2 (2の場合は2以上)
    */
-  inline int countBit2(mask_t const &mask){
+  inline int countBit2(mask_t mask){
     assert(mask!=(mask_t)0);
     return (static_cast<mask_int_t>(mask)&(static_cast<mask_int_t>(mask)-1))
       ? 2 : 1;
   }
-  inline mask_t operator|(mask_t const& l,mask_t const& r){
-    return static_cast<mask_t>(static_cast<mask_int_t>(l)|
-			       static_cast<mask_int_t>(r));
+  /**
+   * mask にセットされているビットの数を数える．
+   * あまり速くない．
+   */
+  inline int countBit(mask_t mask){
+    return countBit(static_cast<mask_int_t>(mask));
   }
-  inline mask_t operator&(mask_t const& l,mask_t const& r){
-    return static_cast<mask_t>(static_cast<mask_int_t>(l)&
-			       static_cast<mask_int_t>(r));
+  inline mask_t operator|(mask_t l, mask_t r){
+    return static_cast<mask_t>(static_cast<mask_int_t>(l)
+			       | static_cast<mask_int_t>(r));
   }
-  inline mask_t operator^(mask_t const& l,mask_t const& r){
-    return static_cast<mask_t>(static_cast<mask_int_t>(l)^
-			       static_cast<mask_int_t>(r));
+  inline mask_t operator&(mask_t l, mask_t r){
+    return static_cast<mask_t>(static_cast<mask_int_t>(l)
+			       & static_cast<mask_int_t>(r));
   }
-  inline mask_t operator~(mask_t const& l){
+  inline mask_t operator^(mask_t l, mask_t r){
+    return static_cast<mask_t>(static_cast<mask_int_t>(l)
+			       ^ static_cast<mask_int_t>(r));
+  }
+  inline mask_t operator~(mask_t l){
     return static_cast<mask_t>(~static_cast<mask_int_t>(l));
   }
-  inline mask_t& operator|=(mask_t& l,mask_t const& r){
+  inline mask_t& operator|=(mask_t& l, mask_t r){
     l=l|r;
     return l;
   }
-  inline mask_t& operator^=(mask_t& l,mask_t const& r){
+  inline mask_t& operator^=(mask_t& l, mask_t r){
     l=l^r;
     return l;
   }
-  inline mask_t& operator&=(mask_t& l,mask_t const& r){
+  inline mask_t& operator&=(mask_t& l, mask_t r){
     l=l&r;
     return l;
   }

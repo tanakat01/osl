@@ -260,6 +260,15 @@ namespace osl
 	= getOnBoardMask(player) & getEffect(target);
       return pieces.countBit2();
     }
+    /**
+     * 利きの数を数える. 余り速くない．
+     */
+    int countEffect(Player player,Position target) const 
+    {
+      const PieceMask pieces
+	= getOnBoardMask(player) & getEffect(target);
+      return pieces.countBit();
+    }
   private:
     int countKingEffect(Player P, PieceMask pieces) const 
     {
