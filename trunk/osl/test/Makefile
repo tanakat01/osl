@@ -28,7 +28,7 @@ L_FLAGS +=  -L/opt/intel/compiler70/ia32/lib
 INCLUDES += -I /usr/local/include
 else
 ifdef DEBUG
-CXXOPTFLAGS =  -O
+CXXOPTFLAGS =  -O0
 PROF = -pipe -Wall $(CXXOPTFLAGS) -g -DDEBUG 
 else
 CXXOPTFLAGS =  -O2 
