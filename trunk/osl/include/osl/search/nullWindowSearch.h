@@ -35,8 +35,7 @@ namespace osl
       const NullWindow nullWindow() const { return null_window; }
       explicit NullWindowSearch(const HashEffectState& s, 
 				typename framework_t::checkmate_t& checker,
-				MoveStack& moves, Table *t,
-				const Recorder& r=Recorder());
+				MoveStack& moves, Table *t, Recorder& r);
       ~NullWindowSearch();
       
       /** 

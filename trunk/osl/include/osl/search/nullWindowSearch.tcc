@@ -16,7 +16,7 @@
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 osl::search::NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 NullWindowSearch(const HashEffectState& s, typename framework_t::checkmate_t& c, 
-		 MoveStack& h, Table *t, const Recorder& r)
+		 MoveStack& h, Table *t, Recorder& r)
   : framework_t(s, c, h, t, r), null_window(0)
 {
 }

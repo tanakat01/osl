@@ -21,18 +21,25 @@ namespace osl
      * destructor はvirtualにすることで管理を容易にする．
      * method はvirtualに*しない*ことで，キャストしたら上位クラスとして
      * 振る舞うようにする．
-     * TODO: mutable を駆逐
      */
     class NullRecorder
     {
-      mutable int nodeCount;
+      int node_count;
+      int quiescence_count;
+      int checkmate_count;
     public:
+      NullRecorder();
       virtual ~NullRecorder();
 
       /** 探索の途中終了で使えるように必ず数える */
-      void countNode(int /*limit*/) const { ++nodeCount; }
-      void resetNodeCount() const { nodeCount = 0; }
-      int currentNodeCount() const { return nodeCount; }
+      void addNodeCount(int count=1) { node_count += count; }
+      void addQuiescenceCount(int count=1) { quiescence_count += count; }
+      void addCheckmateCount(int count=1) { checkmate_count += count; }
+
+      void resetNodeCount();
+      int nodeCount() const { return node_count; }
+      int quiescenceCount() const { return quiescence_count; }
+      int checkmateCount() const { return checkmate_count; }
     
       /** recordValue とセットで呼ぶ */
       void tryMove(const MoveLogProb& /*m*/, int /*last_f*/, int /*limit*/) const {}
@@ -44,9 +51,6 @@ namespace osl
 		       int /*limit*/) const {}
 
       /** 主に数の記録用 */
-      void recordTerminal(int, int) const {}
-
-      /** 主に数の記録用 */
       void recordTopLevelLowFail(const MoveLogProb& /* best */, int /*last_f*/) const {}
       void recordTopLevelHighFail(const MoveLogProb& /*best */, int /*last_f*/) const {}
 
@@ -56,7 +60,6 @@ namespace osl
       void tableStoreLowerBound(Player, const MoveLogProb&, int, int) const {}
       void tableStoreUpperBound(Player, const MoveLogProb&, int, int) const {}
     
-      void checkmateStatus(int /*node_count*/) const {}
 
       void startSearch(int /*limit*/) const {}
       /** これは遅くても気にしない */
@@ -73,24 +76,11 @@ namespace osl
 
     class CountRecorder : public NullRecorder
     {
-    protected:
-      mutable int numTerminalNodes, numTotalNodes;
     public:
       CountRecorder();
       ~CountRecorder();
 
-      void recordValue(const MoveLogProb&, int, bool, int) const
-      {
-	++numTotalNodes;
-      }
-      void recordTerminal(int /*val*/, int /*limit*/) const
-      {
-	++numTerminalNodes;
-      }
-      void startSearch(int /*limit*/) const
-      {
-	numTerminalNodes = numTotalNodes = 0;
-      }
+      void reportCount(std::ostream&) const;
       void finishSearch(const MoveLogProb& bestMove, int last_f,
 			bool verbose) const;
     };
@@ -124,7 +114,6 @@ namespace osl
 
       void startSearch(int limit) const;
       void finishSearch(const MoveLogProb& bestMove, int last_f, bool verbose) const;
-      void checkmateStatus(int nodeCount) const;
 
       void recordInvalidMoveInTable(const MoveLogProb& move, int limit) const;
       void newCategory(const char *name, int limit) const;

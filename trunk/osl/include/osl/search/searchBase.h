@@ -37,11 +37,10 @@ namespace osl
       typedef MoveGenerator MoveGenerator_t; // 名前のつけ方どうする?
       typedef Probabilities Probabilities_t;
     protected:
-      const Recorder& recorder;
+      Recorder& recorder;
       Table *table;		// acquaintance
     public:
-      SearchBase(const Recorder& r, Table *t) 
-	: recorder(r), table(t)
+      SearchBase(Recorder& r, Table *t) : recorder(r), table(t)
       {
 	assert(table);
       }

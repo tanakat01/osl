@@ -19,7 +19,7 @@
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 osl::search::AlphaBeta<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 AlphaBeta(const HashEffectState& s, typename framework_t::checkmate_t& c, 
-	  Table *t, const Recorder& r)
+	  Table *t, Recorder& r)
   : base_t(s, c, history, t, r), timer(60)
 {
 }
@@ -55,16 +55,14 @@ computeBestMoveIteratively(int limit, const int step,
 		  << " " << timer.getTimeLeftApprox() << " left\n";
       base_t::recorder.startSearch(limit_iterative);
       const int best_value = alphaBetaSearch(search_move, limit_iterative);
+      base_t::recorder.addCheckmateCount(base_t::checkmate_searcher.searcher(BLACK).getTotalNodeCount());
+      base_t::recorder.addCheckmateCount(base_t::checkmate_searcher.searcher(WHITE).getTotalNodeCount());
       base_t::recorder.finishSearch(search_move, best_value, base_t::table->isVerbose());
 
       if (base_t::table->isVerbose())
 	std::cerr << "selected " 
 		  << record::csa::show(search_move.getMove()) << "\n";
-#ifndef DONT_USE_CHECKMATE
-      base_t::recorder.checkmateStatus(base_t::checkmate_searcher.searcher(BLACK).getTotalNodeCount());
-      base_t::recorder.checkmateStatus(base_t::checkmate_searcher.searcher(WHITE).getTotalNodeCount());
-#endif
-      if (base_t::recorder.currentNodeCount() *8 > node_limit)
+      if (base_t::recorder.nodeCount() *8 > node_limit)
       {
 	if (base_t::table->isVerbose())
 	  std::cerr << "iteration stop\n";
@@ -77,6 +75,9 @@ computeBestMoveIteratively(int limit, const int step,
       std::cerr << "go to final iteration\n";
     base_t::recorder.startSearch(limit_iterative);
     const int best_value = alphaBetaSearch(search_move, limit_iterative);
+
+    base_t::recorder.addCheckmateCount(base_t::checkmate_searcher.searcher(BLACK).getTotalNodeCount());
+    base_t::recorder.addCheckmateCount(base_t::checkmate_searcher.searcher(WHITE).getTotalNodeCount());
     base_t::recorder.finishSearch(search_move, best_value, base_t::table->isVerbose());
     last_best_move = search_move.getMove();
   }
