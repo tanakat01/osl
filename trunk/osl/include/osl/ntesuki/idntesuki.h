@@ -2,17 +2,9 @@
  */
 #include "osl/checkmate/dualCheckMateSearcher.h"
 #include "osl/checkmate/dominanceTable.h"
-//#include "osl/move_generator/escape.h"
-
-//#include "osl/record/record.h"
-//#include "osl/record/csa.h"
-//#include "osl/record/kisen.h"
 #include "osl/hashEffectState.h"
 
 #include "osl/moveVector.h"
-//#include "osl/move_classifier/moveAdaptor.h"
-//#include "osl/move_classifier/pawnDropCheckmate.h"
-//#include "osl/move_classifier/safeMove.h"
 #include "osl/doUndoMoveLock.h"
 
 //#include "osl/stl/hash_map.h"
@@ -32,40 +24,45 @@ namespace osl
     
     template <typename State,
 	      typename GetAttackMoves,
-	      typename GetEscapeMoves>
+	      typename GetDefenceMoves>
     class
     NtesukiSearcher
     {
-      int limit;
+      int nodeLimit, depthLimit, defenceLimit;
       bool verbose;
+      Move lastMove;
       DualCheckMateSearcher<State ,DominanceTable> searcher;
-      
+
+      typedef
+      enum
+	{
+	  depthLimitReached = 0,
+	  noNtesukiFound = 0,
+	  defenceLimitReached = 2,
+	  ntesukiFound = 4
+	}
+      NtesukiResult;
+
     public:
-      NtesukiSearcher (int limit, bool verbose)
-	: limit (limit), verbose (verbose)
+      NtesukiSearcher (int nodeLimit, bool verbose)
+	: nodeLimit (nodeLimit), verbose (verbose),
+	  searcher (CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, false)
       {}
 
       template <Player P>
-      bool
+      NtesukiResult
       checkmateOrMove (State state,
 		       const int depth,
-		       const int depthLimit)
+		       const int defenceDepth)
       {
 	check_assert (P == state.getTurn());
 	
 	if (depth > depthLimit)
 	  {
-	    return false;
+	    return depthLimitReached;
 	  }
+
 #if 0
-	else if (depth > hardDepthLimit)
-	  {
-	    /*
-	     * hard depth limit に到達した場合には MOVE_MAX を返す
-	     */
-	    return MOVE_MAX;
-	  }
-	
 	HashKey hashKey = state.getHash();
 	map_t::iterator sit = doneStates.find (hashKey);
 	
@@ -78,91 +75,101 @@ namespace osl
 	  }
 	
 	doneStates.insert (std::make_pair (hashKey, depth));
-	
 #endif
 
-	/* 自分の玉に利きがある場合にはあきらめる */
-	{
-	  const Position kingPosition 
-	    = state.template getKingPosition <P> ();
-	  if (state.hasEffectBy(PlayerTraits<P>::opponent, kingPosition))
-	    {
-	      return false;
-	    }
-	}
+	/* 自分の玉に利きがある */
+	const Position myKingPosition 
+	  = state.template getKingPosition<P>();
+	const bool meUnderAttack
+	  = state.hasEffectBy(PlayerTraits<P>::opponent, myKingPosition);
 	
-	/* 相手の玉に自分の利きがある */
-	{
-	  const Position opKingPosition 
-	    = state.template getKingPosition <PlayerTraits<P>::opponent> ();
-	  
-	  if (state.template hasEffectBy <P> (opKingPosition))
-	    {
-	      return false;
-	    }
-	}
+	/* 相手の玉に利きがある */
+	const Position opKingPosition 
+	  = state.template getKingPosition <PlayerTraits<P>::opponent> ();
+	const bool opUnderAttack
+	  = state.template hasEffectBy<P>(opKingPosition);
       
 	/* 相手玉に詰みがあるか調べる */
-	{
-	  Move checkMateMove;
-	  const PathEncoding myPath(P);
-	  const bool checkmate = searcher.template isWinningState<P>(limit, state, myPath, checkMateMove);
-	  if (checkmate)
-	    {
-	      return true;
-	    }
-	}
+	if (!opUnderAttack)
+	  {
+	    Move checkMateMove;
+	    const PathEncoding myPath(P);
+	    const bool checkmate
+	      = searcher.template isWinningState<P>(nodeLimit, state,
+						    myPath, checkMateMove);
+	    if (checkmate)
+	      {
+		return ntesukiFound;
+	      }
+	  }
 	
 	/* 攻撃を続ける */
-	{
-	  MoveVector moves;
-	  GetAttackMoves::generate(state, moves);
-	  
-	  if (moves.size () != 0)
-	    {
-	      for (size_t j = 0; j < moves.size (); ++j)
-		{
-		  DoUndoMoveLock doUndoMoveLock (state, moves [j]);
-		  state.changeTurn();
-		  bool attackSucceeded = checkmateOrMove <P> (state, depth + 1, depthLimit);
-		  state.changeTurn();
-		  if (attackSucceeded) return true;
-		}
-	    }
-	}
+	if (!opUnderAttack)
+	  {
+	    MoveVector moves;
+	    GetAttackMoves::generate(state, moves);
+
+	    if (moves.size () != 0)
+	      {
+		for (size_t j = 0; j < moves.size (); ++j)
+		  {
+		    DoUndoMoveLock doUndoMoveLock (state, moves [j]);
+		    state.changeTurn();
+		    NtesukiResult attackResult =
+		      checkmateOrMove <P> (state, depth + 1, defenceLimit);
+		    state.changeTurn();
+		    if (ntesukiFound == attackResult)
+		      {
+			lastMove = moves [j];
+			return ntesukiFound;
+		      }
+		  }
+	      }
+	  }
 	    
+	if (meUnderAttack)
+	  {
+	    return noNtesukiFound;
+	  }
+
+	if (defenceDepth > defenceLimit)
+	  {
+	    state.changeTurn ();
+	    return defenceLimitReached;
+	  }
+
 	/* 相手が逃げた後の手を生成する */
 	{
 	  MoveVector moves;
 	  state.changeTurn ();
-	  GetEscapeMoves::generate (state, moves);      
+	  GetDefenceMoves::generate (state, moves);      
 	  
 	  if (moves.size () != 0)
 	    {
 	      for (size_t j = 0; j < moves.size (); ++j)
 		{
 		  DoUndoMoveLock doUndoMoveLock (state, moves [j]);
-		  bool attackSucceeded = checkmateOrMove <P> (state, depth + 1, depthLimit + 2);
+		  NtesukiResult defenceResult
+		    = checkmateOrMove <P> (state, depth + 1, defenceDepth + 1);
 
-		  if (!attackSucceeded)
+		  if (defenceResult != ntesukiFound)
 		    {
 		      state.changeTurn();
-		      return false;
+		      return defenceResult;
 		    }
 		}
 	      //all attacks succeeded
 	      state.changeTurn();
-	      return true;
+	      return ntesukiFound;
 	    }
 	}
-	return false;
+	return noNtesukiFound;
       }
 
       template <Player P>
       int
       search (State state)
       {
-	int depthLimit = 0;
 	bool turnChanged = false;
 
 	if (P != state.getTurn ())
@@ -171,8 +178,20 @@ namespace osl
 	    state.changeTurn ();
 	  }
 
-	while (false == checkmateOrMove <P> (state, 0, depthLimit))
-	  ++depthLimit;
+	depthLimit = -1;
+	NtesukiResult result = noNtesukiFound;
+	while (ntesukiFound != result)
+	  {
+	    ++depthLimit;
+	    result = defenceLimitReached;
+	    defenceLimit = -1;
+	    while (defenceLimitReached == result)
+	      {
+		++defenceLimit;
+		result = checkmateOrMove <P> (state, 0, 0);
+	      }
+	  }
+	assert (ntesukiFound == result);
 
 	if (turnChanged)
 	  {
