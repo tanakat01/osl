@@ -16,12 +16,14 @@ class NtesukiSimulationSearcherTest : public CppUnit::TestFixture
   CPPUNIT_TEST(test0Tesuki1);
   CPPUNIT_TEST(test0Tesuki2);
   CPPUNIT_TEST(test1Tesuki0);
+  CPPUNIT_TEST(test1Tesuki0Fail);
   CPPUNIT_TEST_SUITE_END();
 public:
   void test0Tesuki0();
   void test0Tesuki1();
   void test0Tesuki2();
   void test1Tesuki0();
+  void test1Tesuki0Fail();
 };
 
 
@@ -50,8 +52,8 @@ static void compare_simulation(SimpleState& sstate_orig,
     simulator(state, searcher.getTable(), searcher.getCheckmater(),
 	      !isShortTest);
   
-  bool result = simulator.startFromAttack<BLACK>(state.getHash(),
-						       state_orig.getHash(),
+  bool result = simulator.startFromAttackProof<BLACK>(state.getHash(),
+						      state_orig.getHash(),
 						       ntesuki_num,
 						       0);
   CPPUNIT_ASSERT(correct == result);
@@ -195,15 +197,15 @@ test1Tesuki0()
       simulator(state, searcher.getTable(), searcher.getCheckmater(),
 		!isShortTest);
   
-    bool result = simulator.startFromAttack<BLACK>(state.getHash(),
-						   state_orig.getHash(),
+    bool result = simulator.startFromAttackProof<BLACK>(state.getHash(),
+							state_orig.getHash(),
+							ntesuki_num,
+							0);
+    CPPUNIT_ASSERT(result);
+    result = simulator.startFromAttackProof<BLACK>(state_orig.getHash(),
+						   state.getHash(),
 						   ntesuki_num,
 						   0);
-    CPPUNIT_ASSERT(result);
-    result = simulator.startFromAttack<BLACK>(state_orig.getHash(),
-					      state.getHash(),
-					      ntesuki_num,
-					      0);
     CPPUNIT_ASSERT(result);
   }
 
@@ -226,10 +228,10 @@ test1Tesuki0()
       simulator(state, searcher.getTable(), searcher.getCheckmater(),
 		!isShortTest);
   
-    bool result = simulator.startFromAttack<BLACK>(state.getHash(),
-						   state_orig.getHash(),
-						   ntesuki_num,
-						   0);
+    bool result = simulator.startFromAttackProof<BLACK>(state.getHash(),
+							state_orig.getHash(),
+							ntesuki_num,
+							0);
     CPPUNIT_ASSERT(!result);
   }
 
@@ -253,11 +255,87 @@ test1Tesuki0()
       simulator(state, searcher.getTable(), searcher.getCheckmater(),
 		!isShortTest);
   
-    bool result = simulator.startFromAttack<BLACK>(state.getHash(),
+    bool result = simulator.startFromAttackProof<BLACK>(state.getHash(),
+							state_orig.getHash(),
+							ntesuki_num,
+							0);
+    CPPUNIT_ASSERT(result);
+  }
+}
+
+void NtesukiSimulationSearcherTest::
+test1Tesuki0Fail()
+{
+  SimpleState sstate_orig = CsaString(
+				      "P1-KY *  * -KI *  *  *  * -KY\n"
+				      "P2-OU * -GI *  *  *  *  *  * \n"
+				      "P3-FU-FU-KE-FU+RY *  *  *  * \n"
+				      "P4 *  * +KE * -FU+FU+GI-FU-FU\n"
+				      "P5+FU * -FU * -KI * +GI-KE * \n"
+				      "P6 *  *  *  *  *  *  *  * +FU\n"
+				      "P7 * -NG * +FU * -TO-UM *  * \n"
+				      "P8 *  *  * +KI+KI *  * -RY * \n"
+				      "P9+KY+KE+OU * +FU *  *  * +KY\n"
+				      "P-00FU00FU00FU00FU00FU00KA\n"
+				      "+\n").getInitialState();
+  HashEffectState state_orig(sstate_orig);
+  DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t>
+    searcher(state_orig, 100000, !isShortTest, 2);
+  const int ntesuki_num = searcher.searchSlow(state_orig.getTurn());
+  CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
+    
+    
+  {
+    SimpleState sstate = CsaString(
+				   "P1-KY *  * -KI *  *  *  * -KY\n"
+				   "P2-OU * -GI *  *  *  *  *  * \n"
+				   "P3-FU-FU-KE-FU+RY *  *  *  * \n"
+				   "P4 *  * +KE * -FU+FU+GI-FU-FU\n"
+				   "P5+FU * -FU * -KI * +GI-KE * \n"
+				   "P6 *  *  *  *  *  *  *  * +FU\n"
+				   "P7 * -NG * +FU * -TO-UM *  * \n"
+				   "P8 *  *  * +KI+KI *  * -RY * \n"
+				   "P9+KY+KE+OU * +FU *  *  * +KY\n"
+				   "P-00FU00FU00FU00FU00FU00KA\n"
+				   "+\n").getInitialState();
+    HashEffectState state(sstate);
+
+    NtesukiSimulationSearcher<HashEffectState, attack_t, defense_t>
+      simulator(state, searcher.getTable(), searcher.getCheckmater(),
+		!isShortTest);
+  
+    bool result = simulator.startFromAttackDisproof<BLACK>(state.getHash(),
 						   state_orig.getHash(),
-						   ntesuki_num,
+						   1,
 						   0);
     CPPUNIT_ASSERT(result);
+  }
+
+  {
+    SimpleState sstate = CsaString(
+				   "P1-KY *  * -KI *  *  *  * -KY\n"
+				   "P2-OU * -GI *  *  *  *  *  * \n"
+				   "P3-FU-FU-KE-FU+RY *  *  *  * \n"
+				   "P4 *  * +KE * -FU+FU+GI-FU-FU\n"
+				   "P5+FU * -FU * -KI * +GI-KE * \n"
+				   "P6 *  *  *  *  *  *  *  * +FU\n"
+				   "P7 * -NG * +FU * -TO-UM *  * \n"
+				   "P8 *  *  * +KI+KI *  * -RY * \n"
+				   "P9+KY+KE+OU * +FU *  *  * +KY\n"
+				   "P+00KA\n"
+				   "P-00FU00FU00FU00FU00FU\n"
+				   "+\n").getInitialState();
+    HashEffectState state(sstate);
+
+    NtesukiSimulationSearcher<HashEffectState, attack_t, defense_t>
+      simulator(state, searcher.getTable(), searcher.getCheckmater(),
+		!isShortTest);
+  
+    bool result = simulator.startFromAttackDisproof<BLACK>(state.getHash(),
+						   state_orig.getHash(),
+						   1,
+						   0);
+    CPPUNIT_ASSERT(!result);
   }
 }
 CPPUNIT_TEST_SUITE_REGISTRATION(NtesukiSimulationSearcherTest);
