@@ -1,5 +1,6 @@
-#include <iomanip>
 #include "boardTest.h"
+#include <iomanip>
+#include <iostream>
 using namespace osl;
 
 void boardTest::testShow(){

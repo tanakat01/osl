@@ -1,7 +1,13 @@
-#include <fstream>
+#include "hashTest.h"
 #include <osl/record.h>
 #include <osl/csa.h>
-#include "hashTest.h"
+#include <fstream>
+#if __GNUG__ >= 3
+#  include <ext/hash_map>
+#else
+#  include <hash_map>
+#endif
+
 using namespace osl;
 
 void hashTest::testShow(){

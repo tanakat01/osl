@@ -1,10 +1,10 @@
 #ifndef _MOVE_H
 #define _MOVE_H
-#include <iostream>
-#include <vector>
 #include "board.h"
 #include "player.h"
 #include "ptype.h"
+#include <iosfwd>
+#include <vector>
 namespace osl{
 /* 圧縮していない moveの表現 */
 /* Pieceとpromotepをそろえる */

@@ -25,7 +25,7 @@ endif
 L_FLAGS +=  -L/opt/intel/compiler70/ia32/lib
 else
 ifdef DEBUG
-PROF = -Wall -Wno-non-template-friend -O0 -g -DDEBUG
+PROF = -Wall -O0 -g -DDEBUG # -Wno-non-template-friend
 else
 PROF = -Wall -Wno-non-template-friend -O6 -mcpu=athlon -fomit-frame-pointer -finline-limit=600 -DNDEBUG
 # PROF = -Wall -Wno-non-template-friend -O6 -mcpu=athlon -fomit-frame-pointer -freg-struct-return -finline-limit=600 -DNDEBUG

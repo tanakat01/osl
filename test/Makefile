@@ -25,7 +25,7 @@ L_FLAGS +=  -L/opt/intel/compiler70/ia32/lib
 INCLUDES += -I /usr/local/include
 else
 ifdef DEBUG
-PROF = -Wall -Wno-non-template-friend -O0 -g -DDEBUG
+PROF = -Wall -Wno-non-template-friend -O0 -g -DDEBUG -fno-inline -fno-default-inline
 else
 PROF = -Wall -Wno-non-template-friend -O6 -mcpu=athlon -fomit-frame-pointer -finline-limit=1200 -DNDEBUG
 # PROF = -Wall -Wno-non-template-friend -O6 -mcpu=athlon -fomit-frame-pointer -freg-struct-return -finline-limit=600 -DNDEBUG
@@ -58,7 +58,7 @@ GXX=g++
 
 %: %.o
 	$(CXX) $(CXXFLAGS) -D_TESTHEADER_=\"$@.h\" -D_TESTCLASS_=$@ -o $@ fileTest.cc $< $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
-	 
+
 
 -include $(patsubst %.cc,.deps/%.d,$(SRCS))
 

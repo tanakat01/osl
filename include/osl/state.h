@@ -9,34 +9,17 @@
 #include "loki.h"
 #include "trail.h"
 #include "handicap.h"
-#include <vector>
 #include <iostream>
 namespace osl{
+#if 1
+  template<typename Xmask,typename Trail>
+  class SimpleState;
+  template<typename Xmask,typename Trail>
+  std::ostream& operator<<(std::ostream& os,const SimpleState<Xmask,Trail>& state);
+#endif
   template<typename Xmask,typename Trail>
   class SimpleState{
-    friend inline std::ostream& operator<<(std::ostream& os,const SimpleState<Xmask,Trail>& state){
-      for(int y=1;y<=9;y++){
-	os << 'P' << y;  
-	for(int x=9;x>0;x--){
-	  csaShow(os,state.getPieceAt(newPosition(x,y)));
-	}
-	os << std::endl;
-      }
-      // 持ち駒の表示
-      for(int num=0;num<PIECE_SIZE;num++){
-	if(state.offBoardMask[0].isSet(num)){
-	  os << "P+00";
-	  csaShow(os,numTable.getPtype(num));
-	  os << std::endl;
-	}
-	else if(state.offBoardMask[1].isSet(num)){
-	  os << "P-00";
-	  csaShow(os,numTable.getPtype(num));
-	  os << std::endl;
-	}
-      }
-      return os;
-    }
+    friend /* inline */ std::ostream& operator<< <>(std::ostream& os,const SimpleState& state);
   private:
     friend inline bool operator==(const SimpleState& st1,const SimpleState& st2){
       assert(st1.isConsistent(false));
@@ -161,18 +144,18 @@ namespace osl{
   // 生成
   
   template<typename Xmask, typename Trail>
-  inline SimpleState<Xmask,Trail>::SimpleState(){
+  /* inline */ SimpleState<Xmask,Trail>::SimpleState(){
     init();
   }
   
   template<typename Xmask, typename Trail>
-  inline SimpleState<Xmask,Trail>::SimpleState(Handicap h){
+  /* inline */ SimpleState<Xmask,Trail>::SimpleState(Handicap h){
     init(h);
   }
   
   template<typename Xmask, typename Trail>
   template<typename OtherXmask,typename OtherTrail>
-  inline SimpleState<Xmask,Trail>::SimpleState(const SimpleState<OtherXmask,OtherTrail>& state){
+  /* inline */ SimpleState<Xmask,Trail>::SimpleState(const SimpleState<OtherXmask,OtherTrail>& state){
     turn=state.getTurn();
     onBoardMask[0]=state.getOnBoardMask(0);
     onBoardMask[1]=state.getOnBoardMask(1);
@@ -194,7 +177,7 @@ namespace osl{
   }
   
   template<typename Xmask, typename Trail>
-  inline void SimpleState<Xmask,Trail>::init(){
+  /* inline */ void SimpleState<Xmask,Trail>::init(){
     turn=BLACK;
     for(int ipos=0;ipos<POSITION_SIZE;ipos++){
       setBoard(static_cast<Position>(ipos),PIECE_EDGE);
@@ -214,7 +197,7 @@ namespace osl{
   }
   
   template<typename Xmask, typename Trail>
-  inline void SimpleState<Xmask,Trail>::init(Handicap h){
+  /* inline */ void SimpleState<Xmask,Trail>::init(Handicap h){
     init();
     // 歩
     for(int x=9;x>0;x--){
@@ -323,7 +306,7 @@ namespace osl{
   // check
   
   template<typename Xmask, typename Trail>
-  inline bool SimpleState<Xmask,Trail>::isConsistent(bool showError) const{
+  /* inline */ bool SimpleState<Xmask,Trail>::isConsistent(bool showError) const{
     // board上の要素のconsistency
     for(int i=0;i<POSITION_SIZE;i++){
       Piece p0=getPieceAt(static_cast<Position>(i));
@@ -869,6 +852,31 @@ namespace osl{
       return hasEffectPosBoard<BLACK>(pos);
     else
       return hasEffectPosBoard<WHITE>(pos);
+  }
+
+  template<typename Xmask, typename Trail> 
+  /* inline */ std::ostream& operator<<(std::ostream& os,const SimpleState<Xmask,Trail>& state){
+    for(int y=1;y<=9;y++){
+	os << 'P' << y;  
+	for(int x=9;x>0;x--){
+	  csaShow(os,state.getPieceAt(newPosition(x,y)));
+	}
+	os << std::endl;
+    }
+    // 持ち駒の表示
+    for(int num=0;num<PIECE_SIZE;num++){
+	if(state.offBoardMask[0].isSet(num)){
+	  os << "P+00";
+	  csaShow(os,numTable.getPtype(num));
+	  os << std::endl;
+	}
+	else if(state.offBoardMask[1].isSet(num)){
+	  os << "P-00";
+	  csaShow(os,numTable.getPtype(num));
+	  os << std::endl;
+	}
+    }
+    return os;
   }
   
   typedef SimpleState<BitXmask,NullTrail> BitSimpleState;

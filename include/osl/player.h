@@ -1,6 +1,6 @@
 #ifndef _PLAYER_H
 #define _PLAYER_H
-#include <iostream>
+#include <iosfwd>
 namespace osl{
 enum Player{
   BLACK=0,
