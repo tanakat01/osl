@@ -5,10 +5,6 @@ namespace osl{
 
   PtypeTable ptypeTable;
 
-  bool canDropTo(Player pl,Ptype ptype,Position pos){
-    if(pl==BLACK) return canDropTo<BLACK>(ptype,pos);
-    else return canDropTo<WHITE>(ptype,pos);
-  }
   std::ostream& operator<<(std::ostream& os,const Ptype ptype){
     return os << ptypeTable.getName(ptype);
   }

@@ -7,7 +7,4 @@ namespace osl{
     return os << "MoveLogProb("<< moveLogProb.getMove() << "," <<
       moveLogProb.getLogProb() << ")";
   }
-  bool operator==(MoveLogProb const& lhs,MoveLogProb const& rhs){
-    return lhs.getMove()==rhs.getMove() && lhs.getLogProb()==rhs.getLogProb();
-  }
 }

@@ -652,7 +652,13 @@ namespace osl{
     return static_cast<int>(pos)<=ptypeTable.getCanDropLimit(WHITE,ptype);
   }
 #endif
-  bool canDropTo(Player pl,Ptype ptype,Position pos);
+  inline bool canDropTo(Player pl,Ptype ptype,Position pos)
+  {
+    if(pl==BLACK)
+      return canDropTo<BLACK>(ptype,pos);
+    else
+      return canDropTo<WHITE>(ptype,pos);
+  }
   
 }
 

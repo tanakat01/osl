@@ -43,6 +43,9 @@ PROF = -Wall -O6 -march=athlon -finline-limit=600 -DNDEBUG -pg
 endif
 CXXFLAGS =  $(PROF) $(INCLUDES)
 
+%.s: %.cc %.o
+	$(CXX) -S $(CXXFLAGS) $<
+
 all : libosl.a
 
 OBJS = 	generateAddEffectMoves.o generateAllMoves.o generateEscapeMoves.o generateCaptureMoves.o \
