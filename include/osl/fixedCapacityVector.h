@@ -12,6 +12,7 @@ namespace osl
   template <typename T, size_t Capacity>
   class FixedCapacityVector
   {
+  protected:
     typedef CArray<T, Capacity> array_t;
     array_t elements;
     size_t index;
