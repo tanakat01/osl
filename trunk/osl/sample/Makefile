@@ -26,8 +26,8 @@ else
 ifdef DEBUG
 PROF = -pipe -Wall -Wno-non-template-friend -O0 -g -DDEBUG
 else
-PROF = -pipe -Wall -Wno-non-template-friend -O6 -mcpu=athlon -fomit-frame-pointer -finline-limit=600 -DNDEBUG
-# PROF = -Wall -Wno-non-template-friend -O6 -mcpu=athlon -fomit-frame-pointer -freg-struct-return -finline-limit=600 -DNDEBUG
+PROF = -pipe -Wall -Wno-non-template-friend -O6 -march=athlon -fomit-frame-pointer -finline-limit=600 -DNDEBUG
+# PROF = -Wall -Wno-non-template-friend -O6 -march=athlon -fomit-frame-pointer -freg-struct-return -finline-limit=600 -DNDEBUG
 # PROF = -Wall -Wno-non-template-friend -O3 -finline-limit=9600 -DNDEBUG
 endif
 L_FLAGS +=  -L/usr/local/lib 
