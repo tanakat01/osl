@@ -314,8 +314,8 @@ namespace osl
   typedef GeneralBoardKey<unsigned long long,2> BoardKey64;
   typedef GeneralSignatureBoardKey<BoardKey32> SignatureKey32;
   typedef GeneralSignatureBoardKey<BoardKey64> SignatureKey64;
-  typedef GeneralHashKey<SignatureKey32> _HashKey32;
-  typedef GeneralHashKey<SignatureKey64> _HashKey64;
+  typedef GeneralHashKey<SignatureKey32> HashKey32;
+  typedef GeneralHashKey<SignatureKey64> HashKey64;
 }
 
 #endif /* _BOARD_KEY_H */
