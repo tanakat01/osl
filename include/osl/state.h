@@ -9,6 +9,8 @@
 #include "loki.h"
 #include "handicap.h"
 #include <iosfwd>
+#include <boost/type_traits/function_traits.hpp>
+using namespace boost;
 // Note: no-inline functions are moved into state.tcc
 
 namespace osl{
@@ -123,14 +125,33 @@ namespace osl{
     void undoCaptureMove(Position from, Position to, Ptype capturePtype,int promoteMask);
     void doMove(Move move);
     void undoMove(Move move);
-    template <class T,class F>
-    T doUndoSimpleMove(F func,Position from, Position to, int promoteMask);
-    template <class T,class F>
-    T doUndoPutMove(F func,Position to, Ptype ptype);
-    template <class T,class F>
-    T doUndoCaptureMove(F func,Position from, Position to, Piece p1,int promoteMask);
-    template<class T,class F>
-    T doUndoMove(F func,Move move);
+
+    template <typename F,typename R>
+    R doUndoSimpleMove(Position from, Position to, int promoteMask,F func){
+      doSimpleMove(from,to,promoteMask);
+      R ret=func(*this,to);
+      undoSimpleMove(from,to,promoteMask);
+      return ret;
+    }
+    template <typename F,typename R>
+    R doUndoPutMove(Position to, Ptype ptype,F func){
+      doPutMove(to,ptype);
+      R ret=func(*this,to);
+      undoPutMove(to,ptype);
+      return ret;
+    }
+    template <typename F,typename R>
+    R doUndoCaptureMove(Position from, Position to, Piece p1,int promoteMask,F func){
+      Ptype capturePtype=getPtype(getPieceAt(to));
+      doCaptureMove(from,to,p1,promoteMask);
+      R ret=func(*this,to);
+      undoCaptureMove(from,to,capturePtype,promoteMask);
+      return ret;
+    }
+    template <typename F,typename R>
+    R doUndoMove(Move move,F func){
+      return doUndoMoveFun(*this,move,func,Type2Type<R>());
+    }
     // effect
     template<Player P>
     bool hasEffectPosBoard(Position p);
@@ -160,24 +181,7 @@ namespace osl{
   inline Piece SimpleState<Xmask,Trail>::getPieceAt(Position pos) const{
     return board[static_cast<int>(pos)];
   }
-  template<typename Xmask, typename Trail>
-  template <class T,class F>
-  inline T SimpleState<Xmask,Trail>::doUndoMove(F func,Move move){
-    Position from=getFrom(move);
-    Position to=getTo(move);
-    if(from==OFFBOARD){
-      return doUndoPutMove<T,F>(func,to,getPtype(move));
-    }
-    else{
-      Piece p1=getPieceAt(to);
-      if(p1 != PIECE_EMPTY){
-	return doUndoCaptureMove<T,F>(func,from,to,p1,getPromoteMask(move));
-      }
-      else{
-	return doUndoSimpleMove<T,F>(func,from,to,getPromoteMask(move));
-      }
-    }
-  }
+
   template<typename Xmask, typename Trail>
   inline void SimpleState<Xmask,Trail>::doSimpleMove(Position from, Position to, int promoteMask){
     Piece p0=getPieceAt(from);
@@ -195,6 +199,7 @@ namespace osl{
       clearPos(pawnMask[playerToIndex(turn)],from);
     }
   }
+
   template<typename Xmask, typename Trail>
   inline void SimpleState<Xmask,Trail>::undoSimpleMove(Position from, Position to, int promoteMask){
     Piece p0=getPieceAt(to);
@@ -251,6 +256,25 @@ namespace osl{
     }
   }
   
+  template <typename State,typename F,typename R>
+  R doUndoMoveFun(State& state,Move move,F func,Type2Type<R>){
+    Position from=getFrom(move);
+    Position to=getTo(move);
+    if(from==OFFBOARD){
+      return state.template doUndoPutMove<F,R>(to,getPtype(move),func);
+    }
+    else{
+      Piece p1=state.getPieceAt(to);
+      if(p1 != PIECE_EMPTY){
+	return state.template doUndoCaptureMove<F,R>(from,to,p1,getPromoteMask(move),func);
+      }
+      else{
+	return state.template doUndoSimpleMove<F,R>(from,to,getPromoteMask(move),func);
+      }
+    }
+  }
+
+
   template<typename Xmask, typename Trail>
   inline void SimpleState<Xmask,Trail>::undoMove(Move move){
     undoMoveFun(*this,move);
@@ -294,6 +318,7 @@ namespace osl{
       clearPos(pawnMask[playerToIndex(turn)],to);
   }
   
+
   template<typename Xmask, typename Trail> 
   inline bool SimpleState<Xmask,Trail>::hasEffectByBoard(Player player,Position pos){
     if(player==BLACK)
