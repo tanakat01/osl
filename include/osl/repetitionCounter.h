@@ -5,7 +5,9 @@
 
 #include "osl/move.h"
 #include "osl/hashEffectState.h"
+#include "osl/stl/slist.h"
 #include <boost/scoped_ptr.hpp>
+#include <iosfwd>
 namespace osl
 {
   class HashKey;
@@ -21,12 +23,15 @@ namespace osl
        */
       bool blackWillLose;
       bool whiteWillLose;
-      MoveInfo(Move, const SimpleState&);
+      MoveInfo(Move, const HashEffectState&);
       explicit MoveInfo(bool b=false, bool w=false)
 	: blackWillLose(b), whiteWillLose(w)
       {
       }
+      void setInfo(Move, const HashEffectState&, bool debug=false);
     };
+    typedef std::pair<MoveInfo,size_t> pair_t;
+    typedef osl::slist<pair_t> list_t;
 
     RepetitionCounter();
     ~RepetitionCounter();
@@ -36,8 +41,18 @@ namespace osl
      */
     void push(size_t order, const HashEffectState& state, Move move);
     size_t countRepetition(const HashKey&) const;
-    void printOrders(const HashKey& key) const;
+    list_t getRepetitions(const HashKey&) const;
+    void printMatches(const HashKey& key) const;
+    MoveInfo getLastMoveInfo(const HashKey& key) const;
   };
+
+  inline bool operator==(const RepetitionCounter::MoveInfo& l, 
+			 const RepetitionCounter::MoveInfo& r)
+  {
+    return (l.blackWillLose == r.blackWillLose)
+      && (l.whiteWillLose == r.whiteWillLose);
+  }
+  std::ostream& operator<<(std::ostream&, const RepetitionCounter::MoveInfo& l);
 }
 
 #endif /* _RepetitionCounter_H */
