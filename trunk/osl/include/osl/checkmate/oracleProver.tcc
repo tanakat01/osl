@@ -297,6 +297,12 @@ examine_moves:
       record->bestMove = &*p;
       if (isCheckmateFail(pdp))
 	return;
+      if (const TwinEntry *loop = p->findLoop(path, table.getTwinTable()))
+      {
+	record->bestMove = &*p;
+	record->template setLoopDetectionTryMerge<P>(path, *p, loop->loopTo);
+	return;
+      }
       ++failed;
       continue;
     }
