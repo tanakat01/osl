@@ -60,8 +60,8 @@ distclean: clean
 	rm -f *~
 
 .deps/%.d: %.cc
-	mkdir .deps > /dev/null 2>&1; \
+	if [ ! -d .deps ]; then mkdir .deps; fi; \
 	set -e; $(GXX) -MM $(CXXFLAGS) $< \
 		| sed 's/\($$*\)\.o[ :]*/\1.o $(subst /,\/,$@) : /g' > $@; \
-		  [ -s $@ ] || rm -f $@
+		  [ -r $@ ] || rm -f $@
 -include $(patsubst %.cc,.deps/%.d,$(SRCS))
