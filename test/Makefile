@@ -90,7 +90,7 @@ GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
 
 CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
 	standardMoveGenerator.t.o defense.t.o capture.t.o
-OPENING_OBJS = openingBook.t.o
+OPENING_OBJS = record/openingBook.t.o
 
 MISC_OBJS = misc/alarm.t.o
 
