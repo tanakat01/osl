@@ -74,7 +74,7 @@ MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \
 MOVE_CLASSIFIER_OBJS = check.o safeMove.o kingOpenMove.o 
 RECORD_OBJS = record.o csa.o csaString.o kisen.o openingBook.o psn.o
 SEARCH_OBJS = killerMoveTable.o searchRecorder.o \
-	simpleHashTable.o  quiescenceSearch.o validMove.o \
+	simpleHashTable.o  quiescenceSearch.o validMove.o timeControl.o \
 	analyzer/dotAnalyzer.o analyzer/tableAnalyzer.o analyzer/recordSet.o
 CHECKMATE_OBJS = dualCheckMateSearcher.o \
 	simpleCheckHashTable.o arrayCheckHashTable.o \
