@@ -33,23 +33,23 @@ namespace osl
     struct QSearchLog
     {
       static void pushMove(int depth, Move m);
-      static void node(int depth, int cur_val, int alpha, int beta, int result);
+      static void node(int depth, int alpha, int beta, int result);
       static void init(const char *filename);
       static void close();
     };
 
     struct QSearchTraits
     {
-      enum { MaxDepth = 8 };
+      enum { MaxDepth = 6 };
     };
 
     /**
-     * 取り合い探索
+     * 取り合い探索 (静止探索).
      *
-     * - 試すのは取る手のみ
+     * - 試すのは取る手と成る手のみ
      *
      * TODO:
-     * - 将来は，成る手，逃げる手，有効王手も候補?
+     * - 将来は，逃げる手，有効王手も候補?
      *
      * @param State 現在は HashEffectState が標準
      */
@@ -67,6 +67,7 @@ namespace osl
       int node_count;
     public:
       typedef typename base_t::eval_t eval_t;
+      typedef typename State::effect_state_t effect_state_t;
       using base_t::isWinValue;
     
       QuiescenceSearch(State& s, SimpleHashTable& t, Checkmate *c=0)
@@ -118,7 +119,7 @@ namespace osl
       int search(int alpha, int beta, int depth, eval_t ev, Move last_move);
     private:
       template <Player P, bool hasRecord> inline
-      int searchMain(QuiescenceRecord *record, bool isKingInCheck, int curVal,
+      int searchMain(QuiescenceRecord *record, 
 		     int alpha, int beta, int depth, eval_t ev, Move last_move);
       template <bool hasRecord, class TYPE> inline
       bool isRecorded(QuiescenceRecord *record, TYPE type)
@@ -162,6 +163,8 @@ namespace osl
       void generateCaptureMoves(Piece target, MoveVector& moves) const;
       template <Player P>
       void generatePromotionMoves(MoveVector& moves) const;
+      template <Player P, Ptype PTYPE>
+      void generatePromotionPtype(MoveVector& moves) const;
       /**
        * 単純な取り返しの探索.
        * PieceEval::computeDiffAfterMoveForRP と異なり，盤面を動かす．
@@ -173,8 +176,13 @@ namespace osl
       bool examineTakeBack(const MoveVector& moves,
 			   int& cur_val, int& alpha, int beta, eval_t ev);
 
-      /** 末端の取り返し用 */
-      template <Player P>
+      /**
+       * 末端の取り返し用. 二つthreatを求める
+       * @param threat1 最大の脅威
+       * @param threat2 2番目の脅威
+       * @param calm_move_only 相手の利きがあるマスにはいかない
+       */
+      template <Player P, bool calm_move_only>
       bool examineTakeBack2(const MoveVector& moves,
 			    int& threat2, int& threat1, int beta, eval_t ev);
       /** 末端の取り返し用 */

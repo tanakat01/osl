@@ -41,11 +41,11 @@ pushMove(int depth, Move move)
 }
 
 void osl::search::QSearchLog::
-node(int depth, int cur_val, int alpha, int beta, int result)
+node(int depth, int alpha, int beta, int result)
 {
   if (os)
     *os << std::string(1+std::max(0,QSearchTraits::MaxDepth-depth), '*')
-	<< cur_val << " " << alpha << " " << beta << " => " << result << "\n";
+	<< alpha << " " << beta << " => " << result << "\n";
 };
 
 void osl::search::SortCaptureMoves::sortByMovingPiece(MoveVector& moves)

@@ -118,7 +118,8 @@ namespace osl
 	{
 	  assert(moves.empty());
 	  searcher->template generateCaptureMoves<P>(targetPiece, moves);
-	  result = searcher->template examineTakeBack2<P>
+	  SortCaptureMoves::sortByMovingPiece(moves);
+	  result = searcher->template examineTakeBack2<P,false>
 	    (moves, threat2, threat1, beta, ev);
 	  moves.clear();
 	}
@@ -160,7 +161,7 @@ generateCaptureMoves(Piece target, MoveVector& moves) const
   using namespace move_action;
   Store store(moves);
   move_generator::Capture<P>::generate
-    (static_cast<const NumEffectState&>(state), getPosition(target), store);
+    (static_cast<const effect_state_t&>(state), getPosition(target), store);
 }
 
 template <class State, class EvalT, class Checkmate>
@@ -172,8 +173,20 @@ generatePromotionMoves(MoveVector& moves) const
   assert(moves.empty());
   using namespace move_action;
   Store store(moves);
-  move_generator::Promote<P,typename State::effect_state_t,Store>
-    ::generateMoves(state, store);
+  move_generator::Promote<P,effect_state_t,Store>::generateMoves(state, store);
+}
+
+template <class State, class EvalT, class Checkmate>
+template <osl::Player P, osl::Ptype PTYPE> 
+inline
+void osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
+generatePromotionPtype(MoveVector& moves) const
+{
+  assert(moves.empty());
+  using namespace move_action;
+  Store store(moves);
+  move_generator::Promote<P,effect_state_t,Store>
+    ::template generateMovesPtype<PTYPE>(state, store);
 }
 
 template <class State, class EvalT, class Checkmate>
@@ -183,8 +196,6 @@ bool osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 generateAndExamineTakeBack2(MoveVector& moves, int& threat2, int& threat1,
 			    int beta, eval_t ev)
 {
-  // 後で後ろに移動
-
   typedef QSearchGenerateAndTakeBack<QuiescenceSearch,P> generator_t;
   generator_t generator(this, moves, threat2, threat1, beta, ev);
   state.template forEachOnBoard<PlayerTraits<P>::opponent,PTYPE,generator_t>
@@ -220,8 +231,7 @@ examineCapture(QuiescenceRecord *record,
 }
 
 template <class State, class EvalT, class Checkmate>
-template <osl::Player P, bool allowCut, bool hasRecord, bool checkExceptFor> 
-inline
+template <osl::Player P, bool allowCut, bool has_record, bool checkExceptFor> 
 bool osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 examineMoves(QuiescenceRecord *record, int& cur_val, 
 	     const Move *first, const Move *last, 
@@ -231,9 +241,9 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
   assert(EvalTraits<P>::notLessThan(alpha, cur_val));
   while (first != last)
   {
-    eval_t newEv = ev;
+    eval_t new_ev = ev;
     const Move move = *first++;
-    ApplyMoveOfTurn::doMove(newEv, state, move);
+    ApplyMoveOfTurn::doMove(new_ev, state, move);
 
     const Position to = getTo(move);
     if (checkExceptFor && (to == exceptFor))
@@ -244,13 +254,18 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
       // 成
       if (ShouldPromoteCut::canIgnore<P>(ptype, to))
 	continue;
+#if 1
+      if ((getCapturePtype(move) == PTYPE_EMPTY)
+	  && state.template hasEffectBy<PlayerTraits<P>::opponent>(to))
+	continue;		// capture 以外は乱暴な手はささない
+#endif
     }
 #ifdef QSEARCH_DEBUG
     QSearchLog::pushMove(depth, move);
 #endif
     int result;
     QSearchNextMove<QuiescenceSearch,P> 
-      helper(result, this, alpha, beta, depth, newEv, move);
+      helper(result, this, alpha, beta, depth, new_ev, move);
     ApplyMoveWithPath<P>::doUndoMove(state, path, move, helper);
     if (EvalTraits<P>::betterThan(result, cur_val))
     {
@@ -258,14 +273,18 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
       if (EvalTraits<P>::betterThan(result, alpha))
       {
 	alpha = result;
-	if (hasRecord)
+	if (has_record)
 	{
 	  // 取り合いの結果詰なら本当に詰
 	  if (base_t::isWinValue(P, cur_val))
 	    record->setLowerBound(SearchTable::CheckMateSpecialDepth, 
 				  cur_val, move);
 	  else
+	  {
+	    assert((record->lower_depth < depth)
+		   || EvalTraits<P>::notLessThan(cur_val, record->lower_bound));
 	    record->setLowerBound(depth, cur_val, move);
+	  }
 	}
 	if (EvalTraits<P>::notLessThan(result, beta))
 	  return true;
@@ -324,34 +343,14 @@ search(int alpha, int beta, int depth, eval_t ev, Move last_move)
   if (EffectUtil::isKingInCheck(alt(P), state))
     return base_t::winValue(P);
 
-  const bool isKingInCheck = EffectUtil::isKingInCheck(P, state);
-  int cur_val;
-  if (! isKingInCheck)
-  {
-    if (depth <= 0)
-      return takeBackValue<P>(alpha, beta, ev, last_move);
-    // 王手でなければパスを認めるので最初に静的評価値を求める
-    cur_val = staticValue<P>(ev, alpha); // ちょっとalpha に色をつける?
-    if (EvalTraits<P>::notLessThan(cur_val, beta))
-      return cur_val;
-    alpha = EvalTraits<P>::max(alpha, cur_val);
-  }
-  else
-  {
-    // 王手ではパスできない
-    cur_val = base_t::winValue(alt(P));
-  }
-
   QuiescenceRecord *record = qallocate(table, state, depth-QSearchTraits::MaxDepth);
   int result;
   if (record)
-    result = searchMain<P,true>(record, isKingInCheck, cur_val,
-				alpha, beta, depth, ev, last_move);
+    result = searchMain<P,true>(record, alpha, beta, depth, ev, last_move);
   else
-    result = searchMain<P,false>(0, isKingInCheck, cur_val,
-				 alpha, beta, depth, ev, last_move);
+    result = searchMain<P,false>(0, alpha, beta, depth, ev, last_move);
 #ifdef QSEARCH_DEBUG
-  QSearchLog::node(depth, cur_val, alpha, beta, result);
+  QSearchLog::node(depth, alpha, beta, result);
 #endif
   return result;
 }
@@ -375,31 +374,34 @@ recordGeneration(QuiescenceRecord *record, MOVE_TYPE type,
 template <class State, class EvalT, class Checkmate>
 template <osl::Player P, bool has_record>
 int osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
-searchMain(QuiescenceRecord *record, bool isKingInCheck, int cur_val,
+searchMain(QuiescenceRecord *record, 
 	   int alpha, int beta, int depth, eval_t ev, Move last_move)
 {
 #ifndef NDEBUG
   static stat::Ratio ratio("QSearch: cut");
 #endif
-  assert(isKingInCheck || (depth > 0));
   assert((! has_record) || record);
 
   const Position last_to = getTo(last_move);
 
+  int cur_val = base_t::winValue(alt(P));
   if (has_record)
   {
     if (record->lower_depth >= depth)
     {
-      if (EvalTraits<P>::notLessThan(record->lower_bound, alpha))
+      if (EvalTraits<P>::notLessThan(record->lower_bound, cur_val))
       {
-	alpha  = record->lower_bound;
 	cur_val = record->lower_bound;
-	if (EvalTraits<P>::notLessThan(record->lower_bound, beta))
+	if (EvalTraits<P>::notLessThan(record->lower_bound, alpha))
 	{
+	  alpha  = record->lower_bound;
+	  if (EvalTraits<P>::notLessThan(record->lower_bound, beta))
+	  {
 #ifndef NDEBUG
-	  ratio.add(true);
+	    ratio.add(true);
 #endif
-	  return record->lower_bound;
+	    return record->lower_bound;
+	  }
 	}
       }
     }
@@ -421,8 +423,10 @@ searchMain(QuiescenceRecord *record, bool isKingInCheck, int cur_val,
     ratio.add(false);
 #endif
   }
+
+  const bool is_king_in_check = EffectUtil::isKingInCheck(P, state);
   MoveVector moves;
-  if (isKingInCheck)
+  if (is_king_in_check)
   {
     // 王手がかかっている時はきちんと逃げる
     // 打歩詰はdrop の王手が無ければ気にしなくて良い
@@ -437,7 +441,7 @@ searchMain(QuiescenceRecord *record, bool isKingInCheck, int cur_val,
     else
     {
       move_action::Store store(moves);
-      GenerateEscape<P>::generate(static_cast<const NumEffectState&>(state),
+      GenerateEscape<P>::generate(static_cast<const effect_state_t&>(state),
 				  state.template getKingPiece<P>(), store);
       // GenerateEscape は玉で取る手が逃げる手より後回しになることがあるので
       MoveOrder::reorderCaptures(moves.begin(), moves.end());
@@ -454,6 +458,28 @@ searchMain(QuiescenceRecord *record, bool isKingInCheck, int cur_val,
     return cur_val;
   }
 
+  assert(! is_king_in_check);
+  if (depth <= 0)
+    return takeBackValue<P>(alpha, beta, ev, last_move);
+  // 王手でなければパスを認めるので最初に静的評価値を求める
+  const int static_value = staticValue<P>(ev, alpha); // ちょっとalpha に色をつける?
+  if (EvalTraits<P>::notLessThan(static_value, cur_val))
+  {
+    cur_val = static_value;
+    if (EvalTraits<P>::notLessThan(cur_val, alpha))
+    {
+      alpha = cur_val;
+      if (has_record)
+      {
+	assert((record->lower_depth < depth)
+	       || EvalTraits<P>::notLessThan(cur_val, record->lower_bound));
+	record->setLowerBound(depth, cur_val, record->bestMove);
+      }
+      if (EvalTraits<P>::notLessThan(cur_val, beta))
+	return cur_val;
+    }
+  }
+
   // 反映済のはず
   assert(alpha == EvalTraits<P>::max(alpha, cur_val));
   assert(! EvalTraits<P>::notLessThan(alpha, beta));
@@ -467,13 +493,13 @@ searchMain(QuiescenceRecord *record, bool isKingInCheck, int cur_val,
       
       assert(moves.empty());
       moves.push_back(record->bestMove);
-      if (examineMoves<P,true,true,false>
+      if (examineMoves<P,true,has_record,false>
 	  (record, cur_val, &*moves.begin(), &*moves.end(),
 	   alpha, beta, depth, ev))
 	return cur_val;
       moves.clear();
     }
-    if (examineMoves<P,true,true,false>
+    if (examineMoves<P,true,has_record,false>
 	(record, cur_val, 
 	 &*(record->moves.begin()),&*(record->moves.end()),
 	 alpha, beta, depth, ev))
@@ -483,7 +509,8 @@ searchMain(QuiescenceRecord *record, bool isKingInCheck, int cur_val,
   // TakeBack 優先
   assert(moves.empty());
   Piece last_move_piece = PIECE_EMPTY;
-  if (last_to) 
+  if (((! has_record) || record->moves.empty())
+      && last_to)
   {
     last_move_piece = state.getPieceOnBoard(last_to);
     generateCaptureMoves<P>(last_move_piece, moves);
@@ -519,13 +546,14 @@ searchMain(QuiescenceRecord *record, bool isKingInCheck, int cur_val,
     moves.clear();
     generatePromotionMoves<P>(moves);
     recordGeneration<has_record>(record, QuiescenceFlags::PROMOTE, moves);
-    if (examineMoves<P,false,has_record,false>
+    if (examineMoves<P,true,has_record,false>
 	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, depth, ev))
       return cur_val;
   }
   // cut しなかった
   assert(EvalTraits<P>::betterThan(beta, cur_val));
 #ifndef DONT_USE_CHECKMATE
+#if 0
   // しょうがないので詰将棋 (シミュレーションのみ) を呼ぶ
   {
     Move check_mate_move=MOVE_INVALID;
@@ -546,6 +574,7 @@ searchMain(QuiescenceRecord *record, bool isKingInCheck, int cur_val,
     }
   }
 #endif
+#endif
 
   if (has_record)
   {
@@ -565,13 +594,27 @@ examineTakeBack(const MoveVector& moves,
   assert(EvalTraits<P>::notLessThan(beta, alpha));
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
-    eval_t newEv = ev;
-    ApplyMoveOfTurn::doMove(newEv, state, *p);
+    if (ShouldPromoteCut::canIgnore<P>(getPtype(*p), getTo(*p)))
+      continue;
+
+    eval_t new_ev = ev;
+    ApplyMoveOfTurn::doMove(new_ev, state, *p);
+    if (! EvalTraits<P>::notLessThan(new_ev.getVal(), cur_val))
+      continue;
 
     int result;
     QSearchNextTakeBack<QuiescenceSearch,P> 
-      helper(result, this, alpha, beta, newEv, *p);
-    ApplyMoveWithPath<P>::doUndoMove(state, path, *p, helper);
+      helper(result, this, alpha, beta, new_ev, *p);
+    // 表を使わないのでcast
+    ApplyMoveWithPath<P>::doUndoMove(static_cast<effect_state_t&>(state), 
+				     path, *p, helper);
+    // 安い順にsortしたので一直線に読む 王手回避はする
+    if (EvalTraits<P>::betterThan(result, base_t::winValue(alt(P))))
+    {
+      cur_val = EvalTraits<P>::max(cur_val, result);
+      return EvalTraits<P>::notLessThan(result, beta);
+    }
+#if 0
     if (EvalTraits<P>::notLessThan(result, cur_val))
     {
       cur_val = result;
@@ -582,13 +625,14 @@ examineTakeBack(const MoveVector& moves,
 	  return true;
       }
     }
+#endif
   }
   assert(EvalTraits<P>::betterThan(beta, cur_val));
   return false;
 }
 
 template <class State, class EvalT, class Checkmate>
-template <osl::Player P>
+template <osl::Player P, bool calm_move_only>
 bool osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 examineTakeBack2(const MoveVector& moves,
 		 int& threat2, int& threat1, int beta, eval_t ev)
@@ -598,22 +642,38 @@ examineTakeBack2(const MoveVector& moves,
   int best_value = threat2;
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
-    eval_t newEv = ev;
-    ApplyMoveOfTurn::doMove(newEv, state, *p);
+    const Position to = getTo(*p);
+    if (ShouldPromoteCut::canIgnore<P>(getPtype(*p), to))
+      continue;
+    if (calm_move_only 
+	&& state.template hasEffectBy<PlayerTraits<P>::opponent>(to))
+      continue;
 
+    eval_t new_ev = ev;
+    ApplyMoveOfTurn::doMove(new_ev, state, *p);
+    if (! EvalTraits<P>::betterThan(new_ev.getVal(), best_value))
+      continue;
+    
     int result;
     QSearchNextTakeBack<QuiescenceSearch,P> 
-      helper(result, this, threat2, beta, newEv, *p);
-    ApplyMoveWithPath<P>::doUndoMove(state, path, *p, helper);
-    if (EvalTraits<P>::betterThan(result, best_value))
+      helper(result, this, threat2, beta, new_ev, *p);
+    ApplyMoveWithPath<P>::doUndoMove(static_cast<effect_state_t&>(state), 
+				     path, *p, helper);
+
+    // 安い順にsortしたので一直線に読む (王手回避はする)
+    if (EvalTraits<P>::betterThan(result, base_t::winValue(alt(P))))
     {
-      best_value = result;
-      if (EvalTraits<P>::notLessThan(result, beta))
+      if (EvalTraits<P>::betterThan(result, best_value))
       {
-	threat2 = threat1;
-	threat1 = best_value;
-	return true;
+	best_value = result;
+	if (EvalTraits<P>::notLessThan(result, beta))
+	{
+	  threat2 = threat1;
+	  threat1 = best_value;
+	  return true;
+	}
       }
+      break;
     }
   }
 
@@ -645,24 +705,31 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move)
   int cur_val;
   if (EffectUtil::isKingInCheck(P, state))
   {
+    MoveVector escapes;
     cur_val = base_t::winValue(alt(P));
-    move_action::Store store(moves);
-    GenerateEscape<P>::generate(static_cast<const NumEffectState&>(state),
-				state.template getKingPiece<P>(), store);
+    move_action::Store store(escapes);
+    move_generator::Escape<P,effect_state_t,move_action::Store>::
+      generateKingEscape(state, last_move, store);
+    for (MoveVector::const_iterator p=escapes.begin(); p!=escapes.end(); ++p)
+    {
+      if (getTo(*p) == last_to)
+	moves.push_back(*p);
+      else
+	cur_val = ev.getVal();
+    }
   }
   else
   {
     cur_val = ev.getVal();
-    if (EvalTraits<P>::betterThan(cur_val, alpha))
-    {
-      alpha = cur_val;
-      if (EvalTraits<P>::notLessThan(cur_val, beta))
-	return cur_val;
-    }
     generateCaptureMoves<P>(last_move_piece, moves);
-    // 今のところ sort しない方が速そう
-    // SortCaptureMoves::sortByMovingPiece(moves);
   }
+  if (EvalTraits<P>::betterThan(cur_val, alpha))
+  {
+    alpha = cur_val;
+    if (EvalTraits<P>::notLessThan(cur_val, beta))
+      return cur_val;
+  }
+  SortCaptureMoves::sortByMovingPiece(moves);
 
   assert(EvalTraits<P>::notLessThan(alpha, cur_val));
   if (examineTakeBack<P>(moves, cur_val, alpha, beta, ev))
@@ -694,20 +761,22 @@ staticValueWithThreat(eval_t ev, int alpha)
   const int SecondThreat = 2;
 
   assert(! EffectUtil::isKingInCheck(P, state));
-  const Player O = PlayerTraits<P>::opponent;
   const int static_value = ev.getVal();
 
-  // 枝刈
+  const Player O = PlayerTraits<P>::opponent;
   const int o_beta = EvalTraits<O>::min
     (EvalTraits<O>::max
      (static_value - FirstThreat*(static_value - alpha),
       static_value - SecondThreat*(static_value - alpha)),
      base_t::winValue(O)); 
+#if 0
+  const int o_beta = base_t::winValue(O);
+#endif
+  if (EvalTraits<O>::notLessThan(static_value, o_beta))
+    return static_value;
 
   int threat1 = static_value;
   int threat2 = static_value;
-  if (EvalTraits<O>::notLessThan(static_value, o_beta))
-    return static_value;
   
   assert(state.getTurn() == P);
   state.changeTurn();
@@ -729,10 +798,18 @@ staticValueWithThreat(eval_t ev, int alpha)
     goto finish;
   if (generateAndExamineTakeBack2<O,LANCE>(moves, threat2, threat1, o_beta, ev))
     goto finish;
+#if 1
+  generatePromotionPtype<O,ROOK>(moves);
+  if (examineTakeBack2<O,true>(moves, threat2, threat1, o_beta, ev))
+    goto finish;
+  moves.clear();
+  generatePromotionPtype<O,BISHOP>(moves);
+  if (examineTakeBack2<O,true>(moves, threat2, threat1, o_beta, ev))
+    goto finish;
+  moves.clear();
+#endif
   if (generateAndExamineTakeBack2<O,PAWN>(moves, threat2, threat1, o_beta, ev))
     goto finish;
-  generatePromotionMoves<O>(moves);
-  examineTakeBack2<O>(moves, threat2, threat1, o_beta, ev);
 finish:
   path.popMove(MOVE_INVALID);
   state.changeTurn();
