@@ -14,9 +14,9 @@
 class OracleDisproverTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(OracleDisproverTest);
+  CPPUNIT_TEST(testNoCheckLong);
   CPPUNIT_TEST(testAdjustAttack);
   CPPUNIT_TEST(testPawnCheckmate);
-  CPPUNIT_TEST(testNoCheckLong);
   CPPUNIT_TEST(testPawnCheckmateLose);
   CPPUNIT_TEST(testDistance);
   CPPUNIT_TEST(testNoCheck);
@@ -187,7 +187,6 @@ void OracleDisproverTest::testAdjustAttack()
   DisproofOracleAttack<BLACK> oracle(record);
   OracleDisprover<HashEffectState,CheckHashTable> disprover(table);
 
-#if 1
   // 遠くから王手 + 余計な駒
   SimpleState state2=CsaString(
     "P1+HI *  *  *  *  *  * -KI-OU\n"
@@ -206,7 +205,7 @@ void OracleDisproverTest::testAdjustAttack()
   const bool result = 
     disprover.proofNoCheckmate<BLACK>(hState2, path, oracle);
   CPPUNIT_ASSERT_EQUAL(true, result);
-#endif
+
   // 龍でもよい，銀を取った後，金の変わりに32に打っても大丈夫
   SimpleState state3=CsaString(
     "P1 * +RY *  *  *  *  * -GI-OU\n"
@@ -407,7 +406,6 @@ void OracleDisproverTest::testNoCheckLong()
 		   "P+00FU00GI\n"
 		   "P-00FU00FU00FU00KE00KI00KI00KY00HI00KI\n"
 		   "+\n"));
-#if 0
   CPPUNIT_ASSERT(isNoCheckmate(
 		   "P1-OU-KE *  *  *  *  * +UM * \n"
 		   "P2 * -KI+NK *  *  *  *  *  * \n"
@@ -433,6 +431,7 @@ void OracleDisproverTest::testNoCheckLong()
 		   "P+00FU00GI\n"
 		   "P-00FU00FU00FU00KE00KI00KI00KY00HI\n"
 		   "+\n"));
+#if 0
   CPPUNIT_ASSERT(isNoCheckmate(
 		   "P1-KY-KE * +KA * -KI-GI-KE-KY\n"
 		   "P2 * +HI * -FU *  * -OU *  * \n"

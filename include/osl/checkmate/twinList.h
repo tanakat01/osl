@@ -13,12 +13,16 @@ namespace osl
   {
     class TwinList : private slist<TwinEntry>
     {
+      unsigned int size_cache;
     public:
+      TwinList() : size_cache(0)
+      {
+      }
       using slist<TwinEntry>::const_iterator;
       using slist<TwinEntry>::begin;
       using slist<TwinEntry>::end;
       using slist<TwinEntry>::empty;
-      size_t size() const;
+      unsigned int size() const { return size_cache; }
       void clear();
       const_iterator find(const PathEncoding& path) const
       {
@@ -43,6 +47,7 @@ namespace osl
 			    const CheckHashRecord *loopTo)
       {
 	check_assert(find(path) == end());
+	++size_cache;
 	push_front(TwinEntry(path, move, loopTo));
       }
     };

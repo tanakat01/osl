@@ -7,22 +7,37 @@ namespace osl
   namespace checkmate
   {
     static const int initial_capacity = 100;
+
+    /**
+     * set にいれたデータの一部を変更するための mutable wrapper.
+     * set の同一性を path だけで見るのでpath さえ変更しなければ
+     * 整合性は保たれる.
+     * TODO: 本質的には hash_map 改造クラスを作るべき
+     */
+    struct TwinAgeMutable
+    {
+      mutable TwinAgeEntry body;
+      TwinAgeMutable(const TwinAgeEntry& e) : body(e)
+      {
+      }
+    };
+    
     struct TwinPathHash
     {
-      unsigned long operator()(const TwinEntry& e) const
+      unsigned long operator()(const TwinAgeMutable& e) const
       {
-	return e.path.getPath();
+	return e.body.entry.path.getPath();
       }
     };
     struct TwinPathEqual
     {
-      bool operator()(const TwinEntry& l, const TwinEntry& r) const
+      bool operator()(const TwinAgeMutable& l, const TwinAgeMutable& r) const
       {
-	return l.path == r.path;
+	return l.body.entry.path == r.body.entry.path;
       }
     };
 
-    typedef hash_set<TwinEntry,TwinPathHash,TwinPathEqual> hash_set_t;
+    typedef hash_set<TwinAgeMutable,TwinPathHash,TwinPathEqual> hash_set_t;
 
     struct TwinTable::Table : public hash_set_t
     {
@@ -46,8 +61,12 @@ TwinTable::~TwinTable()
 void osl::checkmate::
 TwinTable::addTwin(const TwinEntry& e)
 {
-  assert(table->find(e) == table->end());
-  table->insert(e);
+  const TwinAgeEntry ae(e.path, e.move, e.loopTo);
+  std::pair<Table::iterator,bool> ib = table->insert(TwinAgeMutable(ae));
+  if (! ib.second) 
+  {
+    ib.first->body.setTwinEntry(e);
+  }
 }
 
 void osl::checkmate::  
@@ -59,10 +78,17 @@ TwinTable::clearTwins()
 const osl::checkmate::TwinEntry * osl::checkmate::  
 TwinTable::findTwin(const PathEncoding& key) const
 {
-  Table::const_iterator it=table->find(TwinEntry(key, CheckMove())); // ちょっと無駄
-  if (it==table->end()) 
+  Table::const_iterator p=table->find(TwinAgeMutable(TwinAgeEntry(key))); 
+  if ((p == table->end()) 
+      || (! p->body.hasTwinEntry()))
     return 0;
-  return &*it;
+  return &(p->body.entry);
+}
+
+osl::checkmate::TwinAgeEntry& osl::checkmate::  
+TwinTable::allocateTwin(const PathEncoding& key)
+{
+  return table->insert(TwinAgeMutable(TwinAgeEntry((key)))).first->body;
 }
 
 size_t osl::checkmate::  

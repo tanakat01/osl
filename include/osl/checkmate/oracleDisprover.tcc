@@ -211,12 +211,14 @@ attack(CheckHashRecord *record, DisproofOracleAttack<P> oracle)
       CheckmateRecorder::setLeaveReason("no attack moves");
       return;
     }
+    record->setProofDisproof(1, record->moves.size());
   }
-  record->setProofDisproof(1, record->moves.size());
   record->filter = MoveFilter(); // danger?
   ProofDisproof bestResultInSolved = record->bestResultInSolved;
 examine_moves:
-  int disproved = 0, failed = 0;
+  int disproved = 0;
+  unsigned int sum_disproof = 0;	// 証明失敗があったかどうかにも使う
+  unsigned int min_proof = PROOF_LIMIT;
   for (CheckMoveList::iterator p=record->moves.begin(); 
        p!=record->moves.end(); ++p)
   {
@@ -252,7 +254,8 @@ examine_moves:
       bestResultInSolved = betterForAttack(bestResultInSolved, LoopDetection);
       continue;
     }
-    if (! isFinal(p->record->proofDisproof()))
+    const ProofDisproof& pdp = p->record->proofDisproof();
+    if (! isFinal(pdp))
     {
       DisproofOracleDefense<P> newOracle = oracle.expandOracle(p->move);
       if (! newOracle.isValid())
@@ -263,7 +266,7 @@ examine_moves:
 #endif
 	return;
       }
-      if (! isFinal(p->record->proofDisproof()))
+      if (! isFinal(pdp))
       {
 	OracleDisproverDefense<P,OracleDisprover> 
 	  oracleDisprover(this, p->record, newOracle);
@@ -271,14 +274,14 @@ examine_moves:
 	ApplyMoveWithPath<P>::doUndoMove(*state, path, p->move,oracleDisprover);
       }
     }
-    if (isCheckmateFail(p->record->proofDisproof()))
+    if (isCheckmateFail(pdp))
     {
-      check_assert(p->record->proofDisproof() != LoopDetection);
-      record->addToSolvedInAttack(*p, p->record->proofDisproof());
+      check_assert(pdp != LoopDetection);
+      record->addToSolvedInAttack(*p, pdp);
       ++disproved;
       continue;
     }
-    if (isPawnDropFoul(p->record->proofDisproof(), p->move))
+    if (isPawnDropFoul(pdp, p->move))
     {
       record->addToSolvedInAttack(*p, PawnCheckmate);
       ++disproved;
@@ -290,24 +293,31 @@ examine_moves:
       ++disproved;
       continue;
     }
-    assert(! isCheckmateFail(p->record->proofDisproof()));
+    assert(! isCheckmateFail(pdp));
     record->bestMove = &*p;
-    if (isCheckmateSuccess(p->record->proofDisproof()))
+    if (isCheckmateSuccess(pdp))
     {
       CheckmateRecorder::setLeaveReason("no-nocheckmate move found");
 #ifdef CHECKMATE_DEBUG
       CheckmateRecorder::DepthTracer::stream() << p->move << "\n";
 #endif
+      record->setProofPiecesAttack(P);
+      record->template propagateCheckmate<P>(pdp);
       return;
     }
-    ++failed;
+    sum_disproof += getDisproof(pdp);
+    min_proof = std::min(min_proof, getProof(pdp));
   }
-  if (failed && (disproved == 0))
+  if (sum_disproof && (disproved == 0))
   {
-    CheckmateRecorder::setLeaveReason("no-nocheckmate found");
+    CheckmateRecorder::setLeaveReason("no new nocheckmate found");
+    assert(min_proof < PROOF_LIMIT);
+    assert(sum_disproof < DISPROOF_LIMIT);
+    record->setProofDisproof(std::max(getProof(record->proofDisproof()), min_proof),
+			     std::max(getDisproof(record->proofDisproof()), sum_disproof));
     return;
   }
-  if (failed)
+  if (sum_disproof)
     goto examine_moves;
 #ifdef DELAY_SACRIFICE
   if (! record->filter.isTarget(MoveFlags::SacrificeAttack))
@@ -500,6 +510,8 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
       break;
     }
   }
+  unsigned int best_move_proof = 1;
+  unsigned int best_move_disproof = 1;
   if (! record->hasBestMove()) // 合法な受手でなかった場合など
     goto failure_end;
   check_assert(record->hasBestMove()
@@ -583,10 +595,15 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
       CheckmateRecorder::setLeaveReason("loop confirmation after move");
       return;
     }
+    if (! isFinal(pdp))
+    {
+      best_move_proof = getProof(pdp);
+      best_move_disproof = getDisproof(pdp); // 本当は全てのminだが，代用
+    }
   }
   record->bestMove = 0;
 failure_end:
-  CheckmateRecorder::setLeaveReason("oracle not found");
+  CheckmateRecorder::setLeaveReason("disproof oracle not found");
 #ifdef CHECKMATE_DEBUG
   CheckmateRecorder::DepthTracer::stream() << escapeMove << " " << path << " " << oracle.path << "\n";
 #endif
@@ -597,7 +614,12 @@ failure_end:
   }
   else
   {
-    record->setProofDisproof(std::max((size_t)1,record->moves.size()), 1);
+    check_assert(best_move_proof < PROOF_LIMIT);
+    check_assert(best_move_disproof < DISPROOF_LIMIT);
+    record->setProofDisproof(std::max(getProof(record->proofDisproof()),
+				      best_move_proof + record->moves.size()), 
+			     std::max(getDisproof(record->proofDisproof()),
+				      best_move_disproof));
   }
 
   return;
