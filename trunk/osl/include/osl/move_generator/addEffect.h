@@ -140,12 +140,7 @@ namespace osl
       }
       template<Player P>
       static void generateMoves(const State& state,Position pos,Action& action);
-      static void generateMoves(Player p, const State& state, Position pos, Action& action){
-	if(p==BLACK)
-	  generateMoves<BLACK>(state,pos,action);
-	else
-	  generateMoves<WHITE>(state,pos,action);
-      }
+      static void generateMoves(Player p, const State& state, Position pos, Action& action);
     };				// AddEffect
 
     template<class State,class Action>
