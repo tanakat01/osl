@@ -24,7 +24,7 @@ namespace osl
   std::ostream& operator<<(std::ostream& os,const PieceMask& pieceMask){
 #ifdef FAST_INT64
     return os << '(' << std::setbase(16) << std::setfill('0') 
-	      << std::setw(12) << pieceMask.getMask(0)
+	      << std::setw(12) << (mask_int_t)pieceMask.getMask(0)
 	      << std::setbase(10) << ')';
 #else
     return os << '(' << std::setbase(16) << std::setfill('0') 

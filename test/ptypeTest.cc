@@ -73,7 +73,7 @@ void ptypeTest::testPromoteUnpromote(){
 }
 static void checkTable(Ptype ptype){
   std::cout << ptype << ",Index=" << ptypeTable.getIndex(ptype) 
-	    << ",maskLow=" << ptypeTable.getMaskLow(ptype) 
+	    << ",maskLow=" << (mask_int_t)ptypeTable.getMaskLow(ptype) 
 	    << ",moveMask=" << std::setbase(16) 
 	    << ptypeTable.getMoveMask(ptype) 
 	    << std::setbase(10) << std::endl;
