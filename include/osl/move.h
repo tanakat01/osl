@@ -134,10 +134,10 @@ namespace osl{
   inline bool isValid(Move m)
   {
     const Position from = getFrom(m);
-    if (! ((from == OFFBOARD) || isOnBoard(from)))
+    if (! (isOffBoard(from) || isOnBoard(from)))
       return false;
     const Position to = getFrom(m);
-    if (! ((to == OFFBOARD) || isOnBoard(to)))
+    if (! (isOffBoard(to) || isOnBoard(to)))
       return false;
     return isValid(getPtype(m))
       && isValid(getCapturePtype(m))

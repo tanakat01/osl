@@ -16,7 +16,7 @@ osl::DoUndoMoveLock::DoUndoMoveLock(State& s, osl::Move move) : state(s)
   assert(move && isValid(move));
   const Position from=getFrom(move);
   const Position to=getTo(move);
-  if (from==OFFBOARD)
+  if (isOffBoard(from))
   {
     assert(state.getPieceAt(to) == PIECE_EMPTY);
     cleaner.reset(new DoUndoMoveLockDrop<State>(s,to,getPtype(move)));

@@ -225,7 +225,7 @@ namespace osl
     {
       const Position from=getFrom(move);
       const Position to=getTo(move);
-      if (from==OFFBOARD)
+      if (isOffBoard(from))
 	return diffAfterDropMove(state, to,getPtypeO(move));
 
       const Ptype ptypeCaptured=getCapturePtype(move);

@@ -67,11 +67,11 @@ namespace osl {
   
 #if BOARD_WIDTH==16 
   inline int getX(const Position pos){
-    assert(pos != OFFBOARD);
+    assert(!isOffBoard(pos));
     return (static_cast<int>(pos)&0xf);
   }
   inline int getY(const Position pos){
-    assert(pos != OFFBOARD);
+    assert(!isOffBoard(pos));
     return (static_cast<int>(pos)>>4)-1;
   }
   
@@ -84,13 +84,13 @@ namespace osl {
 #else /* BOARD_WIDTH==16 */
 #if BOARD_WIDTH==17
   inline int getX(const Position pos){
-    assert(pos != OFFBOARD);
+    assert(!isOffBoard(pos));
     int p1=static_cast<int>(pos);
     int p2=(p1&15)-(p1>>4);
     return (p2-(p2>>4))&15;
   }
   inline int getY(const Position pos){
-    assert(pos != OFFBOARD);
+    assert(!isOffBoard(pos));
     return ((static_cast<int>(pos)-(static_cast<int>(pos)>>4))>>4)-1;
   }
   inline int slowGetX(const Position pos){
@@ -101,11 +101,11 @@ namespace osl {
   }
 #else /* BOARD_WIDTH==17 */
   inline int getX(const Position pos){
-    assert(pos != OFFBOARD);
+    assert(!isOffBoard(pos));
     return (static_cast<int>(pos)%BOARD_WIDTH);
   }
   inline int getY(const Position pos){
-    assert(pos != OFFBOARD);
+    assert(!isOffBoard(pos));
     return (static_cast<int>(pos)/BOARD_WIDTH)-1;
   }
   inline int slowGetX(const Position pos){
@@ -124,7 +124,7 @@ namespace osl {
   
 
   inline bool isValid(const Position pos){
-    return static_cast<int>(pos)==0 ||
+    return isOffBoard(pos) ||
       isOnBoard(pos);
   }
   
@@ -229,13 +229,13 @@ namespace osl {
   
   template<>
   inline bool canPromotePosition<BLACK>(const Position pos){
-    assert(pos != OFFBOARD);
+    assert(!isOffBoard(pos));
     return static_cast<int>(pos) < static_cast<int>(newPosition(1,4));
     
   }
   template<>
   inline bool canPromotePosition<WHITE>(const Position pos){
-    assert(pos != OFFBOARD);
+    assert(!isOffBoard(pos));
     return static_cast<int>(pos) > static_cast<int>(newPosition(9,6));
     
   }

@@ -100,7 +100,7 @@ void nextMoves(State& state,int level)
   for(size_t i=0;i<size;i++){
     // std::cerr << i << " " << moves[i] << "\n";
     moveCount++;
-    ApplyMove::doUndoMove<P,State,helper_t>(state,moves[i],helper);
+    ApplyMove<P>::doUndoMove(state,moves[i],helper);
   }
 }
 

@@ -56,7 +56,7 @@ static inline Piece setPosition(Piece piece,int position){
 }
 
 static inline bool isOnBoard(Piece piece){
-  return getPosition(piece)!=OFFBOARD;
+  return !isOffBoard(getPosition(piece));
 }
 
  //
@@ -131,17 +131,6 @@ static inline bool isPromoted(Piece piece){
 
 
 
-#if 0
-static const Piece PIECE_EMPTY=newPiece(BLACK,PTYPE_EMPTY,0,OFFBOARD);
-static const Piece PIECE_EDGE=newPiece(WHITE,PTYPE_EDGE,0,OFFBOARD);
-static inline bool isEmpty(Piece piece){
-  return getPtype(piece)==PTYPE_EMPTY;
-}
-
-static inline bool isEdge(Piece piece){
-  return getPtype(piece)==PTYPE_EDGE;
-}
-#else
 static inline bool isEmpty(Piece piece){
   return piece==PIECE_EMPTY;
 }
@@ -149,7 +138,6 @@ static inline bool isEmpty(Piece piece){
 static inline bool isEdge(Piece piece){
   return piece==PIECE_EDGE;
 }
-#endif
 
 static inline bool isPiece(Piece piece){
   return !isEmpty(piece) && !isEdge(piece);

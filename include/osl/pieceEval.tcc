@@ -24,7 +24,7 @@ namespace osl
      * 現状で自分を除くすべての駒
      */
     StorePieceVector myPiecesStore(&myPieces), opponentPiecesStore(&opponentPieces);
-    if (from==OFFBOARD){ // drop moveは簡単
+    if (isOffBoard(from)){ // drop moveは簡単
       state.template forEachEffect<P,StorePieceVector>
 	(to, myPiecesStore);
       state.template forEachEffect<PlayerTraits<P>::opponent,StorePieceVector>
