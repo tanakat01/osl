@@ -184,6 +184,7 @@ inline bool canPromotePosition<WHITE>(const Position pos){
 
 std::ostream& operator<<(std::ostream&,const Position);
 std::ostream& operator<<(std::ostream&,const Offset);
+std::ostream& csaShow(std::ostream&,const Position);
 
 enum BitXmask{
   XMASK_NULL=0,
