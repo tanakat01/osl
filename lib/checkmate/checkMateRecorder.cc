@@ -17,6 +17,7 @@ int osl::checkmate::CheckMateRecorder::DepthTracer::maxLogDepth=32;
 int osl::checkmate::CheckMateRecorder::DepthTracer::depth=0;
 osl::checkmate::CheckMove *osl::checkmate::CheckMateRecorder::nextMove;
 const char * osl::checkmate::CheckMateRecorder::leaveReason=0;
+const osl::SimpleState* osl::checkmate::CheckMateRecorder::currentState=0;
 
 namespace osl
 {
@@ -72,6 +73,8 @@ std::ostream& osl::checkmate::CheckMateRecorder::stream()
 
 void osl::checkmate::CheckMateRecorder::dumpStack()
 {
+  if (currentState)
+    std::cerr << *currentState << "\n";
   std::cerr << checkStack;
   if (! checkStack.empty())
     checkStack[checkStack.size()-1].record->dump(std::cerr, 3);

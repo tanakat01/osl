@@ -30,12 +30,13 @@ namespace osl
 	  return;
 
 	move_action::Store store(out);
+	assert(kingPiece == (*env.state).getPieceAt(kingPosition));
 	if (player == BLACK)
 	  move_generator::Escape<BLACK,CategoryEnv::effect_state_t,move_action::Store>::
-	    generateMoves(*env.state,(*env.state).getPieceAt(kingPosition),store);
+	    generateMoves(*env.state,kingPiece,store);
 	else
 	  move_generator::Escape<WHITE,CategoryEnv::effect_state_t,move_action::Store>::
-	    generateMoves(*env.state,(*env.state).getPieceAt(kingPosition),store);
+	    generateMoves(*env.state,kingPiece,store);
       }
     };
 

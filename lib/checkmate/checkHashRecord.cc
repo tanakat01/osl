@@ -317,7 +317,10 @@ void osl::checkmate::CheckHashRecord::propagateCheckMateRecursive()
     else
     {
       // TODO: 本当はsimulation でなくて証明駒で充分
-      p->proofSimulationAvailable = this;
+#ifdef CHECKMATE_DEBUG
+      if (! isFinal(p->proofDisProof))
+#endif
+	p->proofSimulation = this;
     }
   }
 }
@@ -341,13 +344,17 @@ void osl::checkmate::CheckHashRecord::propagateNoCheckMateRecursive()
       if (getDisProof(p->proofDisProof))
       {
 	p->finalByDominance = this;
+	p->bestMove = bestMove;
 	p->proofDisProof = proofDisProof;
       }
     }
     else
     {
       // TODO: LoopDetection 以外はsimulation でなくて反証駒で充分
-      p->disProofSimulationAvailable = this;
+#ifdef CHECKMATE_DEBUG
+      if (! isFinal(p->proofDisProof))
+#endif
+	p->disproofSimulation = this;
     }
   }
 }
@@ -388,7 +395,7 @@ void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dumpDepth) cons
 {
   os << "* CheckHashRecord::dump() " << this << " distance " << distance << " ";
   os << proofDisProof << "\n"
-     << "bestMove " << &*(bestMove);
+     << filter << " bestMove " << &*(bestMove);
   if (bestMove)
     os << " " << bestMove->move << " " << bestMove->record;
   os << "\n";
@@ -397,8 +404,16 @@ void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dumpDepth) cons
   if (parent)
   {
     os << "parent " << parent << " " << parent->proofDisProof;
+    os << parent->filter ;
     if (parent->bestMove)
-      os << " " << parent->bestMove->move << " " << parent->bestMove->record;
+      os << " " << parent->bestMove->move << " " << parent->bestMove->record
+	 << parent->bestMove->flags;
+    if (parent->finalByDominance)
+      os << " f " << finalByDominance;
+    if (parent->proofSimulation)
+      os << " ps " << parent->proofSimulation;
+    if (parent->disproofSimulation)
+      os << " ps " << parent->disproofSimulation;
     os << "\n";
   }
   printMoves(os, moves);

@@ -53,7 +53,8 @@ BOARD_OBJS = boardTest.o ptypeTest.o \
 	ptypeListTest.o moveStackTest.o effectUtil.t.o moveSignatureTest.o \
 	liberty8Test.o \
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
-	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS))
+	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
+	move_action/safeFilter.t.o
 RECORD_OBJS = csaTest.o recordTest.o kisenTest.o
 MOVE_GENERATOR_OBJS = allMovesTest.o addEffectTest.o captureTest.o \
   addEffectWithoutEffectTest.o   escapeMovesTest.o 
@@ -64,7 +65,7 @@ SEARCH_OBJS = mtdfTest.o \
 # mtdfCaptureCheckTest.o mtdfCaptureCheckTableTest.o 
 CHECKMATE_OBJS = dualCheckMateSearcherTest.o proofDisProofTest.o \
 	checkHashRecordTest.o oracleProverTest.o oracleDisproverTest.o \
-	arrayCheckHashTableTest.o \
+	arrayCheckHashTableTest.o checkMoveGenerator.t.o \
 	dominanceTable.t.o sameBoardList.t.o \
 	checkmateSearcherTest.o checkmateSearcherArrayTable.t.o \
 	checkmateSearcherPlain.t.o checkmateSearcherDominanceTable.t.o

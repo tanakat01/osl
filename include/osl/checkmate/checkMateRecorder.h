@@ -23,6 +23,7 @@ namespace osl
     public:
       static CheckMove *nextMove;
       static const char *leaveReason;
+      static const SimpleState *currentState;
 
       static std::ostream& stream();
       static void dumpStack();
@@ -62,6 +63,12 @@ namespace osl
       {
 #ifdef CHECKMATE_DEBUG
 	leaveReason = reason;
+#endif
+      }
+      static void setState(const SimpleState *state)
+      {
+#ifdef CHECKMATE_DEBUG
+	currentState = state;
 #endif
       }
       struct DepthTracer

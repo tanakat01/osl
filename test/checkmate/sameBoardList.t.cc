@@ -76,7 +76,6 @@ void SameBoardListTest::testAllocateBlack()
   CPPUNIT_ASSERT_EQUAL(3u, getProof(record2->proofDisProof));
   CPPUNIT_ASSERT_EQUAL(1u, getDisProof(record2->proofDisProof));
 
-
   SimpleState state3=CsaString( // 後手の歩が1枚少ない
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"

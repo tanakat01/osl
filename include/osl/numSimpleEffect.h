@@ -385,6 +385,13 @@ namespace osl
 #endif
       return (effect.getMask(index) & mask)!=0;
     }
+
+    template<Player P>
+    bool hasEffectBy(Position target) const {
+      Piece attackerPiece;
+      return hasEffectBy<P>(target, attackerPiece);
+    }
+    
     /**
      * @param P(template) - 利きをつけている側のプレイヤ
      * @param target - 利きをつけられた場所

@@ -78,6 +78,7 @@ proofWin(State& state, ProofOracleAttack oracle,
   }
 #endif
   this->state = &state;
+  CheckMateRecorder::setState(&state);
   CheckHashRecord *record = table.find(state.getHash());
   if (! record)
   {
@@ -116,6 +117,7 @@ proofLose(State& state, ProofOracleDefense oracle,
   }
 #endif
   this->state = &state;
+  CheckMateRecorder::setState(&state);
   CheckHashRecord *record = table.find(state.getHash());
   if (! record)
   {

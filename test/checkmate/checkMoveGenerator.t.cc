@@ -1,0 +1,106 @@
+/* checkMoveGenerator.t.cc
+ */
+#include "osl/checkmate/checkMoveGenerator.h"
+#include "osl/checkmate/checkMoveList.h"
+#include "osl/record/csaString.h"
+#include "osl/hashEffectState.h"
+
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+
+class CheckMoveGeneratorTest : public CppUnit::TestFixture 
+{
+  CPPUNIT_TEST_SUITE(CheckMoveGeneratorTest);
+  CPPUNIT_TEST(testEscape);
+  CPPUNIT_TEST(testAttack);
+  CPPUNIT_TEST_SUITE_END();
+public:
+  void testEscape();
+  void testAttack();
+};
+CPPUNIT_TEST_SUITE_REGISTRATION(CheckMoveGeneratorTest);
+
+using namespace osl;
+using namespace osl::checkmate;
+
+void CheckMoveGeneratorTest::testEscape()
+{
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -KE-OU\n"
+    "P2 *  *  *  *  *  * -FU-FU-KY\n"
+    "P3 *  *  *  *  *  *  * +KE * \n"
+    "P4 *  *  *  *  * +HI *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KE\n"
+    "P-00AL\n"
+    "-\n").getInitialState();
+  HashEffectState hState(state);
+  CheckMoveList moves;
+  CheckMoveGenerator<BLACK>::generateEscape(hState, moves);
+  CPPUNIT_ASSERT_EQUAL(1u, moves.size());
+
+  SimpleState state2=CsaString(
+    "P1 *  *  *  *  *  *  * -KE-OU\n"
+    "P2 *  *  *  *  *  * -FU-FU-KY\n"
+    "P3 *  *  *  *  *  *  * +KE * \n"
+    "P4 *  *  *  *  * +KA *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KE\n"
+    "P-00AL\n"
+    "-\n").getInitialState();
+  HashEffectState hState2(state2);
+  moves.clear();
+  CheckMoveGenerator<BLACK>::generateEscape(hState2, moves);
+  CPPUNIT_ASSERT_EQUAL(0u, moves.size());
+}
+
+void CheckMoveGeneratorTest::testAttack()
+{
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  *  *  * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  * -OU *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  * +FU *  *  * \n"
+    "P7 *  *  *  * +OU *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  *  *  *  *  *  *  *  * \n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  HashEffectState hState(state);
+  CheckMoveList moves;
+  CheckMoveGenerator<BLACK>::generateAttack(hState, moves);
+  CPPUNIT_ASSERT_EQUAL(1u, moves.size());
+
+  SimpleState state2=CsaString(
+    "P1 *  *  *  *  *  *  *  *  * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  * -OU *  *  * \n"
+    "P5 *  *  *  *  *  * -KA *  * \n"
+    "P6 *  *  *  *  * +FU *  *  * \n"
+    "P7 *  *  *  * +OU *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  *  *  *  *  *  *  *  * \n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  HashEffectState hState2(state2);
+  moves.clear();
+  CheckMoveGenerator<BLACK>::generateAttack(hState2, moves);
+  CPPUNIT_ASSERT_EQUAL(0u, moves.size());
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

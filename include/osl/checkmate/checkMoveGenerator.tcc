@@ -9,6 +9,7 @@
 #include "osl/move_generator/escape.h"
 #include "osl/move_generator/addEffect.h"
 #include "osl/move_action/store.h"
+#include "osl/move_action/safeFilter.h"
 #include "osl/moveVector.h"
 
 template <osl::Player P>
@@ -30,21 +31,23 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out)
   out.reserve(moves.size());
   for (size_t i=0; i<moves.size(); ++i)
   {
-    const Ptype ptype = getPtype(moves[i]);
-    const Position to = getTo(moves[i]);
-    if ((ptype == KING) && state.hasEffectBy(alt(P), to)) // 自殺
-      continue;
     CheckMove newMove(moves[i]);
-#ifdef PAWN_CHECKMATE_SENSITIVE
     const Position from = getFrom(moves[i]);
-    if (! isOffBoard(from)
-	&& ((ptype == PAWN) || (ptype == ROOK) || (ptype == BISHOP))
-	&& (canPromotePosition<P>(from)
-	    || canPromotePosition<P>(to)))
+    if (! isOffBoard(from))
     {
-      newMove.flags = MoveFlags::NoPromote;
-    }
+      const Ptype ptype = getPtype(moves[i]);
+      const Position to = getTo(moves[i]);
+      if (! move_action::SafeMove<P>::isSafeMove(state, ptype, from, to))
+	continue;
+#ifdef PAWN_CHECKMATE_SENSITIVE
+      if (((ptype == PAWN) || (ptype == ROOK) || (ptype == BISHOP))
+	  && (canPromotePosition<P>(from)
+	      || canPromotePosition<P>(to)))
+      {
+	newMove.flags = MoveFlags::NoPromote;
+      }
 #endif
+    }
     check_assert(std::find(moves.begin(), moves.begin()+i, moves[i]) 
 		 == moves.begin()+i); // unique moves
     out.push_back(newMove);
@@ -62,35 +65,43 @@ CheckMoveGenerator<P>::generateEscape(const State& state, CheckMoveList& out,
     typedef typename State::effect_state_t effect_state_t;
     move_action::Store store(moves);
     move_generator::Escape<PlayerTraits<P>::opponent,effect_state_t,move_action::Store>::
-      generateKingEscape(state, lastMove,store);
+      generateKingEscape(state, lastMove, store);
   }
   assert(out.empty());
   out.reserve(moves.size());
   for (size_t i=0; i<moves.size(); ++i)
   {
     const Move m = moves[i];
-#ifdef DELAY_INTERPOSE
+    CheckMove cm(m);
     const Position to = getTo(m);
     const Position from = getFrom(m);
     const Ptype ptype = getPtype(m);
-    CheckMove cm(m);
     if (isOffBoard(from))
     {
+#ifdef DELAY_INTERPOSE
       // drop の中合
       if ((ptype != PAWN)
 	  && state.hasEffectBy(P, to)
 	  && (! state.hasEffectBy(alt(P), to)))
 	cm.flags = MoveFlags::Interpose;
-    }
-    else if ((ptype != PAWN)
-	     && (getCapturePtype(m) == PTYPE_EMPTY)
-	     && state.hasEffectBy(P, to)
-	     && (! state.hasEffectNotBy(alt(P), state.getPieceOnBoard(from), to)))
-    {
-      // 駒を動かす中合
-      cm.flags = MoveFlags::Interpose;
-    }
 #endif
+    }
+    else 
+    {  
+      if (! move_action::SafeMove<PlayerTraits<P>::opponent>
+	  ::isSafeMove(state, ptype, from, to))
+	continue;
+#ifdef DELAY_INTERPOSE
+      if ((ptype != PAWN)
+	  && (getCapturePtype(m) == PTYPE_EMPTY)
+	  && state.hasEffectBy(P, to)
+	  && (! state.hasEffectNotBy(alt(P), state.getPieceOnBoard(from), to)))
+      {
+	// 駒を動かす中合
+	cm.flags = MoveFlags::Interpose;
+      }
+#endif
+    }
     out.push_back(cm);
   }
 }
