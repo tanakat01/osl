@@ -28,6 +28,7 @@ namespace osl{
   class SimpleState{
     friend std::ostream& operator<< <>(std::ostream& os,const SimpleState& state);
     friend bool operator== <>(const SimpleState& st1,const SimpleState& st2);
+    typedef SimpleState<Xmask,Trail> state_t;
   private:
     Player turn;
     Xmask pawnMask[2];
@@ -41,7 +42,6 @@ namespace osl{
     
     Trail trail;
   public:
-    typedef SimpleState<Xmask,Trail> state_t;
     typedef typename Trail::ptr TrailPtr;
     TrailPtr getPtr() const{return trail.getPtr();}
     void unwind(TrailPtr ptr){ trail.unwind(ptr); }

@@ -16,6 +16,9 @@ namespace osl{
     MoveLogProb const& operator[] (size_t i) const{
       return moves[i];
     }
+    const MoveLogProb* begin() const { return &moves[0]; }
+    const MoveLogProb* end()   const { return &moves[index]; }
+
     MoveLogProb* begin() { return &moves[0]; }
     MoveLogProb* end() { return &moves[index]; }
     // 
