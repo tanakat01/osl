@@ -7,9 +7,11 @@ class CArray2dTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE( CArray2dTest );
   CPPUNIT_TEST(testAddress);
+  CPPUNIT_TEST(testCover);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testAddress();
+  void testCover();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(CArray2dTest);
@@ -25,6 +27,38 @@ void CArray2dTest::testAddress()
       CPPUNIT_ASSERT_EQUAL(&a(i,j), &a[i][j]);
     }
   }
+}
+
+void CArray2dTest::testCover()
+{
+  const size_t c1 = 4, c2 = 3;
+  CArray2d<int,c1,c2> a;
+  int c = 0;
+  for (size_t i=0; i<c1; ++i)
+  {
+    for (size_t j=0; j<c2; ++j)
+    {
+      a[i][j] = c++;
+    }
+  }
+
+  for (size_t i=0; i<c1; ++i)
+  {
+    for (size_t j=0; j<c2; ++j)
+    {
+      for (size_t i2=0; i2<c1; ++i2)
+      {
+	for (size_t j2=0; j2<c2; ++j2)
+	{
+	  if ((i==i2) && (j == j2))
+	    CPPUNIT_ASSERT_EQUAL(a[i][j], a[i2][j2]);
+	  else
+	    CPPUNIT_ASSERT(a[i][j] != a[i2][j2]);
+	}
+      }
+    }
+  }
+
 }
 // ;;; Local Variables:
 // ;;; mode:c++
