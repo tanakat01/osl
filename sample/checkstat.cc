@@ -1,5 +1,7 @@
 #include "osl/dualCheckMateSearcher.h"
 #include "osl/hashEffectState.h"
+#include "osl/checkTableAnalyzer.h"
+#include "osl/checkHashRecord.h"
 #include "osl/csaString.h"
 #include "osl/perfmon.h"
 
@@ -15,9 +17,10 @@ using namespace osl;
 void usage(const char *prog)
 {
   using namespace std;
-  cerr << "Usage: " << prog << " [-v] csa-filenames "
+  cerr << "Usage: " << prog << " [-vp] csa-filenames "
        << endl
        << "-v show result\n"
+       << "-v show proof tree\n"
        << endl;
   exit(1);
 }
@@ -26,6 +29,7 @@ void search(const char *filename);
 bool verbose=false;
 unsigned long long totalCycles=0;
 size_t defaultLimit = 0;
+bool showProofTree = false;
 
 int main(int argc, char **argv)
 {
@@ -35,13 +39,15 @@ int main(int argc, char **argv)
   extern int optind;
     
   char c;
-  while ((c = getopt(argc, argv, "l:vh")) != EOF)
+  while ((c = getopt(argc, argv, "l:pvh")) != EOF)
   {
     switch(c)
     {
-    case 'v':	verbose = true;
-      break;
     case 'l':	defaultLimit = atoi(optarg);
+      break;
+    case 'p':	showProofTree = true;
+      break;
+    case 'v':	verbose = true;
       break;
     default:	error_flag = true;
     }
@@ -91,7 +97,7 @@ bool readState(std::istream& is, BitSimpleState& state, int& limit)
   if (defaultLimit)	  // defaultLimit があればlimit は無くてもよい
   {
     limit = defaultLimit;
-    is.setstate(std::ios_base::eofbit); // 以降の局面は読まない
+    is.setstate(std::ios_base::badbit); // 以降の局面は読まない
     return true;
   }
   std::stringstream ssl;
@@ -118,10 +124,37 @@ void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
     const bool lose = searcher.
       template isLosingState<P>(state, limit);
     totalCycles += clock_stop();
-    if (verbose && lose)
+    if (verbose)
     {
-      std::cerr << "lose\n";
-      return;
+      if (lose)
+      {
+	std::cerr << "lose\n";
+	CheckTableAnalyzer analyzer;
+	const SimpleCheckHashTable& table = searcher.getTable(alt(P));
+	const CheckHashRecord *record = table.find(state.getHash());
+	std::cerr << "proof tree " << analyzer.proofTreeSize(record,false)
+		  << "\n";
+	if (showProofTree)
+	  analyzer.showProofTree(record,false,std::cerr);
+	return;
+      }
+      else
+      {
+	const SimpleCheckHashTable& table = searcher.getTable(alt(P));
+	const CheckHashRecord *record = table.find(state.getHash());
+	assert(record);
+	if (isFinal(record->proofDisProof))
+	{
+	  std::cerr << "escape\n";
+	  assert(isCheckmateFail(record->proofDisProof));
+	  CheckTableAnalyzer analyzer;
+	  std::cerr << "disproof tree " << analyzer.proofTreeSize(record,true)
+		    << "\n";
+	  if (showProofTree)
+	    analyzer.showProofTree(record,true,std::cerr);
+	  return;
+	}
+      }
     }
   }
   else
@@ -131,10 +164,37 @@ void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
     const bool win = searcher.
       template isWinningState<P>(state, limit, checkMateMove);
     totalCycles += clock_stop();
-    if (verbose && win)
+    if (verbose)
     {
-      std::cerr << "win by " << checkMateMove << "\n";
-      return;
+      if (win)
+      {
+	std::cerr << "win by " << checkMateMove << "\n";
+	CheckTableAnalyzer analyzer;
+	const SimpleCheckHashTable& table = searcher.getTable(P);
+	const CheckHashRecord *record = table.find(state.getHash());
+	std::cerr << "proof tree " << analyzer.proofTreeSize(record,true)
+		  << "\n";
+	if (showProofTree)
+	  analyzer.showProofTree(record,true,std::cerr);
+	return;
+      }
+      else
+      {
+	const SimpleCheckHashTable& table = searcher.getTable(P);
+	const CheckHashRecord *record = table.find(state.getHash());
+	assert(record);
+	if (isFinal(record->proofDisProof))
+	{
+	  std::cerr << "no checkmate\n";
+	  assert(isCheckmateFail(record->proofDisProof));
+	  CheckTableAnalyzer analyzer;
+	  std::cerr << "disproof tree " << analyzer.proofTreeSize(record,false)
+		    << "\n";
+	  if (showProofTree)
+	    analyzer.showProofTree(record,false,std::cerr);
+	  return;
+	}
+      }
     }
   }
   if (verbose)
@@ -144,7 +204,8 @@ void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
 void search(const char *filename)
 {
   std::ifstream is(filename);
-  DualCheckMateSearcher<HashEffectState> searcher;
+  DualCheckMateSearcher<HashEffectState> searcher(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT,
+						  verbose);
 #if 0
   int count=0;
 #endif  
