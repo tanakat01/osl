@@ -182,6 +182,8 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
       break;
     }
   }
+  unsigned int best_move_proof = 1;
+  unsigned int best_move_disproof = 1;
   if (! record->hasBestMove()) // 合法な王手でなかった場合など
     goto failure_end;
 
@@ -211,6 +213,12 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
       record->propagateCheckmate<P>(Checkmate);
       return;
     }
+    if (! isFinal(pdp))
+    {
+      // 打歩詰か不詰
+      best_move_proof = getProof(pdp);
+      best_move_disproof = getDisproof(pdp);
+    }
   }
   record->bestMove = 0;
 failure_end:
@@ -222,7 +230,12 @@ failure_end:
   }
   else
   {
-    record->setProofDisproof(1, std::max((size_t)1, record->moves.size()));
+    check_assert(best_move_proof < PROOF_LIMIT);
+    check_assert(best_move_disproof < DISPROOF_LIMIT);
+    record->setProofDisproof(std::max(getProof(record->proofDisproof()),
+				      best_move_proof), 
+			     std::max(getDisproof(record->proofDisproof()),
+				      best_move_disproof + record->moves.size()));
   }
   return;
 }
@@ -259,10 +272,12 @@ defense(CheckHashRecord *record, ProofOracleDefense<P> oracle)
       record->template propagateCheckmate<P>(NoEscape);
       return;
     }
+    record->setProofDisproof(record->moves.size(), 1);
   }
-  record->setProofDisproof(record->moves.size(), 1);
 examine_moves:
-  int proved = 0, failed = 0;
+  int proved = 0;		// このループで証明が判明した数
+  unsigned int sum_proof = 0;	// 証明失敗があったかどうかにも使う
+  unsigned int min_disproof = DISPROOF_LIMIT;
   for (CheckMoveList::iterator p=record->moves.begin(); 
        p!=record->moves.end(); ++p)
   {
@@ -302,25 +317,35 @@ examine_moves:
     {
       record->bestMove = &*p;
       if (isCheckmateFail(pdp))
+      {
+	assert(pdp != LoopDetection);
+	record->setDisproofPiecesDefense(alt(P));
+	record->template propagateNoCheckmate<P>(pdp);
 	return;
+      }
       if (const TwinEntry *loop = p->findLoop(path, table.getTwinTable()))
       {
 	record->bestMove = &*p;
 	record->template setLoopDetectionTryMerge<P>(path, *p, loop->loopTo);
 	return;
       }
-      ++failed;
+      sum_proof += getProof(pdp);
+      min_disproof = std::min(min_disproof, getDisproof(pdp));
       continue;
     }
     ++proved;
     record->addToSolvedInDefense(*p, p->record->proofDisproof());
   }
-  if (failed && (proved == 0))
+  if (sum_proof && (proved == 0))
   {
     CheckmateRecorder::setLeaveReason("no checkmate found");
+    assert(min_disproof < DISPROOF_LIMIT);
+    assert(sum_proof < PROOF_LIMIT);
+    record->setProofDisproof(std::max(getProof(record->proofDisproof()), sum_proof),
+			     std::max(getDisproof(record->proofDisproof()), min_disproof));
     return;
   }
-  if (failed)
+  if (sum_proof)
     goto examine_moves;
   if (! record->filter.isTarget(MoveFlags::BlockingBySacrifice))
   {

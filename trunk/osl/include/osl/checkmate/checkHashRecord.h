@@ -134,6 +134,8 @@ namespace osl
       void setProofDisproof(unsigned int proof, unsigned int disproof)
       {
 	check_assert(proof && disproof);
+	assert(proof < PROOF_LIMIT);
+	assert(disproof < DISPROOF_LIMIT);
 	setProofDisproof(makeProofDisproof(proof, disproof));
       }
       const ProofDisproof& proofDisproof() const { return proof_disproof; }

@@ -7,7 +7,6 @@
 #include "osl/checkmate/checkAssert.h"
 #include "osl/pathEncoding.h"
 
-#include <iostream>
 #include <cstddef>
 namespace osl
 {
@@ -108,11 +107,14 @@ namespace osl
 	for (TwinList::const_iterator p=guide->twins.begin();
 	     p!=guide->twins.end(); ++p)
 	{
-	  path = p->path;
-	  bestMove = p->move.move;
-	  nextGuide = p->move.record;
-	  if (nextGuide)
-	    break;
+	  if (! bestMove) 
+	  {
+	    path = p->path;
+	    bestMove = p->move.move;
+	    nextGuide = p->move.record;
+	    if (nextGuide)
+	      break;
+	  }
 	}
       }
     public:
@@ -171,7 +173,7 @@ namespace osl
 	return (! isCheckmateFail(pdp))
 	  && (! (guide->bestResultInSolved == PawnCheckmate
 		 && (pdp == NoEscape)))
-	  && (! move.findLoopInList(path));
+	  && move.record->twins.empty();
       }
       DisproofOracleDefense<Attacker> makeOracle(const CheckMove& move) const
       {
@@ -180,10 +182,10 @@ namespace osl
 	const ProofDisproof& pdp = move.record->proofDisproof();
 #endif
 	const PathEncoding new_path(path, move.move);
-	check_assert(move.record->findLoopInList(new_path)
+	check_assert((! move.record->twins.empty())
 		     || (isCheckmateFail(pdp) && move.record->hasBestMove())
 		     || (move.record->proofDisproof() == NoEscape)
-		     || (std::cerr << "oops " << move.move, guide->dump(), 0));
+		     || (guide->dump(), 0));
 	return DisproofOracleDefense<Attacker>(move.record, new_path);
       }
       

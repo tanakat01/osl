@@ -80,18 +80,28 @@ namespace osl
     /** 
      * 詰将棋で使う指手
      */
-    struct CheckMove
+    struct CheckMoveCore
     {
       /** move を指した後のrecord */
       CheckHashRecord *record;	// 8 byte
       Move move;		// 4 byte
+      explicit CheckMoveCore(Move m=MOVE_INVALID, CheckHashRecord *r=0) 
+	: record(r), move(m)
+      {
+      }
+    };
+    /** 
+     * 詰将棋で使う指手
+     */
+    struct CheckMove : public CheckMoveCore
+    {
       MoveFlags flags;		// 1 byte
       /** cost */
       signed char cost_proof, cost_disproof; // 2 byte
       /** H. record == 0 の時だけ使う */
       unsigned short h_proof, h_disproof;	// 4 byte
       explicit CheckMove(Move m=MOVE_INVALID, CheckHashRecord *r=0) 
-	: record(r), move(m), 
+	: CheckMoveCore(m, r),
 	  cost_proof(0), cost_disproof(0), h_proof(1), h_disproof(1)
       {
       }
@@ -104,11 +114,6 @@ namespace osl
 	disproof += cost_disproof;
 	assert(proof < PROOF_LIMIT);
 	assert(disproof < DISPROOF_LIMIT);
-#if 0
-	// cost が負の場合の対策
-	proof = std::max(1, (int)proof + cost_proof);
-	disproof = std::max(1, (int)disproof + cost_disproof);
-#endif
       }
       /**
        * path の後に this を指した後に LoopDetection かどうか

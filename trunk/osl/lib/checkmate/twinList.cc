@@ -5,16 +5,11 @@ OSL_TRACE;
  */
 #include "osl/checkmate/twinList.h"
 
-size_t osl::checkmate::
-TwinList::size() const
-{
-  return slist<TwinEntry>::size();
-}
-
 void osl::checkmate::
 TwinList::clear()
 {
   slist<TwinEntry>::clear();
+  size_cache = 0;
 }
 
 /* ------------------------------------------------------------------------- */

@@ -28,6 +28,7 @@ namespace osl
       void clearTwins();
 
       const TwinEntry *findTwin(const PathEncoding&) const;
+      TwinAgeEntry& allocateTwin(const PathEncoding&);
       size_t size() const;
     };
 
