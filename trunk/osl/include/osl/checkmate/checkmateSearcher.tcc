@@ -23,6 +23,8 @@
 #define PROOF_SIMULATION
 /** 反証のシミュレーションを有効に */
 #define DISPROOF_SIMULATION
+/** twin ノードを利用した反証のシミュレーションを有効に */
+// #define DISPROOF_TWIN_SIMULATION
 
 /** root で未展開のままだったら打切る閾値 */
 #define ROOT_NOEXPAND_TOL 100u
@@ -201,11 +203,9 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     Move checkMove;
     prover.template proofWin<P>(*state, path, oracle, checkMove);
 #ifdef CHECKMATE_DEBUG
-    ratio.add(isFinal(record->proofDisProof));
+    ratio.add(isFinal(record->proofDisProof)|| record->isLoopDetection(path));
 #endif      
-    if (isFinal(record->proofDisProof))
-      return;
-    if (record->isLoopDetection(path))
+    if (isFinal(record->proofDisProof) || record->isLoopDetection(path))
       return;
     record->proofSimulation = 0;
   }
@@ -222,14 +222,38 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     disprover_t disprover(table);
     disprover.proofNoCheckmate(*state, path, oracle);
 #ifdef CHECKMATE_DEBUG
-    ratio.add(isFinal(record->proofDisProof));
+    ratio.add(isFinal(record->proofDisProof) || record->isLoopDetection(path));
 #endif      
-    if (isFinal(record->proofDisProof))
-      return;
-    if (record->isLoopDetection(path))
+    if (isFinal(record->proofDisProof) || record->isLoopDetection(path))
       return;
     record->disproofSimulation = 0;
   }
+#  ifdef DISPROOF_TWIN_SIMULATION
+  if (! record->twins.empty())
+  {
+#    ifdef CHECKMATE_DEBUG
+    static stat::Ratio ratio("disproof by twins (attack)");
+#    endif
+    // TODO: 一度したsimulation は記憶しておく?
+    for (TwinList::const_iterator p=record->twins.begin(); 
+	 p!=record->twins.end(); ++p)
+    {
+#    ifdef CHECKMATE_DEBUG
+      ratio.add(isFinal(record->proofDisProof)|| record->isLoopDetection(path));
+#    endif      
+      DisproofOracleAttack<P> oracle(record, p->path);
+      assert(oracle.isValid());
+      typedef OracleDisprover<State,Table> disprover_t;
+      disprover_t disprover(table);
+      disprover.proofNoCheckmate(*state, path, oracle);
+#    ifdef CHECKMATE_DEBUG
+      ratio.add(isFinal(record->proofDisProof) || record->isLoopDetection(path));
+#    endif      
+      if (isFinal(record->proofDisProof) || record->isLoopDetection(path))
+	return;
+    }
+  }
+#  endif
 #endif
 
   check_assert(! record->needMoveGeneration());
@@ -434,11 +458,9 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     prover.template proofLose<P>
       (*state, path, oracle, record->parent->bestMove->move);
 #ifdef CHECKMATE_DEBUG
-    ratio.add(isFinal(record->proofDisProof));
+    ratio.add(isFinal(record->proofDisProof)|| record->isLoopDetection(path));
 #endif      
-    if (isFinal(record->proofDisProof))
-      return;
-    if (record->isLoopDetection(path))
+    if (isFinal(record->proofDisProof) || record->isLoopDetection(path))
       return;
     record->proofSimulation = 0;
   }
@@ -457,14 +479,37 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     prover.proofEscape(*state, path, oracle, escapeMove, 
 		       record->parent->bestMove->move);
 #ifdef CHECKMATE_DEBUG
-    ratio.add(isFinal(record->proofDisProof));
+    ratio.add(isFinal(record->proofDisProof)|| record->isLoopDetection(path));
 #endif      
-    if (isFinal(record->proofDisProof))
-      return;
-    if (record->isLoopDetection(path))
+    if (isFinal(record->proofDisProof) || (record->isLoopDetection(path)))
       return;
     record->disproofSimulation = 0;
   }
+#  ifdef DISPROOF_TWIN_SIMULATION
+  if (! record->twins.empty())
+  {
+#    ifdef CHECKMATE_DEBUG
+    static stat::Ratio ratio("disproof by twins (defense)");
+#    endif
+    // TODO: 一度したsimulation は記憶しておく?
+    for (TwinList::const_iterator p=record->twins.begin(); 
+	 p!=record->twins.end(); ++p)
+    {
+      DisproofOracleDefense<P> oracle(record, p->path);
+      assert(oracle.isValid());
+      typedef OracleDisprover<State,Table> disprover_t;
+      disprover_t prover(table);
+      Move escapeMove;
+      prover.proofEscape(*state, path, oracle, escapeMove, 
+			 record->parent->bestMove->move);
+#    ifdef CHECKMATE_DEBUG
+      ratio.add(isFinal(record->proofDisProof)|| record->isLoopDetection(path));
+#    endif      
+      if (isFinal(record->proofDisProof) || record->isLoopDetection(path))
+	return;
+    }
+  }
+#  endif
 #endif
 
   check_assert(! record->needMoveGeneration());
