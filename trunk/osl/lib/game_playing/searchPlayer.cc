@@ -24,6 +24,12 @@ SearchPlayer::~SearchPlayer()
 }
 
 void osl::game_playing::
+SearchPlayer::setTotalCheckmateLimit(int limit)
+{
+  total_checkmate_limit = limit;
+}
+
+void osl::game_playing::
 SearchPlayer::resetRecorder(search::SearchRecorder *new_recorder)
 {
   recorder_ptr.reset(new_recorder);
