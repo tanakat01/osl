@@ -15,20 +15,20 @@ template <class SubCategories>
 void osl::category::Classify<SubCategories>::
 generate(const CategoryEnv& env, MoveLogProbVector& out)
 {
-    MoveVector moves;
-    StoreMoveAction store(moves);
-    GenerateAllMoves<BitSimpleState,StoreMoveAction>::
-	generateMoves(env.state->getTurn(),*env.state, store);
-    for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
-    {
-	// TODO: ここで分類/確率を調べるコードを効率化したい
-	// 例えば，drop moveではCaptureやPromoteはないなど
-	const int max = env.limit+1;
-	const int prob = getMinProb(SubCategories(), env, *p, max);
-	assert(prob);
-	if (prob < max)
-	    out.push_back(*p,prob);
-    }
+  MoveVector moves;
+  StoreMoveAction store(moves);
+  GenerateAllMoves<BitSimpleState,StoreMoveAction>::
+    generateMoves(env.state->getTurn(),*env.state, store);
+  for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+  {
+    // TODO: ここで分類/確率を調べるコードを効率化したい
+    // 例えば，drop moveではCaptureやPromoteはないなど
+    const int max = env.limit+1;
+    const int prob = getProb(SubCategories(), env, *p, max);
+    assert(prob);
+    if (prob < max)
+      out.push_back(*p,prob);
+  }
 }
       
 template <class SubCategories>
@@ -69,10 +69,10 @@ getMinProb(CategoryList<Head,Tail>, const CategoryEnv& env, Move m, int cur)
   {
     const std::pair<bool,int> r = CategoryUtil<Head>::getProbIf(env,m);
     if (r.first)
-      return getProb(Tail(), env, m, std::min(cur,r.second));
+      return getMinProb(Tail(), env, m, std::min(cur,r.second));
     // fall thru
   }
-  return getProb(Tail(), env, m, cur);
+  return getMinProb(Tail(), env, m, cur);
 }
 
 template <class SubCategories>
