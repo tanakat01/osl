@@ -342,15 +342,16 @@ searchAllMoves(SimpleHashRecord *& record,
 try_checkmate:    
 #ifndef DONT_USE_CHECKMATE
   if ((! record) && (checkmateMax > 1))
-      record = base_t::table->allocate(state.getHash(), curLimit);
+    record = base_t::table->allocate(state.getHash(), curLimit);
   if (record)
   {
     // 詰将棋はある程度深さが増えたときだけ呼ぶ
     // oracle は試しても良いかもしれないがただではないので試してから
     checkmateMax -= record->checkmateNodes;
     if (checkmateMax <= 0)
-      goto checkmate_done;
-    record->checkmateNodes += checkmateMax;
+      checkmateMax = 0;
+    else
+      record->checkmateNodes += checkmateMax;
   }
   else
   {
@@ -379,7 +380,21 @@ try_checkmate:
       return max_val;
     }
   }
-checkmate_done:
+  // 詰めろを考える
+  if ((curDepth() == 1)
+      && (! EffectUtil::isKingInCheck(P, state)))
+  {
+    Move threatmate_move;
+    unsigned short oracle_age_dummy = 0;
+
+    state.changeTurn();
+    PathEncoding threatmate_path(state.getTurn());
+    base_t::recorder.gotoCheckmateSearch(state, checkmateMax);
+    checkmateSearcher.template isWinningState<PlayerTraits<P>::opponent>
+      (checkmateMax, state, threatmate_path, threatmate_move, oracle_age_dummy);
+    base_t::recorder.backFromCheckmateSearch();
+    state.changeTurn();
+  }
 #endif
   if (curLimit < 100)
     goto move_generation_failure;
