@@ -1,11 +1,18 @@
 /* mtdfPlayer.h
  */
-#ifndef _MTDFPLAYER_H
-#define _MTDFPLAYER_H
+#ifndef GAMEPLAYING_MTDFPLAYER_H
+#define GAMEPLAYING_MTDFPLAYER_H
 
 #include "osl/game_playing/computerPlayer.h"
+#include <boost/scoped_ptr.hpp>
+
 namespace osl
 {
+  namespace search
+  {
+    class SearchRecorder;
+    class SimpleHashTable;
+  }
   namespace game_playing
   {
     /**
@@ -21,6 +28,8 @@ namespace osl
       int initial_limit;
       int deepening_step;
       bool verbose;
+      boost::scoped_ptr<search::SimpleHashTable> table_ptr;
+      boost::scoped_ptr<search::SearchRecorder> recorder_ptr;
     public:
       MtdfPlayer();
       ~MtdfPlayer();
@@ -29,11 +38,16 @@ namespace osl
       void setNodeLimit(int node_limit);
       void setTableLimit(int size, int record_limit);
       void setVerbose(bool verbose=true);
+      /** 所有権移転 */
+      void resetRecorder(search::SearchRecorder *new_recorder);
 
       void pushMove(Move m);
       void popMove();
 
+      const search::SimpleHashTable* table() const { return table_ptr.get(); }
+      const search::SearchRecorder& recorder() const { return *recorder_ptr; }
     protected:
+      void setUpTable(const GameState&, int black_win, int draw, int white_win);
       template <class Searcher>
       const Move search(const GameState&, Searcher&, int);
     };
@@ -63,7 +77,7 @@ namespace osl
   } // namespace game_playing
 } // namespace osl
 
-#endif /* _MTDFPLAYER_H */
+#endif /* GAMEPLAYING_MTDFPLAYER_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
