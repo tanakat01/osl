@@ -200,18 +200,8 @@ namespace osl
      * @param target 対象のマス
      */
     bool hasEffectBy(Player player,Position target) const {
-#if 0
-      const PieceMask& onBoardMask=getOnBoardMask(player);
-      unsigned int mask0=onBoardMask.getMask(0);
-      unsigned int mask1=onBoardMask.getMask(1);
-      mask1|=(mask1<<8);
-      NumBitmapEffect effect=effects.getEffect(target);
-      mask0&=effect.getMask(0);
-      mask1&=effect.getMask(1);
-      return (mask0|mask1)!=0;
-#else
+      assert(isOnBoard(target));
       return !(getOnBoardMask(player)&effects.getEffect(target)).isEmpty();
-#endif
     }
 
 
@@ -225,17 +215,7 @@ namespace osl
       PieceMask onBoardMask=getOnBoardMask(player);
       int num=getNum(piece);
       onBoardMask.clearNum(num);
-#if 0
-      unsigned int mask0=onBoardMask.getMask(0);
-      unsigned int mask1=onBoardMask.getMask(1);
-      mask1|=(mask1<<8);
-      NumBitmapEffect effect=effects.getEffect(target);
-      mask0&=effect.getMask(0);
-      mask1&=effect.getMask(1);
-      return (mask0|mask1)!=0;
-#else
       return !(onBoardMask&effects.getEffect(target)).isEmpty();
-#endif
     }
     /** 
      * 二つ以上の駒から利きがある
@@ -293,6 +273,7 @@ namespace osl
      */
     template<Player P> 
     Piece hasEffectPiece(Position p) const{
+      assert(isOnBoard(p));
       assert(hasEffectBy(P,p));
 #ifdef FAST_INT64
       const PieceMask pieceMask=getOnBoardMask(P)&effects.getEffect(p);
