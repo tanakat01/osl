@@ -58,7 +58,7 @@ namespace osl{
       pieces[num]=p;
     }
     void setBoard(Position pos,Piece piece);
-    bool isPawnMaskSet(int index, int x)const {return isSet(pawnMask[index],x);}
+    bool isPawnMaskSet(Player player, int x)const {return isSet(pawnMask[playerToIndex(player)],x);}
     void clearPawn(Player pl,Position pos){
       clearPos(pawnMask[playerToIndex(pl)],pos);
     }
