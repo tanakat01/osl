@@ -64,7 +64,6 @@ int main(int argc, char **argv)
     usage(program_name);
 
   PiecePairPieceTable::Table.setUp(table_filename);
-  EndgameTable::Table.setUp(table_filename);
 
   for (int i=0; i<argc; ++i)
   {

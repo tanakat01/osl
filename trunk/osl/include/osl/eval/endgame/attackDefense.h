@@ -6,6 +6,7 @@
 
 #include "osl/eval/endgame/attackKing.h"
 #include "osl/eval/endgame/defenseKing.h"
+#include "osl/eval/pieceEval.h"
 #include "osl/eval/evalTraits.h"
 
 namespace osl
@@ -47,9 +48,12 @@ namespace osl
 	}
       public:
 	explicit AttackDefense(const SimpleState&);
+
 	int value() const { return black_value + white_value; }
 	int blackValue() const { return black_value; }
 	int whiteValue() const { return white_value; }
+
+	// ApplyMoveOfTurn を使うためのinterface
 	void doSimpleMove(const SimpleState& state,
 			  Position from, Position to, int promote_mask)
 	{
@@ -118,6 +122,12 @@ namespace osl
 	void updateKingMove(const SimpleState&, Position from, Position to,
 			    Piece target);
       public:
+
+	template <Player P>
+	static int minusInfty()
+	{
+	  return PieceEval::minusInfty<P>()*2; // 2倍未満のボーナス
+	}
 
 	static int valueOf(Piece black_king, Piece white_king,
 			   Piece attacker)

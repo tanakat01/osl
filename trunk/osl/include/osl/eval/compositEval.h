@@ -1,11 +1,11 @@
 /* compositEval.h
  */
-#ifndef _COMPOSITEVAL_H
-#define _COMPOSITEVAL_H
+#ifndef EVAL_COMPOSITEVAL_H
+#define EVAL_COMPOSITEVAL_H
 
 #include "osl/eval/pieceEval.h"
 #include "osl/eval/ppair/piecePairPieceEval.h"
-#include "osl/eval/ppair/endgameEval.h"
+#include "osl/eval/endgame/attackDefense.h"
 #include "osl/progress/effect5x3.h"
 #include "osl/state/numEffectState.h"
 namespace osl
@@ -13,14 +13,14 @@ namespace osl
   namespace eval
   {
     /**
-     * (unstable) 序盤と終盤の内分を使う評価関数.
+     * 序盤と終盤の内分を使う評価関数.
      * 必要ができれば，序盤と終盤の評価関数をtemplate parameterにする．
      */
     class CompositEval
     {
     public:
       typedef PiecePairPieceEval opening_eval_t;
-      typedef EndgameEval endgame_eval_t;
+      typedef endgame::AttackDefense endgame_eval_t;
     private:
       opening_eval_t opening_eval;
       endgame_eval_t endgame_eval;
@@ -34,13 +34,11 @@ namespace osl
 
       static bool initialized() 
       { 
-	return opening_eval_t::initialized() 
-	  && endgame_eval_t::initialized();
+	return opening_eval_t::initialized();
       } 
       static bool setUp(const char *filename)
       {
-	return opening_eval_t::setUp(filename)
-	  && endgame_eval_t::setUp(filename);
+	return opening_eval_t::setUp(filename);
       }
 
       static int composeValue(int value_opening, int value_endgame, 
@@ -65,20 +63,6 @@ namespace osl
 	return PieceEval::pawnValue();
       }
 
-      int diffWithMove(const NumEffectState& state, Move move) const
-      {
-	const int diff_opening = opening_eval_t::diffWithMove(state,move);
-	const int diff_endgame = endgame_eval_t::diffWithMove(state,move);
-	const int new_progress16
-	  = current_progress.progress16AfterMove(state, move);
-	assert(new_progress16 < 16);
-	if (progress16() == new_progress16)
-	  return composeValue(diff_opening, diff_endgame, new_progress16);
-	return composeValue(opening_eval.value() + diff_opening,
-			    endgame_eval.value() + diff_endgame,
-			    new_progress16)
-	  - value();
-      }
       void doSimpleMove(const NumEffectState& state,
 			Position from, Position to,  int promote_mask)
       {
@@ -104,15 +88,14 @@ namespace osl
       template <Player P>
       static int minusInfty()
       {
-	assert(opening_eval_t::minusInfty<P>() 
-	       == endgame_eval_t::minusInfty<P>());
+	assert(EvalTraits<P>::notLessThan
+	       (endgame_eval_t::minusInfty<P>(), 
+		opening_eval_t::minusInfty<P>()));
 	return opening_eval_t::minusInfty<P>();
       }
 
       static int captureValue(PtypeO ptypeO)
       {
-	assert(opening_eval_t::captureValue(ptypeO)
-	       == endgame_eval_t::captureValue(ptypeO));
 	return opening_eval_t::captureValue(ptypeO);
       }
     };
@@ -120,7 +103,7 @@ namespace osl
   } // namespace eval
 } // namespace osl
 
-#endif /* _COMPOSITEVAL_H */
+#endif /* EVAL_COMPOSITEVAL_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
