@@ -1,0 +1,438 @@
+#include "osl/ntesuki/ntesukiMoveGenerator.h"
+#include "osl/record/csaString.h"
+
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+
+using namespace osl;
+using namespace osl::ntesuki;
+
+class NtesukiMoveGeneratorTest : public CppUnit::TestFixture 
+{
+  CPPUNIT_TEST_SUITE(NtesukiMoveGeneratorTest);
+  CPPUNIT_TEST(testGetAllAttackMoves);
+  CPPUNIT_TEST(testGetAttackMoves);
+  CPPUNIT_TEST(testGetMultipleAttackMoves);
+  CPPUNIT_TEST(testGetLimitedAttackMoves);
+  CPPUNIT_TEST(testGetNoMoves);
+  CPPUNIT_TEST(testGetAllDefenseMoves);
+  CPPUNIT_TEST(testGetDefenseMoves);
+  CPPUNIT_TEST(testGetTakeBackMoves);
+  CPPUNIT_TEST(testGetPawnDefenseMoves);
+  CPPUNIT_TEST_SUITE_END();
+public:
+  void testGetAllAttackMoves();
+  void testGetAttackMoves();
+  void testGetMultipleAttackMoves();
+  void testGetLimitedAttackMoves();
+  void testGetNoMoves();
+  void testGetAllDefenseMoves();
+  void testGetDefenseMoves();
+  void testGetTakeBackMoves();
+  void testGetPawnDefenseMoves();
+};
+
+extern bool isShortTest;
+
+//-----------------------------------------------------------------------------
+// Attack
+//-----------------------------------------------------------------------------
+
+void NtesukiMoveGeneratorTest::
+testGetAllAttackMoves()
+{
+  GetAllAttackMoves gam(!isShortTest);
+
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  * +FU * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  NumEffectState nState(state);
+
+  {
+    osl::MoveVector moves;
+    osl::Position lastTo = OFFBOARD;
+    const int passLeft = 1;
+
+    gam.generate<BLACK>(nState, moves, lastTo, passLeft);
+    CPPUNIT_ASSERT(moves.size() == 84);
+  }
+
+  {
+    const int passLeft = 0;
+    osl::MoveVector moves;
+    osl::Position lastTo = OFFBOARD;
+
+    gam.generate<BLACK>(nState, moves, lastTo, passLeft);
+    CPPUNIT_ASSERT(moves.size() == 5);
+  }
+}
+
+void NtesukiMoveGeneratorTest::
+testGetAttackMoves()
+{
+  GetAttackMoves gam(!isShortTest);
+  {
+    SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  * +FU * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+    NumEffectState nState(state);
+  
+    {
+      osl::MoveVector moves;
+      osl::Position lastTo = OFFBOARD;
+      const int passLeft = 1;
+      
+      gam.generate<BLACK>(nState, moves, lastTo, passLeft);
+      CPPUNIT_ASSERT(moves.size() == 19);
+    }
+    
+    {
+      const int passLeft = 0;
+      osl::MoveVector moves;
+      osl::Position lastTo = OFFBOARD;
+      
+      gam.generate<BLACK>(nState, moves, lastTo, passLeft);
+      CPPUNIT_ASSERT(moves.size() == 5);
+    }
+  }
+  {
+    SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  * +FU * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  * +HI * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+    NumEffectState nState(state);
+    GetAttackMoves gam(!isShortTest);
+    
+    {
+      osl::MoveVector moves;
+      osl::Position lastTo = OFFBOARD;
+      const int passLeft = 1;
+      
+      gam.generate<BLACK>(nState, moves, lastTo, passLeft);
+      CPPUNIT_ASSERT(moves.size() == 28);
+    }
+    
+    {
+      const int passLeft = 0;
+      osl::MoveVector moves;
+      osl::Position lastTo = OFFBOARD;
+      
+      gam.generate<BLACK>(nState, moves, lastTo, passLeft);
+      CPPUNIT_ASSERT(moves.size() == 5);
+    }
+  }
+  {
+    SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  * +FU  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+    NumEffectState nState(state);
+    GetAttackMoves gam(!isShortTest);
+    
+    {
+      osl::MoveVector moves;
+      osl::Position lastTo = OFFBOARD;
+      const int passLeft = 1;
+      
+      gam.generate<BLACK>(nState, moves, lastTo, passLeft);
+      CPPUNIT_ASSERT(moves.size() == 20);
+    }
+    
+    {
+      const int passLeft = 0;
+      osl::MoveVector moves;
+      osl::Position lastTo = OFFBOARD;
+      
+      gam.generate<BLACK>(nState, moves, lastTo, passLeft);
+      CPPUNIT_ASSERT(moves.size() == 5);
+    }
+  }
+}
+
+void NtesukiMoveGeneratorTest::
+testGetMultipleAttackMoves()
+{
+  GetMultipleAttackMoves gam(!isShortTest);
+  {
+    SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  * +FU * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+    NumEffectState nState(state);
+
+    {
+      osl::MoveVector moves;
+      osl::Position lastTo = OFFBOARD;
+      const int passLeft = 1;
+      
+      gam.generate<BLACK>(nState, moves, lastTo, passLeft);
+      CPPUNIT_ASSERT(moves.size() == 41);
+    }
+    
+    {
+      const int passLeft = 0;
+      osl::MoveVector moves;
+      osl::Position lastTo = OFFBOARD;
+      
+      gam.generate<BLACK>(nState, moves, lastTo, passLeft);
+      CPPUNIT_ASSERT(moves.size() == 5);
+    }
+  }
+}
+
+void NtesukiMoveGeneratorTest::
+testGetLimitedAttackMoves()
+{
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  * +FU * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  NumEffectState nState(state);
+  GetLimitedAttackMoves gam(!isShortTest);
+
+  {
+    osl::MoveVector moves;
+    osl::Position lastTo = OFFBOARD;
+    const int passLeft = 1;
+
+    gam.generate<BLACK>(nState, moves, lastTo, passLeft);
+    CPPUNIT_ASSERT(moves.size() == 11);
+  }
+
+  {
+    const int passLeft = 0;
+    osl::MoveVector moves;
+    osl::Position lastTo = OFFBOARD;
+
+    gam.generate<BLACK>(nState, moves, lastTo, passLeft);
+    CPPUNIT_ASSERT(moves.size() == 5);
+  }
+}
+
+//-----------------------------------------------------------------------------
+// Defense
+//-----------------------------------------------------------------------------
+
+void NtesukiMoveGeneratorTest::
+testGetNoMoves()
+{
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  * +FU * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  NumEffectState nState(state);
+  GetNoMoves gdm(!isShortTest);
+
+  {
+    osl::MoveVector moves;
+    osl::Position lastTo = OFFBOARD;
+
+    gdm.generate<WHITE>(nState, moves, lastTo);
+    CPPUNIT_ASSERT(moves.size() == 0);
+  }
+}
+
+void NtesukiMoveGeneratorTest::
+testGetAllDefenseMoves()
+{
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  * +FU * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "-\n").getInitialState();
+  NumEffectState nState(state);
+  GetAllDefenseMoves gdm(!isShortTest);
+
+  {
+    osl::MoveVector moves;
+    osl::Position lastTo = OFFBOARD;
+
+    gdm.generate<WHITE>(nState, moves, lastTo);
+    CPPUNIT_ASSERT(moves.size() == 5 + 78 * 4 + 70 + 70 + 61);
+  }
+}
+
+void NtesukiMoveGeneratorTest::
+testGetDefenseMoves()
+{
+  /*
+   * - 取り返す手
+   * - 自玉付近に利きをつける手
+   */
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  * -KI * \n"
+    "P6 *  *  *  *  *  *  * +FU * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P-00KI\n"
+    "P+00AL\n"
+    "-\n").getInitialState();
+  NumEffectState nState(state);
+  GetDefenseMoves gdm(!isShortTest);
+
+  {
+    osl::MoveVector moves;
+    osl::Position lastTo = OFFBOARD;
+
+    gdm.generate<WHITE>(nState, moves, lastTo);
+    CPPUNIT_ASSERT(moves.size() == 24);
+  }
+  {
+    osl::MoveVector moves;
+    osl::Position lastTo = newPosition(2, 6);
+
+    gdm.generate<WHITE>(nState, moves, lastTo);
+    CPPUNIT_ASSERT(moves.size() == 25);
+  }
+}
+
+void NtesukiMoveGeneratorTest::
+testGetTakeBackMoves()
+{
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  * +KI * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  * +FU * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "-\n").getInitialState();
+  NumEffectState nState(state);
+  GetTakeBackMoves gdm(!isShortTest);
+
+  {
+    osl::MoveVector moves;
+    osl::Position lastTo = OFFBOARD;
+
+    gdm.generate<WHITE>(nState, moves, lastTo);
+    CPPUNIT_ASSERT(moves.size() == 0);
+  }
+  {
+    osl::MoveVector moves;
+    osl::Position lastTo = newPosition(2, 2);
+
+    gdm.generate<WHITE>(nState, moves, lastTo);
+    CPPUNIT_ASSERT(moves.size() == 1);
+  }
+}
+
+void NtesukiMoveGeneratorTest::
+testGetPawnDefenseMoves()
+{
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3-FU *  *  *  *  * -FU *  * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  * +FU * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "-\n").getInitialState();
+  NumEffectState nState(state);
+  GetPawnDefenseMoves gdm(!isShortTest);
+
+  {
+    osl::MoveVector moves;
+    osl::Position lastTo = OFFBOARD;
+
+    gdm.generate<WHITE>(nState, moves, lastTo);
+    CPPUNIT_ASSERT(moves.size() == 56);
+  }
+}
+
+
+
+
+CPPUNIT_TEST_SUITE_REGISTRATION(NtesukiMoveGeneratorTest);
+
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

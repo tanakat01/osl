@@ -136,7 +136,8 @@ namespace osl
 	 */
 	MoveVector moves;
 
-	GetAttackMoves::generate(static_cast<const NumEffectState&>(state),
+	GetAttackMoves gam;
+	gam.template generate<P>(static_cast<const NumEffectState&>(state),
 				 moves, lastTo, passLeft);
 
 	/* 攻め手がなくなる→失敗 */
@@ -250,6 +251,7 @@ namespace osl
 	      assert (curDisproof < DISPROOF_LIMIT);
 	    }
 #endif
+	    //	    sumProof = PROOF_LIMIT - 1;
 	  }
 	    
 
@@ -409,7 +411,8 @@ namespace osl
 	  }
 	  moves.push_back (MOVE_INVALID);
 	  /* 通常の返し手 */
-	  GetDefenseMoves::generate(static_cast<const NumEffectState&>(state), moves, lastTo);
+	  GetDefenseMoves gdm;
+	  gdm.template generate<P>(static_cast<const NumEffectState&>(state), moves, lastTo);
 	  assert (!moves.empty());
 	}
 
@@ -471,6 +474,7 @@ namespace osl
 		assert (curDisproof != 0);
 	      }
 #endif
+	      //	      sumDisproof = DISPROOF_LIMIT - 1;
 	    }
 
 	    if (curDisproof < disproofChild)
@@ -545,12 +549,14 @@ namespace osl
 	  if (P == state.getTurn())
 	  {
 	    //!!!POSSIBLE BUG?
-	    attack<P>(PROOF_LIMIT / 2 - 1, DISPROOF_LIMIT / 2 - 1, passLimit, OFFBOARD);
+	    //attack<P>(PROOF_LIMIT / 2 - 1, DISPROOF_LIMIT / 2 - 1, passLimit, OFFBOARD);
+	    attack<P>(table.capacity(), table.capacity(), passLimit, OFFBOARD);
 	  }
 	  else//P != state.getTurn()
 	  {
 	    //!!!POSSIBLE BUG?
-	    defense<PlayerTraits<P>::opponent >(PROOF_LIMIT / 2 - 1, DISPROOF_LIMIT / 2 - 1, passLimit, OFFBOARD);
+	    //defense<PlayerTraits<P>::opponent >(PROOF_LIMIT / 2 - 1, DISPROOF_LIMIT / 2 - 1, passLimit, OFFBOARD);
+	    defense<PlayerTraits<P>::opponent >(table.capacity(), table.capacity(), passLimit, OFFBOARD);
 	  }
 	  if (isCheckmateSuccess(result)) return passLimit;
 	}
