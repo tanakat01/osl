@@ -131,7 +131,8 @@ namespace osl
     private:
       /** @param P 手番 */
       template <Player P>
-      bool isLosingState(State& state, int nodeLimit, checkmate_t& searcher, 
+      bool isLosingState(State& state, int nodeLimit, Move lastMove,
+			 checkmate_t& searcher, 
 			 prover_t& prover, OraclePool& oracles)
       {
 	const Player attacker = PlayerTraits<P>::opponent;
@@ -140,7 +141,7 @@ namespace osl
 	ProofOracleDefense oracle(guide);
 	if (oracle.isValid())
 	{
-	  if (prover.template proofLose<attacker>(state, oracle))
+	  if (prover.template proofLose<attacker>(state, oracle, lastMove))
 	  {
 	    ++proofByOracle;
 	    return true;
@@ -176,19 +177,19 @@ namespace osl
        * 条件: 自玉に王手がかかっていること
        */
       template <Player P>
-      bool isLosingState(int nodeLimit, State& state)
+      bool isLosingState(int nodeLimit, State& state, Move lastMove=MOVE_INVALID)
       {
 	assert(state.getTurn() == P);
 	if (P == BLACK)
 	{
 	  return isLosingState<P>
-	    (state, nodeLimit, checkmateWhite, proverWhite, 
+	    (state, nodeLimit, lastMove, checkmateWhite, proverWhite, 
 	     whiteOraclesAfterAttack);
 	}
 	else
 	{
 	  return isLosingState<P>
-	    (state, nodeLimit, checkmateBlack, proverBlack, 
+	    (state, nodeLimit, lastMove, checkmateBlack, proverBlack, 
 	     blackOraclesAfterAttack);
 	}
       }

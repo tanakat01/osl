@@ -656,7 +656,7 @@ generateAttackMoves(Position opKingPosition, CheckHashRecord *record)
     CheckMove newMove(moves[i]);
 #ifdef PAWN_CHECKMATE_SENSITIVE
     const Position from = getFrom(moves[i]);
-    if (!isOffBoard(from)
+    if (! isOffBoard(from)
 	&& ((ptype == PAWN) || (ptype == ROOK) || (ptype == BISHOP))
 	&& (canPromotePosition<P>(from)
 	    || canPromotePosition<P>(to)))

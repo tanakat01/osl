@@ -47,14 +47,14 @@ namespace osl
        */
       template <Player P>
       bool proofLose(State& state, ProofOracleDefense oracle,
-		     int distance=0);
+		     Move lastsMove=MOVE_INVALID, int distance=0);
       bool proofLose(State& state, ProofOracleDefense oracle,
-		     int distance=0)
+		     Move lastsMove=MOVE_INVALID, int distance=0)
       {
 	if (attacker == BLACK)
-	  return proofLose<BLACK>(state, oracle, distance);
+	  return proofLose<BLACK>(state, oracle, lastsMove, distance);
 	else
-	  return proofLose<WHITE>(state, oracle, distance);
+	  return proofLose<WHITE>(state, oracle, lastsMove, distance);
       }
       // private:
       template <Player P>

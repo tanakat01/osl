@@ -120,7 +120,8 @@ proofWin(State& state, ProofOracleAttack oracle,
 template <class State, class Table>
 template <osl::Player P>
 bool osl::checkmate::OracleProver<State,Table>::
-proofLose(State& state, ProofOracleDefense oracle, int distance)
+proofLose(State& state, ProofOracleDefense oracle, 
+	  Move lastMove, int distance)
 {
   check_assert(oracle.isValid());
   check_assert(state.getTurn() == alt(P));
@@ -143,10 +144,9 @@ proofLose(State& state, ProofOracleDefense oracle, int distance)
   CheckMateRecorder::setNextMove(0);
   defense<P>(record, oracle);
   record->isVisited = visitedBeforeDefense;
-  if (isCheckmateSuccess(record->proofDisProof))
-    return true;
-
-  return false;
+  if (isPawnDropFoul(record->proofDisProof, lastMove))
+    return false;
+  return isCheckmateSuccess(record->proofDisProof);
 }
 
 template <class State, class Table>
