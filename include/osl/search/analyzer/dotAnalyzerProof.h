@@ -37,14 +37,16 @@ namespace osl
 	 * 下限が bound 以上である証明木を描く.
 	 * 下限は数値としてのもので，手番を考慮していないので注意.
 	 */
-	void absoluteLowerBound(const HashKey& key, int bound, int limit,
+	void absoluteLowerBound(int bound, const HashKey& key, int limit,
 				const SimpleHashRecord *from, 
 				const MoveLogProb& move) const;
 	/**
 	 * 上限が bound 以下である証明木を描く.
 	 * 上限は数値としてのもので，手番を考慮していないので注意.
 	 */
-	void absoluteUpperBound(const HashKey& root, int bound, int limit) const;
+	void absoluteUpperBound(int bound, const HashKey& key, int limit,
+				const SimpleHashRecord *from, 
+				const MoveLogProb& move) const;
 	
 	/**
 	 * 通常探索のノードを訪問
