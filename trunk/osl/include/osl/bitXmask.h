@@ -1,5 +1,4 @@
 /* bitXmask.h
- *	$Id: bitXmask.h,v 1.1 2003/04/19 05:46:36 kaneko Exp $
  */
 #ifndef _BITXMASK_H
 #define _BITXMASK_H
