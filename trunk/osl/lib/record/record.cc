@@ -162,7 +162,29 @@ namespace record
     }
     return moves;
   }
+
+  int readInt(std::istream& is)
+  {
+    int ret=0;
+    char cs[4];
+    is.read(cs,4);
+    for (int i=0;i<4;i++) {
+      ret = (ret<<8)|(cs[i]&255);
+    }
+    return ret;
+  }
   
+  void
+  writeInt(std::ostream& os, int n)
+  {
+    char buf[4];
+    for (int i = 0; i < 4; i++)
+      {
+	buf[i] = (n >> (8 * (4 - i - 1))) & 255;
+      }
+    os.write(buf, 4);
+  }
+
 } // namespace record
 } // namespace osl
 // ;;; Local Variables:
