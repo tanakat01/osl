@@ -132,11 +132,7 @@ setUpAttackNode(CheckHashRecord *record)
   check_assert(record->needMoveGeneration()); // 初めて訪れる局面    
   const Position opKingPosition
     =(*state).template getKingPosition<PlayerTraits<P>::opponent>();
-  if (state->hasEffectBy(P,opKingPosition)) // 逃げる手になっていなかった
-  {
-    (*record).template propagateCheckMate<P>(NoEscape);
-    return true; // 詰み
-  }
+  check_assert(! state->hasEffectBy(P,opKingPosition)); // 逃げる手になっていなかった
 
   CheckMoveGenerator<P>::generateAttack(*state, record->moves);
   for (CheckMoveList::iterator p=record->moves.begin(); p!=record->moves.end(); ++p)
@@ -287,7 +283,6 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     check_assert(! isFinal(pdp));
     check_assert(record->useMaxInsteadOfSum
 		 || (bestMove->record->distance > record->distance));
-    CheckMateRecorder::setNextMove(&*bestMove);
 #ifdef CHECK_EXTRA_LIMIT
     const unsigned int nextProofLimit
       = addWithSaturation(proofLimit, childSecondBestProofNumber, proofAverage)
@@ -304,6 +299,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     ChildDefenseHelper<P,CheckmateSearcher>
       helper(*this, nextProofLimit, nextDisProofLimit, 
 	     record, bestMove->record);
+    CheckMateRecorder::setNextMove(&*bestMove);
     ApplyMove<P>::doUndoMove(*state,bestMove->move,helper);
     check_assert(bestMove->record->isConfluence
 		 || (bestMove->record->parent == record));
@@ -334,12 +330,11 @@ bool osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
 setUpDefenseNode(CheckHashRecord *record)
 {
   check_assert(record->needMoveGeneration()); // 初めて訪れる局面
+#ifdef CHECKMATE_DEBUG
   const Position opKingPosition=(*state).template getKingPosition<P>();
-  /** 王手をかけたら自玉が取られる状態になった場合 */
-  if (state->hasEffectBy(alt(P),opKingPosition)){
-    (*record).template propagateNoCheckMate<P>(NoCheckMate);
-    return true; // 不詰み
-  }
+  // 王手をかけたら自玉が取られる状態
+  check_assert(! state->hasEffectBy(alt(P),opKingPosition));
+#endif
   CheckMoveGenerator<P>::generateEscape(*state, record->moves, 
 					record->parent->bestMove->move);
   if (record->moves.empty()) { // 逃げる手がない
@@ -534,7 +529,6 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     }
     check_assert(bestMove->record && (! bestMove->record->isVisited));
     check_assert(! isFinal(bestMove->record->proofDisProof));
-    CheckMateRecorder::setNextMove(&*bestMove);
     const unsigned int nextProofLimit
       = proofLimit-currentProofNumber+childBestProofNumber;
 #ifdef CHECK_EXTRA_LIMIT
@@ -552,6 +546,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     ChildAttackHelper<P,CheckmateSearcher> 
       helper(*this, nextProofLimit, nextDisProofLimit, 
 	     record, bestMove->record);
+    CheckMateRecorder::setNextMove(&*bestMove);
     ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(*state,bestMove->move,helper);
     check_assert(bestMove->record->isConfluence
 		 || (bestMove->record->parent == record)

@@ -15,17 +15,41 @@
 template <osl::Player P>
 template <class State>
 void osl::checkmate::
-CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out)
+CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
+				      Move lastMove)
 {
   check_assert(out.empty());
   typedef typename State::effect_state_t effect_state_t;
   const Position targetKing
     = state.template getKingPosition<PlayerTraits<P>::opponent>();
+  Piece attackerPiece;
+  const bool counterCheck = 
+    state.template lastMoveIsCheck<P>(lastMove, attackerPiece);
   MoveVector moves;
   {
-    move_action::Store store(moves);
-    move_generator::AddEffect<effect_state_t, move_action::Store>::
-      template generateMoves<P>(state,targetKing,store);
+    if (counterCheck)
+    {
+      // TODO: 効率をなんとかする
+      MoveVector attack;
+      move_action::Store storeAttack(attack);
+      move_generator::AddEffect<effect_state_t, move_action::Store>::
+	template generateMoves<P>(state,targetKing,storeAttack);
+      MoveVector escape;
+      move_action::Store storeEscape(escape);
+      move_generator::Escape<P,effect_state_t,move_action::Store>::
+	generateKingEscape(state, lastMove, storeEscape);
+      for (size_t i=0; i<escape.size(); ++i)
+      {
+	if (attack.isMember(escape[i]))
+	  moves.push_back(escape[i]);
+      }
+    }
+    else
+    {
+      move_action::Store store(moves);
+      move_generator::AddEffect<effect_state_t, move_action::Store>::
+	template generateMoves<P>(state,targetKing,store);
+    }
   }
   
   out.reserve(moves.size());

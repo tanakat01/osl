@@ -97,6 +97,28 @@ void CheckMoveGeneratorTest::testAttack()
   moves.clear();
   CheckMoveGenerator<BLACK>::generateAttack(hState2, moves);
   CPPUNIT_ASSERT_EQUAL(0u, moves.size());
+
+  SimpleState state3=CsaString(
+    "P1 *  *  *  *  *  *  *  *  * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4-OU *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8+OU *  *  *  * -RY *  *  * \n"
+    "P9+KY+KE *  *  *  *  *  *  * \n"
+    "P+00AL\n"
+    "+\n").getInitialState();
+  HashEffectState hState3(state3);
+  moves.clear();
+  CheckMoveGenerator<BLACK>::generateAttack(hState3, moves);
+  CPPUNIT_ASSERT_EQUAL(2u, moves.size());
+  const Move counter1 = newMove(newPosition(9,8),newPosition(8,7),KING,
+			       PTYPE_EMPTY,false,BLACK);
+  const Move counter2 = newDrop(newPosition(5,8),BISHOP,BLACK);
+  CPPUNIT_ASSERT_EQUAL(counter1, moves[0].move);
+  CPPUNIT_ASSERT_EQUAL(counter2, moves[1].move);
 }
 
 /* ------------------------------------------------------------------------- */
