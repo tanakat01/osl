@@ -43,9 +43,9 @@ namespace osl
 	     typename Recorder=NullRecorder, 
 	     typename Probabilities=RealizationProbability>
     class MTDF 
-      : public SearchBase<State,MoveGenerator,Table,Recorder,RealizationProbability>
+      : public SearchBase<State,MoveGenerator,Table,Recorder,Probabilities>
     {
-      typedef SearchBase<State,MoveGenerator,Table,Recorder,RealizationProbability> base_t;
+      typedef SearchBase<State,MoveGenerator,Table,Recorder,Probabilities> base_t;
     public:
       typedef MTDF<State,MoveGenerator,Table,Recorder,Probabilities> mtdf_t;
       typedef NullWindowSearch<State,MoveGenerator,Table,Recorder,Probabilities> tester_t;

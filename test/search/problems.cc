@@ -80,8 +80,7 @@ const osl::Problem osl::problems3[] =
     "P8 *  *  *  *  *  *  *  *  * \n"
     "P9+OU *  *  *  *  *  *  *  * \n"
     "P+00KE\n"
-    "P-00KI00GI00KE00KY\n"
-    "P+00AL\n"
+    "P-00AL\n"
     "+\n",
     { "%TORYO", }
   },

@@ -24,10 +24,10 @@ namespace osl
 	     typename Recorder=NullRecorder, 
 	     typename Probabilities=RealizationProbability>
     class NullWindowSearch
-      : public SearchFramework<State,MoveGenerator,Table,Recorder,RealizationProbability>
+      : public SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>
     {
       typedef SearchFramework<State,MoveGenerator,Table,Recorder,
-			      RealizationProbability> framework_t;
+			      Probabilities> framework_t;
     protected:
       NullWindow nullWindow;
     public:
