@@ -16,7 +16,6 @@
 #include "osl/neighboring8.h"
 #include "osl/moveOrder.h"
 #include "osl/applyMoveWithPath.h"
-#include "osl/pieceEval.h"
 
 #include "osl/hashEffectState.h"
 #include "osl/stat/ratio.h"
