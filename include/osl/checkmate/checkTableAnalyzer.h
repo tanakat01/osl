@@ -21,8 +21,9 @@ namespace osl
      */
     class CheckTableAnalyzer
     {
+      bool useOutlineFormat;
     public:
-      CheckTableAnalyzer();
+      explicit CheckTableAnalyzer(bool outline=true);
       ~CheckTableAnalyzer();
     
       /**

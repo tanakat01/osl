@@ -4,6 +4,7 @@
 #include "osl/checkmate/treeWriter.h"
 #include "osl/checkmate/recordSet.h"
 #include "osl/checkmate/checkHashRecord.h"
+#include "osl/checkmate/sameBoardList.h"
 #include "osl/moveVector.h"
 #include <map>
 
@@ -24,13 +25,18 @@ ShowAllTree::ShowAllTree(std::ostream& o, int m, bool e, bool s)
 bool osl::checkmate::
 ShowAllTree::isTerminal(const CheckHashRecord *record)
 {
-  return (! record) || record->needMoveGeneration();
+  return (! record) 
+    || ((! isFinal(record->proofDisProof))
+	&& record->needMoveGeneration()
+	&& record->twins.empty()
+	&& ((!record->sameBoards) || (record->sameBoards->size() == 1)))
+    ;
 }
 
 void osl::checkmate::
 ShowAllTree::showOutline(const CheckHashRecord *record) const
 {
-  TreeStreamWriter writer(&os);
+  TreeStreamWriter writer(&os, false);
   show(writer, record);
 }
 
@@ -96,7 +102,7 @@ ShowAllTree::show(const CheckHashRecord *record,
     }
     for (CheckMoveMap::const_iterator p=m.begin(); p!=m.end(); ++p)
     {
-      writer.showMoveAndRecord(record, *p->second, p->second->record);
+      writer.showMove(record, *p->second);
       show(p->second->record, writer, visited);
     }
   }

@@ -30,9 +30,8 @@ namespace osl
       virtual const std::string header() { return ""; }
       int getDepth() const { return depth; }
       virtual void showRecord(const CheckHashRecord *record) {}
-      virtual void showMove(const CheckMove& m) {}
-      virtual void showMoveAndRecord(const CheckHashRecord *from,
-				     const CheckMove& move, const CheckHashRecord *record) {}
+      virtual void showMove(const CheckHashRecord *from,
+			    const CheckMove& move) {}
       virtual void showMoves(const MoveVector& moves) {}
       virtual void writeln(const char *msg) {}
     };
@@ -51,9 +50,7 @@ namespace osl
       ~DotWriter();
       const std::string header() const;
       void showRecord(const CheckHashRecord *record);
-      void showMove(const CheckMove& m);
-      void showMoveAndRecord(const CheckHashRecord *from,
-			     const CheckMove& move, const CheckHashRecord *record);
+      void showMove(const CheckHashRecord *from, const CheckMove& move);
       void showMoves(const MoveVector& moves);
       void writeln(const char *msg);
     };
@@ -74,25 +71,17 @@ namespace osl
     {
     protected:
       std::ostream *os;
+      bool simpleMove;
     public:
-      TreeStreamWriter(std::ostream *);
+      explicit TreeStreamWriter(std::ostream *, bool simpleMove);
       ~TreeStreamWriter();
       void showRecord(const CheckHashRecord *record);
       void showMove(const CheckMove& m);
-      void showMoveAndRecord(const CheckHashRecord *from,
-			     const CheckMove& move, const CheckHashRecord *record);
+      void showMove(const CheckHashRecord *from, const CheckMove& move);
       void showMoves(const MoveVector& moves);
       void writeln(const char *msg);
     };
 
-    class TreeFileWriter : public TreeStreamWriter
-    {
-      std::ofstream file;
-    public:
-      TreeFileWriter(const char *filename);
-      ~TreeFileWriter();
-    };
-    
   } // namespace checkmate
 } // namespace osl
 

@@ -1,7 +1,6 @@
 #include "osl/checkmate/dualCheckMateSearcher.h"
 
 #include "osl/checkmate/checkTableAnalyzer.h"
-#include "osl/checkmate/showAllTree.h"
 #include "osl/checkmate/simpleCheckHashTable.h"
 #include "osl/checkmate/dominanceTable.h"
 #include "osl/checkmate/checkHashRecord.h"
@@ -124,25 +123,16 @@ int main(int argc, char **argv)
   }
 }
 
-void dumpTree(checkmate::ShowAllTree& analyzer, const CheckHashRecord *record)
-{
-  if (useOutlineFormat)
-    analyzer.showOutline(record);
-  else
-    analyzer.showDot(record);
-}
-
-void dumpTree(const CheckHashRecord *record)
+void dumpTree(const CheckTableAnalyzer& analyzer,
+	      const CheckHashRecord *record)
 {
   if (showAllTreeDepth)
   {
-    checkmate::ShowAllTree analyzer(*treeOut, showAllTreeDepth, true);
-    dumpTree(analyzer, record);
+    analyzer.showTree(record,*treeOut,showAllTreeDepth,true);
   }
   if (showTreeDepth)
   {
-    checkmate::ShowAllTree analyzer(*treeOut, showTreeDepth, false);
-    dumpTree(analyzer, record);
+    analyzer.showTree(record,*treeOut,showAllTreeDepth,false);
   }
 }
 
@@ -180,8 +170,8 @@ void testWinOrLose(const char *curFilename,
     {
       const table_t& table = searcher.getTable(alt(P));
       const CheckHashRecord *record = table.find(state.getHash());
-      CheckTableAnalyzer analyzer;
-      dumpTree(record);
+      CheckTableAnalyzer analyzer(useOutlineFormat);
+      dumpTree(analyzer, record);
       if (lose)
       {
 	++numCheckMate;
@@ -189,7 +179,7 @@ void testWinOrLose(const char *curFilename,
 	std::cerr << "proof tree " << analyzer.proofTreeSize(record,path,false)
 		  << "\n";
 	if (showProofTree)
-	  analyzer.showProofTree(record,path,false,std::cerr);
+	  analyzer.showProofTree(record,path,false,*treeOut);
 	return;
       }
       else
@@ -205,7 +195,7 @@ void testWinOrLose(const char *curFilename,
 	  std::cerr << "disproof tree " << analyzer.proofTreeSize(record,path,true)
 		    << "\n";
 	  if (showProofTree)
-	    analyzer.showProofTree(record,path,true,std::cerr);
+	    analyzer.showProofTree(record,path,true,*treeOut);
 	  return;
 	}
 	else
@@ -230,12 +220,12 @@ void testWinOrLose(const char *curFilename,
     {
       const table_t& table = searcher.getTable(P);
       const CheckHashRecord *record = table.find(state.getHash());
-      CheckTableAnalyzer analyzer;
+      CheckTableAnalyzer analyzer(useOutlineFormat);
       if ((record->proofDisProof != CheckMate)
 	  && (record->proofDisProof != NoCheckMate))
 	std::cerr << record->proofDisProof << "\n";
       // std::cerr << record->bestResultInSolved << "\n";
-      dumpTree(record);
+      dumpTree(analyzer, record);
       if (win)
       {
 	++numCheckMate;
@@ -243,7 +233,7 @@ void testWinOrLose(const char *curFilename,
 	std::cerr << "proof tree " << analyzer.proofTreeSize(record,path,true)
 		  << "\n";
 	if (showProofTree)
-	  analyzer.showProofTree(record,path,true,std::cerr);
+	  analyzer.showProofTree(record,path,true,*treeOut);
 	return;
       }
       else
@@ -257,7 +247,7 @@ void testWinOrLose(const char *curFilename,
 	  std::cerr << "disproof tree " << analyzer.proofTreeSize(record,path,false)
 		    << "\n";
 	  if (showProofTree)
-	    analyzer.showProofTree(record,path,false,std::cerr);
+	    analyzer.showProofTree(record,path,false,*treeOut);
 	  return;
 	}
 	else
