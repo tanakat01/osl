@@ -10,6 +10,7 @@
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
+
 #include <iostream>
 
 class dfpnNtesukiTest : public CppUnit::TestFixture {
@@ -22,7 +23,7 @@ class dfpnNtesukiTest : public CppUnit::TestFixture {
   CPPUNIT_TEST(test1tesuki1);
   CPPUNIT_TEST(test2tesuki1);
   CPPUNIT_TEST(test3tesuki1);
-  //CPPUNIT_TEST(test2tesukiWithEscape);
+  CPPUNIT_TEST(test1tesuki2);
 
   CPPUNIT_TEST_SUITE_END();
 public:
@@ -30,6 +31,7 @@ public:
   void test0tesuki1();
   void test1tesuki0();
   void test1tesuki1();
+  void test1tesuki2();
   void test2tesuki0();
   void test2tesuki1();
   void test3tesuki0();
@@ -130,6 +132,28 @@ void dfpnNtesukiTest::test1tesuki1()
 
   const int ntesuki_num = searcher.searchSlow(hState.getTurn());
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
+}
+
+void dfpnNtesukiTest::test1tesuki2()
+{
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  * +FU * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  * -FU *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  HashEffectState hState(state);
+  DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t> searcher (hState, limit, !isShortTest);
+
+  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
+  CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
 }
 
 void dfpnNtesukiTest::test2tesuki0()
