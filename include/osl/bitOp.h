@@ -30,9 +30,17 @@ static inline int bsf(unsigned int mask){
 }
 #endif
 #else
+#ifdef __x86_64
+static inline int bsf(unsigned int mask){
+  int ret;
+  __asm__("bsfl %1,%0" : "=r"(ret) : "r"(mask));
+  return ret;
+}
+#else
 static inline int bsf(unsigned int mask){
   return ffs(mask)-1;
 }
+#endif
 #endif
 static inline int countBit(unsigned int mask){
   int count=0;
