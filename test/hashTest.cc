@@ -8,7 +8,7 @@ void hashTest::testShow(){
   hash_map<HashKey,int> m; 
 }
 
-typedef HashState<BitSimpleState,HashKey> SimpleHashState;
+//typedef HashState<BitSimpleState,HashKey> SimpleHashState;
 static void testDiffFile(const std::string& fileName){
   std::ifstream ifs(fileName.c_str());
   ICsaRecordStream irs(ifs);

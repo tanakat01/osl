@@ -249,7 +249,7 @@ namespace osl{
     setPiece(WHITE,newPosition(2,2),BISHOP);
     //
     setPiece(BLACK,newPosition(2,8),ROOK);
-    setPiece(WHITE,newPosition(8,2),ROOKy);
+    setPiece(WHITE,newPosition(8,2),ROOK);
   }
   
   template<typename Xmask, typename Trail>

@@ -9,6 +9,7 @@
 #include <osl/ptype.h>
 #include <osl/piece.h>
 #include <osl/move.h>
+#include <osl/state.h>
 
 #include <cstdlib>
 #include <iostream>
