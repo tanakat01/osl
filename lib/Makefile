@@ -54,7 +54,7 @@ SRCS = $(patsubst %.o,%.cc,$(OBJS))
 -include $(patsubst %.cc,.deps/%.d,$(SRCS))
 
 libosl.a : $(OBJS)
-	$(ARC) libosl.a $(OBJS) $(SRCS)
+	$(ARC) libosl.a $(OBJS)
 	-$(RANLIB) libosl.a
 
 

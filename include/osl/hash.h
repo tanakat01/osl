@@ -130,6 +130,7 @@ namespace osl{
     explicit HashState(State const& state) :State(state){
       hash=calculateHash(*this,Type2Type<HashT>());
     }
+    virtual ~HashState(){}
     // move methods
     void doSimpleMove(Position from, Position to, int promoteMask){
       PtypeO ptypeo=getPtypeO(getPieceAt(from));
@@ -158,23 +159,61 @@ namespace osl{
       hashGenTable.subHashKey(hash,to,newPtypeO(getTurn(),ptype));
     }
     void doCaptureMove(Position from, Position to, Piece p1,int promoteMask){
-      State::doCaptureMove(from,to,p1,PromoteMask);
       Ptype capturePtype=getPtype(p1);
       Piece p0=getPieceAt(from);
       Piece newPiece=promoteWithMask(p0,promoteMask);
+      State::doCaptureMove(from,to,p1,promoteMask);
       // 取った駒
       hashGenTable.subHashKey(hash,to,newPtypeO(alt(getTurn()),capturePtype));
       hashGenTable.addHashKey(hash,OFFBOARD,newPtypeO(getTurn(),unpromote(capturePtype)));
       // 移動した駒
-      
-      
-
+      hashGenTable.subHashKey(hash,from,getPtypeO(p0));
+      hashGenTable.addHashKey(hash,to,getPtypeO(newPiece));
     }
     void undoCaptureMove(Position from, Position to, Ptype capturePtype,int promoteMask){
+      Piece p0=getPieceAt(to);
+      Piece oldPiece=unpromoteWithMask(p0,promoteMask);
+      State::undoCaptureMove(from,to,capturePtype,promoteMask);
+      // 取った駒
+      hashGenTable.subHashKey(hash,OFFBOARD,newPtypeO(getTurn(),unpromote(capturePtype)));
+      hashGenTable.addHashKey(hash,to,newPtypeO(alt(getTurn()),capturePtype));
+      // 移動した駒
+      hashGenTable.subHashKey(hash,to,getPtypeO(p0));
+      hashGenTable.addHashKey(hash,from,getPtypeO(oldPiece));
     }
     void doMove(Move move){
+      Position from=getFrom(move);
+      Position to=getTo(move);
+      if(from==OFFBOARD){
+	doPutMove(to,getPtype(move));
+      }
+      else{
+	Piece p1=getPieceAt(to);
+	if(p1 != PIECE_EMPTY){
+	  doCaptureMove(from,to,p1,getPromoteMask(move));
+	}
+	else{
+	  doSimpleMove(from,to,getPromoteMask(move));
+	}
+      }
+      setTurn(alt(getTurn()));
     }
     void undoMove(Move move){
+      setTurn(alt(getTurn()));
+      Position from=getFrom(move);
+      Position to=getTo(move);
+      if(from==OFFBOARD){
+	undoPutMove(to,getPtype(move));
+      }
+      else{
+	Ptype capturePtype=getCapturePtype(move);
+	if(capturePtype!=PTYPE_EMPTY){
+	  undoCaptureMove(from,to,capturePtype,getPromoteMask(move));
+	}
+	else{
+	  undoSimpleMove(from,to,getPromoteMask(move));
+	}
+      }
     }
     template <class T,class F>
     T doUndoSimpleMove(F func,Position from, Position to, int promoteMask);
