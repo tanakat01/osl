@@ -7,6 +7,7 @@
 #include "osl/record/csaString.h"
 #include "osl/record/record.h"
 #include "osl/record/csa.h"
+#include "osl/perfmon.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -55,6 +56,7 @@ int main(int argc, char **argv)
   }
 }
 
+size_t totalCycles=0;
 void qsearch(const char *filename)
 {
   Record rec=CsaFile(filename).getRecord();
@@ -74,21 +76,27 @@ void qsearch(const char *filename)
     const Position lastTo = (i > 0) 
       ? getTo(moves[i-1]) 
       : state.getKingPosition(alt(state.getTurn()));
+    clock_start();
     const int val = qs.search(state.getTurn(), ev, lastTo);
     const int valnull = qsnull.search(state.getTurn(), ev, lastTo);
-    if ((i >= moves.size()) || (valnull != val))
+    totalCycles += clock_stop();
+    if (i >= moves.size())
+      break;
+    if (valnull != val)
     {
       std::cerr << state << "\n";
       std::cerr << ev.getVal() << " " << val << " " << valnull << "\n";
-      std::ofstream os("quiescencestat.dot");
-      search::analyzer::DotAnalyzer analyzer(table, os);
-      analyzer.analyze(state.getHash(), 1);
       break;
     }
     const Move move = moves[i++];
     ApplyMoveOfTurn::doMove(ev, state, move);
     ApplyMoveOfTurn::doMove(state, move);
   } 
+  std::cerr << totalCycles << " / " << i << " /2 " 
+	    << (double)totalCycles/i/2 << "\n";
+  std::ofstream os("quiescencestat.dot");
+  search::analyzer::DotAnalyzer analyzer(table, os);
+  analyzer.analyze(state.getHash(), 1);
 }
 
 /* ------------------------------------------------------------------------- */

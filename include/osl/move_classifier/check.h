@@ -8,6 +8,9 @@ namespace osl
 {
   namespace move_classifier
   {
+    /**
+     * @param 指す側, alt(P)に王手をかけられるか判定
+     */
     template <Player P>
     struct Check
     {

@@ -9,6 +9,7 @@
 #include "osl/move_generator/capture.h"
 #include "osl/move_generator/escape.h"
 #include "osl/move_generator/promote.h"
+#include "osl/move_classifier/check.h"
 #include "osl/move_action/store.h"
 #include "osl/moveVector.h"
 #include "osl/applyMove.h"
@@ -156,18 +157,19 @@ examineMoves(QuiescenceRecord *record, int& curVal,
       continue;
     if (allowCut)
     {
+      const Position from = getFrom(move);
       // この辺枝刈の基準が決まったら専用の手生成コードを書くと速そう
       const Ptype ptype = getPtype(move);
-#if 0
       // Check::isMember は 140 clockくらい 
       // 動かしてから判定するのとどちらが速いかは実験してから
       if (EvalTraits<P>::notLessThan(curVal, newEv.getVal())
- 	  && (! Neighboring8::isNeighboring8(to, myKing))
- 	  && (! state.hasEffectFromTo(getPtypeO(move), to, opKing)))
+ 	  && (! Check<P>::isMember(state, ptype, from, to)))
  	continue;
- 
-      // 開き王手とか素抜きを考えると getShortOffset が0 でないものは
-      // 考慮しても良いだろう．
+#if 0
+      // 損が確実な手を枝刈
+      // 玉以外の素抜きも考えると危険
+      const Player Opponent = PlayerTraits<P>::opponent; 	   
+      const Position opKing = state.template getKingPosition<Opponent>();
       if (state.hasEffectBy(Opponent, to)
  	  && (ptypeEvalTable.getVal(getOldPtype(move))
  	      > ptypeEvalTable.getVal(getCapturePtype(move)))
