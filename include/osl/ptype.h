@@ -76,6 +76,7 @@ namespace osl{
   template <>
   struct PtypeTraits<PTYPE_EMPTY>{
     static const bool isBasic=false;
+    static const bool canPromote=false;
     static const char *name(){ return "PTYPE_EMPTY";}
     static const char *csaName(){ return "";}
     static const int moveMask=0;
@@ -84,6 +85,7 @@ namespace osl{
   template <>
   struct PtypeTraits<PTYPE_EDGE>{
     static const bool isBasic=false;
+    static const bool canPromote=false;
     static const char *name(){ return "PTYPE_EDGE";}
     static const char *csaName(){ return "";}
     static const int moveMask=0;
@@ -92,6 +94,7 @@ namespace osl{
   template <>
   struct PtypeTraits<GOLD>{
     static const bool isBasic=true;
+    static const bool canPromote=false;
     static const char *name(){ return "GOLD";}
     static const char *csaName(){ return "KI";}
     static const int indexMin=26;
@@ -107,6 +110,7 @@ namespace osl{
   template <>
   struct PtypeTraits<PAWN>{
     static const bool isBasic=true;
+    static const bool canPromote=true;
     static const char *name(){ return "PAWN";}
     static const char *csaName(){ return "FU";}
     static const int indexMin=0;
@@ -119,6 +123,7 @@ namespace osl{
   template <>
   struct PtypeTraits<PPAWN>{
     static const bool isBasic=false;
+    static const bool canPromote=false;
     static const Ptype moveType=GOLD;
     static const char *name(){ return "PPAWN";}
     static const char *csaName(){ return "TO";}
@@ -130,6 +135,7 @@ namespace osl{
   template <>
   struct PtypeTraits<LANCE>{
     static const bool isBasic=true;
+    static const bool canPromote=true;
     static const char *name(){ return "LANCE";}
     static const char *csaName(){ return "KY";}
     static const int indexMin=32;
@@ -142,6 +148,7 @@ namespace osl{
   template <>
   struct PtypeTraits<PLANCE>{
     static const bool isBasic=false;
+    static const bool canPromote=false;
     static const Ptype moveType=GOLD;
     static const char *name(){ return "PLANCE";}
     static const char *csaName(){ return "NY";}
@@ -153,6 +160,7 @@ namespace osl{
   template <>
   struct PtypeTraits<KNIGHT>{
     static const bool isBasic=true;
+    static const bool canPromote=true;
     static const char *name(){ return "KNIGHT";}
     static const char *csaName(){ return "KE";}
     static const int indexMin=18;
@@ -165,6 +173,7 @@ namespace osl{
   template <>
   struct PtypeTraits<PKNIGHT>{
     static const bool isBasic=false;
+    static const bool canPromote=false;
     static const Ptype moveType=GOLD;
     static const char *name(){ return "PKNIGHT";}
     static const char *csaName(){ return "NK";}
@@ -176,6 +185,7 @@ namespace osl{
   template <>
   struct PtypeTraits<SILVER>{
     static const bool isBasic=true;
+    static const bool canPromote=true;
     static const char *name(){ return "SILVER";}
     static const char *csaName(){ return "GI";}
     static const int indexMin=22;
@@ -191,6 +201,7 @@ namespace osl{
   template <>
   struct PtypeTraits<PSILVER>{
     static const bool isBasic=false;
+    static const bool canPromote=false;
     static const Ptype moveType=GOLD;
     static const char *name(){ return "PSILVER";}
     static const char *csaName(){ return "NG";}
@@ -202,6 +213,7 @@ namespace osl{
   template <>
   struct PtypeTraits<BISHOP>{
     static const bool isBasic=true;
+    static const bool canPromote=true;
     static const char *name(){ return "BISHOP";}
     static const char *csaName(){ return "KA";}
     static const int indexMin=36;
@@ -216,6 +228,7 @@ namespace osl{
   template <>
   struct PtypeTraits<PBISHOP>{
     static const bool isBasic=false;
+    static const bool canPromote=false;
     static const Ptype moveType=PBISHOP;
     static const char *name(){ return "PBISHOP";}
     static const char *csaName(){ return "UM";}
@@ -231,6 +244,7 @@ namespace osl{
   template <>
   struct PtypeTraits<RUKE>{
     static const bool isBasic=true;
+    static const bool canPromote=true;
     static const char *name(){ return "RUKE";}
     static const char *csaName(){ return "HI";}
     static const int indexMin=38;
@@ -245,6 +259,7 @@ namespace osl{
   template <>
   struct PtypeTraits<PRUKE>{
     static const bool isBasic=false;
+    static const bool canPromote=false;
     static const Ptype moveType=PRUKE;
     static const char *name(){ return "PRUKE";}
     static const char *csaName(){ return "RY";}
@@ -261,6 +276,7 @@ namespace osl{
   template <>
   struct PtypeTraits<KING>{
     static const bool isBasic=true;
+    static const bool canPromote=false;
     static const char *name(){ return "KING";}
     static const char *csaName(){ return "OU";}
     static const int indexMin=30;
@@ -274,24 +290,6 @@ namespace osl{
     |DirectionTraits<DL>::mask|DirectionTraits<DR>::mask;
   };
 
-  enum MoveType{ noMove, promoteMove, noPromoteMove, alwaysMove};
-
-  template<Ptype T,Direction D>
-  struct PtypeDirectionTraits{
-    static const bool canMove=
-         (PtypeTraits<T>::moveMask & DirectionTraits<D>::mask)!=0 ||
-         (PtypeTraits<T>::moveMask & 
-          DirectionTraits<DirectionTraits<D>::longDir>::mask)!=0;
-#if 0
-    static const MoveType moveType=
-         (PtypeDirectionTraits<T,D>::canMove ? 
-          (PtypeDirectionTraits<PtypeFunsSub<T>::promotePtype,D>::canMove ?
-           alwaysMove : noPromoteMove) :
-          (PtypeDirectionTraits<PtypeFunsSub<T>::promotePtype,D>::canMove ?
-           promoteMove : noMove));
-#endif
-  };
-  
 #if 0
   template<Ptype T,bool IsBasic>
   struct BasicPtypeSub{};
@@ -324,15 +322,35 @@ namespace osl{
   template<Ptype T>
   struct PtypeFunsSub<T,false>{
     static const unsigned int indexMask=0;
-    static const Ptype promotePtype=PTYPE_EMPTY;
+    //    static const Ptype promotePtype=PTYPE_EMPTY;
+    static const Ptype promotePtype=T;
   };
   
   template<Ptype T>
   struct PtypeFuns{
     static const unsigned int indexNum=(PtypeTraits<T>::indexMin >> 5);
     static const unsigned int indexMask=PtypeFunsSub<T,PtypeTraits<T>::isBasic>::indexMask;
-    static const Ptype promotePtype=PtypeFunsSub<T,PtypeTraits<T>::isBasic>::promotePtype;
+    static const Ptype promotePtype=PtypeFunsSub<T,PtypeTraits<T>::canPromote>::promotePtype;
   };
+
+  enum MoveType{ noMove, promoteMove, noPromoteMove, alwaysMove};
+
+  template<Ptype T,Direction D>
+  struct PtypeDirectionTraits{
+    static const bool canMove=
+         (PtypeTraits<T>::moveMask & DirectionTraits<D>::mask)!=0 ||
+         (PtypeTraits<T>::moveMask & 
+          DirectionTraits<DirectionTraits<D>::longDir>::mask)!=0;
+#if 1
+    static const MoveType moveType=
+         (PtypeDirectionTraits<T,D>::canMove ? 
+          (PtypeDirectionTraits<PtypeFuns<T>::promotePtype,D>::canMove ?
+           alwaysMove : noPromoteMove) :
+          (PtypeDirectionTraits<PtypeFuns<T>::promotePtype,D>::canMove ?
+           promoteMove : noMove));
+#endif
+  };
+  
   
   template<Player T>
   struct KingTraits{
