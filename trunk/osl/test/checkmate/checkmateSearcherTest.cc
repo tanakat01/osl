@@ -1,6 +1,7 @@
 /* checkmateSearcherTest.cc
  */
 #include "checkmateSearcherTest.h"
+#include "osl/checkmate/simpleCheckHashTable.h"
 #include "osl/hashEffectState.h"
 typedef osl::HashEffectState state_t;
 
@@ -8,7 +9,7 @@ typedef osl::HashEffectState state_t;
  * 標準的な設定でのテスト
  */
 struct CheckmateSearcherTestStandard 
-  : public CheckmateSearcherTest<CheckmateSearcher<state_t> >,
+  : public CheckmateSearcherTest<CheckmateSearcher<state_t,SimpleCheckHashTable> >,
     public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(CheckmateSearcherTestStandard);
