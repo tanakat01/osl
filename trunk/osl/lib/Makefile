@@ -120,7 +120,8 @@ CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	mate.o defense.o probTable.o kingEscape.o \
 	pawn.o silver.o fullWidth.o ptypePtypeProbTable.o categoryUtil.o \
         attackDefenceAroundKing.o \
-	analyzer/probOfEachCategory.o analyzer/categoryMoveVector.o
+	analyzer/probOfEachCategory.o analyzer/categoryMoveVector.o \
+	bigramPosition.o
 STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \
 	preconditioner.o matrixMultiplier.o sparseRegressionMultiplier.o \
 	twoDimensionalStatistics.o histogram.o ratio.o activityCount.o \
