@@ -22,10 +22,11 @@ CXXOPTFLAGS ?= -O3 -ipo_c -ipo_obj -unroll8
 OTHERFLAGS =  -w1 -DNDEBUG
 endif
 else
-# gcc
-OTHERFLAGS = -pipe -Wall -Wwrite-strings -Werror $(DEBUGFLAGS) $(CPUOPTION)
+## gcc
+WARNING_FLAGS += -Wall -Wwrite-strings -Werror
+#WARNING_FLAGS += -Wall -W -Werror
 # -W 反引分釐恟及煞屢互請月
-# OTHERFLAGS = -pipe -Wall -W $(DEBUGFLAGS) $(CPUOPTION)
+OTHERFLAGS = -pipe $(WARNING_FLAGS) $(DEBUGFLAGS) $(CPUOPTION)
 ifdef DEBUG
 CXXOPTFLAGS ?= -O0 -DDEBUG  -DCHECKMATE_DEBUG
 else
