@@ -232,6 +232,7 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
 	check_assert(record->bestMove->record->hasProofPieces());
 	record->setProofPiecesAttack(P);
 	record->propagateCheckmate<P>(ProofDisproof::Checkmate());
+	check_assert(record->isConsistent());
       }
       return;
     }
@@ -248,7 +249,7 @@ failure_end:
   {
     record->setDisproofPieces(DisproofPieces::leaf(*state, alt(P), 
 						   record->stand(alt(P))));
-    record->template propagateNoCheckmate<P>(ProofDisproof::NoCheckmate());
+    record->propagateNoCheckmate<P>(ProofDisproof::NoCheckmate());
   }
   else
   {
@@ -293,7 +294,8 @@ defense(CheckHashRecord *record, ProofOracleDefense<P> oracle)
     if (record->moves.empty()) 
     {
       record->setProofPieces(ProofPieces::leaf(*state, P, record->stand(P)));
-      record->template propagateCheckmate<P>(ProofDisproof::NoEscape());
+      record->propagateCheckmate<P>(ProofDisproof::NoEscape());
+      check_assert(record->isConsistent());
       return;
     }
     check_assert(record->moves.size());
@@ -323,7 +325,7 @@ examine_moves:
     if (const TwinEntry *loop = p->findLoop(path, table.getTwinTable()))
     {
       record->bestMove = &*p;
-      record->template setLoopDetectionTryMerge<P>(path, *p, loop->loopTo);
+      record->setLoopDetectionTryMerge<P>(path, *p, loop->loopTo);
       return;
     }
     const ProofDisproof& pdp = p->record->proofDisproof();
@@ -347,14 +349,14 @@ examine_moves:
 	{
 	  assert(! pdp.isLoopDetection());
 	  record->setDisproofPiecesDefense(alt(P));
-	  record->template propagateNoCheckmate<P>(pdp);
+	  record->propagateNoCheckmate<P>(pdp);
 	}
 	return;
       }
       if (const TwinEntry *loop = p->findLoop(path, table.getTwinTable()))
       {
 	record->bestMove = &*p;
-	record->template setLoopDetectionTryMerge<P>(path, *p, loop->loopTo);
+	record->setLoopDetectionTryMerge<P>(path, *p, loop->loopTo);
 	return;
       }
       sum_proof += pdp.proof();
@@ -390,8 +392,9 @@ examine_moves:
 
   record->setProofPieces(ProofPieces::defense(record->moves, *state,
 					      record->stand(P)));
-  record->template propagateCheckmate<P>(record->bestResultInSolved);
+  record->propagateCheckmate<P>(record->bestResultInSolved);
   check_assert(record->proofDisproof().isCheckmateSuccess());
+  check_assert(record->isConsistent());
   return;
 }
 

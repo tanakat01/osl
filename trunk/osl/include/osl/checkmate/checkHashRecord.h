@@ -127,11 +127,13 @@ namespace osl
       void setProofDisproof(const ProofDisproof& pdp)
       {
 	check_assert(! pdp.isFinal());
+	check_assert(! proof_disproof.isFinal());
 	proof_disproof = pdp;
       }
       void setProofDisproof(unsigned int proof, unsigned int disproof)
       {
 	check_assert(proof && disproof);
+	check_assert(! proof_disproof.isFinal());
 	assert(proof < ProofDisproof::PROOF_LIMIT);
 	assert(disproof < ProofDisproof::DISPROOF_LIMIT);
 	setProofDisproof(ProofDisproof(proof, disproof));
@@ -152,6 +154,7 @@ namespace osl
 			    ? final_by_dominance->finalByDominance() : final_by_dominance);
 	check_assert(! finalByDominance()->finalByDominance());
 	bestMove = final_by_dominance->bestMove;
+	assert(isConsistent());
       }
       void setDisproofByDominance(unsigned int proof,
 				  const CheckHashRecord *final_by_dominance)
@@ -229,6 +232,8 @@ namespace osl
 	check_assert(proof_pieces_type == DISPROOF);
 	return proof_disproof_pieces; 
       }
+      bool isConsistent() const;
+
       bool hasBestMove() const { return bestMove; }
       CheckMove* getBestMove()
       {

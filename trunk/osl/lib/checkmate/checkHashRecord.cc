@@ -31,10 +31,27 @@ namespace osl
     template void CheckHashRecord::propagateNoCheckmateRecursive<WHITE>();
 
     // これを越えるようだとallocator の調整が必要
-    // opteron では越える
-//    BOOST_STATIC_ASSERT(sizeof(CheckHashRecord) + sizeof(int)*6 
-//			+ sizeof(void*) <= 128);
+    BOOST_STATIC_ASSERT(sizeof(CheckHashRecord) + sizeof(int)*6 
+			+ sizeof(void*) <= 192);
   }
+}
+
+bool osl::checkmate::CheckHashRecord::
+isConsistent() const
+{
+  assert(! proofDisproof().isLoopDetection());
+  static int last_type = UNSET;
+  if (proof_pieces_type != UNSET)
+  {
+    if (! proof_disproof.isFinal())
+    {
+      std::cerr << "record->proof_pieces_type " << last_type
+		<< " => " << (int)proof_pieces_type << "\n";
+    }
+    check_assert(proof_disproof.isFinal());
+  }
+  last_type = proof_pieces_type;
+  return true;
 }
 
 osl::checkmate::CheckHashRecord::
@@ -46,7 +63,7 @@ osl::checkmate::CheckHashRecord::
   if (final_by_dominance)
     assert(final_by_dominance->final_by_dominance == 0);
 #endif
-  assert(! proofDisproof().isLoopDetection());
+  assert(isConsistent());
 
 #ifdef TWINLIST_STAT
   static stat::Histogram t_hist(1,300,0,true);
@@ -430,6 +447,7 @@ void osl::checkmate::CheckHashRecord::propagateCheckmateRecursive()
 	p->setFinalByDominance(this);
 	p->bestMove = bestMove;
 	p->proof_disproof = proofDisproof();
+	check_assert(p->isConsistent());
       }
     }
   }
