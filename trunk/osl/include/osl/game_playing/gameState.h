@@ -40,7 +40,7 @@ namespace osl
       enum MoveType { VALID, PAWN_DROP_FOUL, UNSAFE_KING, OTHER_INVALID };
       MoveType isIllegal(Move m) const;
       const Sennichite pushMove(Move m);
-      void popMove();
+      const Move popMove();
       bool canPopMove() const;
 
       const HashEffectState& state() const;

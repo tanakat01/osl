@@ -79,13 +79,15 @@ GameState::isIllegal(Move m) const
   return VALID;
 }
 
-void osl::game_playing::
+const osl::Move osl::game_playing::
 GameState::popMove()
 {
+  const Move result = stack->move_history.lastMove();
   assert(canPopMove());
   stack->move_history.pop();
   stack->counter.pop();
   stack->move_stack.pop();
+  return result;
 }
 
 const osl::HashEffectState& osl::game_playing::

@@ -33,6 +33,9 @@ void GameStateTest::testCanPopMove()
   const Move m84(Position(8,3),Position(8,4),PAWN,PTYPE_EMPTY,false,WHITE);
   state_clone->pushMove(m84);
   CPPUNIT_ASSERT(state_clone->canPopMove());
+
+  CPPUNIT_ASSERT_EQUAL(m84, state_clone->popMove());
+  CPPUNIT_ASSERT_EQUAL(m76, state.popMove());
 }
 
 void GameStateTest::testRepetition()
