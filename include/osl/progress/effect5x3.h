@@ -6,24 +6,38 @@
 #include "osl/progress/progress16.h"
 #include "osl/state/numEffectState.h"
 #include "osl/centering5x3.h"
+#include "osl/misc/carray.h"
 #include <algorithm>
 namespace osl
 {
   namespace progress
   {
     /**
-     * 玉の周囲5x3の領域に，利きがどの程度あるかを調べる.
-     * 
-     * TODO:
-     * - 仕様の確定
-     * -- 複数の利きが同じマスにある場合重ねて数えるかどうか
-     * -- 持駒の数の扱い
-     * - 差分計算
-     * - プレイヤ毎の進行度
+     * 玉の周囲5x3の領域の利きの数と持駒から計算した進行度.
+     * 5x3領域は盤面内になるように補正する．
+     * 黒と白の両方の進行度を持つ．
+     * 持駒の重みは
+     * PAWN 1
+     * LANCE 4
+     * KNIGHT,SILVER,GOLD 8
+     * BISHOP,ROOK 12
+     * 利きの数は8の重みを持つ．
      */
     struct Effect5x3
     {
-      static int makeProgress(Player defense, const NumEffectState&);
+      /**
+       * 王の位置を指定したprogressの計算.
+       * @param defense - こちらの玉に注目したprogress
+       * @param state - 盤面
+       * @param king - 玉の位置がここにあるとする．
+       * 一般には，盤面から玉の位置は特定できるが，差分計算の途中では
+       * 一致しないとして呼び出すことがある．
+       */
+      static int makeProgress(Player defense, const NumEffectState& state,
+			      Position king);
+      static int makeProgress(Player defense, const NumEffectState& state){
+	return makeProgress(defense,state,state.getKingPosition(defense));
+      }
       static int makeProgress(const NumEffectState& state)
       {
 	return makeProgress(BLACK, state) + makeProgress(WHITE, state);
@@ -38,18 +52,18 @@ namespace osl
 	return Progress16(std::min(rank, 15));
       }
     private:
-      int black_progress, white_progress;
+      CArray<int,2> progresses;
     public:
       explicit Effect5x3(const NumEffectState& state) 
-	: black_progress(makeProgress(BLACK, state)),
-	  white_progress(makeProgress(WHITE, state))
       {
+	progresses[playerToIndex(BLACK)]=makeProgress(BLACK, state);
+	progresses[playerToIndex(WHITE)]=makeProgress(WHITE, state);
       }
-      int blackProgress() const { return black_progress; }
-      int whiteProgress() const { return white_progress; }
+      int blackProgress() const { return progresses[playerToIndex(BLACK)]; }
+      int whiteProgress() const { return progresses[playerToIndex(WHITE)]; }
       Progress16 progress16() const
       {
-	return progress16(black_progress + white_progress);
+	return progress16(progresses[0] + progresses[1]);
       }
       // 必要なもの
       void doSimpleMove(const NumEffectState& state,

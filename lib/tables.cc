@@ -6,6 +6,7 @@
 
 #include "osl/move_generator/addEffectTable.h"
 #include "osl/progress/ptypeProgress.h"
+#include "osl/progress/effect5x3Table.h"
 #include "osl/pathEncoding.h"
 #include "osl/effect/moveSignature.h"
 
@@ -119,6 +120,8 @@ namespace osl
 
   const eval::endgame::AttackKing::Table eval::endgame::AttackKing::table;
   const eval::endgame::DefenseKing::Table eval::endgame::DefenseKing::table;
+
+  const progress::Effect5x3Table progress::Effect5x3_Table;
 }
 
 
