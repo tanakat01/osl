@@ -41,7 +41,7 @@ typedef EffectState<BitSimpleState,NumSimpleEffectTable<BitSimpleState> > NumEff
 void doEscapeMovesTest::testValid(){
   NumEffectState eState(state);
   GenUniqAction<NumEffectState> moves;
-  DoEscapeMoves<NumEffectState,GenUniqAction>::
+  DoEscapeMoves<NumEffectState,GenUniqAction<NumEffectState> >::
     doMoves(eState,BLACK,eState.getPieceAt(newPosition(8,9)),newPosition(8,3),moves);
   for(size_t i=0;i<moves.size();i++)
     CPPUNIT_ASSERT(eState.isAlmostValidMove(moves[i]) ||
@@ -52,7 +52,7 @@ void doEscapeMovesTest::testValid(){
 void doEscapeMovesTest::testCapture(){
   NumEffectState eState(state);
   GenUniqAction<NumEffectState> moves;
-  DoEscapeMoves<NumEffectState,GenUniqAction>::
+  DoEscapeMoves<NumEffectState,GenUniqAction<NumEffectState> >::
     doMoves(eState,BLACK,eState.getPieceAt(newPosition(8,9)),newPosition(8,3),moves);
   CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(9,5),newPosition(8,3),PKNIGHT,PROOK,true,BLACK)));
   CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(9,5),newPosition(8,3),KNIGHT,PROOK,false,BLACK)));
@@ -65,7 +65,7 @@ void doEscapeMovesTest::testCapture(){
 void doEscapeMovesTest::testEscape(){
   NumEffectState eState(state);
   GenUniqAction<NumEffectState> moves;
-  DoEscapeMoves<NumEffectState,GenUniqAction>::
+  DoEscapeMoves<NumEffectState,GenUniqAction<NumEffectState> >::
     doMoves(eState,BLACK,eState.getPieceAt(newPosition(8,9)),newPosition(8,3),moves);
   // valid escape
   CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(8,9),newPosition(9,8),KING,PTYPE_EMPTY,false,BLACK)));
@@ -80,7 +80,7 @@ void doEscapeMovesTest::testEscape(){
 void doEscapeMovesTest::testMid(){
   NumEffectState eState(state);
   GenUniqAction<NumEffectState> moves;
-  DoEscapeMoves<NumEffectState,GenUniqAction>::
+  DoEscapeMoves<NumEffectState,GenUniqAction<NumEffectState> >::
     doMoves(eState,BLACK,eState.getPieceAt(newPosition(8,9)),newPosition(8,3),moves);
   CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(9,7),newPosition(8,5),KNIGHT,PTYPE_EMPTY,false,BLACK)));
   CPPUNIT_ASSERT(moves.isMember(newPut(newPosition(8,4),PAWN,BLACK)));
