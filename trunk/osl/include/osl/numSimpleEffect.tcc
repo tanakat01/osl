@@ -156,7 +156,7 @@ namespace osl
     for(int num=0;num<40;num++){
       Piece p=getPieceOf(num);
       if (isOnBoard(p)){
-	getOnBoardMaskRef(getOwner(p)).setNum(num);
+	getOnBoardMask(getOwner(p)).setNum(num);
       }
     }
   }

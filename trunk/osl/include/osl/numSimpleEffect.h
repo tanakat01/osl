@@ -102,7 +102,7 @@ namespace osl
     friend class ApplyDoUndoDropMove<WHITE,NumSimpleEffect>;
     CArray<PieceMask,2> onBoardMask;
   public:
-    PieceMask& getOnBoardMaskRef(Player p) {
+    PieceMask& getOnBoardMask(Player p) {
       return onBoardMask[playerToIndex(p)];
     }
     const PieceMask& getOnBoardMask(Player p) const {
@@ -367,7 +367,7 @@ namespace osl
      * @param attackerPiece ¹¶·â¶ð
      * @param targetPosition
      */
-    bool pieceHasEffectTo(Piece attackerPiece,Position targetPosition) const
+    bool hasEffectTo(Piece attackerPiece,Position targetPosition) const
     {
       assert(isPiece(attackerPiece) && isOnBoard(targetPosition));
       NumBitmapEffect effect=effects.getEffect(targetPosition);
@@ -560,16 +560,16 @@ namespace osl
       s.effects.xorEffect(s,ptypeO,to,num);
       s.setBoard(to,newPiece);
       s.effects.xorBlockAt(s,to,ptypeO);
-      s.getOffBoardMaskRef(P).xorMask(numIndex,1<<numLow);
-      s.getOnBoardMaskRef(P).xorMask(numIndex,1<<numLow);
+      s.getOffBoardMask(P).xorMask(numIndex,1<<numLow);
+      s.getOnBoardMask(P).xorMask(numIndex,1<<numLow);
     }
 
     static 
     void epilogue(state_t& s, Position to, Piece oldPiece, 
 		  int num, PtypeO ptypeO, int numIndex, int numLow)
     {
-      s.getOffBoardMaskRef(P).xorMask(numIndex,1<<numLow);
-      s.getOnBoardMaskRef(P).xorMask(numIndex,1<<numLow);
+      s.getOffBoardMask(P).xorMask(numIndex,1<<numLow);
+      s.getOnBoardMask(P).xorMask(numIndex,1<<numLow);
       s.setBoard(to,PIECE_EMPTY);
       s.effects.xorEffect(s,ptypeO,to,num);
       s.effects.xorBlockAt(s,to,ptypeO);
@@ -623,8 +623,8 @@ namespace osl
       num1=getNum(target);
       num1Index=numToIndex(num1);
       num1Mask=numToMask(num1);
-      s.getOnBoardMaskRef(PlayerTraits<P>::opponent).xorMask(num1Index,num1Mask);
-      s.getOffBoardMaskRef(P).xorMask(num1Index,num1Mask);
+      s.getOnBoardMask(PlayerTraits<P>::opponent).xorMask(num1Index,num1Mask);
+      s.getOffBoardMask(P).xorMask(num1Index,num1Mask);
       oldPiece=s.getPieceAt(from);
       Piece newPiece=promoteWithMask(oldPiece,promoteMask);
       newPiece+=(to-from);
@@ -650,8 +650,8 @@ namespace osl
 		  PtypeO newPtypeO, int num0, int num1, 
 		  int num1Index, int num1Mask)
     {
-      s.getOffBoardMaskRef(P).xorMask(num1Index,num1Mask);
-      s.getOnBoardMaskRef(PlayerTraits<P>::opponent).xorMask(num1Index,num1Mask);
+      s.getOffBoardMask(P).xorMask(num1Index,num1Mask);
+      s.getOnBoardMask(PlayerTraits<P>::opponent).xorMask(num1Index,num1Mask);
       s.setPieceOf(num0,oldPiece);
       s.setPieceOf(num1,target);
       s.effects.xorEffect(s,newPtypeO,to,num0);
