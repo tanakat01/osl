@@ -6,11 +6,11 @@
 namespace osl
 {
   // explicit template instantiation
-  template EffectState<BitSimpleState,NumSimpleEffectTable<BitSimpleState> >;
+  template NumSimpleEffect<BitSimpleState>;
 
   template
-  bool operator==(const EffectState<BitSimpleState,NumSimpleEffectTable<BitSimpleState> >& et1,
-		  const EffectState<BitSimpleState,NumSimpleEffectTable<BitSimpleState> >& et2);
+  bool operator==(const NumSimpleEffect<BitSimpleState>& et1,
+		  const NumSimpleEffect<BitSimpleState>& et2);
 }
 
 /* ------------------------------------------------------------------------- */

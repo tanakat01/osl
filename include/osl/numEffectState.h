@@ -7,7 +7,7 @@
 #include "osl/numSimpleEffect.h"
 
 namespace osl{
-  typedef EffectState<BitSimpleState,NumSimpleEffectTable<BitSimpleState> > NumEffectState;
+  typedef NumSimpleEffect<BitSimpleState> NumEffectState;
 }
 
 

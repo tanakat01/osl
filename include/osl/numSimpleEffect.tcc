@@ -131,8 +131,8 @@ namespace osl
   }
 
   template<class State>
-  bool operator==(const EffectState<State,NumSimpleEffectTable<State> >& st1,
-		  const EffectState<State,NumSimpleEffectTable<State> >& st2){
+  bool operator==(const NumSimpleEffect<State>& st1,
+		  const NumSimpleEffect<State>& st2){
     //      if(!(s1.effects == s2.effects)) return false;
     // return true;
     assert(st1.isConsistent(false));
@@ -152,7 +152,7 @@ namespace osl
   }
 
   template<class State>
-  EffectState<State,NumSimpleEffectTable<State> >::EffectState(const State& st) 
+  NumSimpleEffect<State>::NumSimpleEffect(const State& st) 
     : State(st),effects(st){
       // super 呼び出し
       // init();
@@ -160,7 +160,7 @@ namespace osl
       //      effects.init(*this);
     }
   template<class State>
-  void EffectState<State,NumSimpleEffectTable<State> >::doCaptureMove(Position from, Position to, Piece p1,int promoteMask){
+  void NumSimpleEffect<State>::doCaptureMove(Position from, Position to, Piece p1,int promoteMask){
     Ptype capturePtype=getPtype(p1);
     if(capturePtype==PAWN)
       clearPawn(alt(getTurn()),to);
@@ -194,7 +194,7 @@ namespace osl
       clearPawn(getTurn(),from);
   }
   template<class State>
-  void EffectState<State,NumSimpleEffectTable<State> >::undoCaptureMove(Position from, Position to, Ptype capturePtype,int promoteMask){
+  void NumSimpleEffect<State>::undoCaptureMove(Position from, Position to, Ptype capturePtype,int promoteMask){
     if(capturePtype==PAWN)
       setPawn(alt(getTurn()),to);
     int numIndex=ptypeTable.getIndex(capturePtype);
@@ -235,7 +235,7 @@ namespace osl
       setPawn(getTurn(),from);
   }
   template<class State>
-  bool EffectState<State,NumSimpleEffectTable<State> >::isConsistent(bool showError) const{
+  bool NumSimpleEffect<State>::isConsistent(bool showError) const{
     if(!State::isConsistent(showError)) return false;
     NumSimpleEffectTable<State> effects1(*this);
     if(!(effects1==effects)){
@@ -255,7 +255,7 @@ namespace osl
     return true;
   }
   template<class State>
-  std::ostream& operator<<(std::ostream& os,const EffectState<State,NumSimpleEffectTable<State> >& state){
+  std::ostream& operator<<(std::ostream& os,const NumSimpleEffect<State>& state){
     os<< static_cast<State const&>(state);
     for(int y=1;y<=9;y++){
       os << 'P' << y;  
