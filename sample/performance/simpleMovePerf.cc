@@ -6,6 +6,10 @@
  */
 #include "osl/csaString.h"
 #include "osl/bitSimpleState.h"
+#include "osl/numSimpleEffect.h"
+#include "osl/numSimpleEffect.tcc"
+#include "osl/numEffectState.h"
+
 #include "osl/player.h"
 #include "osl/generateAllMoves.h"
 #include "osl/generateAllMoves.tcc"
@@ -20,8 +24,8 @@ int moveCount;
 int putCount;
 int maxLevel;
 
-template<Player P>
-void nextMoves(BitSimpleState& state,int level);
+template<Player P,typename State>
+void nextMoves(State& state,int level);
 
 template<Player P>
 struct DoUndoHelper{
@@ -29,12 +33,12 @@ struct DoUndoHelper{
   DoUndoHelper(int level):level(level){}
   template<class State>
   void operator()(State& s,Position p){
-    nextMoves<P>(s,level);
+    nextMoves<P,State>(s,level);
   }
 };
 
-template<Player P>
-void nextMoves(BitSimpleState& state,int level){
+template<Player P,typename State>
+void nextMoves(State& state,int level){
   if(level>maxLevel) return;
   MoveVector moves;
   DoUndoHelper<PlayerTraits<P>::opponent> helper(level+1);
@@ -47,8 +51,8 @@ void nextMoves(BitSimpleState& state,int level){
   }
 }
 
-template<Player P>
-void nextMovesDirect(BitSimpleState& state,int level);
+template<Player P,typename State>
+void nextMovesDirect(State& state,int level);
 
 template<Player P>
 struct CallNextMoves{
@@ -57,7 +61,7 @@ struct CallNextMoves{
 
   template<class State>
   void operator()(State& s,Position p){
-    nextMovesDirect<P>(s,level);
+    nextMovesDirect<P,State>(s,level);
   }
 };
 
@@ -89,26 +93,29 @@ struct DirectCallAction{
   }
 };
 
-template<Player P>
-void nextMovesDirect(BitSimpleState& state,int level){
+template<Player P,typename State>
+void nextMovesDirect(State& state,int level){
   if(level>maxLevel) return;
-  DirectCallAction<BitSimpleState,P> action(level+1);
-  GenerateAllMoves<BitSimpleState,DirectCallAction<BitSimpleState,P> >::template generateMoves<P>(state,action);
+  DirectCallAction<State,P> action(level+1);
+  GenerateAllMoves<State,DirectCallAction<State,P> >::template generateMoves<P>(state,action);
 }
 
 int main(int argc,char **argv){
   bool directMode=false;
+  bool effectMode=false;
   int level=3;
   extern char *optarg;
 
   char c;
-  while ((c = getopt(argc, argv, "l:d")) != EOF)
+  while ((c = getopt(argc, argv, "l:de")) != EOF)
   {
     switch(c)
     {
     case 'l':	level=atoi(optarg);
       break;
     case 'd':	directMode=true;
+      break;
+    case 'e':	effectMode=true;
       break;
     }
   }
@@ -128,12 +135,24 @@ int main(int argc,char **argv){
   maxLevel=level;
   moveCount=0;
   putCount=0;
-  if(directMode){
+  if(effectMode){
+    std::cerr << effectMode << std::endl;
+    NumEffectState neState(state);
+    
+    if(directMode){
+      std::cerr << directMode << std::endl;
+      nextMovesDirect<BLACK,NumEffectState>(neState,0);
+    }
+    else{
+      nextMoves<BLACK,NumEffectState>(neState,0);
+    }
+  }
+  else if(directMode){
     std::cerr << directMode << std::endl;
-    nextMovesDirect<BLACK>(state,0);
+    nextMovesDirect<BLACK,BitSimpleState>(state,0);
   }
   else{
-    nextMoves<BLACK>(state,0);
+    nextMoves<BLACK,BitSimpleState>(state,0);
   }
   std::cerr << "maxLevel=" << maxLevel << ",moveCount=" << moveCount <<
     ",putCount=" << putCount << std::endl;
