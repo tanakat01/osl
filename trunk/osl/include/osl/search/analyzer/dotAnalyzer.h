@@ -4,6 +4,7 @@
 #define _DOTANALYZER_H
 
 #include "osl/move.h"
+#include "osl/search/analyzer/recordSet.h"
 #include <boost/scoped_ptr.hpp>
 #include <iosfwd>
 
@@ -28,6 +29,7 @@ namespace osl
       protected:
 	const SimpleHashTable& table;
 	boost::scoped_ptr<LogWriter> writer;
+	RecordSet dejavu;
       public:
 	typedef hash::HashKey HashKey;
 
@@ -37,13 +39,13 @@ namespace osl
 	/**
 	 * root から limit までの手をグラフ化
 	 */
-	virtual void analyze(const HashKey& root, int limit) const = 0;
-	virtual void analyzeQuiescence(const HashKey& root) const = 0;
+	virtual void analyze(const HashKey& root, int limit) = 0;
+	virtual void analyzeQuiescence(const HashKey& root) = 0;
 	/**
 	 * 読むべき手の周辺を表示
 	 */
 	void analyzeSequence(const HashKey& root, int limit,
-			     const Move *first, const Move *last) const;
+			     const Move *first, const Move *last);
       protected:
 	/**
 	 * writer を差し替える. 所有権は移転する

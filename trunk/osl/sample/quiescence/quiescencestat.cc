@@ -1,11 +1,13 @@
 /* quiescencestat.cc
  */
 #include "osl/search/quiescenceSearch.h"
+#include "osl/search/quiescenceLog.h"
 // #define QSEARCH_DEBUG
-#include "osl/search/quiescenceSearch.tcc"
+// #include "osl/search/quiescenceSearch.tcc"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/analyzer/dotAnalyzerAll.h"
 #include "osl/state/hashEffectState.h"
+#include "osl/effect_util/effectUtil.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 #include "osl/misc/perfmon.h"
@@ -26,7 +28,7 @@ void usage(const char *program_name)
   exit(1);
 }
 
-int depth = -4;
+int depth = -6;
 bool verbose = false;
 size_t skip_first = 0;
 bool comparison = false;
@@ -92,13 +94,13 @@ void qsearch(const char *filename)
   SimpleHashTable table(100000,depth,verbose);
   SimpleHashTable nulltable(0,0,false);
   SearchStateCore::checkmate_t  checkmate_searcher;
-  SearchStateCore core(state, checkmate_searcher);
   PieceEval ev(state);
   size_t i=0;
   while (true)
   {
     if (i >= skip_first)
     {
+      SearchStateCore core(state, checkmate_searcher);
       qsearch_t qs(core, table);
       qsearch_t qsnull(core, nulltable);
       const Move last_move = (i > 0) ? moves[i-1] : Move::PASS(alt(moves[0].player()));
@@ -144,9 +146,12 @@ void qsearch(const char *filename)
   } 
   std::cerr << total_cycles << " / " << positions << " = " 
 	    << total_cycles/(double)positions << "\n";
-  std::ofstream os("quiescencestat.dot");
-  search::analyzer::DotAnalyzerAll analyzer(table, os);
-  analyzer.analyzeQuiescence(state.getHash());
+  if (verbose)
+  {
+    std::ofstream os("quiescencestat.dot");
+    search::analyzer::DotAnalyzerAll analyzer(table, os);
+    analyzer.analyzeQuiescence(state.getHash());
+  }
 }
 
 /* ------------------------------------------------------------------------- */

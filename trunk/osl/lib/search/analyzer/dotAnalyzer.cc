@@ -25,7 +25,7 @@ resetWriter(LogWriter *new_writer)
 
 void osl::search::analyzer::DotAnalyzer::
 analyzeSequence(const HashKey& root, int limit, 
-		const Move *first, const Move *last) const
+		const Move *first, const Move *last)
 {
   const SimpleHashRecord *record = table.find(root);
   if (! record) 
