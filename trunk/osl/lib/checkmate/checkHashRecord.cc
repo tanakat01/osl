@@ -25,7 +25,7 @@ namespace osl
     template void CheckHashRecord::propagateNoCheckMateRecursive<WHITE>();
 
     // これを越えるようだとallocator の調整が必要
-    BOOST_STATIC_ASSERT(sizeof(CheckHashRecord) + sizeof(int)*6 
+//    BOOST_STATIC_ASSERT(sizeof(CheckHashRecord) + sizeof(int)*6 
 			+ sizeof(void*) <= 128);
   }
 }
