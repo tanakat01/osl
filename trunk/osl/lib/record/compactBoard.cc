@@ -1,4 +1,5 @@
 #include <iostream>
+#include <algorithm>
 #include "osl/record/record.h"
 #include "osl/record/compactBoard.h"
 
@@ -6,6 +7,38 @@ namespace osl
 {
   namespace record
   {
+    bool OPiece::operator<(const OPiece& y)
+    {
+      // need to special case pieces on stand
+      if (getPosition() == OFFBOARD || y.getPosition() == OFFBOARD)
+      {
+	if (getPosition() == OFFBOARD && y.getPosition() != OFFBOARD)
+	  return true;
+	else if (getPosition() != OFFBOARD && y.getPosition() == OFFBOARD)
+	  return false;
+	else
+	{
+	  if (getOwner() != y.getOwner())
+	    return getOwner() == WHITE;
+	  return getPtype() < y.getPtype();
+	}
+      }
+      else
+      {
+	if (getX(getPosition()) < getX(y.getPosition()))
+	  return true;
+	else if (getX(getPosition()) > getX(y.getPosition()))
+	  return false;
+	else
+	{
+	  if (getY(getPosition()) <= getY(y.getPosition()))
+	    return true;
+	  else
+	    return false;
+	}
+      }
+    }
+
     CompactBoard::CompactBoard(const SimpleState& state)
     {
       pieces.reserve(40);
@@ -13,6 +46,7 @@ namespace osl
       {
 	pieces.push_back(OPiece(state.getPieceOf(i)));
       }
+      std::sort(pieces.begin(), pieces.end());
       turn = state.getTurn();
     }
 
