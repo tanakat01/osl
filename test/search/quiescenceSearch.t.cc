@@ -10,6 +10,7 @@
 #include "osl/record/csaString.h"
 #include "osl/record/record.h"
 #include "osl/record/csaRecord.h"
+#include "osl/misc/realTime.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -182,8 +183,7 @@ void QuiescenceSearchTest::testLose2()
   SimpleHashTable table(1000,-6);
   qsearch_t searcher(sstate, table);
   PieceEval ev(state);
-  const int result = searcher.search<BLACK>(7487, 7615, ev, 
-					    Move(Position(9,7),PAWN,WHITE));
+  const int result = searcher.search<BLACK>(ev, Move(Position(9,7),PAWN,WHITE));
   CPPUNIT_ASSERT(result < -100000);
 }
 
@@ -591,11 +591,13 @@ static void testIsEvalValueConsistent(std::string const& fileName)
   SimpleHashTable null_table(400000,100,false);
   const int black_win = search::FixedEval::winByLoop(BLACK);
   const int white_win = search::FixedEval::winByLoop(WHITE);
+  misc::RealTime timer(60);
+  size_t node_count = 0;
   for (unsigned int i=0;i<moves.size();i++)
   {
     if (i > 0)
     {
-#if 1
+#if 0
       if ((i % 64) == 0)
 	table.clear();
 #endif
@@ -610,7 +612,8 @@ static void testIsEvalValueConsistent(std::string const& fileName)
       qsearch_t qs(sstate1, table);
       const Move last_move = moves[i-1];
       const int val_null = qs_null.search(state0.getTurn(), ev, last_move);
-      const int val = qs.search(state1.getTurn(), ev, last_move);
+      const int val = qs.searchIteratively(state1.getTurn(), ev, last_move);
+      node_count += qs.nodeCount() + qs_null.nodeCount();
       if (val_null != val)
       {
 	if (! isShortTest)
@@ -630,6 +633,10 @@ static void testIsEvalValueConsistent(std::string const& fileName)
     const Move move = moves[i];
     ApplyMoveOfTurn::doMove(ev, state.state(), move);
     state.pushMove(move);
+  }
+  if (! isShortTest)
+  {
+    std::cerr << node_count << " " << timer.getConsumedInDouble() << "\n";
   }
 }
 
