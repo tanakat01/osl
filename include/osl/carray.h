@@ -5,8 +5,84 @@
 #include <cstddef>
 #include <cassert>
 #include <algorithm>
+#include <iterator>
 namespace osl
 {
+  /**
+   * CArray の iterator.
+   * 単純にT*を使うと， if (iter == end()) と書くべきところで
+   * ポインタのつもりで if (iter) と書いてしまっても気付けないため．
+   * TODO: boost にない?
+   */
+  template <typename T>
+  struct CArrayIterator
+  {
+    typedef std::random_access_iterator_tag iterator_category;
+    typedef T   value_type;
+    typedef int difference_type;
+    typedef T*  pointer;
+    typedef T&  reference;
+
+    T *ptr;
+    CArrayIterator(T *p) : ptr(p) {}
+    T& operator*() const { return *ptr; }
+    T* operator->() const { return ptr; }
+    CArrayIterator& operator+=(int diff)
+    {
+      ptr += diff;
+      return *this;
+    }
+    CArrayIterator& operator-=(int diff) { return operator+=(-diff); }
+    CArrayIterator operator+(int diff) const
+    {
+      CArrayIterator result(*this);
+      result += diff;
+      return result;
+    }
+    CArrayIterator operator-(int diff) const { return operator+(-diff); }
+    CArrayIterator& operator++() { return operator+=(1); }
+    CArrayIterator operator++(int)
+    {
+      const CArrayIterator result = *this;
+      operator++();
+      return result;
+    }
+    CArrayIterator& operator--() { return operator+=(-1); }
+    CArrayIterator operator--(int)
+    {
+      const CArrayIterator result = *this;
+      operator--();
+      return result;
+    }
+    operator CArrayIterator<const T>() const
+    {
+      return CArrayIterator<const T>(ptr);
+    }
+  private:
+    operator bool();		// not implemented
+  };
+  // T と const T の違いを吸収，それ以外はcompile error になるはず
+  template <class T, class T2>
+  inline int operator-(CArrayIterator<T> l, CArrayIterator<T2> r)
+  {
+    return l.ptr - r.ptr;
+  };
+  template <class T, class T2>
+  inline bool operator==(CArrayIterator<T> l, CArrayIterator<T2> r)
+  {
+    return l.ptr == r.ptr;
+  };
+  template <class T, class T2>
+  inline bool operator!=(CArrayIterator<T> l, CArrayIterator<T2> r)
+  {
+    return l.ptr != r.ptr;
+  };
+  template <class T, class T2>
+  inline bool operator<(CArrayIterator<T> l, CArrayIterator<T2> r)
+  {
+    return l.ptr < r.ptr;
+  };
+
   /**
    * boost::array のまね。operator[] に assert をいれたかったので。
    */
@@ -17,7 +93,7 @@ namespace osl
     /** {} による初期化を許すために public にしておく */
     T elements[Capacity];
   public:
-    typedef T* iterator;
+    typedef CArrayIterator<T> iterator;
     iterator begin() { return &elements[0]; }
     iterator end() { return &elements[Capacity]; }
 
@@ -38,7 +114,7 @@ namespace osl
       return elements[i];
     }
 
-    typedef const T* const_iterator;
+    typedef CArrayIterator<const T> const_iterator;
     const_iterator begin() const { return &elements[0]; }
     const_iterator end()   const { return &elements[Capacity]; }
   };
