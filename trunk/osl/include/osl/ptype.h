@@ -1,14 +1,14 @@
 #ifndef _PTYPE_H
 #define _PTYPE_H
 
-#include "config.h"
-#include "player.h"
-#include "board.h"
-#include "direction.h"
-#include "loki.h"
-#include "carray.h"
-#include "carray2d.h"
-#include "mask.h"
+#include "osl/config.h"
+#include "osl/player.h"
+#include "osl/board.h"
+#include "osl/direction.h"
+#include "osl/loki.h"
+#include "osl/carray.h"
+#include "osl/carray2d.h"
+#include "osl/mask.h"
 #include <algorithm>
 #include <cassert>
 #include <iosfwd>
