@@ -9,9 +9,9 @@ struct osl::container::GeneralSimpleHashTable<Record>::Table
   : public hash_map<HashKey, Record>
 {
   /*
-   * Object larger than 128 will cause malloc at each allocation.
+   * Object larger than 192 bytes will cause malloc at each allocation.
    */
-  // BOOST_STATIC_ASSERT(sizeof(Record) < 128);
+  BOOST_STATIC_ASSERT(sizeof(Record) <= 192);
   /** icc のhash_map がcapacity を持っていなかった気がするので自分で持つ */
   const unsigned int capacity;
   int numCacheHit, numRecordAfterFull;

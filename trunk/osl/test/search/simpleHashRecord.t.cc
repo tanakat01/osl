@@ -8,9 +8,14 @@ using namespace osl;
 class SimpleHashRecordTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(SimpleHashRecordTest);
+  CPPUNIT_TEST(testSize);
   CPPUNIT_TEST(testAbsoluteBound);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testSize()
+  {
+    CPPUNIT_ASSERT(sizeof(SimpleHashRecord) <= 128);
+  }
   void testAbsoluteBound()
   {
     search::SimpleHashRecord record;

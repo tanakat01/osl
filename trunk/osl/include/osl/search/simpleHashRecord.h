@@ -28,15 +28,15 @@ namespace osl
       int upperBound;
       /** 手番のプレイヤからみた評価値の下限 */
       int lowerBound;
-      SearchMove bestMove;
       /** 今までに詰将棋で探したノード数 */
       int checkmateNodes;
+      SearchMove bestMove;
       /** 今までに生成した手，本当は評価値とセットで取り出せるようにしたい */
       SearchMoveSet moves;
       /** moves を作った時に使ったカテゴリ */
       category::CategoryFlags usedCategories;
       /** moves を更新したときのlimit */
-      int limitOfMoves;
+      signed short limitOfMoves;
       unsigned short oracle_age;
       /** 取り合いで使うデータ */
       QuiescenceRecord qrecord;
