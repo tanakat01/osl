@@ -370,8 +370,8 @@ class PtypeTable{
  private:
   unsigned int numMaskLows[PTYPE_SIZE];
   int numIndices[PTYPE_SIZE];
-  char *names[PTYPE_SIZE];
-  char *csaNames[PTYPE_SIZE];
+  const char *names[PTYPE_SIZE];
+  const char *csaNames[PTYPE_SIZE];
   int moveMasks[PTYPE_SIZE];
   // これらの2次元配列は2^nにそろえておいた方が速い．
   EffectContent effectTable[PTYPEO_SIZE][(8*BOARD_WIDTH+8)*2+1];
@@ -405,8 +405,6 @@ class PtypeTable{
     init();
   }
   void init(){
-    int onBoardMax=newPosition(9,9);
-    int onBoardMin=newPosition(1,1);
     std::fill(numMaskLows,&numMaskLows[PTYPE_SIZE],0);
     std::fill(numIndices,&numIndices[PTYPE_SIZE],0);
      initPtype<PTYPE_EMPTY>(); 
@@ -428,35 +426,34 @@ class PtypeTable{
     memset(effectTable,0,sizeof(effectTable));
     memset(effectTableNotLongU,0,sizeof(effectTableNotLongU));
     memset(shortMoveMask,0,sizeof(shortMoveMask));
-    directionTable.init();
     //    std::cout << "moveMasks[RUKE]=" << moveMasks[RUKE] << std::endl;
     for(int ptype=PTYPE_MIN;ptype<=PTYPE_MAX;ptype++){
       for(int dir=DIRECTION_MIN;dir<=DIRECTION_MAX;dir++){
 	if((moveMasks[ptype]&(1<<dir))!=0){
-	  int offset=directionTable.getOffset(static_cast<Direction>(dir));
+	  int offset=DirectionTable::getOffset(static_cast<Direction>(dir));
 	  if(isLongDirection(static_cast<Direction>(dir))){
 	    shortMoveMask[0][dir-10]|=1<<(ptype-PTYPEO_MIN);
 	    shortMoveMask[1][dir-10]|=1<<(ptype-16-PTYPEO_MIN);
-	    effectTable[ptype-PTYPEO_MIN][offset-(onBoardMin-onBoardMax)]=directEffectVal;
-	    effectTable[ptype-16-PTYPEO_MIN][-offset-(onBoardMin-onBoardMax)]=directEffectVal;
+	    effectTable[ptype-PTYPEO_MIN][offset-(onBoardMin()-onBoardMax())]=directEffectVal;
+	    effectTable[ptype-16-PTYPEO_MIN][-offset-(onBoardMin()-onBoardMax())]=directEffectVal;
 	    for(int i=2;i<9;i++){
-	      assert(offset*i-(onBoardMin-onBoardMax)>=0);
-	      assert(-offset*i-(onBoardMin-onBoardMax)>=0);
-	      effectTable[ptype-PTYPEO_MIN][offset*i-(onBoardMin-onBoardMax)]=offsetEffectVal(offset);
-	      effectTable[ptype-16-PTYPEO_MIN][-offset*i-(onBoardMin-onBoardMax)]=offsetEffectVal(-offset);
+	      assert(offset*i-(onBoardMin()-onBoardMax())>=0);
+	      assert(-offset*i-(onBoardMin()-onBoardMax())>=0);
+	      effectTable[ptype-PTYPEO_MIN][offset*i-(onBoardMin()-onBoardMax())]=offsetEffectVal(offset);
+	      effectTable[ptype-16-PTYPEO_MIN][-offset*i-(onBoardMin()-onBoardMax())]=offsetEffectVal(-offset);
 	      if(static_cast<int>(dir)!=LONG_U){
-		effectTableNotLongU[ptype-PTYPEO_MIN][offset*i-(onBoardMin-onBoardMax)]=effectTable[ptype-PTYPEO_MIN][offset*i-(onBoardMin-onBoardMax)];
-		effectTableNotLongU[ptype-16-PTYPEO_MIN][-offset*i-(onBoardMin-onBoardMax)]=effectTable[ptype-16-PTYPEO_MIN][-offset*i-(onBoardMin-onBoardMax)];
+		effectTableNotLongU[ptype-PTYPEO_MIN][offset*i-(onBoardMin()-onBoardMax())]=effectTable[ptype-PTYPEO_MIN][offset*i-(onBoardMin()-onBoardMax())];
+		effectTableNotLongU[ptype-16-PTYPEO_MIN][-offset*i-(onBoardMin()-onBoardMax())]=effectTable[ptype-16-PTYPEO_MIN][-offset*i-(onBoardMin()-onBoardMax())];
 	      }
 	    }
 	  }
 	  else{
 	    shortMoveMask[0][dir]|=1<<(ptype-PTYPEO_MIN);
 	    shortMoveMask[1][dir]|=1<<(ptype-16-PTYPEO_MIN);
-	    assert(offset-(onBoardMin-onBoardMax)>=0 || ((std::cout << dir << "," << offset << "," << onBoardMin << "," << onBoardMax << std::endl),0) );
-	    assert(-offset-(onBoardMin-onBoardMax)>=0 || ((std::cout << dir << "," << offset << "," << onBoardMin << "," << onBoardMax << std::endl),0) );
-	    effectTable[ptype-PTYPEO_MIN][offset-(onBoardMin-onBoardMax)]=directEffectVal;
-	    effectTable[ptype-16-PTYPEO_MIN][-offset-(onBoardMin-onBoardMax)]=directEffectVal;
+	    assert(offset-(onBoardMin()-onBoardMax())>=0 || ((std::cout << dir << "," << offset << "," << onBoardMin() << "," << onBoardMax() << std::endl),0) );
+	    assert(-offset-(onBoardMin()-onBoardMax())>=0 || ((std::cout << dir << "," << offset << "," << onBoardMin() << "," << onBoardMax() << std::endl),0) );
+	    effectTable[ptype-PTYPEO_MIN][offset-(onBoardMin()-onBoardMax())]=directEffectVal;
+	    effectTable[ptype-16-PTYPEO_MIN][-offset-(onBoardMin()-onBoardMax())]=directEffectVal;
 	  }
 	}
       }
@@ -473,10 +470,10 @@ class PtypeTable{
   int getIndex(Ptype ptype) const{
     return numIndices[ptype];
   }
-  char *getName(Ptype ptype) const{
+  const char *getName(Ptype ptype) const{
     return names[ptype];
   }
-  char *getCsaName(Ptype ptype) const{
+  const char *getCsaName(Ptype ptype) const{
     return csaNames[ptype];
   }
   int getMoveMask(Ptype ptype) const{
@@ -485,14 +482,14 @@ class PtypeTable{
   // ptypeo が，自分から offset のところに効きを持つか?
   EffectContent getEffect(PtypeO ptypeo,Offset offset) const{
     assert(PTYPEO_MIN<=ptypeo && ptypeo<=PTYPEO_MAX);
-    assert((onBoardMin-onBoardMax)<=offset && offset<=(onBoardMax-onBoardMin));
-    return effectTable[ptypeo-PTYPEO_MIN][offset-(onBoardMin-onBoardMax)];
+    assert((onBoardMin()-onBoardMax())<=offset && offset<=(onBoardMax()-onBoardMin()));
+    return effectTable[ptypeo-PTYPEO_MIN][offset-(onBoardMin()-onBoardMax())];
   }
   // ptypeo が，自分から offset のところに効きを持つか? U除く
   EffectContent getEffectNotLongU(PtypeO ptypeo,Offset offset) const{
     assert(PTYPEO_MIN<=ptypeo && ptypeo<=PTYPEO_MAX);
-    assert((onBoardMin-onBoardMax)<=offset && offset<=(onBoardMax-onBoardMin));
-    return effectTableNotLongU[ptypeo-PTYPEO_MIN][offset-(onBoardMin-onBoardMax)];
+    assert((onBoardMin()-onBoardMax())<=offset && offset<=(onBoardMax()-onBoardMin()));
+    return effectTableNotLongU[ptypeo-PTYPEO_MIN][offset-(onBoardMin()-onBoardMax())];
   }
 };
 

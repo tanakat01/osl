@@ -160,41 +160,32 @@ struct DirectionPlayerTraits<Dir,WHITE>{
 };
 
 
-class DirectionTable{
- private:
+namespace DirectionTable{
   static const int offsets[DIRECTION_SIZE]={
     DirectionTraits<static_cast<Direction>(0)>::blackOffset,
+    DirectionTraits<static_cast<Direction>(1)>::blackOffset,
+    DirectionTraits<static_cast<Direction>(2)>::blackOffset,
+    DirectionTraits<static_cast<Direction>(3)>::blackOffset,
+    DirectionTraits<static_cast<Direction>(4)>::blackOffset,
+    DirectionTraits<static_cast<Direction>(5)>::blackOffset,
+    DirectionTraits<static_cast<Direction>(6)>::blackOffset,
+    DirectionTraits<static_cast<Direction>(7)>::blackOffset,
+    DirectionTraits<static_cast<Direction>(8)>::blackOffset,
+    DirectionTraits<static_cast<Direction>(9)>::blackOffset,
+    DirectionTraits<static_cast<Direction>(10)>::blackOffset,
+    DirectionTraits<static_cast<Direction>(11)>::blackOffset,
+    DirectionTraits<static_cast<Direction>(12)>::blackOffset,
+    DirectionTraits<static_cast<Direction>(13)>::blackOffset,
+    DirectionTraits<static_cast<Direction>(14)>::blackOffset,
+    DirectionTraits<static_cast<Direction>(15)>::blackOffset,
+    DirectionTraits<static_cast<Direction>(16)>::blackOffset,
+    DirectionTraits<static_cast<Direction>(17)>::blackOffset
   };
- public:
-  DirectionTable(){
-    init();
-  }
-  void init(){
-    offsets[0]=;
-    offsets[1]=DirectionTraits<static_cast<Direction>(1)>::blackOffset;
-    offsets[2]=DirectionTraits<static_cast<Direction>(2)>::blackOffset;
-    offsets[3]=DirectionTraits<static_cast<Direction>(3)>::blackOffset;
-    offsets[4]=DirectionTraits<static_cast<Direction>(4)>::blackOffset;
-    offsets[5]=DirectionTraits<static_cast<Direction>(5)>::blackOffset;
-    offsets[6]=DirectionTraits<static_cast<Direction>(6)>::blackOffset;
-    offsets[7]=DirectionTraits<static_cast<Direction>(7)>::blackOffset;
-    offsets[8]=DirectionTraits<static_cast<Direction>(8)>::blackOffset;
-    offsets[9]=DirectionTraits<static_cast<Direction>(9)>::blackOffset;
-    offsets[10]=DirectionTraits<static_cast<Direction>(10)>::blackOffset;
-    offsets[11]=DirectionTraits<static_cast<Direction>(11)>::blackOffset;
-    offsets[12]=DirectionTraits<static_cast<Direction>(12)>::blackOffset;
-    offsets[13]=DirectionTraits<static_cast<Direction>(13)>::blackOffset;
-    offsets[14]=DirectionTraits<static_cast<Direction>(14)>::blackOffset;
-    offsets[15]=DirectionTraits<static_cast<Direction>(15)>::blackOffset;
-    offsets[16]=DirectionTraits<static_cast<Direction>(16)>::blackOffset;
-    offsets[17]=DirectionTraits<static_cast<Direction>(17)>::blackOffset;
-  }
-  int getOffset(Direction dir)const{
+  static int getOffset(Direction dir){
     return offsets[static_cast<int>(dir)];
   }
-};
+}
 
-extern DirectionTable directionTable;
 std::ostream& operator<<(std::ostream& os,Direction d);
 }
 #endif /* _DIRECTION_H */
