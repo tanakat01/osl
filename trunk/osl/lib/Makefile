@@ -52,7 +52,7 @@ OBJS = 	generateAllMoves.o generateAddEffectMoves.o generateEscapeMoves.o genera
 	moveLogProb.o mtdfRecorder.o bitSimpleState.o evalHashEffectState.o \
 	simpleHashTable.o kisen.o fullWidth.o  kingEscapeMoves.o \
 	captureCheckMoveGen.o numEffectState.o hashEffectState.o \
-	moveVector.o moveLogProbVector.o \
+	moveVector.o moveLogProbVector.o killerMoveTable.o \
 	piecePairEval.o pairEvalHashEffectState.o \
 	simpleCheckHashTable.o soma.o compositEvalHashEffectState.o\
 	limitToCheckCount.o checkmateSearcher.o \
