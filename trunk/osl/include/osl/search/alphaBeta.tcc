@@ -46,8 +46,8 @@ computeBestMoveIteratively(int limit, const int step,
     const int bestValue = alphaBetaSearch(bestMove, limitIterative);
     base_t::recorder.finishSearch(bestMove, bestValue, base_t::table->isVerbose());
 #ifndef DONT_USE_CHECKMATE
-    base_t::recorder.checkmateStatus(base_t::checkmateSearcher.black().getTotalNodeCount());
-    base_t::recorder.checkmateStatus(base_t::checkmateSearcher.white().getTotalNodeCount());
+    base_t::recorder.checkmateStatus(base_t::checkmateSearcher.searcher(BLACK).getTotalNodeCount());
+    base_t::recorder.checkmateStatus(base_t::checkmateSearcher.searcher(WHITE).getTotalNodeCount());
 #endif
     if (base_t::recorder.currentNodeCount() *8 > nodeLimit)
     {
