@@ -145,6 +145,7 @@ namespace osl
 
       using base_t::isWinValue;
       using base_t::winByCheckmate;
+      using base_t::winByFoul;
       using base_t::winByLoop;
       using base_t::minusInfty;
       using base_t::drawValue;
