@@ -156,22 +156,6 @@ namespace osl
       template<Player P>
       bool testMove(const MoveLogProb& move, int& val,
 		    int& maxVal, int limit);
-    private:    
-      // ¾®Êª
-      template <Player P>
-      bool lookUpTable(const State& state, int limit, 
-		       const MoveLogProb **bestMove, int& val) const
-      {
-	const SimpleHashRecord *record = table->find(state.getHash());
-	if (! record)
-	  return false;
-	NullWindow w(lastF);
-	*bestMove = &(record->bestMove);
-	return
-	  base_t::template isOutOfWindow<P,NullWindow,false>
-	  (*record, limit, w, val);
-      }
-    
     public:
       const DualCheckMateSearcher<typename State::hash_state_t>&
       getCheckMateSearcher() const { return checkmateSearcher; }

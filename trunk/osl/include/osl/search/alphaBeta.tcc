@@ -90,6 +90,28 @@ namespace osl
 	}
 	static const bool isBestMoveExtension = false;
 	AlphaBetaWindow& window() const { return abWindow; }
+	template <class Recorder>
+	bool isOutOfWindow(Player p, const SimpleHashRecord& record, 
+			   int limit, int& val, const Recorder& recorder) const
+	{
+	  assert(P == p);
+	  return AlphaBetaWindowUtil<P,AlphaBeta>::
+	    isOutOfWindow(record, limit, abWindow, val, recorder);
+	}
+	void recordToTable(Player p, SimpleHashRecord *record, int limit, 
+			   const MoveLogProb& bestMove, int val) const
+	{
+	  assert(P == p);
+	  assert(record);
+	  if (EvalTraits<P>::betterThan(abWindow.beta(), val))
+	  {
+	    searcher->recordUpperBound(P, record, limit, bestMove, val);
+	  }
+	  if (EvalTraits<P>::betterThan(abWindow.alpha(), val))
+	  {
+	    searcher->recordLowerBound(P, record, limit, bestMove, val);
+	  }
+	}
       };
 
       /**
@@ -142,7 +164,8 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
   if (record)
   {
     int tableVal;
-    if (isOutOfWindow(P, *record, limit, window, tableVal, false))
+    if (AlphaBetaWindowUtil<P,base_t>::isOutOfWindow(*record, limit, 
+						     window, tableVal))
     {
       bestMove = record->bestMove;
       return tableVal;

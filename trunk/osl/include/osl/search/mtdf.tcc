@@ -73,7 +73,9 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
   {
     bestMoveInTable = &(record->bestMove);
     int tableVal;
-    if (isOutOfWindow(P, *record, limit, NullWindow(lastF), tableVal, false))
+    if (NullWindowUtil<P,base_t>::isOutOfWindow(*record, limit, 
+						NullWindow(lastF), 
+						tableVal, recorder))
       return bestMoveInTable->getMove();
   }
 
