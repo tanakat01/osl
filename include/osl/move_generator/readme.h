@@ -10,6 +10,7 @@ namespace osl
    * 
    * このディレクトリには低レベルの指手生成コードが含まれている．
    * 現在提供されているクラス
+   *
    * カテゴリに属する手をすべて生成
    *  - AllMoves<class State,class Action>
    *  - Drop<class State,class Action>
@@ -18,6 +19,7 @@ namespace osl
    *   template<Player P> 
    *   static void generateMoves(const State& state, Action& action);
    *  に決めうちした方が良い?
+   *
    * カテゴリ+位置の指定
    *  - Capture<Player P>
    *  - GenerateCapture
@@ -28,6 +30,7 @@ namespace osl
    *   template<Player P> 
    *   static void generateMovesTarget(const State& state, Position const& target, Action& action);
    *  に決めうちした方が良い?
+   *
    * カテゴリ+駒の指定
    *  - Escape<Player P,class State,class Action>
    *  - GenerateEscape<Player P>
@@ -41,6 +44,7 @@ namespace osl
    *   template<Player P> 
    *   static void generateMovesPiece(const State& state, Piece const& piece, Action& action);
    *  に決めうちした方が良い?
+   *
    * カテゴリ+駒+位置の指定
    *  - Open<Player P>
    *  - GenerateOpen
