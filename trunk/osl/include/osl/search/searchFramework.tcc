@@ -177,7 +177,9 @@ template <osl::Player P, class Policy>
 int osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>::
 searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
 {
+#ifndef NDEBUG
   const int MaxLimit = 4096;
+#endif
   assert(curLimit < MaxLimit);
   int maxVal=base_t::minusInfty(P);
   const Player Opponent = PlayerTraits<P>::opponent;
