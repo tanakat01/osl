@@ -9,27 +9,20 @@
 #include "osl/simpleState.h"
 #include "osl/carray.h"
 
-#ifndef NDEBUG
-#  define HASH_KEY_128_BIT
-#endif
-
 namespace osl
 {
   /**
-   * $B6ILL(B($B<jHV!$;}6p4^$`(B)$B$rIT2D5U05=L$7$FId9f2=$9$k(B.
-   * $BHW>e$N6p$N(B zoblist hash
-   * v[0] $B$N2<0L0l%S%C%H$O<jHVMQES$KMQ$$$k(B 
-   * v[2] $B$O(B $B@h<j$N;}6p$H$7$F;HMQ$9$k(B
-   * ($B6pMn@o$N>pJs$,%F!<%V%k$K:.$8$i$J$$8B$j!$8e<j$N;}6p$N4IM}$O>iD9(B) 
+   * ¶ÉÌÌ(¼êÈÖ¡¤»ı¶ğ´Ş¤à)¤òÉÔ²ÄµÕ°µ½Ì¤·¤ÆÉä¹æ²½¤¹¤ë.
+   * È×¾å¤Î¶ğ¤Î zoblist hash
+   * v[0] ¤Î²¼°Ì°ì¥Ó¥Ã¥È¤Ï¼êÈÖÍÑÅÓ¤ËÍÑ¤¤¤ë 
+   * v[2] ¤Ï Àè¼ê¤Î»ı¶ğ¤È¤·¤Æ»ÈÍÑ¤¹¤ë
+   * v[3]-[5] ¤ÏÈ×ÌÌ¤ÎÊİ¸±
+   * (¶ğÍîÀï¤Î¾ğÊó¤¬¥Æ¡¼¥Ö¥ë¤Ëº®¤¸¤é¤Ê¤¤¸Â¤ê¡¤¸å¼ê¤Î»ı¶ğ¤Î´ÉÍı¤Ï¾éÄ¹) 
    */
   class HashKey32
   {
   private:
-#ifdef HASH_KEY_128_BIT
-    CArray<unsigned int,4> v;
-#else
-    CArray<unsigned int,3> v;
-#endif
+    CArray<unsigned int,6> v;
   public:
     /** make zero initialized key */
     HashKey32()
@@ -37,48 +30,46 @@ namespace osl
       v[0]=0;
       v[1]=0;
       v[2]=0;
-#ifdef HASH_KEY_128_BIT
       v[3]=0;
-#endif
+      v[4]=0;
+      v[5]=0;
     }
-    HashKey32(unsigned int v0,unsigned int v1,unsigned int v2, unsigned int v3)
+    HashKey32(unsigned int v0,unsigned int v1,unsigned int v2, unsigned int v3,
+	      unsigned int v4, unsigned int v5)
     {
-      v[0]=v0; v[1]=v1; v[2]=v2; 
-#ifdef HASH_KEY_128_BIT
-      v[3]=v3;
-#endif
+      v[0]=v0; v[1]=v1; v[2]=v2; v[3]=v3; v[4]=v4; v[5]=v5; 
     }
 
     bool isSameBoard(const HashKey32& key) const
     {
-      return (v[0] == key.v[0])
-	&& (v[1] == key.v[1]);
+      return (v[0] == key.v[0]) && (v[1] == key.v[1])
+	// v[2] ¤Ï¶ğÂæ
+	&& (v[3] == key.v[3])
+	&& (v[4] == key.v[4])
+	&& (v[5] == key.v[5])
+	;
     }
 
 
     HashKey32& operator+=(const HashKey32& r)
     {
-      v[0] += r.v[0];      v[1] += r.v[1];      v[2] += r.v[2];
-#ifdef HASH_KEY_128_BIT
-      v[3] += r.v[3];
-#endif
+      v[0] += r.v[0];   v[1] += r.v[1]; v[2] += r.v[2];
+      v[3] += r.v[3];	v[4] += r.v[4]; v[5] += r.v[5];
       return *this;
     }
     HashKey32& operator-=(const HashKey32& r)
     {
-      v[0] -= r.v[0];      v[1] -= r.v[1];      v[2] -= r.v[2];
-#ifdef HASH_KEY_128_BIT
-      v[3] -= r.v[3];
-#endif
+      v[0] -= r.v[0];   v[1] -= r.v[1]; v[2] -= r.v[2];
+      v[3] -= r.v[3];	v[4] -= r.v[4]; v[5] -= r.v[5];
       return *this;
     }
 
     PieceStand blackStand() const { return PieceStand(v[2]); }
       
-   void changeTurn() { v[0]^=1; }
+    void changeTurn() { v[0]^=1; }
     void setPlayer(Player p) { 
       /**
-       * set$B$5$l$F$$$J$$>u67$G$@$1;H$&$Y$7!%(B
+       * set¤µ¤ì¤Æ¤¤¤Ê¤¤¾õ¶·¤Ç¤À¤±»È¤¦¤Ù¤·¡¥
        */
       assert((v[0]&1)==0);
       v[0] |= playerToIndex(p); 
@@ -87,39 +78,38 @@ namespace osl
     {
       return static_cast<int>(v[0] & 1) == playerToIndex(p);
     }
-     unsigned int value(int i) const { return v[i]; }
-     void setValue(int i,unsigned int val) { v[i]=val; }
-     int size() const{
-#ifdef HASH_KEY_128_BIT
-       return 4;
-#else
-       return 3;
-#endif
-     }
+    size_t value(unsigned int i) const 
+    {
+      assert(i<v.capacity()); 
+      return v[i]; 
+    }
+    void setValue(int i,unsigned int val) { v[i]=val; }
+    size_t size() const
+    {
+      return v.capacity();
+    }
 
   };
 
-  inline bool operator==(const HashKey32& l,const HashKey32& r){
+  inline bool operator==(const HashKey32& l,const HashKey32& r)
+  {
     return (l.value(0)==r.value(0))
       && (l.value(1)==r.value(1))
       && (l.value(2)==r.value(2))
-#ifdef HASH_KEY_128_BIT
       && (l.value(3)==r.value(3))
-#endif
-      ;
+      && (l.value(4)==r.value(4))
+      && (l.value(5)==r.value(5));
   }
-  inline bool operator<(const HashKey32& l,const HashKey32& r){
-#ifdef HASH_KEY_128_BIT
-    const int maxid = 3;
-#else
-    const int maxid = 2;
-#endif    
-    for (int i=0; i<maxid; ++i)
-      if (l.value(i)!=r.value(i))
-	return l.value(i)<r.value(i);
-    return l.value(maxid)<r.value(maxid);
+  inline bool operator<(const HashKey32& l,const HashKey32& r)
+  {
+    const size_t capacity = l.size();
+    for (size_t i=0; i<capacity-1; ++i)
+      if (l.value(i) != r.value(i))
+	return l.value(i) < r.value(i);
+    return l.value(capacity-1) < r.value(capacity-1);
   }
-  inline bool operator!=(const HashKey32& h1,const HashKey32& h2){
+  inline bool operator!=(const HashKey32& h1,const HashKey32& h2)
+  {
     return !(h1==h2);
   }
 }

@@ -36,9 +36,7 @@ void osl::checkmate::ArrayCheckHashTable::confirmNoVisitedRecords() const
       int curVisited = b.colleagues.confirmNoVisitedRecords();
       if (curVisited)
 	std::cerr << b.v0 
-#ifdef HASH_KEY_128_BIT
 		  << " " << b.v3 
-#endif
 		  << "\n";
       visited += curVisited;
     }

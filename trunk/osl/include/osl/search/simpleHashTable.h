@@ -5,6 +5,7 @@
 
 #include "osl/search/searchTable.h"
 #include <boost/scoped_ptr.hpp>
+#include <stdexcept>
 
 namespace osl
 {
@@ -15,7 +16,12 @@ namespace osl
   {
     struct SimpleHashRecord;
     struct QuiescenceRecord;
-    struct TableFull {};
+    struct TableFull : std::runtime_error
+    {
+      TableFull() : std::runtime_error("table full")
+      {
+      }
+    };
     /**
      * 基本的な hash table
      * とりあえず g++ (SGI STL) の hash_map を使って実装

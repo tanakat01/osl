@@ -130,7 +130,7 @@ void simpleHashTableTest::testCapacity() {
   
   for (unsigned int i=1; i<=capacity*5; ++i)
   {
-    const HashKey k(i,2,3,4);
+    const HashKey k(i,2,3,4,5,6);
     const int limit = i;
     // const int value = i*2;
     if (table.size() < capacity)
@@ -138,6 +138,7 @@ void simpleHashTableTest::testCapacity() {
       SimpleHashRecord *r = table.allocate(k, limit);
       CPPUNIT_ASSERT_EQUAL(i, table.size());
       const SimpleHashRecord *record = table.find(k);
+      // std::cerr << r << " " << record << "\n";
       CPPUNIT_ASSERT_EQUAL(const_cast<const SimpleHashRecord*>(r), record);
     }
     else 

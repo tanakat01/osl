@@ -2,11 +2,17 @@
 #define _REAL_TIME_H
 #include "osl/stl/string.h"
 #include <sys/time.h>
+#include <stdexcept>
 #include <cassert>
 
 namespace osl
 {
-  struct NoMoreTime {};
+  struct NoMoreTime : std::runtime_error
+  {
+    NoMoreTime() : std::runtime_error("time limit over")
+    {
+    }
+  };
   class RealTime
   {
     timeval end;

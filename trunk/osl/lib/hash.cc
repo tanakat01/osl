@@ -5,13 +5,17 @@
 
 namespace osl
 {
+  BOOST_STATIC_ASSERT(sizeof(HashKey) >= sizeof(int)*4);
   static boost::mt11213b mtRandom;
   const HashGenTable hashGenTable;
 
   std::ostream& operator<<(std::ostream& os,const osl::HashKey& h){
-    os << std::setfill('0') << std::setbase(16) << std::setw(8);
-    for (int i=0; i<h.size(); ++i)
-      os << ':' << h.value(i);
+    for (size_t i=0; i<h.size(); ++i)
+    {
+      os << ':' 
+	 << std::setfill('0') << std::setbase(16) << std::setw(8)
+	 << h.value(i);
+    }
     return os << ':' << std::setbase(10);
   }
 } // namespace osl
@@ -56,24 +60,14 @@ newHashWithMove(Move move) const
   return ret;
 }
   
-static long myRandom(){
-#if 0
-  // !!!!!DANGER!!!!!
-  // This function causes hash collision in Opteron.
-  // (test/checkmate/oracleProverTest)
-  long ret=0u;
-  for(int i=0;i<32;i++)
-    ret^=(long)(osl::mtRandom()<<i);
-  return ret;
-#else
-#  if 1
+static long myRandom()
+{
+#if 1
   return osl::mtRandom();
-# else
+#else
   return random();
-#  endif
 #endif
 }
-
 
 void osl::HashKey::
 setRandom()
@@ -86,9 +80,9 @@ setRandom()
   setValue(0,((unsigned int)myRandom() & (~1))); // 下位一ビットは手番用途に開けておく
   setValue(1,(unsigned int)myRandom()); 
   setValue(2,0);			// reserved for PieceStand
-#ifdef HASH_KEY_128_BIT
   setValue(3,(unsigned int)myRandom());
-#endif
+  setValue(4,(unsigned int)myRandom());
+  setValue(5,(unsigned int)myRandom());
 #endif
 }
 
@@ -106,7 +100,7 @@ osl::HashGenTable::HashGenTable()
 	{
 	  PieceStand stand;
 	  stand.add(pj);
-	  hashKey[i][j] = HashKey(0,0,stand.getFlags(),0);
+	  hashKey[i][j] = HashKey(0,0,stand.getFlags(),0,0,0);
 	}
       }
       else

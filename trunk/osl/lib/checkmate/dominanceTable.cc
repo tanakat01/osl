@@ -17,7 +17,7 @@ namespace osl
 #ifdef USE_HASHKEY64
     struct BoardKey
     {
-      CArray<unsigned int,1> v;
+      CArray<unsigned long long int,1> v;
       BoardKey(const HashKey& key)
       {
 	v[0] = key.value(0);
@@ -30,17 +30,24 @@ namespace osl
 #else
     struct BoardKey
     {
-      CArray<unsigned int,2> v;
+      CArray<unsigned int,5> v;
       BoardKey(const HashKey& key)
       {
 	v[0] = key.value(0);
 	v[1] = key.value(1);
+	v[2] = key.value(3);	// ここで一つずれる
+	v[3] = key.value(4);
+	v[4] = key.value(5);
       }
     };
     inline bool operator==(const BoardKey& l, const BoardKey& r)
     {
       return (l.v[0] == r.v[0]) 
-	  && (l.v[1] == r.v[1]);
+	&& (l.v[1] == r.v[1])
+	&& (l.v[2] == r.v[2])
+	&& (l.v[3] == r.v[3])
+	&& (l.v[4] == r.v[4])
+	;
     }
 #endif
   } // namespace checkmate
@@ -136,10 +143,8 @@ DominanceTable::confirmNoVisitedRecords() const
     const int curVisited = p->second.confirmNoVisitedRecords();
     if (curVisited)
       std::cerr << p->first.v[0] 
-#ifdef HASH_KEY_128_BIT
-		  << " " << p->first.v[1] 
-#endif
-		  << "\n";
+		<< " " << p->first.v[1] 
+		<< "\n";
     visited += curVisited;
   }
   if (visited)
