@@ -32,7 +32,9 @@ namespace osl
 #endif
       );
     void setRandom();
-    
+    void xorPlayer(Player p) {
+      v[0]^=static_cast<unsigned int>(p);
+    }
     HashKey& operator+=(const HashKey& r){
       v[0] += r.v[0];
       v[1] += r.v[1];
@@ -113,7 +115,7 @@ namespace osl
 	hashGenTable.addHashKey(v,getPosition(p),getPtypeO(p));
       }
     }
-    v.v[0]^=static_cast<unsigned int>(state.getTurn());
+    v.xorPlayer(state.getTurn());
     return v;
   }
 } // namespace osl
