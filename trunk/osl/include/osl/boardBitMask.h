@@ -5,6 +5,7 @@
 #include "osl/position.h"
 #include "osl/board.h"
 #include "osl/carray.h"
+#include "osl/carray2d.h"
 #include <iosfwd>
 #define USE_XMM
 namespace osl{
@@ -132,12 +133,12 @@ namespace osl{
      * lanceに関しては作らなくても良いかも
      * lanceBetweenMask[from][to] が non all 0 なら黒からの利きがある
      */
-    CArray<CArray<BoardBitMask, POSITION_SIZE>,POSITION_SIZE> rookBetweenMask;
+    CArray2d<BoardBitMask,POSITION_SIZE,POSITION_SIZE> rookBetweenMask;
     /**
      *
      */
-    CArray<CArray<BoardBitMask, POSITION_SIZE>,POSITION_SIZE> lanceBetweenMask;
-    CArray<CArray<BoardBitMask, POSITION_SIZE>,POSITION_SIZE> bishopBetweenMask;
+    CArray2d<BoardBitMask, POSITION_SIZE,POSITION_SIZE> lanceBetweenMask;
+    CArray2d<BoardBitMask, POSITION_SIZE,POSITION_SIZE> bishopBetweenMask;
   private:
     void initMaskOfPosition();
     void initBetweenMask();

@@ -522,12 +522,22 @@ namespace osl{
   enum EffectContent{
   };
   
+  /**
+   * 短い利きがあるか，間がemptyなら長い利きがある
+   */
   inline bool hasEffect(EffectContent eval){
     return static_cast<int>(eval)!=0;
   }
+  /**
+   * 短い利きがある．長い利きの隣も含む
+   */
   inline bool hasDirectEffect(EffectContent eval){
     return (static_cast<int>(eval)&1)!=0;
   }
+  /**
+   * 返り値が0なら長い利きがない, あるいは方向は長い利きだが隣
+   * 0以外なら辿るのに必要なoffset
+   */
   inline Offset effectOffset(EffectContent eval){
     return static_cast<Offset>(static_cast<int>(eval)>>1);
   }
