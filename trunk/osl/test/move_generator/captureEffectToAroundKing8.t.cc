@@ -42,14 +42,14 @@ public:
       MoveVector moves;
       Store store(moves);
       CaptureEffectToAroundKing8<BLACK>::generate<>(state, store);
-      CPPUNIT_ASSERT_EQUAL(3ul, moves.size());
+      CPPUNIT_ASSERT_EQUAL((size_t)3u, moves.size());
     }
 
     {
       MoveVector moves;
       Store store(moves);
       CaptureEffectToAroundKing8<WHITE>::generate<>(state, store);
-      CPPUNIT_ASSERT_EQUAL(3ul, moves.size());
+      CPPUNIT_ASSERT_EQUAL((size_t)3u, moves.size());
     }
   }
 };

@@ -42,14 +42,14 @@ testSimple0()
     MoveVector moves;
     Store store(moves);
     OpenKingRoad<BLACK>::generate<>(state, store);
-    CPPUNIT_ASSERT_EQUAL(11ul, moves.size());
+    CPPUNIT_ASSERT_EQUAL((size_t)11u, moves.size());
   }
 
   {
     MoveVector moves;
     Store store(moves);
     OpenKingRoad<WHITE>::generate<>(state, store);
-    CPPUNIT_ASSERT_EQUAL(5ul, moves.size());
+    CPPUNIT_ASSERT_EQUAL((size_t)5u, moves.size());
   }
   
 }

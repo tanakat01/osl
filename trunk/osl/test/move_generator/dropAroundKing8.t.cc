@@ -39,14 +39,14 @@ public:
       MoveVector moves;
       Store store(moves);
       DropAroundKing8<BLACK>::generate<>(state, store);
-      CPPUNIT_ASSERT_EQUAL(8ul, moves.size());
+      CPPUNIT_ASSERT_EQUAL((size_t)8u, moves.size());
     }
 
     {
       MoveVector moves;
       Store store(moves);
       DropAroundKing8<WHITE>::generate<>(state, store);
-      CPPUNIT_ASSERT_EQUAL(35ul, moves.size());
+      CPPUNIT_ASSERT_EQUAL((size_t)35u, moves.size());
     }
   }
 };
