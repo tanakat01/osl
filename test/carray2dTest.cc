@@ -55,14 +55,8 @@ void CArray2dTest::testExhaustive()
     {
       for (size_t i2=0; i2<c1; ++i2)
       {
-	if (isShortTest && (i2 % 3))
-	  continue;
-	  
 	for (size_t j2=0; j2<c2; ++j2)
 	{
-	  if (isShortTest && (j2 % 5))
-	    continue;
-
 	  if ((i==i2) && (j == j2))
 	  {
 	    CPPUNIT_ASSERT_EQUAL(a(i,j), c(i2,j2));
@@ -111,8 +105,12 @@ void CArray2dTest::testExhaustiveEnum()
     {
       for (size_t i2=0; i2<c1; ++i2)
       {
+	if (isShortTest && (i2 % 3))
+	  continue;
 	for (size_t j2=0; j2<c2; ++j2)
 	{
+	  if (isShortTest && (j2 % 5))
+	    continue;
 	  if ((i==i2) && (j == j2))
 	  {
 	    CPPUNIT_ASSERT_EQUAL(a(i,j), c(i2,j2));

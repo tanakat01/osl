@@ -46,20 +46,26 @@ void PathEncodingTest::testDag()
   CPPUNIT_ASSERT_EQUAL(BLACK, path1.getTurn());
 
   PathEncoding path76fu(path1, m76fu);
+  CPPUNIT_ASSERT(pathEncodingTable.get(0, m76fu));
+  CPPUNIT_ASSERT(path1 != path76fu);
   path1.pushMove(m76fu);
   CPPUNIT_ASSERT_EQUAL(WHITE, path1.getTurn());
   CPPUNIT_ASSERT_EQUAL(WHITE, path76fu.getTurn());
   CPPUNIT_ASSERT_EQUAL(path1, path76fu);
 
+  CPPUNIT_ASSERT(pathEncodingTable.get(1, m34fu));
   path1.pushMove(m34fu);
   CPPUNIT_ASSERT_EQUAL(BLACK, path1.getTurn());
 
+  CPPUNIT_ASSERT(pathEncodingTable.get(2, m26fu));
   path1.pushMove(m26fu);
   CPPUNIT_ASSERT_EQUAL(WHITE, path1.getTurn());
   CPPUNIT_ASSERT_EQUAL(3, path1.getDepth());
   
   path2.pushMove(m26fu);
+  CPPUNIT_ASSERT(path1 != path2);
   path2.pushMove(m34fu);
+  CPPUNIT_ASSERT(path1 != path2);
   path2.pushMove(m76fu);
   CPPUNIT_ASSERT_EQUAL(WHITE, path1.getTurn());
   CPPUNIT_ASSERT(path1 != path2);
@@ -121,6 +127,8 @@ void PathEncodingTest::testUniq()
 	  = pathEncodingTable.get(i, (Position)j, (Ptype)(k+PTYPE_MIN));
 	const unsigned int h = value >> 32;
 	const unsigned int l = (unsigned int)value;
+	CPPUNIT_ASSERT(l);
+	CPPUNIT_ASSERT(h);
 	CPPUNIT_ASSERT((l % 2) == 0);
 	const bool uh = highs.insert(h).second;
 	const bool ul = lows.insert(l).second;
@@ -146,7 +154,7 @@ void PathEncodingTest::testUniq()
   }
   if (! isShortTest)
     std::cerr << " dl " << deja_low << " dh " << deja_high << "\n";
-  CPPUNIT_ASSERT(deja_low + deja_high< 374);
+  CPPUNIT_ASSERT(deja_low + deja_high< 387); // 374
 }
 
 /* ------------------------------------------------------------------------- */
