@@ -3,7 +3,7 @@
  CXX      = g++
 # CXX = icc
 #
-# DEBUG = true
+ DEBUG = true
 
 OSL_ADD_INCLUDE_DIR=../include
 OSL_INCLUDE_DIR=$(OSL_ADD_INCLUDE_DIR)/osl
@@ -40,6 +40,10 @@ evalPiece : evalPiece.o
 
 kisenRead : kisenRead.o
 	$(CXX) $(L_FLAGS) -o $@ kisenRead.o $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a 
+
+sente : sente.o
+	$(CXX) $(L_FLAGS) -o $@ sente.o $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a 
+
 
 clean: 
 	rm -f core *.o $(PROGNAME) nohup.out
