@@ -14,14 +14,14 @@ namespace osl{
     }
   };
 
-  template<Ptype Type,class U>
+  template<Ptype T,class U>
   // static assertでUが
   struct PtypeList{
     /** concept checkで書いた方が良いかも */
     BOOST_STATIC_ASSERT(sizeof(typename U::basePtype));
     /** check用 */
     typedef Ptype basePtype;
-    static const Ptype value=Type;
+    static const Ptype value=T;
     typedef U Tail;
     static void show(std::ostream& os){
       os << "(" << value << " ";
@@ -59,7 +59,97 @@ namespace osl{
  PtypeList<T1,PTYPELIST_15(T2,T3,T4,T5,T6,T7,T8,T9,T10,T11,T12,T13,T14,T15,T16) >
 
   typedef PTYPELIST_16(PTYPE_EMPTY,PTYPE_EDGE,PPAWN,PLANCE,PKNIGHT,PSILVER,PBISHOP,PROOK,GOLD,KING,PAWN,LANCE,KNIGHT,SILVER,BISHOP,ROOK) PtypeListAll;
+
+
+
+#if 0
+  /**
+   * 条件を満たすPtypeだけを残すfilter
+   */
+  template<class PTList,template<Ptype> class PtypeToBool> struct PtypeListFilter;
+
+  template<template<Ptype> class PtypeToBool> 
+  struct PtypeListFilter<NullPtype,PtypeToBool>{
+    typedef NullPtype Result;
+  };
+
+  template<Ptype T,class U,bool isBasic,template<Ptype> class PtypeToBool>  struct PtypeListFilterSub;
+
+  template<Ptype T,class U,template<Ptype> class PtypeToBool>
+  struct PtypeListFilterSub<T,U,true,PtypeToBool>{
+    typedef PtypeList<T,typename PtypeListFilter<U,PtypeToBool>::Result> Result;
+  };
   
+  template<Ptype T,class U,template<Ptype> class PtypeToBool>
+  struct PtypeListFilterSub<T,U,false,PtypeToBool>{
+    typedef typename PtypeListFilter<U,PtypeToBool>::Result Result;
+  };
+
+  template<Ptype T,class U,template<Ptype> class PtypeToBool >
+  struct PtypeListFilter< PtypeList<T,U>,PtypeToBool>{
+    typedef typename PtypeListFilterSub<T,U,PtypeToBool<T>::value,PtypeToBool>::Result Result;
+  };
+  
+  /**
+   * basicなものだけ 
+   */
+  template<Ptype T>
+  struct CheckIsBasic{
+    static const bool value=PtypeTraits<T>::isBasic;
+  };
+  
+  typedef PtypeListFilter<PtypeListAll,CheckIsBasic>::Result PtypeListIsBasic;
+#else
+  /**
+   * 条件を満たすPtypeだけを残すfilter
+   */
+  template<class PTList,class  PtypeToBool> struct PtypeListFilter;
+
+  template<class  PtypeToBool> 
+  struct PtypeListFilter<NullPtype,PtypeToBool>{
+    typedef NullPtype Result;
+  };
+
+  template<Ptype T,class U,bool isBasic,class  PtypeToBool>  struct PtypeListFilterSub;
+
+  template<Ptype T,class U,class  PtypeToBool>
+  struct PtypeListFilterSub<T,U,true,PtypeToBool>{
+    typedef PtypeList<T,typename PtypeListFilter<U,PtypeToBool>::Result> Result;
+  };
+  
+  template<Ptype T,class U,class  PtypeToBool>
+  struct PtypeListFilterSub<T,U,false,PtypeToBool>{
+    typedef typename PtypeListFilter<U,PtypeToBool>::Result Result;
+  };
+
+  template<Ptype T,class U,class  PtypeToBool >
+  struct PtypeListFilter< PtypeList<T,U>,PtypeToBool>{
+    typedef typename PtypeListFilterSub<T,U,PtypeToBool::template Inner<T>::value,PtypeToBool>::Result Result;
+  };
+  
+  /**
+   * basicなものだけ 
+   */
+  struct CheckIsBasic{
+    template<Ptype T>
+    struct Inner{
+      static const bool value=PtypeTraits<T>::isBasic;
+    };
+  };
+  
+  typedef PtypeListFilter<PtypeListAll,CheckIsBasic>::Result PtypeListIsBasic;
+  /**
+   * moveMaskを持つ
+   */
+  template<unsigned int moveMask>
+  struct CheckHasMoveMask{
+    template<Ptype T>
+    struct Inner{
+      static const bool value=(PtypeTraits<T>::moveMask & moveMask)!=0;
+    };
+  };
+
+#endif
 
 };
 
