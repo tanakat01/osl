@@ -88,9 +88,9 @@ visitQuiescence(const HashKey& key, int id,
   writer->showNodeQuiescence(key.turn(), record, 0, LogWriter::NORMAL);
 
   const QuiescenceRecord& qrecord = record->qrecord;
-  for (size_t i=0; i<qrecord.moves.size(); ++i)
+  for (size_t i=0; i<qrecord.moves().size(); ++i)
   {
-    const Move move = qrecord.moves[i];
+    const Move move = qrecord.moves()[i];
     assert(key.isPlayerOfTurn(BLACK)
 	   == (move.player() == BLACK));
     const HashKey newKey = key.newHashWithMove(move);

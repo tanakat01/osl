@@ -155,7 +155,7 @@ namespace osl
       template <bool has_record, class TYPE> inline
       bool isRecorded(QuiescenceRecord *record, TYPE type)
       {
-	return has_record && record->flags.isGenerated(type);
+	return has_record && record->cacheFlags().isGenerated(type);
       }
       template <bool has_record, class TYPE> inline
       void recordGeneration(QuiescenceRecord *record, TYPE type, 

@@ -12,7 +12,6 @@
 #include "osl/move_generator/promote.h"
 #include "osl/move_action/store.h"
 #include "osl/hash/hashCollision.h"
-#include "osl/container/moveVector.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/effect_util/effectUtil.h"
@@ -283,8 +282,8 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
 				  cur_val, move);
 	  else
 	  {
-	    assert((record->lower_depth < depth())
-		   || EvalTraits<P>::notLessThan(cur_val, record->lower_bound));
+	    assert((record->lowerDepth() < depth())
+		   || EvalTraits<P>::notLessThan(cur_val, record->lowerBound()));
 	    record->setLowerBound(depth(), cur_val, move);
 	  }
 	}
@@ -347,8 +346,7 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
     {      
       const int result = (base_t::winValue(alt(P))/2) & (~1); // TODO:パスすると詰の値
       assert(checkmate_move.isValid());
-      record->static_value = result;
-      record->static_value_type = QuiescenceRecord::EXACT;
+      record->setStaticValue(QuiescenceRecord::EXACT, result);
       return result;
     }
   }
@@ -356,21 +354,20 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
 
   if (has_record)
   {
-    if (record->static_value_type == QuiescenceRecord::EXACT)
-      return record->static_value;
-    if ((record->static_value_type == QuiescenceRecord::UPPER_BOUND)
-	&& EvalTraits<P>::betterThan(alpha, record->static_value))
-      return record->static_value;
+    if (record->staticValueType() == QuiescenceRecord::EXACT)
+      return record->staticValue();
+    if ((record->staticValueType() == QuiescenceRecord::UPPER_BOUND)
+	&& EvalTraits<P>::betterThan(alpha, record->staticValue()))
+      return record->staticValue();
   }
   const int eval_alpha = alpha;
   const int result = staticValueWithThreat<P>(ev, eval_alpha);
   if (has_record)
   {
-    record->static_value = result;
-    record->static_value_type 
-      = EvalTraits<P>::notLessThan(eval_alpha, result) 
-      ? QuiescenceRecord::UPPER_BOUND
-      : QuiescenceRecord::EXACT;
+    record->setStaticValue(EvalTraits<P>::notLessThan(eval_alpha, result) 
+			   ? QuiescenceRecord::UPPER_BOUND
+			   : QuiescenceRecord::EXACT,
+			   result);
   }
   return result;
 }
@@ -409,11 +406,7 @@ recordGeneration(QuiescenceRecord *record, MOVE_TYPE type,
 {
   if (has_record)
   {
-    assert(! record->flags.isGenerated(type));
-    record->flags.recordGeneration(type);
-    record->moves.reserve(moves.size());
-    record->moves.insert(record->moves.end(), 
-			 moves.begin(), moves.end());
+    record->addMoves(type, moves);
   }
 }
 
@@ -433,20 +426,20 @@ searchMain(QuiescenceRecord *record,
   int cur_val = base_t::winValue(alt(P));
   if (has_record)
   {
-    if (record->lower_depth >= depth())
+    if (record->lowerDepth() >= depth())
     {
-      if (EvalTraits<P>::notLessThan(record->lower_bound, cur_val))
+      if (EvalTraits<P>::notLessThan(record->lowerBound(), cur_val))
       {
-	cur_val = record->lower_bound;
-	if (EvalTraits<P>::notLessThan(record->lower_bound, alpha))
+	cur_val = record->lowerBound();
+	if (EvalTraits<P>::notLessThan(record->lowerBound(), alpha))
 	{
-	  alpha  = record->lower_bound;
-	  if (EvalTraits<P>::notLessThan(record->lower_bound, beta))
+	  alpha  = record->lowerBound();
+	  if (EvalTraits<P>::notLessThan(record->lowerBound(), beta))
 	  {
 #ifndef NDEBUG
 	    ratio.add(true);
 #endif
-	    return record->lower_bound;
+	    return record->lowerBound();
 	  }
 	}
       }
@@ -466,17 +459,17 @@ searchMain(QuiescenceRecord *record,
       return result;
     }
 #endif
-    if (record->upper_depth >= depth())
+    if (record->upperDepth() >= depth())
     {
-      if (EvalTraits<P>::notLessThan(beta, record->upper_bound))
+      if (EvalTraits<P>::notLessThan(beta, record->upperBound()))
       {
-	beta = record->upper_bound;
-	if (EvalTraits<P>::notLessThan(alpha, record->upper_bound))
+	beta = record->upperBound();
+	if (EvalTraits<P>::notLessThan(alpha, record->upperBound()))
 	{
 #ifndef NDEBUG
 	  ratio.add(true);
 #endif
-	  return record->upper_bound;
+	  return record->upperBound();
 	}
       }
     }
@@ -495,7 +488,7 @@ searchMain(QuiescenceRecord *record,
 	(record, QuiescenceFlags::ESCAPE))
     {
       examineMoves<P,has_record,false,ESCAPE>
-	(record, cur_val, &*(record->moves.begin()),&*(record->moves.end()),
+	(record, cur_val, &*(record->moves().begin()),&*(record->moves().end()),
 	 alpha, beta, ev);
     }
     else
@@ -531,9 +524,9 @@ searchMain(QuiescenceRecord *record,
       alpha = cur_val;
       if (has_record)
       {
-	assert((record->lower_depth < depth())
-	       || EvalTraits<P>::notLessThan(cur_val, record->lower_bound));
-	record->setLowerBound(depth(), cur_val, record->bestMove);
+	assert((record->lowerDepth() < depth())
+	       || EvalTraits<P>::notLessThan(cur_val, record->lowerBound()));
+	record->setLowerBound(depth(), cur_val, record->bestMove());
       }
       if (EvalTraits<P>::notLessThan(cur_val, beta))
 	return cur_val;
@@ -547,28 +540,28 @@ searchMain(QuiescenceRecord *record,
   Piece last_capture_piece = Piece::EMPTY();
   if (has_record)
   {
-    if (! record->bestMove.isPass())
+    if (! record->bestMove().isPass())
     {
-      if (! state.template isAlmostValidMove<false>(record->bestMove))
+      if (! state.template isAlmostValidMove<false>(record->bestMove()))
 	throw hash::HashCollision();
       
       assert(moves.empty());
-      moves.push_back(record->bestMove);
+      moves.push_back(record->bestMove());
       if (examineMoves<P,has_record,false,UNKNOWN>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
 	return cur_val;
       moves.clear();
-      last_capture_piece = state.getPieceOnBoard(record->bestMove.to());
+      last_capture_piece = state.getPieceOnBoard(record->bestMove().to());
     }
     if (examineMoves<P,has_record,false,UNKNOWN>
 	(record, cur_val, 
-	 &*(record->moves.begin()),&*(record->moves.end()), alpha, beta, ev))
+	 &*(record->moves().begin()),&*(record->moves().end()), alpha, beta, ev))
       return cur_val;
   }
   
   // TakeBack 優先
   assert(moves.empty());
-  if (((! has_record) || record->moves.empty())
+  if (((! has_record) || record->moves().empty())
       && (! last_to.isPieceStand()))
   {
     last_capture_piece = state.getPieceOnBoard(last_to);

@@ -5,6 +5,7 @@
 
 #include "osl/ptype.h"
 #include "osl/move.h"
+#include "osl/container/moveVector.h"
 #include "osl/stl/vector.h"
 namespace osl
 {
@@ -54,27 +55,30 @@ namespace osl
     /**
      * QuiescenceSearch で表に保存するデータ
      */
-    struct QuiescenceRecord
+    class QuiescenceRecord
     {
+    public:
       enum StaticValueType { UNKOWN, UPPER_BOUND, EXACT };
-
+    private:
       int upper_bound, lower_bound;
-      vector<Move> moves;
+      vector<Move> move_cache;
       QuiescenceFlags flags;
-      Move bestMove;
+      Move best_move;
       int static_value;
       /** upper_bound, lower_bound を探索した深さ */
       char upper_depth, lower_depth;
       char static_value_type;
+    public:
       /**  oracle を試した数 */
       unsigned short oracle_age_castle, oracle_age_lastmove;
       unsigned short oracle_age_castle_after_pass;
+
       /**
        * 使えない深さ.
        * CAVEAT: -1 だと王手延長で depth が-1になった時にはまる
        */
       enum { InitialDepth = -128, };
-      QuiescenceRecord () : bestMove(Move::PASS()), 
+      QuiescenceRecord () : best_move(Move::PASS()), 
 			    upper_depth(InitialDepth), lower_depth(InitialDepth),
 			    static_value_type(UNKOWN), 
 			    oracle_age_castle(0), oracle_age_lastmove(0),
@@ -83,18 +87,23 @@ namespace osl
       }
       void clear()
       {
-	moves.clear();
+	move_cache.clear();
 	flags.clear();
 	upper_depth = InitialDepth;
 	lower_depth = InitialDepth;
       }
-      void setLowerBound(int depth, int bound, Move bestMove)
+      void setStaticValue(StaticValueType type, int value)
+      {
+	static_value_type = type;
+	static_value = value;
+      }
+      void setLowerBound(int depth, int bound, Move best_move)
       {
 	if (depth >= lower_depth)
 	{
 	  lower_depth = depth;
 	  lower_bound = bound;
-	  this->bestMove = bestMove;
+	  this->best_move = best_move;
 	}
       }
       void setUpperBound(int depth, int bound)
@@ -105,6 +114,27 @@ namespace osl
 	  upper_bound = bound;
 	}
       }
+      template <class MOVE_TYPE>
+      void addMoves(MOVE_TYPE type, const MoveVector& new_moves)
+      {
+	assert(! flags.isGenerated(type));
+	flags.recordGeneration(type);
+	move_cache.reserve(move_cache.size()+new_moves.size());
+	move_cache.insert(move_cache.end(), 
+			  new_moves.begin(), new_moves.end());
+      }
+
+      int staticValue() const { return static_value; }
+      StaticValueType staticValueType() const { 
+	return static_cast<StaticValueType>(static_value_type); 
+      }
+      int upperDepth() const { return upper_depth; }
+      int lowerDepth() const { return lower_depth; }
+      int upperBound() const { return upper_bound; }
+      int lowerBound() const { return lower_bound; }
+      const Move bestMove() const { return best_move; }
+      const vector<Move>& moves() const { return move_cache; }
+      QuiescenceFlags cacheFlags() const { return flags; }
     };
     
   } // namespace search
