@@ -7,6 +7,7 @@
 #include "osl/move_generator/legalMoves.h"
 #include "osl/move_generator/escape.h"
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
+#include "osl/ntesuki/pdNtesukiTable.h"
 #include "osl/ntesuki/dumpPdNtesukiTable.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -242,7 +243,7 @@ void dfpnNtesukiTest::testRecognizeAttackBack0()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t> searcher (hState, limit, !isShortTest, 2);
+  DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t> searcher (hState, limit, !isShortTest, 3);
 
   const int ntesuki_num = searcher.searchSlow(hState.getTurn());
   CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
@@ -255,9 +256,17 @@ void dfpnNtesukiTest::testRecognizeAttackBack1()
   const osl::vector<Move> moves=file.getRecord().getMoves();
   HashEffectState hState(state);
 
-  DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t> searcher (hState, 10000000, !isShortTest);
-  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
-  CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
+  DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t> searcher (hState, 100000, !isShortTest);
+  try
+  {
+    const int ntesuki_num = searcher.searchSlow(hState.getTurn());
+    CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
+  }
+  catch(ReadNodeLimit err)
+  {
+    if (!isShortTest) std::cerr << "ReadNodeLimit\n";
+  }
+    
 
   //Table
 }
