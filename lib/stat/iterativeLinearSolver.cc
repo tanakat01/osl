@@ -28,7 +28,7 @@ namespace osl
     template < class Matrix, class Vector, class Preconditioner, class Real >
     int 
     CG(const Matrix &A, Vector &x, const Vector &b,
-       const Preconditioner &M, int &max_iter, Real &tol);
+       const Preconditioner &M, int &max_iter, Real &tol, bool verbose);
 
     template < class Matrix, class Vector, class Preconditioner, class Real >
     int 
@@ -93,7 +93,8 @@ IterativeLinearSolver::~IterativeLinearSolver()
 // MANIPULATORS
 int osl::stat::
 IterativeLinearSolver::solve_by_CG(const valarray_t& b, valarray_t& x,
-				   int *iterated, double *tol_achieved)
+				   int *iterated, double *tol_achieved,
+				   bool verbose)
 {
   if (m_dim != b.size())
   {
@@ -114,7 +115,7 @@ IterativeLinearSolver::solve_by_CG(const valarray_t& b, valarray_t& x,
 
   double tolerance = m_tolerance;
   int max_iteration = m_max_iteration;
-  const int result = CG(A_proxy, x, b, M, max_iteration, tolerance);
+  const int result = CG(A_proxy, x, b, M, max_iteration, tolerance, verbose);
   if (tol_achieved)
     *tol_achieved = tolerance;
   if (iterated)
@@ -124,7 +125,8 @@ IterativeLinearSolver::solve_by_CG(const valarray_t& b, valarray_t& x,
 
 int osl::stat::
 IterativeLinearSolver::solve_by_BiCGSTAB(const valarray_t& b, valarray_t& x,
-					 int *iterated, double *tol_achieved, bool verbose)
+					 int *iterated, double *tol_achieved,
+					 bool verbose)
 {
   if (m_dim != b.size())
   {
@@ -145,7 +147,8 @@ IterativeLinearSolver::solve_by_BiCGSTAB(const valarray_t& b, valarray_t& x,
 
   double tolerance = m_tolerance;
   int max_iteration = m_max_iteration;
-  const int result = BiCGSTAB(A_proxy, x, b, M, max_iteration, tolerance, verbose);
+  const int result
+    = BiCGSTAB(A_proxy, x, b, M, max_iteration, tolerance, verbose);
   if (tol_achieved)
     *tol_achieved = tolerance;
   if (iterated)
@@ -201,7 +204,7 @@ namespace
 template < class Matrix, class Vector, class Preconditioner, class Real >
 int osl::stat::
 CG(const Matrix &A, Vector &x, const Vector &b,
-   const Preconditioner &M, int &max_iter, Real &tol)
+   const Preconditioner &M, int &max_iter, Real &tol, bool verbose)
 {
   Real resid;
   Vector p(b.size()), z(b.size()), q(b.size());
@@ -220,7 +223,8 @@ CG(const Matrix &A, Vector &x, const Vector &b,
   }
 
   for (int i = 1; i <= max_iter; i++) {
-    std::cerr << "(" << i << ") " << resid << "\n";
+    if (verbose)
+      std::cerr << "(" << i << ") " << resid << "\n";
     M.solve(r, z);
     rho = dot(r, z);
     
