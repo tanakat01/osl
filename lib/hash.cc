@@ -1,7 +1,9 @@
 #include "osl/hash.h"
-#include <cstdlib>
+#include <boost/random/mersenne_twister.hpp>
+// #include <cstdlib>
 #include <iomanip>
 
+static boost::mt11213b mtRandom;
 namespace osl{
 
   const HashGenTable hashGenTable;
@@ -28,13 +30,13 @@ osl::HashKey::HashKey(int v0,int v1,int v2){
 }
 
 void osl::HashKey::setRandom(){
-  v[0]=(unsigned int)random(); 
-  v[1]=(unsigned int)random(); 
-  v[2]=(unsigned int)random();
+  v[0]=(unsigned int)mtRandom(); 
+  v[1]=(unsigned int)mtRandom(); 
+  v[2]=(unsigned int)mtRandom();
 }
 
 osl::HashGenTable::HashGenTable(){
-  srandom(0);
+  // srandom(0);
   for(int j=0;j<PTYPEO_SIZE;j++){
     for(int i=0;i<POSITION_SIZE;i++)
       hashKey[i][j].setRandom();
