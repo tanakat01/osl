@@ -24,7 +24,11 @@ namespace osl
     struct QSearchPrivateTraits
     {
       enum { KnightCaptureDepth = 3 };
-      enum { EscapeDepthFromRoot = 0, AttackKnightDepthFromRoot = 2 };
+      enum { 
+	EscapeDepthFromRoot = 0, 
+	AttackKnightDepthFromRoot = 2,
+	DropDepthFromRoot = 0,
+      };
     };
 
     template <class QSearch,Player P>
@@ -602,7 +606,8 @@ searchMain(QuiescenceRecord *record,
 	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
       return cur_val;
   }
-  if (depthFromRoot() < QSearchPrivateTraits::EscapeDepthFromRoot)	// »î¤·¤Ë
+  if (QSearchPrivateTraits::EscapeDepthFromRoot
+      && (depthFromRoot() < QSearchPrivateTraits::EscapeDepthFromRoot))
   {
     if (! isRecorded<has_record,QuiescenceFlags::Flags>
 	(record, QuiescenceFlags::ALL_ESCAPE))
@@ -611,6 +616,20 @@ searchMain(QuiescenceRecord *record,
       QuiescenceGenerator<P>::escapeAll(state.state(), moves);
       recordGeneration<has_record>(record, QuiescenceFlags::ALL_ESCAPE, moves);
       if (examineMoves<P,has_record,false,ALL_ESCAPE>
+	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+	return cur_val;
+    }
+  }
+  if (QSearchPrivateTraits::DropDepthFromRoot
+      && (depthFromRoot() < QSearchPrivateTraits::DropDepthFromRoot))
+  {
+    if (! isRecorded<has_record,QuiescenceFlags::Flags>
+	(record, QuiescenceFlags::DROP))
+    {
+      moves.clear();
+      QuiescenceGenerator<P>::dropMajorPiece(state.state(), moves);
+      recordGeneration<has_record>(record, QuiescenceFlags::DROP, moves);
+      if (examineMoves<P,has_record,true,DROP>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
 	return cur_val;
     }
