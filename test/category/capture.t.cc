@@ -50,7 +50,7 @@ void CategoryCaptureTest::testGenerate()
   moves.clear();
 
   CategoryEnv env2(&state, 500, 0);
-  Capture<PAWN>::generate(env, moves);
+  Capture<PAWN>::generate(env2, moves);
   CPPUNIT_ASSERT(moves.size() > 0);
   if (! isShortTest)
     std::cout << moves;

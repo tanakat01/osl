@@ -4,76 +4,74 @@
 #include "osl/hash/hashKey.h"
 #include "osl/stl/hash_map.h"
 
-namespace osl
+template <typename Record>
+struct osl::container::GeneralSimpleHashTable<Record>::Table 
+  : public hash_map<HashKey, Record>
 {
-  template <typename Record>
-  struct GeneralSimpleHashTable<Record>::Table 
-    : public hash_map<HashKey, Record>
+  /*
+   * Object larger than 128 will cause malloc at each allocation.
+   */
+  BOOST_STATIC_ASSERT(sizeof(Record) < 128);
+  /** icc のhash_map がcapacity を持っていなかった気がするので自分で持つ */
+  const unsigned int capacity;
+  int numCacheHit, numRecordAfterFull;
+
+  Table(unsigned int c) : hash_map<HashKey, Record>(c), capacity(c), 
+			  numCacheHit(0), numRecordAfterFull(0)
   {
-    /*
-     * Object larger than 128 will cause malloc at each allocation.
-     */
-    BOOST_STATIC_ASSERT(sizeof(Record) < 128);
-    /** icc のhash_map がcapacity を持っていなかった気がするので自分で持つ */
-    const unsigned int capacity;
-    int numCacheHit, numRecordAfterFull;
+  }
+  ~Table()
+  {
+  }
+  size_t size() const
+  {
+    return hash_map<HashKey, Record>::size();
+  }
+  Record *find(const HashKey& key)
+  {
+    typename hash_map<HashKey, Record>::iterator pos = hash_map<HashKey, Record>::find(key);
+    if (pos == hash_map<HashKey, Record>::end())
+      return 0;
 
-    Table(unsigned int c) : hash_map<HashKey, Record>(c), capacity(c), 
-			    numCacheHit(0), numRecordAfterFull(0)
-    {
-    }
-    ~Table()
-    {
-    }
-    size_t size() const
-    {
-      return hash_map<HashKey, Record>::size();
-    }
-    Record *find(const HashKey& key)
-    {
-      typename hash_map<HashKey, Record>::iterator pos = hash_map<HashKey, Record>::find(key);
-      if (pos == hash_map<HashKey, Record>::end())
-	return 0;
-
-      ++numCacheHit;
-      return &pos->second;
-    }
+    ++numCacheHit;
+    return &pos->second;
+  }
     
-    Record *allocate(const HashKey& key)
+  Record *allocate(const HashKey& key)
+  {
+    const size_t currentSize = size();
+    if (currentSize < capacity)
     {
-      const size_t currentSize = size();
-      if (currentSize < capacity)
-	{
-	  Record *record = &hash_map<HashKey, Record>::operator[](key);
-	  if (currentSize == size())
-	    ++numCacheHit;
-	  return record;
-	}
-      // サイズを増やさないように探す
-      Record *result = find(key);
-      if ((result == 0) && (numRecordAfterFull++ == 0) && capacity)
-	{
-	  throw TableFull();
-	}
-      return result;
+      Record *record = &hash_map<HashKey, Record>::operator[](key);
+      if (currentSize == size())
+	++numCacheHit;
+      return record;
     }
-  };
-} // namespace osl
+    // サイズを増やさないように探す
+    Record *result = find(key);
+    if ((result == 0) && (numRecordAfterFull++ == 0) && capacity)
+    {
+      throw TableFull();
+    }
+    return result;
+  }
+};
+
   
 template <typename Record>
-osl::GeneralSimpleHashTable<Record>::
+osl::container::GeneralSimpleHashTable<Record>::
 GeneralSimpleHashTable(unsigned int capacity) 
   : table(new Table(capacity))
 {
 }
   
 template <typename Record>
-osl::GeneralSimpleHashTable<Record>::
+osl::container::GeneralSimpleHashTable<Record>::
 ~GeneralSimpleHashTable() {
 }
 
 template <typename Record>
-void osl::GeneralSimpleHashTable<Record>::
+void osl::container::GeneralSimpleHashTable<Record>::
 clear()
 {
   table->clear();
@@ -81,7 +79,7 @@ clear()
 
 template <typename Record>
 Record * 
-osl::GeneralSimpleHashTable<Record>::
+osl::container::GeneralSimpleHashTable<Record>::
 allocate(const HashKey& key)
 {
   return table->allocate(key);
@@ -89,7 +87,7 @@ allocate(const HashKey& key)
 
 template <typename Record>
 Record * 
-osl::GeneralSimpleHashTable<Record>::
+osl::container::GeneralSimpleHashTable<Record>::
 find(const HashKey& key)
 {
   return table->find(key);
@@ -97,21 +95,21 @@ find(const HashKey& key)
 
 template <typename Record>
 const Record * 
-osl::GeneralSimpleHashTable<Record>::
+osl::container::GeneralSimpleHashTable<Record>::
 find(const HashKey& key) const
 {
   return table->find(key);
 }
 
 template <typename Record>
-unsigned int osl::GeneralSimpleHashTable<Record>::
+unsigned int osl::container::GeneralSimpleHashTable<Record>::
 size() const
 {
   return table->size();
 }
 
 template <typename Record>
-unsigned int osl::GeneralSimpleHashTable<Record>::
+unsigned int osl::container::GeneralSimpleHashTable<Record>::
 capacity() const
 {
   return table->capacity;

@@ -69,6 +69,7 @@ namespace osl
 {
   namespace search
   {
+    /** AlphaBeta に関係するサブクラス */
     namespace alpha_beta
     {
       /**
