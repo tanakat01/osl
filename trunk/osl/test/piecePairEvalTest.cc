@@ -282,6 +282,7 @@ void piecePairEvalTest::testIndex()
     CPPUNIT_ASSERT(PiecePairEvalTable::indexOf(p2w) < PiecePairEvalTable::maxPieceIndex);
     testPieces(p2, p2);
     testPieces(p2, p2w);
+    testPieces(p2w, p2w);
   }
 #if 0
   std::cerr << PiecePairEvalTable::maxPieceIndex << "\n";
