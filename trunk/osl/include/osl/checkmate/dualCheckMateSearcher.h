@@ -24,12 +24,11 @@ namespace osl
     class DualCheckMateSearcher
     {
     public:
-      typedef CheckmateSearcher<BLACK,State> black_checkmate_t;
-      typedef CheckmateSearcher<WHITE,State> white_checkmate_t;
+      typedef CheckmateSearcher<State> checkmate_t;
     private:
       CheckHashTable tableBlack, tableWhite;
-      black_checkmate_t checkmateBlack;
-      white_checkmate_t checkmateWhite;
+      checkmate_t checkmateBlack;
+      checkmate_t checkmateWhite;
       OraclePool blackOracles, blackOraclesAfterAttack, 
 	whiteOracles, whiteOraclesAfterAttack;
       // statistics
@@ -66,7 +65,7 @@ namespace osl
 	}
 #endif
 	const ProofDisProof proofDisProof
-	  = searcher.hasCheckmateMove(state, nodeLimit, bestMove);
+	  = searcher.template hasCheckmateMove<P>(state, nodeLimit, bestMove);
 	if (isCheckmateSuccess(proofDisProof))
 	{
 	  assert(bestMove);
@@ -93,29 +92,30 @@ namespace osl
 	assert(state.getTurn() == P);
 	if (P == BLACK)
 	{
-	  return isWinningState<BLACK,black_checkmate_t>
+	  return isWinningState<BLACK>
 	    (state, nodeLimit, bestMove, 
 	     checkmateBlack, tableBlack, blackOracles);
 	}
 	else
 	{
-	  return isWinningState<WHITE,white_checkmate_t>
+	  return isWinningState<WHITE>
 	    (state, nodeLimit, bestMove, 
 	     checkmateWhite, tableWhite, whiteOracles);
 	}
       }
     private:
       /** @param P ผ๊ศึ */
-      template <Player P, class Searcher>
+      template <Player P>
       bool isLosingState(State& state, int nodeLimit,
-			 Searcher& searcher, 
+			 checkmate_t& searcher, 
 			 CheckHashTable& table, OraclePool& oracles)
       {
+	const Player attacker = PlayerTraits<P>::opponent;
 #ifdef USE_ORACLE
 	ProofOracleDefense oracle(oracles.findOracle(state));
 	if (oracle.isValid())
 	{
-	  OracleProver<PlayerTraits<P>::opponent,State> prover(table);
+	  OracleProver<attacker,State> prover(table);
 	  if (prover.proofLose(state, oracle))
 	  {
 	    ++proofByOracle;
@@ -124,8 +124,8 @@ namespace osl
 	  ++unknownByOracle;
 	}
 #endif
-	const ProofDisProof proofDisProof
-	  = searcher.hasEscapeMove(state, nodeLimit, MOVE_INVALID);
+	const ProofDisProof proofDisProof = searcher.template 
+	  hasEscapeMove<attacker>(state, nodeLimit, MOVE_INVALID);
 	if (isCheckmateSuccess(proofDisProof))
 	{
 	  ++proofBySearch;
@@ -148,20 +148,20 @@ namespace osl
 	assert(state.getTurn() == P);
 	if (P == BLACK)
 	{
-	  return isLosingState<P,white_checkmate_t>
+	  return isLosingState<P>
 	    (state, nodeLimit, checkmateWhite, tableWhite, 
 	     whiteOraclesAfterAttack);
 	}
 	else
 	{
-	  return isLosingState<P,black_checkmate_t>
+	  return isLosingState<P>
 	    (state, nodeLimit, checkmateBlack, tableBlack, 
 	     blackOraclesAfterAttack);
 	}
       }
 
-      const black_checkmate_t& black() const { return checkmateBlack; }
-      const white_checkmate_t& white() const { return checkmateWhite; }
+      const checkmate_t& black() const { return checkmateBlack; }
+      const checkmate_t& white() const { return checkmateWhite; }
 
       CheckHashTable& getTableBlack()  { return tableBlack; }
       CheckHashTable& getTableWhite()  { return tableWhite; }
