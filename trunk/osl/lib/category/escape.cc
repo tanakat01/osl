@@ -33,15 +33,16 @@ struct osl::category::EscapeCommon::Generator
   /** @param p Æ¨¤²¤ë¶ð */
   void operator()(Piece p)
   {
-    assert(getOwner(p) == state->getTurn());
-    if (state->hasEffectBy(alt(state->getTurn()),getPosition(p)))
+    const Player myself = state->getTurn();
+    assert(getOwner(p) == myself);
+    if (state->hasEffectBy(alt(myself),getPosition(p)))
     {
       MoveVector moves;
       StoreMoveAction store(moves);
-      const Player opponent = alt(state->getTurn());
+      const Player opponent = alt(myself);
       const Piece attacker = 
 	EffectUtil::cheapestPiece(opponent, *state, getPosition(p));
-      if(state->getTurn()==BLACK)
+      if(myself==BLACK)
 	GenerateEscapeMoves<BLACK,CategoryEnv::effect_state_t,StoreMoveAction>::
 	  generateMoves(*state, p, attacker, store);
       else
@@ -51,7 +52,10 @@ struct osl::category::EscapeCommon::Generator
       {
 	const int diff = PieceEval::
 	  computeDiffAfterMoveForRP(*state, moves[i]);
-	const size_t index = table->getIndex(getPtype(attacker), diff);
+	const bool supported 
+	  = state->hasEffectBy(myself, getPosition(p));
+	const size_t index = 
+	  table->getIndex(supported, getPtype(attacker), diff);
 	const int prob = (*table)[index];
 	if (prob <= limit)
 	{

@@ -29,16 +29,21 @@ namespace osl
       void interpolate();
     };
 
-    struct PtypeValueTable : public ProbTable<PieceValueTableLength*16>
+    /**
+     * escape で使う表
+     */
+    struct PtypeValueTable : public ProbTable<PieceValueTableLength*16*2>
     {
-      typedef ProbTable<PieceValueTableLength*16> base_t;
+      typedef ProbTable<PieceValueTableLength*16*2> base_t;
       PtypeValueTable(const char *h, const char *n);
-      static size_t getIndex(Ptype attackerPtype,
+      static size_t getIndex(bool hasSupport,
+			     Ptype attackerPtype,
 			     int pieceValue)
       {
+	const size_t support = hasSupport*PieceValueTableLength*16;
 	const size_t ptypeIndex = static_cast<int>(attackerPtype);
 	return ptypeIndex*PieceValueTableLength
-	  + PieceValueTable::getIndex(pieceValue);
+	  + PieceValueTable::getIndex(pieceValue) + support;
       }
       void interpolate();
     };
