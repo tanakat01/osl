@@ -78,7 +78,7 @@ void MtdfTest::testProblems(SearchRecorder& recorder,
     EvalHashEffectState eState((CsaString(problems[i].state).getInitialState()));
     Mtdf mtdfSearcher(eState, nullTable, recorder);
 
-    recorder.stream() << "\ntestDriverOneMove + SOMA\n";
+    recorder.stream() << "\nfile " << i << " limit " << depth << "\n";
     recorder.stream() << eState;
     mtdfSearcher.setInitialGuess();
 
