@@ -4,6 +4,7 @@
 
 #include "osl/ntesuki/pdNtesukiTable.h"
 #include "osl/ntesuki/pdNtesukiRecord.h"
+#include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include "osl/moveVector.h"
 #include "osl/move_generator/escape.h"
 #include "osl/applyMoveWithPath.h"
@@ -22,15 +23,29 @@ namespace osl
   namespace ntesuki
   {
     
-    template <typename State,
-	      typename GetAttackMoves,
-	      typename GetDefenseMoves>
+    inline
+    unsigned int addWithSaturation(unsigned int limit, 
+				   unsigned int l, unsigned int r)
+    {
+      if (limit < l)
+	return limit;
+      const unsigned int sum = l+r;
+      if (limit < sum)
+	return limit;
+      // guard against overflow
+      if (sum < l)
+	return limit;
+      assert(r <= sum);
+      return sum;
+    }
+
+    template <typename State, typename GetAttackMoves, typename GetDefenseMoves>
     class
     DfpnNtesukiSearcher
     {
       State& state;
-      int nodeCount, nodeLimit;
-      int depthLimit, passLimit;
+      unsigned int nodeCount, nodeLimit;
+      unsigned int depthLimit, passLimit;
       bool verbose;
       
       PathEncoding path;
@@ -40,78 +55,80 @@ namespace osl
       template <class Search,Player P>
       class AttackHelper
       {
-	int proofLeft, disproofLeft, passLeft;
+	unsigned int proofLimit, disproofLimit, passLeft;
 	Search* searcher;
       public:
-	AttackHelper(Search* searcher, const int proofLeft, const int disproofLeft, int passLeft)
-	  : proofLeft(proofLeft), disproofLeft(disproofLeft), passLeft(passLeft), searcher(searcher)
+	AttackHelper(Search* searcher, unsigned int proofLimit, unsigned int disproofLimit, unsigned int passLeft)
+	  : proofLimit(proofLimit), disproofLimit(disproofLimit), passLeft(passLeft), searcher(searcher)
 	{
 	}
 	
 	void operator()(Position p)
 	{
-	  (*searcher).template defense<PlayerTraits<P>::opponent>(proofLeft, disproofLeft, passLeft);
+	  (*searcher).template defense<PlayerTraits<P>::opponent>(proofLimit, disproofLimit, passLeft, p);
 	}
-      };
+      }; // AttackHelper
 
       template <class Search,Player P>
       class DefenseHelper
       {
-	int proofLeft, disproofLeft, passLeft;
+	unsigned int proofLimit, disproofLimit, passLeft;
 	Search* searcher;
       public:
-	DefenseHelper(Search* searcher, const int proofLeft, const int disproofLeft, int passLeft)
-	  : proofLeft(proofLeft), disproofLeft(disproofLeft), passLeft(passLeft), searcher(searcher)
+	DefenseHelper(Search* searcher, unsigned int proofLimit, unsigned int disproofLimit, unsigned int passLeft)
+	  : proofLimit(proofLimit), disproofLimit(disproofLimit), passLeft(passLeft), searcher(searcher)
 	{
 	}
 	
 	void operator()(Position p)
 	{
-	  (*searcher).template attack<PlayerTraits<P>::opponent>(proofLeft, disproofLeft, passLeft);
+	  (*searcher).template attack<PlayerTraits<P>::opponent>(proofLimit, disproofLimit, passLeft, p);
 	}
-      };
-      
-    public:
-      DfpnNtesukiSearcher(State& state, int nodeLimit, bool verbose)
-	: state(state), nodeLimit(nodeLimit), verbose(verbose),
-	  path(state.getTurn()), table(20000000, verbose)
-      {}
+      };// DefenseHelper
 
+
+    public:
+#if 1
+      int passed ;
+#endif
+      DfpnNtesukiSearcher(State& state, unsigned int nodeLimit, bool verbose)
+	: state(state), nodeLimit(nodeLimit), verbose(verbose),
+	  path(state.getTurn()), table(nodeLimit, verbose)
+      {
+#if 1
+	passed = 0;
+#endif
+
+      }
+      
       template <Player P>
       void
-      attack(const int proofLeft, const int disproofLeft, const int passLeft)
+      attack(unsigned int proofLimit, unsigned int disproofLimit, const unsigned int passLeft, Position lastTo)
       {
 	assert(P == state.getTurn());
 	++nodeCount;
 
-	PdNtesukiRecord *record = table.find(state.getHash());
-	if (! record)
-	{
-	  record = table.allocate(state.getHash());
-	}
+	PdNtesukiRecord *record = table.allocate(state.getHash());
 
-	//look up table
-	if (! isUnknown((*record)[passLeft]))
+	if ((getProof((*record)[passLeft]) >= proofLimit)
+	    || (getDisproof((*record)[passLeft]) >= disproofLimit))
 	{
-	  result = (*record)[passLeft];
 	  return;
 	}
 
-	//cut off
-	if (getProof((*record)[passLeft]) > proofLeft)
-	{
-	  result = (*record)[passLeft];
-	  return;
-	}
+	//loops should not go futher than here
+	PdNtesukiRecord::VisitLock visitLock(record);
 
+	result = makeProofDisproof(proofLimit, disproofLimit);
+	(*record)[passLeft] = result;
+	    
 	//n が少ないときの結果を参照
 	if (passLeft > 0)
 	{
-	  //多重反復深化
-	  if (isUnknown((*record)[passLeft - 1]) &&
-	      getProof((*record)[passLeft - 1]) > proofLeft)
+	  if (proofLimit >= (getProof((*record)[passLeft - 1])) ||
+	      (disproofLimit >= getDisproof((*record)[passLeft - 1])))
 	  {
-	    attack<P>(proofLeft, disproofLeft, passLeft - 1);
+	    attack<P>(proofLimit, disproofLimit, passLeft - 1, lastTo);
 	  }
 
 	  if (isCheckmateSuccess((*record)[passLeft - 1]))
@@ -123,89 +140,106 @@ namespace osl
 	}
 
 	MoveVector moves;
-	GetAttackMoves::generate(static_cast<NumEffectState>(state), moves);
+	GetAttackMoves::generate(static_cast<const NumEffectState&>(state), moves, lastTo);
 
 	/* 攻め手がなくなる→失敗 */
 	if (moves.empty())
 	{
-	  result = NoCheckMate;
-	  (*record)[passLeft] = NoCheckMate;
+	  result = NoCheckmate;
+	  (*record)[passLeft] = result;
 	  return;
 	}
 
-	bool unknown = false;
-	for (size_t i=0; i < moves.size(); ++i)
+	const HashKey curHashKey = state.getHash();
+	for (;;)
 	{
-	  AttackHelper<PdNtesukiSearcher, P> helper(this, proofLeft, disproofLeft, passLeft);
-	  ApplyMoveWithPath<P>::doUndoMove(state, path, moves[i], helper);
-	  if (isCheckmateSuccess(result))
+	  unsigned int minProof = BigProofNumber, sumDisproof = 0;
+	  unsigned int proofChild = BigProofNumber,
+	    proofChild2 = BigProofNumber,
+	    disproofChild = BigProofNumber;
+	  Move bestMove;
+
+	  for (size_t i = 0; i < moves.size(); ++i)
 	  {
+	    PdNtesukiRecord *childRecord =
+	      table.allocate(curHashKey.newHashWithMove(moves[i]));
+
+	    unsigned int curProof = getProof ((*childRecord)[passLeft]);
+	    unsigned int curDisproof = getDisproof ((*childRecord)[passLeft]);
+
+	    minProof = std::min (curProof, minProof);
+	    sumDisproof = addWithSaturation(DISPROOF_LIMIT, curDisproof, sumDisproof);
+
+	    /* Quick Hack : sum が (普通の手で)saturate したときには
+	     * PROOF_LIMIT だと問題
+	     */
+	    if (minProof != 0 && sumDisproof == DISPROOF_LIMIT) { --sumDisproof; }
+
+	    if (curProof < proofChild)
+	    {
+	      bestMove = moves[i];
+	      proofChild2 = proofChild;
+	      proofChild = curProof;
+	      disproofChild = curDisproof;
+	    }
+	    else if (curProof < proofChild2)
+	    {
+	      proofChild2 = curProof;
+	    }
+	  }
+
+	  if ((proofLimit <= minProof) ||
+	      (disproofLimit <= sumDisproof))
+	  {
+	    result = makeProofDisproof(minProof, sumDisproof);
 	    (*record)[passLeft] = result;
 	    return;
 	  }
-	  else if (!isCheckmateFail(result)) unknown = true;
-	}
 
-	/* 全ての攻め手が失敗 */
-	if (unknown)
-	{
-	  result = NoCheckMate;
-	  (*record)[passLeft] = NoCheckMate;
-	}
-	else
-	{
-	  assert(isCheckmateFail(result));
-	  (*record)[passLeft] = result;
+	  proofChild = std::min(proofLimit, proofChild2 + 1);
+	  assert (disproofLimit > sumDisproof);// > disproofChild
+	  disproofChild = addWithSaturation(DISPROOF_LIMIT, disproofLimit, disproofChild) - sumDisproof;
+
+	  AttackHelper<DfpnNtesukiSearcher, P> helper(this, proofChild, disproofChild, passLeft);
+	  ApplyMoveWithPath<P>::doUndoMove(state, path, bestMove, helper);
 	}
       }
 
       template <Player P>
       void
-      defense(const int proofLeft, const int disproofLeft, int passLeft)
+      defense(unsigned int proofLimit, unsigned int disproofLimit, unsigned int passLeft, Position lastTo)
       {
 	assert(P == state.getTurn());
 	++nodeCount;
 
-	PdNtesukiRecord *record = table.find(state.getHash());
-	if (! record)
-	{
-	  record = table.allocate(state.getHash());
-	}
+	PdNtesukiRecord *record = table.allocate(state.getHash());
 
-	//look up table
-	if ((! isUnknown((*record)[passLeft]))
-	    || (*record)[passLeft] >= newPdNtesukiUnknown(const int proofLeft, const int disproofLeft))
+	if ((getProof((*record)[passLeft]) >= proofLimit)
+	    || (getDisproof((*record)[passLeft]) >= disproofLimit))
 	{
-	  result = (*record)[passLeft];
 	  return;
 	}
-	assert(isUnknown((*record)[passLeft]));
+	PdNtesukiRecord::VisitLock visitLock(record);
 
-	if (0 > const int proofLeft, const int disproofLeft)
-	{
-	  result = newPdNtesukiUnknown(0);
-	  return;
-	}
-
+	result = makeProofDisproof(proofLimit, disproofLimit);
+	(*record)[passLeft] = result;
+	    
 	//n が少ないときの結果を参照
 	if (passLeft > 0)
 	{
-	  //多重反復深化
-	  if (isUnknown((*record)[passLeft - 1]) &&
-	      (*record)[passLeft - 1] < newPdNtesukiUnknown(const int proofLeft, const int disproofLeft))
+	  if (proofLimit >= (getProof((*record)[passLeft - 1])) ||
+	      (disproofLimit >= getDisproof((*record)[passLeft - 1])))
 	  {
-	    defense<P>(const int proofLeft, const int disproofLeft, passLeft - 1);
+	    defense<P>(proofLimit, disproofLimit, passLeft - 1, lastTo);
 	  }
 
-	  if (isSucceed((*record)[passLeft - 1]))
+	  if (isCheckmateSuccess((*record)[passLeft - 1]))
 	  {
-	    result = newPdNtesukiSuccess();
-	    //result = NTESUKI_YES;
+	    result = (*record)[passLeft - 1];
 	    (*record)[passLeft] = result;
 	    return;
 	  }
 	}
-
 	MoveVector moves;
 
 	/*
@@ -221,36 +255,42 @@ namespace osl
 
 	if (underAttack)
 	{
-	  GenerateEscapeKing::generate(static_cast<NumEffectState>(state),moves);
+	  GenerateEscapeKing::generate(static_cast<const NumEffectState&>(state),moves);
 
 	  if (moves.empty())
 	  {
-	    result = newPdNtesukiSuccess();
-	    //result = NTESUKI_YES;
+	    result = Checkmate;
 	    (*record)[passLeft] = result;
 	    return;
 	  }
 	}
 	else// !underAttack
 	{
-	  GetDefenseMoves::generate(static_cast<NumEffectState>(state), moves);
+	  GetDefenseMoves::generate(static_cast<const NumEffectState&>(state), moves, lastTo);
 	  if (moves.empty())
 	  {
+	    /* 王手とそれ以外の手(含むパス)を区別することを考えると
+	     *  passLeft ではなくて notCheckMovesLeft
+	     * を数えるべき？
+	     */
+#if 1
 	    //受けの候補手がない場合には，パスをしようとする
+	    //ここらあたりは attack に動かす？
 	    if (0 == passLeft)
 	    {
 	      //パスできない! → 攻撃は失敗
-	      result = newPdNtesukiFail();
-	      //result = NTESUKI_NO;
+	      result = NoCheckmate;
 	      (*record)[passLeft] = result;
 	      return;
 	    }
-	    
-	    //パスをする
+#endif
+	    //パスをする -> 同じ
 	    state.changeTurn();
-	    path.pushMove(MOVE_INVALPD);
-	    attack<PlayerTraits<P>::opponent>(const int proofLeft, const int disproofLeft, passLeft - 1);
-	    path.popMove(MOVE_INVALPD);
+	    path.pushMove(MOVE_INVALID);
+	    passed++;
+	    attack<PlayerTraits<P>::opponent>(proofLimit, disproofLimit, passLeft - 1, OFFBOARD);
+	    passed--;
+	    path.popMove(MOVE_INVALID);
 	    state.changeTurn();
 	    (*record)[passLeft] = result;
 	    return;
@@ -260,35 +300,71 @@ namespace osl
 	/*
 	 * 受ける手の実行
 	 */
-	bool unknown = false;
-	for (size_t i = 0; i < moves.size(); ++i)
+	const HashKey curHashKey = state.getHash();
+	for (;;)
 	{
-	  DefenseHelper<PdNtesukiSearcher, P> helper(this, const int proofLeft, const int disproofLeft, passLeft);
-	  ApplyMoveWithPath<P>::doUndoMove(state, path, moves[i], helper);
-	  if (isFail(result))
+	  unsigned int minDisproof = BigProofNumber, sumProof = 0;
+	  unsigned int disproofChild = BigProofNumber,
+	    disproofChild2 = BigProofNumber,
+	    proofChild = BigProofNumber;
+	  Move bestMove;
+
+	  for (size_t i = 0; i < moves.size(); ++i)
 	  {
+	    PdNtesukiRecord *childRecord =
+	      table.allocate(curHashKey.newHashWithMove(moves[i]));
+
+	    unsigned int curProof = getProof ((*childRecord)[passLeft]);
+	    unsigned int curDisproof = getDisproof ((*childRecord)[passLeft]);
+
+	    minDisproof = std::min (curDisproof, minDisproof);
+	    sumProof = addWithSaturation(PROOF_LIMIT, curProof, sumProof);
+
+	    /* Quick Hack : sum が (普通の手で)saturate したときには
+	     * PROOF_LIMIT だと問題
+	     */
+	    if (minDisproof != 0 && sumProof == PROOF_LIMIT) { --sumProof; }
+
+	    if (curDisproof < disproofChild)
+	    {
+	      bestMove = moves[i];
+	      disproofChild2 = disproofChild;
+	      disproofChild = curDisproof;
+	      proofChild = curProof;
+	    }
+	    else if (curDisproof < disproofChild2)
+	    {
+	      disproofChild2 = curDisproof;
+	    }
+	  }
+
+	  if ((disproofLimit <= minDisproof) ||
+	      (proofLimit <= sumProof))
+	  {
+	    result = makeProofDisproof(sumProof, minDisproof);
+	    (*record)[passLeft] = result;
 	    return;
 	  }
-	  else if (isUnknown(result))
-	  {
-	    unknown = true;
-	    return;
-	  }
-	  assert(isSucceed(result));
+
+	  proofChild = addWithSaturation(DISPROOF_LIMIT, proofLimit, proofChild) - sumProof;
+	  disproofChild = std::min(disproofLimit, disproofChild2 + 1);
+
+	  DefenseHelper<DfpnNtesukiSearcher, P> helper(this, proofChild, disproofChild, passLeft);
+	  ApplyMoveWithPath<P>::doUndoMove(state, path, bestMove, helper);
 	}
-	if (unknown) result = newPdNtesukiUnknown(const int proofLeft, const int disproofLeft);
-	else assert(isSucceed(result));
       }
       
       template <Player P>
       int
       search()
       {
-	record = table.allocate(state.getHash());
-	result = newPdNtesukiUnknown(0);
-	for (passLimit = 0; !isSucceed(result); ++passLimit)
+	table.allocate(state.getHash());
+	result = BottomPdp;
+	for (passLimit = 0; !isCheckmateSuccess(result); ++passLimit)
 	{
-	  attack();
+	  if (verbose) std::cerr << "passlimit\t" << passLimit << std::endl;
+	  
+	  attack<P>(PROOF_LIMIT - 1, DISPROOF_LIMIT - 1, passLimit, OFFBOARD);
 	}
 	return --passLimit;
       }

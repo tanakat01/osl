@@ -2,6 +2,7 @@
 #define _NTESUKI_PD_NTESUKI_RECORD_H
 #include "osl/ntesuki/pdNtesukiResult.h"
 #include "osl/carray.h"
+#include <iostream>
 
 namespace osl
 {
@@ -15,7 +16,20 @@ namespace osl
     {
     public:
       static const int SIZE = 5;
+      bool visited;
 
+      class VisitLock
+      {
+	PdNtesukiRecord* record;
+      public:
+	VisitLock(PdNtesukiRecord* record): record(record)
+	{
+	}
+	~VisitLock()
+	{
+	  record->visited = false;
+	}
+      };
     private:
       CArray<PdNtesukiResult, SIZE> elements;
 
@@ -31,6 +45,7 @@ namespace osl
       {
 	return elements[i];
       }
+
     };
   }
 }
