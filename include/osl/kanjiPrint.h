@@ -3,14 +3,10 @@
 #ifndef _KANJIPRINT_H
 #define _KANJIPRINT_H
 
-#include "bitXmask.h"
+#include "bitSimpleState.h"
 #include <iosfwd>
 namespace osl
 {
-
-  template <class T, class S> class SimpleState;
-  class NullTrail;
-  typedef SimpleState<BitXmask,NullTrail> BitSimpleState;
 
   /**
    * 局面を漢字で表示する
