@@ -24,53 +24,67 @@ namespace osl
   public:
     PieceMask() {}
     PieceMask(const PieceMaskBase& base) : PieceMaskBase(base) {}
-    static mask_t numToMask(int num) { 
-      return static_cast<mask_t>
-	(static_cast<mask_int_t>(1)<<PieceMask::numToOffset(num)); 
+    static const mask_t numToMask(int num) { 
+      return mask_t::makeDirect(1) << PieceMask::numToOffset(num); 
     }
     void setMask(int index,mask_t val) {
-      getMask(index)=val;
+      writableMask(index)=val;
     }
-    mask_t& getMaskNum(int num) {
-      return getMask(numToIndex(num));
+  private:
+    mask_t& writableMaskNum(int num) {
+      return writableMask(numToIndex(num));
     }
+  public:
     const mask_t& getMaskNum(int num) const {
       return getMask(numToIndex(num));
     }
     void xorMask(int index,mask_t val) {
-      getMask(index)^=val;
+      writableMask(index)^=val;
     }
     bool isSet(int num) const {
-      return (getMaskNum(num)&numToMask(num))!=(mask_t)0;
+      return (getMaskNum(num)&numToMask(num)).any();
     }
     void setNum(int num) {
-      getMaskNum(num)|=numToMask(num);
+      writableMaskNum(num)|=numToMask(num);
     }
     void setNum0(int num) {
-      getMaskNum(0)|=numToMask(num);
+      writableMaskNum(0)|=numToMask(num);
     }
     void setNum1(int num) {
-      getMaskNum(1)|=numToMask(num);
+      writableMaskNum(1)|=numToMask(num);
     }
     void xorNum(int num) {
-      getMaskNum(num)^=numToMask(num);
+      writableMaskNum(num)^=numToMask(num);
     }
     void xorNum0(int num) {
-      getMaskNum(0)^=numToMask(num);
+      writableMaskNum(0)^=numToMask(num);
     }
     void xorNum1(int num) {
-      getMaskNum(1)^=numToMask(num);
+      writableMaskNum(1)^=numToMask(num);
     }
     void clearNum(int num) {
-      getMaskNum(num)&= ~numToMask(num);
+      writableMaskNum(num)&= ~numToMask(num);
     }
+    bool any() const { return ! none(); }
   };
-  bool operator==(const PieceMask &m1, const PieceMask &m2);
+
+  // TODO: PieceMask32 ¤È PieceMask64 ¤ËÊ¬Î¥
+  inline const PieceMask operator&(const PieceMask &m1, const PieceMask &m2) {
+#if OSL_WORDSIZE == 64
+    return PieceMask64(m1.getMask(0)&m2.getMask(0));
+#elif OSL_WORDSIZE == 32
+    return PieceMask32(m1.getMask(0)&m2.getMask(0),
+		       m1.getMask(1)&m2.getMask(1));
+#endif
+  }
+
+  inline bool operator==(const PieceMask &m1, const PieceMask &m2){
+    return m1.getMask(0)==m2.getMask(0) && m1.getMask(1)==m2.getMask(1);
+  }
   inline bool operator!=(const PieceMask &m1, const PieceMask &m2)
   {
     return ! (m1 == m2);
   }
-  PieceMask operator&(const PieceMask &m1, const PieceMask &m2);
   std::ostream& operator<<(std::ostream& os,PieceMask const& pieceMask);
 }
 

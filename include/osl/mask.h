@@ -8,87 +8,133 @@
 
 namespace osl
 {
+  template <class Integer>
+  class GenealMask
+  {
+    Integer mask;
+  private:
+    GenealMask(Integer value) : mask(value) {}
+  public:
+    GenealMask() : mask(0) {}
+    static const GenealMask makeDirect(Integer value) { return GenealMask(value); }
+    GenealMask& operator&=(const GenealMask& r)
+    {
+      mask &= r.mask;
+      return *this;
+    }
+    GenealMask& operator|=(const GenealMask& r)
+    {
+      mask |= r.mask;
+      return *this;
+    }
+    GenealMask& operator^=(const GenealMask& r)
+    {
+      mask ^= r.mask;
+      return *this;
+    }
+    GenealMask& operator<<=(int shift)
+    {
+      mask <<= shift;
+      return *this;
+    }
+    GenealMask& operator>>=(int shift)
+    {
+      mask >>= shift;
+      return *this;
+    }
+    const GenealMask operator~() const { return GenealMask(~mask); }
 
-#if OSL_WORDSIZE == 64
-  enum mask_t{
-    MASK_T_MAX=0xffffffffffffffffuLL,
+    int bsf() const { return BitOp::bsf(mask); }
+    /**
+     * non-zeroのmaskのsetされているビットをLSBから探し，その番号を返す
+     * 副作用としてmaskの対応するビットをクリアする
+     * @param mask - 対象とするデータ(non-zero)
+     * @return - どのビットか
+     */
+    int takeOneBit() { return BitOp::takeOneBit(mask); }
+  
+    /**
+     * non-zeroのmaskが複数ビットセットされているかどうかを返す.
+     * @param mask - 対象とするデータ(non-zero)
+     * @return - 複数ビットがセットされているか？
+     */
+    bool hasMultipleBit() const { return BitOp::hasMultipleBit(mask); }
+    /**
+     * non-zeroのmaskにセットされているビットの数を2まで数える．
+     * @param mask - 対象とするデータ(non-zero)
+     * @return 1,2 (2の場合は2以上)
+     */
+    int countBit2() const {
+      assert(mask);
+      return (mask & (mask-1)) ? 2 : 1;
+    }
+    /**
+     * mask にセットされているビットの数を数える．
+     * あまり速くない．
+     */
+    int countBit() const { return BitOp::countBit(mask); }
+    bool none() const { return mask == 0; }
+    bool any() const { return ! none(); }
+    Integer value() const { return mask; }
   };
-  typedef unsigned long long int mask_int_t;
-#elif OSL_WORDSIZE == 32
-  enum mask_t{
-    // 0x7fffffffuL ではビット演算で最上位ビットが落ちる
-    // MASK_T_MAX=0x7fffffffuL,
-    MASK_T_MAX=0xffffffffuL,	
-  };
-  typedef unsigned int mask_int_t;
-#endif
-  inline int bsf(mask_t m){
-    return BitOp::bsf(static_cast<mask_int_t>(m));
+
+  template <class Integer> inline
+  bool operator==(const GenealMask<Integer>& l, const GenealMask<Integer>& r)
+  {
+    return l.value() == r.value();
   }
-  /**
-   * non-zeroのmaskのsetされているビットをLSBから探し，その番号を返す
-   * 副作用としてmaskの対応するビットをクリアする
-   * @param mask - 対象とするデータ(non-zero)
-   * @return - どのビットか
-   */
-  inline int takeOneBit(mask_t& mask){
-    return BitOp::takeOneBit((mask_int_t&)mask);
+  template <class Integer> inline
+  bool operator!=(const GenealMask<Integer>& l, const GenealMask<Integer>& r)
+  {
+    return ! (l == r);
+  }
+  template <class Integer> inline
+  bool operator<(const GenealMask<Integer>& l, const GenealMask<Integer>& r)
+  {
+    return l.value() < r.value();
+  }
+
+  template <class Integer> inline
+  const GenealMask<Integer> operator&(GenealMask<Integer> l,
+				      GenealMask<Integer> r) {
+    GenealMask<Integer> result = l;
+    return result &= r;
+  }
+  template <class Integer> inline
+  const GenealMask<Integer> operator|(GenealMask<Integer> l,
+				      GenealMask<Integer> r) {
+    GenealMask<Integer> result = l;
+    return result |= r;
+  }
+  template <class Integer> inline
+  const GenealMask<Integer> operator^(GenealMask<Integer> l,
+				      GenealMask<Integer> r) {
+    GenealMask<Integer> result = l;
+    return result ^= r;
+  }
+  template <class Integer> inline
+  const GenealMask<Integer> operator<<(GenealMask<Integer> m, int shift) {
+    GenealMask<Integer> result = m;
+    return result <<= shift;
+  }
+  template <class Integer> inline
+  const GenealMask<Integer> operator>>(GenealMask<Integer> m, int shift) {
+    GenealMask<Integer> result = m;
+    return result >>= shift;
   }
   
-  /**
-   * non-zeroのmaskが複数ビットセットされているかどうかを返す.
-   * @param mask - 対象とするデータ(non-zero)
-   * @return - 複数ビットがセットされているか？
-   */
-  inline bool hasMultipleBit(mask_t mask){
-    return BitOp::hasMultipleBit(static_cast<mask_int_t>(mask));
-  }
-  /**
-   * non-zeroのmaskにセットされているビットの数を2まで数える．
-   * @param mask - 対象とするデータ(non-zero)
-   * @return 1,2 (2の場合は2以上)
-   */
-  inline int countBit2(mask_t mask){
-    assert(mask!=(mask_t)0);
-    return (static_cast<mask_int_t>(mask)&(static_cast<mask_int_t>(mask)-1))
-      ? 2 : 1;
-  }
-  /**
-   * mask にセットされているビットの数を数える．
-   * あまり速くない．
-   */
-  inline int countBit(mask_t mask){
-    return BitOp::countBit(static_cast<mask_int_t>(mask));
-  }
-  inline mask_t operator|(mask_t l, mask_t r){
-    return static_cast<mask_t>(static_cast<mask_int_t>(l)
-			       | static_cast<mask_int_t>(r));
-  }
-  inline mask_t operator&(mask_t l, mask_t r){
-    return static_cast<mask_t>(static_cast<mask_int_t>(l)
-			       & static_cast<mask_int_t>(r));
-  }
-  inline mask_t operator^(mask_t l, mask_t r){
-    return static_cast<mask_t>(static_cast<mask_int_t>(l)
-			       ^ static_cast<mask_int_t>(r));
-  }
-  inline mask_t operator~(mask_t l){
-    return static_cast<mask_t>(~static_cast<mask_int_t>(l));
-  }
-  inline mask_t& operator|=(mask_t& l, mask_t r){
-    l=l|r;
-    return l;
-  }
-  inline mask_t& operator^=(mask_t& l, mask_t r){
-    l=l^r;
-    return l;
-  }
-  inline mask_t& operator&=(mask_t& l, mask_t r){
-    l=l&r;
-    return l;
-  }
+  typedef GenealMask<unsigned long long> Mask64;
+  typedef GenealMask<unsigned int> Mask32;
 
-  std::ostream& operator<<(std::ostream&, mask_t);
+
+#if OSL_WORDSIZE == 64
+  typedef unsigned long long mask_int_t;
+#elif OSL_WORDSIZE == 32
+  typedef unsigned int mask_int_t;
+#endif
+  typedef GenealMask<mask_int_t> mask_t;
+
+  std::ostream& operator<<(std::ostream&, const mask_t&);
 } // namespace osl
 
 #endif

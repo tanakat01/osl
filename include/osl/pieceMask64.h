@@ -10,42 +10,40 @@ namespace osl
   class PieceMask64
   {
   protected:
-    mask_t mask;
+    Mask64 mask;
   public:
-    static inline int numToIndex(int num){ return 0; }
-    static inline int numToOffset(int num){ return num; }
+    static int numToIndex(int num){ return 0; }
+    static int numToOffset(int num){ return num; }
     PieceMask64()
     {
       clearAll();
     }
-    explicit PieceMask64(mask_t const& m):mask(m)
+    explicit PieceMask64(Mask64 const& m):mask(m)
     {
     }
-    mask_t& getMask(int index) { return mask; }
-    const mask_t& getMask(int index) const { return mask; }
+  protected:
+    Mask64& writableMask(int index) { return mask; }
+  public:
+    const Mask64& getMask(int index) const { return mask; }
     void clearAll()
     {
-      mask=static_cast<mask_t>(0uLL);
+      mask=Mask64::makeDirect(0uLL);
     }
     void setAll()
     {
-      mask=static_cast<mask_t>(0xffffffffffuLL);
+      mask=Mask64::makeDirect(0xffffffffffuLL);
     }
     PieceMask64& operator^=(const PieceMask64& o)
     {
       mask ^= o.mask;
       return *this;
     }
-
-    bool isEmpty() const
-    { 
-      return mask==static_cast<mask_t>(0uLL);
-    }
+    bool none() const { return mask.none(); }
     bool hasMultipleBit() const
     {
-      if (isEmpty()) 
+      if (none()) 
 	return false;
-      return osl::hasMultipleBit(mask);
+      return mask.hasMultipleBit();
     }
     /**
      * bit の数を2まで数える
@@ -53,13 +51,13 @@ namespace osl
      */
     int countBit2() const 
     {
-      if (isEmpty()) 
+      if (none()) 
 	return 0;
-      return osl::countBit2(mask);
+      return mask.countBit2();
     }
     int countBit() const 
     {
-      return osl::countBit(mask);
+      return mask.countBit();
     }
   };
 }

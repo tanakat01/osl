@@ -83,7 +83,7 @@ namespace osl {
       const PieceMask pieceMask = (state.getOnBoardMask (player)
 				   & state.getEffect (pos)
 				   & bigPieceMask);
-      return pieceMask.isEmpty () ? false : true;
+      return pieceMask.any();
 #elif OSL_WORDSIZE == 32
       // TODO: 多分このコードで64bit 環境と共通にできると思うんだけど
       // 締切まではそのままに
@@ -95,7 +95,7 @@ namespace osl {
       const PieceMask pieceMask = (state.getOnBoardMask (player)
 				   & state.getEffect (pos)
 				   & bigPieceMask);
-      return pieceMask.isEmpty () ? false : true;
+      return pieceMask.any();
 #endif
     }
 

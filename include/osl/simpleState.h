@@ -174,7 +174,8 @@ namespace osl
     }
     template<Player P,Ptype T>
     bool hasPieceOnStand() const {
-      return (standMask(P).getMask(PtypeFuns<T>::indexNum) & static_cast<mask_t>(PtypeFuns<T>::indexMask))!=0;
+      return (standMask(P).getMask(PtypeFuns<T>::indexNum) 
+	      & mask_t::makeDirect(PtypeFuns<T>::indexMask)).any();
     }
     bool hasPieceOnStand(Player player,Ptype ptype) const{
 #if OSL_WORDSIZE == 64
@@ -183,18 +184,18 @@ namespace osl
        * 場合分けは本来不要のはず
        */
       return (standMask(player).getMask(0)
-	      & Ptype_Table.getMaskLow(ptype))!=0;
+	      & Ptype_Table.getMaskLow(ptype)).any();
 #elif OSL_WORDSIZE == 32
       return (standMask(player).getMask(Ptype_Table.getIndex(ptype))
-	      & Ptype_Table.getMaskLow(ptype))!=0;
+	      & Ptype_Table.getMaskLow(ptype)).any();
 #endif
     }
     /**
      * 持駒の枚数を数える
      */
     int countPiecesOnStand(Player pl,Ptype ptype) const{
-      return countBit(standMask(pl).getMask(Ptype_Table.getIndex(ptype))
-		      & Ptype_Table.getMaskLow(ptype));
+      return (standMask(pl).getMask(Ptype_Table.getIndex(ptype))
+	      & Ptype_Table.getMaskLow(ptype)).countBit();
     }
     /**
      * diff方向にあるPiece を求める. 
@@ -621,14 +622,14 @@ namespace osl
       numIndex=0;
       const mask_t ownMochigoma=
 	s.standMask(P).getMask(0) & Ptype_Table.getMaskLow(ptype);
-      assert(ownMochigoma!=(mask_t)0 || (s.dump(), 0));
-      num=numLow=bsf(ownMochigoma);
+      assert(ownMochigoma.any() || (s.dump(), 0));
+      num=numLow=ownMochigoma.bsf();
 #elif OSL_WORDSIZE == 32
       numIndex=Ptype_Table.getIndex(ptype);
       const mask_t ownMochigoma=
 	s.standMask(P).getMask(numIndex) & Ptype_Table.getMaskLow(ptype);
       assert(ownMochigoma!=0 || (s.dump(), 0));
-      numLow=bsf(ownMochigoma);
+      numLow=ownMochigoma.bsf();
       num=numLow|(numIndex<<5);
 #endif
       oldPiece=s.getPieceOf(num);
