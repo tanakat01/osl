@@ -36,7 +36,7 @@ using namespace osl;
 using namespace osl::record;
 
 void CsaTest::setUp(){
-  rec=CsaFile(OSL_DATADIR "../test/kcc2.csa").getRecord();
+  rec=CsaFile(OSL_DATADIR "../../osl/test/kcc2.csa").getRecord();
   state=rec.getInitialState();
   moves=rec.getMoves();
 }
