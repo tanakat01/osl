@@ -28,6 +28,7 @@ namespace osl
     template <class State, class Func>
     static void doUndoMove(State& state, Move move, Func f)
     {
+      assert(state.getTurn() == getPlayer(move));
       Position from=getFrom(move);
       Position to=getTo(move);
       if(from==OFFBOARD){
