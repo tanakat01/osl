@@ -32,7 +32,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(HistoryToTableTest);
 const int BLACK_WIN = 1000;
 const int DRAW = 0;
 const int WHITE_WIN = -1000;
-const int limit = search::SearchTable::CheckmateSpecialDepth;
+const int limit = search::SearchTable::HistorySpecialDepth;
 
 void HistoryToTableTest::testBestMoveInWin()
 {

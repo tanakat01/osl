@@ -95,9 +95,8 @@ namespace osl
       /**
        * 値を書き込む. 詰将棋や千日手対策を想定．
        */
-      void setAbsoluteValue(Move best_move, int value)
+      void setAbsoluteValue(Move best_move, int value, int limit)
       {
-	const int limit = SearchTable::CheckmateSpecialDepth;
 	lowerLimit = limit;
 	lowerBound = value;
 	upperLimit = limit;
