@@ -432,7 +432,6 @@ defenseForProof(const HashKey& key,
       PdNtesukiRecord *record_child_orig =
 	table.find(key_pass_orig, Position::STAND());
       ntesuki_assert (record_child_orig);
-#endif
 
       {
 	PdNtesukiRecord *record_orig =
@@ -442,6 +441,7 @@ defenseForProof(const HashKey& key,
 	ntesuki_assert(record_orig->getBestMove() != Move::INVALID());
 	ntesuki_assert((*record_orig)[passLeft - 1].isCheckmateSuccess());
       }
+#endif
 
       DefenseHelperProof<NtesukiSimulationSearcher, P> helper(this,
 							      key_pass,
