@@ -22,10 +22,10 @@ INCLUDES += -I /usr/local/include
 else
 ifdef DEBUG
 CXXOPTFLAGS ?=  -O0
-PROF = -pipe -Wall $(CXXOPTFLAGS) -g -DDEBUG 
+PROF = -pipe -Wall -march=$(CPUTYPE) $(CXXOPTFLAGS) -g -DDEBUG 
 else
 CXXOPTFLAGS =  -O2 
-PROF = -pipe -Wall $(CXXOPTFLAGS) -march=$(CPUTYPE) -fomit-frame-pointer -finline-limit=2000 -DNDEBUG
+PROF = -pipe -Wall -march=$(CPUTYPE) $(CXXOPTFLAGS) -march=$(CPUTYPE) -fomit-frame-pointer -finline-limit=2000 -DNDEBUG
 endif
 LDFLAGS +=  -L$(CXX_HOME)/lib -Wl,-rpath,$(CXX_HOME)/lib
 endif
@@ -48,6 +48,7 @@ BOARD_OBJS = generateAllMovesTest.o generateAddEffectMovesTest.o \
 	evalTest.o bitSimpleStateTest.o bitXmaskTest.o hashTest.o \
 	csaTest.o directionTest.o effectTest.o fixedProbabilityMovesTest.o \
 	kisenTest.o recordTest.o carray2dTest.o moveMapTest.o pieceStandTest.o \
+	 boardBitMaskTest.o\
 	ptypeListTest.o moveStackTest.o effectUtil.t.o
 SEARCH_OBJS = mtdfTest.o proofDisProofTest.o dualCheckMateSearcherTest.o \
 	mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \

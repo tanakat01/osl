@@ -5,6 +5,8 @@
 #include "osl/position.h"
 #include "osl/board.h"
 #include "osl/carray.h"
+#include <iosfwd>
+#define USE_XMM
 namespace osl{
   /**
    * SSE2も可なのだが，あまり良い方法が見つからない
@@ -18,12 +20,17 @@ namespace osl{
     union {
       v4sf xmm;
       unsigned long long mask[2];
+      unsigned char bMask[16];
     };
 #else
-    unsigned long long mask[2];
+    union {
+      unsigned long long mask[2];
+      unsigned char bMask[16];
+    };
 #endif
     friend BoardBitMask& operator&=(BoardBitMask& lhs,BoardBitMask const& rhs);
     friend BoardBitMask& operator^=(BoardBitMask& lhs,BoardBitMask const& rhs);
+    friend BoardBitMask operator^(BoardBitMask& src1,BoardBitMask const& src2);
   public:
     BoardBitMask(){}
     template<class State>
@@ -47,6 +54,7 @@ namespace osl{
      * 33-41 44-52 55-63
      * 66-74 77-85 88-96
      * でやってみる
+     * 香車と角の利きをなんとかするアイデアもあったのだが
      */
     static int positionToOffset(Position pos){
       assert(isOnBoard(pos));
@@ -60,7 +68,7 @@ namespace osl{
     void setBit(int offset){
       assert(0<=offset && offset<=96);
       int index=offset>>6;
-      int tmpMask=1<<(offset&63);
+      unsigned long long tmpMask=1ull<<(offset&63);
       mask[index]|= tmpMask;
     }
     void setBit(Position pos){
@@ -72,7 +80,7 @@ namespace osl{
     void clearBit(int offset){
       assert(0<=offset && offset<=96);
       int index=offset>>6;
-      int tmpMask=1<<(offset&63);
+      unsigned long long tmpMask=1ull<<(offset&63);
       mask[index]&= ~tmpMask;
     }
     void clearBit(Position pos){
@@ -103,6 +111,21 @@ namespace osl{
 #endif
     return lhs;
   }
+
+  inline BoardBitMask operator^(BoardBitMask const& lhs,BoardBitMask const& rhs){
+#ifdef USE_XMM
+    BoardBitMask ret=lhs;
+    ret.xmm=__builtin_ia32_xorps(lhs.xmm,rhs.xmm);
+    return ret;
+#else
+    BoardBitMask ret=lhs;
+    ret.mask[0]^=rhs.mask[0];
+    ret.mask[1]^=rhs.mask[1];
+    return ret;
+#endif
+  }
+  std::ostream& operator<<(std::ostream& os,BoardBitMask const& boardBitMask);
+
   class BoardBitMaskTable{
     CArray<BoardBitMask, POSITION_SIZE> maskOfPosition;
     CArray<CArray<BoardBitMask, POSITION_SIZE>,POSITION_SIZE> rookBetweenMask;

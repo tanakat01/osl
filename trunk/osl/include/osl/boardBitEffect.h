@@ -34,8 +34,7 @@ namespace osl{
     static void doUndoSimpleMove(state_t& s, 
 				 Position from, Position to, int promoteMask,F& func){
       BoardBitMask oldMask=s.emptyMask;
-      s.emptyMask^=boardBitMaskTable.getMask(from);
-      s.emptyMask^=boardBitMaskTable.getMask(to);
+      s.emptyMask^=(boardBitMaskTable.getMask(from)^boardBitMaskTable.getMask(to));
       ApplyDoUndoSimpleMove<P,BaseState>::doUndoSimpleMove(s,from,to,promoteMask,func);
       s.emptyMask=oldMask;
     }
