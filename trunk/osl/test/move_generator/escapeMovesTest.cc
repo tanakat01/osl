@@ -358,7 +358,7 @@ static void testMoveFile(const std::string& fileName){
     MoveVector allMoves;
     Store store(allMoves);
     //    std::cerr << "Before AllGene: " << neState.pawnMask[0] << "," << neState.pawnMask[1] << std::endl;
-    AllMoves<PawnMaskState,Store>::
+    AllMoves<NumEffectState,Store>::
       generateMoves(neState.getTurn(),neState,store);
     //    std::cerr << "After AllGene: " << neState.pawnMask[0] << "," << neState.pawnMask[1] << std::endl;
     {

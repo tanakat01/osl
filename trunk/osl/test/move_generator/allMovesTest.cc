@@ -7,7 +7,7 @@
 #include "osl/record/csa.h"
 #include "osl/move.h"
 #include "osl/moveVector.h"
-#include "osl/pawnMaskState.h"
+#include "osl/numEffectState.h"
 #include <fstream>
 #include <iostream>
 #include <cppunit/TestCase.h>
@@ -19,7 +19,7 @@ class generateAllMovesTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testMoveMember );
   CPPUNIT_TEST_SUITE_END();
  private:
-  osl::PawnMaskState state;
+  osl::NumEffectState state;
  public:
   generateAllMovesTest::generateAllMovesTest();
   void testMoveGen();
@@ -34,7 +34,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(generateAllMovesTest);
 
 generateAllMovesTest::generateAllMovesTest()
 {
-  state=PawnMaskState(CsaString(
+  state=NumEffectState(CsaString(
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -72,18 +72,18 @@ static void myStateTest(State& state0){
 
 void generateAllMovesTest::testMoveGen(){
   // std::cerr << std::endl << " generateAllMovesTest::testMoveGen" << std::endl;
-  PawnMaskState state1(state);
+  NumEffectState state1(state);
   myStateTest(state1);
 }
 
 static void testMoveFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
-  PawnMaskState state(rec.getInitialState());
+  NumEffectState state(rec.getInitialState());
   const std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     MoveVector curMoves;
     Store action(curMoves);
-    AllMoves<PawnMaskState,Store>::generateMoves(state.getTurn(),state,action);
+    AllMoves<NumEffectState,Store>::generateMoves(state.getTurn(),state,action);
     curMoves.unique();
 #if 1
     // 動いた結果王が取られる手も生成してしまう．

@@ -97,7 +97,7 @@ static void testFile(const std::string& fileName)
   {
     MoveVector allMoves;
     Store store(allMoves);
-    AllMoves<PawnMaskState,Store>::
+    AllMoves<NumEffectState,Store>::
       generateMoves(eState.getTurn(),eState,store);
     for(int y=1;y<=9;y++)
       for(int x=9;x>0;x--)

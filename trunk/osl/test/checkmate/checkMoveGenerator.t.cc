@@ -28,6 +28,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(CheckMoveGeneratorTest);
 
 using namespace osl;
 using namespace osl::checkmate;
+extern bool isShortTest;
 
 void CheckMoveGeneratorTest::testBug()
 {
@@ -48,11 +49,13 @@ void CheckMoveGeneratorTest::testBug()
   const Move lastMove = newDrop(newPosition(7,5),SILVER,WHITE);
   CheckMoveList moves;
   CheckMoveGenerator<WHITE>::generateEscape(hState, moves);
-  std::cerr << moves;
+  if (! isShortTest)
+    std::cerr << moves;
 
   moves.clear();
   CheckMoveGenerator<BLACK>::generateAttack(hState, moves, lastMove);
-  std::cerr << moves;
+  if (! isShortTest)
+    std::cerr << moves;
 }
 
 void CheckMoveGeneratorTest::testEscape()
