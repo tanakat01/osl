@@ -188,7 +188,6 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
       static stat::Ratio ratio("proofByPropagatedSimulation (attack)");
 #endif
       ProofOracleAttack oracle(record->proofSimulationAvailable);
-      record->proofSimulationAvailable = 0;
       assert(oracle.isValid());
       typedef OracleProver<State,Table> prover_t;
       prover_t prover(table);
@@ -200,6 +199,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 #endif      
       if (result)
 	return;
+      record->proofSimulationAvailable = 0;
     }
   }
   check_assert(! record->needMoveGeneration());
@@ -348,7 +348,6 @@ setUpDefenseNode(CheckHashRecord *record)
   for (CheckMoveList::iterator p=record->moves.begin();
        p!=record->moves.end(); ++p)
     p->costDisProof -= minCost;
-
   return false;
 }
   

@@ -54,12 +54,18 @@ namespace osl
       ProofOracleAttack expandOracle(Move defense)
       {
 	check_assert(guide);
-	for (CheckMoveList::const_iterator p=guide->moves.begin();
-	     p!=guide->moves.end(); ++p)
+	const CheckMoveList& moves 
+	  = (guide->finalByDominance 
+	     ? guide->finalByDominance->moves
+	     : guide->moves);
+	for (CheckMoveList::const_iterator p=moves.begin();
+	     p!=moves.end(); ++p)
 	{
 	  if (p->move == defense)
 	  {
-	    check_assert(isCheckmateSuccess(guide->proofDisProof));
+	    check_assert(p->record || (guide->dump(), 0));
+	    check_assert(isCheckmateSuccess(p->record->proofDisProof)
+			 || (guide->dump(), 0));
 	    return ProofOracleAttack(p->record);
 	  }
 	}

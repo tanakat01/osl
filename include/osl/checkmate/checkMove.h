@@ -5,6 +5,7 @@
 
 #include "osl/move.h"
 #include "osl/checkmate/proofDisProof.h"
+#include <iosfwd>
 namespace osl
 {
   namespace checkmate
@@ -61,7 +62,8 @@ namespace osl
 	return (mask & flag) == 0;
       }
     };
-    
+    std::ostream& operator<<(std::ostream& os, MoveFlags);
+    std::ostream& operator<<(std::ostream& os, MoveFilter);
     /** 
      * 詰将棋で使う指手
      * TODO: cost は [-8:8] くらいで充分なので圧縮する?
