@@ -4,6 +4,7 @@
 #define _QUIESCENCESEARCH_TCC
 
 #include "osl/search/quiescenceSearch.h"
+#include "osl/search/shouldPromoteCut.h"
 #include "osl/moveVector.h"
 #include "osl/storeMoveAction.h"
 #include "osl/generateCaptureMoves.h"
@@ -139,9 +140,7 @@ examineMoves(const MoveVector& moves, int& alpha, int beta, int depth, eval_t ev
 	continue;
       const Ptype ptype = getPtype(move);
       // À®
-      if (canPromotePosition<P>(to) 
-	  && isBasic(ptype)
-	  && ptypeTable.isBetterToPromote(ptype))
+      if (ShouldPromoteCut::canIgnore<P>(ptype, to))
 	continue;
     }
     

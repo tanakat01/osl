@@ -290,7 +290,7 @@ selectBestMoveByHigherF(int limit, MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter
     
   while (higherMoves.size() > 1)
   {
-    higherMoves.dump();
+    higherMoves.dump();		// TODO: nextHigherMoves を作って swap する形式にしないと出力がうるさい
     typename MtdfMoveSorter<P>::iterator p = higherMoves.begin();
     const int bestValue = p->first;
     if (isWinValue(P, bestValue))
@@ -304,7 +304,8 @@ selectBestMoveByHigherF(int limit, MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter
       lastF = bestValue + delta(P);
 
       MoveLogProb moveToTry = p->second; // copy
-      moveToTry.setLogProbAtMost(Probabilities::tableMove);
+      // 効果はあるが遅いので3つ以内とか制限?
+      // moveToTry.setLogProbAtMost(Probabilities::tableMove);
       ++p;
 
       int val,maxVal=lastF-delta(P);
