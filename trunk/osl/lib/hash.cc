@@ -27,6 +27,10 @@ osl::HashKey::HashKey(int v0,int v1,int v2, int v3){
   v[0]=v0; v[1]=v1; v[2]=v2; v[3]=v3;
 }
 
+osl::HashKey::HashKey(HashKey const& hash){
+  v[0]=hash.v[0]; v[1]=hash.v[1]; v[2]=hash.v[2]; v[3]=hash.v[3];
+}
+
 void osl::HashKey::setRandom(){
   v[0]=((unsigned int)mtRandom() & (~1)); // 下位一ビットは手番用途に開けておく
   v[1]=(unsigned int)mtRandom(); 

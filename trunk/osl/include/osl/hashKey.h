@@ -21,6 +21,7 @@ namespace osl
     /** make zero initialized key */
     HashKey();
     HashKey(int v0,int v1,int v2, int v3);
+    HashKey(HashKey const& hashKey);
     void setRandom();
     void xorPlayer() {
       v[0]^=1;
