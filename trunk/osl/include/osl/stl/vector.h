@@ -8,19 +8,23 @@
 
 namespace osl
 {
-  template <class T>
-  struct vector : public std::vector<T,pool_allocator<T> >
+  namespace stl
   {
-    typedef std::vector<T,pool_allocator<T> > base_t;
-    vector() {}
-    explicit vector(size_t s) : base_t(s)
+    template <class T>
+    struct vector : public std::vector<T,pool_allocator<T> >
     {
-    }
-    vector(size_t s, const T& val) : base_t(s,val)
-    {
-    }
-  };
-}
+      typedef std::vector<T,pool_allocator<T> > base_t;
+      vector() {}
+      explicit vector(size_t s) : base_t(s)
+      {
+      }
+      vector(size_t s, const T& val) : base_t(s,val)
+      {
+      }
+    };
+  } // namespace stl
+  using stl::vector;
+} // namespace stl
 
 #endif /* VECTOR_H */
 // ;;; Local Variables:

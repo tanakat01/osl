@@ -8,12 +8,15 @@
 
 namespace osl
 {
-  template <class T>
-  struct stack : public std::stack<T, vector<T> >
+  namespace stl
   {
-  };
-
-} // namespace osl
+    template <class T>
+    struct stack : public std::stack<T, vector<T> >
+    {
+    };
+  } // namespace stl
+  using stl::stack;
+} // namespace stl
 
 #endif /* STACK_H */
 // ;;; Local Variables:
