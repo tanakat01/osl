@@ -27,9 +27,9 @@ namespace osl
     {
       Disprover *prover;
       CheckHashRecord *record;
-      DisproofOracleDefense<P> oracle;
-      OracleDisproverDefense(Disprover *p, 
-			     CheckHashRecord *r, DisproofOracleDefense<P> o)
+      const DisproofOracleDefense<P>& oracle;
+      OracleDisproverDefense(Disprover *p, CheckHashRecord *r, 
+			     const DisproofOracleDefense<P>& o)
 	: prover(p), record(r), oracle(o)
       {
       }
@@ -50,9 +50,9 @@ namespace osl
     {
       Disprover *prover;
       CheckHashRecord *record;
-      DisproofOracleAttack<P> oracle;
-      OracleDisproverAttack(Disprover *p, 
-			    CheckHashRecord *r, DisproofOracleAttack<P> o)
+      const DisproofOracleAttack<P>& oracle;
+      OracleDisproverAttack(Disprover *p, CheckHashRecord *r, 
+			    const DisproofOracleAttack<P>& o)
 	: prover(p), record(r), oracle(o)
       {
       }
@@ -70,12 +70,12 @@ namespace osl
 template <class State, class Table>
 template <osl::Player P>
 bool osl::checkmate::OracleDisprover<State,Table>::
-proofNoCheckmate(State& state, const PathEncoding& rootPath,
-		 DisproofOracleAttack<P> oracle)
+proofNoCheckmate(State& state, const PathEncoding& root_path,
+		 const DisproofOracleAttack<P>& oracle)
 {
   check_assert(oracle.isValid());
   check_assert(state.getTurn() == P);
-  path = rootPath;
+  path = root_path;
   this->state = &state;
   CheckmateRecorder::setState(&state);
   CheckHashRecord *record = table.find(state.getHash());
@@ -107,8 +107,9 @@ proofNoCheckmate(State& state, const PathEncoding& rootPath,
 template <class State, class Table>
 template <osl::Player P>
 bool osl::checkmate::OracleDisprover<State,Table>::
-proofEscape(State& state, const PathEncoding& rootPath,
-	    DisproofOracleDefense<P> oracle, Move& bestMove, Move lastMove)
+proofEscape(State& state, const PathEncoding& root_path,
+	    const DisproofOracleDefense<P>& oracle, 
+	    Move& best_move, Move last_move)
 {
   check_assert(oracle.isValid());
   check_assert(state.getTurn() == alt(P));
@@ -121,7 +122,7 @@ proofEscape(State& state, const PathEncoding& rootPath,
 	       || oracle.guide->proofDisproof() == ProofDisproof::NoEscape()
 	       || (oracle.guide->dump(), 0));
 #endif
-  path = rootPath;
+  path = root_path;
   this->state = &state;
   CheckmateRecorder::setState(&state);
   CheckHashRecord *record = table.find(state.getHash());
@@ -148,9 +149,9 @@ proofEscape(State& state, const PathEncoding& rootPath,
   {
     if (record->hasBestMove())
     {
-      bestMove = record->getBestMove()->move;
-      check_assert(bestMove.isValid());
-      check_assert(bestMove.player() == alt(P));
+      best_move = record->getBestMove()->move;
+      check_assert(best_move.isValid());
+      check_assert(best_move.player() == alt(P));
     }
     else
     {
@@ -158,7 +159,7 @@ proofEscape(State& state, const PathEncoding& rootPath,
     }
     return true;
   }
-  if (record->proofDisproof().isPawnDropFoul(lastMove))
+  if (record->proofDisproof().isPawnDropFoul(last_move))
     return true;
   return false;
 }
@@ -166,7 +167,7 @@ proofEscape(State& state, const PathEncoding& rootPath,
 template <class State, class Table>
 template <osl::Player P>
 void osl::checkmate::OracleDisprover<State,Table>::
-attack(CheckHashRecord *record, DisproofOracleAttack<P> oracle)
+attack(CheckHashRecord *record, const DisproofOracleAttack<P>& oracle)
 {
 #ifndef NDEBUG
   CheckmateRecorder::Tracer tracer("disproof oracle attack ", record, 
@@ -442,7 +443,7 @@ confirmNoEscape(CheckHashRecord *record)
 template <class State, class Table>
 template <osl::Player P>
 void osl::checkmate::OracleDisprover<State,Table>::
-defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
+defense(CheckHashRecord *record, const DisproofOracleDefense<P>& oracle)
 {
 #ifndef NDEBUG
   CheckmateRecorder::Tracer tracer("disproof oracle defense", record, 
@@ -671,17 +672,17 @@ template <class State, class Table>
 bool osl::checkmate::OracleDisprover<State,Table>::
 proofEscape(State& state, const PathEncoding& path,
 	    CheckHashRecord *record, const PathEncoding& opath,
-	    Move& bestMove, Move lastMove)
+	    Move& best_move, Move last_move)
 {
   if (state.getTurn() == BLACK)
   {
     DisproofOracleDefense<WHITE> oracle(record, opath);
-    return proofEscape(state, path, oracle, bestMove, lastMove);
+    return proofEscape(state, path, oracle, best_move, last_move);
   }
   else
   {
     DisproofOracleDefense<BLACK> oracle(record, opath);
-    return proofEscape(state, path, oracle, bestMove, lastMove);
+    return proofEscape(state, path, oracle, best_move, last_move);
   }
 }
 
