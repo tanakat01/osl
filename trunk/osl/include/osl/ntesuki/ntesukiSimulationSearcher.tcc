@@ -20,7 +20,7 @@ template <typename State,
 template <class Searcher, Player P>
 class
 NtesukiSimulationSearcher<State, GetAttackMoves, GetDefenseMoves>::
-AttackHelper
+AttackHelperProof
 {
   Searcher* searcher;
   HashKey key, key_orig;
@@ -28,7 +28,7 @@ AttackHelper
   unsigned short distance;
 
 public:
-  AttackHelper(Searcher* searcher,
+  AttackHelperProof(Searcher* searcher,
 		    HashKey key,
 		    HashKey key_orig,
 		    unsigned int passLeft,
@@ -49,7 +49,7 @@ template <typename State,
 	  typename GetDefenseMoves>
 template <class Searcher, Player P>
 class NtesukiSimulationSearcher<State, GetAttackMoves, GetDefenseMoves>::
-DefenseHelper
+DefenseHelperProof
 {
   Searcher* searcher;
   HashKey key, key_orig;
@@ -57,7 +57,7 @@ DefenseHelper
   unsigned short distance;
 
 public:
-  DefenseHelper(Searcher* searcher,
+  DefenseHelperProof(Searcher* searcher,
 		     HashKey key,
 		     HashKey key_orig,
 		     unsigned int passLeft,
@@ -70,6 +70,66 @@ public:
   void operator()(Position p)
   {
     (*searcher).template attackForProof<PlayerTraits<P>::opponent>
+      (key, key_orig, passLeft, distance);
+  }
+};
+
+template <typename State,
+	  typename GetAttackMoves,
+	  typename GetDefenseMoves>
+template <class Searcher, Player P>
+class
+NtesukiSimulationSearcher<State, GetAttackMoves, GetDefenseMoves>::
+AttackHelperDisproof
+{
+  Searcher* searcher;
+  HashKey key, key_orig;
+  unsigned int passLeft;
+  unsigned short distance;
+
+public:
+  AttackHelperDisproof(Searcher* searcher,
+		       HashKey key,
+		       HashKey key_orig,
+		       unsigned int passLeft,
+		       unsigned short distance)
+    : searcher(searcher), key(key), key_orig(key_orig),
+      passLeft(passLeft), distance(distance)
+  {}
+
+  void operator()(Position p)
+  {
+    (*searcher).template defenseForDisproof<PlayerTraits<P>::opponent>
+      (key, key_orig, passLeft, distance, p);
+  }
+};
+      
+template <typename State,
+	  typename GetAttackMoves,
+	  typename GetDefenseMoves>
+template <class Searcher, Player P>
+class NtesukiSimulationSearcher<State, GetAttackMoves, GetDefenseMoves>::
+DefenseHelperDisproof
+{
+  Searcher* searcher;
+  HashKey key, key_orig;
+  unsigned int passLeft;
+  unsigned short distance;
+
+public:
+  DefenseHelperDisproof(Searcher* searcher,
+			HashKey key,
+			HashKey key_orig,
+			unsigned int passLeft,
+			unsigned short distance)
+    : searcher(searcher), key(key), key_orig(key_orig),
+      passLeft(passLeft), distance(distance)
+  {}
+
+	
+  void operator()(Position p)
+  {
+    (*searcher).template attackForDisproof<PlayerTraits<P>::opponent>
       (key, key_orig, passLeft, distance);
   }
 };
@@ -201,11 +261,11 @@ attackForProof(const HashKey& key,
   const HashKey key_child_orig =
     key_orig.newHashWithMove(best_move);
 
-  AttackHelper<NtesukiSimulationSearcher, P> helper(this,
-						    key_child,
-						    key_child_orig,
-						    passLeft,
-						    distance + 1);
+  AttackHelperProof<NtesukiSimulationSearcher, P> helper(this,
+							 key_child,
+							 key_child_orig,
+							 passLeft,
+							 distance + 1);
   ApplyMoveWithPath<P>::doUndoMove(state, path, best_move, helper);
 
   if (0 == passLeft &&
@@ -421,11 +481,11 @@ defenseForProof(const HashKey& key,
     const HashKey key_child_orig =
       key_orig.newHashWithMove(moves[i]);
 	  
-    DefenseHelper<NtesukiSimulationSearcher, P> helper(this,
-						       key_child,
-						       key_child_orig,
-						       passLeft,
-						       distance + 1);
+    DefenseHelperProof<NtesukiSimulationSearcher, P> helper(this,
+							    key_child,
+							    key_child_orig,
+							    passLeft,
+							    distance + 1);
     ApplyMoveWithPath<P>::doUndoMove(state, path, moves[i], helper);
     if (result.isCheckmateFail())
     {
@@ -455,15 +515,124 @@ attackForDisproof(const HashKey& key,
   ++node_count;
   ntesuki_assert(P == state.getTurn());
 
-  PdNtesukiRecord* record =
+  PdNtesukiRecord *record =
     table.allocate(key, Position::STAND(), distance);
-  PdNtesukiRecord* record_orig =
+  PdNtesukiRecord *record_orig =
     table.find(key_orig, Position::STAND());
+
+  /* defense で元のシナリオにない手があった */
+  if (!record_orig)
+  {
+    result = ProofDisproof::Checkmate();
+    if (debug) std::cerr << "\nno such move in original scenario\n";
+    return;
+  }
+  /* 元のシナリオが間違っている */
+  if (!(*record_orig)[passLeft].isCheckmateFail())
+  {
+    if (0 == passLeft)
+    {
+      result = ProofDisproof::Checkmate();
+      if (debug) std::cerr << "\n!!BUG!! original scenario corrupt\n";
+      return;
+    }
+    else
+    {
+      attackForDisproof<P>(key, key_orig, passLeft - 1, distance);
+      if ((*record)[passLeft - 1].isCheckmateFail())
+      {
+	(*record)[passLeft] = (*record)[passLeft - 1];
+      }
+      return;
+    }
+  }
+
+  PdNtesukiRecord::VisitLock visitLock(record, __FILE__,
+				       __LINE__, state);
+
+  record->distance =
+    (distance < record->distance) ? distance : record->distance;
+
+  /* n が少ないときの結果を確定 */
+  if (passLeft > 0)
+  {
+    PdNtesukiRecord::UnVisitLock unVisitLock(record, __FILE__,
+					     __LINE__, state);
+    attackForDisproof<P>(key, key_orig, passLeft - 1, distance);
+
+    result = (*record)[passLeft - 1];
+    if (!result.isCheckmateFail())
+    {
+      (*record)[passLeft] = result;
+      return;
+    }
+  }
+
+  MoveVector moves;
+  GetAttackMoves gam;
+  
+  if (0 == passLeft)
+  {
+    gam.template generate<P>(static_cast<const NumEffectState&>(state),
+			     record->moves_checkmate, Position::STAND(), 0);
+    moves = record->moves_checkmate;
+  }
+  else
+  {
+    gam.template generate<P>(static_cast<const NumEffectState&>(state),
+			     record->moves_ntesuki, Position::STAND(), passLeft);
+    moves = record->moves_ntesuki;
+  }
+
+  /* 攻める手の実行
+   */
+  for (size_t i = 0; i < moves.size(); ++i)
+  {
+    const HashKey key_child =
+      key.newHashWithMove(moves[i]);
+    const HashKey key_child_orig =
+      key_orig.newHashWithMove(moves[i]);
+	  
+    AttackHelperDisproof<NtesukiSimulationSearcher, P> helper(this,
+							      key_child,
+							      key_child_orig,
+							      passLeft,
+							      distance + 1);
+    ApplyMoveWithPath<P>::doUndoMove(state, path, moves[i], helper);
+    if (result.isCheckmateSuccess())
+    {
+      if (debug) std::cerr << moves[i] <<"\n";
+      return;
+    }
+  }
+  result = ProofDisproof::NoCheckmate();
+  return;
+}
+
+template <typename State,
+	  typename GetAttackMoves,
+	  typename GetDefenseMoves>
+template <Player P>
+void
+NtesukiSimulationSearcher<State, GetAttackMoves, GetDefenseMoves>::
+defenseForDisproof(const HashKey& key,
+		   const HashKey& key_orig,
+		   const unsigned int passLeft,
+		   unsigned short distance,
+		   Position last_to)
+{
+  ++node_count;
+  ntesuki_assert(P == state.getTurn());
+
+  PdNtesukiRecord* record =
+    table.allocate(key, last_to, distance);
+  PdNtesukiRecord* record_orig =
+    table.find(key_orig, last_to);
   ntesuki_assert(record_orig);
   /* 元のシナリオが間違っている */
   if (!(*record_orig)[passLeft].isCheckmateFail())
   {
-    result = ProofDisproof::Checkmate();
+    result = ProofDisproof::NoCheckmate();
     if (debug) std::cerr << "\n!!BUG!! original scenario corrupt\n";
     return;
   }
@@ -493,281 +662,108 @@ attackForDisproof(const HashKey& key,
     return;
   }
 
-  //n が少ないときの結果を参照
-  if (passLeft > 0 &&
-      (*record_orig)[passLeft - 1].isCheckmateSuccess())
+  /* n が少ないときの結果を確定 */
+  if (passLeft > 0)
   {
     PdNtesukiRecord::UnVisitLock unVisitLock(record, __FILE__,
 					     __LINE__, state);
-    attackForDisproof<P>(key, key_orig,
-		       passLeft - 1, distance);
+    defenseForDisproof<P>(key, key_orig,
+			  passLeft - 1, distance, last_to);
 	    
-    result = (*record)[passLeft - 1];
     if (result.isCheckmateSuccess())
     {
+      return;
+    }
+    ntesuki_assert(result.isCheckmateFail())
+  }
+
+  /* 以前の bestMove を実行
+   */	
+  Move best_move = record->bestMove;
+  if (Move::PASS() != best_move)
+  {
+    if (!state.template isAlmostValidMove<false>(best_move))
+    {
+      result = ProofDisproof::Checkmate();
+      if (debug) std::cerr << "\nnow invalid move"
+			   << best_move << "\n";
+      return;
+    }
+
+    const HashKey key_child =
+      key.newHashWithMove(best_move);
+    const HashKey key_child_orig =
+      key_orig.newHashWithMove(best_move);
+
+    DefenseHelperDisproof<NtesukiSimulationSearcher, P> helper(this,
+							       key_child,
+							       key_child_orig,
+							       passLeft,
+							       distance + 1);
+    ApplyMoveWithPath<P>::doUndoMove(state, path, best_move, helper);
+
+    if (result.isCheckmateFail())
+    {
+      result = ProofDisproof::NoCheckmate();
       (*record)[passLeft] = result;
+      record->bestMove = best_move;
+      return;
     }
     else
     {
-      result = ProofDisproof::NoCheckmate();
+      if (debug) std::cerr << best_move
+			   <<"\n";
+      /* 少なくとも simulation は失敗した */
+      ntesuki_assert(result.isCheckmateSuccess());
     }
-    return;
   }
-
-  /*
-   * 守り側の手を生成する
-   *  - 王手がかかっているか調べる(王手がかかっていた場合には逃げる手を生成する)
-   *  - そうでないなら，通常の手生成を行う
+  /* ここで、受け方が反撃の即詰がないか調べる
    */
-  MoveVector moves;
-
-  const Position kingPosition 
-    = state.template getKingPosition<P>();
-  const bool underAttack
-    = state.hasEffectBy(PlayerTraits<P>::opponent, kingPosition);
-
-  //王手のかかっている局面
-  if (underAttack)
   {
-    if (record->needMoveGeneration(0))
+    Move attack_back;
+    unsigned short oracle_age = 0;
+    bool checkmate = checkmate_searcher.
+      template isWinningState<P>(1000000, state, path,
+				 attack_back, oracle_age);
+    if (checkmate)
     {
-      GenerateEscapeKing::generate(static_cast<const NumEffectState&>(state),
-				   record->moves_checkmate);
-    }
-    moves = record->moves_checkmate;
-
-    if (moves.empty())
-    {
-      result = ProofDisproof::NoEscape();
+      result = ProofDisproof::AttackBack();
       (*record)[passLeft] = result;
+      if (debug) std::cerr << "\nattack back\n";
       return;
     }
   }
-  //王手のかかっていない局面
-  else// !underAttack
-  {
-    if (0 == passLeft)
-    {
-      //パスできない! → 攻撃は失敗
-      result = ProofDisproof::NoCheckmate();
-      (*record)[passLeft] = result;
-      if (debug) std::cerr << "\nno attack in checkmate sequence\n";
-      return;
-    }
-    else
-    {
-      //パスをしてみる
-      /*
-       * ここで、受け方が反撃の即詰がないか調べる
-       */
-      Move attack_back;
-      unsigned short oracle_age = 0;
-      bool checkmate = checkmate_searcher.
-	template isWinningState<P>(1000000, state, path,
-				   attack_back, oracle_age);
-      if (checkmate)
-      {
-	result = ProofDisproof::AttackBack();
-	(*record)[passLeft] = result;
-	if (debug) std::cerr << "\nattack back\n";
-	return;
-      }
 
-      const HashKey key_pass =
-	key.newHashWithMove(Move::PASS());
-      const HashKey key_pass_orig =
-	key_orig.newHashWithMove(Move::PASS());
+  /* パスを試してみる
+   */
+  {
+    const HashKey key_pass =
+      key.newHashWithMove(Move::PASS());
+    const HashKey key_pass_orig =
+      key_orig.newHashWithMove(Move::PASS());
 
 #ifndef NDEBUG
-      PdNtesukiRecord *record_child =
-	table.find(key_pass, Position::STAND());
+    PdNtesukiRecord *record_child =
+      table.find(key_pass, Position::STAND());
 #endif
-      assert ((!record_child) ||
-	      (!record_child->isVisited()));
+    assert ((!record_child) ||
+	    (!record_child->isVisited()));
 
-      state.changeTurn();
-      path.pushMove(Move::PASS());
-      attackForProof<PlayerTraits<P>::opponent>(key_pass,
-						key_pass_orig,
-						passLeft - 1,
-						distance + 1);
-      path.popMove(Move::PASS());
-      state.changeTurn();
-    }
+    state.changeTurn();
+    path.pushMove(Move::PASS());
+    attackForDisproof<PlayerTraits<P>::opponent>(key_pass,
+						 key_pass_orig,
+						 passLeft - 1,
+						 distance + 1);
+    path.popMove(Move::PASS());
+    state.changeTurn();
 
     if (result.isCheckmateFail())
     {
       if (debug) std::cerr << "(no valid pass any more)\n";
       return;
     }
-    assert(result.isCheckmateSuccess());
-
-    if (record->needMoveGeneration(1))
-    {
-      GetAttackMoves gam;
-      gam.template generate<P>(static_cast<const NumEffectState&>(state),
-			       record->moves_ntesuki);
-    }
-    moves = record->moves_ntesuki;
-
-    if (moves.empty())
-    {
-      /*
-       * 反撃の手がない状態(反撃の手が足りないだけのことが多い)
-       */
-      result = ProofDisproof::Checkmate();
-      (*record)[passLeft] = result;
-      return;
-    }
   }
-
-  ntesuki_assert(!moves.empty());
-  /*
-   * 受ける手の実行
-   */
-  for (size_t i = 0; i < moves.size(); ++i)
-  {
-    const HashKey key_child =
-      key.newHashWithMove(moves[i]);
-    const HashKey key_child_orig =
-      key_orig.newHashWithMove(moves[i]);
-	  
-    AttackHelper<NtesukiSimulationSearcher, P> helper(this,
-						       key_child,
-						       key_child_orig,
-						       passLeft,
-						       distance + 1);
-    ApplyMoveWithPath<P>::doUndoMove(state, path, moves[i], helper);
-    if (result.isCheckmateFail())
-    {
-      if (debug) std::cerr << moves[i] <<"\n";
-      return;
-    }
-  }
-  (*record)[passLeft] = result;
-  assert(result.isCheckmateSuccess());
-  return;
-}
-
-template <typename State,
-	  typename GetAttackMoves,
-	  typename GetDefenseMoves>
-template <Player P>
-void
-NtesukiSimulationSearcher<State, GetAttackMoves, GetDefenseMoves>::
-defenseForDisproof(const HashKey& key,
-		const HashKey& key_orig,
-		const unsigned int passLeft,
-		unsigned short distance,
-		Position last_to)
-{
-  ++node_count;
-  ntesuki_assert(P == state.getTurn());
-
-  PdNtesukiRecord *record =
-    table.allocate(key, last_to, distance);
-  PdNtesukiRecord *record_orig =
-    table.find(key_orig, last_to);
-
-  /* defense で元のシナリオにない手があった */
-  if (!record_orig || record_orig->bestMove == Move::PASS())
-  {
-    result = ProofDisproof::NoCheckmate();
-    if (debug) std::cerr << "\nno such move in original scenario\n";
-    return;
-  }
-  /* 元のシナリオが間違っている */
-  if (!(*record_orig)[passLeft].isCheckmateSuccess())
-  {
-    if (0 == passLeft)
-    {
-      result = ProofDisproof::NoCheckmate();
-      if (debug) std::cerr << "\n!!BUG!! original scenario corrupt\n";
-      return;
-    }
-    else
-    {
-      attackForProof<P>(key, key_orig, passLeft - 1, distance);
-      if ((*record)[passLeft - 1].isCheckmateSuccess())
-      {
-	(*record)[passLeft] = (*record)[passLeft - 1];
-      }
-      return;
-    }
-  }
-
-  Move best_move = record_orig->bestMove;
-  /* invalid move となってしまった */
-  if (!state.template isAlmostValidMove<false>(best_move))
-  {
-    result = ProofDisproof::NoCheckmate();
-    if (debug) std::cerr << "\nnow invalid move"
-			 << best_move << "\n";
-    return;
-  }
-	
-  PdNtesukiRecord::VisitLock visitLock(record, __FILE__,
-				       __LINE__, state);
-  record->distance =
-    (distance < record->distance) ? distance : record->distance;
-
-  /* n が少ないときの結果を参照 */
-  if ((passLeft > 0) && 
-      (*record_orig)[passLeft - 1].isCheckmateSuccess())
-  {
-    PdNtesukiRecord::UnVisitLock unVisitLock(record, __FILE__,
-					     __LINE__, state);
-    defenseForDisproof<P>(key, key_orig, passLeft - 1, distance);
-
-    result = (*record)[passLeft - 1];
-    if (result.isCheckmateSuccess())
-    {
-      (*record)[passLeft] = result;
-    }
-    else
-    {
-      if (debug) std::cerr << "not a checkmate for less passLeft\n"
-			   << result << "\n";
-      result = ProofDisproof::NoCheckmate();
-    }
-    return;
-  }
-
-  /*
-   * 以前の bestMove を実行
-   */
-	
-  const HashKey key_child =
-    key.newHashWithMove(best_move);
-  const HashKey key_child_orig =
-    key_orig.newHashWithMove(best_move);
-
-  DefenseHelper<NtesukiSimulationSearcher, P> helper(this,
-						     key_child,
-						     key_child_orig,
-						     passLeft,
-						     distance + 1);
-  ApplyMoveWithPath<P>::doUndoMove(state, path, best_move, helper);
-
-  if (0 == passLeft &&
-      result.isPawnDropFoul(best_move))
-  {
-    result = ProofDisproof::PawnCheckmate();
-  }
-  else if (result.isCheckmateSuccess())
-  {
-    result = ProofDisproof::Checkmate();
-    (*record)[passLeft] = result;
-    record->bestMove = best_move;
-  }
-  else
-  {
-    if (debug) std::cerr << best_move
-			 <<"\n";
-    /* 少なくとも simulation は失敗した */
-    ntesuki_assert(result.isCheckmateFail());
-  }
-  return;
 }
 
 

@@ -32,8 +32,10 @@ namespace osl
       /*
        * helpers
        */
-      template <class Searcher, Player P> class AttackHelper;
-      template <class Searcher, Player P> class DefenseHelper;
+      template <class Searcher, Player P> class AttackHelperProof;
+      template <class Searcher, Player P> class DefenseHelperProof;
+      template <class Searcher, Player P> class AttackHelperDisproof;
+      template <class Searcher, Player P> class DefenseHelperDisproof;
 
       /**
        * Proof ¹¶·â¤Ë´Ø¤¹¤ë·×»»
@@ -78,33 +80,33 @@ namespace osl
       ~NtesukiSimulationSearcher();
 
       /**
-       * Start simulation to disproof, P as Attacker.
-       * @return true, if the simulation succeeds
-       */
-      template <Player P>
-      bool
-      startFromDefense(const HashKey& key,
-		       const HashKey& key_orig,
-		       const unsigned int passLeft,
-		       unsigned short distance)
-      {
-	abort();
-	//defenseForDisroof<PlayerTraits<P>::opponent>(key, key_orig, passLeft, distance);
-	return result.isCheckmateSuccess();
-      }
-      /**
        * Start simulation to proof, P as Attacker.
        * @return true, if the simulation succeeds
        */
       template <Player P>
       bool
-      startFromAttack(const HashKey& key,
-		      const HashKey& key_orig,
-		      const unsigned int passLeft,
-		      unsigned short distance)
+      startFromAttackProof(const HashKey& key,
+			   const HashKey& key_orig,
+			   const unsigned int passLeft,
+			   unsigned short distance)
       {
 	attackForProof<P>(key, key_orig, passLeft, distance);
 	return result.isCheckmateSuccess();
+      }
+
+      /**
+       * Start simulation to proof, P as Attacker.
+       * @return true, if nocheckmate is proven
+       */
+      template <Player P>
+      bool
+      startFromAttackDisproof(const HashKey& key,
+			      const HashKey& key_orig,
+			      const unsigned int passLeft,
+			      unsigned short distance)
+      {
+	attackForDisproof<P>(key, key_orig, passLeft, distance);
+	return result.isCheckmateFail();
       }
 
     };

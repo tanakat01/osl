@@ -150,8 +150,8 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
   for (size_t i = 0; i < keys.size(); ++i)
   {
     bool result_simulation = simulator.template
-      startFromAttack<P>(state.getHash(), keys[i],
-			 passLeft, distance);
+      startFromAttackProof<P>(state.getHash(), keys[i],
+			      passLeft, distance);
     if (result_simulation)
     {
       result = ProofDisproof::Checkmate();
@@ -475,7 +475,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
    *  - そうでないなら，通常の手生成を行う
    */
   MoveVector moves;
-  KeyVector keys_pass;
+  HashKey key_pass;
   
 
   const Position kingPosition 
@@ -535,7 +535,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
      */
     {
       state.changeTurn();
-      keys_pass.push_back(state.getHash());
+      key_pass = state.getHash();
       
       PdNtesukiRecord *record_child =
 	table.find(state.getHash(), Position::STAND());
@@ -606,7 +606,8 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
      */
     unsigned short min_old_child_age = SHRT_MAX;
 
-    //KeyVector keys = keys_pass;
+    KeyVector keys;
+    keys.push_back(key_pass);
     for (size_t i = 0; i < moves.size(); ++i)
     {
       unsigned int proof = 1;
@@ -633,7 +634,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
 	disproof = (*record_child)[passLeft].disproof();
 	if (0 == proof)//詰み
 	{
-	  //keys.push_back(curHashKey.newHashWithMove(moves[i]));
+	  keys.push_back(curHashKey.newHashWithMove(moves[i]));
 	  ntesuki_assert(disproof >= ProofDisproof::DISPROOF_LIMIT);
 	  continue;
 	}
@@ -712,8 +713,8 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
 						 disproof_child,
 						 passLeft,
 						 distance + 1,
-						 keys_pass);
-    //						 keys);
+	 //					 keys_pass);
+    						 keys);
     ApplyMoveWithPath<P>::doUndoMove(state, path, best_move, helper);
     if (result.isCheckmateFail())
     {
