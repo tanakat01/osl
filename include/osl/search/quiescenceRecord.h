@@ -26,7 +26,7 @@ namespace osl
       enum { FirstThreat = 6, SecondThreat = 2 };
       enum MoveType { 
 	UNKNOWN, ESCAPE, CAPTURE, PROMOTE, CHECK,
-	DROP, ALL_ESCAPE, KNIGHT_ATTACK,
+	DROP, ALL_ESCAPE, MAJOR_PIECE_ATTACK, KNIGHT_ATTACK,
       };
     };
 
@@ -39,7 +39,7 @@ namespace osl
 	 * 重ならないように設定する必要がある
 	 */
 	ESCAPE = KING, PROMOTE = PTYPE_EMPTY, CHECK = PTYPE_EDGE,
-	DROP = PTYPE_SIZE, ALL_ESCAPE, KNIGHT_ATTACK,
+	DROP = PTYPE_SIZE, ALL_ESCAPE, MAJOR_PIECE_ATTACK, KNIGHT_ATTACK,
       };      
       QuiescenceFlags() : data(0)
       {

@@ -42,7 +42,17 @@ namespace osl
       static void check(const NumEffectState&, MoveVector& moves);
       static void escapeKing(const NumEffectState& state, MoveVector& moves); 
       static void dropMajorPiece(const NumEffectState& state, MoveVector& moves); 
-      static void majorPieceAttack(const NumEffectState& state,
+
+      static void attackMajorPieceSecondSelection(const NumEffectState& state,
+						  bool target_has_support,
+						  const MoveVector& src,
+						  MoveVector& out);
+      static void attackMajorPieceFirstSelection(const NumEffectState& state,
+						 const MoveVector& all_moves,
+						 MoveVector& moves,
+						 MoveVector& expensive_drops);
+
+      static void attackMajorPiece(const NumEffectState& state,
 				   MoveVector& moves); 
       static void escapeAll(const NumEffectState& state, MoveVector& moves); 
       /**
@@ -244,28 +254,14 @@ dropMajorPiece(const NumEffectState& state, MoveVector& moves)
   move_generator::SafeDropMajorPiece<P>::generate(state, store);
 }
 
-template <osl::Player P>
-inline
-void osl::search::QuiescenceGenerator<P>::
-majorPieceAttack(const NumEffectState& state, MoveVector& moves) 
-{
-  assert(moves.empty());
-  using namespace move_action;
-  MoveVector all_moves;
-  Store store(all_moves);
-  assert(PtypeTraits<BISHOP>::indexLimit == PtypeTraits<ROOK>::indexMin);
-  for (int i = PtypeTraits<BISHOP>::indexMin;
-       i < PtypeTraits<ROOK>::indexLimit; i++)
-  {
-    const Piece p = state.getPieceOf(i);
-    if (p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
-    {
-      assert((unpromote(p.ptype()) == ROOK || unpromote(p.ptype()) == BISHOP));
-      move_generator::GenerateAddEffect<true>::generate<NumEffectState>
-	(P, state, p.position(), store);
-    }
-  }
 
+template <osl::Player P> inline
+void osl::search::QuiescenceGenerator<P>::
+attackMajorPieceFirstSelection(const NumEffectState& state,
+			       const MoveVector& all_moves,
+			       MoveVector& moves,
+			       MoveVector& expensive_drops)
+{
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
        ++p)
   {
@@ -279,13 +275,83 @@ majorPieceAttack(const NumEffectState& state, MoveVector& moves)
       const int offense = state.countEffect(P,to);
       if (defense > offense)
 	continue;
+      const Ptype ptype = p->ptype();
       if ((defense == offense)
-	  && (unpromote(p->ptype()) != PAWN)
+	  && (unpromote(ptype) != PAWN)
 	  && (! AdditionalEffect::hasEffect(state, to, P)))
 	continue;
-      moves.push_back(*p);
+      if (p->isDrop() 
+	  && (eval::Ptype_Eval_Table.value(ptype) 
+	      > eval::PtypeEvalTraits<KNIGHT>::val))
+	expensive_drops.push_back(*p);
+      else
+	moves.push_back(*p);
     }
   }
+}
+
+template <osl::Player P> inline
+void osl::search::QuiescenceGenerator<P>::
+attackMajorPieceSecondSelection(const NumEffectState& state,
+				bool target_has_support,
+				const MoveVector& src,
+				MoveVector& out)
+{
+  for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p)
+  {
+    const Ptype ptype = p->ptype();
+    if (target_has_support
+	&& (eval::Ptype_Eval_Table.value(ptype) 
+	    >= eval::PtypeEvalTraits<GOLD>::val))
+      continue;
+
+    out.push_back(*p);
+  }
+}
+  
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
+attackMajorPiece(const NumEffectState& state, MoveVector& moves) 
+{
+  assert(moves.empty());
+  using namespace move_action;
+  MoveVector unsupported, supported;
+  Store store_unsupported(unsupported);
+  Store store_supported(supported);
+  assert(PtypeTraits<BISHOP>::indexLimit == PtypeTraits<ROOK>::indexMin);
+  for (int i = PtypeTraits<BISHOP>::indexMin;
+       i < PtypeTraits<ROOK>::indexLimit; i++)
+  {
+    const Piece p = state.getPieceOf(i);
+    if (p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
+    {
+      assert((unpromote(p.ptype()) == ROOK || unpromote(p.ptype()) == BISHOP));
+      if (state.hasEffectBy(alt(P), p.position()))
+      {
+	move_generator::GenerateAddEffect<false>::generate<NumEffectState>
+	  (P, state, p.position(), store_supported);
+      }
+      else
+      {
+	move_generator::GenerateAddEffect<false>::generate<NumEffectState>
+	  (P, state, p.position(), store_unsupported);
+      }
+    }
+  }
+
+  // first pass
+  MoveVector drops_supported, drops_unsupported;
+  attackMajorPieceFirstSelection(state, unsupported, moves, 
+				 drops_unsupported);
+  attackMajorPieceFirstSelection(state, supported, moves, 
+				 drops_supported);
+  // second pass
+  if (moves.size() > 5)
+    return;
+  attackMajorPieceSecondSelection(state, false, drops_unsupported, moves);
+  if (moves.size() > 5)
+    return;
+  attackMajorPieceSecondSelection(state, true, drops_supported, moves);
 }
 
 template <osl::Player P>
