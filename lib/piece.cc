@@ -38,7 +38,7 @@ void osl::NumTable::initPtype(){
 }
 osl::NumTable::NumTable(){
 #ifndef NDEBUG
-  std::cerr << "NumTable\n";
+  std::cerr << "NumTable" << OSL_WORDSIZE << "\n";
 #endif
   initPtype<PAWN>();
   initPtype<LANCE>();

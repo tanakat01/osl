@@ -67,7 +67,7 @@ newHashWithMove(Move move) const
 osl::HashGenTable::HashGenTable()
 {
 #ifndef NDEBUG
-  std::cerr << "HashGenTable\n";
+  std::cerr << "HashGenTable" << OSL_WORDSIZE << "\n";
 #endif
   for(int j=0;j<PTYPEO_SIZE;j++)
   {

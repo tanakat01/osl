@@ -72,7 +72,7 @@ std::ostream& osl::operator<<(std::ostream& os,const osl::PtypeO ptypeO)
 osl::PtypeTable::PtypeTable()
 {
 #ifndef NDEBUG
-  std::cerr << "PtypeTable\n";
+  std::cerr << "PtypeTable" << OSL_WORDSIZE << "\n";
 #endif
   init();
   
