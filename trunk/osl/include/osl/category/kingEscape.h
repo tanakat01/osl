@@ -63,10 +63,9 @@ namespace osl
      * 動いた(drop含む)後の場所から動いた駒が自玉の8近傍に利く
      * もしくは8近傍を固める
      */
-    struct DirectDefenseToKing8 : public FixedProbabilityCategory
+    struct DirectDefenseToKing8 : public StandardProbabilityCategory
     {
-      static const ProbabilityType probType = FIXED;
-      static FixedValueTable probTable; // { return 800; }
+      static PieceValueTable probTable; // { return 800; }
       static const char *getName() { return "DirectDefenseToKing8"; }
     public:
       static bool isInCategory(const CategoryEnv& env, Move move)

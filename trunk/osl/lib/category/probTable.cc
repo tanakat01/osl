@@ -7,6 +7,12 @@
 template class osl::category::ProbTable<172>;
 template class osl::category::ProbTable<1>;
 
+osl::category::PieceValueTable::
+PieceValueTable(const char *home, const char *name)
+  : base_t(home, name)
+{
+}
+
 void osl::category::PieceValueTable::
 interpolate()
 {

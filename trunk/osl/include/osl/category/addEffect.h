@@ -15,18 +15,22 @@ namespace osl
 {
   namespace category
   {
-    class AddEffectProbTable : public ProbTable<16*16>
+    class AddEffectProbTable : public ProbTable<16*16*PieceValueTableLength>
     {
-      typedef ProbTable<16*16> base_t;
+      typedef ProbTable<16*16*PieceValueTableLength> base_t;
     public:
       AddEffectProbTable(const char *h, const char *n)
 	: base_t(h,n)
       {
       }
-      static size_t getIndex(Ptype targetPtype,Ptype attackerPtype)
+      static size_t getIndex(Ptype targetPtype,
+			     Ptype attackerPtype,
+			     int pieceValue)
       {
-	return static_cast<int>(targetPtype)*16
+	const size_t ptypeIndex = static_cast<int>(targetPtype)*16
 	  + static_cast<int>(attackerPtype);
+	return ptypeIndex*PieceValueTable::indexMax()
+	  + PieceValueTable::getIndex(pieceValue);
       }
     };
 
@@ -38,7 +42,8 @@ namespace osl
       static AddEffectProbTable probTable;
       static const char *getName() { return "AddEffect"; }
       static std::pair<bool,size_t> 
-      getIndexIf(const CategoryEnv& env, Move move, Ptype target)
+      getIndexIf(const CategoryEnv& env, Move move, Ptype target, 
+		 int pieceValue)
       {
 	for (int num=ptypeTable.getIndexMin(target);
 	     num<ptypeTable.getIndexLimit(target);
@@ -51,14 +56,15 @@ namespace osl
 	      && env.state->hasEffectFromTo(getPtypeO(move),getTo(move),
 					    getPosition(p)))
 	  {
-	    const size_t index = probTable.getIndex(target,getPtype(move));
+	    const size_t index = probTable.getIndex(target,getPtype(move),
+						    pieceValue);
 	    return std::make_pair(true,index);
 	  }
 	}
 	return std::make_pair(false,0u);
       }
       static std::pair<bool,size_t> 
-      getIndexIf(const CategoryEnv& env, Move move, int /*pieceValue*/)
+      getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
       {
 	static const Ptype ptypes[] = 
 	  {
@@ -66,7 +72,8 @@ namespace osl
 	  }; // KING は別のカテゴリ
 	for (size_t i=0; i<sizeof(ptypes)/sizeof(ptypes[0]); ++i)
 	{
-	  const std::pair<bool,size_t> r = getIndexIf(env, move, ptypes[i]);
+	  const std::pair<bool,size_t> r 
+	    = getIndexIf(env, move, ptypes[i], pieceValue);
 	  if (r.first)
 	    return r;
 	}
@@ -87,7 +94,7 @@ namespace osl
 
     /**
      * 直前に動いた敵の駒に利きをつける
-     * ここでは駒損しないもののみを対象にする
+     * ここでは駒損しないもののみを対象にする (歩損まで)
      * (それらは後の方で AddEffect が拾う)
      * 
      * FIXME: isInCategory では hasEffectFromTo を使っているため
@@ -98,17 +105,19 @@ namespace osl
       static AddEffectProbTable probTable;
       static const char *getName();
       static const int minProb() { return 381; }
+      static const int pieceValueLimit;
       static std::pair<bool,size_t> 
       getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
       {
 	if ((! env.history->hasLastMove())
-	    || (pieceValue < 0))
+	    || (pieceValue < pieceValueLimit))
 	  return std::make_pair(false,0u);
 	if (env.state->hasEffectFromTo(getPtypeO(move),getTo(move),
 				       getTo(env.history->lastMove())))
 	{
 	  const Ptype target = getPtype(env.history->lastMove());
-	    const size_t index = probTable.getIndex(target,getPtype(move));
+	    const size_t index 
+	      = probTable.getIndex(target,getPtype(move), pieceValue);
 	    return std::make_pair(true,index);
 	}
 	return std::make_pair(false,0u);

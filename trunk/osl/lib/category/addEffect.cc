@@ -18,6 +18,9 @@ namespace osl
   }
 }
 
+const int osl::category::AddEffectToLastMove::pieceValueLimit
+= -PtypeEvalTraits<PAWN>::val*2;
+
 void osl::category::AddEffectToLastMove::
 generate(const CategoryEnv& env, MoveLogProbVector& out, int *indices)
 {
@@ -34,10 +37,9 @@ generate(const CategoryEnv& env, MoveLogProbVector& out, int *indices)
   {
     const int pieceValue = PieceEval::
       computeDiffAfterMoveForRP(*env.state, env.state->getTurn(), moves[i]);
-    if (pieceValue < 0)
+    if (pieceValue < pieceValueLimit)
       continue;
-
-    const size_t index = probTable.getIndex(target,getPtype(moves[i]));
+    const size_t index = probTable.getIndex(target,getPtype(moves[i]),pieceValue);
     const int prob = probTable[index];
     if (prob <= env.limit)
     {

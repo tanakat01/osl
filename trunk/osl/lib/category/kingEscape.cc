@@ -8,7 +8,7 @@ namespace osl
   {
     DEF_CATEGORY_TABLE(FixedValueTable, KingEscape);
     DEF_CATEGORY_TABLE(FixedValueTable, EnteringKing);
-    DEF_CATEGORY_TABLE(FixedValueTable, DirectDefenseToKing8);
+    DEF_CATEGORY_TABLE(PieceValueTable, DirectDefenseToKing8);
   }
 }
 
