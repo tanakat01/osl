@@ -80,7 +80,7 @@ CHECKMATE_OBJS = dualCheckMateSearcher.o \
 	simpleCheckHashTable.o arrayCheckHashTable.o \
 	checkmateSearcher.o checkMateRecorder.o checkMove.o oracleDisprover.o \
 	checkHashRecord.o checkMoveGenerator.o oraclePool.o oracleProver.o \
-	proofDisProof.o dominanceTable.o \
+	proofDisProof.o dominanceTable.o checkMoveList.o \
 	checkTableAnalyzer.o limitToCheckCount.o checkStack.o sameBoardList.o \
 	treeWriter.o showAllTree.o treeTraverser.o \
 	h_estimator/attackStand.o h_estimator/slowEval.o \

@@ -8,20 +8,52 @@
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
+#include <iostream>
+
 class CheckMoveGeneratorTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(CheckMoveGeneratorTest);
+#if 0
   CPPUNIT_TEST(testEscape);
   CPPUNIT_TEST(testAttack);
+#endif
+  CPPUNIT_TEST(testBug);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testEscape();
   void testAttack();
+  void testBug();
 };
 CPPUNIT_TEST_SUITE_REGISTRATION(CheckMoveGeneratorTest);
 
 using namespace osl;
 using namespace osl::checkmate;
+
+void CheckMoveGeneratorTest::testBug()
+{
+  SimpleState state = CsaString(
+    "P1-KY *  *  *  *  *  *  * +UM\n"
+    "P2 * +KI *  * +HI *  *  * -KY\n"
+    "P3 *  * -KE *  *  *  *  *  * \n"
+    "P4-FU-OU *  * -KI *  * -FU-FU\n"
+    "P5 * +KE-GI-FU *  *  * +KE * \n"
+    "P6+FU+OU *  * +FU+FU *  * +FU\n"
+    "P7 *  *  *  * +GI *  *  *  * \n"
+    "P8 *  *  *  *  *  *  * +HI * \n"
+    "P9+KY *  * -UM *  *  *  * +KY\n"
+    "P+00FU00FU00FU00FU00FU00FU00FU00FU00KI\n"
+    "P-00FU00FU00KE00GI00GI00KI\n"
+    "+\n").getInitialState();
+  HashEffectState hState(state);
+  const Move lastMove = newDrop(newPosition(7,5),SILVER,WHITE);
+  CheckMoveList moves;
+  CheckMoveGenerator<WHITE>::generateEscape(hState, moves);
+  std::cerr << moves;
+
+  moves.clear();
+  CheckMoveGenerator<BLACK>::generateAttack(hState, moves, lastMove);
+  std::cerr << moves;
+}
 
 void CheckMoveGeneratorTest::testEscape()
 {

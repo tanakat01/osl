@@ -1,7 +1,6 @@
 #include "osl/move_generator/addEffect.h"
 #include "osl/move_generator/addEffect.tcc"
 #include "osl/move_action/store.h"
-#include "osl/pawnMaskState.h"
 #include "osl/numEffectState.h"
 #ifdef RELEASE
 #include "osl/move_generator/open.tcc"
@@ -16,15 +15,15 @@ namespace osl{
     typedef move_action::SafeFilter<BLACK,NumEffectState,store_t> safe_black_t;
     typedef move_action::SafeFilter<WHITE,NumEffectState,store_t> safe_white_t;
 
-    // 作って意味があるのは PawnMaskState か SimpleState
-    template void AddEffect<BLACK,false>::generate(const PawnMaskState&, Position,
+    // forEachOnBoard があるので NumEffectState である意味がある
+    template void AddEffect<BLACK,false>::generate(const NumEffectState&, Position,
 						   store_t&);
-    template void AddEffect<WHITE,false>::generate(const PawnMaskState&, Position, 
+    template void AddEffect<WHITE,false>::generate(const NumEffectState&, Position, 
 						   store_t&);
 
-    template void AddEffect<BLACK,true>::generate(const PawnMaskState&, Position,
+    template void AddEffect<BLACK,true>::generate(const NumEffectState&, Position,
 						  safe_black_t&);
-    template void AddEffect<WHITE,true>::generate(const PawnMaskState&, Position, 
+    template void AddEffect<WHITE,true>::generate(const NumEffectState&, Position, 
 						  safe_white_t&);
     
   } // namespace move_generator

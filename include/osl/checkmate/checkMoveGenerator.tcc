@@ -26,7 +26,6 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
 {
   check_assert(out.empty());
   typedef typename State::effect_state_t effect_state_t;
-  typedef const typename State::pawn_mask_state_t pawn_mask_state_t;
   const Position targetKing
     = state.template getKingPosition<PlayerTraits<P>::opponent>();
   Piece attackerPiece;
@@ -62,7 +61,7 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
       typedef move_action::SafeFilter<P,effect_state_t,move_action::Store> safe_filter_t;
       safe_filter_t safeFilter(state,store);
       move_generator::AddEffect<P,true>::generate
-	(static_cast<pawn_mask_state_t&>(state),targetKing,safeFilter);
+	(static_cast<const effect_state_t&>(state),targetKing,safeFilter);
     }
   }
   
