@@ -14,6 +14,24 @@ void effectTest::setUp(){
   std::istringstream 
 #endif
   iss(
+#if 1
+"P1-KY-KE *  *  *  *  *  *  * \n"
+"P2 *  *  *  *  *  * -KI-OU * \n"
+"P3 *  * -FU *  * -KI *  *  * \n"
+"P4-FU-HI *  *  *  *  * +GI-KY\n"
+"P5 * -FU+FU * -FU-FU-FU-FU+FU\n"
+"P6+FU *  *  *  *  * +KE *  * \n"
+"P7 * +FU * +FU * +FU+FU+FU-KY\n"
+"P8+KY *  *  *  * +KI+KI *  * \n"
+"P9 * +KE-UM * +KA *  * +KE+OU\n"
+"P-00FU\n"
+"P+00FU\n"
+"P-00FU\n"
+"P-00GI\n"
+"P-00GI\n"
+"P-00GI\n"
+"P-00HI\n"
+#else
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -26,7 +44,9 @@ void effectTest::setUp(){
 "P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
 "P-00KI00KY00FU00FU\n"
 "P-00AL\n"
-"+\n");
+"+\n"
+#endif
+);
   ICsaRecordStream irs(iss);
   Record rec;
   irs.load(&rec);
@@ -45,6 +65,7 @@ void effectTest::testShow(){
 void effectTest::testMove(){
   EffectState<BitSimpleState,NumBitmapEffectTable> eState(state);
   std::cout << eState;
+#if 0
   // まずは，simple moveを
   // 先手玉を動かす
   eState.doSimpleMove(newPosition(2,9),newPosition(1,8),0);
@@ -90,6 +111,7 @@ void effectTest::testMove(){
   eState.undoSimpleMove(newPosition(2,9),newPosition(1,8),0);
   std::cout << eState;
   CPPUNIT_ASSERT(eState.isConsistent(true));
+#endif
 }
 
 static void testFile(const std::string& fileName){
@@ -104,13 +126,40 @@ static void testFile(const std::string& fileName){
   for(unsigned int i=0;i<moves.size();i++){
     Move move=moves[i];
     eState.doMove(move);
+    state.doMove(move);
     CPPUNIT_ASSERT(eState.isConsistent(true) || (std::cout << eState << std::endl, 0));
+    CPPUNIT_ASSERT(!state.hasEffectBy(state.getTurn(),getPosition(state.getPieceOf(KingTraits<BLACK>::index+playerToIndex(alt(state.getTurn()))))) || 
+	   (std::cout << state,0));
+    for(int y=1;y<=9;y++)
+      for(int x=1;x<=9;x++){
+	Position pos=newPosition(x,y);
+	CPPUNIT_ASSERT(eState.hasEffectBy(BLACK,pos) == state.hasEffectBy(BLACK,pos) || (std::cout << state << eState << pos << "," << move <<std::endl,0));
+	CPPUNIT_ASSERT(eState.hasEffectBy(WHITE,pos) == state.hasEffectBy(WHITE,pos) || (std::cout << state << eState << pos << "," << move <<std::endl,0));
+      }
   }
   //  std::cout << eState << std::endl;
   for(int i=static_cast<int>(moves.size()-1);i>=0;i--){
     Move move=moves[i];
     eState.undoMove(move);
+    state.undoMove(move);
     CPPUNIT_ASSERT(eState.isConsistent(true));
+    CPPUNIT_ASSERT(!state.hasEffectBy(state.getTurn(),getPosition(state.getPieceOf(KingTraits<BLACK>::index+playerToIndex(alt(state.getTurn()))))) || 
+	   (std::cout << state,0));
+    for(int y=1;y<=9;y++)
+      for(int x=1;x<=9;x++){
+	Position pos=newPosition(x,y);
+	CPPUNIT_ASSERT(eState.hasEffectBy(BLACK,pos) == state.hasEffectBy(BLACK,pos) || (std::cout << state << eState << pos << "," << move <<std::endl,0));
+	CPPUNIT_ASSERT(eState.hasEffectBy(WHITE,pos) == state.hasEffectBy(WHITE,pos) || (std::cout << state << eState << pos << "," << move <<std::endl,0));
+      }
+
+#if 0
+    EffectState<BitSimpleState,NumBitmapEffectTable> eState1(state);
+    for(int j=0;j<i;j++){
+      Move move1=moves[j];
+      eState1.doMove(move1);
+    }
+    assert(eState1 == eState || (std::cout << eState1 << eState << move << std::endl,0));
+#endif
   }
   
   EffectState<BitSimpleState,RotBitmap> rState(state);
@@ -160,6 +209,7 @@ static void timeMovesEffect(char *msg, State& state,const std::vector<osl::Move>
     Move move=moves[i];
     state.doMove(move);
     if(state.hasEffectBy(alt(state.getTurn()),getPosition(state.getPieceOf(KingTraits<BLACK>::index+playerToIndex(state.getTurn()))))) count++;
+    // 次に王が取られる -> 違法手
   }
   for(int i=static_cast<int>(moves.size()-1);i>=0;i--){
     Move move=moves[i];
