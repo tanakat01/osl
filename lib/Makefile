@@ -47,6 +47,7 @@ OBJS = 	\
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
 	$(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
 	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
+	$(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS)) \
 	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS)) \
 	$(patsubst %.o,stat/%.o,$(STAT_OBJS)) \
 	$(patsubst %.o,utility/%.o,$(UTILITY_OBJS)) \
@@ -92,6 +93,7 @@ CHECKMATE_OBJS = dualCheckMateSearcher.o \
 	h_estimator/attackStand.o h_estimator/slowEval.o \
 	h_estimator/weightedLiberty.o h_estimator/kingPosition.o \
 	h_estimator/discriminant.o h_estimator/ptypeO3x3.o 
+NTESUKI_OBJS = ntesukiResult.o
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
 	probOfEachCategory.o mate.o defense.o probTable.o kingEscape.o \
