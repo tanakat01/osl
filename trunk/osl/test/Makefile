@@ -65,8 +65,7 @@ doAddEffectMovesTest.o : doAddEffectMovesTest.h $(OSL_INCLUDE_DIR)/doAddEffectMo
 effectTest.o : effectTest.h $(OSL_INCLUDE_DIR)/effect.h
 
 $(OSL_LIB_DIR)/libosl.a :
-	cd $(OSL_LIB_DIR)
-	make
+	+cd $(OSL_LIB_DIR) ; make
 
 mytest: $(O_FILES) $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(L_FLAGS) -o mytest $(O_FILES) $(L_POSTFLAGS) -losl -lcppunit
