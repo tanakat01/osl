@@ -3,6 +3,14 @@
  */
 #include "osl/csaString.h"
 #include "osl/boardBitEffect.h"
+
+#define NO_SAFE_MOVE_ACTION_IN_LIBOSL
+
+#ifdef NO_SAFE_MOVE_ACTION_IN_LIBOSL
+#  include "osl/generateOpenMoves.tcc"
+#  include "osl/generateAllMoves.tcc"
+#endif
+
 #define SIMPLE_STATE_ONLY
 #ifndef SIMPLE_STATE_ONLY
 #include "osl/evalHashEffectState.h"
