@@ -49,20 +49,21 @@ private:
 template <class Searcher>
 void CheckmateSearcherTest<Searcher>::testPawnCheckMate()
 {
+  CheckTableAnalyzer analyzer;
   {
     SimpleState state=CsaString(
-"P1 *  *  *  *  *  *  * -KE-OU\n"
-"P2 *  *  *  *  *  *  *  * +FU\n"
-"P3 *  *  *  *  *  *  * +TO-FU\n"
-"P4 *  *  *  *  *  * +RY *  * \n"
-"P5 *  *  *  *  *  *  *  *  * \n"
-"P6 *  *  *  *  *  *  *  *  * \n"
-"P7 *  *  *  *  *  *  *  *  * \n"
-"P8 *  *  *  *  *  *  *  *  * \n"
-"P9 *  * +OU *  *  *  *  *  * \n"
-"P+00FU\n"
-"P-00AL\n"
-"-\n").getInitialState();
+      "P1 *  *  *  *  *  *  * -KE-OU\n"
+      "P2 *  *  *  *  *  *  *  * +FU\n"
+      "P3 *  *  *  *  *  *  * +TO-FU\n"
+      "P4 *  *  *  *  *  * +RY *  * \n"
+      "P5 *  *  *  *  *  *  *  *  * \n"
+      "P6 *  *  *  *  *  *  *  *  * \n"
+      "P7 *  *  *  *  *  *  *  *  * \n"
+      "P8 *  *  *  *  *  *  *  *  * \n"
+      "P9 *  * +OU *  *  *  *  *  * \n"
+      "P+00FU\n"
+      "P-00AL\n"
+      "-\n").getInitialState();
     state_t hState(state);
     table_t table(BLACK);
     Searcher searcher(BLACK,table);
@@ -73,39 +74,42 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckMate()
   }
   {
     SimpleState state=CsaString(
-"P1 *  *  *  *  *  *  * -KE-OU\n"
-"P2 *  *  *  *  *  *  *  *  * \n"
-"P3 *  *  *  *  *  *  * +TO-FU\n"
-"P4 *  *  *  *  *  * +RY *  * \n"
-"P5 *  *  *  *  *  *  *  *  * \n"
-"P6 *  *  *  *  *  *  *  *  * \n"
-"P7 *  *  *  *  *  *  *  *  * \n"
-"P8 *  *  *  *  *  *  *  *  * \n"
-"P9 *  * +OU *  *  *  *  *  * \n"
-"P+00FU\n"
-"P-00AL\n"
-"+\n").getInitialState();
+      "P1 *  *  *  *  *  *  * -KE-OU\n"
+      "P2 *  *  *  *  *  *  *  *  * \n"
+      "P3 *  *  *  *  *  *  * +TO-FU\n"
+      "P4 *  *  *  *  *  * +RY *  * \n"
+      "P5 *  *  *  *  *  *  *  *  * \n"
+      "P6 *  *  *  *  *  *  *  *  * \n"
+      "P7 *  *  *  *  *  *  *  *  * \n"
+      "P8 *  *  *  *  *  *  *  *  * \n"
+      "P9 *  * +OU *  *  *  *  *  * \n"
+      "P+00FU\n"
+      "P-00AL\n"
+      "+\n").getInitialState();
     state_t hState(state);
     table_t table(BLACK);
     const PathEncoding path(BLACK);
     Searcher searcher(BLACK,table);
     Move bestMove;
-    ProofDisProof proofDisProof=searcher.hasCheckmateMoveSlow(hState,path,1500,bestMove);
-    CPPUNIT_ASSERT_EQUAL(PawnCheckMate,proofDisProof);
+    ProofDisProof pdp=searcher.hasCheckmateMoveSlow(hState,path,1500,bestMove);
+    const CheckHashRecord *record = table.find(hState.getHash());
+    CPPUNIT_ASSERT(analyzer.proofTreeSize(record,path,false));
+    CPPUNIT_ASSERT(isCheckmateFail(pdp));
+    CPPUNIT_ASSERT_EQUAL(PawnCheckMate,record->bestResultInSolved);
   }
   {
     SimpleState state=CsaString(
-"P1 *  *  *  *  *  *  * -KE * \n"
-"P2 *  *  *  *  *  *  * -OU * \n"
-"P3 *  *  *  *  *  *  * -FU-FU\n"
-"P4 *  *  *  *  *  * +RY+FU * \n"
-"P5 *  *  *  *  *  *  *  *  * \n"
-"P6 *  *  *  *  *  *  *  *  * \n"
-"P7 *  *  *  *  *  *  *  *  * \n"
-"P8 *  *  *  *  *  *  *  *  * \n"
-"P9 *  * +OU *  *  *  *  *  * \n"
-"P-00AL\n"
-"+\n").getInitialState();
+      "P1 *  *  *  *  *  *  * -KE * \n"
+      "P2 *  *  *  *  *  *  * -OU * \n"
+      "P3 *  *  *  *  *  *  * -FU-FU\n"
+      "P4 *  *  *  *  *  * +RY+FU * \n"
+      "P5 *  *  *  *  *  *  *  *  * \n"
+      "P6 *  *  *  *  *  *  *  *  * \n"
+      "P7 *  *  *  *  *  *  *  *  * \n"
+      "P8 *  *  *  *  *  *  *  *  * \n"
+      "P9 *  * +OU *  *  *  *  *  * \n"
+      "P-00AL\n"
+      "+\n").getInitialState();
     state_t hState(state);
     table_t table(BLACK);
     const PathEncoding path(BLACK);
@@ -113,54 +117,71 @@ void CheckmateSearcherTest<Searcher>::testPawnCheckMate()
     Move checkMove=MOVE_INVALID;
     ProofDisProof proofDisProof=searcher.hasCheckmateMoveSlow(hState,path,3000,checkMove);
     if (! isCheckmateSuccess(proofDisProof))
+    {
       std::cerr << proofDisProof << "\n";
+      CheckTableAnalyzer analyzer;
+      const CheckHashRecord *record = table.find(hState.getHash());
+      std::ofstream os("CheckmateSearcherTest.log");
+      analyzer.showTree(record, os, 100, true, true);
+    }
     CPPUNIT_ASSERT(isCheckmateSuccess(proofDisProof));
     const Move bestMove=newMove(newPosition(2,4),newPosition(2,3),PAWN,PAWN,false,BLACK);
     CPPUNIT_ASSERT_EQUAL(bestMove, checkMove);
   }
   {
     SimpleState state=CsaString(
-"P1 *  *  *  *  *  *  * -KE * \n"
-"P2 *  *  *  *  *  *  * -OU * \n"
-"P3 *  *  *  *  *  *  * +TO-FU\n"
-"P4 *  *  *  *  *  * +RY *  * \n"
-"P5 *  *  *  *  *  *  *  *  * \n"
-"P6 *  *  *  *  *  *  *  *  * \n"
-"P7 *  *  *  *  *  *  *  *  * \n"
-"P8 *  *  *  *  *  *  *  *  * \n"
-"P9 *  * +OU *  *  *  *  *  * \n"
-"P+00FU\n"
-"P-00AL\n"
-"-\n").getInitialState();
+      "P1 *  *  *  *  *  *  * -KE * \n"
+      "P2 *  *  *  *  *  *  * -OU * \n"
+      "P3 *  *  *  *  *  *  * +TO-FU\n"
+      "P4 *  *  *  *  *  * +RY *  * \n"
+      "P5 *  *  *  *  *  *  *  *  * \n"
+      "P6 *  *  *  *  *  *  *  *  * \n"
+      "P7 *  *  *  *  *  *  *  *  * \n"
+      "P8 *  *  *  *  *  *  *  *  * \n"
+      "P9 *  * +OU *  *  *  *  *  * \n"
+      "P+00FU\n"
+      "P-00AL\n"
+      "-\n").getInitialState();
     state_t hState(state);
     table_t table(BLACK);
     const PathEncoding path(WHITE);
     Searcher searcher(BLACK,table);
     Move lastMove=newMove(newPosition(2,4),newPosition(2,3),PPAWN,PAWN,true,BLACK);
-    ProofDisProof proofDisProof=searcher.hasEscapeMoveSlow(hState,path,1500,lastMove);
-    CPPUNIT_ASSERT_EQUAL(PawnCheckMate,proofDisProof);
+    ProofDisProof pdp=searcher.hasEscapeMoveSlow(hState,path,1500,lastMove);
+    CPPUNIT_ASSERT(isCheckmateFail(pdp));
+    if (pdp != PawnCheckMate)
+    {
+      const CheckHashRecord *record = table.find(hState.getHash());
+      CPPUNIT_ASSERT(analyzer.proofTreeSize(record,path,true));
+      const TwinEntry *loop = record->findLoop(path);
+      CPPUNIT_ASSERT(loop && loop->move.record);
+      CPPUNIT_ASSERT_EQUAL(PawnCheckMate, loop->move.record->bestResultInSolved);
+    }
   }
   {
     SimpleState state=CsaString(
-"P1 *  *  *  *  *  *  * -KE-OU\n"
-"P2 *  *  *  *  *  *  *  *  * \n"
-"P3 *  *  *  *  *  *  * +TO-FU\n"
-"P4 *  *  *  *  *  * +RY *  * \n"
-"P5 *  *  *  *  *  *  *  *  * \n"
-"P6 *  *  *  *  *  *  *  *  * \n"
-"P7 *  *  *  *  *  *  *  *  * \n"
-"P8 *  *  *  *  *  *  *  *  * \n"
-"P9 *  * +OU *  *  *  *  *  * \n"
-"P+00FU\n"
-"P-00AL\n"
-"+\n").getInitialState();
+      "P1 *  *  *  *  *  *  * -KE-OU\n"
+      "P2 *  *  *  *  *  *  *  *  * \n"
+      "P3 *  *  *  *  *  *  * +TO-FU\n"
+      "P4 *  *  *  *  *  * +RY *  * \n"
+      "P5 *  *  *  *  *  *  *  *  * \n"
+      "P6 *  *  *  *  *  *  *  *  * \n"
+      "P7 *  *  *  *  *  *  *  *  * \n"
+      "P8 *  *  *  *  *  *  *  *  * \n"
+      "P9 *  * +OU *  *  *  *  *  * \n"
+      "P+00FU\n"
+      "P-00AL\n"
+      "+\n").getInitialState();
     state_t hState(state);
     const PathEncoding path(BLACK);
     table_t table(BLACK);
     Searcher searcher(BLACK,table);
     Move checkMove=MOVE_INVALID;
-    ProofDisProof proofDisProof=searcher.hasCheckmateMoveSlow(hState,path,1000,checkMove);
-    CPPUNIT_ASSERT_EQUAL(PawnCheckMate,proofDisProof);
+    ProofDisProof pdp=searcher.hasCheckmateMoveSlow(hState,path,1000,checkMove);
+    const CheckHashRecord *record = table.find(hState.getHash());
+    CPPUNIT_ASSERT(analyzer.proofTreeSize(record,path,false));
+    CPPUNIT_ASSERT_EQUAL(PawnCheckMate, record->bestResultInSolved);
+    CPPUNIT_ASSERT(isCheckmateFail(pdp));
   }
 }
 

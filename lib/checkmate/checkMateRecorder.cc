@@ -135,10 +135,11 @@ void osl::checkmate::CheckMateRecorder::stat(const char *msg, Player P,
 void osl::checkmate::
 CheckMateRecorder::enter(int depth, const char *name, 
 			 CheckHashRecord *record, 
+			 const HashKey& key,
 			 unsigned int proofLimit, unsigned int disProofLimit)
 {
   PathEncoding path;		// TODO
-  checkStack.push_back(CheckStackEntry(nextMove, name, record, path,
+  checkStack.push_back(CheckStackEntry(nextMove, name, record, key, path,
 				       proofLimit, disProofLimit));
 
   if (DepthTracer::maxVerboseLogDepth <= depth)

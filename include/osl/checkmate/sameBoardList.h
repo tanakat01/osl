@@ -157,7 +157,7 @@ namespace osl
 	  {
 	    if (p->isVisited)	// わざわざ持駒を少なくした
 	    {
-#if 0
+#if 1
 	      ineffectiveDropLoop = true;
 #endif
 	      continue;

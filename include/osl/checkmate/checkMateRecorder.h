@@ -9,6 +9,7 @@
 namespace osl
 {
   class SimpleState;
+  class HashKey;
   namespace checkmate
   {
     class CheckHashRecord;
@@ -48,7 +49,7 @@ namespace osl
 			       unsigned int continuousNoExpandLoop);
       /** attack/defense に入る時記録 */
       static void enter(int depth, const char *name, 
-			CheckHashRecord *record, 
+			CheckHashRecord *record, const HashKey& key,
 			unsigned int proofLimit, unsigned int disProofLimit);
       /** attack/defense から帰る時記録 */
       static void leave(int depth, const char *name, 
@@ -82,13 +83,14 @@ namespace osl
 	const char *name;
 	DepthTracer(const char *n, 
 		    CheckHashRecord *r,
+		    const HashKey& key,
 		    unsigned int proofLimit,
 		    unsigned int disProofLimit)
 	  : record(r), name(n)
 	{
 	  ++depth;
 	  if (depth < maxLogDepth)
-	    enter(depth, name, record, proofLimit, disProofLimit);
+	    enter(depth, name, record, key, proofLimit, disProofLimit);
 	}
 	~DepthTracer()
 	{
@@ -103,6 +105,7 @@ namespace osl
       {
 	NullTracer(const char *n, 
 		   const CheckHashRecord * r,
+		   const HashKey&,
 		   unsigned int proofLimit,
 		   unsigned int disProofLimit)
 	{

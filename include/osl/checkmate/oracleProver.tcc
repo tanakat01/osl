@@ -152,7 +152,8 @@ void osl::checkmate::OracleProver<State,Table>::
 attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
 {
 #ifndef NDEBUG
-  CheckMateRecorder::Tracer tracer("oracle attack ", record, 0, 0);
+  CheckMateRecorder::Tracer tracer("oracle attack ", record, 
+				   state->getHash(), 0, 0);
 #endif
   check_assert(oracle.isValid());
   check_assert(state->getTurn() == P);
@@ -230,7 +231,8 @@ void osl::checkmate::OracleProver<State,Table>::
 defense(CheckHashRecord *record, ProofOracleDefense<P> oracle)
 {
 #ifndef NDEBUG
-  CheckMateRecorder::Tracer tracer("oracle defense", record, 0, 0);
+  CheckMateRecorder::Tracer tracer("oracle defense", record, 
+				   state->getHash(), 0, 0);
 #endif
   check_assert(oracle.isValid());
   check_assert(record);

@@ -38,7 +38,7 @@ TreeStreamWriter::~TreeStreamWriter()
 void osl::checkmate::
 TreeStreamWriter::showRecord(const CheckHashRecord *record)
 {
-  (*os) << header() << ' ' << record->proofDisProof;
+  (*os) << header() << ' ' << record->proofDisProof << ' ' << record->filter;
   if (record->hasBestMove())
   {
     (*os) << " best move ";
@@ -46,6 +46,18 @@ TreeStreamWriter::showRecord(const CheckHashRecord *record)
     (*os) << "(" << record->bestMove->record << ")";
   }
   (*os) << "\n";
+  (*os) << "bestResultInSolved " << record->bestResultInSolved << "\n";
+  if (! record->twins.empty())
+  {
+    for (TwinList::const_iterator p=record->twins.begin();
+	 p!=record->twins.end(); ++p)
+    {
+      (*os) << " [" << p->path << " ";
+      csaShow(*os, p->move.move);
+      (*os) << " " << p->move.record << "]";
+    }
+    (*os) << "\n";
+  }
 }
 
 void osl::checkmate::
@@ -53,7 +65,7 @@ TreeStreamWriter::showMove(const CheckMove& m)
 {
   (*os) << header() << ' ';
   csaShow(*os, m.move);
-  (*os) << " ";
+  (*os) << " " << m.flags;
   if (m.record)
   {
     (*os) << m.record->proofDisProof;
@@ -72,11 +84,14 @@ TreeStreamWriter::showMove(const CheckMove& m)
 }
 
 void osl::checkmate::
-TreeStreamWriter::showMoveAndRecord(Move m, const CheckHashRecord *record)
+TreeStreamWriter::showMoveAndRecord(const CheckMove& move, 
+				    const CheckHashRecord *record)
 {
+  const Move m = move.move;
   (*os) << header() << ' ';
   csaShow(*os, m);
-  (*os) << ' ' << record->proofDisProof;
+  (*os) << ' ' << move.flags << ' '
+	<< record->proofDisProof << ' ' << record->filter;
   if (record->isVisited)
     (*os) << " (v)";
   if (record->isConfluence)
@@ -101,6 +116,18 @@ TreeStreamWriter::showMoveAndRecord(Move m, const CheckHashRecord *record)
     (*os) << "(" << record->bestMove->record << ")";
   }
   (*os) << "\n";
+  (*os) << "bestResultInSolved " << record->bestResultInSolved << "\n";
+  if (! record->twins.empty())
+  {
+    for (TwinList::const_iterator p=record->twins.begin();
+	 p!=record->twins.end(); ++p)
+    {
+      (*os) << " [" << p->path << " ";
+      csaShow(*os, p->move.move);
+      (*os) << " " << p->move.record << "]";
+    }
+    (*os) << "\n";
+  }
 }
 
 void osl::checkmate::

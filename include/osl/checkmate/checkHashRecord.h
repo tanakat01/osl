@@ -243,7 +243,7 @@ namespace osl
       /**
        * path で this に到達した時に LoopDetection ならば TwinEntryを返す
        */
-      const TwinEntry* find(const PathEncoding& path) const
+      const TwinEntry* findLoop(const PathEncoding& path) const
       {
 	TwinList::const_iterator pos = twins.find(path);
 	if (pos != twins.end())
@@ -260,12 +260,12 @@ namespace osl
       newPath.pushMove(move);
       return record->isLoopDetection(newPath);
     }
-    inline const TwinEntry *CheckMove::find(const PathEncoding& path) const
+    inline const TwinEntry *CheckMove::findLoop(const PathEncoding& path) const
     {
       check_assert(record);
       PathEncoding newPath = path;
       newPath.pushMove(move);
-      return record->find(newPath);
+      return record->findLoop(newPath);
     }
   } // namespace checkmate
 
