@@ -24,7 +24,7 @@ endif
 L_FLAGS +=  -L/opt/intel/compiler70/ia32/lib
 else
 ifdef DEBUG
-PROF = -pipe -Wall -Wno-non-template-friend -O0 -g -DDEBUG
+PROF = -pipe -Wall -Wno-non-template-friend -O -g -DDEBUG
 else
 PROF = -pipe -Wall -Wno-non-template-friend -O6 -march=athlon -fomit-frame-pointer -finline-limit=600 -DNDEBUG
 # PROF = -Wall -Wno-non-template-friend -O6 -march=athlon -fomit-frame-pointer -freg-struct-return -finline-limit=600 -DNDEBUG
@@ -34,6 +34,8 @@ L_FLAGS +=  -L/usr/local/lib
 endif
 
 CXXFLAGS =   -DJOSEKIFILE=\"`pwd`/joseki.dat\" $(PROF) $(INCLUDES)
+
+all: sente getRpData
 
 evalPiece : evalPiece.o
 	$(CXX) $(L_FLAGS) -o evalPiece evalPiece.o $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a 

@@ -50,6 +50,12 @@ namespace osl{
     int computeValWithMove(Move move) {
       return ev.template computeValWithMove<EvalState<State,EvalT>,P>(*this,move);
     }
+    int computeValWithMove(Player p, Move move) {
+      if (p==BLACK)
+	return computeValWithMove<BLACK>(move);
+      else
+	return computeValWithMove<WHITE>(move);
+    }
   };
 
 }
