@@ -141,6 +141,7 @@ namespace osl{
       return false;
     return isValid(getPtype(m))
       && isValid(getCapturePtype(m))
+      && getCapturePtype(m)!=KING
       && isValid(getPlayer(m));
   }
 
