@@ -28,6 +28,7 @@ namespace osl
       double meanSquaredErrors() const;
       double meanSquaredErrorsAdjustConstant() const;
       size_t size() const;
+      double correlation() const;
     private:
       // NoCopy
       TwoDimensionalStatistics(const TwoDimensionalStatistics&);
