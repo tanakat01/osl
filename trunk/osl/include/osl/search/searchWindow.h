@@ -38,7 +38,7 @@ namespace osl
 			 const Recorder& recorder) 
       {
 	int tableVal;
-	if (record.hasGreaterLowerBound(P, limit, w.alpha(), tableVal))
+	if (record.template hasGreaterLowerBound<P>(limit, w.alpha(), tableVal))
 	{
 	  assert(eval_t::isEvalValueConsistent(tableVal));
 	  w.alpha() = tableVal;
@@ -49,7 +49,7 @@ namespace osl
 	    return true;
 	  }
 	} 
-	if (record.hasLesserUpperBound(P, limit, w.beta(), tableVal))
+	if (record.template hasLesserUpperBound<P>(limit, w.beta(), tableVal))
 	{
 	  assert(eval_t::isEvalValueConsistent(tableVal));
 	  w.beta() = tableVal;

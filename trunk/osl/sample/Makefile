@@ -46,8 +46,8 @@ LDFLAGS += $(PROF)
 
 CXXFLAGS =  $(PROF) $(OTHERFLAGS) $(CXXOPTFLAGS) $(INCLUDES) $(ADDITIONALFLAGS)
 
-PERFORMANCE_SRCS = checkHashPerf.cc generatorPerf.cc checkMovePerf.cc \
-	simpleMovePerf.cc
+PERFORMANCE_SRCS = generatorPerf.cc checkHashPerf.cc
+# commented out because their compilation take very long time: checkMovePerf.cc simpleMovePerf.cc
 DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc printPtypeO.cc
 SRCS = generatorstat.cc pairstat.cc checkstat.cc \
 	$(patsubst %.cc,performance/%.cc,$(PERFORMANCE_SRCS)) \
