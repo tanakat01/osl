@@ -15,7 +15,6 @@
 #include "osl/perfmon.h"
 
 #include <boost/scoped_ptr.hpp>
-#include <sstream>
 #include <string>
 #include <iostream>
 #include <fstream>
@@ -28,7 +27,7 @@ using record::ICsaRecordStream;
 void usage(const char *prog)
 {
   using namespace std;
-  cerr << "Usage: " << prog << " [-vpPEOt] [-l nodelimit] [-L loglimit] [-o tree-output-filename] [-d logdepth] [-A depth(>0)] [-a depth(>0)] csa-filenames "
+  cerr << "Usage: " << prog << " [-vpPEOt] [-T tree-size-out] [-F FILES] [-l nodelimit] [-L loglimit] [-o tree-output-filename] [-d logdepth] [-A depth(>0)] [-a depth(>0)] csa-filenames "
        << endl
        << "-v show result\n"
        << "-p show proof tree\n"
@@ -57,9 +56,11 @@ size_t logThreshold = 0;
 bool useHeuristics = true;
 
 std::ostream *treeOut = 0;
+std::ostream *treeSizeOut = 0;
 
 template <class Table, class H, class Cost>
 void search(const char *filename);
+void searchFile(const char *filename);
 
 int main(int argc, char **argv)
 {
@@ -68,11 +69,12 @@ int main(int argc, char **argv)
   extern char *optarg;
   extern int optind;
 
+  const char *FILES = 0;
   treeOut = &std::cout;
-  boost::scoped_ptr<std::ofstream> fs;
+  boost::scoped_ptr<std::ofstream> treefs, treesizefs;
     
   char c;
-  while ((c = getopt(argc, argv, "A:a:Dd:EL:l:Oo:Pptvh")) != EOF)
+  while ((c = getopt(argc, argv, "A:a:Dd:F:EL:l:Oo:T:Pptvh")) != EOF)
   {
     switch(c)
     {
@@ -89,6 +91,8 @@ int main(int argc, char **argv)
       break;
     case 'E':	showEscapeFilename = true;
       break;
+    case 'F':	FILES = optarg;
+      break;
     case 'L':	logThreshold = atoi(optarg);
       assert(logThreshold);
       break;
@@ -97,14 +101,17 @@ int main(int argc, char **argv)
       break;
     case 'O':	useOutlineFormat = true;
       break;
-    case 'o':	fs.reset(new std::ofstream(optarg));
-      treeOut = &*fs;
+    case 'o':	treefs.reset(new std::ofstream(optarg));
+      treeOut = &*treefs;
       break;
     case 'P':	useHeuristics = false;
       break;
     case 'p':	showProofTree = true;
       break;
     case 't':	forceAttack = true;
+      break;
+    case 'T':	treesizefs.reset(new std::ofstream(optarg));
+      treeSizeOut = &*treesizefs;
       break;
     case 'v':	verbose = true;
       break;
@@ -114,7 +121,7 @@ int main(int argc, char **argv)
   argc -= optind;
   argv += optind;
 
-  if (error_flag || (argc < 1))
+  if (error_flag || ((argc < 1) && (! FILES)))
     usage(program_name);
 
   std::cerr << "limit " << limit << "\n";
@@ -122,23 +129,21 @@ int main(int argc, char **argv)
   {
     for (int i=0; i<argc; ++i)
     {
-      if (verbose)
-	std::cerr << "\nsolving " << argv[i] << "\n";
-      if (useDominanceRelation)
-      {
-	if (useHeuristics)
-	  search<DominanceTable,LibertyEstimator,PieceCost>(argv[i]);
-	else
-	  search<DominanceTable,PureLibertyEstimator,NullCost>(argv[i]);
-      }
-      else
-      {
-	if (useHeuristics)
-	  search<SimpleCheckHashTable,LibertyEstimator,PieceCost>(argv[i]);
-	else
-	  search<SimpleCheckHashTable,PureLibertyEstimator,NullCost>(argv[i]);
-      }
+      searchFile(argv[i]);
       totalCycles = 0;
+    }
+    if (FILES)
+    {
+      std::ifstream is(FILES);
+      std::string filename;
+      size_t count=0;
+      while (is >> filename)
+      {
+	if (treeSizeOut && (++count % 512) == 0)
+	  *treeSizeOut << std::flush;
+	searchFile(filename.c_str());
+	totalCycles = 0;
+      }
     }
     std::cerr << "check " << numCheckMate << " escape " << numEscape
 	      << " unknown " << numUnkown << "\n";
@@ -160,6 +165,26 @@ void dumpTree(const CheckTableAnalyzer& analyzer,
   if (showTreeDepth)
   {
     analyzer.showTree(record,*treeOut,showTreeDepth,false,false,logThreshold);
+  }
+}
+
+void searchFile(const char *filename)
+{
+  if (verbose)
+    std::cerr << "\nsolving " << filename << "\n";
+  if (useDominanceRelation)
+  {
+    if (useHeuristics)
+      search<DominanceTable,LibertyEstimator,PieceCost>(filename);
+    else
+      search<DominanceTable,PureLibertyEstimator,NullCost>(filename);
+  }
+  else
+  {
+    if (useHeuristics)
+      search<SimpleCheckHashTable,LibertyEstimator,PieceCost>(filename);
+    else
+      search<SimpleCheckHashTable,PureLibertyEstimator,NullCost>(filename);
   }
 }
 
@@ -202,9 +227,13 @@ void testWinOrLose(const char *curFilename,
       if (lose)
       {
 	++numCheckMate;
+	const size_t treeSize = analyzer.proofTreeSize(record,path,false);
 	std::cerr << "lose\n";
-	std::cerr << "proof tree " << analyzer.proofTreeSize(record,path,false)
-		  << "\n";
+	std::cerr << "proof tree " << treeSize << "\n";
+	if (treeSizeOut)
+	{
+	  *treeSizeOut << treeSize << " " << table.size() << "\n";
+	}
 	if (showProofTree)
 	  analyzer.showProofTree(record,path,false,*treeOut);
 	return;
@@ -218,9 +247,12 @@ void testWinOrLose(const char *curFilename,
 	    || record->findLoop(path))
 	{
 	  ++numEscape;
+	  const size_t treeSize = analyzer.disproofTreeSize(record,path,true);
 	  std::cerr << "escape\n";
-	  std::cerr << "disproof tree " << analyzer.disproofTreeSize(record,path,true)
-		    << "\n";
+	  std::cerr << "disproof tree " << treeSize << "\n";
+	  if (treeSizeOut)
+	    *treeSizeOut << treeSize << " " << table.size() << "\n";
+
 	  if (showProofTree)
 	    analyzer.showProofTree(record,path,true,*treeOut);
 	  return;
@@ -258,9 +290,11 @@ void testWinOrLose(const char *curFilename,
       if (win)
       {
 	++numCheckMate;
+	const size_t treeSize = analyzer.proofTreeSize(record,path,true);
 	std::cerr << "win by " << checkMateMove << "\n";
-	std::cerr << "proof tree " << analyzer.proofTreeSize(record,path,true)
-		  << "\n";
+	std::cerr << "proof tree " << treeSize << "\n";
+	if (treeSizeOut)
+	  *treeSizeOut << treeSize << " " << table.size() << "\n";
 	if (showProofTree)
 	  analyzer.showProofTree(record,path,true,*treeOut);
 	return;
@@ -272,11 +306,11 @@ void testWinOrLose(const char *curFilename,
 	    || record->findLoop(path))
 	{
 	  ++numEscape;
+	  const size_t treeSize = analyzer.disproofTreeSize(record,path,false);
 	  std::cerr << "no checkmate\n";
-	  assert(isCheckmateFail(record->proofDisProof)
-		 || record->findLoop(path));
-	  std::cerr << "disproof tree " << analyzer.disproofTreeSize(record,path,false)
-		    << "\n";
+	  std::cerr << "disproof tree " << treeSize << "\n";
+	  if (treeSizeOut)
+	    *treeSizeOut << treeSize << " " << table.size() << "\n";
 	  if (showProofTree)
 	    analyzer.showProofTree(record,path,false,*treeOut);
 	  return;

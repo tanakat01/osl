@@ -721,7 +721,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 		 || record->finalByDominance);
     if (isFinal(record->proofDisProof))
     {
-      check_assert(record->finalByDominance);
+      check_assert(record->finalByDominance); // TODO: 4638:95 ÉÕ¶á
       return;
     }
     if (getDisProof(bestMove->record->proofDisProof)==0)
