@@ -5,6 +5,7 @@
 
 #include "osl/piece.h"
 #include "osl/move.h"
+#include "osl/pieceStand.h"
 
 #ifndef NDEBUG
 #  define HASH_KEY_128_BIT
@@ -12,12 +13,16 @@
 namespace osl
 {
   /**
-   * HashKeyのクラス
-   * とりあえず96bitでやってみる
+   * 局面(手番，持駒含む)を不可逆圧縮して符号化する
    */
   class HashKey{
   private:
-    /** v[0] の下位一ビットは手番用途に開けておく */
+    /**
+     * 盤上の駒の zoblist hash
+     * v[0] の下位一ビットは手番用途に用いる 
+     * v[2] は 先手の持駒として使用する
+     * (駒落戦の情報がテーブルに混じらない限り，後手の持駒の管理は冗長) 
+     */
 #ifdef HASH_KEY_128_BIT
     unsigned int v[4];
 #else
@@ -25,9 +30,23 @@ namespace osl
 #endif
   public:
     /** make zero initialized key */
-    HashKey();
-    HashKey(int v0,int v1,int v2, int v3);
-    HashKey(HashKey const& hashKey);
+    HashKey()
+    {
+      v[0]=0;
+      v[1]=0;
+      v[2]=0;
+#ifdef HASH_KEY_128_BIT
+      v[3]=0;
+#endif
+    }
+    HashKey(int v0,int v1,int v2, int v3)
+    {
+      v[0]=v0; v[1]=v1; v[2]=v2; 
+#ifdef HASH_KEY_128_BIT
+      v[3]=v3;
+#endif
+    }
+
     void setRandom();
     void xorPlayer() {
       v[0]^=1;
@@ -35,10 +54,7 @@ namespace osl
     void setPlayer(Player p) {
       v[0] |= playerToIndex(p);
     }
-    bool isPlayerOfTurn(Player p) const
-    {
-      return static_cast<int>(v[0] & 1) == playerToIndex(p);
-    }
+
     HashKey& operator+=(const HashKey& r){
       v[0] += r.v[0];
       v[1] += r.v[1];
@@ -58,7 +74,13 @@ namespace osl
       return *this;
     }
 
+    bool isPlayerOfTurn(Player p) const
+    {
+      return static_cast<int>(v[0] & 1) == playerToIndex(p);
+    }
     unsigned int value(int i) const { return v[i]; }
+    PieceStand blackStand() const { return PieceStand(v[2]); }
+      
     template<typename State>
     static HashKey calcHash(State const& state);
 
@@ -94,19 +116,8 @@ namespace osl
   HashKey HashKey::calcHash(State const& state){
     HashKey v;
     for(int num=0;num<40;num++){
-      if(state.getOffBoardMask(BLACK).isSet(num)){
-	hashGenTable.addHashKey(v,OFFBOARD,
-				newPtypeO(BLACK,numTable.getPtype(num)));
-      }
-      else if(state.getOffBoardMask(WHITE).isSet(num)){
-	hashGenTable.addHashKey(v,OFFBOARD,
-				newPtypeO(WHITE,numTable.getPtype(num)));
-      }
-      else{
-	Piece p=state.getPieceOf(num);
-	//	PtypeO ptypeo=getPtypeO(p);
-	hashGenTable.addHashKey(v,getPosition(p),getPtypeO(p));
-      }
+      Piece p=state.getPieceOf(num);
+      hashGenTable.addHashKey(v,getPosition(p),getPtypeO(p));
     }
     v.setPlayer(state.getTurn());
     return v;
