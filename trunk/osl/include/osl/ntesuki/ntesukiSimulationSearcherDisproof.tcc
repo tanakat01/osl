@@ -14,7 +14,7 @@
   TRY_DFPN;\
   if ((*record)[passLeft].isFinal())\
     ntesukiCheckmateReason.isInSimulation(key);\
-  CATCH_DFPN;
+  CATCH_DFPN; \
   return
 #else
 #define RETURN return

@@ -12,15 +12,17 @@
 using namespace osl;
 using namespace osl::ntesuki;
 
+#ifndef RETURN
 #ifdef NDEBUG
 #define RETURN \
   TRY_DFPN;\
   if ((*record)[passLeft].isFinal())\
     ntesukiCheckmateReason.isInSimulation(key);\
-  CATCH_DFPN;
+  CATCH_DFPN; \
   return
 #else
 #define RETURN return
+#endif
 #endif
 
 /* Constructor/ Destructor
@@ -482,6 +484,7 @@ startFromAttackProof(const HashKey& key,
 
   attackForProof<P>(key, key_orig, passLeft, distance);
 
+#ifndef NDEBUG
   PdNtesukiRecord *record =
     table.find(key, Position::STAND());
   ntesuki_assert(record);
@@ -490,6 +493,7 @@ startFromAttackProof(const HashKey& key,
   {
     ntesuki_assert((*record)[passLeft].isCheckmateSuccess());
   }
+#endif
 
   return result.isCheckmateSuccess();
 }
