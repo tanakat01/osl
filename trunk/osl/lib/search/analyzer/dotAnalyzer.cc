@@ -113,13 +113,21 @@ showNode(bool blackTurn, const SimpleHashRecord *record,
   if (lowerLimit >= 0) 
   {
     ++bound;
+#if 0
     range << (boost::format("%d(%d)") % lowerBound % lowerLimit);
+#else
+    range << lowerBound << "(" << lowerLimit << ")";
+#endif
   }
   range << '<'; 
   if (upperLimit >= 0) 
   {
     ++bound;
+#if 0
     range << (boost::format("%d(%d)") % upperBound % upperLimit);
+#else
+    range << upperBound << "(" << upperLimit << ")";
+#endif
   }
   if (! color) 
   {
