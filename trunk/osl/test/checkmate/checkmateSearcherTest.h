@@ -9,6 +9,7 @@
 
 #include "osl/checkmate/checkmateSearcher.h"
 #include "osl/checkmate/checkmateSearcher.tcc"
+#include "osl/checkmate/oracleProver.tcc"
 #include "osl/checkmate/checkTableAnalyzer.h"
 
 #include "osl/record/csa.h"

@@ -154,6 +154,9 @@ namespace osl
        */
       void allocateRecord(CheckHashRecord *& record, const HashKey& key, 
 			  CheckHashRecord *parent);
+      template<Player P>
+      bool proofBySimulation(const CheckHashRecord *record, 
+			     const CheckMove& move);
     };
   } // namespace checkmate
   using checkmate::CheckmateSearcher;

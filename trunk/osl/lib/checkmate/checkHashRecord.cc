@@ -17,6 +17,7 @@ selectBestAttackMove(unsigned int& childBestProofNumber,
 		     unsigned int& childBestDisProofNumber,
 		     CheckMoveList::iterator& bestChild)
 {
+  bestChild = moves.end();
   while (true)
   {
     const unsigned int result = 
@@ -180,6 +181,7 @@ selectBestDefenseMove(unsigned int& childBestDisProofNumber,
 		      unsigned int& childBestProofNumber,
 		      CheckMoveList::iterator& bestChild)
 {
+  bestChild = moves.end();
   while (true)
   {
     const unsigned int result = 
