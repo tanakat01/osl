@@ -32,8 +32,15 @@ namespace osl
       int distance;
       /** 現在探索中のリスト */
       CheckMoveList moves;
-      /** 使用した指手リスト 詰んだ後は優越関係で他のノードが内部へのポインタを持つ場合があるので注意 */
+      /** 
+       * 手番に否定的な結果が判明した指手リスト.
+       * 優越関係で他のノードが内部へのポインタを持つ場合がある(?)
+       */
       CheckMoveList solvedMoves;
+      /** CheckMate か NoEscape か (solvedMoves の中にあるものの種類) */
+      bool hasCheckMate;
+      /** NoCheckMate か PawnCheckMate か (solvedMoves の中にあるものの種類) */
+      bool hasPawnCheckMate;
       /** 攻撃側で打歩詰があったときだけ使う，歩飛角の不成の指手リスト */
       CheckMoveList noPromoteMoves;
       /** 守備側で詰があった時だけ使う，歩以外の中合いリスト */
@@ -47,14 +54,10 @@ namespace osl
       bool isConfluence;
       /** Loop の開始(==終了)ノードで真 */
       bool isLoopOrigin;
-      /** 真なら loop/dag 対策で sum の代わりにmax を取る */
+      /** 真なら sum の代わりにmax を取る (loop/dag 対策) */
       bool useMaxInsteadOfSum;
       /** 探索中に書き換えられる */
       bool isVisited;
-      bool dagOriginFound;
-      /** Dag の分岐元探索中の探索番号，ループ検出用 */
-      int dagFindingID;
-      static int currentDagFindingID;
       /** 優越関係で詰/不詰が分かった場合に記録 */
       CheckHashRecord *finalByDominance;
 #ifdef CHECK_PROPAGATE_BY_DOMINANCE
@@ -63,9 +66,10 @@ namespace osl
       CheckHashRecord() 
 	: proofDisProof(makeProofDisProof(1,1)),
 	  // 1,1 は優越関係が見つからなかった場合の初期値になる
-	  distance(0), parent(0), isConfluence(false),
-	  isLoopOrigin(false), useMaxInsteadOfSum(false), isVisited(false),
-	  dagOriginFound(false), dagFindingID(0), finalByDominance(0)
+	  distance(0), hasCheckMate(false), hasPawnCheckMate(false),
+	  parent(0), isConfluence(false),
+	  useMaxInsteadOfSum(false), isVisited(false),
+	  finalByDominance(0)
       {
 	bestMove = moves.end();
       }
@@ -144,44 +148,13 @@ namespace osl
 	    return;
 	}
       }
-    private:
-      CheckHashRecord *grandParentOfDag(bool isAttackNode, int ID);
     public:
-      /** 共通の分岐元を調べる (長井論文参照)
-       * - 合流直前が受方の場合:
-       *   ORノードでは常に親を辿り，ANDノードでは証明数が親と一致する場合たどる
-       * - 合流直前が攻方の場合:
-       *   ANDノードでは常に親を辿り，ORノードでは反証数が親と一致する場合たどる
-       *   (ここで and/or は攻方の立場のもの)
-       * @return 見つからなければ 0
-       */
-      CheckHashRecord *findDagOrigin(CheckHashRecord *other, bool isAttackNode);
-
       /** 親が等しいことを確認 */
       void confirmParent(CheckHashRecord *parent, int distance, bool isAttackNode)
       {
 	if ((this->parent != parent) && parent)
 	{
 	  // root の時は this->parent == 0 で呼ばれる
-#if 0
-	  // 合流対策は問題によって効果/逆効果があるので統計を取ってから
-	  /** 合流を気にするlimit */
-	  const unsigned int disProofTolerance=100;
-	  const unsigned int proofTolerance=10;
-	  if ((isAttackNode
-	       ? (getProof(proofDisProof) > proofTolerance)
-	       : (getDisProof(proofDisProof) > disProofTolerance))
-	      && (! dagOriginFound))
-	  {
-	    CheckHashRecord *origin 
-	      = parent->findDagOrigin(this->parent, ! isAttackNode);
-	    if (origin)
-	    {
-	      dagOriginFound = true;
-	      origin->useMaxInsteadOfSum = true;
-	    }
-	  }
-#endif
 	  isConfluence = true;
 	  this->parent = parent;	// 上書き
 	  this->distance = std::min(distance, this->distance);

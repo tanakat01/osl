@@ -33,7 +33,7 @@ void usage(const char *prog)
 void search(const char *filename);
 bool verbose=false;
 unsigned long long totalCycles=0;
-size_t defaultLimit = 0;
+size_t defaultLimit = 3900;
 bool showProofTree = false;
 int showAllTreeDepth = 0;
 int showTreeDepth = 0;
@@ -200,6 +200,12 @@ void testWinOrLose(const char *curFilename,
 	    analyzer.showProofTree(record,true,std::cerr);
 	  return;
 	}
+	else
+	{
+	  ++numUnkown;
+	  std::cerr << "unknown " << record->proofDisProof << "\n";
+	  return;
+	}
       }
     }
   }
@@ -243,13 +249,14 @@ void testWinOrLose(const char *curFilename,
 	    analyzer.showProofTree(record,false,std::cerr);
 	  return;
 	}
+	else
+	{
+	  ++numUnkown;
+	  std::cerr << "unknown " << record->proofDisProof << "\n";
+	  return;
+	}
       }
     }
-  }
-  if (verbose)
-  {
-    ++numUnkown;
-    std::cerr << "unknown\n";
   }
 }
 

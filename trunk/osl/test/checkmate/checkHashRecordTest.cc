@@ -20,6 +20,8 @@ using namespace osl::checkmate;
 
 void checkHashRecordTest::testFindDagOrigin()
 {
+#if 0
+  // 2003-12-07 現在は使っていないがテストケースはとっておく
   {
     // 相手が 0 なら 0
     CheckHashRecord record;
@@ -67,6 +69,7 @@ void checkHashRecordTest::testFindDagOrigin()
     CPPUNIT_ASSERT_EQUAL((CheckHashRecord*)0, d.findDagOrigin(&e,true));
     CPPUNIT_ASSERT_EQUAL((CheckHashRecord*)0, d.findDagOrigin(&e,false));
   }
+#endif
 }
 
 /* ------------------------------------------------------------------------- */

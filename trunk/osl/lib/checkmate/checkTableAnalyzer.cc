@@ -10,6 +10,7 @@
 #include <map>
 #include <string>
 #include <iostream>
+#include <fstream>
 #include <stdexcept>
 
 namespace osl
@@ -401,9 +402,11 @@ namespace osl
       catch (CorruptCheckTable& t)
       {
 	std::cerr << "corrupt tree is " << t.record << "\n";
+	const char *filename = "checkmate-oops.log";
+	std::ofstream os(filename);
+	std::cerr << "entire tree is written in " << filename << "\n";
 	CheckTableAnalyzer a;
-	std::cerr << "entire tree is \n";
-	a.showTree(record, std::cerr, 100, true, true);
+	a.showTree(record, os, 100, true, true);
 	throw;
       }
     }

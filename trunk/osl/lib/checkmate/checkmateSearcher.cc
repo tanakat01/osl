@@ -1,8 +1,6 @@
 /* checkmateSearcher.cc
  */
 
-// #define CHECKMATE_DEBUG
-
 #include "osl/checkmate/checkmateSearcher.h"
 #include "osl/checkmate/checkmateSearcher.tcc"
 #include "osl/hashEffectState.h"

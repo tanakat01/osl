@@ -6,6 +6,7 @@
 #include "osl/move.h"
 #include <iosfwd>
 
+#define CHECKMATE_DEBUG
 namespace osl
 {
   class SimpleState;
@@ -13,6 +14,11 @@ namespace osl
   {
     class CheckHashRecord;
     class CheckMove;
+    /**
+     * 詰将棋の記録を取るクラス.
+     * 現在は全てクラスメソッド．並列化の際は， CheckmateSearcher* から
+     * CheckMateRecorder を選ぶしかけが必要?
+     */
     class CheckMateRecorder
     {
     public:
@@ -20,6 +26,7 @@ namespace osl
       static const char *leaveReason;
 
       static std::ostream& stream();
+      static void dumpStack();
       static void dumpRecord(const SimpleState& state,
 			     const CheckHashRecord *record, 
 			     unsigned int proofLimit,
@@ -62,8 +69,9 @@ namespace osl
       }
       struct DepthTracer
       {
-	static unsigned int depth;
-	static unsigned int maxLogDepth;
+	static int depth;
+	static int maxLogDepth;
+	static int maxVerboseLogDepth;
 	CheckHashRecord *& record;
 	const char *name;
 	DepthTracer(const char *n, 
@@ -86,7 +94,7 @@ namespace osl
 	}
 	void allocate()
 	{
-	  if (depth < maxLogDepth)
+	  if (depth < maxVerboseLogDepth)
 	    CheckMateRecorder::allocate(depth, record);
 	}
       };
