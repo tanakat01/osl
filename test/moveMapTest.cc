@@ -11,9 +11,7 @@ class moveMapTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testCreation);
   CPPUNIT_TEST(testInsert);
   CPPUNIT_TEST(testKey);
-#if 1
   CPPUNIT_TEST(testIteration);
-#endif
   CPPUNIT_TEST_SUITE_END();
 public:
   void testCreation();
@@ -24,15 +22,18 @@ public:
 
 CPPUNIT_TEST_SUITE_REGISTRATION(moveMapTest);
 
+const Move m61hi = newDrop(newPosition(6,1),ROOK,BLACK);
+const Move m6261hi = newMove(newPosition(6,2),newPosition(6,1),PTYPE_EMPTY,ROOK,false,BLACK);
+typedef MoveMap<MoveLogProb> map_t;
+
 void moveMapTest::testCreation()
 {
-  MoveMap<MoveLogProb> map;
+  map_t map;
 }
 
 void moveMapTest::testInsert()
 {
-  MoveMap<MoveLogProb> map;
-  const Move m61hi = newDrop(newPosition(6,1),ROOK,BLACK);
+  map_t map;
   MoveLogProb m1(m61hi, 100);
   CPPUNIT_ASSERT(! map.find(m1.getMove()));
   map.assign(m1);
@@ -65,13 +66,42 @@ void moveMapTest::testKey()
     }
   }
 }
-#if 1
+
 void moveMapTest::testIteration()
 {
-  MoveMap<MoveLogProb> map;
+  map_t map;
   CPPUNIT_ASSERT(map.begin() == map.end());
+
+  MoveLogProb m61hi100(m61hi, 100);
+  map.assign(m61hi100);
+  map_t::iterator p = map.begin();
+  CPPUNIT_ASSERT(p != map.end());
+  CPPUNIT_ASSERT_EQUAL(m61hi100, *p);
+  ++p;
+  CPPUNIT_ASSERT(p == map.end());
+
+  // move が同じなら上書きする (要素が増えない)
+  MoveLogProb m61hi200(m61hi, 200);
+  map.assign(m61hi200);
+  p = map.begin();
+  CPPUNIT_ASSERT(p != map.end());
+  CPPUNIT_ASSERT_EQUAL(m61hi200, *p);
+  ++p;
+  CPPUNIT_ASSERT(p == map.end());
+
+  // 違うmove だと要素が増える
+  MoveLogProb m6261hi100(m6261hi, 100);
+  map.assign(m6261hi100);
+  p = map.begin();
+  CPPUNIT_ASSERT(p != map.end());
+  CPPUNIT_ASSERT_EQUAL(m61hi200, *p);
+  ++p;
+  CPPUNIT_ASSERT(p != map.end());
+  CPPUNIT_ASSERT_EQUAL(m6261hi100, *p);
+  ++p;
+  CPPUNIT_ASSERT(p == map.end());
 }
-#endif
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
