@@ -2,8 +2,7 @@
 #define _CHECKMATE_SEARHCER_H
 #include "osl/checkmate/proofDisProof.h"
 #include "osl/checkmate/checkHashTable.h"
-#include "osl/checkmate/checkMoveList.h"
-#include "osl/ptype.h"
+#include "osl/checkmate/checkHashRecord.h"
 #include "osl/move.h"
 #include <cstddef>
 
@@ -17,7 +16,6 @@ namespace osl
   {
     class CheckMove;
     class CheckMoveList;
-    class CheckHashRecord;
     class LibertyEstimator;
     class PieceCost;
     /**
@@ -41,11 +39,7 @@ namespace osl
     private:
       State *state;		// acquaintance, delete しないこと
       Table& table;
-    public:
-      /** 現在探索パスの
-       * root からの距離. Child{Attack,Defense}Helper からアクセスできるように
-       * とりあえずpublic にする．*/
-      int distance;
+      CheckHashRecord root;
     private:
       size_t nodeCount;
       size_t totalNodeCount;
@@ -74,9 +68,9 @@ namespace osl
        */
       template <Player P>
       ProofDisProof hasCheckmateMove(State & state,size_t searchNodeLimit,
-				     Move& bestMove);
+				     Move& bestMove, int distance=0);
       ProofDisProof hasCheckmateMove(State & state,size_t searchNodeLimit,
-				     Move& bestMove)
+				     Move& bestMove, int distance=0)
       {
 	if (attacker == BLACK)
 	  return hasCheckmateMove<BLACK>(state, searchNodeLimit, bestMove);
@@ -94,9 +88,9 @@ namespace osl
        */
       template <Player P>
       ProofDisProof hasEscapeMove(State & state,size_t searchNodeLimit,
-				  Move lastMove);
+				  Move lastMove, int distance=0);
       ProofDisProof hasEscapeMove(State & state,size_t searchNodeLimit,
-				  Move lastMove)
+				  Move lastMove, int distance=0)
       {
 	if (attacker == BLACK)
 	  return hasEscapeMove<BLACK>(state, searchNodeLimit, lastMove);
@@ -134,15 +128,14 @@ namespace osl
        * @return true ならlimit over
        */
       template <Player P>
-      bool setUpAttackNode(CheckHashRecord *parent, CheckHashRecord *record);
+      bool setUpAttackNode(CheckHashRecord *record);
       /**
        * defense の準備: 初めて訪れる局面で、合流チェック、データ確保、手生成などを行う
        * @param record 呼び出し時は0, 呼び出し後は確保したデータへのポインタ
        * @return true ならlimit over
        */
       template <Player P>
-      bool setUpDefenseNode(unsigned int proofLimit, unsigned int disProofLimit, 
-			CheckHashRecord *parent, CheckHashRecord *& record);
+      bool setUpDefenseNode(CheckHashRecord *record);
 
       /** 
        * 現在のstateで攻撃側の move を生成し record->moves, record->noPromoteMoves に書き出す 
@@ -151,28 +144,25 @@ namespace osl
        */
       template<Player P>
       inline size_t generateAttackMoves(Position opKingPosition, 
-					CheckHashRecord *record) const;
+					CheckHashRecord *record);
 
-      /**
-       * 防御側の moves を一通り眺め，各種(dis)proof number を集計し，最善の手を bestChild に保存する.
-       * 
-       * proof number が同じならdisproof number が小さい方を選ぶ
-       * => NoEscape より NoCheckMate を選ぶ
-       * CheckMate を NoEscape よりも優先する => 打歩詰対策
-       * @param confluence 手数の短い合流(この経路で読むべきでない場合)があったときにポインタを保存
-       * @return 証明されていない子供の disProof number のだいたいの平均
-       */
-      unsigned int selectBestDefenseMove(CheckHashRecord *record,
-				 unsigned int& currentBestDisProofNumber,
-				 unsigned int& currentSecondBestDisProofNumber,
-				 unsigned int& currentProofNumber,
-				 unsigned int& currentBestProofNumber,
-				 CheckMoveList::iterator& bestChild);
+      bool exceedNodeCount(unsigned int futureCost) const;
+      bool exceedNodeCountInternal(unsigned int futureCost) const;
+      static bool exceedRootTolerance(unsigned int proofNumber, unsigned int disProofNumber,
+				      unsigned int continuousNoExpandLoop);
       /**
        * record を確保する
        */
       void allocateRecord(CheckHashRecord *& record, const HashKey& key, 
 			  CheckHashRecord *parent);
+      /**
+       * 各move のrecord を確保し，H を初期化する
+       */
+      void allocateAttackMoves(CheckHashRecord *record);
+      /**
+       * record を確保し，H を初期化する
+       */
+      void allocateDefenseMoves(CheckHashRecord *record);
     };
   } // namespace checkmate
   using checkmate::CheckmateSearcher;

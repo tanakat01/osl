@@ -104,7 +104,7 @@ testCategory: $(Q_CATEGORY_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
 	$(CXX) $(LDFLAGS) -o $@ $(Q_CATEGORY_OBJS) testAll.o $(LOADLIBES) 
 
 clean: 
-	-rm -f core *.o $(OBJS) $(PROGNAME) nohup.out
+	-rm -f core *.o $(OBJS) $(PROGNAME) nohup.out checkmate.log
 	-rm -rf .deps 
 distclean: clean 
 	rm -f *~

@@ -36,21 +36,21 @@ namespace osl
       Move move;
       int depth;
       const char *name;
-      CheckHashRecord * const *recordPtr;
+      const CheckHashRecord *r;
       unsigned int proofLimit, disProofLimit;
       CheckStackEntry(const CheckMove *nextMove,
 		      int depth, const char *name, 
-		      CheckHashRecord *&r, 
+		      const CheckHashRecord *record, 
 		      unsigned int proofLimit, 
 		      unsigned int disProofLimit)
 	: move(nextMove ? nextMove->move : MOVE_INVALID),
-	  depth(depth), name(name), recordPtr(&r), 
+	  depth(depth), name(name), r(record), 
 	  proofLimit(proofLimit), disProofLimit(disProofLimit)
       {
       }
       const CheckHashRecord *record() const
       {
-	return *recordPtr;
+	return r;
       }
     };
     std::ostream& operator<<(std::ostream& os, const CheckStackEntry& e)
@@ -58,10 +58,11 @@ namespace osl
       os << e.depth << " ";
       csaShow(os, e.move);
       os << " " << e.name << " " << e.record()
-	 << " " << e.proofLimit << " " << e.disProofLimit;
+	 << " p" << e.proofLimit << " d" << e.disProofLimit;
       if (e.record())
       {
-	os // << " " << e.record()->proofDisProof
+	os << " depth " << e.record()->distance
+           // << " " << e.record()->proofDisProof
 	   << " m " << e.record()->moves.size()
 	   << " s " << e.record()->solvedMoves.size()
 	   << " u " << e.record()->upwardMoves.size();
@@ -159,7 +160,7 @@ void osl::checkmate::CheckMateRecorder::stat(const char *msg, Player P,
 
 void osl::checkmate::
 CheckMateRecorder::enter(int depth, const char *name, 
-			 CheckHashRecord *&record, 
+			 CheckHashRecord *record, 
 			 unsigned int proofLimit, unsigned int disProofLimit)
 {
   checkStack.push_back(CheckStackEntry(nextMove, depth, name, record, proofLimit, disProofLimit));
@@ -183,6 +184,7 @@ CheckMateRecorder::enter(int depth, const char *name,
   {
     stream() << "(" << record->distance << ")"
 	     << " " << record->proofDisProof
+	     << " depth " << record->distance
 	     << " m " << record->moves.size();
     if (! record->interposeMoves.empty())
       stream() << " i " << record->interposeMoves.size();
@@ -195,7 +197,7 @@ CheckMateRecorder::enter(int depth, const char *name,
     if (record->useMaxInsteadOfSum)
       stream() << " (max)";
   }
-  stream() << ' ' << record << "\n" << std::flush;
+  stream() << ' ' << record << " <- " << record->parent << "\n" << std::flush;
 }
   
 void osl::checkmate::CheckMateRecorder::leave(int depth, const char *name, 

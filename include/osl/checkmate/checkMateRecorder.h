@@ -48,7 +48,7 @@ namespace osl
 			       unsigned int continuousNoExpandLoop);
       /** attack/defense に入る時記録 */
       static void enter(int depth, const char *name, 
-			CheckHashRecord *& record, 
+			CheckHashRecord *record, 
 			unsigned int proofLimit, unsigned int disProofLimit);
       /** attack/defense から帰る時記録 */
       static void leave(int depth, const char *name, 
@@ -72,10 +72,10 @@ namespace osl
 	static int depth;
 	static int maxLogDepth;
 	static int maxVerboseLogDepth;
-	CheckHashRecord *& record;
+	CheckHashRecord *record;
 	const char *name;
 	DepthTracer(const char *n, 
-		    CheckHashRecord *& r,
+		    CheckHashRecord *r,
 		    unsigned int proofLimit,
 		    unsigned int disProofLimit)
 	  : record(r), name(n)
@@ -92,11 +92,6 @@ namespace osl
 	  }
 	  depth--;
 	}
-	void allocate()
-	{
-	  if (depth < maxVerboseLogDepth)
-	    CheckMateRecorder::allocate(depth, record);
-	}
       };
       struct NullTracer
       {
@@ -107,9 +102,6 @@ namespace osl
 	{
 	}
 	~NullTracer()
-	{
-	}
-	void allocate()
 	{
 	}
       };
