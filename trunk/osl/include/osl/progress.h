@@ -98,6 +98,11 @@ namespace osl
     ~Progress();
     int getVal() const{ return val; }
     void addVal(int d) { val+=d; }
+    static int getProgress(const BitSimpleState& state)
+    {
+      const Progress progress(state);
+      return progress.getVal();
+    }
   };
   
 } // namespace osl
