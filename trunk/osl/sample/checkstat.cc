@@ -131,8 +131,8 @@ bool readCsaState(std::istream& is, BitSimpleState& state, int& limit)
 {
   assert(defaultLimit);
 
-  Record rec;
-  ICsaRecordStream irs(is);
+  record::Record rec;
+  record::ICsaRecordStream irs(is);
   irs.load(&rec);
   state = rec.getInitialState();
 
@@ -155,6 +155,7 @@ void testWinOrLose(const char *curFilename,
 		   const BitSimpleState& sstate, int limit)
 {
   limit = searcher.limitToCheckCount(limit); // quick hack ノード数に変換
+  std::cerr << "limit " << limit << "\n";
   HashEffectState state((NumEffectState(sstate)));
 
   if(state.hasEffectBy(alt(P),state.template getKingPosition<P>()))

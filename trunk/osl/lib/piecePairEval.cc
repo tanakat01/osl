@@ -63,7 +63,7 @@ doCaptureMove(const BitSimpleState& state,
 }
 
 int osl::PiecePairEval::
-adjustPairs(const BitSimpleState& state,
+adjustPairs(const SimpleBoard& state,
 	    unsigned int indexOld, unsigned int indexNew)
 {
   int diff = 0;
@@ -79,8 +79,9 @@ adjustPairs(const BitSimpleState& state,
   diff += piecePairEvalTable.valueOf(indexNew, indexNew);
   return diff;
 }
+
 int osl::PiecePairEval::
-adjustPairs(const BitSimpleState& state, 
+adjustPairs(const SimpleBoard& state, 
 	    unsigned int indexOld, unsigned int indexOld2, 
 	    unsigned int indexNew, unsigned int indexNew2)
 {

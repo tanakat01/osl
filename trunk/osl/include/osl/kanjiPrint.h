@@ -21,6 +21,7 @@ namespace osl
     ~KanjiPrint();
     
     void print(const BitSimpleState& state);
+    static const char* kanji(PtypeO);
   };
     
 

@@ -45,7 +45,7 @@ endif
 LDFLAGS += $(PROF)
 
 CXXFLAGS =  -DJOSEKIFILE=\"`pwd`/joseki.dat\"  \
-	$(PROF) $(OTHERFLAGS) $(CXXOPTFLAGS) $(INCLUDES)
+	$(PROF) $(OTHERFLAGS) $(CXXOPTFLAGS) $(INCLUDES) $(ADDITIONALFLAGS)
 
 SRCS = sente.cc getRpData.cc getPiecePairData.cc getCheckProblems.cc \
 	caseBasedPlay.cc checkMovePerf.cc checkHashPerf.cc testCategories.cc \
