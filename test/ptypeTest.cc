@@ -162,14 +162,14 @@ void ptypeTest::testShow(){
 void ptypeTest::testTable(){
   CPPUNIT_ASSERT( ptypeTable.hasLongMove(LANCE) );
   CPPUNIT_ASSERT( ptypeTable.hasLongMove(ROOK) );
-#ifdef FAST_INT64
+#if OSL_WORDSIZE == 64
 #if 0
   CPPUNIT_ASSERT_EQUAL( PtypeFuns<PAWN>::indexMask,0x3ffffuLL);
   CPPUNIT_ASSERT_EQUAL( PtypeFuns<ROOK>::indexMask,0xc000000000uLL);
 #endif
   CPPUNIT_ASSERT_EQUAL( (mask_int_t)ptypeTable.getMaskLow(PAWN),0x3ffffuLL);
   CPPUNIT_ASSERT_EQUAL( (mask_int_t)ptypeTable.getMaskLow(ROOK),0xc000000000uLL);
-#else
+#elif OSL_WORDSIZE == 32
 #if 0
   CPPUNIT_ASSERT_EQUAL( PtypeFuns<PAWN>::indexMask,(mask_int_t)0x3ffffu);
   CPPUNIT_ASSERT_EQUAL( PtypeFuns<ROOK>::indexMask,(mask_int_t)0xc0u);

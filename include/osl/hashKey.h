@@ -15,11 +15,11 @@
 
 namespace osl
 {
-#ifdef FAST_INT64
+#if OSL_WORDSIZE == 64
   typedef HashKey64 HashKeyBase;
   typedef BoardKey64 BoardKey;
   typedef SignatureKey64 SignatureKey;
-#else
+#elif OSL_WORDSIZE == 32
   typedef HashKey32 HashKeyBase;
   typedef BoardKey32 BoardKey;
   typedef SignatureKey32 SignatureKey;

@@ -19,10 +19,10 @@ namespace osl
   class NumSimpleEffectTable;
   template<class State>
   bool operator==(const NumSimpleEffectTable<State>& et1,const NumSimpleEffectTable<State>& et2);
-#ifdef FAST_INT64
+#if OSL_WORDSIZE == 64
   const mask_t longEffectMask=static_cast<mask_t>(0xff0000000000uLL);
   const int longToNumOffset=-8;
-#else
+#elif OSL_WORDSIZE == 32
   const mask_t longEffectMask=static_cast<mask_t>(0xff00u);
   const int longToNumOffset=32-8;
 #endif  
@@ -288,11 +288,11 @@ namespace osl
     Piece hasEffectPiece(Position p) const
     {
       assert(isOnBoard(p));
-#ifdef FAST_INT64
+#if OSL_WORDSIZE == 64
       const PieceMask pieceMask=getOnBoardMask(P)&getEffect(p);
       if (pieceMask.isEmpty()) return PIECE_EMPTY;
       return getPieceOf(bsf(pieceMask.getMask(0)));
-#else
+#elif OSL_WORDSIZE == 32
       const PieceMask& onBoardMask=getOnBoardMask(P);
       mask_t mask0=onBoardMask.getMask(0);
       NumBitmapEffect effect=getEffect(p);
@@ -347,14 +347,14 @@ namespace osl
     void forEachEffect(Position pos,Action & action) const
     {
       const PieceMask pieceMask=getOnBoardMask(P)&getEffect(pos);
-#ifdef FAST_INT64
+#if OSL_WORDSIZE == 64
       mask_t mask=pieceMask.getMask(0);
       while (mask!=(mask_t)0)
       {
 	const int num=getOne(mask);
 	action.template doAction<P>(getPieceOf(num),pos);
       }
-#else
+#elif OSL_WORDSIZE == 32
       mask_t mask0=pieceMask.getMask(0);
       while (mask0!=0)
       {
@@ -381,14 +381,14 @@ namespace osl
       pieceMask.clearNum(getNum(piece));
       PieceMask effectMask=(PieceMask)getEffect(pos);
       pieceMask=(pieceMask&effectMask);
-#ifdef FAST_INT64
+#if OSL_WORDSIZE == 64
       mask_t mask=pieceMask.getMask(0);
       while (mask!=0)
       {
 	int num=getOne(mask);
 	action.template doAction<P>(getPieceOf(num),pos);
       }
-#else	
+#elif OSL_WORDSIZE == 32
       mask_t mask0=pieceMask.getMask(0);
       while (mask0!=0)
       {
@@ -439,7 +439,7 @@ namespace osl
     bool hasEffectBy(Position target,Piece& attackerPiece) const {
       attackerPiece=PIECE_EMPTY;
       const PieceMask& pieceMask=getOnBoardMask(P)&getEffect(target);
-#ifdef FAST_INT64
+#if OSL_WORDSIZE == 64
       mask_t mask=pieceMask.getMask(0);
       if (mask==(mask_t)0) return false;
       int num=bsf(mask);
@@ -448,7 +448,7 @@ namespace osl
 	attackerPiece=getPieceOf(num);
       }
       return true;
-#else
+#elif OSL_WORDSIZE == 32
       mask_t mask0=pieceMask.getMask(0);
       mask_t mask1=pieceMask.getMask(1);
       if (mask0!=0)
@@ -601,9 +601,9 @@ namespace osl
 		  Piece& oldPiece, int& num, PtypeO& ptypeO, 
 		  int& numIndex, int& numLow)
     {
-#ifdef FAST_INT64
+#if OSL_WORDSIZE == 64
       numIndex=0;
-#else
+#elif OSL_WORDSIZE == 32
       numIndex=ptypeTable.getIndex(ptype);
 #endif
       const mask_t ownMochigoma=

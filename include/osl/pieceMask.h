@@ -3,9 +3,9 @@
 #include "osl/config.h"
 
 #include "osl/mask.h"
-#ifdef FAST_INT64
+#if OSL_WORDSIZE == 64
 #  include "osl/pieceMask64.h"
-#else
+#elif OSL_WORDSIZE == 32
 #  include "osl/pieceMask32.h"
 #endif
 
@@ -14,9 +14,9 @@
 namespace osl
 {
 
-#ifdef FAST_INT64
+#if OSL_WORDSIZE == 64
   typedef PieceMask64 PieceMaskBase;
-#else
+#elif OSL_WORDSIZE == 32
   typedef PieceMask32 PieceMaskBase;
 #endif
   class PieceMask : public PieceMaskBase

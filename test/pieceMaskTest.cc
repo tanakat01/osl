@@ -50,11 +50,11 @@ void PieceMaskTest::testIsEmpty()
     CPPUNIT_ASSERT(piece_mask.isEmpty());
   }
   {
-#ifdef FAST_INT64
+#if OSL_WORDSIZE == 64
     CPPUNIT_ASSERT(PieceMask64((mask_t)0x0uLL).isEmpty());
     CPPUNIT_ASSERT(!PieceMask64((mask_t)0x8uLL).isEmpty());
     CPPUNIT_ASSERT(!PieceMask64((mask_t)0x800000000uLL).isEmpty());
-#else
+#elif OSL_WORDSIZE == 32
     CPPUNIT_ASSERT(PieceMask32((mask_t)0u,(mask_t)0x0u).isEmpty());
     CPPUNIT_ASSERT(!PieceMask32((mask_t)0u,(mask_t)0x8u).isEmpty());
     CPPUNIT_ASSERT(!PieceMask32((mask_t)0x8u,(mask_t)0u).isEmpty());
@@ -66,13 +66,13 @@ void PieceMaskTest::testSetGet()
 {
   {
     PieceMask piece_mask;
-#ifdef FAST_INT64
+#if OSL_WORDSIZE == 64
     CPPUNIT_ASSERT(piece_mask.getMask(0)==0uLL);
     piece_mask.setNum(10);
     CPPUNIT_ASSERT(piece_mask.getMask(0)==(1uLL<<10));
     piece_mask.setNum(37);
     CPPUNIT_ASSERT(piece_mask.getMask(0)==(1uLL<<10)|(1uLL<<37));
-#else
+#elif OSL_WORDSIZE == 32
     CPPUNIT_ASSERT(piece_mask.getMask(0)==0u && piece_mask.getMask(1)==0u);
     piece_mask.setNum(10);
     CPPUNIT_ASSERT(piece_mask.getMask(0)==(1u<<10) && piece_mask.getMask(1)==0u);
@@ -83,13 +83,13 @@ void PieceMaskTest::testSetGet()
   }
   {
     PieceMask piece_mask;
-#ifdef FAST_INT64
+#if OSL_WORDSIZE == 64
     piece_mask.setMask((mask_t)0,(mask_t)0xf00000000fuLL);
     CPPUNIT_ASSERT(piece_mask.isSet(3));
     CPPUNIT_ASSERT(!piece_mask.isSet(4));
     CPPUNIT_ASSERT(!piece_mask.isSet(35));
     CPPUNIT_ASSERT(piece_mask.isSet(36));
-#else
+#elif OSL_WORDSIZE == 32
     piece_mask.setMask(0,(mask_t)0x0000000fu);
     piece_mask.setMask(1,(mask_t)0xf0u);
     CPPUNIT_ASSERT(piece_mask.isSet(3));

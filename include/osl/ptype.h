@@ -386,9 +386,9 @@ namespace osl
   template<Ptype T>
   struct PtypeFunsSub<T,true>
   {
-#ifdef FAST_INT64
+#if OSL_WORDSIZE == 64
     static const mask_int_t indexMask=static_cast<mask_int_t>((-1LL<<(PtypeTraits<T>::indexMin))^(-1LL<<(PtypeTraits<T>::indexLimit)));
-#else
+#elif OSL_WORDSIZE == 32
     static const mask_int_t indexMask=static_cast<mask_int_t>((-1<<(PtypeTraits<T>::indexMin&31))^((-1<<(((PtypeTraits<T>::indexLimit-1)&31)))<<1));
 #endif
     static const Ptype promotePtype=static_cast<Ptype>(static_cast<int>(T)-8);
@@ -405,9 +405,9 @@ namespace osl
   template<Ptype T>
   struct PtypeFuns
   {
-#ifdef FAST_INT64
+#if OSL_WORDSIZE == 64
     static const unsigned int indexNum=0;
-#else
+#elif OSL_WORDSIZE == 32
     static const unsigned int indexNum=(PtypeTraits<T>::indexMin >> 5);
 #endif
     static const bool hasLongMove=(PtypeTraits<T>::indexMin>=32);
@@ -688,12 +688,12 @@ namespace osl
     {
       return numMaskLows[ptype];
     }
-#ifdef FAST_INT64
+#if OSL_WORDSIZE == 64
     int getIndex(Ptype ptype) const
     {
       return 0;
     }
-#else
+#elif OSL_WORDSIZE == 32
     int getIndex(Ptype ptype) const
     {
       return numIndices[ptype];
