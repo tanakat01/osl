@@ -34,6 +34,7 @@ namespace osl
 
       static PieceStand nextStand(Player pl, PieceStand prev, Move move)
       {
+	assert(move.isValid());
 	PieceStand result = prev;
 	if (move.player() == pl)
 	{

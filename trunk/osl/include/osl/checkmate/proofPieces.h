@@ -24,6 +24,7 @@ namespace osl
       static const PieceStand
       attack(const PieceStand prev, Move move, const PieceStand max)
       {
+	assert(move.isValid());
 	PieceStand result = prev;
 	if (move.isDrop())
 	{

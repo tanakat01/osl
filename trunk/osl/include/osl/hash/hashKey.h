@@ -28,7 +28,7 @@ namespace osl
     {
     public:
       HashKey() :HashKeyBase(){}
-      HashKey newHashWithMove(Move move) const;
+      const HashKey newHashWithMove(Move move) const;
 
       PtypeO doSimpleMove(const SimpleState& state,
 			  Position from, Position to, int promote_mask);
