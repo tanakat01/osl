@@ -108,3 +108,46 @@ void evalTest::testBug(){
   int ret=eState.template computeValWithMove<BLACK>( newMove(newPosition(5,6),newPosition(5,5),PAWN,PTYPE_EMPTY,false,BLACK) );
   CPPUNIT_ASSERT(-400==ret ||(std::cout << "ret\t" << ret << std::endl,0));
 }
+
+int computeValWithMove(EvalHashEffectState& state, Move move) {
+  if (getPlayer(move) == BLACK)
+    return state.computeValWithMove<BLACK>(move);
+  else
+    return state.computeValWithMove<WHITE>(move);
+}
+
+void testIsEvalValueConsistent(std::string const& fileName){
+  Record rec=CsaFile(fileName).getRecord();
+  BitSimpleState state=rec.getInitialState();
+  NumEffectState neState(state);
+  HashEffectState hState(neState);
+  EvalHashEffectState eState(hState);
+  std::vector<osl::Move> moves=rec.getMoves();
+  for(unsigned int i=0;i<moves.size();i++){
+    Move move=moves[i];
+    CPPUNIT_ASSERT(isEvalValueConsistent(computeValWithMove(eState, move)));
+    eState.doMove(move);
+    CPPUNIT_ASSERT(eState.isConsistent(true));
+    CPPUNIT_ASSERT(isEvalValueConsistent(eState.getVal()));
+  }
+  for(int i=(int)(moves.size()-1);i>=0;i--){
+    Move move=moves[i];
+    eState.undoMove(move);
+    CPPUNIT_ASSERT(eState.isConsistent());
+    CPPUNIT_ASSERT(isEvalValueConsistent(eState.getVal()));
+  }
+}
+
+void evalTest::testIsEvalValueConsistent(){
+  std::ifstream ifs("./kifdat/FILES");
+  for(int i=0;i<100 && !ifs.eof() ; i++){
+    std::string fileName;
+    ifs >> fileName;
+    if(fileName == "") break;
+    ::testIsEvalValueConsistent("./kifdat/" + fileName);
+  }
+}
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

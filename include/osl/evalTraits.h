@@ -12,11 +12,13 @@ namespace osl{
   template<>
   struct EvalTraits<BLACK>{
     static const int delta=1;
+    static const int minusInfty=-30000;
   };
 
   template<>
   struct EvalTraits<WHITE>{
     static const int delta=-1;
+    static const int minusInfty=30000;
   };
 
   template<Player P>
@@ -52,6 +54,13 @@ namespace osl{
   inline int betterBy<WHITE>(int v1,int v2){
     return std::min(v1,v2);
   }
+
+  inline bool isEvalValueConsistent(int v)
+  {
+    return betterThan<BLACK>(v, EvalTraits<BLACK>::minusInfty)
+      && betterThan<WHITE>(v, EvalTraits<WHITE>::minusInfty);
+  }
+  
 } // namespace osl
 
 #endif /* _EVAL_TRAITS_H */
