@@ -166,6 +166,9 @@ namespace osl
       bool examineTakeBack(const MoveVector& moves,
 			   int& cur_val, int& alpha, int beta, eval_t ev);
       template <Player P>
+      bool examineTakeBack2(const MoveVector& moves,
+			    int& cur_val, int& alpha, int beta, eval_t ev);
+      template <Player P>
       int staticValueWithThreat(eval_t ev);
     };
 
