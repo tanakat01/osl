@@ -10,6 +10,9 @@ namespace osl
   namespace game_playing
   {
     class OpeningBookTracer;
+    /**
+     * 定跡がある間は定跡を使うComputerPlayer
+     */
     class BookPlayer : public ComputerPlayer
     {
       boost::scoped_ptr<OpeningBookTracer> book;
