@@ -6,6 +6,7 @@
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryList.h"
 #include "osl/moveLogProbVector.h"
+#include "osl/pieceEval.h"
 #include <iosfwd>
 namespace osl
 {
@@ -29,10 +30,13 @@ namespace osl
       const CategoryEnv& env;
       Move target;
       CallBack *function;
+      int pieceValue;
     public:
       ProbOfEachCategory(const CategoryEnv& e, Move t, CallBack *f)
 	: env(e), target(t), function(f)
       {
+	pieceValue = PieceEval::
+	  computeDiffAfterMoveForRP(*env.state, env.state->getTurn(), t);
       }
       template <typename Head, typename Tail>
       void analyze(CategoryList<Head, Tail>)
@@ -67,7 +71,8 @@ namespace osl
       template <typename Head, typename Tail>
       void analyzeClassify(CategoryList<Head,Tail>)
       {
-	const std::pair<bool,int> r = CategoryUtil<Head>::getProbIf(env,target);
+	const std::pair<bool,int> r = 
+	  CategoryUtil<Head>::getProbIf(env,target,pieceValue);
 	if (r.first)
 	  function->found(Head::getName(), r.second);
 	else

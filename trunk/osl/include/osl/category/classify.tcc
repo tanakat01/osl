@@ -8,6 +8,8 @@
 #include "osl/category/classify.h"
 #include "osl/generateAllMoves.h"
 #include "osl/storeMoveAction.h"
+#include "osl/pieceEval.h"
+#include "osl/pieceEval.tcc"
 #include <algorithm>
 #include <cassert>
 
@@ -24,7 +26,9 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
     // TODO: ここで分類/確率を調べるコードを効率化したい
     // 例えば，drop moveではCaptureやPromoteはないなど
     const int max = env.limit+1;
-    const int prob = getMinProb(SubCategories(), env, *p, max);
+    const int diff = PieceEval::
+      computeDiffAfterMoveForRP(state, state.getTurn(), *p);
+    const int prob = getMinProb(SubCategories(), env, *p, diff, max);
     assert(prob);
     if (prob < max)
       out.push_back(*p,prob);
@@ -34,7 +38,8 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
 template <class SubCategories>
 template <class Head, class Tail>
 int osl::category::Classify<SubCategories>::
-getProb(CategoryList<Head,Tail>, const CategoryEnv& env, Move m, int cur)
+getProb(CategoryList<Head,Tail>, const CategoryEnv& env, Move m, 
+	int pieceValue, int cur)
 {
   if (MinProb<Head>::minProb() < cur)
   {
@@ -49,7 +54,8 @@ getProb(CategoryList<Head,Tail>, const CategoryEnv& env, Move m, int cur)
 template <class SubCategories>
 template <class Head>
 int osl::category::Classify<SubCategories>::
-getProb(CategoryList<Head,NullCategory>, const CategoryEnv& env, Move m, int cur)
+getProb(CategoryList<Head,NullCategory>, const CategoryEnv& env, Move m, 
+	int pieceValue, int cur)
 {
   if (MinProb<Head>::minProb() < cur)
   {
@@ -63,7 +69,8 @@ getProb(CategoryList<Head,NullCategory>, const CategoryEnv& env, Move m, int cur
 template <class SubCategories>
 template <class Head, class Tail>
 int osl::category::Classify<SubCategories>::
-getMinProb(CategoryList<Head,Tail>, const CategoryEnv& env, Move m, int cur)
+getMinProb(CategoryList<Head,Tail>, const CategoryEnv& env, Move m, 
+	   int pieceValue, int cur)
 {
   if (MinProb<Head>::minProb() < cur)
   {
@@ -79,7 +86,7 @@ template <class SubCategories>
 template <class Head>
 int osl::category::Classify<SubCategories>::
 getMinProb(CategoryList<Head,NullCategory>, 
-	   const CategoryEnv& env, Move m, int cur)
+	   const CategoryEnv& env, Move m, int pieceValue, int cur)
 {
   if (MinProb<Head>::minProb() < cur)
   {

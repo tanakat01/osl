@@ -65,7 +65,7 @@ namespace osl
       
 	const bool tryNext = f(Category::getName(), moves);
 	// もし王手がかかっていたら他のカテゴリーは試してもしょうがない
-	return (! category::CategoryTraits<Category>::cutIfGenerate) 
+	return (! Category::cutIfGenerate) 
 	  && tryNext;
       }
       /** 

@@ -16,18 +16,17 @@ namespace osl
 {
   namespace category
   {
-    class ProbTable;
+    class PieceValueTable;
     /**
      * 動いた(drop含む)後の場所から動いた駒が相手玉の8近傍に利く
      * Promote の確率を借りておく
      * (実はCheck の確率の方が成績が良いが，採用しなかった手の確率が高くて困りそうなので)
      */
-    struct DirectAttackToKing8
+    struct DirectAttackToKing8 : public StandardProbabilityCategory
     {
-      static const ProbabilityType probType = STANDARD;
       // DirectAttackToPtypeAroundKing8 が 660-900 だったので適当に
       // static int fixedProb() { return 700; }
-      static const ProbTable& probTable;
+      static const PieceValueTable& probTable;
       static const int minProb() { return 0; }
       static const char *getName() { return "DirectAttackToKing8"; }
     public:
@@ -52,10 +51,9 @@ namespace osl
      * と金のおそはや など
      * promote のテーブルを借りてみる
      */
-    struct SlowApproach
+    struct SlowApproach : public StandardProbabilityCategory
     {
-      static const ProbabilityType probType = STANDARD;
-      static const ProbTable& probTable;
+      static const PieceValueTable& probTable;
       static const int minProb() { return 296; }
       // static int fixedProb() { return 900; } // いくつか分からないが PtypePosition に任せると 2000 になるので
       static const char *getName() { return "SlowApproach"; }

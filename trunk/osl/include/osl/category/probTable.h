@@ -6,41 +6,31 @@
 #include "osl/carray.h"
 namespace osl
 {
-  class MoveVector;
-  class MoveLogProbVector;
   namespace category
   {
     /**
      * 標準の確率表
      */
-    struct ProbTable
+    struct PieceValueTable
     {
+      static const size_t indexMax = 172;
       /**
        * -2750以上32ごとのprobを与える。
        * @param 取り返し値
        */
-      const CArray<int,172> prob32;
-      int getProbOfPieceValue(int diff) const
+      const CArray<int,indexMax> prob32;
+      static int getIndex(int diff)
       {
-	if (diff<-2750) 
-	  return 1000;
-	else if (diff>=2750) 
-	  return 19;
-	else
-	{
-	  const size_t index=(diff+2750)>>5;
-	  return prob32[index];
-	}
+	if (diff>=2750)
+	  return 171;
+	diff += 2750;
+	if (diff < 0)
+	  return 0;
+	return diff >> 5;
       }
-      template <class State>
-      int getProb(const State& state, Move m) const;
-      
-      template <class State>
-      void addProbability(const State& state, 
-			  const MoveVector& rawMoves, int limit,
-			  MoveLogProbVector& out) const;
-      
+      int operator[](int i) const { return prob32[i]; }
     };
+
   } // namespace category
 } // osl
 

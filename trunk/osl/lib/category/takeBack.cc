@@ -2,7 +2,7 @@
  */
 #include "osl/category/takeBack.h"
 
-const osl::category::ProbTable osl::category::TakeBack::probTable={{
+const osl::category::PieceValueTable osl::category::TakeBack::probTable={{
     930, // -2750
     930, // -2718
     930, // -2686

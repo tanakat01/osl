@@ -9,6 +9,9 @@
 #include "osl/loki.h"
 #include <utility>
 
+// 後で何とかする
+#include "osl/pieceEval.h"
+
 namespace osl
 {
   namespace category
@@ -17,34 +20,86 @@ namespace osl
     struct CategoryUtil
     {
     private:
-      static std::pair<bool,int> getProbIf(const CategoryEnv& env, 
-					   Move m, Int2Type<FIXED>)
+      static std::pair<bool,size_t>
+      getIndexIf(const CategoryEnv& env, Move m, int, Int2Type<FIXED>)
       {
 	if (Category::isInCategory(env, m))
-	  return std::make_pair(true,Category::fixedProb());
-	return std::make_pair(false,0);
+	  return std::make_pair(true, 0u);
+	return std::make_pair(false,0u);
       }
-      static std::pair<bool,int> getProbIf(const CategoryEnv& env, 
-					   Move m, Int2Type<STANDARD>)
+      static std::pair<bool,size_t> 
+      getIndexIf(const CategoryEnv& env, Move m, int pieceValue, 
+		Int2Type<STANDARD_TABLE>)
       {
 	if (Category::isInCategory(env, m))
-	  return std::make_pair(true,Category::probTable.getProb(*env.state,m));
+	  return std::make_pair(true, Category::getIndex(env,m,pieceValue));
+	return std::make_pair(false, 0u);
+      }
+      static std::pair<bool,size_t> 
+      getIndexIf(const CategoryEnv& env, Move m, int pieceValue, 
+		Int2Type<TABLE>)
+      {
+	return Category::getIndexIf(env, m, pieceValue);
+      }
+      static std::pair<bool,size_t> 
+      getIndexIf(const CategoryEnv& env, Move m, int pieceValue, 
+		 Int2Type<SPECIAL>)
+      {
+	BOOST_STATIC_ASSERT(0);
+      }
+    public:
+      /**
+       * 指手 m が Category に含まれているかどうかと，含まれている場合の
+       * 表のインデックスを同時に調べる．
+       * 同時に調べるのは一部のカテゴリでの計算を効率化するため
+       * @param pieceValue 取り返し値
+       */
+      static std::pair<bool,size_t> getIndexIf(const CategoryEnv& env, 
+					    Move m, int pieceValue)
+      {
+	return getIndexIf(env, m, pieceValue, Int2Type<Category::probType>());
+      }
+    private:
+      static int getProbOfIndex(int i, Int2Type<true>) // FIXED
+      {
+	assert(i == 0);
+	return Category::fixedProb();
+      }
+      static int getProbOfIndex(int i, Int2Type<false>) // TABLE, STANDARD_TABLE
+      {
+	return Category::probTable[i];
+      }
+      static std::pair<bool,int>
+      getProbIf(const CategoryEnv& env, Move m, int pieceValue,
+		Int2Type<false>) // FIXED, STANDARD_TABLE, TABLE
+      {
+	const std::pair<bool,size_t> r = 
+	  getIndexIf(env, m, pieceValue);
+	if (r.first)
+	  return std::make_pair
+	    (true,getProbOfIndex
+	     (r.second, Int2Type<Category::probType==FIXED>()));
 	return std::make_pair(false,0);
       }
-      static std::pair<bool,int> getProbIf(const CategoryEnv& env, 
-					   Move m, Int2Type<SPECIAL>)
+      static std::pair<bool,int> 
+      getProbIf(const CategoryEnv& env, Move m, int pieceValue, 
+		Int2Type<true>)	// SPECIAL
       {
-	return Category::getProbIf(env, m);
+	return Category::getProbIf(env, m, pieceValue);
       }
     public:
       /**
        * 指手 m が Category に含まれているかどうかと，含まれている場合の
        * 確率を同時に調べる．
        * 同時に調べるのは一部のカテゴリでの計算を効率化するため
+       * @param pieceValue 取り返し値
        */
-      static std::pair<bool,int> getProbIf(const CategoryEnv& env, Move m)
+      static std::pair<bool,int> getProbIf(const CategoryEnv& env, 
+					   Move m,
+					   int pieceValue)
       {
-	return getProbIf(env, m, Int2Type<Category::probType>());
+	return getProbIf(env, m, pieceValue, 
+			 Int2Type<Category::probType==SPECIAL>());
       }
     private:
       static void generate(const CategoryEnv& env, MoveLogProbVector& out,
@@ -54,11 +109,27 @@ namespace osl
 	out.sortByProbability();
       }
       static void generate(const CategoryEnv& env, MoveLogProbVector& out,
-		    Int2Type<STANDARD>)
+		    Int2Type<TABLE>)
+      {
+	// 今のところ getIndex を経由するよりも自分で全部作らせた方が速い
+	// see AddEffect
+	Category::generate(env, out);
+	out.sortByProbability();
+      }
+      static void generate(const CategoryEnv& env, MoveLogProbVector& out,
+			   Int2Type<STANDARD_TABLE>)
       {
 	MoveVector moves;
 	Category::generate(env, moves);
-	Category::probTable.addProbability(*env.state, moves, env.limit, out);
+	for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+	{
+	  const int diff = PieceEval::
+	    computeDiffAfterMoveForRP(*env.state, env.state->getTurn(), *p);
+	  const size_t index = Category::getIndex(env, *p, diff);
+	  const int moveProb = Category::probTable[index];
+	  if (moveProb <= env.limit) 
+	    out.push_back(*p, moveProb);
+	}
 	out.sortByProbability();
       }
       static void generate(const CategoryEnv& env, MoveLogProbVector& out,

@@ -2,7 +2,7 @@
  */
 #include "osl/category/check.h"
 
-const osl::category::ProbTable osl::category::Check::probTable={{
+const osl::category::PieceValueTable osl::category::Check::probTable={{
     1000, // -2750 0/419
     1000, // -2718 0/419
     762, // -2686 10/1976

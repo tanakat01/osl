@@ -16,52 +16,42 @@ namespace osl
   {
     class AddEffectProbTable
     {
-      static const CArray<int,16*16> prob;
+    public:
+      static const size_t maxIndex = 16*16;
+    private:
+      static const CArray<int,maxIndex> prob;
       static const CArray<int,16> minVals;
     public:
-      static int getProb(Ptype targetPtype,Ptype attackerPtype)
+      int operator[](size_t index) const { return prob[index]; }
+      static size_t getIndex(Ptype targetPtype,Ptype attackerPtype)
       {
-	size_t index=static_cast<int>(targetPtype)*16+static_cast<int>(attackerPtype);
-	return prob[index];
+	return static_cast<int>(targetPtype)*16
+	  + static_cast<int>(attackerPtype);
       }
       static int getMinVal(Ptype targetPtype)
       {
 	size_t index=static_cast<int>(targetPtype);
 	return minVals[index];
       }
+#if 0
       static int getPawnProb(Ptype targetPtype)
       {
 	return getProb(targetPtype,PAWN);
       }
-      static void addProbability(const MoveVector& rawMoves, 
-				 int limit, Ptype targetPtype,
-				 MoveLogProbVector& moves)
-      {
-	for (MoveVector::const_iterator p=rawMoves.begin(); p!=rawMoves.end();
-	     ++p)
-	{
-	  /**
-	   * tableを作る時はpromote前のptypeだったが良とする．
-	   */
-	  const Ptype attackerPtype=getPtype(*p);
-	  const int moveProb =getProb(targetPtype, attackerPtype);
-	  if (moveProb <= limit) 
-	    moves.push_back(*p, moveProb);
-	}
-      }
+#endif
     };
 
     /**
      * 敵の駒に利きをつける
      */
-    struct AddEffect
+    struct AddEffect : public TableProbabilityCategory
     {
-      static const ProbabilityType probType = SPECIAL;
       static const AddEffectProbTable probTable;
       static const char *getName() { return "AddEffect"; }
       static const int minProb() { return 381; }
-      static std::pair<bool,int> getProbIf(const CategoryEnv& env, Move move,
-					   Ptype target)
+      static int indexMax() { return AddEffectProbTable::maxIndex; }
+      static std::pair<bool,size_t> 
+      getIndexIf(const CategoryEnv& env, Move move, Ptype target)
       {
 	for (int num=ptypeTable.getIndexMin(target);
 	     num<ptypeTable.getIndexLimit(target);
@@ -73,15 +63,19 @@ namespace osl
 	      && (getOwner(p)==alt(env.state->getTurn())) 
 	      && env.state->hasEffectFromTo(getPtypeO(move),getTo(move),
 					    getPosition(p)))
-	    return std::make_pair(true,probTable.getProb(target,getPtype(move)));
+	  {
+	    const size_t index = probTable.getIndex(target,getPtype(move));
+	    return std::make_pair(true,index);
+	  }
 	}
-	return std::make_pair(false,0);
+	return std::make_pair(false,0u);
       }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
-	return getProbIf(env,move).first;
+	return getIndexIf(env,move,0).first;
       }
-      static std::pair<bool,int> getProbIf(const CategoryEnv& env, Move move)
+      static std::pair<bool,size_t> 
+      getIndexIf(const CategoryEnv& env, Move move, int /*pieceValue*/)
       {
 	static const Ptype ptypes[] = 
 	  {
@@ -89,13 +83,31 @@ namespace osl
 	  }; // KING は別のカテゴリ
 	for (size_t i=0; i<sizeof(ptypes)/sizeof(ptypes[0]); ++i)
 	{
-	  const std::pair<bool,int> r = getProbIf(env, move, ptypes[i]);
+	  const std::pair<bool,size_t> r = getIndexIf(env, move, ptypes[i]);
 	  if (r.first)
 	    return r;
 	}
-	return std::make_pair(false,0);
+	return std::make_pair(false,0u);
       }
+
 #if 0
+      static void addProbability(const MoveVector& rawMoves, 
+				 int limit, Ptype targetPtype,
+				 MoveLogProbVector& moves)
+      {
+	for (MoveVector::const_iterator p=rawMoves.begin(); p!=rawMoves.end();
+	     ++p)
+	{
+	  /**
+	   * tableを作る時はpromote前のptypeだったが良とする．
+	   */
+	  const Ptype attackerPtype=getPtype(*p);
+	  const int moveProb
+	    = operator[](getIndex(targetPtype, attackerPtype));
+	  if (moveProb <= limit) 
+	    moves.push_back(*p, moveProb);
+	}
+      }
       static void generate(const CategoryEnv& env, MoveVector& out)
       {
 	Ptype targetPtype=getPtype(p);
@@ -103,7 +115,6 @@ namespace osl
 	  generateMoves(state.getTurn(), state, to, store);
 	AddEffectProbTable::
 	  addProbability(rawMoves,limit,targetPtype,moves);
-	// pawn かそうでないかで確率が違う (AddEffectProbTable::getPawnProb(targetPtype)<limit)
       }
 #endif
     };

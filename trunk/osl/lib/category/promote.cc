@@ -2,7 +2,7 @@
  */
 #include "osl/category/promote.h"
 
-const osl::category::ProbTable osl::category::Promote::probTable={{
+const osl::category::PieceValueTable osl::category::Promote::probTable={{
   1200, // -2750
   1200, // -2718
   1196, // -2686 8/31939
