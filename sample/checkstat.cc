@@ -4,6 +4,7 @@
 #include "osl/checkHashTable.h"
 #include "osl/checkHashRecord.h"
 #include "osl/csaString.h"
+#include "osl/csa.h"
 #include "osl/perfmon.h"
 
 #include <sstream>
@@ -103,7 +104,7 @@ int main(int argc, char **argv)
  * 
  * の繰り返し．
  */
-bool readState(std::istream& is, BitSimpleState& state, int& limit)
+bool readStates(std::istream& is, BitSimpleState& state, int& limit)
 {
   std::string line;
   std::ostringstream ss;
@@ -113,12 +114,6 @@ bool readState(std::istream& is, BitSimpleState& state, int& limit)
   state = CsaString(ss.str().c_str()).getInitialState(); // str().c_str() は実装依存かもしれない?
   if (! is)
     return false;
-  if (defaultLimit)	  // defaultLimit があればlimit は無くてもよい
-  {
-    limit = defaultLimit;
-    is.setstate(std::ios_base::badbit); // 以降の局面は読まない
-    return true;
-  }
   std::stringstream ssl;
   std::getline(is, line);
   ssl << line;
@@ -129,6 +124,30 @@ bool readState(std::istream& is, BitSimpleState& state, int& limit)
   return result;
 }
 
+/**
+ * CSA 形式のファイルから stream から1局面(だけを)読む
+ */
+bool readCsaState(std::istream& is, BitSimpleState& state, int& limit)
+{
+  assert(defaultLimit);
+
+  Record rec;
+  ICsaRecordStream irs(is);
+  irs.load(&rec);
+  state = rec.getInitialState();
+
+  limit = defaultLimit;
+  is.setstate(std::ios_base::badbit); // 以降の局面は読まない
+  return true;
+}
+
+bool readState(std::istream& is, BitSimpleState& state, int& limit)
+{
+  if (defaultLimit)
+    return readCsaState(is, state, limit);
+  else
+    return readStates(is, state, limit);
+}
 
 template <Player P>
 void testWinOrLose(const char *curFilename,
