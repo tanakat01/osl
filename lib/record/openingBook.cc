@@ -144,6 +144,25 @@ WeightedBook::getBoard(int stateIndex)
   return board.getState();
 }
 
+int osl::record::opening::
+WeightedBook::getWhiteWinCount(int stateIndex)
+{
+  seek(HEADER_SIZE + STATE_SIZE * stateIndex);
+  readInt(ifs);
+  readInt(ifs);
+  return readInt(ifs);
+}
+
+int osl::record::opening::
+WeightedBook::getBlackWinCount(int stateIndex)
+{
+  seek(HEADER_SIZE + STATE_SIZE * stateIndex);
+  readInt(ifs);
+  readInt(ifs);
+  readInt(ifs);
+  return readInt(ifs);
+}
+
 void osl::record::opening::
 WeightedBook::validate()
 {
