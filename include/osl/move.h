@@ -149,10 +149,6 @@ namespace osl{
   }
 
   std::ostream& operator<<(std::ostream& os,const Move move);
-#if 0
-#include <vector>
-  std::ostream& operator<<(std::ostream& os,const std::vector<Move>& moves);
-#endif
   std::ostream& csaShow(std::ostream& os,const Move move);
 }
 #endif /* _MOVE_H */

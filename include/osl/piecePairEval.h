@@ -234,11 +234,7 @@ namespace osl
     /** この時 state は move する前
      */
     template<class State> 
-    void doSimpleMove(State const& state,Position from, Position to, int promoteMask){
-      piece_pair_assert(state.getPieceAt(from) != PIECE_EMPTY);
-      piece_pair_assert(state.getPieceAt(to) == PIECE_EMPTY);
-      val += diffAfterSimpleMove(state, from, to, promoteMask);
-    }
+    void doSimpleMove(State const& state,Position from, Position to, int promoteMask);
     template<class State> 
     static int diffAfterSimpleMove(State const& state,
 				   Position from, Position to, int promoteMask)
@@ -253,21 +249,9 @@ namespace osl
      * from から to に戻るので undoSimpleMove とは from と to の扱いが逆
      */
     template<class State> 
-    void undoSimpleMove(State const& state,Position from, Position to, int promoteMask){
-      piece_pair_assert(state.getPieceAt(to) != PIECE_EMPTY);
-      piece_pair_assert(state.getPieceAt(from) == PIECE_EMPTY);
-      const Piece oldPiece=state.getPieceAt(to);
-      const PtypeO newPtypeO = unpromoteWithMask(getPtypeO(oldPiece),promoteMask);
-      const unsigned int indexOld = PiecePairEvalTable::indexOf(oldPiece);
-      const unsigned int indexNew = PiecePairEvalTable::indexOf(from, newPtypeO);
-      val += adjustPairs(state, indexOld, indexNew);
-    }
+    void undoSimpleMove(State const& state,Position from, Position to, int promoteMask);
     template<class State> 
-    void doDropMove(State const& state,Position to,Ptype ptype){
-      piece_pair_assert(state.getPieceAt(to) == PIECE_EMPTY);
-      const Player player = state.getTurn();
-      val += diffAfterDropMove(state, to, newPtypeO(player, ptype));
-    }
+    void doDropMove(State const& state,Position to,Ptype ptype);
     template<class State> 
     static int diffAfterDropMove(State const& state,Position to,PtypeO ptypeo)
     {
@@ -276,19 +260,9 @@ namespace osl
       return adjustPairs(state, indexOld, indexNew);
     }
     template<class State> 
-    void undoDropMove(State const& state,Position to,Ptype ptype){
-      piece_pair_assert(state.getPieceAt(to) != PIECE_EMPTY);
-      const Player player = state.getTurn();
-      const unsigned int indexOld = PiecePairEvalTable::indexOf(state.getPieceAt(to));
-      const unsigned int indexNew = PiecePairEvalTable::indexOf(OFFBOARD, newPtypeO(player, ptype));
-      val += adjustPairs(state, indexOld, indexNew);
-    }
+    void undoDropMove(State const& state,Position to,Ptype ptype);
     template<class State> 
-    void doCaptureMove(State const& state,Position from, Position to, Piece victim,int promoteMask){
-      piece_pair_assert(state.getPieceAt(from) != PIECE_EMPTY);
-      piece_pair_assert(state.getPieceAt(to) != PIECE_EMPTY);
-      val += diffAfterCaptureMove(state, from, to, getPtypeO(victim), promoteMask);
-    }
+    void doCaptureMove(State const& state,Position from, Position to, Piece victim,int promoteMask);
     template<class State> 
     static int diffAfterCaptureMove(State const& state,
 				    Position from, Position to, 
@@ -305,22 +279,7 @@ namespace osl
       return adjustPairs(state, indexOld, indexVictim, indexNew, indexCaptured);
     }
     template<class State> 
-    void undoCaptureMove(State const& state,Position from, Position to, Ptype capturePtype,int promoteMask){
-      piece_pair_assert(state.getPieceAt(to) != PIECE_EMPTY);
-      piece_pair_assert(state.getPieceAt(from) == PIECE_EMPTY);
-
-      const Piece oldPiece=state.getPieceAt(to);
-      const Player player = getOwner(oldPiece);
-      const PtypeO newPtypeo = unpromoteWithMask(getPtypeO(oldPiece),promoteMask);
-      const unsigned int indexOld = PiecePairEvalTable::indexOf(oldPiece);
-      const unsigned int indexNew = PiecePairEvalTable::indexOf(from, newPtypeo);
-
-      const unsigned int indexDiscarded = 
-	PiecePairEvalTable::indexOf(OFFBOARD, newPtypeO(player, unpromote(capturePtype)));
-      const unsigned int indexRevived = 
-	PiecePairEvalTable::indexOf(to, newPtypeO(alt(player), capturePtype));
-      val += adjustPairs(state, indexOld, indexDiscarded, indexNew, indexRevived);
-    }
+    void undoCaptureMove(State const& state,Position from, Position to, Ptype capturePtype,int promoteMask);
     template <class State>
     int diffWithMove(const State& state, Move move) const
     {

@@ -70,53 +70,14 @@ namespace osl{
     }
   public:
     // move methods
-    void doSimpleMove(Position from, Position to, int promoteMask){
-#ifndef NDEBUG
-      PtypeO newPtypeo = 
-#endif
-	modifyHashSimpleMove(from,to,promoteMask);
-      State::doSimpleMove(from,to,promoteMask);
-      assert(newPtypeo==getPtypeO(getPieceAt(to)));
-    }
-    void undoSimpleMove(Position from, Position to, int promoteMask){
-      PtypeO ptypeo=getPtypeO(getPieceAt(to));
-      PtypeO oldPtypeo=unpromoteWithMask(ptypeo,promoteMask);
-      State::undoSimpleMove(from,to,promoteMask);
-      assert(oldPtypeo==getPtypeO(getPieceAt(from)));
-      hashGenTable.subHashKey(hash,to,ptypeo);
-      hashGenTable.addHashKey(hash,from,oldPtypeo);
-      hash.xorPlayer();
-    }
-    void doDropMove(Position to,Ptype ptype){
-      modifyHashDropMove(to,ptype);
-      State::doDropMove(to,ptype);
-    }
-    void undoDropMove(Position to,Ptype ptype){
-      const Player p=getTurn();
-      State::undoDropMove(to,ptype);
-      hashGenTable.addHashKey(hash,OFFBOARD,newPtypeO(p,ptype));
-      hashGenTable.subHashKey(hash,to,newPtypeO(p,ptype));
-      hash.xorPlayer();
-    }
-    void doCaptureMove(Position from, Position to, Piece p1,int promoteMask){
-      modifyHashCaptureMove(from,to,p1,promoteMask);
-      State::doCaptureMove(from,to,p1,promoteMask);
-    }
-    void undoCaptureMove(Position from, Position to, Ptype capturePtype,int promoteMask){
-      Piece p0=getPieceAt(to);
-      Piece oldPiece=unpromoteWithMask(p0,promoteMask);
-      const Player p=getTurn();
-      State::undoCaptureMove(from,to,capturePtype,promoteMask);
-      // 取った駒
-      hashGenTable.subHashKey(hash,OFFBOARD,newPtypeO(p,unpromote(capturePtype)));
-      hashGenTable.addHashKey(hash,to,newPtypeO(alt(p),capturePtype));
-      // 移動した駒
-      hashGenTable.subHashKey(hash,to,getPtypeO(p0));
-      hashGenTable.addHashKey(hash,from,getPtypeO(oldPiece));
-      hash.xorPlayer();
-    }
-    void doMove(Move move){ doMoveFun(*this,move); }
-    void undoMove(Move move){ undoMoveFun(*this,move);  }
+    void doSimpleMove(Position from, Position to, int promoteMask);
+    void undoSimpleMove(Position from, Position to, int promoteMask);
+    void doDropMove(Position to,Ptype ptype);
+    void undoDropMove(Position to,Ptype ptype);
+    void doCaptureMove(Position from, Position to, Piece p1,int promoteMask);
+    void undoCaptureMove(Position from, Position to, Ptype capturePtype,int promoteMask);
+    void doMove(Move move);
+    void undoMove(Move move);
     HashKey const& getHash() const{ return hash;}
     bool isConsistent(bool showError=true) const;
     void print(std::ostream&) const;
