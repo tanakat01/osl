@@ -18,6 +18,45 @@ namespace osl
   }
 } // namespace osl
 
+osl::HashKey osl::HashKey::calcHash(const BitSimpleState& state)
+{
+  HashKey v;
+  for(int num=0;num<40;num++){
+    Piece p=state.getPieceOf(num);
+    hashGenTable.addHashKey(v,getPosition(p),getPtypeO(p));
+  }
+  v.setPlayer(state.getTurn());
+  return v;
+}
+
+osl::HashKey osl::HashKey::newHashWithMove(Move move) const
+{
+  HashKey ret(*this);
+  Position from=getFrom(move);
+  Position to=getTo(move);
+  Ptype capturePtype=getCapturePtype(move);
+  PtypeO ptypeO=getPtypeO(move);
+  PtypeO oldPtypeO=getOldPtypeO(move) ;
+  if (capturePtype!=PTYPE_EMPTY)
+  {
+    PtypeO capturePtypeO=newPtypeO(alt(getPlayer(move)),capturePtype);
+    PtypeO capturedPtypeO=captured(capturePtypeO);
+
+    hashGenTable.subHashKey(ret,to,capturePtypeO);
+    hashGenTable.addHashKey(ret,OFFBOARD,capturedPtypeO);
+
+    hashGenTable.subHashKey(ret,from,oldPtypeO);
+    hashGenTable.addHashKey(ret,to,ptypeO);
+  }
+  else{
+    hashGenTable.subHashKey(ret,from,oldPtypeO);
+    hashGenTable.addHashKey(ret,to,ptypeO);
+  }
+  ret.xorPlayer();
+  return ret;
+}
+  
+
 void osl::HashKey::setRandom()
 {
   v[0]=((unsigned int)mtRandom() & (~1)); // 下位一ビットは手番用途に開けておく

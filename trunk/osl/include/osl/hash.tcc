@@ -10,7 +10,7 @@ osl::DoUndoMoveLockSimple<osl::HashState<BaseState> >::
 DoUndoMoveLockSimple(state_t& s, Position from, Position to, int promoteMask)
   : state(s), oldHash(s.hash)
 {
-  state.modifyHashSimpleMove(from, to, promoteMask);
+  state.hash.doSimpleMove(s, from, to, promoteMask);
   baselock.reset(new baselock_t(s, from, to, promoteMask));
 }
 template <class BaseState>
@@ -26,7 +26,7 @@ osl::DoUndoMoveLockDrop<osl::HashState<BaseState> >::
 DoUndoMoveLockDrop(state_t& s, Position to, Ptype ptype)
   : state(s), oldHash(s.hash)
 {
-  state.modifyHashDropMove(to, ptype);
+  state.hash.doDropMove(s, to, ptype);
   baselock.reset(new baselock_t(s, to, ptype));
 }
 template <class BaseState>
@@ -42,7 +42,7 @@ DoUndoMoveLockCapture(state_t& s, Position from, Position to, Piece target,
 		      int promoteMask)
   : state(s), oldHash(s.hash)
 {
-  state.modifyHashCaptureMove(from, to, target, promoteMask);
+  state.hash.doCaptureMove(s, from, to, target, promoteMask);
   baselock.reset(new baselock_t(s, from, to, target, promoteMask));
 }
 template <class BaseState>
@@ -96,7 +96,7 @@ doSimpleMove(Position from, Position to, int promoteMask)
 #ifndef NDEBUG
   PtypeO newPtypeo = 
 #endif
-    modifyHashSimpleMove(from,to,promoteMask);
+    hash.doSimpleMove(*this, from,to,promoteMask);
   State::doSimpleMove(from,to,promoteMask);
   assert(newPtypeo==getPtypeO(getPieceAt(to)));
 }
@@ -105,14 +105,14 @@ template<class State>
 void osl::HashState<State>::
 doDropMove(Position to,Ptype ptype)
 {
-  modifyHashDropMove(to,ptype);
+  hash.doDropMove(*this, to,ptype);
   State::doDropMove(to,ptype);
 }
 template<class State>
 void osl::HashState<State>::
 doCaptureMove(Position from, Position to, Piece p1,int promoteMask)
 {
-  modifyHashCaptureMove(from,to,p1,promoteMask);
+  hash.doCaptureMove(*this, from,to,p1,promoteMask);
   State::doCaptureMove(from,to,p1,promoteMask);
 }
 

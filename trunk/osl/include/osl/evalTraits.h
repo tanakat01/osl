@@ -5,13 +5,11 @@
 
 #include "osl/player.h"
 #include <algorithm>
-namespace osl{
+namespace osl
+{
   template<Player P>
   struct EvalTraits;
 
-  /**
-     取り合い解析で玉が巻き込まれると pieceEval で 45300 にはなる可能性がある
-   */
   template<>
   struct EvalTraits<BLACK>{
     static const int delta=1;

@@ -37,7 +37,7 @@ namespace osl
     };
     void run()
     {
-      for (limit=1; limit<=moves.size(); limit+=(verbose ? 1 : moves.size()/4))
+      for (limit=1; limit<=moves.size(); limit+=(verbose ? 1 : moves.size()))
       {
 	runRecord();
 	if (verbose)
