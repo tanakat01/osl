@@ -68,7 +68,7 @@ namespace osl
       template <typename Category, typename Function>
       static bool useOneCategory(const CategoryEnv& env, Function f)
       {
-	if (category::MinProb<Category>::minProb() > env.limit)
+	if (MinProb<Category>::minProb() > env.limit)
 	  return true;
 
 	MoveLogProbVector moves;

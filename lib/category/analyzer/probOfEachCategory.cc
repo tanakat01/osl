@@ -1,6 +1,7 @@
 /* probOfEachCategory.cc
  */
 #include "osl/category/analyzer/probOfEachCategory.h"
+#include "osl/eval/pieceEval.h"
 
 osl::category::analyzer::ProbOfEachCategory::
 Reporter::Reporter(std::ostream& o, bool v) : os(o), verbose(v)
@@ -17,6 +18,26 @@ Reporter::notFound(const char *name)
 {
   if (verbose)
     os << name << " N/A\n";
+}
+
+/* ------------------------------------------------------------------------- */
+osl::category::analyzer::ProbOfEachCategory::
+ProbOfEachCategory(const CategoryEnv& e, Move t, CallBack *f)
+  : env(e), target(t), function(f)
+{
+  piece_value = PieceEval::
+    computeDiffAfterMoveForRP(*env.state, t);
+}
+
+bool osl::category::analyzer::
+ProbOfEachCategory::analyze(NullCategory)
+{
+  return false;
+}
+
+void osl::category::analyzer::
+ProbOfEachCategory::analyzeClassify(NullCategory)
+{
 }
 
 /* ------------------------------------------------------------------------- */
