@@ -18,11 +18,12 @@ using namespace osl;
 void usage(const char *prog)
 {
   using namespace std;
-  cerr << "Usage: " << prog << " [-vp] [-A depth(>0)] csa-filenames "
+  cerr << "Usage: " << prog << " [-vp] [-A depth(>0)] [-a depth(>0)] csa-filenames "
        << endl
        << "-v show result\n"
        << "-p show proof tree\n"
-       << "-A depth  show all tree\n"
+       << "-A depth  show all tree (expanding solved branch)\n"
+       << "-a depth  show tree\n"
        << endl;
   exit(1);
 }
@@ -33,6 +34,7 @@ unsigned long long totalCycles=0;
 size_t defaultLimit = 0;
 bool showProofTree = false;
 int showAllTreeDepth = 0;
+int showTreeDepth = 0;
 
 int numCheckMate=0, numEscape=0, numUnkown=0;
 
@@ -44,11 +46,13 @@ int main(int argc, char **argv)
   extern int optind;
     
   char c;
-  while ((c = getopt(argc, argv, "A:l:pvh")) != EOF)
+  while ((c = getopt(argc, argv, "A:a:l:pvh")) != EOF)
   {
     switch(c)
     {
     case 'A':	showAllTreeDepth = atoi(optarg);
+      break;
+    case 'a':	showTreeDepth = atoi(optarg);
       break;
     case 'l':	defaultLimit = atoi(optarg);
       break;
@@ -141,7 +145,9 @@ void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
       const CheckHashRecord *record = table.find(state.getHash());
       CheckTableAnalyzer analyzer;
       if (showAllTreeDepth)
-	analyzer.showTree(record,std::cout,showAllTreeDepth,false);
+	analyzer.showTree(record,std::cout,showAllTreeDepth,true);
+      if (showTreeDepth)
+	analyzer.showTree(record,std::cout,showTreeDepth,false);
       if (lose)
       {
 	++numCheckMate;
@@ -182,7 +188,9 @@ void testWinOrLose(DualCheckMateSearcher<HashEffectState>& searcher,
       const CheckHashRecord *record = table.find(state.getHash());
       CheckTableAnalyzer analyzer;
       if (showAllTreeDepth)
-	analyzer.showTree(record,std::cout,showAllTreeDepth,false);
+	analyzer.showTree(record,std::cout,showAllTreeDepth,true);
+      if (showTreeDepth)
+	analyzer.showTree(record,std::cout,showTreeDepth,false);
       if (win)
       {
 	++numCheckMate;
