@@ -70,6 +70,10 @@ namespace osl
        */
       template<Player P, bool bestMoveExtension>
       int nullWindowSearchAfterMove(const MoveLogProb& move, int baseVal);
+    private:
+      template<Player P>
+      int normalSearch(const MoveLogProb& move, int logprob, 
+		       int baseVal, MoveLogProb& bestMove);
     }; // class NullWindowSearch
   } // namespace search
   using search::NullWindowSearch;
