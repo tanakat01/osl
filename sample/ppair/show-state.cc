@@ -3,6 +3,7 @@
 
 #include "osl/eval/ppair/piecePairPieceEval.h"
 #include "osl/eval/ppair/piecePairRawEval.h"
+#include "osl/eval/ppair/endgameEval.h"
 #include "osl/container/pieceValues.h"
 #include "osl/record/csaRecord.h"
 #include "osl/state/pawnMaskState.h"
@@ -58,6 +59,7 @@ int main(int argc, char **argv)
     usage(program_name);
 
   PiecePairPieceTable::Table.setUp(table_filename);
+  EndgameTable::Table.setUp(table_filename);
 
   for (int i=0; i<argc; ++i)
   {
@@ -72,6 +74,8 @@ void show(const SimpleState& state, const std::string& eval_type)
     PiecePairPieceEval::setValues(state, values);
   else if (eval_type == "raw")
     PiecePairRawEval::setValues(state, values);
+  else if (eval_type == "endgame")
+    EndgameEval::setValues(state, values);
   else
     throw std::runtime_error("unknown function type "+eval_type);
   ppair::PiecePairEvalBase::showValues(std::cout, state, values);

@@ -12,6 +12,7 @@
 #include "osl/eval/pieceEval.h"
 #include "osl/eval/ppair/piecePairRawEval.h"
 #include "osl/eval/ppair/piecePairPieceEval.h"
+#include "osl/eval/ppair/endgameEval.h"
 
 #include "osl/centering3x3.h"
 #include "osl/neighboring8.h"
@@ -110,6 +111,7 @@ namespace osl
 
   const eval::ppair::PiecePairRawTable eval::ppair::PiecePairRawTable::Table;
   const eval::ppair::PiecePairPieceTable eval::ppair::PiecePairPieceTable::Table;
+  const eval::ppair::EndgameTable eval::ppair::EndgameTable::Table;
 }
 
 
