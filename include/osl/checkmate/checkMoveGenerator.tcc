@@ -25,6 +25,7 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
 {
   check_assert(out.empty());
   typedef typename State::effect_state_t effect_state_t;
+  typedef const typename State::pawn_mask_state_t pawn_mask_state_t;
   const Position targetKing
     = state.template getKingPosition<PlayerTraits<P>::opponent>();
   Piece attackerPiece;
@@ -47,8 +48,8 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
       // TODO: 効率をなんとかする
       MoveVector attack;
       move_action::Store storeAttack(attack);
-      move_generator::AddEffect<effect_state_t, move_action::Store,true>::
-	template generateMoves<P>(state,targetKing,storeAttack);
+      move_generator::AddEffect<P,true>::generate
+	(static_cast<pawn_mask_state_t&>(state),targetKing,storeAttack);
       MoveVector escape;
       move_action::Store storeEscape(escape);
       move_generator::Escape<P,effect_state_t,move_action::Store>::
@@ -66,11 +67,11 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
 #if 1
       typedef move_action::SafeFilter<P,effect_state_t,move_action::Store> safe_filter_t;
       safe_filter_t safeFilter(state,storeEscape);
-      move_generator::AddEffect<effect_state_t, safe_filter_t,true>::
-	template generateMoves<P>(state,targetKing,safeFilter);
+      move_generator::AddEffect<P,true>::generate
+	(static_cast<pawn_mask_state_t&>(state),targetKing,safeFilter);
 #else
-      move_generator::AddEffect<effect_state_t, move_action::Store,true>::
-	template generateMoves<P>(state,targetKing,storeEscape);
+      move_generator::AddEffect<P,true>::generate
+	(static_cast<pawn_mask_state_t&>(state),targetKing,safeFilter);
 #endif
     }
   }
