@@ -29,10 +29,10 @@ namespace osl
   template<class State,Player P>
   int PieceEval::computeValWithMove(State& state,Move move) const{
     Position to=getTo(move);
-    const bool kingIsMated = state.template kingCanBeCaptured<P>();
+    const bool kingIsInCheck = state.template kingCanBeCaptured<P>();
     
     if ((! state.hasEffectBy(alt(P),to))
-	&& (! kingIsMated)) {
+	&& (! kingIsInCheck)) {
       const int val = getVal()+diffWithMove(move);
       assert(isEvalValueConsistent(val));
       return val;
