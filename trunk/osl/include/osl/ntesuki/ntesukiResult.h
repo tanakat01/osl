@@ -14,10 +14,10 @@ namespace osl{
      */
     enum NtesukiResult
     {
-      NTESUKI_YES = 0,
-      NTESUKI_NO = 1,
-      NTESUKI_UNKNOWN_MIN = 2,
-      NTESUKI_UNKNOWN_MAX = 1000,
+      NTESUKI_YES = 999,
+      NTESUKI_NO = 1000,
+      NTESUKI_UNKNOWN_MIN = 0,
+      NTESUKI_UNKNOWN_MAX = 998,
       NTESUKI_MAX = 1000
     };
 

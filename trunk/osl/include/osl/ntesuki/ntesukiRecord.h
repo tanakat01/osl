@@ -14,7 +14,7 @@ namespace osl
     class NtesukiRecord
     {
     public:
-      static const int SIZE = 3;
+      static const int SIZE = 5;
 
     private:
       CArray<NtesukiResult, SIZE> elements;
