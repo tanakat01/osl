@@ -8,6 +8,7 @@
 #include "osl/generateEscapeMoves.h"
 #include "osl/storeMoveAction.h"
 #include "osl/neighboring8.h"
+#include "osl/moveStack.h"
 namespace osl
 {
   namespace category
@@ -36,11 +37,11 @@ namespace osl
 
 	StoreMoveAction store(out);
 	if (player == BLACK)
-	  GenerateEscapeMoves<CategoryEnv::effect_state_t,StoreMoveAction>::
-	    template generateMovesBy<BLACK,KING>(*env.state,kingPiece,store);
+	  GenerateEscapeMoves<BLACK,CategoryEnv::effect_state_t,StoreMoveAction>::
+	    generateMoves(*env.state,(*env.state).getPieceAt(kingPosition),store);
 	else
-	  GenerateEscapeMoves<CategoryEnv::effect_state_t,StoreMoveAction>::
-	    template generateMovesBy<WHITE,KING>(*env.state,kingPiece,store);
+	  GenerateEscapeMoves<WHITE,CategoryEnv::effect_state_t,StoreMoveAction>::
+	    generateMoves(*env.state,(*env.state).getPieceAt(kingPosition),store);
       }
     };
 
