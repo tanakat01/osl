@@ -47,6 +47,8 @@ namespace osl
       {
 	assert(progress16 >= 0);
 	assert(progress16 < 16);
+	assert(value_opening % 2 == 0);
+	assert(value_endgame % 2 == 0);
 	const int result = value_opening*(16-progress16)
 	  + value_endgame*progress16;
 	assert(result % 2 == 0);
