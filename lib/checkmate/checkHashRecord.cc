@@ -1,6 +1,9 @@
 /* checkHashRecord.cc
  */
 #include "osl/checkmate/checkHashRecord.h"
+#ifdef CHECKMATE_DEBUG
+#  include "osl/stat/ratio.h"
+#endif
 #include <iostream>
 
 static const unsigned int check_extra_limit_max = 8u;
@@ -322,9 +325,15 @@ selectBestDefenseMoveMain(unsigned int& childBestDisProofNumber,
 
 void osl::checkmate::CheckHashRecord::propagateCheckMateRecursive()
 {
+#ifdef CHECKMATE_DEBUG
+  static stat::Ratio ratio("propagateCheckMate");
+#endif
   for (CheckHashRecordList::iterator p=moreProvableStates.begin();
        p!=moreProvableStates.end(); ++p)
   {
+#ifdef CHECKMATE_DEBUG
+    ratio.add(getProof((*p)->proofDisProof));
+#endif    
     if (getProof((*p)->proofDisProof))
     {
       (*p)->finalByDominance = this;
@@ -336,9 +345,15 @@ void osl::checkmate::CheckHashRecord::propagateCheckMateRecursive()
 
 void osl::checkmate::CheckHashRecord::propagateNoCheckMateRecursive()
 {
+#ifdef CHECKMATE_DEBUG
+  static stat::Ratio ratio("propagateNoCheckMate");
+#endif
   for (CheckHashRecordList::iterator p=lessProvableStates.begin();
        p!=lessProvableStates.end(); ++p)
   {
+#ifdef CHECKMATE_DEBUG
+    ratio.add(getDisProof((*p)->proofDisProof));
+#endif    
     if (getDisProof((*p)->proofDisProof))
     {
       (*p)->finalByDominance = this;
