@@ -47,9 +47,8 @@ static void testDiffFile(const std::string& fileName){
 void hashTest::testDiff(){
   std::ifstream ifs("./kifdat/FILES");
   int i=0;
-  while(!ifs.eof() && ++i<100){
-    std::string fileName;
-    ifs >> fileName;
+  std::string fileName;
+  while((ifs >> fileName) && ++i<100){
     if(fileName == "") break;
     testDiffFile("./kifdat/" + fileName);
   }
@@ -90,9 +89,8 @@ static void testHashUniqueness(const std::string& fileName){
 void hashTest::testHashUniqueness(){
   std::ifstream ifs("./kifdat/FILES");
   int i=0;
-  while(!ifs.eof() && ++i<100){
-    std::string fileName;
-    ifs >> fileName;
+  std::string fileName;
+  while((ifs >> fileName) && ++i<100){
     if(fileName == "") 
       break;
     ::testHashUniqueness("./kifdat/" + fileName);
