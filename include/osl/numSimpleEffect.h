@@ -114,6 +114,7 @@ namespace osl
 	getOnBoardMask(WHITE).isSet(num);
     }
 
+    /** T は isBasic でなくても動くが unpromote(T) の結果と同じ */ 
     template<Player P,Ptype T,typename F>
     void forEachOnBoard(F & func) const {
       int onMask=getOnBoardMask(P).getMask(PtypeFuns<T>::indexNum) & PtypeFuns<T>::indexMask;

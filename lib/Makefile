@@ -62,7 +62,7 @@ OBJS = 	generateOpenMoves.o generateAddEffectMoves.o generateDropMoves.o \
 	limitToCheckCount.o checkmateSearcher.o checkMateRecorder.o \
 	checkHashRecord.o checkMoveGenerator.o oraclePool.o oracleProver.o \
 	dualCheckMateSearcher.o pieceStand.o \
-	tableAnalyzer.o  \
+	tableAnalyzer.o quiescenceSearch.o \
 	pieceVector.o proofDisProof.o \
 	boardBitMask.o effectUtil.o \
 	signatureEffect.o \

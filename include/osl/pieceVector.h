@@ -2,16 +2,29 @@
 #define _PIECE_VECTOR_H
 #include "osl/piece.h"
 #include "osl/fixedCapacityVector.h"
+#include <utility>
 #include <iosfwd>
 namespace osl
 {
+  // CVS Repository ¤¬Éü³è¤·¤¿¤éÊÌ¥Õ¥¡¥¤¥ë¤Ë
+  class PtypeOPositionVector
+    : public FixedCapacityVector<std::pair<PtypeO,Position>,PIECE_SIZE>
+  {
+  public:
+    /**
+     * ¶ð¤Î²ÁÃÍ¤Î¾®¤µ¤¤½ç¤ËÊÂ¤ÓÂØ¤¨¤ë
+     * À®¤Ã¤Æ¤¤¤ë¤«¤Ë´Ø¤ï¤é¤º Êâ¹á·Ë¶ä¶â³ÑÈô²¦
+     */
+    void sort();
+  };
+
   class PieceVector : public FixedCapacityVector<Piece,PIECE_SIZE>
   {
-    /**
-     * $B6p$N2ACM$N>.$5$$=g$KJB$SBX$($k(B
-     * $B@.$C$F$$$k$+$K4X$o$i$:(B $BJb9a7K6d6b3QHt2&(B
-     */
   public:
+    /**
+     * ¶ð¤Î²ÁÃÍ¤Î¾®¤µ¤¤½ç¤ËÊÂ¤ÓÂØ¤¨¤ë
+     * À®¤Ã¤Æ¤¤¤ë¤«¤Ë´Ø¤ï¤é¤º Êâ¹á·Ë¶ä¶â³ÑÈô²¦
+     */
     void sort();
   };
   std::ostream& operator<<(std::ostream& os,PieceVector const& mv);
