@@ -1,8 +1,6 @@
 #include "osl/liberty8.h"
 #include "osl/simpleState.h"
-#if 1
-typedef osl::SimpleState test_state_t;
-#endif
+#include "osl/numEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csa.h"
 #include <iostream>
@@ -256,37 +254,47 @@ void liberty8Test::testBasic(){
   }
 }
 
-template<typename State,Player P>
-static void checkKingLiberty8(State const& state){
+template <typename State, typename State2, Player P>
+static void checkKingLiberty8(State const& state, const State2& state2)
+{
   Position kingPosition=state.template getKingPosition<P>();
   Liberty8<P> liberty(state,kingPosition);
+  Liberty8<P> liberty2(state2,kingPosition);
+  CPPUNIT_ASSERT_EQUAL(liberty.getMask(), liberty2.getMask());
   for(int i=0;i<8;i++){
     Direction dir=static_cast<Direction>(i);
     Position to=kingPosition-directionTable.getOffset<P>(dir);
     if(canMoveOn<P>(state.getPieceAt(to)) &&
        !state.template 
        hasEffectByWithRemove<PlayerTraits<P>::opponent>(to,kingPosition))
+    {
       CPPUNIT_ASSERT((liberty.getMask()&(1<<i))!=0 ||
 		     (std::cout << std::endl <<state << state.getPieceAt(kingPosition) << "," << dir << std::endl << to << "," << liberty <<std::endl,0)
 		     );
+      CPPUNIT_ASSERT((liberty2.getMask()&(1<<i))!=0);
+    }
     else
+    {
       CPPUNIT_ASSERT((liberty.getMask()&(1<<i))==0 ||
 		     (std::cout << std::endl <<state << state.getPieceAt(kingPosition) << "," << dir << std::endl << to << "," << liberty <<std::endl,0)
 		     );
+      CPPUNIT_ASSERT((liberty.getMask()&(1<<i))==0);
+    }
   }
 }
 
 
-template<typename State>
+template <typename State, typename State2>
 static void testFile(const std::string& fileName)
 {
   Record rec=CsaFile(fileName).getRecord();
   SimpleState state=rec.getInitialState();
   std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
-    State eState(state);
-    checkKingLiberty8<State,BLACK>(eState);
-    checkKingLiberty8<State,WHITE>(eState);
+    State  state1(state);
+    State2 state2(state);
+    checkKingLiberty8<State,State2,BLACK>(state1, state2);
+    checkKingLiberty8<State,State2,WHITE>(state1, state2);
     Move move=moves[i];
     state.doMove(move);
   }
@@ -306,6 +314,6 @@ void liberty8Test::testCsaFiles(){
 	break;
     if (! isShortTest)
       std::cerr << fileName << " ";
-    testFile<test_state_t>("../data/kifdat/" + fileName);
+    testFile<SimpleState, NumEffectState>("../data/kifdat/" + fileName);
   }
 }
