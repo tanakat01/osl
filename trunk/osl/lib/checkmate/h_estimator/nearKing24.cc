@@ -104,16 +104,11 @@ NearKing24::set_stands(const NumEffectState& state)
   const Player attacker = alt(defender);
   attack_stand  = PieceStand();
   defense_stand = PieceStand();
-  for (int num=0; num<PIECE_SIZE; num++)
+  for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
   {
-    if (state.getOffBoardMask(attacker).isSet(num))
-    {
-      attack_stand.add(numTable.getPtype(num));
-    }
-    else if (state.getOffBoardMask(defender).isSet(num))
-    {
-      defense_stand.add(numTable.getPtype(num));
-    }
+    const Ptype ptype = PieceStand::order[i];
+    attack_stand.add(ptype, state.countOffBoard(attacker, ptype));
+    defense_stand.add(ptype, state.countOffBoard(defender, ptype));
   }
 }
       
@@ -210,6 +205,7 @@ NearKing24::offset2index(Offset offset)
 void osl::checkmate::h_estimator::
 NearKing24::print_stand(std::ostream& os, PieceStand stand)
 {
+  // TODO: PieceStand::order の順番に並べる
   os << stand.get(PAWN) << " ";
   os << stand.get(LANCE) << " ";
   os << stand.get(KNIGHT) << " ";
