@@ -60,7 +60,7 @@ namespace osl
        * @param pass - ここの位置は空白として扱う
        */
       template<bool checkPass>
-      static inline int 
+      inline int 
       countLongEffect(NumEffectState const& state,Position pos,
 		      Offset offset, int minIndex,int maxIndex,
 		      Position pass=Position::STAND())
@@ -90,7 +90,7 @@ namespace osl
        * @param pass - ここの位置は空白として扱う
        */
       template<bool checkPass>
-      static inline int onBoardEffect(const NumEffectState& state,
+      inline int onBoardEffect(const NumEffectState& state,
 				      PtypeO ptypeO, Position from, 
 				      Position kp, 
 				      Position pass=Position::STAND())
@@ -119,7 +119,7 @@ namespace osl
        * @param to - 移動後の駒の位置
        * @param kp - centering5x3後の玉の位置
        */
-      static inline int blockingEffect(NumEffectState const& state,Player pl,
+      inline int blockingEffect(NumEffectState const& state,Player pl,
 				       Position from, Position to, Position kp,
 				       mask_t removeMask=mask_t())
       {
@@ -204,7 +204,7 @@ namespace osl
        * @param to - drop後の駒の位置
        * @param kp - centering5x3後の玉の位置
        */
-      static inline int blockingEffect(NumEffectState const& state,Player pl,
+      inline int blockingEffect(NumEffectState const& state,Player pl,
 				       Position to, Position kp, 
 				       mask_t removeMask=mask_t())
       {
