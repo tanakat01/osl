@@ -9,12 +9,14 @@
 #include "osl/search/realizationProbability.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/searchWindow.h"
+#include "osl/search/validMove.h"
 #include <cassert>
 namespace osl
 {
   namespace search
   {
     class SimpleHashTable;
+
     /**
      * MTDF と SearchFramework に共通の
      * 小物のメソッド.
@@ -56,17 +58,16 @@ namespace osl
        * ことに注意
        */
       bool validTableMove(const State& state,
-			  const MoveLogProb& bestMoveInTable, int limit) const
+			  const MoveLogProb& moveInTable, int limit) const
       {
-	if ((limit < bestMoveInTable.getLogProb())
-	    || (! bestMoveInTable.validMove()))
+	if ((limit < moveInTable.getLogProb())
+	    || (! moveInTable.validMove()))
 	  return false;
-	if (! bestMoveInTable.getMove())
+	if (! moveInTable.getMove())
 	  return false;		// TODO: この条件分岐は取れそうな気がする
-	const bool valid = 
-	  state.template isAlmostValidMove<false>(bestMoveInTable.getMove());
+	const bool valid = ValidMove::isValid(state, moveInTable.getMove());
 	if (! valid)
-	  recorder.recordInvalidMoveInTable(bestMoveInTable, limit);
+	  recorder.recordInvalidMoveInTable(moveInTable, limit);
 	return valid;
       }
 

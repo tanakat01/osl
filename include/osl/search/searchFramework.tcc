@@ -6,11 +6,13 @@
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/quiescenceSearch.h"
 #include "osl/search/shouldPromoteCut.h"
+#include "osl/move_classifier/pawnDropCheckmate.h"
+#include "osl/move_classifier/moveAdaptor.h"
+#include "osl/category/categoryListUtil.h"
 #include "osl/moveStack.h"
 #include "osl/moveLogProbSet.h"
 #include "osl/moveLogProbVector.h"
 #include "osl/effectUtil.h"
-#include "osl/category/categoryListUtil.h"
 
 /* ------------------------------------------------------------------------- */
 /*	Constructors							     */
@@ -99,6 +101,9 @@ searchWithMove(const MoveLogProb& ml, Helper& helper)
 {
   const Move move = ml.getMove();
   base_t::recorder.countNode(curLimit);
+
+  assert((!move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
+	  ::isMember(state, ml.getMove())));
 
   history.push(move);
   ApplyMove<P>::doUndoMove(state, move, helper);
@@ -232,7 +237,7 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
       assert(killerMove.getLogProb() >= Probabilities_t::killerMove);
       if (Policy::isBestMoveExtension && (! bestMove.validMove()))
 	killerMove.setLogProbAtMost(Probabilities_t::reSearch);
-      if (state.template isAlmostValidMove<false>(killerMove.getMove())
+      if (ValidMove::isValid(state, killerMove.getMove())
 	  && (curLimit>=killerMove.getLogProb()))
       {
 	MoveLogProbVector moves;

@@ -8,6 +8,8 @@
 #include "osl/category/classify.h"
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
+#include "osl/move_classifier/pawnDropCheckmate.h"
+#include "osl/move_classifier/moveAdaptor.h"
 #include "osl/pieceEval.h"
 #include "osl/pieceEval.tcc"
 #include <algorithm>
@@ -17,12 +19,16 @@ template <class SubCategories>
 void osl::category::Classify<SubCategories>::
 generate(const CategoryEnv& env, MoveLogProbVector& out)
 {
+  typedef move_classifier::PlayerMoveAdaptor<move_classifier::PawnDropCheckmate>
+    PawnDropCheckmate_t;
   MoveVector moves;
   move_action::Store store(moves);
   move_generator::AllMoves<NumEffectState,move_action::Store>::
     generateMoves(env.state->getTurn(),*env.state, store);
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
+    if (PawnDropCheckmate_t::isMember(*env.state, *p))
+      continue;
     // TODO: ここで分類/確率を調べるコードを効率化したい
     // 例えば，drop moveではCaptureやPromoteはないなど
     const int max = env.limit+1;
