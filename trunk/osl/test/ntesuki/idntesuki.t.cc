@@ -60,7 +60,7 @@ void idNtesukiTest::test0tesuki0()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  NtesukiSearcher<HashEffectState, utility::LegalMoves, utility::NoMoves> searcher (hState, limit, !isShortTest);
+  IdNtesukiSearcher<HashEffectState, utility::LegalMoves, utility::NoMoves> searcher (hState, limit, !isShortTest);
 
   const int ntesuki_num = searcher.searchSlow (hState.getTurn());
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
@@ -81,7 +81,7 @@ void idNtesukiTest::test0tesuki1()
     "P+00GI\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  NtesukiSearcher<HashEffectState, utility::LegalMoves, utility::NoMoves> searcher (hState, limit, !isShortTest);
+  IdNtesukiSearcher<HashEffectState, utility::LegalMoves, utility::NoMoves> searcher (hState, limit, !isShortTest);
 
   const int ntesuki_num = searcher.searchSlow (hState.getTurn());
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
@@ -103,7 +103,7 @@ void idNtesukiTest::test1tesuki0()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  NtesukiSearcher<HashEffectState, utility::LegalMoves, utility::NoMoves> searcher (hState, limit, !isShortTest);
+  IdNtesukiSearcher<HashEffectState, utility::LegalMoves, utility::NoMoves> searcher (hState, limit, !isShortTest);
 
   const int ntesuki_num = searcher.searchSlow (hState.getTurn());
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
@@ -124,7 +124,7 @@ void idNtesukiTest::test1tesuki1()
     "P+00GI00KA\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  NtesukiSearcher<HashEffectState, utility::LegalMoves, utility::NoMoves> searcher (hState, limit, !isShortTest);
+  IdNtesukiSearcher<HashEffectState, utility::LegalMoves, utility::NoMoves> searcher (hState, limit, !isShortTest);
 
   const int ntesuki_num = searcher.searchSlow (hState.getTurn());
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
@@ -146,7 +146,7 @@ void idNtesukiTest::test2tesuki0()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  NtesukiSearcher<HashEffectState, utility::LegalMoves, utility::NoMoves> searcher (hState, limit, !isShortTest);
+  IdNtesukiSearcher<HashEffectState, utility::LegalMoves, utility::NoMoves> searcher (hState, limit, !isShortTest);
 
   const int ntesuki_num = searcher.searchSlow (hState.getTurn());
   CPPUNIT_ASSERT_EQUAL(2, ntesuki_num);
@@ -167,7 +167,7 @@ void idNtesukiTest::test2tesuki1()
     "P+00KA\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  NtesukiSearcher<HashEffectState, utility::LegalMoves, utility::NoMoves> searcher (hState, limit, !isShortTest);
+  IdNtesukiSearcher<HashEffectState, utility::LegalMoves, utility::NoMoves> searcher (hState, limit, !isShortTest);
 
   const int ntesuki_num = searcher.searchSlow (hState.getTurn());
   CPPUNIT_ASSERT_EQUAL(2, ntesuki_num);
@@ -189,7 +189,7 @@ void idNtesukiTest::test3tesuki0()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  NtesukiSearcher<HashEffectState, utility::LegalMoves, utility::NoMoves> searcher (hState, limit, !isShortTest);
+  IdNtesukiSearcher<HashEffectState, utility::LegalMoves, utility::NoMoves> searcher (hState, limit, !isShortTest);
 
   const int ntesuki_num = searcher.searchSlow (hState.getTurn());
   CPPUNIT_ASSERT_EQUAL(3, ntesuki_num);
@@ -209,38 +209,38 @@ void idNtesukiTest::test3tesuki1()
     "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  NtesukiSearcher<HashEffectState, utility::LegalMoves, utility::NoMoves> searcher (hState, limit, !isShortTest);
+  IdNtesukiSearcher<HashEffectState, utility::LegalMoves, utility::NoMoves> searcher (hState, limit, !isShortTest);
 
   const int ntesuki_num = searcher.searchSlow (hState.getTurn());
   CPPUNIT_ASSERT_EQUAL(3, ntesuki_num);
 }
-
 #if 0
 void idNtesukiTest::test2tesukiWithEscape()
 {
+  if (isShortTest) return;
   SimpleState state=CsaString(
-"P1-KY-KE-GI-KI-OU * -GI-KE-KY\n"
-"P2 *  *  *  *  *  * -KI-KA * \n"
-"P3-FU * -FU-FU-FU-FU *  * -FU\n"
-"P4 *  *  *  *  *  * -FU+HI * \n"
-"P5 *  *  *  *  *  *  *  *  * \n"
-"P6 * -HI+FU *  *  *  *  *  * \n"
-"P7+FU *  * +FU+FU+FU+FU * +FU\n"
-"P8 * +KA+KI *  *  *  *  *  * \n"
-"P9+KY+KE+GI * +OU+KI+GI+KE+KY\n"
-"P-00FU00FU\n"
-"P+00FU00FU\n"
-"+\n").getInitialState();
+    "P1-KY-KE-GI-KI-OU * -GI-KE-KY\n"
+    "P2 *  *  *  *  *  * -KI-KA * \n"
+    "P3-FU * -FU-FU-FU-FU *  * -FU\n"
+    "P4 *  *  *  *  *  * -FU+HI * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 * -HI+FU *  *  *  *  *  * \n"
+    "P7+FU *  * +FU+FU+FU+FU * +FU\n"
+    "P8 * +KA+KI *  *  *  *  *  * \n"
+    "P9+KY+KE+GI * +OU+KI+GI+KE+KY\n"
+    "P-00FU00FU\n"
+    "P+00FU00FU\n"
+    "+\n").getInitialState();
   HashEffectState hState(state);
-  NtesukiSearcher<HashEffectState,
+  IdNtesukiSearcher<HashEffectState,
     utility::LegalMoves,
     GenerateEscapeKing> searcher (hState, limit, !isShortTest);
+  //utility::NoMoves> searcher (hState, limit, !isShortTest);
 
   const int ntesuki_num = searcher.searchSlow (hState.getTurn());
-  CPPUNIT_ASSERT_EQUAL(ntesuki_num, 3);
+  CPPUNIT_ASSERT_EQUAL(ntesuki_num, 2);
 }
 #endif
-
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++
