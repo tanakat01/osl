@@ -1,7 +1,7 @@
 #ifndef _NUM_BITMAP_EFFECT_H
 #define _NUM_BITMAP_EFFECT_H
 
-#include "osl/piece.h"
+#include "osl/pieceMask.h"
 #include <iosfwd>
 
 namespace osl {
