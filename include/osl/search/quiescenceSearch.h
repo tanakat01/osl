@@ -29,6 +29,7 @@ namespace osl
     public:
       static const int maxDepth = 7;
       typedef typename base_t::eval_t eval_t;
+      using base_t::isWinValue;
     
       explicit QuiescenceSearch(State& s) : state(s)
       {

@@ -65,9 +65,12 @@ namespace osl{
     numberOfGames=ifs.tellg()/512;
   }
 
-  std::vector<Move> KisenFile::getMoves(size_t index){
+  std::vector<Move> KisenFile::getMoves(size_t index)
+  {
     assert(0<=index && index<size());
     std::vector<Move> moves;
+    if (index == 172518) 	// 不良データ
+	return moves;
     ifs.seekg(index*512,std::ios::beg);
     unsigned char cbuf[512];
     ifs.read(reinterpret_cast<char *>(&cbuf[0]),512);
