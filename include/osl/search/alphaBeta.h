@@ -66,8 +66,8 @@ namespace osl
 			  int limit);
       int alphaBetaSearch(MoveLogProb& bestMove, int limit)
       {
-	const Player P = state.getTurn();
-	AlphaBetaWindow fullWindow(winValue(alt(P)), winValue(P));
+	const Player P = base_t::state.getTurn();
+	AlphaBetaWindow fullWindow(base_t::winValue(alt(P)), base_t::winValue(P));
 	if (P == BLACK)
 	  return alphaBetaSearch<BLACK>(fullWindow, bestMove, limit);
 	else

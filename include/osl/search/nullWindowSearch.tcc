@@ -119,10 +119,7 @@ namespace osl
 	  *maxVal = (*searcher).template 
 	    nullWindowSearchAfterMove<P,bestMoveExtension>
 	    (moved, *maxVal);
-	  assert(curLimit == searcher->getCurLimit() ||
-		 (std::cout << searcher->state << std::endl <<
-		  moved.getMove() << std::endl,0)
-	    );
+	  assert(curLimit == searcher->getCurLimit());
 	}
       };
     } // namespace search

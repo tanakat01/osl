@@ -1,6 +1,7 @@
 #include "osl/search/alphaBeta.h"
 #include "osl/search/nullWindowSearch.tcc"
 #include "osl/search/simpleHashRecord.h"
+#include <iostream>
 
 #ifndef _ALPHABETA_TCC
 #define _ALPHABETA_TCC
@@ -36,29 +37,31 @@ osl::Move osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilitie
 computeBestMoveIteratively(int limit, const int step, 
 			   const int initialLimit, int nodeLimit)
 {
-  recorder.resetNodeCount();
+  base_t::recorder.resetNodeCount();
   int limitIterative = initialLimit;
   MoveLogProb bestMove;
   while (limitIterative < limit)
   {
-    recorder.startSearch(limitIterative);
+    base_t::recorder.startSearch(limitIterative);
     const int bestValue = alphaBetaSearch(bestMove, limitIterative);
-    recorder.finishSearch(bestMove, bestValue);
+    base_t::recorder.finishSearch(bestMove, bestValue, base_t::table->isVerbose());
 #ifndef DONT_USE_CHECKMATE
-    recorder.checkMateStatus(checkmateSearcher.black().getTotalNodeCount());
-    recorder.checkMateStatus(checkmateSearcher.white().getTotalNodeCount());
+    base_t::recorder.checkMateStatus(base_t::checkmateSearcher.black().getTotalNodeCount());
+    base_t::recorder.checkMateStatus(base_t::checkmateSearcher.white().getTotalNodeCount());
 #endif
-    if (recorder.currentNodeCount() *8 > nodeLimit)
+    if (base_t::recorder.currentNodeCount() *8 > nodeLimit)
     {
-      std::cerr << "iteration stop\n";
+      if (base_t::table->isVerbose())
+	std::cerr << "iteration stop\n";
       return bestMove.getMove();
     }
     limitIterative += step;
   }
-  std::cerr << "go to final iteration\n";
-  recorder.startSearch(limitIterative);
+  if (base_t::table->isVerbose())
+    std::cerr << "go to final iteration\n";
+  base_t::recorder.startSearch(limitIterative);
   const int bestValue = alphaBetaSearch(bestMove, limitIterative);
-  recorder.finishSearch(bestMove, bestValue);
+  base_t::recorder.finishSearch(bestMove, bestValue, base_t::table->isVerbose());
   return bestMove.getMove();
 }
 
@@ -153,19 +156,19 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 {
   assert(window.alpha() % 2 == 0);
   assert(window.beta() % 2 == 0);
-  rootDepth = history.size()-1;
+  base_t::rootDepth = base_t::history.size()-1;
  	// nullWindowSearch と詰将棋の深さを揃えるための細工
-  rootLimit = limit;
-  assert(curDepth() == 1);
-  curLimit = limit;
+  base_t::rootLimit = limit;
+  assert(base_t::curDepth() == 1);
+  base_t::curLimit = limit;
 
   // まずテーブルを牽く
-  SimpleHashRecord *record = table->find(state.getHash());
+  SimpleHashRecord *record = base_t::table->find(base_t::state.getHash());
   if (record)
   {
     int tableVal;
     if (AlphaBetaWindowUtil<P,base_t>::isOutOfWindow
-	(*record, limit, window, tableVal, recorder))
+	(*record, limit, window, tableVal, base_t::recorder))
     {
       bestMove = record->bestMove;
       return tableVal;
@@ -179,35 +182,35 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
     int rootCheckMateLimit = rootCheckMateMax - record->checkMateNodes;
     if (rootCheckMateLimit >= 0)
     {
-      PathEncoding path(state.getTurn(), history.size()); // TODO: path 管理
+      PathEncoding path(base_t::state.getTurn(), base_t::history.size()); // TODO: path 管理
       record->checkMateNodes = rootCheckMateMax;
-      if(state.hasEffectBy(alt(P),state.template getKingPosition<P>()))
+      if(base_t::state.hasEffectBy(alt(P),base_t::state.template getKingPosition<P>()))
       {
 	// 相手から王手がかかっている
-	recorder.gotoCheckMateSearch(state, rootCheckMateLimit);
-	const bool lose = checkmateSearcher.template isLosingState<P>
-	  (rootCheckMateLimit, state, path, history.lastMove());
-	recorder.backFromCheckMateSearch();
+	base_t::recorder.gotoCheckMateSearch(base_t::state, rootCheckMateLimit);
+	const bool lose = base_t::checkmateSearcher.template isLosingState<P>
+	  (rootCheckMateLimit, base_t::state, path, base_t::history.lastMove());
+	base_t::recorder.backFromCheckMateSearch();
 	if (lose)
 	{
 	  bestMove = MoveLogProb(MOVE_INVALID,100);
-	  recordLoseByCheckMate(P, record);
-	  return winValue(alt(P));
+	  base_t::recordLoseByCheckMate(P, record);
+	  return base_t::winValue(alt(P));
 	}
       }
       // 詰まされなければ，相手を詰ますことを考える 
       {
 	Move checkMateMove;
-	recorder.gotoCheckMateSearch(state, rootCheckMateLimit);
-	const bool win = checkmateSearcher.
+	base_t::recorder.gotoCheckMateSearch(base_t::state, rootCheckMateLimit);
+	const bool win = base_t::checkmateSearcher.
 	  template isWinningState<P>
-	  (rootCheckMateLimit, state, path, checkMateMove);
-	recorder.backFromCheckMateSearch();
+	  (rootCheckMateLimit, base_t::state, path, checkMateMove);
+	base_t::recorder.backFromCheckMateSearch();
 	if (win)
 	{
 	  bestMove = MoveLogProb(checkMateMove,100);
-	  recordWinByCheckMate(P, record, checkMateMove);
-	  return winValue(P);
+	  base_t::recordWinByCheckMate(P, record, checkMateMove);
+	  return base_t::winValue(P);
 	}
       }
     }
@@ -230,7 +233,7 @@ alphaBetaSearch(const MoveLogProb& move,
   assert(w.alpha() % 2 == 0);
   assert(w.beta() % 2 == 0);
   assert(P == getPlayer(move.getMove()));
-  assert(P == state.getTurn());
+  assert(P == base_t::state.getTurn());
   // std::cerr << P << " " << w.beta() << " " << w.alpha() << "\n";
   assert(betterThan(P, w.beta(), w.alpha()));
   assert(! betterThan(P, baseVal, w.alpha()));
@@ -261,7 +264,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, AlphaBetaWindow w,
 {
   assert(w.alpha() % 2 == 0);
   assert(w.beta() % 2 == 0);
-  assert(alt(P) == state.getTurn());
+  assert(alt(P) == base_t::state.getTurn());
   assert((! moved.validMove()) || (P == getPlayer(moved.getMove())));
   assert(betterThan(P, w.beta(), w.alpha()));
 
@@ -271,34 +274,34 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, AlphaBetaWindow w,
   typedef alpha_beta::AlphaBetaSearchPolicy<AlphaBeta,Turn>
     ab_policy_t;
 
-  nullWindow.alpha() = w.alpha() + delta(P);
-  assert(nullWindow.alpha() % 2);
+  base_t::nullWindow.alpha() = w.alpha() + base_t::delta(P);
+  assert(base_t::nullWindow.alpha() % 2);
   // null window search
-  recorder.tryMove(moved, nullWindow.alpha(), curLimit);
-  curLimit -= moved.getLogProb();
-  assert(0 <= curLimit);
+  base_t::recorder.tryMove(moved, base_t::nullWindow.alpha(), base_t::curLimit);
+  base_t::curLimit -= moved.getLogProb();
+  assert(0 <= base_t::curLimit);
 
-  null_policy_t nullPolicy(this, getNullWindow());
+  null_policy_t nullPolicy(this, base_t::getNullWindow());
   int val = framework_t::template searchAllMoves<Turn,null_policy_t>(nullPolicy, bestMove);
 
-  curLimit += moved.getLogProb();
-  recorder.recordValue(moved,val,betterThan(P, val, w.alpha()),
-		       curLimit);
+  base_t::curLimit += moved.getLogProb();
+  base_t::recorder.recordValue(moved,val,betterThan(P, val, w.alpha()),
+		       base_t::curLimit);
 
   if (! betterThan(P, val, w.alpha()))
     return val;
 
   // 最善手を更新したら再探索
-  recorder.retryMove(moved, w.alpha(), curLimit, 1);
-  curLimit -= Probabilities::reSearch;
-  assert(0 <= curLimit);
+  base_t::recorder.retryMove(moved, w.alpha(), base_t::curLimit, 1);
+  base_t::curLimit -= Probabilities::reSearch;
+  assert(0 <= base_t::curLimit);
 
   ab_policy_t abPolicy(this, w.flipPlayer());
   val = framework_t::template searchAllMoves<Turn,ab_policy_t>(abPolicy, bestMove);
 
-  curLimit += Probabilities::reSearch;
-  recorder.recordValue(moved,val,betterThan(P, val, w.alpha()),
-		       curLimit);
+  base_t::curLimit += Probabilities::reSearch;
+  base_t::recorder.recordValue(moved,val,betterThan(P, val, w.alpha()),
+		       base_t::curLimit);
   
   return val;
 }
