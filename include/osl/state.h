@@ -245,8 +245,8 @@ namespace osl{
     setPiece(BLACK,newPosition(5,9),KING);
     setPiece(WHITE,newPosition(5,1),KING);
     //
-    setPiece(BLACK,newPosition(2,2),BISHOP);
-    setPiece(WHITE,newPosition(8,8),BISHOP);
+    setPiece(BLACK,newPosition(8,8),BISHOP);
+    setPiece(WHITE,newPosition(2,2),BISHOP);
     //
     setPiece(BLACK,newPosition(2,8),RUKE);
     setPiece(WHITE,newPosition(8,2),RUKE);

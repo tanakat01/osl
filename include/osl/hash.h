@@ -113,7 +113,7 @@ namespace osl{
     HashT hash;
     friend inline std::ostream& operator<<(std::ostream& os,const HashState& state){
       os << state.hash << std::endl;
-      return os<<state;
+      return os<<static_cast<State>(state);
     }
     friend bool operator==(const HashState& s1,
 			   const HashState& s2){
