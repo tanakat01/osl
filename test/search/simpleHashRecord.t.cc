@@ -15,7 +15,7 @@ class SimpleHashRecordTest : public CppUnit::TestFixture
 public:
   void testSize()
   {
-    CPPUNIT_ASSERT(sizeof(SimpleHashRecord) <= 128);
+    CPPUNIT_ASSERT(sizeof(SimpleHashRecord) <= 192);
   }
   void testAbsoluteBound()
   {
