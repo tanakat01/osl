@@ -9,6 +9,10 @@
 #include <sstream>
 #include <cassert>
 
+#ifdef FAST_INT64
+#  define BOOST_FORMAT_BUG
+#endif
+
 osl::search::analyzer::DotAnalyzer::
 DotAnalyzer(const SimpleHashTable& t, std::ostream& o)
     : table(t), os(o)
@@ -113,7 +117,7 @@ showNode(bool blackTurn, const SimpleHashRecord *record,
   if (lowerLimit >= 0) 
   {
     ++bound;
-#if 0
+#ifdef BOOST_FORMAT_BUG
     range << (boost::format("%d(%d)") % lowerBound % lowerLimit);
 #else
     range << lowerBound << "(" << lowerLimit << ")";
@@ -123,7 +127,7 @@ showNode(bool blackTurn, const SimpleHashRecord *record,
   if (upperLimit >= 0) 
   {
     ++bound;
-#if 0
+#ifdef BOOST_FORMAT_BUG
     range << (boost::format("%d(%d)") % upperBound % upperLimit);
 #else
     range << upperBound << "(" << upperLimit << ")";
@@ -133,9 +137,14 @@ showNode(bool blackTurn, const SimpleHashRecord *record,
   {
     color = (bound == 2) ? "red" : "black";
   }
+#ifdef BOOST_FORMAT_BUG
   os << (boost::format("N%x [label=\"l=%d\\n%s\",color=%s,shape=box]\n")
 	 % record % limit % range.str() 
 	 % color);
+#else
+  os << "N" << record << " [label=\"l=" << limit << "\\n" << range.str() 
+     << "\",color=" << color << ",shape=box]\n";
+#endif
 }
 
 void osl::search::analyzer::DotAnalyzer::
@@ -150,8 +159,14 @@ showArc(const SimpleHashRecord *from, const SimpleHashRecord *to,
   {
     color = (move.getLogProb() <= 100) ? "red" : "black";
   }
+#ifdef BOOST_FORMAT_BUG
   os << (boost::format("N%x -> N%x [label=\"%s (%d)\", color=%s, style=bold]\n")
 	 % from % to % move_string.str() % move.getLogProb() % color);
+#else
+  os << "N" << from <<  " -> N" << to << " [label=\"" << move_string.str()
+     << " (" << move.getLogProb() << ")\", color=" << color
+     << ", style=bold]\n";
+#endif
 }
 
 /* ------------------------------------------------------------------------- */
