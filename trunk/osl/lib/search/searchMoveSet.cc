@@ -23,31 +23,34 @@ SearchMoveSet::isValidAll() const
 }
 
 void osl::search::
-SearchMoveSet::dump() const
+SearchMoveSet::dump(std::ostream& os) const
 {
   size_t i=0;
   for (const_iterator p=begin(); p!=end(); ++p, ++i)
   {
-    std::cerr << 'M' << i << "\t" << record::csa::show(p->getMove());
-    std::cerr << " " << p->getLogProb();
+    os << 'M' << i << "\t" << record::csa::show(p->getMove());
+    os << " " << p->getLogProb();
     
 #ifndef NDEBUG
-    std::cerr << "\t" << p->record << " " << &*p;
+    os << "\t" << p->record;
+#  if 0
+    os << " " << &*p;
+#  endif
 #endif
     if (p->record)
     {
-      std::cerr << "\t";
+      os << "\t";
       if (p->record->hasLowerBound(0))
-	std::cerr <<  p->record->lowerBound();
+	os <<  p->record->lowerBound();
       else 
-	std::cerr << "*";
-      std::cerr << " < ";
+	os << "*";
+      os << " < ";
       if (p->record->hasUpperBound(0))
-	std::cerr <<  p->record->upperBound();
+	os <<  p->record->upperBound();
       else 
-	std::cerr << "*";
+	os << "*";
     }
-    std::cerr << "\n";
+    os << "\n";
     assert(p->getMove().isValid());
   }
 }

@@ -8,20 +8,20 @@ void osl::search::
 SimpleHashRecord::dump(std::ostream& os) const
 {
   os << "SimpleHashRecord " << this << "\n";
-  std::cerr << "best move " << record::csa::show(best_move.getMove())
+  os << "best move " << record::csa::show(best_move.getMove())
 	    << " " << best_move.getLogProb()
 	    << " " << best_move.record << "\t";
   if (hasLowerBound(0))
-    std::cerr <<  lowerBound();
+    os <<  lowerBound();
   else 
-    std::cerr << "*";
-  std::cerr << " < ";
+    os << "*";
+  os << " < ";
   if (hasUpperBound(0))
-    std::cerr <<  upperBound();
+    os <<  upperBound();
   else 
-    std::cerr << "*";
-  std::cerr << "\n";
-  moves().dump();
+    os << "*";
+  os << "\n";
+  moves().dump(os);
 }
 
 /* ------------------------------------------------------------------------- */
