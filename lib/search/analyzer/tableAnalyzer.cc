@@ -238,7 +238,7 @@ TableAnalyzer::examineTopLevel(HashEffectState& state, int numBestMoves) const
   MoveVector moves;
   {
     move_action::Store store(moves);
-    move_generator::AllMoves<HashEffectState::simple_board_t, move_action::Store>::
+    move_generator::AllMoves<PawnMaskState, move_action::Store>::
       generateMoves(state.getTurn(),state,store);
   }
   if (state.getTurn() == BLACK)
@@ -259,7 +259,7 @@ TableAnalyzer::examineUpperBounds(HashEffectState& state, int numBestMoves) cons
   MoveVector moves;
   {
     move_action::Store store(moves);
-    move_generator::AllMoves<HashEffectState::simple_board_t, move_action::Store>::
+    move_generator::AllMoves<PawnMaskState, move_action::Store>::
       generateMoves(state.getTurn(),state,store);
   }
   const Move bestMove = MOVE_INVALID;
