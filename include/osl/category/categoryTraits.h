@@ -3,12 +3,8 @@
 #ifndef _CATEGORYTRAITS_H
 #define _CATEGORYTRAITS_H
 
-#include "osl/move.h"
-#include "osl/moveVector.h"
-#include "osl/moveLogProbVector.h"
 #include "osl/loki.h"
-#include <boost/static_assert.hpp>
-#include <utility>
+
 namespace osl
 {
   namespace category
@@ -34,8 +30,9 @@ namespace osl
       /** 自力で確率を付ける */
       SPECIAL,
     };
+
     template <class Category> 
-    struct CategoryUtil
+    struct MinProb
     {
     private:
       static int minProb(Int2Type<FIXED>)
@@ -50,7 +47,7 @@ namespace osl
 	return Category::minProb();
       }
 #else
-      // atodekesu
+      // gcc 3.2, atodekesu
       static int minProb(Int2Type<STANDARD>)
       {
 	return Category::minProb();
@@ -65,65 +62,10 @@ namespace osl
       {
 	return minProb(Int2Type<Category::probType>());
       }
-    private:
-      static std::pair<bool,int> getProbIf(const CategoryEnv& env, 
-					   Move m, Int2Type<FIXED>)
-      {
-	if (Category::isInCategory(env, m))
-	  return std::make_pair(true,Category::fixedProb());
-	return std::make_pair(false,0);
-      }
-      static std::pair<bool,int> getProbIf(const CategoryEnv& env, 
-					   Move m, Int2Type<STANDARD>)
-      {
-	if (Category::isInCategory(env, m))
-	  return std::make_pair(true,Category::probTable.getProb(*env.state,m));
-	return std::make_pair(false,0);
-      }
-      static std::pair<bool,int> getProbIf(const CategoryEnv& env, 
-					   Move m, Int2Type<SPECIAL>)
-      {
-	return Category::getProbIf(env, m);
-      }
-    public:
-      static std::pair<bool,int> getProbIf(const CategoryEnv& env, Move m)
-      {
-	return getProbIf(env, m, Int2Type<Category::probType>());
-      }
-    private:
-      static void generate(const CategoryEnv& env, MoveLogProbVector& out,
-		    Int2Type<SPECIAL>)
-      {
-	Category::generate(env, out);
-	out.sortByProbability();
-      }
-      static void generate(const CategoryEnv& env, MoveLogProbVector& out,
-		    Int2Type<STANDARD>)
-      {
-	MoveVector moves;
-	Category::generate(env, moves);
-	Category::probTable.addProbability(*env.state, moves, env.limit, out);
-	out.sortByProbability();
-      }
-      static void generate(const CategoryEnv& env, MoveLogProbVector& out,
-			   Int2Type<FIXED>)
-      {
-	assert(env.limit >= Category::fixedProb());
-	MoveVector moves;
-	Category::generate(env, moves);
-	for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
-	{
-	  out.push_back(*p, Category::fixedProb());
-	}
-      }
-    public:
-      static void generate(const CategoryEnv& env, MoveLogProbVector& out)
-      {
-	generate(env, out, Int2Type<Category::probType>());
-      }
     };
-  }
-}
+    
+  } // namespace category
+} // namespace osl
 
 #endif /* _CATEGORYTRAITS_H */
 // ;;; Local Variables:

@@ -1,7 +1,8 @@
 #include "osl/category/check.h"
+#include "osl/category/categoryUtil.h"
 #include "osl/csaString.h"
 #include "osl/numEffectState.h"
-#include "osl/moveVector.h"
+#include "osl/moveLogProbVector.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <algorithm>
@@ -44,10 +45,12 @@ void CheckTest::testCount()
 {
   NumEffectState neState(state);
 
-  MoveVector moves;
+  MoveLogProbVector moves;
   CategoryEnv env(&neState, 1000, 0);
-  Check::generate(env,moves);
+  CategoryUtil<Check>::generate(env,moves);
   CPPUNIT_ASSERT_EQUAL(8u, moves.size());
+  if (isShortTest)
+    std::cout << moves;
 // Drop(+,GOLD,Position(22))
 // Move(+,PBISHOP,capture=SILVER,Position(53)->Position(42),promote=0)
 // Drop(+,GOLD,Position(41))
@@ -57,6 +60,12 @@ void CheckTest::testCount()
 // Drop(+,ROOK,Position(71))
 // Drop(+,KNIGHT,Position(43))
   moves.clear();
+
+  env.limit = 500;
+  CategoryUtil<Check>::generate(env,moves);
+  CPPUNIT_ASSERT_EQUAL(2u, moves.size());
+// Drop(+,ROOK,Position(61))
+// Drop(+,ROOK,Position(71))
 }
 
 #if 0

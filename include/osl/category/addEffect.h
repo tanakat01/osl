@@ -6,6 +6,7 @@
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryTraits.h"
 #include "osl/carray.h"
+#include "osl/moveVector.h"
 #include "osl/moveLogProbVector.h"
 #include <utility>
 

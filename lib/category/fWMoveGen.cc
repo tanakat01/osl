@@ -1,14 +1,14 @@
 /* fWMoveGen.cc
  */
 #include "osl/category/fWMoveGen.h"
-#include "osl/moveGeneratorUtil.h"
-#include "osl/moveGeneratorUtil.tcc"
+#include "osl/category/categoryListUtil.h"
+#include "osl/category/categoryListUtil.tcc"
 #include "osl/numEffectState.h"
 
 namespace osl
 {
   // explicit instantiation
-  template void MoveGeneratorUtil::
+  template void CategoryListUtil::
   gatherAllMoves(FWMoveGen, const NumEffectState& state, 
 		 const MoveStack&, int limit, MoveLogProbSet& out);
 						  

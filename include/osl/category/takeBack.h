@@ -8,6 +8,7 @@
 #include "osl/category/probTable.h"
 #include "osl/generateCaptureMoves.h"
 #include "osl/storeMoveAction.h"
+#include "osl/moveStack.h"
 
 namespace osl
 {
