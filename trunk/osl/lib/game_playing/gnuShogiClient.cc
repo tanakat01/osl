@@ -64,13 +64,21 @@ GnuShogiClient::readAndProcessCommand()
     const Move op_move=record::psn::strToMove(line, state->state());
     if (! state->state().isValidMove(op_move))
     {
+      os << "Illegal move\n";
       logger.inputError(line.c_str());
       return;
     }
     const Sennichite::Result result = pushMove(op_move, op_think_time);
     if (result != Sennichite::NORMAL)
     {
-      os << "%SENNICHITE" << std::endl; // TODO
+      if (result == Sennichite::BLACK_LOSE)
+	os << "White mates!\n";
+      else if (result == Sennichite::WHITE_LOSE)
+	os << "Black mates!\n";
+      else 
+	os << "Black mates!\n";	// does xshogi know draw?
+      setComputerPlayer(BLACK, false);
+      setComputerPlayer(WHITE, false);
       logger.endByRepetition();
       throw EndGame();
     }
@@ -92,6 +100,8 @@ GnuShogiClient::processComputerMove(Move best_move, int my_think_time)
     os << ((alt(turn) == BLACK) ? "Black" : "White")
 	      << " mates!\n";
     logger.resign();
+    setComputerPlayer(BLACK, false);
+    setComputerPlayer(WHITE, false);
     throw EndGame();
   }
 
@@ -102,7 +112,17 @@ GnuShogiClient::processComputerMove(Move best_move, int my_think_time)
 
   const Sennichite::Result result = pushMove(best_move, my_think_time);
   if (result != Sennichite::NORMAL)
+  {
+    if (result == Sennichite::BLACK_LOSE)
+      os << "White mates!\n";
+    else if (result == Sennichite::WHITE_LOSE)
+      os << "Black mates!\n";
+    else 
+      os << "Black mates!\n";	// does xshogi know draw?
+    setComputerPlayer(BLACK, false);
+    setComputerPlayer(WHITE, false);
     throw EndGame();
+  }
 }
 
 
