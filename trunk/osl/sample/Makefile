@@ -3,7 +3,7 @@
 CXX      = g++
 # CXX = icc
 #
-# DEBUG = true
+DEBUG = true
 
 OSL_ADD_INCLUDE_DIR=../include
 OSL_INCLUDE_DIR=$(OSL_ADD_INCLUDE_DIR)/osl
