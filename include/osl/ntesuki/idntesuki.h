@@ -1,24 +1,29 @@
 /* ntesuki.h
  */
-#include "osl/checkmate/dualCheckMateSearcher.h"
-#include "osl/checkmate/dominanceTable.h"
 #include "osl/hashEffectState.h"
 
+#include "osl/ntesuki/ntesukiRecord.h"
 #include "osl/moveVector.h"
+#include "osl/move_generator/escape.h"
 #include "osl/applyMoveWithPath.h"
 
 //Table 等の使い方に関しては oracle prover が参考になりそう
 //ApplyMove 系は quiescenceSearch が参考になりそう
 
 #define NTESUKI_DEBUG 0
+#define NTESUKI_DEBUG_0 0
+#define USE_CHECKMATER 1
+
+#if USE_CHECKMATER
+#include "osl/checkmate/dualCheckMateSearcher.h"
+using namespace osl::checkmate;
+#endif
 
 #include <string>
 #include <iostream>
 #include <fstream>
 #include <cstdlib>
 #include <unistd.h>
-
-using namespace osl::checkmate;
 
 namespace osl
 {
@@ -35,16 +40,13 @@ namespace osl
       int nodeCount;
       int nodeLimit, depthLimit, passLimit;
       bool verbose;
-
-      DualCheckMateSearcher<State ,DominanceTable> checkmater;
+      
       PathEncoding path;
+      NtesukiResult result;
 
-      enum NtesukiResult
-	{
-	  ntesukiNotFound = 0,
-	  ntesukiFound = 1
-	}
-      result;
+#if USE_CHECKMATER
+      DualCheckMateSearcher<State> checkmater;
+#endif
 
       template <class Search,Player P>
       class AttackHelper
@@ -83,8 +85,10 @@ namespace osl
     public:
       NtesukiSearcher (State& state, int nodeLimit, bool verbose)
 	: state(state), nodeLimit (nodeLimit), verbose (verbose),
-	  checkmater (CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, false),
 	  path (state.getTurn())
+#if USE_CHECKMATER
+	  ,checkmater(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, verbose)
+#endif
       {}
 
       template <Player P>
@@ -96,7 +100,7 @@ namespace osl
 
 	if (depth > depthLimit)
 	{
-	  result = ntesukiNotFound;
+	  result = newNtesukiUnknown(0);
 	  return;
 	}
 
@@ -105,35 +109,40 @@ namespace osl
 		  << "\t" << passCount << "\n"
 		  << state;
 #endif
-	//call checkmater to see if we don't have to search
-	Move checkMateMove;
-	const bool checkmate
-	  = checkmater.template isWinningState<P>(nodeLimit, state,
-						  path, checkMateMove);
-	if (checkmate)
+#if USE_CHECKMATER
+	Move checkmatemove;
+	if (checkmater.template isWinningState<P>(nodeLimit, state, path, checkmatemove))
 	{
-	  result = ntesukiFound;
+	  result = NTESUKI_YES;
 	  return;
 	}
+#endif
 
 	MoveVector moves;
 	GetAttackMoves::generate(static_cast<NumEffectState>(state), moves);
 
+	/* 攻め手がなくなる→失敗 */
 	if (moves.empty())
 	{
-	  result = ntesukiNotFound;
+	  result = NTESUKI_NO;
+#if NTESUKI_DEBUG
+	  std::cerr << "\nattack failed";
+#endif
 	  return;
 	}
 
+	bool unknown = false;
 	for (size_t i=0; i < moves.size(); ++i)
 	{
 	  AttackHelper<NtesukiSearcher, P> helper(this, depth, passCount);
 	  ApplyMoveWithPath<P>::doUndoMove(state, path, moves[i], helper);
-	  if (ntesukiFound == result) return;
+	  if (NTESUKI_YES == result) return;
+	  else if (NTESUKI_NO != result) unknown = true;
 	}
 
-	//all attacks failed one way or another
-	assert(ntesukiNotFound == result);
+	/* 全ての攻め手が失敗 */
+	if (unknown) result = newNtesukiUnknown (depthLimit - depth);
+	else assert(NTESUKI_NO == result);
       }
 
       template <Player P>
@@ -145,7 +154,7 @@ namespace osl
 
 	if (depth > depthLimit)
 	{
-	  result = ntesukiNotFound;
+	  result = newNtesukiUnknown(0);
 	  return;
 	}
 
@@ -155,69 +164,108 @@ namespace osl
 		  << state;
 #endif
 	MoveVector moves;
-	GetDefenceMoves::generate(static_cast<NumEffectState>(state), moves);
 
 	/*
-	 * 受けの候補手がない場合には，パスをする
+	 * 自玉が詰んでいるか調べる
+	 *  - 王手がかかっているか調べる
+	 *  - 王手がかかっていた場合には逃げる手を生成する
+	 *  - そうでないなら，通常の手生成を行う
 	 */
-	if (moves.empty())
-	{
-	  const Position myKingPosition 
-	    = state.template getKingPosition<P>();
-	  const bool meUnderAttack
-	    = state.hasEffectBy(PlayerTraits<P>::opponent, myKingPosition);
+	const Position kingPosition 
+	  = state.template getKingPosition<P>();
+	const bool underAttack
+	  = state.hasEffectBy(PlayerTraits<P>::opponent, kingPosition);
 
-	  if (meUnderAttack || passCount >= passLimit)
+#if USE_CHECKMATER
+#else
+	if (underAttack)
+	{
+	  GenerateEscapeKing::generate(static_cast<NumEffectState>(state),moves);
+
+	  if (moves.empty())
 	  {
-	    result = ntesukiNotFound;
+	    result = NTESUKI_YES;
+#if NTESUKI_DEBUG
+	    std::cerr << "\nattack suceeded";
+#endif
 	    return;
 	  }
-
-	  state.changeTurn();
-	  path.pushMove(MOVE_INVALID);
-	  attack<PlayerTraits<P>::opponent>(depth + 1, passCount + 1);
-	  path.popMove(MOVE_INVALID);
-	  state.changeTurn();
-	  return;
 	}
+	else// !underAttack
+#endif
+	{
+	  GetDefenceMoves::generate(static_cast<NumEffectState>(state), moves);
+	  if (moves.empty())
+	  {
+#if USE_CHECKMATER
+	    if(underAttack)
+	    {
+	      result = NTESUKI_NO;
+	      return;
+	    }
+#endif
+	    //受けの候補手がない場合には，パスをしようとする
+	    if (passCount >= passLimit)
+	    {
+	      //パスできない! → 攻撃は失敗
+	      result = NTESUKI_NO;
+#if NTESUKI_DEBUG
+	      std::cerr << "\nattack failed";
+#endif
+	      return;
+	    }
 	    
+	    //パスをする
+	    state.changeTurn();
+	    path.pushMove(MOVE_INVALID);
+	    attack<PlayerTraits<P>::opponent>(depth + 1, passCount + 1);
+	    path.popMove(MOVE_INVALID);
+	    state.changeTurn();
+	    return;
+	  }
+	}
+	
 	/*
 	 * 受ける手の実行
 	 */
+	bool unknown = false;
 	for (size_t i = 0; i < moves.size(); ++i)
 	{
 	  DefenceHelper<NtesukiSearcher, P> helper(this, depth, passCount);
 	  ApplyMoveWithPath<P>::doUndoMove(state, path, moves[i], helper);
-	  if (result == ntesukiNotFound) return;
+	  if (NTESUKI_NO == result) return;
+	  else if (NTESUKI_YES != result)
+	  {
+	    assert(isUnknown(result));
+	    unknown = true;
+	  }
 	}
-
-	assert (result == ntesukiFound);
+	if (unknown) result = newNtesukiUnknown(depthLimit - depth);
+	else assert(NTESUKI_YES == result);
       }
-
+      
       template <Player P>
       int
       search ()
       {
-	result = ntesukiNotFound;
-	for (passLimit = 0; ntesukiNotFound == result; ++passLimit)
+#if NTESUKI_DEBUG_0
+	std::cerr << "\n" << state;
+#endif
+	result = newNtesukiUnknown(0);
+	for (passLimit = 0; NTESUKI_YES != result; ++passLimit)
 	{
-#if NTESUKI_DEBUG
+#if NTESUKI_DEBUG_0
 	  std::cerr << "\npass"<< passLimit;
 #endif
-	  nodeCount = 0;
-
-	  int lastNodeCount = -1;
-	  for (depthLimit = 0;
-	       ntesukiNotFound == result && lastNodeCount < nodeCount;
-	       depthLimit += 2)
+	  result = newNtesukiUnknown(0);
+	  for (depthLimit = 0; isUnknown(result); ++depthLimit)
 	  {
-#if NTESUKI_DEBUG
+#if NTESUKI_DEBUG_0
 	    std::cerr << "\ndepth"<< depthLimit;
 #endif
-	    lastNodeCount = nodeCount;
 	    nodeCount = 0;
 	    attack<P>(0, 0);
-#if NTESUKI_DEBUG
+#if NTESUKI_DEBUG_0
 	    std::cerr << "\nresult\t" << result
 		      << "\t" << nodeCount;
 #endif
