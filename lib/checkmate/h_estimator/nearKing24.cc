@@ -235,12 +235,12 @@ NearKing24::makeFixedIndex(Player attacker, const NumEffectState& state,
   for (unsigned int i=0; i<order.capacity(); ++i)
   {
     const Ptype ptype = order[i];
-    if (const int attack_count = state.countPieceStand(attacker, ptype))
+    if (const int attack_count = state.countPiecesOnStand(attacker, ptype))
     {
       const int index = ATTACK_STAND_INDEX + i;
       array.push_back(SparseElement(index, attack_count));
     }
-    if (const int defense_count = state.countPieceStand(defender, ptype))
+    if (const int defense_count = state.countPiecesOnStand(defender, ptype))
     {
       const int index = DEFENSE_STAND_INDEX + i;
       array.push_back(SparseElement(index, defense_count));
@@ -283,13 +283,13 @@ NearKing24::estimate(Player attacker, const NumEffectState& state,
   for (unsigned int i=0; i<order.capacity(); ++i)
   {
     const Ptype ptype = order[i];
-    if (const int attack_count = state.countPieceStand(attacker, ptype))
+    if (const int attack_count = state.countPiecesOnStand(attacker, ptype))
     {
       const int index = ATTACK_STAND_INDEX + i;
       proof    += attack_count * proof_weights[index];
       disproof += attack_count * disproof_weights[index];
     }
-    if (const int defense_count = state.countPieceStand(defender, ptype))
+    if (const int defense_count = state.countPiecesOnStand(defender, ptype))
     {
       const int index = DEFENSE_STAND_INDEX + i;
       proof    += defense_count * proof_weights[index];

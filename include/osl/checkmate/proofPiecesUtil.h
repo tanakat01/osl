@@ -28,8 +28,8 @@ namespace osl
 	for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
 	{
 	  const Ptype ptype = PieceStand::order[i];
-	  if ((! state.hasPieceInStand(opponent, ptype))
-	      && (state.hasPieceInStand(player, ptype)))
+	  if ((! state.hasPieceOnStand(opponent, ptype))
+	      && (state.hasPieceOnStand(player, ptype)))
 	  {
 	    if (out.get(ptype) < max.get(ptype))
 	      out.add(ptype);

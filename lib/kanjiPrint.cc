@@ -59,7 +59,7 @@ print(const SimpleState& state)
   for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
   {
     const Ptype ptype = PieceStand::order[i];
-    const int count = state.countPieceStand(BLACK, ptype);
+    const int count = state.countPiecesOnStand(BLACK, ptype);
     if (count)
       os << kanji(newPtypeO(BLACK, ptype))
 	 << count << " ";
@@ -69,7 +69,7 @@ print(const SimpleState& state)
   for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
   {
     const Ptype ptype = PieceStand::order[i];
-    const int count = state.countPieceStand(WHITE, ptype);
+    const int count = state.countPiecesOnStand(WHITE, ptype);
     if (count)
       os << kanji(newPtypeO(BLACK, ptype))
 	 << count << " ";

@@ -37,7 +37,7 @@ namespace osl
 	if (getCapturePtype(lastMove) != PAWN)
 	  return;
 	const Player P = env.state->getTurn();
-	if (! env.state->hasPieceInStand(P, PAWN))
+	if (! env.state->hasPieceOnStand(P, PAWN))
 	  return;
 	const Position to
 	  = directionTable.nextPosition(alt(P), getTo(lastMove), U);
@@ -213,7 +213,7 @@ namespace osl
 		== getTo(lastMove))
 	    && isOnBoard(directionTable.nextPosition(P, to, U))
 	    && canPromotePosition(P, directionTable.nextPosition(P, to, U))
-	    && env.state->hasPieceInStand(P, PAWN)
+	    && env.state->hasPieceOnStand(P, PAWN)
 	    && (env.state->getPieceOnBoard(to) == PIECE_EMPTY)
 	    && (canDropTo(P, PAWN, to)))
 	{
@@ -263,7 +263,7 @@ namespace osl
 	    const Position target =
 	      directionTable.nextPosition(alt(P),focus,U);
 	    if ((env.state->getPieceAt(target) == PIECE_EMPTY) // はみ出す可能性
-		&& env.state->hasPieceInStand(P, PAWN)
+		&& env.state->hasPieceOnStand(P, PAWN)
 		&& (! env.state->isPawnMaskSet(P, getX(target))))
 	    {
 	      out.push_back(newDrop(target, PAWN, P));

@@ -381,7 +381,7 @@ generate(const State& state,Position target,Action& action,NearMask nearMask)
   action_t gkAction(state,target,action,nearMask);
   state.template forEachOnBoard<P,T,action_t>(gkAction);
   /** drop move */
-  if (state.template hasPieceInStand<P,T>())
+  if (state.template hasPieceOnStand<P,T>())
   {
     without_effect::generateDrop<State,P,T,Action,false>(state,target,nearMask,action);
   }
@@ -396,7 +396,7 @@ generate(const State& state,Position target,Action& action,NearMask nearMask)
   action_t gkAction(state,target,action,nearMask);
   state.template forEachOnBoard<P,T,action_t>(gkAction);
   /** drop move */
-  if (state.template hasPieceInStand<P,T>())
+  if (state.template hasPieceOnStand<P,T>())
   {
     without_effect::generateDrop<State,P,T,Action,true>(state,target,nearMask,action);
   }
@@ -421,7 +421,7 @@ generateGold(const State& state,Position target,Action& action,NearMask nearMask
   action_t gkAction(state,target,action,nearMask);
   state.template forEachOnBoard<P,GOLD,action_t>(gkAction);
   /** drop move */
-  if (state.template hasPieceInStand<P,GOLD>())
+  if (state.template hasPieceOnStand<P,GOLD>())
   {
     without_effect::generateDrop<State,P,GOLD,Action,false>(state,target,nearMask,action);
   }

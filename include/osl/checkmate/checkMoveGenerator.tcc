@@ -115,19 +115,19 @@ namespace osl
     template <class State>
     Ptype getCheapestDrop(Player turn, const State& state)
     {
-      if (state.hasPieceInStand(turn, PAWN))
+      if (state.hasPieceOnStand(turn, PAWN))
 	return PAWN;
-      if (state.hasPieceInStand(turn, LANCE))
+      if (state.hasPieceOnStand(turn, LANCE))
 	return LANCE;
-      if (state.hasPieceInStand(turn, KNIGHT))
+      if (state.hasPieceOnStand(turn, KNIGHT))
 	return KNIGHT;
-      if (state.hasPieceInStand(turn, SILVER))
+      if (state.hasPieceOnStand(turn, SILVER))
 	return SILVER;
-      if (state.hasPieceInStand(turn, GOLD))
+      if (state.hasPieceOnStand(turn, GOLD))
 	return GOLD;
-      if (state.hasPieceInStand(turn, BISHOP))
+      if (state.hasPieceOnStand(turn, BISHOP))
 	return BISHOP;
-      if (state.hasPieceInStand(turn, ROOK))
+      if (state.hasPieceOnStand(turn, ROOK))
 	return ROOK;
       return PTYPE_EMPTY;
     }
@@ -137,17 +137,17 @@ namespace osl
     {
       if (cheapest == PAWN)
       {
-	if (state.hasPieceInStand(turn, LANCE))
+	if (state.hasPieceOnStand(turn, LANCE))
 	  return LANCE;
-	if (state.hasPieceInStand(turn, KNIGHT))
+	if (state.hasPieceOnStand(turn, KNIGHT))
 	  return KNIGHT;
-	if (state.hasPieceInStand(turn, SILVER))
+	if (state.hasPieceOnStand(turn, SILVER))
 	  return SILVER;
-	if (state.hasPieceInStand(turn, GOLD))
+	if (state.hasPieceOnStand(turn, GOLD))
 	  return GOLD;
-	if (state.hasPieceInStand(turn, BISHOP))
+	if (state.hasPieceOnStand(turn, BISHOP))
 	  return BISHOP;
-	if (state.hasPieceInStand(turn, ROOK))
+	if (state.hasPieceOnStand(turn, ROOK))
 	  return ROOK;
       }
       return PTYPE_EMPTY;
