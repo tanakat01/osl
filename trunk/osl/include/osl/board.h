@@ -193,11 +193,13 @@ namespace osl {
   
   template<>
   inline bool canPromotePosition<BLACK>(const Position pos){
+    assert(pos != OFFBOARD);
     return static_cast<int>(pos) < static_cast<int>(newPosition(1,4));
     
   }
   template<>
   inline bool canPromotePosition<WHITE>(const Position pos){
+    assert(pos != OFFBOARD);
     return static_cast<int>(pos) > static_cast<int>(newPosition(9,6));
     
   }
@@ -214,3 +216,7 @@ namespace osl {
   //static const int BOARD_SIZE=0x100;
 }
 #endif /* _BOARD_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

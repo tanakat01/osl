@@ -165,12 +165,12 @@ void testWinOrLose(const char *curFilename,
       }
       else
       {
-	++numEscape;
 	assert(record);
 	if (showEscapeFilename)
 	  std::cerr << curFilename << "\n";
 	if (isFinal(record->proofDisProof))
 	{
+	  ++numEscape;
 	  std::cerr << "escape\n";
 	  assert(isCheckmateFail(record->proofDisProof));
 	  std::cerr << "disproof tree " << analyzer.proofTreeSize(record,true)
