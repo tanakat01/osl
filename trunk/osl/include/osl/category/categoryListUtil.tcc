@@ -18,6 +18,7 @@ namespace osl
 	: out(o)
       {
       }
+      template <bool isKingEscape>
       bool operator()(const char */*categoryName*/,
 		      const MoveLogProbVector& moves)
       {

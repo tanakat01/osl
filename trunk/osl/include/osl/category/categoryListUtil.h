@@ -73,7 +73,8 @@ namespace osl
 	if (moves.size() == 0)
 	  return true;
       
-	const bool tryNext = f(Category::getName(), moves);
+	const bool tryNext 
+	  = f.template operator()<Category::isKingEscape>(Category::getName(), moves);
 	// もし王手がかかっていたら他のカテゴリーは試してもしょうがない
 	return (! Category::isKingEscape) 
 	  && tryNext;
