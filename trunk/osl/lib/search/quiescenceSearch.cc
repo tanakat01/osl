@@ -12,9 +12,9 @@ namespace osl
 {
   namespace search
   {
-    template class QuiescenceSearch<HashEffectState,eval::PieceEval,DualCheckmateSearcher<HashEffectState> >;
-    template class QuiescenceSearch<HashEffectState,eval::PiecePairPieceEval,DualCheckmateSearcher<HashEffectState> >;
-    template class QuiescenceSearch<HashEffectState,eval::ProgressEval,DualCheckmateSearcher<HashEffectState> >;
+    template class QuiescenceSearch<eval::PieceEval>;
+    template class QuiescenceSearch<eval::PiecePairPieceEval>;
+    template class QuiescenceSearch<eval::ProgressEval>;
 
     template class QuiescenceWindow<NullWindow,eval::PieceEval>;
     template class QuiescenceWindow<NullWindow,eval::PiecePairPieceEval>;

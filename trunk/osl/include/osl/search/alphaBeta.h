@@ -39,7 +39,6 @@ namespace osl
 			      Probabilities> framework_t;
       typedef NullWindowSearch<Eval,MoveGenerator,Table,Recorder,
 			       Probabilities> base_t;
-      MoveStack history;
       misc::RealTime timer;
     public:
       typedef HashEffectState state_t;
@@ -56,10 +55,6 @@ namespace osl
 			 Table *t, Recorder& r);
       ~AlphaBeta();
 
-      void setHistory(const MoveStack& history)
-      {
-	this->history = history;
-      }
       /** 
        * entrance of alpha beta window search.
        *
@@ -76,7 +71,7 @@ namespace osl
       }
       int alphaBetaSearch(MoveLogProb& best_move, int limit)
       {
-	const Player P = base_t::state.getTurn();
+	const Player P = base_t::state().getTurn();
 	AlphaBetaWindow full_window = fullWindow(P);
 	if (P == BLACK)
 	  return alphaBetaSearch<BLACK>(full_window, best_move, limit);

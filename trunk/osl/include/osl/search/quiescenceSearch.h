@@ -6,6 +6,7 @@
 #include "osl/search/searchEvalBase.h"
 #include "osl/search/quiescenceRecord.h"
 #include "osl/search/quiescenceWindow.h"
+#include "osl/search/searchState.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/state/numEffectState.h"
 #include "osl/pathEncoding.h"
@@ -23,29 +24,6 @@ namespace osl
   {
     class SimpleHashTable;
 
-    template <class State>
-    struct NullCheckmater
-    {
-      template <Player P>
-      bool isWinningStateByOracleLastMove(State&, PathEncoding, Move&, Move,
-					  unsigned short&)
-      {
-	return false;
-      }
-      template <Player P>
-      bool isWinningStateByOracle(State&, PathEncoding, Move&, unsigned short&)
-      {
-	return false;
-      }
-    };
-
-    struct QSearchTraits
-    {
-      enum { MaxDepth = 8 };
-      enum { FirstThreat = 6, SecondThreat = 2 };
-      enum MoveType { UNKNOWN, ESCAPE, CAPTURE, PROMOTE };
-    };
-
     /**
      * 取り合い探索 (静止探索).
      *
@@ -59,16 +37,13 @@ namespace osl
      * TODO:
      * - 将来は，逃げる手，有効王手も候補?
      *
-     * @param State HashEffectStateまたは NumEffectState 
      */
-    template <class State, class EvalT, class Checkmate=NullCheckmater<State> >
+    template <class EvalT>
     class QuiescenceSearch : protected SearchEvalBase<EvalT>, private QSearchTraits
     {
       typedef SearchEvalBase<EvalT> base_t;
-      State& state;
+      SearchStateCore& state;
       SimpleHashTable& table;
-      Checkmate *checkmate_searcher;
-      PathEncoding path;
       int root_depth;
       /**
        * 探索ノード数
@@ -77,7 +52,7 @@ namespace osl
       /** rootからの深さ */
       int depthFromRoot() const 
       {
-	return path.getDepth() - root_depth;
+	return state.path().getDepth() - root_depth;
       }
       /** 残り深さ */
       int depth() const 
@@ -86,27 +61,20 @@ namespace osl
       }
     public:
       typedef typename base_t::eval_t eval_t;
-      typedef typename State::effect_state_t effect_state_t;
+      typedef NumEffectState effect_state_t;
       using base_t::isWinValue;
 
       typedef container::MoveVector MoveVector;
     
-      QuiescenceSearch(State& s, SimpleHashTable& t, Checkmate *c=0)
-	: state(s), table(t), checkmate_searcher(c), path(s.getTurn()),
-	  root_depth(path.getDepth()), node_count(0)
-      {
-      }
-      QuiescenceSearch(const PathEncoding& p,
-		       State& s, SimpleHashTable& t, Checkmate *c=0)
-	: state(s), table(t), checkmate_searcher(c), path(p),
-	  root_depth(path.getDepth()), node_count(0)
+      QuiescenceSearch(SearchStateCore& s, SimpleHashTable& t)
+	: state(s), table(t), root_depth(s.path().getDepth()), node_count(0)
       {
       }
       template <Player P>
       int search(eval_t ev, Move last_move)
       {
 	assert(last_move.player() == alt(P));
-	assert(state.getTurn() == P);
+	assert(state.state().getTurn() == P);
 	return search<P>(base_t::winThreshold(alt(P)), 
 			 base_t::winThreshold(P), 
 			 ev, last_move);
@@ -177,6 +145,8 @@ namespace osl
       void generatePromotionMoves(MoveVector& moves) const;
       template <Player P, Ptype PTYPE>
       void generatePromotionPtype(MoveVector& moves) const;
+      template <Player P>
+      void generateCheckMoves(MoveVector& moves) const;
       /**
        * 単純な取り返しの探索.
        * PieceEval::computeDiffAfterMoveForRP と異なり，盤面を動かす．
@@ -217,7 +187,7 @@ namespace osl
       }
       int staticValueWithThreat(eval_t ev)
       {
-	if (state.getTurn() == BLACK)
+	if (state.state().getTurn() == BLACK)
 	  return staticValueWithThreat<BLACK>(ev);
 	else
 	  return staticValueWithThreat<WHITE>(ev);

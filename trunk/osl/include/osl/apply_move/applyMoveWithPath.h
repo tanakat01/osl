@@ -15,9 +15,9 @@ namespace osl
       /**
        * doUndoMove の PathEncoding をメンテナンスするバージョン
        */
-      template <class State, class Helper>
+      template <class State, class Function>
       static 
-      void doUndoMove(State& state, PathEncoding& path, Move move, Helper& h)
+      void doUndoMove(State& state, PathEncoding& path, Move move, Function& h)
       {
 	assert(state.getTurn() == move.player());
 	const PathEncoding old_path = path;
@@ -25,9 +25,9 @@ namespace osl
 	ApplyMove<P>::doUndoMove(state,move,h);
 	path = old_path;
       }
-      template <class State, class Helper>
+      template <class State, class Function>
       static 
-      void doUndoMoveOrPass(State& state, PathEncoding& path, Move move, Helper& h)
+      void doUndoMoveOrPass(State& state, PathEncoding& path, Move move, Function& h)
       {
 	assert(state.getTurn() == move.player());
 	const PathEncoding old_path = path;

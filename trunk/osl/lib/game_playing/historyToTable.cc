@@ -32,6 +32,7 @@ HistoryToTable::adjustDominance(const HashKey& key,
       SimpleHashRecord *record = table.allocate(new_key, LIMIT);
       const Move record_move = (turn == WHITE) ? good_move : Move::INVALID();
       record->setAbsoluteValue(record_move, white_win, LIMIT);
+      record->qrecord.setHistoryValue(record_move, white_win);
     }
     if (black_stand.canAdd(ptype))
     {
@@ -46,6 +47,7 @@ HistoryToTable::adjustDominance(const HashKey& key,
       SimpleHashRecord *record = table.allocate(new_key, LIMIT);
       const Move record_move = (turn == BLACK) ? good_move : Move::INVALID();
       record->setAbsoluteValue(record_move, black_win, LIMIT);
+      record->qrecord.setHistoryValue(record_move, black_win);
     }
   }
 }
@@ -89,14 +91,14 @@ HistoryToTable::adjustTable(const GameState& state, SimpleHashTable& table,
     if (result.isDraw())
     {
       record->setAbsoluteValue(Move::INVALID(), draw, LIMIT);
+      record->qrecord.setHistoryValue(draw);
     }
     else
     {
       assert(result.hasWinner());
-      record->setAbsoluteValue(Move::INVALID(), 
-			       ((result.winner() == BLACK) 
-				? black_win : white_win),
-			       LIMIT);
+      const int value = (result.winner() == BLACK) ? black_win : white_win;
+      record->setAbsoluteValue(Move::INVALID(), value, LIMIT);
+      record->qrecord.setHistoryValue(value);
     }
   }
 }

@@ -2,6 +2,7 @@
  */
 #include "osl/search/quiescenceLog.h"
 #include "osl/search/quiescenceSearch.h"
+#include "osl/search/quiescenceRecord.h"
 #include <boost/scoped_ptr.hpp>
 #include <fstream>
 #include <iostream>
@@ -40,11 +41,15 @@ enter(const SimpleState& state)
 }
 
 void osl::search::QuiescenceLog::
-pushMove(int depth, Move move)
+pushMove(int depth, Move move, const QuiescenceRecord *record)
 {
   if (os())
+  {
     *os() << std::string(2+std::max(0,QSearchTraits::MaxDepth-depth), '*') 
-	<< move << "\n";
+	  << move << "\n" << std::flush;
+    if (record)
+      record->dump(*os());
+  }
 }
 
 void osl::search::QuiescenceLog::
@@ -52,7 +57,7 @@ staticValue(int depth, int value)
 {
   if (os())
     *os() << std::string(2+std::max(0,QSearchTraits::MaxDepth-depth), '*') 
-	<<" static " << value << "\n";
+	<<" static " << value << "\n" << std::flush;
 }
 
 void osl::search::QuiescenceLog::
@@ -60,7 +65,7 @@ node(int depth, int alpha, int beta, int result)
 {
   if (os())
     *os() << std::string(1+std::max(0,QSearchTraits::MaxDepth-depth), '*')
-	  << alpha << " " << beta << " => " << result << "\n";
+	  << alpha << " " << beta << " => " << result << "\n" << std::flush;
 };
 
 

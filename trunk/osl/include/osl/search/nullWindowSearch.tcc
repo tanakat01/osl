@@ -16,8 +16,8 @@
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 osl::search::NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 NullWindowSearch(const HashEffectState& s, typename framework_t::checkmate_t& c, 
-		 MoveStack& h, Table *t, Recorder& r)
-  : framework_t(s, c, h, t, r), null_window(0)
+		 Table *t, Recorder& r)
+  : framework_t(s, c, t, r), null_window(0)
 {
 }
   
@@ -35,7 +35,7 @@ template <class Eval,typename MoveGenerator, typename Table, typename Recorder, 
 int osl::search::NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 nullWindowSearchOfTurn(int threshold, const SearchMove& move, int limit)
 {
-  if (framework_t::state.getTurn() == BLACK)
+  if (framework_t::state().getTurn() == BLACK)
     return nullWindowSearch<BLACK>(threshold, move, limit);
   else
     return nullWindowSearch<WHITE>(threshold, move, limit);
@@ -105,7 +105,7 @@ bool osl::search::NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabiliti
 nullWindowSearch(const SearchMove& move, int& max_val, SearchMove& best_move)
 {
   assert(P == move.getMove().player());
-  assert(P == framework_t::state.getTurn());
+  assert(P == framework_t::state().getTurn());
   assert(eval::betterThan(P, null_window.beta(), max_val));
     
   typedef null_window::DoUndoNullWindow<NullWindowSearch,P,best_move_extension> 
@@ -153,7 +153,7 @@ template <osl::Player P, bool best_move_extension>
 int osl::search::NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 nullWindowSearchAfterMove(const SearchMove& moved, int base_value)
 {
-  assert(alt(P) == framework_t::state.getTurn());
+  assert(alt(P) == framework_t::state().getTurn());
   assert(P == moved.getMove().player());
   assert(eval::betterThan(P, null_window.alpha(), base_value));
   assert(moved.getLogProb() <= framework_t::curLimit());

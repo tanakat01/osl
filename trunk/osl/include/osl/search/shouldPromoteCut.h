@@ -27,6 +27,14 @@ namespace osl
 	  && isBasic(ptype)
 	  && Ptype_Table.isBetterToPromote(ptype);
       }
+      template <Player P>
+      static bool canIgnore(Ptype ptype, Position from, Position to)
+      {
+	return isBasic(ptype)
+	  && Ptype_Table.isBetterToPromote(ptype)
+	  && (to.canPromote<P>() 
+	      || ((! from.isPieceStand()) && from.canPromote<P>()));
+      }
       static bool canIgnore(Player P, Ptype ptype, Position to)
       {
 	if (P == BLACK)

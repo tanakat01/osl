@@ -13,11 +13,29 @@ namespace osl
 {
   namespace search
   {
+    struct QSearchTraits
+    {
+      enum { 
+	/** 通常探索の最大 */
+	MaxDepth = 8,
+	/** 即詰の深さ */
+	CheckmateSpecialDepth = 127,
+	/** 駒損ループの深さ */
+	HistorySpecialDepth = 126,
+      };
+      enum { FirstThreat = 6, SecondThreat = 2 };
+      enum MoveType { UNKNOWN, ESCAPE, CAPTURE, PROMOTE, CHECK };
+    };
+
     struct QuiescenceFlags
     {
       unsigned int data;
       enum Flags { 
-	ESCAPE = KING, PROMOTE = PTYPE_EMPTY, 
+	/** 
+	 * 取る指手と重ならないように，取る以外の指手は取れるPTYPEと
+	 * 重ならないように設定する必要がある
+	 */
+	ESCAPE = KING, PROMOTE = PTYPE_EMPTY, CHECK = PTYPE_EDGE
       };      
       QuiescenceFlags() : data(0)
       {
@@ -71,6 +89,7 @@ namespace osl
       /** upper_bound, lower_bound を探索した深さ */
       char upper_depth, lower_depth;
       char static_value_type;
+      bool visited;
     public:
       /**  oracle を試した数 */
       AttackOracleAges attack_oracle, threatmate_oracle;
@@ -82,9 +101,14 @@ namespace osl
       enum { InitialDepth = -128, };
       QuiescenceRecord () : best_move(Move::INVALID()), 
 			    upper_depth(InitialDepth), lower_depth(InitialDepth),
-			    static_value_type(UNKOWN)
+			    static_value_type(UNKOWN), visited(false)
       {
       }
+      void setVisited(bool value=true) { 
+	assert(! (visited && value));
+	visited = value;
+      }
+      bool isVisited() const { return visited; }
       void clear()
       {
 	move_cache.clear();
@@ -99,6 +123,8 @@ namespace osl
       }
       void setLowerBound(int depth, int bound, Move best_move)
       {
+	assert((depth <= QSearchTraits::MaxDepth)
+	       || (depth == QSearchTraits::CheckmateSpecialDepth));
 	if (depth >= lower_depth)
 	{
 	  lower_depth = depth;
@@ -108,11 +134,23 @@ namespace osl
       }
       void setUpperBound(int depth, int bound)
       {
+	assert((depth <= QSearchTraits::MaxDepth)
+	       || (depth == QSearchTraits::CheckmateSpecialDepth));
 	if (depth >= upper_depth)
 	{
 	  upper_depth = depth;
 	  upper_bound = bound;
 	}
+      }
+      void setHistoryValue(int value)
+      {
+	lower_bound = upper_bound = value;
+	lower_depth = upper_depth = QSearchTraits::HistorySpecialDepth;
+      }
+      void setHistoryValue(Move best_move, int value)
+      {
+	this->best_move = best_move;
+	setHistoryValue(value);
       }
       template <class MOVE_TYPE>
       void addMoves(MOVE_TYPE type, const MoveVector& new_moves)
