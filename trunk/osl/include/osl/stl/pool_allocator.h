@@ -8,7 +8,8 @@
 #endif
 
 #ifdef USE_POOL_ALLOCATOR
-#  include <ext/pool_allocator.h>
+// #  include <ext/pool_allocator.h>
+#include "osl/stl/gnu_pool_alloc.h"
 #else
 #  include <memory>
 #endif
@@ -27,7 +28,7 @@ namespace osl
   template <class T, bool STL_MT=false>
   struct pool_allocator 
   {
-    typedef typename __gnu_cxx::__pool_alloc<STL_MT,0> allocator_t;
+    typedef typename ::osl::__gnu_cxx::__pool_alloc<STL_MT,0> allocator_t;
   public:
     typedef T* pointer;
     typedef const T* const_pointer;
