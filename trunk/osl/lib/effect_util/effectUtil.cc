@@ -26,7 +26,7 @@ namespace osl
 #endif
 }
 
-struct osl::EffectUtil::SelectMostValuable
+struct osl::effect_util::EffectUtil::SelectMostValuable
 {
   const SimpleState& state;
   Player target;
@@ -68,7 +68,7 @@ mostValuableEffectOfMoveNotKing(Player target, const SimpleState& state, Move m)
 }
 
 template <int N>
-struct osl::EffectUtil::SelectMostValuableN
+struct osl::effect_util::EffectUtil::SelectMostValuableN
 {
   const SimpleState& state;
   Player target;
