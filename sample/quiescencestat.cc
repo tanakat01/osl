@@ -97,11 +97,9 @@ void qsearch(const char *filename)
     {
       qsearch_t qs(state, table);
       qsearch_t qsnull(state, nulltable);
-      const Position lastTo = (i > 0) 
-	? getTo(moves[i-1]) 
-	: state.getKingPosition(alt(state.getTurn()));
+      const Move last_move = (i > 0) ? moves[i-1] : MOVE_INVALID;
       if (verbose)
-	std::cerr << i << " " << lastTo << "\n";
+	std::cerr << i << " " << last_move << "\n";
       if (verbose)
       {
 	const char *logfile = "/tmp/q-w-table.log";
@@ -109,7 +107,7 @@ void qsearch(const char *filename)
 	QSearchLog::init(logfile);
       }
       clock_start();
-      const int val = qs.search(state.getTurn(), ev, lastTo);
+      const int val = qs.search(state.getTurn(), ev, last_move);
       total_cycles += clock_stop();
       if (verbose)
       {
@@ -117,7 +115,7 @@ void qsearch(const char *filename)
 	unlink(logfile);
 	QSearchLog::init(logfile);
       }
-      const int valnull = qsnull.search(state.getTurn(), ev, lastTo);
+      const int valnull = qsnull.search(state.getTurn(), ev, last_move);
       if (verbose || (valnull != val))
       {
 	std::cerr << state << "\n";
