@@ -18,6 +18,27 @@ osl::PawnMaskState::PawnMaskState(){
   init();
 }
 
+void osl::PawnMaskState::initPawnMask(){
+  clearAll(pawnMask[0]);
+  clearAll(pawnMask[1]);
+  for(int num=PtypeTraits<PAWN>::indexMin;
+      num< PtypeTraits<PAWN>::indexLimit; num++){
+    Piece p=getPieceOf(num);
+    Player player=getOwner(p);
+    Position pos=getPosition(p);
+    if(!isOffBoard(pos) && !isPromoted(p)){
+      assert(!isPawnMaskSet(player,getX(pos)) ||
+	     (std::cout << std::endl << *this << p << std::endl,0) 
+	     );
+      setPos(pawnMask[playerToIndex(player)],pos);
+    }
+  }
+}
+
+osl::PawnMaskState::PawnMaskState(osl::SimpleState const& st):SimpleState(st){
+  initPawnMask();
+}
+
 osl::PawnMaskState::PawnMaskState(Handicap h){
   init(h);
 }
@@ -32,18 +53,7 @@ void osl::PawnMaskState::init()
 
 void osl::PawnMaskState::init(Handicap h){
   SimpleState::init(h);
-  clearAll(pawnMask[0]);
-  clearAll(pawnMask[1]);
-  for(int num=PtypeTraits<PAWN>::indexMin;
-      num< PtypeTraits<PAWN>::indexLimit; num++){
-    Piece p=getPieceOf(num);
-    Player player=getOwner(p);
-    Position pos=getPosition(p);
-    if(!isOffBoard(pos)){
-      assert(!isPawnMaskSet(player,getX(pos)));
-      setPos(pawnMask[playerToIndex(player)],pos);
-    }
-  }
+  initPawnMask();
 }
   
 

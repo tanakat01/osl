@@ -158,7 +158,7 @@ int main(int argc,char **argv){
       return 1;
     }
   }
-  PawnMaskState state=CsaString(
+  SimpleState state=CsaString(
 "P1-KY *  *  * -KY * -FU-KE * \n"
 "P2 *  *  *  * -OU *  *  *  * \n"
 "P3 *  *  * -FU-FU+RY *  * -KY\n"
@@ -230,7 +230,7 @@ int main(int argc,char **argv){
 #if 0
   else if(nullMode){
     std::cerr << "nullBoardEffectMode" << std::endl;
-    typedef NullBoardEffect<PawnMaskState> effect_board_t;
+    typedef NullBoardEffect<SimpleState> effect_board_t;
     effect_board_t neState(state);
     Move lastMove=newMove(newPosition(4,4),newPosition(4,3),PROOK,
 			  PTYPE_EMPTY,false,BLACK);

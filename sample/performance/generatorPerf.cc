@@ -96,7 +96,7 @@ int main(int argc,char **argv)
       return 1;
     }
   }
-  PawnMaskState state=CsaString(
+  SimpleState state=CsaString(
     "P1-KY *  *  * -KY * -FU-KE * \n"
     "P2 *  *  *  * -OU *  *  *  * \n"
     "P3 *  *  * -FU-FU+RY *  * -KY\n"

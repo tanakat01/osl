@@ -22,11 +22,11 @@ class generateCaptureMovesTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testFile );
   CPPUNIT_TEST_SUITE_END();
 private:
-  PawnMaskState state;
+  SimpleState state;
 public:
   generateCaptureMovesTest();
   template<typename State>
-  void testMove(PawnMaskState& state);
+  void testMove(SimpleState& state);
   void testMove();
   void testFile();
 };
@@ -56,7 +56,7 @@ generateCaptureMovesTest::generateCaptureMovesTest(){
 }
 
 template<typename State>
-void generateCaptureMovesTest::testMove(PawnMaskState& state){
+void generateCaptureMovesTest::testMove(SimpleState& state){
   State eState(state);
 
   MoveVector moves;
@@ -95,7 +95,7 @@ void generateCaptureMovesTest::testMove(){
 template<typename State>
 static void testFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
-  PawnMaskState state=rec.getInitialState();
+  SimpleState state=rec.getInitialState();
   State eState(state);
   std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){

@@ -5,8 +5,8 @@
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
 #include "osl/moveVector.h"
-#include "osl/pawnMaskState.h"
-typedef osl::PawnMaskState test_state_t;
+#include "osl/simpleState.h"
+typedef osl::SimpleState test_state_t;
 #include "osl/record/csa.h"
 #include "osl/record/csaString.h"
 #include "osl/moveVector.h"
@@ -28,7 +28,7 @@ class AddEffectWithoutEffectTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testMoveMember );
   CPPUNIT_TEST_SUITE_END();
 private:
-  osl::PawnMaskState state0,state1,state2,state3,state4;
+  osl::SimpleState state0,state1,state2,state3,state4;
 public:
   AddEffectWithoutEffectTest();
   void testShortMove();
@@ -126,7 +126,7 @@ AddEffectWithoutEffectTest::AddEffectWithoutEffectTest(){
 }
 
 void AddEffectWithoutEffectTest::testShortMove(){
-  typedef osl::PawnMaskState State;
+  typedef osl::SimpleState State;
   MoveVector moves;
   Store store(moves);
   {
@@ -231,7 +231,7 @@ void AddEffectWithoutEffectTest::testAddEffectTable(){
 }
 
 void AddEffectWithoutEffectTest::testLongMove(){
-  typedef osl::PawnMaskState State;
+  typedef osl::SimpleState State;
   MoveVector moves;
   Store store(moves);
   {
@@ -254,7 +254,7 @@ void AddEffectWithoutEffectTest::testLongMove(){
   }
   moves.clear();
   {
-    PawnMaskState state=CsaString(
+    SimpleState state=CsaString(
 "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
 "P2 * -HI *  *  *  *  * -KA * \n"
 "P3-FU-FU-FU-FU-FU-FU * -FU-FU\n"
@@ -274,7 +274,7 @@ void AddEffectWithoutEffectTest::testLongMove(){
   }
 }
 void AddEffectWithoutEffectTest::testLongOpen(){
-  typedef osl::PawnMaskState State;
+  typedef osl::SimpleState State;
   MoveVector moves;
   Store store(moves);
   {
@@ -313,7 +313,7 @@ void AddEffectWithoutEffectTest::testLongOpen(){
   }
 }
 void AddEffectWithoutEffectTest::testLongDrop(){
-  typedef osl::PawnMaskState State;
+  typedef osl::SimpleState State;
   MoveVector moves;
   Store store(moves);
   {
@@ -369,7 +369,7 @@ static bool isAddEffectMove(Player pl,State& state,Position pos,Move move)
 template<typename State>
 static void testMoveFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
-  PawnMaskState state=rec.getInitialState();
+  SimpleState state=rec.getInitialState();
   State eState(state);
   std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){

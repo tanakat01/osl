@@ -45,7 +45,7 @@ namespace osl
     typedef HashKey HashType;
     typedef State base_t;
     
-    explicit HashState(const PawnMaskState& state) 
+    explicit HashState(const SimpleState& state) 
       : State(state), hash(HashKey::calcHash(state))
     {
     }

@@ -27,7 +27,7 @@ typedef osl::HashBoardEffectState state_t;
 #  else
 #    include "osl/rotBitmapEffect.h"
 #    include "osl/hash.h"
-typedef osl::HashState<osl::RotBitmapEffect<osl::PawnMaskState> > state_t;
+typedef osl::HashState<osl::RotBitmapEffect<osl::SimpleState> > state_t;
 #  endif
 #endif
 #include "osl/record/csaString.h"
@@ -58,7 +58,7 @@ extern bool isShortTest;
 template<typename State>
 static void testNoCheck(){
   {
-    PawnMaskState state=CsaString(
+    SimpleState state=CsaString(
 "P1 *  *  *  * -KI *  * -KE-KY\n"
 "P2 * -OU *  *  *  *  * -HI * \n"
 "P3 * -FU * -KI-FU-FU-GI * -FU\n"
@@ -89,7 +89,7 @@ static void testNoCheck(){
     CPPUNIT_ASSERT(!isCheckmateSuccess(proofDisProof));
   }
   {
-    PawnMaskState state=CsaString(
+    SimpleState state=CsaString(
 "P1 *  *  *  *  *  *  * -KE-OU\n"
 "P2 *  *  *  *  *  *  *  *  * \n"
 "P3 *  *  *  *  *  *  * +TO-FU\n"
@@ -114,7 +114,7 @@ static void testNoCheck(){
   }
 #if 1
   {
-    PawnMaskState state=CsaString(
+    SimpleState state=CsaString(
 "P1 *  *  *  *  *  *  * -KE * \n"
 "P2 *  *  *  *  *  *  * -OU * \n"
 "P3 *  *  *  *  *  *  * -FU-FU\n"
@@ -137,7 +137,7 @@ static void testNoCheck(){
   }
 #endif
   {
-    PawnMaskState state=CsaString(
+    SimpleState state=CsaString(
 "P1 *  *  *  *  *  *  * -KE * \n"
 "P2 *  *  *  *  *  *  * -OU * \n"
 "P3 *  *  *  *  *  *  * +TO-FU\n"
@@ -159,7 +159,7 @@ static void testNoCheck(){
     CPPUNIT_ASSERT_EQUAL(PawnCheckMate,proofDisProof);
   }
   {
-    PawnMaskState state=CsaString(
+    SimpleState state=CsaString(
 "P1-KY-KE * -KI *  *  * -KE-KY\n"
 "P2 * -OU-GI * -KI * -HI *  * \n"
 "P3 * -FU *  * -FU-GI-KA-FU-FU\n"
@@ -178,7 +178,7 @@ static void testNoCheck(){
     CPPUNIT_ASSERT(isCheckmateFail(searcher.hasCheckmateMove(hState,1000,checkMove)));
   }
   {
-    PawnMaskState state=CsaString(
+    SimpleState state=CsaString(
 "P1 *  *  *  *  *  *  * -KE-OU\n"
 "P2 *  *  *  *  *  *  *  *  * \n"
 "P3 *  *  *  *  *  *  * +TO-FU\n"
@@ -216,7 +216,7 @@ void checkmateSearcherTest::testNoCheck(){
 
 template<typename State>
 void testLimit(){
-  PawnMaskState state0=CsaString(
+  SimpleState state0=CsaString(
 "P1-KY-KE * -KI *  *  * -KE-KY\n"
 "P2 * -OU-GI * -KI * -HI *  * \n"
 "P3 * -FU *  * -FU-GI-KA-FU-FU\n"
@@ -231,7 +231,7 @@ void testLimit(){
   State hState0(neState0);
 
 
-  PawnMaskState state1=CsaString(
+  SimpleState state1=CsaString(
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -289,7 +289,7 @@ template<typename State,bool isCheck,bool isDefense>
 static void testFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
   std::vector<osl::Move> moves=rec.getMoves();
-  PawnMaskState state=rec.getInitialState();
+  SimpleState state=rec.getInitialState();
   typename State::effect_state_t bState(state);
 
   State hState(bState);

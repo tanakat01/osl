@@ -22,6 +22,9 @@
 namespace osl
 {
 
+  template <class State>  struct DoUndoMoveLockSimple;
+  template <class State>  struct DoUndoMoveLockCapture;
+  template <class State>  struct DoUndoMoveLockDrop;
   /**
    * 常に偽となる functor
    */
@@ -39,6 +42,8 @@ namespace osl
   public:
     /** 継承したクラスから 先祖を取り出すために使用する */
     typedef SimpleState simple_board_t;
+    typedef SimpleState simple_state_t;
+    typedef SimpleState effect_state_t;
   private:
     friend std::ostream& operator<<(std::ostream& os,const SimpleState& state);
     friend bool operator==(const SimpleState& st1,const SimpleState& st2);
@@ -62,6 +67,9 @@ namespace osl
     friend class ApplyDoUndoCaptureMove<WHITE,SimpleState>;
     friend class ApplyDoUndoDropMove<BLACK,SimpleState>;
     friend class ApplyDoUndoDropMove<WHITE,SimpleState>;
+    friend class DoUndoMoveLockSimple<SimpleState>;
+    friend class DoUndoMoveLockCapture<SimpleState>;
+    friend class DoUndoMoveLockDrop<SimpleState>;
   public:
     // 生成に関するもの
     explicit SimpleState();
@@ -532,6 +540,11 @@ namespace osl
 
     /** dump: 自分を cerr に表示する。abort 前などにデバッグに使う */
     bool dump();
+    /** */
+    void doMove(Move move);
+    void doSimpleMove(Position from, Position to, int promoteMask);
+    void doDropMove(Position to,Ptype ptype);
+    void doCaptureMove(Position from, Position to, Piece target,int promoteMask);
   };
 
   template<class Action>
@@ -932,6 +945,47 @@ namespace osl
 
     epilogue(s, from, to, target, oldPiece, num0, num1, num1Index, num1Mask);
   }
+
+  class DoUndoMoveLockSimple<SimpleState> : public DoUndoMoveLockCleanUp
+  {
+    SimpleState& state;
+    Position from, to;
+    Piece oldPiece;
+    int num;
+  public:
+    DoUndoMoveLockSimple(SimpleState& s, 
+			 Position f, Position t, int promoteMask);
+    ~DoUndoMoveLockSimple();
+  };
+
+  class DoUndoMoveLockDrop<SimpleState> : public DoUndoMoveLockCleanUp
+  {
+    SimpleState& state;
+    Position to;
+    Piece oldPiece;
+    int num, numIndex, numLow;
+  public:
+    DoUndoMoveLockDrop(SimpleState& state, 
+		       Position to, Ptype ptype);
+    ~DoUndoMoveLockDrop();
+  };
+  
+  class DoUndoMoveLockCapture<SimpleState> : public DoUndoMoveLockCleanUp
+  {
+    SimpleState& state;
+    Position from, to;
+    Piece target;
+    Piece oldPiece;
+    int num0, num1;
+    int num1Index, num1Mask;
+    Ptype capturePtype;
+  public:
+    DoUndoMoveLockCapture(SimpleState& state, 
+			  Position from, Position to, Piece target,
+			  int promoteMask);
+    ~DoUndoMoveLockCapture();
+  };
+
 
   
 

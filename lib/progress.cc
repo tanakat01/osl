@@ -1,4 +1,4 @@
-#include "osl/pawnMaskState.h"
+#include "osl/simpleState.h"
 #include "osl/piece.h"
 #include "osl/progress.h"
 #include <iostream>
@@ -8,7 +8,7 @@ osl::PtypeProgressTable const osl::ptypeProgressTable;
 const int osl::PtypeProgressTable::yVals[]={0,4,4,4,3,2,1,0,0,0};
 
 osl::
-Progress::Progress(PawnMaskState const& state)
+Progress::Progress(SimpleState const& state)
 {
   int ret=0;
   for(int num=0;num<PIECE_SIZE;num++)

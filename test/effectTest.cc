@@ -50,7 +50,7 @@ class effectTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testCsaFiles );
   CPPUNIT_TEST_SUITE_END();
  private:
-  osl::PawnMaskState state;
+  osl::SimpleState state;
   state_t eState;
  public:
   effectTest();
@@ -191,7 +191,7 @@ void effectTest::testForeachEffectNotBy(){
 }
 
 void effectTest::testForeachEffectOfPiece(){
-  PawnMaskState state1(CsaString(
+  SimpleState state1(CsaString(
 "P1+NY * +TO *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  * \n"
 "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -238,7 +238,7 @@ void effectTest::testHasEffectBy(){
 
 void effectTest::testHasEffectByWithRemove(){
   {
-    PawnMaskState state1(CsaString(
+    SimpleState state1(CsaString(
 "P1-KY+RY *  *  *  *  *  * -KY\n"
 "P2 *  *  *  * +UM * +NK *  * \n"
 "P3-FU-OU-GI-FU-FU-FU *  * -FU\n"
@@ -270,7 +270,7 @@ void effectTest::testHasEffectByWithRemove(){
 		     hasEffectByWithRemove<BLACK>(newPosition(8,9),newPosition(8,3))));
   }
   {
-    PawnMaskState state1(CsaString(
+    SimpleState state1(CsaString(
 "P1-KY-KE+GI+KA *  * +RY * -KY\n"
 "P2 *  * -OU * -KI * +NK *  * \n"
 "P3-FU * -GI-FU-FU-FU *  * -FU\n"
@@ -345,7 +345,7 @@ void effectTest::testHasEffectDir(){
 static void testFile(const std::string& fileName)
 {
   Record rec=CsaFile(fileName).getRecord();
-  PawnMaskState state=rec.getInitialState();
+  SimpleState state=rec.getInitialState();
   state_t neState(state);
   const std::vector<osl::Move> moves=rec.getMoves();
 
@@ -420,7 +420,7 @@ bool kingCanBeCaptured(Player P, state_t& s)
 
 void effectTest::testKingCanBeCaptured()
 {
-  PawnMaskState state=CsaString(
+  SimpleState state=CsaString(
     "P1+NY+TO *  *  *  * -OU-KE-KY\n"
     "P2 *  *  *  *  * -GI-KI *  *\n"
     "P3 * +RY *  * +UM * -KI-FU-FU\n"

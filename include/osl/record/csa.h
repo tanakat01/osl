@@ -14,7 +14,7 @@ namespace osl
     class ICsaRecordStream : public IRecordStream{
     private:
       std::istream& is;
-      PawnMaskState state;
+      SimpleState state;
       RecordVisitor rv;
     public:
       ICsaRecordStream(std::istream& is);
@@ -22,7 +22,7 @@ namespace osl
 
       /** @throw CsaIOError */
       virtual void load(Record*);
-      PawnMaskState getState() const { return state;}
+      SimpleState getState() const { return state;}
     };
 
     class CsaFile{
@@ -31,10 +31,10 @@ namespace osl
     public:
       CsaFile(std::string fileName);
       Record const& getRecord() const;
-      PawnMaskState const& getInitialState() const;
+      SimpleState const& getInitialState() const;
     };
 
-    Move csaStrToMove(const std::string& s,const PawnMaskState& st);
+    Move csaStrToMove(const std::string& s,const SimpleState& st);
     extern Player csaCharToPlayer(char c);
     extern Position csaStrToPos(const std::string& s);
     extern Ptype csaStrToPtype(const std::string& s);

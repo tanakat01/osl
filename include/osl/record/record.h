@@ -2,7 +2,7 @@
 #define _RECORD_H
 #include "osl/player.h"
 #include "osl/move.h"
-#include "osl/pawnMaskState.h"
+#include "osl/simpleState.h"
 #include "osl/carray.h"
 #include <iosfwd>
 #include <string>
@@ -79,7 +79,7 @@ namespace osl
       CArray<std::string,2> playerNames;
       std::vector<NodeRecord> nrs;
       std::vector<MoveRecord> mrs;
-      PawnMaskState initialState;
+      SimpleState initialState;
     public:
       Record();
       void init();
@@ -87,8 +87,8 @@ namespace osl
       std::string getVersion() const;
       void setPlayer(Player player,const std::string& str);
       std::string getPlayer(Player player) const;
-      void setInitialState(const PawnMaskState& state);
-      PawnMaskState const& getInitialState() const;
+      void setInitialState(const SimpleState& state);
+      SimpleState const& getInitialState() const;
       int addNodeRecord();
       int addMoveRecord(const MoveRecord& moveRecord);
       NodeRecord* nodeOf(int index);
@@ -104,14 +104,14 @@ namespace osl
     class RecordVisitor{
     private:
       Record* rec;
-      PawnMaskState* state;
+      SimpleState* state;
       int lastMoveIndex;
       int nodeIndex;
     public:
       RecordVisitor():rec(NULL),state(NULL),lastMoveIndex(0),nodeIndex(0){}
       RecordVisitor(Record& r);
-      PawnMaskState *getState() const{ return state; }
-      void setState(PawnMaskState *s){ state=s;}
+      SimpleState *getState() const{ return state; }
+      void setState(SimpleState *s){ state=s;}
       Record *getRecord() { return rec; }
       void setRecord(Record *r){ rec=r;}
       MoveRecord *getLastMove(){ return rec->moveOf(lastMoveIndex); }

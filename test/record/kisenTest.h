@@ -13,7 +13,7 @@ class kisenTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE_END();
  private:
   osl::Record rec;
-  osl::PawnMaskState state;
+  osl::SimpleState state;
   std::vector<osl::Move> moves;
  public:
   void setUp();

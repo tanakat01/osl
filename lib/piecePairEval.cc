@@ -18,7 +18,7 @@ namespace osl
   BOOST_STATIC_ASSERT(PiecePairEval::ROUND_UP >= 2);
 }
 
-osl::PiecePairEval::PiecePairEval(const PawnMaskState& state) 
+osl::PiecePairEval::PiecePairEval(const SimpleState& state) 
   : val(0)
 {
   for (int i=0;i<PIECE_SIZE;i++){
@@ -31,7 +31,7 @@ osl::PiecePairEval::PiecePairEval(const PawnMaskState& state)
 }
 
 void osl::PiecePairEval::
-doSimpleMove(const PawnMaskState& state,Position from, Position to, 
+doSimpleMove(const SimpleState& state,Position from, Position to, 
 	     int promoteMask)
 {
   piece_pair_assert(state.getPieceAt(from) != PIECE_EMPTY);
@@ -40,13 +40,13 @@ doSimpleMove(const PawnMaskState& state,Position from, Position to,
 }
 
 int osl::PiecePairEval::    
-computeValWithMove(Player, const PawnMaskState& state, Move move) const
+computeValWithMove(Player, const SimpleState& state, Move move) const
 {
   return roundUp(val + diffWithMove(state, move));
 }
 
 void osl::PiecePairEval::
-doDropMove(const PawnMaskState& state,Position to,Ptype ptype)
+doDropMove(const SimpleState& state,Position to,Ptype ptype)
 {
   piece_pair_assert(state.getPieceAt(to) == PIECE_EMPTY);
   const Player player = state.getTurn();
@@ -54,7 +54,7 @@ doDropMove(const PawnMaskState& state,Position to,Ptype ptype)
 }
 
 void osl::PiecePairEval::
-doCaptureMove(const PawnMaskState& state,
+doCaptureMove(const SimpleState& state,
 	      Position from, Position to, Piece victim,int promoteMask)
 {
   piece_pair_assert(state.getPieceAt(from) != PIECE_EMPTY);

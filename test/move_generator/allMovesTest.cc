@@ -1,7 +1,7 @@
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
 #include "osl/move_action/voidAction.h"
-#include "osl/pawnMaskState.h"
+#include "osl/simpleState.h"
 #include "osl/record/record.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csa.h"
@@ -18,7 +18,7 @@ class generateAllMovesTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testMoveMember );
   CPPUNIT_TEST_SUITE_END();
  private:
-  osl::PawnMaskState state;
+  osl::SimpleState state;
  public:
   generateAllMovesTest::generateAllMovesTest();
   void testMoveGen();
@@ -70,13 +70,13 @@ static void myStateTest(State& state0){
 
 void generateAllMovesTest::testMoveGen(){
   // std::cerr << std::endl << " generateAllMovesTest::testMoveGen" << std::endl;
-  PawnMaskState state1(state);
-  myStateTest<PawnMaskState>(state1);
+  SimpleState state1(state);
+  myStateTest<SimpleState>(state1);
 }
 
 static void testMoveFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
-  PawnMaskState state=rec.getInitialState();
+  SimpleState state=rec.getInitialState();
   const std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     MoveVector curMoves;

@@ -10,7 +10,7 @@
 
 namespace osl
 {
-  class PawnMaskState;
+  class SimpleState;
 
   namespace checkmate
   {
@@ -23,8 +23,8 @@ namespace osl
       explicit OraclePool(Player attacker);
       ~OraclePool();
 
-      void addOracle(const PawnMaskState&, const CheckHashRecord*);
-      const CheckHashRecord *findOracle(const PawnMaskState&) const;
+      void addOracle(const SimpleState&, const CheckHashRecord*);
+      const CheckHashRecord *findOracle(const SimpleState&) const;
       size_t size() const;
     };
 

@@ -14,7 +14,7 @@ class csaTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE_END();
  private:
   osl::Record rec;
-  osl::PawnMaskState state;
+  osl::SimpleState state;
   std::vector<osl::Move> moves;
 #if 0
   int level;

@@ -12,7 +12,7 @@ namespace record
     return newPosition(x,y);
   }
 
-  Move KisenUtils::convertMove(PawnMaskState const& state,int c0,int c1){
+  Move KisenUtils::convertMove(SimpleState const& state,int c0,int c1){
     Move move;
 
     if(1<=c1 && c1<=0x51){
@@ -81,7 +81,7 @@ namespace record
     ifs.seekg(index*512,std::ios::beg);
     unsigned char cbuf[512];
     ifs.read(reinterpret_cast<char *>(&cbuf[0]),512);
-    PawnMaskState state(HIRATE);
+    SimpleState state(HIRATE);
     //
     Player turn=BLACK;
     for(size_t turnCount=0; 

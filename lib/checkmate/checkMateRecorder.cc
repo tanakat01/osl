@@ -3,7 +3,7 @@
 #include "osl/checkmate/checkMateRecorder.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/checkMoveList.h"
-#include "osl/pawnMaskState.h"
+#include "osl/simpleState.h"
 #include <string>
 #include <iostream>
 #include <fstream>
@@ -24,7 +24,7 @@ std::ostream& osl::checkmate::CheckMateRecorder::stream()
   return os;
 }
 
-void osl::checkmate::CheckMateRecorder::dumpRecord(const PawnMaskState& state,
+void osl::checkmate::CheckMateRecorder::dumpRecord(const SimpleState& state,
 				   const CheckHashRecord *record, 
 				   unsigned int proofLimit,
 				   unsigned int disProofLimit,
