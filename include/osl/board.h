@@ -147,6 +147,10 @@ inline Position& operator+=(Position& pos,const Offset offset){
   pos=pos+offset;
   return pos;
 }
+
+inline Offset operator-(const Offset offset){
+  return static_cast<Offset>(-static_cast<int>(offset));
+}
 inline Offset& operator+=(Offset& offset0,const Offset offset1){
   offset0=offset0+offset1;
   return offset0;
@@ -154,6 +158,10 @@ inline Offset& operator+=(Offset& offset0,const Offset offset1){
 inline Position& operator-=(Position& pos,const Offset offset){
   pos=pos-offset;
   return pos;
+}
+inline Offset& operator-=(Offset& off1,const Offset off2){
+  off1=static_cast<Offset>(static_cast<int>(off1)-static_cast<int>(off2));
+  return off1;
 }
 
 template<Player P>

@@ -36,6 +36,21 @@ namespace osl{
       return os;
     }
     private:
+    friend inline bool operator==(const SimpleState& st1,const SimpleState& st2){
+      assert(st1.isConsistent(false));
+      assert(st2.isConsistent(false));
+      if(st1.turn!=st2.turn) return false;
+      if(st1.pawnMask[0]!=st2.pawnMask[0]) return false;
+      if(st1.pawnMask[1]!=st2.pawnMask[1]) return false;
+      for(int y=1;y<=9;y++)
+	for(int x=1;x<=9;x++){
+	  Piece p1=st1.getPieceAt(newPosition(x,y));
+	  Piece p2=st2.getPieceAt(newPosition(x,y));
+	  if(getPtypeO(p1)!=getPtypeO(p2)) return false;
+	}
+      return true;
+
+    }
     Player turn;
     Xmask pawnMask[2];
     PieceMask onBoardMask[2];
@@ -50,7 +65,7 @@ namespace osl{
     // 生成に関するもの
     explicit SimpleState();
     template<typename OtherXmask>
-      explicit SimpleState<Xmask>(SimpleState<OtherXmask>& otherstate);
+      explicit SimpleState<Xmask>(const SimpleState<OtherXmask>& otherstate);
     void init();
     // setter getter
     Piece getPieceOf(int num) const;
@@ -116,7 +131,7 @@ namespace osl{
   
   template<typename Xmask>
     template<typename OtherXmask>
-    inline SimpleState<Xmask>::SimpleState(SimpleState<OtherXmask>& state){
+    inline SimpleState<Xmask>::SimpleState(const SimpleState<OtherXmask>& state){
     turn=state.getTurn();
     onBoardMask[0]=state.getOnBoardMask(0);
     onBoardMask[1]=state.getOnBoardMask(1);
@@ -519,7 +534,7 @@ namespace osl{
     int numLow=bsf(ownMochigoma);
     int num1=numLow|(numIndex<<5);
     int numMask=1<<numLow;
-    Piece p1=newPiece(turn,capturePtype,num1,to);
+    Piece p1=newPiece(alt(turn),capturePtype,num1,to);
     offBoardMask[playerToIndex(turn)].xorMask(numIndex,numMask);
     onBoardMask[playerToIndex(alt(turn))].xorMask(numIndex,numMask);
     Piece p0=getPieceAt(to);
