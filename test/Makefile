@@ -25,7 +25,7 @@ L_FLAGS +=  -L/opt/intel/compiler70/ia32/lib
 INCLUDES += -I /usr/local/include
 else
 ifdef DEBUG
-PROF = -pipe -Wall -Wno-non-template-friend -O -g -DDEBUG -fno-inline -fno-default-inline
+PROF = -pipe -Wall -Wno-non-template-friend -O -g -DDEBUG 
 else
 PROF = -pipe -Wall -Wno-non-template-friend -O6 -march=athlon -fomit-frame-pointer -finline-limit=1200 -DNDEBUG
 # PROF = -Wall -Wno-non-template-friend -O6 -march=athlon -fomit-frame-pointer -freg-struct-return -finline-limit=600 -DNDEBUG
@@ -41,7 +41,7 @@ CXXFLAGS =  $(PROF) $(INCLUDES)
 
 all : mytest
 
-OBJS = mytest.o boardTest.o ptypeTest.o playerTest.o pieceTest.o stateTest.o recordTest.o csaTest.o directionTest.o doAllMovesTest.o doAddEffectMovesTest.o effectTest.o hashTest.o evalTest.o mtdfTest.o rpMoveGenTest.o doEscapeMovesTest.o
+OBJS = mytest.o boardTest.o ptypeTest.o playerTest.o pieceTest.o stateTest.o recordTest.o csaTest.o directionTest.o doAllMovesTest.o doAddEffectMovesTest.o effectTest.o rpMoveGenTest.o hashTest.o evalTest.o mtdfTest.o doEscapeMovesTest.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
