@@ -139,6 +139,7 @@ struct DirectionTraitsGen<LONG_DR>{
 };
 template<Direction Dir>
 struct DirectionTraits{
+  // これらを関数にすると押し込められる
   static const int mask=1<<static_cast<int>(Dir);
   static const bool isLong=(static_cast<int>(Dir) >= LONG_UL);
   static const Offset blackOffset=DirectionTraitsGen<Dir>::blackOffset;
@@ -161,13 +162,15 @@ struct DirectionPlayerTraits<Dir,WHITE>{
 
 class DirectionTable{
  private:
-  int offsets[DIRECTION_SIZE];
+  static const int offsets[DIRECTION_SIZE]={
+    DirectionTraits<static_cast<Direction>(0)>::blackOffset,
+  };
  public:
   DirectionTable(){
     init();
   }
   void init(){
-    offsets[0]=DirectionTraits<static_cast<Direction>(0)>::blackOffset;
+    offsets[0]=;
     offsets[1]=DirectionTraits<static_cast<Direction>(1)>::blackOffset;
     offsets[2]=DirectionTraits<static_cast<Direction>(2)>::blackOffset;
     offsets[3]=DirectionTraits<static_cast<Direction>(3)>::blackOffset;

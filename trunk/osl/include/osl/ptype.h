@@ -61,7 +61,7 @@ inline Ptype unpromote(Ptype ptype) {
   return ret;
 }
 
-// promote付加のtypeを与えてはいけない．
+// promote不可のptypeを与えてはいけない．
 inline Ptype promote(Ptype ptype) {
   assert(canPromote(ptype));
   Ptype ret=static_cast<Ptype>(static_cast<int>(ptype)-8); 
@@ -75,24 +75,24 @@ struct PtypeTraits;
 template <>
 struct PtypeTraits<PTYPE_EMPTY>{
   static const bool isBasic=false;
-  static char *name(){ return "PTYPE_EMPTY";}
-  static char *csaName(){ return "";}
+  static const char *name(){ return "PTYPE_EMPTY";}
+  static const char *csaName(){ return "";}
   static const int moveMask=0;
 };
 
 template <>
 struct PtypeTraits<PTYPE_EDGE>{
   static const bool isBasic=false;
-  static char *name(){ return "PTYPE_EDGE";}
-  static char *csaName(){ return "";}
+  static const char *name(){ return "PTYPE_EDGE";}
+  static const char *csaName(){ return "";}
   static const int moveMask=0;
 };
 
 template <>
 struct PtypeTraits<GOLD>{
   static const bool isBasic=true;
-  static char *name(){ return "GOLD";}
-  static char *csaName(){ return "KI";}
+  static const char *name(){ return "GOLD";}
+  static const char *csaName(){ return "KI";}
   static const int indexMin=26;
   static const int indexLimit=30;
   static const int putBlackFromY=1;
@@ -106,8 +106,8 @@ struct PtypeTraits<GOLD>{
 template <>
 struct PtypeTraits<PAWN>{
   static const bool isBasic=true;
-  static char *name(){ return "PAWN";}
-  static char *csaName(){ return "FU";}
+  static const char *name(){ return "PAWN";}
+  static const char *csaName(){ return "FU";}
   static const int indexMin=0;
   static const int indexLimit=18;
   static const int putBlackFromY=2;
@@ -119,16 +119,16 @@ template <>
 struct PtypeTraits<PPAWN>{
   static const bool isBasic=false;
   static const Ptype moveType=GOLD;
-  static char *name(){ return "PPAWN";}
-  static char *csaName(){ return "TO";}
+  static const char *name(){ return "PPAWN";}
+  static const char *csaName(){ return "TO";}
   static const int moveMask=PtypeTraits<GOLD>::moveMask;
 };
 
 template <>
 struct PtypeTraits<LANCE>{
   static const bool isBasic=true;
-  static char *name(){ return "LANCE";}
-  static char *csaName(){ return "KY";}
+  static const char *name(){ return "LANCE";}
+  static const char *csaName(){ return "KY";}
   static const int indexMin=32;
   static const int indexLimit=36;
   static const int putBlackFromY=2;
@@ -140,16 +140,16 @@ template <>
 struct PtypeTraits<PLANCE>{
   static const bool isBasic=false;
   static const Ptype moveType=GOLD;
-  static char *name(){ return "PLANCE";}
-  static char *csaName(){ return "NY";}
+  static const char *name(){ return "PLANCE";}
+  static const char *csaName(){ return "NY";}
   static const int moveMask=PtypeTraits<GOLD>::moveMask;
 };
 
 template <>
 struct PtypeTraits<KNIGHT>{
   static const bool isBasic=true;
-  static char *name(){ return "KNIGHT";}
-  static char *csaName(){ return "KE";}
+  static const char *name(){ return "KNIGHT";}
+  static const char *csaName(){ return "KE";}
   static const int indexMin=18;
   static const int indexLimit=22;
   static const int putBlackFromY=3;
@@ -161,16 +161,16 @@ template <>
 struct PtypeTraits<PKNIGHT>{
   static const bool isBasic=false;
   static const Ptype moveType=GOLD;
-  static char *name(){ return "PKNIGHT";}
-  static char *csaName(){ return "NK";}
+  static const char *name(){ return "PKNIGHT";}
+  static const char *csaName(){ return "NK";}
   static const int moveMask=PtypeTraits<GOLD>::moveMask;
 };
 
 template <>
 struct PtypeTraits<SILVER>{
   static const bool isBasic=true;
-  static char *name(){ return "SILVER";}
-  static char *csaName(){ return "GI";}
+  static const char *name(){ return "SILVER";}
+  static const char *csaName(){ return "GI";}
   static const int indexMin=22;
   static const int indexLimit=26;
   static const int putBlackFromY=1;
@@ -185,16 +185,16 @@ template <>
 struct PtypeTraits<PSILVER>{
   static const bool isBasic=false;
   static const Ptype moveType=GOLD;
-  static char *name(){ return "PSILVER";}
-  static char *csaName(){ return "NG";}
+  static const char *name(){ return "PSILVER";}
+  static const char *csaName(){ return "NG";}
   static const int moveMask=PtypeTraits<GOLD>::moveMask;
 };
 
 template <>
 struct PtypeTraits<BISHOP>{
   static const bool isBasic=true;
-  static char *name(){ return "BISHOP";}
-  static char *csaName(){ return "KA";}
+  static const char *name(){ return "BISHOP";}
+  static const char *csaName(){ return "KA";}
   static const int indexMin=36;
   static const int indexLimit=38;
   static const int putBlackFromY=1;
@@ -208,8 +208,8 @@ template <>
 struct PtypeTraits<PBISHOP>{
   static const bool isBasic=false;
   static const Ptype moveType=PBISHOP;
-  static char *name(){ return "PBISHOP";}
-  static char *csaName(){ return "UM";}
+  static const char *name(){ return "PBISHOP";}
+  static const char *csaName(){ return "UM";}
   static const int moveMask=
   DirectionTraits<LONG_UL>::mask|DirectionTraits<LONG_UR>::mask
   |DirectionTraits<LONG_DL>::mask|DirectionTraits<LONG_DR>::mask
@@ -220,8 +220,8 @@ struct PtypeTraits<PBISHOP>{
 template <>
 struct PtypeTraits<RUKE>{
   static const bool isBasic=true;
-  static char *name(){ return "RUKE";}
-  static char *csaName(){ return "HI";}
+  static const char *name(){ return "RUKE";}
+  static const char *csaName(){ return "HI";}
   static const int indexMin=38;
   static const int indexLimit=40;
   static const int putBlackFromY=1;
@@ -235,8 +235,8 @@ template <>
 struct PtypeTraits<PRUKE>{
   static const bool isBasic=false;
   static const Ptype moveType=PRUKE;
-  static char *name(){ return "PRUKE";}
-  static char *csaName(){ return "RY";}
+  static const char *name(){ return "PRUKE";}
+  static const char *csaName(){ return "RY";}
   static const int moveMask=
   DirectionTraits<LONG_U>::mask|DirectionTraits<LONG_L>::mask
   |DirectionTraits<LONG_R>::mask|DirectionTraits<LONG_D>::mask
@@ -248,8 +248,8 @@ struct PtypeTraits<PRUKE>{
 template <>
 struct PtypeTraits<KING>{
   static const bool isBasic=true;
-  static char *name(){ return "KING";}
-  static char *csaName(){ return "OU";}
+  static const char *name(){ return "KING";}
+  static const char *csaName(){ return "OU";}
   static const int indexMin=30;
   static const int indexLimit=32;
   static const int putBlackFromY=1;
@@ -288,6 +288,7 @@ struct KingTraits{
   static const int index=PtypeTraits<KING>::indexMin+PlayerTraits<T>::index;
 };
 
+// 関数ポインタよりも
 inline void for_each_piece_ptype(void (*func)(Ptype)){
   for(int i=static_cast<int>(PPAWN);i<=static_cast<int>(PTYPE_MAX);i++){
     func(static_cast<Ptype>(i));
