@@ -47,6 +47,7 @@ namespace osl
     {
       enum { MaxDepth = 8 };
       enum { FirstThreat = 6, SecondThreat = 2 };
+      enum MoveType { UNKNOWN, ESCAPE, CAPTURE, PROMOTE };
     };
 
     /**
@@ -128,22 +129,22 @@ namespace osl
       template <Player P>
       int search(int alpha, int beta, eval_t ev, Move last_move);
     private:
-      template <Player P, bool hasRecord> inline
+      template <Player P, bool has_record> inline
       int searchMain(QuiescenceRecord *record, 
 		     int alpha, int beta, eval_t ev, Move last_move);
-      template <bool hasRecord, class TYPE> inline
+      template <bool has_record, class TYPE> inline
       bool isRecorded(QuiescenceRecord *record, TYPE type)
       {
-	return hasRecord && record->flags.isGenerated(type);
+	return has_record && record->flags.isGenerated(type);
       }
-      template <bool hasRecord, class TYPE> inline
+      template <bool has_record, class TYPE> inline
       void recordGeneration(QuiescenceRecord *record, TYPE type, 
 			    const MoveVector& moves);
       /**
        * PTYPE を取る手を生成して examineMoves を呼ぶ
        * @return cut できるか
        */
-      template <Player P, Ptype PTYPE, bool hasRecord>
+      template <Player P, Ptype PTYPE, bool has_record>
       bool examineCapture(QuiescenceRecord *record,
 			  int& curVal, MoveVector& working, int& alpha, 
 			  int beta, eval_t ev, Piece lastPiece);
@@ -152,19 +153,19 @@ namespace osl
     public:
       /**
        * @return cut できるか
-       * @param exceptFor TakeBack で試した手を後から重複して試さないために使う.
-       *   template parameter の checkExceptFor がtrue の時だけ見る
+       * @param dont_capture TakeBack で試した手を後から重複して試さないために使う.
+       *   template parameter の has_dont_capture がtrue の時だけ見る
        */
-      template <Player P, bool allowCut, bool hasRecord, bool checkExceptFor>
-      bool examineMoves(QuiescenceRecord *record, int& curVal, 
+      template <Player P, bool has_record, bool has_dont_capture>
+      bool examineMoves(MoveType move_type, QuiescenceRecord *record, int& curVal, 
 			const Move *first, const Move *last, 
 			int& alpha, int beta, eval_t ev,
-			Position exceptFor=OFFBOARD);
+			Position dont_capture=OFFBOARD);
       /**
        * P が敵の PTYPE を取る手を生成する．
        * @param exceptFor これを取る手は除く
        */
-      template <Player P, Ptype PTYPE, bool checkExceptFor>
+      template <Player P, Ptype PTYPE, bool has_dont_capture>
       void generateCaptureMoves(MoveVector& moves, Piece exceptFor) const;
       /**
        * P が敵の target を取る手を生成する．
@@ -195,7 +196,9 @@ namespace osl
       template <Player P, bool calm_move_only>
       bool examineTakeBack2(const MoveVector& moves,
 			    int& threat2, int& threat1, int beta, int beta2, eval_t ev);
-      /** 末端の取り返し用 */
+      /** 末端の取り返し用.
+       * 各取れる駒毎に指手を生成して examineTakeBack2 を呼ぶ
+       */
       template <Player P, Ptype PTYPE>
       bool generateAndExamineTakeBack2(MoveVector& moves, int& threat2, 
 				       int& threat1, int beta1, int beta2, eval_t ev);
