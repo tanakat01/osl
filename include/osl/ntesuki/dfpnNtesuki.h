@@ -250,7 +250,7 @@ if (!(assertion))\
 	      max_disproof = std::max(disproof, max_disproof);
 
 	      ntesuki_assert(disproof != 0);
-	      min_old_child_age = std::min(record->distance, min_old_child_age);
+	      min_old_child_age = std::min(record_child->distance, min_old_child_age);
 	    }
 
 	    if (proof < proof_child)
@@ -588,7 +588,7 @@ if (!(assertion))\
 	      max_proof = std::max(proof, max_proof);
 
 	      ntesuki_assert(proof != 0);
-	      min_old_child_age = std::min(record->distance, min_old_child_age);
+	      min_old_child_age = std::min(record_child->distance, min_old_child_age);
 	    }
 
 	    if (disproof < disproof_child)
