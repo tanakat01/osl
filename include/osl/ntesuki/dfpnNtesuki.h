@@ -4,7 +4,6 @@
 
 #include "osl/ntesuki/pdNtesukiTable.h"
 #include "osl/ntesuki/pdNtesukiRecord.h"
-#include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include "osl/moveVector.h"
 #include "osl/move_generator/escape.h"
 #include "osl/applyMoveWithPath.h"
@@ -18,8 +17,6 @@
 #include <fstream>
 #include <cstdlib>
 #include <unistd.h>
-
-#define HEAVY_DEBUG 0
 
 namespace osl
 {
@@ -50,6 +47,7 @@ namespace osl
       unsigned int nodeCount, nodeLimit;
       unsigned int depthLimit, passLimit;
       bool verbose;
+      int maxPass;
       
       PathEncoding path;
       PdNtesukiResult result;
@@ -96,8 +94,8 @@ namespace osl
 #if 1 //DEBUG
       int passed ;
 #endif
-      DfpnNtesukiSearcher(State& state, unsigned int nodeLimit, bool verbose)
-	: state(state), nodeLimit(nodeLimit), verbose(verbose),
+      DfpnNtesukiSearcher(State& state, unsigned int nodeLimit, bool verbose, int maxPass = PdNtesukiRecord::SIZE)
+	: state(state), nodeLimit(nodeLimit), verbose(verbose), maxPass(maxPass),
 	  path(state.getTurn()), table(nodeLimit, verbose)
       {
 #if 1 //DEBUG
@@ -501,18 +499,20 @@ namespace osl
       int
       search()
       {
-	table.allocate(state.getHash());
+	PdNtesukiRecord *record = table.allocate(state.getHash());
 	result = BottomPdp;
 	for (passLimit = 0;
 	     !isCheckmateSuccess(result)
-	       && passLimit < PdNtesukiRecord::SIZE;
+	       && passLimit < maxPass;
 	     ++passLimit)
 	{
 	  if (verbose) std::cerr << "passlimit\t" << passLimit << std::endl;
 
 	  attack<P>(PROOF_LIMIT - 1, DISPROOF_LIMIT - 1, passLimit, OFFBOARD);
 	}
-	return passLimit == PdNtesukiRecord::SIZE ?
+	assert (isCheckmateSuccess(result) || passLimit == maxPass);
+
+	return passLimit == maxPass ?
 	  NtesukiNotFound : --passLimit;
       }
       
@@ -524,6 +524,9 @@ namespace osl
 	else
 	  return search<WHITE>();
       }
+
+      int getNodeCount() const { return nodeCount; }
+      PdNtesukiTable const& getTable() const { return table; }
     };
   } //ntesuki
 } //osl
