@@ -27,7 +27,7 @@ public:
     
     BookPlayer white(new RecordTracer(moves), new ResignPlayer());
     std::ostringstream log;
-    CsaLogger logger(log);
+    CsaLogger *logger = new CsaLogger(log);
     std::istringstream is("+7776FU\n%TORYO\n");
     std::ostringstream os;
 

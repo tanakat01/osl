@@ -15,7 +15,7 @@ namespace osl
       std::ostream& os;
     public:
       CuiClient(ComputerPlayer *black, ComputerPlayer *white,
-		CsaLogger& l, std::istream&, std::ostream&);
+		CsaLogger *l, std::istream&, std::ostream&);
       ~CuiClient();
       void run(const char *black, const char *white);
       void run();

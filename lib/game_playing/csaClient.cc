@@ -12,7 +12,7 @@
 
 osl::game_playing::
 CsaClient::CsaClient(ComputerPlayer *black, ComputerPlayer *white,
-		     CsaLogger& l, std::istream& is, std::ostream& os)
+		     CsaLogger *l, std::istream& is, std::ostream& os)
   : CuiClient(black, white, l, is, os)
 {
   setComputerPlayer(WHITE, true);
@@ -37,7 +37,7 @@ CsaClient::readAndProcessCommand()
   
   if (line == "%TORYO")
   {
-    logger.resign(state->state().getTurn());
+    logger->resign(state->state().getTurn());
     throw EndGame();
   }
 
@@ -48,27 +48,27 @@ CsaClient::readAndProcessCommand()
     const GameState::MoveType illegal_move = state->isIllegal(op_move);
     if (illegal_move)
     {
-      logger.inputError(line.c_str());
+      logger->inputError(line.c_str());
       if (illegal_move == GameState::PAWN_DROP_FOUL)
-	logger.writeComment("pawn drop foul");
+	logger->writeComment("pawn drop foul");
       else if (illegal_move == GameState::UNSAFE_KING)
-	logger.writeComment("unsafe king");
+	logger->writeComment("unsafe king");
       else if (illegal_move == GameState::OTHER_INVALID)
-	logger.writeComment("other illegal move");
+	logger->writeComment("other illegal move");
       return;
     }
     const Sennichite result = pushMove(op_move, op_think_time);
     if (! result.isNormal())
     {
       os << "%SENNICHITE" << std::endl;
-      logger.endByRepetition(result);
+      logger->endByRepetition(result);
       throw EndGame();
     }
   }
   catch (record::csa::CsaIOError&)
   {
     std::cerr << "bad input: " << line << "\n";
-    logger.inputError(line.c_str());
+    logger->inputError(line.c_str());
   }
   return;
 }
@@ -80,7 +80,7 @@ CsaClient::processComputerMove(Move best_move, int my_think_time)
       || (state->isIllegal(best_move)))
   {
     os << "%TORYO\n";
-    logger.resign(state->state().getTurn());
+    logger->resign(state->state().getTurn());
     throw EndGame();
   }
 
@@ -89,7 +89,7 @@ CsaClient::processComputerMove(Move best_move, int my_think_time)
   const Sennichite result = pushMove(best_move, my_think_time);
   if (! result.isNormal())
   {
-    logger.endByRepetition(result);
+    logger->endByRepetition(result);
     throw EndGame();
   }
 }

@@ -5,6 +5,7 @@
 #include "osl/misc/carray.h"
 #include "osl/game_playing/timeKeeper.h" 
 #include "osl/move.h"
+#include <boost/scoped_ptr.hpp>
 
 namespace osl
 {
@@ -21,7 +22,7 @@ namespace osl
       CArray<ComputerPlayer*,2> players;
       CArray<bool,2> computers;
       boost::scoped_ptr<GameState> state;
-      CsaLogger& logger;
+      boost::scoped_ptr<CsaLogger> logger;
       TimeKeeper time_keeper;
       
       ComputerPlayer *player(Player turn) const
@@ -32,12 +33,15 @@ namespace osl
       struct EndGame {};
       /**
        * @param black, white 0 の場合，その手番をコンピュータにできない
+       * @param logger 所有権移転．new したものを渡す
        */
-      GameManager(ComputerPlayer *black, ComputerPlayer *white, CsaLogger& l);
+      GameManager(ComputerPlayer *black, ComputerPlayer *white, CsaLogger *logger);
       virtual ~GameManager();
       void load(const char *csa_filename, bool verbose=false);
       void setTimeLeft(int black_time, int white_time);
 
+      void resetLogger(CsaLogger *l);
+      
       void setComputerPlayer(Player turn, bool is_computer)
       {
 	computers[playerToIndex(turn)] = is_computer;

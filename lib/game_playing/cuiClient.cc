@@ -6,7 +6,7 @@
 
 osl::game_playing::
 CuiClient::CuiClient(ComputerPlayer *black, ComputerPlayer *white,
-		     CsaLogger& l, std::istream& i, std::ostream& o)
+		     CsaLogger *l, std::istream& i, std::ostream& o)
   : GameManager(black, white, l), is(i), os(o)
 {
 }
@@ -19,7 +19,7 @@ CuiClient::~CuiClient()
 void osl::game_playing::
 CuiClient::run(const char *black, const char *white)
 {
-  logger.init(black, white, state->state());
+  logger->init(black, white, state->state());
   run();
 }
 
@@ -41,7 +41,7 @@ CuiClient::run()
   }
   catch (EndGame&)
   {
-    logger.writeComment("game end");
+    logger->writeComment("game end");
   }
   return;
 }
