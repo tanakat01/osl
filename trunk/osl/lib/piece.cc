@@ -42,6 +42,7 @@ std::ostream& csaShow(std::ostream& os, const Piece piece){
   assert( unpromote(getPtype(piece))==numToPtype[getNum(piece)] );
   return csaShow(os,getPtype(piece));
 }
+
 std::ostream& operator<<(std::ostream& os,const PieceMask pieceMask){
   os << "PieceMask(";
   for(int i=0;i<32;i++)
@@ -51,3 +52,4 @@ std::ostream& operator<<(std::ostream& os,const PieceMask pieceMask){
     os << ((pieceMask.getMask(1)>>i)&1);
   return os << ')';
 }
+
