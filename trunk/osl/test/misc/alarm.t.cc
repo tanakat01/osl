@@ -20,20 +20,10 @@ public:
 void AlarmTest::
 testOne()
 {
-#if 0
-  bool alarmCaught = false;
-  try
-  {
-    Alarm alarm(1);
-    pause();
-  }
-  catch (AlarmException ae)
-  {
-    alarmCaught = true;
-  }
-
-  CPPUNIT_ASSERT(alarmCaught);
-#endif
+  volatile int alarm_caught = 0;
+  Alarm::set(1, &alarm_caught);
+  pause();
+  CPPUNIT_ASSERT(alarm_caught);
 }
 
 CPPUNIT_TEST_SUITE_REGISTRATION(AlarmTest);
