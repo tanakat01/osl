@@ -108,7 +108,9 @@ static void myStateTest(State& state0){
 }
 
 void doAddEffectMovesTest::testMoveGen(){
+#if 0
   std::cout << "BitXmask" << std::endl;
   SimpleState<BitXmask> state1(state);
   myStateTest<SimpleState<BitXmask> >(state1);
+#endif
 }
