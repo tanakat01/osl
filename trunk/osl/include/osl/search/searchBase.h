@@ -46,7 +46,7 @@ namespace osl
 	assert(table);
       }
       virtual ~SearchBase() {}
-    
+      virtual bool abort(Move) const { return false; }
       /** 
        * テーブルの指手の正しさを確かめる
        *
@@ -79,10 +79,20 @@ namespace osl
       {
 	assert(limit >= 0);
 	recorder.tableStoreLowerBound(P, best_move.moveLogProb(), val, limit);
-	MoveLogProb store_move = best_move.moveLogProb();
-	store_move.setLogProbAtLeast(Probabilities::tableMove+1);
-	record->setLowerBound(P, limit, 
-			      SearchMove(store_move, best_move.record), val);
+	if (best_move.validMove())
+	{
+	  if (! (isWinValue(P, val) || isWinValue(alt(P), val)
+		 || (val == drawValue())))
+	    assert(best_move.record || abort(best_move.getMove()));
+	  MoveLogProb store_move = best_move.moveLogProb();
+	  store_move.setLogProbAtLeast(Probabilities::tableMove+1);
+	  record->setLowerBound(P, limit, 
+				SearchMove(store_move, best_move.record), val);
+	}
+	else
+	{
+	  record->setLowerBound(P, limit, best_move, val);
+	}
       }
       void recordUpperBound(Player P,
 			    SimpleHashRecord *record, int limit,
@@ -91,10 +101,20 @@ namespace osl
 	assert(limit >= 0);
 	recorder.tableStoreUpperBound(P, best_move.moveLogProb(), val, limit);
 
-	MoveLogProb store_move = best_move.moveLogProb();
-	store_move.setLogProbAtLeast(Probabilities::tableMove+2);
-	record->setUpperBound(P, limit, 
-			      SearchMove(store_move, best_move.record), val);
+	if (best_move.validMove())
+	{
+	  if (! (isWinValue(P, val) || isWinValue(alt(P), val)
+		 || (val == drawValue())))
+	    assert(best_move.record || abort(best_move.getMove()));
+	  MoveLogProb store_move = best_move.moveLogProb();
+	  store_move.setLogProbAtLeast(Probabilities::tableMove+2);
+	  record->setUpperBound(P, limit, 
+				SearchMove(store_move, best_move.record), val);
+	}
+	else
+	{
+	  record->setUpperBound(P, limit, best_move, val);
+	}
       }
     private:
       void recordCheckmateResult(Player P, SimpleHashRecord *record,
@@ -127,6 +147,7 @@ namespace osl
       using base_t::isWinValue;
       using base_t::winValue;
       using base_t::minusInfty;
+      using base_t::drawValue;
     
     };
   } // namespace search

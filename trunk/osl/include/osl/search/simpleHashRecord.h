@@ -114,34 +114,40 @@ namespace osl
        * mtdf で最初はたまたま F を更新したから 100 で読んだが
        * 次回は 500 で読んでより範囲が狭まっている場合など．
        */
-      void setLowerBound(Player P, int limit, const SearchMove& bestMove, 
+      void setLowerBound(Player P, int limit, const SearchMove& best_move, 
 			 int value)
       {
 	assert((value % 2) == 0);
 	assert(limit >= 0);
 	if (limit < lowerLimit)
 	  return;
-	if ((! this->bestMove.moveLogProb().validMove())
-	    || (! hasLowerBound(limit+1))
-	    || eval::betterThan(P, value, lowerBound))
-	  this->bestMove= bestMove;
+	if (best_move.validMove()
+	    && ((! this->bestMove.moveLogProb().validMove())
+		|| (limit > lowerLimit)
+		|| eval::betterThan(P, value, lowerBound)))
+	{
+	  this->bestMove= best_move;
+	}
 	lowerLimit = limit;
 	lowerBound = value;
 	if (hasUpperBound(0))
 	  makeConsistent<true>(P);
       }
 
-      void setUpperBound(Player P, int limit, const SearchMove& bestMove, 
+      void setUpperBound(Player P, int limit, const SearchMove& best_move, 
 			 int value)
       {
 	assert((value % 2) == 0);
 	assert(limit >= 0);
 	if (limit < upperLimit)
 	  return;
-	if ((! this->bestMove.moveLogProb().validMove())
-	    || (! hasUpperBound(limit+1))
-	    || eval::betterThan(P, upperBound , value))
-	  this->bestMove= bestMove;
+	if (best_move.validMove()
+	    && ((! this->bestMove.moveLogProb().validMove())
+		|| (limit > upperLimit)
+		|| eval::betterThan(P, upperBound, value)))
+	{
+	  this->bestMove= best_move;
+	}
 	upperLimit = limit;
 	upperBound = value;
 	if (hasLowerBound(0))
