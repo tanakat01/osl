@@ -176,6 +176,7 @@ class PieceMask{
  private:
   unsigned int mask[2];
 };
+ bool operator==(const PieceMask &m1, const PieceMask &m2);
 
 // non-0 の時に呼ぶべし
 // やはりどう考えても遅い

@@ -1,7 +1,7 @@
 #include <osl/direction.h>
 namespace osl{
 
-const int DirectionTable::offsets[DIRECTION_SIZE]={
+  const Offset DirectionTable::offsets[DIRECTION_SIZE]={
     DirectionTraits<static_cast<Direction>(0)>::blackOffset,
     DirectionTraits<static_cast<Direction>(1)>::blackOffset,
     DirectionTraits<static_cast<Direction>(2)>::blackOffset,
@@ -20,14 +20,16 @@ const int DirectionTable::offsets[DIRECTION_SIZE]={
     DirectionTraits<static_cast<Direction>(15)>::blackOffset,
     DirectionTraits<static_cast<Direction>(16)>::blackOffset,
     DirectionTraits<static_cast<Direction>(17)>::blackOffset
-};
-
-std::ostream& operator<<(std::ostream& os,Direction d){
-  static char* names[]={
-    "UL","U","UR","L","R","DL","D","DR","UUL","UUR","LONG_UL",
-    "LONG_U","LONG_UR","LONG_L","LONG_R","LONG_DL","LONG_D","LONG_DR"
   };
-  return os << names[static_cast<int>(d)];
-}
+
+  DirectionTable directionTable;
+
+  std::ostream& operator<<(std::ostream& os,Direction d){
+    static char* names[]={
+      "UL","U","UR","L","R","DL","D","DR","UUL","UUR","LONG_UL",
+      "LONG_U","LONG_UR","LONG_L","LONG_R","LONG_DL","LONG_D","LONG_DR"
+    };
+    return os << names[static_cast<int>(d)];
+  }
 
 }

@@ -40,7 +40,23 @@ void effectTest::testShow(){
   }
 }
 void effectTest::testGen(){
-  NumBitmapEffectTable effectTable(state);
-  std::cout << state;
-  std::cout << effectTable;
+  EffectState<BitXmask,NumBitmapEffectTable> eState(state);
+  std::cout << eState;
+  // まずは，simple moveを
+  // 先手玉を動かす
+  eState.doSimpleMove(newPosition(2,9),newPosition(1,8),0);
+  std::cout << eState;
+  EffectState<BitXmask,NumBitmapEffectTable> eState1(eState);
+  CPPUNIT_ASSERT(eState==eState1);
+  // knightをpromote
+  eState.doSimpleMove(newPosition(1,6),newPosition(2,8),0x80000);
+  std::cout << eState;
+  EffectState<BitXmask,NumBitmapEffectTable> eState2(eState);
+  CPPUNIT_ASSERT(eState==eState2);
+  eState.undoSimpleMove(newPosition(1,6),newPosition(2,8),0x80000);
+  EffectState<BitXmask,NumBitmapEffectTable> eState3(eState);
+  CPPUNIT_ASSERT(eState==eState3);
+  eState.undoSimpleMove(newPosition(1,6),newPosition(2,8),0x80000);
+  EffectState<BitXmask,NumBitmapEffectTable> eState4(eState);
+  CPPUNIT_ASSERT(eState==eState4);
 }
