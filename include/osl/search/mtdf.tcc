@@ -11,6 +11,8 @@ template <typename State,typename MoveGenerator, typename Table, typename Record
 osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
 MTDF(State const& s, Table& t, const Recorder& r) 
   : base_t(r, &t), state(s), 
+    checkmateSearcher(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, 
+		      base_t::table->isVerbose()),
     moveTester(s, checkmateSearcher, history, &t, r)
 {
   setInitialGuess();

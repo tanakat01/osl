@@ -38,6 +38,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(OracleDisproverTest);
 using namespace osl;
 using namespace osl::checkmate;
 extern bool isShortTest;
+const size_t limit = 400000;
 
 template <class Table, class State>
 static void logNoCheckMate(Table& table, State& hState2, 
@@ -69,7 +70,7 @@ void OracleDisproverTest::testDistance()
   HashEffectState hState(state);
   const int distance = 3;
   const PathEncoding path(BLACK, distance);
-  DualCheckMateSearcher<HashEffectState> checker;
+  DualCheckMateSearcher<HashEffectState> checker(limit, !isShortTest);
   Move checkMove = MOVE_INVALID;
   const bool win = checker.isWinningState<BLACK>(100, hState, path, checkMove);
   CPPUNIT_ASSERT_EQUAL(false, win);
@@ -126,7 +127,7 @@ void OracleDisproverTest::testAdjustMove()
   const PathEncoding path(WHITE);
   const Move lastMove = newMove(newPosition(3,4), newPosition(2,2),
 				PKNIGHT, PTYPE_EMPTY, true, BLACK);
-  DualCheckMateSearcher<HashEffectState> checker;
+  DualCheckMateSearcher<HashEffectState> checker(limit, !isShortTest);
   CheckHashTable& table = checker.getTableBlack();
   const bool lose = checker.isLosingState<WHITE>(500, hState, path, lastMove);
   CPPUNIT_ASSERT(! lose);
@@ -175,7 +176,7 @@ void OracleDisproverTest::testAdjustAttack()
     "+\n").getInitialState();
   HashEffectState hState(state);
   const PathEncoding path(BLACK);
-  DualCheckMateSearcher<HashEffectState> checker;
+  DualCheckMateSearcher<HashEffectState> checker(limit, !isShortTest);
   CheckHashTable& table = checker.getTableBlack();
   Move checkMove;
   const bool win = checker.isWinningState<BLACK>(500, hState, path, checkMove);
@@ -263,7 +264,7 @@ void OracleDisproverTest::testCheck()
   const PathEncoding path(WHITE);
   const Move lastMove = newMove(newPosition(3,4), newPosition(2,2),
 				PKNIGHT, PTYPE_EMPTY, true, BLACK);
-  DualCheckMateSearcher<HashEffectState> checker;
+  DualCheckMateSearcher<HashEffectState> checker(limit, !isShortTest);
   CheckHashTable& table = checker.getTableBlack();
   const bool lose = checker.isLosingState<WHITE>(500, hState, path, lastMove);
   CPPUNIT_ASSERT(! lose);
@@ -311,7 +312,7 @@ void OracleDisproverTest::testNoCheck()
   const PathEncoding path(WHITE);
   const Move lastMove = newMove(newPosition(3,4), newPosition(2,2),
 				PKNIGHT, PTYPE_EMPTY, true, BLACK);
-  DualCheckMateSearcher<HashEffectState> checker;
+  DualCheckMateSearcher<HashEffectState> checker(limit, !isShortTest);
   CheckHashTable& table = checker.getTableBlack();
   const bool lose = checker.isLosingState<WHITE>(500, hState, path, lastMove);
   CPPUNIT_ASSERT(! lose);
@@ -348,7 +349,7 @@ static bool isNoCheckMate(const char *org, const char *similar)
   HashEffectState hState(state);
 
   const size_t limit = 100000;
-  DualCheckMateSearcher<HashEffectState> checker(limit, isShortTest);
+  DualCheckMateSearcher<HashEffectState> checker(limit, !isShortTest);
   CheckHashTable& table = checker.getTable(state.getTurn());
   Move checkMove;
   const PathEncoding path(state.getTurn());
@@ -576,7 +577,7 @@ void OracleDisproverTest::testPawnCheckMate()
   HashEffectState hState(state);
   const PathEncoding path(BLACK);
 
-  DualCheckMateSearcher<HashEffectState> checker;
+  DualCheckMateSearcher<HashEffectState> checker(limit, !isShortTest);
   CheckHashTable& table = checker.getTableBlack();
   Move checkMove = MOVE_INVALID;
   const bool win = checker.isWinningState<BLACK>(500, hState, path, checkMove);
@@ -653,7 +654,7 @@ void OracleDisproverTest::testPawnCheckMateLose()
   HashEffectState hState(state);
   const PathEncoding path(WHITE);
   const Move lastMove = newDrop(newPosition(3,4), PKNIGHT, BLACK);
-  DualCheckMateSearcher<HashEffectState> checker;
+  DualCheckMateSearcher<HashEffectState> checker(limit, !isShortTest);
   CheckHashTable& table = checker.getTableBlack();
   const bool lose = checker.isLosingState<WHITE>(500, hState, path, lastMove);
   CPPUNIT_ASSERT(! lose);

@@ -35,12 +35,8 @@ public:
   void testProblems3();
   bool verbose() const
   {
-#if 1
     extern bool isShortTest;
     return ! isShortTest;
-#else
-    return true;
-#endif
   }
 };
 
