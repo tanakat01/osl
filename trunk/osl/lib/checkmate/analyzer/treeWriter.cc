@@ -90,9 +90,9 @@ DotWriter::showRecord(const CheckHashRecord *record)
   // TODO: bestMove, twins
 
   // dominance
-  if (record->finalByDominance)
+  if (record->finalByDominance())
   {
-    writeEdge(os, header(), record->finalByDominance, record, 
+    writeEdge(os, header(), record->finalByDominance(), record, 
 	      "green", "dashed");
   }
   if (record->sameBoards)

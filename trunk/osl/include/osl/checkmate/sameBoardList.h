@@ -59,7 +59,7 @@ namespace osl
 
       static 
       void setMoreProvable(unsigned int& proofLL, unsigned int& disproofUL,
-			   CheckHashRecord *& finalByDominance, 
+			   const CheckHashRecord *& final_by_dominance, 
 			   CheckHashRecord *& proofSimulation,
 			   CheckHashRecord *& disproofSimulation,
 			   CheckHashRecord& record)
@@ -80,7 +80,7 @@ namespace osl
 	  if (proofLL < p)
 	  {
 	    proofLL = p;
-	    finalByDominance = &record;
+	    final_by_dominance = &record;
 	  }
 	}
 	else
@@ -98,7 +98,7 @@ namespace osl
       }
       static
       void setLessProvable(unsigned int& proofUL, unsigned int& disproofLL, 
-			   CheckHashRecord *& finalByDominance,
+			   const CheckHashRecord *& final_by_dominance,
 			   CheckHashRecord *& disproofSimulation,
 			   CheckHashRecord& record)
       {
@@ -118,7 +118,7 @@ namespace osl
 	  if (disproofLL < d)
 	  {
 	    disproofLL = d;
-	    finalByDominance = &record;
+	    final_by_dominance = &record;
 	  }
 	}
 	else
@@ -145,7 +145,7 @@ namespace osl
 	unsigned int proofLL=1;	// lower limit
 	unsigned int disproofUL=DISPROOF_MAX;
 	unsigned int disproofLL=1;
-	CheckHashRecord *finalByDominance = 0;
+	const CheckHashRecord *final_by_dominance = 0;
 	CheckHashRecord *proofSimulation = 0, *disproofSimulation = 0;
 	const CheckHashRecord *ineffectiveDropLoop = 0;
 	for (list_t::iterator p=begin(); p!=end(); ++p)
@@ -164,13 +164,13 @@ namespace osl
 	      ineffectiveDropLoop = &*p;
 	      continue;
 	    }
-	    setMoreProvable(proofLL, disproofUL, finalByDominance, 
+	    setMoreProvable(proofLL, disproofUL, final_by_dominance, 
 			    proofSimulation, disproofSimulation, *p);
 	  }
 	  else if ((! p->isVisited)
 		   && (blackStand.template hasMoreThan<Attacker>(p->blackStand)))
 	  {
-	    setLessProvable(proofUL, disproofLL, finalByDominance, 
+	    setLessProvable(proofUL, disproofLL, final_by_dominance, 
 			    disproofSimulation, *p);
 	  }
 	}
@@ -190,29 +190,29 @@ namespace osl
 	}
 	if (proofUL == 0)
 	{
-	  assert(disproofUL && finalByDominance);
+	  assert(disproofUL && final_by_dominance);
 	  assert(disproofLL > DISPROOF_LIMIT);
 	  result->proofDisproof = makeProofDisproof(proofUL, disproofLL);
-	  result->finalByDominance 
-	    = (finalByDominance->finalByDominance 
-	       ? finalByDominance->finalByDominance : finalByDominance);
-	  check_assert(! result->finalByDominance->finalByDominance);
-	  result->bestMove = finalByDominance->bestMove;
+	  result->setFinalByDominance
+	    (final_by_dominance->finalByDominance() 
+	     ? final_by_dominance->finalByDominance() : final_by_dominance);
+	  check_assert(! result->finalByDominance()->finalByDominance());
+	  result->bestMove = final_by_dominance->bestMove;
 	  return result;
 	}
 	if (disproofUL == 0)
 	{
 	  assert(proofLL > PROOF_LIMIT);
 	  result->proofDisproof = makeProofDisproof(proofLL, disproofUL);
-	  assert(finalByDominance);
-	  assert(isCheckmateFail(finalByDominance->proofDisproof));
+	  assert(final_by_dominance);
+	  assert(isCheckmateFail(final_by_dominance->proofDisproof));
 
-	  result->finalByDominance
-	    = (finalByDominance->finalByDominance 
-	       ? finalByDominance->finalByDominance : finalByDominance);
-	  check_assert((! result->finalByDominance->finalByDominance)
-		       || (finalByDominance->dump(),0));
-	  result->bestMove = finalByDominance->bestMove;
+	  result->setFinalByDominance
+	    (final_by_dominance->finalByDominance() 
+	       ? final_by_dominance->finalByDominance() : final_by_dominance);
+	  check_assert((! result->finalByDominance()->finalByDominance())
+		       || (final_by_dominance->dump(),0));
+	  result->bestMove = final_by_dominance->bestMove;
 
 	  return result;
 	}
@@ -308,15 +308,19 @@ namespace osl
 	      record.setLoopDetection(path, &*p);
 	      return;
 	    }
-	    setMoreProvable(proofLL, disproofUL, record.finalByDominance, 
+	    const CheckHashRecord *final_by_dominance = record.finalByDominance();
+	    setMoreProvable(proofLL, disproofUL, final_by_dominance, 
 			    record.proofSimulation, 
 			    record.disproofSimulation, *p);
+	    record.setFinalByDominance(final_by_dominance);
 	  }
 	  else if ((! p->isVisited)
 		   && (blackStand.template hasMoreThan<Attacker>(p->blackStand)))
 	  {
-	    setLessProvable(proofUL, disproofLL, record.finalByDominance, 
+	    const CheckHashRecord *final_by_dominance = record.finalByDominance();
+	    setLessProvable(proofUL, disproofLL, final_by_dominance, 
 			    record.disproofSimulation, *p);
+	    record.setFinalByDominance(final_by_dominance);
 	  }
 	}
 #ifdef CHECKMATE_DEBUG
@@ -324,26 +328,26 @@ namespace osl
 #endif
 	if (proofUL == 0)
 	{
-	  assert(disproofUL && record.finalByDominance);
+	  assert(disproofUL && record.finalByDominance());
 	  assert(disproofLL > DISPROOF_LIMIT);
 	  record.proofDisproof = makeProofDisproof(proofUL, disproofLL);
-	  assert(isCheckmateSuccess(record.finalByDominance->proofDisproof));
-	  if (record.finalByDominance->finalByDominance)
-	    record.finalByDominance = record.finalByDominance->finalByDominance;
-	  check_assert(! record.finalByDominance->finalByDominance);
-	  record.bestMove = record.finalByDominance->bestMove;
+	  assert(isCheckmateSuccess(record.finalByDominance()->proofDisproof));
+	  if (record.finalByDominance()->finalByDominance())
+	    record.setFinalByDominance(record.finalByDominance()->finalByDominance());
+	  check_assert(! record.finalByDominance()->finalByDominance());
+	  record.bestMove = record.finalByDominance()->bestMove;
 	  return;
 	}
 	if (disproofUL == 0)
 	{
 	  assert(proofLL > PROOF_LIMIT);
-	  assert(record.finalByDominance);
+	  assert(record.finalByDominance());
 	  record.proofDisproof = makeProofDisproof(proofLL, disproofUL);
-	  assert(isCheckmateFail(record.finalByDominance->proofDisproof));
+	  assert(isCheckmateFail(record.finalByDominance()->proofDisproof));
 
-	  if (record.finalByDominance->finalByDominance)
-	    record.finalByDominance = record.finalByDominance->finalByDominance;
-	  record.bestMove = record.finalByDominance->bestMove;
+	  if (record.finalByDominance()->finalByDominance())
+	    record.setFinalByDominance(record.finalByDominance()->finalByDominance());
+	  record.bestMove = record.finalByDominance()->bestMove;
 	  return;
 	}
 	check_assert(proofUL);

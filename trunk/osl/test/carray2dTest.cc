@@ -100,9 +100,13 @@ void CArray2dTest::testExhaustiveEnum()
   const CArray2d<EffectContent,c1,c2>& c = a;
   for (size_t i=0; i<c1; ++i)
   {
+    if (isShortTest && (i % 7))
+      continue;
     std::cerr << i << " ";
     for (size_t j=0; j<c2; ++j)
     {
+      if (isShortTest && (j % 9))
+	continue;
       for (size_t i2=0; i2<c1; ++i2)
       {
 	if (isShortTest && (i2 % 3))

@@ -86,8 +86,8 @@ operator<<(std::ostream& os, const CheckStackEntry& e)
     os << " p " << getProof(e.record->proofDisproof) 
        << " d " << getDisproof(e.record->proofDisproof)
        << " " << e.record->filter;
-    if (e.record->finalByDominance)
-      os << " dom by " << e.record->finalByDominance;
+    if (e.record->finalByDominance())
+      os << " dom by " << e.record->finalByDominance();
     if (e.record->proofSimulation)
       os << " sim-p " << e.record->proofSimulation;
     if (e.record->disproofSimulation)

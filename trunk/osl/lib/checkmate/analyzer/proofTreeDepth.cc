@@ -41,8 +41,8 @@ ProofTreeDepth::orNode(const CheckHashRecord *record) const
     return p->second;
   (*table)[record] = -1;
 
-  const CheckMoveList& l = record->finalByDominance
-    ? record->finalByDominance->moves
+  const CheckMoveList& l = record->finalByDominance()
+    ? record->finalByDominance()->moves
     : record->moves;
   for (CheckMoveList::const_iterator p=l.begin(); p!=l.end(); ++p)
   {
@@ -76,8 +76,8 @@ ProofTreeDepth::andNode(const CheckHashRecord *record) const
 
   int result = 0;	// and node で指手がなくて詰 => 逃げられない
 
-  const CheckMoveList& l = record->finalByDominance
-    ? record->finalByDominance->moves
+  const CheckMoveList& l = record->finalByDominance()
+    ? record->finalByDominance()->moves
     : record->moves;
   for (CheckMoveList::const_iterator p=l.begin(); p!=l.end(); ++p)
   {

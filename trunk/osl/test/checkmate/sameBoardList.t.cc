@@ -152,8 +152,9 @@ void SameBoardListTest::testAllocateBlack()
 
   record->proofDisproof = record2->proofDisproof = record3->proofDisproof
     = normalPdp;
-  record->finalByDominance = record2->finalByDominance = record3->finalByDominance
-    = 0;
+  record->setFinalByDominance(0);
+  record2->setFinalByDominance(0);
+  record3->setFinalByDominance(0);
   
   record->propagateCheckmate<BLACK>(Checkmate);
   CPPUNIT_ASSERT_EQUAL(Checkmate, record->proofDisproof);
@@ -162,8 +163,9 @@ void SameBoardListTest::testAllocateBlack()
 
   record->proofDisproof = record2->proofDisproof = record3->proofDisproof
     = normalPdp;
-  record->finalByDominance = record2->finalByDominance = record3->finalByDominance
-    = 0;
+  record->setFinalByDominance(0);
+  record2->setFinalByDominance(0);
+  record3->setFinalByDominance(0);
 
   record->propagateNoCheckmate<BLACK>(NoCheckmate);
   CPPUNIT_ASSERT_EQUAL(NoCheckmate, record->proofDisproof);
@@ -258,8 +260,9 @@ void SameBoardListTest::testAllocateWhite()
 
   record->proofDisproof = record2->proofDisproof = record3->proofDisproof
     = normalPdp;
-  record->finalByDominance = record2->finalByDominance = record3->finalByDominance
-    = 0;
+  record->setFinalByDominance(0);
+  record2->setFinalByDominance(0);
+  record3->setFinalByDominance(0);
   
   record->propagateCheckmate<WHITE>(Checkmate);
   CPPUNIT_ASSERT_EQUAL(Checkmate, record->proofDisproof);
@@ -268,8 +271,9 @@ void SameBoardListTest::testAllocateWhite()
 
   record->proofDisproof = record2->proofDisproof = record3->proofDisproof
     = normalPdp;
-  record->finalByDominance = record2->finalByDominance = record3->finalByDominance
-    = 0;
+  record->setFinalByDominance(0);
+  record2->setFinalByDominance(0);
+  record3->setFinalByDominance(0);
 
   record->propagateNoCheckmate<WHITE>(NoCheckmate);
   CPPUNIT_ASSERT_EQUAL(NoCheckmate, record->proofDisproof);

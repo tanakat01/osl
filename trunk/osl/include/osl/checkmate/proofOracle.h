@@ -60,8 +60,8 @@ namespace osl
 	check_assert(guide);
 	check_assert(alt(getPlayer(defense)) == Attacker);
 	const CheckMoveList& moves 
-	  = (guide->finalByDominance 
-	     ? guide->finalByDominance->moves
+	  = (guide->finalByDominance() 
+	     ? guide->finalByDominance()->moves
 	     : guide->moves);
 	for (CheckMoveList::const_iterator p=moves.begin();
 	     p!=moves.end(); ++p)

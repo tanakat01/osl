@@ -716,7 +716,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
       (*state,path,bestMove->move,helper);
     check_assert(bestMove->record->isConfluence
 		 || (bestMove->record->parent == record)
-		 || record->finalByDominance);
+		 || record->finalByDominance());
     if (isFinal(record->proofDisproof))
       return;
     if (getDisproof(bestMove->record->proofDisproof)==0)

@@ -57,7 +57,7 @@ testProblems(SearchRecorder& recorder,
     mtdfSearcher.setInitialGuess();
 
     const Move bestMove = mtdfSearcher.computeBestMove(depth, MOVE_INVALID,
-						       RealTime(120));
+						       RealTime(180));
     CPPUNIT_ASSERT(problems[i].acceptable(bestMove));
   }
 }

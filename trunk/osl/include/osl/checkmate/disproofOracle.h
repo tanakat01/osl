@@ -182,8 +182,8 @@ namespace osl
 		     || guide->findLoop(path));
 	check_assert(getPlayer(attack) == Attacker);
 	const CheckMoveList& moves 
-	  = (guide->finalByDominance 
-	     ? guide->finalByDominance->moves
+	  = (guide->finalByDominance()
+	     ? guide->finalByDominance()->moves
 	     : guide->moves);
 	for (CheckMoveList::const_iterator p=moves.begin();
 	     p!=moves.end(); ++p)

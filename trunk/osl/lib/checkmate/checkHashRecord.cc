@@ -34,8 +34,12 @@ namespace osl
 osl::checkmate::CheckHashRecord::
 ~CheckHashRecord()
 {
-  if (finalByDominance)
-    assert(finalByDominance->finalByDominance == 0);
+#if 0
+  // final_by_dominance が dangling pointer になっている可能性があるため
+  // さわってはいけない
+  if (final_by_dominance)
+    assert(final_by_dominance->final_by_dominance == 0);
+#endif
   assert(proofDisproof != LoopDetection);
 }
 
@@ -389,7 +393,7 @@ void osl::checkmate::CheckHashRecord::propagateCheckmateRecursive()
     check_assert(hasBestMove());
   }
 #endif
-  check_assert(finalByDominance == 0);
+  check_assert(final_by_dominance == 0);
   for (SameBoardList::iterator p=sameBoards->begin(); p!=sameBoards->end(); ++p)
   {
     if (p->blackStand == blackStand)
@@ -403,8 +407,8 @@ void osl::checkmate::CheckHashRecord::propagateCheckmateRecursive()
 		   (p->proofDisproof==LoopDetection)); // GHI
       if (getProof(p->proofDisproof))
       {
-	check_assert(p->finalByDominance == 0);
-	p->finalByDominance = this;
+	check_assert(p->final_by_dominance == 0);
+	p->final_by_dominance = this;
 	p->bestMove = bestMove;
 	p->proofDisproof = proofDisproof;
       }
@@ -426,7 +430,7 @@ void osl::checkmate::CheckHashRecord::propagateNoCheckmateRecursive()
 #ifdef CHECKMATE_DEBUG
   static stat::Ratio ratio("propagateNoCheckmate");
 #endif
-  check_assert(finalByDominance == 0);
+  check_assert(final_by_dominance == 0);
   check_assert(proofDisproof != LoopDetection);
   for (SameBoardList::iterator p=sameBoards->begin(); p!=sameBoards->end(); ++p)
   {
@@ -440,8 +444,8 @@ void osl::checkmate::CheckHashRecord::propagateNoCheckmateRecursive()
       check_assert(getProof(p->proofDisproof));
       if (getDisproof(p->proofDisproof))
       {
-	check_assert((p->finalByDominance == 0) || (p->dump(), 0));
-	p->finalByDominance = this;
+	check_assert((p->final_by_dominance == 0) || (p->dump(), 0));
+	p->final_by_dominance = this;
 	p->bestMove = bestMove;
 	p->proofDisproof = proofDisproof;
 	p->twins.clear();
@@ -522,11 +526,11 @@ void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dump_depth) con
   if (bestMove)
     os << " " << bestMove->move << " " << bestMove->record;
   os << "\n";
-  if (finalByDominance)
+  if (final_by_dominance)
   {
-    os << "--- finalByDominance " << finalByDominance << "\n";
-    finalByDominance->dump(os, 1);
-    os << "+++ finalByDominance\n";
+    os << "--- final_by_dominance " << final_by_dominance << "\n";
+    final_by_dominance->dump(os, 1);
+    os << "+++ final_by_dominance\n";
   }
   if (parent)
   {
@@ -535,8 +539,8 @@ void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dump_depth) con
     if (parent->bestMove)
       os << " " << parent->bestMove->move << " " << parent->bestMove->record
 	 << parent->bestMove->flags;
-    if (parent->finalByDominance)
-      os << " f " << finalByDominance;
+    if (parent->final_by_dominance)
+      os << " f " << final_by_dominance;
     if (parent->proofSimulation)
       os << " ps " << parent->proofSimulation;
     if (parent->disproofSimulation)
