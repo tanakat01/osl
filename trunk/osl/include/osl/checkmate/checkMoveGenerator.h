@@ -8,10 +8,16 @@
 #include <cstddef>
 
 /**
- * 定義すると必要になるまで中合いを考慮しない
+ * 定義すると必要になるまで中合いを考慮しない.
  * (CheckmateSearcher と CheckMoveGenerator の両方の協調が必要)
  */
 #define DELAY_INTERPOSE
+/** 打歩詰と普通の不詰を区別するときに定義.
+ * 定義しないと PawnCheckMate を返すべきところで NoCheckMate が帰ることがある
+ * 定義すると，打歩詰になるまで，飛角歩が成らない手は読まない最適化を行う
+ * (CheckmateSearcher と CheckMoveGenerator の両方の協調が必要)
+ */
+#define PAWN_CHECKMATE_SENSITIVE
 
 namespace osl
 {
@@ -33,6 +39,13 @@ namespace osl
       static void generateEscape(const State& state, 
 				 CheckMoveList& out, 
 				 Move lastMove=MOVE_INVALID);
+    
+      /** 
+       * 攻撃側の move を生成し out に書き出す 
+       * @return 生成した手の数
+       */
+      template <class State>
+      static void generateAttack(const State& state, CheckMoveList& out);
     
     };
   } // namespace checkmate

@@ -285,8 +285,7 @@ namespace osl
 				   const CheckMoveList& l,
 				   RecordSet& out, TreeWriter *writer)
     {
-      for (CheckMoveList::const_iterator p=l.begin();
-	   p!=l.end(); ++p)
+      for (CheckMoveList::const_iterator p=l.begin(); p!=l.end(); ++p)
       {
 	if ((! p->flags.isSet(MoveFlags::Solved)) && writer)
 	{
@@ -348,8 +347,7 @@ namespace osl
 				    const CheckMoveList& l,
 				    RecordSet& out, TreeWriter *writer)
     {
-      for (CheckMoveList::const_iterator p=l.begin();
-	   p!=l.end(); ++p)
+      for (CheckMoveList::const_iterator p=l.begin(); p!=l.end(); ++p)
       {
 	if ((isProof && (p->move == record->bestMove->move))
 	    || ((!isProof) && p->record 

@@ -199,10 +199,12 @@ namespace osl
       }
       void addToSolvedInAttack(CheckMove& move, const ProofDisProof& pdp)
       {
+	check_assert(getDisProof(pdp) == 0);
 	addToSolved(move, pdp, true);
       }
       void addToSolvedInDefense(CheckMove& move, const ProofDisProof& pdp)
       {
+	check_assert(getProof(pdp) == 0);
 	addToSolved(move, pdp, false);
       }
     };

@@ -5,15 +5,56 @@
 
 #include "osl/checkmate/checkMoveGenerator.h"
 #include "osl/checkmate/checkMoveList.h"
+#include "osl/checkmate/checkAssert.h"
 #include "osl/move_generator/escape.h"
+#include "osl/move_generator/addEffect.h"
 #include "osl/move_action/store.h"
 #include "osl/moveVector.h"
 
 template <osl::Player P>
 template <class State>
 void osl::checkmate::
-CheckMoveGenerator<P>::generateEscape(const State& state, 
-				      CheckMoveList& out, 
+CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out)
+{
+  check_assert(out.empty());
+  typedef typename State::effect_state_t effect_state_t;
+  const Position targetKing
+    = state.template getKingPosition<PlayerTraits<P>::opponent>();
+  MoveVector moves;
+  {
+    move_action::Store store(moves);
+    move_generator::AddEffect<effect_state_t, move_action::Store>::
+      template generateMoves<P>(state,targetKing,store);
+  }
+  
+  out.reserve(moves.size());
+  for (size_t i=0; i<moves.size(); ++i)
+  {
+    const Ptype ptype = getPtype(moves[i]);
+    const Position to = getTo(moves[i]);
+    if ((ptype == KING) && state.hasEffectBy(alt(P), to)) // ¼«»¦
+      continue;
+    CheckMove newMove(moves[i]);
+#ifdef PAWN_CHECKMATE_SENSITIVE
+    const Position from = getFrom(moves[i]);
+    if (! isOffBoard(from)
+	&& ((ptype == PAWN) || (ptype == ROOK) || (ptype == BISHOP))
+	&& (canPromotePosition<P>(from)
+	    || canPromotePosition<P>(to)))
+    {
+      newMove.flags = MoveFlags::NoPromote;
+    }
+#endif
+    check_assert(std::find(moves.begin(), moves.begin()+i, moves[i]) 
+		 == moves.begin()+i); // unique moves
+    out.push_back(newMove);
+  }
+}
+
+template <osl::Player P>
+template <class State>
+void osl::checkmate::
+CheckMoveGenerator<P>::generateEscape(const State& state, CheckMoveList& out,
 				      Move lastMove)
 {
   MoveVector moves;
