@@ -176,7 +176,8 @@ void osl::checkmate::CheckMateRecorder::enter(int depth, const char *name,
   stream() << " p " << proofLimit << " d " << disProofLimit;
   if (record)
   {
-    stream() << " " << record->proofDisProof
+    stream() << "(" << record->distance << ")"
+	     << " " << record->proofDisProof
 	     << " m " << record->moves.size();
     if (! record->interposeMoves.empty())
       stream() << " i " << record->interposeMoves.size();
@@ -202,6 +203,7 @@ void osl::checkmate::CheckMateRecorder::leave(int depth, const char *name,
   
   const std::string spacer(depth,' ');
   stream() << spacer << "<== " << name << " "
+	   << "(" << record->distance << ") "
 	   << record->proofDisProof;
   if (leaveReason)
   {

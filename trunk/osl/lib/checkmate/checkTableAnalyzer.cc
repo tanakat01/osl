@@ -71,6 +71,7 @@ namespace osl
 	  {
 	    os << " best move ";
 	    csaShow(os, record->bestMove->move);
+	    os << "(" << record->bestMove->record << ")";
 	  }
 	  os << "\n";
 	}
@@ -90,6 +91,7 @@ namespace osl
 	  {
 	    os << " best move ";
 	    csaShow(os, record->bestMove->move);
+	    os << "(" << record->bestMove->record << ")";
 	  }
 	  if (record->isConfluence)
 	    os << " (c)";
@@ -274,8 +276,11 @@ namespace osl
 	return;
       if (traverseAndNodeList<isProof>(record, record->solvedMoves, out, writer))
 	return;
-      std::cerr << "corrupt proof tree \n";
-      abort();
+      if (traverseAndNodeList<isProof>(record, record->upwardMoves, out, writer))
+	return;
+      std::cerr << "corrupt proof tree " << record << " " 
+		<< record->distance << "\n";
+      throw CorruptCheckTable(record, "best move not fond in or-node");
     }
 
     template <bool isProof>

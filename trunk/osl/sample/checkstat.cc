@@ -19,13 +19,14 @@ using record::ICsaRecordStream;
 void usage(const char *prog)
 {
   using namespace std;
-  cerr << "Usage: " << prog << " [-vpE] [-A depth(>0)] [-a depth(>0)] csa-filenames "
+  cerr << "Usage: " << prog << " [-vpEt] [-A depth(>0)] [-a depth(>0)] csa-filenames "
        << endl
        << "-v show result\n"
        << "-p show proof tree\n"
        << "-A depth  show all tree (expanding solved branch)\n"
        << "-a depth  show tree\n"
        << "-E show filnames that are solved and found to be 'escape'\n"
+       << "-t force turn's player to attack even if he is in check\n"
        << endl;
   exit(1);
 }
@@ -38,6 +39,7 @@ bool showProofTree = false;
 int showAllTreeDepth = 0;
 int showTreeDepth = 0;
 bool showEscapeFilename = false;
+bool forceAttack = true;
 
 int numCheckMate=0, numEscape=0, numUnkown=0;
 
@@ -49,7 +51,7 @@ int main(int argc, char **argv)
   extern int optind;
     
   char c;
-  while ((c = getopt(argc, argv, "A:a:El:pvh")) != EOF)
+  while ((c = getopt(argc, argv, "A:a:El:ptvh")) != EOF)
   {
     switch(c)
     {
@@ -62,6 +64,8 @@ int main(int argc, char **argv)
     case 'l':	defaultLimit = atoi(optarg);
       break;
     case 'p':	showProofTree = true;
+      break;
+    case 't':	forceAttack = true;
       break;
     case 'v':	verbose = true;
       break;
@@ -158,7 +162,8 @@ void testWinOrLose(const char *curFilename,
   std::cerr << "limit " << limit << "\n";
   HashEffectState state((NumEffectState(sstate)));
 
-  if(state.hasEffectBy(alt(P),state.template getKingPosition<P>()))
+  if ((! forceAttack) 
+      && state.hasEffectBy(alt(P),state.template getKingPosition<P>()))
   {
     // 相手から王手がかかっている
     clock_start();
@@ -263,23 +268,14 @@ void testWinOrLose(const char *curFilename,
 void search(const char *filename)
 {
   std::ifstream is(filename);
-  DualCheckMateSearcher<HashEffectState> searcher(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT,
-						  verbose);
-#if 0
-  int count=0;
-#endif  
+  DualCheckMateSearcher<HashEffectState> 
+    searcher(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, verbose);
   while (is)
   {
     SimpleState state;
     int limit;
     if (readState(is, state, limit))
     {
-#if 0
-      if(++count==3388){
-	std::cout << state << std::endl;
-	checkDebug=true;
-      }
-#endif
       if (state.getTurn() == BLACK)
 	testWinOrLose<BLACK>(filename, searcher, state, limit);
       else
