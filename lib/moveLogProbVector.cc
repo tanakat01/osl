@@ -13,17 +13,25 @@ namespace osl
     return os << std::endl;
   }
 
-  struct LogProbLess
+  template <bool isLess>
+  struct LogProbCompare
   {
     bool operator()(const MoveLogProb& l, const MoveLogProb& r) const
     {
-      return l.getLogProb() < r.getLogProb();
+      if (isLess)
+	return l.getLogProb() < r.getLogProb();
+      else
+	return l.getLogProb() > r.getLogProb();
     }
   };
 
   void MoveLogProbVector::sortByProbability()
   {
-    std::sort(begin(), end(), LogProbLess());
+    std::sort(begin(), end(), LogProbCompare<true>());
+  }
+  void MoveLogProbVector::sortByProbabilityReverse()
+  {
+    std::sort(begin(), end(), LogProbCompare<false>());
   }
 }
 

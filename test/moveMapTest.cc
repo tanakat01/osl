@@ -1,5 +1,5 @@
 #include "osl/moveMap.h"
-#include "osl/moveLogProb.h"
+#include "osl/moveLogProbSet.h"
 #include <set>
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -12,12 +12,14 @@ class moveMapTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testInsert);
   CPPUNIT_TEST(testKey);
   CPPUNIT_TEST(testIteration);
+  CPPUNIT_TEST(testAssignIfBetter);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testCreation();
   void testInsert();
   void testKey();
   void testIteration();
+  void testAssignIfBetter();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(moveMapTest);
@@ -100,6 +102,34 @@ void moveMapTest::testIteration()
   CPPUNIT_ASSERT_EQUAL(m6261hi100, *p);
   ++p;
   CPPUNIT_ASSERT(p == map.end());
+}
+
+void moveMapTest::testAssignIfBetter()
+{
+  MoveLogProbSet set;
+  CPPUNIT_ASSERT(set.begin() == set.end());
+
+  MoveLogProb m61hi100(m61hi, 100);
+  CPPUNIT_ASSERT(set.assignIfBetter(m61hi100));
+  MoveLogProbSet::iterator p = set.begin();
+  CPPUNIT_ASSERT(p != set.end());
+  CPPUNIT_ASSERT_EQUAL(m61hi100, *p);
+  ++p;
+  CPPUNIT_ASSERT(p == set.end());
+
+  // move が同じで確率が高くないなら そのまま
+  CPPUNIT_ASSERT(! set.assignIfBetter(m61hi100));
+  MoveLogProb m61hi200(m61hi, 200);
+  CPPUNIT_ASSERT(! set.assignIfBetter(m61hi200));
+
+  MoveLogProb m61hi80(m61hi, 80);
+  CPPUNIT_ASSERT(set.assignIfBetter(m61hi80));
+
+  p = set.begin();
+  CPPUNIT_ASSERT(p != set.end());
+  CPPUNIT_ASSERT_EQUAL(m61hi80, *p);
+  ++p;
+  CPPUNIT_ASSERT(p == set.end());
 }
 
 // ;;; Local Variables:

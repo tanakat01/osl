@@ -67,6 +67,17 @@ namespace osl
       assert(sentinel.getMove() == MOVE_INVALID);
       array[MaxIndex].push_front(sentinel);
     }
+    void swap(MoveMap& r)
+    {
+      for (size_t i=0; i<MaxIndex; ++i)
+	array[i].swap(r.array[i]);
+    }
+    void clear(MoveMap& r)
+    {
+      for (size_t i=0; i<MaxIndex; ++i)
+	array[i].clear();
+    }
+
     /**
      * 既に同じ要素がないことを前提に，新規にエントリを作る
      * 前提が満たされていない場合 map としては破綻する
@@ -120,39 +131,39 @@ namespace osl
       }
       return 0;
     }
-#if 1
+
     class iterator;
     friend class iterator;
     struct iterator
     {
       typedef list_t* array_iter_t;
       typedef typename list_t::iterator list_iter_t;
-      array_iter_t array_iter;
+      array_iter_t cur_list;
       list_iter_t list_iter;
 
       void advance()
       {
-	while (list_iter == array_iter->end())
+	while (list_iter == cur_list->end())
 	{
-	  ++array_iter;
-	  list_iter = array_iter->begin();
+	  ++cur_list;
+	  list_iter = cur_list->begin();
 	}
 	if (list_iter->getMove() == MOVE_INVALID)
-	  list_iter = array_iter->end();
+	  list_iter = cur_list->end();
       }
 
       explicit iterator(array_iter_t a)	// begin 用
-	: array_iter(a), list_iter(a->begin())
+	: cur_list(a), list_iter(a->begin())
       {
 	advance();
       }
-      explicit iterator(list_iter_t l)	// begin 用
-	: array_iter(0), list_iter(l)
+      explicit iterator(list_iter_t l)	// end 用
+	: cur_list(0), list_iter(l)
       {
       }
 
       T& operator*() { return *list_iter; }
-      T& operator->() { return *list_iter; }
+      T* operator->() { return &*list_iter; }
       iterator& operator++()
       {
 	++list_iter;
@@ -176,7 +187,6 @@ namespace osl
     {
       return iterator((array.begin()+MaxIndex)->end());
     }
-#endif
   };
 } // namespace osl
 
