@@ -57,24 +57,6 @@ namespace osl
     int getVal() const { return ev.getVal(); }
     int pawnValue() const { return ev.pawnValue(); }
     const EvalT& getEval() const { return ev; }
-    /** 
-     * Player P の王に利きがあるかどうか
-     * effectState に作るかどうか迷うところ
-     */
-    template <Player P>
-    bool kingCanBeCaptured()
-    {
-      const int kingIndex=ptypeTable.getKingIndex(P);
-      const Position kingPosition=getPosition(getPieceOf(kingIndex));
-      return hasEffectBy(PlayerTraits<P>::opponent, kingPosition);
-    }
-    bool kingCanBeCaptured(Player P)
-    {
-      if (P==BLACK)
-	return kingCanBeCaptured<BLACK>();
-      else
-	return kingCanBeCaptured<WHITE>();
-    }
     /** SOMA */
     template<Player P>
     int computeValWithMove(Move move) {

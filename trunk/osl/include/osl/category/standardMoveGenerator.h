@@ -24,7 +24,36 @@ namespace osl
   namespace category
   {
     /**
+     * StandardMoveGenerator で使うカテゴリの一部 
+     *
+     * 確率がそれほど高くない手をまとめて作ってから分類するカテゴリ
+     */
+    typedef 
+    Classify<	
+      CL<Escape<GOLD>,
+	 CL<Escape<SILVER>,
+	    CL<Capture<PAWN>,
+	       CL<AddEffectToLastEffect,
+		  CL<StabInTheBack,
+		     CL<Promote,
+			CL<AddEffect,
+			   CL<AddSupport,
+			      CL<DirectAttackToKing8,
+				 CL<DirectDefenseToKing8,
+				    CL<SilverHeadOfKnight,
+				       CL<SlowApproach,
+					  CL<Escape<KNIGHT>,
+					     CL<Escape<LANCE>,
+						CL<Escape<PAWN>,
+						   CL<AntiPromotion,
+						      CL<EnteringKing,
+							 CL<PtypePosition
+    > > > > > > > > > > > > > > > > > > >
+    StandardClassifier;
+    
+    /**
      * 確率探索で使う MoveGenerator
+     *
      * 確率を測った時と同じ順番を保つ必要があることに注意
      */
     typedef 
@@ -46,26 +75,8 @@ namespace osl
 						 CL<Capture<KNIGHT>,
 						    CL<Capture<LANCE>,
 						       CL<AddEffectToLastMove,
-							  CL<Classify<	// ここで GenerateAllMoves
-      CL<Escape<GOLD>,
-	 CL<Escape<SILVER>,
-	    CL<Capture<PAWN>,
-	       CL<AddEffectToLastEffect,
-		  CL<StabInTheBack,
-		     CL<Promote,
-			CL<AddEffect,
-			   CL<AddSupport,
-			      CL<DirectAttackToKing8,
-				 CL<DirectDefenseToKing8,
-				    CL<SilverHeadOfKnight,
-				       CL<SlowApproach,
-					  CL<Escape<KNIGHT>,
-					     CL<Escape<LANCE>,
-						CL<Escape<PAWN>,
-						   CL<AntiPromotion,
-						      CL<EnteringKing,
-							 CL<PtypePosition> > > > > > > > > > > > > > > > > >
-    > > > > > > > > > > > > > > > > > > > >
+							  CL<StandardClassifier
+    > > > > > > > > > > > > > > > > > > >
     StandardMoveGenerator;
 
     /**

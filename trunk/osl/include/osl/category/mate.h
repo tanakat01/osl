@@ -19,8 +19,6 @@ namespace osl
     class PieceValueTable;
     /**
      * 動いた(drop含む)後の場所から動いた駒が相手玉の8近傍に利く
-     * Promote の確率を借りておく
-     * (実はCheck の確率の方が成績が良いが，採用しなかった手の確率が高くて困りそうなので)
      */
     struct DirectAttackToKing8 : public StandardProbabilityCategory
     {
@@ -34,13 +32,7 @@ namespace osl
 	const Position opKingPosition =
 	  env.state->getKingPosition(alt(env.state->getTurn()));
 	return Neighboring8::hasEffectFromNeighboring8
-	  (*env.state, ptypeo, to, opKingPosition)
-#if 0
-	  && (env.state->hasEffectBy(env.state->getTurn(), to)
-	      // FIXME: 本来は取り返し値を使うべき
-	      || (! env.state->hasEffectBy(alt(env.state->getTurn()), to)))
-#endif
-	  ;
+	  (*env.state, ptypeo, to, opKingPosition);
       }
     };
 

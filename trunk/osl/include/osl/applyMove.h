@@ -108,6 +108,7 @@ namespace osl
 
     /**
      * 評価関数に変更を反映させるときの interface
+     *
      * 普段は EvalState::doMove が面倒を見るが，
      * EvalState とは別にテストしたいときに用いる
      * @param Eval PieceEval とか Progress など

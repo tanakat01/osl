@@ -21,18 +21,21 @@ namespace osl
 
     /**
      * 継承によりカテゴリの default 値/実装を与える設計
+     * 
      * 但し速度を考えて virtual は使用しない
      */
     struct CategoryRoot
     {
       /** 
        * "このカテゴリが指し手を生成したら、以降のカテゴリは試す必要が
-       * 無い" と言うときに真。王手回避，詰将棋など．
-       * default は false
+       * 無い" と言うときに真。
+       *
+       * 王手回避，詰将棋など．default は false
        */
       static const bool cutIfGenerate = false;
       /** 
        * 先に使うカテゴリに当てはまっていたら使わない
+       *
        * PtypePosition のみ真
        */
       static const bool firstMatchOnly = false;

@@ -239,6 +239,15 @@ namespace osl
     }
 
     /**
+
+    * 注意! 現在仕様が揺れている
+
+|  NumSimpleEffectを作った時は，この仕様で書いたけれども他の effectでは
+| 利きがあることを仮定したかったのかもしれません(利きがあることを仮定す
+| ると，NumSimpleEffectでもif文が一つ減ってうれしいのはたしかです)．
+| template引数にするか，あるいはPIECE_EMPTYを返すことを求めるようにする
+| かのどちらかにしましょうか
+
      * 利きがある時に1つだけpieceを返す
      * ない時はPIECE_EMPTYを返す
      * @param P(template) 攻撃側

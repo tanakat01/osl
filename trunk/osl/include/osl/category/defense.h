@@ -11,7 +11,7 @@ namespace osl
   namespace category
   {
     /**
-     * 効きを付けて守る手
+     * 利きを付けて守る手
      */
     struct AddSupport : public TableProbabilityCategory
     {
@@ -26,10 +26,7 @@ namespace osl
     };
 
     /**
-     * 利きをつけて守る手
-     * 確率は escape を借りる 
-     * FIXME: 味方を守るのは AddSupport! に任せて
-     * 空白(と敵の駒?) を考える
+     * 空白などに利きをつけて守る手
      */
     struct AddEffectToLastEffect : public StandardProbabilityCategory
     {
