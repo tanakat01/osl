@@ -328,9 +328,12 @@ enum PtypeO{
   PTYPEO_MAX= 15,
 };
 
+#define NEW_PTYPEO(player,ptype) static_cast<PtypeO>(static_cast<int>(ptype)-(16&static_cast<int>(player)))
+
 static inline PtypeO newPtypeO(Player player,Ptype ptype){
   return static_cast<PtypeO>(static_cast<int>(ptype)-(16&static_cast<int>(player)));
 }
+
 
  static inline Player getOwner(PtypeO ptypeO){
    return static_cast<Player>(static_cast<int>(ptypeO)>>31);
@@ -338,6 +341,14 @@ static inline PtypeO newPtypeO(Player player,Ptype ptype){
 
  static inline Ptype getPtype(PtypeO ptypeO){
    return static_cast<Ptype>(static_cast<int>(ptypeO)& 15);
+ }
+
+ // promote不可のptypeを与えてはいけない．
+ static inline PtypeO promote(PtypeO ptypeO) {
+   assert(canPromote(getPtype(ptypeO)));
+   PtypeO ret=static_cast<PtypeO>(static_cast<int>(ptypeO)-8); 
+   assert(isPiece(getPtype(ret)));
+   return ret;
  }
 
 static const PtypeO PTYPEO_EMPTY=newPtypeO(BLACK,PTYPE_EMPTY);
