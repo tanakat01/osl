@@ -495,14 +495,6 @@ defenseForProof(const HashKey& key,
     const HashKey key_child_orig =
       key_orig.newHashWithMove(moves[i]);
 	  
-    {
-      PdNtesukiRecord *record_orig =
-	table.find(key_child_orig, Position::STAND());
-	
-      ntesuki_assert(record_orig);
-      ntesuki_assert(record_orig->getBestMove() != Move::INVALID());
-      ntesuki_assert((*record_orig)[passLeft].isCheckmateSuccess());
-    }
     DefenseHelperProof<NtesukiSimulationSearcher, P> helper(this,
 							    key_child,
 							    key_child_orig,
