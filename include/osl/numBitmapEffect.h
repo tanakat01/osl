@@ -475,9 +475,7 @@ namespace osl {
     //    void t4(Int2Type< 0 >){}
 
     template<Player P,Ptype Type,class Action>
-    void forEachEffect(Position pos,Action & action,
-		       Int2Type<P>,Int2Type<Type>){
-#if 0
+    void forEachEffect(Position pos,Action & action){
       unsigned int mask=getEffect(pos).getMask(PtypeFuns<Type>::indexNum);
       if(PtypeFuns<Type>::indexNum==1){
 	mask|=mask>>8;
@@ -489,9 +487,8 @@ namespace osl {
 	int num=bsf(mask);
 	mask &= ~(1<<num);
 	num+=32*PtypeFuns<Type>::indexNum;
-	action.doAction(state,state.getPieceOf(num),pos);
+	action.doAction(*this,getPieceOf(num),pos);
       }
-#endif
     }
   };
   template<class State,Player P,Ptype Type,class A>
