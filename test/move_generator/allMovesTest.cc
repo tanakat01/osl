@@ -76,7 +76,7 @@ void generateAllMovesTest::testMoveGen(){
   myStateTest(state1);
 }
 
-static void testMoveFile(const std::string& fileName){
+static void testMoveFile(const string& fileName){
   Record rec=CsaFile(fileName).getRecord();
   NumEffectState state(rec.getInitialState());
   const vector<osl::Move> moves=rec.getMoves();
@@ -102,7 +102,7 @@ void generateAllMovesTest::testMoveMember(){
   std::ifstream ifs("../data/kifdat/FILES");
   CPPUNIT_ASSERT(ifs);
   int i=0;
-  std::string fileName;
+  string fileName;
   while((ifs >> fileName) && ++i<100){
     if(fileName == "") break;
     testMoveFile("../data/kifdat/" + fileName);

@@ -6,8 +6,9 @@
 #include "osl/category/probTable.h"
 #include "osl/category/categoryTraits.h"
 
+#include "osl/stl/string.h"
+
 #include <algorithm>
-#include <string>
 #include <iostream>
 #include <cstdio>
 
@@ -16,7 +17,7 @@ osl::category::ProbTable<IndexMax>::
 ProbTable(const char *oslHome, const char *name)
 {
   filename[0] = '\0';
-  std::string path(oslHome);
+  string path(oslHome);
   path += "/data/category/";
   path += name;
   path += ".txt";

@@ -222,7 +222,7 @@ void pawnMaskStateTest::testDoUndoMoveFiles(){
   int count=100;
   if (isShortTest)
       count=10;
-  std::string fileName;
+  string fileName;
   while((ifs >> fileName) && (++i<count)) {
     if(fileName == "") 
 	break;

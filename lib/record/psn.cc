@@ -3,12 +3,12 @@
 #include "osl/record/psn.h"
 #include "osl/simpleState.h"
 
-std::string osl::record::psn::
+osl::string osl::record::psn::
 show(Position pos)
 {
   const int x = getX(pos);
   const int y = getY(pos);
-  std::string result = "XX";
+  osl::string result = "XX";
   result[0] = x + '0';
   result[1] = y + 'a' - 1;
   return result;
@@ -32,19 +32,19 @@ show(Ptype ptype)
   }
 }
 
-std::string osl::record::psn::
+osl::string osl::record::psn::
 show(Move m)
 {
   const Position from = getFrom(m);
   const Position to = getTo(m);
   if (isOffBoard(from))
   {
-    std::string result = "X*";
+    osl::string result = "X*";
     result[0] = show(getPtype(m));
     result += show(to);
     return result;
   }
-  std::string result = show(from);
+  osl::string result = show(from);
   result += show(to);
   if (getPromoteMask(m))
     result += '+';
@@ -53,7 +53,7 @@ show(Move m)
 
 
 osl::Move osl::record::psn::
-strToMove(const std::string& str, const SimpleState& s)
+strToMove(const osl::string& str, const SimpleState& s)
 {
   assert(str.size() >= 4);
   const Position to = strToPos(str.substr(2,2));
@@ -77,7 +77,7 @@ strToMove(const std::string& str, const SimpleState& s)
 }
 
 osl::Position osl::record::psn::
-strToPos(const std::string& str)
+strToPos(const osl::string& str)
 {
   assert(str.size() == 2);
   const int x = str[0] - '0';

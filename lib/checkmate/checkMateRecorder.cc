@@ -5,7 +5,7 @@
 #include "osl/checkmate/checkMoveList.h"
 #include "osl/checkmate/checkStack.h"
 #include "osl/simpleState.h"
-#include <string>
+#include "osl/stl/string.h"
 #include <iostream>
 #include <fstream>
 #include <signal.h>
@@ -60,10 +60,10 @@ namespace
        << "* root\n";
     return os;
   }
-  std::string makeHeader(int depth)
+  osl::string makeHeader(int depth)
   {
     assert(depth >= 0);
-    std::string header(depth+1, '*');
+    osl::string header(depth+1, '*');
     header += ' ';
     return header;
   }

@@ -43,16 +43,16 @@ namespace record
     // irs.save(this);
   }
   
-  void Record::setVersion(const std::string& str){
+  void Record::setVersion(const string& str){
     version=str;
   }
-  std::string Record::getVersion() const{
+  string Record::getVersion() const{
     return version;
   }
-  void Record::setPlayer(Player player,const std::string& str){
+  void Record::setPlayer(Player player,const string& str){
     playerNames[playerToIndex(player)]=str;
   }
-  std::string Record::getPlayer(Player player) const{
+  string Record::getPlayer(Player player) const{
     return playerNames[playerToIndex(player)];
   }
   void Record::setInitialState(const SimpleState& state){

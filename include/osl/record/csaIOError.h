@@ -4,7 +4,7 @@
 #define _CSAIOERROR_H
 
 #include <stdexcept>
-#include <string>
+#include "osl/stl/string.h"
 
 namespace osl
 {
@@ -12,7 +12,7 @@ namespace osl
   {
     struct CsaIOError : public std::runtime_error
     {
-      CsaIOError(const std::string& w) : std::runtime_error(w)
+      CsaIOError(const string& w) : std::runtime_error(w.c_str())
       {
       }
     };

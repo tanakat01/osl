@@ -349,7 +349,7 @@ void EscapeMovesTest::testBlocking(){
 }
 
 template<typename State>
-static void testMoveFile(const std::string& fileName){
+static void testMoveFile(const string& fileName){
   Record rec=CsaFile(fileName).getRecord();
   SimpleState state=rec.getInitialState();
   test_state_t neState(state);
@@ -431,7 +431,7 @@ void EscapeMovesTest::testMoveMember(){
   int count=100;
   if (isShortTest) 
       count=10;
-  std::string fileName;
+  string fileName;
   while((ifs >> fileName) && ++i<count){
     if (fileName == "") 
 	break;

@@ -95,7 +95,7 @@ void HashTest::testNotEqual()
 }
 
 
-static void testDiffFile(const std::string& fileName){
+static void testDiffFile(const string& fileName){
   Record rec=CsaFile(fileName).getRecord();
   SimpleHashState hState(rec.getInitialState());
   vector<osl::Move> moves=rec.getMoves();
@@ -131,7 +131,7 @@ void HashTest::testDiff(){
   std::ifstream ifs("../data/kifdat/FILES");
   CPPUNIT_ASSERT(ifs);
   int i=0;
-  std::string fileName;
+  string fileName;
   while((ifs >> fileName) && ++i<100){
     if(fileName == "") break;
     testDiffFile("../data/kifdat/" + fileName);
@@ -139,7 +139,7 @@ void HashTest::testDiff(){
 }
 
 /** 一試合分の局面をいれてもhash が衝突しない事を確かめるテスト */
-static void testHashUniqueness(const std::string& fileName){
+static void testHashUniqueness(const string& fileName){
   typedef std::map<HashKey, SimpleHashState*> map_t;
   map_t stateMap;
   
@@ -174,7 +174,7 @@ void HashTest::testHashUniqueness(){
   std::ifstream ifs("../data/kifdat/FILES");
   CPPUNIT_ASSERT(ifs);
   int i=0;
-  std::string fileName;
+  string fileName;
   while((ifs >> fileName) && ++i<100){
     if(fileName == "") 
       break;
@@ -190,7 +190,7 @@ void HashTest::testDoUndoMove(){
   int count=100;
   if (isShortTest)
     count=10;
-  std::string fileName;
+  string fileName;
   while((ifs >> fileName) && (++i<count)) {
     if(fileName == "") 
       break;
