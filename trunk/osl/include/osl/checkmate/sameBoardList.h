@@ -65,8 +65,16 @@ namespace osl
 	static stat::Ratio ratioDom("SameBoardList: disproof by dominance");
 	static stat::Ratio ratio("SameBoardList: proof by sim");
 #endif
+#if 0
 	// key の方が record より詰みにくい
-	assert(! record.isVisited);
+	if (record.isVisited)	// わざわざ持駒を少なくした
+	{
+	  finalByDominance = &record;
+	  proofLL = LOOP_DETECTION_PROOF;
+	  disProofUL = 0;
+	  return;
+	}
+#endif
 	const unsigned int p = getProof(record.proofDisProof);
 	const unsigned int d = getDisProof(record.proofDisProof);
 #ifdef SAMEBOARDLIST_STAT
@@ -101,7 +109,6 @@ namespace osl
 	static stat::Ratio ratio("SameBoardList: disproof by sim");
 #endif	
 	// key の方が record より詰みやすい
-	assert(! record.isVisited);
 	const unsigned int p = getProof(record.proofDisProof);
 	const unsigned int d = getDisProof(record.proofDisProof);
 #ifdef SAMEBOARDLIST_STAT
@@ -146,9 +153,9 @@ namespace osl
 	    if (finalByDominance)
 	      break;
 	  }
-	  else if (p->proofDisProof == LoopDetection)
+	  else if (p->proofDisProof == LoopDetection) // TODO: simulation
 	    continue;
-	  else if (p->isVisited)
+	  else if (p->isVisited) // TODO: remove
 	    continue;
 	  else if (p->blackStand.template hasMoreThan<Attacker>(blackStand))
 	  {
@@ -186,7 +193,7 @@ namespace osl
 	  assert(proofLL > PROOF_LIMIT);
 	  result->proofDisProof = makeProofDisProof(proofLL, disProofUL);
 	  result->finalByDominance = finalByDominance;
-	  result->bestMove = 0;
+	  result->bestMove = finalByDominance->bestMove;
 	  return result;
 	}
 	assert(proofLL);

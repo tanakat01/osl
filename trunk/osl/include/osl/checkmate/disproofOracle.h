@@ -26,6 +26,7 @@ namespace osl
 			&& guide->hasBestMove())
 		     || (guide->isVisited)
 		     || (guide->proofDisProof == NoEscape)
+		     || (guide->proofDisProof == LoopDetection)
 		     || (guide->dump(), 0));
       }
       Move oracle() 
@@ -48,6 +49,7 @@ namespace osl
       {
 	check_assert((!guide) 
 		     || (isCheckmateFail(guide->proofDisProof)
+		     || (guide->isVisited)
 			 || (g->dump(), 0)));
       }
       
@@ -65,7 +67,11 @@ namespace osl
 	  if (p->move == attack)
 	  {
 	    check_assert(p->record || (guide->dump(), 0));
-	    check_assert(isCheckmateFail(p->record->proofDisProof)
+	    if (isCheckmateFail(p->record->proofDisProof)
+		&& (! p->record->hasBestMove()))
+	      break;		// TODO: SafeMoveFilter ?
+	    check_assert((isCheckmateFail(p->record->proofDisProof)
+			  && p->record->hasBestMove())
 			 || (p->record->proofDisProof == NoEscape)
 			 || (p->record->isVisited)
 			 || (guide->dump(), 0));

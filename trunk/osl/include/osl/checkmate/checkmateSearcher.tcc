@@ -11,6 +11,7 @@
 #include "osl/checkmate/libertyEstimator.h"
 #include "osl/checkmate/pieceCost.h"
 #include "osl/checkmate/oracleProver.h"
+#include "osl/checkmate/oracleDisprover.h"
 #include "osl/applyMove.h"
 #ifdef CHECKMATE_DEBUG
 #  include "osl/stat/ratio.h"
@@ -182,25 +183,43 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     check_assert(! isFinal(record->proofDisProof));
     check_assert(! (getProof(record->proofDisProof) >= proofLimit));
     check_assert(! (getDisProof(record->proofDisProof) >= disProofLimit));
-    if (record->proofSimulationAvailable)
+    if (record->proofSimulation)
     {
 #ifdef CHECKMATE_DEBUG
       static stat::Ratio ratio("proofByPropagatedSimulation (attack)");
 #endif
-      ProofOracleAttack oracle(record->proofSimulationAvailable);
+      ProofOracleAttack oracle(record->proofSimulation);
       assert(oracle.isValid());
       typedef OracleProver<State,Table> prover_t;
       prover_t prover(table);
       Move checkMove;
-      const bool result = prover.template proofWin<P>
-	(*state, oracle, checkMove, record->distance-1);
+      prover.template proofWin<P>(*state, oracle, checkMove, record->distance-1);
 #ifdef CHECKMATE_DEBUG
-      ratio.add(result);
+      ratio.add(isFinal(record->proofDisProof));
 #endif      
-      if (result)
+      if (isFinal(record->proofDisProof))
 	return;
-      record->proofSimulationAvailable = 0;
+      record->proofSimulation = 0;
     }
+#if 0
+    if (record->disproofSimulation)
+    {
+#ifdef CHECKMATE_DEBUG
+      static stat::Ratio ratio("disproofByPropagatedSimulation (attack)");
+#endif
+      DisproofOracleAttack oracle(record->disproofSimulation);
+      assert(oracle.isValid());
+      typedef OracleDisprover<State,Table> disprover_t;
+      disprover_t disprover(table);
+      disprover.template proofNoCheckmate<P>(*state, oracle, record->distance-1);
+#ifdef CHECKMATE_DEBUG
+      ratio.add(isFinal(record->proofDisProof));
+#endif      
+      if (isFinal(record->proofDisProof))
+	return;
+      record->disproofSimulation = 0;
+    }
+#endif
   }
   check_assert(! record->needMoveGeneration());
   check_assert(! record->isVisited);
@@ -379,12 +398,12 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     check_assert(! (getProof(record->proofDisProof)>proofLimit));
     check_assert(! (getDisProof(record->proofDisProof)>disProofLimit));
 
-    if (record->proofSimulationAvailable)
+    if (record->proofSimulation)
     {
 #ifdef CHECKMATE_DEBUG
       static stat::Ratio ratio("proofByPropagatedSimulation (defense)");
 #endif
-      ProofOracleDefense oracle(record->proofSimulationAvailable);
+      ProofOracleDefense oracle(record->proofSimulation);
       assert(oracle.isValid());
       typedef OracleProver<State,Table> prover_t;
       prover_t prover(table);
@@ -395,8 +414,29 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 #endif      
       if (isFinal(record->proofDisProof))
 	return;
-      record->proofSimulationAvailable = 0;
+      record->proofSimulation = 0;
     }
+#if 0
+    if (record->disproofSimulation)
+    {
+#ifdef CHECKMATE_DEBUG
+      static stat::Ratio ratio("disproofByPropagatedSimulation (defense)");
+#endif
+      DisproofOracleDefense oracle(record->disproofSimulation);
+      assert(oracle.isValid());
+      typedef OracleDisprover<State,Table> disprover_t;
+      disprover_t prover(table);
+      Move escapeMove;
+      prover.template proofEscape<P>
+	(*state, oracle, escapeMove, record->parent->bestMove->move, record->distance-1);
+#ifdef CHECKMATE_DEBUG
+      ratio.add(isFinal(record->proofDisProof));
+#endif      
+      if (isFinal(record->proofDisProof))
+	return;
+      record->disproofSimulation = 0;
+    }
+#endif
   }
   check_assert(! record->needMoveGeneration());
   record->isVisited = true;
@@ -545,6 +585,7 @@ hasCheckmateMove(State& s, size_t searchNodeLimit, Move& bestMove, int distance)
   check_assert(s.getTurn()==P);
   assert(nodeCount == 0);
   state = &s;
+  CheckMateRecorder::setState(state);
 
   CheckHashRecord *record = table.find(state->getHash());
   if (record)
@@ -612,6 +653,7 @@ hasEscapeMove(State& s, size_t searchNodeLimit, Move lastMove, int distance)
   assert(s.getTurn()==alt(P));
   assert(nodeCount == 0);
   state = &s;
+  CheckMateRecorder::setState(state);
   check_assert(state->hasEffectBy(P,(*state).template getKingPosition<PlayerTraits<P>::opponent>()));
 
   CheckHashRecord *record = table.find(state->getHash());

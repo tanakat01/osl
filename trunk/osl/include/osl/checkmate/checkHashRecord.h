@@ -49,7 +49,7 @@ namespace osl
       /** 同じ盤面(持駒が違う)のリスト */
       SameBoardList *sameBoards;
       /** sameBoards のどれかが解けたので，simulation を試す価値がある */
-      CheckHashRecord *proofSimulationAvailable, *disProofSimulationAvailable;
+      CheckHashRecord *proofSimulation, *disproofSimulation;
       /** 現在の局面の持駒 */
       PieceStand blackStand;
       /** root からの最短パスの距離 */
@@ -71,7 +71,7 @@ namespace osl
       CheckHashRecord() 
 	: proofDisProof(initialProofDisProof()), bestResultInSolved(BottomPdp), 
 	  bestMove(0), parent(0), finalByDominance(0), sameBoards(0),
-	  proofSimulationAvailable(0), disProofSimulationAvailable(0),
+	  proofSimulation(0), disproofSimulation(0),
 	  distance(0), isConfluence(false),
 	  useMaxInsteadOfSum(false), isVisited(false)
       {
@@ -190,7 +190,8 @@ namespace osl
       {
 	check_assert(std::find(moves.begin(), moves.end(), move) != moves.end());
 	check_assert(isFinal(pdp));
-	check_assert(isFinal(move.record->proofDisProof));
+	check_assert(isFinal(move.record->proofDisProof)
+		     || (isAttack && move.record->isVisited && (pdp==LoopDetection)));
 	if (isAttack)
 	  updateBestResultInSolvedAttack(pdp);
 	else

@@ -2,14 +2,15 @@
  */
 #include "osl/checkmate/oracleProver.h"
 #include "osl/checkmate/dualCheckMateSearcher.h"
-#include "osl/hashEffectState.h"
 #include "osl/record/csaString.h"
+#include "osl/hashEffectState.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
-class oracleProverTest : public CppUnit::TestFixture {
-  CPPUNIT_TEST_SUITE(oracleProverTest);
+class OracleProverTest : public CppUnit::TestFixture 
+{
+  CPPUNIT_TEST_SUITE(OracleProverTest);
   CPPUNIT_TEST(testDistance);
   CPPUNIT_TEST(testNoCheck);
   CPPUNIT_TEST(testCheck);
@@ -17,8 +18,12 @@ class oracleProverTest : public CppUnit::TestFixture {
   CPPUNIT_TEST(testPawnCheckMate);
   CPPUNIT_TEST(testPawnCheckMateLose);
   CPPUNIT_TEST(testAdjustMove);
+  CPPUNIT_TEST(testInvalidDefense);
+  CPPUNIT_TEST(testInvalidDefenseLose);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testInvalidDefense();
+  void testInvalidDefenseLose();
   void testDistance();
   void testAdjustMove();
   void testNoCheck();
@@ -27,10 +32,172 @@ public:
   void testPawnCheckMateLose();
   void testCheckAfterAttack();
 };
-CPPUNIT_TEST_SUITE_REGISTRATION(oracleProverTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(OracleProverTest);
 
 using namespace osl;
 using namespace osl::checkmate;
+
+void OracleProverTest::testInvalidDefense()
+{
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -KE-OU\n"
+    "P2 *  *  *  *  *  *  * -KA-KY\n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KE\n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  HashEffectState hState(state);
+  DualCheckMateSearcher<HashEffectState> checker;
+  Move checkMove;
+  const bool checkmate = checker.isWinningState<BLACK>(10, hState, checkMove);
+  CPPUNIT_ASSERT_EQUAL(true, checkmate);
+  const Move m23KE = newDrop(newPosition(2,3),KNIGHT,BLACK);
+  CPPUNIT_ASSERT_EQUAL(m23KE, checkMove);
+
+  SimpleState state2=CsaString(
+    "P1 *  *  *  *  *  *  * -KE-OU\n"
+    "P2 *  *  *  *  *  * -FU-KA-KY\n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KE\n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  HashEffectState hState2(state2);
+  CheckHashTable& table = checker.getTableBlack();
+  OracleProver<HashEffectState,CheckHashTable> prover(table);
+  const CheckHashRecord *record = table.find(hState.getHash());
+  ProofOracleAttack oracle(record);
+
+  const bool result2 = prover.proofWinSlow(hState2, oracle, checkMove);
+  CPPUNIT_ASSERT_EQUAL(true, result2);
+  CPPUNIT_ASSERT_EQUAL(m23KE, checkMove);
+
+  // さっきと違って -2223FU と取れるが無効. SafeMoveFilter が入れば解決?
+  SimpleState state3=CsaString(
+    "P1 *  *  *  *  *  *  * -KE-OU\n"
+    "P2 *  *  *  *  *  * -FU-FU-KY\n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  * +KA *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KE\n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  HashEffectState hState3(state3);
+
+  const bool result3 = prover.proofWinSlow(hState3, oracle, checkMove);
+  CPPUNIT_ASSERT_EQUAL(true, result3);
+  CPPUNIT_ASSERT_EQUAL(m23KE, checkMove);
+
+  SimpleState state4=CsaString(
+    "P1 *  *  *  *  *  *  * -KE-OU\n"
+    "P2 *  *  *  *  *  * -FU-FU-KY\n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  * +HI *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KE\n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  HashEffectState hState4(state4);
+
+  const bool result4 = prover.proofWinSlow(hState4, oracle, checkMove);
+  CPPUNIT_ASSERT_EQUAL(false, result4);
+}
+
+void OracleProverTest::testInvalidDefenseLose()
+{
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -KE-OU\n"
+    "P2 *  *  *  *  *  *  * -KA-KY\n"
+    "P3 *  *  *  *  *  *  * +KE * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P-00AL\n"
+    "-\n").getInitialState();
+  HashEffectState hState(state);
+  DualCheckMateSearcher<HashEffectState> checker;
+  const Move lastMove = newDrop(newPosition(2,3),KNIGHT,BLACK);
+  const bool checkmate = checker.isLosingState<WHITE>(10, hState, lastMove);
+  CPPUNIT_ASSERT_EQUAL(true, checkmate);
+
+  SimpleState state2=CsaString(
+    "P1 *  *  *  *  *  *  * -KE-OU\n"
+    "P2 *  *  *  *  *  * -FU-KA-KY\n"
+    "P3 *  *  *  *  *  *  * +KE * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P-00AL\n"
+    "-\n").getInitialState();
+  HashEffectState hState2(state2);
+  CheckHashTable& table = checker.getTableBlack();
+  OracleProver<HashEffectState,CheckHashTable> prover(table);
+  const CheckHashRecord *record = table.find(hState.getHash());
+  ProofOracleDefense oracle(record);
+
+  const bool result2 = prover.proofLoseSlow(hState2, oracle, lastMove);
+  CPPUNIT_ASSERT_EQUAL(true, result2);
+
+  // さっきと違って -2223FU と取れるが無効. SafeMoveFilter が入れば解決?
+  SimpleState state3=CsaString(
+    "P1 *  *  *  *  *  *  * -KE-OU\n"
+    "P2 *  *  *  *  *  * -FU-FU-KY\n"
+    "P3 *  *  *  *  *  *  * +KE * \n"
+    "P4 *  *  *  *  * +KA *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P-00AL\n"
+    "-\n").getInitialState();
+  HashEffectState hState3(state3);
+
+  const bool result3 = prover.proofLoseSlow(hState3, oracle, lastMove);
+  CPPUNIT_ASSERT_EQUAL(true, result3);
+
+  SimpleState state4=CsaString(
+    "P1 *  *  *  *  *  *  * -KE-OU\n"
+    "P2 *  *  *  *  *  * -FU-FU-KY\n"
+    "P3 *  *  *  *  *  *  * +KE * \n"
+    "P4 *  *  *  *  * +HI *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P-00AL\n"
+    "-\n").getInitialState();
+  HashEffectState hState4(state4);
+
+  const bool result4 = prover.proofLoseSlow(hState4, oracle, lastMove);
+  CPPUNIT_ASSERT_EQUAL(false, result4);
+}
 
 static SimpleState state=CsaString(
     "P1+NY+TO *  *  *  * -OU-KE-KY\n"
@@ -48,7 +215,7 @@ static SimpleState state=CsaString(
     "-\n").getInitialState();
 static HashEffectState hState((NumEffectState(state)));
 
-void oracleProverTest::testDistance()
+void OracleProverTest::testDistance()
 {
   // bug 35
   SimpleState state=CsaString(
@@ -105,7 +272,7 @@ void oracleProverTest::testDistance()
   CPPUNIT_ASSERT_EQUAL(distanceSimilar+1, static_cast<int>(recordSimilar->distance));
 }
 
-void oracleProverTest::testAdjustMove()
+void OracleProverTest::testAdjustMove()
 {
   const Move m1 = 
     newMove(newPosition(8,9),newPosition(7,9),KING,PTYPE_EMPTY,false,BLACK);
@@ -190,7 +357,7 @@ void oracleProverTest::testAdjustMove()
   CPPUNIT_ASSERT_EQUAL(getPtype(checkMateMove), getPtype(checkMateMove2));
 }
 
-void oracleProverTest::testNoCheck()
+void OracleProverTest::testNoCheck()
 {
 #if 0
   CheckHashTable table(WHITE);
@@ -203,7 +370,7 @@ void oracleProverTest::testNoCheck()
 #endif
 }
 
-void oracleProverTest::testCheck()
+void OracleProverTest::testCheck()
 {
   DualCheckMateSearcher<HashEffectState> checker;
   CheckHashTable& table = checker.getTableWhite();
@@ -245,7 +412,7 @@ void oracleProverTest::testCheck()
   }
 }
 
-void oracleProverTest::testPawnCheckMate()
+void OracleProverTest::testPawnCheckMate()
 {
   SimpleState state=CsaString(
     "P1+NY+TO *  *  *  * -OU-KE-KY\n"
@@ -291,7 +458,7 @@ void oracleProverTest::testPawnCheckMate()
   CPPUNIT_ASSERT_EQUAL(false, prover.proofWinSlow(hState, oracle, bestMove));
 }
 
-void oracleProverTest::testPawnCheckMateLose()
+void OracleProverTest::testPawnCheckMateLose()
 {
   SimpleState state=CsaString(
     "P1 *  *  *  *  *  *  * -KE * \n"
@@ -336,7 +503,7 @@ void oracleProverTest::testPawnCheckMateLose()
   CPPUNIT_ASSERT_EQUAL(false, prover.proofLoseSlow(hStateNoEscape, oracle, lastMove));
 }
 
-void oracleProverTest::testCheckAfterAttack()
+void OracleProverTest::testCheckAfterAttack()
 {
   SimpleState state=CsaString(
     "P1+NY+TO *  *  *  * -OU-KE-KY\n"

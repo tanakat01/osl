@@ -28,7 +28,11 @@ namespace osl
       {
       }
     };
-    typedef FixedCapacityVector<CheckStackEntry,512> CheckStack;
+    class CheckStack : public FixedCapacityVector<CheckStackEntry,512> 
+    {
+    public:
+      const_iterator *find();
+    };
 
     std::ostream& operator<<(std::ostream& os, const CheckStack& s);
     std::ostream& operator<<(std::ostream& os, const CheckStackEntry& e);

@@ -77,6 +77,7 @@ proofNoCheckmate(State& state, DisproofOracleAttack oracle, int distance)
   }
 #endif
   this->state = &state;
+  CheckMateRecorder::setState(&state);
   CheckHashRecord *record = table.find(state.getHash());
   if (! record)
   {
@@ -110,6 +111,7 @@ proofEscape(State& state, DisproofOracleDefense oracle,
   }
 #endif
   this->state = &state;
+  CheckMateRecorder::setState(&state);
   CheckHashRecord *record = table.find(state.getHash());
   if (! record)
   {
@@ -178,9 +180,6 @@ examine_moves:
     check_assert(getPlayer(p->move) == P);
     if (! record->filter.isTarget(p->flags)) // 不成など
       continue;
-    DisproofOracleDefense newOracle = oracle.expandOracle(p->move);
-    if (! newOracle.isValid())
-      return;
     if (! p->record)
     {
       const HashKey& newKey 
@@ -192,6 +191,9 @@ examine_moves:
       record->addToSolvedInAttack(*p, LoopDetection);
       continue;
     }
+    DisproofOracleDefense newOracle = oracle.expandOracle(p->move);
+    if (! newOracle.isValid())
+      return;
     OracleDisproverDefense<P,OracleDisprover> 
       oracleDisprover(this, p->record, newOracle);
     CheckMateRecorder::setNextMove(&*p);
@@ -321,10 +323,9 @@ defense(CheckHashRecord *record, DisproofOracleDefense oracle)
     return;
   }
 
-  DisproofOracleAttack newOracle = oracle.expandOracle();
-  if (! newOracle.isValid())
+  if (! oracle.guide->hasBestMove()) // LoopDetection のはずだった場合など
     return;
-  Move escapeMove = oracle.oracle();
+  Move escapeMove = oracle.guide->getBestMove()->move;
   check_assert(getPlayer(escapeMove) == alt(P));
   setCapturePtype(escapeMove, 
 		  getPtype(state->getPieceOnBoard(getTo(escapeMove))));
@@ -368,15 +369,21 @@ defense(CheckHashRecord *record, DisproofOracleDefense oracle)
     record->proofDisProof = LoopDetection;
     return;
   }
-  
-  OracleDisproverAttack<P,OracleDisprover> 
-    oracleDisprover(this, record->getBestMove()->record, newOracle);
-  CheckMateRecorder::setNextMove(&*record->getBestMove());
-  ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(*state, escapeMove,oracleDisprover);
+
   const ProofDisProof& pdp = record->getBestMove()->record->proofDisProof;
+  if (! isFinal(pdp))
+  {
+    DisproofOracleAttack newOracle = oracle.expandOracle();
+    check_assert(newOracle.isValid());
+  
+    OracleDisproverAttack<P,OracleDisprover> 
+      oracleDisprover(this, record->getBestMove()->record, newOracle);
+    CheckMateRecorder::setNextMove(&*record->getBestMove());
+    ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(*state, escapeMove,oracleDisprover);
+  }
   if (isCheckmateFail(pdp))
   {
-    record->proofDisProof = NoCheckMate;
+    record->proofDisProof = pdp;
     return;
   }
   if (addOneMove)
