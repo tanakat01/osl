@@ -271,7 +271,8 @@ SearchRecorder::recordTopLevelHighFail(const MoveLogProb& best_move, int last_f)
 void osl::search::
 SearchRecorder::startSearch(int limit) const
 {
-  stream() << "\nnew search\n";
+  stream() << "\nnew search: limit " << limit 
+	   << ", log " << recorder->log_margin << "\n";
   recorder->initial_limit = limit;
   CountRecorder::startSearch(limit);
 }

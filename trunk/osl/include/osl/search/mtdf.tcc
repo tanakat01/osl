@@ -129,6 +129,9 @@ computeBestMoveOfPlayer(int limit)
   }
   assert(threshold % 2);
   base_t::recorder.startSearch(limit);
+  if (base_t::table->isVerbose())
+    std::cerr << "threshold " << threshold << "\n";
+
   SimpleHashRecord *record_in_table
     = base_t::table->allocate(state.getHash(), limit);
   SimpleHashRecord *record = record_in_table;
