@@ -39,3 +39,11 @@ void hashTest::testDiff(){
     testDiffFile("./kifdat/" + fileName);
   }
 }
+#ifdef MAIN
+int main(int ac,char **ag){
+  CppUnit::TextTestRunner runner;
+  runner.addTest( hashTest::suite());
+  runner.run();
+  return 0;
+}
+#endif

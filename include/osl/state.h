@@ -589,6 +589,7 @@ namespace osl{
     
     return ret;
   }
+
   template<typename Xmask, typename Trail>
     template <class T,class F>
     inline T SimpleState<Xmask,Trail>::doUndoMove(F func,Move move){
@@ -638,6 +639,54 @@ namespace osl{
     }
   }
   
+  template<typename State>
+  void doMoveFun(State & state,Move move){
+    Position from=getFrom(move);
+    Position to=getTo(move);
+    if(from==OFFBOARD){
+      state.doPutMove(to,getPtype(move));
+    }
+    else{
+      Piece p1=state.getPieceAt(to);
+      if(p1 != PIECE_EMPTY){
+	state.doCaptureMove(from,to,p1,getPromoteMask(move));
+      }
+      else{
+	state.doSimpleMove(from,to,getPromoteMask(move));
+      }
+    }
+    state.setTurn(alt(state.getTurn()));
+  }
+  template<typename Xmask, typename Trail>
+    inline void SimpleState<Xmask,Trail>::doMove(Move move){
+    doMoveFun(*this,move);
+  }
+
+  template<typename State>
+  void undoMoveFun(State & state,Move move){
+    state.setTurn(alt(state.getTurn()));
+    Position from=getFrom(move);
+    Position to=getTo(move);
+    if(from==OFFBOARD){
+      state.undoPutMove(to,getPtype(move));
+    }
+    else{
+      Ptype capturePtype=getCapturePtype(move);
+      if(capturePtype!=PTYPE_EMPTY){
+	state.undoCaptureMove(from,to,capturePtype,getPromoteMask(move));
+      }
+      else{
+	state.undoSimpleMove(from,to,getPromoteMask(move));
+      }
+    }
+  }
+
+  template<typename Xmask, typename Trail>
+    inline void SimpleState<Xmask,Trail>::undoMove(Move move){
+    undoMoveFun(*this,move);
+  }
+
+#if 0
   template<typename Xmask, typename Trail>
     inline void SimpleState<Xmask,Trail>::doMove(Move move){
     Position from=getFrom(move);
@@ -674,7 +723,8 @@ namespace osl{
       }
     }
   }
-  
+#endif  
+
   template<typename Xmask, typename Trail>
     inline void SimpleState<Xmask,Trail>::doPutMove(Position to,Ptype ptype){
     int numIndex=ptypeTable.getIndex(ptype);

@@ -33,8 +33,8 @@ namespace osl{
       v[2]=(unsigned int)random();
     }
     friend std::ostream& operator<<(std::ostream& os,const HashKey& h){
-      return os << std::hex << std::setfill('0') << std::setw(8) <<
-	h.v[0] << ':' << h.v[1] << ':' << h.v[2];
+      return os << std::setbase(16) << std::setfill('0') << std::setw(8) <<
+	h.v[0] << ':' << h.v[1] << ':' << h.v[2] << std::setbase(10);
     }
     friend bool operator==(const HashKey& h1,const HashKey& h2){
       if(h1.v[1]!=h2.v[1]) return false;
@@ -65,6 +65,26 @@ namespace osl{
       h1.v[2]-=h2.v[2];
       return h1;
     }
+    template<typename State>
+    static HashKey calcHash(State const& state){
+      HashKey v(0,0,0);
+      for(int num=0;num<40;num++){
+	if(state.getOffBoardMask(0).isSet(num)){
+	  hashGenTable.addHashKey(v,OFFBOARD,
+				  newPtypeO(BLACK,numTable.getPtype(num)));
+	}
+	else if(state.getOffBoardMask(1).isSet(num)){
+	  hashGenTable.addHashKey(v,OFFBOARD,
+				  newPtypeO(WHITE,numTable.getPtype(num)));
+	}
+	else{
+	  Piece p=state.getPieceOf(num);
+	  //	PtypeO ptypeo=getPtypeO(p);
+	  hashGenTable.addHashKey(v,getPosition(p),getPtypeO(p));
+	}
+      }
+      return v;
+    }
   };
   class HashGenTable{
     HashKey hashKey[POSITION_SIZE][PTYPEO_SIZE];
@@ -87,26 +107,6 @@ namespace osl{
   };
   extern const HashGenTable hashGenTable;
 
-  template<typename State,typename HashT>
-    HashT calculateHash(State const& state,Type2Type<HashT>){
-    HashT v(0,0,0);
-    for(int num=0;num<40;num++){
-      if(state.getOffBoardMask(0).isSet(num)){
-	hashGenTable.addHashKey(v,OFFBOARD,
-				newPtypeO(BLACK,numTable.getPtype(num)));
-      }
-      else if(state.getOffBoardMask(1).isSet(num)){
-	hashGenTable.addHashKey(v,OFFBOARD,
-				newPtypeO(WHITE,numTable.getPtype(num)));
-      }
-      else{
-	Piece p=state.getPieceOf(num);
-	//	PtypeO ptypeo=getPtypeO(p);
-	hashGenTable.addHashKey(v,getPosition(p),getPtypeO(p));
-      }
-    }
-    return v;
-  }
 
   template<class State,class HashT>
   class HashState : public State{
@@ -128,7 +128,7 @@ namespace osl{
   public:
     //    explicit HashState();
     explicit HashState(State const& state) :State(state){
-      hash=calculateHash(*this,Type2Type<HashT>());
+      hash=HashT::calcHash(*this);
     }
     virtual ~HashState(){}
     // move methods
@@ -181,40 +181,8 @@ namespace osl{
       hashGenTable.subHashKey(hash,to,getPtypeO(p0));
       hashGenTable.addHashKey(hash,from,getPtypeO(oldPiece));
     }
-    void doMove(Move move){
-      Position from=getFrom(move);
-      Position to=getTo(move);
-      if(from==OFFBOARD){
-	doPutMove(to,getPtype(move));
-      }
-      else{
-	Piece p1=getPieceAt(to);
-	if(p1 != PIECE_EMPTY){
-	  doCaptureMove(from,to,p1,getPromoteMask(move));
-	}
-	else{
-	  doSimpleMove(from,to,getPromoteMask(move));
-	}
-      }
-      setTurn(alt(getTurn()));
-    }
-    void undoMove(Move move){
-      setTurn(alt(getTurn()));
-      Position from=getFrom(move);
-      Position to=getTo(move);
-      if(from==OFFBOARD){
-	undoPutMove(to,getPtype(move));
-      }
-      else{
-	Ptype capturePtype=getCapturePtype(move);
-	if(capturePtype!=PTYPE_EMPTY){
-	  undoCaptureMove(from,to,capturePtype,getPromoteMask(move));
-	}
-	else{
-	  undoSimpleMove(from,to,getPromoteMask(move));
-	}
-      }
-    }
+    void doMove(Move move){ doMoveFun(*this,move);  }
+    void undoMove(Move move){ undoMoveFun(*this,move);  }
     template <class T,class F>
     T doUndoSimpleMove(F func,Position from, Position to, int promoteMask);
     template <class T,class F>
@@ -226,7 +194,7 @@ namespace osl{
     HashT getHash() const{ return hash;}
     bool isConsistent(bool showError=true) const{
       if(!State::isConsistent(showError)) return false;
-      if(hash != calculateHash(*this,Type2Type<HashT>())){
+      if(hash != HashT::calcHash(*this)){
 	if(showError) std::cout << "hash missmatch" << std::endl;
 	return false;
       }

@@ -60,6 +60,9 @@ mytest: $(OBJS) $(OSL_LIB_DIR)/libosl.a
 stateTest: stateTest.cc
 	$(CXX) $(CXXFLAGS) -DMAIN -o $@ stateTest.cc $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
 
+hashTest: hashTest.cc ../lib/libosl.a
+	$(CXX) $(CXXFLAGS) -DMAIN -o $@ hashTest.cc $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
+
 evalTest: evalTest.cc ../lib/libosl.a
 	$(CXX) $(CXXFLAGS) -DMAIN -o $@ evalTest.cc $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
 
