@@ -13,6 +13,9 @@ namespace osl
    * HashKeyのクラス
    * とりあえず96bitでやってみる?
    * 現在 デバッグのために128bit に
+   *
+   * EXTRA_HASH_KEY は HashKey128 というクラスを作って，素の HashKey を二つ持たせると
+   * コードを汚さずにすむし簡単
    */
   class HashKey{
   private:
