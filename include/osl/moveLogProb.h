@@ -18,8 +18,8 @@ namespace osl
 
     void setLogProb(int l)  { logProb=l; }
     /** 
-     * logProb $B$r?t;z>e:GDc(B l $B$K$9$k(B
-     * $B3NN($H$7$F$O!$9b$9$.$k3NN($N>l9g!$(Bl $B$KJd@5$9$k(B
+     * logProb дЄ┐Ї╗·╛х║╟─у l д╦д╣ды
+     * │╬╬ид╚д╖д╞д╧бд╣тд╣доды│╬╬ид╬╛ь╣чбдl д╦╩ф└╡д╣ды
      */
     void setLogProbAtLeast(int l)  
     { 
@@ -27,8 +27,8 @@ namespace osl
 	setLogProb(l);
     }
     /** 
-     * logProb $B$r?t;z>e:G9b(B l $B$K$9$k(B
-     * $B3NN($H$7$F$O!$Dc$9$.$k3NN($N>l9g!$(Bl $B$KJd@5$9$k(B
+     * logProb дЄ┐Ї╗·╛х║╟╣т l д╦д╣ды
+     * │╬╬ид╚д╖д╞д╧бд─уд╣доды│╬╬ид╬╛ь╣чбдl д╦╩ф└╡д╣ды
      */
     void setLogProbAtMost(int l)  
     { 
