@@ -7,7 +7,10 @@
 namespace osl
 {
   class Move;
-  class SimpleState;
+  namespace state
+  {
+    class SimpleState;
+  }
   namespace game_playing
   {
     class TimeKeeper;
@@ -23,7 +26,7 @@ namespace osl
       ~CsaLogger();
 
       void init(const char *black, const char *white,
-		const SimpleState& state);
+		const state::SimpleState& state);
       void pushMove(const Move& move, int seconds);
       void popMove();
       void showTimeLeft(const TimeKeeper&);

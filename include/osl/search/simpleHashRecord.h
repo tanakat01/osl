@@ -4,10 +4,10 @@
 #define _SEARCH_SIMPLEHASHRECORD_H
 
 #include "osl/search/quiescenceRecord.h"
-#include "osl/moveLogProb.h"
-#include "osl/moveLogProbSet.h"
-#include "osl/evalTraits.h"
+#include "osl/container/moveLogProbSet.h"
+#include "osl/eval/evalTraits.h"
 #include "osl/category/categoryFlags.h"
+#include "osl/moveLogProb.h"
 #include <cassert>
 
 namespace osl
@@ -106,7 +106,7 @@ namespace osl
 	  return;
 	if ((! this->bestMove.validMove())
 	    || (! hasLowerBound(0))
-	    || betterThan(P, value, lowerBound))
+	    || eval::betterThan(P, value, lowerBound))
 	  this->bestMove= bestMove;
 	lowerLimit = limit;
 	lowerBound = value;
@@ -122,7 +122,7 @@ namespace osl
 	  return;
 	if ((! this->bestMove.validMove())
 	    || (! hasUpperBound(0))
-	    || betterThan(P, upperBound , value))
+	    || eval::betterThan(P, upperBound , value))
 	  this->bestMove= bestMove;
 	upperLimit = limit;
 	upperBound = value;
@@ -139,7 +139,7 @@ namespace osl
       template <bool PreferLowerBound>
       void makeConsistent(Player P)
       {
-	if (! betterThan(P, lowerBound, upperBound))
+	if (! eval::betterThan(P, lowerBound, upperBound))
 	  return;
 	if ((upperLimit < lowerLimit)
 	    || (PreferLowerBound && (upperLimit == lowerLimit)))

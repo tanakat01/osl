@@ -3,7 +3,6 @@
 #ifndef _ATTACK_DEFENCE_AROUND_KING_CAT_H
 #define _ATTACK_DEFENCE_AROUND_KING_CAT_H
 
-#include "osl/simpleState.h"
 #include "osl/direction.h"
 #include "osl/neighboring25.h"
 #include "osl/category/categoryTraits.h"

@@ -2,8 +2,8 @@
 #include "osl/record/csa.h"
 #include "osl/stl/vector.h"
 #include "osl/record/csaString.h"
-#include "osl/simpleState.h"
-#include "osl/doUndoMoveLock.h"
+#include "osl/state/simpleState.h"
+#include "osl/apply_move/doUndoMoveLock.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

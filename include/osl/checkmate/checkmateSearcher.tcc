@@ -18,7 +18,7 @@
 #include "osl/checkmate/defenseSimulation.h"
 #include "osl/checkmate/defenseSimulation.tcc"
 #include "osl/checkmate/pawnCheckmateMoves.h"
-#include "osl/applyMoveWithPath.h"
+#include "osl/apply_move/applyMoveWithPath.h"
 #ifdef CHECKMATE_DEBUG
 #  include "osl/stat/ratio.h"
 #endif

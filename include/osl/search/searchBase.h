@@ -10,10 +10,10 @@
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/searchWindow.h"
 #include "osl/search/validMove.h"
+#include "osl/hash/hashCollision.h"
 #include <cassert>
 namespace osl
 {
-  struct HashCollision;
   namespace search
   {
     class SimpleHashTable;
@@ -71,7 +71,7 @@ namespace osl
 	{
 	  // 本来ここに来てはいけない
 	  recorder.recordInvalidMoveInTable(moveInTable, limit);
-	  throw HashCollision();
+	  throw hash::HashCollision();
 	}
 	return valid;
       }

@@ -3,16 +3,14 @@
 #ifndef HASH_SET_H
 #define HASH_SET_H
 
-#include <ext/hash_set>
+#include "osl/stl/hash.h"
 #include "osl/stl/pool_allocator.h"
+#include <ext/hash_set>
 
 namespace osl
 {
   namespace stl
   {
-    template <class T>
-    struct hash;
-  
     template<class Value, class HashFun=hash<Value>,
 	     class Equal=std::equal_to<Value> >
     struct hash_set
@@ -27,7 +25,6 @@ namespace osl
     };
   } // namespace stl
   using stl::hash_set;
-  using stl::hash;
 } // namespace stl
 
 #endif /* HASH_SET_H */

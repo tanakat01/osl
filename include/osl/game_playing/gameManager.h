@@ -2,11 +2,10 @@
  */
 #ifndef GAMEPLAYING_GAMEMANAGER_H
 #define GAMEPLAYING_GAMEMANAGER_H
-#include "osl/move.h"
-#include "osl/carray.h"
-// Sennichite only
-#include "osl/repetitionCounter.h" 
+#include "osl/misc/carray.h"
 #include "osl/game_playing/timeKeeper.h" 
+#include "osl/move.h"
+#include "osl/sennichite.h" 
 
 namespace osl
 {
@@ -54,7 +53,7 @@ namespace osl
       const Move computerMove(int& consumed);
       int eval(Player turn, Move m);
     protected:
-      Sennichite pushMove(Move, int seconds);
+      Sennichite::Result pushMove(Move, int seconds);
       void popMove();
     };
 

@@ -3,7 +3,7 @@
 #ifndef _SEARCH_VALIDMOVE_H
 #define _SEARCH_VALIDMOVE_H
 
-#include "osl/numEffectState.h"
+#include "osl/state/numEffectState.h"
 
 namespace osl
 {

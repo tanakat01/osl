@@ -6,9 +6,12 @@
 #include "osl/player.h"
 #include "osl/ptype.h"
 #include "osl/piece.h"
-#include "osl/simpleState.h"
 namespace osl
 {
+  namespace state
+  {
+    class SimpleState;
+  }
   namespace move_classifier
   {
     /**
@@ -21,17 +24,17 @@ namespace osl
     template <Player P>
     struct KingOpenMove
     {
-      static bool isMember(const SimpleState& state, 
+      static bool isMember(const state::SimpleState& state, 
 			   Ptype ptype,Position from,Position to);
       /**
        * @param exceptFor ここからの利きは除外
        */
-      static bool isMember(const SimpleState& state, 
+      static bool isMember(const state::SimpleState& state, 
 			   Ptype ptype,Position from,Position to,
 			   Position exceptFor);
     private:
       template <bool hasException>
-      static bool isMember(const SimpleState& state, 
+      static bool isMember(const state::SimpleState& state, 
 			   Ptype ptype,Position from,Position to,
 			   Position exceptFor);
     };

@@ -1,4 +1,4 @@
-#include "osl/bitXmask.h"
+#include "osl/container/bitXmask.h"
 #include <iostream>
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

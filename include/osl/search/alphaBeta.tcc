@@ -237,21 +237,21 @@ alphaBetaSearch(const MoveLogProb& move,
   assert(P == move.getMove().player());
   assert(P == base_t::state.getTurn());
   // std::cerr << P << " " << w.beta() << " " << w.alpha() << "\n";
-  assert(betterThan(P, w.beta(), w.alpha()));
-  assert(! betterThan(P, baseVal, w.alpha()));
+  assert(eval::betterThan(P, w.beta(), w.alpha()));
+  assert(! eval::betterThan(P, baseVal, w.alpha()));
 
   typedef alpha_beta::DoUndoAlphaBeta<AlphaBeta,P> helper_t;
   int val;
   helper_t helper(this, move, w, &val);
   framework_t::template searchWithMove<P,helper_t>(move, helper);
-  if (betterThan(P, val, baseVal))
+  if (eval::betterThan(P, val, baseVal))
   {
     baseVal = val;
     bestMove = move;
-    if (betterThan(P, val, w.alpha()))
+    if (eval::betterThan(P, val, w.alpha()))
     {
       w.alpha() = val;
-      if (notLessThan(P, val, w.beta()))
+      if (eval::notLessThan(P, val, w.beta()))
 	return true;
     }
   }
@@ -268,7 +268,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, AlphaBetaWindow w,
   assert(w.beta() % 2 == 0);
   assert(alt(P) == base_t::state.getTurn());
   assert((! moved.validMove()) || (P == moved.getMove().player()));
-  assert(betterThan(P, w.beta(), w.alpha()));
+  assert(eval::betterThan(P, w.beta(), w.alpha()));
 
   const Player Turn = PlayerTraits<P>::opponent;
   typedef null_window::NullWindowSearchPolicy<AlphaBeta,Turn,false>
@@ -287,10 +287,10 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, AlphaBetaWindow w,
   int val = framework_t::template searchAllMoves<Turn,null_policy_t>(nullPolicy, bestMove);
 
   base_t::curLimit += moved.getLogProb();
-  base_t::recorder.recordValue(moved,val,betterThan(P, val, w.alpha()),
-		       base_t::curLimit);
+  base_t::recorder.recordValue(moved,val,eval::betterThan(P, val, w.alpha()),
+			       base_t::curLimit);
 
-  if (! betterThan(P, val, w.alpha()))
+  if (! eval::betterThan(P, val, w.alpha()))
     return val;
 
   // 最善手を更新したら再探索
@@ -302,8 +302,8 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, AlphaBetaWindow w,
   val = framework_t::template searchAllMoves<Turn,ab_policy_t>(abPolicy, bestMove);
 
   base_t::curLimit += Probabilities::reSearch;
-  base_t::recorder.recordValue(moved,val,betterThan(P, val, w.alpha()),
-		       base_t::curLimit);
+  base_t::recorder.recordValue(moved,val, eval::betterThan(P, val, w.alpha()),
+			       base_t::curLimit);
   
   return val;
 }

@@ -1,7 +1,7 @@
 /* pairdiff.cc
  */
 
-#include "osl/piecePairEval.h"
+#include "osl/eval/piecePairEval.h"
 #include "osl/record/csa.h"
 #include <boost/scoped_ptr.hpp>
 #include <iostream>
@@ -11,6 +11,7 @@
 // 二つのテーブルの差を表示
 
 using namespace osl;
+using namespace osl::eval;
 
 void usage(const char *prog)
 {

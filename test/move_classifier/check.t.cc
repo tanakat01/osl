@@ -4,10 +4,10 @@
 #include "osl/move_generator/allMoves.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
-#include "osl/moveVector.h"
-#include "osl/numEffectState.h"
-#include "osl/doUndoMoveLock.h"
-#include "osl/applyMove.h"
+#include "osl/container/moveVector.h"
+#include "osl/state/numEffectState.h"
+#include "osl/apply_move/doUndoMoveLock.h"
+#include "osl/apply_move/applyMove.h"
 #include <iostream>
 #include <fstream>
 #include <cppunit/TestCase.h>

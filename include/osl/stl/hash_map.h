@@ -3,8 +3,9 @@
 #ifndef HASH_MAP_H
 #define HASH_MAP_H
 
-#include <ext/hash_map>
+#include "osl/stl/hash.h"
 #include "osl/stl/pool_allocator.h"
+#include <ext/hash_map>
 
 namespace osl
 {
@@ -28,7 +29,6 @@ namespace osl
     };
   } // namespace stl
   using stl::hash_map;
-  using stl::hash;
 } // namespace stl
 
 

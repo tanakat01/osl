@@ -4,7 +4,7 @@
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/sameBoardList.h"
 #include "osl/stat/histogram.h"
-#include "osl/hashKey.h"
+#include "osl/hash/hashKey.h"
 #include "osl/stl/hash_map.h"
 #include <algorithm>
 #include <iostream>

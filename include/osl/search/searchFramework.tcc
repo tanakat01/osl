@@ -9,11 +9,11 @@
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/category/categoryListUtil.h"
-#include "osl/moveStack.h"
-#include "osl/moveLogProbSet.h"
-#include "osl/moveLogProbVector.h"
-#include "osl/effectUtil.h"
-#include "osl/applyMoveWithPath.h"
+#include "osl/container/moveStack.h"
+#include "osl/container/moveLogProbSet.h"
+#include "osl/container/moveLogProbVector.h"
+#include "osl/effect_util/effectUtil.h"
+#include "osl/apply_move/applyMoveWithPath.h"
 
 /* ------------------------------------------------------------------------- */
 /*	Constructors							     */

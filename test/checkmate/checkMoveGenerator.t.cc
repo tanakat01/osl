@@ -3,7 +3,7 @@
 #include "osl/checkmate/checkMoveGenerator.h"
 #include "osl/checkmate/checkMoveList.h"
 #include "osl/record/csaString.h"
-#include "osl/hashEffectState.h"
+#include "osl/state/hashEffectState.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

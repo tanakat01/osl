@@ -3,8 +3,8 @@
 #ifndef _NEIGHBORING25_H
 #define _NEIGHBORING25_H
 
-#include "osl/simpleState.h"
-#include "osl/direction.h"
+#include "osl/state/simpleState.h"
+
 namespace osl
 {
   class Neighboring25

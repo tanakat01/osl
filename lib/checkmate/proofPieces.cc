@@ -19,7 +19,7 @@ ProofPieces::defense(const CheckMoveList& moves, const NumEffectState& state,
     result = result.max(p->record->proofPieces());
   }
   const Player defender = state.getTurn();
-  if (! utility::UnblockableCheck::isMember(defender, state))
+  if (! effect_util::UnblockableCheck::isMember(defender, state))
     ProofPiecesUtil::addMonopolizedPieces(state, alt(defender), max,
 					  result);
   return result;

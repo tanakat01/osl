@@ -1,9 +1,9 @@
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 #include "recursiveDoUndoMove.h"
-#include "osl/applyMove.h"
-#include "osl/pawnMaskState.h"
-#include "osl/simpleState.tcc"
+#include "osl/apply_move/applyMove.h"
+#include "osl/state/pawnMaskState.h"
+#include "osl/state/simpleState.tcc"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

@@ -3,7 +3,7 @@
 #include "osl/category/capture.h"
 #include "osl/move_generator/capture.h"
 #include "osl/move_action/store.h"
-#include "osl/simpleState.tcc"
+#include "osl/state/simpleState.tcc"
 #include <string>
 
 namespace osl

@@ -1,6 +1,6 @@
 #ifndef _ID_NTESUKI_TABLE_H
 #define _ID_NTESUKI_TABLE_H
-#include "osl/generalSimpleHashTable.h"
+#include "osl/container/generalSimpleHashTable.h"
 
 namespace osl
 {

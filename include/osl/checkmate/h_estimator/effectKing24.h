@@ -6,10 +6,10 @@
 #include "osl/checkmate/h_seed/effectKing24.h"
 #include "osl/checkmate/h_estimator/effectKing24.h"
 #include "osl/stat/sparseInstance.h"
-#include "osl/numEffectState.h"
+#include "osl/state/numEffectState.h"
+#include "osl/eval/pieceEval.h"
+#include "osl/misc/carray.h"
 #include "osl/pieceStand.h"
-#include "osl/pieceEval.h"
-#include "osl/carray.h"
 #include <iosfwd>
 
 namespace osl

@@ -6,10 +6,10 @@
 #include "osl/move_generator/escape.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
-#include "osl/numEffectState.h"
-#include "osl/moveVector.h"
-#include "osl/applyMove.h"
-#include "osl/doUndoMoveLock.h"
+#include "osl/state/numEffectState.h"
+#include "osl/container/moveVector.h"
+#include "osl/apply_move/applyMove.h"
+#include "osl/apply_move/doUndoMoveLock.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

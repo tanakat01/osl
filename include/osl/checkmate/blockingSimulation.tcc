@@ -7,7 +7,7 @@
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/oracleProver.h"
 #include "osl/checkmate/checkTableUtil.h"
-#include "osl/applyMoveWithPath.h"
+#include "osl/apply_move/applyMoveWithPath.h"
 #ifdef CHECKMATE_DEBUG
 #  include "osl/stat/ratio.h"
 #endif

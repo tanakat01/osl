@@ -1,7 +1,7 @@
 #include "osl/record/openingBook.h"
 #include "osl/record/record.h"
 #include "osl/record/compactBoard.h"
-#include "osl/applyMove.h"
+#include "osl/apply_move/applyMove.h"
 #include <boost/random/mersenne_twister.hpp>
 #include <boost/random/uniform_int.hpp>
 #include <algorithm>

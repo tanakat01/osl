@@ -3,7 +3,7 @@
 #ifndef _TABLE_ANALYZER_H
 #define _TABLE_ANALYZER_H
 
-#include "osl/hashEffectState.h"
+#include "osl/state/hashEffectState.h"
 #include <iosfwd>
 
 namespace osl

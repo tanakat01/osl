@@ -1,6 +1,6 @@
 /* FixedCapacityVectorTest.cc
  */
-#include "osl/fixedCapacityVector.h"
+#include "osl/misc/fixedCapacityVector.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <set>

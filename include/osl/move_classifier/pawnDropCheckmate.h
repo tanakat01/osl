@@ -8,8 +8,8 @@
 #include "osl/position.h"
 #include "osl/direction.h"
 #include "osl/piece.h"
-#include "osl/effectUtil.h"
-#include "osl/numEffectState.h"
+#include "osl/effect_util/effectUtil.h"
+#include "osl/state/numEffectState.h"
 namespace osl
 {
   namespace move_classifier
@@ -30,7 +30,7 @@ namespace osl
       {
 	const Player Opponent = PlayerTraits<P>::opponent;
 	const Position target 
-	  = kingPosition + Direction_Table.getOffset(Opponent, dir);
+	  = kingPosition + Board_Table.getOffset(Opponent, dir);
 	const Piece p = state.getPieceAt(target);
 	if (p.isOnBoardByOwner<Opponent>())
 	  return false;		// 自分の駒がいたら移動不能
@@ -47,12 +47,12 @@ namespace osl
 	// XXX+FU+HI
 	// の場合のXXXなど．
 	const Offset shortOffset
-	  = Direction_Table.getShortOffsetNotKnight(Offset32(target,dropAt));
+	  = Board_Table.getShortOffsetNotKnight(Offset32(target,dropAt));
 	if (shortOffset.zero())
 	  return false;
 	const Position attackFrom = attacker.position();
 	return shortOffset
-	  == Direction_Table.getShortOffsetNotKnight(Offset32(dropAt,attackFrom));
+	  == Board_Table.getShortOffsetNotKnight(Offset32(dropAt,attackFrom));
       }
       /** 王が前以外に移動可能か */
       template <class State>
@@ -71,7 +71,7 @@ namespace osl
 	const Position king_position = king.position();
 	// DirectionPlayerTraits?
 	// 玉頭
-	if (king_position != (to + Direction_Table.template getOffset<P>(U)))
+	if (king_position != (to + Board_Table.template getOffset<P>(U)))
 	  return false;
 	// 玉で取れない
 	if (! state.hasEffectBy(P, to))

@@ -1,13 +1,13 @@
 #include "recursiveDoUndoMove.h"
-#include "osl/applyMove.h"
+#include "osl/apply_move/applyMove.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
-#include "osl/numEffectState.h"
-#include "osl/simpleState.tcc"
+#include "osl/state/numEffectState.h"
+#include "osl/state/simpleState.tcc"
 
-#include "osl/pieceVector.h"
+#include "osl/container/pieceVector.h"
 #include "osl/effect_action/storePiece.h"
-#include "osl/doUndoMoveLock.h"
+#include "osl/apply_move/doUndoMoveLock.h"
 #include "doUndoMoveLockTest.h"
 
 #include <iomanip>

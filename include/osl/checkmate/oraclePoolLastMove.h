@@ -10,10 +10,13 @@
 
 namespace osl
 {
-  class SimpleState;
-
+  namespace state
+  {
+    class SimpleState;
+  }
   namespace checkmate
   {
+    using state::SimpleState;
     class CheckHashRecord;
     /**
      * 前回動いた駒に基づくOracleの管理

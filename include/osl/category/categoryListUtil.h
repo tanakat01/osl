@@ -7,18 +7,20 @@
 #include "osl/category/categoryTraits.h"
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryFlags.h"
-#include "osl/moveLogProbVector.h"
-#include "osl/effectUtil.h"
+#include "osl/container/moveLogProbVector.h"
+#include "osl/effect_util/effectUtil.h"
 
 namespace osl
 {
-  class MoveLogProbVector;
-  class MoveLogProbSet;
-  class MoveStack;
-
+  namespace container
+  {
+    class MoveLogProbVector;
+    class MoveLogProbSet;
+    class MoveStack;
+  }
   namespace category
   {
-
+    using namespace container;
     struct CategoryListUtil
     {
     public:

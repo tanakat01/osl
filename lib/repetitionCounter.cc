@@ -1,12 +1,11 @@
 /* repetitionCounter.cc
  */
 #include "osl/repetitionCounter.h"
-#include "osl/hashKey.h"
-#include "osl/simpleState.h"
-#include "osl/effectUtil.h"
+#include "osl/hash/hashKey.h"
+#include "osl/state/simpleState.h"
+#include "osl/effect_util/effectUtil.h"
 #include "osl/move_classifier/check.h"
 #include "osl/move_classifier/moveAdaptor.h"
-#include "osl/simpleState.h"
 #include "osl/stl/hash_map.h"
 #include <iostream>
 
@@ -132,18 +131,18 @@ getFirstMove(const HashKey& key) const
   return result;
 }
 
-osl::Sennichite osl::RepetitionCounter::
+osl::Sennichite::Result osl::RepetitionCounter::
 isSennichite(const HashEffectState& state, Move move) const
 {
   HashKey key = state.getHash();
   key = key.newHashWithMove(move);
   const Table::const_iterator p=table->find(key);
   if (p == table->end())
-    return NORMAL;
+    return Sennichite::NORMAL;
 
   // 現在3だと次で4
   if (p->second.size() < 3)
-    return NORMAL;
+    return Sennichite::NORMAL;
   return isAlmostSennichite(key);
 }
 

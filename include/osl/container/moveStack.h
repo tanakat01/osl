@@ -1,0 +1,40 @@
+#ifndef _MOVE_STACK_H
+#define _MOVE_STACK_H
+#include "osl/container/moveVector.h"
+#include <cassert>
+namespace osl
+{
+  namespace container
+  {
+  /**
+   * Move のstack. 主に探索で今までにさされた指手を保存するのに使用.
+   * size() == 0 の時に lastMove は Move::PASS() を返す.
+   */
+  class MoveStack
+  {
+    MoveVector data;
+  public:
+    MoveStack();
+    void clear();
+    void push(Move m) { data.push_back(m); }
+    void pop() { data.pop_back(); }
+    /** @param last lastLastMove if 2 */
+    bool hasLastMove(size_t last=1) const { return size()>=last; }
+    Move lastMove(size_t last=1) const
+    {
+      assert(last > 0);
+      --last;
+      assert(hasLastMove(last));
+      return data[size()-last];
+    }
+    size_t size() const { return data.size()-1; }
+    void dump() const;
+  };
+} // namespace container
+  using container::MoveStack;
+} // namespace osl
+#endif // _MOVE_STACK_H
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

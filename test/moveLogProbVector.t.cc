@@ -1,11 +1,11 @@
 /* moveLogProbVector.t.cc
  */
-#include "osl/moveLogProbVector.h"
+#include "osl/container/moveLogProbVector.h"
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
 #include "osl/record/csaString.h"
-#include "osl/numEffectState.h"
-#include "osl/moveVector.h"
+#include "osl/state/numEffectState.h"
+#include "osl/container/moveVector.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <set>

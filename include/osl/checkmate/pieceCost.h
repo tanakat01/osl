@@ -4,7 +4,7 @@
 #define _PIECECOST_H
 
 #include "osl/checkmate/checkMove.h"
-#include "osl/carray.h"
+#include "osl/misc/carray.h"
 namespace osl
 {
   namespace checkmate

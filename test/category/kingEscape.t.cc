@@ -1,7 +1,7 @@
 #include "osl/category/kingEscape.h"
 #include "osl/record/csaString.h"
-#include "osl/numEffectState.h"
-#include "osl/moveLogProbVector.h"
+#include "osl/state/numEffectState.h"
+#include "osl/container/moveLogProbVector.h"
 #include "osl/category/categoryUtil.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

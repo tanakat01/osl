@@ -1,23 +1,26 @@
 /* pairedit.cc
  */
 
-#include "osl/piecePairEval.h"
+#include "osl/eval/piecePairEval.h"
 #include <iostream>
 #include <cstdlib>
 #include <unistd.h>
 
-// PiecePairEvalTable に人為的に手を加える
-
-// 試しに，玉の周り5x5 端では4x4 にいる敵の駒を+100してみる
-// 歩桂香は玉より下では加点しない，代わりに上を延ばす
-// 下にいる金は半分?
-// 頂点は半分?
-
-// 参考
-// http://www32.ocn.ne.jp/~yss/book.html#SEC3
-// 桂、香の駒は玉が実際の位置よりももう１段上にいるとして計算している（桂香では敵玉から３段上が最大となる）
-
+/**
+ * @file
+ * PiecePairEvalTable に人為的に手を加える
+ *
+ * 試しに，玉の周り5x5 端では4x4 にいる敵の駒を+100してみる
+ * 歩桂香は玉より下では加点しない，代わりに上を延ばす
+ * 下にいる金は半分?
+ * 頂点は半分?
+ *
+ * 参考
+ * http://www32.ocn.ne.jp/~yss/book.html#SEC3
+ * 桂、香の駒は玉が実際の位置よりももう１段上にいるとして計算している（桂香では敵玉から３段上が最大となる）
+ */
 using namespace osl;
+using namespace osl::eval;
 
 void usage(const char *prog)
 {

@@ -1,7 +1,7 @@
 /* pairedit-defence.cc
  */
 
-#include "osl/piecePairEval.h"
+#include "osl/eval/piecePairEval.h"
 #include <iostream>
 #include <cstdlib>
 #include <unistd.h>
@@ -9,6 +9,7 @@
 // PiecePairEvalTable に人為的に手を加える
 
 using namespace osl;
+using namespace osl::eval;
 
 void usage(const char *prog)
 {

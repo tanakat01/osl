@@ -6,7 +6,7 @@
 #include "osl/search/nullWindowSearch.tcc"
 #include "osl/search/nullWindowSearch.tcc"
 #include "osl/category/fullWidth.h"
-#include "osl/evalHashEffectState.h"
+#include "osl/state/evalHashEffectState.h"
 
 #ifdef __APPLE__
 

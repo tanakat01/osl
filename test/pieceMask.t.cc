@@ -1,4 +1,4 @@
-#include "osl/pieceMask.h"
+#include "osl/container/pieceMask.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 

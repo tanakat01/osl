@@ -1,10 +1,10 @@
 /* pieceEval.t.cc
  */
-#include "osl/pieceEval.h"
-#include "osl/pieceEval.tcc"
-#include "osl/simpleState.tcc"
-#include "osl/numEffectState.h"
-#include "osl/effectUtil.h"
+#include "osl/eval/pieceEval.h"
+#include "osl/eval/pieceEval.tcc"
+#include "osl/state/simpleState.tcc"
+#include "osl/state/numEffectState.h"
+#include "osl/effect_util/effectUtil.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 #include <cppunit/TestCase.h>
@@ -36,6 +36,7 @@ public:
 CPPUNIT_TEST_SUITE_REGISTRATION(PieceEvalTest);
 
 using namespace osl;
+using namespace osl::eval;
 extern bool isShortTest;
 
 void PieceEvalTest::testCannotTake()

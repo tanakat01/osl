@@ -2,7 +2,7 @@
  */
 #ifndef _MOVE_CLASSIFIER_OPENCHECK_H
 #define _MOVE_CLASSIFIER_OPENCHECK_H
-#include "osl/simpleState.h"
+#include "osl/state/simpleState.h"
 #include "osl/move_classifier/kingOpenMove.h"
 
 namespace osl

@@ -1,7 +1,7 @@
-#include "osl/utility/pin.h"
+#include "osl/effect_util/pin.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
-#include "osl/applyMove.h"
+#include "osl/apply_move/applyMove.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -9,7 +9,7 @@
 #include <fstream>
 
 using namespace osl;
-using namespace osl::utility;
+using namespace osl::effect_util;
 
 extern bool isShortTest;
 

@@ -5,7 +5,7 @@
 
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryTraits.h"
-#include "osl/carray.h"
+#include "osl/misc/carray.h"
 
 namespace osl
 {

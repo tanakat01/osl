@@ -4,7 +4,7 @@
 
 #include "osl/misc/mask.h"
 #include "osl/ptypeTable.h"
-#include "osl/simpleState.h"
+#include "osl/state/simpleState.h"
 #include <boost/static_assert.hpp>
 #include <iostream>
 

@@ -8,15 +8,20 @@
 #include "osl/search/searchWindow.h"
 #include "osl/search/killerMoveTable.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
-#include "osl/evalTraits.h"
+#include "osl/eval/evalTraits.h"
 
 namespace osl
 {
-  class MoveStack;
-  class MoveLogProbSet;
-  class MoveLogProbVector;
+  namespace container
+  {
+    class MoveStack;
+    class MoveLogProbSet;
+    class MoveLogProbVector;
+  }
   namespace search
   {
+    using namespace container;
+
     class SimpleHashRecord;
     class SimpleHashTable;
     /**

@@ -1,7 +1,7 @@
 #include "osl/move_generator/promote.h"
 #include "osl/move_generator/promote.tcc"
 #include "osl/move_action/store.h"
-#include "osl/numEffectState.h"
+#include "osl/state/numEffectState.h"
 
 namespace osl
 {

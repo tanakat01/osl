@@ -1,10 +1,11 @@
-#include "osl/moveSignature.h"
+#include "osl/effect/moveSignature.h"
 #include <iomanip>
 #include <iostream>
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
 using namespace osl;
+using namespace osl::effect;
 extern bool isShortTest;
 
 class moveSignatureTest : public CppUnit::TestFixture {

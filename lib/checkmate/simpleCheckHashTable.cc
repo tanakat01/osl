@@ -1,7 +1,7 @@
 #include "osl/checkmate/simpleCheckHashTable.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/stl/hash_map.h"
-#include "osl/hashKey.h"
+#include "osl/hash/hashKey.h"
 #include <algorithm>
 #include <iostream>
 

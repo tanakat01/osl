@@ -3,8 +3,7 @@
 #ifndef _NTEUSKI_MOVE_GENERATOR_H
 #define _NTEUSKI_MOVE_GENERATOR_H
 
-#include "osl/utility/legalMoves.h"
-#include "osl/utility/noMoves.h"
+#include "osl/move_generator/legalMoves.h"
 #include "osl/neighboring8.h"
 #include "osl/neighboring25.h"
 #include "osl/move_generator/escape.h"
@@ -15,8 +14,8 @@
 #include "osl/move_generator/drop.h"
 #include "osl/move_classifier/check.h"
 #include "osl/move_action/store.h"
-#include "osl/moveVector.h"
-#include "osl/numEffectState.h"
+#include "osl/container/moveVector.h"
+#include "osl/state/numEffectState.h"
 #include "osl/position.h"
 
 namespace osl {
@@ -161,7 +160,7 @@ namespace osl {
 	  return;
 	}
 
-	utility::LegalMoves::generate(state, moves);
+	LegalMoves::generate(state, moves);
       }
     };
     
@@ -202,7 +201,7 @@ namespace osl {
 	}
 
 	MoveVector all_moves;
-	utility::LegalMoves::generate(state, all_moves);
+	LegalMoves::generate(state, all_moves);
 
 	allMovesCount += all_moves.size();
 
@@ -285,7 +284,7 @@ namespace osl {
 	}
 
 	MoveVector all_moves;
-	utility::LegalMoves::generate(state, all_moves);
+	LegalMoves::generate(state, all_moves);
 
 	allMovesCount += all_moves.size();
 
@@ -360,7 +359,7 @@ namespace osl {
 	}
 
 	MoveVector all_moves;
-	utility::LegalMoves::generate(state, all_moves);
+	LegalMoves::generate(state, all_moves);
 
 	allMovesCount += all_moves.size();
 
@@ -440,7 +439,7 @@ namespace osl {
 		    osl::Position lastTo)
       {
 	assert (state.getTurn() == P);
-	utility::LegalMoves::generate(state, moves);
+	LegalMoves::generate(state, moves);
       }
     };
 
@@ -477,7 +476,7 @@ namespace osl {
 	}
 
 	MoveVector all_moves;
-	utility::LegalMoves::generate(state, all_moves);
+	LegalMoves::generate(state, all_moves);
 	
 	for (unsigned int i=0; i<all_moves.size(); ++i)
 	{

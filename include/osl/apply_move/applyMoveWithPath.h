@@ -1,0 +1,37 @@
+/* applyMoveWithPath.h
+ */
+#ifndef _APPLYMOVEWITHPATH_H
+#define _APPLYMOVEWITHPATH_H
+
+#include "osl/apply_move/applyMove.h"
+#include "osl/pathEncoding.h"
+namespace osl
+{
+  namespace apply_move
+  {
+  template<Player P>
+  struct ApplyMoveWithPath
+  {
+    /**
+     * doUndoMove の PathEncoding をメンテナンスするバージョン
+     */
+    template <class State, class Helper>
+    static 
+    void doUndoMove(State& state, PathEncoding& path, Move move, Helper& h)
+    {
+      PathEncoding oldPath = path;
+      path.pushMove(move);
+      ApplyMove<P>::doUndoMove(state,move,h);
+      path = oldPath;
+    }
+  };
+  } // namespace apply_move
+  using apply_move::ApplyMoveWithPath;
+} // namespace osl
+
+
+#endif /* _APPLYMOVEWITHPATH_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

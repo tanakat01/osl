@@ -4,13 +4,20 @@
 #include "osl/search/shouldPromoteCut.h"
 #include "osl/category/categoryListUtil.h"
 #include "osl/record/csa.h"
+#include "osl/eval/pieceEval.h"
 #include <stdexcept>
 #include <iostream>
 
 namespace osl
 {
-  struct HashCollision;
-  struct TableFull;
+  namespace hash
+  {
+    struct HashCollision;
+  }
+  namespace search
+  {
+    struct TableFull;
+  }
 }
 
 /* ------------------------------------------------------------------------- */
@@ -32,6 +39,13 @@ template <typename State,typename MoveGenerator, typename Table, typename Record
 osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
 ~MTDF() 
 {
+}
+
+template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+void osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
+setInitialGuess() 
+{ 
+  setInitialGuess(state.getVal()-eval::Ptype_Eval_Table.getDelta(state.getTurn()));
 }
 
 /* ------------------------------------------------------------------------- */
@@ -343,7 +357,7 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
     for (typename MtdfMoveSorter<P>::const_iterator p=lowerMoves.begin(); p!=lowerMoves.end(); ++p)
     {
       // p->first には 上限が入っている， lowerMoves は上限の高い順に並んでいる
-      if (! betterThan(P, p->first, lastF))
+      if (! eval::betterThan(P, p->first, lastF))
 	break;
       movesMayBeBeyondF.push_back(p->second);
     }
@@ -448,17 +462,17 @@ testMove(const MoveLogProb& move, int& val,
 {
   assert(P == move.getMove().player());
   assert(P == state.getTurn());
-  assert(betterThan(P, lastF,maxVal));
+  assert(eval::betterThan(P, lastF,maxVal));
   assert(lastF % 2);
 
   if (! timer.timeLeft())
     throw misc::NoMoreTime();
 
   val = moveTester.template nullWindowSearch<P>(lastF, move, limit);
-  if (betterThan(P, val,maxVal))
+  if (eval::betterThan(P, val,maxVal))
   {
     maxVal = val;
-    if (betterThan(P, val,lastF))
+    if (eval::betterThan(P, val,lastF))
       return true;
     // fall thru
   }

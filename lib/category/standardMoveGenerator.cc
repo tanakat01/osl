@@ -5,7 +5,7 @@
 #include "osl/category/categoryListUtil.tcc"
 #include "osl/category/classify.tcc"
 #include "osl/category/probTable.tcc"
-#include "osl/numEffectState.h"
+#include "osl/state/numEffectState.h"
 
 namespace osl
 {

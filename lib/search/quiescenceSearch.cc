@@ -3,7 +3,7 @@
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/move_order/captureEstimation.h"
 #include "osl/move_order/cheapPtype.h"
-#include "osl/compositEval.h"
+#include "osl/eval/compositEval.h"
 #include <boost/scoped_ptr.hpp>
 #include <algorithm>
 #include <fstream>
@@ -11,8 +11,8 @@
 
 namespace osl
 {
-  template class search::QuiescenceSearch<HashEffectState,PieceEval,DualCheckmateSearcher<HashEffectState> >;
-  template class search::QuiescenceSearch<HashEffectState,CompositEval,DualCheckmateSearcher<HashEffectState> >;
+  template class search::QuiescenceSearch<HashEffectState,eval::PieceEval,DualCheckmateSearcher<HashEffectState> >;
+  template class search::QuiescenceSearch<HashEffectState,eval::CompositEval,DualCheckmateSearcher<HashEffectState> >;
 #ifdef __APPLE__
   template int osl::search::QuiescenceSearch<osl::HashState<osl::NumSimpleEffect<osl::PawnMaskState> >, osl::PieceEval, osl::checkmate::DualCheckmateSearcher<osl::HashState<osl::NumSimpleEffect<osl::PawnMaskState> >, osl::checkmate::DominanceTable, osl::checkmate::LibertyEstimator, osl::checkmate::PieceCost> >::search<(osl::Player)0>(int, int, osl::PieceEval, osl::Move);
   template int osl::search::QuiescenceSearch<osl::HashState<osl::NumSimpleEffect<osl::PawnMaskState> >, osl::PieceEval, osl::checkmate::DualCheckmateSearcher<osl::HashState<osl::NumSimpleEffect<osl::PawnMaskState> >, osl::checkmate::DominanceTable, osl::checkmate::LibertyEstimator, osl::checkmate::PieceCost> >::search<(osl::Player)-1>(int, int, osl::PieceEval, osl::Move);

@@ -1,7 +1,7 @@
 #ifndef _NTESUKI_ID_NTESUKI_RECORD_H
 #define _NTESUKI_ID_NTESUKI_RECORD_H
 #include "osl/ntesuki/idNtesukiResult.h"
-#include "osl/carray.h"
+#include "osl/misc/carray.h"
 
 namespace osl
 {

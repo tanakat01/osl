@@ -3,7 +3,7 @@
 #ifndef _SEARCH_RECORDSET_H
 #define _SEARCH_RECORDSET_H
 
-#include "osl/pointerSet.h"
+#include "osl/container/pointerSet.h"
 
 namespace osl
 {
@@ -19,7 +19,7 @@ namespace osl
   {
     namespace analyzer
     {
-      struct RecordSet : public PointerSet<SimpleHashRecord>
+      struct RecordSet : public container::PointerSet<SimpleHashRecord>
       {
 	RecordSet();
 	~RecordSet();

@@ -2,7 +2,7 @@
  */
 #include "osl/search/analyzer/dotAnalyzerAll.h"
 #include "osl/search/simpleHashTable.h"
-#include "osl/hashKey.h"
+#include "osl/hash/hashKey.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <sstream>

@@ -6,9 +6,9 @@
 #include "osl/search/searchRecorder.h"
 #include "osl/record/csaString.h"
 #include "osl/category/fWMoveGen.h"
-#include "osl/evalHashEffectState.h"
+#include "osl/state/evalHashEffectState.h"
 #include "osl/moveLogProb.h"
-#include "osl/simpleState.h"
+#include "osl/state/simpleState.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

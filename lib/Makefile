@@ -41,7 +41,7 @@ CXXFLAGS = -DOSL_HOME=\"$(shell dirname `pwd`)\" $(CXXOPTFLAGS) $(OTHERFLAGS) \
 all : phony-mkdir update-headers
 	$(MAKE) libosl.a
 
-OBJS = 	boardKey.o \
+OBJS = 	\
 	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
 	$(patsubst %.o,move_classifier/%.o,$(MOVE_CLASSIFIER_OBJS)) \
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
@@ -50,36 +50,38 @@ OBJS = 	boardKey.o \
 	$(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS)) \
 	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS)) \
 	$(patsubst %.o,stat/%.o,$(STAT_OBJS)) \
-	$(patsubst %.o,utility/%.o,$(UTILITY_OBJS)) \
+	$(patsubst %.o,effect_util/%.o,$(EFFECT_UTIL_OBJS)) \
 	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS)) \
 	stl/pool_allocator.o \
-	addEffectTable.o doUndoMoveLock.o ptypeList.o \
-	offset.o offset32.o pieceTable.o directionTable.o ptypeTable.o \
-	ptype.o position.o player.o bitXmask.o piece.o \
-	move.o direction.o  positionCompressor.o pieceMask.o \
-	numBitmapEffect.o moveSorter.o \
-	hash.o pieceEval.o centering3x3.o neighboring8.o \
-	progress/ptypeProgress.o csa_time.o \
-	moveLogProb.o pawnMaskState.o evalHashEffectState.o \
-	moveStack.o \
-	numEffectState.o hashEffectState.o \
-	moveVector.o moveLogProbVector.o \
-	piecePairEval.o pairEvalHashEffectState.o \
-	simpleState.o moveSignature.o \
-	compositEvalHashEffectState.o \
-	pieceStand.o pieceStandIO.o pathEncoding.o \
-	pieceVector.o ptypeOPositionVector.o \
-	boardBitMask.o effectUtil.o \
-	signatureEffect.o nearMask.o \
-	liberty8.o liberty8Table.o tables.o repetitionCounter.o \
+	hash/boardKey.o hash/hashKey.o \
+	effect/numBitmapEffect.o \
+	effect/moveSignature.o effect/boardBitMask.o \
+	effect/signatureEffect.o effect/liberty8.o effect/liberty8Table.o \
+	apply_move/doUndoMoveLock.o \
+	container/bitXmask.o container/pieceMask.o container/moveStack.o \
+	container/moveVector.o container/moveLogProbVector.o \
+	container/pieceVector.o container/ptypeOPositionVector.o \
+	container/nearMask.o \
+	eval/pieceEval.o eval/piecePairEval.o \
+	state/pawnMaskState.o state/evalHashEffectState.o \
+	state/numEffectState.o state/hashEffectState.o \
+	state/pairEvalHashEffectState.o state/simpleState.o \
+	state/compositEvalHashEffectState.o \
+	progress/ptypeProgress.o \
+	ptypeList.o ptype.o position.o player.o piece.o \
+	offset.o offset32.o pieceTable.o boardTable.o ptypeTable.o \
+	move.o direction.o  positionCompressor.o \
+	centering3x3.o neighboring8.o \
+	moveLogProb.o pieceStand.o pieceStandIO.o pathEncoding.o \
+	tables.o repetitionCounter.o \
 	misc/mask.o misc/trace.o misc/real_time.o misc/random.o misc/perfmon.o 
 
 MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \
-	pieceOnBoard.o capture.o promote.o 
+	pieceOnBoard.o capture.o promote.o addEffectTable.o legalMoves.o 
 MOVE_CLASSIFIER_OBJS = check.o safeMove.o kingOpenMove.o canAttackInNMoves.o
 RECORD_OBJS = record.o csa.o csaString.o kisen.o openingBook.o psn.o \
 	csaRecord.o compactBoard.o kanjiPrint.o 
-SEARCH_OBJS = killerMoveTable.o searchRecorder.o \
+SEARCH_OBJS = killerMoveTable.o searchRecorder.o moveSorter.o \
 	simpleHashTable.o  quiescenceSearch.o validMove.o timeControl.o \
 	analyzer/dotAnalyzer.o analyzer/tableAnalyzer.o analyzer/recordSet.o \
 	analyzer/dotAnalyzerAll.o analyzer/dotAnalyzerProof.o \
@@ -109,11 +111,12 @@ STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \
 	preconditioner.o matrixMultiplier.o sparseRegressionMultiplier.o \
 	twoDimensionalStatistics.o histogram.o ratio.o activityCount.o \
 	instanceMultiplier.o sparseInstance.o
-UTILITY_OBJS = legalMoves.o additionalEffect.o
+EFFECT_UTIL_OBJS = additionalEffect.o effectUtil.o
 GAME_PLAYING_OBJS = gameState.o computerPlayer.o csaLogger.o \
 	gameManager.o gnuShogiClient.o csaClient.o cuiClient.o \
 	openingBookTracer.o winCountTracer.o recordTracer.o \
-	recordTracer.o mtdfPlayer.o bookPlayer.o timeKeeper.o
+	recordTracer.o mtdfPlayer.o bookPlayer.o timeKeeper.o \
+	csaTime.o 
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 DEPS = $(patsubst %.cc,.deps/%.cc.d,$(SRCS))

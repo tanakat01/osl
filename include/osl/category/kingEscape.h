@@ -7,8 +7,8 @@
 #include "osl/category/categoryTraits.h"
 #include "osl/move_generator/escape.h"
 #include "osl/move_action/store.h"
+#include "osl/container/moveStack.h"
 #include "osl/neighboring8.h"
-#include "osl/moveStack.h"
 namespace osl
 {
   namespace category

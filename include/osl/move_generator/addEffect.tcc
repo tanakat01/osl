@@ -30,7 +30,7 @@ namespace osl
 	{
 	  const int n =target_mask.takeOneBit();
 	  Direction dir=static_cast<Direction>(n);
-	  Position to=target-Direction_Table.template getOffset<P>(dir);
+	  Position to=target-Board_Table.template getOffset<P>(dir);
 	  if (!isPromote || 
 	      (from.canPromote<P>()||to.canPromote<P>()))
 	    action.unknownMove(from,to,state.getPieceAt(to),(isPromote ? PtypeFuns<T>::promotePtype : T) ,isPromote,P);
@@ -45,7 +45,7 @@ namespace osl
 	{
 	  const int n = target_mask.takeOneBit();
 	  Direction dir=static_cast<Direction>(n);
-	  Position to=target-Direction_Table.template getOffset<P>(dir);
+	  Position to=target-Board_Table.template getOffset<P>(dir);
 	  /** 
 	   * 間がすべて空白
 	   */
@@ -63,7 +63,7 @@ namespace osl
 	{
 	  const int n = target_mask.takeOneBit();
 	  Direction dir=static_cast<Direction>(n);
-	  Position to=target-Direction_Table.template getOffset<P>(dir);
+	  Position to=target-Board_Table.template getOffset<P>(dir);
 	  /** 
 	   * 間がすべて空白
 	   */
@@ -119,7 +119,7 @@ namespace osl
 	    { 
 	      Open<P>::generate
 		(state,from,p,action,target,
-		 longToShort(Direction_Table.getLongDirection<BLACK>(Offset32(target,from).blackOffset32<P>())));
+		 longToShort(Board_Table.getLongDirection<BLACK>(Offset32(target,from).blackOffset32<P>())));
 	      /** open attack */
 	  
 	    }
@@ -194,7 +194,7 @@ namespace osl
 		  action.unknownMove(from,mid,p,T,false,P);
 		  if (p.isEmpty())
 		  {
-		    mid=mid+Direction_Table.getShortOffset(Offset32(mid,target));
+		    mid=mid+Board_Table.getShortOffset(Offset32(mid,target));
 		    p=state.getPieceAt(mid);
 		    if (p.canMoveOn<P>())
 		    {
@@ -229,7 +229,7 @@ namespace osl
 		  {
 		    if (p.isEmpty())
 		    {
-		      mid=mid+Direction_Table.getShortOffset(Offset32(mid,target));
+		      mid=mid+Board_Table.getShortOffset(Offset32(mid,target));
 		      p=state.getPieceAt(mid);
 		      if (!p.canMoveOn<P>()) break;
 		      if (canPromote &&
@@ -257,7 +257,7 @@ namespace osl
 	{
 	  const int n = target_mask.takeOneBit();
 	  Direction dir=static_cast<Direction>(n&15);
-	  Offset offset=Direction_Table.template getOffset<P>(dir);
+	  Offset offset=Board_Table.template getOffset<P>(dir);
 	  Position to=target-offset;
 	  /** 二歩の禁止 */
 	  if (T!=PAWN || !state.template isPawnMaskSet<P>(to.x()))

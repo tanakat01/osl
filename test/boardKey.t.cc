@@ -1,10 +1,11 @@
-#include "osl/boardKey.h"
+#include "osl/hash/boardKey.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <iostream>
 
 using namespace osl;
+using namespace osl::hash;
 
 class BoardKeyTest : public CppUnit::TestFixture 
 {

@@ -9,7 +9,10 @@
 namespace osl
 {
   class MoveLogProb;
-  class PawnMaskState;
+  namespace state
+  {
+    class SimpleState;
+  }
   namespace search
   {
     /**
@@ -62,7 +65,7 @@ namespace osl
       void newCategory(const char *name, int limit) const {}
 
       /** 詰将棋無限ループ発見用 */
-      void gotoCheckmateSearch(const PawnMaskState&, int nodeLimit) const {}
+      void gotoCheckmateSearch(const state::SimpleState&, int nodeLimit) const {}
       void backFromCheckmateSearch() const {}
     };
 
@@ -129,7 +132,7 @@ namespace osl
       void recordInvalidMoveInTable(const MoveLogProb& move, int limit) const;
       void newCategory(const char *name, int limit) const;
 
-      void gotoCheckmateSearch(const PawnMaskState&, int nodeLimit) const;
+      void gotoCheckmateSearch(const state::SimpleState&, int nodeLimit) const;
       void backFromCheckmateSearch() const;
 
       /** ログにメッセージを混ぜたいときに使う */

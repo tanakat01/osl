@@ -3,7 +3,7 @@
 #ifndef RECORD_KANJIPRINT_H
 #define RECORD_KANJIPRINT_H
 
-#include "osl/simpleState.h"
+#include "osl/state/simpleState.h"
 #include <iosfwd>
 namespace osl
 {

@@ -1,6 +1,6 @@
 #include "recursiveDoUndoMove.h"
-#include "osl/simpleState.h"
-#include "osl/evalHashEffectState.h"
+#include "osl/state/simpleState.h"
+#include "osl/state/evalHashEffectState.h"
 #include "osl/record/record.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
@@ -10,8 +10,8 @@
 #include <cppunit/extensions/HelperMacros.h>
 #include <fstream>
 
-class evalTest : public CppUnit::TestFixture {
-  CPPUNIT_TEST_SUITE( evalTest );
+class EvalTest : public CppUnit::TestFixture {
+  CPPUNIT_TEST_SUITE( EvalTest );
   CPPUNIT_TEST( testSoma );
   CPPUNIT_TEST( testBug );
   CPPUNIT_TEST( testHashBug );
@@ -35,12 +35,13 @@ public:
   void testDoUndoMove();
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(evalTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(EvalTest);
 
 using namespace osl;
+using namespace osl::eval;
 extern bool isShortTest;
 
-void evalTest::setUp(){
+void EvalTest::setUp(){
   state=CsaString(
 "P1-KY-KE-GI-KI *  * -HI-KE * \n"
 "P2 * -HI *  * -KA-OU *  *  * \n"
@@ -57,7 +58,7 @@ void evalTest::setUp(){
 "+\n").getInitialState();
 }
 
-void evalTest::testShow(){
+void EvalTest::testShow(){
   for(int i=PTYPEO_MIN;i<=PTYPEO_MAX;i++){
     PtypeO ptypeO=static_cast<PtypeO>(i);
     if (! isShortTest)
@@ -94,7 +95,7 @@ static void testFileConsistent(std::string const& fileName){
   lockTest.run();
 }
 
-void evalTest::testConsistent(){
+void EvalTest::testConsistent(){
   std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);
   std::string fileName;
@@ -106,14 +107,14 @@ void evalTest::testConsistent(){
 }
 
 
-void evalTest::testSimpleEval(){
+void EvalTest::testSimpleEval(){
   EvalHashEffectState eState(state);
   int ret=eState.getVal();
   CPPUNIT_ASSERT(-500==ret);
 }
 
 
-void evalTest::testSoma(){
+void EvalTest::testSoma(){
   EvalHashEffectState eState(state);
   {
     int ret=eState.computeValWithMove(Move(Position(1,5),Position(1,4),PAWN,PAWN,false,BLACK) );
@@ -143,7 +144,7 @@ void evalTest::testSoma(){
     CPPUNIT_ASSERT_EQUAL(-2100, ret1);
   }
 }
-void evalTest::testBug(){
+void EvalTest::testBug(){
   SimpleState bugState=CsaString(
 "P1-KY-KE * -KI *  *  * -KE-KY\n"
 "P2 * -OU-GI * -KI * -HI *  * \n"
@@ -161,7 +162,7 @@ void evalTest::testBug(){
   CPPUNIT_ASSERT(-400==ret);
 }
 
-void evalTest::testHashBug(){
+void EvalTest::testHashBug(){
   SimpleState bugState=CsaString(
 "P1-KY-KE * -KI *  *  * -KE-KY\n"
 "P2 * -OU-GI * -KI * -HI *  * \n"
@@ -211,7 +212,7 @@ void testIsEvalValueConsistent(std::string const& fileName){
   }
 }
 
-void evalTest::testIsEvalValueConsistent()
+void EvalTest::testIsEvalValueConsistent()
 {
   std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);
@@ -223,7 +224,7 @@ void evalTest::testIsEvalValueConsistent()
   }
 }
 
-void evalTest::testDoUndoMove(){
+void EvalTest::testDoUndoMove(){
   extern bool isShortTest;
   std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);

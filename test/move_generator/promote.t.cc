@@ -4,13 +4,13 @@
 #include "osl/move_generator/promote.tcc"
 #include "osl/move_action/store.h"
 #include "osl/move_action/voidAction.h"
-#include "osl/simpleState.h"
+#include "osl/state/simpleState.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 #include "osl/move.h"
-#include "osl/moveVector.h"
-#include "osl/numEffectState.h"
-#include "osl/applyMove.h"
+#include "osl/container/moveVector.h"
+#include "osl/state/numEffectState.h"
+#include "osl/apply_move/applyMove.h"
 typedef osl::NumEffectState test_state_t;
 #include <fstream>
 #include <iostream>

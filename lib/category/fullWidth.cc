@@ -10,7 +10,7 @@
 #include "osl/move_generator/escape.h"
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
-#include "osl/moveVector.h"
+#include "osl/container/moveVector.h"
 
 namespace osl
 {

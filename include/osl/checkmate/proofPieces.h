@@ -4,7 +4,7 @@
 #define _PROOFPIECES_H
 
 #include "osl/checkmate/proofPiecesUtil.h"
-#include "osl/utility/unblockableCheck.h"
+#include "osl/effect_util/unblockableCheck.h"
 namespace osl
 {
   namespace checkmate
@@ -17,7 +17,7 @@ namespace osl
       {
 	assert(state.getTurn() != attacker);
 	PieceStand result;
-	if (! utility::UnblockableCheck::isMember(alt(attacker), state))
+	if (! effect_util::UnblockableCheck::isMember(alt(attacker), state))
 	  ProofPiecesUtil::addMonopolizedPieces(state, attacker, max, result);
 	return result;
       }

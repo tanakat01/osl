@@ -3,12 +3,16 @@
 #ifndef _CATEGORYENV_H
 #define _CATEGORYENV_H
 
-#include "osl/numEffectState.h"
+#include "osl/state/numEffectState.h"
 namespace osl
 {
-  class MoveStack;
+  namespace container
+  {
+    class MoveStack;
+  }
   namespace category
   {
+    using container::MoveStack;
     /**
      * カテゴリに渡す環境をまとめたもの
      */

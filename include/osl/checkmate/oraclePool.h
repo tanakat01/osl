@@ -11,11 +11,14 @@
 
 namespace osl
 {
-  class SimpleState;
-
+  namespace state
+  {
+    class SimpleState;
+  }
   namespace checkmate
   {
     class CheckHashRecord;
+    using state::SimpleState;
     class OraclePool
     {
       class Table;

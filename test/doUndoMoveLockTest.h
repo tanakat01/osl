@@ -3,7 +3,7 @@
 #ifndef _DOUNDOMOVELOCKTEST_H
 #define _DOUNDOMOVELOCKTEST_H
 
-#include "osl/doUndoMoveLock.h"
+#include "osl/apply_move/doUndoMoveLock.h"
 #include "osl/move.h"
 #include "osl/stl/vector.h"
 #include <cppunit/extensions/HelperMacros.h>

@@ -2,7 +2,7 @@
  */
 #ifndef _STORE_PIECE_VECTOR_H
 #define _STORE_PIECE_VECTOR_H
-#include "osl/pieceVector.h"
+#include "osl/container/pieceVector.h"
 namespace osl
 {
   namespace effect_action

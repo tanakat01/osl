@@ -4,7 +4,7 @@
 #define _PROOFPIECESUTIL_H
 
 #include "osl/pieceStand.h"
-#include "osl/simpleState.h"
+#include "osl/state/simpleState.h"
 
 namespace osl
 {

@@ -3,7 +3,7 @@
 #ifndef _SELECTCHEAPEST_H
 #define _SELECTCHEAPEST_H
 
-#include "osl/pieceEval.h"
+#include "osl/eval/pieceEval.h"
 namespace osl
 {
   namespace effect_action
@@ -16,13 +16,13 @@ namespace osl
       Piece result;
       int value;
       SelectCheapest()
-	: result(Piece::EMPTY()), value(PtypeEvalTraits<KING>::val+1)
+	: result(Piece::EMPTY()), value(eval::PtypeEvalTraits<KING>::val+1)
       {
       }
       template <Player P>
       void doAction(Piece cur, Position)
       {
-	const int curValue = Ptype_Eval_Table.getVal(cur.ptype());
+	const int curValue = eval::Ptype_Eval_Table.getVal(cur.ptype());
 	if (curValue < value)
 	{
 	  result = cur;

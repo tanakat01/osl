@@ -1,7 +1,7 @@
 /* idntesuki.cc
  */
 #include "osl/ntesuki/idntesuki.h"
-#include "osl/hashEffectState.h"
+#include "osl/state/hashEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 

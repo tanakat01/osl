@@ -3,7 +3,7 @@
 #ifndef _SEARCHEVALBASE_H
 #define _SEARCHEVALBASE_H
 
-#include "osl/evalTraits.h"
+#include "osl/eval/evalTraits.h"
 namespace osl
 {
   namespace search
@@ -36,7 +36,7 @@ namespace osl
       }
       static int isWinValue(Player P, int val) 
       {
-	return betterThan(P, val, winValue(P) - delta(P)*2);
+	return eval::betterThan(P, val, winValue(P) - delta(P)*2);
       }
     };
   } // namespace search

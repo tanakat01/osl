@@ -1,4 +1,4 @@
-#include "osl/carray2d.h"
+#include "osl/misc/carray2d.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <iostream>

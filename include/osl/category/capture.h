@@ -6,7 +6,7 @@
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryTraits.h"
 #include "osl/category/probTable.h"
-#include "osl/moveStack.h"
+#include "osl/container/moveStack.h"
 #include <boost/static_assert.hpp>
 
 namespace osl

@@ -1,7 +1,7 @@
 #include "osl/record/record.h"
 #include "osl/record/csaIOError.h"
-#include "osl/doUndoMoveLock.h"
-#include "osl/applyMove.h"
+#include "osl/apply_move/doUndoMoveLock.h"
+#include "osl/apply_move/applyMove.h"
 #include <stack>
 #include <iostream>
 

@@ -1,5 +1,5 @@
 #include "osl/move_classifier/check.h"
-#include "osl/simpleState.h"
+#include "osl/state/simpleState.h"
 namespace osl
 {
   // explicit template instantiation

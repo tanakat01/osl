@@ -1,6 +1,6 @@
 /* alarm.t.cc
  */
-#include "osl/alarm.h"
+#include "osl/misc/alarm.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

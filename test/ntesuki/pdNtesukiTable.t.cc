@@ -1,5 +1,5 @@
 #include "osl/ntesuki/pdNtesukiTable.h"
-#include "osl/hashKey.h"
+#include "osl/hash/hashKey.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

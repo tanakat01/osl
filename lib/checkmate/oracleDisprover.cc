@@ -4,7 +4,7 @@
 #include "osl/checkmate/oracleDisprover.tcc"
 #include "osl/checkmate/simpleCheckHashTable.h"
 #include "osl/checkmate/dominanceTable.h"
-#include "osl/hashEffectState.h"
+#include "osl/state/hashEffectState.h"
 
 namespace osl
 {

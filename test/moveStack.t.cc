@@ -1,6 +1,6 @@
 /* moveStackTest.cc
  */
-#include "osl/moveStack.h"
+#include "osl/container/moveStack.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <set>

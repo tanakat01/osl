@@ -2,22 +2,22 @@
  */
 #include "recursiveDoUndoMove.h"
 #define PIECE_PAIR_EXTRA_DEBUG
-#include "osl/piecePairEval.h"
-#include "osl/pairEvalHashEffectState.h"
+#include "osl/eval/piecePairEval.h"
+#include "osl/state/pairEvalHashEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 
-#include "osl/doUndoMoveLock.h"
-#include "osl/doUndoMoveStack.h"
+#include "osl/apply_move/doUndoMoveLock.h"
+#include "osl/apply_move/doUndoMoveStack.h"
 #include "doUndoMoveLockTest.h"
 
 // 以下は lib で DoUndoMoveLock(PairEvalHashEffectState,..)
 // を instantiate していないために必要
-#include "osl/doUndoMoveLock.tcc"
-#include "osl/eval.tcc"
-#include "osl/hash.tcc"
-#include "osl/numSimpleEffect.tcc"
-#include "osl/pawnMaskState.tcc"
+#include "osl/apply_move/doUndoMoveLock.tcc"
+#include "osl/eval/evalState.tcc"
+#include "osl/hash/hashState.tcc"
+#include "osl/effect/numSimpleEffect.tcc"
+#include "osl/state/pawnMaskState.tcc"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -49,6 +49,7 @@ public:
 CPPUNIT_TEST_SUITE_REGISTRATION(PiecePairEvalTest);
 
 using namespace osl;
+using namespace osl::eval;
 extern bool isShortTest;
 
 typedef std::bitset<PiecePairEvalTable::maxPairIndex> set_t;

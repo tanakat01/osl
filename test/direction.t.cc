@@ -1,6 +1,6 @@
 #include "osl/direction.h"
 #include "osl/directionTraits.h"
-#include "osl/directionTable.h"
+#include "osl/boardTable.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <iostream>
@@ -32,7 +32,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(directionTest);
   }
 
   void directionTest::testTable(){
-    CPPUNIT_ASSERT_EQUAL(Direction_Table.getShortOffset(Offset32(6,0)),
+    CPPUNIT_ASSERT_EQUAL(Board_Table.getShortOffset(Offset32(6,0)),
 			 Offset(1,0));
     CPPUNIT_ASSERT(DirectionTraitsGen<LONG_D>::blackDy==1);
     CPPUNIT_ASSERT(DirectionTraits<LONG_D>::blackOffset()==(Offset(0,1)));
@@ -68,7 +68,7 @@ void directionTest::testShow(){
       showDirect<17>();
       for(int dy=-8;dy<=8;dy++){
 	for(int dx=-8;dx<=8;dx++){
-	  std::cerr << "LongDirection<BLACK>(" << dx << "," << dy << ")=" << Direction_Table.getLongDirection<BLACK>(Offset32(dx,dy)) << std::endl;
+	  std::cerr << "LongDirection<BLACK>(" << dx << "," << dy << ")=" << Board_Table.getLongDirection<BLACK>(Offset32(dx,dy)) << std::endl;
 	}
       }
     }

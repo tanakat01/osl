@@ -1,8 +1,8 @@
 /* ntesukiTable.cc
  */
 #include "osl/ntesuki/idNtesukiTable.h"
-#include "osl/generalSimpleHashTable.tcc"
 #include "osl/ntesuki/idNtesukiRecord.h"
+#include "osl/container/generalSimpleHashTable.tcc"
 #include <iostream>
 
 namespace osl

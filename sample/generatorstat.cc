@@ -5,16 +5,16 @@
 #include "osl/category/categoryUtil.h"
 #include "osl/stat/histogram.h"
 #include "osl/stat/average.h"
-#include "osl/moveStack.h"
-#include "osl/moveLogProbSet.h"
-#include "osl/pieceEval.h"
-#include "osl/numEffectState.h"
+#include "osl/container/moveStack.h"
+#include "osl/container/moveLogProbSet.h"
+#include "osl/eval/pieceEval.h"
+#include "osl/state/numEffectState.h"
 #include "osl/moveLogProb.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaIOError.h"
 #include "osl/record/kanjiPrint.h"
-#include "osl/utility/legalMoves.h"
-#include "osl/applyMove.h"
+#include "osl/move_generator/legalMoves.h"
+#include "osl/apply_move/applyMove.h"
 #include <boost/format.hpp>
 #include <iostream>
 #include <string>
@@ -218,7 +218,7 @@ void analyze_move(const CategoryEnv& env, const NumEffectState& state, Move move
 void analyze_all_moves(const CategoryEnv& env, const NumEffectState& state)
 {
   MoveVector moves;
-  utility::LegalMoves::generate(state, moves);
+  LegalMoves::generate(state, moves);
 
   for (unsigned int i=0; i<moves.size(); ++i)
   {

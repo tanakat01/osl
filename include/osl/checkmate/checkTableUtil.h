@@ -4,11 +4,14 @@
 #define _CHECKTABLEUTIL_H
 
 #include "osl/checkmate/checkHashRecord.h"
-#include "osl/hashKey.h"
+#include "osl/hash/hashKey.h"
 #include <cassert>
 namespace osl
 {
-  class HashKey;
+  namespace hash
+  {
+    class HashKey;
+  }
   namespace checkmate
   {
     struct CheckTableUtil

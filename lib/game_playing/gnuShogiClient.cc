@@ -67,8 +67,8 @@ GnuShogiClient::readAndProcessCommand()
       logger.inputError(line.c_str());
       return;
     }
-    const Sennichite result = pushMove(op_move, op_think_time);
-    if (result != NORMAL)
+    const Sennichite::Result result = pushMove(op_move, op_think_time);
+    if (result != Sennichite::NORMAL)
     {
       os << "%SENNICHITE" << std::endl; // TODO
       logger.endByRepetition();
@@ -100,8 +100,8 @@ GnuShogiClient::processComputerMove(Move best_move, int my_think_time)
      << "  " << time_keeper.timeLeft(turn) - my_think_time
      << std::endl << std::flush;
 
-  const Sennichite result = pushMove(best_move, my_think_time);
-  if (result != NORMAL)
+  const Sennichite::Result result = pushMove(best_move, my_think_time);
+  if (result != Sennichite::NORMAL)
     throw EndGame();
 }
 

@@ -9,8 +9,8 @@
 #include "osl/effectContent.h"
 #include "osl/direction.h"
 #include "osl/position.h"
-#include "osl/carray.h"
-#include "osl/carray2d.h"
+#include "osl/misc/carray.h"
+#include "osl/misc/carray2d.h"
 #include "osl/offset32.h"
 
 namespace osl

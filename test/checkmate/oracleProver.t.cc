@@ -5,8 +5,8 @@
 #include "osl/checkmate/analyzer/checkTableAnalyzer.h"
 #include "osl/checkmate/checkmateRecorder.h"
 #include "osl/record/csaString.h"
-#include "osl/hashEffectState.h"
-#include "osl/applyMove.h"
+#include "osl/state/hashEffectState.h"
+#include "osl/apply_move/applyMove.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

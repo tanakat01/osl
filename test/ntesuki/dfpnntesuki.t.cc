@@ -1,10 +1,9 @@
 /* dfpnntesuki.cc
  */
 #include "osl/ntesuki/dfpnNtesuki.h"
-#include "osl/hashEffectState.h"
+#include "osl/state/hashEffectState.h"
 #include "osl/record/csaString.h"
-#include "osl/utility/legalMoves.h"
-#include "osl/utility/noMoves.h"
+#include "osl/move_generator/legalMoves.h"
 #include "osl/move_generator/escape.h"
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include <cppunit/TestCase.h>

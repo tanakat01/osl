@@ -17,14 +17,6 @@ namespace osl
       {
       }
     };
-#if 0
-    // .cc ファイルで定義すべき
-    static void catchSignal(int signum)
-    {
-      assert(SIGALRM == signum);
-      throw AlarmException();
-    }
-#endif
     /**
      * タイムアウトをつかまえるためのクラス.
      * @param timout タイムアウトが発生するまでの時間
@@ -32,6 +24,18 @@ namespace osl
     class Alarm
     {
     public:
+      static void catchSignal(int signum);
+#if 0
+      /**
+       * - .cc ファイルで定義すべき
+       * - signal handler 内でthrow して良いか 検証が必要
+       */
+      static void catchSignal(int signum)
+      {
+	assert(SIGALRM == signum);
+	throw AlarmException();
+      }
+#endif
       Alarm(int timeout)
       {
 	alarm(timeout);

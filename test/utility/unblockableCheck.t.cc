@@ -1,11 +1,11 @@
-#include "osl/utility/unblockableCheck.h"
+#include "osl/effect_util/unblockableCheck.h"
 #include "osl/record/csaString.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
 using namespace osl;
-using namespace osl::utility;
+using namespace osl::effect_util;
 
 class UnblockableCheckTest : public CppUnit::TestFixture 
 {

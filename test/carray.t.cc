@@ -1,4 +1,4 @@
-#include "osl/carray.h"
+#include "osl/misc/carray.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 using namespace osl;

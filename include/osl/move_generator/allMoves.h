@@ -6,20 +6,19 @@
 #include "osl/position.h"
 #include "osl/direction.h"
 #include "osl/piece.h"
-#include "osl/promote.h"
 #include "osl/move_action/concept.h"
-#include "osl/bitXmask.h"
+#include "osl/container/bitXmask.h"
 #include <boost/static_assert.hpp>
 
 // AllMoves<PawnMaskState, StoreMoveAction> 以外の組み合わせで使う場合は
 // generateAllMoves.tcc も include すること (但しコンパイル時間がかかるので推奨しない)
 
-// 無駄な instantiate を抑えるために，本当に必要な定義だけをここに書くこと
-// inline な関数でも inline でない関数からのみ呼ぶ場合は .tcc に書いて良い
-
 namespace osl
 {
-  class MoveVector;
+  namespace container
+  {    
+    class MoveVector;
+  }
   namespace move_generator
   {
     /**
@@ -67,7 +66,7 @@ namespace osl
   struct GenerateAllMoves
   {
     template <class State>
-    static void generate(Player p, const State& state, MoveVector&);
+    static void generate(Player p, const State& state, container::MoveVector&);
   };
 } // namespace osl
 

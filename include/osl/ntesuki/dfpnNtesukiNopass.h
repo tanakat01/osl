@@ -1,15 +1,15 @@
 /* dfpnNtesukiNopass.h
  */
-#include "osl/hashEffectState.h"
+#include "osl/state/hashEffectState.h"
 
 #include "osl/ntesuki/pdNtesukiTable.h"
 #include "osl/ntesuki/pdNtesukiRecord.h"
-#include "osl/moveVector.h"
+#include "osl/container/moveVector.h"
 #include "osl/move_generator/escape.h"
 #include "osl/move_action/store.h"
 #include "osl/move_action/safeFilter.h"
 #include "osl/move_classifier/check.h"
-#include "osl/applyMoveWithPath.h"
+#include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/checkmate/checkmateRecorder.h"
 #include "helper.h"
 

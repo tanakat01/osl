@@ -1,16 +1,16 @@
 /* pin_perf.cc
  */
-#include "osl/utility/pin.h"
+#include "osl/effect_util/pin.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 #include "osl/misc/perfmon.h"
-#include "osl/applyMove.h"
+#include "osl/apply_move/applyMove.h"
 
 #include <iostream>
 #include <fstream>
 
 using namespace osl;
-using namespace osl::utility;
+using namespace osl::effect_util;
 
 void usage(const char *program_name)
 {

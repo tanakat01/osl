@@ -10,12 +10,16 @@
 
 namespace osl
 {
-  class MoveVector;
+  namespace container
+  {
+    class MoveVector;
+  }
   namespace checkmate
   {
     class CheckHashRecord;
     class CheckMove;
-
+    using container::MoveVector;
+    
     namespace analyzer
     {
       class RecordSet;

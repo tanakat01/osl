@@ -8,7 +8,7 @@
 #include "osl/category/categoryTraits.h"
 #include "osl/move_generator/addEffect.h"
 #include "osl/move_action/store.h"
-#include "osl/effectUtil.h"
+#include "osl/effect_util/effectUtil.h"
 
 namespace osl
 {

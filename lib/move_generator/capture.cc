@@ -7,8 +7,8 @@
 #if 0
 #  include "osl/move_action/checkFilter.h"
 #endif
-#include "osl/moveVector.h"
-#include "osl/numEffectState.h"
+#include "osl/container/moveVector.h"
+#include "osl/state/numEffectState.h"
 
 namespace osl
 {

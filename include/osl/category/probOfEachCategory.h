@@ -5,8 +5,8 @@
 
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryList.h"
-#include "osl/moveLogProbVector.h"
-#include "osl/pieceEval.h"
+#include "osl/container/moveLogProbVector.h"
+#include "osl/eval/pieceEval.h"
 #include <iosfwd>
 namespace osl
 {

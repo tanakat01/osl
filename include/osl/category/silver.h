@@ -5,8 +5,8 @@
 
 #include "osl/category/categoryTraits.h"
 #include "osl/category/categoryEnv.h"
-#include "osl/moveVector.h"
-#include "osl/moveStack.h"
+#include "osl/container/moveVector.h"
+#include "osl/container/moveStack.h"
 namespace osl
 {
   namespace category
@@ -23,9 +23,9 @@ namespace osl
 	const CategoryEnv::effect_state_t& state = *env.state;
 	const Player P = move.player();
 	const Piece backL = 
-	  state.getPieceAt(Direction_Table.nextPosition(P, move.to(), DL));
+	  state.getPieceAt(Board_Table.nextPosition(P, move.to(), DL));
 	const Piece backR = 
-	  state.getPieceAt(Direction_Table.nextPosition(P, move.to(), DR));
+	  state.getPieceAt(Board_Table.nextPosition(P, move.to(), DR));
 	return (move.ptype() == SILVER)
 	  && move.isDrop()
 	  && backR.isPiece()
@@ -56,7 +56,7 @@ namespace osl
 	const Player P = move.player();
 	const Position to = move.to();
 	const Piece front = 
-	  env.state->getPieceAt(Direction_Table.nextPosition(P, to, U));
+	  env.state->getPieceAt(Board_Table.nextPosition(P, to, U));
 	return front.isPiece()
 	  && (front.owner() == alt(P))
 	  && (front.ptype() == KNIGHT);
@@ -82,7 +82,7 @@ namespace osl
 	const Player P = move.player();
 	const Move lastMove=env.history->lastMove();
 	const Position to = move.to();
-	return (lastMove.to() == Direction_Table.nextPosition(P, to, U))
+	return (lastMove.to() == Board_Table.nextPosition(P, to, U))
 	  && SilverHeadOfKnight::isInCategory(env, move);
       }
       static void generate(const CategoryEnv& env, MoveVector& moves)
@@ -96,7 +96,7 @@ namespace osl
 	if (! env.state->hasPieceOnStand(P, SILVER))
 	  return;
 	const Position to
-	  = Direction_Table.nextPosition(alt(P), lastMove.to(), U);
+	  = Board_Table.nextPosition(alt(P), lastMove.to(), U);
 	if (env.state->getPieceOnBoard(to) != Piece::EMPTY())
 	  return;
 	moves.push_back(Move(to, SILVER, P));
