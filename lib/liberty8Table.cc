@@ -10,10 +10,19 @@ namespace osl{
    */
   static bool hasShortMove(Ptype ptype,int dx, int dy,int dx0, int dy0){
     if(dx<-8 || 8<dx || dy<-8 || 8<dy) return false;
+
+    // std::cerr << ptype << " " << dx << " " << dy << " " << dx0 << " " << dy0 << "\n";   
     // 1マス離れたところにも利きを持ちうるか?
+    const Offset32 long_offset = newOffset32(dx,dy);
     EffectContent effectContent=ptypeTable.getEffect(newPtypeO(BLACK,ptype),
-						     newOffset32(dx,dy));
-    Offset offset=directionTable.getShortOffset(newOffset32(dx,dy));
+						     long_offset);
+    Offset offset=directionTable.getShortOffset(long_offset);
+    if (dx == -1 && dy == 8 && dx0 == -2 && dy0 == 7 && ptype == ROOK)
+    {
+        std::cerr << ptype << " " << dx << " " << dy << " "
+                  << dx0 << " " << dy0 << " " << offset << " "
+                  << long_offset << " " << effectContent << "\n";
+    }
     if (hasUnblockableEffect(effectContent)) {
       assert(offset!=OFFSET_ZERO);
       int dx1=dx+getDx(offset);
