@@ -22,7 +22,7 @@ osl::search::analyzer::DotAnalyzerProof::
 void osl::search::analyzer::DotAnalyzerProof::
 absoluteBound(unsigned int depth, bool is_lower, int bound, Player turn, 
 	      int limit, const SimpleHashRecord *from,
-	      const SimpleHashRecord *record, const MoveLogProb& move) const
+	      const SimpleHashRecord *record, const MoveLogProb& move)
 {
   if (! record) 
     return;
@@ -114,14 +114,14 @@ absoluteBound(unsigned int depth, bool is_lower, int bound, Player turn,
 }
 
 void osl::search::analyzer::DotAnalyzerProof::
-analyzeQuiescence(const HashKey& root) const
+analyzeQuiescence(const HashKey& root)
 {
   MoveLogProb dummy;
   analyze(root, 0);	// fixme
 }
 
 void osl::search::analyzer::DotAnalyzerProof::
-analyze(const HashKey& key, int limit) const
+analyze(const HashKey& key, int limit)
 {
   const SimpleHashRecord *record = table.find(key);
   if (! record) 
