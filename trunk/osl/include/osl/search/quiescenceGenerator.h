@@ -538,7 +538,9 @@ attackKing8(const NumEffectState& state, MoveVector& moves)
   using namespace move_action;
   MoveVector all_moves;
   Store store(all_moves);
-  
+
+  MoveVector not_drop;
+  MoveVector major_piece;
   move_generator::AddEffect8<P>::generate(state, store);
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
        ++p)
@@ -554,8 +556,9 @@ attackKing8(const NumEffectState& state, MoveVector& moves)
 	    >= eval::PtypeEvalTraits<KNIGHT>::val))
       continue;
 
-    // TODO: open の場合の確認
-    if (p->ptype() != PAWN)
+    const Ptype ptype = p->ptype();
+    const Ptype basic_ptype = unpromote(ptype);
+    if (ptype != PAWN)
     {
       const int defense = state.countEffect(alt(P),to);
       const int offense = state.countEffect(P,to) + (p->isDrop() ? 1 : 0);
@@ -563,8 +566,11 @@ attackKing8(const NumEffectState& state, MoveVector& moves)
 	continue;
       if (offense == 1)	// 歩のつきすてのみ許可
 	continue;
+      if (((basic_ptype == BISHOP) || (basic_ptype == ROOK))
+	  && defense)
+	continue; // 大駒は利きのあるところにはいかない TODO: kingのみ許可?
       if ((defense == offense)
-	  && (unpromote(p->ptype()) != PAWN)
+	  && (basic_ptype != PAWN)
 	  && (! AdditionalEffect::hasEffect(state, to, P)))
 	continue;
       // 歩の前は読まない TODO: 桂馬だけ許す?
@@ -574,6 +580,18 @@ attackKing8(const NumEffectState& state, MoveVector& moves)
       if (front_piece.ptypeO() == newPtypeO(alt(P),PAWN))
 	continue;
     }
+    if ((basic_ptype == BISHOP) || (basic_ptype == ROOK))
+      major_piece.push_back(*p);
+    else if (! p->isDrop())
+      not_drop.push_back(*p);
+    else
+      moves.push_back(*p);
+  }
+  if (moves.size() <= 5)
+    moves.push_back(not_drop.begin(), not_drop.end());
+  for (MoveVector::const_iterator p=major_piece.begin();
+       (p!=major_piece.end()) && (moves.size() <= 5); ++p)
+  {
     moves.push_back(*p);
   }
 }

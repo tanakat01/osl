@@ -34,6 +34,7 @@ namespace osl
 	DropDepthFromRoot = 2,
 	AttackMajorPieceDepthFromRoot = 2,
 	AdvanceBishopDepthFromRoot = 2,
+	AttackKing8DepthFromRoot = 2,
       };
       enum { 
 	/** pass をした時に消費する深さ */
@@ -734,6 +735,21 @@ searchMain(QuiescenceRecord *record,
 	return cur_val;
     }
   }
+#ifdef QSEARCH_KING8
+  if (depthFromRoot() < QSearchPrivateTraits::AttackKing8DepthFromRoot)
+  {
+    if (! isRecorded<has_record,QuiescenceFlags::Flags>
+	(record, QuiescenceFlags::KING8_ATTACK))
+    {
+      moves.clear();
+      QuiescenceGenerator<P>::attackKing8(state.state(), moves);
+      recordGeneration<has_record>(record, QuiescenceFlags::KING8_ATTACK, moves);
+      if (examineMoves<P,has_record,false,KING8_ATTACK>
+	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+	return cur_val;
+    }
+  }
+#endif
   if ((depthFromRoot() < QSearchPrivateTraits::AttackKnightDepthFromRoot)
       && (! isRecorded<has_record,QuiescenceFlags::Flags>
 	  (record, QuiescenceFlags::KNIGHT_ATTACK)))
