@@ -51,7 +51,6 @@ testProblems(SearchRecorder& recorder,
 {
   for (int i=0; i<numProblems; ++i)
   {
-    recorder.setLogMargin(100);
     EvalHashEffectState eState((CsaString(problems[i].state).getInitialState()));
     SimpleHashTable table(100000,-4,verbose());
     RpMtdf mtdfSearcher(eState, table, recorder);
@@ -68,17 +67,22 @@ testProblems(SearchRecorder& recorder,
 void MtdfCaptureCheckIDTest::testProblems1()
 {
   osl::SearchRecorder recorder("MtdfCaptureCheckIDTest.testProblems500");
+  recorder.setLogMargin(100);
   testProblems(recorder, problems1, numProblems1, 500);
 }
 void MtdfCaptureCheckIDTest::testProblems2()
 {
   osl::SearchRecorder recorder("MtdfCaptureCheckIDTest.testProblems800");
+  recorder.setLogMargin(100);
   testProblems(recorder, problems1, numProblems1, 800);
 }
 void MtdfCaptureCheckIDTest::testProblems3()
 {
   osl::SearchRecorder recorder("MtdfCaptureCheckIDTest.testProblems1200");
+  recorder.setLogMargin(100);
   testProblems(recorder, problems1, numProblems1, 1200);
+  // recorder.setLogMargin(1200);
+  testProblems(recorder, problems3, numProblems3, 1200);
 }
 
 /* ------------------------------------------------------------------------- */

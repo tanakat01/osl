@@ -10,6 +10,7 @@ namespace osl
     struct RealizationProbability
     {
       enum {
+	defaultProb = 1,
 	reSearch    = 100,
 	killerMove  = 200,
 	tableMove   = 100,

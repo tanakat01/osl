@@ -14,7 +14,7 @@ namespace osl
      * Á´ÉýÃµº÷ÍÑ
      * @see StandardMoveGenerator
      */
-    typedef CategoryList<Classify<CategoryList<FullWidth > > > FWMoveGen;
+    typedef CategoryList<FullWidth> FWMoveGen;
   }
   using category::FWMoveGen;
 }

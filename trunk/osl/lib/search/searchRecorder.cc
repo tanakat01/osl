@@ -68,9 +68,12 @@ struct osl::search::SearchRecorder::Recorder
   std::ostream& stream()
   {
     assert(os);
+#if 0
     os << currentDepth << ':';
+#endif
     for (int i=0; i<currentDepth; ++i)
-      os << "  ";
+      os << '*';
+    os << ' ';
     return os;
   }
   /** 変な名前だけど記録を取る深さに収まっている事を調べる */

@@ -33,12 +33,12 @@ namespace osl
 	     typename Recorder=NullRecorder, 
 	     typename Probabilities=RealizationProbability>
     class AlphaBeta
-      : public NullWindowSearch<State,MoveGenerator,Table,Recorder,RealizationProbability>
+      : public NullWindowSearch<State,MoveGenerator,Table,Recorder,Probabilities>
     {
       typedef SearchFramework<State,MoveGenerator,Table,Recorder,
-			      RealizationProbability> framework_t;
+			      Probabilities> framework_t;
       typedef NullWindowSearch<State,MoveGenerator,Table,Recorder,
-			       RealizationProbability> base_t;
+			       Probabilities> base_t;
     public:
       typedef State state_t;
       typedef typename State::effect_state_t effect_state_t;

@@ -93,7 +93,7 @@ void MtdfTest::testProblems(SearchRecorder& recorder,
 void MtdfTest::testProblems1()
 {
   osl::SearchRecorder recorder("MtdfTest.testProblems500");
-  recorder.setLogMargin(100);
+  recorder.setLogMargin(1000);
   testProblems(recorder, problems1, numProblems1, 500);
 }
 void MtdfTest::testProblems2()
@@ -106,10 +106,8 @@ void MtdfTest::testProblems3()
 {
   osl::SearchRecorder recorder("MtdfTest.testProblems1500");
   recorder.setLogMargin(100);
-#if 0
-  // 取り合いを強化したら重くなったので保留
   testProblems(recorder, problems1, numProblems1, 1500);
-#endif
+  // recorder.setLogMargin(1500);
   testProblems(recorder, problems3, numProblems3, 1500);
 }
 

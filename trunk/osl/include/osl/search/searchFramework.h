@@ -41,9 +41,9 @@ namespace osl
 	     typename Recorder=NullRecorder, 
 	     typename Probabilities=RealizationProbability>
     class SearchFramework
-      : public SearchBase<State,MoveGenerator,Table,Recorder,RealizationProbability>
+      : public SearchBase<State,MoveGenerator,Table,Recorder,Probabilities>
     {
-      typedef SearchBase<State,MoveGenerator,Table,Recorder,RealizationProbability> base_t;
+      typedef SearchBase<State,MoveGenerator,Table,Recorder,Probabilities> base_t;
     public:
       typedef State state_t;
       typedef typename State::effect_state_t effect_state_t;
@@ -53,10 +53,7 @@ namespace osl
       typedef Probabilities Probabilities_t;
       /** 再探索や，指手生成でより確率の高い手があったときに無視する範囲 */
       static const int reSearchLimitMargin = 80;
-#if 0
-      /** comment for debug */
-    private:
-#endif
+    protected:
       State state;
       int rootDepth;
       int rootLimit;

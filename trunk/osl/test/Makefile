@@ -43,7 +43,12 @@ PROF = -Wall $(CXXOPTFLAGS) $(CPUOPTION) -finline-limit=1200 -DNDEBUG -pg
 endif
 CXXFLAGS =  -DOSL_HOME=\"$(shell dirname `pwd`)\" $(PROF) $(GCH_INCLUDES) $(INCLUDES)
 
-all : testBoard testSearch testAll testCategory
+all : 
+	$(MAKE) update-lib
+	$(MAKE) test-target
+test-target: testBoard testSearch testAll testCategory
+update-lib:
+	cd $(OSL_HOME)/lib; $(MAKE)
 
 BOARD_OBJS = boardTest.o ptypeTest.o \
 	moveSorterTest.o playerTest.o pieceTest.o \

@@ -8,6 +8,7 @@
 
 namespace osl
 {
+  class MoveVector;
   namespace category
   {
     /**
@@ -17,6 +18,10 @@ namespace osl
     {
       static const char *getName() { return "FullWidth"; }
       static const FixedValueTable probTable; // 500;
+      /**
+       * 王手の時は逃げる手のみ，そうでなければ全ての手を生成
+       */
+      static void generate(const CategoryEnv& env, MoveVector& out);
       static bool isInCategory(const CategoryEnv& env, Move)
       {
 	return true;
