@@ -3,6 +3,7 @@
 #ifndef _BOARD_KEY_H
 #define _BOARD_KEY_H
 #include "osl/carray.h"
+#include "osl/pieceStand.h"
 #include <cstddef>
 
 namespace osl{
@@ -26,16 +27,266 @@ namespace osl{
     int_t& operator[](size_t i){
       return elements[i];
     }
+    /**
+     * rのplayer bitは必ずしも0でなくても良いことにする
+     */
+    GeneralBoardKey& operator+=(const GeneralBoardKey& r)
+    {
+      for(size_t i=0;i<SIZE;i++)
+	elements[i]+=r.elements[i];
+      return *this;
+    }
+    /**
+     * rのplayer bitは必ずしも0でなくても良いことにする
+     */
+    GeneralBoardKey& operator-=(const GeneralBoardKey& r)
+    {
+      for(size_t i=0;i<SIZE;i++)
+	elements[i]-=r.elements[i];
+      return *this;
+    }
+    void changeTurn()
+    {
+      elements[0]^=static_cast<int_t>(1);
+    }
+    /**
+     * setされていない状況でだけ使うべし．
+     */
+    void setPlayer(Player p) 
+    { 
+      assert((elements[0]&static_cast<int_t>(1))==static_cast<int_t>(0));
+      elements[0]=playerToIndex(p);
+    }
+    bool isPlayerOfTurn(Player p) const
+    {
+      return (static_cast<int>(elements[0]) & 1) == playerToIndex(p);
+    }
+    /**
+     * elements[0]の最下位ビットは0にする
+     */
+    void setRandom();
   };
+
+  template<typename Integer,size_t SIZE>
+  inline bool operator==(const GeneralBoardKey<Integer,SIZE>& l,
+			 const GeneralBoardKey<Integer,SIZE>& r)
+  {
+    for(size_t i=0;i<SIZE;i++)
+      if(l[i]!=r[i]) return false;
+    return true;
+  }
+  template<typename Integer,size_t SIZE>
+  inline bool operator!=(const GeneralBoardKey<Integer,SIZE>& l,
+			 const GeneralBoardKey<Integer,SIZE>& r)
+  {
+    return !(l==r);
+  }
+  /**
+   * set等で使うためのみの不等号
+   * full orderであること以外に深い意味はない
+   */
+  template<typename Integer,size_t SIZE>
+  inline bool operator<(const GeneralBoardKey<Integer,SIZE>& l,
+			 const GeneralBoardKey<Integer,SIZE>& r)
+  {
+    for(size_t i=0;i<SIZE-1;i++)
+      if(l[i]!=r[i]) return l[i]<r[i];
+    return l[SIZE-1]<r[SIZE-1];
+  }
+
   /**
    * hashのkeyも含んだBoardKeyの定義
    */
   template<typename BoardKeyBase>
-  struct GeneralSignatureBoardKey
+  class GeneralSignatureBoardKey
   {
+  public:
+    typedef BoardKeyBase base_t;
+    typedef typename BoardKeyBase::int_t int_t;
+  private:
     BoardKeyBase key;
     unsigned int signature;
+  public:
+    unsigned int getSignature() const
+    {
+      return signature;
+    }
+    void setSignature(int s)
+    {
+      signature=s;
+    }
+    const BoardKeyBase& getKey() const{ return key; }
+    size_t size() const{ 
+      return key.size(); 
+    }
+    int_t operator[](size_t i) const{
+      return key[i];
+    }
+    int_t& operator[](size_t i){
+      return key[i];
+    }
+    GeneralSignatureBoardKey& operator+=(const GeneralSignatureBoardKey& r)
+    {
+      key+=r.key;
+      signature+=r.signature;
+      return *this;
+    }
+    GeneralSignatureBoardKey& operator-=(const GeneralSignatureBoardKey& r)
+    {
+      key-=r.key;
+      signature-=r.signature;
+      return *this;
+    }
+    void changeTurn()
+    {
+      key.changeTurn();
+    }
+    void setPlayer(Player p) 
+    { 
+      key.setPlayer(p);
+    }
+    bool isPlayerOfTurn(Player p) const
+    {
+      return key.isPlayerOfTurn(p);
+    }
+    void setRandom();
   };
+
+  template<typename T>
+  inline bool operator==(const GeneralSignatureBoardKey<T>& l,
+			 const GeneralSignatureBoardKey<T>& r)
+  {
+    /**
+     * signatureが違う場合の方が多いだろう
+     */
+    return l.getSignature() == r.getSignature() &&
+      l.key == r.key;
+  }
+  template<typename T>
+  inline bool operator!=(const GeneralSignatureBoardKey<T>& l,
+			 const GeneralSignatureBoardKey<T>& r)
+  {
+    return !(l==r);
+  }
+  /**
+   * set等で使うためのみの不等号
+   * full orderであること以外に深い意味はない
+   */
+  template<typename T>
+  inline bool operator<(const GeneralSignatureBoardKey<T>& l,
+			const GeneralSignatureBoardKey<T>& r)
+  {
+    if(l.getSignature() < r.getSignature()) return true;
+    else if(r.getSignature() < l.getSignature()) return false;
+    return l.key < r.key;
+  }
+
+  /**
+   * 駒台(piece stand)の情報も含んだもの
+   */
+  template<typename SignatureBoardKeyBase>
+  struct GeneralHashKey
+  {
+    typedef SignatureBoardKeyBase base_t;
+    SignatureBoardKeyBase signatureKey;
+    PieceStand pieceStand;
+
+    typedef typename SignatureBoardKeyBase::int_t int_t;
+
+    unsigned int getSignature() const
+    {
+      return signatureKey.getSignature();
+    }
+    void setSignature(int s)
+    {
+      signatureKey.setSignature(s);
+    }
+    size_t size() const{ 
+      return signatureKey.size(); 
+    }
+    int_t operator[](size_t i) const{
+      return signatureKey[i];
+    }
+    int_t& operator[](size_t i){
+      return signatureKey[i];
+    }
+    /**
+     * 駒台の情報を除いて同じかどうか
+     * 手番が異なるものは異なると定義する
+     */
+    bool isSameBoard(const GeneralHashKey& key) const
+    {
+      return signatureKey == key.signatureKey;
+    }
+    GeneralHashKey& operator+=(const GeneralHashKey& r)
+    {
+      signatureKey+=r.signatureKey;
+      pieceStand.addAtmostOnePiece(r.pieceStand);
+      return *this;
+    }
+    GeneralHashKey& operator-=(const GeneralHashKey& r)
+    {
+      signatureKey-=r.signatureKey;
+      pieceStand.subAtmostOnePiece(r.pieceStand);
+      return *this;
+    }
+    PieceStand blackStand() const 
+    { 
+      return pieceStand;
+    }
+    void changeTurn()
+    {
+      signatureKey.changeTurn();
+    }
+    void setPlayer(Player p) 
+    { 
+      signatureKey.setPlayer(p);
+    }
+    bool isPlayerOfTurn(Player p) const
+    {
+      return signatureKey.isPlayerOfTurn(p);
+    }
+    /**
+     * pieceStandには触らない
+     */
+    void setRandom();
+    
+  };
+  template<typename T>
+  inline bool operator==(const GeneralHashKey<T>& l,
+			 const GeneralHashKey<T>& r)
+  {
+    /**
+     * signatureKeyが違う場合の方が多いだろう
+     */
+    return l.signatureKey == r.signatureKey &&
+      l.pieceStand == r.pieceStand;
+  }
+  template<typename T>
+  inline bool operator!=(const GeneralHashKey<T>& l,
+			 const GeneralHashKey<T>& r)
+  {
+    return !(l==r);
+  }
+  /**
+   * set等で使うためのみの不等号
+   * full orderであること以外に深い意味はない
+   */
+  template<typename T>
+  inline bool operator<(const GeneralHashKey<T>& l,
+			const GeneralHashKey<T>& r)
+  {
+    if(l.pieceStand < r.pieceStand) return true;
+    else if(r.pieceStand < l.pieceStand) return false;
+    return l.signatureKey < r.signatureKey;
+  }
+
+  typedef GeneralBoardKey<unsigned int,4> BoardKey32;
+  typedef GeneralBoardKey<unsigned long long,2> BoardKey64;
+  typedef GeneralSignatureBoardKey<BoardKey32> SignatureKey32;
+  typedef GeneralSignatureBoardKey<BoardKey64> SignarureKey64;
+  typedef GeneralHashKey<SignatureKey32> _HashKey32;
+  typedef GeneralHashKey<SignatureKey64> _HashKey64;
 }
 
 #endif /* _BOARD_KEY_H */
