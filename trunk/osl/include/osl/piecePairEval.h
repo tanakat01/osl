@@ -79,25 +79,33 @@ namespace osl
     int& valueOf(unsigned int i1, unsigned int i2)
     {
       const unsigned int index = indexOf(i1,i2);
+#ifdef PIECE_PAIR_EXTRA_DEBUG
       assert((0 <= index) && (index < maxPairIndex));
+#endif
       return values[index];
     }
     int& valueOf(Piece p1, Piece p2)
     {
       const unsigned int index = indexOf(p1,p2);
+#ifdef PIECE_PAIR_EXTRA_DEBUG
       assert((0 <= index) && (index < maxPairIndex));
+#endif
       return values[index];
     }
     int valueOf(unsigned int i1, unsigned int i2) const
     {
       const unsigned int index = indexOf(i1,i2);
+#ifdef PIECE_PAIR_EXTRA_DEBUG
       assert((0 <= index) && (index < maxPairIndex));
+#endif
       return values[index];
     }
     int valueOf(Piece p1, Piece p2) const
     {
       const unsigned int index = indexOf(p1,p2);
+#ifdef PIECE_PAIR_EXTRA_DEBUG
       assert((0 <= index) && (index < maxPairIndex));
+#endif
       return values[index];
     }
 
@@ -190,8 +198,10 @@ namespace osl
      */
     template<class State> 
     void doSimpleMove(State const& state,Position from, Position to, int promoteMask){
+#ifdef PIECE_PAIR_EXTRA_DEBUG
       assert(state.getPieceAt(from) != PIECE_EMPTY);
       assert(state.getPieceAt(to) == PIECE_EMPTY);
+#endif
       const Piece oldPiece=state.getPieceAt(from);
       const Piece newPiece=promoteWithMask(oldPiece,promoteMask); // pos が不正確
       const Player player = getOwner(oldPiece);
@@ -205,8 +215,10 @@ namespace osl
      */
     template<class State> 
     void undoSimpleMove(State const& state,Position from, Position to, int promoteMask){
+#ifdef PIECE_PAIR_EXTRA_DEBUG
       assert(state.getPieceAt(to) != PIECE_EMPTY);
       assert(state.getPieceAt(from) == PIECE_EMPTY);
+#endif
       const Piece oldPiece=state.getPieceAt(to);
       const Piece newPiece=unpromoteWithMask(oldPiece,promoteMask); // pos が不正確
       const Player player = getOwner(oldPiece);
@@ -217,7 +229,9 @@ namespace osl
     }
     template<class State> 
     void doPutMove(State const& state,Position to,Ptype ptype){
+#ifdef PIECE_PAIR_EXTRA_DEBUG
       assert(state.getPieceAt(to) == PIECE_EMPTY);
+#endif
       const Player player = state.getTurn();
       const unsigned int indexOld = PiecePairEvalTable::indexOf(player, OFFBOARD, ptype);
       const unsigned int indexNew = PiecePairEvalTable::indexOf(player, to, ptype);
@@ -225,7 +239,9 @@ namespace osl
     }
     template<class State> 
     void undoPutMove(State const& state,Position to,Ptype ptype){
+#ifdef PIECE_PAIR_EXTRA_DEBUG
       assert(state.getPieceAt(to) != PIECE_EMPTY);
+#endif
       const Player player = state.getTurn();
       const unsigned int indexOld = PiecePairEvalTable::indexOf(state.getPieceAt(to));
       const unsigned int indexNew = PiecePairEvalTable::indexOf(player, OFFBOARD, ptype);
@@ -233,8 +249,10 @@ namespace osl
     }
     template<class State> 
     void doCaptureMove(State const& state,Position from, Position to, Piece victim,int promoteMask){
+#ifdef PIECE_PAIR_EXTRA_DEBUG
       assert(state.getPieceAt(from) != PIECE_EMPTY);
       assert(state.getPieceAt(to) != PIECE_EMPTY);
+#endif
       const Piece oldPiece=state.getPieceAt(from);
       const Piece newPiece=promoteWithMask(oldPiece,promoteMask); // pos が不正確
       const Player player = getOwner(oldPiece);
@@ -249,8 +267,10 @@ namespace osl
     }
     template<class State> 
     void undoCaptureMove(State const& state,Position from, Position to, Ptype capturePtype,int promoteMask){
+#ifdef PIECE_PAIR_EXTRA_DEBUG
       assert(state.getPieceAt(to) != PIECE_EMPTY);
       assert(state.getPieceAt(from) == PIECE_EMPTY);
+#endif
       const Piece oldPiece=state.getPieceAt(to);
       const Piece newPiece=unpromoteWithMask(oldPiece,promoteMask); // pos が不正確
       const Player player = getOwner(oldPiece);
