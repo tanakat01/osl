@@ -112,13 +112,15 @@ namespace osl{
       T doUndoCaptureMove(F func,Position from, Position to, Piece p1,int promoteMask);
     template<class T,class F>
       T doUndoMove(F func,Move move);
+#if 0
     // effect
-    bool hasEffectBy(Player player,Position p);
-    bool hasEffectByBoard(Player player,Position p);
     template<Player P>
       inline bool hasEffectPos(Position p);
+    bool hasEffectBy(Player player,Position p);
     template<Player P>
       inline bool hasEffectPosBoard(Position p);
+    bool hasEffectByBoard(Player player,Position p);
+#endif
   };
   
   // 生成
@@ -547,6 +549,7 @@ namespace osl{
     setPieceOf(num1,p1);
   }
   
+#if 0
   // effect
   
   // NullEffectでどこまでいけるか?
@@ -597,7 +600,9 @@ namespace osl{
     else
       return hasEffectPos<WHITE>(pos);
   }
+#endif
   
+#if 0
   // NullEffectでどこまでいけるか?
   // Number baseでやってみる．
   template<typename Xmask>
@@ -640,7 +645,7 @@ namespace osl{
       return hasEffectPosBoard<WHITE>(pos);
   }
   
-  
+#endif  
   
   
   

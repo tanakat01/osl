@@ -303,11 +303,6 @@ namespace osl {
     template<class T,class F>
     T doUndoMove(F func,Move move);
     // effect
-    bool hasEffectByBoard(Player player,Position p);
-    template<Player P>
-    inline bool hasEffectPos(Position p);
-    template<Player P>
-    inline bool hasEffectPosBoard(Position p);
     bool isConsistent(bool showError) const{
       if(!state.isConsistent(showError)) return false;
       NumBitmapEffectTable<State> effects1(state);
