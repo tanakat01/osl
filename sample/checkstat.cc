@@ -39,7 +39,7 @@ bool showProofTree = false;
 int showAllTreeDepth = 0;
 int showTreeDepth = 0;
 bool showEscapeFilename = false;
-bool forceAttack = true;
+bool forceAttack = false;
 
 int numCheckMate=0, numEscape=0, numUnkown=0;
 
