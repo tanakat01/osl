@@ -121,10 +121,17 @@ loadFromTextFile(const char *filename,
 	values[i] -= 1;
     }
   }
-  if ((! sameOwnerPairBonus)&&(! differentOwnerAdjustment))
+  if ((! sameOwnerPairBonus)
+      && (! sameOwnerPairBonusOffBoard)
+      && (! differentOwnerAdjustment)
+      && (! differentOwnerAdjustmentOffBoard))
     return true;
 
-  std::cerr << "adjusting weights by " << sameOwnerPairBonus  << "\n";
+  std::cerr << "adjusting weights by " << sameOwnerPairBonus 
+	    << " " << sameOwnerPairBonusOffBoard
+	    << " " << differentOwnerAdjustment
+	    << " " << differentOwnerAdjustmentOffBoard
+	    << "\n";
   for (int x=1; x<=9; ++x)
   {
     for (int y=1; y<=9; ++y)
