@@ -1,7 +1,7 @@
 /* simpleHashRecord.h
  */
-#ifndef _SIMPLEHASHRECORD_H
-#define _SIMPLEHASHRECORD_H
+#ifndef _SEARCH_SIMPLEHASHRECORD_H
+#define _SEARCH_SIMPLEHASHRECORD_H
 
 #include "osl/search/quiescenceRecord.h"
 #include "osl/moveLogProb.h"
@@ -136,7 +136,7 @@ namespace osl
 } // namespace osl
 
 
-#endif /* _SIMPLEHASHRECORD_H */
+#endif /* _SEARCH_SIMPLEHASHRECORD_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

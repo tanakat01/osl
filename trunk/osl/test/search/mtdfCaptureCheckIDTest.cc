@@ -7,7 +7,7 @@
 #include "osl/search/searchRecorder.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/analyzer/tableAnalyzer.h"
-#include "osl/search/analyzer/dotAnalyzer.h"
+#include "osl/search/analyzer/dotAnalyzerAll.h"
 #include "osl/category/standardMoveGenerator.h"
 #include "osl/evalHashEffectState.h"
 #include "osl/category/fWMoveGen.h"

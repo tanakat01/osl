@@ -1,0 +1,45 @@
+/* logWriter.h
+ */
+#ifndef _LOGWRITER_H
+#define _LOGWRITER_H
+
+#include "osl/move.h"
+#include <iosfwd>
+
+namespace osl
+{
+  class MoveLogProb;
+  namespace search
+  {
+    class SimpleHashRecord;
+    namespace analyzer
+    {
+      /**
+       * 探索ログ log を書き出す抽象クラス.
+       */
+      class LogWriter
+      {
+      public:
+	LogWriter();
+	virtual ~LogWriter();
+	/**
+	 * @param important ユーザが指定した読筋を指定する場合 true
+	 */
+	virtual void showNode(bool blackTurn, const SimpleHashRecord *record, 
+			      int limit, bool important) const = 0;
+	virtual void showNodeQuiescence(bool blackTurn, 
+					const SimpleHashRecord *record, 
+					int limit, bool important) const = 0;
+	virtual void showArc(const SimpleHashRecord *from,
+			     const SimpleHashRecord *to,
+			     const MoveLogProb& move, bool important) const = 0;
+      };
+    } // namespace analyzer
+  } // namespace search
+} // namespace osl
+
+#endif /* _LOGWRITER_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

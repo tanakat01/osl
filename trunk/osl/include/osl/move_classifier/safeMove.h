@@ -13,7 +13,7 @@ namespace osl
   {
     /**
      * 元々，手番の玉に王手がかかっていない状態で自殺手でないことをチェック.
-     * DropMoveの時には呼ばない
+     * DropMoveの時には呼べない
      */
     template <Player P>
     struct SafeMove
