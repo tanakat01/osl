@@ -77,10 +77,10 @@ void effectTest::testShow(){
 }
 
 typedef SimpleState<BitXmask,ArrayTrail> BitTrailState;
+typedef EffectState<BitTrailState,NullBoardEffect> BoardTrailState;
 
 typedef EffectState<BitSimpleState,NullPieceEffect> PieceEffectState;
 typedef EffectState<BitSimpleState,NullBoardEffect> BoardEffectState;
-typedef EffectState<BitTrailState,NullBoardEffect> BoardTrailState;
 
 typedef EffectState<BitSimpleState,NumBitmapEffectTable<BitSimpleState> > NumEffectState;
 typedef EffectState<BitSimpleState,NumSimpleEffectTable<BitSimpleState> > NumSimpleState;
@@ -275,7 +275,8 @@ static void timeMoves(char *msg, State& state,const std::vector<osl::Move>& move
 
 template<class State>
 static void timeMovesRecSub(State& state,const std::vector<osl::Move>& moves,int index,int limit){
-  if(index>=limit) return;
+  //  if(index>=limit) return;
+  if(index>=20) return;
   Move move=moves[index];
   state.doMove(move);
   timeMovesRecSub(state,moves,index+1,limit);
@@ -286,20 +287,41 @@ template<class State>
 static void timeMovesRec(char *msg, State& state,const std::vector<osl::Move>& moves){
   clock_start();
   timeMovesRecSub(state,moves,0,moves.size());
-  clock_stop(msg,moves.size());
+  //  clock_stop(msg,moves.size());
+  clock_stop(msg,20);
 }
 
 template<class State>
-static void timeMovesTrailRecSub(State& state,const std::vector<osl::Move>& moves,int index,int limit){
-  if(index>=limit) return;
+static void timeMovesRecSub(State& state,const std::vector<osl::Move>& moves,int index,int limit){
+  //  if(index>=limit) return;
+  if(index>=20) return;
   Move move=moves[index];
-  typename State::TrailPtr p=state.getPtr(); 
+  state.doMove(move);
+  timeMovesRecSub(state,moves,index+1,limit);
+  state.undoMove(move);
+}
+
+template<class State>
+static void timeMovesRec(char *msg, State& state,const std::vector<osl::Move>& moves){
+  clock_start();
+  timeMovesRecSub(state,moves,0,moves.size());
+  //  clock_stop(msg,moves.size());
+  clock_stop(msg,20);
+}
+
+
+template<class State>
+static void timeMovesTrailRecSub(State& state,const std::vector<osl::Move>& moves,int index,int limit){
+  //  if(index>=limit) return;
+  if(index>=10) return;
+  Move move=moves[index];
   //  BitSimpleState::TrailType tr0;
   //  EffectState<BitSimpleState,NullBoardEffect>::TrailType tr1; 
   //  BoardTrailState::TrailType tr2; 
   //  typename State::TrailType tr3;
+  typename State::TrailPtr p=state.getPtr(); 
   state.doMove(move);
-  timeMovesRecSub(state,moves,index+1,limit);
+  timeMovesTrailRecSub(state,moves,index+1,limit);
   state.unwind(p);
 }
 
@@ -307,7 +329,8 @@ template<class State>
 static void timeMovesTrailRec(char *msg, State& state,const std::vector<osl::Move>& moves){
   clock_start();
   timeMovesTrailRecSub(state,moves,0,moves.size());
-  clock_stop(msg,moves.size());
+  //  clock_stop(msg,moves.size());
+  clock_stop(msg,10);
 }
 
 template<class State>
@@ -348,10 +371,11 @@ static void testFileSpeed(const std::string& fileName){
 
   timeMovesRec<BoardEffectState>("BoardEffectStateRec",bState,moves);
 
-  typedef SimpleState<BitXmask,ArrayTrail> BitTrailState;
   BitTrailState bts(state);
-  BoardTrailState btState(bts);
+  BitTrailState bts1(state);
+  BoardTrailState btState(bts1);
   timeMovesTrailRec<BoardTrailState>("BoardTrailStateRec",btState,moves);
+  timeMovesTrailRec<BitTrailState>("BitTrailStateRec",bts,moves);
 
 
 
