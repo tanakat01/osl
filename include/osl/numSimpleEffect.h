@@ -413,6 +413,7 @@ namespace osl {
 #endif
     state_t& s(realState);		// キャスト
 
+    assert(s.isConsistent(true));
     int numIndex=ptypeTable.getIndex(ptype);
     unsigned int ownMochigoma=
       s.getOffBoardMask(s.getTurn()).getMask(numIndex) & ptypeTable.getMaskLow(ptype);
