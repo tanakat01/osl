@@ -9,6 +9,10 @@
 #endif
 #include <iostream>
 
+/** 定義すると局面の優越関係を記憶し，詰/不詰だけでなく証明数を伝播させる */
+// まだ成績が悪い
+// #define PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
+
 static const unsigned int check_extra_limit_max = 8u;
 
 namespace osl
@@ -65,6 +69,11 @@ selectBestAttackMove(const PathEncoding& path,
       }
 #endif
     }
+    else
+    {
+      if (bestChild->record)
+	check_assert(! bestChild->isLoopDetection(path));
+    }
     return result;
   }
 }
@@ -116,6 +125,12 @@ selectBestAttackMoveMain(const PathEncoding& path,
     unsigned int childProof, childDisProof;
     if (p->record)
     {
+#ifdef PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
+      if (p->record->sameBoards && (! isFinal(p->record->proofDisProof))
+	  && (! p->record->isVisited) && (! p->isLoopDetection(path)))
+	p->record->sameBoards->updateSlow<false>(getPlayer(p->move), *p->record, 
+						 PathEncoding(path, p->move));
+#endif      
       const TwinEntry *loopDetected = p->findLoop(path);
       if (loopDetected)
       {
@@ -258,6 +273,14 @@ selectBestDefenseMove(const PathEncoding& path,
     unsigned int childProof, childDisProof;
     if (p->record)
     {
+#ifdef PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
+      if (p->record->sameBoards && (! isFinal(p->record->proofDisProof))
+	  && (! p->record->isVisited) && (! p->isLoopDetection(path)))
+      {
+	p->record->sameBoards->updateSlow<true>(alt(getPlayer(p->move)), *p->record, 
+						PathEncoding(path, p->move));
+      }
+#endif      
       if (distance > p->record->distance)
 	distance = p->record->distance;
 
