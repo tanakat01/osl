@@ -35,7 +35,7 @@ CuiClient::run()
 	readAndProcessCommand();
       }
       int seconds;
-      const Move best_move = computerMove(seconds);
+      const Move best_move = computeMove(seconds);
       processComputerMove(best_move, seconds);
     }
   }
