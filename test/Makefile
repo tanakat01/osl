@@ -1,25 +1,14 @@
 OSL_HOME = ..
 -include $(OSL_HOME)/makefile.local
 -include makefile.local
+include $(OSL_HOME)/makefile.conf
 
-CPUTYPE ?= athlon
-GXX ?= g++
-CXX ?= $(GXX)
-CXX_HOME ?= /usr/local
-# CXX = icc
-#
 ifdef RELEASE
 else
 DEBUG = true
 endif
 
-OSL_ADD_INCLUDE_DIR=$(OSL_HOME)/include
-OSL_INCLUDE_DIR=$(OSL_ADD_INCLUDE_DIR)/osl
-OSL_LIB_DIR=$(OSL_HOME)/lib
-INCLUDES += -I$(OSL_ADD_INCLUDE_DIR)
-
-LDFLAGS +=  -L$(OSL_LIB_DIR)
-LOADLIBES = $(OSL_LIB_DIR)/libosl.a -lcppunit -lm 
+LOADLIBES = -losl -lcppunit -lm 
 
 ifeq ($(CXX),icc)
 ifdef DEBUG
@@ -73,13 +62,6 @@ PLAIN_PPAIR_OBJS = pairDifferenceTest.o
 
 OBJS = testAll.o $(BOARD_OBJS) $(SEARCH_OBJS) $(PPAIR_OBJS)
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
-
-.deps/%.d: %.cc
-	if [ ! -d `dirname $@` ]; then mkdir -p `dirname $@`; fi; \
-	set -e; $(GXX) -MM $(CXXFLAGS) $< \
-		| sed 's/^.*\.o[ :]*/$(subst /,\/,$(<:.cc=.o)) $(subst /,\/,$@) : /g' > $@; \
-		  sync; [ -s $@ ] || rm -f $@ 
-# [ -s $@ ] || rm -f $@ を使うとたまに(タイミングの関係で?)無限ループになる
 
 mt%Test: mt%Test.o $(OSL_LIB_DIR)/libosl.a testOne.o mtdfdebug.o
 	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< mtdfdebug.o $(LDFLAGS) $(LOADLIBES) 

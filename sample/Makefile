@@ -1,37 +1,22 @@
 OSL_HOME = ..
 -include $(OSL_HOME)/makefile.local
 -include makefile.local
+include $(OSL_HOME)/makefile.conf
 
-CPUTYPE  ?= athlon
-GXX	 ?= g++
-CXX      ?= $(GXX)
-CXX_HOME ?= /usr/local
-# CXX = icc
-#
 # type make RELEASE=yes to build optimized programs
-ifdef RELEASE
-OSL_LIB_DIR=$(OSL_HOME)/release
-else
-DEBUG = true
-OSL_LIB_DIR=$(OSL_HOME)/lib
-endif
-
-OSL_ADD_INCLUDE_DIR=$(OSL_HOME)/include
-OSL_INCLUDE_DIR=$(OSL_ADD_INCLUDE_DIR)/osl
-INCLUDES = -I$(OSL_ADD_INCLUDE_DIR)
 
 LDFLAGS =  -L$(OSL_LIB_DIR)
-LOADLIBES = $(OSL_LIB_DIR)/libosl.a -lm 
+LOADLIBES = -losl -lm 
 
 ifeq ($(CXX),icc)
-ifdef DEBUG
+ifndef RELEASE
 PROF = -w1 -O  -DDEBUG
 else
 PROF = -w1 -O3 -wp_ipo -ipo_obj -unroll8 -DNDEBUG # -prof_use
 endif
 LDFLAGS +=  -L/opt/intel/compiler70/ia32/lib
 else
-ifdef DEBUG
+ifndef RELEASE
 CXXOPTFLAGS = -O
 PROF = -pipe -Wall $(CXXOPTFLAGS) -g -DDEBUG
 else
@@ -64,9 +49,4 @@ clean:
 distclean: clean 
 	rm -f *~
 
-.deps/%.d: %.cc
-	if [ ! -d .deps ]; then mkdir .deps; fi; \
-	set -e; $(GXX) -MM $(CXXFLAGS) $< \
-		| sed 's/\($$*\)\.o[ :]*/\1.o $(subst /,\/,$@) : /g' > $@; \
-		  [ -r $@ ] || rm -f $@
 -include $(patsubst %.cc,.deps/%.d,$(SRCS))
