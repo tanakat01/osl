@@ -4,6 +4,7 @@
 #define _STAT_ACTIVITYCOUNT_H
 
 #include <boost/scoped_array.hpp>
+#include <cassert>
 
 namespace osl
 {
@@ -27,6 +28,11 @@ namespace osl
        * threshold 以下のエントリは0にする
        */
       void loadBinary(const char *filename, int threshold);
+      bool isActive(unsigned int index) const
+      {
+	assert(index < length);
+	return counts[index];
+      }
     };
   } // namespace stat
 } // namespace osl
