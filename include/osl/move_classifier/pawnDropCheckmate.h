@@ -8,6 +8,7 @@
 #include "osl/position.h"
 #include "osl/direction.h"
 #include "osl/piece.h"
+#include "osl/effectUtil.h"
 namespace osl
 {
   namespace move_classifier
@@ -66,22 +67,24 @@ namespace osl
 	if (ptype != PAWN)
 	  return false;
 	const Player Opponent = PlayerTraits<P>::opponent;
-	const Position kingPosition 
-	  = state.template getKingPosition<Opponent>();
+	const Piece king = state.template getKingPiece<Opponent>();
+	const Position king_position = getPosition(king);
 	// DirectionPlayerTraits?
 	// 玉頭
-	if (kingPosition != (to + directionTable.template getOffset<P>(U)))
+	if (king_position != (to + directionTable.template getOffset<P>(U)))
 	  return false;
 	// 玉で取れない
 	if (! state.hasEffectBy(P, to))
 	  return false;
 	// 玉以外の駒で取れない
-	if (state.hasMultipleEffectBy(Opponent, to))
-	  return false;		// BUG!: 他の駒で取れても，玉が素抜きになればだめ
-	// どこにも逃げられない
-	if (canEscape(state, kingPosition, UL, to))
+	if (EffectUtil::template safeCaptureNotByKing<Opponent,State>
+	    (state, to, king)
+	    != PIECE_EMPTY)
 	  return false;
-	return escape7(state, kingPosition, to);
+	// どこにも逃げられない
+	if (canEscape(state, king_position, UL, to))
+	  return false;
+	return escape7(state, king_position, to);
       }
     };
   } // namespace move_classifier
@@ -90,20 +93,20 @@ namespace osl
 template <osl::Player P>
 template <class State>
 bool osl::move_classifier::PawnDropCheckmate<P>::
-escape7(const State& state, Position kingPosition, Position to)
+escape7(const State& state, Position king_position, Position to)
 {
   // U は歩
-  if (canEscape(state, kingPosition, UR, to))
+  if (canEscape(state, king_position, UR, to))
     return false;
-  if (canEscape(state, kingPosition, L, to))
+  if (canEscape(state, king_position, L, to))
     return false;
-  if (canEscape(state, kingPosition, R, to))
+  if (canEscape(state, king_position, R, to))
     return false;
-  if (canEscape(state, kingPosition, DL, to))
+  if (canEscape(state, king_position, DL, to))
     return false;
-  if (canEscape(state, kingPosition, D, to))
+  if (canEscape(state, king_position, D, to))
     return false;
-  if (canEscape(state, kingPosition, DR, to))
+  if (canEscape(state, king_position, DR, to))
     return false;
   return true;
 }

@@ -40,7 +40,7 @@ using namespace osl;
 using namespace osl::move_classifier;
 
 static
-bool isPawnCheckMate(const SimpleState& state, Move m)
+bool isPawnCheckMate(const NumEffectState& state, Move m)
 {
   using namespace osl::checkmate;
   // m は王手であること
@@ -56,7 +56,7 @@ bool isPawnCheckMate(const SimpleState& state, Move m)
 }
 
 static
-bool isPawnCheckMateTest(const SimpleState& state, Move m)
+bool isPawnCheckMateTest(const NumEffectState& state, Move m)
 {
   const Ptype ptype = getPtype(m);
   const Position from = getFrom(m);

@@ -352,8 +352,9 @@ namespace osl
       }
     }
 
-    /** 速度重視ではなく，実装時間重視 
-     * pos にある駒を取る move を生成して action の member を呼び出す
+    /** 
+     * pos にある駒を取る move を生成して action の member を呼び出す.
+     * 速度重視ではなく，実装時間重視 
      * @param action たとえば AlwayMoveAction
      */
     template<Player P,class Action>

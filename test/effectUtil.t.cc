@@ -17,12 +17,14 @@ class EffectUtilTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testForEachEffectOfMove);
   CPPUNIT_TEST(testCheapest);
   CPPUNIT_TEST(testPromotable);
+  CPPUNIT_TEST(testSafeCaptureNotByKing);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testMostValuableEffectOfMoveNotKing();
   void testCheapest();
   void testPromotable();
   void testForEachEffectOfMove();
+  void testSafeCaptureNotByKing();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(EffectUtilTest);
@@ -206,6 +208,44 @@ void EffectUtilTest::testPromotable()
 		       (WHITE, state, newPosition(6,7)));
 }
 
+void EffectUtilTest::testSafeCaptureNotByKing()
+{
+  const char *state_false_string =
+    "P1-OU-KI * +HI *  *  *  *  * \n"
+    "P2+FU *  *  *  *  *  *  *  * \n"
+    "P3 * +TO *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  *  *  *  *  *  *  * +OU\n"
+    "P+00FU\n"
+    "P-00AL\n"
+    "-\n";
+  const NumEffectState state_false(CsaString(state_false_string).getInitialState());
+  const Position target = newPosition(9,2);
+  CPPUNIT_ASSERT_EQUAL(PIECE_EMPTY, EffectUtil::safeCaptureNotByKing
+		       (WHITE, state_false, target));
+  
+  const char *state_true_string =
+    "P1-OU-KI * +KA *  *  *  *  * \n"
+    "P2+FU *  *  *  *  *  *  *  * \n"
+    "P3 * +TO *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  *  *  *  *  *  *  * +OU\n"
+    "P+00FU\n"
+    "P-00AL\n"
+    "-\n";
+  const NumEffectState state_true(CsaString(state_true_string).getInitialState());
+  CPPUNIT_ASSERT_EQUAL(state_true.getPieceOnBoard(newPosition(8,1)), 
+		       EffectUtil::safeCaptureNotByKing
+		       (WHITE, state_true, target));
+}
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

@@ -12,11 +12,11 @@ namespace osl
   namespace move_classifier
   {
     /**
-     * - Pの王をopen checkにする手でないことをチェック
-     *   P==move playerの時は自殺手かどうかのチェックに使う
-     *      王が動く場合には呼ばない
-     *   P!=move playerの時は通常のopen checkかどうかに使う
-     *  DropMoveの時には呼ばない
+     * Pの王をopen checkにする手でないことをチェック.
+     * - P==move playerの時は自殺手かどうかのチェックに使う.
+     *      王が動く場合には呼べない
+     * - P!=move playerの時は通常のopen checkかどうかに使う.
+     * - DropMoveの時には呼べない
      */
     template <Player P>
     struct KingOpenMove
