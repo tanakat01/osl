@@ -141,6 +141,21 @@ Table::Table()
       }
     }
   }
+  // 1つしか動けない香は歩と同じ点数に
+  for (int king_x=1; king_x<=9; ++king_x)
+  {
+    for (int king_y=1; king_y<=9; ++king_y)
+    {
+      const Position king(king_x, king_y);
+      for (int x=1; x<=9; ++x)
+      {
+	const Position b(x,2);
+	valueOf(king, BLACK, b, LANCE) = valueOf(king, BLACK, b, PAWN);
+	const Position w(x,8);
+	valueOf(king, WHITE, w, LANCE) = valueOf(king, WHITE, w, PAWN);
+      }
+    }
+  }
 }
 
 // ;;; Local Variables:
