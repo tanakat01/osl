@@ -43,6 +43,29 @@ Histogram::show(std::ostream& os) const
   }
 }
 
+void osl::stat::
+Histogram::showRatio(std::ostream& os, const Histogram& o) const
+{
+  if ((width == o.width)
+      && (length == o.length)
+      && (start == o.start))
+  {
+    int value=start;
+    for (size_t i=0; i<length; ++i, value+=width)
+    {
+      os << std::setw(5) << value << " - " << std::setw(5);
+      if (i+1 < length)
+	os << value+(int)width;
+      else
+	os << " ";
+      os << std::setw(8) << o.data[i]
+	 << std::setw(8) << data[i]
+	 << std::setw(8) << std::setprecision(2)
+	 << static_cast<double>(o.data[i])/data[i] << "\n";
+    }
+  }
+}
+ 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

@@ -40,6 +40,8 @@ namespace osl
 
       /** 結果を合算する length や width が異なっていたら何もしない*/
       void merge(const Histogram&);
+      /** \frac{*this}{numerator} を表示 length や width が異なっていたら何もしない*/
+      void showRatio(std::ostream& os, const Histogram& numerator) const;
     };
   } // namespace stat
 } // namespace osl
