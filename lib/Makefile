@@ -32,9 +32,9 @@ all : mytest
 
 $(O_FILES) : $(HEADERS)
 
-TEST_O_FILES = mytest.o boardTest.o ptypeTest.o ptype.o playerTest.o player.o board.o piece.o pieceTest.o
+TEST_O_FILES = mytest.o boardTest.o ptypeTest.o ptype.o playerTest.o player.o board.o piece.o pieceTest.o state.o stateTest.o
 
-mytest.o : boardTest.h ptypeTest.h playerTest.h pieceTest.h
+mytest.o : boardTest.h ptypeTest.h playerTest.h pieceTest.h stateTest.h
 
 boardTest.o : boardTest.h board.h
 
@@ -49,6 +49,12 @@ board.o : board.h
 piece.o : piece.h
 
 pieceTest.o : pieceTest.h piece.h
+
+state.o : state.h
+
+state.h : board.h ptype.h piece.h
+
+stateTest.o : stateTest.h state.h
 
 mytest: $(TEST_O_FILES)
 	$(CXX) $(L_FLAGS) -o mytest $(TEST_O_FILES) $(L_POSTFLAGS) -lcppunit
