@@ -18,7 +18,7 @@ namespace osl
 #ifdef DEBUG
     static int pieceBias;
 #else
-    static const int pieceBias=4;
+    static const int pieceBias=8;
 #endif
     static int composeValue(int val, int valPair)
     {
@@ -68,20 +68,12 @@ namespace osl
       ev.undoCaptureMove(state,from,to,capturePtype,promoteMask);
       pairEv.undoCaptureMove(state,from,to,capturePtype,promoteMask);
     }
-  private:
-    static int minusInfty(Int2Type<BLACK>)
-    {
-      return std::numeric_limits<int>::min();
-    }
-    static int minusInfty(Int2Type<WHITE>)
-    {
-      return std::numeric_limits<int>::max();
-    }
   public:
     template <Player P>
     static int minusInfty()
     {
-      return minusInfty(Int2Type<P>());
+      return composeValue(PieceEval::minusInfty<P>(),
+			  PiecePairEval::minusInfty<P>());
     }
     static bool isEvalValueConsistent(int v)
     {
