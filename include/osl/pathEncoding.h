@@ -49,8 +49,8 @@ namespace osl
     }
     void popMove(Move m)
     {
-      path -= pathEncodingTable.get(depth, m);
       --depth;
+      path -= pathEncodingTable.get(depth, m);
     }
     unsigned long long getPath() const { return path; }
     int getDepth() const { return depth; }

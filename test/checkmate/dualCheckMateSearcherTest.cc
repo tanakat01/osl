@@ -59,7 +59,7 @@ void dualCheckMateSearcherTest::testDistance()
 
   const CheckHashTable& table = checker.getTableBlack();
   const CheckHashRecord *record = table.find(hState.getHash());
-  CPPUNIT_ASSERT_EQUAL(distance+1, static_cast<int>(record->distance));
+  CPPUNIT_ASSERT_EQUAL(distance, static_cast<int>(record->distance));
 }
 
 void dualCheckMateSearcherTest::testPawnCheckMate()
