@@ -52,9 +52,8 @@ namespace osl
 							       NullCategory
 							      )))))))))))))))))))>    
     NewClassifier;
-    typedef Classify<CL(PawnBeforePawn,
-			CL(EnoughEffectCheck,
-			   NullCategory))>
+    typedef Classify<CL(EnoughEffectCheck,
+			NullCategory)>
     MiscClassifier;
     /**
      * ³ÎÎ¨Ãµº÷¤Ç»È¤¦ MoveGenerator.
@@ -64,20 +63,21 @@ namespace osl
        CL(BigramPosition,
 	  CL(SamePlayerBigramPosition,
 	     CL(BigramHistory,
-		CL(MiscClassifier,
-		   CL(Capture<ROOK>,
-		      CL(Capture<BISHOP>,
-			 CL(Pass,
-			    CL(Check,
-			       CL(Escape<ROOK>,
-				  CL(Escape<BISHOP>,
-				     CL(Capture<GOLD>,
-					CL(Capture<SILVER>,
-					   CL(Capture<KNIGHT>,
-					      CL(Capture<LANCE>,
-						 CL(NewClassifier,
-						    NullCategory
-						   ))))))))))))))))
+		CL(PawnBeforePawn,
+		   CL(MiscClassifier,
+		      CL(Capture<ROOK>,
+			 CL(Capture<BISHOP>,
+			    CL(Pass,
+			       CL(Check,
+				  CL(Escape<ROOK>,
+				     CL(Escape<BISHOP>,
+					CL(Capture<GOLD>,
+					   CL(Capture<SILVER>,
+					      CL(Capture<KNIGHT>,
+						 CL(Capture<LANCE>,
+						    CL(NewClassifier,
+						       NullCategory
+						      )))))))))))))))))
       NewMoveGenerator;
 
     /**
