@@ -646,7 +646,7 @@ generateAttackMoves(Position opKingPosition, CheckHashRecord *record)
   MoveVector moves;
   move_action::Store store(moves);
   move_generator::AddEffect<effect_state_t, move_action::Store>::
-    generateMoves(P,*state,opKingPosition,store);
+    template generateMoves<P>(*state,opKingPosition,store);
 
   size_t numMoves = 0;
   out.reserve(moves.size());

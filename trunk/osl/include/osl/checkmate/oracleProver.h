@@ -34,14 +34,8 @@ namespace osl
       template <Player P>
       bool proofWin(State& state, ProofOracleAttack oracle, Move& bestMove, 
 		    int distance=0);
-      bool proofWinSlow(State& state, ProofOracleAttack oracle, Move& bestMove, 
-		    int distance=0)
-      {
-	if (attacker == BLACK)
-	  return proofWin<BLACK>(state, oracle, bestMove, distance);
-	else
-	  return proofWin<WHITE>(state, oracle, bestMove, distance);
-      }
+      bool proofWinSlow(State& state, ProofOracleAttack oracle, 
+			Move& bestMove, int distance=0);
       /** 
        * oracle に基づき詰んでいるかどうかを判定する
        * @param P 攻撃側
@@ -51,13 +45,7 @@ namespace osl
       bool proofLose(State& state, ProofOracleDefense oracle,
 		     Move lastMove=MOVE_INVALID, int distance=0);
       bool proofLoseSlow(State& state, ProofOracleDefense oracle,
-		     Move lastMove=MOVE_INVALID, int distance=0)
-      {
-	if (attacker == BLACK)
-	  return proofLose<BLACK>(state, oracle, lastMove, distance);
-	else
-	  return proofLose<WHITE>(state, oracle, lastMove, distance);
-      }
+			 Move lastMove=MOVE_INVALID, int distance=0);
       // private:
       template <Player P>
       void attack(CheckHashRecord *record, ProofOracleAttack oracle);
