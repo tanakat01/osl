@@ -177,18 +177,14 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
   check_assert(record && parent && record->parent);
   check_assert(! record->isVisited);
   check_assert(! record->isLoopDetection(path));
-
+  check_assert(! isFinal(record->proofDisProof));
+  check_assert((getProof(record->proofDisProof) < proofLimit));
+  check_assert((getDisProof(record->proofDisProof) < disProofLimit));
   record->confirmParent(parent, true);
   if (record->needMoveGeneration()) // 初めて訪れる局面
   {
     if (setUpAttackNode<P>(record))
       return;
-  }
-  else
-  {
-    check_assert(! isFinal(record->proofDisProof));
-    check_assert(! (getProof(record->proofDisProof) >= proofLimit));
-    check_assert(! (getDisProof(record->proofDisProof) >= disProofLimit));
   }
 #ifdef PROOF_SIMULATION
   if (record->proofSimulation)
@@ -352,7 +348,11 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     ApplyMoveWithPath<P>::doUndoMove(*state,path,bestMove->move,helper);
     check_assert(bestMove->record->isConfluence
 		 || (bestMove->record->parent == record));
-
+    if (isFinal(record->proofDisProof))
+    {
+      check_assert(record->finalByDominance);
+      return;
+    }
     if (getProof(pdp) == 0)
     {
       if (! isPawnDropFoul(pdp, bestMove->move))
@@ -363,7 +363,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
       }
       // 打歩詰め
       record->addToSolvedInAttack(*bestMove, PawnCheckMate);
-      // record->filter.addTarget(MoveFlags::NoPromote);
+      record->filter.addTarget(MoveFlags::NoPromote);
     }
     else if (getDisProof(pdp) == 0) // 不詰
     {
@@ -431,6 +431,9 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
   check_assert(record && parent && record->parent);
   check_assert(! record->isLoopDetection(path));
   check_assert(! record->isVisited);
+  check_assert(! isFinal(record->proofDisProof));
+  check_assert(! (getProof(record->proofDisProof)>proofLimit));
+  check_assert(! (getDisProof(record->proofDisProof)>disProofLimit));
 
   record->confirmParent(parent, false);
   if (record->needMoveGeneration())
@@ -438,28 +441,21 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     if (setUpDefenseNode<P>(record))
       return;
   }
-  else
-  {
-    record->confirmParent(parent, false);
-    check_assert(! isFinal(record->proofDisProof));
-    check_assert(! (getProof(record->proofDisProof)>proofLimit));
-    check_assert(! (getDisProof(record->proofDisProof)>disProofLimit));
-  }
 #ifdef PROOF_SIMULATION
   if (record->proofSimulation)
   {
-#ifdef CHECKMATE_DEBUG
+#  ifdef CHECKMATE_DEBUG
     static stat::Ratio ratio("proofByPropagatedSimulation (defense)");
-#endif
+#  endif
     ProofOracleDefense<P> oracle(record->proofSimulation);
     assert(oracle.isValid());
     typedef OracleProver<State,Table> prover_t;
     prover_t prover(table);
     prover.template proofLose<P>
       (*state, path, oracle, record->parent->bestMove->move);
-#ifdef CHECKMATE_DEBUG
+#  ifdef CHECKMATE_DEBUG
     ratio.add(isFinal(record->proofDisProof)|| record->isLoopDetection(path));
-#endif      
+#  endif      
     if (isFinal(record->proofDisProof) || record->isLoopDetection(path))
       return;
     record->proofSimulation = 0;
@@ -468,9 +464,9 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 #ifdef DISPROOF_SIMULATION
   if (record->disproofSimulation)
   {
-#ifdef CHECKMATE_DEBUG
+#  ifdef CHECKMATE_DEBUG
     static stat::Ratio ratio("disproofByPropagatedSimulation (defense)");
-#endif
+#  endif
     DisproofOracleDefense<P> oracle(record->disproofSimulation);
     assert(oracle.isValid());
     typedef OracleDisprover<State,Table> disprover_t;
@@ -478,9 +474,9 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     Move escapeMove;
     prover.proofEscape(*state, path, oracle, escapeMove, 
 		       record->parent->bestMove->move);
-#ifdef CHECKMATE_DEBUG
+#  ifdef CHECKMATE_DEBUG
     ratio.add(isFinal(record->proofDisProof)|| record->isLoopDetection(path));
-#endif      
+#  endif      
     if (isFinal(record->proofDisProof) || (record->isLoopDetection(path)))
       return;
     record->disproofSimulation = 0;
@@ -638,6 +634,11 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     check_assert(bestMove->record->isConfluence
 		 || (bestMove->record->parent == record)
 		 || record->finalByDominance);
+    if (isFinal(record->proofDisProof))
+    {
+      check_assert(record->finalByDominance);
+      return;
+    }
     if (getDisProof(bestMove->record->proofDisProof)==0)
     {
       (*record).template propagateNoCheckMate<P>(bestMove->record->proofDisProof);
@@ -672,24 +673,21 @@ hasCheckmateMove(State& s, const PathEncoding& rootPath,
   CheckMateRecorder::setState(state);
 
   CheckHashRecord *record = table.find(state->getHash());
-  if (record)
-  {
-    if (isFinal(record->proofDisProof))
-    {
-      if (record->hasBestMove())
-	bestMove = record->bestMove->move;
-      check_assert((getProof(record->proofDisProof) != 0) || 
-		   (record->hasBestMove() && isValid(bestMove)));
-      return record->proofDisProof;
-    }
-    assert(record->parent);
-  }
-  else				// ! record
+  if (! record)
   {
     CheckHashRecord *root = table.root();
     root->distance = path.getDepth()-1;
     CheckTableUtil::allocateRecord(record, table, state->getHash(), root);
   }
+  if (isFinal(record->proofDisProof))
+  {
+    if (record->hasBestMove())
+      bestMove = record->bestMove->move;
+    check_assert((getProof(record->proofDisProof) != 0) || 
+		 (record->hasBestMove() && isValid(bestMove)));
+    return record->proofDisProof;
+  }
+  assert(record->parent);
   if (record->isLoopDetection(path))
     return LoopDetection;
   if (totalNodeCount>totalNodeLimit)
@@ -709,7 +707,10 @@ hasCheckmateMove(State& s, const PathEncoding& rootPath,
     attack<P>(ROOT_PROOF_TOL, ROOT_DISPROOF_TOL, record->parent, record);
     record->isVisited = false;
     if (record->isLoopDetection(path))
+    {
+      clearNodeCount();
       return LoopDetection;
+    }
     proofNumber=getProof(record->proofDisProof);
     disProofNumber=getDisProof(record->proofDisProof);
     check_assert(!(proofNumber==0 && disProofNumber==0));
@@ -749,16 +750,7 @@ hasEscapeMove(State& s, const PathEncoding& rootPath,
   check_assert(state->hasEffectBy(P,(*state).template getKingPosition<PlayerTraits<P>::opponent>()));
 
   CheckHashRecord *record = table.find(state->getHash());
-  if (record)
-  {
-    if (isFinal(record->proofDisProof))
-    {
-      if (isPawnDropFoul(record->proofDisProof, lastMove))
-	  return PawnCheckMate;
-      return record->proofDisProof;
-    }
-  }
-  else				// ! record
+  if (! record)
   {
     CheckHashRecord *root = table.root();
     root->distance = path.getDepth()-1;
@@ -766,6 +758,12 @@ hasEscapeMove(State& s, const PathEncoding& rootPath,
     root->moves.push_back(CheckMove(lastMove));
     root->bestMove = &*root->moves.begin();
     CheckTableUtil::allocateRecord(record, table, state->getHash(), root);
+  }
+  if (isFinal(record->proofDisProof))
+  {
+    if (isPawnDropFoul(record->proofDisProof, lastMove))
+      return PawnCheckMate;
+    return record->proofDisProof;
   }
   if (record->isLoopDetection(path))
     return LoopDetection;

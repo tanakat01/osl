@@ -12,7 +12,7 @@ namespace osl
   namespace checkmate
   {
     class CheckHashRecord;
-
+    class TwinEntry;
     struct MoveFlags
     {
       unsigned char flags;
@@ -103,6 +103,12 @@ namespace osl
        * CheckHashRecord.h で定義
        */
       inline bool isLoopDetection(const PathEncoding& path) const;
+      /**
+       * path の後に this を指した後に LoopDetection だったら
+       * entry を返す．
+       * @return 見つからなければ0
+       */
+      const TwinEntry* find(const PathEncoding& path) const;
     };
     inline bool operator==(const CheckMove& l, const CheckMove& r)
     {

@@ -236,7 +236,7 @@ examine_moves:
       {
 	CheckMateRecorder::setLeaveReason("invalid oracle");
 #ifdef CHECKMATE_DEBUG
-	CheckMateRecorder::stream() << p->move << "\n";
+	CheckMateRecorder::DepthTracer::stream() << p->move << "\n";
 #endif
 	return;
       }
@@ -264,7 +264,7 @@ examine_moves:
     assert(! isCheckmateFail(p->record->proofDisProof));
     CheckMateRecorder::setLeaveReason("no-nocheckmate move found");
 #ifdef CHECKMATE_DEBUG
-    CheckMateRecorder::stream() << p->move << "\n";
+    CheckMateRecorder::DepthTracer::stream() << p->move << "\n";
 #endif
     record->bestMove = &*p;
     return;
@@ -417,7 +417,7 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
   {
     CheckMateRecorder::setLeaveReason("oracle not found");
 #ifdef CHECKMATE_DEBUG
-    CheckMateRecorder::stream() << escapeMove << " " << path << " " << oracle.path << "\n";
+    CheckMateRecorder::DepthTracer::stream() << escapeMove << " " << path << " " << oracle.path << "\n";
 #endif
     return;
   }
