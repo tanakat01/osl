@@ -158,6 +158,7 @@ test0Tesuki2()
 void NtesukiSimulationSearcherTest::
 test1Tesuki0()
 {
+  if (isShortTest) return;
   PathEncoding path;
   SimpleState sstate_orig = CsaString(
 				      "P1-KY *  * -KI *  *  *  * -KY\n"
@@ -268,6 +269,7 @@ test1Tesuki0()
 void NtesukiSimulationSearcherTest::
 test1Tesuki0Fail()
 {
+  if (isShortTest) return;
   SimpleState sstate_orig = CsaString(
 				      "P1-KY *  * -KI *  *  *  * -KY\n"
 				      "P2-OU * -GI *  *  *  *  *  * \n"

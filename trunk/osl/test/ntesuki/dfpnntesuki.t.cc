@@ -259,6 +259,7 @@ void dfpnNtesukiTest::testRecognizeAttackBack1()
 void dfpnNtesukiTest::
 test1tesukiTest18()
 {
+  if (isShortTest) return;
   CsaFile file(OSL_DATADIR "grimbergen_testset/test18.csa");
   SimpleState state = file.getInitialState ();
   const osl::vector<Move> moves=file.getRecord().getMoves();
@@ -273,6 +274,7 @@ test1tesukiTest18()
 void dfpnNtesukiTest::
 test1tesukiTest22()
 {
+  if (isShortTest) return;
   CsaFile file(OSL_DATADIR "grimbergen_testset/test22.csa");
   SimpleState state = file.getInitialState ();
   const osl::vector<Move> moves=file.getRecord().getMoves();
