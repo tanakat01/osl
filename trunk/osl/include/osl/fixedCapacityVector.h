@@ -30,7 +30,7 @@ namespace osl
     iterator end() { return &elements[index]; }
 
     /** 重複する要素を取り除く */
-    void uniquify()
+    void unique()
     {
       std::sort(begin(),end());
       iterator last = std::unique(begin(), end());

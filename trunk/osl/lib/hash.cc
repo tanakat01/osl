@@ -10,8 +10,11 @@ namespace osl{
 
 std::ostream& operator<<(std::ostream& os,const osl::HashKey& h){
   os << std::setbase(16) << std::setfill('0') << std::setw(8);
-  for (int i=0; i<4; ++i)
+  for (int i=0; i<3; ++i)
     os << ':' << h.value(i);
+#ifndef NDEBUG
+  os << ':' << h.value(3);
+#endif
   return os << ':' << std::setbase(10);
 }
 
@@ -19,22 +22,32 @@ osl::HashKey::HashKey(){
   v[0]=0;
   v[1]=0;
   v[2]=0;
+#ifndef NDEBUG
   v[3]=0;
+#endif
 }
 
 osl::HashKey::HashKey(int v0,int v1,int v2, int v3){
-  v[0]=v0; v[1]=v1; v[2]=v2; v[3]=v3;
+  v[0]=v0; v[1]=v1; v[2]=v2; 
+#ifndef NDEBUG
+  v[3]=v3;
+#endif
 }
 
 osl::HashKey::HashKey(HashKey const& hash){
-  v[0]=hash.v[0]; v[1]=hash.v[1]; v[2]=hash.v[2]; v[3]=hash.v[3];
+  v[0]=hash.v[0]; v[1]=hash.v[1]; v[2]=hash.v[2]; 
+#ifndef NDEBUG
+  v[3]=hash.v[3];
+#endif
 }
 
 void osl::HashKey::setRandom(){
   v[0]=((unsigned int)mtRandom() & (~1)); // 下位一ビットは手番用途に開けておく
   v[1]=(unsigned int)mtRandom(); 
   v[2]=(unsigned int)mtRandom();
+#ifndef NDEBUG
   v[3]=(unsigned int)mtRandom();
+#endif
 }
 
 osl::HashGenTable::HashGenTable(){

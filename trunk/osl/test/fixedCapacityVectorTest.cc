@@ -29,7 +29,7 @@ void fixedCapacityVectorTest::testUniq()
   CPPUNIT_ASSERT_EQUAL(s.size(), v.size());
   std::set<int> u(s.begin(), s.end());
   CPPUNIT_ASSERT(u.size() < v.size());
-  v.uniquify();
+  v.unique();
   CPPUNIT_ASSERT_EQUAL(u.size(), v.size());
   std::sort(v.begin(), v.end());
   CPPUNIT_ASSERT(std::equal(u.begin(), u.end(), v.begin()));

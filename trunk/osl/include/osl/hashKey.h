@@ -9,14 +9,16 @@ namespace osl
 {
   /**
    * HashKeyのクラス
-   * とりあえず96bitでやってみる?
-   * 現在 デバッグのために128bit に
-   *
+   * とりあえず96bitでやってみる
    */
   class HashKey{
   private:
     /** v[0] の下位一ビットは手番用途に開けておく */
+#ifndef NDEBUG
     unsigned int v[4];
+#else
+    unsigned int v[3];
+#endif
   public:
     /** make zero initialized key */
     HashKey();
@@ -37,14 +39,18 @@ namespace osl
       v[0] += r.v[0];
       v[1] += r.v[1];
       v[2] += r.v[2];
+#ifndef NDEBUG
       v[3] += r.v[3];
+#endif
       return *this;
     }
     HashKey& operator-=(const HashKey& r){
       v[0] -= r.v[0];
       v[1] -= r.v[1];
       v[2] -= r.v[2];
+#ifndef NDEBUG
       v[3] -= r.v[3];
+#endif
       return *this;
     }
 
@@ -58,7 +64,10 @@ namespace osl
     return (l.value(0)==r.value(0))
       && (l.value(1)==r.value(1))
       && (l.value(2)==r.value(2))
-      && (l.value(3)==r.value(3));
+#ifndef NDEBUG
+      && (l.value(3)==r.value(3))
+#endif
+      ;
   }
   inline bool operator<(const HashKey& l,const HashKey& r){
     for (int i=0; i<3; ++i)
