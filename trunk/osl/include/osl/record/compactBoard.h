@@ -45,7 +45,7 @@ namespace osl
     {
     public:
       CompactBoard() {}
-      CompactBoard(const SimpleState& state);
+      explicit CompactBoard(const SimpleState& state);
       SimpleState getState();
       friend std::ostream& operator<<(std::ostream& os, const CompactBoard& c);
       friend std::istream& operator>>(std::istream& os, CompactBoard& c);
