@@ -3,7 +3,7 @@
 #include "osl/search/quiescenceSearch.h"
 #include "osl/search/quiescenceSearch.tcc"
 #include "osl/search/simpleHashTable.h"
-#include "osl/search/analyzer/dotAnalyzer.h"
+#include "osl/search/analyzer/dotAnalyzerAll.h"
 #include "osl/hashEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/record/record.h"

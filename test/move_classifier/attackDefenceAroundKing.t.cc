@@ -377,7 +377,6 @@ AttackDefenceAroundKingTest::testDefenceWhiteKing ()
 }
 
 CPPUNIT_TEST_SUITE_REGISTRATION(AttackDefenceAroundKingTest);
-
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

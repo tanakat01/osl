@@ -4,6 +4,8 @@
 #include "osl/move_generator/pieceOnBoard.tcc"
 #include "osl/move_generator/drop.h"
 #include "osl/move_action/concept.h"
+#include "osl/move_action/store.h"
+#include "osl/numEffectState.h"
 
 namespace osl
 {
@@ -122,6 +124,15 @@ namespace osl
 
   } // namespace move_generator
 } // namespace osl
+
+template <class State>
+void osl::GenerateAllMoves::
+generate(Player p, const State& state, MoveVector& out)
+{
+  typedef move_action::Store store_t;
+  store_t store(out);
+  move_generator::AllMoves<State,store_t>::generateMoves(p, state, store);
+}
 
 #endif /* _GENERATE_ALL_MOVES_TCC */
 // ;;; Local Variables:
