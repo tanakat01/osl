@@ -2,7 +2,6 @@ OSL_HOME = ..
 -include $(OSL_HOME)/makefile.local
 -include makefile.local
 
-# Makefile.mf
  ARC = ar rc
  RANLIB = ranlib
 
@@ -94,8 +93,8 @@ SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
 libosl.a : $(OBJS)
 	-rm $@
-	$(ARC) libosl.a $(OBJS)
-	-$(RANLIB) libosl.a
+	$(ARC) $@ $(OBJS)
+	-$(RANLIB) $@
 
 
 clean: 
