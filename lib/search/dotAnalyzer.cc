@@ -79,19 +79,16 @@ showNode(bool blackTurn, const SimpleHashRecord *record,
     std::swap(lowerBound, upperBound);
   }
   int bound = 0;
-  if (record->lowerLimit >= 0) 
+  if (lowerLimit >= 0) 
   {
     ++bound;
-    range << (boost::format("%d(%d)") 
-	   % record->lowerBound % record->lowerLimit);
+    range << (boost::format("%d(%d)") % lowerBound % lowerLimit);
   }
   range << '<'; 
-  if (record->upperLimit >= 0) 
+  if (upperLimit >= 0) 
   {
     ++bound;
-    range << (boost::format("%d(%d)") 
-	   % record->upperBound
-	   % record->upperLimit);
+    range << (boost::format("%d(%d)") % upperBound % upperLimit);
   }
   os << (boost::format("N%x [label=\"l=%d\\n%s\",color=%s,shape=box]\n")
 	 % record % limit % range.str() 

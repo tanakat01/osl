@@ -171,7 +171,7 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
 
   // テーブルにある値を調べる
   const MoveLogProb *bestMoveInTable=0;
-  SimpleHashRecord *record = findRecord(state.getHash());
+  SimpleHashRecord *record = table->find(state.getHash());
   if (record)
   {
     if (isOutOfWindow(P, *record, curLimit, policy.window(), maxVal, 
@@ -250,6 +250,8 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
   }
     
 #if USE_CHECKMATE
+  if ((! record) && (checkMateMax > 1))
+      record = table->allocate(state.getHash(), curLimit);
   if (record)
   {
     // 詰将棋はある程度深さが増えたときだけ呼ぶ
@@ -277,9 +279,11 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
       assert(checkMateMove);
       assert(isValid(checkMateMove));
       maxVal= winValue(P);
+      if (! record)
+	record = table->allocate(state.getHash(), curLimit);
+      if (record)
+	recordWinByCheckMate(P, record, checkMateMove);
       const MoveLogProb bestMove = MoveLogProb(checkMateMove,100);
-      recordToTable(state, SearchTable::CheckMateSpecialDepth, 
-		    policy.window(), bestMove, maxVal);
       killerMoves.setMove(curDepth(), bestMove, Probabilities_t::killerMove);
       return maxVal;
     }
@@ -311,8 +315,8 @@ check_mate_done:
 
   // カテゴリを順に試す
   {
-    if (! record)		// 初出の局面の場合ここで確保する
-      record = allocateRecord(state.getHash(), curLimit);
+    if (! record) // 初出の局面で，詰将棋で確保されなかった場合
+      record = table->allocate(state.getHash(), curLimit);
 
     const category::CategoryEnv env(&state, curLimit, &history);
     bool cutOccured;
@@ -351,7 +355,7 @@ register_table:
   assert(eval_t::isEvalValueConsistent(maxVal));
 
   if (! record) // killer move から飛んでくることがあるので．あとで整理
-    record = allocateRecord(state.getHash(), curLimit);
+    record = table->allocate(state.getHash(), curLimit);
   if (record)
     recordToTable(P, record, curLimit, policy.window(), bestMove, maxVal);
 
@@ -673,7 +677,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
   curLimit = limit;
 
   // まずテーブルを牽く
-  SimpleHashRecord *record = findRecord(state.getHash());
+  SimpleHashRecord *record = table->find(state.getHash());
   if (record)
   {
     int tableVal;
@@ -702,11 +706,9 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 	recorder.backFromCheckMateSearch();
 	if (lose)
 	{
-	  const int val=winValue(alt(P));
 	  bestMove = MoveLogProb(MOVE_INVALID,100);
-	  recordToTable(state, SearchTable::CheckMateSpecialDepth, window,
-			bestMove,val); 
-	  return val;
+	  recordLoseByCheckMate(P, record);
+	  return winValue(alt(P));
 	}
       }
       // 詰まされなければ，相手を詰ますことを考える 
@@ -719,11 +721,9 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 	recorder.backFromCheckMateSearch();
 	if (win)
 	{
-	  const int val = winValue(P);
 	  bestMove = MoveLogProb(checkMateMove,100);
-	  recordToTable(state, SearchTable::CheckMateSpecialDepth, window,
-			bestMove, val);
-	  return val;
+	  recordWinByCheckMate(P, record, checkMateMove);
+	  return winValue(P);
 	}
       }
     }

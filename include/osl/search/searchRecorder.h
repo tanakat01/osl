@@ -114,8 +114,8 @@ namespace osl
       void tableHitLowerBound(Player p, int val, int lastF, int limit) const;
       void tableHitUpperBound(Player p, int val, int lastF, int limit) const;
 
-      void tableStoreLowerBound(Player p, const MoveLogProb& bestMove, int val, int lastF, int limit) const;
-      void tableStoreUpperBound(Player p, const MoveLogProb& bestMove, int val, int lastF, int limit) const;
+      void tableStoreLowerBound(Player p, const MoveLogProb& bestMove, int val, int limit) const;
+      void tableStoreUpperBound(Player p, const MoveLogProb& bestMove, int val, int limit) const;
 
       void recordTopLevelLowFail(const MoveLogProb& /* best */, int lastF) const;
       void recordTopLevelHighFail(const MoveLogProb& bestMove, int lastF) const;

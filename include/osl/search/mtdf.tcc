@@ -69,7 +69,7 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
 
   // まずテーブルを牽く
   const MoveLogProb *bestMoveInTable=0;
-  SimpleHashRecord *record = findRecord(state.getHash());
+  SimpleHashRecord *record = table->allocate(state.getHash(), limit);
   if (record)
   {
     bestMoveInTable = &(record->bestMove);
@@ -97,9 +97,8 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
 	recorder.backFromCheckMateSearch();
 	if (lose)
 	{
-	  const int val=winValue(alt(P));
-	  recordToTable(state,SearchTable::CheckMateSpecialDepth, 
-			MoveLogProb(MOVE_INVALID,100),val); 
+	  if (record)
+	    recordLoseByCheckMate(P, record);
 	  return MOVE_INVALID;
 	}
       }
@@ -112,10 +111,8 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
 	recorder.backFromCheckMateSearch();
 	if (win)
 	{
-	  const int val = winValue(P);
-	  const MoveLogProb bestMove = MoveLogProb(checkMateMove,100);
-	  recordToTable(state, SearchTable::CheckMateSpecialDepth, 
-			bestMove, val);
+	  if (record)
+	    recordWinByCheckMate(P, record, checkMateMove);
 	  return checkMateMove;
 	}
       }
@@ -187,10 +184,10 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
 
   if (higherMoves.empty()) {
     // low fail
-    return retryByLowerF<P>(limit, lowerMoves, higherMoves);
+    return retryByLowerF<P>(record, limit, lowerMoves, higherMoves);
   }
   // high fail: loop 先頭での lastF の値以上の手を複数確認
-  return selectBestMoveByHigherF<P>(limit, lowerMoves, higherMoves);
+  return selectBestMoveByHigherF<P>(record, limit, lowerMoves, higherMoves);
 }
 
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
@@ -240,7 +237,8 @@ examineMoves(const char *categoryName,
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
 osl::Move osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
-retryByLowerF(int limit, MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter<P>& higherMoves)
+retryByLowerF(SimpleHashRecord *record, int limit, 
+	      MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter<P>& higherMoves)
 {
   assert(higherMoves.empty());
   MoveLogProbVector moves;
@@ -260,7 +258,8 @@ retryByLowerF(int limit, MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter<P>& highe
   }
 
   if (! higherMoves.empty())
-    return selectBestMoveByHigherF<P>(limit, lowerMoves, higherMoves);
+    return selectBestMoveByHigherF<P>(record, limit, 
+				      lowerMoves, higherMoves);
 
   if (lowerMoves.size() == 0)
     return MOVE_INVALID;
@@ -268,7 +267,8 @@ retryByLowerF(int limit, MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter<P>& highe
   assert(lowerMoves.size() == 1);
   const MoveLogProb& bestMove = lowerMoves.begin()->second;
   const int val = lowerMoves.begin()->first;
-  recordToTable(state, limit, bestMove, val);
+  if (record)
+    recordLowerBound(P, record, limit, bestMove, val);
   recorder.finishSearch(bestMove, val);
   lastF = val - delta(P);
   return bestMove.getMove();
@@ -277,7 +277,8 @@ retryByLowerF(int limit, MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter<P>& highe
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
 osl::Move osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
-selectBestMoveByHigherF(int limit, MtdfMoveSorter<P>& lowerMoves, 
+selectBestMoveByHigherF(SimpleHashRecord *record,
+			int limit, MtdfMoveSorter<P>& lowerMoves, 
 			MtdfMoveSorter<P>& higherMoves)
 {
   recorder.recordTopLevelHighFail(higherMoves.begin()->second, lastF);
@@ -331,9 +332,13 @@ selectBestMoveByHigherF(int limit, MtdfMoveSorter<P>& lowerMoves,
   higherMoves.dump(1);
   const MoveLogProb& bestMove = higherMoves.begin()->second;
   const int bestValue = higherMoves.begin()->first;
-  lastF = bestValue - delta(P);
-  recordToTable(state, limit, bestMove, bestValue);
+  if (record)
+  {
+    recordUpperBound(P, record, limit, bestMove, lastF-delta(P));
+    recordLowerBound(P, record, limit, bestMove, bestValue);
+  }
   recorder.finishSearch(bestMove, bestValue);
+  lastF = bestValue - delta(P);
   return bestMove.getMove();
 }
 
