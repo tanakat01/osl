@@ -1,9 +1,98 @@
 /* dfpnNtesuki.h
  */
 #include "osl/ntesuki/dfpnNtesuki.h"
+#include "osl/ntesuki/ntesukiSimulationSearcher.h"
 
 using namespace osl;
 using namespace osl::ntesuki;
+
+
+//misc
+static
+unsigned int addWithSaturation(unsigned int limit, 
+			       unsigned int l, unsigned int r)
+{
+  if (limit < l)
+    return limit;
+  const unsigned int sum = l+r;
+  if (limit < sum)
+    return limit;
+  // guard against overflow
+  if (sum < l)
+    return limit;
+  assert(r <= sum);
+  return sum;
+}
+
+
+
+/* ===================
+ *  Attack helper
+ */
+template <typename State, typename GetAttackMoves, typename GetDefenseMoves>
+template <class Search,Player P>
+class 
+osl::ntesuki::DfpnNtesukiSearcher<State, GetAttackMoves, GetDefenseMoves>::
+AttackHelper
+{
+  unsigned int proofLimit, disproofLimit, passLeft;
+  Search* searcher;
+  int distance;
+public:
+  AttackHelper(Search* searcher,
+	       unsigned int proofLimit,
+	       unsigned int disproofLimit,
+	       unsigned int passLeft,
+	       int distance)
+    : proofLimit(proofLimit), disproofLimit(disproofLimit),
+      passLeft(passLeft), searcher(searcher), distance(distance)
+  {
+  }
+	
+  void operator()(Position p)
+  {
+    (*searcher).template defense<PlayerTraits<P>::opponent>
+      (proofLimit, disproofLimit, passLeft, p, distance);
+  }
+}; // AttackHelper
+
+/* ===================
+ *  Defense helper
+ */
+template <typename State, typename GetAttackMoves, typename GetDefenseMoves>
+template <class Search,Player P>
+class 
+osl::ntesuki::DfpnNtesukiSearcher<State, GetAttackMoves, GetDefenseMoves>::
+DefenseHelper
+{
+  unsigned int proofLimit, disproofLimit, passLeft;
+  Search* searcher;
+  int distance;
+  KeyVector& keys;
+public:
+  DefenseHelper(Search* searcher,
+		unsigned int proofLimit,
+		unsigned int disproofLimit,
+		unsigned int passLeft,
+		int distance,
+		KeyVector& keys)
+    : proofLimit(proofLimit), disproofLimit(disproofLimit),
+      passLeft(passLeft), searcher(searcher), distance(distance),
+      keys(keys)
+  {
+  }
+	
+  void operator()(Position p)
+  {
+    (*searcher).template attack<PlayerTraits<P>::opponent>
+      (proofLimit, disproofLimit, passLeft, distance, keys);
+  }
+};// DefenseHelper
+
+
+/* ===================
+ *  Ntesuki Searcher
+ */
 
 template <typename State, typename GetAttackMoves, typename GetDefenseMoves>
 osl::ntesuki::DfpnNtesukiSearcher<State, GetAttackMoves, GetDefenseMoves>::
@@ -38,7 +127,8 @@ template <typename State, typename GetAttackMoves, typename GetDefenseMoves>
 template <Player P>
 void osl::ntesuki::DfpnNtesukiSearcher<State, GetAttackMoves, GetDefenseMoves>::
 attack(unsigned int proofLimit, unsigned int disproofLimit,
-       const unsigned int passLeft, unsigned short distance)
+       const unsigned int passLeft, unsigned short distance,
+       const KeyVector& keys)
 {
   ++node_count;
   if (node_count > read_node_limit)
@@ -53,6 +143,24 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
   PdNtesukiRecord *record =
     table.allocate(state.getHash(), Position::STAND(), distance);
   ntesuki_assert(!record->isVisited());
+#ifndef NO_SIMULATION
+  NtesukiSimulationSearcher<State, GetAttackMoves, GetDefenseMoves>
+    simulator(state, table, checkmate_searcher, verbose);
+
+  for (size_t i = 0; i < keys.size(); ++i)
+  {
+    bool result_simulation = simulator.template
+      startFromAttack<P>(state.getHash(), keys[i],
+			 passLeft, distance);
+    if (result_simulation)
+    {
+      result = ProofDisproof::Checkmate();
+      ntesuki_assert((*record)[passLeft].isCheckmateSuccess());
+	return;
+    }
+  }
+#endif
+  
   PdNtesukiRecord::VisitLock visitLock(record, __FILE__,
 				       __LINE__, state);
   ntesuki_assert (record->isVisited());
@@ -78,7 +186,8 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
     {
       PdNtesukiRecord::UnVisitLock unVisitLock(record, __FILE__,
 					       __LINE__, state);
-      attack<P>(proofLimit, disproofLimit, passLeft - 1, distance);
+      attack<P>(proofLimit, disproofLimit, passLeft - 1, distance,
+		keys);
     }
 	  
     if ((*record)[passLeft - 1].isCheckmateSuccess())
@@ -372,6 +481,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
   const bool underAttack
     = state.hasEffectBy(PlayerTraits<P>::opponent, kingPosition);
 
+  KeyVector keys;
   //王手のかかっている局面
   if (underAttack)
   {
@@ -420,8 +530,8 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
 	return;
       }
       state.changeTurn();
-      /* ループを見つける
-       */
+      keys.push_back(state.getHash());
+
       PdNtesukiRecord *record_child =
 	table.find(state.getHash(), Position::STAND());
 
@@ -440,7 +550,8 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
       attack<PlayerTraits<P>::opponent>(proofLimit,
 					disproofLimit,
 					passLeft - 1,
-					distance + 1);
+					distance + 1,
+					KeyVector());
       passCount--;
       path.popMove(Move::PASS());
       state.changeTurn();
@@ -591,7 +702,8 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
 						 proof_child,
 						 disproof_child,
 						 passLeft,
-						 distance + 1);
+						 distance + 1,
+						 keys);
     ApplyMoveWithPath<P>::doUndoMove(state, path, best_move, helper);
     if (result.isCheckmateFail())
     {
@@ -599,6 +711,11 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
       ntesuki_assert (record->isVisited());
       return;
     }
+    else if (result.isCheckmateSuccess())
+    {
+      keys.push_back(curHashKey.newHashWithMove(best_move));
+    }
+	      
   }
 }
       
@@ -621,7 +738,7 @@ search()
     if (P == state.getTurn())
     {
       attack<P>(INITIAL_PROOF_LIMIT, INITIAL_DISPROOF_LIMIT,
-		passLimit, 0);
+		passLimit, 0, KeyVector());
     }
     else//P != state.getTurn()
     {
