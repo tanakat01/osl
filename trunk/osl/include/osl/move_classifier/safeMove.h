@@ -15,9 +15,10 @@ namespace osl
        * 元々，手番の玉に王手がかかっていない状態で自殺手でないことをチェック
        * DropMoveの時には呼ばない
        */
-    template <Player P,class State>
+    template <Player P>
     struct SafeMove
     {
+      template <class State>
       static bool isSafeMove(const State& state, 
 			     Ptype ptype,Position from,Position to)
       {
@@ -30,7 +31,7 @@ namespace osl
 	if (ptype==KING)
 	  return ! state.template hasEffectBy<PlayerTraits<P>::opponent>(to);
 #if 1
-	return ! KingOpenMove<P,State>::isKingOpenMove(state,ptype,from,to);
+	return ! KingOpenMove<P>::isKingOpenMove(state,ptype,from,to);
 #else	
 	Position kingPosition=state.template getKingPosition<P>();
 	assert(!state.template hasEffectBy<PlayerTraits<P>::opponent>(kingPosition) ||

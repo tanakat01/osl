@@ -50,9 +50,9 @@ void KingOpenMoveTest::testIsKingOpenMove(){
 "-\n"
 ).getInitialState();
     // 開き王手ではない
-    CPPUNIT_ASSERT(!(KingOpenMove<WHITE,SimpleState>::isKingOpenMove(state,GOLD,newPosition(3,2),newPosition(4,2))));
+    CPPUNIT_ASSERT(!(KingOpenMove<WHITE>::isKingOpenMove(state,GOLD,newPosition(3,2),newPosition(4,2))));
     // 開き王手
-    CPPUNIT_ASSERT((KingOpenMove<WHITE,SimpleState>::isKingOpenMove(state,PAWN,newPosition(4,1),newPosition(4,2))));
+    CPPUNIT_ASSERT((KingOpenMove<WHITE>::isKingOpenMove(state,PAWN,newPosition(4,1),newPosition(4,2))));
   }
 }
 template<typename State> 
@@ -85,16 +85,16 @@ static void testMoveFile(const std::string& fileName){
       if(getPtype(move)==KING) continue;
       if(turn==BLACK)
 	CPPUNIT_ASSERT(isKingOpenMove(state,move) ==
-			     (KingOpenMove<BLACK,State>::isKingOpenMove(state,getPtype(move),getFrom(move),getTo(move))) ||
+			     (KingOpenMove<BLACK>::isKingOpenMove(state,getPtype(move),getFrom(move),getTo(move))) ||
 		       (std::cout << state << std::endl << move << std::endl,0));
       else
 	CPPUNIT_ASSERT(isKingOpenMove(state,move) ==
-			     (KingOpenMove<WHITE,State>::isKingOpenMove(state,getPtype(move),getFrom(move),getTo(move))) ||
+			     (KingOpenMove<WHITE>::isKingOpenMove(state,getPtype(move),getFrom(move),getTo(move))) ||
 		       (std::cout << state << std::endl << move << std::endl
 			<< isKingOpenMove(state,move) << std::endl 
 
 
-			<< (KingOpenMove<WHITE,State>::isKingOpenMove(state,getPtype(move),getFrom(move),getTo(move))) << std::endl ,0));
+			<< (KingOpenMove<WHITE>::isKingOpenMove(state,getPtype(move),getFrom(move),getTo(move))) << std::endl ,0));
     }
     state.doMove(moves[i]);
   }

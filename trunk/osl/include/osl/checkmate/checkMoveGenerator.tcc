@@ -33,20 +33,44 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
   {
     if (counterCheck)
     {
+#if 0
+      // バグ?
       // 効率は改善，しかしチェックはまだ
       move_action::Store storeEscape(moves);
       typedef move_action::CheckFilter<P,effect_state_t,move_action::Store> check_filter_t;
       check_filter_t checkFilter(state,storeEscape);
       move_generator::Escape<P,effect_state_t,check_filter_t>::
 	generateKingEscape(state, lastMove, checkFilter);
+#else
+      // 古いバージョン
+      // TODO: 効率をなんとかする
+      MoveVector attack;
+      move_action::Store storeAttack(attack);
+      move_generator::AddEffect<effect_state_t, move_action::Store,true>::
+	template generateMoves<P>(state,targetKing,storeAttack);
+      MoveVector escape;
+      move_action::Store storeEscape(escape);
+      move_generator::Escape<P,effect_state_t,move_action::Store>::
+	generateKingEscape(state, lastMove, storeEscape);
+      for (size_t i=0; i<escape.size(); ++i)
+      {
+	if (attack.isMember(escape[i]))
+	  moves.push_back(escape[i]);
+      }
+#endif
     }
     else
     {
       move_action::Store storeEscape(moves);
+#if 0
       typedef move_action::SafeFilter<P,effect_state_t,move_action::Store> safe_filter_t;
       safe_filter_t safeFilter(state,storeEscape);
       move_generator::AddEffect<effect_state_t, safe_filter_t,true>::
 	template generateMoves<P>(state,targetKing,safeFilter);
+#else
+      move_generator::AddEffect<effect_state_t, move_action::Store,true>::
+	template generateMoves<P>(state,targetKing,storeEscape);
+#endif
     }
   }
   
@@ -59,13 +83,13 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
     {
       const Ptype ptype = getPtype(moves[i]);
       const Position to = getTo(moves[i]);
-#if 1
+#if 0
       // 自殺手はfilter済み
       // 本来はSafeMoveは王手のかかった状況でしか使えないはずだが，
       // たまたま正しく動くはず
-      assert ((move_classifier::SafeMove<P,State>::isSafeMove(state, ptype, from, to)));
+      assert ((move_classifier::SafeMove<P>::isSafeMove(state, ptype, from, to)));
 #else
-      if (! move_classifier::SafeMove<P,State>::isSafeMove(state, ptype, from, to))
+      if (! move_classifier::SafeMove<P>::isSafeMove(state, ptype, from, to))
 	continue;
 #endif
 #ifdef PAWN_CHECKMATE_SENSITIVE
@@ -179,7 +203,7 @@ CheckMoveGenerator<P>::generateEscape(const State& state, CheckMoveList& out,
     }
     else 
     {  
-      if (! move_classifier::SafeMove<PlayerTraits<P>::opponent,State>
+      if (! move_classifier::SafeMove<PlayerTraits<P>::opponent>
 	  ::isSafeMove(state, ptype, from, to))
 	continue;
 #ifdef DELAY_INTERPOSE

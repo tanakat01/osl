@@ -62,16 +62,16 @@ static void testMoveFile(const std::string& fileName){
       Move move=allMoves[j];
       if(turn==BLACK)
 	CPPUNIT_ASSERT(isCheck(state,move) ==
-			     (Check<BLACK,State>::isCheck(state,getPtype(move),getFrom(move),getTo(move))) ||
+			     (Check<BLACK>::isCheck(state,getPtype(move),getFrom(move),getTo(move))) ||
 		       (std::cout << state << std::endl << move << std::endl,0));
       else
 	CPPUNIT_ASSERT(isCheck(state,move) ==
-			     (Check<WHITE,State>::isCheck(state,getPtype(move),getFrom(move),getTo(move))) ||
+			     (Check<WHITE>::isCheck(state,getPtype(move),getFrom(move),getTo(move))) ||
 		       (std::cout << state << std::endl << move << std::endl
 			<< isCheck(state,move) << std::endl 
 
 
-			<< (Check<WHITE,State>::isCheck(state,getPtype(move),getFrom(move),getTo(move))) << std::endl ,0));
+			<< (Check<WHITE>::isCheck(state,getPtype(move),getFrom(move),getTo(move))) << std::endl ,0));
     }
     state.doMove(moves[i]);
   }

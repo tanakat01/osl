@@ -14,7 +14,7 @@ namespace osl
   {
     
     /**
-     * $BAj<j$N4V@\Mx$-$r;_$a$F$$$k6p$rF0$+$5$J$$(B
+     * Áê¼ê¤Î´ÖÀÜÍø¤­¤ò»ß¤á¤Æ¤¤¤ë¶ð¤òÆ°¤«¤µ¤Ê¤¤
      */
     template<Player P,class State,class OrigAction>
     struct NotKingOpenFilter
@@ -28,7 +28,7 @@ namespace osl
       }
       bool isNotKingOpenMove(Ptype ptype,Position from,Position to)
       {
-	return !move_classifier::KingOpenMove<P,State>::isKingOpenMove(state, ptype, from, to);
+	return !move_classifier::KingOpenMove<P>::isKingOpenMove(state, ptype, from, to);
       }
       void simpleMove(Position from,Position to,Ptype ptype, bool isPromote,Player p){
 	assert(p == P);
@@ -42,7 +42,7 @@ namespace osl
 	  action.unknownMove(from,to,p1,ptype,isPromote,P);
       }
       /**
-       * dropMove$B$,<+;&<j$K$J$k$3$H$O$J$$(B
+       * dropMove¤¬¼«»¦¼ê¤Ë¤Ê¤ë¤³¤È¤Ï¤Ê¤¤
        */
       void dropMove(Position to,Ptype ptype,Player p){
 	assert(p == P);
