@@ -13,11 +13,11 @@ namespace osl
   {
     typedef MoveLogProbVectorBase base_t;
   public:
-    void add(Move move,int prob) {
-      base_t::add(MoveLogProb(move,prob));
+    void push_back(Move move,int prob) {
+      base_t::push_back(MoveLogProb(move,prob));
     }
-    void add(const MoveLogProb& move) {
-      base_t::add(move);
+    void push_back(const MoveLogProb& move) {
+      base_t::push_back(move);
     }
     /** 確率が高い順にsort */
     void sortByProbability();

@@ -21,17 +21,18 @@ namespace osl
     
     FixedCapacityVector() : index(0) {}
 
+    T& operator[] (size_t i)
+    {
+      assert(i < size());
+      return elements[i];
+    }
+
     iterator begin() { return &elements[0]; }
     iterator end() { return &elements[0]+index; }
 
-    void add(const T& e)
-    {
-      elements[index++] = e;
-    }
-    void clear()
-    {
-      index = 0;
-    }
+    void push_back(const T& e) { elements[index++] = e; }
+    void pop_back() { --index; }
+    void clear() { index = 0; }
 
     /** 重複する要素を取り除く */
     void unique()
@@ -52,14 +53,6 @@ namespace osl
     const_iterator begin() const { return &elements[0]; }
     const_iterator end()   const { return &elements[0]+index; }
     
-    /**
-     * この操作をおこなうとuniqueではなくなる
-     */
-    void replace(size_t i,T const& element){
-      assert(i < size());
-      element[i]=element;
-    }
-
     bool isMember(const T& e, const_iterator first, const_iterator last) const
     {
       return std::find(first, last, e) != last;

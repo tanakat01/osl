@@ -24,7 +24,7 @@ void fixedCapacityVectorTest::testUniq()
   {
     const int e = random() % 128;
     s.insert(e);
-    v.add(e);
+    v.push_back(e);
   }
   CPPUNIT_ASSERT_EQUAL(s.size(), v.size());
   std::set<int> u(s.begin(), s.end());
