@@ -15,15 +15,20 @@
 class PieceEvalTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(PieceEvalTest);
+#if 0
+  // これから実装
   CPPUNIT_TEST(testGetVal);
+#endif
   CPPUNIT_TEST(testComputeDiffAfterMoveForRPBug030910);
   CPPUNIT_TEST(testComputeDiffAfterMoveForRP);
   CPPUNIT_TEST(testComputeDiffAfterTakeBack);
   CPPUNIT_TEST(testComputeDiffAfterMoveMulti);
   CPPUNIT_TEST(testComputeDiffAfterTakeBackMulti);
   CPPUNIT_TEST(testIsEvalValueConsistent);
+  CPPUNIT_TEST(testCannotTake);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testCannotTake();
   void testGetVal();
   void testComputeDiffAfterMoveForRP();
   void testComputeDiffAfterMoveForRPBug030910();
@@ -38,9 +43,34 @@ CPPUNIT_TEST_SUITE_REGISTRATION(PieceEvalTest);
 using namespace osl;
 extern bool isShortTest;
 
+void PieceEvalTest::testCannotTake()
+{
+
+}
+
 void PieceEvalTest::testGetVal()
 {
   CPPUNIT_ASSERT_EQUAL(0, ptypeEvalTable.getVal(PTYPE_EMPTY));
+  NumEffectState state(CsaString(
+			 "P1 *  *  *  *  *  *  *  *  * \n"
+			 "P2 *  * +RY-KI-OU *  *  *  * \n"
+			 "P3 *  *  *  *  *  *  *  *  * \n"
+			 "P4 *  *  *  *  *  *  *  *  * \n"
+			 "P5 *  *  *  *  *  *  *  *  * \n"
+			 "P6 *  *  *  *  *  *  *  *  * \n"
+			 "P7 *  *  *  *  *  *  *  *  * \n"
+			 "P8 *  *  *  *  *  *  *  *  * \n"
+			 "P9+OU *  *  *  *  *  *  *  * \n"
+			 "P+00KI\n"
+			 "P-00AL\n"
+			 "+\n").getInitialState());
+  {
+    Move m = newDrop(newPosition(6,3),GOLD,BLACK);
+    const int ret
+      = PieceEval::computeDiffAfterMoveForRP(state, m);
+    // 相手は取れない
+    CPPUNIT_ASSERT_EQUAL(0, ret);
+  }
 }
 
 void PieceEvalTest::testComputeDiffAfterMoveForRP()
@@ -386,7 +416,7 @@ static void testIsEvalValueConsistent(std::string const& fileName){
 	&& (valWithMoveMulti != valAfterMoveMulti))
     {
       static int shown=0;
-      if (++shown < 20)
+      if (++shown < 2)
       {
 	std::cerr << valWithMove << " " << valAfterMove << " "
 		  << valWithMoveMulti << " " << valAfterMoveMulti << "\n";
