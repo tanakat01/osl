@@ -4,7 +4,6 @@
 #include "osl/game_playing/searchPlayer.tcc"
 #include "osl/search/mtdf.h"
 #include "osl/search/simpleHashTable.h"
-#include "osl/eval/ppair/piecePairPieceEval.h"
 #include "osl/eval/progressEval.h"
 #include "osl/eval/eachPlayerProgressEval.h"
 #include "osl/eval/pieceEval.h"
@@ -32,32 +31,6 @@ PlainMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 
   DualCheckmateSearcher<> checker(total_checkmate_limit);
   mtdf_t searcher(gs.state(), checker, *table_ptr, *recorder_ptr);  
-  return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
-}
-
-/* ------------------------------------------------------------------------- */
-
-osl::game_playing::
-PairMtdfPlayer::PairMtdfPlayer()
-{
-}
-
-osl::game_playing::
-PairMtdfPlayer::~PairMtdfPlayer()
-{
-}
-
-
-const osl::Move osl::game_playing::
-PairMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
-{
-  typedef MTDF<eval::PiecePairPieceEval,StandardMoveGenerator,
-    SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
-
-  setUpTable(gs, 0);
-
-  DualCheckmateSearcher<> checker(total_checkmate_limit);
-  mtdf_t searcher(gs.state(), checker, *table_ptr, *recorder_ptr);
   return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
 }
 

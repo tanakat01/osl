@@ -22,17 +22,6 @@ namespace osl
     };
 
     /**
-     * PiecePairEval を使うもの
-     */
-    class PairAlphaBetaPlayer : public SearchPlayer
-    {
-    public:
-      PairAlphaBetaPlayer();
-      ~PairAlphaBetaPlayer();
-      const Move searchWithSecondsForThisMove(const GameState&, int seconds);
-    };
-
-    /**
      * ProgressEval を使うもの
      */
     class ProgressAlphaBetaPlayer : public SearchPlayer
