@@ -7,9 +7,9 @@
 #include <sstream>
 using namespace osl;
 
-class TemplateTest : public CppUnit::TestFixture 
+class PieceStandIOTest : public CppUnit::TestFixture 
 {
-  CPPUNIT_TEST_SUITE(TemplateTest);
+  CPPUNIT_TEST_SUITE(PieceStandIOTest);
   CPPUNIT_TEST(testNumbers);
   CPPUNIT_TEST_SUITE_END();
 public:
@@ -30,7 +30,7 @@ public:
   }
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(TemplateTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(PieceStandIOTest);
 
 // ;;; Local Variables:
 // ;;; mode:c++

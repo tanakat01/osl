@@ -1,31 +1,106 @@
-/* pieceStandTest.cc
- */
 #include "osl/pieceStand.h"
+#include "osl/random.h"
+
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
-#include <iostream>
-
 using namespace osl;
 
-class pieceStandTest : public CppUnit::TestFixture 
+class PieceStandTest : public CppUnit::TestFixture 
 {
-  CPPUNIT_TEST_SUITE(pieceStandTest);
+  CPPUNIT_TEST_SUITE(PieceStandTest);
   CPPUNIT_TEST(testCarry);
   CPPUNIT_TEST(testSet);
   CPPUNIT_TEST(testSuperior);
   CPPUNIT_TEST(testAddSubAtmostOnePiece);
+  CPPUNIT_TEST(testMax);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testCarry();
   void testSet();
   void testSuperior();
   void testAddSubAtmostOnePiece();
+  bool isMax(PieceStand l, PieceStand r, PieceStand m)
+  {
+    for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+    {
+      const Ptype ptype = PieceStand::order[i];
+      if (std::max(l.get(ptype), r.get(ptype)) != m.get(ptype))
+	return false;
+    }
+    return true;
+  }
+  void testMax();
+  void testMaxRecursive(PieceStand, unsigned int ptype_index);
+  void testMaxRecursive2(PieceStand, PieceStand, unsigned int ptype_index);
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(pieceStandTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(PieceStandTest);
+extern bool isShortTest;
 
+void PieceStandTest::testMax() 
+{
+  const PieceStand l(12,1,2,3,4,1,0,0);
+  const PieceStand r(8,3,0,4,2,0,2,0);
+  const PieceStand m = l.max(r);
+  CPPUNIT_ASSERT(isMax(l, r, m));
 
-void pieceStandTest::testCarry()
+  PieceStand empty_stand;
+  testMaxRecursive(empty_stand, 0);
+}
+
+void PieceStandTest::
+testMaxRecursive(PieceStand stand, unsigned int ptype_index)
+{
+  using osl::random;
+  if (ptype_index < PieceStand::order.capacity())
+  {
+    const Ptype ptype = PieceStand::order[ptype_index];
+    const int max_pieces
+      = ptypeTable.getIndexLimit(ptype) - ptypeTable.getIndexMin(ptype);
+    for (int i=0; i<max_pieces; ++i)
+    {
+      PieceStand stand_copy(stand);
+      stand_copy.add(ptype, i);
+      testMaxRecursive(stand_copy, ptype_index+1);
+    }
+    return;
+  }
+  for (unsigned int i=0; i<(isShortTest ? 8 : 16); ++i)
+  {
+    const PieceStand target(random() % 19, random() % 5, random() % 5,
+			    random() % 5, random() % 5, random() % 3, 
+			    random() % 3, random() % 3);
+    const PieceStand ml = stand.max(target);
+    CPPUNIT_ASSERT(isMax(stand, target, ml));
+    
+    const PieceStand mr = target.max(stand);
+    CPPUNIT_ASSERT(isMax(stand, target, mr));
+  }
+  // SLOOOW!!
+  // testMaxRecursive2(stand, empty_stand, 0);
+}
+
+void PieceStandTest::
+testMaxRecursive2(PieceStand l, PieceStand r, unsigned int ptype_index)
+{
+  if (ptype_index < PieceStand::order.capacity())
+  {
+    const Ptype ptype = PieceStand::order[ptype_index];
+    const int max_pieces
+      = ptypeTable.getIndexLimit(ptype) - ptypeTable.getIndexMin(ptype);
+    for (int i=0; i<max_pieces; ++i)
+    {
+      PieceStand stand_copy(r);
+      stand_copy.add(ptype, i);
+      testMaxRecursive2(l, stand_copy, ptype_index+1);
+    }
+    return;
+  }
+  const PieceStand m = l.max(r);
+  CPPUNIT_ASSERT(isMax(l, r, m));
+}
+
+void PieceStandTest::testCarry()
 {
   unsigned int flag=0;
   flag |= (1<<30);
@@ -48,7 +123,7 @@ void pieceStandTest::testCarry()
 }
 
 
-void pieceStandTest::testSet() 
+void PieceStandTest::testSet() 
 {
   PieceStand pieces;
   for (int i=KING; i<=PTYPE_MAX; ++i)
@@ -71,7 +146,7 @@ void pieceStandTest::testSet()
   }
 }
 
-void pieceStandTest::testSuperior() 
+void PieceStandTest::testSuperior() 
 {
   PieceStand p1, p2;
   CPPUNIT_ASSERT(p1.isSuperiorOrEqualTo(p2));
@@ -95,7 +170,7 @@ void pieceStandTest::testSuperior()
   CPPUNIT_ASSERT(! p2.isSuperiorOrEqualTo(p1));
 }
 
-void pieceStandTest::testAddSubAtmostOnePiece() 
+void PieceStandTest::testAddSubAtmostOnePiece() 
 {
   PieceStand p1;
   PieceStand   pPawn(1,0,0,0,0,0,0,0);
@@ -173,8 +248,6 @@ void pieceStandTest::testAddSubAtmostOnePiece()
 
 }
 
-  
-/* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
