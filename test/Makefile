@@ -77,7 +77,7 @@ CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
 	h_seed/nearKing24.t.o
 # ?	fixedDepthSearcher.t.o 
 NTESUKI_OBJS = idNtesukiResult.t.o idNtesukiRecord.t.o idNtesukiTable.t.o \
-	idntesuki.t.o #dfpdntesuki.t.o
+	idntesuki.t.o dfpnntesuki.t.o
 # hashBoardEffectCheckmate.t.o
 CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
 	standardMoveGenerator.t.o defense.t.o

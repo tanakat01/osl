@@ -11,14 +11,17 @@ namespace osl{
      * - NTESUKI_NO n手すきがないことがわかっている場合．
      * - それ以外は NTESUKI_UNKNOWN(d) で，ここから深さ d の
      *   探索を行った結果，n手すきの有無を判別できなかった場合
+     * - 上の情報を下位 16bit に格納
+     * - 上位 16bit はメモに利用可能(探索時の手の並び替えに使用可能)
      */
     enum IdNtesukiResult
     {
-      NTESUKI_YES = 999,
-      NTESUKI_NO = 1000,
+      NTESUKI_MASK = 0xffff,
+      NTESUKI_YES = NTESUKI_MASK - 1,
+      NTESUKI_NO = NTESUKI_MASK - 2,
       NTESUKI_UNKNOWN_MIN = 0,
-      NTESUKI_UNKNOWN_MAX = 998,
-      NTESUKI_MAX = 1000
+      NTESUKI_UNKNOWN_MAX = NTESUKI_MASK - 3,
+      NTESUKI_MAX = NTESUKI_MASK
     };
 
     /**
@@ -83,13 +86,7 @@ namespace osl{
      */
     inline bool isUnknown (IdNtesukiResult nr)
     {
-      assert(nr <= NTESUKI_MAX);
-      //return nr >= NTESUKI_UNKNOWN_MIN && nr <= NTESUKI_UNKNOWN_MAX;
-      /*
-       * 下のように書けば，比較が一回で済む
-       */
-      return static_cast<unsigned int>(nr - NTESUKI_UNKNOWN_MIN)
-	<= static_cast<unsigned int>(NTESUKI_UNKNOWN_MAX - NTESUKI_UNKNOWN_MIN);
+      return (nr & NTESUKI_MASK) < NTESUKI_UNKNOWN_MAX;
     }
 
     /**
@@ -100,10 +97,24 @@ namespace osl{
      */
     inline int getDepth (IdNtesukiResult nr)
     {
-      assert(isUnknown(nr));
-      return nr - NTESUKI_UNKNOWN_MIN;
+      return nr & NTESUKI_MASK;
     }
 
+    /**
+     * 余白に情報を詰めこむ
+     */
+    inline void setMemo (IdNtesukiResult& nr, const int val)
+    {
+      nr = static_cast<IdNtesukiResult>(val << 16 & nr);
+    }
+
+    /**
+     * 余白に情報を詰めこむ
+     */
+    inline int getMemo (IdNtesukiResult& nr)
+    {
+      return nr >> 16;
+    }
     /**
      * IdNtesukiResult を出力する
      * @param os - 出力したい stream

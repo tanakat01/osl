@@ -25,6 +25,7 @@ class generateCaptureMovesTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE( generateCaptureMovesTest );
   CPPUNIT_TEST( testMove );
   CPPUNIT_TEST( testFile );
+  CPPUNIT_TEST( testCase1 );
   CPPUNIT_TEST_SUITE_END();
 private:
   SimpleState state;
@@ -34,6 +35,7 @@ public:
   void testMove(SimpleState& state);
   void testMove();
   void testFile();
+  void testCase1();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(generateCaptureMovesTest);
@@ -155,6 +157,33 @@ void generateCaptureMovesTest::testFile()
     ::testFile<test_state_t>(CSAFILES "/" + fileName);
   }
 }
+
+void generateCaptureMovesTest::testCase1()
+{
+  SimpleState state = CsaString(
+    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+    "P2 * -HI *  *  *  *  *  *  * \n"
+    "P3-FU-FU-FU-FU-FU-FU * -FU-FU\n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  * -KA\n"
+    "P6 *  * +FU *  *  * -FU *  * \n"
+    "P7+FU+FU * +FU+FU+FU+FU+FU+FU\n"
+    "P8 * +GI *  *  *  *  * +HI * \n"
+    "P9+KY+KE * +KI+OU+KI+GI+KE+KY\n"
+    "P+00KA\n"
+    "+\n").getInitialState();
+  test_state_t eState(state);
+
+  MoveVector moves;
+  Store store(moves);
+  GenerateCapture::generate(BLACK,eState,newPosition(3,6),store);
+  moves.unique();
+
+  CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(3,7),newPosition(3,6),PAWN,PAWN,false,BLACK)) ||
+		 (std::cerr << eState << moves << std::endl,0));
+  
+}
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
