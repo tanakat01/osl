@@ -84,7 +84,7 @@ static bool isCheckmate(const char *org, const char *similar)
   CPPUNIT_ASSERT(win);
   const CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT(record);
-  CPPUNIT_ASSERT(isCheckmateSuccess(record->proofDisproof()));
+  CPPUNIT_ASSERT(record->proofDisproof().isCheckmateSuccess());
 
   SimpleState state2=CsaString(similar).getInitialState();
   HashEffectState hState2(state2);

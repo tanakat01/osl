@@ -155,7 +155,7 @@ namespace osl
 #endif
 	const ProofDisproof proof_disproof 
 	  = get(P).searcher.template hasCheckmateMove<P>(state, path, node_limit, best_move);
-	if (isCheckmateSuccess(proof_disproof))
+	if (proof_disproof.isCheckmateSuccess())
 	{
 	  assert(best_move.isValid());
 	  ++proofBySearch;
@@ -171,7 +171,7 @@ namespace osl
 #endif
 	  return true;
 	}
-	if (isCheckmateFail(proof_disproof))
+	if (proof_disproof.isCheckmateFail())
 	  ++disproofBySearch;
 	else
 	  ++unknownBySearch;
@@ -211,7 +211,7 @@ namespace osl
 #endif
 	const ProofDisproof proof_disproof = get(attacker).searcher.template 
 	  hasEscapeMove<attacker>(state, path, node_limit, last_move);
-	if (isCheckmateSuccess(proof_disproof))
+	if (proof_disproof.isCheckmateSuccess())
 	{
 	  ++proofBySearch;
 #ifdef USE_ORACLE

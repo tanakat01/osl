@@ -52,8 +52,8 @@ namespace osl
     {
       const ProofDisproof& pdp = record.proofDisproof();
       return (! record.twins.empty())
-	|| isFinal(pdp)
-	|| ((getProof(pdp) > threshold) || (getDisproof(pdp) > threshold));
+	|| pdp.isFinal()
+	|| ((pdp.proof() > threshold) || (pdp.disproof() > threshold));
     }
     bool primaryFocus(const CheckHashRecord& record)
     {
@@ -83,7 +83,7 @@ DotWriter::showRecord(const CheckHashRecord *record)
      << "\\nd=" << record->distance
      << (record->useMaxInsteadOfSum ? "(max)" : "")
      << "\"";
-  if (isFinal(record->proofDisproof()))
+  if (record->proofDisproof().isFinal())
     os << ",fontcolor=blue";
   else if (primaryFocus(*record))
     os << ",fontcolor=red";

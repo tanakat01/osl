@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* sameBoardList.cc
  */
 #include "osl/checkmate/sameBoardList.h"
@@ -40,8 +37,8 @@ SameBoardList::setMoreProvable(unsigned int& proofLL, unsigned int& disproofUL,
 #ifdef SAMEBOARDLIST_STAT
   static stat::Ratio ratioDom("SameBoardList: disproof by dominance");
 #endif
-  const unsigned int p = getProof(record.proofDisproof());
-  const unsigned int d = getDisproof(record.proofDisproof());
+  const unsigned int p = record.proofDisproof().proof();
+  const unsigned int d = record.proofDisproof().disproof();
 #ifdef SAMEBOARDLIST_STAT
   ratioDom.add(d == 0);
 #endif
@@ -71,8 +68,8 @@ SameBoardList::setLessProvable(unsigned int& proofUL, unsigned int& disproofLL,
   static stat::Ratio ratioDom("SameBoardList: proof by dominance");
 #endif	
   // key の方が record より詰みやすい
-  const unsigned int p = getProof(record.proofDisproof());
-  const unsigned int d = getDisproof(record.proofDisproof());
+  const unsigned int p = record.proofDisproof().proof();
+  const unsigned int d = record.proofDisproof().disproof();
 #ifdef SAMEBOARDLIST_STAT
   ratioDom.add(p == 0);
 #endif
@@ -115,9 +112,9 @@ SameBoardList::allocate(const PieceStand& black_stand,
 			size_t& counter)
 {
   CheckHashRecord *result=0;
-  unsigned int proofUL=PROOF_MAX; // upper limit
+  unsigned int proofUL=ProofDisproof::PROOF_MAX; // upper limit
   unsigned int proofLL=1;	// lower limit
-  unsigned int disproofUL=DISPROOF_MAX;
+  unsigned int disproofUL=ProofDisproof::DISPROOF_MAX;
   unsigned int disproofLL=1;
   const CheckHashRecord *final_by_dominance = 0;
   const CheckHashRecord *ineffectiveDropLoop = 0;
@@ -130,7 +127,7 @@ SameBoardList::allocate(const PieceStand& black_stand,
     if (p->stand(BLACK) == black_stand)
     {
       result = &*p;
-      if (isFinal(result->proofDisproof()))
+      if (result->proofDisproof().isFinal())
 	return result;
       if ((proofUL == 0) || (disproofUL == 0))
 	break;
@@ -141,9 +138,9 @@ SameBoardList::allocate(const PieceStand& black_stand,
     if (p->hasProofPieces()
 	&& attack_stand.hasMoreThan<BLACK>(p->proofPieces()))
     {
-      assert(isCheckmateSuccess(p->proofDisproof()));
+      assert(p->proofDisproof().isCheckmateSuccess());
       proofUL = 0;		// 詰
-      disproofLL = getDisproof(p->proofDisproof());
+      disproofLL = p->proofDisproof().disproof();
       final_by_dominance = &*p;
       if (result)
 	break;
@@ -194,7 +191,7 @@ SameBoardList::allocate(const PieceStand& black_stand,
   assert(proofLL);
   assert(disproofLL);
   // TODO: loop がらみのlower limit は不当に高い場合がある?
-  result->setProofDisproof(makeProofDisproof(proofLL, disproofLL));
+  result->setProofDisproof(ProofDisproof(proofLL, disproofLL));
   if (ineffectiveDropLoop)
     result->setLoopDetection(path, ineffectiveDropLoop);
   return result;
@@ -217,10 +214,10 @@ SameBoardList::update(CheckHashRecord& record, const PathEncoding& path)
 #ifdef CHECKMATE_DEBUG
   static stat::Ratio ratio("SameBoardList: skip update by ancestor");
 #endif
-  unsigned int proofUL=PROOF_MAX; // upper limit
-  unsigned int proofLL=getProof(record.proofDisproof());	// lower limit
-  unsigned int disproofUL=DISPROOF_MAX;
-  unsigned int disproofLL=getDisproof(record.proofDisproof());
+  unsigned int proofUL=ProofDisproof::PROOF_MAX; // upper limit
+  unsigned int proofLL=record.proofDisproof().proof();	// lower limit
+  unsigned int disproofUL=ProofDisproof::DISPROOF_MAX;
+  unsigned int disproofLL=record.proofDisproof().disproof();
   check_assert(proofLL);
   check_assert(disproofLL);
   const PieceStand black_stand = record.stand(BLACK);
@@ -244,9 +241,9 @@ SameBoardList::update(CheckHashRecord& record, const PathEncoding& path)
     if (p->hasProofPieces()
 	&& attack_stand.hasMoreThan<BLACK>(p->proofPieces()))
     {
-      assert(isCheckmateSuccess(p->proofDisproof()));
+      assert(p->proofDisproof().isCheckmateSuccess());
       proofUL = 0;		// 詰
-      disproofLL = getDisproof(p->proofDisproof());
+      disproofLL = p->proofDisproof().disproof();
       final_by_dominance = &*p;
       break;
     }

@@ -15,10 +15,10 @@ DisproofPieces::attack(const CheckMoveList& moves, const SimpleState& state,
     assert(p->record || p->flags.isSet(MoveFlags::NoPromote));
     if (p->record)
     {
-      if (! isCheckmateFail(p->record->proofDisproof()))
+      if (! p->record->proofDisproof().isCheckmateFail())
       {
 	// 打歩詰の場合
-	assert(p->record->proofDisproof() == NoEscape);
+	assert(p->record->proofDisproof() == ProofDisproof::NoEscape());
 	continue;
       }
       check_assert(p->record->hasDisproofPieces()

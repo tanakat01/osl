@@ -31,7 +31,7 @@ ProofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
   // ここでは確認しない．
 
   // 証明木の条件
-  if (! isCheckmateSuccess(record->proofDisproof()))
+  if (! record->proofDisproof().isCheckmateSuccess())
     throw CorruptCheckTable(record, "! isCheckmateSuccess in proof");
 
   // 指手がない時は信用
@@ -98,7 +98,7 @@ ProofTreeTraverser::andNode(Move, const CheckHashRecord *record,
     return;
   }
 
-  assert(isCheckmateSuccess(record->proofDisproof()));
+  assert(record->proofDisproof().isCheckmateSuccess());
   assert(! analyzerStack.findNotLast(record));
   assert(! record->isVisited);
   // TODO: 追及 path によっては詰になるノードを詰と扱って弊害があるグ

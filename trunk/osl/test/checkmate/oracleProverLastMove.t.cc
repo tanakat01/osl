@@ -42,7 +42,7 @@ static bool isCheckmate(const char *orginal_str, Move last_move,
   CPPUNIT_ASSERT(win);
   const CheckHashRecord *record = table.find(original.getHash());
   CPPUNIT_ASSERT(record);
-  CPPUNIT_ASSERT(isCheckmateSuccess(record->proofDisproof()));
+  CPPUNIT_ASSERT(record->proofDisproof().isCheckmateSuccess());
 
   HashEffectState similar(CsaString(similar_str).getInitialState());
   Move bestMove;

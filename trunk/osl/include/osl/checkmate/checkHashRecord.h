@@ -99,12 +99,13 @@ namespace osl
       char proof_pieces_type;
     public:
       /** proofDisproof の初期値. 優越関係が見つかったら上書きされる */
-      static ProofDisproof initialProofDisproof() 
+      static const ProofDisproof initialProofDisproof()
       {
-	return makeProofDisproof(1,1);
+	return ProofDisproof(1,1);
       }
       CheckHashRecord() 
-	: proof_disproof(initialProofDisproof()), bestResultInSolved(BottomPdp),
+	: proof_disproof(initialProofDisproof()), 
+	  bestResultInSolved(ProofDisproof::Bottom()),
 	  bestMove(0), parent(0), final_by_dominance(0), sameBoards(0),
 	  distance(0), isConfluence(false),
 	  useMaxInsteadOfSum(false), isVisited(false), 
@@ -112,7 +113,8 @@ namespace osl
       {
       }
       CheckHashRecord(PieceStand black, PieceStand white)
-	: proof_disproof(initialProofDisproof()), bestResultInSolved(BottomPdp),
+	: proof_disproof(initialProofDisproof()), 
+	  bestResultInSolved(ProofDisproof::Bottom()),
 	  bestMove(0), parent(0), final_by_dominance(0), sameBoards(0),
 	  black_stand(black), white_stand(white),
 	  distance(0), isConfluence(false),
@@ -124,24 +126,24 @@ namespace osl
 
       void setProofDisproof(const ProofDisproof& pdp)
       {
-	check_assert(! isFinal(pdp));
+	check_assert(! pdp.isFinal());
 	proof_disproof = pdp;
       }
       void setProofDisproof(unsigned int proof, unsigned int disproof)
       {
 	check_assert(proof && disproof);
-	assert(proof < PROOF_LIMIT);
-	assert(disproof < DISPROOF_LIMIT);
-	setProofDisproof(makeProofDisproof(proof, disproof));
+	assert(proof < ProofDisproof::PROOF_LIMIT);
+	assert(disproof < ProofDisproof::DISPROOF_LIMIT);
+	setProofDisproof(ProofDisproof(proof, disproof));
       }
       const ProofDisproof& proofDisproof() const { return proof_disproof; }
 
       void setProofByDominance(unsigned int disproof, 
 			       const CheckHashRecord *final_by_dominance)
       {
-	assert(disproof > DISPROOF_LIMIT);
+	assert(disproof > ProofDisproof::DISPROOF_LIMIT);
 	assert(final_by_dominance);
-	proof_disproof = makeProofDisproof(0, disproof);
+	proof_disproof = ProofDisproof(0, disproof);
 	check_assert(final_by_dominance->hasProofPieces());
 	setProofPieces(final_by_dominance->proofPieces());
 	setFinalByDominance(final_by_dominance->finalByDominance() 
@@ -152,9 +154,9 @@ namespace osl
       void setDisproofByDominance(unsigned int proof,
 				  const CheckHashRecord *final_by_dominance)
       {
-	assert(proof > PROOF_LIMIT);
-	proof_disproof = makeProofDisproof(proof, 0);
-	assert(isCheckmateFail(final_by_dominance->proofDisproof()));
+	assert(proof > ProofDisproof::PROOF_LIMIT);
+	proof_disproof = ProofDisproof(proof, 0);
+	assert(final_by_dominance->proofDisproof().isCheckmateFail());
 	check_assert(final_by_dominance->hasDisproofPieces()
 		     || (final_by_dominance->dump(), 0));
 	setDisproofPieces(final_by_dominance->disproofPieces());
@@ -254,7 +256,7 @@ namespace osl
       template <Player Attacker>
       void propagateCheckmate(ProofDisproof pdp)
       {
-	check_assert(getProof(pdp)==0);
+	check_assert(pdp.proof()==0);
 	proof_disproof = pdp;
 #ifdef CHECK_PROPAGATE_BY_DOMINANCE
 	if (sameBoards)
@@ -265,8 +267,8 @@ namespace osl
       template <Player Attacker>
       void propagateNoCheckmate(ProofDisproof pdp)
       {
-	check_assert(getDisproof(pdp)==0);
-	check_assert(pdp != LoopDetection);
+	check_assert(pdp.disproof()==0);
+	check_assert(! pdp.isLoopDetection());
 	proof_disproof = pdp;
 #ifdef CHECK_PROPAGATE_BY_DOMINANCE
 	if (sameBoards)
@@ -332,14 +334,14 @@ namespace osl
 
       void updateBestResultInSolvedAttack(const ProofDisproof& pdp)
       {
-	check_assert(isCheckmateFail(pdp));
-	check_assert(pdp!=LoopDetection);
-	bestResultInSolved = betterForAttack(bestResultInSolved, pdp);
+	check_assert(pdp.isCheckmateFail());
+	check_assert(! pdp.isLoopDetection());
+	bestResultInSolved = bestResultInSolved.betterForAttack(pdp);
       }
       void updateBestResultInSolvedDefense(const ProofDisproof& pdp)
       {
-	check_assert(isCheckmateSuccess(pdp));
-	bestResultInSolved = betterForDefense(bestResultInSolved, pdp);
+	check_assert(pdp.isCheckmateSuccess());
+	bestResultInSolved = bestResultInSolved.betterForDefense(pdp);
       }
       /**
        * @param isAttack 攻方のノードかどうか
@@ -348,9 +350,9 @@ namespace osl
 		       bool isAttack)
       {
 	check_assert(std::find(moves.begin(), moves.end(), move) != moves.end());
-	check_assert(isFinal(pdp));
-	check_assert(isFinal(move.record->proofDisproof()));
-	check_assert(pdp != LoopDetection);
+	check_assert(pdp.isFinal());
+	check_assert(move.record->proofDisproof().isFinal());
+	check_assert(! pdp.isLoopDetection());
 	if (isAttack)
 	  updateBestResultInSolvedAttack(pdp);
 	else
@@ -359,20 +361,20 @@ namespace osl
       }
       void addToSolvedInAttack(CheckMove& move, const ProofDisproof& pdp)
       {
-	check_assert(getDisproof(pdp) == 0);
-	check_assert(pdp != LoopDetection);
+	check_assert(pdp.disproof() == 0);
+	check_assert(! pdp.isLoopDetection());
 	addToSolved(move, pdp, true);
       }
       void addToSolvedInDefense(CheckMove& move, const ProofDisproof& pdp)
       {
-	check_assert(getProof(pdp) == 0);
+	check_assert(pdp.proof() == 0);
 	addToSolved(move, pdp, false);
       }
       void setLoopDetection(const PathEncoding& path, const CheckMove& move,
 			    const CheckHashRecord *loopTo)
       {
-	check_assert(! isFinal(proofDisproof()));
-	proof_disproof = CheckUnknown;
+	check_assert(! proofDisproof().isFinal());
+	proof_disproof = ProofDisproof::Unknown();
 	twins.addLoopDetection(path, move, loopTo);
       }
       template <Player Attacker>
@@ -386,8 +388,9 @@ namespace osl
 	{
 	  check_assert(move.record);
 	  const ProofDisproof& pdp = move.record->bestResultInSolved;
-	  const ProofDisproof nocheck = betterForAttack(pdp, NoCheckmate);
-	  check_assert(getDisproof(nocheck) == 0);
+	  const ProofDisproof nocheck
+	    = pdp.betterForAttack(ProofDisproof::NoCheckmate());
+	  check_assert(nocheck.disproof() == 0);
 	  bestMove = &move;
 	  twins.clear();
 	  propagateNoCheckmate<Attacker>(nocheck);
@@ -434,8 +437,8 @@ namespace osl
 	{
 	  twins.clear();
 	  const ProofDisproof nocheck
-	    = betterForAttack(bestResultInSolved, NoCheckmate);
-	  check_assert(getDisproof(nocheck) == 0);
+	    = bestResultInSolved.betterForAttack(ProofDisproof::NoCheckmate());
+	  check_assert(nocheck.disproof() == 0);
 	  propagateNoCheckmate<Attacker>(nocheck);
 	  return;
 	}

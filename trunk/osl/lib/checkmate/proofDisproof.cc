@@ -1,43 +1,29 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 #include "osl/checkmate/proofDisproof.h"
 #include <boost/static_assert.hpp>
 #include <iostream>
 
-namespace osl
+void osl::checkmate::
+ProofDisproof::testConsistency()
 {
-  namespace checkmate
-  {
-    BOOST_STATIC_ASSERT(BigProofNumber > PAWN_CHECK_MATE_PROOF);
-    BOOST_STATIC_ASSERT(NO_CHECK_MATE_PROOF > PAWN_CHECK_MATE_PROOF);
-
-  } // namespace checkmate
-} // namespace osl
+  BOOST_STATIC_ASSERT((ProofDisproof::BigProofNumber > ProofDisproof::PAWN_CHECK_MATE_PROOF));
+  BOOST_STATIC_ASSERT((ProofDisproof::NO_CHECK_MATE_PROOF > ProofDisproof::PAWN_CHECK_MATE_PROOF));
+}
 
 std::ostream& osl::checkmate::
 operator<<(std::ostream& os, const ProofDisproof& pdp)
 {
-  switch (pdp)
-  {
-  case Checkmate:
+  if (pdp == ProofDisproof::Checkmate())
     os << "Checkmate";
-    break;
-  case NoEscape:
+  else if (pdp == ProofDisproof::NoEscape())
     os << "NoEscape";
-    break;
-  case NoCheckmate:
+  else if (pdp == ProofDisproof::NoCheckmate())
     os << "NoCheckmate";
-    break;
-  case PawnCheckmate:
+  else if (pdp == ProofDisproof::PawnCheckmate())
     os << "PawnCheckmate";
-    break;
-  case LoopDetection:
+  else if (pdp == ProofDisproof::LoopDetection())
     os << "LoopDetection";
-    break;
-  default:
-    os << "pdp-" << getProof(pdp) << "," << getDisproof(pdp);
-  }
+  else
+    os << "pdp-" << pdp.proof() << "," << pdp.disproof();
   return os;
 }
 
