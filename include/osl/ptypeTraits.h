@@ -316,6 +316,14 @@ namespace osl
     static const Ptype promotePtype=PtypeFunsSub<T,PtypeTraits<T>::canPromote>::promotePtype;
   };
 
+  /**
+   * ある方向にある駒が移動可能かを表す
+   * (basicTypeだけは確定しているが，promote済みかどうかはわからない場合)
+   * noMove : 可能でない
+   * promoteMove : promote済みの駒の場合にのみ可能
+   * noPromoteMove : promoteしていない駒の場合にのみ可能
+   * alwaysMove : promoteしていようが，いまいが可能
+   */
   enum MoveType{ noMove, promoteMove, noPromoteMove, alwaysMove};
 
   template<Ptype T,Direction D>
