@@ -3,7 +3,7 @@
 #ifndef STRING_H
 #define STRING_H
 
-#include <vector>
+#include <string>
 #include "osl/stl/pool_allocator.h"
 
 namespace osl
