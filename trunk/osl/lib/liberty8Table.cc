@@ -88,16 +88,16 @@ namespace osl{
       return ret;
     if((ptype==PROOK || ptype==ROOK) && abs(dx)==1 && abs(dy)==1){
       LongEffect8 ret1;
-      ret1.smallOffset=0;
-      ret1.mask[0]=directionOf(0,dy);
-      ret1.mask[1]=directionOf(-dx,dy);
+      ret1.setOffset(OFFSET_ZERO);
+      ret1.setMask(0,directionOf(0,dy));
+      ret1.setMask(1,directionOf(-dx,dy));
       Offset32 offset32=newOffset32(dx,dy);
       int index=offset32-OFFSET32_MIN;
       longEffect2[index]=ret1;
 
-      ret.smallOffset= -newOffset(dx,0);
-      ret.mask[0]=directionOf(dx,0);
-      ret.mask[1]=directionOf(dx,-dy);
+      ret.setOffset(newOffset(-dx,0));
+      ret.setMask(0,directionOf(dx,0));
+      ret.setMask(1,directionOf(dx,-dy));
       return ret;
     }
     typedef std::pair<Offset,unsigned char> OffsetMask;
@@ -121,9 +121,9 @@ namespace osl{
     }
     if(lenOffsetMasks.size()>0){
       std::sort(lenOffsetMasks.begin(),lenOffsetMasks.end());
-      ret.smallOffset=lenOffsetMasks[0].second.first;
+      ret.setOffset(lenOffsetMasks[0].second.first);
       for(size_t i=0;i<lenOffsetMasks.size();i++){
-	ret.mask[i]=lenOffsetMasks[i].second.second;
+	ret.setMask(i,lenOffsetMasks[i].second.second);
       }
     }
     return ret;
