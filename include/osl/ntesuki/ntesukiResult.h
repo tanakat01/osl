@@ -35,6 +35,48 @@ namespace osl{
     }
 
     /**
+     * NTESUKI_YES を返す
+     * @return - NTESUKI_UNKNOWN(depth)
+     */
+    inline NtesukiResult newNtesukiSucceed ()
+    {
+      return NTESUKI_YES;
+    }
+
+    /**
+     * NTESUKI_NO を返す
+     * @return - NTESUKI_UNKNOWN(depth)
+     */
+    inline NtesukiResult newNtesukiFail ()
+    {
+      return NTESUKI_NO;
+    }
+
+    /**
+     * 与えられた NtesukiResult が成功であるかを判別する
+     * @param nr - 判別したい NtesukiResult
+     * @return - 判別の結果
+     */
+    inline bool isSucceed (NtesukiResult nr)
+    {
+      assert(nr <= NTESUKI_MAX);
+
+      return NTESUKI_YES == nr;
+    }
+
+    /**
+     * 与えられた NtesukiResult が失敗であるかを判別する
+     * @param nr - 判別したい NtesukiResult
+     * @return - 判別の結果
+     */
+    inline bool isFail (NtesukiResult nr)
+    {
+      assert(nr <= NTESUKI_MAX);
+
+      return NTESUKI_NO == nr;
+    }
+
+    /**
      * 与えられた NtesukiResult が NTESUKI_UNKNOWN であるかを判別する
      * @param nr - 判別したい NtesukiResult
      * @return - 判別の結果

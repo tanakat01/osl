@@ -123,13 +123,24 @@ namespace osl
 	  return;
 	}
 
-	//多重反復深化
-	if (passLeft > 0 &&
-	    isUnknown((*record)[passLeft - 1]) &&
-	    (*record)[passLeft - 1] < newNtesukiUnknown(depthLeft))
+	//n が少ないときの結果を参照
+	if (passLeft > 0)
 	{
-	  attack<P>(depth, passCount + 1);
+	  //多重反復深化
+	  if (isUnknown((*record)[passLeft - 1]) &&
+	      (*record)[passLeft - 1] < newNtesukiUnknown(depthLeft))
+	  {
+	    attack<P>(depth, passCount + 1);
+	  }
+
+	  if (isSucceed((*record)[passLeft - 1]))
+	  {
+	    result = newNtesukiSucceed();
+	    (*record)[passLeft] = result;
+	    return;
+	  }
 	}
+
 #if NTESUKI_DEBUG
 	std::cerr << "\nattack\t" << depth
 		  << "\t" << passCount << "\n"
@@ -141,7 +152,7 @@ namespace osl
 	{
 	  if (checkmater.template isWinningState<P>(20, state, path, checkmatemove))
 	  {
-	    result = NTESUKI_YES;
+	    result = newNtesukiSucceed();
 	    return;
 	  }
 	}
@@ -153,7 +164,7 @@ namespace osl
 	/* 攻め手がなくなる→失敗 */
 	if (moves.empty())
 	{
-	  result = NTESUKI_NO;
+	  result = newNtesukiFail();
 #if NTESUKI_DEBUG
 	  std::cerr << "\nattack failed";
 #endif
@@ -166,12 +177,12 @@ namespace osl
 	{
 	  AttackHelper<NtesukiSearcher, P> helper(this, depth, passCount);
 	  ApplyMoveWithPath<P>::doUndoMove(state, path, moves[i], helper);
-	  if (NTESUKI_YES == result)
+	  if (isSucceed(result))
 	  {
 	    (*record)[passLeft] = result;
 	    return;
 	  }
-	  else if (NTESUKI_NO != result) unknown = true;
+	  else if (!isFail(result)) unknown = true;
 	}
 
 	/* 全ての攻め手が失敗 */
@@ -182,7 +193,7 @@ namespace osl
 	}
 	else
 	{
-	  assert(NTESUKI_NO == result);
+	  assert(isFail(result));
 	  (*record)[passLeft] = result;
 	}
       }
@@ -217,12 +228,22 @@ namespace osl
 	  return;
 	}
 
-	//多重反復深化
-	if (passLeft > 0 &&
-	    isUnknown((*record)[passLeft - 1]) &&
-	    (*record)[passLeft - 1] < newNtesukiUnknown(depthLeft))
+	//n が少ないときの結果を参照
+	if (passLeft > 0)
 	{
-	  defence<P>(depth, passCount + 1);
+	  //多重反復深化
+	  if (isUnknown((*record)[passLeft - 1]) &&
+	      (*record)[passLeft - 1] < newNtesukiUnknown(depthLeft))
+	  {
+	    defence<P>(depth, passCount + 1);
+	  }
+
+	  if (isSucceed((*record)[passLeft - 1]))
+	  {
+	    result = newNtesukiSucceed();
+	    (*record)[passLeft] = result;
+	    return;
+	  }
 	}
 
 #if NTESUKI_DEBUG
@@ -251,7 +272,7 @@ namespace osl
 
 	  if (moves.empty())
 	  {
-	    result = NTESUKI_YES;
+	    result = newNtesukiSucceed();
 #if NTESUKI_DEBUG
 	    std::cerr << "\nattack suceeded";
 #endif
@@ -268,7 +289,7 @@ namespace osl
 #if USE_CHECKMATER
 	    if(underAttack)
 	    {
-	      result = NTESUKI_NO;
+	      result = newNtesukiFail();
 	      (*record)[passLeft] = result;
 	      return;
 	    }
@@ -277,7 +298,7 @@ namespace osl
 	    if (passCount >= passLimit)
 	    {
 	      //パスできない! → 攻撃は失敗
-	      result = NTESUKI_NO;
+	      result = newNtesukiFail();
 #if NTESUKI_DEBUG
 	      std::cerr << "\nattack failed";
 #endif
@@ -304,15 +325,18 @@ namespace osl
 	{
 	  DefenceHelper<NtesukiSearcher, P> helper(this, depth, passCount);
 	  ApplyMoveWithPath<P>::doUndoMove(state, path, moves[i], helper);
-	  if (NTESUKI_NO == result) return;
-	  else if (NTESUKI_YES != result)
+	  if (isFail(result))
 	  {
-	    assert(isUnknown(result));
+	    return;
+	  }
+	  else if (isUnknown(result))
+	  {
 	    unknown = true;
 	  }
+	  assert(isSucceed(result));
 	}
 	if (unknown) result = newNtesukiUnknown(depthLimit - depth);
-	else assert(NTESUKI_YES == result);
+	else assert(isSucceed(result));
       }
       
       template <Player P>
@@ -323,7 +347,7 @@ namespace osl
 	std::cerr << "\n" << state;
 #endif
 	result = newNtesukiUnknown(0);
-	for (passLimit = 0; NTESUKI_YES != result; ++passLimit)
+	for (passLimit = 0; !isSucceed(result); ++passLimit)
 	{
 #if NTESUKI_DEBUG_0
 	  std::cerr << "\npass"<< passLimit;
