@@ -30,6 +30,8 @@ namespace osl
       explicit GameState(const SimpleState& initial_state);
       ~GameState();
 
+      enum MoveType { VALID, PAWN_DROP_FOUL, UNSAFE_KING, OTHER_INVALID };
+      MoveType isIllegal(Move m) const;
       const Sennichite pushMove(Move m);
       void popMove();
 
