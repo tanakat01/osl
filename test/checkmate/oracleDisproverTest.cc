@@ -116,7 +116,7 @@ void OracleDisproverTest::testAdjustMove()
   CheckHashTable& table = checker.getTableBlack();
   const bool lose = checker.isLosingState<WHITE>(500, hState, path, lastMove);
   CPPUNIT_ASSERT(! lose);
-  const CheckHashRecord *record = table.find(hState.getHash());
+  CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT(record);
   DisproofOracleDefense<BLACK> oracle(record);
 
@@ -167,7 +167,7 @@ void OracleDisproverTest::testCheck()
   CheckHashTable& table = checker.getTableBlack();
   const bool lose = checker.isLosingState<WHITE>(500, hState, path, lastMove);
   CPPUNIT_ASSERT(! lose);
-  const CheckHashRecord *record = table.find(hState.getHash());
+  CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT(record);
   DisproofOracleDefense<BLACK> oracle(record);
 
@@ -215,7 +215,7 @@ void OracleDisproverTest::testNoCheck()
   CheckHashTable& table = checker.getTableBlack();
   const bool lose = checker.isLosingState<WHITE>(500, hState, path, lastMove);
   CPPUNIT_ASSERT(! lose);
-  const CheckHashRecord *record = table.find(hState.getHash());
+  CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT(record);
   DisproofOracleDefense<BLACK> oracle(record);
 
@@ -555,7 +555,7 @@ void OracleDisproverTest::testPawnCheckMateLose()
   CheckHashTable& table = checker.getTableBlack();
   const bool lose = checker.isLosingState<WHITE>(500, hState, path, lastMove);
   CPPUNIT_ASSERT(! lose);
-  const CheckHashRecord *record = table.find(hState.getHash());
+  CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT(record);
   DisproofOracleDefense<BLACK> oracle(record);
 

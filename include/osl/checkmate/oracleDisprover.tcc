@@ -127,6 +127,10 @@ proofEscape(State& state, const PathEncoding& rootPath,
 #ifdef CHECKMATE_DEBUG
   try
   {
+    check_assert(isCheckmateFail(oracle.guide->proofDisProof)
+		 || oracle.guide->isLoopDetection(oracle.path)
+		 || oracle.guide->proofDisProof == NoEscape
+		 || (oracle.guide->dump(), 0));
     CheckTableAnalyzer analyzer;
     analyzer.proofTreeSize(oracle.guide, oracle.path, true, true);
   }
@@ -263,10 +267,13 @@ examine_moves:
 #endif
 	return;
       }
-      OracleDisproverDefense<P,OracleDisprover> 
-	oracleDisprover(this, p->record, newOracle);
-      CheckMateRecorder::setNextMove(&*p);
-      ApplyMoveWithPath<P>::doUndoMove(*state, path, p->move,oracleDisprover);
+      if (! isFinal(p->record->proofDisProof))
+      {
+	OracleDisproverDefense<P,OracleDisprover> 
+	  oracleDisprover(this, p->record, newOracle);
+	CheckMateRecorder::setNextMove(&*p);
+	ApplyMoveWithPath<P>::doUndoMove(*state, path, p->move,oracleDisprover);
+      }
     }
     if (isCheckmateFail(p->record->proofDisProof))
     {
@@ -315,7 +322,10 @@ examine_moves:
   if (bestResultInSolved == LoopDetection)
     record->setLoopDetection(path);
   else
+  {
     record->proofDisProof = record->bestResultInSolved;
+    record->twins.clear();
+  }
   return;
 }
 
@@ -491,6 +501,7 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
   {
     check_assert(pdp != LoopDetection);
     record->proofDisProof = pdp;
+    record->twins.clear();
     return;
   }
   if (record->getBestMove()->isLoopDetection(path))
@@ -524,7 +535,7 @@ proofNoCheckmate(State& state, const PathEncoding& path,
 template <class State, class Table>
 bool osl::checkmate::OracleDisprover<State,Table>::
 proofEscape(State& state, const PathEncoding& path,
-	    const CheckHashRecord *record, const PathEncoding& opath,
+	    CheckHashRecord *record, const PathEncoding& opath,
 	    Move& bestMove, Move lastMove)
 {
   if (state.getTurn() == BLACK)
