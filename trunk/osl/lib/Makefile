@@ -80,7 +80,8 @@ CHECKMATE_OBJS = \
 	dualCheckMateSearcher.o proofDisProof.o \
 	checkTableAnalyzer.o limitToCheckCount.o
 PPAIR_OBJS = probability.o table.o pairDifference.o activity.o \
-	discriminationInstance.o siblingUtil.o
+	discriminationInstance.o siblingUtil.o siblingUtilGenerator.o \
+	quiescenceGenerator.o
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
 	probOfEachCategory.o mate.o defense.o probTable.o kingEscape.o \

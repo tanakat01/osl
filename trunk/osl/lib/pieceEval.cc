@@ -3,6 +3,27 @@
 #include "osl/evalTraits.h"
 #include "osl/numEffectState.h"
 
+namespace osl
+{
+  // explicit template instantiation
+  template int PieceEval::computeDiffAfterMove<NumEffectState, BLACK>
+  (const NumEffectState&, Move);
+  template int PieceEval::computeDiffAfterMove<NumEffectState, WHITE>
+  (const NumEffectState&, Move);
+  template int PieceEval::computeDiffAfterMoveMulti<NumEffectState, BLACK>
+  (const NumEffectState&, Move);
+  template int PieceEval::computeDiffAfterMoveMulti<NumEffectState, WHITE>
+  (const NumEffectState&, Move);
+  template int PieceEval::computeDiffAfterTakeBackLimited<NumEffectState, BLACK>
+  (const NumEffectState&, Position);
+  template int PieceEval::computeDiffAfterTakeBackLimited<NumEffectState, WHITE>
+  (const NumEffectState&, Position);
+  template int PieceEval::computeDiffAfterTakeBackMulti<NumEffectState, BLACK>
+  (const NumEffectState&);
+  template int PieceEval::computeDiffAfterTakeBackMulti<NumEffectState, WHITE>
+  (const NumEffectState&);
+}
+
 osl::PtypeEvalTable const osl::ptypeEvalTable;
 
 osl::PieceEval::PieceEval(const SimpleBoard& state)
