@@ -24,7 +24,7 @@ namespace osl
 	const PieceStand new_stand = next_state.blackStand();
 	for (size_t i=3; i<history.size(); i+=4)
 	{
-	  // 4手が最小のループ. 6は数えるべきかどうか不明
+	  // 4手が最小のループ. 6は銀があると発生するが頻度は不明
 	  const HashKey& old_state = history.top(i);
 	  assert(old_state.turn() == next_state.turn());
 	  if (! old_state.isSameBoard(next_state))
@@ -32,7 +32,7 @@ namespace osl
 
 	  const PieceStand old_stand = old_state.blackStand();
 	  if (old_stand == new_stand)
-	    continue;
+	    return NORMAL;	// 千日手は別に検出
 	  if (old_stand.hasMoreThan(player, new_stand))
 	    return LOSE;
 	  if (new_stand.hasMoreThan(player, old_stand))

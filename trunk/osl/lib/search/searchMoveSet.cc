@@ -1,6 +1,7 @@
 /* searchMoveSet.cc
  */
 #include "osl/search/searchMoveSet.h"
+#include "osl/search/simpleHashRecord.h"
 #include "osl/record/csa.h"
 #include <iostream>
 
@@ -28,11 +29,25 @@ SearchMoveSet::dump() const
   for (const_iterator p=begin(); p!=end(); ++p, ++i)
   {
     std::cerr << 'M' << i << "\t" << record::csa::show(p->getMove());
-    std::cerr << " " << p->getLogProb() 
+    std::cerr << " " << p->getLogProb();
+    
 #ifndef NDEBUG
-	      << "\t" << p->record << " " << &*p
+    std::cerr << "\t" << p->record << " " << &*p;
 #endif
-	      << "\n";
+    if (p->record)
+    {
+      std::cerr << "\t";
+      if (p->record->hasLowerBound(0))
+	std::cerr <<  p->record->lowerBound();
+      else 
+	std::cerr << "*";
+      std::cerr << " < ";
+      if (p->record->hasUpperBound(0))
+	std::cerr <<  p->record->upperBound();
+      else 
+	std::cerr << "*";
+    }
+    std::cerr << "\n";
     assert(p->getMove().isValid());
   }
 }

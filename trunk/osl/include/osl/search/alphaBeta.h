@@ -69,11 +69,15 @@ namespace osl
       template <Player P>
       int alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move,
 			  int limit);
+      static const AlphaBetaWindow fullWindow(Player P)
+      {
+	return AlphaBetaWindow(base_t::loopWinValue(alt(P)), 
+			       base_t::loopWinValue(P));
+      }
       int alphaBetaSearch(MoveLogProb& best_move, int limit)
       {
 	const Player P = base_t::state.getTurn();
-	AlphaBetaWindow full_window(base_t::winValue(alt(P)), 
-				   base_t::winValue(P));
+	AlphaBetaWindow full_window = fullWindow(P);
 	if (P == BLACK)
 	  return alphaBetaSearch<BLACK>(full_window, best_move, limit);
 	else

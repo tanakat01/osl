@@ -16,9 +16,9 @@ template <class Eval,typename MoveGenerator, typename Table, typename Recorder, 
 osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 MTDF(const HashEffectState& s, Table& t, const Recorder& r) 
   : base_t(r, &t), state(s), 
-    checkmateSearcher(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, 
+    checkmate_searcher(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, 
 		      base_t::table->isVerbose()),
-    memory_tester(s, checkmateSearcher, history, &t, r),
+    memory_tester(s, checkmate_searcher, history, &t, r),
     timer(60)
 {
   setInitialGuess();
@@ -71,8 +71,8 @@ computeBestMoveIteratively(int limit, const int step,
       if (base_t::table->isVerbose())
 	std::cerr << "selected " << record::csa::show(best_move) << "\n";
 #ifndef DONT_USE_CHECKMATE
-      base_t::recorder.checkmateStatus(checkmateSearcher.searcher(BLACK).getTotalNodeCount());
-      base_t::recorder.checkmateStatus(checkmateSearcher.searcher(WHITE).getTotalNodeCount());
+      base_t::recorder.checkmateStatus(checkmate_searcher.searcher(BLACK).getTotalNodeCount());
+      base_t::recorder.checkmateStatus(checkmate_searcher.searcher(WHITE).getTotalNodeCount());
 #endif
       if (! best_move.isPass())
       {
@@ -176,7 +176,7 @@ computeBestMoveOfPlayer(int limit)
 	// 相手から王手がかかっている
 	unsigned short oracle_age_dummy = 0;
 	base_t::recorder.gotoCheckmateSearch(state, checkmate_node);
-	const bool lose = checkmateSearcher.template isLosingState<P>
+	const bool lose = checkmate_searcher.template isLosingState<P>
 	  (checkmate_node, state, path, 
 	   (record ? record->oracle_age : oracle_age_dummy), history.lastMove());
 	base_t::recorder.backFromCheckmateSearch();
@@ -192,7 +192,7 @@ computeBestMoveOfPlayer(int limit)
 	Move checkmateMove;
 	unsigned short oracle_age_dummy = 0;
 	base_t::recorder.gotoCheckmateSearch(state, checkmate_node);
-	const bool win = checkmateSearcher.template isWinningState<P>
+	const bool win = checkmate_searcher.template isWinningState<P>
 	  (checkmate_node, state, path, checkmateMove,
 	   (record ? record->oracle_age : oracle_age_dummy));
 	base_t::recorder.backFromCheckmateSearch();
@@ -214,7 +214,7 @@ computeBestMoveOfPlayer(int limit)
 	PathEncoding threatmate_path(state.getTurn());
 	base_t::recorder.gotoCheckmateSearch(state, checkmate_node);
 	const bool threatmate 
-	  = checkmateSearcher.template isWinningState<PlayerTraits<P>::opponent>
+	  = checkmate_searcher.template isWinningState<PlayerTraits<P>::opponent>
 	  (checkmate_node, state, threatmate_path, threatmate_move,
 	   oracle_age_dummy);
 	base_t::recorder.backFromCheckmateSearch();
@@ -328,8 +328,8 @@ examineMoves(const char *category_name,
   }
   assert(higher_moves.isValidAll());
 #ifndef DONT_USE_CHECKMATE
-  base_t::recorder.checkmateStatus(checkmateSearcher.searcher(BLACK).getTotalNodeCount());
-  base_t::recorder.checkmateStatus(checkmateSearcher.searcher(WHITE).getTotalNodeCount());
+  base_t::recorder.checkmateStatus(checkmate_searcher.searcher(BLACK).getTotalNodeCount());
+  base_t::recorder.checkmateStatus(checkmate_searcher.searcher(WHITE).getTotalNodeCount());
 #endif
 }
   
