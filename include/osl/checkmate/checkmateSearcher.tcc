@@ -44,7 +44,7 @@
 /**
  * サイクル対策 (Kishimoto2003)
  */
-#define CHECK_DELAY_UPWARDS
+// #define CHECK_DELAY_UPWARDS
 
 namespace osl
 {
@@ -472,19 +472,21 @@ namespace osl
 			       bestMove);
 	}
 #ifdef CHECK_DELAY_UPWARDS
-	if ((bestMove == record->moves.end())
-	    && (! record->upwardMoves.empty()))
+	if (bestMove == record->moves.end())
 	{
-	  for (CheckMoveList::iterator p=record->upwardMoves.begin();
-	       p!=record->upwardMoves.end(); ++p)
-	    if (record->distance > p->record->distance)
-	      record->distance = p->record->distance;
-	  record->moves.splice(record->moves.begin(), record->upwardMoves);
-	  record->useMaxInsteadOfSum = true;
-	  selectBestAttackMove(record, childBestProofNumber,
-			       childSecondBestProofNumber,
-			       currentDisProofNumber, childBestDisProofNumber,
-			       bestMove);
+	  if (! record->upwardMoves.empty())
+	  {
+	    for (CheckMoveList::iterator p=record->upwardMoves.begin();
+		 p!=record->upwardMoves.end(); ++p)
+	      if (record->distance > p->record->distance)
+		record->distance = p->record->distance;
+	    record->moves.splice(record->moves.begin(), record->upwardMoves);
+	    record->useMaxInsteadOfSum = true;
+	    selectBestAttackMove(record, childBestProofNumber,
+				 childSecondBestProofNumber,
+				 currentDisProofNumber, childBestDisProofNumber,
+				 bestMove);
+	  }
 	}
 #endif      
       
@@ -855,11 +857,13 @@ namespace osl
 			 getDisProof(p->record->proofDisProof));
 	      if (childBestDisProofNumber == CHECK_MATE_DISPROOF)
 	      {
+		CheckMateRecorder::setLeaveReason("no unsolved moves");
 		bestMove = p;
 		record->propagateCheckMate();
 		return;
 	      }
 	    }
+	    CheckMateRecorder::setLeaveReason("no unsolved moves");
 	    record->propagateCheckMate(NoEscape);
 	    return;
 	  }

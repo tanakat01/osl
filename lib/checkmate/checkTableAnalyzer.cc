@@ -151,12 +151,24 @@ namespace osl
 	      if (! p->record)
 		moves.push_back(p->move);
 	    }
+	    for (CheckMoveList::const_iterator p=record->solvedMoves.begin(); 
+		 p!=record->solvedMoves.end(); ++p)
+	    {
+	      if (! p->record)
+		moves.push_back(p->move);
+	    }
 	    writer.showMoves(moves);
 	  }
 	  // 展開したノードを proof number 順に表示 (本当は攻方受方を考慮)
 	  CheckMoveMap m;
 	  for (CheckMoveList::const_iterator p=record->moves.begin(); 
 	       p!=record->moves.end(); ++p)
+	  {
+	    if (p->record)
+	      m.insert(std::make_pair(getProof(p->record->proofDisProof), &*p));
+	  }
+	  for (CheckMoveList::const_iterator p=record->solvedMoves.begin(); 
+	       p!=record->solvedMoves.end(); ++p)
 	  {
 	    if (p->record)
 	      m.insert(std::make_pair(getProof(p->record->proofDisProof), &*p));
@@ -204,6 +216,11 @@ namespace osl
       {
 	traverse(p->record, out);
       }
+      for (CheckMoveList::const_iterator p=record->solvedMoves.begin();
+	   p!=record->solvedMoves.end(); ++p)
+      {
+	traverse(p->record, out);
+      }
     }
 
     size_t CheckTableAnalyzer::treeSize(const CheckHashRecord *record) const
@@ -214,8 +231,10 @@ namespace osl
     }
 
     template <bool isProof>
-    static void traverseAndNode(Move, const CheckHashRecord *record,
-				RecordSet& out, TreeWriter *writer=0);
+    static bool traverseAndNodeList(const CheckHashRecord *record, 
+				    const CheckMoveList& l,
+				    RecordSet& out, TreeWriter *writer);
+
     template <bool isProof>
     static void traverseOrNode(Move m, const CheckHashRecord *record,
 			       RecordSet& out, TreeWriter *writer=0)
@@ -227,7 +246,7 @@ namespace osl
 	  && (! isPawnDropFoul(record->proofDisProof, m)))
 	throw CorruptCheckTable(record, "! isCheckmateFail in disproof");
 
-      if (record->moves.empty())
+      if (record->moves.empty() && record->solvedMoves.empty())
 	return;	// isProof で，前の手が逃げる手になっていなかった時とか
       assert((!isProof) || record->hasBestMove());
 
@@ -250,26 +269,33 @@ namespace osl
       if (writer)
 	writer->showRecord(record);
 #endif
-      for (CheckMoveList::const_iterator p=record->moves.begin();
-	   p!=record->moves.end(); ++p)
-      {
-	if ((isProof && (p->move == record->bestMove->move))
-	    || ((!isProof) && p->record 
-		&& isCheckmateFail(p->record->proofDisProof)))
-	{
-	  if (writer)
-	  {
-	    writer->showMove(p->move);
-	    writer->incDepth();
-	  }
-	  traverseAndNode<isProof>(p->move, p->record, out, writer);
-	  if (writer)
-	    writer->decDepth();
-	  return;
-	}
-      }
+      if (traverseAndNodeList<isProof>(record, record->moves, out, writer))
+	return;
+      if (traverseAndNodeList<isProof>(record, record->solvedMoves, out, writer))
+	return;
       std::cerr << "corrupt proof tree \n";
       abort();
+    }
+
+    template <bool isProof>
+    static void traverseOrNodeList(const CheckHashRecord *record, 
+				   const CheckMoveList& l,
+				   RecordSet& out, TreeWriter *writer)
+    {
+      for (CheckMoveList::const_iterator p=l.begin();
+	   p!=l.end(); ++p)
+      {
+	if (! p->record)
+	  continue;
+	if (writer)
+	{
+	  writer->showMove(p->move);
+	  writer->incDepth();
+	}
+	traverseOrNode<isProof>(p->move, p->record, out, writer);
+	if (writer)
+	  writer->decDepth();
+      }
     }
 
     template <bool isProof>
@@ -308,21 +334,36 @@ namespace osl
       if (writer)
 	writer->showRecord(record);
 #endif
-      for (CheckMoveList::const_iterator p=record->moves.begin();
-	   p!=record->moves.end(); ++p)
-      {
-	if (! p->record)
-	  continue;
-	if (writer)
-	{
-	  writer->showMove(p->move);
-	  writer->incDepth();
-	}
-	traverseOrNode<isProof>(p->move, p->record, out, writer);
-	if (writer)
-	  writer->decDepth();
-      }
+      traverseOrNodeList<isProof>(record, record->moves, out, writer);
+      traverseOrNodeList<isProof>(record, record->solvedMoves, out, writer);
     }
+
+    template <bool isProof>
+    static bool traverseAndNodeList(const CheckHashRecord *record, 
+				    const CheckMoveList& l,
+				    RecordSet& out, TreeWriter *writer)
+    {
+      for (CheckMoveList::const_iterator p=l.begin();
+	   p!=l.end(); ++p)
+      {
+	if ((isProof && (p->move == record->bestMove->move))
+	    || ((!isProof) && p->record 
+		&& isCheckmateFail(p->record->proofDisProof)))
+	{
+	  if (writer)
+	  {
+	    writer->showMove(p->move);
+	    writer->incDepth();
+	  }
+	  traverseAndNode<isProof>(p->move, p->record, out, writer);
+	  if (writer)
+	    writer->decDepth();
+	  return true;		// (dis)proof found
+	}
+      }
+      return false;		// oops!
+    }
+
 
     static size_t examineProofTree(const CheckHashRecord *record,
 				   bool win, TreeWriter *writer)
