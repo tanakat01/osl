@@ -578,15 +578,53 @@ void OracleProverTest::testAdjustMove()
 
 void OracleProverTest::testNoCheck()
 {
-#if 0
-  CheckHashTable table(WHITE);
-  OracleProver<CheckHashTable> prover(table);
-  ProofOracleAttack oracle;
-  Move best_move = Move::INVALID();
-  /** oracle なしで呼んではいけない */
-  CPPUNIT_ASSERT_EQUAL(false, prover.proofWin(e_state, oracle, best_move));
-  CPPUNIT_ASSERT_EQUAL(Move::INVALID(), best_move);
-#endif
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  * +KE * +KE\n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 * +OU *  *  *  *  *  *  * \n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  HashEffectState e_state(state);
+
+  DualCheckmateSearcher<> checker(limit);
+  checker.setVerbose(!isShortTest);
+  CheckHashTable& table = checker.getTable(BLACK);
+  Move checkmate_move = Move::INVALID();
+  PathEncoding path(BLACK);
+  AttackOracleAges oracle_age;
+  const bool win = checker.isWinningState<BLACK>
+    (500, e_state, e_state.getHash(), path, checkmate_move, oracle_age);
+  CPPUNIT_ASSERT(win);
+  CPPUNIT_ASSERT(checkmate_move != Move::INVALID());
+  const CheckHashRecord *record = table.find(e_state.getHash());
+  CPPUNIT_ASSERT(record);
+
+  // 玉が移動していると王手にならない
+  SimpleState state2=CsaString(
+    "P1 *  * -OU *  *  *  *  *  * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  * +KE * +KE\n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 * +OU *  *  *  *  *  *  * \n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  HashEffectState e_state2(state2);
+
+  Move checkmate_move2 = Move::INVALID();
+  OracleProver<CheckHashTable> prover(checker.getTable(BLACK));
+  ProofOracleAttack<BLACK> oracle(record);
+  const bool result = prover.proofWin(e_state2, path, record, checkmate_move2);
+  CPPUNIT_ASSERT_EQUAL(false, result);
 }
 
 
