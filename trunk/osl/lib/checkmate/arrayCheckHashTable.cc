@@ -17,6 +17,7 @@ void osl::checkmate::ArrayCheckHashTable::clear()
     e.elem.colleagues.clear();
     e.list.clear();
   }
+  numElements = 0;
 }
 
 void osl::checkmate::ArrayCheckHashTable::confirmNoVisitedRecords() const
@@ -28,20 +29,14 @@ void osl::checkmate::ArrayCheckHashTable::confirmNoVisitedRecords() const
     for (list_t::const_iterator p=e.list.begin(); p!=e.list.end(); ++p)
     {
       const BoardEntry& b = *p;
-      for (SameBoardList::const_iterator q=b.colleagues.begin();
-	   q!=b.colleagues.end(); ++q)
-      {
-	if (q->second.isVisited)
-	{
-	  ++visited;
-	  std::cerr << q->first << " " << &q->second << " "
-		    << b.v0 
+      visited += b.colleagues.confirmNoVisitedRecords();
+      if (visited)
+	std::cerr << b.v0 
 #ifdef HASH_KEY_128_BIT
-		    << " " << b.v3 
+		  << " " << b.v3 
 #endif
-		    << "\n";
-	}
-      }
+		  << "\n";
+
     }
   }
   if (visited)

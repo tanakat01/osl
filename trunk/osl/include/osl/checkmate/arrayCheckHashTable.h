@@ -3,15 +3,11 @@
 #ifndef _ARRAY_CHECK_HASHTABLE_H
 #define _ARRAY_CHECK_HASHTABLE_H
 
-#include "osl/checkmate/proofDisProof.h"
 #include "osl/checkmate/checkHashRecordList.h"
 #include "osl/checkmate/sameBoardList.h"
 #include "osl/hashKey.h"
 #include <boost/scoped_array.hpp>
 #include <cassert>
-
-/** 以下を定義すると局面の優越関係による (dis)proof number の初期化を行う */
-#define USE_ESTIMATION_BY_DOMINANCE
 
 #define BOOST_DISABLE_ASSERTS
 namespace osl
@@ -56,162 +52,14 @@ namespace osl
 	{
 	  return colleagues.find(key.blackStand());
 	}
-	void setMoreProvable(unsigned int& proofLL, unsigned int& disProofUL,
-			     CheckHashRecord *& finalByDominance, 
-			     CheckHashRecord& record,
-			     CheckHashRecordList& moreProvableStates)
+	const CheckHashRecord *find(const HashKey& key) const
 	{
-	  // key の方が詰みにくい
-	  if (! record.isVisited)
-	  {
-	    proofLL = std::max(getProof(record.proofDisProof), proofLL);
-	    if ((record.proofDisProof != NoEscape)
-		&& (getDisProof(record.proofDisProof) == 0))
-	    {
-	      disProofUL = 0;
-	      finalByDominance = &record;
-	    }
-	  }
-#ifdef CHECK_PROPAGATE_BY_DOMINANCE
-	  moreProvableStates.push_front(&record);
-#endif
+	  return colleagues.find(key.blackStand());
 	}
-	void setLessProvable(unsigned int& proofUL, unsigned int& disProofLL, 
-			     CheckHashRecord *& finalByDominance,
-			     CheckHashRecord& record,
-			     CheckHashRecordList& lessProvableStates)
-	{
-	  // key の方が詰みやすい
-	  if (! record.isVisited)
-	  {
-	    disProofLL = std::max(getDisProof(record.proofDisProof), 
-				  disProofLL);
-	    if (getProof(record.proofDisProof) == 0)
-	    {
-	      proofUL = 0;
-	      finalByDominance = &record;
-	    }
-	  }
-#ifdef CHECK_PROPAGATE_BY_DOMINANCE
-	  lessProvableStates.push_front(&record);
-#endif
-	}
-      
 	CheckHashRecord *allocate(Player attacker, 
 				  const HashKey& key, size_t& counter)
 	{
-	  CheckHashRecord *result=0;
-#ifdef USE_ESTIMATION_BY_DOMINANCE
-	  const bool isBlackTurn = (attacker==BLACK);
-	  unsigned int proofUL=BigProofNumber; // upper limit
-	  unsigned int proofLL=1;	// lower limit
-	  unsigned int disProofUL=BigProofNumber;
-	  unsigned int disProofLL=1;
-	  CheckHashRecord *finalByDominance = 0;
-	  CheckHashRecordList moreProvableStates, lessProvableStates;
-#endif
-	  for (SameBoardList::iterator p=colleagues.begin(); 
-	       p!=colleagues.end(); ++p)
-	  {
-	    if (p->first == key.blackStand())
-	    {
-	      result = &p->second;
-#ifdef USE_ESTIMATION_BY_DOMINANCE
-	      if (isFinal(result->proofDisProof))
-#endif
-		return result;
-#ifdef USE_ESTIMATION_BY_DOMINANCE
-	      if (finalByDominance)
-		break;
-#endif
-	    }
-#ifdef USE_ESTIMATION_BY_DOMINANCE
-	    else if (p->first.isSuperiorOrEqualTo(key.blackStand()))
-	    {
-	      if (isBlackTurn)
-	      {
-		setMoreProvable(proofLL, disProofUL, finalByDominance, p->second,
-				moreProvableStates);
-	      }
-	      else
-	      {
-		setLessProvable(proofUL, disProofLL, finalByDominance, p->second,
-				lessProvableStates);
-	      }
-	    }
-	    else if (key.blackStand().isSuperiorOrEqualTo(p->first))
-	    {
-	      if (isBlackTurn)
-	      {
-		setLessProvable(proofUL, disProofLL, finalByDominance, p->second,
-				lessProvableStates);
-	      }
-	      else
-	      {
-		setMoreProvable(proofLL, disProofUL, finalByDominance, p->second,
-				moreProvableStates);
-	      }
-	    }
-#endif
-	  }
-	  if (! result)
-	  {
-	    ++counter; 
-	    colleagues.push_front(std::make_pair(key.blackStand(),
-						 CheckHashRecord()));
-	    result = &colleagues.front().second;
-	  }
-#ifdef USE_ESTIMATION_BY_DOMINANCE
-	  if (proofUL == 0)
-	  {
-	    assert(disProofUL && finalByDominance);
-	    result->proofDisProof = CheckMate;
-	    result->finalByDominance = finalByDominance;
-	    result->bestMove = finalByDominance->bestMove;
-	    return result;
-	  }
-	  if (disProofUL == 0)
-	  {
-	    assert(finalByDominance);
-	    result->proofDisProof = NoCheckMate;
-	    result->finalByDominance = finalByDominance;
-	    result->bestMove = 0;
-	    return result;
-	  }
-	  if (proofLL == 0)
-	    proofLL+=1;
-	  if (disProofLL == 0)
-	    disProofLL+=1;
-	  result->proofDisProof 
-	    = makeProofDisProof(std::max(getProof(result->proofDisProof),proofLL),
-				std::max(getDisProof(result->proofDisProof),
-					 disProofLL));
-#  ifdef CHECK_PROPAGATE_BY_DOMINANCE
-	  for (CheckHashRecordList::iterator p=moreProvableStates.begin();
-	       p!=moreProvableStates.end(); ++p)
-	  {
-	    (*p)->lessProvableStates.push_front(result);
-	  }
-	  for (CheckHashRecordList::iterator p=lessProvableStates.begin();
-	       p!=lessProvableStates.end(); ++p)
-	  {
-	    (*p)->moreProvableStates.push_front(result);
-	  }
-	  result->moreProvableStates.swap(moreProvableStates);
-	  result->lessProvableStates.swap(lessProvableStates);
-#  endif
-#endif
-	  return result;
-	}
-	const CheckHashRecord *find(const HashKey& key) const
-	{
-	  for (SameBoardList::const_iterator p=colleagues.begin(); 
-	       p!=colleagues.end(); ++p)
-	  {
-	    if (p->first == key.blackStand())
-	      return &p->second;
-	  }
-	  return 0; 
+	  return colleagues.allocate(attacker, key.blackStand(), counter);
 	}
       };
       typedef __gnu_cxx::slist<BoardEntry> list_t;
