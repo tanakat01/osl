@@ -92,8 +92,8 @@ void osl::PtypeTable::init()
 	  shortMoveMask[0][dir-10]|=1<<(ptype-PTYPEO_MIN);
 	  shortMoveMask[1][dir-10]|=1<<(ptype-16-PTYPEO_MIN);
 
-	  effectTable[ptype-PTYPEO_MIN][offset32.index()]=EffectContent::DIRECT();
-	  effectTable[ptype-16-PTYPEO_MIN][(-offset32).index()]=EffectContent::DIRECT();
+	  effectTable[ptype-PTYPEO_MIN][offset32.index()]=EffectContent::DIRECT(offset);
+	  effectTable[ptype-16-PTYPEO_MIN][(-offset32).index()]=EffectContent::DIRECT(-offset);
 
 	  for(int i=2;i<9;i++){
 	    offset32=Offset32(dx*i,dy*i);

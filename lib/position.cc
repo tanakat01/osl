@@ -18,7 +18,7 @@ bool osl::Position::isValid() const
 }
 
 const osl::Position osl::
-Position::positionForBlack(Player player) const
+Position::positionForBlackSlow(Player player) const
 {
   if (player == BLACK) 
     return *this;

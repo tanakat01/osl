@@ -28,12 +28,8 @@ namespace osl
 	      dx<=std::min(8,center_dx+2);dx++){
 	    EffectContent ec=Ptype_Table.getEffect(ptypeO,Offset32(dx,dy));
 	    // unBlockableではなくて，ほんとのshortが欲しい
-	    if(ec.hasUnblockableEffect()){
-	      EffectContent ec1=
-		Ptype_Table.getEffect(ptypeO,Offset32(dx*2,dy*2));
-	      if(!ec1.hasEffect()){
-		ret+=8;
-	      }
+	    if(ec == EffectContent::DIRECT()){
+	      ret+=8;
 	    }
 	  }
 	return ret;

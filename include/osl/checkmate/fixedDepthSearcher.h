@@ -3,7 +3,7 @@
 #ifndef _CHECKMATE_FIXED_DEPTH_SERCHER_H
 #define _CHECKMATE_FIXED_DEPTH_SERCHER_H
 #include "osl/move.h"
-#include "osl/state/simpleState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/checkmate/proofDisproof.h"
 
 namespace osl
@@ -15,15 +15,15 @@ namespace osl
      * 深さ1で通常の一手詰みを判定(攻め手の手番の場合)
      * 使うのは深さ3位まで?
      * 攻撃側の自殺手はmove generationはしてしまう(safeFilterはかけない）．一手先でチェック
-     * SimpleState専用にしてみる?
+     * NumEffectState専用
      */
     class FixedDepthSearcher
     {
     private:
       int count;
-      SimpleState& state;
+      NumEffectState& state;
     public:
-      explicit FixedDepthSearcher(SimpleState& s)
+      explicit FixedDepthSearcher(NumEffectState& s)
 	:count(0),state(s)
       {
       }
@@ -44,7 +44,7 @@ namespace osl
        * stateの手番はPと一致しているという前提
        */
       template <Player P>
-      ProofDisproof hasCheckmateMove(int depth);
+      ProofDisproof hasCheckmateMove(int depth,Move& best_move);
       /**
        * stateがPによって詰んでいる局面かを返す
        * 今のところ打ち歩詰めには対応していない

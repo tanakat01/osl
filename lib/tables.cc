@@ -5,6 +5,7 @@
 #include "osl/hash/hashKey.h"
 
 #include "osl/move_generator/addEffectTable.h"
+#include "osl/move_generator/addEffect8Table.h"
 #include "osl/progress/ptypeProgress.h"
 #include "osl/progress/effect5x3Table.h"
 #include "osl/pathEncoding.h"
@@ -104,6 +105,8 @@ namespace osl
   const hash::HashGenTable hash::Hash_Gen_Table;
   // PtypeTable, BoardTable -> AddEffectTable
   const move_generator::AddEffectTable move_generator::Add_Effect_Table;
+  // PtypeTable, BoardTable -> AddEffect8Table
+  const move_generator::AddEffect8Table move_generator::Add_Effect8_Table;
 
   const effect::MoveSignatureTable effect::Move_Signature_Table;
   const PathEncodingTable Path_Encoding_Table;

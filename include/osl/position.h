@@ -33,6 +33,9 @@ namespace osl
    * (AF) ...........................(0F) 
    * </pre>
    */
+  class Position;
+  bool operator==(Position l, Position r);
+
   class Position
   {
     unsigned int position;
@@ -82,10 +85,36 @@ namespace osl
     }
     bool isValid() const;
 
+
+    const Position positionForBlackSlow(Player player) const;
+
+    const Position positionForBlack(Int2Type<BLACK>) const{
+      assert(isOnBoard());
+      Position ret=*this;
+      assert(ret==positionForBlackSlow(BLACK));
+      return ret;
+    }
+
+    const Position positionForBlack(Int2Type<WHITE>) const{
+      assert(isOnBoard());
+      Position ret=makeDirect(Position(9,9).uintValue()+Position(1,1).uintValue()-uintValue());
+      assert(ret==positionForBlackSlow(WHITE));
+      return ret;
+    }
     /** 
      * 後手の場合は盤面を引っくり返す.
+     * PIECE_STANDの場合は扱えない．
      */
-    const Position positionForBlack(Player player) const;
+    template<Player P>
+    const Position positionForBlack() const{
+      return positionForBlack(Int2Type<P>());
+    }
+    const Position positionForBlack(Player player) const{
+      if(player==BLACK)
+	return positionForBlack<BLACK>();
+      else
+	return positionForBlack<WHITE>();
+    }
 
     static const Position onBoardMax(){ return Position(9,9); }
     static const Position onBoardMin(){ return Position(1,1); }

@@ -61,7 +61,8 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 RECORD_OBJS = csa.t.o record.t.o kisen.t.o psn.t.o kanjiPrint.t.o 
 MOVE_GENERATOR_OBJS = allMoves.t.o addEffect.t.o capture.t.o \
   escapeMoves.t.o promote.t.o kingWalk.t.o dropAroundKing8.t.o \
-  openKingRoad.t.o captureEffectToAroundKing8.t.o safeDropMajorPiece.t.o
+  openKingRoad.t.o captureEffectToAroundKing8.t.o safeDropMajorPiece.t.o \
+	addEffect8.t.o
 MOVE_CLASSIFIER_OBJS = check.t.o kingOpenMove.t.o safeMove.t.o \
 	pawnDropCheckmate.t.o attackDefenceAroundKing.t.o blockLongEffect.t.o
 MOVE_ORDER_OBJS = promotion.t.o cheapPtype.t.o captureSort.t.o \
@@ -86,7 +87,7 @@ CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
 	checkmateSearcherPlain.t.o checkmateSearcherDominanceTable.t.o \
 	analyzer/proofTreeDepth.t.o \
 	h_estimator/nearKing24.t.o h_estimator/nearKing24Squared.t.o h_estimator/effectKing24.t.o \
-	h_seed/nearKing24.t.o
+	h_seed/nearKing24.t.o # immediateCheckmate.t.o
 # ?	fixedDepthSearcher.t.o 
 NTESUKI_OBJS = pdNtesukiResult.t.o pdNtesukiRecord.t.o pdNtesukiTable.t.o \
 	ntesukiCheckmateReason.t.o \

@@ -23,14 +23,16 @@ int main()
 "P+00KI00GI00GI00GI00KE00KE00FU00FU00FU00KI\n"
 "P-00KA00KA00KI00FU00FU00FU00FU00KI\n"
 "+\n").getInitialState();
+  NumEffectState eState(state);
   ProofDisproof pdp;
   osl::misc::PerfMon perfmon;
-  FixedDepthSearcher searcher(state);
+  FixedDepthSearcher searcher(eState);
   perfmon.restart();
   searcher.setCount(0);
   for(int i=0;i<1000;i++)
     {
-    pdp=searcher.hasCheckmateMove<BLACK>(1);
+      Move dummy;
+    pdp=searcher.hasCheckmateMove<BLACK>(1,dummy);
   }
   perfmon.stop("total", searcher.getCount());
   std::cerr << pdp << std::endl;
