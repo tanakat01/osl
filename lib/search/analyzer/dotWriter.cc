@@ -106,10 +106,10 @@ showNodeQuiescence(Player turn, const SimpleHashRecord *record,
   assert(record);
   const QuiescenceRecord *qrecord = &record->qrecord;
   std::stringstream range;
-  int lower_limit = qrecord->lower_depth;
-  int lower_bound = qrecord->lower_bound;
-  int upper_limit = qrecord->upper_depth;
-  int upper_bound = qrecord->upper_bound;
+  int lower_limit = qrecord->lowerDepth();
+  int lower_bound = qrecord->lowerBound();
+  int upper_limit = qrecord->upperDepth();
+  int upper_bound = qrecord->upperBound();
   if (! black_turn)
   {
     std::swap(lower_limit, upper_limit);
