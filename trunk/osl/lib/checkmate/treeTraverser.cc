@@ -112,7 +112,6 @@ ProofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
   // 指手がない時は信用
   if (record->moves.empty())
     return;	// isProof で，前の手が逃げる手になっていなかった時とか
-  assert(record->hasBestMove());
 
   if (! visited.insert(record).second)
   {
@@ -126,6 +125,8 @@ ProofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
     writer.writeln("finalByDominance");
     return;
   }
+  if (! record->hasBestMove())
+    throw CorruptCheckTable(record, "best move not recorded");
 
   const CheckMoveList& l = record->moves;
   // ここはOrNode なのでどれか一つを選ぶ
@@ -169,7 +170,11 @@ ProofTreeTraverser::andNode(Move, const CheckHashRecord *record,
   assert(isCheckmateSuccess(record->proofDisProof));
   assert(! analyzerStack.findNotLast(record));
   assert(! record->isVisited);
-  assert(! record->findLoop(path));
+  // TODO: 追及 path によっては詰になるノードを詰と扱って弊害があるグ
+  // ラフはあるか? あるとするとアルゴリズムの変更が必要
+  // 825棋譜の104手付近でおこる
+  // assert(! record->findLoop(path));
+
   // stack 中に優越関係がある局面があれば，不詰と判断することが妥当だが，
   // 優越関係を使わずに探索した場合は，そのような証明木を得ることがあるので
   // ここでは確認しない．

@@ -34,6 +34,43 @@ namespace osl
 
     static size_t examineProofTree(const CheckHashRecord *record,
 				   const PathEncoding& path,
+				   bool orNode, TreeWriter& writer)
+    {
+      assert(record);
+      assert(isCheckmateSuccess(record->proofDisProof));
+      ProofTreeTraverser traverser(writer);
+      if (orNode)			// 手番側が詰めた
+	traverser.traverseOrNode(MOVE_INVALID, record, path);
+      else			// 手番側が詰まされた
+	traverser.traverseAndNode(MOVE_INVALID, record, path);
+      return traverser.getVisited().size();
+    }
+
+    static size_t examineDisproofTree(const CheckHashRecord *record,
+				      const PathEncoding& path,
+				      bool orNode, bool isPartialStack,
+				      TreeWriter& writer)
+    {
+      assert(record);
+      if (! isCheckmateFail(record->proofDisProof))
+      {
+	if (! record->findLoop(path))
+	{
+	  assert(isPartialStack);
+	  assert(! record->twins.empty());
+	  return 0;
+	}
+      }
+      DisproofTreeTraverser traverser(writer, isPartialStack);
+      if (orNode)			// 手番側が詰を逃れた
+	traverser.traverseOrNode(MOVE_INVALID, record, path);
+      else			// 手番側が逃げられた
+	traverser.traverseAndNode(MOVE_INVALID, record, path);
+      return traverser.getVisited().size();
+    }
+    
+    static size_t examineTreeGuess(const CheckHashRecord *record,
+				   const PathEncoding& path,
 				   bool orNode, bool isPartialStack,
 				   TreeWriter& writer)
     {
@@ -46,22 +83,12 @@ namespace osl
       if (isCheckmateFail(record->proofDisProof)
 	  || record->findLoop(path))
       {
-	DisproofTreeTraverser traverser(writer, isPartialStack);
-	if (orNode)			// 手番側が詰を逃れた
-	  traverser.traverseOrNode(MOVE_INVALID, record, path);
-	else			// 手番側が逃げられた
-	  traverser.traverseAndNode(MOVE_INVALID, record, path);
-	return traverser.getVisited().size();
+	return examineDisproofTree(record, path, orNode, isPartialStack, 
+				   writer);
       }
       else
       {
-	assert(isCheckmateSuccess(record->proofDisProof));
-	ProofTreeTraverser traverser(writer);
-	if (orNode)			// 手番側が詰めた
-	  traverser.traverseOrNode(MOVE_INVALID, record, path);
-	else			// 手番側が詰まされた
-	  traverser.traverseAndNode(MOVE_INVALID, record, path);
-	return traverser.getVisited().size();
+	return examineProofTree(record, path, orNode, writer);
       }
     }
   } // namespace checkmate
@@ -102,12 +129,46 @@ CheckTableAnalyzer::treeSize(const CheckHashRecord *record) const
 
 size_t osl::checkmate::CheckTableAnalyzer::
 proofTreeSize(const CheckHashRecord *record, const PathEncoding& path, 
-	      bool orNode, bool isPartialStack) const
+	      bool orNode) const
 {
   try
   {
     TreeWriter writer;
-    return examineProofTree(record, path, orNode, isPartialStack, writer);
+    return examineProofTree(record, path, orNode, writer);
+  }
+  catch (CorruptCheckTable& t)
+  {
+    std::cerr << t.what() << ", corrupt tree was " << t.record << "\n";
+    t.record->dump();
+    throw;
+  }
+}
+
+size_t osl::checkmate::CheckTableAnalyzer::
+disproofTreeSize(const CheckHashRecord *record, const PathEncoding& path, 
+		 bool orNode, bool isPartialStack) const
+{
+  try
+  {
+    TreeWriter writer;
+    return examineDisproofTree(record, path, orNode, isPartialStack, writer);
+  }
+  catch (CorruptCheckTable& t)
+  {
+    std::cerr << t.what() << ", corrupt tree was " << t.record << "\n";
+    t.record->dump();
+    throw;
+  }
+}
+
+size_t osl::checkmate::CheckTableAnalyzer::
+proofOrDisproofTreeSize(const CheckHashRecord *record, const PathEncoding& path, 
+			bool orNode, bool isPartialStack) const
+{
+  try
+  {
+    TreeWriter writer;
+    return examineTreeGuess(record, path, orNode, isPartialStack, writer);
   }
   catch (CorruptCheckTable& t)
   {
@@ -131,7 +192,7 @@ showProofTree(const CheckHashRecord *record, const PathEncoding& path,
     writer.reset(new TreeStreamWriter(&os, true));
   else 
     writer.reset(new DotWriter(os));
-  return examineProofTree(record, path, orNode, isPartialStack, *writer);
+  return examineTreeGuess(record, path, orNode, isPartialStack, *writer);
 }
 
 /* ------------------------------------------------------------------------- */

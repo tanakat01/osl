@@ -219,7 +219,7 @@ void testWinOrLose(const char *curFilename,
 	{
 	  ++numEscape;
 	  std::cerr << "escape\n";
-	  std::cerr << "disproof tree " << analyzer.proofTreeSize(record,path,true)
+	  std::cerr << "disproof tree " << analyzer.disproofTreeSize(record,path,true)
 		    << "\n";
 	  if (showProofTree)
 	    analyzer.showProofTree(record,path,true,*treeOut);
@@ -275,7 +275,7 @@ void testWinOrLose(const char *curFilename,
 	  std::cerr << "no checkmate\n";
 	  assert(isCheckmateFail(record->proofDisProof)
 		 || record->findLoop(path));
-	  std::cerr << "disproof tree " << analyzer.proofTreeSize(record,path,false)
+	  std::cerr << "disproof tree " << analyzer.disproofTreeSize(record,path,false)
 		    << "\n";
 	  if (showProofTree)
 	    analyzer.showProofTree(record,path,false,*treeOut);

@@ -378,6 +378,11 @@ void osl::checkmate::CheckHashRecord::propagateCheckMateRecursive()
 {
 #ifdef CHECKMATE_DEBUG
   static stat::Ratio ratio("propagateCheckMate");
+  if ((! moves.empty()) && (getPlayer(moves.begin()->move) == Attacker))
+  {
+    // or-node
+    check_assert(hasBestMove());
+  }
 #endif
   check_assert(finalByDominance == 0);
   for (SameBoardList::iterator p=sameBoards->begin(); p!=sameBoards->end(); ++p)
