@@ -8,6 +8,7 @@
 namespace osl
 {
   class Sennichite;
+  class RepetitionCounter;
   namespace state
   {
     class SimpleState;
@@ -15,6 +16,10 @@ namespace osl
   namespace container
   {
     class MoveStack;
+  }
+  namespace hash
+  {
+    class HashKeyStack;
   }
   namespace game_playing
   {
@@ -36,7 +41,9 @@ namespace osl
       void popMove();
 
       const HashEffectState& state() const;
+      const RepetitionCounter& counter() const;
       const container::MoveStack& moveHistory() const;
+      const hash::HashKeyStack& hashHistory() const;
       int moves() const;
       int ply() const { return moves() / 2 + 1; }
     };

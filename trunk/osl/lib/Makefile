@@ -56,7 +56,7 @@ OBJS = 	\
 	$(patsubst %.o,effect_util/%.o,$(EFFECT_UTIL_OBJS)) \
 	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS)) \
 	stl/pool_allocator.o \
-	hash/boardKey.o hash/hashKey.o \
+	hash/boardKey.o hash/hashKey.o hash/hashKeyStack.o \
 	effect/numBitmapEffect.o \
 	effect/moveSignature.o effect/boardBitMask.o \
 	effect/signatureEffect.o effect/liberty8.o effect/liberty8Table.o \
@@ -119,7 +119,7 @@ GAME_PLAYING_OBJS = gameState.o computerPlayer.o csaLogger.o \
 	gameManager.o gnuShogiClient.o csaClient.o cuiClient.o \
 	openingBookTracer.o winCountTracer.o recordTracer.o \
 	mtdfPlayer.o bookPlayer.o timeKeeper.o \
-	csaTime.o weightTracer.o
+	csaTime.o weightTracer.o historyToTable.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 DEPS = $(patsubst %.cc,.deps/%.cc.d,$(SRCS))

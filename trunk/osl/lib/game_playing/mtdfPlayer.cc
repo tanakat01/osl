@@ -2,11 +2,11 @@
  */
 #include "osl/game_playing/mtdfPlayer.h"
 #include "osl/game_playing/gameState.h"
+#include "osl/game_playing/historyToTable.h"
 #include "osl/search/mtdf.h"
 #include "osl/search/mtdf.tcc"
 #include "osl/search/nullWindowSearch.tcc"
 #include "osl/search/simpleHashTable.h"
-#include "osl/search/simpleHashRecord.h"
 #include "osl/search/timeControl.h"
 #include "osl/state/compositEvalHashEffectState.h"
 #include "osl/state/evalHashEffectState.h"
@@ -96,6 +96,10 @@ PlainMtdfPlayer::selectBestMove(const GameState& gs, int seconds)
 
   typedef MTDF<EvalHashEffectState,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
+
+  HistoryToTable::adjustTable
+    (gs, table, mtdf_t::winValue(BLACK), 0, mtdf_t::winValue(WHITE));
+
   EvalHashEffectState state(gs.state());
   mtdf_t searcher(state, table, recorder);  
   return search(gs, searcher, seconds);
@@ -122,6 +126,10 @@ PairMtdfPlayer::selectBestMove(const GameState& gs, int seconds)
 
   typedef MTDF<CompositEvalHashEffectState,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
+
+  HistoryToTable::adjustTable
+    (gs, table, mtdf_t::winValue(BLACK), 0, mtdf_t::winValue(WHITE));
+
   CompositEvalHashEffectState state(gs.state());
   mtdf_t searcher(state, table, recorder);
   return search(gs, searcher, seconds);

@@ -85,9 +85,10 @@ namespace osl
 
     /**
      * 加算可能なら加える.
-     * 使ってないので .cc に移動．
+     * 速度が必要なところでは使ってないので .cc に移動．
      */
     void tryAdd(Ptype type);
+    bool canAdd(Ptype type) const;
     /**
      * 1枚以上持っていれば減らす
      */

@@ -42,12 +42,17 @@ PieceStand(Player pl, const SimpleState& state)
   }
 }
 
-void osl::PieceStand::tryAdd(Ptype type)
+bool osl::PieceStand::canAdd(Ptype type) const
 {
   const int max 
     = Ptype_Table.getIndexLimit(type) - Ptype_Table.getIndexMin(type);
   assert(max >= 0);
-  if (static_cast<int>(get(type)) != max)
+  return (static_cast<int>(get(type)) != max);
+}
+
+void osl::PieceStand::tryAdd(Ptype type)
+{
+  if (canAdd(type))
     add(type);
 }
 
