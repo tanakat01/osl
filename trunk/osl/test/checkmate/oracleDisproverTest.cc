@@ -2,7 +2,7 @@
  */
 #include "osl/checkmate/oracleDisprover.h"
 #include "osl/checkmate/dualCheckMateSearcher.h"
-#include "osl/checkmate/checkTableAnalyzer.h"
+#include "osl/checkmate/analyzer/checkTableAnalyzer.h"
 #include "osl/checkmate/checkMateRecorder.h"
 #include "osl/hashEffectState.h"
 #include "osl/record/csaString.h"

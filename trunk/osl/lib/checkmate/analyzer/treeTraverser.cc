@@ -1,6 +1,8 @@
 /* treeTraverser.cc
  */
-#include "osl/checkmate/treeTraverser.h"
+#include "osl/checkmate/analyzer/treeTraverser.h"
+#include "osl/checkmate/analyzer/proofTreeTraverser.h"
+#include "osl/checkmate/analyzer/disproofTreeTraverser.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/corruptCheckTable.h"
 #include "osl/checkmate/pawnCheckmateMoves.h"
@@ -41,12 +43,12 @@ namespace osl
   }
 }
 
-osl::checkmate::
+osl::checkmate::analyzer::
 TreeTraverser::TreeTraverser(TreeWriter& w) : writer(w), leaves(0)
 {
 }
 
-osl::checkmate::
+osl::checkmate::analyzer::
 TreeTraverser::~TreeTraverser()
 {
   if (analyzerStack.size())
@@ -56,7 +58,7 @@ TreeTraverser::~TreeTraverser()
   }
 }
 
-void osl::checkmate::
+void osl::checkmate::analyzer::
 TreeTraverser::traverseOrNode(Move lastMove, const CheckHashRecord *record,
 			      const PathEncoding& path)
 {
@@ -68,7 +70,7 @@ TreeTraverser::traverseOrNode(Move lastMove, const CheckHashRecord *record,
   analyzerStack.pop_back();
 }
 
-void osl::checkmate::
+void osl::checkmate::analyzer::
 TreeTraverser::traverseAndNode(Move lastMove, const CheckHashRecord *record,
 			       const PathEncoding& path)
 {
@@ -84,17 +86,17 @@ TreeTraverser::traverseAndNode(Move lastMove, const CheckHashRecord *record,
 /* ------------------------------------------------------------------------- */
 // ProofTreeTraverser
 
-osl::checkmate::
+osl::checkmate::analyzer::
 ProofTreeTraverser::ProofTreeTraverser(TreeWriter& w)
   : TreeTraverser(w)
 {
 }
-osl::checkmate::
+osl::checkmate::analyzer::
 ProofTreeTraverser::~ProofTreeTraverser()
 {
 }
 
-void osl::checkmate::
+void osl::checkmate::analyzer::
 ProofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
 			   const HashKey& key, const PathEncoding& path)
 {
@@ -155,7 +157,7 @@ ProofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
 }
 
 
-void osl::checkmate::
+void osl::checkmate::analyzer::
 ProofTreeTraverser::andNode(Move, const CheckHashRecord *record,
 			    const HashKey& key, const PathEncoding& path)
 {
@@ -224,17 +226,17 @@ ProofTreeTraverser::andNode(Move, const CheckHashRecord *record,
 /* ------------------------------------------------------------------------- */
 // DisproofTreeTraverser
 
-osl::checkmate::
+osl::checkmate::analyzer::
 DisproofTreeTraverser::DisproofTreeTraverser(TreeWriter& w, bool partial)
   : TreeTraverser(w), isPartialStack(partial)
 {
 }
-osl::checkmate::
+osl::checkmate::analyzer::
 DisproofTreeTraverser::~DisproofTreeTraverser()
 {
 }
 
-void osl::checkmate::
+void osl::checkmate::analyzer::
 DisproofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
 			      const HashKey& key, const PathEncoding& path)
 {
@@ -311,7 +313,7 @@ DisproofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
   throw CorruptCheckTable(record, "best move not found in disproof or-node");
 }
 
-void osl::checkmate::
+void osl::checkmate::analyzer::
 DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
 			       const HashKey& key, const PathEncoding& path)
 {

@@ -1,7 +1,7 @@
 /* dualCheckMateSearcherTest.cc
  */
 #include "osl/checkmate/dualCheckMateSearcher.h"
-#include "osl/checkmate/checkTableAnalyzer.h"
+#include "osl/checkmate/analyzer/checkTableAnalyzer.h"
 #include "osl/hashEffectState.h"
 #include "osl/record/csaString.h"
 

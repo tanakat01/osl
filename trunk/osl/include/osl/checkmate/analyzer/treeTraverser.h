@@ -1,0 +1,53 @@
+/* treeTraverser.h
+ */
+#ifndef _CHECK_TREETRAVERSER_H
+#define _CHECK_TREETRAVERSER_H
+
+#include "osl/checkmate/analyzer/treeWriter.h"
+#include "osl/checkmate/analyzer/recordSet.h"
+#include "osl/checkmate/checkStack.h"
+namespace osl
+{
+  class PathEncoding;
+  namespace checkmate
+  {
+    class CheckHashRecord;
+    class CheckMoveList;
+    struct CorruptCheckTable;
+    namespace analyzer
+    {
+      class TreeWriter;
+      class TreeTraverser
+      {
+      protected:
+	TreeWriter& writer;
+	RecordSet visited;
+	CheckStack analyzerStack;
+	unsigned int leaves;
+      public:
+	explicit TreeTraverser(TreeWriter&);
+
+	const RecordSet& getVisited() const { return visited; }
+	unsigned int getLeaves() const { return leaves; }
+
+	void traverseOrNode(Move lastMove, const CheckHashRecord *record,
+			    const PathEncoding& path);
+	void traverseAndNode(Move, const CheckHashRecord *record,
+			     const PathEncoding& path);
+      protected:
+	virtual ~TreeTraverser();
+	virtual void orNode(Move m, const CheckHashRecord *record, const HashKey& key, 
+			    const PathEncoding& path)=0;
+	virtual void andNode(Move, const CheckHashRecord *record, const HashKey& key, 
+			     const PathEncoding& path)=0;
+      };
+    } // namespace analyzer
+  } // namespace checkmate
+} // namespace osl
+
+
+#endif /* _CHECK_TREETRAVERSER_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

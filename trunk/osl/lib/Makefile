@@ -83,8 +83,9 @@ CHECKMATE_OBJS = dualCheckMateSearcher.o \
 	checkmateSearcher.o checkMateRecorder.o checkMove.o oracleDisprover.o \
 	checkHashRecord.o checkMoveGenerator.o oraclePool.o oracleProver.o \
 	proofDisProof.o dominanceTable.o checkMoveList.o \
-	checkTableAnalyzer.o limitToCheckCount.o checkStack.o sameBoardList.o \
-	treeWriter.o showAllTree.o treeTraverser.o recordSet.o \
+	limitToCheckCount.o checkStack.o sameBoardList.o \
+	analyzer/checkTableAnalyzer.o analyzer/showAllTree.o \
+	analyzer/treeWriter.o analyzer/treeTraverser.o analyzer/recordSet.o \
 	h_estimator/attackStand.o h_estimator/slowEval.o \
 	h_estimator/weightedLiberty.o h_estimator/kingPosition.o \
 	h_estimator/discriminant.o h_estimator/ptypeO3x3.o 
@@ -108,7 +109,7 @@ endif
 phony-mkdir:
 	-mkdir effect_action move_generator move_classifier \
 	  search search/analyzer \
-	  checkmate checkmate/h_estimator \
+	  checkmate checkmate/h_estimator checkmate/analyzer \
 	  category stat record > /dev/null 2>&1 
 
 libosl.a : $(OBJS)
