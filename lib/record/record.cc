@@ -5,6 +5,12 @@
 #include <stack>
 #include <iostream>
 
+osl::record::
+MoveRecord::MoveRecord(const Move& mv, int ni)
+  : move(mv), nodeIndex(ni), time(0)
+{
+}
+
 namespace osl
 {
 namespace record
@@ -14,7 +20,7 @@ namespace record
   
   ORecordStream::~ORecordStream(){}
   
-  Move MoveRecord::getMove() const { return move; }
+  const Move MoveRecord::getMove() const { return move; }
   
   int MoveRecord::getNodeIndex() const { return nodeIndex; }
   
@@ -47,13 +53,13 @@ namespace record
   void Record::setVersion(const std::string& str){
     version=str;
   }
-  std::string Record::getVersion() const{
+  const std::string Record::getVersion() const{
     return version;
   }
   void Record::setPlayer(Player player,const std::string& str){
     playerNames[playerToIndex(player)]=str;
   }
-  std::string Record::getPlayer(Player player) const{
+  const std::string Record::getPlayer(Player player) const{
     return playerNames[playerToIndex(player)];
   }
   void Record::setInitialState(const SimpleState& state){

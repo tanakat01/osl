@@ -50,8 +50,8 @@ namespace osl
       int time;
       std::string comment;
     public:
-      MoveRecord(const Move& mv, int ni):move(mv),nodeIndex(ni){} 
-      Move getMove() const;
+      MoveRecord(const Move& mv, int ni); 
+      const Move getMove() const;
       int getNodeIndex() const;
       void setTime(int t);
       int getTime() const{ return time; }
@@ -84,9 +84,9 @@ namespace osl
       Record();
       void init();
       void setVersion(const std::string& str);
-      std::string getVersion() const;
+      const std::string getVersion() const;
       void setPlayer(Player player,const std::string& str);
-      std::string getPlayer(Player player) const;
+      const std::string getPlayer(Player player) const;
       void setInitialState(const SimpleState& state);
       SimpleState const& getInitialState() const;
       int addNodeRecord();
