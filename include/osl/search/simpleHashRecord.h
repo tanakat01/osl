@@ -48,19 +48,21 @@ namespace osl
       }
     
       /** high fail するか */
-      bool hasGreaterLowerBound(Player P, int limit, int threshold, int& val) const
+      template <Player P>
+      bool hasGreaterLowerBound(int limit, int threshold, int& val) const
       {
 	if ((lowerLimit < limit)
-	    || (betterThan(P, threshold, lowerBound)))
+	    || (EvalTraits<P>::betterThan(threshold, lowerBound)))
 	  return false;
 	val = lowerBound;
 	return true;
       }
       /** low fail するか */
-      bool hasLesserUpperBound(Player P, int limit, int threshold, int& val) const
+      template <Player P>
+      bool hasLesserUpperBound(int limit, int threshold, int& val) const
       {
 	if ((upperLimit < limit)
-	    || (betterThan(P, upperBound, threshold)))
+	    || (EvalTraits<P>::betterThan(upperBound, threshold)))
 	  return false;
 	val = upperBound;
 	return true;

@@ -16,8 +16,8 @@ namespace osl
   {
     class SimpleHashTable;
     /**
-     * MTDF と AlphaBeta に共通の
-     * 小物のメソッドを定義
+     * MTDF と SearchFramework に共通の
+     * 小物のメソッド.
      */
     template<typename State, typename MoveGenerator, 
 	     typename Table=SimpleHashTable, 
@@ -27,7 +27,8 @@ namespace osl
       protected SearchEvalBase<typename State::eval_t>
     {
       // types
-      typedef SearchEvalBase<typename State::eval_t> base_t;
+      typedef typename State::eval_t eval_t;
+      typedef SearchEvalBase<eval_t> base_t;
       typedef State state_t;
       typedef typename State::effect_state_t effect_state_t;
       typedef typename State::hash_state_t hash_state_t;
@@ -58,10 +59,10 @@ namespace osl
 			  const MoveLogProb& bestMoveInTable, int limit) const
       {
 	if ((limit < bestMoveInTable.getLogProb())
-	    || (limit < Probabilities::tableMove)
-	    || (! bestMoveInTable.validMove())
-	    || (! bestMoveInTable.getMove()))
+	    || (! bestMoveInTable.validMove()))
 	  return false;
+	if (! bestMoveInTable.getMove())
+	  return false;		// TODO: この条件分岐は取れそうな気がする
 	const bool valid = 
 	  state.template isAlmostValidMove<false>(bestMoveInTable.getMove());
 	if (! valid)
@@ -69,77 +70,6 @@ namespace osl
 	return valid;
       }
 
-      /** 
-       * Record とWindow を比べて cut できるかどうかを判定する
-       *
-       * @return cut できるかどうか
-       * @param val cut 出来る場合は upper/lower bound が入る
-       * @param bestMoveExtension 真の場合 window を越えていても
-       *   詰でないと cut しない．一度同じ深さで探索した手を，
-       *   これから読む手の確率を高くとることで延長する時に使用するため
-       */
-      bool isOutOfWindow(Player P, const SimpleHashRecord& record, int limit, 
-			 NullWindow w, int& val, bool bestMoveExtension) const
-      {
-	int tableVal;
-	if (record.hasGreaterLowerBound(P, limit, w.beta(), tableVal))
-	{
-	  assert(eval_t::isEvalValueConsistent(tableVal));
-	  recorder.tableHitLowerBound(P, tableVal, w.beta(), limit);
-	  if ((! bestMoveExtension)
-	      || isWinValue(P, tableVal))
-	  {
-	    val = tableVal;
-	    return true;
-	  }
-	} 
-	if (record.hasLesserUpperBound(P, limit, w.alpha(), tableVal))
-	{
-	  assert(eval_t::isEvalValueConsistent(tableVal));
-	  recorder.tableHitUpperBound(P, tableVal, w.alpha(), limit);
-	  if ((! bestMoveExtension)
-	      || isWinValue(alt(P), tableVal))
-	  {
-	    val = tableVal;
-	    return true;
-	  }
-	}
-	return false;
-      }
-      /**
-       * NullWindow の場合と違って window を狭く出来ることがある．
-       * bestMoveExtension は気にしない．(インターフェースミスマッチなのでいつか解決)
-       */
-      bool isOutOfWindow(Player P, const SimpleHashRecord& record, int limit, 
-			 AlphaBetaWindow& w, int& val, bool) const
-      {
-	int tableVal;
-	if (record.hasGreaterLowerBound(P, limit, w.alpha(), tableVal))
-	{
-	  assert(eval_t::isEvalValueConsistent(tableVal));
-	  w.alpha() = tableVal;
-	  if (notLessThan(P, tableVal, w.beta()))
-	  {
-	    recorder.tableHitLowerBound(P, tableVal, w.beta(), limit);
-	    val = tableVal;
-	    return true;
-	  }
-	} 
-	if (record.hasLesserUpperBound(P, limit, w.beta(), tableVal))
-	{
-	  assert(eval_t::isEvalValueConsistent(tableVal));
-	  w.beta() = tableVal;
-	  if (notLessThan(P, w.alpha(), tableVal))
-	  {
-	    recorder.tableHitUpperBound(P, tableVal, w.alpha(), limit);
-	    val = tableVal;
-	    return true;
-	  }
-	}
-	return false;
-      }
-
-      /** 新インターフェース */
       void recordLowerBound(Player P,
 			    SimpleHashRecord *record, int limit,
 			    const MoveLogProb& bestMove, int val) const
@@ -184,56 +114,6 @@ namespace osl
 	assert(record);
 	recordCheckMateResult(P, record, winValue(alt(P)),
 			      MOVE_INVALID);
-      }
-      // TODO: NullWindowSearch に移動
-      void recordToTable(Player P,
-			 SimpleHashRecord *record, int limit, NullWindow w,
-			 const MoveLogProb& bestMove, int val) const
-      {
-	assert(record);
-	MoveLogProb storeMove = bestMove;
-	storeMove.setLogProbAtLeast(Probabilities::tableMove);
-	if (betterThan(P, val, w.alpha()))
-	{
-	  recordLowerBound(P, record, limit, bestMove, val);
-	}
-	else
-	{
-	  recordUpperBound(P, record, limit, bestMove, val);
-	}
-      }
-      // TODO: AlphaBeta に移動
-      void recordToTable(Player P, SimpleHashRecord *record, int limit, 
-			 const AlphaBetaWindow& w,
-			 const MoveLogProb& bestMove, int val) const
-      {
-	assert(record);
-	MoveLogProb storeMove = bestMove;
-	storeMove.setLogProbAtLeast(Probabilities::tableMove);
-	if (isWinValue(P,val) || isWinValue(alt(P),val))
-	{
-	  recorder.tableStoreUpperBound(P, bestMove, val, limit);
-	  record->setUpperBound(P, limit, storeMove, val);
-	  recorder.tableStoreLowerBound(P, bestMove, val, limit);
-	  record->setLowerBound(P, limit, storeMove, val);
-	}
-	else if (betterThan(P, w.alpha(), val))
-	{
-	  recorder.tableStoreUpperBound(P, bestMove, val, limit);
-	  record->setUpperBound(P, limit, storeMove, val);
-	}
-	else if (betterThan(P, w.beta(), val))
-	{
-	  recorder.tableStoreUpperBound(P, bestMove, val, limit);
-	  record->setUpperBound(P, limit, storeMove, val);
-	  recorder.tableStoreLowerBound(P, bestMove, val, limit);
-	  record->setLowerBound(P, limit, storeMove, val);
-	}
-	else
-	{
-	  recorder.tableStoreLowerBound(P, bestMove, val, limit);
-	  record->setLowerBound(P, limit, storeMove, val);
-	}
       }
 
       using base_t::isWinValue;

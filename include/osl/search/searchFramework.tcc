@@ -174,8 +174,7 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
   SimpleHashRecord *record = table->find(state.getHash());
   if (record)
   {
-    if (isOutOfWindow(P, *record, curLimit, policy.window(), maxVal, 
-		      Policy::isBestMoveExtension))
+    if (policy.isOutOfWindow(P, *record, curLimit, maxVal, recorder))
       return maxVal;
       
     assert(maxVal == minusInfty(P));
@@ -357,7 +356,7 @@ register_table:
   if (! record) // killer move から飛んでくることがあるので．あとで整理
     record = table->allocate(state.getHash(), curLimit);
   if (record)
-    recordToTable(P, record, curLimit, policy.window(), bestMove, maxVal);
+    policy.recordToTable(P, record, curLimit, bestMove, maxVal);
 
   killerMoves.setMove(curDepth(), bestMove, Probabilities_t::killerMove);
   return maxVal;
@@ -375,7 +374,7 @@ move_generation_failure:
 #endif
   recorder.recordTerminal(maxVal, curLimit);
   if (record)
-    recordToTable(P, record, curLimit, policy.window(), MoveLogProb(), maxVal);
+    policy.recordToTable(P, record, curLimit, MoveLogProb(), maxVal);
   assert(eval_t::isEvalValueConsistent(maxVal)
 	 || (std::cerr << maxVal << " " << policy.window().alpha() << "\n",0));
   return maxVal;

@@ -71,6 +71,29 @@ namespace osl
 	}
 	static const bool isBestMoveExtension = bestMoveExtension;
 	NullWindow window() const { return nullWindow; }
+	template <class Recorder>
+	bool isOutOfWindow(Player p, const SimpleHashRecord& record, 
+			   int limit, int& val, const Recorder& recorder) const
+	{
+	  assert(P == p);
+	  return NullWindowUtil<P,NullWindowSearch,bestMoveExtension>::
+	    isOutOfWindow(record, limit, nullWindow, val, recorder);
+	}
+	void recordToTable(Player p,
+			   SimpleHashRecord *record, int limit, 
+			   const MoveLogProb& bestMove, int val) const
+	{
+	  assert(P == p);
+	  assert(record);
+	  if (EvalTraits<P>::betterThan(val, nullWindow.alpha()))
+	  {
+	    searcher->recordLowerBound(P, record, limit, bestMove, val);
+	  }
+	  else
+	  {
+	    searcher->recordUpperBound(P, record, limit, bestMove, val);
+	  }
+	}
       };
 
       /**
