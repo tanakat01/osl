@@ -16,9 +16,9 @@
 #include <algorithm>
 /** root で未展開のままだったら打切る閾値 */
 #define ROOT_NOEXPAND_TOL 100u
-/** root 打切る証明数の閾値 */
+/** root で打切る証明数の閾値 */
 #define ROOT_PROOF_TOL 65536ul
-/** root 打切る反証数の閾値 */
+/** root で打切る反証数の閾値 */
 #define ROOT_DISPROOF_TOL 65536ul
 
 
@@ -45,6 +45,8 @@
  */
 #define CHECK_EXTRA_LIMIT
 
+#define check_assert(x) assert((x) || (CheckMateRecorder::dumpStack(),0))
+
 namespace osl
 {
   namespace checkmate
@@ -64,6 +66,7 @@ namespace osl
 	: searcher(s),proofNumber(pn),disProofNumber(dn),
 	  parent(p), record(r)
       {
+	check_assert((record == 0) || (! isFinal(record->proofDisProof)));
       }
       void operator()(Position p)
       {
@@ -87,6 +90,7 @@ namespace osl
 	: searcher(s),proofNumber(pn),disProofNumber(dn),
 	  parent(p), record(r)
       {
+	check_assert((record == 0) || (! isFinal(record->proofDisProof)));
       }
       void operator()(Position p)
       {
@@ -97,7 +101,7 @@ namespace osl
       }
     };
 
-
+    inline
     unsigned int addWithSaturation(unsigned int limit, 
 				   unsigned int l, unsigned int r)
     {
@@ -109,6 +113,7 @@ namespace osl
       // guard against overflow
       if (sum < l)
 	return limit;
+      check_assert(r < sum);
       return sum;
     }
   } // namespace checkmate
@@ -121,7 +126,7 @@ CheckmateSearcher(CheckHashTable& t, size_t limit, bool verbose)
     searchNodeLimit(0), verboseDestructor(verbose),
     distance(0)
 {
-  assert(t.getAttacker() == P);
+  check_assert(t.getAttacker() == P);
 }
 
 template<osl::Player P,typename State>
@@ -144,6 +149,24 @@ selectBestAttackMove(CheckHashRecord *record,
 		     unsigned int& childBestDisProofNumber,
 		     CheckMoveList::iterator& bestChild)
 {
+  {
+    // TODO: ループの中にいれる
+    CheckMoveList::iterator p=record->moves.begin();
+    while (p != record->moves.end())
+    {
+      CheckMoveList::iterator nextP = p;
+      ++nextP;
+      if (p->record && getDisProof(p->record->proofDisProof) == 0)
+      {
+	if (p->record->proofDisProof == PawnCheckMate)
+	  record->hasPawnCheckMate = true;
+	record->solvedMoves.splice(record->solvedMoves.begin(), 
+				   record->moves, p);
+      }
+      p = nextP;
+    }
+  }
+
   childBestProofNumber=BigProofNumber;
   childSecondBestProofNumber=BigProofNumber;
   currentDisProofNumber=0;
@@ -174,7 +197,7 @@ selectBestAttackMove(CheckHashRecord *record,
 	}
 	else
 	{
-	  assert(isPawnDropFoul(childProofDisProof, move));
+	  check_assert(isPawnDropFoul(childProofDisProof, move));
 #ifdef PAWN_CHECKMATE_SENSITIVE
 	  if (childBestProofNumber>PAWN_CHECK_MATE_PROOF)
 	  {
@@ -194,7 +217,7 @@ selectBestAttackMove(CheckHashRecord *record,
       LibertyEstimator::attackH(P, *state, move, 
 				childProof, childDisProof);
     }
-    assert(childProof != 0);
+    check_assert(childProof != 0);
     if (childDisProof != 0)
     {
       p->addCost(childProof,childDisProof);
@@ -223,7 +246,7 @@ selectBestAttackMove(CheckHashRecord *record,
   }
   // (分母が)いい加減な平均
   const unsigned int proofAverage = 
-    std::max(1u, sumProofs / (record->moves.size()+1));
+    std::max(1u, sumProofs / (record->moves.size()+1)); // guard against div by 0 
   return proofAverage;
 }
 
@@ -234,7 +257,7 @@ setUpAttackNode(unsigned int proofLimit, unsigned int disProofLimit,
 {
   HashKey const& hashKey=state->getHash();
   record = table.allocate(hashKey);
-  if (record->moves.empty())
+  if (record->moves.empty() && record->solvedMoves.empty())
   {
     // 初めて訪れる局面
     record->parent = parent;
@@ -318,13 +341,13 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
   {
     // テーブルに登録されていることを認識していた局面
     record->confirmParent(parent, distance, true);
-    assert(! isFinal(record->proofDisProof));
-    assert(! (getProof(record->proofDisProof) >= proofLimit));
-    assert(! (getDisProof(record->proofDisProof) >= disProofLimit));
+    check_assert(! isFinal(record->proofDisProof));
+    check_assert(! (getProof(record->proofDisProof) >= proofLimit));
+    check_assert(! (getDisProof(record->proofDisProof) >= disProofLimit));
   }
-  assert(record);
-  assert(! record->moves.empty());
-  assert(! record->isVisited);
+  check_assert(record);
+  check_assert(! record->moves.empty());
+  check_assert(! record->isVisited);
   record->isVisited = true;
   /**
    * ループを防ぐためにテーブルに登録
@@ -351,19 +374,15 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
       return; // 詰み
     }
 
-    if ((childBestProofNumber == PAWN_CHECK_MATE_PROOF)
-	&& (! record->noPromoteMoves.empty()))
-    {
-      record->moves.splice(record->moves.begin(), record->noPromoteMoves);
-      proofAverage
-	= selectBestAttackMove(record, childBestProofNumber,
-			       childSecondBestProofNumber,
-			       currentDisProofNumber, childBestDisProofNumber,
-			       bestMove);
-    }
-#ifdef CHECK_DELAY_UPWARDS
     if (bestMove == record->moves.end())
     {
+      if (record->hasPawnCheckMate
+	  && (! record->noPromoteMoves.empty()))
+      {
+	record->moves.splice(record->moves.begin(), record->noPromoteMoves);
+	continue;
+      }
+#ifdef CHECK_DELAY_UPWARDS
       if (! record->upwardMoves.empty())
       {
 	for (CheckMoveList::iterator p=record->upwardMoves.begin();
@@ -372,14 +391,18 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 	    record->distance = p->record->distance;
 	record->moves.splice(record->moves.begin(), record->upwardMoves);
 	record->useMaxInsteadOfSum = true;
-	proofAverage
-	  = selectBestAttackMove(record, childBestProofNumber,
-				 childSecondBestProofNumber,
-				 currentDisProofNumber, childBestDisProofNumber,
-				 bestMove);
+	continue;
+      }
+#endif
+      else
+      {
+	if (record->hasPawnCheckMate)
+	  record->proofDisProof = PawnCheckMate;
+	else
+	  record->propagateNoCheckMate(NoCheckMate);
+	return;
       }
     }
-#endif      
       
     if (childBestProofNumber>=proofLimit 
 	|| currentDisProofNumber>=disProofLimit
@@ -390,7 +413,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 #endif
       )
     {
-      assert((currentDisProofNumber<=DISPROOF_LIMIT)
+      check_assert((currentDisProofNumber<=DISPROOF_LIMIT)
 	     || (CheckMateRecorder::dumpRecord
 		 (*state, record, proofLimit, disProofLimit,
 		  childBestProofNumber, currentDisProofNumber),0));
@@ -401,12 +424,9 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
       return;
     }
 
-    assert(((record->hasBestMove()
-	     && ((! bestMove->record)
-		 || (! isFinal(bestMove->record->proofDisProof))))
-	    || (CheckMateRecorder::dumpRecord
-		(*state, record, proofLimit, disProofLimit, 
-		 childBestProofNumber, currentDisProofNumber),0)));
+    check_assert((record->hasBestMove()
+	    && ((! bestMove->record)
+		|| (! isFinal(bestMove->record->proofDisProof)))));
     CheckMateRecorder::setNextMove(&*bestMove);
 #ifdef CHECK_EXTRA_LIMIT
     const unsigned int nextProofLimit
@@ -425,7 +445,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
       helper(*this, nextProofLimit, nextDisProofLimit, 
 	     record, bestMove->record);
     ApplyMove<P>::doUndoMove(*state,bestMove->move,helper);
-    assert(bestMove->record->isConfluence
+    check_assert(bestMove->record->isConfluence
 	   || (bestMove->record->parent == record)
 	   || record->finalByDominance);
 
@@ -440,24 +460,15 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     if (getProof(bestMove->record->proofDisProof) == 0)
     {
       // 打歩詰め
-      const unsigned int newDisProofNumber
-	= currentDisProofNumber - childBestDisProofNumber;
-      if (newDisProofNumber == 0)
-      {
-	record->proofDisProof = PawnCheckMate; // propagate するのはちょっと怖い
-	return;
-      }
-      if (childSecondBestProofNumber >= proofLimit)
-      {
-	record->propagateProofDisProof(childSecondBestProofNumber, 
-				       newDisProofNumber);
-	CheckMateRecorder::setLeaveReason("limit over by pawn checkmate");
-	return;
-      }
+      record->hasPawnCheckMate = true;
+      record->solvedMoves.splice(record->solvedMoves.begin(), 
+				 record->moves, bestMove);
+      continue;
     }
-    if (bestMove->record->proofDisProof == NoCheckMate)
-    {			// 不詰
-      // PawnCheckMate の時には保留
+    if (getDisProof(bestMove->record->proofDisProof) == 0) // 不詰
+    {
+      if (bestMove->record->proofDisProof == PawnCheckMate)
+	record->hasPawnCheckMate = true;
       record->solvedMoves.splice(record->solvedMoves.begin(), 
 				 record->moves, bestMove);
       continue;
@@ -475,7 +486,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 }
 
 template<osl::Player P,typename State>
-void osl::checkmate::CheckmateSearcher<P,State>::
+unsigned int osl::checkmate::CheckmateSearcher<P,State>::
 selectBestDefenseMove(CheckHashRecord *record,
 		      unsigned int& childBestDisProofNumber,
 		      unsigned int& childSecondBestDisProofNumber,
@@ -483,11 +494,30 @@ selectBestDefenseMove(CheckHashRecord *record,
 		      unsigned int& childBestProofNumber,
 		      CheckMoveList::iterator& bestChild)
 {
+  {
+    // TODO: ループの中にいれる
+    CheckMoveList::iterator p=record->moves.begin();
+    while (p != record->moves.end())
+    {
+      CheckMoveList::iterator nextP = p;
+      ++nextP;
+      if (p->record && getProof(p->record->proofDisProof) == 0)
+      {
+	if (p->record->proofDisProof == CheckMate)
+	  record->hasCheckMate = true;
+	record->solvedMoves.splice(record->solvedMoves.begin(), 
+				   record->moves, p);
+      }
+      p = nextP;
+    }
+  }
+
   childBestDisProofNumber=BigProofNumber;
   childSecondBestDisProofNumber=BigProofNumber;
   currentProofNumber=0;
   childBestProofNumber=BigProofNumber;
   bestChild = record->moves.end();
+  unsigned int sumDisProofs = 0;
   for (CheckMoveList::iterator p=record->moves.begin(); 
        p!=record->moves.end(); ++p)
   {
@@ -512,10 +542,13 @@ selectBestDefenseMove(CheckHashRecord *record,
     {
       // 合流があるとここで不詰が分かる場合がある
       bestChild=p;
-      return;
+      return 0;
     }
     if (childProof != 0)
+    {
       p->addCost(childProof, childDisProof);
+      sumDisProofs += childDisProof;
+    }
 
     if ((childDisProof < childBestDisProofNumber)
 	|| ((childDisProof == childBestDisProofNumber)
@@ -536,6 +569,9 @@ selectBestDefenseMove(CheckHashRecord *record,
     else
       currentProofNumber += childProof;
   }
+  const unsigned int disProofAverage
+    = std::max(1u, sumDisProofs / (record->moves.size() +1)); // guard against div by 0 
+  return disProofAverage;
 }
 
 template<osl::Player P,typename State>
@@ -545,7 +581,7 @@ setUpDefenseNode(unsigned int proofLimit, unsigned int disProofLimit,
 {
   HashKey const& hashKey=state->getHash();
   record = table.allocate(hashKey);
-  if (record->moves.empty())
+  if (record->moves.empty() && record->solvedMoves.empty())
   {
     // 初めて訪れる局面
     record->parent = parent;
@@ -644,16 +680,13 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
   {
     // テーブルに登録されていることを認識していた局面
     record->confirmParent(parent, distance, false);
-    assert(! isFinal(record->proofDisProof)
-	   || (CheckMateRecorder::dumpRecord
-	       (*state, record, proofLimit, disProofLimit,
-		0, 0),0));
-    assert(! (getProof(record->proofDisProof)>proofLimit));
-    assert(! (getDisProof(record->proofDisProof)>disProofLimit));
+    check_assert(! isFinal(record->proofDisProof));
+    check_assert(! (getProof(record->proofDisProof)>proofLimit));
+    check_assert(! (getDisProof(record->proofDisProof)>disProofLimit));
   }
-  assert(record);
-  assert(! record->moves.empty());
-  assert(! record->isVisited);
+  check_assert(record);
+  check_assert(! record->moves.empty());
+  check_assert(! record->isVisited);
   record->isVisited = true;
   /**
    * 連続王手の千日手は禁手なので，一旦は詰まないことにしておく
@@ -668,45 +701,34 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     unsigned int childBestDisProofNumber, childSecondBestDisProofNumber;
     unsigned int currentProofNumber, childBestProofNumber;
     CheckMoveList::iterator& bestMove = record->bestMove; // short alias
-    selectBestDefenseMove(record,
-			  childBestDisProofNumber,
-			  childSecondBestDisProofNumber,
-			  currentProofNumber, childBestProofNumber,
-			  bestMove);
-    if (bestMove != record->moves.end())
+#ifdef CHECK_EXTRA_LIMIT
+    unsigned int disProofAverage =
+#endif
+      selectBestDefenseMove(record,
+			    childBestDisProofNumber,
+			    childSecondBestDisProofNumber,
+			    currentProofNumber, childBestProofNumber,
+			    bestMove);
+    if ((bestMove != record->moves.end())
+	&& bestMove->record 
+	&& getDisProof(bestMove->record->proofDisProof)==0)
     {
-      if (bestMove->record 
-	  && getDisProof(bestMove->record->proofDisProof)==0)
-      {
-	record->propagateNoCheckMate();
-	CheckMateRecorder::setLeaveReason("no checkmate found");
-	return; // 詰みなし
-      }
+      record->propagateNoCheckMate();
+      CheckMateRecorder::setLeaveReason("no checkmate found");
+      return; // 詰みなし
     }
-    else			// bestMove == record->moves.end()
+    if (bestMove == record->moves.end())
     {
       if (! record->interposeMoves.empty())
       {
 	// TODO: ここでシミュレーションする
-	bestMove = record->interposeMoves.begin();
-	record->moves.splice(record->moves.begin(), 
-			     record->interposeMoves, bestMove);
-	if (bestMove->record)
-	{
-	  childBestDisProofNumber = getDisProof(bestMove->record->proofDisProof);
-	  childBestProofNumber = getDisProof(bestMove->record->proofDisProof);
-	}
-	else
-	{
-	  childBestDisProofNumber = 1;
-	  childBestProofNumber = 1;
-	}
-	childSecondBestDisProofNumber = BigProofNumber;
-	currentProofNumber = 1;
+	record->moves.splice(record->moves.begin(), record->interposeMoves);
+	continue;
       }
 #ifdef CHECK_DELAY_UPWARDS
-      else if (! record->upwardMoves.empty())
+      if (! record->upwardMoves.empty())
       {
+	// TODO: upward link を眺めると速く不詰が分かることがある
 	for (CheckMoveList::const_iterator p=record->upwardMoves.begin(); 
 	     p!=record->upwardMoves.end(); ++p)
 	{
@@ -715,86 +737,62 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 	}
 	record->moves.splice(record->moves.begin(), record->upwardMoves);
 	record->useMaxInsteadOfSum = true;
-	selectBestDefenseMove(record,
-			      childBestDisProofNumber,
-			      childSecondBestDisProofNumber,
-			      currentProofNumber, childBestProofNumber,
-			      bestMove);
+	continue;
       }
-#endif      
+#endif
+      CheckMateRecorder::setLeaveReason("no unsolved moves");
+      bestMove = record->solvedMoves.begin();
+      if (record->hasCheckMate)
+	record->propagateCheckMate();
+      else
+	record->propagateCheckMate(NoEscape);
+      return;
     }
+    check_assert(record->hasBestMove());
     if (childBestDisProofNumber>=disProofLimit 
 	|| currentProofNumber>=proofLimit
-	|| currentProofNumber==0
 #ifndef CHECKMATE_NO_INTERNAL_COUNT_CHECK
 	|| (nodeCount > searchNodeLimit)
 	|| (nodeCount + currentProofNumber > searchNodeLimit)
 #endif
       )
     {
-      assert((currentProofNumber<=PROOF_LIMIT)
-	     || (CheckMateRecorder::dumpRecord
-		 (*state, record, proofLimit, disProofLimit,
-		  currentProofNumber, childBestDisProofNumber),0));
-      if (childBestDisProofNumber == NO_ESCAPE_DISPROOF)
-      {
-	for (CheckMoveList::iterator p=record->solvedMoves.begin();
-	     p!=record->solvedMoves.end(); ++p)
-	{
-	  childBestDisProofNumber = 
-	    std::min(childBestDisProofNumber,
-		     getDisProof(p->record->proofDisProof));
-	  if (childBestDisProofNumber == CHECK_MATE_DISPROOF)
-	  {
-	    CheckMateRecorder::setLeaveReason("no unsolved moves");
-	    bestMove = p;
-	    record->propagateCheckMate();
-	    return;
-	  }
-	}
-	CheckMateRecorder::setLeaveReason("no unsolved moves");
-	record->propagateCheckMate(NoEscape);
-	return;
-      }
+      // check_assert(currentProofNumber);
+      check_assert(currentProofNumber<=PROOF_LIMIT);
       record->propagateProofDisProof(std::min(currentProofNumber,PROOF_LIMIT),
 				     childBestDisProofNumber);
       CheckMateRecorder::setLeaveReason("limit over");
       return;
     }
-
-    assert(((bestMove != record->moves.end())
-	    || (CheckMateRecorder::dumpRecord
-		(*state, record, proofLimit, disProofLimit, 
-		 currentProofNumber, childBestDisProofNumber),0)));
+    check_assert((bestMove->record == 0)
+	   || (! isFinal(bestMove->record->proofDisProof)));
     CheckMateRecorder::setNextMove(&*bestMove);
     const unsigned int nextProofLimit
       = proofLimit-currentProofNumber+childBestProofNumber;
+#ifdef CHECK_EXTRA_LIMIT
+    const unsigned int nextDisProofLimit
+      = addWithSaturation(disProofLimit, 
+			  childSecondBestDisProofNumber, disProofAverage)
+      - bestMove->costDisProof;
+#else
     const unsigned int nextDisProofLimit
       = ((disProofLimit <= childSecondBestDisProofNumber)
 	 ? disProofLimit 
 	 : childSecondBestDisProofNumber +1)
       - bestMove->costDisProof;
+#endif
     ChildAttackHelper<P,State> 
       helper(*this, nextProofLimit, nextDisProofLimit, 
 	     record, bestMove->record);
     ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(*state,bestMove->move,helper);
-    assert(bestMove->record->isConfluence
+    check_assert(bestMove->record->isConfluence
 	   || (bestMove->record->parent == record)
-	   || record->finalByDominance
-	   || (CheckMateRecorder::dumpRecord
-	       (*state, record, proofLimit, disProofLimit,
-		nextProofLimit, nextDisProofLimit),0));
+	   || record->finalByDominance);
     if (getDisProof(bestMove->record->proofDisProof)==0)
     {
       record->propagateNoCheckMate(bestMove->record->proofDisProof);
       CheckMateRecorder::setLeaveReason("no checkmate after move");
-      return; // 不詰み or 
-    }
-    if (getProof(bestMove->record->proofDisProof) == 0)
-    {
-      record->solvedMoves.splice(record->solvedMoves.begin(), 
-				 record->moves, bestMove);
-      continue;
+      return; // 不詰
     }
 #ifdef CHECK_DELAY_UPWARDS
     if ((bestMove->record->distance < distance)
@@ -813,9 +811,9 @@ template<osl::Player P,typename State>
 osl::checkmate::ProofDisProof osl::checkmate::CheckmateSearcher<P,State>::
 hasCheckmateMove(State& s, size_t searchNodeLimit, Move& bestMove)
 {
-  assert(distance == 0);
+  check_assert(distance == 0);
   state = &s;
-  assert(state->getTurn()==P);
+  check_assert(state->getTurn()==P);
   clearNodeCount();
 
   CheckHashRecord *record = table.find(state->getHash());
@@ -823,7 +821,7 @@ hasCheckmateMove(State& s, size_t searchNodeLimit, Move& bestMove)
   {
     if (record->bestMove != record->moves.end())
       bestMove = record->bestMove->move;
-    assert((getProof(record->proofDisProof) != 0) || 
+    check_assert((getProof(record->proofDisProof) != 0) || 
 	   (record->hasBestMove() && isValid(bestMove)));
     return record->proofDisProof;
   }
@@ -852,7 +850,7 @@ hasCheckmateMove(State& s, size_t searchNodeLimit, Move& bestMove)
     record->isVisited = false;
     proofNumber=getProof(record->proofDisProof);
     disProofNumber=getDisProof(record->proofDisProof);
-    assert(!(proofNumber==0 && disProofNumber==0));
+    check_assert(!(proofNumber==0 && disProofNumber==0));
     if (proofNumber == 0 || disProofNumber==0 
 	|| (nodeCount > searchNodeLimit)
 	|| (((nodeCount + proofNumber) > searchNodeLimit)
@@ -862,14 +860,14 @@ hasCheckmateMove(State& s, size_t searchNodeLimit, Move& bestMove)
 	|| (continuousNoExpandLoop > ROOT_NOEXPAND_TOL)
       )
     {
-      assert(record);
+      check_assert(record);
       if (record->hasBestMove())
       {
 	bestMove = record->bestMove->move;
-	assert(bestMove || (disProofNumber == 0));
-	assert(isValid(bestMove) || (disProofNumber == 0));
+	check_assert(bestMove || (disProofNumber == 0));
+	check_assert(isValid(bestMove) || (disProofNumber == 0));
       }
-      assert((proofNumber != 0) || 
+      check_assert((proofNumber != 0) || 
 	     (record->hasBestMove() && isValid(bestMove)));
       clearNodeCount();
 #ifdef CHECKMATE_DEBUG
@@ -883,6 +881,7 @@ hasCheckmateMove(State& s, size_t searchNodeLimit, Move& bestMove)
       {
 	CheckMateRecorder::rootLog("leave by no expansion", table.size(),
 				   continuousNoExpandLoop);
+	clearNodeCount();
 	return record->proofDisProof;
       }
     }
@@ -899,9 +898,9 @@ template<osl::Player P,typename State>
 osl::checkmate::ProofDisProof osl::checkmate::CheckmateSearcher<P,State>::
 hasEscapeMove(State& s, size_t searchNodeLimit, Move lastMove)
 {
-  assert(distance == 0);
+  check_assert(distance == 0);
   state = &s;
-  assert(state->getTurn()==alt(P));
+  check_assert(state->getTurn()==alt(P));
   /** 探索のノード数を0にセット */
   clearNodeCount();
 
@@ -916,7 +915,7 @@ hasEscapeMove(State& s, size_t searchNodeLimit, Move lastMove)
   this->searchNodeLimit = searchNodeLimit;
 
   /** 王手がかかっていない状態で呼ばれてないか */
-  assert(state->hasEffectBy(P,(*state).template getKingPosition<PlayerTraits<P>::opponent>()));
+  check_assert(state->hasEffectBy(P,(*state).template getKingPosition<PlayerTraits<P>::opponent>()));
   unsigned int proofNumber=1;
   unsigned int disProofNumber=1;
   if (record)
@@ -936,7 +935,7 @@ hasEscapeMove(State& s, size_t searchNodeLimit, Move lastMove)
     /** 両方とも0になることはない */
     proofNumber=getProof(record->proofDisProof);
     disProofNumber=getDisProof(record->proofDisProof);
-    assert(!(proofNumber==0 && disProofNumber==0));
+    check_assert(!(proofNumber==0 && disProofNumber==0));
     if (isFinal(record->proofDisProof) 
 	|| (nodeCount > searchNodeLimit)
 	|| (((nodeCount + proofNumber) > searchNodeLimit)
@@ -976,7 +975,7 @@ generateAttackMoves(Position opKingPosition,
 		    CheckMoveList& out,
 		    CheckMoveList& noPromotionOut) const
 {
-  assert(out.empty());
+  check_assert(out.empty());
   typedef typename State::effect_state_t effect_state_t;
   MoveVector moves;
   move_action::Store store(moves);

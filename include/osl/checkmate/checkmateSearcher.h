@@ -122,7 +122,7 @@ namespace osl
        * 攻撃側の moves を一通り眺め，各種(dis)proof number を集計し，最善の手を bestChild に保存する.
        * 
        * @param confluence 手数の短い合流(この経路で読むべきでない場合)があったときにポインタを保存
-       * @param 子供の proof number のいい加減な平均
+       * @return 反証されていない子供の proof number のだいたいの平均
        */
       unsigned int selectBestAttackMove(CheckHashRecord *record,
 				unsigned int& currentBestProofNumber,
@@ -135,8 +135,9 @@ namespace osl
        * 
        * CheckMate を NoEscape よりも優先する => 打歩詰対策
        * @param confluence 手数の短い合流(この経路で読むべきでない場合)があったときにポインタを保存
+       * @return 証明されていない子供の disProof number のだいたいの平均
        */
-      void selectBestDefenseMove(CheckHashRecord *record,
+      unsigned int selectBestDefenseMove(CheckHashRecord *record,
 				 unsigned int& currentBestDisProofNumber,
 				 unsigned int& currentSecondBestDisProofNumber,
 				 unsigned int& currentProofNumber,

@@ -108,8 +108,6 @@ static void testNoCheck(){
     CheckmateSearcher<BLACK,State> searcher(table);
     Move lastMove=newMove(newPosition(2,4),newPosition(2,3),PPAWN,PAWN,true,BLACK);
     ProofDisProof proofDisProof=searcher.hasCheckmateMove(hState,1500,lastMove);
-    if (PawnCheckMate != proofDisProof)
-      abort();
     CPPUNIT_ASSERT_EQUAL(PawnCheckMate,proofDisProof);
   }
 #if 1
@@ -312,9 +310,11 @@ static void testFile(const std::string& fileName){
       proofDisProof=searcher.hasCheckmateMove(hState,100000,checkMove);
   }
 
-  if (! isShortTest)
+  if ((proofDisProof != NoCheckMate)
+      && (proofDisProof != CheckMate))
     std::cout << "proof=" <<getProof(proofDisProof)
-	      << ",disProof=" << getDisProof(proofDisProof) << std::endl;
+	      << ",disProof=" << getDisProof(proofDisProof);
+  std::cout << std::endl;
   if(isFinal(proofDisProof)){
     ++numSolved[isCheck];
     if(isCheck){
