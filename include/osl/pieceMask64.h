@@ -36,7 +36,7 @@ namespace osl
     }
     bool hasMultipleBit() const{
       if(isEmpty()) return false;
-      return ::hasMultipleBit(mask);
+      return osl::hasMultipleBit(mask);
     }
   };
 }

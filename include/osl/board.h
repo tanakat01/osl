@@ -1,7 +1,7 @@
 #ifndef _BOARD_H
 #define _BOARD_H
-#include "player.h"
-#include "position.h"
+#include "osl/player.h"
+#include "osl/position.h"
 #include <algorithm>
 #include <cassert>
 #include <iosfwd>

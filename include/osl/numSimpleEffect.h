@@ -2,6 +2,7 @@
 #define _NUM_SIMPLE_EFFECT_H
 
 #include "osl/ptype.h"
+#include "osl/piece.h"
 #include "osl/simpleState.h"
 #include "osl/numBitmapEffect.h"
 #include "osl/carray.h"
@@ -130,6 +131,9 @@ namespace osl
 	getOnBoardMask(WHITE).isSet(num);
     }
 
+    Piece getPieceOf(int num) const{
+      return State::getPieceOf(num);
+    }
     /** T は isBasic でなくても動くが unpromote(T) の結果と同じ 
      * 64bit版も問題ないはず
      */ 

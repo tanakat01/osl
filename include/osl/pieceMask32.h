@@ -41,8 +41,8 @@ namespace osl
     }
     bool hasMultipleBit() const{
       if(isEmpty()) return false;
-      if(mask[0]==static_cast<mask_t>(0u)) return ::hasMultipleBit(mask[1]);
-      if(mask[1]==static_cast<mask_t>(0u)) return ::hasMultipleBit(mask[0]);
+      if(mask[0]==static_cast<mask_t>(0u)) return osl::hasMultipleBit(mask[1]);
+      if(mask[1]==static_cast<mask_t>(0u)) return osl::hasMultipleBit(mask[0]);
       return true;
     }
   };
