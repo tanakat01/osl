@@ -107,7 +107,7 @@ namespace osl
 	assert(state.getTurn() == P);
 	const PieceStand black_stand = state.getHash().blackStand();
 	const CheckHashRecord *guide 
-	  = get(P).oracles.findOracle(state, black_stand, oracle_age);
+	  = get(P).oracles.findProofOracle(state, black_stand, oracle_age);
 	ProofOracleAttack<P> oracle(guide);
 	return isWinningStateByOracle(state, path, best_move, oracle);
       }
@@ -169,7 +169,7 @@ namespace osl
 	  const CheckHashRecord *record 
 	    = get(P).searcher.getTable().find(state.getHash());
 	  assert(record);
-	  get(P).oracles.addOracle(state, record);
+	  get(P).oracles.addProofOracle(state, record);
 	  if (! last_move.isDrop())
 	  {
 	    get(P).oracles_last_move.addOracle(state, last_move, record);
@@ -211,7 +211,7 @@ namespace osl
 #ifdef USE_ORACLE
 	const PieceStand black_stand = state.getHash().blackStand();
 	const CheckHashRecord *guide 
-	  = oracles.findOracle(state, black_stand, castle_oracle_age);
+	  = oracles.findProofOracle(state, black_stand, castle_oracle_age);
 	ProofOracleDefense<attacker> oracle(guide);
 	if (oracle.isValid())
 	{
@@ -232,7 +232,7 @@ namespace osl
 	  const CheckHashRecord *record
 	    = get(attacker).searcher.getTable().find(state.getHash());
 	  assert(record);
-	  oracles.addOracle(state, record);
+	  oracles.addProofOracle(state, record);
 #endif
 	  return true;
 	}
