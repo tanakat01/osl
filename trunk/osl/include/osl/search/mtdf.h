@@ -64,23 +64,24 @@ namespace osl
       void setInitialGuess();
 
       // 探索の入り口
+      /** last_move を活用したい時はあらかじめ history にいれておく */
+      void setHistory(const MoveStack& history)
+      {
+	this->history = history;
+      }
       /**
        * 通常呼ばれるメソッド
        * @param limit 1400で最大14手先まで読む
        */
-      Move computeBestMove(int limit,Move last_move=Move::PASS(),
-			   const RealTime& timer=RealTime(60))
+      const Move computeBestMove(int limit,
+				 const RealTime& timer=RealTime(60))
       {
 	this->timer = timer;
-	if (! last_move.isPass())
-	  history.push(last_move);
 	Move bestMove;
 	if (state.getTurn()==BLACK)
 	  bestMove = computeBestMoveOfPlayer<BLACK>(limit);
 	else
 	  bestMove = computeBestMoveOfPlayer<WHITE>(limit);
-	if (! last_move.isPass())
-	  history.pop();
 	return bestMove;
       }
 
@@ -90,23 +91,22 @@ namespace osl
        * @param nodeLimit maximum number of nodes
        * @param step iteration step. 
        */
-      Move computeBestMoveIteratively(int limit,
-				      Move last_move=Move::PASS(),
-				      const int step=100, 
-				      const int initialLimit=600,
-				      int nodeLimit=1600000,
-				      const misc::RealTime& timer
-				      =misc::RealTime(60));
+      const Move computeBestMoveIteratively(int limit,
+					    const int step=100, 
+					    const int initialLimit=600,
+					    int nodeLimit=1600000,
+					    const misc::RealTime& timer
+					    =misc::RealTime(60));
 
     private:
       // トップレベルの大きな関数
       /** メインの探索 */
       template<Player P>
-      Move computeBestMoveOfPlayer(int limit);
+      const Move computeBestMoveOfPlayer(int limit);
       /** 一度すべての手を眺めた後 */
       template<Player P>
-      Move retryByLowerF(SimpleHashRecord *record, int limit, 
-			 MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter<P>& higherMoves);
+      const Move retryByLowerF(SimpleHashRecord *record, int limit, 
+			       MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter<P>& higherMoves);
       /** 
        * F を越える複数の手の中で最善手を選ぶ
        *
@@ -118,8 +118,8 @@ namespace osl
        * @param higherMoves とあるF を越えた手の集合
        */
       template<Player P>
-      Move selectBestMoveByHigherF(SimpleHashRecord *record, int limit, 
-				   MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter<P>& higherMoves);
+      const Move selectBestMoveByHigherF(SimpleHashRecord *record, int limit, 
+					 MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter<P>& higherMoves);
       template <Player P>
       void triageMovesSpeculatively(MtdfMoveSorter<P>& higherMoves, int limit);
     public:

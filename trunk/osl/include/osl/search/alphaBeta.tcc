@@ -16,9 +16,9 @@
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 osl::search::AlphaBeta<Eval,MoveGenerator,Table,Recorder,Probabilities>::
-AlphaBeta(const HashEffectState& s, typename framework_t::checkmate_t& c, MoveStack& h,
+AlphaBeta(const HashEffectState& s, typename framework_t::checkmate_t& c, 
 	  Table *t, const Recorder& r)
-  : base_t(s, c, h, t, r)
+  : base_t(s, c, history, t, r), timer(60)
 {
 }
   
@@ -35,34 +35,48 @@ osl::search::AlphaBeta<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 osl::Move osl::search::AlphaBeta<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 computeBestMoveIteratively(int limit, const int step, 
-			   const int initialLimit, int nodeLimit)
+			   const int initial_limit, int node_limit,
+			   const misc::RealTime& timer)
 {
+  this->timer = timer;
   base_t::recorder.resetNodeCount();
-  int limitIterative = initialLimit;
-  MoveLogProb bestMove;
-  while (limitIterative < limit)
+  int limit_iterative = initial_limit;
+  MoveLogProb best_move;
+
+  try
   {
-    base_t::recorder.startSearch(limitIterative);
-    const int bestValue = alphaBetaSearch(bestMove, limitIterative);
-    base_t::recorder.finishSearch(bestMove, bestValue, base_t::table->isVerbose());
-#ifndef DONT_USE_CHECKMATE
-    base_t::recorder.checkmateStatus(base_t::checkmateSearcher.searcher(BLACK).getTotalNodeCount());
-    base_t::recorder.checkmateStatus(base_t::checkmateSearcher.searcher(WHITE).getTotalNodeCount());
-#endif
-    if (base_t::recorder.currentNodeCount() *8 > nodeLimit)
+    while (limit_iterative < limit)
     {
-      if (base_t::table->isVerbose())
-	std::cerr << "iteration stop\n";
-      return bestMove.getMove();
+      base_t::recorder.startSearch(limit_iterative);
+      const int bestValue = alphaBetaSearch(best_move, limit_iterative);
+      base_t::recorder.finishSearch(best_move, bestValue, base_t::table->isVerbose());
+#ifndef DONT_USE_CHECKMATE
+      base_t::recorder.checkmateStatus(base_t::checkmateSearcher.searcher(BLACK).getTotalNodeCount());
+      base_t::recorder.checkmateStatus(base_t::checkmateSearcher.searcher(WHITE).getTotalNodeCount());
+#endif
+      if (base_t::recorder.currentNodeCount() *8 > node_limit)
+      {
+	if (base_t::table->isVerbose())
+	  std::cerr << "iteration stop\n";
+	return best_move.getMove();
+      }
+      limit_iterative += step;
     }
-    limitIterative += step;
+    if (base_t::table->isVerbose())
+      std::cerr << "go to final iteration\n";
+    base_t::recorder.startSearch(limit_iterative);
+    const int bestValue = alphaBetaSearch(best_move, limit_iterative);
+    base_t::recorder.finishSearch(best_move, bestValue, base_t::table->isVerbose());
   }
-  if (base_t::table->isVerbose())
-    std::cerr << "go to final iteration\n";
-  base_t::recorder.startSearch(limitIterative);
-  const int bestValue = alphaBetaSearch(bestMove, limitIterative);
-  base_t::recorder.finishSearch(bestMove, bestValue, base_t::table->isVerbose());
-  return bestMove.getMove();
+  catch (std::exception& e)
+  {
+    std::cerr << "std exception " << e.what() << "\n";
+  }
+  catch (...)
+  {
+    std::cerr << "unkown exception\n";
+  }
+  return best_move.getMove();
 }
 
 namespace osl
@@ -155,9 +169,10 @@ template <osl::Player P>
 int osl::search::AlphaBeta<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 {
+  assert(P == base_t::state.getTurn());
   assert(window.alpha() % 2 == 0);
   assert(window.beta() % 2 == 0);
-  base_t::rootDepth = base_t::history.size()-1;
+  base_t::rootDepth = history.size()-1;
  	// nullWindowSearch と詰将棋の深さを揃えるための細工
   base_t::rootLimit = limit;
   assert(base_t::curDepth() == 1);
@@ -183,14 +198,15 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
     int rootCheckmateLimit = rootCheckmateMax - record->checkmateNodes;
     if (rootCheckmateLimit >= 0)
     {
-      PathEncoding path(base_t::state.getTurn(), base_t::history.size()); // TODO: path 管理
+      PathEncoding path(base_t::state.getTurn(), history.size()); // TODO: path 管理
+      assert(path.getTurn() == base_t::state.getTurn());
       record->checkmateNodes = rootCheckmateMax;
       if(base_t::state.hasEffectBy(alt(P),base_t::state.template getKingPosition<P>()))
       {
 	// 相手から王手がかかっている
 	base_t::recorder.gotoCheckmateSearch(base_t::state, rootCheckmateLimit);
 	const bool lose = base_t::checkmateSearcher.template isLosingState<P>
-	  (rootCheckmateLimit, base_t::state, path, record->oracle_age, base_t::history.lastMove());
+	  (rootCheckmateLimit, base_t::state, path, record->oracle_age, history.lastMove());
 	base_t::recorder.backFromCheckmateSearch();
 	if (lose)
 	{
@@ -240,6 +256,9 @@ alphaBetaSearch(const MoveLogProb& move,
   // std::cerr << P << " " << w.beta() << " " << w.alpha() << "\n";
   assert(eval::betterThan(P, w.beta(), w.alpha()));
   assert(! eval::betterThan(P, baseVal, w.alpha()));
+
+  if (! timer.timeLeft())
+    throw misc::NoMoreTime();
 
   typedef alpha_beta::DoUndoAlphaBeta<AlphaBeta,P> helper_t;
   int val;

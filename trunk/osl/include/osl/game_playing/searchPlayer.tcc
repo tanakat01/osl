@@ -1,7 +1,7 @@
-/* mtdfPlayer.tcc
+/* searchPlayer.tcc
  */
-#ifndef GAMEPLAYING_MTDFPLAYER_TCC
-#define GAMEPLAYING_MTDFPLAYER_TCC
+#ifndef GAMEPLAYING_SEARCHPLAYER_TCC
+#define GAMEPLAYING_SEARCHPLAYER_TCC
 #include "osl/game_playing/mtdfPlayer.h"
 #include "osl/game_playing/gameState.h"
 #include "osl/search/timeControl.h"
@@ -10,14 +10,13 @@
 
 template <class Searcher>
 const osl::Move osl::game_playing::
-MtdfPlayer::searchWithSecondsForThisMove(const GameState& state, Searcher& searcher, 
+SearchPlayer::searchWithSecondsForThisMove(const GameState& state, Searcher& searcher, 
 					 int seconds_for_this_move)
 {
   const MoveStack& history = state.moveHistory();
+  searcher.setHistory(history);
   const Move best_move = 
-    searcher.computeBestMoveIteratively(limit,
-					history.lastMove(),
-					deepening_step, initial_limit,
+    searcher.computeBestMoveIteratively(limit, deepening_step, initial_limit,
 					node_limit,
 					misc::RealTime(seconds_for_this_move));
   return best_move;
@@ -25,14 +24,14 @@ MtdfPlayer::searchWithSecondsForThisMove(const GameState& state, Searcher& searc
 
 template <class Searcher>
 const osl::Move osl::game_playing::
-MtdfPlayer::searchWithTotalTimeLeft(const GameState& state, Searcher& searcher, int seconds)
+SearchPlayer::searchWithTotalTimeLeft(const GameState& state, Searcher& searcher, int seconds)
 {
   const int seconds_for_this_move = 
 	search::TimeControl::secondsForThisMove(seconds);
   return searchWithSecondsForThisMove(state, searcher, seconds_for_this_move);
 }
 
-#endif /* GAMEPLAYING_MTDFPLAYER_TCC */
+#endif /* GAMEPLAYING_SEARCHPLAYER_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
