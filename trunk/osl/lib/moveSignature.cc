@@ -36,7 +36,7 @@ namespace osl{
   
   MoveSignatureTable::MoveSignatureTable(){
     setSignatures<PPAWN>(Int2Type<PPAWN>());
-    signatures[PTYPEO_EMPTY-PTYPEO_MIN]=getPlayerMask<BLACK>();
-    signatures[PTYPEO_EDGE-PTYPEO_MIN]=getPlayerMask<WHITE>();
+    signatures[PTYPEO_EMPTY-PTYPEO_MIN]=signature_EMPTY;
+    signatures[PTYPEO_EDGE-PTYPEO_MIN]=signature_EDGE;
   }
 }
