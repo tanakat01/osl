@@ -61,6 +61,34 @@ namespace osl
       flags -= (num << (shift[type]));
     }
 
+#if 0
+    /**
+     * Thu Sep  2 20:05:17 JST 2004
+     * pieceStand同士の加算，減算を定義する方針
+     * 足して良いのは，carry が立っていないpiecestandで
+     * かつ，含まれる駒が高々1つ
+     */
+    void addAtmostOnePiece(PieceStand const& ps){
+#ifndef NDEBUG
+      const unsigned int carries=testCarries();
+#endif
+      assert( ! ps.testCarries() );
+      assert( countBit(ps.getFlags())<=1 );
+      flags+=ps.getFlags();
+      assert( carries == testCarries());
+    }
+
+    void subAtmostOnePiece(PieceStand const& ps){
+#ifndef NDEBUG
+      const unsigned int carries=testCarries();
+#endif
+      assert( ! ps.testCarries() );
+      assert( countBit(ps.getFlags())<=1 );
+      flags-=ps.getFlags();
+      assert( carries == testCarries());
+    }
+#endif
+
     unsigned int get(Ptype type) const
     {
       return (flags >> (shift[type])) & mask[type];
