@@ -18,7 +18,7 @@ namespace osl
     {
       /**
        * alt(player) が持っていない種類の持駒を playerが持っていたら
-       * out に1枚加算する．
+       * out に独占分を加算する．
        */
       static 
       void addMonopolizedPieces(const SimpleState& state, Player player,
@@ -28,16 +28,16 @@ namespace osl
 	for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
 	{
 	  const Ptype ptype = PieceStand::order[i];
-	  if ((! state.hasPieceOnStand(opponent, ptype))
-	      && (state.hasPieceOnStand(player, ptype)))
+	  if (! state.hasPieceOnStand(opponent, ptype))
 	  {
-	    if (out.get(ptype) < max.get(ptype))
-	      out.add(ptype);
+	    const int diff = max.get(ptype) - out.get(ptype);
+	    assert(diff >= 0);
+	    if (diff)
+	      out.add(ptype, diff);
 	  }
 	}
       }
     };
-  
   } // namespace checkmate
 } // osl
 

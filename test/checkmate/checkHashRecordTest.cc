@@ -92,13 +92,13 @@ void checkHashRecordTest::testFindDagOrigin()
     c.parent = &a;
     d.parent = &b;
     e.parent = &c;
-    d.proofDisproof = b.proofDisproof;
-    e.proofDisproof = c.proofDisproof;
+    d.setProofDisproof(b.proofDisproof());
+    e.setProofDisproof(c.proofDisproof());
     CPPUNIT_ASSERT_EQUAL(&a, d.findDagOrigin(&e,true));
     CPPUNIT_ASSERT_EQUAL(&a, d.findDagOrigin(&e,false));
     CPPUNIT_ASSERT_EQUAL((CheckHashRecord*)0, a.findDagOrigin(0,true));
 
-    b.proofDisproof = PawnCheckmate;
+    b.setProofDisproof(PawnCheckmate);
     CPPUNIT_ASSERT_EQUAL((CheckHashRecord*)0, d.findDagOrigin(&e,true));
     CPPUNIT_ASSERT_EQUAL((CheckHashRecord*)0, d.findDagOrigin(&e,false));
   }

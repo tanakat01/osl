@@ -85,7 +85,7 @@ void ProofPiecesTest::testLeaf()
     const PieceStand proof_pieces 
       = ProofPieces::leaf(state, BLACK, state.getHash().blackStand());
     PieceStand gold;
-    gold.add(GOLD);
+    gold.add(GOLD, 3);
     CPPUNIT_ASSERT_EQUAL(gold, proof_pieces);
   }
 }

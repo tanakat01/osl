@@ -50,7 +50,7 @@ namespace osl
   {
     bool focus(const CheckHashRecord& record, size_t threshold)
     {
-      const ProofDisproof& pdp = record.proofDisproof;
+      const ProofDisproof& pdp = record.proofDisproof();
       return (! record.twins.empty())
 	|| isFinal(pdp)
 	|| ((getProof(pdp) > threshold) || (getDisproof(pdp) > threshold));
@@ -79,11 +79,11 @@ DotWriter::showRecord(const CheckHashRecord *record)
     return;
   
   os << header() << 'N' << record << ' ';
-  os << "[label=\"" << record->proofDisproof 
+  os << "[label=\"" << record->proofDisproof() 
      << "\\nd=" << record->distance
      << (record->useMaxInsteadOfSum ? "(max)" : "")
      << "\"";
-  if (isFinal(record->proofDisproof))
+  if (isFinal(record->proofDisproof()))
     os << ",fontcolor=blue";
   else if (primaryFocus(*record))
     os << ",fontcolor=red";
@@ -209,7 +209,7 @@ TreeStreamWriter::~TreeStreamWriter()
 void osl::checkmate::analyzer::
 TreeStreamWriter::showRecord(const CheckHashRecord *record)
 {
-  (*os) << header() << ' ' << record->proofDisproof << ' ' << record->filter;
+  (*os) << header() << ' ' << record->proofDisproof() << ' ' << record->filter;
   if (record->hasBestMove())
   {
     (*os) << " best move ";
@@ -241,7 +241,7 @@ TreeStreamWriter::showMove(const CheckMove& m)
   (*os) << " " << m.flags;
   if (m.record)
   {
-    (*os) << m.record->proofDisproof;
+    (*os) << m.record->proofDisproof();
     if (! m.record->twins.empty())
     {
       (*os) << " twins " << m.record->twins.size();
@@ -271,7 +271,7 @@ TreeStreamWriter::showMove(const CheckHashRecord *from,
   (*os) << header() << ' ';
   csaShow(*os, m);
   (*os) << ' ' << record->distance << ' ' << move.flags << ' '
-	<< record->proofDisproof << ' ' << record->filter;
+	<< record->proofDisproof() << ' ' << record->filter;
   if (record->isVisited)
     (*os) << " (v)";
   if (record->isConfluence)

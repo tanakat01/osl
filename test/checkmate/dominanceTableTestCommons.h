@@ -44,9 +44,9 @@ void DominanceTableTestCommons<Table>::testAllocateBlack()
   CheckHashRecord *record = table.allocate(state.getHash(), white_stand,
 					   path_black);
   CPPUNIT_ASSERT(record);
-  CPPUNIT_ASSERT_EQUAL(1u, getProof(record->proofDisproof));
-  CPPUNIT_ASSERT_EQUAL(1u, getDisproof(record->proofDisproof));
-  record->proofDisproof = makeProofDisproof(3,5);
+  CPPUNIT_ASSERT_EQUAL(1u, getProof(record->proofDisproof()));
+  CPPUNIT_ASSERT_EQUAL(1u, getDisproof(record->proofDisproof()));
+  record->setProofDisproof(3,5);
 
   HashEffectState state2(CsaString( // 先手の歩が1枚少ない
 			   "P1+NY+TO *  *  *  * -OU-KE-KY\n"
@@ -67,8 +67,8 @@ void DominanceTableTestCommons<Table>::testAllocateBlack()
 					    path_black);
   CPPUNIT_ASSERT(record2);
   CPPUNIT_ASSERT(record2 != record);
-  CPPUNIT_ASSERT_EQUAL(3u, getProof(record2->proofDisproof));
-  CPPUNIT_ASSERT_EQUAL(1u, getDisproof(record2->proofDisproof));
+  CPPUNIT_ASSERT_EQUAL(3u, getProof(record2->proofDisproof()));
+  CPPUNIT_ASSERT_EQUAL(1u, getDisproof(record2->proofDisproof()));
 
   HashEffectState state3(CsaString( // 後手の歩が1枚少ない
 			   "P1+NY+TO *  *  *  * -OU-KE-KY\n"
@@ -89,8 +89,8 @@ void DominanceTableTestCommons<Table>::testAllocateBlack()
 					    path_black);
   CPPUNIT_ASSERT(record3);
   CPPUNIT_ASSERT(record3 != record);
-  CPPUNIT_ASSERT_EQUAL(1u, getProof(record3->proofDisproof));
-  CPPUNIT_ASSERT_EQUAL(5u, getDisproof(record3->proofDisproof));
+  CPPUNIT_ASSERT_EQUAL(1u, getProof(record3->proofDisproof()));
+  CPPUNIT_ASSERT_EQUAL(5u, getDisproof(record3->proofDisproof()));
 }
 
 /** 後手番 */
@@ -117,9 +117,9 @@ void DominanceTableTestCommons<Table>::testAllocateWhite()
   CheckHashRecord *record = table.allocate(state.getHash(), white_stand,
 					   path_white);
   CPPUNIT_ASSERT(record);
-  CPPUNIT_ASSERT_EQUAL(1u, getProof(record->proofDisproof));
-  CPPUNIT_ASSERT_EQUAL(1u, getDisproof(record->proofDisproof));
-  record->proofDisproof = makeProofDisproof(3,5);
+  CPPUNIT_ASSERT_EQUAL(1u, getProof(record->proofDisproof()));
+  CPPUNIT_ASSERT_EQUAL(1u, getDisproof(record->proofDisproof()));
+  record->setProofDisproof(3,5);
 
   HashEffectState state2(CsaString( // 先手の歩が1枚少ない
 			   "P1+NY+TO *  *  *  * -OU-KE-KY\n"
@@ -140,8 +140,8 @@ void DominanceTableTestCommons<Table>::testAllocateWhite()
 					    path_white);
   CPPUNIT_ASSERT(record2);
   CPPUNIT_ASSERT(record2 != record);
-  CPPUNIT_ASSERT_EQUAL(1u, getProof(record2->proofDisproof));
-  CPPUNIT_ASSERT_EQUAL(5u, getDisproof(record2->proofDisproof));
+  CPPUNIT_ASSERT_EQUAL(1u, getProof(record2->proofDisproof()));
+  CPPUNIT_ASSERT_EQUAL(5u, getDisproof(record2->proofDisproof()));
 
   HashEffectState state3(CsaString( // 後手の歩が1枚少ない
 			   "P1+NY+TO *  *  *  * -OU-KE-KY\n"
@@ -162,8 +162,8 @@ void DominanceTableTestCommons<Table>::testAllocateWhite()
 					    path_white);
   CPPUNIT_ASSERT(record3);
   CPPUNIT_ASSERT(record3 != record);
-  CPPUNIT_ASSERT_EQUAL(3u, getProof(record3->proofDisproof));
-  CPPUNIT_ASSERT_EQUAL(1u, getDisproof(record3->proofDisproof));
+  CPPUNIT_ASSERT_EQUAL(3u, getProof(record3->proofDisproof()));
+  CPPUNIT_ASSERT_EQUAL(1u, getDisproof(record3->proofDisproof()));
 }
 
 #endif /* _DOMINANCETABLETESTCOMMONS_H */

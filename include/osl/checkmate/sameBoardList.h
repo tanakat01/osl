@@ -65,7 +65,6 @@ namespace osl
       inline static
       void setLessProvable(unsigned int& proofUL, unsigned int& disproofLL, 
 			   const CheckHashRecord *& final_by_dominance,
-			   CheckHashRecord *& disproofSimulation,
 			   CheckHashRecord& record);
     public:
       template <Player Attacker>

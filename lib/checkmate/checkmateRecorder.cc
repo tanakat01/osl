@@ -163,7 +163,7 @@ CheckmateRecorder::enter(int depth, const char *name,
   if (record)
   {
     stream() << " depth " << record->distance
-	     << " " << record->proofDisproof
+	     << " " << record->proofDisproof()
 	     << " #moves " << record->moves.size();
 #if 0
     // TODO: 内訳の表示
@@ -198,7 +198,7 @@ void osl::checkmate::CheckmateRecorder::leave(int depth, const char *name,
   
   stream() << makeHeader(depth) << "<== " << name << " "
 	   << "(" << record->distance << ") "
-	   << record->proofDisproof;
+	   << record->proofDisproof();
   if (leaveReason)
   {
     stream() << " " << leaveReason;

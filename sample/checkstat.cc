@@ -254,7 +254,7 @@ void testWinOrLose(const char *curFilename,
 	assert(record);
 	if (showEscapeFilename)
 	  std::cerr << curFilename << "\n";
-	if (isCheckmateFail(record->proofDisproof)
+	if (isCheckmateFail(record->proofDisproof())
 	    || record->findLoop(path, table.getTwinTable()))
 	{
 	  ++numEscape;
@@ -273,9 +273,9 @@ void testWinOrLose(const char *curFilename,
 	}
 	else
 	{
-	  assert(! isFinal(record->proofDisproof));
+	  assert(! isFinal(record->proofDisproof()));
 	  ++numUnkown;
-	  std::cerr << "unknown " << record->proofDisproof << "\n";
+	  std::cerr << "unknown " << record->proofDisproof() << "\n";
 	  return;
 	}
       }
@@ -297,9 +297,9 @@ void testWinOrLose(const char *curFilename,
       const table_t& table = searcher.getTable(P);
       const CheckHashRecord *record = table.find(state.getHash());
       CheckTableAnalyzer analyzer(table.getTwinTable(), useOutlineFormat);
-      if ((record->proofDisproof != Checkmate)
-	  && (record->proofDisproof != NoCheckmate))
-	std::cerr << record->proofDisproof << "\n";
+      if ((record->proofDisproof() != Checkmate)
+	  && (record->proofDisproof() != NoCheckmate))
+	std::cerr << record->proofDisproof() << "\n";
       // std::cerr << record->bestResultInSolved << "\n";
       dumpTree(analyzer, record);
       if (win)
@@ -323,7 +323,7 @@ void testWinOrLose(const char *curFilename,
       else
       {
 	assert(record);
-	if (isFinal(record->proofDisproof)
+	if (isFinal(record->proofDisproof())
 	    || record->findLoop(path, table.getTwinTable()))
 	{
 	  ++numEscape;
@@ -342,7 +342,7 @@ void testWinOrLose(const char *curFilename,
 	else
 	{
 	  ++numUnkown;
-	  std::cerr << "unknown " << record->proofDisproof << "\n";
+	  std::cerr << "unknown " << record->proofDisproof() << "\n";
 	  return;
 	}
       }

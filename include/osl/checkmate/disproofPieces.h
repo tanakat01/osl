@@ -20,12 +20,14 @@ namespace osl
 	return result;
       }
       static const PieceStand
-      defense(Move move, PieceStand prev)
+      defense(const PieceStand prev, Move move, const PieceStand max)
       {
 	PieceStand result = prev;
 	if (isOffBoard(getFrom(move)))
 	{
-	  result.tryAdd(getPtype(move));
+	  const Ptype ptype = getPtype(move);
+	  if (result.get(ptype) < max.get(ptype))
+	    result.add(ptype);
 	}
 	else 
 	{

@@ -19,13 +19,11 @@ struct CheckmateSearcherTestDominance
 {
   CPPUNIT_TEST_SUITE(CheckmateSearcherTestDominance);
   CPPUNIT_TEST(testPawnCheckmate);
-#if 1
+  CPPUNIT_TEST(testFilesCheck);
   CPPUNIT_TEST(testFilesNoCheck);
   CPPUNIT_TEST(testNoCheck);
   CPPUNIT_TEST(testLimit);
   CPPUNIT_TEST(test30c);
-  CPPUNIT_TEST(testFilesCheck);
-#endif
   CPPUNIT_TEST_SUITE_END();
 #if 0
   CheckmateSearcherTestDominance()

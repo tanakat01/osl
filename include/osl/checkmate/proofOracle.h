@@ -24,11 +24,11 @@ namespace osl
       explicit ProofOracleAttack(const CheckHashRecord *g=0) : guide(g)
       {
 	check_assert((!guide) 
-		     || ((isCheckmateSuccess(guide->proofDisproof)
+		     || ((isCheckmateSuccess(guide->proofDisproof())
 			  && (guide->hasBestMove() 
 			      && getPlayer(guide->getBestMove()->move) == Attacker))
 			 || (guide->dump(), 0)));
-	// (guide->proofDisproof == NoEscape)
+	// (guide->proofDisproof() == NoEscape)
       }
       Move oracle() 
       {
@@ -50,7 +50,7 @@ namespace osl
       explicit ProofOracleDefense(const CheckHashRecord *g=0) : guide(g)
       {
 	check_assert((!guide) 
-		     || (isCheckmateSuccess(guide->proofDisproof)
+		     || (isCheckmateSuccess(guide->proofDisproof())
 			 || (g->dump(), 0)));
       }
       
@@ -69,7 +69,7 @@ namespace osl
 	  if (p->move == defense)
 	  {
 	    check_assert(p->record || (guide->dump(), 0));
-	    check_assert(isCheckmateSuccess(p->record->proofDisproof)
+	    check_assert(isCheckmateSuccess(p->record->proofDisproof())
 			 || (guide->dump(), 0));
 	    return ProofOracleAttack<Attacker>(p->record);
 	  }

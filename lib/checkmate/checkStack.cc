@@ -75,7 +75,7 @@ operator<<(std::ostream& os, const CheckStackEntry& e)
   if (e.record)
   {
     os << " depth " << e.record->distance
-      // << " " << e.record->proofDisproof
+      // << " " << e.record->proofDisproof()
        << " m " << e.record->moves.size();
 #if 0
     // TODO: ∆‚Ãı
@@ -86,8 +86,8 @@ operator<<(std::ostream& os, const CheckStackEntry& e)
     if (e.record->noPromoteMoves.size())
       os << " n " << e.record->noPromoteMoves.size();
 #endif
-    os << " p " << getProof(e.record->proofDisproof) 
-       << " d " << getDisproof(e.record->proofDisproof)
+    os << " p " << getProof(e.record->proofDisproof()) 
+       << " d " << getDisproof(e.record->proofDisproof())
        << " " << e.record->filter;
     if (e.record->finalByDominance())
       os << " dom by " << e.record->finalByDominance();

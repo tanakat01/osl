@@ -47,7 +47,7 @@ namespace osl
       tree_size = 1;
       leaf_size = 1;
       assert(record);
-      assert(isCheckmateSuccess(record->proofDisproof));
+      assert(isCheckmateSuccess(record->proofDisproof()));
       ProofTreeTraverser traverser(writer, table);
       if (orNode)			// 手番側が詰めた
 	traverser.traverseOrNode(MOVE_INVALID, record, key, path);
@@ -68,7 +68,7 @@ namespace osl
       tree_size = 1;
       leaf_size = 1;
       assert(record);
-      if (! isCheckmateFail(record->proofDisproof))
+      if (! isCheckmateFail(record->proofDisproof()))
       {
 	if (! record->findLoop(path, table))
 	{
@@ -100,14 +100,14 @@ namespace osl
 	leaf_size = 0;
 	return;
       }
-      if ((! isFinal(record->proofDisproof))
+      if ((! isFinal(record->proofDisproof()))
 	  &&  (! record->findLoop(path, table)))
       {
 	tree_size = 1;
 	leaf_size = 1;
 	return;
       }
-      if (isCheckmateFail(record->proofDisproof)
+      if (isCheckmateFail(record->proofDisproof())
 	  || record->findLoop(path, table))
       {
 	examineDisproofTree(record, table, key, path, orNode, isPartialStack, 
