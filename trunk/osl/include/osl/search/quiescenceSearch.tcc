@@ -15,6 +15,7 @@
 #include "osl/move_order/captureSort.h"
 #include "osl/move_classifier/check.h"
 #include "osl/move_classifier/moveAdaptor.h"
+#include "osl/effect_util/unblockableEffect.h"
 
 #include "osl/stat/ratio.h"
 
@@ -368,6 +369,49 @@ recordGeneration(QuiescenceRecord *record, MOVE_TYPE type,
   {
     record->addMoves(type, moves);
   }
+}
+
+template <class EvalT>
+int osl::search::QuiescenceSearch<EvalT>::
+currentValueWithLastThreat(eval_t ev, Piece last_move_piece)
+{
+  int static_value = ev.value();
+#ifndef QSEARCH_FINE_THREAT
+  return static_value;
+#else
+  assert(last_move_piece.isPiece());
+  const Player P = last_move_piece.owner();
+  PieceVector targets;
+  const Position from = last_move_piece.position();
+  effect_util::UnblockableEffect::findAndSort
+    (state.state(), last_move_piece.ptypeO(), from, targets);
+  if (targets.empty())
+    return static_value;
+  if (targets[0].ptype() == KING)
+  {
+    if (targets.size() < 2)
+      return static_value;
+    // ²¦¼ê¤ÎÎ¾¼è¤ê
+    int threat = eval_t::captureValue(targets[1].ptypeO());
+    if (state.state().hasEffectBy(alt(P), targets[1].position()))
+      threat += eval_t::captureValue(last_move_piece.ptypeO());
+    assert(eval::betterThan(P, threat, 0));
+    return static_value + threat;
+  }
+  int first_threat = eval_t::captureValue(targets[0].ptypeO());
+  if (state.state().hasEffectBy(alt(P), targets[0].position()))
+    first_threat += eval_t::captureValue(last_move_piece.ptypeO());
+  assert(eval::betterThan(P, first_threat, 0));
+  first_threat /= SecondThreat;
+  if (targets.size() < 2)
+    return static_value + (first_threat & (~0x1));
+
+  int second_threat = eval_t::captureValue(targets[1].ptypeO());
+  if (state.state().hasEffectBy(alt(P), targets[1].position()))
+    second_threat += eval_t::captureValue(last_move_piece.ptypeO());
+  assert(eval::betterThan(P, second_threat, 0));
+  return static_value + ((first_threat + second_threat) & (~0x1));
+#endif
 }
 
 template <class EvalT>
@@ -886,11 +930,13 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
     const bool has_safe_move
       = QuiescenceGenerator<P>::escapeKingInTakeBack(state.state(), moves,
 						     check_by_lance);
-    cur_val = has_safe_move ? ev.value() : base_t::winByCheckmate(alt(P));
+    cur_val = (has_safe_move 
+	       ? currentValueWithLastThreat(ev, last_move_piece) 
+	       : base_t::winByCheckmate(alt(P)));
   }
   else
   {
-    cur_val = ev.value();
+    cur_val = currentValueWithLastThreat(ev, last_move_piece);
     if (EvalTraits<P>::betterThan(cur_val, beta)) // generate ¤Î¾ÊÎ¬
       return cur_val;
     QuiescenceGenerator<P>::capture(state.state(), last_move_piece, moves);

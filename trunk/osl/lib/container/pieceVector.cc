@@ -5,7 +5,7 @@
 
 namespace osl
 {
-  struct PieceLessThan
+  struct PieceBasicLessThan
   {
     bool operator()(Piece p0,Piece p1){
       const Ptype ptype0=unpromote(p0.ptype());
@@ -14,11 +14,25 @@ namespace osl
 	      < eval::Ptype_Eval_Table.value(ptype1));
     }
   };
+  struct PiecePtypeMoreThan
+  {
+    bool operator()(Piece p0,Piece p1){
+      const PtypeO ptypeo0=p0.ptypeO();
+      const PtypeO ptypeo1=p1.ptypeO();
+      return (abs(eval::Ptype_Eval_Table.captureValue(ptypeo0))
+	      > abs(eval::Ptype_Eval_Table.captureValue(ptypeo1)));
+    }
+  };
 } // namespace osl
 
-void osl::container::PieceVector::sort()
+void osl::container::PieceVector::sortByBasic()
 {
-  std::sort(begin(),end(),PieceLessThan());
+  std::sort(begin(),end(),PieceBasicLessThan());
+}
+
+void osl::container::PieceVector::sortByPtype()
+{
+  std::sort(begin(),end(),PiecePtypeMoreThan());
 }
 
 std::ostream& osl::container::operator<<(std::ostream& os,PieceVector const& pv)

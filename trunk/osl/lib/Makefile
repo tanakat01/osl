@@ -93,7 +93,7 @@ RECORD_OBJS = record.o csa.o csaString.o kisen.o opening/openingBook.o psn.o \
 SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o \
 	searchRecorder.o searchMoveSorter.o searchWindow.o \
 	simpleHashTable.o  quiescenceSearch.o quiescenceLog.o \
-	timeControl.o categoryFlags.o \
+	quiescenceGenerator.o timeControl.o categoryFlags.o \
 	searchMoveSet.o threatmateState.o recordStack.o searchState.o \
 	simpleHashRecord.o quiescenceRecord.o searchMoveVector.o \
 	mtdf.o alphaBeta.o nullWindowSearch.o \

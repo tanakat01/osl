@@ -84,11 +84,22 @@ namespace osl
 			   std::ostream&);
 
     /**
-     * Move m を指した後の利き(open を除く)を全て列挙し Position を f に渡す
-     * 長い利きは自分が動く前の影に邪魔されて不正確に止まる
-     * @param interestEmpty 空白のマスに興味があるか
+     * PtypeO が Position にいると仮定した時にの利きを列挙.
+     * 盤面が実際と違うと長い利きが不正確になる
+     * @param InterestEmpty 空白のマスに興味があるか
      */
-    template <class State, class Function, bool interestEmpty>
+    template <class State, class Function, bool InterestEmpty>
+    static void forEachEffectOfPtypeO(const State& state, Position, PtypeO,
+				      Function& f);
+    template <Player P, class State, class Function, bool InterestEmpty>
+    static void forEachEffectOfPtypeO(const State& state, Position, Ptype,
+				      Function& f);
+    /**
+     * Move m を指した後の利き(open を除く)を全て列挙し Position を f に渡す.
+     * 長い利きは自分が動く前の影に邪魔されて不正確に止まる
+     * @param InterestEmpty 空白のマスに興味があるか
+     */
+    template <class State, class Function, bool InterestEmpty>
     static void forEachEffectOfMove(const State& state, Move m, Function& f);
     template <class State, class Function>
     static void forEachEffectPositionOfMove(const State& state, Move m, Function& f)
