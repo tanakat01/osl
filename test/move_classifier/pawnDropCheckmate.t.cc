@@ -161,9 +161,12 @@ void PawnDropCheckmateTest::testFile(const std::string& filename)
       break;
 
     const Position target = state.getKingPosition(alt(turn));
-    const Position dropTo 
+    const Position drop_to 
       = Direction_Table.nextPosition(turn, target, D);
-    const Move m = Move(dropTo, PAWN, turn);
+    if (! drop_to.isOnBoard())
+      continue;
+    const Move m = Move(drop_to, PAWN, turn);
+    assert(m.isValid());
     CPPUNIT_ASSERT(PlayerMoveAdaptor<Check>::isMember(state, m));
     if (state.isAlmostValidMove<false>(m))
     {
@@ -181,7 +184,7 @@ void PawnDropCheckmateTest::testFile()
   int i=0;
   int count=1000;
   if (isShortTest) 
-    count=5;
+    count=50;
   std::string fileName;
   while((ifs >> fileName) && (++i<count))
   {
