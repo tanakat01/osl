@@ -1,6 +1,7 @@
 #include "osl/record/kisen.h"
 #include "osl/record/csaIOError.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/pieceStand.h"
 #include <iostream>
 
 namespace osl
@@ -158,6 +159,75 @@ namespace record
     return std::string(buf);
   }
 
+  KisenPlusFile::KisenPlusFile(const std::string& fileName) 
+    :ifs(fileName.c_str()),initialState(HIRATE) 
+  {
+    if (! ifs)
+      throw CsaIOError("KisenPlusFile not found");
+    ifs.seekg(0,std::ios::end);
+    assert((ifs.tellg() % 2048)==0);
+    numberOfGames=ifs.tellg()/2048;
+  }
+
+  const vector<Move> KisenPlusFile::getMoves(size_t index)
+  {
+    vector<Move> moves;
+    vector<int> times;
+    getMoves(index, moves, times);
+    return moves;
+  }
+
+  void KisenPlusFile::getMoves(size_t index,
+			       vector<Move>& moves, vector<int>& times)
+  {
+    assert(index<size());
+    if (index == 172518) 	// 不良データ
+	return;
+    //    std::cerr << "Game[" << index << "]" << std::endl;
+    ifs.seekg(index*2048,std::ios::beg);
+    CArray<unsigned char, 2048> cbuf;
+    ifs.read(reinterpret_cast<char *>(&cbuf[0]),2048);
+    SimpleState state(HIRATE);
+    for (size_t i = 0; 
+	 i < 2048 && cbuf[i]!=0 && cbuf[i+1]!=0;
+	 i += 8)
+    {
+      int c0 = cbuf[i];
+      int c1 = cbuf[i + 1];
+      bool is_promote = false;
+      Move move;
+
+      if (c0 > 100)
+      {
+	is_promote = true;
+	c0 = 256 - c0;
+      }
+
+      Position to(c0 % 10, c0 / 10);
+
+      if (c1 < 10)
+      {
+	// drop
+	move = Move(to,
+		    PieceStand::order[c1 - 1],
+		    state.getTurn());
+      }
+      else
+      {
+	Position from(c1 % 10, c1 / 10);
+	Ptype type = state.getPieceAt(from).ptype();
+	if (is_promote)
+	  type = promote(type);
+	move = Move(from, to,
+		    type, state.getPieceAt(to).ptype(),
+		    is_promote, state.getTurn());
+      }
+      moves.push_back(move);
+      times.push_back(cbuf[i + 7] * 60 + cbuf[i + 6]);
+      ApplyMoveOfTurn::doMove(state, move);
+      assert(state.isConsistent( true ) );
+    }
+  }
 } // namespace record
 } // namespace osl
 

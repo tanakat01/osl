@@ -57,6 +57,21 @@ namespace osl
       const std::string getTitle(size_t index,Player pl);
       unsigned int getRating(size_t index,Player pl);
     };
+    // 「.kpf」という拡張子を持つ棋泉プラス形式ファイル
+    // 手や消費時間の情報が入っている
+    class KisenPlusFile{
+    private:
+      std::ifstream ifs;
+      size_t numberOfGames;
+      SimpleState const initialState;
+    public:
+      static const size_t maxMoves=256;
+      explicit KisenPlusFile(const std::string& fileName);
+      size_t size() const{ return numberOfGames; }
+      SimpleState const& getInitialState() const{ return initialState; }
+      const vector<Move> getMoves(size_t index);
+      void getMoves(size_t index, vector<Move>&, vector<int>&);
+    };
   } // namespace record
   using record::KisenFile;
   using record::KisenIpxFile;
