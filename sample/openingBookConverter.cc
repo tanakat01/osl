@@ -64,28 +64,26 @@ OpeningBookConverter::writeInNewFormat(std::ofstream& ofs)
   {
     osl::record::writeInt(ofs, it->getOBMoveIndex());
     osl::record::writeInt(ofs, it->getNOBMove());
-    osl::vector<double> raw_weight;
-    double total_weight = 0;
-    raw_weight.reserve(it->getNOBMove());
+    int total_wins = 0;
+    osl::vector<int> wins;
+    wins.reserve(it->getNOBMove());
     for (int i = 0; i < it->getNOBMove(); i++)
     {
       const osl::record::opening::OBMove& move = moves[i + it->getOBMoveIndex()];
       const OBState& state = states[move.getStateIndex()];
       if (move.getMove().player() == osl::BLACK)
-	raw_weight.push_back((double) state.getBlackWinCount()
-			     / (state.getBlackWinCount() +
-				state.getWhiteWinCount()));
+	wins.push_back(state.getBlackWinCount());
       else
-	raw_weight.push_back((double) state.getWhiteWinCount()
-			     / (state.getBlackWinCount() +
-				state.getWhiteWinCount()));
+	wins.push_back(state.getWhiteWinCount());
 
-      total_weight += raw_weight[i];
+      total_wins += wins[i];
     }
     for (int i = 0; i < it->getNOBMove(); i++)
     {
-      weights[i + it->getOBMoveIndex()] = (int)(raw_weight[i] / total_weight
-						* 10000);
+      if (total_wins != 0)
+	weights[i + it->getOBMoveIndex()] = (wins[i] * 10000 / total_wins);
+      else
+	weights[i + it->getOBMoveIndex()] = 0;
     }
     osl::record::writeInt(ofs, it->getBlackWinCount());
     osl::record::writeInt(ofs, it->getWhiteWinCount());
