@@ -154,7 +154,7 @@ examineMoves(const char *category_name, const MoveLogProbVector& moves,
   {
     SearchMove *next_move = 0;
     if ((! isKingEscape) && (! p->getMove().isPass())
-	&& ShouldPromoteCut::canIgnore(p->getMove()))
+	&& ShouldPromoteCut::canIgnoreAndNotDrop<Turn>(p->getMove()))
       continue;
     if (! isKingEscape)
     {

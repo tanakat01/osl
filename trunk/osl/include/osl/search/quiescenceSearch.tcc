@@ -223,7 +223,7 @@ generateCheckMoves(MoveVector& moves) const
     // 取る手は重複
     const Position to = p->to();
     if ((p->capturePtype() == PTYPE_EMPTY)
-	&& (! ShouldPromoteCut::canIgnore<P>(p->ptype(), p->from(), to)))
+	&& (! ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p)))
     {
       const int defense = state.state().countEffect(alt(P),to);
       const int offense = state.state().countEffect(P,to);
@@ -289,10 +289,10 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
     const Position to = move.to();
     if (has_dont_capture && (to == dont_capture))
       continue;
-    const Ptype ptype = move.ptype();
     if ((move_type == CAPTURE) || (move_type == UNKNOWN))
     {
-      if (ShouldPromoteCut::canIgnore<P>(ptype, move.from(), to))
+      // TODO: 作った時に判定
+      if (ShouldPromoteCut::canIgnoreAndNotDrop<P>(move))
 	continue;
     }
     if ((move_type == PROMOTE)
@@ -738,7 +738,8 @@ examineTakeBack(const MoveVector& moves,
   assert(EvalTraits<P>::notLessThan(beta, alpha));
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
-    if (ShouldPromoteCut::canIgnore<P>(p->ptype(), p->to()))
+    // TODO: 生成段階で充分
+    if (ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
       continue;
 
 #ifdef QSEARCH_DEBUG
@@ -782,7 +783,7 @@ examineTakeBack2(const MoveVector& moves,
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
     const Position to = p->to();
-    if (ShouldPromoteCut::canIgnore<P>(p->ptype(), to))
+    if (ShouldPromoteCut::canIgnoreMove<P>(*p))
       continue;
     if (calm_move_only 
 	&& (state.state().countEffect(alt(P),to) > state.state().countEffect(P,to)))

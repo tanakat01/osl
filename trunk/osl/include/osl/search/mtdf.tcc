@@ -311,7 +311,7 @@ examineMoves(const char *category_name,
       return;
     }
     if ((*p)->getMove().isPass()
-	|| ShouldPromoteCut::canIgnore((*p)->getMove()))
+	|| ShouldPromoteCut::canIgnoreAndNotDrop((*p)->getMove()))
       continue;
     
     int val;
