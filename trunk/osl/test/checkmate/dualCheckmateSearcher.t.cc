@@ -51,17 +51,17 @@ void DualCheckmateSearcherTest::testDistance()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  DualCheckmateSearcher<HashEffectState> checker(limit);
+  DualCheckmateSearcher<> checker(limit);
   if (! isShortTest)
     checker.setVerbose();
-  Move checkMove = Move::INVALID();
+  Move check_move = Move::INVALID();
   const int distance = 3;
   const PathEncoding path(BLACK, distance);
   AttackOracleAges oracle_age;
   const bool win = checker.isWinningState<BLACK>
-    (10, hState, path, checkMove, oracle_age);
+    (10, hState, hState.getHash(), path, check_move, oracle_age);
   CPPUNIT_ASSERT_EQUAL(true, win);
-  CPPUNIT_ASSERT_EQUAL(Move(Position(2,2),GOLD,BLACK), checkMove);
+  CPPUNIT_ASSERT_EQUAL(Move(Position(2,2),GOLD,BLACK), check_move);
 
   const CheckHashTable& table = checker.getTable(BLACK);
   const CheckHashRecord *record = table.find(hState.getHash());
@@ -85,13 +85,13 @@ void DualCheckmateSearcherTest::testPawnCheckmate()
     "P-00AL\n"
     "-\n").getInitialState();
   HashEffectState hStateNoEscape(stateNoEscape);
-  const Move lastMove = Move(Position(2,3), PAWN, BLACK);
-  DualCheckmateSearcher<HashEffectState> checker(limit);
+  const Move last_move = Move(Position(2,3), PAWN, BLACK);
+  DualCheckmateSearcher<> checker(limit);
   checker.setVerbose(!isShortTest);
   const PathEncoding path(WHITE);
   CPPUNIT_ASSERT_EQUAL(false, 
-		       checker.isLosingState<WHITE>(500, hStateNoEscape, path, 
-						    lastMove));
+		       checker.isLosingState<WHITE>(500, hStateNoEscape, hStateNoEscape.getHash(),
+						    path, last_move));
 }
 
 /**
@@ -119,15 +119,15 @@ void DualCheckmateSearcherTest::testCheck()
   size_t rootTreeSize = 0;
   AttackOracleAges oracle_age;
   {
-    DualCheckmateSearcher<HashEffectState> checker(limit);
+    DualCheckmateSearcher<> checker(limit);
     checker.setVerbose(!isShortTest);
-    Move checkmateMove = Move::INVALID();
+    Move checkmate_move = Move::INVALID();
     const PathEncoding path(WHITE);
     // 3 手詰なのですぐに詰めてほしいところ
     const bool win = checker.isWinningState<WHITE>
-      (70, hState, path, checkmateMove, oracle_age);
+      (70, hState, hState.getHash(), path, checkmate_move, oracle_age);
     CPPUNIT_ASSERT(win);
-    CPPUNIT_ASSERT(! checkmateMove.isPass());
+    CPPUNIT_ASSERT(! checkmate_move.isPass());
     const CheckHashTable& table = checker.getTable(WHITE);
     CheckTableAnalyzer analyzer(table.getTwinTable());
     const HashKey& key = hState.getHash();
@@ -145,10 +145,10 @@ void DualCheckmateSearcherTest::testCheck()
   {
     // 一手進めばすぐ詰む
     ApplyMoveOfTurn::doMove(hState, Move(Position(8,8),GOLD,WHITE));
-    DualCheckmateSearcher<HashEffectState> checker(limit);
+    DualCheckmateSearcher<> checker(limit);
     checker.setVerbose(!isShortTest);
     const PathEncoding path(BLACK);
-    const bool lose = checker.isLosingState<BLACK>(10, hState, path);
+    const bool lose = checker.isLosingState<BLACK>(10, hState, hState.getHash(), path);
     CPPUNIT_ASSERT(lose);
     const CheckHashTable& table = checker.getTable(WHITE);
     CheckTableAnalyzer analyzer(table.getTwinTable());
@@ -191,12 +191,12 @@ void DualCheckmateSearcherTest::testInfty()
 "-\n").getInitialState();
   HashEffectState hState(state);
   const PathEncoding path(WHITE);
-  DualCheckmateSearcher<HashEffectState> checker(limit);
+  DualCheckmateSearcher<> checker(limit);
   checker.setVerbose(!isShortTest);
-  Move checkmateMove = Move::INVALID();
+  Move checkmate_move = Move::INVALID();
   AttackOracleAges oracle_age;
   const bool win = checker.isWinningState<WHITE>
-    (400, hState, path, checkmateMove, oracle_age);
+    (400, hState, hState.getHash(), path, checkmate_move, oracle_age);
   CPPUNIT_ASSERT(win);
 }
 
@@ -225,9 +225,9 @@ void DualCheckmateSearcherTest::testInfty2()
   
   HashEffectState hState((NumEffectState(state)));
   const PathEncoding path(BLACK);
-  DualCheckmateSearcher<HashEffectState> checker(limit);
+  DualCheckmateSearcher<> checker(limit);
   checker.setVerbose(!isShortTest);
-  const bool lose = checker.isLosingState<BLACK>(100, hState, path);
+  const bool lose = checker.isLosingState<BLACK>(100, hState, hState.getHash(), path);
   CPPUNIT_ASSERT(! lose);
 }
 

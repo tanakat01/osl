@@ -105,13 +105,13 @@ void ProofPiecesTest::testAttack()
 			  "P+00KI\n"
 			  "P-00AL\n"
 			  "+\n").getInitialState());
-  DualCheckmateSearcher<HashEffectState> checker(limit);
+  DualCheckmateSearcher<> checker(limit);
   checker.setVerbose(!isShortTest);
   Move check_move = Move::INVALID();
   const PathEncoding path(BLACK);
   AttackOracleAges oracle_age;
   const bool win = checker.isWinningState<BLACK>
-    (10, state, path, check_move, oracle_age);
+    (10, state, state.getHash(), path, check_move, oracle_age);
   CPPUNIT_ASSERT_EQUAL(true, win);
   CPPUNIT_ASSERT_EQUAL(Move(Position(2,2),GOLD,BLACK), check_move);
 
@@ -139,10 +139,11 @@ void ProofPiecesTest::testDefense()
 			    "P+00KI\n"
 			    "P-00AL\n"
 			    "-\n").getInitialState());
-    DualCheckmateSearcher<HashEffectState> checker(limit);
+    DualCheckmateSearcher<> checker(limit);
     checker.setVerbose(!isShortTest);
     const PathEncoding path(WHITE);
-    const bool checkmate = checker.isLosingState<WHITE>(100, state, path);
+    const bool checkmate
+      = checker.isLosingState<WHITE>(100, state, state.getHash(), path);
     CPPUNIT_ASSERT_EQUAL(true, checkmate);
 
     const CheckHashTable& table = checker.getTable(BLACK);
@@ -166,10 +167,11 @@ void ProofPiecesTest::testDefense()
 			    "P+00KI00KE\n"
 			    "P-00AL\n"
 			    "-\n").getInitialState());
-    DualCheckmateSearcher<HashEffectState> checker(limit);
+    DualCheckmateSearcher<> checker(limit);
     checker.setVerbose(!isShortTest);
     const PathEncoding path(WHITE);
-    const bool checkmate = checker.isLosingState<WHITE>(100, state, path);
+    const bool checkmate
+      = checker.isLosingState<WHITE>(100, state, state.getHash(), path);
     CPPUNIT_ASSERT_EQUAL(true, checkmate);
 
     const CheckHashTable& table = checker.getTable(BLACK);

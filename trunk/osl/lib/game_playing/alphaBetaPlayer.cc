@@ -29,7 +29,7 @@ PlainAlphaBetaPlayer::searchWithSecondsForThisMove(const GameState& gs, int seco
 
   setUpTable(gs, 0);
 
-  DualCheckmateSearcher<HashEffectState> checker(total_checkmate_limit);
+  DualCheckmateSearcher<> checker(total_checkmate_limit);
   searcher_t searcher(gs.state(), checker, table_ptr.get(), *recorder_ptr);  
   return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
 }
@@ -55,7 +55,7 @@ PairAlphaBetaPlayer::searchWithSecondsForThisMove(const GameState& gs, int secon
 
   setUpTable(gs, 0);
 
-  DualCheckmateSearcher<HashEffectState> checker(total_checkmate_limit);
+  DualCheckmateSearcher<> checker(total_checkmate_limit);
   searcher_t searcher(gs.state(), checker, 
 		      table_ptr.get(), *recorder_ptr);
   return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
@@ -81,7 +81,7 @@ ProgressAlphaBetaPlayer::searchWithSecondsForThisMove(const GameState& gs, int s
 
   setUpTable(gs, 0);
 
-  DualCheckmateSearcher<HashEffectState> checker(total_checkmate_limit);
+  DualCheckmateSearcher<> checker(total_checkmate_limit);
   searcher_t searcher(gs.state(), checker, table_ptr.get(), *recorder_ptr);
   return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
 }

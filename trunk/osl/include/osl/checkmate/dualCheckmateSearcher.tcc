@@ -7,8 +7,8 @@
 #include <iostream>
 #include <iomanip>
 
-template <class State,class Table,class HEstimator,class CostEstimator>
-osl::checkmate::DualCheckmateSearcher<State,Table,HEstimator,CostEstimator>::
+template <class Table,class HEstimator,class CostEstimator>
+osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
 CheckmatorWithOracle::
 CheckmatorWithOracle(Player attacker, size_t total_nodecount)
   : table(attacker), 
@@ -18,8 +18,8 @@ CheckmatorWithOracle(Player attacker, size_t total_nodecount)
 {
 }
 
-template <class State,class Table,class HEstimator,class CostEstimator>
-void osl::checkmate::DualCheckmateSearcher<State,Table,HEstimator,CostEstimator>::
+template <class Table,class HEstimator,class CostEstimator>
+void osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
 CheckmatorWithOracle::showOracleStatus() const
 {
   std::cerr << oracles.keySize() << ":"
@@ -29,8 +29,8 @@ CheckmatorWithOracle::showOracleStatus() const
 }
 
 /* ------------------------------------------------------------------------- */
-template <class State,class Table,class HEstimator,class CostEstimator>
-osl::checkmate::DualCheckmateSearcher<State,Table,HEstimator,CostEstimator>::
+template <class Table,class HEstimator,class CostEstimator>
+osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
 DualCheckmateSearcher(size_t total_nodecount)
   : black(BLACK, total_nodecount), 
     white(WHITE, total_nodecount),
@@ -38,8 +38,8 @@ DualCheckmateSearcher(size_t total_nodecount)
     proof_by_search(0), unknown_by_search(0), disproof_by_search(0)
 {
 }
-template <class State,class Table,class HEstimator,class CostEstimator>
-osl::checkmate::DualCheckmateSearcher<State,Table,HEstimator,CostEstimator>::
+template <class Table,class HEstimator,class CostEstimator>
+osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
 ~DualCheckmateSearcher()
 {
   if (get(BLACK).searcher.verbose() && (get(BLACK).oracles.keySize() > 1))
@@ -58,26 +58,28 @@ osl::checkmate::DualCheckmateSearcher<State,Table,HEstimator,CostEstimator>::
   }
 }
 
-template <class State,class Table,class HEstimator,class CostEstimator>
-bool osl::checkmate::DualCheckmateSearcher<State,Table,HEstimator,CostEstimator>::
-isWinningState(int node_limit, State& state, const PathEncoding& path,
-	       Move& bestMove, AttackOracleAges& age, Move last_move)
+template <class Table,class HEstimator,class CostEstimator>
+bool osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
+isWinningState(int node_limit, NumEffectState& state, 
+	       const HashKey& key, const PathEncoding& path,
+	       Move& best_move, AttackOracleAges& age, Move last_move)
 {
   if (state.getTurn() == BLACK)
-    return isWinningState<BLACK>(node_limit, state, path, bestMove, age, last_move);
+    return isWinningState<BLACK>(node_limit, state, key, path, best_move, age, last_move);
   else
-    return isWinningState<WHITE>(node_limit, state, path, bestMove, age, last_move);
+    return isWinningState<WHITE>(node_limit, state, key, path, best_move, age, last_move);
 }
 
-template <class State,class Table,class HEstimator,class CostEstimator>
-bool osl::checkmate::DualCheckmateSearcher<State,Table,HEstimator,CostEstimator>::
-isLosingState(int node_limit, State& state, const PathEncoding& path,
+template <class Table,class HEstimator,class CostEstimator>
+bool osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
+isLosingState(int node_limit, NumEffectState& state, 
+	      const HashKey& key, const PathEncoding& path,
 	      Move last_move)
 {
   if (state.getTurn() == BLACK)
-    return isLosingState<BLACK>(node_limit, state, path, last_move);
+    return isLosingState<BLACK>(node_limit, state, key, path, last_move);
   else
-    return isLosingState<WHITE>(node_limit, state, path, last_move);
+    return isLosingState<WHITE>(node_limit, state, key, path, last_move);
 }
 
 #endif /* _DUALCHECKMATESEARCHER_TCC */

@@ -44,7 +44,7 @@ namespace osl
       typedef NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities> tester_t;
       typedef typename base_t::eval_t eval_t;
       typedef misc::RealTime RealTime;
-      typedef DualCheckmateSearcher<HashEffectState> checkmate_t;
+      typedef DualCheckmateSearcher<> checkmate_t;
     private:
       int threshold;
       checkmate_t& checkmate_searcher;
@@ -52,7 +52,7 @@ namespace osl
       RealTime timer;
     public:
       explicit MTDF(const HashEffectState& s, 
-		    DualCheckmateSearcher<HashEffectState>& c,
+		    DualCheckmateSearcher<>& c,
 		    Table& t, Recorder& r);
       ~MTDF();
 
@@ -152,7 +152,7 @@ namespace osl
       template<Player P>
       bool testMove(const SearchMove& move, int& val, int& max_value, int limit);
     public:
-      const DualCheckmateSearcher<HashEffectState>&
+      const DualCheckmateSearcher<>&
       checkmateSearcher() const { return checkmate_searcher; }
     }; // class MTDF
   } // namespace search

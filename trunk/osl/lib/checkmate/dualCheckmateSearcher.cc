@@ -10,7 +10,7 @@ namespace osl
   namespace checkmate
   {
     // explicit template instantiation
-    template class DualCheckmateSearcher<HashEffectState,DominanceTable,LibertyEstimator,PieceCost>;
+    template class DualCheckmateSearcher<DominanceTable,LibertyEstimator,PieceCost>;
   }
 }
 

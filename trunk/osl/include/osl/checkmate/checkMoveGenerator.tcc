@@ -23,18 +23,18 @@
 template <osl::Player P>
 void osl::checkmate::
 CheckMoveGenerator<P>::generateAttack(const NumEffectState& state, CheckMoveList& out,
-				      Move lastMove)
+				      Move last_move)
 {
   using namespace move_classifier;
   check_assert(out.empty());
   const Position targetKing
     = state.template getKingPosition<PlayerTraits<P>::opponent>();
   Piece attackerPiece;
-  const bool counterCheck = 
-    state.template lastMoveIsCheck<P>(lastMove, attackerPiece);
+  const bool counter_check = 
+    state.template lastMoveIsCheck<P>(last_move, attackerPiece);
   MoveVector moves;
   {
-    if (counterCheck)
+    if (counter_check)
     {
 #if 0
       // 速いと思われるがコードサイズは1割増える
@@ -42,12 +42,12 @@ CheckMoveGenerator<P>::generateAttack(const NumEffectState& state, CheckMoveList
       typedef move_action::CheckFilter<P,NumEffectState,move_action::Store> check_filter_t;
       check_filter_t checkFilter(state,store);
       move_generator::Escape<P,NumEffectState,check_filter_t>::
-	generateKingEscape(state, lastMove, checkFilter);
+	generateKingEscape(state, last_move, checkFilter);
 #else
       MoveVector escape;
       move_action::Store store(escape);
       move_generator::Escape<P,NumEffectState,move_action::Store>::
-	generateKingEscape(state, lastMove, store);
+	generateKingEscape(state, last_move, store);
       for (size_t i=0; i<escape.size(); ++i)
       {
 	if (MoveAdaptor<Check<P> >::isMember(state, escape[i]))
@@ -158,13 +158,13 @@ namespace osl
 template <osl::Player P>
 void osl::checkmate::
 CheckMoveGenerator<P>::generateEscape(const NumEffectState& state, CheckMoveList& out,
-				      Move lastMove)
+				      Move last_move)
 {
   MoveVector moves;
   {
     move_action::Store store(moves);
     move_generator::Escape<PlayerTraits<P>::opponent,NumEffectState,move_action::Store>::
-      generateKingEscape(state, lastMove, store);
+      generateKingEscape(state, last_move, store);
   }
   assert(out.empty());
   out.reserve(moves.size());

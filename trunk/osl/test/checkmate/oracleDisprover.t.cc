@@ -70,12 +70,12 @@ void OracleDisproverTest::testDistance()
   HashEffectState state(sstate);
   const int distance = 3;
   const PathEncoding path(BLACK, distance);
-  DualCheckmateSearcher<HashEffectState> checker(limit);
+  DualCheckmateSearcher<> checker(limit);
   checker.setVerbose(!isShortTest);
-  Move checkMove = Move::INVALID();
+  Move check_move = Move::INVALID();
   AttackOracleAges oracle_age;
-  const bool win = checker.isWinningState<BLACK>(100, state, path, checkMove,
-						 oracle_age);
+  const bool win = checker.isWinningState<BLACK>(100, state, state.getHash(),
+						 path, check_move, oracle_age);
   CPPUNIT_ASSERT_EQUAL(false, win);
 
   SimpleState sstate_similar=CsaString(
@@ -131,12 +131,12 @@ void OracleDisproverTest::testAdjustMove()
   const PathEncoding path(WHITE);
   const Move last_move = Move(Position(3,4), Position(2,2),
 				PKNIGHT, PTYPE_EMPTY, true, BLACK);
-  DualCheckmateSearcher<HashEffectState> checker(limit);
+  DualCheckmateSearcher<> checker(limit);
   checker.setVerbose(!isShortTest);
   CheckHashTable& table = checker.getTable(BLACK);
   AttackOracleAges oracle_age;
   const bool lose = checker.isLosingState<WHITE>
-    (500, state, path, last_move);
+    (500, state, state.getHash(), path, last_move);
   CPPUNIT_ASSERT(! lose);
   CheckHashRecord *record = table.find(state.getHash());
   CPPUNIT_ASSERT(record);
@@ -184,12 +184,12 @@ void OracleDisproverTest::testAdjustAttack()
     "+\n").getInitialState();
   HashEffectState state(sstate);
   const PathEncoding path(BLACK);
-  DualCheckmateSearcher<HashEffectState> checker(limit);
+  DualCheckmateSearcher<> checker(limit);
   checker.setVerbose(!isShortTest);
   CheckHashTable& table = checker.getTable(BLACK);
-  Move checkMove;
+  Move check_move;
   AttackOracleAges oracle_age;
-  const bool win = checker.isWinningState<BLACK>(500, state, path, checkMove,
+  const bool win = checker.isWinningState<BLACK>(500, state, state.getHash(), path, check_move,
 						 oracle_age);
   CPPUNIT_ASSERT(! win);
   CheckHashRecord *record = table.find(state.getHash());
@@ -276,11 +276,11 @@ void OracleDisproverTest::testCheck()
   const PathEncoding path(WHITE);
   const Move last_move = Move(Position(3,4), Position(2,2),
 				PKNIGHT, PTYPE_EMPTY, true, BLACK);
-  DualCheckmateSearcher<HashEffectState> checker(limit);
+  DualCheckmateSearcher<> checker(limit);
   checker.setVerbose(!isShortTest);
   CheckHashTable& table = checker.getTable(BLACK);
   const bool lose = checker.isLosingState<WHITE>
-    (500, state, path, last_move);
+    (500, state, state.getHash(), path, last_move);
   CPPUNIT_ASSERT(! lose);
   CheckHashRecord *record = table.find(state.getHash());
   CPPUNIT_ASSERT(record);
@@ -327,11 +327,11 @@ void OracleDisproverTest::testNoCheck()
   const PathEncoding path(WHITE);
   const Move last_move = Move(Position(3,4), Position(2,2),
 				PKNIGHT, PTYPE_EMPTY, true, BLACK);
-  DualCheckmateSearcher<HashEffectState> checker(limit);
+  DualCheckmateSearcher<> checker(limit);
   checker.setVerbose(!isShortTest);
   CheckHashTable& table = checker.getTable(BLACK);
   const bool lose = checker.isLosingState<WHITE>
-    (500, state, path, last_move);
+    (500, state, state.getHash(), path, last_move);
   CPPUNIT_ASSERT(! lose);
   CheckHashRecord *record = table.find(state.getHash());
   CPPUNIT_ASSERT(record);
@@ -367,13 +367,13 @@ static bool isNoCheckmate(const char *org, const char *similar)
   HashEffectState state(sstate);
 
   const size_t limit = 100000;
-  DualCheckmateSearcher<HashEffectState> checker(limit);
+  DualCheckmateSearcher<> checker(limit);
   checker.setVerbose(!isShortTest);
   CheckHashTable& table = checker.getTable(sstate.getTurn());
-  Move checkMove;
+  Move check_move;
   const PathEncoding path(sstate.getTurn());
   AttackOracleAges oracle_age;
-  const bool win = checker.isWinningState(limit, state, path, checkMove,
+  const bool win = checker.isWinningState(limit, state, state.getHash(), path, check_move,
 					  oracle_age);
   CPPUNIT_ASSERT(! win);
   const CheckHashRecord *record = table.find(state.getHash());
@@ -598,12 +598,12 @@ void OracleDisproverTest::testPawnCheckmate()
   HashEffectState state(sstate);
   const PathEncoding path(BLACK);
 
-  DualCheckmateSearcher<HashEffectState> checker(limit);
+  DualCheckmateSearcher<> checker(limit);
   checker.setVerbose(!isShortTest);
   CheckHashTable& table = checker.getTable(BLACK);
-  Move checkMove = Move::INVALID();
+  Move check_move = Move::INVALID();
   AttackOracleAges oracle_age;
-  const bool win = checker.isWinningState<BLACK>(500, state, path, checkMove,
+  const bool win = checker.isWinningState<BLACK>(500, state, state.getHash(), path, check_move,
 						 oracle_age);
   CPPUNIT_ASSERT(! win);
   const CheckHashRecord *record = table.find(state.getHash());
@@ -680,11 +680,11 @@ void OracleDisproverTest::testPawnCheckmateLose()
   HashEffectState state(sstate);
   const PathEncoding path(WHITE);
   const Move last_move = Move(Position(3,4), PKNIGHT, BLACK);
-  DualCheckmateSearcher<HashEffectState> checker(limit);
+  DualCheckmateSearcher<> checker(limit);
   checker.setVerbose(!isShortTest);
   CheckHashTable& table = checker.getTable(BLACK);
   const bool lose = checker.isLosingState<WHITE>
-    (500, state, path, last_move);
+    (500, state, state.getHash(), path, last_move);
   CPPUNIT_ASSERT(! lose);
   CheckHashRecord *record = table.find(state.getHash());
   CPPUNIT_ASSERT(record);

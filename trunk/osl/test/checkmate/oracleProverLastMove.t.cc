@@ -31,24 +31,25 @@ static bool isCheckmate(const char *orginal_str, Move last_move,
 {
   HashEffectState original(CsaString(orginal_str).getInitialState());
 
-  DualCheckmateSearcher<HashEffectState> checker(limit);
+  DualCheckmateSearcher<> checker(limit);
   checker.setVerbose(!isShortTest);
   CheckHashTable& table = checker.getTable(original.getTurn());
   Move check_move;
   PathEncoding path(original.getTurn());
   AttackOracleAges oracle_age;
   const bool win = 
-    checker.isWinningState(limit, original, path, check_move, oracle_age,
-			   last_move);
+    checker.isWinningState(limit, original, original.getHash(),
+			   path, check_move, oracle_age, last_move);
   CPPUNIT_ASSERT(win);
   const CheckHashRecord *record = table.find(original.getHash());
   CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT(record->proofDisproof().isCheckmateSuccess());
 
   HashEffectState similar(CsaString(similar_str).getInitialState());
-  Move bestMove;
+  Move best_move;
   const bool result 
-    = checker.isWinningStateByOracleLastMove(similar, path, bestMove, 
+    = checker.isWinningStateByOracleLastMove(similar, similar.getHash(),
+					     path, best_move, 
 					     last_move_similar,
 					     oracle_age.proof_last_move);
   if (! result)

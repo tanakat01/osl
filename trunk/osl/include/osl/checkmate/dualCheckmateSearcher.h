@@ -33,7 +33,7 @@ namespace osl
     /**
      * 両方の Player の詰みを扱える詰将棋
      */
-    template <class State, class Table=CheckHashTable, class HEstimator=LibertyEstimator, class CostEstimator=PieceCost>
+    template <class Table=CheckHashTable, class HEstimator=LibertyEstimator, class CostEstimator=PieceCost>
     class DualCheckmateSearcher
     {
     public:
@@ -82,13 +82,13 @@ namespace osl
       }
     private:
       template <Player P>
-      bool isWinningStateByOracle(State& state, const PathEncoding& path,
+      bool isWinningStateByOracle(NumEffectState& state, 
+				  const HashKey& key, const PathEncoding& path,
 				  Move& best_move, ProofOracleAttack<P> oracle)
       {
 	if (oracle.isValid())
 	{
-	  if (get(P).prover.proofWin(state, state.getHash(), path, 
-				     oracle, best_move))
+	  if (get(P).prover.proofWin(state, key, path, oracle, best_move))
 	  {
 	    ++proof_by_oracle;
 	    assert(best_move.isValid());
@@ -100,13 +100,13 @@ namespace osl
 	return false;
       }
       template <Player P>
-      bool isNotWinningStateByOracle(State& state, const PathEncoding& path,
+      bool isNotWinningStateByOracle(NumEffectState& state, 
+				     const HashKey& key, const PathEncoding& path,
 				     const DisproofOracleAttack<P>& oracle)
       {
 	if (oracle.isValid())
 	{
-	  if (get(P).disprover.proofNoCheckmate(state, state.getHash(),
-						path, oracle))
+	  if (get(P).disprover.proofNoCheckmate(state, key, path, oracle))
 	  {
 	    ++disproof_by_oracle;
 	    return true;
@@ -121,11 +121,12 @@ namespace osl
        * @return 詰かどうか
        */
       template <Player P>
-      bool isWinningStateByOracle(State& state, const PathEncoding& path,
+      bool isWinningStateByOracle(NumEffectState& state, 
+				  const HashKey& key, const PathEncoding& path,
 				  Move& best_move, unsigned short& oracle_age)
       {
 	assert(state.getTurn() == P);
-	const PieceStand black_stand = state.getHash().blackStand();
+	const PieceStand black_stand = key.blackStand();
 	while (true)
 	{
 #ifndef NDEBUG
@@ -137,7 +138,7 @@ namespace osl
 	    break;
 	  assert(old_age < oracle_age);
 	  ProofOracleAttack<P> oracle(guide);
-	  if (isWinningStateByOracle(state, path, best_move, oracle))
+	  if (isWinningStateByOracle(state, key, path, best_move, oracle))
 	    return true;
 	  if (oracle_age == 1)
 	    break;
@@ -149,22 +150,24 @@ namespace osl
        * @return 不詰かどうか
        */
       template <Player P>
-      bool isNotWinningStateByOracle(State& state, const PathEncoding& path,
+      bool isNotWinningStateByOracle(NumEffectState& state, 
+				     const HashKey& key, const PathEncoding& path,
 				     unsigned short& oracle_age)
       {
 	assert(state.getTurn() == P);
-	const PieceStand black_stand = state.getHash().blackStand();
+	const PieceStand black_stand = key.blackStand();
 	const CheckHashRecord *guide 
 	  = get(P).oracles.findDisproofOracle(state, black_stand, oracle_age);
 	DisproofOracleAttack<P> oracle(guide);
-	return isNotWinningStateByOracle(state, path, oracle);
+	return isNotWinningStateByOracle(state, key, path, oracle);
       }
       /**
        * @param oracle_age 同じoracleを2度試さないための栞
        * @return 詰かどうか
        */
       template <Player P>
-      bool isWinningStateByOracleLastMove(State& state, const PathEncoding& path,
+      bool isWinningStateByOracleLastMove(NumEffectState& state, 
+					  const HashKey& key, const PathEncoding& path,
 					  Move& best_move, Move last_move,
 					  unsigned short& oracle_age)
       {
@@ -172,58 +175,61 @@ namespace osl
 	if ((! last_move.isNormal()) || last_move.isDrop())
 	  return false;
 
-	const PieceStand black_stand = state.getHash().blackStand();
+	const PieceStand black_stand = key.blackStand();
 	const CheckHashRecord *guide 
 	  = get(P).oracles_last_move.findOracle(state, last_move, black_stand,
 						oracle_age);
 	ProofOracleAttack<P> oracle(guide);
-	return isWinningStateByOracle(state, path, best_move, oracle);
+	return isWinningStateByOracle(state, key, path, best_move, oracle);
       }
-      bool isWinningStateByOracleLastMove(State& state, const PathEncoding& path,
+      bool isWinningStateByOracleLastMove(NumEffectState& state, 
+					  const HashKey& key, const PathEncoding& path,
 					  Move& best_move, Move last_move,
 					  unsigned short& age)
       {
 	if (state.getTurn() == BLACK)
 	  return isWinningStateByOracleLastMove<BLACK>
-	    (state, path, best_move, last_move, age);
-	return isWinningStateByOracleLastMove<WHITE>
-	  (state, path, best_move, last_move, age);
+	    (state, key, path, best_move, last_move, age);
+	else
+	  return isWinningStateByOracleLastMove<WHITE>
+	    (state, key, path, best_move, last_move, age);
       }
       /**
        * @return 相手玉が詰み
        * @param oracle_age 入力:既に試したoracleの数，出力:returnまでに試したoracleの数. (oracleは順にならんでいるので増えたものだけ試す)
        */
       template <Player P>
-      bool isWinningState(int node_limit, State& state, const PathEncoding& path,
+      bool isWinningState(int node_limit, NumEffectState& state, 
+			  const HashKey& key, const PathEncoding& path,
 			  Move& best_move, AttackOracleAges& oracle_age,
 			  Move last_move=Move::INVALID())
       {
 	assert(state.getTurn() == P);
 	assert(path.turn() == P);
 #ifdef USE_ORACLE
-	if (isWinningStateByOracleLastMove<P>(state, path, best_move, last_move,
+	if (isWinningStateByOracleLastMove<P>(state, key, path, best_move, last_move,
 					      oracle_age.proof_last_move))
 	  return true;
-	if (isWinningStateByOracle<P>(state, path, best_move,oracle_age.proof))
+	if (isWinningStateByOracle<P>(state, key, path, best_move,oracle_age.proof))
 	  return true;
 	if (node_limit == 0)
 	  return false;
 	if (node_limit > disproof_oracle_record_limit)
 	{
-	  if (isNotWinningStateByOracle<P>(state, path, oracle_age.disproof))
+	  if (isNotWinningStateByOracle<P>(state, key, path, oracle_age.disproof))
 	    return false;
 	}
 #endif
 	const ProofDisproof proof_disproof 
 	  = get(P).searcher.template hasCheckmateMove<P>
-	  (state, state.getHash(), path, node_limit, best_move);
+	  (state, key, path, node_limit, best_move);
 	if (proof_disproof.isCheckmateSuccess())
 	{
 	  assert(best_move.isValid());
 	  ++proof_by_search;
 #ifdef USE_ORACLE
 	  const CheckHashRecord *record 
-	    = get(P).searcher.getTable().find(state.getHash());
+	    = get(P).searcher.getTable().find(key);
 	  assert(record);
 	  get(P).oracles.addProofOracle(state, record);
 	  if (last_move.isNormal() && (! last_move.isDrop()))
@@ -240,7 +246,7 @@ namespace osl
 	  if (node_limit > disproof_oracle_record_limit)
 	  {
 	    const CheckHashRecord *record 
-	      = get(P).searcher.getTable().find(state.getHash());
+	      = get(P).searcher.getTable().find(key);
 	    assert(record);
 	    get(P).oracles.addDisproofOracle(state, record);
 	  }
@@ -252,14 +258,16 @@ namespace osl
 	}
 	return false;
       }
-      bool isWinningState(int node_limit, State& state, const PathEncoding& path,
+      bool isWinningState(int node_limit, NumEffectState& state, 
+			  const HashKey& key, const PathEncoding& path,
 			  Move& best_move, AttackOracleAges& oracle_age,
 			  Move last_move=Move::INVALID());
-      bool isWinningState(int node_limit, State& state, const PathEncoding& path,
+      bool isWinningState(int node_limit, NumEffectState& state, 
+			  const HashKey& key, const PathEncoding& path,
 			  Move& best_move, Move last_move=Move::INVALID())
       {
 	AttackOracleAges dummy_age;
-	return isWinningState(node_limit, state, path, best_move, 
+	return isWinningState(node_limit, state, key, path, best_move, 
 			      dummy_age, last_move);
       }
       /**
@@ -269,7 +277,8 @@ namespace osl
        * @param oracle_age 入力:既に試したoracleの数，出力:returnまでに試したoracleの数. (oracleは順にならんでいるので増えたものだけ試す)
        */
       template <Player P>
-      bool isLosingState(int node_limit, State& state, const PathEncoding& path,
+      bool isLosingState(int node_limit, NumEffectState& state, 
+			 const HashKey& key, const PathEncoding& path,
 			 Move last_move=Move::INVALID())
       {
 	assert(state.getTurn() == P);
@@ -278,13 +287,13 @@ namespace osl
 	OraclePool& oracles = get(attacker).oracles_after_attack;
 #ifdef USE_ORACLE
 	unsigned short castle_oracle_age=0; // dummy
-	const PieceStand black_stand = state.getHash().blackStand();
+	const PieceStand black_stand = key.blackStand();
 	const CheckHashRecord *guide 
 	  = oracles.findProofOracle(state, black_stand, castle_oracle_age);
 	ProofOracleDefense<attacker> oracle(guide);
 	if (oracle.isValid())
 	{
-	  if (get(attacker).prover.proofLose(state, state.getHash(),
+	  if (get(attacker).prover.proofLose(state, key,
 					     path, oracle, last_move))
 	  {
 	    ++proof_by_oracle;
@@ -294,14 +303,14 @@ namespace osl
 	}
 #endif
 	const ProofDisproof proof_disproof = get(attacker).searcher.template 
-	  hasEscapeMove<attacker>(state, state.getHash(), path, 
+	  hasEscapeMove<attacker>(state, key, path, 
 				  node_limit, last_move);
 	if (proof_disproof.isCheckmateSuccess())
 	{
 	  ++proof_by_search;
 #ifdef USE_ORACLE
 	  const CheckHashRecord *record
-	    = get(attacker).searcher.getTable().find(state.getHash());
+	    = get(attacker).searcher.getTable().find(key);
 	  assert(record);
 	  oracles.addProofOracle(state, record);
 #endif
@@ -310,8 +319,8 @@ namespace osl
 	++unknown_by_search;
 	return false;
       }
-      bool isLosingState(int node_limit, State& state, 
-			 const PathEncoding& path, 
+      bool isLosingState(int node_limit, NumEffectState& state, 
+			 const HashKey&, const PathEncoding& path, 
 			 Move last_move=Move::INVALID());
 
       const checkmate_t& searcher(Player P) const { return get(P).searcher; }

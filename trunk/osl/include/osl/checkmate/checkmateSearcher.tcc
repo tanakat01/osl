@@ -535,9 +535,9 @@ defense(unsigned int proof_limit, unsigned int disproof_limit,
       assert(oracle.isValid());
       typedef OracleDisprover<Table> disprover_t;
       disprover_t prover(table);
-      Move escapeMove;
+      Move escape_move;
       const bool disproved
-	= prover.proofEscape(*state, key, path, oracle, escapeMove, 
+	= prover.proofEscape(*state, key, path, oracle, escape_move, 
 			     record->parent->bestMove->move);
 #    ifdef CHECKMATE_DEBUG
       ratio.add(disproved);

@@ -29,7 +29,7 @@ PlainMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 
   setUpTable(gs, 0);
 
-  DualCheckmateSearcher<HashEffectState> checker(total_checkmate_limit);
+  DualCheckmateSearcher<> checker(total_checkmate_limit);
   mtdf_t searcher(gs.state(), checker, *table_ptr, *recorder_ptr);  
   return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
 }
@@ -55,7 +55,7 @@ PairMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 
   setUpTable(gs, 0);
 
-  DualCheckmateSearcher<HashEffectState> checker(total_checkmate_limit);
+  DualCheckmateSearcher<> checker(total_checkmate_limit);
   mtdf_t searcher(gs.state(), checker, *table_ptr, *recorder_ptr);
   return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
 }
@@ -81,7 +81,7 @@ ProgressMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int second
 
   setUpTable(gs, 0);
 
-  DualCheckmateSearcher<HashEffectState> checker(total_checkmate_limit);
+  DualCheckmateSearcher<> checker(total_checkmate_limit);
   mtdf_t searcher(gs.state(), checker, *table_ptr, *recorder_ptr);
   return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
 }

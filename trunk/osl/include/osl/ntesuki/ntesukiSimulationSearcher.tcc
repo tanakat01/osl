@@ -405,7 +405,7 @@ defenseForProof(const HashKey& key,
       Move attack_back;
       AttackOracleAges oracle_age;
       bool checkmate = checkmate_searcher.
-	template isWinningState<P>(1000000, state, path,
+	template isWinningState<P>(1000000, state, state.getHash(), path,
 				   attack_back, oracle_age);
       if (checkmate)
       {
@@ -786,7 +786,7 @@ defenseForDisproof(const HashKey& key,
       Move attack_back;
       AttackOracleAges oracle_age;
       bool checkmate = checkmate_searcher.
-	template isWinningState<P>(1000000, state, path,
+	template isWinningState<P>(1000000, state, state.getHash(), path,
 				   attack_back, oracle_age);
       if (checkmate)
       {
