@@ -172,6 +172,7 @@ search(int alpha, int beta, int depth, eval_t ev, Position lastTo)
 {
   assert((alpha % 2) ==0);
   assert((beta % 2) == 0);
+  assert(EvalTraits<P>::notLessThan(beta, alpha));
   
   if (EffectUtil::isKingInCheck(alt(P), state))
     return winValue(P);

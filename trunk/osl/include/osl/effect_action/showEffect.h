@@ -4,7 +4,7 @@
 #define _SHOW_EFFECT_H
 
 #include "osl/piece.h"
-#include <iostream>
+#include <iosfwd>
 namespace osl
 {
   namespace effect_action
@@ -19,10 +19,7 @@ namespace osl
       {
       }
       template <Player P>
-      void doAction(Piece cur, Position)
-      {
-	os << cur << "\n";
-      }
+      void doAction(Piece cur, Position);
     };
 
   } // namespace effect_action
