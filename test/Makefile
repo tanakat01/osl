@@ -56,7 +56,7 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o \
 	$(patsubst %.o,effect_util/%.o,$(EFFECT_UTIL_OBJS)) 
 RECORD_OBJS = csa.t.o record.t.o kisen.t.o psn.t.o kanjiPrint.t.o 
 MOVE_GENERATOR_OBJS = allMoves.t.o addEffect.t.o capture.t.o \
-  escapeMoves.t.o promote.t.o # addEffectWithoutEffect.t.o   
+  escapeMoves.t.o promote.t.o
 MOVE_CLASSIFIER_OBJS = check.t.o kingOpenMove.t.o safeMove.t.o \
 	pawnDropCheckmate.t.o attackDefenceAroundKing.t.o
 MOVE_ORDER_OBJS = promotion.t.o cheapPtype.t.o captureSort.t.o
@@ -65,7 +65,7 @@ EFFECT_UTIL_OBJS = pin.t.o additionalEffect.t.o unblockableCheck.t.o \
 SEARCH_OBJS = mtdf.t.o problems.o simpleHashRecord.t.o \
 	searchRecorder.t.o simpleHashTable.t.o moveSorter.t.o \
 	mtdfSimpleHashTable.t.o mtdfIterativeDeepening.t.o \
-	mtdfCaptureCheckID.t.o mtdfdebug.o \
+	mtdfRpID.t.o mtdfdebug.o compositMtdfRpID.t.o \
 	quiescenceSearch.t.o quiescenceRecord.t.o \
 	analyzer/dotAnalyzer.t.o analyzer/dotAnalyzerProof.t.o 
 CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
@@ -79,15 +79,15 @@ CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
 	h_estimator/nearKing24.t.o h_estimator/nearKing24Squared.t.o h_estimator/effectKing24.t.o \
 	h_seed/nearKing24.t.o
 # ?	fixedDepthSearcher.t.o 
+# hashBoardEffectCheckmate.t.o
 NTESUKI_OBJS = idNtesukiResult.t.o idNtesukiRecord.t.o idNtesukiTable.t.o \
         pdNtesukiResult.t.o pdNtesukiRecord.t.o pdNtesukiTable.t.o \
 	idntesuki.t.o dfpnntesuki.t.o dfpnntesukiNopass.t.o ntesukiMoveGenerator.t.o
 GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
 	gnuShogiClient.t.o repetitionCounter.t.o
 
-# hashBoardEffectCheckmate.t.o
 CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
-	standardMoveGenerator.t.o defense.t.o
+	standardMoveGenerator.t.o defense.t.o capture.t.o
 OPENING_OBJS = openingBook.t.o
 
 MISC_OBJS = misc/alarm.t.o

@@ -18,9 +18,9 @@
 #include <fstream>
 using namespace osl;
 
-class MtdfCaptureCheckIDTest : public CppUnit::TestFixture 
+class MtdfRpIDTest : public CppUnit::TestFixture 
 {
-  CPPUNIT_TEST_SUITE(MtdfCaptureCheckIDTest);
+  CPPUNIT_TEST_SUITE(MtdfRpIDTest);
   CPPUNIT_TEST(testProblems1);
   CPPUNIT_TEST(testProblems2);
   CPPUNIT_TEST(testProblems3);
@@ -38,22 +38,22 @@ public:
   }
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(MtdfCaptureCheckIDTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(MtdfRpIDTest);
 
 typedef MTDF<EvalHashEffectState,StandardMoveGenerator,
 	     SimpleHashTable,SearchRecorder,RealizationProbability> RpMtdf;
 
-void MtdfCaptureCheckIDTest::
+void MtdfRpIDTest::
 testProblems(SearchRecorder& recorder,
 	     const Problem *problems, int numProblems, int depth)
 {
   for (int i=0; i<numProblems; ++i)
   {
-    EvalHashEffectState eState((CsaString(problems[i].state).getInitialState()));
+    EvalHashEffectState state((CsaString(problems[i].state).getInitialState()));
     SimpleHashTable table(100000,-4,verbose());
-    RpMtdf mtdfSearcher(eState, table, recorder);
+    RpMtdf mtdfSearcher(state, table, recorder);
     recorder.stream() << "\nfile " << i << " limit " << depth << "\n";
-    recorder.stream() << eState;
+    recorder.stream() << state;
     mtdfSearcher.setInitialGuess();
     const Move bestMove = mtdfSearcher.computeBestMoveIteratively(depth);
 
@@ -61,28 +61,28 @@ testProblems(SearchRecorder& recorder,
     {
       std::ofstream os("debug.dot");
       search::analyzer::DotAnalyzerAll analyzer(table, os);
-      analyzer.analyze(eState.getHash(), 1000);
+      analyzer.analyze(state.getHash(), 1000);
     }
 
     CPPUNIT_ASSERT(problems[i].acceptable(bestMove));
   }
 }
 
-void MtdfCaptureCheckIDTest::testProblems1()
+void MtdfRpIDTest::testProblems1()
 {
-  osl::SearchRecorder recorder("MtdfCaptureCheckIDTest.testProblems500");
+  osl::SearchRecorder recorder("MtdfRpIDTest.testProblems500");
   recorder.setLogMargin(100);
   testProblems(recorder, problems1, numProblems1, 500);
 }
-void MtdfCaptureCheckIDTest::testProblems2()
+void MtdfRpIDTest::testProblems2()
 {
-  osl::SearchRecorder recorder("MtdfCaptureCheckIDTest.testProblems800");
+  osl::SearchRecorder recorder("MtdfRpIDTest.testProblems800");
   recorder.setLogMargin(100);
   testProblems(recorder, problems1, numProblems1, 800);
 }
-void MtdfCaptureCheckIDTest::testProblems3()
+void MtdfRpIDTest::testProblems3()
 {
-  osl::SearchRecorder recorder("MtdfCaptureCheckIDTest.testProblems1200");
+  osl::SearchRecorder recorder("MtdfRpIDTest.testProblems1200");
   recorder.setLogMargin(100);
   testProblems(recorder, problems1, numProblems1, 1200);
   recorder.setLogMargin(800);
