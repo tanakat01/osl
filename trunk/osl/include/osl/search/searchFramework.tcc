@@ -90,10 +90,14 @@ searchWithMove(const SearchMove& search_move, Helper& helper)
 {
   const Move move = search_move.getMove();
   const HashKey new_hash = currentHash().newHashWithMove(move);
-  if (! move.isPass())
+  assert(P == move.player());
+
+  if (move.isPass())
+    pass_count.inc(P);
+
+  // 千日手確認
+  if (! pass_count.loopByBothPass())
   {
-    assert(P == move.player());
-    // 千日手確認
     const Sennichite next_sennichite
       = repetition_counter.isAlmostSennichite(new_hash);
     if (next_sennichite.isDraw())
@@ -101,7 +105,10 @@ searchWithMove(const SearchMove& search_move, Helper& helper)
     if (next_sennichite.hasWinner())
       return base_t::winByFoul(next_sennichite.winner());
     assert(next_sennichite.isNormal());
+  }
 
+  if (! move.isPass())
+  {
     // 優越関係確認
     const DominanceCheck::Result has_dominance
       = DominanceCheck::detect(repetition_counter.history(), new_hash);
@@ -110,6 +117,7 @@ searchWithMove(const SearchMove& search_move, Helper& helper)
     if (has_dominance == DominanceCheck::WIN)
       return base_t::winByLoop(P);
   }
+
   // 探索
   int result;
   helper.setResultAddress(&result);
@@ -119,6 +127,9 @@ searchWithMove(const SearchMove& search_move, Helper& helper)
   ApplyMoveOfTurn::doMove(eval, state(), move);
   doUndoMoveOrPass<P,Helper>(new_hash, move, &search_move.record, helper);
   eval = old_eval;
+
+  if (move.isPass())
+    pass_count.dec(P);
 
   // 打歩詰確認
   if (base_t::isWinValue(P, result) && (! move.isPass())
@@ -203,6 +214,10 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
 #endif
   assert(curLimit() < MaxLimit);
   assert(curLimit() >= 0);
+
+  if (pass_count.loopByBothPass())
+    return quiescenceValue<P,Policy>(policy);
+
   int max_val=base_t::minusInfty(P);
   const Player Opponent = PlayerTraits<P>::opponent;
   // 自分の番で相手の王に利きがある => 直前の相手の手が非合法手 => 勝ち
@@ -490,14 +505,7 @@ move_generation_failure:
   }
   else
   {
-    typedef QuiescenceSearch<eval_t> qsearcher_t;
-    qsearcher_t qs(static_cast<SearchStateCore&>(*this), *base_t::table);
-    Move last_move = lastMove();
-    if (last_move.isInvalid())
-      last_move = Move::PASS(alt(P));
-    max_val = qs.template search<P>
-      (policy.window(), eval, last_move);
-    base_t::recorder.addQuiescenceCount(qs.nodeCount());
+    max_val = quiescenceValue<P,Policy>(policy);
   }
   if (record_memorize)
   {
@@ -506,6 +514,21 @@ move_generation_failure:
   }
   assert(eval::isConsistentValue(max_val));
   return max_val;
+}
+
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <osl::Player P, class Policy>
+int osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+quiescenceValue(const Policy& policy)
+{
+  typedef QuiescenceSearch<eval_t> qsearcher_t;
+  qsearcher_t qs(static_cast<SearchStateCore&>(*this), *base_t::table);
+  Move last_move = lastMove();
+  if (last_move.isInvalid())
+    last_move = Move::PASS(alt(P));
+  const int result = qs.template search<P>(policy.window(), eval, last_move);
+  base_t::recorder.addQuiescenceCount(qs.nodeCount());
+  return result;
 }
 
 /* ------------------------------------------------------------------------- */
