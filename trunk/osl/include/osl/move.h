@@ -103,6 +103,10 @@ inline PtypeO getOldPtypeO(Move move){
   return result;
 }
 
+inline Ptype getOldPtype(Move move){
+  return getPtype(getOldPtypeO(move));
+}
+
 inline Ptype getCapturePtype(Move move){
   const Ptype result = static_cast<Ptype>((static_cast<int>(move)>>20)&0xf);
   move_assert(isValid(result));
