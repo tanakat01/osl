@@ -300,8 +300,19 @@ namespace osl {
       mask1|=mask1>>8;
       const PieceMask& onBoardMask=getOnBoardMask(player);
       mask1&=onBoardMask.getMask(1);
+#if 0
       /** 短い利きだけで複数の利きを作ることはできない */
       if(mask1==0) return false;
+#else
+      /** というのは, 王手の時にのみ言えること */
+      if(mask1==0){
+	unsigned int mask0=effect.getMask(0);
+	mask0&=onBoardMask.getMask(0);
+	if(mask0==0) return false;
+	int num=bsf(mask0);
+	return mask0!=(1u<<num);
+      }
+#endif
       int num=bsf(mask1);
       if(mask1!=(1u<<num)) return true;
       unsigned int mask0=effect.getMask(0);

@@ -6,8 +6,19 @@
 #include "osl/numEffectState.h"
 typedef osl::NumEffectState state_t;
 #else
-
+#if 1
+#include "osl/nullBoardEffect.h"
+typedef osl::NullBoardEffect<osl::BitSimpleState> state_t;
+#else
+#include "osl/rotBitmapEffect.h"
+typedef osl::RotBitmapEffect<osl::BitSimpleState> state_t;
 #endif
+#endif
+
+
+#include "osl/pieceVector.h"
+#include "osl/storePieceVector.h"
+
 #include <iomanip>
 #include <fstream>
 #include <vector>
@@ -18,22 +29,47 @@ typedef osl::NumEffectState state_t;
 class effectTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE( effectTest );
   CPPUNIT_TEST( testMove );
-  CPPUNIT_TEST( testCsaFiles );
   CPPUNIT_TEST( testPieceHasEffectTo );
-  CPPUNIT_TEST( testSortedEffect );
+  /*
+   * foreachEffect系 
+   */
+  CPPUNIT_TEST( testForeachEffect );
+  CPPUNIT_TEST( testForeachEffectPtype );
+  CPPUNIT_TEST( testForeachEffectNotBy );
+  CPPUNIT_TEST( testForSortedEffect );
+  /*
+   * hasEffect系
+   */
+  CPPUNIT_TEST( testHasEffectBy );
+  CPPUNIT_TEST( testHasEffectNotBy );
+  CPPUNIT_TEST( testHasMultipleEffectBy );
+  CPPUNIT_TEST( testHasEffectPiece );
   CPPUNIT_TEST( testHasEffectDir );
+  
   CPPUNIT_TEST( testKingCanBeCaptured );
+
+  CPPUNIT_TEST( testCsaFiles );
   CPPUNIT_TEST_SUITE_END();
  private:
   osl::BitSimpleState state;
+  state_t eState;
  public:
   effectTest();
   void testMove();
   void testPieceHasEffectTo();
-  void testCsaFiles();
-  void testSortedEffect();
+
+  void testForeachEffect();
+  void testForeachEffectPtype();
+  void testForeachEffectNotBy();
+  void testForSortedEffect();
+
+  void testHasEffectBy();
+  void testHasEffectNotBy();
+  void testHasMultipleEffectBy();
+  void testHasEffectPiece();
   void testHasEffectDir();
   void testKingCanBeCaptured();
+  void testCsaFiles();
 };
 
 
@@ -41,7 +77,28 @@ CPPUNIT_TEST_SUITE_REGISTRATION(effectTest);
 
 using namespace osl;
 
-effectTest::effectTest(){
+effectTest::effectTest() :
+  state(CsaString(
+"P1-KY-KE *  *  *  *  *  *  * \n"
+"P2 *  *  *  *  *  * -KI-OU * \n"
+"P3 *  * -FU *  * -KI *  *  * \n"
+"P4-FU-HI *  *  *  *  * +GI-KY\n"
+"P5 * -FU+FU * -FU-FU-FU-FU+FU\n"
+"P6+FU *  *  *  *  * +KE *  * \n"
+"P7 * +FU * +FU * +FU+FU+FU-KY\n"
+"P8+KY *  *  *  * +KI+KI *  * \n"
+"P9 * +KE-UM * +KA *  * +KE+OU\n"
+"P-00FU\n"
+"P+00FU\n"
+"P-00FU\n"
+"P-00GI\n"
+"P-00GI\n"
+"P-00GI\n"
+"P-00HI\n"
+"+\n"
+).getInitialState()),eState(state)
+{
+#if 0
   state=CsaString(
 "P1-KY-KE *  *  *  *  *  *  * \n"
 "P2 *  *  *  *  *  * -KI-OU * \n"
@@ -61,67 +118,17 @@ effectTest::effectTest(){
 "P-00HI\n"
 "+\n"
 ).getInitialState();
-  //  std::cout << "MyState" << std::endl;
-  //  std::cout << state;
-  //RotEager<BitSimpleState> r(state);
-  //std::cout << r;
+  eState=state_t(state);
+#endif
 }
 
 
 
 void effectTest::testMove(){
-#if 0
-  NumEffectState eState(state);
-  std::cout << eState;
-  // まずは，simple moveを
-  // 先手玉を動かす
-  eState.doSimpleMove(newPosition(8,9),newPosition(9,8),0);
-  eState.setTurn(alt(eState.getTurn()));
-  CPPUNIT_ASSERT(eState.isConsistent(true));
-
-  // knightをpromote
-  eState.doSimpleMove(newPosition(9,6),newPosition(8,8),0x80000);
-  eState.setTurn(alt(eState.getTurn()));
-  CPPUNIT_ASSERT(eState.isConsistent(true));
-
-  // goldをput
-  eState.doDropMove(newPosition(8,9),GOLD);
-  eState.setTurn(alt(eState.getTurn()));
-  CPPUNIT_ASSERT(eState.isConsistent(true));
-
-  // knightでGOLDを取る
-  eState.doCaptureMove(newPosition(8,8),newPosition(8,9),eState.getPieceAt(newPosition(8,9)),0);
-  eState.setTurn(alt(eState.getTurn()));
-  CPPUNIT_ASSERT(eState.isConsistent(true));
-
-  eState.setTurn(alt(eState.getTurn()));
-  eState.undoCaptureMove(newPosition(8,8),newPosition(8,9),GOLD,0);
-  CPPUNIT_ASSERT(eState.isConsistent(true));
-
-  eState.setTurn(alt(eState.getTurn()));
-  eState.undoDropMove(newPosition(8,9),GOLD);
-  CPPUNIT_ASSERT(eState.isConsistent(true));
-  eState.setTurn(alt(eState.getTurn()));
-
-  eState.undoSimpleMove(newPosition(9,6),newPosition(8,8),0x80000);
-  CPPUNIT_ASSERT(eState.isConsistent(true));
-  eState.setTurn(alt(eState.getTurn()));
-  eState.undoSimpleMove(newPosition(8,9),newPosition(8,8),0);
-  CPPUNIT_ASSERT(eState.isConsistent(true));
-#endif
 }
 
-#if 0
-static int dummy(const BitSimpleState& state){
-  // only for break point
-  RotEager<BitSimpleState> r(state);
-  std::cout << r << std::endl;
-  return 0;
-}
-#endif
 
 void effectTest::testPieceHasEffectTo(){
-  state_t eState(state);
   {
     // (7,9)の馬
     Piece p=eState.getPieceAt(newPosition(7,9));
@@ -141,15 +148,114 @@ void effectTest::testPieceHasEffectTo(){
   }
 }
 
+void effectTest::testForeachEffect(){
+  PieceVector myPieces;
+  StorePieceVector myPiecesStore(&myPieces);
+  {
+    Position to=newPosition(2,8);
+    eState.template forEachEffect<BLACK,StorePieceVector>
+      (to, myPiecesStore);
+    CPPUNIT_ASSERT(myPieces.isMember(eState.getPieceAt(newPosition(1,9))));
+    CPPUNIT_ASSERT(myPieces.isMember(eState.getPieceAt(newPosition(3,8))));
+    CPPUNIT_ASSERT(!myPieces.isMember(eState.getPieceAt(newPosition(2,8))));
+  }
+}
+
+void effectTest::testForeachEffectPtype(){
+  PieceVector myPieces;
+  StorePieceVector myPiecesStore(&myPieces);
+  {
+    Position to=newPosition(2,8);
+    eState.template forEachEffectPtype<BLACK,GOLD,StorePieceVector>
+      (to, myPiecesStore);
+    CPPUNIT_ASSERT(!myPieces.isMember(eState.getPieceAt(newPosition(1,9))));
+    CPPUNIT_ASSERT(myPieces.isMember(eState.getPieceAt(newPosition(3,8))));
+    CPPUNIT_ASSERT(!myPieces.isMember(eState.getPieceAt(newPosition(2,8))));
+  }
+}
+
+void effectTest::testForeachEffectNotBy(){
+  PieceVector myPieces;
+  StorePieceVector myPiecesStore(&myPieces);
+  {
+    Position to=newPosition(2,8);
+    Piece p=eState.getPieceAt(newPosition(1,9));
+    eState.template forEachEffectNotBy<BLACK,StorePieceVector>
+      (to, p, myPiecesStore);
+    CPPUNIT_ASSERT(!myPieces.isMember(eState.getPieceAt(newPosition(1,9))));
+    CPPUNIT_ASSERT(myPieces.isMember(eState.getPieceAt(newPosition(3,8))));
+    CPPUNIT_ASSERT(!myPieces.isMember(eState.getPieceAt(newPosition(2,8))));
+  }
+}
+
+void effectTest::testForSortedEffect(){
+}
+
+void effectTest::testHasEffectBy(){
+  // 7-3 には後手の利きがある．
+  CPPUNIT_ASSERT( (eState.hasEffectBy(WHITE,newPosition(7,3))));
+  // 7-1 には後手の利きがない
+  CPPUNIT_ASSERT( !(eState.hasEffectBy(WHITE,newPosition(7,1))));
+  // 9-5 には先手の利きがある．
+  CPPUNIT_ASSERT( (eState.hasEffectBy(BLACK,newPosition(9,5))));
+  // 9-8 には後手の利きがない
+  CPPUNIT_ASSERT( !(eState.hasEffectBy(BLACK,newPosition(9,8))));
+}
+
+void effectTest::testHasEffectNotBy(){
+  // 9-3 は後手の香車(9-1),桂馬(8-1)の利きがある．
+  CPPUNIT_ASSERT( (eState.hasEffectNotBy(WHITE,eState.getPieceAt(newPosition(9,1)),newPosition(9,3))));
+  // 9-2 は後手の香車(9-1)利きのみ
+  CPPUNIT_ASSERT( !(eState.hasEffectNotBy(WHITE,eState.getPieceAt(newPosition(9,1)),newPosition(9,2))));
+}
+
+void effectTest::testHasMultipleEffectBy(){
+  // 9-3 には後手の利きが複数ある．
+  CPPUNIT_ASSERT( (eState.hasMultipleEffectBy(WHITE,newPosition(9,3))));
+  // 5-7 には後手の利きが複数ない
+  CPPUNIT_ASSERT( !(eState.hasMultipleEffectBy(WHITE,newPosition(5,7))));
+  // 2-8 には先手の利きが複数ある．
+  CPPUNIT_ASSERT( (eState.hasMultipleEffectBy(BLACK,newPosition(2,8))));
+  // 2-3 には先手の利きが複数ない
+  CPPUNIT_ASSERT( !(eState.hasMultipleEffectBy(BLACK,newPosition(2,3))));
+}
+
+void effectTest::testHasEffectPiece(){
+  {
+    Piece p=eState.hasEffectPiece(WHITE,newPosition(5,7));
+    CPPUNIT_ASSERT(p==eState.getPieceAt(newPosition(7,9)));
+  }
+  {
+    // 2,3への利きはどちらでも良し
+    Piece p=eState.hasEffectPiece(WHITE,newPosition(2,3));
+    CPPUNIT_ASSERT(p==eState.getPieceAt(newPosition(2,2)) ||
+		   p==eState.getPieceAt(newPosition(3,2)));
+  }
+  {
+    //利きがない場合は呼んじゃダメ？
+    //    Piece p=eState.hasEffectPiece(WHITE,newPosition(5,9));
+    //    CPPUNIT_ASSERT(p==PIECE_EMPTY);
+  }
+}
+
+void effectTest::testHasEffectDir(){
+  CPPUNIT_ASSERT( (eState.template hasEffectDir<LONG_DR,WHITE>(newPosition(9,7))));
+  CPPUNIT_ASSERT( (eState.template hasEffectDir<LONG_UL,BLACK>(newPosition(7,7))));
+  CPPUNIT_ASSERT( (!eState.template hasEffectDir<LONG_UL,BLACK>(newPosition(4,8))));
+}
+
+
+
+
 static void testFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
   BitSimpleState state=rec.getInitialState();
-  NumEffectState neState(state);
+  state_t neState(state);
 
   std::vector<osl::Move> moves=rec.getMoves();
   
   size_t depth=0;
-  RecursiveDoUndoMove<NumEffectState>
+  RecursiveDoUndoMove<state_t>
     func(neState, &*moves.begin(), &*moves.end(), &depth);
   ApplyMove::doUndoMove(neState, *moves.begin(), func);
   CPPUNIT_ASSERT_EQUAL(moves.size(), depth);
@@ -188,7 +294,7 @@ static void timeMoves(char *msg, State& state,const std::vector<osl::Move>& move
 class MyAction{
   std::vector<Piece> pieces;
 public:
-  void doAction(NumEffectState& state,Piece p,Position pos){
+  void doAction(state_t& state,Piece p,Position pos){
     pieces.push_back(p);
   }
   std::vector<Piece> getPieces() const{
@@ -203,41 +309,14 @@ std::ostream& operator<<(std::ostream& os,MyAction const& a){
   return os << std::endl;
 }
   
-void effectTest::testSortedEffect()
-{
-#if 0
-  コンパイル不能
-  NumEffectState nState(state);
-  MyAction action;
-  nState.forSortedEffect<BLACK,MyAction>( newPosition(3,7) , action);
-  std::vector<Piece> pieces=action.getPieces();
-  CPPUNIT_ASSERT( pieces.size() == 4 ||
-		  (std::cout << action << std::endl,0)
-		  );
-  CPPUNIT_ASSERT( pieces[0] == nState.getPieceAt(newPosition(2,9)));
-  CPPUNIT_ASSERT( (pieces[1] == nState.getPieceAt(newPosition(3,8))&&
-		   pieces[2] == nState.getPieceAt(newPosition(4,8))) ||
-		  (pieces[1] == nState.getPieceAt(newPosition(4,8))&&
-		   pieces[2] == nState.getPieceAt(newPosition(3,8))));
-  CPPUNIT_ASSERT( pieces[3] == nState.getPieceAt(newPosition(5,9)));
-#endif
-}
-
-void effectTest::testHasEffectDir(){
-  NumEffectState neState(state);
-  CPPUNIT_ASSERT( (neState.template hasEffectDir<LONG_DR,WHITE>(newPosition(9,7))));
-  CPPUNIT_ASSERT( (neState.template hasEffectDir<LONG_UL,BLACK>(newPosition(7,7))));
-  CPPUNIT_ASSERT( (!neState.template hasEffectDir<LONG_UL,BLACK>(newPosition(4,8))));
-}
-
 template <Player P>
-bool kingCanBeCaptured(NumEffectState& s)
+bool kingCanBeCaptured(state_t& s)
 {
   const int kingIndex=ptypeTable.getKingIndex(P);
   const Position kingPosition=getPosition(s.getPieceOf(kingIndex));
   return s.hasEffectBy(PlayerTraits<P>::opponent, kingPosition);
 }
-bool kingCanBeCaptured(Player P, NumEffectState& s)
+bool kingCanBeCaptured(Player P, state_t& s)
 {
   if (P==BLACK)
     return kingCanBeCaptured<BLACK>(s);
@@ -261,7 +340,7 @@ void effectTest::testKingCanBeCaptured()
     "P-00KI00KY00FU00FU\n"
     "P-00AL\n"
     "+\n").getInitialState();
-  NumEffectState neState(state);
+  state_t neState(state);
   CPPUNIT_ASSERT(! kingCanBeCaptured(BLACK,neState));
   CPPUNIT_ASSERT(! kingCanBeCaptured(WHITE,neState));
   neState.doMove(newMove(newPosition(8,1),newPosition(7,1),PPAWN,PTYPE_EMPTY,false,BLACK));

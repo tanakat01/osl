@@ -208,6 +208,19 @@ namespace osl {
     if(player==BLACK) return canPromotePosition<BLACK>(pos);
     else return canPromotePosition<WHITE>(pos);
   }
+
+  /**
+   * まだ使っていない
+   */
+  template<Player P>
+  inline int yForBlack(int y);
+
+  template<>
+  inline int yForBlack<BLACK>(int y){return y;}
+
+  template<>
+  inline int yForBlack<WHITE>(int y){return 10-y;}
+
   
   std::ostream& operator<<(std::ostream&,const Offset);
   std::ostream& operator<<(std::ostream&,const Position);
