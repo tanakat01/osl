@@ -16,11 +16,20 @@ namespace osl
     void setLogProb(int l)  { logProb=l; }
     /** 
      * logProb を数字上最低 l にする
-     * 確率でいうと，高すぎる確率の場合，l に補正する
+     * 確率としては，高すぎる確率の場合，l に補正する
      */
     void setLogProbAtLeast(int l)  
     { 
       if (logProb < l)
+	setLogProb(l);
+    }
+    /** 
+     * logProb を数字上最高 l にする
+     * 確率としては，低すぎる確率の場合，l に補正する
+     */
+    void setLogProbAtMost(int l)  
+    { 
+      if (logProb > l)
 	setLogProb(l);
     }
 
