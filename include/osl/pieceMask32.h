@@ -74,7 +74,7 @@ namespace osl
     }
     int countBit() const 
     {
-      return osl::countBit(mask[0]) + osl::countBit2(mask[1]);
+      return osl::countBit(mask[0]) + osl::countBit(mask[1]);
     }
   };
 } // namespace osl
