@@ -55,6 +55,10 @@ inline int getPromoteMask(Move move){
   return (static_cast<int>(move)&(1<<19));
 }
 
+  inline int promoteMask(bool isPromote){
+    return isPromote<<19;
+  }
+
 inline bool isPromote(Move move){
   return (static_cast<int>(move)&(1<<19))!=0;
 }
