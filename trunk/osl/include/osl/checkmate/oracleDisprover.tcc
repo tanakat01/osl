@@ -97,7 +97,8 @@ proofNoCheckmate(State& state, DisproofOracleAttack<P> oracle, int distance)
     CheckTableUtil::allocateRecord(record, table, state.getHash(), root);
   }
 
-  if (! isFinal(record->proofDisProof))
+  if ((! isFinal(record->proofDisProof))
+      && (! oracle.guide->finalByLoopToDominance))
   {
     const bool visitedBeforeAttack = record->isVisited;
     CheckMateRecorder::setNextMove(0);
@@ -140,7 +141,8 @@ proofEscape(State& state, DisproofOracleDefense<P> oracle,
     CheckTableUtil::allocateRecord(record, table, state.getHash(), root);
   }
 
-  if (! isFinal(record->proofDisProof))
+  if ((! isFinal(record->proofDisProof))
+      && (! oracle.guide->finalByLoopToDominance))
   {
     const bool visitedBeforeDefense = record->isVisited;
     CheckMateRecorder::setNextMove(0);
@@ -196,6 +198,7 @@ attack(CheckHashRecord *record, DisproofOracleAttack<P> oracle)
     }
   }
   record->proofDisProof = makeProofDisProof(1, record->moves.size());
+  record->filter = MoveFilter(); // danger?
 examine_moves:
   for (CheckMoveList::iterator p=record->moves.begin(); 
        p!=record->moves.end(); ++p)
@@ -214,7 +217,8 @@ examine_moves:
       record->addToSolvedInAttack(*p, LoopDetection);
       continue;
     }
-    if (! isFinal(p->record->proofDisProof))
+    if ((! isFinal(p->record->proofDisProof))
+	&& (! oracle.guide->finalByLoopToDominance))
     {
       DisproofOracleDefense<P> newOracle = oracle.expandOracle(p->move);
       if (! newOracle.isValid())
@@ -245,12 +249,12 @@ examine_moves:
   if ((record->bestResultInSolved == PawnCheckMate)
       && (! record->filter.isTarget(MoveFlags::NoPromote)))
   {
-    record->filter.addTarget(MoveFlags::NoPromote);
     if (! oracle.guide->filter.isTarget(MoveFlags::NoPromote))
     {
       CheckMateRecorder::setLeaveReason("NoPromote in oracle");
       return;
     }
+    record->filter.addTarget(MoveFlags::NoPromote);
     goto examine_moves;
   }
   if (! record->filter.isTarget(MoveFlags::Upward))
@@ -398,7 +402,8 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
   }
 
   const ProofDisProof& pdp = record->getBestMove()->record->proofDisProof;
-  if (! isFinal(pdp))
+  if ((! isFinal(pdp))
+      && (! oracle.guide->finalByLoopToDominance))
   {
     DisproofOracleAttack<P> newOracle = oracle.expandOracle();
     if (newOracle.isValid())

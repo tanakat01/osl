@@ -46,7 +46,7 @@ static bool isCheckMate(const char *org, const char *similar)
   SimpleState state=CsaString(org).getInitialState();
   HashEffectState hState(state);
 
-  const size_t limit = 100000;
+  const size_t limit = 400000;
   DualCheckMateSearcher<HashEffectState> checker(limit, isShortTest);
   CheckHashTable& table = checker.getTable(state.getTurn());
   Move checkMove;

@@ -268,11 +268,16 @@ namespace osl
       if ((! isProof)
 	  && (record->proofDisProof == LoopDetection))
       {
+	if (record->finalByLoopToDominance)
+	{
+	  if (writer)
+	    writer->writeln("loopToDominance");
+	  return;
+	}
 	assert(record->bestMove);
 	assert(record->bestMove->record);
-	if (record->bestMove->record 
-	    || (checkAnalyzeStack.find(record->bestMove->record)
-		!= checkAnalyzeStack.end()))
+	if (checkAnalyzeStack.find(record->bestMove->record)
+	    != checkAnalyzeStack.end())
 	{
 	  if (writer)
 	    writer->writeln("loop detection");

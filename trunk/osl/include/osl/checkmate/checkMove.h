@@ -66,7 +66,6 @@ namespace osl
     std::ostream& operator<<(std::ostream& os, MoveFilter);
     /** 
      * 詰将棋で使う指手
-     * TODO: cost は [-8:8] くらいで充分なので圧縮する?
      */
     struct CheckMove
     {

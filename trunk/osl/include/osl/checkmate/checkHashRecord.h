@@ -63,6 +63,8 @@ namespace osl
       bool useMaxInsteadOfSum;
       /** 探索中に書き換えられる */
       bool isVisited;
+      /** 同じ盤面で，駒の損得がある局面へのループの発見による打切 */
+      bool finalByLoopToDominance;
       /** proofDisProof の初期値. 優越関係が見つかったら上書きされる */
       static ProofDisProof initialProofDisProof() 
       {
@@ -73,7 +75,7 @@ namespace osl
 	  bestMove(0), parent(0), finalByDominance(0), sameBoards(0),
 	  proofSimulation(0), disproofSimulation(0),
 	  distance(0), isConfluence(false),
-	  useMaxInsteadOfSum(false), isVisited(false)
+	  useMaxInsteadOfSum(false), isVisited(false), finalByLoopToDominance(false)
       {
       }
       ~CheckHashRecord();
