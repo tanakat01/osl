@@ -96,7 +96,6 @@ selectMove(Player turn, bool verbose, int randomness) const
   assert(randomness >= 0);
   if (randomness < 0)
     randomness = 0;
-  boost::uniform_int<boost::mt11213b> random(generator, 0, randomness);
 
   int maxWin = -1, maxIndex = -1;
   vector<OBMove> moves = book.getMoves(stateIndex);
@@ -105,8 +104,8 @@ selectMove(Player turn, bool verbose, int randomness) const
   {
     Move move=moves[index].getMove();
     const int curIndex = moves[index].getStateIndex();
-    const int winNum = book.getWinCount(curIndex) + random();
-    const int loseNum = book.getLoseCount(curIndex) + random();
+    const int winNum = book.getWinCount(curIndex) + (generator() % randomness);
+    const int loseNum = book.getLoseCount(curIndex) + (generator() % randomness);
     if (verbose)
       std::cerr << move << "," << winNum << "/" << loseNum << std::endl;
     if (turn == BLACK) 
