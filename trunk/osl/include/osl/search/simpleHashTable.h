@@ -12,7 +12,7 @@ namespace osl
     struct SimpleHashRecord;
 
     /**
-     * 基本的な hash table
+     * 基本的な hash table.
      * とりあえず g++ (SGI STL) の hash_map を使って実装
      *
      * 機能:
