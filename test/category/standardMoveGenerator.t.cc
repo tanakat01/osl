@@ -100,7 +100,7 @@ void StandardMoveGeneratorTest::testNotEscapeCut()
 		       PTYPE_EMPTY,true,BLACK));
   CategoryEnv env(&state, 2000, &history);
   CategoryListUtil::gatherAllMoves<StandardMoveGenerator>(env, allMoves);
-  CPPUNIT_ASSERT_EQUAL((size_t)100, allMoves.size());
+  CPPUNIT_ASSERT_EQUAL((size_t)101, allMoves.size()); // 100+pass
 }
 
 static void testFile(std::string const& fileName)
@@ -125,6 +125,8 @@ static void testFile(std::string const& fileName)
       CategoryListUtil::gatherAllMoves<StandardMoveGenerator>(env, allMoves);
       for (MoveLogProbSet::const_iterator p=allMoves.begin(); p!=allMoves.end(); ++p)
       {
+	if (p->getMove().isPass())
+	  continue;
 	CPPUNIT_ASSERT(p->getMove().isValid());
 	CPPUNIT_ASSERT(state.isValidMove(p->getMove()));
       }

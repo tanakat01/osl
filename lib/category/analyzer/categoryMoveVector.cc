@@ -81,6 +81,11 @@ CategoryMoveVector::generateAndSetDetailed(const CategoryEnv& env)
   for (const_iterator p=rough.begin(); p!=rough.end(); ++p)
   {
     const std::string category = p->category;
+    if (category == "Pass")	// FIXME
+    {
+      push_front(CategoryMoves(p->moves, category));
+      continue;
+    }
     for (MoveLogProbVector::const_iterator q=p->moves.begin();
 	 q!=p->moves.end(); ++q)
     {

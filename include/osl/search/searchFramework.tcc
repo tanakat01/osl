@@ -259,7 +259,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     best_move_in_table = record->bestMove();
   }
 
-  const bool is_king_is_check = EffectUtil::isKingInCheck(P, state());
+  const bool is_king_in_check = EffectUtil::isKingInCheck(P, state());
   /** 詰将棋に渡す深さ root の下だけ大きめに．あまり深い時はoracle だけ */
   int checkmate_limit = 1;
   best_move = SearchMove();	// invalidate
@@ -298,7 +298,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   }
 
   // killer move を試す
-  if (! is_king_is_check)
+  if (! is_king_in_check)
   {
     MoveLogProb killerMove = killer_moves[curDepth()];
     if (killerMove.validMove())
@@ -376,7 +376,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   }
 checkmate_done:
   // 詰めろを考える
-  if ((! is_king_is_check)
+  if ((! is_king_in_check)
       && (! (record && record->threatmate.isThreatmate()))
       && tryThreatmate())
   {
@@ -434,9 +434,9 @@ checkmate_done:
       goto register_table;
     }
   }
+#if 0
   // PASS を試す
-#if 1
-  if ((! is_king_is_check) 
+  if ((! is_king_in_check) 
       && (! record->threatmate.maybeThreatmate())
       && (! lastMove().isPass()))
   {
@@ -456,7 +456,8 @@ checkmate_done:
 #endif
   // カテゴリを順に試す
   {
-    const category::CategoryEnv env(&state(), curLimit(), &history());
+    const category::CategoryEnv env(&state(), curLimit(), &history(),
+				    record);
     bool cut_occurred;
     category::CategoryFlags& category_cache = 
       record->prepareGenerate(curLimit(), ReSearchLimitMargin);

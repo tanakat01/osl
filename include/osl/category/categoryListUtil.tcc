@@ -31,7 +31,7 @@ namespace osl
 	{
 	  using namespace osl::move_classifier;
 	  const Move m = p->getMove();
-	  if (m.isDrop()
+	  if (m.isPass() || m.isDrop()
 	      || PlayerMoveAdaptor<SafeMove>::isMember(state, m))
 	  {
 	    out->assignIfBetter(*p);
