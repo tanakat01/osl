@@ -25,7 +25,7 @@ PROF = -Wall -Werror $(CXXOPTFLAGS) $(CPUOPTION) -finline-limit=1200 -DNDEBUG -p
 endif
 endif
 CXXFLAGS = -DPPAIRFILE=\"$(OSL_DATADIR)sibling.pair\" -DCSAFILES=\"$(CSAFILES)\" \
-	-DOSL_DATADIR=\"$(OSL_DATADIR)\" $(PROF) $(GCH_INCLUDES) $(INCLUDES)
+	-DOSL_DATADIR=\"$(OSL_DATADIR)\" $(PROF) $(GCH_INCLUDES) $(INCLUDES) -DUSE_NEW_GENERATOR
 
 all : 
 	$(MAKE) update-lib
@@ -61,7 +61,7 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 RECORD_OBJS = csa.t.o record.t.o kisen.t.o psn.t.o kanjiPrint.t.o 
 MOVE_GENERATOR_OBJS = allMoves.t.o addEffect.t.o capture.t.o \
   escapeMoves.t.o promote.t.o kingWalk.t.o dropAroundKing8.t.o \
-  openKingRoad.t.o captureEffectToAroundKing8.t.o
+  openKingRoad.t.o captureEffectToAroundKing8.t.o safeDropMajorPiece.t.o
 MOVE_CLASSIFIER_OBJS = check.t.o kingOpenMove.t.o safeMove.t.o \
 	pawnDropCheckmate.t.o attackDefenceAroundKing.t.o blockLongEffect.t.o
 MOVE_ORDER_OBJS = promotion.t.o cheapPtype.t.o captureSort.t.o \
