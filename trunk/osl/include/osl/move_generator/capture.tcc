@@ -6,7 +6,7 @@
 #include "osl/move_generator/capture.h"
 #include "osl/effect_action/alwaysMove.h"
 #include "osl/player.h"
-#include <iostream>
+
 namespace osl
 {
   namespace move_generator
