@@ -237,29 +237,33 @@ void osl::search::analyzer::
 TableAnalyzer::examineTopLevel(HashEffectState& state, int numBestMoves) const
 {
   os << "analysis of root node\n";
-  const MoveLogProb bestMove = TA::getBestMove(table, state);
-  MoveVector moves;
+  const SimpleHashRecord *record = table.find(state.getHash());
+  if (record && record->lowerLimit == SearchTable::CheckMateSpecialDepth)
   {
-    move_action::Store store(moves);
-    move_generator::AllMoves<NumEffectState, move_action::Store>::
-      generateMoves(state.getTurn(),state,store);
-  }
-  if (bestMove.getLogProb() == SearchTable::CheckMateSpecialDepth)
-  {
-    if (bestMove.getMove())
-      os << "win by checkmate " << bestMove.getMove() << "\n";
+    if (record->bestMove.getMove())
+      os << "win by checkmate " << record->bestMove.getMove() << "\n";
     else
       os << "lose by checkmate\n";
   }
-  else if (state.getTurn() == BLACK)
-  {
-    TA::TopLevelAnalyzer<BLACK> helper(&table, numBestMoves, os);
-    helper.examineAll(state, moves, bestMove.getMove());
-  }
   else
   {
-    TA::TopLevelAnalyzer<WHITE> helper(&table, numBestMoves, os);
-    helper.examineAll(state, moves, bestMove.getMove());
+    const MoveLogProb bestMove = TA::getBestMove(table, state);
+    MoveVector moves;
+    {
+      move_action::Store store(moves);
+      move_generator::AllMoves<NumEffectState, move_action::Store>::
+	generateMoves(state.getTurn(),state,store);
+    }
+    if (state.getTurn() == BLACK)
+    {
+      TA::TopLevelAnalyzer<BLACK> helper(&table, numBestMoves, os);
+      helper.examineAll(state, moves, bestMove.getMove());
+    }
+    else
+    {
+      TA::TopLevelAnalyzer<WHITE> helper(&table, numBestMoves, os);
+      helper.examineAll(state, moves, bestMove.getMove());
+    }
   }
 }
 void osl::search::analyzer::
