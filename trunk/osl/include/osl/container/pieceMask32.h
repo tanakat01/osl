@@ -39,6 +39,18 @@ namespace osl
       mask[1] ^= o.mask[1];
       return *this;
     }
+    PieceMask32& operator-=(const PieceMask32& o)
+    {
+      mask[0] -= o.mask[0];
+      mask[1] -= o.mask[1];
+      return *this;
+    }
+    PieceMask32& operator+=(const PieceMask32& o)
+    {
+      mask[0] += o.mask[0];
+      mask[1] += o.mask[1];
+      return *this;
+    }
     void resetAll()
     {
       mask[0]=mask[1]=misc::Mask32::makeDirect(0u);

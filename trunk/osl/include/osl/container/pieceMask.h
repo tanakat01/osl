@@ -49,6 +49,9 @@ namespace osl
     void xorMask(int index,mask_t val) {
       writableMask(index)^=val;
     }
+    void orMask(int index,mask_t val) {
+      writableMask(index)|=val;
+    }
     bool test(int num) const {
       return (getMaskNum(num)&numToMask(num)).any();
     }

@@ -327,7 +327,7 @@ namespace osl
        * @param setPiece(template) - attackPieceに値を入れるかどうか
        * safeMove::isSafeMoveと共有できるところ多そう
        */
-      template<Player P,bool setPiece>
+      template<Player P,bool setPieceP>
       bool lastMoveIsOpenCheck(Position from,Position kingPosition,Piece &attackPiece) const{
 	if (from.isPieceStand()) 
 	  return false;
@@ -337,12 +337,12 @@ namespace osl
 	  return false;
 	Piece p;
 	Position pos;
-	for (pos=from+offset;isEmpty(p=getPieceAt(pos));pos+=offset)
+	for (pos=from+offset;(p=getPieceAt(pos)).isEmpty();pos+=offset)
 	  ;
 	if (p.isOnBoardByOwner<PlayerTraits<P>::opponent>() 
 	    && Ptype_Table.getEffect(p.ptypeO(),pos,kingPosition).hasEffect())
 	{
-	  if (setPiece) attackPiece=p;
+	  if (setPieceP) attackPiece=p;
 	  return true;
 	}
 	return false;

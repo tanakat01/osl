@@ -14,100 +14,104 @@
  * @param pos - 変化する位置
  */
 template<class State>
+template<osl::effect::NumBitmapEffect::Op OP>
 void osl::effect::
-NumSimpleEffectTable<State>::xorBlockAt(const State& state,Position pos)
+NumSimpleEffectTable<State>::doBlockAt(const State& state,Position pos)
 {
   mask_t mask1 =((effects[pos.index()].getMask(1))
 		 & NumSimpleEffectUtil::longEffectMask());
   while (mask1.any()){
     int num=mask1.takeOneBit()+NumSimpleEffectUtil::longToNumOffset;
+    assert(32<=num && num<=39);
     Piece p1=state.getPieceOf(num);
     //	Player pl1=p1.owner();
     assert(p1.ptype()!=PPAWN);
     Position pos1=p1.position();
     Offset offset0=Board_Table.getShortOffset(Offset32(pos,pos1));
     assert(! offset0.zero());
-    mask_t mask4Long=NumSimpleEffectUtil::makeLongMask(num);
+    NumBitmapEffect effect=NumSimpleEffectUtil::makeLongEffect(p1.owner(),num);
     Position pos2=pos+offset0;
-    effects[pos2.index()].xorMask(1,mask4Long);
+    effects[pos2.index()].template opEqual<OP>(effect);
     for(;;){
       if (! state.getPieceAt(pos2).isEmpty()) break;
       pos2+=offset0;
-      effects[pos2.index()].xorMask(1,mask4Long);
+      effects[pos2.index()].template opEqual<OP>(effect);
     }
   }
 }
 template<class State>
+template<osl::effect::NumBitmapEffect::Op OP>
 void  osl::effect::
-NumSimpleEffectTable<State>::xorEffect(const State& state,PtypeO ptypeo,Position pos,int num)
+NumSimpleEffectTable<State>::doEffect(const State& state,PtypeO ptypeo,Position pos,int num)
 {
   switch(ptypeo){
-  case NEW_PTYPEO(WHITE,PAWN): xorEffectBy<WHITE,PAWN>(state,pos,num); break;
-  case NEW_PTYPEO(WHITE,LANCE): xorEffectBy<WHITE,LANCE>(state,pos,num); break;
-  case NEW_PTYPEO(WHITE,KNIGHT): xorEffectBy<WHITE,KNIGHT>(state,pos,num); break;
-  case NEW_PTYPEO(WHITE,SILVER): xorEffectBy<WHITE,SILVER>(state,pos,num); break;
+  case NEW_PTYPEO(WHITE,PAWN): doEffectBy<WHITE,PAWN,OP>(state,pos,num); break;
+  case NEW_PTYPEO(WHITE,LANCE): doEffectBy<WHITE,LANCE,OP>(state,pos,num); break;
+  case NEW_PTYPEO(WHITE,KNIGHT): doEffectBy<WHITE,KNIGHT,OP>(state,pos,num); break;
+  case NEW_PTYPEO(WHITE,SILVER): doEffectBy<WHITE,SILVER,OP>(state,pos,num); break;
   case NEW_PTYPEO(WHITE,PPAWN):
   case NEW_PTYPEO(WHITE,PLANCE):
   case NEW_PTYPEO(WHITE,PKNIGHT):
   case NEW_PTYPEO(WHITE,PSILVER):
-  case NEW_PTYPEO(WHITE,GOLD): xorEffectBy<WHITE,GOLD>(state,pos,num); break;
-  case NEW_PTYPEO(WHITE,BISHOP): xorEffectBy<WHITE,BISHOP>(state,pos,num); break;
-  case NEW_PTYPEO(WHITE,PBISHOP): xorEffectBy<WHITE,PBISHOP>(state,pos,num); break;
-  case NEW_PTYPEO(WHITE,ROOK): xorEffectBy<WHITE,ROOK>(state,pos,num); break;
-  case NEW_PTYPEO(WHITE,PROOK): xorEffectBy<WHITE,PROOK>(state,pos,num); break;
-  case NEW_PTYPEO(WHITE,KING): xorEffectBy<WHITE,KING>(state,pos,num); break;
-  case NEW_PTYPEO(BLACK,PAWN): xorEffectBy<BLACK,PAWN>(state,pos,num); break;
-  case NEW_PTYPEO(BLACK,LANCE): xorEffectBy<BLACK,LANCE>(state,pos,num); break;
-  case NEW_PTYPEO(BLACK,KNIGHT): xorEffectBy<BLACK,KNIGHT>(state,pos,num); break;
-  case NEW_PTYPEO(BLACK,SILVER): xorEffectBy<BLACK,SILVER>(state,pos,num); break;
+  case NEW_PTYPEO(WHITE,GOLD): doEffectBy<WHITE,GOLD,OP>(state,pos,num); break;
+  case NEW_PTYPEO(WHITE,BISHOP): doEffectBy<WHITE,BISHOP,OP>(state,pos,num); break;
+  case NEW_PTYPEO(WHITE,PBISHOP): doEffectBy<WHITE,PBISHOP,OP>(state,pos,num); break;
+  case NEW_PTYPEO(WHITE,ROOK): doEffectBy<WHITE,ROOK,OP>(state,pos,num); break;
+  case NEW_PTYPEO(WHITE,PROOK): doEffectBy<WHITE,PROOK,OP>(state,pos,num); break;
+  case NEW_PTYPEO(WHITE,KING): doEffectBy<WHITE,KING,OP>(state,pos,num); break;
+  case NEW_PTYPEO(BLACK,PAWN): doEffectBy<BLACK,PAWN,OP>(state,pos,num); break;
+  case NEW_PTYPEO(BLACK,LANCE): doEffectBy<BLACK,LANCE,OP>(state,pos,num); break;
+  case NEW_PTYPEO(BLACK,KNIGHT): doEffectBy<BLACK,KNIGHT,OP>(state,pos,num); break;
+  case NEW_PTYPEO(BLACK,SILVER): doEffectBy<BLACK,SILVER,OP>(state,pos,num); break;
   case NEW_PTYPEO(BLACK,PPAWN):
   case NEW_PTYPEO(BLACK,PLANCE):
   case NEW_PTYPEO(BLACK,PKNIGHT):
   case NEW_PTYPEO(BLACK,PSILVER):
-  case NEW_PTYPEO(BLACK,GOLD): xorEffectBy<BLACK,GOLD>(state,pos,num); break;
-  case NEW_PTYPEO(BLACK,BISHOP): xorEffectBy<BLACK,BISHOP>(state,pos,num); break;
-  case NEW_PTYPEO(BLACK,PBISHOP): xorEffectBy<BLACK,PBISHOP>(state,pos,num); break;
-  case NEW_PTYPEO(BLACK,ROOK): xorEffectBy<BLACK,ROOK>(state,pos,num); break;
-  case NEW_PTYPEO(BLACK,PROOK): xorEffectBy<BLACK,PROOK>(state,pos,num); break;
-  case NEW_PTYPEO(BLACK,KING): xorEffectBy<BLACK,KING>(state,pos,num); break;
+  case NEW_PTYPEO(BLACK,GOLD): doEffectBy<BLACK,GOLD,OP>(state,pos,num); break;
+  case NEW_PTYPEO(BLACK,BISHOP): doEffectBy<BLACK,BISHOP,OP>(state,pos,num); break;
+  case NEW_PTYPEO(BLACK,PBISHOP): doEffectBy<BLACK,PBISHOP,OP>(state,pos,num); break;
+  case NEW_PTYPEO(BLACK,ROOK): doEffectBy<BLACK,ROOK,OP>(state,pos,num); break;
+  case NEW_PTYPEO(BLACK,PROOK): doEffectBy<BLACK,PROOK,OP>(state,pos,num); break;
+  case NEW_PTYPEO(BLACK,KING): doEffectBy<BLACK,KING,OP>(state,pos,num); break;
   default: assert(0);
   }
   return;
 }
 
 template<class State>
-template<osl::Player P, osl::Ptype T>
+template<osl::Player P, osl::Ptype T, osl::effect::NumBitmapEffect::Op OP>
 void  osl::effect::
-NumSimpleEffectTable<State>::xorEffectBy(const State& state,Position pos,int num)
+NumSimpleEffectTable<State>::doEffectBy(const State& state,Position pos,int num)
 {
-  xorEffectShort<P,T,UL>(pos,num);
-  xorEffectShort<P,T,U>(pos,num);
-  xorEffectShort<P,T,UR>(pos,num);
-  xorEffectShort<P,T,L>(pos,num);
-  xorEffectShort<P,T,R>(pos,num);
-  xorEffectShort<P,T,DL>(pos,num);
-  xorEffectShort<P,T,D>(pos,num);
-  xorEffectShort<P,T,DR>(pos,num);
-  xorEffectShort<P,T,UUL>(pos,num);
-  xorEffectShort<P,T,UUR>(pos,num);
-  xorEffectLong<P,T,LONG_UL>(state,pos,num);
-  xorEffectLong<P,T,LONG_U>(state,pos,num);
-  xorEffectLong<P,T,LONG_UR>(state,pos,num);
-  xorEffectLong<P,T,LONG_L>(state,pos,num);
-  xorEffectLong<P,T,LONG_R>(state,pos,num);
-  xorEffectLong<P,T,LONG_DL>(state,pos,num);
-  xorEffectLong<P,T,LONG_D>(state,pos,num);
-  xorEffectLong<P,T,LONG_DR>(state,pos,num);
+  doEffectShort<P,T,UL,OP>(pos,num);
+  doEffectShort<P,T,U,OP>(pos,num);
+  doEffectShort<P,T,UR,OP>(pos,num);
+  doEffectShort<P,T,L,OP>(pos,num);
+  doEffectShort<P,T,R,OP>(pos,num);
+  doEffectShort<P,T,DL,OP>(pos,num);
+  doEffectShort<P,T,D,OP>(pos,num);
+  doEffectShort<P,T,DR,OP>(pos,num);
+  doEffectShort<P,T,UUL,OP>(pos,num);
+  doEffectShort<P,T,UUR,OP>(pos,num);
+  doEffectLong<P,T,LONG_UL,OP>(state,pos,num);
+  doEffectLong<P,T,LONG_U,OP>(state,pos,num);
+  doEffectLong<P,T,LONG_UR,OP>(state,pos,num);
+  doEffectLong<P,T,LONG_L,OP>(state,pos,num);
+  doEffectLong<P,T,LONG_R,OP>(state,pos,num);
+  doEffectLong<P,T,LONG_DL,OP>(state,pos,num);
+  doEffectLong<P,T,LONG_D,OP>(state,pos,num);
+  doEffectLong<P,T,LONG_DR,OP>(state,pos,num);
 }
 
 template<class State>
 void osl::effect::
 NumSimpleEffectTable<State>::init(const State& state)
 {
-  std::fill(effects.begin(), effects.end(), NumBitmapEffect());
+  std::fill(effects.begin(), effects.end(),NumBitmapEffect());
   for(int num=0;num<40;num++){
     if (state.isOnBoard(num)){
-      xorEffect(state,state.getPieceOf(num));
+      Piece p=state.getPieceOf(num);
+      doEffect<NumBitmapEffect::Add>(state,p);
     }
   }
 }
