@@ -25,7 +25,8 @@ namespace osl
     public:
       SafeFilter(const State& s, OrigAction & action) 
 	: state(s), action(action) {
-	assert((!state.template 
+	assert((isOffBoard(state.template getKingPosition<P>()) ||
+		!state.template 
 		hasEffectBy<PlayerTraits<P>::opponent>(state.template
 						       getKingPosition<P>()))
 	       || (state.dump(), 0));
