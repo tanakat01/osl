@@ -7,6 +7,7 @@
 #include "osl/search/nullWindowSearch.tcc"
 #include "osl/search/simpleHashTable.h"
 #include "osl/eval/ppair/piecePairPieceEval.h"
+#include "osl/eval/compositEval.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/category/standardMoveGenerator.h"
 
@@ -50,6 +51,31 @@ const osl::Move osl::game_playing::
 PairMtdfPlayer::selectBestMove(const GameState& gs, int seconds)
 {
   typedef MTDF<eval::PiecePairPieceEval,StandardMoveGenerator,
+    SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
+
+  setUpTable(gs, mtdf_t::winValue(BLACK), 0, mtdf_t::winValue(WHITE));
+
+  mtdf_t searcher(gs.state(), *table_ptr, *recorder_ptr);
+  return searchWithTotalTimeLeft(gs, searcher, seconds);
+}
+
+/* ------------------------------------------------------------------------- */
+
+osl::game_playing::
+CompositMtdfPlayer::CompositMtdfPlayer()
+{
+}
+
+osl::game_playing::
+CompositMtdfPlayer::~CompositMtdfPlayer()
+{
+}
+
+
+const osl::Move osl::game_playing::
+CompositMtdfPlayer::selectBestMove(const GameState& gs, int seconds)
+{
+  typedef MTDF<eval::CompositEval,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
 
   setUpTable(gs, mtdf_t::winValue(BLACK), 0, mtdf_t::winValue(WHITE));
