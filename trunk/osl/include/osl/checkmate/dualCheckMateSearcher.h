@@ -150,7 +150,7 @@ namespace osl
 	}
 #endif
 	const ProofDisProof proofDisProof = searcher.template 
-	  hasEscapeMove<attacker>(state, nodeLimit, MOVE_INVALID);
+	  hasEscapeMove<attacker>(state, nodeLimit, lastMove);
 	if (isCheckmateSuccess(proofDisProof))
 	{
 	  ++proofBySearch;

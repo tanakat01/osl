@@ -15,17 +15,42 @@ class dualCheckMateSearcherTest : public CppUnit::TestFixture {
   CPPUNIT_TEST(testCheck);
   CPPUNIT_TEST(testInfty);
   CPPUNIT_TEST(testInfty2);
+  CPPUNIT_TEST(testPawnCheckMate);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testCheck();
   void testInfty();
   void testInfty2();
+  void testPawnCheckMate();
 };
 CPPUNIT_TEST_SUITE_REGISTRATION(dualCheckMateSearcherTest);
 
 using namespace osl;
 using namespace osl::checkmate;
 extern bool isShortTest;
+
+void dualCheckMateSearcherTest::testPawnCheckMate()
+{
+  // 逃げられないので打歩詰 (bug 33)
+  SimpleState stateNoEscape=CsaString(
+    "P1 *  *  *  *  *  *  * -KE-KY\n"
+    "P2 *  *  *  *  *  *  * -OU-KE\n"
+    "P3 *  *  *  *  *  *  * +FU-FU\n"
+    "P4 *  *  *  *  *  * +RY *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "-\n").getInitialState();
+  HashEffectState hStateNoEscape(stateNoEscape);
+  const Move lastMove = newDrop(newPosition(2,3), PAWN, BLACK);
+  DualCheckMateSearcher<HashEffectState> checker;
+  CPPUNIT_ASSERT_EQUAL(false, 
+		       checker.isLosingState<WHITE>(500, hStateNoEscape, lastMove));
+}
 
 /**
  */

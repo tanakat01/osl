@@ -248,7 +248,7 @@ void oracleProverTest::testPawnCheckMateLose()
   HashEffectState hState(state);
   DualCheckMateSearcher<HashEffectState> checker;
   CheckHashTable& table = checker.getTableBlack();
-  Move lastMove = newDrop(newPosition(2,3), PAWN, BLACK);
+  const Move lastMove = newDrop(newPosition(2,3), PAWN, BLACK);
   const bool win = checker.isLosingState<WHITE>(500, hState);
   CPPUNIT_ASSERT(win);
 
