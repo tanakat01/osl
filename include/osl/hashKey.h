@@ -6,15 +6,22 @@
 #include "osl/config.h"
 #include "osl/mask.h"
 // バグを直してから
-// #ifdef FAST_INT64
+#ifdef FAST_INT64
 // #  define USE_HASHKEY64
-// #endif
+#define USE_HASHKEY_MIX
+#endif
 
+#ifdef USE_HASHKEY_MIX
+#include "osl/hashKeyMix.h"
+#  include "osl/hashKey64.h"
+#  include "osl/hashKey32.h"
+#else // USE_HASHKEY_MIX
 #ifdef USE_HASHKEY64
 #  include "osl/hashKey64.h"
-#else
+#else // USE_HASHKEY64
 #  include "osl/hashKey32.h"
-#endif
+#endif // USE_HASHKEY64
+#endif // USE_HASHKEY_MIX
 
 #include "osl/piece.h"
 #include "osl/move.h"
@@ -25,10 +32,14 @@
 
 namespace osl
 {
+#ifdef USE_HASHKEY_MIX
+  typedef HashKeyMix<HashKey64,HashKey32> HashKeyBase;
+#else
 #ifdef USE_HASHKEY64
   typedef HashKey64 HashKeyBase;
 #else
   typedef HashKey32 HashKeyBase;
+#endif
 #endif
   class HashKey : public HashKeyBase
   {
@@ -39,7 +50,6 @@ namespace osl
       : HashKeyBase(v0,v1,v2,v3,v4,v5)
     {
     }
-    void setRandom();
     HashKey newHashWithMove(Move move) const;
 
     PtypeO doSimpleMove(const SimpleState& state,
