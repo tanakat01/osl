@@ -23,7 +23,7 @@ namespace osl
     {
     public:
       /** 再探索や，指手生成でより確率の高い手があったときに無視する範囲 */
-      static const int ReSearchLimitMargin = 80;
+      static const int ReSearchLimitMargin = 0;
     protected:
       HashEffectState state;
       typedef DualCheckmateSearcher<HashEffectState> checkmate_t;
