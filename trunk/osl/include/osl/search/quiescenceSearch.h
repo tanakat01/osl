@@ -115,8 +115,8 @@ namespace osl
       {
 	const std::pair<int,int> alpha_beta
 	  = QuiescenceWindow<Window,eval_t>::make(P, window, ev);
-	return searchIteratively<P>(alpha_beta.first, alpha_beta.second, ev, last_move,
-				    QSearchTraits::MaxDepth);
+	max_depth = QSearchTraits::MaxDepth;
+	return search<P>(alpha_beta.first, alpha_beta.second, ev, last_move);
       }
 
       template <Player P>
