@@ -51,7 +51,7 @@ void osl::PtypeTable::init(){
     for(int dir=DIRECTION_MIN;dir<=DIRECTION_MAX;dir++){
       if((moveMasks[ptype]&(1<<dir))!=0){
 	int offset=DirectionTable::getOffset(static_cast<Direction>(dir));
-	if(isLongDirection(static_cast<Direction>(dir))){
+	if(isLong(static_cast<Direction>(dir))){
 	  shortMoveMask[0][dir-10]|=1<<(ptype-PTYPEO_MIN);
 	  shortMoveMask[1][dir-10]|=1<<(ptype-16-PTYPEO_MIN);
 	  effectTable[ptype-PTYPEO_MIN][offset-(onBoardMin()-onBoardMax())]=directEffectVal;

@@ -142,6 +142,7 @@ namespace osl {
   
   enum Offset{
     OFFSET_MIN=-0x100,
+    OFFSET_ZERO=0,
     OFFSET_MAX=0x100
   };
   

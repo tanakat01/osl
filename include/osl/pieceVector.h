@@ -7,6 +7,12 @@ namespace osl
 {
   class PieceVector : public FixedCapacityVector<Piece,PIECE_SIZE>
   {
+    /**
+     * 駒の価値の小さい順に並び替える
+     * 成っているかに関わらず 歩香桂銀金角飛王
+     */
+  public:
+    void sort();
   };
   std::ostream& operator<<(std::ostream& os,PieceVector const& mv);
 } 

@@ -104,6 +104,13 @@ namespace osl
       return ptypeO2Val[ptypeO-PTYPEO_MIN];
     }
     /**
+     * ptypeの駒の価値
+     */
+    int getVal(Ptype ptype) const{
+      assert(isValid(ptype));
+      return ptypeO2Val[ptype-PTYPEO_MIN];
+    }
+    /**
      * playerにとってちょっと高い値
      */
     int getDelta(Player player) const{

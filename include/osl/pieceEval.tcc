@@ -2,6 +2,7 @@
  */
 #ifndef _PIECEEVAL_TCC
 #define _PIECEEVAL_TCC
+#include "osl/ptype.h"
 #include "osl/pieceEval.h"
 #include "osl/pieceVector.h"
 #include "osl/applyMove.h"
@@ -29,6 +30,7 @@ namespace osl
     val=ret;
   }
 
+#if 0
   /** PieceEval::computeValWithMove で doUndoMove を使うための補助クラス */
   template<class State, Player P>
   struct PieceEvalDoUndoMoveHelper
@@ -67,9 +69,11 @@ namespace osl
       }
     }
   };
+#endif
 
   template<class State,Player P>
   int PieceEval::computeValWithMove(State& state,Move move) const{
+#if 0
     Position to=getTo(move);
     const bool kingIsInCheck = state.template kingCanBeCaptured<P>();
     
@@ -85,6 +89,99 @@ namespace osl
 			  helper_t(state, &val, move, this));
     assert(isEvalValueConsistent(val));
     return val;
+#else
+    PieceVector myPieces,opponentPieces;
+    /**
+     * moveの結果, 延びる効きがあるか
+     */ 
+    Position from=getFrom(move);
+    int val=getVal(); 
+    if(from==OFFBOARD) // put moveではmove自体による評価関数はない
+      return val;
+    val+=diffWithMove(state,move);
+    Position to=getTo(move);
+#if 1
+    {
+      /** この部分は effectの種類によっては高速に求まるかもしれない */
+      Offset offset=to-from;
+    /** offsetからshortを求める */
+    /** knight moveは0にしたいが，directionTableには対応するものはない */
+      Offset shortOffset=directionTable.getShortOffsetNotKnight(offset);
+    /** knight move */
+      if(shortOffset==OFFSET_ZERO) return val;
+      Piece p;
+      for(Position pos=from-offset;isEmpty(p=state.getPieceAt(pos));pos-=offset);
+      if(onBoardBy<P>(p)){
+	// 利きあり
+	int moveMask=ptypeTable.getMoveMask(getPtype(p));
+	Direction dir=directionTable.getLongDirection(offset);
+	if((moveMask&dirToMask(dir))!=0){
+	  myPieces.add(p);
+	}
+      }
+      else if(onBoardBy<PlayerTraits<P>::opponent>(p)){
+	// 利きあり
+	int moveMask=ptypeTable.getMoveMask(getPtype(p));
+	Direction dir=directionTable.getLongDirection(-offset);
+	if((moveMask&dirToMask(dir))!=0){
+	  opponentPieces.add(p);
+	}
+      }
+    }
+#endif
+    /**
+     * 現状で自分を除くすべての駒
+     */
+    StorePieceVector myPiecesStore(&myPieces), opponentPiecesStore(&opponentPieces);
+    Piece movePiece=state.getPieceAt(from);
+    state.template forEachEffectNotBy<P,StorePieceVector>
+      (to, movePiece,myPiecesStore);
+    state.template forEachEffect<PlayerTraits<P>::opponent,StorePieceVector>
+      (to, opponentPiecesStore);
+    /** pieceVectorに対するsortをする */
+    myPieces.sort();
+    opponentPieces.sort();
+#if 0
+    std::cerr << "myPieces=" << myPieces << std::endl;
+    std::cerr << "opponentPieces=" << opponentPieces << std::endl;
+#endif
+    int vals[PIECE_SIZE];
+    PtypeO ptypeO=getPtypeO(move);
+    size_t i;
+    for(i=0;i<opponentPieces.size();i++){
+      vals[i*2]=val;
+      // opponentMove
+      val+=ptypeEvalTable.getCaptureVal(ptypeO);
+      Piece oppPiece=(opponentPieces)[i];
+      ptypeO=getPtypeO(oppPiece);
+      if(canPromote(ptypeO) &&
+	 (canPromotePosition<PlayerTraits<P>::opponent>(to) ||
+	  canPromotePosition<PlayerTraits<P>::opponent>(getPosition(oppPiece)))){
+	ptypeO=promote(ptypeO);
+	val+=ptypeEvalTable.getPromoteVal(ptypeO);
+      }
+      vals[i*2+1]=val;
+      // myMove
+      if(i>=myPieces.size()){
+	break;
+      }
+      val+=ptypeEvalTable.getCaptureVal(ptypeO);
+      Piece myPiece=(myPieces)[i];
+      ptypeO=getPtypeO(myPiece);
+      if(canPromote(ptypeO) &&
+	 (canPromotePosition<P>(to) ||
+	  canPromotePosition<P>(getPosition(myPiece)))){
+	ptypeO=promote(ptypeO);
+	val+=ptypeEvalTable.getPromoteVal(ptypeO);
+      }
+    }
+    for(int j=i-1;j>=0;j--){
+      //
+      val=EvalTraits<P>::max(val,vals[j*2+1]);
+      val=EvalTraits<PlayerTraits<P>::opponent>::max(val,vals[j*2]);
+    }
+    return val;
+#endif
   }
 
 } // namespace osl

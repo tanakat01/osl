@@ -42,11 +42,13 @@ void osl::DirectionTable::setDirections(Offset offset,Direction dir){
     assert(-((8*BOARD_WIDTH)+8)<=offset1 && offset1<=8*BOARD_WIDTH+8);
     directions[static_cast<int>(offset1)+8*BOARD_WIDTH+8]=dir;
     shortOffsets[static_cast<int>(offset1)+8*BOARD_WIDTH+8]=offset;
+    shortOffsetsNotKnight[static_cast<int>(offset1)+8*BOARD_WIDTH+8]=offset;
     offset1+=offset;
   }
 }
 void osl::DirectionTable::init(){
     std::fill(&directions[0],&directions[(8*BOARD_WIDTH+8)*2+1],static_cast<Direction>(0));
+    std::fill(&shortOffsetsNotKnight[0],&shortOffsetsNotKnight[(8*BOARD_WIDTH+8)*2+1],OFFSET_ZERO);
     setDirections(DirectionTraitsGen<LONG_UL>::blackOffset,LONG_UL);
     setDirections(DirectionTraitsGen<LONG_U>::blackOffset,LONG_U);
     setDirections(DirectionTraitsGen<LONG_UR>::blackOffset,LONG_UR);
