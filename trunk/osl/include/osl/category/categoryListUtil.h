@@ -26,15 +26,7 @@ namespace osl
        */
       template <typename Head, typename Tail, typename Function>
       static bool forEachCategory(CategoryList<Head,Tail>, 
-				  const CategoryEnv& env, Function f)
-      {
-	const bool tryNext = 
-	  useOneCategory<Head,Function>(env, f);
-	if (! tryNext)
-	  return true;
-
-	return forEachCategory(Tail(), env, f);
-      }
+				  const CategoryEnv& env, Function f);
       /**
        * CategoryList の最後の場合
        */
@@ -74,6 +66,18 @@ namespace osl
       template <class Generator>
       static void generate(const CategoryEnv&, MoveLogProbVector& out);
     };
+
+    template <typename Head, typename Tail, typename Function>
+    bool CategoryListUtil::forEachCategory(CategoryList<Head,Tail>, 
+					   const CategoryEnv& env, Function f)
+    {
+      const bool tryNext = 
+	useOneCategory<Head,Function>(env, f);
+      if (! tryNext)
+	return true;
+      
+      return forEachCategory(Tail(), env, f);
+    }
   } // namespace category
   using category::CategoryListUtil;
 } // namespace osl
