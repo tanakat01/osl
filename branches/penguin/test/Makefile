@@ -77,11 +77,7 @@ CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
 	dominanceTable.t.o sameBoardList.t.o pawnCheckmateMoves.t.o \
 	checkmateSearcher.t.o checkmateSearcherArrayTable.t.o \
 	checkmateSearcherPlain.t.o checkmateSearcherDominanceTable.t.o \
-	analyzer/proofTreeDepth.t.o \
-	h_estimator/nearKing24.t.o h_estimator/nearKing24Squared.t.o h_estimator/effectKing24.t.o \
-	h_seed/nearKing24.t.o
-# ?	fixedDepthSearcher.t.o 
-# hashBoardEffectCheckmate.t.o
+	analyzer/proofTreeDepth.t.o 
 NTESUKI_OBJS = idNtesukiResult.t.o idNtesukiRecord.t.o idNtesukiTable.t.o \
         pdNtesukiResult.t.o pdNtesukiRecord.t.o pdNtesukiTable.t.o \
 	idntesuki.t.o dfpnntesuki.t.o dfpnntesukiNopass.t.o ntesukiMoveGenerator.t.o
