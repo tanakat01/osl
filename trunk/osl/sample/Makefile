@@ -21,17 +21,10 @@ ifdef DEBUG
 CXXOPTFLAGS = -O0
 PROF = -pipe -Wall $(CXXOPTFLAGS) -g -DDEBUG
 else
-<<<<<<< Makefile
-CXXOPTFLAGS = -O2 -frename-registers -funroll-loops 
-PROF = -pipe -Wall $(CXXOPTFLAGS) -march=athlon -fomit-frame-pointer -finline-limit=4000 -DNDEBUG
-# PROF = -Wall  -O6 -march=athlon -fomit-frame-pointer -freg-struct-return -finline-limit=600 -DNDEBUG
-# PROF = -Wall  -O3 -finline-limit=9600 -DNDEBUG
-=======
 CXXOPTFLAGS = -O2 -frename-registers -funroll-loops -Winline
 PROF = -pipe -Wall $(CXXOPTFLAGS) -march=$(CPUTYPE) -fomit-frame-pointer -finline-limit=8000
 ifdef RELEASE
 PROF += -DNDEBUG
->>>>>>> 1.36
 endif
 endif
 LDFLAGS +=  -L$(CXX_HOME)/lib -Wl,-rpath,$(CXX_HOME)/lib
