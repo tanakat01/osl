@@ -32,7 +32,8 @@ ifdef DEBUG
 CXXOPTFLAGS = -O
 PROF = -pipe -Wall $(CXXOPTFLAGS) -g -DDEBUG
 else
-PROF = -pipe -Wall  -O6 -march=athlon -fomit-frame-pointer -finline-limit=600 -DNDEBUG
+CXXOPTFLAGS = -O2 -frename-registers -funroll-loops 
+PROF = -pipe -Wall $(CXXOPTFLAGS) -march=athlon -fomit-frame-pointer -finline-limit=2000 -DNDEBUG
 # PROF = -Wall  -O6 -march=athlon -fomit-frame-pointer -freg-struct-return -finline-limit=600 -DNDEBUG
 # PROF = -Wall  -O3 -finline-limit=9600 -DNDEBUG
 endif
