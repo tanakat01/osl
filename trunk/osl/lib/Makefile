@@ -31,13 +31,19 @@ CXXFLAGS =  $(PROF) $(INCLUDES)
 
 all : mytest
 
-TEST_O_FILES = mytest.o boardTest.o ptypeTest.o ptype.o playerTest.o player.o board.o piece.o pieceTest.o state.o stateTest.o record.o recordTest.o csa.o csaTest.o move.o tmpTest.o
+TEST_O_FILES = mytest.o boardTest.o ptypeTest.o ptype.o playerTest.o player.o board.o piece.o pieceTest.o state.o stateTest.o record.o recordTest.o csa.o csaTest.o move.o tmpTest.o direction.o directionTest.o
 
 mytest.o : boardTest.h ptypeTest.h playerTest.h pieceTest.h stateTest.h recordTest.h csaTest.h tmpTest.h
+
+ptype.o : ptype.h
+
+direction.o : direction.h
 
 boardTest.o : boardTest.h board.h
 
 ptypeTest.o : ptypeTest.h ptype.h
+
+directionTest.o : directionTest.h direction.h
 
 playerTest.o : playerTest.h player.h
 
