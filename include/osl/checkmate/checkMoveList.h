@@ -4,7 +4,7 @@
 #define _CHECK_MOVELIST_H
 
 #include "osl/move.h"
-#include <vector>
+#include <list>
 #include <cassert>
 
 namespace osl
@@ -36,8 +36,14 @@ namespace osl
 	}
       }
     };
-    // slist より vector の方が速い
-    typedef std::vector<CheckMove> CheckMoveListBase;
+    inline bool operator==(const CheckMove& l, const CheckMove& r)
+    {
+      return (l.move == r.move) && (l.record == r.record);
+    }
+    
+    // slist より vector の方が速い がとりあえず安全優先
+    // typedef std::vector<CheckMove> CheckMoveListBase;
+    typedef std::list<CheckMove> CheckMoveListBase;
     class CheckMoveList : public CheckMoveListBase
     {
     public:

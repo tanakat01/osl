@@ -18,8 +18,14 @@ namespace osl
     class CheckMoveList;
     class CheckHashRecord;
     /**
-     * 詰みをチェックする
-     * StateはEffectStateで、かつHashStateである必要はあるが、EvalStateで
+     * dfpn^+ extension.
+     *
+     * - extension by Kishimoto
+     *   - avoid GHI problem by path-encoding and smulation
+     *   - decrease ratio of re-extension of interior nodes
+     * - evaluation functions
+     *   - more pieces -> less proof number (Kishimoto)
+     * @param State EffectStateで、かつHashStateである必要はあるが、EvalStateで
      * ある必要はない
      * @param P 攻撃側プレイヤー
      */
@@ -35,6 +41,10 @@ namespace osl
       bool antiLoopHack;
       bool verboseDestructor;
       void clearNodeCount(){ totalNodeCount+=nodeCount; nodeCount=0; }
+    public:
+      /** root からの距離. Child{Attack,Defense}Helper からアクセスできるように
+       とりあえずpublic にする．*/
+      int distance;
     public:
       explicit CheckmateSearcher(CheckHashTable& t,
 				 size_t limit=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT,
