@@ -316,12 +316,12 @@ namespace osl
 	return getPieceOf(mask0.bsf());
       }
       else{
-	unsigned int mask1=effect.getMask(1);
+	mask_t mask1=effect.getMask(1);
 	mask1|=(mask1>>8);
 	mask1&=onBoardMask.getMask(1);
-	if (mask1!=0)
+	if (mask1.any())
 	{
-	  int num=BitOp::bsf(mask1)+32;
+	  int num=mask1.bsf()+32;
 	  assert(32<=num && num<=39);
 	  return getPieceOf(num);
 	}
