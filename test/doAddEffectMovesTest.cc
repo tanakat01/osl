@@ -175,7 +175,9 @@ static void testMoveFile(const std::string& fileName){
 	DoAddEffectMoves<NumEffectState,MyAction>::
 	  doMoves(eState,eState.getTurn(),pos,effectMoves);
 	for(size_t j=0;j<effectMoves.size();j++)
-	  CPPUNIT_ASSERT( eState.isAlmostValidMove(effectMoves[j],true) );
+	  CPPUNIT_ASSERT( eState.isAlmostValidMove(effectMoves[j],true) ||
+			  (std::cout << eState << effectMoves[j] << std::endl,0)
+			  );
 	// 
 	size_t count=0;
 	for(size_t j=0;j<allMoves.size();j++){
