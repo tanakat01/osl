@@ -1,16 +1,9 @@
 #include "osl/hashKey.h"
+#include "osl/checkHashTable.h"
 #include "osl/perfmon.h"
 #include <boost/scoped_ptr.hpp>
 
 using namespace osl;
-
-#if 0
-#  include "osl/simpleCheckHashTable.h"
-typedef SimpleCheckHashTable CheckHashTable;
-#else
-#  include "osl/arrayCheckHashTable.h"
-typedef ArrayCheckHashTable CheckHashTable;
-#endif
 
 inline HashKey makeKey(size_t i)
 {
