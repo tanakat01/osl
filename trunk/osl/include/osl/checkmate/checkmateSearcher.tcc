@@ -18,6 +18,7 @@
 #include "osl/checkmate/defenseSimulation.h"
 #include "osl/checkmate/defenseSimulation.tcc"
 #include "osl/checkmate/pawnCheckmateMoves.h"
+#include "osl/checkmate/proofPieces.h"
 #include "osl/applyMoveWithPath.h"
 #ifdef CHECKMATE_DEBUG
 #  include "osl/stat/ratio.h"
@@ -336,6 +337,7 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
       if (record->bestMove == 0)
 	record->bestMove = bestMove;
       check_assert(bestMove == record->bestMove);
+      record->setProofPieces(ProofPieces::attack(bestMove->move, bestMove->record->proofPieces()));
       (*record).template propagateCheckmate<P>(Checkmate);
       CheckmateRecorder::setLeaveReason("checkmate found");
       return; // 詰み
@@ -385,6 +387,7 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
 	if (record->bestMove == 0) // TODO: 2057:72
 	  record->bestMove = bestMove;
 	check_assert(bestMove == record->bestMove);
+	record->setProofPieces(ProofPieces::attack(bestMove->move, bestMove->record->proofPieces()));
 	(*record).template propagateCheckmate<P>(Checkmate); // Checkmate instead of NoEscape
 	CheckmateRecorder::setLeaveReason("checkmate found after move");
 	return; // 詰み
@@ -455,6 +458,7 @@ setUpDefenseNode(CheckHashRecord *record)
   CheckMoveGenerator<P>::generateEscape(*state, record->moves, 
 					record->parent->bestMove->move);
   if (record->moves.empty()) { // 逃げる手がない
+    record->setProofPieces(ProofPieces::leaf(*state, P));
     (*record).template propagateCheckmate<P>(NoEscape);
     return true; // 一手ばったり
   }
@@ -641,6 +645,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
       {
 	CheckmateRecorder::setLeaveReason("no unsolved moves");
 	check_assert(getProof(record->bestResultInSolved) == 0);
+	record->setProofPieces(ProofPieces::defense(record->moves, *state));
 	(*record).template propagateCheckmate<P>(record->bestResultInSolved);
 	return;
       }

@@ -93,7 +93,7 @@ namespace osl
 	if (getPtype(lastMove) != KNIGHT)
 	  return;
 	const Player P = env.state->getTurn();
-	if (! env.state->hasOffBoard(P, SILVER))
+	if (! env.state->hasPieceInStand(P, SILVER))
 	  return;
 	const Position to
 	  = directionTable.nextPosition(alt(P), getTo(lastMove), U);

@@ -44,8 +44,8 @@ findCover(Player attacker, const HashKey& hash, const CheckHashRecord *record) c
     assert(p->record);
     if (! p->hash.isSameBoard(hash))
       continue;
-    if (p->record->blackStand.hasMoreThan(attacker, record->blackStand)
-	&& (p->record->blackStand != record->blackStand))
+    if (p->record->blackStand().hasMoreThan(attacker, record->blackStand())
+	&& (p->record->blackStand() != record->blackStand()))
       return p;
   }
   return end();

@@ -178,10 +178,10 @@ namespace osl
       return isOnBoard(getPieceOf(num));
     }
     template<Player P,Ptype T>
-    bool hasOffBoard() const {
+    bool hasPieceInStand() const {
       return (getOffBoardMask(P).getMask(PtypeFuns<T>::indexNum) & static_cast<mask_t>(PtypeFuns<T>::indexMask))!=0;
     }
-    bool hasOffBoard(Player player,Ptype ptype) const{
+    bool hasPieceInStand(Player player,Ptype ptype) const{
 #if OSL_WORDSIZE == 64
       /** 
        * ptypeTable.getIndex(ptype)をconstant 0を返すように変更したので

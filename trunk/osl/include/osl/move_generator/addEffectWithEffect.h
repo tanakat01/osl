@@ -42,12 +42,12 @@ namespace osl
       template<Player P>
       static void generateDropSub(const State& state,Position pos,Ptype ptype,Action& action,Int2Type<true>,Int2Type<true>){
 	if(!state.isPawnMaskSet(P,getX(pos)) &&
-	   state.template hasOffBoard<P,PAWN>())
+	   state.template hasPieceInStand<P,PAWN>())
 	  action.dropMove(pos,PAWN,P);
       }
       template<Player P>
       static void generateDropSub(const State& state,Position pos,Ptype ptype,Action& action,Int2Type<true>,Int2Type<false>){
-	if(state.hasOffBoard(P,ptype))
+	if(state.hasPieceInStand(P,ptype))
 	  action.dropMove(pos,ptype,P);
       }
       template<Player P,Direction Dir,Ptype Type>

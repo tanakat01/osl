@@ -44,8 +44,8 @@ namespace osl
     allocate(const HashKey& key, const PathEncoding&)
     {
       CheckHashRecord *result = &(*table)[key];
-      if (result->blackStand != key.blackStand())
-	result->blackStand = key.blackStand();
+      if (result->blackStand() != key.blackStand())
+	*result = CheckHashRecord(key.blackStand());
       return result;
     }
 

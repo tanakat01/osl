@@ -38,20 +38,20 @@ namespace osl
       bool empty() const { return colleagues.empty(); }
       size_t size() const { return colleagues.size(); }
       size_t confirmNoVisitedRecords() const;
-      CheckHashRecord *find(const PieceStand& blackStand)
+      CheckHashRecord *find(const PieceStand& black_stand)
       {
 	for (iterator p=begin(); p!=end(); ++p)
 	{
-	  if (p->blackStand == blackStand)
+	  if (p->blackStand() == black_stand)
 	    return &*p;
 	}
 	return 0; 
       }
-      const CheckHashRecord *find(const PieceStand& blackStand) const
+      const CheckHashRecord *find(const PieceStand& black_stand) const
       {
 	for (const_iterator p=begin(); p!=end(); ++p)
 	{
-	  if (p->blackStand == blackStand)
+	  if (p->blackStand() == black_stand)
 	    return &*p;
 	}
 	return 0; 
@@ -136,7 +136,7 @@ namespace osl
       }
 
       template <Player Attacker>
-      CheckHashRecord *allocate(const PieceStand& blackStand,
+      CheckHashRecord *allocate(const PieceStand& black_stand,
 				const PathEncoding& path,
 				size_t& counter)
       {
@@ -150,14 +150,14 @@ namespace osl
 	const CheckHashRecord *ineffectiveDropLoop = 0;
 	for (list_t::iterator p=begin(); p!=end(); ++p)
 	{
-	  if (p->blackStand == blackStand)
+	  if (p->blackStand() == black_stand)
 	  {
 	    result = &*p;
 	    if (isFinal(result->proofDisproof))
 	      return result;
 	    continue;
 	  }
-	  if (p->blackStand.template hasMoreThan<Attacker>(blackStand))
+	  if (p->blackStand().template hasMoreThan<Attacker>(black_stand))
 	  {
 	    if (p->isVisited)	// わざわざ持駒を少なくした
 	    {
@@ -168,7 +168,7 @@ namespace osl
 			    proofSimulation, disproofSimulation, *p);
 	  }
 	  else if ((! p->isVisited)
-		   && (blackStand.template hasMoreThan<Attacker>(p->blackStand)))
+		   && (black_stand.template hasMoreThan<Attacker>(p->blackStand())))
 	  {
 	    setLessProvable(proofUL, disproofLL, final_by_dominance, 
 			    disproofSimulation, *p);
@@ -183,9 +183,8 @@ namespace osl
 	if (! result)
 	{
 	  ++counter; 
-	  colleagues.push_front(CheckHashRecord());
+	  colleagues.push_front(CheckHashRecord(black_stand));
 	  result = &colleagues.front();
-	  result->blackStand = blackStand;
 	  result->sameBoards = this;
 	}
 	if (proofUL == 0)
@@ -232,13 +231,14 @@ namespace osl
        * 返す．
        */
       template <Player Attacker>
-      const CheckHashRecord *findIneffectiveDropLoop(const PieceStand& blackStand) const
+      const CheckHashRecord *
+      findIneffectiveDropLoop(const PieceStand& black_stand) const
       {
 	for (list_t::const_iterator p=begin(); p!=end(); ++p)
 	{
-	  if (p->blackStand == blackStand)
+	  if (p->blackStand() == black_stand)
 	    continue;
-	  if (p->blackStand.template hasMoreThan<Attacker>(blackStand))
+	  if (p->blackStand().template hasMoreThan<Attacker>(black_stand))
 	  {
 	    if (p->isVisited)	// わざわざ持駒を少なくした
 	    {
@@ -280,13 +280,13 @@ namespace osl
 	unsigned int disproofLL=getDisproof(record.proofDisproof);
 	check_assert(proofLL);
 	check_assert(disproofLL);
-	const PieceStand& blackStand = record.blackStand;
+	const PieceStand black_stand = record.blackStand();
 #ifdef CHECKMATE_DEBUG
 	bool foundMySelf = false;
 #endif
 	for (list_t::iterator p=begin(); p!=end(); ++p)
 	{
-	  if (p->blackStand == record.blackStand)
+	  if (p->blackStand() == black_stand)
 	  {
 	    check_assert(&*p == &record);
 #ifdef CHECKMATE_DEBUG
@@ -301,7 +301,7 @@ namespace osl
 #endif
 	  if (skipAncestor)// loop と合流で無限ポンプができるため，TODO: 条件はもっと絞れるかも
 	    continue;		
-	  if (p->blackStand.template hasMoreThan<Attacker>(blackStand))
+	  if (p->blackStand().template hasMoreThan<Attacker>(black_stand))
 	  {
 	    if (p->isVisited)	// わざわざ持駒を少なくした
 	    {
@@ -318,7 +318,8 @@ namespace osl
 					 : final_by_dominance);
 	  }
 	  else if ((! p->isVisited)
-		   && (blackStand.template hasMoreThan<Attacker>(p->blackStand)))
+		   && (black_stand
+		       .template hasMoreThan<Attacker>(p->blackStand())))
 	  {
 	    const CheckHashRecord *final_by_dominance = record.finalByDominance();
 	    setLessProvable(proofUL, disproofLL, final_by_dominance, 
