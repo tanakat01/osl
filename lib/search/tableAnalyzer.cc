@@ -163,6 +163,7 @@ examineAll(HashEffectState& state, const MoveVector& moves,
   {
     os << "possible search bug\n";
     os << sorter.begin()->second.bestMove 
+       << " " << sorter.begin()->first
        << " != " << bestMove << "\n";
     os << state;
   }

@@ -84,6 +84,7 @@ namespace osl
 	  this->bestMove= bestMove;
 	lowerLimit = limit;
 	lowerBound = value;
+	makeConsistent<true>(P);
       }
 
       void setUpperBound(Player P, int limit, const MoveLogProb& bestMove, 
@@ -97,6 +98,7 @@ namespace osl
 	  this->bestMove= bestMove;
 	upperLimit = limit;
 	upperBound = value;
+	makeConsistent<false>(P);
       }
 
       /**
@@ -108,7 +110,7 @@ namespace osl
       template <bool PreferLowerBound>
       void makeConsistent(Player P)
       {
-	if (betterThan(P, upperBound, lowerBound))
+	if (! betterThan(P, lowerBound, upperBound))
 	  return;
 	if ((upperLimit < lowerLimit)
 	    || (PreferLowerBound && (upperLimit == lowerLimit)))
