@@ -16,13 +16,15 @@ namespace osl
 // 反証数の定数: 詰んだ時には，詰の種類の区別に利用
 #define NO_ESCAPE_DISPROOF (DISPROOF_MAX / 16)
 #define CHECK_MATE_DISPROOF (NO_ESCAPE_DISPROOF - 1)
-#define DISPROOF_LIMIT (CHECK_MATE_DISPROOF - 1)
+// 通常の反証数の上限
+#define DISPROOF_LIMIT      (NO_ESCAPE_DISPROOF - 2)
 
 // 証明数の定数: 反証された時には，不詰の種類の区別に利用
 #define NO_CHECK_MATE_PROOF (PROOF_MAX / 16)
-#define PAWN_CHECK_MATE_PROOF (NO_CHECK_MATE_PROOF - 1)
-#define LOOP_DETECTION_PROOF (PAWN_CHECK_MATE_PROOF - 1)
-#define PROOF_LIMIT (LOOP_DETECTION_PROOF - 1)
+#define LOOP_DETECTION_PROOF  (NO_CHECK_MATE_PROOF - 1)
+#define PAWN_CHECK_MATE_PROOF (NO_CHECK_MATE_PROOF - 2)
+// 通常の証明数の上限
+#define PROOF_LIMIT           (NO_CHECK_MATE_PROOF - 3)
 
     /**
      * 証明数(proof number)と反証数(disproof number).

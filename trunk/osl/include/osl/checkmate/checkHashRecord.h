@@ -8,10 +8,10 @@
 #include "osl/checkmate/checkHashRecordList.h"
 #include "osl/move.h"
 
-/** 定義すると局面の優越関係を記憶し，詰/不詰だけでなく証明数を伝播させる */
-#define PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
 /** 定義すると局面の優越関係を記憶し，詰/不詰を伝播させる */
-// #define CHECK_PROPAGATE_BY_DOMINANCE
+#define CHECK_PROPAGATE_BY_DOMINANCE
+/** 定義すると局面の優越関係を記憶し，詰/不詰だけでなく証明数を伝播させる */
+// #define PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
 #if (defined PROOF_NUMBER_PROPAGATE_BY_DOMINANCE) && (! defined CHECK_PROPAGATE_BY_DOMINANCE)
 #  define CHECK_PROPAGATE_BY_DOMINANCE
 #endif
@@ -68,9 +68,9 @@ namespace osl
       bool isVisited;
       /** 優越関係で詰/不詰が分かった場合に記録 */
       CheckHashRecord *finalByDominance;
-#ifdef CHECK_PROPAGATE_BY_DOMINANCE
+// #ifdef CHECK_PROPAGATE_BY_DOMINANCE
       CheckHashRecordList moreProvableStates, lessProvableStates;
-#endif
+// #endif
       /** proofDisProof の初期値. 優越関係が見つかったら上書きされる */
       static ProofDisProof initialProofDisProof() 
       {
@@ -103,24 +103,40 @@ namespace osl
       void propagateNoCheckMateRecursive();
     public:
       /** 詰の時に proofDisProof を設定し，さらに優越関係がある局面に伝播 */
-      void propagateCheckMate(ProofDisProof pdp=CheckMate)
+      template <bool Propagate>
+      void propagateCheckMate(ProofDisProof pdp)
       {
 	assert(getProof(pdp)==0);
 	proofDisProof = pdp;
-#ifdef CHECK_PROPAGATE_BY_DOMINANCE
-	if (! moreProvableStates.empty())
+	if (Propagate && (! moreProvableStates.empty()))
 	  propagateCheckMateRecursive();
+      }
+      void propagateCheckMate(ProofDisProof pdp=CheckMate)
+      {
+#ifdef CHECK_PROPAGATE_BY_DOMINANCE
+	const bool prop = true;
+#else
+	const bool prop = false;
 #endif
+	propagateCheckMate<prop>(pdp);
       }
       /** 不詰の時に proofDisProof を設定し，さらに優越関係がある局面に伝播 */
-      void propagateNoCheckMate(ProofDisProof pdp=NoCheckMate)
+      template <bool Propagate>
+      void propagateNoCheckMate(ProofDisProof pdp)
       {
 	assert(getDisProof(pdp)==0);
 	proofDisProof = pdp;
-#ifdef CHECK_PROPAGATE_BY_DOMINANCE
-	if (! lessProvableStates.empty())
+	if (Propagate && (! lessProvableStates.empty()))
 	  propagateNoCheckMateRecursive();
+      }
+      void propagateNoCheckMate(ProofDisProof pdp=NoCheckMate)
+      {
+#ifdef CHECK_PROPAGATE_BY_DOMINANCE
+	const bool prop = true;
+#else
+	const bool prop = false;
 #endif
+	propagateNoCheckMate<prop>(pdp);
       }
       void propagateProof(unsigned int proof);
       void propagateDisProof(unsigned int disProof);

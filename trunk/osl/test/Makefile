@@ -64,7 +64,7 @@ SEARCH_OBJS = mtdfTest.o \
 # mtdfCaptureCheckTest.o mtdfCaptureCheckTableTest.o 
 CHECKMATE_OBJS = dualCheckMateSearcherTest.o proofDisProofTest.o \
 	checkHashRecordTest.o oracleProverTest.o arrayCheckHashTableTest.o \
-	dominanceTable.t.o \
+	dominanceTable.t.o sameBoardList.t.o \
 	checkmateSearcherTest.o checkmateSearcherArrayTable.t.o \
 	checkmateSearcherPlain.t.o checkmateSearcherDominanceTable.t.o
 # hashBoardEffectCheckmate.t.o

@@ -59,7 +59,12 @@ namespace osl
 	CheckHashRecord *allocate(Player attacker, 
 				  const HashKey& key, size_t& counter)
 	{
-	  return colleagues.allocate(attacker, key.blackStand(), counter);
+#ifdef CHECK_PROPAGATE_BY_DOMINANCE
+	  const bool prop = true;
+#else
+	  const bool prop = false;
+#endif
+	  return colleagues.allocate<prop>(attacker, key.blackStand(), counter);
 	}
       };
       typedef __gnu_cxx::slist<BoardEntry> list_t;

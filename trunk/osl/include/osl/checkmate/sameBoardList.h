@@ -48,6 +48,7 @@ namespace osl
 	}
 	return 0; 
       }
+      template <bool CheckPropagateByDominance>
       static 
       void setMoreProvable(unsigned int& proofLL, unsigned int& disProofUL,
 			   CheckHashRecord *& finalByDominance, 
@@ -64,10 +65,10 @@ namespace osl
 	    finalByDominance = &record;
 	  }
 	}
-#ifdef CHECK_PROPAGATE_BY_DOMINANCE
-	moreProvableStates.push_front(&record);
-#endif
+	if (CheckPropagateByDominance)
+	  moreProvableStates.push_front(&record);
       }
+      template <bool CheckPropagateByDominance>
       static
       void setLessProvable(unsigned int& proofUL, unsigned int& disProofLL, 
 			   CheckHashRecord *& finalByDominance,
@@ -85,11 +86,11 @@ namespace osl
 	    finalByDominance = &record;
 	  }
 	}
-#ifdef CHECK_PROPAGATE_BY_DOMINANCE
-	lessProvableStates.push_front(&record);
-#endif
+	if (CheckPropagateByDominance)
+	  lessProvableStates.push_front(&record);
       }
 
+      template <bool CheckPropagateByDominance>
       CheckHashRecord *allocate(Player attacker, const PieceStand& blackStand,
 				size_t& counter)
       {
@@ -116,26 +117,30 @@ namespace osl
 	  {
 	    if (isBlackTurn)
 	    {
-	      setMoreProvable(proofLL, disProofUL, finalByDominance, p->second,
-			      moreProvableStates);
+	      setMoreProvable<CheckPropagateByDominance>
+		(proofLL, disProofUL, finalByDominance, p->second,
+		 moreProvableStates);
 	    }
 	    else
 	    {
-	      setLessProvable(proofUL, disProofLL, finalByDominance, p->second,
-			      lessProvableStates);
+	      setLessProvable<CheckPropagateByDominance>
+		(proofUL, disProofLL, finalByDominance, p->second,
+		 lessProvableStates);
 	    }
 	  }
 	  else if (blackStand.isSuperiorOrEqualTo(p->first))
 	  {
 	    if (isBlackTurn)
 	    {
-	      setLessProvable(proofUL, disProofLL, finalByDominance, p->second,
-			      lessProvableStates);
+	      setLessProvable<CheckPropagateByDominance>
+		(proofUL, disProofLL, finalByDominance, p->second,
+		 lessProvableStates);
 	    }
 	    else
 	    {
-	      setMoreProvable(proofLL, disProofUL, finalByDominance, p->second,
-			      moreProvableStates);
+	      setMoreProvable<CheckPropagateByDominance>
+		(proofLL, disProofUL, finalByDominance, p->second,
+		 moreProvableStates);
 	    }
 	  }
 	}
@@ -169,20 +174,21 @@ namespace osl
 	result->proofDisProof = makeProofDisProof
 	  (std::max(getProof(result->proofDisProof),proofLL),
 	   std::max(getDisProof(result->proofDisProof), disProofLL));
-#ifdef CHECK_PROPAGATE_BY_DOMINANCE
-	for (CheckHashRecordList::iterator p=moreProvableStates.begin();
-	     p!=moreProvableStates.end(); ++p)
+	if (CheckPropagateByDominance)
 	{
-	  (*p)->lessProvableStates.push_front(result);
+	  for (CheckHashRecordList::iterator p=moreProvableStates.begin();
+	       p!=moreProvableStates.end(); ++p)
+	  {
+	    (*p)->lessProvableStates.push_front(result);
+	  }
+	  for (CheckHashRecordList::iterator p=lessProvableStates.begin();
+	       p!=lessProvableStates.end(); ++p)
+	  {
+	    (*p)->moreProvableStates.push_front(result);
+	  }
+	  result->moreProvableStates.swap(moreProvableStates);
+	  result->lessProvableStates.swap(lessProvableStates);
 	}
-	for (CheckHashRecordList::iterator p=lessProvableStates.begin();
-	     p!=lessProvableStates.end(); ++p)
-	{
-	  (*p)->moreProvableStates.push_front(result);
-	}
-	result->moreProvableStates.swap(moreProvableStates);
-	result->lessProvableStates.swap(lessProvableStates);
-#endif
 	return result;
       }
       
