@@ -17,8 +17,8 @@ namespace osl {
   namespace ntesuki {
 
     /**
-     * ntesuki $B$G;H$&(B move generator $B$N(B base class.
-     * $B$3$N%/%i%9$r7Q>5$7$F(B
+     * ntesuki ¤Ç»È¤¦ move generator ¤Î base class.
+     * ¤³¤Î¥¯¥é¥¹¤ò·Ñ¾µ¤·¤Æ
      */
     template <typename state_t>
     struct
@@ -32,7 +32,7 @@ namespace osl {
 
 
     /**
-     * $B<g$K%F%9%H$G;H$&$?$a$N(B move generator. $BA4$F$N<j$r@8@.$9$k(B.
+     * ¼ç¤Ë¥Æ¥¹¥È¤Ç»È¤¦¤¿¤á¤Î move generator. Á´¤Æ¤Î¼ê¤òÀ¸À®¤¹¤ë.
      */
     template <typename state_t>
     struct
@@ -65,12 +65,22 @@ namespace osl {
 				   & bigPieceMask);
       return pieceMask.isEmpty () ? false : true;
 #else
-#error "64bit CPU required"
+      // TODO: Â¿Ê¬¤³¤Î¥³¡¼¥É¤Ç64bit ´Ä¶­¤È¶¦ÄÌ¤Ë¤Ç¤­¤ë¤È»×¤¦¤ó¤À¤±¤É
+      // ÄùÀÚ¤Þ¤Ç¤Ï¤½¤Î¤Þ¤Þ¤Ë
+      PieceMask bigPieceMask;
+      bigPieceMask.setNum(PtypeTraits<ROOK>::indexMin);
+      bigPieceMask.setNum(PtypeTraits<ROOK>::indexMin + 1);
+      bigPieceMask.setNum(PtypeTraits<BISHOP>::indexMin);
+      bigPieceMask.setNum(PtypeTraits<BISHOP>::indexMin + 1);
+      const PieceMask pieceMask = (state.getOnBoardMask (player)
+				   & state.getEffect (pos)
+				   & bigPieceMask);
+      return pieceMask.isEmpty () ? false : true;
 #endif
     }
 
     /**
-     * $BDL>o;H$&4X?t(B 
+     * ÄÌ¾ï»È¤¦´Ø¿ô 
      */
     template <typename state_t>
     struct
@@ -95,11 +105,11 @@ namespace osl {
 	  const Move m = all_moves[i];
       
 	  /*
-	   * $B<!$N<j$r@8@.$9$k(B
-	   *  - $BBG$D<j(B
-	   *  - $B2&$KGw$k2DG=@-$N$"$k<j(B
-	   *  - $B3QF;!&Ht<VF;$r6u$1$k<j(B (CHECK)
-	   *  - $B<h$k<j(B
+	   * ¼¡¤Î¼ê¤òÀ¸À®¤¹¤ë
+	   *  - ÂÇ¤Ä¼ê
+	   *  - ²¦¤ËÇ÷¤ë²ÄÇ½À­¤Î¤¢¤ë¼ê
+	   *  - ³ÑÆ»¡¦Èô¼ÖÆ»¤ò¶õ¤±¤ë¼ê (CHECK)
+	   *  - ¼è¤ë¼ê
 	   */
 	  const Position from = getFrom (m);
       
@@ -140,7 +150,7 @@ namespace osl {
     };
     
     /**
-     * $B<g$K%F%9%H$G;H$&$?$a$N(B move generator. $B<j$r@8@.$7$J$$(B.
+     * ¼ç¤Ë¥Æ¥¹¥È¤Ç»È¤¦¤¿¤á¤Î move generator. ¼ê¤òÀ¸À®¤·¤Ê¤¤.
      */
     template <typename state_t>
     struct
@@ -155,7 +165,7 @@ namespace osl {
     };
 
     /**
-     * $B<h$jJV$9$@$1$N(B move generator
+     * ¼è¤êÊÖ¤¹¤À¤±¤Î move generator
      */
     template <typename state_t>
     struct
