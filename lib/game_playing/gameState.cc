@@ -23,11 +23,22 @@ struct osl::game_playing::GameState::State
     : state(initial_state), counter(state)
   {
   }
+  enum CopyType { FORK };	// 今はforkしかない
+  State(CopyType, const State& src)
+    : state(src.state), counter(src.counter), move_history(src.move_history)
+  {
+  }
 };
 
 osl::game_playing::
 GameState::GameState(const SimpleState& initial_state) 
   : stack(new State(initial_state))
+{
+}
+
+osl::game_playing::
+GameState::GameState(const State& src) 
+  : stack(new State(State::FORK, src))
 {
 }
 
@@ -71,6 +82,7 @@ GameState::isIllegal(Move m) const
 void osl::game_playing::
 GameState::popMove()
 {
+  assert(canPopMove());
   stack->move_history.pop();
   stack->counter.pop();
   stack->move_stack.pop();
@@ -104,6 +116,19 @@ const osl::RepetitionCounter& osl::game_playing::
 GameState::counter() const
 {
   return stack->counter;
+}
+
+bool osl::game_playing::
+GameState::canPopMove() const
+{
+  return ! stack->move_stack.empty();
+}
+
+const boost::shared_ptr<osl::game_playing::GameState> osl::game_playing::
+GameState::clone() const
+{
+  boost::shared_ptr<GameState> result(new GameState(*stack));
+  return result;
 }
 
 /* ------------------------------------------------------------------------- */
