@@ -71,13 +71,33 @@ namespace osl
       assert(num == (num & mask[type]));
       flags += (num << (shift[type]));
       assert(testCarries() == 0);	// overflow 検出
-    }
+    }    
     void sub(Ptype type, unsigned int num=1)
     {
       assert(isBasic(type));
       assert(num == (num & mask[type]));
       assert(get(type) >= num);
       flags -= (num << (shift[type]));
+    }
+
+    /**
+     * 加算可能なら加える
+     */
+    void tryAdd(Ptype type)
+    {
+      const int max 
+	= ptypeTable.getIndexLimit(type) - ptypeTable.getIndexMin(type);
+      assert(max >= 0);
+      if (static_cast<int>(get(type)) != max)
+	add(type);
+    }
+    /**
+     * 1枚以上持っていれば減らす
+     */
+    void trySub(Ptype type)
+    {
+      if (get(type))
+	sub(type);
     }
 
     /**

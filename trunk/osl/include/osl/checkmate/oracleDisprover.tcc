@@ -252,7 +252,6 @@ examine_moves:
 	record->bestResultInSolved 
 	  = betterForAttack(record->bestResultInSolved, PawnCheckmate);
       bestResultInSolved = betterForAttack(bestResultInSolved, LoopDetection);
-      ++disproved;
       continue;
     }
     if (! isFinal(p->record->proofDisproof))
