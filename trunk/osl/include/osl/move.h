@@ -23,6 +23,11 @@ enum Move{
   MOVE_INVALID=0,
 };
 
+/** 一局面辺りの合法手の最大値 
+ * 重複して手を生成することがある場合は，600では不足かもしれない
+ */
+const size_t MoveMax=600;
+
 inline Move newMove(Position from, Position to, Ptype ptype,
 			   Ptype capturePtype, bool isPromoteMove,
 			   Player player){

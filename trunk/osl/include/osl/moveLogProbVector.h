@@ -1,30 +1,16 @@
 #ifndef _MOVE_LOG_PROB_VECTOR_H
 #define _MOVE_LOG_PROB_VECTOR_H
-#include "osl/piece.h"
 #include "osl/moveLogProb.h"
+#include "osl/fixedCapacityVector.h"
 #include <iosfwd>
-namespace osl{
-  class MoveLogProbVector{
-    static const size_t MoveMax=600;
-    MoveLogProb moves[MoveMax];
-    int index;
+namespace osl
+{
+  class MoveLogProbVector : public FixedCapacityVector<MoveLogProb,MoveMax>
+  {
+    typedef FixedCapacityVector<MoveLogProb,MoveMax> base_t;
   public:
-    MoveLogProbVector(){ init(); }
-    void init() { index=0; }
-    // setter, getter
-    size_t size() const { return index; }
-    MoveLogProb const& operator[] (size_t i) const{
-      return moves[i];
-    }
-    const MoveLogProb* begin() const { return &moves[0]; }
-    const MoveLogProb* end()   const { return &moves[index]; }
-
-    MoveLogProb* begin() { return &moves[0]; }
-    MoveLogProb* end() { return &moves[index]; }
-    // 
-    void add(Move move,int prob){
-      moves[index++]=MoveLogProb(move,prob);
-      assert(size()<MoveMax);
+    void add(Move move,int prob) {
+      base_t::add(MoveLogProb(move,prob));
     }
   };
   std::ostream& operator<<(std::ostream& os,MoveLogProbVector const& mv);

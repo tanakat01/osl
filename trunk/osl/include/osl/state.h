@@ -21,6 +21,10 @@ namespace osl{
 
   template<typename Xmask,typename Trail>
   class SimpleState{
+  public:
+    /** 継承したクラスから 先祖を取り出すために使用する */
+    typedef SimpleState simple_state_t;
+  private:
     friend std::ostream& operator<< <>(std::ostream& os,const SimpleState& state);
     friend bool operator== <>(const SimpleState& st1,const SimpleState& st2);
     typedef SimpleState<Xmask,Trail> state_t;
