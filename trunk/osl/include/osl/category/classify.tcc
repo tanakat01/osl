@@ -27,7 +27,7 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
     // 例えば，drop moveではCaptureやPromoteはないなど
     const int max = env.limit+1;
     const int diff = PieceEval::
-      computeDiffAfterMoveForRP(state, state.getTurn(), *p);
+      computeDiffAfterMoveForRP(*env.state, env.state->getTurn(), *p);
     const int prob = getMinProb(SubCategories(), env, *p, diff, max);
     assert(prob);
     if (prob < max)
@@ -43,12 +43,12 @@ getProb(CategoryList<Head,Tail>, const CategoryEnv& env, Move m,
 {
   if (MinProb<Head>::minProb() < cur)
   {
-    const std::pair<bool,int> r = CategoryUtil<Head>::getProbIf(env,m);
+    const std::pair<bool,int> r = CategoryUtil<Head>::getProbIf(env,m,pieceValue);
     if (r.first)
       return r.second;
     // fall thru
   }
-  return getProb(Tail(), env, m, cur);
+  return getProb(Tail(), env, m, pieceValue, cur);
 }
 
 template <class SubCategories>
@@ -74,12 +74,13 @@ getMinProb(CategoryList<Head,Tail>, const CategoryEnv& env, Move m,
 {
   if (MinProb<Head>::minProb() < cur)
   {
-    const std::pair<bool,int> r = CategoryUtil<Head>::getProbIf(env,m);
+    const std::pair<bool,int> r
+      = CategoryUtil<Head>::getProbIf(env,m,pieceValue);
     if (r.first)
-      return getMinProb(Tail(), env, m, std::min(cur,r.second));
+      return getMinProb(Tail(), env, m, pieceValue, std::min(cur,r.second));
     // fall thru
   }
-  return getMinProb(Tail(), env, m, cur);
+  return getMinProb(Tail(), env, m, pieceValue, cur);
 }
 
 template <class SubCategories>
@@ -90,7 +91,7 @@ getMinProb(CategoryList<Head,NullCategory>,
 {
   if (MinProb<Head>::minProb() < cur)
   {
-    const std::pair<bool,int> r = CategoryUtil<Head>::getProbIf(env,m);
+    const std::pair<bool,int> r = CategoryUtil<Head>::getProbIf(env,m,pieceValue);
     if (r.first)
       return std::min(cur,r.second);
   }
