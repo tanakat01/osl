@@ -27,6 +27,7 @@ attackMajorPieceFirstSelection(const NumEffectState& state,
 	continue;
       const Ptype ptype = p->ptype();
       if ((defense == offense)
+	  && (defense != 0)
 	  && (unpromote(ptype) != PAWN)
 	  && (! AdditionalEffect::hasEffect(state, to, P)))
 	continue;
