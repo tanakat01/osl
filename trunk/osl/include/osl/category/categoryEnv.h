@@ -3,20 +3,28 @@
 #ifndef _CATEGORYENV_H
 #define _CATEGORYENV_H
 
-#include "numEffectState.h"
+#include "osl/numEffectState.h"
 namespace osl
 {
   namespace category
   {
     struct CategoryEnv
     {
-      typedef NumEffectState state_t;
-      const state_t& curState;
+      typedef NumEffectState effect_state_t;
+      const effect_state_t& curState;
       const Move *moves;
       int cur;
-      bool hasLastMove() const
+
+      CategoryEnv(const effect_state_t& s, const Move *m, int c)
+	: curState(s), moves(m), cur(c)
       {
-	return cur >= 1;
+      }
+      /** @param last lastLastMove if 2 */
+      bool hasLastMove(int last=1) const { return cur >= last; }
+      Move lastMove(int last=1) const
+      {
+	assert(hasLastMove(last));
+	return moves[cur-last];
       }
       const NumEffectState& state() const
       {

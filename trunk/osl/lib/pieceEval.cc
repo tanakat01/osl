@@ -1,7 +1,27 @@
 #include "osl/pieceEval.h"
 #include "osl/evalTraits.h"
+#include "osl/bitSimpleState.h"
 
 osl::PtypeEvalTable const osl::ptypeEvalTable;
+
+osl::PieceEval::PieceEval(const BitSimpleState& state)
+{
+  int ret=0;
+  for (int num=0;num<PIECE_SIZE;num++){
+    if (state.getOffBoardMask(BLACK).isSet(num)){
+      ret+=ptypeEvalTable.getVal(newPtypeO(BLACK,numTable.getPtype(num)));
+    }
+    else if (state.getOffBoardMask(WHITE).isSet(num)){
+      ret+=ptypeEvalTable.getVal(newPtypeO(WHITE,numTable.getPtype(num)));
+    }
+    else{
+      assert(state.isOnBoardNum(num));
+      Piece p=state.getPieceOf(num);
+      ret+=ptypeEvalTable.getVal(getPtypeO(p));
+    }
+  }
+  val=ret;
+}
 
 osl::PtypeEvalTable::PtypeEvalTable(){ 
   init();

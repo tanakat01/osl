@@ -136,6 +136,7 @@ namespace osl
   };
   extern const PtypeEvalTable ptypeEvalTable;
 
+  class BitSimpleState;
   /**
    * 駒の価値ベースの評価関数
    * 必ず偶数
@@ -146,15 +147,16 @@ namespace osl
   {
     int val;
   public:
-    template<class State>
-    PieceEval(State const& state);
+    PieceEval(const BitSimpleState& state);
     int getVal() const{ assert(isEvalValueConsistent(val)); return val; }
     template <class State>
-    int diffWithMove(const State&, Move move) const{
-      PtypeO capturePtypeO=newPtypeO(alt(getPlayer(move)),
+    static int diffWithMove(const State&, Move move)
+    {
+      const PtypeO capturePtypeO=newPtypeO(alt(getPlayer(move)),
 				     getCapturePtype(move));
       int retVal=ptypeEvalTable.getCaptureVal(capturePtypeO);
-      if(isPromote(move)){
+      if (isPromote(move))
+      {
 	retVal+=ptypeEvalTable.getPromoteVal(getPtypeO(move));
       }
       return retVal;
@@ -193,16 +195,35 @@ namespace osl
      * - 駒が味方の駒を飛び越える手も考える
      */
     template<class State,Player P>
-    int computeValWithMove(const State& state,Move move) const;
-
+    int computeValWithMove(const State& state,Move move) const
+    {
+      return computeDiffAfterMoveForRPAbs<State,P>(state,move) + getVal();
+    }
     /** 実現確率探索用 
      * Abs: 絶対値 (Player による補正をしていない)
      */
     template<class State,Player P>
-    int computeDiffAfterMoveForRPAbs(const State& state,Move move) const
+    static int computeDiffAfterMoveForRPAbs(const State& state,Move move);
+    /**
+     * 現在の局面の評価値と move 後の局面の差分(Pが得する場合が正とな
+     * るよう符合を補正)を返す．
+     * 実現確率探索用。
+     */
+    template<Player P,class State>
+    static int computeDiffAfterMoveForRP(const State& state,Move move)
     {
-      return computeValWithMove<State,P>(state,move) - getVal();
+      const int diff = computeDiffAfterMoveForRPAbs<State,P>(state,move);
+      return (P==BLACK) ? diff : -diff;
     }
+    template<class State>
+    static int computeDiffAfterMoveForRP(const State& state, Player p, Move move)
+    {
+      if (p==BLACK)
+	return computeDiffAfterMoveForRP<BLACK,State>(state,move);
+      else
+	return computeDiffAfterMoveForRP<WHITE,State>(state,move);
+    }
+
 
     void addVal(int d) { val+=d; }
     // 駒の増減はなし

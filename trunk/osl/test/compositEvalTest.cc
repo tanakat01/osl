@@ -6,7 +6,6 @@
 #include "osl/compositEvalHashEffectState.h"
 #include "osl/csa.h"
 #include "osl/piecePairEval.tcc"
-#include "osl/pieceEval.tcc"
 #include "osl/doUndoMoveLock.h"
 #include "doUndoMoveLockTest.h"
 

@@ -6,6 +6,7 @@
 #include "osl/carray.h"
 #include "osl/moveVector.h"
 #include "osl/moveLogProbVector.h"
+#include "osl/pieceEval.h"
 namespace osl
 {
   namespace category
@@ -36,7 +37,8 @@ namespace osl
 	for (MoveVector::const_iterator p=rawMoves.begin(); 
 	     p!=rawMoves.end(); ++p)
 	{
-	  const int diff = state.computeDiffAfterMoveForRP(state.getTurn(),*p);
+	  const int diff = PieceEval::
+	    computeDiffAfterMoveForRP(state,state.getTurn(),*p);
 	  const int moveProb = getProb(diff);
 	  if (moveProb <= limit) 
 	    out.add(*p, moveProb);

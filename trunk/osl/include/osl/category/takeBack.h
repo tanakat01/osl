@@ -4,7 +4,10 @@
 #define _TAKEBACK_H
 
 #include "osl/position.h"
+#include "osl/moveLogProbVector.h"
+#include "osl/generateCaptureMoves.h"
 #include "osl/category/categoryEnv.h"
+#include "osl/category/probTable.h"
 namespace osl
 {
   namespace category
@@ -26,21 +29,25 @@ namespace osl
       }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
+	assert(isEffective(env));
 	return getTo(env.lastMove()) == getTo(move);
       }
       static void generate(const CategoryEnv& env, int limit, MoveVector& out)
       {
-	assert(isEffective());
+	assert(isEffective(env));
 	StoreMoveAction store(out);
-	GenerateCaptureMoves<effect_state_t,StoreMoveAction>::
-	  generateMoves(env.getTurn(), env.state(), to(env), store);
+	GenerateCaptureMoves<CategoryEnv::effect_state_t,StoreMoveAction>::
+	  generateMoves(env.state().getTurn(), env.state(), 
+			getTo(env.lastMove()), store);
       }
-      static void addProbability(const MoveVector& moves, int limit, 
+#if 0
+      static void addProbability(const CategoryEnv& env, 
+				 const MoveVector& moves, int limit, 
 				 MoveLogProbVector& out)
       {
-	assert(isEffective());
-	probTable->addProbability(moves, out);
+	probTable->addProbability(env.state(), moves, limit, out);
       }
+#endif
     };
 
     /**
@@ -56,11 +63,11 @@ namespace osl
       const char *getName() const { return "ContinueCapture"; }
       static bool isEffective(const CategoryEnv& env)
       {
-	return env.hasLastLastMove();
+	return env.hasLastMove(2);
       }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
-	const Move lastLastMove=env.lastLastMove();
+	const Move lastLastMove=env.lastMove(2);
 	return (getFrom(move) == getTo(lastLastMove)) 
 	  && (getCapturePtype(move) != PTYPE_EMPTY);
       }

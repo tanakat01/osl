@@ -45,19 +45,12 @@ namespace osl
       return composeValue(valEv, 
 			  pairEv.computeValWithMove<State,P>(state,move));
     }
-    /** 実現確率探索用 */
-    template<class State,Player P>
-    int computeDiffAfterMoveForRPAbs(const State& state,Move move) const
-    {
-      // pieceEval に任せる． composeValue してはいけない
-      return ev.computeDiffAfterMoveForRPAbs<State,P>(state,move);
-    }
 
     template <class State>
-    int diffWithMove(const State& state, Move move) const
+    static int diffWithMove(const State& state, Move move)
     {
-      return composeValue(ev.diffWithMove(state, move),
-			  pairEv.diffWithMove(state, move));
+      return composeValue(PieceEval::diffWithMove(state, move),
+			  PiecePairEval::diffWithMove(state, move));
     }
 
     template<class State> 
