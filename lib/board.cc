@@ -4,13 +4,13 @@
 
 namespace osl{
 std::ostream& operator<<(std::ostream& os,const Position pos){
-  if(pos==OFFBOARD)
+  if(isOffBoard(pos))
     return os << "OFF";
   return os << "Position(" << getX(pos) << getY(pos) << ")";
 }
 
 std::ostream& csaShow(std::ostream& os,const Position pos){
-  if(pos==OFFBOARD)
+  if(isOffBoard(pos))
     return os << "00";
   return os << getX(pos) << getY(pos);
 }

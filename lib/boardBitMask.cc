@@ -33,7 +33,7 @@ namespace osl{
   static void setBetweenMask(BoardBitMask& mask,Position from,Position to,
 			     Ptype ptype){
     Offset offset=
-      effectOffset(ptypeTable.getEffect(newPtypeO(BLACK,ptype),to-from));
+      effectOffset(ptypeTable.getEffect(newPtypeO(BLACK,ptype),positionDiff(to,from)));
     if(offset==OFFSET_ZERO) return;
     mask.clearAll();
     for(Position pos=from+offset;pos!=to;pos+=offset){

@@ -68,6 +68,7 @@ struct osl::category::ContinueCapture::PositionAction
     const Piece target = state->getPieceAt(pos);
     if (isPiece(target) && (getOwner(target) == alt(state->getTurn())))
     {
+      assert(getPosition(target)==pos);
       if (isBasic(attackerPtype) && canPromote(attackerPtype)
 	  && (canPromotePosition(state->getTurn(), pos)
 	      || canPromotePosition(state->getTurn(), attackFrom)))

@@ -69,7 +69,7 @@ namespace osl
 	const Position to = getTo(move);
 	const Position kingPosition =
 	  env.state->getKingPosition(env.state->getTurn());
-	return Neighboring8::isNeighboring8(kingPosition - getTo(move))
+	return Neighboring8::isNeighboring8(getTo(move),kingPosition)
 	  || Neighboring8::hasEffectFromNeighboring8(*env.state, ptypeo, 
 						     to, kingPosition);
       }

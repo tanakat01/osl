@@ -41,10 +41,9 @@ namespace osl
       {
 	// moveの結果目的のマスの利きが変わるのを調節
 	/** この部分は effectの種類によっては高速に求まるかもしれない */
-	Offset offset=to-from;
 	/** offsetからshortを求める */
 	/** knight moveは0にしたいが，directionTableには対応するものはない */
-	Offset shortOffset=directionTable.getShortOffsetNotKnight(offset);
+	Offset shortOffset=directionTable.getShortOffsetNotKnight(positionDiff(to,from));
 	// knightの場合は変わらない
 	if (shortOffset!=OFFSET_ZERO){
 	  Piece p;
@@ -54,7 +53,7 @@ namespace osl
 	  if (isOnBoardBy<P>(p)){
 	    // 利きあり
 	    const int moveMask=ptypeTable.getMoveMask(getPtype(p));
-	    Direction dir=directionTable.getLongDirection<P>(shortOffset);
+	    Direction dir=directionTable.getLongDirection<P>(positionDiff(to,from));
 	    if ((moveMask&dirToMask(dir))!=0){
 	      myPiecesStore.store(p);
 	    }
@@ -62,7 +61,7 @@ namespace osl
 	  else if (isOnBoardBy<Opponent>(p)){
 	    // 利きあり
 	    const int moveMask=ptypeTable.getMoveMask(getPtype(p));
-	    Direction dir=directionTable.getLongDirection<P>(-shortOffset);
+	    Direction dir=directionTable.getLongDirection<P>(positionDiff(from,to));
 	    if ((moveMask&dirToMask(dir))!=0){
 	      oppPiecesStore.store(p);
 	    }

@@ -6,6 +6,7 @@
 
 class ptypeTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE( ptypeTest );
+  CPPUNIT_TEST( testCanDropTo );
   CPPUNIT_TEST( testIsPromoted );
   CPPUNIT_TEST( testCanPromote );
   CPPUNIT_TEST( testPromote );
@@ -14,6 +15,7 @@ class ptypeTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testShow );
   CPPUNIT_TEST_SUITE_END();
  public:
+  void testCanDropTo();
   void testIsPromoted();
   void testCanPromote();
   void testPromote();
@@ -27,6 +29,10 @@ extern bool isShortTest;
 
 CPPUNIT_TEST_SUITE_REGISTRATION(ptypeTest);
 
+void ptypeTest::testCanDropTo(){
+  CPPUNIT_ASSERT_EQUAL( false, (PtypePlayerTraits<PAWN,BLACK>::canDropTo(newPosition(4,1))));
+  CPPUNIT_ASSERT_EQUAL( false, canDropTo(BLACK,PAWN,newPosition(4,1)));
+}
 void ptypeTest::testIsPromoted(){
   CPPUNIT_ASSERT( isPromoted(PPAWN) == true);
   CPPUNIT_ASSERT( isPromoted(PROOK) == true);

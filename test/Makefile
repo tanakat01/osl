@@ -52,7 +52,8 @@ BOARD_OBJS = generateAllMovesTest.o generateAddEffectMovesTest.o \
 	ptypeListTest.o moveStackTest.o effectUtil.t.o moveSignatureTest.o
 SEARCH_OBJS = mtdfTest.o proofDisProofTest.o dualCheckMateSearcherTest.o \
 	mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \
-	mtdfCaptureCheckIDTest.o compositMtdfCaptureCheckIDTest.o mtdfdebug.o \
+	mtdfCaptureCheckIDTest.o \
+	mtdfdebug.o \
 	checkHashRecordTest.o oracleProverTest.o arrayCheckHashTableTest.o \
 	checkmateSearcherTest.o quiescenceSearch.t.o
 # mtdfCaptureCheckTest.o mtdfCaptureCheckTableTest.o 

@@ -63,7 +63,7 @@ struct DoUndoHelper
 template <Player P, typename State, bool isAttack,bool withoutEffect>
 void nextMoves(State& state,int level,Move lastMove)
 {
-  typedef typename State::effect_state_t effect_t;
+  typedef typename State::simple_board_t effect_t;
   if (level>maxLevel) 
     return;
   MoveVector moves;
@@ -83,11 +83,11 @@ void nextMoves(State& state,int level,Move lastMove)
     assert(!state.hasEffectBy(P,opKingPosition));
 #endif
     if(withoutEffect)
-      GenerateAddEffectMovesWithoutEffect<typename State::effect_state_t,action_t>::
+      GenerateAddEffectMovesWithoutEffect<typename State::simple_board_t,action_t>::
 	generateMoves(P,(effect_t)state,opKingPosition,safeAction);
 #if 0
     else
-      GenerateAddEffectMoves<typename State::effect_state_t,action_t>::
+      GenerateAddEffectMoves<typename State::simple_board_t,action_t>::
 	generateMoves(state,lastMove,safeAction);
 #endif
   }
@@ -219,29 +219,29 @@ int main(int argc,char **argv){
 #endif
     if(boardBitMode){
     std::cerr << "boardBitEffectMode" << std::endl;
-    typedef BoardBitEffect<SimpleBoard> effect_state_t;
-    effect_state_t neState(state);
+    typedef BoardBitEffect<SimpleBoard> effect_board_t;
+    effect_board_t neState(state);
     Move lastMove=newMove(newPosition(4,4),newPosition(4,3),PROOK,
 			  PTYPE_EMPTY,false,BLACK);
-    nextMoves<WHITE,effect_state_t,false,true>(neState,0,lastMove);
+    nextMoves<WHITE,effect_board_t,false,true>(neState,0,lastMove);
   }
 #if 0
   else if(nullMode){
     std::cerr << "nullBoardEffectMode" << std::endl;
-    typedef NullBoardEffect<BitSimpleState> effect_state_t;
-    effect_state_t neState(state);
+    typedef NullBoardEffect<BitSimpleState> effect_board_t;
+    effect_board_t neState(state);
     Move lastMove=newMove(newPosition(4,4),newPosition(4,3),PROOK,
 			  PTYPE_EMPTY,false,BLACK);
-    nextMoves<WHITE,effect_state_t,false,true>(neState,0,lastMove);
+    nextMoves<WHITE,effect_board_t,false,true>(neState,0,lastMove);
   }
 #endif
     else if(simpleMode){
       std::cerr << "nullBoardEffectMode" << std::endl;
-      typedef SimpleBoard effect_state_t;
-      effect_state_t neState(state);
+      typedef SimpleBoard effect_board_t;
+      effect_board_t neState(state);
     Move lastMove=newMove(newPosition(4,4),newPosition(4,3),PROOK,
 			  PTYPE_EMPTY,false,BLACK);
-      nextMoves<WHITE,effect_state_t,false,true>(neState,0,lastMove);
+      nextMoves<WHITE,effect_board_t,false,true>(neState,0,lastMove);
     }
   clock_stop("total", moveCount+1);
   std::cerr << "maxLevel=" << maxLevel << ",moveCount=" << moveCount 

@@ -16,50 +16,76 @@ namespace osl{
    
   /**
    * 利きをつける手を生成するためのテーブル．
+   * 
    */
   class AddEffectTable
   {
-    CArray<NearMask,(8*BOARD_WIDTH+8)*2+1> nearMask[PTYPE_SIZE];
-    CArray<NearMask,(8*BOARD_WIDTH+8)*2+1> nearMaskWithPromote[PTYPE_SIZE];
-    CArray<NearMask,(8*BOARD_WIDTH+8)*2+1> nearMaskLong[PTYPE_SIZE];
+    CArray<NearMask,OFFSET32_SIZE> nearMask[PTYPE_SIZE];
+    CArray<NearMask,OFFSET32_SIZE> nearMaskWithPromote[PTYPE_SIZE];
+    CArray<NearMask,OFFSET32_SIZE> nearMaskLong[PTYPE_SIZE];
     /** 実は 4 bit * 8 のテーブルにするのが自然だった */
-    CArray2d<Offset,(8*BOARD_WIDTH+8)*2+1,8> offsetLong[PTYPE_SIZE];
-    CArray<NearMask,(8*BOARD_WIDTH+8)*2+1> nearMaskPBISHOP;
-    CArray2d<Offset,(8*BOARD_WIDTH+8)*2+1,8> offsetPBISHOP;
-    CArray<NearMask,(8*BOARD_WIDTH+8)*2+1> nearMaskPROOK;
-    CArray2d<Offset,(8*BOARD_WIDTH+8)*2+1,8> offsetPROOK;
-    void setNearMaskLong(Ptype ptype,Offset offset);
+    CArray2d<Offset,OFFSET32_SIZE,8> offsetLong[PTYPE_SIZE];
+    CArray<NearMask,OFFSET32_SIZE> nearMaskPBISHOP;
+    CArray2d<Offset,OFFSET32_SIZE,8> offsetPBISHOP;
+    CArray<NearMask,OFFSET32_SIZE> nearMaskPROOK;
+    CArray2d<Offset,OFFSET32_SIZE,8> offsetPROOK;
+    void setNearMaskLong(Ptype ptype,int dx, int dy);
   public:
     AddEffectTable();
-    NearMask getNearMask(Ptype ptype,Offset offset) const{
-      assert(isValid(ptype));
-      return nearMask[ptype][static_cast<int>(offset)+8*BOARD_WIDTH+8];
+    /**
+     * @param P(template) - 手番のプレイヤー
+     * @param ptype - 動かそうとする駒の種類
+     * @param from - 動かそうとする駒の位置
+     * @param to - 利きをつけたいマス
+     */
+    template<Player P>
+    NearMask getNearMask(Ptype ptype,Position from, Position to) const{
+      assert(isValid(ptype) && isOnBoard(from) && isOnBoard(to));
+      Offset32 offset32=makeBlackOffset32<P>(positionDiff(to,from));
+      return nearMask[ptype][static_cast<int>(offset32)-OFFSET32_MIN];
     }
-    NearMask getNearMaskWithPromote(Ptype ptype,Offset offset) const{
-      assert(isValid(ptype));
-      return nearMaskWithPromote[ptype][static_cast<int>(offset)+8*BOARD_WIDTH+8];
+    template<Player P>
+    NearMask getNearMaskWithPromote(Ptype ptype,Position from, Position to) const{
+      assert(isValid(ptype) && isOnBoard(from) && isOnBoard(to));
+      Offset32 offset32=makeBlackOffset32<P>(positionDiff(to,from));
+      return nearMaskWithPromote[ptype][static_cast<int>(offset32)-OFFSET32_MIN];
     }
-    NearMask getNearMaskLong(Ptype ptype,Offset offset) const{
-      assert(isValid(ptype));
-      return nearMaskLong[ptype][static_cast<int>(offset)+8*BOARD_WIDTH+8];
+    template<Player P>
+    NearMask getNearMaskLong(Ptype ptype,Position from, Position to) const{
+      assert(isValid(ptype) && isOnBoard(from) && isOnBoard(to));
+      Offset32 offset32=makeBlackOffset32<P>(positionDiff(to,from));
+      return nearMaskLong[ptype][static_cast<int>(offset32)-OFFSET32_MIN];
     }
-    Offset getOffsetLong(Ptype ptype,Offset offset,int n){
-      assert(isValid(ptype) && 0<=n && n<8);
-      return offsetLong[ptype](static_cast<int>(offset)+8*BOARD_WIDTH+8,n);
+    template<Player P>
+    Offset getOffsetLong(Ptype ptype,Position from, Position to,int n){
+      assert(isValid(ptype) && isOnBoard(from) && isOnBoard(to) && 
+	     0<=n && n<8);
+      Offset32 offset32=makeBlackOffset32<P>(positionDiff(to,from));
+      return offsetLong[ptype](static_cast<int>(offset32)-OFFSET32_MIN,n);
     }
-    NearMask getNearMaskPBISHOP(Offset offset) const{
-      return nearMaskPBISHOP[static_cast<int>(offset)+8*BOARD_WIDTH+8];
+    template<Player P>
+    NearMask getNearMaskPBISHOP(Position from, Position to) const{
+      assert(isOnBoard(from) && isOnBoard(to));
+      Offset32 offset32=makeBlackOffset32<P>(positionDiff(to,from));
+      return nearMaskPBISHOP[static_cast<int>(offset32)-OFFSET32_MIN];
     }
-    Offset getOffsetPBISHOP(Offset offset,int n){
-      assert(0<=n && n<8);
-      return offsetPBISHOP(static_cast<int>(offset)+8*BOARD_WIDTH+8,n);
+    template<Player P>
+    Offset getOffsetPBISHOP(Position from, Position to,int n){
+      assert(isOnBoard(from) && isOnBoard(to) && 0<=n && n<8);
+      Offset32 offset32=makeBlackOffset32<P>(positionDiff(to,from));
+      return offsetPBISHOP(static_cast<int>(offset32)-OFFSET32_MIN,n);
     }
-    NearMask getNearMaskPROOK(Offset offset) const{
-      return nearMaskPROOK[static_cast<int>(offset)+8*BOARD_WIDTH+8];
+    template<Player P>
+    NearMask getNearMaskPROOK(Position from, Position to) const{
+      assert(isOnBoard(from) && isOnBoard(to));
+      Offset32 offset32=makeBlackOffset32<P>(positionDiff(to,from));
+      return nearMaskPROOK[static_cast<int>(offset32)-OFFSET32_MIN];
     }
-    Offset getOffsetPROOK(Offset offset,int n){
-      assert(0<=n && n<8);
-      return offsetPROOK(static_cast<int>(offset)+8*BOARD_WIDTH+8,n);
+    template<Player P>
+    Offset getOffsetPROOK(Position from, Position to,int n){
+      assert(isOnBoard(from) && isOnBoard(to) && 0<=n && n<8);
+      Offset32 offset32=makeBlackOffset32<P>(positionDiff(to,from));
+      return offsetPROOK(static_cast<int>(offset32)-OFFSET32_MIN,n);
     }
   };
 
