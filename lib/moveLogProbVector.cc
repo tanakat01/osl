@@ -3,10 +3,11 @@
 namespace osl{
   std::ostream& operator<<(std::ostream& os,MoveLogProbVector const& mv){
     os<< "LogProbVector" << std::endl;
-    for(size_t i=0;i<mv.size();i++){
-      os<<mv[i]<<std::endl;
+    for(MoveLogProbVector::const_iterator p=mv.begin(); p!=mv.end(); ++p)
+    {
+      os << *p << std::endl;
     }
-    return os<<std::endl;
+    return os << std::endl;
   }
 }
 
