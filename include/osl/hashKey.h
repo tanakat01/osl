@@ -109,6 +109,13 @@ namespace osl
       return h.value(0);
     }
   };
+
+  /**
+   * ハッシュの衝突を検出した時に throw するために使う.
+   */
+  struct HashCollision
+  {
+  };
 } // namespace osl
 
 #endif /* _HASH_KEY_H */

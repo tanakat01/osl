@@ -1,10 +1,19 @@
 #ifndef _MTDF_TCC
 #define _MTDF_TCC
 #include "osl/search/shouldPromoteCut.h"
-#include "osl/search/simpleHashTable.h"
 #include "osl/category/categoryListUtil.h"
 #include <stdexcept>
 #include <iostream>
+
+namespace osl
+{
+  struct HashCollision;
+  namespace search
+  {
+    struct TableFull;
+  }
+}
+
 /* ------------------------------------------------------------------------- */
 /*	Constructors							     */
 /* ------------------------------------------------------------------------- */
@@ -75,6 +84,11 @@ computeBestMoveIteratively(int limit, Move lastMove, const int step,
   catch (TableFull&)
   {
     std::cerr << "table full\n";
+    return bestMove;
+  }
+  catch (HashCollision&)
+  {
+    std::cerr << "hash collision detected\n";
     return bestMove;
   }
   catch (std::exception& e)
