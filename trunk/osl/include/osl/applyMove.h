@@ -107,8 +107,8 @@ namespace osl
 #endif
       State& s(realState);		// キャスト
 
-      Ptype capturePtype=getPtype(p1);
-      s.doCaptureMove(from,to,p1,promoteMask);
+      Ptype capturePtype=getPtype(victim);
+      s.doCaptureMove(from,to,victim,promoteMask);
       s.setTurn(alt(s.getTurn()));
       func(realState,to);
       s.setTurn(alt(s.getTurn()));
