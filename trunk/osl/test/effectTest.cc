@@ -16,12 +16,7 @@
 using namespace osl;
 
 void effectTest::setUp(){
-#if __GNUC__==2
-  std::istrstream 
-#else
-  std::istringstream 
-#endif
-  iss(
+  state=CsaString(
 "P1-KY-KE *  *  *  *  *  *  * \n"
 "P2 *  *  *  *  *  * -KI-OU * \n"
 "P3 *  * -FU *  * -KI *  *  * \n"
@@ -38,11 +33,7 @@ void effectTest::setUp(){
 "P-00GI\n"
 "P-00GI\n"
 "P-00HI\n"
-);
-  ICsaRecordStream irs(iss);
-  Record rec;
-  irs.load(&rec);
-  state=irs.getState();
+).getInitialState();
   RotEager<BitSimpleState> r(state);
   std::cout << state;
   std::cout << r;
@@ -139,11 +130,7 @@ static int dummy(const BitSimpleState& state){
 
 #if 0
 static void testFile(const std::string& fileName){
-  //  std::cout << "testFile(" << fileName << ")" << std::endl;
-  std::ifstream ifs(fileName.c_str());
-  ICsaRecordStream irs(ifs);
-  Record rec;
-  irs.load(&rec);
+  Record rec=CsaFile(fileName).getRecord();
   BitSimpleState state=rec.getInitialState();
   std::vector<osl::Move> moves=rec.getMoves();
   PieceEffectState pState(state);
@@ -347,10 +334,7 @@ static void timeMovesEffect(char *msg, State& state,const std::vector<osl::Move>
 #if 0
 static void testFileSpeed(const std::string& fileName){
   std::cout << "testSpeed(" << fileName << ")" << std::endl;
-  std::ifstream ifs(fileName.c_str());
-  ICsaRecordStream irs(ifs);
-  Record rec;
-  irs.load(&rec);
+  Record rec=CsaFile(fileName).getRecord();
   BitSimpleState state=rec.getInitialState();
   std::vector<osl::Move> moves=rec.getMoves();
 

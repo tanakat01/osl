@@ -10,7 +10,6 @@ namespace osl {
   enum Position{
     OFFBOARD=0,
     POSITION_MIN=0,
-    POSITION_MAX=0x100,
     POSITION_SIZE=0x100
   };
   

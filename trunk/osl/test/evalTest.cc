@@ -7,12 +7,7 @@
 #include <fstream>
 using namespace osl;
 void evalTest::setUp(){
-#if __GNUC__==2
-  std::istrstream 
-#else
-  std::istringstream 
-#endif
-  iss1(
+  state=CsaString(
 "P1-KY-KE-GI-KI *  * -HI-KE-KY\n"
 "P2 * -HI *  * -KA-OU *  *  * \n"
 "P3-FU * -FU-FU-FU * -GI-FU-FU\n"
@@ -25,11 +20,7 @@ void evalTest::setUp(){
 "P+00FU\n"
 "P+00FU\n"
 "P+00KI\n"
-"+\n");
-  ICsaRecordStream irs1(iss1);
-  Record rec1;
-  irs1.load(&rec1);
-  state=irs1.getState();
+"+\n").getInitialState();
 }
 
 typedef EffectState<BitSimpleState,NumComplexEffectTable<BitSimpleState> > NumEffectState;
@@ -38,10 +29,7 @@ typedef EvalState<EffectHashState,PieceEval > EffectEvalState;
 
 static void testFileShow(std::string const& fileName){
   std::cout << "testFileShow(" << fileName << ")" << std::endl;
-  std::ifstream ifs(fileName.c_str());
-  ICsaRecordStream irs(ifs);
-  Record rec;
-  irs.load(&rec);
+  Record rec=CsaFile(fileName).getRecord();
   BitSimpleState state=rec.getInitialState();
   NumEffectState neState(state);
   EffectHashState hState(neState);
@@ -68,10 +56,7 @@ void evalTest::testShow(){
 
 static void testFileConsistent(std::string const& fileName){
   std::cout << "testFileConsistent(" << fileName << ")" << std::endl;
-  std::ifstream ifs(fileName.c_str());
-  ICsaRecordStream irs(ifs);
-  Record rec;
-  irs.load(&rec);
+  Record rec=CsaFile(fileName).getRecord();
   BitSimpleState state=rec.getInitialState();
   NumEffectState neState(state);
   EffectHashState hState(neState);
