@@ -1,3 +1,5 @@
+CPUTYPE ?= athlon
+
 # Makefile.mf
  ARC = ar rc
  RANLIB = ranlib
@@ -31,10 +33,10 @@ OTHERFLAGS =  -w1 -DNDEBUG
 endif
 else
 ifdef DEBUG
-CXXOPTFLAGS = -O0 -march=athlon
+CXXOPTFLAGS = -O0 -march=$(CPUTYPE)
 OTHERFLAGS =  -pipe -Wall -g -DDEBUG
 else
-CXXOPTFLAGS = -O2 -frename-registers -funroll-loops -march=athlon -finline-limit=4000
+CXXOPTFLAGS = -O2 -frename-registers -funroll-loops -march=$(CPUTYPE) -finline-limit=4000
 ifndef PROF
 CXXOPTFLAGS += -fomit-frame-pointer
 endif
