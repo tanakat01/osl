@@ -373,6 +373,14 @@ namespace osl
 	     ptypeEvalTable.getVal(captured(capturePtypeO))-
 	     ptypeEvalTable.getVal(capturePtypeO));
     }
+
+    /**
+     * QuiescenceSearch §Œªﬁ¥¢§«ª»Õ—
+     */
+    static int getCaptureVal(PtypeO ptypeO)
+    {
+      return ptypeEvalTable.getCaptureVal(ptypeO);
+    }
   };
 
 } // namespace osl
