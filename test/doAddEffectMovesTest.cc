@@ -146,31 +146,32 @@ static void testMoveFile(const std::string& fileName){
   Record rec;
   irs.load(&rec);
   BitSimpleState state=rec.getInitialState();
+  NumEffectState eState(state);
   std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
-    MyAction<BitSimpleState> allMoves;
-    DoAllMoves<BitSimpleState,MyAction>::doMoves(state,state.getTurn(),allMoves);
+    MyAction<NumEffectState> allMoves;
+    DoAllMoves<NumEffectState,MyAction>::doMoves(eState,eState.getTurn(),allMoves);
     for(int y=1;y<=9;y++)
       for(int x=9;x>0;x--){
 	Position pos=newPosition(x,y);
-	MyAction<BitSimpleState> effectMoves;
-	DoAddEffectMoves<BitSimpleState,MyAction>::
-	  doMoves(state,state.getTurn(),pos,effectMoves);
+	MyAction<NumEffectState> effectMoves;
+	DoAddEffectMoves<NumEffectState,MyAction>::
+	  doMoves(eState,eState.getTurn(),pos,effectMoves);
 	for(size_t j=0;j<effectMoves.size();j++)
-	  CPPUNIT_ASSERT( state.isAlmostValidMove(effectMoves[j],true) );
+	  CPPUNIT_ASSERT( eState.isAlmostValidMove(effectMoves[j],true) );
 	// 
 	size_t count=0;
 	for(size_t j=0;j<allMoves.size();j++){
-	  if(isAddEffectMove(state,pos,allMoves[j])){
+	  if(isAddEffectMove(eState,pos,allMoves[j])){
 	    count++;
 	    CPPUNIT_ASSERT(std::find(effectMoves.begin(),effectMoves.end(),allMoves[j])!=effectMoves.end() ||
-			   (std::cout << state << pos << std::endl << allMoves[j] << std::endl,0));
+			   (std::cout << eState << pos << std::endl << allMoves[j] << std::endl,0));
 	  }
 	}
 	CPPUNIT_ASSERT(count == effectMoves.size());
       }
     Move move=moves[i];
-    state.doMove(move);
+    eState.doMove(move);
   }
 }
 
