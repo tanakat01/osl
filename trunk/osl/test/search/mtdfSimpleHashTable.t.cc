@@ -10,6 +10,7 @@
 #include <cppunit/extensions/HelperMacros.h>
 
 using namespace osl::search;
+using namespace osl::misc;
 using namespace osl;
 
 /**

@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* promote.cc
  */
 #include "osl/category/promote.h"

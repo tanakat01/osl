@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* pieceStandIO.cc
  */
 #include "osl/pieceStandIO.h"

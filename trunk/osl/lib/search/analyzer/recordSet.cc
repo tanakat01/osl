@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* recordSet.cc
  */
 #include "osl/search/analyzer/recordSet.h"

@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* piecePairEval.cc
  */
 #include "osl/piecePairEval.h"

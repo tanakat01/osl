@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* doUndoMoveLock.cc
  */
 #include "osl/doUndoMoveLock.h"

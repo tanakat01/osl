@@ -8,13 +8,14 @@
 #include "osl/hashEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
-#include "osl/perfmon.h"
+#include "osl/misc/perfmon.h"
 
 #include <iostream>
 #include <fstream>
 
 using namespace osl;
 using namespace osl::search;
+using namespace osl::misc;
 
 void qsearch(const char *filename);
 
@@ -103,9 +104,9 @@ void qsearch(const char *filename)
 	unlink(logfile);
 	QSearchLog::init(logfile);
       }
-      clock_start();
+      PerfMon clock;
       const int val = qs.search(state.getTurn(), ev, last_move);
-      total_cycles += clock_stop();
+      total_cycles += clock.stop();
       if (verbose)
       {
 	const char *logfile = "/tmp/q-wo-table.log";

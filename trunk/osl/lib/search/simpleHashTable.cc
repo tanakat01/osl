@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* simpleHashTable.cc
  */
 #include "osl/search/simpleHashTable.h"

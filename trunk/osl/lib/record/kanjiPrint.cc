@@ -1,20 +1,17 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* kanjiPrint.cc
  */
-#include "osl/kanjiPrint.h"
+#include "osl/record/kanjiPrint.h"
 #include "osl/ptype.h"
 #include "osl/pieceStand.h"
 #include <iostream>
 
 
-osl::KanjiPrint::
+osl::record::KanjiPrint::
 KanjiPrint(std::ostream& o) : os(o)
 {
 }
 
-osl::KanjiPrint::
+osl::record::KanjiPrint::
 ~KanjiPrint()
 {
 }
@@ -36,14 +33,14 @@ namespace osl
   } // anonymous namespace
 } // namespace osl
 
-const char *osl::KanjiPrint::kanji(PtypeO ptypeo)
+const char *osl::record::KanjiPrint::kanji(PtypeO ptypeo)
 {
   const size_t index = ptypeo -PTYPEO_MIN;
   assert(index < NumKanjis);
   return kanjiPieces[index];
 }
 
-void osl::KanjiPrint::
+void osl::record::KanjiPrint::
 print(const SimpleState& state)
 {
   for(int y=1;y<=9;y++){

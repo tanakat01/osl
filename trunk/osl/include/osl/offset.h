@@ -4,7 +4,7 @@
 #define _OFFSET_H
 
 #include "osl/player.h"
-#include "osl/loki.h"
+#include "osl/misc/loki.h"
 #include <iosfwd>
 
 namespace osl 

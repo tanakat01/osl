@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* ptypePtypeProbTable.cc
  */
 #include "osl/category/ptypePtypeProbTable.h"

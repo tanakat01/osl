@@ -3,8 +3,9 @@
 #ifndef _POSITION_H
 #define _POSITION_H
 
+#include "osl/misc/loki.h"
 #include "osl/offset.h"
-#include "osl/loki.h"
+
 namespace osl 
 {
   /**

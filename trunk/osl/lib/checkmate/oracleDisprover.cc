@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* oracleDisprover.cc
  */
 #include "osl/checkmate/oracleDisprover.h"

@@ -7,7 +7,7 @@
 
 #include "osl/addEffectTable.h"
 #include "osl/piecePairEval.h"
-#include "osl/progress.h"
+#include "osl/progress/ptypeProgress.h"
 #include "osl/pathEncoding.h"
 #include "osl/moveSignature.h"
 
@@ -17,7 +17,7 @@
 namespace osl
 {
   /** y 座標に対応した進行度の係数、最初は0 (使用しない)*/
-  const osl::CArray<int,10> osl::PtypeProgressTable::yVals =
+  const osl::CArray<int,10> osl::progress::PtypeProgressTable::yVals =
   {
     0,4,4,4,3,2,1,0,0,0
   };
@@ -101,7 +101,7 @@ namespace osl
   const MoveSignatureTable Move_Signature_Table;
   const PathEncodingTable Path_Encoding_Table;
   const PiecePairEvalTable Piece_Pair_Eval_Table;
-  const PtypeProgressTable Ptype_Progress_Table;
+  const progress::PtypeProgressTable progress::Ptype_Progress_Table;
 
   const Centering3x3::Table Centering3x3::table;
   const Neighboring8::Table Neighboring8::table;

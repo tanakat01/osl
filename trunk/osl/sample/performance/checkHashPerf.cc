@@ -4,7 +4,7 @@
 // #include "osl/checkmate/simpleCheckHashTable.h"
 #include "osl/hashKey.h"
 #include "osl/pathEncoding.h"
-#include "osl/perfmon.h"
+#include "osl/misc/perfmon.h"
 #include <boost/scoped_ptr.hpp>
 #include <iostream>
 
@@ -12,6 +12,7 @@
 
 using namespace osl;
 using namespace osl::checkmate;
+using namespace osl::misc;
 
 inline HashKey makeKey(size_t i)
 {
@@ -26,7 +27,7 @@ void test(size_t n)
 {
   // stack に置くには大きすぎる
   boost::scoped_ptr<CHECK_HASH_TABLE> table(new CHECK_HASH_TABLE(BLACK));
-  clock_start();
+  PerfMon clock;
   PathEncoding dummy;
   for (size_t i=0; i<n; ++i)
   {
@@ -43,7 +44,7 @@ void test(size_t n)
       table->find(k);
     }
   }
-  clock_stop("total", n);
+  clock.stop("total", n);
 }
 
 int main(int argc, char **argv)

@@ -3,7 +3,7 @@
 #include "osl/utility/pin.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
-#include "osl/perfmon.h"
+#include "osl/misc/perfmon.h"
 #include "osl/applyMove.h"
 
 #include <iostream>
@@ -76,14 +76,14 @@ void run(const char *filename)
   {
     if (i >= skip_first)
     {
-      clock_start();
+      misc::PerfMon clock;
       const PieceMask black_pins = Pin::make(state, BLACK);
       const PieceMask white_pins = Pin::make(state, WHITE);
-      total_cycles += clock_stop();
-      clock_start();
+      total_cycles += clock.stop();
+      clock.restart();
       const PieceMask black_pins_naive = Pin::makeNaive(state, BLACK);
       const PieceMask white_pins_naive = Pin::makeNaive(state, WHITE);
-      total_cycles_naive += clock_stop();
+      total_cycles_naive += clock.stop();
       ++positions;
     }
     if (i >= moves.size())

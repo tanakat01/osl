@@ -9,7 +9,6 @@
 #include "osl/category/categoryFlags.h"
 #include "osl/moveLogProbVector.h"
 #include "osl/effectUtil.h"
-#include "osl/loki.h"
 
 namespace osl
 {

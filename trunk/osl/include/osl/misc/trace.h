@@ -11,14 +11,16 @@
 
 namespace osl
 {
+namespace misc
+{
   struct StaticInitializeTracer
   {
     StaticInitializeTracer(const char *filename);
   };
-  
+} // namespace misc
 } // namespace osl
 
-#define OSL_TRACE static osl::StaticInitializeTracer tracer( __FILE__)
+#define OSL_TRACE static osl::misc::StaticInitializeTracer tracer( __FILE__)
 
 #endif /* _TRACE_H */
 // ;;; Local Variables:

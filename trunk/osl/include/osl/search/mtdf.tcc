@@ -452,7 +452,7 @@ testMove(const MoveLogProb& move, int& val,
   assert(lastF % 2);
 
   if (! timer.timeLeft())
-    throw NoMoreTime();
+    throw misc::NoMoreTime();
 
   val = moveTester.template nullWindowSearch<P>(lastF, move, limit);
   if (betterThan(P, val,maxVal))

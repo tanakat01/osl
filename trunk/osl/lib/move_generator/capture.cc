@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* generateCaptureMoves.cc
  */
 #include "osl/move_generator/capture.h"

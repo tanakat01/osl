@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* slowEval.cc
  */
 #include "osl/checkmate/h_estimator/slowEval.h"

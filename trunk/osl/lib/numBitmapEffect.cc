@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 #include <iostream>
 #include <iomanip>
 #include "osl/numBitmapEffect.h"

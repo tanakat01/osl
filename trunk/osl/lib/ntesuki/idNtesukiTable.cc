@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* ntesukiTable.cc
  */
 #include "osl/ntesuki/idNtesukiTable.h"

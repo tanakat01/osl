@@ -1,7 +1,7 @@
 #include "osl/piece.h"
 #include "osl/pieceTable.h"
 #include "osl/pieceMask.h"
-#include "osl/slowBsf.h"
+#include "osl/misc/slowBsf.h"
 
 #include <iomanip>
 #include <iostream>
@@ -34,6 +34,7 @@ class PieceTest : public CppUnit::TestFixture
 };
 
 using namespace osl;
+using namespace osl::misc;
 extern bool isShortTest;
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PieceTest);

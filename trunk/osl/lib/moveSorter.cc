@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* moveSorter.cc
  */
 #include "osl/moveSorter.h"

@@ -8,10 +8,11 @@
 
 #include "osl/category/standardMoveGenerator.h"
 #include "osl/category/categoryListUtil.h"
-#include "osl/perfmon.h"
+#include "osl/misc/perfmon.h"
 #include <iostream>
 using namespace osl;
 using namespace osl::category;
+using namespace osl::misc;
 
 int moveCount;
 int maxLevel;
@@ -111,7 +112,7 @@ int main(int argc,char **argv)
     "-\n").getInitialState();
   maxLevel=level;
   moveCount=0;
-  clock_start();
+  PerfMon clock;
 
   Move lastMove=Move(Position(4,4),Position(4,3),PROOK,
 		     PTYPE_EMPTY,false,BLACK);
@@ -136,7 +137,7 @@ int main(int argc,char **argv)
     NumEffectState neState(state);
     nextMoves<WHITE,NumEffectState>(neState,0);
   }
-  clock_stop("total", moveCount+1);
+  clock.stop("total", moveCount+1);
   std::cerr << "maxLevel=" << maxLevel << ",moveCount=" << moveCount 
 	    << std::endl;
 

@@ -1,25 +1,26 @@
-#include "osl/kanjiPrint.h"
-#include "osl/simpleState.h"
+#include "osl/record/kanjiPrint.h"
 #include "osl/record/csaString.h"
+#include "osl/simpleState.h"
 #include <iostream>
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
-class kanjiPrintTest : public CppUnit::TestFixture {
-  CPPUNIT_TEST_SUITE(kanjiPrintTest);
+class KanjiPrintTest : public CppUnit::TestFixture {
+  CPPUNIT_TEST_SUITE(KanjiPrintTest);
   CPPUNIT_TEST(testShow);
   CPPUNIT_TEST_SUITE_END();
  public:
   void testShow();
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(kanjiPrintTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(KanjiPrintTest);
 
 using namespace osl;
+using namespace osl::record;
 extern bool isShortTest;
 
-void kanjiPrintTest::testShow(){
+void KanjiPrintTest::testShow(){
   SimpleState state=CsaString(
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"

@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 #include "osl/record/openingBook.h"
 #include "osl/record/record.h"
 #include "osl/record/compactBoard.h"

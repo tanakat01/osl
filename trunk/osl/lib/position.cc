@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* position.cc
  */
 #include "osl/position.h"

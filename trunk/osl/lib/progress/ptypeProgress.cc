@@ -1,11 +1,83 @@
-#include "osl/simpleState.h"
-#include "osl/piece.h"
+#include "osl/progress/ptypeProgress.h"
 #include "osl/pieceTable.h"
-#include "osl/progress.h"
 #include <iostream>
 
-osl::
-Progress::Progress(SimpleState const& state)
+namespace osl
+{
+  namespace progress
+  {
+    /** ゲームの進行度を測る駒の種類別の係数 */
+    template<Ptype T>
+    struct PtypeProgressTraits;
+    // 歩
+    template<>
+    struct PtypeProgressTraits<PAWN>{
+      static const int val=2;
+    };
+    template<>
+    struct PtypeProgressTraits<PPAWN>{
+      static const int val=2;
+    };
+    //
+    template<>
+    struct PtypeProgressTraits<LANCE>{
+      static const int val=5;
+    };
+    template<>
+    struct PtypeProgressTraits<PLANCE>{
+      static const int val=5;
+    };
+    //
+    template<>
+    struct PtypeProgressTraits<KNIGHT>{
+      static const int val=5;
+    };
+    template<>
+    struct PtypeProgressTraits<PKNIGHT>{
+      static const int val=5;
+    };
+    //
+    template<>
+    struct PtypeProgressTraits<SILVER>{
+      static const int val=7;
+    };
+    template<>
+    struct PtypeProgressTraits<PSILVER>{
+      static const int val=7;
+    };
+    //
+    template<>
+    struct PtypeProgressTraits<GOLD>{
+      static const int val=8;
+    };
+    //
+    template<>
+    struct PtypeProgressTraits<BISHOP>{
+      static const int val=7;
+    };
+    template<>
+    struct PtypeProgressTraits<PBISHOP>{
+      static const int val=7;
+    };
+    //
+    template<>
+    struct PtypeProgressTraits<ROOK>{
+      static const int val=10;
+    };
+    template<>
+    struct PtypeProgressTraits<PROOK>{
+      static const int val=10;
+    };
+    //
+    template<>
+    struct PtypeProgressTraits<KING>{
+      static const int val=15;
+    };
+  } // namespace progress
+} // namespace osl
+
+osl::progress::
+PtypeProgress::PtypeProgress(SimpleState const& state)
 {
   int ret=0;
   for (int num=0; num<Piece::SIZE; num++)
@@ -27,7 +99,7 @@ Progress::Progress(SimpleState const& state)
   val=ret;
 }
 
-osl::PtypeProgressTable::PtypeProgressTable()
+osl::progress::PtypeProgressTable::PtypeProgressTable()
 {
   ptype2Val[PAWN]=PtypeProgressTraits<PAWN>::val;
   ptype2Val[PPAWN]=PtypeProgressTraits<PPAWN>::val;
@@ -60,10 +132,10 @@ osl::PtypeProgressTable::PtypeProgressTable()
   }
 }
 
-osl::PtypeProgressTable::~PtypeProgressTable() {
+osl::progress::PtypeProgressTable::~PtypeProgressTable() {
 }
 
-std::ostream& osl::operator<<(std::ostream& os, Progress prog)
+std::ostream& osl::progress::operator<<(std::ostream& os, PtypeProgress prog)
 {
   return os << "progress " << prog.getVal();
 }

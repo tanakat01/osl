@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 #include "osl/move_generator/escape.h"
 #include "osl/move_generator/escape.tcc"
 #include "osl/move_generator/pieceOnBoard.tcc"

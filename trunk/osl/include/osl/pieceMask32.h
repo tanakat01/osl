@@ -3,15 +3,15 @@
 #ifndef PIECEMASK32_H
 #define PIECEMASK32_H
 
+#include "osl/misc/mask.h"
 #include "osl/carray.h"
-#include "osl/mask.h"
 
 namespace osl
 {
   class PieceMask32
   {
   protected:
-    CArray<Mask32,2> mask;
+    CArray<misc::Mask32,2> mask;
   public:
     static int numToIndex(int num)  { return num>>5; }
     static int numToOffset(int num) { return num&31; }
@@ -20,14 +20,14 @@ namespace osl
     {
       resetAll();
     }
-    PieceMask32(Mask32 const& m1,Mask32 const& m2)
+    PieceMask32(const misc::Mask32& m1,const misc::Mask32& m2)
     {
       mask[0]=m1; mask[1]=m2;
     }
   protected:
-    Mask32& writableMask(int index) { return mask[index]; }
+    misc::Mask32& writableMask(int index) { return mask[index]; }
   public:
-    const Mask32& getMask(int index) const
+    const misc::Mask32& getMask(int index) const
     {
       return mask[index];
     }
@@ -39,12 +39,12 @@ namespace osl
     }
     void resetAll()
     {
-      mask[0]=mask[1]=Mask32::makeDirect(0u);
+      mask[0]=mask[1]=misc::Mask32::makeDirect(0u);
     }
     void setAll()
     {
-      mask[0]=Mask32::makeDirect(0xffffffffu); 
-      mask[1]=Mask32::makeDirect(0xffu);
+      mask[0]=misc::Mask32::makeDirect(0xffffffffu); 
+      mask[1]=misc::Mask32::makeDirect(0xffu);
     }
     bool none() const
     {  

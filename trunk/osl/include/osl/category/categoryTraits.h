@@ -4,8 +4,8 @@
 #define _CATEGORYTRAITS_H
 
 #include "osl/category/probTable.h"
+#include "osl/misc/loki.h"
 #include "osl/move.h"
-#include "osl/loki.h"
 
 namespace osl
 {

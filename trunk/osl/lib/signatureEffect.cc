@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* signatureEffect.cc
  */
 #include "osl/signatureEffect.h"

@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 #include "osl/move_classifier/kingOpenMove.h"
 #include "osl/simpleState.h"
 namespace osl

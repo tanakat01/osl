@@ -12,7 +12,7 @@
 #include "osl/moveLogProb.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaIOError.h"
-#include "osl/kanjiPrint.h"
+#include "osl/record/kanjiPrint.h"
 #include "osl/utility/legalMoves.h"
 #include "osl/applyMove.h"
 #include <boost/format.hpp>
@@ -247,7 +247,7 @@ void testFile(const char *filename)
   NumEffectState state(rec.getInitialState());
   vector<osl::Move> moves=rec.getMoves();
 
-  KanjiPrint printer(std::cout);
+  record::KanjiPrint printer(std::cout);
   MoveStack history;
   CategoryEnv env(&state, 2000, &history);
 

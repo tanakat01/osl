@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 #include "osl/carray.h"
 #include <cstdlib>
 namespace osl

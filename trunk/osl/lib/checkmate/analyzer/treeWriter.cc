@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* treeWriter.cc
  */
 #include "osl/checkmate/analyzer/treeWriter.h"

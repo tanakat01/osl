@@ -1,7 +1,7 @@
 /* pathEncoding.cc
  */
+#include "osl/misc/random.h"
 #include "osl/pathEncoding.h"
-#include "osl/random.h"
 #include <iostream>
 
 osl::PathEncodingTable::

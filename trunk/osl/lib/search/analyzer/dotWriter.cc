@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* dotWriter.cc
  */
 #include "osl/search/analyzer/dotWriter.h"

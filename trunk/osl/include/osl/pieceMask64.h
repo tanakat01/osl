@@ -10,7 +10,7 @@ namespace osl
   class PieceMask64
   {
   protected:
-    Mask64 mask;
+    misc::Mask64 mask;
   public:
     static int numToIndex(int num){ return 0; }
     static int numToOffset(int num){ return num; }

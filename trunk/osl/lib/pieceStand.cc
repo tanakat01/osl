@@ -1,9 +1,10 @@
 /* pieceStand.cc
  */
 #include "osl/pieceStand.h"
+
+#include "osl/misc/mask.h"
 #include "osl/ptypeTable.h"
 #include "osl/simpleState.h"
-#include "osl/mask.h"
 #include <boost/static_assert.hpp>
 #include <iostream>
 
@@ -52,7 +53,7 @@ void osl::PieceStand::tryAdd(Ptype type)
 
 bool osl::PieceStand::atMostOneKind() const
 {
-  return BitOp::countBit(getFlags()) <= 1;
+  return misc::BitOp::countBit(getFlags()) <= 1;
 }
 
 bool osl::PieceStand::

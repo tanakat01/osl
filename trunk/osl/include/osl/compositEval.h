@@ -5,14 +5,14 @@
 
 #include "osl/pieceEval.h"
 #include "osl/piecePairEval.h"
-#include "osl/progress.h"
+#include "osl/progress/ptypeProgress.h"
 namespace osl
 {
   class CompositEval
   {
     PieceEval pieceEv;
     PiecePairEval pairEv;
-    Progress progress;
+    progress::PtypeProgress progress;
   public:
     template<class State>
     CompositEval(State const& state);
@@ -67,7 +67,7 @@ namespace osl
     template <class State>
     int diffWithMove(const State& state, Move move) const
     {
-      assert(Progress::getProgress(state) == getProgress());
+      assert(progress::PtypeProgress::getProgress(state) == getProgress());
       return composeValue(PieceEval::diffWithMove(state, move),
 			  PiecePairEval::diffWithMove(state, move),
 			  getProgress());

@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 #include "osl/ntesuki/idNtesukiResult.h"
 #include <iostream>
 
