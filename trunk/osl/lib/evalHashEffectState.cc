@@ -8,8 +8,6 @@
 namespace osl
 {
   // explicit template instantiation
-  template EffectState<BitSimpleState,NumSimpleEffectTable<BitSimpleState> >;
-  template HashState<NumEffectState,HashKey>;
   template EvalState<HashEffectState,PieceEval>;
 
   template
