@@ -54,9 +54,10 @@ BOARD_OBJS = generateAllMovesTest.o boardTest.o ptypeTest.o \
 	kanjiPrintTest.o fixedCapacityVectorTest.o compositEvalTest.o  \
 	generateCaptureMovesTest.o
 SEARCH_OBJS = piecePairEvalTest.o mtdfTest.o \
-	mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o 
-#	mtdfCaptureCheckTest.o mtdfCaptureCheckTableTest.o \
-#	mtdfCaptureCheckIDTest.o piecePairMtdfCaptureCheckIDTest.o 
+	mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \
+	mtdfCaptureCheckIDTest.o compositMtdfCaptureCheckIDTest.o 
+# mtdfCaptureCheckTest.o mtdfCaptureCheckTableTest.o 
+#	
 # checkmateSearcherTest.o 
 # composit にしないと探索してもしょうがないので
 # piecePairMtdfIDTest.o 
