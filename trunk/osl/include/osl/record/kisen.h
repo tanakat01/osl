@@ -30,8 +30,8 @@ namespace osl
       virtual void load(Record*);
       virtual ~IKisenStream(){};
     };
-    // ’¡Ö.kif’¡×’¤È’¤¤’¤¦’³È’Ä¥’»Ò’¤ò’»ý’¤Ä’´ý’Àô’·Á’¼°’¥Õ’¥¡’¥¤’¥ë
-    // ’¼ê’¤Î’¤ß’¤Î’¾ð’Êó’¤¬’Æþ’¤Ã’¤Æ’¤¤’¤ë
+    // ¡Ö.kif¡×¤È¤¤¤¦³ÈÄ¥»Ò¤ò»ý¤Ä´ýÀô·Á¼°¥Õ¥¡¥¤¥ë
+    // ¼ê¤Î¤ß¤Î¾ðÊó¤¬Æþ¤Ã¤Æ¤¤¤ë
     class KisenFile{
     private:
       std::ifstream ifs;
@@ -44,9 +44,9 @@ namespace osl
       SimpleState const& getInitialState() const{ return initialState; }
       const vector<Move> getMoves(size_t index);
     };
-    // ’¡Ö.ipx’¡×’¤È’¤¤’¤¦’³È’Ä¥’»Ò’¤ò’»ý’¤Ä’´ý’Àô’·Á’¼°’¥Õ’¥¡’¥¤’¥ë
-    // ’ÂÐ’¶É’¼Ô’¤Ë’´Ø’¤¹’¤ë’¾ð’Êó(’¡Ö’¥×’¥ì’¥¤’¥ä’¡¼’Ì¾’¡×’¡¤’¡Ö’¥ì’¡¼’¥Æ’¥£’¥ó’¥°’¡×)
-    // ’¤¬’Ê¬’¤«’¤Ã’¤Æ’¤¤’¤ë’¡¥
+    // ¡Ö.ipx¡×¤È¤¤¤¦³ÈÄ¥»Ò¤ò»ý¤Ä´ýÀô·Á¼°¥Õ¥¡¥¤¥ë
+    // ÂÐ¶É¼Ô¤Ë´Ø¤¹¤ë¾ðÊó(¡Ö¥×¥ì¥¤¥ä¡¼Ì¾¡×¡¤¡Ö¥ì¡¼¥Æ¥£¥ó¥°¡×)
+    // ¤¬Ê¬¤«¤Ã¤Æ¤¤¤ë¡¥
     class KisenIpxFile{
       std::ifstream ifs;
       size_t numberOfGames;
