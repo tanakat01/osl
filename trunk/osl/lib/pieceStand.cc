@@ -2,6 +2,7 @@
  */
 #include "osl/pieceStand.h"
 #include <boost/static_assert.hpp>
+#include <iostream>
 
 namespace osl
 {
@@ -19,6 +20,17 @@ namespace osl
   }};
   
   const unsigned int PieceStand::carryMask;
+}
+
+std::ostream& osl::operator<<(std::ostream& os, osl::PieceStand stand)
+{
+  os << "(stand";
+  for (int i=KING; i<=ROOK; ++i)
+  {
+    const Ptype p = (Ptype)i;
+    os << ' ' << stand.get(p);
+  }
+  return os << ")";
 }
 
 /* ------------------------------------------------------------------------- */

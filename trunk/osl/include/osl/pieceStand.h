@@ -4,6 +4,7 @@
 #define _PIECESTAND_H
 #include "osl/ptype.h"
 #include "osl/carray.h"
+#include <iosfwd>
 #include <cassert>
 namespace osl
 {
@@ -94,6 +95,7 @@ namespace osl
     assert(! r.testCarries());
     return l.getFlags() < r.getFlags();
   }
+  std::ostream& operator<<(std::ostream&, PieceStand l);
 } // namespace osl
 
 #endif /* _PIECESTAND_H */
