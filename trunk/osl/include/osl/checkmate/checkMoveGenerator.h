@@ -19,6 +19,12 @@
  */
 #define PAWN_CHECKMATE_SENSITIVE
 
+/**
+ * 捨駒を後回し
+ * 調整必要
+ */
+// #define DELAY_SACRIFICE
+
 namespace osl
 {
   namespace checkmate
