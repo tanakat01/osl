@@ -186,6 +186,8 @@ namespace osl
       mask1&=effect.getMask(1);
       return (mask0|mask1)!=0;
     }
+
+
     /** 
      * @param player 攻撃側
      * @param piece 攻撃側の駒
@@ -234,6 +236,7 @@ namespace osl
       mask0&=onBoardMask.getMask(0);
       return mask0!=0;
     }
+
     /**
      * 利きがある時に1つだけpieceを返す
      * ない時はPIECE_EMPTYを返す
@@ -370,6 +373,58 @@ namespace osl
       mask|=((mask<<8)&(-index));
 #endif
       return (effect.getMask(index) & mask)!=0;
+    }
+    /**
+     * @param P(template) - 利きをつけている側のプレイヤ
+     * @param target - 利きをつけられた場所
+     * @param attackerPiece - multiple attackの場合はPIECE_EMPTY
+     *        そうでないなら利きをつけている駒を返す
+     */
+    template<Player P>
+    bool hasEffectBy(Position target,Piece& attackerPiece) const {
+      attackerPiece=PIECE_EMPTY;
+      const PieceMask& onBoardMask=getOnBoardMask(P);
+      unsigned int mask0=onBoardMask.getMask(0);
+      NumBitmapEffect effect=effects.getEffect(target);
+      mask0&=effect.getMask(0);
+      unsigned int mask1=effect.getMask(1);
+      mask1|=(mask1>>8);
+      mask1&=onBoardMask.getMask(1);
+      if (mask0!=0){
+	if(mask1!=0){
+	  return true;
+	}
+	else{
+	  int num=bsf(mask0);
+	  if((mask0 & ~(1<<num))==0){
+	    attackerPiece=getPieceOf(num);
+	    return true;
+	  }
+	  else{
+	    return true;
+	  }
+	}
+      }
+      else if (mask1!=0){
+	int num=bsf(mask1);
+	if((mask1 & ~(1<<num))==0){
+	  attackerPiece=getPieceOf(num+32);
+	  return true;
+	}
+	return true;
+      }
+      else return false;
+    }
+    /**
+     * 一手前の手が王手かどうか
+     * 一つの駒による王手の場合はattckPieceにその駒を入れる
+     * 複数の駒による王手の場合はPIECE_EMPTYを入れる
+     * @param P(template) - 現在の手番(したがって, 前回のmoveはalt(P))
+     */
+    template<Player P>
+    bool lastMoveIsCheck(Move lastMove,Piece &attackPiece) const{
+      return hasEffectBy<PlayerTraits<P>::opponent>
+	(getPosition(getPieceOf(KingTraits<P>::index)),attackPiece);
     }
   };
 

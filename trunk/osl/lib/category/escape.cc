@@ -41,8 +41,12 @@ struct osl::category::EscapeCommon::Generator
       const Player opponent = alt(state->getTurn());
       const Piece attacker = 
 	EffectUtil::cheapestPiece(opponent, *state, getPosition(p));
-      GenerateEscapeMoves<CategoryEnv::effect_state_t,StoreMoveAction>::
-	generateMoves(*state, state->getTurn(), p, getPosition(attacker), store);
+      if(state->getTurn()==BLACK)
+	GenerateEscapeMoves<BLACK,CategoryEnv::effect_state_t,StoreMoveAction>::
+	  generateMoves(*state, p, attacker, store);
+      else
+	GenerateEscapeMoves<WHITE,CategoryEnv::effect_state_t,StoreMoveAction>::
+	  generateMoves(*state, p, attacker, store);
       for (size_t i=0; i<moves.size(); ++i)
       {
 	const int diff = PieceEval::
@@ -113,14 +117,14 @@ struct osl::category::ImmediateEscape::PositionAction
   template<Player P>
   void doAction(Piece attacker, Position pos)
   {
+    assert(P==alt(state->getTurn()));
     const Piece p = state->getPieceAt(pos);	   // 盤の外かもしれない
     if (isPiece(p) && (getOwner(p) == state->getTurn()))
     {
       MoveVector moves;
       StoreMoveAction store(moves);
-      GenerateEscapeMoves<CategoryEnv::effect_state_t,StoreMoveAction>::
-	generateMoves(*state, state->getTurn(), p,
-		      attackFrom, store);
+      GenerateEscapeMoves<PlayerTraits<P>::opponent,CategoryEnv::effect_state_t,StoreMoveAction>::
+	generateMoves(*state, p,state->getPieceAt(attackFrom), store);
       for (size_t i=0; i<moves.size(); ++i)
       {
 	const int diff = PieceEval::
