@@ -349,7 +349,7 @@ void checkmateSearcherTest::testFilesCheck(){
   int i=0;
   int count=300;
   if (isShortTest)
-      count=10;
+      count=20;
   std::string fileName;
   while((ifs >> fileName) && (++i<count)) {
     if(fileName == "") 
@@ -368,7 +368,7 @@ void checkmateSearcherTest::testFilesNoCheck(){
   int i=0;
   int count=300;
   if (isShortTest)
-      count=10;
+      count=20;
   std::string fileName;
   while((ifs >> fileName) && (++i<count)) {
     if(fileName == "") 
