@@ -8,6 +8,63 @@ namespace osl
 {
   namespace record
   {
+    class OMove
+    {
+    public:
+      OMove(int i) { value = i; }
+      OMove(Move m)
+      { 
+	const Position from = osl::getFrom(m);
+	const Position to = osl::getTo(m);
+	const int bitFrom = (isOffBoard(from) ? 0 : 
+			     (osl::getX(from) << 4 | osl::getY(from)));
+	const int bitTo = (isOffBoard(to) ? 0 : 
+			   (osl::getX(to) << 12 | osl::getY(to) << 8));
+	value = (bitFrom | bitTo |
+		 static_cast<unsigned int>(osl::isPromote(m)) << 19 |
+		 static_cast<unsigned int>(osl::getCapturePtype(m)) << 20 |
+		 static_cast<unsigned int>(osl::getPtype(m)) << 24 |
+		 static_cast<int>(osl::getPlayer(m)) << 28);
+      }
+      Position getFrom()
+      {
+	if ((value & 0xff) == 0)
+	  return OFFBOARD;
+	else
+	  return newPosition((value >> 4) & 0xf, value & 0xf);
+      }
+      Position getTo()
+      {
+	if (((value >> 8) & 0xff) == 0)
+	  return OFFBOARD;
+	else
+	  return newPosition((value >> 12) & 0xf, (value >> 8) & 0xf);
+      }
+      bool isPromote()
+      {
+	return (value >> 19) & 1;
+      }
+      Ptype getCapturePtype()
+      {
+	return static_cast<Ptype>((value >> 20) & 0xf);
+      }
+      Ptype getPtype()
+      {
+	return static_cast<Ptype>((value >> 24) & 0xf);
+      }
+      Player getPlayer()
+      {
+	return static_cast<Player>((value) >> 28);
+      }
+
+      operator Move() { return newMove(getFrom(), getTo(), getPtype(),
+				       getCapturePtype(), isPromote(),
+				       getPlayer()); }
+      operator int() { return value; }
+    private:
+      int value;
+    };
+
     class OBMove
     {
       Move move;
