@@ -1,4 +1,4 @@
-/* printMove.cc
+/* printPiece.cc
  */
 #include "osl/piece.h"
 #include <iostream>
