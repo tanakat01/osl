@@ -3,26 +3,44 @@
 #ifndef _STANDARD_MOVE_GENERATOR_H
 #define _STANDARD_MOVE_GENERATOR_H
 
-#include "osl/categoryList.h"
-#include "osl/kingEscapeMoves.h"
-#include "osl/captureCheckMoveGen.h"
-#include "osl/captureEscapeMoveGen.h"
-#include "osl/otherMoveGen.h"
+#include "osl/category/categoryList.h"
+#include "osl/category/takeBack.h"
+#include "osl/category/check.h"
+#include "osl/category/kingEscape.h"
+#include "osl/category/capture.h"
+#include "osl/category/addEffect.h"
+#include "osl/category/promote.h"
+#include "osl/category/escape.h"
+#include "osl/category/ptypePosition.h"
+#include "osl/category/classify.h"
 
+#define CL CategoryList
 namespace osl
 {
-  /**
-   * 確率探索で使う MoveGenerator
-   * 確率を測った時と同じ順番である必要があることに注意
-   *
-   * 現在はリストの最後は null でなくて良いという仕様
-   */
-  typedef CategoryList
-  <CaptureCheckMoveGenerator, CategoryList
-   <KingEscapeMoves, CategoryList
-    <CaptureEscapeMoveGenerator, OtherMoveGenerator > > >
-  StandardMoveGenerator;
-}
+  namespace category
+  {
+    /**
+     * 確率探索で使う MoveGenerator
+     * 確率を測った時と同じ順番を保つ必要があることに注意
+     */
+    typedef 
+    CL<TakeBack, 
+       CL<KingEscape, 
+	  CL<Check, 
+	     CL<Classify<	// ここで GenerateAllMoves
+      CL<Capture,
+	 CL<Escape,
+	    CL<Promote,
+	       CL<AddEffect,
+		  CL<PtypePosition> > > > > > 
+    > > > >
+      StandardMoveGenerator;
+  } // namespace category
+
+  using category::StandardMoveGenerator;
+
+} // namespace osl
+#undef CL
 
 #endif /* _STANDARD_MOVE_GENERATOR_H */
 // ;;; Local Variables:

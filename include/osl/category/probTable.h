@@ -17,7 +17,7 @@ namespace osl
        * -2750以上32ごとのprobを与える。
        */
       const CArray<int,172> prob32;
-      int getProb(int diff) const
+      int getProbOfPieceValue(int diff) const
       {
 	if (diff<-2750) 
 	  return 1000;
@@ -30,16 +30,22 @@ namespace osl
 	}
       }
       template <class State>
-      void addProbability(State& state, 
+      int getProb(const State& state, Move m) const
+      {
+	  const int diff = PieceEval::
+	    computeDiffAfterMoveForRP(state, state.getTurn(), m);
+	  return getProbOfPieceValue(diff);
+      }
+      
+      template <class State>
+      void addProbability(const State& state, 
 			  const MoveVector& rawMoves, int limit,
 			  MoveLogProbVector& out) const
       {
 	for (MoveVector::const_iterator p=rawMoves.begin(); 
 	     p!=rawMoves.end(); ++p)
 	{
-	  const int diff = PieceEval::
-	    computeDiffAfterMoveForRP(state,state.getTurn(),*p);
-	  const int moveProb = getProb(diff);
+	  const int moveProb = getProb(state, *p);
 	  if (moveProb <= limit) 
 	    out.push_back(*p, moveProb);
 	}

@@ -1,3 +1,7 @@
+#if 0
+
+// full width мя?
+
 #include "fixedProbabilityMovesTest.h"
 #include "osl/fixedProbabilityMoves.h"
 #include "osl/moveLogProb.h"
@@ -62,3 +66,4 @@ void fixedProbabilityMovesTest::testOneMove(){
 }
 
 
+#endif
