@@ -1,13 +1,13 @@
 # Makefile.mf
 
-# CXX = icc
-#  PROF = -O3  -wp_ipo -ipo_obj -unroll8 -I/opt/intel/compiler50/ia32/include/  # -prof_use
-#  PROF = -O  -I/opt/intel/compiler50/ia32/include/  # -prof_use
+ CXX = icc
+#  PROF = -DNDEBUG -O3  -wp_ipo -ipo_obj -unroll8 -I/opt/intel/compiler50/ia32/include/  # -prof_use
+  PROF = -O  -I/opt/intel/compiler50/ia32/include/  # -prof_use
 # PROF = -O0 -g -I/opt/intel/compiler50/ia32/include/
 # PROF = -p -O3 -axiM -xiM -wp_ipo -ipo_obj -unroll8
-  CXX      = g++
-#  PROF    =  -Wall -O2
- PROF    = -Wall -g -DDEBUG
+#  CXX      = g++
+# PROF    =  -DNDEBUG -Wall -O2
+# PROF    = -Wall -g -DDEBUG
 C_FLAGS =  $(PROF) -L/usr/local/include/g++-v3 -I. -I/usr/local/include -I/usr/local/lib/glib/include -I/usr/lib/glib/include -I/usr/include/gtk-1.2/ -I/usr/include/glib-1.2/ # -DDEBUG
 CXXFLAGS =  $(PROF)  -I/usr/local/lib/glib/include -I/usr/lib/glib/include -I/usr/include/gtk-1.2/ -I/usr/include/glib-1.2/ # -DDEBUG
 # L_FLAGS =  $(PROF) -L/usr/X11R6/lib -L/usr/local/lib -L/usr/local/lib/glib/include -L/usr/lib/glib/include 
@@ -35,23 +35,17 @@ piece.o : piece.h
 
 pieceTest.o : pieceTest.h piece.h
 
-state.o : state.h
+state.o : board.h ptype.h piece.h state.h
 
-state.h : board.h ptype.h piece.h
+stateTest.o : stateTest.h state.h board.h ptype.h 
 
-stateTest.o : stateTest.h state.h
+recordTest.o : recordTest.h record.h move.h
 
-record.h : move.h
+record.o : record.h move.h
 
-recordTest.o : recordTest.h record.h
+csaTest.o : csaTest.h csa.h record.h
 
-record.o : record.h
-
-csa.h : record.h
-
-csaTest.o : csaTest.h csa.h
-
-csa.o : csa.h
+csa.o : csa.h record.h
 
 mytest: $(TEST_O_FILES)
 	$(CXX) $(L_FLAGS) -o mytest $(TEST_O_FILES) $(L_POSTFLAGS) -lcppunit

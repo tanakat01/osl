@@ -1,5 +1,30 @@
 #include "piece.h"
 
+const Ptype numToPtype[40]={
+  PAWN,PAWN,PAWN,PAWN,PAWN,PAWN,PAWN,PAWN,PAWN,
+  PAWN,PAWN,PAWN,PAWN,PAWN,PAWN,PAWN,PAWN,PAWN,
+  KNIGHT,KNIGHT,KNIGHT,KNIGHT,SILVER,SILVER,SILVER,SILVER,
+  GOLD,GOLD,GOLD,GOLD,KING,KING,
+  LANCE,LANCE,LANCE,LANCE,BISHOP,BISHOP,RUKE,RUKE,
+};
+
+// 本当は singleton patternを使って書くべきだが
+const unsigned int numToMask[40]={
+  0x3ffff, 0x3ffff, 0x3ffff, 0x3ffff, 0x3ffff, 0x3ffff, 0x3ffff, 0x3ffff, 0x3ffff,
+  0x3ffff, 0x3ffff, 0x3ffff, 0x3ffff, 0x3ffff, 0x3ffff, 0x3ffff, 0x3ffff, 0x3ffff,
+  0x3c0000, 0x3c0000, 0x3c0000, 0x3c0000,
+  0x3c00000, 0x3c00000, 0x3c00000, 0x3c00000, 
+  0x3c000000, 0x3c000000, 0x3c000000, 0x3c000000, 
+  0xc0000000, 0xc0000000, 
+  0xf, 0xf, 0xf, 0xf, 
+  0x30, 0x30, 0xc0, 0xc0,
+};
+
+const unsigned int ptypeToNum[16]={
+  0,0,0,0,0,0,0,0,
+  30,26,0,32,18,22,36,38,
+};
+
 std::ostream& operator<<(std::ostream& os,const Piece piece){
     return  os << "Piece(" << getOwner(piece) << "," << getPtype(piece) 
 	       << ",num=" << getNum(piece) 
@@ -14,14 +39,15 @@ std::ostream& csaShow(std::ostream& os, const Piece piece){
     return os << " * ";
   }
   os << getOwner(piece);
+  assert( unpromote(getPtype(piece))==numToPtype[getNum(piece)] );
   return csaShow(os,getPtype(piece));
 }
 std::ostream& operator<<(std::ostream& os,const PieceMask pieceMask){
   os << "PieceMask(";
   for(int i=0;i<32;i++)
-    os << ((pieceMask.getMask0()>>i)&1);
+    os << ((pieceMask.getMask(0)>>i)&1);
   os << ',';
   for(int i=0;i<PIECE_SIZE-32;i++)
-    os << ((pieceMask.getMask1()>>i)&1);
+    os << ((pieceMask.getMask(1)>>i)&1);
   return os << ')';
 }
