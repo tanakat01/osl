@@ -6,7 +6,7 @@ namespace osl
 {
   namespace category
   {
-    DEF_CATEGORY_TABLE(FixedValueTable, KingEscape);
+    DEF_CATEGORY_TABLE(PieceValueTable, KingEscape);
     DEF_CATEGORY_TABLE(FixedValueTable, EnteringKing);
     DEF_CATEGORY_TABLE(PieceValueTable, DirectDefenseToKing8);
   }

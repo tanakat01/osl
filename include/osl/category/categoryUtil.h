@@ -121,8 +121,16 @@ namespace osl
 	    computeDiffAfterMoveForRP(*env.state, *p);
 	  const size_t index = Category::getIndex(env, *p, diff);
 	  const int moveProb = Category::probTable[index];
-	  if (moveProb <= env.limit) 
-	    out.push_back(*p, moveProb);
+	  if (! Category::isKingEscape)
+	  {
+	    if (moveProb <= env.limit) 
+	      out.push_back(*p, moveProb);
+	  }
+	  else
+	  {
+	    // 玉が逃げる手は作る時は全部作らないと探索がうまく動かない
+	    out.push_back(*p, std::min(moveProb, env.limit));
+	  }
 	}
 	out.sortByProbability();
       }

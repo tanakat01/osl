@@ -20,7 +20,7 @@ namespace osl
     {
       BOOST_STATIC_ASSERT(IsCategoryList<SubCategories>::isCategoryList);
 
-      static int minProb() { return 0; }
+      static int minProb() { return 180; } // 適当
       static const char *getName() { return "*classify*"; }
       static void generate(const CategoryEnv& env, MoveLogProbVector& out);
       /** 最初に該当したカテゴリの値を返す */

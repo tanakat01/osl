@@ -58,8 +58,8 @@ namespace osl
      * 確率を測った時と同じ順番を保つ必要があることに注意
      */
     typedef 
-    CL(TakeBack, 
-       CL(KingEscape, 
+    CL(KingEscape, 
+       CL(TakeBack, 
 	  CL(Capture<ROOK>,
 	     CL(ContinueCapture,
 		CL(Capture<BISHOP>,

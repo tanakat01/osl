@@ -75,7 +75,7 @@ namespace osl
       
 	const bool tryNext = f(Category::getName(), moves);
 	// もし王手がかかっていたら他のカテゴリーは試してもしょうがない
-	return (! Category::cutIfGenerate) 
+	return (! Category::isKingEscape) 
 	  && tryNext;
       }
       /** 
