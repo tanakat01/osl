@@ -139,13 +139,13 @@ EffectKing24::estimate(Player attacker, const NumEffectState& state,
   for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
   {
     const Ptype ptype = PieceStand::order[i];
-    if (const int attack_count = state.countPieceStand(attacker, ptype))
+    if (const int attack_count = state.countPiecesOnStand(attacker, ptype))
     {
       const int index = ATTACK_STAND_INDEX + i;
       proof    += attack_count * proof_weights[index];
       disproof += attack_count * disproof_weights[index];
     }
-    if (const int defense_count = state.countPieceStand(defender, ptype))
+    if (const int defense_count = state.countPiecesOnStand(defender, ptype))
     {
       const int index = DEFENSE_STAND_INDEX + i;
       proof    += defense_count * proof_weights[index];

@@ -178,10 +178,10 @@ namespace osl
       return isOnBoard(getPieceOf(num));
     }
     template<Player P,Ptype T>
-    bool hasPieceInStand() const {
+    bool hasPieceOnStand() const {
       return (getOffBoardMask(P).getMask(PtypeFuns<T>::indexNum) & static_cast<mask_t>(PtypeFuns<T>::indexMask))!=0;
     }
-    bool hasPieceInStand(Player player,Ptype ptype) const{
+    bool hasPieceOnStand(Player player,Ptype ptype) const{
 #if OSL_WORDSIZE == 64
       /** 
        * ptypeTable.getIndex(ptype)をconstant 0を返すように変更したので
@@ -197,7 +197,7 @@ namespace osl
     /**
      * 持駒の枚数を数える
      */
-    int countPieceStand(Player pl,Ptype ptype) const{
+    int countPiecesOnStand(Player pl,Ptype ptype) const{
       return countBit(static_cast<mask_int_t>(getOffBoardMask(pl).getMask(ptypeTable.getIndex(ptype))
 		      & ptypeTable.getMaskLow(ptype)));
     }

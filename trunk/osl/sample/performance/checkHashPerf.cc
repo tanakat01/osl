@@ -31,7 +31,7 @@ void test(size_t n)
   for (size_t i=0; i<n; ++i)
   {
     const HashKey& k = makeKey(i);
-    /*CheckHashRecord *record =*/ table->allocate(k, dummy);
+    /*CheckHashRecord *record =*/ table->allocate(k, PieceStand(), dummy);
     if (findAfter)
       table->find(k);
   }

@@ -186,7 +186,7 @@ template<osl::Player P>
 void osl::move_generator::Drop<State,Action>::
 generateMoves(const State& state,Action& action)
 {
-  if(state.template hasPieceInStand<P,PAWN>())
+  if(state.template hasPieceOnStand<P,PAWN>())
     generateDropMovesPawn<P,EmptyType,true>(state,action,EmptyType());
   else
     generateDropMovesPawn<P,EmptyType,false>(state,action,EmptyType());
@@ -198,7 +198,7 @@ template<osl::Player P,typename PawnMaskT,
 void osl::move_generator::Drop<State,Action>::
 generateDropMovesGold(const State& state,Action& action,PawnMaskT pawnMask)
 {
-  if(state.template hasPieceInStand<P,BISHOP>())
+  if(state.template hasPieceOnStand<P,BISHOP>())
     generateDropMovesBishop<P,PawnMaskT,hasPawn,hasLance,hasKnight,hasSilver,hasGold,true>(state,action,pawnMask);
   else
     generateDropMovesBishop<P,PawnMaskT,hasPawn,hasLance,hasKnight,hasSilver,hasGold,false>(state,action,pawnMask);
@@ -210,7 +210,7 @@ template<osl::Player P>
 void osl::move_generator::Drop<State,Action>::
 generateMovesWithPawnMask(const State& state,Action& action,BitXmask pawnMask)
 {
-  if(state.template hasPieceInStand<P,PAWN>())
+  if(state.template hasPieceOnStand<P,PAWN>())
     generateDropMovesPawn<P,BitXmask,true>(state,action,pawnMask);
   else
     generateDropMovesPawn<P,BitXmask,false>(state,action,pawnMask);

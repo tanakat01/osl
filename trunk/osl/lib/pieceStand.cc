@@ -38,7 +38,7 @@ PieceStand(Player pl, const SimpleState& state)
   for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
   {
     const Ptype ptype = PieceStand::order[i];
-    add(ptype, state.countPieceStand(pl, ptype));
+    add(ptype, state.countPiecesOnStand(pl, ptype));
   }
 }
 
