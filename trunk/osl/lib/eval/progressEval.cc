@@ -13,7 +13,7 @@ ProgressEval::setValues(const SimpleState& state, int progress16,
   endgame_eval_t::setValues(state, endgame);
   for (int i=0; i<Piece::SIZE; ++i)
   {
-    out[i] = composeValue(opening[i], endgame[i], progress16);
+    out[i] = composeValue(opening[i] & (~1), endgame[i] & (~1), progress16);
   }
 }
 
