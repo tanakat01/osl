@@ -19,7 +19,7 @@ class generateAllMovesTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testMoveMember );
   CPPUNIT_TEST_SUITE_END();
  private:
-  osl::NumEffectState state;
+  osl::SimpleState state;
  public:
   generateAllMovesTest::generateAllMovesTest();
   void testMoveGen();
@@ -34,7 +34,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(generateAllMovesTest);
 
 generateAllMovesTest::generateAllMovesTest()
 {
-  state=NumEffectState(CsaString(
+  state=CsaString(
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -47,7 +47,7 @@ generateAllMovesTest::generateAllMovesTest()
 "P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
 "P-00KI00KY00FU00FU\n"
 "P-00AL\n"
-"+\n").getInitialState());
+"+\n").getInitialState();
 }
 
 template<class State>
