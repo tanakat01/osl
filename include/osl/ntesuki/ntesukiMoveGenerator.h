@@ -73,7 +73,7 @@ namespace osl {
 			  const Position pos)
     {
 #if OSL_WORDSIZE == 64
-      const PieceMask bigPieceMask (PieceMaskBase(
+      const PieceMask bigPieceMask (container::PieceMaskBase(
 						  PieceMask::numToMask (PtypeTraits<ROOK>::indexMin)
 						  | PieceMask::numToMask (PtypeTraits<ROOK>::indexMin + 1)
 						  | PieceMask::numToMask (PtypeTraits<BISHOP>::indexMin)
