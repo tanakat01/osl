@@ -140,10 +140,10 @@ void testIsEvalValueConsistent(std::string const& fileName){
 
 void evalTest::testIsEvalValueConsistent(){
   std::ifstream ifs("./kifdat/FILES");
-  for(int i=0;i<100 && !ifs.eof() ; i++){
-    std::string fileName;
-    ifs >> fileName;
-    if(fileName == "") break;
+  std::string fileName;
+  for(int i=0;i<100 && (ifs >> fileName); i++){
+    if(fileName == "") 
+      break;
     ::testIsEvalValueConsistent("./kifdat/" + fileName);
   }
 }

@@ -178,11 +178,12 @@ void effectTest::testCsaFiles(){
   std::ifstream ifs("./kifdat/FILES");
   int i=0;
   int count=100;
-  if(isShortTest) count=10;
-  while(!ifs.eof() && ++i<count){
-    std::string fileName;
-    ifs >> fileName;
-    if(fileName == "") break;
+  if (isShortTest)
+      count=10;
+  std::string fileName;
+  while((ifs >> fileName) && (++i<count)) {
+    if(fileName == "") 
+	break;
     testFile("./kifdat/" + fileName);
   }
 }
@@ -393,9 +394,8 @@ void effectTest::testSortedEffect()
 void effectTest::testSpeed(){
 #if 0
   std::ifstream ifs("./kifdat/FILES");
-  while(!ifs.eof()){
-    std::string fileName;
-    ifs >> fileName;
+  std::string fileName;
+  while(ifs >> fileName){
     if(fileName == "") break;
     testFileSpeed("./kifdat/" + fileName);
   }
