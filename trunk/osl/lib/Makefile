@@ -80,7 +80,8 @@ CHECKMATE_OBJS = dualCheckMateSearcher.o \
 	checkHashRecord.o checkMoveGenerator.o oraclePool.o oracleProver.o \
 	proofDisProof.o dominanceTable.o \
 	checkTableAnalyzer.o limitToCheckCount.o checkStack.o sameBoardList.o \
-	treeWriter.o showAllTree.o treeTraverser.o
+	treeWriter.o showAllTree.o treeTraverser.o \
+	h_estimator/attackStand.o
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
 	probOfEachCategory.o mate.o defense.o probTable.o kingEscape.o \
@@ -101,7 +102,7 @@ phony-mkdir:
 libosl.a : $(OBJS)
 	-mkdir .objs
 	(cd .objs; for o in $(OBJS); do \
-	  target=`echo $$o|sed -e 's/\//-/'`; \
+	  target=`echo $$o|sed -e 's/\//-/g'`; \
 	  if [ ! -f $$target ]; then \
 	    ln -s ../$$o $$target; \
 	  fi; \
