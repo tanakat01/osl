@@ -4,6 +4,7 @@
 #define _CARRAY_H
 #include <cstddef>
 #include <cassert>
+#include <algorithm>
 namespace osl
 {
   /**
@@ -20,6 +21,9 @@ namespace osl
     iterator begin() { return &elements[0]; }
     iterator end() { return &elements[Capacity]; }
 
+    void clear(){
+      std::fill(begin(),end(),T());
+    }
     T& operator[] (size_t i) 
     {
       assert(i < Capacity);

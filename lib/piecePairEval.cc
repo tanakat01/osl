@@ -9,7 +9,7 @@
 namespace osl
 {
   const PiecePairEvalTable piecePairEvalTable;
-  signed char PiecePairEvalTable::positionToIndex[];
+  CArray<signed char, POSITION_SIZE> PiecePairEvalTable::positionToIndex;
 
   BOOST_STATIC_ASSERT(PiecePairEvalTable::maxPtypeOIndex == 32);
   // roundup が 2^n かつ 2 以上であることの確認
@@ -20,10 +20,10 @@ namespace osl
 
 osl::PiecePairEvalTable::PiecePairEvalTable()
 {
-  std::fill(values, values+maxPairIndex, 0);
+  values.clear();
 
   // positionToIndex の初期化: 後で移動すること
-  std::fill(positionToIndex, positionToIndex+POSITION_SIZE, -1);
+  positionToIndex.clear();
 
   int cur = 0;
   positionToIndex[0] = cur++;
@@ -52,7 +52,7 @@ loadFromBinaryFile(const char *filename) const
 {
   std::cerr << "PiecePairEvalTable loading  " << filename << "\n";
   std::ifstream is(filename);
-  is.read(reinterpret_cast<char*>(values), sizeof(values));
+  is.read(reinterpret_cast<char*>(&values[0]), sizeof(values));
   if (! is)
     return false;
 

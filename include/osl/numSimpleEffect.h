@@ -280,6 +280,24 @@ namespace osl {
       return (mask0|mask1)!=0;
     }
     /** 
+     * @param player ¹¶·âÂ¦
+     * @param piece ¹¶·âÂ¦¤Î¶ð
+     * @param target ÂÐ¾Ý¤Î¥Þ¥¹
+     */
+    bool hasEffectNotBy(Player player,Piece piece,Position target) const {
+      assert(getOwner(piece)==player);
+      PieceMask onBoardMask=getOnBoardMask(player);
+      int num=getNum(piece);
+      onBoardMask.clearNum(num);
+      unsigned int mask0=onBoardMask.getMask(0);
+      unsigned int mask1=onBoardMask.getMask(1);
+      mask1|=(mask1<<8);
+      NumBitmapEffect effect=effects.getEffect(target);
+      mask0&=effect.getMask(0);
+      mask1&=effect.getMask(1);
+      return (mask0|mask1)!=0;
+    }
+    /** 
      * Æó¤Ä°Ê¾å¤Î¶ð¤«¤éÍø¤­¤¬¤¢¤ë
      * @param player ¹¶·âÂ¦
      * @param target ÂÐ¾Ý¤Î¥Þ¥¹
