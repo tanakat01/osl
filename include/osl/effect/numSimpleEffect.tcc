@@ -223,14 +223,15 @@ doDropMove(Position to,Ptype ptype)
 {
   Piece oldPiece;
   PtypeO ptypeO;
-  int num, numIndex, numLow;
+  int num, numIndex;
+  mask_t numMask;
   if(State::getTurn()==BLACK){
     apply_move::ApplyDoUndoDropMove<BLACK,NumSimpleEffect<State> >
-      ::prologue(*this, to, ptype, oldPiece, num, ptypeO, numIndex, numLow);
+      ::prologue(*this, to, ptype, oldPiece, num, ptypeO, numIndex, numMask);
   }
   else{
     apply_move::ApplyDoUndoDropMove<WHITE,NumSimpleEffect<State> >
-      ::prologue(*this, to, ptype, oldPiece, num, ptypeO, numIndex, numLow);
+      ::prologue(*this, to, ptype, oldPiece, num, ptypeO, numIndex, numMask);
   }
   if (ptype==PAWN)
     setPawn(State::getTurn(),to);
@@ -346,7 +347,8 @@ class osl::apply_move::DoUndoMoveLockDrop<osl::effect::NumSimpleEffect<BaseState
   Position to;
   Piece oldPiece;
   PtypeO ptypeO;
-  int num, numIndex, numLow;
+  int num, numIndex;
+  mask_t numMask;
   bool pawnDrop;
 public:
   DoUndoMoveLockDrop(state_t& s, Position t, Ptype ptype)
@@ -354,11 +356,11 @@ public:
   {
     if(state.getTurn()==BLACK){
       apply_move::ApplyDoUndoDropMove<BLACK,NumSimpleEffect<BaseState> >::
-	prologue(s, to, ptype, oldPiece, num, ptypeO, numIndex, numLow);
+	prologue(s, to, ptype, oldPiece, num, ptypeO, numIndex, numMask);
     }
     else{
       apply_move::ApplyDoUndoDropMove<WHITE,NumSimpleEffect<BaseState> >::
-	prologue(s, to, ptype, oldPiece, num, ptypeO, numIndex, numLow);
+	prologue(s, to, ptype, oldPiece, num, ptypeO, numIndex, numMask);
     }
     pawnDrop = (ptype==PAWN);
     if (pawnDrop)
@@ -370,11 +372,11 @@ public:
       state.clearPawn(state.getTurn(),to);
     if(state.getTurn()==BLACK){
       apply_move::ApplyDoUndoDropMove<BLACK,NumSimpleEffect<BaseState> >::
-	epilogue(state, to, oldPiece, num, ptypeO, numIndex, numLow);
+	epilogue(state, to, oldPiece, num, ptypeO, numIndex, numMask);
     }
     else{
       apply_move::ApplyDoUndoDropMove<WHITE,NumSimpleEffect<BaseState> >::
-	epilogue(state, to, oldPiece, num, ptypeO, numIndex, numLow);
+	epilogue(state, to, oldPiece, num, ptypeO, numIndex, numMask);
     }
   }
 };

@@ -84,6 +84,14 @@ namespace osl
       assert(mask);
       return (mask & (mask-1));
     }
+    /**
+     * non-zeroのmaskのsetされているビットをLSBから探し，そのビットだけがsetされたmaskを返す.
+     */
+    template <class Integer>
+    static Integer lowestBit(Integer mask){
+      assert(mask);
+      return static_cast<Integer>(mask & (-mask));
+    }
   };
   
 #if 0
