@@ -552,33 +552,9 @@ namespace osl{
     CArray2d<EffectContent,PTYPEO_SIZE,(8*BOARD_WIDTH+8)*2+1> effectTableNotLongU;
     CArray2d<unsigned int, 2, SHORT_DIRECTION_SIZE> shortMoveMask;
     
-    template<Ptype T,class C>
-    void initPtype(C);
-    template<Ptype T>
-    void initPtypeSub(Int2Type<false> isBasic){
-      names[static_cast<int>(T)]=PtypeTraits<T>::name();
-      csaNames[static_cast<int>(T)]=PtypeTraits<T>::csaName();
-      moveMasks[static_cast<int>(T)]=PtypeTraits<T>::moveMask;
-      betterToPromote[static_cast<int>(T)]=PtypeTraits<T>::betterToPromote;
-    }
-    template<Ptype T>
-    void initPtypeSub(Int2Type<true> isBasic){
-      initPtypeSub<T>(Int2Type<false>());
-      numMaskLows[static_cast<int>(T)]=PtypeFuns<T>::indexMask;
-      numIndices[static_cast<int>(T)]=PtypeFuns<T>::indexNum;
-      if(canPromote(T)){
-	numMaskLows[static_cast<int>(promote(T))]=PtypeFuns<T>::indexMask;
-	numIndices[static_cast<int>(promote(T))]=PtypeFuns<T>::indexNum;
-      }
-      /** 黒 */
-      canDropLimit[0][static_cast<int>(T)]=newPosition(1,PtypeTraits<T>::dropBlackFromY);
-      /** 白 */
-      canDropLimit[1][static_cast<int>(T)]=newPosition(9,10-PtypeTraits<T>::dropBlackFromY);
-    }
-    template<Ptype T>
-    void initPtype(){
-      initPtypeSub<T>(Int2Type<PtypeTraits<T>::isBasic>());
-    }
+    template<Ptype T> void initPtypeSub(Int2Type<false> isBasic);
+    template<Ptype T> void initPtypeSub(Int2Type<true> isBasic);
+    template<Ptype T> void initPtype();
   public:
     PtypeTable();
     void init();
@@ -631,22 +607,7 @@ namespace osl{
   };
   
   extern PtypeTable ptypeTable;
-#if 0
-  template<Player P> 
-  bool canDropTo(Ptype ptype,Position pos){
-    switch(ptype){
-    case PAWN: return PtypePlayerTraits<PAWN,P>::canDropTo(pos);
-    case LANCE: return PtypePlayerTraits<LANCE,P>::canDropTo(pos);
-    case KNIGHT: return PtypePlayerTraits<KNIGHT,P>::canDropTo(pos);
-    case SILVER: return PtypePlayerTraits<SILVER,P>::canDropTo(pos);
-    case GOLD: return PtypePlayerTraits<GOLD,P>::canDropTo(pos);
-    case BISHOP: return PtypePlayerTraits<BISHOP,P>::canDropTo(pos);
-    case ROOK: return PtypePlayerTraits<ROOK,P>::canDropTo(pos);
-    default: // king も含めてdropできない
-      return false;
-    }
-  }
-#else
+
   template<Player P> 
   static inline bool canDropTo(Ptype ptype,Position pos);
   template<>
@@ -657,7 +618,7 @@ namespace osl{
   static inline bool canDropTo<WHITE>(Ptype ptype,Position pos){
     return static_cast<int>(pos)<=ptypeTable.getCanDropLimit(WHITE,ptype);
   }
-#endif
+
   inline bool canDropTo(Player pl,Ptype ptype,Position pos)
   {
     if(pl==BLACK)

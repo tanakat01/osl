@@ -112,17 +112,17 @@ void evalTest::testSoma(){
   EvalHashEffectState eState(hState);
   {
     int ret=eState.template computeValWithMove<BLACK>( newMove(newPosition(1,5),newPosition(1,4),PAWN,PAWN,false,BLACK) );
-    /** $BAj<j$,<h$jBX$($5$J$$$N$,:GA1(B */
+    /** ¡ÍºÍ§¨ºË§Í¬ÿ§®§µ§ §§§Œ§¨∫«¡± */
     CPPUNIT_ASSERT(-300==ret ||(std::cout << "ret\t" << ret << std::endl,0));
   }
   {
     int ret=eState.template computeValWithMove<BLACK>( newMove(newPosition(6,5),newPosition(9,2),PBISHOP,PTYPE_EMPTY,true,BLACK) );
-    /** $B9a<V<h$jJV$7(B only */
+    /** π·º÷ºË§Í ÷§∑ only */
     CPPUNIT_ASSERT(-2100==ret ||(std::cout << "ret\t" << ret << std::endl,0));
   }
   {
     int ret=eState.template computeValWithMove<BLACK>( newMove(newPosition(6,5),newPosition(8,3),PBISHOP,PTYPE_EMPTY,true,BLACK) );
-    /** $B@.$jF@(B */
+    /** ¿Æ§Í∆¿ */
     CPPUNIT_ASSERT(-150==ret ||(std::cout << "ret\t" << ret << std::endl,0));
   }
   {

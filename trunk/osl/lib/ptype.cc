@@ -12,14 +12,49 @@ namespace osl{
     return os << ptypeTable.getCsaName(ptype);
   }
   
-  std::ostream& operator<<(std::ostream& os,const PtypeO ptypeO){
-    return os << "PtypeO(" << getOwner(ptypeO) << "," << getPtype(ptypeO) << ")";
+  std::ostream& operator<<(std::ostream& os,const PtypeO ptypeO)
+  {
+    if (isPiece(ptypeO))
+      return os << "PtypeO(" << getOwner(ptypeO) << "," 
+		<< getPtype(ptypeO) << ")";
+    return os << "PtypeO(" << (int)ptypeO << "," << getPtype(ptypeO) << ")";
   }
   
 } // namespace osl
 
 osl::PtypeTable::PtypeTable(){
   init();
+}
+
+template<osl::Ptype T> inline
+void osl::PtypeTable::initPtypeSub(Int2Type<true> isBasic)
+{
+  initPtypeSub<T>(Int2Type<false>());
+  numMaskLows[static_cast<int>(T)]=PtypeFuns<T>::indexMask;
+  numIndices[static_cast<int>(T)]=PtypeFuns<T>::indexNum;
+  if(canPromote(T)){
+    numMaskLows[static_cast<int>(promote(T))]=PtypeFuns<T>::indexMask;
+    numIndices[static_cast<int>(promote(T))]=PtypeFuns<T>::indexNum;
+  }
+  /** ¹õ */
+  canDropLimit[0][static_cast<int>(T)]=newPosition(1,PtypeTraits<T>::dropBlackFromY);
+  /** Çò */
+  canDropLimit[1][static_cast<int>(T)]=newPosition(9,10-PtypeTraits<T>::dropBlackFromY);
+}
+
+template<osl::Ptype T> inline
+void osl::PtypeTable::initPtypeSub(Int2Type<false> isBasic)
+{
+  names[static_cast<int>(T)]=PtypeTraits<T>::name();
+  csaNames[static_cast<int>(T)]=PtypeTraits<T>::csaName();
+  moveMasks[static_cast<int>(T)]=PtypeTraits<T>::moveMask;
+  betterToPromote[static_cast<int>(T)]=PtypeTraits<T>::betterToPromote;
+}
+
+template<osl::Ptype T> inline
+void osl::PtypeTable::initPtype()
+{
+  initPtypeSub<T>(Int2Type<PtypeTraits<T>::isBasic>());
 }
 
 void osl::PtypeTable::init(){
@@ -83,3 +118,7 @@ void osl::PtypeTable::init(){
   }
   //    std::cout << "moveMasks[ROOK]=" << moveMasks[ROOK] << std::endl;
 }
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
