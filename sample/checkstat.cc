@@ -130,6 +130,7 @@ void search(const char *filename)
 {
   std::ifstream is(filename);
   DualCheckMateSearcher<HashEffectState> searcher;
+  int count=0;
   
   while (is)
   {
@@ -137,6 +138,10 @@ void search(const char *filename)
     int limit;
     if (readState(is, state, limit))
     {
+      if(++count==3388){
+	std::cout << state << std::endl;
+	checkDebug=true;
+      }
       if (state.getTurn() == BLACK)
 	testWinOrLose<BLACK>(searcher, state, limit);
       else
