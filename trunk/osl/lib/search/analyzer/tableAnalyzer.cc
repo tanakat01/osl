@@ -159,7 +159,8 @@ examineAll(HashEffectState& state, const MoveVector& moves,
       unexaminedMoves.push_back(curMove);
   }
 #ifndef NDEBUG
-  if (bestMove && (sorter.begin()->second.bestMove != bestMove))
+  if (bestMove && (! sorter.empty()) 
+      && (sorter.begin()->second.bestMove != bestMove))
   {
     os << "possible search bug\n";
     os << sorter.begin()->second.bestMove 
