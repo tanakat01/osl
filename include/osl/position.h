@@ -71,9 +71,15 @@ namespace osl
     bool isPieceStand() const { return position == PIECE_STAND; }
     bool isOnBoardSlow() const;
     /**
-     * TODO: 高速化
+     * 盤面上を表すかどうかの判定．
+     * 1<=x() && x()<=9 && 1<=y() && y()<=9
+     * Positionの内部表現に依存する．
      */
-    bool isOnBoard() const { return isOnBoardSlow(); }
+    bool isOnBoard() const { 
+      unsigned int x=position-0x12;
+      x=(x&0xff)+(x&0xf0);
+      return ((0x318-x)&0x210)==0x210;
+    }
     bool isValid() const;
 
     /** 
