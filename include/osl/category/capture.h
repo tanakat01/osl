@@ -28,11 +28,11 @@ namespace osl
 #if 0
       static void generate(const CategoryEnv& env, MoveVector& out)
       {
+	// 相手の駒に対してループを回す
 	if (state.hasEffectBy(state.getTurn(),to))
 	{
 	  GenerateCaptureMoves<effect_state_t,StoreMoveAction>::
 	    generateMoves(state.getTurn(),state,to,store);
-	  otherCaptureProbTable.addProbability(state, rawMoves, limit, moves);
 	}
       }
 #endif
@@ -53,7 +53,8 @@ namespace osl
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
 	const Move lastLastMove=env.history->lastMove(2);
-	return (getFrom(move) == getTo(lastLastMove)) 
+	return isEffective(env)
+	  && (getFrom(move) == getTo(lastLastMove)) 
 	  && Capture::isInCategory(env,move);
       }
 #if 0

@@ -90,5 +90,6 @@ testCategory: $(CATEGORY_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
 
 clean: 
 	rm -f core *.o $(PROGNAME) nohup.out
+	-rm -rf .deps
 distclean: clean 
 	rm -f *~
