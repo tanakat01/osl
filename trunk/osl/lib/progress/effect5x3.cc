@@ -41,16 +41,6 @@ Effect5x3::makeProgress(Player defense, const NumEffectState& state)
   return sum_effect * 8 + sum_pieces;
 }
 
-int osl::progress::
-Effect5x3::progress16AfterMove(const NumEffectState& state, Move move) const
-{
-  // dummy implementation for prototyping
-  NumEffectState state_copy(state);
-  ApplyMoveOfTurn::doMove(state_copy, move);
-  Effect5x3 new_progress(state_copy);
-  return new_progress.progress16();
-}
-
 void osl::progress::
 Effect5x3::doSimpleMove(const NumEffectState& state,
 			Position from, Position to,  int promote_mask)
