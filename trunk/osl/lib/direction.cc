@@ -8,7 +8,7 @@ bool osl::isValid(Direction d){
 namespace osl
 {
   std::ostream& operator<<(std::ostream& os,const Direction d){
-    static char* names[]={
+    static const char* names[]={
       "UL","U","UR","L","R","DL","D","DR","UUL","UUR","LONG_UL",
       "LONG_U","LONG_UR","LONG_L","LONG_R","LONG_DL","LONG_D","LONG_DR"
     };

@@ -23,7 +23,7 @@ OTHERFLAGS =  -w1 -DNDEBUG
 endif
 else
 # gcc
-OTHERFLAGS = -pipe -Wall -Wwrite-strings -Wcast-qual -Werror $(DEBUGFLAGS) $(CPUOPTION)
+OTHERFLAGS = -pipe -Wall -Wwrite-strings -Werror $(DEBUGFLAGS) $(CPUOPTION)
 # -W 反引分釐恟及煞屢互請月
 # OTHERFLAGS = -pipe -Wall -W $(DEBUGFLAGS) $(CPUOPTION)
 ifdef DEBUG
