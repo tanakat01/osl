@@ -3,6 +3,8 @@
 #include "osl/checkmate/checkHashRecord.h"
 #include <iostream>
 
+static const unsigned int check_extra_limit_max = 8u;
+
 osl::checkmate::CheckHashRecord::
 ~CheckHashRecord()
 {
@@ -153,12 +155,13 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
 	= add(childDisProof, currentDisProofNumber);
       continue;
     }
-
+#if 0
     // 見込みの少ない合流ノードは軽視する
     if (p->record && (this != p->record->parent))
       currentDisProofNumber 
 	= add(childDisProof, currentDisProofNumber/2);
     else
+#endif
       currentDisProofNumber 
 	= add(childDisProof, currentDisProofNumber);
   }
@@ -180,7 +183,7 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
   // (分母が)いい加減な平均
   const unsigned int proofAverage = 
     1 + (sumProofs / (moves.size()+1)); // guard against div by 0 
-  return std::min(16u, proofAverage);
+  return std::min(check_extra_limit_max, proofAverage);
 #else
   return 0;
 #endif
@@ -319,9 +322,11 @@ selectBestDefenseMoveMain(unsigned int& childBestDisProofNumber,
     }
     else 
     {
+#if 0
       if (p->record && (this != p->record->parent))
 	currentProofNumber = add(currentProofNumber, childProof/2);
       else
+#endif
 	currentProofNumber = add(currentProofNumber, childProof);
     }
   }
@@ -342,7 +347,7 @@ selectBestDefenseMoveMain(unsigned int& childBestDisProofNumber,
 #ifdef CHECK_EXTRA_LIMIT
   const unsigned int disProofAverage
     = 1 + (sumDisProofs / (moves.size() +1)); // guard against div by 0 
-  return std::min(16u, disProofAverage);
+  return std::min(check_extra_limit_max, disProofAverage);
 #else
   return 0;
 #endif
