@@ -5,6 +5,9 @@
 #include <fstream>
 #include <vector>
 #include "effectTest.h"
+#include <osl/numBitmapEffect.h>
+#include <osl/rotBitmapEffect.h>
+
 using namespace osl;
 
 void effectTest::setUp(){
