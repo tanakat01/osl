@@ -975,7 +975,7 @@ namespace osl
 	  {
 	    bestMove = record->bestMove->move;
 	    assert(bestMove || (disProofNumber == 0));
-	    assert(isValid(bestMove));
+	    assert(isValid(bestMove) || (disProofNumber == 0));
 	  }
 	  assert((proofNumber != 0) || 
 		 (record->hasBestMove() && isValid(bestMove)));
