@@ -147,7 +147,8 @@ namespace osl
       int search(const AlphaBetaWindow& window, eval_t ev, Move last_move)
       {
 	assert(last_move.player() == alt(P));
-	return search<P>(window.alpha(), window.beta(), ev, last_move);
+	return search<P>(window.alpha()-EvalTraits<P>::delta, 
+			 window.beta()+EvalTraits<P>::delta, ev, last_move);
       }
       template <Player P>
       int search(int alpha, int beta, eval_t ev, Move last_move);
