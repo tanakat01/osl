@@ -11,7 +11,7 @@ namespace osl{
 
 enum Piece{
   PIECE_MIN= -0x80000000,
-  PIECE_MAX= -0x7fffffff
+  PIECE_MAX= 0x7fffffff
 };
 
 static inline Piece newPiece(Player owner,Ptype ptype,int num,Position position){

@@ -3,7 +3,7 @@
  CXX      = g++
 # CXX = icc
 #
- DEBUG = true
+# DEBUG = true
 
 OSL_ADD_INCLUDE_DIR=../include
 OSL_INCLUDE_DIR=$(OSL_ADD_INCLUDE_DIR)/osl
@@ -26,7 +26,8 @@ else
 ifdef DEBUG
 PROF = -Wall -Wno-non-template-friend -O0 -g -DDEBUG
 else
-PROF = -Wall -Wno-non-template-friend -O3 -finline-limit=600 -DNDEBUG
+PROF = -Wall -Wno-non-template-friend -O6 -mcpu=athlon -fomit-frame-pointer -finline-limit=600 -DNDEBUG
+# PROF = -Wall -Wno-non-template-friend -O6 -mcpu=athlon -fomit-frame-pointer -freg-struct-return -finline-limit=600 -DNDEBUG
 # PROF = -Wall -Wno-non-template-friend -O3 -finline-limit=9600 -DNDEBUG
 endif
 L_FLAGS +=  -L/usr/local/lib
@@ -68,8 +69,9 @@ $(OSL_LIB_DIR)/libosl.a :
 	+cd $(OSL_LIB_DIR) ; make
 
 mytest: $(O_FILES) $(OSL_LIB_DIR)/libosl.a
-	$(CXX) $(L_FLAGS) -o mytest $(O_FILES) $(L_POSTFLAGS) -losl -lcppunit
+	$(CXX) $(L_FLAGS) -o mytest $(O_FILES) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
 
+#	$(CXX) $(L_FLAGS) -o mytest $(O_FILES) $(L_POSTFLAGS) -losl -lcppunit
 
 
 
