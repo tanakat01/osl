@@ -225,6 +225,29 @@ namespace osl {
       mask1&=effect.getMask(1);
       return (mask0|mask1)!=0;
     }
+    /**
+     * 利きがある時に1つだけpieceを返す
+     */
+    Piece hasEffectPiece(Player player,Position p){
+      assert(hasEffectBy(player,p));
+      const PieceMask& onBoardMask=getOnBoardMask(player);
+      unsigned int mask0=onBoardMask.getMask(0);
+      unsigned int mask1=onBoardMask.getMask(1);
+      mask1|=(mask1<<8);
+      NumBitmapEffect effect=effects.getEffect(p);
+      mask0&=effect.getMask(0);
+      mask1&=effect.getMask(1);
+      int num=0;
+      if(mask0!=0){
+	num=bsf(mask0);
+      }
+      else{
+	mask1|=mask1>>8;
+	num=bsf(mask1)+32;
+      }
+      assert(0<=num && num<40);
+      return getPieceOf(num);
+    }
     template<class ActualState,Player P,Ptype Type,class Action>
     void forEachEffect(Position pos,Action & action){
       unsigned int mask=getEffect(pos).getMask(PtypeFuns<Type>::indexNum);
