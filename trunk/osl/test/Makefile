@@ -3,7 +3,10 @@
 CXX      = g++
 # CXX = icc
 #
+ifdef RELEASE
+else
 DEBUG = true
+endif
 
 OSL_ADD_INCLUDE_DIR=../include
 OSL_INCLUDE_DIR=$(OSL_ADD_INCLUDE_DIR)/osl
@@ -29,7 +32,7 @@ CXXOPTFLAGS =  -O0
 PROF = -pipe -Wall $(CXXOPTFLAGS) -g -DDEBUG 
 else
 CXXOPTFLAGS =  -O2 
-PROF = -pipe -Wall $(CXXOPTFLAGS) -march=athlon -fomit-frame-pointer -finline-limit=1200 -DNDEBUG
+PROF = -pipe -Wall $(CXXOPTFLAGS) -march=athlon -fomit-frame-pointer -finline-limit=2000 -DNDEBUG
 # PROF = -Wall  -O6 -march=athlon -fomit-frame-pointer -freg-struct-return -finline-limit=600 -DNDEBUG
 # PROF = -Wall  -O3 -finline-limit=9600 -DNDEBUG
 endif
