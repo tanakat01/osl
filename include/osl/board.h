@@ -174,6 +174,9 @@ namespace osl {
   inline Offset operator+(const Offset offset0,const Offset offset1){
     return static_cast<Offset>(static_cast<int>(offset0)+static_cast<int>(offset1));
   }
+  inline Offset operator-(const Offset o1,const Offset o2){
+    return static_cast<Offset>(static_cast<int>(o1)-static_cast<int>(o2));
+  }
   inline Position operator-(const Position pos,const Offset offset){
     return static_cast<Position>(static_cast<int>(pos)-static_cast<int>(offset));
   }
@@ -221,6 +224,18 @@ namespace osl {
     if(player==BLACK) return canPromotePosition<BLACK>(pos);
     else return canPromotePosition<WHITE>(pos);
   }
+
+  template<Player P>
+  inline Offset offsetBy(Offset offset);
+  template<>
+  inline Offset offsetBy<BLACK>(Offset offset){ 
+    return offset;
+  }
+  template<>
+  inline Offset offsetBy<WHITE>(Offset offset){ 
+    return static_cast<Offset>(static_cast<int>(offset));
+  }
+
 
   /**
    * まだ使っていない
