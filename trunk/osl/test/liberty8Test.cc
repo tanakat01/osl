@@ -1,5 +1,5 @@
 #include "osl/liberty8.h"
-#include "osl/pawnMaskState.h"
+#include "osl/simpleState.h"
 #if 1
 typedef osl::SimpleState test_state_t;
 #endif
@@ -29,7 +29,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(liberty8Test);
 
 void liberty8Test::testBasic(){
   {
-    PawnMaskState pState=CsaString(
+    SimpleState state=CsaString(
 "P1-KY-KE+GI+KA *  * +RY * -KY\n"
 "P2 *  * -OU * -KI * +NK *  * \n"
 "P3-FU * -GI-FU-FU-FU *  * -FU\n"
@@ -49,7 +49,6 @@ void liberty8Test::testBasic(){
 "P-00KI\n"
 "-\n"
 ).getInitialState();
-    SimpleState state(pState);
     Liberty8<WHITE> liberty8White(state,state.getKingPosition<WHITE>());
     CPPUNIT_ASSERT(liberty8White.getMask()==
 		   DirectionTraits<U>::mask
@@ -58,7 +57,7 @@ void liberty8Test::testBasic(){
 		   );
   }
   {
-    PawnMaskState pState=CsaString(
+    SimpleState state=CsaString(
 "P1-KY-KE *  *  *  *  *  *  * \n"
 "P2 *  *  *  *  *  * -KI-OU * \n"
 "P3 *  * -FU *  * -KI *  *  * \n"
@@ -77,7 +76,6 @@ void liberty8Test::testBasic(){
 "P-00HI\n"
 "+\n"
 ).getInitialState();
-    SimpleState state(pState);
     Liberty8<WHITE> liberty8White(state,state.getKingPosition<WHITE>());
     CPPUNIT_ASSERT(liberty8White.getMask()==
 		   (DirectionTraits<UR>::mask|
@@ -119,7 +117,7 @@ template<typename State>
 static void testFile(const std::string& fileName)
 {
   Record rec=CsaFile(fileName).getRecord();
-  PawnMaskState state=rec.getInitialState();
+  SimpleState state=rec.getInitialState();
   std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     State eState(state);

@@ -32,7 +32,7 @@ namespace osl
     throw CsaIOError("unknown string in csaStrToPtype "+s);
   }
 
-  Move csaStrToMove(const std::string& s,const PawnMaskState& state){
+  Move csaStrToMove(const std::string& s,const SimpleState& state){
     Player pl=csaCharToPlayer(s.at(0));
     Position fromPos=csaStrToPos(s.substr(1,2));
     Position toPos=csaStrToPos(s.substr(3,2));
@@ -60,7 +60,7 @@ namespace osl
   static void csaParseLine(RecordVisitor& rv,const std::string& s)
   {
     Record *rec=rv.getRecord();
-    PawnMaskState* state=rv.getState();
+    SimpleState* state=rv.getState();
     //  std::cout << s << std::endl;
     if (s.length()==0) 
       return;
@@ -181,7 +181,7 @@ namespace osl
   Record const& CsaFile::getRecord() const{
     return rec;
   }
-  PawnMaskState const& CsaFile::getInitialState() const{
+  SimpleState const& CsaFile::getInitialState() const{
     return rec.getInitialState();
   }
 

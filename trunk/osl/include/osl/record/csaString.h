@@ -1,7 +1,7 @@
 #ifndef _CSA_STRING_H
 #define _CSA_STRING_H
 
-#include "osl/pawnMaskState.h"
+#include "osl/simpleState.h"
 
 #include <boost/scoped_ptr.hpp>
 #include <iosfwd>
@@ -20,7 +20,7 @@ namespace osl
       ~CsaString();
     
       Record const& getRecord() const;
-      PawnMaskState const& getInitialState() const;
+      SimpleState const& getInitialState() const;
     };
   } // namespace record
   using record::CsaString;

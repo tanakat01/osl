@@ -21,7 +21,7 @@ class mtdfSimpleHashTableTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testBugSearch );
   CPPUNIT_TEST_SUITE_END();
 private:
-  osl::PawnMaskState state,state1;
+  osl::SimpleState state,state1;
 public:
   mtdfSimpleHashTableTest();
   void testDriverOneMove();
@@ -128,7 +128,7 @@ void mtdfSimpleHashTableTest::testBugSearch(){
   std::cerr << "\n testBugSearch\n";
   osl::SearchRecorder recorder("mtdfSimpleHashTableTest.testBugSearch");
 
-  PawnMaskState bugState=CsaString(
+  SimpleState bugState=CsaString(
     "P1-KY-KE * -KI *  *  * -KE-KY\n"
     "P2 * -OU-GI * -KI * -HI *  * \n"
     "P3 * -FU *  * -FU-GI-KA-FU-FU\n"

@@ -19,7 +19,7 @@ class piecePairMtdfIDTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testDriverThreeMove );
   CPPUNIT_TEST_SUITE_END();
 private:
-  osl::PawnMaskState state,state1;
+  osl::SimpleState state,state1;
 public:
   piecePairMtdfIDTest();
   void testDriverOneMove();
@@ -162,7 +162,7 @@ void piecePairMtdfIDTest::testBugSearch(){
   std::cerr << "\n testBugSearch\n";
   osl::SearchRecorder recorder("piecePairMtdfIDTest.testBugSearch");
 
-  PawnMaskState bugState=CsaString(
+  SimpleState bugState=CsaString(
     "P1-KY-KE * -KI *  *  * -KE-KY\n"
     "P2 * -OU-GI * -KI * -HI *  * \n"
     "P3 * -FU *  * -FU-GI-KA-FU-FU\n"

@@ -149,7 +149,7 @@ namespace osl
   }
 
   template<class State>
-  NumSimpleEffect<State>::NumSimpleEffect(const State& st) 
+  NumSimpleEffect<State>::NumSimpleEffect(const SimpleState& st) 
     : State(st),effects(st){
     onBoardMask[0].clearAll();
     onBoardMask[1].clearAll();
@@ -231,7 +231,7 @@ namespace osl
 	std::cerr << "error before effect\n";
       return false;
     }
-    NumSimpleEffectTable<State> effects1(*this);
+    NumSimpleEffectTable<typename State::simple_state_t> effects1(*this);
     if (!(effects1==effects))
     {
       if (showError)

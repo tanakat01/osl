@@ -59,6 +59,7 @@ namespace osl
   public:
     // 生成に関するもの
     explicit PawnMaskState();
+    explicit PawnMaskState(SimpleState const& st);
     explicit PawnMaskState(Handicap h);
     // public継承させるには，virtual destructorを定義する．
     virtual ~PawnMaskState();
@@ -67,6 +68,8 @@ namespace osl
     void init();
     /** ハンディに応じた初期状態に初期化 */
     void init(Handicap h);
+    /** pawnMaskを再計算 */
+    void initPawnMask();
 
     bool isPawnMaskSet(Player player, int x)const {return isSet(pawnMask[playerToIndex(player)],x);}
 

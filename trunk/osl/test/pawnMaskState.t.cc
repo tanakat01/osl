@@ -42,7 +42,7 @@ using namespace osl;
 extern bool isShortTest;
 
 void pawnMaskStateTest::setUp(){
-  state=CsaString(
+  state=PawnMaskState(CsaString(
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -55,7 +55,7 @@ void pawnMaskStateTest::setUp(){
 "P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
 "P-00KI00KY00FU00FU\n"
 "P-00AL\n"
-"+\n").getInitialState();
+"+\n").getInitialState());
 }
 
 void pawnMaskStateTest::testShow(){
@@ -104,7 +104,7 @@ void pawnMaskStateTest::testIsValid(){
   CPPUNIT_ASSERT(state.isValidMove(newMove(newPosition(8,9),newPosition(8,8),KING,PTYPE_EMPTY,false,BLACK),false)==false);
 #endif
 
-  const PawnMaskState s2 = CsaString(
+  const PawnMaskState s2(CsaString(
 "P1-KY *  *  *  *  *  * -KE-KY\n"
 "P2 *  *  *  *  *  * -KI * -OU\n"
 "P3-FU *  *  *  *  * -GI-GI * \n"
@@ -116,7 +116,7 @@ void pawnMaskStateTest::testIsValid(){
 "P9+KY *  * -RY * +KI *  * +KY\n"
 "P+00FU00FU00FU00KE00KI\n"
 "P-00KE00GI00KA\n"
-"+\n").getInitialState();
+"+\n").getInitialState());
   const Move illegal = newMove(newPosition(2,5),newPosition(2,4),PPAWN,PAWN,true,BLACK);
   CPPUNIT_ASSERT(! s2.isValidMove(illegal,false));
 }
@@ -231,7 +231,7 @@ void pawnMaskStateTest::testDoUndoMoveFiles(){
 
     fileName = "../data/kifdat/" + fileName;
     Record rec=CsaFile(fileName).getRecord();
-    PawnMaskState state=rec.getInitialState();
+    PawnMaskState state(rec.getInitialState());
     std::vector<osl::Move> moves=rec.getMoves();
   
     size_t depth=0;
@@ -270,7 +270,7 @@ void pawnMaskStateTest::testPieceConsistent()
 #if 0
   PawnMaskState s(HIRATE); // これでもよい?
 #endif
-  PawnMaskState s=CsaString(
+  PawnMaskState s(CsaString(
 "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
 "P2 * -HI *  *  *  *  * -KA * \n"
 "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
@@ -280,7 +280,7 @@ void pawnMaskStateTest::testPieceConsistent()
 "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
 "P8 * +KA *  *  *  *  * +HI * \n"
 "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
-"+\n").getInitialState();
+"+\n").getInitialState());
   pieceNumConsistentBeforeCapture(s);
   s.doMove(newMove(newPosition(7,7),newPosition(7,6),PAWN,PTYPE_EMPTY,false,BLACK));
   pieceNumConsistentBeforeCapture(s);
@@ -303,7 +303,7 @@ void pawnMaskStateTest::testPieceConsistent()
 
 void pawnMaskStateTest::testCaptureBug()
 {
-  PawnMaskState s=CsaString(
+  PawnMaskState s(CsaString(
     "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
     "P2 * -HI *  *  *  *  * -KA * \n"
     "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
@@ -313,7 +313,7 @@ void pawnMaskStateTest::testCaptureBug()
     "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
     "P8 * +KA *  *  *  *  * +HI * \n"
     "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
-    "+\n").getInitialState();
+    "+\n").getInitialState());
   s.doMove(newMove(newPosition(7,7),newPosition(7,6),PAWN,PTYPE_EMPTY,false,BLACK));
   s.doMove(newMove(newPosition(3,3),newPosition(3,4),PAWN,PTYPE_EMPTY,false,WHITE));
   CPPUNIT_ASSERT(s.isConsistent());

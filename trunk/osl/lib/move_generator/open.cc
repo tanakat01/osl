@@ -2,7 +2,7 @@
 #include "osl/move_generator/open.tcc"
 #include "osl/move_generator/allMoves.tcc"
 #include "osl/move_action/store.h"
-#include "osl/pawnMaskState.h"
+#include "osl/simpleState.h"
 #include "osl/boardBitEffect.h"
 
 namespace osl{

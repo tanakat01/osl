@@ -6,7 +6,7 @@
 #include "osl/piece.h"
 #include "osl/move.h"
 #include "osl/pieceStand.h"
-#include "osl/pawnMaskState.h"
+#include "osl/simpleState.h"
 
 #ifndef NDEBUG
 #  define HASH_KEY_128_BIT
@@ -78,14 +78,14 @@ namespace osl
     unsigned int value(int i) const { return v[i]; }
     PieceStand blackStand() const { return PieceStand(v[2]); }
       
-    static HashKey calcHash(const PawnMaskState& state);
+    static HashKey calcHash(const SimpleState& state);
 
     HashKey newHashWithMove(Move move) const;
 
-    PtypeO doSimpleMove(const PawnMaskState& state,
+    PtypeO doSimpleMove(const SimpleState& state,
 			Position from, Position to, int promoteMask);
-    void doDropMove(const PawnMaskState&, Position to,Ptype ptype);
-    void doCaptureMove(const PawnMaskState& state,
+    void doDropMove(const SimpleState&, Position to,Ptype ptype);
+    void doCaptureMove(const SimpleState& state,
 		       Position from, Position to, Piece p1, int promoteMask);
   };
 
@@ -132,7 +132,7 @@ namespace osl
   extern const HashGenTable hashGenTable;
 
   inline 
-  PtypeO HashKey::doSimpleMove(const PawnMaskState& state,
+  PtypeO HashKey::doSimpleMove(const SimpleState& state,
 			       Position from, Position to, int promoteMask) 
   {
     const PtypeO ptypeo=getPtypeO(state.getPieceAt(from));
@@ -143,7 +143,7 @@ namespace osl
     return newPtypeo;
   }
   inline
-  void HashKey::doDropMove(const PawnMaskState& state, Position to,Ptype ptype)
+  void HashKey::doDropMove(const SimpleState& state, Position to,Ptype ptype)
   {
     const Player p=state.getTurn();
     hashGenTable.subHashKey(*this,OFFBOARD,newPtypeO(p,ptype));
@@ -151,7 +151,7 @@ namespace osl
     xorPlayer();
   }
   inline
-  void HashKey::doCaptureMove(const PawnMaskState& state,
+  void HashKey::doCaptureMove(const SimpleState& state,
 			      Position from, Position to, Piece p1, int promoteMask)
   {
     const Ptype capturePtype=getPtype(p1);

@@ -18,7 +18,7 @@ class captureEscapeMoveGenTest : public CppUnit::TestFixture {
   CPPUNIT_TEST(testBug37to);
   CPPUNIT_TEST_SUITE_END();
  private:
-  osl::PawnMaskState state;
+  osl::SimpleState state;
  public:
   void setUp();
   void testGenerate();
@@ -70,7 +70,7 @@ void captureEscapeMoveGenTest::testGenerate(){
 }
 
 void captureEscapeMoveGenTest::testGenerate2(){
-  PawnMaskState bugState=CsaString(
+  SimpleState bugState=CsaString(
 "P1-KY-KE * -KI *  *  * -KE-KY\n"
 "P2 * -OU-GI * -KI * -HI *  * \n"
 "P3 * -FU *  * -FU-GI-KA-FU-FU\n"
@@ -100,7 +100,7 @@ void captureEscapeMoveGenTest::testGenerate2(){
 }
 
 void captureEscapeMoveGenTest::testBug37to(){
-  PawnMaskState bugState=CsaString(
+  SimpleState bugState=CsaString(
 "P1 * -KE * -KI *  *  * -KE-KY\n"
 "P2 *  * -GI *  * -HI-GI *  * \n"
 "P3-KY-OU-KI * -FU * -KA-FU * \n"

@@ -4,10 +4,10 @@
 #include "osl/record/csa.h"
 #include "osl/record/csaString.h"
 #include "osl/moveVector.h"
-#include "osl/pawnMaskState.h"
+#include "osl/simpleState.h"
 #include "osl/doUndoMoveLock.h"
 
-typedef osl::PawnMaskState test_state_t;
+typedef osl::SimpleState test_state_t;
 
 #include <algorithm>
 #include <iostream>
@@ -24,7 +24,7 @@ class generateEscapeMovesTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testMoveMember );
   CPPUNIT_TEST_SUITE_END();
 private:
-  osl::PawnMaskState state;
+  osl::SimpleState state;
 public:
   void setUp();
   void testValid();
@@ -60,9 +60,9 @@ void generateEscapeMovesTest::setUp(){
 
 
 template<typename State>
-static void testValid(PawnMaskState& state){
+static void testValid(SimpleState& state){
   {
-    PawnMaskState state1=CsaString(
+    SimpleState state1=CsaString(
 "P1-KY-KE-GI-KI-OU * -GI-KE-KY\n"
 "P2 *  *  *  *  *  * -KI *  * \n"
 "P3-FU * -FU-FU-FU-FU *  * -FU\n"
@@ -110,7 +110,7 @@ void generateEscapeMovesTest::testValid(){
 }
 
 template<typename State>
-static void testCapture(PawnMaskState& state){
+static void testCapture(SimpleState& state){
 
   test_state_t eState(state);
   MoveVector moves;
@@ -133,7 +133,7 @@ void generateEscapeMovesTest::testCapture(){
  * 当たりをつけられている駒を逃げる手を生成する
  */
 template<typename State>
-static void testEscape(PawnMaskState& state){
+static void testEscape(SimpleState& state){
   test_state_t eState(state);
   MoveVector moves;
   Store store(moves);
@@ -159,7 +159,7 @@ void generateEscapeMovesTest::testEscape(){
 
 
 template<typename State>
-static void testBlocking(PawnMaskState& state){
+static void testBlocking(SimpleState& state){
   test_state_t eState(state);
   MoveVector moves;
   Store store(moves);
@@ -192,7 +192,7 @@ static void testBlocking(PawnMaskState& state){
   CPPUNIT_ASSERT(moves.isMember(newDrop(newPosition(8,7),GOLD,BLACK)));
   CPPUNIT_ASSERT(moves.isMember(newDrop(newPosition(8,8),GOLD,BLACK)));
   {
-  PawnMaskState state1=CsaString(
+  SimpleState state1=CsaString(
 "P1-KY-KE-GI-KI-OU * -GI-KE-KY\n"
 "P2 *  *  *  *  *  * -KI-KA * \n"
 "P3-FU * -FU-FU-FU-FU *  * -FU\n"
@@ -227,7 +227,7 @@ void generateEscapeMovesTest::testBlocking(){
 template<typename State>
 static void testMoveFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
-  PawnMaskState state=rec.getInitialState();
+  SimpleState state=rec.getInitialState();
   test_state_t neState(state);
   std::vector<osl::Move> moves=rec.getMoves();
   for (unsigned int i=0;i<moves.size();i++){

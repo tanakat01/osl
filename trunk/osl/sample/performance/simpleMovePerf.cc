@@ -164,51 +164,51 @@ int main(int argc,char **argv){
 
   char c;
   while ((c = getopt(argc, argv, "l:dehpPEmsbS")) != EOF)
-  {
-    switch(c)
     {
-    case 'l':	level=atoi(optarg);
-      break;
-    case 'd':	directMode=true;
-      break;
-    case 'e':	effectMode=true;
-      break;
-    case 'h':	hashMode=true;
-      break;
-    case 'E':	evalMode=true;
-      break;
-    case 'm':	evalMoveMode=true;
-      break;
-    case 's':	simpleMode=true;
-      break;
-    case 'b':	boardBitMode=true;
-      break;
-    case 'S':	signatureMode=true;
-      break;
+      switch(c)
+	{
+	case 'l':	level=atoi(optarg);
+	  break;
+	case 'd':	directMode=true;
+	  break;
+	case 'e':	effectMode=true;
+	  break;
+	case 'h':	hashMode=true;
+	  break;
+	case 'E':	evalMode=true;
+	  break;
+	case 'm':	evalMoveMode=true;
+	  break;
+	case 's':	simpleMode=true;
+	  break;
+	case 'b':	boardBitMode=true;
+	  break;
+	case 'S':	signatureMode=true;
+	  break;
 #ifdef PPAIR_PERF
-    case 'p':	noPair=true;
-      break;
-    case 'P':	piecePair=true;
-      break;
+	case 'p':	noPair=true;
+	  break;
+	case 'P':	piecePair=true;
+	  break;
 #endif
-    default:
-      std::cerr << "unknown option\n";
-      return 1;
+	default:
+	  std::cerr << "unknown option\n";
+	  return 1;
+	}
     }
-  }
-  PawnMaskState state=CsaString(
-"P1+RY *  *  *  *  *  * -KE-KY\n"
-"P2 *  *  * +GI * -KI-KI-OU *\n"
-"P3 *  * +TO *  *  * -GI-FU-FU\n"
-"P4-FU * -UM * -FU * -FU *  *\n"
-"P5 *  * +GI *  * -FU * +FU+FU\n"
-"P6+FU+OU+GI+FU+FU * +FU *  *\n"
-"P7 * +FU * +KE *  *  *  *  *\n"
-"P8 *  *  *  *  *  *  *  *  * \n"
-"P9-RY *  *  *  *  *  *  * +KY\n"
-"P+00KA00KY00FU00FU00FU00FU\n"
-"P-00KI00KI00KE00KE00KY\n"
-"+\n").getInitialState();
+  SimpleState state=CsaString(
+			      "P1+RY *  *  *  *  *  * -KE-KY\n"
+			      "P2 *  *  * +GI * -KI-KI-OU *\n"
+			      "P3 *  * +TO *  *  * -GI-FU-FU\n"
+			      "P4-FU * -UM * -FU * -FU *  *\n"
+			      "P5 *  * +GI *  * -FU * +FU+FU\n"
+			      "P6+FU+OU+GI+FU+FU * +FU *  *\n"
+			      "P7 * +FU * +KE *  *  *  *  *\n"
+			      "P8 *  *  *  *  *  *  *  *  * \n"
+			      "P9-RY *  *  *  *  *  *  * +KY\n"
+			      "P+00KA00KY00FU00FU00FU00FU\n"
+			      "P-00KI00KI00KE00KE00KY\n"
+			      "+\n").getInitialState();
   maxLevel=level;
   moveCount=0;
   dropCount=0;
@@ -279,66 +279,69 @@ int main(int argc,char **argv){
   else
 #endif /* SIMPLE_STATE_ONLY */
 #ifndef PPAIR_PERF
-  if(signatureMode){
-    std::cerr << "signatureMode" << std::endl;
-    SimpleState sState(state);
-    typedef SignatureEffect<BoardBitEffect<SimpleState> > state_t;
-    state_t bState(sState);
+    if(signatureMode){
+      std::cerr << "signatureMode" << std::endl;
+      SimpleState sState(state);
+      typedef SignatureEffect<BoardBitEffect<SimpleState> > state_t;
+      state_t bState(sState);
     
-    if(directMode){
-      std::cerr << "directMode" << std::endl;
+      if(directMode){
+	std::cerr << "directMode" << std::endl;
 #ifdef ENABLE_DIRECT_MODE
-      nextMovesDirect<BLACK,state_t,false>(bState,0);
+	nextMovesDirect<BLACK,state_t,false>(bState,0);
 #endif
+      }
+      else{
+	nextMoves<BLACK,state_t,false>(bState,0);
+      }
     }
-    else{
-      nextMoves<BLACK,state_t,false>(bState,0);
-    }
-  }
-  else
-  if(boardBitMode){
-    std::cerr << "boardBitMode" << std::endl;
-    SimpleState sState(state);
-    typedef BoardBitEffect<SimpleState> state_t;
-    state_t bState(sState);
+    else
+      if(boardBitMode){
+	std::cerr << "boardBitMode" << std::endl;
+	SimpleState sState(state);
+	typedef BoardBitEffect<SimpleState> state_t;
+	state_t bState(sState);
     
-    if(directMode){
-      std::cerr << "directMode" << std::endl;
+	if(directMode){
+	  std::cerr << "directMode" << std::endl;
 #ifdef ENABLE_DIRECT_MODE
-      nextMovesDirect<BLACK,state_t,false>(bState,0);
+	  nextMovesDirect<BLACK,state_t,false>(bState,0);
 #endif
-    }
-    else{
-      nextMoves<BLACK,state_t,false>(bState,0);
-    }
-  }
-  else
+	}
+	else{
+	  nextMoves<BLACK,state_t,false>(bState,0);
+	}
+      }
+      else
 #endif /* ifndef PPAIR_PERF */
-  if(simpleMode){
-    std::cerr << "simpleMode" << std::endl;
-    SimpleState sState(state);
+	if(simpleMode){
+	  std::cerr << "simpleMode" << std::endl;
+	  SimpleState sState(state);
     
-    if(directMode){
-      std::cerr << "directMode" << std::endl;
+	  if(directMode){
+	    std::cerr << "directMode" << std::endl;
 #ifdef ENABLE_DIRECT_MODE
-      nextMovesDirect<BLACK,SimpleState,false>(sState,0);
+	    nextMovesDirect<BLACK,SimpleState,false>(sState,0);
 #endif
-    }
-    else{
-      nextMoves<BLACK,SimpleState,false>(sState,0);
-    }
-  }
-  else
-  if(directMode){
-    std::cerr << "directMode" << std::endl;
+	  }
+	  else{
+	    nextMoves<BLACK,SimpleState,false>(sState,0);
+	  }
+	}
+	else{
+	  PawnMaskState pState(state);
+
+	  if(directMode){
+	    std::cerr << "directMode" << std::endl;
 #ifdef ENABLE_DIRECT_MODE
-    nextMovesDirect<BLACK,PawnMaskState,false>(state,0);
+	    nextMovesDirect<BLACK,PawnMaskState,false>(pState,0);
 #endif
-  }
-  else
-  {
-    nextMoves<BLACK,PawnMaskState,false>(state,0);
-  }
+	  }
+	  else
+	    {
+	      nextMoves<BLACK,PawnMaskState,false>(pState,0);
+	    }
+	}
   clock_stop("total", moveCount+1);
   std::cerr << "maxLevel=" << maxLevel << ",moveCount=" << moveCount <<
     ",dropCount=" << dropCount << std::endl;

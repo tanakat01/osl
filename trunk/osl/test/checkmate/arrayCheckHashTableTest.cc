@@ -29,7 +29,7 @@ using namespace osl::checkmate;
 /** 先手番 */
 void arrayCheckHashTableTest::testAllocateBlack()
 {
-  PawnMaskState state=CsaString(
+  SimpleState state=CsaString(
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -52,7 +52,7 @@ void arrayCheckHashTableTest::testAllocateBlack()
   CPPUNIT_ASSERT_EQUAL(1u, getDisProof(record->proofDisProof));
   record->proofDisProof = makeProofDisProof(3,5);
 
-  PawnMaskState state2=CsaString( // 先手の歩が1枚少ない
+  SimpleState state2=CsaString( // 先手の歩が1枚少ない
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -73,7 +73,7 @@ void arrayCheckHashTableTest::testAllocateBlack()
   CPPUNIT_ASSERT_EQUAL(3u, getProof(record2->proofDisProof));
   CPPUNIT_ASSERT_EQUAL(1u, getDisProof(record2->proofDisProof));
 
-  PawnMaskState state3=CsaString( // 後手の歩が1枚少ない
+  SimpleState state3=CsaString( // 後手の歩が1枚少ない
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -98,7 +98,7 @@ void arrayCheckHashTableTest::testAllocateBlack()
 /** 後手番 */
 void arrayCheckHashTableTest::testAllocateWhite()
 {
-  PawnMaskState state=CsaString(
+  SimpleState state=CsaString(
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -121,7 +121,7 @@ void arrayCheckHashTableTest::testAllocateWhite()
   CPPUNIT_ASSERT_EQUAL(1u, getDisProof(record->proofDisProof));
   record->proofDisProof = makeProofDisProof(3,5);
 
-  PawnMaskState state2=CsaString( // 先手の歩が1枚少ない
+  SimpleState state2=CsaString( // 先手の歩が1枚少ない
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -142,7 +142,7 @@ void arrayCheckHashTableTest::testAllocateWhite()
   CPPUNIT_ASSERT_EQUAL(1u, getProof(record2->proofDisProof));
   CPPUNIT_ASSERT_EQUAL(5u, getDisProof(record2->proofDisProof));
 
-  PawnMaskState state3=CsaString( // 後手の歩が1枚少ない
+  SimpleState state3=CsaString( // 後手の歩が1枚少ない
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * +RY *  * +UM * -KI-FU-FU\n"

@@ -2,6 +2,7 @@
 #define _NUM_SIMPLE_EFFECT_H
 
 #include "osl/ptype.h"
+#include "osl/simpleState.h"
 #include "osl/numBitmapEffect.h"
 #include "osl/carray.h"
 #include "osl/doUndoMoveLock.h"
@@ -90,7 +91,7 @@ namespace osl
     typedef NumSimpleEffect<State> effect_state_t;
   private:
     //    State state;
-    NumSimpleEffectTable<State> effects;
+    NumSimpleEffectTable<typename State::simple_state_t> effects;
     friend bool operator==<>(const NumSimpleEffect& st1,
 			     const NumSimpleEffect& st2);
     typedef NumSimpleEffect state_t;
@@ -127,7 +128,7 @@ namespace osl
       }
     }
 
-    explicit NumSimpleEffect(const State& st);
+    explicit NumSimpleEffect(const SimpleState& st);
 #if 1
     NumBitmapEffect getEffect(Position pos) const{
       return effects.getEffect(pos);
