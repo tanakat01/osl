@@ -1,6 +1,9 @@
 #include <osl/record.h>
 #include <osl/csa.h>
 #include <osl/perfmon.h>
+#include <osl/move.h>
+#include <algorithm>
+#include <fstream>
 #include "doAllMovesTest.h"
 using namespace osl;
 
@@ -163,4 +166,36 @@ void doAllMovesTest::testMoveGen(){
   std::cout << "BitXmask" << std::endl;
   SimpleState<BitXmask,NullTrail> state1(state);
   myStateTest<SimpleState<BitXmask,NullTrail> >(state1);
+}
+
+static void testMoveFile(const std::string& fileName){
+  std::ifstream ifs(fileName.c_str());
+  ICsaRecordStream irs(ifs);
+  Record rec;
+  irs.load(&rec);
+  BitSimpleState state=rec.getInitialState();
+  std::vector<osl::Move> moves=rec.getMoves();
+  for(unsigned int i=0;i<moves.size();i++){
+    Move moves3[600];
+    MyAction<BitSimpleState> action(moves3);
+    action.setPtr(moves3);
+    DoAllMoves<BitSimpleState,MyAction>::doMoves(state,state.getTurn(),action);
+    int size=action.getPtr()-moves3;
+    Move move=moves[i];
+    CPPUNIT_ASSERT( std::find(&moves3[0],&moves3[size],move)!=&moves3[size] ||
+		    (std::cout << state << move,abort(),0)
+		    );
+    state.doMove(move);
+  }
+}
+
+void doAllMovesTest::testMoveMember(){
+  std::ifstream ifs("./kifdat/FILES");
+  int i=0;
+  while(!ifs.eof() && ++i<100){
+    std::string fileName;
+    ifs >> fileName;
+    if(fileName == "") break;
+    testMoveFile("./kifdat/" + fileName);
+  }
 }
