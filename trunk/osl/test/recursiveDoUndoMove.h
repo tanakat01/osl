@@ -41,6 +41,7 @@ namespace osl
 #if 0
     std::cerr << *depth << ", " << *cur << std::endl;
 #endif
+    CPPUNIT_ASSERT(state.isValidMove(*cur));
     RecursiveDoUndoMove nextCall(cur,last, depth);
     ApplyMove::doUndoMove(state, *cur,nextCall);
 #if 0
