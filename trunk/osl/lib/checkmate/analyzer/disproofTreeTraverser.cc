@@ -26,23 +26,23 @@ DisproofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
     writer.writeln("confluence");
     if (! record->isConfluence)
       writer.writeln("UNRECOGNIZED confluence!");
-    ++leaves;
-    ++fake;
+    leaves.insert(record);
+    fake_leaves.insert(record);
     return;
   }
 
   if (analyzerStack.findNotLast(record) || record->isVisited)
   {
     writer.writeln("loop detection");
-    ++leaves;
-    ++fake;
+    leaves.insert(record);
+    fake_leaves.insert(record);
     return;
   }
   if (record->finalByDominance)
   {
     writer.writeln("finalByDominance");
-    ++leaves;
-    ++fake;
+    leaves.insert(record);
+    fake_leaves.insert(record);
     return;
   }
   if (! record->twins.empty())
@@ -52,8 +52,8 @@ DisproofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
     if (analyzerStack.findCover(attacker, key, record) != analyzerStack.end())
     {
       writer.writeln("loop detection (drop)");
-      ++leaves;
-      ++fake;
+      leaves.insert(record);
+      fake_leaves.insert(record);
       return;
     }
   }
@@ -68,8 +68,8 @@ DisproofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
   // 指手がない時は信用
   if (record->moves.empty())
   {
-    ++leaves;
-    ++fake;
+    leaves.insert(record);
+    fake_leaves.insert(record);
     return;
   }
 
@@ -104,14 +104,15 @@ DisproofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
     {
       if (! isFinal(p->record->proofDisProof))
       {
-	fake += p->record->proofDisProof;
+	fake_count += p->record->proofDisProof;
       }
       else if (isCheckmateSuccess(p->record->proofDisProof))
       {
 	TreeWriter writer;
 	ProofTreeTraverser traverser(writer);
 	traverser.traverseOrNode(MOVE_INVALID, p->record, newPath, false);
-	fake += traverser.getFake();
+	fake_leaves.insert(traverser.getLeaveSet().begin(), 
+			   traverser.getLeaveSet().end());
       }
     }
   }
@@ -134,16 +135,16 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
     writer.writeln("confluence");
     if (! record->isConfluence)
       writer.writeln("UNRECOGNIZED confluence!");
-    ++leaves;
-    ++fake;
+    leaves.insert(record);
+    fake_leaves.insert(record);
     return;
   }
 
   if (analyzerStack.findNotLast(record) || record->isVisited)
   {
     writer.writeln("loop detection");
-    ++leaves;
-    ++fake;
+    leaves.insert(record);
+    fake_leaves.insert(record);
     return;
   }
   if (! record->twins.empty())
@@ -152,8 +153,8 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
     if (analyzerStack.findCover(attacker, key, record) != analyzerStack.end())
     {
       writer.writeln("loop detection (drop)");
-      ++leaves;
-      ++fake;
+      leaves.insert(record);
+      fake_leaves.insert(record);
       return;
     }
   }
@@ -165,16 +166,16 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
   if (record->finalByDominance)
   {
     writer.writeln("finalByDominance");
-    ++leaves;
-    ++fake;
+    leaves.insert(record);
+    fake_leaves.insert(record);
     return;
   }
 
   const CheckMoveList& l = record->moves;
   if (l.empty())
   {
-    ++leaves;
-    ++fake;
+    leaves.insert(record);
+    fake_leaves.insert(record);
     return;
   }
   
