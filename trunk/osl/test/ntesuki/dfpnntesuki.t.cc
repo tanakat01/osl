@@ -22,10 +22,8 @@ class dfpnNtesukiTest : public CppUnit::TestFixture {
   CPPUNIT_TEST(test3tesuki0);
   CPPUNIT_TEST(test0tesuki1);
   CPPUNIT_TEST(test1tesuki1);
-#if 0
   CPPUNIT_TEST(test2tesuki1);
   CPPUNIT_TEST(test3tesuki1);
-#endif
   //CPPUNIT_TEST(test2tesukiWithEscape);
 
   CPPUNIT_TEST_SUITE_END();
@@ -45,7 +43,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(dfpnNtesukiTest);
 using namespace osl;
 using namespace osl::ntesuki;
 extern bool isShortTest;
-const size_t limit = 4000000;
+const size_t limit = 40000;
 
 typedef  GetAttackMoves<NumEffectState> gam;
 //typedef  GetAllMoves<NumEffectState> gam;

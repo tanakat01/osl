@@ -9,6 +9,8 @@
 #include "osl/move_classifier/canAttackInNMoves.h"
 #include "osl/move_classifier/safeMove.h"
 #include "osl/move_classifier/moveAdaptor.h"
+#include "osl/move_generator/addEffect.h"
+#include "osl/move_classifier/check.h"
 #include "osl/move_action/store.h"
 #include "osl/moveVector.h"
 #include "osl/position.h"
@@ -18,7 +20,7 @@ namespace osl {
 
     /**
      * ntesuki で使う move generator の base class.
-     * このクラスを継承して
+     * このクラスを継承して...欲しかったなぁ...
      */
     template <typename state_t>
     struct
@@ -30,23 +32,13 @@ namespace osl {
       virtual ~NtesukiMoveGenerator();
     };
 
-
+    /* ----------------------------------------------------------------------
+     * Utility
+     * ----------------------------------------------------------------------
+     */
     /**
      * 主にテストで使うための move generator. 全ての手を生成する.
      */
-    template <typename state_t>
-    struct
-    GetAllMoves : public NtesukiMoveGenerator<state_t>
-    {
-      static void generate(const state_t& state,
-			   osl::MoveVector& moves,
-			   osl::Position lastTo)
-      {
-	utility::LegalMoves::generate(state, moves);
-      }
-    };
-    
-
     inline
     bool
     hasEffectByBigPieces (const NumEffectState& state,
@@ -79,6 +71,67 @@ namespace osl {
 #endif
     }
 
+    inline
+    void
+    getCheckMoves (const NumEffectState& state, MoveVector& moves)
+    {
+      using namespace move_classifier;
+
+      const Position targetKing
+	= state.getKingPosition(alt(state.getTurn()));
+      const bool counterCheck = 
+	state.hasEffectBy(alt(state.getTurn()),
+			  state.getKingPosition(state.getTurn()));
+      if (counterCheck)
+      {
+	MoveVector escape;
+	GenerateEscapeKing::generate(state, escape);
+
+	for (size_t i=0; i<escape.size(); ++i)
+	{
+	  if (PlayerMoveAdaptor<Check>::isMember(state, escape[i]))
+	    moves.push_back(escape[i]);
+	}
+      }
+      else
+      {
+	move_action::Store store(moves);
+	move_generator::GenerateAddEffect<true>::generate
+	  (state.getTurn(), static_cast<const NumEffectState&>(state), targetKing, store);
+
+      }
+    }
+      
+
+    /* ----------------------------------------------------------------------
+     * ATTACK
+     * ----------------------------------------------------------------------
+     */
+    /**
+     * 主にテストで使うための move generator. 全ての手を生成する.
+     */
+    template <typename state_t>
+    struct
+    GetAllAttackMoves
+    {
+      static void generate(const state_t& state,
+			   osl::MoveVector& moves,
+			   osl::Position lastTo,
+			   int passLeft
+			   )
+      {
+	if (0 == passLeft)
+	{
+	  getCheckMoves (state, moves);
+	  return;
+	}
+
+	utility::LegalMoves::generate(state, moves);
+      }
+    };
+    
+
+
     /**
      * 通常使う関数 
      */
@@ -90,8 +143,16 @@ namespace osl {
 
       static void generate(const state_t& state,
 			   osl::MoveVector& moves,
-			   osl::Position lastTo)
+			   osl::Position lastTo,
+			   int passLeft
+			   )
       {
+	if (0 == passLeft)
+	{
+	  getCheckMoves (state, moves);
+	  return;
+	}
+
 	MoveVector all_moves;
 	utility::LegalMoves::generate(state, all_moves);
 
@@ -119,9 +180,9 @@ namespace osl {
 	    moves.push_back(m);
 	  }
 	  else if (move_classifier::canAttackInThreeMoves (state.getTurn (),
-							getPtype (m),
-							getFrom (m),
-							opKingPosition
+							   getPtype (m),
+							   getFrom (m),
+							   opKingPosition
 							   ))
 	  {
 	    ++reducedMovesCount;
@@ -134,7 +195,6 @@ namespace osl {
 	  }
 	  else
 	  {
-#if 1
 	    const Position to = getTo (m);
 	    const Piece atTo = state.getPieceOnBoard (to);
 	    
@@ -143,12 +203,15 @@ namespace osl {
 	      ++reducedMovesCount;
 	      moves.push_back(m);
 	    }
-#endif
 	  }
 	}//for each move in all_moves
       }//generate
     };
     
+    /* ----------------------------------------------------------------------
+     * DEFENSE
+     * ----------------------------------------------------------------------
+     */
     /**
      * 主にテストで使うための move generator. 手を生成しない.
      */
@@ -165,13 +228,30 @@ namespace osl {
     };
 
     /**
+     * 主にテストで使うための move generator. 全ての手を生成する.
+     */
+    template <typename state_t>
+    struct
+    GetAllDefenseMoves
+    {
+      static void generate(const state_t& state,
+			   osl::MoveVector& moves,
+			   osl::Position lastTo)
+      {
+	utility::LegalMoves::generate(state, moves);
+      }
+    };
+
+    /**
      * 取り返すだけの move generator
      */
     template <typename state_t>
     struct
     GetTakeBackMoves
     {
-      static void generate(const state_t& state, MoveVector& moves, Position lastTo)
+      static void generate(const state_t& state,
+			   MoveVector& moves,
+			   Position lastTo)
       {
 	if (isOffBoard(lastTo)) return;
 	
