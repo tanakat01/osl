@@ -26,13 +26,24 @@ namespace osl
 {
   namespace ntesuki
   {
+#ifndef READ_NODE_LIMIT
+#define READ_NODE_LIMIT
+    struct ReadNodeLimit : std::runtime_error
+    {
+      ReadNodeLimit() : std::runtime_error("read node limit")
+      {
+      }
+    };
+#endif
     template <typename State, typename GetAttackMoves, typename GetDefenseMoves>
     class
+
     DfpnNtesukiSearcher
     {
       State& state;
       unsigned int nodeCount, nodeLimit;
       unsigned int depthLimit, passLimit;
+      unsigned int readNodeLimit;
       bool verbose;
       unsigned int maxPass, passCount;
       
@@ -58,6 +69,7 @@ namespace osl
 	assert (proofLimit < PROOF_LIMIT);
 	assert (disproofLimit < DISPROOF_LIMIT);
 	++nodeCount;
+	if (nodeCount > readNodeLimit) throw ReadNodeLimit();
 
 	PdNtesukiRecord *record = table.allocate(state.getHash());
 	assert (!record->isVisited());
@@ -280,6 +292,7 @@ namespace osl
 	assert (proofLimit < PROOF_LIMIT);
 	assert (disproofLimit < DISPROOF_LIMIT);
 	++nodeCount;
+	if (nodeCount > readNodeLimit) throw ReadNodeLimit();
 
 	PdNtesukiRecord *record = table.allocate(state.getHash());
 	assert (!record->isVisited());
@@ -618,8 +631,9 @@ namespace osl
       }
       
       int
-      searchSlow(Player P)
+      searchSlow(Player P, int rnl = 160000)
       {
+	readNodeLimit = rnl;
 	if (P == BLACK)
 	  return search<BLACK>();
 	else
