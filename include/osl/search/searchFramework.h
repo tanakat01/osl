@@ -7,7 +7,7 @@
 #include "osl/search/searchBase.h"
 #include "osl/search/searchWindow.h"
 #include "osl/search/killerMoveTable.h"
-#include "osl/checkmate/dualCheckMateSearcher.h"
+#include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/evalTraits.h"
 
 namespace osl
@@ -59,7 +59,7 @@ namespace osl
       int rootLimit;
       int curLimit;
 
-      typedef DualCheckMateSearcher<typename State::hash_state_t> checkmate_t;
+      typedef DualCheckmateSearcher<typename State::hash_state_t> checkmate_t;
       checkmate_t& checkmateSearcher;
       MoveStack& history;
       PathEncoding path;

@@ -10,8 +10,8 @@ namespace
   {
     os << ((flags & MoveFlags::Upward) ? 'u' : '-')
        << ((flags & MoveFlags::NoPromote) ? 'n' : '-')
-       << ((flags & MoveFlags::Sacrifice) ? 's' : '-')
-       << ((flags & MoveFlags::Interpose) ? 'i' : '-')
+       << ((flags & MoveFlags::SacrificeAttack) ? 's' : '-')
+       << ((flags & MoveFlags::BlockingBySacrifice) ? 'b' : '-')
        << ((flags & MoveFlags::Solved) ? 'S' : '-');
   }
 }

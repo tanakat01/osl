@@ -41,8 +41,8 @@ void CheckmateFixedDepthSearcherTest::testZero()
       "+\n").getInitialState();
     SimpleState state(sstate);
     FixedDepthSearcher searcher(state);
-    ProofDisProof pdp=searcher.hasCheckmateMove<BLACK>(0);
-    CPPUNIT_ASSERT_EQUAL(makeProofDisProof(1,3),pdp);
+    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(0);
+    CPPUNIT_ASSERT_EQUAL(makeProofDisproof(1,3),pdp);
     CPPUNIT_ASSERT_EQUAL(1,searcher.getCount());
   }
   {
@@ -63,8 +63,8 @@ void CheckmateFixedDepthSearcherTest::testZero()
     FixedDepthSearcher searcher(state);
     Move lastMove=newMove(newPosition(2,4),newPosition(2,3),PPAWN,
 			  PTYPE_EMPTY,false,BLACK);
-    ProofDisProof pdp=searcher.hasEscapeMove<BLACK>(lastMove,0);
-    CPPUNIT_ASSERT_EQUAL(makeProofDisProof(2,1),pdp);
+    ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,0);
+    CPPUNIT_ASSERT_EQUAL(makeProofDisproof(2,1),pdp);
     CPPUNIT_ASSERT_EQUAL(1,searcher.getCount());
   }
   {
@@ -84,8 +84,8 @@ void CheckmateFixedDepthSearcherTest::testZero()
     SimpleState state(sstate);
     FixedDepthSearcher searcher(state);
     Move lastMove=newDrop(newPosition(1,2),PAWN,BLACK);
-    ProofDisProof pdp=searcher.hasEscapeMove<BLACK>(lastMove,0);
-    CPPUNIT_ASSERT_EQUAL(PawnCheckMate,pdp);
+    ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,0);
+    CPPUNIT_ASSERT_EQUAL(PawnCheckmate,pdp);
   }
 }
 
@@ -107,8 +107,8 @@ void CheckmateFixedDepthSearcherTest::testOne()
       "+\n").getInitialState();
     SimpleState state(sstate);
     FixedDepthSearcher searcher(state);
-    ProofDisProof pdp=searcher.hasCheckmateMove<BLACK>(1);
-    CPPUNIT_ASSERT_EQUAL(makeProofDisProof(1,2),pdp);
+    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(1);
+    CPPUNIT_ASSERT_EQUAL(makeProofDisproof(1,2),pdp);
     CPPUNIT_ASSERT_EQUAL(4,searcher.getCount());
   }
   {
@@ -129,8 +129,8 @@ void CheckmateFixedDepthSearcherTest::testOne()
     FixedDepthSearcher searcher(state);
     Move lastMove=newMove(newPosition(2,4),newPosition(3,3),PPAWN,
 			  PTYPE_EMPTY,false,BLACK);
-    ProofDisProof pdp=searcher.hasEscapeMove<BLACK>(lastMove,1);
-    CPPUNIT_ASSERT_EQUAL(makeProofDisProof(4,2),pdp);
+    ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,1);
+    CPPUNIT_ASSERT_EQUAL(makeProofDisproof(4,2),pdp);
     CPPUNIT_ASSERT_EQUAL(5,searcher.getCount());
   }
   {
@@ -149,8 +149,8 @@ void CheckmateFixedDepthSearcherTest::testOne()
       "+\n").getInitialState();
     SimpleState state(sstate);
     FixedDepthSearcher searcher(state);
-    ProofDisProof pdp=searcher.hasCheckmateMove<BLACK>(1);
-    CPPUNIT_ASSERT_EQUAL(PawnCheckMate,pdp);
+    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(1);
+    CPPUNIT_ASSERT_EQUAL(PawnCheckmate,pdp);
   }
 }
 
@@ -174,7 +174,7 @@ void CheckmateFixedDepthSearcherTest::testSuicide()
     SimpleState state(sstate);
     FixedDepthSearcher searcher(state);
     Move lastMove=newDrop(newPosition(2,1),GOLD,BLACK);
-    ProofDisProof pdp=searcher.hasEscapeMove<BLACK>(lastMove,0);
+    ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,0);
     CPPUNIT_ASSERT_EQUAL(NoEscape,pdp);
   }
   {
@@ -195,7 +195,7 @@ void CheckmateFixedDepthSearcherTest::testSuicide()
     SimpleState state(sstate);
     FixedDepthSearcher searcher(state);
     Move lastMove=newDrop(newPosition(3,1),ROOK,BLACK);
-    ProofDisProof pdp=searcher.hasEscapeMove<BLACK>(lastMove,0);
+    ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,0);
     CPPUNIT_ASSERT_EQUAL(NoEscape,pdp);
   }
   {
@@ -214,14 +214,14 @@ void CheckmateFixedDepthSearcherTest::testSuicide()
       "+\n").getInitialState();
     SimpleState state(sstate);
     FixedDepthSearcher searcher(state);
-    ProofDisProof pdp=searcher.hasCheckmateMove<BLACK>(0);
-    // makeProofDisProof(1,1)
+    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(0);
+    // makeProofDisproof(1,1)
     // が正しいが，仕様により以下のようになるはず．
-    CPPUNIT_ASSERT_EQUAL(makeProofDisProof(1,2),pdp);
+    CPPUNIT_ASSERT_EQUAL(makeProofDisproof(1,2),pdp);
     pdp=searcher.hasCheckmateMove<BLACK>(1);
-    //    CPPUNIT_ASSERT_EQUAL(makeProofDisProof(2,1),pdp);
+    //    CPPUNIT_ASSERT_EQUAL(makeProofDisproof(2,1),pdp);
     // 最終レベルでは王が動くものしか調べない
-    CPPUNIT_ASSERT_EQUAL(makeProofDisProof(1,1),pdp);
+    CPPUNIT_ASSERT_EQUAL(makeProofDisproof(1,1),pdp);
   }
   {
     // 王が動く自殺手
@@ -239,13 +239,13 @@ void CheckmateFixedDepthSearcherTest::testSuicide()
       "-\n").getInitialState();
     SimpleState state(sstate);
     FixedDepthSearcher searcher(state);
-    ProofDisProof pdp=searcher.hasCheckmateMove<BLACK>(0);
-    // makeProofDisProof(1,2)
+    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(0);
+    // makeProofDisproof(1,2)
     // が正しいが，仕様により以下のようになるはず．
-    CPPUNIT_ASSERT_EQUAL(makeProofDisProof(1,6),pdp);
+    CPPUNIT_ASSERT_EQUAL(makeProofDisproof(1,6),pdp);
     pdp=searcher.hasCheckmateMove<BLACK>(1);
-    //    CPPUNIT_ASSERT_EQUAL(makeProofDisProof(4+7+7+7+1+1,2),pdp);
-    CPPUNIT_ASSERT_EQUAL(makeProofDisProof(4,2),pdp);
+    //    CPPUNIT_ASSERT_EQUAL(makeProofDisproof(4+7+7+7+1+1,2),pdp);
+    CPPUNIT_ASSERT_EQUAL(makeProofDisproof(4,2),pdp);
   }
 }
 // ;;; Local Variables:

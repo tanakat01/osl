@@ -1,7 +1,7 @@
-/* dualCheckMateSearcher.cc
+/* dualCheckmateSearcher.cc
  */
-#include "osl/checkmate/dualCheckMateSearcher.h"
-#include "osl/checkmate/dualCheckMateSearcher.tcc"
+#include "osl/checkmate/dualCheckmateSearcher.h"
+#include "osl/checkmate/dualCheckmateSearcher.tcc"
 #include "osl/checkmate/dominanceTable.h"
 #include "osl/hashEffectState.h"
 
@@ -10,7 +10,7 @@ namespace osl
   namespace checkmate
   {
     // explicit template instantiation
-    template class DualCheckMateSearcher<HashEffectState,DominanceTable,LibertyEstimator,PieceCost>;
+    template class DualCheckmateSearcher<HashEffectState,DominanceTable,LibertyEstimator,PieceCost>;
   }
 }
 

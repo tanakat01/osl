@@ -1,9 +1,9 @@
-/* interposeSimulation.h
+/* blockingSimulation.tcc
  */
-#ifndef _INTERPOSESIMULATION_TCC
-#define _INTERPOSESIMULATION_TCC
+#ifndef _BLOCKING_SIMULATION_TCC
+#define _BLOCKING_SIMULATION_TCC
 
-#include "osl/checkmate/interposeSimulation.h"
+#include "osl/checkmate/blockingSimulation.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/oracleProver.h"
 #include "osl/checkmate/checkTableUtil.h"
@@ -43,7 +43,7 @@ namespace osl
 template<osl::Player P>
 template<typename State,class Table>
 inline
-bool osl::checkmate::InterposeSimulation<P>::
+bool osl::checkmate::BlockingSimulation<P>::
 proof(State& state, PathEncoding& path, Table& table, 
       const CheckMove& target, const CheckHashRecord *guide)
 {
@@ -61,13 +61,13 @@ proof(State& state, PathEncoding& path, Table& table,
 
 template<osl::Player P>
 template<typename State,class Table>
-bool osl::checkmate::InterposeSimulation<P>::
+bool osl::checkmate::BlockingSimulation<P>::
 proof(State& state, PathEncoding& path,
       const CheckHashRecord *record, Table& table, const CheckMove& move)
 {
 #ifdef CHECKMATE_DEBUG
-  static stat::Ratio oracleFound("interpose proof:oracle found"), 
-    proven("interpose proof:sim success");
+  static stat::Ratio oracleFound("blocking proof:oracle found"), 
+    proven("blocking proof:sim success");
 #endif
   CheckMoveList::const_iterator p=record->moves.begin();
   for (; p!=record->moves.end(); ++p)
@@ -91,12 +91,12 @@ proof(State& state, PathEncoding& path,
 
 template<osl::Player P>
 template<typename State,class Table>
-void osl::checkmate::InterposeSimulation<P>::
+void osl::checkmate::BlockingSimulation<P>::
 proofSibling(State& state, PathEncoding& path, CheckHashRecord *record, 
 	     Table& table, const CheckMove& guide)
 {
 #ifdef CHECKMATE_DEBUG
-  static stat::Ratio proven("interpose proof:sibling");
+  static stat::Ratio proven("blocking proof:sibling");
 #endif
   const Position to = getTo(guide.move);
   for (CheckMoveList::iterator p=record->moves.begin();
@@ -114,7 +114,7 @@ proofSibling(State& state, PathEncoding& path, CheckHashRecord *record,
       const bool result =
 	proof(state, path, table, *p, guide.record);
       if (result)
-	record->addToSolvedInDefense(*p, p->record->proofDisProof);
+	record->addToSolvedInDefense(*p, p->record->proofDisproof);
 #ifdef CHECKMATE_DEBUG
       proven.add(result);
 #endif
@@ -123,7 +123,7 @@ proofSibling(State& state, PathEncoding& path, CheckHashRecord *record,
 }
 
 
-#endif /* _INTERPOSESIMULATION_TCC */
+#endif /* _BLOCKING_SIMULATION_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

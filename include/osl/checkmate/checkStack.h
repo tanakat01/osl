@@ -21,15 +21,15 @@ namespace osl
       const CheckHashRecord *record;
       HashKey hash;
       PathEncoding path;
-      unsigned int proofLimit, disProofLimit;
+      unsigned int proofLimit, disproofLimit;
       CheckStackEntry(const CheckMove *nextMove,
 		      const char *name, 
 		      const CheckHashRecord *record, 
 		      const HashKey&, const PathEncoding&,
 		      unsigned int proofLimit=0, 
-		      unsigned int disProofLimit=0);
+		      unsigned int disproofLimit=0);
       CheckStackEntry() : move(MOVE_INVALID), name(""), record(0),
-			  proofLimit(0), disProofLimit(0)
+			  proofLimit(0), disproofLimit(0)
       {
       }
     };

@@ -3,7 +3,7 @@
 #ifndef _CHECKHASHRECORD_H
 #define _CHECKHASHRECORD_H
 
-#include "osl/checkmate/proofDisProof.h"
+#include "osl/checkmate/proofDisproof.h"
 #include "osl/checkmate/checkMoveList.h"
 #include "osl/checkmate/checkAssert.h"
 #include "osl/checkmate/twinList.h"
@@ -44,12 +44,12 @@ namespace osl
      */
     struct CheckHashRecord
     {
-      ProofDisProof proofDisProof;
+      ProofDisproof proofDisproof;
       /** 手番に*否定的*な結果が判明した指手の中で最も都合が良い結果.
        * 但し， LoopDetection は除く
        * TODO: メモリ節約: proof/disproof のどちらかは省略可
        */
-      ProofDisProof bestResultInSolved;
+      ProofDisproof bestResultInSolved;
       /** 現在探索中のリスト */
       CheckMoveList moves;
       /** 詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある*/
@@ -77,13 +77,13 @@ namespace osl
       bool useMaxInsteadOfSum;
       /** 探索中に書き換えられる */
       bool isVisited;
-      /** proofDisProof の初期値. 優越関係が見つかったら上書きされる */
-      static ProofDisProof initialProofDisProof() 
+      /** proofDisproof の初期値. 優越関係が見つかったら上書きされる */
+      static ProofDisproof initialProofDisproof() 
       {
-	return makeProofDisProof(1,1);
+	return makeProofDisproof(1,1);
       }
       CheckHashRecord() 
-	: proofDisProof(initialProofDisProof()), bestResultInSolved(BottomPdp), 
+	: proofDisproof(initialProofDisproof()), bestResultInSolved(BottomPdp), 
 	  bestMove(0), parent(0), finalByDominance(0), sameBoards(0),
 	  proofSimulation(0), disproofSimulation(0),
 	  distance(0), isConfluence(false),
@@ -112,37 +112,37 @@ namespace osl
       }
     private:
       template <Player Attacker>
-      void propagateCheckMateRecursive();
+      void propagateCheckmateRecursive();
       template <Player Attacker>
-      void propagateNoCheckMateRecursive();
+      void propagateNoCheckmateRecursive();
     public:
-      /** 詰の時に proofDisProof を設定し，さらに優越関係がある局面に伝播 */
+      /** 詰の時に proofDisproof を設定し，さらに優越関係がある局面に伝播 */
       template <Player Attacker>
-      void propagateCheckMate(ProofDisProof pdp)
+      void propagateCheckmate(ProofDisproof pdp)
       {
 	check_assert(getProof(pdp)==0);
-	proofDisProof = pdp;
+	proofDisproof = pdp;
 #ifdef CHECK_PROPAGATE_BY_DOMINANCE
 	if (sameBoards)
-	  propagateCheckMateRecursive<Attacker>();
+	  propagateCheckmateRecursive<Attacker>();
 #endif
       }
-      /** 不詰の時に proofDisProof を設定し，さらに優越関係がある局面に伝播 */
+      /** 不詰の時に proofDisproof を設定し，さらに優越関係がある局面に伝播 */
       template <Player Attacker>
-      void propagateNoCheckMate(ProofDisProof pdp)
+      void propagateNoCheckmate(ProofDisproof pdp)
       {
-	check_assert(getDisProof(pdp)==0);
+	check_assert(getDisproof(pdp)==0);
 	check_assert(pdp != LoopDetection);
-	proofDisProof = pdp;
+	proofDisproof = pdp;
 #ifdef CHECK_PROPAGATE_BY_DOMINANCE
 	if (sameBoards)
-	  propagateNoCheckMateRecursive<Attacker>();
+	  propagateNoCheckmateRecursive<Attacker>();
 #endif
       }
-      void setProofDisProof(unsigned int proof, unsigned int disProof)
+      void setProofDisproof(unsigned int proof, unsigned int disproof)
       {
-	check_assert(proof && disProof);
-	proofDisProof = makeProofDisProof(proof, disProof);
+	check_assert(proof && disproof);
+	proofDisproof = makeProofDisproof(proof, disproof);
       }
     public:
       /** 親が等しいことを確認 */
@@ -159,7 +159,7 @@ namespace osl
       /**
        * 攻撃側の moves を一通り眺め，各種(dis)proof number を集計し，最善の手を bestChild に保存する.
        * 
-       * - NoEscape より CheckMate を選ぶ
+       * - NoEscape より Checkmate を選ぶ
        * @return 反証されていない子供の proof number のだいたいの平均
        * @param bestResultInSolved (bestChild==0) の時に，もっともましなpdp.
        *  LoopDetection を含む
@@ -167,44 +167,44 @@ namespace osl
       unsigned int selectBestAttackMove(const PathEncoding& path,
 					unsigned int& currentBestProofNumber,
 					unsigned int& currentSecondBestProofNumber,
-					unsigned int& currentDisProofNumber,
-					unsigned int& currentBestDisProofNumber,
-					ProofDisProof& bestResultInSolved,
+					unsigned int& currentDisproofNumber,
+					unsigned int& currentBestDisproofNumber,
+					ProofDisproof& bestResultInSolved,
 					CheckMove *&bestChild);
       // TODO: かっこ悪いので何とかする
       unsigned int selectBestAttackMoveMain(const PathEncoding& path,
 					    unsigned int& currentBestProofNumber,
 					    unsigned int& currentSecondBestProofNumber,
-					    unsigned int& currentDisProofNumber,
-					    unsigned int& currentBestDisProofNumber,
-					    ProofDisProof& bestResultInSolved,
+					    unsigned int& currentDisproofNumber,
+					    unsigned int& currentBestDisproofNumber,
+					    ProofDisproof& bestResultInSolved,
 					    CheckMove *&bestChild);
       /**
        * 防御側の moves を一通り眺め，各種(dis)proof number を集計し，最善の手を bestChild に保存する.
        * 
        * finalでない時，proof number が同じならdisproof number が小さい方を選ぶ
-       * - CheckMate より NoEscape を選ぶ (打歩詰の可能性があるから)
+       * - Checkmate より NoEscape を選ぶ (打歩詰の可能性があるから)
        * @param bestResultInSolved (bestChild==0) の時に，もっともましなpdp
-       * @return 証明されていない子供の disProof number のだいたいの平均
+       * @return 証明されていない子供の disproof number のだいたいの平均
        */
       unsigned int selectBestDefenseMove(const PathEncoding& path,
-					 unsigned int& currentBestDisProofNumber,
-					 unsigned int& currentSecondBestDisProofNumber,
+					 unsigned int& currentBestDisproofNumber,
+					 unsigned int& currentSecondBestDisproofNumber,
 					 unsigned int& currentProofNumber,
 					 unsigned int& currentBestProofNumber,
-					 ProofDisProof& bestResultInSolved,
+					 ProofDisproof& bestResultInSolved,
 					 CheckMove *&bestChild);
       /** @param dumpDepth 1 以上の時に bestMove を再帰的にdumpする. */
       void dump(std::ostream& os, int dumpDepth) const; 
       void dump(int dumpDepth=1) const; 
 
-      void updateBestResultInSolvedAttack(const ProofDisProof& pdp)
+      void updateBestResultInSolvedAttack(const ProofDisproof& pdp)
       {
 	check_assert(isCheckmateFail(pdp));
 	check_assert(pdp!=LoopDetection);
 	bestResultInSolved = betterForAttack(bestResultInSolved, pdp);
       }
-      void updateBestResultInSolvedDefense(const ProofDisProof& pdp)
+      void updateBestResultInSolvedDefense(const ProofDisproof& pdp)
       {
 	check_assert(isCheckmateSuccess(pdp));
 	bestResultInSolved = betterForDefense(bestResultInSolved, pdp);
@@ -212,12 +212,12 @@ namespace osl
       /**
        * @param isAttack 攻方のノードかどうか
        */
-      void addToSolved(CheckMove& move, const ProofDisProof& pdp,
+      void addToSolved(CheckMove& move, const ProofDisproof& pdp,
 		       bool isAttack)
       {
 	check_assert(std::find(moves.begin(), moves.end(), move) != moves.end());
 	check_assert(isFinal(pdp));
-	check_assert(isFinal(move.record->proofDisProof));
+	check_assert(isFinal(move.record->proofDisproof));
 	check_assert(pdp != LoopDetection);
 	if (isAttack)
 	  updateBestResultInSolvedAttack(pdp);
@@ -225,13 +225,13 @@ namespace osl
 	  updateBestResultInSolvedDefense(pdp);
 	move.flags = MoveFlags::Solved;
       }
-      void addToSolvedInAttack(CheckMove& move, const ProofDisProof& pdp)
+      void addToSolvedInAttack(CheckMove& move, const ProofDisproof& pdp)
       {
-	check_assert(getDisProof(pdp) == 0);
+	check_assert(getDisproof(pdp) == 0);
 	check_assert(pdp != LoopDetection);
 	addToSolved(move, pdp, true);
       }
-      void addToSolvedInDefense(CheckMove& move, const ProofDisProof& pdp)
+      void addToSolvedInDefense(CheckMove& move, const ProofDisproof& pdp)
       {
 	check_assert(getProof(pdp) == 0);
 	addToSolved(move, pdp, false);
@@ -239,8 +239,8 @@ namespace osl
       void setLoopDetection(const PathEncoding& path, const CheckMove& move,
 			    const CheckHashRecord *loopTo)
       {
-	check_assert(! isFinal(proofDisProof));
-	proofDisProof = CheckUnknown;
+	check_assert(! isFinal(proofDisproof));
+	proofDisproof = CheckUnknown;
 	twins.addLoopDetection(path, move, loopTo);
       }
       template <Player Attacker>
@@ -253,12 +253,12 @@ namespace osl
 	if (loopTo == this)
 	{
 	  check_assert(move.record);
-	  const ProofDisProof& pdp = move.record->bestResultInSolved;
-	  const ProofDisProof nocheck = betterForAttack(pdp, NoCheckMate);
-	  check_assert(getDisProof(nocheck) == 0);
+	  const ProofDisproof& pdp = move.record->bestResultInSolved;
+	  const ProofDisproof nocheck = betterForAttack(pdp, NoCheckmate);
+	  check_assert(getDisproof(nocheck) == 0);
 	  bestMove = &move;
 	  twins.clear();
-	  propagateNoCheckMate<Attacker>(nocheck);
+	  propagateNoCheckmate<Attacker>(nocheck);
 	  return;
 	}
 #endif
@@ -301,10 +301,10 @@ namespace osl
 	if (loopTo == 0)
 	{
 	  twins.clear();
-	  const ProofDisProof nocheck
-	    = betterForAttack(bestResultInSolved, NoCheckMate);
-	  check_assert(getDisProof(nocheck) == 0);
-	  propagateNoCheckMate<Attacker>(nocheck);
+	  const ProofDisproof nocheck
+	    = betterForAttack(bestResultInSolved, NoCheckmate);
+	  check_assert(getDisproof(nocheck) == 0);
+	  propagateNoCheckmate<Attacker>(nocheck);
 	  return;
 	}
 	setLoopDetection(path, CheckMove(), loopTo);

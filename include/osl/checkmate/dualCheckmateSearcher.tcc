@@ -1,24 +1,24 @@
-/* dualCheckMateSearcher.tcc
+/* dualCheckmateSearcher.tcc
  */
 #ifndef _DUALCHECKMATESEARCHER_TCC
 #define _DUALCHECKMATESEARCHER_TCC
 
-#include "osl/checkmate/dualCheckMateSearcher.h"
+#include "osl/checkmate/dualCheckmateSearcher.h"
 #include <iostream>
 #include <iomanip>
 
 template <class State,class Table,class HEstimator,class CostEstimator>
-osl::checkmate::DualCheckMateSearcher<State,Table,HEstimator,CostEstimator>::
-DualCheckMateSearcher(size_t totalNodeCount, bool verboseDestructor)
+osl::checkmate::DualCheckmateSearcher<State,Table,HEstimator,CostEstimator>::
+DualCheckmateSearcher(size_t totalNodeCount, bool verboseDestructor)
   : black(BLACK, totalNodeCount, verboseDestructor), 
     white(WHITE, totalNodeCount, verboseDestructor),
     proofByOracle(0), unknownByOracle(0),
-    proofBySearch(0), unknownBySearch(0), disProofBySearch(0)
+    proofBySearch(0), unknownBySearch(0), disproofBySearch(0)
 {
 }
 template <class State,class Table,class HEstimator,class CostEstimator>
-osl::checkmate::DualCheckMateSearcher<State,Table,HEstimator,CostEstimator>::
-~DualCheckMateSearcher()
+osl::checkmate::DualCheckmateSearcher<State,Table,HEstimator,CostEstimator>::
+~DualCheckmateSearcher()
 {
   if (get(BLACK).searcher.verbose() && (get(BLACK).oracles.size() > 1))
   {
@@ -26,7 +26,7 @@ osl::checkmate::DualCheckMateSearcher<State,Table,HEstimator,CostEstimator>::
 	      << " u " << std::setw(5) << unknownByOracle << "\n";
     std::cerr << "search p " << std::setw(5) << proofBySearch
 	      << " u " << std::setw(5) << unknownBySearch 
-	      << " d " << std::setw(5) << disProofBySearch << "\n";
+	      << " d " << std::setw(5) << disproofBySearch << "\n";
     std::cerr << "oracles " << get(BLACK).oracles.size() << " "
 	      << get(BLACK).oracles_after_attack.size() << " "
 	      << get(WHITE).oracles.size() << " "
@@ -35,7 +35,7 @@ osl::checkmate::DualCheckMateSearcher<State,Table,HEstimator,CostEstimator>::
 }
 
 template <class State,class Table,class HEstimator,class CostEstimator>
-bool osl::checkmate::DualCheckMateSearcher<State,Table,HEstimator,CostEstimator>::
+bool osl::checkmate::DualCheckmateSearcher<State,Table,HEstimator,CostEstimator>::
 isWinningStateSlow(int nodeLimit, State& state, const PathEncoding& path,
 		   Move& bestMove, Move last_move)
 {
@@ -46,7 +46,7 @@ isWinningStateSlow(int nodeLimit, State& state, const PathEncoding& path,
 }
 
 template <class State,class Table,class HEstimator,class CostEstimator>
-bool osl::checkmate::DualCheckMateSearcher<State,Table,HEstimator,CostEstimator>::
+bool osl::checkmate::DualCheckmateSearcher<State,Table,HEstimator,CostEstimator>::
 isLosingStateSlow(int nodeLimit, State& state, const PathEncoding& path,
 		  Move last_move)
 {

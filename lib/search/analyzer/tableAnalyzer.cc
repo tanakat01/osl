@@ -199,7 +199,7 @@ examineAll(HashEffectState& state, const MoveVector& moves,
 	csaShow(os, p->getMove());
 	os << " "; // << p->getLogProb() << " ";
       }
-      else if (p->getMove() < SearchTable::CheckMateSpecialDepth)
+      else if (p->getMove() < SearchTable::CheckmateSpecialDepth)
       {
 	os << "*";		// 取り合い
       }
@@ -241,7 +241,7 @@ TableAnalyzer::examineTopLevel(HashEffectState& state, int numBestMoves) const
 {
   os << "analysis of root node\n";
   const SimpleHashRecord *record = table.find(state.getHash());
-  if (record && record->lowerLimit == SearchTable::CheckMateSpecialDepth)
+  if (record && record->lowerLimit == SearchTable::CheckmateSpecialDepth)
   {
     if (record->bestMove.getMove())
       os << "win by checkmate " << record->bestMove.getMove() << "\n";

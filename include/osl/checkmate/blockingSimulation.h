@@ -1,7 +1,7 @@
-/* interposeSimulation.h
+/* blockingSimulation.h
  */
-#ifndef _INTERPOSESIMULATION_H
-#define _INTERPOSESIMULATION_H
+#ifndef _BLOCKING_SIMULATION_H
+#define _BLOCKING_SIMULATION_H
 
 #include "osl/player.h"
 namespace osl
@@ -15,7 +15,7 @@ namespace osl
      * @param P 攻撃側
      */
     template <Player P>
-    struct InterposeSimulation
+    struct BlockingSimulation
     {
       /** 現在の局面と record で 中合の move を指した時に
        * 兄弟ノードから oracle を探してシミュレーションする 
@@ -44,7 +44,7 @@ namespace osl
   } // namespace checkmate
 } // namespace osl
 
-#endif /* _INTERPOSESIMULATION_H */
+#endif /* _BLOCKING_SIMULATION_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

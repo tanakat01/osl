@@ -46,8 +46,8 @@ computeBestMoveIteratively(int limit, const int step,
     const int bestValue = alphaBetaSearch(bestMove, limitIterative);
     base_t::recorder.finishSearch(bestMove, bestValue, base_t::table->isVerbose());
 #ifndef DONT_USE_CHECKMATE
-    base_t::recorder.checkMateStatus(base_t::checkmateSearcher.black().getTotalNodeCount());
-    base_t::recorder.checkMateStatus(base_t::checkmateSearcher.white().getTotalNodeCount());
+    base_t::recorder.checkmateStatus(base_t::checkmateSearcher.black().getTotalNodeCount());
+    base_t::recorder.checkmateStatus(base_t::checkmateSearcher.white().getTotalNodeCount());
 #endif
     if (base_t::recorder.currentNodeCount() *8 > nodeLimit)
     {
@@ -178,38 +178,38 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
   // 詰将棋を呼んでみる root では沢山呼んでも問題ない
   if (record)
   {
-    const int rootCheckMateMax = checkmate::limitToCheckCount(3800);
-    int rootCheckMateLimit = rootCheckMateMax - record->checkMateNodes;
-    if (rootCheckMateLimit >= 0)
+    const int rootCheckmateMax = checkmate::limitToCheckCount(3800);
+    int rootCheckmateLimit = rootCheckmateMax - record->checkmateNodes;
+    if (rootCheckmateLimit >= 0)
     {
       PathEncoding path(base_t::state.getTurn(), base_t::history.size()); // TODO: path 管理
-      record->checkMateNodes = rootCheckMateMax;
+      record->checkmateNodes = rootCheckmateMax;
       if(base_t::state.hasEffectBy(alt(P),base_t::state.template getKingPosition<P>()))
       {
 	// 相手から王手がかかっている
-	base_t::recorder.gotoCheckMateSearch(base_t::state, rootCheckMateLimit);
+	base_t::recorder.gotoCheckmateSearch(base_t::state, rootCheckmateLimit);
 	const bool lose = base_t::checkmateSearcher.template isLosingState<P>
-	  (rootCheckMateLimit, base_t::state, path, base_t::history.lastMove());
-	base_t::recorder.backFromCheckMateSearch();
+	  (rootCheckmateLimit, base_t::state, path, base_t::history.lastMove());
+	base_t::recorder.backFromCheckmateSearch();
 	if (lose)
 	{
 	  bestMove = MoveLogProb(MOVE_INVALID,100);
-	  base_t::recordLoseByCheckMate(P, record);
+	  base_t::recordLoseByCheckmate(P, record);
 	  return base_t::winValue(alt(P));
 	}
       }
       // 詰まされなければ，相手を詰ますことを考える 
       {
-	Move checkMateMove;
-	base_t::recorder.gotoCheckMateSearch(base_t::state, rootCheckMateLimit);
+	Move checkmateMove;
+	base_t::recorder.gotoCheckmateSearch(base_t::state, rootCheckmateLimit);
 	const bool win = base_t::checkmateSearcher.
 	  template isWinningState<P>
-	  (rootCheckMateLimit, base_t::state, path, checkMateMove);
-	base_t::recorder.backFromCheckMateSearch();
+	  (rootCheckmateLimit, base_t::state, path, checkmateMove);
+	base_t::recorder.backFromCheckmateSearch();
 	if (win)
 	{
-	  bestMove = MoveLogProb(checkMateMove,100);
-	  base_t::recordWinByCheckMate(P, record, checkMateMove);
+	  bestMove = MoveLogProb(checkmateMove,100);
+	  base_t::recordWinByCheckmate(P, record, checkmateMove);
 	  return base_t::winValue(P);
 	}
       }

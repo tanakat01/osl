@@ -3,7 +3,7 @@
 #ifndef _CHECKMOVE_H
 #define _CHECKMOVE_H
 
-#include "osl/checkmate/proofDisProof.h"
+#include "osl/checkmate/proofDisproof.h"
 #include "osl/move.h"
 #include "osl/pathEncoding.h"
 #include <iosfwd>
@@ -20,11 +20,11 @@ namespace osl
 	/** 手番に*否定的*な結果が判明した指手 */
 	Solved=1,
 	/** 歩以外の中合いリスト. 守備側で詰があった時だけ使う， */
-	Interpose=2,
+	BlockingBySacrifice=2,
 	/** 歩飛角の不成の指手. 攻撃側で打歩詰があったときだけ使う. */
 	NoPromote=4,
 	/** 捨駒の攻撃 最初は読まない */
-	Sacrifice=8,
+	SacrificeAttack=8,
 	/** 深さの浅い子供へのリンク.
 	 * ループなどのもと．他の指手が全て詰/不詰の時だけ使用 */
 	Upward=16,
@@ -82,27 +82,27 @@ namespace osl
       Move move;
       MoveFlags flags;
       /** cost */
-      signed char costProof, costDisProof;
+      signed char costProof, costDisproof;
       /** H. record == 0 の時だけ使う */
-      unsigned short hProof, hDisProof;
+      unsigned short hProof, hDisproof;
       explicit CheckMove(Move m=MOVE_INVALID, CheckHashRecord *r=0) 
 	: record(r), move(m), 
-	  costProof(0), costDisProof(0), hProof(1), hDisProof(1)
+	  costProof(0), costDisproof(0), hProof(1), hDisproof(1)
       {
       }
-      void addCost(unsigned& proof, unsigned int& disProof) const
+      void addCost(unsigned& proof, unsigned int& disproof) const
       {
-	assert(proof && disProof);
+	assert(proof && disproof);
 	assert(costProof >= 0);
-	assert(costDisProof >= 0);
+	assert(costDisproof >= 0);
 	proof += costProof;
-	disProof += costDisProof;
+	disproof += costDisproof;
 	assert(proof < PROOF_LIMIT);
-	assert(disProof < DISPROOF_LIMIT);
+	assert(disproof < DISPROOF_LIMIT);
 #if 0
 	// cost が負の場合の対策
 	proof = std::max(1, (int)proof + costProof);
-	disProof = std::max(1, (int)disProof + costDisProof);
+	disproof = std::max(1, (int)disproof + costDisproof);
 #endif
       }
       /**

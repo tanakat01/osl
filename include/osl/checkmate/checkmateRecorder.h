@@ -1,4 +1,4 @@
-/* checkMateRecorder.h
+/* checkmateRecorder.h
  */
 #ifndef _CHECKMATERECORDER_H
 #define _CHECKMATERECORDER_H
@@ -18,9 +18,9 @@ namespace osl
     /**
      * 詰将棋の記録を取るクラス.
      * 現在は全てクラスメソッド．並列化の際は， CheckmateSearcher* から
-     * CheckMateRecorder を選ぶしかけが必要?
+     * CheckmateRecorder を選ぶしかけが必要?
      */
-    class CheckMateRecorder
+    class CheckmateRecorder
     {
     public:
       static CheckMove *nextMove;
@@ -32,9 +32,9 @@ namespace osl
       static void dumpRecord(const SimpleState& state,
 			     const CheckHashRecord *record, 
 			     unsigned int proofLimit,
-			     unsigned int disProofLimit,
+			     unsigned int disproofLimit,
 			     unsigned int currentProofNumber,
-			     unsigned int currentDisProofNumber);
+			     unsigned int currentDisproofNumber);
 
       static void stat(const char *msg, Player P, unsigned int tableSize,
 		       unsigned int totalNodeCount, unsigned int totalNodeLimit);
@@ -52,7 +52,7 @@ namespace osl
       static void enter(int depth, const char *name, 
 			CheckHashRecord *record, const HashKey& key,
 			const PathEncoding& path,
-			unsigned int proofLimit, unsigned int disProofLimit);
+			unsigned int proofLimit, unsigned int disproofLimit);
       /** attack/defense から帰る時記録 */
       static void leave(int depth, const char *name, 
 			const CheckHashRecord *record);
@@ -88,12 +88,12 @@ namespace osl
 		    const HashKey& key,
 		    const PathEncoding& path,
 		    unsigned int proofLimit,
-		    unsigned int disProofLimit)
+		    unsigned int disproofLimit)
 	  : record(r), name(n)
 	{
 	  ++depth;
 	  if (depth < maxLogDepth)
-	    enter(depth, name, record, key, path, proofLimit, disProofLimit);
+	    enter(depth, name, record, key, path, proofLimit, disproofLimit);
 	}
 	~DepthTracer()
 	{
@@ -108,7 +108,7 @@ namespace osl
       {
 	NullTracer(const char *n, const CheckHashRecord * r,
 		   const HashKey&, const PathEncoding&,
-		   unsigned int proofLimit, unsigned int disProofLimit)
+		   unsigned int proofLimit, unsigned int disproofLimit)
 	{
 	}
 	~NullTracer()

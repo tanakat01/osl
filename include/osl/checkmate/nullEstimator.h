@@ -11,22 +11,22 @@ namespace osl
     /** plain df-pn のためのHの予想 */
     struct NullEstimator
     {
-      /** 攻撃側の move に対する proofNumber と disProofNumber を予想する */
+      /** 攻撃側の move に対する proofNumber と disproofNumber を予想する */
       template <class State>
       static void attackH(Player attacker, const State&, Move move, 
-			  unsigned int& proofNumber, unsigned int& disProofNumber)
+			  unsigned int& proofNumber, unsigned int& disproofNumber)
       {
 	proofNumber = 1;
-	disProofNumber = 1;
+	disproofNumber = 1;
       }
       
-      /** 防御側の move に対する proofNumber と disProofNumber を予想する */
+      /** 防御側の move に対する proofNumber と disproofNumber を予想する */
       template <class State>
       static void defenseH(Player attacker, const State&, Move move, 
-			   unsigned int& proofNumber, unsigned int& disProofNumber)
+			   unsigned int& proofNumber, unsigned int& disproofNumber)
       {
 	proofNumber = 1;
-	disProofNumber = 1;
+	disproofNumber = 1;
       }
     };
   } // namespace checkmate

@@ -51,7 +51,7 @@ namespace osl
       void tableStoreLowerBound(Player p, const MoveLogProb&, int val, int limit) const {}
       void tableStoreUpperBound(Player p, const MoveLogProb&, int val, int limit) const {}
     
-      void checkMateStatus(int nodeCount) const {}
+      void checkmateStatus(int nodeCount) const {}
 
       void startSearch(int limit) const {}
       /** これは遅くても気にしない */
@@ -62,8 +62,8 @@ namespace osl
       void newCategory(const char *name, int limit) const {}
 
       /** 詰将棋無限ループ発見用 */
-      void gotoCheckMateSearch(const PawnMaskState&, int nodeLimit) const {}
-      void backFromCheckMateSearch() const {}
+      void gotoCheckmateSearch(const PawnMaskState&, int nodeLimit) const {}
+      void backFromCheckmateSearch() const {}
     };
 
     class CountRecorder : public NullRecorder
@@ -124,13 +124,13 @@ namespace osl
 
       void startSearch(int limit) const;
       void finishSearch(const MoveLogProb& bestMove, int lastF, bool verbose) const;
-      void checkMateStatus(int nodeCount) const;
+      void checkmateStatus(int nodeCount) const;
 
       void recordInvalidMoveInTable(const MoveLogProb& move, int limit) const;
       void newCategory(const char *name, int limit) const;
 
-      void gotoCheckMateSearch(const PawnMaskState&, int nodeLimit) const;
-      void backFromCheckMateSearch() const;
+      void gotoCheckmateSearch(const PawnMaskState&, int nodeLimit) const;
+      void backFromCheckmateSearch() const;
 
       /** ログにメッセージを混ぜたいときに使う */
       std::ostream& stream() const;

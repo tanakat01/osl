@@ -4,7 +4,7 @@
 #define _SAMEBOARDLIST_H
 
 #include "osl/checkmate/checkHashRecord.h"
-#include "osl/checkmate/proofDisProof.h"
+#include "osl/checkmate/proofDisproof.h"
 #include "osl/checkmate/checkAssert.h"
 #ifdef CHECKMATE_DEBUG
 #  include "osl/stat/ratio.h"
@@ -58,7 +58,7 @@ namespace osl
       }
 
       static 
-      void setMoreProvable(unsigned int& proofLL, unsigned int& disProofUL,
+      void setMoreProvable(unsigned int& proofLL, unsigned int& disproofUL,
 			   CheckHashRecord *& finalByDominance, 
 			   CheckHashRecord *& proofSimulation,
 			   CheckHashRecord *& disproofSimulation,
@@ -69,14 +69,14 @@ namespace osl
 	static stat::Ratio ratioDom("SameBoardList: disproof by dominance");
 	static stat::Ratio ratio("SameBoardList: proof by sim");
 #endif
-	const unsigned int p = getProof(record.proofDisProof);
-	const unsigned int d = getDisProof(record.proofDisProof);
+	const unsigned int p = getProof(record.proofDisproof);
+	const unsigned int d = getDisproof(record.proofDisproof);
 #ifdef SAMEBOARDLIST_STAT
 	ratioDom.add(d == 0);
 #endif
 	if (d == 0)
 	{
-	  disProofUL = d;	// 不詰
+	  disproofUL = d;	// 不詰
 	  if (proofLL < p)
 	  {
 	    proofLL = p;
@@ -86,7 +86,7 @@ namespace osl
 	else
 	{
 	  proofLL    = std::max(p, proofLL);
-	  disProofUL = std::min(d, disProofUL);
+	  disproofUL = std::min(d, disproofUL);
 #ifdef SAMEBOARDLIST_STAT
 	  ratio.add(p == 0);
 #endif	  
@@ -97,7 +97,7 @@ namespace osl
 	}
       }
       static
-      void setLessProvable(unsigned int& proofUL, unsigned int& disProofLL, 
+      void setLessProvable(unsigned int& proofUL, unsigned int& disproofLL, 
 			   CheckHashRecord *& finalByDominance,
 			   CheckHashRecord *& disproofSimulation,
 			   CheckHashRecord& record)
@@ -107,24 +107,24 @@ namespace osl
 	static stat::Ratio ratio("SameBoardList: disproof by sim");
 #endif	
 	// key の方が record より詰みやすい
-	const unsigned int p = getProof(record.proofDisProof);
-	const unsigned int d = getDisProof(record.proofDisProof);
+	const unsigned int p = getProof(record.proofDisproof);
+	const unsigned int d = getDisproof(record.proofDisproof);
 #ifdef SAMEBOARDLIST_STAT
 	ratioDom.add(p == 0);
 #endif
 	if (p == 0)
 	{
 	  proofUL = p;		// 詰
-	  if (disProofLL < d)
+	  if (disproofLL < d)
 	  {
-	    disProofLL = d;
+	    disproofLL = d;
 	    finalByDominance = &record;
 	  }
 	}
 	else
 	{
 	  proofUL    = std::min(p, proofUL);
-	  disProofLL = std::max(d, disProofLL);
+	  disproofLL = std::max(d, disproofLL);
 #ifdef SAMEBOARDLIST_STAT
 	  ratio.add(d == 0);
 #endif	  
@@ -143,8 +143,8 @@ namespace osl
 	CheckHashRecord *result=0;
 	unsigned int proofUL=PROOF_MAX; // upper limit
 	unsigned int proofLL=1;	// lower limit
-	unsigned int disProofUL=DISPROOF_MAX;
-	unsigned int disProofLL=1;
+	unsigned int disproofUL=DISPROOF_MAX;
+	unsigned int disproofLL=1;
 	CheckHashRecord *finalByDominance = 0;
 	CheckHashRecord *proofSimulation = 0, *disproofSimulation = 0;
 	const CheckHashRecord *ineffectiveDropLoop = 0;
@@ -153,7 +153,7 @@ namespace osl
 	  if (p->blackStand == blackStand)
 	  {
 	    result = &*p;
-	    if (isFinal(result->proofDisProof))
+	    if (isFinal(result->proofDisproof))
 	      return result;
 	    continue;
 	  }
@@ -164,13 +164,13 @@ namespace osl
 	      ineffectiveDropLoop = &*p;
 	      continue;
 	    }
-	    setMoreProvable(proofLL, disProofUL, finalByDominance, 
+	    setMoreProvable(proofLL, disproofUL, finalByDominance, 
 			    proofSimulation, disproofSimulation, *p);
 	  }
 	  else if ((! p->isVisited)
 		   && (blackStand.template hasMoreThan<Attacker>(p->blackStand)))
 	  {
-	    setLessProvable(proofUL, disProofLL, finalByDominance, 
+	    setLessProvable(proofUL, disproofLL, finalByDominance, 
 			    disproofSimulation, *p);
 	  }
 	}
@@ -190,9 +190,9 @@ namespace osl
 	}
 	if (proofUL == 0)
 	{
-	  assert(disProofUL && finalByDominance);
-	  assert(disProofLL > DISPROOF_LIMIT);
-	  result->proofDisProof = makeProofDisProof(proofUL, disProofLL);
+	  assert(disproofUL && finalByDominance);
+	  assert(disproofLL > DISPROOF_LIMIT);
+	  result->proofDisproof = makeProofDisproof(proofUL, disproofLL);
 	  result->finalByDominance 
 	    = (finalByDominance->finalByDominance 
 	       ? finalByDominance->finalByDominance : finalByDominance);
@@ -200,12 +200,12 @@ namespace osl
 	  result->bestMove = finalByDominance->bestMove;
 	  return result;
 	}
-	if (disProofUL == 0)
+	if (disproofUL == 0)
 	{
 	  assert(proofLL > PROOF_LIMIT);
-	  result->proofDisProof = makeProofDisProof(proofLL, disProofUL);
+	  result->proofDisproof = makeProofDisproof(proofLL, disproofUL);
 	  assert(finalByDominance);
-	  assert(isCheckmateFail(finalByDominance->proofDisProof));
+	  assert(isCheckmateFail(finalByDominance->proofDisproof));
 
 	  result->finalByDominance
 	    = (finalByDominance->finalByDominance 
@@ -217,9 +217,9 @@ namespace osl
 	  return result;
 	}
 	assert(proofLL);
-	assert(disProofLL);
+	assert(disproofLL);
 	// TODO: loop がらみのlower limit は不当に高い場合がある?
-	result->proofDisProof = makeProofDisProof(proofLL, disProofLL);
+	result->proofDisproof = makeProofDisproof(proofLL, disproofLL);
 	result->proofSimulation = proofSimulation;
 	result->disproofSimulation = disproofSimulation;
 	if (ineffectiveDropLoop)
@@ -275,11 +275,11 @@ namespace osl
 	static stat::Ratio ratio("SameBoardList: skip update by ancestor");
 #endif
 	unsigned int proofUL=PROOF_MAX; // upper limit
-	unsigned int proofLL=getProof(record.proofDisProof);	// lower limit
-	unsigned int disProofUL=DISPROOF_MAX;
-	unsigned int disProofLL=getDisProof(record.proofDisProof);
+	unsigned int proofLL=getProof(record.proofDisproof);	// lower limit
+	unsigned int disproofUL=DISPROOF_MAX;
+	unsigned int disproofLL=getDisproof(record.proofDisproof);
 	check_assert(proofLL);
-	check_assert(disProofLL);
+	check_assert(disproofLL);
 	const PieceStand& blackStand = record.blackStand;
 #ifdef CHECKMATE_DEBUG
 	bool foundMySelf = false;
@@ -308,14 +308,14 @@ namespace osl
 	      record.setLoopDetection(path, &*p);
 	      return;
 	    }
-	    setMoreProvable(proofLL, disProofUL, record.finalByDominance, 
+	    setMoreProvable(proofLL, disproofUL, record.finalByDominance, 
 			    record.proofSimulation, 
 			    record.disproofSimulation, *p);
 	  }
 	  else if ((! p->isVisited)
 		   && (blackStand.template hasMoreThan<Attacker>(p->blackStand)))
 	  {
-	    setLessProvable(proofUL, disProofLL, record.finalByDominance, 
+	    setLessProvable(proofUL, disproofLL, record.finalByDominance, 
 			    record.disproofSimulation, *p);
 	  }
 	}
@@ -324,22 +324,22 @@ namespace osl
 #endif
 	if (proofUL == 0)
 	{
-	  assert(disProofUL && record.finalByDominance);
-	  assert(disProofLL > DISPROOF_LIMIT);
-	  record.proofDisProof = makeProofDisProof(proofUL, disProofLL);
-	  assert(isCheckmateSuccess(record.finalByDominance->proofDisProof));
+	  assert(disproofUL && record.finalByDominance);
+	  assert(disproofLL > DISPROOF_LIMIT);
+	  record.proofDisproof = makeProofDisproof(proofUL, disproofLL);
+	  assert(isCheckmateSuccess(record.finalByDominance->proofDisproof));
 	  if (record.finalByDominance->finalByDominance)
 	    record.finalByDominance = record.finalByDominance->finalByDominance;
 	  check_assert(! record.finalByDominance->finalByDominance);
 	  record.bestMove = record.finalByDominance->bestMove;
 	  return;
 	}
-	if (disProofUL == 0)
+	if (disproofUL == 0)
 	{
 	  assert(proofLL > PROOF_LIMIT);
 	  assert(record.finalByDominance);
-	  record.proofDisProof = makeProofDisProof(proofLL, disProofUL);
-	  assert(isCheckmateFail(record.finalByDominance->proofDisProof));
+	  record.proofDisproof = makeProofDisproof(proofLL, disproofUL);
+	  assert(isCheckmateFail(record.finalByDominance->proofDisproof));
 
 	  if (record.finalByDominance->finalByDominance)
 	    record.finalByDominance = record.finalByDominance->finalByDominance;
@@ -347,20 +347,20 @@ namespace osl
 	  return;
 	}
 	check_assert(proofUL);
-	check_assert(disProofUL);
+	check_assert(disproofUL);
 	// TODO: loop がらみのlower limit は不当に高い場合がある?
-	record.proofDisProof
-	  = makeProofDisProof(proofLL, disProofLL);
+	record.proofDisproof
+	  = makeProofDisproof(proofLL, disproofLL);
 #if 0
 	if (isAttack)
 	{
-	  record.proofDisProof
-	    = makeProofDisProof(getProof(record.proofDisProof), disProofLL);
+	  record.proofDisproof
+	    = makeProofDisproof(getProof(record.proofDisproof), disproofLL);
 	}
 	else
 	{
-	  record.proofDisProof
-	    = makeProofDisProof(proofLL, getDisProof(record.proofDisProof));
+	  record.proofDisproof
+	    = makeProofDisproof(proofLL, getDisproof(record.proofDisproof));
 	}
 #endif
       }

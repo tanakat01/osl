@@ -80,12 +80,12 @@ SEARCH_OBJS = killerMoveTable.o searchRecorder.o \
 	analyzer/dotAnalyzer.o analyzer/tableAnalyzer.o analyzer/recordSet.o \
 	analyzer/dotAnalyzerAll.o analyzer/dotAnalyzerProof.o \
 	analyzer/dotWriter.o analyzer/logWriter.o mtdf.o
-CHECKMATE_OBJS = dualCheckMateSearcher.o \
+CHECKMATE_OBJS = dualCheckmateSearcher.o \
 	simpleCheckHashTable.o arrayCheckHashTable.o \
-	checkmateSearcher.o checkMateRecorder.o checkMove.o oracleDisprover.o \
+	checkmateSearcher.o checkmateRecorder.o checkMove.o oracleDisprover.o \
 	checkHashRecord.o checkMoveGenerator.o \
 	oraclePool.o oraclePoolLastMove.o oracleProver.o \
-	proofDisProof.o dominanceTable.o checkMoveList.o \
+	proofDisproof.o dominanceTable.o checkMoveList.o \
 	limitToCheckCount.o checkStack.o sameBoardList.o \
 	analyzer/checkTableAnalyzer.o analyzer/showAllTree.o \
 	analyzer/treeWriter.o analyzer/recordSet.o analyzer/treeTraverser.o \
@@ -128,7 +128,7 @@ libosl.a : $(OBJS)
 	    ln -s ../$$o $$target; \
 	  fi; \
 	done)
-	$(ARC) $@ .objs/*.o
+	$(ARC) $@ $(patsubst %,.objs/%,$(subst /,-,$(OBJS)))
 	-$(RANLIB) $@
 
 clean: 

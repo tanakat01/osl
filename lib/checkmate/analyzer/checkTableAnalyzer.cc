@@ -8,7 +8,7 @@
 #include "osl/checkmate/analyzer/showAllTree.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/checkMoveList.h"
-#include "osl/checkmate/proofDisProof.h"
+#include "osl/checkmate/proofDisproof.h"
 #include "osl/checkmate/corruptCheckTable.h"
 #include <boost/scoped_ptr.hpp>
 #include <iostream>
@@ -42,7 +42,7 @@ namespace osl
       tree_size = 1;
       leaf_size = 1;
       assert(record);
-      assert(isCheckmateSuccess(record->proofDisProof));
+      assert(isCheckmateSuccess(record->proofDisproof));
       ProofTreeTraverser traverser(writer);
       if (orNode)			// 手番側が詰めた
 	traverser.traverseOrNode(MOVE_INVALID, record, path);
@@ -61,7 +61,7 @@ namespace osl
       tree_size = 1;
       leaf_size = 1;
       assert(record);
-      if (! isCheckmateFail(record->proofDisProof))
+      if (! isCheckmateFail(record->proofDisproof))
       {
 	if (! record->findLoop(path))
 	{
@@ -91,14 +91,14 @@ namespace osl
 	leaf_size = 0;
 	return;
       }
-      if ((! isFinal(record->proofDisProof))
+      if ((! isFinal(record->proofDisproof))
 	  &&  (! record->findLoop(path)))
       {
 	tree_size = 1;
 	leaf_size = 1;
 	return;
       }
-      if (isCheckmateFail(record->proofDisProof)
+      if (isCheckmateFail(record->proofDisproof)
 	  || record->findLoop(path))
       {
 	examineDisproofTree(record, path, orNode, isPartialStack, 

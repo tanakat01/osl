@@ -33,8 +33,8 @@ NearKing24::set_stands(const NumEffectState& state)
   for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
   {
     const Ptype ptype = PieceStand::order[i];
-    attack_stand.add(ptype, state.countOffBoard(attacker, ptype));
-    defense_stand.add(ptype, state.countOffBoard(defender, ptype));
+    attack_stand.add(ptype, state.countPieceStand(attacker, ptype));
+    defense_stand.add(ptype, state.countPieceStand(defender, ptype));
   }
 }
       

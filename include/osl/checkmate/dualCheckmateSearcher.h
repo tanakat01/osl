@@ -1,4 +1,4 @@
-/* dualCheckMateSearcher.h
+/* dualCheckmateSearcher.h
  */
 #ifndef _DUALCHECKMATESEARCHER_H
 #define _DUALCHECKMATESEARCHER_H
@@ -32,7 +32,7 @@ namespace osl
      * Î¾Êý¤Î Player ¤ÎµÍ¤ß¤ò°·¤¨¤ëµÍ¾­´ý
      */
     template <class State, class Table=CheckHashTable, class HEstimator=LibertyEstimator, class CostEstimator=PieceCost>
-    class DualCheckMateSearcher
+    class DualCheckmateSearcher
     {
     public:
       typedef Table table_t;
@@ -67,11 +67,11 @@ namespace osl
       }
       // statistics
       unsigned int proofByOracle, unknownByOracle;
-      unsigned int proofBySearch, unknownBySearch, disProofBySearch;
+      unsigned int proofBySearch, unknownBySearch, disproofBySearch;
     public:
-      explicit DualCheckMateSearcher(size_t totalNodeCount=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, 
+      explicit DualCheckmateSearcher(size_t totalNodeCount=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, 
 				     bool verboseDestructor=true);
-      ~DualCheckMateSearcher();
+      ~DualCheckmateSearcher();
 
     private:
       template <Player P>
@@ -144,7 +144,7 @@ namespace osl
 	if (isWinningStateByOracle<P>(state, path, best_move))
 	  return true;
 #endif
-	const ProofDisProof proof_disproof 
+	const ProofDisproof proof_disproof 
 	  = get(P).searcher.template hasCheckmateMove<P>(state, path, node_limit, best_move);
 	if (isCheckmateSuccess(proof_disproof))
 	{
@@ -165,7 +165,7 @@ namespace osl
 	  return true;
 	}
 	if (isCheckmateFail(proof_disproof))
-	  ++disProofBySearch;
+	  ++disproofBySearch;
 	else
 	  ++unknownBySearch;
 	return false;
@@ -198,7 +198,7 @@ namespace osl
 	  ++unknownByOracle;
 	}
 #endif
-	const ProofDisProof proof_disproof = get(attacker).searcher.template 
+	const ProofDisproof proof_disproof = get(attacker).searcher.template 
 	  hasEscapeMove<attacker>(state, path, node_limit, last_move);
 	if (isCheckmateSuccess(proof_disproof))
 	{
@@ -223,7 +223,7 @@ namespace osl
     };
 
   } // namespace checkmate
-  using checkmate::DualCheckMateSearcher;
+  using checkmate::DualCheckmateSearcher;
 } // namespace osl
 
 #endif /* _DUALCHECKMATESEARCHER_H */

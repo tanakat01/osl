@@ -1,5 +1,5 @@
-#include "osl/checkmate/dualCheckMateSearcher.h"
-#include "osl/checkmate/dualCheckMateSearcher.tcc"
+#include "osl/checkmate/dualCheckmateSearcher.h"
+#include "osl/checkmate/dualCheckmateSearcher.tcc"
 #include "osl/checkmate/checkmateSearcher.tcc"
 
 #include "osl/checkmate/analyzer/checkTableAnalyzer.h"
@@ -7,7 +7,7 @@
 #include "osl/checkmate/simpleCheckHashTable.h"
 #include "osl/checkmate/dominanceTable.h"
 #include "osl/checkmate/checkHashRecord.h"
-#include "osl/checkmate/checkMateRecorder.h"
+#include "osl/checkmate/checkmateRecorder.h"
 #include "osl/checkmate/libertyEstimator.h"
 #include "osl/checkmate/nullEstimator.h"
 #include "osl/checkmate/pieceCost.h"
@@ -54,7 +54,7 @@ int showTreeDepth = 0;
 bool showEscapeFilename = false;
 bool forceAttack = false;
 bool useDominanceRelation = false;
-int numCheckMate=0, numEscape=0, numUnkown=0;
+int numCheckmate=0, numEscape=0, numUnkown=0;
 bool useOutlineFormat = false;
 size_t logThreshold = 0;
 bool useHeuristics = true;
@@ -90,7 +90,7 @@ int main(int argc, char **argv)
       break;
     case 'D':	useDominanceRelation = true;
       break;
-    case 'd':	checkmate::CheckMateRecorder::DepthTracer::maxVerboseLogDepth 
+    case 'd':	checkmate::CheckmateRecorder::DepthTracer::maxVerboseLogDepth 
 							     = atoi(optarg);
       break;
     case 'E':	showEscapeFilename = true;
@@ -149,7 +149,7 @@ int main(int argc, char **argv)
 	totalCycles = 0;
       }
     }
-    std::cerr << "check " << numCheckMate << " escape " << numEscape
+    std::cerr << "check " << numCheckmate << " escape " << numEscape
 	      << " unknown " << numUnkown << "\n";
   }
   catch (std::exception& e)
@@ -230,7 +230,7 @@ void testWinOrLose(const char *curFilename,
       dumpTree(analyzer, record);
       if (lose)
       {
-	++numCheckMate;
+	++numCheckmate;
 	size_t leaf_size;
 	const size_t tree_size 
 	  = analyzer.proofTreeSize(record,path,false,leaf_size);
@@ -253,7 +253,7 @@ void testWinOrLose(const char *curFilename,
 	assert(record);
 	if (showEscapeFilename)
 	  std::cerr << curFilename << "\n";
-	if (isCheckmateFail(record->proofDisProof)
+	if (isCheckmateFail(record->proofDisproof)
 	    || record->findLoop(path))
 	{
 	  ++numEscape;
@@ -272,9 +272,9 @@ void testWinOrLose(const char *curFilename,
 	}
 	else
 	{
-	  assert(! isFinal(record->proofDisProof));
+	  assert(! isFinal(record->proofDisproof));
 	  ++numUnkown;
-	  std::cerr << "unknown " << record->proofDisProof << "\n";
+	  std::cerr << "unknown " << record->proofDisproof << "\n";
 	  return;
 	}
       }
@@ -282,10 +282,10 @@ void testWinOrLose(const char *curFilename,
   }
   else
   {
-    Move checkMateMove;
+    Move checkmateMove;
     clock_start();
     const bool win = searcher.
-      template isWinningState<P>(limit, state, path, checkMateMove);
+      template isWinningState<P>(limit, state, path, checkmateMove);
     totalCycles += clock_stop();
 #if 0
     std::cerr << " done\n";
@@ -295,20 +295,20 @@ void testWinOrLose(const char *curFilename,
       const table_t& table = searcher.getTable(P);
       const CheckHashRecord *record = table.find(state.getHash());
       CheckTableAnalyzer analyzer(useOutlineFormat);
-      if ((record->proofDisProof != CheckMate)
-	  && (record->proofDisProof != NoCheckMate))
-	std::cerr << record->proofDisProof << "\n";
+      if ((record->proofDisproof != Checkmate)
+	  && (record->proofDisproof != NoCheckmate))
+	std::cerr << record->proofDisproof << "\n";
       // std::cerr << record->bestResultInSolved << "\n";
       dumpTree(analyzer, record);
       if (win)
       {
-	++numCheckMate;
+	++numCheckmate;
 	size_t leaf_size;
 	const size_t tree_size = analyzer.proofTreeSize(record,path,true,
 						       leaf_size);
 	ProofTreeDepth depth_analyzer;
 	const unsigned int depth = depth_analyzer.depth(record, true);
-	std::cerr << "win by " << checkMateMove << "\n";
+	std::cerr << "win by " << checkmateMove << "\n";
 	std::cerr << "proof tree " << tree_size 
 		  << " leaf " << leaf_size 
 		  << " depth " << depth << "\n";
@@ -321,7 +321,7 @@ void testWinOrLose(const char *curFilename,
       else
       {
 	assert(record);
-	if (isFinal(record->proofDisProof)
+	if (isFinal(record->proofDisproof)
 	    || record->findLoop(path))
 	{
 	  ++numEscape;
@@ -340,7 +340,7 @@ void testWinOrLose(const char *curFilename,
 	else
 	{
 	  ++numUnkown;
-	  std::cerr << "unknown " << record->proofDisProof << "\n";
+	  std::cerr << "unknown " << record->proofDisproof << "\n";
 	  return;
 	}
       }
@@ -352,7 +352,7 @@ template <class Table, class H, class Cost>
 void search(const char *filename)
 {
   std::ifstream is(filename);
-  typedef DualCheckMateSearcher<HashEffectState, Table, H, Cost> searcher_t;
+  typedef DualCheckmateSearcher<HashEffectState, Table, H, Cost> searcher_t;
   searcher_t searcher(20000000, verbose);
 
   SimpleState state;
