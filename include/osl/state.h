@@ -41,7 +41,7 @@ class SimpleState{
   PieceMask onBoardMask[2];
   PieceMask offBoardMask[2];
   PieceMask usedMask;
-  Piece board[BOARD_SIZE];
+  Piece board[POSITION_SIZE];
   Piece pieces[PIECE_SIZE];
   // for test
   int counter;
@@ -111,7 +111,7 @@ inline SimpleState<Xmask>::SimpleState(const SimpleState<OtherXmask>& state){
   offBoardMask[0]=state.getOffBoardMask(0);
   offBoardMask[1]=state.getOffBoardMask(1);
   usedMask=state.getUsedMask();
-  for(int pos=0;pos<BOARD_SIZE;pos++)
+  for(int pos=0;pos<POSITION_SIZE;pos++)
     board[pos]=state.getPieceAt(static_cast<Position>(pos));
   for(int num=0;num<PIECE_SIZE;num++)
     pieces[num]=state.getPieceOf(num);
@@ -128,7 +128,7 @@ inline SimpleState<Xmask>::SimpleState(const SimpleState<OtherXmask>& state){
 template<typename Xmask>
 inline void SimpleState<Xmask>::init(){
   turn=BLACK;
-  for(int ipos=0;ipos<BOARD_SIZE;ipos++){
+  for(int ipos=0;ipos<POSITION_SIZE;ipos++){
     board[ipos]=PIECE_EDGE;
   }
   for(int y=1;y<=9;y++)
@@ -215,7 +215,7 @@ inline void SimpleState<Xmask>::setPieceAll(Player player){
 template<typename Xmask>
 inline bool SimpleState<Xmask>::isConsistent(bool showError){
   // board上の要素のconsistency
-  for(int i=0;i<BOARD_SIZE;i++){
+  for(int i=0;i<POSITION_SIZE;i++){
     Piece p0=board[i];
     if(isPiece(p0)){
       if(getPosition(p0)!=static_cast<Position>(i)){

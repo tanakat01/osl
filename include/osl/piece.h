@@ -3,6 +3,7 @@
 #include "board.h"
 #include "player.h"
 #include "ptype.h"
+
 namespace osl{
 /* 駒はptypeo(-15 - 15), 番号(0-39), ポジション(0-0xff)からなる */
 /* 上位16 bitでptypeo, 8bitで番号, 8bitでポジションとしてみる? */
