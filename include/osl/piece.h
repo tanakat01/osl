@@ -10,16 +10,19 @@ namespace osl{
 /* 上位16 bitでptypeo, 8bitで番号, 8bitでポジションとしてみる? */
 /* どちらにしろ 16 bitでは収まらない */
 
+#define NEW_PIECE(owner,ptype,num,position)\
+  ((static_cast<int>(owner)<<20)|(static_cast<int>(ptype)<<16)|((num)<<8)|\
+   static_cast<int>(position))
+
 enum Piece{
   PIECE_MIN= -0x80000000,
-  PIECE_MAX= 0x7fffffff
+  PIECE_MAX= 0x7fffffff,
+  PIECE_EMPTY=NEW_PIECE(BLACK,PTYPE_EMPTY,0,OFFBOARD),
+  PIECE_EDGE=NEW_PIECE(WHITE,PTYPE_EDGE,0,OFFBOARD)
 };
 
 static inline Piece newPiece(Player owner,Ptype ptype,int num,Position position){
-  return static_cast<Piece>( (static_cast<int>(owner)<<20)|
-			     (static_cast<int>(ptype)<<16)|
-			     (num<<8)|
-			     static_cast<int>(position));
+  return static_cast<Piece>(NEW_PIECE(owner,ptype,num,position));
 }
 static inline Player getOwner(Piece piece){
   return static_cast<Player>(static_cast<int>(piece)>>20);
@@ -49,18 +52,6 @@ inline Piece& operator+=(Piece& piece,Offset offset){
 
 static inline Piece setPosition(Piece piece,int position){
   return static_cast<Piece>((static_cast<int>(piece)&0xfffffe00)+position);
-}
-
-static inline bool isEmpty(Piece piece){
-  return getPtype(piece)==PTYPE_EMPTY;
-}
-
-static inline bool isEdge(Piece piece){
-  return getPtype(piece)==PTYPE_EDGE;
-}
-
-static inline bool isPiece(Piece piece){
-  return !isEmpty(piece) && !isEdge(piece);
 }
 
 static inline bool isOnBoard(Piece piece){
@@ -100,8 +91,32 @@ static inline bool isPromoted(Piece piece){
   return (static_cast<int>(piece)&(1<<19))==0;
 }
 
+
+
+#if 0
 static const Piece PIECE_EMPTY=newPiece(BLACK,PTYPE_EMPTY,0,OFFBOARD);
 static const Piece PIECE_EDGE=newPiece(WHITE,PTYPE_EDGE,0,OFFBOARD);
+static inline bool isEmpty(Piece piece){
+  return getPtype(piece)==PTYPE_EMPTY;
+}
+
+static inline bool isEdge(Piece piece){
+  return getPtype(piece)==PTYPE_EDGE;
+}
+#else
+static inline bool isEmpty(Piece piece){
+  return piece==PIECE_EMPTY;
+}
+
+static inline bool isEdge(Piece piece){
+  return piece==PIECE_EDGE;
+}
+#endif
+
+static inline bool isPiece(Piece piece){
+  return !isEmpty(piece) && !isEdge(piece);
+}
+
 
 // Player Pの駒が，board[]がpの点に移動できるか?
 template<Player P>
