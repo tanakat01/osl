@@ -731,35 +731,34 @@ examineTakeBack2(const MoveVector& moves,
     ApplyMoveWithPath<P>::doUndoMove(static_cast<effect_state_t&>(state), 
 				     path, *p, helper);
 
-    // 安い順にsortしたので一直線に読む (王手回避はする)
+    // first_nolmal_move_only:安い順にsortしたので一直線に読む (王手回避はする)
     if (base_t::isWinValue(alt(P), result))
       continue;
 
     // 終了処理
-    if (! first_nolmal_move_only)
+    if (EvalTraits<P>::betterThan(result, best_value))
     {
-      if (EvalTraits<P>::betterThan(result, best_value))
-	best_value = result;
-      continue;
+      best_value = result;
+      if (EvalTraits<P>::notLessThan(best_value, threat1))
+      {
+	threat2 = threat1;
+	threat1 = best_value;
+	const bool cut = (EvalTraits<P>::betterThan(threat1, beta1)
+			  || EvalTraits<P>::betterThan(threat2, beta2));
+	if (first_nolmal_move_only || cut)
+	  return cut;
+      } 
+      else 
+      {
+	assert(EvalTraits<P>::notLessThan(best_value, threat2));
+	threat2 = best_value;
+	const bool cut = EvalTraits<P>::betterThan(threat2, beta2);
+	if (first_nolmal_move_only || cut)
+	  return cut;
+      }
     }
-    
-    if (! EvalTraits<P>::notLessThan(result, best_value))
-      return false;
-    best_value = result;
-    break;
-  }
-  if (EvalTraits<P>::notLessThan(best_value, threat1))
-  {
-    threat2 = threat1;
-    threat1 = best_value;
-    return EvalTraits<P>::betterThan(threat1, beta1)
-      || EvalTraits<P>::betterThan(threat2, beta2);
-  } 
-  else 
-  {
-    assert(EvalTraits<P>::notLessThan(best_value, threat2));
-    threat2 = best_value;
-    return EvalTraits<P>::betterThan(threat2, beta2);
+    if (first_nolmal_move_only)
+      break;
   }
   // まともな手が無かった場合
   return false;
