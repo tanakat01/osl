@@ -1,7 +1,7 @@
 /* position.cc
  */
 #include "osl/position.h"
-#include <boost/static_assert.hpp>o
+#include <boost/static_assert.hpp>
 
 BOOST_STATIC_ASSERT(sizeof(osl::Position) == 4);
 
