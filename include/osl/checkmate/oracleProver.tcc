@@ -59,7 +59,7 @@ namespace osl
     inline void findAndSplice(CheckHashRecord *record, CheckMoveList& list,
 			      Move checkMove)
     {
-      assert((&list == &record->noPromoteMoves)
+      check_assert((&list == &record->noPromoteMoves)
 	     || (&list == &record->upwardMoves));
       for (CheckMoveList::iterator p=list.begin(); p!=list.end(); ++p)
       {
@@ -83,7 +83,7 @@ proofWin(State& state, ProofOracleAttack oracle,
 {
   if (! oracle.isValid())
     return false;
-  assert(state.getTurn() == P);
+  check_assert(state.getTurn() == P);
   this->state = &state;
   CheckHashRecord *record = table.find(state.getHash());
   if (! record)
@@ -98,10 +98,10 @@ proofWin(State& state, ProofOracleAttack oracle,
   record->isVisited = visitedBeforeAttack;
   if (isCheckmateSuccess(record->proofDisProof))
   {
-    assert(record->hasBestMove());
+    check_assert(record->hasBestMove());
     bestMove = record->bestMove->move;
-    assert(bestMove && isValid(bestMove));
-    assert(getPlayer(bestMove) == P);
+    check_assert(bestMove && isValid(bestMove));
+    check_assert(getPlayer(bestMove) == P);
     return true;
   }
   return false;
@@ -114,7 +114,7 @@ proofLose(State& state, ProofOracleDefense oracle, int distance)
 {
   if (! oracle.isValid())
     return false;
-  assert(state.getTurn() == alt(P));
+  check_assert(state.getTurn() == alt(P));
   this->state = &state;
   CheckHashRecord *record = table.find(state.getHash());
   if (! record)
@@ -138,8 +138,11 @@ template <osl::Player P>
 void osl::checkmate::OracleProver<State,Table>::
 attack(CheckHashRecord *record, ProofOracleAttack oracle)
 {
-  assert(oracle.isValid());
-  assert(record);
+#ifndef NDEBUG
+  CheckMateRecorder::Tracer tracer("oracle attack", record, 0, 0);
+#endif
+  check_assert(oracle.isValid());
+  check_assert(record);
   check_assert(! record->isVisited);
   record->isVisited = true;
 
@@ -202,6 +205,7 @@ attack(CheckHashRecord *record, ProofOracleAttack oracle)
   {
     OracleProverDefense<P,OracleProver> 
       oracleProver(this, record->bestMove->record, newOracle);
+    CheckMateRecorder::setNextMove(&*bestMove);
     ApplyMove<P>::doUndoMove(*state, checkMove,oracleProver);
     if (isCheckmateSuccess(record->bestMove->record->proofDisProof)
 	&& (! isPawnDropFoul(record->bestMove->record->proofDisProof, checkMove)))
@@ -221,8 +225,11 @@ template <osl::Player P>
 void osl::checkmate::OracleProver<State,Table>::
 defense(CheckHashRecord *record, ProofOracleDefense oracle)
 {
-  assert(oracle.isValid());
-  assert(record);
+#ifndef NDEBUG
+  CheckMateRecorder::Tracer tracer("oracle defense", record, 0, 0);
+#endif
+  check_assert(oracle.isValid());
+  check_assert(record);
   check_assert(! record->isVisited);
   record->isVisited = true;
 
@@ -270,6 +277,7 @@ examine_moves:
     
     OracleProverAttack<P,OracleProver> 
       oracleProver(this, p->record, newOracle);
+    CheckMateRecorder::setNextMove(&*bestMove);
     ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(*state, p->move,oracleProver);
     if (! (p->record && isCheckmateSuccess(p->record->proofDisProof)))
     {
