@@ -1,5 +1,6 @@
 #ifndef _NUM_BITMAP_EFFECT_H
 #define _NUM_BITMAP_EFFECT_H
+
 #include <osl/effect.h>
 #include <osl/effectPass.h>
 
@@ -461,8 +462,8 @@ namespace osl {
       return (mask0|mask1)!=0;
     }
 
-    template<Player P>
-    void t3(Int2Type<P>){}
+    //template<Player P>
+    //    void t3(Int2Type<P>){}
     //void t3(Int2Type< -1 >){}
     //    void t3(Int2Type< 0 >){}
     void t4(Int2Type< 0 >){}
@@ -893,6 +894,5 @@ namespace osl {
       return (mask0|mask1)!=0;
     }
   };
-
 }
 #endif // _NUM_BITMAP_EFFECT_H
