@@ -1,9 +1,10 @@
 /* fixedCapacityVector.h
  */
-#ifndef _FIXEDCAPACITYVECTOR_H
-#define _FIXEDCAPACITYVECTOR_H
+#ifndef _FIXED_CAPACITY_VECTOR_H
+#define _FIXED_CAPACITY_VECTOR_H
 #include <algorithm>
 #include <cstddef>
+#include <cassert>
 namespace osl
 {
   template <typename T, size_t Capacity>
@@ -17,33 +18,24 @@ namespace osl
     void add(const T& e)
     {
       elements[index++] = e;
-      assert(size()<MoveMax);
+      assert(size()<Capacity);
     }
     void clear()
     {
       index = 0;
     }
 
-    /** 重複する要素を取り除く */
-    void uniquify()
-    {
-      const iterator first = begin();
-      iterator read = first;
-      iterator write = first;
-      while (read != end())
-      {
-	if (! isMember(*read, first, write))
-	{
-	  *write++ = *read;
-	}
-	++read;
-      }
-      index = (write - first);
-    }
-
     typedef T* iterator;
     iterator begin() { return &elements[0]; }
     iterator end() { return &elements[index]; }
+
+    /** 重複する要素を取り除く */
+    void uniquify()
+    {
+      std::sort(begin(),end());
+      iterator last = std::unique(begin(), end());
+      index = (last - begin());
+    }
 
     size_t size() const { return index; }
     size_t capacity() const { return Capacity; }
@@ -69,7 +61,7 @@ namespace osl
 }
 
 
-#endif /* _FIXEDCAPACITYVECTOR_H */
+#endif /* _FIXED_CAPACITY_VECTOR_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
