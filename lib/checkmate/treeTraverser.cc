@@ -42,7 +42,7 @@ namespace osl
 }
 
 osl::checkmate::
-TreeTraverser::TreeTraverser(TreeWriter& w) : writer(w)
+TreeTraverser::TreeTraverser(TreeWriter& w) : writer(w), leaves(0)
 {
 }
 

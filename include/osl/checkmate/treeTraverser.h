@@ -22,10 +22,12 @@ namespace osl
       TreeWriter& writer;
       RecordSet visited;
       CheckStack analyzerStack;
+      unsigned int leaves;
     public:
-      TreeTraverser(TreeWriter&);
+      explicit TreeTraverser(TreeWriter&);
 
       const RecordSet& getVisited() const { return visited; }
+      unsigned int getLeaves() const { return leaves; }
 
       void traverseOrNode(Move lastMove, const CheckHashRecord *record,
 		  const PathEncoding& path);
