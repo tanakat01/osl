@@ -20,8 +20,8 @@ namespace osl
 #else
   enum mask_t{
     // 0x7fffffffuL ではビット演算で最上位ビットが落ちる
-    MASK_T_MAX=0x7fffffffuL,
-    // MASK_T_MAX=0xffffffffuL,	
+    // MASK_T_MAX=0x7fffffffuL,
+    MASK_T_MAX=0xffffffffuL,	
   };
   typedef unsigned int mask_int_t;
 #endif
