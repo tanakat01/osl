@@ -7,6 +7,11 @@
 #include "osl/checkmate/checkHashTable.h"
 #include "osl/checkmate/oraclePool.h"
 #include "osl/checkmate/oracleProver.h"
+
+#ifdef CHECKMATE_DEBUG
+#  include "osl/checkmate/checkTableAnalyzer.h"
+#endif
+
 #include "osl/carray.h"
 #include <cassert>
 
@@ -51,7 +56,14 @@ namespace osl
 			  table_t& table, OraclePool& oracles)
       {
 #ifdef USE_ORACLE
-	ProofOracleAttack oracle(oracles.findOracle(state));
+	const CheckHashRecord *guide = oracles.findOracle(state);
+#  ifdef CHECKMATE_DEBUG
+	{
+	  CheckTableAnalyzer analyzer;
+	  analyzer.proofTreeSize(guide, true);
+	}
+#  endif
+	ProofOracleAttack oracle(guide);
 	if (oracle.isValid())
 	{
 	  OracleProver<State,table_t> prover(table);
@@ -113,7 +125,14 @@ namespace osl
       {
 	const Player attacker = PlayerTraits<P>::opponent;
 #ifdef USE_ORACLE
-	ProofOracleDefense oracle(oracles.findOracle(state));
+	const CheckHashRecord *guide = oracles.findOracle(state);
+#  ifdef CHECKMATE_DEBUG
+	{
+	  CheckTableAnalyzer analyzer;
+	  analyzer.proofTreeSize(guide, false);
+	}
+#  endif
+	ProofOracleDefense oracle(guide);
 	if (oracle.isValid())
 	{
 	  OracleProver<State,table_t> prover(table);

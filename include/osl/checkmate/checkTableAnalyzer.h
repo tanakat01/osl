@@ -1,7 +1,7 @@
-/* tableAnalyzer.h
+/* checkTableAnalyzer.h
  */
-#ifndef _TABLE_HANALYZER_H
-#define _TABLE_HANALYZER_H
+#ifndef _CHECKTABLEANALYZER_H
+#define _CHECKTABLEANALYZER_H
 
 #include <iosfwd>
 #include <cstddef>
@@ -45,7 +45,7 @@ namespace osl
   using checkmate::CheckTableAnalyzer;
 } // namespace osl
 
-#endif /* _TABLE_HANALYZER_H */
+#endif /* _CHECKTABLEANALYZER_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

@@ -178,8 +178,11 @@ void osl::checkmate::CheckMateRecorder::leave(int depth, const char *name,
   stream() << " " << record << "\n" << std::flush;
 }
 
-void osl::checkmate::checkAbort()
+void osl::checkmate::
+checkAbort(const char *func, const char *file, int line, const char *exp)
 {
+  std::cerr << "check_assert failed: (" << exp << "), function " << func
+	    << ", file " << file << ", line " << line << ".\n";
   CheckMateRecorder::dumpStack();
 }
 
