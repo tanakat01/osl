@@ -79,9 +79,9 @@ static bool isCheckmate(const char *org, const char *similar)
   CheckHashTable& table = checker.getTable(state.getTurn());
   Move checkMove;
   PathEncoding path(state.getTurn());
-  unsigned short oracle_age = 0;
-  const bool win = checker.isWinningStateSlow(limit, hState, path, checkMove,
-					      oracle_age);
+  AttackOracleAges oracle_age;
+  const bool win = checker.isWinningState(limit, hState, path, checkMove,
+					  oracle_age);
   CPPUNIT_ASSERT(win);
   const CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT(record);
@@ -281,7 +281,7 @@ void OracleProverTest::testInvalidDefense()
   checker.setVerbose(!isShortTest);
   Move checkMove;
   PathEncoding path(BLACK);
-  unsigned short oracle_age = 0;
+  AttackOracleAges oracle_age;
   const bool checkmate = checker.isWinningState<BLACK>
     (10, hState, path, checkMove, oracle_age);
   CPPUNIT_ASSERT_EQUAL(true, checkmate);
@@ -369,9 +369,8 @@ void OracleProverTest::testInvalidDefenseLose()
   checker.setVerbose(!isShortTest);
   PathEncoding path(WHITE);
   const Move lastMove = Move(Position(2,3),KNIGHT,BLACK);
-  unsigned short oracle_age = 0;
   const bool checkmate = checker.isLosingState<WHITE>
-    (10, hState, path, oracle_age, lastMove);
+    (10, hState, path, lastMove);
   CPPUNIT_ASSERT_EQUAL(true, checkmate);
 
   SimpleState state2=CsaString(
@@ -453,7 +452,7 @@ void OracleProverTest::testDistance()
   Move checkMove = Move::INVALID();
   const int distance = 3;
   const PathEncoding path(BLACK, distance);
-  unsigned short oracle_age = 0;
+  AttackOracleAges oracle_age;
   const bool win = checker.isWinningState<BLACK>(10, hState, path, checkMove,
 						 oracle_age);
   CPPUNIT_ASSERT_EQUAL(true, win);
@@ -548,7 +547,7 @@ void OracleProverTest::testAdjustMove()
   CheckHashTable& table = checker.getTable(BLACK);
   Move checkmateMove = Move::INVALID();
   PathEncoding path(BLACK);
-  unsigned short oracle_age = 0;
+  AttackOracleAges oracle_age;
   const bool win = checker.isWinningState<BLACK>
     (500, hState, path, checkmateMove, oracle_age);
   CPPUNIT_ASSERT(win);
@@ -603,7 +602,7 @@ void OracleProverTest::testCheck()
   CheckHashTable& table = checker.getTable(WHITE);
   Move checkmateMove = Move::INVALID();
   const PathEncoding path(hState.getTurn());
-  unsigned short oracle_age = 0;
+  AttackOracleAges oracle_age;
   const bool win = checker.isWinningState<WHITE>
     (500, hState, path, checkmateMove, oracle_age);
   CPPUNIT_ASSERT(win);
@@ -665,7 +664,7 @@ void OracleProverTest::testPawnCheckmate()
   checker.setVerbose(!isShortTest);
   CheckHashTable& table = checker.getTable(WHITE);
   Move checkmateMove = Move::INVALID();
-  unsigned short oracle_age = 0;
+  AttackOracleAges oracle_age;
   const bool win = checker.isWinningState<WHITE>
     (500, hState, path, checkmateMove, oracle_age);
   CPPUNIT_ASSERT(win);
@@ -713,8 +712,7 @@ void OracleProverTest::testPawnCheckmateLose()
   checker.setVerbose(!isShortTest);
   CheckHashTable& table = checker.getTable(BLACK);
   const Move lastMove = Move(Position(2,3), PAWN, BLACK);
-  unsigned short oracle_age = 0;
-  const bool win = checker.isLosingState<WHITE>(500, hState, path, oracle_age);
+  const bool win = checker.isLosingState<WHITE>(500, hState, path);
   CPPUNIT_ASSERT(win);
 
   const CheckHashRecord *record = table.find(hState.getHash());
@@ -762,8 +760,7 @@ void OracleProverTest::testCheckAfterAttack()
   DualCheckmateSearcher<HashEffectState> checker(limit);
   checker.setVerbose(!isShortTest);
   CheckHashTable& table = checker.getTable(WHITE);
-  unsigned short oracle_age = 0;
-  const bool lose = checker.isLosingState<BLACK>(500, hState, path, oracle_age);
+  const bool lose = checker.isLosingState<BLACK>(500, hState, path);
   CPPUNIT_ASSERT(lose);
   const CheckHashRecord *record = table.find(hState.getHash());
   ProofOracleDefense<WHITE> oracle(record);
@@ -776,8 +773,7 @@ void OracleProverTest::testCheckAfterAttack()
   ApplyMoveOfTurn::doMove(hState, Move(Position(4,3),PAWN,BLACK));
   ApplyMoveOfTurn::doMove(hState, Move(Position(3,7),PAWN,WHITE));
   CPPUNIT_ASSERT_EQUAL(true, prover.proofLose(hState, path, oracle));
-  CPPUNIT_ASSERT_EQUAL(true, 
-		       checker.isLosingState<BLACK>(1, hState, path, oracle_age));
+  CPPUNIT_ASSERT_EQUAL(true, checker.isLosingState<BLACK>(1, hState, path));
 
   // 玉が動くと同じ手順では詰まない
   {

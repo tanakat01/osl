@@ -9,6 +9,7 @@
 #include "osl/checkmate/oraclePoolLastMove.h"
 #include "osl/checkmate/oracleProver.h"
 #include "osl/checkmate/oracleDisprover.h"
+#include "osl/checkmate/oracleAges.h"
 
 #ifdef CHECKMATE_DEBUG
 #  include "osl/checkmate/analyzer/checkTableAnalyzer.h"
@@ -98,7 +99,7 @@ namespace osl
       }
       template <Player P>
       bool isNotWinningStateByOracle(State& state, const PathEncoding& path,
-				     DisproofOracleAttack<P> oracle)
+				     const DisproofOracleAttack<P>& oracle)
       {
 	if (oracle.isValid())
 	{
@@ -191,22 +192,20 @@ namespace osl
        */
       template <Player P>
       bool isWinningState(int node_limit, State& state, const PathEncoding& path,
-			  Move& best_move, unsigned short& castle_oracle_age,
+			  Move& best_move, AttackOracleAges& oracle_age,
 			  Move last_move=Move::INVALID())
       {
 	assert(state.getTurn() == P);
 	assert(path.turn() == P);
-	unsigned short last_move_oracle_age = 0;
 #ifdef USE_ORACLE
 	if (isWinningStateByOracleLastMove<P>(state, path, best_move, last_move,
-					      last_move_oracle_age))
+					      oracle_age.proof_last_move))
 	  return true;
-	if (isWinningStateByOracle<P>(state, path, best_move, castle_oracle_age))
+	if (isWinningStateByOracle<P>(state, path, best_move,oracle_age.proof))
 	  return true;
 	if (node_limit > disproof_oracle_record_limit)
 	{
-	  unsigned short disproof_age=0; // TODO
-	  if (isNotWinningStateByOracle<P>(state, path, disproof_age))
+	  if (isNotWinningStateByOracle<P>(state, path, oracle_age.disproof))
 	    return false;
 	}
 #endif
@@ -247,15 +246,15 @@ namespace osl
 	}
 	return false;
       }
-      bool isWinningStateSlow(int node_limit, State& state, const PathEncoding& path,
-			      Move& best_move, unsigned short& castle_oracle_age,
-			      Move last_move=Move::INVALID());
-      bool isWinningStateSlow(int node_limit, State& state, const PathEncoding& path,
-			      Move& best_move, Move last_move=Move::INVALID())
+      bool isWinningState(int node_limit, State& state, const PathEncoding& path,
+			  Move& best_move, AttackOracleAges& oracle_age,
+			  Move last_move=Move::INVALID());
+      bool isWinningState(int node_limit, State& state, const PathEncoding& path,
+			  Move& best_move, Move last_move=Move::INVALID())
       {
-	unsigned short dummy_age;
-	return isWinningStateSlow(node_limit, state, path, best_move, 
-				  dummy_age, last_move);
+	AttackOracleAges dummy_age;
+	return isWinningState(node_limit, state, path, best_move, 
+			      dummy_age, last_move);
       }
       /**
        * @return ¼«¶Ì¤¬µÍ¤ß
@@ -265,7 +264,6 @@ namespace osl
        */
       template <Player P>
       bool isLosingState(int node_limit, State& state, const PathEncoding& path,
-			 unsigned short& castle_oracle_age,
 			 Move last_move=Move::INVALID())
       {
 	assert(state.getTurn() == P);
@@ -273,6 +271,7 @@ namespace osl
 	const Player attacker = PlayerTraits<P>::opponent;
 	OraclePool& oracles = get(attacker).oracles_after_attack;
 #ifdef USE_ORACLE
+	unsigned short castle_oracle_age=0; // dummy
 	const PieceStand black_stand = state.getHash().blackStand();
 	const CheckHashRecord *guide 
 	  = oracles.findProofOracle(state, black_stand, castle_oracle_age);
@@ -303,17 +302,9 @@ namespace osl
 	++unknown_by_search;
 	return false;
       }
-      bool isLosingStateSlow(int node_limit, State& state, 
-			     const PathEncoding& path, 
-			     unsigned short& castle_oracle_age,
-			     Move last_move=Move::INVALID());
-      bool isLosingStateSlow(int node_limit, State& state, 
-			     const PathEncoding& path, 
-			     Move last_move=Move::INVALID())
-      {
-	unsigned short dummy_age;
-	return isLosingStateSlow(node_limit, state, path, dummy_age, last_move);
-      }
+      bool isLosingState(int node_limit, State& state, 
+			 const PathEncoding& path, 
+			 Move last_move=Move::INVALID());
 
       const checkmate_t& searcher(Player P) const { return get(P).searcher; }
       const table_t& getTable(Player P) const { return get(P).table; }

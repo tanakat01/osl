@@ -3,6 +3,7 @@
 #ifndef _QUIESCENCERECORD_H
 #define _QUIESCENCERECORD_H
 
+#include "osl/checkmate/oracleAges.h"
 #include "osl/ptype.h"
 #include "osl/move.h"
 #include "osl/container/moveVector.h"
@@ -72,8 +73,7 @@ namespace osl
       char static_value_type;
     public:
       /**  oracle を試した数 */
-      unsigned short oracle_age_castle, oracle_age_lastmove;
-      unsigned short oracle_age_castle_after_pass;
+      AttackOracleAges attack_oracle, threatmate_oracle;
 
       /**
        * 使えない深さ.
@@ -82,9 +82,7 @@ namespace osl
       enum { InitialDepth = -128, };
       QuiescenceRecord () : best_move(Move::INVALID()), 
 			    upper_depth(InitialDepth), lower_depth(InitialDepth),
-			    static_value_type(UNKOWN), 
-			    oracle_age_castle(0), oracle_age_lastmove(0),
-			    oracle_age_castle_after_pass(0)
+			    static_value_type(UNKOWN)
       {
       }
       void clear()

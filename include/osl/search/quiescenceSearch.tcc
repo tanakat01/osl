@@ -338,7 +338,7 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
     path.pushMove(Move::PASS(P));
     const bool lose = checkmate_searcher->template isWinningStateByOracle
       <PlayerTraits<P>::opponent>
-      (state, path, checkmate_move, record->oracle_age_castle_after_pass);
+      (state, path, checkmate_move, record->threatmate_oracle.proof);
     path.popMove(Move::PASS(P));
     state.changeTurn();
  
@@ -449,7 +449,7 @@ searchMain(QuiescenceRecord *record,
     // try simulation if record exists
     Move checkmate_move=Move::INVALID();
     const bool win = checkmate_searcher->template isWinningStateByOracle<P>
-      (state, path, checkmate_move, record->oracle_age_castle);
+      (state, path, checkmate_move, record->attack_oracle.proof);
     if (win)
     {      
       const int result = base_t::winByCheckmate(P);
@@ -610,7 +610,7 @@ searchMain(QuiescenceRecord *record,
     const bool win_found 
       = checkmate_searcher->template isWinningStateByOracleLastMove<P>
       (state, path, checkmate_move, last_move, 
-       (has_record ? record->oracle_age_lastmove : oracle_age_dummy));
+       (has_record ? record->attack_oracle.proof_last_move : oracle_age_dummy));
     if (win_found)
     {
       const int result = base_t::winByCheckmate(P);
@@ -819,19 +819,6 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
     return cur_val;
   
   // cut しなかった
-#ifndef DONT_USE_CHECKMATE
-#if 0
-  // しょうがないので詰将棋 (シミュレーションのみ) を呼ぶ
-  {
-    Move checkmate_move=Move::INVALID();
-    const bool win_found
-      = checkmate_searcher->template isWinningStateByOracleLastMove<P>
-      (state, path, checkmate_move, last_move);
-    if (win_found)
-      return base_t::winByCheckmate(P);
-  }
-#endif
-#endif
   return cur_val;
 }
 

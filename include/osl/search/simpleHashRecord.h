@@ -8,6 +8,7 @@
 #include "osl/search/searchMoveSet.h"
 #include "osl/search/searchMove.h"
 #include "osl/search/threatmateState.h"
+#include "osl/checkmate/oracleAges.h"
 #include "osl/eval/evalTraits.h"
 #include "osl/category/categoryFlags.h"
 #include <cassert>
@@ -35,15 +36,13 @@ namespace osl
       /** moves を更新したときのlimit */
       signed short limit_of_moves;
     public:
-      unsigned short oracle_age;
       /** 取り合いで使うデータ */
       QuiescenceRecord qrecord;
       ThreatmateState threatmate;
 
       SimpleHashRecord() 
 	: upper_limit(-1), lower_limit(-1), checkmate_nodes(0), 
-	  threatmate_nodes(0),
-	  limit_of_moves(-1), oracle_age(0)
+	  threatmate_nodes(0), limit_of_moves(-1)
       {
       }
       /**

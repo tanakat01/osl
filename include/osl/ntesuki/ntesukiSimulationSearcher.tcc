@@ -410,7 +410,7 @@ defenseForProof(const HashKey& key,
        * ここで、受け方が反撃の即詰がないか調べる
        */
       Move attack_back;
-      unsigned short oracle_age = 0;
+      AttackOracleAges oracle_age;
       bool checkmate = checkmate_searcher.
 	template isWinningState<P>(1000000, state, path,
 				   attack_back, oracle_age);
