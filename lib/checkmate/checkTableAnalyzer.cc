@@ -276,8 +276,8 @@ namespace osl
 	return;
       if (traverseAndNodeList<isProof>(record, record->upwardMoves, out, writer))
 	return;
-      std::cerr << "corrupt proof tree " << record << " " 
-		<< record->distance << "\n";
+      std::cerr << "corrupt (dis)proof tree\n";
+      record->dump(std::cerr,2);
       throw CorruptCheckTable(record, "best move not fond in or-node");
     }
 
