@@ -120,8 +120,120 @@ namespace osl{
     // 駒の増減はなし
     // しかし，promote時は有効
   };
+  
+  template<class State>
+  int capEval(State const& state,Move move){
+    // 
+    return 0;
+  }
 
   // ゲームの進行度
+
+  template<Ptype T>
+  struct PtypeProgressTraits;
+  // 歩
+  template<>
+  struct PtypeProgressTraits<PAWN>{
+    static const int val=2;
+  };
+  template<>
+  struct PtypeProgressTraits<PPAWN>{
+    static const int val=2;
+  };
+  //
+  template<>
+  struct PtypeProgressTraits<LANCE>{
+    static const int val=5;
+  };
+  template<>
+  struct PtypeProgressTraits<PLANCE>{
+    static const int val=5;
+  };
+  //
+  template<>
+  struct PtypeProgressTraits<KNIGHT>{
+    static const int val=5;
+  };
+  template<>
+  struct PtypeProgressTraits<PKNIGHT>{
+    static const int val=5;
+  };
+  //
+  template<>
+  struct PtypeProgressTraits<SILVER>{
+    static const int val=7;
+  };
+  template<>
+  struct PtypeProgressTraits<PSILVER>{
+    static const int val=7;
+  };
+  //
+  template<>
+  struct PtypeProgressTraits<GOLD>{
+    static const int val=8;
+  };
+  //
+  template<>
+  struct PtypeProgressTraits<BISHOP>{
+    static const int val=7;
+  };
+  template<>
+  struct PtypeProgressTraits<PBISHOP>{
+    static const int val=7;
+  };
+  //
+  template<>
+  struct PtypeProgressTraits<RUKE>{
+    static const int val=10;
+  };
+  template<>
+  struct PtypeProgressTraits<PRUKE>{
+    static const int val=10;
+  };
+  //
+  template<>
+  struct PtypeProgressTraits<KING>{
+    static const int val=15;
+  };
+  //
+  class PtypeProgressTable{
+  private:
+    int ptype2Val[PTYPE_SIZE];
+    int pos2Val[PTYPEO_SIZE][POSITION_SIZE];
+    static const int yVals[];
+  public:
+    PtypeProgressTable(){
+      ptype2Val[PAWN]=PtypeProgressTraits<PAWN>::val;
+      ptype2Val[PPAWN]=PtypeProgressTraits<PPAWN>::val;
+      ptype2Val[LANCE]=PtypeProgressTraits<LANCE>::val;
+      ptype2Val[PLANCE]=PtypeProgressTraits<PLANCE>::val;
+      ptype2Val[KNIGHT]=PtypeProgressTraits<KNIGHT>::val;
+      ptype2Val[PKNIGHT]=PtypeProgressTraits<PKNIGHT>::val;
+      ptype2Val[SILVER]=PtypeProgressTraits<SILVER>::val;
+      ptype2Val[PSILVER]=PtypeProgressTraits<PSILVER>::val;
+      ptype2Val[GOLD]=PtypeProgressTraits<GOLD>::val;
+      ptype2Val[KING]=PtypeProgressTraits<KING>::val;
+      ptype2Val[BISHOP]=PtypeProgressTraits<BISHOP>::val;
+      ptype2Val[PBISHOP]=PtypeProgressTraits<PBISHOP>::val;
+      ptype2Val[RUKE]=PtypeProgressTraits<RUKE>::val;
+      ptype2Val[PRUKE]=PtypeProgressTraits<PRUKE>::val;
+      for(int i=PTYPE_MIN;i<=PTYPE_MAX;i++){
+	Ptype ptype=static_cast<Ptype>(i);
+	for(int y=1;y<10;y++){
+	  for(int x=1;x<10;x++){
+	    pos2Val[newPtypeO(BLACK,ptype)-PTYPEO_MIN][newPosition(x,y)]=
+	      ptype2Val[i]*yVals[y];
+	    pos2Val[newPtypeO(WHITE,ptype)-PTYPEO_MIN][newPosition(x,10-y)]=
+	      -ptype2Val[i]*yVals[y];
+	  }
+	}
+      }
+    }
+    int getVal(PtypeO ptypeo,Position pos) const{
+      return pos2Val[ptypeo-PTYPEO_MIN][pos];
+    }
+  };
+  extern PtypeProgressTable ptypeProgressTable;
 
   class Progress{
     int progress(BitSimpleState const& state);
@@ -231,6 +343,9 @@ namespace osl{
 	return false;
       }
       return true;
+    }
+    int getVal() const{
+      return ev.getVal();
     }
   };
   
