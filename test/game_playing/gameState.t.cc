@@ -22,11 +22,13 @@ CPPUNIT_TEST_SUITE_REGISTRATION(GameStateTest);
 
 void GameStateTest::testCanPopMove()
 {
-  GameState state((SimpleState(HIRATE)));
+  SimpleState initialState(HIRATE);
+  GameState state(initialState);
   CPPUNIT_ASSERT(! state.canPopMove());
   const Move m76(Position(7,7),Position(7,6),PAWN,PTYPE_EMPTY,false,BLACK);
   state.pushMove(m76);
   CPPUNIT_ASSERT(state.canPopMove());
+  CPPUNIT_ASSERT_EQUAL(initialState, state.getInitialState());
   
   boost::shared_ptr<GameState> state_clone = state.clone();
   CPPUNIT_ASSERT(! state_clone->canPopMove());
@@ -36,6 +38,7 @@ void GameStateTest::testCanPopMove()
 
   CPPUNIT_ASSERT_EQUAL(m84, state_clone->popMove());
   CPPUNIT_ASSERT_EQUAL(m76, state.popMove());
+  CPPUNIT_ASSERT_EQUAL(initialState, state_clone->getInitialState());
 }
 
 void GameStateTest::testRepetition()
