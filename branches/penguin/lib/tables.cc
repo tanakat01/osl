@@ -9,7 +9,6 @@
 #include "osl/eval/piecePairEval.h"
 #include "osl/progress/ptypeProgress.h"
 #include "osl/pathEncoding.h"
-#include "osl/effect/moveSignature.h"
 
 #include "osl/centering3x3.h"
 #include "osl/neighboring8.h"
@@ -98,7 +97,6 @@ namespace osl
   // PtypeTable, BoardTable -> AddEffectTable
   const move_generator::AddEffectTable move_generator::Add_Effect_Table;
 
-  const effect::MoveSignatureTable effect::Move_Signature_Table;
   const PathEncodingTable Path_Encoding_Table;
   const eval::PiecePairEvalTable eval::Piece_Pair_Eval_Table;
   const progress::PtypeProgressTable progress::Ptype_Progress_Table;

@@ -44,7 +44,7 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o \
 	eval/piecePairEval.t.o eval/evalState.t.o eval/pieceEval.t.o \
 	eval/compositEval.t.o  \
 	state/pawnMaskState.t.o state/simpleHashState.t.o \
-	state/numEffectState.t.o effect/moveSignature.t.o \
+	state/numEffectState.t.o \
 	effect/liberty8.t.o \
 	hash/boardKey.t.o \
 	progress/ptypeProgress.t.o \

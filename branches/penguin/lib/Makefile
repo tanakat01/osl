@@ -55,8 +55,7 @@ OBJS = 	\
 	stl/pool_allocator.o \
 	hash/boardKey.o hash/hashKey.o \
 	effect/numBitmapEffect.o \
-	effect/moveSignature.o effect/boardBitMask.o \
-	effect/signatureEffect.o effect/liberty8.o effect/liberty8Table.o \
+	effect/liberty8.o effect/liberty8Table.o \
 	apply_move/doUndoMoveLock.o \
 	container/bitXmask.o container/pieceMask.o container/moveStack.o \
 	container/moveVector.o container/moveLogProbVector.o \
