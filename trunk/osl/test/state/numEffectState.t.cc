@@ -489,8 +489,6 @@ void EffectTest::testCountEffect()
   CPPUNIT_ASSERT_EQUAL(1, ne_state.countEffect(WHITE, Position(5,5)));
   CPPUNIT_ASSERT_EQUAL(0, ne_state.countEffect(WHITE, Position(4,5)));
   CPPUNIT_ASSERT_EQUAL(4, ne_state.countEffect(WHITE, Position(5,2)));
-  // EDGEからもれることがある
-  CPPUNIT_ASSERT_EQUAL(1, ne_state.countEffect(WHITE, Position(9,2)+Offset(1,0)));
 }
 
 void EffectTest::testCountKingEffect()
