@@ -6,6 +6,7 @@
 #include "osl/repetitionCounter.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/simpleHashRecord.h"
+#include "osl/container/moveStack.h"
 
 const int osl::game_playing::HistoryToTable::LIMIT
 = osl::search::SearchTable::CheckmateSpecialDepth;
@@ -13,7 +14,8 @@ const int osl::game_playing::HistoryToTable::LIMIT
 void osl::game_playing::
 HistoryToTable::adjustDominance(const HashKey& key, 
 				search::SimpleHashTable& table,
-				int black_win, int white_win)
+				int black_win, int white_win,
+				const Move& good_move)
 {
   const PieceStand black_stand = key.getPieceStand();
   for (size_t i=0; i<PieceStand::order.capacity(); ++i)
@@ -27,7 +29,7 @@ HistoryToTable::adjustDominance(const HashKey& key,
       HashKey new_key = key;
       new_key.setPieceStand(new_stand);
       SimpleHashRecord *record = table.allocate(new_key, LIMIT);
-      record->setAbsoluteValue(Move::PASS(), white_win);
+      record->setAbsoluteValue(good_move, white_win);
     }
     if (black_stand.canAdd(ptype))
     {
@@ -38,7 +40,7 @@ HistoryToTable::adjustDominance(const HashKey& key,
       HashKey new_key = key;
       new_key.setPieceStand(new_stand);
       SimpleHashRecord *record = table.allocate(new_key, LIMIT);
-      record->setAbsoluteValue(Move::PASS(), black_win);
+      record->setAbsoluteValue(good_move, black_win);
     }
   }
 }
@@ -51,17 +53,24 @@ HistoryToTable::adjustTable(const GameState& state, SimpleHashTable& table,
   // Õ•±€¥ÿ∑∏§Ë§Í¿È∆¸ºÍ§¨Õ•¿Ë
   // ¿È∆¸ºÍ§œø∑§∑§§∂…ÃÃÕ•¿Ë
   HashKeyStack history = state.hashHistory(); // copy
+  MoveStack move_history = state.moveHistory();
+  move_history.push(Move::PASS());
+  assert(move_history.size() == history.size());
+
   HashKeyStack reverse_history;
   while (! history.empty())
   {
     const HashKey key = history.top();
     history.pop();
+    assert(move_history.hasLastMove());
+    const Move last_move = move_history.lastMove();
+    move_history.pop();
 
     if (key != state.state().getHash())
       reverse_history.push(key);
 
     // set dominance
-    adjustDominance(key, table, black_win, white_win);
+    adjustDominance(key, table, black_win, white_win, last_move);
   }
 
   while (! reverse_history.empty())
