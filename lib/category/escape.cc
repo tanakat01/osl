@@ -3,9 +3,10 @@
 #include "osl/category/escape.h"
 #include "osl/storeMoveAction.h"
 #include "osl/generateEscapeMoves.h"
-#include "osl/generateAddEffectMoves.h"
 #include "osl/pieceEval.h"
 
+// const osl::category::ProbTable& osl::category::AddSupport::probTable
+// (osl::category::Escape::probTable);
 const osl::category::ProbTable& osl::category::ImmediateEscape::probTable
 (osl::category::Escape::probTable);
 const osl::category::ProbTable& osl::category::AddEffectToLastEffect::probTable
@@ -26,6 +27,7 @@ struct osl::category::Escape::Generator
       GenerateEscapeMoves<CategoryEnv::effect_state_t,StoreMoveAction>::
 	generateMoves(*state,state->getTurn(), p, *out);
 #if 0
+      // 成績が落ちるので別のカテゴリに移す予定 8/31
       const Piece attacker =
 	state->hasEffectPiece(alt(state->getTurn()),getPosition(p));
       assert(alt(state->getTurn()) == getOwner(attacker));
@@ -45,7 +47,6 @@ template
 void osl::category::Escape::generate<osl::WHITE>
 (const CategoryEnv& env, MoveVector& out);
 
-
 template <osl::Player P>
 void osl::category::Escape::
 generate(const CategoryEnv& env, MoveVector& out)
@@ -60,6 +61,77 @@ generate(const CategoryEnv& env, MoveVector& out)
   (*env.state).template forEachOnBoard<P,LANCE,Generator>(gen);
   (*env.state).template forEachOnBoard<P,PAWN,Generator>(gen);
 }
+
+
+struct osl::category::AddSupport::Test
+{
+  const CategoryEnv::effect_state_t *state;
+  PtypeO ptypeo;
+  Position supportFrom;
+  bool *result;
+  Test(const CategoryEnv::effect_state_t *s, Move m, bool *r)
+    : state(s), ptypeo(getPtypeO(m)), supportFrom(getTo(m)), result(r)
+  {
+  }
+  void operator()(Piece p)
+  {
+    const Player opponent = alt(getOwner(p));
+    const Position target = getPosition(p);
+    if (state->hasEffectBy(opponent, target)
+	&& state->hasEffectFromTo(ptypeo, supportFrom, target))
+    {
+      // 複数の駒の効きがある場合は運次第
+      const Piece attacker = state->hasEffectPiece(opponent, target);
+      if (ptypeEvalTable.getVal(getPtype(attacker)) 
+	  >= ptypeEvalTable.getVal(getPtype(p)))
+	*result = true;
+    }
+    
+  }
+};
+
+template bool osl::category::
+AddSupport::isInCategory<osl::BLACK>(const CategoryEnv&, Move);
+template bool osl::category::
+AddSupport::isInCategory<osl::WHITE>(const CategoryEnv&, Move);
+
+template<osl::Player P>
+bool osl::category::
+AddSupport::isInCategory(const CategoryEnv& env, Move move)
+{
+  bool result = false;
+  Test t(env.state, move, &result);
+  (*env.state).template forEachOnBoard<P,ROOK,Test>(t);
+  if (result)
+    return true;
+  (*env.state).template forEachOnBoard<P,BISHOP,Test>(t);
+  if (result)
+    return true;
+  (*env.state).template forEachOnBoard<P,GOLD,Test>(t);
+  if (result)
+    return true;
+  (*env.state).template forEachOnBoard<P,SILVER,Test>(t);
+  if (result)
+    return true;
+  (*env.state).template forEachOnBoard<P,KNIGHT,Test>(t);
+  if (result)
+    return true;
+  (*env.state).template forEachOnBoard<P,LANCE,Test>(t);
+  if (result)
+    return true;
+  (*env.state).template forEachOnBoard<P,PAWN,Test>(t);
+  return result;
+}
+
+bool osl::category::
+AddSupport::isInCategory(const CategoryEnv& env, Move move)
+{
+  if (getPlayer(move) == BLACK)
+    return isInCategory<BLACK>(env, move);
+  else
+    return isInCategory<WHITE>(env, move);
+}
+
 
 struct osl::category::ImmediateEscape::PositionAction
 {
@@ -81,6 +153,7 @@ struct osl::category::ImmediateEscape::PositionAction
 	generateMoves(*state, state->getTurn(), p,
 		      attackFrom, *store);
 #if 0
+      // 成績が落ちるので別のカテゴリに移す予定 8/31
       if (ptypeEvalTable.getVal(getPtype(attacker)) 
 	  >= ptypeEvalTable.getVal(getPtype(p)))
 	GenerateAddEffectMoves<CategoryEnv::effect_state_t, StoreMoveAction>::

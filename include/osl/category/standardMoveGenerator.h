@@ -30,25 +30,27 @@ namespace osl
     CL<TakeBack, 
        CL<KingEscape, 
 	  CL<ImmediateEscape,
-	     CL<ContinueCapture,
-		CL<JoiningPawns,
-		   CL<DropAfterOpposingPawn,
-		      CL<SilverHeadOfLastKnight,
-			 CL<Check, 
-			    CL<Escape,
-			       CL<Classify<	// ここで GenerateAllMoves
+	     CL<ImmediateAntiPawnPromotion,
+		CL<ContinueCapture,
+		   CL<JoiningPawns,
+		      CL<DropAfterOpposingPawn,
+			 CL<SilverHeadOfLastKnight,
+			    CL<Check, 
+			       CL<Escape,
+				  CL<Classify<	// ここで GenerateAllMoves
       CL<Capture,
 	 CL<AddEffectToLastEffect,
 	    CL<StabInTheBack,
 	       CL<Promote,
 		  CL<AddEffect,
-		     CL<DirectAttackToKing8,
-			CL<DirectDefenseToKing8,
-			   CL<SilverHeadOfKnight,
-			      CL<SlowApproach,
-				 CL<EnteringKing,
-				    CL<PtypePosition> > > > > > > > > > >
-    > > > > > > > > > > >
+		     CL<AddSupport,
+			CL<DirectAttackToKing8,
+			   CL<DirectDefenseToKing8,
+			      CL<SilverHeadOfKnight,
+				 CL<SlowApproach,
+				    CL<EnteringKing,
+				       CL<PtypePosition> > > > > > > > > > > >
+    > > > > > > > > > > > >
     StandardMoveGenerator;
 
     /**

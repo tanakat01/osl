@@ -69,7 +69,7 @@ namespace osl
     {
       static const ProbabilityType probType = FIXED;
       static int fixedProb() { return 389; } 
-      static const char *getName() { return "SilverHeadOfLastKnight"; }
+      static const char *getName() { return "SilverHeadOfKnight!"; }
 
       static bool isEffective(const CategoryEnv& env)
       {

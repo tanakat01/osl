@@ -19,8 +19,8 @@ namespace osl
     class ProbTable;
     /**
      * 動いた(drop含む)後の場所から動いた駒が相手玉の8近傍に利く
-     * 試しに Check の確率を借りてみる 
-     * (高すぎると思うが Promote の確率を使うより成績が良い)
+     * Promote の確率を借りておく
+     * (実はCheck の確率の方が成績が良いが，採用しなかった手の確率が高くて困りそうなので)
      */
     struct DirectAttackToKing8
     {

@@ -13,9 +13,10 @@ namespace osl
   namespace category
   {
     /**
-     * 普通の escape
+     * 普通の escape.
+     * 効きを付けて守る手は別のカテゴリ
      * FIX: 
-     * - isInCategory では効きを付けて守る手などはチェックしていない
+     * - isInCategory では相駒や攻撃駒を取る手はチェックしていない
      */
     struct Escape
     {
@@ -42,6 +43,25 @@ namespace osl
     };
 
     /**
+     * 効きを付けて守る手
+     * FIXME:
+     * - 取り返し値を使いたいが escape の表だと確率が高すぎて逆効果
+     * - 攻撃駒の価値と守備駒の価値の差を加えるべき
+     */
+    struct AddSupport
+    {
+      static const ProbabilityType probType = FIXED;
+      static const int fixedProb() { return 850; }
+      // static const ProbTable& probTable;
+      // static const int minProb() { return 292; }
+      static const char *getName() { return "AddSupport"; }
+      struct Test;
+      static bool isInCategory(const CategoryEnv& env, Move move);
+      template <Player P>
+      static bool isInCategory(const CategoryEnv& env, Move move);
+    };
+
+    /**
      * 直前の駒による(openでない)attackをかけられた駒が動く
      * FIXME: 
      * - isInCategory では逃げているかどうかはチェックしていない
@@ -54,7 +74,7 @@ namespace osl
       static const ProbTable& probTable;
       static const int minProb() { return Escape::minProb(); }
       // static int fixedProb() { return 437; }
-      static const char *getName() { return "ImmediateEscape"; }
+      static const char *getName() { return "Escape!"; }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
 	if (!env.history->hasLastMove()) 

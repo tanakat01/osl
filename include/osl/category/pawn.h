@@ -88,6 +88,57 @@ namespace osl
 	}
       }
     };
+
+    /**
+     * 垂れ歩を受ける
+     * 垂れ歩の先に駒があっても気にしない方が性能が良いらしい
+     */
+    struct ImmediateAntiPawnPromotion
+    {
+      static const ProbabilityType probType = FIXED;
+      static int fixedProb() { return 350; } // 適当
+      static const char *getName() { return "AntiPawnPromotion!"; }
+      static bool isInCategory(const CategoryEnv& env, Move move)
+      {
+	if (! env.history->hasLastMove()) 
+	  return false;
+	const Move lastMove=env.history->lastMove();
+	const Player P = getPlayer(move);
+	if ((getFrom(move) == OFFBOARD) 
+	    && (getPtype(move) == PAWN)
+	    && (getPtype(lastMove) == PAWN))
+	{
+	  const Position focus = directionTable.nextPosition(P,getTo(move),U);
+	  return canPromotePosition(alt(P),focus)
+	    && (directionTable.nextPosition(P,focus,U)
+		== getTo(lastMove));
+	}
+	return false;
+      }
+      static void generate(const CategoryEnv& env, MoveVector& out)
+      {
+	if (! env.history->hasLastMove()) 
+	  return;
+	const Move lastMove=env.history->lastMove();
+	const Player P = env.state->getTurn();
+	if (getPtype(lastMove) == PAWN)
+	{
+	  const Position focus = 
+	    directionTable.nextPosition(alt(P),getTo(lastMove),U);
+	  if (canPromotePosition(alt(P),focus))
+	  {
+	    const Position target =
+	      directionTable.nextPosition(alt(P),focus,U);
+	    if ((env.state->getPieceAt(target) == PIECE_EMPTY)
+		&& env.state->hasOffBoard(P, PAWN)
+		&& (! env.state->isPawnMaskSet(P, getX(target))))
+	    {
+	      out.push_back(newDrop(target, PAWN, P));
+	    }
+	  }
+	}
+      }
+    };
   } // namespace category
 } // namespace osl
 
