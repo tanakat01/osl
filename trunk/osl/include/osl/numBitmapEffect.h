@@ -462,15 +462,22 @@ namespace osl {
       return (mask0|mask1)!=0;
     }
 
-    //template<Player P>
-    //    void t3(Int2Type<P>){}
+#if 0
+    template<Player P>
+    void t3(Int2Type<P>){}
+    template<>
+    void t3(Int2Type<WHITE>()){}
+    template<>
+    void t3(Int2Type<BLACK>()){}
+#endif
     //void t3(Int2Type< -1 >){}
     //    void t3(Int2Type< 0 >){}
-    void t4(Int2Type< 0 >){}
+    //    void t4(Int2Type< 0 >){}
 
     template<Player P,Ptype Type,class Action>
     void forEachEffect(Position pos,Action & action,
 		       Int2Type<P>,Int2Type<Type>){
+#if 0
       unsigned int mask=getEffect(pos).getMask(PtypeFuns<Type>::indexNum);
       if(PtypeFuns<Type>::indexNum==1){
 	mask|=mask>>8;
@@ -484,8 +491,17 @@ namespace osl {
 	num+=32*PtypeFuns<Type>::indexNum;
 	action.doAction(state,state.getPieceOf(num),pos);
       }
+#endif
     }
   };
+  template<class State,Player P,Ptype Type,class A>
+  void forEachEffect(State& state,Position pos,A & a){
+  }
+
+  template<class Parent,Player P,Ptype Type,class A>
+  void forEachEffect(EffectState<Parent,NumBitmapEffectTable<Parent> >& state,Position pos,A & a){
+    abort();
+  }
 
 
 
