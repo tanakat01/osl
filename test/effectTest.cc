@@ -3,6 +3,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
 #include "osl/numEffectState.h"
+#include "osl/simpleState.tcc"
 
 #include "osl/pieceVector.h"
 #include "osl/effect_action/storePiece.h"

@@ -3,6 +3,7 @@
 #include "recursiveDoUndoMove.h"
 #include "osl/applyMove.h"
 #include "osl/pawnMaskState.h"
+#include "osl/simpleState.tcc"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -253,7 +254,7 @@ void pawnMaskStateTest::testDoUndoMoveFiles(){
 void pieceNumConsistentBeforeCapture(PawnMaskState& state)
 {
   CPPUNIT_ASSERT(state.isConsistent());
-  for (int i=0; i<PIECE_SIZE; ++i)
+  for (int i=0; i<Piece::SIZE; ++i)
   {
     CPPUNIT_ASSERT(state.isOnBoard(i));
     CPPUNIT_ASSERT(! state.isOffBoard(i));
@@ -294,7 +295,7 @@ void pawnMaskStateTest::testPieceConsistent()
   ApplyMoveOfTurn::doMove(s,move);
   const Piece expected = s.getPieceAt(move.to());
   pieceNumConsistentBeforeCapture(s);
-  for (int i=0; i<PIECE_SIZE; ++i)
+  for (int i=0; i<Piece::SIZE; ++i)
   {
     CPPUNIT_ASSERT(s.isOnBoard(i));
     CPPUNIT_ASSERT(! s.isOffBoard(i));
@@ -333,7 +334,7 @@ void pawnMaskStateTest::testCaptureBug()
   ApplyMoveOfTurn::doMove(s, move);
   CPPUNIT_ASSERT(s.isConsistent());
   const Piece expected = s.getPieceAt(move.to());
-  for (int i=0; i<PIECE_SIZE; ++i)
+  for (int i=0; i<Piece::SIZE; ++i)
   {
     if(s.isOnBoard(i)){
       const Piece target = s.getPieceOf(i);

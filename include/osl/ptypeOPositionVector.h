@@ -6,7 +6,7 @@
 namespace osl
 {
   class PtypeOPositionVector
-    : public FixedCapacityVector<std::pair<PtypeO,Position>,PIECE_SIZE>
+    : public FixedCapacityVector<std::pair<PtypeO,Position>,Piece::SIZE>
   {
   public:
     /**

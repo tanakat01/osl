@@ -52,7 +52,7 @@ OBJS = 	trace.o boardKey.o \
 	$(patsubst %.o,stat/%.o,$(STAT_OBJS)) \
 	$(patsubst %.o,utility/%.o,$(UTILITY_OBJS)) \
 	addEffectTable.o doUndoMoveLock.o perfmon.o \
-	offset.o offset32.o \
+	offset.o offset32.o pieceTable.o \
 	ptype.o position.o player.o board.o bitXmask.o piece.o \
 	move.o direction.o  positionCompressor.o pieceMask.o \
 	effectPass.o numBitmapEffect.o kanjiPrint.o moveSorter.o \
@@ -72,7 +72,7 @@ OBJS = 	trace.o boardKey.o \
 	liberty8.o liberty8Table.o tables.o mask.o repetitionCounter.o
 
 MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \
-	pieceOnBoard.o capture.o promote.o
+	pieceOnBoard.o capture.o promote.o 
 MOVE_CLASSIFIER_OBJS = check.o safeMove.o kingOpenMove.o canAttackInNMoves.o
 RECORD_OBJS = record.o csa.o csaString.o kisen.o openingBook.o psn.o \
 	csaRecord.o compactBoard.o

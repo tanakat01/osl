@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* escape.cc
  */
 #include "osl/category/escape.h"
@@ -11,6 +8,7 @@ OSL_TRACE;
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/pieceEval.h"
 #include "osl/moveLogProbVector.h"
+#include "osl/simpleState.tcc"
 #include <string>
 
 namespace osl

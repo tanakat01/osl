@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* defense.cc
  */
 #include "osl/category/defense.h"
@@ -9,6 +6,7 @@ OSL_TRACE;
 #include "osl/effectUtil.h"
 #include "osl/effectUtil.tcc"
 #include "osl/moveStack.h"
+#include "osl/simpleState.tcc"
 
 namespace osl
 {

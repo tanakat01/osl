@@ -8,20 +8,22 @@
 
 namespace osl
 {
+  class Piece;
+  bool operator==(Piece l, Piece r);
   /**
    * 駒.
    * 駒はptypeo(-15 - 15), 番号(0-39), ポジション(0-0xff)からなる 
-   * 上位16 bitでptypeo, 8bitで番号, 8bitでポジションとしてみる?/
+   * 上位16 bitでptypeo, 8bitで番号, 8bitでポジションとしてみる?
    * どちらにしろ 16 bitでは収まらない
    */
   class Piece
   {
     int piece;
-
     Piece(int p) : piece(p)
     {
     }
   public:
+    static const int SIZE=40;
     static const Piece makeDirect(int value) { return Piece(value); }
     int intValue() const { return piece; }
     static const Piece EMPTY()  { return Piece(BLACK,PTYPE_EMPTY,0,Position::STAND()); }
@@ -138,8 +140,6 @@ namespace osl
       return (piece&(1<<19))==0;
     }
 
-    bool operator==(const Piece& o) const { return piece == o.piece; }
-    bool operator!=(const Piece& o) const { return ! (*this == o); }
     bool isEmpty() const { return *this == EMPTY(); }
     bool isEdge() const { return *this == EDGE(); }
 
@@ -179,7 +179,7 @@ namespace osl
      * @param P 手番
      */
     template<Player P>
-    bool canMoveOn() { return canMoveOn(Int2Type<P>()); }
+    bool canMoveOn() const { return canMoveOn(Int2Type<P>()); }
 
     bool isOnBoard() const {
       assert(position().isValid());
@@ -202,29 +202,16 @@ namespace osl
   {
     return l.intValue() < r.intValue();
   }
+  inline bool operator==(Piece l, Piece r)
+  {
+    return l.intValue() == r.intValue();
+  }
+  inline bool operator!=(Piece l, Piece r)
+  {
+    return ! (l == r);
+  }
 
   std::ostream& operator<<(std::ostream& os,const Piece piece);
-
-  const int PIECE_SIZE=40;
-
-  class PieceTable
-  {
-  private:
-    CArray<Ptype, PIECE_SIZE> ptypes;
-    template<Ptype T>
-    void initPtype();
-  public:
-    PieceTable();
-    Ptype getPtypeOf(int num) const{
-      assert(validNumber(num));
-      return ptypes[num];
-    }
-    static bool validNumber(int num) {
-      return 0<=num && num<=39;
-    }
-  };
-
-  extern const PieceTable Piece_Table;
 }
 
 #endif /* _PIECE_H */

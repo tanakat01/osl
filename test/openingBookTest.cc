@@ -81,7 +81,7 @@ void OpeningBookTest::testCompactBoard()
     {
       const osl::Move& m = moves[i];
       osl::ApplyMoveOfTurn::doMove(state, m);
-      for (int p_index = 0; p_index < osl::PIECE_SIZE; p_index++)
+      for (int p_index = 0; p_index < osl::Piece::SIZE; p_index++)
       {
 	osl::Piece piece = state.getPieceOf(p_index);
 	osl::record::OPiece opiece(piece);

@@ -1,5 +1,6 @@
 #include "osl/pieceEval.h"
 #include "osl/pieceEval.tcc"
+#include "osl/pieceTable.h"
 #include "osl/evalTraits.h"
 #include "osl/numEffectState.h"
 #include <iostream>
@@ -27,11 +28,11 @@ namespace osl
 osl::PieceEval::PieceEval(const SimpleState& state)
 {
   int ret=0;
-  for (int num=0;num<PIECE_SIZE;num++){
-    if (state.getOffBoardMask(BLACK).isSet(num)){
+  for (int num=0;num<Piece::SIZE;num++) {
+    if (state.standMask(BLACK).isSet(num)){
       ret+=Ptype_Eval_Table.getVal(newPtypeO(BLACK,Piece_Table.getPtypeOf(num)));
     }
-    else if (state.getOffBoardMask(WHITE).isSet(num)){
+    else if (state.standMask(WHITE).isSet(num)){
       ret+=Ptype_Eval_Table.getVal(newPtypeO(WHITE,Piece_Table.getPtypeOf(num)));
     }
     else{

@@ -2,6 +2,8 @@
  */
 
 #include "osl/simpleState.h"
+#include "osl/simpleState.tcc"
+#include "osl/pieceTable.h"
 #include "osl/effect_action/checkMultiple.h"
 #include "osl/effect_action/getPiece.h"
 #include "osl/doUndoMoveLock.h"
@@ -12,7 +14,6 @@
 
 namespace osl 
 {
-
   template bool SimpleState:: 
   hasEffectByWithRemove<BLACK>(Position, Position) const;
   template bool SimpleState:: 
@@ -21,9 +22,9 @@ namespace osl
   hasEffectNotBy<BLACK>(Piece, Position) const;
   template bool SimpleState:: 
   hasEffectNotBy<WHITE>(Piece, Position) const;
-  template Piece SimpleState::
+  template const Piece SimpleState::
   hasEffectPiece<BLACK>(Position) const;
-  template Piece SimpleState::
+  template const Piece SimpleState::
   hasEffectPiece<WHITE>(Position) const;
   /**
    * あらかじめ登録したPositionと一致する場合はemptyと見なす functor
@@ -31,27 +32,27 @@ namespace osl
   class PositionIsEmpty{
     Position position;
   public:
-    explicit PositionIsEmpty(Position position) : position(position){}
+    explicit PositionIsEmpty(Position position) : position(position) {}
     bool operator()(Position pos) const{ return position==pos; }  
   };
   
 }
 
-osl::SimpleState::SimpleState(){
+osl::SimpleState::SimpleState() {
   init();
 }
 
-osl::SimpleState::SimpleState(Handicap h){
+osl::SimpleState::SimpleState(Handicap h) {
   init(h);
 }
 
-osl::Piece osl::SimpleState::hasEffectPiece(Player pl,Position target) const
+const osl::Piece osl::SimpleState::hasEffectPiece(Player pl,Position target) const
 {
   if (pl==BLACK) return hasEffectPiece<BLACK>(target);
   else return hasEffectPiece<WHITE>(target);
 }
 template <osl::Player P>
-osl::Piece osl::SimpleState::hasEffectPiece(Position target) const
+const osl::Piece osl::SimpleState::hasEffectPiece(Position target) const
 {
   assert(target.isOnBoard());
   Piece ret=Piece::EMPTY();
@@ -117,26 +118,26 @@ bool osl::SimpleState::hasEffectNotBy(Piece piece,Position target) const
   return ret!=Piece::EMPTY();
 }
 
-void osl::SimpleState::init(){
+void osl::SimpleState::init() {
   turn=BLACK;
-  for (int ipos=0;ipos<Position::SIZE;ipos++){
+  for (int ipos=0;ipos<Position::SIZE;ipos++) {
     setBoard(Position::ith(ipos),Piece::EDGE());
   }
   for (int y=1;y<=9;y++)
-    for (int x=9;x>0;x--){
+    for (int x=9;x>0;x--) {
       setBoard(newPosition(x,y),Piece::EMPTY());
     }
   //  promoteMask.clearAll();
-  offBoardMask[playerToIndex(BLACK)].clearAll();
-  offBoardMask[playerToIndex(WHITE)].clearAll();
-  usedMask.clearAll();
+  stand_mask[playerToIndex(BLACK)].clearAll();
+  stand_mask[playerToIndex(WHITE)].clearAll();
+  used_mask.clearAll();
 }
   
 
-void osl::SimpleState::init(Handicap h){
+void osl::SimpleState::init(Handicap h) {
   init();
   // 歩
-  for (int x=9;x>0;x--){
+  for (int x=9;x>0;x--) {
     setPiece(BLACK,newPosition(x,7),PAWN);
     setPiece(WHITE,newPosition(x,3),PAWN);
   }
@@ -172,21 +173,21 @@ void osl::SimpleState::init(Handicap h){
 }
   
 
-osl::SimpleState::~SimpleState(){}
+osl::SimpleState::~SimpleState() {}
 
-void osl::SimpleState::setPiece(Player player,Position pos,Ptype ptype){
+void osl::SimpleState::setPiece(Player player,Position pos,Ptype ptype) {
   int num;
-  for (num=0;num<40;num++){
-    if (!usedMask.isSet(num) && Piece_Table.getPtypeOf(num)==unpromote(ptype)
+  for (num=0;num<40;num++) {
+    if (!used_mask.isSet(num) && Piece_Table.getPtypeOf(num)==unpromote(ptype)
 	&& (ptype!=KING || 
-	    num==PtypeTraits<KING>::indexMin+playerToIndex(player))){
-      usedMask.setNum(num);
+	    num==PtypeTraits<KING>::indexMin+playerToIndex(player))) {
+      used_mask.setNum(num);
 	
       Piece p(player,ptype,num,pos);
       setPieceOf(num,p);
       setBoard(pos,p);
       if (pos.isPieceStand())
-	offBoardMask[playerToIndex(player)].setNum(num);
+	stand_mask[playerToIndex(player)].setNum(num);
       else{
       }
       return;
@@ -197,11 +198,11 @@ void osl::SimpleState::setPiece(Player player,Position pos,Ptype ptype){
   abort();
 }
 
-void osl::SimpleState::setPieceAll(Player player){
-  for (int num=0;num<40;num++){
-    if (!usedMask.isSet(num)){
-      usedMask.setNum(num);
-      offBoardMask[playerToIndex(player)].setNum(num);
+void osl::SimpleState::setPieceAll(Player player) {
+  for (int num=0;num<40;num++) {
+    if (!used_mask.isSet(num)) {
+      used_mask.setNum(num);
+      stand_mask[playerToIndex(player)].setNum(num);
       Piece p(player,Piece_Table.getPtypeOf(num),num,Position::STAND());
       setPieceOf(num,p);
     }
@@ -229,12 +230,12 @@ bool osl::SimpleState::isConsistent(bool show_error) const
 	  return false;
 	}
 	int num=p0.number();
-	if (!PieceTable::validNumber(num) || !usedMask.isSet(num)){
+	if (! PieceTable::validNumber(num) || !used_mask.isSet(num)) {
 	  if (show_error) std::cerr << "NotUsed, num=" << num << std::endl;
 	  return false;
 	}
 	Piece p1=getPieceOf(num);
-	if (p0!=p1){
+	if (p0!=p1) {
 	  if (show_error) std::cerr << "board[" << pos << "]!=" 
 				    << "piece[" << num << "]" << std::endl;
 	  return false;
@@ -243,18 +244,18 @@ bool osl::SimpleState::isConsistent(bool show_error) const
     }
   }
   // piecesのconsistency
-  for (int num0=0;num0<PIECE_SIZE;num0++)
+  for (int num0=0; num0<Piece::SIZE; num0++)
   {
     if (isOnBoard(num0))
     {
       Piece p0=getPieceOf(num0);
       Ptype ptype=p0.ptype();
-      if (unpromote(ptype)!=Piece_Table.getPtypeOf(num0)){
+      if (unpromote(ptype)!=Piece_Table.getPtypeOf(num0)) {
 	if (show_error) std::cerr << "ptype of piece[" << num0 << "]=" 
 				  << ptype << std::endl;
 	return false;
       }
-      if (!p0.isOnBoard()){
+      if (!p0.isOnBoard()) {
 	if (show_error) std::cerr << "mochigoma[" << num0 << "]=true" << std::endl;
 	return false;
       }
@@ -265,7 +266,7 @@ bool osl::SimpleState::isConsistent(bool show_error) const
       }
       Piece p1=getPieceAt(pos);
       int num1=p1.number();
-      if (num0 !=num1){
+      if (num0 !=num1) {
 	if (show_error) std::cerr << "pieces[" << num0 << "]=" << p0 << ",board[" << pos << "] is " << p1 << std::endl;
 	return false;
       }
@@ -274,19 +275,19 @@ bool osl::SimpleState::isConsistent(bool show_error) const
     {
       Piece p0=getPieceOf(num0);
       Ptype ptype=p0.ptype();
-      if (p0.number()!=num0){
+      if (p0.number()!=num0) {
 	if (show_error) 
 	  std::cerr << "pieces[" << num0 << "="
 		    << p0 << std::endl;
 	return false;
 	  
       }
-      if (ptype!=Piece_Table.getPtypeOf(num0)){
+      if (ptype!=Piece_Table.getPtypeOf(num0)) {
 	if (show_error) std::cerr << "ptype of piece[" << num0 << "]=" 
 				  << ptype << std::endl;
 	return false;
       }
-      if (! p0.position().isPieceStand()){
+      if (! p0.position().isPieceStand()) {
 	if (show_error) std::cerr << p0 << " must be offboard" << std::endl;
 	return false;
       }
@@ -324,17 +325,17 @@ bool osl::SimpleState::isAlmostValidMove(Move move) const
   if (from.isPieceStand()) // 打つ手
   {      
     // ターゲットが空白か
-    if (! toPiece.isEmpty()){
+    if (! toPiece.isEmpty()) {
       if (show_error) std::cerr << "drop on to piece : " << move << std::endl;
       return false;
     }
     // そもそもその駒を持っているか?
-    if (! hasPieceOnStand(turn,ptype)){
+    if (! hasPieceOnStand(turn,ptype)) {
       if (show_error) std::cerr << turn << " don't have : " << ptype << std::endl;
       return false;
     }
     // 二歩のチェック
-    if (ptype==PAWN && isPawnMaskSet(turn, to.x())){
+    if (ptype==PAWN && isPawnMaskSet(turn, to.x())) {
       if (show_error) std::cerr << " Double Pawn : " << move << std::endl;
       return false;
     }
@@ -378,7 +379,7 @@ bool osl::SimpleState::isAlmostValidMove(Move move) const
       }
     }
     // toにあるのが，相手の駒か空白か?
-    if (!toPiece.isEmpty() && toPiece.owner()==turn){
+    if (!toPiece.isEmpty() && toPiece.owner()==turn) {
       if (show_error) std::cerr << " No move on  : " << move << std::endl;
       return false;
     }
@@ -387,15 +388,15 @@ bool osl::SimpleState::isAlmostValidMove(Move move) const
 	!= directEffectVal())
     {
       const Offset o=effectOffset(Ptype_Table.getEffect(from_piece.ptypeO(),from,to));
-      if (o.zero()){
-	if (show_error){
+      if (o.zero()) {
+	if (show_error) {
 	  std::cerr << " No such move2 : " << move << std::endl;
 	}
 	return false;
       }
       // 離れた動きの時に間が全部空いているか?
-      for (Position p=from+o;p!=to;p+=o){
-	if (! getPieceAt(p).isEmpty()){
+      for (Position p=from+o;p!=to;p+=o) {
+	if (! getPieceAt(p).isEmpty()) {
 	  if (show_error) 
 	    std::cerr << " Not space to move : " << move << std::endl;
 	  return false;
@@ -403,7 +404,7 @@ bool osl::SimpleState::isAlmostValidMove(Move move) const
       }
     }
     // capturePtypeが一致しているか?
-    if (toPiece.ptype()!=move.capturePtype()){
+    if (toPiece.ptype()!=move.capturePtype()) {
       if (show_error) std::cerr << " Not such capture : " << move << std::endl;
       return false;
     }
@@ -438,8 +439,8 @@ bool osl::SimpleState::isValidMoveByRule(Move move,bool show_error) const
     if (effect != directEffectVal())
     {
       const Offset o = effectOffset(effect);
-      if (o.zero()){
-	if (show_error){
+      if (o.zero()) {
+	if (show_error) {
 	  std::cerr << " No such move1 : " << move << std::endl;
 	}
 	return false;
@@ -459,7 +460,7 @@ bool osl::SimpleState::isValidMoveByRule(Move move,bool show_error) const
     }
     // promoteしていない時に強制promoteでないか?
     if ((! isPromoted(ptype)
-	 && !canDropTo(turn,getPtype(old_ptypeo),to)) && !move.isPromote()){
+	 && !canDropTo(turn,getPtype(old_ptypeo),to)) && !move.isPromote()) {
       if (show_error) 
 	std::cerr << " must promote to this position : " << move << std::endl;
       return false;
@@ -470,7 +471,7 @@ bool osl::SimpleState::isValidMoveByRule(Move move,bool show_error) const
 
 bool osl::SimpleState::isValidMove(Move move,bool show_error) const
 {
-  if (getTurn() != move.player()){
+  if (getTurn() != move.player()) {
     if (show_error) 
       std::cerr << "invalid player move : " << move << std::endl;
     return false;
@@ -489,7 +490,7 @@ void osl::SimpleState::doSimpleMove(Position from, Position to, int promoteMask)
 {
   Piece oldPiece;
   int num;
-  if(getTurn()==BLACK){
+  if(getTurn()==BLACK) {
     ApplyDoUndoSimpleMove<BLACK,SimpleState>::
       prologue(*this, from, to, promoteMask, oldPiece, num);
   }
@@ -503,7 +504,7 @@ void osl::SimpleState::doDropMove(Position to,Ptype ptype)
 {
   Piece oldPiece;
   int num, numIndex, numLow;
-  if(getTurn()==BLACK){
+  if(getTurn()==BLACK) {
     ApplyDoUndoDropMove<BLACK,SimpleState>::
       prologue(*this, ptype, to, oldPiece, num, numIndex, numLow);
   }
@@ -521,7 +522,7 @@ void osl::SimpleState::doCaptureMove(Position from, Position to, Piece target,in
   int num1Index;
   mask_t num1Mask;
   Ptype capturePtype;
-  if(getTurn()==BLACK){
+  if(getTurn()==BLACK) {
     ApplyDoUndoCaptureMove<BLACK,SimpleState>::
       prologue(*this, from, to, target, promoteMask,
 	       capturePtype, oldPiece, num0, num1, num1Index, num1Mask);
@@ -540,7 +541,7 @@ bool osl::operator==(const SimpleState& st1,const SimpleState& st2)
   if (st1.turn!=st2.turn) 
     return false;
   for (int y=1;y<=9;y++)
-    for (int x=9;x>0;x--){
+    for (int x=9;x>0;x--) {
       Piece p1=st1.getPieceAt(newPosition(x,y));
       Piece p2=st2.getPieceAt(newPosition(x,y));
       if (p1.ptypeO()!=p2.ptypeO()) return false;
@@ -551,21 +552,21 @@ bool osl::operator==(const SimpleState& st1,const SimpleState& st2)
 
 std::ostream& osl::operator<<(std::ostream& os,const SimpleState& state)
 {
-  for (int y=1;y<=9;y++){
+  for (int y=1;y<=9;y++) {
     os << 'P' << y;  
-    for (int x=9;x>0;x--){
+    for (int x=9;x>0;x--) {
       csaShow(os,state.getPieceOnBoard(newPosition(x,y)));
     }
     os << std::endl;
   }
   // 持ち駒の表示
-  for (int num=0;num<PIECE_SIZE;num++){
-    if (state.offBoardMask[0].isSet(num)){
+  for (int num=0; num<Piece::SIZE; num++) {
+    if (state.stand_mask[0].isSet(num)) {
       os << "P+00";
       csaShow(os,Piece_Table.getPtypeOf(num));
       os << std::endl;
     }
-    else if (state.offBoardMask[1].isSet(num)){
+    else if (state.stand_mask[1].isSet(num)) {
       os << "P-00";
       csaShow(os,Piece_Table.getPtypeOf(num));
       os << std::endl;
@@ -627,7 +628,7 @@ namespace osl
 		       Position f, Position t, int promoteMask)
     : state(s), from(f), to(t)
   {
-    if(s.getTurn()==BLACK){
+    if(s.getTurn()==BLACK) {
       ApplyDoUndoSimpleMove<BLACK,SimpleState>::
 	prologue(state, from, to, promoteMask, oldPiece, num);
     }
@@ -640,7 +641,7 @@ namespace osl
   DoUndoMoveLockSimple<SimpleState>::
   ~DoUndoMoveLockSimple()
   {
-    if(state.getTurn()==BLACK){
+    if(state.getTurn()==BLACK) {
       ApplyDoUndoSimpleMove<BLACK,SimpleState>::
 	epilogue(state, from, to, oldPiece, num);
     }
@@ -654,7 +655,7 @@ namespace osl
   DoUndoMoveLockDrop(SimpleState& s, Position t, Ptype ptype)
     : state(s), to(t)
   {
-    if(state.getTurn()==BLACK){
+    if(state.getTurn()==BLACK) {
       ApplyDoUndoDropMove<BLACK,SimpleState>::
 	prologue(s, ptype, to, oldPiece, num, numIndex, numLow);
     }
@@ -667,7 +668,7 @@ namespace osl
   DoUndoMoveLockDrop<SimpleState>::
   ~DoUndoMoveLockDrop()
   {
-    if(state.getTurn()==BLACK){
+    if(state.getTurn()==BLACK) {
       ApplyDoUndoDropMove<BLACK,SimpleState>::
 	epilogue(state, to, oldPiece, num, numIndex, numLow);
     }
@@ -683,7 +684,7 @@ namespace osl
 			int promoteMask)
     : state(s), from(f), to(t), target(tg)
   {
-    if(state.getTurn()==BLACK){
+    if(state.getTurn()==BLACK) {
       ApplyDoUndoCaptureMove<BLACK,SimpleState>::
 	prologue(s, from, to, target, promoteMask,
 		 capturePtype, oldPiece, num0, num1, num1Index, num1Mask);
@@ -697,7 +698,7 @@ namespace osl
   DoUndoMoveLockCapture<SimpleState>::
   ~DoUndoMoveLockCapture()
   {
-    if(state.getTurn()==BLACK){
+    if(state.getTurn()==BLACK) {
       ApplyDoUndoCaptureMove<BLACK,SimpleState>::
 	epilogue(state, from, to, target, oldPiece, num0, num1, num1Index, num1Mask);
     }

@@ -2,6 +2,7 @@
  */
 #include "osl/pieceEval.h"
 #include "osl/pieceEval.tcc"
+#include "osl/simpleState.tcc"
 #include "osl/numEffectState.h"
 #include "osl/effectUtil.h"
 #include "osl/record/csaString.h"
@@ -136,14 +137,6 @@ void PieceEvalTest::testComputeDiffAfterMoveForRPBug030910()
       PieceEval::computeDiffAfterMoveForRP((const PawnMaskState&)state, m);
     CPPUNIT_ASSERT_EQUAL(200, rets);
 
-#if 0
-    PieceVector myPieces, opponentPieces;
-    TakeBackValue::
-      findEffectPiecesAfterMove<NumEffectState,WHITE>
-      (state, m, myPieces, opponentPieces);
-    std::cerr << "candidates for 85" << myPieces 
-	      << "op " << opponentPieces << "\n";
-#endif
   }
   {
     const Position p36 = Position(3,6);
@@ -152,14 +145,6 @@ void PieceEvalTest::testComputeDiffAfterMoveForRPBug030910()
     CPPUNIT_ASSERT_EQUAL(-200, 
 			 PieceEval::diffWithMove(state, m));
 
-#if 0
-    PieceVector myPieces, opponentPieces;
-    TakeBackValue::
-      findEffectPiecesAfterMove<NumEffectState,WHITE>
-      (state, m, myPieces, opponentPieces);
-    std::cerr << "candidates for 35" << myPieces 
-	      << "op " << opponentPieces << "\n";
-#endif
     const int ret = PieceEval::computeDiffAfterMoveForRP(state, m);
     // ただ取りなので得するはず
     CPPUNIT_ASSERT_EQUAL(200, ret);
@@ -233,9 +218,6 @@ void PieceEvalTest::testComputeDiffAfterTakeBack()
     // 11 の香車の利きが伸びないので -200 ではなく 0 になる
     const int ret
       = PieceEval::computeDiffAfterTakeBackLimited(BLACK, state, p15);
-#if 0
-    CPPUNIT_ASSERT_EQUAL(-200, ret);
-#endif
     CPPUNIT_ASSERT_EQUAL(0, ret);
   }
 

@@ -22,8 +22,8 @@ namespace osl
 osl::PiecePairEval::PiecePairEval(const SimpleState& state) 
   : val(0)
 {
-  for (int i=0;i<PIECE_SIZE;i++){
-    for (int j=i;j<PIECE_SIZE;j++){
+  for (int i=0; i<Piece::SIZE; i++) {
+    for (int j=i; j<Piece::SIZE; j++) {
       val += Piece_Pair_Eval_Table.valueOf
 	(PiecePairEvalTable::getIndexOfPieceNum(state, i), 
 	 PiecePairEvalTable::getIndexOfPieceNum(state, j));
@@ -68,7 +68,7 @@ adjustPairs(const SimpleState& state,
 	    unsigned int indexOld, unsigned int indexNew)
 {
   int diff = 0;
-  for (int i=0;i<PIECE_SIZE;i++) 
+  for (int i=0; i<Piece::SIZE; i++) 
   {
     const unsigned int target = 
       PiecePairEvalTable::getIndexOfPieceNum(state, i);
@@ -87,7 +87,7 @@ adjustPairs(const SimpleState& state,
 	    unsigned int indexNew, unsigned int indexNew2)
 {
   int diff = 0;
-  for (int i=0;i<PIECE_SIZE;i++) 
+  for (int i=0;i<Piece::SIZE; i++) 
   {
     const unsigned int target = 
       PiecePairEvalTable::getIndexOfPieceNum(state, i);
