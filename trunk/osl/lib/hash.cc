@@ -1,7 +1,7 @@
 #include "osl/hash.h"
 #include <iomanip>
 #include <cstdlib>
-
+#include <iostream>
 namespace osl
 {
   BOOST_STATIC_ASSERT(sizeof(HashKey) >= sizeof(int)*6);
@@ -66,6 +66,9 @@ newHashWithMove(Move move) const
 
 osl::HashGenTable::HashGenTable()
 {
+#ifndef NDEBUG
+  std::cerr << "HashGenTable\n";
+#endif
   for(int j=0;j<PTYPEO_SIZE;j++)
   {
     const PtypeO pjo = (PtypeO)(j+PTYPEO_MIN);

@@ -2,7 +2,7 @@
 #include "osl/pieceEval.tcc"
 #include "osl/evalTraits.h"
 #include "osl/numEffectState.h"
-
+#include <iostream>
 namespace osl
 {
   // explicit template instantiation
@@ -44,6 +44,9 @@ osl::PieceEval::PieceEval(const SimpleState& state)
 }
 
 osl::PtypeEvalTable::PtypeEvalTable(){ 
+#ifndef NDEBUG
+  std::cerr << "PtypeEvalTable\n";
+#endif
   init();
 }
 osl::PtypeEvalTable::~PtypeEvalTable(){ 

@@ -355,11 +355,13 @@ namespace osl
 	  return false;
 	}
 	// その offsetの動きがptypeに関してvalidか?
-	if (ptypeTable.getEffect(getPtypeO(fromPiece),from,to)!=directEffectVal()){
+	if (ptypeTable.getEffect(getPtypeO(fromPiece),from,to)
+	    != directEffectVal())
+	{
 	  const Offset o=effectOffset(ptypeTable.getEffect(getPtypeO(fromPiece),from,to));
 	  if (o==0){
 	    if (showError){
-	      std::cerr << " No such move : " << move << std::endl;
+	      std::cerr << " No such move2 : " << move << std::endl;
 	    }
 	    return false;
 	  }
@@ -418,7 +420,7 @@ namespace osl
 	      effectOffset(ptypeTable.getEffect(getPtypeO(fromPiece),positionDiff(to,from)));
 	    if (o==0){
 	      if (showError){
-		std::cerr << " No such move : " << move << std::endl;
+		std::cerr << " No such move1 : " << move << std::endl;
 	      }
 	      return false;
 	    }
@@ -446,15 +448,16 @@ namespace osl
     return true;
   }
 
-  bool SimpleState::isValidMove(Move move,bool showError) const
+  bool SimpleState::isValidMove(Move move,bool show_error) const
   {
     if (getTurn() != getPlayer(move)){
-      if (showError) std::cerr << "invalid player move : " << move << std::endl;
+      if (show_error) 
+	std::cerr << "invalid player move : " << move << std::endl;
       return false;
     }
-    if (! isValidMoveByRule(move, showError))
+    if (! isValidMoveByRule(move, show_error))
       return false;
-    return isAlmostValidMove(move,showError);
+    return isAlmostValidMove(move, show_error);
   }
   
   bool SimpleState::dump() const
