@@ -9,6 +9,7 @@
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include "osl/ntesuki/pdNtesukiTable.h"
 #include "osl/ntesuki/dumpPdNtesukiTable.h"
+#include "osl/checkmate/proofDisproof.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
@@ -256,7 +257,7 @@ void dfpnNtesukiTest::testRecognizeAttackBack1()
   const osl::vector<Move> moves=file.getRecord().getMoves();
   HashEffectState hState(state);
 
-  DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t> searcher (hState, 100000, !isShortTest);
+  DfpnNtesukiSearcher<HashEffectState, attack_t, defense_t> searcher (hState, 1000000, !isShortTest);
   try
   {
     const int ntesuki_num = searcher.searchSlow(hState.getTurn());
@@ -265,9 +266,16 @@ void dfpnNtesukiTest::testRecognizeAttackBack1()
   catch(ReadNodeLimit err)
   {
     if (!isShortTest) std::cerr << "ReadNodeLimit\n";
-  }
-    
+    const PdNtesukiTable& table = searcher.getTable();
+    HashKey key = hState.getHash().newHashWithMove(Move(Position(6,2), BISHOP, BLACK));
 
+    const PdNtesukiRecord *record = table.find(key, Position(6, 2));
+    if (record)
+    {
+      CPPUNIT_ASSERT_EQUAL(checkmate::ProofDisproof::AttackBack(), (*record)[1]);
+    }
+  }
+ 
   //Table
 }
 /* ------------------------------------------------------------------------- */
