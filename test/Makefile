@@ -60,7 +60,7 @@ BOARD_OBJS = generateAllMovesTest.o generateAddEffectMovesTest.o \
 SEARCH_OBJS = mtdfTest.o proofDisProofTest.o dualCheckMateSearcherTest.o \
 	mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \
 	mtdfCaptureCheckIDTest.o compositMtdfCaptureCheckIDTest.o mtdfdebug.o \
-	checkHashRecordTest.o
+	checkHashRecordTest.o oracleProverTest.o
 # mtdfCaptureCheckTest.o mtdfCaptureCheckTableTest.o 
 #	
 # checkmateSearcherTest.o 
