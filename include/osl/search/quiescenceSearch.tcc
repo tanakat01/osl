@@ -94,6 +94,34 @@ namespace osl
 	  (*searcher).template generateCaptureMoves<P>(targetPiece, out);
       }
     };
+
+    template <class QSearch, Player P>
+    struct QSearchGenerateAndTakeBack
+    {
+      QSearch *searcher;
+      MoveVector& moves;
+      bool result;
+      int &threat2, &threat1, beta;
+      typedef typename QSearch::eval_t eval_t;
+      eval_t ev;
+      QSearchGenerateAndTakeBack(QSearch *s, MoveVector& o,
+				 int& t2, int& t1, int b, eval_t e)
+	: searcher(s), moves(o), result(false),
+	  threat2(t2), threat1(t1), beta(b), ev(e)
+      {
+      }
+      void operator()(Piece targetPiece)
+      {
+	if (! result)
+	{
+	  assert(moves.empty());
+	  searcher->template generateCaptureMoves<P>(targetPiece, moves);
+	  result = searcher->template examineTakeBack2<P>
+	    (moves, threat2, threat1, beta, ev);
+	  moves.clear();
+	}
+      }
+    };
   } // namespace search
 } // namespace osl
 
@@ -119,6 +147,23 @@ generateCaptureMoves(MoveVector& moves, Piece exceptFor) const
       (generator);
   }
 }
+
+template <class State, class EvalT, class Checkmate>
+template <osl::Player P, osl::Ptype PTYPE> 
+inline
+bool osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
+generateAndExamineTakeBack2(MoveVector& moves, int& threat2, int& threat1,
+			    int beta, eval_t ev)
+{
+  // 後で後ろに移動
+
+  typedef QSearchGenerateAndTakeBack<QuiescenceSearch,P> generator_t;
+  generator_t generator(this, moves, threat2, threat1, beta, ev);
+  state.template forEachOnBoard<PlayerTraits<P>::opponent,PTYPE,generator_t>
+    (generator);
+  return generator.result;
+}
+
 
 template <class State, class EvalT, class Checkmate>
 template <osl::Player P> 
@@ -243,7 +288,6 @@ inline
 int osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 staticValue(eval_t ev, int alpha)
 {
-  // 未完成 (8/5)
   return staticValueWithThreat<P>(ev, alpha);
 }
 
@@ -650,38 +694,31 @@ staticValueWithThreat(eval_t ev, int alpha)
 
   assert(EvalTraits<O>::betterThan(o_beta, threat1));
   MoveVector moves;
-  generateCaptureMoves<O,ROOK,false>(moves, PIECE_EMPTY);
-  if (examineTakeBack2<O>(moves, threat2, threat1, o_beta, ev))
+  if (generateAndExamineTakeBack2<O,ROOK>(moves, threat2, threat1, o_beta, ev))
     goto finish;
 
   moves.clear();
-  generateCaptureMoves<O,BISHOP,false>(moves, PIECE_EMPTY);
-  if (examineTakeBack2<O>(moves, threat2, threat1, o_beta, ev))
+  if (generateAndExamineTakeBack2<O,BISHOP>(moves, threat2, threat1, o_beta, ev))
     goto finish;
   
   moves.clear();
-  generateCaptureMoves<O,GOLD,false>(moves, PIECE_EMPTY);
-  if (examineTakeBack2<O>(moves, threat2, threat1, o_beta, ev))
+  if (generateAndExamineTakeBack2<O,GOLD>(moves, threat2, threat1, o_beta, ev))
     goto finish;
 
   moves.clear();
-  generateCaptureMoves<O,SILVER,false>(moves, PIECE_EMPTY);
-  if (examineTakeBack2<O>(moves, threat2, threat1, o_beta, ev))
+  if (generateAndExamineTakeBack2<O,SILVER>(moves, threat2, threat1, o_beta, ev))
     goto finish;
 
   moves.clear();
-  generateCaptureMoves<O,KNIGHT,false>(moves, PIECE_EMPTY);
-  if (examineTakeBack2<O>(moves, threat2, threat1, o_beta, ev))
+  if (generateAndExamineTakeBack2<O,KNIGHT>(moves, threat2, threat1, o_beta, ev))
     goto finish;
 
   moves.clear();
-  generateCaptureMoves<O,LANCE,false>(moves, PIECE_EMPTY);
-  if (examineTakeBack2<O>(moves, threat2, threat1, o_beta, ev))
+  if (generateAndExamineTakeBack2<O,LANCE>(moves, threat2, threat1, o_beta, ev))
     goto finish;
 
   moves.clear();
-  generateCaptureMoves<O,PAWN,false>(moves, PIECE_EMPTY);
-  if (examineTakeBack2<O>(moves, threat2, threat1, o_beta, ev))
+  if (generateAndExamineTakeBack2<O,PAWN>(moves, threat2, threat1, o_beta, ev))
     goto finish;
 
 finish:
