@@ -103,9 +103,9 @@ DotWriter::showRecord(const CheckHashRecord *record)
     for (SameBoardList::const_iterator p=record->sameBoards->begin();
 	 p!=record->sameBoards->end(); ++p)
     {
-      if (p->blackStand() == record->blackStand())
+      if (p->stand(BLACK) == record->stand(BLACK))
 	continue;
-      if (p->blackStand().hasMoreThan<BLACK>(record->blackStand()))
+      if (p->stand(BLACK).hasMoreThan<BLACK>(record->stand(BLACK)))
       {
 	writeEdge(os, header(), record, &*p, "blue", "dotted");
 	showRecord(&*p);

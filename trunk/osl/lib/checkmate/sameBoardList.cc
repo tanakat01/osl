@@ -25,7 +25,7 @@ SameBoardList::confirmNoVisitedRecords() const
     if (q->isVisited)
     {
       ++visited;
-      std::cerr << q->blackStand() << " " << &*q << "\n";
+      std::cerr << q->stand(BLACK) << " " << &*q << "\n";
     }
   }
   return visited;
@@ -140,7 +140,7 @@ SameBoardList::allocate(const PieceStand& black_stand,
 
   for (list_t::iterator p=begin(); p!=end(); ++p)
   {
-    if (p->blackStand() == black_stand)
+    if (p->stand(BLACK) == black_stand)
     {
       result = &*p;
       if (isFinal(result->proofDisproof))
@@ -163,7 +163,7 @@ SameBoardList::allocate(const PieceStand& black_stand,
     }
     // 反証駒
     // 普通の持駒
-    if (p->blackStand().template hasMoreThan<Attacker>(black_stand))
+    if (p->stand(BLACK).template hasMoreThan<Attacker>(black_stand))
     {
       if (p->isVisited)	// わざわざ持駒を少なくした
       {
@@ -174,7 +174,7 @@ SameBoardList::allocate(const PieceStand& black_stand,
 		      disproofSimulation, *p);
     }
     else if ((! p->isVisited)
-	     && (black_stand.template hasMoreThan<Attacker>(p->blackStand())))
+	     && (black_stand.template hasMoreThan<Attacker>(p->stand(BLACK))))
     {
       setLessProvable(proofUL, disproofLL, final_by_dominance, 
 		      disproofSimulation, *p);
@@ -257,17 +257,16 @@ SameBoardList::update(CheckHashRecord& record, const PathEncoding& path)
   unsigned int disproofLL=getDisproof(record.proofDisproof);
   check_assert(proofLL);
   check_assert(disproofLL);
-  const PieceStand black_stand = record.blackStand();
+  const PieceStand black_stand = record.stand(BLACK);
 #ifdef CHECKMATE_DEBUG
   bool found_myself = false;
 #endif
-  const PieceStand& attack_stand
-    = (Attacker == BLACK) ? record.blackStand() : record.whiteStand();
+  const PieceStand attack_stand = record.stand(Attacker);
   const CheckHashRecord *final_by_dominance = record.finalByDominance();
 
   for (list_t::iterator p=begin(); p!=end(); ++p)
   {
-    if (p->blackStand() == black_stand)
+    if (p->stand(BLACK) == black_stand)
     {
       check_assert(&*p == &record);
 #ifdef CHECKMATE_DEBUG
@@ -294,7 +293,7 @@ SameBoardList::update(CheckHashRecord& record, const PathEncoding& path)
 #endif
     if (skip_ancestor)
       continue; // loopと合流で無限ポンプができるため，TODO: 条件を絞れるかも
-    if (p->blackStand().template hasMoreThan<Attacker>(black_stand))
+    if (p->stand(BLACK).template hasMoreThan<Attacker>(black_stand))
     {
       if (p->isVisited)	// わざわざ持駒を少なくした
       {
@@ -306,7 +305,7 @@ SameBoardList::update(CheckHashRecord& record, const PathEncoding& path)
     }
     else if ((! p->isVisited)
 	     && (black_stand
-		 .template hasMoreThan<Attacker>(p->blackStand())))
+		 .template hasMoreThan<Attacker>(p->stand(BLACK))))
     {
       setLessProvable(proofUL, disproofLL, final_by_dominance, 
 		      record.disproofSimulation, *p);

@@ -8,6 +8,7 @@
 #include "osl/checkmate/checkAssert.h"
 #include "osl/checkmate/twinList.h"
 #include "osl/checkmate/twinTable.h"
+#include "osl/checkmate/proofPieces.h"
 #include "osl/pieceStand.h"
 #include "osl/move.h"
 
@@ -127,17 +128,28 @@ namespace osl
 	final_by_dominance = dominance;
       }
 
+      const PieceStand stand(Player player) const
+      {
+	return (player == BLACK) ? black_stand : white_stand;
+      }
       const CheckHashRecord *finalByDominance() const 
       { 
 	return final_by_dominance;
       }
-      const PieceStand blackStand() const { return black_stand; }
-      const PieceStand whiteStand() const { return white_stand; }
       void setProofPieces(PieceStand new_stand)
       {
 	assert(! valid_proof_pieces);
 	valid_proof_pieces = true;
 	proof_pieces = new_stand;
+      }
+      void setProofPiecesAttack(Player attacker)
+      {
+	check_assert(bestMove && bestMove->record);
+	check_assert(bestMove->record->hasProofPieces());
+	const PieceStand proof_pieces 
+	  = ProofPieces::attack(bestMove->record->proofPieces(), bestMove->move,
+				stand(attacker));
+	setProofPieces(proof_pieces);
       }
       bool hasProofPieces() const { return valid_proof_pieces; }
       const PieceStand proofPieces() const 

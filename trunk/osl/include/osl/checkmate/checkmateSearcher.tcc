@@ -317,7 +317,7 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
 	record->bestMove = bestMove;
       check_assert(bestMove == record->bestMove);
       check_assert(bestMove->record->hasProofPieces());
-      record->setProofPieces(ProofPieces::attack(bestMove->move, bestMove->record->proofPieces()));
+      record->setProofPiecesAttack(P);
       (*record).template propagateCheckmate<P>(Checkmate);
       CheckmateRecorder::setLeaveReason("checkmate found");
       return; // 詰み
@@ -368,7 +368,7 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
 	  record->bestMove = bestMove;
 	check_assert(bestMove == record->bestMove);
 	check_assert(bestMove->record->hasProofPieces());
-	record->setProofPieces(ProofPieces::attack(bestMove->move, bestMove->record->proofPieces()));
+	record->setProofPiecesAttack(P);
 	(*record).template propagateCheckmate<P>(Checkmate); // Checkmate instead of NoEscape
 	CheckmateRecorder::setLeaveReason("checkmate found after move");
 	return; // 詰み
@@ -439,7 +439,7 @@ setUpDefenseNode(CheckHashRecord *record)
   CheckMoveGenerator<P>::generateEscape(*state, record->moves, 
 					record->parent->bestMove->move);
   if (record->moves.empty()) { // 逃げる手がない
-    record->setProofPieces(ProofPieces::leaf(*state, P));
+    record->setProofPieces(ProofPieces::leaf(*state, P, record->stand(P)));
     (*record).template propagateCheckmate<P>(NoEscape);
     return true; // 一手ばったり
   }
@@ -606,7 +606,8 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
       {
 	CheckmateRecorder::setLeaveReason("no unsolved moves");
 	check_assert(getProof(record->bestResultInSolved) == 0);
-	record->setProofPieces(ProofPieces::defense(record->moves, *state));
+	record->setProofPieces(ProofPieces::defense(record->moves, *state,
+						    record->stand(P)));
 	(*record).template propagateCheckmate<P>(record->bestResultInSolved);
 	return;
       }

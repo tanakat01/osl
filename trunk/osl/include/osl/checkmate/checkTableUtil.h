@@ -61,7 +61,7 @@ namespace osl
 			CheckHashRecord *parent)
       {
 	assert(parent);
-	const PieceStand white_stand = nextStand(WHITE, parent->whiteStand(),
+	const PieceStand white_stand = nextStand(WHITE, parent->stand(WHITE),
 						 next_move);
 	return allocate(record, table, key_before.newHashWithMove(next_move), 
 			white_stand,

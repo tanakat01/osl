@@ -207,8 +207,7 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
     if (isCheckmateSuccess(pdp) && (! isPawnDropFoul(pdp, checkMove)))
     {
       check_assert(record->bestMove->record->hasProofPieces());
-      record->setProofPieces(ProofPieces::attack(record->bestMove->move, 
-						 record->bestMove->record->proofPieces()));
+      record->setProofPiecesAttack(P);
       record->propagateCheckmate<P>(Checkmate);
       return;
     }
@@ -249,7 +248,7 @@ defense(CheckHashRecord *record, ProofOracleDefense<P> oracle)
     CheckMoveGenerator<P>::generateEscape(*state, record->moves);
     if (record->moves.empty()) 
     {
-      record->setProofPieces(ProofPieces::leaf(*state, P));
+      record->setProofPieces(ProofPieces::leaf(*state, P, record->stand(P)));
       record->proofDisproof = NoEscape;
       return;
     }
@@ -328,7 +327,8 @@ examine_moves:
     goto examine_moves;
   }
 
-  record->setProofPieces(ProofPieces::defense(record->moves, *state));
+  record->setProofPieces(ProofPieces::defense(record->moves, *state,
+					      record->stand(P)));
   record->template propagateCheckmate<P>(record->bestResultInSolved);
   check_assert(isCheckmateSuccess(record->proofDisproof));
   return;

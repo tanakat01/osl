@@ -5,7 +5,8 @@
 #include "osl/checkmate/checkHashRecord.h"
 
 const osl::PieceStand osl::checkmate::
-DisproofPieces::attack(const CheckMoveList& moves, const SimpleState& state)
+DisproofPieces::attack(const CheckMoveList& moves, const SimpleState& state,
+		       const PieceStand max)
 {
   // 作りかけ 10/29/2004
   CheckMoveList::const_iterator p=moves.begin();
@@ -19,7 +20,7 @@ DisproofPieces::attack(const CheckMoveList& moves, const SimpleState& state)
     // twin list も見ないと?
     // result = result.max(p->record->disproofPieces());
   }
-  ProofPiecesUtil::addMonopolizedPieces(state, alt(state.getTurn()), result);
+  ProofPiecesUtil::addMonopolizedPieces(state, alt(state.getTurn()), max, result);
   return result;
 }
 

@@ -11,21 +11,24 @@ namespace osl
     class CheckMoveList;
     struct ProofPieces
     {
-      static const PieceStand leaf(const SimpleState& state, Player attacker)
+      static const PieceStand leaf(const SimpleState& state, Player attacker,
+				   const PieceStand max)
       {
 	assert(state.getTurn() != attacker);
 	PieceStand result;
 	// TODO: 本当は blockable effect 以外は調整不要
-	ProofPiecesUtil::addMonopolizedPieces(state, attacker, result);
+	ProofPiecesUtil::addMonopolizedPieces(state, attacker, max, result);
 	return result;
       }
       static const PieceStand
-      attack(Move move, PieceStand prev)
+      attack(const PieceStand prev, Move move, const PieceStand max)
       {
 	PieceStand result = prev;
 	if (isOffBoard(getFrom(move)))
 	{
-	  result.tryAdd(getPtype(move));
+	  const Ptype ptype = getPtype(move);
+	  if (result.get(ptype) < max.get(ptype))
+	    result.add(ptype);
 	}
 	else 
 	{
@@ -39,7 +42,8 @@ namespace osl
 	return result;
       }
       static const PieceStand
-      defense(const CheckMoveList& moves, const SimpleState& state);
+      defense(const CheckMoveList& moves, const SimpleState& state,
+	      PieceStand max);
     };
   
   } // namespace checkmate

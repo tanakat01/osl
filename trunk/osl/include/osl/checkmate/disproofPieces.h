@@ -11,11 +11,12 @@ namespace osl
     class CheckMoveList;
     struct DisproofPieces
     {
-      static const PieceStand leaf(const SimpleState& state, Player defender)
+      static const PieceStand leaf(const SimpleState& state, Player defender,
+				   const PieceStand max)
       {
 	assert(state.getTurn() != defender);
 	PieceStand result;
-	ProofPiecesUtil::addMonopolizedPieces(state, defender, result);
+	ProofPiecesUtil::addMonopolizedPieces(state, defender, max, result);
 	return result;
       }
       static const PieceStand
@@ -38,7 +39,8 @@ namespace osl
 	return result;
       }
       static const PieceStand
-      attack(const CheckMoveList& moves, const SimpleState& state);
+      attack(const CheckMoveList& moves, const SimpleState& state, 
+	     PieceStand max);
     };
   
   } // namespace checkmate

@@ -144,28 +144,28 @@ void SameBoardListTest::testAllocateBlack()
 
   // propagate test
 
-  record3->setProofPieces(record3->blackStand());
+  record3->setProofPieces(record3->stand(BLACK));
   record3->propagateCheckmate<BLACK>(Checkmate);
   CPPUNIT_ASSERT_EQUAL(Checkmate, record3->proofDisproof);
   CPPUNIT_ASSERT(record2->proofDisproof != Checkmate);
   CPPUNIT_ASSERT(record->proofDisproof != Checkmate);
   
-  record2->setProofPieces(record2->blackStand());
+  record2->setProofPieces(record2->stand(BLACK));
   record2->propagateCheckmate<BLACK>(Checkmate);
   CPPUNIT_ASSERT_EQUAL(Checkmate, record2->proofDisproof);
   CPPUNIT_ASSERT_EQUAL(Checkmate, record->proofDisproof);
 
   // reset
   SameBoardList *same_boards = record->sameBoards;
-  *record  = CheckHashRecord(record->blackStand(),  record->whiteStand());
-  *record2 = CheckHashRecord(record2->blackStand(), record2->whiteStand());
-  *record3 = CheckHashRecord(record3->blackStand(), record3->whiteStand());
+  *record  = CheckHashRecord(record->stand(BLACK),  record->stand(WHITE));
+  *record2 = CheckHashRecord(record2->stand(BLACK), record2->stand(WHITE));
+  *record3 = CheckHashRecord(record3->stand(BLACK), record3->stand(WHITE));
   record->proofDisproof = record2->proofDisproof = record3->proofDisproof
     = normalPdp;
   record->sameBoards = record2->sameBoards = record->sameBoards
     = same_boards;
   
-  record->setProofPieces(record->blackStand());
+  record->setProofPieces(record->stand(BLACK));
   record->propagateCheckmate<BLACK>(Checkmate);
   CPPUNIT_ASSERT_EQUAL(Checkmate, record->proofDisproof);
   CPPUNIT_ASSERT_EQUAL(normalPdp, record2->proofDisproof);
@@ -262,28 +262,28 @@ void SameBoardListTest::testAllocateWhite()
   CPPUNIT_ASSERT_EQUAL((size_t)3u, counter);
 
   // propagate test
-  record2->setProofPieces(record2->whiteStand());
+  record2->setProofPieces(record2->stand(WHITE));
   record2->propagateCheckmate<WHITE>(Checkmate);
   CPPUNIT_ASSERT_EQUAL(Checkmate, record2->proofDisproof);
   CPPUNIT_ASSERT(record3->proofDisproof != Checkmate);
   CPPUNIT_ASSERT(record->proofDisproof != Checkmate);
   
-  record3->setProofPieces(record3->whiteStand());
+  record3->setProofPieces(record3->stand(WHITE));
   record3->propagateCheckmate<WHITE>(Checkmate);
   CPPUNIT_ASSERT_EQUAL(Checkmate, record3->proofDisproof);
   CPPUNIT_ASSERT_EQUAL(Checkmate, record->proofDisproof);
 
   // reset
   SameBoardList *same_boards = record->sameBoards;
-  *record  = CheckHashRecord(record->blackStand(),  record->whiteStand());
-  *record2 = CheckHashRecord(record2->blackStand(), record2->whiteStand());
-  *record3 = CheckHashRecord(record3->blackStand(), record3->whiteStand());
+  *record  = CheckHashRecord(record->stand(BLACK),  record->stand(WHITE));
+  *record2 = CheckHashRecord(record2->stand(BLACK), record2->stand(WHITE));
+  *record3 = CheckHashRecord(record3->stand(BLACK), record3->stand(WHITE));
   record->proofDisproof = record2->proofDisproof = record3->proofDisproof
     = normalPdp;
   record->sameBoards = record2->sameBoards = record->sameBoards
     = same_boards;
   
-  record->setProofPieces(record->whiteStand());
+  record->setProofPieces(record->stand(WHITE));
   record->propagateCheckmate<WHITE>(Checkmate);
   CPPUNIT_ASSERT_EQUAL(Checkmate, record->proofDisproof);
   CPPUNIT_ASSERT_EQUAL(Checkmate, record2->proofDisproof);

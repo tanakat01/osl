@@ -22,7 +22,7 @@ namespace osl
        */
       static 
       void addMonopolizedPieces(const SimpleState& state, Player player,
-				PieceStand& out)
+				const PieceStand max, PieceStand& out)
       {
 	const Player opponent = alt(player);
 	for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
@@ -31,7 +31,8 @@ namespace osl
 	  if ((! state.hasPieceInStand(opponent, ptype))
 	      && (state.hasPieceInStand(player, ptype)))
 	  {
-	      out.tryAdd(ptype);
+	    if (out.get(ptype) < max.get(ptype))
+	      out.add(ptype);
 	  }
 	}
       }

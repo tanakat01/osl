@@ -414,7 +414,7 @@ void osl::checkmate::CheckHashRecord::propagateCheckmateRecursive()
   check_assert(final_by_dominance == 0);
   for (SameBoardList::iterator p=sameBoards->begin(); p!=sameBoards->end(); ++p)
   {
-    if (p->blackStand() == black_stand)
+    if (p->stand(BLACK) == black_stand)
       continue;
     const PieceStand& attack_stand 
       = (Attacker == BLACK) ? p->black_stand : p->white_stand;
@@ -446,9 +446,9 @@ void osl::checkmate::CheckHashRecord::propagateNoCheckmateRecursive()
   check_assert(proofDisproof != LoopDetection);
   for (SameBoardList::iterator p=sameBoards->begin(); p!=sameBoards->end(); ++p)
   {
-    if (p->blackStand() == black_stand)
+    if (p->stand(BLACK) == black_stand)
       continue;
-    if (black_stand.template hasMoreThan<Attacker>(p->blackStand()))
+    if (black_stand.template hasMoreThan<Attacker>(p->stand(BLACK)))
     {
 #ifdef CHECKMATE_DEBUG
       ratio.add(getDisproof(p->proofDisproof));

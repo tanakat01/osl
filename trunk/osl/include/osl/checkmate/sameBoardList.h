@@ -42,7 +42,7 @@ namespace osl
       {
 	for (iterator p=begin(); p!=end(); ++p)
 	{
-	  if (p->blackStand() == black_stand)
+	  if (p->stand(BLACK) == black_stand)
 	    return &*p;
 	}
 	return 0; 
@@ -51,7 +51,7 @@ namespace osl
       {
 	for (const_iterator p=begin(); p!=end(); ++p)
 	{
-	  if (p->blackStand() == black_stand)
+	  if (p->stand(BLACK) == black_stand)
 	    return &*p;
 	}
 	return 0; 
@@ -88,9 +88,9 @@ namespace osl
       {
 	for (list_t::const_iterator p=begin(); p!=end(); ++p)
 	{
-	  if (p->blackStand() == black_stand)
+	  if (p->stand(BLACK) == black_stand)
 	    continue;
-	  if (p->blackStand().template hasMoreThan<Attacker>(black_stand))
+	  if (p->stand(BLACK).template hasMoreThan<Attacker>(black_stand))
 	  {
 	    if (p->isVisited)	// わざわざ持駒を少なくした
 	    {
