@@ -274,7 +274,7 @@ namespace hash
     {
       return signatureKey.isPlayerOfTurn(p);
     }
-    Player getTurn() const { return isPlayerOfTurn(BLACK) ? BLACK : WHITE; }
+    Player turn() const { return isPlayerOfTurn(BLACK) ? BLACK : WHITE; }
     /**
      * pieceStandには触らない
      */

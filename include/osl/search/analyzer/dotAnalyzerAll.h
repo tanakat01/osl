@@ -25,8 +25,6 @@ namespace osl
 
 	void analyze(const HashKey& root, int limit) const;
 	void analyzeQuiescence(const HashKey& root) const;
-	void analyze(const HashKey& root, int limit,
-		     const Move *first, const Move *last) const;
       private:
 	/**
 	 * 通常探索のノードを訪問

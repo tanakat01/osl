@@ -5,7 +5,7 @@
 
 #include "osl/search/quiescenceRecord.h"
 #include "osl/search/searchTable.h"
-#include "osl/container/searchMoveSet.h"
+#include "osl/search/searchMoveSet.h"
 #include "osl/eval/evalTraits.h"
 #include "osl/category/categoryFlags.h"
 #include "osl/search/searchMove.h"

@@ -5,7 +5,7 @@
 #include "osl/category/categoryListUtil.tcc"
 #include "osl/category/classify.tcc"
 #include "osl/state/numEffectState.h"
-#include "osl/container/searchMoveSet.h"
+#include "osl/search/searchMoveSet.h"
 
 namespace osl
 {

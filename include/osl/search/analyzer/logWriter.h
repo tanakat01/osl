@@ -28,9 +28,9 @@ namespace osl
 	/**
 	 * @param important ユーザが指定した読筋を指定する場合 true
 	 */
-	virtual void showNode(bool blackTurn, const SimpleHashRecord *record, 
+	virtual void showNode(Player turn, const SimpleHashRecord *record, 
 			      int limit, NodeType type) const = 0;
-	virtual void showNodeQuiescence(bool blackTurn, 
+	virtual void showNodeQuiescence(Player turn, 
 					const SimpleHashRecord *record, 
 					int limit, NodeType type) const = 0;
 	virtual void showArc(const SimpleHashRecord *from,
