@@ -18,7 +18,7 @@ namespace osl
 #ifdef DEBUG
     static int pieceBias;
 #else
-    static const int pieceBias=32;
+    static const int pieceBias=16;
 #endif
     static int composeValue(int val, int valPair)
     {
