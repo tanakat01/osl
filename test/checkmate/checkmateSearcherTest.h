@@ -42,11 +42,15 @@ public:
   void testFilesNoCheck();
   void testLimit();
 private:
+  static CArray<int,2> numSolved;
   template<bool isCheck,bool isDefense>
   void testFile(const std::string& fileName);
 };
 
 static const int total_node_limit = CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT;
+
+template <class Searcher>
+osl::CArray<int,2> CheckmateSearcherTest<Searcher>::numSolved = { 0 };
 
 template <class Searcher>
 void CheckmateSearcherTest<Searcher>::testPawnCheckMate()
@@ -307,8 +311,6 @@ void CheckmateSearcherTest<Searcher>::testLimit()
   }
 }
 
-
-static CArray<int,2> numSolved = { 0 };
 
 template <class Searcher>
 template<bool isCheck,bool isDefense>
