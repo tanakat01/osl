@@ -50,9 +50,9 @@ void idNtesukiTest::test0tesuki()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  NtesukiSearcher<HashEffectState, utility::LegalMoves, utility::NoMoves> searcher (limit, !isShortTest);
+  NtesukiSearcher<HashEffectState, utility::LegalMoves, utility::NoMoves> searcher (hState, limit, !isShortTest);
 
-  const int ntesuki_num = searcher.search<BLACK> (hState);
+  const int ntesuki_num = searcher.searchSlow (hState.getTurn());
   CPPUNIT_ASSERT_EQUAL(ntesuki_num, 0);
 }
 
@@ -72,9 +72,9 @@ void idNtesukiTest::test1tesuki()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  NtesukiSearcher<HashEffectState, utility::LegalMoves, utility::NoMoves> searcher (limit, !isShortTest);
+  NtesukiSearcher<HashEffectState, utility::LegalMoves, utility::NoMoves> searcher (hState, limit, !isShortTest);
 
-  const int ntesuki_num = searcher.search<BLACK> (hState);
+  const int ntesuki_num = searcher.searchSlow (hState.getTurn());
   CPPUNIT_ASSERT_EQUAL(ntesuki_num, 1);
 }
 
@@ -92,9 +92,9 @@ void idNtesukiTest::test3tesuki()
     "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  NtesukiSearcher<HashEffectState, utility::LegalMoves, utility::NoMoves> searcher (limit, !isShortTest);
+  NtesukiSearcher<HashEffectState, utility::LegalMoves, utility::NoMoves> searcher (hState, limit, !isShortTest);
 
-  const int ntesuki_num = searcher.search<BLACK> (hState);
+  const int ntesuki_num = searcher.searchSlow (hState.getTurn());
   CPPUNIT_ASSERT_EQUAL(ntesuki_num, 3);
 }
 
@@ -117,9 +117,9 @@ void idNtesukiTest::test2tesukiWithEscape()
   HashEffectState hState(state);
   NtesukiSearcher<HashEffectState,
     utility::LegalMoves,
-    GenerateEscapeKing> searcher (limit, !isShortTest);
+    GenerateEscapeKing> searcher (hState, limit, !isShortTest);
 
-  const int ntesuki_num = searcher.search<BLACK> (hState);
+  const int ntesuki_num = searcher.searchSlow (hState.getTurn());
   CPPUNIT_ASSERT_EQUAL(ntesuki_num, 3);
 }
 #endif
