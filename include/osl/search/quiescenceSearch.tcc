@@ -25,7 +25,6 @@ namespace osl
     {
       enum { KnightCaptureDepth = 3 };
       enum { EscapeDepthFromRoot = 0, AttackKnightDepthFromRoot = 2 };
-      enum { FirstThreat = 6, SecondThreat = 2 };
     };
 
     template <class QSearch,Player P>
@@ -880,11 +879,11 @@ staticValueWithThreat(eval_t ev, int alpha)
 
   const int o_beta1
     = (EvalTraits<O>::min(base_t::winByCheckmate(O),
-			  static_value - QSearchPrivateTraits::FirstThreat*(static_value - alpha))
+			  static_value - QSearchTraits::FirstThreat*(static_value - alpha))
        - EvalTraits<O>::delta);
   const int o_beta2
     = (EvalTraits<O>::min(base_t::winByCheckmate(O),
-			  static_value - QSearchPrivateTraits::SecondThreat*(static_value - alpha))
+			  static_value - QSearchTraits::SecondThreat*(static_value - alpha))
        - EvalTraits<O>::delta);
 
   int threat1 = static_value;
@@ -935,8 +934,8 @@ staticValueWithThreat(eval_t ev, int alpha)
 finish:
   state.popPass();
 
-  const int result1 = (static_value - (static_value - threat1)/QSearchPrivateTraits::FirstThreat);
-  const int result2 = (static_value - (static_value - threat2)/QSearchPrivateTraits::SecondThreat);
+  const int result1 = (static_value - (static_value - threat1)/QSearchTraits::FirstThreat);
+  const int result2 = (static_value - (static_value - threat2)/QSearchTraits::SecondThreat);
 
   const int result = EvalTraits<O>::max(result1, result2) & (~0x1);
   return result;
