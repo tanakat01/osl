@@ -51,6 +51,7 @@ void PathEncodingTest::testPop()
   const Move m34fu = newMove(newPosition(3,3), newPosition(3,4), PAWN, 
 			     PTYPE_EMPTY, false, WHITE);
   PathEncoding path1, path2;
+  CPPUNIT_ASSERT(path1 == path2);
   path1.pushMove(m76fu);
   CPPUNIT_ASSERT_EQUAL(1, path1.getDepth());
   CPPUNIT_ASSERT(path1 != path2);
