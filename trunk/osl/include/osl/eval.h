@@ -93,6 +93,21 @@ namespace osl{
       else
 	return computeValWithMove<WHITE>(move);
     }
+    /** SOMA なし */
+    int computeValWithMoveWithoutSoma(Move move) const
+    {
+      return getVal() + ev.diffWithMove(*this, move);
+    }
+    /** SOMA の使用を第二引数の型で制御 */
+    template<Player P>
+    int computeValWithMove(Move move, Int2Type<true> useSoma) {
+      return computeValWithMove<P>(move);
+    }
+    /** SOMA の使用を第二引数の型で制御 */
+    template<Player P>
+    int computeValWithMove(Move move, Int2Type<false> useSoma) {
+      return computeValWithMoveWithoutSoma(move);
+    }
     /**
      * 現在の局面の評価値と move 後の局面の差分を返す
      * 実現確率探索用。通常は getValWithMove() - getVal() だが
@@ -110,11 +125,6 @@ namespace osl{
 	return computeDiffAfterMoveForRP<WHITE>(move);
     }
 
-    /** SOMA なし */
-    int computeValWithMoveWithoutSoma(Move move) const
-    {
-      return getVal() + ev.diffWithMove(*this, move);
-    }
   };
 
   // doUndoMoves
