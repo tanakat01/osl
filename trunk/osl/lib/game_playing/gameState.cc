@@ -32,7 +32,7 @@ struct osl::game_playing::GameState::State
 
 osl::game_playing::
 GameState::GameState(const SimpleState& initial_state) 
-  : stack(new State(initial_state))
+  : stack(new State(initial_state)), initial_state(initial_state)
 {
 }
 
