@@ -45,7 +45,6 @@ namespace osl
 	    if (p != guide->twins.end()) // LoopDetection
 	    {
 	      nextGuide = p->move.record;
-	      check_assert(nextGuide);
 	      bestMove = p->move.move;
 	    }
 	  }

@@ -31,6 +31,17 @@ find(const CheckHashRecord *record)
   return end();
 }
 
+osl::checkmate::CheckStack::const_iterator osl::checkmate::CheckStack::
+findCover(Player attacker, const CheckHashRecord *record)
+{
+  for (const_iterator p=begin(); p!=end(); ++p)
+  {
+    if (p->record->blackStand.hasMoreThan(attacker, record->blackStand))
+      return p;			// 盤面が同じことを確認したい
+  }
+  return end();
+}
+
 std::ostream& osl::checkmate::
 operator<<(std::ostream& os, const CheckStack& s)
 {

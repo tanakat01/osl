@@ -85,6 +85,7 @@ proofNoCheckmate(State& state, const PathEncoding& rootPath,
   catch(...)
   {
     std::cerr << "OracleDisprover::proofNoCheckmate confirmation failed\n";
+    check_assert((oracle.guide->dump(), 0));
     throw;
   }
 #endif
