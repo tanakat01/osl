@@ -9,7 +9,7 @@
 #if __GNUG__ >= 3
 #  include <ext/slist>
 #else
-#  error "slist?"
+#  error "do you have slist?"
 #endif
 #include <cassert>
 
