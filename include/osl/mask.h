@@ -37,8 +37,13 @@ namespace osl
   inline int getOne(mask_t &mask){
     assert(mask!=(mask_t)0);
     int num=bsf(mask);
+#if 0
     mask=static_cast<mask_t>(static_cast<mask_int_t>(mask)&
 			     ~(static_cast<mask_int_t>(1)<<num));
+#else
+    mask=static_cast<mask_t>(static_cast<mask_int_t>(mask)&
+			     (static_cast<mask_int_t>(mask)-1));
+#endif
     return num;
   }
   /**
@@ -48,8 +53,13 @@ namespace osl
    */
   inline bool hasMultipleBit(mask_t const &mask){
     assert(mask!=(mask_t)0);
+#if 0
     int num=bsf(mask);
     return mask != static_cast<mask_t>((mask_int_t)1<<num);
+#else
+    return (static_cast<mask_int_t>(mask)&(static_cast<mask_int_t>(mask)-1))
+      !=0;
+#endif
   }
   inline mask_t operator|(mask_t const& l,mask_t const& r){
     return static_cast<mask_t>(static_cast<mask_int_t>(l)|
