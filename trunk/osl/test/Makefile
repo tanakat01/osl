@@ -61,7 +61,7 @@ RECORD_OBJS = csaTest.o recordTest.o kisenTest.o psn.t.o
 MOVE_GENERATOR_OBJS = allMovesTest.o addEffectTest.o captureTest.o \
   escapeMovesTest.o # addEffectWithoutEffectTest.o   
 MOVE_CLASSIFIER_OBJS = checkTest.o kingOpenMoveTest.o safeMoveTest.o
-SEARCH_OBJS = mtdfTest.o \
+SEARCH_OBJS = mtdfTest.o problems.o \
 	mtdfRecorderTest.o simpleHashTableTest.o \
 	mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \
 	mtdfCaptureCheckIDTest.o mtdfdebug.o quiescenceSearch.t.o \
@@ -85,8 +85,8 @@ Q_CATEGORY_OBJS = $(patsubst %.o,category/%.o,$(CATEGORY_OBJS))
 OBJS = testAll.o $(BOARD_OBJS) $(Q_SEARCH_OBJS) $(Q_CATEGORY_OBJS)
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
-mt%Test: mt%Test.o $(OSL_LIB_DIR)/libosl.a testOne.o search/mtdfdebug.o
-	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< search/mtdfdebug.o $(LDFLAGS) $(LOADLIBES) 
+mt%Test: mt%Test.o $(OSL_LIB_DIR)/libosl.a testOne.o search/mtdfdebug.o search/problems.o
+	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< search/mtdfdebug.o search/problems.o $(LDFLAGS) $(LOADLIBES) 
 %Test: %Test.o $(OSL_LIB_DIR)/libosl.a testOne.o
 	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< $(LDFLAGS) $(LOADLIBES) 
 %.t: %.t.o $(OSL_LIB_DIR)/libosl.a testOne.o
