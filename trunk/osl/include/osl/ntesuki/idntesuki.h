@@ -34,15 +34,13 @@ namespace osl
       DualCheckMateSearcher<State ,DominanceTable> searcher;
       int nodeCount;
 
-      typedef
-      enum
+      enum NtesukiResult
 	{
 	  depthLimitReached = 0,
 	  noNtesukiFound = 0,
 	  defenceLimitReached = 2,
 	  ntesukiFound = 4
-	}
-      NtesukiResult;
+	};
 
     public:
       NtesukiSearcher (int nodeLimit, bool verbose)
@@ -69,21 +67,6 @@ namespace osl
 	  {
 	    return depthLimitReached;
 	  }
-
-#if 0
-	HashKey hashKey = state.getHash();
-	map_t::iterator sit = doneStates.find (hashKey);
-	
-	if (sit != doneStates.end ())
-	  {
-	    if (sit->second <= depth)
-	      {
-		return MOVE_INVALID;
-	      }
-	  }
-	
-	doneStates.insert (std::make_pair (hashKey, depth));
-#endif
 
 	/* 自分の玉に利きがある */
 	const Position myKingPosition 
@@ -124,7 +107,7 @@ namespace osl
 		    DoUndoMoveLock doUndoMoveLock (state, moves [j]);
 		    state.changeTurn();
 		    NtesukiResult attackResult =
-		      checkmateOrMove <P> (state, depth + 1, defenceLimit);
+		      checkmateOrMove <P> (state, depth + 1, defenceDepth);
 		    state.changeTurn();
 		    if (ntesukiFound == attackResult)
 		      {
@@ -158,7 +141,7 @@ namespace osl
 		{
 		  DoUndoMoveLock doUndoMoveLock (state, moves [j]);
 		  NtesukiResult defenceResult
-		    = checkmateOrMove <P> (state, depth + 1, defenceDepth + 1);
+		    = checkmateOrMove <P> (state, depth - 1, defenceDepth + 1);
 
 		  if (defenceResult != ntesukiFound)
 		    {
@@ -166,7 +149,7 @@ namespace osl
 		      return defenceResult;
 		    }
 		}
-	      //all attacks succeeded
+	      //all defence failed
 	      state.changeTurn();
 	      return ntesukiFound;
 	    }
