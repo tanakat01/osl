@@ -14,10 +14,6 @@ DEBUG = true
 endif
 
 INCLUDES = -I$(OSL_ADD_INCLUDE_DIR)
-# INCLUDES =  -I/usr/local/lib/glib/include -I/usr/lib/glib/include -I/usr/include/gtk-1.2/ -I/usr/include/glib-1.2/
-L_FLAGS =  -L/usr/X11R6/lib
-# L_POSTFLAGS = -lpthread -lgtk -lgdk -lglib -lXext -lX11 -lm -lgmodule -ldl
-L_POSTFLAGS = -lm 
 
 ifeq ($(CXX),icc)
 INCLUDES += -I/usr/local/include
@@ -26,25 +22,24 @@ CXXOPTFLAGS = -O
 PROF = -w1 $(CXXOPTFLAGS)  -DDEBUG
 else
 CXXOPTFLAGS = -O3
-PROF = -w1 $(CXXOPTFLAGS) -ipo_c -ipo_obj -unroll8 -DNDEBUG #-wp_ipo -prof_use
+PROF = -w1 $(CXXOPTFLAGS) -ipo_c -ipo_obj -unroll8 -DNDEBUG
+#-wp_ipo -prof_use
 endif
-L_FLAGS +=  -L/opt/intel/compiler70/ia32/lib
 else
 ifdef DEBUG
 CXXOPTFLAGS = -O0
-PROF = -pipe -Wall $(CXXOPTFLAGS) -march=athlon -g -DDEBUG # -Wno-non-template-friend
+PROF = -pipe -Wall $(CXXOPTFLAGS) -march=athlon -g -DDEBUG
 else
 CXXOPTFLAGS = -O2 -frename-registers -funroll-loops 
 PROF = -pipe -Wall $(CXXOPTFLAGS) -march=athlon -fomit-frame-pointer -finline-limit=2000 -DNDEBUG
 #-finline-limit=600
-# PROF = -Wall -Wno-non-template-friend -O6 -march=athlon -fomit-frame-pointer -freg-struct-return -DNDEBUG
-# PROF = -Wall -Wno-non-template-friend -O3 -finline-limit=9600 -DNDEBUG
+# PROF = -Wall -O6 -march=athlon -fomit-frame-pointer -freg-struct-return -DNDEBUG
+# PROF = -Wall -O3 -finline-limit=9600 -DNDEBUG
 endif
-L_FLAGS =  -L/usr/local/lib
 endif
 
 ifdef PROFILE
-PROF = -Wall -Wno-non-template-friend -O6 -march=athlon -finline-limit=600 -DNDEBUG -pg
+PROF = -Wall -O6 -march=athlon -finline-limit=600 -DNDEBUG -pg
 endif
 CXXFLAGS =  $(PROF) $(INCLUDES)
 
