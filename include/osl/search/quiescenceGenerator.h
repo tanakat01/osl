@@ -263,31 +263,31 @@ attackKnightWithPawn(const NumEffectState& state, MoveVector& moves)
   assert(moves.empty());
   using namespace move_action;
 
-  bool has_pawn = state.hasPieceOnStand<P, PAWN>();
-  for (int i = 0; i < 40; i++)
+  const bool has_pawn = state.hasPieceOnStand<P, PAWN>();
+  for (int i = PtypeTraits<KNIGHT>::indexMin;
+       i < PtypeTraits<KNIGHT>::indexLimit; ++i)
   {
-    Piece p = state.getPieceOf(i);
+    const Piece p = state.getPieceOf(i);
     if (p.isOnBoard() && p.ptype() == KNIGHT && p.owner() == alt(P))
     {
-      Position head = (Board_Table.nextPosition(P, p.position(), D));
+      const Position head = (Board_Table.nextPosition(P, p.position(), D));
       // ただの歩を許すかどうか...
       if (state.getPieceAt(head).isEmpty()
 	  && state.countEffect(alt(P), head) <= state.countEffect(P, head))
       {
-	Position origin = (Board_Table.nextPosition(P, head, D));
-	Piece candidate = state.getPieceAt(origin);
-	Move move = Move::INVALID();
-	if (candidate.ptype() == PAWN && candidate.owner() == P)
+	if (! head.canPromote<P>()) // 成りはすでに生成されているはず
 	{
-	  // 成りはすでに生成されているはず
-	  move = Move(origin, head, PAWN, PTYPE_EMPTY, false, P);
+	  const Position origin = (Board_Table.nextPosition(P, head, D));
+	  const Piece candidate = state.getPieceAt(origin);
+	  if (candidate.ptype() == PAWN && candidate.owner() == P)
+	  {
+	    const Move move(origin, head, PAWN, PTYPE_EMPTY, false, P);
+	    moves.push_back(move);
+	  }
 	}
-	else if (has_pawn && !state.template isPawnMaskSet<P>(head.x()))
+	if (has_pawn && !state.template isPawnMaskSet<P>(head.x()))
 	{
-	  move = Move(head, PAWN, P);
-	}
-	if (!move.isInvalid() && !ShouldPromoteCut::canIgnoreAndNotDrop<P>(move))
-	{
+	  const Move move(head, PAWN, P);
 	  moves.push_back(move);
 	}
       }

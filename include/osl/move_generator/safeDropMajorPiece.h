@@ -14,8 +14,8 @@ namespace osl
       template <class State, class Action>
       static void generate(const State& state, Action& action)
       {
-	const bool has_bishop = state.hasPieceOnStand(P, BISHOP);
-	const bool has_rook = state.hasPieceOnStand(P, ROOK);
+	const bool has_bishop = state.template hasPieceOnStand<P,BISHOP>();
+	const bool has_rook = state.template hasPieceOnStand<P,ROOK>();
 
 	if (!(has_rook || has_bishop))
 	  return;

@@ -596,6 +596,17 @@ searchMain(QuiescenceRecord *record,
 	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
       return cur_val;
   }
+  if ((depthFromRoot() < 2 /*QSearchTraits::AttackKinghtDepth*/)
+      && (! isRecorded<has_record,QuiescenceFlags::Flags>
+	  (record, QuiescenceFlags::KNIGHT_ATTACK)))
+  {
+    moves.clear();
+    QuiescenceGenerator<P>::attackKnightWithPawn(state.state(), moves);
+    recordGeneration<has_record>(record, QuiescenceFlags::KNIGHT_ATTACK, moves);
+    if (examineMoves<P,has_record,true,KNIGHT_ATTACK>
+       (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+      return cur_val;
+  }
   // cut しなかった
   assert(EvalTraits<P>::betterThan(beta, cur_val));
 #ifndef DONT_USE_CHECKMATE
