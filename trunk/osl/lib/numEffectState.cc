@@ -1,6 +1,7 @@
 /* numEffectState.cc
  */
 #include "osl/numEffectState.h"
+#include "osl/numSimpleEffect.tcc"
 
 namespace osl
 {
