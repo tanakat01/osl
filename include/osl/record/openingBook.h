@@ -22,6 +22,16 @@ namespace osl
      * StateとOBMoveを保持する
      * Stateはvector<OBMove>と黒から見たwinCount, loseCountを保持する
      * OBMoveはMoveとそのMoveを採用した時のStateのindex
+     * ファイル形式
+     * state数 - 4byte
+     * State - 16byte * state数
+     *   + OBMoveの開始index
+     *   + OBMoveの数 
+     *   + 黒のwinCount
+     *   + 白のwinCount
+     * OBMove - 8byte * OBMove数
+     *   + Move (4byte)
+     *   + Stateのindex
      */
     class OpeningBook
     {
