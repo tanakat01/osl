@@ -14,6 +14,15 @@ namespace osl
     MoveLogProb() : move(MOVE_INVALID), logProb(0) {}
 
     void setLogProb(int l)  { logProb=l; }
+    /** 
+     * logProb を数字上最低 l にする
+     * 確率でいうと，高すぎる確率の場合，l に補正する
+     */
+    void setLogProbAtLeast(int l)  
+    { 
+      if (logProb < l)
+	setLogProb(l);
+    }
 
     Move getMove()const{ return move; }
     int getLogProb()const{ return logProb; }
@@ -25,3 +34,7 @@ namespace osl
 
 
 #endif /* _MOVELOGPROB_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
