@@ -77,8 +77,7 @@ OpeningBookConverter::write(const char* filename)
 void
 OpeningBookConverter::writeInNewFormat(std::ofstream& ofs)
 {
-  osl::vector<int> weights;
-  weights.reserve(moves.size());
+  int weights[moves.size()];
   writeInt(ofs, 1);		// version number
   writeInt(ofs, states.size());
   writeInt(ofs, moves.size());
@@ -96,11 +95,13 @@ OpeningBookConverter::writeInNewFormat(std::ofstream& ofs)
       const osl::record::opening::OBMove& move = moves[i + it->getOBMoveIndex()];
       const OBState& state = states[move.getStateIndex()];
       if (osl::getPlayer(move.getMove()) == osl::BLACK)
-	raw_weight[i] = ((double) state.getBlackWinCount()
-			 / state.getWhiteWinCount());
+	raw_weight.push_back((double) state.getBlackWinCount()
+			     / (state.getBlackWinCount() +
+				state.getWhiteWinCount()));
       else
-	raw_weight[i] = ((double) state.getWhiteWinCount()
-			 / state.getBlackWinCount());
+	raw_weight.push_back((double) state.getWhiteWinCount()
+			     / (state.getBlackWinCount() +
+				state.getWhiteWinCount()));
 
       total_weight += raw_weight[i];
     }
