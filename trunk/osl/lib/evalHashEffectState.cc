@@ -15,10 +15,14 @@ namespace osl
   template DoUndoMoveLock::DoUndoMoveLock(EvalState<HashEffectState,PieceEval>&,
 					  Move);
 
-  template int PieceEval::computeDiffAfterMoveForRPAbs<NumEffectState, BLACK>
+  template int PieceEval::computeDiffAfterMove<NumEffectState, BLACK>
   (const NumEffectState&, Move);
-  template int PieceEval::computeDiffAfterMoveForRPAbs<NumEffectState, WHITE>
+  template int PieceEval::computeDiffAfterMove<NumEffectState, WHITE>
   (const NumEffectState&, Move);
+  template int PieceEval::computeDiffAfterTakeBack<NumEffectState, BLACK>
+  (const NumEffectState&, Position);
+  template int PieceEval::computeDiffAfterTakeBack<NumEffectState, WHITE>
+  (const NumEffectState&, Position);
 }
 
 /* ------------------------------------------------------------------------- */

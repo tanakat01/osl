@@ -50,7 +50,7 @@ struct osl::category::EscapeCommon::Generator
       for (size_t i=0; i<moves.size(); ++i)
       {
 	const int diff = PieceEval::
-	  computeDiffAfterMoveForRP(*state, state->getTurn(), moves[i]);
+	  computeDiffAfterMoveForRP(*state, moves[i]);
 	const size_t index = table->getIndex(getPtype(attacker), diff);
 	const int prob = (*table)[index];
 	if (prob <= limit)
@@ -128,7 +128,7 @@ struct osl::category::ImmediateEscape::PositionAction
       for (size_t i=0; i<moves.size(); ++i)
       {
 	const int diff = PieceEval::
-	  computeDiffAfterMoveForRP(*state, state->getTurn(), moves[i]);
+	  computeDiffAfterMoveForRP(*state, moves[i]);
 	const size_t index = 
 	  probTable.getIndex(getPtype(p), getPtype(attacker), diff);
 	const int prob = probTable[index];

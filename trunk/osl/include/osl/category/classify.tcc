@@ -27,7 +27,7 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
     // 例えば，drop moveではCaptureやPromoteはないなど
     const int max = env.limit+1;
     const int diff = PieceEval::
-      computeDiffAfterMoveForRP(*env.state, env.state->getTurn(), *p);
+      computeDiffAfterMoveForRP(*env.state, *p);
     const int prob = getMinProb(SubCategories(), env, *p, diff, max);
     assert(prob);
     if (prob < max)

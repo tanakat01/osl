@@ -45,7 +45,7 @@ BOARD_OBJS = generateAllMovesTest.o generateAddEffectMovesTest.o \
 	mtdfRecorderTest.o simpleHashTableTest.o tableUtilTest.o \
 	kanjiPrintTest.o fixedCapacityVectorTest.o compositEvalTest.o  \
 	generateCaptureMovesTest.o piecePairEvalTest.o \
-	evalTest.o bitSimpleStateTest.o bitXmaskTest.o hashTest.o \
+	evalTest.o pieceEval.t.o bitSimpleStateTest.o bitXmaskTest.o hashTest.o \
 	csaTest.o directionTest.o effectTest.o fixedProbabilityMovesTest.o \
 	kisenTest.o recordTest.o carray2dTest.o moveMapTest.o pieceStandTest.o \
 	boardBitMaskTest.o progress.t.o \

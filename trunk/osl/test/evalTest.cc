@@ -22,7 +22,7 @@ class evalTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE_END();
 private:
   osl::BitSimpleState state;
- public:
+public:
   void setUp();
   void testBug();
   void testShow();

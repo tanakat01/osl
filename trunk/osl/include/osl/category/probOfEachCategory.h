@@ -36,7 +36,7 @@ namespace osl
 	: env(e), target(t), function(f)
       {
 	pieceValue = PieceEval::
-	  computeDiffAfterMoveForRP(*env.state, env.state->getTurn(), t);
+	  computeDiffAfterMoveForRP(*env.state, t);
       }
       template <typename Head, typename Tail>
       void analyze(CategoryList<Head, Tail>)
