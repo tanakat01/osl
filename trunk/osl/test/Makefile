@@ -51,7 +51,7 @@ BOARD_OBJS = boardTest.o ptypeTest.o maskTest.o \
 	$(patsubst %.o,move_classifier/%.o,$(MOVE_CLASSIFIER_OBJS)) \
 	$(patsubst %.o,move_order/%.o,$(MOVE_ORDER_OBJS)) \
 	move_action/safeFilter.t.o \
-	$(patsubst %.o,utility/%.o,$(UTILITY_OBJS))
+	$(patsubst %.o,utility/%.o,$(UTILITY_OBJS)) 
 RECORD_OBJS = csaTest.o recordTest.o kisenTest.o psn.t.o
 MOVE_GENERATOR_OBJS = allMovesTest.o addEffectTest.o captureTest.o \
   escapeMovesTest.o promoteTest.o # addEffectWithoutEffectTest.o   
@@ -80,16 +80,20 @@ CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
 NTESUKI_OBJS = idNtesukiResult.t.o idNtesukiRecord.t.o idNtesukiTable.t.o \
         pdNtesukiResult.t.o pdNtesukiRecord.t.o pdNtesukiTable.t.o \
 	idntesuki.t.o dfpnntesuki.t.o dfpnntesukiNopass.t.o ntesukiMoveGenerator.t.o
+GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o gnuShogiClient.t.o
+
 # hashBoardEffectCheckmate.t.o
 CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
 	standardMoveGenerator.t.o defense.t.o
 OPENING_OBJS = openingBookTest.o
 
 MISC_OBJS = alarm.t.o
+
 # qualified objects
 Q_SEARCH_OBJS = $(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
 	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
-	$(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS))
+	$(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS)) \
+	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS))
 Q_CATEGORY_OBJS = $(patsubst %.o,category/%.o,$(CATEGORY_OBJS))
 
 TEST_OBJS = $(BOARD_OBJS) $(Q_SEARCH_OBJS) $(Q_CATEGORY_OBJS) $(OPENING_OBJS) $(MISC_OBJS)

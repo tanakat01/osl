@@ -1,0 +1,34 @@
+/* bookPlayer.h
+ */
+#ifndef GAME_PLAYING_BOOKPLAYER_H
+#define GAME_PLAYING_BOOKPLAYER_H
+
+#include "osl/game_playing/computerPlayer.h"
+
+namespace osl
+{
+  namespace game_playing
+  {
+    class OpeningBookTracer;
+    class BookPlayer : public ComputerPlayer
+    {
+      boost::scoped_ptr<OpeningBookTracer> book;
+      boost::scoped_ptr<ComputerPlayer> searcher;
+    public:
+      /** 所有権移転: new したものを渡すこと */
+      BookPlayer(OpeningBookTracer*, ComputerPlayer*);
+      ~BookPlayer();
+      void pushMove(Move m);
+      void popMove();
+      const Move selectBestMove(const GameState&);
+    };
+
+  } // namespace game_playing
+} // namespace osl
+
+
+#endif /* GAME_PLAYING_BOOKPLAYER_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

@@ -21,14 +21,14 @@ CsaLogger::init(const char *black, const char *white,
 {
   output << "N+" << black << std::endl
 	 << "N-" << white << std::endl;
-  output << state;
+  output << state << std::flush;
 }
 
 void osl::game_playing::
 CsaLogger::pushMove(const Move& move, int seconds)
 {
   csaShow(output, move);
-  output << std::endl << "T" << seconds << std::endl;
+  output << std::endl << "T" << seconds << std::endl << std::flush;
 }
 
 void osl::game_playing::
@@ -40,13 +40,37 @@ CsaLogger::popMove()
 void osl::game_playing::
 CsaLogger::writeLine(const char *line)
 {
-  output << line << std::endl;
+  output << line << std::endl << std::flush;
 }
 
 void osl::game_playing::
 CsaLogger::writeComment(const char *comment)
 {
-  output << "'" << comment << std::endl;
+  output << "'" << comment << std::endl << std::flush;
+}
+
+void osl::game_playing::
+CsaLogger::resign()
+{
+  output << "%TORYO" << std::endl << std::flush;
+}
+
+void osl::game_playing::
+CsaLogger::inputError()
+{
+  output << "'input error" << std::endl << std::flush;
+}
+
+void osl::game_playing::
+CsaLogger::breakGame()
+{
+  output << "%CHUDAN" << std::endl << std::flush;
+}
+
+void osl::game_playing::
+CsaLogger::endByRepetition()
+{
+  output << "%SENNICHITE" << std::endl << std::flush;
 }
 
 /* ------------------------------------------------------------------------- */

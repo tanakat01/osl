@@ -4,7 +4,6 @@
 #define _OPENINGBOOKTRACER_H
 
 #include "osl/move.h"
-#include "osl/stl/stack.h"
 
 namespace osl
 {
@@ -23,7 +22,7 @@ namespace osl
        * 良い手を探す．状態は更新しない．
        * @return 定跡をはずれたら Move::PASS()
        */
-      virtual Move selectMove() const=0;
+      virtual const Move selectMove() const=0;
       virtual bool isOutOfBook() const=0;
       /**
        * 一手前の状態に戻す
