@@ -78,7 +78,7 @@ SEARCH_OBJS = killerMoveTable.o searchRecorder.o \
 	simpleHashTable.o  quiescenceSearch.o validMove.o timeControl.o \
 	analyzer/dotAnalyzer.o analyzer/tableAnalyzer.o analyzer/recordSet.o \
 	analyzer/dotAnalyzerAll.o analyzer/dotAnalyzerProof.o \
-	analyzer/dotWriter.o analyzer/logWriter.o
+	analyzer/dotWriter.o analyzer/logWriter.o mtdf.o
 CHECKMATE_OBJS = dualCheckMateSearcher.o \
 	simpleCheckHashTable.o arrayCheckHashTable.o \
 	checkmateSearcher.o checkMateRecorder.o checkMove.o oracleDisprover.o \

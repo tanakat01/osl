@@ -1,5 +1,9 @@
 #include "osl/move_generator/allMoves.h"
+#ifdef __APPLE__
+#include "osl/move_generator/capture.tcc"
+#else
 #include "osl/move_generator/capture.h"
+#endif
 #include "osl/move_action/store.h"
 #include "osl/record/record.h"
 #include "osl/record/csaString.h"
@@ -64,7 +68,7 @@ void generateCaptureMovesTest::testMove(SimpleState& state)
 
   MoveVector moves;
   Store store(moves);
-  Capture<BLACK>::generate(eState,newPosition(6,4),store);
+  GenerateCapture::generate(BLACK,eState,newPosition(6,4),store);
   moves.unique();
   CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(6,1),newPosition(6,4),PROOK,PAWN,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));

@@ -1,5 +1,5 @@
 #include "osl/move_generator/addEffect.h"
-#ifdef __APPLE_CC__
+#ifdef __APPLE__
 /* MacOSX ld bug? */
 #include "osl/move_generator/addEffect.tcc"
 #include "osl/move_generator/open.tcc"

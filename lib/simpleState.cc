@@ -20,7 +20,14 @@ namespace osl
   hasEffectNotBy<BLACK>(Piece, Position) const;
   template bool SimpleState:: 
   hasEffectNotBy<WHITE>(Piece, Position) const;
-
+  template Piece SimpleState::
+  hasEffectPiece<BLACK>(Position) const;
+  template Piece SimpleState::
+  hasEffectPiece<WHITE>(Position) const;
+  template bool SimpleState::
+  isAlmostValidMove<false>(Move) const;
+  template bool SimpleState::
+  isAlmostValidMove<true>(Move) const;
   /**
    * あらかじめ登録したPositionと一致する場合はemptyと見なす functor
    */

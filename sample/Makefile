@@ -38,7 +38,11 @@ ifdef RELEASE
 OTHERFLAGS += -DNDEBUG
 endif
 endif
+ifdef MACOSX
+LDFLAGS +=  -L$(CXX_HOME)/lib
+else
 LDFLAGS +=  -L$(CXX_HOME)/lib -Wl,-rpath,$(CXX_HOME)/lib
+endif
 endif
 
 LDFLAGS += $(PROF)

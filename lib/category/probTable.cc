@@ -5,6 +5,10 @@
 
 template class osl::category::ProbTable<172>;
 template class osl::category::ProbTable<1>;
+#ifdef __APPLE__
+template class osl::category::ProbTable<86>;
+template class osl::category::ProbTable<44032>;
+#endif
 
 osl::category::PieceValueTable::
 PieceValueTable(const char *home, const char *name)

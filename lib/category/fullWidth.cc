@@ -2,6 +2,10 @@
  */
 
 #include "osl/category/fullWidth.h"
+#ifdef __APPLE__
+#include "osl/category/categoryListUtil.h"
+#include "osl/category/categoryListUtil.tcc"
+#endif
 #include "osl/search/realizationProbability.h"
 #include "osl/move_generator/escape.h"
 #include "osl/move_generator/allMoves.h"
@@ -14,6 +18,9 @@ namespace osl
   {
     const FixedValueTable 
     FullWidth::probTable(search::FullWidthMoveProbability::defaultProb);
+#ifdef __APPLE__
+    template void CategoryListUtil::generate<FullWidth>(CategoryEnv const&, MoveLogProbVector&);
+#endif
   }
 }
 

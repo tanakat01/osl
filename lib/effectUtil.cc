@@ -16,6 +16,12 @@ namespace osl
   EffectUtil::showEffect(const NumEffectState&, Position, std::ostream&);
   template Piece
   EffectUtil::safeCaptureNotByKing(Player, const NumEffectState&, Position);
+#ifdef __APPLE__
+  template Piece 
+  EffectUtil::safeCaptureNotByKing<BLACK, NumEffectState>(NumEffectState const&, Position, Piece);
+  template Piece 
+  EffectUtil::safeCaptureNotByKing<WHITE, NumEffectState>(NumEffectState const&, Position, Piece);
+#endif
 }
 
 struct osl::EffectUtil::SelectMostValuable
