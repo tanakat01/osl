@@ -29,10 +29,9 @@ namespace osl
   template <Player P,class State>
   void RecursiveDoUndoMove<P,State>::operator()(Position lastTo)
   {
-    CPPUNIT_ASSERT((getTo(*cur) == lastTo)
-		   || (std::cerr << state, 0));
-    CPPUNIT_ASSERT(state.isConsistent(true)
-		   || (std::cerr << state << "index=" << depth << ",move=" << *cur << "\n",0));
+    CPPUNIT_ASSERT_EQUAL(getTo(*cur), lastTo);
+    CPPUNIT_ASSERT(state.isConsistent(true));
+
     State backupState(state);
     if(++cur==last) 
       return;
@@ -42,7 +41,7 @@ namespace osl
     ApplyMove<PlayerTraits<P>::opponent>::doUndoMove
       (state, *cur,nextCall);
     CPPUNIT_ASSERT(state.isConsistent(true));
-    CPPUNIT_ASSERT(state == backupState);
+    CPPUNIT_ASSERT_EQUAL(state, backupState);
   }
 
 } // namespace osl
