@@ -196,8 +196,14 @@ examineAll(HashEffectState& state, const MoveVector& moves,
 	csaShow(os, p->getMove());
 	os << " "; // << p->getLogProb() << " ";
       }
+      else if (p->getMove() < SearchTable::CheckMateSpecialDepth)
+      {
+	os << "*";		// 取り合い
+      }
       else
+      {
 	os << "CHECKMATE";
+      }
     }
     os << "\n";
   }
