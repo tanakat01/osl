@@ -2,7 +2,7 @@
  */
 #ifndef _CHECKMATE_FIXED_DEPTH_SERCHER_TCC
 #define _CHECKMATE_FIXED_DEPTH_SERCHER_TCC
-#include "osl/state/simpleState.tcc"
+#include "osl/state/numEffectState.h"
 #include "osl/container/moveVector.h"
 #include "osl/move_action/store.h"
 #include "osl/move_action/count.h"
@@ -39,7 +39,7 @@ namespace osl
 
     template <Player P>
     ProofDisproof 
-    FixedDepthSearcher::hasCheckmateMove(int depth)
+    FixedDepthSearcher::hasCheckmateMove(int depth,Move& best_move)
     {
       if (depth==0)
 	{
@@ -58,7 +58,6 @@ namespace osl
 	    = state.template getKingPosition<PlayerTraits<P>::opponent>();
 	  MoveVector moves;
 	  move_action::Store store(moves);
-	  //	  move_action::SafeFilter<P,SimpleState,move_action::Store> safe(state,store);
 	  move_generator::AddEffect<P,true>::generate
 	    (state,targetKing,store);
 	  if (moves.size()==0)
@@ -70,7 +69,10 @@ namespace osl
 	  ApplyMove<P>::doUndoMove(state,moves[0],helper);
 	  //	  pdp=helper.pdp;
 	  int minProof=pdp.proof();
-	  if (minProof==0) {return ProofDisproof::Checkmate();}
+	  if (minProof==0) {
+	    best_move=moves[0];
+	    return ProofDisproof::Checkmate();
+	  }
 	  int sumDisproof=pdp.disproof();
 	  for(size_t i=1;i<moves.size();i++){
 	    helper.move=moves[i];
@@ -79,7 +81,10 @@ namespace osl
 	    //	std::cerr << moves[i] << "," << pdp << std::endl;
 	    int proof=pdp.proof();
 	    if (proof<minProof){
-	      if (proof==0) return ProofDisproof::Checkmate();
+	      if (proof==0){
+		best_move=moves[i];
+		return ProofDisproof::Checkmate();
+	      }
 	      minProof=proof;
 	    }
 	    sumDisproof+=pdp.disproof();
@@ -102,7 +107,8 @@ namespace osl
       }
       void operator()(Position p)
       {
-	pdp=searcher.hasCheckmateMove<P>(depth-1);
+	Move dummy;
+	pdp=searcher.hasCheckmateMove<P>(depth-1,dummy);
 	//	std::cerr << state << std::endl << pdp << std::endl;
       }
     };
@@ -124,16 +130,6 @@ namespace osl
 	  const Position targetKing
 	    = state.template getKingPosition<PlayerTraits<P>::opponent>();
 	  assert(state.hasEffectBy<P>(targetKing));
-#if 0
-	  move_action::Count moveCount;
-	  move_generator::Escape<PlayerTraits<P>::opponent,SimpleState,move_action::Count>::generateKingEscape(state,lastMove,moveCount);
-	  if (moveCount.count==0){
-	    if (lastMove.isDrop() && lastMove.ptype()==PAWN)
-	      return ProofDisproof::PawnCheckmate();
-	    return ProofDisproof::NoEscape();
-	  }
-	  return ProofDisproof(moveCount.count,1);
-#else
 	  effect::Liberty8<PlayerTraits<P>::opponent> libertyKing(state,targetKing);
 	  int c=libertyKing.count();
 	  if (c>0){
@@ -145,10 +141,10 @@ namespace osl
 	  state.template lastMoveIsCheck<PlayerTraits<P>::opponent>(lastMove,attackerPiece);
 	  move_action::Count moveCount;
 	  Position attackFrom=attackerPiece.position();
-	  typedef move_action::NotKingOpenFilter<PlayerTraits<P>::opponent,SimpleState,move_action::Count> safe_filter_t;
+	  typedef move_action::NotKingOpenFilter<PlayerTraits<P>::opponent,NumEffectState,move_action::Count> safe_filter_t;
 
 	  safe_filter_t safe_action(state,moveCount);
-	  typedef move_generator::Escape<PlayerTraits<P>::opponent,SimpleState,move_action::Count> escape_t;
+	  typedef move_generator::Escape<PlayerTraits<P>::opponent,NumEffectState,move_action::Count> escape_t;
 	  escape_t::generateCaptureKing( state,p, attackFrom, safe_action );
 
 	  escape_t::generateBlockingKing(state,p,attackFrom,moveCount,safe_action);
@@ -160,7 +156,6 @@ namespace osl
 	  }
 	  //	  std::cerr << "(" << moveCount.count << "," << "1)" << std::endl;
 	  return ProofDisproof(moveCount.count,1);
-#endif
 	}
       else{
 	addCount();
@@ -185,7 +180,7 @@ namespace osl
 	assert(state.hasEffectBy<P>(targetKing));
 	MoveVector moves;
 	move_action::Store store(moves);
-	move_generator::Escape<PlayerTraits<P>::opponent,SimpleState,move_action::Store>::generateKingEscape(state,lastMove,store);
+	move_generator::Escape<PlayerTraits<P>::opponent,NumEffectState,move_action::Store>::generateKingEscape(state,lastMove,store);
 	if (moves.size()==0){
 	  if (lastMove.isDrop() && lastMove.ptype()==PAWN)
 	    return ProofDisproof::PawnCheckmate();

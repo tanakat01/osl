@@ -35,9 +35,9 @@ namespace effect
 
   static void setBetweenMask(BoardBitMask& mask,Position from,Position to,
 			     Ptype ptype){
-    const Offset offset=
-      Ptype_Table.getEffect(newPtypeO(BLACK,ptype),Offset32(to,from)).offset();
-    if(offset.zero()) return;
+    const EffectContent effect=Ptype_Table.getEffect(newPtypeO(BLACK,ptype),Offset32(to,from));
+    if(!effect.hasBlockableEffect()) return;
+    const Offset offset=effect.offset();
     mask.clearAll();
     for(Position pos=from+offset;pos!=to;pos+=offset){
       mask.setBit(pos);

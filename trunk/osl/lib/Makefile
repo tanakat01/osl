@@ -85,7 +85,8 @@ OBJS = 	\
 	misc/alarm.o
 
 MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \
-	pieceOnBoard.o capture.o promote.o addEffectTable.o legalMoves.o 
+	pieceOnBoard.o capture.o promote.o addEffectTable.o legalMoves.o \
+	addEffect8.o addEffect8Table.o
 MOVE_CLASSIFIER_OBJS = check.o safeMove.o kingOpenMove.o canAttackInNMoves.o \
 	blockLongEffect.o
 RECORD_OBJS = record.o csa.o csaString.o kisen.o opening/openingBook.o psn.o \
@@ -114,7 +115,7 @@ CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	analyzer/proofTreeDepth.o \
 	h_estimator/slowEval.o h_estimator/nearKing24.o h_estimator/nearKing24Squared.o h_estimator/effectKing24.o  \
 	h_seed/features.o h_seed/nearKing24.o h_seed/seedMap.o \
-	h_seed/effectKing24.o
+	h_seed/effectKing24.o # immediateCheckmate.o
 NTESUKI_OBJS = pdNtesukiRecord.o pdNtesukiTable.o ntesukiMoveGenerator.o \
 	dumpPdNtesukiTable.o dfpnNtesuki.o ntesukiCheckmateReason.o ntesukiSimulationSearcher.o
 #idNtesukiResult.o idNtesukiRecord.o idNtesukiTable.o 
