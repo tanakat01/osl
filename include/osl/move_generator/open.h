@@ -101,12 +101,9 @@ namespace osl
 	default: assert(0);
 	}
       }
-      static void generateOpenAttack(Player pl,const State& state,Position from,Piece p,Action& action,Position to,Direction dir){
-	if(pl==BLACK)
-	  generateOpenAttack<BLACK>(state,from,p,action,to,dir);
-	else
-	  generateOpenAttack<WHITE>(state,from,p,action,to,dir);
-      }
+      static void 
+      generateOpenAttack(Player pl,const State& state,Position from,Piece p,
+			 Action& action,Position to,Direction dir);
     };
   } // namespace move_generator
 } // namespace osl
