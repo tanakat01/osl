@@ -68,6 +68,21 @@ void nextMoves(State& state,int level){
   }
 }
 
+template<Player P>
+void nextMovesLock(BitSimpleState& state,int level){
+  if(level>maxLevel) 
+    return;
+  MoveVector moves;
+  StoreMoveAction action(moves);
+  GenerateAllMoves<BitSimpleState,StoreMoveAction>::generateMoves(P,state,action);
+  size_t size=moves.size();
+  for(size_t i=0;i<size;i++){
+    moveCount++;
+    DoUndoMoveLock lock(state, moves[i]);
+    nextMovesLock<PlayerTraits<P>::opponent>(state, level+1);
+  }
+}
+
 template<Player P,typename State,bool isMoveEval>
 void nextMovesDirect(State& state,int level);
 
@@ -211,6 +226,7 @@ int main(int argc,char **argv){
   maxLevel=level;
   moveCount=0;
   putCount=0;
+#ifndef SIMPLE_STATE_ONLY
   if(evalMoveMode){
     std::cerr << evalMode << std::endl;
     NumEffectState neState(state);
@@ -265,7 +281,9 @@ int main(int argc,char **argv){
       nextMoves<BLACK,NumEffectState,false>(neState,0);
     }
   }
-  else if(directMode){
+  else
+#endif /* SIMPLE_STATE_ONLY */
+  if(directMode){
     std::cerr << "directMode" << std::endl;
     if (lockMode)
     {
@@ -277,8 +295,17 @@ int main(int argc,char **argv){
       nextMovesDirect<BLACK,BitSimpleState,false>(state,0);
     }
   }
-  else{
-    nextMoves<BLACK,BitSimpleState,false>(state,0);
+  else
+  {
+    if (lockMode)
+    {
+      std::cerr << "lockMode" << std::endl;
+      nextMovesLock<BLACK>(state,0);
+    }
+    else
+    {
+      nextMoves<BLACK,BitSimpleState,false>(state,0);
+    }
   }
   std::cerr << "maxLevel=" << maxLevel << ",moveCount=" << moveCount <<
     ",putCount=" << putCount << std::endl;
