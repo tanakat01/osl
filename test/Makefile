@@ -8,7 +8,7 @@ else
 DEBUG = true
 endif
 
-LOADLIBES = -losl -lcppunit -lm  -ldl
+LOADLIBES = -losl -lcppunit -lm
 
 ifeq ($(CXX),icc)
 ifdef DEBUG
