@@ -35,6 +35,7 @@ namespace osl
 	return insertNoCheck(SearchMove(move));
       }
       bool isValidAll() const;
+      void dump() const;
     };
 
   } // namespace search

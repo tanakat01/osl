@@ -117,6 +117,7 @@ namespace osl
 			 int value)
       {
 	assert((value % 2) == 0);
+	assert(limit >= 0);
 	if (limit < lowerLimit)
 	  return;
 	if ((! this->bestMove.moveLogProb().validMove())
@@ -133,6 +134,7 @@ namespace osl
 			 int value)
       {
 	assert((value % 2) == 0);
+	assert(limit >= 0);
 	if (limit < upperLimit)
 	  return;
 	if ((! this->bestMove.moveLogProb().validMove())

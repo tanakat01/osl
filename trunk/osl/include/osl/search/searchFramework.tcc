@@ -208,6 +208,7 @@ searchAllMoves(SimpleHashRecord *& record,
   const int MaxLimit = 4096;
 #endif
   assert(curLimit < MaxLimit);
+  assert(curLimit >= 0);
   int max_val=base_t::minusInfty(P);
   const Player Opponent = PlayerTraits<P>::opponent;
   // 自分の番で相手の王に利きがある => 直前の相手の手が非合法手 => 勝ち
@@ -239,8 +240,7 @@ searchAllMoves(SimpleHashRecord *& record,
       checkmateMax = 1000;
     else if (record && (curDepth() == 3))
       checkmateMax = 200;
-    else if ((curLimit > 0) 	// maybe negative here
-	     && (((rootLimit - curLimit) <= 600) || (curDepth() <= 5)))
+    else if (((rootLimit - curLimit) <= 600) || (curDepth() <= 5))
     {
       assert(static_cast<unsigned int>(curLimit) < 4096);
       checkmateMax = checkmate::limitToCheckCount(curLimit);

@@ -71,7 +71,10 @@ SearchMoveSorter<P>::dump(size_t show_elements) const
     std::cerr << '+' << i << "\t" << p->first << "\t"
 	      << record::csa::show(p->second->getMove());
     std::cerr << " " << p->second->getLogProb() 
-	      << " " << p->second->record<< "\n";
+#ifndef NDEBUG
+	      << "\t" << p->second->record << " " << p->second 
+#endif
+	      << "\n";
     assert(p->second->getMove().isValid());
   }
 }

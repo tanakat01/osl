@@ -124,6 +124,7 @@ namespace osl
 	{
 	  assert(P == p);
 	  assert(record);
+	  assert(limit >= 0);
 	  if (EvalTraits<P>::betterThan(abWindow.beta(), val))
 	  {
 	    searcher->recordUpperBound(P, record, limit, bestMove, val);

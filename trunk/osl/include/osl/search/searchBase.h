@@ -77,6 +77,7 @@ namespace osl
 			    SimpleHashRecord *record, int limit,
 			    const SearchMove& best_move, int val) const
       {
+	assert(limit >= 0);
 	recorder.tableStoreLowerBound(P, best_move.moveLogProb(), val, limit);
 	MoveLogProb store_move = best_move.moveLogProb();
 	store_move.setLogProbAtLeast(Probabilities::tableMove+1);
@@ -87,6 +88,7 @@ namespace osl
 			    SimpleHashRecord *record, int limit,
 			    const SearchMove& best_move, int val) const
       {
+	assert(limit >= 0);
 	recorder.tableStoreUpperBound(P, best_move.moveLogProb(), val, limit);
 
 	MoveLogProb store_move = best_move.moveLogProb();
