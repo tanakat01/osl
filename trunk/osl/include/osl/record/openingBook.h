@@ -43,8 +43,9 @@ namespace osl
       /**
        * 良い手を探す．状態は更新しない．
        * @return 定跡をはずれたら MOVE_INVALID
+       * @param randomness ゼロ以外の場合，最良でない手も確率的に選択
        */
-      Move selectMove(Player turn, bool verbose, bool isRandom) const;
+      Move selectMove(Player turn, bool verbose, int randomness) const;
       void setStateIndex(int index)
       {
 	stateIndex = index;
