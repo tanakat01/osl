@@ -35,11 +35,16 @@ namespace osl {
   inline Position newPosition(const int x,const int y){
     return static_cast<Position>((x*BOARD_HEIGHT)+y+1);
   }
-  
+
+  /**
+   * 将棋としてのX座標を返す. Positionの内部表現に依存しない．
+   */
   inline int getX(const Position pos){
-    
     return static_cast<int>(pos)>>4;
   }
+  /**
+   * 将棋としてのY座標を返す. Positionの内部表現に依存しない．
+   */
   inline int getY(const Position pos){
     return (static_cast<int>(pos)&0xf)-1;
   }
