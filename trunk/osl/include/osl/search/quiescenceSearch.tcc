@@ -396,6 +396,9 @@ search(int alpha, int beta, eval_t ev, Move last_move)
   assert(alpha % 2);
   assert(beta % 2);
   assert(EvalTraits<P>::notLessThan(beta, alpha));
+  assert(EvalTraits<P>::notLessThan(alpha, base_t::winThreshold(alt(P))));
+  assert(EvalTraits<P>::notLessThan(base_t::winThreshold(P), beta));
+  assert(last_move.player() == alt(P));
   
   // 自殺手を手生成でフィルタすると遅くなるので動かしてからチェック
   if (EffectUtil::isKingInCheck(alt(P), state))

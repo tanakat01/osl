@@ -4,8 +4,8 @@
 #define _QUIESCENCESEARCH_H
 
 #include "osl/search/searchEvalBase.h"
-#include "osl/search/searchWindow.h"
 #include "osl/search/quiescenceRecord.h"
+#include "osl/search/quiescenceWindow.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/state/numEffectState.h"
 #include "osl/pathEncoding.h"
@@ -119,25 +119,14 @@ namespace osl
 	  return search<WHITE>(ev, last_move);
       }
 
-      template <Player P>
-      int search(NullWindow window, eval_t ev, Move last_move)
+      template <Player P, class Window>
+      int search(Window window, eval_t ev, Move last_move)
       {
-	assert(last_move.player() == alt(P));
-	const int pawn_value = eval_t::captureValue(newPtypeO(alt(P),PAWN));
-	const int alpha = EvalTraits<P>::max
-	  (base_t::winThreshold(alt(P)), 
-	   window.beta() - pawn_value/4);
-	const int beta = EvalTraits<P>::min
-	  (base_t::winThreshold(P), 
-	   window.beta() + pawn_value/4);
-	return search<P>(alpha, beta, ev, last_move);
+	const std::pair<int,int> alpha_beta
+	  = QuiescenceWindow<Window,eval_t>::make(P, window, ev);
+	return search<P>(alpha_beta.first, alpha_beta.second, ev, last_move);
       }
-      template <Player P>
-      int search(const AlphaBetaWindow& window, eval_t ev, Move last_move)
-      {
-	assert(last_move.player() == alt(P));
-	return search<P>(window.alpha(), window.beta(), ev, last_move);
-      }
+      
       template <Player P>
       int search(int alpha, int beta, eval_t ev, Move last_move);
     private:
