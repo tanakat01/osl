@@ -8,6 +8,23 @@
 const osl::Problem osl::problems1[] = 
 {
   {
+    // 無駄な王手をかけずに潔良く投了する
+    // 3手読みが必要
+    "P1 *  *  *  *  *  * -KI-KE-OU\n"
+    "P2 *  *  *  *  *  * -KI-GI-KY\n"
+    "P3 *  *  *  *  *  * -FU-FU-FU\n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 * -GI *  *  *  *  *  *  * \n"
+    "P8 * -FU *  *  *  *  *  *  * \n"
+    "P9+OU *  *  *  *  *  *  *  * \n"
+    "P-00FU\n"
+    "P+00AL\n"
+    "-\n",
+    { "-0097FU", }		// -0098FUは打歩詰
+  },
+  {
     "P1-KY-KE-GI-KI-OU * -GI-KE-KY\n"
     "P2 * -HI *  *  *  * -KI *  * \n"
     "P3-FU * -FU-FU-FU-FU-KA * -FU\n"
