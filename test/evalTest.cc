@@ -1,9 +1,7 @@
 #include "evalTest.h"
-#include "osl/eval.h"
 #include "osl/record.h"
 #include "osl/csa.h"
-#include "osl/hash.h"
-#include "osl/numComplexEffect.h"
+#include "osl/evalHashEffectState.h"
 #include <fstream>
 using namespace osl;
 void evalTest::setUp(){
@@ -23,17 +21,13 @@ void evalTest::setUp(){
 "+\n").getInitialState();
 }
 
-typedef EffectState<BitSimpleState,NumComplexEffectTable<BitSimpleState> > NumEffectState;
-typedef HashState<NumEffectState,HashKey> EffectHashState;
-typedef EvalState<EffectHashState,PieceEval > EffectEvalState; 
-
 static void testFileShow(std::string const& fileName){
   std::cout << "testFileShow(" << fileName << ")" << std::endl;
   Record rec=CsaFile(fileName).getRecord();
   BitSimpleState state=rec.getInitialState();
   NumEffectState neState(state);
-  EffectHashState hState(neState);
-  EffectEvalState eState(hState);
+  HashEffectState hState(neState);
+  EvalHashEffectState eState(hState);
   std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     Move move=moves[i];
@@ -59,8 +53,8 @@ static void testFileConsistent(std::string const& fileName){
   Record rec=CsaFile(fileName).getRecord();
   BitSimpleState state=rec.getInitialState();
   NumEffectState neState(state);
-  EffectHashState hState(neState);
-  EffectEvalState eState(hState);
+  HashEffectState hState(neState);
+  EvalHashEffectState eState(hState);
   std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     Move move=moves[i];
@@ -89,8 +83,8 @@ void evalTest::testConsistent(){
 
 void evalTest::testSimpleEval(){
   NumEffectState neState(state);
-  EffectHashState hState(neState);
-  EffectEvalState eState(hState);
+  HashEffectState hState(neState);
+  EvalHashEffectState eState(hState);
   int ret=eState.getVal();
   CPPUNIT_ASSERT(-500==ret ||(std::cout << "ret\t" << ret << std::endl,0));
 }
@@ -98,10 +92,29 @@ void evalTest::testSimpleEval(){
 
 void evalTest::testSoma(){
   NumEffectState neState(state);
-  EffectHashState hState(neState);
-  EffectEvalState eState(hState);
+  HashEffectState hState(neState);
+  EvalHashEffectState eState(hState);
   int ret=eState.template getValWithMove<BLACK>( newMove(newPosition(6,5),newPosition(2,1),PBISHOP,KNIGHT,true,BLACK) );
   CPPUNIT_ASSERT(-1300==ret ||(std::cout << "ret\t" << ret << std::endl,0));
   int ret1=eState.template getValWithMove<BLACK>( newMove(newPosition(6,5),newPosition(5,4),BISHOP,PTYPE_EMPTY,false,BLACK) );
   CPPUNIT_ASSERT(-2100==ret1 ||(std::cout << "ret\t" << ret1 << std::endl,0));
+}
+void evalTest::testBug(){
+  BitSimpleState bugState=CsaString(
+"P1-KY-KE * -KI *  *  * -KE-KY\n"
+"P2 * -OU-GI * -KI * -HI *  * \n"
+"P3 * -FU *  * -FU-GI-KA * -FU\n"
+"P4 *  * -FU-FU * -FU-FU-FU * \n"
+"P5-FU *  *  *  *  *  *  *  * \n"
+"P6 *  * +FU * +FU+GI+FU * +FU\n"
+"P7 * +FU * +FU * +FU *  *  * \n"
+"P8 * +KA+OU * +KI+GI * +HI * \n"
+"P9+KY+KE * +KI *  *  * +KE+KY\n"
+"P-00FU00FU\n"
+"+\n").getInitialState();
+  NumEffectState neState(bugState);
+  HashEffectState hState(neState);
+  EvalHashEffectState eState(hState);
+  int ret=eState.template getValWithMove<BLACK>( newMove(newPosition(5,6),newPosition(5,5),PAWN,PTYPE_EMPTY,false,BLACK) );
+  CPPUNIT_ASSERT(-400==ret ||(std::cout << "ret\t" << ret << std::endl,0));
 }
