@@ -1,7 +1,7 @@
 /**
  * 指手生成の速さを見る
  */
-#include "osl/csaString.h"
+#include "osl/record/csaString.h"
 #include "osl/evalHashEffectState.h"
 #include "osl/moveLogProbSet.h"
 #include "osl/applyMove.h"

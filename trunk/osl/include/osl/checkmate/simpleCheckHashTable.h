@@ -9,31 +9,35 @@
 namespace osl
 {
   class HashKey;
-  class CheckHashRecord;
-  /**
-   * 詰将棋用のテーブル
-   * ArrayCheckHashTable と違って類似局面の利用はできない
-   */
-  class SimpleCheckHashTable
+
+  namespace checkmate
   {
-    class Table;
-    boost::scoped_ptr<Table> table;
-    const Player attacker;
-  public:
-    explicit SimpleCheckHashTable(Player attacker);
-    ~SimpleCheckHashTable();
+    class CheckHashRecord;
+    /**
+     * 詰将棋用のテーブル
+     * ArrayCheckHashTable と違って類似局面の利用はできない
+     */
+    class SimpleCheckHashTable
+    {
+      class Table;
+      boost::scoped_ptr<Table> table;
+      const Player attacker;
+    public:
+      explicit SimpleCheckHashTable(Player attacker);
+      ~SimpleCheckHashTable();
 
-    CheckHashRecord *find(const HashKey& key);
-    CheckHashRecord *allocate(const HashKey& key);
+      CheckHashRecord *find(const HashKey& key);
+      CheckHashRecord *allocate(const HashKey& key);
 
-    void clear();
+      void clear();
 
-    const CheckHashRecord *find(const HashKey& key) const;
-    size_t size() const;
-    Player getAttacker() const { return attacker; }
-    void confirmNoVisitedRecords() const;
-  };
+      const CheckHashRecord *find(const HashKey& key) const;
+      size_t size() const;
+      Player getAttacker() const { return attacker; }
+      void confirmNoVisitedRecords() const;
+    };
     
+  } // namespace checkmate
 } // namespace osl
 
 #endif /* _SIMPLE_CHECK_HASHTABLE_H_ */

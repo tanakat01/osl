@@ -33,6 +33,7 @@ public:
 
 CPPUNIT_TEST_SUITE_REGISTRATION(mtdfSimpleHashTableTest);
 
+using namespace osl::search;
 using namespace osl;
 
 mtdfSimpleHashTableTest::mtdfSimpleHashTableTest()
@@ -56,7 +57,7 @@ mtdfSimpleHashTableTest::mtdfSimpleHashTableTest()
 
 void mtdfSimpleHashTableTest::testDriverOneMove(){
   std::cerr << "\n testDriverOneMove\n";
-  osl::MtdfRecorder recorder("mtdfSimpleHashTableTest.testDriverOneMove");
+  osl::SearchRecorder recorder("mtdfSimpleHashTableTest.testDriverOneMove");
 
   EvalHashEffectState eState(state);
 
@@ -77,7 +78,7 @@ void mtdfSimpleHashTableTest::testDriverOneMove(){
 
 void mtdfSimpleHashTableTest::testDriverTwoMove(){
   std::cerr << "\n testDriverTwoMove\n";
-  osl::MtdfRecorder recorder("mtdfSimpleHashTableTest.testDriverTwoMove");
+  osl::SearchRecorder recorder("mtdfSimpleHashTableTest.testDriverTwoMove");
   recorder.stream() << state;
   
   EvalHashEffectState eState(state);
@@ -104,7 +105,7 @@ void mtdfSimpleHashTableTest::testDriverTwoMove(){
 
 void mtdfSimpleHashTableTest::testDriverThreeMove(){
   std::cerr << "\n testDriverThreeMove\n";
-  osl::MtdfRecorder recorder("mtdfSimpleHashTableTest.testDriverThreeMove");
+  osl::SearchRecorder recorder("mtdfSimpleHashTableTest.testDriverThreeMove");
 
   EvalHashEffectState eState(state);
 
@@ -125,7 +126,7 @@ void mtdfSimpleHashTableTest::testDriverThreeMove(){
 
 void mtdfSimpleHashTableTest::testBugSearch(){
   std::cerr << "\n testBugSearch\n";
-  osl::MtdfRecorder recorder("mtdfSimpleHashTableTest.testBugSearch");
+  osl::SearchRecorder recorder("mtdfSimpleHashTableTest.testBugSearch");
 
   BitSimpleState bugState=CsaString(
     "P1-KY-KE * -KI *  *  * -KE-KY\n"

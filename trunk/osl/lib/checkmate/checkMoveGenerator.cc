@@ -8,12 +8,12 @@
 namespace osl
 {
   // explicit template instantiation
-  template CheckMoveGenerator<BLACK>;
-  template CheckMoveGenerator<WHITE>;
+  template checkmate::CheckMoveGenerator<BLACK>;
+  template checkmate::CheckMoveGenerator<WHITE>;
   
-  template size_t CheckMoveGenerator<BLACK>::generateEscape(
+  template size_t checkmate::CheckMoveGenerator<BLACK>::generateEscape(
     const HashEffectState&, CheckMoveList&, CheckMoveList&, Move);
-  template size_t CheckMoveGenerator<WHITE>::generateEscape(
+  template size_t checkmate::CheckMoveGenerator<WHITE>::generateEscape(
     const HashEffectState&, CheckMoveList&, CheckMoveList&, Move);
 } // namespace osl
 

@@ -9,8 +9,8 @@
 
 namespace osl
 {
-  template CheckmateSearcher<BLACK,HashEffectState>;
-  template CheckmateSearcher<WHITE,HashEffectState>;
+  template checkmate::CheckmateSearcher<BLACK,HashEffectState>;
+  template checkmate::CheckmateSearcher<WHITE,HashEffectState>;
 }
 
 

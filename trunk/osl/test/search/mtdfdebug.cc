@@ -8,10 +8,10 @@
 namespace osl
 {
   // explicit instantiation
-  template MTDF<EvalHashEffectState,FWMoveGen,void,MtdfRecorder,
+  template MTDF<EvalHashEffectState,FWMoveGen,void,SearchRecorder,
 		FullWidthMoveProbability>;
   template MTDF<EvalHashEffectState,FWMoveGen,
-		SimpleHashTable,MtdfRecorder,FullWidthMoveProbability>;
+		SimpleHashTable,SearchRecorder,FullWidthMoveProbability>;
 }
 
 

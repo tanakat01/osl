@@ -9,38 +9,40 @@
 
 namespace osl
 {
-  class CheckHashRecord;
-  /** 
-   * 詰将棋で使う指し手のリスト
-   */
-  struct CheckMove
+  namespace checkmate
   {
-    Move move;
-    /** move を指した後のrecord */
-    CheckHashRecord *record;
-    /** cost */
-    signed char costProof, costDisProof;
-    explicit CheckMove(Move m=MOVE_INVALID, CheckHashRecord *r=0) 
-      : move(m), record(r), costProof(0), costDisProof(0)
+    class CheckHashRecord;
+    /** 
+     * 詰将棋で使う指し手のリスト
+     */
+    struct CheckMove
     {
-    }
-    void addCost(unsigned& proof, unsigned int& disProof) const
-    {
-      // TODO: この条件判定は呼び出し側に移して，ここはassert にする
-      if (proof && disProof)
+      Move move;
+      /** move を指した後のrecord */
+      CheckHashRecord *record;
+      /** cost */
+      signed char costProof, costDisProof;
+      explicit CheckMove(Move m=MOVE_INVALID, CheckHashRecord *r=0) 
+	: move(m), record(r), costProof(0), costDisProof(0)
       {
-	proof = std::max(1, (int)proof + costProof);
-	disProof = std::max(1, (int)disProof + costDisProof);
       }
-    }
-  };
-  // slist より vector の方が速い
-  typedef std::vector<CheckMove> CheckMoveListBase;
-  class CheckMoveList : public CheckMoveListBase
-  {
-  public:
-  };
-
+      void addCost(unsigned& proof, unsigned int& disProof) const
+      {
+	// TODO: この条件判定は呼び出し側に移して，ここはassert にする
+	if (proof && disProof)
+	{
+	  proof = std::max(1, (int)proof + costProof);
+	  disProof = std::max(1, (int)disProof + costDisProof);
+	}
+      }
+    };
+    // slist より vector の方が速い
+    typedef std::vector<CheckMove> CheckMoveListBase;
+    class CheckMoveList : public CheckMoveListBase
+    {
+    public:
+    };
+  } // namespace checkmate
 } // namespace osl
 
 #endif /* _CHECK_MOVELIST_H */

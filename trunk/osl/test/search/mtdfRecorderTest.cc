@@ -7,7 +7,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(mtdfRecorderTest);
 using namespace osl;
 
 void mtdfRecorderTest::testWrite(){
-  MtdfRecorder recorder("mtdfRecorderTest.log");
+  SearchRecorder recorder("mtdfRecorderTest.log");
   MoveLogProb m(newMove(newPosition(6,5),newPosition(2,1),PBISHOP,KNIGHT,true,BLACK),
 		7777777);
   recorder.tryMove(m, 111, 11111);

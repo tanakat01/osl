@@ -15,26 +15,29 @@
 
 namespace osl
 {
-  class CheckMoveList;
-  /** 
-   * CheckmateSearcher と OracleProver で共通に使う move generator
-   * @param P 攻撃側
-   */
-  template <Player P>
-  struct CheckMoveGenerator
+  namespace checkmate
   {
+    class CheckMoveList;
     /** 
-     * 防御側の move を生成し out に書き出す 
-     * @return 生成した手の数
-     * @param interposeOut 後回しで読むべき中合い
+     * CheckmateSearcher と OracleProver で共通に使う move generator
+     * @param P 攻撃側
      */
-    template <class State>
-    static size_t generateEscape(const State& state, 
-				 CheckMoveList& out, 
-				 CheckMoveList& interposeOut,
-				 Move=MOVE_INVALID);
+    template <Player P>
+    struct CheckMoveGenerator
+    {
+      /** 
+       * 防御側の move を生成し out に書き出す 
+       * @return 生成した手の数
+       * @param interposeOut 後回しで読むべき中合い
+       */
+      template <class State>
+      static size_t generateEscape(const State& state, 
+				   CheckMoveList& out, 
+				   CheckMoveList& interposeOut,
+				   Move=MOVE_INVALID);
     
-  };
+    };
+  } // namespace checkmate
 } // namespace osl
 
 #endif /* _CHECKMOVEGENERATOR_H */

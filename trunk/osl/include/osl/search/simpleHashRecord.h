@@ -11,120 +11,125 @@
 
 namespace osl
 {
-  /**
-   * SimpleHashTable の中に記録するエントリ
-   */
-  struct SimpleHashRecord
+  namespace search
   {
-    /** upperBound を記録したときのlimit */
-    signed short upperLimit;
-    /** lowerBound を記録したときのlimit */
-    signed short lowerLimit;
-    int upperBound;
-    int lowerBound;
-    MoveLogProb bestMove;
-    /** 今までに詰将棋で探したノード数 */
-    int checkMateNodes;
-    /** 今までに生成した手，本当は評価値とセットで取り出せるようにしたい */
-    MoveLogProbSet moves;
-    /** moves を作った時に使ったカテゴリ */
-    category::CategoryFlags usedCategories;
-    /** moves を更新したときのlimit */
-    int limitOfMoves;
+    /**
+     * SimpleHashTable の中に記録するエントリ
+     */
+    struct SimpleHashRecord
+    {
+      /** upperBound を記録したときのlimit */
+      signed short upperLimit;
+      /** lowerBound を記録したときのlimit */
+      signed short lowerLimit;
+      int upperBound;
+      int lowerBound;
+      MoveLogProb bestMove;
+      /** 今までに詰将棋で探したノード数 */
+      int checkMateNodes;
+      /** 今までに生成した手，本当は評価値とセットで取り出せるようにしたい */
+      MoveLogProbSet moves;
+      /** moves を作った時に使ったカテゴリ */
+      category::CategoryFlags usedCategories;
+      /** moves を更新したときのlimit */
+      int limitOfMoves;
 
-    SimpleHashRecord() 
-      : upperLimit(-1), lowerLimit(-1), checkMateNodes(0), limitOfMoves(-1)
-    {
-    }
-    bool hasUpperBound(int limit) const
-    {
-      return (upperLimit >= limit);
-    }
-    bool hasLowerBound(int limit) const
-    {
-      return (lowerLimit >= limit);
-    }
+      SimpleHashRecord() 
+	: upperLimit(-1), lowerLimit(-1), checkMateNodes(0), limitOfMoves(-1)
+      {
+      }
+      bool hasUpperBound(int limit) const
+      {
+	return (upperLimit >= limit);
+      }
+      bool hasLowerBound(int limit) const
+      {
+	return (lowerLimit >= limit);
+      }
     
-    /** high fail するか */
-    bool hasGreaterLowerBound(Player P, int limit, int threshold, int& val) const
-    {
-      if ((lowerLimit < limit)
-	  || (betterThan(P, threshold, lowerBound)))
-	return false;
-      val = lowerBound;
-      return true;
-    }
-    /** low fail するか */
-    bool hasLesserUpperBound(Player P, int limit, int threshold, int& val) const
-    {
-      if ((upperLimit < limit)
-	  || (betterThan(P, upperBound, threshold)))
-	return false;
-      val = upperBound;
-      return true;
-    }
+      /** high fail するか */
+      bool hasGreaterLowerBound(Player P, int limit, int threshold, int& val) const
+      {
+	if ((lowerLimit < limit)
+	    || (betterThan(P, threshold, lowerBound)))
+	  return false;
+	val = lowerBound;
+	return true;
+      }
+      /** low fail するか */
+      bool hasLesserUpperBound(Player P, int limit, int threshold, int& val) const
+      {
+	if ((upperLimit < limit)
+	    || (betterThan(P, upperBound, threshold)))
+	  return false;
+	val = upperBound;
+	return true;
+      }
 
-    void setBestMove(int limit, const MoveLogProb& bestMove)
-    {
-      if ((limit >= upperLimit)
-	  || (limit >= lowerLimit))
+      void setBestMove(int limit, const MoveLogProb& bestMove)
+      {
+	if ((limit >= upperLimit)
+	    || (limit >= lowerLimit))
+	  this->bestMove= bestMove;
+      }
+
+      /**
+       * lowerBound の設定
+       * 
+       * limit が小さくても更新したい事はあるのだが，バグの疑いがあるので
+       * 単純に深さで制御する．
+       * mtdf で最初はたまたま F を更新したから 100 で読んだが
+       * 次回は 500 で読んでより範囲が狭まっている場合など．
+       */
+      void setLowerBound(Player P, int limit, const MoveLogProb& bestMove, 
+			 int value)
+      {
+	assert((value % 2) == 0);
+	if (limit < lowerLimit)
+	  return;
 	this->bestMove= bestMove;
-    }
-
-    /**
-     * lowerBound の設定
-     * 
-     * limit が小さくても更新したい事はあるのだが，バグの疑いがあるので
-     * 単純に深さで制御する．
-     * mtdf で最初はたまたま F を更新したから 100 で読んだが
-     * 次回は 500 で読んでより範囲が狭まっている場合など．
-     */
-    void setLowerBound(Player P, int limit, const MoveLogProb& bestMove, 
-		       int value)
-    {
-      assert((value % 2) == 0);
-      if (limit < lowerLimit)
-	return;
-      this->bestMove= bestMove;
-      lowerLimit = limit;
-      lowerBound = value;
-    }
-
-    void setUpperBound(Player P, int limit, const MoveLogProb& bestMove, 
-		       int value)
-    {
-      assert((value % 2) == 0);
-      if (limit < upperLimit)
-	return;
-      this->bestMove= bestMove;
-      upperLimit = limit;
-      upperBound = value;
-    }
-
-    /**
-     * 上限と下限に矛盾があったら調整する
-     *
-     * 同じ深さだったら後から来た方を優先しないと，再々探索の結果を記録できない
-     * @param PreferLowerBound 同じ深さだったら lower bound を優先する
-     */
-    template <bool PreferLowerBound>
-    void makeConsistent(Player P)
-    {
-      if (betterThan(P, upperBound, lowerBound))
-	return;
-      if ((upperLimit < lowerLimit)
-	  || (PreferLowerBound && (upperLimit == lowerLimit)))
-      {
-	upperBound = lowerBound;
-	assert((upperBound % 2) == 0);
+	lowerLimit = limit;
+	lowerBound = value;
       }
-      else
+
+      void setUpperBound(Player P, int limit, const MoveLogProb& bestMove, 
+			 int value)
       {
-	lowerBound = upperBound;
-	assert((lowerBound % 2) == 0);
+	assert((value % 2) == 0);
+	if (limit < upperLimit)
+	  return;
+	this->bestMove= bestMove;
+	upperLimit = limit;
+	upperBound = value;
       }
-    }
-  };
+
+      /**
+       * 上限と下限に矛盾があったら調整する
+       *
+       * 同じ深さだったら後から来た方を優先しないと，再々探索の結果を記録できない
+       * @param PreferLowerBound 同じ深さだったら lower bound を優先する
+       */
+      template <bool PreferLowerBound>
+      void makeConsistent(Player P)
+      {
+	if (betterThan(P, upperBound, lowerBound))
+	  return;
+	if ((upperLimit < lowerLimit)
+	    || (PreferLowerBound && (upperLimit == lowerLimit)))
+	{
+	  upperBound = lowerBound;
+	  assert((upperBound % 2) == 0);
+	}
+	else
+	{
+	  lowerBound = upperBound;
+	  assert((lowerBound % 2) == 0);
+	}
+      }
+    };
+  } // namespace search
+
+  using search::SimpleHashRecord;
 } // namespace osl
 
 

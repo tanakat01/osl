@@ -48,8 +48,8 @@ OBJS = 	generateOpenMoves.o generateAddEffectMoves.o generateDropMoves.o \
 	addEffectTable.o doUndoMoveLock.o \
 	ptype.o position.o player.o board.o bitXmask.o piece.o \
 	move.o direction.o  positionCompressor.o pieceMask.o \
-	effect.o effectPass.o numBitmapEffect.o kanjiPrint.o moveSorter.o \
-	rotBitmapEffect.o xmmEffect.o hash.o pieceEval.o \
+	effectPass.o numBitmapEffect.o kanjiPrint.o moveSorter.o \
+	hash.o pieceEval.o \
 	progress.o \
 	moveLogProb.o bitSimpleState.o evalHashEffectState.o \
 	moveStack.o \
@@ -71,14 +71,14 @@ OBJS = 	generateOpenMoves.o generateAddEffectMoves.o generateDropMoves.o \
 
 RECORD_OBJS = record.o csa.o csaString.o kisen.o openingBook.o 
 SEARCH_OBJS = killerMoveTable.o searchRecorder.o \
-	limitToCheckCount.o simpleHashTable.o  \
+	simpleHashTable.o  \
 	tableAnalyzer.o quiescenceSearch.o 
 CHECKMATE_OBJS = \
 	simpleCheckHashTable.o arrayCheckHashTable.o \
 	checkmateSearcher.o checkMateRecorder.o \
 	checkHashRecord.o checkMoveGenerator.o oraclePool.o oracleProver.o \
 	dualCheckMateSearcher.o proofDisProof.o \
-	checkTableAnalyzer.o 
+	checkTableAnalyzer.o limitToCheckCount.o
 PPAIR_OBJS = probability.o table.o pairDifference.o activity.o \
 	discriminationInstance.o siblingUtil.o
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
@@ -88,6 +88,8 @@ CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 STAT_OBJS = histogram.o diagonalPreconditioner.o  iterativeLinearSolver.o \
 	preconditioner.o matrixMultiplier.o sparseRegressionMultiplier.o \
 	twoDimensionalStatistics.o
+
+EXPERIMENTAL_OBJS = rotBitmapEffect.o xmmEffect.o effect.o 
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 

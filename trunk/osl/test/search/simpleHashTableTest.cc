@@ -37,6 +37,7 @@ public:
 CPPUNIT_TEST_SUITE_REGISTRATION(simpleHashTableTest);
 
 using namespace osl;
+using namespace osl::search;
 
 void simpleHashTableTest::testCreation() {
   SimpleHashTable table(1,1,false);

@@ -19,6 +19,7 @@ public:
 CPPUNIT_TEST_SUITE_REGISTRATION(tableUtilTest);
 
 using namespace osl;
+using namespace osl::search;
 
 void tableUtilTest::testFind() 
 {

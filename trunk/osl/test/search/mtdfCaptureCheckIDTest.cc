@@ -45,7 +45,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(mtdfCaptureCheckIDTest);
 using namespace osl;
 
 typedef MTDF<EvalHashEffectState,StandardMoveGenerator,
-	     SimpleHashTable,MtdfRecorder,RealizationProbability> RpMtdfWithTable;
+	     SimpleHashTable,SearchRecorder,RealizationProbability> RpMtdfWithTable;
 
 const Move move61rook = newMove(OFFBOARD,newPosition(6,1),ROOK,PTYPE_EMPTY,false,BLACK);
 
@@ -70,7 +70,7 @@ mtdfCaptureCheckIDTest::mtdfCaptureCheckIDTest()
 
 void mtdfCaptureCheckIDTest::testDriverOneMove(){
   std::cerr << "\n testDriverOneMove\n";
-  osl::MtdfRecorder recorder("mtdfCaptureCheckIDTest.testDriverOneMove");
+  osl::SearchRecorder recorder("mtdfCaptureCheckIDTest.testDriverOneMove");
 
   EvalHashEffectState eState(state);
   // const Move move99gold = newMove(OFFBOARD,newPosition(9,9),GOLD,PTYPE_EMPTY,false,BLACK);
@@ -103,7 +103,7 @@ void mtdfCaptureCheckIDTest::testDriverOneMove(){
 
 void mtdfCaptureCheckIDTest::testDriverTwoMove(){
   std::cerr << "\n testDriverTwoMove\n";
-  osl::MtdfRecorder recorder("mtdfCaptureCheckIDTest.testDriverTwoMove");
+  osl::SearchRecorder recorder("mtdfCaptureCheckIDTest.testDriverTwoMove");
 
   EvalHashEffectState eState(state);
   Move bestMoveWithoutID;
@@ -138,7 +138,7 @@ void mtdfCaptureCheckIDTest::testDriverTwoMove(){
 
 void mtdfCaptureCheckIDTest::testDriverThreeMove(){
   std::cerr << "\n testDriverThreeMove\n";
-  osl::MtdfRecorder recorder("mtdfCaptureCheckIDTest.testDriverThreeMove");
+  osl::SearchRecorder recorder("mtdfCaptureCheckIDTest.testDriverThreeMove");
 
   EvalHashEffectState eState(state);
   Move bestMove, bestMoveID;
@@ -166,7 +166,7 @@ void mtdfCaptureCheckIDTest::testDriverThreeMove(){
 
 void mtdfCaptureCheckIDTest::testBugSearch(){
   std::cerr << "\n testBugSearch\n";
-  osl::MtdfRecorder recorder("mtdfCaptureCheckIDTest.testBugSearch");
+  osl::SearchRecorder recorder("mtdfCaptureCheckIDTest.testBugSearch");
 
   BitSimpleState bugState=CsaString(
     "P1-KY-KE * -KI *  *  * -KE-KY\n"

@@ -37,6 +37,7 @@ public:
 CPPUNIT_TEST_SUITE_REGISTRATION(QuiescenceSearchTest);
 
 using namespace osl;
+using namespace osl::search;
 extern bool isShortTest;
 
 typedef NumEffectState state_t;

@@ -7,12 +7,11 @@
 namespace osl
 {
   // explicit template instantiation
-  template OracleProver<BLACK,HashEffectState>;
-  template OracleProver<WHITE,HashEffectState>;
+  template checkmate::OracleProver<BLACK,HashEffectState>;
+  template checkmate::OracleProver<WHITE,HashEffectState>;
 }
 
 /* ------------------------------------------------------------------------- */
-
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

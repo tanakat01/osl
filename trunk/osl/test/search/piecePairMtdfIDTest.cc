@@ -78,11 +78,11 @@ piecePairMtdfIDTest::piecePairMtdfIDTest()
 }
 
 typedef MTDF<PairEvalHashEffectState,FWMoveGen,
-	     SimpleHashTable,MtdfRecorder,FullWidthMoveProbability> MtdfWithTable;
+	     SimpleHashTable,SearchRecorder,FullWidthMoveProbability> MtdfWithTable;
 
 void piecePairMtdfIDTest::testDriverOneMove(){
   std::cerr << "\n testDriverOneMove\n";
-  osl::MtdfRecorder recorder("piecePairMtdfIDTest.testDriverOneMove");
+  osl::SearchRecorder recorder("piecePairMtdfIDTest.testDriverOneMove");
   PairEvalHashEffectState eState(state);
   {
     recorder.stream() << "\ntestDriverOneMove + SOMA + TABLE\n";
@@ -105,7 +105,7 @@ void piecePairMtdfIDTest::testDriverOneMove(){
 
 void piecePairMtdfIDTest::testDriverTwoMove(){
   std::cerr << "\n testDriverTwoMove\n";
-  osl::MtdfRecorder recorder("piecePairMtdfIDTest.testDriverTwoMove");
+  osl::SearchRecorder recorder("piecePairMtdfIDTest.testDriverTwoMove");
 
   PairEvalHashEffectState eState(state);
   {
@@ -134,7 +134,7 @@ void piecePairMtdfIDTest::testDriverTwoMove(){
 
 void piecePairMtdfIDTest::testDriverThreeMove(){
   std::cerr << "\n testDriverThreeMove\n";
-  osl::MtdfRecorder recorder("piecePairMtdfIDTest.testDriverThreeMove");
+  osl::SearchRecorder recorder("piecePairMtdfIDTest.testDriverThreeMove");
 
   PairEvalHashEffectState eState(state);
 
@@ -160,7 +160,7 @@ void piecePairMtdfIDTest::testDriverThreeMove(){
 
 void piecePairMtdfIDTest::testBugSearch(){
   std::cerr << "\n testBugSearch\n";
-  osl::MtdfRecorder recorder("piecePairMtdfIDTest.testBugSearch");
+  osl::SearchRecorder recorder("piecePairMtdfIDTest.testBugSearch");
 
   BitSimpleState bugState=CsaString(
     "P1-KY-KE * -KI *  *  * -KE-KY\n"

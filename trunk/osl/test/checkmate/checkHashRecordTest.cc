@@ -16,6 +16,7 @@ public:
 CPPUNIT_TEST_SUITE_REGISTRATION(checkHashRecordTest);
 
 using namespace osl;
+using namespace osl::checkmate;
 
 void checkHashRecordTest::testFindDagOrigin()
 {

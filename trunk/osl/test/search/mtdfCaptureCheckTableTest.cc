@@ -51,14 +51,14 @@ mtdfCaptureCheckTableTest::mtdfCaptureCheckTableTest()
 }
 
 typedef MTDF<EvalHashEffectState,StandardMoveGenerator,
-	     void,MtdfRecorder,RealizationProbability> Mtdf;
+	     void,SearchRecorder,RealizationProbability> Mtdf;
 typedef MTDF<EvalHashEffectState,StandardMoveGenerator,
-	     SimpleHashTable,MtdfRecorder,RealizationProbability>
+	     SimpleHashTable,SearchRecorder,RealizationProbability>
   MtdfWithTable;
 
 void mtdfCaptureCheckTableTest::testDriverOneMove(){
   std::cerr << "\n testDriverOneMove\n";
-  osl::MtdfRecorder recorder("mtdfCaptureCheckTableTest.testDriverOneMove");
+  osl::SearchRecorder recorder("mtdfCaptureCheckTableTest.testDriverOneMove");
 
   EvalHashEffectState eState(state);
   Move best500, best500Table;
@@ -81,7 +81,7 @@ void mtdfCaptureCheckTableTest::testDriverOneMove(){
 
 void mtdfCaptureCheckTableTest::testDriverTwoMove(){
   std::cerr << "\n testDriverTwoMove\n";
-  osl::MtdfRecorder recorder("mtdfCaptureCheckTableTest.testDriverTwoMove");
+  osl::SearchRecorder recorder("mtdfCaptureCheckTableTest.testDriverTwoMove");
 
   EvalHashEffectState eState(state);
   Move bestMoveWithoutTable;
@@ -109,7 +109,7 @@ void mtdfCaptureCheckTableTest::testDriverTwoMove(){
 
 void mtdfCaptureCheckTableTest::testDriverThreeMove(){
   std::cerr << "\n testDriverThreeMove\n";
-  osl::MtdfRecorder recorder("mtdfCaptureCheckTableTest.testDriverThreeMove");
+  osl::SearchRecorder recorder("mtdfCaptureCheckTableTest.testDriverThreeMove");
 
   EvalHashEffectState eState(state);
   recorder.stream() << eState;
@@ -138,7 +138,7 @@ void mtdfCaptureCheckTableTest::testDriverThreeMove(){
 
 void mtdfCaptureCheckTableTest::testBugSearch(){
   std::cerr << "\n testBugSearch\n";
-  osl::MtdfRecorder recorder("mtdfCaptureCheckTableTest.testBugSearch");
+  osl::SearchRecorder recorder("mtdfCaptureCheckTableTest.testBugSearch");
 
   BitSimpleState bugState=CsaString(
     "P1-KY-KE * -KI *  *  * -KE-KY\n"
