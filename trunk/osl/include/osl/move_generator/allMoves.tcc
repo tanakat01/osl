@@ -50,7 +50,8 @@ namespace osl
       generateMovesPtype<P,BISHOP>(state,action);
       generateMovesPtype<P,ROOK>(state,action);
       generateMovesPtype<P,KING>(state,action);
-      Drop<State,Action>::template generateMoves<P>(state,action);
+      Drop<typename State::pawn_mask_state_t,Action>
+	::template generateMoves<P>(state,action);
     }
 
     /**
@@ -102,7 +103,8 @@ namespace osl
       generateMovesPtype<P,BISHOP>(state,action);
       generateMovesPtype<P,ROOK>(state,action);
       generateMovesPtype<P,KING>(state,action);
-      Drop<State,Action>::template generateMovesWithPawnMask<P>(state,action,pawnMask);
+      Drop<typename State::pawn_mask_state_t,Action>
+	::template generateMovesWithPawnMask<P>(state,action,pawnMask);
     }
 
     /**

@@ -82,14 +82,10 @@ namespace osl
       template<class State,class Action>
       static inline void generate(Player player, const State& state, Position target, Action& action)
       {
-	typedef typename State::pawn_mask_state_t pawn_mask_state_t;
-	// 無駄なinstance 生成を避けるためのキャスト
-	const pawn_mask_state_t& pstate 
-	  = static_cast<const pawn_mask_state_t&>(state);
 	if(player==BLACK)
-	  AddEffect<BLACK,isAttackToKing>::generate(pstate,target,action);
+	  AddEffect<BLACK,isAttackToKing>::generate(state,target,action);
 	else
-	  AddEffect<WHITE,isAttackToKing>::generate(pstate,target,action);
+	  AddEffect<WHITE,isAttackToKing>::generate(state,target,action);
       }
     };
   } // namespace move_generator

@@ -6,6 +6,7 @@
 #include "osl/checkmate/checkMove.h"
 #include <vector>
 #include <cassert>
+#include <iosfwd>
 
 namespace osl
 {
@@ -20,6 +21,8 @@ namespace osl
     {
     public:
     };
+
+    std::ostream& operator<<(std::ostream&, const CheckMoveList&);
   } // namespace checkmate
 } // namespace osl
 
