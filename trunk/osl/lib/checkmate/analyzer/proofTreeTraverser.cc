@@ -1,6 +1,7 @@
 /* proofTreeTraverser.cc
  */
 #include "osl/checkmate/analyzer/proofTreeTraverser.h"
+#include "osl/checkmate/analyzer/disproofTreeTraverser.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/corruptCheckTable.h"
 #include <iostream>
@@ -57,26 +58,35 @@ ProofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
   bool check_move_found = false;
   for (CheckMoveList::const_iterator p=l.begin(); p!=l.end(); ++p)
   {
+    const PathEncoding newPath(path, p->move);
     if (p->move == record->bestMove->move)
     {
       assert(p->record);
       writer.showMove(record, *p);
       writer.incDepth();
 
-      const PathEncoding newPath(path, p->move);
       const HashKey newKey = key.newHashWithMove(p->move);
       analyzerStack.push_back(CheckStackEntry(&*p, "P-AND", p->record, 
 					      newKey, newPath));
       ProofTreeTraverser::andNode(p->move, p->record, newKey, newPath);
       analyzerStack.pop_back();
       writer.decDepth();
+      if (! count_fakes)
+	return;
       check_move_found = true;
     }
-    else if (p->record)
+    else if (count_fakes && p->record)
     {
       if (! isFinal(p->record->proofDisProof))
 	fake += getDisProof(p->record->proofDisProof);
-      // ここで disproof tree を探す? 再帰は必要か?
+      else if (isCheckmateFail(p->record->proofDisProof)
+	       || p->record->findLoop(newPath)) // Checkmate や NoEscapeは除外
+      {
+	TreeWriter writer;
+	DisproofTreeTraverser traverser(writer, true);
+	traverser.traverseOrNode(MOVE_INVALID, p->record, newPath, false);
+	fake += traverser.getFake();
+      }
     }
   }
 
@@ -139,7 +149,7 @@ ProofTreeTraverser::andNode(Move, const CheckHashRecord *record,
     if ((! p->record) || (! p->flags.isSet(MoveFlags::Solved)))
     {
       csaShow(std::cerr, p->move);
-      std::cerr << "\nUnexamined move?\n";
+      std::cerr << "\nUnexamined move in proof tree?\n";
       record->dump();
       writer.writeln("UNEXAMINED move!");
       writer.showMove(record, *p);

@@ -1,6 +1,7 @@
 /* disproofTreeTraverser.cc
  */
 #include "osl/checkmate/analyzer/disproofTreeTraverser.h"
+#include "osl/checkmate/analyzer/proofTreeTraverser.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/corruptCheckTable.h"
 #include "osl/checkmate/pawnCheckmateMoves.h"
@@ -79,6 +80,7 @@ DisproofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
   {
     if (! p->record)
       continue;
+    const PathEncoding newPath(path, p->move);
     if (isCheckmateFail(p->record->proofDisProof)
 	|| p->findLoop(path)
 	|| p->record->isVisited
@@ -88,20 +90,28 @@ DisproofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
       writer.showMove(record, *p);
       writer.incDepth();
 
-      const PathEncoding newPath(path, p->move);
       const HashKey newKey = key.newHashWithMove(p->move);
       analyzerStack.push_back(CheckStackEntry(&*p, "D-AND", p->record, 
 					      newKey, newPath));
       DisproofTreeTraverser::andNode(p->move, p->record, newKey, newPath);
       analyzerStack.pop_back();
       writer.decDepth();
+      if (! count_fakes)
+	return;
       disproof_move_found = true;
     }
-    else 
+    else if (count_fakes)
     {
       if (! isFinal(p->record->proofDisProof))
       {
 	fake += p->record->proofDisProof;
+      }
+      else if (isCheckmateSuccess(p->record->proofDisProof))
+      {
+	TreeWriter writer;
+	ProofTreeTraverser traverser(writer);
+	traverser.traverseOrNode(MOVE_INVALID, p->record, newPath, false);
+	fake += traverser.getFake();
       }
     }
   }
@@ -205,7 +215,7 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
 #endif
       {
 	csaShow(std::cerr, p->move);
-	std::cerr << "\nUnexamined move?\n";
+	std::cerr << "\nUnexamined move in disproof tree?\n";
 	record->dump();
 	if (p->record)
 	  p->record->dump();

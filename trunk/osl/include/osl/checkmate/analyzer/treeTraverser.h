@@ -29,6 +29,7 @@ namespace osl
 	 * @see CheckTableAnalyzer::proofTreeSize
 	 */
 	unsigned int fake;
+	bool count_fakes;
       public:
 	explicit TreeTraverser(TreeWriter&);
 
@@ -37,9 +38,9 @@ namespace osl
 	unsigned int getFake() const { return fake; }
 
 	void traverseOrNode(Move lastMove, const CheckHashRecord *record,
-			    const PathEncoding& path);
+			    const PathEncoding& path, bool count_fakes);
 	void traverseAndNode(Move, const CheckHashRecord *record,
-			     const PathEncoding& path);
+			     const PathEncoding& path, bool count_fakes);
 
 	bool findLoopToStackByTwins(const TwinList& l) const;
 	bool findLoopToStackByStack(const TwinList& l) const;
