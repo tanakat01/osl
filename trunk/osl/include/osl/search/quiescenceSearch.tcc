@@ -21,6 +21,13 @@ namespace osl
 {
   namespace search
   {
+    struct QSearchPrivateTraits
+    {
+      enum { KnightCaptureDepth = 3 };
+      enum { EscapeDepthFromRoot = 0, AttackKnightDepthFromRoot = 2 };
+      enum { FirstThreat = 6, SecondThreat = 2 };
+    };
+
     template <class QSearch,Player P>
     struct QSearchNextMove
     {
@@ -163,7 +170,7 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
     const Position to = move.to();
     if (has_dont_capture && (to == dont_capture))
       continue;
-    assert((move_type == ESCAPE)
+    assert((move_type == ESCAPE) || (move_type == UNKNOWN)
 	   || (! ShouldPromoteCut::canIgnoreAndNotDrop<P>(move)));
 
 #ifdef QSEARCH_DEBUG
@@ -558,7 +565,7 @@ searchMain(QuiescenceRecord *record,
   if (examineCapture<P,SILVER,has_record>
       (record, cur_val, moves, alpha, beta, ev, last_capture_piece))
     return cur_val;
-  if (depth() >= QSearchTraits::KnightCaptureDepth)
+  if (depth() >= QSearchPrivateTraits::KnightCaptureDepth)
   {
     if (examineCapture<P,KNIGHT,has_record>
 	(record, cur_val, moves, alpha, beta, ev, last_capture_piece))
@@ -580,7 +587,7 @@ searchMain(QuiescenceRecord *record,
       return cur_val;
   }
 
-  if (depth() >= QSearchTraits::KnightCaptureDepth)
+  if (depth() >= QSearchPrivateTraits::KnightCaptureDepth)
   {
     if (examineCapture<P,PAWN,has_record>
 	(record, cur_val, moves, alpha, beta, ev, last_capture_piece))
@@ -596,7 +603,7 @@ searchMain(QuiescenceRecord *record,
 	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
       return cur_val;
   }
-  if (depthFromRoot() < QSearchTraits::EscapeDepthFromRoot)	// »î¤·¤Ë
+  if (depthFromRoot() < QSearchPrivateTraits::EscapeDepthFromRoot)	// »î¤·¤Ë
   {
     if (! isRecorded<has_record,QuiescenceFlags::Flags>
 	(record, QuiescenceFlags::ALL_ESCAPE))
@@ -609,7 +616,7 @@ searchMain(QuiescenceRecord *record,
 	return cur_val;
     }
   }
-  if ((depthFromRoot() < QSearchTraits::AttackKnightDepthFromRoot)
+  if ((depthFromRoot() < QSearchPrivateTraits::AttackKnightDepthFromRoot)
       && (! isRecorded<has_record,QuiescenceFlags::Flags>
 	  (record, QuiescenceFlags::KNIGHT_ATTACK)))
   {
@@ -873,11 +880,11 @@ staticValueWithThreat(eval_t ev, int alpha)
 
   const int o_beta1
     = (EvalTraits<O>::min(base_t::winByCheckmate(O),
-			  static_value - FirstThreat*(static_value - alpha))
+			  static_value - QSearchPrivateTraits::FirstThreat*(static_value - alpha))
        - EvalTraits<O>::delta);
   const int o_beta2
     = (EvalTraits<O>::min(base_t::winByCheckmate(O),
-			  static_value - SecondThreat*(static_value - alpha))
+			  static_value - QSearchPrivateTraits::SecondThreat*(static_value - alpha))
        - EvalTraits<O>::delta);
 
   int threat1 = static_value;
@@ -900,7 +907,7 @@ staticValueWithThreat(eval_t ev, int alpha)
     goto finish;
   if (generateAndExamineTakeBack2<O,SILVER>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
-  if (depth() >= QSearchTraits::KnightCaptureDepth)
+  if (depth() >= QSearchPrivateTraits::KnightCaptureDepth)
   {
     if (generateAndExamineTakeBack2<O,KNIGHT>(moves, threat2, threat1, o_beta1, o_beta2, ev))
       goto finish;
@@ -920,7 +927,7 @@ staticValueWithThreat(eval_t ev, int alpha)
   if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
   moves.clear();
-  if (depth() >= QSearchTraits::KnightCaptureDepth)
+  if (depth() >= QSearchPrivateTraits::KnightCaptureDepth)
   {
     if (generateAndExamineTakeBack2<O,PAWN>(moves, threat2, threat1, o_beta1, o_beta2, ev))
       goto finish;
@@ -928,8 +935,8 @@ staticValueWithThreat(eval_t ev, int alpha)
 finish:
   state.popPass();
 
-  const int result1 = (static_value - (static_value - threat1)/FirstThreat);
-  const int result2 = (static_value - (static_value - threat2)/SecondThreat);
+  const int result1 = (static_value - (static_value - threat1)/QSearchPrivateTraits::FirstThreat);
+  const int result2 = (static_value - (static_value - threat2)/QSearchPrivateTraits::SecondThreat);
 
   const int result = EvalTraits<O>::max(result1, result2) & (~0x1);
   return result;
