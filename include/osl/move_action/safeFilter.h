@@ -32,7 +32,7 @@ namespace osl
       }
       bool isSafeMove(Ptype ptype,Position from,Position to)
       {
-	return move_classifier::SafeMove<P,State>::isSafeMove(state, ptype, from, to);
+	return move_classifier::SafeMove<P>::isSafeMove(state, ptype, from, to);
       }
       void simpleMove(Position from,Position to,Ptype ptype, bool isPromote,Player p){
 	assert(p == P);

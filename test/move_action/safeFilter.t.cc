@@ -51,9 +51,9 @@ bool isSafeMove(State& state, Move move)
   const Position to = getTo(move);
   
   if (turn == BLACK)
-    return move_classifier::SafeMove<BLACK,State>::isSafeMove(state, ptype, from, to);
+    return move_classifier::SafeMove<BLACK>::isSafeMove(state, ptype, from, to);
   else
-    return move_classifier::SafeMove<WHITE,State>::isSafeMove(state, ptype, from, to);
+    return move_classifier::SafeMove<WHITE>::isSafeMove(state, ptype, from, to);
 }
 
 

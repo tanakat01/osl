@@ -15,7 +15,6 @@ class OracleDisproverTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(OracleDisproverTest);
   CPPUNIT_TEST(testAdjustAttack);
-#if 0
   CPPUNIT_TEST(testPawnCheckMate);
   CPPUNIT_TEST(testNoCheckLong);
   CPPUNIT_TEST(testPawnCheckMateLose);
@@ -23,7 +22,6 @@ class OracleDisproverTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testNoCheck);
   CPPUNIT_TEST(testCheck);
   CPPUNIT_TEST(testAdjustMove);
-#endif
   CPPUNIT_TEST_SUITE_END();
 public:
   void testDistance();
@@ -361,7 +359,7 @@ static bool isNoCheckMate(const char *org, const char *similar)
   CPPUNIT_ASSERT(isCheckmateFail(record->proofDisProof)
 		 || record->findLoop(path));
   CheckTableAnalyzer analyzer;
-  CPPUNIT_ASSERT(analyzer.proofTreeSize(record, path, false));
+  CPPUNIT_ASSERT(analyzer.disproofTreeSize(record, path, false));
 
   SimpleState state2=CsaString(similar).getInitialState();
   HashEffectState hState2(state2);

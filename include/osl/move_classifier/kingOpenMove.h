@@ -17,9 +17,10 @@ namespace osl
      *   P!=move playerの時は通常のopen checkかどうかに使う
      *  DropMoveの時には呼ばない
      */
-    template <Player P,class State>
+    template <Player P>
     struct KingOpenMove
     {
+      template <class State>
       static bool isKingOpenMove(const State& state, 
 				 Ptype ptype,Position from,Position to)
       {
