@@ -9,7 +9,7 @@
 #include "osl/checkmate/oracleProver.h"
 
 #ifdef CHECKMATE_DEBUG
-#  include "osl/checkmate/checkTableAnalyzer.h"
+#  include "osl/checkmate/analyzer/checkTableAnalyzer.h"
 #endif
 
 #include "osl/carray.h"
