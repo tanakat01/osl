@@ -17,7 +17,7 @@ namespace osl
       /**
        * @param capacity 表に保持する最大局面
        */
-      explicit NtesukiTable(unsigned int capacity=200000, 
+      explicit NtesukiTable(unsigned int capacity=20000000, 
 			    bool verbose=false);
       ~NtesukiTable();
 

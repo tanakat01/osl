@@ -87,7 +87,7 @@ namespace osl
     public:
       NtesukiSearcher(State& state, int nodeLimit, bool verbose)
 	: state(state), nodeLimit(nodeLimit), verbose(verbose),
-	  path(state.getTurn()), table()
+	  path(state.getTurn()), table(20000000, verbose)
 #if USE_CHECKMATER
 	,checkmater(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, verbose)
 #endif
@@ -106,12 +106,30 @@ namespace osl
 	  record = table.allocate(state.getHash());
 	}
 
+	//look up table
+	const int depthLeft = depthLimit - depth;
+	const int passLeft = passLimit - passCount;
+	if ((! isUnknown((*record)[passLeft]))
+	    || (*record)[passLeft] >= newNtesukiUnknown(depthLeft))
+	{
+	  result = (*record)[passLeft];
+	  return;
+	}
+	assert(isUnknown((*record)[passLeft]));
+
 	if (depth > depthLimit)
 	{
 	  result = newNtesukiUnknown(0);
 	  return;
 	}
 
+	//Â¿½ÅÈ¿Éü¿¼²½
+	if (passLeft > 0 &&
+	    isUnknown((*record)[passLeft - 1]) &&
+	    (*record)[passLeft - 1] < newNtesukiUnknown(depthLeft))
+	{
+	  attack<P>(depth, passCount + 1);
+	}
 #if NTESUKI_DEBUG
 	std::cerr << "\nattack\t" << depth
 		  << "\t" << passCount << "\n"
@@ -119,10 +137,13 @@ namespace osl
 #endif
 #if USE_CHECKMATER
 	Move checkmatemove;
-	if (checkmater.template isWinningState<P>(nodeLimit, state, path, checkmatemove))
+	if ((*record)[passLeft] != newNtesukiUnknown(0))
 	{
-	  result = NTESUKI_YES;
-	  return;
+	  if (checkmater.template isWinningState<P>(20, state, path, checkmatemove))
+	  {
+	    result = NTESUKI_YES;
+	    return;
+	  }
 	}
 #endif
 
@@ -136,6 +157,7 @@ namespace osl
 #if NTESUKI_DEBUG
 	  std::cerr << "\nattack failed";
 #endif
+	  (*record)[passLeft] = result;
 	  return;
 	}
 
@@ -144,13 +166,25 @@ namespace osl
 	{
 	  AttackHelper<NtesukiSearcher, P> helper(this, depth, passCount);
 	  ApplyMoveWithPath<P>::doUndoMove(state, path, moves[i], helper);
-	  if (NTESUKI_YES == result) return;
+	  if (NTESUKI_YES == result)
+	  {
+	    (*record)[passLeft] = result;
+	    return;
+	  }
 	  else if (NTESUKI_NO != result) unknown = true;
 	}
 
 	/* Á´¤Æ¤Î¹¶¤á¼ê¤¬¼ºÇÔ */
-	if (unknown) result = newNtesukiUnknown (depthLimit - depth);
-	else assert(NTESUKI_NO == result);
+	if (unknown)
+	{
+	  result = newNtesukiUnknown (depthLeft);
+	  (*record)[passLeft] = result;
+	}
+	else
+	{
+	  assert(NTESUKI_NO == result);
+	  (*record)[passLeft] = result;
+	}
       }
 
       template <Player P>
@@ -158,20 +192,37 @@ namespace osl
       defence(int depth, int passCount)
       {
 	assert(P == state.getTurn());
-	{
-	  ++nodeCount;
-	}
+	++nodeCount;
 
 	NtesukiRecord *record = table.find(state.getHash());
 	if (! record)
 	{
 	  record = table.allocate(state.getHash());
 	}
-	
+
+	//look up table
+	const int depthLeft = depthLimit - depth;
+	const int passLeft = passLimit - passCount;
+	if ((! isUnknown((*record)[passLeft]))
+	    || (*record)[passLeft] >= newNtesukiUnknown(depthLeft))
+	{
+	  result = (*record)[passLeft];
+	  return;
+	}
+	assert(isUnknown((*record)[passLeft]));
+
 	if (depth > depthLimit)
 	{
 	  result = newNtesukiUnknown(0);
 	  return;
+	}
+
+	//Â¿½ÅÈ¿Éü¿¼²½
+	if (passLeft > 0 &&
+	    isUnknown((*record)[passLeft - 1]) &&
+	    (*record)[passLeft - 1] < newNtesukiUnknown(depthLeft))
+	{
+	  defence<P>(depth, passCount + 1);
 	}
 
 #if NTESUKI_DEBUG
@@ -204,6 +255,7 @@ namespace osl
 #if NTESUKI_DEBUG
 	    std::cerr << "\nattack suceeded";
 #endif
+	    (*record)[passLeft] = result;
 	    return;
 	  }
 	}
@@ -217,6 +269,7 @@ namespace osl
 	    if(underAttack)
 	    {
 	      result = NTESUKI_NO;
+	      (*record)[passLeft] = result;
 	      return;
 	    }
 #endif
@@ -228,6 +281,7 @@ namespace osl
 #if NTESUKI_DEBUG
 	      std::cerr << "\nattack failed";
 #endif
+	      (*record)[passLeft] = result;
 	      return;
 	    }
 	    
@@ -237,6 +291,7 @@ namespace osl
 	    attack<PlayerTraits<P>::opponent>(depth + 1, passCount + 1);
 	    path.popMove(MOVE_INVALID);
 	    state.changeTurn();
+	    (*record)[passLeft] = result;
 	    return;
 	  }
 	}
