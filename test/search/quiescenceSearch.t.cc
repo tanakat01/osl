@@ -57,6 +57,16 @@ using namespace osl::search;
 using namespace osl::eval;
 extern bool isShortTest;
 
+const int Gold = PtypeEvalTraits<GOLD>::val;
+const int Silver = PtypeEvalTraits<SILVER>::val;
+const int Psilver = PtypeEvalTraits<PSILVER>::val;
+const int Rook = PtypeEvalTraits<ROOK>::val;
+const int Knight = PtypeEvalTraits<KNIGHT>::val;
+const int Pawn = PtypeEvalTraits<PAWN>::val;
+const int Pknight = PtypeEvalTraits<PKNIGHT>::val;
+const int Bishop = PtypeEvalTraits<BISHOP>::val;
+const int Pbishop = PtypeEvalTraits<PBISHOP>::val;
+
 typedef HashEffectState state_t;
 typedef QuiescenceSearch<state_t,PieceEval> qsearch_t;
 
@@ -218,16 +228,16 @@ void QuiescenceSearchTest::testCaptureWhite()
 			    "P2 * -GI *  *  *  *  *  *  * \n"
 			    "P3-FU * -FU-FU-FU-FU-FU-FU-FU\n"
 			    "P4 * +FU *  *  *  *  *  *  * \n"
-			    "P5 * -FU *  *  *  *  *  *  * \n"
-			    "P6 * -HI *  *  *  *  * -KA * \n"
-			    "P7+FU+HI+FU+FU+FU+FU+GI+FU+FU\n"
-			    "P8 * +KA+GI *  *  * +FU *  * \n"
+			    "P5 * -FU *  *  *  *  *  * -KA\n"
+			    "P6 * -HI+FU *  *  *  *  *  * \n"
+			    "P7+FU+HI+KA+FU+FU+FU+GI+FU+FU\n"
+			    "P8 *  * +GI *  *  * +FU *  * \n"
 			    "P9+KY+KE * +KI+OU+KI * +KE+KY\n"
 			    "-\n").getInitialState());
     qsearch_t searcher2(state2, table);
     PieceEval ev2(state2);
     const int val2 = searcher2.search(WHITE, ev2, Move(Position(7,8),SILVER,BLACK));
-    CPPUNIT_ASSERT_EQUAL(266, val2); // 0 + 脅威
+    CPPUNIT_ASSERT_EQUAL(0, val2); // 0 + 脅威
   }
 }
 
@@ -251,7 +261,7 @@ void QuiescenceSearchTest::testCaptureCheck()
     qsearch_t searcher0(state0, table);
     PieceEval ev0(state0);
     const int val0 = searcher0.search(WHITE, ev0, Move(Position(3,2),SILVER,BLACK));
-    CPPUNIT_ASSERT_EQUAL(-150, val0); // -PtypeEvalTraits<PAWN>::val*2 + 31NG
+    CPPUNIT_ASSERT_EQUAL(-Pawn*2+Psilver-Silver, val0);
   }
   {
     // 32金を取ると王が素抜き
@@ -320,7 +330,8 @@ void QuiescenceSearchTest::testCaptureCheck()
     // +2818OU -4938NG PASS
     const Move last_move = Move(Position(3,9),BISHOP,WHITE);
     const int val3  = searcher3.search(BLACK, ev, last_move);
-    const int val3n = searcher3.search<BLACK>(-8676, -8672, ev, last_move); // -3550, -3546
+    const int val3n = searcher3.search<BLACK>(val3-2, val3+2, 
+					      ev, last_move);
     // window を狭めても結果が同じ
     CPPUNIT_ASSERT_EQUAL(val3, val3n);
   }
@@ -363,7 +374,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
     qsearch_t searcher(state, table);
     PieceEval ev(state);
     const int val1 = searcher.search(WHITE, ev, Move(Position(7,6),PAWN,BLACK));
-    CPPUNIT_ASSERT_EQUAL(200, val1); // + 脅威
+    CPPUNIT_ASSERT_EQUAL(Pawn*2, val1);
   }
   {
     // 王で飛車を取って王手回避
@@ -400,7 +411,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
     qsearch_t searcher(state, table);
     PieceEval ev(state);
     const int val1 = searcher.search(WHITE, ev, Move(Position(8,2),GOLD,WHITE));
-    CPPUNIT_ASSERT_EQUAL(200, val1);
+    CPPUNIT_ASSERT_EQUAL(Pawn*2, val1);
   }
   {
     // バグの可能性があったが QuiescenceSearch のせいではないようだ
@@ -550,7 +561,7 @@ void QuiescenceSearchTest::testTakeBack()
     PieceEval ev(state);
     const int value = searcher.takeBackValue<WHITE>
       (1000, -1000, ev, Move(Position(2,4),PAWN,BLACK));
-    CPPUNIT_ASSERT_EQUAL(-200, value);
+    CPPUNIT_ASSERT_EQUAL(-Pawn*2, value);
   }
   {
     state_t state(CsaString(	// 取れない

@@ -40,7 +40,7 @@ void NearKing24Test::testIO()
   std::ostringstream os;
   os << n;
   const std::string expected =
-    "0 1 2 0 2 0 0 	4 1 0 0 0 1 0 	86  0 0  0 0  0 1  0 1  -15 0  12 0  0 0  10 0  0 1  -15 0  10 0  13 0  10 2  -15 0  0 1  13 1  0 1  0 1  -15 0  0 1  -10 0  0 1  -6 0  -15 0  1350 ";
+    "0 1 2 0 2 0 0 	4 1 0 0 0 1 0 	86  0 0  0 0  0 1  0 1  -15 0  12 0  0 0  10 0  0 1  -15 0  10 0  13 0  10 2  -15 0  0 1  13 1  0 1  0 1  -15 0  0 1  -10 0  0 1  -6 0  -15 0  1728 ";
   CPPUNIT_ASSERT_EQUAL(expected, os.str());
 
   const stat::SparseInstance a = n.make_instance();
