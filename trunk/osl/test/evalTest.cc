@@ -56,18 +56,29 @@ void evalTest::setUp(){
 }
 
 void evalTest::testShow(){
-  if (! isShortTest)
-  {
-    for(int i=PTYPEO_MIN;i<=PTYPEO_MAX;i++){
-      PtypeO ptypeO=static_cast<PtypeO>(i);
+  for(int i=PTYPEO_MIN;i<=PTYPEO_MAX;i++){
+    PtypeO ptypeO=static_cast<PtypeO>(i);
+    if (! isShortTest)
       std::cout << ptypeO << ",val=" << ptypeEvalTable.getVal(ptypeO);
-      if(isPiece(ptypeO)){
+    if(isPiece(ptypeO))
+    {
+      CPPUNIT_ASSERT(ptypeEvalTable.getVal(ptypeO)
+		     *playerToMul(getOwner(ptypeO))>0);
+      if (! isShortTest)
 	std::cout << ", captureVal=" <<  ptypeEvalTable.getCaptureVal(ptypeO) << std::endl;
-	if(isPromoted(ptypeO))
+      CPPUNIT_ASSERT(ptypeEvalTable.getCaptureVal(ptypeO)
+		     *playerToMul(getOwner(ptypeO))<0);
+      if(isPromoted(ptypeO))
+      {
+      
+	if (! isShortTest)
 	  std::cout << ", promoteVal=" <<  ptypeEvalTable.getPromoteVal(ptypeO);
+	CPPUNIT_ASSERT(ptypeEvalTable.getPromoteVal(ptypeO)
+		       *playerToMul(getOwner(ptypeO))>0);
       }
-      std::cout << std::endl;
     }
+    if (! isShortTest)
+      std::cout << std::endl;
   }
 }
 
@@ -102,31 +113,31 @@ void evalTest::testSimpleEval(){
 void evalTest::testSoma(){
   EvalHashEffectState eState(state);
   {
-    int ret=eState.template computeValWithMove<BLACK>( newMove(newPosition(1,5),newPosition(1,4),PAWN,PAWN,false,BLACK) );
+    int ret=eState.computeValWithMove(BLACK,newMove(newPosition(1,5),newPosition(1,4),PAWN,PAWN,false,BLACK) );
     /** 相手が取り替えさないのが最善 */
-    CPPUNIT_ASSERT(-300==ret ||(std::cout << "ret\t" << ret << std::endl,0));
+    CPPUNIT_ASSERT_EQUAL(-300, ret);
   }
   {
-    int ret=eState.template computeValWithMove<BLACK>( newMove(newPosition(6,5),newPosition(9,2),PBISHOP,PTYPE_EMPTY,true,BLACK) );
+    int ret=eState.computeValWithMove(BLACK,newMove(newPosition(6,5),newPosition(9,2),PBISHOP,PTYPE_EMPTY,true,BLACK) );
     /** 香車取り返し only */
-    CPPUNIT_ASSERT(-2100==ret ||(std::cout << "ret\t" << ret << std::endl,0));
+    CPPUNIT_ASSERT_EQUAL(-2100, ret);
   }
   {
-    int ret=eState.template computeValWithMove<BLACK>( newMove(newPosition(6,5),newPosition(8,3),PBISHOP,PTYPE_EMPTY,true,BLACK) );
+    int ret=eState.computeValWithMove(BLACK,newMove(newPosition(6,5),newPosition(8,3),PBISHOP,PTYPE_EMPTY,true,BLACK) );
     /** 成り得 */
-    CPPUNIT_ASSERT(-150==ret ||(std::cout << "ret\t" << ret << std::endl,0));
+    CPPUNIT_ASSERT_EQUAL(-150, ret);
   }
   {
-    int ret=eState.template computeValWithMove<BLACK>( newMove(newPosition(6,5),newPosition(2,1),PBISHOP,KNIGHT,true,BLACK) );
-    CPPUNIT_ASSERT(-1300==ret ||(std::cout << "ret\t" << ret << std::endl,0));
+    int ret=eState.computeValWithMove(BLACK,newMove(newPosition(6,5),newPosition(2,1),PBISHOP,KNIGHT,true,BLACK) );
+    CPPUNIT_ASSERT_EQUAL(-1300, ret);
   }
   {
-    int ret=eState.template computeValWithMove<BLACK>( newMove(newPosition(8,4),newPosition(7,2),PKNIGHT,PTYPE_EMPTY,true,BLACK) );
-    CPPUNIT_ASSERT(-1300==ret ||(std::cout << "ret\t" << ret << std::endl,0));
+    int ret=eState.computeValWithMove(BLACK,newMove(newPosition(8,4),newPosition(7,2),PKNIGHT,PTYPE_EMPTY,true,BLACK) );
+    CPPUNIT_ASSERT_EQUAL(-1300, ret);
   }
   {
-    int ret1=eState.template computeValWithMove<BLACK>( newMove(newPosition(6,5),newPosition(5,4),BISHOP,PTYPE_EMPTY,false,BLACK) );
-    CPPUNIT_ASSERT(-2100==ret1 ||(std::cout << "ret\t" << ret1 << std::endl,0));
+    int ret1=eState.computeValWithMove(BLACK,newMove(newPosition(6,5),newPosition(5,4),BISHOP,PTYPE_EMPTY,false,BLACK) );
+    CPPUNIT_ASSERT_EQUAL(-2100, ret1);
   }
 }
 void evalTest::testBug(){
