@@ -19,7 +19,7 @@ namespace osl
 
     /**
      * 同じ盤面(持駒は異なってよい)に関する CheckHashRecord のリスト.
-     * ArrayCheckHashTable が使う．
+     * ArrayCheckHashTable や DominanceTable が使う．
      */
     struct SameBoardList 
     {
@@ -61,8 +61,7 @@ namespace osl
 	if (! record.isVisited)
 	{
 	  proofLL = std::max(getProof(record.proofDisProof), proofLL);
-	  if ((record.proofDisProof != NoEscape)
-	      && (getDisProof(record.proofDisProof) == 0))
+	  if (getDisProof(record.proofDisProof) == 0)
 	  {
 	    disProofUL = 0;
 	    finalByDominance = &record;

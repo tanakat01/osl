@@ -8,6 +8,7 @@
 #else
 #  include <hash_map>
 #endif
+#include <iostream>
 
 namespace osl
 {
@@ -28,6 +29,9 @@ namespace osl
     }
     SimpleCheckHashTable::~SimpleCheckHashTable()
     {
+#ifdef CHECKMATE_DEBUG
+      confirmNoVisitedRecords();
+#endif
     }
 
     CheckHashRecord * SimpleCheckHashTable::find(const HashKey& key)
@@ -59,6 +63,20 @@ namespace osl
     }
     void SimpleCheckHashTable::confirmNoVisitedRecords() const
     {
+      size_t visited = 0;
+      for (Table::const_iterator p=table->begin(); p!=table->end(); ++p)
+      {
+	if (p->second.isVisited)
+	{
+	  ++visited;
+	  std::cerr << p->first << " " << &p->second << "\n";
+	}
+      }
+      if (visited)
+      {
+	std::cerr << "SimpleCheckHashTable::confirmNoVisitedRecords " 
+		  << visited << " visited nodes found\n";
+      }
     }
   } // namespace checkmate
 } // namespace osl
