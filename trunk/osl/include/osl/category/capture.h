@@ -7,34 +7,35 @@
 #include "osl/category/categoryTraits.h"
 #include "osl/category/probTable.h"
 #include "osl/moveStack.h"
+#include <boost/static_assert.hpp>
 
 namespace osl
 {
   namespace category
   {
     /**
-     * 普通の capture
+     * Capture のための準備
      */
-    struct Capture : public StandardProbabilityCategory
+    struct CaptureCommon : public StandardProbabilityCategory
     {
       static const PieceValueTable probTable;
       static const int minProb() { return 89; }
-      static const char *getName() { return "Capture"; }
+    };
+    /**
+     * 普通の capture
+     * @param PTYPE この種類の駒を取る
+     */
+    template <Ptype PTYPE>
+    struct Capture : public CaptureCommon
+    {
+      BOOST_STATIC_ASSERT(PtypeTraits<PTYPE>::isBasic);	// 手抜き
+      static const char *getName();
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
-	return (getCapturePtype(move) != PTYPE_EMPTY);
+	const Ptype target = getCapturePtype(move);
+	return (target != PTYPE_EMPTY) && (unpromote(target) == PTYPE);
       }
-#if 0
-      static void generate(const CategoryEnv& env, MoveVector& out)
-      {
-	// 相手の駒に対してループを回す
-	if (state.hasEffectBy(state.getTurn(),to))
-	{
-	  GenerateCaptureMoves<effect_state_t,StoreMoveAction>::
-	    generateMoves(state.getTurn(),state,to,store);
-	}
-      }
-#endif
+      static void generate(const CategoryEnv& env, MoveVector& out);
     };
 
     /**
@@ -45,7 +46,7 @@ namespace osl
     {
       static const PieceValueTable& probTable;
       // static int fixedProb() { return 325; }
-      static const int minProb() { return Capture::minProb(); }
+      static const int minProb() { return CaptureCommon::minProb(); }
       static const char *getName() { return "ContinueCapture"; }
       static bool isEffective(const CategoryEnv& env)
       {
@@ -57,7 +58,7 @@ namespace osl
 	  return false;
 	const Move lastLastMove=env.history->lastMove(2);
 	return (getFrom(move) == getTo(lastLastMove)) 
-	  && Capture::isInCategory(env,move);
+	  && (getCapturePtype(move) != PTYPE_EMPTY);
       }
       struct PositionAction;
       static void generate(const CategoryEnv& env, MoveVector& out);

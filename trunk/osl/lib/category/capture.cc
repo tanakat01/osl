@@ -1,9 +1,46 @@
 /* capture.cc
  */
 #include "osl/category/capture.h"
+#include "osl/generateCaptureMoves.h"
+#include "osl/storeMoveAction.h"
 
 const osl::category::PieceValueTable& 
-osl::category::ContinueCapture::probTable(osl::category::Capture::probTable);
+osl::category::ContinueCapture::probTable(osl::category::CaptureCommon::probTable);
+
+template <osl::Ptype PTYPE>
+void osl::category::Capture<PTYPE>::
+generate(const CategoryEnv& env, MoveVector& out)
+{
+  StoreMoveAction a(out);
+  for (int i=PtypeTraits<PTYPE>::indexMin; 
+       i<PtypeTraits<PTYPE>::indexLimit; i++)
+  {
+    const Piece target = env.state->getPieceOf(i);
+    if (getOwner(target) == alt(env.state->getTurn()))
+    {
+      GenerateCaptureMoves<NumEffectState,StoreMoveAction>
+	::generateMoves(env.state->getTurn(), *env.state, 
+			getPosition(target), a);
+    }
+  }
+}
+
+template <osl::Ptype PTYPE>
+const char * osl::category::Capture<PTYPE>::getName()
+{
+  static std::string name = std::string("Capture-")
+    + PtypeTraits<PTYPE>::name();
+  return name.c_str(); 
+}
+
+template struct osl::category::Capture<osl::ROOK>;
+template struct osl::category::Capture<osl::BISHOP>;
+template struct osl::category::Capture<osl::GOLD>;
+template struct osl::category::Capture<osl::SILVER>;
+template struct osl::category::Capture<osl::KNIGHT>;
+template struct osl::category::Capture<osl::LANCE>;
+template struct osl::category::Capture<osl::PAWN>;
+
 
 struct osl::category::ContinueCapture::PositionAction
 {
@@ -61,7 +98,7 @@ ContinueCapture::generate(const CategoryEnv& env, MoveVector& out)
   env.state->forEachEffectOfPiece(attacker,a);
 }
 
-const osl::category::PieceValueTable osl::category::Capture::probTable={{
+const osl::category::PieceValueTable osl::category::CaptureCommon::probTable={{
   1000, // -2750
   1000, // -2718
   1000, // -2686

@@ -16,7 +16,8 @@ namespace osl{
   /**
    * 利きをつける手を生成するためのテーブル．
    */
-  class AddEffectTable{
+  class AddEffectTable
+  {
     CArray<NearMask,(8*BOARD_WIDTH+8)*2+1> nearMask[PTYPE_SIZE];
     CArray<NearMask,(8*BOARD_WIDTH+8)*2+1> nearMaskWithPromote[PTYPE_SIZE];
     CArray<NearMask,(8*BOARD_WIDTH+8)*2+1> nearMaskLong[PTYPE_SIZE];
