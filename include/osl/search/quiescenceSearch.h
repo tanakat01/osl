@@ -119,7 +119,8 @@ namespace osl
       {
 	assert(last_move.player() == alt(P));
 	assert(state.getTurn() == P);
-	return search<P>(base_t::windowMax(alt(P)), base_t::windowMax(P), 
+	return search<P>(base_t::winThreshold(alt(P)), 
+			 base_t::winThreshold(P), 
 			 ev, last_move);
       }
       int search(Player P, eval_t ev, Move last_move)
@@ -136,19 +137,18 @@ namespace osl
 	assert(last_move.player() == alt(P));
 	const int pawn_value = eval_t::captureValue(newPtypeO(alt(P),PAWN));
 	const int alpha = EvalTraits<P>::max
-	  (base_t::windowMax(alt(P)), 
-	   window.beta() - eval::delta(P) - pawn_value/4);
+	  (base_t::winThreshold(alt(P)), 
+	   window.beta() - pawn_value/4);
 	const int beta = EvalTraits<P>::min
-	  (base_t::windowMax(P), 
-	   window.beta()+eval::delta(P) + pawn_value/4);
+	  (base_t::winThreshold(P), 
+	   window.beta() + pawn_value/4);
 	return search<P>(alpha, beta, ev, last_move);
       }
       template <Player P>
       int search(const AlphaBetaWindow& window, eval_t ev, Move last_move)
       {
 	assert(last_move.player() == alt(P));
-	return search<P>(window.alpha()-EvalTraits<P>::delta, 
-			 window.beta()+EvalTraits<P>::delta, ev, last_move);
+	return search<P>(window.alpha(), window.beta(), ev, last_move);
       }
       template <Player P>
       int search(int alpha, int beta, eval_t ev, Move last_move);
@@ -236,7 +236,7 @@ namespace osl
       template <Player P>
       int staticValueWithThreat(eval_t ev)
       {
-	return staticValueWithThreat<P>(ev, base_t::winByCheckmate(alt(P)));
+	return staticValueWithThreat<P>(ev, base_t::winThreshold(alt(P)));
       }
       int staticValueWithThreat(eval_t ev)
       {
