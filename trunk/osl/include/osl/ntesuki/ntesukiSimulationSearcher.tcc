@@ -680,7 +680,7 @@ defenseForDisproof(const HashKey& key,
   /* 以前の bestMove を実行
    */	
   Move best_move = record->bestMove;
-  if (! best_move.isPass())
+  if (best_move.isNormal())
   {
     if (!state.template isAlmostValidMove<false>(best_move))
     {
