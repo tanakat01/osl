@@ -38,6 +38,18 @@ namespace osl
 	return array[cur++];
       }
     };
+    template <class Iter>
+    struct DoubleIteratorReader : public DoubleReader
+    {
+      Iter it;
+      explicit DoubleIteratorReader(Iter i) : it(i)
+      {
+      }
+      double read()
+      {
+	return *it++;
+      }
+    };
     
 
     /**

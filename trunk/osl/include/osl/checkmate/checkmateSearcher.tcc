@@ -23,6 +23,7 @@
 #  include "osl/stat/ratio.h"
 #endif
 #include <algorithm>
+#include <iostream>
 
 
 /** 証明のシミュレーションを有効に */
@@ -330,6 +331,8 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     {
       check_assert(! isPawnDropFoul(bestMove->record->proofDisProof, 
 				    bestMove->move));
+      if (record->bestMove == 0)
+	record->bestMove = bestMove;
       check_assert(bestMove == record->bestMove);
       (*record).template propagateCheckMate<P>(CheckMate);
       CheckMateRecorder::setLeaveReason("checkmate found");
@@ -371,12 +374,14 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     ApplyMoveWithPath<P>::doUndoMove(*state,path,bestMove->move,helper);
     check_assert(bestMove->record->isConfluence
 		 || (bestMove->record->parent == record));
-    if (record->finalByDominance)
+    if (isFinal(record->proofDisProof))
       return;
     if (getProof(pdp) == 0)
     {
       if (! isPawnDropFoul(pdp, bestMove->move))
       {
+	if (record->bestMove == 0) // TODO: 2057:72
+	  record->bestMove = bestMove;
 	check_assert(bestMove == record->bestMove);
 	(*record).template propagateCheckMate<P>(CheckMate); // CheckMate instead of NoEscape
 	CheckMateRecorder::setLeaveReason("checkmate found after move");
@@ -715,7 +720,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     check_assert(bestMove->record->isConfluence
 		 || (bestMove->record->parent == record)
 		 || record->finalByDominance);
-    if (record->finalByDominance)
+    if (isFinal(record->proofDisProof))
       return;
     if (getDisProof(bestMove->record->proofDisProof)==0)
     {
