@@ -1,8 +1,8 @@
 #include "osl/category/standardMoveGenerator.h"
 #include "osl/category/categoryListUtil.h"
 #include "osl/category/categoryUtil.h"
-#include "osl/category/probOfEachCategory.h"
-#include "osl/category/orderOfMove.h"
+#include "osl/category/analyzer/probOfEachCategory.h"
+#include "osl/category/analyzer/orderOfMove.h"
 #include "osl/stat/histogram.h"
 #include "osl/stat/average.h"
 #include "osl/container/moveStack.h"
@@ -36,6 +36,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(StandardMoveGeneratorTest);
 
 using namespace osl;
 using namespace osl::category;
+using namespace osl::category::analyzer;
 extern bool isShortTest;
 
 void StandardMoveGeneratorTest::testEscapeCut()

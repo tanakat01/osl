@@ -27,7 +27,6 @@ namespace osl
       /**
        * 複数のカテゴリを順に試す dispatcher
        * @return cut が起こったかどうか
-       * @param State 標準的なカテゴリでは effect_state が必要 eval, hash は不要
        */
       template <typename Head, typename Tail, typename Function>
       static bool forEachCategory(CategoryList<Head,Tail>, 

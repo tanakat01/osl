@@ -56,8 +56,9 @@ EVAL_SRCS = show-state.cc
 PPAIR_SRCS = pairdiff.cc pairedit.cc pairedit-defense.cc pairstat.cc 
 DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc \
 	printPtypeO.cc
-SRCS = generatorstat.cc checkstat.cc quiescencestat.cc random_play.cc \
-	showRecord.cc showOpening.cc \
+SRCS = generatorstat.cc make_move.cc \
+	checkstat.cc quiescencestat.cc random_play.cc \
+	showRecord.cc showOpening.cc convent.cc \
 	progress/show-state.cc \
 	$(patsubst %.cc,performance/%.cc,$(PERFORMANCE_SRCS)) \
 	$(patsubst %.cc,eval/%.cc,$(EVAL_SRCS)) \
@@ -65,7 +66,7 @@ SRCS = generatorstat.cc checkstat.cc quiescencestat.cc random_play.cc \
 	$(patsubst %.cc,debug/%.cc,$(DEBUG_SRCS))
 
 
-PROGRAMS = $(SRCS:.cc=) convert
+PROGRAMS = $(SRCS:.cc=) 
 CC = $(CXX)
 
 # CC, LDFLAGS, LOADLIBES を定義しておくと

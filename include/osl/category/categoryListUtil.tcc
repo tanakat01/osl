@@ -23,7 +23,7 @@ namespace osl
 	: out(o), state(s)
       {
       }
-      template <bool isKingEscape>
+      template <bool is_king_escape>
       bool operator()(const char */*category_name*/,
 		      const MoveLogProbVector& moves)
       {
@@ -41,7 +41,8 @@ namespace osl
 	    }
 	  }
 	}
-	return true;
+	const bool king_escape_generated = is_king_escape && (! moves.empty());
+	return ! king_escape_generated;
       }
     };
   } // namespace category
