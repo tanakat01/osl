@@ -61,7 +61,7 @@ MOVE_GENERATOR_OBJS = allMovesTest.o addEffectTest.o captureTest.o \
   escapeMovesTest.o promoteTest.o # addEffectWithoutEffectTest.o   
 MOVE_CLASSIFIER_OBJS = checkTest.o kingOpenMoveTest.o safeMoveTest.o \
 	pawnDropCheckmate.t.o attackDefenceAroundKing.t.o
-SEARCH_OBJS = mtdfTest.o problems.o simpleHashRecord.o \
+SEARCH_OBJS = mtdfTest.o problems.o simpleHashRecord.t.o \
 	searchRecorderTest.o simpleHashTableTest.o \
 	mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \
 	mtdfCaptureCheckIDTest.o mtdfdebug.o \
