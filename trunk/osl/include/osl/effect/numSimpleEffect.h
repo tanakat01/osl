@@ -631,7 +631,7 @@ namespace osl
     static 
     void prologue(state_t& s, Position to, Ptype ptype,
 		  Piece& oldPiece, int& num, PtypeO& ptypeO, 
-		  int& numIndex, int& numLow)
+		  int& numIndex, mask_t& numMask)
     {
 #if OSL_WORDSIZE == 64
       numIndex=0;
@@ -641,7 +641,8 @@ namespace osl
       const mask_t ownMochigoma=
 	s.standMask(P).getMask(numIndex) & Ptype_Table.getMaskLow(ptype);
       assert(ownMochigoma.any());
-      numLow = ownMochigoma.bsf();
+      numMask=ownMochigoma.lowestBit();
+      int numLow = ownMochigoma.bsf();
       num = numLow|(numIndex<<5);
       oldPiece=s.getPieceOf(num);
       Piece newPiece=oldPiece;
@@ -651,16 +652,16 @@ namespace osl
       s.effects.xorEffect(s,ptypeO,to,num);
       s.setBoard(to,newPiece);
       s.effects.xorBlockAt(s,to);
-      s.standMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
-      s.getOnBoardMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
+      s.standMask(P).xorMask(numIndex,numMask);
+      s.getOnBoardMask(P).xorMask(numIndex,numMask);
     }
 
     static 
     void epilogue(state_t& s, Position to, Piece oldPiece, 
-		  int num, PtypeO ptypeO, int numIndex, int numLow)
+		  int num, PtypeO ptypeO, int numIndex, mask_t numMask)
     {
-      s.standMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
-      s.getOnBoardMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
+      s.standMask(P).xorMask(numIndex,numMask);
+      s.getOnBoardMask(P).xorMask(numIndex,numMask);
       s.setBoard(to,Piece::EMPTY());
       s.effects.xorEffect(s,ptypeO,to,num);
       s.effects.xorBlockAt(s,to);
@@ -676,8 +677,9 @@ namespace osl
   {
     Piece oldPiece;
     PtypeO ptypeO;
-    int num, numIndex, numLow;
-    prologue(s, to, ptype, oldPiece, num, ptypeO, numIndex, numLow);
+    int num, numIndex;
+    mask_t numMask;
+    prologue(s, to, ptype, oldPiece, num, ptypeO, numIndex, numMask);
 
     if (ptype==PAWN)
     {
@@ -693,7 +695,7 @@ namespace osl
       func(to);
       s.changeTurn();
     }
-    epilogue(s, to, oldPiece, num, ptypeO, numIndex, numLow);
+    epilogue(s, to, oldPiece, num, ptypeO, numIndex, numMask);
     
   }
 
