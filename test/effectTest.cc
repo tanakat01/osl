@@ -83,7 +83,7 @@ void effectTest::testMove(){
   CPPUNIT_ASSERT(eState.isConsistent(true));
 
   // gold¤òput
-  eState.doPutMove(newPosition(8,9),GOLD);
+  eState.doDropMove(newPosition(8,9),GOLD);
   eState.setTurn(alt(eState.getTurn()));
   CPPUNIT_ASSERT(eState.isConsistent(true));
 
@@ -97,7 +97,7 @@ void effectTest::testMove(){
   CPPUNIT_ASSERT(eState.isConsistent(true));
 
   eState.setTurn(alt(eState.getTurn()));
-  eState.undoPutMove(newPosition(8,9),GOLD);
+  eState.undoDropMove(newPosition(8,9),GOLD);
   CPPUNIT_ASSERT(eState.isConsistent(true));
   eState.setTurn(alt(eState.getTurn()));
 

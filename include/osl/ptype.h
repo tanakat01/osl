@@ -107,8 +107,8 @@ namespace osl{
     static const char *csaName(){ return "KI";}
     static const int indexMin=26;
     static const int indexLimit=30;
-    static const int putBlackFromY=1;
-    static const int putBlackToY=9;
+    static const int dropBlackFromY=1;
+    static const int dropBlackToY=9;
     static const int moveMask=
     DirectionTraits<UL>::mask|DirectionTraits<U>::mask
     |DirectionTraits<UR>::mask|DirectionTraits<L>::mask
@@ -125,8 +125,8 @@ namespace osl{
     static const char *csaName(){ return "FU";}
     static const int indexMin=0;
     static const int indexLimit=18;
-    static const int putBlackFromY=2;
-    static const int putBlackToY=9;
+    static const int dropBlackFromY=2;
+    static const int dropBlackToY=9;
     static const int moveMask=DirectionTraits<U>::mask;
   };
   
@@ -153,8 +153,8 @@ namespace osl{
     static const char *csaName(){ return "KY";}
     static const int indexMin=32;
     static const int indexLimit=36;
-    static const int putBlackFromY=2;
-    static const int putBlackToY=9;
+    static const int dropBlackFromY=2;
+    static const int dropBlackToY=9;
     static const int moveMask=DirectionTraits<LONG_U>::mask;
   };
   
@@ -181,8 +181,8 @@ namespace osl{
     static const char *csaName(){ return "KE";}
     static const int indexMin=18;
     static const int indexLimit=22;
-    static const int putBlackFromY=3;
-    static const int putBlackToY=9;
+    static const int dropBlackFromY=3;
+    static const int dropBlackToY=9;
     static const int moveMask=DirectionTraits<UUL>::mask|DirectionTraits<UUR>::mask;
   };
   
@@ -209,8 +209,8 @@ namespace osl{
     static const char *csaName(){ return "GI";}
     static const int indexMin=22;
     static const int indexLimit=26;
-    static const int putBlackFromY=1;
-    static const int putBlackToY=9;
+    static const int dropBlackFromY=1;
+    static const int dropBlackToY=9;
     static const int moveMask=
     DirectionTraits<UL>::mask|DirectionTraits<U>::mask
     |DirectionTraits<UR>::mask|DirectionTraits<DL>::mask
@@ -240,8 +240,8 @@ namespace osl{
     static const char *csaName(){ return "KA";}
     static const int indexMin=36;
     static const int indexLimit=38;
-    static const int putBlackFromY=1;
-    static const int putBlackToY=9;
+    static const int dropBlackFromY=1;
+    static const int dropBlackToY=9;
     static const int moveMask=
     DirectionTraits<LONG_UL>::mask|DirectionTraits<LONG_UR>::mask
     |DirectionTraits<LONG_DL>::mask|DirectionTraits<LONG_DR>::mask;
@@ -274,8 +274,8 @@ namespace osl{
     static const char *csaName(){ return "HI";}
     static const int indexMin=38;
     static const int indexLimit=40;
-    static const int putBlackFromY=1;
-    static const int putBlackToY=9;
+    static const int dropBlackFromY=1;
+    static const int dropBlackToY=9;
     static const int moveMask=
     DirectionTraits<LONG_U>::mask|DirectionTraits<LONG_L>::mask
     |DirectionTraits<LONG_R>::mask|DirectionTraits<LONG_D>::mask;
@@ -309,8 +309,8 @@ namespace osl{
     static const char *csaName(){ return "OU";}
     static const int indexMin=30;
     static const int indexLimit=32;
-    static const int putBlackFromY=1;
-    static const int putBlackToY=9;
+    static const int dropBlackFromY=1;
+    static const int dropBlackToY=9;
     static const int moveMask=
     DirectionTraits<U>::mask|DirectionTraits<L>::mask
     |DirectionTraits<R>::mask|DirectionTraits<D>::mask
@@ -404,18 +404,18 @@ namespace osl{
   
   template<Ptype T,Player P>
   struct PtypePlayerTraits{
-    static inline bool canPutToCheck(Position pos,Int2Type<false>){ return true; }
-    static inline bool canPutToCheck(Position pos,Int2Type<true>){
-      if(PtypeTraits<T>::putBlackFromY == 1)
+    static inline bool canDropToCheck(Position pos,Int2Type<false>){ return true; }
+    static inline bool canDropToCheck(Position pos,Int2Type<true>){
+      if(PtypeTraits<T>::dropBlackFromY == 1)
 	return true; 
       else if(P==BLACK){
-	return pos>=newPosition(1,PtypeTraits<T>::putBlackFromY);
+	return pos>=newPosition(1,PtypeTraits<T>::dropBlackFromY);
       }
       else
-	return pos<=newPosition(9,10-PtypeTraits<T>::putBlackFromY);
+	return pos<=newPosition(9,10-PtypeTraits<T>::dropBlackFromY);
     }
-    static inline bool canPutTo(Position pos){
-      return canPutToCheck(pos,Int2Type<PtypeTraits<T>::isBasic>());
+    static inline bool canDropTo(Position pos){
+      return canDropToCheck(pos,Int2Type<PtypeTraits<T>::isBasic>());
     }
   };
   
@@ -547,7 +547,7 @@ namespace osl{
     CArray<bool, PTYPE_SIZE> betterToPromote;
     CArray<int, PTYPE_SIZE> moveMasks;
 #endif
-    Position canPutLimit[2][PTYPE_SIZE];
+    Position canDropLimit[2][PTYPE_SIZE];
     // これらの2次元配列は2^nにそろえておいた方が速い．
     EffectContent effectTable[PTYPEO_SIZE][(8*BOARD_WIDTH+8)*2+1];
     EffectContent effectTableNotLongU[PTYPEO_SIZE][(8*BOARD_WIDTH+8)*2+1];
@@ -572,9 +572,9 @@ namespace osl{
 	numIndices[static_cast<int>(promote(T))]=PtypeFuns<T>::indexNum;
       }
       /** 黒 */
-      canPutLimit[0][static_cast<int>(T)]=newPosition(1,PtypeTraits<T>::putBlackFromY);
+      canDropLimit[0][static_cast<int>(T)]=newPosition(1,PtypeTraits<T>::dropBlackFromY);
       /** 白 */
-      canPutLimit[1][static_cast<int>(T)]=newPosition(9,10-PtypeTraits<T>::putBlackFromY);
+      canDropLimit[1][static_cast<int>(T)]=newPosition(9,10-PtypeTraits<T>::dropBlackFromY);
     }
     template<Ptype T>
     void initPtype(){
@@ -599,9 +599,9 @@ namespace osl{
     bool isBetterToPromote(Ptype ptype) const{
       return betterToPromote[ptype];
     }
-    int getCanPutLimit(Player player,Ptype ptype) const{
+    int getCanDropLimit(Player player,Ptype ptype) const{
       assert(isValid(ptype) && !isPromoted(ptype));
-      return canPutLimit[playerToIndex(player)][ptype];
+      return canDropLimit[playerToIndex(player)][ptype];
     }
     const char *getName(Ptype ptype) const{
       return names[ptype];
@@ -634,32 +634,32 @@ namespace osl{
   extern PtypeTable ptypeTable;
 #if 0
   template<Player P> 
-  bool canPutTo(Ptype ptype,Position pos){
+  bool canDropTo(Ptype ptype,Position pos){
     switch(ptype){
-    case PAWN: return PtypePlayerTraits<PAWN,P>::canPutTo(pos);
-    case LANCE: return PtypePlayerTraits<LANCE,P>::canPutTo(pos);
-    case KNIGHT: return PtypePlayerTraits<KNIGHT,P>::canPutTo(pos);
-    case SILVER: return PtypePlayerTraits<SILVER,P>::canPutTo(pos);
-    case GOLD: return PtypePlayerTraits<GOLD,P>::canPutTo(pos);
-    case BISHOP: return PtypePlayerTraits<BISHOP,P>::canPutTo(pos);
-    case ROOK: return PtypePlayerTraits<ROOK,P>::canPutTo(pos);
-    default: // king も含めてputできない
+    case PAWN: return PtypePlayerTraits<PAWN,P>::canDropTo(pos);
+    case LANCE: return PtypePlayerTraits<LANCE,P>::canDropTo(pos);
+    case KNIGHT: return PtypePlayerTraits<KNIGHT,P>::canDropTo(pos);
+    case SILVER: return PtypePlayerTraits<SILVER,P>::canDropTo(pos);
+    case GOLD: return PtypePlayerTraits<GOLD,P>::canDropTo(pos);
+    case BISHOP: return PtypePlayerTraits<BISHOP,P>::canDropTo(pos);
+    case ROOK: return PtypePlayerTraits<ROOK,P>::canDropTo(pos);
+    default: // king も含めてdropできない
       return false;
     }
   }
 #else
   template<Player P> 
-  static inline bool canPutTo(Ptype ptype,Position pos);
+  static inline bool canDropTo(Ptype ptype,Position pos);
   template<>
-  static inline bool canPutTo<BLACK>(Ptype ptype,Position pos){
-    return static_cast<int>(pos)>=ptypeTable.getCanPutLimit(BLACK,ptype);
+  static inline bool canDropTo<BLACK>(Ptype ptype,Position pos){
+    return static_cast<int>(pos)>=ptypeTable.getCanDropLimit(BLACK,ptype);
   }
   template<>
-  static inline bool canPutTo<WHITE>(Ptype ptype,Position pos){
-    return static_cast<int>(pos)<=ptypeTable.getCanPutLimit(WHITE,ptype);
+  static inline bool canDropTo<WHITE>(Ptype ptype,Position pos){
+    return static_cast<int>(pos)<=ptypeTable.getCanDropLimit(WHITE,ptype);
   }
 #endif
-  bool canPutTo(Player pl,Ptype ptype,Position pos);
+  bool canDropTo(Player pl,Ptype ptype,Position pos);
   
 }
 

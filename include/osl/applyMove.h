@@ -14,7 +14,7 @@ namespace osl
   template <class State>
   struct ApplyDoUndoCaptureMove;
   template <class State>
-  struct ApplyDoUndoPutMove;
+  struct ApplyDoUndoDropMove;
 
   /**
    * doUndoMove を呼ぶためのインターフェース
@@ -32,7 +32,7 @@ namespace osl
       Position to=getTo(move);
       if(from==OFFBOARD){
 	assert(state.getPieceAt(to) == PIECE_EMPTY);
-	ApplyDoUndoPutMove<State>::template doUndoPutMove<Func>(state,to,getPtype(move),f);
+	ApplyDoUndoDropMove<State>::template doUndoDropMove<Func>(state,to,getPtype(move),f);
       }
       else{
 	assert(state.getPieceAt(from) != PIECE_EMPTY);
@@ -69,16 +69,16 @@ namespace osl
     }
   };
   template <class State>
-  struct ApplyDoUndoPutMove
+  struct ApplyDoUndoDropMove
   {
     template <typename F>
-    static void doUndoPutMove(State& s, Position to, Ptype ptype,F func)
+    static void doUndoDropMove(State& s, Position to, Ptype ptype,F func)
     {
-      s.doPutMove(to,ptype);
+      s.doDropMove(to,ptype);
       s.setTurn(alt(s.getTurn()));
       func(to);
       s.setTurn(alt(s.getTurn()));
-      s.undoPutMove(to,ptype);
+      s.undoDropMove(to,ptype);
     }
   };
   template <class State>

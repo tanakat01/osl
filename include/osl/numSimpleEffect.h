@@ -78,7 +78,7 @@ namespace osl {
   template <class State>
   struct ApplyDoUndoCaptureMove;
   template <class State>
-  struct ApplyDoUndoPutMove;
+  struct ApplyDoUndoDropMove;
 
   template<class State>
   class NumSimpleEffect;
@@ -98,7 +98,7 @@ namespace osl {
     typedef NumSimpleEffect state_t;
     friend class ApplyDoUndoSimpleMove<NumSimpleEffect>;
     friend class ApplyDoUndoCaptureMove<NumSimpleEffect>;
-    friend class ApplyDoUndoPutMove<NumSimpleEffect>;
+    friend class ApplyDoUndoDropMove<NumSimpleEffect>;
 #if 0
     PieceMask onBoardMask[2];
 #else
@@ -187,7 +187,7 @@ namespace osl {
       }
     }
     
-    void doPutMove(Position to,Ptype ptype){
+    void doDropMove(Position to,Ptype ptype){
       int numIndex=ptypeTable.getIndex(ptype);
       unsigned int ownMochigoma=
 	getOffBoardMask(getTurn()).getMask(numIndex) & ptypeTable.getMaskLow(ptype);
@@ -211,7 +211,7 @@ namespace osl {
 	setPawn(getTurn(),to);
     }
     
-    void undoPutMove(Position to,Ptype ptype){
+    void undoDropMove(Position to,Ptype ptype){
       Piece p=getPieceAt(to);
       int num=getNum(p);
       PtypeO ptypeO=getPtypeO(p);
@@ -533,18 +533,18 @@ namespace osl {
   }
 
   template<typename BaseState>
-  struct ApplyDoUndoPutMove<NumSimpleEffect<BaseState> >
+  struct ApplyDoUndoDropMove<NumSimpleEffect<BaseState> >
   {
     typedef NumSimpleEffect<BaseState> state_t;
     template <typename F>
-    static void doUndoPutMove(state_t& s, 
+    static void doUndoDropMove(state_t& s, 
 			      Position to, Ptype ptype,F func);
   };
   
   template<typename BaseState>
   template <typename F>
-  void ApplyDoUndoPutMove<NumSimpleEffect<BaseState> >::
-  doUndoPutMove(state_t& s, 
+  void ApplyDoUndoDropMove<NumSimpleEffect<BaseState> >::
+  doUndoDropMove(state_t& s, 
 		Position to, Ptype ptype,F func)
   {
     assert(s.isConsistent(true));

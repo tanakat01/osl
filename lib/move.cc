@@ -13,7 +13,7 @@ std::ostream& operator<<(std::ostream& os,const Move move){
   if (move == MOVE_INVALID)
       return os << "MOVE_INVALID";
   if(getFrom(move)==OFFBOARD){
-    os << "Put(" << turn << "," << getPtype(move) << "," << getTo(move) << ")";
+    os << "Drop(" << turn << "," << getPtype(move) << "," << getTo(move) << ")";
   }
   else if(capturePtype==PTYPE_EMPTY){
     os << "Move(" << turn << "," << getPtype(move) << "," 
