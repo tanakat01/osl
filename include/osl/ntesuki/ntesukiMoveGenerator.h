@@ -6,6 +6,8 @@
 #include "osl/utility/legalMoves.h"
 #include "osl/utility/noMoves.h"
 #include "osl/move_generator/escape.h"
+#include "osl/move_classifier/canAttackInNMoves.h"
+#include "osl/move_classifier/safeMove.h"
 #include "osl/moveVector.h"
 #include "osl/position.h"
 
@@ -21,8 +23,8 @@ namespace osl {
     NtesukiMoveGenerator
     {
       static void generate(const state_t& state,
-		    osl::MoveVector& moves,
-		    osl::Position lastTo);
+			   osl::MoveVector& moves,
+			   osl::Position lastTo);
       virtual ~NtesukiMoveGenerator();
     };
 
@@ -35,11 +37,104 @@ namespace osl {
     GetAllMoves : public NtesukiMoveGenerator<state_t>
     {
       static void generate(const state_t& state,
-		    osl::MoveVector& moves,
-		    osl::Position lastTo)
+			   osl::MoveVector& moves,
+			   osl::Position lastTo)
       {
 	utility::LegalMoves::generate(state, moves);
       }
+    };
+    
+
+    inline
+    bool
+    hasEffectByBigPieces (const NumEffectState& state,
+			  const Player player,
+			  const Position pos)
+    {
+#ifdef FAST_INT64
+      const PieceMask bigPieceMask (PieceMaskBase(
+						  PieceMask::numToMask (PtypeTraits<ROOK>::indexMin)
+						  | PieceMask::numToMask (PtypeTraits<ROOK>::indexMin + 1)
+						  | PieceMask::numToMask (PtypeTraits<BISHOP>::indexMin)
+						  | PieceMask::numToMask (PtypeTraits<BISHOP>::indexMin + 1)));
+      
+      const PieceMask pieceMask = (state.getOnBoardMask (player)
+				   & state.getEffect (pos)
+				   & bigPieceMask);
+      return pieceMask.isEmpty () ? false : true;
+#else
+#error "64bit CPU required"
+#endif
+    }
+
+    /**
+     * 通常使う関数 
+     */
+    template <typename state_t>
+    struct
+    GetAttackMoves
+    {
+      static unsigned int allMovesCount, reducedMovesCount;
+
+      static void generate(const state_t& state,
+			   osl::MoveVector& moves,
+			   osl::Position lastTo)
+      {
+	MoveVector all_moves;
+	utility::LegalMoves::generate(state, all_moves);
+
+	allMovesCount += all_moves.size();
+
+	const Position opKingPosition =
+	  state.getKingPosition (alt(state.getTurn ()));
+
+	for (unsigned int i=0; i<all_moves.size(); ++i)
+	{
+	  const Move m = all_moves[i];
+      
+	  /*
+	   * 次の手を生成する
+	   *  - 打つ手
+	   *  - 王に迫る可能性のある手
+	   *  - 角道・飛車道を空ける手 (CHECK)
+	   *  - 取る手
+	   */
+	  const Position from = getFrom (m);
+      
+	  if (isOffBoard(from))
+	  {
+	    ++reducedMovesCount;
+	    moves.push_back(m);
+	  }
+	  else if (move_classifier::canAttackInThreeMoves (state.getTurn (),
+							getPtype (m),
+							getFrom (m),
+							opKingPosition
+							   ))
+	  {
+	    ++reducedMovesCount;
+	    moves.push_back(m);
+	  }
+	  else if (hasEffectByBigPieces (state, state.getTurn (), from))
+	  {
+	    ++reducedMovesCount;
+	    moves.push_back(m);
+	  }
+	  else
+	  {
+#if 1
+	    const Position to = getTo (m);
+	    const Piece atTo = state.getPieceOnBoard (to);
+	    
+	    if (isPiece (atTo) && getOwner (atTo) == alt (state.getTurn ()))
+	    {
+	      ++reducedMovesCount;
+	      moves.push_back(m);
+	    }
+#endif
+	  }
+	}//for each move in all_moves
+      }//generate
     };
     
     /**
@@ -50,8 +145,8 @@ namespace osl {
     GetNoMoves : public NtesukiMoveGenerator<state_t>
     {
       static void generate (const state_t& state,
-		     osl::MoveVector& moves,
-		     osl::Position lastTo)
+			    osl::MoveVector& moves,
+			    osl::Position lastTo)
       {
 	return;
       }
