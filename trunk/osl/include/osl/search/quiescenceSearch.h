@@ -161,6 +161,8 @@ namespace osl
        */
       template <Player P>
       void generateCaptureMoves(Piece target, MoveVector& moves) const;
+      template <Player P>
+      void generatePromotionMoves(MoveVector& moves) const;
       /**
        * 単純な取り返しの探索.
        * PieceEval::computeDiffAfterMoveForRP と異なり，盤面を動かす．
