@@ -50,6 +50,9 @@ all: $(PROGRAMS)
 sente : sente.o config.o $(OSL_LIB_DIR)/libosl.a 
 	$(CXX) $(LDFLAGS) -o $@ sente.o config.o $(LOADLIBES) 
 
+simpleMovePerf : simpleMovePerf.o
+	$(CXX) $(LDFLAGS) -o $@ simpleMovePerf.o $(LOADLIBES) 
+
 clean: 
 	rm -f core *.o $(PROGNAME) nohup.out *~
 distclean: clean 

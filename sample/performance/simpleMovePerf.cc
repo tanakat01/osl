@@ -7,6 +7,7 @@
 #include "osl/csaString.h"
 #include "osl/simpleBoard.h"
 #include "osl/bitSimpleState.h"
+#include "osl/boardBitEffect.h"
 #define SIMPLE_STATE_ONLY
 
 #ifndef SIMPLE_STATE_ONLY
@@ -140,11 +141,12 @@ int main(int argc,char **argv){
   bool evalMode=false;
   bool evalMoveMode=false;
   bool simpleMode=false;
+  bool bitBoardMode=false;
   int level=3;
   extern char *optarg;
 
   char c;
-  while ((c = getopt(argc, argv, "l:dehEms")) != EOF)
+  while ((c = getopt(argc, argv, "l:dehEmsb")) != EOF)
   {
     switch(c)
     {
@@ -161,6 +163,8 @@ int main(int argc,char **argv){
     case 'm':	evalMoveMode=true;
       break;
     case 's':	simpleMode=true;
+      break;
+    case 'b':	bitBoardMode=true;
       break;
     default:
       std::cerr << "unknown option\n";
@@ -241,6 +245,21 @@ int main(int argc,char **argv){
   }
   else
 #endif /* SIMPLE_STATE_ONLY */
+  if(bitBoardMode){
+    std::cerr << "bitBoardMode" << std::endl;
+    SimpleBoard sState(state);
+    typedef BoardBitEffect<SimpleBoard> state_t;
+    state_t bState(sState);
+    
+    if(directMode){
+      std::cerr << "directMode" << std::endl;
+      nextMovesDirect<BLACK,state_t,false>(bState,0);
+    }
+    else{
+      nextMoves<BLACK,state_t,false>(bState,0);
+    }
+  }
+  else
   if(simpleMode){
     std::cerr << "simpleMode" << std::endl;
     SimpleBoard sState(state);
