@@ -30,17 +30,17 @@ namespace osl
  	unsigned long long v0;
 #else
 	unsigned int v0;
-#endif
-#ifdef HASH_KEY_128_BIT
 	unsigned int v3;
+	unsigned int v4;
+	unsigned int v5;
 #endif
 	SameBoardList colleagues;
 	void setKey(const HashKey& key)
 	{
 	  v0 = key.value(0);
-#ifdef HASH_KEY_128_BIT
 	  v3 = key.value(3);
-#endif
+	  v4 = key.value(4);
+	  v5 = key.value(5);
 	}
 	bool unused() const { return colleagues.empty(); }
 	/** value(1)は比較済であることが前提 */
@@ -48,9 +48,12 @@ namespace osl
 	{
 	  if (key.value(0) != v0)
 	    return false;
-#ifdef HASH_KEY_128_BIT
-	  assert(key.value(3) == v3);
-#endif
+	  if (key.value(3) != v3)
+	    return false;
+	  if (key.value(4) != v4)
+	    return false;
+	  if (key.value(5) != v5)
+	    return false;
 	  return true;
 	}
 	CheckHashRecord *find(const HashKey& key)

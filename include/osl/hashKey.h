@@ -4,7 +4,6 @@
 #define _HASH_KEY_H
 
 #include "osl/config.h"
-
 #include "osl/mask.h"
 // バグを直してから
 // #ifdef FAST_INT64
@@ -22,7 +21,7 @@
 #include "osl/pieceStand.h"
 #include "osl/simpleState.h"
 #include "osl/carray.h"
-
+#include <stdexcept>
 
 namespace osl
 {
@@ -35,8 +34,11 @@ namespace osl
   {
   public:
     HashKey() :HashKeyBase(){}
-    HashKey(unsigned int v0,unsigned int v1,
-	    unsigned int v2,unsigned int v3) :HashKeyBase(v0,v1,v2,v3){}
+    HashKey(unsigned int v0, unsigned int v1, unsigned int v2,
+	    unsigned int v3, unsigned int v4, unsigned int v5) 
+      : HashKeyBase(v0,v1,v2,v3,v4,v5)
+    {
+    }
     void setRandom();
     HashKey newHashWithMove(Move move) const;
 
@@ -113,8 +115,11 @@ namespace osl
   /**
    * ハッシュの衝突を検出した時に throw するために使う.
    */
-  struct HashCollision
+  struct HashCollision : std::runtime_error
   {
+    HashCollision() : std::runtime_error("hash collision")
+    {
+    }
   };
 } // namespace osl
 

@@ -49,7 +49,7 @@ testProblems(SearchRecorder& recorder,
   {
     recorder.setLogMargin(100);
     EvalHashEffectState eState((CsaString(problems[i].state).getInitialState()));
-    SimpleHashTable table(100000,1,verbose());
+    SimpleHashTable table(100000,-4,verbose());
     Mtdf mtdfSearcher(eState, table, recorder);
 
     recorder.stream() << "\nfile " << i << " limit " << depth << "\n";

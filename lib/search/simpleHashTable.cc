@@ -6,7 +6,7 @@
 #include "osl/hashKeyEqual.h"
 #include "osl/evalTraits.h"
 #include "osl/stl/hash_map.h"
-
+#include <iostream>
 
 namespace osl
 {
@@ -14,7 +14,7 @@ namespace osl
   {
     BOOST_STATIC_ASSERT(sizeof(SimpleHashRecord) < 128);
     
-    typedef hash_map<HashKey,SimpleHashRecord,hash<HashKey>,HashKeyEqual> hash_map_t;
+    typedef hash_map<HashKey,SimpleHashRecord> hash_map_t;
 
     class SimpleHashTable::Table : public hash_map_t
     {

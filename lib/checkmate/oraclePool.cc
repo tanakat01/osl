@@ -10,7 +10,7 @@ namespace osl
 {
   namespace checkmate
   {
-    typedef hash_map<HashKey,const CheckHashRecord*,hash<HashKey>,HashKeyEqual> hash_map_t;
+    typedef hash_map<HashKey,const CheckHashRecord*> hash_map_t;
 
     /** とりあえず8近傍で判定してみる
      * 持駒(特に証明駒)や25近傍などが他の候補

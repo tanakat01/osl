@@ -76,21 +76,6 @@ computeBestMoveIteratively(int limit, Move lastMove, const int step,
 		<< " " << timer.getTimeLeftApprox() << " left\n";
     return computeBestMove(limit,lastMove,timer);
   }
-  catch (NoMoreTime&)
-  {
-    std::cerr << "time limit over\n";
-    return bestMove;
-  }
-  catch (TableFull&)
-  {
-    std::cerr << "table full\n";
-    return bestMove;
-  }
-  catch (HashCollision&)
-  {
-    std::cerr << "hash collision detected\n";
-    return bestMove;
-  }
   catch (std::exception& e)
   {
     std::cerr << "std exception " << e.what() << "\n";
