@@ -22,7 +22,7 @@ class EstimatorNearKing24SquaredTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testAttackHFiles);
   CPPUNIT_TEST_SUITE_END();
 public:
-  EstimatorNearKing24SquaredTest()
+  void setUp()
   {
     for (int i=0; i<NearKing24Squared::wlength; ++i)
     {
