@@ -245,11 +245,6 @@ namespace osl
       const unsigned int indexNew = PiecePairEvalTable::indexOf(to, newPtypeO);
       return adjustPairs(state, indexOld, indexNew);
     }
-    /** この時 state は undo する前 
-     * from から to に戻るので undoSimpleMove とは from と to の扱いが逆
-     */
-    template<class State> 
-    void undoSimpleMove(State const& state,Position from, Position to, int promoteMask);
     template<class State> 
     void doDropMove(State const& state,Position to,Ptype ptype);
     template<class State> 
@@ -259,8 +254,6 @@ namespace osl
       const unsigned int indexNew = PiecePairEvalTable::indexOf(to, ptypeo);
       return adjustPairs(state, indexOld, indexNew);
     }
-    template<class State> 
-    void undoDropMove(State const& state,Position to,Ptype ptype);
     template<class State> 
     void doCaptureMove(State const& state,Position from, Position to, Piece victim,int promoteMask);
     template<class State> 
@@ -278,8 +271,6 @@ namespace osl
 	PiecePairEvalTable::indexOf(OFFBOARD, captured(victim));
       return adjustPairs(state, indexOld, indexVictim, indexNew, indexCaptured);
     }
-    template<class State> 
-    void undoCaptureMove(State const& state,Position from, Position to, Ptype capturePtype,int promoteMask);
     template <class State>
     int diffWithMove(const State& state, Move move) const
     {

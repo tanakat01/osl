@@ -176,30 +176,6 @@ namespace osl
   }
   template<class State>
   void NumSimpleEffect<State>::
-  undoSimpleMove(Position from, Position to, int promoteMask)
-  {
-    Piece p0=getPieceAt(to);
-    Piece oldPiece=unpromoteWithMask(p0,promoteMask);
-    oldPiece+=(from-to);
-    int num=getNum(p0);
-    PtypeO ptypeO=getPtypeO(p0);
-    PtypeO oldPtypeO=getPtypeO(oldPiece);
-    // 自分自身の効きを外す
-    setPieceOf(num,oldPiece);
-    effects.xorEffect(*this,ptypeO,to,num);
-    setBoard(from,oldPiece);
-    effects.xorBlockAt(*this,from,oldPtypeO);
-    setBoard(to,PIECE_EMPTY);
-    effects.xorBlockAt(*this,to,ptypeO);
-    // 
-    effects.xorEffect(*this,oldPtypeO,from,num);
-    if (promoteMask!=0 && num<PtypeTraits<PAWN>::indexLimit){
-      setPawn(getTurn(),from);
-    }
-  }
-
-  template<class State>
-  void NumSimpleEffect<State>::
   doCaptureMove(Position from, Position to, Piece target, int promoteMask)
   {
     Piece oldPiece;
@@ -214,44 +190,17 @@ namespace osl
     if (promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit)
       clearPawn(getTurn(),from);
   }
-
-  template<class State>
+  template <class State>
   void NumSimpleEffect<State>::
-  undoCaptureMove(Position from, Position to, Ptype capturePtype, int promoteMask){
-    if (capturePtype==PAWN)
-      setPawn(alt(getTurn()),to);
-    int numIndex=ptypeTable.getIndex(capturePtype);
-    unsigned int ownMochigoma=
-      getOffBoardMaskRef(getTurn()).getMask(numIndex) & ptypeTable.getMaskLow(capturePtype);
-    assert(ownMochigoma!=0);
-    int numLow=bsf(ownMochigoma);
-    int num1=numLow|(numIndex<<5);
-    int numMask=1<<numLow;
-    Piece p1=getPieceOf(num1);
-    p1=unCaptured(p1,to,capturePtype);
-    getOffBoardMaskRef(getTurn()).xorMask(numIndex,numMask);
-    getOnBoardMaskRef(alt(getTurn())).xorMask(numIndex,numMask);
-    Piece p0=getPieceAt(to);
-    Piece oldPiece=unpromoteWithMask(p0,promoteMask);
-    oldPiece+=(from-to);
-    int num0=getNum(p0);
-      
-    //
-    PtypeO ptypeO=getPtypeO(p0);
-    PtypeO oldPtypeO=getPtypeO(oldPiece);
-    PtypeO capturePtypeO=getPtypeO(p1);
-    setPieceOf(num0,oldPiece);
-    setPieceOf(num1,p1);
-    effects.xorEffect(*this,ptypeO,to,num0);
-    effects.xorEffect(*this,capturePtypeO,to,num1);
-    setBoard(from,oldPiece);
-    effects.xorBlockAt(*this,from,oldPtypeO);
-    setBoard(to,p1);
-    effects.xorBlockAt(*this,to,ptypeO);
-    effects.xorBlockAt(*this,to,capturePtypeO);
-    effects.xorEffect(*this,oldPtypeO,from,num0);
-    if (promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit)
-      setPawn(getTurn(),from);
+  doDropMove(Position to,Ptype ptype)
+  {
+    Piece oldPiece;
+    PtypeO ptypeO;
+    int num, numIndex, numLow;
+    ApplyDoUndoDropMove<NumSimpleEffect<State> >
+      ::prologue(*this, to, ptype, oldPiece, num, ptypeO, numIndex, numLow);
+    if (ptype==PAWN)
+      setPawn(getTurn(),to);
   }
 
   template<class State>
@@ -285,42 +234,6 @@ namespace osl
     return true;
   }
 
-  template <class State>
-  void NumSimpleEffect<State>::
-  doDropMove(Position to,Ptype ptype)
-  {
-    Piece oldPiece;
-    PtypeO ptypeO;
-    int num, numIndex, numLow;
-    ApplyDoUndoDropMove<NumSimpleEffect<State> >
-      ::prologue(*this, to, ptype, oldPiece, num, ptypeO, numIndex, numLow);
-    if (ptype==PAWN)
-      setPawn(getTurn(),to);
-  }
-
-  template <class State>
-  void NumSimpleEffect<State>::
-  undoDropMove(Position to,Ptype ptype)
-  {
-    Piece p=getPieceAt(to);
-    int num=getNum(p);
-    PtypeO ptypeO=getPtypeO(p);
-    int numIndex=numToIndex(num);
-    int numLow=num&31;
-#if 1
-    p+=OFFBOARD-to;
-    setPieceOf(num,p);
-#endif
-      
-    getOffBoardMaskRef(getTurn()).xorMask(numIndex,1<<numLow);
-    getOnBoardMaskRef(getTurn()).xorMask(numIndex,1<<numLow);
-    setBoard(to,PIECE_EMPTY);
-    effects.xorEffect(*this,ptypeO,to,num);
-    effects.xorBlockAt(*this,to,ptypeO);
-    if (ptype==PAWN)
-      clearPawn(getTurn(),to);
-  }
-    
   template<class State>
   std::ostream& operator<<(std::ostream& os,const NumSimpleEffect<State>& state)
   {

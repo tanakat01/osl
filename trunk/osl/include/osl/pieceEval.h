@@ -87,7 +87,8 @@ namespace osl
     static const int val=10000;
   };
   
-  class PtypeEvalTable{
+  class PtypeEvalTable
+  {
   private:
     CArray<int, PTYPEO_SIZE> ptypeO2Val;
     CArray<int, PTYPEO_SIZE> promoteVal;
@@ -141,7 +142,8 @@ namespace osl
    * 先手有利 +, 後手有利 -
    * 歩100点
    */
-  class PieceEval{
+  class PieceEval
+  {
     int val;
   public:
     template<class State>
@@ -206,25 +208,21 @@ namespace osl
     // 駒の増減はなし
     // しかし，promote時は有効
     template<class State> 
-    void doSimpleMove(State const& state,Position from, Position to, int promoteMask){
+    void doSimpleMove(State const& state,Position from, Position to, 
+		      int promoteMask)
+    {
       Piece p0=state.getPieceAt(from);
       Piece newPiece=promoteWithMask(p0,promoteMask);
       addVal(ptypeEvalTable.getVal(getPtypeO(newPiece))-ptypeEvalTable.getVal(getPtypeO(p0)));
     }
     template<class State> 
-    void undoSimpleMove(State const& state,Position from, Position to, int promoteMask){
-      Piece p0=state.getPieceAt(to);
-      Piece oldPiece=unpromoteWithMask(p0,promoteMask);
-      addVal(ptypeEvalTable.getVal(getPtypeO(oldPiece))-ptypeEvalTable.getVal(getPtypeO(p0)));
+    void doDropMove(State const& state,Position to,Ptype ptype)
+    {
     }
     template<class State> 
-    void doDropMove(State const& state,Position to,Ptype ptype){
-    }
-    template<class State> 
-    void undoDropMove(State const& state,Position to,Ptype ptype){
-    }
-    template<class State> 
-    void doCaptureMove(State const& state,Position from, Position to, Piece p1,int promoteMask){
+    void doCaptureMove(State const& state,Position from, Position to, 
+		       Piece p1,int promoteMask)
+    {
       Piece p0=state.getPieceAt(from);
       Piece newPiece=promoteWithMask(p0,promoteMask);
       PtypeO capturePtypeO=getPtypeO(p1);
@@ -232,16 +230,6 @@ namespace osl
 	     ptypeEvalTable.getVal(getPtypeO(p0))+
 	     ptypeEvalTable.getVal(captured(capturePtypeO))-
 	     ptypeEvalTable.getVal(capturePtypeO));
-    }
-    template<class State> 
-    void undoCaptureMove(State const& state,Position from, Position to, Ptype capturePtype,int promoteMask){
-      Piece p0=state.getPieceAt(to);
-      Piece oldPiece=unpromoteWithMask(p0,promoteMask);
-      PtypeO capturePtypeO=newPtypeO(alt(state.getTurn()),capturePtype);
-      addVal(ptypeEvalTable.getVal(getPtypeO(oldPiece))-
-	     ptypeEvalTable.getVal(getPtypeO(p0))+
-	     ptypeEvalTable.getVal(capturePtypeO)-
-	     ptypeEvalTable.getVal(captured(capturePtypeO)));
     }
   };
 

@@ -5,7 +5,8 @@
 #include "osl/move.h"
 #include "osl/piece.h"
 
-namespace osl{
+namespace osl
+{
   template <class State>
   struct ApplyDoUndoSimpleMove;
   template <class State>
@@ -33,27 +34,6 @@ namespace osl{
     state.setTurn(alt(state.getTurn()));
   }
 
-  template<typename State>
-  inline void undoMoveFun(State & state,Move move){
-    state.setTurn(alt(state.getTurn()));
-    Position from=getFrom(move);
-    Position to=getTo(move);
-    if(from==OFFBOARD){
-      state.undoDropMove(to,getPtype(move));
-    }
-    else{
-      Ptype capturePtype=getCapturePtype(move);
-      if(capturePtype!=PTYPE_EMPTY){
-	state.undoCaptureMove(from,to,capturePtype,getPromoteMask(move));
-      }
-      else{
-	state.undoSimpleMove(from,to,getPromoteMask(move));
-      }
-    }
-  }
-  
-
-  
 }
 #endif /* _STATE_H */
 // ;;; Local Variables:

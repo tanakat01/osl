@@ -38,28 +38,15 @@ namespace osl
       ev.template doSimpleMove<State>(*this,from,to,promoteMask);
       State::doSimpleMove(from,to,promoteMask);
     }
-    void undoSimpleMove(Position from, Position to, int promoteMask){
-      ev.template undoSimpleMove<State>(*this,from,to,promoteMask);
-      State::undoSimpleMove(from,to,promoteMask);
-    }
     void doDropMove(Position to,Ptype ptype){
       ev.template doDropMove<State>(*this,to,ptype);
       State::doDropMove(to,ptype);
-    }
-    void undoDropMove(Position to,Ptype ptype){
-      ev.template undoDropMove<State>(*this,to,ptype);
-      State::undoDropMove(to,ptype);
     }
     void doCaptureMove(Position from, Position to, Piece p1,int promoteMask){
       ev.template doCaptureMove<State>(*this,from,to,p1,promoteMask);
       State::doCaptureMove(from,to,p1,promoteMask);
     }
-    void undoCaptureMove(Position from, Position to, Ptype capturePtype,int promoteMask){
-      ev.template undoCaptureMove<State>(*this,from,to,capturePtype,promoteMask);
-      State::undoCaptureMove(from,to,capturePtype,promoteMask);
-    }
     void doMove(Move move){ doMoveFun(*this,move);  }
-    void undoMove(Move move){ undoMoveFun(*this,move);  }
     bool isConsistent(bool showError=true) const;
     int getVal() const { return ev.getVal(); }
     int pawnValue() const { return ev.pawnValue(); }

@@ -77,13 +77,9 @@ namespace osl
   public:
     // move methods
     void doSimpleMove(Position from, Position to, int promoteMask);
-    void undoSimpleMove(Position from, Position to, int promoteMask);
     void doDropMove(Position to,Ptype ptype);
-    void undoDropMove(Position to,Ptype ptype);
     void doCaptureMove(Position from, Position to, Piece p1,int promoteMask);
-    void undoCaptureMove(Position from, Position to, Ptype capturePtype,int promoteMask);
     void doMove(Move move);
-    void undoMove(Move move);
     HashKey const& getHash() const{ return hash;}
     bool isConsistent(bool showError=true) const;
     void print(std::ostream&) const;
