@@ -8,23 +8,28 @@
 
 namespace osl
 {
-  template <class T>
-  struct hash;
-  
-  template<class Key, class Value, class HashFun=hash<Key>,
-	   class EqualKey=std::equal_to<Key> >
-  struct hash_map
-    : public __gnu_cxx::hash_map<Key, Value, HashFun, EqualKey,
-				 pool_allocator<Value> >
+  namespace stl
   {
-    typedef __gnu_cxx::hash_map<Key, Value, HashFun, EqualKey,
-				pool_allocator<Value> > base_t;
-    hash_map() {}
-    hash_map(size_t s) : base_t(s)
+    template <class T>
+    struct hash;
+  
+    template<class Key, class Value, class HashFun=hash<Key>,
+	     class EqualKey=std::equal_to<Key> >
+    struct hash_map
+      : public __gnu_cxx::hash_map<Key, Value, HashFun, EqualKey,
+				   pool_allocator<Value> >
     {
-    }
-  };
-}
+      typedef __gnu_cxx::hash_map<Key, Value, HashFun, EqualKey,
+				  pool_allocator<Value> > base_t;
+      hash_map() {}
+      hash_map(size_t s) : base_t(s)
+      {
+      }
+    };
+  } // namespace stl
+  using stl::hash_map;
+  using stl::hash;
+} // namespace stl
 
 
 #endif /* HASH_MAP_H */

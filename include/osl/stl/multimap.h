@@ -8,14 +8,17 @@
 
 namespace osl
 {
-  template <typename Key, typename Value, typename Compare = std::less<Key> > 
-  struct multimap
-    : public std::multimap<Key,Value,Compare,
-			   pool_allocator<std::pair<const Key, Value> > >
+  namespace stl
   {
-  };
-  
-}
+    template <typename Key, typename Value, typename Compare = std::less<Key> > 
+    struct multimap
+      : public std::multimap<Key,Value,Compare,
+			     pool_allocator<std::pair<const Key, Value> > >
+    {
+    };
+  } // namespace stl
+  using stl::multimap;
+} // namespace stl
 
 #endif /* MULTIMAP_H */
 // ;;; Local Variables:

@@ -91,21 +91,24 @@ namespace osl
     Hash_Gen_Table.addHashKey(*this,to,newPiece.ptypeO());
   }
 
-  template <typename T> struct hash;
-  template <>
-  struct hash<HashKey>{
-    unsigned long operator()(const osl::HashKey& h) const{
-      return h.getSignature();
-    }
-  };
-  template<>
-  struct hash<SignatureKey>
+  namespace stl
   {
-    unsigned long operator()(const SignatureKey& h) const
+    template <typename T> struct hash;
+    template <>
+    struct hash<HashKey>{
+      unsigned long operator()(const osl::HashKey& h) const{
+	return h.getSignature();
+      }
+    };
+    template<>
+    struct hash<SignatureKey>
     {
-      return h.getSignature();
-    }
-  };
+      unsigned long operator()(const SignatureKey& h) const
+      {
+	return h.getSignature();
+      }
+    };
+  } // namespace stl
 
   /**
    * ハッシュの衝突を検出した時に throw するために使う.

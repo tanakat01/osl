@@ -9,7 +9,7 @@
 namespace osl
 {
   template <class T>
-  struct PointerSet : public hash_set<const T*>
+  struct PointerSet : public stl::hash_set<const T*>
   {
   };
 } // namespace osl

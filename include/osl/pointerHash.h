@@ -5,15 +5,18 @@
 
 namespace osl
 {
-  template <class T>
-  struct hash;
-  template <class T> struct hash<T*>
+  namespace stl
   {
-    size_t operator()(const T *pointer) const
+    template <class T>
+    struct hash;
+    template <class T> struct hash<T*>
     {
-      return reinterpret_cast<size_t>(pointer)/8;
-    }
-  };
+      size_t operator()(const T *pointer) const
+      {
+	return reinterpret_cast<size_t>(pointer)/8;
+      }
+    };
+  } // namespace stl
 } // namespace osl
 
 #endif /* _POINTERHASH_H */
