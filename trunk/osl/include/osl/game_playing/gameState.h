@@ -5,6 +5,7 @@
 
 #include "osl/state/hashEffectState.h"
 #include <boost/scoped_ptr.hpp>
+#include <boost/shared_ptr.hpp>
 namespace osl
 {
   class Sennichite;
@@ -31,6 +32,7 @@ namespace osl
     private:
       struct State;
       boost::scoped_ptr<State> stack;
+      explicit GameState(const State& src);
     public:
       explicit GameState(const SimpleState& initial_state);
       ~GameState();
@@ -39,6 +41,7 @@ namespace osl
       MoveType isIllegal(Move m) const;
       const Sennichite pushMove(Move m);
       void popMove();
+      bool canPopMove() const;
 
       const HashEffectState& state() const;
       const RepetitionCounter& counter() const;
@@ -46,6 +49,13 @@ namespace osl
       const hash::HashKeyStack& hashHistory() const;
       int moves() const;
       int ply() const { return moves() / 2 + 1; }
+
+      /**
+       * GameState のコピーを作る．
+       * 現在の局面を初期局面として扱うため，
+       * pushMoveしない限りpopMoveはできない
+       */
+      const boost::shared_ptr<GameState> clone() const;
     };
   } // namespace game_playing
 } // namespace osl

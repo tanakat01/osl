@@ -11,12 +11,29 @@ class GameStateTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(GameStateTest);
   CPPUNIT_TEST(testRepetition);
+  CPPUNIT_TEST(testCanPopMove);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testRepetition();
+  void testCanPopMove();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(GameStateTest);
+
+void GameStateTest::testCanPopMove()
+{
+  GameState state((SimpleState(HIRATE)));
+  CPPUNIT_ASSERT(! state.canPopMove());
+  const Move m76(Position(7,7),Position(7,6),PAWN,PTYPE_EMPTY,false,BLACK);
+  state.pushMove(m76);
+  CPPUNIT_ASSERT(state.canPopMove());
+  
+  boost::shared_ptr<GameState> state_clone = state.clone();
+  CPPUNIT_ASSERT(! state_clone->canPopMove());
+  const Move m84(Position(8,3),Position(8,4),PAWN,PTYPE_EMPTY,false,WHITE);
+  state_clone->pushMove(m84);
+  CPPUNIT_ASSERT(state_clone->canPopMove());
+}
 
 void GameStateTest::testRepetition()
 {

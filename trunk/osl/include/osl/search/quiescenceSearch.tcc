@@ -17,6 +17,8 @@
 #include "osl/state/hashEffectState.h"
 #include "osl/stat/ratio.h"
 
+#define quiecence_assert(x,m) assert((x) || state.abort(m))
+
 namespace osl
 {
   namespace search
@@ -319,7 +321,7 @@ search(int alpha, int beta, eval_t ev, Move last_move)
   ++node_count;
   assert(alpha % 2);
   assert(beta % 2);
-  assert(EvalTraits<P>::notLessThan(beta, alpha));
+  quiecence_assert(EvalTraits<P>::notLessThan(beta, alpha), last_move);
   assert(EvalTraits<P>::notLessThan(alpha, base_t::winThreshold(alt(P))));
   assert(EvalTraits<P>::notLessThan(base_t::winThreshold(P), beta));
   assert(last_move.player() == alt(P));
