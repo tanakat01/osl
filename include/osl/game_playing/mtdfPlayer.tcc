@@ -10,11 +10,10 @@
 
 template <class Searcher>
 const osl::Move osl::game_playing::
-MtdfPlayer::search(const GameState& state, Searcher& searcher, int seconds)
+MtdfPlayer::searchWithSecondsForThisMove(const GameState& state, Searcher& searcher, 
+					 int seconds_for_this_move)
 {
   const MoveStack& history = state.moveHistory();
-  const int seconds_for_this_move = 
-	search::TimeControl::secondsForThisMove(seconds);
   const Move best_move = 
     searcher.computeBestMoveIteratively(limit,
 					history.lastMove(),
@@ -22,6 +21,15 @@ MtdfPlayer::search(const GameState& state, Searcher& searcher, int seconds)
 					node_limit,
 					misc::RealTime(seconds_for_this_move));
   return best_move;
+}
+
+template <class Searcher>
+const osl::Move osl::game_playing::
+MtdfPlayer::searchWithTotalTimeLeft(const GameState& state, Searcher& searcher, int seconds)
+{
+  const int seconds_for_this_move = 
+	search::TimeControl::secondsForThisMove(seconds);
+  return searchWithSecondsForThisMove(state, searcher, seconds_for_this_move);
 }
 
 #endif /* GAMEPLAYING_MTDFPLAYER_TCC */

@@ -49,7 +49,9 @@ namespace osl
     protected:
       void setUpTable(const GameState&, int black_win, int draw, int white_win);
       template <class Searcher>
-      const Move search(const GameState&, Searcher&, int);
+      const Move searchWithSecondsForThisMove(const GameState&, Searcher&, int);
+      template <class Searcher>
+      const Move searchWithTotalTimeLeft(const GameState&, Searcher&, int);
     };
 
     /**
