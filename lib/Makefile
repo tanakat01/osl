@@ -61,9 +61,8 @@ OBJS = 	generateAllMoves.o generateAddEffectMoves.o generateEscapeMoves.o genera
 	piecePairEval.o pairEvalHashEffectState.o \
 	simpleCheckHashTable.o soma.o compositEvalHashEffectState.o\
 	limitToCheckCount.o checkmateSearcher.o \
-	captureEscapeMoveGen.o otherMoveGen.o tableAnalyzer.o
-#cvs add をお願いします。
-#boardEffectState.o 
+	captureEscapeMoveGen.o otherMoveGen.o tableAnalyzer.o  \
+	boardEffectState.o 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
 # by kaneko@graco.c.u-tokyo.ac.jp
