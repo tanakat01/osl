@@ -76,7 +76,7 @@ namespace osl
 	{
 	  typedef move_action::NoEffectFilter<P,State,Action> CheckAction;
 	  CheckAction checkAction(state,action,getPosition(p));
-	  PieceOnBoard<simple_board_t,CheckAction>::template generateMoves<P,Type>(state,p,checkAction);
+	  PieceOnBoardType<P,Type>::generate(state,p,checkAction);
 	}
       }
 
