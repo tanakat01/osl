@@ -1,6 +1,7 @@
 #include "osl/hash.h"
 #include <boost/random/mersenne_twister.hpp>
 #include <iomanip>
+#include <cstdlib>
 
 namespace osl
 {
@@ -65,7 +66,11 @@ static long myRandom(){
     ret^=(long)(osl::mtRandom()<<i);
   return ret;
 #else
+#  if 0
   return osl::mtRandom();
+# else
+  return random();
+#  endif
 #endif
 }
 
