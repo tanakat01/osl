@@ -3,7 +3,7 @@
  CXX      = g++
 # CXX = icc
 #
-# DEBUG = true
+ DEBUG = true
 
 OSL_ADD_INCLUDE_DIR=../include
 OSL_INCLUDE_DIR=$(OSL_ADD_INCLUDE_DIR)/osl
@@ -63,7 +63,7 @@ doAllMovesTest.o : doAllMovesTest.h $(OSL_INCLUDE_DIR)/doAllMoves.h $(OSL_INCLUD
 
 doAddEffectMovesTest.o : doAddEffectMovesTest.h $(OSL_INCLUDE_DIR)/doAddEffectMoves.h $(OSL_INCLUDE_DIR)/state.h
 
-effectTest.o : effectTest.h $(OSL_INCLUDE_DIR)/effect.h
+effectTest.o : effectTest.h $(OSL_INCLUDE_DIR)/effect.h $(OSL_INCLUDE_DIR)/rotEagerEffect.h
 
 hashTest.o : hashTest.h $(OSL_INCLUDE_DIR)/hash.h
 
