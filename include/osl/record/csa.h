@@ -18,16 +18,16 @@ namespace osl
     {
       struct CsaIOError;
 
-      Move strToMove(const std::string& s,const SimpleState& st);
+      const Move strToMove(const std::string& s,const SimpleState& st);
       Player charToPlayer(char c);
-      Position strToPos(const std::string& s);
+      const Position strToPos(const std::string& s);
       Ptype strToPtype(const std::string& s);
 
-      std::string show(Move);
-      std::string show(Position);
-      std::string show(Ptype);
-      std::string show(Piece);
-      std::string show(Player);
+      const std::string show(Move);
+      const std::string show(Position);
+      const std::string show(Ptype);
+      const std::string show(Piece);
+      const std::string show(Player);
 
     } // namespace csa
   } // namespace record

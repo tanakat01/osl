@@ -149,7 +149,7 @@ namespace record
   }
   
   
-  vector<Move> Record::getMoves() const {
+  const vector<Move> Record::getMoves() const {
     vector<Move> moves;
     const NodeRecord* node=nodeOf(0);
     while(node->size()>0){

@@ -96,7 +96,7 @@ namespace osl
       MoveRecord* moveOf(int index);
       void load(IRecordStream&); 
       void save(ORecordStream&); 
-      vector<Move> getMoves() const;
+      const vector<Move> getMoves() const;
       const NodeRecord* nodeOf(int index) const;
       const MoveRecord* moveOf(int index) const;
     };

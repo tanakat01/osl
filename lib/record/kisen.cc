@@ -78,7 +78,7 @@ namespace record
     numberOfGames=ifs.tellg()/512;
   }
 
-  vector<Move> KisenFile::getMoves(size_t index)
+  const vector<Move> KisenFile::getMoves(size_t index)
   {
     assert(0<=index && index<size());
     vector<Move> moves;
