@@ -28,21 +28,17 @@ namespace osl
 	/**
 	 * @see CheckTableAnalyzer::proofTreeSize
 	 */
-	RecordSet fake_leaves;
-	unsigned int fake_count;
-	bool count_fakes;
       public:
 	explicit TreeTraverser(TreeWriter&);
 
 	const RecordSet& getVisited() const { return visited; }
 	const RecordSet& getLeaveSet() const { return leaves; }
 	unsigned int getLeaves() const { return leaves.size(); }
-	unsigned int getFake() const { return fake_leaves.size() + fake_count; }
 
 	void traverseOrNode(Move lastMove, const CheckHashRecord *record,
-			    const PathEncoding& path, bool count_fakes);
+			    const PathEncoding& path);
 	void traverseAndNode(Move, const CheckHashRecord *record,
-			     const PathEncoding& path, bool count_fakes);
+			     const PathEncoding& path);
 
 	bool findLoopToStackByTwins(const TwinList& l) const;
 	bool findLoopToStackByStack(const TwinList& l) const;
