@@ -41,7 +41,7 @@ namespace osl
 	  estimate(attacker, state, move, proof_number, disproof_number);
 #endif
 	}
-	enum { wlength = EffectKing24::MAX_INDEX*EffectKing24::MAX_INDEX };
+	enum { wlength = EffectKing24::MAX_INDEX };
 	typedef CArray<double,wlength> weights_t;
 	static weights_t proof_weights;
 	static weights_t disproof_weights;
