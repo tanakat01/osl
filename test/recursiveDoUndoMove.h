@@ -19,6 +19,9 @@ namespace osl
       : cur(c), last(l), depth(d)
     {
       *depth+=1;
+#if 0
+      std::cerr << *cur << " " << last-cur << " " << *depth << "\n";
+#endif
     }
     template <class State>
     void operator()(State& state,Position lastTo);

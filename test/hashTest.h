@@ -8,12 +8,14 @@ class hashTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testShow );
   CPPUNIT_TEST( testDiff );
   CPPUNIT_TEST( testHashUniqueness );
+  CPPUNIT_TEST( testDoUndoMove );
   CPPUNIT_TEST_SUITE_END();
  private:
  public:
   void testShow();
   void testDiff();
   void testHashUniqueness();
+  void testDoUndoMove();
 };
 
 #endif /* _HASH_TEST_H */
