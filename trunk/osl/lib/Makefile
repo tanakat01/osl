@@ -67,7 +67,7 @@ OBJS = 	\
 	pieceVector.o ptypeOPositionVector.o \
 	boardBitMask.o effectUtil.o \
 	signatureEffect.o \
-	liberty8.o liberty8Table.o
+	liberty8.o liberty8Table.o tables.o
 
 MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \
 	pieceOnBoard.o capture.o 

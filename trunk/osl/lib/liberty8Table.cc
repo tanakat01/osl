@@ -132,8 +132,10 @@ namespace osl{
     /** 
      * テーブルの初期化
      */
+#if 0
     directionTable.init();
     ptypeTable.init();
+#endif
     for(int i=PTYPE_MAX;i>=PTYPE_PIECE_MIN;i--){
       Ptype ptype=static_cast<Ptype>(i);
       /** 
@@ -160,5 +162,4 @@ namespace osl{
     }
     return os << "])";
   }
-  Liberty8Table liberty8Table;
 }
