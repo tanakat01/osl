@@ -19,20 +19,20 @@ namespace osl
      *   - ºÆÃµº÷
      *   - ºÆ¡¹Ãµº÷
      */
-    template<typename State, typename MoveGenerator,
+    template<typename Eval, typename MoveGenerator,
 	     typename Table=SimpleHashTable, 
 	     typename Recorder=NullRecorder, 
 	     typename Probabilities=RealizationProbability>
     class NullWindowSearch
-      : public SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>
+      : public SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>
     {
-      typedef SearchFramework<State,MoveGenerator,Table,Recorder,
+      typedef SearchFramework<Eval,MoveGenerator,Table,Recorder,
 			      Probabilities> framework_t;
     protected:
       NullWindow null_window;
     public:
       const NullWindow nullWindow() const { return null_window; }
-      explicit NullWindowSearch(const State& s, 
+      explicit NullWindowSearch(const HashEffectState& s, 
 				typename framework_t::checkmate_t& checker,
 				MoveStack& moves, Table *t,
 				const Recorder& r=Recorder());

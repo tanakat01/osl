@@ -95,7 +95,6 @@ namespace osl
       CArray<int, PTYPEO_SIZE> ptypeO2Val;
       CArray<int, PTYPEO_SIZE> promoteVal;
       CArray<int, PTYPEO_SIZE> captureVal;
-      CArray<int, 2> delta;
     public:
       PtypeEvalTable();
       ~PtypeEvalTable();
@@ -115,13 +114,6 @@ namespace osl
       int getVal(Ptype ptype) const{
 	assert(isValid(ptype));
 	return ptypeO2Val[ptype-PTYPEO_MIN];
-      }
-      /**
-       * playerにとってちょっと高い値
-       */
-      int getDelta(Player player) const{
-	assert(isValid(player));
-	return delta[playerToIndex(player)];
       }
       /**
        * ptypeOにpromoteした時の評価値の増減
@@ -192,7 +184,7 @@ namespace osl
 	  && EvalTraits<WHITE>::betterThan(v, minusInfty<WHITE>());
       }
       /** 歩1枚の価値 MTDF が使う */
-      int pawnValue() const
+      static int pawnValue()
       {
 	return PtypeEvalTraits<PAWN>::val;
       }

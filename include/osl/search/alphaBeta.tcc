@@ -14,16 +14,16 @@
 /*	Constructors							     */
 /* ------------------------------------------------------------------------- */
 
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
-AlphaBeta(const State& s, typename framework_t::checkmate_t& c, MoveStack& h,
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+osl::search::AlphaBeta<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+AlphaBeta(const HashEffectState& s, typename framework_t::checkmate_t& c, MoveStack& h,
 	  Table *t, const Recorder& r)
   : base_t(s, c, h, t, r)
 {
 }
   
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+osl::search::AlphaBeta<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 ~AlphaBeta()
 {
 }
@@ -32,8 +32,8 @@ osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
 /*	Methods for alpha beta search					     */
 /* ------------------------------------------------------------------------- */
 
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-osl::Move osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+osl::Move osl::search::AlphaBeta<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 computeBestMoveIteratively(int limit, const int step, 
 			   const int initialLimit, int nodeLimit)
 {
@@ -150,9 +150,9 @@ namespace osl
   } // namespace alpha_beta
 } // namespace osl
 
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
-int osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+int osl::search::AlphaBeta<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 {
   assert(window.alpha() % 2 == 0);
@@ -226,9 +226,9 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
   return framework_t::template searchAllMoves<P,ab_policy_t>(abPolicy, bestMove);
 }
 
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
-bool osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+bool osl::search::AlphaBeta<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 alphaBetaSearch(const MoveLogProb& move, 
 		AlphaBetaWindow& w, int& baseVal, MoveLogProb& bestMove)
 {
@@ -259,9 +259,9 @@ alphaBetaSearch(const MoveLogProb& move,
   return false;
 }
 
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
-int osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+int osl::search::AlphaBeta<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 alphaBetaSearchAfterMove(const MoveLogProb& moved, AlphaBetaWindow w,
 			 MoveLogProb& bestMove)
 {
@@ -277,7 +277,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, AlphaBetaWindow w,
   typedef alpha_beta::AlphaBetaSearchPolicy<AlphaBeta,Turn>
     ab_policy_t;
 
-  base_t::null_window.alpha() = w.alpha() + base_t::delta(P);
+  base_t::null_window.alpha() = w.alpha() + eval::delta(P);
   assert(base_t::null_window.alpha() % 2);
   // null window search
   base_t::recorder.tryMove(moved, base_t::null_window.alpha(), base_t::curLimit);

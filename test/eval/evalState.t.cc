@@ -10,6 +10,8 @@
 #include <cppunit/extensions/HelperMacros.h>
 #include <fstream>
 
+// TODO: PieceEvalTest ¤Ë°ÜÆ°
+
 class EvalTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE( EvalTest );
   CPPUNIT_TEST( testSoma );

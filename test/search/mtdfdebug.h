@@ -5,8 +5,9 @@
 
 #include "osl/search/mtdf.h"
 #include "osl/search/simpleHashTable.h"
-#include "osl/state/evalHashEffectState.h"
+#include "osl/state/hashEffectState.h"
 #include "osl/category/fWMoveGen.h"
+#include "osl/eval/pieceEval.h"
 
 /**
  * @file
@@ -14,7 +15,7 @@
  */
 namespace osl
 {
-  typedef MTDF<EvalHashEffectState,FWMoveGen,SimpleHashTable,
+  typedef MTDF<PieceEval,FWMoveGen,SimpleHashTable,
 	       SearchRecorder,FullWidthMoveProbability> Mtdf;
 } // namespace osl
 

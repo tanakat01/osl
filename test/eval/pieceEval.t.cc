@@ -5,8 +5,8 @@
 #include "osl/state/simpleState.tcc"
 #include "osl/state/numEffectState.h"
 #include "osl/effect_util/effectUtil.h"
-#include "osl/record/csaString.h"
-#include "osl/record/csaRecord.h"
+#include "consistencyTest.h"
+
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <iostream>
@@ -417,6 +417,11 @@ void PieceEvalTest::testIsEvalValueConsistent()
       break;
     ::testIsEvalValueConsistent(CSAFILES "/" + fileName);
   }
+}
+
+void PieceEvalTest::testConsistent()
+{
+  consistencyTest<PieceEval>();
 }
 
 /* ------------------------------------------------------------------------- */

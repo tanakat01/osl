@@ -8,25 +8,13 @@
 #include <stdexcept>
 #include <iostream>
 
-namespace osl
-{
-  namespace hash
-  {
-    struct HashCollision;
-  }
-  namespace search
-  {
-    struct TableFull;
-  }
-}
-
 /* ------------------------------------------------------------------------- */
 /*	Constructors							     */
 /* ------------------------------------------------------------------------- */
 
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
-MTDF(State const& s, Table& t, const Recorder& r) 
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+MTDF(const HashEffectState& s, Table& t, const Recorder& r) 
   : base_t(r, &t), state(s), 
     checkmateSearcher(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, 
 		      base_t::table->isVerbose()),
@@ -35,25 +23,35 @@ MTDF(State const& s, Table& t, const Recorder& r)
 {
   setInitialGuess();
 }
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 ~MTDF() 
 {
 }
 
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-void osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+void osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+setInitialGuess(int guess) 
+{
+  threshold = (guess & (~1)); 
+  threshold -= eval::delta(state.getTurn());
+  assert(threshold % 2);
+}
+
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+void osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 setInitialGuess() 
 { 
-  setInitialGuess(state.getVal()-eval::Ptype_Eval_Table.getDelta(state.getTurn()));
+  const Eval eval(state);
+  setInitialGuess(eval.getVal());
 }
 
 /* ------------------------------------------------------------------------- */
 /*	Methods for the toplevel loop					     */
 /* ------------------------------------------------------------------------- */
 
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-osl::Move osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+osl::Move osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 computeBestMoveIteratively(int limit, Move last_move, const int step, 
 			   const int initialLimit, int nodeLimit, 
 			   const RealTime& timer)
@@ -106,9 +104,9 @@ computeBestMoveIteratively(int limit, Move last_move, const int step,
  ** メインの探索
  * 最初に low/high fail を判定し専用関数に後を任せる
  */
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
-osl::Move osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
+osl::Move osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 computeBestMoveOfPlayer(int limit)
 {
   assert(threshold % 2);
@@ -203,7 +201,8 @@ computeBestMoveOfPlayer(int limit)
   int currentVal = base_t::minusInfty(P);
   // 最初に前回の最善手を試す
   base_t::recorder.newCategory("table",limit);
-  if (bestMoveInTable && validTableMove(state, *bestMoveInTable, limit))
+  if (bestMoveInTable 
+      && base_t::validTableMove(state, *bestMoveInTable, limit))
   {
     MoveLogProb tryingMove=*bestMoveInTable;
     tryingMove.setLogProbAtMost(Probabilities::tableMove);
@@ -213,12 +212,12 @@ computeBestMoveOfPlayer(int limit)
 
     if (testMove<P>(tryingMove, val, currentVal, limit))
     {
-      threshold = currentVal + base_t::delta(P);
+      threshold = currentVal + eval::delta(P);
       higherMoves.insert(std::make_pair(currentVal, tryingMove));
     }
     else if (! base_t::isWinValue(alt(P), val))
     {
-      threshold = currentVal - base_t::delta(P);
+      threshold = currentVal - eval::delta(P);
       currentVal = base_t::minusInfty(P);
     }
   }
@@ -249,9 +248,9 @@ computeBestMoveOfPlayer(int limit)
   return selectBestMoveByHigherF<P>(record, limit, lowerMoves, higherMoves);
 }
 
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
-void osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
+void osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 examineMoves(const char *categoryName, 
 	     int& currentVal, int limit, const MoveLogProbVector& moves, 
 	     MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter<P>& higherMoves) 
@@ -270,7 +269,7 @@ examineMoves(const char *categoryName,
     int val;
     if (testMove<P>(*p, val, currentVal, limit))
     {
-      threshold = currentVal + base_t::delta(P);
+      threshold = currentVal + eval::delta(P);
       higherMoves.insert(std::make_pair(currentVal, *p));
       if ((moves.size() > 30) && base_t::table->isVerbose())
       {
@@ -284,8 +283,8 @@ examineMoves(const char *categoryName,
     {
       // low fail しそうなのでためておく
       lowerMoves.insert(std::make_pair(val, *p));
-      threshold = val - base_t::delta(P); // どんどん f を下げて後で試す
-      currentVal = threshold - base_t::delta(P);
+      threshold = val - eval::delta(P); // どんどん f を下げて後で試す
+      currentVal = threshold - eval::delta(P);
     }
   }
 #ifndef DONT_USE_CHECKMATE
@@ -299,9 +298,9 @@ examineMoves(const char *categoryName,
  * 
  * threshold を下げながら探索し，threshold を越える候補手ができたら selectBestMoveByHigherF へ
  */
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
-osl::Move osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
+osl::Move osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 retryByLowerF(SimpleHashRecord *record, int limit, 
 	      MtdfMoveSorter<P>& lowerMoves, MtdfMoveSorter<P>& higherMoves)
 {
@@ -320,7 +319,7 @@ retryByLowerF(SimpleHashRecord *record, int limit,
     examineMoves<P>("low fail", currentVal, limit, 
 		    moves, lowerMoves, higherMoves);
     moves.clear();
-    threshold -= state.pawnValue()*base_t::delta(P)*8; // 歩8枚さらに下げる
+    threshold -= Eval::pawnValue()*eval::delta(P)*8; // 歩8枚さらに下げる
     threshold = EvalTraits<P>::max(threshold, base_t::winThreshold(alt(P)));
   }
 
@@ -337,13 +336,13 @@ retryByLowerF(SimpleHashRecord *record, int limit,
   if (record)
     base_t::recordLowerBound(P, record, limit, bestMove, val);
   base_t::recorder.finishSearch(bestMove, val, base_t::table->isVerbose());
-  threshold = val - base_t::delta(P);
+  threshold = val - eval::delta(P);
   return bestMove.getMove();
 }
 
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
-osl::Move osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
+osl::Move osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 selectBestMoveByHigherF(SimpleHashRecord *record,
 			int limit, MtdfMoveSorter<P>& lowerMoves, 
 			MtdfMoveSorter<P>& higherMoves)
@@ -353,7 +352,7 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
   {
     assert(! higherMoves.empty());
     int currentVal = higherMoves.begin()->first;
-    threshold = currentVal + base_t::delta(P);
+    threshold = currentVal + eval::delta(P);
     MoveLogProbVector movesMayBeBeyondF;
     for (typename MtdfMoveSorter<P>::const_iterator p=lowerMoves.begin(); p!=lowerMoves.end(); ++p)
     {
@@ -385,13 +384,13 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
     nextJobs.insert(*p);
     while (++p != higherMoves.end())
     {
-      threshold = bestValue + base_t::delta(P);
+      threshold = bestValue + eval::delta(P);
 
       MoveLogProb moveToTry = p->second; // copy
       if (higherMoves.size() <= 3)
 	moveToTry.setLogProbAtMost(Probabilities::reSearch);
 
-      int val,maxVal=threshold-base_t::delta(P);
+      int val,maxVal=threshold-eval::delta(P);
       if (testMove<P>(moveToTry, val, maxVal, limit))
       {
 	bestValue = val;
@@ -411,11 +410,11 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
   const int bestValue = higherMoves.begin()->first;
   if (record)
   {
-    base_t::recordUpperBound(P, record, limit, bestMove, threshold-base_t::delta(P));
+    base_t::recordUpperBound(P, record, limit, bestMove, threshold-eval::delta(P));
     base_t::recordLowerBound(P, record, limit, bestMove, bestValue);
   }
   base_t::recorder.finishSearch(bestMove, bestValue, base_t::table->isVerbose());
-  threshold = bestValue - base_t::delta(P);
+  threshold = bestValue - eval::delta(P);
   return bestMove.getMove();
 }
 
@@ -424,9 +423,9 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
  * ちまちま選別すると遅いので大雑把に閾値をあげていき，
  * upperbound が定まってから真面目に行う
  */
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
-void osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
+void osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 triageMovesSpeculatively(MtdfMoveSorter<P>& higherMoves, int limit)
 {
   while (higherMoves.size() > 1)
@@ -439,13 +438,13 @@ triageMovesSpeculatively(MtdfMoveSorter<P>& higherMoves, int limit)
     int bestValue = p->first;
     while (p != higherMoves.end())
     {
-      threshold = bestValue + base_t::delta(P)*state.pawnValue() + base_t::delta(P);
+      threshold = bestValue + eval::delta(P)*Eval::pawnValue() + eval::delta(P);
 
       MoveLogProb moveToTry = p->second; // copy
       if (higherMoves.size() <= 3)
 	moveToTry.setLogProbAtMost(Probabilities::reSearch);
 
-      int val,maxVal=threshold-base_t::delta(P);
+      int val,maxVal=threshold-eval::delta(P);
       if (testMove<P>(moveToTry, val, maxVal, limit))
       {
 	bestValue = val;
@@ -460,9 +459,9 @@ triageMovesSpeculatively(MtdfMoveSorter<P>& higherMoves, int limit)
   }
 }
 
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
-bool osl::search::MTDF<State,MoveGenerator,Table,Recorder,Probabilities>::
+bool osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 testMove(const MoveLogProb& move, int& val,
 	 int& maxVal, int limit)
 {

@@ -19,33 +19,33 @@
 /*	Constructors							     */
 /* ------------------------------------------------------------------------- */
 
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>::
-SearchFramework(const State& s, checkmate_t& c, MoveStack& h,
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+SearchFramework(const state_t& s, checkmate_t& c, MoveStack& h,
 		Table *t, const Recorder& r)
   : base_t(r, t), state(s), 
     rootDepth(0), rootLimit(0), curLimit(0),
-    checkmateSearcher(c), history(h)
+    checkmateSearcher(c), history(h), eval(s)
 {
 }
   
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>::
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 ~SearchFramework()
 {
 }
 
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-void osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>::
-setState(const State& s)
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+void osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+setState(const state_t& s)
 {
   state = s;
   path = PathEncoding(s.getTurn(), history.size());
   killerMoves.clear();
 }
 
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-int osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>::
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+int osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 curDepth() const
 {
   return history.size() - rootDepth;
@@ -96,9 +96,9 @@ namespace osl
   } // namespace search
 } // namespace osl
 
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P, class Helper>
-void osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>::
+void osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 searchWithMove(const MoveLogProb& ml, Helper& helper)
 {
   const Move move = ml.getMove();
@@ -108,13 +108,16 @@ searchWithMove(const MoveLogProb& ml, Helper& helper)
 	  ::isMember(state, ml.getMove())));
 
   history.push(move);
+  const eval_t old_eval = eval;
+  ApplyMoveOfTurn::doMove(eval, state, move);
   ApplyMoveWithPath<P>::doUndoMove(state, path, move, helper);
+  eval = old_eval;
   history.pop();
 }
 
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player Turn, class Policy, bool isKingEscape>
-bool osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>::
+bool osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 examineMoves(const char *category_name, const MoveLogProbVector& moves, 
 	     const Policy& policy,
 	     MoveLogProb& best_move, int& max_val, MoveLogProbSet& triedMoves)
@@ -149,10 +152,10 @@ examineMoves(const char *category_name, const MoveLogProbVector& moves,
   return try_next;
 }
 
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player Turn, class Policy, bool isKingEscape>
 inline 
-bool osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>::
+bool osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 examineMoves(const char *category_name, const MoveLogProbVector& moves, 
 	     const Policy& policy, MoveLogProb& best_move, int& max_val)
 {
@@ -172,9 +175,9 @@ examineMoves(const char *category_name, const MoveLogProbVector& moves,
   return true;
 }
 
-template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P, class Policy>
-int osl::search::SearchFramework<State,MoveGenerator,Table,Recorder,Probabilities>::
+int osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 searchAllMoves(const Policy& policy, MoveLogProb& best_move)
 {
 #ifndef NDEBUG
@@ -186,7 +189,6 @@ searchAllMoves(const Policy& policy, MoveLogProb& best_move)
   // 自分の番で相手の王に利きがある => 直前の相手の手が非合法手 => 勝ち
   if (EffectUtil::isKingInCheck(Opponent,state)) {
     max_val = base_t::winValue(P);
-    base_t::recorder.recordLeaf(max_val, curLimit);
     return max_val;
   }
 
@@ -203,17 +205,6 @@ searchAllMoves(const Policy& policy, MoveLogProb& best_move)
   }
 
   /** 詰将棋に渡す深さ root の下だけ大きめに．あまり深い時はoracle だけ */
-#if 0
-  int checkmateMax
-    = (record && (curDepth() == 1))
-    ? checkmate::limitToCheckCount(3500)
-    : (((curDepth() <= 2) 
-	|| (/*Policy::isBestMoveExtension
-	      &&*/ ((rootLimit - curLimit) <= 500)
-	    && (curDepth() <= 5)))
-       ? checkmate::limitToCheckCount(curLimit)
-       : 1);
-#else
   int checkmateMax = 1;
   if (rootLimit >= 800)
   {
@@ -230,23 +221,20 @@ searchAllMoves(const Policy& policy, MoveLogProb& best_move)
       checkmateMax = checkmate::limitToCheckCount(curLimit);
     }
   }
-#endif
+
   best_move = MoveLogProb();	// invalidate
 
   if (curLimit < 100)
   {
     // 手を生成できそうにないが，王手とテーブルのチェックだけはした
     // 一応シミュレーションも毎回呼ぶ
+    // 呼びたくなければ goto move_generation_failure;
     goto try_checkmate;
-#if 0
-    if (checkmateMax > 1)
-      goto try_checkmate;
-    goto move_generation_failure;
-#endif
   }
 
   // テーブルにある手を試す
-  if (best_move_in_table && validTableMove(state, *best_move_in_table, curLimit))
+  if (best_move_in_table
+      && base_t::validTableMove(state, *best_move_in_table, curLimit))
   {
     MoveLogProb trying_move=*best_move_in_table;
     assert(trying_move.getLogProb() >= Probabilities_t::tableMove);
@@ -264,12 +252,6 @@ searchAllMoves(const Policy& policy, MoveLogProb& best_move)
       assert(! base_t::isWinValue(alt(P),max_val));
       goto register_table;
     }
-#if 0
-    // aprox re-research
-    if (Policy::isBestMoveExtension
-	&& (! base_t::isWinValue(alt(P),max_val)))
-      return max_val;
-#endif
   }
 
   // killer move を試す
@@ -297,12 +279,6 @@ searchAllMoves(const Policy& policy, MoveLogProb& best_move)
 	  goto register_table;
 	}
       }
-#if 0
-      // aprox re-research
-      if (Policy::isBestMoveExtension
-	  && (! base_t::isWinValue(alt(P),max_val)))
-	return max_val;
-#endif
     }
   }
 
@@ -432,10 +408,10 @@ move_generation_failure:
   max_val = state.template computeValWithTakeBack<Opponent>
     (history.lastMove().to()); 
 #else
-  typedef QuiescenceSearch<typename State::hash_state_t,eval_t,checkmate_t> qsearcher_t;
+  typedef QuiescenceSearch<hash_state_t,eval_t,checkmate_t> qsearcher_t;
   qsearcher_t qs(path, state, *base_t::table, &checkmateSearcher);
   max_val = qs.template search<P>
-    (policy.window(), state.getEval(), history.lastMove());
+    (policy.window(), eval, history.lastMove());
 #endif
   base_t::recorder.recordTerminal(max_val, curLimit);
   if (record)

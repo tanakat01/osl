@@ -41,8 +41,6 @@ namespace osl
 		       int /*limit*/) const {}
 
       /** 主に数の記録用 */
-      void recordLeaf(int, int) const {}
-      /** 主に数の記録用 */
       void recordTerminal(int, int) const {}
 
       /** 主に数の記録用 */
@@ -73,7 +71,7 @@ namespace osl
     class CountRecorder : public NullRecorder
     {
     protected:
-      mutable int numTerminalNodes, numLeafNodes, numTotalNodes;
+      mutable int numTerminalNodes, numTotalNodes;
     public:
       CountRecorder();
       ~CountRecorder();
@@ -82,17 +80,13 @@ namespace osl
       {
 	++numTotalNodes;
       }
-      void recordLeaf(int /*val*/, int /*limit*/) const
-      {
-	++numLeafNodes;
-      }
       void recordTerminal(int /*val*/, int /*limit*/) const
       {
 	++numTerminalNodes;
       }
       void startSearch(int /*limit*/) const
       {
-	numTerminalNodes = numLeafNodes = numTotalNodes = 0;
+	numTerminalNodes = numTotalNodes = 0;
       }
       void finishSearch(const MoveLogProb& bestMove, int last_f,
 			bool verbose) const;
@@ -115,7 +109,6 @@ namespace osl
 		     int retryCount) const;
 
       void recordValue(const MoveLogProb& m, int val, bool betterMove, int limit) const;
-      void recordLeaf(int val, int limit) const;
 
       void tableHitLowerBound(Player p, int val, int last_f, int limit) const;
       void tableHitUpperBound(Player p, int val, int last_f, int limit) const;

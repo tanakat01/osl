@@ -130,10 +130,10 @@ namespace osl
 	const int pawn_value = eval_t::getCaptureVal(newPtypeO(alt(P),PAWN));
 	const int alpha = EvalTraits<P>::max
 	  (base_t::winValue(alt(P)), 
-	   window.beta() - base_t::delta(P) - pawn_value/4);
+	   window.beta() - eval::delta(P) - pawn_value/4);
 	const int beta = EvalTraits<P>::min
 	  (base_t::winValue(P), 
-	   window.beta()+base_t::delta(P) + pawn_value/4);
+	   window.beta()+eval::delta(P) + pawn_value/4);
 	return search<P>(alpha, beta, ev, last_move);
       }
       template <Player P>

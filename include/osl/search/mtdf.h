@@ -22,47 +22,42 @@ namespace osl
      * @param MoveGenerator  CategoryList 
      *   例えば全幅探索なら FWMoveGenerator 。
      *   複数の generator を CategoryList<A,CategoryList<B,C> > などとリストを構成可能
-     * @param State can be EvalState
+     * @param Eval PieceEval or PiecePairEval
      * @param Probabilities fullwidth の場合は FullWidthProbability を使う
      * @param Recorder 例えば NullMtdfRecorder
      *
      * null window 探索は AlphaBeta に任せ，
      * ここにはroot ノード付近のメソッドだけ書く
      */
-    template<typename State, typename MoveGenerator,
+    template<typename Eval, typename MoveGenerator,
 	     typename Table=SimpleHashTable,
 	     typename Recorder=NullRecorder, 
 	     typename Probabilities=RealizationProbability>
     class MTDF 
-      : public SearchBase<State,MoveGenerator,Table,Recorder,Probabilities>
+      : public SearchBase<Eval,MoveGenerator,Table,Recorder,Probabilities>
     {
-      typedef SearchBase<State,MoveGenerator,Table,Recorder,Probabilities> base_t;
+      typedef SearchBase<Eval,MoveGenerator,Table,Recorder,Probabilities> base_t;
     public:
-      typedef MTDF<State,MoveGenerator,Table,Recorder,Probabilities> mtdf_t;
-      typedef NullWindowSearch<State,MoveGenerator,Table,Recorder,Probabilities> tester_t;
+      typedef MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities> mtdf_t;
+      typedef NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities> tester_t;
       typedef misc::RealTime RealTime;
     private:
-      State state;
+      HashEffectState state;
       int threshold;
-      DualCheckmateSearcher<typename State::hash_state_t> checkmateSearcher;
+      DualCheckmateSearcher<HashEffectState> checkmateSearcher;
       MoveStack history;
       tester_t memory_tester;
       RealTime timer;
     public:
-      explicit MTDF(State const& s, Table& t,
+      explicit MTDF(HashEffectState const& s, Table& t,
 		    const Recorder& r=Recorder());
       ~MTDF();
 
       /**
-       * 初期値を設定
+       * threshold の初期値を設定
        */
-      void setInitialGuess(int guess) 
-      {
-	threshold = (guess & (~1)); 
-	threshold -= delta(state.getTurn());
-	assert(threshold % 2);
-      }
-      /** f の初期値を設定 */
+      void setInitialGuess(int guess);
+      /** threshold の初期値を推定 */
       void setInitialGuess();
 
       // 探索の入り口
@@ -155,7 +150,7 @@ namespace osl
       bool testMove(const MoveLogProb& move, int& val,
 		    int& maxVal, int limit);
     public:
-      const DualCheckmateSearcher<typename State::hash_state_t>&
+      const DualCheckmateSearcher<HashEffectState>&
       getCheckmateSearcher() const { return checkmateSearcher; }
     }; // class MTDF
   } // namespace search

@@ -7,9 +7,10 @@
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/analyzer/tableAnalyzer.h"
 #include "osl/search/analyzer/dotAnalyzerAll.h"
+#include "osl/state/hashEffectState.h"
+#include "osl/eval/compositEval.h"
 #include "osl/category/standardMoveGenerator.h"
 #include "osl/record/csaString.h"
-#include "osl/state/compositEvalHashEffectState.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -50,7 +51,7 @@ void CompositMtdfRpIDTest::tryLoad()
     CPPUNIT_ASSERT(eval::Piece_Pair_Eval_Table.loadFromBinaryFile(filename));
 }
 
-typedef MTDF<CompositEvalHashEffectState,StandardMoveGenerator,
+typedef MTDF<eval::CompositEval,StandardMoveGenerator,
 	     SimpleHashTable,SearchRecorder,RealizationProbability> RpMtdf;
 
 
@@ -60,7 +61,7 @@ testProblems(SearchRecorder& recorder,
 {
   for (int i=0; i<numProblems; ++i)
   {
-    CompositEvalHashEffectState state((CsaString(problems[i].state).getInitialState()));
+    HashEffectState state((CsaString(problems[i].state).getInitialState()));
     SimpleHashTable table(100000,-4,verbose());
     RpMtdf mtdfSearcher(state, table, recorder);
     recorder.stream() << "\nfile " << i << " limit " << depth << "\n";

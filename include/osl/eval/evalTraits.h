@@ -48,6 +48,7 @@ namespace osl
 
     inline bool betterThan(Player p, int v1,int v2)
     {
+      assert(isValid(p));
       if (p == BLACK)
 	return EvalTraits<BLACK>::betterThan(v1,v2);
       else
@@ -55,12 +56,24 @@ namespace osl
     }
     inline bool notLessThan(Player p, int v1,int v2)
     {
+      assert(isValid(p));
       if (p == BLACK)
 	return EvalTraits<BLACK>::notLessThan(v1,v2);
       else
 	return EvalTraits<WHITE>::notLessThan(v1,v2);
     }
 
+    /**
+     * playerにとってちょっと高い値
+     */
+    inline int delta(Player p)
+    {
+      assert(isValid(p));
+      if (p == BLACK)
+	return EvalTraits<BLACK>::delta;
+      else
+	return EvalTraits<WHITE>::delta;
+    }
   } // namespace eval
   using eval::EvalTraits;
 } // namespace osl

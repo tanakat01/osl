@@ -3,7 +3,7 @@
 #include "osl/search/searchRecorder.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/record/csaString.h"
-#include "osl/state/evalHashEffectState.h"
+#include "osl/state/hashEffectState.h"
 #include "osl/category/fWMoveGen.h"
 #include "osl/moveLogProb.h"
 #include <cppunit/TestCase.h>
@@ -49,7 +49,7 @@ testProblems(SearchRecorder& recorder,
   for (int i=0; i<numProblems; ++i)
   {
     recorder.setLogMargin(100);
-    EvalHashEffectState eState((CsaString(problems[i].state).getInitialState()));
+    HashEffectState eState((CsaString(problems[i].state).getInitialState()));
     SimpleHashTable table(100000,-4,verbose());
     Mtdf mtdfSearcher(eState, table, recorder);
 

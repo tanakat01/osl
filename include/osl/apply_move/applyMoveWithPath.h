@@ -19,10 +19,10 @@ namespace osl
     static 
     void doUndoMove(State& state, PathEncoding& path, Move move, Helper& h)
     {
-      PathEncoding oldPath = path;
+      const PathEncoding old_path = path;
       path.pushMove(move);
       ApplyMove<P>::doUndoMove(state,move,h);
-      path = oldPath;
+      path = old_path;
     }
   };
   } // namespace apply_move

@@ -29,10 +29,12 @@ osl::PieceEval::PieceEval(const SimpleState& state)
 {
   int ret=0;
   for (int num=0;num<Piece::SIZE;num++) {
-    if (state.standMask(BLACK).test(num)){
+    if (state.standMask(BLACK).test(num))
+    {
       ret+=Ptype_Eval_Table.getVal(newPtypeO(BLACK,Piece_Table.getPtypeOf(num)));
     }
-    else if (state.standMask(WHITE).test(num)){
+    else if (state.standMask(WHITE).test(num))
+    {
       ret+=Ptype_Eval_Table.getVal(newPtypeO(WHITE,Piece_Table.getPtypeOf(num)));
     }
     else{
@@ -44,15 +46,16 @@ osl::PieceEval::PieceEval(const SimpleState& state)
   val=ret;
 }
 
-osl::eval::PtypeEvalTable::PtypeEvalTable(){ 
+osl::eval::PtypeEvalTable::PtypeEvalTable()
+{ 
   init();
 }
-osl::eval::PtypeEvalTable::~PtypeEvalTable(){ 
+osl::eval::PtypeEvalTable::~PtypeEvalTable()
+{ 
 }
 
-void osl::eval::PtypeEvalTable::init(){
-  delta[playerToIndex(BLACK)]=EvalTraits<BLACK>::delta;
-  delta[playerToIndex(WHITE)]=EvalTraits<WHITE>::delta;
+void osl::eval::PtypeEvalTable::init()
+{
   ptypeO2Val[PTYPE_EMPTY-PTYPEO_MIN]=0;
   ptypeO2Val[PTYPE_EDGE-PTYPEO_MIN]=0;
   ptypeO2Val[PAWN-PTYPEO_MIN]=PtypeEvalTraits<PAWN>::val;
@@ -69,12 +72,14 @@ void osl::eval::PtypeEvalTable::init(){
   ptypeO2Val[PBISHOP-PTYPEO_MIN]=PtypeEvalTraits<PBISHOP>::val;
   ptypeO2Val[ROOK-PTYPEO_MIN]=PtypeEvalTraits<ROOK>::val;
   ptypeO2Val[PROOK-PTYPEO_MIN]=PtypeEvalTraits<PROOK>::val;
-  for(int i=PTYPE_MIN;i<=PTYPE_MAX;i++){
+  for(int i=PTYPE_MIN;i<=PTYPE_MAX;i++)
+  {
     Ptype ptype=static_cast<Ptype>(i);
     ptypeO2Val[newPtypeO(WHITE,ptype)-PTYPEO_MIN]=
       -ptypeO2Val[newPtypeO(BLACK,ptype)-PTYPEO_MIN];
   }
-  for(int i=PTYPEO_MIN;i<=PTYPEO_MAX;i++){
+  for(int i=PTYPEO_MIN;i<=PTYPEO_MAX;i++)
+  {
     PtypeO ptypeO=static_cast<PtypeO>(i);
     PtypeO basicPtypeO=unpromote(ptypeO);
 #if 1
@@ -85,11 +90,12 @@ void osl::eval::PtypeEvalTable::init(){
   }
   // EMPTY¤Îcapture
   captureVal[0]=0;
-  for(int i=PTYPEO_MIN;i<=PTYPEO_MAX;i++){
+  for(int i=PTYPEO_MIN;i<=PTYPEO_MAX;i++)
+  {
     PtypeO ptypeO=static_cast<PtypeO>(i);
     if(isPiece(ptypeO))
 #if 1
-    /* BUG:: don't use Ptype_Eval_Table in initializing Ptype_Eval_Table */
+      /* BUG:: don't use Ptype_Eval_Table in initializing Ptype_Eval_Table */
       captureVal[i-PTYPEO_MIN]=Ptype_Eval_Table.getVal(captured(ptypeO))-
 	Ptype_Eval_Table.getVal(ptypeO);
 #endif

@@ -1,0 +1,52 @@
+/* consistencyTest.h
+ */
+#ifndef TEST_CONSISTENCYTEST_H
+#define TEST_CONSISTENCYTEST_H
+
+#include "osl/state/pawnMaskState.h"
+#include "osl/apply_move/applyMove.h"
+#include "osl/record/csaString.h"
+#include "osl/record/csaRecord.h"
+#include <fstream>
+#include <string>
+
+#include <cppunit/extensions/HelperMacros.h>
+
+template <class Eval>
+void consistencyTest()
+{
+  using namespace osl;
+
+  extern bool isShortTest;
+  std::ifstream ifs(CSAFILES "/FILES");
+  CPPUNIT_ASSERT(ifs);
+  std::string file_name;
+  for (int i=0;i<(isShortTest ? 100 : 10) && (ifs >> file_name) ; i++)
+  {
+    if (file_name == "") 
+      break;
+    file_name = CSAFILES "/" + file_name;
+
+    const Record rec=CsaFile(file_name).getRecord();
+    const vector<osl::Move> moves=rec.getMoves();
+
+    PawnMaskState state(rec.getInitialState());
+    Eval eval(state);
+    
+    for (unsigned int i=0; i<moves.size(); i++)
+    {
+      const Move m = moves[i];
+      ApplyMoveOfTurn::doMove(eval, state, m);
+      ApplyMoveOfTurn::doMove(state, m);
+      const Eval new_eval(state);
+      CPPUNIT_ASSERT_EQUAL(new_eval.getVal(), eval.getVal());
+    }
+  }
+}
+
+
+#endif /* TEST_CONSISTENCYTEST_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

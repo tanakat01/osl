@@ -41,9 +41,9 @@ namespace osl
 			  getProgress()); 
     }
     /** 歩1枚の価値 MTDF が使う */
-    int pawnValue() const
+    static int pawnValue()
     {
-      return composeValue(pieceEv.pawnValue(), 0, 0);
+      return composeValue(PieceEval::pawnValue(), 0, 0);
     }
 
     /**

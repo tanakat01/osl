@@ -9,7 +9,7 @@
 #include "osl/search/analyzer/tableAnalyzer.h"
 #include "osl/search/analyzer/dotAnalyzerAll.h"
 #include "osl/category/standardMoveGenerator.h"
-#include "osl/state/evalHashEffectState.h"
+#include "osl/state/hashEffectState.h"
 #include "osl/category/fWMoveGen.h"
 #include "osl/record/csaString.h"
 
@@ -40,7 +40,7 @@ public:
 
 CPPUNIT_TEST_SUITE_REGISTRATION(MtdfRpIDTest);
 
-typedef MTDF<EvalHashEffectState,StandardMoveGenerator,
+typedef MTDF<PieceEval,StandardMoveGenerator,
 	     SimpleHashTable,SearchRecorder,RealizationProbability> RpMtdf;
 
 void MtdfRpIDTest::
@@ -49,7 +49,7 @@ testProblems(SearchRecorder& recorder,
 {
   for (int i=0; i<numProblems; ++i)
   {
-    EvalHashEffectState state((CsaString(problems[i].state).getInitialState()));
+    HashEffectState state((CsaString(problems[i].state).getInitialState()));
     SimpleHashTable table(100000,-4,verbose());
     RpMtdf mtdfSearcher(state, table, recorder);
     recorder.stream() << "\nfile " << i << " limit " << depth << "\n";
