@@ -274,12 +274,22 @@ namespace osl{
     |DirectionTraits<DL>::mask|DirectionTraits<DR>::mask;
   };
 
+  enum MoveType{ noMove, promoteMove, noPromoteMove, alwaysMove};
+
   template<Ptype T,Direction D>
   struct PtypeDirectionTraits{
     static const bool canMove=
-    (PtypeTraits<T>::moveMask & DirectionTraits<D>::mask)!=0 ||
-    (PtypeTraits<T>::moveMask & 
-     DirectionTraits<DirectionTraits<D>::longDir>::mask)!=0;
+         (PtypeTraits<T>::moveMask & DirectionTraits<D>::mask)!=0 ||
+         (PtypeTraits<T>::moveMask & 
+          DirectionTraits<DirectionTraits<D>::longDir>::mask)!=0;
+#if 0
+    static const MoveType moveType=
+         (PtypeDirectionTraits<T,D>::canMove ? 
+          (PtypeDirectionTraits<PtypeFunsSub<T>::promotePtype,D>::canMove ?
+           alwaysMove : noPromoteMove) :
+          (PtypeDirectionTraits<PtypeFunsSub<T>::promotePtype,D>::canMove ?
+           promoteMove : noMove));
+#endif
   };
   
 #if 0
