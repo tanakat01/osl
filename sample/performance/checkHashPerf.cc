@@ -6,58 +6,10 @@ using namespace osl;
 
 #if 0
 #  include "osl/simpleCheckHashTable.h"
+typedef SimpleCheckHashTable CheckHashTable;
 #else
-#include "osl/checkHashRecord.h"
-#include <ext/slist>
-inline bool unused(const HashKey& key)
-{
-  return key.value(0) == 0;
-}
-
-struct SimpleCheckHashTable
-{
-  typedef std::pair<HashKey,CheckHashRecord> element_t;
-  typedef __gnu_cxx::slist<element_t> list_t;
-  struct ElementList
-  {
-    element_t elem;
-    list_t list;
-  };
-  static const size_t size = 1572869ul;
-  ElementList buckets[size];
-  CheckHashRecord* find(const HashKey& key)
-  {
-    size_t h = key.value(0)%size;
-    ElementList& e = buckets[h];
-    if (e.elem.first == key)
-      return &e.elem.second;
-    for (list_t::iterator p=e.list.begin(); p!=e.list.end(); ++p)
-    {
-      if (p->first == key)
-	return &p->second;
-    }
-    return 0;
-  }
-  CheckHashRecord* allocate(const HashKey& key)
-  {
-    size_t h = key.value(0)%size;
-    ElementList& e = buckets[h];
-    if (e.elem.first == key)
-      return &e.elem.second;
-    if (unused(e.elem.first))
-    {
-      e.elem.first = key;
-      return &e.elem.second;
-    }
-    for (list_t::iterator p=e.list.begin(); p!=e.list.end(); ++p)
-    {
-      if (p->first == key)
-	return &p->second;
-    }
-    e.list.push_front(std::make_pair(key,CheckHashRecord()));
-    return &e.list.front().second;
-  }
-};
+#  include "osl/arrayCheckHashTable.h"
+typedef ArrayCheckHashTable CheckHashTable;
 #endif
 
 inline HashKey makeKey(size_t i)
@@ -69,7 +21,7 @@ template <bool findAfter, bool findAgain>
 void test(size_t n)
 {
   // stack に置くには大きすぎる
-  boost::scoped_ptr<SimpleCheckHashTable> table(new SimpleCheckHashTable());
+  boost::scoped_ptr<CheckHashTable> table(new CheckHashTable());
   clock_start();
   for (size_t i=0; i<n; ++i)
   {
