@@ -40,7 +40,7 @@ visit(const HashKey& key, int limit,
   const MoveLogProb& bestMove = record->bestMove.moveLogProb();
   if (! moves.empty())
   {
-    writer->showNode(key.isPlayerOfTurn(BLACK), record, limit, 
+    writer->showNode(key.turn(), record, limit, 
 		     LogWriter::NORMAL);
     for (SearchMoveSet::const_iterator p=moves.begin();
 	 p!=moves.end(); ++p)
@@ -56,7 +56,7 @@ visit(const HashKey& key, int limit,
   }
   else
   {
-    writer->showNodeQuiescence(key.isPlayerOfTurn(BLACK), record, limit, 
+    writer->showNodeQuiescence(key.turn(), record, limit, 
 			       LogWriter::NORMAL);
 #if 0
     const QuiescenceRecord& qrecord = record->qrecord;
@@ -85,8 +85,7 @@ visitQuiescence(const HashKey& key, int id,
     assert(! move.isPass());
     writer->showArc(from, record, MoveLogProb(move,id), false);
   }
-  writer->showNodeQuiescence(key.isPlayerOfTurn(BLACK), record, 0, 
-			     LogWriter::NORMAL);
+  writer->showNodeQuiescence(key.turn(), record, 0, LogWriter::NORMAL);
 
   const QuiescenceRecord& qrecord = record->qrecord;
   for (size_t i=0; i<qrecord.moves.size(); ++i)
@@ -110,38 +109,6 @@ analyze(const HashKey& key, int limit) const
 {
   MoveLogProb dummy;
   visit(key, limit, 0, dummy);
-}
-
-void osl::search::analyzer::DotAnalyzerAll::
-analyze(const HashKey& root, int limit, const Move *first, const Move *last) const
-{
-  const SimpleHashRecord *record = table.find(root);
-  if (! record) 
-    return;
-  writer->showNode(root.isPlayerOfTurn(BLACK), record, limit, 
-		   LogWriter::IMPORTANT);
-  HashKey key = root;
-  for (; first != last; ++first) 
-  {
-    key = key.newHashWithMove(*first);
-    const SimpleHashRecord *nextRecord = table.find(key);
-    if (! nextRecord) 
-      break;
-    MoveLogProb ml(*first, -1);
-    const SearchMoveSet& moves = record->moves;
-    for (SearchMoveSet::const_iterator p=moves.begin();
-	 p!=moves.end(); ++p)
-    {
-      if (p->getMove() == *first)
-	ml = p->moveLogProb();
-    }
-    writer->showArc(record, nextRecord, ml, true);
-    record = nextRecord;
-    writer->showNode(key.isPlayerOfTurn(BLACK), record, limit,
-		     LogWriter::IMPORTANT);
-  }
-
-  analyze(root, limit);
 }
 
 /* ------------------------------------------------------------------------- */

@@ -20,15 +20,12 @@ osl::search::analyzer::DotAnalyzerProof::
 }
 
 void osl::search::analyzer::DotAnalyzerProof::
-absoluteBound(unsigned int depth,
-	      bool is_lower, int bound, const HashKey& key, int limit,
-	      const SimpleHashRecord *from, const MoveLogProb& move) const
+absoluteBound(unsigned int depth, bool is_lower, int bound, Player turn, 
+	      int limit, const SimpleHashRecord *from,
+	      const SimpleHashRecord *record, const MoveLogProb& move) const
 {
-  const SimpleHashRecord *record = table.find(key);
   if (! record) 
     return;
-  
-  const Player turn = key.isPlayerOfTurn(BLACK) ? BLACK : WHITE;
   const bool or_node = ((turn == BLACK) ^ is_lower); // parent is or node
   if (move.validMove()) 
   {
@@ -73,7 +70,6 @@ absoluteBound(unsigned int depth,
     }
   }
   
-  const MoveLogProb& bestMove = record->bestMove.moveLogProb();
   if (! moves.empty())
   {
     {
@@ -84,25 +80,25 @@ absoluteBound(unsigned int depth,
     }
     if (from) 
       writer->showArc(from, record, move, false);
-    writer->showNode(key.isPlayerOfTurn(BLACK), record, limit, type);
+    writer->showNode(turn, record, limit, type);
     if (type == LogWriter::ABNORMAL)
       return;
     bound = new_bound;
-    
+    const MoveLogProb best_move = record->bestMove.moveLogProb();
     for (SearchMoveSet::const_iterator p=moves.begin();
 	 p!=moves.end(); ++p)
     {
       assert(turn == p->getMove().player());
-      const HashKey newKey = key.newHashWithMove(p->getMove());
-      if (p->getMove() == bestMove.getMove()) 
+      if (p->getMove() == best_move.getMove()) 
       {
 	// assume best move meets bounding condition
-	absoluteBound(depth+1, is_lower, bound, newKey, limit, record, bestMove);
+	absoluteBound(depth+1, is_lower, bound, alt(turn), limit, record,
+		      p->record, best_move);
       }
       else 
       {
-	absoluteBound(depth+1, is_lower, bound, newKey, limit, record, 
-		      p->moveLogProb());
+	absoluteBound(depth+1, is_lower, bound, alt(turn), limit, record, 
+		      p->record, p->moveLogProb());
       }
     }
   }
@@ -112,7 +108,7 @@ absoluteBound(unsigned int depth,
     // fixme
     if (from) 
       writer->showArc(from, record, move, false);
-    writer->showNodeQuiescence(key.isPlayerOfTurn(BLACK), record, limit, false);
+    writer->showNodeQuiescence(turn, record, limit, false);
 #endif
   }
 }
@@ -130,48 +126,15 @@ analyze(const HashKey& key, int limit) const
   const SimpleHashRecord *record = table.find(key);
   if (! record) 
     return;
-  const bool is_black_turn = key.isPlayerOfTurn(BLACK);
+  const Player turn = key.turn();
+  const bool is_black_turn = (turn == BLACK);
   const int bound = (is_black_turn ? record->lowerBound : record->upperBound);
   const int bound_minus_one = bound - 1;
   MoveLogProb dummy;
   absoluteBound(0, true,  (is_black_turn ? bound : bound_minus_one), 
-		key, limit, 0, dummy);
+		turn, limit, 0, record, dummy);
   absoluteBound(0, false, (is_black_turn ? bound_minus_one : bound), 
-		key, limit, 0, dummy);
-}
-
-void osl::search::analyzer::DotAnalyzerProof::
-analyze(const HashKey& root, int limit, const Move *first, const Move *last) const
-{
-  // DotAnalyzerAll と重複コード
-  const SimpleHashRecord *record = table.find(root);
-  if (! record) 
-    return;
-
-  writer->showNode(root.isPlayerOfTurn(BLACK), record, limit, 
-		   LogWriter::IMPORTANT);
-  HashKey key = root;
-  for (; first != last; ++first) 
-  {
-    key = key.newHashWithMove(*first);
-    const SimpleHashRecord *nextRecord = table.find(key);
-    if (! nextRecord) 
-      break;
-    MoveLogProb ml(*first, -1);
-    const SearchMoveSet& moves = record->moves;
-    for (SearchMoveSet::const_iterator p=moves.begin();
-	 p!=moves.end(); ++p)
-    {
-      if (p->getMove() == *first)
-	ml = p->moveLogProb();
-    }
-    writer->showArc(record, nextRecord, ml, true);
-    record = nextRecord;
-    writer->showNode(key.isPlayerOfTurn(BLACK), record, limit, 
-		     LogWriter::IMPORTANT);
-  }
-
-  analyze(root, limit);
+		turn, limit, 0, record, dummy);
 }
 
 /* ------------------------------------------------------------------------- */

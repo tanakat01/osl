@@ -31,9 +31,10 @@ showComment(const char *line) const
 }
 
 void osl::search::analyzer::DotWriter::
-showNode(bool blackTurn, const SimpleHashRecord *record,
+showNode(Player turn, const SimpleHashRecord *record,
 	 int limit, NodeType type) const
 {
+  const bool black_turn = turn == BLACK;
   if (written->find(record) != written->end())
     return;
   written->insert(record);
@@ -43,7 +44,7 @@ showNode(bool blackTurn, const SimpleHashRecord *record,
   int lowerBound = record->lowerBound;
   int upperLimit = record->upperLimit;
   int upperBound = record->upperBound;
-  if (! blackTurn)
+  if (! black_turn)
   {
     std::swap(lowerLimit, upperLimit);
     std::swap(lowerBound, upperBound);
@@ -95,9 +96,10 @@ showNode(bool blackTurn, const SimpleHashRecord *record,
 
 // TODO: 選手権後に showNode と共通部分をまとめる
 void osl::search::analyzer::DotWriter::
-showNodeQuiescence(bool blackTurn, const SimpleHashRecord *record,
+showNodeQuiescence(Player turn, const SimpleHashRecord *record,
 		   int limit, NodeType type) const
 {
+  bool black_turn = (turn == BLACK);
   if (written->find(record) != written->end())
     return;
   written->insert(record);
@@ -108,7 +110,7 @@ showNodeQuiescence(bool blackTurn, const SimpleHashRecord *record,
   int lower_bound = qrecord->lower_bound;
   int upper_limit = qrecord->upper_depth;
   int upper_bound = qrecord->upper_bound;
-  if (! blackTurn)
+  if (! black_turn)
   {
     std::swap(lower_limit, upper_limit);
     std::swap(lower_bound, upper_bound);

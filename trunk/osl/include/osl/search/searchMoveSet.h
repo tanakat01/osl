@@ -8,7 +8,7 @@
 
 namespace osl
 {
-  namespace container
+  namespace search
   {
     struct SearchMoveSet : public LinearMoveMap<search::SearchMove>
     {
@@ -35,8 +35,8 @@ namespace osl
       }
     };
 
-  } // namespace container
-  using container::SearchMoveSet;
+  } // namespace search
+  using search::SearchMoveSet;
 } // namespace osl
 
 

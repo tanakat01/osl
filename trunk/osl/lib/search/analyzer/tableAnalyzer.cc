@@ -138,13 +138,14 @@ TopLevelAnalyzer::showMoves()
 	csaShow(os, p->getMove());
 	os << " "; // << p->getLogProb() << " ";
       }
-      else if (p->getLogProb() < SearchTable::CheckmateSpecialDepth)
+      else if (p->getLogProb() == SearchTable::CheckmateSpecialDepth)
       {
-	os << "*";		// 取り合い
+	os << "CHECKMATE";
       }
       else
       {
-	os << "CHECKMATE";
+	// 取り合い
+	os << "*";
       }
     }
     os << "\n";
@@ -210,7 +211,7 @@ TableAnalyzer::examineTopLevel(const HashKey& key, int num_print_moves) const
     return;
   }
 
-  TopLevelAnalyzer helper(key.getTurn(), &table, num_print_moves, os);
+  TopLevelAnalyzer helper(key.turn(), &table, num_print_moves, os);
   helper.examineAll(record);
 }
 void osl::search::analyzer::
@@ -224,7 +225,7 @@ TableAnalyzer::examineUpperBounds(const HashKey& key, int num_print_moves) const
     return;
   }
 
-  TopLevelAnalyzer helper(key.getTurn(), &table, num_print_moves, os);
+  TopLevelAnalyzer helper(key.turn(), &table, num_print_moves, os);
   helper.examineAll(record);
 }
 

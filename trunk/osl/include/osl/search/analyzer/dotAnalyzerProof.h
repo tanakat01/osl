@@ -30,16 +30,15 @@ namespace osl
 
 	void analyze(const HashKey& root, int limit) const;
 	void analyzeQuiescence(const HashKey& root) const;
-	void analyze(const HashKey& root, int limit,
-		     const Move *first, const Move *last) const;
       private:
 	/**
 	 * 上限/下限が bound 以上である証明木を描く.
 	 * 上限/下限は数値としてのもので，手番を考慮したものではないので注意.
 	 */
 	void absoluteBound(unsigned int depth, bool is_lower, int bound, 
-			   const HashKey& key, int limit,
+			   Player turn, int limit,
 			   const SimpleHashRecord *from, 
+			   const SimpleHashRecord *to, 
 			   const MoveLogProb& move) const;
       };
     } // namespace analyzer

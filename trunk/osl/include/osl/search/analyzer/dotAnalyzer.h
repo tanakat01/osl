@@ -42,8 +42,8 @@ namespace osl
 	/**
 	 * 読むべき手の周辺を表示
 	 */
-	virtual void analyze(const HashKey& root, int limit,
-			     const Move *first, const Move *last) const = 0;
+	void analyzeSequence(const HashKey& root, int limit,
+			     const Move *first, const Move *last) const;
       protected:
 	/**
 	 * writer を差し替える. 所有権は移転する

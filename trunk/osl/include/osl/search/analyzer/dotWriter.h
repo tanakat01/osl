@@ -33,9 +33,9 @@ namespace osl
       public:
 	explicit DotWriter(std::ostream& os);
 	~DotWriter();
-	void showNode(bool blackTurn, const SimpleHashRecord *record, 
+	void showNode(Player turn, const SimpleHashRecord *record, 
 		      int limit, NodeType type) const;
-	void showNodeQuiescence(bool blackTurn, 
+	void showNodeQuiescence(Player turn, 
 				const SimpleHashRecord *record, 
 				int limit, NodeType type) const;
 	void showArc(const SimpleHashRecord *from,
