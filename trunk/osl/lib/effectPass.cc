@@ -6,7 +6,11 @@ namespace osl{
 }
 
 void osl::PtypeOToEffectPass::init(){
+#if 0
+  std::fill(masks.begin(), masks.end(), static_cast<EffectPass>(0));
+#endif
   masks.clear();
+
   masks[PTYPEO_EMPTY-PTYPEO_MIN]=EFFECT_PASS_EMPTY;
   ptypeTable.init();
   for(int pl= -1;pl<=0;pl++){

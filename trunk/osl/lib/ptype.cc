@@ -25,8 +25,13 @@ osl::PtypeTable::PtypeTable(){
 }
 
 void osl::PtypeTable::init(){
+#if 0
+  std::fill(numMaskLows.begin(), numMaskLows.end(), 0);
+  std::fill(numIndices.begin(), numIndices.end(), 0);
+#endif
   numMaskLows.clear();
   numIndices.clear();
+
   initPtype<PTYPE_EMPTY>(); 
   initPtype<PTYPE_EDGE>(); 
   initPtype<PPAWN>(); 

@@ -51,8 +51,8 @@ CC = $(CXX)
 # %.o から % を勝手に作ってくれるので
 # 特別なもの以外は書く必要がない
 
-sente : sente.o config.o
-	$(CXX) $(LDFLAGS) -o $@ sente.o config.o $(LOADLIBES) $(OSL_LIB_DIR)/libosl.a 
+sente : sente.o config.o $(OSL_LIB_DIR)/libosl.a 
+	$(CXX) $(LDFLAGS) -o $@ sente.o config.o $(LOADLIBES) 
 
 clean: 
 	rm -f core *.o $(PROGNAME) nohup.out *~

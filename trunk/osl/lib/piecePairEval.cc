@@ -23,7 +23,7 @@ osl::PiecePairEvalTable::PiecePairEvalTable()
   values.clear();
 
   // positionToIndex の初期化: 後で移動すること
-  positionToIndex.clear();
+  std::fill(positionToIndex.begin(), positionToIndex.end(), -1);
 
   int cur = 0;
   positionToIndex[0] = cur++;
@@ -44,7 +44,7 @@ osl::PiecePairEvalTable::~PiecePairEvalTable()
 void osl::PiecePairEvalTable::writeInBinaryFile(const char *filename) const
 {
   std::ofstream os(filename);
-  os.write(reinterpret_cast<const char*>(&values[0]), sizeof(values));
+  os.write(reinterpret_cast<const char*>(values.begin()), sizeof(values));
 }
 
 bool osl::PiecePairEvalTable::
@@ -52,7 +52,7 @@ loadFromBinaryFile(const char *filename) const
 {
   std::cerr << "PiecePairEvalTable loading  " << filename << "\n";
   std::ifstream is(filename);
-  is.read(reinterpret_cast<char*>(&values[0]), sizeof(values));
+  is.read(reinterpret_cast<char*>(values.begin()), sizeof(values));
   if (! is)
     return false;
 

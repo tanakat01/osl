@@ -3,7 +3,7 @@
 
 namespace osl{
 
-  const CArray<Offset, DIRECTION_SIZE> DirectionTable::offsets={
+  const CArray<Offset,DIRECTION_SIZE> DirectionTable::offsets = { {
     DirectionTraits<static_cast<Direction>(0)>::blackOffset,
     DirectionTraits<static_cast<Direction>(1)>::blackOffset,
     DirectionTraits<static_cast<Direction>(2)>::blackOffset,
@@ -22,7 +22,7 @@ namespace osl{
     DirectionTraits<static_cast<Direction>(15)>::blackOffset,
     DirectionTraits<static_cast<Direction>(16)>::blackOffset,
     DirectionTraits<static_cast<Direction>(17)>::blackOffset
-  };
+  } };
 
   DirectionTable directionTable;
 
@@ -47,8 +47,13 @@ void osl::DirectionTable::setDirections(Offset offset,Direction dir){
   }
 }
 void osl::DirectionTable::init(){
+#if 0
+    std::fill(directions.begin(),directions.end(),static_cast<Direction>(0));
+    std::fill(shortOffsetsNotKnight.begin(),shortOffsetsNotKnight.end(),OFFSET_ZERO);
+#endif
     directions.clear();
     shortOffsetsNotKnight.clear();
+
     setDirections(DirectionTraitsGen<LONG_UL>::blackOffset,LONG_UL);
     setDirections(DirectionTraitsGen<LONG_U>::blackOffset,LONG_U);
     setDirections(DirectionTraitsGen<LONG_UR>::blackOffset,LONG_UR);

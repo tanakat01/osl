@@ -1,6 +1,7 @@
 #include "osl/bitSimpleState.h"
 #include "osl/piece.h"
 #include "osl/progress.h"
+#include "osl/bitSimpleState.h"
 
 osl::PtypeProgressTable const osl::ptypeProgressTable;
 const int osl::PtypeProgressTable::yVals[]={0,4,4,4,3,2,1,0,0,0};
