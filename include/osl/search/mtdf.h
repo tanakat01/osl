@@ -10,7 +10,7 @@
 #include "osl/container/moveLogProbVector.h"
 #include "osl/container/moveStack.h"
 #include "osl/eval/concept.h"
-#include "osl/misc/real_time.h"
+#include "osl/misc/realTime.h"
 
 namespace osl
 {
