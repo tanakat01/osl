@@ -41,12 +41,9 @@ setAttackCost(Player attacker, const State& state, CheckMove& move)
   // 駒取り以外で，ただでとられる駒は後回し
   // おそらく歩頭桂や送り金など良くでる手筋をセットにするとなお良い
   if ((capturePtype == PTYPE_EMPTY)
-      && 
-      ((from.isPieceStand() 
-	&& (state.countEffect2(attacker,to) < state.countKingEffect(defender,to)))
-       || (! from.isPieceStand() 
-	  && state.countEffect2(attacker,to) < 1+state.countKingEffect(defender,to)))
-    )
+      && ((state.countEffect(attacker,to) 
+	   + (from.isPieceStand() ? 1 : 0))
+	  <= state.countEffect(defender,to)))
   {
     {
       const Ptype ptype = move.move.ptype();
