@@ -8,6 +8,7 @@
 #include "osl/move.h"
 #include <cppunit/extensions/HelperMacros.h>
 #include <cstddef>
+#include <iostream>
 namespace osl
 {
   template <Player P,class State>

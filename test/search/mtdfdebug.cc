@@ -4,13 +4,12 @@
 #include "osl/search/mtdf.tcc"
 #include "osl/search/nullWindowSearch.tcc"
 #include "osl/search/simpleHashTable.h"
-#include <iostream>
 
 namespace osl
 {
   // explicit instantiation
-  template MTDF<EvalHashEffectState,FWMoveGen,SimpleHashTable,
-		SearchRecorder,FullWidthMoveProbability>;
+  template class MTDF<EvalHashEffectState,FWMoveGen,SimpleHashTable,
+		      SearchRecorder,FullWidthMoveProbability>;
 }
 
 

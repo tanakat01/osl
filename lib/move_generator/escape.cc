@@ -12,8 +12,8 @@ namespace osl
   namespace move_generator
   {
     // explicit template instantiation
-    template Escape<BLACK,NumEffectState, move_action::Store>;
-    template Escape<WHITE,NumEffectState, move_action::Store>;
+    template struct Escape<BLACK,NumEffectState, move_action::Store>;
+    template struct Escape<WHITE,NumEffectState, move_action::Store>;
 
 #if 0
     // checkFilter

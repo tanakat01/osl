@@ -16,7 +16,7 @@ namespace osl
   const int CompositEval::progressMax;
 
   // explicit template instantiation
-  template EvalState<HashEffectState,CompositEval>;
+  template class EvalState<HashEffectState,CompositEval>;
   template DoUndoMoveLock::DoUndoMoveLock(EvalState<HashEffectState,CompositEval>&, Move);
 }
 

@@ -9,7 +9,7 @@
 namespace osl
 {
   // explicit template instantiation
-  template EvalState<HashEffectState,PiecePairEval>;
+  template class EvalState<HashEffectState,PiecePairEval>;
 
 }
 

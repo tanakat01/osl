@@ -155,7 +155,7 @@ void effectTest::testForeachEffect(){
   StorePiece myPiecesStore(&myPieces);
   {
     Position to=newPosition(2,8);
-    eState.template forEachEffect<BLACK,StorePiece>
+    eState.forEachEffect<BLACK,StorePiece>
       (to, myPiecesStore);
     CPPUNIT_ASSERT(myPieces.isMember(eState.getPieceAt(newPosition(1,9))));
     CPPUNIT_ASSERT(myPieces.isMember(eState.getPieceAt(newPosition(3,8))));
@@ -168,7 +168,7 @@ void effectTest::testForeachEffectPtype(){
   StorePiece myPiecesStore(&myPieces);
   {
     Position to=newPosition(2,8);
-    eState.template forEachEffectPtype<BLACK,GOLD,StorePiece>
+    eState.forEachEffectPtype<BLACK,GOLD,StorePiece>
       (to, myPiecesStore);
     CPPUNIT_ASSERT(!myPieces.isMember(eState.getPieceAt(newPosition(1,9))));
     CPPUNIT_ASSERT(myPieces.isMember(eState.getPieceAt(newPosition(3,8))));
@@ -182,7 +182,7 @@ void effectTest::testForeachEffectNotBy(){
   {
     Position to=newPosition(2,8);
     Piece p=eState.getPieceAt(newPosition(1,9));
-    eState.template forEachEffectNotBy<BLACK,StorePiece>
+    eState.forEachEffectNotBy<BLACK,StorePiece>
       (to, p, myPiecesStore);
     CPPUNIT_ASSERT(!myPieces.isMember(eState.getPieceAt(newPosition(1,9))));
     CPPUNIT_ASSERT(myPieces.isMember(eState.getPieceAt(newPosition(3,8))));
@@ -218,7 +218,7 @@ void effectTest::testForeachEffectOfPiece(){
   state_t neState(state);
   PieceVector myPieces;
   StorePiece myPiecesStore(&myPieces);
-  neState.template forEachEffectOfPiece<StorePiece>(neState.getPieceAt(newPosition(3,5)),myPiecesStore);
+  neState.forEachEffectOfPiece<StorePiece>(neState.getPieceAt(newPosition(3,5)),myPiecesStore);
   CPPUNIT_ASSERT(!myPieces.isMember(eState.getPieceAt(newPosition(1,3))));
 }
 
@@ -263,10 +263,10 @@ void effectTest::testHasEffectByWithRemove(){
 ).getInitialState());
     state_t::simple_state_t sState(state1);
     // 8-4 には8-3を取り除くと先手の利きがある．
-    CPPUNIT_ASSERT( (sState.template 
+    CPPUNIT_ASSERT( (sState.
 		     hasEffectByWithRemove<BLACK>(newPosition(8,4),newPosition(8,3))));
     // 8-9 には8-3を取り除くと先手の利きがある．
-    CPPUNIT_ASSERT( (sState.template 
+    CPPUNIT_ASSERT( (sState.
 		     hasEffectByWithRemove<BLACK>(newPosition(8,9),newPosition(8,3))));
   }
   {
@@ -292,7 +292,7 @@ void effectTest::testHasEffectByWithRemove(){
 ).getInitialState());
     state_t::simple_state_t sState(state1);
     // 8-3 には7-2を取り除くと先手の利きがある．
-    CPPUNIT_ASSERT( (sState.template 
+    CPPUNIT_ASSERT( (sState.
 		     hasEffectByWithRemove<BLACK>(newPosition(8,3),newPosition(7,2))));
   }
 }
@@ -334,9 +334,9 @@ void effectTest::testHasEffectPiece(){
 }
 
 void effectTest::testHasEffectDir(){
-  CPPUNIT_ASSERT( (eState.template hasEffectDir<LONG_DR,WHITE>(newPosition(9,7))));
-  CPPUNIT_ASSERT( (eState.template hasEffectDir<LONG_UL,BLACK>(newPosition(7,7))));
-  CPPUNIT_ASSERT( (!eState.template hasEffectDir<LONG_UL,BLACK>(newPosition(4,8))));
+  CPPUNIT_ASSERT( (eState.hasEffectDir<LONG_DR,WHITE>(newPosition(9,7))));
+  CPPUNIT_ASSERT( (eState.hasEffectDir<LONG_UL,BLACK>(newPosition(7,7))));
+  CPPUNIT_ASSERT( (! eState.hasEffectDir<LONG_UL,BLACK>(newPosition(4,8))));
 }
 
 

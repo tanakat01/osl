@@ -8,7 +8,7 @@
 #include "osl/position.h"
 #include "osl/ptype.h"
 #include "osl/player.h"
-
+#include "osl/simpleState.h"
 template <class State>
 osl::DoUndoMoveLock::DoUndoMoveLock(State& s, osl::Move move) : state(s)
 {

@@ -83,7 +83,7 @@ namespace osl
       Interpolator(const char *home, const char *name)
 	: ProbTable(home, name)
       {
-	interpolate();
+	ProbTable::interpolate();
       }
     };
     

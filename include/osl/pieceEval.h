@@ -103,7 +103,7 @@ namespace osl
      * 先手から見たptypeOの駒の価値
      */
     int getVal(PtypeO ptypeO) const{
-      assert(isValid(ptypeO));
+      assert(isValidPtypeO(ptypeO));
       return ptypeO2Val[ptypeO-PTYPEO_MIN];
     }
     /**
@@ -131,7 +131,7 @@ namespace osl
      * ownerのptypeOがcaptureされた時の評価値の増減
      */
     int getCaptureVal(PtypeO ptypeO) const{
-      assert(isValid(ptypeO));
+      assert(isValidPtypeO(ptypeO));
       return captureVal[ptypeO-PTYPEO_MIN];
     }
   };

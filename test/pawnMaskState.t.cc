@@ -1,7 +1,6 @@
 #include "osl/record/csaString.h"
 #include "osl/record/csa.h"
 #include "recursiveDoUndoMove.h"
-#include "osl/perfmon.h"
 #include "osl/applyMove.h"
 #include "osl/pawnMaskState.h"
 

@@ -13,13 +13,13 @@ namespace osl
   namespace checkmate
   {
     // explicit template instantiation
-    template DualCheckMateSearcher<HashEffectState,DominanceTable,LibertyEstimator,PieceCost>;
-    template DualCheckMateSearcher<HashEffectState,DominanceTable,PureLibertyEstimator,NullCost>;
+    template class DualCheckMateSearcher<HashEffectState,DominanceTable,LibertyEstimator,PieceCost>;
+    template class DualCheckMateSearcher<HashEffectState,DominanceTable,PureLibertyEstimator,NullCost>;
 
     // TODO: SimpleCheckHashTable は test と checkstat しか使ってないはずなので，
     // コンパイル時間節約のために移動して良い
-    template DualCheckMateSearcher<HashEffectState,SimpleCheckHashTable,LibertyEstimator,PieceCost>;
-    template DualCheckMateSearcher<HashEffectState,SimpleCheckHashTable,PureLibertyEstimator,NullCost>;
+    template class DualCheckMateSearcher<HashEffectState,SimpleCheckHashTable,LibertyEstimator,PieceCost>;
+    template class DualCheckMateSearcher<HashEffectState,SimpleCheckHashTable,PureLibertyEstimator,NullCost>;
   }
 }
 

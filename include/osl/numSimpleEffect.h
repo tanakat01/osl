@@ -139,7 +139,7 @@ namespace osl
     
       while (onMask!=static_cast<mask_t>(0) ){
 	int num=getOne(onMask)+((PtypeFuns<T>::indexNum)<<5);
-	Piece p=getPieceOf(num);
+	Piece p = State::getPieceOf(num);
 	func(p);
       }
     }
@@ -183,7 +183,7 @@ namespace osl
       mask1&=effects.getEffect(to).getMask(1)&longEffectMask;
       while (mask1!=static_cast<mask_t>(0)){
 	int num=getOne(mask1)+longToNumOffset;
-	Position from=getPosition(getPieceOf(num));
+	Position from = getPosition(State::getPieceOf(num));
 	Direction dir=directionTable.getLongDirection<BLACK>(positionDiff(to,from));
 	if (dir==DirectionPlayerTraits<Dir,P>::directionByBlack)
 	  return true;
@@ -299,7 +299,7 @@ namespace osl
       NumBitmapEffect effect=effects.getEffect(p);
       mask0&=effect.getMask(0);
       if (mask0!=0){
-	return getPieceOf(bsf(mask0));
+	return State::getPieceOf(bsf(mask0));
       }
       else{
 	unsigned int mask1=effect.getMask(1);
@@ -308,7 +308,7 @@ namespace osl
 	if (mask1!=0){
 	  int num=bsf(mask1)+32;
 	  assert(32<=num && num<=39);
-	  return getPieceOf(num);
+	  return State::getPieceOf(num);
 	}
 	else{
 	  return PIECE_EMPTY;
@@ -343,7 +343,7 @@ namespace osl
 #else
 	int num=getOne(mask)+(PtypeFuns<Type>::indexNum<<5);
 #endif
-	action.template doActionPtype<P,Type>(getPieceOf(num),pos);
+	action.template doActionPtype<P,Type>(State::getPieceOf(num),pos);
       }
     }
 
@@ -358,18 +358,18 @@ namespace osl
       mask_t mask=pieceMask.getMask(0);
       while(mask!=(mask_t)0){
 	int num=getOne(mask);
-	action.template doAction<P>(getPieceOf(num),pos);
+	action.template doAction<P>(State::getPieceOf(num),pos);
       }
 #else
       mask_t mask0=pieceMask.getMask(0);
       while (mask0!=0){
 	int num=getOne(mask0);
-	action.template doAction<P>(getPieceOf(num),pos);
+	action.template doAction<P>(State::getPieceOf(num),pos);
       }
       mask_t mask1=pieceMask.getMask(1);
       while (mask1!=0){
 	int num=getOne(mask1)+32;
-	action.template doAction<P>(getPieceOf(num),pos);
+	action.template doAction<P>(State::getPieceOf(num),pos);
       }
 #endif
     }
@@ -389,18 +389,18 @@ namespace osl
       mask_t mask=pieceMask.getMask(0);
       while (mask!=0){
 	int num=getOne(mask);
-	action.template doAction<P>(getPieceOf(num),pos);
+	action.template doAction<P>(State::getPieceOf(num),pos);
       }
 #else	
       mask_t mask0=pieceMask.getMask(0);
       while (mask0!=0){
 	int num=getOne(mask0);
-	action.template doAction<P>(getPieceOf(num),pos);
+	action.template doAction<P>(State::getPieceOf(num),pos);
       }
       mask_t mask1=pieceMask.getMask(1);
       while (mask1!=0){
 	int num=getOne(mask1)+32;
-	action.template doAction<P>(getPieceOf(num),pos);
+	action.template doAction<P>(State::getPieceOf(num),pos);
       }
 #endif
     }
@@ -474,7 +474,7 @@ namespace osl
 	else{
 	  int num=bsf(mask0);
 	  if(mask0 == PieceMask::numToMask(num)){
-	    attackerPiece=getPieceOf(num);
+	    attackerPiece=State::getPieceOf(num);
 	  }
 	  return true;
 	}
@@ -482,7 +482,7 @@ namespace osl
       else if (mask1!=0){
 	int num=bsf(mask1);
 	if(mask1==PieceMask::numToMask(num)){
-	  attackerPiece=getPieceOf(num+32);
+	  attackerPiece=State::getPieceOf(num+32);
 	}
 	return true;
       }
@@ -498,7 +498,7 @@ namespace osl
     template<Player P>
     bool lastMoveIsCheck(Move lastMove,Piece &attackPiece) const{
       return hasEffectBy<PlayerTraits<P>::opponent>
-	(getPosition(getPieceOf(KingTraits<P>::index)),attackPiece);
+	(getPosition(State::getPieceOf(KingTraits<P>::index)),attackPiece);
     }
   };
 

@@ -9,6 +9,7 @@
 #include "osl/checkmate/h_estimator/ptypeO3x3.h"
 #include "osl/checkmate/libertyEstimator.h"
 #include "osl/carray.h"
+#include <cmath>
 
 namespace osl
 {

@@ -175,12 +175,12 @@ search(int alpha, int beta, int depth, eval_t ev, Position lastTo)
   
   // 将来自殺手が生成されなくなれば，チェックを省略できる
   if (EffectUtil::isKingInCheck(alt(P), state))
-    return winValue(P);
+    return base_t::winValue(P);
 
   MoveVector moves;
   if (EffectUtil::isKingInCheck(P, state))
   {
-    int curVal = winValue(alt(P));
+    int curVal = base_t::winValue(alt(P));
     // 王手がかかっている時はきちんと逃げる
     move_action::Store store(moves);
     GenerateEscape<P>::generate(state, state.template getKingPiece<P>(), store);

@@ -8,8 +8,8 @@
 namespace osl
 {
   // explicit template instantiation
-  template checkmate::CheckMoveGenerator<BLACK>;
-  template checkmate::CheckMoveGenerator<WHITE>;
+  template class checkmate::CheckMoveGenerator<BLACK>;
+  template class checkmate::CheckMoveGenerator<WHITE>;
   
   template void checkmate::CheckMoveGenerator<BLACK>::generateEscape(
     const HashEffectState&, CheckMoveList&, Move);
