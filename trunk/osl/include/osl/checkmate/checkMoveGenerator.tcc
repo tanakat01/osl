@@ -12,6 +12,7 @@
 #include "osl/move_action/store.h"
 #include "osl/move_action/safeFilter.h"
 #include "osl/move_action/checkFilter.h"
+#include "osl/move_classifier/check.h"
 #include "osl/moveVector.h"
 #include <cassert>
 
@@ -36,13 +37,24 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
     if (counterCheck)
     {
 #if 1
-      // バグ?
-      // 効率は改善，しかしチェックはまだ
+#  if 0
       move_action::Store storeEscape(moves);
       typedef move_action::CheckFilter<P,effect_state_t,move_action::Store> check_filter_t;
       check_filter_t checkFilter(state,storeEscape);
       move_generator::Escape<P,effect_state_t,check_filter_t>::
 	generateKingEscape(state, lastMove, checkFilter);
+#  else
+      MoveVector escape;
+      move_action::Store storeEscape(escape);
+      move_generator::Escape<P,effect_state_t,move_action::Store>::
+	generateKingEscape(state, lastMove, storeEscape);
+      for (size_t i=0; i<escape.size(); ++i)
+      {
+	if (move_classifier::Check<P>::isCheck
+	    (state, getPtype(escape[i]), getFrom(escape[i]), getTo(escape[i])))
+	  moves.push_back(escape[i]);
+      }
+#  endif
 #else
       // 古いバージョン
       // TODO: 効率をなんとかする

@@ -14,10 +14,12 @@ namespace osl
     template Escape<WHITE,NumEffectState, move_action::Store>;
 
     // checkFilter
+#if 0
     typedef move_action::CheckFilter<BLACK,NumEffectState,move_action::Store> black_filter_t;
     template Escape<BLACK,NumEffectState, black_filter_t>;
     typedef move_action::CheckFilter<WHITE,NumEffectState,move_action::Store> white_filter_t;
     template Escape<WHITE,NumEffectState, white_filter_t>;
+#endif
   } // namespace move_generator
 } // namespace osl
 // ;;; Local Variables:

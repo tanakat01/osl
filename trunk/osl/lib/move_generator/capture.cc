@@ -4,7 +4,9 @@
 #include "osl/move_generator/capture.tcc"
 #include "osl/move_action/store.h"
 #include "osl/move_action/notKingOpenFilter.h"
-#include "osl/move_action/checkFilter.h"
+#if 0
+#  include "osl/move_action/checkFilter.h"
+#endif
 #include "osl/moveVector.h"
 #include "osl/numEffectState.h"
 
@@ -27,7 +29,7 @@ namespace osl
     template void Capture<WHITE>::escapeByCapture
     (const NumEffectState&, Position, Piece, not_open_white_t&);
 
-
+#if 0
     // CheckMoveGenerator -> escape
     template void Capture<BLACK>::escapeByCapture
     (const NumEffectState&, Position, Piece,
@@ -43,7 +45,7 @@ namespace osl
     template void Capture<WHITE>::escapeByCapture
     (const NumEffectState&, Position, Piece,
      CheckFilter<WHITE,NumEffectState,Store>&);
-
+#endif
   } // namespace move_generator
 } // namespace osl
 // ;;; Local Variables:
