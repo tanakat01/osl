@@ -35,9 +35,9 @@
 /** root で未展開のままだったら打切る閾値 */
 #define ROOT_NOEXPAND_TOL 100u
 /** root で打切る証明数の閾値 */
-#define ROOT_PROOF_TOL 65536ul
+#define ROOT_PROOF_TOL 65536ul*1024
 /** root で打切る反証数の閾値 */
-#define ROOT_DISPROOF_TOL 65536ul
+#define ROOT_DISPROOF_TOL 65536ul*1024
 
 namespace osl
 {
@@ -158,6 +158,7 @@ setUpAttackNode(CheckHashRecord *record)
 			  proof, disProof);
       p->hProof = proof;
       p->hDisProof = disProof;
+      check_assert(p->hProof && p->hDisProof);
     }
   }
   if (record->moves.empty())		// 王手をかける手がない
@@ -465,6 +466,7 @@ setUpDefenseNode(CheckHashRecord *record)
 			 proof, disProof);
     p->hProof = proof;
     p->hDisProof = disProof;
+    check_assert(p->hProof && p->hDisProof);
   }
 
   int minCost = 128;		// 正になるよう補正

@@ -84,7 +84,7 @@ namespace osl
       /** cost */
       signed char costProof, costDisProof;
       /** H. record == 0 の時だけ使う */
-      unsigned char hProof, hDisProof;
+      unsigned short hProof, hDisProof;
       explicit CheckMove(Move m=MOVE_INVALID, CheckHashRecord *r=0) 
 	: record(r), move(m), 
 	  costProof(0), costDisProof(0), hProof(1), hDisProof(1)
