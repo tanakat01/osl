@@ -40,9 +40,7 @@ namespace osl
       : val(v), move(lastMove), evaluator(e)
     {
     }
-    /** move 後の *val の値を調整する。
-     *王がとられる場合意外は，*val の初期値に差分を加える
-     */
+    /** move 後の *val の値を計算する。*/
     template<class State>
     void operator()(State& state, Position to)
     {

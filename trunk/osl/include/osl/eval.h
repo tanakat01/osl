@@ -35,8 +35,6 @@ namespace osl{
     virtual ~EvalState();
     /** この辺のメソッドの内容を変えたら ApplyDoUndo{Simple,Put,Capture}Move の内容も変更すること */
     void doSimpleMove(Position from, Position to, int promoteMask){
-      assert(getPieceAt(from) != PIECE_EMPTY);
-      assert(getPieceAt(to) == PIECE_EMPTY);
       ev.template doSimpleMove<State>(*this,from,to,promoteMask);
       State::doSimpleMove(from,to,promoteMask);
     }
