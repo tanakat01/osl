@@ -82,23 +82,19 @@ void osl::eval::PtypeEvalTable::init()
   {
     PtypeO ptypeO=static_cast<PtypeO>(i);
     PtypeO basicPtypeO=unpromote(ptypeO);
-#if 1
-    /* BUG:: don't use Ptype_Eval_Table in initializing Ptype_Eval_Table */
+    // note: value() depends on ptypeO2Val
     promoteVal[i-PTYPEO_MIN]=Ptype_Eval_Table.value(ptypeO)-
       Ptype_Eval_Table.value(basicPtypeO);
-#endif
   }
   // EMPTY¤Îcapture
   captureVal[0]=0;
   for(int i=PTYPEO_MIN;i<=PTYPEO_MAX;i++)
   {
     PtypeO ptypeO=static_cast<PtypeO>(i);
+    // note: value() depends on ptypeO2Val
     if(isPiece(ptypeO))
-#if 1
-      /* BUG:: don't use Ptype_Eval_Table in initializing Ptype_Eval_Table */
       captureVal[i-PTYPEO_MIN]=Ptype_Eval_Table.value(captured(ptypeO))-
 	Ptype_Eval_Table.value(ptypeO);
-#endif
     else
       captureVal[i-PTYPEO_MIN]=0;
   }

@@ -602,7 +602,7 @@ void QuiescenceSearchTest::testTakeBack()
     PieceEval ev(state);
     const int value = searcher.takeBackValue<BLACK>
       (-10000,+10000,ev,Move(Position(3,8),Position(3,7),PSILVER,GOLD,false,WHITE));
-    CPPUNIT_ASSERT_EQUAL(ev.minusInfty<BLACK>()+EvalTraits<BLACK>::delta*2, value);
+    CPPUNIT_ASSERT_EQUAL(-ev.infty()+eval::delta(BLACK)*2, value);
   }
 }
 

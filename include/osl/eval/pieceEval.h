@@ -91,29 +91,7 @@ namespace osl
 	}
 	return retVal;
       }
-    private:
-      static int minusInfty(Int2Type<BLACK>)
-      {
-	return -57984;
-      }
-      static int minusInfty(Int2Type<WHITE>)
-      {
-	return 57984;
-      }
-    public:
-      template <Player P>
-      static int minusInfty()
-      {
-	return minusInfty(Int2Type<P>());
-      }
-      static bool isValueConsistent(int v)
-      {
-	// 取り合い解析で玉が巻き込まれると pieceEval で 45300 にはなる可能性がある?
-	return ((v % 2) == 0)
-	  && EvalTraits<BLACK>::betterThan(v, minusInfty<BLACK>())
-	  && EvalTraits<WHITE>::betterThan(v, minusInfty<WHITE>());
-      }
-    
+      static int infty() { return 57984; }
       /**
        * move 後の評価値を取り返しを加味して求める
        */

@@ -122,11 +122,9 @@ namespace osl
 	void updateKingMove(const SimpleState&, Position from, Position to,
 			    Piece target);
       public:
-
-	template <Player P>
-	static int minusInfty()
+	static int infty()
 	{
-	  return PieceEval::minusInfty<P>()*2; // 2ÇÜÌ¤Ëþ¤Î¥Ü¡¼¥Ê¥¹
+	  return PieceEval::infty()*2; // 2ÇÜÌ¤Ëþ¤Î¥Ü¡¼¥Ê¥¹
 	}
 
 	static int valueOf(Piece black_king, Piece white_king,
