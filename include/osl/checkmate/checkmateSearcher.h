@@ -102,14 +102,14 @@ namespace osl
        * @param record 呼び出し時は0, 呼び出し後は確保したデータへのポインタ
        * @return true ならlimit over
        */
-      bool setUpAttack(unsigned int proofLimit, unsigned int disProofLimit, 
+      bool setUpAttackNode(unsigned int proofLimit, unsigned int disProofLimit, 
 		       CheckHashRecord *parent, CheckHashRecord *& record);
       /**
        * defense の準備: 初めて訪れる局面で、合流チェック、データ確保、手生成などを行う
        * @param record 呼び出し時は0, 呼び出し後は確保したデータへのポインタ
        * @return true ならlimit over
        */
-      bool setUpDefense(unsigned int proofLimit, unsigned int disProofLimit, 
+      bool setUpDefenseNode(unsigned int proofLimit, unsigned int disProofLimit, 
 			CheckHashRecord *parent, CheckHashRecord *& record);
 
       /** 攻撃側の move を生成し out に書き出す 
@@ -129,17 +129,21 @@ namespace osl
       inline void estimateDefenseH(Move move, unsigned int& proofNumber, unsigned int& disProofNumber) const;
 
       /**
-       * 攻撃側の moves を一通り眺め，各種(dis)proof number を集計し，最善の手を bestChild に保存する
+       * 攻撃側の moves を一通り眺め，各種(dis)proof number を集計し，最善の手を bestChild に保存する.
+       * 
        * @param confluence 手数の短い合流(この経路で読むべきでない場合)があったときにポインタを保存
+       * @param 子供の proof number のいい加減な平均
        */
-      void selectBestAttackMove(CheckHashRecord *record,
+      unsigned int selectBestAttackMove(CheckHashRecord *record,
 				unsigned int& currentBestProofNumber,
 				unsigned int& currentSecondBestProofNumber,
 				unsigned int& currentDisProofNumber,
 				unsigned int& currentBestDisProofNumber,
 				CheckMoveList::iterator& bestChild);
       /**
-       * 防御側の moves を一通り眺め，各種(dis)proof number を集計し，最善の手を bestChild に保存する
+       * 防御側の moves を一通り眺め，各種(dis)proof number を集計し，最善の手を bestChild に保存する.
+       * 
+       * CheckMate を NoEscape よりも優先する => 打歩詰対策
        * @param confluence 手数の短い合流(この経路で読むべきでない場合)があったときにポインタを保存
        */
       void selectBestDefenseMove(CheckHashRecord *record,
