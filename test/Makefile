@@ -22,17 +22,17 @@ INCLUDES += -I /usr/local/include
 else
 ifdef DEBUG
 CXXOPTFLAGS ?=  -O0
-PROF = -pipe -Wall -march=$(CPUTYPE) $(CXXOPTFLAGS) -g -DDEBUG 
+PROF = -pipe -Wall $(CPUOPTION) $(CXXOPTFLAGS) -g -DDEBUG 
 else
 CXXOPTFLAGS =  -O2 
-PROF = -pipe -Wall -march=$(CPUTYPE) $(CXXOPTFLAGS) -march=$(CPUTYPE) -fomit-frame-pointer -finline-limit=2000 -DNDEBUG
+PROF = -pipe -Wall $(CPUOPTION) $(CXXOPTFLAGS) -fomit-frame-pointer -finline-limit=2000 -DNDEBUG
 endif
 LDFLAGS +=  -L$(CXX_HOME)/lib -Wl,-rpath,$(CXX_HOME)/lib
 endif
 
 ifdef PROFILE
 CXXOPTFLAGS =  -O2 
-PROF = -Wall $(CXXOPTFLAGS) -march=$(CPUTYPE) -finline-limit=1200 -DNDEBUG -pg
+PROF = -Wall $(CXXOPTFLAGS) $(CPUOPTION) -finline-limit=1200 -DNDEBUG -pg
 endif
 CXXFLAGS =  $(PROF) $(INCLUDES)
 

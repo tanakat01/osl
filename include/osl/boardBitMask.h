@@ -7,7 +7,7 @@
 #include "osl/carray.h"
 #include "osl/carray2d.h"
 #include <iosfwd>
-#define USE_XMM
+
 namespace osl{
   /**
    * SSE2も可なのだが，あまり良い方法が見つからない

@@ -22,7 +22,7 @@ OTHERFLAGS += -wp_ipo -ipo_obj -unroll8 -DNDEBUG
 endif
 LDFLAGS +=  -L/opt/intel/compiler70/ia32/lib
 else
-OTHERFLAGS = -pipe -Wall -march=$(CPUTYPE)
+OTHERFLAGS = -pipe -Wall $(CPUOPTION)
 ifdef PROFILE
 PROF = -g -pg
 endif
