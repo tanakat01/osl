@@ -1,4 +1,6 @@
 #include "osl/checkmate/dualCheckMateSearcher.h"
+#include "osl/checkmate/dualCheckMateSearcher.tcc"
+#include "osl/checkmate/checkmateSearcher.tcc"
 
 #include "osl/checkmate/checkTableAnalyzer.h"
 #include "osl/checkmate/simpleCheckHashTable.h"
