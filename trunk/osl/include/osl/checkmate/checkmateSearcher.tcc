@@ -13,6 +13,8 @@
 #include "osl/checkmate/oracleProver.h"
 #include "osl/checkmate/oracleDisprover.h"
 #include "osl/checkmate/sameBoardList.h"
+#include "osl/checkmate/interposeSimulation.h"
+#include "osl/checkmate/interposeSimulation.tcc"
 #include "osl/applyMoveWithPath.h"
 #ifdef CHECKMATE_DEBUG
 #  include "osl/stat/ratio.h"
@@ -138,10 +140,11 @@ bool osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
 setUpAttackNode(CheckHashRecord *record)
 {
   check_assert(record->needMoveGeneration()); // 初めて訪れる局面    
+#ifndef NDEBUG
   const Position opKingPosition
     =(*state).template getKingPosition<PlayerTraits<P>::opponent>();
   check_assert(! state->hasEffectBy(P,opKingPosition)); // 逃げる手になっていなかった
-  
+#endif  
   CheckMoveGenerator<P>::generateAttack(*state, record->moves);
   for (CheckMoveList::iterator p=record->moves.begin(); p!=record->moves.end(); ++p)
   {
@@ -565,7 +568,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 		 PathEncoding(path, p->move), record);
 	    }
 #ifdef PROOF_SIMULATION
-	    if (proofBySimulation<P>(record, *p))
+	    if (InterposeSimulation<P>::proof(*state, path, record, table, *p))
 	      p->flags = MoveFlags::Solved;
 	    else
 #endif
@@ -670,6 +673,13 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
       CheckMateRecorder::setLeaveReason("no checkmate after move");
       return; // 不詰
     }
+#ifdef PROOF_SIMULATION
+    if ((getProof(bestMove->record->proofDisProof)==0)
+	&& isOffBoard(getFrom(bestMove->move)))
+    {
+      InterposeSimulation<P>::proofSibling(*state, path, record, table, *bestMove);
+    }
+#endif
   }
 }
 
@@ -833,70 +843,6 @@ hasEscapeMove(State& s, const PathEncoding& rootPath,
       continuousNoExpandLoop = 0;
     CheckMateRecorder::rootLog("hasEscapeMove", table.size(), continuousNoExpandLoop);
   }
-}
-
-namespace osl
-{
-  namespace checkmate
-  {
-    template <class Prover, Player P>
-    struct CallProver
-    {
-      typedef typename Prover::state_t state_t;
-      bool *result;
-      Prover *prover;
-      state_t *state;
-      ProofOracleAttack<P> oracle;
-      const PathEncoding& path;
-      CallProver(bool *r, Prover *p, state_t *s, 
-		 ProofOracleAttack<P> o, const PathEncoding& pa)
-	: result(r), prover(p), state(s), oracle(o), path(pa)
-      {
-      }
-      void operator()(Position p)
-      {
-	Move checkMove; // 本当は不要 interface 増やす?
-	*result = (*prover).template proofWin<P>
-	  (*state, path, oracle, checkMove);
-      }
-    };
-  } // namespace checkmate
-} // namespace osl
-
-template<typename State,class Table,class HEstimator,class CostEstimator>
-template<osl::Player P>
-bool osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
-proofBySimulation(const CheckHashRecord *record, const CheckMove& move)
-{
-#ifdef CHECKMATE_DEBUG
-  static stat::Ratio oracleFound("interpose proof:oracle found"), 
-    proven("interpose proof:sim success");
-#endif
-  CheckMoveList::const_iterator p=record->moves.begin();
-  for (; p!=record->moves.end(); ++p)
-  {
-    if (p->flags.isSet(MoveFlags::Solved)
-	&& (getTo(p->move) == getTo(move.move)))
-      break;
-  }
-#ifdef CHECKMATE_DEBUG
-  oracleFound.add(p != record->moves.end());
-#endif    
-  if (p == record->moves.end())
-    return false;
-  
-  ProofOracleAttack<P> oracle(p->record);
-  assert(oracle.isValid());
-  typedef OracleProver<State,Table> prover_t;
-  prover_t prover(table);
-  bool result;
-  CallProver<prover_t,P> helper(&result, &prover, state, oracle, path);
-  ApplyMoveWithPath<PlayerTraits<P>::opponent>::doUndoMove
-    (*state, path, move.move, helper);
-#ifdef CHECKMATE_DEBUG
-  proven.add(result);
-#endif
-  return result;
 }
 
 #endif /* _CHECKMATE_SEARHCER_TCC */

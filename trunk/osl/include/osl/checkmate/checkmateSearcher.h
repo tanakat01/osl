@@ -142,9 +142,6 @@ namespace osl
       bool exceedNodeCount(unsigned int futureCost) const;
       static bool exceedRootTolerance(unsigned int proofNumber, unsigned int disProofNumber,
 				      unsigned int continuousNoExpandLoop);
-      template<Player P>
-      bool proofBySimulation(const CheckHashRecord *record, 
-			     const CheckMove& move);
     };
   } // namespace checkmate
   using checkmate::CheckmateSearcher;
