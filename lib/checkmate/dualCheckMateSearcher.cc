@@ -13,16 +13,16 @@ namespace osl
   {
     // explicit template instantiation
     template DualCheckMateSearcher<HashEffectState,SimpleCheckHashTable>;
-    bool DualCheckMateSearcher<HashEffectState,SimpleCheckHashTable>::isWinningState<BLACK>(int, HashEffectState&, Move&);
-    bool DualCheckMateSearcher<HashEffectState,SimpleCheckHashTable>::isWinningState<WHITE>(int, HashEffectState&, Move&);
-    bool DualCheckMateSearcher<HashEffectState,SimpleCheckHashTable>::isLosingState<BLACK>(int, HashEffectState&);
-    bool DualCheckMateSearcher<HashEffectState,SimpleCheckHashTable>::isLosingState<WHITE>(int, HashEffectState&);
+    bool DualCheckMateSearcher<HashEffectState,SimpleCheckHashTable>::isWinningState<BLACK>(int, HashEffectState&, Move&, int);
+    bool DualCheckMateSearcher<HashEffectState,SimpleCheckHashTable>::isWinningState<WHITE>(int, HashEffectState&, Move&, int);
+    bool DualCheckMateSearcher<HashEffectState,SimpleCheckHashTable>::isLosingState<BLACK>(int, HashEffectState&,  Move,  int);
+    bool DualCheckMateSearcher<HashEffectState,SimpleCheckHashTable>::isLosingState<WHITE>(int, HashEffectState&,  Move,  int);
   
     template DualCheckMateSearcher<HashEffectState,DominanceTable>;
-    bool DualCheckMateSearcher<HashEffectState,DominanceTable>::isWinningState<BLACK>(int, HashEffectState&, Move&);
-    bool DualCheckMateSearcher<HashEffectState,DominanceTable>::isWinningState<WHITE>(int, HashEffectState&, Move&);
-    bool DualCheckMateSearcher<HashEffectState,DominanceTable>::isLosingState<BLACK>(int, HashEffectState&);
-    bool DualCheckMateSearcher<HashEffectState,DominanceTable>::isLosingState<WHITE>(int, HashEffectState&);
+    bool DualCheckMateSearcher<HashEffectState,DominanceTable>::isWinningState<BLACK>(int, HashEffectState&, Move&, int);
+    bool DualCheckMateSearcher<HashEffectState,DominanceTable>::isWinningState<WHITE>(int, HashEffectState&, Move&, int);
+    bool DualCheckMateSearcher<HashEffectState,DominanceTable>::isLosingState<BLACK>(int, HashEffectState&,  Move , int);
+    bool DualCheckMateSearcher<HashEffectState,DominanceTable>::isLosingState<WHITE>(int, HashEffectState&,  Move , int);
   }
 }
 

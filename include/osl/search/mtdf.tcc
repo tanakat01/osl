@@ -91,8 +91,8 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
       {
 	// 相手から王手がかかっている
 	recorder.gotoCheckMateSearch(state, rootCheckMateLimit);
-	const bool lose = checkmateSearcher.
-	  template isLosingState<P>(rootCheckMateLimit, state);
+	const bool lose = checkmateSearcher.template isLosingState<P>
+	  (rootCheckMateLimit, state, history.lastMove(), history.size());
 	recorder.backFromCheckMateSearch();
 	if (lose)
 	{
@@ -106,8 +106,8 @@ computeBestMoveOfPlayer(int limit, Move lastMove)
       {
 	Move checkMateMove;
 	recorder.gotoCheckMateSearch(state, rootCheckMateLimit);
-	const bool win = checkmateSearcher.
-	  template isWinningState<P>(rootCheckMateLimit, state, checkMateMove);
+	const bool win = checkmateSearcher.template isWinningState<P>
+	  (rootCheckMateLimit, state, checkMateMove, history.size());
 	recorder.backFromCheckMateSearch();
 	if (win)
 	{

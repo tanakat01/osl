@@ -268,8 +268,8 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
   {
     Move checkMateMove=MOVE_INVALID;
     recorder.gotoCheckMateSearch(state, checkMateMax);
-    const bool win = checkmateSearcher.
-      template isWinningState<P>(checkMateMax, state, checkMateMove);
+    const bool win = checkmateSearcher.template isWinningState<P>
+      (checkMateMax, state, checkMateMove, history.size());
     recorder.backFromCheckMateSearch();
     if (win)
     {
@@ -693,8 +693,8 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
       {
 	// 相手から王手がかかっている
 	recorder.gotoCheckMateSearch(state, rootCheckMateLimit);
-	const bool lose = checkmateSearcher.
-	  template isLosingState<P>(rootCheckMateLimit, state);
+	const bool lose = checkmateSearcher.template isLosingState<P>
+	  (rootCheckMateLimit, state, history.lastMove(), history.size());
 	recorder.backFromCheckMateSearch();
 	if (lose)
 	{
@@ -710,7 +710,8 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 	Move checkMateMove;
 	recorder.gotoCheckMateSearch(state, rootCheckMateLimit);
 	const bool win = checkmateSearcher.
-	  template isWinningState<P>(rootCheckMateLimit, state, checkMateMove);
+	  template isWinningState<P>
+	  (rootCheckMateLimit, state, checkMateMove, history.size());
 	recorder.backFromCheckMateSearch();
 	if (win)
 	{

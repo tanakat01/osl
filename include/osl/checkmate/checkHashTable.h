@@ -4,14 +4,14 @@
 #define _CHECKHASHTABLE_H
 
 // TODO: checkHashTableFwd.h を作って依存関係を減らす
-#define USE_SIMPLE_CHECK_HASH_TABLE
+// #define USE_SIMPLE_CHECK_HASH_TABLE
 #ifndef USE_SIMPLE_CHECK_HASH_TABLE
-#  include "osl/checkmate/arrayCheckHashTable.h"
+#  include "osl/checkmate/dominanceTable.h"
 namespace osl
 {
   namespace checkmate
   {
-    typedef ArrayCheckHashTable CheckHashTable;
+    typedef DominanceTable CheckHashTable;
   } // namespace checkmate
 } // namespace osl
 #else
