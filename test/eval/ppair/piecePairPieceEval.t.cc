@@ -110,6 +110,9 @@ void PiecePairPieceEvalTest::testSum()
   std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
+
+  const int tolerance = (40*39/2)*128/100; // cumulative errors
+  int large_errors = 0;
   for (int i=0;i<(isShortTest ? 20 : 400) && (ifs >> file_name) ; i++)
   {
     if (file_name == "") 
@@ -126,7 +129,6 @@ void PiecePairPieceEvalTest::testSum()
 
     CPPUNIT_ASSERT_EQUAL(piece_eval.value() + raw_eval.value(),
 			 sum_eval.value());
-    const int tolerance = (40*39/2)*128/100; // cumulative errors
     for (unsigned int i=0; i<moves.size(); i++)
     {
       const Move m = moves[i];
@@ -135,25 +137,30 @@ void PiecePairPieceEvalTest::testSum()
       ApplyMoveOfTurn::doMove(sum_eval, state, m);
       ApplyMoveOfTurn::doMove(state, m);
 
-      if (isShortTest
-	  && abs(piece_eval.value() + (raw_eval.rawValue()*128/100)
-		 -sum_eval.rawValue()) >= 80)
+      const int expected = piece_eval.value() + (raw_eval.rawValue()*128/100);
+      const int actual = sum_eval.rawValue();
+      if (abs(expected - actual) >= 100)
       {
-	std::cerr << state << "\n";
-	std::cerr << piece_eval.value() 
-		  << " + " << raw_eval.rawValue()*128/100
-		  << " (" << raw_eval.rawValue() << ")"
-		  << " != " << sum_eval.rawValue();
-	PieceValues values;
-	PiecePairPieceEval::setValues(state, values);
-	PiecePairPieceEval::showValues(std::cerr, state, values);
-	PiecePairRawEval::setValues(state, values);
-	PiecePairRawEval::showValues(std::cerr, state, values);
+	++large_errors;
+	std::cerr << expected - actual << "\n";
+	if (! isShortTest)
+	{
+	  std::cerr << state << "\n";
+	  std::cerr << piece_eval.value() 
+		    << " + " << raw_eval.rawValue()*128/100
+		    << " (" << raw_eval.rawValue() << ")"
+		    << " != " << sum_eval.rawValue();
+	  PieceValues values;
+	  PiecePairPieceEval::setValues(state, values);
+	  PiecePairPieceEval::showValues(std::cerr, state, values);
+	  PiecePairRawEval::setValues(state, values);
+	  PiecePairRawEval::showValues(std::cerr, state, values);
+	}
       }
-      CPPUNIT_ASSERT(abs(piece_eval.value() + (raw_eval.rawValue()*128/100)
-			 - sum_eval.rawValue()) < tolerance);
+      CPPUNIT_ASSERT(abs(expected - actual) < tolerance);
     }
   }
+  CPPUNIT_ASSERT(large_errors < 10);
 }
 
 // ;;; Local Variables:
