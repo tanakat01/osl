@@ -690,7 +690,7 @@ namespace osl {
 	for(int x=9;x>0;x--){
 	  Position pos=newPosition(x,y);
 	  csaShow(os,state.getPieceAt(pos));
-	  os<<state.effects.getEffect(pos);
+	  os<<state.getEffect(pos);
 	}
 	os << std::endl;
       }
@@ -744,6 +744,11 @@ namespace osl {
       // 本当はBitSimpleState& なので話が合わない
       //      effects.init(*this);
     }
+#if 1
+    NumBitmapEffect getEffect(Position pos) const{
+      return effects.getEffect(pos);
+    }
+#endif
     //
     // move methods
     template <class T,class F>
@@ -793,6 +798,8 @@ namespace osl {
       effects.xorBlockAt(*this,from,ptypeO);
       // 
       effects.xorEffect(*this,newPtypeO,to,num);
+      if(promoteMask!=0 && num < PtypeTraits<PAWN>::indexLimit)
+	clearPawn(getTurn(),from);
     }
     
     void undoSimpleMove(Position from, Position to, int promoteMask){
@@ -811,6 +818,9 @@ namespace osl {
       effects.xorBlockAt(*this,to,ptypeO);
       // 
       effects.xorEffect(*this,oldPtypeO,from,num);
+      if(promoteMask!=0 && num<PtypeTraits<PAWN>::indexLimit){
+	setPawn(getTurn(),from);
+      }
     }
     
     void doPutMove(Position to,Ptype ptype){
@@ -875,6 +885,8 @@ namespace osl {
       effects.xorBlockAt(*this,from,ptypeO);
       effects.xorEffect(*this,capturePtypeO,to,num1);
       effects.xorEffect(*this,newPtypeO,to,num0);
+      if(promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit)
+	clearPawn(getTurn(),from);
     }
     void undoCaptureMove(Position from, Position to, Ptype capturePtype,int promoteMask){
       if(capturePtype==PAWN)
@@ -908,6 +920,8 @@ namespace osl {
       effects.xorBlockAt(*this,to,ptypeO);
       effects.xorBlockAt(*this,to,capturePtypeO);
       effects.xorEffect(*this,oldPtypeO,from,num0);
+      if(promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit)
+	setPawn(getTurn(),from);
     }
     void doMove(Move move){ doMoveFun(*this,move);  }
     void undoMove(Move move){ undoMoveFun(*this,move);  }
@@ -920,6 +934,34 @@ namespace osl {
       mask0&=effect.getMask(0);
       mask1&=effect.getMask(1);
       return (mask0|mask1)!=0;
+    }
+    template<class ActualState,Player P,Ptype Type,class Action>
+    void forEachEffect(Position pos,Action & action){
+      unsigned int mask=getEffect(pos).getMask(PtypeFuns<Type>::indexNum);
+      if(PtypeFuns<Type>::indexNum==1){
+	mask|=mask>>8;
+      }
+      mask&=PtypeFuns<Type>::indexMask;
+      const PieceMask& onBoardMask=getOnBoardMask(playerToIndex(P));
+      mask&=onBoardMask.getMask(PtypeFuns<Type>::indexNum);
+      while(mask!=0){
+	int num=bsf(mask);
+	mask &= ~(1<<num);
+	num+=32*PtypeFuns<Type>::indexNum;
+	action.doAction(reinterpret_cast<ActualState&>(*this),getPieceOf(num),pos);
+      }
+    }
+    //速度重視ではなく，実装時間重視
+    template<class ActualState,Player P,class Action>
+    void forSortedEffect(Position pos,Action & action){
+      forEachEffect<ActualState,P,PAWN,Action>(pos,action);
+      forEachEffect<ActualState,P,LANCE,Action>(pos,action);
+      forEachEffect<ActualState,P,KNIGHT,Action>(pos,action);
+      forEachEffect<ActualState,P,SILVER,Action>(pos,action);
+      forEachEffect<ActualState,P,GOLD,Action>(pos,action);
+      forEachEffect<ActualState,P,BISHOP,Action>(pos,action);
+      forEachEffect<ActualState,P,ROOK,Action>(pos,action);
+      forEachEffect<ActualState,P,KING,Action>(pos,action);
     }
   };
 }
