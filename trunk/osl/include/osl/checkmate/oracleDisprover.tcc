@@ -257,6 +257,9 @@ examine_moves:
     }
     if (p->record->isVisited)
     {
+      if (p->record->proofDisProof == PawnCheckMate)
+	record->bestResultInSolved 
+	  = betterForAttack(record->bestResultInSolved, PawnCheckMate);
       bestResultInSolved = betterForAttack(bestResultInSolved, LoopDetection);
       continue;
     }
