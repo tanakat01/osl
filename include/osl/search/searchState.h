@@ -64,8 +64,7 @@ namespace osl
       /**
        * ApplyMoveの前に行うこと
        */
-      void pushBeforeApply(const HashKey& new_hash,
-			   Move move, SimpleHashRecord**record)
+      void pushBeforeApply(Move move, SimpleHashRecord**record)
       {
 	move_history.push(move);
 	record_stack.push(record);
@@ -123,7 +122,7 @@ namespace osl
 			    Move move, SimpleHashRecord **move_record, 
 			    Function& f)
       {
-	pushBeforeApply(new_hash, move, move_record);
+	pushBeforeApply(move, move_record);
 	UpdateWrapper<Function> wrapper(new_hash, this, f);
 	ApplyMoveWithPath<P>::doUndoMoveOrPass(current_state, current_path, 
 					       move, wrapper);

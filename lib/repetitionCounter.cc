@@ -9,6 +9,10 @@
 #include "osl/stl/hash_map.h"
 #include <iostream>
 
+#ifdef USE_GPL_POOL_ALLOCATOR
+template class osl::__gnu_cxx::__pool_alloc<true,0>;
+#endif
+
 typedef osl::RepetitionCounter::list_t list_t;
 typedef osl::hash_map<osl::HashKey,list_t> map_t;
 
