@@ -30,7 +30,7 @@ CXXFLAGS = -DPPAIRFILE=\"$(OSL_DATADIR)sibling.pair\" -DCSAFILES=\"$(CSAFILES)\"
 all : 
 	$(MAKE) update-lib
 	$(MAKE) test-target
-test-target: testBoard testSearch testAll testCategory testOpening
+test-target: testBoard testSearch testNtesuki testAll testCategory testOpening
 update-lib:
 	cd $(OSL_HOME)/lib; $(MAKE)
 
@@ -103,11 +103,11 @@ MISC_OBJS = misc/alarm.t.o
 # qualified objects
 Q_SEARCH_OBJS = $(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
 	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
-	$(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS)) \
 	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS))
+Q_NTESUKI_OBJS = $(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS))
 Q_CATEGORY_OBJS = $(patsubst %.o,category/%.o,$(CATEGORY_OBJS))
 Q_OPENING_OBJS = $(patsubst %.o,record/opening/%.o,$(OPENING_OBJS))
-TEST_OBJS = $(BOARD_OBJS) $(Q_SEARCH_OBJS) $(Q_CATEGORY_OBJS) $(Q_OPENING_OBJS) $(MISC_OBJS)
+TEST_OBJS = $(BOARD_OBJS) $(Q_SEARCH_OBJS) $(Q_NTESUKI_OBJS) $(Q_CATEGORY_OBJS) $(Q_OPENING_OBJS) $(MISC_OBJS)
 OBJS = testAll.o $(TEST_OBJS)
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
@@ -143,6 +143,9 @@ testBoard: $(BOARD_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
 testSearch: $(Q_SEARCH_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
 	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $(Q_SEARCH_OBJS) testAll.o $(LOADLIBES) 
+testNtesuki: $(Q_NTESUKI_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
+	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
+	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $(Q_NTESUKI_OBJS) testAll.o $(LOADLIBES) 
 testCategory: $(Q_CATEGORY_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
 	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $(Q_CATEGORY_OBJS) testAll.o $(LOADLIBES) 
