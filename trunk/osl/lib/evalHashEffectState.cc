@@ -19,10 +19,14 @@ namespace osl
   (const NumEffectState&, Move);
   template int PieceEval::computeDiffAfterMove<NumEffectState, WHITE>
   (const NumEffectState&, Move);
-  template int PieceEval::computeDiffAfterTakeBack<NumEffectState, BLACK>
+  template int PieceEval::computeDiffAfterTakeBackLimited<NumEffectState, BLACK>
   (const NumEffectState&, Position);
-  template int PieceEval::computeDiffAfterTakeBack<NumEffectState, WHITE>
+  template int PieceEval::computeDiffAfterTakeBackLimited<NumEffectState, WHITE>
   (const NumEffectState&, Position);
+  template int PieceEval::computeDiffAfterTakeBackMulti<NumEffectState, BLACK>
+  (const NumEffectState&);
+  template int PieceEval::computeDiffAfterTakeBackMulti<NumEffectState, WHITE>
+  (const NumEffectState&);
 }
 
 /* ------------------------------------------------------------------------- */

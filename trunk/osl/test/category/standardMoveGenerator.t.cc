@@ -52,7 +52,7 @@ static void testFile(std::string const& fileName)
     {
       MoveLogProbSet allMoves;
       CategoryListUtil::gatherAllMoves<StandardMoveGenerator>(env, allMoves);
-      for (MoveLogProbSet::iterator p=allMoves.begin(); p!=allMoves.end(); ++p)
+      for (MoveLogProbSet::const_iterator p=allMoves.begin(); p!=allMoves.end(); ++p)
 	CPPUNIT_ASSERT(state.isValidMove(p->getMove()));
     }
     // 確率のテスト

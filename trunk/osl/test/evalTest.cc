@@ -159,6 +159,7 @@ void evalTest::testBug(){
 }
 
 
+static 
 void testIsEvalValueConsistent(std::string const& fileName){
   Record rec=CsaFile(fileName).getRecord();
   EvalHashEffectState eState(rec.getInitialState());
@@ -171,10 +172,12 @@ void testIsEvalValueConsistent(std::string const& fileName){
     CPPUNIT_ASSERT(EvalHashEffectState::eval_t::isEvalValueConsistent(valWithMove));
     locks[i] = new DoUndoMoveLock(eState, move); // doMove
     CPPUNIT_ASSERT(eState.isConsistent(true));
-    CPPUNIT_ASSERT(EvalHashEffectState::eval_t::isEvalValueConsistent(eState.getVal()));
+    CPPUNIT_ASSERT(EvalHashEffectState::eval_t::isEvalValueConsistent
+		   (eState.getVal()));
     const int valAfterMove 
       = eState.computeValWithTakeBack(getPlayer(move),getTo(move));
-    CPPUNIT_ASSERT_EQUAL(valWithMove, valAfterMove);
+    CPPUNIT_ASSERT(EvalHashEffectState::eval_t::isEvalValueConsistent
+		   (valAfterMove));
   }
   for(int i=(int)(moves.size()-1);i>=0;i--)
   {
@@ -184,7 +187,8 @@ void testIsEvalValueConsistent(std::string const& fileName){
   }
 }
 
-void evalTest::testIsEvalValueConsistent(){
+void evalTest::testIsEvalValueConsistent()
+{
   std::ifstream ifs("./kifdat/FILES");
   std::string fileName;
   for(int i=0;i<100 && (ifs >> fileName); i++){

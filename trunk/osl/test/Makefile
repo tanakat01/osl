@@ -54,7 +54,7 @@ SEARCH_OBJS = mtdfTest.o proofDisProofTest.o dualCheckMateSearcherTest.o \
 	mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \
 	mtdfCaptureCheckIDTest.o compositMtdfCaptureCheckIDTest.o mtdfdebug.o \
 	checkHashRecordTest.o oracleProverTest.o arrayCheckHashTableTest.o \
-	checkmateSearcherTest.o 
+	checkmateSearcherTest.o quiescenceSearch.t.o
 # mtdfCaptureCheckTest.o mtdfCaptureCheckTableTest.o 
 PPAIR_OBJS = $(patsubst %.o,ppair/%.o,$(PLAIN_PPAIR_OBJS))
 PLAIN_PPAIR_OBJS = pairDifferenceTest.o

@@ -76,7 +76,7 @@ void moveMapTest::testIteration()
 
   MoveLogProb m61hi100(m61hi, 100);
   map.assign(m61hi100);
-  map_t::iterator p = map.begin();
+  map_t::const_iterator p = map.begin();
   CPPUNIT_ASSERT(p != map.end());
   CPPUNIT_ASSERT_EQUAL(m61hi100, *p);
   ++p;
@@ -111,7 +111,7 @@ void moveMapTest::testAssignIfBetter()
 
   MoveLogProb m61hi100(m61hi, 100);
   CPPUNIT_ASSERT(set.assignIfBetter(m61hi100));
-  MoveLogProbSet::iterator p = set.begin();
+  MoveLogProbSet::const_iterator p = set.begin();
   CPPUNIT_ASSERT(p != set.end());
   CPPUNIT_ASSERT_EQUAL(m61hi100, *p);
   ++p;
