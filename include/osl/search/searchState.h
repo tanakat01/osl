@@ -7,12 +7,13 @@
 #include "osl/search/recordStack.h"
 #include "osl/search/firstMoveThreatmate.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
+#include "osl/effect_util/neighboring8Direct.h"
 #include "osl/state/numEffectState.h"
 #include "osl/hash/hashKey.h"
-#include "osl/container/moveStack.h"
 #include "osl/repetitionCounter.h"
-#include "osl/effect_util/neighboring8Direct.h"
+#include "osl/container/moveStack.h"
 #include "osl/apply_move/applyMoveWithPath.h"
+#include "osl/misc/alarm.h"
 
 namespace osl
 {
@@ -35,10 +36,25 @@ namespace osl
       KillerMoveTable killer_moves;
       RepetitionCounter repetition_counter;
       RecordStack record_stack;
+      /**
+       * 0以外の値が書き込まれていたら探索中止
+       */
+      volatile int stop_flag;
     public:
       SearchStateCore(const NumEffectState& s, checkmate_t& checker);
       virtual ~SearchStateCore();
 
+      const AlarmSwitch alarmSwitch() { return AlarmSwitch(&stop_flag); }
+      void setTimeOut(int seconds);
+      void resetTimeOut();
+      bool timerAvailable() const { return stop_flag == Alarm::WATCHING; }
+    private:
+      void throwTimeOut();
+    public:
+      void testTimeOut() { 
+	if (stop_flag == Alarm::TIMEOUT)
+	  throwTimeOut();
+      }
       /**
        * state のコピーを行う.
        *
@@ -161,6 +177,7 @@ namespace osl
 	  (node_limit, current_state, currentHash(), path(), lastMove());
 	return lose;
       }
+    public:
       template <Player P>
       bool isWinningState(int node_limit, Move& checkmate_move, 
 			  AttackOracleAges& age)

@@ -3,18 +3,42 @@
 #include "osl/search/searchState.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/record/csa.h"
+#include "osl/misc/realTime.h"
 #include <iostream>
 
 osl::search::
 SearchStateCore::SearchStateCore(const NumEffectState& s,
 				 checkmate_t& c)
-  : current_state(s), checkmate_searcher(c), current_path(s.getTurn())
+  : current_state(s), checkmate_searcher(c), current_path(s.getTurn()),
+    stop_flag(Alarm::UNAVAILABLE)
 {
   setState(s, 0);
 }
 osl::search::
 SearchStateCore::~SearchStateCore()
 {
+}
+
+void osl::search::
+SearchStateCore::setTimeOut(int seconds)
+{
+  const bool success = Alarm::set(seconds, AlarmSwitch(&stop_flag));
+  if (! success)
+  {
+    std::cerr << "warning: search without alarm\n";
+  }
+}
+void osl::search::
+SearchStateCore::resetTimeOut()
+{
+  Alarm::reset(AlarmSwitch(&stop_flag));
+}
+
+void osl::search::
+SearchStateCore::throwTimeOut()
+{
+  resetTimeOut();
+  throw misc::NoMoreTime();
 }
 
 void osl::search::

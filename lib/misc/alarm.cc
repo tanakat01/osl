@@ -4,6 +4,7 @@
 #include <signal.h>
 #include <unistd.h>
 #include <cassert>
+#include <iostream>
 
 volatile int *osl::misc::Alarm::notify = 0;
 
@@ -12,26 +13,35 @@ Alarm::catchSignal(int signum)
 {
   assert(SIGALRM == signum);
   if (notify)
-    *notify = 1;
+    *notify = TIMEOUT;
   notify = 0;
 }
 
 bool osl::misc::
-Alarm::set(int timeout, volatile int *notify)
+Alarm::set(int timeout, AlarmSwitch notify)
 {
-  assert(notify);
+  assert(notify.notify);
   if (Alarm::notify)
+  {
+    *notify.notify = UNAVAILABLE;
     return false;
-  Alarm::notify = notify;
+  }
+  Alarm::notify = notify.notify;
   signal(SIGALRM, catchSignal);
   alarm(timeout);
+  *notify.notify = WATCHING;
   return true;
 }
 
 void osl::misc::
-Alarm::reset()
+Alarm::reset(AlarmSwitch notify)
 {
-  notify = 0;
+  if (Alarm::notify && notify.notify != Alarm::notify)
+  {
+    std::cerr << "warning: Alarm::reset inconsistency\n";
+    return;
+  }
+  Alarm::notify = 0;
   alarm(0);
 }
 

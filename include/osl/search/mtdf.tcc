@@ -45,9 +45,31 @@ setInitialGuess()
   setInitialGuess(eval.value());
 }
 
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+const osl::misc::AlarmSwitch 
+osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+alarmSwitch()
+{ 
+  return memory_tester.alarmSwitch();
+}
 /* ------------------------------------------------------------------------- */
 /*	Methods for the toplevel loop					     */
 /* ------------------------------------------------------------------------- */
+
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+const osl::Move osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+computeBestMove(int limit, const RealTime& timer)
+{
+  this->timer = timer;
+  memory_tester.setTimeOut(timer.getTimeLeftInSeconds());
+  Move best_move;
+  if (memory_tester.state().getTurn()==BLACK)
+    best_move = computeBestMoveOfPlayer<BLACK>(limit);
+  else
+    best_move = computeBestMoveOfPlayer<WHITE>(limit);
+  memory_tester.resetTimeOut();
+  return best_move;
+}
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 const osl::Move osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
@@ -55,7 +77,6 @@ computeBestMoveIteratively(int limit, const int step,
 			   const int initial_limit, int node_limit, 
 			   const RealTime& timer)
 {
-  this->timer = timer;
   base_t::recorder.resetNodeCount();
   int limit_iterative=initial_limit;
   Move best_move = Move::INVALID();
@@ -550,7 +571,7 @@ testMove(const SearchMove& move, int& val, int& max_value, int limit)
   assert(! base_t::isWinValue(WHITE, threshold));
   assert(move.getMove().isNormal());
 
-  if (! timer.timeLeft())
+  if ((! memory_tester.timerAvailable()) && (! timer.timeLeft()))
     throw misc::NoMoreTime();
 
   val = memory_tester.template nullWindowSearch<P>(threshold, move, limit);

@@ -354,6 +354,8 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     }
   }
 
+  testTimeOut();
+
 #ifndef DONT_USE_CHECKMATE
   if (root_limit >= 600)
   {
