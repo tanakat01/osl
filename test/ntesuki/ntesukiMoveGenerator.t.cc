@@ -1,5 +1,6 @@
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include "osl/record/csaString.h"
+#include "osl/record/csaRecord.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -572,6 +573,15 @@ testGetTakeBackPawnDropMoves()
   }
 }
 
+void NtesukiMoveGeneratorTest::
+testGetTakeBackPawnDropMoves()
+{
+  CsaFile file("../data/grimbergen_testset/test12.csa");
+  SimpleState state = file.getInitialState ();
+  const osl::vector<Move> moves=file.getRecord().getMoves();
+  HashEffectState hState(state);
+  
+}
 
 
 CPPUNIT_TEST_SUITE_REGISTRATION(NtesukiMoveGeneratorTest);
