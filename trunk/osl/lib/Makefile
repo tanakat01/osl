@@ -24,6 +24,8 @@ OTHERFLAGS =  -w1 -DNDEBUG
 #-wp_ipo -prof_use
 endif
 else
+# gcc
+GCH_INCLUDES = -I.gch
 OTHERFLAGS = -pipe -Wall -g $(CPUOPTION) -Winvalid-pch
 ifdef DEBUG
 CXXOPTFLAGS ?= -O0 -DDEBUG  -DCHECKMATE_DEBUG
@@ -37,7 +39,8 @@ OTHERFLAGS +=  -Winline
 endif
 endif
 
-CXXFLAGS = -DOSL_HOME=\"`pwd`/..\" $(CXXOPTFLAGS) $(OTHERFLAGS) $(PROF) $(INCLUDES)
+CXXFLAGS = -DOSL_HOME=\"$(shell dirname `pwd`)\" $(CXXOPTFLAGS) $(OTHERFLAGS) \
+	$(PROF) $(GCH_INCLUDES) $(INCLUDES)
 
 all : phony-mkdir update-headers
 	$(MAKE) libosl.a

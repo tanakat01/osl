@@ -1,5 +1,4 @@
 #include "osl/search/searchRecorder.h"
-#include "osl/search/searchRecorder.h"
 #include "osl/moveLogProb.h"
 
 #include <cppunit/TestCase.h>
