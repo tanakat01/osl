@@ -10,7 +10,7 @@ int main()
   while (std::cin >> position)
   {
     Position p = Position::makeDirect(position);
-    std::cout << p.x() << " " << p.y() << std::endl;
+    std::cout << p.x() << " " << p.y() << " " << std::boolalpha << p.isOnBoard() << std::endl;
   }
 }
 
