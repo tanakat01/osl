@@ -9,7 +9,7 @@
 #include "osl/container/moveStack.h"
 
 const int osl::game_playing::HistoryToTable::LIMIT
-= osl::search::SearchTable::CheckmateSpecialDepth;
+= osl::search::SearchTable::HistorySpecialDepth;
 
 void osl::game_playing::
 HistoryToTable::adjustDominance(const HashKey& key, 
@@ -29,7 +29,7 @@ HistoryToTable::adjustDominance(const HashKey& key,
       HashKey new_key = key;
       new_key.setPieceStand(new_stand);
       SimpleHashRecord *record = table.allocate(new_key, LIMIT);
-      record->setAbsoluteValue(good_move, white_win);
+      record->setAbsoluteValue(good_move, white_win, LIMIT);
     }
     if (black_stand.canAdd(ptype))
     {
@@ -42,7 +42,7 @@ HistoryToTable::adjustDominance(const HashKey& key,
       HashKey new_key = key;
       new_key.setPieceStand(new_stand);
       SimpleHashRecord *record = table.allocate(new_key, LIMIT);
-      record->setAbsoluteValue(good_move, black_win);
+      record->setAbsoluteValue(good_move, black_win, LIMIT);
     }
   }
 }
@@ -85,14 +85,15 @@ HistoryToTable::adjustTable(const GameState& state, SimpleHashTable& table,
     Sennichite result = counter.isAlmostSennichite(key);
     if (result.isDraw())
     {
-      record->setAbsoluteValue(Move::PASS(), draw);
+      record->setAbsoluteValue(Move::PASS(), draw, LIMIT);
     }
     else
     {
       assert(result.hasWinner());
       record->setAbsoluteValue(Move::PASS(), 
 			       ((result.winner() == BLACK) 
-				? black_win : white_win));
+				? black_win : white_win),
+			       LIMIT);
     }
   }
 }
