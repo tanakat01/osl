@@ -11,6 +11,7 @@ namespace osl
   {
     class SearchRecorder;
     class SimpleHashTable;
+    class BigramKillerMove;
   }
   namespace game_playing
   {
@@ -30,6 +31,7 @@ namespace osl
       bool verbose;
       boost::scoped_ptr<search::SimpleHashTable> table_ptr;
       boost::scoped_ptr<search::SearchRecorder> recorder_ptr;
+      boost::scoped_ptr<search::BigramKillerMove> bigram_ptr;
       AlarmSwitch stop_flag;
     public:
       SearchPlayer();

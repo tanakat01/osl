@@ -52,6 +52,21 @@ alarmSwitch()
 { 
   return memory_tester.alarmSwitch();
 }
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+const osl::search::BigramKillerMove& 
+osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+bigramKillerMove()
+{
+  return memory_tester.bigramKillerMove();
+}
+
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+void osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+setBigramKillerMove(const BigramKillerMove& killers)
+{
+  memory_tester.setBigramKillerMove(killers);
+}
+
 /* ------------------------------------------------------------------------- */
 /*	Methods for the toplevel loop					     */
 /* ------------------------------------------------------------------------- */

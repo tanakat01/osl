@@ -17,6 +17,7 @@ namespace osl
   {
     class SimpleHashTable;
     class SearchMove;
+    class BigramKillerMove;
     /**
      * MTDF
      *
@@ -88,6 +89,8 @@ namespace osl
 					    =misc::RealTime(60));
 
       const AlarmSwitch alarmSwitch();
+      const BigramKillerMove& bigramKillerMove();
+      void setBigramKillerMove(const BigramKillerMove& killers);
     private:
       // トップレベルの大きな関数
       /** メインの探索 */

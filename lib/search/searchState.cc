@@ -68,6 +68,12 @@ SearchStateCore::setHistory(const MoveStack& h)
   root_depth = history().size();
 }
 
+void osl::search::
+SearchStateCore::setBigramKillerMove(const BigramKillerMove& killers)
+{
+  bigram_killers = killers;
+}
+
 bool osl::search::
 SearchStateCore::abort(Move best_move) const
 {

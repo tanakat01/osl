@@ -18,12 +18,14 @@ SearchPlayer::searchWithSecondsForThisMove(const GameState& state, Searcher& sea
   
   const MoveStack& history = state.moveHistory();
   searcher.setHistory(history);
+  searcher.setBigramKillerMove(*bigram_ptr);
   stop_flag = searcher.alarmSwitch();
   const Move best_move = 
     searcher.computeBestMoveIteratively(limit, deepening_step, initial_limit,
 					node_limit,
 					misc::RealTime(seconds_for_this_move));
   stop_flag = AlarmSwitch(0);
+  *bigram_ptr = searcher.bigramKillerMove();
   return best_move;
 }
 

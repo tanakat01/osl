@@ -6,6 +6,7 @@
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/timeControl.h"
 #include "osl/search/searchEvalBase.h"
+#include "osl/search/bigramKillerMove.h"
 #include "osl/checkmate/checkmateSearcher.h"
 #include <iostream>
 
@@ -16,6 +17,7 @@ SearchPlayer::SearchPlayer()
     total_checkmate_limit(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT),
     verbose(false), 
     recorder_ptr(new SearchRecorder("/dev/null")),
+    bigram_ptr(new search::BigramKillerMove()),
     stop_flag(0)
 {
 }

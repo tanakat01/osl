@@ -258,7 +258,7 @@ majorPieceAttack(const NumEffectState& state, MoveVector& moves)
        i < PtypeTraits<ROOK>::indexLimit; i++)
   {
     const Piece p = state.getPieceOf(i);
-    if (p.isOnBoard() && p.owner() == alt(P))
+    if (p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
     {
       assert((unpromote(p.ptype()) == ROOK || unpromote(p.ptype()) == BISHOP));
       move_generator::GenerateAddEffect<true>::generate<NumEffectState>
