@@ -1,0 +1,17 @@
+# opteron (64bit linux) 用
+CXXOPTFLAGS = -O2 
+CPUOPTION = -march=k8 
+CXX_HOME = /usr/local
+LDFLAGS += -L/usr/local/lib64 -Wl,-rpath,/usr/local/lib64
+
+# gcc を別のディレクトリにインストールした場合
+GXX = /usr/local/gcc-3.4/bin/g++
+CXX = /usr/local/gcc-3.4/bin/g++
+CXX_HOME = /usr/local/gcc-3.4
+CPUOPTION = -march=athlon-xp
+CXXOPTFLAGS = -O2
+USE_GPL_POOL_ALLOCATOR = 1
+
+# icc 用
+LDFLAGS +=  -L/opt/intel/compiler70/ia32/lib
+INCLUDES += -I /usr/local/include
