@@ -11,32 +11,32 @@ namespace osl
   namespace move_generator
   {
     /**
-     * $BE($N(B8$B6aK5$KMx$-$rIU$1$k!%(B
-     * $B2&<j$N<j$O=EJ#$rHr$1$k$?$a$K!$$J$k$Y$/@8@.$7$J$$(B
-     * ($B0U?^$;$:$K2&<j$K$J$k$N$O;EJ}$,$J$$(B)
-     * @param P(template) - $B<jHV$NB&$N%W%l%$%d!<(B
+     * Å¨¤Î8¶áËµ¤ËÍø¤­¤òÉÕ¤±¤ë¡¥
+     * ²¦¼ê¤Î¼ê¤Ï½ÅÊ£¤òÈò¤±¤ë¤¿¤á¤Ë¡¤¤Ê¤ë¤Ù¤¯À¸À®¤·¤Ê¤¤
+     * (°Õ¿Þ¤»¤º¤Ë²¦¼ê¤Ë¤Ê¤ë¤Î¤Ï»ÅÊý¤¬¤Ê¤¤)
+     * @param P(template) - ¼êÈÖ¤ÎÂ¦¤Î¥×¥ì¥¤¥ä¡¼
      */
     template<Player P>
     class AddEffect8
     {
     public:
       /**
-       * $BE($N(B8$B6aK5$KMx$-$rIU$1$k<j$N@8@.!%(B
-       * $BM_$7$$;EMM$O(B8$B6aK5$N$I$3$+$K$3$l$^$GMx$-$N$J$+$C$?6p$NMx$-$,DI2C$5$l$k$3$H!%(B
-       * \li $BA4BN$H$7$F$=$N%^%9$X$NMx$-$,8:$C$F$b2D!%(B
-       * ($BNc(B)
+       * Å¨¤Î8¶áËµ¤ËÍø¤­¤òÉÕ¤±¤ë¼ê¤ÎÀ¸À®¡¥
+       * Íß¤·¤¤»ÅÍÍ¤Ï8¶áËµ¤Î¤É¤³¤«¤Ë¤³¤ì¤Þ¤ÇÍø¤­¤Î¤Ê¤«¤Ã¤¿¶ð¤ÎÍø¤­¤¬ÄÉ²Ã¤µ¤ì¤ë¤³¤È¡¥
+       * \li Á´ÂÎ¤È¤·¤Æ¤½¤Î¥Þ¥¹¤Ø¤ÎÍø¤­¤¬¸º¤Ã¤Æ¤â²Ä¡¥
+       * (Îã)
        *   *  *  *      *  * +GI
        *  -OU * +GI  ->-OU *  *
        *   *  *  *      *  *  *
-       * 21,23$B$NMx$-$O8:$C$F$$$k$,(B22$B$NMx$-$,H/@8$7$F$$$k(B
-       * \li $B2&<j$O=|30$9$k!%(B
-       * \li $B2&$K$h$C$F(B8$B6aK5$KMx$-$r$D$1$k<j$b=|30$9$k!%(B
-       * \li $B<+;&<j$O@8@.$7$F$7$^$C$F$b$h$$!%(B
-       * \li $BHW30$KMx$-$rIU$1$F$7$^$&$3$H$b$"$k!%(B
-       * open attack$B$OF1$8<j$r(B2$B2s@8@.$7$F$7$^$&$3$H$,$"$k!%(B
-       * open attack$B$O2&<j$r@8@.$7$F$7$^$&$3$H$,$"$k!%(B
-       * @param state - $BBP>]$H$9$k6ILL(B
-       * @param action - $B<j$,B8:_$7$?;~$K8F$S=P$9%3!<%k%P%C%/4X?t(B
+       * 21,23¤ÎÍø¤­¤Ï¸º¤Ã¤Æ¤¤¤ë¤¬22¤ÎÍø¤­¤¬È¯À¸¤·¤Æ¤¤¤ë
+       * \li ²¦¼ê¤Ï½ü³°¤¹¤ë¡¥
+       * \li ²¦¤Ë¤è¤Ã¤Æ8¶áËµ¤ËÍø¤­¤ò¤Ä¤±¤ë¼ê¤â½ü³°¤¹¤ë¡¥
+       * \li ¼«»¦¼ê¤ÏÀ¸À®¤·¤Æ¤·¤Þ¤Ã¤Æ¤â¤è¤¤¡¥
+       * \li È×³°¤ËÍø¤­¤òÉÕ¤±¤Æ¤·¤Þ¤¦¤³¤È¤â¤¢¤ë¡¥
+       * open attack¤ÏÆ±¤¸¼ê¤ò2²óÀ¸À®¤·¤Æ¤·¤Þ¤¦¤³¤È¤¬¤¢¤ë¡¥
+       * open attack¤Ï²¦¼ê¤òÀ¸À®¤·¤Æ¤·¤Þ¤¦¤³¤È¤¬¤¢¤ë¡¥
+       * @param state - ÂÐ¾Ý¤È¤¹¤ë¶ÉÌÌ
+       * @param action - ¼ê¤¬Â¸ºß¤·¤¿»þ¤Ë¸Æ¤Ó½Ð¤¹¥³¡¼¥ë¥Ð¥Ã¥¯´Ø¿ô
        */
       template<class Action>
       static void generate(const NumEffectState& state,Action& action);
@@ -45,9 +45,9 @@ namespace osl
     struct GenerateAddEffect8
     {
       /**
-       * $BBP>]$H$9$k%^%9$KMx$-$rIU$1$k<j$r@8@.$9$k(B.
-       * $BFbIt$G(BSafeFilter $B$r$+$1$k!%(B
-       * Note: Action $B$,(BPlayer$B$G7?IU$1$5$l$F$$$k$H!$L5BL$,$"$k$N$G(BStore$B8BDj$K(B
+       * ÂÐ¾Ý¤È¤¹¤ë¥Þ¥¹¤ËÍø¤­¤òÉÕ¤±¤ë¼ê¤òÀ¸À®¤¹¤ë.
+       * ÆâÉô¤ÇSafeFilter ¤ò¤«¤±¤ë¡¥
+       * Note: Action ¤¬Player¤Ç·¿ÉÕ¤±¤µ¤ì¤Æ¤¤¤ë¤È¡¤ÌµÂÌ¤¬¤¢¤ë¤Î¤ÇStore¸ÂÄê¤Ë
        */
       static void generate(Player player, const NumEffectState& state,
 			   move_action::Store& store);
