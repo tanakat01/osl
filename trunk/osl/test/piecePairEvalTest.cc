@@ -120,7 +120,7 @@ void PiecePairEvalTest::testForEachRelation()
 		<< "\n";
     }
   }
-  CPPUNIT_ASSERT_EQUAL(2578852u, numCanons);
+  CPPUNIT_ASSERT_EQUAL(2578852ul, numCanons);
   CPPUNIT_ASSERT_EQUAL(numCanons, visited.count());
 }
 

@@ -27,7 +27,11 @@ else
 CXXOPTFLAGS =  -O2 
 PROF = -pipe -Wall $(CPUOPTION) $(CXXOPTFLAGS) -fomit-frame-pointer -finline-limit=2000 -DNDEBUG
 endif
+ifdef MACOSX
+LDFLAGS +=  -L$(CXX_HOME)/lib
+else
 LDFLAGS +=  -L$(CXX_HOME)/lib -Wl,-rpath,$(CXX_HOME)/lib
+endif
 endif
 
 ifdef PROFILE
