@@ -4,7 +4,7 @@ namespace osl{
   /**
    * nearMaskLong, nearMaskPBISHOP, nearMaskPROOKも定義すべし
    */
-  unsigned int nearMaskOf(Ptype ptype,int dx, int dy,bool isPromote){
+  static unsigned int nearMaskOf(Ptype ptype,int dx, int dy,bool isPromote){
     unsigned int mask=0;
     /**
      * 自分が動いて元のマスに利きをつける手は生成しない

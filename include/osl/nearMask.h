@@ -11,6 +11,11 @@ namespace osl{
    * ptypeとoffsetに関して tableを作る
    */
   typedef unsigned int  NearMask;
+
+  static inline unsigned int getNearMaskSpace(NearMask nearMask){
+    return nearMask>>16;
+  }
+
   /**
    * あるマスに,利きをつけようとする場合に, 10近傍の状態を返す
    * @param P(template) - 攻撃側のプレイヤー

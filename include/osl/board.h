@@ -100,6 +100,50 @@ namespace osl {
     return NEW_OFFSET(dx,dy);
   }
   
+  /** 
+   * Offsetから一般に dxは求まらないので,
+   * ここでの入力は12近傍のみとする
+   */
+  inline int getDx(Offset offset){
+    switch(offset){
+    case NEW_OFFSET(-1,-2): return -1;
+    case NEW_OFFSET(1,-2): return 1;
+    case NEW_OFFSET(-1,-1): return -1;
+    case NEW_OFFSET(0,-1): return 0;
+    case NEW_OFFSET(1,-1): return 1;
+    case NEW_OFFSET(-1,0): return -1;
+    case NEW_OFFSET(1,0): return 1;
+    case NEW_OFFSET(-1,1): return -1;
+    case NEW_OFFSET(0,1): return 0;
+    case NEW_OFFSET(1,1): return 1;
+    case NEW_OFFSET(-1,2): return -1;
+    case NEW_OFFSET(1,2): return 1;
+    default: assert(0);
+    }
+  }
+
+  /** 
+   * Offsetから一般に dyは求まらないので,
+   * ここでの入力は12近傍のみとする
+   */
+  inline int getDy(Offset offset){
+    switch(offset){
+    case NEW_OFFSET(-1,-2): return -2;
+    case NEW_OFFSET(1,-2): return -2;
+    case NEW_OFFSET(-1,-1): return -1;
+    case NEW_OFFSET(0,-1): return -1;
+    case NEW_OFFSET(1,-1): return -1;
+    case NEW_OFFSET(-1,0): return 0;
+    case NEW_OFFSET(1,0): return 0;
+    case NEW_OFFSET(-1,1): return 1;
+    case NEW_OFFSET(0,1): return 1;
+    case NEW_OFFSET(1,1): return 1;
+    case NEW_OFFSET(-1,2): return 2;
+    case NEW_OFFSET(1,2): return 2;
+    default: assert(0);
+    }
+  }
+
   inline Offset operator-(const Position pos0){
     return static_cast<Offset>(-static_cast<int>(pos0));
   }
@@ -160,7 +204,13 @@ namespace osl {
   const size_t OFFSET32_SIZE=(OFFSET32_MAX-OFFSET32_MIN+1);
 
   inline Offset32 positionDiff(Position pos0, Position pos1){
-    assert( isOnBoard(pos0) && isOnBoard(pos1) );
+    // 以下の条件ははずす
+    // assert( isOnBoard(pos0) && isOnBoard(pos1) );
+    // 差の値がまともなら良い
+    assert( getX(pos0)-getX(pos1)>=-8 &&
+	    getX(pos0)-getX(pos1)<=8 &&
+	    getY(pos0)-getY(pos1)>=-8 &&
+	    getY(pos0)-getY(pos1)<=8);
     int ret=pos0-pos1+(pos0&0xf0)-(pos1&0xf0);
     assert(OFFSET32_MIN<=ret && ret<=OFFSET32_MAX);
     return static_cast<Offset32>(ret);
