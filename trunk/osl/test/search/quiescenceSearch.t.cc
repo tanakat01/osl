@@ -343,7 +343,7 @@ static void testIsEvalValueConsistent(std::string const& fileName)
   Record rec=CsaFile(fileName).getRecord();
   PawnMaskState state(rec.getInitialState());
   NumEffectState neState(state);
-  const std::vector<osl::Move> moves=rec.getMoves();
+  const vector<osl::Move> moves=rec.getMoves();
 
   typedef QuiescenceSearch<PawnMaskState,PieceEval> qsearch_t;
   typedef QuiescenceSearch<NumEffectState,PieceEval> ne_qsearch_t;

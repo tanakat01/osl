@@ -72,10 +72,10 @@ namespace record
     numberOfGames=ifs.tellg()/512;
   }
 
-  std::vector<Move> KisenFile::getMoves(size_t index)
+  vector<Move> KisenFile::getMoves(size_t index)
   {
     assert(0<=index && index<size());
-    std::vector<Move> moves;
+    vector<Move> moves;
     if (index == 172518) 	// 不良データ
 	return moves;
     //    std::cerr << "Game[" << index << "]" << std::endl;

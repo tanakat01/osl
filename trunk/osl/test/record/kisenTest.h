@@ -2,11 +2,12 @@
 #define _KISEN_TEST_H
 
 #include "osl/record/kisen.h"
+#include "osl/stl/vector.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
-#include <vector>
 
-class kisenTest : public CppUnit::TestFixture {
+class kisenTest : public CppUnit::TestFixture 
+{
   CPPUNIT_TEST_SUITE( kisenTest );
   CPPUNIT_TEST( testShow );
   CPPUNIT_TEST( testConsistent );
@@ -14,7 +15,7 @@ class kisenTest : public CppUnit::TestFixture {
  private:
   osl::Record rec;
   osl::SimpleState state;
-  std::vector<osl::Move> moves;
+  osl::vector<osl::Move> moves;
  public:
   void setUp();
   void testShow();
@@ -23,3 +24,7 @@ class kisenTest : public CppUnit::TestFixture {
 
 CPPUNIT_TEST_SUITE_REGISTRATION( kisenTest );
 #endif /* _KISEN_TEST_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

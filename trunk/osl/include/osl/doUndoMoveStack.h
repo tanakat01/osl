@@ -5,14 +5,14 @@
 
 #include "osl/move.h"
 #include "osl/doUndoMoveLock.h"
-#include <stack>
+#include "osl/stl/stack.h"
 
 namespace osl
 {
   template <class State>
   class DoUndoMoveStack
   {
-    std::stack<DoUndoMoveLock*> moveStack;
+    stack<DoUndoMoveLock*> moveStack;
   public:
     DoUndoMoveStack();
     ~DoUndoMoveStack()

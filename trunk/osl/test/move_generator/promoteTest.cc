@@ -68,20 +68,20 @@ void generatePromoteTest::testMove()
     MoveVector moves;
     Store store(moves);
     Promote<BLACK,State,Store,true>::generateMoves(eState,store);
-    // $B6d(B
+    // ¶ä
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(7,3),newPosition(8,4),PSILVER,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(7,3),newPosition(6,2),PSILVER,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    // capture$B$9$k<j$O@8@.$7$J$$(B
+    // capture¤¹¤ë¼ê¤ÏÀ¸À®¤·¤Ê¤¤
     CPPUNIT_ASSERT(!moves.isMember(newMove(newPosition(7,3),newPosition(6,4),PSILVER,PAWN,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    // $BJb(B
+    // Êâ
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(4,4),newPosition(4,3),PPAWN,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
     CPPUNIT_ASSERT(!moves.isMember(newMove(newPosition(2,5),newPosition(2,4),PTYPE_EMPTY,PAWN,false,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    // $BHt<V(B
+    // Èô¼Ö
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(6,1),newPosition(5,1),PROOK,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(6,1),newPosition(7,1),PROOK,PTYPE_EMPTY,true,BLACK)) ||
@@ -90,7 +90,7 @@ void generatePromoteTest::testMove()
 		 (std::cerr << eState << moves << std::endl,0));
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(6,1),newPosition(6,3),PROOK,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    // capture move$B$O@8@.$7$J$$!%(B
+    // capture move¤ÏÀ¸À®¤·¤Ê¤¤¡¥
     CPPUNIT_ASSERT(!moves.isMember(newMove(newPosition(6,1),newPosition(6,4),PROOK,PAWN,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
     CPPUNIT_ASSERT((size_t)9==moves.size()  ||
@@ -118,20 +118,20 @@ void generatePromoteTest::testMove()
     MoveVector moves;
     Store store(moves);
     Promote<BLACK,State,Store,false>::generateMoves(eState,store);
-    // $B6d(B
+    // ¶ä
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(7,3),newPosition(8,4),PSILVER,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(7,3),newPosition(6,2),PSILVER,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    // capture$B$9$k<j$b@8@.$9$k(B
+    // capture¤¹¤ë¼ê¤âÀ¸À®¤¹¤ë
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(7,3),newPosition(6,4),PSILVER,PAWN,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    // $BJb(B
+    // Êâ
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(4,4),newPosition(4,3),PPAWN,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
     CPPUNIT_ASSERT(!moves.isMember(newMove(newPosition(2,5),newPosition(2,4),PTYPE_EMPTY,PAWN,false,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    // $BHt<V(B
+    // Èô¼Ö
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(6,1),newPosition(5,1),PROOK,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(6,1),newPosition(7,1),PROOK,PTYPE_EMPTY,true,BLACK)) ||
@@ -140,7 +140,7 @@ void generatePromoteTest::testMove()
 		 (std::cerr << eState << moves << std::endl,0));
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(6,1),newPosition(6,3),PROOK,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    // capture move$B$b@8@.$9$k!%(B
+    // capture move¤âÀ¸À®¤¹¤ë¡¥
     CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(6,1),newPosition(6,4),PROOK,PAWN,true,BLACK)) ||
 		   (std::cerr << eState << moves << std::endl,0));
     CPPUNIT_ASSERT_EQUAL((size_t)12,moves.size());
@@ -154,7 +154,7 @@ static void testFile(const std::string& fileName)
   SimpleState state=rec.getInitialState();
   typedef test_state_t State;
   State eState(state);
-  std::vector<osl::Move> moves=rec.getMoves();
+  vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++)
   {
     MoveVector allMoves;
@@ -169,7 +169,7 @@ static void testFile(const std::string& fileName)
       else
 	Promote<WHITE,State,Store,true>::generateMoves(eState,storePromote);
       {
-	// unique$B$J(Bmove
+	// unique¤Êmove
 	size_t origSize=promoteMoves.size();
 	promoteMoves.unique();
 	CPPUNIT_ASSERT(promoteMoves.size()==origSize);
@@ -199,7 +199,7 @@ static void testFile(const std::string& fileName)
       else
 	Promote<WHITE,State,Store,false>::generateMoves(eState,storePromote);
       {
-	// unique$B$J(Bmove
+	// unique¤Êmove
 	size_t origSize=promoteMoves.size();
 	promoteMoves.unique();
 	CPPUNIT_ASSERT(promoteMoves.size()==origSize);

@@ -296,7 +296,7 @@ template<typename State>
 static void testMoveFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
   State state(rec.getInitialState());
-  std::vector<osl::Move> moves=rec.getMoves();
+  vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     if (! EffectUtil::isKingInCheck(state.getTurn(), state))
     {				// 王手以外の状況でテスト

@@ -152,7 +152,7 @@ void pawnMaskStateTest::testPieceHasEffectTo(){
   }
 }
 struct StorePositionVector{
-  std::vector<Position> store;
+  vector<Position> store;
   template<Player P,Ptype Type>
   void doActionPtype(Piece p,Position pos){
     store.push_back(pos);
@@ -232,7 +232,7 @@ void pawnMaskStateTest::testDoUndoMoveFiles(){
     fileName = "../data/kifdat/" + fileName;
     Record rec=CsaFile(fileName).getRecord();
     PawnMaskState state(rec.getInitialState());
-    std::vector<osl::Move> moves=rec.getMoves();
+    vector<osl::Move> moves=rec.getMoves();
   
     size_t depth=0;
     if(getPlayer(*moves.begin())==BLACK){

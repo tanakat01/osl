@@ -52,6 +52,10 @@ namespace osl
 	return shortOffset
 	  == directionTable.getShortOffsetNotKnight(positionDiff(dropAt,attackFrom));
       }
+      /** 王が前以外に移動可能か */
+      template <class State>
+      static bool escape7(const State& state, 
+			  Position kingPosition, Position to);
       template <class State>
       static bool isMember(const State& state, 
 			   Ptype ptype,Position from,Position to)
@@ -77,25 +81,33 @@ namespace osl
 	// どこにも逃げられない
 	if (canEscape(state, kingPosition, UL, to))
 	  return false;
-	// U は歩
-	if (canEscape(state, kingPosition, UR, to))
-	  return false;
-	if (canEscape(state, kingPosition, L, to))
-	  return false;
-	if (canEscape(state, kingPosition, R, to))
-	  return false;
-	if (canEscape(state, kingPosition, DL, to))
-	  return false;
-	if (canEscape(state, kingPosition, D, to))
-	  return false;
-	if (canEscape(state, kingPosition, DR, to))
-	  return false;
-	return true;
+	return escape7(state, kingPosition, to);
       }
     };
-  }
+  } // namespace move_classifier
 } // namespace osl
 
+template <osl::Player P>
+template <class State>
+bool osl::move_classifier::PawnDropCheckmate<P>::
+escape7(const State& state, Position kingPosition, Position to)
+{
+  // U は歩
+  if (canEscape(state, kingPosition, UR, to))
+    return false;
+  if (canEscape(state, kingPosition, L, to))
+    return false;
+  if (canEscape(state, kingPosition, R, to))
+    return false;
+  if (canEscape(state, kingPosition, DL, to))
+    return false;
+  if (canEscape(state, kingPosition, D, to))
+    return false;
+  if (canEscape(state, kingPosition, DR, to))
+    return false;
+  return true;
+}
+      
 
 #endif /* _MOVE_CLASSIFIER_PAWNDROPCHECKMATE_H */
 // ;;; Local Variables:

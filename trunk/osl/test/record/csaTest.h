@@ -2,11 +2,12 @@
 #define _CSA_TEST_H
 
 #include "osl/record/csa.h"
+#include "osl/stl/vector.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
-#include <vector>
 
-class csaTest : public CppUnit::TestFixture {
+class csaTest : public CppUnit::TestFixture 
+{
   CPPUNIT_TEST_SUITE( csaTest );
   CPPUNIT_TEST( testShow );
   CPPUNIT_TEST( testSpeed );
@@ -15,7 +16,7 @@ class csaTest : public CppUnit::TestFixture {
  private:
   osl::Record rec;
   osl::SimpleState state;
-  std::vector<osl::Move> moves;
+  osl::vector<osl::Move> moves;
 #if 0
   int level;
   struct doUndoRec2 {
@@ -37,3 +38,7 @@ class csaTest : public CppUnit::TestFixture {
 };
 
 #endif /* _CSA_TEST_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

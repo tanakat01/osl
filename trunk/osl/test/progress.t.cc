@@ -43,7 +43,7 @@ void ProgressTest::testConsistent()
 
     Record rec=CsaFile(fullFileName).getRecord();
     PawnMaskState state(rec.getInitialState());
-    const std::vector<osl::Move> moves=rec.getMoves();
+    const vector<osl::Move> moves=rec.getMoves();
     Progress incremental(state);
     for (size_t i=0; i<moves.size(); ++i)
     {

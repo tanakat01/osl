@@ -1,6 +1,5 @@
 #ifndef _CATEGORYFLAGS_H_
 #define _CATEGORYFLAGS_H_
-#include <bitset>
 
 namespace osl
 {
@@ -9,20 +8,20 @@ namespace osl
     struct CategoryFlags
     {
       static const size_t maxCategories = 64;
-      std::bitset<maxCategories> data;
+      unsigned long long data;
       bool isSet(size_t i) const
       {
 	assert(i < maxCategories);
-	return data[i];
+	return data & (1uLL << i);
       }
       void set(size_t i)
       {
 	assert(i < maxCategories);
-	data.set(i);
+	data |= (1uLL << i);
       }
       void clear()
       {
-	data.reset();
+	data = 0;
       }
     };
     

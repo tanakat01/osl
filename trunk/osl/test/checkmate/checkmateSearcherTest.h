@@ -320,7 +320,7 @@ void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
   static table_t tableWhite(WHITE);
 
   Record rec=CsaFile(fileName).getRecord();
-  std::vector<osl::Move> moves=rec.getMoves();
+  vector<osl::Move> moves=rec.getMoves();
   SimpleState state=rec.getInitialState();
 
   state_t hState(state);

@@ -353,7 +353,7 @@ static void testMoveFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
   SimpleState state=rec.getInitialState();
   test_state_t neState(state);
-  std::vector<osl::Move> moves=rec.getMoves();
+  vector<osl::Move> moves=rec.getMoves();
   for (unsigned int i=0;i<moves.size();i++){
     MoveVector allMoves;
     Store store(allMoves);

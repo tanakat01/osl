@@ -3,11 +3,10 @@
 #ifndef _POINTERSET_H
 #define _POINTERSET_H
 
-#include <ext/hash_set>
+#include "osl/stl/hash_set.h"
 
-namespace __gnu_cxx
+namespace osl
 {
-  template <class T> struct hash;
   template <class T> struct hash<T*>
   {
     size_t operator()(const T *pointer) const
@@ -15,12 +14,8 @@ namespace __gnu_cxx
       return reinterpret_cast<size_t>(pointer)/8;
     }
   };
-}
-
-namespace osl
-{
   template <class T>
-  struct PointerSet : public __gnu_cxx::hash_set<const T*>
+  struct PointerSet : public hash_set<const T*>
   {
   };
 } // namespace osl

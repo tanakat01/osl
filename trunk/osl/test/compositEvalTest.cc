@@ -51,12 +51,12 @@ void compositEvalTest::testConsistent()
 
     Record rec=CsaFile(fileName).getRecord();
     CompositEvalHashEffectState eState(rec.getInitialState());
-    std::vector<osl::Move> moves=rec.getMoves();
+    vector<osl::Move> moves=rec.getMoves();
 
     DoUndoMoveLockTest<CompositEvalHashEffectState> lockTest(eState, moves);
     lockTest.run();
 
-    std::vector<DoUndoMoveLock*> locks(moves.size(), 0);
+    vector<DoUndoMoveLock*> locks(moves.size(), 0);
     for (unsigned int i=0;i<moves.size();i++)
     {
       locks[i] = new DoUndoMoveLock(eState, moves[i]); // doMove
@@ -89,7 +89,7 @@ void compositEvalTest::testDoUndoMove(){
     Record rec=file.getRecord();
     CompositEvalHashEffectState eState(rec.getInitialState());
 
-    std::vector<osl::Move> moves=rec.getMoves();
+    vector<osl::Move> moves=rec.getMoves();
   
     size_t depth=0;
     if(getPlayer(*moves.begin())==BLACK){

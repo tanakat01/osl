@@ -28,7 +28,7 @@ static void testFile(std::string const& fileName)
 {
   const Record rec=CsaFile(fileName).getRecord();
   NumEffectState state(rec.getInitialState());
-  const std::vector<osl::Move> moves=rec.getMoves();
+  const vector<osl::Move> moves=rec.getMoves();
   CategoryEnv env(&state, 500, 0);
 
   for (size_t i=0; i<moves.size(); ++i)

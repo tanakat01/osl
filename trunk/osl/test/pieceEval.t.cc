@@ -386,7 +386,7 @@ void PieceEvalTest::testComputeDiffAfterTakeBackMulti()
 static void testIsEvalValueConsistent(std::string const& fileName){
   Record rec=CsaFile(fileName).getRecord();
   NumEffectState state(rec.getInitialState());
-  const std::vector<osl::Move> moves=rec.getMoves();
+  const vector<osl::Move> moves=rec.getMoves();
   PieceEval pb(state);
   for(unsigned int i=0;i<moves.size();i++)
   {

@@ -4,7 +4,7 @@
 #define _MOVESORTER_H
 #include "osl/evalCompareLarger.h"
 #include "osl/moveLogProb.h"
-#include <map>
+#include "osl/stl/multimap.h"
 
 namespace osl
 {
@@ -13,9 +13,9 @@ namespace osl
    * 本当は上から二つだけsort されていれば良いので over specification かもしれない
    */
   template<Player P>
-  struct MtdfMoveSorter : private std::multimap<int,MoveLogProb,EvalCompareLarger<P> >
+  struct MtdfMoveSorter : private multimap<int,MoveLogProb,EvalCompareLarger<P> >
   {
-    typedef std::multimap<int,MoveLogProb,EvalCompareLarger<P> > base_t;
+    typedef multimap<int,MoveLogProb,EvalCompareLarger<P> > base_t;
     using base_t::iterator;
     using base_t::const_iterator;
     using base_t::size;

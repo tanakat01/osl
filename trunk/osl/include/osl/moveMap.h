@@ -5,7 +5,7 @@
 
 #include "osl/move.h"
 #include "osl/carray.h"
-#include <vector>
+#include "osl/stl/vector.h"
 #include <algorithm>
 #include <cassert>
 
@@ -18,10 +18,10 @@ namespace osl
    * heap ¤Ë¤¹¤ë?
    */
   template <class T>
-  class MoveMap : private std::vector<T>
+  class MoveMap : private vector<T>
   {
   public:
-    typedef std::vector<T> base_t;
+    typedef vector<T> base_t;
     using base_t::swap;
     using base_t::clear;
     using base_t::begin;

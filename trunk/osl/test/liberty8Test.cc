@@ -289,7 +289,7 @@ static void testFile(const std::string& fileName)
 {
   Record rec=CsaFile(fileName).getRecord();
   SimpleState state=rec.getInitialState();
-  std::vector<osl::Move> moves=rec.getMoves();
+  vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     State  state1(state);
     State2 state2(state);
