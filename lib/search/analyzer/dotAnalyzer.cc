@@ -9,9 +9,7 @@
 #include <sstream>
 #include <cassert>
 
-#if __WORDSIZE == 64
-#  define BOOST_FORMAT_BUG
-#endif
+#define BOOST_FORMAT_BUG
 
 osl::search::analyzer::DotAnalyzer::
 DotAnalyzer(const SimpleHashTable& t, std::ostream& o)
