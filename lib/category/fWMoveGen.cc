@@ -3,6 +3,7 @@
 #include "osl/category/fWMoveGen.h"
 #include "osl/category/categoryListUtil.h"
 #include "osl/category/categoryListUtil.tcc"
+#include "osl/category/classify.tcc"
 #include "osl/numEffectState.h"
 
 namespace osl

@@ -1,0 +1,96 @@
+/* classify.tcc
+ */
+#ifndef _CLASSIFY_TCC
+#define _CLASSIFY_TCC
+      
+#include "osl/category/classify.h"
+#include "osl/category/categoryUtil.h"
+#include "osl/category/classify.h"
+#include "osl/generateAllMoves.h"
+#include "osl/storeMoveAction.h"
+#include <algorithm>
+#include <cassert>
+
+template <class SubCategories>
+void osl::category::Classify<SubCategories>::
+generate(const CategoryEnv& env, MoveLogProbVector& out)
+{
+    MoveVector moves;
+    StoreMoveAction store(moves);
+    GenerateAllMoves<BitSimpleState,StoreMoveAction>::
+	generateMoves(env.state->getTurn(),*env.state, store);
+    for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+    {
+	const int max = env.limit+1;
+	const int prob = getMinProb(SubCategories(), env, *p, max);
+	assert(prob);
+	if (prob < max)
+	    out.push_back(*p,prob);
+    }
+}
+      
+/** 最初に見付かったカテゴリの最小値を返す */
+template <class SubCategories>
+template <class Head, class Tail>
+int osl::category::Classify<SubCategories>::
+getProb(CategoryList<Head,Tail>, const CategoryEnv& env, Move m, int cur)
+{
+  if (MinProb<Head>::minProb() < cur)
+  {
+    const std::pair<bool,int> r = CategoryUtil<Head>::getProbIf(env,m);
+    if (r.first)
+      return r.second;
+    // fall thru
+  }
+  return getProb(Tail(), env, m, cur);
+}
+
+template <class SubCategories>
+template <class Head>
+int osl::category::Classify<SubCategories>::
+getProb(CategoryList<Head,NullCategory>, const CategoryEnv& env, Move m, int cur)
+{
+  if (MinProb<Head>::minProb() < cur)
+  {
+    const std::pair<bool,int> r = CategoryUtil<Head>::getProbIf(env,m);
+    if (r.first)
+      return r.second;
+  }
+  return cur;
+}
+
+template <class SubCategories>
+template <class Head, class Tail>
+int osl::category::Classify<SubCategories>::
+getMinProb(CategoryList<Head,Tail>, const CategoryEnv& env, Move m, int cur)
+{
+  if (MinProb<Head>::minProb() < cur)
+  {
+    const std::pair<bool,int> r = CategoryUtil<Head>::getProbIf(env,m);
+    if (r.first)
+      return getProb(Tail(), env, m, std::min(cur,r.second));
+    // fall thru
+  }
+  return getProb(Tail(), env, m, cur);
+}
+
+template <class SubCategories>
+template <class Head>
+int osl::category::Classify<SubCategories>::
+getMinProb(CategoryList<Head,NullCategory>, 
+	   const CategoryEnv& env, Move m, int cur)
+{
+  if (MinProb<Head>::minProb() < cur)
+  {
+    const std::pair<bool,int> r = CategoryUtil<Head>::getProbIf(env,m);
+    if (r.first)
+      return std::min(cur,r.second);
+  }
+  return cur;
+}
+
+#endif /* _CLASSIFY_TCC */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
