@@ -28,7 +28,7 @@ void osl::checkmate::ArrayCheckHashTable::confirmNoVisitedRecords() const
     for (list_t::const_iterator p=e.list.begin(); p!=e.list.end(); ++p)
     {
       const BoardEntry& b = *p;
-      for (same_board_list_t::const_iterator q=b.colleagues.begin();
+      for (SameBoardList::const_iterator q=b.colleagues.begin();
 	   q!=b.colleagues.end(); ++q)
       {
 	if (q->second.isVisited)

@@ -1,6 +1,13 @@
 #include "osl/checkmate/dualCheckMateSearcher.h"
+
+// 後で何とかする
+#include "osl/checkmate/dualCheckMateSearcher.tcc"
+#include "osl/checkmate/checkmateSearcher.tcc"
+#include "osl/checkmate/oracleProver.tcc"
+
 #include "osl/checkmate/checkTableAnalyzer.h"
-#include "osl/checkmate/checkHashTable.h"
+#include "osl/checkmate/simpleCheckHashTable.h"
+#include "osl/checkmate/arrayCheckHashTable.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csa.h"
@@ -31,7 +38,6 @@ void usage(const char *prog)
   exit(1);
 }
 
-void search(const char *filename);
 bool verbose=false;
 unsigned long long totalCycles=0;
 size_t defaultLimit = 409600; // 3900;
@@ -40,8 +46,11 @@ int showAllTreeDepth = 0;
 int showTreeDepth = 0;
 bool showEscapeFilename = false;
 bool forceAttack = false;
-
+bool useDominanceRelation = false;
 int numCheckMate=0, numEscape=0, numUnkown=0;
+
+template <class Table>
+void search(const char *filename);
 
 int main(int argc, char **argv)
 {
@@ -51,13 +60,15 @@ int main(int argc, char **argv)
   extern int optind;
     
   char c;
-  while ((c = getopt(argc, argv, "A:a:El:ptvh")) != EOF)
+  while ((c = getopt(argc, argv, "A:a:DEl:ptvh")) != EOF)
   {
     switch(c)
     {
     case 'A':	showAllTreeDepth = atoi(optarg);
       break;
     case 'a':	showTreeDepth = atoi(optarg);
+      break;
+    case 'D':	useDominanceRelation = true;
       break;
     case 'E':	showEscapeFilename = true;
       break;
@@ -84,7 +95,10 @@ int main(int argc, char **argv)
     {
       if (verbose)
 	std::cerr << "\nsolving " << argv[i] << "\n";
-      search(argv[i]);
+      if (useDominanceRelation)
+	search<checkmate::ArrayCheckHashTable>(argv[i]);
+      else
+	search<checkmate::SimpleCheckHashTable>(argv[i]);
       totalCycles = 0;
     }
     std::cerr << "check " << numCheckMate << " escape " << numEscape
@@ -98,66 +112,23 @@ int main(int argc, char **argv)
 }
 
 /**
- * MtdfRecorder が作る currentCheck.csa は局面以外は CSA 形式でないの
- * で特殊な読み方をする．本当は interface を決めて IO関数 を lib に用
- * 意するのが良い．今のところ
- *
- * 局面
- * limit
- * "done"
- * 
- * の繰り返し．
- */
-bool readStates(std::istream& is, SimpleState& state, int& limit)
-{
-  std::string line;
-  std::ostringstream ss;
-  while (std::getline(is, line) && (line[0] == 'P'))
-    ss << line << "\n";
-  ss << line << "\n";		// 先手後手符合
-  state = CsaString(ss.str().c_str()).getInitialState(); // str().c_str() は実装依存かもしれない?
-  if (! is)
-    return false;
-  std::stringstream ssl;
-  std::getline(is, line);
-  ssl << line;
-  ssl >> limit;
-  const bool result = is;
-  
-  std::getline(is, line);	// "done" は最後は書いていない
-  return result;
-}
-
-/**
  * CSA 形式のファイルから stream から1局面(だけを)読む
  */
-bool readCsaState(std::istream& is, SimpleState& state, int& limit)
+void readCsaState(std::istream& is, SimpleState& state)
 {
-  assert(defaultLimit);
-
   record::Record rec;
   record::ICsaRecordStream irs(is);
   irs.load(&rec);
   state = rec.getInitialState();
-
-  limit = defaultLimit;
-  is.setstate(std::ios_base::badbit); // 以降の局面は読まない
-  return true;
 }
 
-bool readState(std::istream& is, SimpleState& state, int& limit)
-{
-  if (defaultLimit)
-    return readCsaState(is, state, limit);
-  else
-    return readStates(is, state, limit);
-}
 
-template <Player P>
+template <Player P, class Searcher>
 void testWinOrLose(const char *curFilename,
-		   DualCheckMateSearcher<HashEffectState>& searcher,
+		   Searcher& searcher,
 		   const SimpleState& sstate, int limit)
 {
+  typedef typename Searcher::table_t table_t;
   // limit = searcher.limitToCheckCount(limit); // quick hack ノード数に変換
   std::cerr << "limit " << limit << "\n";
   HashEffectState state((NumEffectState(sstate)));
@@ -172,7 +143,7 @@ void testWinOrLose(const char *curFilename,
     totalCycles += clock_stop();
     if (verbose)
     {
-      const CheckHashTable& table = searcher.getTable(alt(P));
+      const table_t& table = searcher.getTable(alt(P));
       const CheckHashRecord *record = table.find(state.getHash());
       CheckTableAnalyzer analyzer;
       if (showAllTreeDepth)
@@ -223,7 +194,7 @@ void testWinOrLose(const char *curFilename,
     totalCycles += clock_stop();
     if (verbose)
     {
-      const CheckHashTable& table = searcher.getTable(P);
+      const table_t& table = searcher.getTable(P);
       const CheckHashRecord *record = table.find(state.getHash());
       CheckTableAnalyzer analyzer;
       if (showAllTreeDepth)
@@ -265,23 +236,22 @@ void testWinOrLose(const char *curFilename,
   }
 }
 
+template <class Table>
 void search(const char *filename)
 {
   std::ifstream is(filename);
-  DualCheckMateSearcher<HashEffectState> 
-    searcher(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, verbose);
-  while (is)
-  {
-    SimpleState state;
-    int limit;
-    if (readState(is, state, limit))
-    {
-      if (state.getTurn() == BLACK)
-	testWinOrLose<BLACK>(filename, searcher, state, limit);
-      else
-	testWinOrLose<WHITE>(filename, searcher, state, limit);
-    }
-  }
+  typedef DualCheckMateSearcher<HashEffectState, Table> searcher_t;
+  searcher_t searcher(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT, verbose);
+
+  SimpleState state;
+  readCsaState(is, state);
+
+  if (state.getTurn() == BLACK)
+    testWinOrLose<BLACK,searcher_t>(filename, searcher, state, defaultLimit);
+  else
+    testWinOrLose<WHITE,searcher_t>(filename, searcher, state, defaultLimit);
+
+
   clock_message(totalCycles, "total ", 
 		searcher.black().getTotalNodeCount()
 		+ searcher.white().getTotalNodeCount());

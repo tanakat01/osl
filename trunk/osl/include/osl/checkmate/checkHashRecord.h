@@ -81,6 +81,7 @@ namespace osl
       {
 	bestMove = moves.end();
       }
+      ~CheckHashRecord();
       bool hasBestMove() const { return bestMove != moves.end(); }
       bool needMoveGeneration() const
       {

@@ -8,6 +8,7 @@ namespace osl
 {
   namespace checkmate
   {
+    struct CheckHashRecord;
     struct CheckHashRecordList : public __gnu_cxx::slist<CheckHashRecord*> 
     {
     };

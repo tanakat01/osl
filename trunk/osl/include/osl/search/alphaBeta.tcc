@@ -186,12 +186,12 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
 
   int checkMateMax
     = (record && (curDepth() == 1))
-    ? checkmateSearcher.limitToCheckCount(3500)
+    ? checkmate::limitToCheckCount(3500)
     : (((curDepth() <= 2) 
 	|| (/*Policy::isBestMoveExtension
 	      &&*/ ((rootLimit - curLimit) <= 500)
 	    && (curDepth() <= 5)))
-       ? checkmateSearcher.limitToCheckCount(curLimit)
+       ? checkmate::limitToCheckCount(curLimit)
        : 1);
 
   bestMove = MoveLogProb();	// invalidate
@@ -684,7 +684,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
   // 詰将棋を呼んでみる root では沢山呼んでも問題ない
   if (record)
   {
-    const int rootCheckMateMax = checkmateSearcher.limitToCheckCount(3800);
+    const int rootCheckMateMax = checkmate::limitToCheckCount(3800);
     int rootCheckMateLimit = rootCheckMateMax - record->checkMateNodes;
     if (rootCheckMateLimit >= 0)
     {

@@ -4,11 +4,10 @@
 #define _ARRAY_CHECK_HASHTABLE_H
 
 #include "osl/checkmate/proofDisProof.h"
-#include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/checkHashRecordList.h"
+#include "osl/checkmate/sameBoardList.h"
 #include "osl/hashKey.h"
 #include <boost/scoped_array.hpp>
-#include <ext/slist>
 #include <cassert>
 
 /** 以下を定義すると局面の優越関係による (dis)proof number の初期化を行う */
@@ -28,15 +27,13 @@ namespace osl
      */
     class ArrayCheckHashTable
     {
-      typedef std::pair<PieceStand,CheckHashRecord> element_t;
-      typedef __gnu_cxx::slist<element_t> same_board_list_t;
       struct BoardEntry
       {
 	unsigned int v0;
 #ifdef HASH_KEY_128_BIT
 	unsigned int v3;
 #endif
-	same_board_list_t colleagues;
+	SameBoardList colleagues;
 	void setKey(const HashKey& key)
 	{
 	  v0 = key.value(0);
@@ -57,13 +54,7 @@ namespace osl
 	}
 	CheckHashRecord *find(const HashKey& key)
 	{
-	  for (same_board_list_t::iterator p=colleagues.begin(); 
-	       p!=colleagues.end(); ++p)
-	  {
-	    if (p->first == key.blackStand())
-	      return &p->second;
-	  }
-	  return 0; 
+	  return colleagues.find(key.blackStand());
 	}
 	void setMoreProvable(unsigned int& proofLL, unsigned int& disProofUL,
 			     CheckHashRecord *& finalByDominance, 
@@ -119,7 +110,7 @@ namespace osl
 	  CheckHashRecord *finalByDominance = 0;
 	  CheckHashRecordList moreProvableStates, lessProvableStates;
 #endif
-	  for (same_board_list_t::iterator p=colleagues.begin(); 
+	  for (SameBoardList::iterator p=colleagues.begin(); 
 	       p!=colleagues.end(); ++p)
 	  {
 	    if (p->first == key.blackStand())
@@ -214,7 +205,7 @@ namespace osl
 	}
 	const CheckHashRecord *find(const HashKey& key) const
 	{
-	  for (same_board_list_t::const_iterator p=colleagues.begin(); 
+	  for (SameBoardList::const_iterator p=colleagues.begin(); 
 	       p!=colleagues.end(); ++p)
 	  {
 	    if (p->first == key.blackStand())
