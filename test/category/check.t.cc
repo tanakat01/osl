@@ -49,7 +49,7 @@ void CheckTest::testCount()
   CategoryEnv env(&neState, 1000, 0);
   CategoryUtil<Check>::generate(env,moves);
   CPPUNIT_ASSERT_EQUAL(8u, moves.size());
-  if (isShortTest)
+  if (! isShortTest)
     std::cout << moves;
 // Drop(+,GOLD,Position(22))
 // Move(+,PBISHOP,capture=SILVER,Position(53)->Position(42),promote=0)
