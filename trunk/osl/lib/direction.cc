@@ -55,6 +55,16 @@ void osl::DirectionTable::init(){
     setDirections(DirectionTraitsGen<LONG_DL>::blackOffset,LONG_DL);
     setDirections(DirectionTraitsGen<LONG_D>::blackOffset,LONG_D);
     setDirections(DirectionTraitsGen<LONG_DR>::blackOffset,LONG_DR);
+    {
+      Offset offset=DirectionTraitsGen<UUL>::blackOffset;
+      shortOffsets[static_cast<int>(offset)+8*BOARD_WIDTH+8]=offset;
+      shortOffsets[static_cast<int>(-offset)+8*BOARD_WIDTH+8]= -offset;
+    }
+    {
+      Offset offset=DirectionTraitsGen<UUR>::blackOffset;
+      shortOffsets[static_cast<int>(offset)+8*BOARD_WIDTH+8]=offset;
+      shortOffsets[static_cast<int>(-offset)+8*BOARD_WIDTH+8]= -offset;
+    }
 }
 osl::DirectionTable::DirectionTable(){
     init();
