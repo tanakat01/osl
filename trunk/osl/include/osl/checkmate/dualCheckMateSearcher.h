@@ -11,7 +11,7 @@
 #include <cassert>
 
 /** ORACLE を最初に試す */
-#define USE_ORACLE
+// #define USE_ORACLE
 
 namespace osl
 {

@@ -157,6 +157,152 @@ selectBestAttackMoveMain(unsigned int& childBestProofNumber,
   return proofAverage;
 }
 
+unsigned int osl::checkmate::CheckHashRecord::
+selectBestDefenseMove(unsigned int& childBestDisProofNumber,
+		      unsigned int& childSecondBestDisProofNumber,
+		      unsigned int& currentProofNumber,
+		      unsigned int& childBestProofNumber,
+		      CheckMoveList::iterator& bestChild)
+{
+  while (true)
+  {
+    const unsigned int result = 
+      selectBestDefenseMoveMain(childBestDisProofNumber,
+				childSecondBestDisProofNumber,
+				currentProofNumber,
+				childBestProofNumber,
+				bestChild);
+    if (bestChild == moves.end())
+    {
+#ifdef CHECK_DELAY_UPWARDS
+      if (! upwardMoves.empty())
+      {
+	for (CheckMoveList::const_iterator p=upwardMoves.begin(); 
+	     p!=upwardMoves.end(); ++p)
+	{
+	  if (distance > p->record->distance)
+	    distance = p->record->distance;
+	}
+	moves.splice(moves.begin(), upwardMoves);
+	useMaxInsteadOfSum = true;
+	continue;
+      }
+#endif
+    }
+    return result;
+  }
+}
+
+unsigned int osl::checkmate::CheckHashRecord::
+selectBestDefenseMoveMain(unsigned int& childBestDisProofNumber,
+			  unsigned int& childSecondBestDisProofNumber,
+			  unsigned int& currentProofNumber,
+			  unsigned int& childBestProofNumber,
+			  CheckMoveList::iterator& bestChild)
+{
+  {
+    const bool skipUpwardCheck = 
+      upwardMoves.empty() && useMaxInsteadOfSum;
+    // cleanup of moves
+    CheckMoveList::iterator p=moves.begin();
+    while (p != moves.end())
+    {
+      CheckMoveList::iterator nextP = p;
+      ++nextP;
+      assert(p->record);
+
+      if (getProof(p->record->proofDisProof) == 0) // 詰
+      {
+	if (p->record->proofDisProof == CheckMate)
+	  hasCheckMate = true;
+	solvedMoves.splice(solvedMoves.begin(), 
+			   moves, p);
+      }
+#ifdef CHECK_DELAY_UPWARDS
+      else if ((! skipUpwardCheck) && (p->record->distance <= distance))
+      {
+	upwardMoves.splice(upwardMoves.begin(), 
+			   moves, p);
+      }
+#endif
+      else if ((p->record->isConfluence) // 合流は後回し
+	       && (nextP != moves.end())
+	       && nextP->record && (! nextP->record->isConfluence))
+      {
+	moves.splice(moves.end(), moves, p);
+      }
+
+      p = nextP;
+    }
+  }
+
+  childBestDisProofNumber=BigProofNumber;
+  childSecondBestDisProofNumber=BigProofNumber;
+  currentProofNumber=0;
+  childBestProofNumber=BigProofNumber;
+  bestChild = moves.end();
+  unsigned int sumDisProofs = 0;
+  for (CheckMoveList::iterator p=moves.begin(); 
+       p!=moves.end(); ++p)
+  {
+    unsigned int childProof, childDisProof;
+    assert(p->record);
+
+    const ProofDisProof& childProofDisProof = p->record->proofDisProof;
+    childProof=getProof(childProofDisProof);
+    childDisProof=getDisProof(childProofDisProof);
+      
+    if (childDisProof==0)
+    {
+      bestChild=p; // 合流があるとここで不詰が分かる場合がある
+      return 0;
+    }
+    if (childProof != 0)
+    {
+      p->addCost(childProof, childDisProof);
+      sumDisProofs += childDisProof;
+    }
+
+    if ((childDisProof < childBestDisProofNumber)
+	|| ((childDisProof == childBestDisProofNumber)
+	    && (childProof < childBestProofNumber)))
+    {
+      bestChild=p;
+
+      childSecondBestDisProofNumber=childBestDisProofNumber;
+      childBestDisProofNumber=childDisProof;
+      childBestProofNumber=childProof;
+      currentProofNumber = add(currentProofNumber, childProof);
+    }
+    else if (childDisProof < childSecondBestDisProofNumber)
+    {
+      childSecondBestDisProofNumber=childDisProof;
+      currentProofNumber = add(currentProofNumber, childProof);
+    }
+    else if (! (p->record && (this != p->record->parent)))
+      currentProofNumber = add(currentProofNumber, childProof);
+  }
+
+  for (CheckMoveList::iterator p=upwardMoves.begin(); 
+       p!=upwardMoves.end(); ++p)
+  {
+    if (p->record)
+    {
+      const ProofDisProof& childProofDisProof = p->record->proofDisProof;
+      const unsigned int childDisProof=getDisProof(childProofDisProof);
+      if (childDisProof==0)
+      {
+	bestChild = p;
+	return 0;
+      }
+    }
+  }
+
+  const unsigned int disProofAverage
+    = std::max((size_t)1u, sumDisProofs / (moves.size() +1)); // guard against div by 0 
+  return disProofAverage;
+}
+
 void osl::checkmate::CheckHashRecord::propagateCheckMateRecursive()
 {
 #ifdef CHECK_PROPAGATE_BY_DOMINANCE

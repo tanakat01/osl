@@ -143,9 +143,9 @@ namespace osl
       /** 親が等しいことを確認 */
       void confirmParent(CheckHashRecord *parent, bool isAttackNode)
       {
-	if ((this->parent != parent) && parent)
+	assert(this->parent && parent);
+	if (this->parent != parent)
 	{
-	  // root の時は this->parent == 0 で呼ばれる
 	  isConfluence = true;
 	  this->parent = parent;	// 上書き
 	  this->distance = std::min(parent->distance+1, this->distance);
@@ -167,6 +167,26 @@ namespace osl
 					    unsigned int& currentDisProofNumber,
 					    unsigned int& currentBestDisProofNumber,
 					    CheckMoveList::iterator& bestChild);
+      /**
+       * 防御側の moves を一通り眺め，各種(dis)proof number を集計し，最善の手を bestChild に保存する.
+       * 
+       * proof number が同じならdisproof number が小さい方を選ぶ
+       * => NoEscape より NoCheckMate を選ぶ
+       * CheckMate を NoEscape よりも優先する => 打歩詰対策
+       * @param confluence 手数の短い合流(この経路で読むべきでない場合)があったときにポインタを保存
+       * @return 証明されていない子供の disProof number のだいたいの平均
+       */
+      unsigned int selectBestDefenseMove(unsigned int& currentBestDisProofNumber,
+					 unsigned int& currentSecondBestDisProofNumber,
+					 unsigned int& currentProofNumber,
+					 unsigned int& currentBestProofNumber,
+					 CheckMoveList::iterator& bestChild);
+      // TODO: かっこ悪いので何とかする
+      unsigned int selectBestDefenseMoveMain(unsigned int& currentBestDisProofNumber,
+					     unsigned int& currentSecondBestDisProofNumber,
+					     unsigned int& currentProofNumber,
+					     unsigned int& currentBestProofNumber,
+					     CheckMoveList::iterator& bestChild);
     };
 
   } // namespace checkmate
