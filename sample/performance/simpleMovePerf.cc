@@ -15,7 +15,7 @@
 
 #include "osl/player.h"
 #include "osl/generateAllMoves.h"
-#if 0
+#if 1
 #include "osl/generateAllMoves.tcc"
 #endif
 #include "osl/applyMove.h"
@@ -230,7 +230,7 @@ int main(int argc,char **argv){
 #endif /* SIMPLE_STATE_ONLY */
   if(directMode){
     std::cerr << "directMode" << std::endl;
-    // nextMovesDirect<BLACK,BitSimpleState,false>(state,0);
+    nextMovesDirect<BLACK,BitSimpleState,false>(state,0);
   }
   else
   {
