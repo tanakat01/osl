@@ -49,3 +49,7 @@ void osl::PtypeEvalTable::init(){
   }
 }
 
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
