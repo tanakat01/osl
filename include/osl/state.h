@@ -113,9 +113,17 @@ namespace osl{
     void setTurn(Player player);
     Player getTurn() const;
     Piece getPieceAt(Position pos) const;
-    bool hasOffBoard(Player pl,Ptype ptype) const{
+    bool hasOffBoardFun(Player pl,Ptype ptype) const{
       return (getOffBoardMask(playerToIndex(pl)).getMask(ptypeTable.getIndex(ptype))
 	      & ptypeTable.getMaskLow(ptype))!=0;
+    }
+    template<Player P,Ptype T>
+    bool hasOffBoard(){
+#if 1
+      return (getOffBoardMask(playerToIndex(P)).getMask(PtypeTraits<T>::indexMin >> 5 ) & PtypeFuns<T>::indexMask)!=0;
+#else
+      return (getOffBoardMask(playerToIndex(P)).getMask(0) &  PtypeTraits<T>::indexMask) !=0;
+#endif
     }
     int countOffBoard(Player pl,Ptype ptype) const{
       return countBit(getOffBoardMask(playerToIndex(pl)).getMask(ptypeTable.getIndex(ptype))
@@ -125,6 +133,7 @@ namespace osl{
     void incCounter(){counter++;}
     // check
     bool isConsistent(bool showError=true) const;
+    bool isAlmostValidMove(Move move,bool showError=true) const;
     bool isValidMove(Move move,bool showError=true) const;
     // move methods
     void doSimpleMove(Position from, Position to, int promoteMask);
@@ -393,16 +402,12 @@ namespace osl{
     return true;
   }
   
-  // 合法手かどうか
-  // 千日手，打ち歩詰めかどうかはチェックせず
-  // 直後に王が取られる手かどうかはチェックせず
+  // Killer move 等が合法手かどうか
+  // 王手は考えない
   template<typename Xmask, typename Trail>
-  inline bool SimpleState<Xmask,Trail>::isValidMove(Move move,bool showError) const{
-    // 手番が一致しているかどうか
-    if(getTurn() != getPlayer(move)){
-      if(showError) std::cout << "invalid player move : " << move << std::endl;
-      return false;
-    }
+  inline bool SimpleState<Xmask,Trail>::isAlmostValidMove(Move move,bool showError) const{
+    assert(getTurn() == getPlayer(move) ||
+	   (std::cout << *this << move << std::endl,0));
     Position from=getFrom(move);
     Position to=getTo(move);
     Piece toPiece=getPieceAt(to);
@@ -414,7 +419,7 @@ namespace osl{
 	return false;
       }
       // そもそもその駒を持っているか?
-      if(!hasOffBoard(turn,ptype)){
+      if(!hasOffBoardFun(turn,ptype)){
 	if(showError) std::cout << turn << " don't have : " << ptype << std::endl;
 	return false;
       }
@@ -475,8 +480,20 @@ namespace osl{
 	if(showError) std::cout << " must promote to this position : " << move << std::endl;
 	return false;
       }
-      
     }
+    return true;
+  }
+  // 合法手かどうか
+  // 千日手，打ち歩詰めかどうかはチェックせず
+  // 直後に王が取られる手かどうかはチェックせず
+  template<typename Xmask, typename Trail>
+  inline bool SimpleState<Xmask,Trail>::isValidMove(Move move,bool showError) const{
+    // 手番が一致しているかどうか
+    if(getTurn() != getPlayer(move)){
+      if(showError) std::cout << "invalid player move : " << move << std::endl;
+      return false;
+    }
+    if(!isAlmostValidMove(move,showError)) return false;
     SimpleState<Xmask,Trail> state1(*this);
     state1.doMove(move);
     // 玉が取られる

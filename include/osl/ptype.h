@@ -261,7 +261,14 @@ namespace osl{
     |DirectionTraits<UL>::mask|DirectionTraits<UR>::mask
     |DirectionTraits<DL>::mask|DirectionTraits<DR>::mask;
   };
-  
+
+  template<Ptype T,Direction D>
+  struct PtypeDirectionTraits{
+    static const bool canMove=
+    (PtypeTraits<T>::moveMask & DirectionTraits<D>::mask)!=0 ||
+    (PtypeTraits<T>::moveMask & 
+     DirectionTraits<DirectionTraits<D>::longDir>::mask)!=0;
+  };
   
   template<Ptype T,bool IsBasic>
   struct PtypeFunsSub;

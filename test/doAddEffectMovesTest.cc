@@ -1,6 +1,11 @@
 #include <osl/record.h>
 #include <osl/csa.h>
 #include <osl/perfmon.h>
+#include <osl/effect.h>
+#include <osl/numBitmapEffect.h>
+#include <osl/doAllMoves.h>
+#include <algorithm>
+#include <fstream>
 #include "doAddEffectMovesTest.h"
 using namespace osl;
 
@@ -23,94 +28,125 @@ void doAddEffectMovesTest::setUp(){
 "P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
 "P-00KI00KY00FU00FU\n"
 "P-00AL\n"
-"+\n");
+"+\n"
+);
   ICsaRecordStream irs(iss);
   Record rec;
   irs.load(&rec);
   state=irs.getState();
 }
 
+
+
 template<class State>
 class MyAction {
-  Move* ptr;
+  static const size_t MoveMax=600;
+  Move moves[MoveMax];
+  int index;
 public:
-  MyAction(Move *m) : ptr(m){}
+  MyAction() { init(); }
   // setter, getter
-  Move* getPtr() const { return ptr; }
-  void setPtr(Move *m) { ptr=m; }
+  size_t size() const { return index; }
+  void init() { index=0; }
+  Move& operator[](size_t i){
+    return moves[i];
+  }
+  Move* begin() { return &moves[0]; }
+  Move* end() { return &moves[index]; }
   // 
   void doSimpleMove(State& state,Position from,Position to,Ptype ptype, bool isPromote,Player p){
-    *ptr++=newMove(from,to,ptype,PTYPE_EMPTY,isPromote,p);
+    moves[index++]=newMove(from,to,ptype,PTYPE_EMPTY,isPromote,p);
+    assert(size()<MoveMax);
   }
   void doUnknownMove(State& state,Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p){
-    *ptr++=newMove(from,to,ptype,getPtype(p1),isPromote,p);
+    moves[index++]=newMove(from,to,ptype,getPtype(p1),isPromote,p);
+    assert(size()<MoveMax);
   }
   void doPutMove(State& state,Position to,Ptype ptype,Player p){
-    *ptr++=newPut(to,ptype,p);
+    moves[index++]=newPut(to,ptype,p);
+    assert(size()<MoveMax);
   }
 };
 
 template<class State>
-class NullAction {
-public:
-  void doSimpleMove(State& state,Position from,Position to,Ptype ptype, bool isPromote,Player p){
-    state.incCounter();
-  }
-  void doUnknownMove(State& state,Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p){
-    state.incCounter();
-  }
-  void doPutMove(State& state,Position to,Ptype ptype,Player p){
-    state.incCounter();
-  }
-};
-
-template<class State>
-static void myStateTest(State& state0){
-
-  Move moves3[600];
-  int size;
-  MyAction<State> action(moves3);
-  action.setPtr(moves3);
-  DoAddEffectMoves<State,MyAction>::doMoves(state0,BLACK,action);
-  size=action.getPtr()-moves3;
-  std::cout << state0 << std::endl;
-  for(int i=0;i<size;i++)
-    std::cout << moves3[i] << std::endl;
-  clock_start();
-  for(int i=0;i<10000;i++){
-    action.setPtr(moves3);
-    DoAddEffectMoves<State,MyAction>::doMoves(state0,BLACK,action);
-    size=action.getPtr()-moves3;
-  }
-  clock_stop("makeMoves 0", 10000*size);
-  state0.doMove(moves3[0]);
-  clock_start();
-  for(int i=0;i<10000;i++){
-    action.setPtr(moves3);
-    DoAddEffectMoves<State,MyAction>::doMoves(state0,WHITE,action);
-    size=action.getPtr()-moves3;
-  }
-  clock_stop("makeMoves 1", 10000*size);
-  state0.undoMove(moves3[0]);
-  clock_start();
-  NullAction<State> nullAction;
-  for(int i=0;i<10000;i++){
-    DoAddEffectMoves<State,NullAction>::doMoves(state0,BLACK,nullAction);
-  }
-  clock_stop("makeMoves 0", 10000*size);
-  state0.doMove(moves3[0]);
-  clock_start();
-  for(int i=0;i<10000;i++){
-    DoAddEffectMoves<State,NullAction>::doMoves(state0,WHITE,nullAction);
-  }
-  clock_stop("makeMoves 1", 10000*size);
-  state0.undoMove(moves3[0]);
+std::ostream& operator<<(std::ostream& os,MyAction<State> action){
+  os << "Action:" << std::endl;
+  for(size_t i=0;i<action.size();i++)
+    os << i << ":" << action[i] << std::endl;
+  return os << std::endl;
 }
 
-void doAddEffectMovesTest::testMoveGen(){
-#if 0
-  std::cout << "BitXmask" << std::endl;
-  SimpleState<BitXmask,NullTrail> state1(state);
-  myStateTest<SimpleState<BitXmask,NullTrail> >(state1);
-#endif
+
+typedef EffectState<BitSimpleState,NumBitmapEffectTable<BitSimpleState> > NumEffectState;
+void doAddEffectMovesTest::testPut(){
+  NumEffectState eState(state);
+  MyAction<NumEffectState> moves;
+  DoAddEffectMoves<NumEffectState,MyAction>::
+    doMoves(eState,BLACK,newPosition(3,1),moves);
+  CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
+			   newPut(newPosition(4,3),KNIGHT,BLACK))!=moves.end());
+  CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
+			   newPut(newPosition(4,1),GOLD,BLACK))!=moves.end());
+  CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
+			   newPut(newPosition(2,2),GOLD,BLACK))!=moves.end());
+  CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
+			   newPut(newPosition(4,1),RUKE,BLACK))!=moves.end());
+  CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
+			   newPut(newPosition(7,1),RUKE,BLACK))!=moves.end());
+  CPPUNIT_ASSERT(std::find(moves.begin(),moves.end(),
+			   newPut(newPosition(4,4),RUKE,BLACK))==moves.end());
 }
+
+template<typename State> 
+static bool isAddEffectMove(State& state,Position pos,Move move){
+  state.doMove(move);
+  bool flag=state.hasEffectByBoard(alt(state.getTurn()),pos);
+  state.undoMove(move);
+  return flag;
+}
+
+static void testMoveFile(const std::string& fileName){
+  std::ifstream ifs(fileName.c_str());
+  ICsaRecordStream irs(ifs);
+  Record rec;
+  irs.load(&rec);
+  BitSimpleState state=rec.getInitialState();
+  std::vector<osl::Move> moves=rec.getMoves();
+  for(unsigned int i=0;i<moves.size();i++){
+    MyAction<BitSimpleState> allMoves;
+    DoAllMoves<BitSimpleState,MyAction>::doMoves(state,state.getTurn(),allMoves);
+    for(int y=1;y<=9;y++)
+      for(int x=9;x>0;x--){
+	Position pos=newPosition(x,y);
+	MyAction<BitSimpleState> effectMoves;
+	DoAddEffectMoves<BitSimpleState,MyAction>::
+	  doMoves(state,state.getTurn(),pos,effectMoves);
+	for(size_t j=0;j<effectMoves.size();j++)
+	  CPPUNIT_ASSERT( state.isAlmostValidMove(effectMoves[j],true) );
+	// 
+	size_t count=0;
+	for(size_t j=0;j<allMoves.size();j++){
+	  if(isAddEffectMove(state,pos,allMoves[j])){
+	    count++;
+	    CPPUNIT_ASSERT(std::find(effectMoves.begin(),effectMoves.end(),allMoves[j])!=effectMoves.end() ||
+			   (std::cout << state << pos << std::endl << allMoves[j] << std::endl,0));
+	  }
+	}
+	CPPUNIT_ASSERT(count == effectMoves.size());
+      }
+    Move move=moves[i];
+    state.doMove(move);
+  }
+}
+
+void doAddEffectMovesTest::testMoveMember(){
+  std::ifstream ifs("./kifdat/FILES");
+  int i=0;
+  while(!ifs.eof() && ++i<100){
+    std::string fileName;
+    ifs >> fileName;
+    if(fileName == "") break;
+    testMoveFile("./kifdat/" + fileName);
+  }
+}
+
