@@ -12,6 +12,7 @@ DoUndoMoveLockSimple(state_t& s, Position from, Position to, int promoteMask)
   : state(s), oldHash(s.hash)
 {
   state.hash.doSimpleMove(s, from, to, promoteMask);
+  state.hash.changeTurn();
   baselock.reset(new baselock_t(s, from, to, promoteMask));
 }
 template <class BaseState>
@@ -28,6 +29,7 @@ DoUndoMoveLockDrop(state_t& s, Position to, Ptype ptype)
   : state(s), oldHash(s.hash)
 {
   state.hash.doDropMove(s, to, ptype);
+  state.hash.changeTurn();
   baselock.reset(new baselock_t(s, to, ptype));
 }
 template <class BaseState>
@@ -44,6 +46,7 @@ DoUndoMoveLockCapture(state_t& s, Position from, Position to, Piece target,
   : state(s), oldHash(s.hash)
 {
   state.hash.doCaptureMove(s, from, to, target, promoteMask);
+  state.hash.changeTurn();
   baselock.reset(new baselock_t(s, from, to, target, promoteMask));
 }
 template <class BaseState>
