@@ -7,6 +7,7 @@
 #include "osl/board.h"
 #include "osl/move.h"
 #include "osl/evalTraits.h"
+#include "osl/positionCompressor.h"
 #include "osl/carray.h"
 #include <cassert>
 
@@ -51,16 +52,12 @@ namespace osl
     {
       return i1*maxPieceIndex + i2;
     }
-  private:
-    /** 本当はconst にしたいけど初期化が手間なので後回し */
-    static CArray<signed char, POSITION_SIZE> positionToIndex;
   public:
     static unsigned int positionIndexOf(Position pos)
     {
-      const int positionIndex = positionToIndex[pos];
-      assert(positionIndex >= 0);
-      assert(static_cast<unsigned int>(positionIndex) < maxPositionIndex);
-      return positionIndex;
+      unsigned int result = PositionCompressor::compress(pos);
+      assert(result < maxPositionIndex);
+      return result;
     }
     static unsigned int ptypeOIndexOf(PtypeO ptypeo)
     {

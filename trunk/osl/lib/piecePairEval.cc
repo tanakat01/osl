@@ -10,7 +10,6 @@
 namespace osl
 {
   const PiecePairEvalTable piecePairEvalTable;
-  CArray<signed char, POSITION_SIZE> PiecePairEvalTable::positionToIndex;
 
   BOOST_STATIC_ASSERT(PiecePairEvalTable::maxPtypeOIndex == 32);
   // roundup が 2^n かつ 2 以上であることの確認
@@ -22,20 +21,6 @@ namespace osl
 osl::PiecePairEvalTable::PiecePairEvalTable()
 {
   values.clear();
-
-  // positionToIndex の初期化: 後で移動すること
-  std::fill(positionToIndex.begin(), positionToIndex.end(), -1);
-
-  int cur = 0;
-  positionToIndex[0] = cur++;
-  for (int x=1; x<=9; ++x)
-  {
-    for (int y=1; y<=9; ++y)
-    {
-      positionToIndex[newPosition(x,y)] = cur++;
-    }
-  }
-  assert(cur == 82);
 }
 
 osl::PiecePairEvalTable::~PiecePairEvalTable()
