@@ -52,6 +52,12 @@ namespace osl
     {
       return i1*maxPieceIndex + i2;
     }
+    static unsigned int canonicalIndexOf(unsigned int i1, unsigned int i2)
+    {
+      if (i1 > i2)
+	std::swap(i1,i2);
+      return indexOf(i1,i2);
+    }
     /** µ’ —¥π */
     static void meltIndex(unsigned int index, 
 			  unsigned int& i1, unsigned int& i2)

@@ -53,12 +53,13 @@ namespace osl
     else{
       val+=diffWithMove(state,move);
       {
+	// moveの結果目的のマスの利きが変わるのを調節
 	/** この部分は effectの種類によっては高速に求まるかもしれない */
 	Offset offset=to-from;
 	/** offsetからshortを求める */
 	/** knight moveは0にしたいが，directionTableには対応するものはない */
 	Offset shortOffset=directionTable.getShortOffsetNotKnight(offset);
-	/** knight move */
+	// knightの場合は変わらない
 	if(shortOffset!=OFFSET_ZERO){
 	  Piece p;
 	  for(Position pos=from-shortOffset;isEmpty(p=state.getPieceAt(pos));pos-=shortOffset);
