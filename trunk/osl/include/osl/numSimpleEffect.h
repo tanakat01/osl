@@ -461,7 +461,7 @@ namespace osl
       if (mask==(mask_t)0) return false;
       int num=bsf(mask);
       if(mask== PieceMask::numToMask(num)){
-	attackerPiece=getPieceOf(num);
+	attackerPiece=State::getPieceOf(num);
       }
       return true;
 #else
