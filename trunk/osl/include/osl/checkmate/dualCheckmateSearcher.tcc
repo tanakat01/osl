@@ -60,24 +60,24 @@ osl::checkmate::DualCheckmateSearcher<State,Table,HEstimator,CostEstimator>::
 
 template <class State,class Table,class HEstimator,class CostEstimator>
 bool osl::checkmate::DualCheckmateSearcher<State,Table,HEstimator,CostEstimator>::
-isWinningStateSlow(int nodeLimit, State& state, const PathEncoding& path,
-		   Move& bestMove, unsigned short& age, Move last_move)
+isWinningState(int node_limit, State& state, const PathEncoding& path,
+	       Move& bestMove, AttackOracleAges& age, Move last_move)
 {
   if (state.getTurn() == BLACK)
-    return isWinningState<BLACK>(nodeLimit, state, path, bestMove, age, last_move);
+    return isWinningState<BLACK>(node_limit, state, path, bestMove, age, last_move);
   else
-    return isWinningState<WHITE>(nodeLimit, state, path, bestMove, age, last_move);
+    return isWinningState<WHITE>(node_limit, state, path, bestMove, age, last_move);
 }
 
 template <class State,class Table,class HEstimator,class CostEstimator>
 bool osl::checkmate::DualCheckmateSearcher<State,Table,HEstimator,CostEstimator>::
-isLosingStateSlow(int nodeLimit, State& state, const PathEncoding& path,
-		  unsigned short& age, Move last_move)
+isLosingState(int node_limit, State& state, const PathEncoding& path,
+	      Move last_move)
 {
   if (state.getTurn() == BLACK)
-    return isLosingState<BLACK>(nodeLimit, state, path, age, last_move);
+    return isLosingState<BLACK>(node_limit, state, path, last_move);
   else
-    return isLosingState<WHITE>(nodeLimit, state, path, age, last_move);
+    return isLosingState<WHITE>(node_limit, state, path, last_move);
 }
 
 #endif /* _DUALCHECKMATESEARCHER_TCC */

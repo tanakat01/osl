@@ -14,6 +14,9 @@ SimpleHashRecord::dump(std::ostream& os) const
   os << "threatmate " << threatmate << "\n";
   os << "checkmate read " << checkmate_nodes << "\t"
      << "threatmate read " << threatmate_nodes << "\n";
+  os << "tried oracle " << qrecord.attack_oracle.proof 
+     << " " << qrecord.attack_oracle.proof_last_move
+     << " " << qrecord.attack_oracle.disproof << "\n";
   if (hasLowerBound(0))
     os <<  lowerBound();
   else 

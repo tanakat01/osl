@@ -222,7 +222,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 	// 相手から王手がかかっている
 	base_t::recorder.gotoCheckmateSearch(base_t::state, checkmate_node);
 	const bool lose = base_t::checkmate_searcher.template isLosingState<P>
-	  (checkmate_node, base_t::state, path, record->oracle_age, history.lastMove());
+	  (checkmate_node, base_t::state, path, history.lastMove());
 	base_t::recorder.backFromCheckmateSearch();
 	if (lose)
 	{
@@ -234,12 +234,11 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
       // 詰まされなければ，相手を詰ますことを考える 
       {
 	Move checkmateMove;
-	unsigned short oracle_age_dummy = 0;
 	base_t::recorder.gotoCheckmateSearch(base_t::state, checkmate_node);
 	const bool win = base_t::checkmate_searcher.
 	  template isWinningState<P>
 	  (checkmate_node, base_t::state, path, checkmateMove,
-	   (record ? record->oracle_age : oracle_age_dummy));
+	   record->qrecord.attack_oracle);
 	base_t::recorder.backFromCheckmateSearch();
 	if (win)
 	{
@@ -253,7 +252,6 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 	  && (! (record->threatmate.isThreatmate())))
       {
 	Move threatmate_move;
-	unsigned short oracle_age_dummy = 0;
 
 	base_t::state.changeTurn();
 	PathEncoding threatmate_path(base_t::state.getTurn());
@@ -261,7 +259,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 	const bool threatmate 
 	  = base_t::checkmate_searcher.template isWinningState<PlayerTraits<P>::opponent>
 	  (checkmate_node, base_t::state, threatmate_path, threatmate_move,
-	   oracle_age_dummy);
+	   record->qrecord.threatmate_oracle);
 	base_t::recorder.backFromCheckmateSearch();
 	base_t::state.changeTurn();
 	if (threatmate)

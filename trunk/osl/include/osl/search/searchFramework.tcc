@@ -246,8 +246,8 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     Move checkmate_move=Move::INVALID();
     base_t::recorder.gotoCheckmateSearch(state, additional_limit);
     const bool win = checkmate_searcher.template isWinningState<P>
-      (additional_limit, state, path, checkmate_move, record->oracle_age, 
-       history.lastMove());
+      (additional_limit, state, path, checkmate_move, 
+       record->qrecord.attack_oracle, history.lastMove());
     base_t::recorder.backFromCheckmateSearch();
     if (win)
     {      
@@ -370,7 +370,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     base_t::recorder.gotoCheckmateSearch(state, checkmate_limit);
     const bool win = checkmate_searcher.template isWinningState<P>
       (checkmate_limit, state, path, checkmate_move, 
-       record->oracle_age, history.lastMove());
+       record->qrecord.attack_oracle, history.lastMove());
     base_t::recorder.backFromCheckmateSearch();
     if (win)
     {
@@ -398,14 +398,14 @@ checkmate_done:
       threatmate_limit /= 2;		// for safety against multiple calls
     }
     Move threatmate_move;
-    unsigned short oracle_age_dummy = 0;
 
     state.changeTurn();
     PathEncoding threatmate_path(state.getTurn());
     base_t::recorder.gotoCheckmateSearch(state, threatmate_limit);
     const bool threatmate
       = checkmate_searcher.template isWinningState<PlayerTraits<P>::opponent>
-      (threatmate_limit, state, threatmate_path, threatmate_move, oracle_age_dummy);
+      (threatmate_limit, state, threatmate_path, threatmate_move, 
+       record->qrecord.threatmate_oracle);
     base_t::recorder.backFromCheckmateSearch();
     state.changeTurn();
     if (threatmate)

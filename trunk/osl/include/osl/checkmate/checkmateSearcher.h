@@ -72,7 +72,7 @@ namespace osl
       template <Player P>
       ProofDisproof hasCheckmateMove(State & state, const PathEncoding& path, 
 				     size_t search_node_limit, Move& bestMove);
-      ProofDisproof hasCheckmateMoveSlow
+      ProofDisproof hasCheckmateMove
       (State & state, const PathEncoding& path, size_t limit, Move& bestMove)
       {
 	if (attacker == BLACK)
@@ -92,8 +92,8 @@ namespace osl
       template <Player P>
       ProofDisproof hasEscapeMove(State & state, const PathEncoding& path, 
 				  size_t search_node_limit, Move lastMove);
-      ProofDisproof hasEscapeMoveSlow(State & state, const PathEncoding& path, 
-				      size_t limit, Move lastMove)
+      ProofDisproof hasEscapeMove(State & state, const PathEncoding& path, 
+				  size_t limit, Move lastMove)
       {
 	if (attacker == BLACK)
 	  return hasEscapeMove<BLACK>(state, path, limit, lastMove);

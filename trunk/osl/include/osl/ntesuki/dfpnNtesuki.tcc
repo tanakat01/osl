@@ -520,7 +520,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
      */
     {
       Move attack_back;
-      unsigned short oracle_age = 0;
+      AttackOracleAges oracle_age;
       bool checkmate = checkmate_searcher.
 	template isWinningState<P>(100000, state, path,
 				   attack_back, oracle_age);

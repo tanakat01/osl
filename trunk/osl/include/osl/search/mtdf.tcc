@@ -135,12 +135,22 @@ computeBestMoveOfPlayer(int limit)
   }
   assert(threshold % 2);
   base_t::recorder.startSearch(limit);
-  SimpleHashRecord *record = base_t::table->allocate(state.getHash(), limit);
-  memory_tester.setState(state, &record);
+  SimpleHashRecord *record_in_table
+    = base_t::table->allocate(state.getHash(), limit);
+  SimpleHashRecord *record = record_in_table;
+  boost::scoped_ptr<SimpleHashRecord> record_if_not_allocated;
+  if (! record_in_table)
+  {
+    record_if_not_allocated.reset(new SimpleHashRecord());
+    record = record_if_not_allocated.get();
+  }
+  assert(record);
+  // 探索はこの関数を抜けた時には終わっているのでアドレスを渡しても平気
+  memory_tester.setState(state, &record); 
 
   // まずテーブルを牽く
   SearchMove best_move_in_table;
-  if (record)
+  if (record_in_table)
   {
     best_move_in_table = record->bestMove();
     int tableVal;
@@ -151,8 +161,7 @@ computeBestMoveOfPlayer(int limit)
   }
 
   // 全てのカテゴリの手を集める
-  SearchMoveSet move_set_in_stack;
-  SearchMoveSet& move_set = (record ? record->moves() : move_set_in_stack);
+  SearchMoveSet& move_set = record->moves();
   while (true)
   {
     const category::CategoryEnv env(&state, limit, &history);
@@ -166,7 +175,7 @@ computeBestMoveOfPlayer(int limit)
 
 #ifndef DONT_USE_CHECKMATE
   // 詰将棋を呼んでみる root では沢山呼んでも問題ない
-  if (record)
+  if (record_in_table)
   {
     const int check_limit = (limit < 600) ? 800 : 3800;
     const int checkmate_max = checkmate::limitToCheckCount(check_limit);
@@ -179,41 +188,35 @@ computeBestMoveOfPlayer(int limit)
       if (my_king_in_check)
       {
 	// 相手から王手がかかっている
-	unsigned short oracle_age_dummy = 0;
 	base_t::recorder.gotoCheckmateSearch(state, checkmate_node);
 	const bool lose = checkmate_searcher.template isLosingState<P>
-	  (checkmate_node, state, path, 
-	   (record ? record->oracle_age : oracle_age_dummy), history.lastMove());
+	  (checkmate_node, state, path, history.lastMove());
 	base_t::recorder.backFromCheckmateSearch();
 	if (lose)
 	{
-	  if (record)
-	    base_t::recordLoseByCheckmate(P, record);
+	  base_t::recordLoseByCheckmate(P, record);
 	  return Move::INVALID();
 	}
       }
       // 詰まされなければ，相手を詰ますことを考える 
       {
 	Move checkmate_move;
-	unsigned short oracle_age_dummy = 0;
 	base_t::recorder.gotoCheckmateSearch(state, checkmate_node);
 	const bool win = checkmate_searcher.template isWinningState<P>
 	  (checkmate_node, state, path, checkmate_move,
-	   (record ? record->oracle_age : oracle_age_dummy));
+	   record->qrecord.attack_oracle);
 	base_t::recorder.backFromCheckmateSearch();
 	if (win)
 	{
-	  if (record)
-	    base_t::recordWinByCheckmate(P, record, checkmate_move);
+	  base_t::recordWinByCheckmate(P, record, checkmate_move);
 	  return checkmate_move;
 	}
       }
       // 詰めろを考える
       if ((! my_king_in_check)
-	  && (! (record && record->threatmate.isThreatmate())))
+	  && (! record->threatmate.isThreatmate()))
       {
 	Move threatmate_move;
-	unsigned short oracle_age_dummy = 0;
 
 	state.changeTurn();
 	PathEncoding threatmate_path(state.getTurn());
@@ -221,13 +224,12 @@ computeBestMoveOfPlayer(int limit)
 	const bool threatmate 
 	  = checkmate_searcher.template isWinningState<PlayerTraits<P>::opponent>
 	  (checkmate_node, state, threatmate_path, threatmate_move,
-	   oracle_age_dummy);
+	   record->qrecord.threatmate_oracle);
 	base_t::recorder.backFromCheckmateSearch();
 	state.changeTurn();
 	if (threatmate)
 	{
-	  if (record)
-	    record->threatmate.setThreatmate();
+	  record->threatmate.setThreatmate();
 	  if (base_t::table->isVerbose())
 	    std::cerr << "root threatmate " << threatmate_move << "\n";
 	}
@@ -287,10 +289,10 @@ computeBestMoveOfPlayer(int limit)
 
   if (higher_moves.empty()) {
     // low fail
-    return retryByLowerF<P>(record, limit, lower_moves, higher_moves);
+    return retryByLowerF<P>(record_in_table, limit, lower_moves, higher_moves);
   }
   // high fail: loop 先頭での threshold の値以上の手を複数確認
-  return selectBestMoveByHigherF<P>(record, limit, lower_moves, higher_moves);
+  return selectBestMoveByHigherF<P>(record_in_table, limit, lower_moves, higher_moves);
 }
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
@@ -465,10 +467,9 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
   }
   const SearchMove *best_move = higher_moves.begin()->second;
   const int bestValue = higher_moves.begin()->first;
+  assert(limit >= 0);
   if (record)
   {
-    // base_t::recordUpperBound(P, record, limit, *best_move, threshold-eval::delta(P));
-    assert(limit >= 0);
     base_t::recordLowerBound(P, record, limit, *best_move, bestValue);
     assert(record->bestMove().getMove() == best_move->getMove());
   }
