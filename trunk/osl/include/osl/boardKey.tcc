@@ -12,6 +12,21 @@ void osl::GeneralBoardKey<T,SIZE>::setRandom()
   for(size_t i=1;i<SIZE;i++)
     elements[i]=osl::Random<T>::getVal();
 }
+
+template<typename BoardKeyBase>
+void osl::GeneralSignatureBoardKey<BoardKeyBase>::setRandom()
+{
+  key.setRandom();
+  signature=random();
+}
+
+template<typename SignatureBoardKeyBase>
+void osl::GeneralHashKey<SignatureBoardKeyBase>::setRandom()
+{
+  signatureKey.setRandom();
+  // pieceStandには触らない
+}
+
 #endif /* _BOARD_KEY_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++

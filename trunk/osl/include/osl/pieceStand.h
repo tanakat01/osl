@@ -45,6 +45,21 @@ namespace osl
     explicit PieceStand(unsigned int value=0) : flags(value)
     {
     }
+    explicit PieceStand(int pawnCount, int lanceCount, 
+			int knightCount, int silverCount,
+			int goldCount, int bishopCount,
+			int rookCount, int kingCount) 
+      : flags(0)
+    {
+      add(PAWN, pawnCount);
+      add(LANCE, lanceCount);
+      add(KNIGHT, knightCount);
+      add(SILVER, silverCount);
+      add(GOLD, goldCount);
+      add(BISHOP, bishopCount);
+      add(ROOK, rookCount);
+      add(KING, kingCount);
+    }
 
     void add(Ptype type, unsigned int num=1)
     {
@@ -61,7 +76,6 @@ namespace osl
       flags -= (num << (shift[type]));
     }
 
-#if 0
     /**
      * Thu Sep  2 20:05:17 JST 2004
      * pieceStand票晃の裁换·负换を年盗する数克
@@ -87,7 +101,6 @@ namespace osl
       flags-=ps.getFlags();
       assert( carries == testCarries());
     }
-#endif
 
     unsigned int get(Ptype type) const
     {

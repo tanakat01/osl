@@ -160,7 +160,7 @@ namespace osl{
      * signatureが違う場合の方が多いだろう
      */
     return l.getSignature() == r.getSignature() &&
-      l.key == r.key;
+      l.getKey() == r.getKey();
   }
   template<typename T>
   inline bool operator!=(const GeneralSignatureBoardKey<T>& l,
@@ -178,7 +178,7 @@ namespace osl{
   {
     if(l.getSignature() < r.getSignature()) return true;
     else if(r.getSignature() < l.getSignature()) return false;
-    return l.key < r.key;
+    return l.getKey() < r.getKey();
   }
 
   /**
@@ -193,6 +193,9 @@ namespace osl{
 
     typedef typename SignatureBoardKeyBase::int_t int_t;
 
+    const base_t& getSignatureKey() const{
+      return signatureKey;
+    }
     unsigned int getSignature() const
     {
       return signatureKey.getSignature();
@@ -200,6 +203,12 @@ namespace osl{
     void setSignature(int s)
     {
       signatureKey.setSignature(s);
+    }
+    const PieceStand& getPieceStand() const{
+      return pieceStand;
+    }
+    void setPieceStand(const PieceStand& p){
+      pieceStand=p;
     }
     size_t size() const{ 
       return signatureKey.size(); 
@@ -216,7 +225,7 @@ namespace osl{
      */
     bool isSameBoard(const GeneralHashKey& key) const
     {
-      return signatureKey == key.signatureKey;
+      return signatureKey == key.getSignatureKey();
     }
     GeneralHashKey& operator+=(const GeneralHashKey& r)
     {
@@ -284,7 +293,7 @@ namespace osl{
   typedef GeneralBoardKey<unsigned int,4> BoardKey32;
   typedef GeneralBoardKey<unsigned long long,2> BoardKey64;
   typedef GeneralSignatureBoardKey<BoardKey32> SignatureKey32;
-  typedef GeneralSignatureBoardKey<BoardKey64> SignarureKey64;
+  typedef GeneralSignatureBoardKey<BoardKey64> SignatureKey64;
   typedef GeneralHashKey<SignatureKey32> _HashKey32;
   typedef GeneralHashKey<SignatureKey64> _HashKey64;
 }
