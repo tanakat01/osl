@@ -23,21 +23,21 @@ namespace osl
 	DotAnalyzerAll(const SimpleHashTable&, std::ostream&);
 	~DotAnalyzerAll();
 
-	void analyze(const HashKey& root, int limit) const;
-	void analyzeQuiescence(const HashKey& root) const;
+	void analyze(const HashKey& root, int limit);
+	void analyzeQuiescence(const HashKey& root);
       private:
 	/**
 	 * ÄÌ¾ïÃµº÷¤Î¥Î¡¼¥É¤òË¬Ìä
 	 */
 	void visit(const HashKey&, int limit,
 		   const SimpleHashRecord *from, 
-		   const MoveLogProb& move) const;
+		   const MoveLogProb& move);
 	/**
 	 * ÀÅ»ßÃµº÷¤Î¥Î¡¼¥É¤òË¬Ìä
 	 */
 	void visitQuiescence(const HashKey&, int moveId,
 			     const SimpleHashRecord *from, 
-			     Move move) const;
+			     Move move);
       };
     } // namespace analyzer
   } // namespace search

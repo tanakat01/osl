@@ -21,7 +21,7 @@ osl::search::analyzer::DotAnalyzerAll::
 
 void osl::search::analyzer::DotAnalyzerAll::
 visit(const HashKey& key, int limit,
-      const SimpleHashRecord *from, const MoveLogProb& move) const
+      const SimpleHashRecord *from, const MoveLogProb& move)
 {
   const SimpleHashRecord *record = table.find(key);
   if (! record) 
@@ -75,12 +75,15 @@ visit(const HashKey& key, int limit,
 
 void osl::search::analyzer::DotAnalyzerAll::
 visitQuiescence(const HashKey& key, int id,
-		const SimpleHashRecord *from, const Move move) const
+		const SimpleHashRecord *from, const Move move)
 {
   const SimpleHashRecord *record = table.find(key);
   if (! record) 
     return;
-  
+  if (dejavu.find(record) != dejavu.end())
+    return;
+  dejavu.insert(record);
+
   if (from) 
   {
     assert(move.isNormal());
@@ -100,13 +103,13 @@ visitQuiescence(const HashKey& key, int id,
 }
 
 void osl::search::analyzer::DotAnalyzerAll::
-analyzeQuiescence(const HashKey& root) const
+analyzeQuiescence(const HashKey& root)
 {
   visitQuiescence(root, 0, 0, Move::INVALID());
 }
 
 void osl::search::analyzer::DotAnalyzerAll::
-analyze(const HashKey& key, int limit) const
+analyze(const HashKey& key, int limit)
 {
   MoveLogProb dummy;
   visit(key, limit, 0, dummy);
