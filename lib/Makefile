@@ -46,7 +46,7 @@ OBJS = 	generateAddEffectMoves.o generateAllMoves.o generateEscapeMoves.o \
 	addEffectTable.o doUndoMoveLock.o \
 	generateOpenMoves.o \
 	ptype.o position.o player.o board.o bitXmask.o piece.o record.o csa.o \
-	csaString.o move.o direction.o  positionCompressor.o \
+	csaString.o move.o direction.o  positionCompressor.o pieceMask.o \
 	effect.o effectPass.o numBitmapEffect.o kanjiPrint.o moveSorter.o \
 	rotBitmapEffect.o xmmEffect.o hash.o openingBook.o pieceEval.o \
 	progress.o checkTableAnalyzer.o \

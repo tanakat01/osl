@@ -1,4 +1,5 @@
 #include "osl/piece.h"
+#include "osl/pieceMask.h"
 #include <iomanip>
 #include <iostream>
 #include <cppunit/TestCase.h>
