@@ -19,16 +19,6 @@ namespace osl
   class NumSimpleEffectTable;
   template<class State>
   bool operator==(const NumSimpleEffectTable<State>& et1,const NumSimpleEffectTable<State>& et2);
-  /**
-   * 以前の定義
-   * 0-31 : 0-31の直接効き
-   * 32-39 : 32-39の短い効き(obsolete および32-39の短い間接効き)
-   * 40-47 : 32-39の長い効き(obsoleteおよび32-39の長い間接効き)
-   * 今後(2004/4/13)
-   * 0-39 : 0-39の利き
-   * 40-47 : 32-39の長い利き
-   * 実はこれまで，長い利きが隣接していた時は両方立てていた? そうでもない．
-   */
 #ifdef FAST_INT64
   const mask_t longEffectMask=static_cast<mask_t>(0xff0000000000uLL);
   const int longToNumOffset=-8;
@@ -40,6 +30,9 @@ namespace osl
   {
     return (mask_t)((mask_int_t)0x101<<PieceMask::numToOffset(num));
   }
+  /**
+   * 局面全体の利きデータ
+   */
   template<class State>
   class NumSimpleEffectTable
   {
@@ -51,7 +44,6 @@ namespace osl
     {
       if ((PtypeTraits<T>::moveMask & DirectionTraits<Dir>::mask)!=0)
       {
-	// setNum0を使いたいが
 	effects[pos+DirectionPlayerTraits<Dir,P>::offset].xorNum(num);
       }
     }
@@ -86,7 +78,7 @@ namespace osl
     {
       init(state);
     }
-    NumBitmapEffect getEffect(Position pos) const
+    const NumBitmapEffect getEffect(Position pos) const
     {
       return effects[static_cast<int>(pos)];
     }
@@ -104,7 +96,12 @@ namespace osl
   class NumSimpleEffect;
   template<class State>
   bool operator==(const NumSimpleEffect<State>& st1, const NumSimpleEffect<State>& st2);
-  
+
+  /**
+   * 利きを持つ局面
+   * - effects (NumSimpleEffectTable) 利き
+   * - onBoardMask (PieceMask) 盤上にある駒
+   */
   template<class State>
   class NumSimpleEffect: public State
   {
@@ -113,6 +110,8 @@ namespace osl
     typedef NumSimpleEffect<State> effect_state_t;
   private:
     NumSimpleEffectTable<typename State::simple_state_t> effects;
+    CArray<PieceMask,2> onBoardMask;
+
     friend bool operator==<>(const NumSimpleEffect& st1,
 			     const NumSimpleEffect& st2);
     typedef NumSimpleEffect state_t;
@@ -122,7 +121,6 @@ namespace osl
     friend class ApplyDoUndoSimpleMove<WHITE,NumSimpleEffect>;
     friend class ApplyDoUndoCaptureMove<WHITE,NumSimpleEffect>;
     friend class ApplyDoUndoDropMove<WHITE,NumSimpleEffect>;
-    CArray<PieceMask,2> onBoardMask;
   public:
     PieceMask& getOnBoardMask(Player p) {
       return onBoardMask[playerToIndex(p)];
@@ -165,10 +163,6 @@ namespace osl
     // move methods
     void doSimpleMove(Position from, Position to, int promoteMask);
     void doDropMove(Position to,Ptype ptype);
-    /**
-     * SimpleStateのdoCaptureMoveを使いたくても，
-     * captureのnumが得られないので駄目
-     */
     void doCaptureMove(Position from, Position to, Piece target,int promoteMask);
     /**
      * あるマスにあるDirectionでの長い利きがあるかどうか.

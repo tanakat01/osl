@@ -129,28 +129,22 @@ namespace osl
 
   template<class State>
   bool operator==(const NumSimpleEffect<State>& st1,
-		  const NumSimpleEffect<State>& st2){
-    //      if (!(s1.effects == s2.effects)) return false;
-    // return true;
+		  const NumSimpleEffect<State>& st2)
+  {
     assert(st1.isConsistent(false));
     assert(st2.isConsistent(false));
-    if (st1.getTurn()!=st2.getTurn()) return false;
-#if 0
-    if (st1.getPawnMask(0)!=st2.getPawnMask(0)) return false;
-    if (st1.getPawnMask(1)!=st2.getPawnMask(1)) return false;
-#endif
-    for(int y=1;y<=9;y++)
-      for(int x=9;x>0;x--){
-	Piece p1=st1.getPieceAt(newPosition(x,y));
-	Piece p2=st2.getPieceAt(newPosition(x,y));
-	if (getPtypeO(p1)!=getPtypeO(p2)) return false;
-      }
-    return true;
+    if (!(st1.effects == st2.effects)) 
+      return false;
+    if (!(st1.onBoardMask == st2.onBoardMask)) 
+      return false;
+    return (static_cast<const State&>(st1)
+	    == static_cast<const State&>(st2));
   }
 
   template<class State>
   NumSimpleEffect<State>::NumSimpleEffect(const SimpleState& st) 
-    : State(st),effects(st){
+    : State(st),effects(st)
+  {
     onBoardMask[0].clearAll();
     onBoardMask[1].clearAll();
     for(int num=0;num<40;num++){

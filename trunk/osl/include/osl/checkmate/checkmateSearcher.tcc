@@ -157,9 +157,9 @@ setUpAttackNode(CheckHashRecord *record)
       unsigned int proof, disproof;
       HEstimator::attackH(attacker, *state, p->move, 
 			  proof, disproof);
-      p->hProof = proof;
-      p->hDisproof = disproof;
-      check_assert(p->hProof && p->hDisproof);
+      p->h_proof = proof;
+      p->h_disproof = disproof;
+      check_assert(p->h_proof && p->h_disproof);
     }
   }
   if (record->moves.empty())		// 王手をかける手がない
@@ -363,7 +363,7 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
       = ((proofLimit <= childSecondBestProofNumber)
 	 ? proofLimit
 	 : childSecondBestProofNumber +1)
-      - bestMove->costProof;
+      - bestMove->cost_proof;
 #endif
     const unsigned int nextDisproofLimit
       = disproofLimit-currentDisproofNumber+childBestDisproofNumber;
@@ -463,9 +463,9 @@ setUpDefenseNode(CheckHashRecord *record)
     unsigned int proof, disproof;
     HEstimator::defenseH(attacker, *state, p->move, 
 			 proof, disproof);
-    p->hProof = proof;
-    p->hDisproof = disproof;
-    check_assert(p->hProof && p->hDisproof);
+    p->h_proof = proof;
+    p->h_disproof = disproof;
+    check_assert(p->h_proof && p->h_disproof);
   }
 
   int minCost = 128;		// 正になるよう補正
@@ -473,11 +473,11 @@ setUpDefenseNode(CheckHashRecord *record)
        p!=record->moves.end(); ++p)
   {
     CostEstimator::setDefenseCost(P, *state, *p);
-    minCost = std::min((int)p->costDisproof, minCost);
+    minCost = std::min((int)p->cost_disproof, minCost);
   }
   for (CheckMoveList::iterator p=record->moves.begin();
        p!=record->moves.end(); ++p)
-    p->costDisproof -= minCost;
+    p->cost_disproof -= minCost;
   return false;
 }
   
@@ -703,13 +703,13 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
     const unsigned int nextDisproofLimit
       = addWithSaturation(disproofLimit, 
 			  childSecondBestDisproofNumber, disproofAverage)
-      - bestMove->costDisproof;
+      - bestMove->cost_disproof;
 #else
     const unsigned int nextDisproofLimit
       = ((disproofLimit <= childSecondBestDisproofNumber)
 	 ? disproofLimit 
 	 : childSecondBestDisproofNumber +1)
-      - bestMove->costDisproof;
+      - bestMove->cost_disproof;
 #endif
     ChildAttackHelper<P,CheckmateSearcher> 
       helper(*this, nextProofLimit, nextDisproofLimit, 

@@ -39,22 +39,28 @@ namespace osl
       template <class State>
       static int safePositionsAfterMove(const State& state, Player,
 					Move attack, Position kingPosition,
-					Piece attackPiece);
+					Piece attack_piece);
       template <class State>
       static int safePositionsAfterDrop(const State& state, Player,
 					Move attack, Position kingPosition);
     private:
+      /**
+       * attack_piece が動いた場合
+       */
       template <class State>
       static void countIfSafePosition(int& count, Player attacker, 
 				      const State& state, 
 				      Position target, Move attack, 
-				      Piece attackPiece)
+				      Piece attack_piece)
       {
 	if (isEmpty(state.getPieceAt(target))
-	    && (! state.hasEffectNotBy(attacker, attackPiece, target))
+	    && (! state.hasEffectNotBy(attacker, attack_piece, target))
 	    && (! state.hasEffectFromTo(getPtypeO(attack), getTo(attack), target)))
 	  ++count;
       }
+      /**
+       * dropの場合
+       */
       template <class State>
       static void countIfSafePosition(int& count, Player attacker, 
 				      const State& state, 
@@ -95,34 +101,34 @@ safePositionsAfterAttack(const State& state, Player attacker,
   const Position from = getFrom(attack);
   if (isOffBoard(from))
     return safePositionsAfterDrop(state, attacker, attack, kingPosition);
-  const Piece attackPiece = state.getPieceOnBoard(from);
+  const Piece attack_piece = state.getPieceOnBoard(from);
   return safePositionsAfterMove(state, attacker, attack, kingPosition,
-				attackPiece);
+				attack_piece);
 }
 
 template<typename State> inline
 int osl::checkmate::PureLibertyEstimator::
 safePositionsAfterMove(const State& state, Player attacker,
-		       Move attack, Position kingPosition, Piece attackPiece)
+		       Move attack, Position kingPosition, Piece attack_piece)
 {
   // 効率化は後回し
   int result = 0;
   Position target = kingPosition + DirectionPlayerTraits<UL,BLACK>::offset;
-  countIfSafePosition(result, attacker, state, target, attack, attackPiece);
+  countIfSafePosition(result, attacker, state, target, attack, attack_piece);
   target = kingPosition + DirectionPlayerTraits<U,BLACK>::offset;
-  countIfSafePosition(result, attacker, state, target, attack, attackPiece);
+  countIfSafePosition(result, attacker, state, target, attack, attack_piece);
   target = kingPosition + DirectionPlayerTraits<UR,BLACK>::offset;
-  countIfSafePosition(result, attacker, state, target, attack, attackPiece);
+  countIfSafePosition(result, attacker, state, target, attack, attack_piece);
   target = kingPosition + DirectionPlayerTraits<L,BLACK>::offset;
-  countIfSafePosition(result, attacker, state, target, attack, attackPiece);
+  countIfSafePosition(result, attacker, state, target, attack, attack_piece);
   target = kingPosition + DirectionPlayerTraits<R,BLACK>::offset;
-  countIfSafePosition(result, attacker, state, target, attack, attackPiece);
+  countIfSafePosition(result, attacker, state, target, attack, attack_piece);
   target = kingPosition + DirectionPlayerTraits<DL,BLACK>::offset;
-  countIfSafePosition(result, attacker, state, target, attack, attackPiece);
+  countIfSafePosition(result, attacker, state, target, attack, attack_piece);
   target = kingPosition + DirectionPlayerTraits<D,BLACK>::offset;
-  countIfSafePosition(result, attacker, state, target, attack, attackPiece);
+  countIfSafePosition(result, attacker, state, target, attack, attack_piece);
   target = kingPosition + DirectionPlayerTraits<DR,BLACK>::offset;
-  countIfSafePosition(result, attacker, state, target, attack, attackPiece);
+  countIfSafePosition(result, attacker, state, target, attack, attack_piece);
   return result;
 }
 

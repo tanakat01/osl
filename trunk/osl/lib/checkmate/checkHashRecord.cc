@@ -138,7 +138,7 @@ selectBestAttackMoveMain(const PathEncoding& path,
     if (! filter.isTarget(p->flags))
       continue;
 
-    unsigned int childProof, childDisproof;
+    unsigned int child_proof, child_disproof;
     if (p->record)
     {
 #ifdef PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
@@ -181,12 +181,12 @@ selectBestAttackMoveMain(const PathEncoding& path,
       if (targetUpwards && (distance > p->record->distance))
 	distance = p->record->distance;
 
-      const ProofDisproof& childProofDisproof = p->record->proofDisproof;
-      childProof=getProof(childProofDisproof);
-      childDisproof=getDisproof(childProofDisproof);
-      if (childProof == 0)
+      const ProofDisproof& child_proofDisproof = p->record->proofDisproof;
+      child_proof=getProof(child_proofDisproof);
+      child_disproof=getDisproof(child_proofDisproof);
+      if (child_proof == 0)
       {
-	if (! isPawnDropFoul(childProofDisproof, p->move))
+	if (! isPawnDropFoul(child_proofDisproof, p->move))
 	{
 	  bestChild = &*p;
 	  return 0;
@@ -197,10 +197,10 @@ selectBestAttackMoveMain(const PathEncoding& path,
 	  continue;
 	}
       }
-      else if (childDisproof == 0)
+      else if (child_disproof == 0)
       {
-	check_assert(childProofDisproof != LoopDetection);
-	addToSolvedInAttack(*p, childProofDisproof);
+	check_assert(child_proofDisproof != LoopDetection);
+	addToSolvedInAttack(*p, child_proofDisproof);
 	continue;
       }
 #ifdef CHECK_DELAY_UPWARDS
@@ -213,37 +213,37 @@ selectBestAttackMoveMain(const PathEncoding& path,
     }
     else
     {
-      childProof = p->hProof;
-      childDisproof = p->hDisproof;
+      child_proof = p->h_proof;
+      child_disproof = p->h_disproof;
     }
     
-    check_assert(childProof != 0);
-    check_assert(childDisproof != 0);
+    check_assert(child_proof != 0);
+    check_assert(child_disproof != 0);
 
-    p->addCost(childProof,childDisproof);
-    sumProofs += childProof;
+    p->addCost(child_proof,child_disproof);
+    sumProofs += child_proof;
 
-    if (childProof <= childSecondBestProofNumber)
+    if (child_proof <= childSecondBestProofNumber)
     {
-      if ((childProof < childBestProofNumber)
-	  || ((childProof == childBestProofNumber)
-	      && (childDisproof < childBestDisproofNumber)))
+      if ((child_proof < childBestProofNumber)
+	  || ((child_proof == childBestProofNumber)
+	      && (child_disproof < childBestDisproofNumber)))
       {
 	bestChild=&*p;
 	childSecondBestProofNumber=childBestProofNumber;
-	childBestProofNumber=childProof;
-	childBestDisproofNumber=childDisproof;
+	childBestProofNumber=child_proof;
+	childBestDisproofNumber=child_disproof;
       }
       else
       {
-	childSecondBestProofNumber=childProof;
+	childSecondBestProofNumber=child_proof;
       }
       currentDisproofNumber 
-	= add(childDisproof, currentDisproofNumber);
+	= add(child_disproof, currentDisproofNumber);
       continue;
     }
     currentDisproofNumber 
-      = add(childDisproof, currentDisproofNumber);
+      = add(child_disproof, currentDisproofNumber);
   }
 
   bestResultInSolved
@@ -297,7 +297,7 @@ selectBestDefenseMove(const PathEncoding& path,
     if (! filter.isTarget(p->flags))
       continue;
 
-    unsigned int childProof, childDisproof;
+    unsigned int child_proof, child_disproof;
     if (p->record)
     {
 #ifdef PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
@@ -311,19 +311,19 @@ selectBestDefenseMove(const PathEncoding& path,
       if (targetUpwards && (distance > p->record->distance))
 	distance = p->record->distance;
 
-      const ProofDisproof& childProofDisproof = p->record->proofDisproof;
-      childProof=getProof(childProofDisproof);
-      childDisproof=getDisproof(childProofDisproof);
+      const ProofDisproof& child_proofDisproof = p->record->proofDisproof;
+      child_proof=getProof(child_proofDisproof);
+      child_disproof=getDisproof(child_proofDisproof);
 
-      if ((childDisproof==0) || p->record->isVisited // ษิตอ
+      if ((child_disproof==0) || p->record->isVisited // ษิตอ
 	  || p->findLoop(path))
       {
 	bestChild = &*p;
 	return 0;
       }
-      else if (childProof == 0) // ตอ
+      else if (child_proof == 0) // ตอ
       {
-	addToSolvedInDefense(*p, childProofDisproof);
+	addToSolvedInDefense(*p, child_proofDisproof);
 	continue;
       }
 #ifdef CHECK_DELAY_UPWARDS
@@ -336,34 +336,34 @@ selectBestDefenseMove(const PathEncoding& path,
     }
     else
     {
-      childProof = p->hProof;
-      childDisproof = p->hDisproof;
+      child_proof = p->h_proof;
+      child_disproof = p->h_disproof;
     }
-    assert(childProof);
-    assert(childDisproof);
+    assert(child_proof);
+    assert(child_disproof);
     
-    p->addCost(childProof, childDisproof);
-    sumDisproofs += childDisproof;
+    p->addCost(child_proof, child_disproof);
+    sumDisproofs += child_disproof;
 
-    if ((childDisproof < childBestDisproofNumber)
-	|| ((childDisproof == childBestDisproofNumber)
-	    && (childProof < childBestProofNumber)))
+    if ((child_disproof < childBestDisproofNumber)
+	|| ((child_disproof == childBestDisproofNumber)
+	    && (child_proof < childBestProofNumber)))
     {
       bestChild = &*p;
 
       childSecondBestDisproofNumber=childBestDisproofNumber;
-      childBestDisproofNumber=childDisproof;
-      childBestProofNumber=childProof;
-      currentProofNumber = add(currentProofNumber, childProof);
+      childBestDisproofNumber=child_disproof;
+      childBestProofNumber=child_proof;
+      currentProofNumber = add(currentProofNumber, child_proof);
     }
-    else if (childDisproof < childSecondBestDisproofNumber)
+    else if (child_disproof < childSecondBestDisproofNumber)
     {
-      childSecondBestDisproofNumber=childDisproof;
-      currentProofNumber = add(currentProofNumber, childProof);
+      childSecondBestDisproofNumber=child_disproof;
+      currentProofNumber = add(currentProofNumber, child_proof);
     }
     else 
     {
-      currentProofNumber = add(currentProofNumber, childProof);
+      currentProofNumber = add(currentProofNumber, child_proof);
     }
   }
 
