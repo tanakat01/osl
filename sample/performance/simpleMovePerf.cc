@@ -132,14 +132,7 @@ struct DirectLockAction
   {
     moveCount++;
     DoUndoMoveLock lock(state, from, to, isPromote);
-#ifndef INLINE_NEXT_MOVES_DIRECT_LOCK
     nextMovesDirectLock<PlayerTraits<P>::opponent>(state, level);
-#else
-    if(level>maxLevel)
-      return;
-    DirectLockAction<P> action(state, level+1);
-    GenerateAllMoves<BitSimpleState,DirectLockAction<P> >::template generateMoves<P>(state,action);
-#endif
   }
   void receiveUnknownMove(Position from,Position to,Piece captured,Ptype ptype,bool isPromote, Player)
   {
@@ -147,40 +140,19 @@ struct DirectLockAction
     if (captured == PIECE_EMPTY)
     {
       DoUndoMoveLock lock(state, from, to, isPromote);
-#ifndef INLINE_NEXT_MOVES_DIRECT_LOCK
       nextMovesDirectLock<PlayerTraits<P>::opponent>(state, level);
-#else
-      if(level>maxLevel)
-	return;
-      DirectLockAction<P> action(state, level+1);
-      GenerateAllMoves<BitSimpleState,DirectLockAction<P> >::template generateMoves<P>(state,action);
-#endif
     }
     else
     {
       DoUndoMoveLock lock(state, from, to, captured, isPromote);
-#ifndef INLINE_NEXT_MOVES_DIRECT_LOCK
       nextMovesDirectLock<PlayerTraits<P>::opponent>(state, level);
-#else
-      if(level>maxLevel)
-	return;
-      DirectLockAction<P> action(state, level+1);
-      GenerateAllMoves<BitSimpleState,DirectLockAction<P> >::template generateMoves<P>(state,action);
-#endif
     }
   }
   void receivePutMove(Position to,Ptype ptype,Player)
   {
     moveCount++;
     DoUndoMoveLock lock(state, to, ptype);
-#ifndef INLINE_NEXT_MOVES_DIRECT_LOCK
     nextMovesDirectLock<PlayerTraits<P>::opponent>(state, level);
-#else
-    if(level>maxLevel)
-      return;
-    DirectLockAction<P> action(state, level+1);
-    GenerateAllMoves<BitSimpleState,DirectLockAction<P> >::template generateMoves<P>(state,action);
-#endif
   }
 };
 
