@@ -15,6 +15,10 @@
 #if (defined PROOF_NUMBER_PROPAGATE_BY_DOMINANCE) && (! defined CHECK_PROPAGATE_BY_DOMINANCE)
 #  define CHECK_PROPAGATE_BY_DOMINANCE
 #endif
+/**
+ * 内部ノードの再展開抑制のための大きめの閾値 (Kishimoto2003?)
+ */
+#define CHECK_EXTRA_LIMIT
 
 /**
  * サイクル対策 (Kishimoto2003)
