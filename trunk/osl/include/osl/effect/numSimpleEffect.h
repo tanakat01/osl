@@ -266,16 +266,18 @@ namespace osl
      */
     int countEffect2(Player player,Position target) const 
     {
+      assert(target.isOnBoard());
       const PieceMask pieces
 	= getOnBoardMask(player) & getEffect(target);
       return pieces.countBit2();
     }
     /**
      * 利きの数を数える. 余り速くない．
-     * targetが盤をはみ出した時も0以外の値を返すことがある．
+     * targetが盤をはみ出してはいけない
      */
     int countEffect(Player player,Position target) const 
     {
+      assert(target.isOnBoard());
       const PieceMask pieces
 	= getOnBoardMask(player) & getEffect(target);
       return pieces.countBit();
@@ -294,12 +296,14 @@ namespace osl
      */
     int countKingEffect(Player P, Position target) const 
     {
+      assert(target.isOnBoard());
       const PieceMask pieces
 	= getOnBoardMask(P) & getEffect(target);
       return countKingEffect(P, pieces);
     }
     int countKingEffect(Player P, Position target, PieceMask dont_use) const 
     {
+      assert(target.isOnBoard());
       PieceMask pieces = getOnBoardMask(P);
       pieces ^= dont_use;
       return countKingEffect(P, pieces & getEffect(target));
