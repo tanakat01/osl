@@ -8,11 +8,9 @@
 
 // CREATORS
 osl::stat::
-SparseRegressionMultiplier::SparseRegressionMultiplier(size_t dimA, size_t dimX)
-    : m_dimA(dimA), m_dimX(dimX)
+SparseRegressionMultiplier::SparseRegressionMultiplier(size_t dimA)
+    : m_dimA(dimA)
 {
-    if (m_dimX <= m_dimA)
-	std::cerr << "warning: dimX is smaller than dimA in SparseRegressionMultiplier\n";
 }
 
 osl::stat::
@@ -35,17 +33,10 @@ SparseRegressionMultiplier::prod(const double *x, double *out) const
 
     boost::scoped_array<size_t> indices(new size_t[m_dimA]);
     boost::scoped_array<double> values(new double[m_dimA]);
-    
-    for (size_t i=0; i<m_dimX; ++i)
+    size_t non_zeros;
+    while (getVectorX(non_zeros, &indices[0], &values[0]))
     {
-	const size_t non_zeros = getVectorX(&indices[0], &values[0]);
 	addProduct(non_zeros, &indices[0], &values[0], x, out);
-#if 0
-	std::cerr << "prod test " << i << ": ";
-	for (size_t p=0; p<m_dimA; ++p)
-	    std::cerr << out[p] << " ";
-	std::cerr << "\n";
-#endif
     }
 }
 
