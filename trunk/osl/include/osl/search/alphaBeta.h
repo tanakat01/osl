@@ -71,8 +71,8 @@ namespace osl
 			  int limit);
       static const AlphaBetaWindow fullWindow(Player P)
       {
-	return AlphaBetaWindow(base_t::loopWinValue(alt(P)), 
-			       base_t::loopWinValue(P));
+	return AlphaBetaWindow(base_t::windowMax(alt(P)), 
+			       base_t::windowMax(P));
       }
       int alphaBetaSearch(MoveLogProb& best_move, int limit)
       {

@@ -128,6 +128,10 @@ template <osl::Player P>
 const osl::Move osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 computeBestMoveOfPlayer(int limit)
 {
+  if (base_t::isWinValue(P, threshold))
+  {
+    threshold = base_t::windowMax(P) - eval::delta(P);
+  }
   assert(threshold % 2);
   base_t::recorder.startSearch(limit);
   SimpleHashRecord *record = base_t::table->allocate(state.getHash(), limit);
@@ -163,7 +167,7 @@ computeBestMoveOfPlayer(int limit)
   // 詰将棋を呼んでみる root では沢山呼んでも問題ない
   if (record)
   {
-    const int check_limit = (limit < 800) ? 800 : 3800;
+    const int check_limit = (limit < 600) ? 800 : 3800;
     const int checkmate_max = checkmate::limitToCheckCount(check_limit);
     const int checkmate_node = record->checkmateNodesLeft(checkmate_max);
     if (checkmate_node > 0)
@@ -250,8 +254,12 @@ computeBestMoveOfPlayer(int limit)
     int val = base_t::minusInfty(P);
     assert(! eval::isConsistentValue<eval_t>(val));
 
+  assert(! base_t::isWinValue(BLACK, threshold));
+  assert(! base_t::isWinValue(WHITE, threshold));
     if (testMove<P>(trying_move, val, currentVal, limit))
     {
+      if (base_t::isWinValue(alt(P), currentVal))
+	return trying_move.getMove();
       threshold = currentVal + eval::delta(P);
       // record->bestMoveはアドレスがとれない
       SearchMove *stored_move = move_set.find(trying_move.getMove());
@@ -306,6 +314,8 @@ examineMoves(const char *category_name,
       continue;
     
     int val;
+  assert(! base_t::isWinValue(BLACK, threshold));
+  assert(! base_t::isWinValue(WHITE, threshold));
     if (testMove<P>(**p, val, currentVal, limit))
     {
       threshold = currentVal + eval::delta(P);
@@ -440,6 +450,8 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
 	move_to_try.setLogProbAtMost(Probabilities::reSearch);
 
       int val,maxVal=threshold-eval::delta(P);
+  assert(! base_t::isWinValue(BLACK, threshold));
+  assert(! base_t::isWinValue(WHITE, threshold));
       if (testMove<P>(move_to_try, val, maxVal, limit))
       {
 	bestValue = val;
@@ -496,6 +508,8 @@ triageMovesSpeculatively(SearchMoveSorter<P>& higher_moves, int limit)
 
       int val;
       int maxVal=threshold-eval::delta(P);
+  assert(! base_t::isWinValue(BLACK, threshold));
+  assert(! base_t::isWinValue(WHITE, threshold));
       if (testMove<P>(*move_to_try, val, maxVal, limit))
       {
 	bestValue = val;

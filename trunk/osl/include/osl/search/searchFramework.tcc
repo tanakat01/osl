@@ -8,7 +8,6 @@
 #include "osl/search/shouldPromoteCut.h"
 #include "osl/search/searchMoveVector.h"
 #include "osl/search/dominanceCheck.h"
-#include "osl/search/firstMoveThreatmate.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/category/categoryListUtil.h"
@@ -284,6 +283,7 @@ searchAllMoves(SimpleHashRecord *& record,
     best_move_in_table = record->bestMove();
   }
 
+  const bool is_king_is_check = EffectUtil::isKingInCheck(P, state);
   /** 詰将棋に渡す深さ root の下だけ大きめに．あまり深い時はoracle だけ */
   int checkmate_limit = 1;
   best_move = SearchMove();	// invalidate
@@ -322,6 +322,7 @@ searchAllMoves(SimpleHashRecord *& record,
   }
 
   // killer move を試す
+  if (! is_king_is_check)
   {
     MoveLogProb killerMove = killer_moves[curDepth()];
     if (killerMove.validMove())
@@ -353,11 +354,9 @@ searchAllMoves(SimpleHashRecord *& record,
   }
 
 #ifndef DONT_USE_CHECKMATE
-  if (root_limit >= 800)
+  if (root_limit >= 600)
   {
     int depth = curDepth();
-    if (record && record->threatmate.mayHaveCheckmate())
-      --depth;
     if (record && (depth <= 1))
       checkmate_limit = checkmate::limitToCheckCount(3500);
     else if (record && (depth == 2))
@@ -369,6 +368,8 @@ searchAllMoves(SimpleHashRecord *& record,
       assert(static_cast<unsigned int>(curLimit()) < 4096);
       checkmate_limit = checkmate::limitToCheckCount(curLimit());
     }
+    if (record && record->threatmate.mayHaveCheckmate())
+      checkmate_limit += std::max(100, checkmate_limit);
   }
   if (record)
   {
@@ -402,35 +403,49 @@ searchAllMoves(SimpleHashRecord *& record,
       return max_val;
     }
   }
+checkmate_done:
   // 詰めろを考える
-  if ((curDepth() == 1)
-      && (! EffectUtil::isKingInCheck(P, state))
+  if ((! is_king_is_check)
       && (! (record && record->threatmate.isThreatmate()))
-      && (FirstMoveThreatmate::isMember(history.lastMove(),
-					state.getKingPosition(P))))
+      && tryThreatmate())
   {
+    int threatmate_limit = std::max(1000-curDepth()*400, 100);
+    if (record)
+    {
+      threatmate_limit = record->threatmateNodesLeft(threatmate_limit);
+      if (threatmate_limit <= 0)
+	goto threatmate_done;
+    }
+    else
+    {
+      threatmate_limit /= 2;		// for safety against multiple calls
+    }
     Move threatmate_move;
     unsigned short oracle_age_dummy = 0;
 
     state.changeTurn();
     PathEncoding threatmate_path(state.getTurn());
-    base_t::recorder.gotoCheckmateSearch(state, checkmate_limit);
+    base_t::recorder.gotoCheckmateSearch(state, threatmate_limit);
     const bool threatmate
       = checkmate_searcher.template isWinningState<PlayerTraits<P>::opponent>
-      (checkmate_limit, state, threatmate_path, threatmate_move, oracle_age_dummy);
+      (threatmate_limit, state, threatmate_path, threatmate_move, oracle_age_dummy);
     base_t::recorder.backFromCheckmateSearch();
     state.changeTurn();
     if (threatmate)
     {
       if (record)
 	record->threatmate.setThreatmate();
-      if (base_t::table->isVerbose())
+#ifndef NDEBUG
+      if (base_t::table->isVerbose() && curDepth() < 4)
+      {
 	std::cerr << "threatmate by " << record::csa::show(threatmate_move)
-		  << " after " << record::csa::show(history.lastMove())
-		  << "\n";
+		  << " ";
+	history.dump(curDepth());
+      }
+#endif
     }
   }
-checkmate_done:
+threatmate_done:
 #endif
   if (curLimit() < 100)
     goto move_generation_failure;
@@ -503,7 +518,7 @@ register_table:
     if (! base_t::isWinValue(alt(P),max_val))
     {
       killer_moves.setMove(curDepth(), best_move.moveLogProb(),
-			  Probabilities_t::killerMove);
+			   Probabilities_t::killerMove);
     }
     policy.recordToTable(P, record, curLimit(), best_move, max_val);
   }
