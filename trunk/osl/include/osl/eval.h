@@ -3,6 +3,7 @@
 #include <osl/player.h>
 #include <osl/ptype.h>
 #include <osl/state.h>
+#include <osl/effect.h>
 #include <osl/hash.h>
 namespace osl{
   template<Player P>
@@ -30,7 +31,20 @@ namespace osl{
   static inline bool betterThan<WHITE>(int v1,int v2){
     return v1<v2;
   }
-		     
+
+  template<Player P>
+  static inline int betterBy(int v1,int v2);
+    
+  template<>
+  static inline int betterBy<BLACK>(int v1,int v2){
+    return std::max(v1,v2);
+  }
+
+  template<>
+  static inline int betterBy<WHITE>(int v1,int v2){
+    return std::min(v1,v2);
+  }
+  
   template<Ptype T>
   struct PtypeEvalTraits;
   
@@ -142,19 +156,31 @@ namespace osl{
   };
   extern const PtypeEvalTable ptypeEvalTable;
 
+  template<class State>
   class
   SortedPieces{
     Piece pieces[40];
-    int index;
+    size_t index;
   public:
     typedef Piece* iterator;
     typedef const Piece* const_iterator;
 
     SortedPieces():index(0){}
 
+    void doAction(State& state,Piece p,Position pos){
+      add(p);
+    }
+    
     void add(Piece piece){
       pieces[index++]=piece;
       assert(index<=40);
+    }
+    size_t size() const{
+      return index;
+    }
+    
+    Piece &operator[](size_t index){
+      return pieces[index];
     }
 
     Piece* begin(){
@@ -192,13 +218,77 @@ namespace osl{
       val=ret;
     }
     int getVal() const{ return val; }
+    int diffWithMove(Move move) const{
+      int retVal=0;
+      PtypeO capturePtypeO=newPtypeO(alt(getPlayer(move)),
+				     getCapturePtype(move));
+      if(capturePtypeO!=PTYPEO_EMPTY){
+	retVal+=ptypeEvalTable.getVal(captured(capturePtypeO))-
+	  ptypeEvalTable.getVal(capturePtypeO);
+      }
+      if(isPromote(move)){
+	PtypeO promotedPtypeO=getPtypeO(move);
+	PtypeO basicPtypeO=unpromote(promotedPtypeO);
+	retVal+=ptypeEvalTable.getVal(promotedPtypeO)-
+	  ptypeEvalTable.getVal(basicPtypeO);
+      }
+      return retVal;
+    }
     //基本は価値の小さい順に調べる
     // 順番に関して，PROMOTE の有無は考えていない
     // 駒が味方の駒を飛び越える手も考える
     template<Player P>
-    int getValWithMove(State const& state,Move move) const{
-      
-      return 0;
+    int getValWithMove(State& state,Move move) const{
+      Position to=getTo(move);
+      if(!state.hasEffectBy(alt(P),to)){
+	return getVal()+diffWithMove(move);
+      }
+      state.doMove(move);
+      SortedPieces<State> myPieces,opponentPieces;
+      state.template forSortedEffect<P,SortedPieces<State> >(to, myPieces);
+      state.template forSortedEffect<PlayerTraits<P>::opponent,SortedPieces<State> >(to, opponentPieces);
+      int vals[40];
+      PtypeO ptypeO=getPtypeO(move);
+      int val=getVal();
+      size_t i;
+      for(i=0;i<opponentPieces.size();i++){
+	vals[i*2]=val;
+	// opponentMove
+	val+=ptypeEvalTable.getVal(captured(ptypeO))-
+	  ptypeEvalTable.getVal(ptypeO);
+	Piece oppPiece=opponentPieces[i];
+	ptypeO=getPtypeO(oppPiece);
+	if(canPromote(ptypeO) &&
+	   (canPromotePosition<PlayerTraits<P>::opponent>(to) ||
+	    canPromotePosition<PlayerTraits<P>::opponent>(getPosition(oppPiece)))){
+	  val+=ptypeEvalTable.getVal(promote(ptypeO))-
+	    ptypeEvalTable.getVal(ptypeO);
+	  ptypeO=promote(ptypeO);
+	}
+	vals[i*2+1]=val;
+	// myMove
+	if(i>=myPieces.size()){
+	  break;
+	}
+	val+=ptypeEvalTable.getVal(captured(ptypeO))-
+	  ptypeEvalTable.getVal(ptypeO);
+	Piece myPiece=myPieces[i];
+	ptypeO=getPtypeO(myPiece);
+	if(canPromote(ptypeO) &&
+	   (canPromotePosition<P>(to) ||
+	    canPromotePosition<P>(getPosition(myPiece)))){
+	  val+=ptypeEvalTable.getVal(promote(ptypeO))-
+	    ptypeEvalTable.getVal(ptypeO);
+	  ptypeO=promote(ptypeO);
+	}
+      }
+      for(int j=i-1;j>=0;j--){
+	//
+	val=betterBy<P>(val,vals[j*2+1]);
+	val=betterBy<PlayerTraits<P>::opponent>(val,vals[j*2]);
+      }
+      state.undoMove(move);
+      return val;
     }
 
     void addVal(int d) { val+=d; }
@@ -403,7 +493,7 @@ namespace osl{
       return ev.getVal();
     }
     template<Player P>
-    int getValWithMove(Move move) const{
+    int getValWithMove(Move move) {
       return ev.template getValWithMove<P>(*this,move);
     }
   };

@@ -1,6 +1,7 @@
 #include <osl/record.h>
 #include <osl/csa.h>
 #include <osl/hash.h>
+#include <osl/numBitmapEffect.h>
 #include <fstream>
 #include "evalTest.h"
 using namespace osl;
@@ -30,6 +31,10 @@ void evalTest::setUp(){
   state=irs1.getState();
 }
 
+typedef EffectState<BitSimpleState,NumBitmapEffectTable<BitSimpleState> > NumEffectState;
+typedef HashState<NumEffectState,HashKey> EffectHashState;
+typedef EvalState<EffectHashState,PieceEval<EffectHashState> > EffectEvalState; 
+
 static void testFileShow(std::string const& fileName){
   std::cout << "testFileShow(" << fileName << ")" << std::endl;
   std::ifstream ifs(fileName.c_str());
@@ -37,8 +42,9 @@ static void testFileShow(std::string const& fileName){
   Record rec;
   irs.load(&rec);
   BitSimpleState state=rec.getInitialState();
-  SimpleHashState hState(state);
-  SimpleEvalState eState(hState);
+  NumEffectState neState(state);
+  EffectHashState hState(neState);
+  EffectEvalState eState(hState);
   std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     Move move=moves[i];
@@ -66,8 +72,9 @@ static void testFileConsistent(std::string const& fileName){
   Record rec;
   irs.load(&rec);
   BitSimpleState state=rec.getInitialState();
-  SimpleHashState hState(state);
-  SimpleEvalState eState(hState);
+  NumEffectState neState(state);
+  EffectHashState hState(neState);
+  EffectEvalState eState(hState);
   std::vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     Move move=moves[i];
@@ -93,16 +100,18 @@ void evalTest::testConsistent(){
 
 
 void evalTest::testSimpleEval(){
-  SimpleHashState hState(state);
-  SimpleEvalState eState(hState);
+  NumEffectState neState(state);
+  EffectHashState hState(neState);
+  EffectEvalState eState(hState);
   int ret=eState.getVal();
   CPPUNIT_ASSERT(-500==ret ||(std::cout << "ret\t" << ret << std::endl,0));
 }
 
 
 void evalTest::testSoma(){
-  SimpleHashState hState(state);
-  SimpleEvalState eState(hState);
+  NumEffectState neState(state);
+  EffectHashState hState(neState);
+  EffectEvalState eState(hState);
   int ret=eState.template getValWithMove<BLACK>( newMove(newPosition(6,5),newPosition(2,1),PBISHOP,KNIGHT,true,BLACK) );
   CPPUNIT_ASSERT(-1300==ret ||(std::cout << "ret\t" << ret << std::endl,0));
 }

@@ -426,6 +426,11 @@ namespace osl{
     return ret;
   }
   
+  // promoteしていないptypeを与えてもよい
+  inline PtypeO unpromote(PtypeO ptypeO) {
+    return static_cast<PtypeO>(static_cast<int>(ptypeO)|8); 
+  }
+
   // pieceをpromoteさせるためのもの
   // promoteMaskは0x80000 か0
   static inline PtypeO unpromoteWithMask(PtypeO ptypeO,int promoteMask) {
@@ -438,6 +443,10 @@ namespace osl{
     return static_cast<PtypeO>((static_cast<int>(ptypeO)|8)^(~15));
   }
   
+  inline bool canPromote(PtypeO ptypeO){
+    return canPromote(getPtype(ptypeO));
+  }
+
   inline bool isValid(PtypeO ptypeO) {
     return static_cast<int>(ptypeO)>=PTYPEO_MIN &&
       static_cast<int>(ptypeO)<=PTYPEO_MAX;
