@@ -3,6 +3,7 @@
 #include "osl/piece.h"
 #include "osl/move.h"
 #include "osl/evalTraits.h"
+#include "osl/applyMove.h"
 
 namespace osl
 {

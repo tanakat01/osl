@@ -1,7 +1,11 @@
 #ifndef _MOVE_GENERATOR_PROMOTE_TCC
 #define _MOVE_GENERATOR_PROMOTE_TCC
-namespace osl{
-  namespace move_generator{
+
+#include "osl/move_generator/promote.h"
+namespace osl
+{
+  namespace move_generator
+  {
     namespace promote{
       template<Player P,Ptype T,bool noCapture,Direction Dir>
       class AlwaysPromoteDir{

@@ -1,6 +1,7 @@
 #ifndef _NULLWINDOW_SEARCH_TCC
 #define _NULLWINDOW_SEARCH_TCC
 
+#include "osl/search/nullWindowSearch.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/searchFramework.tcc"
 

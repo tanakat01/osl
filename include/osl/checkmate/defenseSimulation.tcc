@@ -6,6 +6,7 @@
 #include "osl/checkmate/defenseSimulation.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/oracleDisprover.h"
+#include "osl/checkmate/checkTableUtil.h"
 #include "osl/applyMoveWithPath.h"
 #ifdef CHECKMATE_DEBUG
 #  include "osl/stat/ratio.h"

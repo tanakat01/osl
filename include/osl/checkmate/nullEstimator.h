@@ -3,6 +3,7 @@
 #ifndef _NULLESTIMATOR_H
 #define _NULLESTIMATOR_H
 
+#include "osl/move.h"
 namespace osl
 {
   namespace checkmate

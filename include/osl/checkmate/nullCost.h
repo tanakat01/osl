@@ -3,6 +3,7 @@
 #ifndef _NULLCOST_H
 #define _NULLCOST_H
 
+#include "osl/player.h"
 namespace osl
 {
   namespace checkmate

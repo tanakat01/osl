@@ -1,5 +1,6 @@
 #ifndef _MTDF_TCC
 #define _MTDF_TCC
+#include "osl/search/mtdf.h"
 #include "osl/search/shouldPromoteCut.h"
 #include "osl/category/categoryListUtil.h"
 #include <stdexcept>

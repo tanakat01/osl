@@ -5,7 +5,6 @@
       
 #include "osl/category/classify.h"
 #include "osl/category/categoryUtil.h"
-#include "osl/category/classify.h"
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"

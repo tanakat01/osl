@@ -3,6 +3,7 @@
 
 #include "osl/eval.h"
 #include "osl/applyMove.h"
+#include "osl/doUndoMoveLock.h"
 #include <iostream>
 
 namespace osl

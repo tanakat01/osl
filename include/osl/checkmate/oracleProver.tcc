@@ -3,6 +3,7 @@
 #ifndef _ORACLEPROVER_TCC
 #define _ORACLEPROVER_TCC
 
+#include "osl/checkmate/oracleProver.h"
 #include "osl/checkmate/checkHashTable.h"
 #include "osl/checkmate/checkMoveGenerator.h"
 #include "osl/checkmate/checkTableUtil.h"

@@ -1,7 +1,7 @@
 #ifndef _GENERATER_ADD_EFFECT_WITH_EFFECT_TCC
 #define _GENERATER_ADD_EFFECT_WITH_EFFECT_TCC
 
-#include "osl/move_generator/addEffect.h"
+#include "osl/move_generator/addEffectWithEffect.h"
 #include "osl/move_generator/open.h"
 
 namespace osl

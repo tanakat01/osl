@@ -3,6 +3,7 @@
 #ifndef _GETPIECE_H
 #define _GETPIECE_H
 
+#include "osl/piece.h"
 namespace osl
 {
   namespace effect_action

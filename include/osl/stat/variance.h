@@ -3,6 +3,7 @@
 #ifndef _VARIANCE_H
 #define _VARIANCE_H
 
+#include "osl/stat/average.h"
 namespace osl
 {
   namespace stat
@@ -30,7 +31,7 @@ namespace osl
 
       // ACCESSORS
       double variance() const { return m_variance/numElements(); }
-      using base_t::average;
+      using base_t::getAverage;
       using base_t::numElements;
     };
   } // namespace stat
