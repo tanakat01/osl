@@ -180,6 +180,13 @@ namespace osl
       bool isWinningStateSlow(int node_limit, State& state, const PathEncoding& path,
 			      Move& best_move, unsigned short& castle_oracle_age,
 			      Move last_move=Move::PASS());
+      bool isWinningStateSlow(int node_limit, State& state, const PathEncoding& path,
+			      Move& best_move, Move last_move=Move::PASS())
+      {
+	unsigned short dummy_age;
+	return isWinningStateSlow(node_limit, state, path, best_move, 
+				  dummy_age, last_move);
+      }
       /**
        * @return 自玉が詰み
        * 条件: 自玉に王手がかかっていること
@@ -229,6 +236,13 @@ namespace osl
 			     const PathEncoding& path, 
 			     unsigned short& castle_oracle_age,
 			     Move last_move=Move::PASS());
+      bool isLosingStateSlow(int node_limit, State& state, 
+			     const PathEncoding& path, 
+			     Move last_move=Move::PASS())
+      {
+	unsigned short dummy_age;
+	return isLosingStateSlow(node_limit, state, path, dummy_age, last_move);
+      }
 
       const checkmate_t& searcher(Player P) const { return get(P).searcher; }
       const table_t& getTable(Player P) const { return get(P).table; }
