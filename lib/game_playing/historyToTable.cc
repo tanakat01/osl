@@ -34,7 +34,9 @@ HistoryToTable::adjustDominance(const HashKey& key,
     if (black_stand.canAdd(ptype))
     {
       // black win dominance
-      // 加える持駒があるかどうかのチェックは本当は盤面を見る必要がある
+      // TODO:
+      // - 加える持駒があるかどうかのチェックは本当は盤面を見る必要がある
+      // - good_move がvalid であることの assert を入れる
       PieceStand new_stand = black_stand;
       new_stand.add(ptype);
       HashKey new_key = key;
