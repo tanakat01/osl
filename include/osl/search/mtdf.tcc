@@ -16,7 +16,7 @@ template <class Eval,typename MoveGenerator, typename Table, typename Recorder, 
 osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 MTDF(const HashEffectState& s, checkmate_t& c, Table& t, Recorder& r) 
   : base_t(r, &t), state(s), checkmate_searcher(c),
-    memory_tester(s, checkmate_searcher, history, &t, r),
+    memory_tester(s, checkmate_searcher, &t, r),
     timer(60)
 {
   setInitialGuess();
@@ -160,7 +160,7 @@ computeBestMoveOfPlayer(int limit)
   SearchMoveSet& move_set = record->moves();
   while (true)
   {
-    const category::CategoryEnv env(&state, limit, &history);
+    const category::CategoryEnv env(&state, limit, &memory_tester.history());
     CategoryListUtil::gatherAllMoves<MoveGenerator>(env, move_set);
     if ((move_set.size() > 1) || (limit > 2000))
       break;
@@ -178,7 +178,7 @@ computeBestMoveOfPlayer(int limit)
     const int checkmate_node = record->checkmateNodesLeft(checkmate_max);
     if (checkmate_node > 0)
     {
-      PathEncoding path(state.getTurn(), history.size()); // TODO: path 管理
+      PathEncoding path = memory_tester.path();
       const bool my_king_in_check
 	= state.hasEffectBy(alt(P),state.template getKingPosition<P>());
       if (my_king_in_check)
@@ -186,7 +186,7 @@ computeBestMoveOfPlayer(int limit)
 	// 相手から王手がかかっている
 	base_t::recorder.gotoCheckmateSearch(state, checkmate_node);
 	const bool lose = checkmate_searcher.template isLosingState<P>
-	  (checkmate_node, state, path, history.lastMove());
+	  (checkmate_node, state, path, memory_tester.lastMove());
 	base_t::recorder.backFromCheckmateSearch();
 	if (lose)
 	{

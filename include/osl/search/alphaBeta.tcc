@@ -20,7 +20,7 @@ template <class Eval,typename MoveGenerator, typename Table, typename Recorder, 
 osl::search::AlphaBeta<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 AlphaBeta(const HashEffectState& s, typename framework_t::checkmate_t& c, 
 	  Table *t, Recorder& r)
-  : base_t(s, c, history, t, r), timer(60)
+  : base_t(s, c, t, r), timer(60)
 {
 }
   
@@ -57,7 +57,7 @@ computeBestMoveIteratively(int limit, const int step,
       alphaBetaSearch(search_move, limit_iterative);
       const double consumed = timer.getConsumedInDouble();
       base_t::recorder.setCheckmateCount
-	(base_t::checkmate_searcher.totalNodeCount());
+	(base_t::checkmateSearcher().totalNodeCount());
       base_t::recorder.finishSearch(search_move.getMove(), consumed,
 				    base_t::table->isVerbose());
 
@@ -79,7 +79,7 @@ computeBestMoveIteratively(int limit, const int step,
     alphaBetaSearch(search_move, limit_iterative);
     const double consumed = timer.getConsumedInDouble();
     base_t::recorder.setCheckmateCount
-      (base_t::checkmate_searcher.totalNodeCount());
+      (base_t::checkmateSearcher().totalNodeCount());
     base_t::recorder.finishSearch(search_move.getMove(), consumed,
 				  base_t::table->isVerbose());
     last_best_move = search_move.getMove();
@@ -191,14 +191,14 @@ template <osl::Player P>
 int osl::search::AlphaBeta<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move, int limit)
 {
-  assert(P == base_t::state.getTurn());
+  assert(P == base_t::state().getTurn());
   assert(window.alpha() % 2);
   assert(window.beta() % 2);
   base_t::setRoot(limit);
   assert(base_t::curDepth() == 0);
 
   // まずテーブルを牽く
-  SimpleHashRecord *record = base_t::table->find(base_t::state.getHash());
+  SimpleHashRecord *record = base_t::table->find(base_t::state().getHash());
   if (record)
   {
     int table_value;
@@ -217,16 +217,15 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move, int limit)
     const int checkmate_node = record->checkmateNodesLeft(checkmate_max);
     if (checkmate_node > 0)
     {
-      PathEncoding path(base_t::state.getTurn(), history.size()); // TODO: path 管理
-      assert(path.turn() == base_t::state.getTurn());
+      PathEncoding path(base_t::path());
+      assert(path.turn() == base_t::state().getTurn());
       const bool my_king_in_check
-	= base_t::state.hasEffectBy(alt(P),base_t::state.getKingPosition(P));
+	= base_t::state().hasEffectBy(alt(P),base_t::state().getKingPosition(P));
       if (my_king_in_check)
       {
 	// 相手から王手がかかっている
-	base_t::recorder.gotoCheckmateSearch(base_t::state, checkmate_node);
-	const bool lose = base_t::checkmate_searcher.template isLosingState<P>
-	  (checkmate_node, base_t::state, path, history.lastMove());
+	base_t::recorder.gotoCheckmateSearch(base_t::state(), checkmate_node);
+	const bool lose = base_t::template isLosingState<P>(checkmate_node);
 	base_t::recorder.backFromCheckmateSearch();
 	if (lose)
 	{
@@ -237,17 +236,15 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move, int limit)
       }
       // 詰まされなければ，相手を詰ますことを考える 
       {
-	Move checkmateMove;
-	base_t::recorder.gotoCheckmateSearch(base_t::state, checkmate_node);
-	const bool win = base_t::checkmate_searcher.
-	  template isWinningState<P>
-	  (checkmate_node, base_t::state, path, checkmateMove,
-	   record->qrecord.attack_oracle);
+	Move checkmate_move;
+	base_t::recorder.gotoCheckmateSearch(base_t::state(), checkmate_node);
+	const bool win = base_t::template isWinningState<P>
+	  (checkmate_node, checkmate_move, record->qrecord.attack_oracle);
 	base_t::recorder.backFromCheckmateSearch();
 	if (win)
 	{
-	  best_move = MoveLogProb(checkmateMove,100);
-	  base_t::recordWinByCheckmate(P, record, checkmateMove);
+	  best_move = MoveLogProb(checkmate_move,100);
+	  base_t::recordWinByCheckmate(P, record, checkmate_move);
 	  return base_t::winByCheckmate(P);
 	}
       }
@@ -256,16 +253,11 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move, int limit)
 	  && (! (record->threatmate.isThreatmate())))
       {
 	Move threatmate_move;
-
-	base_t::state.changeTurn();
-	PathEncoding threatmate_path(base_t::state.getTurn());
-	base_t::recorder.gotoCheckmateSearch(base_t::state, checkmate_node);
+	base_t::recorder.gotoCheckmateSearch(base_t::state(), checkmate_node);
 	const bool threatmate 
-	  = base_t::checkmate_searcher.template isWinningState<PlayerTraits<P>::opponent>
-	  (checkmate_node, base_t::state, threatmate_path, threatmate_move,
-	   record->qrecord.threatmate_oracle);
+	  = base_t::template isThreatmateState<P>
+	  (checkmate_node, threatmate_move, record->qrecord.threatmate_oracle);
 	base_t::recorder.backFromCheckmateSearch();
-	base_t::state.changeTurn();
 	if (threatmate)
 	{
 	  if (record)
@@ -303,7 +295,7 @@ alphaBetaSearch(const SearchMove& move,
   assert(w.alpha() % 2);
   assert(w.beta() % 2);
   assert(P == move.getMove().player());
-  assert(P == base_t::state.getTurn());
+  assert(P == base_t::state().getTurn());
   // std::cerr << P << " " << w.beta() << " " << w.alpha() << "\n";
   assert(eval::notLessThan(P, w.beta(), w.alpha()));
   assert(eval::betterThan(P, w.alpha(), base_value));
@@ -338,7 +330,7 @@ alphaBetaSearchAfterMove(const SearchMove& moved, AlphaBetaWindow w,
 {
   assert(w.alpha() % 2);
   assert(w.beta() % 2);
-  assert(alt(P) == base_t::state.getTurn());
+  assert(alt(P) == base_t::state().getTurn());
   assert(P == moved.getMove().player());
   assert(eval::notLessThan(P, w.beta(), w.alpha()));
 

@@ -11,38 +11,32 @@
 #include "osl/container/moveStack.h"
 #include "osl/repetitionCounter.h"
 #include "osl/effect_util/neighboring8Direct.h"
+#include "osl/apply_move/applyMoveWithPath.h"
 
 namespace osl
 {
   namespace search
   {
     /**
-     * SearchFramework のうち，template parameter を含まない部分.
+     * QuiescenceSearch でも必要な部分
      */
-    class SearchState
+    class SearchStateCore
     {
     public:
-      /** 再探索や，指手生成でより確率の高い手があったときに無視する範囲 */
-      static const int ReSearchLimitMargin = 80;
-    protected:
-      HashEffectState state;
       typedef DualCheckmateSearcher<HashEffectState> checkmate_t;
+    private:
+      HashEffectState current_state;
       checkmate_t& checkmate_searcher;
-      MoveStack& history;
-      PathEncoding path;
+      // カプセル化の途中
+      PathEncoding current_path;
+      MoveStack move_history;
+    protected:
       KillerMoveTable killer_moves;
       RepetitionCounter repetition_counter;
       RecordStack record_stack;
-      int root_depth;
-      int root_limit;
-      int cur_limit;
     public:
-      SearchState(const HashEffectState& s, 
-		  checkmate_t& checker, MoveStack& moves);
-      virtual ~SearchState();
-      
-      int curDepth() const { return history.size() - root_depth; }
-      int curLimit() const { return cur_limit; }
+      SearchStateCore(const HashEffectState& s, checkmate_t& checker);
+      virtual ~SearchStateCore();
 
       /**
        * state のコピーを行う.
@@ -50,38 +44,29 @@ namespace osl
        * this->state は探索終了後も保存されるが，探索中に exception が起こると
        * 破壊されている
        */
-      void setState(const HashEffectState& s, SimpleHashRecord **parent_record=0);
-      virtual bool abort(Move) const;
+      virtual void setState(const HashEffectState& s, SimpleHashRecord **parent_record=0);
+      void setHistory(const MoveStack& h);
 
-      bool tryThreatmate() const 
+      void pushPass()
       {
-	const Move last_move = history.lastMove();
-	if (! last_move.isNormal())
-	  return false;
-	const Position king = state.getKingPosition(state.getTurn());
-	if (curDepth() == 1)
-	  return FirstMoveThreatmate::isMember(last_move, king);
-	return Neighboring8Direct::hasEffect
-	  (state, last_move.ptypeO(), last_move.to(), king);
-
+	const Move pass = Move::PASS(current_state.getTurn());
+	current_state.changeTurn();
+	current_path.pushMove(pass);
       }
-    protected:
-      /**
-       * root で limitを閾値に探索を始めることを設定
-       */
-      void setRoot(int limit)
+      void popPass()
       {
-	root_depth = history.size();
-	root_limit = limit;
-	cur_limit = limit;
+	const Move pass = Move::PASS(alt(current_state.getTurn()));
+	current_state.changeTurn();
+	current_path.popMove(pass);
       }
+    private:
       /**
        * ApplyMoveの前に行うこと
        */
       void pushBeforeApply(Move move, SimpleHashRecord**record)
       {
-	history.push(move);
-	repetition_counter.push(state, move);
+	move_history.push(move);
+	repetition_counter.push(current_state, move);
 	record_stack.push(record);
       }
       /**
@@ -91,7 +76,125 @@ namespace osl
       {
 	record_stack.pop();
 	repetition_counter.pop();
-	history.pop();
+	move_history.pop();
+      }
+    public:
+      /**
+       * まともなdoUndo
+       */
+      template <Player P, class Function>
+      void doUndoMoveOrPass(Move move, SimpleHashRecord **move_record, 
+			    Function& f)
+      {
+	pushBeforeApply(move, move_record);
+	ApplyMoveWithPath<P>::doUndoMoveOrPass(current_state, current_path, 
+					       move, f);
+	popAfterApply();
+      }
+      const Move lastMove(int i=1) const { return move_history.lastMove(i); }
+      const MoveStack& history() const { return move_history; }
+      const PathEncoding& path() const { return current_path; }
+      const HashEffectState& state() const { return current_state; }
+      const checkmate_t& checkmateSearcher() const { return checkmate_searcher; }
+      const RepetitionCounter& repetitionCounter() const { 
+	return repetition_counter;
+      }
+
+      /**
+       * 軽量化版 doUndo 千日手情報や, hash を更新しない
+       */
+      template <Player P, class Function>
+      void doUndoMoveLight(Move move, Function& f)
+      {
+	ApplyMoveWithPath<P>::doUndoMoveOrPass
+	  (static_cast<NumEffectState&>(current_state), current_path, 
+	   move, f);
+      }
+
+      template <Player P>
+      bool isLosingState(int node_limit)
+      {
+	assert(P == path().turn());
+	const bool lose = 
+	  checkmate_searcher.isLosingState<P>(node_limit, current_state,
+					      path(), lastMove());
+	return lose;
+      }
+      template <Player P>
+      bool isWinningState(int node_limit, Move& checkmate_move, 
+			  AttackOracleAges& age)
+      {
+	assert(P == path().turn());
+	const bool win = checkmate_searcher.isWinningState<P>
+	  (node_limit, current_state, path(), checkmate_move, age,
+	   lastMove());
+	return win;
+      }
+      /**
+       * P の手番でPの玉に詰めろがかかっているかどうか
+       */
+      template <Player P>
+      bool isThreatmateState(int node_limit, Move& threatmate_move, 
+			     AttackOracleAges& age)
+      {
+	assert(P == path().turn());
+	current_state.changeTurn();
+	const PathEncoding threatmate_path(current_state.getTurn());
+	const Player Opponent = PlayerTraits<P>::opponent;
+	const bool threatmate 
+	  = checkmate_searcher.template isWinningState<Opponent>
+	  (node_limit, current_state, threatmate_path, threatmate_move, age);
+	current_state.changeTurn();
+	return threatmate;
+      }
+      virtual bool abort(Move) const;
+    };
+    
+    /**
+     * SearchFramework のうち，template parameter を含まない部分.
+     */
+    class SearchState : public SearchStateCore
+    {
+    public:
+      /** 再探索や，指手生成でより確率の高い手があったときに無視する範囲 */
+      static const int ReSearchLimitMargin = 80;
+    protected:
+      int root_depth;
+      int root_limit;
+      int cur_limit;
+    public:
+      SearchState(const HashEffectState& s, checkmate_t& checker);
+      virtual ~SearchState();
+
+      void setState(const HashEffectState& s, SimpleHashRecord **parent_record=0);
+      
+      int curDepth() const { return history().size() - root_depth; }
+      int curLimit() const { return cur_limit; }
+
+      bool abort(Move) const;
+
+      bool tryThreatmate() const 
+      {
+	const Move last_move = lastMove();
+	if (! last_move.isNormal())
+	  return false;
+	const Position king = state().getKingPosition(state().getTurn());
+	if (curDepth() == 1)
+	  return FirstMoveThreatmate::isMember(last_move, king);
+	return Neighboring8Direct::hasEffect
+	  (state(), last_move.ptypeO(), last_move.to(), king);
+
+      }
+
+    protected:
+      /**
+       * root で limitを閾値に探索を始めることを設定
+       */
+      void setRoot(int limit)
+      {
+	root_depth = history().size();
+	root_limit = limit;
+	cur_limit = limit;
       }
       void addLimit(int limit) { cur_limit += limit; assert(cur_limit >= 0); }
       void subLimit(int limit) { cur_limit -= limit; }

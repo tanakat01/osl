@@ -7,6 +7,9 @@ void osl::search::
 QuiescenceRecord::dump(std::ostream& os) const
 {
   os << "QuiescenceRecord " << this << "\n";
+  os << lower_bound << " (" << (int)lower_depth << ")"
+     << upper_bound << " (" << (int)upper_depth << ")"
+     << "\n";
 }
 
 const char *osl::search::

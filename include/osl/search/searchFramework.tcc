@@ -17,7 +17,6 @@
 #include "osl/container/moveLogProbSet.h"
 #include "osl/container/moveLogProbVector.h"
 #include "osl/effect_util/effectUtil.h"
-#include "osl/apply_move/applyMoveWithPath.h"
 #include <iostream>
 /* ------------------------------------------------------------------------- */
 /*	Constructors							     */
@@ -25,9 +24,9 @@
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
-SearchFramework(const HashEffectState& s, checkmate_t& c, MoveStack& h,
+SearchFramework(const HashEffectState& s, checkmate_t& c, 
 		Table *t, Recorder& r)
-  : base_t(r, t), SearchState(s, c, h), eval(s)
+  : base_t(r, t), SearchState(s, c), eval(s)
 {
 }
   
@@ -90,7 +89,7 @@ int osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities
 searchWithMove(const SearchMove& search_move, Helper& helper)
 {
   const Move move = search_move.getMove();
-  const HashKey new_hash = state.getHash().newHashWithMove(move);
+  const HashKey new_hash = state().getHash().newHashWithMove(move);
   if (! move.isPass())
   {
     assert(P == move.player());
@@ -114,22 +113,17 @@ searchWithMove(const SearchMove& search_move, Helper& helper)
   // 探索
   int result;
   helper.setResultAddress(&result);
-
   base_t::recorder.addNodeCount();
-
-  pushBeforeApply(move, &search_move.record);
   
   const eval_t old_eval = eval;
-  ApplyMoveOfTurn::doMove(eval, state, move);
-  ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path, move, helper);
+  ApplyMoveOfTurn::doMove(eval, state(), move);
+  doUndoMoveOrPass<P,Helper>(move, &search_move.record, helper);
   eval = old_eval;
-
-  popAfterApply();
 
   // 打歩詰確認
   if (base_t::isWinValue(P, result) && (! move.isPass())
       && move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
-      ::isMember(state, move))
+      ::isMember(state(), move))
     return base_t::winByFoul(alt(P));
 
   return result;
@@ -142,7 +136,7 @@ examineMoves(const char *category_name, const MoveLogProbVector& moves,
 	     const Policy& policy,
 	     SearchMove& best_move, int& max_val, SearchMoveSet& triedMoves)
 {
-  assert(Turn == state.getTurn());
+  assert(Turn == state().getTurn());
   base_t::recorder.newCategory(category_name, curLimit());
   bool try_next = true;
   for (MoveLogProbVector::const_iterator p=moves.begin(); p!=moves.end(); p++)
@@ -181,7 +175,7 @@ bool osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilitie
 examineMoves(const char *category_name, const SearchMoveVector& moves, 
 	     const Policy& policy, SearchMove& best_move, int& max_val)
 {
-  assert(Turn == state.getTurn());
+  assert(Turn == state().getTurn());
   base_t::recorder.newCategory(category_name, curLimit());
   for (SearchMoveVector::const_iterator p=moves.begin(); p!=moves.end(); p++)
   {
@@ -203,7 +197,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
 #ifndef NDEBUG
   checkPointSearchAllMoves();
 #endif
-  assert(P == state.getTurn());
+  assert(P == state().getTurn());
 #ifndef NDEBUG
   const int MaxLimit = 4096;
 #endif
@@ -212,7 +206,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   int max_val=base_t::minusInfty(P);
   const Player Opponent = PlayerTraits<P>::opponent;
   // 自分の番で相手の王に利きがある => 直前の相手の手が非合法手 => 勝ち
-  if (EffectUtil::isKingInCheck(Opponent,state)) {
+  if (EffectUtil::isKingInCheck(Opponent, state())) {
     max_val = base_t::minusInfty(alt(P));
     return max_val;
   }
@@ -222,7 +216,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   SimpleHashRecord *record = record_memorize;
   if (! record)
     record = record_memorize
-      = base_t::table->allocate(state.getHash(), curLimit());
+      = base_t::table->allocate(state().getHash(), curLimit());
   if (! record)
   {
     record_if_unavailable.reset(new SimpleHashRecord());
@@ -244,10 +238,9 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     if (parent && parent->threatmate.maybeThreatmate())
       additional_limit = 100;
     Move checkmate_move=Move::INVALID();
-    base_t::recorder.gotoCheckmateSearch(state, additional_limit);
-    const bool win = checkmate_searcher.template isWinningState<P>
-      (additional_limit, state, path, checkmate_move, 
-       record->qrecord.attack_oracle, history.lastMove());
+    base_t::recorder.gotoCheckmateSearch(state(), additional_limit);
+    const bool win = isWinningState<P>(additional_limit, checkmate_move, 
+				       record->qrecord.attack_oracle);
     base_t::recorder.backFromCheckmateSearch();
     if (win)
     {      
@@ -266,7 +259,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     best_move_in_table = record->bestMove();
   }
 
-  const bool is_king_is_check = EffectUtil::isKingInCheck(P, state);
+  const bool is_king_is_check = EffectUtil::isKingInCheck(P, state());
   /** 詰将棋に渡す深さ root の下だけ大きめに．あまり深い時はoracle だけ */
   int checkmate_limit = 1;
   best_move = SearchMove();	// invalidate
@@ -279,12 +272,12 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   // 探索前に ThreatmateState を設定
   if ((! record->threatmate.maybeThreatmate()) && parent)
   {
-    const bool in_check = EffectUtil::isKingInCheck(P, state);
+    const bool in_check = EffectUtil::isKingInCheck(P, state());
     record->threatmate = parent->threatmate.newStatus(in_check);
   }
 
   // テーブルにある手を試す
-  if (base_t::validTableMove(state, best_move_in_table.moveLogProb(), 
+  if (base_t::validTableMove(state(), best_move_in_table.moveLogProb(), 
 			     curLimit()))
   {
     MoveLogProb ml=best_move_in_table.moveLogProb();
@@ -310,13 +303,13 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     MoveLogProb killerMove = killer_moves[curDepth()];
     if (killerMove.validMove())
     {
-      assert(killerMove.getMove().player() == state.getTurn());
+      assert(killerMove.getMove().player() == state().getTurn());
       assert(killerMove.getMove().player() == P);
       assert(killerMove.getLogProb() >= Probabilities_t::KillerMove);
       if (Policy::isBestMoveExtension 
 	  && (! base_t::isWinValue(alt(P),max_val)))
 	killerMove.setLogProbAtMost(Probabilities_t::ReSearch);
-      if (ValidMove::isValid(state, killerMove.getMove())
+      if (ValidMove::isValid(state(), killerMove.getMove())
 	  && (curLimit()>=killerMove.getLogProb()))
       {
 	MoveLogProbVector moves;
@@ -367,10 +360,9 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   // 相手を詰ますことを考える 
   {
     Move checkmate_move=Move::INVALID();
-    base_t::recorder.gotoCheckmateSearch(state, checkmate_limit);
-    const bool win = checkmate_searcher.template isWinningState<P>
-      (checkmate_limit, state, path, checkmate_move, 
-       record->qrecord.attack_oracle, history.lastMove());
+    base_t::recorder.gotoCheckmateSearch(state(), checkmate_limit);
+    const bool win = isWinningState<P>
+      (checkmate_limit, checkmate_move, record->qrecord.attack_oracle);
     base_t::recorder.backFromCheckmateSearch();
     if (win)
     {
@@ -398,16 +390,11 @@ checkmate_done:
       threatmate_limit /= 2;		// for safety against multiple calls
     }
     Move threatmate_move;
-
-    state.changeTurn();
-    PathEncoding threatmate_path(state.getTurn());
-    base_t::recorder.gotoCheckmateSearch(state, threatmate_limit);
+    base_t::recorder.gotoCheckmateSearch(state(), threatmate_limit);
     const bool threatmate
-      = checkmate_searcher.template isWinningState<PlayerTraits<P>::opponent>
-      (threatmate_limit, state, threatmate_path, threatmate_move, 
-       record->qrecord.threatmate_oracle);
+      = isThreatmateState<P>(threatmate_limit, threatmate_move, 
+			     record->qrecord.threatmate_oracle);
     base_t::recorder.backFromCheckmateSearch();
-    state.changeTurn();
     if (threatmate)
     {
       record->threatmate.setThreatmate();
@@ -416,7 +403,7 @@ checkmate_done:
       {
 	std::cerr << "threatmate by " << record::csa::show(threatmate_move)
 		  << " ";
-	history.dump(curDepth());
+	history().dump(curDepth());
       }
 #endif
     }
@@ -451,7 +438,7 @@ checkmate_done:
 #if 1
   if ((! is_king_is_check) 
       && (! record->threatmate.maybeThreatmate())
-      && (! history.lastMove().isPass()))
+      && (! lastMove().isPass()))
   {
     MoveLogProbVector moves;
     const int limit = std::min((int)Probabilities_t::NullMove, curLimit());
@@ -469,7 +456,7 @@ checkmate_done:
 #endif
   // カテゴリを順に試す
   {
-    const category::CategoryEnv env(&state, curLimit(), &history);
+    const category::CategoryEnv env(&state(), curLimit(), &history());
     bool cut_occurred;
     category::CategoryFlags& category_cache = 
       record->prepareGenerate(curLimit(), ReSearchLimitMargin);
@@ -522,9 +509,9 @@ move_generation_failure:
   }
   else
   {
-    typedef QuiescenceSearch<HashEffectState,eval_t,checkmate_t> qsearcher_t;
-    qsearcher_t qs(path, state, *base_t::table, &checkmate_searcher);
-    Move last_move = history.lastMove();
+    typedef QuiescenceSearch<eval_t> qsearcher_t;
+    qsearcher_t qs(static_cast<SearchStateCore&>(*this), *base_t::table);
+    Move last_move = lastMove();
     if (last_move.isInvalid())
       last_move = Move::PASS(alt(P));
     max_val = qs.template search<P>

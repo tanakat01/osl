@@ -49,7 +49,6 @@ namespace osl
       HashEffectState state;
       int threshold;
       checkmate_t& checkmate_searcher;
-      MoveStack history;
       tester_t memory_tester;
       RealTime timer;
     public:
@@ -69,7 +68,7 @@ namespace osl
       /** last_move を活用したい時はあらかじめ history にいれておく */
       void setHistory(const MoveStack& history)
       {
-	this->history = history;
+	memory_tester.setHistory(history);
       }
       /**
        * 通常呼ばれるメソッド

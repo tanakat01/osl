@@ -204,6 +204,8 @@ namespace osl
 	  return true;
 	if (isWinningStateByOracle<P>(state, path, best_move,oracle_age.proof))
 	  return true;
+	if (node_limit == 0)
+	  return false;
 	if (node_limit > disproof_oracle_record_limit)
 	{
 	  if (isNotWinningStateByOracle<P>(state, path, oracle_age.disproof))

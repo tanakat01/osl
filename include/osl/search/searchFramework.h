@@ -59,7 +59,7 @@ namespace osl
       eval_t eval;
     public:
       explicit SearchFramework(const HashEffectState& s, checkmate_t& checker,
-			       MoveStack& moves, Table *t, Recorder& r);
+			       Table *t, Recorder& r);
       ~SearchFramework();
 
       bool abort(Move) const;
