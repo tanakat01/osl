@@ -3,19 +3,11 @@
 #include "osl/moveLogProb.h"
 
 #include "osl/fixedCapacityVector.h"
-#include <algorithm>
 #include <iosfwd>
 
 namespace osl
 {
   typedef FixedCapacityVector<MoveLogProb,MoveMax> MoveLogProbVectorBase;
-  struct LogProbLess
-  {
-    bool operator()(const MoveLogProb& l, const MoveLogProb& r) const
-    {
-      return l.getLogProb() < r.getLogProb();
-    }
-  };
 
   class MoveLogProbVector : public MoveLogProbVectorBase
   {
@@ -27,12 +19,7 @@ namespace osl
     void add(const MoveLogProb& move) {
       base_t::add(move);
     }
-    void sortByProbability()
-    {
-      // std::stable_sort(begin(), end(), LogProbLess());
-      // need safty check: 
-      std::sort(begin(), end(), LogProbLess());
-    }
+    void sortByProbability();
   };
   std::ostream& operator<<(std::ostream& os,MoveLogProbVector const& mv);
 
