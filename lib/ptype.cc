@@ -41,9 +41,9 @@ const bool isPromotedFlags[16]={
   ALL_PTYPE_MEMBER(isPromotedFlag)
 };
 
-ostream& operator<<(ostream& os,const Ptype ptype){
+std::ostream& operator<<(std::ostream& os,const Ptype ptype){
   return os << ptypeNames[static_cast<int>(ptype)];
 }
-ostream& csaShow(ostream& os,const Ptype ptype){
+std::ostream& csaShow(std::ostream& os,const Ptype ptype){
   return os << csaNames[static_cast<int>(ptype)];
 }
