@@ -14,8 +14,8 @@ namespace osl{
 
   static inline void clock_message(unsigned long long cycles,
 				   const char *message,int loop){
-    std::cerr << std::dec << message << " : take " << cycles << "clocks, loop=" << loop 
-	      << ", clocks/loop=" <<  (cycles/loop) << "." 
+    std::cerr << std::dec << message << " : take " << cycles << " clocks, loop= " << loop 
+	      << " clocks/loop= " <<  (cycles/loop) << "." 
 	      << std::setfill('0') << std::setw(2) 
 	      << (cycles*100/loop)-(cycles/loop)*100 
 	      << std::endl;
