@@ -62,7 +62,10 @@ static void testFile(std::string const& fileName)
     // 確率のテスト
     OrderOfMove::Output order;
     OrderOfMove orderAnalyzer(env, move, order);
-    const MoveLogProb found = orderAnalyzer.generate(StandardMoveGenerator());
+#if 0
+    const 
+#endif
+      MoveLogProb found = orderAnalyzer.generate(StandardMoveGenerator());
     CPPUNIT_ASSERT(found.validMove()
 		   || (std::cerr << state << move << "\n", 0));
     stat.add(found.getLogProb());

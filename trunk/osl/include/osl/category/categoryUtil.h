@@ -115,6 +115,7 @@ namespace osl
       {
 	MoveVector moves;
 	Category::generate(env, moves);
+	assert(isValidAll(*env.state,moves));
 	// 玉が逃げる手は作る時は全部作らないと探索がうまく動かない
 	// かつ 駒損をする手も相手が取る深さを残す必要
 	const int limit = (Category::isKingEscape 

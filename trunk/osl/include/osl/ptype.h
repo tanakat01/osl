@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <cassert>
 #include <iosfwd>
+#include <boost/static_assert.hpp>
 
 namespace osl{
 
@@ -410,18 +411,27 @@ namespace osl{
   
   template<Ptype T,Player P>
   struct PtypePlayerTraits{
-    static inline bool canDropToCheck(Position pos,Int2Type<false>){ return true; }
-    static inline bool canDropToCheck(Position pos,Int2Type<true>){
+    static inline bool canDropTo(Position pos,Int2Type<false>){
+#if 0
+      /**
+       * 将来的には生かしたい
+       */
+     BOOST_STATIC_ASSERT(0);
+#endif
+      assert(0);
+      return false;
+    }
+    static inline bool canDropTo(Position pos,Int2Type<true>){
       if(PtypeTraits<T>::dropBlackFromY == 1)
 	return true; 
       else if(P==BLACK){
-	return pos>=newPosition(1,PtypeTraits<T>::dropBlackFromY);
+	return getY(pos)>=PtypeTraits<T>::dropBlackFromY;
       }
       else
-	return pos<=newPosition(9,10-PtypeTraits<T>::dropBlackFromY);
+	return getY(pos)<=reverseY(PtypeTraits<T>::dropBlackFromY);
     }
     static inline bool canDropTo(Position pos){
-      return canDropToCheck(pos,Int2Type<PtypeTraits<T>::isBasic>());
+      return canDropTo(pos,Int2Type<PtypeTraits<T>::isBasic>());
     }
   };
   
@@ -562,10 +572,10 @@ namespace osl{
     CArray<int, PTYPE_SIZE> indexMins;
     CArray<int, PTYPE_SIZE> indexLimits;
 
-    CArray2d<Position, 2, PTYPE_SIZE> canDropLimit;
+    CArray2d<int, 2, PTYPE_SIZE> canDropLimit;
     // これらの2次元配列は2^nにそろえておいた方が速い．
-    CArray2d<EffectContent,PTYPEO_SIZE,(8*BOARD_WIDTH+8)*2+1> effectTable;
-    CArray2d<EffectContent,PTYPEO_SIZE,(8*BOARD_WIDTH+8)*2+1> effectTableNotLongU;
+    CArray2d<EffectContent,PTYPEO_SIZE,OFFSET32_SIZE> effectTable;
+    CArray2d<EffectContent,PTYPEO_SIZE,OFFSET32_SIZE> effectTableNotLongU;
     CArray2d<unsigned int, 2, SHORT_DIRECTION_SIZE> shortMoveMask;
     
     template<Ptype T> void initPtypeSub(Int2Type<false> isBasic);
@@ -616,17 +626,27 @@ namespace osl{
       if(p==BLACK){return KingTraits<BLACK>::index;}
       else{return KingTraits<WHITE>::index; }
     }
-    /** ptypeo が，自分から offset のところに効きを持つか? */
-    EffectContent getEffect(PtypeO ptypeo,Offset offset) const{
-      assert(PTYPEO_MIN<=ptypeo && ptypeo<=PTYPEO_MAX);
-      assert((onBoardMin()-onBoardMax())<=offset && offset<=(onBoardMax()-onBoardMin()));
-      return effectTable[ptypeo-PTYPEO_MIN][offset-(onBoardMin()-onBoardMax())];
+    /** 
+     * fromにいるptypeoがtoに利きを持つか?
+     * @param ptypeo - 駒の種類
+     * @param from - 駒の位置
+     * @param to - 利きをチェックするマスの位置
+     */
+    EffectContent getEffect(PtypeO ptypeo,Position from, Position to) const{
+      assert(isOnBoard(from) && isOnBoard(to));
+      return getEffect(ptypeo,positionDiff(to,from));
     }
-    /** ptypeo が，自分から offset のところに効きを持つか? U除く */
-    EffectContent getEffectNotLongU(PtypeO ptypeo,Offset offset) const{
+    EffectContent getEffect(PtypeO ptypeo,Offset32 offset32) const{
       assert(PTYPEO_MIN<=ptypeo && ptypeo<=PTYPEO_MAX);
-      assert((onBoardMin()-onBoardMax())<=offset && offset<=(onBoardMax()-onBoardMin()));
-      return effectTableNotLongU[ptypeo-PTYPEO_MIN][offset-(onBoardMin()-onBoardMax())];
+      return effectTable[ptypeo-PTYPEO_MIN][offset32-OFFSET32_MIN];
+    }
+
+    /** ptypeo が，自分から offset のところに効きを持つか? U除く */
+    EffectContent getEffectNotLongU(PtypeO ptypeo, Position from, Position to) const{
+      assert(PTYPEO_MIN<=ptypeo && ptypeo<=PTYPEO_MAX);
+      assert(isOnBoard(from) && isOnBoard(to));
+      Offset32 offset32=positionDiff(to,from);
+      return effectTableNotLongU[ptypeo-PTYPEO_MIN][offset32-OFFSET32_MIN];
     }
   };
   
@@ -636,11 +656,11 @@ namespace osl{
   static inline bool canDropTo(Ptype ptype,Position pos);
   template<>
   static inline bool canDropTo<BLACK>(Ptype ptype,Position pos){
-    return static_cast<int>(pos)>=ptypeTable.getCanDropLimit(BLACK,ptype);
+    return getY(pos)>=ptypeTable.getCanDropLimit(BLACK,ptype);
   }
   template<>
   static inline bool canDropTo<WHITE>(Ptype ptype,Position pos){
-    return static_cast<int>(pos)<=ptypeTable.getCanDropLimit(WHITE,ptype);
+    return getY(pos)<=ptypeTable.getCanDropLimit(WHITE,ptype);
   }
 
   inline bool canDropTo(Player pl,Ptype ptype,Position pos)

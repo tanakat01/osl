@@ -23,6 +23,46 @@ namespace osl{
     DirectionTraits<static_cast<Direction>(16)>::blackOffset,
     DirectionTraits<static_cast<Direction>(17)>::blackOffset
   } };
+  const CArray<int,DIRECTION_SIZE> DirectionTable::dxs = { {
+    DirectionTraits<static_cast<Direction>(0)>::blackDx,
+    DirectionTraits<static_cast<Direction>(1)>::blackDx,
+    DirectionTraits<static_cast<Direction>(2)>::blackDx,
+    DirectionTraits<static_cast<Direction>(3)>::blackDx,
+    DirectionTraits<static_cast<Direction>(4)>::blackDx,
+    DirectionTraits<static_cast<Direction>(5)>::blackDx,
+    DirectionTraits<static_cast<Direction>(6)>::blackDx,
+    DirectionTraits<static_cast<Direction>(7)>::blackDx,
+    DirectionTraits<static_cast<Direction>(8)>::blackDx,
+    DirectionTraits<static_cast<Direction>(9)>::blackDx,
+    DirectionTraits<static_cast<Direction>(10)>::blackDx,
+    DirectionTraits<static_cast<Direction>(11)>::blackDx,
+    DirectionTraits<static_cast<Direction>(12)>::blackDx,
+    DirectionTraits<static_cast<Direction>(13)>::blackDx,
+    DirectionTraits<static_cast<Direction>(14)>::blackDx,
+    DirectionTraits<static_cast<Direction>(15)>::blackDx,
+    DirectionTraits<static_cast<Direction>(16)>::blackDx,
+    DirectionTraits<static_cast<Direction>(17)>::blackDx
+  } };
+  const CArray<int,DIRECTION_SIZE> DirectionTable::dys = { {
+    DirectionTraits<static_cast<Direction>(0)>::blackDy,
+    DirectionTraits<static_cast<Direction>(1)>::blackDy,
+    DirectionTraits<static_cast<Direction>(2)>::blackDy,
+    DirectionTraits<static_cast<Direction>(3)>::blackDy,
+    DirectionTraits<static_cast<Direction>(4)>::blackDy,
+    DirectionTraits<static_cast<Direction>(5)>::blackDy,
+    DirectionTraits<static_cast<Direction>(6)>::blackDy,
+    DirectionTraits<static_cast<Direction>(7)>::blackDy,
+    DirectionTraits<static_cast<Direction>(8)>::blackDy,
+    DirectionTraits<static_cast<Direction>(9)>::blackDy,
+    DirectionTraits<static_cast<Direction>(10)>::blackDy,
+    DirectionTraits<static_cast<Direction>(11)>::blackDy,
+    DirectionTraits<static_cast<Direction>(12)>::blackDy,
+    DirectionTraits<static_cast<Direction>(13)>::blackDy,
+    DirectionTraits<static_cast<Direction>(14)>::blackDy,
+    DirectionTraits<static_cast<Direction>(15)>::blackDy,
+    DirectionTraits<static_cast<Direction>(16)>::blackDy,
+    DirectionTraits<static_cast<Direction>(17)>::blackDy
+  } };
 
   DirectionTable directionTable;
 
@@ -33,46 +73,45 @@ namespace osl{
     };
     return os << names[static_cast<int>(d)];
   }
-}
 
-void osl::DirectionTable::setDirections(Offset offset,Direction dir){
-  Offset offset1=offset;
-  for(int i=1;i<=8;i++){
-    assert(-((8*BOARD_WIDTH)+8)<=offset1 && offset1<=8*BOARD_WIDTH+8);
-    directions[static_cast<int>(offset1)+8*BOARD_WIDTH+8]=dir;
-    shortOffsets[static_cast<int>(offset1)+8*BOARD_WIDTH+8]=offset;
-    shortOffsetsNotKnight[static_cast<int>(offset1)+8*BOARD_WIDTH+8]=offset;
-    offset1+=offset;
+  template<Direction Dir>
+  void DirectionTable::setDirections(){
+    Offset offset=newOffset(DirectionTraits<Dir>::blackDx,
+			    DirectionTraits<Dir>::blackDy);
+    for(int i=1;i<=8;i++){
+      int dx=i*DirectionTraits<Dir>::blackDx;
+      int dy=i*DirectionTraits<Dir>::blackDy;
+      Offset32 offset32=newOffset32(dx,dy);
+      directions[offset32-OFFSET32_MIN]=Dir;
+      shortOffsets[offset32-OFFSET32_MIN]=offset;
+      shortOffsetsNotKnight[offset32-OFFSET32_MIN]=offset;
+    }
   }
-}
-void osl::DirectionTable::init(){
-#if 0
-    std::fill(directions.begin(),directions.end(),static_cast<Direction>(0));
-    std::fill(shortOffsetsNotKnight.begin(),shortOffsetsNotKnight.end(),OFFSET_ZERO);
-#endif
+  template<Direction Dir>
+  void DirectionTable::setKnightDirections(){
+    int dx=DirectionTraits<Dir>::blackDx;
+    int dy=DirectionTraits<Dir>::blackDy;
+    Offset32 offset32=newOffset32(dx,dy);
+    Offset offset=newOffset(dx,dy);
+    shortOffsets[offset32-OFFSET32_MIN]=offset;
+    shortOffsets[-offset32-OFFSET32_MIN]= -offset;
+  }
+  void DirectionTable::init(){
     directions.clear();
     shortOffsetsNotKnight.clear();
 
-    setDirections(DirectionTraitsGen<LONG_UL>::blackOffset,LONG_UL);
-    setDirections(DirectionTraitsGen<LONG_U>::blackOffset,LONG_U);
-    setDirections(DirectionTraitsGen<LONG_UR>::blackOffset,LONG_UR);
-    setDirections(DirectionTraitsGen<LONG_L>::blackOffset,LONG_L);
-    setDirections(DirectionTraitsGen<LONG_R>::blackOffset,LONG_R);
-    setDirections(DirectionTraitsGen<LONG_DL>::blackOffset,LONG_DL);
-    setDirections(DirectionTraitsGen<LONG_D>::blackOffset,LONG_D);
-    setDirections(DirectionTraitsGen<LONG_DR>::blackOffset,LONG_DR);
-    {
-      Offset offset=DirectionTraitsGen<UUL>::blackOffset;
-      shortOffsets[static_cast<int>(offset)+8*BOARD_WIDTH+8]=offset;
-      shortOffsets[static_cast<int>(-offset)+8*BOARD_WIDTH+8]= -offset;
-    }
-    {
-      Offset offset=DirectionTraitsGen<UUR>::blackOffset;
-      shortOffsets[static_cast<int>(offset)+8*BOARD_WIDTH+8]=offset;
-      shortOffsets[static_cast<int>(-offset)+8*BOARD_WIDTH+8]= -offset;
-    }
-}
-osl::DirectionTable::DirectionTable(){
+    setDirections<LONG_UL>();
+    setDirections<LONG_U>();
+    setDirections<LONG_UR>();
+    setDirections<LONG_L>();
+    setDirections<LONG_R>();
+    setDirections<LONG_DL>();
+    setDirections<LONG_D>();
+    setDirections<LONG_DR>();
+    setKnightDirections<UUL>();
+    setKnightDirections<UUR>();
+  }
+  DirectionTable::DirectionTable(){
     init();
+  }
 }
-

@@ -9,40 +9,11 @@
 namespace osl 
 {
 
-  class SignatureOffsetTable{
-    const CArray<int,POSITION_SIZE> positionToOffset;
-  public:
-    static inline int pos2offset(Position pos){
-#if 0
-      int x=getX(pos);
-      int y=getY(pos);
-      return (x+1)*32+y+6;
-#else
-      /* sokudo keisoku no tameno uso code */
-      return static_cast<int>(pos)+(static_cast<int>(pos)&0xf0);
-#endif
-    }
-    explicit SignatureOffsetTable(){
-      for(int i=0;i<256;i++){
-	Position pos=static_cast<Position>(i);
-	if(isOnBoard(pos)){
-	  const_cast<CArray<int,POSITION_SIZE>&>(positionToOffset)[i]=pos2offset(pos);
-	}
-	else const_cast<CArray<int,POSITION_SIZE>&>(positionToOffset)[i]=0;
-      }
-    }
-    int getOffset(Position pos) const{
-      assert(isOnBoard(pos));
-      return positionToOffset[static_cast<int>(pos)];
-    }
-  };
-
-  extern SignatureOffsetTable signatureOffsetTable;
   /**
    *
    */
   class SignatureTable{
-    CArray<MoveSignature,32*(9+4)> signatures;
+    CArray<MoveSignature,16*(9+4)> signatures;
   public:
     template<typename State>
     SignatureTable(State& state){
@@ -55,18 +26,10 @@ namespace osl
 	}
     }
     MoveSignature get(Position pos) const{
-#if 0
-      return signatures[signatureOffsetTable.getOffset(pos)];
-#else
-      return signatures[SignatureOffsetTable::pos2offset(pos)];
-#endif
+      return signatures[pos];
     }
     void set(Position pos,MoveSignature signature){ 
-#if 0
-      signatures[signatureOffsetTable.getOffset(pos)]=signature;
-#else
-      signatures[SignatureOffsetTable::pos2offset(pos)]=signature;
-#endif
+      signatures[pos]=signature;
     }
   };
 

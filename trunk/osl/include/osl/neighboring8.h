@@ -32,10 +32,10 @@ namespace osl
 	|| hasEffectFromTo(state, ptypeo, from, target, D)
 	|| hasEffectFromTo(state, ptypeo, from, target, DR);
     }
-    static bool isNeighboring8(Offset offset)
+    static bool isNeighboring8(Position from,Position to)
     {
-      return (offset != 0) 
-	&& (offset == directionTable.getShortOffsetNotKnight(offset));
+      return (from != to)
+	&& (to == from+directionTable.getShortOffsetNotKnight(positionDiff(to,from)));
     }
   };
 

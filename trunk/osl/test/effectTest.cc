@@ -6,13 +6,8 @@
 #  include "osl/numEffectState.h"
 typedef osl::NumEffectState state_t;
 #else
-#  if 1
-#    include "osl/nullBoardEffect.h"
-typedef osl::NullBoardEffect<osl::BitSimpleState> state_t;
-#  else
-#    include "osl/rotBitmapEffect.h"
-typedef osl::RotBitmapEffect<osl::BitSimpleState> state_t;
-#  endif
+#    include "osl/simpleBoard.h"
+typedef osl::SimpleBoard state_t;
 #endif
 
 #include "osl/pieceVector.h"
@@ -37,6 +32,7 @@ class effectTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testForeachEffect );
   CPPUNIT_TEST( testForeachEffectPtype );
   CPPUNIT_TEST( testForeachEffectNotBy );
+  CPPUNIT_TEST( testForeachEffectOfPiece );
   CPPUNIT_TEST( testForSortedEffect );
   /*
    * hasEffect·Ï
@@ -62,6 +58,7 @@ class effectTest : public CppUnit::TestFixture {
   void testForeachEffect();
   void testForeachEffectPtype();
   void testForeachEffectNotBy();
+  void testForeachEffectOfPiece();
   void testForSortedEffect();
 
   void testHasEffectBy();
@@ -187,6 +184,38 @@ void effectTest::testForeachEffectNotBy(){
     CPPUNIT_ASSERT(myPieces.isMember(eState.getPieceAt(newPosition(3,8))));
     CPPUNIT_ASSERT(!myPieces.isMember(eState.getPieceAt(newPosition(2,8))));
   }
+}
+
+void effectTest::testForeachEffectOfPiece(){
+  BitSimpleState state1(CsaString(
+"P1+NY * +TO *  *  * -OU-KE-KY\n"
+"P2 *  *  *  *  * -GI-KI *  * \n"
+"P3 * +RY *  * +UM * -KI-FU-FU\n"
+"P4 *  * +FU-FU *  * -FU *  * \n"
+"P5 *  * -KE * +FU * +KY+FU * \n"
+"P6-KE *  * +FU+GI-FU *  * +FU\n"
+"P7 *  * -UM *  *  *  *  *  * \n"
+"P8 *  *  *  *  *  *  *  *  * \n"
+"P9 * +OU * -GI *  *  *  * -NG\n"
+"P+00FU\n"
+"P+00FU\n"
+"P+00FU\n"
+"P+00FU\n"
+"P+00FU\n"
+"P+00FU\n"
+"P+00FU\n"
+"P+00KE\n"
+"P+00KI\n"
+"P-00KI\n"
+"P-00KY\n"
+"P+00HI\n"
+"+\n"
+).getInitialState());
+  state_t neState(state);
+  PieceVector myPieces;
+  StorePieceVector myPiecesStore(&myPieces);
+  neState.template forEachEffectOfPiece<StorePieceVector>(neState.getPieceAt(newPosition(3,5)),myPiecesStore);
+  CPPUNIT_ASSERT(!myPieces.isMember(eState.getPieceAt(newPosition(1,3))));
 }
 
 void effectTest::testForSortedEffect(){
