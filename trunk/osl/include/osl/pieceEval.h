@@ -330,7 +330,7 @@ namespace osl
      * 実現確率探索用取り返し値
      * 
      * 現在の局面の評価値と move 後の局面の差分(Pが得する場合が正とな
-     * るよう符合を補正)を返す．
+     * るよう符号を補正)を返す．
      */
     template<Player P,class State>
     static int computeDiffAfterMoveForRP(const State& state,Move move)
