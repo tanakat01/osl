@@ -10,15 +10,38 @@ class PawnDropCheckmateTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(PawnDropCheckmateTest);
   CPPUNIT_TEST(testOne);
+  CPPUNIT_TEST(testBlock);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testOne();
+  void testBlock();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PawnDropCheckmateTest);
 
 using namespace osl;
 using namespace osl::move_classifier;
+
+void PawnDropCheckmateTest::testBlock()
+{
+  const char *problem = 
+    "P1-KY *  * -OU * +KA *  * -KY\n"
+    "P2 * +GI *  * +HI * -KI *  * \n"
+    "P3 *  * -KE * -FU *  *  *  * \n"
+    "P4-FU *  * -KE-GI * -FU * -FU\n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6+FU+FU+KI-FU *  * +FU * +FU\n"
+    "P7 *  * +KE *  *  *  *  *  * \n"
+    "P8 * +OU+GI *  *  *  *  *  * \n"
+    "P9+KY *  *  *  *  *  * +KE+KY\n"
+    "P+00FU\n"
+    "P-00AL\n"
+    "+\n";
+  NumEffectState state((CsaString(problem).getInitialState()));
+  // 62 に歩を打っても飛車の利きが消えるため打歩詰ではない
+  CPPUNIT_ASSERT((! PawnDropCheckmate<BLACK>::
+		  isMember(state, PAWN, OFFBOARD, newPosition(6,2))));
+}
 
 void PawnDropCheckmateTest::testOne()
 {
