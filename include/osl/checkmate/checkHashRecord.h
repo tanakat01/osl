@@ -19,7 +19,7 @@
 /**
  * 内部ノードの再展開抑制のための大きめの閾値 (Kishimoto2003?)
  */
-#define CHECK_EXTRA_LIMIT
+// #define CHECK_EXTRA_LIMIT
 
 /**
  * サイクル対策 (Kishimoto2003)
