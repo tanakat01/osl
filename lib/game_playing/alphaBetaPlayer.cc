@@ -3,12 +3,10 @@
 #include "osl/game_playing/alphaBetaPlayer.h"
 #include "osl/game_playing/searchPlayer.tcc"
 #include "osl/search/alphaBeta.h"
-#include "osl/search/alphaBeta.tcc"
-#include "osl/search/nullWindowSearch.tcc"
 #include "osl/search/simpleHashTable.h"
 #include "osl/eval/ppair/piecePairPieceEval.h"
-#include "osl/eval/pieceEval.h"
 #include "osl/eval/progressEval.h"
+#include "osl/eval/pieceEval.h"
 #include "osl/category/standardMoveGenerator.h"
 
 /* ------------------------------------------------------------------------- */

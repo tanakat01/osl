@@ -1,6 +1,8 @@
 #include "osl/search/alphaBeta.h"
-#include "osl/search/nullWindowSearch.tcc"
+#include "osl/search/nullWindowSearch.h"
+#include "osl/search/nullWindowSearchPolicy.h"
 #include "osl/search/simpleHashRecord.h"
+#include "osl/record/csa.h"
 #include <iostream>
 
 #ifndef _ALPHABETA_TCC

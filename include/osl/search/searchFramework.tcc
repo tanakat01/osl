@@ -8,6 +8,7 @@
 #include "osl/search/shouldPromoteCut.h"
 #include "osl/search/searchMoveVector.h"
 #include "osl/search/dominanceCheck.h"
+#include "osl/search/simpleHashTable.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/category/categoryListUtil.h"

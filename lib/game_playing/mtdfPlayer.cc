@@ -3,8 +3,6 @@
 #include "osl/game_playing/mtdfPlayer.h"
 #include "osl/game_playing/searchPlayer.tcc"
 #include "osl/search/mtdf.h"
-#include "osl/search/mtdf.tcc"
-#include "osl/search/nullWindowSearch.tcc"
 #include "osl/search/simpleHashTable.h"
 #include "osl/eval/ppair/piecePairPieceEval.h"
 #include "osl/eval/progressEval.h"
