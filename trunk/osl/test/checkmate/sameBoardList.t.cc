@@ -76,14 +76,6 @@ void SameBoardListTest::testAllocateBlack()
   CPPUNIT_ASSERT_EQUAL(3u, getProof(record2->proofDisProof));
   CPPUNIT_ASSERT_EQUAL(1u, getDisProof(record2->proofDisProof));
 
-  CPPUNIT_ASSERT(! record2->moreProvableStates.empty());
-  CPPUNIT_ASSERT(record2->lessProvableStates.empty());
-  CPPUNIT_ASSERT_EQUAL(record, *record2->moreProvableStates.begin());
-
-  CPPUNIT_ASSERT(record->moreProvableStates.empty());
-  CPPUNIT_ASSERT(! record->lessProvableStates.empty());
-  CPPUNIT_ASSERT_EQUAL(record2, *record->lessProvableStates.begin());
-  
 
   SimpleState state3=CsaString( // 後手の歩が1枚少ない
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
@@ -108,36 +100,21 @@ void SameBoardListTest::testAllocateBlack()
   CPPUNIT_ASSERT_EQUAL(5u, getDisProof(record3->proofDisProof));
   CPPUNIT_ASSERT_EQUAL(3u, counter);
 
-  CPPUNIT_ASSERT(record3->moreProvableStates.empty());
-  CPPUNIT_ASSERT(! record3->lessProvableStates.empty());
-  CPPUNIT_ASSERT(std::find(record3->lessProvableStates.begin(), 
-			   record3->lessProvableStates.end(),
-			   record) != record3->lessProvableStates.end());
-  CPPUNIT_ASSERT(std::find(record3->lessProvableStates.begin(), 
-			   record3->lessProvableStates.end(),
-			   record2) != record3->lessProvableStates.end());
-  CPPUNIT_ASSERT(std::find(record2->moreProvableStates.begin(), 
-			   record2->moreProvableStates.end(),
-			   record3) != record2->moreProvableStates.end());
-  CPPUNIT_ASSERT(std::find(record->moreProvableStates.begin(), 
-			   record->moreProvableStates.end(),
-			   record3) != record->moreProvableStates.end());
-
   // propagate test
 
-  record3->propagateCheckMate<true>(CheckMate);
+  record3->propagateCheckMate<BLACK>(CheckMate);
   CPPUNIT_ASSERT_EQUAL(CheckMate, record3->proofDisProof);
   CPPUNIT_ASSERT(record2->proofDisProof != CheckMate);
   CPPUNIT_ASSERT(record->proofDisProof != CheckMate);
   
-  record2->propagateCheckMate<true>(CheckMate);
+  record2->propagateCheckMate<BLACK>(CheckMate);
   CPPUNIT_ASSERT_EQUAL(CheckMate, record2->proofDisProof);
   CPPUNIT_ASSERT_EQUAL(CheckMate, record->proofDisProof);
 
   record->proofDisProof = record2->proofDisProof = record3->proofDisProof
     = normalPdp;
   
-  record->propagateCheckMate<true>(CheckMate);
+  record->propagateCheckMate<BLACK>(CheckMate);
   CPPUNIT_ASSERT_EQUAL(CheckMate, record->proofDisProof);
   CPPUNIT_ASSERT_EQUAL(normalPdp, record2->proofDisProof);
   CPPUNIT_ASSERT_EQUAL(CheckMate, record3->proofDisProof);
@@ -145,7 +122,7 @@ void SameBoardListTest::testAllocateBlack()
   record->proofDisProof = record2->proofDisProof = record3->proofDisProof
     = normalPdp;
 
-  record->propagateNoCheckMate<true>(NoCheckMate);
+  record->propagateNoCheckMate<BLACK>(NoCheckMate);
   CPPUNIT_ASSERT_EQUAL(NoCheckMate, record->proofDisProof);
   CPPUNIT_ASSERT_EQUAL(NoCheckMate, record2->proofDisProof);
   CPPUNIT_ASSERT_EQUAL(normalPdp, record3->proofDisProof);
@@ -203,14 +180,6 @@ void SameBoardListTest::testAllocateWhite()
   CPPUNIT_ASSERT_EQUAL(5u, getDisProof(record2->proofDisProof));
   CPPUNIT_ASSERT_EQUAL(2u, counter);
 
-  CPPUNIT_ASSERT(record2->moreProvableStates.empty());
-  CPPUNIT_ASSERT(! record2->lessProvableStates.empty());
-  CPPUNIT_ASSERT_EQUAL(record, *record2->lessProvableStates.begin());
-
-  CPPUNIT_ASSERT(! record->moreProvableStates.empty());
-  CPPUNIT_ASSERT(record->lessProvableStates.empty());
-  CPPUNIT_ASSERT_EQUAL(record2, *record->moreProvableStates.begin());
-
   SimpleState state3=CsaString( // 後手の歩が1枚少ない
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
@@ -234,36 +203,20 @@ void SameBoardListTest::testAllocateWhite()
   CPPUNIT_ASSERT_EQUAL(1u, getDisProof(record3->proofDisProof));
   CPPUNIT_ASSERT_EQUAL(3u, counter);
 
-  CPPUNIT_ASSERT(! record3->moreProvableStates.empty());
-  CPPUNIT_ASSERT(record3->lessProvableStates.empty());
-  CPPUNIT_ASSERT(std::find(record3->moreProvableStates.begin(), 
-			   record3->moreProvableStates.end(),
-			   record) != record3->moreProvableStates.end());
-  CPPUNIT_ASSERT(std::find(record3->moreProvableStates.begin(), 
-			   record3->moreProvableStates.end(),
-			   record2) != record3->moreProvableStates.end());
-  CPPUNIT_ASSERT(std::find(record2->lessProvableStates.begin(), 
-			   record2->lessProvableStates.end(),
-			   record3) != record2->lessProvableStates.end());
-  CPPUNIT_ASSERT(std::find(record->lessProvableStates.begin(), 
-			   record->lessProvableStates.end(),
-			   record3) != record->lessProvableStates.end());
-
   // propagate test
-
-  record2->propagateCheckMate<true>(CheckMate);
+  record2->propagateCheckMate<WHITE>(CheckMate);
   CPPUNIT_ASSERT_EQUAL(CheckMate, record2->proofDisProof);
   CPPUNIT_ASSERT(record3->proofDisProof != CheckMate);
   CPPUNIT_ASSERT(record->proofDisProof != CheckMate);
   
-  record3->propagateCheckMate<true>(CheckMate);
+  record3->propagateCheckMate<WHITE>(CheckMate);
   CPPUNIT_ASSERT_EQUAL(CheckMate, record3->proofDisProof);
   CPPUNIT_ASSERT_EQUAL(CheckMate, record->proofDisProof);
 
   record->proofDisProof = record2->proofDisProof = record3->proofDisProof
     = normalPdp;
   
-  record->propagateCheckMate<true>(CheckMate);
+  record->propagateCheckMate<WHITE>(CheckMate);
   CPPUNIT_ASSERT_EQUAL(CheckMate, record->proofDisProof);
   CPPUNIT_ASSERT_EQUAL(CheckMate, record2->proofDisProof);
   CPPUNIT_ASSERT_EQUAL(normalPdp, record3->proofDisProof);
@@ -271,7 +224,7 @@ void SameBoardListTest::testAllocateWhite()
   record->proofDisProof = record2->proofDisProof = record3->proofDisProof
     = normalPdp;
 
-  record->propagateNoCheckMate<true>(NoCheckMate);
+  record->propagateNoCheckMate<WHITE>(NoCheckMate);
   CPPUNIT_ASSERT_EQUAL(NoCheckMate, record->proofDisProof);
   CPPUNIT_ASSERT_EQUAL(normalPdp, record2->proofDisProof);
   CPPUNIT_ASSERT_EQUAL(NoCheckMate, record3->proofDisProof);
