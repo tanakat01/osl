@@ -5,6 +5,10 @@
 #include "osl/checkmate/dominanceTable.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/checkMateRecorder.h"
+#include "osl/checkmate/libertyEstimator.h"
+#include "osl/checkmate/nullEstimator.h"
+#include "osl/checkmate/pieceCost.h"
+#include "osl/checkmate/nullCost.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csa.h"
 #include "osl/hashEffectState.h"
@@ -19,14 +23,16 @@
 #include <unistd.h>
 
 using namespace osl;
+using namespace osl::checkmate;
 using record::ICsaRecordStream;
 void usage(const char *prog)
 {
   using namespace std;
-  cerr << "Usage: " << prog << " [-vpEOt] [-l nodelimit] [-L loglimit] [-o tree-output-filename] [-d logdepth] [-A depth(>0)] [-a depth(>0)] csa-filenames "
+  cerr << "Usage: " << prog << " [-vpPEOt] [-l nodelimit] [-L loglimit] [-o tree-output-filename] [-d logdepth] [-A depth(>0)] [-a depth(>0)] csa-filenames "
        << endl
        << "-v show result\n"
        << "-p show proof tree\n"
+       << "-P (plain) don't use heuristics\n"
        << "-A depth  show all tree (expanding solved branch)\n"
        << "-a depth  show tree\n"
        << "-E show filnames that are solved and found to be 'escape'\n"
@@ -48,10 +54,11 @@ bool useDominanceRelation = false;
 int numCheckMate=0, numEscape=0, numUnkown=0;
 bool useOutlineFormat = false;
 size_t logThreshold = 0;
+bool useHeuristics = true;
 
 std::ostream *treeOut = 0;
 
-template <class Table>
+template <class Table, class H, class Cost>
 void search(const char *filename);
 
 int main(int argc, char **argv)
@@ -65,7 +72,7 @@ int main(int argc, char **argv)
   boost::scoped_ptr<std::ofstream> fs;
     
   char c;
-  while ((c = getopt(argc, argv, "A:a:Dd:EL:l:Oo:ptvh")) != EOF)
+  while ((c = getopt(argc, argv, "A:a:Dd:EL:l:Oo:Pptvh")) != EOF)
   {
     switch(c)
     {
@@ -93,6 +100,8 @@ int main(int argc, char **argv)
     case 'o':	fs.reset(new std::ofstream(optarg));
       treeOut = &*fs;
       break;
+    case 'P':	useHeuristics = false;
+      break;
     case 'p':	showProofTree = true;
       break;
     case 't':	forceAttack = true;
@@ -115,9 +124,19 @@ int main(int argc, char **argv)
       if (verbose)
 	std::cerr << "\nsolving " << argv[i] << "\n";
       if (useDominanceRelation)
-	search<checkmate::DominanceTable>(argv[i]);
+      {
+	if (useHeuristics)
+	  search<DominanceTable,LibertyEstimator,PieceCost>(argv[i]);
+	else
+	  search<DominanceTable,NullEstimator,NullCost>(argv[i]);
+      }
       else
-	search<checkmate::SimpleCheckHashTable>(argv[i]);
+      {
+	if (useHeuristics)
+	  search<SimpleCheckHashTable,LibertyEstimator,PieceCost>(argv[i]);
+	else
+	  search<SimpleCheckHashTable,NullEstimator,NullCost>(argv[i]);
+      }
       totalCycles = 0;
     }
     std::cerr << "check " << numCheckMate << " escape " << numEscape
@@ -268,11 +287,11 @@ void testWinOrLose(const char *curFilename,
   }
 }
 
-template <class Table>
+template <class Table, class H, class Cost>
 void search(const char *filename)
 {
   std::ifstream is(filename);
-  typedef DualCheckMateSearcher<HashEffectState, Table> searcher_t;
+  typedef DualCheckMateSearcher<HashEffectState, Table, H, Cost> searcher_t;
   searcher_t searcher(20000000, verbose);
 
   SimpleState state;

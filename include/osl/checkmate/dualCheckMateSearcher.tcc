@@ -7,8 +7,8 @@
 #include <iostream>
 #include <iomanip>
 
-template <class State, class Table>
-osl::checkmate::DualCheckMateSearcher<State,Table>::
+template <class State,class Table,class HEstimator,class CostEstimator>
+osl::checkmate::DualCheckMateSearcher<State,Table,HEstimator,CostEstimator>::
 DualCheckMateSearcher(size_t totalNodeCount, bool verboseDestructor)
   : tableBlack(BLACK), tableWhite(WHITE),
     checkmateBlack(BLACK, tableBlack,totalNodeCount,verboseDestructor), 
@@ -20,8 +20,8 @@ DualCheckMateSearcher(size_t totalNodeCount, bool verboseDestructor)
     proofBySearch(0), unknownBySearch(0), disProofBySearch(0)
 {
 }
-template <class State, class Table>
-osl::checkmate::DualCheckMateSearcher<State,Table>::
+template <class State,class Table,class HEstimator,class CostEstimator>
+osl::checkmate::DualCheckMateSearcher<State,Table,HEstimator,CostEstimator>::
 ~DualCheckMateSearcher()
 {
   if (checkmateBlack.verbose() && (blackOracles.size() > 1))
@@ -38,8 +38,8 @@ osl::checkmate::DualCheckMateSearcher<State,Table>::
   }
 }
 
-template <class State, class Table>
-bool osl::checkmate::DualCheckMateSearcher<State,Table>::
+template <class State,class Table,class HEstimator,class CostEstimator>
+bool osl::checkmate::DualCheckMateSearcher<State,Table,HEstimator,CostEstimator>::
 isWinningStateSlow(int nodeLimit, State& state, const PathEncoding& path,
 		   Move& bestMove)
 {
@@ -49,8 +49,8 @@ isWinningStateSlow(int nodeLimit, State& state, const PathEncoding& path,
     return isWinningState<WHITE>(nodeLimit, state, path, bestMove);
 }
 
-template <class State, class Table>
-bool osl::checkmate::DualCheckMateSearcher<State,Table>::
+template <class State,class Table,class HEstimator,class CostEstimator>
+bool osl::checkmate::DualCheckMateSearcher<State,Table,HEstimator,CostEstimator>::
 isLosingStateSlow(int nodeLimit, State& state, const PathEncoding& path,
 		  Move lastMove)
 {
