@@ -84,13 +84,13 @@ namespace osl{
   template <class State>
   struct ApplyDoUndoPutMove;
 
-  template<class State,class HashT>
+  template<class State>
   class HashState : public State{
   public:
     /** 継承したクラスから hash を実装した先祖を取り出すために使用する */
     typedef HashState hash_state_t;
   private:
-    HashT hash;
+    HashKey hash;
     friend bool operator==(const HashState& s1,
 			   const HashState& s2){
       if(s1.hash != s2.hash) return false;
@@ -101,11 +101,11 @@ namespace osl{
     friend class ApplyDoUndoCaptureMove<HashState>;
     friend class ApplyDoUndoPutMove<HashState>;
   public:
-    typedef HashT HashType;
+    typedef HashKey HashType;
     typedef State base_t;
     
     explicit HashState(State const& state) :State(state){
-      hash=HashT::calcHash(*this);
+      hash=HashKey::calcHash(*this);
     }
     virtual ~HashState(){}
   private:
@@ -185,7 +185,7 @@ namespace osl{
     }
     void doMove(Move move){ doMoveFun(*this,move); }
     void undoMove(Move move){ undoMoveFun(*this,move);  }
-    HashT const& getHash() const{ return hash;}
+    HashKey const& getHash() const{ return hash;}
     bool isConsistent(bool showError=true) const;
     void print(std::ostream&) const;
   };
@@ -194,10 +194,10 @@ namespace osl{
   /**
    * default 版に比べて hash の再計算をサボっている 
    */
-  template <typename Base, typename HashT>
-  struct ApplyDoUndoSimpleMove<HashState<Base,HashT> >
+  template <typename Base>
+  struct ApplyDoUndoSimpleMove<HashState<Base> >
   {
-    typedef HashState<Base,HashT> state_t;
+    typedef HashState<Base> state_t;
     template <class ActualState, typename F>
     static void doUndoSimpleMove(ActualState& realState,
 				 Position from, Position to, int promoteMask,F func){
@@ -206,7 +206,7 @@ namespace osl{
 #endif
       state_t& s(realState);
       
-      HashT oldHash = s.hash;
+      HashKey oldHash = s.hash;
       s.modifyHashSimpleMove(from, to, promoteMask);
       ApplyDoUndoSimpleMove<Base>::template doUndoSimpleMove<ActualState,F>
 	(realState,from,to,promoteMask,func);
@@ -214,10 +214,10 @@ namespace osl{
     }
   };
 
-  template <class Base, class HashT>
-  struct ApplyDoUndoPutMove<HashState<Base,HashT> >
+  template <class Base>
+  struct ApplyDoUndoPutMove<HashState<Base> >
   {
-    typedef HashState<Base,HashT> state_t;
+    typedef HashState<Base> state_t;
     template <class ActualState, typename F>
     static void doUndoPutMove(ActualState& realState,
 			      Position to, Ptype ptype,F func){
@@ -226,17 +226,17 @@ namespace osl{
 #endif
       state_t& s(realState);
       
-      HashT oldHash = s.hash;
+      HashKey oldHash = s.hash;
       s.modifyHashPutMove(to,ptype);
       ApplyDoUndoPutMove<Base>::template doUndoPutMove<ActualState,F>
 	(realState,to,ptype,func);
       s.hash = oldHash;
     }
   };
-  template <class Base, class HashT>
-  struct ApplyDoUndoCaptureMove<HashState<Base,HashT> >
+  template <class Base>
+  struct ApplyDoUndoCaptureMove<HashState<Base> >
   {
-    typedef HashState<Base,HashT> state_t;
+    typedef HashState<Base> state_t;
     template <class ActualState, typename F>
     static void doUndoCaptureMove(ActualState& realState,
 				  Position from, Position to, Piece p1, int promoteMask, F func){
@@ -245,7 +245,7 @@ namespace osl{
 #endif
       state_t& s(realState);
       
-      HashT oldHash = s.hash;
+      HashKey oldHash = s.hash;
       s.modifyHashCaptureMove(from, to, p1, promoteMask);
       ApplyDoUndoCaptureMove<Base>::template doUndoCaptureMove<ActualState,F>
 	(realState, from, to, p1, promoteMask, func);
@@ -256,10 +256,10 @@ namespace osl{
 
 } // namespace osl
 
-template<class State,class HashT>
-bool osl::HashState<State,HashT>::isConsistent(bool showError) const{
+template<class State>
+bool osl::HashState<State>::isConsistent(bool showError) const{
   if(!State::isConsistent(showError)) return false;
-  if(hash != HashT::calcHash(*this)){
+  if(hash != HashKey::calcHash(*this)){
     if(showError) 
 	std::cerr << "hash missmatch" << std::endl;
     return false;
@@ -267,19 +267,19 @@ bool osl::HashState<State,HashT>::isConsistent(bool showError) const{
   return true;
 }
 
-template<class State,class HashT>
-void osl::HashState<State,HashT>::print(std::ostream& os) const {
+template<class State>
+void osl::HashState<State>::print(std::ostream& os) const {
   os << hash << std::endl;
   os<<static_cast<State>(*this);
 }
 
-template<class State,class HashT> inline
-bool operator!=(const osl::HashState<State,HashT>& s1, const osl::HashState<State,HashT>& s2){
+template<class State> inline
+bool operator!=(const osl::HashState<State>& s1, const osl::HashState<State>& s2){
   return !(s1==s2);
 }
 
-template<class State,class HashT>
-std::ostream& operator<<(std::ostream& os,const osl::HashState<State,HashT>& state){
+template<class State>
+std::ostream& operator<<(std::ostream& os,const osl::HashState<State>& state){
   state.print(os);
   return os;
 }

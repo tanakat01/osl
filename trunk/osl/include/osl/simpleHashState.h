@@ -8,7 +8,7 @@
 
 namespace osl
 {
-  typedef HashState<BitSimpleState,HashKey> SimpleHashState;
+  typedef HashState<BitSimpleState> SimpleHashState;
 }
 
 

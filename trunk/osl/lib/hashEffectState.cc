@@ -5,7 +5,7 @@
 namespace osl
 {
   // explicit template instantiation
-  template HashState<NumEffectState,HashKey>;
+  template HashState<NumEffectState>;
 
 }
 
