@@ -43,7 +43,7 @@ namespace osl
        * @return non-zero in case of error (1: not-converged, 2: preconditioner error or others)
        */
       int solve_by_CG(const valarray_t& b, valarray_t& x,
-		      int *iterated=0, double *tol_achieved=0);
+		      int *iterated=0, double *tol_achieved=0, bool verbose=true);
       int solve_by_BiCGSTAB(const valarray_t& b, valarray_t& x,
 			    int *iterated=0, double *tol_achieved=0, bool verbose=true);
       // ACCESSORS
