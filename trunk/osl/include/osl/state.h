@@ -67,10 +67,10 @@ namespace osl{
     void setPawn(Player pl,Position pos){
       setPos(pawnMask[playerToIndex(pl)],pos);
     }
-    PieceMask& getOnBoardMaskRef(Player p){
+    PieceMask& getOnBoardMaskRef(Player p) {
       return onBoardMask[playerToIndex(p)];
     }
-    PieceMask& getOffBoardMaskRef(Player p){
+    PieceMask& getOffBoardMaskRef(Player p) {
       return offBoardMask[playerToIndex(p)];
     }
     PieceMask& getUsedMaskRef() {return usedMask;}
