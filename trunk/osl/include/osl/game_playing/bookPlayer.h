@@ -20,7 +20,7 @@ namespace osl
       ~BookPlayer();
       void pushMove(Move m);
       void popMove();
-      const Move selectBestMove(const GameState&);
+      const Move selectBestMove(const GameState&, int seconds);
     };
 
   } // namespace game_playing

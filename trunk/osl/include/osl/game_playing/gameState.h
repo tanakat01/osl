@@ -11,6 +11,7 @@
 namespace osl
 {
   class SimpleState;
+  class MoveStack;
   namespace game_playing
   {
     /**
@@ -29,6 +30,7 @@ namespace osl
       void popMove();
 
       const HashEffectState& state() const;
+      const MoveStack& moveHistory() const;
       int moves() const;
       int ply() const { return moves() / 2 + 1; }
     };

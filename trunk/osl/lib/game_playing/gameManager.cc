@@ -51,11 +51,13 @@ GameManager::load(const char *csa_filename, bool verbose)
 }
 
 const osl::Move osl::game_playing::
-GameManager::computerMove(int& seconds)
+GameManager::computerMove(int& consumed)
 {
+  const Player turn = state->state().getTurn();
+  const int time_left = time_keeper.timeLeft(turn);
   const Move best_move
-    = player(state->state().getTurn())->selectBestMove(*state);
-  seconds = csa_time.makeMyMove();
+    = player(turn)->selectBestMove(*state, time_left);
+  consumed = csa_time.makeMyMove();
   return best_move;
 }
 

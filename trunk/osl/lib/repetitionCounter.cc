@@ -1,6 +1,3 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* repetitionCounter.cc
  */
 #include "osl/repetitionCounter.h"

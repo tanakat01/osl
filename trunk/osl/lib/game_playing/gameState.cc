@@ -4,6 +4,7 @@
 #include "osl/game_playing/openingBookTracer.h"
 #include "osl/repetitionCounter.h"
 #include "osl/doUndoMoveStack.h"
+#include "osl/moveStack.h"
 
 struct osl::game_playing::GameState::State
 {
@@ -12,9 +13,9 @@ struct osl::game_playing::GameState::State
   RepetitionCounter counter;
   lock_stack_t move_stack;
   std::stack<HashKey> hash_stack;
-  int moves;
+  MoveStack move_history;
   
-  State(const SimpleState& initial_state) : state(initial_state), moves(0)
+  State(const SimpleState& initial_state) : state(initial_state)
   {
   }
 };
@@ -33,7 +34,7 @@ GameState::~GameState()
 osl::Sennichite osl::game_playing::
 GameState::pushMove(Move m)
 {
-  ++(stack->moves);
+  stack->move_history.push(m);
   stack->hash_stack.push(stack->state.getHash());
   const Sennichite result
     = stack->counter.isSennichite(stack->state, m);
@@ -45,7 +46,7 @@ GameState::pushMove(Move m)
 void osl::game_playing::
 GameState::popMove()
 {
-  --(stack->moves);
+  stack->move_history.pop();
   stack->hash_stack.pop();
   stack->counter.pop(stack->state.getTurn(), stack->state.getHash());
   stack->move_stack.pop();
@@ -60,7 +61,13 @@ GameState::state() const
 int osl::game_playing::
 GameState::moves() const 
 { 
-  return stack->moves;
+  return stack->move_history.size();
+}
+
+const osl::MoveStack& osl::game_playing::
+GameState::moveHistory() const 
+{ 
+  return stack->move_history;
 }
 
 /* ------------------------------------------------------------------------- */

@@ -50,7 +50,10 @@ namespace osl
 	return computers[playerToIndex(turn)] && player(turn); 
       }
 
-      const Move computerMove(int& seconds);
+      /**
+       * @param consumed 消費時間を返す
+       */
+      const Move computerMove(int& consumed);
       int eval(Player turn, Move m);
     protected:
       Sennichite pushMove(Move, int seconds);
