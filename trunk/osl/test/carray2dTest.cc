@@ -1,7 +1,4 @@
 #include "osl/carray2d.h"
-#include "osl/offset32.h"
-#include "osl/effectContent.h"
-#include "osl/ptype.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <iostream>
@@ -12,14 +9,10 @@ class CArray2dTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE( CArray2dTest );
   CPPUNIT_TEST(testAddress);
   CPPUNIT_TEST(testExhaustive);
-#if 0
-  CPPUNIT_TEST(testExhaustiveEnum);
-#endif
   CPPUNIT_TEST_SUITE_END();
 public:
   void testAddress();
   void testExhaustive();
-  void testExhaustiveEnum();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(CArray2dTest);
@@ -87,63 +80,6 @@ void CArray2dTest::testExhaustive()
   }
 }
 
-void CArray2dTest::testExhaustiveEnum()
-{
-  const size_t c1 = PTYPEO_SIZE, c2 = Offset32::SIZE;
-  CArray2d<EffectContent,c1,c2> a;
-  {
-    int c = 0;
-    for (size_t i=0; i<c1; ++i)
-    {
-      for (size_t j=0; j<c2; ++j)
-      {
-	a[i][j] = static_cast<EffectContent>(c++);
-      }
-    }
-  }
-  const CArray2d<EffectContent,c1,c2>& c = a;
-  for (size_t i=0; i<c1; ++i)
-  {
-    if (isShortTest && (i % 7))
-      continue;
-    std::cerr << i << " ";
-    for (size_t j=0; j<c2; ++j)
-    {
-      if (isShortTest && (j % 9))
-	continue;
-      for (size_t i2=0; i2<c1; ++i2)
-      {
-	if (isShortTest && (i2 % 3))
-	  continue;
-	for (size_t j2=0; j2<c2; ++j2)
-	{
-	  if (isShortTest && (j2 % 5))
-	    continue;
-	  if ((i==i2) && (j == j2))
-	  {
-	    CPPUNIT_ASSERT_EQUAL(a(i,j), c(i2,j2));
-
-	    CPPUNIT_ASSERT(&a(i,j) == &c(i2,j2));
-
-	    CPPUNIT_ASSERT_EQUAL(a[i][j], c[i2][j2]);
-
-	    CPPUNIT_ASSERT(&a[i][j]== &c[i2][j2]);
-	  }
-	  else
-	  {
-	    CPPUNIT_ASSERT(a(i,j) != c(i2,j2));
-
-	    CPPUNIT_ASSERT(&a(i,j) != &c(i2,j2));
-
-	    CPPUNIT_ASSERT(a[i][j] != c[i2][j2]);
-
-	    CPPUNIT_ASSERT(&a[i][j] != &c[i2][j2]);
-	  }
-	}
-      }
-    }
-  }
-}
 
 
 // ;;; Local Variables:

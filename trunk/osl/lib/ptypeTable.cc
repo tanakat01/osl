@@ -13,7 +13,7 @@ osl::PtypeTable::PtypeTable()
 	   == &getEffect(newPtypeO(WHITE,ROOK), Offset32(2,8)));
     assert(getEffect(newPtypeO(BLACK,PPAWN),
 		     Offset32(newPosition(7,1),newPosition(8,1)))
-	   == directEffectVal());
+	   == EffectContent::DIRECT());
   }
 }
 
@@ -77,7 +77,7 @@ void osl::PtypeTable::init()
   BOOST_STATIC_ASSERT(sizeof(EffectContent) == 4);
   assert(&effect(newPtypeO(WHITE,ROOK), Offset32(2,8))
  	 == &getEffect(newPtypeO(WHITE,ROOK), Offset32(2,8)));
-  assert(getEffect(newPtypeO(BLACK,ROOK), Offset32(-1,8)) == 0);
+  assert(getEffect(newPtypeO(BLACK,ROOK), Offset32(-1,8)) == EffectContent::ZERO());
 
   for(int ptype=PTYPE_MIN;ptype<=PTYPE_MAX;ptype++){
     for(int j=DIRECTION_MIN;j<=DIRECTION_MAX;j++){
@@ -92,13 +92,13 @@ void osl::PtypeTable::init()
 	  shortMoveMask[0][dir-10]|=1<<(ptype-PTYPEO_MIN);
 	  shortMoveMask[1][dir-10]|=1<<(ptype-16-PTYPEO_MIN);
 
-	  effectTable[ptype-PTYPEO_MIN][offset32.index()]=directEffectVal();
-	  effectTable[ptype-16-PTYPEO_MIN][(-offset32).index()]=directEffectVal();
+	  effectTable[ptype-PTYPEO_MIN][offset32.index()]=EffectContent::DIRECT();
+	  effectTable[ptype-16-PTYPEO_MIN][(-offset32).index()]=EffectContent::DIRECT();
 
 	  for(int i=2;i<9;i++){
 	    offset32=Offset32(dx*i,dy*i);
-	    effectTable[ptype-PTYPEO_MIN][offset32.index()]=offsetEffectVal(offset);
-	    effectTable[ptype-16-PTYPEO_MIN][(-offset32).index()]=offsetEffectVal(-offset);
+	    effectTable[ptype-PTYPEO_MIN][offset32.index()]=EffectContent(offset);
+	    effectTable[ptype-16-PTYPEO_MIN][(-offset32).index()]=EffectContent(-offset);
 
 	    if(static_cast<int>(dir)!=LONG_U){
 	      effectTableNotLongU[ptype-PTYPEO_MIN][offset32.index()]=effectTable[ptype-PTYPEO_MIN][offset32.index()];
@@ -109,10 +109,10 @@ void osl::PtypeTable::init()
 	else{
 	  shortMoveMask[0][dir]|=1<<(ptype-PTYPEO_MIN);
 	  shortMoveMask[1][dir]|=1<<(ptype-16-PTYPEO_MIN);
-	  effectTable[ptype-PTYPEO_MIN][offset32.index()]=directEffectVal();
-	  effectTable[ptype-16-PTYPEO_MIN][(-offset32).index()]=directEffectVal();
+	  effectTable[ptype-PTYPEO_MIN][offset32.index()]=EffectContent::DIRECT();
+	  effectTable[ptype-16-PTYPEO_MIN][(-offset32).index()]=EffectContent::DIRECT();
 
-	  assert(getEffect(newPtypeO(BLACK,ROOK),Offset32(-1,8)) == 0);
+	  assert(getEffect(newPtypeO(BLACK,ROOK),Offset32(-1,8)) == EffectContent::ZERO());
 	}
       }
     }

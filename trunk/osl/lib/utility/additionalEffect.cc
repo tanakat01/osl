@@ -24,7 +24,7 @@ AdditionalEffect::find(const NumEffectState& state, Position target,
     {
       const EffectContent effect 
 	= Ptype_Table.getEffect(candidate.ptypeO(), diff_reverse);
-      if (! hasEffect(effect))
+      if (! effect.hasEffect())
 	break;
       if (candidate.owner() == BLACK)
 	black.push_back(candidate);

@@ -96,9 +96,9 @@ namespace osl
 	    const Offset32 diff(attack_position, target);
 	    const EffectContent effect 
 	      = Ptype_Table.getEffect(attack_ptypeo, diff);
-	    if (! hasEffect(effect)) // 利きはあるか
+	    if (! effect.hasEffect()) // 利きはあるか
 	      continue;
-	    const Offset offset = effectOffset(effect);
+	    const Offset offset = effect.offset();
 	    if (offset.zero())	// 隣にいる場合: pin はない
 	      continue;
 	    findOffset(state, attack_piece, target, defense, 

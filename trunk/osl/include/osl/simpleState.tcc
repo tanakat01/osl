@@ -110,8 +110,8 @@ void osl::SimpleState::forEachEffectPtype(Position pos,Action & action) const
       if (p.isOnBoardByOwner<P>()) {
 	Position pos1=p.position();
 	EffectContent effect=Ptype_Table.getEffectNotLongU(p.ptypeO(),pos,pos1);
-	if (hasEffect(effect)) {
-	  Offset offset=effectOffset(effect);
+	if (effect.hasEffect()) {
+	  Offset offset=effect.offset();
 	  Position pos2=pos1+offset;
 	  do{
 	    if (! getPieceAt(pos2).isEmpty()) goto retryBIshop;
@@ -129,8 +129,8 @@ void osl::SimpleState::forEachEffectPtype(Position pos,Action & action) const
       if (p.isOnBoardByOwner<P>()) {
 	Position pos1=p.position();
 	EffectContent effect=Ptype_Table.getEffectNotLongU(p.ptypeO(),pos,pos1);
-	if (hasEffect(effect)) {
-	  Offset offset=effectOffset(effect);
+	if (effect.hasEffect()) {
+	  Offset offset=effect.offset();
 	  Position pos2=pos1+offset;
 	  do{
 	    if (! getPieceAt(pos2).isEmpty()) goto retryRook;
@@ -206,8 +206,8 @@ forEachEffectWithCheck(Position pos,Action & action,PositionCheck const& positio
     if (p.isOnBoardByOwner<P>()) {
       Position pos1=p.position();
       EffectContent effect=Ptype_Table.getEffectNotLongU(p.ptypeO(),pos1,pos);
-      if (hasEffect(effect)) {
-	Offset offset=effectOffset(effect);
+      if (effect.hasEffect()) {
+	Offset offset=effect.offset();
 	Position pos2=pos1+offset;
 	do{
 	  if (! getPieceAt(pos2).isEmpty() && !positionCheck(pos2)) goto retry;

@@ -293,10 +293,12 @@ namespace osl
     {
       Offset32 offset32=Offset32(target,attacker);
       EffectContent effect=Ptype_Table.getEffect(ptypeo,offset32);
-      if (!hasEffect(effect)) return false;
-      if (hasUnblockableEffect(effect))return true;
-      assert(Direction_Table.getShortOffset(offset32) == effectOffset(effect));
-      return isEmptyBetween(attacker,target,effectOffset(effect));
+      if (! effect.hasEffect()) 
+	return false;
+      if (effect.hasUnblockableEffect())
+	return true;
+      assert(Direction_Table.getShortOffset(offset32) == effect.offset());
+      return isEmptyBetween(attacker,target,effect.offset());
     }
     /**
      * attackerPieceがtargetPositionに利きを持つかどうか.
@@ -337,7 +339,7 @@ namespace osl
       for (pos=from+offset;isEmpty(p=getPieceAt(pos));pos+=offset)
 	;
       if (p.isOnBoardByOwner<PlayerTraits<P>::opponent>() 
-	  && hasEffect(Ptype_Table.getEffect(p.ptypeO(),pos,kingPosition)))
+	  && Ptype_Table.getEffect(p.ptypeO(),pos,kingPosition).hasEffect())
       {
 	if (setPiece) attackPiece=p;
 	return true;

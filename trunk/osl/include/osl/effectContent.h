@@ -7,42 +7,50 @@
 
 namespace osl
 {
-  enum EffectContent{
+  class EffectContent
+  {
+    int effect;
+    EffectContent(int value) : effect(value)
+    {
+    }
+  public:
+    EffectContent() : effect(0)
+    {
+    }
+    explicit EffectContent(Offset offset)
+      : effect(offset.intValue() << 1)
+    {
+    }
+    static const EffectContent DIRECT() { return EffectContent(1); }
+    static const EffectContent ZERO() { return EffectContent(0); }
+    /**
+     * 短い利きがあるか，間がemptyなら長い利きがある
+     */
+    bool hasEffect() const { return effect != 0; }
+    /**
+     * 短い利きがある．長い利きの隣も含む
+     */
+    bool hasUnblockableEffect() const { return (effect & 1) != 0; }
+    /**
+     * 返り値が0なら長い利きがない, あるいは方向は長い利きだが隣.
+     * 0以外なら辿るのに必要なoffset
+     */
+    const Offset offset() const { return Offset::makeDirect(effect >> 1); }
+    bool hasBlockableEffect() const { return ! offset().zero(); }
+    int intValue() const { return effect; }
   };
-  
-  /**
-   * 短い利きがあるか，間がemptyなら長い利きがある
-   */
-  inline bool hasEffect(EffectContent eval)
+
+  inline bool operator==(EffectContent l, EffectContent r)
   {
-    return static_cast<int>(eval)!=0;
+    return l.intValue() == r.intValue();
   }
-  /**
-   * 短い利きがある．長い利きの隣も含む
-   */
-  inline bool hasUnblockableEffect(EffectContent eval)
+  inline bool operator!=(EffectContent l, EffectContent r)
   {
-    return (static_cast<int>(eval)&1)!=0;
+    return ! (l == r);
   }
-  /**
-   * 返り値が0なら長い利きがない, あるいは方向は長い利きだが隣
-   * 0以外なら辿るのに必要なoffset
-   */
-  inline const Offset effectOffset(EffectContent eval)
+  inline bool operator<(EffectContent l, EffectContent r)
   {
-    return Offset::makeDirect(static_cast<int>(eval)>>1);
-  }
-  inline bool hasBlockableEffect(EffectContent eval)
-  {
-    return ! effectOffset(eval).zero();
-  }
-  inline EffectContent directEffectVal() 
-  {
-    return static_cast<EffectContent>(1); 
-  }
-  inline EffectContent offsetEffectVal(Offset offset)
-  {
-    return static_cast<EffectContent>(offset.intValue() << 1);
+    return l.intValue() < r.intValue();
   }
   
 } // namespace osl

@@ -85,15 +85,15 @@ namespace osl
 	// static assert?
 	assert(T==LANCE || T==BISHOP || T==PBISHOP || T==ROOK || T==PROOK);
 	/** longのofsetがある */
-	EffectContent effectContent=
+	const EffectContent effect_content=
 	  Ptype_Table.getEffect(newPtypeO(BLACK,unpromote(T)),Offset32(target,from).blackOffset32<P>());
 	if (isAttackToKing)
 	{
-	  assert(! hasUnblockableEffect(effectContent));
+	  assert(! effect_content.hasUnblockableEffect());
 	}
-	else if (hasUnblockableEffect(effectContent))
+	else if (effect_content.hasUnblockableEffect())
 	  return;
-	if (hasEffect(effectContent))
+	if (effect_content.hasEffect())
 	{
 	  /** 
 	   * 同じlineでも可能性はある
@@ -102,7 +102,7 @@ namespace osl
 	  {
 	    generateMove<State,P,T,Action,false>(state,from,target,nearMask,action);
 	  }
-	  Offset o1=effectOffset(effectContent).blackOffset<P>();
+	  Offset o1=effect_content.offset().template blackOffset<P>();
 	  assert(!o1.zero());
 	  Piece p;
 	  Position pos1=target-o1;
