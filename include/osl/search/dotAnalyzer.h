@@ -3,6 +3,7 @@
 #ifndef _DOTANALYZER_H
 #define _DOTANALYZER_H
 
+#include "osl/move.h"
 #include <iosfwd>
 
 namespace osl
@@ -28,7 +29,12 @@ namespace osl
       /**
        * root から limit までの手をグラフ化
        */
-      void analyze(const HashKey&, int limit=100) const;
+      void analyze(const HashKey& root, int limit=100) const;
+      /**
+       * 読むべき手の周辺を表示
+       */
+      void analyze(const HashKey& root, int limit,
+		   const Move *first, const Move *last) const;
       void visit(const HashKey&, int limit,
 		 const SimpleHashRecord *from, 
 		 const MoveLogProb& move) const;

@@ -64,6 +64,13 @@ analyze(const HashKey& key, int limit) const
 }
 
 void osl::search::DotAnalyzer::
+analyze(const HashKey& root, int limit, const Move *first, const Move *last) const
+{
+  analyze(root, limit);
+}
+
+
+void osl::search::DotAnalyzer::
 showNode(bool blackTurn, const SimpleHashRecord *record,
 	 int limit) const
 {
