@@ -39,9 +39,9 @@ PROF = -Wall -Wno-non-template-friend -O6 -march=athlon -finline-limit=1200 -DND
 endif
 CXXFLAGS =  $(PROF) $(INCLUDES)
 
-all : mytest
+all : testAll
 
-OBJS = mytest.o boardTest.o ptypeTest.o playerTest.o pieceTest.o stateTest.o recordTest.o csaTest.o directionTest.o doAllMovesTest.o doAddEffectMovesTest.o effectTest.o rpMoveGenTest.o hashTest.o evalTest.o mtdfTest.o doEscapeMovesTest.o
+OBJS = testAll.o boardTest.o ptypeTest.o playerTest.o pieceTest.o stateTest.o recordTest.o csaTest.o directionTest.o doAllMovesTest.o doAddEffectMovesTest.o effectTest.o rpMoveGenTest.o hashTest.o evalTest.o mtdfTest.o doEscapeMovesTest.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
@@ -57,13 +57,13 @@ GXX=g++
 		  [ -s $@ ] || rm -f $@
 
 %: %.o
-	$(CXX) $(CXXFLAGS) -D_TESTHEADER_=\"$@.h\" -D_TESTCLASS_=$@ -o $@ fileTest.cc $< $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
+	$(CXX) $(CXXFLAGS) -D_TESTHEADER_=\"$@.h\" -D_TESTCLASS_=$@ -o $@ testOne.cc $< $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
 
 
 -include $(patsubst %.cc,.deps/%.d,$(SRCS))
 
-mytest: $(OBJS) $(OSL_LIB_DIR)/libosl.a
-	$(CXX) $(L_FLAGS) -o mytest $(OBJS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
+testAll: $(OBJS) $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(L_FLAGS) -o $@ $(OBJS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
 
 clean: 
 	rm -f core *.o $(PROGNAME) nohup.out
