@@ -2,6 +2,15 @@
  */
 #ifndef OSL_NTESUKI_EXCEPTIONS
 #define OSL_NTESUKI_EXCEPTIONS
+
+#ifndef NDEBUG
+#define ntesuki_assert(assertion) \
+if (!(assertion))\
+ throw DfpnError("assertion failed", __FILE__, __LINE__);
+#else
+#define ntesuki_assert(assertion)
+#endif
+
 namespace osl
 {
   namespace ntesuki
