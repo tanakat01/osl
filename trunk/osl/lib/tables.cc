@@ -1,6 +1,7 @@
 #include "osl/ptype.h"
 #include "osl/direction.h"
 #include "osl/liberty8Table.h"
+#include "osl/pieceTable.h"
 #include "osl/pieceEval.h"
 #include "osl/hash.h"
 
@@ -18,6 +19,12 @@
 
 namespace osl
 {
+  /** y 座標に対応した進行度の係数、最初は0 (使用しない)*/
+  const osl::CArray<int,10> osl::PtypeProgressTable::yVals =
+  {
+    0,4,4,4,3,2,1,0,0,0
+  };
+
   const CArray<Offset,DIRECTION_SIZE> DirectionTable::offsets = { {
     DirectionTraits<static_cast<Direction>(0)>::blackOffset(),
     DirectionTraits<static_cast<Direction>(1)>::blackOffset(),

@@ -626,7 +626,7 @@ namespace osl
       numIndex=Ptype_Table.getIndex(ptype);
 #endif
       const mask_t ownMochigoma=
-	s.getOffBoardMask(P).getMask(numIndex) & Ptype_Table.getMaskLow(ptype);
+	s.standMask(P).getMask(numIndex) & Ptype_Table.getMaskLow(ptype);
       assert(ownMochigoma!=0);
       numLow = bsf(ownMochigoma);
       num = numLow|(numIndex<<5);
@@ -638,7 +638,7 @@ namespace osl
       s.effects.xorEffect(s,ptypeO,to,num);
       s.setBoard(to,newPiece);
       s.effects.xorBlockAt(s,to,ptypeO);
-      s.getOffBoardMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
+      s.standMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
       s.getOnBoardMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
     }
 
@@ -646,7 +646,7 @@ namespace osl
     void epilogue(state_t& s, Position to, Piece oldPiece, 
 		  int num, PtypeO ptypeO, int numIndex, int numLow)
     {
-      s.getOffBoardMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
+      s.standMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
       s.getOnBoardMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
       s.setBoard(to,Piece::EMPTY());
       s.effects.xorEffect(s,ptypeO,to,num);
@@ -702,7 +702,7 @@ namespace osl
       num1Index=PieceMask::numToIndex(num1);
       num1Mask=PieceMask::numToMask(num1);
       s.getOnBoardMask(PlayerTraits<P>::opponent).xorMask(num1Index,num1Mask);
-      s.getOffBoardMask(P).xorMask(num1Index,num1Mask);
+      s.standMask(P).xorMask(num1Index,num1Mask);
       oldPiece=s.getPieceAt(from);
       Piece newPiece=oldPiece.promoteWithMask(promoteMask);
       newPiece+=(to-from);
@@ -728,7 +728,7 @@ namespace osl
 		  PtypeO newPtypeO, int num0, int num1, 
 		  int num1Index, mask_t num1Mask)
     {
-      s.getOffBoardMask(P).xorMask(num1Index,num1Mask);
+      s.standMask(P).xorMask(num1Index,num1Mask);
       s.getOnBoardMask(PlayerTraits<P>::opponent).xorMask(num1Index,num1Mask);
       s.setPieceOf(num0,oldPiece);
       s.setPieceOf(num1,target);

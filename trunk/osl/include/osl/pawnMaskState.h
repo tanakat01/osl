@@ -157,7 +157,7 @@ namespace osl
     {
       numIndex=Ptype_Table.getIndex(ptype);
       const mask_t ownMochigoma=
-	s.getOffBoardMask(P).getMask(numIndex) & Ptype_Table.getMaskLow(ptype);
+	s.standMask(P).getMask(numIndex) & Ptype_Table.getMaskLow(ptype);
       assert(ownMochigoma!=0 || (s.dump(), 0));
       numLow=bsf(ownMochigoma);
       num=numLow|(numIndex<<5);
@@ -167,13 +167,13 @@ namespace osl
 
       s.setPieceOf(num,p);
       s.setBoard(to,p);
-      s.getOffBoardMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
+      s.standMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
     }
     static void epilogue(PawnMaskState& s, Position to,
 			 Piece oldPiece, int num,
 			 int numIndex, int numLow)
     {
-      s.getOffBoardMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
+      s.standMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
       s.setBoard(to,Piece::EMPTY());
       s.setPieceOf(num,oldPiece);
     }
@@ -230,7 +230,7 @@ namespace osl
       num1Index=PieceMask::numToIndex(num1);
       num1Mask=PieceMask::numToMask(num1);
 
-      s.getOffBoardMask(P).xorMask(num1Index,num1Mask);
+      s.standMask(P).xorMask(num1Index,num1Mask);
       oldPiece=s.getPieceOnBoard(from);
       Piece newPiece=oldPiece.promoteWithMask(promoteMask);
       newPiece+=(to-from);
@@ -245,7 +245,7 @@ namespace osl
 		  Piece oldPiece, int num0, 
 		  int num1, int num1Index, mask_t num1Mask)
     {
-      s.getOffBoardMask(P).xorMask(num1Index,num1Mask);
+      s.standMask(P).xorMask(num1Index,num1Mask);
       s.setPieceOf(num0,oldPiece);
       s.setPieceOf(num1,target);
       s.setBoard(from,oldPiece);

@@ -248,9 +248,9 @@ static void checkKingLiberty8(State const& state, const State2& state2)
   for(int i=0;i<8;i++){
     Direction dir=static_cast<Direction>(i);
     Position to=kingPosition-Direction_Table.getOffset<P>(dir);
-    if(state.getPieceAt(to).template canMoveOn<P>() &&
-       !state.template 
-       hasEffectByWithRemove<PlayerTraits<P>::opponent>(to,kingPosition))
+    if (state.getPieceAt(to).template canMoveOn<P>()
+	&& (!state.template 
+	    hasEffectByWithRemove<PlayerTraits<P>::opponent>(to,kingPosition)))
     {
       CPPUNIT_ASSERT((liberty.getMask()&(1<<i))!=0);
       CPPUNIT_ASSERT((liberty2.getMask()&(1<<i))!=0);

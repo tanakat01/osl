@@ -1,11 +1,9 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* capture.cc
  */
 #include "osl/category/capture.h"
 #include "osl/move_generator/capture.h"
 #include "osl/move_action/store.h"
+#include "osl/simpleState.tcc"
 #include <string>
 
 namespace osl

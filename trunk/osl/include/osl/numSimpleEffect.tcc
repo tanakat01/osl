@@ -2,6 +2,7 @@
 #define _NUM_SIMPLE_EFFECT_TCC
 
 #include "osl/numSimpleEffect.h"
+#include "osl/pieceTable.h"
 #include "osl/doUndoMoveLock.h"
 #include "osl/record/csa.h"
 #include <iostream>
@@ -261,12 +262,12 @@ namespace osl
       os << std::endl;
     }
     // 持ち駒の表示
-    for(int num=0;num<PIECE_SIZE;num++){
-      if (state.getOffBoardMask(BLACK).isSet(num)){
+    for(int num=0;num<Piece::SIZE;num++){
+      if (state.standMask(BLACK).isSet(num)){
 	os << "P+00" << record::csa::show(Piece_Table.getPtypeOf(num))
 	   << std::endl;
       }
-      else if (state.getOffBoardMask(WHITE).isSet(num)){
+      else if (state.standMask(WHITE).isSet(num)){
 	os << "P-00" << record::csa::show(Piece_Table.getPtypeOf(num))
 	   << std::endl;
       }

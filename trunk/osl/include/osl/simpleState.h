@@ -47,13 +47,13 @@ namespace osl
   public:
     static const bool hasPawnMask=false;
   protected:
-    PieceMask usedMask;
-    CArray<PieceMask,2> offBoardMask;
+    PieceMask used_mask;
+    CArray<PieceMask,2> stand_mask;
     CArray<Piece,Position::SIZE> board;
     /**
-     * 以前はonboard pieceのみ登録してあったが，やめる
+     * 全てのpieceが登録されている
      */
-    CArray<Piece,PIECE_SIZE> pieces;
+    CArray<Piece,Piece::SIZE> pieces;
 
     /** 手番. 長期的には消すかもしれないが当分は必要 */
     Player turn;
@@ -77,22 +77,17 @@ namespace osl
     void init();
     /** ハンディに応じた初期状態に初期化 */
     void init(Handicap h);
-    // setter getter
-    /** 
-     * onBoardでない場合も得られる
-     */
-    Piece SimpleState::getPieceOf(int num) const{
-      assert(PieceTable::validNumber(num));
+    const Piece SimpleState::getPieceOf(int num) const{
       return pieces[num];
     }
     void setPieceOf(int num,Piece p) {
       pieces[num]=p;
     }
     template<Player P>
-    Piece getKingPiece() const{
+    const Piece getKingPiece() const{
       return getPieceOf(KingTraits<P>::index);
     }
-    Piece getKingPiece(Player P) const{
+    const Piece getKingPiece(Player P) const{
       assert(isValid(P));
       if (P==BLACK)
 	return getKingPiece<BLACK>();
@@ -111,21 +106,22 @@ namespace osl
 	return getKingPosition<WHITE>();
     }
 
-    void SimpleState::setBoard(Position pos,Piece piece)
+    void setBoard(Position pos,Piece piece)
     {
       board[pos.index()]=piece;
     }
-    PieceMask& getOffBoardMask(Player p) {
-      return offBoardMask[playerToIndex(p)];
+  protected:
+    PieceMask& standMask(Player p) {
+      return stand_mask[playerToIndex(p)];
     }
-    PieceMask& getUsedMask() {return usedMask;}
-    const PieceMask& getOffBoardMask(Player p) const {
-      return offBoardMask[playerToIndex(p)];
+  public:
+    const PieceMask& standMask(Player p) const {
+      return stand_mask[playerToIndex(p)];
     }
-    const PieceMask& getUsedMask() const {return usedMask;}
+    const PieceMask& usedMask() const {return used_mask;}
     bool isOffBoard(int num) const{
-      return getOffBoardMask(BLACK).isSet(num) 
-	|| getOffBoardMask(WHITE).isSet(num);
+      return standMask(BLACK).isSet(num) 
+	|| standMask(WHITE).isSet(num);
     }
     
     template<Player P>
@@ -161,13 +157,10 @@ namespace osl
 
     /**
      * @param pos は isOnboardを満たす Position の12近傍(8近傍+桂馬の利き)
-     * isOffBoard(pos) の場合は PIECE_EDGE を返す
+     * ! isOnBoard(pos) の場合は PIECE_EDGE を返す
      */
-    Piece SimpleState::getPieceAt(Position pos) const
-    {
-      return board[pos.index()];
-    }
-    Piece SimpleState::getPieceOnBoard(Position pos) const
+    const Piece getPieceAt(Position pos) const { return board[pos.index()];}
+    const Piece getPieceOnBoard(Position pos) const
     {
       assert(pos.isOnBoard());
       return getPieceAt(pos);
@@ -178,7 +171,7 @@ namespace osl
     }
     template<Player P,Ptype T>
     bool hasPieceOnStand() const {
-      return (getOffBoardMask(P).getMask(PtypeFuns<T>::indexNum) & static_cast<mask_t>(PtypeFuns<T>::indexMask))!=0;
+      return (standMask(P).getMask(PtypeFuns<T>::indexNum) & static_cast<mask_t>(PtypeFuns<T>::indexMask))!=0;
     }
     bool hasPieceOnStand(Player player,Ptype ptype) const{
 #if OSL_WORDSIZE == 64
@@ -186,10 +179,10 @@ namespace osl
        * Ptype_Table.getIndex(ptype)をconstant 0を返すように変更したので
        * 場合分けは本来不要のはず
        */
-      return (getOffBoardMask(player).getMask(0)
+      return (standMask(player).getMask(0)
 	      & Ptype_Table.getMaskLow(ptype))!=0;
 #elif OSL_WORDSIZE == 32
-      return (getOffBoardMask(player).getMask(Ptype_Table.getIndex(ptype))
+      return (standMask(player).getMask(Ptype_Table.getIndex(ptype))
 	      & Ptype_Table.getMaskLow(ptype))!=0;
 #endif
     }
@@ -197,7 +190,7 @@ namespace osl
      * 持駒の枚数を数える
      */
     int countPiecesOnStand(Player pl,Ptype ptype) const{
-      return countBit(static_cast<mask_int_t>(getOffBoardMask(pl).getMask(Ptype_Table.getIndex(ptype))
+      return countBit(static_cast<mask_int_t>(standMask(pl).getMask(Ptype_Table.getIndex(ptype))
 		      & Ptype_Table.getMaskLow(ptype)));
     }
     /**
@@ -291,7 +284,7 @@ namespace osl
      * 盤上の駒を動かす事を検討しているときはに，
      * 自分自身の陰に入って利かないと見なされることがある
      */
-    bool SimpleState::hasEffectFromTo(PtypeO ptypeo,Position attacker,
+    bool hasEffectFromTo(PtypeO ptypeo,Position attacker,
 				      Position target) const
     {
       Offset32 offset32=Offset32(target,attacker);
@@ -453,12 +446,12 @@ namespace osl
      * @param target - 利きをつける目標のマス
      */
     template<Player P>
-    Piece hasEffectPiece(Position target) const;
+    const Piece hasEffectPiece(Position target) const;
     /**
      * @param pl - 攻撃側
      * @param target - 利きをつける目標のマス
      */
-    Piece hasEffectPiece(Player pl,Position target) const;
+    const Piece hasEffectPiece(Player pl,Position target) const;
 
     template<Player P>
     bool hasEffectBy(Position pos) const{
@@ -564,243 +557,6 @@ namespace osl
     void doCaptureMove(Position from, Position to, Piece target,int promoteMask);
   };
 
-  template<class Action>
-  void SimpleState::forEachEffectOfPiece(Piece piece,Action & action) const 
-  {
-    Position piecePosition = piece.position();
-    switch (piece.ptypeO()) {
-    case NEW_PTYPEO(WHITE,PAWN): forEachEffectOfPiece<WHITE,PAWN,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(WHITE,LANCE): forEachEffectOfPiece<WHITE,LANCE,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(WHITE,KNIGHT): forEachEffectOfPiece<WHITE,KNIGHT,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(WHITE,SILVER): forEachEffectOfPiece<WHITE,SILVER,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(WHITE,PPAWN): forEachEffectOfPiece<WHITE,PPAWN,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(WHITE,PLANCE): forEachEffectOfPiece<WHITE,PLANCE,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(WHITE,PKNIGHT): forEachEffectOfPiece<WHITE,PKNIGHT,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(WHITE,PSILVER): forEachEffectOfPiece<WHITE,PSILVER,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(WHITE,GOLD): forEachEffectOfPiece<WHITE,GOLD,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(WHITE,BISHOP): forEachEffectOfPiece<WHITE,BISHOP,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(WHITE,PBISHOP): forEachEffectOfPiece<WHITE,PBISHOP,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(WHITE,ROOK): forEachEffectOfPiece<WHITE,ROOK,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(WHITE,PROOK): forEachEffectOfPiece<WHITE,PROOK,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(WHITE,KING): forEachEffectOfPiece<WHITE,KING,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(BLACK,PAWN): forEachEffectOfPiece<BLACK,PAWN,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(BLACK,LANCE): forEachEffectOfPiece<BLACK,LANCE,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(BLACK,KNIGHT): forEachEffectOfPiece<BLACK,KNIGHT,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(BLACK,SILVER): forEachEffectOfPiece<BLACK,SILVER,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(BLACK,PPAWN): forEachEffectOfPiece<BLACK,PPAWN,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(BLACK,PLANCE): forEachEffectOfPiece<BLACK,PLANCE,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(BLACK,PKNIGHT): forEachEffectOfPiece<BLACK,PKNIGHT,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(BLACK,PSILVER): forEachEffectOfPiece<BLACK,PSILVER,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(BLACK,GOLD): forEachEffectOfPiece<BLACK,GOLD,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(BLACK,BISHOP): forEachEffectOfPiece<BLACK,BISHOP,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(BLACK,PBISHOP): forEachEffectOfPiece<BLACK,PBISHOP,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(BLACK,ROOK): forEachEffectOfPiece<BLACK,ROOK,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(BLACK,PROOK): forEachEffectOfPiece<BLACK,PROOK,Action>(piecePosition,action); break;
-    case NEW_PTYPEO(BLACK,KING): forEachEffectOfPiece<BLACK,KING,Action>(piecePosition,action); break;
-    default: assert(0);
-    }
-  }
-
-  template<Player P,Ptype Type,class Action>
-  void SimpleState::forEachEffectPtype(Position pos,Action & action) const
-  {
-    forEachEffectPtypeDirection<P,Type,UL,Action>(pos,action);
-    forEachEffectPtypeDirection<P,Type,UR,Action>(pos,action);
-    forEachEffectPtypeDirection<P,Type,L,Action>(pos,action);
-    forEachEffectPtypeDirection<P,Type,R,Action>(pos,action);
-    forEachEffectPtypeDirection<P,Type,DL,Action>(pos,action);
-    forEachEffectPtypeDirection<P,Type,D,Action>(pos,action);
-    forEachEffectPtypeDirection<P,Type,DR,Action>(pos,action);
-    forEachEffectPtypeDirection<P,Type,UUL,Action>(pos,action);
-    forEachEffectPtypeDirection<P,Type,UUR,Action>(pos,action);
-    // U
-    if (Type!=LANCE && Type!=ROOK) {
-      forEachEffectPtypeDirection<P,Type,U,Action>(pos,action);
-    }
-    else{
-      Position pos1=pos-DirectionPlayerTraits<U,P>::offset();
-      Piece p=getPieceAt(pos1);
-      if (p.isEmpty()) {
-	pos1-=DirectionPlayerTraits<U,P>::offset();
-	while((p=getPieceAt(pos1)).isEmpty()) {
-	  pos1-=DirectionPlayerTraits<U,P>::offset();
-	}
-	PtypeO ptypeo=p.ptypeO();
-	int moveMask=Ptype_Table.getMoveMask(getPtype(ptypeo))&
-	  DirectionTraits<LONG_U>::mask;
-	int playerMask= (~(static_cast<signed int>(ptypeo)>>31)) ^
-	  PlayerTraits<P>::mask;
-	if ((moveMask&playerMask)!=0 && unpromote(getPtype(ptypeo))==Type ) {
-	  action.template doAction<P>(p,pos);
-	}
-      }
-      else{
-	PtypeO ptypeo=p.ptypeO();
-	int moveMask=Ptype_Table.getMoveMask(getPtype(ptypeo))&
-	  (DirectionTraits<U>::mask|DirectionTraits<LONG_U>::mask);
-	int playerMask= (~(static_cast<signed int>(ptypeo)>>31)) ^
-	  PlayerTraits<P>::mask;
-	if ((moveMask&playerMask)!=0 && unpromote(getPtype(ptypeo))==Type) {
-	  action.template doAction<P>(p,pos);
-	}
-      }
-    }
-    if (Type==BISHOP) {
-      for (int num=36;num<=37;num++) {
-	Piece p=getPieceOf(num);
-	if (p.isOnBoardByOwner<P>()) {
-	  Position pos1=p.position();
-	  EffectContent effect=Ptype_Table.getEffectNotLongU(p.ptypeO(),pos,pos1);
-	  if (hasEffect(effect)) {
-	    Offset offset=effectOffset(effect);
-	    Position pos2=pos1+offset;
-	    do{
-	      if (! getPieceAt(pos2).isEmpty()) goto retryBIshop;
-	      pos2+=offset;
-	    } while(pos2!=pos);
-	    action.template doAction<P>(p,pos);
-	  }
-	retryBIshop:;
-	}
-      }
-    }
-    else if (Type==ROOK) {
-      for (int num=38;num<=39;num++) {
-	Piece p=getPieceOf(num);
-	if (p.isOnBoardByOwner<P>()) {
-	  Position pos1=p.position();
-	  EffectContent effect=Ptype_Table.getEffectNotLongU(p.ptypeO(),pos,pos1);
-	  if (hasEffect(effect)) {
-	    Offset offset=effectOffset(effect);
-	    Position pos2=pos1+offset;
-	    do{
-	      if (! getPieceAt(pos2).isEmpty()) goto retryRook;
-	      pos2+=offset;
-	    } while(pos2!=pos);
-	    action.template doAction<P>(p,pos);
-	  }
-	retryRook:;
-	}
-      }
-    }
-  }
-
-
-  namespace
-  {
-    template <bool checkDone> struct CheckDoneIf;
-    template <> struct CheckDoneIf<true>
-    {
-      template <class Action>
-      static bool done(Action& a) { return a.done(); }
-    };
-    template <> struct CheckDoneIf<false>
-    {
-      template <class Action>
-      static bool done(Action&) { return false; }
-    };
-  } // anonymous namespace
-
-  template<Player P,class Action,bool checkDone,class PositionCheck>
-  inline
-  void SimpleState::
-  forEachEffectWithCheck(Position pos,Action & action,PositionCheck const& positionCheck) const 
-  {
-    for (int i=0;i<U;i++) {
-      Direction dir=static_cast<Direction>(i);
-      Position pos1=pos-Direction_Table.template getOffset<P>(dir);
-      Piece p=getPieceAt(pos1);
-      PtypeO ptypeo=p.ptypeO();
-      if (Ptype_Table.getShortMoveMask(P,ptypeo,dir)!=0) {
-	action.template doAction<P>(p,pos);
-	if (CheckDoneIf<checkDone>::done(action)) return;
-      }
-    }
-    for (int i=U+1;i<=SHORT_DIRECTION_MAX;i++) {
-      Direction dir=static_cast<Direction>(i);
-      Position pos1=pos-Direction_Table.template getOffset<P>(dir);
-      Piece p=getPieceAt(pos1);
-      PtypeO ptypeo=p.ptypeO();
-      if (Ptype_Table.getShortMoveMask(P,ptypeo,dir)!=0) {
-	action.template doAction<P>(p,pos);
-	if (CheckDoneIf<checkDone>::done(action)) return;
-      }
-    }
-    // U
-    {
-      Position pos1=pos-DirectionPlayerTraits<U,P>::offset();
-      Piece p=getPieceAt(pos1);
-      if (p.isEmpty() || positionCheck(pos1)) {
-	pos1-=DirectionPlayerTraits<U,P>::offset();
-	while((p=getPieceAt(pos1), p.isEmpty()) || positionCheck(pos1)) {
-	  pos1-=DirectionPlayerTraits<U,P>::offset();
-	}
-	PtypeO ptypeo=p.ptypeO();
-	int moveMask=Ptype_Table.getMoveMask(getPtype(ptypeo))&
-	  DirectionTraits<LONG_U>::mask;
-	int playerMask= (~(static_cast<signed int>(ptypeo)>>31)) ^
-	  PlayerTraits<P>::mask;
-	if ((moveMask&playerMask)!=0) {
-	  action.template doAction<P>(p,pos);
-	  if (CheckDoneIf<checkDone>::done(action)) return;
-	}
-      }
-      else{
-	PtypeO ptypeo=p.ptypeO();
-	int moveMask=Ptype_Table.getMoveMask(getPtype(ptypeo))&
-	  (DirectionTraits<U>::mask|DirectionTraits<LONG_U>::mask);
-	int playerMask= (~(static_cast<signed int>(ptypeo)>>31)) ^
-	  PlayerTraits<P>::mask;
-	if ((moveMask&playerMask)!=0) {
-	  action.template doAction<P>(p,pos);
-	  if (CheckDoneIf<checkDone>::done(action)) return;
-	}
-      }
-    }
-    for (int num=36;num<=39;num++) {
-      Piece p=getPieceOf(num);
-      if (p.isOnBoardByOwner<P>()) {
-	Position pos1=p.position();
-	EffectContent effect=Ptype_Table.getEffectNotLongU(p.ptypeO(),pos1,pos);
-	if (hasEffect(effect)) {
-	  Offset offset=effectOffset(effect);
-	  Position pos2=pos1+offset;
-	  do{
-	    if (! getPieceAt(pos2).isEmpty() && !positionCheck(pos2)) goto retry;
-	    pos2+=offset;
-	  } while(pos2!=pos);
-	  action.template doAction<P>(p,pos);
-	  if (CheckDoneIf<checkDone>::done(action)) return;
-	}
-      retry:;
-      }
-    }
-  }
-
-  template<Player P,Ptype Type,class Action>
-  void SimpleState::
-  forEachEffectOfPiece(Position piecePosition,Action & action) const 
-  {
-    forEachEffectOfPieceDir<P,Type,Action,UL>(piecePosition,action);
-    forEachEffectOfPieceDir<P,Type,Action,U>(piecePosition,action);
-    forEachEffectOfPieceDir<P,Type,Action,UR>(piecePosition,action);
-    forEachEffectOfPieceDir<P,Type,Action,L>(piecePosition,action);
-    forEachEffectOfPieceDir<P,Type,Action,R>(piecePosition,action);
-    forEachEffectOfPieceDir<P,Type,Action,DL>(piecePosition,action);
-    forEachEffectOfPieceDir<P,Type,Action,D>(piecePosition,action);
-    forEachEffectOfPieceDir<P,Type,Action,DR>(piecePosition,action);
-    forEachEffectOfPieceDir<P,Type,Action,UUL>(piecePosition,action);
-    forEachEffectOfPieceDir<P,Type,Action,UUR>(piecePosition,action);
-    forEachEffectOfPieceLongDir<P,Type,Action,LONG_UL>(piecePosition,action);
-    forEachEffectOfPieceLongDir<P,Type,Action,LONG_U>(piecePosition,action);
-    forEachEffectOfPieceLongDir<P,Type,Action,LONG_UR>(piecePosition,action);
-    forEachEffectOfPieceLongDir<P,Type,Action,LONG_L>(piecePosition,action);
-    forEachEffectOfPieceLongDir<P,Type,Action,LONG_R>(piecePosition,action);
-    forEachEffectOfPieceLongDir<P,Type,Action,LONG_DL>(piecePosition,action);
-    forEachEffectOfPieceLongDir<P,Type,Action,LONG_D>(piecePosition,action);
-    forEachEffectOfPieceLongDir<P,Type,Action,LONG_DR>(piecePosition,action);
-  }
-
   template<Player P>
   struct ApplyDoUndoSimpleMove<P,SimpleState>
   {
@@ -851,7 +607,7 @@ namespace osl
 
     /**
      * OSL_WORDSIZE == 64の時は，numIndex, numLowよりも
-     * getOffBoardMaskの方を保存した方が良い
+     * standMaskの方を保存した方が良い
      */
     static void prologue(SimpleState& s, Ptype ptype, Position to,
 			 Piece& oldPiece, int& num, int& numIndex, int& numLow)
@@ -859,13 +615,13 @@ namespace osl
 #if OSL_WORDSIZE == 64
       numIndex=0;
       const mask_t ownMochigoma=
-	s.getOffBoardMask(P).getMask(0) & Ptype_Table.getMaskLow(ptype);
+	s.standMask(P).getMask(0) & Ptype_Table.getMaskLow(ptype);
       assert(ownMochigoma!=(mask_t)0 || (s.dump(), 0));
       num=numLow=bsf(ownMochigoma);
 #elif OSL_WORDSIZE == 32
       numIndex=Ptype_Table.getIndex(ptype);
       const mask_t ownMochigoma=
-	s.getOffBoardMask(P).getMask(numIndex) & Ptype_Table.getMaskLow(ptype);
+	s.standMask(P).getMask(numIndex) & Ptype_Table.getMaskLow(ptype);
       assert(ownMochigoma!=0 || (s.dump(), 0));
       numLow=bsf(ownMochigoma);
       num=numLow|(numIndex<<5);
@@ -876,14 +632,14 @@ namespace osl
 
       s.setPieceOf(num,p);
       s.setBoard(to,p);
-      s.getOffBoardMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
+      s.standMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
     }
 
     static void epilogue(SimpleState& s, Position to,
 			 Piece oldPiece, int num,
 			 int numIndex, int numLow)
     {
-      s.getOffBoardMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
+      s.standMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
       s.setBoard(to,Piece::EMPTY());
       s.setPieceOf(num,oldPiece);
     }
@@ -927,7 +683,7 @@ namespace osl
       num1Index=PieceMask::numToIndex(num1);
       num1Mask=PieceMask::numToMask(num1);
 
-      s.getOffBoardMask(P).xorMask(num1Index,num1Mask);
+      s.standMask(P).xorMask(num1Index,num1Mask);
       oldPiece=s.getPieceAt(from);
       Piece newPiece=oldPiece.promoteWithMask(promoteMask);
       newPiece+=(to-from);
@@ -943,7 +699,7 @@ namespace osl
 		  Piece oldPiece, int num0, 
 		  int num1, int num1Index, mask_t num1Mask)
     {
-      s.getOffBoardMask(P).xorMask(num1Index,num1Mask);
+      s.standMask(P).xorMask(num1Index,num1Mask);
       s.setPieceOf(num0,oldPiece);
       s.setPieceOf(num1,target);
       s.setBoard(from,oldPiece);

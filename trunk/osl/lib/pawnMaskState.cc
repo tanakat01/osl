@@ -1,11 +1,8 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* pawnMaskState.cc
  */
-
 #include "osl/pawnMaskState.h"
 #include "osl/pawnMaskState.tcc"
+#include "osl/pieceTable.h"
 #include "osl/applyMove.h"
 #include "osl/doUndoMoveLock.tcc"
 #include "osl/record/csaIOError.h"
@@ -68,16 +65,16 @@ osl::PawnMaskState::~PawnMaskState(){}
 void osl::PawnMaskState::setPiece(Player player,Position pos,Ptype ptype){
   int num;
   for (num=0;num<40;num++){
-    if (!usedMask.isSet(num) && Piece_Table.getPtypeOf(num)==unpromote(ptype)
+    if (!used_mask.isSet(num) && Piece_Table.getPtypeOf(num)==unpromote(ptype)
 	&& (ptype!=KING || 
 	    num==PtypeTraits<KING>::indexMin+playerToIndex(player))){
-      usedMask.setNum(num);
+      used_mask.setNum(num);
 	
       Piece p(player,ptype,num,pos);
       setPieceOf(num,p);
       setBoard(pos,p);
       if (pos==Position::STAND())
-	offBoardMask[playerToIndex(player)].setNum(num);
+	standMask(player).setNum(num);
       else{
 	if (ptype==PAWN)
 	  setPos(pawnMask[playerToIndex(player)],pos);
@@ -93,9 +90,9 @@ void osl::PawnMaskState::setPiece(Player player,Position pos,Ptype ptype){
 
 void osl::PawnMaskState::setPieceAll(Player player){
   for (int num=0;num<40;num++){
-    if (!usedMask.isSet(num)){
-      usedMask.setNum(num);
-      offBoardMask[playerToIndex(player)].setNum(num);
+    if (!used_mask.isSet(num)){
+      used_mask.setNum(num);
+      standMask(player).setNum(num);
       Piece p(player,Piece_Table.getPtypeOf(num),num,Position::STAND());
       setPieceOf(num,p);
     }

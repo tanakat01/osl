@@ -1,4 +1,5 @@
 #include "osl/piece.h"
+#include "osl/pieceTable.h"
 #include "osl/pieceMask.h"
 #include "osl/slowBsf.h"
 
@@ -44,7 +45,7 @@ void PieceTest::testSize(){
 void PieceTest::testShow(){
   if (! isShortTest)
   {
-    for(int num=0;num<PIECE_SIZE;num++)
+    for(int num=0;num<Piece::SIZE;num++)
       std::cerr << num << ":" << Piece_Table.getPtypeOf(num) 
 		<< std::setbase(10) << std::endl;
   }

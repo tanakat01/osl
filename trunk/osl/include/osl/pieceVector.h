@@ -5,7 +5,7 @@
 #include <iosfwd>
 namespace osl
 {
-  class PieceVector : public FixedCapacityVector<Piece,PIECE_SIZE>
+  class PieceVector : public FixedCapacityVector<Piece,Piece::SIZE>
   {
   public:
     /**

@@ -2,6 +2,7 @@
 #define _HASH_TCC
 
 #include "osl/hash.h"
+#include "osl/pieceTable.h"
 #include "osl/doUndoMoveLock.h"
 #include "osl/applyMove.h"
 #include <iostream>
@@ -121,7 +122,7 @@ bool osl::HashState<State>::isConsistent(bool showError) const
   PieceStand blackStand;
   for (int num=0;num<40;num++)
   {
-    if (State::getOffBoardMask(BLACK).isSet(num))
+    if (State::standMask(BLACK).isSet(num))
       blackStand.add(Piece_Table.getPtypeOf(num));
   }
   if (hash.blackStand() != blackStand)

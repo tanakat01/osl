@@ -149,7 +149,7 @@ namespace osl
 			    const PtypeOPositionVector& oppPieces)
     {
       int val = 0;
-      CArray<int,PIECE_SIZE> vals;
+      CArray<int,Piece::SIZE> vals;
       const Player Opponent = PlayerTraits<P>::opponent;
       size_t i;
       for (i=0;i<oppPieces.size();i++)
