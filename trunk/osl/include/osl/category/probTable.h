@@ -44,18 +44,8 @@ namespace osl
     struct FixedValueTable : public ProbTable<1>
     {
       typedef ProbTable<1> base_t;
-      FixedValueTable(const char *home, const char *name)
-	: base_t(home, name)
-      {
-	assert(initialized());
-      }
-      FixedValueTable(size_t val)
-      {
-	prob[0] = val;
-	min = val;
-	filename[0] = 'f';
-	assert(initialized());
-      }
+      FixedValueTable(const char *home, const char *name);
+      FixedValueTable(size_t val);
     };
 
     const size_t PieceValueTableLength = 86;

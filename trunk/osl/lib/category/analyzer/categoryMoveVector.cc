@@ -5,7 +5,7 @@
 #include "osl/category/categoryListUtil.h"
 #include "osl/category/standardMoveGenerator.h"
 #include "osl/category/categoryUtil.h"
-#include <iostream>
+
 namespace osl
 {
   namespace category

@@ -10,6 +10,24 @@ template class osl::category::ProbTable<86>;
 template class osl::category::ProbTable<44032>;
 #endif
 
+/* ------------------------------------------------------------------------- */
+osl::category::
+FixedValueTable::FixedValueTable(const char *home, const char *name)
+  : base_t(home, name)
+{
+  assert(initialized());
+  assert(min == prob[0]);
+}
+osl::category::
+FixedValueTable::FixedValueTable(size_t val)
+{
+  prob[0] = val;
+  min = val;
+  filename[0] = 'f';
+  assert(initialized());
+}
+
+/* ------------------------------------------------------------------------- */
 osl::category::PieceValueTable::
 PieceValueTable(const char *home, const char *name)
   : base_t(home, name)
