@@ -37,7 +37,7 @@ namespace osl
 	setLogProb(l);
     }
 
-    Move getMove()const{ return move; }
+    const Move getMove()const{ return move; }
     int getLogProb()const{ return logProb; }
     bool validMove() const { return logProb > 0; }
   };
