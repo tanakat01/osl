@@ -17,28 +17,10 @@ namespace osl
       /**
        * 持駒の枚数に対する重み.
        */
-      struct StandWeight
+      struct StandWeightCommons
       {
-	CArray<double, PTYPE_MAX> weights;
-	StandWeight();
+	CArray<double, PTYPE_MAX+1> weights;
 	void readText(std::istream&);
-	double value(Ptype ptype, PieceStand stand) const
-	{
-	  assert(isBasic(ptype));
-	  return weights[ptype] * stand.get(ptype);
-	}
-	double eval(PieceStand stand) const
-	{
-	  double result = 0;
-	  result += value(GOLD, stand);
-	  result += value(PAWN, stand);
-	  result += value(LANCE, stand);
-	  result += value(KNIGHT, stand);
-	  result += value(SILVER, stand);
-	  result += value(BISHOP, stand);
-	  result += value(ROOK, stand);
-	  return result;
-	}
 	template <class State>
 	static PieceStand getStandSlow(const State& state, Player pl)
 	{
@@ -68,15 +50,41 @@ namespace osl
 	  }
 	  return result;
 	}
+      protected:
+	StandWeightCommons(); // no direct instantiation
+      };
+      
+
+      /**
+       * 持駒の枚数に対する重み.
+       */
+      struct StandWeight : public StandWeightCommons
+      {
+	StandWeight();
+	double value(Ptype ptype, PieceStand stand) const
+	{
+	  assert(isBasic(ptype));
+	  return weights[ptype] * stand.get(ptype);
+	}
+	double eval(PieceStand stand) const
+	{
+	  double result = 0;
+	  result += value(GOLD, stand);
+	  result += value(PAWN, stand);
+	  result += value(LANCE, stand);
+	  result += value(KNIGHT, stand);
+	  result += value(SILVER, stand);
+	  result += value(BISHOP, stand);
+	  result += value(ROOK, stand);
+	  return result;
+	}
       };
       /**
        * 有無のみを評価
        */
-      struct StandBinaryWeight
+      struct StandBinaryWeight : public StandWeightCommons
       {
-	CArray<double, PTYPE_MAX> weights;
 	StandBinaryWeight();
-	void readText(std::istream&);
 	double value(Ptype ptype, PieceStand stand)
 	{
 	  assert(isBasic(ptype));

@@ -16,14 +16,15 @@ namespace osl
 
       struct PtypeOTable3x3
       {
-	CArray<double, PTYPEO_MAX-PTYPEO_MIN> weights;
+	enum { SIZE = PTYPEO_MAX-PTYPEO_MIN + 1 };
+	CArray<double, SIZE> weights;
 	PtypeOTable3x3();
-	double value(const CArray<unsigned int, PTYPEO_MAX-PTYPEO_MIN>& counts,
+	double value(const CArray<unsigned int, SIZE>& counts,
 		     PtypeO ptypeo) const
 	{
 	  return counts[ptypeo-PTYPEO_MIN]*weights[ptypeo-PTYPEO_MIN];
 	}
-	double eval(const CArray<unsigned int, PTYPEO_MAX-PTYPEO_MIN>& counts) const
+	double eval(const CArray<unsigned int, SIZE>& counts) const
 	{
 	  double result = 0;
 	  result += value(counts, NEW_PTYPEO(BLACK,PPAWN));
@@ -68,19 +69,19 @@ namespace osl
 	 */
 	template <class State>
 	static void getCount(Player attacker, State& state, Move move, 
-			     CArray<unsigned int, PTYPEO_MAX-PTYPEO_MIN>& count)
+			     CArray<unsigned int, SIZE>& count)
 	{
 	  DoUndoMoveLock lock(state, move);
 	  const Player defender = alt(attacker);
 	  const Position pos = state.getKingPosition(defender);
-	  count[get(state, pos, UL)]++;
-	  count[get(state, pos, U)]++;
-	  count[get(state, pos, UR)]++;
-	  count[get(state, pos, L)]++;
-	  count[get(state, pos, R)]++;
-	  count[get(state, pos, DL)]++;
-	  count[get(state, pos, D)]++;
-	  count[get(state, pos, DR)]++;
+	  count[get(state, pos, UL) - PTYPEO_MIN]++;
+	  count[get(state, pos, U)  - PTYPEO_MIN]++;
+	  count[get(state, pos, UR) - PTYPEO_MIN]++;
+	  count[get(state, pos, L)  - PTYPEO_MIN]++;
+	  count[get(state, pos, R)  - PTYPEO_MIN]++;
+	  count[get(state, pos, DL) - PTYPEO_MIN]++;
+	  count[get(state, pos, D)  - PTYPEO_MIN]++;
+	  count[get(state, pos, DR) - PTYPEO_MIN]++;
 	}
       };
       
@@ -91,8 +92,8 @@ namespace osl
 	static void attackH(Player attacker, const State& state, Move move, 
 			    double& proofNumber, double& disProofNumber)
 	{
-	  CArray<unsigned int, PTYPEO_MAX-PTYPEO_MIN> count = { 0 };
-	  PtypeOTable3x3::getCount(attacker, state, move, count);
+	  CArray<unsigned int, PtypeOTable3x3::SIZE> count = { 0 };
+	  PtypeOTable3x3::getCount(attacker, const_cast<State&>(state), move, count);
 
 	  proofNumber    = proofWeights.eval(count);
 	  disProofNumber = disproofWeights.eval(count);
@@ -102,8 +103,8 @@ namespace osl
 	static void defenseH(Player attacker, const State& state, Move move, 
 			     double& proofNumber, double& disProofNumber)
 	{
-	  CArray<unsigned int, PTYPEO_MAX-PTYPEO_MIN> count = { 0 };
-	  PtypeOTable3x3::getCount(attacker, state, move, count);
+	  CArray<unsigned int, PtypeOTable3x3::SIZE> count = { 0 };
+	  PtypeOTable3x3::getCount(attacker, const_cast<State&>(state), move, count);
 
 	  proofNumber    = proofWeights.eval(count);
 	  disProofNumber = disproofWeights.eval(count);

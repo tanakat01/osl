@@ -14,5 +14,7 @@ osl::checkmate::discriminant::WeightedLiberty3x3::weights;
 osl::checkmate::h_estimator::KingTable
 osl::checkmate::discriminant::KingPosition::weights;
 
+osl::checkmate::h_estimator::PtypeOTable3x3 
+osl::checkmate::discriminant::PtypeO3x3::weights;
 
 /* ------------------------------------------------------------------------- */

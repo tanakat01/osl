@@ -4,14 +4,14 @@
 #include <iostream>
 
 osl::checkmate::h_estimator::
-StandWeight::StandWeight()
+StandWeightCommons::StandWeightCommons()
 {
   for (int i=0; i<PTYPE_MAX; ++i)
     weights[i] = 0.0;
 }
 
 void osl::checkmate::h_estimator::
-StandWeight::readText(std::istream& is)
+StandWeightCommons::readText(std::istream& is)
 {
   is >> weights[PAWN];
   is >> weights[LANCE];
@@ -23,24 +23,14 @@ StandWeight::readText(std::istream& is)
 }
 
 osl::checkmate::h_estimator::
+StandWeight::StandWeight()
+{
+}
+
+osl::checkmate::h_estimator::
 StandBinaryWeight::StandBinaryWeight()
 {
-  for (int i=0; i<PTYPE_MAX; ++i)
-    weights[i] = 0.0;
 }
-
-void osl::checkmate::h_estimator::
-StandBinaryWeight::readText(std::istream& is)
-{
-  is >> weights[PAWN];
-  is >> weights[LANCE];
-  is >> weights[KNIGHT];
-  is >> weights[SILVER];
-  is >> weights[GOLD];
-  is >> weights[BISHOP];
-  is >> weights[ROOK];
-}
-
 
 // ;;; Local Variables:
 // ;;; mode:c++
