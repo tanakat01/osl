@@ -10,8 +10,9 @@ extern bool isShortTest;
 
 // 一部を simpleHashRecordTest に分離する必要がある
 
-class simpleHashTableTest : public CppUnit::TestFixture {
-  CPPUNIT_TEST_SUITE(simpleHashTableTest);
+class SimpleHashTableTest : public CppUnit::TestFixture 
+{
+  CPPUNIT_TEST_SUITE(SimpleHashTableTest);
   CPPUNIT_TEST(testCreation);
   CPPUNIT_TEST(testSize);
   CPPUNIT_TEST(testAllocate);
@@ -34,21 +35,25 @@ public:
   void testSetMinimumRecordLimit();
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(simpleHashTableTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(SimpleHashTableTest);
 
 using namespace osl;
 using namespace osl::search;
 
-void simpleHashTableTest::testCreation() {
+void SimpleHashTableTest::testCreation() {
   SimpleHashTable table(1,1,false);
+  CPPUNIT_ASSERT_EQUAL(1, table.minimumRecordLimit());
+
+  SimpleHashTable table2(3,-4,false);
+  CPPUNIT_ASSERT_EQUAL(-4, table2.minimumRecordLimit());
 }
 
-void simpleHashTableTest::testSize() {
+void SimpleHashTableTest::testSize() {
   SimpleHashTable table(1,1,false);
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
 }
 
-void simpleHashTableTest::testAllocate() {
+void SimpleHashTableTest::testAllocate() {
   SimpleHashTable table(100,1,false);
   HashKey k;
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
@@ -59,7 +64,7 @@ void simpleHashTableTest::testAllocate() {
   CPPUNIT_ASSERT(! record->hasUpperBound(0));
 }
 
-void simpleHashTableTest::testIsRecordedUpper() {
+void SimpleHashTableTest::testIsRecordedUpper() {
   SimpleHashTable table(100,1,false);
   MoveLogProb m1;
   const HashKey k;
@@ -74,7 +79,7 @@ void simpleHashTableTest::testIsRecordedUpper() {
   CPPUNIT_ASSERT_EQUAL(value, record->upperBound);
 }
 
-void simpleHashTableTest::testIsRecordedLower() {
+void SimpleHashTableTest::testIsRecordedLower() {
   SimpleHashTable table(100,1,false);
   MoveLogProb m1;
   const HashKey k;
@@ -92,7 +97,7 @@ void simpleHashTableTest::testIsRecordedLower() {
 /** 
  * 2回登録したら深いほうの結果が残る 
  */
-void simpleHashTableTest::testOverWrite() {
+void SimpleHashTableTest::testOverWrite() {
   const HashKey k;
   MoveLogProb m1;
   const int shallow_limit = 100;
@@ -122,7 +127,7 @@ void simpleHashTableTest::testOverWrite() {
 }
 
 /** capacity を越えて insert しない */
-void simpleHashTableTest::testCapacity() {
+void SimpleHashTableTest::testCapacity() {
   const unsigned int capacity = 100;
   SimpleHashTable table(capacity,1,false);
   CPPUNIT_ASSERT_EQUAL(capacity, table.capacity());
@@ -170,7 +175,7 @@ void simpleHashTableTest::testCapacity() {
   }
 }
 
-void simpleHashTableTest::testClear() {
+void SimpleHashTableTest::testClear() {
   SimpleHashTable table(100,1,false);
   const HashKey k;
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
@@ -180,7 +185,7 @@ void simpleHashTableTest::testClear() {
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
 }
 
-void simpleHashTableTest::testSetMinimumRecordLimit() {
+void SimpleHashTableTest::testSetMinimumRecordLimit() {
   SimpleHashTable table(100,10000,false);
   const HashKey k;
   table.setMinimumRecordLimit(1000);
