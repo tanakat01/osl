@@ -27,7 +27,7 @@ void SearchRecorderTest::testWrite()
   recorder.recordTopLevelLowFail(m, 333);
   recorder.recordTopLevelHighFail(m, 444);
   recorder.startSearch(555);
-  recorder.finishSearch(m, 666, true);
+  recorder.finishSearch(m.getMove(), 1.0, true);
 }
 
 // ;;; Local Variables:

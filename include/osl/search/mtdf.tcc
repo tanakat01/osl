@@ -281,12 +281,22 @@ computeBestMoveOfPlayer(int limit)
   examineMoves<P>("uniqued moves", currentVal, limit, all_moves,
 		  lower_moves, higher_moves);
 
-  if (higher_moves.empty()) {
-    // low fail
-    return retryByLowerF<P>(record_in_table, limit, lower_moves, higher_moves);
+  Move best_move;
+  if (higher_moves.empty()) // low fail
+  {
+    best_move 
+      = retryByLowerF<P>(record_in_table, limit, lower_moves, higher_moves);
+  } 
+  else 
+  {
+    // high fail: loop 先頭での threshold の値以上の手を複数確認
+    best_move = selectBestMoveByHigherF<P>(record_in_table, limit, 
+					   lower_moves, higher_moves);
   }
-  // high fail: loop 先頭での threshold の値以上の手を複数確認
-  return selectBestMoveByHigherF<P>(record_in_table, limit, lower_moves, higher_moves);
+  base_t::recorder.setCheckmateCount(checkmate_searcher.totalNodeCount());
+  const double consumed = timer.getConsumedInDouble();
+  base_t::recorder.finishSearch(best_move, consumed,base_t::table->isVerbose());
+  return best_move;
 }
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
@@ -383,11 +393,6 @@ retryByLowerF(SimpleHashRecord *record, int limit,
   if (record)
     base_t::recordLowerBound(P, record, limit, *best_move, val);
 
-  base_t::recorder.addCheckmateCount(checkmate_searcher.searcher(BLACK).getTotalNodeCount());
-  base_t::recorder.addCheckmateCount(checkmate_searcher.searcher(WHITE).getTotalNodeCount());
-  base_t::recorder.finishSearch(best_move->moveLogProb(), 
-				val, base_t::table->isVerbose());
-
   // thresholdはこのまま: 最善手を振りわけたものを保存
   return best_move->getMove();
 }
@@ -470,10 +475,6 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
     assert(record->bestMove().getMove() == best_move->getMove());
   }
 
-  base_t::recorder.addCheckmateCount(checkmate_searcher.searcher(BLACK).getTotalNodeCount());
-  base_t::recorder.addCheckmateCount(checkmate_searcher.searcher(WHITE).getTotalNodeCount());
-  base_t::recorder.finishSearch(best_move->moveLogProb(), 
-				bestValue, base_t::table->isVerbose());
   // thresholdはこのまま: 最善手を振りわけたものを保存
   return best_move->getMove();
 }

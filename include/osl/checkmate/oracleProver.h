@@ -24,8 +24,10 @@ namespace osl
       State *state;
       PathEncoding path;
       Player attacker;
+      int node_count;
     public:
-      explicit OracleProver(Table& t) : table(t), attacker(t.getAttacker())
+      explicit OracleProver(Table& t) : table(t), attacker(t.getAttacker()),
+					node_count(0)
       {
       }
       /** 
@@ -44,6 +46,9 @@ namespace osl
       bool proofLose(State& state, const PathEncoding& path,
 		     ProofOracleDefense<Attacker> oracle,
 		     Move last_move=Move::INVALID());
+
+      int nodeCount() const { return node_count; }
+
       // private:
       template <Player P>
       void attack(CheckHashRecord *record, ProofOracleAttack<P> oracle);

@@ -45,7 +45,8 @@ template<typename State,class Table>
 inline
 bool osl::checkmate::BlockingSimulation<P>::
 proof(State& state, PathEncoding& path, Table& table, 
-      const CheckMove& target, const CheckHashRecord *guide)
+      const CheckMove& target, const CheckHashRecord *guide,
+      size_t& node_count)
 {
   assert(state.getTurn() == alt(P));
   ProofOracleAttack<P> oracle(guide);
@@ -56,6 +57,7 @@ proof(State& state, PathEncoding& path, Table& table,
   CallProver<prover_t,P> helper(&result, &prover, &state, oracle, path);
   ApplyMoveWithPath<PlayerTraits<P>::opponent>::doUndoMove
     (state, path, target.move, helper);
+  node_count += prover.nodeCount();
   return result;
 }
 
@@ -63,10 +65,11 @@ template<osl::Player P>
 template<typename State,class Table>
 bool osl::checkmate::BlockingSimulation<P>::
 proof(State& state, PathEncoding& path,
-      const CheckHashRecord *record, Table& table, const CheckMove& move)
+      const CheckHashRecord *record, Table& table, const CheckMove& move,
+      size_t& node_count)
 {
 #ifdef CHECKMATE_DEBUG
-  static stat::Ratio oracleFound("blocking proof:oracle found"), 
+  static stat::Ratio oracle_found("blocking proof:oracle found"), 
     proven("blocking proof:sim success");
 #endif
   CheckMoveList::const_iterator p=record->moves.begin();
@@ -77,12 +80,12 @@ proof(State& state, PathEncoding& path,
       break;
   }
 #ifdef CHECKMATE_DEBUG
-  oracleFound.add(p != record->moves.end());
+  oracle_found.add(p != record->moves.end());
 #endif    
   if (p == record->moves.end())
     return false;
   
-  const bool result = proof(state, path, table, move, p->record);
+  const bool result = proof(state, path, table, move, p->record, node_count);
 #ifdef CHECKMATE_DEBUG
   proven.add(result);
 #endif
@@ -93,7 +96,7 @@ template<osl::Player P>
 template<typename State,class Table>
 void osl::checkmate::BlockingSimulation<P>::
 proofSibling(State& state, PathEncoding& path, CheckHashRecord *record, 
-	     Table& table, const CheckMove& guide)
+	     Table& table, const CheckMove& guide, size_t& node_count)
 {
 #ifdef CHECKMATE_DEBUG
   static stat::Ratio proven("blocking proof:sibling");
@@ -112,7 +115,7 @@ proofSibling(State& state, PathEncoding& path, CheckHashRecord *record,
 	  (p->move, p->record, table, state.getHash(), path, record);
       }
       const bool result =
-	proof(state, path, table, *p, guide.record);
+	proof(state, path, table, *p, guide.record, node_count);
       if (result)
 	record->addToSolvedInDefense(*p, p->record->proofDisproof());
 #ifdef CHECKMATE_DEBUG

@@ -24,7 +24,8 @@ namespace osl
       template<class State, class Table>
       static void disproofDropSibling(State& state, PathEncoding& path,
 				      CheckHashRecord *record, Table& table,
-				      const CheckMove& oracle);
+				      const CheckMove& oracle,
+				      size_t& node_count);
       /**
        * NoPromote 用:
        * target を指した後，guide と同様に反証できるかどうかを確かめる
@@ -33,7 +34,7 @@ namespace osl
       static bool disproofNoPromote(State& state, PathEncoding& path, 
 				    CheckHashRecord *record, Table& table, 
 				    CheckMove& target, 
-				    const CheckMove& guide);
+				    const CheckMove& guide, size_t& node_count);
     private:
       /**
        * target を指した後，guide と同様に反証できるかどうかを確かめる
@@ -41,7 +42,7 @@ namespace osl
       template<class State, class Table>
       static bool disproof(State& state, PathEncoding& path, Table& table, 
 			   const CheckMove& target, 
-			   CheckHashRecord *guide);
+			   CheckHashRecord *guide, size_t& node_count);
 
     };
   } // namespace checkmate

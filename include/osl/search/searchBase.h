@@ -24,9 +24,7 @@ namespace osl
      * 小物のメソッド.
      */
     template<typename Eval, typename MoveGenerator, 
-	     typename Table=SimpleHashTable, 
-	     typename Recorder=NullRecorder,
-	     typename Probabilities=RealizationProbability>
+	     typename Table, typename Recorder, typename Probabilities>
     struct SearchBase :
       protected SearchEvalBase<Eval>
     {

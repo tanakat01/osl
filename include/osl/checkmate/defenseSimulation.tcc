@@ -47,19 +47,20 @@ template<typename State,class Table>
 inline
 bool osl::checkmate::DefenseSimulation<P>::
 disproof(State& state, PathEncoding& path, Table& table, 
-	 const CheckMove& target, CheckHashRecord *guide)
+	 const CheckMove& target, CheckHashRecord *guide, size_t& node_count)
 {
   check_assert(target.record);
   check_assert(state.getTurn() == P);
   DisproofOracleDefense<P> oracle(guide);
   check_assert(oracle.isValid());
   typedef OracleDisprover<State,Table> disprover_t;
-  disprover_t prover(table);
+  disprover_t disprover(table);
   bool result;
   CallDisprover<disprover_t,P> 
-    helper(&result, &prover, &state, oracle, path, target.move);
+    helper(&result, &disprover, &state, oracle, path, target.move);
   ApplyMoveWithPath<P>::doUndoMove
     (state, path, target.move, helper);
+  node_count += disprover.nodeCount();
   return result;
 }
 
@@ -68,14 +69,15 @@ template<class State, class Table>
 bool osl::checkmate::DefenseSimulation<P>::
 disproofNoPromote(State& state, PathEncoding& path, 
 		  CheckHashRecord *record, Table& table, 
-		  CheckMove& target, 
-		  const CheckMove& guide)
+		  CheckMove& target, const CheckMove& guide,
+		  size_t& node_count)
 {
 #ifdef CHECKMATE_DEBUG
   static stat::Ratio disproven("defense disproof:nopromote");
 #endif
   check_assert(guide.move.noPromote() == target.move);
-  const bool result = disproof(state, path, table, target, guide.record);
+  const bool result = disproof(state, path, table, target, guide.record,
+			       node_count);
   if (result)
   {
     if (target.record->proofDisproof().isCheckmateFail())
@@ -93,7 +95,7 @@ template<osl::Player P>
 template<typename State,class Table>
 void osl::checkmate::DefenseSimulation<P>::
 disproofDropSibling(State& state, PathEncoding& path, CheckHashRecord *record, 
-		    Table& table, const CheckMove& guide)
+		    Table& table, const CheckMove& guide, size_t& node_count)
 {
 #ifdef CHECKMATE_DEBUG
   static stat::Ratio disproven("defense disproof:drop sibling");
@@ -115,7 +117,7 @@ disproofDropSibling(State& state, PathEncoding& path, CheckHashRecord *record,
 	  (p->move, p->record, table, state.getHash(), path, record);
       }
       const bool result =
-	disproof(state, path, table, *p, guide.record);
+	disproof(state, path, table, *p, guide.record, node_count);
       if (result)
       {
 	if (p->record->proofDisproof().isCheckmateFail())

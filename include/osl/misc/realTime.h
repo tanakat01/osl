@@ -17,25 +17,22 @@ namespace misc
   };
   class RealTime
   {
-    timeval end;
-
+    timeval start, end;
   public:
     /** 
      * @param timeval 残り時間(秒)
      */
-    explicit RealTime (long timeleft, bool throwExceptionOnTimeout = false)
+    explicit RealTime (long timeleft)
     {
-      assert (false == throwExceptionOnTimeout);
-
-      gettimeofday (&end, 0);
+      gettimeofday (&start, 0);
+      end = start;
       end.tv_sec += timeleft;
     }
 
-    explicit RealTime (timeval timeleft, bool throwExceptionOnTimeout = false)
+    explicit RealTime (timeval timeleft)
     {
-      assert (false == throwExceptionOnTimeout);
-
-      gettimeofday (&end, 0);
+      gettimeofday (&start, 0);
+      end = start;
       end.tv_sec += timeleft.tv_sec;
       end.tv_usec += timeleft.tv_usec;
     }
@@ -61,14 +58,11 @@ namespace misc
       return false;
     }
 
-    timeval
-    getTimeLeft () const
+    static timeval diff(timeval l, timeval r)
     {
-      timeval now, ret;
-      gettimeofday (&now , 0);
-
-      ret.tv_sec = end.tv_sec - now.tv_sec;
-      ret.tv_usec = end.tv_usec - now.tv_usec;
+      timeval ret;
+      ret.tv_sec = l.tv_sec - r.tv_sec;
+      ret.tv_usec = l.tv_usec - r.tv_usec;
 
       if (ret.tv_usec < 0)
 	{
@@ -77,6 +71,23 @@ namespace misc
 	}
 
       return ret;
+    }
+    timeval getTimeLeft () const
+    {
+      timeval now;
+      gettimeofday (&now , 0);
+      return diff(end, now);
+    }
+    timeval getConsumed () const
+    {
+      timeval now;
+      gettimeofday (&now , 0);
+      return diff(now, start);
+    }
+    double getConsumedInDouble() const
+    {
+      timeval consumed = getConsumed();
+      return consumed.tv_sec + consumed.tv_usec/1000000.0;
     }
 
     long getTimeLeftApprox () const

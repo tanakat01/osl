@@ -19,23 +19,10 @@ const char *checkmateFileName = "currentCheck.csa";
 /** 以下を定義すると詰将棋に入った時の局面を別ファイルに保存する */
 // #define CHECKMATE_SEARCHER_DEBUG
 
-osl::search::NullRecorder::NullRecorder()
-  : node_count(0), quiescence_count(0), checkmate_count(0)
-{
-}
-
-osl::search::NullRecorder::~NullRecorder()
-{
-}
-
-void osl::search::NullRecorder::resetNodeCount()
-{
-  node_count = quiescence_count = checkmate_count = 0;
-}
-
 /* ------------------------------------------------------------------------- */
 
 osl::search::CountRecorder::CountRecorder()
+  : node_count(0), quiescence_count(0), checkmate_count(0)
 {
 }
 
@@ -43,14 +30,17 @@ osl::search::CountRecorder::~CountRecorder()
 {
 }
 
+void osl::search::CountRecorder::resetNodeCount()
+{
+  node_count = quiescence_count = checkmate_count = 0;
+}
+
 void osl::search::
-CountRecorder::finishSearch(const MoveLogProb& /*best_move*/, 
-			    int /* last_f */,
-			    bool verbose) const
+CountRecorder::finishSearch(Move /*best_move*/, double sec, bool verbose) const
 {
   if (! verbose)
     return;
-  reportCount(std::cerr);
+  reportCount(std::cerr, sec);
 }
 
 void osl::search::
@@ -59,6 +49,15 @@ CountRecorder::reportCount(std::ostream& os) const
   os << "#normal    : " << nodeCount() << "\n";
   os << "#quiescence: " << quiescenceCount() << "\n";
   os << "#checkmate : " << checkmateCount() << "\n";
+}
+
+void osl::search::
+CountRecorder::reportCount(std::ostream& os, double seconds) const
+{
+  reportCount(os);
+  const double total = nodeCount() + quiescenceCount() + checkmateCount();
+  os << "#total     : " << total
+     << " in " << seconds << " sec., " << total/seconds << " nodes/sec.\n";
 }
 
 /* ------------------------------------------------------------------------- */
@@ -277,11 +276,10 @@ SearchRecorder::startSearch(int limit) const
   CountRecorder::startSearch(limit);
 }
 void osl::search::
-SearchRecorder::finishSearch(const MoveLogProb& best_move, int last_f,
-			     bool verbose) const
+SearchRecorder::finishSearch(Move best_move, double sec, bool verbose) const
 {
-  stream() << "search finished\t" << best_move << "\t" << last_f << "\n";
-  CountRecorder::finishSearch(best_move, last_f, verbose);
+  stream() << "search finished\t" << best_move << "\n";
+  CountRecorder::finishSearch(best_move, sec, verbose);
 }
 
 void osl::search::

@@ -54,10 +54,12 @@ computeBestMoveIteratively(int limit, const int step,
 	std::cerr << "iteration " << limit_iterative 
 		  << " " << timer.getTimeLeftApprox() << " left\n";
       base_t::recorder.startSearch(limit_iterative);
-      const int best_value = alphaBetaSearch(search_move, limit_iterative);
-      base_t::recorder.addCheckmateCount(base_t::checkmate_searcher.searcher(BLACK).getTotalNodeCount());
-      base_t::recorder.addCheckmateCount(base_t::checkmate_searcher.searcher(WHITE).getTotalNodeCount());
-      base_t::recorder.finishSearch(search_move, best_value, base_t::table->isVerbose());
+      alphaBetaSearch(search_move, limit_iterative);
+      const double consumed = timer.getConsumedInDouble();
+      base_t::recorder.setCheckmateCount
+	(base_t::checkmate_searcher.totalNodeCount());
+      base_t::recorder.finishSearch(search_move.getMove(), consumed,
+				    base_t::table->isVerbose());
 
       if (base_t::table->isVerbose())
 	std::cerr << "selected " 
@@ -74,11 +76,12 @@ computeBestMoveIteratively(int limit, const int step,
     if (base_t::table->isVerbose())
       std::cerr << "go to final iteration\n";
     base_t::recorder.startSearch(limit_iterative);
-    const int best_value = alphaBetaSearch(search_move, limit_iterative);
-
-    base_t::recorder.addCheckmateCount(base_t::checkmate_searcher.searcher(BLACK).getTotalNodeCount());
-    base_t::recorder.addCheckmateCount(base_t::checkmate_searcher.searcher(WHITE).getTotalNodeCount());
-    base_t::recorder.finishSearch(search_move, best_value, base_t::table->isVerbose());
+    alphaBetaSearch(search_move, limit_iterative);
+    const double consumed = timer.getConsumedInDouble();
+    base_t::recorder.setCheckmateCount
+      (base_t::checkmate_searcher.totalNodeCount());
+    base_t::recorder.finishSearch(search_move.getMove(), consumed,
+				  base_t::table->isVerbose());
     last_best_move = search_move.getMove();
   }
   catch (std::exception& e)
