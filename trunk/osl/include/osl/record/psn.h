@@ -16,12 +16,12 @@ namespace osl
      */
     namespace psn
     {
-      Move strToMove(const std::string&, const SimpleState&);
-      Position strToPos(const std::string&);
+      const Move strToMove(const std::string&, const SimpleState&);
+      const Position strToPos(const std::string&);
       Ptype charToPtype(char);
 
-      std::string show(Move);
-      std::string show(Position);
+      const std::string show(Move);
+      const std::string show(Position);
       char show(Ptype);
     }
   } // record

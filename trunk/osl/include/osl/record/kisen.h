@@ -38,10 +38,10 @@ namespace osl
       SimpleState const initialState;
     public:
       static const size_t maxMoves=256;
-      KisenFile(const std::string& fileName);
+      explicit KisenFile(const std::string& fileName);
       size_t size() const{ return numberOfGames; }
       SimpleState const& getInitialState() const{ return initialState; }
-      vector<Move> getMoves(size_t index);
+      const vector<Move> getMoves(size_t index);
     };
   } // namespace record
   using record::KisenFile;
