@@ -43,12 +43,13 @@ namespace osl
       {
 	assert((!guide) || isCheckmateSuccess(guide->proofDisProof));
       }
+      
       /** bestMove の後に受方が defense をしたときのoracle */
       ProofOracleAttack expandOracle(Move defense)
       {
 	assert(guide);
-	for (CheckMoveList::const_iterator p=guide->moves.begin();
-	     p!=guide->moves.end(); ++p)
+	for (CheckMoveList::const_iterator p=guide->solvedMoves.begin();
+	     p!=guide->solvedMoves.end(); ++p)
 	{
 	  if (p->move == defense)
 	  {
