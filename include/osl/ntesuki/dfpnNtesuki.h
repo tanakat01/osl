@@ -20,8 +20,6 @@
 #include <unistd.h>
 #include <sstream>
 
-#define HASTE_IGNORE 0
-
 //#define GHI
 //#define GHI0
 
@@ -174,83 +172,101 @@ if (!(assertion))\
 	  return;
 	}
 
-	ntesuki_assert(!moves.empty());
-
 	const HashKey curHashKey = state.getHash();
 	ntesuki_assert (record->isVisited());
 
+	ntesuki_assert(!moves.empty());
+	/*
+	 * 攻める手の実行
+	 */
 	for (;;)
 	{
 	  ntesuki_assert (record->isVisited());
 	  unsigned int min_proof = ProofDisproof::BigProofNumber,
-	    sum_disproof = 0;
-	  unsigned int proofChild = ProofDisproof::BigProofNumber,
-	    proofChild2   = ProofDisproof::BigProofNumber,
-	    disproofChild = ProofDisproof::BigProofNumber;
+	    sum_disproof = 0,	//for non-old children
+	    max_disproof = 0;	//for old children
+	  unsigned int proof_child = ProofDisproof::BigProofNumber,
+	    proof_child2   = ProofDisproof::BigProofNumber,
+	    disproof_child = ProofDisproof::BigProofNumber;
 	  Move bestMove = Move::PASS();
 
 	  /* min_proof, sum_disproof, selectChild
 	   */
 	  bool loop = false;
+	  signed short min_old_child_age = SHRT_MAX;
+
 	  for (size_t i = 0; i < moves.size(); ++i)
 	  {
-	    unsigned int curProof = 1;
-	    unsigned int curDisproof = 1;
+	    unsigned int proof = 1;
+	    unsigned int disproof = 1;
 
-	    PdNtesukiRecord *childRecord =
+	    bool is_old = false;
+
+	    PdNtesukiRecord *record_child =
 	      table.find(curHashKey.newHashWithMove(moves[i]), moves[i].to());
 
-	    if (childRecord)
+	    if (record_child)
 	    {
-	      if (childRecord->isVisited())
+	      if (record_child->isVisited())
 	      {
+		/* ループ発見 */
 		loop = true;
 		continue;
 	      }
-	      else if((*childRecord)[passLeft].isPawnDropFoul(moves[i]))
+	      else if((*record_child)[passLeft].isPawnDropFoul(moves[i]))
 	      {
 		continue;
 	      }
 
-	      curProof = (*childRecord)[passLeft].proof();
-	      curDisproof = (*childRecord)[passLeft].disproof();
+	      proof = (*record_child)[passLeft].proof();
+	      disproof = (*record_child)[passLeft].disproof();
 
-#if HASTE_IGNORE
-	      if (0 == curDisproof)//不詰み
+	      if (0 == disproof)//不詰み
 	      {
+		assert(proof >= ProofDisproof::PROOF_LIMIT);
 		continue;
 	      }
-#endif
-	      if (INITIAL_DISPROOF_LIMIT <= curDisproof && curProof != 0)
+	      else if (0 == proof)//詰み
 	      {
-		std::cerr << "disproof limit corrupted?\n"
-			  << INITIAL_DISPROOF_LIMIT << "\t"
-			  << curDisproof << "\n"
-			  << state
-			  << moves[i] << "\n";
-		
+		assert(disproof >= ProofDisproof::DISPROOF_LIMIT);
+		result = ProofDisproof::Checkmate();
+		(*record)[passLeft] = result;
+		return;
 	      }
+
+	      ntesuki_assert(INITIAL_DISPROOF_LIMIT <= disproof ^ proof != 0);
+	      is_old = (record_child->distance <= record->distance);
 	    }
 
+	    min_proof = std::min(proof, min_proof);
 
-	    min_proof = std::min (curProof, min_proof);
-	    sum_disproof = addWithSaturation(ProofDisproof::DISPROOF_LIMIT,
-					     curDisproof, sum_disproof);
+	    if (!is_old)
+	    {
+	      sum_disproof = addWithSaturation(ProofDisproof::DISPROOF_LIMIT,
+					       disproof, sum_disproof);
+	    }
+	    else
+	    {
+	      max_disproof = std::max(disproof, max_disproof);
 
-	    if (curProof < proofChild)
+	      ntesuki_assert(disproof != 0);
+	      min_old_child_age = std::min(record->distance, min_old_child_age);
+	    }
+
+	    if (proof < proof_child)
 	    {
 	      bestMove = moves[i];
-	      proofChild2 = proofChild;
-	      proofChild = curProof;
-	      disproofChild = curDisproof;
+	      proof_child2 = proof_child;
+	      proof_child = proof;
+	      disproof_child = disproof;
 	    }
-	    else if (curProof < proofChild2)
+	    else if (proof < proof_child2)
 	    {
-	      proofChild2 = curProof;
+	      proof_child2 = proof;
 	    }
-	  }//min_proof, sum_disproof, selectChild
+	  }//selectChild
 
-	  if (Move::PASS() == bestMove)
+	  if (bestMove == Move::PASS())
 	  {
 	    if (loop) /* ループがあった */
 	    {
@@ -266,11 +282,15 @@ if (!(assertion))\
 	    }
 	  }
 
-	  /* Quick Hack : sum が (普通の手で)saturate したときには
-	   * PROOF_LIMIT だと問題
-	   */
 	  ntesuki_assert((min_proof != 0)  ^
 			 (sum_disproof >= ProofDisproof::DISPROOF_LIMIT));
+
+	  if (0 == sum_disproof)/* we only have older children */
+	  {
+	    sum_disproof = max_disproof;
+	    record->distance = min_old_child_age;
+	  }
+
 
 	  if ((proofLimit <= min_proof) ||
 	      (disproofLimit <= sum_disproof))
@@ -280,15 +300,15 @@ if (!(assertion))\
 	    return;
 	  }
 
-	  proofChild = std::min(proofLimit, proofChild2 + 1);
-	  ntesuki_assert (disproofLimit > sum_disproof);// disproofChild
-	  disproofChild = addWithSaturation(ProofDisproof::DISPROOF_LIMIT,
-					    disproofLimit, disproofChild) - sum_disproof;
+	  proof_child = std::min(proofLimit, proof_child2 + 1);
+	  ntesuki_assert (disproofLimit > sum_disproof);// disproof_child
+	  disproof_child = addWithSaturation(ProofDisproof::DISPROOF_LIMIT,
+					     disproofLimit, disproof_child) - sum_disproof;
 
 
 	  AttackHelper<DfpnNtesukiSearcher, P> helper(this,
-						      proofChild,
-						      disproofChild,
+						      proof_child,
+						      disproof_child,
 						      passLeft,
 						      distance + 1);
 	  ApplyMoveWithPath<P>::doUndoMove(state, path, bestMove, helper);
@@ -410,6 +430,7 @@ if (!(assertion))\
 	const bool underAttack
 	  = state.hasEffectBy(PlayerTraits<P>::opponent, kingPosition);
 
+	//王手のかかっている局面
 	if (underAttack)
 	{
 	  if (record->needMoveGeneration(0))
@@ -426,6 +447,7 @@ if (!(assertion))\
 	    return;
 	  }
 	}
+	//王手のかかっていない局面
 	else// !underAttack
 	{
 	  //パスができるか確認
@@ -443,11 +465,11 @@ if (!(assertion))\
 	    state.changeTurn();
 	    /* ループを見つける
 	     */
-	    PdNtesukiRecord *childRecord =
+	    PdNtesukiRecord *record_child =
 	      table.find(state.getHash(), Position::STAND());
 
-	    if (childRecord &&
-		childRecord->isVisited())
+	    if (record_child &&
+		record_child->isVisited())
 	    {
 	      result = ProofDisproof::LoopDetection();
 	      (*record)[passLeft] = result;
@@ -465,7 +487,7 @@ if (!(assertion))\
 	    passCount--;
 	    path.popMove(Move::PASS());
 	    state.changeTurn();
-	  }//パス成功
+	  }
 
 	  if (!result.isCheckmateSuccess())
 	  {
@@ -473,7 +495,7 @@ if (!(assertion))\
 	    ntesuki_assert (record->isVisited());
 	    return;
 	  }
-	  
+
 	  if (record->needMoveGeneration(1))
 	  {
 	    setUpDefenseNode<P>(record, 1, last_to);
@@ -503,74 +525,82 @@ if (!(assertion))\
 	for (;;)
 	{
 	  unsigned int min_disproof = ProofDisproof::BigProofNumber,
-	    sum_proof = 0;
-	  unsigned int disproofChild = ProofDisproof::BigProofNumber,
-	    disproofChild2 = ProofDisproof::BigProofNumber,
-	    proofChild     = ProofDisproof::BigProofNumber;
+	    sum_proof = 0,	//for non-old children
+	    max_proof = 0;	//for old children
+	  unsigned int disproof_child = ProofDisproof::BigProofNumber,
+	    disproof_child2 = ProofDisproof::BigProofNumber,
+	    proof_child     = ProofDisproof::BigProofNumber;
 	  Move bestMove = Move::PASS();
 
-	  /* min_disproof と sum_proof を求めつつ、
-	   * selectChild を実行
+	  /* min_disproof, sum_proof, selectChild を実行
 	   */
+	  signed short min_old_child_age = SHRT_MAX;
+
 	  for (size_t i = 0; i < moves.size(); ++i)
 	  {
-	    unsigned int curProof = 1;
-	    unsigned int curDisproof = 1;
+	    unsigned int proof = 1;
+	    unsigned int disproof = 1;
 
-	    PdNtesukiRecord *childRecord =
+	    bool is_old = false;
+
+	    PdNtesukiRecord *record_child =
 	      table.find(curHashKey.newHashWithMove(moves[i]), moves[i].to());
 
-	    if (childRecord)
+	    if (record_child)
 	    {
-	      if (childRecord->isVisited())
+	      if (record_child->isVisited())
 	      {
-		/* ループ発見
-		 */
+		/* ループ発見 */
 		result = ProofDisproof::LoopDetection();
 		(*record)[passLeft] = result;
 		ntesuki_assert (record->isVisited());
 		return;
 	      }
 
-	      curProof    = (*childRecord)[passLeft].proof();
-	      curDisproof = (*childRecord)[passLeft].disproof();
-#if HASTE_IGNORE
-	      if (0 == curProof)//詰み
+	      proof    = (*record_child)[passLeft].proof();
+	      disproof = (*record_child)[passLeft].disproof();
+	      if (0 == proof)//詰み
 	      {
+		assert(disproof >= ProofDisproof::DISPROOF_LIMIT);
 		continue;
 	      }
-#endif
-	      if (INITIAL_PROOF_LIMIT <= curProof && curDisproof != 0)
+	      else if (0 == disproof)//不詰み
 	      {
-		std::cerr << "proof limit corrupted?\n"
-			  << INITIAL_PROOF_LIMIT << "\t"
-			  << curProof << "\n"
-			  << state
-			  << moves[i] << "\n";
-		
+		assert(proof >= ProofDisproof::PROOF_LIMIT);
+		result = (*record_child)[passLeft];
+		(*record)[passLeft] = result;
+		return;
 	      }
+
+	      ntesuki_assert(INITIAL_PROOF_LIMIT <= proof ^ disproof != 0);
+	      is_old = (record_child->distance <= record->distance);
 	    }
 
-	    min_disproof = std::min (curDisproof, min_disproof);
-	    sum_proof = addWithSaturation(ProofDisproof::PROOF_LIMIT, 
-					  curProof, sum_proof);
+	    min_disproof = std::min (disproof, min_disproof);
 
-	    /* Quick Hack : sum が (普通の手で)saturate したときには
-	     * PROOF_LIMIT だと問題
-	     */
-	    ntesuki_assert((min_disproof != 0)  ^
-			   (sum_proof >= ProofDisproof::PROOF_LIMIT));
+	    if (!is_old)
+	    {
+	      sum_proof = addWithSaturation(ProofDisproof::PROOF_LIMIT, 
+					    proof, sum_proof);
+	    }
+	    else
+	    {
+	      max_proof = std::max(proof, max_proof);
 
-	    if (curDisproof < disproofChild)
+	      ntesuki_assert(proof != 0);
+	      min_old_child_age = std::min(record->distance, min_old_child_age);
+	    }
+
+	    if (disproof < disproof_child)
 	    {
 	      bestMove = moves[i];
-	      disproofChild2 = disproofChild;
-	      disproofChild = curDisproof;
-	      proofChild = curProof;
+	      disproof_child2 = disproof_child;
+	      disproof_child = disproof;
+	      proof_child = proof;
 	    }
-	    else if (curDisproof < disproofChild2)
+	    else if (disproof < disproof_child2)
 	    {
-	      disproofChild2 = curDisproof;
+	      disproof_child2 = disproof;
 	    }
 	  }//selectChild
 
@@ -581,24 +611,31 @@ if (!(assertion))\
 	    return;
 	  }
 
+	  ntesuki_assert((min_disproof != 0)  ^
+			 (sum_proof >= ProofDisproof::PROOF_LIMIT));
+
+	  if (0 == sum_proof)/* we only have older children */
+	  {
+	    sum_proof = max_proof;
+	    record->distance = min_old_child_age;
+	  }
+
 	  if ((disproofLimit <= min_disproof) ||
 	      (proofLimit <= sum_proof))
 	  {
-	    ntesuki_assert ((min_disproof == 0) ^ (sum_proof < ((0xffffffffu / 16) - 4)));
-
 	    result = ProofDisproof(sum_proof, min_disproof);
 	    (*record)[passLeft] = result;
-	    ntesuki_assert (record->isVisited());
 	    return;
 	  }
 
-	  proofChild = addWithSaturation(ProofDisproof::DISPROOF_LIMIT, 
-					 proofLimit, proofChild) - sum_proof;
-	  disproofChild = std::min(disproofLimit, disproofChild2 + 1);
+	  proof_child = addWithSaturation(ProofDisproof::DISPROOF_LIMIT, 
+					 proofLimit, proof_child) - sum_proof;
+	  ntesuki_assert (proofLimit > sum_proof);// disproof_child
+	  disproof_child = std::min(disproofLimit, disproof_child2 + 1);
 
 	  DefenseHelper<DfpnNtesukiSearcher, P> helper(this,
-						       proofChild,
-						       disproofChild,
+						       proof_child,
+						       disproof_child,
 						       passLeft,
 						       distance + 1);
 	  ApplyMoveWithPath<P>::doUndoMove(state, path, bestMove, helper);
@@ -624,7 +661,7 @@ if (!(assertion))\
 	       && passLimit < maxPass;
 	     ++passLimit)
 	{
-	  if (verbose) std::cerr << "passlimit\t" << passLimit << std::endl;
+	  if (verbose) std::cerr << "passlimit\t" << passLimit << "...";
 	  ntesuki_assert (!record->isVisited());
 	  if (P == state.getTurn())
 	  {
@@ -637,10 +674,11 @@ if (!(assertion))\
 						ProofDisproof::DISPROOF_LIMIT / 4 - 1,
 						passLimit, Position::STAND(), 0);
 	  }
+	  if (verbose) std::cerr << result << std::endl;
 	  if (result.isCheckmateSuccess()) return passLimit;
 
 	  ntesuki_assert(result.isCheckmateFail());
-	}
+	}//for
 	ntesuki_assert(passLimit == maxPass);
 
 	return NtesukiNotFound;
