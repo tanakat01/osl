@@ -65,6 +65,7 @@ OBJS = 	generateAddEffectMoves.o generateAllMoves.o generateEscapeMoves.o \
 	simpleCheckHashTable.o arrayCheckHashTable.o compositEvalHashEffectState.o\
 	limitToCheckCount.o checkmateSearcher.o checkMateRecorder.o \
 	checkHashRecord.o checkMoveGenerator.o oraclePool.o oracleProver.o \
+	dualCheckMateSearcher.o pieceStand.o \
 	captureEscapeMoveGen.o otherMoveGen.o tableAnalyzer.o  \
 	boardEffectState.o pieceVector.o proofDisProof.o otherProbTable.o \
 	$(PPAIR_OBJS)
