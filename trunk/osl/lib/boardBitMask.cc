@@ -1,5 +1,6 @@
 #include "osl/boardBitMask.h"
 #include "osl/ptype.h"
+#include "osl/ptypeTable.h"
 #include <iostream>
 
 namespace osl{

@@ -1,9 +1,7 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 #include "osl/piece.h"
 #include "osl/move.h"
 #include <boost/static_assert.hpp>
+#include <iostream>
 
 namespace osl
 {
@@ -28,7 +26,7 @@ bool osl::Move::isValid() const
 std::ostream& osl::operator<<(std::ostream& os,const Move move)
 {
   if (move.isPass())
-      return os << "MOVE_PASS";
+    return os << "MOVE_PASS";
   const Player turn = move.player();
   if (move.from().isPieceStand()) {
     os << "Drop(" << turn << "," << move.ptype() << "," << move.to() << ")";

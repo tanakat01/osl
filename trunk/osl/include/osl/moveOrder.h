@@ -4,6 +4,7 @@
 #define _MOVEORDER_H
 
 #include "osl/move.h"
+#include <algorithm>
 namespace osl
 {
   struct MoveOrder

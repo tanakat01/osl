@@ -2,18 +2,17 @@
 #define _PTYPE_LIST_H
 
 #include "osl/ptype.h"
-#include <iostream>
+#include "osl/ptypeTraits.h"
+#include <iosfwd>
 #include <boost/static_assert.hpp>
-namespace osl{
-  
+namespace osl
+{
   /** PTypeList namespace */
   namespace ptl{
 
     class NullPtype{
     public:
-      static void show(std::ostream& os){
-	os << "()";
-      }
+      static void show(std::ostream& os);
     };
 
     template<Ptype T,class U>
@@ -41,11 +40,7 @@ namespace osl{
       BOOST_STATIC_ASSERT(IsPtypeList<U>::isPtypeList);
       static const Ptype value=T;
       typedef U Tail;
-      static void show(std::ostream& os){
-	os << "(" << value << " ";
-	Tail::show(os);
-	os << ")";
-      }
+      static void show(std::ostream& os);
     };
 
 

@@ -1,10 +1,41 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* ntesukiMoveGenerator.cc
  */
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include "osl/numEffectState.h"
+#include <iostream>
+
+osl::ntesuki::
+GetAttackMoves::~GetAttackMoves()
+{
+  if (verbose)
+  {
+    std::cerr << "GetAttackMoves\t"
+	      << reducedMovesCount << "/"
+	      << allMovesCount << "\n";
+  }
+}
+
+osl::ntesuki::
+GetMultipleAttackMoves::~GetMultipleAttackMoves()
+{
+  if (verbose)
+  {
+    std::cerr << "GetMultipleAttackMoves\t"
+	      << reducedMovesCount << "/"
+	      << allMovesCount << "\n";
+  }
+}
+
+osl::ntesuki::
+GetLimitedAttackMoves::~GetLimitedAttackMoves()
+{
+  if (verbose)
+  {
+    std::cerr << "GetLimitedAttackMoves\t"
+	      << reducedMovesCount << "/"
+	      << allMovesCount << "\n";
+  }
+}
 
 #if 0
 namespace osl

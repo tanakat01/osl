@@ -1,7 +1,7 @@
 /* piece.cc
  */
 #include "osl/pieceTable.h"
-#include <iostream>
+#include "osl/ptypeTraits.h"
 
 template<osl::Ptype T>
 void osl::PieceTable::initPtype()

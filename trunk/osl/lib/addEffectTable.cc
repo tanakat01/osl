@@ -1,4 +1,6 @@
 #include "osl/addEffectTable.h"
+#include "osl/ptypeTable.h"
+#include "osl/directionTable.h"
 
 namespace osl{
   /**

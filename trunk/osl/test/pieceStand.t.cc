@@ -1,4 +1,5 @@
 #include "osl/pieceStand.h"
+#include "osl/ptypeTable.h"
 #include "osl/random.h"
 
 #include <cppunit/TestCase.h>

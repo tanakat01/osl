@@ -40,7 +40,7 @@ namespace osl
 	if(canPromote(ptype)){
 	  if (to.canPromote<P>()){
 	    ac.simpleMove(from,to,promote(ptype),true,P);
-	    if(canDropTo<P>(ptype,to)){
+	    if(Ptype_Table.canDropTo(P, ptype,to)){
 	      ac.simpleMove(from,to,ptype,false,P);
 	    }
 	  }

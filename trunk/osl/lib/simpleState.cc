@@ -424,7 +424,7 @@ bool osl::SimpleState::isValidMoveByRule(Move move,bool show_error) const
   if (from.isPieceStand()) // 打つ手
   { 
     // 動けない場所ではないか?
-    if (!canDropTo(turn,ptype,to))
+    if (! Ptype_Table.canDropTo(turn,ptype,to))
     {
       if (show_error) std::cerr << " can't drop to : " << move << std::endl;
       return false;
@@ -460,7 +460,9 @@ bool osl::SimpleState::isValidMoveByRule(Move move,bool show_error) const
     }
     // promoteしていない時に強制promoteでないか?
     if ((! isPromoted(ptype)
-	 && !canDropTo(turn,getPtype(old_ptypeo),to)) && !move.isPromote()) {
+	 && ! Ptype_Table.canDropTo(turn,getPtype(old_ptypeo),to)) 
+	&& !move.isPromote()) 
+    {
       if (show_error) 
 	std::cerr << " must promote to this position : " << move << std::endl;
       return false;

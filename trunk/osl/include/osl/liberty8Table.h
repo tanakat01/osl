@@ -5,7 +5,9 @@
 #include "osl/carray.h"
 #include "osl/board.h"
 #include "osl/ptype.h"
+#include "osl/ptypeTable.h"
 #include "osl/nearMask.h"
+#include "osl/carray2d.h"
 #include <iosfwd>
 namespace osl
 {

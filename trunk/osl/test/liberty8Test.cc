@@ -5,7 +5,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/applyMove.h"
 #include <fstream>
-#include <iomanip>
+#include <iostream>
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 

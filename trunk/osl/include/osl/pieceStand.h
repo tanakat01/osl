@@ -81,16 +81,10 @@ namespace osl
     }
 
     /**
-     * 加算可能なら加える
+     * 加算可能なら加える.
+     * 使ってないので .cc に移動．
      */
-    void tryAdd(Ptype type)
-    {
-      const int max 
-	= Ptype_Table.getIndexLimit(type) - Ptype_Table.getIndexMin(type);
-      assert(max >= 0);
-      if (static_cast<int>(get(type)) != max)
-	add(type);
-    }
+    void tryAdd(Ptype type);
     /**
      * 1枚以上持っていれば減らす
      */
@@ -99,6 +93,11 @@ namespace osl
       if (get(type))
 	sub(type);
     }
+
+    /**
+     * 一種類の駒しかない
+     */
+    bool atMostOneKind() const;
 
     /**
      * pieceStand同士の加算，減算.
@@ -110,7 +109,7 @@ namespace osl
       const PieceStand copy(*this);
 #endif
       assert(! ps.testCarries());
-      assert(countBit(ps.getFlags()) <= 1);
+      assert(ps.atMostOneKind());
       flags += ps.getFlags();
       assert(carryUnchangedAfterAdd(copy, ps));
     }
@@ -120,7 +119,7 @@ namespace osl
       const PieceStand copy(*this);
 #endif
       assert(! ps.testCarries());
-      assert(countBit(ps.getFlags()) <= 1);
+      assert(ps.atMostOneKind());
       flags -= ps.getFlags();
       assert(carryUnchangedAfterSub(copy, ps));
     }

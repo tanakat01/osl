@@ -1,8 +1,9 @@
 #ifndef _NEARMASKE_H
 #define _NEARMASKE_H
-#include "osl/player.h"
+#include "osl/ptypeTraits.h"
 #include "osl/direction.h"
 #include "osl/piece.h"
+
 namespace osl{
   /**
    * board baseとpiece baseの2種類が考えられる

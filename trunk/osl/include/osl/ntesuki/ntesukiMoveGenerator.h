@@ -146,6 +146,7 @@ namespace osl {
       GetAllAttackMoves(bool verbose = false)
 	: verbose(verbose) {}
 
+      
       template <Player P>
       void generate(const state_t& state,
 			   osl::MoveVector& moves,
@@ -184,15 +185,7 @@ namespace osl {
       {
       }
 
-      ~GetAttackMoves()
-      {
-	if (verbose)
-	{
-	  std::cerr << "GetAttackMoves\t"
-		    << reducedMovesCount << "/"
-		    << allMovesCount << "\n";
-	}
-      }
+      ~GetAttackMoves();
       
       template <Player P>
       void generate(const state_t& state,
@@ -275,15 +268,7 @@ namespace osl {
       {
       }
 
-      virtual ~GetMultipleAttackMoves()
-      {
-	if (verbose)
-	{
-	  std::cerr << "GetMultipleAttackMoves\t"
-		    << reducedMovesCount << "/"
-		    << allMovesCount << "\n";
-	}
-      }
+      virtual ~GetMultipleAttackMoves();
 
       template <Player P>
       void generate(const state_t& state,
@@ -358,15 +343,7 @@ namespace osl {
       {
       }
 
-      ~GetLimitedAttackMoves()
-      {
-	if (verbose)
-	{
-	  std::cerr << "GetLimitedAttackMoves\t"
-		    << reducedMovesCount << "/"
-		    << allMovesCount << "\n";
-	}
-      }
+      ~GetLimitedAttackMoves();
 
       template <Player P>
       void generate(const state_t& state,

@@ -1,4 +1,5 @@
 #include "osl/liberty8Table.h"
+#include "osl/directionTable.h"
 #include "osl/stl/vector.h"
 #include <iostream>
 #include <iomanip>

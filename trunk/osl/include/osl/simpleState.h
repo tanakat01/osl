@@ -4,10 +4,13 @@
 #define _SIMPLE_STATE_H
 
 #include "osl/direction.h"
+#include "osl/directionTable.h"
 #include "osl/board.h"
 #include "osl/ptype.h"
+#include "osl/ptypeTraits.h"
 #include "osl/piece.h"
 #include "osl/pieceMask.h"
+#include "osl/effectContent.h"
 #include "osl/move.h"
 #include "osl/player.h"
 #include "osl/loki.h"
@@ -16,6 +19,7 @@
 #include "osl/effect_action/pieceFilter.h"
 #include "osl/applyDoUndoXMove.h"
 #include "osl/doUndoMoveLockForward.h"
+#include "osl/ptypeTable.h"
 
 #include <iosfwd>
 

@@ -1,4 +1,6 @@
 #include "osl/carray2d.h"
+#include "osl/offset32.h"
+#include "osl/effectContent.h"
 #include "osl/ptype.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

@@ -1,10 +1,9 @@
-#include "osl/trace.h"
-OSL_TRACE;
-
 /* pieceStand.cc
  */
 #include "osl/pieceStand.h"
+#include "osl/ptypeTable.h"
 #include "osl/simpleState.h"
+#include "osl/mask.h"
 #include <boost/static_assert.hpp>
 #include <iostream>
 
@@ -40,6 +39,20 @@ PieceStand(Player pl, const SimpleState& state)
     const Ptype ptype = PieceStand::order[i];
     add(ptype, state.countPiecesOnStand(pl, ptype));
   }
+}
+
+void osl::PieceStand::tryAdd(Ptype type)
+{
+  const int max 
+    = Ptype_Table.getIndexLimit(type) - Ptype_Table.getIndexMin(type);
+  assert(max >= 0);
+  if (static_cast<int>(get(type)) != max)
+    add(type);
+}
+
+bool osl::PieceStand::atMostOneKind() const
+{
+  return countBit(getFlags()) <= 1;
 }
 
 bool osl::PieceStand::
