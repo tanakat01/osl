@@ -3,6 +3,7 @@
 #include "osl/csa.h"
 #include "osl/perfmon.h"
 #include "osl/numSimpleEffect.h"
+#include "osl/genUniqAction.h"
 #include <algorithm>
 #include <fstream>
 using namespace osl;
@@ -15,7 +16,7 @@ void doEscapeMovesTest::setUp(){
 "P4 *  * +FU-FU *  *  *  *  *\n"
 "P5+KE * -KE * +FU *  * +FU *\n"
 "P6 *  *  * +FU+GI-FU *  * +FU\n"
-"P7+KE *  * -UM *  *  *  *  *  *\n"
+"P7+KE * -UM *  *  *  *  *  *  *\n"
 "P8 *  *  *  *  *  *  *  *  * \n"
 "P9 * +OU * -GI *  *  *  * -NG\n"
 "P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
@@ -25,44 +26,9 @@ void doEscapeMovesTest::setUp(){
 ).getInitialState();
 }
 
-template<class State>
-class MyAction {
-  static const size_t MoveMax=600;
-  Move moves[MoveMax];
-  int index;
-public:
-  MyAction() { init(); }
-  // setter, getter
-  size_t size() const { return index; }
-  void init() { index=0; }
-  Move& operator[](size_t i){
-    return moves[i];
-  }
-  Move* begin() { return &moves[0]; }
-  Move* end() { return &moves[index]; }
-  //
-  bool isMember(Move move){
-      return std::find(begin(),end(),move)!=end();
-  }
-  void addMove(Move move){
-    if(!isMember(move))
-      moves[index++]=move;
-    assert(size()<MoveMax);
-  }
-  // 
-  void doSimpleMove(State& state,Position from,Position to,Ptype ptype, bool isPromote,Player p){
-    addMove(newMove(from,to,ptype,PTYPE_EMPTY,isPromote,p));
-  }
-  void doUnknownMove(State& state,Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p){
-    addMove(newMove(from,to,ptype,getPtype(p1),isPromote,p));
-  }
-  void doPutMove(State& state,Position to,Ptype ptype,Player p){
-    addMove(newPut(to,ptype,p));
-  }
-};
 
 template<class State>
-std::ostream& operator<<(std::ostream& os,MyAction<State> action){
+std::ostream& operator<<(std::ostream& os,GenUniqAction<State> action){
   os << "Action:" << std::endl;
   for(size_t i=0;i<action.size();i++)
     os << i << ":" << action[i] << std::endl;
@@ -74,8 +40,8 @@ typedef EffectState<BitSimpleState,NumSimpleEffectTable<BitSimpleState> > NumEff
 
 void doEscapeMovesTest::testValid(){
   NumEffectState eState(state);
-  MyAction<NumEffectState> moves;
-  DoEscapeMoves<NumEffectState,MyAction>::
+  GenUniqAction<NumEffectState> moves;
+  DoEscapeMoves<NumEffectState,GenUniqAction>::
     doMoves(eState,BLACK,eState.getPieceAt(newPosition(8,9)),newPosition(8,3),moves);
   for(size_t i=0;i<moves.size();i++)
     CPPUNIT_ASSERT(eState.isAlmostValidMove(moves[i]) ||
@@ -85,10 +51,10 @@ void doEscapeMovesTest::testValid(){
 
 void doEscapeMovesTest::testCapture(){
   NumEffectState eState(state);
-  MyAction<NumEffectState> moves;
-  DoEscapeMoves<NumEffectState,MyAction>::
+  GenUniqAction<NumEffectState> moves;
+  DoEscapeMoves<NumEffectState,GenUniqAction>::
     doMoves(eState,BLACK,eState.getPieceAt(newPosition(8,9)),newPosition(8,3),moves);
-  CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(9,5),newPosition(8,3),KNIGHT,PROOK,true,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(9,5),newPosition(8,3),PKNIGHT,PROOK,true,BLACK)));
   CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(9,5),newPosition(8,3),KNIGHT,PROOK,false,BLACK)));
   CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(8,2),newPosition(8,3),PPAWN,PROOK,false,BLACK)));
 }
@@ -98,8 +64,8 @@ void doEscapeMovesTest::testCapture(){
  */
 void doEscapeMovesTest::testEscape(){
   NumEffectState eState(state);
-  MyAction<NumEffectState> moves;
-  DoEscapeMoves<NumEffectState,MyAction>::
+  GenUniqAction<NumEffectState> moves;
+  DoEscapeMoves<NumEffectState,GenUniqAction>::
     doMoves(eState,BLACK,eState.getPieceAt(newPosition(8,9)),newPosition(8,3),moves);
   // valid escape
   CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(8,9),newPosition(9,8),KING,PTYPE_EMPTY,false,BLACK)));
@@ -113,8 +79,8 @@ void doEscapeMovesTest::testEscape(){
 // 
 void doEscapeMovesTest::testMid(){
   NumEffectState eState(state);
-  MyAction<NumEffectState> moves;
-  DoEscapeMoves<NumEffectState,MyAction>::
+  GenUniqAction<NumEffectState> moves;
+  DoEscapeMoves<NumEffectState,GenUniqAction>::
     doMoves(eState,BLACK,eState.getPieceAt(newPosition(8,9)),newPosition(8,3),moves);
   CPPUNIT_ASSERT(moves.isMember(newMove(newPosition(9,7),newPosition(8,5),KNIGHT,PTYPE_EMPTY,false,BLACK)));
   CPPUNIT_ASSERT(moves.isMember(newPut(newPosition(8,4),PAWN,BLACK)));
@@ -154,13 +120,13 @@ static void testMoveFile(const std::string& fileName){
   std::vector<osl::Move> moves=rec.getMoves();
 #if 0
   for(unsigned int i=0;i<moves.size();i++){
-    MyAction<NumEffectState> allMoves;
-    DoAllMoves<NumEffectState,MyAction>::doMoves(eState,eState.getTurn(),allMoves);
+    GenUniqAction<NumEffectState> allMoves;
+    DoAllMoves<NumEffectState,GenUniqAction>::doMoves(eState,eState.getTurn(),allMoves);
     for(int y=1;y<=9;y++)
       for(int x=9;x>0;x--){
 	Position pos=newPosition(x,y);
-	MyAction<NumEffectState> effectMoves;
-	DoAddEffectMoves<NumEffectState,MyAction>::
+	GenUniqAction<NumEffectState> effectMoves;
+	DoAddEffectMoves<NumEffectState,GenUniqAction>::
 	  doMoves(eState,eState.getTurn(),pos,effectMoves);
 	for(size_t j=0;j<effectMoves.size();j++){
 	  CPPUNIT_ASSERT( (eState.isAlmostValidMove(effectMoves[j],true)  &&
