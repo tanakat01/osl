@@ -65,6 +65,25 @@ void ProofPiecesTest::testLeaf()
 			    "-\n").getInitialState());
     const PieceStand proof_pieces 
       = ProofPieces::leaf(state, BLACK, state.getHash().blackStand());
+    CPPUNIT_ASSERT_EQUAL(PieceStand(), proof_pieces);
+  }
+  {
+    // ¹ç¶ð²ÄÇ½¤Ê¾õ¶·¤ÎÆÈÀê
+    HashEffectState state(CsaString(
+			    "P1 *  *  *  *  * +HI * -OU * \n"
+			    "P2 *  *  *  *  *  *  *  *  * \n"
+			    "P3 *  *  *  *  *  *  * +KI * \n"
+			    "P4 *  *  *  *  *  *  *  *  * \n"
+			    "P5 *  *  *  *  *  *  *  *  * \n"
+			    "P6 *  *  *  *  *  *  *  *  * \n"
+			    "P7 *  *  *  *  *  *  *  *  * \n"
+			    "P8 *  *  *  *  *  *  *  *  * \n"
+			    "P9 *  * +OU *  *  *  *  *  * \n"
+			    "P+00KI00KI00KI\n"
+			    "P-00AL\n"
+			    "-\n").getInitialState());
+    const PieceStand proof_pieces 
+      = ProofPieces::leaf(state, BLACK, state.getHash().blackStand());
     PieceStand gold;
     gold.add(GOLD);
     CPPUNIT_ASSERT_EQUAL(gold, proof_pieces);
