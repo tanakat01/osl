@@ -142,6 +142,13 @@ namespace osl
       s.ev = oldEval;
     }
   };
+
+  template<typename State,typename EvalT>
+  class DoUndoMoveLockSimple<EvalState<State, EvalT> >;
+  template<typename State,typename EvalT>
+  class DoUndoMoveLockCapture<EvalState<State, EvalT> >;
+  template<typename State,typename EvalT>
+  class DoUndoMoveLockDrop<EvalState<State, EvalT> >;
 }
 #endif // _EVAL_H
 // ;;; Local Variables:

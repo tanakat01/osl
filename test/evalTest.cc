@@ -177,7 +177,7 @@ void evalTest::testHashBug(){
   EvalHashEffectState eState(bugState);
   {
     HashKey h=eState.getHash();
-    DoUndoMoveLock(eState,newMove(newPosition(5,6),newPosition(5,5),PAWN,PTYPE_EMPTY,false,BLACK));
+    DoUndoMoveLock lock(eState,newMove(newPosition(5,6),newPosition(5,5),PAWN,PTYPE_EMPTY,false,BLACK));
     CPPUNIT_ASSERT(h!=eState.getHash());
   }
 }
