@@ -244,9 +244,11 @@ void testWinOrLose(const char *curFilename,
       }
     }
   }
-  ++numUnkown;
   if (verbose)
+  {
+    ++numUnkown;
     std::cerr << "unknown\n";
+  }
 }
 
 void search(const char *filename)

@@ -38,10 +38,19 @@ const CArray<unsigned int, 16> ptypeToNum = {{
   30,26,0,32,18,22,36,38,
 }};
 
-std::ostream& operator<<(std::ostream& os,const Piece piece){
-    return  os << "Piece(" << getOwner(piece) << "," << getPtype(piece) 
+std::ostream& operator<<(std::ostream& os,const Piece piece)
+{
+  if (isPiece(piece))
+    os << "Piece(" << getOwner(piece) << "," << getPtype(piece) 
 	       << ",num=" << getNum(piece) 
 	       << ",position=" << getPosition(piece) << ')';
+  else if (piece == PIECE_EMPTY)
+    os << "PIECE_EMPTY";
+  else if (piece == PIECE_EDGE)
+    os << "PIECE_EDGE";
+  else
+    os << "unkown piece?!";
+  return os;
 }
 
 std::ostream& csaShow(std::ostream& os, const Piece piece){
