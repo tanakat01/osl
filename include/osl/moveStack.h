@@ -26,6 +26,7 @@ namespace osl
       return data[size()-last];
     }
     size_t size() const { return data.size()-1; }
+    void dump() const;
   };
 } 
 #endif // _MOVE_STACK_H

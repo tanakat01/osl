@@ -249,6 +249,12 @@ examineMoves(const char *categoryName,
     {
       lastF=currentVal + base_t::delta(P);
       higherMoves.insert(std::make_pair(currentVal, *p));
+      if ((moves.size() > 30) && base_t::table->isVerbose())
+      {
+	std::cerr << currentVal << " ";
+	csaString(std::cerr, p->getMove());
+	std::cerr << "\n";
+      }
     }
     if (higherMoves.empty() 
 	&& (! base_t::isWinValue(alt(P), val)))
