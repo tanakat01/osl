@@ -9,6 +9,7 @@
 #include "osl/move.h"
 #include "osl/moveVector.h"
 #include <fstream>
+#include <iostream>
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 

@@ -28,6 +28,7 @@ typedef osl::BoardEffectState test_state_t;
 
 #include <algorithm>
 #include <fstream>
+#include <iostream>
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 

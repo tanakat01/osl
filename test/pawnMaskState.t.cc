@@ -8,6 +8,7 @@
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <fstream>
+#include <iostream>
 class pawnMaskStateTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE( pawnMaskStateTest );
