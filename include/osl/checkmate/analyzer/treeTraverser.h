@@ -26,11 +26,12 @@ namespace osl
 	RecordSet visited;
 	CheckStack analyzerStack;
 	RecordSet leaves;
+	const TwinTable& table;
 	/**
 	 * @see CheckTableAnalyzer::proofTreeSize
 	 */
       public:
-	explicit TreeTraverser(TreeWriter&);
+	TreeTraverser(TreeWriter&, const TwinTable&);
 
 	const RecordSet& getVisited() const { return visited; }
 	const RecordSet& getLeaveSet() const { return leaves; }

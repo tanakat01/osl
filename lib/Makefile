@@ -6,7 +6,7 @@ include $(OSL_HOME)/makefile.conf
 # type (cd osl/release; make) to build optimized library
 ifdef RELEASE
 else
-DEBUG = true
+DEBUG=t
 endif
 
 ifdef PROFILE
@@ -80,7 +80,7 @@ SEARCH_OBJS = killerMoveTable.o searchRecorder.o \
 	analyzer/dotAnalyzer.o analyzer/tableAnalyzer.o analyzer/recordSet.o \
 	analyzer/dotAnalyzerAll.o analyzer/dotAnalyzerProof.o \
 	analyzer/dotWriter.o analyzer/logWriter.o mtdf.o
-CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o \
+CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	simpleCheckHashTable.o arrayCheckHashTable.o \
 	checkmateSearcher.o checkmateRecorder.o checkMove.o oracleDisprover.o \
 	checkHashRecord.o checkMoveGenerator.o \

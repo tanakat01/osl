@@ -35,12 +35,12 @@ namespace osl
 {
   namespace checkmate
   {
-    static CheckStack checkStack;
+    static CheckStack check_stack;
 #ifdef CHECKMATE_DEBUG    
     void print_check_stack(int)
     {
       printf("oops\n");
-      printf("stack size %ld\n", (long int)checkStack.size());
+      printf("stack size %ld\n", (long int)check_stack.size());
       CheckmateRecorder::dumpStack();
     }
     class CheckSignalInitializer
@@ -84,9 +84,9 @@ void osl::checkmate::CheckmateRecorder::dumpStack()
 {
   if (currentState)
     std::cerr << *currentState << "\n";
-  std::cerr << checkStack;
-  if (! checkStack.empty())
-    checkStack[checkStack.size()-1].record->dump(std::cerr, 3);
+  std::cerr << check_stack;
+  if (! check_stack.empty())
+    check_stack[check_stack.size()-1].record->dump(std::cerr, 3);
 }
 
 void osl::checkmate::CheckmateRecorder::
@@ -139,7 +139,7 @@ CheckmateRecorder::enter(int depth, const char *name,
 			 const HashKey& key, const PathEncoding& path,
 			 unsigned int proofLimit, unsigned int disProofLimit)
 {
-  checkStack.push_back(CheckStackEntry(nextMove, name, record, key, path,
+  check_stack.push_back(CheckStackEntry(nextMove, name, record, key, path,
 				       proofLimit, disProofLimit));
 
   if (DepthTracer::maxVerboseLogDepth <= depth)
@@ -191,7 +191,7 @@ CheckmateRecorder::enter(int depth, const char *name,
 void osl::checkmate::CheckmateRecorder::leave(int depth, const char *name, 
 			      const CheckHashRecord *record)
 {
-  checkStack.pop_back();
+  check_stack.pop_back();
 
   if (DepthTracer::maxVerboseLogDepth <= depth)
     return;

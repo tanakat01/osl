@@ -7,6 +7,7 @@
 #include "osl/checkmate/checkMoveList.h"
 #include "osl/checkmate/checkAssert.h"
 #include "osl/checkmate/twinList.h"
+#include "osl/checkmate/twinTable.h"
 #include "osl/pieceStand.h"
 #include "osl/move.h"
 
@@ -183,6 +184,7 @@ namespace osl
        *  LoopDetection を含む
        */
       unsigned int selectBestAttackMove(const PathEncoding& path,
+					const TwinTable& table,
 					unsigned int& currentBestProofNumber,
 					unsigned int& currentSecondBestProofNumber,
 					unsigned int& currentDisproofNumber,
@@ -191,6 +193,7 @@ namespace osl
 					CheckMove *&bestChild);
       // TODO: かっこ悪いので何とかする
       unsigned int selectBestAttackMoveMain(const PathEncoding& path,
+					    const TwinTable& table,
 					    unsigned int& currentBestProofNumber,
 					    unsigned int& currentSecondBestProofNumber,
 					    unsigned int& currentDisproofNumber,
@@ -206,6 +209,7 @@ namespace osl
        * @return 証明されていない子供の disproof number のだいたいの平均
        */
       unsigned int selectBestDefenseMove(const PathEncoding& path,
+					 const TwinTable& table,
 					 unsigned int& currentBestDisproofNumber,
 					 unsigned int& currentSecondBestDisproofNumber,
 					 unsigned int& currentProofNumber,
@@ -333,10 +337,26 @@ namespace osl
 	return;
       }
       /**
+       * 全てのtwin entry を調べて，loopがあるかどうかを判定する.
        * path で this に到達した時に LoopDetection ならば TwinEntryを返す
        * TODO: 一手先の検索がほとんどなので，一手前のものを保存するのが良い?
        */
-      const TwinEntry* findLoop(const PathEncoding& path) const
+      const TwinEntry* findLoop(const PathEncoding& path, 
+				const TwinTable& table) const
+      {
+	if (twins.empty())
+	  return 0;
+
+	TwinList::const_iterator pos = twins.find(path);
+	if (pos != twins.end())
+	  return &*pos;
+	return table.findTwin(path);
+      }
+      /**
+       * twin list を調べて，loopがあるかどうかを判定する.
+       * simulation の場合は，twin list にあるループだけを対象とすれば良い
+       */
+      const TwinEntry* findLoopInList(const PathEncoding& path) const
       {
 	TwinList::const_iterator pos = twins.find(path);
 	if (pos != twins.end())
@@ -347,12 +367,20 @@ namespace osl
 
 
     inline const TwinEntry*
-    CheckMove::findLoop(const PathEncoding& path) const
+    CheckMove::findLoop(const PathEncoding& path, const TwinTable& table) const
     {
       check_assert(record);
       PathEncoding newPath = path;
       newPath.pushMove(move);
-      return record->findLoop(newPath);
+      return record->findLoop(newPath, table);
+    }
+    inline const TwinEntry*
+    CheckMove::findLoopInList(const PathEncoding& path) const
+    {
+      check_assert(record);
+      PathEncoding newPath = path;
+      newPath.pushMove(move);
+      return record->findLoopInList(newPath);
     }
   } // namespace checkmate
 

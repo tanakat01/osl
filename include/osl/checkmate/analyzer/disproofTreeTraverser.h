@@ -18,7 +18,8 @@ namespace osl
 	/** root から呼んでいない場合，isVisitedの判定ができないことがある*/
 	bool isPartialStack;
       public:
-	explicit DisproofTreeTraverser(TreeWriter&, bool isPartialStack=false);
+	DisproofTreeTraverser(TreeWriter&, const TwinTable&,
+			      bool isPartialStack=false);
 	~DisproofTreeTraverser();
       protected:      
 	void orNode(Move m, const CheckHashRecord *record, const HashKey& key, 

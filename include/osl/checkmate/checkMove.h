@@ -13,6 +13,7 @@ namespace osl
   {
     class CheckHashRecord;
     class TwinEntry;
+    class TwinTable;
     class MoveFlags
     {
       unsigned char flags;
@@ -114,7 +115,9 @@ namespace osl
        * CheckHashRecord.h で定義
        * @return 見つからなければ0
        */
-      inline const TwinEntry* findLoop(const PathEncoding& path) const;
+      inline const TwinEntry* findLoop(const PathEncoding& path,
+				       const TwinTable& table) const;
+      inline const TwinEntry* findLoopInList(const PathEncoding& path) const;
     };
     inline bool operator==(const CheckMove& l, const CheckMove& r)
     {

@@ -3,8 +3,8 @@
 #ifndef _SIMPLE_CHECK_HASHTABLE_H
 #define _SIMPLE_CHECK_HASHTABLE_H
 
-#include "osl/checkmate/proofDisproof.h"
 #include "osl/checkmate/checkHashRecord.h"
+#include "osl/checkmate/twinTable.h"
 #include <boost/scoped_ptr.hpp>
 
 namespace osl
@@ -14,10 +14,10 @@ namespace osl
   namespace checkmate
   {
     /**
-     * 詰将棋用のテーブル
-     * ArrayCheckHashTable と違って類似局面の利用はできない
+     * 詰将棋用のテーブル.
+     * DominanceTable, ArrayCheckHashTable と違って類似局面の利用はできない
      */
-    class SimpleCheckHashTable
+    class SimpleCheckHashTable : public TwinTableHolder
     {
       class Table;
       boost::scoped_ptr<Table> table;

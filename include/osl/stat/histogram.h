@@ -18,8 +18,9 @@ namespace osl
       size_t length;
       size_t width;
       int start;
+      bool show_on_destruct;
     public:
-      Histogram(size_t w, size_t len, int start=0);
+      Histogram(size_t w, size_t len, int start=0, bool show_on_destruct=false);
       ~Histogram();
       size_t safeIndex(size_t i) const
       {

@@ -12,7 +12,7 @@ namespace osl
   namespace checkmate
   {
     class CheckHashRecord;
-
+    class TwinTable;
     namespace analyzer
     {
       /**
@@ -24,9 +24,10 @@ namespace osl
        */
       class CheckTableAnalyzer
       {
+	const TwinTable& table;
 	bool useOutlineFormat;
       public:
-	explicit CheckTableAnalyzer(bool outline=true);
+	explicit CheckTableAnalyzer(const TwinTable&, bool outline=true);
 	~CheckTableAnalyzer();
     
 	/**

@@ -11,8 +11,8 @@ OSL_TRACE;
 #include <iostream>
 
 osl::checkmate::analyzer::
-ProofTreeTraverser::ProofTreeTraverser(TreeWriter& w)
-  : TreeTraverser(w)
+ProofTreeTraverser::ProofTreeTraverser(TreeWriter& w, const TwinTable& t)
+  : TreeTraverser(w, t)
 {
 }
 osl::checkmate::analyzer::
@@ -142,7 +142,7 @@ ProofTreeTraverser::andNode(Move, const CheckHashRecord *record,
       throw CorruptCheckTable(record, "unexamined move in proof and-node");
     }
 #ifndef NDEBUG
-    const TwinEntry *loopInNextMove = p->findLoop(path);
+    const TwinEntry *loopInNextMove = p->findLoop(path, table);
     assert(! loopInNextMove);
 #endif
     writer.showMove(record, *p);

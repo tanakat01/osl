@@ -81,7 +81,7 @@ disproofNoPromote(State& state, PathEncoding& path,
     if (isCheckmateFail(target.record->proofDisproof))
       record->addToSolvedInAttack(target, target.record->proofDisproof);
     else
-      check_assert(target.findLoop(path));
+      check_assert(target.findLoop(path, table.getTwinTable()));
   }
 #ifdef CHECKMATE_DEBUG
   disproven.add(result);
@@ -121,7 +121,7 @@ disproofDropSibling(State& state, PathEncoding& path, CheckHashRecord *record,
 	if (isCheckmateFail(p->record->proofDisproof))
 	  record->addToSolvedInAttack(*p, p->record->proofDisproof);
 	else
-	  check_assert(p->findLoop(path));
+	  check_assert(p->findLoop(path, table.getTwinTable()));
       }
 #ifdef CHECKMATE_DEBUG
       disproven.add(result);

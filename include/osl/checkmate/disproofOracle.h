@@ -44,17 +44,20 @@ namespace osl
 	  }
 	  else
 	  {
-	    TwinList::const_iterator p = guide->twins.find(path);
-	    if (p != guide->twins.end()) // LoopDetection
+	    if (const TwinEntry *loop = guide->findLoopInList(path)) // LoopDetection
 	    {
-	      nextGuide = p->move.record;
-	      bestMove = p->move.move;
+	      nextGuide = loop->move.record;
+	      bestMove = loop->move.move;
+	    }
+	    else
+	    {
+	      setValidTwins();
 	    }
 	  }
 	  check_assert((isCheckmateFail(guide->proofDisproof)
 			&& guide->hasBestMove() 
 			&& (getPlayer(guide->getBestMove()->move)==alt(Attacker)))
-		       || (guide->findLoop(path))
+		       || (guide->findLoopInList(path))
 		       || (guide->proofDisproof == NoEscape)
 		       || (guide->dump(), 0));
 	}
@@ -84,25 +87,31 @@ namespace osl
 	  }
 	  if ((! nextGuide) && (! guide->twins.empty()))
 	  {
-	    for (TwinList::const_iterator p=guide->twins.begin();
-		 p!=guide->twins.end(); ++p)
-	    {
-	      path = p->path;
-	      bestMove = p->move.move;
-	      nextGuide = p->move.record;
-	      if (nextGuide)
-		break;
-	    }
+	    setValidTwins();
 	  }
 	  check_assert((guide->hasBestMove() 
 			&& (getPlayer(guide->getBestMove()->move)==alt(Attacker))
 			&& (isCheckmateFail(guide->getBestMove()->record->proofDisproof)
-			    || (guide->getBestMove()->findLoop(path))))
-		       || (guide->findLoop(path))
+			    || (guide->getBestMove()->findLoopInList(path))))
+		       || (guide->findLoopInList(path))
 		       || (guide->proofDisproof == NoEscape)
 		       || (guide->dump(), 0));
 	}
       }
+    private:
+      void setValidTwins()
+      {
+	for (TwinList::const_iterator p=guide->twins.begin();
+	     p!=guide->twins.end(); ++p)
+	{
+	  path = p->path;
+	  bestMove = p->move.move;
+	  nextGuide = p->move.record;
+	  if (nextGuide)
+	    break;
+	}
+      }
+    public:
       Move oracle() 
       {
 	check_assert(guide && nextGuide);
@@ -126,7 +135,7 @@ namespace osl
       {
 	if (guide && 
 	    (! (isCheckmateFail(guide->proofDisproof)
-		|| guide->findLoop(path))))
+		|| guide->findLoopInList(path))))
 	{
 	  // TODO: ここに来るのは LoopDetection に失敗した時だけなので
 	  // 事前に効率的に判定したい
@@ -134,7 +143,7 @@ namespace osl
 	}
 	check_assert((!guide) 
 		     || isCheckmateFail(guide->proofDisproof)
-		     || guide->findLoop(path)
+		     || guide->findLoopInList(path)
 		     || (g->dump(), 0));
       }
       DisproofOracleAttack(const CheckHashRecord *g)
@@ -147,7 +156,7 @@ namespace osl
 	}
 	check_assert((!guide) 
 		     || isCheckmateFail(guide->proofDisproof)
-		     || guide->findLoop(path)
+		     || guide->findLoopInList(path)
 		     || (g->dump(), 0));
       }
       bool invalidNextOracle(const CheckMove& move) const
@@ -158,7 +167,7 @@ namespace osl
 	return (! isCheckmateFail(pdp))
 	  && (! (guide->bestResultInSolved == PawnCheckmate
 		 && (pdp == NoEscape)))
-	  && (! move.findLoop(path));
+	  && (! move.findLoopInList(path));
       }
       DisproofOracleDefense<Attacker> makeOracle(const CheckMove& move) const
       {
@@ -166,12 +175,12 @@ namespace osl
 #ifndef NDEBUG
 	const ProofDisproof& pdp = move.record->proofDisproof;
 #endif
-	const PathEncoding newPath(path, move.move);
-	check_assert(move.record->findLoop(newPath)
+	const PathEncoding new_path(path, move.move);
+	check_assert(move.record->findLoopInList(new_path)
 		     || (isCheckmateFail(pdp) && move.record->hasBestMove())
 		     || (move.record->proofDisproof == NoEscape)
 		     || (std::cerr << "oops " << move.move, guide->dump(), 0));
-	return DisproofOracleDefense<Attacker>(move.record, newPath);
+	return DisproofOracleDefense<Attacker>(move.record, new_path);
       }
       
       /** 攻方が attack をしたときのoracle */
@@ -179,7 +188,7 @@ namespace osl
       {
 	check_assert(guide);
 	check_assert(isCheckmateFail(guide->proofDisproof)
-		     || guide->findLoop(path));
+		     || guide->findLoopInList(path));
 	check_assert(getPlayer(attack) == Attacker);
 	const CheckMoveList& moves 
 	  = (guide->finalByDominance()
@@ -249,9 +258,9 @@ namespace osl
     inline DisproofOracleAttack<Attacker> 
     DisproofOracleDefense<Attacker>::expandOracle() const
     {
-      PathEncoding newPath = path;
-      newPath.pushMove(bestMove);
-      return DisproofOracleAttack<Attacker>(nextGuide, newPath);
+      PathEncoding new_path = path;
+      new_path.pushMove(bestMove);
+      return DisproofOracleAttack<Attacker>(nextGuide, new_path);
     }
   } // namespace checkmate
 } // namespace osl
