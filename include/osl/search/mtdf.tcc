@@ -331,6 +331,8 @@ examineMoves(const char *category_name,
       // low fail しそうなのでためておく
       lower_moves.insert(std::make_pair(val, *p));
       threshold = val - eval::delta(P); // どんどん f を下げて後で試す
+      threshold += Eval::captureValue(newPtypeO(P,PAWN)); // 歩2枚さらに下げる
+      threshold = EvalTraits<P>::max(threshold, base_t::winThreshold(alt(P)));
       currentVal = threshold - eval::delta(P);
     }
   }
@@ -392,7 +394,8 @@ retryByLowerF(SimpleHashRecord *record, int limit,
     base_t::recordLowerBound(P, record, limit, *best_move, val);
   base_t::recorder.finishSearch(best_move->moveLogProb(), 
 				val, base_t::table->isVerbose());
-  threshold = val - eval::delta(P);
+
+  // thresholdはこのまま: 最善手を振りわけたものを保存
   return best_move->getMove();
 }
 
@@ -475,7 +478,7 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
   }
   base_t::recorder.finishSearch(best_move->moveLogProb(), 
 				bestValue, base_t::table->isVerbose());
-  threshold = bestValue - eval::delta(P);
+  // thresholdはこのまま: 最善手を振りわけたものを保存
   return best_move->getMove();
 }
 
