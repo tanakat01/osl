@@ -3,10 +3,12 @@
 #ifndef GAME_PLAYING_CSALOGGER_H
 #define GAME_PLAYING_CSALOGGER_H
 
+#include "osl/player.h"
 #include <iosfwd>
 namespace osl
 {
   class Move;
+  class Sennichite;
   namespace state
   {
     class SimpleState;
@@ -31,12 +33,13 @@ namespace osl
       void popMove();
       void showTimeLeft(const TimeKeeper&);
       void writeComment(const char *comment);
-      void resign();
+      void resign(Player resigned);
       void inputError(const char *);
       void breakGame();
-      void endByRepetition();
+      void endByRepetition(const Sennichite&);
     private:
       void writeLine(const char *line);
+      void writeWinner(Player winner);
     };
 
   } // namespace game_playing

@@ -4,10 +4,10 @@
 #define _GAMESTATE_H
 
 #include "osl/state/hashEffectState.h"
-#include "osl/sennichite.h"
 #include <boost/scoped_ptr.hpp>
 namespace osl
 {
+  class Sennichite;
   namespace state
   {
     class SimpleState;
@@ -30,7 +30,7 @@ namespace osl
       explicit GameState(const SimpleState& initial_state);
       ~GameState();
 
-      Sennichite::Result pushMove(Move m);
+      const Sennichite pushMove(Move m);
       void popMove();
 
       const HashEffectState& state() const;

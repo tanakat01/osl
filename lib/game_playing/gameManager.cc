@@ -6,6 +6,7 @@
 #include "osl/game_playing/csaLogger.h"
 #include "osl/game_playing/csaStopwatch.h"
 #include "osl/record/csaRecord.h"
+#include "osl/sennichite.h"
 #include <iostream>
 
 osl::game_playing::
@@ -52,7 +53,7 @@ GameManager::load(const char *csa_filename, bool verbose)
       std::cerr << record::csa::show(moves[i]) << "\n"
 		<< "T" << times[i] << "\n";
     if ((! state->state().isValidMove(moves[i]))
-	|| (pushMove(moves[i], times[i]) != Sennichite::NORMAL))
+	|| (! pushMove(moves[i], times[i]).isNormal()))
     {
       std::cerr << "invalid move " << i << " " << moves[i] << "\n";
       break;
@@ -72,14 +73,14 @@ GameManager::computerMove(int& consumed)
   return best_move;
 }
 
-osl::Sennichite::Result osl::game_playing::
+const osl::Sennichite osl::game_playing::
 GameManager::pushMove(Move move, int seconds)
 {
   assert(state->state().isValidMove(move));
   time_keeper.pushMove(move.player(), seconds);
   logger.pushMove(move, seconds);
   logger.showTimeLeft(time_keeper);
-  const Sennichite::Result result = state->pushMove(move);
+  const Sennichite result = state->pushMove(move);
   if (player(BLACK))
     player(BLACK)->pushMove(move);
   if (player(WHITE))

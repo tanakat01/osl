@@ -5,6 +5,7 @@
 #include "osl/game_playing/csaLogger.h"
 #include "osl/game_playing/csaStopwatch.h"
 #include "osl/record/psn.h"
+#include "osl/sennichite.h"
 #include <iostream>
 
 osl::game_playing::
@@ -68,18 +69,18 @@ GnuShogiClient::readAndProcessCommand()
       logger.inputError(line.c_str());
       return;
     }
-    const Sennichite::Result result = pushMove(op_move, op_think_time);
-    if (result != Sennichite::NORMAL)
+    const Sennichite result = pushMove(op_move, op_think_time);
+    if (! result.isNormal())
     {
-      if (result == Sennichite::BLACK_LOSE)
+      if (result == Sennichite::BLACK_LOSE())
 	os << "White mates!\n";
-      else if (result == Sennichite::WHITE_LOSE)
+      else if (result == Sennichite::WHITE_LOSE())
 	os << "Black mates!\n";
       else 
 	os << "Black mates!\n";	// does xshogi know draw?
       setComputerPlayer(BLACK, false);
       setComputerPlayer(WHITE, false);
-      logger.endByRepetition();
+      logger.endByRepetition(result);
       throw EndGame();
     }
     return;
@@ -99,7 +100,7 @@ GnuShogiClient::processComputerMove(Move best_move, int my_think_time)
   {
     os << ((alt(turn) == BLACK) ? "Black" : "White")
 	      << " mates!\n";
-    logger.resign();
+    logger.resign(turn);
     setComputerPlayer(BLACK, false);
     setComputerPlayer(WHITE, false);
     throw EndGame();
@@ -110,17 +111,18 @@ GnuShogiClient::processComputerMove(Move best_move, int my_think_time)
      << "  " << time_keeper.timeLeft(turn) - my_think_time
      << std::endl << std::flush;
 
-  const Sennichite::Result result = pushMove(best_move, my_think_time);
-  if (result != Sennichite::NORMAL)
+  const Sennichite result = pushMove(best_move, my_think_time);
+  if (! result.isNormal())
   {
-    if (result == Sennichite::BLACK_LOSE)
+    if (result == Sennichite::BLACK_LOSE())
       os << "White mates!\n";
-    else if (result == Sennichite::WHITE_LOSE)
+    else if (result == Sennichite::WHITE_LOSE())
       os << "Black mates!\n";
     else 
       os << "Black mates!\n";	// does xshogi know draw?
     setComputerPlayer(BLACK, false);
     setComputerPlayer(WHITE, false);
+    logger.endByRepetition(result);
     throw EndGame();
   }
 }

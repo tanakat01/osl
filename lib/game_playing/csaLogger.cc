@@ -4,6 +4,7 @@
 #include "osl/game_playing/timeKeeper.h"
 #include "osl/state/simpleState.h"
 #include "osl/record/csa.h"
+#include "osl/sennichite.h"
 #include <iostream>
 
 osl::game_playing::
@@ -58,9 +59,10 @@ CsaLogger::writeComment(const char *comment)
 }
 
 void osl::game_playing::
-CsaLogger::resign()
+CsaLogger::resign(Player resigned)
 {
-  output << "%TORYO" << std::endl << std::flush;
+  output << "%TORYO" << std::endl;
+  writeWinner(alt(resigned));
 }
 
 void osl::game_playing::
@@ -76,9 +78,15 @@ CsaLogger::breakGame()
 }
 
 void osl::game_playing::
-CsaLogger::endByRepetition()
+CsaLogger::endByRepetition(const Sennichite& result)
 {
   output << "%SENNICHITE" << std::endl << std::flush;
+}
+
+void osl::game_playing::
+CsaLogger::writeWinner(Player winner)
+{
+  output << "'" << winner << " win" << std::endl << std::flush;
 }
 
 /* ------------------------------------------------------------------------- */
