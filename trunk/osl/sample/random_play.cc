@@ -10,7 +10,9 @@
 #include "osl/moveVector.h"
 #include "osl/record/csa.h"
 #include <boost/random/mersenne_twister.hpp>
+#include <boost/random/uniform_int.hpp>
 #include <string>
+#include <sys/time.h>
 using namespace osl;
 
 /**
@@ -62,8 +64,12 @@ void showState(const NumEffectState& state)
  */
 Move selectMove(const NumEffectState& state, const MoveVector& moves)
 {
-  static boost::mt11213b mtRandom;
-  return moves[mtRandom() % moves.size()];
+  static boost::mt11213b generator(random());
+//  return moves[generator() % moves.size()];
+#if 1
+  boost::uniform_int<boost::mt11213b> random(generator, 0, moves.size());
+  return moves[random()];
+#endif
 }
 
 /**
@@ -76,6 +82,8 @@ bool isMated(const NumEffectState& state)
 
 int main()
 {
+  srandom(time(0));
+
   NumEffectState state((SimpleState(HIRATE)));
   std::string line;
   while (true)

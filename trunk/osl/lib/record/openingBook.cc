@@ -1,4 +1,6 @@
 #include "osl/record/openingBook.h"
+#include <boost/random/mersenne_twister.hpp>
+#include <boost/random/uniform_int.hpp>
 #include <algorithm>
 #include <iostream>
 
@@ -90,20 +92,21 @@ osl::Move osl::record::
 OpeningBookTracer::
 selectMove(Player turn, bool verbose, int randomness) const
 {
+  static boost::mt11213b generator(random());
   assert(randomness >= 0);
   if (randomness < 0)
     randomness = 0;
-  int maxWin = -1-randomness, maxIndex = -1-randomness;
+  boost::uniform_int<boost::mt11213b> random(generator, 0, randomness);
+
+  int maxWin = -1, maxIndex = -1;
   vector<OBMove> moves = book.getMoves(stateIndex);
-  if (randomness)
-    std::random_shuffle(moves.begin(), moves.end());
   
   for (size_t index=0; index<moves.size(); ++index)
   {
     Move move=moves[index].getMove();
     const int curIndex = moves[index].getStateIndex();
-    const int winNum = book.getWinCount(curIndex);
-    const int loseNum = book.getLoseCount(curIndex);
+    const int winNum = book.getWinCount(curIndex) + random();
+    const int loseNum = book.getLoseCount(curIndex) + random();
     if (verbose)
       std::cerr << move << "," << winNum << "/" << loseNum << std::endl;
     if (turn == BLACK) 
