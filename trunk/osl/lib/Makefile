@@ -127,13 +127,6 @@ clean:
 distclean: clean 
 	rm -f *~
 
-.gch/%.h.gch: $(OSL_HOME)/include/%.h
-	if [ ! -d `dirname $@` ]; then mkdir -p `dirname $@`; fi; 
-	$(GXX) -o $@ -c $(CXX_CPP_FLAGS) $< 
-.gch/%.tcc.gch: $(OSL_HOME)/include/%.tcc
-	if [ ! -d `dirname $@` ]; then mkdir -p `dirname $@`; fi; 
-	$(GXX) -o $@ -c $(CXX_CPP_FLAGS) $< 
-
 ifeq ($(USE_GCH),yes)
 update-headers: $(patsubst %,.gch/%.gch,$(HEADERS))
 else

@@ -19,6 +19,7 @@
 
 namespace osl
 {
+  class MoveVector;
   namespace move_generator
   {
     /**
@@ -61,8 +62,13 @@ namespace osl
       }
     };
 
-
   } // namespace move_generator
+
+  struct GenerateAllMoves
+  {
+    template <class State>
+    static void generate(Player p, const State& state, MoveVector&);
+  };
 } // namespace osl
 
 #endif /* _GENERATE_ALL_MOVES_H */
