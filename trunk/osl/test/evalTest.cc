@@ -3,7 +3,7 @@
 #include "osl/record.h"
 #include "osl/csa.h"
 #include "osl/hash.h"
-#include "osl/numBitmapEffect.h"
+#include "osl/numComplexEffect.h"
 #include <fstream>
 using namespace osl;
 void evalTest::setUp(){
@@ -32,7 +32,7 @@ void evalTest::setUp(){
   state=irs1.getState();
 }
 
-typedef EffectState<BitSimpleState,NumBitmapEffectTable<BitSimpleState> > NumEffectState;
+typedef EffectState<BitSimpleState,NumComplexEffectTable<BitSimpleState> > NumEffectState;
 typedef HashState<NumEffectState,HashKey> EffectHashState;
 typedef EvalState<EffectHashState,PieceEval > EffectEvalState; 
 

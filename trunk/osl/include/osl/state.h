@@ -77,39 +77,47 @@ namespace osl{
     void setPawn(Player pl,Position pos){
       setPos(pawnMask[playerToIndex(pl)],pos);
     }
-    PieceMask& getOnBoardMaskRef(int index) {return onBoardMask[index];}
-    PieceMask& getOffBoardMaskRef(int index) {return offBoardMask[index];}
+    PieceMask& getOnBoardMaskRef(Player p){
+      return onBoardMask[playerToIndex(p)];
+    }
+    PieceMask& getOffBoardMaskRef(Player p){
+      return offBoardMask[playerToIndex(p)];
+    }
     PieceMask& getUsedMaskRef() {return usedMask;}
-    const PieceMask& getOnBoardMask(int index) const {return onBoardMask[index];}
-    const PieceMask& getOffBoardMask(int index) const {return offBoardMask[index];}
+    const PieceMask& getOnBoardMask(Player p) const {
+      return onBoardMask[playerToIndex(p)];
+    }
+    const PieceMask& getOffBoardMask(Player p) const {
+      return offBoardMask[playerToIndex(p)];
+    }
     const PieceMask& getUsedMask() const {return usedMask;}
     bool isOnBoardNum(int num) const{
-      return getOnBoardMask(0).isSet(num) ||
-	getOnBoardMask(1).isSet(num);
+      return getOnBoardMask(BLACK).isSet(num) ||
+	getOnBoardMask(WHITE).isSet(num);
     }
     bool isOffBoardNum(int num) const{
-      return getOffBoardMask(0).isSet(num) ||
-	getOffBoardMask(1).isSet(num);
+      return getOffBoardMask(BLACK).isSet(num) ||
+	getOffBoardMask(WHITE).isSet(num);
     }
     void setPiece(Player player,Position pos,Ptype ptype);
     void setPieceAll(Player player);
     void setTurn(Player player);
     Player getTurn() const;
     Piece getPieceAt(Position pos) const;
-    bool hasOffBoardFun(Player pl,Ptype ptype) const{
-      return (getOffBoardMask(playerToIndex(pl)).getMask(ptypeTable.getIndex(ptype))
+    bool hasOffBoardFun(Player player,Ptype ptype) const{
+      return (getOffBoardMask(player).getMask(ptypeTable.getIndex(ptype))
 	      & ptypeTable.getMaskLow(ptype))!=0;
     }
     template<Player P,Ptype T>
     bool hasOffBoard(){
 #if 1
-      return (getOffBoardMask(playerToIndex(P)).getMask(PtypeFuns<T>::indexNum) & PtypeFuns<T>::indexMask)!=0;
+      return (getOffBoardMask(P).getMask(PtypeFuns<T>::indexNum) & PtypeFuns<T>::indexMask)!=0;
 #else
-      return (getOffBoardMask(playerToIndex(P)).getMask(0) &  PtypeTraits<T>::indexMask) !=0;
+      return (getOffBoardMask(P).getMask(0) &  PtypeTraits<T>::indexMask) !=0;
 #endif
     }
     int countOffBoard(Player pl,Ptype ptype) const{
-      return countBit(getOffBoardMask(playerToIndex(pl)).getMask(ptypeTable.getIndex(ptype))
+      return countBit(getOffBoardMask(pl).getMask(ptypeTable.getIndex(ptype))
 		      & ptypeTable.getMaskLow(ptype));
     }
     
@@ -157,10 +165,10 @@ namespace osl{
   template<typename OtherXmask,typename OtherTrail>
   /* inline */ SimpleState<Xmask,Trail>::SimpleState(const SimpleState<OtherXmask,OtherTrail>& state){
     turn=state.getTurn();
-    onBoardMask[0]=state.getOnBoardMask(0);
-    onBoardMask[1]=state.getOnBoardMask(1);
-    offBoardMask[0]=state.getOffBoardMask(0);
-    offBoardMask[1]=state.getOffBoardMask(1);
+    onBoardMask[playerToIndex(BLACK)]=state.getOnBoardMask(BLACK);
+    onBoardMask[playerToIndex(WHITE)]=state.getOnBoardMask(WHITE);
+    offBoardMask[playerToIndex(BLACK)]=state.getOffBoardMask(BLACK);
+    offBoardMask[playerToIndex(WHITE)]=state.getOffBoardMask(WHITE);
     usedMask=state.getUsedMask();
     for(int pos=0;pos<POSITION_SIZE;pos++)
       setBoard(static_cast<Position>(pos),state.getPieceAt(static_cast<Position>(pos)));
@@ -188,11 +196,11 @@ namespace osl{
       }
     clearAll(pawnMask[0]);
     clearAll(pawnMask[1]);
-    onBoardMask[0].clearAll();
-    onBoardMask[1].clearAll();
+    onBoardMask[BLACK].clearAll();
+    onBoardMask[WHITE].clearAll();
     //  promoteMask.clearAll();
-    offBoardMask[0].clearAll();
-    offBoardMask[1].clearAll();
+    offBoardMask[BLACK].clearAll();
+    offBoardMask[WHITE].clearAll();
     usedMask.clearAll();
   }
   
@@ -271,12 +279,6 @@ namespace osl{
 	 && (ptype!=KING || 
 	     num==PtypeTraits<KING>::indexMin+playerToIndex(player))){
 	usedMask.setNum(num);
-	//      std::cout << num << std::endl;
-	//std::cout << "usedMask=" << usedMask << std::endl;
-	//std::cout << "onBoardMask[0]=" << onBoardMask[0] << std::endl;
-	//std::cout << "onBoardMask[1]=" << onBoardMask[1] << std::endl;
-	//std::cout << "offBoardMask[0]=" << offBoardMask[0] << std::endl;
-	//std::cout << "offBoardMask[1]=" << offBoardMask[1] << std::endl;
 	
 	Piece p=newPiece(player,ptype,num,pos);
 	setPieceOf(num,p);
@@ -363,7 +365,7 @@ namespace osl{
 	  clearAll(pawnMask1[1]);
 	  for(int num=PtypeTraits<PAWN>::indexMin;
 	      num<PtypeTraits<PAWN>::indexLimit;num++){
-	    if(getOnBoardMask(0).isSet(num) || getOnBoardMask(1).isSet(num)){
+	    if(getOnBoardMask(BLACK).isSet(num) || getOnBoardMask(WHITE).isSet(num)){
 	      Piece p=getPieceOf(num);
 	      if(!isPromoted(p)){
 		setPos(pawnMask1[playerToIndex(getOwner(p))],
@@ -825,7 +827,7 @@ namespace osl{
       }
     }
     if(shortMask!=0) return true;
-    int onMask1=getOnBoardMask(playerToIndex(P)).getMask(1)&0xf0;
+    int onMask1=getOnBoardMask(P).getMask(1)&0xf0;
     while(onMask1){
       int num=bsf(onMask1);
       onMask1 ^= (1<<num);

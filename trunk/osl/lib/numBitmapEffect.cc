@@ -1,6 +1,6 @@
 #include <iostream>
 #include <iomanip>
-#include <osl/numBitmapEffect.h>
+#include "osl/numBitmapEffect.h"
 namespace osl{
   std::ostream& operator<<(std::ostream& os,const NumBitmapEffect& effectMask){
     return os << '(' << std::setbase(16) << std::setfill('0') 
