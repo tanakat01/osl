@@ -12,13 +12,16 @@ namespace osl
   class SignatureOffsetTable{
     const CArray<int,POSITION_SIZE> positionToOffset;
   public:
+    static inline int pos2offset(Position pos){
+      int x=getX(pos);
+      int y=getY(pos);
+      return (x+1)*32+y+6;
+    }
     explicit SignatureOffsetTable(){
       for(int i=0;i<256;i++){
 	Position pos=static_cast<Position>(i);
 	if(isOnBoard(pos)){
-	  int x=getX(pos);
-	  int y=getY(pos);
-	  const_cast<CArray<int,POSITION_SIZE>&>(positionToOffset)[i]=(x+1)*32+y+6;
+	  const_cast<CArray<int,POSITION_SIZE>&>(positionToOffset)[i]=pos2offset(pos);
 	}
 	else const_cast<CArray<int,POSITION_SIZE>&>(positionToOffset)[i]=0;
       }
@@ -47,10 +50,18 @@ namespace osl
 	}
     }
     MoveSignature get(Position pos) const{
+#if 0
       return signatures[signatureOffsetTable.getOffset(pos)];
+#else
+      return signatures[SignatureOffsetTable::pos2offset(pos)];
+#endif
     }
     void set(Position pos,MoveSignature signature){ 
+#if 0
       signatures[signatureOffsetTable.getOffset(pos)]=signature;
+#else
+      signatures[SignatureOffsetTable::pos2offset(pos)]=signature;
+#endif
     }
   };
 
