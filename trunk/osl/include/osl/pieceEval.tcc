@@ -96,48 +96,52 @@ namespace osl
      */ 
     Position from=getFrom(move);
     int val=getVal(); 
-    if(from==OFFBOARD) // put moveではmove自体による評価関数はない
-      return val;
-    val+=diffWithMove(state,move);
     Position to=getTo(move);
-#if 1
-    {
-      /** この部分は effectの種類によっては高速に求まるかもしれない */
-      Offset offset=to-from;
-    /** offsetからshortを求める */
-    /** knight moveは0にしたいが，directionTableには対応するものはない */
-      Offset shortOffset=directionTable.getShortOffsetNotKnight(offset);
-    /** knight move */
-      if(shortOffset==OFFSET_ZERO) return val;
-      Piece p;
-      for(Position pos=from-offset;isEmpty(p=state.getPieceAt(pos));pos-=offset);
-      if(onBoardBy<P>(p)){
-	// 利きあり
-	int moveMask=ptypeTable.getMoveMask(getPtype(p));
-	Direction dir=directionTable.getLongDirection(offset);
-	if((moveMask&dirToMask(dir))!=0){
-	  myPieces.add(p);
-	}
-      }
-      else if(onBoardBy<PlayerTraits<P>::opponent>(p)){
-	// 利きあり
-	int moveMask=ptypeTable.getMoveMask(getPtype(p));
-	Direction dir=directionTable.getLongDirection(-offset);
-	if((moveMask&dirToMask(dir))!=0){
-	  opponentPieces.add(p);
-	}
-      }
-    }
-#endif
     /**
      * 現状で自分を除くすべての駒
      */
     StorePieceVector myPiecesStore(&myPieces), opponentPiecesStore(&opponentPieces);
-    Piece movePiece=state.getPieceAt(from);
-    state.template forEachEffectNotBy<P,StorePieceVector>
-      (to, movePiece,myPiecesStore);
-    state.template forEachEffect<PlayerTraits<P>::opponent,StorePieceVector>
-      (to, opponentPiecesStore);
+    if(from==OFFBOARD){ // put moveは簡単
+      state.template forEachEffect<P,StorePieceVector>
+	(to, myPiecesStore);
+      state.template forEachEffect<PlayerTraits<P>::opponent,StorePieceVector>
+	(to, opponentPiecesStore);
+    }
+    else{
+      val+=diffWithMove(state,move);
+      {
+	/** この部分は effectの種類によっては高速に求まるかもしれない */
+	Offset offset=to-from;
+	/** offsetからshortを求める */
+	/** knight moveは0にしたいが，directionTableには対応するものはない */
+	Offset shortOffset=directionTable.getShortOffsetNotKnight(offset);
+	/** knight move */
+	if(shortOffset==OFFSET_ZERO) return val;
+	Piece p;
+	for(Position pos=from-shortOffset;isEmpty(p=state.getPieceAt(pos));pos-=shortOffset);
+	if(onBoardBy<P>(p)){
+	  // 利きあり
+	  int moveMask=ptypeTable.getMoveMask(getPtype(p));
+	  Direction dir=directionTable.getLongDirection(shortOffset);
+	  if((moveMask&dirToMask(dir))!=0){
+	    myPieces.add(p);
+	  }
+	}
+	else if(onBoardBy<PlayerTraits<P>::opponent>(p)){
+	  // 利きあり
+	  int moveMask=ptypeTable.getMoveMask(getPtype(p));
+	  Direction dir=directionTable.getLongDirection(-shortOffset);
+	  if((moveMask&dirToMask(dir))!=0){
+	    opponentPieces.add(p);
+	  }
+	}
+      }
+      Piece movePiece=state.getPieceAt(from);
+      state.template forEachEffectNotBy<P,StorePieceVector>
+	(to, movePiece,myPiecesStore);
+      state.template forEachEffect<PlayerTraits<P>::opponent,StorePieceVector>
+	(to, opponentPiecesStore);
+    }
     /** pieceVectorに対するsortをする */
     myPieces.sort();
     opponentPieces.sort();
