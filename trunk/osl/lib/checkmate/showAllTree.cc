@@ -76,13 +76,16 @@ ShowAllTree::show(const CheckHashRecord *record,
       writer.writeln(" not recognized !!");
     return;
   }
-  if ((! expandFinalState) && isFinal(record->proofDisProof))
+  if ((! expandFinalState) 
+      && (isFinal(record->proofDisProof)
+	  || (! record->twins.empty())))
   {
     // writer.writeln("final");
     return;
   }
   writer.incDepth();
-  if (writer.getDepth() < maxDepth)
+  if (/*writer.getDepth()*/
+    record->distance < maxDepth)
   {
     // 末端ノードをまとめて表示
     if (showTerminalMoves)
