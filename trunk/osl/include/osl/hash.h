@@ -192,7 +192,7 @@ namespace osl{
     T doUndoCaptureMove(F func,Position from, Position to, Piece p1,int promoteMask);
     template<class T,class F>
     T doUndoMove(F func,Move move);
-    HashT getHash() const{ return hash;}
+    HashT const& getHash() const{ return hash;}
     bool isConsistent(bool showError=true) const{
       if(!State::isConsistent(showError)) return false;
       if(hash != HashT::calcHash(*this)){

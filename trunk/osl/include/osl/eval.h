@@ -196,11 +196,11 @@ namespace osl{
   // 必ず偶数
   // 先手有利 +, 後手有利 -
   // 歩100点
-  template<class State>
   class PieceEval{
     int val;
   public:
-    PieceEval(State const& state){
+   template<class State>
+   PieceEval(State const& state){
       int ret=0;
       for(int num=0;num<PIECE_SIZE;num++){
 	if(state.getOffBoardMask(playerToIndex(BLACK)).isSet(num)){
@@ -237,7 +237,7 @@ namespace osl{
     //基本は価値の小さい順に調べる
     // 順番に関して，PROMOTE の有無は考えていない
     // 駒が味方の駒を飛び越える手も考える
-    template<Player P>
+    template<class State,Player P>
     int getValWithMove(State& state,Move move) const{
       Position to=getTo(move);
       if(!state.hasEffectBy(alt(P),to)){
@@ -245,8 +245,8 @@ namespace osl{
       }
       state.doMove(move);
       SortedPieces<State> myPieces,opponentPieces;
-      state.template forSortedEffect<P,SortedPieces<State> >(to, myPieces);
-      state.template forSortedEffect<PlayerTraits<P>::opponent,SortedPieces<State> >(to, opponentPieces);
+      state.template forSortedEffect<State,P,SortedPieces<State> >(to, myPieces);
+      state.template forSortedEffect<State,PlayerTraits<P>::opponent,SortedPieces<State> >(to, opponentPieces);
       int vals[40];
       PtypeO ptypeO=getPtypeO(move);
       int val=getVal();
@@ -294,20 +294,25 @@ namespace osl{
     void addVal(int d) { val+=d; }
     // 駒の増減はなし
     // しかし，promote時は有効
+      template<class State> 
     void doSimpleMove(State const& state,Position from, Position to, int promoteMask){
       Piece p0=state.getPieceAt(from);
       Piece newPiece=promoteWithMask(p0,promoteMask);
       addVal(ptypeEvalTable.getVal(getPtypeO(newPiece))-ptypeEvalTable.getVal(getPtypeO(p0)));
     }
+      template<class State> 
     void undoSimpleMove(State const& state,Position from, Position to, int promoteMask){
       Piece p0=state.getPieceAt(to);
       Piece oldPiece=unpromoteWithMask(p0,promoteMask);
       addVal(ptypeEvalTable.getVal(getPtypeO(oldPiece))-ptypeEvalTable.getVal(getPtypeO(p0)));
     }
+      template<class State> 
     void doPutMove(State const& state,Position to,Ptype ptype){
     }
+      template<class State> 
     void undoPutMove(State const& state,Position to,Ptype ptype){
     }
+      template<class State> 
     void doCaptureMove(State const& state,Position from, Position to, Piece p1,int promoteMask){
       Piece p0=state.getPieceAt(from);
       Piece newPiece=promoteWithMask(p0,promoteMask);
@@ -317,6 +322,7 @@ namespace osl{
 	     ptypeEvalTable.getVal(captured(capturePtypeO))-
 	     ptypeEvalTable.getVal(capturePtypeO));
     }
+      template<class State> 
     void undoCaptureMove(State const& state,Position from, Position to, Ptype capturePtype,int promoteMask){
       Piece p0=state.getPieceAt(to);
       Piece oldPiece=unpromoteWithMask(p0,promoteMask);
@@ -454,27 +460,27 @@ namespace osl{
     }
     virtual ~EvalState(){}
     void doSimpleMove(Position from, Position to, int promoteMask){
-      ev.doSimpleMove(*this,from,to,promoteMask);
+      ev.template doSimpleMove<State>(*this,from,to,promoteMask);
       State::doSimpleMove(from,to,promoteMask);
     }
     void undoSimpleMove(Position from, Position to, int promoteMask){
-      ev.undoSimpleMove(*this,from,to,promoteMask);
+      ev.template undoSimpleMove<State>(*this,from,to,promoteMask);
       State::undoSimpleMove(from,to,promoteMask);
     }
     void doPutMove(Position to,Ptype ptype){
-      ev.doPutMove(*this,to,ptype);
+      ev.template doPutMove<State>(*this,to,ptype);
       State::doPutMove(to,ptype);
     }
     void undoPutMove(Position to,Ptype ptype){
-      ev.undoPutMove(*this,to,ptype);
+      ev.template undoPutMove<State>(*this,to,ptype);
       State::undoPutMove(to,ptype);
     }
     void doCaptureMove(Position from, Position to, Piece p1,int promoteMask){
-      ev.doCaptureMove(*this,from,to,p1,promoteMask);
+      ev.template doCaptureMove<State>(*this,from,to,p1,promoteMask);
       State::doCaptureMove(from,to,p1,promoteMask);
     }
     void undoCaptureMove(Position from, Position to, Ptype capturePtype,int promoteMask){
-      ev.undoCaptureMove(*this,from,to,capturePtype,promoteMask);
+      ev.template undoCaptureMove<State>(*this,from,to,capturePtype,promoteMask);
       State::undoCaptureMove(from,to,capturePtype,promoteMask);
     }
     void doMove(Move move){ doMoveFun(*this,move);  }
@@ -494,9 +500,9 @@ namespace osl{
     }
     template<Player P>
     int getValWithMove(Move move) {
-      return ev.template getValWithMove<P>(*this,move);
+      return ev.template getValWithMove<EvalState<State,EvalT>,P>(*this,move);
     }
   };
-  typedef EvalState<SimpleHashState,PieceEval<SimpleHashState> > SimpleEvalState;
+  typedef EvalState<SimpleHashState,PieceEval > SimpleEvalState;
 }
 #endif // _EVAL_H
