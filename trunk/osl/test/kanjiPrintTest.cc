@@ -36,10 +36,10 @@ void kanjiPrintTest::testShow(){
 "+\n").getInitialState();
 
   KanjiPrint printer(std::cerr);
-  if (isShortTest)
+  if (! isShortTest)
     printer.print(state);
   BitSimpleState state1(HIRATE);
-  if (isShortTest)
+  if (! isShortTest)
     printer.print(state1);
 }
 
