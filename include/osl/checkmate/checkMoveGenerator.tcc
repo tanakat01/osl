@@ -6,6 +6,7 @@
 #include "osl/checkmate/checkMoveGenerator.h"
 #include "osl/checkmate/checkMoveList.h"
 #include "osl/checkmate/checkAssert.h"
+#include "osl/checkmate/pawnCheckmateMoves.h"
 #include "osl/move_generator/escape.h"
 #include "osl/move_generator/addEffect.h"
 #include "osl/move_action/store.h"
@@ -66,9 +67,7 @@ CheckMoveGenerator<P>::generateAttack(const State& state, CheckMoveList& out,
       if (! move_action::SafeMove<P>::isSafeMove(state, ptype, from, to))
 	continue;
 #ifdef PAWN_CHECKMATE_SENSITIVE
-      if (((ptype == PAWN) || (ptype == ROOK) || (ptype == BISHOP))
-	  && (canPromotePosition<P>(from)
-	      || canPromotePosition<P>(to)))
+      if (PawnCheckmateMoves::effectiveOnlyIfPawnCheckmate<P>(ptype, from, to))
       {
 	newMove.flags = MoveFlags::NoPromote;
       }

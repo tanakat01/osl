@@ -63,6 +63,32 @@ disproof(State& state, PathEncoding& path, Table& table,
 }
 
 template<osl::Player P>
+template<class State, class Table>
+bool osl::checkmate::DefenseSimulation<P>::
+disproofNoPromote(State& state, PathEncoding& path, 
+		  CheckHashRecord *record, Table& table, 
+		  CheckMove& target, 
+		  const CheckMove& guide)
+{
+#ifdef CHECKMATE_DEBUG
+  static stat::Ratio disproven("defense disproof:nopromote");
+#endif
+  check_assert(noPromote(guide.move) == target.move);
+  const bool result = disproof(state, path, table, target, guide.record);
+  if (result)
+  {
+    if (isCheckmateFail(target.record->proofDisProof))
+      record->addToSolvedInAttack(target, target.record->proofDisProof);
+    else
+      check_assert(target.isLoopDetection(path));
+  }
+#ifdef CHECKMATE_DEBUG
+  disproven.add(result);
+#endif
+  return result;
+}
+
+template<osl::Player P>
 template<typename State,class Table>
 void osl::checkmate::DefenseSimulation<P>::
 disproofDropSibling(State& state, PathEncoding& path, CheckHashRecord *record, 
