@@ -1,8 +1,10 @@
 #ifndef _BOARD_H
 #define _BOARD_H
-#include <cassert>
-#include <iostream>
 #include "player.h"
+#include <algorithm>
+#include <cassert>
+#include <iosfwd>
+
 namespace osl {
 
   enum Position{

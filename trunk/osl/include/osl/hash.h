@@ -1,10 +1,6 @@
 #ifndef _HASH_H
 #define _HASH_H
-#if __GNUG__ >= 3
-#  include <ext/hash_map>
-#else
-#  include <hash_map>
-#endif
+
 #include <osl/board.h>
 #include <osl/ptype.h>
 #include <osl/piece.h>
@@ -13,10 +9,12 @@
 
 #include <cstdlib>
 #include <iostream>
-#include <iomanip>
+
 namespace osl{
-  // HashKeyのクラス
-  // とりあえず96bitでやってみる?
+  /**
+   * HashKeyのクラス
+   * とりあえず96bitでやってみる?
+   */
   class HashKey{
   public:
     unsigned int v[4];
@@ -33,10 +31,7 @@ namespace osl{
       v[1]=(unsigned int)random(); 
       v[2]=(unsigned int)random();
     }
-    friend std::ostream& operator<<(std::ostream& os,const HashKey& h){
-      return os << std::setbase(16) << std::setfill('0') << std::setw(8) <<
-	h.v[0] << ':' << h.v[1] << ':' << h.v[2] << std::setbase(10);
-    }
+    friend std::ostream& operator<<(std::ostream& os,const HashKey& h);
     friend bool operator==(const HashKey& h1,const HashKey& h2){
       if(h1.v[1]!=h2.v[1]) return false;
       if(h1.v[2]!=h2.v[2]){
@@ -90,13 +85,7 @@ namespace osl{
   class HashGenTable{
     HashKey hashKey[POSITION_SIZE][PTYPEO_SIZE];
   public:
-    HashGenTable(){
-      srandom(0);
-      for(int j=0;j<PTYPEO_SIZE;j++){
-	for(int i=0;i<POSITION_SIZE;i++)
-	  hashKey[i][j].setRandom();
-      }
-    }
+    HashGenTable();
     void addHashKey(HashKey& hk,Position pos,PtypeO ptypeo) const{
       assert(isValid(pos) && isValid(ptypeo));
       hk+=hashKey[pos][ptypeo-PTYPEO_MIN];
@@ -112,10 +101,6 @@ namespace osl{
   template<class State,class HashT>
   class HashState : public State{
     HashT hash;
-    friend inline std::ostream& operator<<(std::ostream& os,const HashState& state){
-      os << state.hash << std::endl;
-      return os<<static_cast<State>(state);
-    }
     friend bool operator==(const HashState& s1,
 			   const HashState& s2){
       if(s1.hash != s2.hash) return false;
@@ -193,14 +178,8 @@ namespace osl{
     template<class T,class F>
     T doUndoMove(F func,Move move);
     HashT const& getHash() const{ return hash;}
-    bool isConsistent(bool showError=true) const{
-      if(!State::isConsistent(showError)) return false;
-      if(hash != HashT::calcHash(*this)){
-	if(showError) std::cout << "hash missmatch" << std::endl;
-	return false;
-      }
-      return true;
-    }
+    bool isConsistent(bool showError=true) const;
+    void print(std::ostream&) const;
   };
 
   typedef HashState<BitSimpleState,HashKey> SimpleHashState;
@@ -213,6 +192,7 @@ using namespace std;
 namespace std
 #endif
 {
+  template <typename T> struct hash;
   struct hash<osl::HashKey>{
     unsigned long operator()(const osl::HashKey& h) const{
       return h.v[0];
@@ -223,4 +203,27 @@ namespace std
     return val.v[0];
   }
 }
+
+template<class State,class HashT>
+bool osl::HashState<State,HashT>::isConsistent(bool showError) const{
+  if(!State::isConsistent(showError)) return false;
+  if(hash != HashT::calcHash(*this)){
+    if(showError) std::cout << "hash missmatch" << std::endl;
+    return false;
+  }
+  return true;
+}
+
+template<class State,class HashT>
+void osl::HashState<State,HashT>::print(std::ostream& os) const {
+  os << hash << std::endl;
+  os<<static_cast<State>(*this);
+}
+
+template<class State,class HashT>
+/* inline */ std::ostream& osl::operator<<(std::ostream& os,const osl::HashState<State,HashT>& state){
+  state.print(os);
+  return os;
+}
+
 #endif /* _HASH_H */

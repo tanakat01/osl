@@ -1,10 +1,9 @@
+#include "doAllMovesTest.h"
 #include <osl/record.h>
 #include <osl/csa.h>
 #include <osl/perfmon.h>
 #include <osl/move.h>
-#include <algorithm>
 #include <fstream>
-#include "doAllMovesTest.h"
 using namespace osl;
 
 void doAllMovesTest::setUp(){

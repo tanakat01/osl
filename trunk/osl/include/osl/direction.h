@@ -1,8 +1,8 @@
 #ifndef _DIRECTION_H
 #define _DIRECTION_H
-#include <iostream>
 #include "player.h"
 #include "board.h"
+#include <iosfwd>
 namespace osl{
   enum Direction{
     UL=0,
@@ -234,17 +234,7 @@ namespace osl{
 	offset1+=offset;
       }
     }
-    void init(){
-      std::fill(&directions[0],&directions[(8*BOARD_WIDTH+8)*2+1],static_cast<Direction>(0));
-      setDirections(DirectionTraitsGen<LONG_UL>::blackOffset,LONG_UL);
-      setDirections(DirectionTraitsGen<LONG_U>::blackOffset,LONG_U);
-      setDirections(DirectionTraitsGen<LONG_UR>::blackOffset,LONG_UR);
-      setDirections(DirectionTraitsGen<LONG_L>::blackOffset,LONG_L);
-      setDirections(DirectionTraitsGen<LONG_R>::blackOffset,LONG_R);
-      setDirections(DirectionTraitsGen<LONG_DL>::blackOffset,LONG_DL);
-      setDirections(DirectionTraitsGen<LONG_D>::blackOffset,LONG_D);
-      setDirections(DirectionTraitsGen<LONG_DR>::blackOffset,LONG_DR);
-    }
+    void init();
     static Offset getOffset(Direction dir){
       return offsets[static_cast<int>(dir)];
     }

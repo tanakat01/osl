@@ -1,4 +1,6 @@
 #include <osl/board.h>
+#include <iostream>
+
 namespace osl{
 BoardTable const boardTable;
 std::ostream& operator<<(std::ostream& os,const Position pos){

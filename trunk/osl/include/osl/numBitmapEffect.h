@@ -3,6 +3,7 @@
 
 #include <osl/effect.h>
 #include <osl/effectPass.h>
+#include <iostream>
 
 namespace osl {
   // 効きをbitmapで表現する方法
@@ -221,7 +222,7 @@ namespace osl {
 //      typeof( EffectState< SimpleState<Xmask,Trail>,NumBitmapEffectTable<SimpleState<Xmask,Trail> > > ) );
     //    State state;
     NumBitmapEffectTable<State> effects;
-    friend inline std::ostream& operator<<(std::ostream& os,const EffectState& state){
+      friend /* inline */ std::ostream& operator<<(std::ostream& os,const EffectState& state){
       os<< static_cast<State const&>(state);
       for(int y=1;y<=9;y++){
 	os << 'P' << y;  
@@ -683,7 +684,7 @@ namespace osl {
   class EffectState<State,NumSimpleEffectTable<State> > : public State{
     //    State state;
     NumSimpleEffectTable<State> effects;
-    friend inline std::ostream& operator<<(std::ostream& os,const EffectState& state){
+    friend /* inline */ std::ostream& operator<<(std::ostream& os,const EffectState& state){
       os<< static_cast<State const&>(state);
       for(int y=1;y<=9;y++){
 	os << 'P' << y;  

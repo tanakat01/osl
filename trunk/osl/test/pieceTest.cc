@@ -1,5 +1,5 @@
-#include <iomanip>
 #include "pieceTest.h"
+#include <iomanip>
 using namespace osl;
 
 void pieceTest::testShow(){

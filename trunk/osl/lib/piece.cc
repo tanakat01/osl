@@ -1,5 +1,5 @@
-#include <iostream>
 #include <osl/piece.h>
+#include <iostream>
 namespace osl{
 const NumTable numTable;
 #if 0

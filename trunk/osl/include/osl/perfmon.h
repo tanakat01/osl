@@ -1,7 +1,6 @@
 #ifndef _PERFMON_H
 #define _PERFMON_H
 #include <iostream>
-#include <string>
 #include <iomanip>
 namespace osl{
 static unsigned long long beg, end;
