@@ -92,11 +92,9 @@ Table::find(const SimpleState& state, PieceStand stand,
     return 0;
 
   const vector_t& v = pos->second;
-  if (v.size() >= age)
-    return 0;
-  for (; age<v.size(); ++age)
+  while (age<v.size())
   {
-    const CheckHashRecord *record = v[age];
+    const CheckHashRecord *record = v[age++];
     if (is_attack)
     {
       if (stand.hasMoreThan<BLACK>(record->proofPieces()))

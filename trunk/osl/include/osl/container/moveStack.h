@@ -28,7 +28,10 @@ namespace osl
       return data[size()-last];
     }
     size_t size() const { return data.size()-1; }
-    void dump() const;
+    /**
+     * @param last_n 最後のn個を表示，0なら全て．
+     */
+    void dump(size_t last_n=0) const;
   };
 } // namespace container
   using container::MoveStack;

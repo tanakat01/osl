@@ -123,15 +123,19 @@ namespace osl
 	const PieceStand black_stand = state.getHash().blackStand();
 	while (true)
 	{
+#ifndef NDEBUG
+	  const unsigned int old_age = oracle_age;
+#endif
 	  const CheckHashRecord *guide 
 	    = get(P).oracles.findProofOracle(state, black_stand, oracle_age);
 	  if (! guide)
-	    return false;
+	    break;
+	  assert(old_age < oracle_age);
 	  ProofOracleAttack<P> oracle(guide);
 	  if (isWinningStateByOracle(state, path, best_move, oracle))
 	    return true;
 	  if (oracle_age == 1)
-	    return false;	// FIXME: 常にage==0で呼ばれる可能性があるので
+	    break;
 	}
 	return false;
       }
