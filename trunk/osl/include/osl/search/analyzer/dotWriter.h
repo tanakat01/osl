@@ -22,7 +22,7 @@ namespace osl
       class DotWriter : public LogWriter
       {
 	/**
-	 * 既に書いたノードを保存
+	 * 既に書いたノードを保存.
 	 * CAVEAT: from, と to を両方書くと from -> to のエッジも書かない
 	 */
 	boost::scoped_ptr<RecordSet> written;
@@ -31,13 +31,14 @@ namespace osl
 	explicit DotWriter(std::ostream& os);
 	~DotWriter();
 	void showNode(bool blackTurn, const SimpleHashRecord *record, 
-		      int limit, bool important) const;
+		      int limit, NodeType type) const;
 	void showNodeQuiescence(bool blackTurn, 
 				const SimpleHashRecord *record, 
-				int limit, bool important) const;
+				int limit, NodeType type) const;
 	void showArc(const SimpleHashRecord *from,
 		     const SimpleHashRecord *to,
 		     const MoveLogProb& move, bool important) const;
+	void showComment(const char *line) const;
       };
     } // namespace analyzer
   } // namespace search

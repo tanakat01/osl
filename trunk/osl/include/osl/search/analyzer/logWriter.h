@@ -16,23 +16,27 @@ namespace osl
     {
       /**
        * 探索ログ log を書き出す抽象クラス.
+       * @see DotWriter
+       * @see OutlineWriter (未定義)
        */
       class LogWriter
       {
       public:
+	enum NodeType { NORMAL=0, IMPORTANT=1, ABNORMAL=2, };
 	LogWriter();
 	virtual ~LogWriter();
 	/**
 	 * @param important ユーザが指定した読筋を指定する場合 true
 	 */
 	virtual void showNode(bool blackTurn, const SimpleHashRecord *record, 
-			      int limit, bool important) const = 0;
+			      int limit, NodeType type) const = 0;
 	virtual void showNodeQuiescence(bool blackTurn, 
 					const SimpleHashRecord *record, 
-					int limit, bool important) const = 0;
+					int limit, NodeType type) const = 0;
 	virtual void showArc(const SimpleHashRecord *from,
 			     const SimpleHashRecord *to,
 			     const MoveLogProb& move, bool important) const = 0;
+	virtual void showComment(const char *line) const {}
       };
     } // namespace analyzer
   } // namespace search

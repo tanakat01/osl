@@ -59,11 +59,11 @@ namespace osl
       {
 	return (p == BLACK) ? hasLowerBound(limit) : hasUpperBound(limit);
       }
-      bool absoluteUpperBound(Player p) const
+      int absoluteUpperBound(Player p) const
       {
 	return (p == BLACK) ? upperBound : lowerBound;
       }
-      bool absoluteLowerBound(Player p) const
+      int absoluteLowerBound(Player p) const
       {
 	return (p == BLACK) ? lowerBound : upperBound;
       }
