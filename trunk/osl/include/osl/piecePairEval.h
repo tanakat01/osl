@@ -145,7 +145,7 @@ namespace osl
   };
 
   /** user must initialize this befor use */
-  extern const PiecePairEvalTable piecePairEvalTable;	
+  extern const PiecePairEvalTable piecePairEvalTable;
 
   /**
    * 駒のペアの統計情報を元にした評価関数
