@@ -28,7 +28,7 @@ namespace osl{
     }
     void init();
     EffectPass getEffectPass(PtypeO ptypeo) const{
-      assert(PTYPEO_MIN<=ptypeo && ptypeo<=PTYPEO_MAX);
+      isValidPtypeO(ptypeo);
       return masks[ptypeo-PTYPEO_MIN];
     }
   };
@@ -36,3 +36,7 @@ namespace osl{
   
 }
 #endif // _EFFECT_PASS_H
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

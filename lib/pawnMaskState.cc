@@ -5,6 +5,7 @@
 #include "osl/applyMove.h"
 #include "osl/doUndoMoveLock.h"
 #include "osl/doUndoMoveLock.tcc"
+#include "osl/record/csaIOError.h"
 #include <iostream>
 
 namespace osl 
@@ -27,9 +28,11 @@ void osl::PawnMaskState::initPawnMask(){
     Player player=getOwner(p);
     Position pos=getPosition(p);
     if(!isOffBoard(pos) && !isPromoted(p)){
-      assert(!isPawnMaskSet(player,getX(pos)) ||
-	     (std::cout << std::endl << *this << p << std::endl,0) 
-	     );
+      if (isPawnMaskSet(player,getX(pos)))
+      {
+	std::cerr << std::endl << *this << p << std::endl;
+	throw record::CsaIOError("2FU!");
+      }
       setPos(pawnMask[playerToIndex(player)],pos);
     }
   }
