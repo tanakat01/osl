@@ -232,18 +232,22 @@ static void testPlayerBoard(){
     {
       T key2(key1);
       key2.setPlayer(BLACK);
+      CPPUNIT_ASSERT_EQUAL(key1[0], key2[0] & (~0x1));
       CPPUNIT_ASSERT(key2.isPlayerOfTurn(BLACK));
       CPPUNIT_ASSERT(!key2.isPlayerOfTurn(WHITE));
       key2.changeTurn();
+      CPPUNIT_ASSERT_EQUAL(key1[0], key2[0] & (~0x1));
       CPPUNIT_ASSERT(!key2.isPlayerOfTurn(BLACK));
       CPPUNIT_ASSERT(key2.isPlayerOfTurn(WHITE));
     }
     {
       T key2(key1);
       key2.setPlayer(WHITE);
+      CPPUNIT_ASSERT_EQUAL(key1[0], key2[0] & (~0x1));
       CPPUNIT_ASSERT(!key2.isPlayerOfTurn(BLACK));
       CPPUNIT_ASSERT(key2.isPlayerOfTurn(WHITE));
       key2.changeTurn();
+      CPPUNIT_ASSERT_EQUAL(key1[0], key2[0] & (~0x1));
       CPPUNIT_ASSERT(key2.isPlayerOfTurn(BLACK));
       CPPUNIT_ASSERT(!key2.isPlayerOfTurn(WHITE));
     }
