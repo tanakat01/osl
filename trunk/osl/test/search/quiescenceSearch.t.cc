@@ -17,19 +17,17 @@
 class QuiescenceSearchTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(QuiescenceSearchTest);
-#if 0
   CPPUNIT_TEST(testLose);
   CPPUNIT_TEST(testForcedEscape);
-#endif
   CPPUNIT_TEST(testNoCapture);
   CPPUNIT_TEST(testCaptureBlack);
   CPPUNIT_TEST(testCaptureWhite);
   CPPUNIT_TEST(testCaptureCheck);
   CPPUNIT_TEST(testCaptureCheckMate);
-  CPPUNIT_TEST(testEquality);
   CPPUNIT_TEST(testTakeBack);
   CPPUNIT_TEST(testThreat);
   CPPUNIT_TEST(testCompare);
+  CPPUNIT_TEST(testEquality);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testLose();
@@ -225,7 +223,7 @@ void QuiescenceSearchTest::testCaptureWhite()
     qsearch_t searcher2(state2, table);
     PieceEval ev2(state2);
     const int val2 = searcher2.search(WHITE, ev2, newPosition(7,8));
-    CPPUNIT_ASSERT_EQUAL(0, val2); // 0 + 脅威
+    CPPUNIT_ASSERT_EQUAL(80, val2); // 0 + 脅威
   }
 }
 
@@ -233,23 +231,23 @@ void QuiescenceSearchTest::testCaptureCheck()
 {
   SimpleHashTable table(0);
   {
-    // 銀を取ると金が素抜きなので歩を取る
+    // 銀を取ると龍が素抜きなので歩を取る
     state_t state0(CsaString(
-		     "P1 * -OU *  * -KI-GI * +RY * \n"
+		     "P1 * -OU *  * -RY-GI * +RY * \n"
 		     "P2 *  *  *  * -KA * +GI *  * \n"
 		     "P3-FU-FU-FU-FU * -FU-FU-FU-FU\n"
-		     "P4 *  *  *  * -FU * -GI-RY * \n"
+		     "P4 *  *  *  * -FU * -GI-KI * \n"
 		     "P5 *  *  *  * +FU *  *  *  * \n"
 		     "P6 *  *  *  *  *  *  *  *  * \n"
 		     "P7+FU+FU+FU+FU * +FU+FU+FU+FU\n"
-		     "P8 * +KA *  *  *  *  *  *  * \n"
-		     "P9+KY+KE+GI+KI+OU+KI * +KE+KY\n"
+		     "P8 * +KA *  *  *  * +KI *  * \n"
+		     "P9+KY+KE+GI+KI+OU *  * +KE+KY\n"
 		     "P-00AL\n"
 		     "-\n").getInitialState());
     qsearch_t searcher0(state0, table);
     PieceEval ev0(state0);
     const int val0 = searcher0.search(WHITE, ev0, newPosition(3,2));
-    CPPUNIT_ASSERT_EQUAL(-PtypeEvalTraits<PAWN>::val*2, val0);
+    CPPUNIT_ASSERT_EQUAL(-150, val0); // -PtypeEvalTraits<PAWN>::val*2 + 31NG
   }
   {
     // 32金を取ると王が素抜き
@@ -257,12 +255,12 @@ void QuiescenceSearchTest::testCaptureCheck()
 		     "P1 * -OU *  *  * -KI * +RY * \n"
 		     "P2 *  *  *  * -GI * +KI *  * \n"
 		     "P3-FU-FU-FU-KA * -FU-FU-FU-FU\n"
-		     "P4 *  *  * -FU-FU *  * -RY * \n"
-		     "P5 *  *  *  * +FU *  *  *  * \n"
+		     "P4 *  *  *  * -FU *  * -RY * \n"
+		     "P5 *  *  * -FU+FU *  *  *  * \n"
 		     "P6 *  *  *  *  *  *  *  *  * \n"
 		     "P7+FU+FU+FU+FU * +FU+FU+FU+FU\n"
-		     "P8 * +KA *  *  *  *  *  *  * \n"
-		     "P9+KY+KE+GI+KI+OU * +GI+KE+KY\n"
+		     "P8 * +KA *  *  *  * +GI *  * \n"
+		     "P9+KY+KE+GI+KI+OU *  * +KE+KY\n"
 		     "P-00AL\n"
 		     "-\n").getInitialState());
     CPPUNIT_ASSERT_EQUAL(0, PieceEval(state1).getVal());
@@ -275,18 +273,18 @@ void QuiescenceSearchTest::testCaptureCheck()
     state_t state2(CsaString(
 		     "P1-KY-KE * -KI *  *  * +RY-KY\n"
 		     "P2 * -GI-OU-FU *  *  *  *  * \n"
-		     "P3-FU-FU *  * -KI *  *  *  * \n"
+		     "P3-FU-FU * -KI *  *  *  *  * \n"
 		     "P4 *  *  *  * +FU *  *  * -FU\n"
 		     "P5 *  *  * +FU *  *  *  *  * \n"
 		     "P6 *  * +FU *  *  * +GI * +FU\n"
 		     "P7+FU *  *  *  *  * +KI+FU * \n"
 		     "P8 *  *  *  *  * -RY+FU+OU * \n"
-		     "P9+KY+KE *  *  * -GI-GI+KE+KY\n"
+		     "P9+KY+KE *  *  *  * -GI+KE+KY\n"
 		     "P+00FU00FU00KI00KA\n"
-		     "P-00FU00FU00FU00FU00FU00KE00KA\n"
+		     "P-00FU00FU00FU00FU00FU00KE00KA00GI\n"
 		     "+\n"
 		     ).getInitialState());
-    // +2818OU -6364FU +2111RY で損なので後手は2手目でパス
+    // +2818OU -6354KI +2111RY で損なので後手は2手目でパス
     qsearch_t searcher2(state2, table);
     PieceEval ev(state2);
     if (! isShortTest)
@@ -299,7 +297,7 @@ void QuiescenceSearchTest::testCaptureCheck()
     state_t state3(CsaString(
 		     "P1-KY-KE * -KI *  *  * +RY-KY\n"
 		     "P2 * -GI-OU-FU *  *  *  *  * \n"
-		     "P3-FU-FU *  * -KI *  *  *  * \n"
+		     "P3-FU-FU * -KI *  *  *  *  * \n"
 		     "P4 *  *  *  * +FU *  *  * -FU\n"
 		     "P5 *  *  * +FU *  *  *  *  * \n"
 		     "P6 *  * +FU *  *  * +GI * +FU\n"
@@ -316,7 +314,7 @@ void QuiescenceSearchTest::testCaptureCheck()
       std::cerr << ev.getVal() << "\n";
     // +2818OU -4938NG PASS
     const int val3  = searcher3.search(BLACK, ev, newPosition(3,9));
-    const int val3n = searcher3.search<BLACK>(-1352, -1348, ev, newPosition(3,9));
+    const int val3n = searcher3.search<BLACK>(-3550, -3546, ev, newPosition(3,9));
     // window を狭めても結果が同じ
     CPPUNIT_ASSERT_EQUAL(val3, val3n);
   }
@@ -436,7 +434,7 @@ static void testIsEvalValueConsistent(std::string const& fileName)
 
   PieceEval ev(state);
   SimpleHashTable table(100000,-8,!isShortTest);
-  SimpleHashTable null_table(0,0,!isShortTest);
+  SimpleHashTable null_table(0,0,false);
   for (unsigned int i=0;i<moves.size();i++)
   {
     if (i > 0)

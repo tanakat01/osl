@@ -1,6 +1,7 @@
 /* quiescencestat.cc
  */
 #include "osl/search/quiescenceSearch.h"
+// #define QSEARCH_DEBUG
 #include "osl/search/quiescenceSearch.tcc"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/analyzer/dotAnalyzerAll.h"
@@ -78,8 +79,8 @@ int main(int argc, char **argv)
 
 void qsearch(const char *filename)
 {
-  double totalCycles=0;
-  double positions = 0;
+  unsigned long long total_cycles=0;
+  unsigned long long positions = 0;
   Record rec=CsaFile(filename).getRecord();
   HashEffectState state(rec.getInitialState());
   const vector<osl::Move> moves=rec.getMoves();
@@ -87,7 +88,7 @@ void qsearch(const char *filename)
   typedef QuiescenceSearch<HashEffectState,PieceEval> qsearch_t;
 
   SimpleHashTable table(100000,depth,verbose);
-  SimpleHashTable nulltable(0,0,verbose);
+  SimpleHashTable nulltable(0,0,false);
   PieceEval ev(state);
   size_t i=0;
   while (true)
@@ -109,7 +110,7 @@ void qsearch(const char *filename)
       }
       clock_start();
       const int val = qs.search(state.getTurn(), ev, lastTo);
-      totalCycles += clock_stop();
+      total_cycles += clock_stop();
       if (verbose)
       {
 	const char *logfile = "/tmp/q-wo-table.log";
@@ -136,7 +137,8 @@ void qsearch(const char *filename)
     ApplyMoveOfTurn::doMove(ev, state, move);
     ApplyMoveOfTurn::doMove(state, move);
   } 
-  std::cerr << totalCycles << " / " << positions << " = " << totalCycles/positions << "\n";
+  std::cerr << total_cycles << " / " << positions << " = " 
+	    << total_cycles/(double)positions << "\n";
   std::ofstream os("quiescencestat.dot");
   search::analyzer::DotAnalyzerAll analyzer(table, os);
   analyzer.analyzeQuiescence(state.getHash());

@@ -182,15 +182,6 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
     if (allowCut)
     {
       const Ptype ptype = getPtype(move);
-#if 0
-      const Position from = getFrom(move);
-      // この辺枝刈の基準が決まったら専用の手生成コードを書くと速そう
-      // Check::isMember は 140 clockくらい 
-      // 動かしてから判定するのとどちらが速いかは実験してから
-      if (EvalTraits<P>::notLessThan(cur_val, newEv.getVal())
- 	  && (! Check<P>::isMember(state, ptype, from, to)))
- 	continue;
-#endif
       // 成
       if (ShouldPromoteCut::canIgnore<P>(ptype, to))
 	continue;
@@ -252,14 +243,8 @@ inline
 int osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 staticValue(eval_t ev, int alpha)
 {
-  ++node_count;
-#if 1
-  const int cur_val = ev.getVal();
-  return cur_val;
-#else
   // 未完成 (8/5)
   return staticValueWithThreat<P>(ev, alpha);
-#endif
 }
 
 template <class State, class EvalT, class Checkmate>
@@ -267,6 +252,7 @@ template <osl::Player P>
 int osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 search(int alpha, int beta, int depth, eval_t ev, Position last_to)
 {
+  ++node_count;
   assert((alpha % 2) ==0);
   assert((beta % 2) == 0);
   assert(EvalTraits<P>::notLessThan(beta, alpha));
@@ -584,6 +570,7 @@ template <osl::Player P>
 int osl::search::QuiescenceSearch<State,EvalT,Checkmate>::
 takeBackValue(int alpha, int beta, eval_t ev, Position last_to)
 {
+  ++node_count;
   assert(EvalTraits<P>::notLessThan(beta, alpha));
   if (EffectUtil::isKingInCheck(alt(P), state))
     return base_t::winValue(P);
@@ -642,13 +629,14 @@ staticValueWithThreat(eval_t ev, int alpha)
   assert(! EffectUtil::isKingInCheck(P, state));
   const Player O = PlayerTraits<P>::opponent;
   const int static_value = ev.getVal();
-#if 0
-  // 枝刈の作業中, 何故か探索ノード数が増える
+
+  // 枝刈
   const int o_beta = EvalTraits<O>::min
-    (static_value - FirstThreat*(static_value - alpha),
+    (EvalTraits<O>::max
+     (static_value - FirstThreat*(static_value - alpha),
+      static_value - SecondThreat*(static_value - alpha)),
      base_t::winValue(O)); 
-#endif
-  const int o_beta = base_t::winValue(O);
+
   int threat1 = static_value;
   int threat2 = static_value;
   if (EvalTraits<O>::notLessThan(static_value, o_beta))
