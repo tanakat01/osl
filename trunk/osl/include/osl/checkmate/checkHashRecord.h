@@ -15,6 +15,12 @@
 #if (defined PROOF_NUMBER_PROPAGATE_BY_DOMINANCE) && (! defined CHECK_PROPAGATE_BY_DOMINANCE)
 #  define CHECK_PROPAGATE_BY_DOMINANCE
 #endif
+
+/**
+ * サイクル対策 (Kishimoto2003)
+ */
+#define CHECK_DELAY_UPWARDS
+
 namespace osl
 {
   namespace checkmate
@@ -63,9 +69,13 @@ namespace osl
 #ifdef CHECK_PROPAGATE_BY_DOMINANCE
       CheckHashRecordList moreProvableStates, lessProvableStates;
 #endif
+      /** proofDisProof の初期値. 優越関係が見つかったら上書きされる */
+      static ProofDisProof initialProofDisProof() 
+      {
+	return makeProofDisProof(1,1);
+      }
       CheckHashRecord() 
-	: proofDisProof(makeProofDisProof(1,1)),
-	  // 1,1 は優越関係が見つからなかった場合の初期値になる
+	: proofDisProof(initialProofDisProof()),
 	  distance(0), hasCheckMate(false), hasPawnCheckMate(false),
 	  parent(0), isConfluence(false),
 	  useMaxInsteadOfSum(false), isVisited(false),
@@ -131,16 +141,32 @@ namespace osl
       }
     public:
       /** 親が等しいことを確認 */
-      void confirmParent(CheckHashRecord *parent, int distance, bool isAttackNode)
+      void confirmParent(CheckHashRecord *parent, bool isAttackNode)
       {
 	if ((this->parent != parent) && parent)
 	{
 	  // root の時は this->parent == 0 で呼ばれる
 	  isConfluence = true;
 	  this->parent = parent;	// 上書き
-	  this->distance = std::min(distance, this->distance);
+	  this->distance = std::min(parent->distance+1, this->distance);
 	}
       }
+      /**
+       * 攻撃側の moves を一通り眺め，各種(dis)proof number を集計し，最善の手を bestChild に保存する.
+       * 
+       * @return 反証されていない子供の proof number のだいたいの平均
+       */
+      unsigned int selectBestAttackMove(unsigned int& currentBestProofNumber,
+					unsigned int& currentSecondBestProofNumber,
+					unsigned int& currentDisProofNumber,
+					unsigned int& currentBestDisProofNumber,
+					CheckMoveList::iterator& bestChild);
+      // TODO: かっこ悪いので何とかする
+      unsigned int selectBestAttackMoveMain(unsigned int& currentBestProofNumber,
+					    unsigned int& currentSecondBestProofNumber,
+					    unsigned int& currentDisProofNumber,
+					    unsigned int& currentBestDisProofNumber,
+					    CheckMoveList::iterator& bestChild);
     };
 
   } // namespace checkmate
