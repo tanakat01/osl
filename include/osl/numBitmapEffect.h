@@ -618,9 +618,6 @@ namespace osl {
       xorEffect(state,getPtypeO(p),getPosition(p),getNum(p));
     }
     void init(const State& state){
-      for(Position pos=POSITION_MIN;pos<=POSITION_MAX;++pos){
-	Piece p=state.getPieceAt(pos);
-      }
       std::fill(&effects[0],&effects[POSITION_SIZE],NumBitmapEffect());
       for(int num=0;num<40;num++){
 	if(state.getOnBoardMask(PlayerTraits<BLACK>::index).isSet(num)){
@@ -651,17 +648,14 @@ namespace osl {
 	Position pos1=getPosition(p1);
 	Direction dir0=directionTable.getDirection(pos-pos1);
 	Offset offset0=DirectionTable::getOffset(dir0);
-	EffectPass dirMask=static_cast<EffectPass>(1<<(dir0-LONG_UL+playerToIndex(pl1)*16));
-	if((effectPass&dirMask)==0){
-	  int mask4Long=(1<<(num32+8));
-	  Position pos2=pos+offset0;
-	  // もともとは1つ伸ばしていた．
+	int mask4Long=(1<<(num32+8));
+	Position pos2=pos+offset0;
+	// もともとは1つ伸ばしていた．
+	effects[pos2].xorMask(1,mask4Long);
+	for(;;){
+	  if(!isEmpty(state.getPieceAt(pos2))) break;
+	  pos2+=offset0;
 	  effects[pos2].xorMask(1,mask4Long);
-	  for(;;){
-	    if(!isEmpty(state.getPieceAt(pos2))) break;
-	    pos2+=offset0;
-	    effects[pos2].xorMask(1,mask4Long);
-	  }
 	}
       }
     }
@@ -816,17 +810,13 @@ namespace osl {
       effects.xorEffect(state,ptypeO,from,num);
       // 自分自身がブロックしていたpromoteの延長
       // あるいは自分自身のブロック
+      state.setBoard(to,newPiece);
       effects.xorBlockAt(state,to,newPtypeO);
+      state.setBoard(from,PIECE_EMPTY);
       effects.xorBlockAt(state,from,ptypeO);
       // 
       effects.xorEffect(state,newPtypeO,to,num);
-#if 1
-      state.setBoard(to,newPiece);
-      state.setBoard(from,PIECE_EMPTY);
       state.setPieceOf(num,newPiece);
-#else
-      SimpleState<Xmask>::doSimpleMove(from,to,promoteMask);
-#endif
     }
     
     void undoSimpleMove(Position from, Position to, int promoteMask){
@@ -838,17 +828,13 @@ namespace osl {
       PtypeO oldPtypeO=getPtypeO(oldPiece);
       // 自分自身の効きを外す
       effects.xorEffect(state,ptypeO,to,num);
+      state.setBoard(from,oldPiece);
       effects.xorBlockAt(state,from,oldPtypeO);
+      state.setBoard(to,PIECE_EMPTY);
       effects.xorBlockAt(state,to,ptypeO);
       // 
       effects.xorEffect(state,oldPtypeO,from,num);
-#if 1
-      state.setBoard(from,oldPiece);
-      state.setBoard(to,PIECE_EMPTY);
       state.setPieceOf(num,oldPiece);
-#else
-      SimpleState<Xmask>::undoSimpleMove(from,to,promoteMask);
-#endif
     }
     
     void doPutMove(Position to,Ptype ptype){
@@ -861,37 +847,29 @@ namespace osl {
       Piece p=newPiece(state.getTurn(),ptype,num,to);
       PtypeO ptypeO=getPtypeO(p);
       effects.xorEffect(state,ptypeO,to,num);
-      effects.xorBlockAt(state,to,ptypeO);
-#if 1
       state.setBoard(to,p);
+      effects.xorBlockAt(state,to,ptypeO);
       state.setPieceOf(num,p);
       state.getOffBoardMaskRef(playerToIndex(state.getTurn())).xorMask(numIndex,1<<numLow);
       state.getOnBoardMaskRef(playerToIndex(state.getTurn())).xorMask(numIndex,1<<numLow);
       if(ptype==PAWN)
 	state.setPawn(state.getTurn(),to);
-#else
-      SimpleState<Xmask>::doPutMove(to,ptype);
-#endif
     }
     
     void undoPutMove(Position to,Ptype ptype){
       Piece p=getPieceAt(to);
       int num=getNum(p);
       PtypeO ptypeO=getPtypeO(p);
-      effects.xorEffect(state,ptypeO,to,num);
-#if 1
       int numIndex=num>>5;
       int numLow=num&31;
       
       state.getOffBoardMaskRef(playerToIndex(state.getTurn())).xorMask(numIndex,1<<numLow);
       state.getOnBoardMaskRef(playerToIndex(state.getTurn())).xorMask(numIndex,1<<numLow);
       state.setBoard(to,PIECE_EMPTY);
+      effects.xorEffect(state,ptypeO,to,num);
       effects.xorBlockAt(state,to,ptypeO);
       if(ptype==PAWN)
 	state.clearPawn(state.getTurn(),to);
-#else
-      SimpleState<Xmask>::undoPutMove(to,ptype);
-#endif
     }
     // SimpleStateのdoCaptureMoveを使いたくても，
     // captureのnumが得られないので駄目
@@ -908,16 +886,16 @@ namespace osl {
       Piece newPiece=promoteWithMask(p0,promoteMask);
       newPiece+=(to-from);
       int num0=getNum(p0);
-      state.setBoard(from,PIECE_EMPTY);
       state.setPieceOf(num0,newPiece);
-      state.setBoard(to,newPiece);
       
       PtypeO ptypeO=getPtypeO(p0);
       PtypeO newPtypeO=getPtypeO(newPiece);
       PtypeO capturePtypeO=getPtypeO(p1);
       effects.xorEffect(state,ptypeO,from,num0);
+      state.setBoard(to,newPiece);
       effects.xorBlockAt(state,to,capturePtypeO);
       effects.xorBlockAt(state,to,newPtypeO);
+      state.setBoard(from,PIECE_EMPTY);
       effects.xorBlockAt(state,from,ptypeO);
       effects.xorEffect(state,capturePtypeO,to,num1);
       effects.xorEffect(state,newPtypeO,to,num0);
@@ -939,10 +917,6 @@ namespace osl {
       Piece oldPiece=unpromoteWithMask(p0,promoteMask);
       oldPiece+=(from-to);
       int num0=getNum(p0);
-      state.setBoard(from,oldPiece);
-      state.setPieceOf(num0,oldPiece);
-      state.setBoard(to,p1);
-      state.setPieceOf(num1,p1);
       
       //
       PtypeO ptypeO=getPtypeO(p0);
@@ -950,10 +924,14 @@ namespace osl {
       PtypeO capturePtypeO=getPtypeO(p1);
       effects.xorEffect(state,ptypeO,to,num0);
       effects.xorEffect(state,capturePtypeO,to,num1);
+      state.setBoard(from,oldPiece);
       effects.xorBlockAt(state,from,oldPtypeO);
+      state.setBoard(to,p1);
       effects.xorBlockAt(state,to,ptypeO);
       effects.xorBlockAt(state,to,capturePtypeO);
       effects.xorEffect(state,oldPtypeO,from,num0);
+      state.setPieceOf(num0,oldPiece);
+      state.setPieceOf(num1,p1);
     }
     void doMove(Move move){
       Position from=getFrom(move);
