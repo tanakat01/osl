@@ -133,9 +133,12 @@ static void testMoveFile(const std::string& fileName){
 }
 
 void doAddEffectMovesTest::testMoveMember(){
+  extern bool isShortTest;
   std::ifstream ifs("./kifdat/FILES");
   int i=0;
-  while(!ifs.eof() && ++i<100){
+  int count=100;
+  if(isShortTest) count=10;
+  while(!ifs.eof() && ++i<count){
     std::string fileName;
     ifs >> fileName;
     if(fileName == "") break;

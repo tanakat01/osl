@@ -451,6 +451,7 @@ namespace osl{
     int getVal() const{
       return ev.getVal();
     }
+
     template<Player P>
     int getValWithMove(Move move) {
       return ev.template getValWithMove<EvalState<State,EvalT>,P>(*this,move);
