@@ -15,33 +15,35 @@ endif
 
 INCLUDES = -I$(OSL_ADD_INCLUDE_DIR)
 
+ifdef PROFILE
+PROF = -g -pg
+endif
+
 ifeq ($(CXX),icc)
 INCLUDES += -I/usr/local/include
 ifdef DEBUG
 CXXOPTFLAGS = -O
-PROF = -w1 $(CXXOPTFLAGS)  -DDEBUG
+OTHERFLAGS = -w1 -DDEBUG
 else
-CXXOPTFLAGS = -O3
-PROF = -w1 $(CXXOPTFLAGS) -ipo_c -ipo_obj -unroll8 -DNDEBUG
+CXXOPTFLAGS = -O3 -ipo_c -ipo_obj -unroll8
+OTHERFLAGS =  -w1 -DNDEBUG
 #-wp_ipo -prof_use
 endif
 else
 ifdef DEBUG
-CXXOPTFLAGS = -O0
-PROF = -pipe -Wall $(CXXOPTFLAGS) -march=athlon -g -DDEBUG
+CXXOPTFLAGS = -O0 -march=athlon
+OTHERFLAGS =  -pipe -Wall -g -DDEBUG
 else
-CXXOPTFLAGS = -O2 -frename-registers -funroll-loops 
-PROF = -pipe -Wall $(CXXOPTFLAGS) -march=athlon -fomit-frame-pointer -finline-limit=4000 -DNDEBUG
+CXXOPTFLAGS = -O2 -frename-registers -funroll-loops -march=athlon -finline-limit=4000
+ifndef PROF
+CXXOPTFLAGS += -fomit-frame-pointer
+endif
+OTHERFLAGS =  -pipe -Wall -DNDEBUG
 #-finline-limit=600
-# PROF = -Wall -O6 -march=athlon -fomit-frame-pointer -freg-struct-return -DNDEBUG
-# PROF = -Wall -O3 -finline-limit=9600 -DNDEBUG
 endif
 endif
 
-ifdef PROFILE
-PROF = -Wall -O6 -march=athlon -finline-limit=600 -DNDEBUG -pg
-endif
-CXXFLAGS =  $(PROF) $(INCLUDES)
+CXXFLAGS =  $(CXXOPTFLAGS) $(OTHERFLAGS) $(PROF) $(INCLUDES)
 
 %.s: %.cc %.o
 	$(CXX) -S $(CXXFLAGS) $<
