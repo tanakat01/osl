@@ -8,14 +8,18 @@ namespace osl{
 #if 0
     asm volatile(".byte 0x0f,0x31":"=A"(beg));
 #else
-    asm volatile("rdtsc":"=A"(beg));
+    unsigned int ax,dx;
+    asm volatile("rdtsc\nmovl %%eax,%0\nmovl %%edx,%1":"=g"(ax),"=g"(dx)::"eax","edx");
+    beg= (static_cast<unsigned long long>(dx)<<32)+static_cast<unsigned long long>(ax);
 #endif
   }
   static inline unsigned long long clock_stop(){
 #if 0
     asm volatile(".byte 0x0f,0x31":"=A"(end));
 #else
-    asm volatile("rdtsc":"=A"(end));
+    unsigned int ax,dx;
+    asm volatile("rdtsc\nmovl %%eax,%0\nmovl %%edx,%1":"=g"(ax),"=g"(dx)::"eax","edx");
+    end= (static_cast<unsigned long long>(dx)<<32)+static_cast<unsigned long long>(ax);
 #endif
     return (end-beg);
   }
