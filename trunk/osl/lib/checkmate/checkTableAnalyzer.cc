@@ -9,6 +9,7 @@
 #include "osl/checkmate/corruptCheckTable.h"
 #include "osl/checkmate/recordSet.h"
 #include "osl/checkmate/showAllTree.h"
+#include <boost/scoped_ptr.hpp>
 #include <iostream>
 #include <fstream>
 
@@ -49,11 +50,7 @@ namespace osl
 	if (orNode)			// 手番側が詰を逃れた
 	  traverser.orNode(MOVE_INVALID, record, path);
 	else			// 手番側が逃げられた
-	{
-	  writer.incDepth();
 	  traverser.andNode(MOVE_INVALID, record, path);
-	  writer.decDepth();
-	}
 	return traverser.getVisited().size();
       }
       else
@@ -63,11 +60,7 @@ namespace osl
 	if (orNode)			// 手番側が詰めた
 	  traverser.orNode(MOVE_INVALID, record, path);
 	else			// 手番側が詰まされた
-	{
-	  writer.incDepth();
 	  traverser.andNode(MOVE_INVALID, record, path);
-	  writer.decDepth();
-	}
 	return traverser.getVisited().size();
       }
     }
@@ -75,7 +68,8 @@ namespace osl
 } // namespace osl
 
 osl::checkmate::
-CheckTableAnalyzer::CheckTableAnalyzer()
+CheckTableAnalyzer::CheckTableAnalyzer(bool outline)
+  : useOutlineFormat(outline)
 {
 }
   
@@ -91,7 +85,10 @@ showTree(const CheckHashRecord *record, std::ostream& os,
   if (! record)
     return;
   ShowAllTree traverser(os, maxDepth, expandFinalState, showTerminalMoves);
-  traverser.showOutline(record);
+  if (useOutlineFormat)
+    traverser.showOutline(record);
+  else
+    traverser.showDot(record);
 }
 
 size_t osl::checkmate::
@@ -128,8 +125,12 @@ size_t osl::checkmate::CheckTableAnalyzer::
 showProofTree(const CheckHashRecord *record, const PathEncoding& path,
 	      bool orNode, std::ostream& os, bool isPartialStack) const
 {
-  TreeStreamWriter writer(&os);
-  return examineProofTree(record, path, orNode, isPartialStack, writer);
+  boost::scoped_ptr<TreeWriter> writer;
+  if (useOutlineFormat)
+    writer.reset(new TreeStreamWriter(&os, true));
+  else 
+    writer.reset(new DotWriter(os));
+  return examineProofTree(record, path, orNode, isPartialStack, *writer);
 }
 
 /* ------------------------------------------------------------------------- */

@@ -11,7 +11,7 @@
 
 osl::checkmate::
 TreeWriter::TreeWriter()
-  : depth(0)
+  : depth(1)
 {
 }
 osl::checkmate::
@@ -72,7 +72,9 @@ DotWriter::showRecord(const CheckHashRecord *record)
      << "\\nd=" << record->distance
      << (record->useMaxInsteadOfSum ? "(max)" : "")
      << "\"";
-  if (primaryFocus(record->proofDisProof))
+  if (isFinal(record->proofDisProof))
+    os << ",fontcolor=blue";
+  else if (primaryFocus(record->proofDisProof))
     os << ",fontcolor=red";
   if (getDepth() % 2)
     os << ",shape=box";
@@ -96,32 +98,29 @@ DotWriter::showRecord(const CheckHashRecord *record)
       {
 	writeEdge(os, header(), record, &*p, "blue", "dotted");
       }
-      // 念の為 バグ?
+#if 0
+      // 念の為 ShowAllTree::isTerminal との連携がないと，ちゅうぶらりんの
+      // ノードができる．
       if (record->blackStand.hasMoreThan<BLACK>(p->blackStand))
       {
 	writeEdge(os, header(), &*p, record, "blue", "dotted");
 	showRecord(&*p);
       }
+#endif
     }
   }
 }
 
 void osl::checkmate::
-DotWriter::showMove(const CheckMove& m)
+DotWriter::showMove(const CheckHashRecord *from, const CheckMove& move)
 {
-  // これはどこから呼ばれるんだっけ?
-}
+  const CheckHashRecord *record = move.record;
 
-void osl::checkmate::
-DotWriter::showMoveAndRecord(const CheckHashRecord *from,
-			     const CheckMove& move, 
-			     const CheckHashRecord *record)
-{
   showRecord(record);
   int weight = 1;
   if (move.flags.isSet(MoveFlags::Upward))
     weight = 0;
-  if (from->bestMove && (*from->bestMove == move))
+  if (from->bestMove && (from->bestMove->move == move.move))
     weight = 2;
   if (primaryFocus(record->proofDisProof))
     weight += 1;
@@ -132,7 +131,8 @@ DotWriter::showMoveAndRecord(const CheckHashRecord *from,
   os << "\", weight=" << weight;
   if (primaryFocus(record->proofDisProof))
     os << ", color=red";
-  if (from->bestMove && (*from->bestMove == move))
+  if (from->bestMove 
+      && (from->bestMove->move == move.move))
     os << ", style=bold";
   os << "]\n";
 }
@@ -178,8 +178,8 @@ OutlineWriter::header() const
 // TreeStreamWriter
 
 osl::checkmate::
-TreeStreamWriter::TreeStreamWriter(std::ostream *o)
-  : os(o)
+TreeStreamWriter::TreeStreamWriter(std::ostream *o, bool s)
+  : os(o), simpleMove(s)
 {
 }
 osl::checkmate::
@@ -238,10 +238,16 @@ TreeStreamWriter::showMove(const CheckMove& m)
 }
 
 void osl::checkmate::
-TreeStreamWriter::showMoveAndRecord(const CheckHashRecord *from,
-				    const CheckMove& move, 
-				    const CheckHashRecord *record)
+TreeStreamWriter::showMove(const CheckHashRecord *from,
+			   const CheckMove& move)
 {
+  if (simpleMove)
+  {
+    showMove(move);
+    return;
+  }
+  const CheckHashRecord *record = move.record;
+
   const Move m = move.move;
   (*os) << header() << ' ';
   csaShow(*os, m);
@@ -305,20 +311,6 @@ void osl::checkmate::
 TreeStreamWriter::writeln(const char *msg)
 {
   (*os) << msg << "\n";
-}
-
-// TreeFileWriter
-
-osl::checkmate::
-TreeFileWriter::TreeFileWriter(const char *filename)
-  : TreeStreamWriter(0), file(filename)
-{
-  os = &file;
-}
-
-osl::checkmate::
-TreeFileWriter::~TreeFileWriter()
-{
 }
 
 /* ------------------------------------------------------------------------- */

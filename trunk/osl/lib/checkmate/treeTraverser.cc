@@ -130,7 +130,7 @@ TreeTraverser::traverseOrNodeList(const CheckHashRecord *record,
       std::cerr << "\nUnexamined move?\n";
       record->dump();
       writer.writeln("UNEXAMINED move!");
-      writer.showMove(*p);
+      writer.showMove(record, *p);
       writer.writeln("possible BUG\n");
       throw CorruptCheckTable(record, "unexamined move in and-node");
     }
@@ -148,7 +148,7 @@ TreeTraverser::traverseOrNodeList(const CheckHashRecord *record,
 #ifdef CHECKMATE_DEBUG
       std::cerr << "stack inspection problem in and-node? " << p->move << "\n";
 #endif
-      writer.showMove(*p);
+      writer.showMove(record, *p);
       writer.writeln("possible BUG\n");
       throw CorruptCheckTable(record, "loop detection not confirmed in and-node");
     }
@@ -168,7 +168,7 @@ TreeTraverser::traverseOrNodeList(const CheckHashRecord *record,
       }
     }
     
-    writer.showMove(*p);
+    writer.showMove(record, *p);
     writer.incDepth();
 
     PathEncoding newPath(path, p->move);
@@ -240,7 +240,7 @@ TreeTraverser::traverseAndNodeList(const CheckHashRecord *record,
 			|| p->record->isVisited
 			|| checkAnalyzeStack.findNotLast(p->record) )))))
     {
-      writer.showMove(*p);
+      writer.showMove(record, *p);
       writer.incDepth();
 
       const PathEncoding newPath(path, p->move);
