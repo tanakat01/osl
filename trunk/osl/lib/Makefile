@@ -75,17 +75,17 @@ MOVE_CLASSIFIER_OBJS = check.o safeMove.o kingOpenMove.o
 RECORD_OBJS = record.o csa.o csaString.o kisen.o openingBook.o psn.o
 SEARCH_OBJS = killerMoveTable.o searchRecorder.o \
 	simpleHashTable.o  quiescenceSearch.o \
-	analyzer/dotAnalyzer.o analyzer/tableAnalyzer.o 
+	analyzer/dotAnalyzer.o analyzer/tableAnalyzer.o analyzer/recordSet.o
 CHECKMATE_OBJS = dualCheckMateSearcher.o \
 	simpleCheckHashTable.o arrayCheckHashTable.o \
 	checkmateSearcher.o checkMateRecorder.o checkMove.o oracleDisprover.o \
 	checkHashRecord.o checkMoveGenerator.o oraclePool.o oracleProver.o \
 	proofDisProof.o dominanceTable.o checkMoveList.o \
 	checkTableAnalyzer.o limitToCheckCount.o checkStack.o sameBoardList.o \
-	treeWriter.o showAllTree.o treeTraverser.o \
+	treeWriter.o showAllTree.o treeTraverser.o recordSet.o \
 	h_estimator/attackStand.o h_estimator/slowEval.o \
 	h_estimator/weightedLiberty.o h_estimator/kingPosition.o \
-	h_estimator/discriminant.o h_estimator/ptypeO3x3.o
+	h_estimator/discriminant.o h_estimator/ptypeO3x3.o 
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
 	probOfEachCategory.o mate.o defense.o probTable.o kingEscape.o \
@@ -100,8 +100,10 @@ DEPS = $(patsubst %.cc,.deps/%.d,$(SRCS))
 -include $(DEPS)
 
 phony-mkdir:
-	-mkdir effect_action move_generator move_classifier search search/analyzer checkmate checkmate/h_estimator category stat record > /dev/null 2>&1 
-
+	-mkdir effect_action move_generator move_classifier \
+	  search search/analyzer \
+	  checkmate checkmate/h_estimator \
+	  category stat record > /dev/null 2>&1 
 
 libosl.a : $(OBJS)
 	-mkdir .objs

@@ -4,6 +4,7 @@
 #define _DOTANALYZER_H
 
 #include "osl/move.h"
+#include <boost/scoped_ptr.hpp>
 #include <iosfwd>
 
 namespace osl
@@ -17,6 +18,7 @@ namespace osl
 
     namespace analyzer
     {
+      class RecordSet;
       /**
        * 探索後のテーブルの分析.
        * dot (www.graphviz.org) 用.
@@ -24,6 +26,11 @@ namespace osl
       class DotAnalyzer
       {
 	const SimpleHashTable& table;
+	/**
+	 * 既に書いたノードを保存
+	 * CAVEAT: from, と to を両方書くと from -> to のエッジも書かない
+	 */
+	boost::scoped_ptr<RecordSet> written;
 	std::ostream & os;
       public:
 	DotAnalyzer(const SimpleHashTable&, std::ostream&);

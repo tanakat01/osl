@@ -1,6 +1,7 @@
 /* dotAnalyzer.cc
  */
 #include "osl/search/analyzer/dotAnalyzer.h"
+#include "osl/search/analyzer/recordSet.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/hashKey.h"
@@ -13,7 +14,7 @@
 
 osl::search::analyzer::DotAnalyzer::
 DotAnalyzer(const SimpleHashTable& t, std::ostream& o)
-    : table(t), os(o)
+    : table(t), written(new RecordSet()), os(o)
 {
   os << "digraph OSL_DotAnalyzer {\n";
 }
@@ -100,6 +101,9 @@ void osl::search::analyzer::DotAnalyzer::
 showNode(bool blackTurn, const SimpleHashRecord *record,
 	 int limit, const char *color) const
 {
+  if (written->find(record) != written->end())
+    return;
+  written->insert(record);
   assert(record);
   std::stringstream range;
   int lowerLimit = record->lowerLimit;
@@ -149,6 +153,9 @@ void osl::search::analyzer::DotAnalyzer::
 showArc(const SimpleHashRecord *from, const SimpleHashRecord *to,
 	const MoveLogProb& move, const char *color) const
 {
+  if ((written->find(from) != written->end())
+      && (written->find(to) != written->end()))
+    return;
   assert(from);
   assert(to);
   std::stringstream move_string;
