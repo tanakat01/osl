@@ -378,13 +378,11 @@ static bool isNoCheckmate(const char *org, const char *similar)
   OracleDisprover<HashEffectState,CheckHashTable> disprover(table);
 
   const bool result = disprover.proofNoCheckmate(hState2, path, record, path);
-  if (! result)
+  if ((! result) && (! isShortTest))
   {
     CheckTableAnalyzer analyzer(table.getTwinTable());
     std::ofstream os("oracleDisproverTest.log");
     analyzer.showProofTree(record,hState2.getHash(),path,false,os);
-    // analyzer.showTree(record,os,100,true,true);
-
     logNoCheckmate(table, hState2, path, record, path);
   }
   return result;

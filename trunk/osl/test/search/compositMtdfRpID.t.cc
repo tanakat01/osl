@@ -96,7 +96,7 @@ void CompositMtdfRpIDTest::testProblems3()
   osl::SearchRecorder recorder("CompositMtdfRpIDTest.testProblems1200");
   recorder.setLogMargin(100);
   testProblems(recorder, problems1, numProblems1, 1200);
-  recorder.setLogMargin(800);
+  recorder.setLogMargin(100);
   testProblems(recorder, problems3, numProblems3, 1200);
 }
 
