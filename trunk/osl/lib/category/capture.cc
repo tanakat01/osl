@@ -97,7 +97,7 @@ ContinueCapture::generate(const CategoryEnv& env, MoveVector& out)
     return;
   const Move lastLastMove=env.history->lastMove(2);
   const Position attackFrom = getTo(lastLastMove);
-  const Piece attacker = env.state->getPieceAt(attackFrom);
+  const Piece attacker = env.state->getPieceOnBoard(attackFrom);
   assert(isPiece(attacker));
   if (getOwner(attacker) != env.state->getTurn())
     return;

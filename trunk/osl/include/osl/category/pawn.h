@@ -62,10 +62,11 @@ namespace osl
 	return (getFrom(move) == OFFBOARD) 
 	  && (getPtype(move) == PAWN)
 	  && canPromotePosition(P, directionTable.nextPosition(P,getTo(move),U))
+	  && (getCapturePtype(lastMove) == PAWN)
 	  && (directionTable.nextPosition(alt(P),getFrom(lastMove),U)
 	      == getTo(lastMove))
-	  && (getCapturePtype(lastMove) == PAWN)
-	  && (getTo(move) == getFrom(lastMove)); // bug?
+	  && (getTo(move) == getFrom(lastMove));
+	// bug?
       }
       static void generate(const CategoryEnv& env, MoveVector& out)
       {
@@ -74,12 +75,12 @@ namespace osl
 	const Move lastMove=env.history->lastMove();
 	const Player P = env.state->getTurn();
 	const Position to = getFrom(lastMove);
-	if (canPromotePosition(P, directionTable.nextPosition(P, to, U))
+	if ((getCapturePtype(lastMove) == PAWN)
+	    && canPromotePosition(P, directionTable.nextPosition(P, to, U))
 	    && (directionTable.nextPosition(alt(P),getFrom(lastMove),U)
 		== getTo(lastMove))
-	    && (getCapturePtype(lastMove) == PAWN)
 	    && env.state->hasOffBoard(P, PAWN)
-	    && (env.state->getPieceAt(to) == PIECE_EMPTY)
+	    && (env.state->getPieceOnBoard(to) == PIECE_EMPTY)
 	    && (canDropTo(P, PAWN, to)))
 	{
 	  out.push_back(newDrop(to, PAWN, P));
@@ -126,7 +127,7 @@ namespace osl
 	  {
 	    const Position target =
 	      directionTable.nextPosition(alt(P),focus,U);
-	    if ((env.state->getPieceAt(target) == PIECE_EMPTY)
+	    if ((env.state->getPieceAt(target) == PIECE_EMPTY) // はみ出す可能性
 		&& env.state->hasOffBoard(P, PAWN)
 		&& (! env.state->isPawnMaskSet(P, getX(target))))
 	    {

@@ -22,7 +22,7 @@ namespace osl
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
 	return getPromoteMask(move) 
-	  && (env.state->getPieceAt(getTo(move)) == PIECE_EMPTY);
+	  && (env.state->getPieceOnBoard(getTo(move)) == PIECE_EMPTY);
       }
 #if 0
       static void generate(const CategoryEnv& env, MoveVector& out)

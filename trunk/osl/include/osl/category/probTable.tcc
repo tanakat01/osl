@@ -9,8 +9,7 @@
 #include <algorithm>
 #include <string>
 #include <iostream>
-#include <fstream>
-#include <stdexcept>
+#include <cstdio>
 
 template <size_t IndexMax>
 osl::category::ProbTable<IndexMax>::
@@ -32,29 +31,51 @@ ProbTable()
 
 template <size_t IndexMax>
 void osl::category::ProbTable<IndexMax>::
+interpolate()
+{
+  for (size_t i=0; i<indexMax(); ++i)
+  {
+    if (prob[i] == 0)
+    {
+      // 0 だったらほとんど指さない
+      prob[i] = CategoryTraits::maxProb();
+    }
+  }
+}
+
+template <size_t IndexMax>
+void osl::category::ProbTable<IndexMax>::
 init(const char *filename)
 {
   std::cerr << "loading " << filename << "\n";
-  int lastVal = CategoryTraits::maxProb();
-  min = lastVal;
-  std::ifstream is(filename);
+  min = CategoryTraits::maxProb();
+  FILE *fp = fopen(filename, "r");
+  if (! fp)
+    goto error;
+
   for (size_t i=0; i<indexMax(); ++i)
   {
     int val;
-    is >> val;
-    if (val)			// 0 だったら前の値を使用する方針で
-    {
-      lastVal = val;
-      min = std::min(min, lastVal);
-    }
-    prob[i] = lastVal;
+    if (fscanf(fp, "%d", &val) < 1)
+      goto error;
+    if (val)
+      min = std::min(min, val);
+    prob[i] = val;
   }
-  if (! is)
+  interpolate();
+  for (size_t i=0; i<indexMax(); ++i)
   {
-    const char *msg = "read failure in PieceValueTable::init";
-    std::cerr << msg << "\n" << filename << "\n";
-    throw std::runtime_error(msg);
+    if (prob[i] == 0)
+      std::cerr << i << " th elem is 0 in " << filename << "\n";
   }
+  goto close;
+error:
+  {
+    std::cerr << "read failure in PieceValueTable::init"
+	      << "\n" << filename << "\n";
+  }
+close:
+  fclose(fp);
 }
 
 #endif /* _PROBTABLE_TCC */

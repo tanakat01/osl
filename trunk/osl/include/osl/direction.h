@@ -272,6 +272,7 @@ namespace osl{
      */
     Position nextPosition(Player P, Position pos, Direction dr)
     {
+      assert(! isOffBoard(pos));
       const Offset offset = getOffset(P, dr);
       return pos + offset;
     }

@@ -1,7 +1,6 @@
 #include "osl/category/standardMoveGenerator.h"
 #include "osl/category/categoryListUtil.h"
 #include "osl/category/categoryUtil.h"
-#include "osl/category/probTable.tcc"
 #include "osl/category/probOfEachCategory.h"
 #include "osl/category/orderOfMove.h"
 #include "osl/stat/histogram.h"

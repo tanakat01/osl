@@ -87,7 +87,7 @@ struct osl::category::ImmediateEscape::PositionAction
   template<Player P>
   void doAction(Piece attacker, Position pos)
   {
-    const Piece p = state->getPieceAt(pos);
+    const Piece p = state->getPieceAt(pos);	   // 盤の外かもしれない
     if (isPiece(p) && (getOwner(p) == state->getTurn()))
     {
       GenerateEscapeMoves<CategoryEnv::effect_state_t,StoreMoveAction>::
@@ -111,7 +111,7 @@ generate(const CategoryEnv& env, MoveVector& out)
     return;
   const Move lastMove=env.history->lastMove();
   const Position pos = getTo(lastMove);
-  const Piece attacker = env.state->getPieceAt(pos);
+  const Piece attacker = env.state->getPieceOnBoard(pos);
   assert(isPiece(attacker));
   assert(getOwner(attacker) == alt(env.state->getTurn()));
 
