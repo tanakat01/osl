@@ -18,14 +18,14 @@ namespace osl
 	PiecePairRawTable();
 	~PiecePairRawTable();
 	/**
-	 * @return successful load
-	 */
-	bool loadFromBinaryFile(const char *filename) const;
-	/**
 	 * 一度だけ読み込む
 	 * @return successful load
 	 */
-	bool loadFromBinaryOnce(const char *filename) const;
+	bool setUp(const char *filename) const;
+	/**
+	 * @return successful load
+	 */
+	bool loadFromBinaryFile(const char *filename) const;
 	void writeInBinaryFile(const char *filename) const;
 
 	/** user must initialize this before use */

@@ -6,7 +6,7 @@
 #include "osl/search/alphaBeta.tcc"
 #include "osl/search/nullWindowSearch.tcc"
 #include "osl/search/simpleHashTable.h"
-#include "osl/eval/compositEval.h"
+#include "osl/eval/ppair/piecePairPieceEval.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/category/standardMoveGenerator.h"
 
@@ -51,7 +51,7 @@ PairAlphaBetaPlayer::~PairAlphaBetaPlayer()
 const osl::Move osl::game_playing::
 PairAlphaBetaPlayer::selectBestMove(const GameState& gs, int seconds)
 {
-  typedef AlphaBeta<eval::CompositEval,StandardMoveGenerator,
+  typedef AlphaBeta<eval::PiecePairPieceEval,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> searcher_t;
 
   setUpTable(gs, searcher_t::winValue(BLACK), 0, searcher_t::winValue(WHITE));

@@ -1,9 +1,9 @@
 /* consistencyTest.h
  */
-#ifndef TEST_CONSISTENCYTEST_H
-#define TEST_CONSISTENCYTEST_H
+#ifndef TEST_EVAL_CONSISTENCYTEST_H
+#define TEST_EVAL_CONSISTENCYTEST_H
 
-#include "osl/state/pawnMaskState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
@@ -30,7 +30,7 @@ void consistencyTest()
     const Record rec=CsaFile(file_name).getRecord();
     const vector<osl::Move> moves=rec.getMoves();
 
-    PawnMaskState state(rec.getInitialState());
+    NumEffectState state(rec.getInitialState());
     Eval eval(state);
     
     for (unsigned int i=0; i<moves.size(); i++)
@@ -45,7 +45,7 @@ void consistencyTest()
 }
 
 
-#endif /* TEST_CONSISTENCYTEST_H */
+#endif /* TEST_EVAL_CONSISTENCYTEST_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

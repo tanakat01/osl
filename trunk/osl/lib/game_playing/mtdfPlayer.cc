@@ -6,7 +6,7 @@
 #include "osl/search/mtdf.tcc"
 #include "osl/search/nullWindowSearch.tcc"
 #include "osl/search/simpleHashTable.h"
-#include "osl/eval/compositEval.h"
+#include "osl/eval/ppair/piecePairPieceEval.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/category/standardMoveGenerator.h"
 
@@ -49,7 +49,7 @@ PairMtdfPlayer::~PairMtdfPlayer()
 const osl::Move osl::game_playing::
 PairMtdfPlayer::selectBestMove(const GameState& gs, int seconds)
 {
-  typedef MTDF<eval::CompositEval,StandardMoveGenerator,
+  typedef MTDF<eval::PiecePairPieceEval,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
 
   setUpTable(gs, mtdf_t::winValue(BLACK), 0, mtdf_t::winValue(WHITE));

@@ -34,7 +34,7 @@ bool osl::eval::ppair::
 PiecePairPieceTable::
 setUp(const char *filename) const
 {
-  if (! PiecePairRawTable::Table.loadFromBinaryOnce(filename))
+  if (! PiecePairRawEval::setUp(filename))
     return false;
 
   for (unsigned int i=0; i<maxPairIndex; ++i)

@@ -63,7 +63,7 @@ int main(int argc, char **argv)
   if (error_flag || (! pairFileName))
     usage(program_name);
 
-  PiecePairRawTable::Table.loadFromBinaryOnce(pairFileName);
+  PiecePairRawEval::setUp(pairFileName);
 
   if (singleStateMode)
   {

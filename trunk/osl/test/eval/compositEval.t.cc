@@ -26,7 +26,8 @@ using namespace osl::eval::ppair;
 void CompositEvalTest::testLoad()
 {
   const char *filename = PPAIRFILE;
-  CPPUNIT_ASSERT(PiecePairRawTable::Table.loadFromBinaryOnce(filename));
+  CPPUNIT_ASSERT(CompositEval::opening_eval_t::setUp(filename));
+  CPPUNIT_ASSERT(CompositEval::endgame_eval_t::setUp(filename));
 }
 
 void CompositEvalTest::testConsistent()
