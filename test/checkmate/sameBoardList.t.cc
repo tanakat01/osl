@@ -88,7 +88,7 @@ void SameBoardListTest::testAllocateBlack()
   CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT_EQUAL(1u, getProof(record->proofDisProof));
   CPPUNIT_ASSERT_EQUAL(1u, getDisProof(record->proofDisProof));
-  CPPUNIT_ASSERT_EQUAL(1u, counter);
+  CPPUNIT_ASSERT_EQUAL((size_t)1u, counter);
 
   record->proofDisProof = normalPdp;
 
@@ -111,7 +111,7 @@ void SameBoardListTest::testAllocateBlack()
     = table.allocate<BLACK>(hState2.getHash().blackStand(), pathBlack, counter);
   CPPUNIT_ASSERT(record2);
   CPPUNIT_ASSERT(record2 != record);
-  CPPUNIT_ASSERT_EQUAL(2u, counter);
+  CPPUNIT_ASSERT_EQUAL((size_t)2u, counter);
 
   CPPUNIT_ASSERT_EQUAL(3u, getProof(record2->proofDisProof));
   CPPUNIT_ASSERT_EQUAL(1u, getDisProof(record2->proofDisProof));
@@ -137,7 +137,7 @@ void SameBoardListTest::testAllocateBlack()
   CPPUNIT_ASSERT(record3 != record);
   CPPUNIT_ASSERT_EQUAL(1u, getProof(record3->proofDisProof));
   CPPUNIT_ASSERT_EQUAL(5u, getDisProof(record3->proofDisProof));
-  CPPUNIT_ASSERT_EQUAL(3u, counter);
+  CPPUNIT_ASSERT_EQUAL((size_t)3u, counter);
 
   // propagate test
 
@@ -197,7 +197,7 @@ void SameBoardListTest::testAllocateWhite()
   CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT_EQUAL(1u, getProof(record->proofDisProof));
   CPPUNIT_ASSERT_EQUAL(1u, getDisProof(record->proofDisProof));
-  CPPUNIT_ASSERT_EQUAL(1u, counter);
+  CPPUNIT_ASSERT_EQUAL((size_t)1u, counter);
   record->proofDisProof = makeProofDisProof(3,5);
 
   SimpleState state2=CsaString( // 先手の歩が1枚少ない
@@ -221,7 +221,7 @@ void SameBoardListTest::testAllocateWhite()
   CPPUNIT_ASSERT(record2 != record);
   CPPUNIT_ASSERT_EQUAL(1u, getProof(record2->proofDisProof));
   CPPUNIT_ASSERT_EQUAL(5u, getDisProof(record2->proofDisProof));
-  CPPUNIT_ASSERT_EQUAL(2u, counter);
+  CPPUNIT_ASSERT_EQUAL((size_t)2u, counter);
 
   SimpleState state3=CsaString( // 後手の歩が1枚少ない
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
@@ -244,7 +244,7 @@ void SameBoardListTest::testAllocateWhite()
   CPPUNIT_ASSERT(record3 != record);
   CPPUNIT_ASSERT_EQUAL(3u, getProof(record3->proofDisProof));
   CPPUNIT_ASSERT_EQUAL(1u, getDisProof(record3->proofDisProof));
-  CPPUNIT_ASSERT_EQUAL(3u, counter);
+  CPPUNIT_ASSERT_EQUAL((size_t)3u, counter);
 
   // propagate test
   record2->propagateCheckMate<WHITE>(CheckMate);

@@ -41,7 +41,7 @@ void CheckMoveGeneratorTest::testEscape()
   HashEffectState hState(state);
   CheckMoveList moves;
   CheckMoveGenerator<BLACK>::generateEscape(hState, moves);
-  CPPUNIT_ASSERT_EQUAL(1u, moves.size());
+  CPPUNIT_ASSERT_EQUAL((size_t)1u, moves.size());
 
   SimpleState state2=CsaString(
     "P1 *  *  *  *  *  *  * -KE-OU\n"
@@ -59,7 +59,7 @@ void CheckMoveGeneratorTest::testEscape()
   HashEffectState hState2(state2);
   moves.clear();
   CheckMoveGenerator<BLACK>::generateEscape(hState2, moves);
-  CPPUNIT_ASSERT_EQUAL(0u, moves.size());
+  CPPUNIT_ASSERT_EQUAL((size_t)0u, moves.size());
 }
 
 void CheckMoveGeneratorTest::testAttack()
@@ -79,7 +79,7 @@ void CheckMoveGeneratorTest::testAttack()
   HashEffectState hState(state);
   CheckMoveList moves;
   CheckMoveGenerator<BLACK>::generateAttack(hState, moves);
-  CPPUNIT_ASSERT_EQUAL(1u, moves.size());
+  CPPUNIT_ASSERT_EQUAL((size_t)1u, moves.size());
 
   SimpleState state2=CsaString(
     "P1 *  *  *  *  *  *  *  *  * \n"
@@ -96,7 +96,7 @@ void CheckMoveGeneratorTest::testAttack()
   HashEffectState hState2(state2);
   moves.clear();
   CheckMoveGenerator<BLACK>::generateAttack(hState2, moves);
-  CPPUNIT_ASSERT_EQUAL(0u, moves.size());
+  CPPUNIT_ASSERT_EQUAL((size_t)0u, moves.size());
 
   SimpleState state3=CsaString(
     "P1 *  *  *  *  *  *  *  *  * \n"
@@ -113,7 +113,7 @@ void CheckMoveGeneratorTest::testAttack()
   HashEffectState hState3(state3);
   moves.clear();
   CheckMoveGenerator<BLACK>::generateAttack(hState3, moves);
-  CPPUNIT_ASSERT_EQUAL(2u, moves.size());
+  CPPUNIT_ASSERT_EQUAL((size_t)2u, moves.size());
   const Move counter1 = newMove(newPosition(9,8),newPosition(8,7),KING,
 			       PTYPE_EMPTY,false,BLACK);
   const Move counter2 = newDrop(newPosition(5,8),BISHOP,BLACK);
