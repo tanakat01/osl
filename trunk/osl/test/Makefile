@@ -4,7 +4,7 @@ OSL_HOME = ..
 include $(OSL_HOME)/makefile.conf
 
 # CSAFILES = $(OSL_HOME)/data/kifdat
-CSAFILES = $(shell dirname `pwd`)/../data/kifdat
+CSAFILES = $(shell dirname `pwd`)/data/kifdat
 
 ifdef RELEASE
 else

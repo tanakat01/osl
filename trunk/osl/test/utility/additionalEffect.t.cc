@@ -56,6 +56,7 @@ void AdditionalEffectTest::testFile(const std::string& filename)
 void AdditionalEffectTest::testFiles()
 {
   extern bool isShortTest;
+  std::cerr << CSAFILES "/FILES\n";
   std::ifstream ifs(CSAFILES "/FILES");
   CPPUNIT_ASSERT(ifs);
   int i=0;
