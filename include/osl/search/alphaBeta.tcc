@@ -19,7 +19,7 @@
 /* ------------------------------------------------------------------------- */
 
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-osl::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
 AlphaBeta(const State& s, checkmate_t& c, MoveStack& h,
 	  const Recorder& r, Table *t)
   : base_t(r, t), state(s), 
@@ -29,13 +29,13 @@ AlphaBeta(const State& s, checkmate_t& c, MoveStack& h,
 }
   
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-osl::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
 ~AlphaBeta()
 {
 }
 
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-void osl::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+void osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
 setState(const State& s)
 {
   state = s;
@@ -43,7 +43,7 @@ setState(const State& s)
 }
 
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-int osl::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+int osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
 curDepth() const
 {
   return history.size() - rootDepth;
@@ -55,42 +55,45 @@ curDepth() const
 
 namespace osl
 {
-  namespace alpha_beta
+  namespace search
   {
-    /**
-     * category 毎に手を生成し
-     * examineMoves を呼ぶためのhelper
-     * @param Policy examineMoves の中で実行するコード
-     */
-    template <typename AlphaBeta, Player P, class Policy>
-    struct CategoryHelper
+    namespace alpha_beta
     {
-      const Policy& policy;
-      MoveLogProb *bestMove;
-      int *maxVal;
-      MoveLogProbSet *tried;
-      CategoryHelper(const Policy& h, MoveLogProb *b, int *m,
-		     MoveLogProbSet *t=0)
-	: policy(h), bestMove(b), maxVal(m), tried(t)
+      /**
+       * category 毎に手を生成し
+       * examineMoves を呼ぶためのhelper
+       * @param Policy examineMoves の中で実行するコード
+       */
+      template <typename AlphaBeta, Player P, class Policy>
+      struct CategoryHelper
       {
-      }
-      template <bool isKingEscape>
-      bool operator()(const char *categoryName, MoveLogProbVector& moves)
-      {
-	if (tried)
-	  return (*policy.searcher).template examineMoves<P,Policy,isKingEscape>
-	    (categoryName, moves, policy, *bestMove, *maxVal, *tried);
-	else
-	  return (*policy.searcher).template examineMoves<P,Policy>
-	    (categoryName, moves, policy, *bestMove, *maxVal);
-      }
-    };
-  } // namespace alpha_beta
+	const Policy& policy;
+	MoveLogProb *bestMove;
+	int *maxVal;
+	MoveLogProbSet *tried;
+	CategoryHelper(const Policy& h, MoveLogProb *b, int *m,
+		       MoveLogProbSet *t=0)
+	  : policy(h), bestMove(b), maxVal(m), tried(t)
+	{
+	}
+	template <bool isKingEscape>
+	bool operator()(const char *categoryName, MoveLogProbVector& moves)
+	{
+	  if (tried)
+	    return (*policy.searcher).template examineMoves<P,Policy,isKingEscape>
+	      (categoryName, moves, policy, *bestMove, *maxVal, *tried);
+	  else
+	    return (*policy.searcher).template examineMoves<P,Policy>
+	      (categoryName, moves, policy, *bestMove, *maxVal);
+	}
+      };
+    } // namespace alpha_beta
+  } // namespace search
 } // namespace osl
 
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P, class Helper>
-void osl::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+void osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
 searchWithMove(const MoveLogProb& ml, Helper& helper)
 {
   const Move move = ml.getMove();
@@ -103,7 +106,7 @@ searchWithMove(const MoveLogProb& ml, Helper& helper)
 
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P, class Policy, bool isKingEscape>
-bool osl::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+bool osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
 examineMoves(const char *categoryName, const MoveLogProbVector& moves, 
 	     const Policy& policy,
 	     MoveLogProb& bestMove, int& maxVal, MoveLogProbSet& triedMoves)
@@ -132,7 +135,7 @@ examineMoves(const char *categoryName, const MoveLogProbVector& moves,
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P, class Policy>
 inline 
-bool osl::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+bool osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
 examineMoves(const char *categoryName, const MoveLogProbVector& moves, 
 	     const Policy& policy, MoveLogProb& bestMove, int& maxVal)
 {
@@ -147,7 +150,7 @@ examineMoves(const char *categoryName, const MoveLogProbVector& moves,
 
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P, class Policy>
-int osl::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+int osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
 searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
 {
   int maxVal=minusInfty(P);
@@ -197,6 +200,7 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
   {
     MoveLogProb tryingMove=*bestMoveInTable;
     assert(tryingMove.getLogProb() >= Probabilities_t::tableMove);
+    // tryingMove.setLogProbAtMost(Probabilities_t::tableMove);
     if (Policy::isBestMoveExtension)
       tryingMove.setLogProbAtMost(Probabilities_t::reSearch);
 
@@ -370,7 +374,7 @@ move_generation_failure:
 
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
-int osl::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+int osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
 nullWindowSearch(int threshold, const MoveLogProb& move, int limit)
 {
   assert(threshold % 2);
@@ -387,70 +391,72 @@ nullWindowSearch(int threshold, const MoveLogProb& move, int limit)
 
 namespace osl
 {
-  namespace alpha_beta
+  namespace search
   {
-    /**
-     * examineMoves 経由で実行するコード
-     * (null window search の場合)
-     */
-    template <typename AlphaBeta, Player P,
-	      bool bestMoveExtension>
-    struct NullWindowSearchPolicy
+    namespace alpha_beta
     {
-      AlphaBeta *searcher;
-      NullWindow nullWindow;
-      NullWindowSearchPolicy(AlphaBeta *s, NullWindow window) 
-	: searcher(s), nullWindow(window)
+      /**
+       * examineMoves 経由で実行するコード
+       * (null window search の場合)
+       */
+      template <typename AlphaBeta, Player P,
+		bool bestMoveExtension>
+      struct NullWindowSearchPolicy
       {
-      }
-      /** @return cut できるか */
-      bool searchWithMove(const MoveLogProb& ml, int& maxVal, 
-			  MoveLogProb& bestMove) const
-      {
-	return (*searcher).template
-	  nullWindowSearch<P,bestMoveExtension>
-	  (ml, maxVal, bestMove);
-      }
-      static const bool isBestMoveExtension = bestMoveExtension;
-      NullWindow window() const { return nullWindow; }
-    };
+	AlphaBeta *searcher;
+	NullWindow nullWindow;
+	NullWindowSearchPolicy(AlphaBeta *s, NullWindow window) 
+	  : searcher(s), nullWindow(window)
+	{
+	}
+	/** @return cut できるか */
+	bool searchWithMove(const MoveLogProb& ml, int& maxVal, 
+			    MoveLogProb& bestMove) const
+	{
+	  return (*searcher).template
+	    nullWindowSearch<P,bestMoveExtension>
+	    (ml, maxVal, bestMove);
+	}
+	static const bool isBestMoveExtension = bestMoveExtension;
+	NullWindow window() const { return nullWindow; }
+      };
 
-    /**
-     * searchWithMove から呼ばれる
-     * @param P move を指す手番
-     */
-    template <typename AlphaBeta, Player P, bool bestMoveExtension>
-    struct DoUndoNullWindow
-    {
-      AlphaBeta *searcher;
-      const MoveLogProb& moved;
-      int *maxVal;
-      DoUndoNullWindow(AlphaBeta *s, const MoveLogProb& md, int *m)
-	: searcher(s), moved(md), maxVal(m)
+      /**
+       * searchWithMove から呼ばれる
+       * @param P move を指す手番
+       */
+      template <typename AlphaBeta, Player P, bool bestMoveExtension>
+      struct DoUndoNullWindow
       {
-	assert(P == getPlayer(md.getMove()));
-      }
-      void operator()(Position /*lastTo*/)
-      {
+	AlphaBeta *searcher;
+	const MoveLogProb& moved;
+	int *maxVal;
+	DoUndoNullWindow(AlphaBeta *s, const MoveLogProb& md, int *m)
+	  : searcher(s), moved(md), maxVal(m)
+	{
+	  assert(P == getPlayer(md.getMove()));
+	}
+	void operator()(Position /*lastTo*/)
+	{
 #ifndef NDEBUG
-	const int curLimit = searcher->getCurLimit();
+	  const int curLimit = searcher->getCurLimit();
 #endif
-	*maxVal = (*searcher).template 
-	  nullWindowSearchAfterMove<P,bestMoveExtension>
-	  (moved, *maxVal);
-	assert(curLimit == searcher->getCurLimit() ||
-	       (std::cout << searcher->state << std::endl <<
-		moved.getMove() << std::endl,0)
-	       );
-      }
-    };
-    
+	  *maxVal = (*searcher).template 
+	    nullWindowSearchAfterMove<P,bestMoveExtension>
+	    (moved, *maxVal);
+	  assert(curLimit == searcher->getCurLimit() ||
+		 (std::cout << searcher->state << std::endl <<
+		  moved.getMove() << std::endl,0)
+	    );
+	}
+      };
+    } // namespace search
   } // namespace alpha_beta
 } // namespace osl
 
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P, bool bestMoveExtension>
-bool osl::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+bool osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
 nullWindowSearch(const MoveLogProb& move, int& maxVal, MoveLogProb& bestMove)
 {
   assert(P == getPlayer(move.getMove()));
@@ -474,7 +480,7 @@ nullWindowSearch(const MoveLogProb& move, int& maxVal, MoveLogProb& bestMove)
 
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P, bool bestMoveExtension>
-int osl::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+int osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
 nullWindowSearchAfterMove(const MoveLogProb& moved, int baseVal)
 {
   assert(alt(P) == state.getTurn());
@@ -551,7 +557,7 @@ nullWindowSearchAfterMove(const MoveLogProb& moved, int baseVal)
 
 
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-osl::Move osl::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+osl::Move osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
 computeBestMoveIteratively(int limit, const int step, 
 			   const int initialLimit, int nodeLimit)
 {
@@ -583,66 +589,69 @@ computeBestMoveIteratively(int limit, const int step,
 
 namespace osl
 {
-  namespace alpha_beta
+  namespace search
   {
-    /**
-     * examineMoves 経由で実行するコード
-     * (alpha beta window search の場合)
-     */
-    template <typename AlphaBeta, Player P>
-    struct AlphaBetaSearchPolicy
+    namespace alpha_beta
     {
-      AlphaBeta *searcher;
-      mutable AlphaBetaWindow abWindow;	
-      AlphaBetaSearchPolicy(AlphaBeta *s, AlphaBetaWindow w) 
-	: searcher(s), abWindow(w.flipPlayer()) 
+      /**
+       * examineMoves 経由で実行するコード
+       * (alpha beta window search の場合)
+       */
+      template <typename AlphaBeta, Player P>
+      struct AlphaBetaSearchPolicy
       {
-      }
-      /** @return cut できるか */
-      bool searchWithMove(const MoveLogProb& ml, int& maxVal, 
-			  MoveLogProb& bestMove) const
-      {
-	return (*searcher).template
-	  alphaBetaSearch<P>(ml, abWindow, maxVal, bestMove);
-      }
-      static const bool isBestMoveExtension = false;
-      AlphaBetaWindow& window() const { return abWindow; }
-    };
+	AlphaBeta *searcher;
+	mutable AlphaBetaWindow abWindow;	
+	AlphaBetaSearchPolicy(AlphaBeta *s, AlphaBetaWindow w) 
+	  : searcher(s), abWindow(w.flipPlayer()) 
+	{
+	}
+	/** @return cut できるか */
+	bool searchWithMove(const MoveLogProb& ml, int& maxVal, 
+			    MoveLogProb& bestMove) const
+	{
+	  return (*searcher).template
+	    alphaBetaSearch<P>(ml, abWindow, maxVal, bestMove);
+	}
+	static const bool isBestMoveExtension = false;
+	AlphaBetaWindow& window() const { return abWindow; }
+      };
 
-    /**
-     * searchWithMove から呼ばれる
-     * @param P move を指す(指した)手番
-     */
-    template <typename AlphaBeta, Player P>
-    struct DoUndoAlphaBeta
-    {
-      AlphaBeta *searcher;
-      const MoveLogProb& moved;
-      AlphaBetaWindow window;
-      int *result;
-      DoUndoAlphaBeta(AlphaBeta *s, const MoveLogProb& md, AlphaBetaWindow w,
-		      int *r)
-	: searcher(s), moved(md), window(w), result(r)
+      /**
+       * searchWithMove から呼ばれる
+       * @param P move を指す(指した)手番
+       */
+      template <typename AlphaBeta, Player P>
+      struct DoUndoAlphaBeta
       {
-	assert(P == getPlayer(md.getMove()));
-      }
-      void operator()(Position /*lastTo*/)
-      {
+	AlphaBeta *searcher;
+	const MoveLogProb& moved;
+	AlphaBetaWindow window;
+	int *result;
+	DoUndoAlphaBeta(AlphaBeta *s, const MoveLogProb& md, AlphaBetaWindow w,
+			int *r)
+	  : searcher(s), moved(md), window(w), result(r)
+	{
+	  assert(P == getPlayer(md.getMove()));
+	}
+	void operator()(Position /*lastTo*/)
+	{
 #ifndef NDEBUG
-	const int curLimit = searcher->getCurLimit();
+	  const int curLimit = searcher->getCurLimit();
 #endif
-	MoveLogProb bestMove;
-	*result = (*searcher).template 
-	  alphaBetaSearchAfterMove<P>(moved, window, bestMove);
-	assert(curLimit == searcher->getCurLimit());
-      }
-    };
+	  MoveLogProb bestMove;
+	  *result = (*searcher).template 
+	    alphaBetaSearchAfterMove<P>(moved, window, bestMove);
+	  assert(curLimit == searcher->getCurLimit());
+	}
+      };
+    } // namespace search
   } // namespace alpha_beta
 } // namespace osl
 
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
-int osl::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+int osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
 alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 {
   rootDepth = history.size()-1;
@@ -714,7 +723,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
-bool osl::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+bool osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
 alphaBetaSearch(const MoveLogProb& move, 
 		AlphaBetaWindow& w, int& baseVal, MoveLogProb& bestMove)
 {
@@ -746,7 +755,7 @@ alphaBetaSearch(const MoveLogProb& move,
 
 template <typename State,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
-int osl::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
+int osl::search::AlphaBeta<State,MoveGenerator,Table,Recorder,Probabilities>::
 alphaBetaSearchAfterMove(const MoveLogProb& moved, AlphaBetaWindow w,
 			 MoveLogProb& bestMove)
 {

@@ -2,17 +2,17 @@
  */
 #include "osl/search/killerMoveTable.h"
 
-osl::
+osl::search::
 KillerMoveTable::KillerMoveTable()
 {
 }
 
-osl::
+osl::search::
 KillerMoveTable::~KillerMoveTable()
 {
 }
 
-void osl::
+void osl::search::
 KillerMoveTable::clear()
 {
   for (int i=0; i<KillerMoveMax; ++i)

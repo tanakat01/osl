@@ -5,25 +5,30 @@
 
 namespace osl
 {
-  struct RealizationProbability
+  namespace search
   {
-    enum {
-      reSearch    = 100,
-      killerMove  = 200,
-      tableMove   = 100,
+    struct RealizationProbability
+    {
+      enum {
+	reSearch    = 100,
+	killerMove  = 200,
+	tableMove   = 100,
+      };
     };
-  };
 
-  struct FullWidthMoveProbability
-  {
-    enum {
-      defaultProb = 500,
-      reSearch    = 500,
-      killerMove  = 500,
-      tableMove   = 500,
+    struct FullWidthMoveProbability
+    {
+      enum {
+	defaultProb = 500,
+	reSearch    = 500,
+	killerMove  = 500,
+	tableMove   = 500,
+      };
     };
-  };
-  
+  } // namespace search
+
+  using search::RealizationProbability;
+  using search::FullWidthMoveProbability;
 } // namespace osl
 
 #endif /* INCLUDED_REALIZATIONPROBABILITY */

@@ -3,9 +3,9 @@
 #include "osl/checkmate/checkHashRecord.h"
 #include <iostream>
 
-int osl::CheckHashRecord::currentDagFindingID = 0;
+int osl::checkmate::CheckHashRecord::currentDagFindingID = 0;
 
-void osl::CheckHashRecord::propagateCheckMateRecursive()
+void osl::checkmate::CheckHashRecord::propagateCheckMateRecursive()
 {
 #ifdef CHECK_PROPAGATE_BY_DOMINANCE
   // std::cerr << "prop check " << this << "\n";
@@ -23,7 +23,7 @@ void osl::CheckHashRecord::propagateCheckMateRecursive()
 #endif
 }
 
-void osl::CheckHashRecord::propagateNoCheckMateRecursive()
+void osl::checkmate::CheckHashRecord::propagateNoCheckMateRecursive()
 {
 #ifdef CHECK_PROPAGATE_BY_DOMINANCE
   for (CheckHashRecordList::iterator p=lessProvableStates.begin();
@@ -38,7 +38,7 @@ void osl::CheckHashRecord::propagateNoCheckMateRecursive()
 #endif
 }
 
-void osl::CheckHashRecord::propagateProof(unsigned int proof)
+void osl::checkmate::CheckHashRecord::propagateProof(unsigned int proof)
 {
 #ifdef PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
   for (CheckHashRecordList::iterator p=lessProvableStates.begin();
@@ -56,7 +56,7 @@ void osl::CheckHashRecord::propagateProof(unsigned int proof)
 #endif
 }
 
-void osl::CheckHashRecord::propagateDisProof(unsigned int disProof)
+void osl::checkmate::CheckHashRecord::propagateDisProof(unsigned int disProof)
 {
 #ifdef PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
   for (CheckHashRecordList::iterator p=moreProvableStates.begin();
@@ -75,8 +75,8 @@ void osl::CheckHashRecord::propagateDisProof(unsigned int disProof)
 }
 
 inline 
-osl::CheckHashRecord * 
-osl::CheckHashRecord::grandParentOfDag(bool isAttackNode, int ID)
+osl::checkmate::CheckHashRecord * 
+osl::checkmate::CheckHashRecord::grandParentOfDag(bool isAttackNode, int ID)
 {
   if ((! parent) || (! parent->parent))
     return 0;
@@ -93,8 +93,8 @@ osl::CheckHashRecord::grandParentOfDag(bool isAttackNode, int ID)
   return parent->parent;
 }
 
-osl::CheckHashRecord *
-osl::CheckHashRecord::findDagOrigin(CheckHashRecord *other, bool isAttackNode)
+osl::checkmate::CheckHashRecord *
+osl::checkmate::CheckHashRecord::findDagOrigin(CheckHashRecord *other, bool isAttackNode)
 {
   if (! other)
     return 0;

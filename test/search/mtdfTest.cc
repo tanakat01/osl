@@ -64,7 +64,7 @@ mtdfTest::mtdfTest()
 
 void mtdfTest::testShow(){
   std::cerr << "\n testShow\n";
-  osl::MtdfRecorder recorder("mtdfTest.testShow");
+  osl::SearchRecorder recorder("mtdfTest.testShow");
 
   EvalHashEffectState eState(state);
   Mtdf mtdfSearcher(eState,recorder);
@@ -90,7 +90,7 @@ void mtdfTest::testMoveLogProb(){
 
 void mtdfTest::testDriverOneMove(){
   std::cerr << "\n testDriverOneMove\n";
-  osl::MtdfRecorder recorder("mtdfTest.testDriverOneMove");
+  osl::SearchRecorder recorder("mtdfTest.testDriverOneMove");
   recorder.setLogMargin(100);
   
   EvalHashEffectState eState(state);
@@ -106,7 +106,7 @@ void mtdfTest::testDriverOneMove(){
 
 void mtdfTest::testDriverTwoMove(){
   std::cerr << "\n testDriverTwoMove\n";
-  osl::MtdfRecorder recorder("mtdfTest.testDriverTwoMove");
+  osl::SearchRecorder recorder("mtdfTest.testDriverTwoMove");
 
   EvalHashEffectState eState(state);
   Mtdf mtdfSearcher(eState,recorder);
@@ -121,7 +121,7 @@ void mtdfTest::testDriverTwoMove(){
 
 void mtdfTest::testDriverThreeMove(){
   std::cerr << "\n testDriverThreeMove\n";
-  osl::MtdfRecorder recorder("mtdfTest.testDriverThreeMove");
+  osl::SearchRecorder recorder("mtdfTest.testDriverThreeMove");
 
   EvalHashEffectState eState(state);
   Mtdf mtdfSearcher(eState,recorder);
@@ -142,7 +142,7 @@ void mtdfTest::testDriverThreeMove(){
 
 void mtdfTest::testBugSearch(){
   std::cerr << "\n testBugSearch\n";
-  osl::MtdfRecorder recorder("mtdfTest.testBugSearch");
+  osl::SearchRecorder recorder("mtdfTest.testBugSearch");
 
   BitSimpleState bugState=CsaString(
 "P1-KY-KE * -KI *  *  * -KE-KY\n"

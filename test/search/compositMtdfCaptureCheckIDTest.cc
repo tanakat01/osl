@@ -72,13 +72,13 @@ compositMtdfCaptureCheckIDTest::compositMtdfCaptureCheckIDTest()
 }
 
 typedef MTDF<CompositEvalHashEffectState,StandardMoveGenerator,
-	     void,MtdfRecorder,RealizationProbability> Mtdf;
+	     void,SearchRecorder,RealizationProbability> Mtdf;
 typedef MTDF<CompositEvalHashEffectState,StandardMoveGenerator,
-	     SimpleHashTable,MtdfRecorder,RealizationProbability> MtdfWithTable;
+	     SimpleHashTable,SearchRecorder,RealizationProbability> MtdfWithTable;
 
 void compositMtdfCaptureCheckIDTest::testDriverOneMove(){
   std::cerr << "\n testDriverOneMove\n";
-  osl::MtdfRecorder recorder("compositMtdfCaptureCheckIDTest.testDriverOneMove");
+  osl::SearchRecorder recorder("compositMtdfCaptureCheckIDTest.testDriverOneMove");
 
   CompositEvalHashEffectState eState(state);
 
@@ -107,7 +107,7 @@ void compositMtdfCaptureCheckIDTest::testDriverOneMove(){
 
 void compositMtdfCaptureCheckIDTest::testDriverTwoMove(){
   std::cerr << "\n testDriverTwoMove\n";
-  osl::MtdfRecorder recorder("compositMtdfCaptureCheckIDTest.testDriverTwoMove");
+  osl::SearchRecorder recorder("compositMtdfCaptureCheckIDTest.testDriverTwoMove");
 
   CompositEvalHashEffectState eState(state);
   Move bestMoveWithoutID;
@@ -142,7 +142,7 @@ void compositMtdfCaptureCheckIDTest::testDriverTwoMove(){
 
 void compositMtdfCaptureCheckIDTest::testDriverThreeMove(){
   std::cerr << "\n testDriverThreeMove\n";
-  osl::MtdfRecorder recorder("compositMtdfCaptureCheckIDTest.testDriverThreeMove");
+  osl::SearchRecorder recorder("compositMtdfCaptureCheckIDTest.testDriverThreeMove");
 
   CompositEvalHashEffectState eState(state);
   Move bestMove, bestMoveID;
@@ -173,7 +173,7 @@ void compositMtdfCaptureCheckIDTest::testDriverThreeMove(){
 
 void compositMtdfCaptureCheckIDTest::testBugSearch(){
   std::cerr << "\n testBugSearch\n";
-  osl::MtdfRecorder recorder("compositMtdfCaptureCheckIDTest.testBugSearch");
+  osl::SearchRecorder recorder("compositMtdfCaptureCheckIDTest.testBugSearch");
 
   BitSimpleState bugState=CsaString(
     "P1-KY-KE * -KI *  *  * -KE-KY\n"
@@ -219,7 +219,7 @@ void compositMtdfCaptureCheckIDTest::testBugSearch(){
 
 void compositMtdfCaptureCheckIDTest::testInfty(){
   std::cerr << "\n testInfty\n";
-  osl::MtdfRecorder recorder("compositMtdfCaptureCheckIDTest.testInfty");
+  osl::SearchRecorder recorder("compositMtdfCaptureCheckIDTest.testInfty");
 
   BitSimpleState state=CsaString(
     "P1-KY * -KI-KE *  *  *  * -KY\n"

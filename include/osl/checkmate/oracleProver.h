@@ -8,33 +8,36 @@
 #include "osl/player.h"
 namespace osl
 {
-  /**
-   * @param P 攻撃側
-   */
-  template <Player P, class State>
-  class OracleProver
+  namespace checkmate
   {
-    CheckHashTable& table;
-    State *state;
-  public:
-    OracleProver(CheckHashTable& t) : table(t)
+    /**
+     * @param P 攻撃側
+     */
+    template <Player P, class State>
+    class OracleProver
     {
-    }
-    /** 
-     * oracle に基づき詰められるかどうかを判定する
-     * @param bestMove 詰む場合に詰ます手で上書きする
-     */
-    bool proofWin(State& state, ProofOracleAttack oracle, Move& bestMove);
-    /** 
-     * oracle に基づき詰んでいるかどうかを判定する
-     * @param state に alt(P) に対して王手がかかっていること
-     */
-    bool proofLose(State& state, ProofOracleDefense oracle);
+      CheckHashTable& table;
+      State *state;
+    public:
+      OracleProver(CheckHashTable& t) : table(t)
+      {
+      }
+      /** 
+       * oracle に基づき詰められるかどうかを判定する
+       * @param bestMove 詰む場合に詰ます手で上書きする
+       */
+      bool proofWin(State& state, ProofOracleAttack oracle, Move& bestMove);
+      /** 
+       * oracle に基づき詰んでいるかどうかを判定する
+       * @param state に alt(P) に対して王手がかかっていること
+       */
+      bool proofLose(State& state, ProofOracleDefense oracle);
 
-    void attack(CheckHashRecord *& record, ProofOracleAttack oracle);
-    void defense(CheckHashRecord *& record, ProofOracleDefense oracle);
-  };
+      void attack(CheckHashRecord *& record, ProofOracleAttack oracle);
+      void defense(CheckHashRecord *& record, ProofOracleDefense oracle);
+    };
 
+  } // namespace checkmate
 } // namespace osl
 
 #endif /* _ORACLEPROVER_H */

@@ -14,12 +14,15 @@
 
 namespace osl
 {
-  class SimpleHashTable;
+  namespace search
+  {
+    class SimpleHashTable;
+  }
   
-  typedef MTDF<EvalHashEffectState,FWMoveGen,void,MtdfRecorder,
+  typedef MTDF<EvalHashEffectState,FWMoveGen,void,SearchRecorder,
 	       FullWidthMoveProbability> Mtdf;
-  typedef MTDF<EvalHashEffectState,FWMoveGen,
-	       SimpleHashTable,MtdfRecorder,FullWidthMoveProbability> MtdfWithTable;
+  typedef MTDF<EvalHashEffectState,FWMoveGen,search::SimpleHashTable,
+	       SearchRecorder,FullWidthMoveProbability> MtdfWithTable;
     
 } // namespace osl
 

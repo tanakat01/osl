@@ -1,10 +1,10 @@
-#include "osl/dualCheckMateSearcher.h"
+#include "osl/checkmate/dualCheckMateSearcher.h"
+#include "osl/checkmate/checkTableAnalyzer.h"
+#include "osl/checkmate/checkHashTable.h"
+#include "osl/checkmate/checkHashRecord.h"
+#include "osl/record/csaString.h"
+#include "osl/record/csa.h"
 #include "osl/hashEffectState.h"
-#include "osl/checkTableAnalyzer.h"
-#include "osl/checkHashTable.h"
-#include "osl/checkHashRecord.h"
-#include "osl/csaString.h"
-#include "osl/csa.h"
 #include "osl/perfmon.h"
 
 #include <sstream>

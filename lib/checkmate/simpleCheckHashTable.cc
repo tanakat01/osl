@@ -11,54 +11,57 @@
 
 namespace osl
 {
-  static const int initial_capacity = 1000000;
-  typedef hash_map<HashKey,CheckHashRecord> hash_map_t;
-  struct SimpleCheckHashTable::Table : public hash_map_t
+  namespace checkmate
   {
-    explicit Table(size_t capacity) : hash_map_t(capacity)
+    static const int initial_capacity = 1000000;
+    typedef hash_map<HashKey,CheckHashRecord> hash_map_t;
+    struct SimpleCheckHashTable::Table : public hash_map_t
+    {
+      explicit Table(size_t capacity) : hash_map_t(capacity)
+      {
+      }
+    };
+  
+    SimpleCheckHashTable::SimpleCheckHashTable(Player a)
+      : table(new Table(initial_capacity)), attacker(a)
     {
     }
-  };
+    SimpleCheckHashTable::~SimpleCheckHashTable()
+    {
+    }
+
+    CheckHashRecord * SimpleCheckHashTable::find(const HashKey& key)
+    {
+      Table::iterator it=table->find(key);
+      if (it==table->end()) 
+	return 0;
+      return &it->second;
+    }
   
-  SimpleCheckHashTable::SimpleCheckHashTable(Player a)
-    : table(new Table(initial_capacity)), attacker(a)
-  {
-  }
-  SimpleCheckHashTable::~SimpleCheckHashTable()
-  {
-  }
+    CheckHashRecord * SimpleCheckHashTable::allocate(const HashKey& key)
+    {
+      return &(*table)[key];
+    }
 
-  CheckHashRecord * SimpleCheckHashTable::find(const HashKey& key)
-  {
-    Table::iterator it=table->find(key);
-    if (it==table->end()) 
-      return 0;
-    return &it->second;
-  }
-  
-  CheckHashRecord * SimpleCheckHashTable::allocate(const HashKey& key)
-  {
-    return &(*table)[key];
-  }
+    void SimpleCheckHashTable::clear(){
+      table->clear();
+    }
 
-  void SimpleCheckHashTable::clear(){
-    table->clear();
-  }
-
-  const CheckHashRecord * SimpleCheckHashTable::find(const HashKey& key) const
-  {
-    Table::const_iterator it=table->find(key);
-    if (it==table->end()) 
-      return 0;
-    return &it->second;
-  }
-  size_t SimpleCheckHashTable::size() const{
-    return table->size();
-  }
-  void SimpleCheckHashTable::confirmNoVisitedRecords() const
-  {
-  }
-}
+    const CheckHashRecord * SimpleCheckHashTable::find(const HashKey& key) const
+    {
+      Table::const_iterator it=table->find(key);
+      if (it==table->end()) 
+	return 0;
+      return &it->second;
+    }
+    size_t SimpleCheckHashTable::size() const{
+      return table->size();
+    }
+    void SimpleCheckHashTable::confirmNoVisitedRecords() const
+    {
+    }
+  } // namespace checkmate
+} // namespace osl
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

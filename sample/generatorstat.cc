@@ -10,8 +10,8 @@
 #include "osl/pieceEval.h"
 #include "osl/numEffectState.h"
 #include "osl/moveLogProb.h"
-#include "osl/csa.h"
-#include "osl/csaIOError.h"
+#include "osl/record/csa.h"
+#include "osl/record/csaIOError.h"
 #include "osl/kanjiPrint.h"
 #include <boost/format.hpp>
 #include <string>

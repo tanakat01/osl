@@ -1,7 +1,7 @@
 /**
  * 詰将棋の指手生成の速さを見る
  */
-#include "osl/csaString.h"
+#include "osl/record/csaString.h"
 #include "osl/boardBitEffect.h"
 
 #define NO_SAFE_MOVE_ACTION_IN_LIBOSL

@@ -6,11 +6,12 @@
 
 namespace osl
 {
-
-  struct CheckHashRecordList : public __gnu_cxx::slist<CheckHashRecord*> 
+  namespace checkmate
   {
-  };
-
+    struct CheckHashRecordList : public __gnu_cxx::slist<CheckHashRecord*> 
+    {
+    };
+  } // namespace checkmate
 } // namespace osl
 
 #endif /* _CHECKHASHRECORDLIST_H */

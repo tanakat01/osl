@@ -9,7 +9,7 @@ namespace osl
   namespace category
   {
     const FixedValueTable 
-    FullWidth::probTable(FullWidthMoveProbability::defaultProb);
+    FullWidth::probTable(search::FullWidthMoveProbability::defaultProb);
   }
 }
 

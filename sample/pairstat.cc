@@ -4,7 +4,7 @@
 // 配っても良いと思うけど相談してないのでとりあえずここに
 
 #include "osl/piecePairEval.h"
-#include "osl/csaString.h"
+#include "osl/record/csaString.h"
 #include "osl/bitSimpleState.h"
 #include <iostream>
 #include <iomanip>

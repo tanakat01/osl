@@ -14,63 +14,65 @@
 
 namespace osl
 {
-  template <class QSearch,Player P>
-  struct QSearchNextMove
+  namespace search
   {
-    typedef typename QSearch::eval_t eval_t;
-    int& result;
-    QSearch *searcher;
-    int alpha, beta, depth;
-    eval_t ev;
-    QSearchNextMove(int& r, QSearch *s, int a, int b, int d, eval_t e)
-      : result(r), searcher(s), alpha(a), beta(b), depth(d), ev(e)
+    template <class QSearch,Player P>
+    struct QSearchNextMove
     {
-    }
-    void operator()(Position lastTo)
-    {
-      result = (*searcher).template search<PlayerTraits<P>::opponent>
-	(beta, alpha, depth+1, ev, lastTo);
-    }
-  };
+      typedef typename QSearch::eval_t eval_t;
+      int& result;
+      QSearch *searcher;
+      int alpha, beta, depth;
+      eval_t ev;
+      QSearchNextMove(int& r, QSearch *s, int a, int b, int d, eval_t e)
+	: result(r), searcher(s), alpha(a), beta(b), depth(d), ev(e)
+      {
+      }
+      void operator()(Position lastTo)
+      {
+	result = (*searcher).template search<PlayerTraits<P>::opponent>
+	  (beta, alpha, depth+1, ev, lastTo);
+      }
+    };
 
-  template <class QSearch, Player P>
-  struct QSearchGenerate
-  {
-    const QSearch *searcher;
-    MoveVector& out;
-    QSearchGenerate(const QSearch *s, MoveVector& o)
-      : searcher(s), out(o)
+    template <class QSearch, Player P>
+    struct QSearchGenerate
     {
-    }
-    void operator()(Piece targetPiece)
-    {
-      (*searcher).template generateCaptureMoves<P>(targetPiece, out);
-    }
-  };
-
-  template <class QSearch, Player P>
-  struct QSearchGenerateWithCheck
-  {
-    const QSearch *searcher;
-    MoveVector& out;
-    Piece exceptFor;
-    QSearchGenerateWithCheck(const QSearch *s, MoveVector& o, Piece e)
-      : searcher(s), out(o), exceptFor(e)
-    {
-    }
-    void operator()(Piece targetPiece)
-    {
-      if (targetPiece != exceptFor)
+      const QSearch *searcher;
+      MoveVector& out;
+      QSearchGenerate(const QSearch *s, MoveVector& o)
+	: searcher(s), out(o)
+      {
+      }
+      void operator()(Piece targetPiece)
+      {
 	(*searcher).template generateCaptureMoves<P>(targetPiece, out);
-    }
-  };
-  
+      }
+    };
+
+    template <class QSearch, Player P>
+    struct QSearchGenerateWithCheck
+    {
+      const QSearch *searcher;
+      MoveVector& out;
+      Piece exceptFor;
+      QSearchGenerateWithCheck(const QSearch *s, MoveVector& o, Piece e)
+	: searcher(s), out(o), exceptFor(e)
+      {
+      }
+      void operator()(Piece targetPiece)
+      {
+	if (targetPiece != exceptFor)
+	  (*searcher).template generateCaptureMoves<P>(targetPiece, out);
+      }
+    };
+  } // namespace search
 } // namespace osl
 
 template <class State, class EvalT>
 template <osl::Player P, osl::Ptype PTYPE> 
 inline
-void osl::QuiescenceSearch<State,EvalT>::
+void osl::search::QuiescenceSearch<State,EvalT>::
 generateCaptureMoves(MoveVector& moves, Piece exceptFor) const
 {
   if (isPiece(exceptFor) && (getPtype(exceptFor) == PTYPE))
@@ -92,7 +94,7 @@ generateCaptureMoves(MoveVector& moves, Piece exceptFor) const
 template <class State, class EvalT>
 template <osl::Player P> 
 inline
-void osl::QuiescenceSearch<State,EvalT>::
+void osl::search::QuiescenceSearch<State,EvalT>::
 generateCaptureMoves(Piece target, MoveVector& moves) const
 {
   StoreMoveAction store(moves);
@@ -103,7 +105,7 @@ generateCaptureMoves(Piece target, MoveVector& moves) const
 template <class State, class EvalT>
 template <osl::Player P, bool allowCut> 
 inline
-bool osl::QuiescenceSearch<State,EvalT>::
+bool osl::search::QuiescenceSearch<State,EvalT>::
 examineMoves(const MoveVector& moves, int& alpha, int beta, int depth, eval_t ev)
 {
   const Player Opponent = PlayerTraits<P>::opponent;
@@ -162,7 +164,7 @@ examineMoves(const MoveVector& moves, int& alpha, int beta, int depth, eval_t ev
 
 template <class State, class EvalT>
 template <osl::Player P>
-int osl::QuiescenceSearch<State,EvalT>::
+int osl::search::QuiescenceSearch<State,EvalT>::
 search(int alpha, int beta, int depth, eval_t ev, Position lastTo)
 {
   if (EffectUtil::isKingInCheck(alt(P), state))

@@ -24,6 +24,7 @@ public:
 CPPUNIT_TEST_SUITE_REGISTRATION(oracleProverTest);
 
 using namespace osl;
+using namespace osl::checkmate;
 
 static BitSimpleState state=CsaString(
     "P1+NY+TO *  *  *  * -OU-KE-KY\n"

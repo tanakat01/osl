@@ -18,23 +18,23 @@ const char *checkMateFileName = "currentCheck.csa";
 /** 以下を定義すると詰将棋に入った時の局面を別ファイルに保存する */
 // #define CHECKMATE_SEARCHER_DEBUG
 
-osl::MtdfNullRecorder::~MtdfNullRecorder()
+osl::search::NullRecorder::~NullRecorder()
 {
 }
 
 /* ------------------------------------------------------------------------- */
 
-osl::MtdfCountRecorder::MtdfCountRecorder()
+osl::search::CountRecorder::CountRecorder()
   : numTerminalNodes(0), numLeafNodes(0), numTotalNodes(0)
 {
 }
 
-osl::MtdfCountRecorder::~MtdfCountRecorder()
+osl::search::CountRecorder::~CountRecorder()
 {
 }
 
-void osl::
-MtdfCountRecorder::finishSearch(const MoveLogProb& bestMove, int lastF) const
+void osl::search::
+CountRecorder::finishSearch(const MoveLogProb& bestMove, int lastF) const
 {
 #if 0
   // iterative deepening をするとちょっとうるさい
@@ -49,7 +49,7 @@ MtdfCountRecorder::finishSearch(const MoveLogProb& bestMove, int lastF) const
 /* ------------------------------------------------------------------------- */
 
 static bool showAllValues = false;
-struct osl::MtdfRecorder::Recorder
+struct osl::search::SearchRecorder::Recorder
 {
   std::ofstream os;
   /** 現在の深さ(表示加工用) */
@@ -89,25 +89,25 @@ struct osl::MtdfRecorder::Recorder
   }
 };
 
-osl::
-MtdfRecorder::MtdfRecorder(const char *filename)
+osl::search::
+SearchRecorder::SearchRecorder(const char *filename)
   : recorder(new Recorder(filename))
 {
 }
 
-osl::
-MtdfRecorder::~MtdfRecorder()
+osl::search::
+SearchRecorder::~SearchRecorder()
 {
 }
 
-void osl::
-MtdfRecorder::setLogMargin(int margin)
+void osl::search::
+SearchRecorder::setLogMargin(int margin)
 {
   recorder->logMargin = margin;
 }
 
-void osl::
-MtdfRecorder::recordInvalidMoveInTable(const MoveLogProb& move, int limit) const
+void osl::search::
+SearchRecorder::recordInvalidMoveInTable(const MoveLogProb& move, int limit) const
 {
 #if 0
   if (recorder->notSoDeep(limit))
@@ -115,8 +115,8 @@ MtdfRecorder::recordInvalidMoveInTable(const MoveLogProb& move, int limit) const
     stream() << "?? invalid move in table " << move.getMove() 
 	     << " limit " << limit << "\n";
 }
-void osl::
-MtdfRecorder::newCategory(const char *name, int limit) const
+void osl::search::
+SearchRecorder::newCategory(const char *name, int limit) const
 {
   if (recorder->notSoDeep(limit))
   {
@@ -128,8 +128,8 @@ MtdfRecorder::newCategory(const char *name, int limit) const
 }
 
 
-void osl::
-MtdfRecorder::tryMove(const MoveLogProb& m, int lastF, int limit) const
+void osl::search::
+SearchRecorder::tryMove(const MoveLogProb& m, int lastF, int limit) const
 {
   ++recorder->currentDepth;
   if (recorder->notSoDeep(limit-100)) // 末端ではtryMove を無視
@@ -143,8 +143,8 @@ MtdfRecorder::tryMove(const MoveLogProb& m, int lastF, int limit) const
   }
 }
 
-void osl::
-MtdfRecorder::retryMove(const MoveLogProb& m, int lastF, int limit,
+void osl::search::
+SearchRecorder::retryMove(const MoveLogProb& m, int lastF, int limit,
 			int retryCount) const
 {
   ++recorder->currentDepth;
@@ -159,8 +159,8 @@ MtdfRecorder::retryMove(const MoveLogProb& m, int lastF, int limit,
   }
 }
 
-void osl::
-MtdfRecorder::recordValue(const MoveLogProb& m, int val, bool betterMove, int limit) const
+void osl::search::
+SearchRecorder::recordValue(const MoveLogProb& m, int val, bool betterMove, int limit) const
 {
   if (recorder->notSoDeep(limit)
       && (showAllValues || betterMove))
@@ -171,14 +171,14 @@ MtdfRecorder::recordValue(const MoveLogProb& m, int val, bool betterMove, int li
     os << "\n";
     recorder->flush();    
   }
-  MtdfCountRecorder::recordValue(m,val,betterMove,limit);
+  CountRecorder::recordValue(m,val,betterMove,limit);
   --recorder->currentDepth;
 }
 
-void osl::
-MtdfRecorder::recordLeaf(int val, int limit) const
+void osl::search::
+SearchRecorder::recordLeaf(int val, int limit) const
 {
-  MtdfCountRecorder::recordLeaf(val, limit);
+  CountRecorder::recordLeaf(val, limit);
 #if 0
   if (recorder->notSoDeep(limit))
   {
@@ -197,8 +197,8 @@ static const char *higherChar(osl::Player p)
   return (p == osl::BLACK) ? "B (ub)<" : "W (ub)>";
 }
 
-void osl::
-MtdfRecorder::tableHitLowerBound(Player p, int val, int lastF, int limit) const
+void osl::search::
+SearchRecorder::tableHitLowerBound(Player p, int val, int lastF, int limit) const
 {
   if (recorder->notSoDeep(limit))
   {
@@ -208,8 +208,8 @@ MtdfRecorder::tableHitLowerBound(Player p, int val, int lastF, int limit) const
   }
 }
 
-void osl::
-MtdfRecorder::tableHitUpperBound(Player p, int val, int lastF, int limit) const
+void osl::search::
+SearchRecorder::tableHitUpperBound(Player p, int val, int lastF, int limit) const
 {
   if (recorder->notSoDeep(limit))
   {
@@ -219,8 +219,8 @@ MtdfRecorder::tableHitUpperBound(Player p, int val, int lastF, int limit) const
   }  
 }
 
-void osl::
-MtdfRecorder::tableStoreLowerBound(Player p, const MoveLogProb& bestMove, int val, int lastF, int limit) const
+void osl::search::
+SearchRecorder::tableStoreLowerBound(Player p, const MoveLogProb& bestMove, int val, int lastF, int limit) const
 {
   assert(isValid(bestMove.getMove()));
   if (recorder->notSoDeep(limit-100)) // 末端は無視
@@ -234,8 +234,8 @@ MtdfRecorder::tableStoreLowerBound(Player p, const MoveLogProb& bestMove, int va
   }
 }
 
-void osl::
-MtdfRecorder::tableStoreUpperBound(Player p, const MoveLogProb& bestMove, int val, int lastF, int limit) const
+void osl::search::
+SearchRecorder::tableStoreUpperBound(Player p, const MoveLogProb& bestMove, int val, int lastF, int limit) const
 {
   assert(isValid(bestMove.getMove()));
   if (recorder->notSoDeep(limit-100)) // 末端は無視
@@ -249,16 +249,16 @@ MtdfRecorder::tableStoreUpperBound(Player p, const MoveLogProb& bestMove, int va
   }
 }
 
-void osl::
-MtdfRecorder::recordTopLevelLowFail(const MoveLogProb& /* best */, int lastF) const
+void osl::search::
+SearchRecorder::recordTopLevelLowFail(const MoveLogProb& /* best */, int lastF) const
 {
   stream() << "low fail,  lastF=" << lastF << "\n";
   stream() << "       terminal: " << numTerminalNodes << "\n";
   stream() << "           leaf: " << numLeafNodes << "\n";
   stream() << "          total: " << numTotalNodes << "\n";
 }
-void osl::
-MtdfRecorder::recordTopLevelHighFail(const MoveLogProb& bestMove, int lastF) const
+void osl::search::
+SearchRecorder::recordTopLevelHighFail(const MoveLogProb& bestMove, int lastF) const
 {
   stream() << "high fail, lastF=" << lastF << " " << bestMove << "\n";
   stream() << "       terminal: " << numTerminalNodes << "\n";
@@ -266,25 +266,25 @@ MtdfRecorder::recordTopLevelHighFail(const MoveLogProb& bestMove, int lastF) con
   stream() << "          total: " << numTotalNodes << "\n";
 }
 
-void osl::
-MtdfRecorder::startSearch(int limit) const
+void osl::search::
+SearchRecorder::startSearch(int limit) const
 {
   stream() << "\nnew search\n";
   recorder->initialLimit = limit;
-  MtdfCountRecorder::startSearch(limit);
+  CountRecorder::startSearch(limit);
 }
-void osl::
-MtdfRecorder::finishSearch(const MoveLogProb& bestMove, int lastF) const
+void osl::search::
+SearchRecorder::finishSearch(const MoveLogProb& bestMove, int lastF) const
 {
   stream() << "search finished\t" << bestMove << "\t" << lastF << "\n";
   stream() << "  terminal: " << numTerminalNodes << "\n";
   stream() << "      leaf: " << numLeafNodes << "\n";
   stream() << "     total: " << numTotalNodes << "\n";
-  MtdfCountRecorder::finishSearch(bestMove, lastF);
+  CountRecorder::finishSearch(bestMove, lastF);
 }
 
-void osl::
-MtdfRecorder::gotoCheckMateSearch(const BitSimpleState& state, int nodeLimit) const
+void osl::search::
+SearchRecorder::gotoCheckMateSearch(const BitSimpleState& state, int nodeLimit) const
 {
 #ifdef CHECKMATE_SEARCHER_DEBUG
   std::ofstream os(checkMateFileName, std::ios::app);
@@ -293,8 +293,8 @@ MtdfRecorder::gotoCheckMateSearch(const BitSimpleState& state, int nodeLimit) co
 #endif
 }
 
-void osl::
-MtdfRecorder::backFromCheckMateSearch() const
+void osl::search::
+SearchRecorder::backFromCheckMateSearch() const
 {
 #ifdef CHECKMATE_SEARCHER_DEBUG
   std::ofstream os(checkMateFileName, std::ios::app);
@@ -302,14 +302,14 @@ MtdfRecorder::backFromCheckMateSearch() const
 #endif
 }
 
-void osl::
-MtdfRecorder::checkMateStatus(int nodeCount) const
+void osl::search::
+SearchRecorder::checkMateStatus(int nodeCount) const
 {
   stream() << "checkMateStatus\t" << nodeCount << "\n";
 }
 
-std::ostream& osl::
-MtdfRecorder::stream() const
+std::ostream& osl::search::
+SearchRecorder::stream() const
 {
   return recorder->stream();
 }

@@ -24,6 +24,7 @@ public:
 CPPUNIT_TEST_SUITE_REGISTRATION(arrayCheckHashTableTest);
 
 using namespace osl;
+using namespace osl::checkmate;
 
 /** ¿ËºÍ»÷ */
 void arrayCheckHashTableTest::testAllocateBlack()

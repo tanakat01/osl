@@ -60,7 +60,7 @@ mtdfIterativeDeepeningTest::mtdfIterativeDeepeningTest()
 
 void mtdfIterativeDeepeningTest::testDriverOneMove(){
   std::cerr << "\n testDriverOneMove\n";
-  osl::MtdfRecorder recorder("mtdfIterativeDeepeningTest.testDriverOneMove");
+  osl::SearchRecorder recorder("mtdfIterativeDeepeningTest.testDriverOneMove");
 
   EvalHashEffectState eState(state);
   const Move m5364um
@@ -83,7 +83,7 @@ void mtdfIterativeDeepeningTest::testDriverOneMove(){
 
 void mtdfIterativeDeepeningTest::testDriverTwoMove(){
   std::cerr << "\n testDriverTwoMove\n";
-  osl::MtdfRecorder recorder("mtdfIterativeDeepeningTest.testDriverTwoMove");
+  osl::SearchRecorder recorder("mtdfIterativeDeepeningTest.testDriverTwoMove");
 
   EvalHashEffectState eState(state);
   Move best1000, best1000Id;
@@ -106,7 +106,7 @@ void mtdfIterativeDeepeningTest::testDriverTwoMove(){
 
 void mtdfIterativeDeepeningTest::testDriverThreeMove(){
   std::cerr << "\n testDriverThreeMove\n";
-  osl::MtdfRecorder recorder("mtdfIterativeDeepeningTest.testDriverThreeMove");
+  osl::SearchRecorder recorder("mtdfIterativeDeepeningTest.testDriverThreeMove");
 
   EvalHashEffectState eState(state);
   Move bestMove, bestMoveID;
@@ -131,7 +131,7 @@ void mtdfIterativeDeepeningTest::testDriverThreeMove(){
 
 void mtdfIterativeDeepeningTest::testBugSearch(){
   std::cerr << "\n testBugSearch\n";
-  osl::MtdfRecorder recorder("mtdfIterativeDeepeningTest.testBugSearch");
+  osl::SearchRecorder recorder("mtdfIterativeDeepeningTest.testBugSearch");
 
   BitSimpleState bugState=CsaString(
     "P1-KY-KE * -KI *  *  * -KE-KY\n"

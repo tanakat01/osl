@@ -24,6 +24,7 @@ public:
 CPPUNIT_TEST_SUITE_REGISTRATION(dualCheckMateSearcherTest);
 
 using namespace osl;
+using namespace osl::checkmate;
 
 /**
  */

@@ -11,20 +11,24 @@
 namespace osl
 {
   class BitSimpleState;
-  class CheckHashRecord;
-  class OraclePool
+
+  namespace checkmate
   {
-    class Table;
-    boost::scoped_ptr<Table> oracles;
-  public:
-    explicit OraclePool(Player attacker);
-    ~OraclePool();
+    class CheckHashRecord;
+    class OraclePool
+    {
+      class Table;
+      boost::scoped_ptr<Table> oracles;
+    public:
+      explicit OraclePool(Player attacker);
+      ~OraclePool();
 
-    void addOracle(const BitSimpleState&, const CheckHashRecord*);
-    const CheckHashRecord *findOracle(const BitSimpleState&) const;
-    size_t size() const;
-  };
+      void addOracle(const BitSimpleState&, const CheckHashRecord*);
+      const CheckHashRecord *findOracle(const BitSimpleState&) const;
+      size_t size() const;
+    };
 
+  } // namespace checkmate
 } // namespace osl
 
 #endif /* _ORACLEPOOL_H */

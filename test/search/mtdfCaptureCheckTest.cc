@@ -53,11 +53,11 @@ mtdfCaptureCheckTest::mtdfCaptureCheckTest()
 }
 
 typedef MTDF<EvalHashEffectState, StandardMoveGenerator,
-	     void, MtdfRecorder, RealizationProbability> Mtdf;
+	     void, SearchRecorder, RealizationProbability> Mtdf;
 
 void mtdfCaptureCheckTest::testDriverOneMove(){
   std::cerr << "\n testDriverOneMove\n";
-  osl::MtdfRecorder recorder("mtdfCaptureCheckTest.testDriverOneMove");
+  osl::SearchRecorder recorder("mtdfCaptureCheckTest.testDriverOneMove");
   
   EvalHashEffectState eState(state);
   Mtdf mtdfSearcher(eState,recorder);
@@ -79,7 +79,7 @@ void mtdfCaptureCheckTest::testDriverOneMove(){
 
 void mtdfCaptureCheckTest::testDriverTwoMove(){
   std::cerr << "\n testDriverTwoMove\n";
-  osl::MtdfRecorder recorder("mtdfCaptureCheckTest.testDriverTwoMove");
+  osl::SearchRecorder recorder("mtdfCaptureCheckTest.testDriverTwoMove");
 
   EvalHashEffectState eState(state);
   Mtdf mtdfSearcher(eState,recorder);
@@ -103,7 +103,7 @@ void mtdfCaptureCheckTest::testDriverTwoMove(){
 
 void mtdfCaptureCheckTest::testDriverThreeMove(){
   std::cerr << "\n testDriverThreeMove\n";
-  osl::MtdfRecorder recorder("mtdfCaptureCheckTest.testDriverThreeMove");
+  osl::SearchRecorder recorder("mtdfCaptureCheckTest.testDriverThreeMove");
 
   EvalHashEffectState eState(state);
   Mtdf mtdfSearcher(eState,recorder);
@@ -136,7 +136,7 @@ void mtdfCaptureCheckTest::testDriverThreeMove(){
 
 void mtdfCaptureCheckTest::testBugSearch(){
   std::cerr << "\n testBugSearch\n";
-  osl::MtdfRecorder recorder("mtdfCaptureCheckTest.testBugSearch");
+  osl::SearchRecorder recorder("mtdfCaptureCheckTest.testBugSearch");
 
   BitSimpleState bugState=CsaString(
 "P1-KY-KE * -KI *  *  * -KE-KY\n"

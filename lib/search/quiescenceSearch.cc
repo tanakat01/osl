@@ -5,8 +5,8 @@
 
 namespace osl
 {
-  template class QuiescenceSearch<NumEffectState,PieceEval>;
-  template class QuiescenceSearch<NumEffectState,CompositEval>;
+  template class search::QuiescenceSearch<NumEffectState,PieceEval>;
+  template class search::QuiescenceSearch<NumEffectState,CompositEval>;
 }
 // ;;; Local Variables:
 // ;;; mode:c++

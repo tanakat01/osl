@@ -1,15 +1,15 @@
 #include "osl/checkmate/arrayCheckHashTable.h"
 #include <iostream>
 
-osl::ArrayCheckHashTable::ArrayCheckHashTable(Player a)
+osl::checkmate::ArrayCheckHashTable::ArrayCheckHashTable(Player a)
   : buckets(new ElementList[bucketSize]), numElements(0), attacker(a)
 {
 }
-osl::ArrayCheckHashTable::~ArrayCheckHashTable()
+osl::checkmate::ArrayCheckHashTable::~ArrayCheckHashTable()
 {
 }
 
-void osl::ArrayCheckHashTable::confirmNoVisitedRecords() const
+void osl::checkmate::ArrayCheckHashTable::confirmNoVisitedRecords() const
 {
   int visited = 0;
   for (unsigned int i=0; i<bucketSize; ++i)
