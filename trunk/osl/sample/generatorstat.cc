@@ -87,6 +87,7 @@ public:
     }
   }
 public:
+  CategoryRollBook();
   template <class MG>
   MoveLogProb analyzeMove(const CategoryEnv& env, Move target,
 			  int *order, int *generated)
@@ -128,6 +129,9 @@ public:
     show(os, sorter);
   }
 };
+CategoryRollBook::CategoryRollBook()
+{
+}
 
 CategoryRollBook book;
 
@@ -235,7 +239,7 @@ void testFile(const char *filename)
 	printer.print(state);
 	std::cout << found << "\n";
 	const int diff
-	  = PieceEval::computeDiffAfterMoveForRP(state, getPlayer(move), move);
+	  = PieceEval::computeDiffAfterMoveForRP(state, move);
 	std::cout << "soma " << diff << "\n";
 	ProbOfEachCategory a(env, move, &reporter);
 	a.analyze(StandardMoveGenerator());

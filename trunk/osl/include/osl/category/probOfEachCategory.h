@@ -39,11 +39,7 @@ namespace osl
 	  computeDiffAfterMoveForRP(*env.state, t);
       }
       template <typename Head, typename Tail>
-      void analyze(CategoryList<Head, Tail>)
-      {
-	analyze(Head());
-	analyze(Tail());
-      }
+      void analyze(CategoryList<Head, Tail>);
     private:
       template <typename Head>
       void analyze(Head)
@@ -91,6 +87,13 @@ namespace osl
 	void notFound(const char *name);
       };
     };
+
+    template <typename Head, typename Tail>
+    void ProbOfEachCategory::analyze(CategoryList<Head, Tail>)
+    {
+      analyze(Head());
+      analyze(Tail());
+    }
   } // namespace category
 } // namespace osl
 
