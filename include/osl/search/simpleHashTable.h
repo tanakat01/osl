@@ -29,10 +29,10 @@ namespace osl
      * find, allocate で ポインタを返すため，要素を追加しても，既存の要素の
      * アドレスが変化しないデータ構造を用いる必要がある．
      */
-    class SimpleHashTable : private container::GeneralSimpleHashTable <SimpleHashRecord>
+    class SimpleHashTable : private container::GeneralSimpleHashTable<SimpleHashRecord>
     {
     private:
-      int limit;
+      int minimum_limit;
       bool verbose;
     public:
       /**
@@ -42,16 +42,16 @@ namespace osl
        *    末端の静止探索も記録する場合はマイナスにする
        */
       explicit SimpleHashTable(unsigned int capacity=100000, 
-			       int minimumRecordLimit=0,
-			       bool verboseDestructor=false);
+			       int minimum_record_limit=0,
+			       bool verbose=false);
       ~SimpleHashTable();
 
-      using GeneralSimpleHashTable <SimpleHashRecord>::clear;
+      using GeneralSimpleHashTable<SimpleHashRecord>::clear;
       /**
-       * @param newLimit recordUpperBound, recordLowerBound において 
+       * @param new_limit recordUpperBound, recordLowerBound において 
        *   limit がこれ未満のものは登録要求を無視する
        */
-      void setMinimumRecordLimit(int newLimit);
+      void setMinimumRecordLimit(int new_limit);
 
       /**
        * 表を探し，登録されてなければ新規エントリを登録する
@@ -68,11 +68,11 @@ namespace osl
        *   そうでなければ内部で確保した場所へのポインタ
        *   (間違っても delete しないこと)
        */
-      using GeneralSimpleHashTable <SimpleHashRecord>::find;
+      using GeneralSimpleHashTable<SimpleHashRecord>::find;
 
-      int getMinimumRecordLimit() const;
-      using GeneralSimpleHashTable <SimpleHashRecord>::size;
-      using GeneralSimpleHashTable <SimpleHashRecord>::capacity;
+      int minimumRecordLimit() const;
+      using GeneralSimpleHashTable<SimpleHashRecord>::size;
+      using GeneralSimpleHashTable<SimpleHashRecord>::capacity;
       bool isVerbose() const;
     };
     

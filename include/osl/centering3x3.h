@@ -18,9 +18,9 @@ namespace osl
       CArray<Position,Position::SIZE> centers;
       Table();
     };
-    static Position adjustCenterNaive(Position);
+    static const Position adjustCenterNaive(Position);
     static const Table table;
-    static Position adjustCenter(Position src)
+    static const Position adjustCenter(Position src)
     {
       return table.centers[src.index()];
     }

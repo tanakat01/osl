@@ -29,7 +29,7 @@ namespace osl
       static void generateMoveNotDir3(const SimpleState& state,Piece p,Action& action,Position to,Int2Type<true>);
 
       template<class Action,Ptype Type,PromoteType CanP,Direction Dir>
-      static void generateMoveNotDir3(const SimpleState& state,Piece p,Action& action,Position to,Int2Type<false>){
+      static void generateMoveNotDir3(const SimpleState&, Piece, Action&, Position, Int2Type<false>){
 	// no call
       }
 

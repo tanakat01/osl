@@ -144,7 +144,7 @@ void simpleHashTableTest::testCapacity() {
     }
     else 
     {
-      if (table.find(k) || (limit < table.getMinimumRecordLimit()))
+      if (table.find(k) || (limit < table.minimumRecordLimit()))
       {
 	// already recorded
 	CPPUNIT_ASSERT_EQUAL(capacity, table.size());

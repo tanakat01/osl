@@ -18,7 +18,7 @@ namespace osl
       GetPiece(Piece& piece) :piece(piece){}
       bool done() const { return true; }
       template<Player P>
-      void doAction(Piece p,Position pos){ piece=p; }
+      void doAction(Piece p, Position) { piece=p; }
     };
   } // namespace effect_action
 } // namespace osl

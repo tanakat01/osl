@@ -41,7 +41,7 @@ namespace osl
 	return PtypePositionTable::getIndex(m);
       }
       static std::pair<bool,size_t>
-      getIndexIf(const CategoryEnv& e, Move m, int pieceValue)
+      getIndexIf(const CategoryEnv& e, Move m, int /*piece_value*/)
       {
 	return std::make_pair(true, getIndex(e,m));
       }

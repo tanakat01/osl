@@ -29,7 +29,7 @@ namespace
   }
 } // anonymous namespace
 
-osl::Position osl::
+const osl::Position osl::
 Centering3x3::adjustCenterNaive(Position src)
 {
   const int x = adjustCenterXY(src.x());

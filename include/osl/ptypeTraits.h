@@ -357,7 +357,7 @@ namespace osl
   template<Ptype T,Player P>
   struct PtypePlayerTraits
   {
-    static bool canDropTo(Position pos,Int2Type<false>)
+    static bool canDropTo(Position /*pos*/,Int2Type<false>)
     {
       assert(0);
       return false;

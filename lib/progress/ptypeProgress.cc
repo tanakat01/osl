@@ -83,17 +83,17 @@ PtypeProgress::PtypeProgress(SimpleState const& state)
   for (int num=0; num<Piece::SIZE; num++)
   {
     if(state.standMask(BLACK).test(num)){
-      ret+=Ptype_Progress_Table.getVal(newPtypeO(BLACK,Piece_Table.getPtypeOf(num)),
+      ret+=Ptype_Progress_Table.progress(newPtypeO(BLACK,Piece_Table.getPtypeOf(num)),
 				     Position::STAND());
     }
     else if(state.standMask(WHITE).test(num)){
-      ret+=Ptype_Progress_Table.getVal(newPtypeO(WHITE,Piece_Table.getPtypeOf(num)),
+      ret+=Ptype_Progress_Table.progress(newPtypeO(WHITE,Piece_Table.getPtypeOf(num)),
 				     Position::STAND());
     }
     else{
       assert(state.isOnBoard(num));
       const Piece p=state.getPieceOf(num);
-      ret+=Ptype_Progress_Table.getVal(p.ptypeO(),p.position());
+      ret+=Ptype_Progress_Table.progress(p.ptypeO(),p.position());
     }
   }
   val=ret;
@@ -137,7 +137,7 @@ osl::progress::PtypeProgressTable::~PtypeProgressTable() {
 
 std::ostream& osl::progress::operator<<(std::ostream& os, PtypeProgress prog)
 {
-  return os << "progress " << prog.getVal();
+  return os << "progress " << prog.progress();
 }
 
 // ;;; Local Variables:

@@ -16,10 +16,10 @@ namespace osl
     {
       Piece& piece;
       int count;
-      CheckMultiple(Piece& piece) :piece(piece),count(0){}
+      CheckMultiple(Piece& piece) : piece(piece),count(0){}
       bool done() const { return count>=2; }
       template<Player P>
-      void doAction(Piece p,Position pos){ piece=p; count++; }
+      void doAction(Piece p, Position) { piece=p; count++; }
     };
 
   } // namespace effect_action

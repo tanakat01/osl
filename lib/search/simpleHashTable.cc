@@ -15,14 +15,15 @@ namespace osl
 } // namespace osl
   
 osl::search::SimpleHashTable::
-SimpleHashTable(unsigned int capacity, int minimumRecordLimit, bool verboseDestructor) 
+SimpleHashTable(unsigned int capacity, int minimum_recordlimit, bool v) 
   : GeneralSimpleHashTable<SimpleHashRecord>(capacity),
-    limit(0), verbose(verboseDestructor)
+    minimum_limit(minimum_recordlimit), verbose(v)
 {
 }
 
 osl::search::SimpleHashTable::
-~SimpleHashTable() {
+~SimpleHashTable() 
+{
   if (verbose)
     {
       std::cerr << "SimpleHashTable size: " << size() 
@@ -32,22 +33,22 @@ osl::search::SimpleHashTable::
 }
 
 void osl::search::SimpleHashTable::
-setMinimumRecordLimit(int newLimit)
+setMinimumRecordLimit(int new_limit)
 {
-  limit = newLimit;
+  minimum_limit = new_limit;
 }
 
 int osl::search::SimpleHashTable::
-getMinimumRecordLimit() const
+minimumRecordLimit() const
 {
-  return limit;
+  return minimum_limit;
 }
 
 osl::search::SimpleHashRecord * 
 osl::search::SimpleHashTable::
 allocate(const HashKey& key, int limit)
 {
-  if (limit < getMinimumRecordLimit())
+  if (limit < minimumRecordLimit())
     return find(key);
   return GeneralSimpleHashTable <SimpleHashRecord>::allocate (key);
 }

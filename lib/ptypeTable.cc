@@ -36,7 +36,7 @@ void osl::PtypeTable::initPtypeSub(Int2Type<true> isBasic)
 }
 
 template<osl::Ptype T>
-void osl::PtypeTable::initPtypeSub(Int2Type<false> isBasic)
+void osl::PtypeTable::initPtypeSub(Int2Type<false> /*is_basic*/)
 {
   names[static_cast<int>(T)]=PtypeTraits<T>::name();
   csaNames[static_cast<int>(T)]=PtypeTraits<T>::csaName();

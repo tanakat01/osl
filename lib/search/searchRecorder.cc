@@ -35,12 +35,13 @@ osl::search::CountRecorder::~CountRecorder()
 }
 
 void osl::search::
-CountRecorder::finishSearch(const MoveLogProb& bestMove, int lastF,
+CountRecorder::finishSearch(const MoveLogProb& /*best_move*/, 
+			    int /* last_f */,
 			    bool verbose) const
 {
 #if 0
   // iterative deepening をするとちょっとうるさい
-  std::cerr << "search finished\t" << bestMove << "\t" << lastF << "\n";
+  std::cerr << "search finished\t" << best_move << "\t" << last_f << "\n";
   std::cerr << "  terminal: " << numTerminalNodes << "\n";
   std::cerr << "      leaf: " << numLeafNodes << "\n";
   std::cerr << "     total: " << numTotalNodes << "\n";
@@ -136,7 +137,7 @@ SearchRecorder::newCategory(const char *name, int limit) const
 
 
 void osl::search::
-SearchRecorder::tryMove(const MoveLogProb& m, int lastF, int limit) const
+SearchRecorder::tryMove(const MoveLogProb& m, int last_f, int limit) const
 {
   ++recorder->current_depth;
   if (recorder->notSoDeep(limit-100)) // 末端ではtryMove を無視
@@ -145,13 +146,13 @@ SearchRecorder::tryMove(const MoveLogProb& m, int lastF, int limit) const
     os << "==> ";
     csaShow(os, m.getMove());
     os << " " << m.getLogProb() << "\t" 
-       << "lastF: " << lastF << " limit: " << limit << "\n";
+       << "last_f: " << last_f << " limit: " << limit << "\n";
     recorder->flush();
   }
 }
 
 void osl::search::
-SearchRecorder::retryMove(const MoveLogProb& m, int lastF, int limit,
+SearchRecorder::retryMove(const MoveLogProb& m, int last_f, int limit,
 			int retryCount) const
 {
   ++recorder->current_depth;
@@ -161,7 +162,7 @@ SearchRecorder::retryMove(const MoveLogProb& m, int lastF, int limit,
     os << "ex" << retryCount << "> ";
     csaShow(os, m.getMove());
     os << " " << m.getLogProb() << "\t" 
-       << "lastF: " << lastF << " limit: " << limit << "\n";
+       << "last_f: " << last_f << " limit: " << limit << "\n";
     recorder->flush();
   }
 }
@@ -205,67 +206,67 @@ static const char *higherChar(osl::Player p)
 }
 
 void osl::search::
-SearchRecorder::tableHitLowerBound(Player p, int val, int lastF, int limit) const
+SearchRecorder::tableHitLowerBound(Player p, int val, int last_f, int limit) const
 {
   if (recorder->notSoDeep(limit))
   {
     stream() << "==| table answered " << lowerChar(p) << val
-	     << " for " << p << " lastF " << lastF << "\n";
+	     << " for " << p << " last_f " << last_f << "\n";
     recorder->flush();
   }
 }
 
 void osl::search::
-SearchRecorder::tableHitUpperBound(Player p, int val, int lastF, int limit) const
+SearchRecorder::tableHitUpperBound(Player p, int val, int last_f, int limit) const
 {
   if (recorder->notSoDeep(limit))
   {
     stream() << "==| table answered " << higherChar(p) << val
-	     << " for " << p << " lastF " << lastF << "\n";
+	     << " for " << p << " last_f " << last_f << "\n";
     recorder->flush();
   }  
 }
 
 void osl::search::
-SearchRecorder::tableStoreLowerBound(Player p, const MoveLogProb& bestMove, int val, int limit) const
+SearchRecorder::tableStoreLowerBound(Player p, const MoveLogProb& best_move, int val, int limit) const
 {
-  assert(bestMove.getMove().isValidOrPass());
+  assert(best_move.getMove().isValidOrPass());
   if (recorder->notSoDeep(limit-100)) // 末端は無視
   {
     std::ostream& os = stream();
     os << "|== table store " << lowerChar(p) << val << " ";
-    csaShow(os, bestMove.getMove());
+    csaShow(os, best_move.getMove());
     os << " limit " << limit << "\n";
     recorder->flush();
   }
 }
 
 void osl::search::
-SearchRecorder::tableStoreUpperBound(Player p, const MoveLogProb& bestMove, int val, int limit) const
+SearchRecorder::tableStoreUpperBound(Player p, const MoveLogProb& best_move, int val, int limit) const
 {
-  assert(bestMove.getMove().isValidOrPass());
+  assert(best_move.getMove().isValidOrPass());
   if (recorder->notSoDeep(limit-100)) // 末端は無視
   {
     std::ostream& os = stream();
     os << "|== table store " << higherChar(p) << val << " ";
-    csaShow(os, bestMove.getMove());
+    csaShow(os, best_move.getMove());
     os << " limit " << limit << "\n";
     recorder->flush();
   }
 }
 
 void osl::search::
-SearchRecorder::recordTopLevelLowFail(const MoveLogProb& /* best */, int lastF) const
+SearchRecorder::recordTopLevelLowFail(const MoveLogProb& /* best */, int last_f) const
 {
-  stream() << "low fail,  lastF=" << lastF << "\n";
+  stream() << "low fail,  last_f=" << last_f << "\n";
   stream() << "       terminal: " << numTerminalNodes << "\n";
   stream() << "           leaf: " << numLeafNodes << "\n";
   stream() << "          total: " << numTotalNodes << "\n";
 }
 void osl::search::
-SearchRecorder::recordTopLevelHighFail(const MoveLogProb& bestMove, int lastF) const
+SearchRecorder::recordTopLevelHighFail(const MoveLogProb& best_move, int last_f) const
 {
-  stream() << "high fail, lastF=" << lastF << " " << bestMove << "\n";
+  stream() << "high fail, last_f=" << last_f << " " << best_move << "\n";
   stream() << "       terminal: " << numTerminalNodes << "\n";
   stream() << "           leaf: " << numLeafNodes << "\n";
   stream() << "          total: " << numTotalNodes << "\n";
@@ -279,18 +280,26 @@ SearchRecorder::startSearch(int limit) const
   CountRecorder::startSearch(limit);
 }
 void osl::search::
-SearchRecorder::finishSearch(const MoveLogProb& bestMove, int lastF,
+SearchRecorder::finishSearch(const MoveLogProb& best_move, int last_f,
 			     bool verbose) const
 {
-  stream() << "search finished\t" << bestMove << "\t" << lastF << "\n";
+  stream() << "search finished\t" << best_move << "\t" << last_f << "\n";
   stream() << "  terminal: " << numTerminalNodes << "\n";
   stream() << "      leaf: " << numLeafNodes << "\n";
   stream() << "     total: " << numTotalNodes << "\n";
-  CountRecorder::finishSearch(bestMove, lastF, verbose);
+  CountRecorder::finishSearch(best_move, last_f, verbose);
 }
 
 void osl::search::
-SearchRecorder::gotoCheckmateSearch(const SimpleState& state, int nodeLimit) const
+SearchRecorder::gotoCheckmateSearch(const SimpleState& 
+#ifdef CHECKMATE_SEARCHER_DEBUG
+				    state
+#endif
+				    , int 
+#ifdef CHECKMATE_SEARCHER_DEBUG
+				    nodeLimit
+#endif
+  ) const
 {
 #ifdef CHECKMATE_SEARCHER_DEBUG
   std::ofstream os(checkmateFileName, std::ios::app);

@@ -32,40 +32,41 @@ namespace osl
       int currentNodeCount() const { return nodeCount; }
     
       /** recordValue とセットで呼ぶ */
-      void tryMove(const MoveLogProb& m, int lastF, int limit) const {}
+      void tryMove(const MoveLogProb& /*m*/, int /*last_f*/, int /*limit*/) const {}
       /** recordValue とセットで呼ぶ */
-      void retryMove(const MoveLogProb& m, int lastF, int limit,
-		     int retryCount) const {}
+      void retryMove(const MoveLogProb& /*m*/, int /*last_f*/, int /*limit*/,
+		     int /*retryCount*/) const {}
       /** tryMove とセットで呼ぶ */
-      void recordValue(const MoveLogProb& m, int val, bool betterMove, int limit) const {}
+      void recordValue(const MoveLogProb&, int /*val*/, bool /*better_move*/,
+		       int /*limit*/) const {}
 
       /** 主に数の記録用 */
-      void recordLeaf(int val, int limit) const {}
+      void recordLeaf(int, int) const {}
       /** 主に数の記録用 */
-      void recordTerminal(int val, int limit) const {}
+      void recordTerminal(int, int) const {}
 
       /** 主に数の記録用 */
-      void recordTopLevelLowFail(const MoveLogProb& /* best */, int lastF) const {}
-      void recordTopLevelHighFail(const MoveLogProb& bestMove, int lastF) const {}
+      void recordTopLevelLowFail(const MoveLogProb& /* best */, int /*last_f*/) const {}
+      void recordTopLevelHighFail(const MoveLogProb& /*best */, int /*last_f*/) const {}
 
-      void tableHitLowerBound(Player p, int val, int lastF, int limit) const {}
-      void tableHitUpperBound(Player p, int val, int lastF, int limit) const {}
+      void tableHitLowerBound(Player, int, int /*last_f*/, int /*limit*/) const {}
+      void tableHitUpperBound(Player, int, int /*last_f*/, int /*limit*/) const {}
 
-      void tableStoreLowerBound(Player p, const MoveLogProb&, int val, int limit) const {}
-      void tableStoreUpperBound(Player p, const MoveLogProb&, int val, int limit) const {}
+      void tableStoreLowerBound(Player, const MoveLogProb&, int, int) const {}
+      void tableStoreUpperBound(Player, const MoveLogProb&, int, int) const {}
     
-      void checkmateStatus(int nodeCount) const {}
+      void checkmateStatus(int /*node_count*/) const {}
 
-      void startSearch(int limit) const {}
+      void startSearch(int /*limit*/) const {}
       /** これは遅くても気にしない */
-      virtual void finishSearch(const MoveLogProb& /* best */, int lastF,
-				bool verbose) const {}
+      virtual void finishSearch(const MoveLogProb& /* best */, int /*last_f*/,
+				bool /*verbose*/) const {}
 
-      void recordInvalidMoveInTable(const MoveLogProb& move, int limit) const {}
-      void newCategory(const char *name, int limit) const {}
+      void recordInvalidMoveInTable(const MoveLogProb&, int /*limit*/) const {}
+      void newCategory(const char */*name*/, int /*limit*/) const {}
 
       /** 詰将棋無限ループ発見用 */
-      void gotoCheckmateSearch(const state::SimpleState&, int nodeLimit) const {}
+      void gotoCheckmateSearch(const state::SimpleState&, int) const {}
       void backFromCheckmateSearch() const {}
     };
 
@@ -77,23 +78,23 @@ namespace osl
       CountRecorder();
       ~CountRecorder();
 
-      void recordValue(const MoveLogProb& m, int val, bool betterMove, int limit) const
+      void recordValue(const MoveLogProb&, int, bool, int) const
       {
 	++numTotalNodes;
       }
-      void recordLeaf(int val, int limit) const
+      void recordLeaf(int /*val*/, int /*limit*/) const
       {
 	++numLeafNodes;
       }
-      void recordTerminal(int val, int limit) const
+      void recordTerminal(int /*val*/, int /*limit*/) const
       {
 	++numTerminalNodes;
       }
-      void startSearch(int limit) const
+      void startSearch(int /*limit*/) const
       {
 	numTerminalNodes = numLeafNodes = numTotalNodes = 0;
       }
-      void finishSearch(const MoveLogProb& bestMove, int lastF,
+      void finishSearch(const MoveLogProb& bestMove, int last_f,
 			bool verbose) const;
     };
 
@@ -109,24 +110,24 @@ namespace osl
       /** どの程度深く記録を取るか指示 */
       void setLogMargin(int margin=500);
 
-      void tryMove(const MoveLogProb& m, int lastF, int limit) const;
-      void retryMove(const MoveLogProb& m, int lastF, int limit,
+      void tryMove(const MoveLogProb& m, int last_f, int limit) const;
+      void retryMove(const MoveLogProb& m, int last_f, int limit,
 		     int retryCount) const;
 
       void recordValue(const MoveLogProb& m, int val, bool betterMove, int limit) const;
       void recordLeaf(int val, int limit) const;
 
-      void tableHitLowerBound(Player p, int val, int lastF, int limit) const;
-      void tableHitUpperBound(Player p, int val, int lastF, int limit) const;
+      void tableHitLowerBound(Player p, int val, int last_f, int limit) const;
+      void tableHitUpperBound(Player p, int val, int last_f, int limit) const;
 
       void tableStoreLowerBound(Player p, const MoveLogProb& bestMove, int val, int limit) const;
       void tableStoreUpperBound(Player p, const MoveLogProb& bestMove, int val, int limit) const;
 
-      void recordTopLevelLowFail(const MoveLogProb& /* best */, int lastF) const;
-      void recordTopLevelHighFail(const MoveLogProb& bestMove, int lastF) const;
+      void recordTopLevelLowFail(const MoveLogProb& /* best */, int last_f) const;
+      void recordTopLevelHighFail(const MoveLogProb& bestMove, int last_f) const;
 
       void startSearch(int limit) const;
-      void finishSearch(const MoveLogProb& bestMove, int lastF, bool verbose) const;
+      void finishSearch(const MoveLogProb& bestMove, int last_f, bool verbose) const;
       void checkmateStatus(int nodeCount) const;
 
       void recordInvalidMoveInTable(const MoveLogProb& move, int limit) const;

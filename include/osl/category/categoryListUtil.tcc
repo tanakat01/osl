@@ -24,7 +24,7 @@ namespace osl
       {
       }
       template <bool isKingEscape>
-      bool operator()(const char *categoryName,
+      bool operator()(const char */*category_name*/,
 		      const MoveLogProbVector& moves)
       {
 	for (MoveLogProbVector::const_iterator p=moves.begin(); 

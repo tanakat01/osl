@@ -59,7 +59,7 @@ namespace osl
       {
 	check_assert(record && (! record->proofDisproof().isFinal()));
       }
-      void operator()(Position p)
+      void operator()(Position)
       {
 	searcher.template defense<P>
 	  (proofNumber, disproofNumber, parent, record);
@@ -82,7 +82,7 @@ namespace osl
       {
 	check_assert(record && (! record->proofDisproof().isFinal()));
       }
-      void operator()(Position p)
+      void operator()(Position)
       {
 	searcher.template attack<P>(proofNumber,disproofNumber,parent,record);
 	record->isVisited = false;
@@ -192,7 +192,7 @@ attack(unsigned int proofLimit, unsigned int disproofLimit,
   check_assert(! record->proofDisproof().isFinal());
   check_assert((record->proof() < proofLimit));
   check_assert((record->disproof() < disproofLimit));
-  record->confirmParent(parent, true);
+  record->confirmParent(parent);
   if (record->sameBoards)
   {
     const CheckHashRecord *loop = 
@@ -476,7 +476,7 @@ defense(unsigned int proofLimit, unsigned int disproofLimit,
   check_assert(! (record->proof()>proofLimit));
   check_assert(! (record->disproof()>disproofLimit));
 
-  record->confirmParent(parent, false);
+  record->confirmParent(parent);
   if (record->sameBoards)
   {
     const CheckHashRecord *loop = 

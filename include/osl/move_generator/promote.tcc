@@ -13,7 +13,8 @@ namespace osl
       template<Player P,Ptype T,bool noCapture,Direction Dir>
       class AlwaysPromoteDir{
 	template <class State,class Action>
-	static void generateIfValid(const State& state,Piece p, Action& action, Int2Type<true> isLong, Int2Type<true>){
+	static void generateIfValid(const State& state,Piece p, Action& action, 
+				    Int2Type<true> /*isLong*/, Int2Type<true>){
 	  Position pos=p.position();
 	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
 	  assert(!offset.zero());
@@ -30,7 +31,8 @@ namespace osl
 	}
 	// short move
 	template <class State,class Action>
-	static void generateIfValid(const State& state,Piece p, Action& action, Int2Type<false> isLong,Int2Type<true>){
+	static void generateIfValid(const State& state,Piece p, Action& action, 
+				    Int2Type<false> /*isLong*/,Int2Type<true>){
 	  Position pos=p.position();
 	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
 	  Position toPos=pos+offset;
@@ -43,10 +45,10 @@ namespace osl
 	  }
 	}
 	template <class State,class Action>
-	static void generateIfValid(const State& state,Piece p, Action& action, Int2Type<true>,Int2Type<false>){
+	static void generateIfValid(const State&, Piece, Action&, Int2Type<true>,Int2Type<false>){
 	}
 	template <class State,class Action>
-	static void generateIfValid(const State& state,Piece p, Action& action, Int2Type<false>,Int2Type<false>){
+	static void generateIfValid(const State&, Piece, Action&, Int2Type<false>,Int2Type<false>){
 	}
       public:
 	template<class State,class Action>
@@ -88,7 +90,8 @@ namespace osl
       template<Player P,Ptype T,bool noCapture,Direction Dir>
       class MayPromoteDir{
 	template <class State,class Action>
-	static void generateIfValid(const State& state,Piece p, Action& action, Int2Type<true> isLong, Int2Type<true>){
+	static void generateIfValid(const State& state,Piece p, Action& action, 
+				    Int2Type<true> /*isLong*/, Int2Type<true>){
 	  /**
 	   * 効率的な実装ではない
 	   */
@@ -109,7 +112,7 @@ namespace osl
 	}
 	// short move
 	template <class State,class Action>
-	static void generateIfValid(const State& state,Piece p, Action& action, Int2Type<false> isLong,Int2Type<true>){
+	static void generateIfValid(const State& state,Piece p, Action& action, Int2Type<false>,Int2Type<true>){
 	  Position pos=p.position();
 	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
 	  Position toPos=pos+offset;
@@ -122,10 +125,10 @@ namespace osl
 	  }
 	}
 	template <class State,class Action>
-	static void generateIfValid(const State& state,Piece p, Action& action, Int2Type<true>,Int2Type<false>){
+	static void generateIfValid(const State&, Piece, Action&, Int2Type<true>,Int2Type<false>){
 	}
 	template <class State,class Action>
-	static void generateIfValid(const State& state,Piece p, Action& action, Int2Type<false>,Int2Type<false>){
+	static void generateIfValid(const State&, Piece, Action&, Int2Type<false>,Int2Type<false>){
 	}
       public:
 	template<class State,class Action>

@@ -51,7 +51,7 @@ namespace osl
       return numMaskLows[ptype];
     }
 #if OSL_WORDSIZE == 64
-    int getIndex(Ptype ptype) const
+    int getIndex(Ptype) const
     {
       return 0;
     }

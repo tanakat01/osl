@@ -50,8 +50,8 @@ namespace osl
 				  CategoryFlags& flags, size_t cur=0);      
       template <typename Function>
       static bool forEachCategory(NullCategory, 
-				  const CategoryEnv& env, Function f,
-				  CategoryFlags& flags, size_t cur)
+				  const CategoryEnv&, Function,
+				  CategoryFlags&, size_t)
       {
 	return false;
       }

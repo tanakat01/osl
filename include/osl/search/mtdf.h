@@ -70,18 +70,18 @@ namespace osl
        * 通常呼ばれるメソッド
        * @param limit 1400で最大14手先まで読む
        */
-      Move computeBestMove(int limit,Move lastMove=Move::PASS(),
+      Move computeBestMove(int limit,Move last_move=Move::PASS(),
 			   const RealTime& timer=RealTime(60))
       {
 	this->timer = timer;
-	if (! lastMove.isPass())
-	  history.push(lastMove);
+	if (! last_move.isPass())
+	  history.push(last_move);
 	Move bestMove;
 	if (state.getTurn()==BLACK)
-	  bestMove = computeBestMoveOfPlayer<BLACK>(limit,lastMove);
+	  bestMove = computeBestMoveOfPlayer<BLACK>(limit);
 	else
-	  bestMove = computeBestMoveOfPlayer<WHITE>(limit,lastMove);
-	if (! lastMove.isPass())
+	  bestMove = computeBestMoveOfPlayer<WHITE>(limit);
+	if (! last_move.isPass())
 	  history.pop();
 	return bestMove;
       }
@@ -93,7 +93,7 @@ namespace osl
        * @param step iteration step. 
        */
       Move computeBestMoveIteratively(int limit,
-				      Move lastMove=Move::PASS(),
+				      Move last_move=Move::PASS(),
 				      const int step=100, 
 				      const int initialLimit=600,
 				      int nodeLimit=1600000,
@@ -104,7 +104,7 @@ namespace osl
       // トップレベルの大きな関数
       /** メインの探索 */
       template<Player P>
-      Move computeBestMoveOfPlayer(int limit,Move lastMove=Move::PASS());
+      Move computeBestMoveOfPlayer(int limit);
       /** 一度すべての手を眺めた後 */
       template<Player P>
       Move retryByLowerF(SimpleHashRecord *record, int limit, 

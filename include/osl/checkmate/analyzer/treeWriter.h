@@ -36,19 +36,19 @@ namespace osl
 	void decDepth() { --depth; }
 	virtual const std::string header() { return ""; }
 	int getDepth() const { return depth; }
-	virtual void showRecord(const CheckHashRecord *record) {}
+	virtual void showRecord(const CheckHashRecord */*record*/) {}
 	/**
 	 * move をたどる前に呼ばれる
 	 */
-	virtual void showMove(const CheckHashRecord *from,
-			      const CheckMove& move) {}
+	virtual void showMove(const CheckHashRecord */*from*/,
+			      const CheckMove& /*move*/) {}
 	/**
 	 * move から帰った時に呼ばれる
 	 */
-	virtual void showMoveAfter(const CheckHashRecord *from,
-				   const CheckMove& move) {}
-	virtual void showMoves(const MoveVector& moves) {}
-	virtual void writeln(const char *msg) {}
+	virtual void showMoveAfter(const CheckHashRecord * /*from*/,
+				   const CheckMove& /*move*/) {}
+	virtual void showMoves(const MoveVector& /*moves*/) {}
+	virtual void writeln(const char * /*msg*/) {}
       };
 
       /**

@@ -119,8 +119,8 @@ namespace osl
 			   && !DirectionTraits<Dir>::canPromoteTo)>());
       }
       template <class Action>
-      static void generateIfValid(const SimpleState& state,Piece p,int num,
-				  Position pos, Action& action, Int2Type<false>)
+      static void generateIfValid(const SimpleState&, Piece, int,
+				  Position, Action&, Int2Type<false>)
       {
       }
     public:

@@ -26,20 +26,19 @@ namespace osl
 {
   namespace state
   {
-    /**
-     * 常に偽となる functor
-     */
-    class NotEmpty{
-    public:
-      bool operator()(Position) const{ return false; }
-    };
-
     class SimpleState;
     std::ostream& operator<<(std::ostream& os,const SimpleState& state);
     bool operator==(const SimpleState& st1,const SimpleState& st2);
 
     class SimpleState
     {
+      /**
+       * 常に偽となる functor
+       */
+      class NotEmpty{
+      public:
+	bool operator()(Position) const{ return false; }
+      };
     public:
       /** 継承したクラスから 先祖を取り出すために使用する */
       typedef SimpleState simple_board_t;
@@ -392,7 +391,7 @@ namespace osl
        *
        */
       template<Player P,Ptype Type,class Action,Direction Dir>
-      void forEachEffectOfPieceDir(Position piecePosition,Action & action,Int2Type<false>) const {}
+      void forEachEffectOfPieceDir(Position, Action&, Int2Type<false>) const {}
       template<Player P,Ptype Type,class Action,Direction Dir>
       void forEachEffectOfPieceDir(Position piecePosition,Action & action,Int2Type<true>) const {
 	const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
@@ -407,7 +406,7 @@ namespace osl
        *
        */
       template<Player P,Ptype Type,class Action,Direction Dir>
-      void forEachEffectOfPieceLongDir(Position piecePosition,Action & action,Int2Type<false>) const {}
+      void forEachEffectOfPieceLongDir(Position, Action&, Int2Type<false>) const {}
       template<Player P,Ptype Type,class Action,Direction Dir>
       void forEachEffectOfPieceLongDir(Position piecePosition,Action & action,Int2Type<true>) const {
 	Piece piece=getPieceAt(piecePosition);

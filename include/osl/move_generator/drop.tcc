@@ -19,12 +19,12 @@ namespace osl
 
     template<class State>
     inline
-    bool isPawnMaskSet(State const& state,int x,misc::EmptyType pawnMask,Int2Type<BLACK>){
+    bool isPawnMaskSet(State const& state,int x,misc::EmptyType /*pawnMask*/,Int2Type<BLACK>){
       return state.template isPawnMaskSet<BLACK>(x);
     }
     template<class State>
     inline
-    bool isPawnMaskSet(State const& state,int x,misc::EmptyType pawnMask,Int2Type<WHITE>){
+    bool isPawnMaskSet(State const& state,int x,misc::EmptyType /*pawnMask*/,Int2Type<WHITE>){
       return state.template isPawnMaskSet<WHITE>(x);
     }
 
