@@ -38,7 +38,6 @@ void EndgameAttackKingTest::testDirection(Ptype ptype)
   const Position up(4,4);
   const Position down(4,6);
 
-  std::cerr << ptype << "\n";
   // 上から抑える方が点数が高い
   const int white_attack_front
     = AttackKing::valueOf(black_king, newPtypeO(WHITE,ptype), up);
@@ -50,7 +49,6 @@ void EndgameAttackKingTest::testDirection(Ptype ptype)
   const int black_attack_back
     = AttackKing::valueOf(white_king, newPtypeO(BLACK,ptype), up);
 
-  std::cerr << white_attack_front << " " << white_attack_back << "\n";
   CPPUNIT_ASSERT(betterThan(WHITE, white_attack_front, white_attack_back));
   CPPUNIT_ASSERT(betterThan(BLACK, black_attack_front, black_attack_back));
 
