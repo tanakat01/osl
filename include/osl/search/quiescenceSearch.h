@@ -71,12 +71,14 @@ namespace osl
       using base_t::isWinValue;
     
       QuiescenceSearch(State& s, SimpleHashTable& t, Checkmate *c=0)
-	: state(s), table(t), checkmateSearcher(c), path(s.getTurn())
+	: state(s), table(t), checkmateSearcher(c), path(s.getTurn()),
+	  node_count(0)
       {
       }
       QuiescenceSearch(const PathEncoding& p,
 		       State& s, SimpleHashTable& t, Checkmate *c=0)
-	: state(s), table(t), checkmateSearcher(c), path(p)
+	: state(s), table(t), checkmateSearcher(c), path(p),
+	  node_count(0)
       {
       }
       template <Player P>
