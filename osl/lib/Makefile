@@ -1,0 +1,124 @@
+OSL_HOME = ..
+include $(OSL_HOME)/makefile.conf
+-include $(OSL_HOME)/makefile.local
+-include makefile.local
+
+# type (cd osl/release; make) to build optimized library
+ifdef RELEASE
+else
+DEBUG = true
+endif
+
+ifdef PROFILE
+PROF = -g -pg
+endif
+
+ifeq ($(CXX),icc)
+INCLUDES += -I/usr/local/include
+ifdef DEBUG
+CXXOPTFLAGS ?= -O -DCHECKMATE_DEBUG
+OTHERFLAGS = -w1 -DDEBUG
+else
+CXXOPTFLAGS ?= -O3 -ipo_c -ipo_obj -unroll8
+OTHERFLAGS =  -w1 -DNDEBUG
+#-wp_ipo -prof_use
+endif
+else
+OTHERFLAGS = -pipe -Wall -g $(CPUOPTION)
+ifdef DEBUG
+CXXOPTFLAGS ?= -O0 -DDEBUG  -DCHECKMATE_DEBUG
+else
+CXXOPTFLAGS = -Winline $(RELEASE_CXX_OPTFLAGS) -DNDEBUG
+ifndef PROF
+CXXOPTFLAGS += -fomit-frame-pointer
+endif
+OTHERFLAGS +=  -Winline
+#-finline-limit=600
+endif
+endif
+
+CXXFLAGS = -DOSL_HOME=\"`pwd`/..\" $(CXXOPTFLAGS) $(OTHERFLAGS) $(PROF) $(INCLUDES)
+
+all : phony-mkdir libosl.a
+
+OBJS = 	\
+	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
+	$(patsubst %.o,move_classifier/%.o,$(MOVE_CLASSIFIER_OBJS)) \
+	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
+	$(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
+	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
+	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS)) \
+	$(patsubst %.o,stat/%.o,$(STAT_OBJS)) \
+	effect_action/showEffect.o \
+	addEffectTable.o doUndoMoveLock.o perfmon.o \
+	ptype.o position.o player.o board.o bitXmask.o piece.o \
+	move.o direction.o  positionCompressor.o pieceMask.o \
+	effectPass.o numBitmapEffect.o kanjiPrint.o moveSorter.o \
+	hash.o pieceEval.o \
+	progress.o csa_time.o real_time.o \
+	moveLogProb.o pawnMaskState.o evalHashEffectState.o \
+	moveStack.o \
+	numEffectState.o hashEffectState.o \
+	moveVector.o moveLogProbVector.o \
+	piecePairEval.o pairEvalHashEffectState.o \
+	simpleState.o moveSignature.o \
+	compositEvalHashEffectState.o \
+	pieceStand.o pathEncoding.o \
+	pieceVector.o ptypeOPositionVector.o \
+	boardBitMask.o effectUtil.o \
+	signatureEffect.o \
+	liberty8.o liberty8Table.o tables.o mask.o repetitionCounter.o
+
+MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \
+	pieceOnBoard.o capture.o promote.o
+MOVE_CLASSIFIER_OBJS = check.o safeMove.o kingOpenMove.o 
+RECORD_OBJS = record.o csa.o csaString.o kisen.o openingBook.o psn.o
+SEARCH_OBJS = killerMoveTable.o searchRecorder.o \
+	simpleHashTable.o  quiescenceSearch.o validMove.o timeControl.o \
+	analyzer/dotAnalyzer.o analyzer/tableAnalyzer.o analyzer/recordSet.o
+CHECKMATE_OBJS = dualCheckMateSearcher.o \
+	simpleCheckHashTable.o arrayCheckHashTable.o \
+	checkmateSearcher.o checkMateRecorder.o checkMove.o oracleDisprover.o \
+	checkHashRecord.o checkMoveGenerator.o oraclePool.o oracleProver.o \
+	proofDisProof.o dominanceTable.o checkMoveList.o \
+	checkTableAnalyzer.o limitToCheckCount.o checkStack.o sameBoardList.o \
+	treeWriter.o showAllTree.o treeTraverser.o recordSet.o \
+	h_estimator/attackStand.o h_estimator/slowEval.o \
+	h_estimator/weightedLiberty.o h_estimator/kingPosition.o \
+	h_estimator/discriminant.o h_estimator/ptypeO3x3.o 
+CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
+	capture.o escape.o promote.o addEffect.o ptypePosition.o \
+	probOfEachCategory.o mate.o defense.o probTable.o kingEscape.o \
+	pawn.o silver.o fullWidth.o ptypePtypeProbTable.o categoryUtil.o
+STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \
+	preconditioner.o matrixMultiplier.o sparseRegressionMultiplier.o \
+	twoDimensionalStatistics.o histogram.o ratio.o
+
+SRCS = $(patsubst %.o,%.cc,$(OBJS))
+DEPS = $(patsubst %.cc,.deps/%.d,$(SRCS))
+
+-include $(DEPS)
+
+phony-mkdir:
+	-mkdir effect_action move_generator move_classifier \
+	  search search/analyzer \
+	  checkmate checkmate/h_estimator \
+	  category stat record > /dev/null 2>&1 
+
+libosl.a : $(OBJS)
+	-mkdir .objs
+	(cd .objs; for o in $(OBJS); do \
+	  target=`echo $$o|sed -e 's/\//-/g'`; \
+	  if [ ! -f $$target ]; then \
+	    ln -s ../$$o $$target; \
+	  fi; \
+	done)
+	$(ARC) $@ .objs/*.o
+	-$(RANLIB) $@
+
+clean: 
+	-rm -f libosl.a $(OBJS)
+	-rm -rf .deps .objs
+distclean: clean 
+	rm -f *~
+

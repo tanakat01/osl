@@ -1,0 +1,119 @@
+OSL_HOME = ..
+-include $(OSL_HOME)/makefile.local
+-include makefile.local
+include $(OSL_HOME)/makefile.conf
+
+ifdef RELEASE
+else
+DEBUG = true
+endif
+
+LOADLIBES = -losl -lcppunit -lm 
+
+ifeq ($(CXX),icc)
+ifdef DEBUG
+PROF = -w1 -O0  -DDEBUG
+else
+PROF = -w1 -O2 -ipo_c -ipo_obj -unroll8 -DNDEBUG
+# -prof_use
+endif
+LDFLAGS +=  -L/opt/intel/compiler70/ia32/lib
+INCLUDES += -I /usr/local/include
+else
+ifdef DEBUG
+CXXOPTFLAGS ?=  -O0
+PROF = -pipe -Wall $(CPUOPTION) $(CXXOPTFLAGS) -g -DDEBUG 
+else
+CXXOPTFLAGS =  -O2 
+PROF = -pipe -Wall $(CPUOPTION) $(CXXOPTFLAGS) -fomit-frame-pointer -finline-limit=2000 -DNDEBUG
+endif
+ifdef MACOSX
+LDFLAGS +=  -L$(CXX_HOME)/lib
+else
+LDFLAGS +=  -L$(CXX_HOME)/lib -Wl,-rpath,$(CXX_HOME)/lib
+endif
+endif
+
+ifdef PROFILE
+CXXOPTFLAGS =  -O2 
+PROF = -Wall $(CXXOPTFLAGS) $(CPUOPTION) -finline-limit=1200 -DNDEBUG -pg
+endif
+CXXFLAGS =  $(PROF) $(INCLUDES)
+
+all : testBoard testSearch testAll testCategory
+
+BOARD_OBJS = boardTest.o ptypeTest.o \
+	moveSorterTest.o playerTest.o pieceTest.o \
+	pieceMaskTest.o \
+	kanjiPrintTest.o fixedCapacityVectorTest.o compositEvalTest.o  \
+	piecePairEvalTest.o \
+	evalTest.o pieceEval.t.o pawnMaskState.t.o bitXmaskTest.o hashTest.o \
+	directionTest.o effectTest.o fixedProbabilityMovesTest.o \
+	carray2dTest.o moveMapTest.o pieceStandTest.o \
+	boardBitMaskTest.o progress.t.o moveOrder.t.o \
+	ptypeListTest.o moveStackTest.o effectUtil.t.o moveSignatureTest.o \
+	liberty8Test.o pathEncoding.t.o moveLogProbVector.t.o \
+	repetitionCounter.t.o \
+	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
+	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
+	$(patsubst %.o,move_classifier/%.o,$(MOVE_CLASSIFIER_OBJS)) \
+	move_action/safeFilter.t.o
+RECORD_OBJS = csaTest.o recordTest.o kisenTest.o psn.t.o
+MOVE_GENERATOR_OBJS = allMovesTest.o addEffectTest.o captureTest.o \
+  escapeMovesTest.o promoteTest.o # addEffectWithoutEffectTest.o   
+MOVE_CLASSIFIER_OBJS = checkTest.o kingOpenMoveTest.o safeMoveTest.o \
+	pawnDropCheckmate.t.o
+SEARCH_OBJS = mtdfTest.o problems.o \
+	searchRecorderTest.o simpleHashTableTest.o \
+	mtdfSimpleHashTableTest.o mtdfIterativeDeepeningTest.o \
+	mtdfCaptureCheckIDTest.o mtdfdebug.o \
+	quiescenceSearch.t.o quiescenceRecord.t.o \
+	analyzer/dotAnalyzer.t.o 
+CHECKMATE_OBJS = dualCheckMateSearcherTest.o proofDisProofTest.o \
+	checkHashRecordTest.o oracleProverTest.o oracleDisproverTest.o \
+	arrayCheckHashTableTest.o checkMoveGenerator.t.o \
+	dominanceTable.t.o sameBoardList.t.o pawnCheckmateMoves.t.o \
+	checkmateSearcherTest.o checkmateSearcherArrayTable.t.o \
+	checkmateSearcherPlain.t.o checkmateSearcherDominanceTable.t.o
+# hashBoardEffectCheckmate.t.o
+CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
+	standardMoveGenerator.t.o
+
+# qualified objects
+Q_SEARCH_OBJS = $(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
+	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS))
+Q_CATEGORY_OBJS = $(patsubst %.o,category/%.o,$(CATEGORY_OBJS))
+
+OBJS = testAll.o $(BOARD_OBJS) $(Q_SEARCH_OBJS) $(Q_CATEGORY_OBJS)
+SRCS = $(patsubst %.o,%.cc,$(OBJS))
+
+mt%Test: mt%Test.o $(OSL_LIB_DIR)/libosl.a testOne.o search/mtdfdebug.o search/problems.o
+	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< search/mtdfdebug.o search/problems.o $(LDFLAGS) $(LOADLIBES) 
+%Test: %Test.o $(OSL_LIB_DIR)/libosl.a testOne.o
+	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< $(LDFLAGS) $(LOADLIBES) 
+%.t: %.t.o $(OSL_LIB_DIR)/libosl.a testOne.o
+	$(CXX) $(CXXFLAGS) -o $@ testOne.o $< $(LDFLAGS) $(LOADLIBES) 
+# make binary forcibly adding -O0 flags so that gdb can well trace the program
+mt%Test.gdb: mt%Test.o $(OSL_LIB_DIR)/libosl.a mtdfdebug.cc
+	$(CXX) $(CXXFLAGS) -o $@ -O0 testOne.cc mtdfdebug.cc $< $(LDFLAGS) $(LOADLIBES) 
+%Test.gdb: %Test.cc %Test.o $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(CXXFLAGS) -o $@ -O0 testOne.cc $< $(LDFLAGS) $(LOADLIBES) 
+%.t.gdb: %.t.cc %.t.o $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(CXXFLAGS) -o $@ -O0 testOne.cc $< $(LDFLAGS) $(LOADLIBES) 
+
+-include $(patsubst %.cc,.deps/%.d,$(SRCS))
+
+testAll: $(OBJS) $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(LDFLAGS) -o $@ $(OBJS) $(LOADLIBES) 
+testBoard: $(BOARD_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(LDFLAGS) -o $@ $(BOARD_OBJS) testAll.o  $(LOADLIBES) 
+testSearch: $(Q_SEARCH_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(LDFLAGS) -o $@ $(Q_SEARCH_OBJS) testAll.o $(LOADLIBES) 
+testCategory: $(Q_CATEGORY_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(LDFLAGS) -o $@ $(Q_CATEGORY_OBJS) testAll.o $(LOADLIBES) 
+
+clean: 
+	-rm -f core *.o $(OBJS) $(PROGNAME) nohup.out checkmate.log
+	-rm -rf .deps 
+distclean: clean 
+	rm -f *~

@@ -1,0 +1,64 @@
+#ifndef _NEARMASKE_H
+#define _NEARMASKE_H
+#include "osl/player.h"
+#include "osl/direction.h"
+#include "osl/piece.h"
+namespace osl{
+  /**
+   * board baseとpiece baseの2種類が考えられる
+   * 折衷案が良い？
+   * 10近傍について canMoveTo 10 ビット, canPutTo 10 ビット とってみる
+   * ptypeとoffsetに関して tableを作る
+   */
+  typedef unsigned int  NearMask;
+
+  inline unsigned int getNearMaskSpace(NearMask nearMask){
+    return nearMask>>16;
+  }
+
+  /**
+   * あるマスに,利きをつけようとする場合に, 10近傍の状態を返す
+   * @param P(template) - 攻撃側のプレイヤー
+   * @param Dir(template) - この向きの利きをつける場合のマス
+   * @param state - 盤面を表す
+   * @param target - 利きをつけられるマス
+   * @return 下位16ビット(中の10ビット)は空白または敵駒の時に1,それ以外で0
+   * 上位16ビット(中の10ビット) は空白の時に1, それ以外で0
+   */
+  template<typename State,Player P,Direction Dir>
+  inline NearMask getNearMaskDir(State const& state,Position target){
+    /** 攻撃する側のマス */
+    Position pos=target-DirectionPlayerTraits<Dir,P>::offset;
+    Piece p=state.getPieceAt(pos);
+    if(canMoveOn<P>(p)){
+      if(isEmpty(p)) return 0x10001<<static_cast<int>(Dir);
+      return 1<<static_cast<int>(Dir);
+    }
+    return 0;
+  }
+  template<typename State,Player P>
+  inline NearMask getNearMask(State const& state,Position target){
+    NearMask nearMask;
+    /**
+     * 10近傍の駒の状態をチェック
+     * NOTE: Stateがsignature effectの時には特殊化した高速バージョンを
+     * 作成すべし
+     */
+    nearMask=getNearMaskDir<State,P,U>(state,target);
+    nearMask|=getNearMaskDir<State,P,UL>(state,target);
+    nearMask|=getNearMaskDir<State,P,UR>(state,target);
+    nearMask|=getNearMaskDir<State,P,L>(state,target);
+    nearMask|=getNearMaskDir<State,P,R>(state,target);
+    nearMask|=getNearMaskDir<State,P,DL>(state,target);
+    nearMask|=getNearMaskDir<State,P,D>(state,target);
+    nearMask|=getNearMaskDir<State,P,DR>(state,target);
+    nearMask|=getNearMaskDir<State,P,UUL>(state,target);
+    nearMask|=getNearMaskDir<State,P,UUR>(state,target);
+    return nearMask;
+  }
+}
+#endif /* _NEARMASK_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

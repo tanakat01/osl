@@ -1,0 +1,106 @@
+/* quiescencestat.cc
+ */
+#include "osl/search/quiescenceSearch.h"
+#include "osl/search/simpleHashTable.h"
+#include "osl/search/analyzer/dotAnalyzer.h"
+#include "osl/hashEffectState.h"
+#include "osl/record/csaString.h"
+#include "osl/record/record.h"
+#include "osl/record/csa.h"
+#include "osl/perfmon.h"
+
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+
+#include <iostream>
+#include <fstream>
+
+using namespace osl;
+using namespace osl::search;
+
+void qsearch(const char *filename);
+
+void usage(const char *program_name)
+{
+  exit(1);
+}
+
+int depth = -4;
+int main(int argc, char **argv)
+{
+  const char *program_name = argv[0];
+  bool error_flag = false;
+
+  extern char *optarg;
+  extern int optind;
+  char c;
+  while ((c = getopt(argc, argv, "d:vh")) != EOF)
+  {
+    switch(c)
+    {
+    case 'd':	depth = atoi(optarg);
+      break;
+    default:	error_flag = true;
+    }
+  }
+  argc -= optind;
+  argv += optind;
+
+  if (error_flag || (argc < 1))
+    usage(program_name);
+
+  std::cerr << "using table record depth " << depth << "\n";
+  for (int i=0; i<argc; ++i)
+  {
+    qsearch(argv[i]);
+  }
+}
+
+size_t totalCycles=0;
+void qsearch(const char *filename)
+{
+  Record rec=CsaFile(filename).getRecord();
+  HashEffectState state(rec.getInitialState());
+  const vector<osl::Move> moves=rec.getMoves();
+
+  typedef QuiescenceSearch<HashEffectState,PieceEval> qsearch_t;
+
+  SimpleHashTable table(100000,depth,true);
+  SimpleHashTable nulltable(0,0,true);
+  qsearch_t qs(state, table);
+  qsearch_t qsnull(state, nulltable);
+  PieceEval ev(state);
+  size_t i=0;
+  while (true)
+  {
+    const Position lastTo = (i > 0) 
+      ? getTo(moves[i-1]) 
+      : state.getKingPosition(alt(state.getTurn()));
+    clock_start();
+    const int val = qs.search(state.getTurn(), ev, lastTo);
+    const int valnull = qsnull.search(state.getTurn(), ev, lastTo);
+    totalCycles += clock_stop();
+    if (i >= moves.size())
+      break;
+    if (valnull != val)
+    {
+      std::cerr << state << "\n";
+      std::cerr << ev.getVal() << " " << val << " " << valnull << "\n";
+      break;
+    }
+    const Move move = moves[i++];
+    ApplyMoveOfTurn::doMove(ev, state, move);
+    ApplyMoveOfTurn::doMove(state, move);
+  } 
+  std::cerr << totalCycles << " / " << i << " /2 " 
+	    << (double)totalCycles/i/2 << "\n";
+  std::ofstream os("quiescencestat.dot");
+  search::analyzer::DotAnalyzer analyzer(table, os);
+  analyzer.analyzeQuiescence(state.getHash());
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

@@ -1,0 +1,342 @@
+/* checkHashRecord.h
+ */
+#ifndef _CHECKHASHRECORD_H
+#define _CHECKHASHRECORD_H
+
+#include "osl/checkmate/proofDisProof.h"
+#include "osl/checkmate/checkMoveList.h"
+#include "osl/checkmate/checkAssert.h"
+#include "osl/checkmate/twinList.h"
+#include "osl/pieceStand.h"
+#include "osl/move.h"
+
+/** 定義すると局面の優越関係を記憶し，詰/不詰を伝播させる */
+#define CHECK_PROPAGATE_BY_DOMINANCE
+
+/**
+ * 内部ノードの再展開抑制のための大きめの閾値 (Kishimoto2003?)
+ */
+// #define CHECK_EXTRA_LIMIT
+
+/**
+ * サイクル対策 (Kishimoto2003)
+ */
+#define CHECK_DELAY_UPWARDS
+
+/**
+ * LoopDetection の伝播制限 (bug 45)
+ */
+// #define CHECK_ABSORB_LOOP
+
+namespace osl
+{
+  namespace checkmate
+  {
+    struct SameBoardList;
+    /** 
+     * 詰将棋でノードごとにテーブルに保持するデータ
+     */
+    struct CheckHashRecord
+    {
+      ProofDisProof proofDisProof;
+      /** 手番に*否定的*な結果が判明した指手の中で最も都合が良い結果.
+       * 但し， LoopDetection は除く
+       * TODO: メモリ節約: proof/disproof のどちらかは省略可
+       */
+      ProofDisProof bestResultInSolved;
+      /** 現在探索中のリスト */
+      CheckMoveList moves;
+      /** 詰の場合の詰ます手 finalByDominance の場合、別のノードの (solved)moves を指す場合がある*/
+      CheckMove *bestMove;
+      /** 親の一つ，合流の検出に使う */
+      CheckHashRecord *parent;	// root はまとめられているので注意
+      /** 優越関係で詰/不詰が分かった場合に記録 */
+      CheckHashRecord *finalByDominance;
+      /** 同じ盤面(持駒が違う)のリスト */
+      SameBoardList *sameBoards;
+      /** sameBoards のどれかが解けたので，simulation を試す価値がある */
+      CheckHashRecord *proofSimulation, *disproofSimulation;
+      /** LoopDetection 関係(シミュレーション候補) */
+      TwinList twins;
+      /** 現在の局面の持駒 */
+      PieceStand blackStand;
+      /** root からの最短パスの距離 */
+      signed short distance;
+      /** 現在対象とする指手の種類 */
+      MoveFilter filter;
+      // この辺のbool は後でbit field にすることを試す
+      /** 自身で合流の場合真 */
+      bool isConfluence;
+      /** 真なら sum の代わりにmax を取る (loop/dag 対策) */
+      bool useMaxInsteadOfSum;
+      /** 探索中に書き換えられる */
+      bool isVisited;
+      /** proofDisProof の初期値. 優越関係が見つかったら上書きされる */
+      static ProofDisProof initialProofDisProof() 
+      {
+	return makeProofDisProof(1,1);
+      }
+      CheckHashRecord() 
+	: proofDisProof(initialProofDisProof()), bestResultInSolved(BottomPdp), 
+	  bestMove(0), parent(0), finalByDominance(0), sameBoards(0),
+	  proofSimulation(0), disproofSimulation(0),
+	  distance(0), isConfluence(false),
+	  useMaxInsteadOfSum(false), isVisited(false)
+      {
+      }
+      ~CheckHashRecord();
+      bool hasBestMove() const { return bestMove; }
+      CheckMove* getBestMove()
+      {
+	check_assert(hasBestMove());
+	return bestMove;
+      }
+      const CheckMove* getBestMove() const
+      {
+	check_assert(hasBestMove());
+	return bestMove;
+      }
+      bool needMoveGeneration() const { return moves.empty(); }
+      unsigned int add(unsigned int a, unsigned int b)
+      {
+	const unsigned int result = (useMaxInsteadOfSum) ? std::max(a,b) : a+b;
+	check_assert(result >= a);
+	check_assert(result >= b);
+	return result;
+      }
+    private:
+      template <Player Attacker>
+      void propagateCheckMateRecursive();
+      template <Player Attacker>
+      void propagateNoCheckMateRecursive();
+    public:
+      /** 詰の時に proofDisProof を設定し，さらに優越関係がある局面に伝播 */
+      template <Player Attacker>
+      void propagateCheckMate(ProofDisProof pdp)
+      {
+	check_assert(getProof(pdp)==0);
+	proofDisProof = pdp;
+#ifdef CHECK_PROPAGATE_BY_DOMINANCE
+	if (sameBoards)
+	  propagateCheckMateRecursive<Attacker>();
+#endif
+      }
+      /** 不詰の時に proofDisProof を設定し，さらに優越関係がある局面に伝播 */
+      template <Player Attacker>
+      void propagateNoCheckMate(ProofDisProof pdp)
+      {
+	check_assert(getDisProof(pdp)==0);
+	check_assert(pdp != LoopDetection);
+	proofDisProof = pdp;
+#ifdef CHECK_PROPAGATE_BY_DOMINANCE
+	if (sameBoards)
+	  propagateNoCheckMateRecursive<Attacker>();
+#endif
+      }
+      void setProofDisProof(unsigned int proof, unsigned int disProof)
+      {
+	check_assert(proof && disProof);
+	proofDisProof = makeProofDisProof(proof, disProof);
+      }
+    public:
+      /** 親が等しいことを確認 */
+      void confirmParent(CheckHashRecord *parent, bool isAttackNode)
+      {
+	check_assert(this->parent && parent);
+	if (this->parent != parent)
+	{
+	  isConfluence = true;
+	  this->parent = parent;	// 上書き
+	  this->distance = std::min(parent->distance+1, (int)this->distance);
+	}
+      }
+      /**
+       * 攻撃側の moves を一通り眺め，各種(dis)proof number を集計し，最善の手を bestChild に保存する.
+       * 
+       * - NoEscape より CheckMate を選ぶ
+       * @return 反証されていない子供の proof number のだいたいの平均
+       * @param bestResultInSolved (bestChild==0) の時に，もっともましなpdp.
+       *  LoopDetection を含む
+       */
+      unsigned int selectBestAttackMove(const PathEncoding& path,
+					unsigned int& currentBestProofNumber,
+					unsigned int& currentSecondBestProofNumber,
+					unsigned int& currentDisProofNumber,
+					unsigned int& currentBestDisProofNumber,
+					ProofDisProof& bestResultInSolved,
+					CheckMove *&bestChild);
+      // TODO: かっこ悪いので何とかする
+      unsigned int selectBestAttackMoveMain(const PathEncoding& path,
+					    unsigned int& currentBestProofNumber,
+					    unsigned int& currentSecondBestProofNumber,
+					    unsigned int& currentDisProofNumber,
+					    unsigned int& currentBestDisProofNumber,
+					    ProofDisProof& bestResultInSolved,
+					    CheckMove *&bestChild);
+      /**
+       * 防御側の moves を一通り眺め，各種(dis)proof number を集計し，最善の手を bestChild に保存する.
+       * 
+       * finalでない時，proof number が同じならdisproof number が小さい方を選ぶ
+       * - CheckMate より NoEscape を選ぶ (打歩詰の可能性があるから)
+       * @param bestResultInSolved (bestChild==0) の時に，もっともましなpdp
+       * @return 証明されていない子供の disProof number のだいたいの平均
+       */
+      unsigned int selectBestDefenseMove(const PathEncoding& path,
+					 unsigned int& currentBestDisProofNumber,
+					 unsigned int& currentSecondBestDisProofNumber,
+					 unsigned int& currentProofNumber,
+					 unsigned int& currentBestProofNumber,
+					 ProofDisProof& bestResultInSolved,
+					 CheckMove *&bestChild);
+      /** @param dumpDepth 1 以上の時に bestMove を再帰的にdumpする. */
+      void dump(std::ostream& os, int dumpDepth) const; 
+      void dump(int dumpDepth=1) const; 
+
+      void updateBestResultInSolvedAttack(const ProofDisProof& pdp)
+      {
+	check_assert(isCheckmateFail(pdp));
+	check_assert(pdp!=LoopDetection);
+	bestResultInSolved = betterForAttack(bestResultInSolved, pdp);
+      }
+      void updateBestResultInSolvedDefense(const ProofDisProof& pdp)
+      {
+	check_assert(isCheckmateSuccess(pdp));
+	bestResultInSolved = betterForDefense(bestResultInSolved, pdp);
+      }
+      /**
+       * @param isAttack 攻方のノードかどうか
+       */
+      void addToSolved(CheckMove& move, const ProofDisProof& pdp,
+		       bool isAttack)
+      {
+	check_assert(std::find(moves.begin(), moves.end(), move) != moves.end());
+	check_assert(isFinal(pdp));
+	check_assert(isFinal(move.record->proofDisProof));
+	check_assert(pdp != LoopDetection);
+	if (isAttack)
+	  updateBestResultInSolvedAttack(pdp);
+	else
+	  updateBestResultInSolvedDefense(pdp);
+	move.flags = MoveFlags::Solved;
+      }
+      void addToSolvedInAttack(CheckMove& move, const ProofDisProof& pdp)
+      {
+	check_assert(getDisProof(pdp) == 0);
+	check_assert(pdp != LoopDetection);
+	addToSolved(move, pdp, true);
+      }
+      void addToSolvedInDefense(CheckMove& move, const ProofDisProof& pdp)
+      {
+	check_assert(getProof(pdp) == 0);
+	addToSolved(move, pdp, false);
+      }
+      void setLoopDetection(const PathEncoding& path, const CheckMove& move,
+			    const CheckHashRecord *loopTo)
+      {
+	check_assert(! isFinal(proofDisProof));
+	proofDisProof = CheckUnknown;
+	twins.addLoopDetection(path, move, loopTo);
+      }
+      template <Player Attacker>
+      void setLoopDetectionTryMerge(const PathEncoding& path, 
+				    CheckMove& move,
+				    const CheckHashRecord *loopTo)
+      {
+	check_assert(Attacker == alt(getPlayer(move.move)));
+#ifdef CHECK_ABSORB_LOOP
+	if (loopTo == this)
+	{
+	  check_assert(move.record);
+	  const ProofDisProof& pdp = move.record->bestResultInSolved;
+	  const ProofDisProof nocheck = betterForAttack(pdp, NoCheckMate);
+	  check_assert(getDisProof(nocheck) == 0);
+	  bestMove = &move;
+	  twins.clear();
+	  propagateNoCheckMate<Attacker>(nocheck);
+	  return;
+	}
+#endif
+	setLoopDetection(path, move, loopTo);
+      }
+      void setLoopDetection(const PathEncoding& path, 
+			    const CheckHashRecord *loopTo)
+      {
+	setLoopDetection(path, CheckMove(), loopTo);
+      }
+      template <Player Attacker>
+      void setLoopDetectionInAttack(const PathEncoding& path)
+      {
+#ifdef CHECK_ABSORB_LOOP
+	const CheckHashRecord *loopTo = 0;
+	for (CheckMoveList::iterator p=moves.begin(); p!=moves.end(); ++p)
+	{
+	  if (! filter.isTarget(p->flags))
+	    continue;
+	  check_assert(p->record);
+	  if (p->record->isVisited)
+	  {
+	    if (loopTo && (loopTo != p->record))
+	      goto multiple_loops;
+	    loopTo = p->record;
+	    continue;
+	  }
+	  const TwinEntry *curLoop = p->findLoop(path);
+	  check_assert(curLoop);
+	  if (curLoop->loopTo == this)
+	  {
+	    p->flags.set(MoveFlags::Solved);
+	    continue;
+	  }
+	  if ((curLoop->loopTo == 0)
+	      || (loopTo && (loopTo != curLoop->loopTo)))
+	    goto multiple_loops;
+	  loopTo = curLoop->loopTo;
+	}
+	if (loopTo == 0)
+	{
+	  twins.clear();
+	  const ProofDisProof nocheck
+	    = betterForAttack(bestResultInSolved, NoCheckMate);
+	  check_assert(getDisProof(nocheck) == 0);
+	  propagateNoCheckMate<Attacker>(nocheck);
+	  return;
+	}
+	setLoopDetection(path, CheckMove(), loopTo);
+	return;
+      multiple_loops:
+#endif
+	setLoopDetection(path, CheckMove(), 0);
+	return;
+      }
+      /**
+       * path で this に到達した時に LoopDetection ならば TwinEntryを返す
+       * TODO: 一手先の検索がほとんどなので，一手前のものを保存するのが良い?
+       */
+      const TwinEntry* findLoop(const PathEncoding& path) const
+      {
+	TwinList::const_iterator pos = twins.find(path);
+	if (pos != twins.end())
+	  return &*pos;
+	return 0;
+      }
+    };
+
+
+    inline const TwinEntry*
+    CheckMove::findLoop(const PathEncoding& path) const
+    {
+      check_assert(record);
+      PathEncoding newPath = path;
+      newPath.pushMove(move);
+      return record->findLoop(newPath);
+    }
+  } // namespace checkmate
+
+  using checkmate::CheckHashRecord;
+} // namespace osl
+
+#endif /* _CHECKHASHRECORD_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
