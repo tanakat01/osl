@@ -56,10 +56,10 @@ public:
     std::cerr << "p " << slow_proof << " " << proof << "\n";
     std::cerr << "d " << slow_disproof << " " << disproof << "\n";
 #endif
-    return ! ((slow_proof > 1)	// 1 だとテストにならないので．
-	      && (slow_disproof > 1)
-	      && (slow_proof    < (unsigned int)NearKing24::max)
-	      && (slow_disproof < (unsigned int)NearKing24::max));
+    return ! (((slow_proof > 1)	// 1 だとテストにならないので．
+	       && (slow_proof    < (unsigned int)NearKing24::max))
+	      || ((slow_disproof > 1)
+		  && (slow_disproof < (unsigned int)NearKing24::max)));
   }
   //
   void testAttackH();
