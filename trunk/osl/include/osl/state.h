@@ -65,9 +65,12 @@ namespace osl{
     void setPawn(Player pl,Position pos){
       setPos(pawnMask[playerToIndex(pl)],pos);
     }
-    PieceMask& getOnBoardMask(int index) {return onBoardMask[index];}
-    PieceMask& getOffBoardMask(int index) {return offBoardMask[index];}
-    PieceMask& getUsedMask() {return usedMask;}
+    PieceMask& getOnBoardMaskRef(int index) {return onBoardMask[index];}
+    PieceMask& getOffBoardMaskRef(int index) {return offBoardMask[index];}
+    PieceMask& getUsedMaskRef() {return usedMask;}
+    const PieceMask& getOnBoardMask(int index) const {return onBoardMask[index];}
+    const PieceMask& getOffBoardMask(int index) const {return offBoardMask[index];}
+    const PieceMask& getUsedMask() const {return usedMask;}
     void setPiece(Player player,Position pos,Ptype ptype);
     void setPieceAll(Player player);
     void setTurn(Player player);
@@ -76,7 +79,7 @@ namespace osl{
     
     void incCounter(){counter++;}
     // check
-    bool isConsistent(bool showError=true);
+    bool isConsistent(bool showError=true) const;
     // move methods
     void doSimpleMove(Position from, Position to, int promoteMask);
     void undoSimpleMove(Position from, Position to, int promoteMask);
@@ -222,7 +225,7 @@ namespace osl{
   // check
   
   template<typename Xmask>
-    inline bool SimpleState<Xmask>::isConsistent(bool showError){
+    inline bool SimpleState<Xmask>::isConsistent(bool showError) const{
     // board上の要素のconsistency
     for(int i=0;i<POSITION_SIZE;i++){
       Piece p0=getPieceAt(static_cast<Position>(i));
