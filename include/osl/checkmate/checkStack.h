@@ -31,7 +31,8 @@ namespace osl
     class CheckStack : public FixedCapacityVector<CheckStackEntry,512> 
     {
     public:
-      const_iterator *find();
+      ~CheckStack();
+      const_iterator find(const CheckHashRecord *record);
     };
 
     std::ostream& operator<<(std::ostream& os, const CheckStack& s);

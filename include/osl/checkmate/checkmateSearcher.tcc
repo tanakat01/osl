@@ -19,6 +19,8 @@
 #include <algorithm>
 
 
+// #define DISPROOF_SIMULATION
+
 /** root で未展開のままだったら打切る閾値 */
 #define ROOT_NOEXPAND_TOL 100u
 /** root で打切る証明数の閾値 */
@@ -197,7 +199,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 	return;
       record->proofSimulation = 0;
     }
-#if 0
+#ifdef DISPROOF_SIMULATION
     if (record->disproofSimulation)
     {
 #ifdef CHECKMATE_DEBUG
@@ -411,7 +413,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
 	return;
       record->proofSimulation = 0;
     }
-#if 0
+#ifdef DISPROOF_SIMULATION
     if (record->disproofSimulation)
     {
 #ifdef CHECKMATE_DEBUG
@@ -740,8 +742,8 @@ bool osl::checkmate::CheckmateSearcher<State,Table,HEstimator,CostEstimator>::
 proofBySimulation(const CheckHashRecord *record, const CheckMove& move)
 {
 #ifdef CHECKMATE_DEBUG
-  static stat::Ratio oracleFound("proofBySimulation:oracle found"), 
-    proven("proofBySimulation:proven");
+  static stat::Ratio oracleFound("nopromote proof:oracle found"), 
+    proven("nopromote proof:sim success");
 #endif
   CheckMoveList::const_iterator p=record->moves.begin();
   for (; p!=record->moves.end(); ++p)

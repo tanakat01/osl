@@ -16,6 +16,23 @@ CheckStackEntry(const CheckMove *nextMove,
 {
 }
 
+
+osl::checkmate::CheckStack::
+~CheckStack()
+{
+}
+
+osl::checkmate::CheckStack::const_iterator osl::checkmate::CheckStack::
+find(const CheckHashRecord *record)
+{
+  for (const_iterator p=begin(); p!=end(); ++p)
+  {
+    if (p->record == record)
+      return p;
+  }
+  return end();
+}
+
 std::ostream& osl::checkmate::
 operator<<(std::ostream& os, const CheckStack& s)
 {

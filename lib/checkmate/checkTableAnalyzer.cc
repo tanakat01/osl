@@ -262,6 +262,20 @@ namespace osl
 	  writer->writeln("finalByDominance");
 	return;
       }
+      if ((! isProof)
+	  && (record->proofDisProof == LoopDetection))
+      {
+	assert(record->bestMove);
+	assert(record->bestMove->record);
+	if (record->bestMove->record 
+	    || (checkAnalyzeStack.find(record->bestMove->record)
+		!= checkAnalyzeStack.end()))
+	{
+	  if (writer)
+	    writer->writeln("loop detection");
+	  return;
+	}
+      }
 #if 0
       if (writer)
 	writer->showRecord(record);

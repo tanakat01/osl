@@ -12,6 +12,8 @@
 #include "osl/move_action/safeFilter.h"
 #include "osl/moveVector.h"
 
+// TODO: 専用の move_action を作って高速化する
+
 template <osl::Player P>
 template <class State>
 void osl::checkmate::
