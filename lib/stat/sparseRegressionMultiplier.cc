@@ -61,6 +61,10 @@ computeXtY(DoubleReader& y, double *xty, double *diag_inv) const
     {
       const size_t p = indices[ip];
       const double vp = values[ip];
+#if 0
+      if (p >= dim())
+	std::cerr << p << " >= " << dim() << "\n";
+#endif
       assert(p < dim());
       xty[p] += vp * cur_y;
       diag_inv[p] += vp*vp;

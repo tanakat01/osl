@@ -215,17 +215,20 @@ searchAllMoves(const Policy& policy, MoveLogProb& bestMove)
        : 1);
 #else
   int checkMateMax = 1;
-  if (record && (curDepth() == 1) && (rootLimit >= 800))
-    checkMateMax = checkmate::limitToCheckCount(3500);
-  else if (record && (curDepth() == 2))
-    checkMateMax = 1000;
-  else if (record && (curDepth() == 3))
-    checkMateMax = 200;
-  else if ((curLimit > 0) 	// maybe negative here
-	   && (((rootLimit - curLimit) <= 600) || (curDepth() <= 5)))
+  if (rootLimit >= 800)
   {
-    assert(static_cast<unsigned int>(curLimit) < 4096);
-    checkMateMax = checkmate::limitToCheckCount(curLimit);
+    if (record && (curDepth() == 1))
+      checkMateMax = checkmate::limitToCheckCount(3500);
+    else if (record && (curDepth() == 2))
+      checkMateMax = 1000;
+    else if (record && (curDepth() == 3))
+      checkMateMax = 200;
+    else if ((curLimit > 0) 	// maybe negative here
+	     && (((rootLimit - curLimit) <= 600) || (curDepth() <= 5)))
+    {
+      assert(static_cast<unsigned int>(curLimit) < 4096);
+      checkMateMax = checkmate::limitToCheckCount(curLimit);
+    }
   }
 #endif
   bestMove = MoveLogProb();	// invalidate
