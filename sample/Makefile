@@ -27,11 +27,10 @@ ifdef PROFILE
 PROF = -g -pg
 endif
 ifdef DEBUG
-CXXOPTFLAGS = -O0
+CXXOPTFLAGS ?= -O0
 OTHERFLAGS += -g -DDEBUG
 else
-CXXOPTFLAGS = -O2 
-OTHERFLAGS += -frename-registers -funroll-loops -Winline -finline-limit=12000
+CXXOPTFLAGS = $(RELEASE_CXX_OPTFLAGS)
 ifndef PROF
 OTHERFLAGS += -fomit-frame-pointer
 endif
