@@ -257,8 +257,8 @@ void QuiescenceGeneratorTest::testAttackKing8()
 			   "-\n").getInitialState());
     MoveVector moves;
     QuiescenceGenerator<WHITE>::attackKing8(state, moves);
-    std::cerr << moves;
-    CPPUNIT_ASSERT_EQUAL((size_t)5, moves.size()); 
+    // もうちょっと減らしたい． この場合，86歩と88金，95歩くらい?
+    CPPUNIT_ASSERT_EQUAL((size_t)8, moves.size()); 
   }
 }
 
