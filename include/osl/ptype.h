@@ -520,7 +520,12 @@ namespace osl
   };
   
 #define NEW_PTYPEO(player,ptype) static_cast<PtypeO>(static_cast<int>(ptype)-(16&static_cast<int>(player)))
-  
+  inline unsigned int ptypeOIndex(PtypeO ptypeo)
+  {
+    const int result = ptypeo - PTYPEO_MIN;
+    assert(result >= 0);
+    return result;
+  }
   inline PtypeO newPtypeO(Player player,Ptype ptype)
   {
     return static_cast<PtypeO>(static_cast<int>(ptype)-(16&static_cast<int>(player)));

@@ -32,16 +32,16 @@ void ProgressTest::testConsistent()
   int max=100;
   if (isShortTest)
       max=10;
-  std::string fileName;
+  std::string filename;
   int i=0;
-  while((ifs >> fileName) && (++i<max)) 
+  while((ifs >> filename) && (++i<max)) 
   {
     if (! isShortTest)
-      std::cerr << fileName << " ";
-    std::string fullFileName = CSAFILES "/";
-    fullFileName += fileName;
+      std::cerr << filename << " ";
+    std::string full_filename = CSAFILES "/";
+    full_filename += filename;
 
-    Record rec=CsaFile(fullFileName).getRecord();
+    Record rec=CsaFile(full_filename).getRecord();
     PawnMaskState state(rec.getInitialState());
     const vector<osl::Move> moves=rec.getMoves();
     Progress incremental(state);

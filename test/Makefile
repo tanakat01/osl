@@ -35,7 +35,7 @@ update-lib:
 
 BOARD_OBJS = boardTest.o ptypeTest.o maskTest.o \
 	moveSorterTest.o playerTest.o pieceTest.o \
-	pieceMaskTest.o centering3x3.t.o \
+	pieceMaskTest.o centering3x3.t.o neighboring8.t.o \
 	kanjiPrintTest.o fixedCapacityVectorTest.o compositEvalTest.o  \
 	piecePairEvalTest.o \
 	evalTest.o pieceEval.t.o pawnMaskState.t.o bitXmaskTest.o hashTest.o \

@@ -111,7 +111,7 @@ void MtdfTest::testProblems3()
   recorder.setLogMargin(100);
   testProblems(recorder, problems1, numProblems1, 1500);
   recorder.setLogMargin(1500);
-  testProblems(recorder, problems3, numProblems3, 1500);
+  testProblems(recorder, problems3, numProblems3, 2000);
 }
 
 

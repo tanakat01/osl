@@ -189,7 +189,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 	// 相手から王手がかかっている
 	base_t::recorder.gotoCheckmateSearch(base_t::state, rootCheckmateLimit);
 	const bool lose = base_t::checkmateSearcher.template isLosingState<P>
-	  (rootCheckmateLimit, base_t::state, path, base_t::history.lastMove());
+	  (rootCheckmateLimit, base_t::state, path, record->oracle_age, base_t::history.lastMove());
 	base_t::recorder.backFromCheckmateSearch();
 	if (lose)
 	{

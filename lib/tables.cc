@@ -17,6 +17,7 @@ OSL_TRACE;
 #include "osl/moveSignature.h"
 
 #include "osl/centering3x3.h"
+#include "osl/neighboring8.h"
 
 
 namespace osl{
@@ -43,6 +44,7 @@ namespace osl{
   const PtypeProgressTable ptypeProgressTable;
 
   const Centering3x3::Table Centering3x3::table;
+  const Neighboring8::Table Neighboring8::table;
 }
 
 
