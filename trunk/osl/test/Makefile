@@ -37,7 +37,7 @@ CXXFLAGS =  $(PROF) $(INCLUDES)
 
 all : mytest
 
-OBJS = mytest.o boardTest.o ptypeTest.o playerTest.o pieceTest.o stateTest.o recordTest.o csaTest.o tmpTest.o directionTest.o makeAllMovesTest.o doAllMovesTest.o doAddEffectMovesTest.o effectTest.o hashTest.o
+OBJS = mytest.o boardTest.o ptypeTest.o playerTest.o pieceTest.o stateTest.o recordTest.o csaTest.o tmpTest.o directionTest.o makeAllMovesTest.o doAllMovesTest.o doAddEffectMovesTest.o effectTest.o hashTest.o evalTest.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
@@ -59,6 +59,10 @@ mytest: $(OBJS) $(OSL_LIB_DIR)/libosl.a
 
 stateTest: stateTest.o
 	$(CXX) $(CXXFLAGS) -DMAIN -o $@ stateTest.cc $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
+
+evalTest: evalTest.o
+	$(CXX) $(CXXFLAGS) -DMAIN -o $@ evalTest.cc $(L_FLAGS) $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a -lcppunit
+
 
 clean: 
 	rm -f core *.o $(PROGNAME) nohup.out
