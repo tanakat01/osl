@@ -4,6 +4,7 @@
 #include "osl/effectPass.h"
 #include "osl/numBitmapEffect.h"
 #include "osl/alwaysMoveAction.h"
+#include "osl/state.h"
 #include <iostream>
 #include <boost/static_assert.hpp>
 
@@ -80,6 +81,7 @@ namespace osl {
     friend bool operator==<>(const EffectState& st1,
 			     const EffectState& st2);
   public:
+    typedef EffectState<State,NumSimpleEffectTable<State> > state_t;
     typedef typename State::TrailPtr TrailPtr;
     TrailPtr getPtr() const{return getPtr();}
     void unwind(TrailPtr ptr){ unwind(ptr); }
@@ -92,31 +94,35 @@ namespace osl {
 #endif
     //
     // move methods
-    template <typename F,typename R>
-    R doUndoSimpleMove(Position from, Position to, int promoteMask,F func){
+    template <typename F>
+    void doUndoSimpleMove(Position from, Position to, int promoteMask,F func){
       doSimpleMove(from,to,promoteMask);
-      R ret=func(*this,to);
+      setTurn(alt(getTurn()));
+      func(*this,to);
+      setTurn(alt(getTurn()));
       undoSimpleMove(from,to,promoteMask);
-      return ret;
     }
-    template <typename F,typename R>
-    R doUndoPutMove(Position to, Ptype ptype,F func){
+    template <typename F>
+    void doUndoPutMove(Position to, Ptype ptype,F func){
       doPutMove(to,ptype);
-      R ret=func(*this,to);
+      setTurn(alt(getTurn()));
+      func(*this,to);
+      setTurn(alt(getTurn()));
       undoPutMove(to,ptype);
-      return ret;
     }
-    template <typename F,typename R>
-    R doUndoCaptureMove(Position from, Position to, Piece p1,int promoteMask,F func){
-      Ptype capturePtype=getPtype(getPieceAt(to));
+    template <typename F>
+    void doUndoCaptureMove(Position from, Position to, Piece p1,int promoteMask,F func){
+      Ptype capturePtype=getPtype(p1);
       doCaptureMove(from,to,p1,promoteMask);
-      R ret=func(*this,to);
+      setTurn(alt(getTurn()));
+      func(*this,to);
+      setTurn(alt(getTurn()));
       undoCaptureMove(from,to,capturePtype,promoteMask);
-      return ret;
     }
-    template <typename F,typename R>
-    R doUndoMove(Move move,F func){
-      return doUndoMoveFun(*this,move,func,Type2Type<R>());
+    /** */
+    template <typename F>
+    void doUndoMove(Move move,F func){
+      doUndoMoveFun<state_t,F>(*this,move,func);
     }
     // effect
     bool isConsistent(bool showError) const;

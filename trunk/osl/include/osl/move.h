@@ -20,6 +20,7 @@ namespace osl{
 enum Move{
   MOVE_MIN=0x8000000,
   MOVE_MAX=0x7ffffff,
+  MOVE_INVALID=0,
 };
 
 inline Move newMove(Position from, Position to, Ptype ptype,
