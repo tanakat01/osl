@@ -1,7 +1,7 @@
 /**
  * 以前，ゲーム情報学研究会で発表した例題を高速に実行できるかどうかのチェック
  * なお，以前は
- * maxLevel=3,moveCount=444378267,putCount=357602901,sec=11.630000,count/s=38209653.224420
+ * maxLevel=3,moveCount=444378267,dropCount=357602901,sec=11.630000,count/s=38209653.224420
  * という結果だった．
  */
 #include "osl/csaString.h"
@@ -20,13 +20,14 @@
 #endif
 #include "osl/applyMove.h"
 #include "osl/storeMoveAction.h"
+#include "osl/perfmon.h"
 #include <time.h>
 #include <sys/time.h>
 
 using namespace osl;
 
 int moveCount;
-int putCount;
+int dropCount;
 int maxLevel;
 
 int maxVal=0;
@@ -108,10 +109,10 @@ struct DirectCallAction{
       ApplyDoUndoCaptureMove<State>::template doUndoCaptureMove<next_t>
 	(state,from,to,p1,promoteMask(isPromote),caller);
   }
-  void receivePutMove(Position to,Ptype ptype,Player p){
+  void receiveDropMove(Position to,Ptype ptype,Player p){
     moveCount++;
     next_t  caller(state, level);
-    ApplyDoUndoPutMove<State>::template doUndoPutMove<next_t>(state,to,ptype,caller);
+    ApplyDoUndoDropMove<State>::template doUndoDropMove<next_t>(state,to,ptype,caller);
   }
 };
 
@@ -148,6 +149,9 @@ int main(int argc,char **argv){
       break;
     case 'm':	evalMoveMode=true;
       break;
+    default:
+      std::cerr << "unknown option\n";
+      return 1;
     }
   }
   BitSimpleState state=CsaString(
@@ -165,7 +169,8 @@ int main(int argc,char **argv){
 "+\n").getInitialState();
   maxLevel=level;
   moveCount=0;
-  putCount=0;
+  dropCount=0;
+  clock_start();
 #ifndef SIMPLE_STATE_ONLY
   if(evalMoveMode){
     std::cerr << evalMode << std::endl;
@@ -231,8 +236,10 @@ int main(int argc,char **argv){
   {
     nextMoves<BLACK,BitSimpleState,false>(state,0);
   }
+  clock_stop("total", moveCount+1);
   std::cerr << "maxLevel=" << maxLevel << ",moveCount=" << moveCount <<
-    ",putCount=" << putCount << std::endl;
+    ",dropCount=" << dropCount << std::endl;
+
 }
 // ;;; Local Variables:
 // ;;; mode:c++
