@@ -9,6 +9,7 @@
 #include "osl/move_generator/escape.h"
 #include "osl/move_generator/promote.h"
 #include "osl/move_generator/safeDropMajorPiece.h"
+#include "osl/move_generator/addEffect8.h"
 #include "osl/move_action/store.h"
 #include "osl/effect_util/additionalEffect.h"
 #include "osl/eval/pieceEval.h"
@@ -75,6 +76,7 @@ namespace osl
       template <Direction DIR>
       static void advanceBishop(const NumEffectState& state, 
 				const Position from, MoveVector& moves); 
+      static void attackKing8(const NumEffectState& state, MoveVector& moves); 
 
       struct CaptureGenerator
       {
@@ -219,10 +221,19 @@ check(const NumEffectState& state, MoveVector& moves)
 	+ (p->isDrop() ? 1 : 0);
       if (defense > offense)
 	continue;		// 乱暴な王手は指さない
-      if (defense && (defense == offense)
+      if ((defense == offense)
 	  && (unpromote(p->ptype()) != PAWN)
 	  && (! AdditionalEffect::hasEffect(state, to, P)))
 	continue;
+      if (p->ptype() != PAWN)
+      {
+	// 歩の前は読まない TODO: 桂馬だけ許す?
+	const Position front_position
+	  = to + DirectionPlayerTraits<U,P>::offset();
+	const Piece front_piece = state.getPieceAt(front_position);
+	if (front_piece.ptypeO() == newPtypeO(alt(P),PAWN))
+	  continue;
+      }
     }
     moves.push_back(*p);
   }
@@ -519,6 +530,53 @@ advanceBishop(const NumEffectState& state,
   }
 }
       
+template <osl::Player P>
+inline
+void osl::search::QuiescenceGenerator<P>::
+attackKing8(const NumEffectState& state, MoveVector& moves) 
+{
+  using namespace move_action;
+  MoveVector all_moves;
+  Store store(all_moves);
+  
+  move_generator::AddEffect8<P>::generate(state, store);
+  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
+       ++p)
+  {
+    // 取る手，成る手は重複
+    if (p->isPromote() || ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
+      continue;
+    const Position to = p->to();
+    const Ptype captured = p->capturePtype();
+    
+    if ((captured != PTYPE_EMPTY)
+	&& (eval::Ptype_Eval_Table.value(captured)
+	    >= eval::PtypeEvalTraits<KNIGHT>::val))
+      continue;
+
+    // TODO: open の場合の確認
+    if (p->ptype() != PAWN)
+    {
+      const int defense = state.countEffect(alt(P),to);
+      const int offense = state.countEffect(P,to) + (p->isDrop() ? 1 : 0);
+      if (defense > offense)
+	continue;
+      if (offense == 1)	// 歩のつきすてのみ許可
+	continue;
+      if ((defense == offense)
+	  && (unpromote(p->ptype()) != PAWN)
+	  && (! AdditionalEffect::hasEffect(state, to, P)))
+	continue;
+      // 歩の前は読まない TODO: 桂馬だけ許す?
+      const Position front_position
+	= to + DirectionPlayerTraits<U,P>::offset();
+      const Piece front_piece = state.getPieceAt(front_position);
+      if (front_piece.ptypeO() == newPtypeO(alt(P),PAWN))
+	continue;
+    }
+    moves.push_back(*p);
+  }
+}
 
 #endif /* QUIESCENCEGENERATOR_H */
 // ;;; Local Variables:

@@ -30,6 +30,14 @@ attackMajorPieceFirstSelection(const NumEffectState& state,
 	  && (unpromote(ptype) != PAWN)
 	  && (! AdditionalEffect::hasEffect(state, to, P)))
 	continue;
+      if (ptype != PAWN)
+      {
+	const Position front_position
+	  = to + DirectionPlayerTraits<U,P>::offset();
+	const Piece front_piece = state.getPieceAt(front_position);
+	if (front_piece.ptypeO() == newPtypeO(alt(P),PAWN))
+	  continue;
+      }
       if (p->isDrop() 
 	  && (eval::Ptype_Eval_Table.value(ptype) 
 	      > eval::PtypeEvalTraits<KNIGHT>::val))
