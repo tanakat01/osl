@@ -7,6 +7,7 @@
 #include "osl/doUndoMoveLock.h"
 #include "osl/doUndoMoveLock.tcc"
 #include "osl/applyMove.h"
+#include "osl/record/csa.h"
 #include <iostream>
 
 namespace osl 

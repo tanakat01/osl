@@ -3,7 +3,7 @@
 #include "osl/evalHashEffectState.h"
 #include "osl/record/record.h"
 #include "osl/record/csaString.h"
-#include "osl/record/csa.h"
+#include "osl/record/csaRecord.h"
 #include "doUndoMoveLockTest.h"
 
 #include <cppunit/TestCase.h>

@@ -1,7 +1,7 @@
 #include "recursiveDoUndoMove.h"
 #include "osl/simpleHashState.h"
 #include "osl/record/record.h"
-#include "osl/record/csa.h"
+#include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
 #include "osl/doUndoMoveLock.h"
 #include "osl/doUndoMoveLock.tcc"

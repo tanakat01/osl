@@ -59,10 +59,7 @@ namespace osl {
 	    1<=getY(pos) && getY(pos) <=9);
   }
 
-  inline bool isValid(const Position pos){
-    return isOffBoard(pos) ||
-      isOnBoard(pos);
-  }
+  bool isValid(const Position pos);
   
   inline int reverseY(int y){
     return 10-y;
@@ -295,9 +292,8 @@ namespace osl {
   inline int yForBlack<WHITE>(int y){return reverseY(y);}
 
   
-  std::ostream& operator<<(std::ostream&,const Offset);
-  std::ostream& operator<<(std::ostream&,const Position);
-  std::ostream& csaShow(std::ostream&,const Position);
+  std::ostream& operator<<(std::ostream&, Offset);
+  std::ostream& operator<<(std::ostream&, Position);
   
   //static const int BOARD_SIZE=0x100;
 }

@@ -40,6 +40,7 @@ void NtesukiTableTest::testAllocate()
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
 
   NtesukiRecord *record = table.allocate(k);
+  CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT_EQUAL(1u, table.size());
 }
 

@@ -2,6 +2,16 @@
 #include <iostream>
 #include <string>
 
+bool osl::isValid(Ptype ptype)
+{
+  return static_cast<int>(ptype)>=PTYPE_MIN 
+    && static_cast<int>(ptype)<=PTYPE_MAX;
+}
+
+bool osl::isValidPtypeO(int ptypeO)
+{
+  return (ptypeO >= PTYPEO_MIN) && (ptypeO <= PTYPEO_MAX);
+}
 
 std::istream& osl::operator>>(std::istream& is, osl::Ptype& ptype)
 {
@@ -50,10 +60,6 @@ std::ostream& osl::operator<<(std::ostream& os,const osl::Ptype ptype)
 {
     return os << ptypeTable.getName(ptype);
 }
-std::ostream& osl::csaShow(std::ostream& os,const osl::Ptype ptype)
-{
-  return os << ptypeTable.getCsaName(ptype);
-}
   
 std::ostream& osl::operator<<(std::ostream& os,const osl::PtypeO ptypeO)
 {
@@ -68,7 +74,7 @@ osl::PtypeTable::PtypeTable()
   init();
 }
 
-template<osl::Ptype T> inline
+template<osl::Ptype T>
 void osl::PtypeTable::initPtypeSub(Int2Type<true> isBasic)
 {
   initPtypeSub<T>(Int2Type<false>());
@@ -86,7 +92,7 @@ void osl::PtypeTable::initPtypeSub(Int2Type<true> isBasic)
   indexLimits[static_cast<int>(T)]=PtypeTraits<T>::indexLimit;
 }
 
-template<osl::Ptype T> inline
+template<osl::Ptype T>
 void osl::PtypeTable::initPtypeSub(Int2Type<false> isBasic)
 {
   names[static_cast<int>(T)]=PtypeTraits<T>::name();
@@ -95,7 +101,7 @@ void osl::PtypeTable::initPtypeSub(Int2Type<false> isBasic)
   betterToPromote[static_cast<int>(T)]=PtypeTraits<T>::betterToPromote;
 }
 
-template<osl::Ptype T> inline
+template<osl::Ptype T>
 void osl::PtypeTable::initPtype()
 {
   initPtypeSub<T>(Int2Type<PtypeTraits<T>::isBasic>());

@@ -20,10 +20,10 @@ namespace osl
       public:
 	ProofTreeDepth();
 	~ProofTreeDepth();
-	unsigned int depth(const CheckHashRecord *record, bool is_or_node) const;
+	int depth(const CheckHashRecord *record, bool is_or_node) const;
       private:
-	unsigned int orNode(const CheckHashRecord *record) const;
-	unsigned int andNode(const CheckHashRecord *record) const;
+	int orNode(const CheckHashRecord *record) const;
+	int andNode(const CheckHashRecord *record) const;
       };
     } // namespace analyzer
   } // namespace checkmate

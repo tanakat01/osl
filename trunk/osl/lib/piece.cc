@@ -30,32 +30,6 @@ std::ostream& operator<<(std::ostream& os,const Piece piece)
   return os;
 }
 
-std::ostream& csaShow(std::ostream& os, const Piece piece)
-{
-  if(isEdge(piece)){
-    return os << "   ";
-  }
-  else if(isEmpty(piece)){
-    return os << " * ";
-  }
-  os << getOwner(piece);
-#ifndef NDEBUG
-  if ((! isPiece(piece)) || (! isPiece(getPtype(piece))))
-    throw std::runtime_error("csaShow oops");
-  if (unpromote(getPtype(piece))!=numTable.getPtype(getNum(piece)))
-  {
-    std::cerr << piece << ",ptype=" << getPtype(piece) 
-	      << ",num=" << getNum(piece) << ",numtoPtype=" 
-	      << numTable.getPtype(getNum(piece))  
-	      << ",unpromote=" <<unpromote(getPtype(piece)) 
-	      << std::endl;
-    assert(0);
-  }
-#endif
-  return csaShow(os,getPtype(piece));
-}
-
-
 } // namespace osl
 
 template<osl::Ptype T>

@@ -31,7 +31,7 @@ void osl::PawnMaskState::initPawnMask(){
       if (isPawnMaskSet(player,getX(pos)))
       {
 	std::cerr << std::endl << *this << p << std::endl;
-	throw record::CsaIOError("2FU!");
+	throw CsaIOError("2FU!");
       }
       setPos(pawnMask[playerToIndex(player)],pos);
     }

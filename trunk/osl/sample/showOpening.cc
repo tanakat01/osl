@@ -1,5 +1,6 @@
 #include "osl/record/openingBook.h"
 #include "osl/record/psn.h"
+#include "osl/simpleState.h"
 
 #include <iostream>
 

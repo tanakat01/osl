@@ -32,17 +32,15 @@ namespace osl{
     DIRECTION_SIZE=18
   };
   
-  static bool inline isShort(Direction d){
+  inline bool isShort(Direction d){
     return d<LONG_UL;
   }
 
-  static bool inline isLong(Direction d){
+  inline bool isLong(Direction d){
     return d>=LONG_UL;
   }
 
-  static bool inline isValid(Direction d){
-    return DIRECTION_MIN<=d && d<=DIRECTION_MAX;
-  }
+  bool isValid(Direction d);
   
   inline Direction longToShort(Direction d){
     assert(isLong(d));
@@ -64,10 +62,10 @@ namespace osl{
   }
 
   template<Direction Dir>
-    struct DirectionTraitsGen;
+  struct DirectionTraitsGen;
   
   template<>
-    struct DirectionTraitsGen<UL>{
+  struct DirectionTraitsGen<UL>{
       //      static const Offset blackOffset=newOffset(1,-1);
       static const int blackDx=1;
       static const int blackDy=-1;

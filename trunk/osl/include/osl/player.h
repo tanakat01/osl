@@ -29,11 +29,9 @@ namespace osl{
   /**
    * cast等で作られたplayerが正しいかどうかを返す
    */
-  inline bool isValid(Player player){
-    return player==BLACK || player==WHITE; 
-  }
+  bool isValid(Player player);
     
-    template<Player P>
+  template<Player P>
   struct PlayerTraits;
   
   template<>

@@ -2,6 +2,7 @@
  */
 #include "osl/checkmate/checkStack.h"
 #include "osl/checkmate/checkHashRecord.h"
+#include "osl/record/csa.h"
 #include <iostream>
 
 osl::checkmate::CheckStackEntry::

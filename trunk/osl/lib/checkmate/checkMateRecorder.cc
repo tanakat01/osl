@@ -5,6 +5,7 @@
 #include "osl/checkmate/checkMoveList.h"
 #include "osl/checkmate/checkStack.h"
 #include "osl/simpleState.h"
+#include "osl/record/csa.h"
 #include <string>
 #include <iostream>
 #include <fstream>

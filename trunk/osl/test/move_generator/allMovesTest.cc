@@ -4,7 +4,7 @@
 #include "osl/simpleState.h"
 #include "osl/record/record.h"
 #include "osl/record/csaString.h"
-#include "osl/record/csa.h"
+#include "osl/record/csaRecord.h"
 #include "osl/move.h"
 #include "osl/moveVector.h"
 #include "osl/numEffectState.h"

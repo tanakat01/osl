@@ -2,7 +2,7 @@
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
 #include "osl/move_classifier/safeMove.h"
-#include "osl/record/csa.h"
+#include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
 #include "osl/moveVector.h"
 #include "osl/numEffectState.h"

@@ -5,6 +5,7 @@
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/corruptCheckTable.h"
 #include "osl/checkmate/pawnCheckmateMoves.h"
+#include "osl/record/csa.h"
 #include <iostream>
 
 osl::checkmate::analyzer::

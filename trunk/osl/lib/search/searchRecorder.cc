@@ -5,6 +5,7 @@
 #include "osl/evalTraits.h"
 #include "osl/pawnMaskState.h"
 #include "osl/search/realizationProbability.h"
+#include "osl/record/csa.h"
 #include <fstream>
 #include <iostream>
 #include <cassert>

@@ -4,6 +4,7 @@
 #include "osl/checkmate/analyzer/disproofTreeTraverser.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/corruptCheckTable.h"
+#include "osl/record/csa.h"
 #include <iostream>
 
 osl::checkmate::analyzer::

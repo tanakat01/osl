@@ -2,8 +2,7 @@
  */
 #include "osl/utility/pin.h"
 #include "osl/record/csaString.h"
-#include "osl/record/record.h"
-#include "osl/record/csa.h"
+#include "osl/record/csaRecord.h"
 #include "osl/perfmon.h"
 #include "osl/applyMove.h"
 

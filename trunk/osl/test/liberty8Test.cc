@@ -2,7 +2,7 @@
 #include "osl/simpleState.h"
 #include "osl/numEffectState.h"
 #include "osl/record/csaString.h"
-#include "osl/record/csa.h"
+#include "osl/record/csaRecord.h"
 #include <iostream>
 #include <fstream>
 #include <iomanip>

@@ -44,16 +44,12 @@ namespace osl
   
   std::istream& operator>>(std::istream& is, Ptype& ptype);
   std::ostream& operator<<(std::ostream& os,const Ptype ptype);
-  std::ostream& csaShow(std::ostream& os,const Ptype ptype);
   
   /**
    * int等からcastして作ったptypeが，正しい範囲に入っているかどうかのチェック
    */
-  inline bool isValid(Ptype ptype)
-  {
-    return static_cast<int>(ptype)>=PTYPE_MIN &&
-      static_cast<int>(ptype)<=PTYPE_MAX;
-  }
+  bool isValid(Ptype ptype);
+
   /**
    * ptypeが空白やEDGEでないかのチェック
    */
@@ -571,10 +567,7 @@ namespace osl
     PtypeO ret=static_cast<PtypeO>(static_cast<int>(ptypeO)+(promoteMask>>16)); 
     return ret;
   }
-  inline bool isValidPtypeO(int ptypeO)
-  {
-    return (ptypeO >= PTYPEO_MIN) && (ptypeO <= PTYPEO_MAX);
-  }
+  bool isValidPtypeO(int ptypeO);
   
   /**
    * EMPTY, EDGEではない

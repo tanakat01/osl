@@ -4,7 +4,7 @@
 #include "osl/progress.h"
 #include "osl/applyMove.h"
 #include "osl/pawnMaskState.h"
-#include "osl/record/csa.h"
+#include "osl/record/csaRecord.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

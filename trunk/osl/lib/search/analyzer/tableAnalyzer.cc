@@ -11,6 +11,7 @@
 #include "osl/evalCompareLarger.h"
 #include "osl/moveLogProb.h"
 #include "osl/doUndoMoveStack.h"
+#include "osl/record/csa.h"
 #include <iostream>
 #include <iomanip>
 #include <map>

@@ -79,7 +79,7 @@ int main()
     if (! std::getline(std::cin, line))
       break;
 
-    const Move op_move=record::csaStrToMove(line, state);
+    const Move op_move=record::csa::strToMove(line, state);
     if (! state.isValidMove(op_move))
       break;
     

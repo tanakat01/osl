@@ -2,9 +2,14 @@
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/stl/hash_map.h"
 #include "osl/pointerHash.h"
+#include <iostream>
 
+/**
+ * 深さを記憶するテーブル
+ * -1 は探索中
+ */
 struct osl::checkmate::analyzer::ProofTreeDepth::Table
-  : public osl::hash_map<const CheckHashRecord*, unsigned int>
+  : public osl::hash_map<const CheckHashRecord*, int>
 {
 };
 
@@ -19,7 +24,7 @@ ProofTreeDepth::~ProofTreeDepth()
 {
 }
 
-unsigned int osl::checkmate::analyzer::
+int osl::checkmate::analyzer::
 ProofTreeDepth::depth(const CheckHashRecord *record, bool is_or_node) const
 {
   assert(record);
@@ -27,51 +32,60 @@ ProofTreeDepth::depth(const CheckHashRecord *record, bool is_or_node) const
   return (is_or_node ? orNode(record) : andNode(record));
 }
 
-unsigned int osl::checkmate::analyzer::
+int osl::checkmate::analyzer::
 ProofTreeDepth::orNode(const CheckHashRecord *record) const
 {
   assert(record);
   assert(isCheckmateSuccess(record->proofDisProof));
-  if (record->finalByDominance)
-    return 0;
   const Table::const_iterator p = table->find(record);
   if (p != table->end())
     return p->second;
+  (*table)[record] = -1;
 
-  const CheckMoveList& l = record->moves;
+  const CheckMoveList& l = record->finalByDominance
+    ? record->finalByDominance->moves
+    : record->moves;
   for (CheckMoveList::const_iterator p=l.begin(); p!=l.end(); ++p)
   {
     if (! p->record)
       continue;
     if (! isCheckmateSuccess(p->record->proofDisProof))
       continue;
-    const unsigned int depth = andNode(p->record) + 1;
-    (*table)[record] = depth;
-    return depth;
+    const int depth = andNode(p->record);
+    if (depth >= 0)
+    {
+      (*table)[record] = depth+1;
+      return (*table)[record];
+    }
   }
   assert(l.empty());
+  (*table)[record] = 0;
   return 0;	// or node で指手がなくて詰 => 逃げてない
 }
 
-unsigned int osl::checkmate::analyzer::
+int osl::checkmate::analyzer::
 ProofTreeDepth::andNode(const CheckHashRecord *record) const
 {
   assert(record);
   assert(isCheckmateSuccess(record->proofDisProof));
-  if (record->finalByDominance)
-    return 0;
   const Table::const_iterator p = table->find(record);
   if (p != table->end())
     return p->second;
-  unsigned int result = 0;	// and node で指手がなくて詰 => 逃げられない
+  (*table)[record] = -1;
 
-  const CheckMoveList& l = record->moves;
+  int result = 0;	// and node で指手がなくて詰 => 逃げられない
+
+  const CheckMoveList& l = record->finalByDominance
+    ? record->finalByDominance->moves
+    : record->moves;
   for (CheckMoveList::const_iterator p=l.begin(); p!=l.end(); ++p)
   {
     if (! p->record)
       continue;
-    const unsigned int depth = orNode(p->record) + 1;
-    result = std::max(depth, result);
+    const int depth = orNode(p->record);
+    if (depth < 0)
+      return depth;		// loop found
+    result = std::max(depth+1, result);
   }
   
   (*table)[record] = result;

@@ -2,6 +2,7 @@
  */
 
 #include "osl/piecePairEval.h"
+#include "osl/record/csa.h"
 #include <boost/scoped_ptr.hpp>
 #include <iostream>
 #include <cstdlib>

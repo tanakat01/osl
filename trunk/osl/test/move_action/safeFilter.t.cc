@@ -5,7 +5,7 @@
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_generator/escape.h"
 #include "osl/record/csaString.h"
-#include "osl/record/csa.h"
+#include "osl/record/csaRecord.h"
 #include "osl/numEffectState.h"
 #include "osl/moveVector.h"
 

@@ -1,6 +1,10 @@
 #include "osl/direction.h"
 #include <iostream>
 
+bool osl::isValid(Direction d){
+  return DIRECTION_MIN<=d && d<=DIRECTION_MAX;
+}
+
 namespace osl{
 
   const CArray<Offset,DIRECTION_SIZE> DirectionTable::offsets = { {

@@ -10,7 +10,7 @@
 #include "osl/pieceEval.h"
 #include "osl/numEffectState.h"
 #include "osl/moveLogProb.h"
-#include "osl/record/csa.h"
+#include "osl/record/csaRecord.h"
 #include "osl/record/csaIOError.h"
 #include "osl/kanjiPrint.h"
 #include "osl/utility/legalMoves.h"
