@@ -61,7 +61,7 @@ getPiecePairData : getPiecePairData.o $(OSL_LIB_DIR)/libosl.a
 
 
 clean: 
-	rm -f core *.o $(PROGNAME) nohup.out
+	rm -f core *.o $(PROGNAME) nohup.out *~
 distclean: clean 
 	rm -f *~
 
