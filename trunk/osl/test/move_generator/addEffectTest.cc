@@ -32,17 +32,22 @@ typedef osl::BoardEffectState test_state_t;
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
-class AddEffectTest : public CppUnit::TestFixture {
-  CPPUNIT_TEST_SUITE( AddEffectTest );
-  CPPUNIT_TEST( testMove );
-  CPPUNIT_TEST( testDrop );
-  CPPUNIT_TEST( testOpen );
-  CPPUNIT_TEST( testMoveMember );
+class AddEffectTest : public CppUnit::TestFixture 
+{
+  CPPUNIT_TEST_SUITE(AddEffectTest);
+  CPPUNIT_TEST(testShort);
+#if 0
+  CPPUNIT_TEST(testMove);
+  CPPUNIT_TEST(testDrop);
+  CPPUNIT_TEST(testOpen);
+  CPPUNIT_TEST(testMoveMember);
+#endif
   CPPUNIT_TEST_SUITE_END();
 private:
   osl::SimpleState state;
 public:
   AddEffectTest();
+  void testShort();
   void testMove();
   void testDrop();
   void testOpen();
