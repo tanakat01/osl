@@ -242,7 +242,6 @@ void OracleDisproverTest::testAdjustAttack()
     "+\n").getInitialState();
   HashEffectState hState4(state4);
 
-    CheckMateRecorder::DepthTracer::maxVerboseLogDepth = 20;
   const bool result4 = 
     disprover.proofNoCheckmate<BLACK>(hState4, path, oracle);
   CPPUNIT_ASSERT_EQUAL(true, result4);

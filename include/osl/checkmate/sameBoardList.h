@@ -57,7 +57,6 @@ namespace osl
 	return 0; 
       }
 
-      template <bool CheckPropagateByDominance>
       static 
       void setMoreProvable(unsigned int& proofLL, unsigned int& disProofUL,
 			   CheckHashRecord *& finalByDominance, 
@@ -97,7 +96,6 @@ namespace osl
 	    proofSimulation = &record;
 	}
       }
-      template <bool CheckPropagateByDominance>
       static
       void setLessProvable(unsigned int& proofUL, unsigned int& disProofLL, 
 			   CheckHashRecord *& finalByDominance,
@@ -137,7 +135,7 @@ namespace osl
 	}
       }
 
-      template <Player Attacker, bool CheckPropagateByDominance>
+      template <Player Attacker>
       CheckHashRecord *allocate(const PieceStand& blackStand,
 				const PathEncoding& path,
 				size_t& counter)
@@ -166,15 +164,14 @@ namespace osl
 	      ineffectiveDropLoop = true;
 	      continue;
 	    }
-	    setMoreProvable<CheckPropagateByDominance>
-	      (proofLL, disProofUL, finalByDominance, 
-	       proofSimulation, disproofSimulation, *p);
+	    setMoreProvable(proofLL, disProofUL, finalByDominance, 
+			    proofSimulation, disproofSimulation, *p);
 	  }
 	  else if ((! p->isVisited)
 		   && (blackStand.template hasMoreThan<Attacker>(p->blackStand)))
 	  {
-	    setLessProvable<CheckPropagateByDominance>
-	      (proofUL, disProofLL, finalByDominance, disproofSimulation, *p);
+	    setLessProvable(proofUL, disProofLL, finalByDominance, 
+			    disproofSimulation, *p);
 	  }
 	}
 	if (result)
@@ -189,9 +186,7 @@ namespace osl
 	  colleagues.push_front(CheckHashRecord());
 	  result = &colleagues.front();
 	  result->blackStand = blackStand;
-#ifdef CHECK_PROPAGATE_BY_DOMINANCE
 	  result->sameBoards = this;
-#endif
 	}
 	if (proofUL == 0)
 	{
@@ -256,7 +251,6 @@ namespace osl
 	return 0;
       }
     };
-
   } // namespace checkmate
 } // namespace osl
 
