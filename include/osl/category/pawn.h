@@ -64,6 +64,40 @@ namespace osl
 	  && env.state->getPieceAt(Board_Table.nextPosition(move.player(), move.to(), U)).ptype()
 	  == PAWN;
       }
+      static void generate(const CategoryEnv& env, MoveVector& moves)
+      {
+	if (env.limit < 1000)
+	  return;
+
+	for (int i = PtypeTraits<PAWN>::indexMin;
+	     i < PtypeTraits<PAWN>::indexLimit;
+	     i++)
+	{
+	  const Player player = env.state->getTurn();
+	  const Piece p = env.state->getPieceOf(i);
+	  const bool hasPawn = env.state->hasPieceOnStand(player, PAWN);
+	  if (p.isOnBoard() && p.ptype() == PAWN
+	      && p.owner() == alt(player))
+	  {
+	    const Position middle = Board_Table.nextPosition(player, p.position(), D);
+	    const Position origin = (Board_Table.nextPosition(player, middle, D));
+	    if (!env.state->getPieceAt(middle).isEmpty())
+	      continue;
+
+	    const Piece candidate = env.state->getPieceAt(origin);
+	    if (candidate.ptype() == PAWN // 二歩があるのでこれは自分の所有
+		&& !middle.canPromote(player)) // 成れるのは別カテゴリー 
+	    {
+	      moves.push_back(Move(origin, middle, PAWN, PTYPE_EMPTY,
+				   false, player));
+	    }
+	    else if (hasPawn && !env.state->isPawnMaskSet(player, middle.x()))
+	    {
+	      moves.push_back(Move(middle, PAWN, player));
+	    }
+	  }
+	}
+      }
     };
 
     /**
