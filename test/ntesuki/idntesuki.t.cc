@@ -5,6 +5,7 @@
 #include "osl/record/csaString.h"
 #include "osl/utility/legalMoves.h"
 #include "osl/utility/noMoves.h"
+#include "osl/move_generator/escape.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -17,12 +18,14 @@ class idNtesukiTest : public CppUnit::TestFixture {
   CPPUNIT_TEST(test0tesuki);
   CPPUNIT_TEST(test1tesuki);
   CPPUNIT_TEST(test3tesuki);
+  CPPUNIT_TEST(test2tesukiWithEscape);
 
   CPPUNIT_TEST_SUITE_END();
 public:
   void test0tesuki();
   void test1tesuki();
   void test3tesuki();
+  void test2tesukiWithEscape();
 };
 CPPUNIT_TEST_SUITE_REGISTRATION(idNtesukiTest);
 
@@ -90,6 +93,30 @@ void idNtesukiTest::test3tesuki()
     "+\n").getInitialState();
   HashEffectState hState(state);
   NtesukiSearcher<HashEffectState, utility::LegalMoves, utility::NoMoves> searcher (limit, !isShortTest);
+
+  const int ntesuki_num = searcher.search<BLACK> (hState);
+  CPPUNIT_ASSERT_EQUAL(ntesuki_num, 3);
+}
+
+void idNtesukiTest::test2tesukiWithEscape()
+{
+  SimpleState state=CsaString(
+"P1-KY-KE-GI-KI-OU * -GI-KE-KY\n"
+"P2 *  *  *  *  *  * -KI-KA * \n"
+"P3-FU * -FU-FU-FU-FU *  * -FU\n"
+"P4 *  *  *  *  *  * -FU+HI * \n"
+"P5 *  *  *  *  *  *  *  *  * \n"
+"P6 * -HI+FU *  *  *  *  *  * \n"
+"P7+FU *  * +FU+FU+FU+FU * +FU\n"
+"P8 * +KA+KI *  *  *  *  *  * \n"
+"P9+KY+KE+GI * +OU+KI+GI+KE+KY\n"
+"P-00FU00FU\n"
+"P+00FU00FU\n"
+"+\n").getInitialState();
+  HashEffectState hState(state);
+  NtesukiSearcher<HashEffectState,
+    utility::LegalMoves,
+    GenerateEscapeKing> searcher (limit, !isShortTest);
 
   const int ntesuki_num = searcher.search<BLACK> (hState);
   CPPUNIT_ASSERT_EQUAL(ntesuki_num, 3);
