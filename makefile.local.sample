@@ -1,5 +1,5 @@
 # opteron (64bit linux) мя
-CXXOPTFLAGS = -O2 
+CXXOPTFLAGS += -O2 
 CPUOPTION = -march=k8 
 CXX_HOME = /usr/local
 LDFLAGS += -L/usr/local/lib64 -Wl,-rpath,/usr/local/lib64
@@ -9,7 +9,7 @@ GXX = /usr/local/gcc-3.4/bin/g++
 CXX = /usr/local/gcc-3.4/bin/g++
 CXX_HOME = /usr/local/gcc-3.4
 CPUOPTION = -march=athlon-xp
-CXXOPTFLAGS = -O2
+CXXOPTFLAGS += -O2
 USE_GPL_POOL_ALLOCATOR = 1
 
 # icc мя
