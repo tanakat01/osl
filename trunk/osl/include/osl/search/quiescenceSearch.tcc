@@ -32,7 +32,7 @@ namespace osl
       void operator()(Position lastTo)
       {
 	result = (*searcher).template search<PlayerTraits<P>::opponent>
-	  (beta, alpha, depth+1, ev, lastTo);
+	  (beta, alpha, depth-1, ev, lastTo);
       }
     };
 
@@ -107,7 +107,8 @@ template <class State, class EvalT>
 template <osl::Player P, bool allowCut> 
 inline
 bool osl::search::QuiescenceSearch<State,EvalT>::
-examineMoves(int& curVal, const MoveVector& moves, int& alpha, int beta, int depth, eval_t ev)
+examineMoves(int& curVal, const MoveVector& moves, int& alpha, int beta, 
+	     int depth, eval_t ev)
 {
   assert(EvalTraits<P>::notLessThan(alpha, curVal));
   const Player Opponent = PlayerTraits<P>::opponent;
@@ -192,7 +193,7 @@ search(int alpha, int beta, int depth, eval_t ev, Position lastTo)
 
   // 王手でなければパスを認めるので最初に getVal() する
   int curVal = ev.getVal();
-  if (depth >= maxDepth)
+  if (depth <= 0)
     return curVal;
   alpha = EvalTraits<P>::max(alpha, curVal);
   if (EvalTraits<P>::notLessThan(alpha, beta))

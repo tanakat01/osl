@@ -3,7 +3,9 @@
 #ifndef _QUIESCENCERECORD_H
 #define _QUIESCENCERECORD_H
 
-#include "osl/moveVector.h"
+#include "osl/ptype.h"
+#include "osl/move.h"
+#include "osl/stl/vector.h"
 namespace osl
 {
   namespace search
@@ -22,6 +24,10 @@ namespace osl
       {
 	data |= (1u << ptype);
       }
+      void clear() 
+      {
+	data = 0;
+      }
     };
       
     /**
@@ -29,10 +35,21 @@ namespace osl
      */
     struct QuiescenceRecord
     {
+      vector<Move> captures;
       QuiescenceFlags flags;
-      MoveVector captures;
       int upperDepth, lowerDepth;
       int upperBound, lowerBound;
+      QuiescenceRecord () : upperDepth(-1), lowerDepth(-1)
+      {
+	captures.reserve(8);
+      }
+      void clear()
+      {
+	captures.clear();
+	flags.clear();
+	upperDepth = -1;
+	lowerDepth = -1;
+      }
     };
     
   } // namespace search

@@ -9,8 +9,10 @@
 namespace osl
 {
   class MoveVector;
+  class HashKey;
   namespace search
   {
+    class SimpleHashTable;
     /**
      * 取り合い探索
      *
@@ -26,21 +28,21 @@ namespace osl
     {
       typedef SearchEvalBase<EvalT> base_t;
       State& state;
+      SimpleHashTable& table;
     public:
-      static const int maxDepth = 7;
+      static const int maxDepth = 9;
       typedef typename base_t::eval_t eval_t;
       using base_t::isWinValue;
     
-      explicit QuiescenceSearch(State& s) : state(s)
+      QuiescenceSearch(State& s, SimpleHashTable& t) : state(s), table(t)
       {
       }
       template <Player P>
       int search(eval_t ev, Position lastTo)
       {
-	// assert(state.getTurn() == P);
-	// nullMove cutを考慮したassert?
 	assert(getOwner(state.getPieceOnBoard(lastTo)) == alt(P));
-	return search<P>(base_t::winValue(alt(P)), base_t::winValue(P), 0, ev, lastTo);
+	return search<P>(base_t::winValue(alt(P)), base_t::winValue(P), 
+			 maxDepth, ev, lastTo);
       }
       int search(Player P, eval_t ev, Position lastTo)
       {
@@ -57,15 +59,18 @@ namespace osl
 	  (base_t::winValue(P), 
 	   window.beta()+base_t::delta(P)
 	   +eval_t::getCaptureVal(newPtypeO(alt(P),PAWN)));
-	return search<P>(base_t::winValue(alt(P)), beta, 0, ev, lastTo);
+	return search<P>(base_t::winValue(alt(P)), beta, maxDepth, ev, lastTo);
       }
       template <Player P>
       int search(const AlphaBetaWindow& window, eval_t ev, Position lastTo)
       {
-	return search<P>(window.alpha(), window.beta(), 0, ev, lastTo);
+	return search<P>(window.alpha(), window.beta(), maxDepth, ev, lastTo);
       }
       template <Player P>
       int search(int alpha, int beta, int depth, eval_t ev, Position lastTo);
+      template <Player P>
+      int search(const HashKey& key,
+		 int alpha, int beta, int depth, eval_t ev, Position lastTo);
 
       /**
        * @return cut できるか
