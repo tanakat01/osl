@@ -196,8 +196,8 @@ void PtypeTest::testTable(){
   CPPUNIT_ASSERT_EQUAL( PtypeFuns<PAWN>::indexMask,(mask_int_t)0x3ffffu);
   CPPUNIT_ASSERT_EQUAL( PtypeFuns<ROOK>::indexMask,(mask_int_t)0xc0u);
 #endif
-  CPPUNIT_ASSERT_EQUAL( (mask_int_t)Ptype_Table.getMaskLow(PAWN),0x3ffffu);
-  CPPUNIT_ASSERT_EQUAL( (mask_int_t)Ptype_Table.getMaskLow(ROOK),0xc0u);
+  CPPUNIT_ASSERT_EQUAL(Ptype_Table.getMaskLow(PAWN),mask_t::makeDirect(0x3ffffu));
+  CPPUNIT_ASSERT_EQUAL(Ptype_Table.getMaskLow(ROOK),mask_t::makeDirect(0xc0u));
 #endif
  {
    int dx= -1, dy=8;

@@ -88,10 +88,10 @@ namespace osl {
       // TODO: 多分このコードで64bit 環境と共通にできると思うんだけど
       // 締切まではそのままに
       PieceMask bigPieceMask;
-      bigPieceMask.setNum(PtypeTraits<ROOK>::indexMin);
-      bigPieceMask.setNum(PtypeTraits<ROOK>::indexMin + 1);
-      bigPieceMask.setNum(PtypeTraits<BISHOP>::indexMin);
-      bigPieceMask.setNum(PtypeTraits<BISHOP>::indexMin + 1);
+      bigPieceMask.set(PtypeTraits<ROOK>::indexMin);
+      bigPieceMask.set(PtypeTraits<ROOK>::indexMin + 1);
+      bigPieceMask.set(PtypeTraits<BISHOP>::indexMin);
+      bigPieceMask.set(PtypeTraits<BISHOP>::indexMin + 1);
       const PieceMask pieceMask = (state.getOnBoardMask (player)
 				   & state.getEffect (pos)
 				   & bigPieceMask);
