@@ -45,7 +45,7 @@ namespace osl
 #if 0
     std::cerr << *depth << ", " << *cur << std::endl;
 #endif
-    CPPUNIT_ASSERT(state.isConsistent(true) || (assert(0),0));
+    CPPUNIT_ASSERT(state.isConsistent(true));
     CPPUNIT_ASSERT(state == backupState);
   }
 
