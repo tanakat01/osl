@@ -31,16 +31,16 @@ void checkHashRecordTest::testTwins()
   PathEncoding pathAfter = pathBefore;
   pathAfter.pushMove(move.move);
 
-  CPPUNIT_ASSERT(! record.isLoopDetection(pathBefore));
-  CPPUNIT_ASSERT(! record.isLoopDetection(pathAfter));
-  CPPUNIT_ASSERT(! move.isLoopDetection(pathBefore));
-  // CPPUNIT_ASSERT(! move.isLoopDetection(pathAfter)); // 手番エラー
+  CPPUNIT_ASSERT(! record.findLoop(pathBefore));
+  CPPUNIT_ASSERT(! record.findLoop(pathAfter));
+  CPPUNIT_ASSERT(! move.findLoop(pathBefore));
+  // CPPUNIT_ASSERT(! move.findLoop(pathAfter)); // 手番エラー
 
-  record.setLoopDetection(pathAfter);
-  // CPPUNIT_ASSERT(! record.isLoopDetection(pathBefore));
-  CPPUNIT_ASSERT(record.isLoopDetection(pathAfter));
-  CPPUNIT_ASSERT(move.isLoopDetection(pathBefore));
-  // CPPUNIT_ASSERT(! move.isLoopDetection(pathAfter));
+  record.setLoopDetection(pathAfter, 0);
+  // CPPUNIT_ASSERT(! record.findLoop(pathBefore));
+  CPPUNIT_ASSERT(record.findLoop(pathAfter));
+  CPPUNIT_ASSERT(move.findLoop(pathBefore));
+  // CPPUNIT_ASSERT(! move.findLoop(pathAfter));
 }
 
 void checkHashRecordTest::testSize()

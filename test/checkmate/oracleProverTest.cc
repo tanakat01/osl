@@ -56,21 +56,23 @@ static bool isCheckMate(const char *org, const char *similar)
   const CheckHashRecord *record = table.find(hState.getHash());
   CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT(isCheckmateSuccess(record->proofDisProof));
-#if 0
-  {
-    CheckTableAnalyzer analyzer;
-    std::ofstream os("oracleProverTest.log");
-    analyzer.showProofTree(record,true,os);
-  }
-#endif  
 
   SimpleState state2=CsaString(similar).getInitialState();
   HashEffectState hState2(state2);
-  // CheckMateRecorder::DepthTracer::maxVerboseLogDepth = 20;
   OracleProver<HashEffectState,CheckHashTable> prover(table);
   Move bestMove;
   const bool result = prover.proofWin(hState2, path, record, bestMove);
-  // CheckMateRecorder::DepthTracer::maxVerboseLogDepth = 1;
+  if (! result)
+  {
+    CheckTableAnalyzer analyzer;
+    std::ofstream os("oracleProverTest.log");
+    analyzer.showProofTree(record,path,true,os);
+
+    CheckMateRecorder::DepthTracer::maxVerboseLogDepth = 20;
+    prover.proofWin(hState2, path, record, bestMove);
+    CheckMateRecorder::DepthTracer::maxVerboseLogDepth = 1;
+  }
+
   return result;
 }
 
@@ -169,8 +171,8 @@ void OracleProverTest::testCheckLong()
 		   "P3+GI-FU-FU *  *  *  *  * -FU\n"
 		   "P4-FU * -KE *  * -FU-FU-FU * \n"
 		   "P5 *  * +KA *  *  *  *  *  * \n"
-		   "P6 * +FU *  * -FU *  *  *  * \n"
-		   "P7 *  * +KE+FU * +KA-OU * +FU\n"
+		   "P6 *  *  *  * -FU *  *  *  * \n"
+		   "P7+FU * +KE+FU * +KA-OU * +FU\n"
 		   "P8 *  * +OU+GI-NG *  *  *  * \n"
 		   "P9 *  * +KI *  * +KY *  * +KY\n"
 		   "P-00FU00FU00FU00FU00FU00FU00KE00KI00KY00HI\n"

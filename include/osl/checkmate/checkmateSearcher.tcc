@@ -184,17 +184,22 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
   check_assert(disProofLimit < DISPROOF_LIMIT);
   check_assert(record && parent && record->parent);
   check_assert(! record->isVisited);
-  check_assert(! record->isLoopDetection(path));
+  check_assert(! record->findLoop(path));
   check_assert(! isFinal(record->proofDisProof));
   check_assert((getProof(record->proofDisProof) < proofLimit));
   check_assert((getDisProof(record->proofDisProof) < disProofLimit));
   record->confirmParent(parent, true);
-  if (record->sameBoards && (*record->sameBoards).template
-      findIneffectiveDropLoop<P>(state->getHash().blackStand()))
+  if (record->sameBoards)
   {
-    record->setLoopDetection(path);
-    CheckMateRecorder::setLeaveReason("loop confirmation (drop)");
-    return;
+    const CheckHashRecord *loop = 
+      (*record->sameBoards).template
+      findIneffectiveDropLoop<P>(state->getHash().blackStand());
+    if (loop)
+    {
+      record->setLoopDetection(path, loop);
+      CheckMateRecorder::setLeaveReason("loop confirmation (drop)");
+      return;
+    }
   }
   if (record->needMoveGeneration()) // 初めて訪れる局面
   {
@@ -214,9 +219,9 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     Move checkMove;
     prover.template proofWin<P>(*state, path, oracle, checkMove);
 #ifdef CHECKMATE_DEBUG
-    ratio.add(isFinal(record->proofDisProof)|| record->isLoopDetection(path));
+    ratio.add(isFinal(record->proofDisProof)|| record->findLoop(path));
 #endif      
-    if (isFinal(record->proofDisProof) || record->isLoopDetection(path))
+    if (isFinal(record->proofDisProof) || record->findLoop(path))
       return;
     record->proofSimulation = 0;
   }
@@ -233,9 +238,9 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
     disprover_t disprover(table);
     disprover.proofNoCheckmate(*state, path, oracle);
 #ifdef CHECKMATE_DEBUG
-    ratio.add(isFinal(record->proofDisProof) || record->isLoopDetection(path));
+    ratio.add(isFinal(record->proofDisProof) || record->findLoop(path));
 #endif      
-    if (isFinal(record->proofDisProof) || record->isLoopDetection(path))
+    if (isFinal(record->proofDisProof) || record->findLoop(path))
       return;
     record->disproofSimulation = 0;
   }
@@ -250,7 +255,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 	 p!=record->twins.end(); ++p)
     {
 #    ifdef CHECKMATE_DEBUG
-      ratio.add(isFinal(record->proofDisProof)|| record->isLoopDetection(path));
+      ratio.add(isFinal(record->proofDisProof)|| record->findLoop(path));
 #    endif      
       DisproofOracleAttack<P> oracle(record, p->path);
       assert(oracle.isValid());
@@ -258,9 +263,9 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
       disprover_t disprover(table);
       disprover.proofNoCheckmate(*state, path, oracle);
 #    ifdef CHECKMATE_DEBUG
-      ratio.add(isFinal(record->proofDisProof) || record->isLoopDetection(path));
+      ratio.add(isFinal(record->proofDisProof) || record->findLoop(path));
 #    endif      
-      if (isFinal(record->proofDisProof) || record->isLoopDetection(path))
+      if (isFinal(record->proofDisProof) || record->findLoop(path))
 	return;
     }
   }
@@ -273,7 +278,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
   record->proofDisProof = makeProofDisProof(proofLimit, disProofLimit);
   for (;;)
   {
-    check_assert(! record->isLoopDetection(path));
+    check_assert(! record->findLoop(path));
     unsigned int childBestProofNumber, childSecondBestProofNumber;
     unsigned int currentDisProofNumber, childBestDisProofNumber;
     CheckMove *bestMove;
@@ -295,7 +300,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
       }
       else
       {
-	record->setLoopDetection(path);
+	record->template setLoopDetectionInAttack<P>(path);
 	return;
       }
     }
@@ -307,7 +312,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
       CheckTableUtil::allocateRecord(bestMove->move, bestMove->record, table,
 				     state->getHash(), path, record);
       if (bestMove->record->isVisited
-	  || bestMove->isLoopDetection(path)
+	  || bestMove->findLoop(path)
 	  || isPawnDropFoul(bestMove->record->proofDisProof, 
 			    bestMove->move)
 	  || (getProof(bestMove->record->proofDisProof)
@@ -319,7 +324,7 @@ attack(unsigned int proofLimit, unsigned int disProofLimit,
 
     check_assert(bestMove->record);
     check_assert(! bestMove->record->isVisited);
-    check_assert(! bestMove->isLoopDetection(path));
+    check_assert(! bestMove->findLoop(path));
     if (getProof(bestMove->record->proofDisProof)==0)
     {
       check_assert(! isPawnDropFoul(bestMove->record->proofDisProof, 
@@ -485,19 +490,24 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
   check_assert(proofLimit < PROOF_LIMIT);
   check_assert(disProofLimit < DISPROOF_LIMIT);
   check_assert(record && parent && record->parent);
-  check_assert(! record->isLoopDetection(path));
+  check_assert(! record->findLoop(path));
   check_assert(! record->isVisited);
   check_assert(! isFinal(record->proofDisProof));
   check_assert(! (getProof(record->proofDisProof)>proofLimit));
   check_assert(! (getDisProof(record->proofDisProof)>disProofLimit));
 
   record->confirmParent(parent, false);
-  if (record->sameBoards && (*record->sameBoards).template
-      findIneffectiveDropLoop<P>(state->getHash().blackStand()))
+  if (record->sameBoards)
   {
-    record->setLoopDetection(path);
-    CheckMateRecorder::setLeaveReason("loop confirmation (drop)");
-    return;
+    const CheckHashRecord *loop = 
+      (*record->sameBoards).template
+      findIneffectiveDropLoop<P>(state->getHash().blackStand());
+    if (loop)
+    {
+      record->setLoopDetection(path, loop);
+      CheckMateRecorder::setLeaveReason("loop confirmation (drop)");
+      return;
+    }
   }
   if (record->needMoveGeneration())
   {
@@ -517,9 +527,9 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     prover.template proofLose<P>
       (*state, path, oracle, record->parent->bestMove->move);
 #  ifdef CHECKMATE_DEBUG
-    ratio.add(isFinal(record->proofDisProof)|| record->isLoopDetection(path));
+    ratio.add(isFinal(record->proofDisProof)|| record->findLoop(path));
 #  endif      
-    if (isFinal(record->proofDisProof) || record->isLoopDetection(path))
+    if (isFinal(record->proofDisProof) || record->findLoop(path))
       return;
     record->proofSimulation = 0;
   }
@@ -538,9 +548,9 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
     prover.proofEscape(*state, path, oracle, escapeMove, 
 		       record->parent->bestMove->move);
 #  ifdef CHECKMATE_DEBUG
-    ratio.add(isFinal(record->proofDisProof)|| record->isLoopDetection(path));
+    ratio.add(isFinal(record->proofDisProof)|| record->findLoop(path));
 #  endif      
-    if (isFinal(record->proofDisProof) || (record->isLoopDetection(path)))
+    if (isFinal(record->proofDisProof) || (record->findLoop(path)))
       return;
     record->disproofSimulation = 0;
   }
@@ -562,9 +572,9 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
       prover.proofEscape(*state, path, oracle, escapeMove, 
 			 record->parent->bestMove->move);
 #    ifdef CHECKMATE_DEBUG
-      ratio.add(isFinal(record->proofDisProof)|| record->isLoopDetection(path));
+      ratio.add(isFinal(record->proofDisProof)|| record->findLoop(path));
 #    endif      
-      if (isFinal(record->proofDisProof) || record->isLoopDetection(path))
+      if (isFinal(record->proofDisProof) || record->findLoop(path))
 	return;
     }
   }
@@ -576,7 +586,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
   record->proofDisProof = makeProofDisProof(proofLimit, disProofLimit);
   for (;;)
   {
-    check_assert(! record->isLoopDetection(path));
+    check_assert(! record->findLoop(path));
     unsigned int childBestDisProofNumber, childSecondBestDisProofNumber;
     unsigned int currentProofNumber, childBestProofNumber;
     ProofDisProof bestResultInSolved;
@@ -638,7 +648,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
       CheckTableUtil::allocateRecord(bestMove->move, bestMove->record, table,
 				     state->getHash(), path, record);
       if ((! bestMove->record->isVisited)
-	  && (! bestMove->isLoopDetection(path))
+	  && (! bestMove->findLoop(path))
 	  && getDisProof(bestMove->record->proofDisProof)
 	  && ((bestMove->record->proofDisProof 
 	       != CheckHashRecord::initialProofDisProof())
@@ -652,14 +662,20 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
       record->twins.clear();
       (*record).template propagateNoCheckMate<P>(bestMove->record->proofDisProof);
       CheckMateRecorder::setLeaveReason("no checkmate found");
-      return; // 詰みなし
+      return;
     }
-    if (bestMove->record->isVisited
-	|| bestMove->isLoopDetection(path))
+    if (bestMove->record->isVisited)
     {
-      record->setLoopDetection(path, *bestMove);
+      record->setLoopDetection(path, *bestMove, bestMove->record);
+      CheckMateRecorder::setLeaveReason("loop to visited");
+      return;
+    }
+    if (const TwinEntry *loop = bestMove->findLoop(path))
+    {
+      record->template setLoopDetectionTryMerge<P>
+	(path, *bestMove, loop->loopTo);
       CheckMateRecorder::setLeaveReason("loop found");
-      return; // 詰みなし
+      return;
     }
 
     if (childBestDisProofNumber>=disProofLimit 
@@ -673,7 +689,7 @@ defense(unsigned int proofLimit, unsigned int disProofLimit,
       return;
     }
     check_assert(bestMove->record && (! bestMove->record->isVisited)
-		 && (! bestMove->isLoopDetection(path)));
+		 && (! bestMove->findLoop(path)));
     check_assert(! isFinal(bestMove->record->proofDisProof));
     const unsigned int nextProofLimit
       = proofLimit-currentProofNumber+childBestProofNumber;
@@ -760,7 +776,7 @@ hasCheckmateMove(State& s, const PathEncoding& rootPath,
     return record->proofDisProof;
   }
   assert(record->parent);
-  if (record->isLoopDetection(path))
+  if (record->findLoop(path))
     return LoopDetection;
   if (totalNodeCount>totalNodeLimit)
     return CheckUnknown;
@@ -772,13 +788,14 @@ hasCheckmateMove(State& s, const PathEncoding& rootPath,
   CheckMateRecorder::rootLog("hasCheckmateMove start", table.size(),
 			     continuousNoExpandLoop);
   check_assert(! record->isVisited);
-  for (;;){
+  for (;;)
+  {
     assert(path == rootPath);
     const size_t nodeSizeAtRoot = table.size();
     CheckMateRecorder::setNextMove(0);
     attack<P>(ROOT_PROOF_TOL, ROOT_DISPROOF_TOL, record->parent, record);
     record->isVisited = false;
-    if (record->isLoopDetection(path))
+    if (record->findLoop(path))
     {
       clearNodeCount();
       return LoopDetection;
@@ -837,7 +854,7 @@ hasEscapeMove(State& s, const PathEncoding& rootPath,
       return PawnCheckMate;
     return record->proofDisProof;
   }
-  if (record->isLoopDetection(path))
+  if (record->findLoop(path))
     return LoopDetection;
   if (totalNodeCount>totalNodeLimit)
     return CheckUnknown;
@@ -860,7 +877,7 @@ hasEscapeMove(State& s, const PathEncoding& rootPath,
     proofNumber=getProof(record->proofDisProof);
     disProofNumber=getDisProof(record->proofDisProof);
     check_assert(!(proofNumber==0 && disProofNumber==0));
-    if (record->isLoopDetection(path))
+    if (record->findLoop(path))
     {
       clearNodeCount();
       return LoopDetection;

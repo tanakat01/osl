@@ -44,7 +44,7 @@ void usage(const char *prog)
 
 bool verbose=false;
 unsigned long long totalCycles=0;
-size_t defaultLimit = 409600; // 3900;
+size_t limit = 409600; // 3900;
 bool showProofTree = false;
 int showAllTreeDepth = 0;
 int showTreeDepth = 0;
@@ -92,8 +92,8 @@ int main(int argc, char **argv)
     case 'L':	logThreshold = atoi(optarg);
       assert(logThreshold);
       break;
-    case 'l':	defaultLimit = atoi(optarg);
-      assert(defaultLimit);
+    case 'l':	limit = atoi(optarg);
+      assert(limit);
       break;
     case 'O':	useOutlineFormat = true;
       break;
@@ -117,6 +117,7 @@ int main(int argc, char **argv)
   if (error_flag || (argc < 1))
     usage(program_name);
 
+  std::cerr << "limit " << limit << "\n";
   try
   {
     for (int i=0; i<argc; ++i)
@@ -180,8 +181,6 @@ void testWinOrLose(const char *curFilename,
 		   const SimpleState& sstate, int limit)
 {
   typedef typename Searcher::table_t table_t;
-  // limit = searcher.limitToCheckCount(limit); // quick hack ノード数に変換
-  std::cerr << "limit " << limit << "\n";
   HashEffectState state((NumEffectState(sstate)));
   const PathEncoding path(state.getTurn());
   if ((! forceAttack) 
@@ -191,7 +190,9 @@ void testWinOrLose(const char *curFilename,
     clock_start();
     const bool lose = searcher.template isLosingState<P>(limit, state, path);
     totalCycles += clock_stop();
+#if 0
     std::cerr << " done\n";
+#endif
     if (verbose)
     {
       const table_t& table = searcher.getTable(alt(P));
@@ -214,7 +215,7 @@ void testWinOrLose(const char *curFilename,
 	if (showEscapeFilename)
 	  std::cerr << curFilename << "\n";
 	if (isCheckmateFail(record->proofDisProof)
-	    || record->isLoopDetection(path))
+	    || record->findLoop(path))
 	{
 	  ++numEscape;
 	  std::cerr << "escape\n";
@@ -241,7 +242,9 @@ void testWinOrLose(const char *curFilename,
     const bool win = searcher.
       template isWinningState<P>(limit, state, path, checkMateMove);
     totalCycles += clock_stop();
+#if 0
     std::cerr << " done\n";
+#endif
     if (verbose)
     {
       const table_t& table = searcher.getTable(P);
@@ -266,12 +269,12 @@ void testWinOrLose(const char *curFilename,
       {
 	assert(record);
 	if (isFinal(record->proofDisProof)
-	    || record->isLoopDetection(path))
+	    || record->findLoop(path))
 	{
 	  ++numEscape;
 	  std::cerr << "no checkmate\n";
 	  assert(isCheckmateFail(record->proofDisProof)
-		 || record->isLoopDetection(path));
+		 || record->findLoop(path));
 	  std::cerr << "disproof tree " << analyzer.proofTreeSize(record,path,false)
 		    << "\n";
 	  if (showProofTree)
@@ -300,9 +303,9 @@ void search(const char *filename)
   readCsaState(is, state);
 
   if (state.getTurn() == BLACK)
-    testWinOrLose<BLACK,searcher_t>(filename, searcher, state, defaultLimit);
+    testWinOrLose<BLACK,searcher_t>(filename, searcher, state, limit);
   else
-    testWinOrLose<WHITE,searcher_t>(filename, searcher, state, defaultLimit);
+    testWinOrLose<WHITE,searcher_t>(filename, searcher, state, limit);
 
 
   clock_message(totalCycles, "total ", 

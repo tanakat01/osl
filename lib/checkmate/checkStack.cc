@@ -22,7 +22,7 @@ osl::checkmate::CheckStack::
 }
 
 osl::checkmate::CheckStack::const_iterator osl::checkmate::CheckStack::
-findLoop(const CheckHashRecord *record)
+findLoop(const CheckHashRecord *record) const
 {
   for (const_iterator p=begin(); p!=end(); ++p)
   {
@@ -33,7 +33,7 @@ findLoop(const CheckHashRecord *record)
 }
 
 osl::checkmate::CheckStack::const_iterator osl::checkmate::CheckStack::
-findCover(Player attacker, const HashKey& hash, const CheckHashRecord *record)
+findCover(Player attacker, const HashKey& hash, const CheckHashRecord *record) const
 {
   for (const_iterator p=begin(); p!=end(); ++p)
   {

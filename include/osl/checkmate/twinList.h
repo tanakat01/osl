@@ -13,13 +13,20 @@ namespace osl
 {
   namespace checkmate
   {
+    class CheckHashRecord;
     struct TwinEntry
     {
       PathEncoding path;
       // TODO: ポインタにするか Move と record だけにする
       CheckMove move;
-      TwinEntry(const PathEncoding& p, const CheckMove& m)
-	: path(p), move(m)
+      /**
+       * loopTo: 一番浅いloop先のアドレス，複数あれば0
+       * LoopDetection を NoCheckMate に切り替えるために使用
+       */
+      const CheckHashRecord *loopTo;
+      TwinEntry(const PathEncoding& p, const CheckMove& m,
+		const CheckHashRecord *l=0)
+	: path(p), move(m), loopTo(l)
       {
       }
     };
@@ -45,11 +52,21 @@ namespace osl
 	}
 	return end();
       }
+      const TwinEntry* findLoopTo(const CheckHashRecord *record) const
+      {
+	for (const_iterator p=begin(); p!=end(); ++p)
+	{
+	  if (p->loopTo == record)
+	    return &*p;
+	}
+	return 0;
+      }
       /** @param move 受方の場合のloopに導く手 */
-      void addLoopDetection(const PathEncoding& path, const CheckMove& move)
+      void addLoopDetection(const PathEncoding& path, const CheckMove& move,
+			    const CheckHashRecord *loopTo)
       {
 	check_assert(find(path) == end());
-	push_front(TwinEntry(path, move));
+	push_front(TwinEntry(path, move, loopTo));
       }
     };
   }

@@ -84,7 +84,7 @@ selectBestAttackMove(const PathEncoding& path,
     else
     {
       if (bestChild->record)
-	check_assert(! bestChild->isLoopDetection(path));
+	check_assert(! bestChild->findLoop(path));
     }
     return result;
   }
@@ -139,7 +139,7 @@ selectBestAttackMoveMain(const PathEncoding& path,
     {
 #ifdef PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
       if (p->record->sameBoards && (! isFinal(p->record->proofDisProof))
-	  && (! p->record->isVisited) && (! p->isLoopDetection(path)))
+	  && (! p->record->isVisited) && (! p->findLoop(path)))
 	p->record->sameBoards->updateSlow<false>(getPlayer(p->move), *p->record, 
 						 PathEncoding(path, p->move));
 #endif      
@@ -153,6 +153,14 @@ selectBestAttackMoveMain(const PathEncoding& path,
 	{
 	  this->bestResultInSolved 
 	    = betterForAttack(this->bestResultInSolved, PawnCheckMate);
+	}
+#endif
+#ifdef CHECK_ABSORB_LOOP
+	if (loopDetected->loopTo == this)
+	{
+	  p->flags.set(MoveFlags::Solved);
+	  this->bestResultInSolved = betterForAttack(this->bestResultInSolved, NoCheckMate);
+	  continue;
 	}
 #endif
 	bestResultInSolved = betterForAttack(bestResultInSolved, LoopDetection);
@@ -274,7 +282,7 @@ selectBestDefenseMove(const PathEncoding& path,
       check_assert(p->record);
       const ProofDisProof& pdp = p->record->proofDisProof;
       if ((getDisProof(pdp)==0) || p->record->isVisited // ит╣м
-	  || p->isLoopDetection(path))
+	  || p->findLoop(path))
       {
 	bestChild = &*p;
 	return 0;
@@ -290,7 +298,7 @@ selectBestDefenseMove(const PathEncoding& path,
     {
 #ifdef PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
       if (p->record->sameBoards && (! isFinal(p->record->proofDisProof))
-	  && (! p->record->isVisited) && (! p->isLoopDetection(path)))
+	  && (! p->record->isVisited) && (! p->findLoop(path)))
       {
 	p->record->sameBoards->updateSlow<true>(alt(getPlayer(p->move)), *p->record, 
 						PathEncoding(path, p->move));
@@ -304,7 +312,7 @@ selectBestDefenseMove(const PathEncoding& path,
       childDisProof=getDisProof(childProofDisProof);
 
       if ((childDisProof==0) || p->record->isVisited // ит╣м
-	  || p->isLoopDetection(path))
+	  || p->findLoop(path))
       {
 	bestChild = &*p;
 	return 0;
@@ -471,12 +479,13 @@ namespace osl
 	os << "twins size " << twins.size() << "\n";
 	for (TwinList::const_iterator p=twins.begin(); p!=twins.end(); ++p)
 	{
-	  os << "twins " << p->path << " " << p->move.move;
+	  os << "twins " << p->path << " " << p->move.move 
+	     << " loopTo " << p->loopTo;
 	  if (p->move.record)
 	  {
 	    os << " " << p->move.record->proofDisProof
 	       << " " << p->move.record
-	       << " next twins " << p->move.record->twins.size();
+	       << " #next-twins " << p->move.record->twins.size();
 	  }
 	  os << "\n";
 	}

@@ -40,11 +40,11 @@ namespace osl
       if (! record)
 	return 0;
       if ((! isFinal(record->proofDisProof))
-	  &&  (! record->isLoopDetection(path)))
+	  &&  (! record->findLoop(path)))
 	return 0;
 
       if (isCheckmateFail(record->proofDisProof)
-	  || record->isLoopDetection(path))
+	  || record->findLoop(path))
       {
 	TreeTraverser traverser(writer, false, isPartialStack);
 	if (orNode)			// 手番側が詰を逃れた

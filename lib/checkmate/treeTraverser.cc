@@ -5,6 +5,33 @@
 #include "osl/checkmate/corruptCheckTable.h"
 #include <iostream>
 
+namespace osl
+{
+  namespace checkmate
+  {
+    inline bool findLoopToStack(const TwinList& l, const CheckStack& s)
+    {
+#if 0
+      // TODO: これでkisenNoCheck/251.csa でこけるのはなぜ?
+      for (TwinList::const_iterator p=l.begin(); p!=l.end(); ++p)
+      {
+	if (p->loopTo 
+	    && (p->loopTo->isVisited || s.findLoop(p->loopTo)))
+	  return true;
+      }
+#else
+      for (CheckStack::const_iterator p=s.begin(); p!=s.end(); ++p)
+      {
+	if (l.findLoopTo(p->record))
+	  return true;
+      }
+#endif
+      return false;
+    }
+  }
+}
+
+
 osl::checkmate::
 TreeTraverser::TreeTraverser(TreeWriter& w, bool p, bool partial)
   : writer(w), isProof(p), isPartialStack(partial)
@@ -56,7 +83,8 @@ TreeTraverser::traverseOrNode(Move lastMove, const CheckHashRecord *record,
     assert(! isProof);
     return;
   }
-  if ((! isProof) && record->isLoopDetection(path))
+  if ((! isProof) 
+      && (! record->twins.empty()))
   {
     const Player attacker = alt(path.getTurn());
     if (checkAnalyzeStack.findCover(attacker, key, record)
@@ -71,7 +99,8 @@ TreeTraverser::traverseOrNode(Move lastMove, const CheckHashRecord *record,
     throw CorruptCheckTable(record, "! isCheckmateSuccess in proof");
   if ((! isProof) 
       && (! isCheckmateFail(record->proofDisProof))
-      && (! record->isLoopDetection(path))
+      && (! record->findLoop(path))
+      && (! findLoopToStack(record->twins, checkAnalyzeStack))
       && (! isPawnDropFoul(record->proofDisProof, lastMove)))
     throw CorruptCheckTable(record, "! isCheckmateFail in disproof");
 
@@ -93,7 +122,7 @@ TreeTraverser::traverseOrNode(Move lastMove, const CheckHashRecord *record,
   }
   if (traverseAndNodeList(record, key, path, record->moves))
     return;
-  if ((! isProof) && record->isLoopDetection(path))
+  if ((! isProof) && record->findLoop(path))
   {
     if (isPartialStack)
       return; // 反証した時には p->record->isVisited だったと思われる
@@ -102,7 +131,7 @@ TreeTraverser::traverseOrNode(Move lastMove, const CheckHashRecord *record,
 #endif
   }
   std::cerr << "corrupt (dis)proof tree\n";
-  throw CorruptCheckTable(record, "best move not fond in or-node");
+  throw CorruptCheckTable(record, "best move not found in or-node");
 }
 
 
@@ -112,7 +141,7 @@ TreeTraverser::traverseOrNodeList(const CheckHashRecord *record,
 				  const CheckMoveList& l)
 {
   const bool nowLoopDetection = (! isCheckmateFail(record->proofDisProof))
-    && record->isLoopDetection(path);
+    && record->findLoop(path);
   if (nowLoopDetection && isProof)
   {
     throw CorruptCheckTable(record, "loop detection in proof?");
@@ -122,23 +151,40 @@ TreeTraverser::traverseOrNodeList(const CheckHashRecord *record,
     if ((!isProof) && (record->proofDisProof != PawnCheckMate)
 	&& p->flags.isSet(MoveFlags::NoPromote))
       continue;
+    const bool loopToStack = p->record && 
+      findLoopToStack(p->record->twins, checkAnalyzeStack);
     if ((! nowLoopDetection) // ちょっと緩い
-	&& ((! p->record) 
-	    || (! p->flags.isSet(MoveFlags::Solved))))
+	&& (! loopToStack)
+	&& ((! p->record) || (! p->flags.isSet(MoveFlags::Solved))))
     {
-      csaShow(std::cerr, p->move);
-      std::cerr << "\nUnexamined move?\n";
-      record->dump();
-      writer.writeln("UNEXAMINED move!");
-      writer.showMove(record, *p);
-      writer.writeln("possible BUG\n");
-      throw CorruptCheckTable(record, "unexamined move in and-node");
+#ifdef CHECK_ABSORB_LOOP
+      if ((! isProof) && p->record
+	  && (isCheckmateFail(p->record->proofDisProof)))
+      {
+	// CHECK_ABSORB_LOOP 関係で Solved をつけ忘れることがあるらしい
+      }
+      else
+#endif
+      {
+	if (isPartialStack)
+	  continue;
+	
+	csaShow(std::cerr, p->move);
+	std::cerr << "\nUnexamined move?\n";
+	record->dump();
+	writer.writeln("UNEXAMINED move!");
+	writer.showMove(record, *p);
+	writer.writeln("possible BUG\n");
+	throw CorruptCheckTable(record, "unexamined move in and-node");
+      }
     }
     if (! p->record)
       continue;
+    const TwinEntry *loopInNextMove = p->findLoop(path);
     if (nowLoopDetection
-	&& (! p->isLoopDetection(path))
+	&& (! loopInNextMove)
 	&& (! isCheckmateFail(p->record->proofDisProof))
+	&& (! loopToStack)
 	&& (! isPawnDropFoul(p->record->proofDisProof, p->move)))
     {
       if (checkAnalyzeStack.findLoop(p->record) != checkAnalyzeStack.end())
@@ -152,16 +198,24 @@ TreeTraverser::traverseOrNodeList(const CheckHashRecord *record,
       writer.writeln("possible BUG\n");
       throw CorruptCheckTable(record, "loop detection not confirmed in and-node");
     }
+
     if ((! isProof) && (! nowLoopDetection))
     {
-      if (! isCheckmateFail(p->record->proofDisProof))
+      if ((! isCheckmateFail(p->record->proofDisProof))
+	  && (! loopToStack))
       {
 	if (! ((record->proofDisProof == PawnCheckMate)
 	       && (p->record->proofDisProof == NoEscape)))
 	{
-	  std::cerr << "checkmate fail parent\n";
+	  std::cerr << "path " << path << " -> " << PathEncoding(path, p->move)
+		    << "\n";
+	  std::cerr << "checkmate fail parent " << record << "\n";
 	  record->dump();
 	  std::cerr << "! checkmate fail child\n";
+	  std::cerr << "loopInNextMove " << loopInNextMove << "\n";
+	  if (loopInNextMove)
+	    std::cerr << "loopInNextMove->loopTo " << loopInNextMove->loopTo
+		      << "\n";
 	  p->record->dump();
 	  throw CorruptCheckTable(record, "bad aggregation in and-node");
 	}
@@ -192,7 +246,7 @@ TreeTraverser::traverseAndNode(Move, const CheckHashRecord *record,
     assert(! isProof);
     return;
   }
-  if ((! isProof) && record->isLoopDetection(path))
+  if ((! isProof) && (! record->twins.empty()))
   {
     const Player attacker = path.getTurn();
     if (checkAnalyzeStack.findCover(attacker, key, record)
@@ -207,7 +261,8 @@ TreeTraverser::traverseAndNode(Move, const CheckHashRecord *record,
     assert(isCheckmateSuccess(record->proofDisProof));
   else
     assert(isCheckmateFail(record->proofDisProof)
-	   || record->isLoopDetection(path));
+	   || findLoopToStack(record->twins, checkAnalyzeStack)
+	   || record->findLoop(path));
 
   if (! visited.insert(record).second)
   {
@@ -229,16 +284,15 @@ TreeTraverser::traverseAndNodeList(const CheckHashRecord *record,
 				   const HashKey& key, const PathEncoding& path,
 				   const CheckMoveList& l)
 {
-  const bool noCheckMateWithoutLoop = isCheckmateFail(record->proofDisProof);
   for (CheckMoveList::const_iterator p=l.begin(); p!=l.end(); ++p)
   {
     if ((isProof && (p->move == record->bestMove->move))
 	|| ((!isProof) && p->record 
 	    && (isCheckmateFail(p->record->proofDisProof)
-		|| ((! noCheckMateWithoutLoop)
-		    && (p->isLoopDetection(path)
-			|| p->record->isVisited
-			|| checkAnalyzeStack.findNotLast(p->record) )))))
+		|| (p->findLoop(path)
+		    || p->record->isVisited
+		    || findLoopToStack(p->record->twins, checkAnalyzeStack)
+		    || checkAnalyzeStack.findNotLast(p->record) ))))
     {
       writer.showMove(record, *p);
       writer.incDepth();

@@ -102,7 +102,7 @@ proofNoCheckmate(State& state, const PathEncoding& rootPath,
   }
 
   if ((! isFinal(record->proofDisProof))
-      && (! record->isLoopDetection(path)))
+      && (! record->findLoop(path)))
   {
     const bool visitedBeforeAttack = record->isVisited;
     CheckMateRecorder::setNextMove(0);
@@ -110,7 +110,7 @@ proofNoCheckmate(State& state, const PathEncoding& rootPath,
     record->isVisited = visitedBeforeAttack;
   }
   if (isCheckmateFail(record->proofDisProof)
-      || record->isLoopDetection(path))
+      || record->findLoop(path))
     return true;
 
   return false;
@@ -128,7 +128,10 @@ proofEscape(State& state, const PathEncoding& rootPath,
   try
   {
     check_assert(isCheckmateFail(oracle.guide->proofDisProof)
-		 || oracle.guide->isLoopDetection(oracle.path)
+		 || oracle.guide->findLoop(oracle.path)
+		 || ((! oracle.guide->twins.empty())
+		     && oracle.guide->hasBestMove()
+		     && oracle.guide->getBestMove()->findLoop(oracle.path))
 		 || oracle.guide->proofDisProof == NoEscape
 		 || (oracle.guide->dump(), 0));
     CheckTableAnalyzer analyzer;
@@ -153,7 +156,7 @@ proofEscape(State& state, const PathEncoding& rootPath,
   }
 
   if ((! isFinal(record->proofDisProof))
-      && (! record->isLoopDetection(path)))
+      && (! record->findLoop(path)))
   {
     const bool visitedBeforeDefense = record->isVisited;
     CheckMateRecorder::setNextMove(0);
@@ -161,7 +164,7 @@ proofEscape(State& state, const PathEncoding& rootPath,
     record->isVisited = visitedBeforeDefense;
   }
   if (isCheckmateFail(record->proofDisProof)
-      || record->isLoopDetection(path))
+      || record->findLoop(path))
   {
     if (record->hasBestMove())
     {
@@ -171,7 +174,7 @@ proofEscape(State& state, const PathEncoding& rootPath,
     }
     else
     {
-      check_assert(record->isLoopDetection(path));
+      check_assert(record->findLoop(path));
     }
     return true;
   }
@@ -193,7 +196,7 @@ attack(CheckHashRecord *record, DisproofOracleAttack<P> oracle)
   check_assert(state->getTurn() == P);
   check_assert(record);
   check_assert(! record->isVisited);
-  check_assert(! record->isLoopDetection(path));
+  check_assert(! record->findLoop(path));
   record->isVisited = true;
   check_assert(! isFinal(record->proofDisProof));
 
@@ -207,12 +210,17 @@ attack(CheckHashRecord *record, DisproofOracleAttack<P> oracle)
     return;
   }
 
-  if (record->sameBoards && (*record->sameBoards).template 
-      findIneffectiveDropLoop<P>(state->getHash().blackStand()))
+  if (record->sameBoards)
   {
-    record->setLoopDetection(path);
-    CheckMateRecorder::setLeaveReason("loop confirmation (drop)");
-    return;
+    const CheckHashRecord *loop = 
+      (*record->sameBoards).template 
+      findIneffectiveDropLoop<P>(state->getHash().blackStand());
+    if (loop)
+    {
+      record->setLoopDetection(path, loop);
+      CheckMateRecorder::setLeaveReason("loop confirmation (drop)");
+      return;
+    }
   }
   
   if (record->needMoveGeneration())
@@ -293,7 +301,7 @@ examine_moves:
       record->addToSolvedInAttack(*p, PawnCheckMate);
       continue;
     }
-    if (p->isLoopDetection(path))
+    if (p->findLoop(path))
     {
       bestResultInSolved = betterForAttack(bestResultInSolved, LoopDetection);
       continue;
@@ -334,7 +342,7 @@ examine_moves:
 				       record->bestResultInSolved);
   check_assert(isCheckmateFail(bestResultInSolved));
   if (bestResultInSolved == LoopDetection)
-    record->setLoopDetection(path);
+    record->template setLoopDetectionInAttack<P>(path);
   else
   {
     record->proofDisProof = record->bestResultInSolved;
@@ -418,7 +426,7 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
   check_assert(! record->isVisited);
   record->isVisited = true;
   check_assert(! isFinal(record->proofDisProof));
-  check_assert(! record->isLoopDetection(path));
+  check_assert(! record->findLoop(path));
 #ifdef CHECKMATE_DEBUG
   const Position attackKingPosition=(*state).template getKingPosition<P>();
   const Position defenseKingPosition=(*state).template getKingPosition<PlayerTraits<P>::opponent>();
@@ -431,14 +439,19 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
     return;
   }
 
-  if (record->sameBoards && (*record->sameBoards).template
-      findIneffectiveDropLoop<P>(state->getHash().blackStand()))
+  if (record->sameBoards)
   {
-    record->setLoopDetection(path);
-    CheckMateRecorder::setLeaveReason("loop confirmation (drop)");
-    return;
+    const CheckHashRecord *loop = 
+       (*record->sameBoards).template
+      findIneffectiveDropLoop<P>(state->getHash().blackStand());
+    if (loop)
+    {
+      record->setLoopDetection(path, loop);
+      CheckMateRecorder::setLeaveReason("loop confirmation (drop)");
+      return;
+    }
   }
-
+  
   if (! oracle.bestMove)
   {
     // TODO: この分岐は事前にとれそうな気がする
@@ -486,10 +499,17 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
 				   table, state->getHash(), path, record);
   }
 
-  if (record->getBestMove()->record->isVisited
-      || record->getBestMove()->isLoopDetection(path))
+  if (record->getBestMove()->record->isVisited)
   {
-    record->setLoopDetection(path, *record->getBestMove());
+    record->setLoopDetection(path, *record->getBestMove(), 
+			     record->getBestMove()->record);
+    CheckMateRecorder::setLeaveReason("loop confirmation");
+    return;
+  }
+  if (const TwinEntry *loop = record->getBestMove()->findLoop(path))
+  {
+    record->template setLoopDetectionTryMerge<P>
+      (path, *record->getBestMove(), loop->loopTo);
     CheckMateRecorder::setLeaveReason("loop confirmation");
     return;
   }
@@ -514,9 +534,10 @@ defense(CheckHashRecord *record, DisproofOracleDefense<P> oracle)
     record->twins.clear();
     return;
   }
-  if (record->getBestMove()->isLoopDetection(path))
+  if (const TwinEntry *loop = record->getBestMove()->findLoop(path))
   {
-    record->setLoopDetection(path, *record->getBestMove());
+    record->template
+      setLoopDetectionTryMerge<P>(path, *record->getBestMove(), loop->loopTo);
     CheckMateRecorder::setLeaveReason("loop confirmation after move");
     return;
   }
