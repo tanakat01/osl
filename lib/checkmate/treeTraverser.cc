@@ -190,7 +190,10 @@ ProofTreeTraverser::andNode(Move, const CheckHashRecord *record,
   {
     const bool loopToStack = p->record && 
       findLoopToStack(p->record->twins, analyzerStack);
-    assert(! loopToStack);
+    if (loopToStack)
+    {
+      std::cerr << "ineffective proof solution\n";
+    }
     if ((! p->record) || (! p->flags.isSet(MoveFlags::Solved)))
     {
       csaShow(std::cerr, p->move);
