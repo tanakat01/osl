@@ -47,7 +47,7 @@ DisproofTreeTraverser::orNode(Move last_move, const CheckHashRecord *record,
   if (! record->twins.empty())
   {
     // stack 中に優越関係がある局面があれば，不詰
-    const Player attacker = alt(path.getTurn());
+    const Player attacker = alt(path.turn());
     if (analyzerStack.findCover(attacker, key, record) != analyzerStack.end())
     {
       writer.writeln("loop detection (drop)");
@@ -124,7 +124,7 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
   }
   if (! record->twins.empty())
   {
-    const Player attacker = path.getTurn();
+    const Player attacker = path.turn();
     if (analyzerStack.findCover(attacker, key, record) != analyzerStack.end())
     {
       writer.writeln("loop detection (drop)");

@@ -43,10 +43,10 @@ void PathEncodingTest::testPass()
 void PathEncodingTest::testTurn()
 {
   PathEncoding b(BLACK);
-  CPPUNIT_ASSERT_EQUAL(BLACK, b.getTurn());
+  CPPUNIT_ASSERT_EQUAL(BLACK, b.turn());
 
   PathEncoding w(WHITE);
-  CPPUNIT_ASSERT_EQUAL(WHITE, w.getTurn());
+  CPPUNIT_ASSERT_EQUAL(WHITE, w.turn());
 }
 
 void PathEncodingTest::testDag()
@@ -58,23 +58,23 @@ void PathEncodingTest::testDag()
   const Move m34fu = Move(Position(3,3), Position(3,4), PAWN, 
 			     PTYPE_EMPTY, false, WHITE);
   PathEncoding path1, path2;
-  CPPUNIT_ASSERT_EQUAL(BLACK, path1.getTurn());
+  CPPUNIT_ASSERT_EQUAL(BLACK, path1.turn());
 
   PathEncoding path76fu(path1, m76fu);
   CPPUNIT_ASSERT(Path_Encoding_Table.get(0, m76fu));
   CPPUNIT_ASSERT(path1 != path76fu);
   path1.pushMove(m76fu);
-  CPPUNIT_ASSERT_EQUAL(WHITE, path1.getTurn());
-  CPPUNIT_ASSERT_EQUAL(WHITE, path76fu.getTurn());
+  CPPUNIT_ASSERT_EQUAL(WHITE, path1.turn());
+  CPPUNIT_ASSERT_EQUAL(WHITE, path76fu.turn());
   CPPUNIT_ASSERT_EQUAL(path1, path76fu);
 
   CPPUNIT_ASSERT(Path_Encoding_Table.get(1, m34fu));
   path1.pushMove(m34fu);
-  CPPUNIT_ASSERT_EQUAL(BLACK, path1.getTurn());
+  CPPUNIT_ASSERT_EQUAL(BLACK, path1.turn());
 
   CPPUNIT_ASSERT(Path_Encoding_Table.get(2, m26fu));
   path1.pushMove(m26fu);
-  CPPUNIT_ASSERT_EQUAL(WHITE, path1.getTurn());
+  CPPUNIT_ASSERT_EQUAL(WHITE, path1.turn());
   CPPUNIT_ASSERT_EQUAL(3, path1.getDepth());
   
   path2.pushMove(m26fu);
@@ -82,7 +82,7 @@ void PathEncodingTest::testDag()
   path2.pushMove(m34fu);
   CPPUNIT_ASSERT(path1 != path2);
   path2.pushMove(m76fu);
-  CPPUNIT_ASSERT_EQUAL(WHITE, path1.getTurn());
+  CPPUNIT_ASSERT_EQUAL(WHITE, path1.turn());
   CPPUNIT_ASSERT(path1 != path2);
   CPPUNIT_ASSERT_EQUAL(path1.getDepth(), path2.getDepth());
 }
@@ -95,32 +95,32 @@ void PathEncodingTest::testPop()
 			     PTYPE_EMPTY, false, WHITE);
   PathEncoding path1, path2;
   CPPUNIT_ASSERT(path1 == path2);
-  CPPUNIT_ASSERT_EQUAL(BLACK, path1.getTurn());
+  CPPUNIT_ASSERT_EQUAL(BLACK, path1.turn());
 
   path1.pushMove(m76fu);
-  CPPUNIT_ASSERT_EQUAL(WHITE, path1.getTurn());
+  CPPUNIT_ASSERT_EQUAL(WHITE, path1.turn());
   CPPUNIT_ASSERT_EQUAL(1, path1.getDepth());
   CPPUNIT_ASSERT(path1 != path2);
 
   path1.popMove(m76fu);
-  CPPUNIT_ASSERT_EQUAL(BLACK, path1.getTurn());
+  CPPUNIT_ASSERT_EQUAL(BLACK, path1.turn());
   CPPUNIT_ASSERT(path1 == path2);
   CPPUNIT_ASSERT_EQUAL(0, path1.getDepth());
   
   path1.pushMove(m76fu);
-  CPPUNIT_ASSERT_EQUAL(WHITE, path1.getTurn());
+  CPPUNIT_ASSERT_EQUAL(WHITE, path1.turn());
 
   path2.pushMove(m76fu);
-  CPPUNIT_ASSERT_EQUAL(WHITE, path2.getTurn());
+  CPPUNIT_ASSERT_EQUAL(WHITE, path2.turn());
   CPPUNIT_ASSERT(path1 == path2);
 
   path1.pushMove(m34fu);
   CPPUNIT_ASSERT(path1 != path2);
-  CPPUNIT_ASSERT_EQUAL(WHITE, path2.getTurn());
+  CPPUNIT_ASSERT_EQUAL(WHITE, path2.turn());
 
   path1.popMove(m34fu);
   CPPUNIT_ASSERT(path1 == path2);
-  CPPUNIT_ASSERT_EQUAL(WHITE, path2.getTurn());
+  CPPUNIT_ASSERT_EQUAL(WHITE, path2.turn());
 }
 
 void PathEncodingTest::testUniq()

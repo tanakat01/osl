@@ -214,7 +214,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
     if (checkmate_node > 0)
     {
       PathEncoding path(base_t::state.getTurn(), history.size()); // TODO: path ´ÉÍı
-      assert(path.getTurn() == base_t::state.getTurn());
+      assert(path.turn() == base_t::state.getTurn());
       const bool my_king_in_check
 	= base_t::state.hasEffectBy(alt(P),base_t::state.getKingPosition(P));
       if (my_king_in_check)

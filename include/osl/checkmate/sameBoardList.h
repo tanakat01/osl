@@ -108,12 +108,12 @@ namespace osl
       {
 	if (attacker == BLACK)
 	{
-	  check_assert(path.getTurn() == (isAttack ? BLACK : WHITE));
+	  check_assert(path.turn() == (isAttack ? BLACK : WHITE));
 	  update<isAttack,BLACK>(record, path);
 	}
 	else
 	{
-	  check_assert(path.getTurn() == (isAttack ? WHITE : BLACK));
+	  check_assert(path.turn() == (isAttack ? WHITE : BLACK));
  	  update<isAttack,WHITE>(record, path);
 	}
       }
