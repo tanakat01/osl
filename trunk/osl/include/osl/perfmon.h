@@ -11,7 +11,7 @@ static inline void clock_stop(const char *message,int loop){
    asm volatile(".byte 0x0f,0x31":"=A"(end));
    //   asm volatile("emms");
    unsigned long long cycles=(end-beg);
-   std::cout << std::dec << message << " : take " << cycles << "clocks, loop=" << loop 
+   std::cerr << std::dec << message << " : take " << cycles << "clocks, loop=" << loop 
              << ", clocks/loop=" <<  (cycles/loop) << "." 
 	     << std::setfill('0') << std::setw(2) 
 	     << (cycles*100/loop)-(cycles/loop)*100 

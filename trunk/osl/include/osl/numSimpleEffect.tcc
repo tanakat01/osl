@@ -231,13 +231,13 @@ namespace osl
     NumSimpleEffectTable<State> effects1(*this);
     if(!(effects1==effects)){
       if(showError){
-	std::cout << "Effect error 1" << std::endl;
-	std::cout << *this;
+	std::cerr << "Effect error 1" << std::endl;
+	std::cerr << *this;
 	for(int y=1;y<=9;y++)
 	  for(int x=9;x>0;x--){
 	    Position pos=newPosition(x,y);
 	    if(!(effects1.getEffect(pos)==effects.getEffect(pos))){
-	      std::cout << pos << ",real=" << effects.getEffect(pos) << ",ideal=" << effects1.getEffect(pos) << std::endl;
+	      std::cerr << pos << ",real=" << effects.getEffect(pos) << ",ideal=" << effects1.getEffect(pos) << std::endl;
 	    }
 	  }
       }

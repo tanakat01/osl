@@ -115,7 +115,8 @@ template<class State,class HashT>
 bool osl::HashState<State,HashT>::isConsistent(bool showError) const{
   if(!State::isConsistent(showError)) return false;
   if(hash != HashT::calcHash(*this)){
-    if(showError) std::cout << "hash missmatch" << std::endl;
+    if(showError) 
+	std::cerr << "hash missmatch" << std::endl;
     return false;
   }
   return true;
