@@ -1,7 +1,7 @@
 /* gnu_pool_alloc.h
  */
 // GCC 3.4 の pool_allocator.h カスタマイズ版
-// _S_max_bytes を 128 -> 164 に変更
+// _S_max_bytes を 128 -> 192 に変更
 // namespace osl で囲む
 // _S_force_new を定数に
 
@@ -105,7 +105,7 @@ namespace __gnu_cxx
     {
     private:
       enum {_S_align = 8};
-      enum {_S_max_bytes = 164};
+      enum {_S_max_bytes = 192};
       enum {_S_freelists = _S_max_bytes / _S_align};
 
       union _Obj
