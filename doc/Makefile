@@ -1,0 +1,3 @@
+DOXYGEN ?= doxygen
+all:
+	doxygen
