@@ -2,7 +2,8 @@
 #define _TEMPLATE_H
 namespace osl
 {
-}
+
+} // namespace osl
 
 #endif /* _TEMPLATE_H */
 // ;;; Local Variables:

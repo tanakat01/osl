@@ -58,7 +58,7 @@ BOARD_OBJS = boardTest.o ptypeTest.o maskTest.o \
 	$(patsubst %.o,move_classifier/%.o,$(MOVE_CLASSIFIER_OBJS)) \
 	$(patsubst %.o,move_order/%.o,$(MOVE_ORDER_OBJS)) \
 	move_action/safeFilter.t.o \
-	utility/pin.t.o
+	utility/pin.t.o utility/indirectEffect.t.o
 RECORD_OBJS = csaTest.o recordTest.o kisenTest.o psn.t.o
 MOVE_GENERATOR_OBJS = allMovesTest.o addEffectTest.o captureTest.o \
   escapeMovesTest.o promoteTest.o # addEffectWithoutEffectTest.o   
