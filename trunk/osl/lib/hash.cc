@@ -7,32 +7,31 @@ static boost::mt11213b mtRandom;
 namespace osl{
 
   const HashGenTable hashGenTable;
-#if 0
-  //??
-  hash_map<int,int> ii;
-  hash_map<HashKey,int> m;
-#endif
 }
 
 std::ostream& osl::operator<<(std::ostream& os,const HashKey& h){
-  return os << std::setbase(16) << std::setfill('0') << std::setw(8) <<
-    h.v[0] << ':' << h.v[1] << ':' << h.v[2] << std::setbase(10);
+  os << std::setbase(16) << std::setfill('0') << std::setw(8);
+  for (int i=0; i<4; ++i)
+    os << ':' << h.value(i);
+  return os << ':' << std::setbase(10);
 }
 
 osl::HashKey::HashKey(){
   v[0]=0;
   v[1]=0;
   v[2]=0;
+  v[3]=0;
 }
 
-osl::HashKey::HashKey(int v0,int v1,int v2){
-  v[0]=v0; v[1]=v1; v[2]=v2;
+osl::HashKey::HashKey(int v0,int v1,int v2, int v3){
+  v[0]=v0; v[1]=v1; v[2]=v2; v[3]=v3;
 }
 
 void osl::HashKey::setRandom(){
   v[0]=(unsigned int)mtRandom(); 
   v[1]=(unsigned int)mtRandom(); 
   v[2]=(unsigned int)mtRandom();
+  v[3]=(unsigned int)mtRandom();
 }
 
 osl::HashGenTable::HashGenTable(){
@@ -42,3 +41,7 @@ osl::HashGenTable::HashGenTable(){
       hashKey[i][j].setRandom();
   }
 }
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
