@@ -17,7 +17,7 @@ L_POSTFLAGS = -lm
 
 ifeq ($(CXX),icc)
 ifdef DEBUG
-PROF = -w1 -O0  -DDEBUG
+PROF = -w1 -O  -DDEBUG
 else
 PROF = -w1 -O3 -wp_ipo -ipo_obj -unroll8 -DNDEBUG # -prof_use
 endif
