@@ -1,7 +1,50 @@
 #include "osl/ptype.h"
 #include <iostream>
+#include <string>
 
 namespace osl{
+
+  std::istream& operator>>(std::istream& is, Ptype& ptype){
+    std::string s;
+    is >> s;
+    if (s == "PTYPE_EMPTY")
+      ptype = PTYPE_EMPTY;
+    else if (s == "PTYPE_EDGE")
+      ptype = PTYPE_EDGE;
+    else if (s == "PPAWN")
+      ptype = PPAWN;
+    else if (s == "PLANCE")
+      ptype = PLANCE;
+    else if (s == "PKNIGHT")
+      ptype = PKNIGHT;
+    else if (s == "PSILVER")
+      ptype = PSILVER;
+    else if (s == "PBISHOP")
+      ptype = PBISHOP;
+    else if (s == "PROOK")
+      ptype = PROOK;
+    else if (s == "KING")
+      ptype = KING;
+    else if (s == "GOLD")
+      ptype = GOLD;
+    else if (s == "PAWN")
+      ptype = PAWN;
+    else if (s == "LANCE")
+      ptype = LANCE;
+    else if (s == "KNIGHT")
+      ptype = KNIGHT;
+    else if (s == "SILVER")
+      ptype = SILVER;
+    else if (s == "BISHOP")
+      ptype = BISHOP;
+    else if (s == "ROOK")
+      ptype = ROOK;
+    else{
+      std::cerr << "Incorrect input : " << s << std::endl;
+      ptype = PTYPE_EMPTY;
+    }
+    return is;
+  }
 
   std::ostream& operator<<(std::ostream& os,const Ptype ptype){
     return os << ptypeTable.getName(ptype);

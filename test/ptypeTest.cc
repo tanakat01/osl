@@ -15,6 +15,7 @@ class ptypeTest : public CppUnit::TestFixture {
   CPPUNIT_TEST( testPromoteUnpromote );
   CPPUNIT_TEST( testShow );
   CPPUNIT_TEST( testTable );
+  CPPUNIT_TEST( testInput );
   CPPUNIT_TEST_SUITE_END();
  public:
   void testCanDropTo();
@@ -26,12 +27,31 @@ class ptypeTest : public CppUnit::TestFixture {
   void testPromoteUnpromote();
   void testShow();
   void testTable();
+  void testInput();
 };
 
 using namespace osl;
 extern bool isShortTest;
 
 CPPUNIT_TEST_SUITE_REGISTRATION(ptypeTest);
+
+void ptypeTest::testInput(){
+  std::istringstream is("GOLD ROOK PPAWN PAWN PGOLD PBISHOP");
+  Ptype g;
+  is >> g;
+  CPPUNIT_ASSERT_EQUAL( GOLD, g );
+  is >> g;
+  CPPUNIT_ASSERT_EQUAL( ROOK, g );
+  is >> g;
+  CPPUNIT_ASSERT_EQUAL( PPAWN, g );
+  is >> g;
+  CPPUNIT_ASSERT_EQUAL( PAWN, g );
+  is >> g;
+  CPPUNIT_ASSERT_EQUAL( PTYPE_EMPTY, g );
+  is >> g;
+  CPPUNIT_ASSERT_EQUAL( PBISHOP, g );
+
+}
 
 void ptypeTest::testCanDropTo(){
   CPPUNIT_ASSERT_EQUAL( false, (PtypePlayerTraits<PAWN,BLACK>::canDropTo(newPosition(4,1))));
