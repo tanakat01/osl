@@ -113,30 +113,30 @@ void evalTest::testSimpleEval(){
 void evalTest::testSoma(){
   EvalHashEffectState eState(state);
   {
-    int ret=eState.computeValWithMove(BLACK,newMove(newPosition(1,5),newPosition(1,4),PAWN,PAWN,false,BLACK) );
+    int ret=eState.computeValWithMove(newMove(newPosition(1,5),newPosition(1,4),PAWN,PAWN,false,BLACK) );
     /** 相手が取り替えさないのが最善 */
     CPPUNIT_ASSERT_EQUAL(-300, ret);
   }
   {
-    int ret=eState.computeValWithMove(BLACK,newMove(newPosition(6,5),newPosition(9,2),PBISHOP,PTYPE_EMPTY,true,BLACK) );
+    int ret=eState.computeValWithMove(newMove(newPosition(6,5),newPosition(9,2),PBISHOP,PTYPE_EMPTY,true,BLACK) );
     /** 香車取り返し only */
     CPPUNIT_ASSERT_EQUAL(-2100, ret);
   }
   {
-    int ret=eState.computeValWithMove(BLACK,newMove(newPosition(6,5),newPosition(8,3),PBISHOP,PTYPE_EMPTY,true,BLACK) );
+    int ret=eState.computeValWithMove(newMove(newPosition(6,5),newPosition(8,3),PBISHOP,PTYPE_EMPTY,true,BLACK) );
     /** 成り得 */
     CPPUNIT_ASSERT_EQUAL(-150, ret);
   }
   {
-    int ret=eState.computeValWithMove(BLACK,newMove(newPosition(6,5),newPosition(2,1),PBISHOP,KNIGHT,true,BLACK) );
+    int ret=eState.computeValWithMove(newMove(newPosition(6,5),newPosition(2,1),PBISHOP,KNIGHT,true,BLACK) );
     CPPUNIT_ASSERT_EQUAL(-1300, ret);
   }
   {
-    int ret=eState.computeValWithMove(BLACK,newMove(newPosition(8,4),newPosition(7,2),PKNIGHT,PTYPE_EMPTY,true,BLACK) );
+    int ret=eState.computeValWithMove(newMove(newPosition(8,4),newPosition(7,2),PKNIGHT,PTYPE_EMPTY,true,BLACK) );
     CPPUNIT_ASSERT_EQUAL(-1300, ret);
   }
   {
-    int ret1=eState.computeValWithMove(BLACK,newMove(newPosition(6,5),newPosition(5,4),BISHOP,PTYPE_EMPTY,false,BLACK) );
+    int ret1=eState.computeValWithMove(newMove(newPosition(6,5),newPosition(5,4),BISHOP,PTYPE_EMPTY,false,BLACK) );
     CPPUNIT_ASSERT_EQUAL(-2100, ret1);
   }
 }
@@ -158,14 +158,10 @@ void evalTest::testBug(){
   CPPUNIT_ASSERT(-400==ret ||(std::cout << "ret\t" << ret << std::endl,0));
 }
 
-int computeValWithMove(EvalHashEffectState& state, Move move) {
-  if (getPlayer(move) == BLACK)
-    return state.computeValWithMove<BLACK>(move);
-  else
-    return state.computeValWithMove<WHITE>(move);
-}
 
 void testIsEvalValueConsistent(std::string const& fileName){
+  int valNotMatch = 0, totalTest = 0;
+
   Record rec=CsaFile(fileName).getRecord();
   EvalHashEffectState eState(rec.getInitialState());
   std::vector<osl::Move> moves=rec.getMoves();
@@ -173,10 +169,23 @@ void testIsEvalValueConsistent(std::string const& fileName){
   for(unsigned int i=0;i<moves.size();i++)
   {
     const Move move=moves[i];
-    CPPUNIT_ASSERT(EvalHashEffectState::eval_t::isEvalValueConsistent(computeValWithMove(eState, move)));
+    const int valWithMove = eState.computeValWithMove(move);
+    CPPUNIT_ASSERT(EvalHashEffectState::eval_t::isEvalValueConsistent(valWithMove));
     locks[i] = new DoUndoMoveLock(eState, move); // doMove
     CPPUNIT_ASSERT(eState.isConsistent(true));
     CPPUNIT_ASSERT(EvalHashEffectState::eval_t::isEvalValueConsistent(eState.getVal()));
+    const int valAfterMove 
+      = eState.computeValWithTakeBack(getPlayer(move),getTo(move));
+    if (valWithMove != valAfterMove)
+    {
+      // 本当は一致するはずなのだが香車の利きが伸びるなどしたときは
+      // 現在の実装では一致しない
+      ++valNotMatch;
+      if (! isShortTest)
+	std::cerr << eState << move << "\n"
+		  << valWithMove << " != " << valAfterMove << "\n";
+    }
+    ++totalTest;
   }
   for(int i=(int)(moves.size()-1);i>=0;i--)
   {
@@ -184,6 +193,10 @@ void testIsEvalValueConsistent(std::string const& fileName){
     CPPUNIT_ASSERT(eState.isConsistent());
     CPPUNIT_ASSERT(EvalHashEffectState::eval_t::isEvalValueConsistent(eState.getVal()));
   }
+  CPPUNIT_ASSERT(valNotMatch < 10);
+  if (! isShortTest)
+    std::cerr << "computeValWithTakeBack " << valNotMatch << " / " << totalTest 
+	      << " = " << (double)valNotMatch/totalTest << "\n";
 }
 
 void evalTest::testIsEvalValueConsistent(){

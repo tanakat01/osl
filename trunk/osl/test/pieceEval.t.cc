@@ -1,6 +1,7 @@
 /* pieceEval.t.cc
  */
 #include "osl/pieceEval.h"
+#include "osl/pieceEval.tcc"
 #include "osl/numEffectState.h"
 #include "osl/effectUtil.h"
 #include "osl/csaString.h"
@@ -11,10 +12,12 @@ class PieceEvalTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(PieceEvalTest);
   CPPUNIT_TEST(testComputeDiffAfterMoveForRP);
+  CPPUNIT_TEST(testComputeDiffAfterMoveForRPBug);
   CPPUNIT_TEST(testComputeDiffAfterTakeBack);
   CPPUNIT_TEST_SUITE_END();
 public:
     void testComputeDiffAfterMoveForRP();
+    void testComputeDiffAfterMoveForRPBug();
     void testComputeDiffAfterTakeBack();
 };
 
@@ -69,6 +72,50 @@ void PieceEvalTest::testComputeDiffAfterMoveForRP()
   }
 }
 
+void PieceEvalTest::testComputeDiffAfterMoveForRPBug()
+{
+  NumEffectState state(CsaString(
+			 "P1 *  *  *  *  *  * -HI-KE-KY\n"
+			 "P2 *  *  * +RY+UM-GI-KI-OU * \n"
+			 "P3+TO *  *  * -FU * -GI *  * \n"
+			 "P4-FU *  * -FU * -GI+KY-FU * \n"
+			 "P5 * -FU+FU-KI * -FU-FU *  * \n"
+			 "P6+FU+FU *  * +KY * +FU * -FU\n"
+			 "P7 *  *  *  * +FU+FU * +FU * \n"
+			 "P8 *  *  *  * +KI * +GI+OU+FU\n"
+			 "P9 *  *  *  *  * +KI * +KE+KY\n"
+			 "P-00FU\n"
+			 "P-00KE\n"
+			 "P-00KE\n"
+			 "P+00KA\n"
+			 "-\n").getInitialState());
+  {
+    const Position p86 = newPosition(8,6);
+    Move m = newMove(newPosition(8,5),p86,PAWN,PAWN,false,WHITE);
+    // こちらは通る
+    const int ret = PieceEval::computeDiffAfterMoveForRP(state, m);
+    CPPUNIT_ASSERT_EQUAL(200, ret);
+    const int rets = 
+      PieceEval::computeDiffAfterMoveForRP((const SimpleBoard&)state, m);
+    CPPUNIT_ASSERT_EQUAL(200, rets);
+  }
+  {
+    const Position p36 = newPosition(3,6);
+    Move m = newMove(newPosition(3,5),p36,PAWN,PAWN,false,WHITE);
+    EffectUtil::showEffect(state, p36, std::cerr);
+    CPPUNIT_ASSERT_EQUAL(-200, 
+			 PieceEval::diffWithMove(state, m));
+
+    const int ret = PieceEval::computeDiffAfterMoveForRP(state, m);
+    // ただ取りなので得するはずだが 0 になる (9/10)
+    CPPUNIT_ASSERT_EQUAL(200, ret);
+    const int rets = 
+      PieceEval::computeDiffAfterMoveForRP((const SimpleBoard&)state, m);
+    // こちらもだめ
+    CPPUNIT_ASSERT_EQUAL(200, rets);
+  }
+}
+
 void PieceEvalTest::testComputeDiffAfterTakeBack()
 {
   NumEffectState state(CsaString(
@@ -84,6 +131,14 @@ void PieceEvalTest::testComputeDiffAfterTakeBack()
 			 "P+00FU\n"
 			 "P+00KI\n"
 			 "+\n").getInitialState());
+  {
+    const Position p44 = newPosition(4,4);
+    // EffectUtil::showEffect(state, p44, std::cerr);
+    // 利きがない場所
+    const int ret
+      = PieceEval::computeDiffAfterTakeBack(WHITE, state, p44);
+    CPPUNIT_ASSERT_EQUAL(0, ret);
+  }
   {
     const int ret
       = PieceEval::computeDiffAfterTakeBack(WHITE, state, newPosition(8,6));
@@ -127,6 +182,32 @@ void PieceEvalTest::testComputeDiffAfterTakeBack()
 #if 0
     CPPUNIT_ASSERT_EQUAL(-200, ret);
 #endif
+    CPPUNIT_ASSERT_EQUAL(0, ret);
+  }
+
+  NumEffectState state2(CsaString(
+			  "P1 *  *  *  *  *  * -HI-KE-KY\n"
+			  "P2 *  *  * +RY+UM-GI-KI-OU * \n"
+			  "P3+TO *  *  * -FU * -GI *  * \n"
+			  "P4-FU *  * -FU * -GI+KY-FU * \n"
+			  "P5 * -FU+FU-KI * -FU *  *  * \n"
+			  "P6+FU *  *  * +KY * -FU * -FU\n"
+			  "P7 *  *  *  * +FU+FU * +FU * \n"
+			  "P8 *  *  *  * +KI * +GI+OU+FU\n"
+			  "P9 *  *  *  *  * +KI * +KE+KY\n"
+			  "P+00FU\n"
+			  "P-00FU\n"
+			  "P-00FU\n"
+			  "P-00KE\n"
+			  "P-00KE\n"
+			  "P+00KA\n"
+			  "+\n").getInitialState());
+  {
+    const Position p36 = newPosition(3,6);
+    EffectUtil::showEffect(state2, p36, std::cerr);
+    // 利きがない場所
+    const int ret
+      = PieceEval::computeDiffAfterTakeBack(WHITE, state2, p36);
     CPPUNIT_ASSERT_EQUAL(0, ret);
   }
 }
