@@ -34,7 +34,7 @@ absoluteBound(unsigned int depth, bool is_lower, int bound, Player turn,
       return;
   }
 
-  const SearchMoveSet& moves = record->moves;
+  const SearchMoveSet& moves = record->moves();
   LogWriter::NodeType type = LogWriter::NORMAL;
   int new_bound = bound;
   if (is_lower) 
@@ -84,7 +84,7 @@ absoluteBound(unsigned int depth, bool is_lower, int bound, Player turn,
     if (type == LogWriter::ABNORMAL)
       return;
     bound = new_bound;
-    const MoveLogProb best_move = record->bestMove.moveLogProb();
+    const MoveLogProb best_move = record->bestMove().moveLogProb();
     for (SearchMoveSet::const_iterator p=moves.begin();
 	 p!=moves.end(); ++p)
     {
@@ -128,7 +128,8 @@ analyze(const HashKey& key, int limit) const
     return;
   const Player turn = key.turn();
   const bool is_black_turn = (turn == BLACK);
-  const int bound = (is_black_turn ? record->lowerBound : record->upperBound);
+  const int bound
+    = (is_black_turn ? record->lowerBound() : record->upperBound());
   const int bound_minus_one = bound - 1;
   MoveLogProb dummy;
   absoluteBound(0, true,  (is_black_turn ? bound : bound_minus_one), 

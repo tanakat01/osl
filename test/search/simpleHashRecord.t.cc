@@ -4,6 +4,7 @@
 #include <cppunit/extensions/HelperMacros.h>
 
 using namespace osl;
+using namespace osl::search;
 
 class SimpleHashRecordTest : public CppUnit::TestFixture 
 {
@@ -24,8 +25,7 @@ public:
     CPPUNIT_ASSERT_EQUAL(false, record.hasLowerBound(limit));
     CPPUNIT_ASSERT_EQUAL(false, record.hasUpperBound(limit));
 
-    record.lowerLimit = limit;
-    record.lowerBound = value;
+    record.setLowerBound(BLACK, limit, SearchMove(), value);
     CPPUNIT_ASSERT_EQUAL(true, record.hasLowerBound(limit));
     CPPUNIT_ASSERT_EQUAL(false, record.hasUpperBound(limit));
     
@@ -37,9 +37,8 @@ public:
     CPPUNIT_ASSERT_EQUAL(value, record.absoluteLowerBound(BLACK));
     CPPUNIT_ASSERT_EQUAL(value, record.absoluteUpperBound(WHITE));
 
-    record.lowerLimit = 0;
-    record.upperLimit = 100;
-    record.upperBound = -value;
+    record = SimpleHashRecord();
+    record.setUpperBound(BLACK, 100, SearchMove(), -value);
     CPPUNIT_ASSERT_EQUAL(false, record.hasAbsoluteLowerBound(BLACK, limit));
     CPPUNIT_ASSERT_EQUAL(true, record.hasAbsoluteLowerBound(WHITE, limit));
     CPPUNIT_ASSERT_EQUAL(true, record.hasAbsoluteUpperBound(BLACK, limit));

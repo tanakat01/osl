@@ -76,7 +76,7 @@ void SimpleHashTableTest::testIsRecordedUpper() {
   }
   const SimpleHashRecord *record = table.find(k);
   CPPUNIT_ASSERT(record);
-  CPPUNIT_ASSERT_EQUAL(value, record->upperBound);
+  CPPUNIT_ASSERT_EQUAL(value, record->upperBound());
 }
 
 void SimpleHashTableTest::testIsRecordedLower() {
@@ -91,7 +91,7 @@ void SimpleHashTableTest::testIsRecordedLower() {
   }
   const SimpleHashRecord *record = table.find(k);
   CPPUNIT_ASSERT(record);
-  CPPUNIT_ASSERT_EQUAL(value, record->lowerBound);
+  CPPUNIT_ASSERT_EQUAL(value, record->lowerBound());
 }
 
 /** 
@@ -112,7 +112,7 @@ void SimpleHashTableTest::testOverWrite() {
     record->setLowerBound(BLACK, deep_limit, m1, deep_value);
     
     CPPUNIT_ASSERT(record->hasLowerBound(deep_limit));
-    CPPUNIT_ASSERT_EQUAL(deep_value, record->lowerBound);
+    CPPUNIT_ASSERT_EQUAL(deep_value, record->lowerBound());
   }
   {
     // deep -> shallow
@@ -122,7 +122,7 @@ void SimpleHashTableTest::testOverWrite() {
     record->setLowerBound(BLACK, shallow_limit, m1, shallow_value);
 
     CPPUNIT_ASSERT(record->hasLowerBound(deep_limit));
-    CPPUNIT_ASSERT_EQUAL(deep_value, record->lowerBound);
+    CPPUNIT_ASSERT_EQUAL(deep_value, record->lowerBound());
   }
 }
 

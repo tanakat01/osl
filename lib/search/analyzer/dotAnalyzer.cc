@@ -33,7 +33,7 @@ analyzeSequence(const HashKey& root, int limit,
 
   writer->showNode(root.turn(), record, limit, 
 		   LogWriter::IMPORTANT);
-  const SearchMoveSet& moves = record->moves;
+  const SearchMoveSet& moves = record->moves();
   for (; first != last; ++first) 
   {
     const SearchMove *move = moves.find(*first);

@@ -26,7 +26,7 @@ namespace osl
 	{
 	  if (! record)
 	    break;
-	  const SearchMove best_move = record->bestMove;
+	  const SearchMove best_move = record->bestMove();
 	  if ((! best_move.validMove())
 	      || (dejavu.find(record) != dejavu.end()))
 	    break;
@@ -54,12 +54,12 @@ namespace osl
 	{
 	  if (record)
 	  {
-	    upper_limit = record->upperLimit;
+	    upper_limit = record->upperLimit();
 	    if (upper_limit > 0)
-	      upper_bound = record->upperBound;
-	    lower_limit = record->lowerLimit;
+	      upper_bound = record->upperBound();
+	    lower_limit = record->lowerLimit();
 	    if (lower_limit > 0)
-	      lower_bound = record->lowerBound;
+	      lower_bound = record->lowerBound();
 	  }
 	}
       };
@@ -156,23 +156,23 @@ void osl::search::analyzer::
 TopLevelAnalyzer::examineAll(const SimpleHashRecord *record)
 {
   assert(record);
-  const SearchMoveSet& moves = record->moves;
+  const SearchMoveSet& moves = record->moves();
   for (SearchMoveSet::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
     const SearchMove& cur_move = *p;
     /** 表に登録されていたかどうかの判定に使っている */
     int value=INVALID_VALUE;
     const SimpleHashRecord *next_record = cur_move.record;
-    if (cur_move.getMove() == record->bestMove.getMove())
+    if (cur_move.getMove() == record->bestMove().getMove())
     {
       if (next_record && next_record->hasUpperBound(1))
-	value = next_record->upperBound + eval::delta(player)*2;
+	value = next_record->upperBound() + eval::delta(player)*2;
     }
     else
     {
       // P の着手後なので Lower_bound が P にとっての Upper_bound
       if (next_record && next_record->hasLowerBound(1))
-	value = next_record->lowerBound;
+	value = next_record->lowerBound();
     }
     if (value != INVALID_VALUE)
       sorter.insert(std::make_pair
@@ -202,10 +202,10 @@ TableAnalyzer::examineTopLevel(const HashKey& key, int num_print_moves) const
     return;
   }
 
-  if (record->lowerLimit == SearchTable::CheckmateSpecialDepth)
+  if (record->lowerLimit() == SearchTable::CheckmateSpecialDepth)
   {
-    if (! record->bestMove.getMove().isPass())
-      os << "win by checkmate " << record->bestMove.getMove() << "\n";
+    if (! record->bestMove().getMove().isPass())
+      os << "win by checkmate " << record->bestMove().getMove() << "\n";
     else
       os << "lose by checkmate\n";
     return;

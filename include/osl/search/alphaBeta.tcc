@@ -201,7 +201,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
     if (AlphaBetaWindowUtil<P,base_t>::isOutOfWindow
 	(*record, limit, window, tableVal, base_t::recorder))
     {
-      bestMove = record->bestMove.moveLogProb();
+      bestMove = record->bestMove().moveLogProb();
       return tableVal;
     }
   }
@@ -209,21 +209,20 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
   // 詰将棋を呼んでみる root では沢山呼んでも問題ない
   if (record)
   {
-    const int rootCheckmateMax = checkmate::limitToCheckCount(3800);
-    int rootCheckmateLimit = rootCheckmateMax - record->checkmateNodes;
-    if (rootCheckmateLimit >= 0)
+    const int checkmate_max = checkmate::limitToCheckCount(3800);
+    const int checkmate_node = record->checkmateNodesLeft(checkmate_max);
+    if (checkmate_node > 0)
     {
       PathEncoding path(base_t::state.getTurn(), history.size()); // TODO: path 管理
       assert(path.getTurn() == base_t::state.getTurn());
-      record->checkmateNodes = rootCheckmateMax;
       const bool my_king_in_check
 	= base_t::state.hasEffectBy(alt(P),base_t::state.getKingPosition(P));
       if (my_king_in_check)
       {
 	// 相手から王手がかかっている
-	base_t::recorder.gotoCheckmateSearch(base_t::state, rootCheckmateLimit);
+	base_t::recorder.gotoCheckmateSearch(base_t::state, checkmate_node);
 	const bool lose = base_t::checkmateSearcher.template isLosingState<P>
-	  (rootCheckmateLimit, base_t::state, path, record->oracle_age, history.lastMove());
+	  (checkmate_node, base_t::state, path, record->oracle_age, history.lastMove());
 	base_t::recorder.backFromCheckmateSearch();
 	if (lose)
 	{
@@ -236,10 +235,10 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
       {
 	Move checkmateMove;
 	unsigned short oracle_age_dummy = 0;
-	base_t::recorder.gotoCheckmateSearch(base_t::state, rootCheckmateLimit);
+	base_t::recorder.gotoCheckmateSearch(base_t::state, checkmate_node);
 	const bool win = base_t::checkmateSearcher.
 	  template isWinningState<P>
-	  (rootCheckmateLimit, base_t::state, path, checkmateMove,
+	  (checkmate_node, base_t::state, path, checkmateMove,
 	   (record ? record->oracle_age : oracle_age_dummy));
 	base_t::recorder.backFromCheckmateSearch();
 	if (win)
@@ -258,10 +257,10 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& bestMove, int limit)
 
 	base_t::state.changeTurn();
 	PathEncoding threatmate_path(base_t::state.getTurn());
-	base_t::recorder.gotoCheckmateSearch(base_t::state, rootCheckmateLimit);
+	base_t::recorder.gotoCheckmateSearch(base_t::state, checkmate_node);
 	const bool threatmate 
 	  = base_t::checkmateSearcher.template isWinningState<PlayerTraits<P>::opponent>
-	  (rootCheckmateLimit, base_t::state, threatmate_path, threatmate_move,
+	  (checkmate_node, base_t::state, threatmate_path, threatmate_move,
 	   oracle_age_dummy);
 	base_t::recorder.backFromCheckmateSearch();
 	base_t::state.changeTurn();
