@@ -34,7 +34,6 @@ ProofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
   if (record->moves.empty())
   {
     leaves.insert(record);
-    fake_leaves.insert(record);
     return;	// isProof で，前の手が逃げる手になっていなかった時とか
   }
   
@@ -56,7 +55,6 @@ ProofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
 
   const CheckMoveList& l = record->moves;
   // ここはOrNode なのでどれか一つを選ぶ
-  bool check_move_found = false;
   for (CheckMoveList::const_iterator p=l.begin(); p!=l.end(); ++p)
   {
     const PathEncoding newPath(path, p->move);
@@ -74,32 +72,13 @@ ProofTreeTraverser::orNode(Move lastMove, const CheckHashRecord *record,
 
       writer.decDepth();
       writer.showMoveAfter(record, *p);
-      if (! count_fakes)
-	return;
-      check_move_found = true;
-    }
-    else if (count_fakes && p->record)
-    {
-      if (! isFinal(p->record->proofDisProof))
-	fake_count += getDisProof(p->record->proofDisProof);
-      else if (isCheckmateFail(p->record->proofDisProof)
-	       || p->record->findLoop(newPath)) // Checkmate や NoEscapeは除外
-      {
-	TreeWriter writer;
-	DisproofTreeTraverser traverser(writer, true);
-	traverser.traverseOrNode(MOVE_INVALID, p->record, newPath, false);
-	fake_leaves.insert(traverser.getLeaveSet().begin(),
-			   traverser.getLeaveSet().end());
-      }
+      return;
     }
   }
 
   // 証明に必要な指手を見つけられなかった
-  if (! check_move_found)
-  {
-    std::cerr << "corrupt proof tree\n";
-    throw CorruptCheckTable(record, "best move not found in proof or-node");
-  }
+  std::cerr << "corrupt proof tree\n";
+  throw CorruptCheckTable(record, "best move not found in proof or-node");
 }
 
 
@@ -130,7 +109,6 @@ ProofTreeTraverser::andNode(Move, const CheckHashRecord *record,
   if (record->finalByDominance)
   {
     leaves.insert(record);
-    fake_leaves.insert(record);
     writer.writeln("finalByDominance");
     return;
   }  
@@ -139,7 +117,6 @@ ProofTreeTraverser::andNode(Move, const CheckHashRecord *record,
   if (l.empty())
   {
     leaves.insert(record);
-    fake_leaves.insert(record);
     return;
   }
   
