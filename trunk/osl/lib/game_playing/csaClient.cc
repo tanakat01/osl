@@ -10,9 +10,8 @@
 
 osl::game_playing::
 CsaClient::CsaClient(ComputerPlayer *black, ComputerPlayer *white,
-		     GameState& s, CsaLogger& l,
-		     std::istream& is, std::ostream& os)
-  : CuiClient(black, white, s, l, is, os)
+		     CsaLogger& l, std::istream& is, std::ostream& os)
+  : CuiClient(black, white, l, is, os)
 {
   setComputerPlayer(WHITE, true);
 }
@@ -61,8 +60,8 @@ CsaClient::readAndProcessCommand()
   }
   
   const long op_think_time = csa_time.makeOpMove();
-  const Move op_move=record::csa::strToMove(line, state.state());
-  if (! state.state().isValidMove(op_move, false))
+  const Move op_move=record::csa::strToMove(line, state->state());
+  if (! state->state().isValidMove(op_move, false))
   {
     return;
   }
@@ -80,7 +79,7 @@ void osl::game_playing::
 CsaClient::processComputerMove(Move best_move, int my_think_time)
 {
   if ((best_move.isPass())
-      || (! state.state().isValidMove(best_move)))
+      || (! state->state().isValidMove(best_move)))
   {
     os << "%TORYO\n";
     logger.resign();

@@ -14,14 +14,14 @@ struct osl::game_playing::GameState::State
   std::stack<HashKey> hash_stack;
   int moves;
   
-  State() : state(SimpleState(HIRATE)), moves(0)
+  State(const SimpleState& initial_state) : state(initial_state), moves(0)
   {
   }
 };
 
 osl::game_playing::
-GameState::GameState() 
-  : stack(new State())
+GameState::GameState(const SimpleState& initial_state) 
+  : stack(new State(initial_state))
 {
 }
 
@@ -58,9 +58,9 @@ GameState::state() const
 }
 
 int osl::game_playing::
-GameState::ply() const 
+GameState::moves() const 
 { 
-  return stack->moves / 2 + 1; 
+  return stack->moves;
 }
 
 /* ------------------------------------------------------------------------- */

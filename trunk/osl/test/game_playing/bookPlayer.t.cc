@@ -25,7 +25,7 @@ public:
     moves.push_back(m34fu);
     
     BookPlayer white(new RecordTracer(moves), new ResignPlayer());
-    GameState state;
+    GameState state((SimpleState(HIRATE)));
 
     white.pushMove(m76fu);
     state.pushMove(m76fu);

@@ -8,9 +8,8 @@
 
 osl::game_playing::
 GnuShogiClient::GnuShogiClient(ComputerPlayer *black, ComputerPlayer *white,
-			       GameState& s, CsaLogger& l,
-			       std::istream& is, std::ostream& os)
-  : CuiClient(black, white, s, l, is, os)
+			       CsaLogger& l, std::istream& is, std::ostream& os)
+  : CuiClient(black, white, l, is, os)
 {
   setComputerPlayer(WHITE, true);
 }
@@ -58,8 +57,8 @@ GnuShogiClient::readAndProcessCommand()
   if (isdigit(line[0]) || line[1] == '*') // FIXME
   {
     const long op_think_time = csa_time.makeOpMove();
-    const Move op_move=record::psn::strToMove(line, state.state());
-    if (! state.state().isValidMove(op_move))
+    const Move op_move=record::psn::strToMove(line, state->state());
+    if (! state->state().isValidMove(op_move))
     {
       return;
     }
@@ -82,15 +81,15 @@ void osl::game_playing::
 GnuShogiClient::processComputerMove(Move best_move, int my_think_time)
 {
   if ((best_move.isPass())
-      || (! state.state().isValidMove(best_move)))
+      || (! state->state().isValidMove(best_move)))
   {
-    os << ((alt(state.state().getTurn()) == BLACK) ? "Black" : "White")
+    os << ((alt(state->state().getTurn()) == BLACK) ? "Black" : "White")
 	      << " mates!\n";
     logger.resign();
     throw EndGame();
   }
 
-  const int ply = state.ply();
+  const int ply = state->ply();
   os << ply << ". ... " << record::psn::show(best_move)
 	    << "  " << csa_time.getMyLeft() << std::endl << std::flush;
 

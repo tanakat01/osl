@@ -21,10 +21,10 @@ namespace osl
     protected:
       CArray<ComputerPlayer*,2> players;
       CArray<bool,2> computers;
-      GameState& state;
+      boost::scoped_ptr<GameState> state;
       CsaLogger& logger;
       CsaTime csa_time;
-
+      
       ComputerPlayer *player(Player turn) const
       {
 	return players[playerToIndex(turn)];
@@ -34,9 +34,10 @@ namespace osl
       /**
        * @param black, white 0 の場合，その手番をコンピュータにできない
        */
-      GameManager(ComputerPlayer *black, ComputerPlayer *white,
-		  GameState& s, CsaLogger& l);
+      GameManager(ComputerPlayer *black, ComputerPlayer *white, CsaLogger& l);
       virtual ~GameManager();
+      void load(const char *csa_filename, bool verbose=false);
+
       void setComputerPlayer(Player turn, bool is_computer)
       {
 	computers[playerToIndex(turn)] = is_computer;
@@ -45,6 +46,7 @@ namespace osl
       {
 	return computers[playerToIndex(turn)] && player(turn); 
       }
+
       const Move computerMove(int& seconds);
       int eval(Player turn, Move m);
     protected:
