@@ -277,14 +277,14 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, AlphaBetaWindow w,
   typedef alpha_beta::AlphaBetaSearchPolicy<AlphaBeta,Turn>
     ab_policy_t;
 
-  base_t::nullWindow.alpha() = w.alpha() + base_t::delta(P);
-  assert(base_t::nullWindow.alpha() % 2);
+  base_t::null_window.alpha() = w.alpha() + base_t::delta(P);
+  assert(base_t::null_window.alpha() % 2);
   // null window search
-  base_t::recorder.tryMove(moved, base_t::nullWindow.alpha(), base_t::curLimit);
+  base_t::recorder.tryMove(moved, base_t::null_window.alpha(), base_t::curLimit);
   base_t::curLimit -= moved.getLogProb();
   assert(0 <= base_t::curLimit);
 
-  null_policy_t nullPolicy(this, base_t::getNullWindow());
+  null_policy_t nullPolicy(this, base_t::nullWindow());
   int val = framework_t::template searchAllMoves<Turn,null_policy_t>(nullPolicy, bestMove);
 
   base_t::curLimit += moved.getLogProb();

@@ -28,10 +28,10 @@ namespace osl
     {
       typedef SearchFramework<State,MoveGenerator,Table,Recorder,
 			      Probabilities> framework_t;
-    private:
-      NullWindow window;
+    protected:
+      NullWindow null_window;
     public:
-      const NullWindow nullWindow() const { return window; }
+      const NullWindow nullWindow() const { return null_window; }
       explicit NullWindowSearch(const State& s, 
 				typename framework_t::checkmate_t& checker,
 				MoveStack& moves, Table *t,
