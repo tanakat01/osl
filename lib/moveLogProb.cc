@@ -1,5 +1,5 @@
+#include "osl/moveLogProb.h"
 #include <cassert>
-#include <osl/moveLogProb.h>
 namespace osl{
   std::ostream& operator<<(std::ostream& os,MoveLogProb const& moveLogProb){
     return os << "MoveLogProb("<< moveLogProb.getMove() << "," <<

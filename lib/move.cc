@@ -1,6 +1,6 @@
+#include "osl/piece.h"
+#include "osl/move.h"
 #include <iterator>
-#include <osl/piece.h>
-#include <osl/move.h>
 namespace osl{
 std::ostream& operator<<(std::ostream& os,const Move move){
   Player turn=getPlayer(move);
