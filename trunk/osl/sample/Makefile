@@ -1,0 +1,44 @@
+# Makefile.mf
+
+ CXX      = g++
+# CXX = icc
+#
+# DEBUG = true
+
+OSL_ADD_INCLUDE_DIR=../include
+OSL_INCLUDE_DIR=$(OSL_ADD_INCLUDE_DIR)/osl
+OSL_LIB_DIR=../lib
+INCLUDES = -I$(OSL_ADD_INCLUDE_DIR)
+
+# INCLUDES =  -I/usr/local/lib/glib/include -I/usr/lib/glib/include -I/usr/include/gtk-1.2/ -I/usr/include/glib-1.2/
+L_FLAGS =  -L$(OSL_LIB_DIR)
+# L_POSTFLAGS = -lpthread -lgtk -lgdk -lglib -lXext -lX11 -lm -lgmodule -ldl
+L_POSTFLAGS = -lm 
+
+ifeq ($(CXX),icc)
+ifdef DEBUG
+PROF = -w1 -O0  -DDEBUG
+else
+PROF = -w1 -O3 -wp_ipo -ipo_obj -unroll8 -DNDEBUG # -prof_use
+endif
+L_FLAGS +=  -L/opt/intel/compiler60/ia32/lib
+else
+ifdef DEBUG
+PROF = -Wall -Wno-non-template-friend -O0 -g -DDEBUG
+else
+PROF = -Wall -Wno-non-template-friend -O6 -mcpu=athlon -fomit-frame-pointer -finline-limit=600 -DNDEBUG
+# PROF = -Wall -Wno-non-template-friend -O6 -mcpu=athlon -fomit-frame-pointer -freg-struct-return -finline-limit=600 -DNDEBUG
+# PROF = -Wall -Wno-non-template-friend -O3 -finline-limit=9600 -DNDEBUG
+endif
+L_FLAGS +=  -L/usr/local/lib 
+endif
+
+CXXFLAGS =  $(PROF) $(INCLUDES)
+
+evalPiece : evalPiece.o
+	$(CXX) $(L_FLAGS) -o evalPiece evalPiece.o $(L_POSTFLAGS) $(OSL_LIB_DIR)/libosl.a 
+
+clean: 
+	rm -f core *.o $(PROGNAME) nohup.out
+distclean: clean 
+	rm -f *~
