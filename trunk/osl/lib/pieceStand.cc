@@ -30,10 +30,10 @@ namespace osl
 std::ostream& osl::operator<<(std::ostream& os, osl::PieceStand stand)
 {
   os << "(stand";
-  for (int i=KING; i<=ROOK; ++i)
+  for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
   {
-    const Ptype p = (Ptype)i;
-    os << ' ' << stand.get(p);
+    const Ptype ptype = PieceStand::order[i];
+    os << ' ' << stand.get(ptype);
   }
   return os << ")";
 }

@@ -2,6 +2,7 @@
  */
 #include "osl/checkmate/h_seed/nearKing24.h"
 #include "osl/stat/sparseInstance.h"
+#include "osl/pieceEval.h"
 #include <iostream>
 #include <fstream>
 
@@ -26,7 +27,6 @@ NearKing24::init(const NumEffectState& state, const Player defender)
 void osl::checkmate::h_seed::
 NearKing24::set_stands(const NumEffectState& state)
 {
-  // TODO: ここは countOffBoard を使えば高速化可能
   const Player attacker = alt(defender);
   attack_stand  = PieceStand();
   defense_stand = PieceStand();
@@ -43,31 +43,16 @@ NearKing24::set_castle(const NumEffectState& state)
 {
   const Position pos = state.getKingPosition(defender);
   king_position = positionForBlack(pos, defender);
-	
-  set_location(state,  2, 2);
-  set_location(state,  1, 2);
-  set_location(state,  0, 2);
-  set_location(state, -1, 2);
-  set_location(state, -2, 2);
-  set_location(state,  2, 1);
-  set_location(state,  1, 1);
-  set_location(state,  0, 1);
-  set_location(state, -1, 1);
-  set_location(state, -2, 1);
-  set_location(state,  2, 0);
-  set_location(state,  1, 0);
-  set_location(state, -1, 0);
-  set_location(state, -2, 0);
-  set_location(state,  2,-1);
-  set_location(state,  1,-1);
-  set_location(state,  0,-1);
-  set_location(state, -1,-1);
-  set_location(state, -2,-1);
-  set_location(state,  2,-2);
-  set_location(state,  1,-2);
-  set_location(state,  0,-2);
-  set_location(state, -1,-2);
-  set_location(state, -2,-2);
+
+  for (int y=2; y>=-2; --y)
+  {
+    for (int x=2; x>=-2; --x)
+    {
+      if ((y==0) && (x == 0))
+	continue;
+      set_location(state,  x, y);
+    }
+  }
 }
 
 void osl::checkmate::h_seed::
@@ -166,7 +151,8 @@ NearKing24::make_instance() const
     result.push_back(SparseElement(castle_index, 1));
     const int effect_index = NearKing24::EFFECT_INDEX + i;
     assert(effect_index < NearKing24::KING_INDEX);
-    result.push_back(SparseElement(effect_index, attack_effect[i]));
+    if (attack_effect[i])
+      result.push_back(SparseElement(effect_index, attack_effect[i]));
   }
   const int x = getX(king_position);
   const int y = getY(king_position);
@@ -181,11 +167,12 @@ NearKing24::make_instance() const
     const int attack_count = attack_stand.get(ptype);
     if (attack_count)
       result.push_back(SparseElement(ATTACK_STAND_INDEX + i, attack_count));
-    const int defense_count = attack_stand.get(ptype);
+    const int defense_count = defense_stand.get(ptype);
     if (defense_count)
-      result.push_back(SparseElement(ATTACK_STAND_INDEX + i, defense_count));
+      result.push_back(SparseElement(DEFENSE_STAND_INDEX + i, defense_count));
   }
-  result.push_back(SparseElement(MATERIAL_INDEX, material_balance));
+  if (material_balance)
+    result.push_back(SparseElement(MATERIAL_INDEX, material_balance));
   return result;
 }
 
@@ -196,10 +183,13 @@ NearKing24::make_instance2(const stat::SparseInstance& a)
   SparseInstance result;
   for (SparseInstance::const_iterator p=a.begin(); p!=a.end(); ++p)
   {
+    assert(p->value);
     for (SparseInstance::const_iterator q=p; q!=a.end(); ++q)
     {
+      assert(q->value);
       const int index = p->index*MAX_INDEX + q->index;
       const int value = (p==q) ? p->value : p->value*q->value;
+      assert(value);
       result.push_back(SparseElement(index, value));
     }
   }
