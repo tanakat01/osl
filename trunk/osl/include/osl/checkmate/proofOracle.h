@@ -22,9 +22,10 @@ namespace osl
       explicit ProofOracleAttack(const CheckHashRecord *g=0) : guide(g)
       {
 	check_assert((!guide) 
-		     || (isCheckmateSuccess(guide->proofDisProof)
-			 && ((guide->proofDisProof == NoEscape)
-			     || guide->hasBestMove())));
+		     || ((isCheckmateSuccess(guide->proofDisProof)
+			  && ((guide->proofDisProof == NoEscape)
+			      || guide->hasBestMove()))
+			 || (guide->dump(), 0)));
       }
       Move oracle() 
       {

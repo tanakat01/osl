@@ -5,6 +5,9 @@
 
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/proofDisProof.h"
+#ifdef CHECKMATE_DEBUG
+#  include "osl/stat/ratio.h"
+#endif
 #include <ext/slist>
 
 namespace osl
@@ -58,10 +61,17 @@ namespace osl
 			   CheckHashRecord *& finalByDominance, 
 			   CheckHashRecord& record)
       {
+#ifdef SAMEBOARDLIST_STAT
+	static stat::Ratio ratioDom("SameBoardList: disproof by dominance");
+	static stat::Ratio ratio("SameBoardList: proof by sim");
+#endif
 	// key の方が record より詰みにくい
 	assert(! record.isVisited);
 	const unsigned int p = getProof(record.proofDisProof);
 	const unsigned int d = getDisProof(record.proofDisProof);
+#ifdef SAMEBOARDLIST_STAT
+	ratioDom.add(d == 0);
+#endif
 	if (d == 0)
 	{
 	  disProofUL = d;
@@ -75,6 +85,9 @@ namespace osl
 	{
 	  proofLL    = std::max(p, proofLL);
 	  disProofUL = std::min(d, disProofUL);
+#ifdef SAMEBOARDLIST_STAT
+	  ratio.add(p == 0);
+#endif	  
 	}
       }
       template <bool CheckPropagateByDominance>
@@ -83,10 +96,17 @@ namespace osl
 			   CheckHashRecord *& finalByDominance,
 			   CheckHashRecord& record)
       {
+#ifdef SAMEBOARDLIST_STAT
+	static stat::Ratio ratioDom("SameBoardList: proof by dominance");
+	static stat::Ratio ratio("SameBoardList: disproof by sim");
+#endif	
 	// key の方が record より詰みやすい
 	assert(! record.isVisited);
 	const unsigned int p = getProof(record.proofDisProof);
 	const unsigned int d = getDisProof(record.proofDisProof);
+#ifdef SAMEBOARDLIST_STAT
+	ratioDom.add(p == 0);
+#endif
 	if (p == 0)
 	{
 	  proofUL = p;
@@ -100,6 +120,9 @@ namespace osl
 	{
 	  proofUL    = std::min(p, proofUL);
 	  disProofLL = std::max(d, disProofLL);
+#ifdef SAMEBOARDLIST_STAT
+	  ratio.add(d == 0);
+#endif	  
 	}
       }
 
