@@ -109,7 +109,7 @@ SearchPlayer::selectBestMove(const GameState& state, int total_seconds)
 {
   // 330手指せるようにする
   // http://www32.ocn.ne.jp/~yss/csa14rep.html
-  // 早指しが目立つので240にしておく
+  // 90秒から1秒将棋に入るので240で良い (330-90)
   total_seconds -= (240 - static_cast<int>(state.moveHistory().size()));
   const int seconds_for_this_move 
     = ((total_seconds <= 1) 
