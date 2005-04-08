@@ -149,7 +149,7 @@ SearchPlayer::opponentBestMove(const GameState& gameState)
 
       if (!it->getMove().isPass()
 	  && ((alt(turn) == BLACK && it->record->upperBound() > bestValue)
-	      || (alt(turn) == WHITE) && it->record->upperBound() < bestValue))
+	      || (alt(turn) == WHITE && it->record->upperBound() < bestValue)))
       {
 	bestMove = it->getMove();
 	bestValue = it->record->upperBound();
