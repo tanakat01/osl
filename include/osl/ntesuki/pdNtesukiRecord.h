@@ -1,6 +1,7 @@
 #ifndef _NTESUKI_PD_NTESUKI_RECORD_H
 #define _NTESUKI_PD_NTESUKI_RECORD_H
 #include "osl/ntesuki/pdNtesukiResult.h"
+#include "osl/ntesuki/ntesukiExceptions.h"
 #include "osl/checkmate/checkAssert.h"
 #include "osl/misc/carray.h"
 #include "osl/state/hashEffectState.h"
@@ -31,37 +32,18 @@ namespace osl
 	PdNtesukiRecord* record;
 	const char *file;
 	int line;
-	HashEffectState const&state;
+	NumEffectState const&state;
       public:
 	VisitLock(PdNtesukiRecord* record, const char *file = NULL, int line = 0,
-		  HashEffectState const& state)
+		  NumEffectState const& state)
 	  : record(record), file(file), line(line), state(state)
 	{
-	  if (record->isVisited())
-	  {
-	    std::cerr << "assertion: record->isVisited() failed\n"
-		      << "in PdNtesukiRecord::VisitLock\n";
-	    std::cerr << "state\n" << state
-		      << state.getHash() << "\n";
-	    if (file)
-	      std::cerr << "called from: " << file << "\tline " << line << "\n";
-	    abort();
-	  }
+	  ntesuki_assert(!record->isVisited());
 	  record->setVisited();
 	}
 	~VisitLock()
 	{
-	  if (!record->isVisited())
-	  {
-	    std::cerr << "assertion: !record->isVisited() failed\n"
-		      << "in PdNtesukiRecord::~VisitLock\n";
-	    std::cerr << "state\n" << state
-		      << state.getHash() << "\n";
-	    if (file)
-	      std::cerr << "called from: " << file << "\tline " << line << "\n";
-	    abort();
-
-	  }
+	  ntesuki_assert(record->isVisited());
 	  record->resetVisited();
 	}
       };
@@ -71,37 +53,18 @@ namespace osl
 	PdNtesukiRecord* record;
 	const char *file;
 	int line;
-	HashEffectState const&state;
+	NumEffectState const&state;
       public:
 	UnVisitLock(PdNtesukiRecord* record, const char *file = NULL, int line = 0,
-		    HashEffectState const& state)
+		    NumEffectState const& state)
 	  : record(record), file(file), line(line), state(state)
 	{
-	  if (!record->isVisited())
-	  {
-	    std::cerr << "assertion: !record->isVisited() failed\n"
-		      << "in PdNtesukiRecord::UnVisitLock\n";
-	    std::cerr << "state\n" << state
-		      << state.getHash() << "\n";
-	    if (file)
-	      std::cerr << "called from: " << file << "\tline " << line << "\n";
-	    abort();
-	  }
+	  ntesuki_assert(record->isVisited());
 	  record->resetVisited();
 	}
 	~UnVisitLock()
 	{
-	  if (record->isVisited())
-	  {
-	    std::cerr << "assertion: record->isVisited() failed\n"
-		      << "in PdNtesukiRecord::~UnVisitLock\n";
-	    std::cerr << "state\n" << state
-		      << state.getHash() << "\n";
-	    if (file)
-	      std::cerr << "called from: " << file << "\tline " << line << "\n";
-	    abort();
-
-	  }
+	  ntesuki_assert(!record->isVisited());
 	  record->setVisited();
 	}
       };
@@ -126,7 +89,7 @@ namespace osl
       unsigned short distance;
       HashKey key;
       
-      MoveVector moves_checkmate, moves_ntesuki;
+      MoveVector moves;
 
       PdNtesukiRecord(const Position& last_to, signed short distance,
 		      const HashKey& key);
@@ -155,10 +118,9 @@ namespace osl
 	visited = false;
       }
 
-      bool needMoveGeneration(int passLeft) const
+      bool needMoveGeneration() const
       {
-	return (0 == passLeft) ?
-	  moves_checkmate.empty() : moves_ntesuki.empty();
+	return moves.empty();
       }
 
       void setPath(const PathEncoding& p)
@@ -173,13 +135,7 @@ namespace osl
 
       void setBestMove(const Move& m)
       {
-#if 0
-	std::cerr << "setBestMove\n "
-		  << key << "\n "
-		  << m << "\n";
-	if (m.isValid())
-	  std::cerr << " " << key.newHashWithMove(m) << "\n";
-#endif
+	//ntesuki_assert(bestMove.isInvalid());
 	bestMove = m;
       }
 

@@ -185,20 +185,7 @@ defense(int min_ntesuki,
   }
 
   //defence moves
-  MoveVector moves;
-  if (!record->moves_ntesuki.empty())
-  {
-    moves = record->moves_ntesuki;
-  }
-  else if (!record->moves_checkmate.empty())
-  {
-    moves = record->moves_checkmate;
-  }
-  else//both empty
-  {
-    //assert(((*record)[0]).isCheckmateSuccess() || verbose);
-    return;
-  }
+  MoveVector moves = record->moves;
   assert(!moves.empty() || verbose);
 
   for (unsigned int i = 0; i < moves.size(); ++i)
