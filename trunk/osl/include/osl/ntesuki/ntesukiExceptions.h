@@ -22,7 +22,7 @@ try\
 }\
 catch (DfpnError err)\
 {\
-  std::cerr << state << passLeft << "\n";\
+  std::cerr << state << pass_left << "\n";\
   ntesuki_assert(false);\
 }
 #else

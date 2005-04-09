@@ -328,13 +328,13 @@ defenseForProof(const HashKey& key,
   //王手のかかっている局面
   if (underAttack)
   {
-    if (record->needMoveGeneration(0))
+    if (record->needMoveGeneration())
     {
       GenerateEscapeKing::generate(static_cast<const NumEffectState&>(state),
-				   record->moves_checkmate);
+				   record->moves);
     }
-    moves = record->moves_checkmate;
-    moves_orig = record_orig->moves_checkmate;
+    moves = record->moves;
+    moves_orig = record_orig->moves;
 
     if (moves.empty())
     {
@@ -413,10 +413,10 @@ defenseForProof(const HashKey& key,
     {
       GetDefenseMoves gdm;
       gdm.template generate<P>(static_cast<const NumEffectState&>(state),
-			       record->moves_ntesuki, last_to);
+			       record->moves, last_to);
     }
-    moves = record->moves_ntesuki;
-    moves_orig = record_orig->moves_ntesuki;
+    moves = record->moves;
+    moves_orig = record_orig->moves;
 
     if (moves.empty())
     {

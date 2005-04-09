@@ -1,4 +1,6 @@
 #include "osl/ntesuki/ntesukiSimulationSearcher.h"
+#include "osl/ntesuki/ntesukiSimulationSearcherProof.tcc"
+#include "osl/ntesuki/ntesukiSimulationSearcherDisproof.tcc"
 #include "osl/ntesuki/dfpnNtesuki.h"
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include "osl/record/csaString.h"

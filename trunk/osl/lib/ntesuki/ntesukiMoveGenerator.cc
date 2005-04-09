@@ -2,89 +2,370 @@
  */
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include "osl/state/numEffectState.h"
+#include "osl/effect_util/neighboring8Direct.h"
+#include "osl/effect_util/neighboring25Direct.h"
+#include "osl/move_generator/escape.h"
+#include "osl/move_classifier/canAttackInNMoves.h"
+#include "osl/move_classifier/moveAdaptor.h"
+#include "osl/move_classifier/safeMove.h"
+#include "osl/move_generator/legalMoves.h"
+#include "osl/move_generator/addEffect.h"
+#include "osl/move_generator/drop.h"
+#include "osl/move_generator/kingWalk.h"
+#include "osl/move_generator/openKingRoad.h"
+#include "osl/move_generator/dropAroundKing8.h"
+#include "osl/move_generator/captureEffectToAroundKing8.h"
+#include "osl/move_classifier/check.h"
+#include "osl/move_action/store.h"
 #include <iostream>
 
-osl::ntesuki::
-GetAttackMoves::~GetAttackMoves()
-{
-  if (verbose)
-  {
-    std::cerr << "GetAttackMoves\t"
-	      << reducedMovesCount << "/"
-	      << allMovesCount << "\n";
-  }
-}
+/*
+ * n 手すき探索で用いる move generator.
+ */
 
-osl::ntesuki::
-GetMultipleAttackMoves::~GetMultipleAttackMoves()
-{
-  if (verbose)
-  {
-    std::cerr << "GetMultipleAttackMoves\t"
-	      << reducedMovesCount << "/"
-	      << allMovesCount << "\n";
-  }
-}
-
-osl::ntesuki::
-GetLimitedAttackMoves::~GetLimitedAttackMoves()
-{
-  if (verbose)
-  {
-    std::cerr << "GetLimitedAttackMoves\t"
-	      << reducedMovesCount << "/"
-	      << allMovesCount << "\n";
-  }
-}
-
-osl::ntesuki::
-GetVeryLimitedAttackMoves::~GetVeryLimitedAttackMoves()
-{
-  if (verbose)
-  {
-    std::cerr << "GetVeryLimitedAttackMoves\t"
-	      << reducedMovesCount << "/"
-	      << allMovesCount << "\n";
-  }
-}
-
-#if 0
 namespace osl
 {
   namespace ntesuki
   {
-    template struct GetMultipleAttackMoves <NumEffectState>;
-    template struct GetAttackMoves <NumEffectState>;
-    template struct GetLimitedAttackMoves <NumEffectState>;
-  }
-}
-
-
-template <>
-unsigned int
-osl::ntesuki::GetMultipleAttackMoves<osl::NumEffectState>::allMovesCount;
-
-template <>
-unsigned int
-osl::ntesuki::GetMultipleAttackMoves<osl::NumEffectState>::reducedMovesCount;
-
-template <>
-unsigned int
-osl::ntesuki::GetAttackMoves<osl::NumEffectState>::allMovesCount;
-
-template <>
-unsigned int
-osl::ntesuki::GetAttackMoves<osl::NumEffectState>::reducedMovesCount;
-
-template <>
-unsigned int
-osl::ntesuki::GetLimitedAttackMoves<osl::NumEffectState>::allMovesCount;
-
-template <>
-unsigned int
-osl::ntesuki::GetLimitedAttackMoves<osl::NumEffectState>::reducedMovesCount;
-#else
+    /* ----------------------------------------------------------------------
+     * Utility
+     * ----------------------------------------------------------------------
+     */
+    /**
+     * 主にテストで使うための move generator. 全ての手を生成する.
+     */
+    inline
+    bool
+    hasEffectByBigPieces (const NumEffectState& state,
+			  const Player player,
+			  const Position pos)
+    {
+#if OSL_WORDSIZE == 64
+      const PieceMask bigPieceMask (container::PieceMaskBase(
+							     PieceMask::numToMask (PtypeTraits<ROOK>::indexMin)
+							     | PieceMask::numToMask (PtypeTraits<ROOK>::indexMin + 1)
+							     | PieceMask::numToMask (PtypeTraits<BISHOP>::indexMin)
+							     | PieceMask::numToMask (PtypeTraits<BISHOP>::indexMin + 1)));
+      
+      const PieceMask pieceMask = (state.getOnBoardMask (player)
+				   & state.getEffect (pos)
+				   & bigPieceMask);
+      return pieceMask.any();
+#elif OSL_WORDSIZE == 32
+      // TODO: 多分このコードで64bit 環境と共通にできると思うんだけど
+      // 締切まではそのままに
+      PieceMask bigPieceMask;
+      bigPieceMask.set(PtypeTraits<ROOK>::indexMin);
+      bigPieceMask.set(PtypeTraits<ROOK>::indexMin + 1);
+      bigPieceMask.set(PtypeTraits<BISHOP>::indexMin);
+      bigPieceMask.set(PtypeTraits<BISHOP>::indexMin + 1);
+      const PieceMask pieceMask = (state.getOnBoardMask (player)
+				   & state.getEffect (pos)
+				   & bigPieceMask);
+      return pieceMask.any();
 #endif
+    }
+
+    inline
+    void
+    getCheckMoves (const NumEffectState& state, MoveVector& moves)
+    {
+      using namespace move_classifier;
+
+      const Position targetKing
+	= state.getKingPosition(alt(state.getTurn()));
+      const bool counterCheck = 
+	state.hasEffectBy(alt(state.getTurn()),
+			  state.getKingPosition(state.getTurn()));
+      if (counterCheck)
+      {
+	MoveVector escape;
+	GenerateEscapeKing::generate(state, escape);
+
+	for (size_t i=0; i<escape.size(); ++i)
+	{
+	  if (PlayerMoveAdaptor<Check>::isMember(state, escape[i]))
+	    moves.push_back(escape[i]);
+	}
+      }
+      else
+      {
+	move_action::Store store(moves);
+	move_generator::GenerateAddEffect<true>::generate
+	  (state.getTurn(), static_cast<const NumEffectState&>(state), targetKing, store);
+
+      }
+    }
+      
+    /* ----------------------------------------------------------------------
+     * BASE
+     * ----------------------------------------------------------------------
+     */
+    NtesukiAttackMoveGenerator::
+    NtesukiAttackMoveGenerator(bool verbose)
+      : verbose(verbose) {}
+    NtesukiAttackMoveGenerator::~NtesukiAttackMoveGenerator() {}
+    template <Player P>
+    void NtesukiAttackMoveGenerator::
+    generate(const NumEffectState& state,
+	     osl::MoveVector& moves)
+    {
+      const Position pos = state.template getKingPosition<P>();
+      const bool check = state.hasEffectBy(PlayerTraits<P>::opponent, pos);
+
+      if (check)
+      {
+	GenerateEscapeKing::generate(state, moves);
+      }
+    }
+    template void NtesukiAttackMoveGenerator::generate<BLACK>(const NumEffectState& state,
+	     osl::MoveVector& moves);
+    template void NtesukiAttackMoveGenerator::generate<WHITE>(const NumEffectState& state,
+	     osl::MoveVector& moves);
+
+    NtesukiDefenseMoveGenerator::
+    NtesukiDefenseMoveGenerator(bool verbose)
+	: verbose(verbose) {}
+    NtesukiDefenseMoveGenerator::~NtesukiDefenseMoveGenerator() {}
+    template <Player P>
+    void NtesukiDefenseMoveGenerator::
+    generate(const NumEffectState& state,
+	     osl::MoveVector& moves)
+    {
+      const Position pos = state.template getKingPosition<P>();
+      const bool check = state.hasEffectBy(PlayerTraits<P>::opponent, pos);
+
+      if (check)
+      {
+	GenerateEscapeKing::generate(state, moves);
+      }
+    }
+    template void NtesukiDefenseMoveGenerator::generate<BLACK>(const NumEffectState& state,
+	     osl::MoveVector& moves);
+    template void NtesukiDefenseMoveGenerator::generate<WHITE>(const NumEffectState& state,
+	     osl::MoveVector& moves);
+
+    /* ----------------------------------------------------------------------
+     * ATTACK
+     * ----------------------------------------------------------------------
+     */
+    /* GetAllAttackMoves
+     */
+    GetAllAttackMoves::GetAllAttackMoves(bool verbose)
+      : NtesukiAttackMoveGenerator(verbose) {}
+    GetAllAttackMoves::~GetAllAttackMoves() {}
+    template <Player P>
+    void GetAllAttackMoves::
+    generate(const NumEffectState& state,
+	     osl::MoveVector& moves)
+    {
+      LegalMoves::generate(state, moves);
+    }
+    template void GetAllAttackMoves::generate<BLACK>(const NumEffectState& state,
+	     osl::MoveVector& moves);
+    template void GetAllAttackMoves::generate<WHITE>(const NumEffectState& state,
+	     osl::MoveVector& moves);
+    
+    /* GetAttackMoves
+     */
+    GetAttackMoves::GetAttackMoves(bool verbose)
+      : NtesukiAttackMoveGenerator(verbose) {}
+    GetAttackMoves::~GetAttackMoves() {}
+    template <Player P>
+    void GetAttackMoves::
+    generate(const NumEffectState& state,
+	     osl::MoveVector& moves)
+    {
+      MoveVector all_moves;
+      LegalMoves::generate(state, all_moves);
+      
+      const Position opKingPosition =
+	state.getKingPosition (alt(state.getTurn ()));
+      
+      for (unsigned int i=0; i<all_moves.size(); ++i)
+      {
+	const Move m = all_moves[i];
+	
+	/*
+	 * 次の手を生成する
+	 *  - 王に迫る可能性のある手(25近傍に利きをつける手)
+	 *  - 角道・飛車道を空ける手 (CHECK)
+	 *  - 取る手
+	 */
+	const Position from = m.from();
+      
+	if (Neighboring25Direct::hasEffect(state, m.ptypeO(), m.to(),
+					   opKingPosition))
+	{
+	  moves.push_back(m);
+	}
+	else if (hasEffectByBigPieces (state, state.getTurn (), from))
+	{
+	  moves.push_back(m);
+	}
+	else
+	{
+	  const Position to = m.to();
+	  const Piece atTo = state.getPieceOnBoard (to);
+	    
+	  if ((atTo.isPiece())
+	      && (atTo.owner() == alt (state.getTurn ())))
+	  {
+	    moves.push_back(m);
+	  }
+	}
+      }//for each move in all_moves
+    }//generate
+    template void GetAttackMoves::generate<BLACK>(const NumEffectState& state,
+						  osl::MoveVector& moves);
+    template void GetAttackMoves::generate<WHITE>(const NumEffectState& state,
+						  osl::MoveVector& moves);
+
+    /* GetMultipleAttackMoves
+     */
+    GetMultipleAttackMoves::GetMultipleAttackMoves(bool verbose)
+      : NtesukiAttackMoveGenerator(verbose) {}
+    GetMultipleAttackMoves::~GetMultipleAttackMoves() {}
+    template <Player P>
+    void GetMultipleAttackMoves::
+    generate(const NumEffectState& state,
+	     osl::MoveVector& moves)
+    {
+      assert (state.getTurn() == P);
+      MoveVector all_moves;
+      LegalMoves::generate(state, all_moves);
+
+      const Position opKingPosition =
+	state.getKingPosition (alt(state.getTurn ()));
+
+      for (unsigned int i=0; i<all_moves.size(); ++i)
+      {
+	const Move m = all_moves[i];
+	const Position from = m.from();
+      
+	if (move_classifier::canAttackInThreeMoves (m.player(),
+						    m.ptype(),
+						    m.to(),
+						    opKingPosition))
+	{
+	  moves.push_back(m);
+	}
+	else if (hasEffectByBigPieces (state, state.getTurn (), from))
+	{
+	  moves.push_back(m);
+	}
+	else
+	{
+	  const Position to = m.to();
+	  const Piece atTo = state.getPieceOnBoard (to);
+	  if (atTo.isPiece()
+	      && (atTo.owner() == alt (state.getTurn ())))
+	  {
+	    moves.push_back(m);
+	  }
+	}
+      }//for each move in all_moves
+    }//generate
+    template void GetMultipleAttackMoves::generate<BLACK>(const NumEffectState& state,
+							  osl::MoveVector& moves);
+    template void GetMultipleAttackMoves::generate<WHITE>(const NumEffectState& state,
+							  osl::MoveVector& moves);
+
+    /* ----------------------------------------------------------------------
+     * DEFENSE
+     * ----------------------------------------------------------------------
+     */
+    /* GetAllDefenseMoves
+     */
+    GetAllDefenseMoves::GetAllDefenseMoves(bool verbose)
+      : NtesukiDefenseMoveGenerator(verbose) {}
+    GetAllDefenseMoves::~GetAllDefenseMoves() {}
+    template <Player P>
+    void GetAllDefenseMoves::
+    generate(const NumEffectState& state,
+	     osl::MoveVector& moves)
+    {
+      assert (state.getTurn() == P);
+      LegalMoves::generate(state, moves);
+    }
+    template void GetAllDefenseMoves::generate<BLACK>(const NumEffectState& state,
+						   osl::MoveVector& moves);
+    template void GetAllDefenseMoves::generate<WHITE>(const NumEffectState& state,
+						   osl::MoveVector& moves);
+
+    /* GetDefenseMoves
+     * - 実装済み
+     * -- 玉を動かす
+     * -- 玉のまわり 8近傍に駒を打つ
+     * -- 玉の逃げ道を空ける     
+     * -- 玉のまわり8近傍に利きをつけている駒(25近傍の駒?)を取る
+     * - 未実装
+     * -- 玉のまわり 8近傍の駒を取る
+     * -- 玉のまわり 8近傍に(守りの)利きをつけるによる defense
+     * -- 最後に動かした大駒から八近傍へ利きがある場合、
+     *    その利きの途中のマスで、自分が利きがあるところに駒を打つ
+     * - 相手からの反撃のうち
+     * -- 駒を取りつつ王手(特に銀がないときの銀取りのような手)
+     */
+    GetDefenseMoves::GetDefenseMoves(bool verbose)
+      : NtesukiDefenseMoveGenerator(verbose) {}
+    GetDefenseMoves::~GetDefenseMoves(){}
+    template <Player P>
+    void GetDefenseMoves::
+    generate(const NumEffectState& state,
+	     MoveVector& moves)
+    {
+      const Position pos = state.template getKingPosition<P>();
+      const bool check = state.hasEffectBy(PlayerTraits<P>::opponent, pos);
+
+      if (check)
+      {
+	GenerateEscapeKing::generate(state, moves);
+	return;
+      }
+
+      typedef move_action::Store action_t;
+      assert (state.getTurn() == P);
+
+      MoveVector move_candidates;
+      move_action::Store store_candidates(move_candidates);
+
+      move_generator::KingWalk<P>::
+	generate(static_cast<const SimpleState &>(state),
+		 store_candidates);
+      move_generator::OpenKingRoad<P>::
+	generate(static_cast<const SimpleState &>(state),
+		 store_candidates);
+      move_generator::CaptureEffectToAroundKing8<P>::
+	generate(state, store_candidates);
+	
+      //these are non drop moves that could be 'non safe moves'
+      using namespace osl::move_classifier;
+      for (unsigned int i = 0; i < move_candidates.size(); ++i)
+      {
+	const Move m = move_candidates[i];
+
+	if (PlayerMoveAdaptor<SafeMove>::isMember(state, m))
+	{
+	  moves.push_back(m);
+	}
+      }
+
+      //drop moves that are always safe
+      move_action::Store store(moves);
+      move_generator::DropAroundKing8<P>::
+	generate(static_cast<const SimpleState &>(state), store);
+
+      moves.unique();
+    }
+    template void GetDefenseMoves::generate<BLACK>(const NumEffectState& state,
+						   osl::MoveVector& moves);
+    template void GetDefenseMoves::generate<WHITE>(const NumEffectState& state,
+						   osl::MoveVector& moves);
+  }//ntesuki
+}//osl
+
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

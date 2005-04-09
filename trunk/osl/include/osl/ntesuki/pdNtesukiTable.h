@@ -168,6 +168,7 @@ namespace osl
 	}
       };
       typedef hash_set<PathEncoding, HashPathEncoding> PathSet;
+      Player attacker;
       /**
        * Loop になったときの PATH をしまっておくための Set
        */
@@ -176,10 +177,10 @@ namespace osl
       /**
        * @param capacity 表に保持する最大局面
        */
-      explicit PdNtesukiTable(unsigned int capacity=20000000, 
+      explicit PdNtesukiTable(unsigned int capacity,
+			      const Player attacker,
 			      bool verbose=false);
       ~PdNtesukiTable();
-
 
       void clear()
       {
@@ -220,7 +221,6 @@ namespace osl
 	return table->findState(key);
       }
 
-
       unsigned int size() const
       {
 	return table->numEntry;//not size()
@@ -235,6 +235,7 @@ namespace osl
 
       void loopSetPath(PathEncoding const& path, int passLeft);
       bool loopFindPath(PathEncoding const& path, int passLeft) const;
+      bool isConsistent() const;
     };
   } //ntesuki
 }// osl
