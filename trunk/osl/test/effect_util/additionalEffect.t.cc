@@ -19,6 +19,7 @@ class AdditionalEffectTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testOne);
   CPPUNIT_TEST(testPile);
   CPPUNIT_TEST(testFiles);
+  CPPUNIT_TEST(testCountEffect2);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testHasEffect();
@@ -27,6 +28,7 @@ public:
   void testPile();
   void testFile(const std::string&);
   void testFiles();
+  void testCountEffect2();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(AdditionalEffectTest);
@@ -164,6 +166,26 @@ void AdditionalEffectTest::testPile()
 						Position(3,3)));
 }
 
+void AdditionalEffectTest::testCountEffect2()
+{
+  {
+    NumEffectState state(CsaString(
+           "P1-KY *  *  *  *  *  *  * -KY\n"
+           "P2 * -HI *  *  * -GI-KI-OU * \n"
+           "P3 *  * -KE * -KA-KI-KE-FU+FU\n"
+           "P4 * -GI-FU-FU-FU-FU *  *  * \n"
+           "P5-FU-FU *  *  *  * -FU+FU+HI\n"
+           "P6 *  * +FU+FU+FU+FU *  *  * \n"
+           "P7+FU+FU+GI+KI+GI * +KE *  * \n"
+           "P8 * +OU+KI *  *  *  *  *  * \n"
+           "P9+KY+KE *  *  *  *  *  * +KY\n"
+           "P+00FU\n"
+           "P-00KA00FU\n"
+           "+\n").getInitialState());
+    CPPUNIT_ASSERT_EQUAL(2, AdditionalEffect::count2(state, Position(1,2),
+                      BLACK));
+  }
+}
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
