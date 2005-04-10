@@ -503,9 +503,11 @@ defense(const HashKey& key, unsigned int proofLimit, unsigned int disproofLimit,
 
   const Position attack_king_position
     = state.template getKingPosition<PlayerTraits<P>::opponent>();
+#ifndef NDEBUG
   const bool invalid_state
     = state.hasEffectBy(P, attack_king_position);
   ntesuki_assert(!invalid_state);
+#endif
 
   ++node_count;
   if (node_count > read_node_limit)
