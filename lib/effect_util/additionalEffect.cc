@@ -2,10 +2,12 @@
 #include "osl/effect_util/effectUtil.h"
 #include "osl/container/pieceVector.h"
 
-bool osl::effect_util::
-AdditionalEffect::hasEffect(const NumEffectState& state, Position target, 
-			    Player attack)
+template <int count_max>
+int osl::effect_util::
+AdditionalEffect::count(const NumEffectState& state, Position target, 
+			Player attack)
 {
+  int result=0;
   PieceVector direct_pieces;
   EffectUtil::findEffect(attack, state, target, direct_pieces);
   for (PieceVector::const_iterator p=direct_pieces.begin();
@@ -17,17 +19,37 @@ AdditionalEffect::hasEffect(const NumEffectState& state, Position target,
     if (step.zero())
       continue;
     // 利きが8方向の場合
-    const Piece candidate=state.nextPiece(from, step);
-    if (! (candidate.isPiece() && (candidate.owner() == attack)))
-      continue;
+    Piece candidate=state.nextPiece(from, step);
+    for (; candidate.isPiece() && (candidate.owner() == attack); 
+	 candidate=state.nextPiece(candidate.position(), step))
+    {
 
-    const Offset32 diff_reverse = Offset32(target,candidate.position());
-    const EffectContent effect 
-      = Ptype_Table.getEffect(candidate.ptypeO(), diff_reverse);
-    if (effect.hasEffect())
-      return true;
+      const Offset32 diff_reverse = Offset32(target,candidate.position());
+      const EffectContent effect 
+	= Ptype_Table.getEffect(candidate.ptypeO(), diff_reverse);
+      if (effect.hasEffect())
+      {
+	++result;
+	if (result >= count_max)
+	  return result;
+      }
+    }
   }
-  return false;
+  return result;
+}
+
+bool osl::effect_util::
+AdditionalEffect::hasEffect(const NumEffectState& state, Position target, 
+			    Player attack)
+{
+  return count<1>(state, target, attack);
+}
+
+int osl::effect_util::
+AdditionalEffect::count2(const NumEffectState& state, Position target, 
+			    Player attack)
+{
+  return count<2>(state, target, attack);
 }
 
 void osl::effect_util::

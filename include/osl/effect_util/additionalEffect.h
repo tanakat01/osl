@@ -19,6 +19,9 @@ namespace osl
       static void find(const NumEffectState&, Position target, 
 		       const PieceVector& direct_effects,
 		       PieceVector& black, PieceVector& white);
+      template <int count_max>
+      static int count(const NumEffectState&, Position target, 
+		       Player attack);
     public:
       /**
        * target に attack の追加利きが一つでもあるか．
@@ -26,6 +29,12 @@ namespace osl
        */
       static bool hasEffect(const NumEffectState&, Position target, 
 			    Player attack);
+      /**
+       * target に attack の追加利きを二つまで数える.
+       * 相手の追加利きの駒以降は対象としない．
+       */
+      static int count2(const NumEffectState&, Position target, 
+			      Player attack);
       /**
        * target に対する追加利きのある Piece を black, white に求める.
        * [*] +KI -HI +HI の場合，-HIも+HIもカウント.
