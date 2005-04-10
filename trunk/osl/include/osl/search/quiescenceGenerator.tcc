@@ -22,7 +22,7 @@ attackMajorPieceFirstSelection(const NumEffectState& state,
 	&& (! ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p)))
     {
       const int defense = state.countEffect(alt(P),to);
-      const int offense = state.countEffect(P,to);
+      const int offense = state.countEffect(P,to) + (p->isDrop() ? 1 : 0);
       if (defense > offense)
 	continue;
       const Ptype ptype = p->ptype();
@@ -90,8 +90,9 @@ attackMajorPiece(const NumEffectState& state, MoveVector& moves)
 	move_generator::GenerateAddEffect<false>::generate<NumEffectState>
 	  (P, state, p.position(), store_supported);
       }
-      else
+      else if (! state.hasEffectBy(P, p.position()))
       {
+	// ただで取れる時には利きをつけない
 	move_generator::GenerateAddEffect<false>::generate<NumEffectState>
 	  (P, state, p.position(), store_unsupported);
       }
