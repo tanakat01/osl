@@ -259,6 +259,102 @@ escapeFromOtherThanPawn(const NumEffectState& state, Move last_move,
     }
   }
 }
+
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
+check(const NumEffectState& state, MoveVector& moves)
+{
+  assert(moves.empty());
+  using namespace move_action;
+  MoveVector all_moves;
+  Store store(all_moves);
+  const Position king_position = state.getKingPosition(alt(P));
+  move_generator::GenerateAddEffect<true>::generate<NumEffectState>
+    (P, state, king_position, store);
+
+  Position8 sendoffs;
+  effect_util::SendOffPosition::find<P>(state, king_position, sendoffs);
+
+  MoveVector merginal_moves;
+  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
+       ++p)
+  {
+    // 取る手，成る手は重複
+    if (p->isPromote() || ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
+      continue;
+    const Position to = p->to();
+    const Ptype captured = p->capturePtype();
+    
+    if ((captured != PTYPE_EMPTY)
+	&& (eval::Ptype_Eval_Table.value(captured)
+	    >= eval::PtypeEvalTraits<KNIGHT>::val))
+      continue;
+    const bool is_open
+      = ! state.hasEffectFromTo(p->ptypeO(), p->to(), king_position);
+    if (! is_open)
+    {
+      if (p->ptype() != PAWN)
+      {
+	// 歩の前は読まない TODO: 桂馬だけ許す?
+	const Position front_position
+	  = to + DirectionPlayerTraits<U,P>::offset();
+	const Piece front_piece = state.getPieceAt(front_position);
+	if (front_piece.ptypeO() == newPtypeO(alt(P),PAWN))
+	  continue;
+      }
+      if (! sendoffs.isMember(to))
+      {
+	const int defense = state.countEffect(alt(P),to);
+	int offense = state.countEffect(P,to);
+	const bool may_effective = offense && (! sendoffs.empty());
+	if (p->isDrop())
+	  ++offense;
+	if (defense >= offense)
+	  offense += AdditionalEffect::count2(state, to, P);
+	if (defense > offense)
+	  continue;		// 乱暴な王手は指さない
+	if (defense == offense)
+	    
+	{
+	  if (unpromote(p->ptype()) == PAWN)
+	    moves.push_back(*p);
+	  else if (may_effective)
+	    merginal_moves.push_back(*p);
+	  continue;
+	}
+      }
+    }
+    moves.push_back(*p);
+  }
+  if (moves.size() < 3)
+    moves.push_back(merginal_moves.begin(), merginal_moves.end());
+}
+
+template <osl::Player P> 
+void osl::search::QuiescenceGenerator<P>::
+promote(const NumEffectState& state, MoveVector& moves)
+{
+  assert(moves.empty());
+  using namespace move_action;
+  MoveVector all_moves;
+  Store store(all_moves);
+  move_generator::Promote<P,NumEffectState,Store>::generateMoves(state, store);
+  
+  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
+  {
+    const Position to = p->to();
+    const int defense = state.countEffect(alt(P),to);
+    int offense = state.countEffect(P,to);
+    if (defense >= offense)
+      offense += AdditionalEffect::count2(state, to, P);
+    if (defense > offense)
+      continue;     // 成りではあまり乱暴な手は指さない
+    if ((defense == offense)
+	&& (unpromote(p->ptype()) != PAWN))
+      continue;
+    moves.push_back(*p);
+  }
+}
 #endif /* QUIESCENCEGENERATOR_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++
