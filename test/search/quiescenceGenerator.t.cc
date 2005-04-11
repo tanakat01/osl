@@ -14,21 +14,27 @@ class QuiescenceGeneratorTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testOpenCheck);
   CPPUNIT_TEST(testCheck);
   CPPUNIT_TEST(testEscape);
+  CPPUNIT_TEST(testEscapeFromPawn);
+  CPPUNIT_TEST(testEscapeFromLastMove);
   CPPUNIT_TEST(testPromote);
   CPPUNIT_TEST(testEscapeKing);
   CPPUNIT_TEST(testEscapeKingInTakeBack);
   CPPUNIT_TEST(testAdvanceBishop);
   CPPUNIT_TEST(testAttackKing8);
+  CPPUNIT_TEST(testAttackMajorPiece);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testPromote();
   void testEscape();
+  void testEscapeFromPawn();
+  void testEscapeFromLastMove();
   void testEscapeKing();
   void testEscapeKingInTakeBack();
   void testOpenCheck();
   void testCheck();
   void testAdvanceBishop();
   void testAttackKing8();
+  void testAttackMajorPiece();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(QuiescenceGeneratorTest);
@@ -52,6 +58,72 @@ void QuiescenceGeneratorTest::testPromote()
     QuiescenceGenerator<WHITE>::promote(state, moves);
     // 98成銀をcheck は省くのでpromoteで生成していないと読まない
     CPPUNIT_ASSERT_EQUAL((size_t)3, moves.size());     
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY *  *  *  *  *  *  * -KY\n"
+			   "P2 * -HI *  *  * -GI-KI-OU * \n"
+			   "P3 *  * -KE * -KA-KI-KE-FU+FU\n"
+			   "P4 * -GI-FU-FU-FU-FU *  *  * \n"
+			   "P5-FU-FU *  *  *  * -FU+FU+HI\n"
+			   "P6 *  * +FU+FU+FU+FU *  *  * \n"
+			   "P7+FU+FU+GI+KI+GI * +KE *  * \n"
+			   "P8 * +OU+KI *  *  *  *  *  * \n"
+			   "P9+KY+KE *  *  *  *  *  * +KY\n"
+			   "P+00FU\n"
+			   "P-00KA00FU\n"
+			   "+\n").getInitialState());
+    MoveVector moves;
+    QuiescenceGenerator<BLACK>::promote(state, moves);
+    CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size()); // 12TO
+  }
+}
+
+void QuiescenceGeneratorTest::testEscapeFromPawn()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE *  *  * -OU * -KE-KY\n"
+			   "P2 * -HI *  *  *  * -KI *  * \n"
+			   "P3-FU *  * -FU * -KI-GI-FU-FU\n"
+			   "P4 *  *  *  * -FU-FU-FU *  * \n"
+			   "P5 *  *  *  *  *  *  * +FU * \n"
+			   "P6 * -KA * +FU+FU+FU+FU *  * \n"
+			   "P7+FU+FU * +KI+KA+GI+KE * +FU\n"
+			   "P8 *  * +KI *  *  *  * +HI * \n"
+			   "P9+KY+KE * +OU *  *  *  * +KY\n"
+			   "P+00GI00FU\n"
+			   "P-00GI00FU00FU\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    Move last_move(Position(8,7),PAWN,BLACK);
+    QuiescenceGenerator<WHITE>::escapeFromPawn(state, last_move, moves);
+    // 角逃げろ
+    CPPUNIT_ASSERT_EQUAL((size_t)6, moves.size());     
+  }
+}
+
+void QuiescenceGeneratorTest::testEscapeFromLastMove()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1+TO *  *  *  * -OU * -KE-KY\n"
+			   "P2 *  *  *  *  *  * -KI-KA * \n"
+			   "P3-FU * -KE-FU * -KI-GI-FU-FU\n"
+			   "P4 *  * -FU-GI * -FU-FU *  * \n"
+			   "P5 * -HI *  *  *  *  * +FU * \n"
+			   "P6 * +KY+FU+FU * +FU+FU *  * \n"
+			   "P7+FU * +GI+KI * +GI *  * +FU\n"
+			   "P8 *  * +OU+KA *  *  * +HI * \n"
+			   "P9+KY+KE *  *  *  *  * +KE+KY\n"
+			   "P+00FU\n"
+			   "P-00KI00FU00FU\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    Move last_move(Position(8,6),LANCE,BLACK);
+    QuiescenceGenerator<WHITE>::escapeFromPawn(state, last_move, moves);
+    // 飛車逃げろ
+    CPPUNIT_ASSERT_EQUAL((size_t)2, moves.size()); // 95,55
   }
 }
 
@@ -140,6 +212,26 @@ void QuiescenceGeneratorTest::testCheck()
     QuiescenceGenerator<BLACK>::check(state, moves);
     // 74桂は指してね
     CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size());
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE *  *  *  *  *  * -KY\n"
+			   "P2 * -HI * -GI * -OU *  *  * \n"
+			   "P3-FU * -FU-FU * -KI *  * -FU\n"
+			   "P4 * -FU *  * -FU * -FU-FU * \n"
+			   "P5 *  *  *  *  * +HI *  *  * \n"
+			   "P6+FU * +FU *  *  * +FU+FU * \n"
+			   "P7 * +FU * +FU+FU *  *  * +FU\n"
+			   "P8 * +KA+KI+GI *  *  *  *  * \n"
+			   "P9+KY+KE * +OU * +KI *  * -UM\n"
+			   "P+00KI00KE\n"
+			   "P-00GI00GI00KE00KY00FU00FU\n"
+			   "+\n").getInitialState());
+    MoveVector moves;
+    QuiescenceGenerator<BLACK>::check(state, moves);
+    // 43金に対するsendoffpositionがあるので，
+    // 33金のような多少乱暴な王手も読む
+    CPPUNIT_ASSERT_EQUAL((size_t)3, moves.size());
   }
 }
 
@@ -261,6 +353,33 @@ void QuiescenceGeneratorTest::testAttackKing8()
     // この場合，人間が見ると86歩と88金，95歩くらい?
     // でも76TO とか 76KI とかもしょうがない?
     CPPUNIT_ASSERT_EQUAL((size_t)7, moves.size()); 
+  }
+}
+
+void QuiescenceGeneratorTest::testAttackMajorPiece()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE *  *  *  * -OU * -KY\n"
+			   "P2-HI *  *  *  *  * -KI *  * \n"
+			   "P3-FU *  * -FU * -KI * -FU-FU\n"
+			   "P4 * -FU *  *  *  * +FU *  * \n"
+			   "P5 *  * +GI+FU+FU-KE+KA+FU-KA\n"
+			   "P6 *  *  * +KI *  *  *  *  * \n"
+			   "P7+FU+FU * +KI *  *  *  * +FU\n"
+			   "P8 *  *  *  *  * +GI+HI *  * \n"
+			   "P9+KY+KE * +OU *  *  * +KE+KY\n"
+			   "P+00GI00FU00FU00FU00FU00FU\n"
+			   "P-00GI00FU\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    QuiescenceGenerator<WHITE>::attackMajorPiece(state, moves);
+    CPPUNIT_ASSERT_EQUAL((size_t)5, moves.size());
+// Drop(-,PAWN,Position(37))
+// Drop(-,SILVER,Position(27))
+// Drop(-,SILVER,Position(49))
+// Drop(-,SILVER,Position(44))
+// Drop(-,SILVER,Position(26))
   }
 }
 
