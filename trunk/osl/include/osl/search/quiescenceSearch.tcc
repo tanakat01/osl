@@ -543,7 +543,20 @@ searchMain(QuiescenceRecord *record,
 
   assert(! is_king_in_check);
   if (depth() <= 0)
-    return takeBackValue<P>(alpha, beta, ev, last_move);
+  {
+    const int base = takeBackValue<P>(alpha, beta, ev, last_move);
+#ifdef QSEARCH_LAST_CHECK_PENALTY
+    const Move last_move = state.lastMove();
+    if ((last_move.ptype() == KING)
+	&& (last_move.capturePtype() == PTYPE_EMPTY))
+    {
+      // 最後の手が王手回避 => ペナルティ
+      // 銀くらい取れそう
+      return base+eval_t::captureValue(newPtypeO(alt(P), KNIGHT));
+    }
+#endif
+    return base;
+  }
   // 王手でなければパスを認めるので最初に静的評価値を求める
 #ifdef QSEARCH_REAL_PASS
   const int static_value 
