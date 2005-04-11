@@ -381,6 +381,25 @@ void QuiescenceGeneratorTest::testAttackMajorPiece()
 // Drop(-,SILVER,Position(44))
 // Drop(-,SILVER,Position(26))
   }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE+KA *  *  *  *  *  * \n"
+			   "P2-OU * -GI *  * +TO *  *  * \n"
+			   "P3 * -FU-FU-KI *  * -KE * -FU\n"
+			   "P4-FU *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  * -KI * -FU *  *  * \n"
+			   "P6+FU * +FU-FU-FU *  *  * +FU\n"
+			   "P7 * +FU+KI *  * +FU+GI-FU * \n"
+			   "P8 *  * +OU *  *  *  *  * +HI\n"
+			   "P9+KY+KE * +KI+RY *  *  * +KY\n"
+			   "P+00KY00FU00FU\n"
+			   "P-00KA00GI00GI00KE00FU00FU\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    QuiescenceGenerator<WHITE>::attackMajorPiece(state, moves);
+    const Move m62gi(Position(6,2), SILVER, WHITE);
+    CPPUNIT_ASSERT(moves.isMember(m62gi));
+  }
 }
 
 // ;;; Local Variables:
