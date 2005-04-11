@@ -4,7 +4,8 @@
 #define QUIESCENCEGENERATOR_TCC
 
 #include "osl/search/quiescenceGenerator.h"
-
+#include "osl/effect_util/unblockableEffect.h"
+#include "osl/effect_util/sendOffPosition.h"
 template <osl::Player P> inline
 void osl::search::QuiescenceGenerator<P>::
 attackMajorPieceFirstSelection(const NumEffectState& state,
@@ -209,6 +210,55 @@ finish:
   return;
 }
 
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
+escapeFromOtherThanPawn(const NumEffectState& state, Move last_move, 
+        MoveVector& moves)
+{
+  if (! last_move.isNormal())
+    return;
+  assert(last_move.ptype() != PAWN);
+
+  PieceVector targets;
+  const Position from = last_move.to();
+  // TODO: use direct efect instead, 多くはsafedropで飛車と角
+  effect_util::UnblockableEffect::findAndSort
+    (state, last_move.ptypeO(), from, targets);
+  if (targets.empty())
+    return;
+  assert(targets[0].ptype() != KING);
+
+  using namespace move_action;
+  MoveVector all_moves;
+  Store store(all_moves);
+  
+  GenerateEscape<P>::generate(state, targets[0], store);
+  if (targets.size() > 1)
+    GenerateEscape<P>::generate(state, targets[1], store);
+  // 指手の数を絞る?
+  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
+       ++p)
+  {
+    // 取る手は多分作ってるだろう
+    // TODO: KnightCaptureDepth
+    if (p->capturePtype() != PTYPE_EMPTY)
+      continue;
+    if (p->isDrop())
+      continue;
+    const Position to = p->to();
+    // 逃げる時には利きの充分なところへ
+    const int defense = state.countEffect(P, to);
+    const int offense = state.countEffect(alt(P), to);
+    if (offense > defense)
+      continue;
+
+    if ((! p->isPromote())
+  && (! ShouldPromoteCut::canIgnoreMove<P>(*p)))
+    {
+      moves.push_back(*p);
+    }
+  }
+}
 #endif /* QUIESCENCEGENERATOR_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++

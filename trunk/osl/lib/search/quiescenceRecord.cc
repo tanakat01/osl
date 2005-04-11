@@ -32,7 +32,7 @@ namespace osl
 	  result[QuiescenceFlags::KNIGHT_ATTACK] = "KNIGHT_ATTACK";
 	  result[QuiescenceFlags::ADVANCE_BISHOP] = "ADVANCE_BISHOP";
 	  result[QuiescenceFlags::KING8_ATTACK] = "KING8_ATTACK";
-	  // result[QuiescenceFlags::ESCAPE_FROM_PAWN] = "ESCAPE_FROM_PAWN";
+	  result[QuiescenceFlags::ESCAPE_FROM_LAST_MOVE] = "ESCAPE_FROM_LAST_MOVE";
 	}
 	return result;
       }
