@@ -70,18 +70,18 @@ namespace osl
        * 直前に指手が歩の時のみ逃げる
        */
       static void escapeFromPawn(const NumEffectState& state, 
-            Move last_move, MoveVector& moves); 
+				 Move last_move, MoveVector& moves); 
       static void escapeFromOtherThanPawn(const NumEffectState& state, 
-                Move last_move, MoveVector& moves); 
+					  Move last_move, MoveVector& moves); 
       /**
        * @return 利きのない場所に移動可能
        */
       static bool escapeByMoveOnly(const NumEffectState& state, 
-              Piece piece, MoveVector& moves); 
+				   Piece piece, MoveVector& moves); 
       static void attackGoldWithPawn(const NumEffectState& state,
-                 MoveVector& moves); 
+				     MoveVector& moves); 
       static void attackSilverWithPawn(const NumEffectState& state,
-                 MoveVector& moves); 
+				       MoveVector& moves); 
       static void attackKnightWithPawn(const NumEffectState& state,
 				       MoveVector& moves); 
       /**
