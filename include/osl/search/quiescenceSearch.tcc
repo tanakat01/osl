@@ -83,36 +83,6 @@ namespace osl
 	  (beta, alpha, ev, last_move, king_attack_piece);
       }
     };
-
-    template <class QSearch, Player P>
-    struct QSearchGenerateAndTakeBack
-    {
-      QSearch *searcher;
-      MoveVector& moves;
-      bool result;
-      int &threat2, &threat1, beta1, beta2;
-      typedef typename QSearch::eval_t eval_t;
-      eval_t ev;
-      QSearchGenerateAndTakeBack(QSearch *s, MoveVector& o,
-				 int& t2, int& t1, int b1, int b2, eval_t e)
-	: searcher(s), moves(o), result(false),
-	  threat2(t2), threat1(t1), beta1(b1), beta2(b2), ev(e)
-      {
-      }
-      void operator()(Piece target_piece)
-      {
-	if (! result)
-	{
-	  assert(moves.empty());
-	  QuiescenceGenerator<P>::capture
-	    (searcher->currentState(), target_piece, moves);
-	  SortCaptureMoves::sortByMovingPiece(moves);
-	  result = searcher->template examineTakeBack2<P,false,true>
-	    (moves, threat2, threat1, beta1, beta2, ev);
-	  moves.clear();
-	}
-      }
-    };
   } // namespace search
 } // namespace osl
 
@@ -124,11 +94,25 @@ bool osl::search::QuiescenceSearch<EvalT>::
 generateAndExamineTakeBack2(MoveVector& moves, int& threat2, int& threat1,
 			    int beta1, int beta2, eval_t ev)
 {
-  typedef QSearchGenerateAndTakeBack<QuiescenceSearch,P> generator_t;
-  generator_t generator(this, moves, threat2, threat1, beta1, beta2, ev);
-  state.state().template forEachOnBoard<PlayerTraits<P>::opponent,PTYPE,generator_t>
-    (generator);
-  return generator.result;
+  const int first = PtypeTraits<PTYPE>::indexMin;
+  const int last  = PtypeTraits<PTYPE>::indexLimit;
+  for (int num=first; num<last; ++num)
+  {
+    const Piece target = state.state().getPieceOf(num);
+    if (! target.isOnBoardByOwner<PlayerTraits<P>::opponent>()) 
+      continue;
+
+    assert(moves.empty());
+    QuiescenceGenerator<P>::capture(currentState(), target, moves);
+    SortCaptureMoves::sortByMovingPiece(moves);
+    const bool result
+      = examineTakeBack2<P,false,true>(moves, threat2, threat1, 
+				       beta1, beta2, ev);
+    moves.clear();
+    if (result)
+      return result;
+  }
+  return false;
 }
 
 
