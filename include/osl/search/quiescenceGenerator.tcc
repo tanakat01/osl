@@ -213,7 +213,7 @@ finish:
 template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
 escapeFromOtherThanPawn(const NumEffectState& state, Move last_move, 
-        MoveVector& moves)
+			MoveVector& moves)
 {
   if (! last_move.isNormal())
     return;
@@ -253,7 +253,7 @@ escapeFromOtherThanPawn(const NumEffectState& state, Move last_move,
       continue;
 
     if ((! p->isPromote())
-  && (! ShouldPromoteCut::canIgnoreMove<P>(*p)))
+	&& (! ShouldPromoteCut::canIgnoreMove<P>(*p)))
     {
       moves.push_back(*p);
     }
