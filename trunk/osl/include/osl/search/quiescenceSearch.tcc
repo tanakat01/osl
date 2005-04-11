@@ -880,6 +880,9 @@ bool osl::search::QuiescenceSearch<EvalT>::
 examineTakeBack2(const MoveVector& moves,
 		 int& threat2, int& threat1, int beta1, int beta2, eval_t ev)
 {
+  if (moves.empty())
+    return false;
+  // P は取る側
   using move_classifier::Check;
   using move_classifier::MoveAdaptor;
   assert(beta1 % 2);
@@ -888,11 +891,12 @@ examineTakeBack2(const MoveVector& moves,
   assert(EvalTraits<P>::betterThan(beta1, threat1)); // beta1 > threat1
   assert(EvalTraits<P>::betterThan(beta2, threat2)); // beta2 > threat2
   assert(EvalTraits<P>::notLessThan(beta1, beta2)); // beta1 >= beta2
+  assert(state.state().getTurn() == P);
   int best_value = threat2;
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
     const Position to = p->to();
-    assert(! ShouldPromoteCut::canIgnoreMove<P>(*p));
+    assert(! ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p));
     if (calm_move_only 
 	&& (state.state().countEffect(alt(P),to) > state.state().countEffect(P,to)))
       continue;
@@ -922,24 +926,83 @@ examineTakeBack2(const MoveVector& moves,
       {
 	threat2 = threat1;
 	threat1 = best_value;
-	const bool cut = (EvalTraits<P>::betterThan(threat1, beta1)
-			  || EvalTraits<P>::betterThan(threat2, beta2));
-	if (first_normal_move_only || cut)
-	  return cut;
+       if (EvalTraits<P>::betterThan(threat1, beta1)
+           || EvalTraits<P>::betterThan(threat2, beta2))
+         return true;
       } 
       else 
       {
 	assert(EvalTraits<P>::notLessThan(best_value, threat2));
 	threat2 = best_value;
-	const bool cut = EvalTraits<P>::betterThan(threat2, beta2);
-	if (first_normal_move_only || cut)
-	  return cut;
+	if (EvalTraits<P>::betterThan(threat2, beta2))
+	  return true;
       }
     }
     if (first_normal_move_only)
       break;
   }
   // まともな手が無かった場合
+#ifdef QSEARCH_DETECT_ESCAPE_THREAT
+  if (first_normal_move_only && EvalTraits<P>::betterThan(best_value, threat2))
+  {
+    assert(state.lastMove().isPass());
+    state.popPass();
+    bool result = false;
+    // 逃げられない脅威の評価: Opponent が逃げる
+    // threat1 だけでなくthreat2にもsetするところがポイント
+    const Position to = moves.begin()->to();
+    const Piece target = state.state().getPieceOnBoard(to);
+    bool tried_escape = false;
+#  ifdef QSEARCH_PESSIMISTIC_ESCAPE_THREAT
+    if (state.lastMove().isNormal())
+    {
+      // 直前の利きは逃げているはずなので，パスは pessimistic に
+      // TODO: escapeFromOtherThanPawnに合わせて hasEffectFromTo に変更
+      const Offset32 offset32(to, state.lastMove().to());
+      const EffectContent effect
+	= Ptype_Table.getEffect(state.lastMove().ptypeO(),offset32);
+      tried_escape = effect.hasEffect();
+    }
+#  endif
+    if (! tried_escape)
+    {
+      const Player Opponent = PlayerTraits<P>::opponent;
+      MoveVector escape;
+      const bool safe_escape
+	= QuiescenceGenerator<Opponent>::escapeByMoveOnly(state.state(), 
+							  target, escape);
+      if (safe_escape)
+	goto finish;
+      for (MoveVector::const_iterator p=escape.begin(); p!=escape.end(); ++p)
+      {
+	eval_t new_ev = ev;
+	ApplyMoveOfTurn::doMove(new_ev, state.state(), *p);
+	int result;
+	typedef QSearchNextTakeBack<QuiescenceSearch,Opponent> helper_t;
+	helper_t helper(result, this, best_value+EvalTraits<Opponent>::delta, 
+			threat2+EvalTraits<P>::delta, new_ev, *p);
+	state.doUndoMoveLight<Opponent,helper_t>(*p, helper);
+	if (EvalTraits<Opponent>::betterThan(result, best_value))
+	{
+	  best_value = result;
+	  if (EvalTraits<Opponent>::notLessThan(result, threat2))
+	    break;
+	}
+      }
+    }
+    if (EvalTraits<P>::betterThan(best_value, threat2))
+    {
+      threat2 = best_value;
+      if (EvalTraits<P>::betterThan(threat2, beta2))
+      {
+	result = true;
+	goto finish;
+      }
+    }
+    state.pushPass();
+    return result;
+  }
+#endif 
   return false;
 }
 
