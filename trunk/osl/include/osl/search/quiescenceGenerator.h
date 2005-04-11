@@ -160,33 +160,6 @@ capture(const NumEffectState& state, MoveVector& moves, Piece dont_capture)
   }
 }
 
-
-template <osl::Player P> 
-inline
-void osl::search::QuiescenceGenerator<P>::
-promote(const NumEffectState& state, MoveVector& moves)
-{
-  assert(moves.empty());
-  using namespace move_action;
-  MoveVector all_moves;
-  Store store(all_moves);
-  move_generator::Promote<P,NumEffectState,Store>::generateMoves(state, store);
-  
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
-  {
-    const Position to = p->to();
-    const int defense = state.countEffect(alt(P),to);
-    const int offense = state.countEffect(P,to);
-    if (defense > offense)
-      continue;		// 成りではあまり乱暴な手は指さない
-    if ((defense == offense)
-	&& (unpromote(p->ptype()) != PAWN)
-	&& (! AdditionalEffect::hasEffect(state, to, P)))
-      continue;
-    moves.push_back(*p);
-  }
-}
-
 template <osl::Player P> 
 template <osl::Ptype PTYPE> 
 inline
@@ -199,60 +172,6 @@ promote(const NumEffectState& state, MoveVector& moves)
   move_generator::Promote<P,NumEffectState,Store>
     ::template generateMovesPtype<PTYPE>(state, store);
   return;
-}
-
-
-
-template <osl::Player P>
-inline
-void osl::search::QuiescenceGenerator<P>::
-check(const NumEffectState& state, MoveVector& moves)
-{
-  assert(moves.empty());
-  using namespace move_action;
-  MoveVector all_moves;
-  Store store(all_moves);
-  const Position king_position = state.getKingPosition(alt(P));
-  move_generator::GenerateAddEffect<true>::generate<NumEffectState>
-    (P, state, king_position, store);
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
-       ++p)
-  {
-    // 取る手，成る手は重複
-    if (p->isPromote() || ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
-      continue;
-    const Position to = p->to();
-    const Ptype captured = p->capturePtype();
-    
-    if ((captured != PTYPE_EMPTY)
-	&& (eval::Ptype_Eval_Table.value(captured)
-	    >= eval::PtypeEvalTraits<KNIGHT>::val))
-      continue;
-    const bool is_open
-      = ! state.hasEffectFromTo(p->ptypeO(), p->to(), king_position);
-    if (! is_open)
-    {
-      const int defense = state.countEffect(alt(P),to);
-      const int offense = state.countEffect(P,to) 
-	+ (p->isDrop() ? 1 : 0);
-      if (defense > offense)
-	continue;		// 乱暴な王手は指さない
-      if ((defense == offense)
-	  && (unpromote(p->ptype()) != PAWN)
-	  && (! AdditionalEffect::hasEffect(state, to, P)))
-	continue;
-      if (p->ptype() != PAWN)
-      {
-	// 歩の前は読まない TODO: 桂馬だけ許す?
-	const Position front_position
-	  = to + DirectionPlayerTraits<U,P>::offset();
-	const Piece front_piece = state.getPieceAt(front_position);
-	if (front_piece.ptypeO() == newPtypeO(alt(P),PAWN))
-	  continue;
-      }
-    }
-    moves.push_back(*p);
-  }
 }
 
 template <osl::Player P>
