@@ -28,7 +28,6 @@ attackMajorPieceFirstSelection(const NumEffectState& state,
 	continue;
       const Ptype ptype = p->ptype();
       if ((defense == offense)
-	  && (defense != 0)
 	  && (unpromote(ptype) != PAWN)
 	  && (! AdditionalEffect::hasEffect(state, to, P)))
 	continue;
@@ -40,9 +39,12 @@ attackMajorPieceFirstSelection(const NumEffectState& state,
 	if (front_piece.ptypeO() == newPtypeO(alt(P),PAWN))
 	  continue;
       }
-      if (p->isDrop() 
-	  && (eval::Ptype_Eval_Table.value(ptype) 
-	      > eval::PtypeEvalTraits<KNIGHT>::val))
+      const int ptype_value = eval::Ptype_Eval_Table.value(ptype);
+      const bool is_large_piece
+	= (ptype_value > eval::PtypeEvalTraits<BISHOP>::val);
+      if ((p->isDrop() 
+	   && (ptype_value > eval::PtypeEvalTraits<KNIGHT>::val))
+	  || (is_large_piece && defense))
 	expensive_drops.push_back(*p);
       else
 	moves.push_back(*p);
