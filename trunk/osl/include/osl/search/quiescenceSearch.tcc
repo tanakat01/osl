@@ -1061,6 +1061,15 @@ staticValueWithThreat(eval_t ev, int alpha)
   {
     if (generateAndExamineTakeBack2<O,PAWN>(moves, threat2, threat1, o_beta1, o_beta2, ev))
       goto finish;
+#ifdef QSEARCH_FINE_THREAT
+    // TODO: depth control
+    moves.clear();
+    QuiescenceGenerator<O>::attackGoldWithPawn(state.state(), moves);
+    QuiescenceGenerator<O>::attackSilverWithPawn(state.state(), moves);
+    QuiescenceGenerator<O>::attackKnightWithPawn(state.state(), moves);
+    if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+      goto finish;
+#endif
   }
 finish:
   state.popPass();
