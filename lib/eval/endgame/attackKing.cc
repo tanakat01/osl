@@ -133,18 +133,35 @@ Table::Table()
       }
     }
   }
-  // 1つしか動けない香は歩と同じ点数に
   for (int king_x=1; king_x<=9; ++king_x)
   {
     for (int king_y=1; king_y<=9; ++king_y)
     {
       const Position king(king_x, king_y);
+      // 1つしか動けない香は歩と同じ点数に
       for (int x=1; x<=9; ++x)
       {
 	const Position b(x,2);
 	valueOf(king, WHITE, b, LANCE) = valueOf(king, WHITE, b, PAWN);
 	const Position w(x,8);
 	valueOf(king, BLACK, w, LANCE) = valueOf(king, BLACK, w, PAWN);
+      }
+      // 1段目の金類は価値を半分に
+      for (int x=1; x<=9; ++x)
+      {
+	const Position b(x,1);
+	valueOf(king, WHITE, b, GOLD) /= 2;
+	valueOf(king, WHITE, b, PSILVER) /= 2;
+	valueOf(king, WHITE, b, PKNIGHT) /= 2;
+	valueOf(king, WHITE, b, PLANCE) /= 2;
+	valueOf(king, WHITE, b, PPAWN) /= 2;
+
+	const Position w(x,9);
+	valueOf(king, BLACK, w, GOLD) /= 2;
+	valueOf(king, BLACK, w, PSILVER) /= 2;
+	valueOf(king, BLACK, w, PKNIGHT) /= 2;
+	valueOf(king, BLACK, w, PLANCE) /= 2;
+	valueOf(king, BLACK, w, PPAWN) /= 2;
       }
     }
   }

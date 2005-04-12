@@ -105,6 +105,9 @@ Table::Table()
 	      
 	for (int defense_x=1; defense_x<=9; ++defense_x)
 	{
+	  const bool near_edge 
+	    = (((defense_x < 3) && (defense_x < king_x))
+	       || ((defense_x > 7) && (defense_x > king_x)));
 	  const int relative_x = abs(king_x - defense_x);
 	  for (int defense_y=1; defense_y<=9; ++defense_y)
 	  {
@@ -126,10 +129,16 @@ Table::Table()
 		 ? defense_y - king_y + 1 // 桂香は一段遠くから評価
 		 : defense_y - king_y);
 
-	    const int bonus_black_king
+	    int bonus_black_king
 	      = yss_bonus[relative_x + (-relative_y_black_king+9)*9];
-	    const int bonus_white_king
+	    int bonus_white_king
 	      = yss_bonus[relative_x + (-relative_y_white_king+9)*9];
+	    // 端の方にはボーナスをあげない
+	    if (near_edge)
+	    {
+	      bonus_black_king = std::min(100, bonus_black_king);
+	      bonus_white_king = std::min(100, bonus_white_king);
+	    }
 
 	    const int black_defense =  multiply(ptype_value,bonus_black_king);
 	    const int white_defense = -multiply(ptype_value,bonus_white_king);
@@ -156,6 +165,36 @@ Table::Table()
       }
     }
   }
+  // 玉が端に寄るとボーナス
+  const int pawn_value = Ptype_Eval_Table.value(newPtypeO(BLACK,PAWN));
+  valueOf(Position(9,8), BLACK, Position(9,8), KING) += pawn_value*3;
+  valueOf(Position(8,8), BLACK, Position(8,8), KING) += pawn_value*3;
+  valueOf(Position(7,8), BLACK, Position(7,8), KING) += pawn_value*3;
+  valueOf(Position(1,8), BLACK, Position(1,8), KING) += pawn_value*3;
+  valueOf(Position(2,8), BLACK, Position(2,8), KING) += pawn_value*3;
+  valueOf(Position(3,8), BLACK, Position(3,8), KING) += pawn_value*3;
+
+  valueOf(Position(9,9), BLACK, Position(9,9), KING) += pawn_value*3;
+  valueOf(Position(8,9), BLACK, Position(8,9), KING) += pawn_value*3;
+  valueOf(Position(7,9), BLACK, Position(7,9), KING) += pawn_value*2;
+  valueOf(Position(1,9), BLACK, Position(1,9), KING) += pawn_value*3;
+  valueOf(Position(2,9), BLACK, Position(2,9), KING) += pawn_value*3;
+  valueOf(Position(3,9), BLACK, Position(3,9), KING) += pawn_value*2;
+
+  valueOf(Position(9,2), WHITE, Position(9,2), KING) -= pawn_value*3;
+  valueOf(Position(8,2), WHITE, Position(8,2), KING) -= pawn_value*3;
+  valueOf(Position(7,2), WHITE, Position(7,2), KING) -= pawn_value*3;
+  valueOf(Position(1,2), WHITE, Position(1,2), KING) -= pawn_value*3;
+  valueOf(Position(2,2), WHITE, Position(2,2), KING) -= pawn_value*3;
+  valueOf(Position(3,2), WHITE, Position(3,2), KING) -= pawn_value*3;
+
+  valueOf(Position(9,1), WHITE, Position(9,1), KING) -= pawn_value*3;
+  valueOf(Position(8,1), WHITE, Position(8,1), KING) -= pawn_value*3;
+  valueOf(Position(7,1), WHITE, Position(7,1), KING) -= pawn_value*2;
+  valueOf(Position(1,1), WHITE, Position(1,1), KING) -= pawn_value*3;
+  valueOf(Position(2,1), WHITE, Position(2,1), KING) -= pawn_value*3;
+  valueOf(Position(3,1), WHITE, Position(3,1), KING) -= pawn_value*2;
+
 }
 
 // ;;; Local Variables:
