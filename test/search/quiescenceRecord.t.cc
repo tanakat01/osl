@@ -30,9 +30,9 @@ void QuiescenceRecordTest::testFlags()
   CPPUNIT_ASSERT(flags.isGenerated(ROOK));
   CPPUNIT_ASSERT(flags.isGenerated(PAWN));
 
-  CPPUNIT_ASSERT(! flags.isGenerated(QuiescenceFlags::ESCAPE));
-  flags.recordGeneration(QuiescenceFlags::ESCAPE);
-  CPPUNIT_ASSERT(flags.isGenerated(QuiescenceFlags::ESCAPE));
+  CPPUNIT_ASSERT(! flags.isGenerated(QuiescenceFlags::KING_ESCAPE));
+  flags.recordGeneration(QuiescenceFlags::KING_ESCAPE);
+  CPPUNIT_ASSERT(flags.isGenerated(QuiescenceFlags::KING_ESCAPE));
 }
 
 /* ------------------------------------------------------------------------- */

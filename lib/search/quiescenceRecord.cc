@@ -23,7 +23,7 @@ namespace osl
 	    const Ptype p = static_cast<Ptype>(i);
 	    result[p] = Ptype_Table.getName(p);
 	  }
-	  result[QuiescenceFlags::ESCAPE] = "ESCAPE";
+	  result[QuiescenceFlags::KING_ESCAPE] = "KING_ESCAPE";
 	  result[QuiescenceFlags::PROMOTE] = "PROMOTE";
 	  result[QuiescenceFlags::CHECK] = "CHECK";
 	  result[QuiescenceFlags::DROP] = "DROP";

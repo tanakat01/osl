@@ -67,14 +67,6 @@ namespace osl
 	MinimumMoves = 0,
 #endif
       };
-      template <bool has_record>
-      static bool moreMoves(const QuiescenceRecord *record)
-      {
-	if (! has_record)
-	  return false;
-	assert(record);
-	return (record->moves().size() < MinimumMoves);
-      }
     };
 
     template <class QSearch,Player P>
@@ -116,6 +108,22 @@ namespace osl
       {
 	result = (*searcher).template takeBackValue<PlayerTraits<P>::opponent>
 	  (beta, alpha, ev, last_move, king_attack_piece);
+      }
+    };
+    template <bool has_record>
+    struct QSearchUtil
+    {
+      template <class TYPE> 
+      static bool isRecorded(QuiescenceRecord *record, TYPE type)
+      {
+	return has_record && record->cacheFlags().isGenerated(type);
+      }
+      static bool moreMoves(const QuiescenceRecord *record)
+      {
+	if (! has_record)
+	  return false;
+	assert(record);
+	return (record->moves().size() < QSearchPrivateTraits::MinimumMoves);
       }
     };
   } // namespace search
@@ -162,7 +170,7 @@ examineCapture(QuiescenceRecord *record,
   assert(alpha % 2);
   assert(beta % 2);
 
-  if (! isRecorded<has_record,Ptype>(record, PTYPE))
+  if (! QSearchUtil<has_record>::isRecorded(record, PTYPE))
   {
     moves.clear();
     if (has_record)
@@ -206,7 +214,7 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
       if (to == dont_capture)
 	continue;
     }
-    assert((move_type == ESCAPE) || (move_type == UNKNOWN)
+    assert((move_type == KING_ESCAPE) || (move_type == UNKNOWN)
 	   || (! ShouldPromoteCut::canIgnoreAndNotDrop<P>(move)));
 
 #ifdef QSEARCH_DEBUG
@@ -532,10 +540,10 @@ searchMain(QuiescenceRecord *record,
   {
     // 王手がかかっている時はきちんと逃げる
     // 打歩詰はdrop の王手が無ければ気にしなくて良い
-    if (isRecorded<has_record,QuiescenceFlags::Flags>
-	(record, QuiescenceFlags::ESCAPE))
+    if (QSearchUtil<has_record>::isRecorded
+	(record, QuiescenceFlags::KING_ESCAPE))
     {
-      examineMoves<P,has_record,false,ESCAPE>
+      examineMoves<P,has_record,false,KING_ESCAPE>
 	(record, cur_val, &*(record->moves().begin()),&*(record->moves().end()),
 	 alpha, beta, ev);
     }
@@ -545,8 +553,8 @@ searchMain(QuiescenceRecord *record,
       // GenerateEscape は玉で取る手が逃げる手より後回しになることがあるので
       move_order::CaptureSort::sort(moves.begin(), moves.end());
       recordGeneration<has_record,QuiescenceFlags::Flags>
-	(record, QuiescenceFlags::ESCAPE, moves);
-      examineMoves<P,has_record,false,ESCAPE>
+	(record, QuiescenceFlags::KING_ESCAPE, moves);
+      examineMoves<P,has_record,false,KING_ESCAPE>
 	(record, cur_val, &*moves.begin(), &*moves.end(),alpha, beta, ev);
     }
     if (has_record)
@@ -686,7 +694,7 @@ searchMain(QuiescenceRecord *record,
       (record, cur_val, moves, alpha, beta, ev, last_capture_piece))
     return cur_val;
   if ((depth() >= QSearchPrivateTraits::KnightCaptureDepth)
-      || QSearchPrivateTraits::moreMoves<has_record>(record))
+      || QSearchUtil<has_record>::moreMoves(record))
   {
     if (examineCapture<P,KNIGHT,has_record>
 	(record, cur_val, moves, alpha, beta, ev, last_capture_piece))
@@ -697,8 +705,7 @@ searchMain(QuiescenceRecord *record,
   }
 
   // 王手
-  if (! isRecorded<has_record,QuiescenceFlags::Flags>
-      (record, QuiescenceFlags::CHECK))
+  if (! QSearchUtil<has_record>::isRecorded(record, QuiescenceFlags::CHECK))
   {
     moves.clear();
     QuiescenceGenerator<P>::check(state.state(), moves);
@@ -709,14 +716,13 @@ searchMain(QuiescenceRecord *record,
   }
 
   if ((depth() >= QSearchPrivateTraits::KnightCaptureDepth)
-      || QSearchPrivateTraits::moreMoves<has_record>(record))
+      || QSearchUtil<has_record>::moreMoves(record))
   {
     if (examineCapture<P,PAWN,has_record>
 	(record, cur_val, moves, alpha, beta, ev, last_capture_piece))
       return cur_val;
   }
-  if (! isRecorded<has_record,QuiescenceFlags::Flags>
-      (record, QuiescenceFlags::PROMOTE))
+  if (! QSearchUtil<has_record>::isRecorded(record, QuiescenceFlags::PROMOTE))
   {
     moves.clear();
     QuiescenceGenerator<P>::promote(state.state(), moves);
@@ -726,15 +732,15 @@ searchMain(QuiescenceRecord *record,
       return cur_val;
   }
   if ((depthFromRoot() < QSearchPrivateTraits::EscapeDepthFromRoot)
-      || QSearchPrivateTraits::moreMoves<has_record>(record))
+      || QSearchUtil<has_record>::moreMoves(record))
   {
-    if (! isRecorded<has_record,QuiescenceFlags::Flags>
+    if (! QSearchUtil<has_record>::isRecorded
 	(record, QuiescenceFlags::ALL_ESCAPE))
     {
       moves.clear();
       QuiescenceGenerator<P>::escapeAll(state.state(), moves);
       recordGeneration<has_record>(record, QuiescenceFlags::ALL_ESCAPE, moves);
-      if (examineMoves<P,has_record,false,ALL_ESCAPE>
+      if (examineMoves<P,has_record,false,ESCAPE>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
 	return cur_val;
     }
@@ -742,102 +748,101 @@ searchMain(QuiescenceRecord *record,
   else
   {
 #ifdef QSEARCH_ESCAPE_LAST_MOVE
-    if (! isRecorded<has_record,QuiescenceFlags::Flags>
+    if (! QSearchUtil<has_record>::isRecorded
 	(record, QuiescenceFlags::ESCAPE_FROM_LAST_MOVE))
     {
       moves.clear();
       QuiescenceGenerator<P>::escapeFromPawn(state.state(), last_move, moves);
       recordGeneration<has_record>(record, QuiescenceFlags::ESCAPE_FROM_LAST_MOVE, moves);
-      if (examineMoves<P,has_record,false,ESCAPE_FROM_LAST_MOVE>
+      if (examineMoves<P,has_record,false,ESCAPE>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
 	return cur_val;
     }
 #endif
   }
   if ((depthFromRoot() < QSearchPrivateTraits::AttackMajorPieceDepthFromRoot)
-      || QSearchPrivateTraits::moreMoves<has_record>(record))
+      || QSearchUtil<has_record>::moreMoves(record))
   {
-    if (! isRecorded<has_record,QuiescenceFlags::Flags>
+    if (! QSearchUtil<has_record>::isRecorded
 	(record, QuiescenceFlags::MAJOR_PIECE_ATTACK))
     {
       moves.clear();
       QuiescenceGenerator<P>::attackMajorPiece(state.state(), moves);
       recordGeneration<has_record>(record, QuiescenceFlags::MAJOR_PIECE_ATTACK, 
 				   moves);
-      if (examineMoves<P,has_record,true,MAJOR_PIECE_ATTACK>
+      if (examineMoves<P,has_record,true,ATTACK>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
 	return cur_val;
     }
   }
   if ((depthFromRoot() < QSearchPrivateTraits::DropDepthFromRoot)
-      || QSearchPrivateTraits::moreMoves<has_record>(record))
+      || QSearchUtil<has_record>::moreMoves(record))
   {
-    if (! isRecorded<has_record,QuiescenceFlags::Flags>
-	(record, QuiescenceFlags::DROP))
+    if (! QSearchUtil<has_record>::isRecorded(record, QuiescenceFlags::DROP))
     {
       moves.clear();
       QuiescenceGenerator<P>::dropMajorPiece(state.state(), moves);
       recordGeneration<has_record>(record, QuiescenceFlags::DROP, moves);
-      if (examineMoves<P,has_record,true,DROP>
+      if (examineMoves<P,has_record,true,OTHER>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
 	return cur_val;
     }
   }
 #ifdef QSEARCH_KING8
   if ((depthFromRoot() < QSearchPrivateTraits::AttackKing8DepthFromRoot)
-      || QSearchPrivateTraits::moreMoves<has_record>(record))
+      || QSearchUtil<has_record>::moreMoves(record))
   {
-    if (! isRecorded<has_record,QuiescenceFlags::Flags>
+    if (! QSearchUtil<has_record>::isRecorded
 	(record, QuiescenceFlags::KING8_ATTACK))
     {
       moves.clear();
       QuiescenceGenerator<P>::attackKing8(state.state(), moves);
       recordGeneration<has_record>(record, QuiescenceFlags::KING8_ATTACK, moves);
-      if (examineMoves<P,has_record,false,KING8_ATTACK>
+      if (examineMoves<P,has_record,false,ATTACK>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
 	return cur_val;
     }
   }
 #endif
   if ((depthFromRoot() < QSearchPrivateTraits::AttackGoldSilverDepthFromRoot)
-      || QSearchPrivateTraits::moreMoves<has_record>(record))
+      || QSearchUtil<has_record>::moreMoves(record))
   {
-    if (! isRecorded<has_record,QuiescenceFlags::Flags>
+    if (! QSearchUtil<has_record>::isRecorded
 	(record, QuiescenceFlags::GOLDSILVER_ATTACK))
     {
       moves.clear();
       QuiescenceGenerator<P>::attackGoldWithPawn(state.state(), moves);
       QuiescenceGenerator<P>::attackSilverWithPawn(state.state(), moves);
       recordGeneration<has_record>(record, QuiescenceFlags::GOLDSILVER_ATTACK, moves);
-      if (examineMoves<P,has_record,false,GOLDSILVER_ATTACK>
+      if (examineMoves<P,has_record,false,ATTACK>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
 	return cur_val;
     }
   }
   if ((depthFromRoot() < QSearchPrivateTraits::AttackKnightDepthFromRoot)
-      || QSearchPrivateTraits::moreMoves<has_record>(record))
+      || QSearchUtil<has_record>::moreMoves(record))
   {
-    if (! isRecorded<has_record,QuiescenceFlags::Flags>
+    if (! QSearchUtil<has_record>::isRecorded
 	(record, QuiescenceFlags::KNIGHT_ATTACK))
     {
       moves.clear();
       QuiescenceGenerator<P>::attackKnightWithPawn(state.state(), moves);
       recordGeneration<has_record>(record, QuiescenceFlags::KNIGHT_ATTACK, moves);
-      if (examineMoves<P,has_record,false,KNIGHT_ATTACK>
+      if (examineMoves<P,has_record,false,ATTACK>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
 	return cur_val;
     }
   }
   if ((depthFromRoot() < QSearchPrivateTraits::AdvanceBishopDepthFromRoot)
-      || QSearchPrivateTraits::moreMoves<has_record>(record))
+      || QSearchUtil<has_record>::moreMoves(record))
   {
-    if (! isRecorded<has_record,QuiescenceFlags::Flags>
+    if (! QSearchUtil<has_record>::isRecorded
 	(record, QuiescenceFlags::ADVANCE_BISHOP))
     {
       moves.clear();
       QuiescenceGenerator<P>::advanceBishop(state.state(), moves);
       recordGeneration<has_record>(record, QuiescenceFlags::ADVANCE_BISHOP, moves);
-      if (examineMoves<P,has_record,true,ADVANCE_BISHOP>
+      if (examineMoves<P,has_record,true,OTHER>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
 	return cur_val;
     }
