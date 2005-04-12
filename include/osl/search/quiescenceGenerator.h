@@ -284,7 +284,7 @@ inline
 void osl::search::QuiescenceGenerator<P>::
 attackGoldWithPawn(const NumEffectState& state, MoveVector& moves) 
 {
-  // assert(moves.empty());
+  assert(moves.empty());
   using namespace move_action;
 
   const bool has_pawn = state.hasPieceOnStand<P, PAWN>();
@@ -292,7 +292,7 @@ attackGoldWithPawn(const NumEffectState& state, MoveVector& moves)
        i < PtypeTraits<GOLD>::indexLimit; ++i)
   {
     const Piece p = state.getPieceOf(i);
-    if (p.isOnBoard() && p.owner() == alt(P))
+    if (p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
     {
       const Position head = (Board_Table.nextPosition(P, p.position(), D));
       // TODO: ただの歩は利きがはずれる時に許す
@@ -332,7 +332,7 @@ attackSilverWithPawn(const NumEffectState& state, MoveVector& moves)
        i < PtypeTraits<SILVER>::indexLimit; ++i)
   {
     const Piece p = state.getPieceOf(i);
-    if (p.isOnBoard() && p.owner() == alt(P))
+    if (p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
     {
       const Position head = (Board_Table.nextPosition(P, p.position(), D));
       // TODO: ただの歩は利きがはずれる時に許す

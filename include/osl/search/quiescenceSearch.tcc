@@ -623,23 +623,14 @@ searchMain(QuiescenceRecord *record,
     for (MoveVector::const_iterator p=killer_moves.begin(); 
 	 p!=killer_moves.end(); ++p)
     {
-      if (*p != record->bestMove())
+      if (std::find(record->moves().begin(), record->moves().end(), *p)
+	  == record->moves().end())
 	moves.push_back(*p);
     }
+    record->addKillerMoves(killer_moves);
     if (examineMoves<P,has_record,false,UNKNOWN>
 	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
-    {
-      // record if not recorded yet
-      killer_moves.clear();
-      for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
-      {
-	if (std::find(record->moves().begin(), record->moves().end(), *p)
-	    == record->moves().end())
-	  killer_moves.push_back(*p);
-      }
-      record->addKillerMoves(killer_moves);
       return cur_val;
-    }
     moves.clear();
     // already generated moves
     if (examineMoves<P,has_record,false,UNKNOWN>
@@ -657,7 +648,14 @@ searchMain(QuiescenceRecord *record,
     QuiescenceGenerator<P>::capture(state.state(), last_capture_piece, moves);
     if (examineMoves<P,has_record,false,CAPTURE>
 	(record, cur_val, &*moves.begin(), &*moves.end(),alpha, beta, ev))
+    {
+      if (has_record)
+      {
+	// 後で重複してしまうが記録してくれないと困るので
+	record->addKillerMoves(moves);
+      }
       return cur_val;
+    }
   }
   // 取る手
   if (examineCapture<P,ROOK,has_record>
@@ -792,8 +790,10 @@ searchMain(QuiescenceRecord *record,
     if (! isRecorded<has_record,QuiescenceFlags::Flags>
 	(record, QuiescenceFlags::GOLDSILVER_ATTACK))
     {
+      moves.clear();
       QuiescenceGenerator<P>::attackGoldWithPawn(state.state(), moves);
       QuiescenceGenerator<P>::attackSilverWithPawn(state.state(), moves);
+      recordGeneration<has_record>(record, QuiescenceFlags::GOLDSILVER_ATTACK, moves);
       if (examineMoves<P,has_record,false,GOLDSILVER_ATTACK>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
 	return cur_val;

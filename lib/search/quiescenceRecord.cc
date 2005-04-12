@@ -30,6 +30,7 @@ namespace osl
 	  result[QuiescenceFlags::ALL_ESCAPE] = "ALL_ESCAPE";
 	  result[QuiescenceFlags::MAJOR_PIECE_ATTACK] = "MAJOR_PIECE_ATTACK";
 	  result[QuiescenceFlags::KNIGHT_ATTACK] = "KNIGHT_ATTACK";
+	  result[QuiescenceFlags::GOLDSILVER_ATTACK] = "GOLDSILVER_ATTACK";
 	  result[QuiescenceFlags::ADVANCE_BISHOP] = "ADVANCE_BISHOP";
 	  result[QuiescenceFlags::KING8_ATTACK] = "KING8_ATTACK";
 	  result[QuiescenceFlags::ESCAPE_FROM_LAST_MOVE] = "ESCAPE_FROM_LAST_MOVE";
@@ -50,11 +51,14 @@ QuiescenceRecord::dump(std::ostream& os) const
   os << "best move " <<  record::csa::show(best_move) << "\n";
   os << "flags: ";
   const name_map_t& names = make_names();
-  for (name_map_t::const_iterator p=names.begin(); p!=names.end(); ++p)
+  for (int i=0; i<QuiescenceFlags::LAST_FLAG; ++i)
   {
-    if (flags.data & (1 << (p->first)))  // isGenerated
+    if (flags.data & (1 << (i)))  // isGenerated
     {
-      os << p->second << "(" << p->first << ") \n";
+      const name_map_t::const_iterator p=names.find(i);
+      if (p != names.end())
+	os << p->second;
+      os << "(" << i << ") \n";
     }
   }
   os << "(" << flags.data << ")\n";

@@ -45,6 +45,8 @@ namespace osl
 	DROP = PTYPE_SIZE, ALL_ESCAPE, MAJOR_PIECE_ATTACK, KNIGHT_ATTACK,
 	GOLDSILVER_ATTACK,
 	ADVANCE_BISHOP, KING8_ATTACK, ESCAPE_FROM_LAST_MOVE,
+	//
+	LAST_FLAG,
       };      
       QuiescenceFlags() : data(0)
       {
