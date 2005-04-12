@@ -16,12 +16,14 @@ class EndgameAttackKingTest : public CppUnit::TestFixture
   // CPPUNIT_TEST(testShow);
   CPPUNIT_TEST(testStand);
   CPPUNIT_TEST(testPawnLance);
+  CPPUNIT_TEST(testGold);
   CPPUNIT_TEST(testDirection);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testShow();
   void testStand();
   void testPawnLance();
+  void testGold();
   void testDirection(Ptype ptype);
   void testDirection() {
     testDirection(GOLD);
@@ -66,6 +68,23 @@ void EndgameAttackKingTest::testPawnLance()
 					   p52));
   CPPUNIT_ASSERT(AttackKing::valueOf(white_king, newPtypeO(BLACK,PAWN), p58)
 		 < AttackKing::valueOf(white_king, newPtypeO(BLACK,LANCE), p58));
+}
+
+void EndgameAttackKingTest::testGold()
+{
+  const Position king_position(5,5);
+  const Piece black_king = Piece::makeKing(BLACK, king_position);
+  const Piece white_king = Piece::makeKing(WHITE, king_position);
+
+  const Position p51(5,1);
+  const Position p52(5,2);
+  const Position p58(5,8);
+  const Position p59(5,9);
+  // 1ÃÊÌÜ¸ºÅÀ
+  CPPUNIT_ASSERT(AttackKing::valueOf(black_king, newPtypeO(WHITE,GOLD), p58)
+		 < AttackKing::valueOf(black_king, newPtypeO(WHITE,GOLD), p59));
+  CPPUNIT_ASSERT(AttackKing::valueOf(white_king, newPtypeO(BLACK,GOLD), p52)
+		 > AttackKing::valueOf(white_king, newPtypeO(BLACK,GOLD), p51));
 }
 
 void EndgameAttackKingTest::testDirection(Ptype ptype)
