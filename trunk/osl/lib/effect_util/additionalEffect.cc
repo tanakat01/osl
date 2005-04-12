@@ -27,12 +27,11 @@ AdditionalEffect::count(const NumEffectState& state, Position target,
       const Offset32 diff_reverse = Offset32(target,candidate.position());
       const EffectContent effect 
 	= Ptype_Table.getEffect(candidate.ptypeO(), diff_reverse);
-      if (effect.hasEffect())
-      {
-	++result;
-	if (result >= count_max)
-	  return result;
-      }
+      if (! effect.hasEffect())
+	break;
+      ++result;
+      if (result >= count_max)
+	return result;
     }
   }
   return result;
