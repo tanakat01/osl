@@ -31,6 +31,7 @@ namespace osl
       enum { 
 	EscapeDepthFromRoot = 1, 
 	AttackKnightDepthFromRoot = 2,
+	AttackGoldSilverDepthFromRoot = 2,
 	DropDepthFromRoot = 2,
 	AttackMajorPieceDepthFromRoot = 2,
 	AdvanceBishopDepthFromRoot = 2,
@@ -618,6 +619,7 @@ searchMain(QuiescenceRecord *record,
     // killer moves
     MoveVector killer_moves;
     state.getBigramKillerMoves(killer_moves);
+    assert(moves.empty());
     for (MoveVector::const_iterator p=killer_moves.begin(); 
 	 p!=killer_moves.end(); ++p)
     {
@@ -724,6 +726,21 @@ searchMain(QuiescenceRecord *record,
 	return cur_val;
     }
   }
+  else
+  {
+#ifdef QSEARCH_ESCAPE_LAST_MOVE
+    if (! isRecorded<has_record,QuiescenceFlags::Flags>
+	(record, QuiescenceFlags::ESCAPE_FROM_LAST_MOVE))
+    {
+      moves.clear();
+      QuiescenceGenerator<P>::escapeFromPawn(state.state(), last_move, moves);
+      recordGeneration<has_record>(record, QuiescenceFlags::ESCAPE_FROM_LAST_MOVE, moves);
+      if (examineMoves<P,has_record,false,ESCAPE_FROM_LAST_MOVE>
+	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+	return cur_val;
+    }
+#endif
+  }
   if ((depthFromRoot() < QSearchPrivateTraits::AttackMajorPieceDepthFromRoot)
       || QSearchPrivateTraits::moreMoves<has_record>(record))
   {
@@ -769,6 +786,19 @@ searchMain(QuiescenceRecord *record,
     }
   }
 #endif
+  if ((depthFromRoot() < QSearchPrivateTraits::AttackGoldSilverDepthFromRoot)
+      || QSearchPrivateTraits::moreMoves<has_record>(record))
+  {
+    if (! isRecorded<has_record,QuiescenceFlags::Flags>
+	(record, QuiescenceFlags::GOLDSILVER_ATTACK))
+    {
+      QuiescenceGenerator<P>::attackGoldWithPawn(state.state(), moves);
+      QuiescenceGenerator<P>::attackSilverWithPawn(state.state(), moves);
+      if (examineMoves<P,has_record,false,GOLDSILVER_ATTACK>
+	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+	return cur_val;
+    }
+  }
   if ((depthFromRoot() < QSearchPrivateTraits::AttackKnightDepthFromRoot)
       || QSearchPrivateTraits::moreMoves<has_record>(record))
   {
@@ -1140,9 +1170,15 @@ staticValueWithThreat(eval_t ev, int alpha)
 #ifdef QSEARCH_FINE_THREAT
     // TODO: depth control
     moves.clear();
-    QuiescenceGenerator<O>::attackGoldWithPawn(state.state(), moves);
-    QuiescenceGenerator<O>::attackSilverWithPawn(state.state(), moves);
-    QuiescenceGenerator<O>::attackKnightWithPawn(state.state(), moves);
+    if (depthFromRoot() < QSearchPrivateTraits::AttackGoldSilverDepthFromRoot)
+    {
+      QuiescenceGenerator<O>::attackGoldWithPawn(state.state(), moves);
+      QuiescenceGenerator<O>::attackSilverWithPawn(state.state(), moves);
+    }
+    if (depthFromRoot() < QSearchPrivateTraits::AttackKnightDepthFromRoot)
+    {
+      QuiescenceGenerator<O>::attackKnightWithPawn(state.state(), moves);
+    }
     if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
       goto finish;
 #endif
