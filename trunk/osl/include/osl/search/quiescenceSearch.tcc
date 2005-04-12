@@ -21,6 +21,21 @@
 
 #define quiecence_assert(x,m) assert((x) || state.abort(m))
 
+#ifdef RICH_QSEARCH
+// 2倍
+#  define QSEARCH_SET_MINIMUM_MOVES
+// 増減1割
+#  define QSEARCH_LAST_CHECK_PENALTY
+// 5-10%
+#  define QSEARCH_ESCAPE_LAST_MOVE
+// 10%
+#  define QSEARCH_FINE_THREAT
+// 10-20%
+#  define QSEARCH_DETECT_ESCAPE_THREAT
+// 5-20%
+#  define QSEARCH_PESSIMISTIC_ESCAPE_THREAT
+#endif
+
 namespace osl
 {
   namespace search
@@ -983,7 +998,7 @@ examineTakeBack2(const MoveVector& moves,
     const Position to = moves.begin()->to();
     const Piece target = state.state().getPieceOnBoard(to);
     bool tried_escape = false;
-#  ifdef QSEARCH_PESSIMISTIC_ESCAPE_THREAT
+#  if defined(QSEARCH_PESSIMISTIC_ESCAPE_THREAT) && defined(QSEARCH_ESCAPE_LAST_MOVE)
     if (state.lastMove().isNormal())
     {
       // 直前の利きは逃げているはずなので，パスは pessimistic に
@@ -1029,6 +1044,7 @@ examineTakeBack2(const MoveVector& moves,
 	goto finish;
       }
     }
+  finish:
     state.pushPass();
     return result;
   }
@@ -1168,19 +1184,21 @@ staticValueWithThreat(eval_t ev, int alpha)
     if (generateAndExamineTakeBack2<O,PAWN>(moves, threat2, threat1, o_beta1, o_beta2, ev))
       goto finish;
 #ifdef QSEARCH_FINE_THREAT
-    // TODO: depth control
-    moves.clear();
     if (depthFromRoot() < QSearchPrivateTraits::AttackGoldSilverDepthFromRoot)
     {
+      moves.clear();
       QuiescenceGenerator<O>::attackGoldWithPawn(state.state(), moves);
       QuiescenceGenerator<O>::attackSilverWithPawn(state.state(), moves);
+      if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+	goto finish;
     }
     if (depthFromRoot() < QSearchPrivateTraits::AttackKnightDepthFromRoot)
     {
+      moves.clear();
       QuiescenceGenerator<O>::attackKnightWithPawn(state.state(), moves);
+      if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+	goto finish;
     }
-    if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
-      goto finish;
 #endif
   }
 finish:

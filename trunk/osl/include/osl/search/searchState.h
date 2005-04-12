@@ -108,12 +108,14 @@ namespace osl
 	const Move pass = Move::PASS(current_state.getTurn());
 	current_state.changeTurn();
 	current_path.pushMove(pass);
+	move_history.push(pass);
       }
       void popPass()
       {
 	const Move pass = Move::PASS(alt(current_state.getTurn()));
 	current_state.changeTurn();
 	current_path.popMove(pass);
+	move_history.pop();
       }
     private:
       /**
