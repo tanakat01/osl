@@ -72,7 +72,7 @@ namespace osl
     template <Player P>
     template <class Action>
     void PieceOnBoard<P>::
-    generateSlow(const SimpleState& state,Piece p, Action& action)
+    generate(const SimpleState& state,Piece p, Action& action)
     {
       if (p.ptype() == PPAWN)
       {
