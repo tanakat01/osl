@@ -678,7 +678,7 @@ escapeByMoveOnly(const NumEffectState& state, Piece piece, MoveVector& moves)
   using namespace move_action;
   MoveVector all_moves;
   Store store(all_moves);
-  move_generator::PieceOnBoard<P>::generateSlow(state, piece, store);
+  move_generator::PieceOnBoard<P>::generate(state, piece, store);
 
   const Player Opponent = PlayerTraits<P>::opponent;
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
