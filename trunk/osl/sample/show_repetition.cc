@@ -30,8 +30,9 @@ void processRecord(osl::vector<Move> const& moves)
       std::cout << times
 		<< "-times, first appeared at "
 		<< counter.getFirstMove(state.getHash())
-		<< "\n\n";
+		<< "\n";
     }
+    std::cout << "\n";
   }
   std::cout << state << std::endl;
 }
