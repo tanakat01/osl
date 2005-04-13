@@ -357,6 +357,86 @@ promote(const NumEffectState& state, MoveVector& moves)
     moves.push_back(*p);
   }
 }
+
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
+attackKing8(const NumEffectState& state, MoveVector& moves) 
+{
+  using namespace move_action;
+  MoveVector all_moves;
+  Store store(all_moves);
+
+  MoveVector not_drop;
+  MoveVector major_drop;
+  move_generator::AddEffect8<P>::generate(state, store);
+  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
+       ++p)
+  {
+    // 取る手，成る手は重複
+    if (p->isPromote() || ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
+      continue;
+    const Position to = p->to();
+    const Ptype captured = p->capturePtype();
+    
+    if (captured != PTYPE_EMPTY)
+      continue;
+
+    const Ptype ptype = p->ptype();
+    const Ptype basic_ptype = unpromote(ptype);
+
+    const int defense = state.countEffect(alt(P),to);
+    int offense = state.countEffect(P,to) + (p->isDrop() ? 1 : 0);
+    if (defense >= offense)
+      offense += AdditionalEffect::count2(state, to, P);
+    if (defense > offense)
+      continue;
+    if (defense == offense)
+    {
+      if (ptype == PAWN)	// 歩のみ後回しで使用
+	not_drop.push_back(*p);
+      continue;
+    }
+    if ((basic_ptype == BISHOP) || (basic_ptype == ROOK))
+    {
+      if (defense == 0)
+      {
+	// 大駒は利きのあるところにはいかない TODO: kingのみ許可?
+	if (p->isDrop())
+	  major_drop.push_back(*p);
+	else
+	  not_drop.push_back(*p);
+      }
+      continue;
+    } 
+    if (Ptype_Table.getMoveMask(p->ptype()) == PtypeTraits<GOLD>::moveMask)
+    {
+      const int y = p->to().y();
+      if (((P == BLACK) && (y == 1))
+	  || ((P == WHITE) && (y == 9)))
+	continue;		// 1段目の金類
+    }
+    // 歩の前は読まない TODO: 桂馬だけ許す?
+    if (ptype != PAWN)
+    {
+      const Position front_position
+	= to + DirectionPlayerTraits<U,P>::offset();
+      const Piece front_piece = state.getPieceAt(front_position);
+      if (front_piece.ptypeO() == newPtypeO(alt(P),PAWN))
+	continue;
+    }
+    if (! p->isDrop())
+      not_drop.push_back(*p);
+    else
+      moves.push_back(*p);
+  }
+  if (moves.size() <= 5)
+    moves.push_back(not_drop.begin(), not_drop.end());
+  for (MoveVector::const_iterator p=major_drop.begin();
+       (p!=major_drop.end()) && (moves.size() <= 5); ++p)
+  {
+    moves.push_back(*p);
+  }
+}
 #endif /* QUIESCENCEGENERATOR_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++

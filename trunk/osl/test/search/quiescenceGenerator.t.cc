@@ -4,7 +4,7 @@
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
-#include <iostream>
+
 using namespace osl;
 using namespace osl::search;
 
@@ -354,7 +354,7 @@ void QuiescenceGeneratorTest::testAttackKing8()
     // もうちょっと減らしたい． 
     // この場合，人間が見ると86歩と88金，95歩くらい?
     // でも76TO とか 76KI とかもしょうがない?
-    CPPUNIT_ASSERT_EQUAL((size_t)7, moves.size()); 
+    CPPUNIT_ASSERT_EQUAL((size_t)6, moves.size()); 
   }
 }
 
