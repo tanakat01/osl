@@ -26,8 +26,6 @@
 #  define QSEARCH_SET_MINIMUM_MOVES
 // 増減1割
 #  define QSEARCH_LAST_CHECK_PENALTY
-// 5-10%
-#  define QSEARCH_ESCAPE_LAST_MOVE
 // 10%
 #  define QSEARCH_FINE_THREAT
 // 10-20%
@@ -45,6 +43,7 @@ namespace osl
       enum { KnightCaptureDepth = 3 };
       enum { 
 	EscapeDepthFromRoot = 1, 
+	EscapeFromLastMoveDepthFromRoot = 3, 
 	AttackKnightDepthFromRoot = 2,
 	AttackGoldSilverDepthFromRoot = 2,
 	DropDepthFromRoot = 2,
@@ -731,8 +730,7 @@ searchMain(QuiescenceRecord *record,
 	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
       return cur_val;
   }
-  if ((depthFromRoot() < QSearchPrivateTraits::EscapeDepthFromRoot)
-      || QSearchUtil<has_record>::moreMoves(record))
+  if (depthFromRoot() < QSearchPrivateTraits::EscapeDepthFromRoot)
   {
     if (! QSearchUtil<has_record>::isRecorded
 	(record, QuiescenceFlags::ALL_ESCAPE))
@@ -745,9 +743,9 @@ searchMain(QuiescenceRecord *record,
 	return cur_val;
     }
   }
-  else
+  else if ((depthFromRoot() < QSearchPrivateTraits::EscapeFromLastMoveDepthFromRoot)
+	   || QSearchUtil<has_record>::moreMoves(record))
   {
-#ifdef QSEARCH_ESCAPE_LAST_MOVE
     if (! QSearchUtil<has_record>::isRecorded
 	(record, QuiescenceFlags::ESCAPE_FROM_LAST_MOVE))
     {
@@ -758,7 +756,6 @@ searchMain(QuiescenceRecord *record,
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
 	return cur_val;
     }
-#endif
   }
   if ((depthFromRoot() < QSearchPrivateTraits::AttackMajorPieceDepthFromRoot)
       || QSearchUtil<has_record>::moreMoves(record))
@@ -1003,7 +1000,7 @@ examineTakeBack2(const MoveVector& moves,
     const Position to = moves.begin()->to();
     const Piece target = state.state().getPieceOnBoard(to);
     bool tried_escape = false;
-#  if defined(QSEARCH_PESSIMISTIC_ESCAPE_THREAT) && defined(QSEARCH_ESCAPE_LAST_MOVE)
+#  ifdef QSEARCH_PESSIMISTIC_ESCAPE_THREAT
     if (state.lastMove().isNormal())
     {
       // 直前の利きは逃げているはずなので，パスは pessimistic に
