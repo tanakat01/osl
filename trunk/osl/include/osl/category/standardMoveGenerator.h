@@ -123,20 +123,21 @@ namespace osl
 		   CL(ImmediateEscape,
 		      CL(ImmediateAntiPawnPromotion,
 			 CL(Pass,
-			    CL(JoiningPawns,
-			       CL(DropAfterOpposingPawn,
-				  CL(SilverHeadOfLastKnight,
-				     CL(Check,
-					CL(Escape<ROOK>,
-					   CL(Escape<BISHOP>,
-					      CL(Capture<GOLD>,
-						 CL(Capture<SILVER>,
-						    CL(Capture<KNIGHT>,
-						       CL(Capture<LANCE>,
-							  CL(AddEffectToLastMove,
-							     CL(LegacyClassifier,
-								NullCategory
-							       ))))))))))))))))))))
+			    CL(BigramAttack,
+			       CL(JoiningPawns,
+				  CL(DropAfterOpposingPawn,
+				     CL(SilverHeadOfLastKnight,
+					CL(Check,
+					   CL(Escape<ROOK>,
+					      CL(Escape<BISHOP>,
+						 CL(Capture<GOLD>,
+						    CL(Capture<SILVER>,
+						       CL(Capture<KNIGHT>,
+							  CL(Capture<LANCE>,
+							     CL(AddEffectToLastMove,
+								CL(LegacyClassifier,
+								   NullCategory
+								  )))))))))))))))))))))
       LegacyMoveGenerator;
 #ifdef USE_NEW_GENERATOR
     typedef NewMoveGenerator StandardMoveGenerator;
