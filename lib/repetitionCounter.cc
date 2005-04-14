@@ -24,12 +24,12 @@ void osl::RepetitionCounter::
 clear() 
 {
   table->clear();
-  black_continuous_check.clear();
-  white_continuous_check.clear();
+  continuous_check[0].clear();
+  continuous_check[1].clear();
   hash_history.clear();
   
-  black_continuous_check.push_back(0);
-  white_continuous_check.push_back(0);
+  continuous_check[0].push_back(0);
+  continuous_check[1].push_back(0);
 }
 
 osl::RepetitionCounter::
@@ -40,8 +40,7 @@ RepetitionCounter() : table(new Table()), hash_history(255)
 
 osl::RepetitionCounter::
 RepetitionCounter(const RepetitionCounter& c)
-  : black_continuous_check(c.black_continuous_check), 
-    white_continuous_check(c.white_continuous_check),
+  : continuous_check(c.continuous_check), 
     hash_history(c.hash_history)
 {
   if (c.table)
@@ -77,17 +76,11 @@ push(const HashKey& new_key, bool is_check)
   const Player last_turn = alt(new_key.turn());
   if (is_check)
   {
-    if (last_turn == BLACK)
-      black_continuous_check.push_back(black_continuous_check.back()+1);
-    else
-      white_continuous_check.push_back(white_continuous_check.back()+1);
+    continuous_check[playerToIndex(last_turn)].push_back(checkCount(last_turn)+1);
   }
   else
   {
-    if (last_turn == BLACK)
-      black_continuous_check.push_back(0);
-    else
-      white_continuous_check.push_back(0);
+    continuous_check[playerToIndex(last_turn)].push_back(0);
   }
 
   const Table::iterator p=table->find(new_key);
@@ -141,16 +134,8 @@ pop()
   hash_history.pop();
   
   const Player last_turn = alt(last_key.turn());
-  if (last_turn == BLACK)
-  {
-    assert(! black_continuous_check.empty());
-    black_continuous_check.pop_back();
-  }
-  else
-  {
-    assert(! white_continuous_check.empty());
-    white_continuous_check.pop_back();
-  }
+  assert(! continuous_check[playerToIndex(last_turn)].empty());
+  continuous_check[playerToIndex(last_turn)].pop_back();
 
   const Table::iterator p=table->find(last_key);
   assert(p != table->end());
@@ -239,9 +224,9 @@ bool osl::operator==(const RepetitionCounter& l, const RepetitionCounter& r)
 {
   if (*l.table != *r.table)
     return false;
-  if (l.black_continuous_check != r.black_continuous_check)
+  if (l.continuous_check[0] != r.continuous_check[0])
     return false;
-  if (l.white_continuous_check != r.white_continuous_check)
+  if (l.continuous_check[1] != r.continuous_check[1])
     return false;
   return l.hash_history == r.hash_history;
 }

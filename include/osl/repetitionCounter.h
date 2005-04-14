@@ -25,8 +25,7 @@ namespace osl
   {
     class Table;
     boost::scoped_ptr<Table> table;
-    osl::vector<int> black_continuous_check;
-    osl::vector<int> white_continuous_check;
+    CArray<osl::vector<int>, 2> continuous_check;
     HashKeyStack hash_history;
     int order() const { return hash_history.size(); }
   public:
@@ -62,9 +61,9 @@ namespace osl
     {
       assert(first_move >= 0);
       const int duration = (order() - first_move) / 2;
-      if (black_continuous_check.back() >= duration)
+      if (continuous_check[playerToIndex(BLACK)].back() >= duration)
 	return Sennichite::BLACK_LOSE();
-      if (white_continuous_check.back() >= duration)
+      if (continuous_check[playerToIndex(WHITE)].back() >= duration)
 	return Sennichite::WHITE_LOSE();
       return Sennichite::DRAW();
     }    
@@ -92,15 +91,10 @@ namespace osl
      * @return 初めての局面では-1 
      */
     int getFirstMove(const HashKey& key) const;
-    int blackCheckCount() const { 
-      assert(! black_continuous_check.empty());
-      return black_continuous_check.back(); 
+    int checkCount(Player attack) const { 
+      assert(! continuous_check[playerToIndex(attack)].empty());
+      return continuous_check[playerToIndex(attack)].back(); 
     }
-    int whiteCheckCount() const { 
-      assert(! white_continuous_check.empty());
-      return white_continuous_check.back(); 
-    }
-
     const HashKeyStack& history() const { return hash_history; }
 
     friend bool operator==(const RepetitionCounter& l, const RepetitionCounter& r);

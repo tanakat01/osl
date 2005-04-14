@@ -67,8 +67,8 @@ void RepetitionCounterTest::testEmpty()
   CPPUNIT_ASSERT_EQUAL(-1, counter.getLastMove(new_key));
   CPPUNIT_ASSERT_EQUAL(0u, counter.countRepetition(new_key));
   CPPUNIT_ASSERT_EQUAL(Sennichite::NORMAL(), counter.isSennichite(state, m));
-  CPPUNIT_ASSERT_EQUAL(0, counter.blackCheckCount());
-  CPPUNIT_ASSERT_EQUAL(0, counter.whiteCheckCount());
+  CPPUNIT_ASSERT_EQUAL(0, counter.checkCount(BLACK));
+  CPPUNIT_ASSERT_EQUAL(0, counter.checkCount(WHITE));
 
   counter.push(state, m);
 
@@ -76,8 +76,8 @@ void RepetitionCounterTest::testEmpty()
   CPPUNIT_ASSERT_EQUAL(0, counter.getLastMove(new_key));
   CPPUNIT_ASSERT_EQUAL(1u, counter.countRepetition(new_key));
   CPPUNIT_ASSERT_EQUAL(Sennichite::NORMAL(), counter.isSennichite(state, m));
-  CPPUNIT_ASSERT_EQUAL(0, counter.blackCheckCount());
-  CPPUNIT_ASSERT_EQUAL(0, counter.whiteCheckCount());
+  CPPUNIT_ASSERT_EQUAL(0, counter.checkCount(BLACK));
+  CPPUNIT_ASSERT_EQUAL(0, counter.checkCount(WHITE));
 }
 
 void RepetitionCounterTest::testDraw()
@@ -118,8 +118,8 @@ void RepetitionCounterTest::testDraw()
     CPPUNIT_ASSERT_EQUAL(i % 4, counter.getFirstMove(key));
     CPPUNIT_ASSERT_EQUAL(i, counter.getLastMove(key));
     CPPUNIT_ASSERT_EQUAL((i / 4u)+1, counter.countRepetition(key));
-    CPPUNIT_ASSERT_EQUAL(0, counter.blackCheckCount());
-    CPPUNIT_ASSERT_EQUAL(0, counter.whiteCheckCount());
+    CPPUNIT_ASSERT_EQUAL(0, counter.checkCount(BLACK));
+    CPPUNIT_ASSERT_EQUAL(0, counter.checkCount(WHITE));
     const Move m = moves[i];
     if (i <(int)moves.size() -1)
       CPPUNIT_ASSERT_EQUAL(Sennichite::NORMAL(),
@@ -169,8 +169,8 @@ void RepetitionCounterTest::testLose()
   {
     key = state.getHash();
     CPPUNIT_ASSERT_EQUAL(i, counter.getLastMove(key));
-    CPPUNIT_ASSERT_EQUAL((i+1)/2, counter.blackCheckCount());
-    CPPUNIT_ASSERT_EQUAL(0, counter.whiteCheckCount());
+    CPPUNIT_ASSERT_EQUAL((i+1)/2, counter.checkCount(BLACK));
+    CPPUNIT_ASSERT_EQUAL(0, counter.checkCount(WHITE));
     const Move m = moves[i];
     if (i <(int)moves.size() -1)
       CPPUNIT_ASSERT_EQUAL(Sennichite::NORMAL(), counter.isSennichite(state, m));
@@ -219,8 +219,8 @@ void RepetitionCounterTest::testLose2()
   {
     key = state.getHash();
     CPPUNIT_ASSERT_EQUAL(i, counter.getLastMove(key));
-    CPPUNIT_ASSERT_EQUAL((i+1)/2, counter.blackCheckCount());
-    CPPUNIT_ASSERT_EQUAL(0, counter.whiteCheckCount());
+    CPPUNIT_ASSERT_EQUAL((i+1)/2, counter.checkCount(BLACK));
+    CPPUNIT_ASSERT_EQUAL(0, counter.checkCount(WHITE));
     const Move m = moves[i];
     if (i <(int)moves.size() -1)
       CPPUNIT_ASSERT_EQUAL(Sennichite::NORMAL(), counter.isSennichite(state, m));
