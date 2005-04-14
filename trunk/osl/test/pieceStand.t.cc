@@ -1,9 +1,15 @@
 #include "osl/pieceStand.h"
 #include "osl/ptypeTable.h"
+#include "osl/state/pawnMaskState.h"
 #include "osl/misc/random.h"
+#include "osl/record/csaRecord.h"
+#include "osl/apply_move/applyMove.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+
+#include <fstream>
+
 using namespace osl;
 
 class PieceStandTest : public CppUnit::TestFixture 
@@ -14,6 +20,7 @@ class PieceStandTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testSuperior);
   CPPUNIT_TEST(testAddSubAtmostOnePiece);
   CPPUNIT_TEST(testMax);
+  CPPUNIT_TEST(testNextPrev);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testCarry();
@@ -33,6 +40,7 @@ public:
   void testMax();
   void testMaxRecursive(PieceStand, unsigned int ptype_index);
   void testMaxRecursive2(PieceStand, PieceStand, unsigned int ptype_index);
+  void testNextPrev();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PieceStandTest);
@@ -251,6 +259,47 @@ void PieceStandTest::testAddSubAtmostOnePiece()
 
   CPPUNIT_ASSERT_EQUAL(PieceStand(0,0,0,0,0,0,0,0),p1);
 
+}
+
+void PieceStandTest::testNextPrev() 
+{
+  extern bool isShortTest;
+  std::ifstream ifs(CSAFILES "/FILES");
+  CPPUNIT_ASSERT(ifs);
+  std::string file_name;
+  for (int i=0;i<(isShortTest ? 10 : 900) && (ifs >> file_name) ; i++)
+  {
+    if ((i % 100) == 0)
+      std::cerr << '.';
+    if (file_name == "") 
+      break;
+    file_name = CSAFILES "/" + file_name;
+
+    const Record record=CsaFile(file_name).getRecord();
+    const vector<osl::Move> moves=record.getMoves();
+
+    PawnMaskState state(record.getInitialState());
+    PieceStand black(BLACK, state);
+    PieceStand white(WHITE, state);
+    
+    for (unsigned int i=0; i<moves.size(); i++)
+    {
+      const Move m = moves[i];
+      ApplyMoveOfTurn::doMove(state, m);
+
+      PieceStand black_new(BLACK, state);
+      PieceStand white_new(WHITE, state);
+
+      CPPUNIT_ASSERT_EQUAL(black_new, black.nextStand(BLACK, m));
+      CPPUNIT_ASSERT_EQUAL(white_new, white.nextStand(WHITE, m));
+
+      CPPUNIT_ASSERT_EQUAL(black, black_new.previousStand(BLACK, m));
+      CPPUNIT_ASSERT_EQUAL(white, white_new.previousStand(WHITE, m));
+
+      black = black_new;
+      white = white_new;
+    }
+  }
 }
 
 // ;;; Local Variables:

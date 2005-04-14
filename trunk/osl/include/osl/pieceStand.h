@@ -2,7 +2,7 @@
  */
 #ifndef _PIECESTAND_H
 #define _PIECESTAND_H
-#include "osl/ptype.h"
+#include "osl/move.h"
 #include "osl/misc/carray.h"
 #include <iosfwd>
 #include <cassert>
@@ -202,6 +202,54 @@ namespace osl
       // my_mask が1のptypeの数は自分から，0のptypeはotherのところの値を
       return PieceStand((other.flags+(diff0&my_mask))&~carryMask);
     }     
+
+    const PieceStand nextStand(Player pl, Move move) const
+    {
+      assert(move.isValid());
+      PieceStand result = *this;
+      if (move.player() == pl)
+      {
+	if (const Ptype ptype = move.capturePtype())
+	{
+	  result.add(unpromote(ptype));
+	}
+	else if (move.isDrop())
+	{
+	  const Ptype ptype = move.ptype();
+	  assert(get(ptype));
+	  result.sub(ptype);
+	}
+      }
+      return result;
+    }
+    const PieceStand nextStand(Move move) const
+    {
+      return nextStand(move.player(), move);
+    }
+    const PieceStand previousStand(Player pl, Move move) const
+    {
+      assert(move.isValid());
+      PieceStand result = *this;
+      if (move.player() == pl)
+      {
+	if (const Ptype ptype = move.capturePtype())
+	{
+	  const Ptype before = unpromote(ptype);
+	  assert(get(before));
+	  result.sub(before);
+	}
+	else if (move.isDrop())
+	{
+	  const Ptype ptype = move.ptype();
+	  result.add(ptype);
+	}
+      }
+      return result;
+    }
+    const PieceStand previousStand(Move move) const
+    {
+      return previousStand(move.player(), move);
+    }
   };
 
   inline bool operator==(PieceStand l, PieceStand r)
