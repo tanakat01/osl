@@ -32,26 +32,6 @@ namespace osl
 	}
       }
 
-      static PieceStand nextStand(Player pl, PieceStand prev, Move move)
-      {
-	assert(move.isValid());
-	PieceStand result = prev;
-	if (move.player() == pl)
-	{
-	  if (const Ptype ptype = move.capturePtype())
-	  {
-	    result.add(unpromote(ptype));
-	  }
-	  else if (move.isDrop())
-	  {
-	    const Ptype ptype = move.ptype();
-	    check_assert(prev.get(ptype));
-	    result.sub(ptype);
-	  }
-	}
-	return result;
-      }
-
       /**
        * white_stand を作ってからrecordを確保する
        */
@@ -62,8 +42,8 @@ namespace osl
 		    CheckHashRecord *parent)
       {
 	assert(parent);
-	const PieceStand white_stand = nextStand(WHITE, parent->stand(WHITE),
-						 last_move);
+	const PieceStand white_stand
+	  = parent->stand(WHITE).nextStand(WHITE, last_move);
 	allocate(record, table, key, white_stand, path, parent);
       }
 
@@ -80,8 +60,8 @@ namespace osl
 			CheckHashRecord *parent)
       {
 	assert(parent);
-	const PieceStand white_stand = nextStand(WHITE, parent->stand(WHITE),
-						 next_move);
+	const PieceStand white_stand
+	  = parent->stand(WHITE).nextStand(WHITE, next_move);
 	return allocate(record, table, key_before.newHashWithMove(next_move), 
 			white_stand,
 			PathEncoding(path_before, next_move), parent);
