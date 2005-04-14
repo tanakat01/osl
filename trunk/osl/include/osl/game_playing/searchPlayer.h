@@ -30,6 +30,8 @@ namespace osl
       size_t total_checkmate_limit;
       bool verbose;
       boost::scoped_ptr<search::SimpleHashTable> table_ptr;
+      struct CheckmateSearcher;
+      boost::scoped_ptr<CheckmateSearcher> checkmate_ptr;
       boost::scoped_ptr<search::SearchRecorder> recorder_ptr;
       boost::scoped_ptr<search::BigramKillerMove> bigram_ptr;
       AlarmSwitch stop_flag;

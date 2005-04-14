@@ -4,6 +4,7 @@
 #define _DUALCHECKMATESEARCHER_TCC
 
 #include "osl/checkmate/dualCheckmateSearcher.h"
+#include "osl/checkmate/checkHistoryToTable.h"
 #include <iostream>
 #include <iomanip>
 
@@ -80,6 +81,27 @@ isLosingState(int node_limit, NumEffectState& state,
     return isLosingState<BLACK>(node_limit, state, key, path, last_move);
   else
     return isLosingState<WHITE>(node_limit, state, key, path, last_move);
+}
+
+template <class Table,class HEstimator,class CostEstimator>
+void osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
+writeRootHistory(const RepetitionCounter& counter, const MoveStack& moves,
+		 const SimpleState& state, Player attack)
+{
+  CheckHistoryToTable::write(getTable(attack), counter, moves,
+			     state, attack);
+}
+
+template <class Table,class HEstimator,class CostEstimator>
+void osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
+undoWriteRootHistory(const RepetitionCounter& counter,
+		     const MoveStack& moves,
+		     const SimpleState& state, Player attack)
+{
+#ifdef CHECKMATE_DEBUG
+  CheckHistoryToTable::undoWrite(getTable(attack), counter, moves,
+				 state, attack);
+#endif
 }
 
 #endif /* _DUALCHECKMATESEARCHER_TCC */
