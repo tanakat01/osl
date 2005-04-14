@@ -15,8 +15,8 @@ class EndgameAttackDeffenseTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(EndgameAttackDeffenseTest);
   CPPUNIT_TEST(testStand);
-  // CPPUNIT_TEST(testMax);
-  // CPPUNIT_TEST(testConsistent);
+  CPPUNIT_TEST(testMax);
+  CPPUNIT_TEST(testConsistent);
   CPPUNIT_TEST(testYagura);
   CPPUNIT_TEST(testBlockingSilver);
   CPPUNIT_TEST_SUITE_END();
