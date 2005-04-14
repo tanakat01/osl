@@ -40,7 +40,38 @@ namespace osl
       }
 
       /**
+       * 方向を決めて，long dropを作成する．
+       * @param P(template) - 手番のプレイヤー
+       * @param T(template) - 置こうとする駒の種類(当然basic)
+       * @param state - 盤面
+       * @param to - 利きを追加する点
+       * @param from - 置き始める点
+       * @param offset - 次に置く点へのoffset
+       * @param action - 手生成のcallback
+       */
+      template <Player P,Ptype T,class Action>
+      void generateLongDropWithOffset(NumEffectState const& state,Position to,Position from, Offset offset,int countMax,Action& action){
+	const Player altP=PlayerTraits<P>::opponent;
+	int count=0;
+	for(;;){
+	  Piece p;
+	  for(;(p=state.getPieceAt(from)).isEmpty();from+=offset){
+	    if(T==LANCE)
+	      action.dropMove(from,T,P);
+	    else if(!state.hasEffectBy<altP>(from)){
+	      action.dropMove(from,T,P);
+	      if(++count>=countMax) return;
+	    }
+	  }
+	  if(!p.isOnBoardByOwner<P>()) return;
+	  if(!Ptype_Table.getEffect(p.ptypeO(),from,to).hasEffect()) return;
+	  from+=offset;
+	}
+      }
+      
+      /**
        * 長い利きを持つ駒のdropによる手生成.
+       * 追加利きも生成する.
        * @param P(template) - 手番のプレイヤー
        * @param T(template) - 置こうとする駒の種類(当然basic)
        * @param state - 盤面
@@ -60,15 +91,16 @@ namespace osl
 	  if(offset.zero()) break;
 	  offset=offset.blackOffset<P>();
 	  Position pos=target+offset;
-	  if(state.getPieceAt(pos).isEmpty()) continue;
-	  pos+=offset;
-	  int count=0;
-	  for(;state.getPieceAt(pos).isEmpty();pos+=offset){
-	    if(T==LANCE ||
-	       (!state.hasEffectBy<PlayerTraits<P>::opponent>(pos) &&
-		++count<=2))
-	      action.dropMove(pos,T,P);
+	  assert(pos.isOnBoard());
+	  Position from=pos+offset;
+	  if(state.getPieceAt(pos).isEmpty()){
+	    Piece p=state.getPieceAt(from);
+	    // 一つ置いて短い利きの時のみOK
+	    if(!p.isOnBoardByOwner<P>() ||
+	       !state.hasEffectByPiece(p,pos)) continue;
+	    from+=offset;
 	  }
+	  generateLongDropWithOffset<P,T,Action>(state,pos,from,offset,2,action);
 	}
 	for(int i=0;;i++){
 	  PO po=Add_Effect8_Table.getLongDropPosition(T,targetForP,i);
@@ -76,41 +108,35 @@ namespace osl
 	  Position pos=po.first.positionForBlack<P>();
 	  Offset offset=po.second.blackOffset<P>();
 	  assert(!offset.zero());
-	  int count=0;
-	  for(;state.getPieceAt(pos).isEmpty();pos+=offset){
-	    if(T==LANCE ||
-	       (!state.hasEffectBy<PlayerTraits<P>::opponent>(pos) &&
-	       ++count<=2))
-	      action.dropMove(pos,T,P);
-	  }
+	  generateLongDropWithOffset<P,T,Action>(state,pos-offset,pos,offset,2,action);
 	}
 	if(T==BISHOP){
 	  for(int i=0;;i++){
 	    POO poo=Add_Effect8_Table.getLongDrop2Position(T,targetForP,i);
 	    if(poo.first.isPieceStand()) break;
 	    Position pos=poo.first.positionForBlack<P>();
-	    if(state.getPieceAt(pos).isEmpty()){
-	      int count=0;
-	      if(!state.hasEffectBy<PlayerTraits<P>::opponent>(pos)){
-		++count;
-		action.dropMove(pos,T,P);
+	    Offset offset1=poo.second.first.blackOffset<P>();
+	    assert(!offset1.zero());
+	    Offset offset2=poo.second.second.blackOffset<P>();
+	    assert(!offset2.zero());
+	    Piece p=state.getPieceAt(pos);
+	    if(p.isEmpty()){
+	      generateLongDropWithOffset<P,T,Action>(state,pos-offset1,
+						     pos,offset1,2,action);
+	      generateLongDropWithOffset<P,T,Action>(state,pos-offset2,
+						     pos+offset2,offset2,1,
+						     action);
+	    }
+	    else if(p.isOnBoardByOwner<P>()){
+	      if(state.hasEffectByPiece(p,pos-offset1)){
+		generateLongDropWithOffset<P,T,Action>(state,pos-offset1,
+						       pos+offset1,offset1,
+						       2,action);
 	      }
-	      Offset offset1=poo.second.first.blackOffset<P>();
-	      assert(!offset1.zero());
-	      for(Position pos1=pos+offset1;
-		  state.getPieceAt(pos1).isEmpty();pos1+=offset1){
-		if(!state.hasEffectBy<PlayerTraits<P>::opponent>(pos1) &&
-		   ++count<=2)
-		  action.dropMove(pos1,T,P);
-	      }
-	      Offset offset2=poo.second.second.blackOffset<P>();
-	      assert(!offset2.zero());
-	      count=1;
-	      for(Position pos1=pos+offset2;
-		  state.getPieceAt(pos1).isEmpty();pos1+=offset2){
-		if(!state.hasEffectBy<PlayerTraits<P>::opponent>(pos1) &&
-		   ++count<=2)
-		  action.dropMove(pos1,T,P);
+	      if(state.hasEffectByPiece(p,pos-offset2)){
+		generateLongDropWithOffset<P,T,Action>(state,pos-offset2,
+						       pos+offset2,offset2,
+						       2,action);
 	      }
 	    }
 	  }
@@ -127,7 +153,8 @@ namespace osl
        * @param target - 攻撃しようとするマス
        */
       template <Player P,Ptype T,class Action,bool isPromote>
-      void generateShortMove(NumEffectState const& state,Piece attacker,Position target, Action& action)
+      void generateShortMove(NumEffectState const& state,Piece attacker,
+			     Position target, Action& action)
       {
 	Position from=attacker.position();
 	Offset32 o32=Offset32(from,target).blackOffset32<P>();
@@ -154,6 +181,52 @@ namespace osl
       }
 
       /**
+       * fromにプレイヤーPの種類Tの駒があったら利きがある盤面かどうか.
+       * 追加も含める.
+       * 間が全部空白なら利きがあるのが前提．
+       * @param P(template) - 利きをつけるプレイヤー
+       * @param T - 駒の種類(ROOK, BISHOP, LANCEのいずれか)
+       * @param state - 盤面の状態
+       * @param from - 駒があると仮定するマス
+       * @param to - 利きの有無を判定したいマス
+       * @param blocker - 利きがない時にブロックしている駒を返す
+       * @param offset - toからfromへのoffset(redundant)
+       */
+      template<Player P,Ptype T>
+      bool canAddLongEffect(NumEffectState const& state,Position from,Position to,Piece& blocker,Offset offset)
+      {
+	Piece p;
+	for(Position pos=to+offset;pos!=from;pos+=offset){
+	  Piece p=state.getPieceAt(pos);
+	  if(!p.isEmpty()){
+	    if(!p.isOnBoardByOwner<P>() ||
+	       !Ptype_Table.getEffect(p.ptypeO(),pos,to).hasEffect()){
+	      blocker=p;
+	      assert(!blocker.isEdge());
+	      return false;
+	    }
+	  }
+	}
+	return true;
+      }
+      /**
+       * fromにプレイヤーPの種類Tの駒があったら利きがある盤面かどうか.
+       * 追加も含める.
+       * 間が全部空白なら利きがあるのが前提．
+       * @param P(template) - 利きをつけるプレイヤー
+       * @param T - 駒の種類(ROOK, BISHOP, LANCEのいずれか)
+       * @param state - 盤面の状態
+       * @param from - 駒があると仮定するマス
+       * @param to - 利きの有無を判定したいマス
+       * @param blocker - 利きがない時にブロックしている駒を返す
+       */
+      template<Player P,Ptype T>
+      bool canAddLongEffect(NumEffectState const& state,Position from,Position to,Piece& blocker)
+      {
+	Offset offset=Board_Table.getShortOffset(Offset32(from,to));
+	return canAddLongEffect<P,T>(state,from,to,blocker,offset);
+      }
+      /**
        * 長い利きも持つ駒の手生成.
        * @param P(template) - 攻撃側のプレイヤー
        * @param T(template) - 攻撃側の駒の種類
@@ -175,27 +248,25 @@ namespace osl
 	  Position pos=target+op.first.blackOffset<P>();
 	  Offset offset=op.second.blackOffset<P>();
 	  if(pos.isOnBoard()){
-	    Position pos1=pos-offset;
-	    Piece p;
-	    for(;(p=state.getPieceAt(pos1)).isEmpty();pos1-=offset);
-	    if(state.hasEffectByPiece(attacker,pos1)){
-	      if(p.canMoveOn<P>()){  // emptyではないので，相手の駒
-		// ROOK, BISHOPは成らないで利きが付くときは成っても付く
-		if(pos+offset!=target || // 王手は避ける
-		   !state.getPieceAt(pos).isEmpty()){
-		  if(canPromote && T!=LANCE && 
-		     (from.canPromote<P>() || pos1.canPromote<P>())){
-		    action.unknownMove(from,pos1,state.getPieceAt(pos1),
-				       PtypeFuns<T>::promotePtype,true,P);
-		  }
-		  else if (T!=LANCE || PtypePlayerTraits<KNIGHT,P>::canDropTo(pos1))
-		    action.unknownMove(from,pos1,state.getPieceAt(pos1),T,false,P);
-		}
+	    Piece blocker=Piece::EMPTY();
+	    if(!canAddLongEffect<P,T>(state,from,pos,blocker,-offset) &&
+	       state.hasEffectByPiece(attacker,blocker.position())){
+	      assert(!blocker.isEmpty() && !blocker.isEdge());
+	      Position pos1=blocker.position();
+	      if(blocker.isOnBoardByOwner<P>()){
+		// open
+		Open<P>::generate
+		  (state,pos1,blocker,action,pos,
+		   longToShort(Board_Table.getLongDirection<BLACK>(Offset32(pos,from).blackOffset32<P>())));
 	      }
 	      else{
-		Open<P>::generate
-		  (state,from,p,action,pos,
-		   longToShort(Board_Table.getLongDirection<BLACK>(Offset32(pos,from).blackOffset32<P>())));
+		if(canPromote && T!=LANCE && 
+		   (from.canPromote<P>() || pos1.canPromote<P>())){
+		  action.unknownMove(from,pos1,state.getPieceAt(pos1),
+				     PtypeFuns<T>::promotePtype,true,P);
+		}
+		else if (T!=LANCE || PtypePlayerTraits<KNIGHT,P>::canDropTo(pos1))
+		  action.unknownMove(from,pos1,state.getPieceAt(pos1),T,false,P);
 	      }
 	    }
 	  }
@@ -238,10 +309,11 @@ namespace osl
 	    if(op.first.zero()) break;
 	    Position pos1=target+op.first.blackOffset<P>();
 	    Position pos2=target+op.second.blackOffset<P>();
+	    Piece blocker=Piece::EMPTY();
 	    if(pos1.isOnBoard() && pos2.isOnBoard() &&
 	       state.getPieceAt(pos1).template canMoveOn<P>() &&
 	       state.hasEffectByPiece(attacker,pos1) &&
-	       state.isEmptyBetween(pos1,pos2)){
+	       canAddLongEffect<P,T>(state,pos1,pos2,blocker)){
 	      if(canPromote && 
 		 (from.canPromote<P>() || pos1.canPromote<P>())){
 		action.unknownMove(from,pos1,state.getPieceAt(pos1),
