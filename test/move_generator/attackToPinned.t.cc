@@ -51,10 +51,10 @@ void AttackToPinnedTest::testSimple()
     MoveVector moves;
     move_action::Store store(moves);
     GenerateAttackToPinned::generate(BLACK,eState,store);
-    // 歩を攻める手は生成しない
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(1,4),KNIGHT,BLACK)));
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,3),PAWN,BLACK)));
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(1,2),GOLD,BLACK)));
+    // 歩を攻める手も生成する
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(1,4),KNIGHT,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(2,3),PAWN,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(1,2),GOLD,BLACK)));
     // 金を攻める
     CPPUNIT_ASSERT(moves.isMember(Move(Position(2,4),KNIGHT,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(2,3),GOLD,BLACK)));
