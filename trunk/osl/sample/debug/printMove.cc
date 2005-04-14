@@ -1,8 +1,10 @@
 /* printMove.cc
  */
 #include "osl/move.h"
+#include "osl/record/csa.h"
 #include <iostream>
 
+bool csa_mode = true;
 using namespace osl;
 int main()
 {
@@ -10,7 +12,10 @@ int main()
     while (std::cin >> move)
     {
 	Move m = Move::makeDirect(move);
-	std::cout << m << std::endl;
+	if (csa_mode)
+	    std::cout << record::csa::show(m) << std::endl;
+	else
+	    std::cout << m << std::endl;
     }
 }
 
