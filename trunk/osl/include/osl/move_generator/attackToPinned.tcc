@@ -28,8 +28,7 @@ namespace osl
 	      Position pos=target-offset;
 	      for(;(p1=state.getPieceAt(pos)).isEmpty();pos-=offset) ;
 	      if(p1.canMoveOn<P>() &&
-		 state.hasEffectByPiece(p,pos) &&
-		 unpromote(p1.ptype()) != PAWN){
+		 state.hasEffectByPiece(p,pos)){
 		AddEffect<P,false>::generate(state,pos,action);
 	      }
 	    }
