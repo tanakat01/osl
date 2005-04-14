@@ -778,7 +778,9 @@ hasCheckmateMove(state_t& s, const HashKey& root_key,
   size_t continuousNoExpandLoop = 0;
   CheckmateRecorder::rootLog("hasCheckmateMove start", table.size(),
 			     continuousNoExpandLoop);
-  check_assert(! record->isVisited);
+  // bug 96 でpathencodingを使った対策にすれば，assertに戻せる
+  if (record->isVisited)
+    return ProofDisproof::LoopDetection();
   for (;;)
   {
     assert(path == root_path);
@@ -862,7 +864,9 @@ hasEscapeMove(state_t& s, const HashKey& root_key, const PathEncoding& root_path
   size_t continuousNoExpandLoop = 0;
   CheckmateRecorder::rootLog("hasEscapeMove start", table.size(),
 			     continuousNoExpandLoop);
-  check_assert(! record->isVisited);
+  // bug 96 でpathencodingを使った対策にすれば，assertに戻せる
+  if (record->isVisited)
+    return ProofDisproof::LoopDetection();
   for (;;)
   {
     const size_t nodeSizeAtRoot = table.size();

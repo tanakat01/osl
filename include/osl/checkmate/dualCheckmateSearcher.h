@@ -23,6 +23,12 @@
 
 namespace osl
 {
+  class RepetitionCounter;
+  namespace container
+  {
+    class MoveStack;
+  } // namespace container
+  using container::MoveStack;
   namespace checkmate
   {
     inline size_t limitToCheckCount(int limit){
@@ -76,7 +82,7 @@ namespace osl
        * 非常に大きな値で良い.
        */
       explicit DualCheckmateSearcher(size_t total_node_count=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT);
-      ~DualCheckmateSearcher();
+      virtual ~DualCheckmateSearcher();
       void setVerbose(bool verbose=true) { 
 	get(BLACK).searcher.setVerbose(verbose);
 	get(WHITE).searcher.setVerbose(verbose);
@@ -357,6 +363,13 @@ namespace osl
 		+ get(BLACK).disprover.nodeCount()
 		+ get(WHITE).disprover.nodeCount());
       }
+
+      void writeRootHistory(const RepetitionCounter& counter,
+			    const MoveStack& moves,
+			    const SimpleState& state, Player attack);
+      void undoWriteRootHistory(const RepetitionCounter& counter,
+				const MoveStack& moves,
+				const SimpleState& state, Player attack);
     };
 
   } // namespace checkmate

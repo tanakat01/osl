@@ -1,6 +1,7 @@
 /* searchPlayer.cc
  */
 #include "osl/game_playing/searchPlayer.h"
+#include "osl/game_playing/searchPlayer.tcc"
 #include "osl/game_playing/gameState.h"
 #include "osl/game_playing/historyToTable.h"
 #include "osl/game_playing/gameState.h"
@@ -64,6 +65,10 @@ SearchPlayer::setUpTable(const GameState& gs, int draw)
   else
     table_ptr->clear();
   HistoryToTable::adjustTable(gs, *table_ptr, black_win, draw, white_win);
+
+  checkmate_ptr.reset(new CheckmateSearcher(total_checkmate_limit));
+  checkmate_ptr->writeRootHistory(gs.counter(), gs.moveHistory(),
+				  gs.state(), gs.state().getTurn());
 }
 
 void osl::game_playing::
@@ -158,7 +163,6 @@ SearchPlayer::opponentBestMove(const GameState& gameState)
   }
   return bestMove;
 }
-
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

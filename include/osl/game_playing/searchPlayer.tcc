@@ -2,16 +2,28 @@
  */
 #ifndef GAMEPLAYING_SEARCHPLAYER_TCC
 #define GAMEPLAYING_SEARCHPLAYER_TCC
-#include "osl/category/bigramPosition.h"
-#include "osl/game_playing/mtdfPlayer.h"
+#include "osl/game_playing/searchPlayer.h"
 #include "osl/game_playing/gameState.h"
+#include "osl/checkmate/dualCheckmateSearcher.h"
+#include "osl/category/bigramPosition.h"
 #include "osl/container/moveStack.h"
 #include "osl/misc/realTime.h"
-#include "osl/ntesuki/dfpnNtesuki.h"
-#include "osl/state/hashEffectState.h"
-#include "osl/ntesuki/ntesukiMoveGenerator.h"
+
+#ifdef USE_NTESUKI
+#  include "osl/ntesuki/dfpnNtesuki.h"
+#  include "osl/ntesuki/ntesukiMoveGenerator.h"
+#endif
 
 #include <boost/scoped_ptr.hpp>
+
+struct osl::game_playing::SearchPlayer::CheckmateSearcher
+  : public osl::checkmate::DualCheckmateSearcher<>
+{
+  explicit CheckmateSearcher(size_t node_limit) 
+    : DualCheckmateSearcher<>(node_limit)
+  {
+  }
+};
 
 template <class Searcher>
 const osl::Move osl::game_playing::
@@ -49,7 +61,6 @@ SearchPlayer::searchWithSecondsForThisMove(const GameState& state, Searcher& sea
   {
   }
 #endif
-
   category::BigramHistory::setupTable(state.getInitialState(),
 				      state.state(), history);
   searcher.setHistory(history);
