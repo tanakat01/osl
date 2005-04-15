@@ -2,55 +2,89 @@
 #include "osl/ntesuki/ntesukiSimulationSearcherDisproof.tcc"
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 
-namespace osl
+typedef NumEffectState state_t;
+
+/* Constructor/ Destructor
+ */
+osl::ntesuki::NtesukiSimulationSearcher::
+NtesukiSimulationSearcher(state_t& state,
+			  NtesukiAttackMoveGenerator *gam,
+			  NtesukiDefenseMoveGenerator *gdm,
+			  PdNtesukiTable& table,
+			  PathEncoding path,
+			  check_t& checkmate_searcher,
+			  NtesukiCheckmateReason& ntesukiCheckmateReason,
+			  bool verbose)
+  : node_count(0),
+    verbose(verbose),
+    debug(false),
+    path(path),
+    state(state),
+    gam(gam),
+    gdm(gdm),
+    table(table),
+    checkmate_searcher(checkmate_searcher),
+    ntesukiCheckmateReason(ntesukiCheckmateReason)
 {
-  typedef HashEffectState state_t;
-
-  namespace ntesuki
-  {
-    typedef GetAttackMoves attack_move_t;
-    typedef GetRichDefenseMoves defense_move_t;
-    typedef GetNoMoves no_defense_move_t;
-
-    template class NtesukiSimulationSearcher<state_t, attack_move_t, defense_move_t>;
-    template class NtesukiSimulationSearcher<state_t, attack_move_t, no_defense_move_t>;
-    template void 
-    osl::ntesuki::NtesukiSimulationSearcher<
-      osl::hash::HashState<osl::effect::NumSimpleEffect<osl::state::PawnMaskState> >,
-      osl::ntesuki::GetAttackMoves,
-      osl::ntesuki::GetRichDefenseMoves
-      >
-    ::attackForDisproof<(osl::Player)0>
-    (osl::hash::HashKey const&, osl::hash::HashKey const&, unsigned int, unsigned short);
-
-    template void 
-    osl::ntesuki::NtesukiSimulationSearcher<
-      osl::hash::HashState<osl::effect::NumSimpleEffect<osl::state::PawnMaskState> >,
-      osl::ntesuki::GetAttackMoves,
-      osl::ntesuki::GetRichDefenseMoves
-      >
-    ::attackForDisproof<(osl::Player)-1>
-    (osl::hash::HashKey const&, osl::hash::HashKey const&, unsigned int, unsigned short);
-
-    template void
-    osl::ntesuki::NtesukiSimulationSearcher<
-      osl::hash::HashState<osl::effect::NumSimpleEffect<osl::state::PawnMaskState> >,
-      osl::ntesuki::GetAttackMoves,
-      osl::ntesuki::GetRichDefenseMoves
-      >
-    ::attackForProof<(osl::Player)0>
-    (osl::hash::HashKey const&, osl::hash::HashKey const&, unsigned int, unsigned short);
-
-    template void
-    osl::ntesuki::NtesukiSimulationSearcher<
-      osl::hash::HashState<osl::effect::NumSimpleEffect<osl::state::PawnMaskState> >,
-      osl::ntesuki::GetAttackMoves,
-      osl::ntesuki::GetRichDefenseMoves
-      >
-    ::attackForProof<(osl::Player)-1>
-    (osl::hash::HashKey const&, osl::hash::HashKey const&, unsigned int, unsigned short);
-  }
 }
+
+osl::ntesuki::NtesukiSimulationSearcher::
+~NtesukiSimulationSearcher()
+{
+  if (debug)
+    std::cerr << "NtesukiSimulationSeacher:\t("
+	      << node_count
+	      << ")" << std::endl;
+}
+
+template bool osl::ntesuki::NtesukiSimulationSearcher::
+startFromAttackProof<BLACK>(const HashKey& key,
+			    const HashKey& key_orig,
+			    const unsigned int passLeft,
+			    unsigned short distance);
+
+template bool osl::ntesuki::NtesukiSimulationSearcher::
+startFromAttackProof<WHITE>(const HashKey& key,
+			       const HashKey& key_orig,
+			       const unsigned int passLeft,
+			       unsigned short distance);
+
+template bool osl::ntesuki::NtesukiSimulationSearcher::
+startFromDefenseProof<BLACK>(const HashKey& key,
+			     const HashKey& key_orig,
+			     const unsigned int passLeft,
+			     unsigned short distance);
+
+template bool osl::ntesuki::NtesukiSimulationSearcher::
+startFromDefenseProof<WHITE>(const HashKey& key,
+		      const HashKey& key_orig,
+		      const unsigned int passLeft,
+		      unsigned short distance);
+
+template bool osl::ntesuki::NtesukiSimulationSearcher::
+startFromAttackDisproof<BLACK>(const HashKey& key,
+		      const HashKey& key_orig,
+		      const unsigned int passLeft,
+		      unsigned short distance);
+
+template bool osl::ntesuki::NtesukiSimulationSearcher::
+startFromAttackDisproof<WHITE>(const HashKey& key,
+		      const HashKey& key_orig,
+		      const unsigned int passLeft,
+		      unsigned short distance);
+
+template bool osl::ntesuki::NtesukiSimulationSearcher::
+startFromDefenseDisproof<BLACK>(const HashKey& key,
+			  const HashKey& key_orig,
+			  const unsigned int passLeft,
+			  unsigned short distance);
+
+template bool osl::ntesuki::NtesukiSimulationSearcher::
+startFromDefenseDisproof<WHITE>(const HashKey& key,
+		      const HashKey& key_orig,
+		      const unsigned int passLeft,
+		      unsigned short distance);
+
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

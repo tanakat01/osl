@@ -2,6 +2,9 @@
  */
 #include "osl/ntesuki/pdNtesukiTable.h"
 #include "osl/ntesuki/pdNtesukiRecord.h"
+#include "osl/state/numEffectState.h"
+#include "osl/move_classifier/moveAdaptor.h"
+#include "osl/move_classifier/check.h"
 #include <iostream>
 
 osl::ntesuki::PdNtesukiTable::
@@ -37,7 +40,7 @@ loopFindPath(PathEncoding const& path, int passLeft) const
   PathSet::const_iterator phit = loopPathSet[passLeft].find(path);
   return (phit != loopPathSet[passLeft].end());
 }
-
+#if 0
 bool osl::ntesuki::PdNtesukiTable::
 isConsistent() const
 {
@@ -116,6 +119,170 @@ isConsistent() const
   }
   return true;
 }
+#endif
+
+using namespace osl;
+using namespace  osl::ntesuki;
+using namespace  osl::hash;
+
+static void
+dump_error(const HashKey& key,
+	   const PdNtesukiRecord* record,
+	   const HashKey& key_child,
+	   const PdNtesukiRecord* record_child,
+	   const Move& m,
+	   int pass_left)
+{
+  if (!record_child)
+  {
+    std::cerr << "lost child\n"
+	      << pass_left << "\n"
+	      << key.getSignature()
+	      << "\n --" << m << "-->\n"
+	      << key_child.getSignature() << "\n";
+  }
+  else
+  {
+    std::cerr << "corrupt table\n"
+	      << pass_left << "\n"
+	      << key.getSignature()
+	      << "\n --" << m << "-->\n"
+	      << key_child.getSignature() << "\n";
+    for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
+    {
+      std::cerr << i << "\t"
+		<< (*record)[i]
+		<< "\t "
+		<< (*record_child)[i] << "\n";
+    
+    }
+  }
+}
+
+static bool
+checkAttackProof(const osl::ntesuki::PdNtesukiTable* table,
+		 const osl::NumEffectState& state,
+		 const osl::hash::HashKey& key,
+		 const osl::ntesuki::PdNtesukiRecord *record,
+		 int pass_left)
+{
+  const Move m = record->getBestMove();
+  if ((0 == pass_left) &&
+      (!osl::move_classifier::PlayerMoveAdaptor<osl::move_classifier::Check>::
+       isMember(state, m)))
+  {
+    std::cerr << m << "\n is not a check move in:\n"
+	      << key.getSignature() << "\n" << state;
+    for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
+    {
+      std::cerr << i << "\t"
+		<< (*record)[i]
+		<< "\n";
+    
+    }
+    return false;
+  }
+  const HashKey key_child = key.newHashWithMove(m);
+  const PdNtesukiRecord* record_child = table->find(key_child, m.to());
+  if (!record_child || 
+      !(*record_child)[pass_left].isCheckmateSuccess())
+  {
+    dump_error(key, record, key_child, record_child, m, pass_left);
+    return false;
+  }
+  return true;
+}
+
+static bool
+checkAttackDisproof(const PdNtesukiTable* table,
+		    const NumEffectState& state,
+		    const HashKey& key,
+		    const PdNtesukiRecord *record,
+		    int pass_left)
+{
+  if ((*record)[pass_left] == ProofDisproof::LoopDetection())
+    return true;//TODO twin list
+  
+  if ((*record)[pass_left] != ProofDisproof::NoCheckmate())
+    return false;
+
+  for (size_t i = 0; i < record->moves.size(); ++i)
+  {
+    const Move m = record->moves[i];
+    if ((0 == pass_left) &&
+	(!osl::move_classifier::PlayerMoveAdaptor<osl::move_classifier::Check>::
+	 isMember(state, m))) continue;
+    const HashKey key_child = key.newHashWithMove(m);
+    const PdNtesukiRecord* record_child = table->find(key_child, m.to());
+    if (!record_child || 
+	!(*record_child)[pass_left].isCheckmateFail())
+    {
+      dump_error(key, record, key_child, record_child, m, pass_left);
+      return false;
+    }
+  }
+  return true;
+}
+
+static bool
+checkDefenseProof(const PdNtesukiTable* table,
+		  const NumEffectState& state,
+		  const HashKey& key,
+		  const PdNtesukiRecord *record,
+		  int pass_left)
+{
+  for (size_t i = 0; i < record->moves.size(); ++i)
+  {
+    const Move m = record->moves[i];
+    const HashKey key_child = key.newHashWithMove(m);
+    const PdNtesukiRecord* record_child = table->find(key_child, m.to());
+    if (!record_child || 
+	!(*record_child)[pass_left].isCheckmateSuccess())
+    {
+      dump_error(key, record, key_child, record_child, m, pass_left);
+      return false;
+    }
+  }
+  return true;
+}
+
+bool osl::ntesuki::PdNtesukiTable::
+isConsistent(const HashKey& key, const NumEffectState& state) const
+{
+  const PdNtesukiRecord* record = find(key, Position::STAND());
+  ntesuki_assert(record);
+
+  if (key.isPlayerOfTurn(attacker))
+  {
+    for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
+    {
+      if ((*record)[i].isCheckmateSuccess())
+      {
+	return checkAttackProof(this, state, key, record, i);
+      }
+      else if ((*record)[i].isCheckmateFail() &&
+	       !checkAttackDisproof(this, state, key, record, i))
+      {
+	return false;
+      }
+    }
+  }
+  else
+  {
+    size_t i = PdNtesukiRecord::SIZE;
+    do
+    {
+      --i;
+      if ((*record)[i].isCheckmateSuccess())
+      {
+	return checkDefenseProof(this, state, key, record, i);
+      }
+    }
+    while (i != 0);
+  }
+  return true;
+}
+
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++
