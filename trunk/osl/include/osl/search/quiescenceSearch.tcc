@@ -649,16 +649,23 @@ searchMain(QuiescenceRecord *record,
 	  == record->moves().end())
 	moves.push_back(*p);
     }
-    record->addKillerMoves(killer_moves);
+    record->reserveMoves(moves.size());
+    // NOTE: we need to identify range of already generated moves
+    // *BEFORE* addition of killer moves, and
+    // *AFTER* rooms for killer moves are reserved.
+    // (vector::push_back may invalidate all iterators)
+    const Move *first = &*(record->moves().begin());
+    const Move *last  = &*(record->moves().end());
+    record->addKillerMoves(moves);
+    
     if (examineMoves<P,has_record,false,UNKNOWN>
 	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
       return cur_val;
-    moves.clear();
     // already generated moves
     if (examineMoves<P,has_record,false,UNKNOWN>
-	(record, cur_val, 
-	 &*(record->moves().begin()),&*(record->moves().end()), alpha, beta, ev))
+	(record, cur_val, first, last, alpha, beta, ev))
       return cur_val;
+    moves.clear();
   }
   
   // TakeBack Õ•¿Ë
