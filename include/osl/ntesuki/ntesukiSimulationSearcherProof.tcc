@@ -94,10 +94,6 @@ attackForProof(const HashKey& key,
 	       const unsigned int pass_left,
 	       unsigned short distance)
 {
-  if (key.getSignature() == 2716921214)
-  {
-    std::cerr << "simulation_proof\n";
-  }
   ++node_count;
   ntesuki_assert(P == state.getTurn());
 
