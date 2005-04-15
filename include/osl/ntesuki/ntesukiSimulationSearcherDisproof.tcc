@@ -11,12 +11,10 @@
 #include "osl/move_generator/escape.h"
 #include "osl/apply_move/applyMoveWithPath.h"
 
-#ifdef NDEBUG
+#ifndef NDEBUG
 #define RETURN \
   TRY_DFPN;\
   ntesuki_assert(table.isConsistent(key, state));\
-  if ((*record)[pass_left].isFinal())\
-    ntesukiCheckmateReason.isInSimulation(key);\
   CATCH_DFPN; \
   return
 #else
@@ -94,12 +92,15 @@ attackForDisproof(const HashKey& key,
 		  const unsigned int pass_left,
 		  unsigned short distance)
 {
-  if (key.getSignature() == 2716921214)
-  {
-    std::cerr << "simulation_disproof!\n";
-  }
   ++node_count;
   ntesuki_assert(P == state.getTurn());
+
+  PdNtesukiRecord *record =
+    table.allocate(key, Position::STAND(), distance);
+  PdNtesukiRecord *record_orig =
+    table.find(key_orig, Position::STAND());
+  ntesuki_assert(record_orig);
+  ntesuki_assert((*record_orig)[pass_left].isCheckmateFail());
 
   const Position defenseKingPosition 
     = state.template getKingPosition<PlayerTraits<P>::opponent>();
@@ -110,13 +111,6 @@ attackForDisproof(const HashKey& key,
     result = ProofDisproof::Checkmate();
     RETURN;
   }
-
-  PdNtesukiRecord *record =
-    table.allocate(key, Position::STAND(), distance);
-  PdNtesukiRecord *record_orig =
-    table.find(key_orig, Position::STAND());
-  ntesuki_assert(record_orig);
-  ntesuki_assert((*record_orig)[pass_left].isCheckmateFail());
 
   if (record->isVisited())
   {

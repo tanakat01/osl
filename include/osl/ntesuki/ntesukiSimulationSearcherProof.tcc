@@ -16,12 +16,10 @@ using namespace osl::ntesuki;
 using namespace osl::move_classifier;
 
 #ifndef RETURN
-#ifdef NDEBUG
+#ifndef NDEBUG
 #define RETURN \
   TRY_DFPN;\
   ntesuki_assert(table.isConsistent(key, state));\
-  if ((*record)[pass_left].isFinal())\
-    ntesukiCheckmateReason.isInSimulation(key);\
   CATCH_DFPN; \
   return
 #else
