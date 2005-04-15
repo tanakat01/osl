@@ -519,7 +519,8 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
   if (record)
   {
     base_t::recordLowerBound(P, record, limit, *best_move, best_value);
-    assert(record->bestMove().getMove() == best_move->getMove());
+    assert((record->bestMove().getMove() == best_move->getMove())
+	|| (record->lowerLimit() == limit && record->lowerBound() == best_value));
   }
 
   // thresholdはこのまま: 最善手を振りわけたものを保存
