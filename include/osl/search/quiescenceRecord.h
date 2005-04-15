@@ -164,17 +164,30 @@ namespace osl
 	this->best_move = best_move;
 	setHistoryValue(value);
       }
-    private:
-      void addMoves(const MoveVector& new_moves)
+      void reserveMoves(size_t new_size)
       {
-	move_cache.reserve(move_cache.size()+new_moves.size());
+	move_cache.reserve(move_cache.size()+new_size);
+      }
+    private:
+      void addMovesReserved(const MoveVector& new_moves)
+      {
 	move_cache.insert(move_cache.end(), 
 			  new_moves.begin(), new_moves.end());
+      }
+      void addMoves(const MoveVector& new_moves)
+      {
+	reserveMoves(new_moves.size());
+	addMovesReserved(new_moves);
       }
     public:
       void addKillerMoves(const MoveVector& new_moves)
       {
 	addMoves(new_moves);
+      }
+      void addKillerMovesReserved(const MoveVector& new_moves)
+      {
+	assert(move_cache.capacity() >= move_cache.size() + new_moves.size());
+	addMovesReserved(new_moves);
       }
       template <class MOVE_TYPE>
       void addMoves(MOVE_TYPE type, const MoveVector& new_moves)
