@@ -108,6 +108,8 @@ DominanceTable::confirmNoVisitedRecords() const
   }
   if (visited)
   {
+    // rev. 1705 以降，王手の連続の棋譜を渡した場合は
+    // 詰将棋の外からisVisitedを書き込んだ局面が残っている．
     std::cerr << "DominanceTable::confirmNoVisitedRecords " 
 	      << visited << " visited nodes found\n";
   }

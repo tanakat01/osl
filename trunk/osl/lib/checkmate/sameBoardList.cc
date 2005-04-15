@@ -129,6 +129,8 @@ SameBoardList::allocate(const PieceStand& black_stand,
       result = &*p;
       if (result->proofDisproof().isFinal())
 	return result;
+      if (result->findLoopInList(path))
+	return result;
       if ((proofUL == 0) || (disproofUL == 0))
 	break;
       
