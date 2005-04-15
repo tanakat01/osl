@@ -235,7 +235,7 @@ namespace osl
 
       void loopSetPath(PathEncoding const& path, int passLeft);
       bool loopFindPath(PathEncoding const& path, int passLeft) const;
-      bool isConsistent() const;
+      bool isConsistent(const HashKey& key, const NumEffectState& state) const;
     };
   } //ntesuki
 }// osl

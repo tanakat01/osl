@@ -3,18 +3,18 @@
 #ifndef _NTESUKI_DFPN_NTESUKI_SIMULATION
 #define _NTESUKI_DFPN_NTESUKI_SIMULATION
 #include "osl/ntesuki/pdNtesukiTable.h"
+#include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/checkmate/dominanceTable.h"
 #include "ntesukiExceptions.h"
 #include "ntesukiCheckmateReason.h"
 
+typedef osl::state::NumEffectState state_t;
+
 namespace osl
 {
   namespace ntesuki
   {
-    template <typename State,
-	      typename GetAttackMoves,
-	      typename GetDefenseMoves>
     class
     NtesukiSimulationSearcher
     {
@@ -27,7 +27,9 @@ namespace osl
       typedef DualCheckmateSearcher<DominanceTable> check_t;
       PathEncoding path;
       PdNtesukiResult result;
-      State& state;
+      state_t& state;
+      NtesukiAttackMoveGenerator *gam;
+      NtesukiDefenseMoveGenerator *gdm;
       PdNtesukiTable& table;
       check_t& checkmate_searcher;
       NtesukiCheckmateReason& ntesukiCheckmateReason;
@@ -85,7 +87,9 @@ namespace osl
 			      Position last_to);
 
     public:
-      NtesukiSimulationSearcher(State& state,
+      NtesukiSimulationSearcher(state_t& state,
+				NtesukiAttackMoveGenerator *gam,
+				NtesukiDefenseMoveGenerator *gdm,
 				PdNtesukiTable& table,
 				PathEncoding path,
 				check_t& checkmate_searcher,

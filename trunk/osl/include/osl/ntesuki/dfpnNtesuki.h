@@ -7,15 +7,11 @@
 #include "osl/ntesuki/pdNtesukiRecord.h"
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 
-#include "osl/ntesuki/ntesukiExceptions.h"
-#include "osl/container/moveVector.h"
-#include "osl/move_generator/escape.h"
-#include "osl/move_action/store.h"
-#include "osl/move_action/safeFilter.h"
-#include "osl/apply_move/applyMoveWithPath.h"
-
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/checkmate/dominanceTable.h"
+
+#include "osl/ntesuki/ntesukiExceptions.h"
+#include "osl/container/moveVector.h"
 #include "osl/ntesuki/ntesukiCheckmateReason.h"
 
 #include <string>

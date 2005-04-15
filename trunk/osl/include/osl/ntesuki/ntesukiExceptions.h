@@ -60,6 +60,7 @@ namespace osl
     };
   }// ntesuki
 }//osl
+
 #endif /* OSL_NTESUKI_EXCEPTIONS */
 // ;;; Local Variables:
 // ;;; mode:c++

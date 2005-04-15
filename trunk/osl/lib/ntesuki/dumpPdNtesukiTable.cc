@@ -128,16 +128,16 @@ attack (int min_ntesuki,
 void osl::ntesuki::DumpPdNtesukiTable::
 defense(int min_ntesuki,
 	int cur_ntesuki,
-	const HashKey hash_key,
+	const HashKey key,
 	const Move last_move,
 	int depth_left)
 {
   bool show = true;
 
   assert (cur_ntesuki >= 0);
-  if (check_update_visited(hash_key, last_move)) return;
+  if (check_update_visited(key, last_move)) return;
 
-  const PdNtesukiRecord *record = table.find(hash_key, last_move.to());
+  const PdNtesukiRecord *record = table.find(key, last_move.to());
   assert(record);
   assert(((*record)[cur_ntesuki]).isCheckmateSuccess() || verbose);
 
@@ -155,26 +155,28 @@ defense(int min_ntesuki,
   assert(((*record)[cur_ntesuki]).isCheckmateSuccess() || verbose);
   if (show)
   {
-    print_node(hash_key, last_move, cur_ntesuki, false);
+    print_node(key, last_move, cur_ntesuki, false);
   }
   if (0 == depth_left) return;
 	
   //pass
   if (0 != cur_ntesuki && cur_ntesuki != min_ntesuki)
   {
-    const Player turn = hash_key.turn();
-    const HashKey pass_hash_key = hash_key.newHashWithMove(Move::PASS(turn));
-    const PdNtesukiRecord *record_pass = table.find(pass_hash_key, Position::STAND());
+    const Player turn = key.turn();
+    const HashKey pass_key = key.newHashWithMove(Move::PASS(turn));
+    const PdNtesukiRecord *record_pass =
+      table.find(pass_key, Position::STAND());
 
     if(record_pass)
     {
       if (show)
       {
-	os << "\"" << hash_key
-	   << "\" -> \"" << pass_hash_key
+	os << "\"" << key
+	   << "\" -> \"" << pass_key
 	   << "\"\t[color=gray, label=\"PASS\"];\n";
-	print_node(pass_hash_key, Move::PASS(turn), cur_ntesuki - 1, true);
-	attack(min_ntesuki, cur_ntesuki - 1, pass_hash_key, Move::PASS(turn), depth_left - 1);
+	print_node(pass_key, Move::PASS(turn), cur_ntesuki - 1, true);
+	attack(min_ntesuki, cur_ntesuki - 1, pass_key,
+	       Move::PASS(turn), depth_left - 1);
       }
     }
     else
@@ -186,30 +188,30 @@ defense(int min_ntesuki,
 
   //defence moves
   MoveVector moves = record->moves;
-  assert(!moves.empty() || verbose);
 
   for (unsigned int i = 0; i < moves.size(); ++i)
   {
-    const HashKey child_hash_key = hash_key.newHashWithMove(moves[i]);
+    const HashKey key_child = key.newHashWithMove(moves[i]);
     if (show)
     {
-      os << "\"" << hash_key
-	 << "\" -> \"" << child_hash_key
+      os << "\"" << key
+	 << "\" -> \"" << key_child
 	 << "\"\t[label=\"" << moves[i]
 	 << "\"];\n";
     }
 
-    const PdNtesukiRecord *child_record = table.find(child_hash_key, moves[i].to());
-    if (!child_record) continue;
+    const PdNtesukiRecord *record_child =
+      table.find(key_child, moves[i].to());
+    if (!record_child) continue;
 
-    if (((*child_record)[cur_ntesuki]).isCheckmateSuccess()
+    if (((*record_child)[cur_ntesuki]).isCheckmateSuccess()
 	|| verbose)
     {
       if (show)
       {
-	print_node(child_hash_key, moves[i], cur_ntesuki, true);
+	print_node(key_child, moves[i], cur_ntesuki, true);
       }
-      attack(min_ntesuki, cur_ntesuki, child_hash_key, moves[i], depth_left - 1);
+      attack(min_ntesuki, cur_ntesuki, key_child, moves[i], depth_left - 1);
     }
   }//for each moves
 }
@@ -219,10 +221,10 @@ defense(int min_ntesuki,
  */
 void osl::ntesuki::DumpPdNtesukiTable::
 dump(int min_ntesuki, int depth,
-     const HashKey hash_key, bool start_from_attack)
+     const HashKey key, bool start_from_attack)
 {
   os << "\n";
-  const PdNtesukiRecord *record = table.find(hash_key, Position::STAND());
+  const PdNtesukiRecord *record = table.find(key, Position::STAND());
   unsigned int cur_ntesuki;
   for (cur_ntesuki = 0;
        cur_ntesuki <  PdNtesukiRecord::SIZE;
@@ -241,13 +243,13 @@ dump(int min_ntesuki, int depth,
   }
   os << "digraph ntesuki {\n"
      << "	  node [color=lightblue2, style=filled];\n";
-  const Player last_turn = alt(hash_key.turn());
+  const Player last_turn = alt(key.turn());
   if (start_from_attack)
     attack(min_ntesuki, cur_ntesuki,
-	   hash_key, Move::PASS(last_turn), depth);
+	   key, Move::PASS(last_turn), depth);
   else
     defense(min_ntesuki, cur_ntesuki,
-	    hash_key, Move::PASS(last_turn), depth);
+	    key, Move::PASS(last_turn), depth);
 
   os << "}\n";
 }
