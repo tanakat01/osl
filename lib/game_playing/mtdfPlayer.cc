@@ -5,7 +5,7 @@
 #include "osl/search/mtdf.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/eval/progressEval.h"
-#include "osl/eval/eachPlayerProgressEval.h"
+#include "osl/eval/eachPlayerAttackDefense.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/category/standardMoveGenerator.h"
 
@@ -74,7 +74,7 @@ EachPlayerProgressMtdfPlayer::~EachPlayerProgressMtdfPlayer()
 const osl::Move osl::game_playing::
 EachPlayerProgressMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 {
-  typedef MTDF<eval::EachPlayerProgressEval,StandardMoveGenerator,
+  typedef MTDF<eval::EachPlayerAttackDefense,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
 
   setUpTable(gs, 0);

@@ -4,7 +4,7 @@
 #include "osl/search/nullWindowSearch.tcc"
 #include "osl/search/searchFramework.tcc"
 #include "osl/eval/progressEval.h"
-#include "osl/eval/eachPlayerProgressEval.h"
+#include "osl/eval/eachPlayerAttackDefense.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/category/standardMoveGenerator.h"
 
@@ -16,7 +16,7 @@ namespace osl
 			SimpleHashTable,CountRecorder,RealizationProbability>;
     template class NullWindowSearch<eval::ProgressEval,StandardMoveGenerator,
 			SimpleHashTable,CountRecorder,RealizationProbability>;
-    template class NullWindowSearch<eval::EachPlayerProgressEval,StandardMoveGenerator,
+    template class NullWindowSearch<eval::EachPlayerAttackDefense,StandardMoveGenerator,
 			SimpleHashTable,CountRecorder,RealizationProbability>;
 
   }

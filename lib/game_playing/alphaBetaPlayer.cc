@@ -5,7 +5,7 @@
 #include "osl/search/alphaBeta.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/eval/progressEval.h"
-#include "osl/eval/eachPlayerProgressEval.h"
+#include "osl/eval/eachPlayerAttackDefense.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/category/standardMoveGenerator.h"
 
@@ -74,7 +74,7 @@ EachPlayerProgressAlphaBetaPlayer::~EachPlayerProgressAlphaBetaPlayer()
 const osl::Move osl::game_playing::
 EachPlayerProgressAlphaBetaPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 {
-  typedef AlphaBeta<eval::EachPlayerProgressEval,StandardMoveGenerator,
+  typedef AlphaBeta<eval::EachPlayerAttackDefense,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> searcher_t;
 
   setUpTable(gs, 0);

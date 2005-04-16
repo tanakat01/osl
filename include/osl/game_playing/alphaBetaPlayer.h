@@ -33,7 +33,7 @@ namespace osl
     };
 
     /**
-     * EachPlayerProgressEval を使うもの
+     * EachPlayerAttackDefense を使うもの
      */
     class EachPlayerProgressAlphaBetaPlayer : public SearchPlayer
     {
