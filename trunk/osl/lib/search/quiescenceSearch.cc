@@ -5,7 +5,7 @@
 #include "osl/move_order/captureEstimation.h"
 #include "osl/move_order/cheapPtype.h"
 #include "osl/eval/progressEval.h"
-#include "osl/eval/eachPlayerProgressEval.h"
+#include "osl/eval/eachPlayerAttackDefense.h"
 #include <algorithm>
 
 namespace osl
@@ -14,11 +14,11 @@ namespace osl
   {
     template class QuiescenceSearch<eval::PieceEval>;
     template class QuiescenceSearch<eval::ProgressEval>;
-    template class QuiescenceSearch<eval::EachPlayerProgressEval>;
+    template class QuiescenceSearch<eval::EachPlayerAttackDefense>;
 
     template class QuiescenceWindow<NullWindow,eval::PieceEval>;
     template class QuiescenceWindow<NullWindow,eval::ProgressEval>;
-    template class QuiescenceWindow<NullWindow,eval::EachPlayerProgressEval>;
+    template class QuiescenceWindow<NullWindow,eval::EachPlayerAttackDefense>;
   }
 }
 
