@@ -24,6 +24,18 @@ namespace osl
 	return (progress16 >= 0) && (progress16 < 16);
       }
     };
+    inline bool operator==(Progress16 l, Progress16 r)
+    {
+      return l.value() == r.value();
+    }
+    inline bool operator!=(Progress16 l, Progress16 r)
+    {
+      return ! (l == r);
+    }
+    inline bool operator<(Progress16 l, Progress16 r)
+    {
+      return l.value() < r.value();
+    }
   } // namespace progress
   using progress::Progress16;
 } // namespace osl

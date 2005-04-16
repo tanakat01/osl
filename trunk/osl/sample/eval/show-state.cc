@@ -8,6 +8,7 @@
 #include "osl/eval/endgame/kingPieceValues.h"
 #include "osl/eval/progressEval.h"
 #include "osl/eval/eachPlayerProgressEval.h"
+#include "osl/eval/eachPlayerAttackDefense.h"
 #include "osl/container/pieceValues.h"
 #include "osl/record/csaRecord.h"
 #include "osl/state/pawnMaskState.h"
@@ -25,7 +26,7 @@ using namespace osl::eval::endgame;
 void usage(const char *prog)
 {
   using namespace std;
-  cerr << "Usage: " << prog << " [-a] [-t raw|piece|attack|defense|endgame|progress|each] [-f pair-file-name] csa-filename"
+  cerr << "Usage: " << prog << " [-a] [-t raw|piece|attack|defense|endgame|progress|each|old_each] [-f pair-file-name] csa-filename"
        << endl;
   exit(1);
  }
@@ -74,10 +75,17 @@ int main(int argc, char **argv)
 void show(const SimpleState& state, const std::string& eval_type)
 {
   std::cout << state;
+  const progress::Effect5x3 progress((NumEffectState(state)));
+  std::cout << "black " << progress.progress16(BLACK).value()
+	    << " white " << progress.progress16(WHITE).value() 
+	    << " average " << progress.progress16().value() 
+	    << "\n";
   PieceValues values;
   if (eval_type == "progress")
     ProgressEval::setValues(state, values);
   else if (eval_type == "each")
+    EachPlayerAttackDefense::setValues(state, values);
+  else if (eval_type == "old_each")
     EachPlayerProgressEval::setValues(state, values);
   else if (eval_type == "endgame")
     AttackDefense::setValues(state, values);
