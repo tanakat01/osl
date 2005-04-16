@@ -153,7 +153,10 @@ attackForDisproof(const HashKey& key,
   {
     if ((0 == pass_left) &&
 	(!PlayerMoveAdaptor<Check>::
-	 isMember(state, moves[i]))) continue;
+	 isMember(state, moves[i])))
+    {
+      continue;
+    }
 
     if (!find_move(moves[i], moves_orig))
     {
@@ -212,8 +215,11 @@ defenseForDisproof(const HashKey& key,
 
   PdNtesukiRecord* record =
     table.allocate(key, last_to, distance);
+  ntesuki_assert(table.isConsistent(key, state));
   PdNtesukiRecord* record_orig =
     table.find(key_orig, last_to);
+  ntesuki_assert(record_orig);
+
   /* defense で元のシナリオにない手があった */
   if (!record_orig)
   {
@@ -232,6 +238,8 @@ defenseForDisproof(const HashKey& key,
   if (record->isVisited())
   {
     result = ProofDisproof::LoopDetection();
+    (*record)[pass_left] = result;
+    ntesukiCheckmateReason.disproofByLoop (key, pass_left, false);
     RETURN;
   }
   PdNtesukiRecord::VisitLock visitLock(record, __FILE__,
@@ -292,15 +300,7 @@ defenseForDisproof(const HashKey& key,
       table.find(key_child_orig, best_move.to());
     if (!(*record_child_orig)[pass_left].isCheckmateFail())
     {
-      //ntesuki_assert(ntesukiCheckmateReason.isDisproofByLoop(key_orig));
-      if (!ntesukiCheckmateReason.isDisproofByLoop(key_orig))
-      {
-	std::cerr << "\nnot a loop and the next move is not checmate fail"
-		  << "\n " << ntesukiCheckmateReason.passLimit(key_orig)
-		  << "\n " << ntesukiCheckmateReason.isInSimulation(key_orig)
-		  << "\n " << ntesukiCheckmateReason.reason(key_orig);
-      }
-
+      ntesuki_assert(ntesukiCheckmateReason.isDisproofByLoop(key_orig));
       result = ProofDisproof::Checkmate();
       RETURN;
     }
