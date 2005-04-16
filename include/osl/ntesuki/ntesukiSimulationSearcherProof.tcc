@@ -99,6 +99,7 @@ attackForProof(const HashKey& key,
 
   PdNtesukiRecord *record =
     table.allocate(key, Position::STAND(), distance);
+  ntesuki_assert(table.isConsistent(key, state));
   PdNtesukiRecord *record_orig =
     table.find(key_orig, Position::STAND());
 
@@ -175,7 +176,9 @@ attackForProof(const HashKey& key,
 							 key_child_orig,
 							 pass_left,
 							 distance + 1);
+  TRY_DFPN;
   ApplyMoveWithPath<P>::doUndoMove(state, path, best_move, helper);
+  CATCH_DFPN;
 
   if (0 == pass_left &&
       result.isPawnDropFoul(best_move))
@@ -213,6 +216,7 @@ defenseForProof(const HashKey& key,
 
   PdNtesukiRecord* record =
     table.allocate(key, last_to, distance);
+  ntesuki_assert(table.isConsistent(key, state));
   PdNtesukiRecord* record_orig =
     table.find(key_orig, last_to);
   ntesuki_assert(record_orig);
@@ -243,7 +247,10 @@ defenseForProof(const HashKey& key,
 
   if (invalidAttack)
   {
-    result =  ProofDisproof::NoCheckmate();
+    /* Ignored a Check and Attacked
+     *  TODO detect before comming to this state
+     */
+    result =  ProofDisproof::AttackBack();/* as in ntesuki_num = -1 */
     (*record)[pass_left] = result;
     ntesukiCheckmateReason.disproofByDoUndo(key, pass_left, true);
     if (debug) std::cerr << "\nnot a safe attack any more\n";
@@ -350,7 +357,9 @@ defenseForProof(const HashKey& key,
 							    key_pass_orig,
 							    pass_left - 1,
 							    distance + 1);
+    TRY_DFPN;
     ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path, pass, helper);
+    CATCH_DFPN;
     
     if (result.isCheckmateFail())
     {
@@ -382,7 +391,10 @@ defenseForProof(const HashKey& key,
 							    key_child_orig,
 							    pass_left,
 							    distance + 1);
+    TRY_DFPN;
     ApplyMoveWithPath<P>::doUndoMove(state, path, moves[i], helper);
+    CATCH_DFPN;
+
     if (result.isCheckmateFail())
     {
       if (debug) std::cerr << moves[i] <<"\n";

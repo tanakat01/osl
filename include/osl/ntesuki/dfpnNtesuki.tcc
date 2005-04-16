@@ -10,7 +10,7 @@ using namespace osl;
 using namespace osl::ntesuki;
 using namespace osl::move_classifier;
 
-//#define NO_SIMULATION
+#define NO_SIMULATION
 
 #ifndef NDEBUG
 #define RETURN \
@@ -21,13 +21,6 @@ using namespace osl::move_classifier;
 #else
 #define RETURN return
 #endif
-
-#if 0
-if ((*record)[pass_left].isFinal())\
-ntesukiCheckmateReason.isInSimulation(key);\
-
-#endif
-
 
 /* ===================
  * misc
@@ -180,6 +173,7 @@ attack(const HashKey& key,
 	    << "/"  << disproofLimit
 	    << "\t" << key << "\n";
 #endif
+
   ntesuki_assert(P == state.getTurn());
   ntesuki_assert(proofLimit < ProofDisproof::PROOF_LIMIT);
   ntesuki_assert(disproofLimit < ProofDisproof::DISPROOF_LIMIT);
@@ -201,16 +195,9 @@ attack(const HashKey& key,
   ntesuki_assert (!is_check);
 #endif
   ntesuki_assert(pass_left >= 0);
-#if 0
-  else if (pass_left == -1)
-  {
-    result = ProofDisproof::NoCheckmate();
-    RETURN;
-  }
-#endif
 
-  PdNtesukiRecord *record =
-    table.allocate(key, Position::STAND(), distance);
+  PdNtesukiRecord *record = table.allocate(key, Position::STAND(), distance);
+  ntesuki_assert(!(*record)[pass_left].isFinal());
   ntesuki_assert(!record->isVisited());
 #ifndef NO_SIMULATION
   if (!keys_to_try.empty())
@@ -223,9 +210,12 @@ attack(const HashKey& key,
     {
       bool result_simulation = false;
 
+      TRY_DFPN;
       result_simulation = simulator.template
 	startFromAttackProof<P>(key, keys_to_try[i],
 				pass_left, distance);
+      CATCH_DFPN;
+
       if (result_simulation)
       {
 	result = ProofDisproof::Checkmate();
@@ -259,18 +249,23 @@ attack(const HashKey& key,
    */
   if (pass_left > 0)
   {
-    if (proofLimit >= (*record)[pass_left - 1].proof() ||
-	(disproofLimit >= (*record)[pass_left - 1].disproof()))
+    //force search of less ntesuki
+    if (!(*record)[pass_left - 1].isFinal())
     {
       PdNtesukiRecord::UnVisitLock unVisitLock(record, __FILE__,
 					       __LINE__, state);
+      TRY_DFPN;
       attack<P>(key, proofLimit, disproofLimit, pass_left - 1, distance,
 		keys_to_try);
+      CATCH_DFPN;
     }
-
-    if ((*record)[pass_left - 1].isCheckmateSuccess())
+    else
     {
       result = (*record)[pass_left - 1];
+    }
+
+    if (!result.isCheckmateFail())
+    {
       (*record)[pass_left] = result;
       RETURN;
     }
@@ -494,8 +489,10 @@ defense(const HashKey& key, unsigned int proofLimit, unsigned int disproofLimit,
 	    << "> " << distance
 	    << "\t" << proofLimit
 	    << "/"  << disproofLimit
-	    << "\t" << key << "\n";
+	    << "\t" << key 
+	    << "\n";
 #endif
+
   ntesuki_assert(P == state.getTurn());
   ntesuki_assert(proofLimit    < ProofDisproof::PROOF_LIMIT);
   ntesuki_assert(disproofLimit < ProofDisproof::DISPROOF_LIMIT);
@@ -520,6 +517,7 @@ defense(const HashKey& key, unsigned int proofLimit, unsigned int disproofLimit,
   }
 
   PdNtesukiRecord* record = table.allocate(key, last_to, distance);
+  ntesuki_assert(!(*record)[pass_left].isFinal());
   ntesuki_assert(!record->isVisited());
 #ifndef NO_SIMULATION
   if (!keys_to_try.empty())
@@ -530,9 +528,14 @@ defense(const HashKey& key, unsigned int proofLimit, unsigned int disproofLimit,
 
     for (size_t i = 0; i < keys_to_try.size(); ++i)
     {
-      bool result_simulation = simulator.template
+      bool result_simulation = false;
+
+      TRY_DFPN;
+      result_simulation = simulator.template
 	startFromDefenseDisproof<P>(key, keys_to_try[i],
 				    pass_left, distance);
+      CATCH_DFPN;
+
       if (result_simulation)
       {
 	result = ProofDisproof::NoCheckmate();
@@ -559,11 +562,12 @@ defense(const HashKey& key, unsigned int proofLimit, unsigned int disproofLimit,
   (*record)[pass_left] = result;
 
   /* n が少ないときの結果を参照
+   * - when n equals 0, this node is disproven unless is under attack
    */
-  if (pass_left > 1 && !under_attack)
+  if (pass_left > 1 ||
+      (pass_left == 1 && under_attack))
   {
-    if (proofLimit >= ((*record)[pass_left - 1].proof()) ||
-	(disproofLimit >= (*record)[pass_left - 1].disproof()))
+    if (!(*record)[pass_left - 1].isFinal())
     {
       PdNtesukiRecord::UnVisitLock unVisitLock(record, __FILE__,
 					       __LINE__, state);
@@ -572,12 +576,14 @@ defense(const HashKey& key, unsigned int proofLimit, unsigned int disproofLimit,
 		 keys_to_try);
       CATCH_DFPN;
     }
-	    
-    if ((*record)[pass_left - 1].isCheckmateSuccess())
+    else
     {
       result = (*record)[pass_left - 1];
+    }
+
+    if (!result.isCheckmateFail())
+    {
       (*record)[pass_left] = result;
-      ntesuki_assert(record->isVisited());
       RETURN;
     }
   }
@@ -601,10 +607,14 @@ defense(const HashKey& key, unsigned int proofLimit, unsigned int disproofLimit,
     }
   }
 
+
   /* ここでパスをしてみる
+   * - if under_attack, we don't have to pass, as pass is
+   *   an illegal move.
+   * - also, we should be under attack when pass_left = 0,
+   *   so we don't have to mark out that special case either
    */
   if (!under_attack)
-  //if (pass_left > 0)
   {
     ntesuki_assert(pass_left > 0);
     const Move pass = Move::PASS(P);
@@ -624,18 +634,27 @@ defense(const HashKey& key, unsigned int proofLimit, unsigned int disproofLimit,
       RETURN;
     }
 
-    KeyVector empty_keys;
-    DefenseHelper<NtesukiSearcher, P> helper(this,
-					     key.newHashWithMove(pass),
-					     proofLimit,
-					     disproofLimit,
-					     pass_left - 1,
-					     distance + 1,
-					     empty_keys);
-    TRY_DFPN;
-    ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path, pass, helper);
-    CATCH_DFPN;
-  
+    //Try pass
+    if (record_pass && (*record_pass)[pass_left - 1].isFinal())
+    {
+      result = (*record_pass)[pass_left - 1];
+    }
+    else
+    {
+      KeyVector empty_keys;
+      DefenseHelper<NtesukiSearcher, P> helper(this,
+					       key.newHashWithMove(pass),
+					       proofLimit,
+					       disproofLimit,
+					       pass_left - 1,
+					       distance + 1,
+					       empty_keys);
+      TRY_DFPN;
+      ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path, pass, helper);
+      CATCH_DFPN;
+    }
+
+    //And the result
     if (!result.isCheckmateSuccess())
     {
       if (result.isCheckmateFail())
@@ -842,8 +861,8 @@ search()
     }
     else//P != state.getTurn()
     {
-      defense<PlayerTraits<P>::opponent >(key, ProofDisproof::PROOF_LIMIT / 4 - 1,
-					  ProofDisproof::DISPROOF_LIMIT / 4 - 1,
+      defense<PlayerTraits<P>::opponent >(key, INITIAL_PROOF_LIMIT,
+					  INITIAL_DISPROOF_LIMIT,
 					  passLimit, Position::STAND(), 0,
 					  KeyVector());
     }
