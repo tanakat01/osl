@@ -60,6 +60,11 @@ namespace osl
       // yss では持駒の付加価値が2割程度あるため1.2で割る
       return (value * bonus / 120) & (~1); 
     }
+    inline void adhoc_adjust(int& value, double scale)
+    {
+      value = static_cast<int>(value * scale);
+      value &= (~1);
+    }
   } // anonymous namespace
 } // namespace osl
 
@@ -150,18 +155,18 @@ Table::Table()
       for (int x=1; x<=9; ++x)
       {
 	const Position b(x,1);
-	valueOf(king, WHITE, b, GOLD) /= 2;
-	valueOf(king, WHITE, b, PSILVER) /= 2;
-	valueOf(king, WHITE, b, PKNIGHT) /= 2;
-	valueOf(king, WHITE, b, PLANCE) /= 2;
-	valueOf(king, WHITE, b, PPAWN) /= 2;
+	adhoc_adjust(valueOf(king, WHITE, b, GOLD),    0.5);
+	adhoc_adjust(valueOf(king, WHITE, b, PSILVER), 0.5);
+	adhoc_adjust(valueOf(king, WHITE, b, PKNIGHT), 0.5);
+	adhoc_adjust(valueOf(king, WHITE, b, PLANCE),  0.5);
+	adhoc_adjust(valueOf(king, WHITE, b, PPAWN),   0.5);
 
 	const Position w(x,9);
-	valueOf(king, BLACK, w, GOLD) /= 2;
-	valueOf(king, BLACK, w, PSILVER) /= 2;
-	valueOf(king, BLACK, w, PKNIGHT) /= 2;
-	valueOf(king, BLACK, w, PLANCE) /= 2;
-	valueOf(king, BLACK, w, PPAWN) /= 2;
+	adhoc_adjust(valueOf(king, BLACK, w, GOLD),    0.5);
+	adhoc_adjust(valueOf(king, BLACK, w, PSILVER), 0.5);
+	adhoc_adjust(valueOf(king, BLACK, w, PKNIGHT), 0.5);
+	adhoc_adjust(valueOf(king, BLACK, w, PLANCE),  0.5);
+	adhoc_adjust(valueOf(king, BLACK, w, PPAWN),   0.5);
       }
     }
   }
