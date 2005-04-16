@@ -122,10 +122,10 @@ namespace osl
 	}
 
 	static int valueOf(Piece black_king, Piece white_king,
-			   Piece attacker)
+			   Piece target)
 	{
 	  return valueOf(black_king, white_king,
-			 attacker.ptypeO(), attacker.position());
+			 target.ptypeO(), target.position());
 	}
 	static int valueOf(Piece black_king, Piece white_king,
 			   PtypeO ptypeo, Position position)

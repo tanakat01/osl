@@ -280,6 +280,10 @@ namespace osl
       {
 	return Ptype_Eval_Table.captureValue(ptypeO);
       }
+      static int value(PtypeO ptypeO)
+      {
+	return Ptype_Eval_Table.value(ptypeO);
+      }
     };
 
   } // namespace eval
