@@ -6,6 +6,8 @@
 #include "osl/search/quiescenceGenerator.h"
 #include "osl/effect_util/unblockableEffect.h"
 #include "osl/effect_util/sendOffPosition.h"
+#include "osl/neighboring8.h"
+
 template <osl::Player P> inline
 void osl::search::QuiescenceGenerator<P>::
 attackMajorPieceFirstSelection(const NumEffectState& state,
@@ -366,9 +368,11 @@ attackKing8(const NumEffectState& state, MoveVector& moves)
   MoveVector all_moves;
   Store store(all_moves);
 
+  MoveVector not8;
   MoveVector not_drop;
   MoveVector major_drop;
   move_generator::AddEffect8<P>::generate(state, store);
+  const Position king_position = state.getKingPosition(alt(P));
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
        ++p)
   {
@@ -388,13 +392,18 @@ attackKing8(const NumEffectState& state, MoveVector& moves)
     int offense = state.countEffect(P,to) + (p->isDrop() ? 1 : 0);
     if (defense >= offense)
       offense += AdditionalEffect::count2(state, to, P);
+    if (ptype == PAWN)
+    {
+      const Position head = (Board_Table.nextPosition(P, to, U));
+      if (state.hasEffectBy<P>(head))
+	++offense;
+    }
     if (defense > offense)
       continue;
     if (defense == offense)
     {
-      if (ptype == PAWN)	// 歩のみ後回しで使用
-	not_drop.push_back(*p);
-      continue;
+      if (ptype != PAWN)
+	continue;
     }
     if ((basic_ptype == BISHOP) || (basic_ptype == ROOK))
     {
@@ -424,15 +433,26 @@ attackKing8(const NumEffectState& state, MoveVector& moves)
       if (front_piece.ptypeO() == newPtypeO(alt(P),PAWN))
 	continue;
     }
-    if (! p->isDrop())
+    if (! Neighboring8::isNeighboring8(king_position, to))
+      not8.push_back(*p);
+    else if (! p->isDrop())
       not_drop.push_back(*p);
     else
       moves.push_back(*p);
   }
-  if (moves.size() <= 5)
-    moves.push_back(not_drop.begin(), not_drop.end());
+  const size_t minimum_moves = 2;
+  for (MoveVector::const_iterator p=not8.begin();
+       (p!=not8.end()) && (moves.size() <= minimum_moves); ++p)
+  {
+    moves.push_back(*p);
+  }
+  for (MoveVector::const_iterator p=not_drop.begin();
+       (p!=not_drop.end()) && (moves.size() <= minimum_moves); ++p)
+  {
+    moves.push_back(*p);
+  }
   for (MoveVector::const_iterator p=major_drop.begin();
-       (p!=major_drop.end()) && (moves.size() <= 5); ++p)
+       (p!=major_drop.end()) && (moves.size() <= minimum_moves); ++p)
   {
     moves.push_back(*p);
   }

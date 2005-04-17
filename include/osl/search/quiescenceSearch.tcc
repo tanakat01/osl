@@ -22,8 +22,6 @@
 #define quiecence_assert(x,m) assert((x) || state.abort(m))
 
 #ifdef RICH_QSEARCH
-// 2ÇÜ
-#  define QSEARCH_SET_MINIMUM_MOVES
 // Áý¸º1³ä
 #  define QSEARCH_LAST_CHECK_PENALTY
 // 10%
@@ -32,6 +30,13 @@
 #  define QSEARCH_DETECT_ESCAPE_THREAT
 // 5-20%
 #  define QSEARCH_PESSIMISTIC_ESCAPE_THREAT
+// 3-20%
+#  define QSEARCH_KING8
+#endif
+
+#ifdef EXTRA_RICH_QSEARCH
+// 2ÇÜ
+#  define QSEARCH_SET_MINIMUM_MOVES
 #endif
 
 namespace osl
