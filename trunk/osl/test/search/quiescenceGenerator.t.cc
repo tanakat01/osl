@@ -351,10 +351,9 @@ void QuiescenceGeneratorTest::testAttackKing8()
 			   "-\n").getInitialState());
     MoveVector moves;
     QuiescenceGenerator<WHITE>::attackKing8(state, moves);
-    // もうちょっと減らしたい． 
-    // この場合，人間が見ると86歩と88金，95歩くらい?
-    // でも76TO とか 76KI とかもしょうがない?
-    CPPUNIT_ASSERT_EQUAL((size_t)6, moves.size()); 
+    // 86歩と88金，95歩くらい?
+    // 場合によっては76TO とか 76KI とかもしょうがない?
+    CPPUNIT_ASSERT_EQUAL((size_t)3, moves.size()); 
   }
 }
 
