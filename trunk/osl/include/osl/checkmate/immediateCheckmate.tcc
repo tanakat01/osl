@@ -71,9 +71,9 @@ namespace osl
       bool blockingDiagonalAttack(NumEffectState const& state,Position pos,Position target,unsigned int canMoveMask)
       {
 	// Uに相手の駒がある or 自分の利きが2つ以上
-	if((canMoveMask&(0x10000<<U))==0 ||
-	   state.countEffect(P,target)>1) return false;
 	Position to=target-DirectionPlayerTraits<U,P>::offset();
+	if((canMoveMask&(0x10000<<U))==0 ||
+	   state.countEffect(P,to)>1) return false;
 	NumBitmapEffect effect=state.getEffect(to);
 	mask_t mask=effect.getMask(1);  // longは常に1
 	mask&=(state.getOnBoardMask(P).getMask(1)<<8);

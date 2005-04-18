@@ -43,6 +43,25 @@ void ImmediateCheckmateTest::testDropShort()
 {
   {
     SimpleState sstate=CsaString(
+				 "P1-KY *  *  *  *  *  * -KE-KY\n"
+				 "P2 *  *  *  * +RY *  *  *  * \n"
+				 "P3 * +NK * +TO *  * -KI-FU * \n"
+				 "P4 * +GI *  *  *  * -FU * -FU\n"
+				 "P5-FU *  *  *  *  *  * -RY * \n"
+				 "P6 *  *  * +OU-KA-KI *  * -OU\n"
+				 "P7+FU-UM *  * +KI *  *  *  * \n"
+				 "P8 *  *  *  * +GI *  *  * -KI\n"
+				 "P9 *  *  *  *  *  *  *  *  * \n"
+				 "P+00GI00GI00FU00FU\n"
+				 "P-00KE00KE00KY00KY00FU00FU00FU00FU00FU00FU00FU00FU00FU00FU\n"
+				 "-\n"
+				 ).getInitialState();
+    NumEffectState state(sstate);
+    // -0074KE
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateDrop<WHITE>(state));
+  }
+  {
+    SimpleState sstate=CsaString(
 				 "P1-KY *  *  *  *  *  *  * -KY\n"
 				 "P2 * -HI *  * +KI * -OU *  * \n"
 				 "P3-FU * -FU-FU *  *  * -FU * \n"
