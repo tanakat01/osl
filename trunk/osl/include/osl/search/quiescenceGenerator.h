@@ -93,6 +93,7 @@ namespace osl
       static void advanceBishop(const NumEffectState& state, 
 				const Position from, MoveVector& moves); 
       static void attackKing8(const NumEffectState& state, MoveVector& moves); 
+      static void attackToPinned(const NumEffectState& state, MoveVector& moves); 
 
       struct CaptureGenerator
       {

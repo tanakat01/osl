@@ -406,8 +406,8 @@ void QuiescenceSearchTest::testCaptureWhite()
 			    "P5 * -FU *  *  *  *  *  * -KA\n"
 			    "P6 * -HI+FU *  *  *  *  *  * \n"
 			    "P7+FU+HI+KA+FU+FU+FU+GI+FU+FU\n"
-			    "P8 *  * +GI *  *  * +FU *  * \n"
-			    "P9+KY+KE * +KI+OU+KI * +KE+KY\n"
+			    "P8 *  * +GI * +OU * +FU *  * \n"
+			    "P9+KY+KE * +KI * +KI * +KE+KY\n"
 			    "-\n").getInitialState());
     SearchStateCore sstate(state2, checkmate_searcher);
     qsearch_t searcher2(sstate, table);

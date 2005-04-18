@@ -47,7 +47,10 @@ namespace osl
   {
     struct QSearchPrivateTraits
     {
-      enum { KnightCaptureDepth = 3 };
+      enum { 
+	KnightCaptureDepth = 3, 
+	AttackPinnedDepth = 6,
+      };
       enum { 
 	EscapeDepthFromRoot = 1, 
 	EscapeFromLastMoveDepthFromRoot = 3, 
@@ -729,6 +732,20 @@ searchMain(QuiescenceRecord *record,
     if (examineMoves<P,has_record,false,CHECK>
 	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
       return cur_val;
+  }
+  if ((depth() >= QSearchPrivateTraits::AttackPinnedDepth)
+      || QSearchUtil<has_record>::moreMoves(record))
+  {
+    if (! QSearchUtil<has_record>::isRecorded
+	(record, QuiescenceFlags::PINNED_ATTACK))
+    {
+      moves.clear();
+      QuiescenceGenerator<P>::attackToPinned(state.state(), moves);
+      recordGeneration<has_record>(record, QuiescenceFlags::PINNED_ATTACK, moves);
+      if (examineMoves<P,has_record,false,ATTACK>
+	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+	return cur_val;
+    }
   }
 
   if ((depth() >= QSearchPrivateTraits::KnightCaptureDepth)
