@@ -5,7 +5,6 @@
 
 #include "osl/search/searchEvalBase.h"
 #include "osl/search/quiescenceRecord.h"
-#include "osl/search/quiescenceWindow.h"
 #include "osl/search/searchState.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/state/numEffectState.h"
@@ -110,15 +109,6 @@ namespace osl
 	  return searchIteratively<WHITE>(ev, last_move, depth);
       }
 
-      template <Player P, class Window>
-      int search(Window window, eval_t ev, Move last_move)
-      {
-	const std::pair<int,int> alpha_beta
-	  = QuiescenceWindow<Window,eval_t>::make(P, window, ev);
-	max_depth = QSearchTraits::MaxDepth;
-	return search<P>(alpha_beta.first, alpha_beta.second, ev, last_move);
-      }
-
       template <Player P>
       int searchIteratively(int alpha, int beta, eval_t ev, Move last_move,
 			    int depth)
@@ -128,13 +118,19 @@ namespace osl
 	for (int i=2; i<=depth; i+=2)
 	{
 	  max_depth = i;
-	  result=search<P>(alpha, beta, ev, last_move);
+	  result=searchInternal<P>(alpha, beta, ev, last_move);
 	}
 	return result;
       }
-
       template <Player P>
-      int search(int alpha, int beta, eval_t ev, Move last_move);
+      int search(int alpha, int beta, eval_t ev, Move last_move,
+		 int depth=QSearchTraits::MaxDepth)
+      {
+	max_depth = depth;
+	return searchInternal<P>(alpha, beta, ev, last_move);
+      }
+      template <Player P>
+      int searchInternal(int alpha, int beta, eval_t ev, Move last_move);
     private:
       template <Player P, bool has_record> inline
       int searchMain(QuiescenceRecord *record, 

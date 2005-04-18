@@ -9,6 +9,8 @@
 #include "osl/search/searchMoveVector.h"
 #include "osl/search/dominanceCheck.h"
 #include "osl/search/simpleHashTable.h"
+#include "osl/search/quiescenceWindow.h"
+#include "osl/search/quiescenceWindow.tcc"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/category/categoryListUtil.h"
@@ -554,22 +556,32 @@ move_generation_failure:
 }
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
-template <osl::Player P, class Policy>
+template <osl::Player P>
 int osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
-quiescenceValue(const Policy& policy)
+quiescenceValue(int alpha, int beta)
 {
   typedef QuiescenceSearch<eval_t> qsearcher_t;
   qsearcher_t qs(static_cast<SearchStateCore&>(*this), *base_t::table);
   Move last_move = lastMove();
   if (last_move.isInvalid())
     last_move = Move::PASS(alt(P));
-  const int result 
-      = (policy.window().isConsistent(P) 
-	 ? qs.template search<P>(policy.window(), eval, last_move)
-	 : qs.template search<P>(NullWindow(policy.window().beta()),
-				 eval, last_move));
+  const int result = qs.template search<P>(alpha, beta, eval, last_move);
   base_t::recorder.addQuiescenceCount(qs.nodeCount());
   return result;
+}
+
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <osl::Player P, class Policy>
+inline
+int osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+quiescenceValue(const Policy& policy)
+{
+  typedef typename Policy::window_t window_t;
+  const std::pair<int,int> alpha_beta
+    = (policy.window().isConsistent(P) 
+       ? QuiescenceWindow<window_t>::make(P, policy.window(), eval)
+       : QuiescenceWindow<NullWindow>::make(P, NullWindow(policy.window().beta()), eval));
+  return quiescenceValue<P>(alpha_beta.first, alpha_beta.second);
 }
 
 /* ------------------------------------------------------------------------- */

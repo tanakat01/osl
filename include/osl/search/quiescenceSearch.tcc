@@ -7,6 +7,7 @@
 #include "osl/search/quiescenceGenerator.h"
 #include "osl/search/quiescenceLog.h"
 #include "osl/search/searchTable.h"
+#include "osl/search/simpleHashRecord.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/hash/hashCollision.h"
 #include "osl/apply_move/applyMove.h"
@@ -88,7 +89,7 @@ namespace osl
       }
       void operator()(Position)
       {
-	result = (*searcher).template search<PlayerTraits<P>::opponent>
+	result = (*searcher).template searchInternal<PlayerTraits<P>::opponent>
 	  (beta, alpha, ev, last_move);
       }
     };
@@ -353,7 +354,7 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
 template <class EvalT>
 template <osl::Player P>
 int osl::search::QuiescenceSearch<EvalT>::
-search(int alpha, int beta, eval_t ev, Move last_move)
+searchInternal(int alpha, int beta, eval_t ev, Move last_move)
 {
 #ifdef QSEARCH_DEBUG
   if (depthFromRoot() == 0)
@@ -482,7 +483,6 @@ searchMain(QuiescenceRecord *record,
   assert(beta % 2);
 
   const Position last_to = last_move.to();
-
   int cur_val = base_t::winByCheckmate(alt(P));
   if (has_record)
   {
@@ -537,7 +537,6 @@ searchMain(QuiescenceRecord *record,
     ratio.add(false);
 #endif
   }
-
   const bool is_king_in_check = EffectUtil::isKingInCheck(P, state.state());
   MoveVector moves;
   if (is_king_in_check)
