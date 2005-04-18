@@ -1,0 +1,52 @@
+/* immediateCheckmate.h
+ */
+#ifndef _CHECKMATE_IMMEDIATE_CHECKMATE_H
+#define _CHECKMATE_IMMEDIATE_CHECKMATE_H
+#include "osl/state/numEffectState.h"
+#include "osl/move.h"
+
+namespace osl
+{
+  namespace checkmate
+  {
+    class ImmediateCheckmate
+    {
+    public:
+      /**
+       * 敵玉の8近傍の状態を表すcanMoveMaskを計算する.
+       * Dirは相手の玉に対してDir方向で王手をかける位置
+       * 0-7 : 敵玉以外の利きがなく，自分の利きがある空白, 
+       * 8-15 : 敵玉がDirに移動可能
+       * 16-23 : 空白か味方の駒(利き次第では移動可能になる)
+       */
+      template<Player P>
+      static unsigned int calcCanMoveMask(NumEffectState const& state,Position target);
+
+
+      template<Player P>
+      static bool hasCheckmateDrop(NumEffectState const& state,Position target,unsigned int mask);
+
+      /**
+       * 一手詰めがある局面かどうか判定
+       * 手番の側に王手がかかっている場合は除く
+       * 長い利きによる王手は生成しない．
+       * pinされている駒の利きがないために詰みになる例も扱わない．
+       * @param P(template) - 攻撃側(手番側)のプレイヤー
+       * @param state - 局面
+       * (@param best_move - ある場合に詰めの手を返す 遅くなるのでやめる)
+       */
+      template<Player P>
+      static bool hasCheckmateDrop(NumEffectState const& state);
+      /**
+       *
+       */
+      static bool hasCheckmateDrop(Player pl,NumEffectState const& state);
+    };
+  }
+}
+#endif /* _CHECKMATE_IMMEDIATE_CHECKMATE_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
+

@@ -16,6 +16,8 @@
 #include "osl/effect_util/neighboring8Direct.h"
 #include "osl/effect_util/sendOffPosition.h"
 
+#include "osl/checkmate/immediateCheckmateTable.h"
+
 #include "osl/eval/pieceEval.h"
 #include "osl/eval/ppair/piecePairRawEval.h"
 #include "osl/eval/ppair/piecePairPieceEval.h"
@@ -118,6 +120,7 @@ namespace osl
   const Centering5x3::Table Centering5x3::table;
   const effect_util::Neighboring8Direct::Table Neighboring8Direct::table;
   const effect_util::SendOffPosition::Table effect_util::SendOffPosition::table;
+  const checkmate::ImmediateCheckmateTable checkmate::Immediate_Checkmate_Table;
 
   const eval::ppair::PiecePairRawTable eval::ppair::PiecePairRawTable::Table;
   const eval::ppair::PiecePairPieceTable eval::ppair::PiecePairPieceTable::Table;
@@ -127,6 +130,7 @@ namespace osl
   const eval::endgame::DefenseKing::Table eval::endgame::DefenseKing::table;
 
   const progress::Effect5x3Table progress::Effect5x3_Table;
+
 }
 
 
