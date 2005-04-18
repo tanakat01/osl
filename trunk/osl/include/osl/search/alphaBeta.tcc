@@ -275,6 +275,9 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move, int limit)
     }
   }
 #endif
+  // 取り合いの最善手を求めておく
+  base_t::template quiescenceValue<P>(base_t::winThreshold(alt(P)),
+				      base_t::winThreshold(P));
 
   typedef alpha_beta::AlphaBetaSearchPolicy<AlphaBeta,P>
     ab_policy_t;

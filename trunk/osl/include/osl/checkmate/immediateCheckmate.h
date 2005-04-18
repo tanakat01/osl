@@ -27,7 +27,7 @@ namespace osl
       static bool hasCheckmateDrop(NumEffectState const& state,Position target,unsigned int mask);
 
       /**
-       * 一手詰めがある局面かどうか判定
+       * 一手詰めがある局面かどうか判定.
        * 手番の側に王手がかかっている場合は除く
        * 長い利きによる王手は生成しない．
        * pinされている駒の利きがないために詰みになる例も扱わない．

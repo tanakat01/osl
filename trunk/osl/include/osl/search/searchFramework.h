@@ -80,11 +80,12 @@ namespace osl
        */
       template<Player P, class Helper>
       int searchWithMove(const SearchMove& move, Helper& helper);
+    public:
       template<Player P, class Policy>
       int quiescenceValue(const Policy&);
       template<Player P>
       int quiescenceValue(int alpha, int beta);
-    public:
+      // private:
       /**
        * (private)指手を作って評価する
        * 
