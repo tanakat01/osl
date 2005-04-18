@@ -9,6 +9,7 @@
 #include "osl/search/searchTable.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/simpleHashTable.h"
+#include "osl/checkmate/immediateCheckmate.h"
 #include "osl/hash/hashCollision.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/apply_move/applyMoveWithPath.h"
@@ -566,6 +567,11 @@ searchMain(QuiescenceRecord *record,
 	record->setUpperBound(depth(), cur_val);
     }
     return cur_val;
+  }
+  if (checkmate::ImmediateCheckmate::hasCheckmateDrop(P, state.state()))
+  {
+    // recordに記録するbest_moveがないけど大丈夫かな．．．
+    return base_t::winByCheckmate(P);
   }
 
   assert(! is_king_in_check);
