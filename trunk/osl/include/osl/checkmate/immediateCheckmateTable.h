@@ -1,0 +1,45 @@
+/* immediateCheckmateTable.h
+ */
+#ifndef _CHECKMATE_IMMEDIATE_CHECKMATE_TABLE_H
+#define _CHECKMATE_IMMEDIATE_CHECKMATE_TABLE_H
+#include "osl/misc/carray.h"
+#include "osl/misc/carray2d.h"
+#include "osl/container/pieceMask.h"
+
+namespace osl
+{
+  namespace checkmate
+  {
+    class ImmediateCheckmateTable
+    {
+    private:
+      CArray<PieceMask,0x10000u> dropMasks;
+      CArray2d<unsigned char,0x100u,PTYPE_SIZE> ptypeDropMasks;
+      CArray2d<unsigned char,PTYPE_SIZE,8> blockingMasks;
+    public:
+      ImmediateCheckmateTable();
+
+      const PieceMask dropMask(unsigned int canMoveMask) const
+      {
+	return dropMasks[canMoveMask&0xffff];
+      }
+      unsigned int ptypeDropMask(Ptype ptype,unsigned int canMoveMask) const
+      {
+	return ptypeDropMasks((canMoveMask>>8)&0xff,ptype);
+      }
+      unsigned int blockingMask(Ptype ptype,Direction dir) const
+      {
+	assert(static_cast<int>(dir)<8);
+	return blockingMasks(ptype,dir);
+      }
+    };
+    extern const ImmediateCheckmateTable Immediate_Checkmate_Table;
+  }
+}
+
+#endif /* _CHECKMATE_IMMEDIATE_CHECKMATE_TABLE_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
+

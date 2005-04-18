@@ -116,7 +116,7 @@ CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	analyzer/proofTreeDepth.o \
 	h_estimator/slowEval.o h_estimator/nearKing24.o h_estimator/nearKing24Squared.o h_estimator/effectKing24.o  \
 	h_seed/features.o h_seed/nearKing24.o h_seed/seedMap.o \
-	h_seed/effectKing24.o # immediateCheckmate.o
+	h_seed/effectKing24.o immediateCheckmate.o immediateCheckmateTable.o
 NTESUKI_OBJS = pdNtesukiRecord.o pdNtesukiTable.o ntesukiMoveGenerator.o \
 	dumpPdNtesukiTable.o dfpnNtesuki.o ntesukiCheckmateReason.o ntesukiSimulationSearcher.o
 #idNtesukiResult.o idNtesukiRecord.o idNtesukiTable.o 
