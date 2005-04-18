@@ -6,6 +6,7 @@
 #include "osl/search/quiescenceGenerator.h"
 #include "osl/effect_util/unblockableEffect.h"
 #include "osl/effect_util/sendOffPosition.h"
+#include "osl/move_generator/attackToPinned.h"
 #include "osl/neighboring8.h"
 
 template <osl::Player P> inline
@@ -457,6 +458,60 @@ attackKing8(const NumEffectState& state, MoveVector& moves)
     moves.push_back(*p);
   }
 }
+
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
+attackToPinned(const NumEffectState& state, MoveVector& moves)
+{
+  using namespace move_action;
+  MoveVector all_moves;
+  Store store(all_moves);
+  move_generator::AttackToPinned<P>::generate(state, store);
+  
+  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
+       ++p)
+  {
+    // 取る手，成る手は重複
+    if (p->isPromote() || ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
+      continue;
+    const Position to = p->to();
+    const Ptype captured = p->capturePtype();
+    
+    if (captured != PTYPE_EMPTY)
+      continue;
+
+    const Ptype ptype = p->ptype();
+
+    const int defense = state.countEffect(alt(P),to);
+    int offense = state.countEffect(P,to) + (p->isDrop() ? 1 : 0);
+    if (defense >= offense)
+      offense += AdditionalEffect::count2(state, to, P);
+    if (ptype == PAWN)
+    {
+      const Position head = (Board_Table.nextPosition(P, to, U));
+      if (state.hasEffectBy<P>(head))
+	++offense;
+    }
+    if (defense > offense)
+      continue;
+    if (defense == offense)
+    {
+      if (ptype != PAWN)
+	continue;
+    }
+    // 歩の前は読まない TODO: 桂馬だけ許す?
+    if (ptype != PAWN)
+    {
+      const Position front_position
+	= to + DirectionPlayerTraits<U,P>::offset();
+      const Piece front_piece = state.getPieceAt(front_position);
+      if (front_piece.ptypeO() == newPtypeO(alt(P),PAWN))
+	continue;
+    }
+    moves.push_back(*p);
+  }
+}
+
 #endif /* QUIESCENCEGENERATOR_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++
