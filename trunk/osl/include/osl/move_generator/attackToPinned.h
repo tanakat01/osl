@@ -9,21 +9,21 @@ namespace osl
   namespace move_generator
   {
     /**
-     * $BE($N(Bpin$B$5$l$F$$$k6p$r96$a$k(B.
-     * pin$B$ND9$$Mx$-$rIU$1$F$$$k6p$G96$a$k2DG=@-$b$"$k$,5)(B
-     * pin$B$7$F$$$kJ}8~$+$i$O96$a$F$7$^$&$3$H$b$"$k!%(B
-     * $BJb$b96$a$k!%(B
-     * $BMx$-$N?t$,>!$C$F$$$k$+$I$&$+$O$H$j$"$($:$OLd$o$J$$!%(B
-     * P - $B967bB&$N%W%l%$%d(B
+     * Å¨¤Îpin¤µ¤ì¤Æ¤¤¤ë¶ð¤ò¹¶¤á¤ë.
+     * pin¤ÎÄ¹¤¤Íø¤­¤òÉÕ¤±¤Æ¤¤¤ë¶ð¤Ç¹¶¤á¤ë²ÄÇ½À­¤â¤¢¤ë¤¬µ©
+     * pin¤·¤Æ¤¤¤ëÊý¸þ¤«¤é¤Ï¹¶¤á¤Æ¤·¤Þ¤¦¤³¤È¤â¤¢¤ë¡¥
+     * Êâ¤â¹¶¤á¤ë¡¥
+     * Íø¤­¤Î¿ô¤¬¾¡¤Ã¤Æ¤¤¤ë¤«¤É¤¦¤«¤Ï¤È¤ê¤¢¤¨¤º¤ÏÌä¤ï¤Ê¤¤¡¥
+     * P - ¹¶·âÂ¦¤Î¥×¥ì¥¤¥ä
      */
     template<Player P>
     class AttackToPinned
     {
     public:
       /**
-       * $B<j$r@8@.$9$k!%(B
-       * @param state - $BHWLL(B
-       * @param action - $B@8@.;~$N(Bcall back
+       * ¼ê¤òÀ¸À®¤¹¤ë¡¥
+       * @param state - È×ÌÌ
+       * @param action - À¸À®»þ¤Îcall back
        */
       template<class Action>
       static void generate(const NumEffectState& state,Action& action);
