@@ -114,6 +114,8 @@ namespace osl
       template <typename AlphaBeta, Player P>
       struct AlphaBetaSearchPolicy
       {
+	typedef AlphaBetaWindow window_t;
+	
 	AlphaBeta *searcher;
 	mutable AlphaBetaWindow ab_window;	
 	AlphaBetaSearchPolicy(AlphaBeta *s, AlphaBetaWindow w) 

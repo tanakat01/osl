@@ -17,6 +17,8 @@ namespace osl
 		bool best_move_extension>
       struct NullWindowSearchPolicy
       {
+	typedef NullWindow window_t;
+	
 	NullWindowSearch *searcher;
 	NullWindow my_window;
 	NullWindowSearchPolicy(NullWindowSearch *s, NullWindow window) 

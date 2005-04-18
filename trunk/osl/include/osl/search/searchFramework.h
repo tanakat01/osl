@@ -82,6 +82,8 @@ namespace osl
       int searchWithMove(const SearchMove& move, Helper& helper);
       template<Player P, class Policy>
       int quiescenceValue(const Policy&);
+      template<Player P>
+      int quiescenceValue(int alpha, int beta);
     public:
       /**
        * (private)指手を作って評価する

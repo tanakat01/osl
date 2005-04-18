@@ -9,16 +9,18 @@ namespace osl
 {
   namespace search
   {
-    template <class Window, class Eval> struct QuiescenceWindow;
+    template <class Window> struct QuiescenceWindow;
     
-    template <class Eval> struct QuiescenceWindow<NullWindow,Eval>
+    template <> struct QuiescenceWindow<NullWindow>
     {
+      template <class Eval> 
       static const std::pair<int,int> 
       make(Player P, NullWindow window, Eval ev);
     };
     
-    template <class Eval> struct QuiescenceWindow<AlphaBetaWindow,Eval>
+    template <> struct QuiescenceWindow<AlphaBetaWindow>
     {
+      template <class Eval> 
       static const std::pair<int,int>
       make(Player P, const AlphaBetaWindow& window, Eval ev)
       {

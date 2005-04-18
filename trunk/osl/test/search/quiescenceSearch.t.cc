@@ -3,6 +3,8 @@
 // #define QSEARCH_DEBUG
 // #include "osl/search/quiescenceSearch.tcc"
 #include "osl/search/quiescenceSearch.h"
+#include "osl/search/searchWindow.h"
+#include "osl/search/quiescenceWindow.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/game_playing/historyToTable.h"
 #include "osl/game_playing/gameState.h"
@@ -361,8 +363,11 @@ void QuiescenceSearchTest::testCaptureBlack()
     CPPUNIT_ASSERT_EQUAL(PtypeEvalTraits<BISHOP>::val*2, val2); //  + ¶¼°Ò
 
     NullWindow w(PtypeEvalTraits<BISHOP>::val*2-1);
-    const int val2null = searcher2.search<BLACK>(w, ev2, 
-						 Move(Position(8,6),ROOK,WHITE));
+    const std::pair<int,int> alpha_beta
+      = QuiescenceWindow<NullWindow>::make(BLACK, w, ev2);
+    const int val2null = searcher2.search<BLACK>
+      (alpha_beta.first, alpha_beta.second, ev2, 
+       Move(Position(8,6),ROOK,WHITE));
     CPPUNIT_ASSERT_EQUAL(PtypeEvalTraits<BISHOP>::val*2, val2null); //  + ¶¼°Ò
   }
 }
