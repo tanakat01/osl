@@ -308,7 +308,15 @@ computeBestMoveOfPlayer(int limit)
       currentVal = base_t::minusInfty(P);
     }
   }
-
+  // 取り合いの最善手を登録
+  memory_tester.template quiescenceValue<P>(base_t::winThreshold(alt(P)),
+					    base_t::winThreshold(P));
+  if (record->qrecord.bestMove().isNormal())
+  {
+    const MoveLogProb quiescence_move(record->qrecord.bestMove(),
+				      Probabilities::KillerMove);
+    move_set.assignIfBetter(quiescence_move);
+  }
   // すべての手を試す
   SearchMoveVector all_moves;
   for (SearchMoveSet::iterator p=move_set.begin(); p!=move_set.end(); ++p)
