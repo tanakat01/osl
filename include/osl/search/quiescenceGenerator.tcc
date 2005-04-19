@@ -298,9 +298,9 @@ check(const NumEffectState& state, MoveVector& moves)
       = ! state.hasEffectFromTo(p->ptypeO(), p->to(), king_position);
     if (! is_open)
     {
-      if (p->ptype() != PAWN)
+      if ((p->ptype() != PAWN) && (p->ptype() != KNIGHT))
       {
-	// 歩の前は読まない TODO: 桂馬だけ許す?
+	// 歩の前は読まない
 	const Position front_position
 	  = to + DirectionPlayerTraits<U,P>::offset();
 	const Piece front_piece = state.getPieceAt(front_position);
@@ -316,6 +316,13 @@ check(const NumEffectState& state, MoveVector& moves)
 	  ++offense;
 	if (defense >= offense)
 	  offense += AdditionalEffect::count2(state, to, P);
+	if (p->ptype() == KNIGHT)
+	{
+	  const Position front_position
+	    = to + DirectionPlayerTraits<U,P>::offset();
+	  if (state.hasEffectBy<P>(front_position))
+	    offense+=1;		// pin もしくは空いた場所に何か打てるかも
+	}
 	if (defense > offense)
 	  continue;		// 乱暴な王手は指さない
 	if (defense == offense)

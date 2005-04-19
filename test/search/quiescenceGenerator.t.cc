@@ -235,6 +235,24 @@ void QuiescenceGeneratorTest::testCheck()
     // 33金のような多少乱暴な王手も読む
     CPPUNIT_ASSERT_EQUAL((size_t)3, moves.size());
   }
+  {
+    NumEffectState state(CsaString(
+			   "P1-OU *  *  *  * -HI * -KE-KY\n"
+			   "P2-KY-KI-KI *  *  *  *  *  * \n"
+			   "P3 * -GI *  * -FU *  *  * -FU\n"
+			   "P4 * -FU-FU *  * -KA+FU-FU * \n"
+			   "P5-FU+FU *  *  * -FU *  * +FU\n"
+			   "P6 *  * +FU *  *  *  *  *  * \n"
+			   "P7+FU *  * +KI+FU+FU+GI *  * \n"
+			   "P8+KY+GI *  *  *  *  * +HI * \n"
+			   "P9+OU+KE+KI *  *  *  *  * +KY\n"
+			   "P+00KA00GI00KE00FU00FU\n"
+			   "P-00KE00FU00FU\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    QuiescenceGenerator<WHITE>::check(state, moves); // 87桂
+    CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size());
+  }
 }
 
 void QuiescenceGeneratorTest::testEscape()
