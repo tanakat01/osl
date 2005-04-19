@@ -319,7 +319,11 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
       goto register_table;
     }
   }
-
+  // QuiescenceSearch のbest moveを収集
+  if (curDepth() <= 1)
+  {
+    quiescenceValue<P>(base_t::winThreshold(alt(P)), base_t::winThreshold(P));
+  }
   // killer move を試す
   if ((! is_king_in_check)	// TODO: はずす
       && (curLimit() >= Probabilities_t::KillerMove))
