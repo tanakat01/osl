@@ -144,8 +144,10 @@ void qsearch(const char *filename)
     ApplyMoveOfTurn::doMove(ev, state, move);
     ApplyMoveOfTurn::doMove(state, move);
   } 
-  std::cerr << total_cycles << " / " << positions << " = " 
-	    << total_cycles/(double)positions << "\n";
+  const size_t checkmate_count = checkmate_searcher.totalNodeCount();
+  std::cerr << total_cycles << " / ( " << positions 
+	    << " + " << checkmate_count << " ) = " 
+	    << total_cycles/(double)(positions + checkmate_count) << "\n";
   if (verbose)
   {
     std::ofstream os("quiescencestat.dot");

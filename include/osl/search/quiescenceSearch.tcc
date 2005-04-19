@@ -34,6 +34,8 @@
 #  define QSEARCH_PESSIMISTIC_ESCAPE_THREAT
 // 3-20%
 #  define QSEARCH_KING8
+// 8%
+#  define QSEARCH_THREATMATE
 #endif
 
 #ifdef EXTRA_RICH_QSEARCH
@@ -60,6 +62,9 @@ namespace osl
 	AttackMajorPieceDepthFromRoot = 2,
 	AdvanceBishopDepthFromRoot = 2,
 	AttackKing8DepthFromRoot = 2,
+      };
+      enum {
+	ThreatMateDepthFromRoot = 2,
       };
       enum { 
 	/** pass をした時に消費する深さ */
@@ -306,20 +311,19 @@ inline
 int osl::search::QuiescenceSearch<EvalT>::
 staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
 {
-#if 0
-  // 従来の取り合い
-  const int cur_val = ev.value();
-  return cur_val;
-#endif
-
 #ifndef DONT_USE_CHECKMATE
   if (has_record)
   {
     // try simulation if record exists
     Move checkmate_move=Move::INVALID();
- 
+    int threatmate_node = 0;
+#ifdef QSEARCH_THREATMATE
+    if ((depthFromRoot() < QSearchPrivateTraits::ThreatMateDepthFromRoot)
+	&& state.tryThreatmate())
+      threatmate_node += 20;
+#endif
     const bool lose = state.isThreatmateState<P>
-      (0, checkmate_move, record->threatmate_oracle);
+      (threatmate_node, checkmate_move, record->threatmate_oracle);
  
     if (lose)
     {      
