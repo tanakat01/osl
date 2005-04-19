@@ -250,6 +250,20 @@ namespace osl
 	return threatmate;
       }
       virtual bool abort(Move) const;
+
+      bool tryThreatmate() const 
+      {
+	const Move last_move = lastMove();
+	if (! last_move.isNormal())
+	  return false;
+	const Position king = state().getKingPosition(state().getTurn());
+	if (curDepth() == 1)
+	  return FirstMoveThreatmate::isMember(last_move, king);
+	return Neighboring8Direct::hasEffect
+	  (state(), last_move.ptypeO(), last_move.to(), king);
+
+      }
+
     };
     
     /**
@@ -272,19 +286,6 @@ namespace osl
       int curLimit() const { return cur_limit; }
 
       bool abort(Move) const;
-
-      bool tryThreatmate() const 
-      {
-	const Move last_move = lastMove();
-	if (! last_move.isNormal())
-	  return false;
-	const Position king = state().getKingPosition(state().getTurn());
-	if (curDepth() == 1)
-	  return FirstMoveThreatmate::isMember(last_move, king);
-	return Neighboring8Direct::hasEffect
-	  (state(), last_move.ptypeO(), last_move.to(), king);
-
-      }
 
     protected:
       /**
