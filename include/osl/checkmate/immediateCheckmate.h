@@ -23,8 +23,8 @@ namespace osl
       static unsigned int calcCanMoveMask(NumEffectState const& state,Position target);
 
 
-      template<Player P>
-      static bool hasCheckmateDrop(NumEffectState const& state,Position target,unsigned int mask);
+      template<Player P,bool setBestMove>
+      static bool hasCheckmateDrop(NumEffectState const& state,Position target,unsigned int mask,Move& bestMove);
 
       /**
        * 一手詰めがある局面かどうか判定.
@@ -33,14 +33,26 @@ namespace osl
        * pinされている駒の利きがないために詰みになる例も扱わない．
        * @param P(template) - 攻撃側(手番側)のプレイヤー
        * @param state - 局面
-       * (@param best_move - ある場合に詰めの手を返す 遅くなるのでやめる)
        */
       template<Player P>
       static bool hasCheckmateDrop(NumEffectState const& state);
+
+      /**
+       * 一手詰めがある局面かどうか判定.
+       * 手番の側に王手がかかっている場合は除く
+       * 長い利きによる王手は生成しない．
+       * pinされている駒の利きがないために詰みになる例も扱わない．
+       * @param P(template) - 攻撃側(手番側)のプレイヤー
+       * @param state - 局面
+       * @param best_move - ある場合に詰めの手を返す
+       */
+      template<Player P>
+      static bool hasCheckmateDrop(NumEffectState const& state,Move &bestMove);
       /**
        *
        */
       static bool hasCheckmateDrop(Player pl,NumEffectState const& state);
+      static bool hasCheckmateDrop(Player pl,NumEffectState const& state,Move& bestMove);
     };
   }
 }
