@@ -78,9 +78,9 @@ namespace osl
 	assert(last_move.player() == alt(P));
 	assert(state.state().getTurn() == P);
 	max_depth = depth;
-	return search<P>(base_t::winThreshold(alt(P)), 
-			 base_t::winThreshold(P), 
-			 ev, last_move);
+	return searchInternal<P>(base_t::winThreshold(alt(P)), 
+				 base_t::winThreshold(P), 
+				 ev, last_move);
       }
       int search(Player P, eval_t ev, Move last_move,
 		 int depth=QSearchTraits::MaxDepth)
@@ -129,6 +129,13 @@ namespace osl
 	max_depth = depth;
 	return searchInternal<P>(alpha, beta, ev, last_move);
       }
+      int search(Player P, int alpha, int beta, eval_t ev, Move last_move, int depth){
+	if (P == BLACK)
+	  return search<BLACK>(alpha, beta, ev, last_move, depth);
+	else
+	  return search<WHITE>(alpha, beta, ev, last_move, depth);
+      }
+
       template <Player P>
       int searchInternal(int alpha, int beta, eval_t ev, Move last_move);
     private:
