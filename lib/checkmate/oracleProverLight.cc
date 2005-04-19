@@ -1,6 +1,7 @@
 /* oracleProverLight.cc
  */
 #include "osl/checkmate/oracleProverLight.h"
+#include "osl/checkmate/immediateCheckmate.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/container/moveVector.h"
 #include "osl/move_generator/escape.h"
@@ -73,6 +74,8 @@ proofWin(state_t& state, ProofOracleAttack<Attacker> oracle, Move& best_move)
   check_assert(oracle.isValid());
   check_assert(state.getTurn() == Attacker);
   this->state = &state;
+  if (ImmediateCheckmate::hasCheckmateDrop<Attacker>(state, best_move))
+    return true;
 
   const ProofDisproof result = attack(oracle);
   if (! result.isCheckmateSuccess())
@@ -105,6 +108,9 @@ attack(ProofOracleAttack<Attacker> oracle)
   ++node_count;
   check_assert(oracle.isValid());
   check_assert(state->getTurn() == Attacker);
+  if (ImmediateCheckmate::hasCheckmateDrop<Attacker>(*state))
+    return ProofDisproof::Checkmate();
+
   ProofOracleDefense<Attacker> new_oracle = oracle.expandOracle();
   if (! new_oracle.isValid())
     return ProofDisproof::Unknown();

@@ -347,6 +347,15 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
 	return record->staticValue();
     }
   }
+  if (checkmate::ImmediateCheckmate::hasCheckmateDrop<PlayerTraits<P>::opponent>
+      (state.state()))
+  {
+    const int result = ev.value() + base_t::threatmatePenalty(P);
+    if (has_record)
+      record->setStaticValue(QuiescenceRecord::EXACT, result,
+			     QSearchTraits::CheckmateSpecialDepth);
+    return result;
+  }
   const int eval_alpha = alpha;
   const int result = staticValueWithThreat<P>(ev, eval_alpha);
   if (has_record)
@@ -575,7 +584,7 @@ searchMain(QuiescenceRecord *record,
     }
     return cur_val;
   }
-  if (checkmate::ImmediateCheckmate::hasCheckmateDrop(P, state.state()))
+  if (checkmate::ImmediateCheckmate::hasCheckmateDrop<P>(state.state()))
   {
     // recordに記録するbest_moveがないけど大丈夫かな．．．
     return base_t::winByCheckmate(P);

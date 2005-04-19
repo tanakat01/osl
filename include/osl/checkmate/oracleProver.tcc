@@ -9,6 +9,7 @@
 #include "osl/checkmate/checkTableUtil.h"
 #include "osl/checkmate/checkmateRecorder.h"
 #include "osl/checkmate/proofPieces.h"
+#include "osl/checkmate/immediateCheckmate.h"
 #include "osl/apply_move/applyMoveWithPath.h"
 
 
@@ -161,6 +162,21 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
     =(*state).template getKingPosition<PlayerTraits<P>::opponent>();
   check_assert(! state->hasEffectBy(P,targetKingPosition)); // 逃げる手になっていなかった
 #endif
+  if (record->needMoveGeneration())
+  {
+    Move check_move;
+    if (ImmediateCheckmate::hasCheckmateDrop<P>(*state, check_move))
+    {
+      CheckMove best_move(check_move);
+      record->moves.push_back(best_move);
+      record->bestMove = &*(record->moves.begin());
+      PieceStand proof_pieces;
+      proof_pieces.add(check_move.ptype());
+      record->setProofPieces(proof_pieces);
+      record->propagateCheckmate<P>(ProofDisproof::Checkmate());
+      return;
+    }
+  }
   ProofOracleDefense<P> new_oracle = oracle.expandOracle();
   if (! new_oracle.isValid())
     return;
@@ -179,7 +195,7 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
 
   if (record->moves.empty())
     CheckMoveGenerator<P>::generateAttack(*state, record->moves);
-
+  
   record->bestMove = 0;
   for (CheckMoveList::iterator p=record->moves.begin();
        p!=record->moves.end(); ++p)

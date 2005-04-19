@@ -11,6 +11,7 @@
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/quiescenceWindow.h"
 #include "osl/search/quiescenceWindow.tcc"
+#include "osl/checkmate/immediateCheckmate.tcc"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/category/categoryListUtil.h"
@@ -252,6 +253,15 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
 					      max_val, base_t::recorder);
     if (hit == LOWER_HIT)
       return max_val;
+    Move checkmate_move=Move::INVALID();
+    if (record->checkmateNodesLeft(1)
+	&& (checkmate::ImmediateCheckmate::hasCheckmateDrop<P>
+	    (state(), checkmate_move)))
+    {
+      max_val= base_t::winByCheckmate(P);
+      base_t::recordWinByCheckmate(P, record, checkmate_move);
+      return max_val;
+    }
 #ifndef DONT_USE_CHECKMATE
     assert(record);
     // try simulation or simple checkmate search
@@ -260,7 +270,6 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     {
       additional_limit = record->checkmateNodesLeft(100);
     }
-    Move checkmate_move=Move::INVALID();
     base_t::recorder.gotoCheckmateSearch(state(), additional_limit);
     const bool win = isWinningState<P>(additional_limit, checkmate_move, 
 				       record->qrecord.attack_oracle);
