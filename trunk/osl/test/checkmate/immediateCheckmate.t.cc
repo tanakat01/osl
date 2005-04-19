@@ -43,6 +43,28 @@ void ImmediateCheckmateTest::testDropShort()
 {
   {
     SimpleState sstate=CsaString(
+				 "P1 * +TO *  * -HI *  * -KE-KY\n"
+				 "P2 *  *  *  *  *  * -KI *  * \n"
+				 "P3 *  *  * -GI * -KI * -FU * \n"
+				 "P4-OU+KY *  * -FU-GI *  * -FU\n"
+				 "P5-KA * -FU *  * -FU-FU+KE * \n"
+				 "P6 *  * +FU+KA+FU *  * +HI+FU\n"
+				 "P7-TO *  * +FU *  *  *  *  * \n"
+				 "P8 * -GI+OU * +KI+GI *  *  * \n"
+				 "P9 * -NY * +KI *  *  *  *  * \n"
+				 "P+00FU00FU00FU00FU\n"
+				 "P-00KE00KE00KY00FU00FU\n"
+				 "-\n"
+				 ).getInitialState();
+    NumEffectState state(sstate);
+    // 
+    Move bestMove;
+    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateDrop<WHITE>(state,bestMove) ||
+		   (std::cerr << bestMove << std::endl,0)
+		   );
+  }
+  {
+    SimpleState sstate=CsaString(
 				 "P1-KY *  *  *  *  *  * -KE-KY\n"
 				 "P2 *  *  *  * +RY *  *  *  * \n"
 				 "P3 * +NK * +TO *  * -KI-FU * \n"
@@ -58,7 +80,9 @@ void ImmediateCheckmateTest::testDropShort()
 				 ).getInitialState();
     NumEffectState state(sstate);
     // -0074KE
-    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateDrop<WHITE>(state));
+    Move bestMove;
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateDrop<WHITE>(state,bestMove));
+    CPPUNIT_ASSERT_EQUAL(Move(Position(7,4),KNIGHT,WHITE),bestMove);
   }
   {
     SimpleState sstate=CsaString(
@@ -77,7 +101,9 @@ void ImmediateCheckmateTest::testDropShort()
 				 ).getInitialState();
     NumEffectState state(sstate);
     // 22KI
-    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateDrop<BLACK>(state));
+    Move bestMove;
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateDrop<BLACK>(state,bestMove));
+    CPPUNIT_ASSERT_EQUAL(Move(Position(2,2),GOLD,BLACK),bestMove);
   }
   {
     SimpleState sstate=CsaString(
@@ -94,8 +120,10 @@ void ImmediateCheckmateTest::testDropShort()
 				 "-\n"
 				 ).getInitialState();
     NumEffectState state(sstate);
-    // 59KI!!
-    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateDrop<WHITE>(state));
+    // -0049KI!!
+    Move bestMove;
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateDrop<WHITE>(state,bestMove));
+    CPPUNIT_ASSERT_EQUAL(Move(Position(4,9),GOLD,WHITE),bestMove);
   }
   {
     SimpleState sstate=CsaString(
@@ -151,7 +179,9 @@ void ImmediateCheckmateTest::testDropShort()
 				 ).getInitialState();
     NumEffectState state(sstate);
     // 31HI
-    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateDrop<BLACK>(state));
+    Move bestMove;
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateDrop<BLACK>(state,bestMove));
+    CPPUNIT_ASSERT_EQUAL(Move(Position(3,1),ROOK,BLACK),bestMove);
   }
   {
     SimpleState sstate=CsaString(
@@ -170,7 +200,9 @@ void ImmediateCheckmateTest::testDropShort()
 				 ).getInitialState();
     NumEffectState state(sstate);
     // 68KA
-    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateDrop<WHITE>(state));
+    Move bestMove;
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateDrop<WHITE>(state,bestMove));
+    CPPUNIT_ASSERT_EQUAL(Move(Position(6,8),BISHOP,WHITE),bestMove);
   }
   {
     SimpleState sstate=CsaString(
@@ -189,7 +221,9 @@ void ImmediateCheckmateTest::testDropShort()
 				 ).getInitialState();
     NumEffectState state(sstate);
     // 82HI
-    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateDrop<BLACK>(state));
+    Move bestMove;
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateDrop<BLACK>(state,bestMove));
+    CPPUNIT_ASSERT_EQUAL(Move(Position(8,2),ROOK,BLACK),bestMove);
   }
   {
     SimpleState sstate=CsaString(
@@ -380,22 +414,29 @@ static bool noEscape(NumEffectState &state)
 }
 
 template<bool onlyDrop>
+static bool isImmediateCheck(NumEffectState& state,Move const& move)
+{
+  if(onlyDrop && move.from().isOnBoard()) return false;
+  if(onlyDrop &&
+     (move.ptype()==KNIGHT ? 
+      state.countEffect(alt(state.getTurn()),move.to())>0 :
+      state.countEffect(alt(state.getTurn()),move.to())>1))
+    return false;
+  if(!move.from().isOnBoard() && move.ptype()==PAWN) return false;
+  DoUndoMoveLock lock(state, move);
+  if(noEscape(state))
+    return true;
+  return false;
+}
+
+template<bool onlyDrop>
 static bool hasImmediateCheck(NumEffectState& state)
 {
   MoveVector moves;
   Store action(moves);
   DoAll::generateMoves(state.getTurn(),state,action);
   for(size_t i=0;i<moves.size();i++){
-    if(onlyDrop && moves[i].from().isOnBoard()) continue;
-    if(onlyDrop &&
-       (moves[i].ptype()==KNIGHT ? 
-	state.countEffect(alt(state.getTurn()),moves[i].to())>0 :
-	state.countEffect(alt(state.getTurn()),moves[i].to())>1))
-      continue;
-    if(!moves[i].from().isOnBoard() && moves[i].ptype()==PAWN) continue;
-    DoUndoMoveLock lock(state, moves[i]);
-    if(noEscape(state))
-      return true;
+    if(isImmediateCheck<onlyDrop>(state,moves[i])) return true;
   }
   return false;
 }
@@ -416,11 +457,13 @@ static void level1(NumEffectState &state)
 	immediateCount++;
 	if(hasImmediateCheck<true>(state)){
 	  immediateDrop++;
-	  if(!ImmediateCheckmate::hasCheckmateDrop(state.getTurn(),state)){
+	  Move bestMove;
+	  if(!ImmediateCheckmate::hasCheckmateDrop(state.getTurn(),state,bestMove)){
 	    if(!isShortTest)
 	      std::cerr << std::endl << state << std::endl;
 	  }
 	  else{
+	    CPPUNIT_ASSERT(isImmediateCheck<true>(state,bestMove));
 	    answerCount++;
 	  }
 	}

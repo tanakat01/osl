@@ -13,7 +13,17 @@ hasCheckmateDrop(Player pl,NumEffectState const& state)
     return hasCheckmateDrop<BLACK>(state);
   else
     return hasCheckmateDrop<WHITE>(state);
+
 }
+bool osl::checkmate::ImmediateCheckmate::
+hasCheckmateDrop(Player pl,NumEffectState const& state,Move& bestMove)
+{
+  if(pl==BLACK)
+    return hasCheckmateDrop<BLACK>(state,bestMove);
+  else
+    return hasCheckmateDrop<WHITE>(state,bestMove);
+}
+
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
