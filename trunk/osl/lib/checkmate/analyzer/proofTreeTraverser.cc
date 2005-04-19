@@ -61,8 +61,12 @@ ProofTreeTraverser::orNode(Move, const CheckHashRecord *record,
     const PathEncoding newPath(path, p->move);
     if (p->move == record->bestMove->move)
     {
-      assert(p->record);
       writer.showMove(record, *p);
+      if (! p->record)
+      {
+	assert(p->move.isDrop()); // 現在 ImmediateCheckmate は検証不能
+	return;
+      }
       writer.incDepth();
       
       const HashKey newKey = key.newHashWithMove(p->move);

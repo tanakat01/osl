@@ -93,11 +93,11 @@ void ProofPiecesTest::testLeaf()
 void ProofPiecesTest::testAttack()
 {
   HashEffectState state(CsaString(
-			  "P1 *  *  *  *  *  *  * -OU * \n"
-			  "P2 *  *  *  *  *  *  *  *  * \n"
-			  "P3 *  *  *  *  *  *  * +FU * \n"
-			  "P4 *  *  *  *  *  *  *  *  * \n"
-			  "P5 *  *  *  *  *  *  *  *  * \n"
+			  "P1 *  *  *  *  *  * -KY * -KY\n"
+			  "P2 *  *  *  *  *  *  * -OU * \n"
+			  "P3 *  *  *  *  *  *  *  *  * \n"
+			  "P4 *  *  *  *  *  *  * +FU * \n"
+			  "P5 *  *  *  *  *  * +KE *  * \n"
 			  "P6 *  *  *  *  *  *  *  *  * \n"
 			  "P7 *  *  *  *  *  *  *  *  * \n"
 			  "P8 *  *  *  *  *  *  *  *  * \n"
@@ -113,8 +113,7 @@ void ProofPiecesTest::testAttack()
   const bool win = checker.isWinningState<BLACK>
     (10, state, state.getHash(), path, check_move, oracle_age);
   CPPUNIT_ASSERT_EQUAL(true, win);
-  CPPUNIT_ASSERT_EQUAL(Move(Position(2,2),GOLD,BLACK), check_move);
-
+  // +23{TO,NK} -21OU +22KI
   const CheckHashTable& table = checker.getTable(BLACK);
   const CheckHashRecord *record = table.find(state.getHash());
   PieceStand gold;

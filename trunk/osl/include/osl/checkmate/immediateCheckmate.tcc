@@ -224,7 +224,8 @@ namespace osl
     hasCheckmateDrop(NumEffectState const& state)
     {
       const Player altP=PlayerTraits<P>::opponent;
-      Position target=state.getKingPosition(altP);
+      const Position target=state.getKingPosition(altP);
+      assert(target.isOnBoard());
       // 相手からの王手がかかっていない
       unsigned int canMoveMask=calcCanMoveMask<P>(state,target);
       Move dummy;
@@ -237,7 +238,8 @@ namespace osl
     hasCheckmateDrop(NumEffectState const& state,Move& bestMove)
     {
       const Player altP=PlayerTraits<P>::opponent;
-      Position target=state.getKingPosition(altP);
+      const Position target=state.getKingPosition(altP);
+      assert(target.isOnBoard());
       // 相手からの王手がかかっていない
       unsigned int canMoveMask=calcCanMoveMask<P>(state,target);
       if(hasCheckmateDrop<P,true>(state,target,canMoveMask,bestMove)) return true;

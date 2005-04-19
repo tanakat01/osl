@@ -26,6 +26,11 @@ ProofTreeDepth::~ProofTreeDepth()
 int osl::checkmate::analyzer::
 ProofTreeDepth::depth(const CheckHashRecord *record, bool is_or_node) const
 {
+  if (! record)
+  {
+    assert(is_or_node);		// ImmediateCheckmate
+    return 1;
+  }
   assert(record);
   assert(record->proofDisproof().isCheckmateSuccess());
   return (is_or_node ? orNode(record) : andNode(record));
@@ -41,6 +46,13 @@ ProofTreeDepth::orNode(const CheckHashRecord *record) const
     return p->second;
   (*table)[record] = -1;
 
+  if (record->bestMove && (! record->bestMove->record))
+  {
+    // ImmediateCheckmate
+    assert(record->bestMove->move.isDrop());
+    (*table)[record] = 1;
+    return 1;
+  }
   const CheckMoveList& l = record->finalByDominance()
     ? record->finalByDominance()->moves
     : record->moves;

@@ -19,9 +19,11 @@ class ImmediateCheckmateTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(ImmediateCheckmateTest);
   CPPUNIT_TEST(testDropShort);
+  CPPUNIT_TEST(testPawnDropFoul);
   CPPUNIT_TEST(testFiles);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testPawnDropFoul();
   void testDropShort();
   void testFiles();
   void testBug();
@@ -36,6 +38,53 @@ using namespace osl::move_action;
 extern bool isShortTest;
 
 typedef AllMoves<NumEffectState,Store> DoAll;
+
+void ImmediateCheckmateTest::testPawnDropFoul()
+{
+  {
+    NumEffectState state
+      (CsaString(
+	"P1 *  *  *  *  *  *  * -KE-OU\n"
+	"P2 *  *  *  *  *  *  * -KE * \n"
+	"P3 *  *  *  *  *  *  *  *  * \n"
+	"P4 *  *  *  *  *  *  * +KE * \n"
+	"P5 *  *  *  *  *  *  *  *  * \n"
+	"P6 *  *  *  *  *  *  *  *  * \n"
+	"P7 *  *  *  *  *  *  *  *  * \n"
+	"P8 *  *  *  *  *  *  *  *  * \n"
+	"P9 * +OU *  *  *  *  *  *  * \n"
+	"P+00FU\n"
+	"P-00AL\n"
+	"+\n").getInitialState());
+    Move best_move;
+    const bool checkmate 
+      = ImmediateCheckmate::hasCheckmateDrop<BLACK>(state,best_move);
+    if (checkmate)
+      std::cerr << best_move << "\n";
+    CPPUNIT_ASSERT(! checkmate);
+  }
+  {
+    NumEffectState state
+      (CsaString(
+	"P1 *  *  *  *  *  *  * -KE-OU\n"
+	"P2 *  *  *  *  *  *  * -KE * \n"
+	"P3 *  *  *  *  *  *  *  *  * \n"
+	"P4 *  *  *  *  *  *  * +KE * \n"
+	"P5 *  *  *  *  *  *  *  *  * \n"
+	"P6 *  *  *  *  *  *  *  *  * \n"
+	"P7 *  *  *  *  *  *  *  *  * \n"
+	"P8 *  *  *  *  *  *  *  *  * \n"
+	"P9 * +OU *  *  *  *  *  *  * \n"
+	"P+00FU00KY\n"
+	"P-00AL\n"
+	"+\n").getInitialState());
+    Move best_move;
+    const bool checkmate 
+      = ImmediateCheckmate::hasCheckmateDrop<BLACK>(state,best_move);
+    CPPUNIT_ASSERT(checkmate);
+  }
+}
+
 /**
  * 打った駒が足の短い利きでcheckmateをかける
  */
@@ -517,3 +566,8 @@ void ImmediateCheckmateTest::testFiles()
       ",immediateDrop=" << immediateDrop << ",answerCount=" << answerCount <<
       std::endl;
 }
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
+
