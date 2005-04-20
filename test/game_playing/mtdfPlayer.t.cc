@@ -13,10 +13,12 @@ class MtdfPlayerTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE(MtdfPlayerTest);
   CPPUNIT_TEST(testResign);
   CPPUNIT_TEST(testWin);
+  CPPUNIT_TEST(testIsReasonableMove);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testResign();
   void testWin();
+  void testIsReasonableMove();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(MtdfPlayerTest);
@@ -64,6 +66,28 @@ void MtdfPlayerTest::testWin()
   CPPUNIT_ASSERT_EQUAL(expected, best_move);
 }
 
+void MtdfPlayerTest::testIsReasonableMove()
+{
+  const SimpleState state(CsaString(
+			 "P1 *  *  *  * -OU *  *  *  * \n"
+			 "P2 *  *  *  *  *  *  *  *  * \n"
+			 "P3 *  *  *  * +FU *  *  *  * \n"
+			 "P4 *  *  *  *  *  *  *  *  * \n"
+			 "P5 *  *  *  *  *  *  *  *  * \n"
+			 "P6 *  *  *  *  *  *  *  *  * \n"
+			 "P7 *  *  *  *  *  *  *  *  * \n"
+			 "P8 *  *  * +GI+KI+GI  *  *  * \n"
+			 "P9 *  *  * +KE+OU+KE *  *  * \n"
+			 "P+00GI\n"
+			 "P-00AL\n"
+			 "+\n").getInitialState());
+  const GameState gs(state);
+  PlainMtdfPlayer player;
+  const Move m52to(Position(5,3),Position(5,2),PPAWN,PTYPE_EMPTY,true,BLACK);
+  CPPUNIT_ASSERT(! player.isReasonableMove(gs, m52to,1));
+  const Move m52ki(Position(6,3),SILVER,BLACK);	// TODO: 詰ませるとassert?
+  CPPUNIT_ASSERT(player.isReasonableMove(gs, m52ki,1));
+}
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

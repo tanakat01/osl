@@ -597,6 +597,56 @@ quiescenceValue(const Policy& policy)
   return quiescenceValue<P>(alpha_beta.first, alpha_beta.second);
 }
 
+namespace osl
+{
+  namespace search
+  {
+    template <Player P, class Searcher>
+    struct NextQuiescenceFramework
+    {
+      Searcher *searcher;
+      const int alpha, beta;
+      int result;
+      void operator()(Position)
+      {
+	result = 
+	  searcher->template quiescenceValue<P>(alpha, beta);
+      }
+    };
+  }
+}
+
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+bool osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+isReasonableMove(Move move, int pawn_sacrifice)
+{
+  const Player turn = state().getTurn();
+  assert(move.player() == turn);
+  const int alpha = base_t::winThreshold(alt(turn));
+  const int beta  = base_t::winThreshold(turn);
+  const int current = (turn == BLACK) 
+    ? quiescenceValue<BLACK>(alpha, beta)
+    : quiescenceValue<WHITE>(alpha, beta);
+  const int pawn_value = Eval::captureValue(newPtypeO(turn, PAWN));
+  
+  const HashKey new_hash = currentHash().newHashWithMove(move);
+  int result;
+  SimpleHashRecord *record = 0;
+  if (turn == BLACK)
+  {
+    NextQuiescenceFramework<WHITE,SearchFramework> helper = {this, beta, alpha};
+    doUndoMoveOrPass<BLACK>(new_hash, move, &record, helper);
+    result = helper.result;
+  }
+  else
+  {
+    NextQuiescenceFramework<BLACK,SearchFramework> helper = {this, beta, alpha};
+    doUndoMoveOrPass<WHITE>(new_hash, move, &record, helper);
+    result = helper.result;
+  }
+  return eval::betterThan(turn, result, current - pawn_value);
+}
+
 /* ------------------------------------------------------------------------- */
 
 #endif /* _SEARCH_FRAMEWORK_TCC */

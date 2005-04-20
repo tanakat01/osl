@@ -46,6 +46,13 @@ setInitialGuess()
 }
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+bool osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+isReasonableMove(Move move, int pawn_sacrifice)
+{
+  return memory_tester.isReasonableMove(move, pawn_sacrifice);
+}
+
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 const osl::misc::AlarmSwitch 
 osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 alarmSwitch()

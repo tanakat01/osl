@@ -83,6 +83,13 @@ SearchPlayer::searchWithSecondsForThisMove(const GameState& state, Searcher& sea
   return best_move;
 }
 
+template <class Searcher>
+bool osl::game_playing::
+SearchPlayer::isReasonableMove(Searcher& searcher, Move move, int pawn_sacrifice)
+{
+  return searcher.isReasonableMove(move, pawn_sacrifice);
+}
+
 #endif /* GAMEPLAYING_SEARCHPLAYER_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++

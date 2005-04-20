@@ -64,6 +64,8 @@ namespace osl
       void setUpTable(const GameState&, int draw);
       template <class Searcher>
       const Move searchWithSecondsForThisMove(const GameState&, Searcher&, int);
+      template <class Searcher>
+      bool isReasonableMove(Searcher&, Move move, int pawn_sacrifice);
     public:
       virtual const Move searchWithSecondsForThisMove(const GameState&, int)=0;
       const Move opponentBestMove(const GameState&);

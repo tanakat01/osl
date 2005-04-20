@@ -17,6 +17,8 @@ namespace osl
       virtual void pushMove(Move m)=0;
       virtual void popMove()=0;
       virtual void stopSearchNow()=0;
+      virtual bool isReasonableMove(const GameState&,
+				    Move move, int pawn_sacrifice);
       /**
        * @param seconds 残り持ち時間
        */

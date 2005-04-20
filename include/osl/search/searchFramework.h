@@ -85,6 +85,11 @@ namespace osl
       int quiescenceValue(const Policy&);
       template<Player P>
       int quiescenceValue(int alpha, int beta);
+      /**
+       * move が静止探索の観点から問題ない指手かどうかを検証.
+       * @param pawn_sacrifice この枚数の歩損までは許す
+       */
+      bool isReasonableMove(Move move, int pawn_sacrifice);
       // private:
       /**
        * (private)指手を作って評価する

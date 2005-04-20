@@ -11,6 +11,12 @@ ComputerPlayer::~ComputerPlayer()
 {
 }
 
+bool osl::game_playing::
+ComputerPlayer::isReasonableMove(const GameState&, Move, int)
+{
+  return true;
+}
+
 /* ------------------------------------------------------------------------- */
 
 osl::game_playing::
@@ -78,8 +84,6 @@ void osl::game_playing::
 RandomPlayer::stopSearchNow()
 {
 }
-
-/* ------------------------------------------------------------------------- */
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

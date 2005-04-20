@@ -18,7 +18,6 @@ namespace osl
 			SimpleHashTable,CountRecorder,RealizationProbability>;
     template class MTDF<eval::EachPlayerAttackDefense,StandardMoveGenerator,
 			SimpleHashTable,CountRecorder,RealizationProbability>;
-
   }
 }
 

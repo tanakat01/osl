@@ -18,6 +18,7 @@ namespace osl
       PlainMtdfPlayer();
       ~PlainMtdfPlayer();
       const Move searchWithSecondsForThisMove(const GameState&, int seconds);
+      bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
     };
 
     /**
@@ -29,6 +30,7 @@ namespace osl
       ProgressMtdfPlayer();
       ~ProgressMtdfPlayer();
       const Move searchWithSecondsForThisMove(const GameState&, int seconds);
+      bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
     };
 
     /**
@@ -40,6 +42,7 @@ namespace osl
       EachPlayerProgressMtdfPlayer();
       ~EachPlayerProgressMtdfPlayer();
       const Move searchWithSecondsForThisMove(const GameState&, int seconds);
+      bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
     };
   } // namespace game_playing
 } // namespace osl
