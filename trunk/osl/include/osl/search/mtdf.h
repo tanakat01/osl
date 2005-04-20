@@ -64,6 +64,8 @@ namespace osl
       /** threshold の初期値を推定 */
       void setInitialGuess();
 
+      bool isReasonableMove(Move move, int pawn_sacrifice=1);
+
       // 探索の入り口
       /** last_move を活用したい時はあらかじめ history にいれておく */
       void setHistory(const MoveStack& history)

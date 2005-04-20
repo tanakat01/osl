@@ -50,6 +50,7 @@ namespace osl
       static void doUndoMove(State& state, Move move, Func &f)
       {
 	assert(move.isValid());
+	assert(state.isAlmostValidMove(move));
 	assert(P == move.player());
 	Position from=move.from();
 	Position to=move.to();

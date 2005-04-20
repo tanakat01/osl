@@ -33,6 +33,16 @@ PlainMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
   return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
 }
 
+bool osl::game_playing::
+PlainMtdfPlayer::isReasonableMove(const GameState& state,
+				  Move move, int pawn_sacrifice)
+{
+  typedef MTDF<PieceEval,StandardMoveGenerator,
+    SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
+  mtdf_t searcher(state.state(), *checkmate_ptr, *table_ptr, *recorder_ptr);  
+  return SearchPlayer::isReasonableMove(searcher, move, pawn_sacrifice);
+}
+
 /* ------------------------------------------------------------------------- */
 
 osl::game_playing::
@@ -58,6 +68,16 @@ ProgressMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int second
   return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
 }
 
+bool osl::game_playing::
+ProgressMtdfPlayer::isReasonableMove(const GameState& state,
+				     Move move, int pawn_sacrifice)
+{
+  typedef MTDF<PieceEval,StandardMoveGenerator,
+    SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
+  mtdf_t searcher(state.state(), *checkmate_ptr, *table_ptr, *recorder_ptr);  
+  return SearchPlayer::isReasonableMove(searcher, move, pawn_sacrifice);
+}
+
 /* ------------------------------------------------------------------------- */
 
 osl::game_playing::
@@ -81,6 +101,16 @@ EachPlayerProgressMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, 
 
   mtdf_t searcher(gs.state(), *checkmate_ptr, *table_ptr, *recorder_ptr);
   return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
+}
+
+bool osl::game_playing::
+EachPlayerProgressMtdfPlayer::isReasonableMove(const GameState& state,
+					       Move move, int pawn_sacrifice)
+{
+  typedef MTDF<PieceEval,StandardMoveGenerator,
+    SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
+  mtdf_t searcher(state.state(), *checkmate_ptr, *table_ptr, *recorder_ptr);  
+  return SearchPlayer::isReasonableMove(searcher, move, pawn_sacrifice);
 }
 
 
