@@ -39,9 +39,7 @@ BookPlayer::selectBestMove(const GameState& state, int seconds)
     if (best_move.isNormal()
 	&& (! state.isIllegal(best_move)))
     {
-      if ((state.moveHistory().size() < 10)
-	  || searcher->isReasonableMove(state, best_move, 2))
-	return best_move;
+      return best_move;
     }
   }
   return searcher->selectBestMove(state, seconds);
