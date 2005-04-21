@@ -11,6 +11,7 @@
 #include "osl/checkmate/proofPieces.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/apply_move/applyMoveWithPath.h"
+#include "osl/effect_util/effectUtil.h"
 
 
 // 不変条件: (! record->needMoveGeneration()) の時は手生成が終了していること
@@ -165,7 +166,8 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
   if (record->needMoveGeneration())
   {
     Move check_move;
-    if (ImmediateCheckmate::hasCheckmateDrop<P>(*state, check_move))
+    if ((! EffectUtil::isKingInCheck(P, *state))
+	&& ImmediateCheckmate::hasCheckmateDrop<P>(*state, check_move))
     {
       CheckMove best_move(check_move);
       record->moves.push_back(best_move);

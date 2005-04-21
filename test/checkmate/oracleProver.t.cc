@@ -665,6 +665,14 @@ void OracleProverTest::testCheck()
     const bool result = prover.proofWin(h2, path, oracle, best_move);
     CPPUNIT_ASSERT_EQUAL(false, result);
   }
+  // 王手でも詰まない
+  {
+    HashEffectState h2 = e_state;
+    ApplyMoveOfTurn::doMove(h2, Move(Position(9,3),PAWN,WHITE));
+    ApplyMoveOfTurn::doMove(h2, Move(Position(4,1),GOLD,BLACK));
+    const bool result = prover.proofWin(h2, path, oracle, best_move);
+    CPPUNIT_ASSERT_EQUAL(false, result);
+  }
 }
 
 void OracleProverTest::testPawnCheckmate()
