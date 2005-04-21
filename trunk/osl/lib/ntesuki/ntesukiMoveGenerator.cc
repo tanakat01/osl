@@ -15,6 +15,7 @@
 #include "osl/move_generator/openKingRoad.h"
 #include "osl/move_generator/dropAroundKing8.h"
 #include "osl/move_generator/captureEffectToAroundKing8.h"
+#include "osl/move_generator/addEffect8Defense.h"
 #include "osl/move_classifier/check.h"
 #include "osl/move_action/store.h"
 #include <iostream>
@@ -299,9 +300,9 @@ namespace osl
      * -- 玉のまわり 8近傍に駒を打つ
      * -- 玉の逃げ道を空ける     
      * -- 玉のまわり8近傍に利きをつけている駒(25近傍の駒?)を取る
+     * -- 玉のまわり 8近傍に(守りの)利きをつけるによる defense
      * - 未実装
      * -- 玉のまわり 8近傍の駒を取る
-     * -- 玉のまわり 8近傍に(守りの)利きをつけるによる defense
      * -- 最後に動かした大駒から八近傍へ利きがある場合、
      *    その利きの途中のマスで、自分が利きがあるところに駒を打つ
      * - 相手からの反撃のうち
@@ -338,7 +339,6 @@ namespace osl
 		 store_candidates);
       move_generator::CaptureEffectToAroundKing8<P>::
 	generate(state, store_candidates);
-	
       //these are non drop moves that could be 'non safe moves'
       using namespace osl::move_classifier;
       for (unsigned int i = 0; i < move_candidates.size(); ++i)
@@ -351,8 +351,10 @@ namespace osl
 	}
       }
 
-      //drop moves that are always safe
       move_action::Store store(moves);
+      move_generator::AddEffect8Defense<P>::
+	generate(state, store);
+      //drop moves that are always safe
       move_generator::DropAroundKing8<P>::
 	generate(static_cast<const SimpleState &>(state), store);
 
