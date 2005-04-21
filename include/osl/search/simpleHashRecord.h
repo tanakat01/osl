@@ -39,10 +39,11 @@ namespace osl
       /** 取り合いで使うデータ */
       QuiescenceRecord qrecord;
       ThreatmateState threatmate;
+      bool is_king_in_check;
 
       SimpleHashRecord() 
 	: upper_limit(-1), lower_limit(-1), checkmate_nodes(0), 
-	  threatmate_nodes(0), limit_of_moves(-1)
+	  threatmate_nodes(0), limit_of_moves(-1), is_king_in_check(false)
       {
       }
       /**

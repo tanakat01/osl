@@ -20,6 +20,7 @@
 #include "osl/container/moveLogProbSet.h"
 #include "osl/container/moveLogProbVector.h"
 #include "osl/effect_util/effectUtil.h"
+#include "osl/effect_util/additionalEffect.h"
 #include <iostream>
 
 #define search_assert(x, m) assert((x) || abort(m))
@@ -122,6 +123,24 @@ searchWithMove(const SearchMove& search_move, Helper& helper)
       return base_t::winByLoop(alt(P));
     if (has_dominance == DominanceCheck::WIN)
       return base_t::winByLoop(P);
+    // 連続王手駒捨て
+    if (move.capturePtype() == PTYPE_EMPTY)
+    {
+      const int sacrifice_count = countSacrificeCheck2(curDepth());
+      if (sacrifice_count == 2)
+      {
+	// 3回目は指さない
+	const Position to = move.to();
+	int offence = state().countEffect(P, to) + (move.isDrop() ? 1 : 0);
+	const int deffense = state().hasEffectBy(alt(P), to); // max1
+	if (offence <= deffense)
+	  offence += AdditionalEffect::count2(state(), to, P);
+	if (offence <= deffense)
+	{
+	  return base_t::winByLoop(alt(P));
+	}
+      }
+    }
   }
 
   // 探索
@@ -246,6 +265,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   }
   const SimpleHashRecord *parent = record_stack.lastRecord(1);
   SearchMove best_move_in_table;
+  record->is_king_in_check = EffectUtil::isKingInCheck(P, state());
   // テーブルにある値を調べる
   if (record_memorize)
   {
@@ -254,7 +274,8 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     if (hit == LOWER_HIT)
       return max_val;
     Move checkmate_move=Move::INVALID();
-    if (record->checkmateNodesLeft(1)
+    if ((!record->is_king_in_check)
+	&& record->checkmateNodesLeft(1)
 	&& (checkmate::ImmediateCheckmate::hasCheckmateDrop<P>
 	    (state(), checkmate_move)))
     {
@@ -291,7 +312,6 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   }
 
   search_assert(policy.window().isConsistent(P), lastMove());
-  const bool is_king_in_check = EffectUtil::isKingInCheck(P, state());
   /** 詰将棋に渡す深さ root の下だけ大きめに．あまり深い時はoracle だけ */
   int checkmate_limit = 1;
   best_move = SearchMove();	// invalidate
@@ -334,7 +354,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     quiescenceValue<P>(base_t::winThreshold(alt(P)), base_t::winThreshold(P));
   }
   // killer move を試す
-  if ((! is_king_in_check)	// TODO: はずす
+  if ((! record->is_king_in_check)	// TODO: はずす
       && (curLimit() >= Probabilities_t::KillerMove))
   {
     // killer move
@@ -421,7 +441,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   }
 checkmate_done:
   // 詰めろを考える
-  if ((! is_king_in_check)
+  if ((! record->is_king_in_check)
       && (! (record && record->threatmate.isThreatmate()))
       && tryThreatmate())
   {

@@ -298,6 +298,11 @@ namespace osl
       }
       void addLimit(int limit) { cur_limit += limit; assert(cur_limit >= 0); }
       void subLimit(int limit) { cur_limit -= limit; }
+
+      /** 王手の捨て駒の連続を2ループまで数える 
+       * @param history_max これ以上を逆上らない
+       */
+      int countSacrificeCheck2(int history_max) const;
       /** debug 用途 */
       void checkPointSearchAllMoves();
     };

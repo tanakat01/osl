@@ -624,13 +624,12 @@ searchMain(QuiescenceRecord *record,
     }
     return cur_val;
   }
+  assert(! is_king_in_check);
   if (checkmate::ImmediateCheckmate::hasCheckmateDrop<P>(state.state()))
   {
     // recordに記録するbest_moveがないけど大丈夫かな．．．
     return base_t::winByCheckmate(P);
   }
-
-  assert(! is_king_in_check);
   if (depth() <= 0)
   {
     const int base = takeBackValue<P>(alpha, beta, ev, last_move);
