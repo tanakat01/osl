@@ -5,6 +5,7 @@
 #include "osl/game_playing/openingBookTracer.h"
 #include "osl/move_generator/legalMoves.h"
 #include "osl/container/moveVector.h"
+#include "osl/misc/random.h"
 
 osl::game_playing::
 ComputerPlayer::~ComputerPlayer()
@@ -71,7 +72,7 @@ RandomPlayer::selectBestMove(const GameState& state, int)
   move_generator::LegalMoves::generate(state.state(), moves);
   if (moves.empty())
     return Move::INVALID();
-  return moves[random() % moves.size()];
+  return moves[time_seeded_random() % moves.size()];
 }
 
 const osl::Move osl::game_playing::

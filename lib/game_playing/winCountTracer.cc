@@ -68,9 +68,9 @@ WinCountTracer::selectMove() const
     Move move=moves[index].getMove();
     const int curIndex = moves[index].getStateIndex();
     const int winNum = (book.getWinCount(curIndex)
-			+ (randomness ? (random() % randomness) : 0));
+			+ (randomness ? (time_seeded_random() % randomness) : 0));
     const int loseNum = (book.getLoseCount(curIndex)
-			+ (randomness ? (random() % randomness) : 0));
+			+ (randomness ? (time_seeded_random() % randomness) : 0));
     if (verbose)
       std::cerr << move << "," << winNum << "/" << loseNum << std::endl;
     if (turn == BLACK) 

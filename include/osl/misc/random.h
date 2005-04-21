@@ -5,6 +5,7 @@ namespace osl
   namespace misc
   {
     unsigned int random();
+    unsigned int time_seeded_random();
     template<typename T>
     struct Random;
     template<>
@@ -22,6 +23,7 @@ namespace osl
     };
   } // namespace misc
   using osl::misc::random;
+  using osl::misc::time_seeded_random;
 } // namespace osl
 #endif /* _RANDOM_H */
 // ;;; Local Variables:
