@@ -3,6 +3,7 @@
 #include "osl/game_playing/bookPlayer.h"
 #include "osl/game_playing/gameState.h"
 #include "osl/game_playing/openingBookTracer.h"
+#include "osl/container/moveStack.h"
 
 osl::game_playing::
 BookPlayer::
@@ -36,9 +37,12 @@ BookPlayer::selectBestMove(const GameState& state, int seconds)
   {
     const Move best_move = book->selectMove();
     if (best_move.isNormal()
-	&& (! state.isIllegal(best_move))
-	&& searcher->isReasonableMove(state, best_move, 1))
-      return best_move;
+	&& (! state.isIllegal(best_move)))
+    {
+      if ((state.moveHistory().size() < 10)
+	  || searcher->isReasonableMove(state, best_move, 1))
+	return best_move;
+    }
   }
   return searcher->selectBestMove(state, seconds);
 }
