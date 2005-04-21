@@ -20,12 +20,11 @@
 #include "osl/checkmate/pawnCheckmateMoves.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/apply_move/applyMoveWithPath.h"
+#include "osl/effect_util/effectUtil.h"
 #ifdef CHECKMATE_DEBUG
 #  include "osl/stat/ratio.h"
 #endif
 #include <algorithm>
-#include <iostream>
-
 
 /** 証明のシミュレーションを有効に */
 #define PROOF_SIMULATION
@@ -150,7 +149,8 @@ setUpAttackNode(CheckHashRecord *record)
   check_assert(! state->hasEffectBy(P,opKingPosition)); // 逃げる手になっていなかった
 #endif  
   Move check_move;
-  if (ImmediateCheckmate::hasCheckmateDrop<P>(*state, check_move))
+  if ((! EffectUtil::isKingInCheck(P, *state))
+      && ImmediateCheckmate::hasCheckmateDrop<P>(*state, check_move))
   {
     CheckMove best_move(check_move);
     record->moves.push_back(best_move);

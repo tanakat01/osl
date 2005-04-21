@@ -18,6 +18,7 @@ class DualCheckmateSearcherTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testDistance);
   CPPUNIT_TEST(testInfty);
   CPPUNIT_TEST(testInfty2);
+  CPPUNIT_TEST(testNoCheckmate);
   CPPUNIT_TEST(testPawnCheckmate);
   CPPUNIT_TEST_SUITE_END();
 public:
@@ -25,6 +26,7 @@ public:
   void testCheck();
   void testInfty();
   void testInfty2();
+  void testNoCheckmate();
   void testPawnCheckmate();
 };
 CPPUNIT_TEST_SUITE_REGISTRATION(DualCheckmateSearcherTest);
@@ -33,6 +35,33 @@ using namespace osl;
 using namespace osl::checkmate;
 extern bool isShortTest;
 const size_t limit = 400000;
+
+void DualCheckmateSearcherTest::testNoCheckmate()
+{
+  {
+    HashEffectState state(CsaString(
+			   "P1 *  *  *  * -OU *  *  *  * \n"
+			   "P2 *  *  *  *  * +GI *  *  * \n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6-HI-HI-KA-KA *  *  *  * +KY\n"
+			   "P7-FU-GI * +GI *  *  *  * +KY\n"
+			   "P8 * -FU *  *  *  *  *  * +KY\n"
+			   "P9+OU * +FU+FU+FU+FU+FU * +KY\n"
+			   "P+00KI00KI00GI00FU00FU00FU00FU00FU00FU00FU00FU00FU00FU00FU\n"
+			   "P-00KI00KI00KE00KE00KE00KE\n"
+			   "-\n").getInitialState());
+    // 98金の一手詰ではあるけど
+    DualCheckmateSearcher<> checker(limit);
+    Move check_move = Move::INVALID();
+    const PathEncoding path(WHITE, 3);
+    AttackOracleAges oracle_age;
+    const bool win = checker.isWinningState<WHITE>
+      (10, state, state.getHash(), path, check_move, oracle_age);
+    CPPUNIT_ASSERT_EQUAL(false, win);
+  }
+}
 
 void DualCheckmateSearcherTest::testDistance()
 {

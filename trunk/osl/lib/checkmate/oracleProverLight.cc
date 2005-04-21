@@ -74,7 +74,8 @@ proofWin(state_t& state, ProofOracleAttack<Attacker> oracle, Move& best_move)
   check_assert(oracle.isValid());
   check_assert(state.getTurn() == Attacker);
   this->state = &state;
-  if (ImmediateCheckmate::hasCheckmateDrop<Attacker>(state, best_move))
+  if ((! EffectUtil::isKingInCheck(Attacker, state))
+      && ImmediateCheckmate::hasCheckmateDrop<Attacker>(state, best_move))
     return true;
 
   const ProofDisproof result = attack(oracle);
@@ -108,7 +109,8 @@ attack(ProofOracleAttack<Attacker> oracle)
   ++node_count;
   check_assert(oracle.isValid());
   check_assert(state->getTurn() == Attacker);
-  if (ImmediateCheckmate::hasCheckmateDrop<Attacker>(*state))
+  if ((! EffectUtil::isKingInCheck(Attacker, *state))
+      && ImmediateCheckmate::hasCheckmateDrop<Attacker>(*state))
     return ProofDisproof::Checkmate();
 
   ProofOracleDefense<Attacker> new_oracle = oracle.expandOracle();
@@ -141,7 +143,7 @@ defense(ProofOracleDefense<Attacker> oracle)
 
   const bool illegal = EffectUtil::isKingInCheck(Attacker, *state);
   if (illegal)
-    return ProofDisproof::Unknown();
+    return ProofDisproof::NoCheckmate();
   const bool check = EffectUtil::isKingInCheck(Defense, *state);
   if (! check)
     return ProofDisproof::NoCheckmate();
