@@ -62,7 +62,7 @@ WeightTracer::selectMove() const
   int maxIndex = -1;
   vector<record::opening::WMove> moves = book.getMoves(state_index);
   
-  int random_value = random() % 10001;
+  int random_value = time_seeded_random() % 10001;
   int weight = 0;
 
   if (verbose)
