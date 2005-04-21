@@ -12,7 +12,8 @@ SimpleHashRecord::dump(std::ostream& os) const
 	    << " " << best_move.getLogProb()
 	    << " " << best_move.record << "\t";
   os << "limit: l " << lower_limit << " u " << upper_limit << "\n";
-  os << "threatmate " << threatmate << "\n";
+  os << "in_check " << is_king_in_check 
+     << ", threatmate " << threatmate << "\n";
   os << "checkmate read " << checkmate_nodes << "\t"
      << "threatmate read " << threatmate_nodes << "\n";
   os << "tried oracle " << qrecord.attack_oracle.proof 

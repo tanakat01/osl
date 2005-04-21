@@ -11,7 +11,6 @@
 #include "osl/move_generator/safeDropMajorPiece.h"
 #include "osl/move_generator/addEffect8.h"
 #include "osl/move_action/store.h"
-#include "osl/effect_util/additionalEffect.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/state/numEffectState.h"
 

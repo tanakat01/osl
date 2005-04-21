@@ -6,6 +6,7 @@
 #include "osl/search/quiescenceGenerator.h"
 #include "osl/effect_util/unblockableEffect.h"
 #include "osl/effect_util/sendOffPosition.h"
+#include "osl/effect_util/additionalEffect.h"
 #include "osl/move_generator/attackToPinned.h"
 #include "osl/neighboring8.h"
 

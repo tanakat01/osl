@@ -2,6 +2,7 @@
  */
 #include "osl/search/searchState.h"
 #include "osl/search/simpleHashRecord.h"
+#include "osl/search/sacrificeCheck.h"
 #include "osl/record/csa.h"
 #include "osl/misc/realTime.h"
 #include <iostream>
@@ -108,6 +109,12 @@ SearchState::setState(const NumEffectState& s, SimpleHashRecord **parent_record)
 {
   SearchStateCore::setState(s, parent_record);
   root_limit = cur_limit = 0;
+}
+
+int osl::search::
+SearchState::countSacrificeCheck2(int history_max) const
+{
+  return SacrificeCheck::count2(record_stack, history(), history_max);
 }
 
 bool osl::search::
