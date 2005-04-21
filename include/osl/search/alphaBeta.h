@@ -69,14 +69,18 @@ namespace osl
 	return AlphaBetaWindow(base_t::winThreshold(alt(P)), 
 			       base_t::winThreshold(P));
       }
-      int alphaBetaSearch(MoveLogProb& best_move, int limit)
+      int alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move, int limit)
       {
 	const Player P = base_t::state().getTurn();
-	AlphaBetaWindow full_window = fullWindow(P);
 	if (P == BLACK)
-	  return alphaBetaSearch<BLACK>(full_window, best_move, limit);
+	  return alphaBetaSearch<BLACK>(window, best_move, limit);
 	else
-	  return alphaBetaSearch<WHITE>(full_window, best_move, limit);
+	  return alphaBetaSearch<WHITE>(window, best_move, limit);
+      }
+      int alphaBetaSearch(MoveLogProb& best_move, int limit)
+      {
+	AlphaBetaWindow full_window = fullWindow(base_t::state().getTurn());
+	return alphaBetaSearch(full_window, best_move, limit);
       }
     
       /**
