@@ -287,10 +287,12 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
 	if (depthFromRoot() == 0)
 	{
 	  result = base_t::winByFoul(alt(P));
-	  return false;
 	}
-	// 勝に近いはず
-	result = ev.value() + base_t::threatmatePenalty(alt(P));
+	else
+	{
+	  // 勝に近いはず
+	  result = ev.value() + base_t::threatmatePenalty(alt(P));
+	}
       }
     }
     if (EvalTraits<P>::betterThan(result, cur_val))
