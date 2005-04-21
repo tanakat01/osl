@@ -393,7 +393,8 @@ void QuiescenceGeneratorTest::testAttackMajorPiece()
 			   "-\n").getInitialState());
     MoveVector moves;
     QuiescenceGenerator<WHITE>::attackMajorPiece(state, moves);
-    CPPUNIT_ASSERT_EQUAL((size_t)5, moves.size());
+    CPPUNIT_ASSERT_EQUAL((size_t)6, moves.size());
+// Drop(-,PAWN,Position(36)) これを作るかどうかは微妙
 // Drop(-,PAWN,Position(37))
 // Drop(-,SILVER,Position(27))
 // Drop(-,SILVER,Position(49))
