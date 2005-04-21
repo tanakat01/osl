@@ -578,7 +578,11 @@ quiescenceValue(int alpha, int beta)
   Move last_move = lastMove();
   if (last_move.isInvalid())
     last_move = Move::PASS(alt(P));
+#ifdef QSEARCH_PROBCUT
+  const int result = qs.template searchProbCut<P>(alpha, beta, eval, last_move);
+#else
   const int result = qs.template search<P>(alpha, beta, eval, last_move);
+#endif
   base_t::recorder.addQuiescenceCount(qs.nodeCount());
   return result;
 }

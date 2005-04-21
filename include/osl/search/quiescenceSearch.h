@@ -135,6 +135,8 @@ namespace osl
 	else
 	  return search<WHITE>(alpha, beta, ev, last_move, depth);
       }
+      template <Player P>
+      int searchProbCut(int alpha, int beta, eval_t ev, Move last_move);
 
       template <Player P>
       int searchInternal(int alpha, int beta, eval_t ev, Move last_move);

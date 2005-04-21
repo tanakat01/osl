@@ -145,6 +145,29 @@ namespace osl
 
 
 template <class EvalT>
+template <osl::Player P> 
+int osl::search::QuiescenceSearch<EvalT>::
+searchProbCut(int alpha, int beta, eval_t ev, Move last_move)
+{
+  max_depth = QSearchTraits::MaxDepth/2;
+  const int pawn_value2 = EvalT::captureValue(newPtypeO(alt(P),PAWN));
+  const int margin = pawn_value2/2;
+  const int alpha4 = EvalTraits<P>::max(alpha-margin, 
+					base_t::winThreshold(alt(P)));
+  assert(EvalTraits<P>::notLessThan(alpha, alpha4));
+  const int beta4  = EvalTraits<P>::min(beta +margin,
+					base_t::winThreshold(P));
+  assert(EvalTraits<P>::notLessThan(beta4, beta));
+  const int val4 = searchInternal<P>(alpha4, beta4, ev, last_move);
+  if (EvalTraits<P>::betterThan(val4, beta4))
+    return val4 - (beta4-beta);
+  if (EvalTraits<P>::betterThan(alpha4, val4))
+    return val4 - (alpha4-alpha);
+  max_depth = QSearchTraits::MaxDepth;
+  return searchInternal<P>(alpha, beta, ev, last_move);
+}
+
+template <class EvalT>
 template <osl::Player P, osl::Ptype PTYPE> 
 inline
 bool osl::search::QuiescenceSearch<EvalT>::
