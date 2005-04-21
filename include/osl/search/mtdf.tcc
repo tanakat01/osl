@@ -4,6 +4,8 @@
 #include "osl/search/searchMoveVector.h"
 #include "osl/search/shouldPromoteCut.h"
 #include "osl/category/categoryListUtil.h"
+#include "osl/move_classifier/pawnDropCheckmate.h"
+#include "osl/move_classifier/moveAdaptor.h"
 #include "osl/record/csa.h"
 #include <stdexcept>
 #include <iostream>
@@ -328,6 +330,10 @@ computeBestMoveOfPlayer(int limit)
   SearchMoveVector all_moves;
   for (SearchMoveSet::iterator p=move_set.begin(); p!=move_set.end(); ++p)
   {
+    if (move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
+      ::isMember(memory_tester.state(), p->getMove()))
+      continue; // 打歩詰
+
     if (higher_moves.empty() 	// 重複させない
 	|| (p->getMove() != higher_moves.begin()->second->getMove()))
     {

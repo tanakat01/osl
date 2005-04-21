@@ -17,6 +17,7 @@
 #include "osl/move_order/captureSort.h"
 #include "osl/move_classifier/check.h"
 #include "osl/move_classifier/moveAdaptor.h"
+#include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/effect_util/unblockableEffect.h"
 
 #include "osl/stat/ratio.h"
@@ -277,6 +278,20 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
       helper_t helper(result, this, alpha, beta, new_ev, move);
       SimpleHashRecord *dummy=0;	// TODO: 有効活用
       state.doUndoMoveOrPass<P,helper_t>(new_hash, move, &dummy, helper);
+
+      // root だけ打歩詰を厳密に
+      if (base_t::isWinValue(P, result) && (! move.isPass())
+	  && move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
+	  ::isMember(state.state(), move))
+      {
+	if (depthFromRoot() == 0)
+	{
+	  result = base_t::winByFoul(alt(P));
+	  return false;
+	}
+	// 勝に近いはず
+	result = ev.value() + base_t::threatmatePenalty(alt(P));
+      }
     }
     if (EvalTraits<P>::betterThan(result, cur_val))
     {
