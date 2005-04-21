@@ -21,8 +21,6 @@ SearchPlayer::SearchPlayer()
     table_record_limit(-5), initial_limit(600), deepening_step(200),
     total_checkmate_limit(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT),
     verbose(false), 
-    table_ptr(new SimpleHashTable(table_size, table_record_limit, verbose)),
-    checkmate_ptr(new CheckmateSearcher(total_checkmate_limit/4)),
     recorder_ptr(new SearchRecorder("/dev/null")),
     bigram_ptr(new search::BigramKillerMove()),
     stop_flag(0)

@@ -28,19 +28,19 @@ PlainAlphaBetaPlayer::searchWithSecondsForThisMove(const GameState& gs, int seco
     SimpleHashTable,CountRecorder,RealizationProbability> searcher_t;
 
   setUpTable(gs, 0);
-
   searcher_t searcher(gs.state(), *checkmate_ptr, table_ptr.get(), 
 		      *recorder_ptr);  
   return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
 }
 
 bool osl::game_playing::
-PlainAlphaBetaPlayer::isReasonableMove(const GameState& state,
+PlainAlphaBetaPlayer::isReasonableMove(const GameState& gs,
 				       Move move, int pawn_sacrifice)
 {
   typedef AlphaBeta<PieceEval,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
-  mtdf_t searcher(state.state(), *checkmate_ptr, table_ptr.get(), *recorder_ptr);  
+  setUpTable(gs, 0);
+  mtdf_t searcher(gs.state(), *checkmate_ptr, table_ptr.get(), *recorder_ptr);  
   return SearchPlayer::isReasonableMove(searcher, move, pawn_sacrifice);
 }
 
@@ -62,19 +62,19 @@ ProgressAlphaBetaPlayer::searchWithSecondsForThisMove(const GameState& gs, int s
     SimpleHashTable,CountRecorder,RealizationProbability> searcher_t;
 
   setUpTable(gs, 0);
-
   searcher_t searcher(gs.state(), *checkmate_ptr, table_ptr.get(), 
 		      *recorder_ptr);  
   return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
 }
 
 bool osl::game_playing::
-ProgressAlphaBetaPlayer::isReasonableMove(const GameState& state,
+ProgressAlphaBetaPlayer::isReasonableMove(const GameState& gs,
 					  Move move, int pawn_sacrifice)
 {
   typedef AlphaBeta<PieceEval,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
-  mtdf_t searcher(state.state(), *checkmate_ptr, table_ptr.get(), *recorder_ptr);  
+  setUpTable(gs, 0);
+  mtdf_t searcher(gs.state(), *checkmate_ptr, table_ptr.get(), *recorder_ptr);  
   return SearchPlayer::isReasonableMove(searcher, move, pawn_sacrifice);
 }
 
@@ -97,19 +97,19 @@ EachPlayerProgressAlphaBetaPlayer::searchWithSecondsForThisMove(const GameState&
     SimpleHashTable,CountRecorder,RealizationProbability> searcher_t;
 
   setUpTable(gs, 0);
-
   searcher_t searcher(gs.state(), *checkmate_ptr, table_ptr.get(), 
 		      *recorder_ptr);  
   return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
 }
 
 bool osl::game_playing::
-EachPlayerProgressAlphaBetaPlayer::isReasonableMove(const GameState& state,
+EachPlayerProgressAlphaBetaPlayer::isReasonableMove(const GameState& gs,
 						    Move move, int pawn_sacrifice)
 {
   typedef AlphaBeta<PieceEval,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
-  mtdf_t searcher(state.state(), *checkmate_ptr, table_ptr.get(), *recorder_ptr);  
+  setUpTable(gs, 0);
+  mtdf_t searcher(gs.state(), *checkmate_ptr, table_ptr.get(), *recorder_ptr);  
   return SearchPlayer::isReasonableMove(searcher, move, pawn_sacrifice);
 }
 /* ------------------------------------------------------------------------- */
