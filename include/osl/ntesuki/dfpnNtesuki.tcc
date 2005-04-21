@@ -10,12 +10,16 @@ using namespace osl;
 using namespace osl::ntesuki;
 using namespace osl::move_classifier;
 
-#define NO_SIMULATION
+//#define NO_SIMULATION
 
 #ifndef NDEBUG
 #define RETURN \
   TRY_DFPN;\
   ntesuki_assert(table.isConsistent(key, state));\
+  if ((*record)[pass_left].proof() == 0)\
+    ntesuki_assert((*record)[pass_left].disproof() > ProofDisproof::DISPROOF_LIMIT);\
+  if ((*record)[pass_left].disproof() == 0)\
+    ntesuki_assert((*record)[pass_left].proof() > ProofDisproof::PROOF_LIMIT);\
   CATCH_DFPN; \
   return
 #else
