@@ -42,6 +42,15 @@ attackMajorPieceFirstSelection(const NumEffectState& state,
 	if (front_piece.ptypeO() == newPtypeO(alt(P),PAWN))
 	  continue;
       }
+      if (p->isDrop() && (p->ptype() == PAWN)
+	  && to.canPromote<P>())
+      {
+	// ø‚§Ï ‚
+	const Position back_position
+	  = to + DirectionPlayerTraits<D,P>::offset();
+	if (state.getPieceOnBoard(back_position).isEmpty())
+	  moves.push_back(Move(back_position, PAWN, P));
+      }
       const int ptype_value = eval::Ptype_Eval_Table.value(ptype);
       const bool is_large_piece
 	= (ptype_value > eval::PtypeEvalTraits<BISHOP>::val);
@@ -335,6 +344,15 @@ check(const NumEffectState& state, MoveVector& moves)
 	  continue;
 	}
       }
+    }
+    if (p->isDrop() && (p->ptype() == PAWN)
+	&& to.canPromote<P>())
+    {
+      // ø‚§Ï ‚
+      const Position back_position
+	= to + DirectionPlayerTraits<D,P>::offset();
+      if (state.getPieceOnBoard(back_position).isEmpty())
+	moves.push_back(Move(back_position, PAWN, P));
     }
     moves.push_back(*p);
   }
