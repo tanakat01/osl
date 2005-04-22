@@ -428,9 +428,7 @@ retryByLowerF(SimpleHashRecord *record, int limit,
 					   threshold);
     if (base_t::table->isVerbose())
       std::cerr << "low fail " << threshold << "\n";
-#ifndef NDEBUG
     const int old_threshold = threshold;
-#endif
     for (typename SearchMoveSorter<P>::const_iterator p=lower_moves.begin(); p!=lower_moves.end(); ++p)
       moves.push_back(p->second);
     lower_moves.clear();
@@ -441,7 +439,8 @@ retryByLowerF(SimpleHashRecord *record, int limit,
     moves.clear();
     threshold += Eval::captureValue(newPtypeO(P,PAWN))*4; // 歩8枚さらに下げる
     threshold = EvalTraits<P>::max(threshold, base_t::winThreshold(alt(P)));
-    assert(old_threshold != threshold);
+    if (old_threshold == threshold)
+      return Move::INVALID();
   }
 
   if (! higher_moves.empty())
