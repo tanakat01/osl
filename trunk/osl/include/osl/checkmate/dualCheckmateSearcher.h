@@ -247,9 +247,11 @@ namespace osl
 	    return false;
 	}
 #endif
+	const size_t node_count_before = searcher(P).totalNodeCount();
 	const ProofDisproof proof_disproof 
 	  = get(P).searcher.template hasCheckmateMove<P>
 	  (state, key, path, node_limit, best_move);
+	const size_t node_count_after = searcher(P).totalNodeCount();
 	if (proof_disproof.isCheckmateSuccess())
 	{
 	  assert(best_move.isValid());
@@ -270,7 +272,8 @@ namespace osl
 	{
 	  ++disproof_by_search;
 #ifdef USE_ORACLE
-	  if (node_limit > disproof_oracle_record_limit)
+	  if (static_cast<int>(node_count_after - node_count_before)
+	      > disproof_oracle_record_limit)
 	  {
 	    const CheckHashRecord *record 
 	      = get(P).searcher.getTable().find(key);
