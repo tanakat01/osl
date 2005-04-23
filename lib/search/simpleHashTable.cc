@@ -55,6 +55,50 @@ isVerbose() const
   return verbose;
 }
 
+osl::search::SimpleHashRecord* osl::search::SimpleHashTable::
+migrate(const HashKey& root, int depth, SimpleHashTable& out) const
+{
+  const SimpleHashRecord *original = find(root);
+  if (original == 0)
+    return 0;
+  SimpleHashRecord *copy 
+    = out.allocate(root, std::max(original->lowerLimit(), 
+				  original->upperLimit()));
+  if (! copy)
+    return 0;
+  copy->copyFrom(*original);
+  if (depth > 0)
+  {
+    for (SearchMoveSet::const_iterator p=copy->moves().begin();
+	 p!=copy->moves().end(); ++p)
+    {
+      const HashKey next = root.newHashWithMove(p->getMove());
+      p->record = migrate(next, depth - 1, out);
+    }
+  }
+  copy->fixBestMove();
+  return copy;
+}
+
+bool osl::search::SimpleHashTable::
+isConsistent() const
+{
+  for (Table::const_iterator p=table->begin(); p!=table->end(); ++p)
+  {
+    const HashKey& key = p->first;
+    const SimpleHashRecord& record = p->second;
+    for (SearchMoveSet::const_iterator q=record.moves().begin();
+	 q!=record.moves().end(); ++q)
+    {
+      if (q->record == 0)
+	continue;
+      const HashKey next = key.newHashWithMove(q->getMove());
+      if (q->record != find(next))
+	return false;
+    }
+  }
+  return true;
+}
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
