@@ -140,7 +140,6 @@ capture(const NumEffectState& state, Piece target, MoveVector& moves)
 
 template <osl::Player P> 
 template <osl::Ptype PTYPE, bool has_dont_capture> 
-inline
 void osl::search::QuiescenceGenerator<P>::
 capture(const NumEffectState& state, MoveVector& moves, Piece dont_capture)
 {
@@ -157,6 +156,34 @@ capture(const NumEffectState& state, MoveVector& moves, Piece dont_capture)
     generator_t generator = {&state, moves};
     state.template forEachOnBoard<PlayerTraits<P>::opponent,PTYPE,generator_t>
       (generator);
+  }
+  if (((PTYPE == KNIGHT) || (PTYPE == BISHOP))
+      && state.hasPieceOnStand<P,LANCE>())
+  {
+    // 歩で駒を取る手がある場合は，追加利きをつける
+
+    // NOTE: MoveVector はpush_backしてもiteratorをinvalidate
+    // しないという仕様に依存
+    MoveVector::const_iterator original_end = moves.end();
+    for (MoveVector::const_iterator p=moves.begin(); p!=original_end; ++p)
+    {
+      const Position from = p->from();
+      if ((p->oldPtype() == PAWN)
+	  && (state.hasEffectBy<PlayerTraits<P>::opponent>(p->to())))
+      {
+	Position back_position = from + DirectionPlayerTraits<D,P>::offset();
+	Piece target = state.getPieceAt(back_position);
+	while (target.isEmpty())
+	{
+	  if (state.hasEffectBy<PlayerTraits<P>::opponent>(back_position))
+	    break;
+	  moves.push_back(Move(back_position, LANCE, P));
+	  
+	  back_position = back_position + DirectionPlayerTraits<D,P>::offset();
+	  target = state.getPieceAt(back_position);
+	}     
+      }
+    }
   }
 }
 
