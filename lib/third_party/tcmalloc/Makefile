@@ -19,7 +19,7 @@ OTHERFLAGS =  -w1 -DNDEBUG
 endif
 else
 ## gcc
-WARNING_FLAGS += -Wall -Wwrite-strings -Werror
+WARNING_FLAGS += -Wall -Wwrite-strings
 #WARNING_FLAGS += -Wall -W -Werror
 # -W はまだ大量の警告が出る
 OTHERFLAGS = -pipe $(WARNING_FLAGS) $(DEBUGFLAGS) $(CPUOPTION)
@@ -42,8 +42,8 @@ all : update-headers
 	$(MAKE) libtcmalloc.a
 
 OBJS = 	\
-	internal_logging.cc  malloc_hook.cc   tcmalloc.cc \
-	malloc_extension.cc  system-alloc.cc
+	internal_logging.o  malloc_hook.o   tcmalloc.o \
+	malloc_extension.o  system-alloc.o stacktrace.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 DEPS = $(patsubst %.cc,.deps/%.cc.d,$(SRCS))
