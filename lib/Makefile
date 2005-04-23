@@ -141,13 +141,24 @@ GAME_PLAYING_OBJS = gameState.o computerPlayer.o csaLogger.o \
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 DEPS = $(patsubst %.cc,.deps/%.cc.d,$(SRCS))
+
+third_party/tcmalloc/tcmalloc.a:
+	$(MAKE) -C third_party/tcmalloc
+
+ifeq ($(USE_GPL_POOL_ALLOCATOR),1)
+TCMALLOC = 
+else
+TCMALLOC = third_party/tcmalloc/tcmalloc.a
+endif
+
+
 ifeq ($(USE_GCH),yes)
 HEADER_DEPS = $(patsubst %,.deps/%.d,$(HEADERS))
 endif
 
 -include $(DEPS) $(HEADER_DEPS)
 
-libosl.a : $(OBJS)
+libosl.a : $(OBJS) $(TCMALLOC)
 	-mkdir .objs
 	(cd .objs; for o in $(OBJS); do \
 	  target=`echo $$o|sed -e 's/\//-/g'`; \
