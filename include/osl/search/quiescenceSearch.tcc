@@ -859,6 +859,9 @@ searchMain(QuiescenceRecord *record,
     }
   }
   if ((depthFromRoot() < QSearchPrivateTraits::DropDepthFromRoot)
+      || ((depthFromRoot() < QSearchPrivateTraits::DropDepthFromRoot+2)
+	  && ((state.lastMove(2).capturePtype() == BISHOP)
+	      || (state.lastMove(2).capturePtype() == ROOK)))
       || QSearchUtil<has_record>::moreMoves(record))
   {
     if (! QSearchUtil<has_record>::isRecorded(record, QuiescenceFlags::DROP))
