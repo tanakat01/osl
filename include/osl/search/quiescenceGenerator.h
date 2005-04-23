@@ -10,6 +10,7 @@
 #include "osl/move_generator/promote.h"
 #include "osl/move_generator/safeDropMajorPiece.h"
 #include "osl/move_generator/addEffect8.h"
+#include "osl/move_generator/additionalLance.h"
 #include "osl/move_action/store.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/state/numEffectState.h"
@@ -140,6 +141,7 @@ capture(const NumEffectState& state, Piece target, MoveVector& moves)
 
 template <osl::Player P> 
 template <osl::Ptype PTYPE, bool has_dont_capture> 
+inline
 void osl::search::QuiescenceGenerator<P>::
 capture(const NumEffectState& state, MoveVector& moves, Piece dont_capture)
 {
@@ -171,17 +173,7 @@ capture(const NumEffectState& state, MoveVector& moves, Piece dont_capture)
       if ((p->oldPtype() == PAWN)
 	  && (state.hasEffectBy<PlayerTraits<P>::opponent>(p->to())))
       {
-	Position back_position = from + DirectionPlayerTraits<D,P>::offset();
-	Piece target = state.getPieceAt(back_position);
-	while (target.isEmpty())
-	{
-	  if (state.hasEffectBy<PlayerTraits<P>::opponent>(back_position))
-	    break;
-	  moves.push_back(Move(back_position, LANCE, P));
-	  
-	  back_position = back_position + DirectionPlayerTraits<D,P>::offset();
-	  target = state.getPieceAt(back_position);
-	}     
+	move_generator::AdditionalLance<P>::generate(state, from, moves);
       }
     }
   }

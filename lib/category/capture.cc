@@ -2,6 +2,7 @@
  */
 #include "osl/category/capture.h"
 #include "osl/move_generator/capture.h"
+#include "osl/move_generator/additionalLance.h"
 #include "osl/move_action/store.h"
 #include "osl/state/simpleState.tcc"
 #include <string>
@@ -21,6 +22,7 @@ template <osl::Ptype PTYPE>
 void osl::category::Capture<PTYPE>::
 generate(const CategoryEnv& env, MoveVector& out)
 {
+  const Player turn = env.state->getTurn();
   move_action::Store a(out);
   for (int i=PtypeTraits<PTYPE>::indexMin; 
        i < PtypeTraits<PTYPE>::indexLimit; i++)
@@ -29,7 +31,28 @@ generate(const CategoryEnv& env, MoveVector& out)
     if (target.owner() == alt(env.state->getTurn()))
     {
       move_generator::GenerateCapture::generate
-	(env.state->getTurn(), *env.state, target.position(), a);
+	(turn, *env.state, target.position(), a);
+    }
+  }
+
+  if (env.state->hasPieceOnStand(turn,LANCE))
+  {
+    // 歩で駒を取る手がある場合は，追加利きをつける
+
+    // NOTE: MoveVector はpush_backしてもiteratorをinvalidate
+    // しないという仕様に依存
+    MoveVector::const_iterator original_end = out.end();
+    for (MoveVector::const_iterator p=out.begin(); p!=original_end; ++p)
+    {
+      const Position from = p->from();
+      if ((p->oldPtype() == PAWN)
+	  && (env.state->hasEffectBy(alt(turn), p->to())))
+      {
+	if (turn == BLACK)
+	  move_generator::AdditionalLance<BLACK>::generate(*env.state, from, out);
+	else
+	  move_generator::AdditionalLance<WHITE>::generate(*env.state, from, out);
+      }
     }
   }
 }
