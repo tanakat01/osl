@@ -89,7 +89,7 @@ MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \
 	pieceOnBoard.o capture.o promote.o addEffectTable.o legalMoves.o \
 	addEffect8.o addEffect8Table.o attackToPinned.o additionalLance.o
 MOVE_CLASSIFIER_OBJS = check.o safeMove.o kingOpenMove.o canAttackInNMoves.o \
-	blockLongEffect.o
+	blockLongEffect.o trapRook.o
 RECORD_OBJS = record.o csa.o csaString.o kisen.o opening/openingBook.o psn.o \
 	csaRecord.o compactBoard.o kanjiPrint.o 
 SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o \
