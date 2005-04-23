@@ -230,6 +230,11 @@ namespace osl
       }
 
       void dump(std::ostream&) const;
+
+      /** SimpleHashTable::migrate で利用 */
+      void copyFrom(const SimpleHashRecord&);
+      /** SimpleHashTable::migrate で利用 */
+      void fixBestMove();
     };
   } // namespace search
 

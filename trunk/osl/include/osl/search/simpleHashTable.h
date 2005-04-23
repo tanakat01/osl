@@ -74,6 +74,14 @@ namespace osl
       using GeneralSimpleHashTable<SimpleHashRecord>::size;
       using GeneralSimpleHashTable<SimpleHashRecord>::capacity;
       bool isVerbose() const;
+
+      /**
+       * root から depth 以内の指手を outに保存する
+       * @return root record
+       */
+      SimpleHashRecord* migrate(const HashKey& root, int depth,
+				SimpleHashTable& out) const;
+      bool isConsistent() const;
     };
     
   } // namespace search

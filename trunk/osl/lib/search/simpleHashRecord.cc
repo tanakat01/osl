@@ -37,6 +37,28 @@ SimpleHashRecord::dump(std::ostream& os) const
      << " (" << qrecord.upperDepth() << ")" << "\n";
 }
 
+void osl::search::
+SimpleHashRecord::copyFrom(const SimpleHashRecord& src)
+{
+  *this = src;
+  for (SearchMoveSet::iterator p=moves().begin(); p!=moves().end(); ++p)
+  {
+    p->record = 0;
+  }
+}
+
+
+void osl::search::
+SimpleHashRecord::fixBestMove()
+{
+  if (bestMove().record)
+  {
+    SearchMove *stored_move = moves().find(bestMove().getMove());
+    best_move.record = stored_move->record;
+  }
+}
+
+
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++
