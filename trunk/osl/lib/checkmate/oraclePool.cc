@@ -71,11 +71,6 @@ struct osl::checkmate::OraclePool::Table
 #endif
       return;
     }
-    for (vector_t::const_iterator p=v.begin(); p!=v.end(); ++p)
-    {
-      if (*p == oracle)
-	return;
-    }
     v.push_back(oracle);
   }
   template <bool is_attack>
