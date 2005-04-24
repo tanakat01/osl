@@ -171,24 +171,31 @@ int main(int argc, char **argv)
 	  if (king == attacker)
 	    continue;
 
-	  // 王より手前
-	  if ((attackerY > kingY) && (attackerY > 2))
+	  // 王より手前, 25,45,65,85 は弊害が大きいので除く
+	  if (! ((attackerY == 5)
+		 && ((attackerX == 2)
+		     || (attackerX == 4)
+		     || (attackerX == 6)
+		     || (attackerX == 8))))
 	  {
-	    adjust(table, king, newPtypeO(WHITE, KING),
-		   attacker, newPtypeO(BLACK, LANCE),
-		   100);
-	    adjust(table, king, newPtypeO(WHITE, KING),
-		   attacker, newPtypeO(BLACK, KNIGHT),
-		   100);
-	  }
-	  if ((attackerY < kingY) && (attackerY < 8))
-	  {
-	    adjust(table, king, newPtypeO(BLACK, KING),
-		   attacker, newPtypeO(WHITE, LANCE),
-		   -100);
-	    adjust(table, king, newPtypeO(BLACK, KING),
-		   attacker, newPtypeO(WHITE, KNIGHT),
-		   -100);
+	    if ((attackerY > kingY) && (attackerY > 2))
+	    {
+	      adjust(table, king, newPtypeO(WHITE, KING),
+		     attacker, newPtypeO(BLACK, LANCE),
+		     100);
+	      adjust(table, king, newPtypeO(WHITE, KING),
+		     attacker, newPtypeO(BLACK, KNIGHT),
+		     100);
+	    }
+	    if ((attackerY < kingY) && (attackerY < 8))
+	    {
+	      adjust(table, king, newPtypeO(BLACK, KING),
+		     attacker, newPtypeO(WHITE, LANCE),
+		     -100);
+	      adjust(table, king, newPtypeO(BLACK, KING),
+		     attacker, newPtypeO(WHITE, KNIGHT),
+		     -100);
+	    }
 	  }
 	}
       }	// attackerX
