@@ -133,7 +133,7 @@ static void* TryMmap(size_t size, size_t alignment) {
   }
   void* result = mmap(NULL, size + extra,
                       PROT_READ|PROT_WRITE,
-                      MAP_PRIVATE|MAP_ANONYMOUS,
+                      MAP_PRIVATE|MAP_ANON,
                       -1, 0);
   if (result == reinterpret_cast<void*>(MAP_FAILED)) {
     mmap_failure = true;
