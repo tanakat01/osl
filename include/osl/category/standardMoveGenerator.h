@@ -100,15 +100,16 @@ namespace osl
 				       CL(DirectDefenseToKing8,
 					  CL(SilverHeadOfKnight,
 					     CL(SlowApproach,
-						CL(Escape<KNIGHT>,
-						   CL(Escape<LANCE>,
-						      CL(Escape<PAWN>,
-							 CL(AntiPromotion,
-							    CL(EnteringKing,
-							       CL(PtypePosition,
-								  NullCategory
-								 ))))))))))))))))))))>    
-    LegacyClassifier;
+						CL(TrapRook,
+						   CL(Escape<KNIGHT>,
+						      CL(Escape<LANCE>,
+							 CL(Escape<PAWN>,
+							    CL(AntiPromotion,
+							       CL(EnteringKing,
+								  CL(PtypePosition,
+								     NullCategory
+								    ))))))))))))))))))))>    )
+      LegacyClassifier;
     /**
      * ³ÎÎ¨Ãµº÷¤Ç»È¤¦ MoveGenerator
      *
