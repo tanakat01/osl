@@ -49,7 +49,7 @@ TrapRook<P>::isMember(const NumEffectState& state,
     return false;
   const Position back_position = to + DirectionPlayerTraits<D,P>::offset();
   const Piece rook = state.getPieceAt(back_position);
-  if (rook.ptype() != ROOK)
+  if (rook.ptypeO() != newPtypeO(alt(P), ROOK))
     return false;  
   if (! testDirection<R>(state, back_position))
     return false;
