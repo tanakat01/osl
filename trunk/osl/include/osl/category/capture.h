@@ -6,6 +6,8 @@
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryTraits.h"
 #include "osl/category/probTable.h"
+#include "osl/move_classifier/trapRook.h"
+#include "osl/move_classifier/moveAdaptor.h"
 #include "osl/container/moveStack.h"
 #include <boost/static_assert.hpp>
 
@@ -55,6 +57,21 @@ namespace osl
       static void generate(const CategoryEnv& env, MoveVector& out);
     };
 
+    /**
+     * 飛車を封じ込める
+     */
+    struct TrapRook : public FixedProbabilityCategory
+    {
+      static FixedValueTable probTable;
+      static const char *getName() { return "TrapRook"; }
+      static bool isInCategory(const CategoryEnv& env, Move move)
+      {
+	using move_classifier::PlayerMoveAdaptor;
+	return PlayerMoveAdaptor<move_classifier::TrapRook>::
+	  isMember(*env.state, move);
+      }
+    };
+    
   } // namespace category
 } // namespace osl
 

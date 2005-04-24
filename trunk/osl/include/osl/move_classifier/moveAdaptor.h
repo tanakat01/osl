@@ -1,4 +1,4 @@
-/* move_adaptor.h
+/* moveAdaptor.h
  */
 #ifndef _MOVE_CLASSIFIER_MOVE_ADAPTOR_H
 #define _MOVE_CLASSIFIER_MOVE_ADAPTOR_H
