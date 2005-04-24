@@ -2079,6 +2079,7 @@ extern "C" {
     dummy_pthread_specific_val = val;
     return 0;
   }
+#ifndef __FreeBSD__
   static int dummy_pthread_once(pthread_once_t *ctl,  
                                 void  (*init_routine) (void)) {
     if (*ctl == PTHREAD_ONCE_INIT) {
@@ -2087,7 +2088,7 @@ extern "C" {
     }
     return 0;
   }
-
+#endif
 
   int pthread_key_create (pthread_key_t *key,  
                            void (*destr_function) (void *)) 
@@ -2098,10 +2099,11 @@ extern "C" {
   
   void * pthread_getspecific(pthread_key_t key)
       __attribute__ ((weak, alias ("dummy_pthread_getspecific")));
-
+#ifndef __FreeBSD__
   int pthread_once(pthread_once_t *ctl,  
                                 void  (*init_routine) (void))
       __attribute__ ((weak, alias ("dummy_pthread_once")));
+#endif
       
 };
 #endif

@@ -83,14 +83,19 @@ int GetStackTrace(void** result, int max_depth, int skip_count) {
 // Portable implementation - just use glibc
 #if !defined(IMPLEMENTED_STACK_TRACE) && defined(HAVE_EXECINFO_H)
 #include <stdlib.h>
-#include <execinfo.h>
+#ifndef __FreeBSD__  
+#  include <execinfo.h>
+#endif
 
 int GetStackTrace(void** result, int max_depth, int skip_count) {
   static const int kStackLength = 64;
   void * stack[kStackLength];
   int size;
-  
+#ifndef __FreeBSD__  
   size = backtrace(stack, kStackLength);
+#else
+  size = 0;
+#endif
   skip_count++;  // we want to skip the current frame as well
   int result_count = size - skip_count;
   if ( result_count < 0 )
