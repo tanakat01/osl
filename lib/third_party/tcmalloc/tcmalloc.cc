@@ -73,7 +73,7 @@
 #else
 #include <sys/types.h>
 #endif
-#include <malloc.h>
+#include <stdlib.h>
 #include <string.h>
 #include <pthread.h>
 #include <unistd.h>
