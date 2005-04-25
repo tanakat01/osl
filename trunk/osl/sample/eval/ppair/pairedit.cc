@@ -2,6 +2,7 @@
  */
 
 #include "osl/eval/ppair/piecePairRawEval.h"
+#include <boost/scoped_ptr.hpp>
 #include <iostream>
 #include <cstdlib>
 #include <unistd.h>
@@ -92,8 +93,8 @@ int main(int argc, char **argv)
   if (error_flag || (! readPairFileName) || (! writePairFileName))
     usage(program_name);
 
-  PiecePairRawTable table;
-  table.loadFromBinaryFile(readPairFileName);
+  boost::scoped_ptr<PiecePairRawTable> table(new PiecePairRawTable);
+  table->loadFromBinaryFile(readPairFileName);
 
   // 通常の5x5の範囲
   for (int kingX=1; kingX<=9; ++kingX)
@@ -115,24 +116,24 @@ int main(int argc, char **argv)
 	  if (king == attacker)
 	    continue;
 
-	  adjustDual(table, king, attacker, PPAWN,   100, -100);
-	  adjustDual(table, king, attacker, PLANCE,  100, -100);
-	  adjustDual(table, king, attacker, PKNIGHT, 100, -100);
-	  adjustDual(table, king, attacker, PBISHOP, 100, -100);
-	  adjustDual(table, king, attacker, PROOK,   100, -100);
-	  adjustDual(table, king, attacker, SILVER,  100, -100);
-	  adjustDual(table, king, attacker, BISHOP,  100, -100);
-	  adjustDual(table, king, attacker, ROOK,    100, -100);
+	  adjustDual(*table, king, attacker, PPAWN,   100, -100);
+	  adjustDual(*table, king, attacker, PLANCE,  100, -100);
+	  adjustDual(*table, king, attacker, PKNIGHT, 100, -100);
+	  adjustDual(*table, king, attacker, PBISHOP, 100, -100);
+	  adjustDual(*table, king, attacker, PROOK,   100, -100);
+	  adjustDual(*table, king, attacker, SILVER,  100, -100);
+	  adjustDual(*table, king, attacker, BISHOP,  100, -100);
+	  adjustDual(*table, king, attacker, ROOK,    100, -100);
 
 	  // 金と成銀は1段目以外
 	  if (attackerY != 1)
 	  {
 	    const int bonus = 
 	      (attackerY >= kingY) ? 100 : 50;
-	    adjust(table, king, newPtypeO(WHITE, KING),
+	    adjust(*table, king, newPtypeO(WHITE, KING),
 		   attacker, newPtypeO(BLACK, PSILVER),
 		   bonus);
-	    adjust(table, king, newPtypeO(WHITE, KING),
+	    adjust(*table, king, newPtypeO(WHITE, KING),
 		   attacker, newPtypeO(BLACK, GOLD),
 		   bonus);
 	  }
@@ -140,23 +141,23 @@ int main(int argc, char **argv)
 	  {
 	    const int bonus = 
 	      (attackerY <= kingY) ? -100 : -50;
-	    adjust(table, king, newPtypeO(BLACK, KING),
+	    adjust(*table, king, newPtypeO(BLACK, KING),
 		   attacker, newPtypeO(WHITE, PSILVER),
 		   bonus);
-	    adjust(table, king, newPtypeO(BLACK, KING),
+	    adjust(*table, king, newPtypeO(BLACK, KING),
 		   attacker, newPtypeO(WHITE, GOLD),
 		   bonus);
 	  }
 	  // 歩は王と同列かより手前
 	  if (attackerY >= kingY)
 	  {
-	    adjust(table, king, newPtypeO(WHITE, KING),
+	    adjust(*table, king, newPtypeO(WHITE, KING),
 		   attacker, newPtypeO(BLACK, PAWN),
 		   100);
 	  }
 	  if (attackerY <= kingY)
 	  {
-	    adjust(table, king, newPtypeO(BLACK, KING),
+	    adjust(*table, king, newPtypeO(BLACK, KING),
 		   attacker, newPtypeO(WHITE, PAWN),
 		   -100);
 	  }
@@ -180,19 +181,19 @@ int main(int argc, char **argv)
 	  {
 	    if ((attackerY > kingY) && (attackerY > 2))
 	    {
-	      adjust(table, king, newPtypeO(WHITE, KING),
+	      adjust(*table, king, newPtypeO(WHITE, KING),
 		     attacker, newPtypeO(BLACK, LANCE),
 		     100);
-	      adjust(table, king, newPtypeO(WHITE, KING),
+	      adjust(*table, king, newPtypeO(WHITE, KING),
 		     attacker, newPtypeO(BLACK, KNIGHT),
 		     100);
 	    }
 	    if ((attackerY < kingY) && (attackerY < 8))
 	    {
-	      adjust(table, king, newPtypeO(BLACK, KING),
+	      adjust(*table, king, newPtypeO(BLACK, KING),
 		     attacker, newPtypeO(WHITE, LANCE),
 		     -100);
-	      adjust(table, king, newPtypeO(BLACK, KING),
+	      adjust(*table, king, newPtypeO(BLACK, KING),
 		     attacker, newPtypeO(WHITE, KNIGHT),
 		     -100);
 	    }
@@ -202,9 +203,7 @@ int main(int argc, char **argv)
     } // kingY
   } // kingX
   
-  // adjustDual(table, king, attacker, PSILVER, 100, -100);
-  
-  table.writeInBinaryFile(writePairFileName);
+  table->writeInBinaryFile(writePairFileName);
 }
 
 
