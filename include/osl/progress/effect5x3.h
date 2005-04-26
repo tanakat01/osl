@@ -58,7 +58,7 @@ namespace osl
       static const Progress16 progress16each(int progress)
       {
 	assert(progress >= 0);
-	const int rank = progress / 4; // progress16で使う値の半分
+	const int rank = progress / 8; // 調整中
 	return Progress16(std::min(rank, 15));
       }
     private:

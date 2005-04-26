@@ -48,11 +48,13 @@ namespace osl
 
       const Progress16 progress16(Player p) const 
       { 
-	return current_progress.progress16(p); 
+	return current_progress.progress16(p);
       }
       int value() const
       {
-	return main_value + additional_eval.value(); 
+	return main_value 
+	  + compose(current_progress.progress16(),
+		    additional_eval.value(), 0); 
       }
 
       static int compose(Progress16 progress16, int opening, int endgame)
