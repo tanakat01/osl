@@ -315,7 +315,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   /** 詰将棋に渡す深さ root の下だけ大きめに．あまり深い時はoracle だけ */
   int checkmate_limit = 1;
   best_move = SearchMove();	// invalidate
-  if (curLimit() < 100)
+  if (curLimit() < 200)
   {
     // 手を生成できそうにないが，王手とテーブルのチェックだけはした
     // シミュレーション済
@@ -569,7 +569,7 @@ register_table:
   return max_val;
 move_generation_failure:
   // 手を生成できなかった
-  // limit が 100 未満だった場合と，以上だったが move generator が limit 以下の手を生成できなかった場合ここに来る
+  // limit が 200 未満だった場合と，以上だったが move generator が limit 以下の手を生成できなかった場合ここに来る
   if (record->threatmate.maybeThreatmate())
   {
     // 詰めろがかかっているのに手生成失敗 -> 詰めろかなあ
