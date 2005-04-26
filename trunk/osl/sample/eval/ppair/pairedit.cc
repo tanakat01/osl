@@ -328,6 +328,50 @@ int main(int argc, char **argv)
     adjust(*table, Position(x,8), newPtypeO(BLACK,PAWN), attacker, newPtypeO(WHITE,KNIGHT), -100);
   }
 
+  // 敵の大駒の成駒と自陣の生の駒
+  for (int promoted_x=1; promoted_x<=9; ++promoted_x)
+  {
+    for (int x=1; x<=9; ++x)
+    {
+      for (int promoted_y=1; promoted_y<=3; ++promoted_y)
+      {
+	const Position promoted(promoted_x, promoted_y);
+	for (int y=1; y<=3; ++y)
+	{
+	  const Position unpromoted(x, y);
+	  if (promoted == unpromoted)
+	    continue;
+	  adjust(*table, promoted, newPtypeO(BLACK,PROOK), 
+		 unpromoted, newPtypeO(WHITE,ROOK), 100);
+	  adjust(*table, promoted, newPtypeO(BLACK,PROOK), 
+		 unpromoted, newPtypeO(WHITE,BISHOP), 100);
+	  adjust(*table, promoted, newPtypeO(BLACK,PBISHOP), 
+		 unpromoted, newPtypeO(WHITE,ROOK), 100);
+	  adjust(*table, promoted, newPtypeO(BLACK,PBISHOP), 
+		 unpromoted, newPtypeO(WHITE,BISHOP), 100);
+	}
+      }
+      for (int promoted_y=7; promoted_y<=9; ++promoted_y)
+      {
+	const Position promoted(promoted_x, promoted_y);
+	for (int y=7; y<=9; ++y)
+	{
+	  const Position unpromoted(x, y);
+	  if (promoted == unpromoted)
+	    continue;
+	  adjust(*table, promoted, newPtypeO(WHITE,PROOK), 
+		 unpromoted, newPtypeO(BLACK,ROOK), -100);
+	  adjust(*table, promoted, newPtypeO(WHITE,PROOK), 
+		 unpromoted, newPtypeO(BLACK,BISHOP), -100);
+	  adjust(*table, promoted, newPtypeO(WHITE,PBISHOP), 
+		 unpromoted, newPtypeO(BLACK,ROOK), -100);
+	  adjust(*table, promoted, newPtypeO(WHITE,PBISHOP), 
+		 unpromoted, newPtypeO(BLACK,BISHOP), -100);
+	}
+      }
+    } // x
+  }
+  
   table->writeInBinaryFile(write_pairfilename);
 }
 
