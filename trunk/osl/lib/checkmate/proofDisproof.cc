@@ -22,6 +22,8 @@ operator<<(std::ostream& os, const ProofDisproof& pdp)
     os << "PawnCheckmate";
   else if (pdp == ProofDisproof::LoopDetection())
     os << "LoopDetection";
+  else if (pdp == ProofDisproof::AttackBack())
+    os << "AttackBack";
   else
     os << "pdp-" << pdp.proof() << "," << pdp.disproof();
   return os;
