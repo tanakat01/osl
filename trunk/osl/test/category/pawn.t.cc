@@ -1,12 +1,16 @@
 #include "osl/category/pawn.h"
 #include "osl/category/categoryUtil.h"
 #include "osl/record/csaString.h"
+#include "osl/record/record.h"
+#include "osl/record/csaRecord.h"
 #include "osl/state/numEffectState.h"
 #include "osl/container/moveLogProbVector.h"
+#include "osl/apply_move/applyMove.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <algorithm>
 #include <iostream>
+#include <fstream>
 
 using namespace osl;
 using namespace osl::category;
@@ -16,9 +20,11 @@ class PawnTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(PawnTest);
   CPPUNIT_TEST(testCount);
+  CPPUNIT_TEST(testFindDangling);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testCount();
+  void testFindDangling();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PawnTest);
@@ -47,6 +53,36 @@ void PawnTest::testCount()
   moves.clear();
   CategoryUtil<PawnBeforePawn>::generate(env,moves);
   CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(4u), moves.size());
+}
+
+void PawnTest::testFindDangling()
+{
+  extern bool isShortTest;
+  if (isShortTest)
+    return;
+  std::ifstream ifs(CSAFILES "/FILES");
+  CPPUNIT_ASSERT(ifs);
+  std::string file_name;
+  for (int i=0; i<1000 && (ifs >> file_name); i++){
+    if (file_name == "") 
+      break;
+    file_name = CSAFILES "/" + file_name;
+    const Record record=CsaFile(file_name).getRecord();
+    NumEffectState state(record.getInitialState());
+    CategoryEnv env(&state, 1000, 0);
+    const vector<osl::Move> moves=record.getMoves();
+    for (unsigned int i=0;i<moves.size();i++)
+    {
+      if (DanglingPawn::isInCategory(env, moves[i]))
+      {
+#if 0
+	// testLong ¤Î¼ÙËâ
+	std::cerr << state << moves[i] << "\n";
+#endif
+      }
+      ApplyMoveOfTurn::doMove(state, moves[i]);
+    }
+  }
 }
 
 // ;;; Local Variables:

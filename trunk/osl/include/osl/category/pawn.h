@@ -11,6 +11,22 @@ namespace osl
 {
   namespace category
   {
+    struct DanglingPawn : public FixedProbabilityCategory
+    {
+      static FixedValueTable probTable;
+      static const char *getName() { return "DanglingPawn"; }
+      static bool isInCategory(const CategoryEnv& env, Move move)
+      {
+	if (! (move.isDrop() && (move.ptype() == PAWN)))
+	  return false;
+	const Player player = move.player();
+	const Position head
+	  = Board_Table.nextPosition(player, move.to() ,U);
+	return head.canPromote(player)
+	  && env.state->hasEffectBy<BLACK>(head) 
+	  && env.state->hasEffectBy<WHITE>(head);
+      }
+    };
     /**
      * ∑—§Æ ‚ 
      *
