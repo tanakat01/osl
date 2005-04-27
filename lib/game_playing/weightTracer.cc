@@ -1,4 +1,4 @@
-/* winCountTracer.cc
+/* weightTracer.cc
  */
 #include "osl/game_playing/weightTracer.h"
 #include "osl/game_playing/openingBookTracer.h"
@@ -16,12 +16,13 @@ WeightTracer::WeightTracer(WeightedBook& b, bool v)
 void osl::game_playing::
 WeightTracer::update(Move move)
 {
+  if (verbose)
+    std::cerr << "WeightTracer " << this << " Move: " << move << std::endl;
+
   state_stack.push(state_index);
   assert(move.player() == turn);
   changeTurn(turn);
 
-  if (verbose)
-    std::cerr << "Move: " << move << std::endl;
   if (! isOutOfBook())
   {
     const vector<record::opening::WMove>& moves = book.getMoves(state_index);
@@ -48,6 +49,8 @@ WeightTracer::popMove()
   state_index = state_stack.top();
   state_stack.pop();
   changeTurn(turn);
+  if (verbose)
+    std::cerr << "WeightTracer " << this << " pop: " << turn << std::endl;
 }
 
 bool osl::game_playing::
