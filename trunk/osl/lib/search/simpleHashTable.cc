@@ -56,24 +56,30 @@ isVerbose() const
 }
 
 osl::search::SimpleHashRecord* osl::search::SimpleHashTable::
-migrate(const HashKey& root, int depth, SimpleHashTable& out) const
+migrate(const HashKey& root, int max_depth, int min_limit,
+	SimpleHashTable& out) const
 {
   const SimpleHashRecord *original = find(root);
   if (original == 0)
     return 0;
-  SimpleHashRecord *copy 
-    = out.allocate(root, std::max(original->lowerLimit(), 
-				  original->upperLimit()));
+  const int target_limit
+    = std::max(original->lowerLimit(), original->upperLimit());
+  if (target_limit < min_limit)
+    return 0;
+  SimpleHashRecord *copy = out.find(root);
+  if (copy)			// already recorded
+    return copy;
+  copy = out.allocate(root, target_limit);
   if (! copy)
     return 0;
   copy->copyFrom(*original);
-  if (depth > 0)
+  if (max_depth > 0)
   {
     for (SearchMoveSet::const_iterator p=copy->moves().begin();
 	 p!=copy->moves().end(); ++p)
     {
       const HashKey next = root.newHashWithMove(p->getMove());
-      p->record = migrate(next, depth - 1, out);
+      p->record = migrate(next, max_depth - 1, min_limit, out);
     }
   }
   copy->fixBestMove();

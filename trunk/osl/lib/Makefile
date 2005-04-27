@@ -137,7 +137,8 @@ GAME_PLAYING_OBJS = gameState.o computerPlayer.o csaLogger.o \
 	gameManager.o gnuShogiClient.o csaClient.o cuiClient.o \
 	openingBookTracer.o winCountTracer.o recordTracer.o \
 	mtdfPlayer.o alphaBetaPlayer.o bookPlayer.o timeKeeper.o \
-	csaTime.o weightTracer.o historyToTable.o searchPlayer.o
+	csaTime.o weightTracer.o historyToTable.o searchPlayer.o \
+	tableStack.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 DEPS = $(patsubst %.cc,.deps/%.cc.d,$(SRCS))

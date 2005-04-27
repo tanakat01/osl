@@ -15,7 +15,7 @@ namespace osl
     class PlainMtdfPlayer : public SearchPlayer
     {
     public:
-      PlainMtdfPlayer();
+      PlainMtdfPlayer(Player turn);
       ~PlainMtdfPlayer();
       const Move searchWithSecondsForThisMove(const GameState&, int seconds);
       bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
@@ -27,7 +27,7 @@ namespace osl
     class ProgressMtdfPlayer : public SearchPlayer
     {
     public:
-      ProgressMtdfPlayer();
+      ProgressMtdfPlayer(Player turn);
       ~ProgressMtdfPlayer();
       const Move searchWithSecondsForThisMove(const GameState&, int seconds);
       bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
@@ -39,7 +39,7 @@ namespace osl
     class EachPlayerProgressMtdfPlayer : public SearchPlayer
     {
     public:
-      EachPlayerProgressMtdfPlayer();
+      EachPlayerProgressMtdfPlayer(Player turn);
       ~EachPlayerProgressMtdfPlayer();
       const Move searchWithSecondsForThisMove(const GameState&, int seconds);
       bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);

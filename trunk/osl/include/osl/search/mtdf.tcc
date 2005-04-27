@@ -110,7 +110,8 @@ computeBestMoveIteratively(int limit, const int step,
     {
       if (base_t::table->isVerbose())
 	std::cerr << "iteration " << limit_iterative 
-		  << " " << timer.getTimeLeftApprox() << " left\n";
+		  << " " << timer.getTimeLeftApprox() << " left\n"
+		  << std::flush;
       best_move = computeBestMove(limit_iterative, timer);
       if (base_t::table->isVerbose())
 	std::cerr << "selected " << record::csa::show(best_move) << "\n";
@@ -195,10 +196,17 @@ computeBestMoveOfPlayer(int limit)
   if (record_in_table)
   {
     best_move_in_table = record->bestMove();
-    int table_value;
-    if (NullWindowUtil<P,base_t,false>::isOutOfWindow
-	(*record, limit, NullWindow(threshold), table_value, base_t::recorder))
-      return best_move_in_table.getMove();
+    if (! best_move_in_table.getMove().isNormal())
+    {
+      best_move_in_table = SearchMove(); // invalidate
+    }
+    else
+    {
+      int table_value;
+      if (NullWindowUtil<P,base_t,false>::isOutOfWindow
+	  (*record, limit, NullWindow(threshold), table_value, base_t::recorder))
+	return best_move_in_table.getMove();
+    }
   }
 
   // 全てのカテゴリの手を集める
@@ -331,14 +339,15 @@ computeBestMoveOfPlayer(int limit)
   for (SearchMoveSet::iterator p=move_set.begin(); p!=move_set.end(); ++p)
   {
     if (move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
-      ::isMember(memory_tester.state(), p->getMove()))
+	::isMember(memory_tester.state(), p->getMove()))
       continue; // 打歩詰
 
     if (higher_moves.empty() 	// 重複させない
 	|| (p->getMove() != higher_moves.begin()->second->getMove()))
     {
       p->setLogProbAtMost(1000);	// 初手だけは漏れの無いように
-      all_moves.push_back(&*p);
+      if (p->getMove().isNormal() && (p->getLogProb() <= limit))
+	all_moves.push_back(&*p);
     }
   }
   all_moves.sortByValue<P>(threshold + Eval::captureValue(newPtypeO(P,PAWN))*2);
@@ -540,7 +549,8 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
   {
     base_t::recordLowerBound(P, record, limit, *best_move, best_value);
     assert((record->bestMove().getMove() == best_move->getMove())
-	|| (record->lowerLimit() == limit && record->lowerBound() == best_value));
+	   || (record->lowerLimit() == limit && record->lowerBound() == best_value)
+	   || (limit <= std::max(record->lowerLimit(), record->upperLimit())));
   }
 
   // thresholdはこのまま: 最善手を振りわけたものを保存

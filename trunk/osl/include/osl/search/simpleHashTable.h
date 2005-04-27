@@ -77,9 +77,12 @@ namespace osl
 
       /**
        * root から depth 以内の指手を outに保存する
+       * @param max_depth これ以上の深さはコピーしない
+       * @param min_limit これ以下の実現確率はコピーしない
        * @return root record
        */
-      SimpleHashRecord* migrate(const HashKey& root, int depth,
+      SimpleHashRecord* migrate(const HashKey& root, 
+				int max_depth, int min_limit,
 				SimpleHashTable& out) const;
       bool isConsistent() const;
     };
