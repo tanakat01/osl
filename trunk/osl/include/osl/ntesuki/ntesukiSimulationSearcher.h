@@ -7,7 +7,6 @@
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/checkmate/dominanceTable.h"
 #include "ntesukiExceptions.h"
-#include "ntesukiCheckmateReason.h"
 
 typedef osl::state::NumEffectState state_t;
 
@@ -25,14 +24,21 @@ namespace osl
       bool debug;
 
       typedef DualCheckmateSearcher<DominanceTable> check_t;
-      PathEncoding path;
       PdNtesukiResult result;
       state_t& state;
       NtesukiAttackMoveGenerator *gam;
       NtesukiDefenseMoveGenerator *gdm;
+      PathEncoding& path;
       PdNtesukiTable& table;
       check_t& checkmate_searcher;
-      NtesukiCheckmateReason& ntesukiCheckmateReason;
+
+      /*
+       * helpers
+       */
+      template <class Searcher, Player P> class AttackHelperProof;
+      template <class Searcher, Player P> class DefenseHelperProof;
+      template <class Searcher, Player P> class AttackHelperDisproof;
+      template <class Searcher, Player P> class DefenseHelperDisproof;
 
       /* An utility
        */
@@ -42,14 +48,6 @@ namespace osl
 	  if (move == moves[i]) return true;
 	return false;
       }
-      
-      /*
-       * helpers
-       */
-      template <class Searcher, Player P> class AttackHelperProof;
-      template <class Searcher, Player P> class DefenseHelperProof;
-      template <class Searcher, Player P> class AttackHelperDisproof;
-      template <class Searcher, Player P> class DefenseHelperDisproof;
 
       /**
        * Proof ¹¶·â¤Ë´Ø¤¹¤ë·×»»
@@ -90,10 +88,9 @@ namespace osl
       NtesukiSimulationSearcher(state_t& state,
 				NtesukiAttackMoveGenerator *gam,
 				NtesukiDefenseMoveGenerator *gdm,
+				PathEncoding& path,
 				PdNtesukiTable& table,
-				PathEncoding path,
 				check_t& checkmate_searcher,
-				NtesukiCheckmateReason& ntesukiCheckmateReason,
 				bool verbose = false);
       ~NtesukiSimulationSearcher();
 
@@ -117,7 +114,8 @@ namespace osl
       startFromDefenseProof(const HashKey& key,
 			    const HashKey& key_orig,
 			    const unsigned int passLeft,
-			    unsigned short distance);
+			    unsigned short distance,
+			    const Position& last_to);
 
       /**
        * Start simulation to disproof, P as Attacker.
@@ -149,7 +147,8 @@ namespace osl
       startFromDefenseDisproof(const HashKey& key,
 			       const HashKey& key_orig,
 			       const unsigned int passLeft,
-			       unsigned short distance)
+			       unsigned short distance,
+			       const Position& last_to)
       {
 	PdNtesukiRecord *record_orig =
 	  table.find(key_orig, Position::STAND());
@@ -158,7 +157,7 @@ namespace osl
 	  return false;
 
 	defenseForDisproof<P>(key, key_orig, passLeft,
-			      distance, Position::STAND());
+			      distance, last_to);
 	return result.isCheckmateFail();
       }
 
