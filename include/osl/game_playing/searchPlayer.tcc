@@ -25,6 +25,13 @@ struct osl::game_playing::SearchPlayer::CheckmateSearcher
   }
 };
 
+struct osl::game_playing::SearchPlayer::SearchResult
+{
+  HashKey root;
+  Move best_move;
+};
+
+#ifdef USE_NTESUKI
 struct
 osl::game_playing::SearchPlayer::NtesukiThread
 {
@@ -85,6 +92,7 @@ private:
   volatile bool *stop_flag;
   NumEffectState state;
 };
+#endif
 
 template <class Searcher>
 const osl::Move osl::game_playing::
@@ -126,6 +134,8 @@ SearchPlayer::searchWithSecondsForThisMove(const GameState& state, Searcher& sea
 #ifdef GLOBAL_BIGRAMKILLERMOVE
   *bigram_ptr = searcher.bigramKillerMove();
 #endif
+  search_result_ptr->root = state.state().getHash();
+  search_result_ptr->best_move = best_move;
 #ifdef USE_NTESUKI
   if (nextMove.isNormal())
   {

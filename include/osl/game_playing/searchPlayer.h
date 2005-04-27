@@ -16,6 +16,7 @@ namespace osl
   }
   namespace game_playing
   {
+    class TableStack;
     /**
      * MtdfPlayer と AlphaBetaPlayer の共通部分
      */
@@ -36,9 +37,12 @@ namespace osl
       boost::scoped_ptr<CheckmateSearcher> checkmate_ptr;
       boost::scoped_ptr<search::SearchRecorder> recorder_ptr;
       boost::scoped_ptr<search::BigramKillerMove> bigram_ptr;
+      boost::scoped_ptr<TableStack> table_stack_ptr;
+      class SearchResult;
+      boost::scoped_ptr<SearchResult> search_result_ptr;
       AlarmSwitch stop_flag;
     public:
-      SearchPlayer();
+      SearchPlayer(Player turn);
       ~SearchPlayer();
 
       /** 詰将棋探索合計の上限 */

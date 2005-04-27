@@ -5,6 +5,7 @@
 #include "osl/game_playing/gameState.h"
 #include "osl/game_playing/historyToTable.h"
 #include "osl/game_playing/gameState.h"
+#include "osl/game_playing/tableStack.h"
 #include "osl/search/searchRecorder.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/simpleHashRecord.h"
@@ -13,16 +14,20 @@
 #include "osl/search/bigramKillerMove.h"
 #include "osl/checkmate/checkmateSearcher.h"
 #include "osl/container/moveStack.h"
+#include <ctime>
 #include <iostream>
 
 osl::game_playing::
-SearchPlayer::SearchPlayer()
-  : limit(1200), node_limit(200000), table_size(10000),
+SearchPlayer::SearchPlayer(Player turn)
+  : ComputerPlayer(turn),
+    limit(1200), node_limit(200000), table_size(10000),
     table_record_limit(-5), initial_limit(600), deepening_step(200),
     total_checkmate_limit(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT),
     verbose(false), 
     recorder_ptr(new SearchRecorder("/dev/null")),
     bigram_ptr(new search::BigramKillerMove()),
+    table_stack_ptr(new TableStack()),
+    search_result_ptr(new SearchResult()),
     stop_flag(0)
 {
 }
@@ -58,17 +63,29 @@ SearchPlayer::resetRecorder(search::SearchRecorder *new_recorder)
 void osl::game_playing::
 SearchPlayer::setUpTable(const GameState& gs, int draw)
 {
+  time_t t = time(0);
+  if (table_ptr.get() && table_ptr->isVerbose())
+    std::cerr << "setUpTable " << ctime(&t) << std::flush;
+  
   const int black_win = search::FixedEval::winByLoop(BLACK);
   const int white_win = search::FixedEval::winByLoop(WHITE);
   if (! table_ptr.get())
     table_ptr.reset(new SimpleHashTable(table_size, table_record_limit, verbose));
   else
     table_ptr->clear();
+  table_stack_ptr->migrate(*table_ptr);
+
   HistoryToTable::adjustTable(gs, *table_ptr, black_win, draw, white_win);
 
   checkmate_ptr.reset(new CheckmateSearcher(total_checkmate_limit));
   checkmate_ptr->writeRootHistory(gs.counter(), gs.moveHistory(),
 				  gs.state(), gs.state().getTurn());
+
+  if (table_ptr->isVerbose())
+  {
+    t = time(0);
+    std::cerr << "setup done " << ctime(&t) << std::flush;
+  }
 }
 
 void osl::game_playing::
@@ -101,12 +118,17 @@ SearchPlayer::setVerbose(bool v)
 }
 
 void osl::game_playing::
-SearchPlayer::pushMove(Move)
+SearchPlayer::pushMove(Move move)
 {
+  if (table_ptr.get() && (move == search_result_ptr->best_move))
+    table_stack_ptr->pushMove(move, search_result_ptr->root, *table_ptr);
+  else
+    table_stack_ptr->pushMove(move);
 }
 void osl::game_playing::
 SearchPlayer::popMove()
 {
+  table_stack_ptr->popMove();
 }
 
 const osl::Move osl::game_playing::
