@@ -12,7 +12,8 @@
 
 #include "osl/ntesuki/ntesukiExceptions.h"
 #include "osl/container/moveVector.h"
-#include "osl/ntesuki/ntesukiCheckmateReason.h"
+#include "osl/ntesuki/ntesukiSimulationSearcher.h"
+
 
 #include <string>
 #include <iostream>
@@ -51,16 +52,19 @@ namespace osl
 
       /** 経過をどこまで表示するか */
       bool verbose;
+
+      volatile bool *stop_flag;
       
       PathEncoding path;
       PdNtesukiResult result;
       PdNtesukiTable table;
       DualCheckmateSearcher<DominanceTable> checkmate_searcher;
-      NtesukiCheckmateReason ntesukiCheckmateReason;
+      NtesukiSimulationSearcher simulator;
+      
       template<class Search,Player P> class AttackHelper;
       template<class Search,Player P> class DefenseHelper;
-
-      class KeyVector;
+      template<class Search,Player P> class CallSimulationAttack;
+      template<class Search,Player P> class CallSimulationDefense;
 
     public:
       unsigned int blockByAttackBack;
@@ -75,7 +79,9 @@ namespace osl
       NtesukiSearcher(State& state,
 		      NtesukiAttackMoveGenerator *gam,
 		      NtesukiDefenseMoveGenerator *gdm,
+		      Player attacker,
 		      unsigned int table_limit,
+		      volatile bool *stop_flag,
 		      bool verbose,
 		      int maxPass = PdNtesukiRecord::SIZE);
       ~NtesukiSearcher();
@@ -85,7 +91,9 @@ namespace osl
        * @param record 設定をすべきノード
        */
       template <Player P>
-      void setUpAttackNode(PdNtesukiRecord *record);
+      void setUpAttackNode(PdNtesukiRecord *record,
+			   const HashKey& key,
+			   int pass_left);
 
       /**
        * 攻撃側の処理
@@ -93,15 +101,14 @@ namespace osl
       template <Player P>
       void attack(const HashKey& key,
 		  unsigned int proofLimit, unsigned int disproofLimit,
-		  const int pass_left, unsigned short distance,
-		  const KeyVector& keys);
+		  const int pass_left, unsigned short distance);
 
       /**
        * 初めて訪ずれた防御側のノードの設定
        * @param record 設定をすべきノード
        */
       template <Player P>
-      void setUpDefenseNode(PdNtesukiRecord *record);
+      void setUpDefenseNode(PdNtesukiRecord *record, const Position& last_to);
 
       /**
        * 防御に関する計算
@@ -110,7 +117,7 @@ namespace osl
       void defense(const HashKey& key,
 		   unsigned int proofLimit, unsigned int disproofLimit,
 		   int pass_left, Position last_to,
-		   unsigned short distance, const KeyVector& keys);
+		   unsigned short distance);
 
       /* ======================
        * 外から呼ばれる関数
@@ -119,6 +126,11 @@ namespace osl
 
       int searchSlow(Player P, int rnl = 160000)
       {
+	/* !!TODO!!
+	 * should change this to something like
+	 *  search form this turn of player
+	 */
+	ntesuki_assert(P == table.attacker);
 	read_node_limit = rnl;
 	if (P == BLACK)
 	  return search<BLACK>();

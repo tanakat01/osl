@@ -82,7 +82,7 @@ namespace osl
     public:
       Position lastTo;
     private:
-      Move bestMove;
+      CArray<Move, SIZE> best_move;
 
     public:
       /** root 井日及瘉羶由旦及覃峊 */
@@ -133,15 +133,15 @@ namespace osl
 	return path;
       }
 
-      void setBestMove(const Move& m)
+      void setBestMove(const Move& m, int pass_left)
       {
-	//ntesuki_assert(bestMove.isInvalid());
-	bestMove = m;
+	ntesuki_assert(best_move[pass_left].isInvalid());
+	best_move[pass_left] = m;
       }
 
-      Move getBestMove() const
+      Move getBestMove(int pass_left) const
       {
-	return bestMove;
+	return best_move[pass_left];
       }
     };
   }
