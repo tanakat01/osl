@@ -7,6 +7,7 @@
 #include "osl/ptype.h"
 #include "osl/move_action/concept.h"
 #include "osl/move_classifier/kingOpenMove.h"
+#include "osl/centering3x3.h"
 
 namespace osl
 {
@@ -15,6 +16,8 @@ namespace osl
     
     /**
      * 自玉の 8近傍への手
+     * - includes the square where the King is, should rename to 9?
+     * - if the king is on the edge, the area is centered.
      */
     template<Player P,class State,class OrigAction>
     struct ToAroundKing8Filter
@@ -27,13 +30,15 @@ namespace osl
     public:
       ToAroundKing8Filter(const State& s, OrigAction & action)
 	:
-	state(s), action(action), position_king(s.template getKingPosition<P>())
+	state(s), action(action),
+	position_king(Centering3x3::adjustCenter(s.template getKingPosition<P>()))
       {
       }
 
       bool isToAroundKing8Move(Position to)
       {
-	return to + Board_Table.getOffsetForBlack(UL)== position_king ||
+	return to == position_king ||
+	  to + Board_Table.getOffsetForBlack(UL)== position_king ||
 	  to + Board_Table.getOffsetForBlack(U)== position_king ||
 	  to + Board_Table.getOffsetForBlack(UR)== position_king ||
 	  to + Board_Table.getOffsetForBlack(L)== position_king ||

@@ -45,15 +45,17 @@ namespace osl {
       virtual ~NtesukiDefenseMoveGenerator();
       template <Player P>
       void generate(const NumEffectState& state,
-		    osl::MoveVector& moves);
+		    osl::MoveVector& moves,
+		    const Position& last_to);
       virtual void generateSlow(const Player P,
-			   const NumEffectState& state,
-			   osl::MoveVector& moves)
+				const NumEffectState& state,
+				osl::MoveVector& moves,
+				const Position& last_to)
       {
 	if (P == BLACK)
-	  generate<BLACK>(state, moves);
+	  generate<BLACK>(state, moves, last_to);
 	else
-	  generate<WHITE>(state, moves);
+	  generate<WHITE>(state, moves, last_to);
       }
     };
 
@@ -146,15 +148,17 @@ namespace osl {
       ~GetAllDefenseMoves();
       template <Player P>
       void generate(const NumEffectState& state,
-		    osl::MoveVector& moves);
+		    osl::MoveVector& moves,
+		    const Position& last_to);
       void generateSlow(const Player P,
 			const NumEffectState& state,
-			osl::MoveVector& moves)
+			osl::MoveVector& moves,
+			const Position& last_to)
       {
 	if (P == BLACK)
-	  generate<BLACK>(state, moves);
+	  generate<BLACK>(state, moves, last_to);
 	else
-	  generate<WHITE>(state, moves);
+	  generate<WHITE>(state, moves, last_to);
       }
     };
 
@@ -166,6 +170,7 @@ namespace osl {
      * -- 玉の逃げ道を空ける     
      * -- 玉のまわり8近傍に利きをつけている駒(25近傍の駒?)を取る
      * -- 玉のまわり 8近傍に(守りの)利きをつけるによる defense
+     * -- 直前に動いた駒を取る手
      * - 未実装
      * -- 玉のまわり 8近傍の駒を取る
      * -- 最後に動かした大駒から八近傍へ利きがある場合、
@@ -179,15 +184,17 @@ namespace osl {
       ~GetDefenseMoves();
       template <Player P>
       void generate(const NumEffectState& state,
-		    osl::MoveVector& moves);
+		    osl::MoveVector& moves,
+		    const Position& last_to);
       void generateSlow(const Player P,
 			const NumEffectState& state,
-			osl::MoveVector& moves)
+			osl::MoveVector& moves,
+			const Position& last_to)
       {
 	if (P == BLACK)
-	  generate<BLACK>(state, moves);
+	  generate<BLACK>(state, moves, last_to);
 	else
-	  generate<WHITE>(state, moves);
+	  generate<WHITE>(state, moves, last_to);
       }
     };
   } //ntesuki

@@ -2,6 +2,7 @@
 #define _GENERATE_CAPTURE_EFFECT_TO_AROUND_KING8_H
 #include "osl/move_generator/pieceOnBoard.h"
 #include "osl/move_action/captureFrom.h"
+#include "osl/centering3x3.h"
 #include "osl/state/numEffectState.h"
 
 namespace osl
@@ -9,7 +10,10 @@ namespace osl
   namespace move_generator
   {
     /**
-     * Capture pieces that has effect to squares around King.
+     * Capture pieces that has effect to squares around King and to the King.
+     * - TODO should be Capture Effecto To Around King 9?
+     * - Using centering3x3, i.e. if the King is on the edge,
+     *   the area is move towards the center of the board.
      */
     template <Player P>
     struct CaptureEffectToAroundKing8
@@ -24,6 +28,8 @@ namespace osl
 	capture_action capture(state, action);
 	  
 	if (!p.isOnBoard()) return;
+	assert(p.isOnBoard());
+
 	state.template forEachEffect<PlayerTraits<P>::opponent,
 	  capture_action>(p, capture);
       }
@@ -31,7 +37,11 @@ namespace osl
       template <class Action>
       static void generate(const NumEffectState& state, Action& action)
       {
-	const Position position_king = state.template getKingPosition<P>();
+	const Position position_king = 
+	  Centering3x3::adjustCenter(state.template getKingPosition<P>());
+	generateTo(state,
+		   position_king,
+		   action);
 	generateTo(state,
 		   position_king + Board_Table.getOffsetForBlack(UL),
 		   action);
