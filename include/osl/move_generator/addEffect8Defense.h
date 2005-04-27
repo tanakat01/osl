@@ -3,6 +3,7 @@
 #include "osl/move_generator/pieceOnBoard.h"
 #include "osl/move_generator/addEffect.h"
 #include "osl/move_action/store.h"
+#include "osl/centering3x3.h"
 #include "osl/state/numEffectState.h"
 
 namespace osl
@@ -27,30 +28,34 @@ namespace osl
 
       static void generate(const NumEffectState& state, move_action::Store& action)
       {
-	const Position position_king = state.template getKingPosition<P>();
+	
+	const Position king =  state.template getKingPosition<P>();
+	const Position center = Centering3x3::adjustCenter(king);
+
+	generateTo(state, center, action);
 	generateTo(state,
-		   position_king + Board_Table.getOffsetForBlack(UL),
+		   center + Board_Table.getOffsetForBlack(UL),
 		   action);
 	generateTo(state,
-		   position_king + Board_Table.getOffsetForBlack(U),
+		   center + Board_Table.getOffsetForBlack(U),
 		   action);
 	generateTo(state,
-		   position_king + Board_Table.getOffsetForBlack(UR),
+		   center + Board_Table.getOffsetForBlack(UR),
 		   action);
 	generateTo(state,
-		   position_king + Board_Table.getOffsetForBlack(L),
+		   center + Board_Table.getOffsetForBlack(L),
 		   action);
 	generateTo(state,
-		   position_king + Board_Table.getOffsetForBlack(R),
+		   center + Board_Table.getOffsetForBlack(R),
 		   action);
 	generateTo(state,
-		   position_king + Board_Table.getOffsetForBlack(DL),
+		   center + Board_Table.getOffsetForBlack(DL),
 		   action);
 	generateTo(state,
-		   position_king + Board_Table.getOffsetForBlack(D),
+		   center + Board_Table.getOffsetForBlack(D),
 		   action);
 	generateTo(state,
-		   position_king + Board_Table.getOffsetForBlack(DR),
+		   center + Board_Table.getOffsetForBlack(DR),
 		   action);
 	action.moves->unique();
       }

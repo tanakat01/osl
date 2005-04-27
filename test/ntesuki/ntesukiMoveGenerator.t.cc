@@ -214,7 +214,7 @@ testGetAllDefenseMoves()
   GetAllDefenseMoves gdm(!isShortTest);
 
   osl::MoveVector moves;
-  gdm.generate<WHITE>(nState, moves);
+  gdm.generate<WHITE>(nState, moves, Position::STAND());
   CPPUNIT_ASSERT(moves.size() == 5 + 78 * 4 + 70 + 70 + 61);
 }
 
@@ -227,6 +227,7 @@ testGetDefenseMoves()
    * -- 玉の逃げ道を空ける     
    * -- 玉のまわり8近傍に利きをつけている駒(25近傍の駒?)を取る
    * -- 玉のまわり 8近傍に(守りの)利きをつけるによる defense
+   * -- 直前に動いた駒を取る手
    */
   SimpleState state=CsaString(
 			      "P1 *  *  *  *  *  *  * -OU * \n"
@@ -245,14 +246,20 @@ testGetDefenseMoves()
   GetDefenseMoves gdm(!isShortTest);
 
   osl::MoveVector moves;
-  gdm.generate<WHITE>(nState, moves);
-  CPPUNIT_ASSERT(moves.size() ==
-		 4 - 1 + /* -- 玉を動かす (12は自殺) */
-		 4 * 2 + /* -- 玉のまわり 8近傍に駒を打つ */
-		 1 + /* -- 玉の逃げ道を空ける */
-		 1 + /* -- 玉のまわり8近傍に利きをつけている駒(25近傍の駒?)を取る */
-		 5 + 6/* -- 玉のまわり 8近傍に(守りの)利きをつけるによる defense */
-		 );
+  gdm.generate<WHITE>(nState, moves, Position(2, 6));
+  CPPUNIT_ASSERT_EQUAL( /* -- 玉を動かす (12は自殺) */
+		       4 - 1 +
+		        /* -- 玉のまわり 8近傍に駒を打つ */
+		       7 * 2 +
+		       /* -- 玉の逃げ道を空ける */
+		       1 +
+		       /* -- 玉のまわり8近傍に利きをつけている駒(25近傍の駒?)を取る */
+		       1 +
+		       /* -- 玉のまわり 8近傍に(守りの)利きをつけるによる defense */
+		       6 + 7 + 1 +
+		       /* -- 直前に動いた駒を取る手 */
+		       1,
+		       int(moves.size()));
 }
 
 
