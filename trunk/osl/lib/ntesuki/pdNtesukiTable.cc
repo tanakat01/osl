@@ -49,7 +49,7 @@ isConsistent() const
   {
     const HashKey key = it->first;
     const PdNtesukiRecord* record = &(it->second.front());
-    const Move best_move = record->getBestMove();
+    const Move best_move = record->getBestMove(pass_left);
 
     if (!best_move.isInvalid())
     {
@@ -166,22 +166,7 @@ checkAttackProof(const osl::ntesuki::PdNtesukiTable* table,
 		 const osl::ntesuki::PdNtesukiRecord *record,
 		 int pass_left)
 {
-  const Move m = record->getBestMove();
-  if ((0 == pass_left) &&
-      (!osl::move_classifier::PlayerMoveAdaptor<osl::move_classifier::Check>::
-       isMember(state, m)))
-  {
-    std::cerr << m << "\n is not a check move in:\n"
-	      << key.getSignature() << "\n" << state;
-    for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
-    {
-      std::cerr << i << "\t"
-		<< (*record)[i]
-		<< "\n";
-    
-    }
-    return false;
-  }
+  const Move m = record->getBestMove(pass_left);
   const HashKey key_child = key.newHashWithMove(m);
   const PdNtesukiRecord* record_child = table->find(key_child, m.to());
   if (!record_child || 
@@ -283,7 +268,7 @@ checkDefenseDisproof(const osl::ntesuki::PdNtesukiTable* table,
     return true;
 
 
-  const Move m = record->getBestMove();
+  const Move m = record->getBestMove(pass_left);
   if (m.isInvalid())
   {
     std::cerr << "move invalid is best move?\n"
@@ -327,6 +312,14 @@ isConsistent(const HashKey& key, const NumEffectState& state) const
   {
     for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
     {
+      if (record->getBestMove(i).isNormal()
+	  && !(*record)[i].isCheckmateSuccess()
+	  )
+	return false;
+    }
+
+    for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
+    {
       if ((*record)[i].isCheckmateSuccess())
       {
 	//might have been proven by a less ntesuki
@@ -341,6 +334,13 @@ isConsistent(const HashKey& key, const NumEffectState& state) const
   }
   else
   {
+    for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
+    {
+      if (!record->getBestMove(i).isInvalid()
+	  && !(*record)[i].isCheckmateFail()
+	  )
+	return false;
+    }
     for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
     {
       if ((*record)[i].isCheckmateSuccess() &&

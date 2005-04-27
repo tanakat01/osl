@@ -77,48 +77,61 @@ void
 osl::ntesuki::DumpPdNtesukiTable::
 attack (int min_ntesuki,
 	int cur_ntesuki,
-	const HashKey& hash_key,
+	const HashKey& key,
 	const Move last_move,
 	int depth_left)
 {
-
-  assert (cur_ntesuki >= 0); 
-  if (check_update_visited(hash_key, last_move)) return;
-  const PdNtesukiRecord *record = table.find(hash_key, last_move.to());
+  assert(key.isPlayerOfTurn(table.attacker));
+  assert(cur_ntesuki >= 0); 
+  if (check_update_visited(key, last_move)) return;
+  const PdNtesukiRecord *record = table.find(key, last_move.to());
   assert(record);
   assert(((*record)[cur_ntesuki]).isCheckmateSuccess() || verbose);
 
-  Move best_move = record->getBestMove();
 
-  print_node(hash_key, last_move, cur_ntesuki, true);
+  print_node(key, last_move, cur_ntesuki, true);
   if (0 == depth_left) return;
-	
-  const HashKey child_hash_key =
-    hash_key.newHashWithMove(best_move);
-  const PdNtesukiRecord *record_child =
-    table.find(child_hash_key, best_move.to());
-	  
-  int child_ntesuki;
-  for (child_ntesuki = 0; child_ntesuki < cur_ntesuki; ++child_ntesuki)
+
+  for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
   {
-    if ((*record_child)[child_ntesuki].isCheckmateSuccess())
-      break;
+    Move best_move = record->getBestMove(i);
+    if (best_move.isInvalid()) continue;
+
+    const HashKey child_key =
+      key.newHashWithMove(best_move);
+    const PdNtesukiRecord *record_child =
+      table.find(child_key, best_move.to());
+
+    if (!record_child)
+    {
+      std::cerr << "child not found\n"
+		<< key << "\n --"
+		<< best_move << " -->\n"
+		<< child_key << "\n";
+      return;
+    }
+    int child_ntesuki;
+    for (child_ntesuki = 0; child_ntesuki < cur_ntesuki; ++child_ntesuki)
+    {
+      if ((*record_child)[child_ntesuki].isCheckmateSuccess())
+	break;
+    }
+
+    if(!((*record_child)[child_ntesuki]).isCheckmateSuccess())
+    {
+      std::cerr << best_move << "is corrupt in table\n";
+      return;
+    }
+
+    os << "\"" << key
+       << "\" -> \"" << child_key
+       << "\"\t [label=\"" << best_move
+       << "\"];\n";
+    print_node(child_key, best_move, child_ntesuki, false);
+
+    defense (min_ntesuki, child_ntesuki, child_key,
+	     best_move, depth_left - 1);
   }
-
-  if(!((*record_child)[child_ntesuki]).isCheckmateSuccess())
-  {
-    std::cerr << best_move << "\n";
-    abort();
-  }
-
-  os << "\"" << hash_key
-     << "\" -> \"" << child_hash_key
-     << "\"\t [label=\"" << best_move
-     << "\"];\n";
-  print_node(child_hash_key, best_move, child_ntesuki, false);
-
-  defense (min_ntesuki, child_ntesuki, child_hash_key,
-	   best_move, depth_left - 1);
 }
       
 /* =============================================================================
@@ -132,9 +145,10 @@ defense(int min_ntesuki,
 	const Move last_move,
 	int depth_left)
 {
+  assert(key.isPlayerOfTurn(alt(table.attacker)));
+  assert (cur_ntesuki >= 0);
   bool show = true;
 
-  assert (cur_ntesuki >= 0);
   if (check_update_visited(key, last_move)) return;
 
   const PdNtesukiRecord *record = table.find(key, last_move.to());
@@ -158,7 +172,8 @@ defense(int min_ntesuki,
     print_node(key, last_move, cur_ntesuki, false);
   }
   if (0 == depth_left) return;
-	
+  if ((*record)[cur_ntesuki] == ProofDisproof::NoEscape())
+    return;
   //pass
   if (0 != cur_ntesuki && cur_ntesuki != min_ntesuki)
   {
@@ -167,8 +182,16 @@ defense(int min_ntesuki,
     const PdNtesukiRecord *record_pass =
       table.find(pass_key, Position::STAND());
 
-    if(record_pass)
+    /* POSSIBLE_BUG a invalid stat was generated?
+     *  If the state after pass exists and is not a checkmate success,
+     *  it is highly likely to be a state where White is under check
+     *  and is Black's turn. Must have a way to know what it really is.
+     */
+    if(record_pass &&
+       (*record_pass)[cur_ntesuki - 1].isCheckmateSuccess())
     {
+
+      assert ((*record_pass)[cur_ntesuki - 1].isCheckmateSuccess());
       if (show)
       {
 	os << "\"" << key
@@ -181,8 +204,9 @@ defense(int min_ntesuki,
     }
     else
     {
-      //cannot pass (under attack)
-      //assert(verbose);
+      /* cannot pass (under attack)
+       *  TODO want to confirm it is a state under attack
+       */
     }
   }
 
