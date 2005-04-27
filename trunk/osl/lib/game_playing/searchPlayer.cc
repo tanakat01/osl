@@ -121,9 +121,14 @@ void osl::game_playing::
 SearchPlayer::pushMove(Move move)
 {
   if (table_ptr.get() && (move == search_result_ptr->best_move))
+  {
     table_stack_ptr->pushMove(move, search_result_ptr->root, *table_ptr);
+    table_ptr->clear();
+  }
   else
+  {
     table_stack_ptr->pushMove(move);
+  }
 }
 void osl::game_playing::
 SearchPlayer::popMove()
