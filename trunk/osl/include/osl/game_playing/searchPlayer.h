@@ -4,6 +4,7 @@
 #include "osl/game_playing/computerPlayer.h"
 #include "osl/misc/alarm.h"
 #include <boost/scoped_ptr.hpp>
+#include <boost/thread.hpp>
 
 namespace osl
 {
@@ -31,6 +32,7 @@ namespace osl
       bool verbose;
       boost::scoped_ptr<search::SimpleHashTable> table_ptr;
       struct CheckmateSearcher;
+      struct NtesukiThread;
       boost::scoped_ptr<CheckmateSearcher> checkmate_ptr;
       boost::scoped_ptr<search::SearchRecorder> recorder_ptr;
       boost::scoped_ptr<search::BigramKillerMove> bigram_ptr;
