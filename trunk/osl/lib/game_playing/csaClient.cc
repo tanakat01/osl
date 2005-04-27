@@ -189,7 +189,8 @@ CsaClient::computeMove(int& consumed)
 	  finishSearchThread();
 	  break;
 	}
-	sleep(1);
+	timespec rq = { 1, 0 }, rm;
+	nanosleep(&rq, &rm);
       }
       consumed = time(0) - start_time;
       if (consumed == 0)
