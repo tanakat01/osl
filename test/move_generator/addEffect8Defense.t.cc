@@ -50,7 +50,13 @@ testSimple0()
     MoveVector moves;
     Store store(moves);
     AddEffect8Defense<WHITE>::generate(state, store);
-    CPPUNIT_ASSERT_EQUAL((size_t)16u, moves.size());
+    std::cerr << moves;
+    CPPUNIT_ASSERT_EQUAL((size_t)
+			 (7 + 4	/*Drop GOLD*/
+			 + 2	/*KING*/
+			 + 4	/*GOLD*/
+			 + 4	/*ROOK*/),
+			 moves.size());
   }
 }
 

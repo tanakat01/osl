@@ -20,10 +20,12 @@ class CaptureEffectToAroundKing8Test : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(CaptureEffectToAroundKing8Test);
   CPPUNIT_TEST(testSimple0);
+  CPPUNIT_TEST(testCentering0);
   CPPUNIT_TEST(testTest11);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testSimple0();
+  void testCentering0();
   void testTest11();
 };
 
@@ -56,6 +58,31 @@ testSimple0()
     Store store(moves);
     CaptureEffectToAroundKing8<WHITE>::generate<>(state, store);
     CPPUNIT_ASSERT_EQUAL((size_t)3u, moves.size());
+  }
+}
+
+void CaptureEffectToAroundKing8Test::
+testCentering0()
+{
+  SimpleState sstate=CsaString(
+			       "P1-OU-KE-GI *  *  *  * +HI * \n"
+			       "P2 *  *  *  *  *  *  * -KI * \n"
+			       "P3 *  *  *  *  *  *  * +FU * \n"
+			       "P4 *  * +KI *  *  *  * -HI * \n"
+			       "P5 *  *  *  *  *  *  *  *  * \n"
+			       "P6 *  *  *  *  *  *  *  *  * \n"
+			       "P7 *  *  *  *  *  *  *  *  * \n"
+			       "P8 *  * +OU *  *  *  *  *  * \n"
+			       "P9 *  *  * +KY *  *  *  *  * \n"
+			       "P+00KI\n"
+			       "P-00AL\n"
+			       "-\n").getInitialState();
+  NumEffectState state(sstate);
+  {
+    MoveVector moves;
+    Store store(moves);
+    CaptureEffectToAroundKing8<WHITE>::generate<>(state, store);
+    CPPUNIT_ASSERT_EQUAL((size_t)2u, moves.size());
   }
 }
 
