@@ -207,7 +207,11 @@ namespace osl
       {
 	return (p == BLACK) ? lowerBound() : upperBound();
       }
-    
+      void resetValue()
+      {
+	lower_limit = -1;
+	upper_limit = -1;
+      }
       /** high fail ¤¹¤ë¤« */
       template <Player P>
       bool hasGreaterLowerBound(int limit, int threshold, int& val) const
