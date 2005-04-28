@@ -25,7 +25,7 @@ public:
     moves.push_back(m76fu);
     moves.push_back(m34fu);
     
-    BookPlayer white(new RecordTracer(moves), new ResignPlayer(WHITE));
+    BookPlayer white(new RecordTracer(moves), new ResignPlayer());
     std::ostringstream log;
     CsaLogger *logger = new CsaLogger(log);
     std::istringstream is("7g7f\n");

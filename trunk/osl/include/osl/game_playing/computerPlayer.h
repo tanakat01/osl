@@ -4,6 +4,7 @@
 #define GAME_PLAYING_COMPUTERPLAYER_H
 
 #include "osl/move.h"
+#include "osl/misc/carray.h"
 #include <boost/scoped_ptr.hpp>
 namespace osl
 {
@@ -12,13 +13,7 @@ namespace osl
     class GameState;
     class ComputerPlayer
     {
-      const Player my_turn;
     public:
-      ComputerPlayer(Player turn) : my_turn(turn)
-      {
-      }
-      /** 彼が指すべき手番 */
-      Player myTurn() const { return my_turn; }
       virtual ~ComputerPlayer();
       virtual void pushMove(Move m)=0;
       virtual void popMove()=0;
@@ -38,9 +33,6 @@ namespace osl
     class ResignPlayer : public ComputerPlayer
     {
     public:
-      ResignPlayer(Player turn) : ComputerPlayer(turn)
-      {
-      }
       ~ResignPlayer();
       void pushMove(Move m);
       void popMove();
@@ -55,9 +47,6 @@ namespace osl
     class RandomPlayer : public ComputerPlayer
     {
     public:
-      RandomPlayer(Player turn) : ComputerPlayer(turn)
-      {
-      }
       ~RandomPlayer();
       void pushMove(Move m);
       void popMove();

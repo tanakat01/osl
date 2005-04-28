@@ -37,7 +37,7 @@ void AlphaBetaPlayerTest::testResign()
 			 "P-00AL\n"
 			 "-\n").getInitialState());
   const GameState gs(state);
-  PlainAlphaBetaPlayer player(WHITE);
+  PlainAlphaBetaPlayer player;
   const Move best_move = player.selectBestMove(gs, seconds);
   CPPUNIT_ASSERT_EQUAL(Move::INVALID(), best_move);
 }
@@ -58,7 +58,7 @@ void AlphaBetaPlayerTest::testWin()
 			 "P-00AL\n"
 			 "+\n").getInitialState());
   const GameState gs(state);
-  PlainAlphaBetaPlayer player(BLACK);
+  PlainAlphaBetaPlayer player;
   const Move best_move = player.selectBestMove(gs, seconds);
   const Move expected(Position(5,2), GOLD, BLACK);
   CPPUNIT_ASSERT_EQUAL(expected, best_move);

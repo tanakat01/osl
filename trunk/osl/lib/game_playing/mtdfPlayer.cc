@@ -12,8 +12,7 @@
 /* ------------------------------------------------------------------------- */
 
 osl::game_playing::
-PlainMtdfPlayer::PlainMtdfPlayer(Player turn)
-  : SearchPlayer(turn)
+PlainMtdfPlayer::PlainMtdfPlayer()
 {
 }
 
@@ -47,8 +46,7 @@ PlainMtdfPlayer::isReasonableMove(const GameState& gs,
 /* ------------------------------------------------------------------------- */
 
 osl::game_playing::
-ProgressMtdfPlayer::ProgressMtdfPlayer(Player turn)
-  : SearchPlayer(turn)
+ProgressMtdfPlayer::ProgressMtdfPlayer()
 {
 }
 
@@ -83,8 +81,7 @@ ProgressMtdfPlayer::isReasonableMove(const GameState& gs,
 /* ------------------------------------------------------------------------- */
 
 osl::game_playing::
-EachPlayerProgressMtdfPlayer::EachPlayerProgressMtdfPlayer(Player turn)
-  : SearchPlayer(turn)
+EachPlayerProgressMtdfPlayer::EachPlayerProgressMtdfPlayer()
 {
 }
 

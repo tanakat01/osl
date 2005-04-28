@@ -14,8 +14,6 @@ GameManager::GameManager(ComputerPlayer *black, ComputerPlayer *white,
 			 CsaLogger *l)
   : state(new GameState(SimpleState(HIRATE))), logger(l)
 {
-  assert((black == 0) || (black->myTurn() == BLACK));
-  assert((white == 0) || (white->myTurn() == WHITE));
   players[playerToIndex(BLACK)] = black;
   players[playerToIndex(WHITE)] = white;
   computers[playerToIndex(BLACK)] = false;

@@ -12,8 +12,7 @@
 /* ------------------------------------------------------------------------- */
 
 osl::game_playing::
-PlainAlphaBetaPlayer::PlainAlphaBetaPlayer(Player turn)
-  : SearchPlayer(turn)
+PlainAlphaBetaPlayer::PlainAlphaBetaPlayer()
 {
 }
 
@@ -47,8 +46,7 @@ PlainAlphaBetaPlayer::isReasonableMove(const GameState& gs,
 
 /* ------------------------------------------------------------------------- */
 osl::game_playing::
-ProgressAlphaBetaPlayer::ProgressAlphaBetaPlayer(Player turn)
-  : SearchPlayer(turn)
+ProgressAlphaBetaPlayer::ProgressAlphaBetaPlayer()
 {
 }
 
@@ -82,8 +80,7 @@ ProgressAlphaBetaPlayer::isReasonableMove(const GameState& gs,
 
 /* ------------------------------------------------------------------------- */
 osl::game_playing::
-EachPlayerProgressAlphaBetaPlayer::EachPlayerProgressAlphaBetaPlayer(Player turn)
-  : SearchPlayer(turn)
+EachPlayerProgressAlphaBetaPlayer::EachPlayerProgressAlphaBetaPlayer()
 {
 }
 
