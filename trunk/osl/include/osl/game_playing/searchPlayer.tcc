@@ -35,59 +35,14 @@ struct osl::game_playing::SearchPlayer::SearchResult
 struct
 osl::game_playing::SearchPlayer::NtesukiThread
 {
+  explicit NtesukiThread(Move& next_move,
+			 volatile bool *thread_finished,
+			 volatile bool *stop_flag,
+			 NumEffectState state);
 
-public:
-  NtesukiThread(Move& nextMove,
-		volatile bool *thread_finished,
-		volatile bool *stop_flag,
-		NumEffectState state)
-    : nextMove(nextMove), thread_finished(thread_finished),
-      stop_flag(stop_flag), state(state)
-  {
-  }
+  void operator()();
 
-  void operator() () {
-    std::cerr << "start ntesuki search\n";
-    *thread_finished = false;
-
-    const Player P = state.getTurn();
-    const HashKey key = osl::HashKey::calcHash(state);;
-
-    boost::scoped_ptr<osl::ntesuki::NtesukiAttackMoveGenerator>
-      gam(new osl::ntesuki::GetAttackMoves());
-    boost::scoped_ptr<osl::ntesuki::NtesukiDefenseMoveGenerator>
-      gdm(new osl::ntesuki::GetDefenseMoves());
-
-    osl::ntesuki::NtesukiSearcher
-      searcher(state, gam.get(), gdm.get(), P, 500000u, stop_flag, true, 2);
-
-    try
-    {
-      int ntesukiNum = searcher.searchSlow(P, 10000000);
-      if (-1 != ntesukiNum)
-      {
-	const osl::ntesuki::PdNtesukiTable& table
-	  = searcher.getTable();
-	const osl::ntesuki::PdNtesukiRecord *record
-	  = table.find(key, Position::STAND());
-	nextMove = record->getBestMove(ntesukiNum);
-      }
-    }
-    catch (ntesuki::ReadNodeLimit& e)
-    {
-    }
-    catch (ntesuki::TableFull& e)
-    {
-    }
-    catch (std::runtime_error& e)
-    {
-      std::cerr << e.what() << "\n";
-    }
-    std::cerr << "end ntesuki search\n";
-    *thread_finished = true;
-  }
-private:
-  Move& nextMove;
+  Move& next_move;
   volatile bool *thread_finished;
   volatile bool *stop_flag;
   NumEffectState state;
@@ -106,14 +61,13 @@ SearchPlayer::searchWithSecondsForThisMove(const GameState& state, Searcher& sea
   const MoveStack& history = state.moveHistory();
 
 #ifdef USE_NTESUKI
-  volatile bool thread_finished;
+  volatile bool ntesuki_thread_finished;
   volatile bool stop_ntesuki;
-  Move nextMove = Move::INVALID();
+  Move ntesuki_next_move = Move::INVALID();
 
-  NtesukiThread thread(nextMove, &thread_finished,
+  NtesukiThread thread(ntesuki_next_move, &ntesuki_thread_finished,
 		       &stop_ntesuki, state.state());
-  boost::thread ntesukiThread(thread);
-  std::cerr << "start normal search\n";
+  boost::thread ntesuki_thread(thread);
 #endif
   category::BigramHistory::setupTable(state.getInitialState(),
 				      state.state(), history);
@@ -137,24 +91,23 @@ SearchPlayer::searchWithSecondsForThisMove(const GameState& state, Searcher& sea
   search_result_ptr->root = state.state().getHash();
   search_result_ptr->best_move = best_move;
 #ifdef USE_NTESUKI
-  if (nextMove.isNormal())
+  if (ntesuki_thread_finished)
   {
-    std::cerr << "move chosen by ntesuki\n";
-    return nextMove;
-  }
-
-  if (!thread_finished)
-  {
-    stop_ntesuki = true;
-    ntesukiThread.join();
-    std::cerr << "ntesuki_forced_finish\t" << thread_finished << "\n";
+    if (ntesuki_next_move.isNormal())
+    {
+      return ntesuki_next_move;
+    }
+    else
+    {
+      //ntesuki_finished
+    }
   }
   else
   {
-    std::cerr << "ntesuki_finished\t\t" << thread_finished << "\n";
+    //force_finish
+    stop_ntesuki = true;
+    ntesuki_thread.join();
   }
-
-
 #endif
   return best_move;
 }
