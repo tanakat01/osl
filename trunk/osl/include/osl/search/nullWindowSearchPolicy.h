@@ -37,7 +37,7 @@ namespace osl
 	const NullWindow window() const { return my_window; }
 	template <class Recorder>
 	TableHit isOutOfWindow(Player p, const SimpleHashRecord& record, 
-			   int limit, int& val, const Recorder& recorder) const
+			       int limit, int& val, const Recorder& recorder) const
 	{
 	  assert(P == p);
 	  return NullWindowUtil<P,NullWindowSearch,best_move_extension>::
