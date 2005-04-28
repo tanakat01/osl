@@ -200,7 +200,8 @@ computeBestMoveOfPlayer(int limit)
   if (record_in_table)
   {
     best_move_in_table = record->bestMove();
-    if (! best_move_in_table.getMove().isNormal())
+    if ((! best_move_in_table.getMove().isNormal())
+	|| (best_move_in_table.record == 0))
     {
       best_move_in_table = SearchMove(); // invalidate
     }

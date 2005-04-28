@@ -80,6 +80,13 @@ namespace osl
 	if (best_move.validMove())
 	{
 	  // 局面表の再利用をしている場合，best_move.record は null の場合あり
+	  if (! (isWinValue(P, val) || isWinValue(alt(P), val)
+		 || (val == drawValue()) || best_move.getMove().isPass()))
+	  {
+	    if (! best_move.record)
+	      abort(best_move.getMove());
+	    assert(best_move.record || abort(best_move.getMove()));
+	  }
 	  MoveLogProb store_move = best_move.moveLogProb();
 	  store_move.setLogProbAtLeast(Probabilities::TableMove);
 	  record->setLowerBound(P, limit, 
