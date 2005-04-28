@@ -79,9 +79,7 @@ namespace osl
 	recorder.tableStoreLowerBound(P, best_move.moveLogProb(), val, limit);
 	if (best_move.validMove())
 	{
-	  if (! (isWinValue(P, val) || isWinValue(alt(P), val)
-		 || (val == drawValue()) || best_move.getMove().isPass()))
-	    assert(best_move.record || abort(best_move.getMove()));
+	  // 局面表の再利用をしている場合，best_move.record は null の場合あり
 	  MoveLogProb store_move = best_move.moveLogProb();
 	  store_move.setLogProbAtLeast(Probabilities::TableMove);
 	  record->setLowerBound(P, limit, 
