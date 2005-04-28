@@ -16,7 +16,7 @@ namespace osl
     class PlainAlphaBetaPlayer : public SearchPlayer
     {
     public:
-      PlainAlphaBetaPlayer(Player turn);
+      PlainAlphaBetaPlayer();
       ~PlainAlphaBetaPlayer();
       const Move searchWithSecondsForThisMove(const GameState&, int seconds);
       bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
@@ -28,7 +28,7 @@ namespace osl
     class ProgressAlphaBetaPlayer : public SearchPlayer
     {
     public:
-      ProgressAlphaBetaPlayer(Player turn);
+      ProgressAlphaBetaPlayer();
       ~ProgressAlphaBetaPlayer();
       const Move searchWithSecondsForThisMove(const GameState&, int seconds);
       bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
@@ -40,7 +40,7 @@ namespace osl
     class EachPlayerProgressAlphaBetaPlayer : public SearchPlayer
     {
     public:
-      EachPlayerProgressAlphaBetaPlayer(Player turn);
+      EachPlayerProgressAlphaBetaPlayer();
       ~EachPlayerProgressAlphaBetaPlayer();
       const Move searchWithSecondsForThisMove(const GameState&, int seconds);
       bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);

@@ -42,7 +42,7 @@ namespace osl
       boost::scoped_ptr<SearchResult> search_result_ptr;
       AlarmSwitch stop_flag;
     public:
-      SearchPlayer(Player turn);
+      SearchPlayer();
       ~SearchPlayer();
 
       /** µÍ¾­´ýÃµº÷¹ç·×¤Î¾å¸Â */

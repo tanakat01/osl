@@ -39,7 +39,7 @@ void MtdfPlayerTest::testResign()
 			 "P-00AL\n"
 			 "-\n").getInitialState());
   const GameState gs(state);
-  PlainMtdfPlayer player(WHITE);
+  PlainMtdfPlayer player;
   const Move best_move = player.selectBestMove(gs, seconds);
   CPPUNIT_ASSERT_EQUAL(Move::INVALID(), best_move);
 }
@@ -60,7 +60,7 @@ void MtdfPlayerTest::testWin()
 			 "P-00AL\n"
 			 "+\n").getInitialState());
   const GameState gs(state);
-  PlainMtdfPlayer player(BLACK);
+  PlainMtdfPlayer player;
   const Move best_move = player.selectBestMove(gs, seconds);
   const Move expected(Position(5,2), GOLD, BLACK);
   CPPUNIT_ASSERT_EQUAL(expected, best_move);
@@ -82,7 +82,7 @@ void MtdfPlayerTest::testIsReasonableMove()
 			 "P-00AL\n"
 			 "+\n").getInitialState());
   const GameState gs(state);
-  PlainMtdfPlayer player(BLACK);
+  PlainMtdfPlayer player;
   const Move m52to(Position(5,3),Position(5,2),PPAWN,PTYPE_EMPTY,true,BLACK);
   CPPUNIT_ASSERT(! player.isReasonableMove(gs, m52to,1));
   const Move m52ki(Position(6,3),SILVER,BLACK);	// TODO: 詰ませるとassert?

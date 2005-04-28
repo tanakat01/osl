@@ -18,9 +18,8 @@
 #include <iostream>
 
 osl::game_playing::
-SearchPlayer::SearchPlayer(Player turn)
-  : ComputerPlayer(turn),
-    limit(1200), node_limit(200000), table_size(10000),
+SearchPlayer::SearchPlayer()
+  : limit(1200), node_limit(200000), table_size(10000),
     table_record_limit(-5), initial_limit(600), deepening_step(200),
     total_checkmate_limit(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT),
     verbose(false), 

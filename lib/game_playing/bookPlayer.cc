@@ -8,7 +8,7 @@
 osl::game_playing::
 BookPlayer::
 BookPlayer(OpeningBookTracer *b, ComputerPlayer *s)
-  : ComputerPlayer(s->myTurn()), book(b), searcher(s)
+  : book(b), searcher(s)
 {
 }
 
