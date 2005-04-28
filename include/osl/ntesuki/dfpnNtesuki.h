@@ -124,15 +124,10 @@ namespace osl
        */
       template <Player P> int search();
 
-      int searchSlow(Player P, int rnl = 160000)
+      int searchSlow(Player attacker, int rnl = 160000)
       {
-	/* !!TODO!!
-	 * should change this to something like
-	 *  search form this turn of player
-	 */
-	ntesuki_assert(P == table.attacker);
 	read_node_limit = rnl;
-	if (P == BLACK)
+	if (attacker == BLACK)
 	  return search<BLACK>();
 	else
 	  return search<WHITE>();
