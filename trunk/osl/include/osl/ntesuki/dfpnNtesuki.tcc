@@ -415,7 +415,7 @@ attack(const HashKey& key,
 	}
 	else if (0 == proof)//µÍ¤ß
 	{
-	  assert(disproof >= ProofDisproof::DISPROOF_LIMIT);
+	  ntesuki_assert(disproof >= ProofDisproof::DISPROOF_LIMIT);
 	  result = ProofDisproof::Checkmate();
 	  (*record)[pass_left] = result;
 	  TRY_DFPN;
@@ -962,11 +962,10 @@ defense(const HashKey& key, unsigned int proofLimit, unsigned int disproofLimit,
   }
 }
 
-template <Player P>
+template <Player Attacker>
 int  osl::ntesuki::NtesukiSearcher::
 search()
 {
-  assert (P == table.attacker);
   const HashKey key = HashKey::calcHash(state);
   result = ProofDisproof::Bottom();
 
@@ -975,17 +974,32 @@ search()
 	 && passLimit < maxPass;
        ++passLimit)
   {
+    ntesuki_assert (table.attacker == Attacker);
     if (verbose) std::cerr << "passlimit\t" << passLimit << "...";
-    if (P == state.getTurn())
+
+    if (Attacker == state.getTurn())
     {
-      attack<P>(key, INITIAL_PROOF_LIMIT, INITIAL_DISPROOF_LIMIT,
-		passLimit, 0);
+      attack<Attacker>(key, INITIAL_PROOF_LIMIT, INITIAL_DISPROOF_LIMIT,
+		       passLimit, 0);
     }
-    else//P != state.getTurn()
+    else//P != attacker
     {
-      defense<PlayerTraits<P>::opponent >(key, INITIAL_PROOF_LIMIT,
-					  INITIAL_DISPROOF_LIMIT,
-					  passLimit, Position::STAND(), 0);
+      if (0 == passLimit)
+      {
+	const Position defense_king_position
+	  = state.template getKingPosition<PlayerTraits<Attacker>::opponent>();
+	const bool under_attack
+	  = state.hasEffectBy(Attacker, defense_king_position);
+	if (!under_attack)
+	{
+	  if (verbose) std::cerr << "No Check" << std::endl;
+	  continue;
+	}
+      }
+      defense<PlayerTraits<Attacker>::opponent>(key, INITIAL_PROOF_LIMIT,
+						 INITIAL_DISPROOF_LIMIT,
+						 passLimit,
+						 Position::STAND(), 0);
     }
     ntesuki_assert(table.isConsistent(key, state));
     if (verbose) std::cerr << result << std::endl;
