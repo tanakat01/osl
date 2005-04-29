@@ -24,7 +24,7 @@ PlainMtdfPlayer::~PlainMtdfPlayer()
 osl::game_playing::ComputerPlayer* osl::game_playing::
 PlainMtdfPlayer::clone() const 
 {
-  return new PlainMtdfPlayer(*this);
+  return cloneIt(*this);
 }
 
 const osl::Move osl::game_playing::
@@ -64,7 +64,7 @@ ProgressMtdfPlayer::~ProgressMtdfPlayer()
 osl::game_playing::ComputerPlayer* osl::game_playing::
 ProgressMtdfPlayer::clone() const 
 {
-  return new ProgressMtdfPlayer(*this);
+  return cloneIt(*this);
 }
 
 const osl::Move osl::game_playing::
@@ -104,7 +104,7 @@ EachPlayerProgressMtdfPlayer::~EachPlayerProgressMtdfPlayer()
 osl::game_playing::ComputerPlayer* osl::game_playing::
 EachPlayerProgressMtdfPlayer::clone() const 
 {
-  return new EachPlayerProgressMtdfPlayer(*this);
+  return cloneIt(*this);
 }
 
 const osl::Move osl::game_playing::

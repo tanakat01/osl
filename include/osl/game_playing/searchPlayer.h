@@ -68,6 +68,8 @@ namespace osl
        */
       const Move selectBestMove(const GameState&, int);
     protected:
+      template <class Searcher>
+      ComputerPlayer* cloneIt(const Searcher&) const;
       void setUpTable(const GameState&, int draw);
       template <class Searcher>
       const Move searchWithSecondsForThisMove(const GameState&, Searcher&, int);

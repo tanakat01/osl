@@ -50,6 +50,13 @@ osl::game_playing::SearchPlayer::NtesukiThread
 #endif
 
 template <class Searcher>
+osl::game_playing::ComputerPlayer* osl::game_playing::
+SearchPlayer::cloneIt(const Searcher& copy) const
+{
+  return new Searcher(copy);
+}
+
+template <class Searcher>
 const osl::Move osl::game_playing::
 SearchPlayer::searchWithSecondsForThisMove(const GameState& state, Searcher& searcher, 
 					   int seconds_for_this_move)
