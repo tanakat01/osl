@@ -9,11 +9,15 @@ ProgressEval::setValues(const SimpleState& state, Progress16 progress16,
 			PieceValues& out)
 {
   PieceValues opening, endgame;
+  const NumEffectState nstate(state);
+  const progress_t progress(nstate);
   opening_eval_t::setValues(state, opening);
   endgame_eval_t::setValues(state, endgame);
   for (int i=0; i<Piece::SIZE; ++i)
   {
-    out[i] = composeValue(opening[i] & (~1), endgame[i] & (~1), progress16);
+    out[i] = composeValue(opening[i] & (~1), endgame[i] & (~1), progress16,
+			  progress.progress16(BLACK),
+			  progress.progress16(WHITE));
   }
 }
 
