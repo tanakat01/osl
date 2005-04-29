@@ -334,10 +334,13 @@ defenseForProof(const HashKey& key,
   MoveVector moves;
   MoveVector moves_orig;
 
+#ifndef NDEBUG
   const Position kingPosition 
     = state.template getKingPosition<P>();
   const bool underAttack
     = state.hasEffectBy(PlayerTraits<P>::opponent, kingPosition);
+  ntesuki_assert (underAttack || (pass_left > 0));
+#endif
 
   if (record->needMoveGeneration())
   {
@@ -353,8 +356,6 @@ defenseForProof(const HashKey& key,
     (*record)[pass_left] = result;
     RETURN;
   }
-
-  ntesuki_assert (underAttack || (pass_left > 0));
 
   /*
    * ここで、受け方が反撃の即詰がないか調べる
