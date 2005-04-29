@@ -334,13 +334,11 @@ defenseForProof(const HashKey& key,
   MoveVector moves;
   MoveVector moves_orig;
 
-#ifndef NDEBUG
   const Position kingPosition 
     = state.template getKingPosition<P>();
   const bool underAttack
     = state.hasEffectBy(PlayerTraits<P>::opponent, kingPosition);
   ntesuki_assert (underAttack || (pass_left > 0));
-#endif
 
   if (record->needMoveGeneration())
   {
@@ -378,48 +376,48 @@ defenseForProof(const HashKey& key,
     /*
      * パスを確かめる
      */
-    const Move pass = Move::PASS(P);
-    const HashKey key_pass =
-      key.newHashWithMove(pass);
-    const HashKey key_pass_orig =
-      key_orig.newHashWithMove(pass);
-    
-#ifndef NDEBUG
-    PdNtesukiRecord *record_pass_orig =
-      table.find(key_pass_orig, Position::STAND());
-    if (!record_pass_orig)
+    if (!underAttack)
     {
-      std::cerr << state;
-      std::cerr << (*record_orig)[pass_left] << "\n";
-      std::cerr << "pass_left\t" << pass_left << "\n";
+      const Move pass = Move::PASS(P);
+      const HashKey key_pass =
+	key.newHashWithMove(pass);
+      const HashKey key_pass_orig =
+	key_orig.newHashWithMove(pass);
+      
+      PdNtesukiRecord *record_pass_orig =
+	table.find(key_pass_orig, Position::STAND());
+      if (!record_pass_orig)
+      {
+	/* Original state was "under attack"
+	 * TODO check if the original state was "under attack"
+	 */
+      }
+      
+      PdNtesukiRecord *record_pass =
+	table.find(key_pass, Position::STAND());
+      if (record_pass && (*record_pass)[pass_left - 1].isFinal())
+      {
+	result = (*record_pass)[pass_left - 1];
+      }
+      else
+      {
+	DefenseHelperProof<NtesukiSimulationSearcher, P> helper(this,
+								key_pass,
+								key_pass_orig,
+								pass_left - 1,
+								distance + 1);
+	TRY_DFPN;
+	ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path, pass, helper);
+	CATCH_DFPN;
+      }
+      
+      if (result.isCheckmateFail())
+      {
+	if (debug) std::cerr << "(pass now blocks this attack)\n";
+	RETURN;
+      }
+      ntesuki_assert(result.isCheckmateSuccess());
     }
-    ntesuki_assert (record_pass_orig);
-#endif
-    
-    PdNtesukiRecord *record_pass =
-      table.find(key_pass, Position::STAND());
-    if (record_pass && (*record_pass)[pass_left - 1].isFinal())
-    {
-      result = (*record_pass)[pass_left - 1];
-    }
-    else
-    {
-      DefenseHelperProof<NtesukiSimulationSearcher, P> helper(this,
-							      key_pass,
-							      key_pass_orig,
-							      pass_left - 1,
-							      distance + 1);
-      TRY_DFPN;
-      ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path, pass, helper);
-      CATCH_DFPN;
-    }
-    
-    if (result.isCheckmateFail())
-    {
-      if (debug) std::cerr << "(pass now blocks this attack)\n";
-      RETURN;
-    }
-    ntesuki_assert(result.isCheckmateSuccess());
   }
 
   ntesuki_assert(!moves.empty());
