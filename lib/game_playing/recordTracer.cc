@@ -17,7 +17,7 @@ RecordTracer::RecordTracer(const vector<Move>& m, bool v)
 
 osl::game_playing::
 RecordTracer::RecordTracer(const RecordTracer& copy)
-  : moves(copy.moves), verbose(copy.verbose)
+  : moves(copy.moves), state_index(copy.state_index), verbose(copy.verbose)
 {
 }
 
