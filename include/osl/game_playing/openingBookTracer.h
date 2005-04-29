@@ -16,6 +16,8 @@ namespace osl
     {
     public:
       virtual ~OpeningBookTracer();
+      /** new したものを返す */
+      virtual OpeningBookTracer* clone() const = 0;
       /** 指した手に対応して状態を更新する． */
       virtual void update(Move)=0;
       /**
@@ -37,6 +39,11 @@ namespace osl
     {
     public:
       ~NullBook();
+      OpeningBookTracer* clone() const 
+      {
+	return new NullBook();
+      }
+      
       void update(Move);
       const Move selectMove() const;
       bool isOutOfBook() const;

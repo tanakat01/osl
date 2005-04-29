@@ -24,7 +24,10 @@ namespace osl
       bool verbose;
     public:
       explicit RecordTracer(const moves_t& moves, bool verbose=false);
+      RecordTracer(const RecordTracer&);
       ~RecordTracer();
+      OpeningBookTracer* clone() const;
+
       void update(Move);
       const Move selectMove() const;
 

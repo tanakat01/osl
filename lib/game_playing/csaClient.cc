@@ -20,19 +20,18 @@
 struct osl::game_playing::CsaClient::NextMoveThread {
 public:
   NextMoveThread(Move& nextMove, volatile bool *thread_finished,
-		 ComputerPlayer *player,
+		 ComputerPlayer& player,
 		 GameState *state, Move predictedMove)
   : nextMove(nextMove), thread_finished(thread_finished),
-    player(player), state(state->clone()),
-    predictedMove(predictedMove) {
+    player(&player), state(state->clone()),
+    predictedMove(predictedMove) 
+  {
   }
   void operator() () {
     *thread_finished = false;
     state->pushMove(predictedMove);
     player->pushMove(predictedMove);
-    nextMove = player->selectBestMove(*state.get(), 6000); // FIXME infinity
-    state->popMove();
-    player->popMove();
+    nextMove = player->selectBestMove(*state, 6000); // FIXME infinity
     *thread_finished = true;
   }
 private:
@@ -148,8 +147,9 @@ CsaClient::preComputeNextMove()
   if (!opponentBestMove.isInvalid())
   {
     assert(isComputer(alt(state->state().getTurn())));
+    precompute_player.reset(player(alt(state->state().getTurn()))->clone());
     NextMoveThread nextThread(nextMove, &thread_finished,
-			      player(alt(state->state().getTurn())),
+			      *precompute_player,
 			      state.get(), opponentBestMove);
     nextMoveThread.reset(new boost::thread(nextThread));
   }
@@ -160,9 +160,8 @@ CsaClient::finishSearchThread()
 {
   if (!thread_finished)
   {
-    // どちらの手番でもここに来ることがある
-    player(BLACK)->stopSearchNow();
-    player(WHITE)->stopSearchNow();
+    assert(precompute_player.get());
+    precompute_player->stopSearchNow();
     nextMoveThread->join();
   }
 }

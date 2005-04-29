@@ -32,6 +32,9 @@ namespace osl
       osl::stack<int> state_stack;
     public:
       explicit WeightTracer(WeightedBook&, bool verbose=false);
+      WeightTracer(const WeightTracer&);
+      OpeningBookTracer* clone() const;
+
       void update(Move);
       const Move selectMove() const;
 

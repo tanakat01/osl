@@ -17,6 +17,12 @@ BookPlayer::~BookPlayer()
 {
 }
 
+osl::game_playing::ComputerPlayer* osl::game_playing::
+BookPlayer::clone() const
+{
+  return new BookPlayer(book->clone(), searcher->clone());
+}
+
 void osl::game_playing::
 BookPlayer::pushMove(Move m)
 {

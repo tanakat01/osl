@@ -35,6 +35,9 @@ namespace osl
       /* @param randomness ゼロ以外の場合，最良でない手も確率的に選択 */
       explicit WinCountTracer(WinCountBook&, 
 			      int randomness=0, bool verbose=false);
+      WinCountTracer(const WinCountTracer&);
+      OpeningBookTracer* clone() const;
+
       void update(Move);
       const Move selectMove() const;
 

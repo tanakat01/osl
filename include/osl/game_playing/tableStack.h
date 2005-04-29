@@ -29,6 +29,7 @@ namespace osl
       boost::scoped_ptr<Stack> stack;
     public:
       TableStack();
+      TableStack(const TableStack&);
       ~TableStack();
       /** 自分が指した */
       void pushMove(Move selected, const HashKey& root, const SimpleHashTable&);
