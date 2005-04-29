@@ -21,7 +21,9 @@ namespace osl
       unsigned int node_count;
       /** 経過をどこまで表示するか */
       bool verbose;
+    public:
       bool debug;
+    private:
 
       typedef DualCheckmateSearcher<DominanceTable> check_t;
       PdNtesukiResult result;

@@ -1,6 +1,6 @@
-/* dfpnNtesuki.h
+/* ntesukiSearcher.tcc
  */
-#include "osl/ntesuki/dfpnNtesuki.h"
+#include "osl/ntesuki/ntesukiSearcher.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_classifier/check.h"
 #include "osl/ntesuki/ntesukiSimulationSearcher.h"

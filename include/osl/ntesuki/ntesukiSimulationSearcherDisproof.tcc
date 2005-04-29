@@ -1,4 +1,4 @@
-/* dfpnntesukiSimulation.tcc
+/* ntesukiSimulationDisproof.tcc
  */
 #include "osl/ntesuki/ntesukiSimulationSearcher.h"
 #include "osl/state/hashEffectState.h"
