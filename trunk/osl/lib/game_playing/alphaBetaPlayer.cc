@@ -24,7 +24,7 @@ PlainAlphaBetaPlayer::~PlainAlphaBetaPlayer()
 osl::game_playing::ComputerPlayer* osl::game_playing::
 PlainAlphaBetaPlayer::clone() const 
 {
-  return new PlainAlphaBetaPlayer(*this);
+  return cloneIt(*this);
 }
 
 const osl::Move osl::game_playing::
@@ -64,7 +64,7 @@ ProgressAlphaBetaPlayer::~ProgressAlphaBetaPlayer()
 osl::game_playing::ComputerPlayer* osl::game_playing::
 ProgressAlphaBetaPlayer::clone() const 
 {
-  return new ProgressAlphaBetaPlayer(*this);
+  return cloneIt(*this);
 }
 
 const osl::Move osl::game_playing::
@@ -104,7 +104,7 @@ EachPlayerProgressAlphaBetaPlayer::~EachPlayerProgressAlphaBetaPlayer()
 osl::game_playing::ComputerPlayer* osl::game_playing::
 EachPlayerProgressAlphaBetaPlayer::clone() const 
 {
-  return new EachPlayerProgressAlphaBetaPlayer(*this);
+  return cloneIt(*this);
 }
 
 const osl::Move osl::game_playing::
