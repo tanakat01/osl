@@ -1,4 +1,4 @@
-/* dfpnNtesuki.h
+/* ntesukiSearcher.h
  */
 #ifndef _NTESUKI_SEACHER
 #define _NTESUKI_SEACHER

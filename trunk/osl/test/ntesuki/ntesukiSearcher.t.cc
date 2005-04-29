@@ -1,6 +1,6 @@
 /* ntesukiSeacher.cc
  */
-#include "osl/ntesuki/dfpnNtesuki.h"
+#include "osl/ntesuki/ntesukiSearcher.h"
 #include "osl/state/hashEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
@@ -63,7 +63,6 @@ typedef  GetMultipleAttackMoves more_attack_t;
 typedef  NtesukiDefenseMoveGenerator no_defense_t;
 typedef  GetAttackMoves attack_t;
 typedef  GetDefenseMoves defense_t;
-
 
 volatile bool stop_flag = false;
 
