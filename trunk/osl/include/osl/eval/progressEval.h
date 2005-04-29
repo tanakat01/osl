@@ -43,13 +43,26 @@ namespace osl
       }
 
       static int composeValue(int value_opening, int value_endgame, 
-			      Progress16 progress16)
+			      Progress16 progress16,
+			      Progress16 black,
+			      Progress16 white)
       {
 	assert(progress16.isValid());
+	assert(black.isValid());
+	assert(white.isValid());
 	assert(value_opening % 2 == 0);
 	assert(value_endgame % 2 == 0);
-	const int result = value_opening*(16-progress16.value())
+	int result = value_opening*(16-progress16.value())
 	  + value_endgame*progress16.value();
+	const int black_progress = black.value();
+	const int white_progress = white.value();
+	const int progress = std::max(black_progress, white_progress);
+	if (progress > 0 && black_progress != white_progress)
+	{
+	  const int bonus = Ptype_Eval_Table.value(newPtypeO(BLACK, BISHOP));
+	  result += (bonus * 2 + Ptype_Eval_Table.value(newPtypeO(BLACK, PAWN))) * (white_progress - black_progress);
+	  result &= ~1;
+	}
 	assert(result % 2 == 0);
 	return result;
       }
@@ -57,7 +70,8 @@ namespace osl
       int value() const
       {
 	return composeValue(opening_eval.value(), endgame_eval.value(), 
-			    progress16()); 
+			    progress16(), current_progress.progress16(BLACK),
+			    current_progress.progress16(WHITE));
       }
       static void setValues(const SimpleState&, Progress16 progress16,
 			    container::PieceValues&);
@@ -89,14 +103,15 @@ namespace osl
       {
 	assert(endgame_eval_t::infty() <= opening_eval_t::infty());
 	// ½øÈ×¤ò»ÈÍÑ
-	return composeValue(opening_eval_t::infty(), 0, Progress16(0));
+	return composeValue(opening_eval_t::infty(), 0, Progress16(0),
+			    Progress16(0), Progress16(0));
       }
 
       static int captureValue(PtypeO ptypeO)
       {
 	// ½øÈ×¤ò»ÈÍÑ
 	return composeValue(opening_eval_t::captureValue(ptypeO), 0, 
-			    Progress16(0));
+			    Progress16(0), Progress16(0), Progress16(0));
       }
     };
 
