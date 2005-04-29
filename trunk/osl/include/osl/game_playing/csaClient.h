@@ -29,6 +29,7 @@ namespace osl
       bool useOpponentTime;
       struct NextMoveThread;
       boost::scoped_ptr<boost::thread> nextMoveThread;
+      boost::scoped_ptr<ComputerPlayer> precompute_player;
     };
   } // namespace game_playing
 } // namespace osl

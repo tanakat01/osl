@@ -25,6 +25,28 @@ TableStack::TableStack()
 }
 
 osl::game_playing::
+TableStack::TableStack(const TableStack& copy)
+  : stack(new Stack())
+{
+  for (Stack::const_iterator p=copy.stack->begin(); 
+       p!=copy.stack->end(); ++p)
+  {
+    stack->push_back(new TableWithRoot());
+    TableWithRoot& store = *(stack->back());
+    store.table.reset(new SimpleHashTable(100000,0,false));
+    store.root = (*p)->root;
+    try 
+    {
+      (*p)->table->migrate(store.root, migration_depth, 
+			   migration_limit, *store.table);
+    }
+    catch(TableFull&)
+    {
+    }
+  }
+}
+
+osl::game_playing::
 TableStack::~TableStack()
 {
 }

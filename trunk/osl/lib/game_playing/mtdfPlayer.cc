@@ -21,6 +21,12 @@ PlainMtdfPlayer::~PlainMtdfPlayer()
 {
 }
 
+osl::game_playing::ComputerPlayer* osl::game_playing::
+PlainMtdfPlayer::clone() const 
+{
+  return new PlainMtdfPlayer(*this);
+}
+
 const osl::Move osl::game_playing::
 PlainMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 {
@@ -55,6 +61,11 @@ ProgressMtdfPlayer::~ProgressMtdfPlayer()
 {
 }
 
+osl::game_playing::ComputerPlayer* osl::game_playing::
+ProgressMtdfPlayer::clone() const 
+{
+  return new ProgressMtdfPlayer(*this);
+}
 
 const osl::Move osl::game_playing::
 ProgressMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
@@ -90,6 +101,11 @@ EachPlayerProgressMtdfPlayer::~EachPlayerProgressMtdfPlayer()
 {
 }
 
+osl::game_playing::ComputerPlayer* osl::game_playing::
+EachPlayerProgressMtdfPlayer::clone() const 
+{
+  return new EachPlayerProgressMtdfPlayer(*this);
+}
 
 const osl::Move osl::game_playing::
 EachPlayerProgressMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)

@@ -15,6 +15,20 @@ WinCountTracer::WinCountTracer(WinCountBook& b, int r, bool v)
     randomness = 0;
 }
 
+osl::game_playing::
+WinCountTracer::WinCountTracer(const WinCountTracer& copy)
+  : book(copy.book), state_index(copy.state_index), turn(copy.turn),
+    randomness(copy.randomness), verbose(copy.verbose), 
+    state_stack(copy.state_stack)
+{
+}
+
+osl::game_playing::OpeningBookTracer* osl::game_playing::
+WinCountTracer::clone() const
+{
+  return new WinCountTracer(*this);
+}
+
 void osl::game_playing::
 WinCountTracer::update(Move move)
 {

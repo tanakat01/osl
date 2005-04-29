@@ -14,11 +14,13 @@ class MtdfPlayerTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testResign);
   CPPUNIT_TEST(testWin);
   CPPUNIT_TEST(testIsReasonableMove);
+  CPPUNIT_TEST(testClone);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testResign();
   void testWin();
   void testIsReasonableMove();
+  void testClone();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(MtdfPlayerTest);
@@ -87,6 +89,14 @@ void MtdfPlayerTest::testIsReasonableMove()
   CPPUNIT_ASSERT(! player.isReasonableMove(gs, m52to,1));
   const Move m52ki(Position(6,3),SILVER,BLACK);	// TODO: 詰ませるとassert?
   CPPUNIT_ASSERT(player.isReasonableMove(gs, m52ki,1));
+}
+
+void MtdfPlayerTest::testClone()
+{
+  PlainMtdfPlayer player;
+  ComputerPlayer *clone = player.clone();
+  PlainMtdfPlayer *pclone = dynamic_cast<PlainMtdfPlayer*>(clone);
+  CPPUNIT_ASSERT(pclone);
 }
 // ;;; Local Variables:
 // ;;; mode:c++

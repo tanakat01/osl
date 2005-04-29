@@ -15,6 +15,9 @@ namespace osl
     {
     public:
       virtual ~ComputerPlayer();
+      /** new したものを返す */
+      virtual ComputerPlayer* clone() const = 0;
+
       virtual void pushMove(Move m)=0;
       virtual void popMove()=0;
       virtual void stopSearchNow()=0;
@@ -34,6 +37,10 @@ namespace osl
     {
     public:
       ~ResignPlayer();
+      ComputerPlayer* clone() const 
+      {
+	return new ResignPlayer();
+      }
       void pushMove(Move m);
       void popMove();
       const Move selectBestMove(const GameState&, int);
@@ -47,6 +54,10 @@ namespace osl
     class RandomPlayer : public ComputerPlayer
     {
     public:
+      ComputerPlayer* clone() const 
+      {
+	return new RandomPlayer();
+      }
       ~RandomPlayer();
       void pushMove(Move m);
       void popMove();

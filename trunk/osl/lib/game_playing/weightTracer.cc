@@ -13,6 +13,19 @@ WeightTracer::WeightTracer(WeightedBook& b, bool v)
 {
 }
 
+osl::game_playing::
+WeightTracer::WeightTracer(const WeightTracer& copy)
+  : book(copy.book), state_index(copy.state_index), turn(copy.turn), 
+    verbose(copy.verbose), state_stack(copy.state_stack)
+{
+}
+
+osl::game_playing::OpeningBookTracer* osl::game_playing::
+WeightTracer::clone() const
+{
+  return new WeightTracer(*this);
+}
+
 void osl::game_playing::
 WeightTracer::update(Move move)
 {

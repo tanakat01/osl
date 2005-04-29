@@ -16,8 +16,20 @@ RecordTracer::RecordTracer(const vector<Move>& m, bool v)
 }
 
 osl::game_playing::
+RecordTracer::RecordTracer(const RecordTracer& copy)
+  : moves(copy.moves), verbose(copy.verbose)
+{
+}
+
+osl::game_playing::
 RecordTracer::~RecordTracer()
 {
+}
+
+osl::game_playing::OpeningBookTracer* osl::game_playing::
+RecordTracer::clone() const
+{
+  return new RecordTracer(*this);
 }
 
 void osl::game_playing::

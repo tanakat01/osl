@@ -43,6 +43,7 @@ namespace osl
       AlarmSwitch stop_flag;
     public:
       SearchPlayer();
+      SearchPlayer(const SearchPlayer&);
       ~SearchPlayer();
 
       /** µÍ¾­´ýÃµº÷¹ç·×¤Î¾å¸Â */

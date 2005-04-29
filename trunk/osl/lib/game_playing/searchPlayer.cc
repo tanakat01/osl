@@ -32,6 +32,21 @@ SearchPlayer::SearchPlayer()
 }
 
 osl::game_playing::
+SearchPlayer::SearchPlayer(const SearchPlayer& copy)
+  : limit(copy.limit), node_limit(copy.node_limit), 
+    table_size(copy.table_size), table_record_limit(copy.table_record_limit), 
+    initial_limit(copy.initial_limit), deepening_step(copy.deepening_step),
+    total_checkmate_limit(copy.total_checkmate_limit),
+    verbose(copy.verbose), 
+    recorder_ptr(new SearchRecorder("/dev/null")),
+    bigram_ptr(new search::BigramKillerMove()),
+    table_stack_ptr(new TableStack(*copy.table_stack_ptr)),
+    search_result_ptr(new SearchResult()),
+    stop_flag(0)
+{
+}
+
+osl::game_playing::
 SearchPlayer::~SearchPlayer()
 {
 }

@@ -19,6 +19,7 @@ class RepetitionCounterTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testDraw);
   CPPUNIT_TEST(testLose);
   CPPUNIT_TEST(testLose2);
+  CPPUNIT_TEST(testClone);
   CPPUNIT_TEST_SUITE_END();
  public:
   void testCsaFiles();
@@ -26,6 +27,7 @@ class RepetitionCounterTest : public CppUnit::TestFixture
   void testDraw();
   void testLose();
   void testLose2();
+  void testClone();
   void testFile(const std::string& filename);
 };
 
@@ -34,6 +36,44 @@ using namespace osl::record;
 extern bool isShortTest;
 
 CPPUNIT_TEST_SUITE_REGISTRATION(RepetitionCounterTest);
+
+void RepetitionCounterTest::testClone()
+{
+  using namespace osl::move_classifier;
+  const char *stateString = 
+    "P1-KY *  *  *  *  *  * +NY * \n"
+    "P2 * -OU-KI-KI *  *  *  * +RY\n"
+    "P3 * -GI-KE+KI *  *  *  * +HI\n"
+    "P4 *  * -FU-KY-FU *  * -FU * \n"
+    "P5-FU-FU * -KE * -FU *  *  * \n"
+    "P6 *  * +FU-FU+FU * -FU *  * \n"
+    "P7+FU+FU *  *  *  *  *  *  * \n"
+    "P8+KY+GI+GI-UM *  *  *  *  * \n"
+    "P9+OU+KE *  *  *  *  * +KE * \n"
+    "P-00FU\n"
+    "P-00FU\n"
+    "P-00FU\n"
+    "P-00FU\n"
+    "P-00FU\n"
+    "P-00FU\n"
+    "P-00GI\n"
+    "P+00KI\n"
+    "P-00KA\n"
+    "+\n";
+  HashEffectState state((CsaString(stateString).getInitialState()));
+  const Move m = Move(Position(7,1),GOLD,BLACK);
+
+  RepetitionCounter counter;
+  counter.push(state, m);
+
+  ApplyMoveOfTurn::doMove(state, m);
+
+  const Move m2 = Move(Position(7,9),SILVER,WHITE);
+  RepetitionCounter copy(counter);
+  copy.push(state,m2);
+
+  copy.pop();
+}
 
 void RepetitionCounterTest::testEmpty()
 {

@@ -21,6 +21,8 @@ namespace osl
       /** 所有権移転: new したものを渡すこと */
       BookPlayer(OpeningBookTracer*, ComputerPlayer*);
       ~BookPlayer();
+      ComputerPlayer* clone() const;
+
       void pushMove(Move m);
       void popMove();
       const Move selectBestMove(const GameState&, int seconds);
