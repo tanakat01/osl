@@ -10,7 +10,7 @@
 #include "osl/misc/realTime.h"
 
 #ifdef USE_NTESUKI
-#  include "osl/ntesuki/dfpnNtesuki.h"
+#  include "osl/ntesuki/ntesukiSearcher.h"
 #  include "osl/ntesuki/ntesukiMoveGenerator.h"
 #endif
 
