@@ -54,7 +54,7 @@ testGetAllAttackMoves()
   NumEffectState nState(state);
 
   {
-    osl::MoveVector moves;
+    NtesukiMoveList moves;
 
     gam.generate<BLACK>(nState, moves);
     CPPUNIT_ASSERT(moves.size() == 84);
@@ -83,7 +83,7 @@ testGetAttackMoves()
     NumEffectState nState(state);
   
     {
-      osl::MoveVector moves;
+      NtesukiMoveList moves;
       osl::Position lastTo = Position::STAND();
       
       gam.generate<BLACK>(nState, moves);
@@ -108,7 +108,7 @@ testGetAttackMoves()
     GetAttackMoves gam(!isShortTest);
     
     {
-      osl::MoveVector moves;
+      NtesukiMoveList moves;
       osl::Position lastTo = Position::STAND();
       
       gam.generate<BLACK>(nState, moves);
@@ -133,7 +133,7 @@ testGetAttackMoves()
     GetAttackMoves gam(!isShortTest);
     
     {
-      osl::MoveVector moves;
+      NtesukiMoveList moves;
       osl::Position lastTo = Position::STAND();
       
       gam.generate<BLACK>(nState, moves);
@@ -157,7 +157,7 @@ testGetAttackMoves()
     NumEffectState nState(state);
     GetAttackMoves gam(!isShortTest);
     
-    osl::MoveVector moves;
+    NtesukiMoveList moves;
       
     gam.generate<BLACK>(nState, moves);
     CPPUNIT_ASSERT(moves.size() == 20);
@@ -184,7 +184,7 @@ testGetMultipleAttackMoves()
     "+\n").getInitialState();
     NumEffectState nState(state);
 
-    osl::MoveVector moves;
+    NtesukiMoveList moves;
       
     gam.generate<BLACK>(nState, moves);
     CPPUNIT_ASSERT(moves.size() == 41);
@@ -213,7 +213,7 @@ testGetAllDefenseMoves()
   NumEffectState nState(state);
   GetAllDefenseMoves gdm(!isShortTest);
 
-  osl::MoveVector moves;
+  NtesukiMoveList moves;
   gdm.generate<WHITE>(nState, moves, Position::STAND());
   CPPUNIT_ASSERT(moves.size() == 5 + 78 * 4 + 70 + 70 + 61);
 }
@@ -245,7 +245,7 @@ testGetDefenseMoves()
   NumEffectState nState(state);
   GetDefenseMoves gdm(!isShortTest);
 
-  osl::MoveVector moves;
+  NtesukiMoveList moves;
   gdm.generate<WHITE>(nState, moves, Position(2, 6));
   CPPUNIT_ASSERT_EQUAL( /* -- 玉を動かす (12は自殺) */
 		       4 - 1 +

@@ -49,13 +49,13 @@ namespace osl
     private:
       bool
       check_update_visited(const HashKey& hash_key,
-			   const Move &last_move);
+			   const NtesukiMove& last_move);
 
       static const char* colors[];
       
       void
       print_node(const HashKey& hash_key,
-		 const Move &last_move,
+		 const NtesukiMove &last_move,
 		 int cur_ntesuki,
 		 bool is_attack);
 
@@ -66,7 +66,7 @@ namespace osl
       attack (int min_ntesuki,
 	      int cur_ntesuki,
 	      const HashKey& hash_key,
-	      const Move last_move,
+	      const NtesukiMove& last_move,
 	      int depth_left);
       /**
        * 防御側のノードの処理
@@ -74,8 +74,8 @@ namespace osl
       void
       defense(int min_ntesuki,
 	      int cur_ntesuki,
-	      const HashKey hash_key,
-	      const Move last_move,
+	      const HashKey& hash_key,
+	      const NtesukiMove& last_move,
 	      int depth_left);
 
     public:  

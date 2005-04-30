@@ -151,8 +151,8 @@ attackForDisproof(const HashKey& key,
     ntesuki_assert(result.isCheckmateFail());
   }
 
-  MoveVector moves;
-  MoveVector moves_orig;
+  NtesukiMoveList moves;
+  NtesukiMoveList moves_orig;
 
   if (record->needMoveGeneration())
     gam->generateSlow(P, state, record->moves);
@@ -326,7 +326,7 @@ defenseForDisproof(const HashKey& key,
 
   /* 以前の bestMove を実行
    */	
-  Move best_move = record_orig->getBestMove(pass_left);
+  NtesukiMove best_move = record_orig->getBestMove(pass_left);
 
   if ((*record_orig)[pass_left] == ProofDisproof::AttackBack())
   {
@@ -352,7 +352,7 @@ defenseForDisproof(const HashKey& key,
      */
     if (0 > pass_left)
     {
-      const Move pass = Move::PASS(key.turn());
+      const NtesukiMove pass = Move::PASS(key.turn());
       const HashKey key_pass =
 	key.newHashWithMove(pass);
       const HashKey key_pass_orig =

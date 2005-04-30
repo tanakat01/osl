@@ -109,44 +109,48 @@ namespace osl
     template <Player P>
     void NtesukiAttackMoveGenerator::
     generate(const NumEffectState& state,
-	     osl::MoveVector& moves)
+	     NtesukiMoveList& moves)
     {
+      MoveVector move_candidates;
       const Position pos = state.template getKingPosition<P>();
       const bool check = state.hasEffectBy(PlayerTraits<P>::opponent, pos);
-
+      
       if (check)
       {
-	GenerateEscapeKing::generate(state, moves);
+	GenerateEscapeKing::generate(state, move_candidates);
+	moves = NtesukiMoveList(move_candidates);
       }
     }
     template void NtesukiAttackMoveGenerator::generate<BLACK>(const NumEffectState& state,
-	     osl::MoveVector& moves);
+							      NtesukiMoveList& moves);
     template void NtesukiAttackMoveGenerator::generate<WHITE>(const NumEffectState& state,
-	     osl::MoveVector& moves);
+							      NtesukiMoveList& moves);
 
     NtesukiDefenseMoveGenerator::
     NtesukiDefenseMoveGenerator(bool verbose)
-	: verbose(verbose) {}
+      : verbose(verbose) {}
     NtesukiDefenseMoveGenerator::~NtesukiDefenseMoveGenerator() {}
     template <Player P>
     void NtesukiDefenseMoveGenerator::
     generate(const NumEffectState& state,
-	     osl::MoveVector& moves,
+	     NtesukiMoveList& moves,
 	     const Position& last_to)
     {
+      MoveVector move_candidates;
       const Position pos = state.template getKingPosition<P>();
       const bool check = state.hasEffectBy(PlayerTraits<P>::opponent, pos);
-
+      
       if (check)
       {
-	GenerateEscapeKing::generate(state, moves);
+	GenerateEscapeKing::generate(state, move_candidates);
+	moves = NtesukiMoveList(move_candidates);
       }
     }
     template void NtesukiDefenseMoveGenerator::generate<BLACK>(const NumEffectState& state,
-							       osl::MoveVector& moves,
+							       NtesukiMoveList& moves,
 							       const Position& last_to);
     template void NtesukiDefenseMoveGenerator::generate<WHITE>(const NumEffectState& state,
-							       osl::MoveVector& moves,
+							       NtesukiMoveList& moves,
 							       const Position& last_to);
 
     /* ----------------------------------------------------------------------
@@ -161,14 +165,16 @@ namespace osl
     template <Player P>
     void GetAllAttackMoves::
     generate(const NumEffectState& state,
-	     osl::MoveVector& moves)
+	     NtesukiMoveList& moves)
     {
-      LegalMoves::generate(state, moves);
+      MoveVector move_candidates;
+      LegalMoves::generate(state, move_candidates);
+      moves = NtesukiMoveList(move_candidates);
     }
     template void GetAllAttackMoves::generate<BLACK>(const NumEffectState& state,
-	     osl::MoveVector& moves);
+						     NtesukiMoveList& moves);
     template void GetAllAttackMoves::generate<WHITE>(const NumEffectState& state,
-	     osl::MoveVector& moves);
+						     NtesukiMoveList& moves);
     
     /* GetAttackMoves
      */
@@ -178,9 +184,10 @@ namespace osl
     template <Player P>
     void GetAttackMoves::
     generate(const NumEffectState& state,
-	     osl::MoveVector& moves)
+	     NtesukiMoveList& moves)
     {
       MoveVector all_moves;
+      MoveVector move_candidates;
       LegalMoves::generate(state, all_moves);
       
       const Position opKingPosition =
@@ -201,11 +208,11 @@ namespace osl
 	if (Neighboring25Direct::hasEffect(state, m.ptypeO(), m.to(),
 					   opKingPosition))
 	{
-	  moves.push_back(m);
+	  move_candidates.push_back(m);
 	}
 	else if (hasEffectByBigPieces (state, state.getTurn (), from))
 	{
-	  moves.push_back(m);
+	  move_candidates.push_back(m);
 	}
 	else
 	{
@@ -215,15 +222,16 @@ namespace osl
 	  if ((atTo.isPiece())
 	      && (atTo.owner() == alt (state.getTurn ())))
 	  {
-	    moves.push_back(m);
+	    move_candidates.push_back(m);
 	  }
 	}
       }//for each move in all_moves
+      moves = NtesukiMoveList(move_candidates);
     }//generate
     template void GetAttackMoves::generate<BLACK>(const NumEffectState& state,
-						  osl::MoveVector& moves);
+						  NtesukiMoveList& moves);
     template void GetAttackMoves::generate<WHITE>(const NumEffectState& state,
-						  osl::MoveVector& moves);
+						  NtesukiMoveList& moves);
 
     /* GetMultipleAttackMoves
      */
@@ -233,10 +241,11 @@ namespace osl
     template <Player P>
     void GetMultipleAttackMoves::
     generate(const NumEffectState& state,
-	     osl::MoveVector& moves)
+	     NtesukiMoveList& moves)
     {
       assert (state.getTurn() == P);
       MoveVector all_moves;
+      MoveVector move_candidates;
       LegalMoves::generate(state, all_moves);
 
       const Position opKingPosition =
@@ -252,11 +261,11 @@ namespace osl
 						    m.to(),
 						    opKingPosition))
 	{
-	  moves.push_back(m);
+	  move_candidates.push_back(m);
 	}
 	else if (hasEffectByBigPieces (state, state.getTurn (), from))
 	{
-	  moves.push_back(m);
+	  move_candidates.push_back(m);
 	}
 	else
 	{
@@ -265,15 +274,16 @@ namespace osl
 	  if (atTo.isPiece()
 	      && (atTo.owner() == alt (state.getTurn ())))
 	  {
-	    moves.push_back(m);
+	    move_candidates.push_back(m);
 	  }
 	}
       }//for each move in all_moves
+      moves = NtesukiMoveList(move_candidates);
     }//generate
     template void GetMultipleAttackMoves::generate<BLACK>(const NumEffectState& state,
-							  osl::MoveVector& moves);
+							  NtesukiMoveList& moves);
     template void GetMultipleAttackMoves::generate<WHITE>(const NumEffectState& state,
-							  osl::MoveVector& moves);
+							  NtesukiMoveList& moves);
 
     /* ----------------------------------------------------------------------
      * DEFENSE
@@ -287,17 +297,19 @@ namespace osl
     template <Player P>
     void GetAllDefenseMoves::
     generate(const NumEffectState& state,
-	     osl::MoveVector& moves,
+	     NtesukiMoveList& moves,
 	     const Position& last_to)
     {
       assert (state.getTurn() == P);
-      LegalMoves::generate(state, moves);
+      MoveVector move_candidates;
+      LegalMoves::generate(state, move_candidates);
+      moves = NtesukiMoveList(move_candidates);
     }
     template void GetAllDefenseMoves::generate<BLACK>(const NumEffectState& state,
-						      osl::MoveVector& moves,
+						      NtesukiMoveList& moves,
 						      const Position& last_to);
     template void GetAllDefenseMoves::generate<WHITE>(const NumEffectState& state,
-						      osl::MoveVector& moves,
+						      NtesukiMoveList& moves,
 						      const Position& last_to);
 
     /* GetDefenseMoves
@@ -321,22 +333,24 @@ namespace osl
     template <Player P>
     void GetDefenseMoves::
     generate(const NumEffectState& state,
-	     MoveVector& moves,
+	     NtesukiMoveList& moves,
 	     const Position& last_to)
     {
+      MoveVector move_candidates;
+
       const Position pos = state.template getKingPosition<P>();
       const bool check = state.hasEffectBy(PlayerTraits<P>::opponent, pos);
 
       if (check)
       {
-	GenerateEscapeKing::generate(state, moves);
+	GenerateEscapeKing::generate(state, move_candidates);
+	moves = NtesukiMoveList(move_candidates);
 	return;
       }
 
       typedef move_action::Store action_t;
       assert (state.getTurn() == P);
 
-      MoveVector move_candidates;
       move_action::Store store_candidates(move_candidates);
 
       move_generator::KingWalk<P>::
@@ -348,8 +362,9 @@ namespace osl
       move_generator::CaptureEffectToAroundKing8<P>::
 	generate(state, store_candidates);
       move_generator::GenerateCapture::
-      generate(state.getTurn(), state, last_to, store_candidates);
+	generate(state.getTurn(), state, last_to, store_candidates);
       //these are non drop moves that could be 'non safe moves'
+      MoveVector move_safe;
       using namespace osl::move_classifier;
       for (unsigned int i = 0; i < move_candidates.size(); ++i)
       {
@@ -357,24 +372,25 @@ namespace osl
 
 	if (PlayerMoveAdaptor<SafeMove>::isMember(state, m))
 	{
-	  moves.push_back(m);
+	  move_safe.push_back(m);
 	}
       }
 
-      move_action::Store store(moves);
+      move_action::Store store_safe(move_safe);
       move_generator::AddEffect8Defense<P>::
-	generate(state, store);
+	generate(state, store_safe);
       //drop moves that are always safe
       move_generator::DropAroundKing8<P>::
-	generate(static_cast<const SimpleState &>(state), store);
-
-      moves.unique();
+	generate(static_cast<const SimpleState &>(state),
+		 store_safe);
+      move_safe.unique();
+      moves = NtesukiMoveList(move_safe);
     }
     template void GetDefenseMoves::generate<BLACK>(const NumEffectState& state,
-						   osl::MoveVector& moves,
+						   NtesukiMoveList& moves,
 						   const Position& last_to);
     template void GetDefenseMoves::generate<WHITE>(const NumEffectState& state,
-						   osl::MoveVector& moves,
+						   NtesukiMoveList& moves,
 						   const Position& last_to);
   }//ntesuki
 }//osl

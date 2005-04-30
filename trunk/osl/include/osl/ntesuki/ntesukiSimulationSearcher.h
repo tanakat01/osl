@@ -44,7 +44,7 @@ namespace osl
 
       /* An utility
        */
-      bool find_move(const Move& move, const MoveVector &moves)
+      bool find_move(const NtesukiMove& move, const NtesukiMoveList &moves)
       {
 	for (size_t i = 0; i < moves.size(); ++i)
 	  if (move == moves[i]) return true;

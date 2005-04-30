@@ -1,6 +1,8 @@
 #ifndef _NTESUKI_PD_NTESUKI_RECORD_H
 #define _NTESUKI_PD_NTESUKI_RECORD_H
 #include "osl/ntesuki/pdNtesukiResult.h"
+#include "osl/ntesuki/ntesukiMove.h"
+#include "osl/ntesuki/ntesukiMoveList.h"
 #include "osl/ntesuki/ntesukiExceptions.h"
 #include "osl/checkmate/checkAssert.h"
 #include "osl/misc/carray.h"
@@ -82,14 +84,14 @@ namespace osl
     public:
       Position lastTo;
     private:
-      CArray<Move, SIZE> best_move;
+      CArray<NtesukiMove, SIZE> best_move;
 
     public:
       /** root 井日及瘉羶由旦及覃峊 */
       unsigned short distance;
       HashKey key;
       
-      MoveVector moves;
+      NtesukiMoveList moves;
 
       PdNtesukiRecord(const Position& last_to, signed short distance,
 		      const HashKey& key);
@@ -133,13 +135,13 @@ namespace osl
 	return path;
       }
 
-      void setBestMove(const Move& m, int pass_left)
+      void setBestMove(const NtesukiMove& m, int pass_left)
       {
 	ntesuki_assert(best_move[pass_left].isInvalid());
 	best_move[pass_left] = m;
       }
 
-      Move getBestMove(int pass_left) const
+      NtesukiMove getBestMove(int pass_left) const
       {
 	return best_move[pass_left];
       }

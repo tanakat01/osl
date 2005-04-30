@@ -15,7 +15,7 @@ DumpPdNtesukiTable(std::ostream& os, PdNtesukiTable const& table,
 
 bool osl::ntesuki::DumpPdNtesukiTable::
 check_update_visited(const HashKey& hash_key,
-			   const Move &last_move)
+		     const NtesukiMove& last_move)
 {
   if (visited_nodes.find(hash_pos(hash_key, last_move.to())) != visited_nodes.end())
   {
@@ -44,7 +44,7 @@ osl::ntesuki::DumpPdNtesukiTable::colors[] =
 void
 osl::ntesuki::DumpPdNtesukiTable::
 print_node(const HashKey& hash_key,
-	   const Move &last_move,
+	   const NtesukiMove &last_move,
 	   int cur_ntesuki,
 	   bool is_attack)
 {
@@ -78,7 +78,7 @@ osl::ntesuki::DumpPdNtesukiTable::
 attack (int min_ntesuki,
 	int cur_ntesuki,
 	const HashKey& key,
-	const Move last_move,
+	const NtesukiMove& last_move,
 	int depth_left)
 {
   assert(key.isPlayerOfTurn(table.attacker));
@@ -94,7 +94,7 @@ attack (int min_ntesuki,
 
   for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
   {
-    Move best_move = record->getBestMove(i);
+    NtesukiMove best_move = record->getBestMove(i);
     if (best_move.isInvalid()) continue;
 
     const HashKey child_key =
@@ -141,8 +141,8 @@ attack (int min_ntesuki,
 void osl::ntesuki::DumpPdNtesukiTable::
 defense(int min_ntesuki,
 	int cur_ntesuki,
-	const HashKey key,
-	const Move last_move,
+	const HashKey& key,
+	const NtesukiMove& last_move,
 	int depth_left)
 {
   assert(key.isPlayerOfTurn(alt(table.attacker)));
@@ -197,9 +197,9 @@ defense(int min_ntesuki,
 	os << "\"" << key
 	   << "\" -> \"" << pass_key
 	   << "\"\t[color=gray, label=\"PASS\"];\n";
-	print_node(pass_key, Move::PASS(turn), cur_ntesuki - 1, true);
+	print_node(pass_key, NtesukiMove(Move::PASS(turn)), cur_ntesuki - 1, true);
 	attack(min_ntesuki, cur_ntesuki - 1, pass_key,
-	       Move::PASS(turn), depth_left - 1);
+	       NtesukiMove(Move::PASS(turn)), depth_left - 1);
       }
     }
     else
@@ -211,7 +211,7 @@ defense(int min_ntesuki,
   }
 
   //defence moves
-  MoveVector moves = record->moves;
+  NtesukiMoveList moves = record->moves;
 
   for (unsigned int i = 0; i < moves.size(); ++i)
   {
@@ -270,10 +270,10 @@ dump(int min_ntesuki, int depth,
   const Player last_turn = alt(key.turn());
   if (start_from_attack)
     attack(min_ntesuki, cur_ntesuki,
-	   key, Move::PASS(last_turn), depth);
+	   key, NtesukiMove(Move::PASS(last_turn)), depth);
   else
     defense(min_ntesuki, cur_ntesuki,
-	    key, Move::PASS(last_turn), depth);
+	    key, NtesukiMove(Move::PASS(last_turn)), depth);
 
   os << "}\n";
 }

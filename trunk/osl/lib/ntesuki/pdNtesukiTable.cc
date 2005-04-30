@@ -130,7 +130,7 @@ dump_error(const HashKey& key,
 	   const PdNtesukiRecord* record,
 	   const HashKey& key_child,
 	   const PdNtesukiRecord* record_child,
-	   const Move& m,
+	   const NtesukiMove& m,
 	   int pass_left)
 {
   if (!record_child)
@@ -166,7 +166,7 @@ checkAttackProof(const osl::ntesuki::PdNtesukiTable* table,
 		 const osl::ntesuki::PdNtesukiRecord *record,
 		 int pass_left)
 {
-  const Move m = record->getBestMove(pass_left);
+  const NtesukiMove m = record->getBestMove(pass_left);
   const HashKey key_child = key.newHashWithMove(m);
   const PdNtesukiRecord* record_child = table->find(key_child, m.to());
   if (!record_child || 
@@ -193,7 +193,7 @@ checkAttackDisproof(const PdNtesukiTable* table,
 
   for (size_t i = 0; i < record->moves.size(); ++i)
   {
-    const Move m = record->moves[i];
+    const NtesukiMove m = record->moves[i];
     if ((0 == pass_left) &&
 	!osl::move_classifier::PlayerMoveAdaptor<osl::move_classifier::Check>::
 	isMember(state, m))
@@ -226,7 +226,7 @@ checkDefenseProof(const osl::ntesuki::PdNtesukiTable* table,
     = state.hasEffectBy(alt(state.getTurn()), defense_king_position);
   if (0 != pass_left && !under_attack)
   {
-    const Move m = Move::PASS(state.getTurn());
+    const NtesukiMove m = NtesukiMove(Move::PASS(state.getTurn()));
     const HashKey key_child = key.newHashWithMove(m);
     const PdNtesukiRecord* record_child = table->find(key_child, Position::STAND());
     if (!record_child || 
@@ -239,7 +239,7 @@ checkDefenseProof(const osl::ntesuki::PdNtesukiTable* table,
   //TODO check attack back
   for (size_t i = 0; i < record->moves.size(); ++i)
   {
-    const Move m = record->moves[i];
+    const NtesukiMove m = record->moves[i];
     const HashKey key_child = key.newHashWithMove(m);
     const PdNtesukiRecord* record_child = table->find(key_child, m.to());
     if (!record_child || 
@@ -268,7 +268,7 @@ checkDefenseDisproof(const osl::ntesuki::PdNtesukiTable* table,
     return true;
 
 
-  const Move m = record->getBestMove(pass_left);
+  const NtesukiMove m = record->getBestMove(pass_left);
   if (m.isInvalid())
   {
     std::cerr << "move invalid is best move?\n"
