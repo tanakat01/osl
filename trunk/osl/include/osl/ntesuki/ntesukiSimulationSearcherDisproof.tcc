@@ -155,6 +155,7 @@ attackForDisproof(const HashKey& key,
 
   if (record->needMoveGeneration())
     gam->generateSlow(P, state, record->moves);
+  /* TODO should call HEstimator? */
   moves = record->moves;
   moves_orig = record_orig->moves;
 

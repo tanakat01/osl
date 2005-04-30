@@ -344,6 +344,7 @@ defenseForProof(const HashKey& key,
   if (record->needMoveGeneration())
   {
     gdm->generateSlow(P, state, record->moves, last_to);
+    /* TODO should call HEstimator? */
   }
 
   moves = record->moves;
@@ -392,11 +393,14 @@ defenseForProof(const HashKey& key,
 	/* Original state was "under attack"
 	 * TODO check if the original state was "under attack"
 	 */
+	result = ProofDisproof::NoCheckmate();
+	return;
       }
       
       PdNtesukiRecord *record_pass =
 	table.find(key_pass, Position::STAND());
-      if (record_pass && record_pass->getPdNtesukiResult(pass_left - 1).isFinal())
+      if (record_pass &&
+	  record_pass->getPdNtesukiResult(pass_left - 1).isFinal())
       {
 	result = record_pass->getPdNtesukiResult(pass_left - 1);
       }
