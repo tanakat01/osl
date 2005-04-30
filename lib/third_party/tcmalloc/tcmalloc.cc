@@ -2061,7 +2061,7 @@ extern "C" {
 }
 // Provide some dummy weak aliases for pthread functions so that we
 // can be LD_PRELOADed against non-pthreads apps.
-
+#if 0
 #if defined(__GNUC__) && defined(HAVE___ATTRIBUTE__)
 static const void *dummy_pthread_specific_val;
 
@@ -2106,4 +2106,5 @@ extern "C" {
 #endif
       
 };
+#endif
 #endif
