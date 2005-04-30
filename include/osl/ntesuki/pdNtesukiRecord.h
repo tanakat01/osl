@@ -96,12 +96,12 @@ namespace osl
       PdNtesukiRecord(const Position& last_to, signed short distance,
 		      const HashKey& key);
 
-      PdNtesukiResult& operator[](int i)
+      void setPdNtesukiResult(int i, const PdNtesukiResult& r)
       {
-	return elements[i];
+	elements[i] = r;
       }
 
-      PdNtesukiResult operator[](int i) const
+      const PdNtesukiResult getPdNtesukiResult(int i) const
       {
 	return elements[i];
       }

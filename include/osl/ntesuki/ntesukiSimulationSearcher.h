@@ -133,7 +133,7 @@ namespace osl
 	PdNtesukiRecord *record_orig =
 	  table.find(key_orig, Position::STAND());
 	ntesuki_assert(record_orig);
-	if (!(*record_orig)[passLeft].isCheckmateFail())
+	if (!record_orig->getPdNtesukiResult(passLeft).isCheckmateFail())
 	  return false;
 
 	attackForDisproof<P>(key, key_orig, passLeft, distance);
@@ -155,7 +155,7 @@ namespace osl
 	PdNtesukiRecord *record_orig =
 	  table.find(key_orig, Position::STAND());
 	ntesuki_assert(record_orig);
-	if (!(*record_orig)[passLeft].isCheckmateFail())
+	if (!record_orig->getPdNtesukiResult(passLeft).isCheckmateFail())
 	  return false;
 
 	defenseForDisproof<P>(key, key_orig, passLeft,
