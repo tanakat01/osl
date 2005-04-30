@@ -32,10 +32,10 @@ CheckHistoryToTable::write(Table& table,
 {
   PieceStand white_stand(WHITE, state);
   CheckHashRecord *root = table.root();
-  for (int i=1; i<counter.checkCount(attack); ++i)
+  for (int i=0; i<counter.checkCount(attack); ++i)
   {
     const HashKey& key = counter.history().top(i);
-    if (key != counter.history().top(0)) // except for current state
+    if (key != counter.history().top(0)) // ignore current state
     {
       const PathEncoding path(key.turn());
 
@@ -51,7 +51,8 @@ CheckHistoryToTable::write(Table& table,
     if (! moves.hasLastMove(i+1))
       break;
     const Move last_move = moves.lastMove(i+1);
-    white_stand = white_stand.previousStand(WHITE, last_move);
+    if (last_move.isNormal())
+      white_stand = white_stand.previousStand(WHITE, last_move);
   }
 }
 

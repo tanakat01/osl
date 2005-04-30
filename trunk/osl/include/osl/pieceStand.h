@@ -205,7 +205,7 @@ namespace osl
 
     const PieceStand nextStand(Player pl, Move move) const
     {
-      assert(move.isValid());
+      assert(move.isNormal());
       PieceStand result = *this;
       if (move.player() == pl)
       {
@@ -228,7 +228,7 @@ namespace osl
     }
     const PieceStand previousStand(Player pl, Move move) const
     {
-      assert(move.isValid());
+      assert(move.isNormal());
       PieceStand result = *this;
       if (move.player() == pl)
       {
