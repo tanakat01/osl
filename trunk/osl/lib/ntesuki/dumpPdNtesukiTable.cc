@@ -98,7 +98,7 @@ attack (int min_ntesuki,
     if (best_move.isInvalid()) continue;
 
     const HashKey child_key =
-      key.newHashWithMove(best_move);
+      key.newHashWithMove(best_move.getMove());
     const PdNtesukiRecord *record_child =
       table.find(child_key, best_move.to());
 
@@ -215,7 +215,7 @@ defense(int min_ntesuki,
 
   for (unsigned int i = 0; i < moves.size(); ++i)
   {
-    const HashKey key_child = key.newHashWithMove(moves[i]);
+    const HashKey key_child = key.newHashWithMove(moves[i].getMove());
     if (show)
     {
       os << "\"" << key
