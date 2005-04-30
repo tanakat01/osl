@@ -16,10 +16,10 @@
   TRY_DFPN;\
   ntesuki_assert(result.isFinal());\
   ntesuki_assert(table.isConsistent(key, state));\
-  if ((*record)[pass_left].proof() == 0)\
-    ntesuki_assert((*record)[pass_left].disproof() > ProofDisproof::DISPROOF_LIMIT);\
-  if ((*record)[pass_left].disproof() == 0)\
-    ntesuki_assert((*record)[pass_left].proof() > ProofDisproof::PROOF_LIMIT);\
+  if (record->getPdNtesukiResult(pass_left).proof() == 0)\
+    ntesuki_assert(record->getPdNtesukiResult(pass_left).disproof() > ProofDisproof::DISPROOF_LIMIT);\
+  if (record->getPdNtesukiResult(pass_left).disproof() == 0)\
+    ntesuki_assert(record->getPdNtesukiResult(pass_left).proof() > ProofDisproof::PROOF_LIMIT);\
 CATCH_DFPN; \
   return
 #else
@@ -105,7 +105,7 @@ attackForDisproof(const HashKey& key,
   PdNtesukiRecord *record_orig =
     table.find(key_orig, Position::STAND());
   ntesuki_assert(record_orig);
-  ntesuki_assert((*record_orig)[pass_left].isCheckmateFail());
+  ntesuki_assert(record_orig->getPdNtesukiResult(pass_left).isCheckmateFail());
 
   const Position defenseKingPosition 
     = state.template getKingPosition<PlayerTraits<P>::opponent>();
@@ -120,7 +120,7 @@ attackForDisproof(const HashKey& key,
   if (record->isVisited())
   {
     result = ProofDisproof::LoopDetection();
-    (*record)[pass_left] = result;
+    record->setPdNtesukiResult(pass_left, result);
     RETURN;
   }
 
@@ -133,9 +133,9 @@ attackForDisproof(const HashKey& key,
   /* n が少ないときの結果を確定 */
   if (pass_left > 0)
   {
-    if ((*record)[pass_left - 1].isFinal())
+    if (record->getPdNtesukiResult(pass_left - 1).isFinal())
     {
-      result = (*record)[pass_left - 1];
+      result = record->getPdNtesukiResult(pass_left - 1);
     }
     else
     {
@@ -177,11 +177,11 @@ attackForDisproof(const HashKey& key,
       table.find(key_child, move.to());
     if (record_child)
     {
-      if((*record_child)[pass_left].isCheckmateFail())
+      if(record_child->getPdNtesukiResult(pass_left).isCheckmateFail())
 	continue;/* we don't have to search this node */
-      if((*record_child)[pass_left].isCheckmateSuccess())
+      if(record_child->getPdNtesukiResult(pass_left).isCheckmateSuccess())
       {
-	result = (*record_child)[pass_left];
+	result = record_child->getPdNtesukiResult(pass_left);
 	if (debug) std::cerr << moves <<"\n";
 	RETURN;
       }
@@ -197,7 +197,7 @@ attackForDisproof(const HashKey& key,
       result = ProofDisproof::Checkmate();
       RETURN;
     }
-    else if (!(*record_child_orig)[pass_left].isCheckmateFail())
+    else if (!record_child_orig->getPdNtesukiResult(pass_left).isCheckmateFail())
     {
       /* might have been a loop */
       result = ProofDisproof::Checkmate();
@@ -219,7 +219,7 @@ attackForDisproof(const HashKey& key,
     }
   }
   result = ProofDisproof::NoCheckmate();
-  (*record)[pass_left] = result;
+  record->setPdNtesukiResult(pass_left, result);
   RETURN;
 }
 
@@ -238,13 +238,13 @@ defenseForDisproof(const HashKey& key,
 
   PdNtesukiRecord* record =
     table.allocate(key, last_to, distance);
-  if((*record)[pass_left].isFinal())
+  if(record->getPdNtesukiResult(pass_left).isFinal())
   {
     std::cerr << pass_left << "\t"
-	      << (*record)[pass_left] << "\n"
+	      << record->getPdNtesukiResult(pass_left) << "\n"
 	      << key << "\n";
   }
-  ntesuki_assert(!(*record)[pass_left].isFinal());
+  ntesuki_assert(!record->getPdNtesukiResult(pass_left).isFinal());
   ntesuki_assert(record->getBestMove(pass_left).isInvalid());
   ntesuki_assert(table.isConsistent(key, state));
   PdNtesukiRecord* record_orig =
@@ -260,7 +260,7 @@ defenseForDisproof(const HashKey& key,
   }
 
   /* 元のシナリオが間違っている */
-  if (!(*record_orig)[pass_left].isCheckmateFail())
+  if (!record_orig->getPdNtesukiResult(pass_left).isCheckmateFail())
   {
     result = ProofDisproof::Checkmate();
     if (debug) std::cerr << "\n!!BUG!! original scenario corrupt\n";
@@ -270,7 +270,7 @@ defenseForDisproof(const HashKey& key,
   if (record->isVisited())
   {
     result = ProofDisproof::LoopDetection();
-    (*record)[pass_left] = result;
+    record->setPdNtesukiResult(pass_left, result);
     RETURN;
   }
   PdNtesukiRecord::VisitLock visitLock(record, __FILE__,
@@ -288,7 +288,7 @@ defenseForDisproof(const HashKey& key,
   if (invalidAttack)
   {
     result =  ProofDisproof::NoCheckmate();
-    (*record)[pass_left] = result;
+    record->setPdNtesukiResult(pass_left, result);
     if (debug) std::cerr << "\nnot a safe attack any more\n";
     RETURN;
   }
@@ -298,9 +298,9 @@ defenseForDisproof(const HashKey& key,
   /* n が少ないときの結果を確定 */
   if (pass_left > 0)
   {
-    if ((*record)[pass_left - 1].isFinal())
+    if (record->getPdNtesukiResult(pass_left - 1).isFinal())
     {
-      result = (*record)[pass_left - 1];
+      result = record->getPdNtesukiResult(pass_left - 1);
     }
     else
     {
@@ -324,7 +324,7 @@ defenseForDisproof(const HashKey& key,
    */	
   NtesukiMove best_move = record_orig->getBestMove(pass_left);
 
-  if ((*record_orig)[pass_left] == ProofDisproof::AttackBack())
+  if (record_orig->getPdNtesukiResult(pass_left) == ProofDisproof::AttackBack())
   {
     /* ここで、受け方が反撃の即詰がないか調べる
      */
@@ -336,7 +336,7 @@ defenseForDisproof(const HashKey& key,
     if (checkmate)
     {
       result = ProofDisproof::AttackBack();
-      (*record)[pass_left] = result;
+      record->setPdNtesukiResult(pass_left, result);
       RETURN;
     }
     result = ProofDisproof::Checkmate();
@@ -363,7 +363,7 @@ defenseForDisproof(const HashKey& key,
       
       const PdNtesukiRecord *record_pass_orig =
 	table.find(key_pass_orig, pass.to());
-      if (!(*record_pass_orig)[pass_left].isCheckmateFail())
+      if (!record_pass_orig->getPdNtesukiResult(pass_left).isCheckmateFail())
       {
 	result = ProofDisproof::Checkmate();
 	RETURN;
@@ -381,7 +381,7 @@ defenseForDisproof(const HashKey& key,
       if (result.isCheckmateFail())
       {
 	result = ProofDisproof::NoCheckmate();
-	(*record)[pass_left] = result;
+	record->setPdNtesukiResult(pass_left, result);
 	TRY_DFPN;
 	record->setBestMove(pass, pass_left);
 	CATCH_DFPN;
@@ -411,10 +411,10 @@ defenseForDisproof(const HashKey& key,
       key.newHashWithMove(best_move.getMove());
     const PdNtesukiRecord *record_child =
       table.find(key_child, best_move.to());
-    if (record_child && (*record_child)[pass_left].isCheckmateFail())
+    if (record_child && record_child->getPdNtesukiResult(pass_left).isCheckmateFail())
     {
       result = ProofDisproof::NoCheckmate();
-      (*record)[pass_left] = result;
+      record->setPdNtesukiResult(pass_left, result);
       TRY_DFPN;
       record->setBestMove(best_move, pass_left);
       CATCH_DFPN;
@@ -431,30 +431,31 @@ defenseForDisproof(const HashKey& key,
       std::cerr << "at " << pass_left << " no child for\n"
 		<< key_orig << "\n"
 		<< best_move << "\n"
-		<< (*record_orig)[0] << "\t"
-		<< (*record_orig)[1] << "\t"
-		<< (*record_orig)[2] << "\n"
+		<< record_orig->getPdNtesukiResult(0) << "\t"
+		<< record_orig->getPdNtesukiResult(1) << "\t"
+		<< record_orig->getPdNtesukiResult(2) << "\n"
 	;
       abort();
     }
-    if (!(*record_child_orig)[pass_left].isCheckmateFail())
+    if (!record_child_orig->getPdNtesukiResult(pass_left).isCheckmateFail())
     {
-      if ((*record_orig)[pass_left] != ProofDisproof::LoopDetection())
+      if (record_orig->getPdNtesukiResult(pass_left) != ProofDisproof::LoopDetection())
       {
 	std::cerr << "at " << pass_left << " corruput state\n"
 		  << key_orig << "\n -- "
 		  << best_move << " -->\n"
 		  << key_child_orig << "\n parent:\t"
-		  << (*record_orig)[0] << "\t"
-		  << (*record_orig)[1] << "\t"
-		  << (*record_orig)[2] << "\n child:\t"
-		  << (*record_orig)[0] << "\t"
-		  << (*record_orig)[1] << "\t"
-		  << (*record_orig)[2] << "\n"
+		  << record_orig->getPdNtesukiResult(0) << "\t"
+		  << record_orig->getPdNtesukiResult(1) << "\t"
+		  << record_orig->getPdNtesukiResult(2) << "\n child:\t"
+		  << record_orig->getPdNtesukiResult(0) << "\t"
+		  << record_orig->getPdNtesukiResult(1) << "\t"
+		  << record_orig->getPdNtesukiResult(2) << "\n"
 	  ;
 	abort();
       }
-      ntesuki_assert((*record_orig)[pass_left] == ProofDisproof::LoopDetection());
+      ntesuki_assert(record_orig->getPdNtesukiResult(pass_left)
+		     == ProofDisproof::LoopDetection());
       
       result = ProofDisproof::Checkmate();
       RETURN;
@@ -471,7 +472,7 @@ defenseForDisproof(const HashKey& key,
     if (result.isCheckmateFail())
     {
       result = ProofDisproof::NoCheckmate();
-      (*record)[pass_left] = result;
+      record->setPdNtesukiResult(pass_left, result);
       TRY_DFPN;
       record->setBestMove(best_move, pass_left);
       CATCH_DFPN;

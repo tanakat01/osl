@@ -56,14 +56,14 @@ print_node(const HashKey& hash_key,
 
   const PdNtesukiRecord *record = table.find(hash_key, last_move.to());
   assert(record);
-  assert(((*record)[cur_ntesuki]).isCheckmateSuccess() || verbose);
+  assert(record->getPdNtesukiResult(cur_ntesuki).isCheckmateSuccess() || verbose);
 
   os << "\"" <<hash_key
      << "\"\t[label=\"(A, d="
      << record->distance << ", n="
      << cur_ntesuki
      <<")\\n"
-     << (*record)[cur_ntesuki]
+     << record->getPdNtesukiResult(cur_ntesuki)
      << "\""
      << ", color=\""
      << colors[cur_ntesuki * 2+ (is_attack ?  0 : 1)]
@@ -86,7 +86,7 @@ attack (int min_ntesuki,
   if (check_update_visited(key, last_move)) return;
   const PdNtesukiRecord *record = table.find(key, last_move.to());
   assert(record);
-  assert(((*record)[cur_ntesuki]).isCheckmateSuccess() || verbose);
+  assert(record->getPdNtesukiResult(cur_ntesuki).isCheckmateSuccess() || verbose);
 
 
   print_node(key, last_move, cur_ntesuki, true);
@@ -113,11 +113,11 @@ attack (int min_ntesuki,
     int child_ntesuki;
     for (child_ntesuki = 0; child_ntesuki < cur_ntesuki; ++child_ntesuki)
     {
-      if ((*record_child)[child_ntesuki].isCheckmateSuccess())
+      if (record_child->getPdNtesukiResult(child_ntesuki).isCheckmateSuccess())
 	break;
     }
 
-    if(!((*record_child)[child_ntesuki]).isCheckmateSuccess())
+    if(!record_child->getPdNtesukiResult(child_ntesuki).isCheckmateSuccess())
     {
       std::cerr << best_move << "is corrupt in table\n";
       return;
@@ -153,11 +153,11 @@ defense(int min_ntesuki,
 
   const PdNtesukiRecord *record = table.find(key, last_move.to());
   assert(record);
-  assert(((*record)[cur_ntesuki]).isCheckmateSuccess() || verbose);
+  assert(record->getPdNtesukiResult(cur_ntesuki).isCheckmateSuccess() || verbose);
 
 
-  int proof = (*record)[cur_ntesuki].proof();
-  int disproof = (*record)[cur_ntesuki].disproof();
+  int proof = record->getPdNtesukiResult(cur_ntesuki).proof();
+  int disproof = record->getPdNtesukiResult(cur_ntesuki).disproof();
 
   //if ((proof == 0 || disproof ==0) && verbose) return;
   if ((proof < LARGE_PDP_NUM && disproof < LARGE_PDP_NUM)
@@ -166,13 +166,13 @@ defense(int min_ntesuki,
     show = false;
   }
 
-  assert(((*record)[cur_ntesuki]).isCheckmateSuccess() || verbose);
+  assert(record->getPdNtesukiResult(cur_ntesuki).isCheckmateSuccess() || verbose);
   if (show)
   {
     print_node(key, last_move, cur_ntesuki, false);
   }
   if (0 == depth_left) return;
-  if ((*record)[cur_ntesuki] == ProofDisproof::NoEscape())
+  if (record->getPdNtesukiResult(cur_ntesuki) == ProofDisproof::NoEscape())
     return;
   //pass
   if (0 != cur_ntesuki && cur_ntesuki != min_ntesuki)
@@ -188,10 +188,10 @@ defense(int min_ntesuki,
      *  and is Black's turn. Must have a way to know what it really is.
      */
     if(record_pass &&
-       (*record_pass)[cur_ntesuki - 1].isCheckmateSuccess())
+       record_pass->getPdNtesukiResult(cur_ntesuki - 1).isCheckmateSuccess())
     {
 
-      assert ((*record_pass)[cur_ntesuki - 1].isCheckmateSuccess());
+      assert (record_pass->getPdNtesukiResult(cur_ntesuki - 1).isCheckmateSuccess());
       if (show)
       {
 	os << "\"" << key
@@ -228,7 +228,7 @@ defense(int min_ntesuki,
       table.find(key_child, moves[i].to());
     if (!record_child) continue;
 
-    if (((*record_child)[cur_ntesuki]).isCheckmateSuccess()
+    if (record_child->getPdNtesukiResult(cur_ntesuki).isCheckmateSuccess()
 	|| verbose)
     {
       if (show)
@@ -254,7 +254,7 @@ dump(int min_ntesuki, int depth,
        cur_ntesuki <  PdNtesukiRecord::SIZE;
        ++cur_ntesuki)
   {
-    if (((*record)[cur_ntesuki]).isCheckmateSuccess()) break;
+    if ((record->getPdNtesukiResult(cur_ntesuki)).isCheckmateSuccess()) break;
   }
 
   if (PdNtesukiRecord::SIZE == cur_ntesuki)
