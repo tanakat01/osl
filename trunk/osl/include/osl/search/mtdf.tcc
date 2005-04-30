@@ -200,17 +200,20 @@ computeBestMoveOfPlayer(int limit)
   if (record_in_table)
   {
     best_move_in_table = record->bestMove();
+    if (best_move_in_table.getMove().isNormal())
+    {
+      // µÍ¾­´ý¤Ç¾¡
+      int table_value;
+      if (record->template hasGreaterLowerBound<P>
+	  (limit, base_t::winThreshold(P), table_value)
+	  || (best_move_in_table.getLogProb() 
+	      >= SearchTable::CheckmateSpecialDepth))
+	return best_move_in_table.getMove();
+    }
     if ((! best_move_in_table.getMove().isNormal())
 	|| (best_move_in_table.record == 0))
     {
       best_move_in_table = SearchMove(); // invalidate
-    }
-    else
-    {
-      int table_value;
-      if (NullWindowUtil<P,base_t,false>::isOutOfWindow
-	  (*record, limit, NullWindow(threshold), table_value, base_t::recorder))
-	return best_move_in_table.getMove();
     }
   }
 
