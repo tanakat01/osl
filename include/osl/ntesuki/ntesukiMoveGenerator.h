@@ -3,7 +3,7 @@
 #ifndef _NTEUSKI_MOVE_GENERATOR_H
 #define _NTEUSKI_MOVE_GENERATOR_H
 
-#include "osl/container/moveVector.h"
+#include "osl/ntesuki/ntesukiMoveList.h"
 #include "osl/state/numEffectState.h"
 
 namespace osl {
@@ -24,10 +24,10 @@ namespace osl {
       virtual ~NtesukiAttackMoveGenerator();
       template <Player P>
       void generate(const NumEffectState& state,
-		    osl::MoveVector& moves);
+		    NtesukiMoveList& moves);
       virtual void generateSlow(const Player P,
-			   const NumEffectState& state,
-			   osl::MoveVector& moves)
+				const NumEffectState& state,
+				NtesukiMoveList& moves)
       {
 	if (P == BLACK)
 	  generate<BLACK>(state, moves);
@@ -45,11 +45,11 @@ namespace osl {
       virtual ~NtesukiDefenseMoveGenerator();
       template <Player P>
       void generate(const NumEffectState& state,
-		    osl::MoveVector& moves,
+		    NtesukiMoveList& moves,
 		    const Position& last_to);
       virtual void generateSlow(const Player P,
 				const NumEffectState& state,
-				osl::MoveVector& moves,
+				NtesukiMoveList& moves,
 				const Position& last_to)
       {
 	if (P == BLACK)
@@ -72,10 +72,10 @@ namespace osl {
       ~GetAllAttackMoves();
       template <Player P>
       void generate(const NumEffectState& state,
-		    osl::MoveVector& moves);
+		    NtesukiMoveList& moves);
       void generateSlow(const Player P,
 			const NumEffectState& state,
-			osl::MoveVector& moves)
+			NtesukiMoveList& moves)
       {
 	if (P == BLACK)
 	  generate<BLACK>(state, moves);
@@ -98,10 +98,10 @@ namespace osl {
       ~GetAttackMoves();
       template <Player P>
       void generate(const NumEffectState& state,
-		    osl::MoveVector& moves);
+		    NtesukiMoveList& moves);
       void generateSlow(const Player P,
 			const NumEffectState& state,
-			osl::MoveVector& moves)
+			NtesukiMoveList& moves)
       {
 	if (P == BLACK)
 	  generate<BLACK>(state, moves);
@@ -123,10 +123,10 @@ namespace osl {
       ~GetMultipleAttackMoves();
       template <Player P>
       void generate(const NumEffectState& state,
-		    osl::MoveVector& moves);
+		    NtesukiMoveList& moves);
       void generateSlow(const Player P,
 			const NumEffectState& state,
-			osl::MoveVector& moves)
+			NtesukiMoveList& moves)
       {
 	if (P == BLACK)
 	  generate<BLACK>(state, moves);
@@ -148,11 +148,11 @@ namespace osl {
       ~GetAllDefenseMoves();
       template <Player P>
       void generate(const NumEffectState& state,
-		    osl::MoveVector& moves,
+		    NtesukiMoveList& moves,
 		    const Position& last_to);
       void generateSlow(const Player P,
 			const NumEffectState& state,
-			osl::MoveVector& moves,
+			NtesukiMoveList& moves,
 			const Position& last_to)
       {
 	if (P == BLACK)
@@ -184,11 +184,11 @@ namespace osl {
       ~GetDefenseMoves();
       template <Player P>
       void generate(const NumEffectState& state,
-		    osl::MoveVector& moves,
+		    NtesukiMoveList& moves,
 		    const Position& last_to);
       void generateSlow(const Player P,
 			const NumEffectState& state,
-			osl::MoveVector& moves,
+			NtesukiMoveList& moves,
 			const Position& last_to)
       {
 	if (P == BLACK)

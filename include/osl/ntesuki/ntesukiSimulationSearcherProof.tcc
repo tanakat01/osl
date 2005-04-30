@@ -173,7 +173,7 @@ attackForProof(const HashKey& key,
   }
   ntesuki_assert(record_orig->getBestMove(pass_left) != Move::INVALID());
 
-  Move best_move = record_orig->getBestMove(pass_left);
+  NtesukiMove best_move = record_orig->getBestMove(pass_left);
 
   /* invalid move となってしまった */
   if (!state.template isAlmostValidMove<false>(best_move))
@@ -331,8 +331,8 @@ defenseForProof(const HashKey& key,
    *  - 王手がかかっているか調べる(王手がかかっていた場合には逃げる手を生成する)
    *  - そうでないなら，通常の手生成を行う
    */
-  MoveVector moves;
-  MoveVector moves_orig;
+  NtesukiMoveList moves;
+  NtesukiMoveList moves_orig;
 
   const Position kingPosition 
     = state.template getKingPosition<P>();
@@ -378,7 +378,7 @@ defenseForProof(const HashKey& key,
      */
     if (!underAttack)
     {
-      const Move pass = Move::PASS(P);
+      const NtesukiMove pass = Move::PASS(P);
       const HashKey key_pass =
 	key.newHashWithMove(pass);
       const HashKey key_pass_orig =

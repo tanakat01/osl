@@ -1,6 +1,8 @@
 /* ntesukiSearcher.tcc
  */
 #include "osl/ntesuki/ntesukiSearcher.h"
+#include "osl/ntesuki/ntesukiMove.h"
+#include "osl/ntesuki/ntesukiMoveList.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_classifier/check.h"
 #include "osl/ntesuki/ntesukiSimulationSearcher.h"
@@ -222,7 +224,7 @@ template <Player P>
 void osl::ntesuki::NtesukiSearcher::
 setUpAttackNode(PdNtesukiRecord *record, const HashKey& key, int pass_left)
 {
-  Move check_move;
+  NtesukiMove check_move;
   if (ImmediateCheckmate::hasCheckmateDrop<P>(state, check_move))
   {
     record->moves.push_back(check_move);
@@ -346,7 +348,7 @@ attack(const HashKey& key,
       RETURN;
     }
   }
-  const MoveVector& moves = record->moves;
+  const NtesukiMoveList& moves = record->moves;
 
   /* 攻め手がなくなる→失敗 */
   if (moves.empty())
@@ -368,7 +370,7 @@ attack(const HashKey& key,
     unsigned int proof_child = ProofDisproof::BigProofNumber,
       proof_child2   = ProofDisproof::BigProofNumber,
       disproof_child = ProofDisproof::BigProofNumber;
-    Move best_move = Move::INVALID();
+    NtesukiMove best_move = Move::INVALID();
 
     /* min_proof, sum_disproof, selectChild
      */
@@ -377,7 +379,7 @@ attack(const HashKey& key,
 
     for (size_t i = 0; i < moves.size(); ++i)
     {
-      const Move move = moves[i];
+      const NtesukiMove move = moves[i];
       if ((0 == pass_left) &&
 	  (!PlayerMoveAdaptor<Check>::
 	   isMember(state, move))) continue;
@@ -536,7 +538,7 @@ attack(const HashKey& key,
       const HashKey key_best = key.newHashWithMove(best_move);
       for (size_t i = 0; i < moves.size(); ++i)
       {
-	const Move move = moves[i];
+	const NtesukiMove move = moves[i];
 	if ((0 == pass_left) &&
 	    (!PlayerMoveAdaptor<Check>::
 	     isMember(state, move))) continue;
@@ -667,7 +669,7 @@ defense(const HashKey& key, unsigned int proofLimit, unsigned int disproofLimit,
    */
   if (pass_left > 0)
   {
-    Move attack_back;
+    NtesukiMove attack_back;
     AttackOracleAges oracle_age;
     bool checkmate = checkmate_searcher.
       template isWinningState<P>(1000,
@@ -691,7 +693,7 @@ defense(const HashKey& key, unsigned int proofLimit, unsigned int disproofLimit,
   if (!under_attack)
   {
     ntesuki_assert(pass_left > 0);
-    const Move pass = Move::PASS(P);
+    const NtesukiMove pass = NtesukiMove::PASS(P);
     const HashKey key_pass = key.newHashWithMove(pass);
 
     PdNtesukiRecord *record_pass =
@@ -752,7 +754,7 @@ defense(const HashKey& key, unsigned int proofLimit, unsigned int disproofLimit,
 #if 1
   if (pass_left > 0)
   {
-    Move attack_back;
+    NtesukiMove attack_back;
     AttackOracleAges oracle_age;
     bool checkmate = checkmate_searcher.
       template isWinningState<P>(10000, state, key, path,
@@ -773,7 +775,7 @@ defense(const HashKey& key, unsigned int proofLimit, unsigned int disproofLimit,
   {
     setUpDefenseNode<P>(record, last_to);
   }
-  const MoveVector& moves = record->moves;
+  const NtesukiMoveList& moves = record->moves;
 
   if (moves.empty())
   {
@@ -794,7 +796,7 @@ defense(const HashKey& key, unsigned int proofLimit, unsigned int disproofLimit,
     unsigned int disproof_child = ProofDisproof::BigProofNumber,
       disproof_child2 = ProofDisproof::BigProofNumber,
       proof_child     = ProofDisproof::BigProofNumber;
-    Move best_move = Move::INVALID();
+    NtesukiMove best_move = NtesukiMove::INVALID();
 
     /* min_disproof, sum_proof, selectChild を実行
      */
@@ -802,7 +804,7 @@ defense(const HashKey& key, unsigned int proofLimit, unsigned int disproofLimit,
 
     for (size_t i = 0; i < moves.size(); ++i)
     {
-      const Move move = moves[i];
+      const NtesukiMove move = moves[i];
 
       unsigned int proof = 1;
       unsigned int disproof = 1;
@@ -933,7 +935,7 @@ defense(const HashKey& key, unsigned int proofLimit, unsigned int disproofLimit,
       const HashKey key_best = key.newHashWithMove(best_move);
       for (size_t i = 0; i < moves.size(); ++i)
       {
-	const Move move = moves[i];
+	const NtesukiMove move = moves[i];
 	const HashKey key_child = key.newHashWithMove(move);
 	PdNtesukiRecord *record_child = table.find(key_child, move.to());
 
