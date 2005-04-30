@@ -167,7 +167,7 @@ checkAttackProof(const osl::ntesuki::PdNtesukiTable* table,
 		 int pass_left)
 {
   const NtesukiMove m = record->getBestMove(pass_left);
-  const HashKey key_child = key.newHashWithMove(m);
+  const HashKey key_child = key.newHashWithMove(m.getMove());
   const PdNtesukiRecord* record_child = table->find(key_child, m.to());
   if (!record_child || 
       !(*record_child)[pass_left].isCheckmateSuccess())
@@ -196,12 +196,12 @@ checkAttackDisproof(const PdNtesukiTable* table,
     const NtesukiMove m = record->moves[i];
     if ((0 == pass_left) &&
 	!osl::move_classifier::PlayerMoveAdaptor<osl::move_classifier::Check>::
-	isMember(state, m))
+	isMember(state, m.getMove()))
     {
       continue;
     }
 
-    const HashKey key_child = key.newHashWithMove(m);
+    const HashKey key_child = key.newHashWithMove(m.getMove());
     const PdNtesukiRecord* record_child = table->find(key_child, m.to());
     if (!record_child || 
 	!(*record_child)[pass_left].isCheckmateFail())
@@ -227,7 +227,7 @@ checkDefenseProof(const osl::ntesuki::PdNtesukiTable* table,
   if (0 != pass_left && !under_attack)
   {
     const NtesukiMove m = NtesukiMove(Move::PASS(state.getTurn()));
-    const HashKey key_child = key.newHashWithMove(m);
+    const HashKey key_child = key.newHashWithMove(m.getMove());
     const PdNtesukiRecord* record_child = table->find(key_child, Position::STAND());
     if (!record_child || 
 	!(*record_child)[pass_left - 1].isCheckmateSuccess())
@@ -240,7 +240,7 @@ checkDefenseProof(const osl::ntesuki::PdNtesukiTable* table,
   for (size_t i = 0; i < record->moves.size(); ++i)
   {
     const NtesukiMove m = record->moves[i];
-    const HashKey key_child = key.newHashWithMove(m);
+    const HashKey key_child = key.newHashWithMove(m.getMove());
     const PdNtesukiRecord* record_child = table->find(key_child, m.to());
     if (!record_child || 
 	!(*record_child)[pass_left].isCheckmateSuccess())
@@ -278,7 +278,7 @@ checkDefenseDisproof(const osl::ntesuki::PdNtesukiTable* table,
     return false;
   }
 
-  const HashKey key_child = key.newHashWithMove(m);
+  const HashKey key_child = key.newHashWithMove(m.getMove());
   const PdNtesukiRecord* record_child = table->find(key_child, m.to());
 
   int pass_left_child = pass_left;

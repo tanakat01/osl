@@ -5,7 +5,10 @@
 
 #include "osl/ntesuki/ntesukiMove.h"
 #include "osl/ntesuki/ntesukiExceptions.h"
+#include "osl/state/numEffectState.h"
 #include "osl/container/moveVector.h"
+#include "osl/move_classifier/moveAdaptor.h"
+#include "osl/move_classifier/check.h"
 #include "osl/stl/vector.h"
 #include <cassert>
 #include <algorithm>
@@ -28,13 +31,17 @@ namespace osl
       {
       }
 
-      NtesukiMoveList(const osl::MoveVector& mv)
+      NtesukiMoveList(const NumEffectState& state,
+		      const osl::MoveVector& mv)
       {
 	ntesuki_assert(empty());
 	reserve(mv.size());
 	for (size_t i = 0; i < mv.size(); ++i)
 	{
-	  push_back(NtesukiMove(mv[i]));
+	  NtesukiMove move(mv[i]);
+	  if (move_classifier::PlayerMoveAdaptor<move_classifier::Check>::isMember(state, mv[i]))
+	    move.setCheck();
+	  push_back(move);
 	}
       }
     };

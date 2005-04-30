@@ -118,7 +118,7 @@ namespace osl
       if (check)
       {
 	GenerateEscapeKing::generate(state, move_candidates);
-	moves = NtesukiMoveList(move_candidates);
+	moves = NtesukiMoveList(state, move_candidates);
       }
     }
     template void NtesukiAttackMoveGenerator::generate<BLACK>(const NumEffectState& state,
@@ -143,7 +143,7 @@ namespace osl
       if (check)
       {
 	GenerateEscapeKing::generate(state, move_candidates);
-	moves = NtesukiMoveList(move_candidates);
+	moves = NtesukiMoveList(state, move_candidates);
       }
     }
     template void NtesukiDefenseMoveGenerator::generate<BLACK>(const NumEffectState& state,
@@ -169,7 +169,7 @@ namespace osl
     {
       MoveVector move_candidates;
       LegalMoves::generate(state, move_candidates);
-      moves = NtesukiMoveList(move_candidates);
+      moves = NtesukiMoveList(state, move_candidates);
     }
     template void GetAllAttackMoves::generate<BLACK>(const NumEffectState& state,
 						     NtesukiMoveList& moves);
@@ -226,7 +226,7 @@ namespace osl
 	  }
 	}
       }//for each move in all_moves
-      moves = NtesukiMoveList(move_candidates);
+      moves = NtesukiMoveList(state, move_candidates);
     }//generate
     template void GetAttackMoves::generate<BLACK>(const NumEffectState& state,
 						  NtesukiMoveList& moves);
@@ -278,7 +278,7 @@ namespace osl
 	  }
 	}
       }//for each move in all_moves
-      moves = NtesukiMoveList(move_candidates);
+      moves = NtesukiMoveList(state, move_candidates);
     }//generate
     template void GetMultipleAttackMoves::generate<BLACK>(const NumEffectState& state,
 							  NtesukiMoveList& moves);
@@ -303,7 +303,7 @@ namespace osl
       assert (state.getTurn() == P);
       MoveVector move_candidates;
       LegalMoves::generate(state, move_candidates);
-      moves = NtesukiMoveList(move_candidates);
+      moves = NtesukiMoveList(state, move_candidates);
     }
     template void GetAllDefenseMoves::generate<BLACK>(const NumEffectState& state,
 						      NtesukiMoveList& moves,
@@ -344,7 +344,7 @@ namespace osl
       if (check)
       {
 	GenerateEscapeKing::generate(state, move_candidates);
-	moves = NtesukiMoveList(move_candidates);
+	moves = NtesukiMoveList(state, move_candidates);
 	return;
       }
 
@@ -384,7 +384,7 @@ namespace osl
 	generate(static_cast<const SimpleState &>(state),
 		 store_safe);
       move_safe.unique();
-      moves = NtesukiMoveList(move_safe);
+      moves = NtesukiMoveList(state, move_safe);
     }
     template void GetDefenseMoves::generate<BLACK>(const NumEffectState& state,
 						   NtesukiMoveList& moves,
