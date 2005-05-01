@@ -30,6 +30,11 @@ ComputerPlayer::allowSpeculativeSearch(bool value)
   speculative_search_allowed = value;
 }
 
+bool osl::game_playing::
+ComputerPlayer::stopSearchNow()
+{
+  return true;
+}
 
 /* ------------------------------------------------------------------------- */
 
@@ -50,11 +55,6 @@ const osl::Move osl::game_playing::
 ResignPlayer::selectBestMove(const GameState&, int)
 {
   return Move::INVALID();
-}
-
-void osl::game_playing::
-ResignPlayer::stopSearchNow()
-{
 }
 
 /* ------------------------------------------------------------------------- */
@@ -80,11 +80,6 @@ RandomPlayer::selectBestMove(const GameState& state, int)
   if (moves.empty())
     return Move::INVALID();
   return moves[time_seeded_random() % moves.size()];
-}
-
-void osl::game_playing::
-RandomPlayer::stopSearchNow()
-{
 }
 
 /* ------------------------------------------------------------------------- */

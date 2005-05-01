@@ -14,6 +14,7 @@
 #include <unistd.h>
 
 #define DEBUG_SPECULATIVE_EXECUTION
+#define EXTRA_DEBUG_SPECULATIVE_EXECUTION
 
 struct osl::game_playing::SpeculativeSearchPlayer::SpeculativeThread
 {
@@ -83,7 +84,14 @@ struct osl::game_playing::SpeculativeSearchPlayer::SpeculativeThread
   void stopSearchNow()
   {
     if (! thread_finished)
-      player->stopSearchNow();
+    {
+      const bool success
+	= player->stopSearchNow();
+      if (! success)
+      {
+	std::cerr << "stop search failed" << this << "\n";
+      }
+    }
     join();
   }
 };
@@ -160,10 +168,10 @@ popMove()
     speculative_thread1->stopSearchNow();
 }
 
-void osl::game_playing::SpeculativeSearchPlayer::
+bool osl::game_playing::SpeculativeSearchPlayer::
 stopSearchNow()
 {
-  main_player->stopSearchNow();
+  return main_player->stopSearchNow();
 }
 
 const osl::Move osl::game_playing::SpeculativeSearchPlayer::

@@ -25,7 +25,8 @@ namespace osl
 
       virtual void pushMove(Move m)=0;
       virtual void popMove()=0;
-      virtual void stopSearchNow()=0;
+      /** @return success to stop */
+      virtual bool stopSearchNow();
       virtual bool isReasonableMove(const GameState&,
 				    Move move, int pawn_sacrifice);
       /**
@@ -54,7 +55,6 @@ namespace osl
       void pushMove(Move m);
       void popMove();
       const Move selectBestMove(const GameState&, int);
-      void stopSearchNow();
     };
 
     /**
@@ -71,7 +71,6 @@ namespace osl
       void pushMove(Move m);
       void popMove();
       const Move selectBestMove(const GameState&, int);
-      void stopSearchNow();
     };
 
   } // namespace game_playing
