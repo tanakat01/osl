@@ -75,7 +75,7 @@ namespace osl
       const search::SimpleHashTable* table() const { return table_ptr.get(); }
       const search::SearchRecorder& recorder() const { return *recorder_ptr; }
 
-      void stopSearchNow();
+      bool stopSearchNow();
       /**
        * searchWithSecondsForThisMove を呼び出す
        */

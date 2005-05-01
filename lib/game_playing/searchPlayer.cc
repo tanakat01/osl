@@ -70,15 +70,16 @@ SearchPlayer::swapTable(SearchPlayer& other)
   table_ptr.swap(other.table_ptr);
 }
 
-void osl::game_playing::
+bool osl::game_playing::
 SearchPlayer::stopSearchNow()
 {
   if (! stop_flag.notify)
   {
     std::cerr << "SearchPlayer stop_flag is null\n";
-    return;
+    return false;
   }
   *stop_flag.notify = Alarm::TIMEOUT;
+  return true;
 }
 
 void osl::game_playing::

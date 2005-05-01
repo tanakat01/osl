@@ -59,12 +59,12 @@ BookPlayer::opponentBestMove(const GameState& state)
   return searcher->opponentBestMove(state);
 }
 
-void osl::game_playing::
+bool osl::game_playing::
 BookPlayer::stopSearchNow()
 {
   if (! book->isOutOfBook())
-    return;
-  searcher->stopSearchNow();
+    return true;
+  return searcher->stopSearchNow();
 }
 
 void osl::game_playing::
