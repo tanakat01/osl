@@ -97,6 +97,7 @@ void MtdfPlayerTest::testClone()
   ComputerPlayer *clone = player.clone();
   PlainMtdfPlayer *pclone = dynamic_cast<PlainMtdfPlayer*>(clone);
   CPPUNIT_ASSERT(pclone);
+  CPPUNIT_ASSERT(player.getConfig() == pclone->getConfig());
 }
 // ;;; Local Variables:
 // ;;; mode:c++

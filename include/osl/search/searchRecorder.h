@@ -75,7 +75,7 @@ namespace osl
       /** 詰将棋無限ループ発見用 */
       void gotoCheckmateSearch(const state::SimpleState&, int) const {}
       void backFromCheckmateSearch() const {}
-    protected:
+
       void reportCount(std::ostream&, double seconds) const;
       void reportCount(std::ostream&) const;
     };

@@ -82,17 +82,17 @@ SearchPlayer::searchWithSecondsForThisMove(const GameState& state, Searcher& sea
 #ifdef GLOBAL_BIGRAMKILLERMOVE
   searcher.setBigramKillerMove(*bigram_ptr);
 #endif
-  int deepening_step_for_this_move = deepening_step;
+  int deepening_step_for_this_move = config.deepening_step;
   if (seconds_for_this_move > 0)
   {
     if (seconds_for_this_move < 10)
-      deepening_step_for_this_move = std::min(100, deepening_step);
+      deepening_step_for_this_move = std::min(100, config.deepening_step);
   }
   stop_flag = searcher.alarmSwitch();
   const Move best_move = 
-    searcher.computeBestMoveIteratively(limit, deepening_step_for_this_move,
-					initial_limit,
-					node_limit,
+    searcher.computeBestMoveIteratively(config.limit, deepening_step_for_this_move,
+					config.initial_limit,
+					config.node_limit,
 					misc::RealTime(seconds_for_this_move));
   stop_flag = AlarmSwitch(0);
 #ifdef GLOBAL_BIGRAMKILLERMOVE

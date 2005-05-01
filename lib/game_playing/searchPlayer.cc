@@ -17,13 +17,30 @@
 #include <ctime>
 #include <iostream>
 
-osl::game_playing::
-SearchPlayer::SearchPlayer()
+osl::game_playing::SearchPlayer::
+Config::Config()
   : limit(1200), node_limit(200000), table_size(10000),
     table_record_limit(-5), initial_limit(600), deepening_step(200),
     total_checkmate_limit(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT),
-    verbose(false), 
-    recorder_ptr(new SearchRecorder("/dev/null")),
+    verbose(false)
+{
+}
+
+bool osl::game_playing::operator==(const SearchPlayer::Config& l, 
+				   const SearchPlayer::Config& r)
+{
+  return (l.limit == r.limit) && (l.node_limit == r.node_limit)
+    && (l.table_size == r.table_size) 
+    && (l.table_record_limit == r.table_record_limit)
+    && (l.initial_limit == r.initial_limit)
+    && (l.deepening_step == r.deepening_step)
+    && (l.total_checkmate_limit == r.total_checkmate_limit)
+    && (l.verbose == r.verbose);
+}
+
+osl::game_playing::
+SearchPlayer::SearchPlayer()
+  : recorder_ptr(new SearchRecorder("/dev/null")),
     bigram_ptr(new search::BigramKillerMove()),
     table_stack_ptr(new TableStack()),
     search_result_ptr(new SearchResult()),
@@ -33,11 +50,7 @@ SearchPlayer::SearchPlayer()
 
 osl::game_playing::
 SearchPlayer::SearchPlayer(const SearchPlayer& copy)
-  : limit(copy.limit), node_limit(copy.node_limit), 
-    table_size(copy.table_size), table_record_limit(copy.table_record_limit), 
-    initial_limit(copy.initial_limit), deepening_step(copy.deepening_step),
-    total_checkmate_limit(copy.total_checkmate_limit),
-    verbose(copy.verbose), 
+  : config(copy.config),
     recorder_ptr(new SearchRecorder("/dev/null")),
     bigram_ptr(new search::BigramKillerMove()),
     table_stack_ptr(new TableStack(*copy.table_stack_ptr)),
@@ -71,7 +84,7 @@ SearchPlayer::stopSearchNow()
 void osl::game_playing::
 SearchPlayer::setTotalCheckmateLimit(int limit)
 {
-  total_checkmate_limit = limit;
+  config.total_checkmate_limit = limit;
 }
 
 void osl::game_playing::
@@ -90,14 +103,16 @@ SearchPlayer::setUpTable(const GameState& gs, int draw)
   const int black_win = search::FixedEval::winByLoop(BLACK);
   const int white_win = search::FixedEval::winByLoop(WHITE);
   if (! table_ptr.get())
-    table_ptr.reset(new SimpleHashTable(table_size, table_record_limit, verbose));
+    table_ptr.reset(new SimpleHashTable(config.table_size, 
+					config.table_record_limit, config.verbose));
   else
     table_ptr->clear();
+  table_ptr->setVerbose(config.verbose);
   table_stack_ptr->migrate(*table_ptr);
 
   HistoryToTable::adjustTable(gs, *table_ptr, black_win, draw, white_win);
 
-  checkmate_ptr.reset(new CheckmateSearcher(total_checkmate_limit));
+  checkmate_ptr.reset(new CheckmateSearcher(config.total_checkmate_limit));
   checkmate_ptr->writeRootHistory(gs.counter(), gs.moveHistory(),
 				  gs.state(), gs.state().getTurn());
 
@@ -111,22 +126,22 @@ SearchPlayer::setUpTable(const GameState& gs, int draw)
 void osl::game_playing::
 SearchPlayer::setDepthLimit(int l, int il, int ds)
 {
-  limit = l;
-  initial_limit = il;
-  deepening_step = ds;
+  config.limit = l;
+  config.initial_limit = il;
+  config.deepening_step = ds;
 }
 
 void osl::game_playing::
 SearchPlayer::setNodeLimit(int nl)
 {
-  node_limit = nl;
+  config.node_limit = nl;
 }
 
 void osl::game_playing::
 SearchPlayer::setTableLimit(int size, int record_limit)
 {
-  table_size = size;
-  table_record_limit = record_limit;
+  config.table_size = size;
+  config.table_record_limit = record_limit;
 
   table_ptr.reset();
 }
@@ -134,7 +149,7 @@ SearchPlayer::setTableLimit(int size, int record_limit)
 void osl::game_playing::
 SearchPlayer::setVerbose(bool v)
 {
-  verbose = v;
+  config.verbose = v;
 }
 
 void osl::game_playing::
@@ -173,7 +188,7 @@ SearchPlayer::selectBestMove(const GameState& state, int total_seconds)
 }
 
 void osl::game_playing::
-SearchPlayer::pickUpBestMoves(const GameState& game_state, MoveVector& out)
+SearchPlayer::pickUpBestMoves(const GameState& game_state, MoveVector& out) const
 {
   if (!table_ptr)
     return;
@@ -215,7 +230,7 @@ SearchPlayer::pickUpBestMoves(const GameState& game_state, MoveVector& out)
 }
 
 const osl::Move osl::game_playing::
-SearchPlayer::opponentBestMove(const GameState& gameState)
+SearchPlayer::opponentBestMove(const GameState& gameState) const
 {
   Move bestMove = Move::INVALID();
   if (!table_ptr)
