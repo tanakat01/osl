@@ -36,7 +36,10 @@ namespace misc
       end.tv_sec += timeleft.tv_sec;
       end.tv_usec += timeleft.tv_usec;
     }
-
+    bool isNegative() const
+    {
+      return end.tv_sec - start.tv_sec < 0;
+    }
 
     bool
     timeLeft () const

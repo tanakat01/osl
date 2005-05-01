@@ -26,6 +26,14 @@ GameManager::~GameManager()
 }
 
 void osl::game_playing::
+GameManager::setComputerPlayer(Player turn, bool is_computer)
+{
+  computers[playerToIndex(turn)] = is_computer;
+  if (players[playerToIndex(turn)])
+    players[playerToIndex(turn)]->allowSpeculativeSearch(is_computer);
+}
+
+void osl::game_playing::
 GameManager::resetLogger(CsaLogger *l)
 {
   logger.reset(l);

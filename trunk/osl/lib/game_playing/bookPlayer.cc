@@ -67,6 +67,13 @@ BookPlayer::stopSearchNow()
   searcher->stopSearchNow();
 }
 
+void osl::game_playing::
+BookPlayer::allowSpeculativeSearch(bool value)
+{
+  ComputerPlayer::allowSpeculativeSearch(value);
+  searcher->allowSpeculativeSearch(value);
+}
+
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

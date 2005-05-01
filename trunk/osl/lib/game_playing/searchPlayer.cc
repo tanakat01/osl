@@ -52,6 +52,12 @@ SearchPlayer::~SearchPlayer()
 }
 
 void osl::game_playing::
+SearchPlayer::swapTable(SearchPlayer& other)
+{
+  table_ptr.swap(other.table_ptr);
+}
+
+void osl::game_playing::
 SearchPlayer::stopSearchNow()
 {
   if (! stop_flag.notify)
@@ -137,7 +143,6 @@ SearchPlayer::pushMove(Move move)
   if (table_ptr.get() && (move == search_result_ptr->best_move))
   {
     table_stack_ptr->pushMove(move, search_result_ptr->root, *table_ptr);
-    table_ptr->clear();
   }
   else
   {
@@ -161,7 +166,52 @@ SearchPlayer::selectBestMove(const GameState& state, int total_seconds)
     = ((total_seconds <= 1) 
        ? 1
        : search::TimeControl::secondsForThisMove(total_seconds));
-  return searchWithSecondsForThisMove(state, seconds_for_this_move);
+  if (total_seconds < 0)
+    return searchWithSecondsForThisMove(state, -1); // Ìµ¸Â
+  else
+    return searchWithSecondsForThisMove(state, seconds_for_this_move);
+}
+
+void osl::game_playing::
+SearchPlayer::pickUpBestMoves(const GameState& game_state, MoveVector& out)
+{
+  if (!table_ptr)
+    return;
+
+  const HashKey& key = game_state.state().getHash();
+  const SimpleHashRecord *record = table_ptr->find(key);
+  if (! record)
+    return;
+
+  if (record->qrecord.bestMove().isNormal())
+    out.push_back(record->qrecord.bestMove());
+
+  const Player turn = game_state.state().getTurn();
+
+  int best_value = search::FixedEval::winByCheckmate(alt(turn));
+  Move best_move = Move::INVALID();
+  for (SearchMoveSet::const_iterator it=record->moves().begin();
+       it != record->moves().end(); it++)
+  {
+    if (! it->record)
+      continue;
+    if (out.isMember(it->getMove()))
+      continue;
+    if (! it->getMove().isNormal())
+      continue;
+    if (it->record->hasLowerBound(0)
+	&& eval::betterThan(turn, it->record->lowerBound(), best_value) 
+	&& (! out.isMember(it->getMove())))
+    {
+      best_move = it->getMove();
+      best_value = it->record->upperBound();
+    }
+  }
+  if (best_move.isNormal())
+    out.push_back(best_move);
+  if (record->bestMove().getMove().isNormal())
+    out.push_back(record->bestMove().getMove());
+  out.unique();
 }
 
 const osl::Move osl::game_playing::

@@ -40,8 +40,15 @@ computeBestMoveIteratively(int limit, const int step,
 			   const int initial_limit, int node_limit,
 			   const misc::RealTime& timer)
 {
-  this->timer = timer;
-  base_t::setTimeOut(timer.getTimeLeftInSeconds());
+  if (! timer.isNegative())
+  {
+    this->timer = timer;
+    base_t::setTimeOut(timer.getTimeLeftInSeconds());
+  }
+  else
+  {
+    this->timer = misc::RealTime(6000);
+  }
   base_t::recorder.resetNodeCount();
   int limit_iterative = initial_limit;
   Move last_best_move = Move::INVALID();
@@ -94,7 +101,8 @@ computeBestMoveIteratively(int limit, const int step,
     std::cerr << "unkown exception\n";
   }
 finish:
-  base_t::resetTimeOut();
+  if (! timer.isNegative())
+    base_t::resetTimeOut();
   if (base_t::table->isVerbose())
     std::cerr << "selected " << record::csa::show(last_best_move) << "\n";
   return last_best_move;
@@ -308,7 +316,7 @@ alphaBetaSearch(const SearchMove& move,
   assert(eval::notLessThan(P, w.beta(), w.alpha()));
   assert(eval::betterThan(P, w.alpha(), base_value));
 
-  if ((! base_t::timerAvailable()) && (! timer.timeLeft()))
+  if ((! base_t::timerAvailable()) && (! timer.isNegative()) && (! timer.timeLeft()))
     throw misc::NoMoreTime();
 
   typedef alpha_beta::DoUndoAlphaBeta<AlphaBeta,P> helper_t;

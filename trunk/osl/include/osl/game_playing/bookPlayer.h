@@ -28,6 +28,8 @@ namespace osl
       const Move selectBestMove(const GameState&, int seconds);
       const Move opponentBestMove(const GameState&);
       void stopSearchNow();
+
+      void allowSpeculativeSearch(bool value);
     };
 
   } // namespace game_playing

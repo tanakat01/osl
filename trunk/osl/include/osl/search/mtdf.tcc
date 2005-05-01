@@ -84,14 +84,22 @@ template <class Eval,typename MoveGenerator, typename Table, typename Recorder, 
 const osl::Move osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 computeBestMove(int limit, const RealTime& timer)
 {
-  this->timer = timer;
-  memory_tester.setTimeOut(timer.getTimeLeftInSeconds());
+  if (! timer.isNegative())
+  {
+    this->timer = timer;
+    memory_tester.setTimeOut(timer.getTimeLeftInSeconds());
+  }
+  else
+  {
+    this->timer = RealTime(6000); // INFTY
+  }
   Move best_move;
   if (memory_tester.state().getTurn()==BLACK)
     best_move = computeBestMoveOfPlayer<BLACK>(limit);
   else
     best_move = computeBestMoveOfPlayer<WHITE>(limit);
-  memory_tester.resetTimeOut();
+  if (! timer.isNegative())
+    memory_tester.resetTimeOut();
   return best_move;
 }
 
@@ -120,7 +128,7 @@ computeBestMoveIteratively(int limit, const int step,
 	// depth を 200 増やすと8倍くらいになるだろうという読み
 	// 終盤は20倍になることもある
 	if ((base_t::recorder.nodeCount() *8 > node_limit)
-	    || (timer.getTimeLeftApprox() <= 1))
+	    || ((! timer.isNegative()) && timer.getTimeLeftApprox() <= 1))
 	{
 	  if (base_t::table->isVerbose())
 	    std::cerr << "iteration stop\n";
@@ -630,7 +638,7 @@ testMove(const SearchMove& move, int& val, int& max_value, int limit)
   assert(! base_t::isWinValue(WHITE, threshold));
   assert(move.getMove().isNormal());
 
-  if ((! memory_tester.timerAvailable()) && (! timer.timeLeft()))
+  if ((! memory_tester.timerAvailable()) && (! timer.isNegative()) && (! timer.timeLeft()))
     throw misc::NoMoreTime();
 
   val = memory_tester.template nullWindowSearch<P>(threshold, move, limit);

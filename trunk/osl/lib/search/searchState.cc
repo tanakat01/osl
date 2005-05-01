@@ -23,6 +23,9 @@ SearchStateCore::~SearchStateCore()
 void osl::search::
 SearchStateCore::setTimeOut(int seconds)
 {
+  assert(seconds >= 0);
+  if (seconds == 0)
+    ++seconds;
   const bool success = Alarm::set(seconds, AlarmSwitch(&stop_flag));
   if (! success)
   {
