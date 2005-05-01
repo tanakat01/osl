@@ -142,7 +142,10 @@ pushMove(Move m)
     {
 #ifdef EXTRA_DEBUG_SPECULATIVE_EXECUTION
       if (speculative_search_allowed)
-	std::cerr << "stop thread0\n";
+      {
+	time_t now = time(0);
+	std::cerr << "stop thread0" << ctime(&now);
+      }
 #endif
       speculative_thread0->stopSearchNow();
     }
@@ -150,7 +153,10 @@ pushMove(Move m)
     {
 #ifdef EXTRA_DEBUG_SPECULATIVE_EXECUTION
       if (speculative_search_allowed)
-	std::cerr << "stop thread1\n";
+      {
+	time_t now = time(0);
+	std::cerr << "stop thread1" << ctime(&now);
+      }
 #endif
       speculative_thread1->stopSearchNow();
     }
