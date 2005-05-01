@@ -76,6 +76,7 @@ namespace osl
       const search::SearchRecorder& recorder() const { return *recorder_ptr; }
 
       bool stopSearchNow();
+      bool canStopSearch() const;
       /**
        * searchWithSecondsForThisMove を呼び出す
        */
