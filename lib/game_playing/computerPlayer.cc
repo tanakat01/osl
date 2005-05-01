@@ -18,6 +18,19 @@ ComputerPlayer::isReasonableMove(const GameState&, Move, int)
   return true;
 }
 
+const osl::Move osl::game_playing::
+ComputerPlayer::opponentBestMove(const GameState&)
+{
+  return Move::INVALID();
+}
+
+void osl::game_playing::
+ComputerPlayer::allowSpeculativeSearch(bool value)
+{
+  speculative_search_allowed = value;
+}
+
+
 /* ------------------------------------------------------------------------- */
 
 osl::game_playing::
@@ -35,12 +48,6 @@ ResignPlayer::popMove()
 }
 const osl::Move osl::game_playing::
 ResignPlayer::selectBestMove(const GameState&, int)
-{
-  return Move::INVALID();
-}
-
-const osl::Move osl::game_playing::
-ResignPlayer::opponentBestMove(const GameState&)
 {
   return Move::INVALID();
 }
@@ -73,12 +80,6 @@ RandomPlayer::selectBestMove(const GameState& state, int)
   if (moves.empty())
     return Move::INVALID();
   return moves[time_seeded_random() % moves.size()];
-}
-
-const osl::Move osl::game_playing::
-RandomPlayer::opponentBestMove(const GameState&)
-{
-  return Move::INVALID();
 }
 
 void osl::game_playing::

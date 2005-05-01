@@ -96,6 +96,7 @@ namespace osl
       return continuous_check[playerToIndex(attack)].back(); 
     }
     const HashKeyStack& history() const { return hash_history; }
+    bool isConsistent() const;
 
     friend bool operator==(const RepetitionCounter& l, const RepetitionCounter& r);
   };

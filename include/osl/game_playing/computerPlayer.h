@@ -13,7 +13,12 @@ namespace osl
     class GameState;
     class ComputerPlayer
     {
+    protected:
+      bool speculative_search_allowed;
     public:
+      ComputerPlayer() : speculative_search_allowed(false)
+      {
+      }
       virtual ~ComputerPlayer();
       /** new したものを返す */
       virtual ComputerPlayer* clone() const = 0;
@@ -27,7 +32,12 @@ namespace osl
        * @param seconds 残り持ち時間
        */
       virtual const Move selectBestMove(const GameState&, int seconds)=0;
-      virtual const Move opponentBestMove(const GameState&)=0;
+      virtual const Move opponentBestMove(const GameState&);
+
+      /**
+       * 相手時間の探索を許可する (GameManager が操作)
+       */
+      virtual void allowSpeculativeSearch(bool value);
     };
 
     /**
@@ -44,7 +54,6 @@ namespace osl
       void pushMove(Move m);
       void popMove();
       const Move selectBestMove(const GameState&, int);
-      const Move opponentBestMove(const GameState&);
       void stopSearchNow();
     };
 
@@ -62,7 +71,6 @@ namespace osl
       void pushMove(Move m);
       void popMove();
       const Move selectBestMove(const GameState&, int);
-      const Move opponentBestMove(const GameState&);
       void stopSearchNow();
     };
 

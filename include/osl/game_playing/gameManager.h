@@ -42,10 +42,7 @@ namespace osl
 
       void resetLogger(CsaLogger *l);
       
-      void setComputerPlayer(Player turn, bool is_computer)
-      {
-	computers[playerToIndex(turn)] = is_computer;
-      }
+      void setComputerPlayer(Player turn, bool is_computer);
       bool isComputer(Player turn) const 
       {
 	return computers[playerToIndex(turn)] && player(turn); 

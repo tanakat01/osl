@@ -3,6 +3,7 @@
 
 #include "osl/game_playing/computerPlayer.h"
 #include "osl/misc/alarm.h"
+#include "osl/container/moveVector.h"
 #include <boost/scoped_ptr.hpp>
 #include <boost/thread.hpp>
 
@@ -60,6 +61,11 @@ namespace osl
       void pushMove(Move m);
       void popMove();
 
+      /**
+       * other の局面表と取り替える
+       */
+      void swapTable(SearchPlayer& other);
+
       const search::SimpleHashTable* table() const { return table_ptr.get(); }
       const search::SearchRecorder& recorder() const { return *recorder_ptr; }
 
@@ -79,6 +85,10 @@ namespace osl
     public:
       virtual const Move searchWithSecondsForThisMove(const GameState&, int)=0;
       const Move opponentBestMove(const GameState&);
+      /**
+       * state で有力な手をいくつか選ぶ
+       */
+      void pickUpBestMoves(const GameState& state, MoveVector&);
     };
 
   } // namespace game_playing

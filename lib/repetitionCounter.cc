@@ -45,6 +45,7 @@ RepetitionCounter(const RepetitionCounter& c)
 {
   if (c.table)
     table.reset(new Table(*c.table));
+  assert(isConsistent());
 }
 
 
@@ -68,6 +69,7 @@ RepetitionCounter(const NumEffectState& initial)
 osl::RepetitionCounter::
 ~RepetitionCounter()
 {
+  assert(isConsistent());
 }
 
 void osl::RepetitionCounter::
@@ -219,6 +221,40 @@ printMatches(const HashKey& key) const
   std::cerr << "\n";
 }
 
+bool osl::RepetitionCounter::
+isConsistent() const
+{
+  HashKeyStack history = hash_history;
+  Table table(*this->table);
+  CArray<osl::vector<int>, 2> continuous_check = this->continuous_check;
+  while (history.empty())
+  {
+    const HashKey last_key = history.top();
+    history.pop();
+  
+    const Player last_turn = alt(last_key.turn());
+    assert(! continuous_check[playerToIndex(last_turn)].empty());
+    continuous_check[playerToIndex(last_turn)].pop_back();
+
+    const Table::iterator p=table.find(last_key);
+    if (p == table.end())
+    {
+      std::cerr << "oops, " << this << "\n";
+      return false;
+    }
+    assert(p != table.end());
+
+#ifndef NDEBUG
+    const list_t::iterator q = p->second.begin();
+    assert(q != p->second.end());
+    assert(*q == order());
+#endif
+    p->second.pop_front();
+    if (p->second.empty())
+      table.erase(p);
+  }
+  return true;
+}
 
 bool osl::operator==(const RepetitionCounter& l, const RepetitionCounter& r)
 {

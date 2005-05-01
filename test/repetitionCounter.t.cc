@@ -70,9 +70,12 @@ void RepetitionCounterTest::testClone()
 
   const Move m2 = Move(Position(7,9),SILVER,WHITE);
   RepetitionCounter copy(counter);
+  CPPUNIT_ASSERT(copy.isConsistent());
   copy.push(state,m2);
+  CPPUNIT_ASSERT(copy.isConsistent());
 
   copy.pop();
+  CPPUNIT_ASSERT(copy.isConsistent());
 }
 
 void RepetitionCounterTest::testEmpty()
@@ -293,6 +296,7 @@ void RepetitionCounterTest::testFile(const std::string& filename)
     }
 
     counter.push(state, move);
+    CPPUNIT_ASSERT(counter.isConsistent());
     const RepetitionCounter copy(counter);
     const HashKey new_key = state.getHash().newHashWithMove(move);
     counter.pop();
