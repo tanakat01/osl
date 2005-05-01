@@ -110,12 +110,14 @@ TableStack::migrate(SimpleHashTable& table) const
   catch(TableFull&)
   {
   }
+#ifndef NDEBUG
   if (table.isVerbose() && table.size())
   {
     time_t t = time(0);
     std::cerr << "consistency " << ctime(&t) << std::flush;
   }
   assert(table.isConsistent());
+#endif
   if (table.isVerbose() && table.size())
     std::cerr << "migrated " << table.size() << " entries\n";
 }
