@@ -71,6 +71,12 @@ SearchPlayer::swapTable(SearchPlayer& other)
 }
 
 bool osl::game_playing::
+SearchPlayer::canStopSearch() const
+{
+  return stop_flag.notify;
+}
+
+bool osl::game_playing::
 SearchPlayer::stopSearchNow()
 {
   if (! stop_flag.notify)
