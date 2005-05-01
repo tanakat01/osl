@@ -3,10 +3,9 @@ OSL_HOME = ../../..
 -include $(OSL_HOME)/makefile.local
 include $(OSL_HOME)/makefile.conf
 
-# type (cd osl/release; make) to build optimized library
-ifdef RELEASE
+ifndef DEBUG
+RELEASE=t
 else
-DEBUG=t
 endif
 
 ifeq ($(CXX),icc)
