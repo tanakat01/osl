@@ -4,6 +4,7 @@
 #include "osl/game_playing/gameState.h"
 #include "osl/game_playing/searchPlayer.h"
 #include "osl/search/timeControl.h"
+#include "osl/search/searchRecorder.h"
 #include "osl/container/moveStack.h"
 #include "osl/record/csa.h"
 #include "osl/sennichite.h"
@@ -18,7 +19,8 @@ struct osl::game_playing::SpeculativeSearchPlayer::SpeculativeThread
 {
   boost::shared_ptr<boost::thread> thread;
   boost::shared_ptr<GameState> state;
-  boost::shared_ptr<SearchPlayer> player;		// acquaintence
+  boost::shared_ptr<SearchPlayer> player;
+  bool parent_is_verbose;
   volatile bool thread_finished;
   Move predicted_move;
   Move next_move;
@@ -26,7 +28,8 @@ struct osl::game_playing::SpeculativeSearchPlayer::SpeculativeThread
   Move *next_move_for_thread;
   volatile bool *thread_finished_for_thread;
 
-  SpeculativeThread() : player(), thread_finished(true),
+  SpeculativeThread() : player(), parent_is_verbose(false),
+			thread_finished(true),
 			next_move_for_thread(&next_move),
 			thread_finished_for_thread(&thread_finished)
   {
@@ -50,11 +53,14 @@ struct osl::game_playing::SpeculativeSearchPlayer::SpeculativeThread
     std::cerr << "if " << record::csa::show(predicted_move) 
 	      << " then " << record::csa::show(*next_move_for_thread) << " " << ctime(&now);
 #endif
+    if (parent_is_verbose)
+      player->recorder().reportCount(std::cerr);
   }
   void run(Move prediction, const GameState& main_state,
 	   const SearchPlayer& main_player)
   {
     player.reset(dynamic_cast<SearchPlayer*>(main_player.clone()));
+    parent_is_verbose = player->getConfig().verbose;
     assert(! thread.get());
     predicted_move = prediction;
     state = main_state.clone();
@@ -192,7 +198,7 @@ selectBestMove(const GameState& state, int seconds)
       if (now >= stop_time)
       {
 	match->stopSearchNow();
-#ifdef DEBUG_SPECULATIVE_EXECUTION
+#ifdef EXTRA_DEBUG_SPECULATIVE_EXECUTION
 	std::cerr << "stop search (match): " << ctime(&now);
 #endif
 	break;
@@ -212,7 +218,8 @@ selectBestMove(const GameState& state, int seconds)
   {
 #ifdef DEBUG_SPECULATIVE_EXECUTION
     time_t now = time(0);
-    std::cerr << "start search (unexpected): " << ctime(&now);
+    std::cerr << "start search for " << record::csa::show(last_move)
+	      << " (unexpected): " << ctime(&now);
 #endif
     result = main_player->selectBestMove(state, seconds);
   }

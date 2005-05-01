@@ -73,6 +73,8 @@ namespace osl
       int minimumRecordLimit() const;
       using GeneralSimpleHashTable<SimpleHashRecord>::size;
       using GeneralSimpleHashTable<SimpleHashRecord>::capacity;
+
+      void setVerbose(bool verbose=true);
       bool isVerbose() const;
 
       /**

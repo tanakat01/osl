@@ -26,15 +26,21 @@ namespace osl
     public:
       struct CheckmateSearcher;
       struct NtesukiThread;
+      struct Config
+      {
+	int limit;
+	int node_limit;
+	int table_size;
+	int table_record_limit;
+	int initial_limit;
+	int deepening_step;
+	size_t total_checkmate_limit;
+	bool verbose;
+	Config();
+	friend bool operator==(const Config& l, const Config& r);
+      };
     protected:
-      int limit;
-      int node_limit;
-      int table_size;
-      int table_record_limit;
-      int initial_limit;
-      int deepening_step;
-      size_t total_checkmate_limit;
-      bool verbose;
+      Config config;
       boost::scoped_ptr<search::SimpleHashTable> table_ptr;
       boost::scoped_ptr<CheckmateSearcher> checkmate_ptr;
       boost::scoped_ptr<search::SearchRecorder> recorder_ptr;
@@ -84,11 +90,13 @@ namespace osl
       bool isReasonableMove(Searcher&, Move move, int pawn_sacrifice);
     public:
       virtual const Move searchWithSecondsForThisMove(const GameState&, int)=0;
-      const Move opponentBestMove(const GameState&);
+      const Move opponentBestMove(const GameState&) const;
       /**
        * state で有力な手をいくつか選ぶ
        */
-      void pickUpBestMoves(const GameState& state, MoveVector&);
+      void pickUpBestMoves(const GameState& state, MoveVector&) const;
+
+      const Config& getConfig() const { return config; }
     };
 
   } // namespace game_playing

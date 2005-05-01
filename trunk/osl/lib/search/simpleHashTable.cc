@@ -21,11 +21,17 @@ osl::search::SimpleHashTable::
 ~SimpleHashTable() 
 {
   if (verbose)
-    {
-      std::cerr << "SimpleHashTable size: " << size() 
-		<< ", cache hit " << table->numCacheHit
-		<< ", table full " << table->numRecordAfterFull << "\n";
-    }
+  {
+    std::cerr << "SimpleHashTable size: " << size() 
+	      << ", cache hit " << table->numCacheHit
+	      << ", table full " << table->numRecordAfterFull << "\n";
+  }
+}
+
+void osl::search::SimpleHashTable::
+setVerbose(bool v)
+{
+  verbose = v;
 }
 
 void osl::search::SimpleHashTable::
