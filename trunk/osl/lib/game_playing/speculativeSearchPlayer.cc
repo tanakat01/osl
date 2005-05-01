@@ -85,16 +85,20 @@ struct osl::game_playing::SpeculativeSearchPlayer::SpeculativeThread
   {
     if (! thread_finished)
     {
-      while (! player->canStopSearch())	// TODO:conditional wait
+      while ((! thread_finished)
+	     && (! player->canStopSearch()))	// TODO:conditional wait
       {
-	timespec rq = { 0, 100 }, rm;
+	timespec rq = { 0, 1000 }, rm;
 	nanosleep(&rq, &rm);
       }
-      const bool success
-	= player->stopSearchNow();
-      if (! success)
+      if (! thread_finished)
       {
-	std::cerr << "stop search failed" << this << "\n";
+	const bool success
+	  = player->stopSearchNow();
+	if (! success)
+	{
+	  std::cerr << "stop search failed" << this << "\n";
+	}
       }
     }
     join();
