@@ -472,8 +472,6 @@ escapeNormalPiece(const NumEffectState& state,
 	}
       }
     }
-    if (! moves.empty())
-      return;
   }
   // 紐をつける
   if (unpromote(attack_piece.ptype()) == PAWN)
