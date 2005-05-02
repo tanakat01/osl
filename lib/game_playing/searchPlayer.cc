@@ -212,25 +212,33 @@ SearchPlayer::pickUpBestMoves(const GameState& game_state, MoveVector& out) cons
 
   int best_value = search::FixedEval::winByCheckmate(alt(turn));
   Move best_move = Move::INVALID();
-  for (SearchMoveSet::const_iterator it=record->moves().begin();
-       it != record->moves().end(); it++)
+  for (int limit=600; limit<=1200; limit+=200)
   {
-    if (! it->record)
-      continue;
-    if (out.isMember(it->getMove()))
-      continue;
-    if (! it->getMove().isNormal())
-      continue;
-    if (it->record->hasLowerBound(0)
-	&& eval::betterThan(turn, it->record->lowerBound(), best_value) 
-	&& (! out.isMember(it->getMove())))
+    for (SearchMoveSet::const_iterator it=record->moves().begin();
+	 it != record->moves().end(); it++)
     {
-      best_move = it->getMove();
-      best_value = it->record->upperBound();
+      if (! it->record)
+	continue;
+      if (out.isMember(it->getMove()))
+	continue;
+      if (! it->getMove().isNormal())
+	continue;
+      if (it->getLogProb() > limit)
+	continue;
+      if (it->record->hasLowerBound(0)
+	  && eval::betterThan(turn, it->record->lowerBound(), best_value) 
+	  && (! out.isMember(it->getMove())))
+      {
+	best_move = it->getMove();
+	best_value = it->record->upperBound();
+      }
+    }
+    if (best_move.isNormal())
+    {
+      out.push_back(best_move);
+      break;
     }
   }
-  if (best_move.isNormal())
-    out.push_back(best_move);
   if (record->bestMove().getMove().isNormal())
     out.push_back(record->bestMove().getMove());
   out.unique();
