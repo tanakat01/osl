@@ -157,7 +157,7 @@ searchWithMove(const SearchMove& search_move, Helper& helper)
     pass_count.dec(P);
 
   // 打歩詰確認
-  if (base_t::isWinValue(P, result) && (! move.isPass())
+  if (/*base_t::isWinValue(P, result) && */(! move.isPass())
       && move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
       ::isMember(state(), move))
     return base_t::winByFoul(alt(P));
