@@ -41,6 +41,11 @@ void osl::search::
 SimpleHashRecord::copyFrom(const SimpleHashRecord& src)
 {
   *this = src;
+  // clear limitations
+  checkmate_nodes = std::min(checkmate_nodes, 1);
+  threatmate_nodes = std::min(threatmate_nodes, 1);
+  qrecord.attack_oracle = AttackOracleAges();
+  qrecord.threatmate_oracle = AttackOracleAges();
   for (SearchMoveSet::iterator p=moves().begin(); p!=moves().end(); ++p)
   {
     p->record = 0;
