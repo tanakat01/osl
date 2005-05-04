@@ -4,11 +4,11 @@
 #include "osl/state/numEffectState.h"
 #include "osl/effect_util/neighboring8Direct.h"
 #include "osl/effect_util/neighboring25Direct.h"
-#include "osl/move_generator/escape.h"
 #include "osl/move_classifier/canAttackInNMoves.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_classifier/safeMove.h"
 #include "osl/move_classifier/check.h"
+#include "osl/move_generator/escape.h"
 #include "osl/move_generator/legalMoves.h"
 #include "osl/move_generator/addEffect.h"
 #include "osl/move_generator/drop.h"
@@ -18,7 +18,10 @@
 #include "osl/move_generator/dropAroundKing8.h"
 #include "osl/move_generator/captureEffectToAroundKing8.h"
 #include "osl/move_generator/addEffect8Defense.h"
+#include "osl/move_generator/capture.h"
+#include "osl/move_generator/capture.tcc"
 #include "osl/move_action/store.h"
+#include "osl/move_action/safeFilter.h"
 #include <iostream>
 
 /*
@@ -65,6 +68,7 @@ namespace osl
 #endif
     }
 
+#if 0
     static
     void
     getCheckMoves (const NumEffectState& state, MoveVector& moves)
@@ -95,7 +99,36 @@ namespace osl
 
       }
     }
-      
+
+    template <Player P>
+    struct CaptureHelper
+    {
+      CaptureHelper(const NumEffectState& state,
+                    move_action::Store& action)
+        : state(state), action(action)
+      {
+      }
+
+      void operator()(Piece p)
+      {
+        move_action::SafeFilter<P, NumEffectState,move_action::Store>
+          safe_action(state, action);
+        move_generator::Capture<P>::generate(state, p.position(), safe_action);
+      }
+    private:
+      const NumEffectState& state;
+      move_action::Store& action;
+    };
+
+    template <Player P, Ptype T>
+    static
+    void
+    capture (const NumEffectState& state, move_action::Store action)
+    {
+      CaptureHelper<P> captureHelper(state, action);
+      state.forEachOnBoard<PlayerTraits<P>::opponent, T, CaptureHelper<P> >(captureHelper);
+    }
+#endif 
     /* ----------------------------------------------------------------------
      * ATTACK
      * ----------------------------------------------------------------------
@@ -147,6 +180,13 @@ namespace osl
       MoveVector move_candidates;
       move_action::Store store_candidates(move_candidates);
       move_generator::AddEffect8<P>::generate(state, store_candidates);
+      capture<P, ROOK>(state, store_candidates);
+      capture<P, BISHOP>(state, store_candidates);
+      capture<P, GOLD>(state, store_candidates);
+      capture<P, SILVER>(state, store_candidates);
+      capture<P, KNIGHT>(state, store_candidates);
+      capture<P, LANCE>(state, store_candidates);
+      //shold we generate pawn?
 
       size_t deleted = 0;
       for (size_t i = 0; i < move_candidates.size(); ++i)

@@ -18,11 +18,9 @@ class dfpnNtesukiTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE(dfpnNtesukiTest);
   CPPUNIT_TEST(test0tesuki0);
   CPPUNIT_TEST(test1tesuki0);
-  CPPUNIT_TEST(test2tesuki0);
 
   CPPUNIT_TEST(test0tesuki1);
   CPPUNIT_TEST(test1tesuki1);
-  CPPUNIT_TEST(test2tesuki1);
 
   CPPUNIT_TEST(testRecognizeAttackBack0);
   CPPUNIT_TEST(testRecognizeAttackBack1);
@@ -30,6 +28,8 @@ class dfpnNtesukiTest : public CppUnit::TestFixture {
   CPPUNIT_TEST(test1tesukiTest18);
   CPPUNIT_TEST(test1tesukiTest22);
 #if 0
+  CPPUNIT_TEST(test2tesuki0);
+  CPPUNIT_TEST(test2tesuki1);
   CPPUNIT_TEST(test3tesuki0);
   CPPUNIT_TEST(test3tesuki1);
 #endif
