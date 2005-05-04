@@ -195,10 +195,6 @@ computeBestMoveOfPlayer(int limit)
     record_if_not_allocated.reset(new SimpleHashRecord());
     record = record_if_not_allocated.get();
   }
-  else
-  {
-    record_in_table->resetValue();
-  }
   assert(record);
   // 探索はこの関数を抜けた時には終わっているのでアドレスを渡しても平気
   memory_tester.setState(memory_tester.state(), &record); 
