@@ -280,6 +280,7 @@ attack(const HashKey& key,
     throw ReadNodeLimit();
   }
 
+
   /* 敵玉に王手がかかっているか調べる
    *  (this should only happen after a pass after a check)
    */
@@ -605,7 +606,7 @@ defense(const HashKey& key, unsigned int proofLimit, unsigned int disproofLimit,
 	    << "> " << distance
 	    << "\t" << proofLimit
 	    << "/"  << disproofLimit
-	    << "\t" << key 
+	    << "\t" << key
 	    << "\n";
 #endif
 
