@@ -1,4 +1,4 @@
-#!/usr/bin/ruby
+#!/usr/local/bin/ruby
 
 NormalPtypeList = ["HI", "KA", "KI", "GI", "KE", "KY" ,"FU"]
 PtypeList = ["FU", "KY", "KE", "GI", "KI", "KA", "HI", "OU", "RY", "UM", "NG", "NK", "NY", "TO"]
