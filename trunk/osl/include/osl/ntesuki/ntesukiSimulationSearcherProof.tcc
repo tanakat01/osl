@@ -300,6 +300,13 @@ defenseForProof(const HashKey& key,
     RETURN;
   }
 
+  /* 現在王手になっているかどうか */
+  const Position kingPosition 
+    = state.template getKingPosition<P>();
+  const bool underAttack
+    = state.hasEffectBy(PlayerTraits<P>::opponent, kingPosition);
+  ntesuki_assert (underAttack || (pass_left > 0));
+
   //n が少ないときの結果を参照
   if (pass_left > 0 &&
       record_orig->getPdNtesukiResult(pass_left - 1).isCheckmateSuccess())
@@ -324,36 +331,6 @@ defenseForProof(const HashKey& key,
     {
       ntesuki_assert(result.isCheckmateFail());
     }
-    RETURN;
-  }
-
-  /*
-   * 守り側の手を生成する
-   *  - 王手がかかっているか調べる(王手がかかっていた場合には逃げる手を生成する)
-   *  - そうでないなら，通常の手生成を行う
-   */
-  NtesukiMoveList moves;
-  NtesukiMoveList moves_orig;
-
-  const Position kingPosition 
-    = state.template getKingPosition<P>();
-  const bool underAttack
-    = state.hasEffectBy(PlayerTraits<P>::opponent, kingPosition);
-  ntesuki_assert (underAttack || (pass_left > 0));
-
-  if (record->needMoveGeneration())
-  {
-    gdm->generateSlow(P, state, record->moves, last_to);
-    /* TODO should call HEstimator? */
-  }
-
-  moves = record->moves;
-  moves_orig = record_orig->moves;
-
-  if (moves.empty())
-  {
-    result = ProofDisproof::NoEscape();
-    record->setPdNtesukiResult(pass_left, result);
     RETURN;
   }
 
@@ -425,10 +402,33 @@ defenseForProof(const HashKey& key,
     }
   }
 
-  ntesuki_assert(!moves.empty());
   /*
    * 受ける手の実行
    */
+  /*
+   * 守り側の手を生成する
+   *  - 王手がかかっているか調べる(王手がかかっていた場合には逃げる手を生成する)
+   *  - そうでないなら，通常の手生成を行う
+   */
+  NtesukiMoveList moves;
+  NtesukiMoveList moves_orig;
+
+  if (record->needMoveGeneration())
+  {
+    gdm->generateSlow(P, state, record->moves, last_to);
+    /* TODO should call HEstimator? */
+  }
+
+  moves = record->moves;
+  moves_orig = record_orig->moves;
+
+  if (moves.empty())
+  {
+    result = ProofDisproof::NoEscape();
+    record->setPdNtesukiResult(pass_left, result);
+    RETURN;
+  }
+
   result = ProofDisproof::Checkmate();
   for (size_t i = 0; i < moves.size(); ++i)
   {

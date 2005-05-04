@@ -18,8 +18,9 @@ namespace osl
      */
     class NtesukiMove
     {
-      enum
+      enum Flags
       {
+	NONE = 0,
 	CHECK_FLAG = 1,	/** If this move is a check move. */
       };
 
@@ -30,6 +31,7 @@ namespace osl
       
     public:
       NtesukiMove() : record(NULL), move(Move::INVALID()), flags(0) {};
+      NtesukiMove(osl::Move m, Flags f) : move(m), flags(f), h_proof(1), h_disproof(1) {};
       NtesukiMove(osl::Move m) : move(m), flags(0), h_proof(1), h_disproof(1) {};
 
       /* static meathods */
