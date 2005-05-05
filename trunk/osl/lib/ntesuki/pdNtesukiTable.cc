@@ -122,8 +122,8 @@ isConsistent() const
 #endif
 
 using namespace osl;
-using namespace  osl::ntesuki;
-using namespace  osl::hash;
+using namespace osl::ntesuki;
+using namespace osl::hash;
 
 static void
 dump_error(const HashKey& key,
@@ -188,8 +188,13 @@ checkAttackDisproof(const PdNtesukiTable* table,
   if (record->getPdNtesukiResult(pass_left) == ProofDisproof::LoopDetection())
     return true;//TODO twin list
   
-  if (record->getPdNtesukiResult(pass_left) != ProofDisproof::NoCheckmate())
+  if (!record->getPdNtesukiResult(pass_left).isCheckmateFail())
+  {
+    std::cerr << state << "\nnot a checkmate fail\n"
+	      << record->getPdNtesukiResult(pass_left)
+	      << "\n";
     return false;
+  }
 
   for (size_t i = 0; i < record->moves.size(); ++i)
   {
@@ -198,14 +203,34 @@ checkAttackDisproof(const PdNtesukiTable* table,
 	!osl::move_classifier::PlayerMoveAdaptor<osl::move_classifier::Check>::
 	isMember(state, m.getMove()))
     {
+      if (m.isCheck())
+      {
+	std::cerr << "corrupt move\n" << state << record->moves << "\n";
+	return false;
+      }
       continue;
     }
 
     const HashKey key_child = key.newHashWithMove(m.getMove());
     const PdNtesukiRecord* record_child = table->find(key_child, m.to());
+
+    if (m.isPawnDropCheckmate())
+    {
+      if (record_child->getPdNtesukiResult(pass_left) !=  ProofDisproof::NoEscape())
+      {
+	std::cerr << "found invalid pawn drop checkmate move\n"
+		  << state << m << "\n";
+	return false;
+      }
+
+      continue;
+    }
+
     if (!record_child || 
 	!(record_child->getPdNtesukiResult(pass_left).isCheckmateFail()))
     {
+      if (!m.isCheck()) continue;
+
       dump_error(key, record, key_child, record_child, m, pass_left);
       return false;
     }
@@ -315,7 +340,10 @@ isConsistent(const HashKey& key, const NumEffectState& state) const
       if (record->getBestMove(i).isNormal()
 	  && !(record->getPdNtesukiResult(i).isCheckmateSuccess())
 	  )
+      {
+	std::cerr << "best move set and not a checkmate\n";
 	return false;
+      }
     }
 
     for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)

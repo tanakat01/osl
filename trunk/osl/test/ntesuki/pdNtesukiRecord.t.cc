@@ -38,9 +38,6 @@ public:
 
     nr.setPdNtesukiResult(1, ProofDisproof::Checkmate());
     CPPUNIT_ASSERT_EQUAL(ProofDisproof::Checkmate(), nrc.getPdNtesukiResult(1));
-
-    nr.setPdNtesukiResult(2, ProofDisproof(1, 1));
-    CPPUNIT_ASSERT_EQUAL(ProofDisproof(1, 1), nrc.getPdNtesukiResult(2));
   }
 
 };

@@ -21,7 +21,8 @@ namespace osl
       enum Flags
       {
 	NONE = 0,
-	CHECK_FLAG = 1,	/** If this move is a check move. */
+	CHECK_FLAG = 1,			/** If this move is a check move. */
+	PAWN_DROP_CHECKMATE_FLAG = 2,	/** If this move is a pawn drop checkmate foul. */
       };
 
       PdNtesukiRecord *record;
@@ -47,6 +48,17 @@ namespace osl
       bool isCheck() const
       {
 	return 	(flags & CHECK_FLAG) == CHECK_FLAG;
+      }
+
+      void setPawnDropCheckmate()
+      {
+	ntesuki_assert(!(flags & PAWN_DROP_CHECKMATE_FLAG));
+	flags |= PAWN_DROP_CHECKMATE_FLAG;
+      };
+
+      bool isPawnDropCheckmate() const
+      {
+	return 	(flags & PAWN_DROP_CHECKMATE_FLAG) == PAWN_DROP_CHECKMATE_FLAG;
       }
 
       void setHEstimates(unsigned short p, unsigned short d)

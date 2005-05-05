@@ -23,7 +23,7 @@ namespace osl
     class PdNtesukiRecord
     {
     public:
-      static const unsigned int SIZE = 3;
+      static const unsigned int SIZE = 2;
 
       /* ----------------------------------------------------------------------
        * Visit Lock ´Ø·¸³«»Ï
