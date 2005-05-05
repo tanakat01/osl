@@ -101,14 +101,22 @@ namespace osl
       template <Player P>
       void attack(const HashKey& key,
 		  unsigned int proofLimit, unsigned int disproofLimit,
-		  const int pass_left, unsigned short distance);
+		  const int pass_left, unsigned short distance,
+		  int non_checkmove_count);
 
       /**
        * 初めて訪ずれた防御側のノードの設定
        * @param record 設定をすべきノード
        */
       template <Player P>
-      void setUpDefenseNode(PdNtesukiRecord *record, const Position& last_to);
+      void setUpDefenseNode(PdNtesukiRecord *record,
+			    const Position& last_to);
+
+      template <Player P>
+      bool hasAttackBack (int pass_left,
+			  const HashKey& key,
+			  PdNtesukiRecord* record,
+			  int node_limit);
 
       /**
        * 防御に関する計算
@@ -117,7 +125,8 @@ namespace osl
       void defense(const HashKey& key,
 		   unsigned int proofLimit, unsigned int disproofLimit,
 		   int pass_left, Position last_to,
-		   unsigned short distance);
+		   unsigned short distance,
+		   int non_checkmove_count);
 
       /* ======================
        * 外から呼ばれる関数

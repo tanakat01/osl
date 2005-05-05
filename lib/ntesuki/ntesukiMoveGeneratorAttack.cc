@@ -11,15 +11,16 @@
 #include "osl/move_generator/escape.h"
 #include "osl/move_generator/legalMoves.h"
 #include "osl/move_generator/addEffect.h"
-#include "osl/move_generator/drop.h"
+#include "osl/move_generator/addEffect.tcc"
 #include "osl/move_generator/addEffect8.h"
-#include "osl/move_generator/kingWalk.h"
-#include "osl/move_generator/openKingRoad.h"
-#include "osl/move_generator/dropAroundKing8.h"
-#include "osl/move_generator/captureEffectToAroundKing8.h"
 #include "osl/move_generator/addEffect8Defense.h"
+#include "osl/move_generator/kingWalk.h"
+#include "osl/move_generator/drop.h"
+#include "osl/move_generator/dropAroundKing8.h"
+#include "osl/move_generator/openKingRoad.h"
 #include "osl/move_generator/capture.h"
 #include "osl/move_generator/capture.tcc"
+#include "osl/move_generator/captureEffectToAroundKing8.h"
 #include "osl/move_action/store.h"
 #include "osl/move_action/safeFilter.h"
 #include <iostream>
@@ -68,7 +69,7 @@ namespace osl
 #endif
     }
 
-#if 0
+    template <Player P>
     static
     void
     getCheckMoves (const NumEffectState& state, MoveVector& moves)
@@ -76,28 +77,11 @@ namespace osl
       using namespace move_classifier;
 
       const Position targetKing
-	= state.getKingPosition(alt(state.getTurn()));
-      const bool counterCheck = 
-	state.hasEffectBy(alt(state.getTurn()),
-			  state.getKingPosition(state.getTurn()));
-      if (counterCheck)
-      {
-	MoveVector escape;
-	GenerateEscapeKing::generate(state, escape);
+	= state.getKingPosition<PlayerTraits<P>::opponent>();
 
-	for (size_t i=0; i<escape.size(); ++i)
-	{
-	  if (PlayerMoveAdaptor<Check>::isMember(state, escape[i]))
-	    moves.push_back(escape[i]);
-	}
-      }
-      else
-      {
-	move_action::Store store(moves);
-	move_generator::GenerateAddEffect<true>::generate
-	  (state.getTurn(), static_cast<const NumEffectState&>(state), targetKing, store);
-
-      }
+      move_action::Store store(moves);
+      move_action::SafeFilter<P, state::NumEffectState, move_action::Store> store_safe(state, store);
+      move_generator::AddEffect<P, true>::generate(state, targetKing, store_safe);
     }
 
     template <Player P>
@@ -111,9 +95,7 @@ namespace osl
 
       void operator()(Piece p)
       {
-        move_action::SafeFilter<P, NumEffectState,move_action::Store>
-          safe_action(state, action);
-        move_generator::Capture<P>::generate(state, p.position(), safe_action);
+        move_generator::Capture<P>::generate(state, p.position(), action);
       }
     private:
       const NumEffectState& state;
@@ -123,12 +105,12 @@ namespace osl
     template <Player P, Ptype T>
     static
     void
-    capture (const NumEffectState& state, move_action::Store action)
+    capture(const NumEffectState& state, move_action::Store action)
     {
       CaptureHelper<P> captureHelper(state, action);
       state.forEachOnBoard<PlayerTraits<P>::opponent, T, CaptureHelper<P> >(captureHelper);
     }
-#endif 
+
     /* ----------------------------------------------------------------------
      * ATTACK
      * ----------------------------------------------------------------------
@@ -175,23 +157,30 @@ namespace osl
       }
 
       MoveVector check_candidates;
-      getCheckMoves(state, check_candidates);
+      getCheckMoves<P>(state, check_candidates);
 
       MoveVector move_candidates;
-      move_action::Store store_candidates(move_candidates);
-      move_generator::AddEffect8<P>::generate(state, store_candidates);
-      capture<P, ROOK>(state, store_candidates);
-      capture<P, BISHOP>(state, store_candidates);
-      capture<P, GOLD>(state, store_candidates);
-      capture<P, SILVER>(state, store_candidates);
-      capture<P, KNIGHT>(state, store_candidates);
-      capture<P, LANCE>(state, store_candidates);
+      move_action::Store store(move_candidates);
+
+      move_generator::AddEffect8<P>::generate(state, store);
+      capture<P, ROOK>(state, store);
+      capture<P, BISHOP>(state, store);
+      capture<P, GOLD>(state, store);
+      capture<P, SILVER>(state, store);
+      capture<P, KNIGHT>(state, store);
+      capture<P, LANCE>(state, store);
       //shold we generate pawn?
 
       size_t deleted = 0;
       for (size_t i = 0; i < move_candidates.size(); ++i)
       {
-	if (check_candidates.isMember(move_candidates[i]))
+	const Move m = move_candidates[i];
+	if (check_candidates.isMember(move_candidates[i])
+	    || (m.from() != Position::STAND() &&
+		!move_classifier::SafeMove<P>::isMember(state,
+							m.ptype(),
+							m.from(),
+							m.to())))
 	{
 	  ++deleted;
 	  move_candidates[i] = Move::INVALID();
@@ -208,6 +197,7 @@ namespace osl
       for (size_t i = 0; i < move_candidates.size(); ++i)
       {
 	if (move_candidates[i] == Move::INVALID()) continue;
+
 	{
 	  ntesuki_assert(!move_classifier::
 			 PlayerMoveAdaptor<move_classifier::Check>::
@@ -218,6 +208,7 @@ namespace osl
 			     << move_candidates << std::endl,
 			     0));
 	}
+
 	moves.push_back(NtesukiMove(move_candidates[i], NtesukiMove::NONE));
       }
       
