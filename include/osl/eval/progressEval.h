@@ -56,11 +56,10 @@ namespace osl
 	  + value_endgame*progress16.value();
 	const int black_progress = black.value();
 	const int white_progress = white.value();
-	const int progress = std::max(black_progress, white_progress);
-	if (progress > 0 && black_progress != white_progress)
+	if (black_progress != white_progress)
 	{
 	  const int bonus = Ptype_Eval_Table.value(newPtypeO(BLACK, BISHOP));
-	  result += (bonus * 2 + Ptype_Eval_Table.value(newPtypeO(BLACK, PAWN))) * (white_progress - black_progress);
+	  result += (bonus * 2 + Ptype_Eval_Table.value(newPtypeO(BLACK, PAWN))) * (white_progress - black_progress) * progress16.value() / 16;
 	  result &= ~1;
 	}
 	assert(result % 2 == 0);
