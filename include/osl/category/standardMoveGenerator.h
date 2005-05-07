@@ -19,6 +19,7 @@
 #include "osl/category/bigramPosition.h"
 #include "osl/category/classify.h"
 #include "osl/category/pass.h"
+#include "osl/category/gold.h"
 
 #define CL(x,y) CategoryList<x,y >
 namespace osl
@@ -100,16 +101,17 @@ namespace osl
 				       CL(DirectDefenseToKing8,
 					  CL(SilverHeadOfKnight,
 					     CL(SlowApproach,
-						CL(TrapRook,
-						   CL(DanglingPawn,
-						      CL(Escape<KNIGHT>,
-							 CL(Escape<LANCE>,
-							    CL(Escape<PAWN>,
-							       CL(AntiPromotion,
-								  CL(EnteringKing,
-								     CL(PtypePosition,
-									NullCategory
-								       ))))))))))))))))))))))>
+						CL(LureGoldDiagonally,
+						   CL(TrapRook,
+						      CL(DanglingPawn,
+							 CL(Escape<KNIGHT>,
+							    CL(Escape<LANCE>,
+							       CL(Escape<PAWN>,
+								  CL(AntiPromotion,
+								     CL(EnteringKing,
+									CL(PtypePosition,
+									   NullCategory
+									  )))))))))))))))))))))))>
     LegacyClassifier;
     /**
      * ³ÎÎ¨Ãµº÷¤Ç»È¤¦ MoveGenerator
