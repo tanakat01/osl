@@ -141,12 +141,12 @@ end
   print "\n"
 
 for i in 0...9
-  print "#{banmen[i]}\n"
+  print "P#{i+1}#{banmen[i]}\n"
 end
 
 for i in 0..1
   if !mochigoma[i].empty?
-    print "#{PlayerString[i]}"
+    print "P#{PlayerString[i]}"
     while !mochigoma[i].empty?
       piece = mochigoma[i].pop
       print "00#{piece}"
