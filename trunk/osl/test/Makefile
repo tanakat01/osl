@@ -100,7 +100,7 @@ GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
 	gameState.t.o mtdfPlayer.t.o alphaBetaPlayer.t.o
 CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
 	standardMoveGenerator.t.o defense.t.o capture.t.o \
-	bigram.t.o pawn.t.o
+	bigram.t.o pawn.t.o gold.t.o
 OPENING_OBJS = openingBook.t.o
 
 MISC_OBJS = misc/alarm.t.o

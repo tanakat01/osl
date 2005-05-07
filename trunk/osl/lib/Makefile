@@ -122,7 +122,7 @@ NTESUKI_OBJS = pdNtesukiRecord.o pdNtesukiTable.o ntesukiMove.o ntesukiMoveList.
 	ntesukiMoveGeneratorAttack.o ntesukiMoveGeneratorDefense.o
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
-	mate.o defense.o probTable.o kingEscape.o \
+	mate.o defense.o probTable.o kingEscape.o gold.o\
 	pawn.o silver.o fullWidth.o ptypePtypeProbTable.o categoryUtil.o \
         attackDefenceAroundKing.o \
 	analyzer/probOfEachCategory.o analyzer/categoryMoveVector.o \
