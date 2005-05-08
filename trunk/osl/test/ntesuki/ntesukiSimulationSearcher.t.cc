@@ -50,15 +50,15 @@ static void compare_simulation(SimpleState& sstate_orig,
     gdm(new defense_t());
 
   NtesukiSearcher searcher(state_orig, gam.get(), gdm.get(),
-			   BLACK, 100000, &stop_flag, !isShortTest);
+			   100000, &stop_flag, !isShortTest);
 
   const int ntesuki_num = searcher.searchSlow(state_orig.getTurn());
   CPPUNIT_ASSERT(ntesuki_correct == ntesuki_num);
   
   NumEffectState state(sstate);
 
-  NtesukiSimulationSearcher simulator(state, gam.get(), gdm.get(),
-				      path, searcher.getTable(),
+  NtesukiSimulationSearcher simulator(state, gam.get(), gdm.get(), path,
+				      searcher.getTableSlow(BLACK), searcher.getTableSlow(WHITE),
 				      searcher.getCheckmater(), !isShortTest);
   
   bool result = simulator.startFromAttackProof<BLACK>(HashKey::calcHash(state),
@@ -188,7 +188,7 @@ test1Tesuki0()
 				      "+\n").getInitialState();
   NumEffectState state_orig(sstate_orig);
   NtesukiSearcher searcher(state_orig, gam.get(), gdm.get(),
-			   BLACK, 1000000, &stop_flag, !isShortTest);
+			   1000000, &stop_flag, !isShortTest);
   const int ntesuki_num = searcher.searchSlow(state_orig.getTurn(), 20000000);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
     
@@ -207,8 +207,8 @@ test1Tesuki0()
 				   "+\n").getInitialState();
     NumEffectState state(sstate);
 
-    NtesukiSimulationSearcher simulator(state, gam.get(), gdm.get(),
-					path, searcher.getTable(),
+    NtesukiSimulationSearcher simulator(state, gam.get(), gdm.get(), path,
+					searcher.getTableSlow(BLACK), searcher.getTableSlow(WHITE),
 					searcher.getCheckmater(), !isShortTest);
   
     bool result = simulator.startFromAttackProof<BLACK>(HashKey::calcHash(state),
@@ -233,8 +233,8 @@ test1Tesuki0()
 				   "+\n").getInitialState();
     NumEffectState state(sstate);
     
-    NtesukiSimulationSearcher simulator(state, gam.get(), gdm.get(),
-					path, searcher.getTable(),
+    NtesukiSimulationSearcher simulator(state, gam.get(), gdm.get(), path,
+					searcher.getTableSlow(BLACK), searcher.getTableSlow(WHITE),
 					searcher.getCheckmater(), !isShortTest);
     
     bool result = simulator.startFromAttackProof<BLACK>(HashKey::calcHash(state),
@@ -267,7 +267,7 @@ test1Tesuki0Fail()
 				      "+\n").getInitialState();
   NumEffectState state_orig(sstate_orig);
   NtesukiSearcher searcher(state_orig, gam.get(), gdm.get(),
-			   BLACK, 100000, &stop_flag, !isShortTest);
+			   100000, &stop_flag, !isShortTest);
   const int ntesuki_num = searcher.searchSlow(state_orig.getTurn());
   CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
     
@@ -288,8 +288,8 @@ test1Tesuki0Fail()
 				   "+\n").getInitialState();
     NumEffectState state(sstate);
 
-    NtesukiSimulationSearcher simulator(state, gam.get(), gdm.get(),
-					path, searcher.getTable(),
+    NtesukiSimulationSearcher simulator(state, gam.get(), gdm.get(), path,
+					searcher.getTableSlow(BLACK), searcher.getTableSlow(WHITE),
 					searcher.getCheckmater(), !isShortTest);
   
     bool result = simulator.startFromAttackDisproof<BLACK>(HashKey::calcHash(state),
@@ -315,8 +315,8 @@ test1Tesuki0Fail()
 				   "+\n").getInitialState();
     NumEffectState state(sstate);
 
-    NtesukiSimulationSearcher simulator(state, gam.get(), gdm.get(),
-					path, searcher.getTable(),
+    NtesukiSimulationSearcher simulator(state, gam.get(), gdm.get(), path,
+					searcher.getTableSlow(BLACK), searcher.getTableSlow(WHITE),
 					searcher.getCheckmater(), !isShortTest);
   
     bool result = simulator.startFromAttackDisproof<BLACK>(HashKey::calcHash(state),
