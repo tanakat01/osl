@@ -16,7 +16,8 @@ osl::ntesuki::PdNtesukiTable::
 {
   if (verbose)
   {
-    std::cerr << "NtesukiTable size: " << size() 
+    std::cerr << "~NtesukiTable(" << attacker
+	      << ") size " << size()
 	      << ", cache hit " << table->numCacheHit
 	      << ", table full " << table->numRecordAfterFull << "\n";
   }

@@ -15,7 +15,7 @@
 #define RETURN \
   TRY_DFPN;\
   ntesuki_assert(result.isFinal());\
-  ntesuki_assert(table.isConsistent(key, state));\
+  ntesuki_assert(getTable<attacker>().isConsistent(key, state));\
   if (record->getPdNtesukiResult(pass_left).proof() == 0)\
     ntesuki_assert(record->getPdNtesukiResult(pass_left).disproof() > ProofDisproof::DISPROOF_LIMIT);\
   if (record->getPdNtesukiResult(pass_left).disproof() == 0)\
@@ -96,14 +96,15 @@ attackForDisproof(const HashKey& key,
 		  const unsigned int pass_left,
 		  unsigned short distance)
 {
+  const Player attacker = P;
   ++node_count;
   ntesuki_assert(P == state.getTurn());
   ntesuki_assert(HashKey::calcHash(state) == key);
   
   PdNtesukiRecord *record =
-    table.allocate(key, Position::STAND(), distance);
+    getTable<attacker>().allocate(key, Position::STAND(), distance);
   PdNtesukiRecord *record_orig =
-    table.find(key_orig, Position::STAND());
+    getTable<attacker>().find(key_orig, Position::STAND());
   ntesuki_assert(record_orig);
   ntesuki_assert(record_orig->getPdNtesukiResult(pass_left).isCheckmateFail());
 
@@ -175,7 +176,7 @@ attackForDisproof(const HashKey& key,
     const HashKey key_child =
       key.newHashWithMove(move.getMove());
     const PdNtesukiRecord *record_child =
-      table.find(key_child, move.to());
+      getTable<attacker>().find(key_child, move.to());
     if (record_child)
     {
       if(record_child->getPdNtesukiResult(pass_left).isCheckmateFail())
@@ -191,7 +192,7 @@ attackForDisproof(const HashKey& key,
     const HashKey key_child_orig =
       key_orig.newHashWithMove(move.getMove());
     const PdNtesukiRecord *record_child_orig =
-      table.find(key_child_orig, move.to());
+      getTable<attacker>().find(key_child_orig, move.to());
     if (!record_child_orig)
     {
       /* a move that used not to be a check became a check */
@@ -233,12 +234,13 @@ defenseForDisproof(const HashKey& key,
 		   unsigned short distance,
 		   Position last_to)
 {
+  const Player attacker = PlayerTraits<P>::opponent;
   ++node_count;
   ntesuki_assert(HashKey::calcHash(state) == key);
   ntesuki_assert(P == state.getTurn());
 
   PdNtesukiRecord* record =
-    table.allocate(key, last_to, distance);
+    getTable<attacker>().allocate(key, last_to, distance);
   if(record->getPdNtesukiResult(pass_left).isFinal())
   {
     std::cerr << pass_left << "\t"
@@ -247,9 +249,9 @@ defenseForDisproof(const HashKey& key,
   }
   ntesuki_assert(!record->getPdNtesukiResult(pass_left).isFinal());
   ntesuki_assert(record->getBestMove(pass_left).isInvalid());
-  ntesuki_assert(table.isConsistent(key, state));
+  ntesuki_assert(getTable<attacker>().isConsistent(key, state));
   PdNtesukiRecord* record_orig =
-    table.find(key_orig, last_to);
+    getTable<attacker>().find(key_orig, last_to);
   ntesuki_assert(record_orig);
 
   /* defense で元のシナリオにない手があった */
@@ -357,13 +359,13 @@ defenseForDisproof(const HashKey& key,
       
 #ifndef NDEBUG
       PdNtesukiRecord *record_child =
-	table.find(key_pass, Position::STAND());
+	getTable<attacker>().find(key_pass, Position::STAND());
 #endif
       ntesuki_assert ((!record_child) ||
 		      (!record_child->isVisited()));
       
       const PdNtesukiRecord *record_pass_orig =
-	table.find(key_pass_orig, pass.to());
+	getTable<attacker>().find(key_pass_orig, pass.to());
       if (!record_pass_orig->getPdNtesukiResult(pass_left).isCheckmateFail())
       {
 	result = ProofDisproof::Checkmate();
@@ -411,7 +413,7 @@ defenseForDisproof(const HashKey& key,
     const HashKey key_child =
       key.newHashWithMove(best_move.getMove());
     const PdNtesukiRecord *record_child =
-      table.find(key_child, best_move.to());
+      getTable<attacker>().find(key_child, best_move.to());
     if (record_child && record_child->getPdNtesukiResult(pass_left).isCheckmateFail())
     {
       result = ProofDisproof::NoCheckmate();
@@ -426,7 +428,7 @@ defenseForDisproof(const HashKey& key,
       key_orig.newHashWithMove(best_move.getMove());
 
     const PdNtesukiRecord *record_child_orig =
-      table.find(key_child_orig, best_move.to());
+      getTable<attacker>().find(key_child_orig, best_move.to());
     if (!record_child_orig)
     {
       std::cerr << "at " << pass_left << " no child for\n"

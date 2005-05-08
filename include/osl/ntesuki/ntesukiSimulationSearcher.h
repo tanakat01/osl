@@ -31,7 +31,8 @@ namespace osl
       NtesukiAttackMoveGenerator *gam;
       NtesukiDefenseMoveGenerator *gdm;
       PathEncoding& path;
-      PdNtesukiTable& table;
+      PdNtesukiTable& table_black;
+      PdNtesukiTable& table_white;
       check_t& checkmate_searcher;
 
       /*
@@ -42,13 +43,20 @@ namespace osl
       template <class Searcher, Player P> class AttackHelperDisproof;
       template <class Searcher, Player P> class DefenseHelperDisproof;
 
-      /* An utility
+      /* Utilities
        */
       bool find_move(const NtesukiMove& move, const NtesukiMoveList &moves)
       {
 	for (size_t i = 0; i < moves.size(); ++i)
 	  if (move == moves[i]) return true;
 	return false;
+      }
+
+      template<Player P>
+      PdNtesukiTable &
+      getTable()
+      {
+	return (P == BLACK) ? table_black : table_white;
       }
 
       /**
@@ -91,7 +99,8 @@ namespace osl
 				NtesukiAttackMoveGenerator *gam,
 				NtesukiDefenseMoveGenerator *gdm,
 				PathEncoding& path,
-				PdNtesukiTable& table,
+				PdNtesukiTable& table_black,
+				PdNtesukiTable& table_white,
 				check_t& checkmate_searcher,
 				bool verbose = false);
       ~NtesukiSimulationSearcher();
@@ -130,8 +139,9 @@ namespace osl
 			      const unsigned int passLeft,
 			      unsigned short distance)
       {
+	const Player attacker = P;
 	PdNtesukiRecord *record_orig =
-	  table.find(key_orig, Position::STAND());
+	  getTable<attacker>().find(key_orig, Position::STAND());
 	ntesuki_assert(record_orig);
 	if (!record_orig->getPdNtesukiResult(passLeft).isCheckmateFail())
 	  return false;
@@ -152,8 +162,9 @@ namespace osl
 			       unsigned short distance,
 			       const Position& last_to)
       {
+	const Player attacker = PlayerTraits<P>::opponent;
 	PdNtesukiRecord *record_orig =
-	  table.find(key_orig, Position::STAND());
+	  getTable<attacker>().find(key_orig, Position::STAND());
 	ntesuki_assert(record_orig);
 	if (!record_orig->getPdNtesukiResult(passLeft).isCheckmateFail())
 	  return false;

@@ -12,7 +12,8 @@ NtesukiSimulationSearcher(state_t& state,
 			  NtesukiDefenseMoveGenerator *gdm,
 			  PathEncoding&
 			  path,
-			  PdNtesukiTable& table,
+			  PdNtesukiTable& table_black,
+			  PdNtesukiTable& table_white,
 			  check_t& checkmate_searcher,
 			  bool verbose)
   : node_count(0),
@@ -22,7 +23,8 @@ NtesukiSimulationSearcher(state_t& state,
     gam(gam),
     gdm(gdm),
     path(path),
-    table(table),
+    table_black(table_black),
+    table_white(table_white),
     checkmate_searcher(checkmate_searcher)
 {
 }
