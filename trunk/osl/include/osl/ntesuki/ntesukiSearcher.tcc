@@ -18,7 +18,7 @@ using namespace osl::ntesuki;
 #ifndef NDEBUG
 #define RETURN \
   TRY_DFPN;\
-  ntesuki_assert(table.isConsistent(key, state));\
+  ntesuki_assert(getTable<attacker>().isConsistent(key, state));\
   if (record->getPdNtesukiResult(pass_left).proof() == 0)\
     ntesuki_assert(record->getPdNtesukiResult(pass_left).disproof() > ProofDisproof::DISPROOF_LIMIT);\
   if (record->getPdNtesukiResult(pass_left).disproof() == 0)\
@@ -188,7 +188,6 @@ osl::ntesuki::NtesukiSearcher::
 NtesukiSearcher(State& state,
 		NtesukiAttackMoveGenerator *gam,
 		NtesukiDefenseMoveGenerator *gdm,
-		Player attacker,
 		unsigned int table_limit,
 		volatile bool *stop_flag,
 		bool verbose,
@@ -197,9 +196,10 @@ NtesukiSearcher(State& state,
     node_count(0),
     maxPass(maxPass),  verbose(verbose), stop_flag(stop_flag),
     path(state.getTurn()),
-    table(table_limit, attacker,verbose),
     checkmate_searcher(200000000),
-    simulator(state, gam, gdm, path, table, checkmate_searcher, verbose),
+    table_black(table_limit, BLACK, verbose),
+    table_white(table_limit, WHITE, verbose),
+    simulator(state, gam, gdm, path, table_black, table_white, checkmate_searcher, verbose),
     blockByAttackBack(0), blockByPass(0)
 {
   if (this->maxPass > (int)PdNtesukiRecord::SIZE)
@@ -214,10 +214,25 @@ osl::ntesuki::NtesukiSearcher::
   if (verbose)
   {
     std::cerr << "~NtesukiSearcher "
-	      << table.size()
+	      << table_black.size() + table_white.size()
 	      << "/" << node_count
 	      << "/" << read_node_limit << "\n";
   }
+}
+
+template <Player P>
+PdNtesukiTable& 
+osl::ntesuki::NtesukiSearcher::
+getTable()
+{
+  return (P == BLACK) ? table_black : table_white;
+}
+
+PdNtesukiTable& 
+osl::ntesuki::NtesukiSearcher::
+getTableSlow(Player P)
+{
+  return (P == BLACK) ? table_black : table_white;
 }
 
 /* ===================
@@ -240,7 +255,7 @@ setUpAttackNode(PdNtesukiRecord *record, const HashKey& key, int pass_left)
 
 
     const HashKey key_child = key.newHashWithMove(check_move);
-    PdNtesukiRecord *record_child = table.allocate(key_child, check_move.to(), 1/* distance + 1 */);
+    PdNtesukiRecord *record_child = getTable<P>().allocate(key_child, check_move.to(), 1/* distance + 1 */);
 
     record->setPdNtesukiResult(pass_left, result);
     TRY_DFPN;
@@ -268,6 +283,7 @@ attack(const HashKey& key,
        const int pass_left, unsigned short distance,
        int non_checkmove_count)
 {
+  const Player attacker = P;
 #if NTESUKI_DEBUG
   std::cerr << "A<" << pass_left
 	    << "> "<< distance
@@ -300,7 +316,7 @@ attack(const HashKey& key,
 #endif
   ntesuki_assert(pass_left >= 0);
 
-  PdNtesukiRecord *record = table.allocate(key, Position::STAND(), distance);
+  PdNtesukiRecord *record = getTable<attacker>().allocate(key, Position::STAND(), distance);
   ntesuki_assert(!record->getPdNtesukiResult(pass_left).isFinal());
   ntesuki_assert(record->getBestMove(pass_left).isInvalid());
   
@@ -364,7 +380,7 @@ attack(const HashKey& key,
     {
 #ifndef NDEBUG
       const HashKey key_child = key.newHashWithMove(record->getBestMove(pass_left).getMove());
-      PdNtesukiRecord *record_child = table.find(key_child, Position::STAND());
+      PdNtesukiRecord *record_child = getTable<attacker>().find(key_child, Position::STAND());
       ntesuki_assert(record_child->getPdNtesukiResult(pass_left) == ProofDisproof::NoEscape());
 #endif
       RETURN;
@@ -421,7 +437,7 @@ attack(const HashKey& key,
       const HashKey key_child = key.newHashWithMove(move.getMove());
 
       PdNtesukiRecord *record_child =
-	table.find(key_child, move.to());
+	getTable<attacker>().find(key_child, move.to());
 
       if (record_child)
       {
@@ -578,7 +594,7 @@ attack(const HashKey& key,
 	  continue;
 
 	const HashKey key_child = key.newHashWithMove(move.getMove());
-	PdNtesukiRecord *record_child = table.find(key_child, move.to());
+	PdNtesukiRecord *record_child = getTable<attacker>().find(key_child, move.to());
 
 	if (record_child)
 	{
@@ -654,6 +670,7 @@ defense(const HashKey& key, unsigned int proofLimit, unsigned int disproofLimit,
 	int pass_left, Position last_to, unsigned short distance,
 	int non_checkmove_count)
 {
+  const Player attacker = PlayerTraits<P>::opponent;
 #if NTESUKI_DEBUG
   std::cerr << "D<" << pass_left
 	    << "> " << distance
@@ -688,7 +705,7 @@ defense(const HashKey& key, unsigned int proofLimit, unsigned int disproofLimit,
     throw ReadNodeLimit();
   }
 
-  PdNtesukiRecord* record = table.allocate(key, last_to, distance);
+  PdNtesukiRecord* record = getTable<attacker>().allocate(key, last_to, distance);
   ntesuki_assert(!record->getPdNtesukiResult(pass_left).isFinal());
   ntesuki_assert(record->getBestMove(pass_left).isInvalid());
 
@@ -753,7 +770,7 @@ defense(const HashKey& key, unsigned int proofLimit, unsigned int disproofLimit,
     const HashKey key_pass = key.newHashWithMove(pass.getMove());
 
     PdNtesukiRecord *record_pass =
-      table.find(key_pass, Position::STAND());
+      getTable<attacker>().find(key_pass, Position::STAND());
 
     if (record_pass && record_pass->isVisited())
     {
@@ -856,7 +873,7 @@ defense(const HashKey& key, unsigned int proofLimit, unsigned int disproofLimit,
       bool is_old = false;
 
       const HashKey key_child = key.newHashWithMove(move.getMove());
-      PdNtesukiRecord *record_child = table.find(key_child, Position::STAND());
+      PdNtesukiRecord *record_child = getTable<attacker>().find(key_child, Position::STAND());
 
       if (record_child)
       {
@@ -987,7 +1004,7 @@ defense(const HashKey& key, unsigned int proofLimit, unsigned int disproofLimit,
       {
 	const NtesukiMove move = moves[i];
 	const HashKey key_child = key.newHashWithMove(move.getMove());
-	PdNtesukiRecord *record_child = table.find(key_child, move.to());
+	PdNtesukiRecord *record_child = getTable<attacker>().find(key_child, move.to());
 
 	if (record_child &&
 	    (0 == record_child->getPdNtesukiResult(pass_left).proof()))
@@ -1026,7 +1043,6 @@ search()
 	 && passLimit < maxPass;
        ++passLimit)
   {
-    ntesuki_assert (table.attacker == Attacker);
     if (verbose) std::cerr << "passlimit\t" << passLimit << "...";
 
     if (Attacker == state.getTurn())
@@ -1053,7 +1069,7 @@ search()
 						passLimit,
 						Position::STAND(), 0, 0);
     }
-    ntesuki_assert(table.isConsistent(key, state));
+    ntesuki_assert(getTableSlow(state.getTurn()).isConsistent(key, state));
     if (verbose) std::cerr << result << std::endl;
     if (result.isCheckmateSuccess()) return passLimit;
 

@@ -14,7 +14,6 @@
 #include "osl/container/moveVector.h"
 #include "osl/ntesuki/ntesukiSimulationSearcher.h"
 
-
 #include <string>
 #include <iostream>
 #include <fstream>
@@ -57,8 +56,9 @@ namespace osl
       
       PathEncoding path;
       PdNtesukiResult result;
-      PdNtesukiTable table;
+
       DualCheckmateSearcher<DominanceTable> checkmate_searcher;
+      PdNtesukiTable table_black, table_white;
       NtesukiSimulationSearcher simulator;
       
       template<class Search,Player P> class AttackHelper;
@@ -66,7 +66,7 @@ namespace osl
       template<class Search,Player P> class CallSimulationAttack;
       template<class Search,Player P> class CallSimulationDefense;
 
-    public:
+
       unsigned int blockByAttackBack;
       unsigned int blockByPass;
 
@@ -76,15 +76,23 @@ namespace osl
       static const unsigned int INITIAL_DISPROOF_LIMIT =
       ProofDisproof::DISPROOF_LIMIT - 1;
 
+    public:
       NtesukiSearcher(State& state,
 		      NtesukiAttackMoveGenerator *gam,
 		      NtesukiDefenseMoveGenerator *gdm,
-		      Player attacker,
 		      unsigned int table_limit,
 		      volatile bool *stop_flag,
 		      bool verbose,
 		      int maxPass = PdNtesukiRecord::SIZE);
       ~NtesukiSearcher();
+
+    private:
+      /**
+       * 保持している二つの PdNtesukiTable のうち，@param P が
+       * 攻撃側である方のものを返す
+       */
+      template <Player P>
+      PdNtesukiTable& getTable();
 
       /**
        * 初めて訪ずれた攻撃側のノードの設定
@@ -128,6 +136,7 @@ namespace osl
 		   unsigned short distance,
 		   int non_checkmove_count);
 
+    public:
       /* ======================
        * 外から呼ばれる関数
        */
@@ -142,9 +151,8 @@ namespace osl
 	  return search<WHITE>();
       }
 
+      PdNtesukiTable& getTableSlow(Player P);
       int getNodeCount() const { return node_count; }
-
-      PdNtesukiTable& getTable() { return table; }
 
       DualCheckmateSearcher<DominanceTable>&
       getCheckmater()
