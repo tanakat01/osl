@@ -319,7 +319,7 @@ NtesukiThread::operator()()
     gdm(new osl::ntesuki::GetDefenseMoves());
 
   osl::ntesuki::NtesukiSearcher
-    searcher(state, gam.get(), gdm.get(), P, 500000u, stop_flag, true, 2);
+    searcher(state, gam.get(), gdm.get(), 500000u, stop_flag, true, 2);
    
   try
   {
@@ -327,10 +327,10 @@ NtesukiThread::operator()()
     if (-1 != ntesuki_num)
     {
       const osl::ntesuki::PdNtesukiTable& table
-	= searcher.getTable();
+	= searcher.getTableSlow(P);
       const osl::ntesuki::PdNtesukiRecord *record
 	= table.find(key, Position::STAND());
-      next_move = record->getBestMove(ntesuki_num);
+      next_move = record->getBestMove(ntesuki_num).getMove();
     }
   }
   catch (ntesuki::ReadNodeLimit& e)
