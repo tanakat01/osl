@@ -188,6 +188,8 @@ checkAttackDisproof(const PdNtesukiTable* table,
 {
   if (record->getPdNtesukiResult(pass_left) == ProofDisproof::LoopDetection())
     return true;//TODO twin list
+  else if (record->getPdNtesukiResult(pass_left) == ProofDisproof::AttackBack())
+    return true;//TODO dual table
   
   if (!record->getPdNtesukiResult(pass_left).isCheckmateFail())
   {
@@ -342,7 +344,9 @@ isConsistent(const HashKey& key, const NumEffectState& state) const
 	  && !(record->getPdNtesukiResult(i).isCheckmateSuccess())
 	  )
       {
-	std::cerr << "best move set and not a checkmate\n";
+	std::cerr << "\nbest move set and not a checkmate\n"
+		  << state << "pass_left\t" << i
+		  << "\n" << record->getPdNtesukiResult(i) << "\n";
 	return false;
       }
     }
