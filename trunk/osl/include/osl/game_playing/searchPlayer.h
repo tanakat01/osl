@@ -98,6 +98,9 @@ namespace osl
       void pickUpBestMoves(const GameState& state, MoveVector&) const;
 
       const Config& getConfig() const { return config; }
+
+      static int secondsForThisMove(const GameState& state,
+				    int total_seconds_left);
     };
 
   } // namespace game_playing
