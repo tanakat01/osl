@@ -96,7 +96,7 @@ NTESUKI_OBJS = pdNtesukiResult.t.o pdNtesukiRecord.t.o pdNtesukiTable.t.o \
 	ntesukiMoveGenerator.t.o ntesukiSearcher.t.o ntesukiSimulationSearcher.t.o
 #idntesuki.t.o  idNtesukiResult.t.o idNtesukiRecord.t.o idNtesukiTable.t.o 
 GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
-	gnuShogiClient.t.o historyToTable.t.o \
+	gnuShogiClient.t.o historyToTable.t.o searchPlayer.t.o \
 	gameState.t.o mtdfPlayer.t.o alphaBetaPlayer.t.o
 CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
 	standardMoveGenerator.t.o defense.t.o capture.t.o \

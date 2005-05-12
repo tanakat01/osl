@@ -13,6 +13,7 @@
 #include "osl/search/searchEvalBase.h"
 #include "osl/search/bigramKillerMove.h"
 #include "osl/checkmate/checkmateSearcher.h"
+#include "osl/progress/effect5x3.h"
 #include "osl/container/moveStack.h"
 #include <ctime>
 #include <iostream>
@@ -177,21 +178,39 @@ SearchPlayer::popMove()
   table_stack_ptr->popMove();
 }
 
-const osl::Move osl::game_playing::
-SearchPlayer::selectBestMove(const GameState& state, int total_seconds)
+int osl::game_playing::
+SearchPlayer::secondsForThisMove(const GameState& state, int total_seconds_left)
 {
+  if (total_seconds_left < 0)
+    return -1; // 無限
+
   // 330手指せるようにする
   // http://www32.ocn.ne.jp/~yss/csa14rep.html
   // 90秒から1秒将棋に入るので240で良い (330-90)
-  total_seconds -= (240 - static_cast<int>(state.moveHistory().size()));
+  total_seconds_left -= (240 - static_cast<int>(state.moveHistory().size()));
   const int seconds_for_this_move 
-    = ((total_seconds <= 1) 
+    = ((total_seconds_left <= 1) 
        ? 1
-       : search::TimeControl::secondsForThisMove(total_seconds));
-  if (total_seconds < 0)
-    return searchWithSecondsForThisMove(state, -1); // 無限
-  else
-    return searchWithSecondsForThisMove(state, seconds_for_this_move);
+       : search::TimeControl::secondsForThisMove(total_seconds_left));
+
+  // Think more if book leads us to near endgame
+  if (total_seconds_left >= 600)
+  {
+    const progress::Effect5x3 progress(state.state());
+    if ((progress.progress16().value() >= 15)
+	&& ((progress.progress16(BLACK).value() >= 13)
+	    || (progress.progress16(WHITE).value() >= 13)))
+      return seconds_for_this_move*2;
+  }
+  return seconds_for_this_move;
+}
+
+const osl::Move osl::game_playing::
+SearchPlayer::selectBestMove(const GameState& state, int total_seconds_left)
+{
+  const int seconds_for_this_move
+    = secondsForThisMove(state, total_seconds_left);
+  return searchWithSecondsForThisMove(state, seconds_for_this_move);
 }
 
 void osl::game_playing::
