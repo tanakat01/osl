@@ -23,31 +23,32 @@ namespace osl
 	: public PiecePairEval<PiecePairWithStand<Table>,Table>
       {
       public:
-	typedef PiecePairEval<PiecePairWithStand<Table>, Table> base_t;
-	explicit PiecePairWithStand(const SimpleState& state) 
-	  : base_t(state)
+	static int standBonus(PtypeO ptypeo)
 	{
-	  for (int i=0; i<Piece::SIZE; i++) 
-	  {
-	    const Piece piece = state.getPieceOf(i);
-	    if (piece.isOnBoard())
-	      continue;
-	    base_t::val += Ptype_Eval_Table.value(piece.ptypeO());
-	  }
+	  if (getPtype(ptypeo) == ROOK || getPtype(ptypeo) == BISHOP)
+	    return Ptype_Eval_Table.value(newPtypeO(getOwner(ptypeo), PAWN));
+	  return 0;
 	}
+	static int standBonus(const SimpleState& state);
+
+	typedef PiecePairEval<PiecePairWithStand<Table>, Table> base_t;
+	explicit PiecePairWithStand(const SimpleState& state);
       protected:
 	~PiecePairWithStand() {}
       public:
 	static int diffAfterDropMove(const SimpleState& state,Position to,PtypeO ptypeo)
 	{
-	  return base_t::diffAfterDropMove(state,to,ptypeo) - Ptype_Eval_Table.value(ptypeo);
+	  const int bonus = standBonus(ptypeo);
+	  return base_t::diffAfterDropMove(state,to,ptypeo) - Ptype_Eval_Table.value(ptypeo) - bonus;
 	}
 	static int diffAfterCaptureMove(const SimpleState& state,
 					Position from, Position to, 
 					PtypeO victim,int promote_mask)
 	{
+	  const PtypeO captured = osl::captured(victim);
+	  const int bonus = standBonus(captured);
 	  return base_t::diffAfterCaptureMove(state,from,to,victim,promote_mask) 
-	    - Ptype_Eval_Table.value(unpromote(victim));
+	    + Ptype_Eval_Table.value(captured) + bonus;
 	}
 	static void setValues(const SimpleState&, container::PieceValues&);
       };
