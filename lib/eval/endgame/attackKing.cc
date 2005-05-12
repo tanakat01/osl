@@ -88,8 +88,8 @@ Table::Table()
 	const int ptype_value
 	  = Ptype_Eval_Table.value(newPtypeO(BLACK,ptype));
 	// ╩Щ╤П
-	valueOf(king, BLACK, Position::STAND(), ptype) = -ptype_value;
-	valueOf(king, WHITE, Position::STAND(), ptype) = ptype_value;
+	valueOf(king, BLACK, Position::STAND(), ptype) = -ptype_value - ((basic_type == ROOK || basic_type == BISHOP) ? Ptype_Eval_Table.value(newPtypeO(BLACK,PAWN)) : 0);
+	valueOf(king, WHITE, Position::STAND(), ptype) = +ptype_value + ((basic_type == ROOK || basic_type == BISHOP) ? Ptype_Eval_Table.value(newPtypeO(BLACK,PAWN)) : 0);
 	// хв╬Е
 	for (int attack_x=1; attack_x<=9; ++attack_x)
 	{

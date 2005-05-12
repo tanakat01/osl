@@ -93,6 +93,18 @@ void EndgameAttackDeffenseTest::testStand()
     = AttackDefense::valueOf(black_king, white_king, newPtypeO(WHITE,GOLD), 
 			     Position::STAND());
   CPPUNIT_ASSERT_EQUAL(-Ptype_Eval_Table.value(GOLD), white_value);
+
+  const int black_rook
+    = AttackDefense::valueOf(black_king, white_king, newPtypeO(BLACK,ROOK), 
+			     Position::STAND());
+  CPPUNIT_ASSERT_EQUAL(Ptype_Eval_Table.value(ROOK) +
+		       Ptype_Eval_Table.value(PAWN), black_rook);
+
+  const int white_rook
+    = AttackDefense::valueOf(black_king, white_king, newPtypeO(WHITE,ROOK), 
+			     Position::STAND());
+  CPPUNIT_ASSERT_EQUAL(-Ptype_Eval_Table.value(ROOK) -
+		       Ptype_Eval_Table.value(PAWN), white_rook);
 }
 
 void EndgameAttackDeffenseTest::testConsistent()

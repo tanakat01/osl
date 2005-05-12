@@ -137,7 +137,8 @@ void PiecePairPieceEvalTest::testSum()
       ApplyMoveOfTurn::doMove(sum_eval, state, m);
       ApplyMoveOfTurn::doMove(state, m);
 
-      const int expected = piece_eval.value() + (raw_eval.rawValue()*128/100);
+      const int expected = piece_eval.value() + (raw_eval.rawValue()*128/100)
+	+ PiecePairPieceEval::standBonus(state);
       const int actual = sum_eval.rawValue();
       if (abs(expected - actual) >= 100)
       {
