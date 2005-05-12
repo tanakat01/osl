@@ -241,17 +241,19 @@ namespace osl
 	  return true;
 	if (node_limit == 0)
 	  return false;
+#  if 0
 	if (node_limit > disproof_oracle_record_limit)
 	{
 	  if (isNotWinningStateByOracle<P>(state, key, path, oracle_age.disproof))
 	    return false;
 	}
+#  endif
 #endif
-	const size_t node_count_before = searcher(P).totalNodeCount();
+	// const size_t node_count_before = searcher(P).totalNodeCount();
 	const ProofDisproof proof_disproof 
 	  = get(P).searcher.template hasCheckmateMove<P>
 	  (state, key, path, node_limit, best_move);
-	const size_t node_count_after = searcher(P).totalNodeCount();
+	// const size_t node_count_after = searcher(P).totalNodeCount();
 	if (proof_disproof.isCheckmateSuccess())
 	{
 	  assert(best_move.isValid());
@@ -272,6 +274,7 @@ namespace osl
 	{
 	  ++disproof_by_search;
 #ifdef USE_ORACLE
+#  if 0
 	  if (static_cast<int>(node_count_after - node_count_before)
 	      > disproof_oracle_record_limit)
 	  {
@@ -280,6 +283,7 @@ namespace osl
 	    assert(record);
 	    get(P).oracles.addDisproofOracle(state, record);
 	  }
+#  endif
 #endif
 	}
 	else
