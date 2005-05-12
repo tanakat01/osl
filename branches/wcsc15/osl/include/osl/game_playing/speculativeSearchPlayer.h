@@ -1,0 +1,45 @@
+/* speculativeSearchPlayer.h
+ */
+#ifndef OSL_SPECULATIVESEARCHPLAYER_H
+#define OSL_SPECULATIVESEARCHPLAYER_H
+
+#include "osl/game_playing/computerPlayer.h"
+#include <boost/shared_ptr.hpp>
+#include <boost/scoped_ptr.hpp>
+
+namespace osl
+{
+  namespace game_playing
+  {
+    class SearchPlayer;
+    /**
+     * 相手時間中に探索
+     */
+    class SpeculativeSearchPlayer : public ComputerPlayer
+    {
+      boost::scoped_ptr<SearchPlayer> main_player;
+      struct SpeculativeThread;
+      boost::scoped_ptr<SpeculativeThread> speculative_thread0;
+      boost::scoped_ptr<SpeculativeThread> speculative_thread1;
+      boost::shared_ptr<GameState> previous_state;
+      Player my_turn;
+    public:
+      /** 所有権移転 */
+      SpeculativeSearchPlayer(Player my_turn, SearchPlayer *);
+      ~SpeculativeSearchPlayer();
+      ComputerPlayer* clone() const;
+
+      void pushMove(Move m);
+      void popMove();
+      bool stopSearchNow();
+
+      const Move selectBestMove(const GameState&, int seconds);
+    };
+  } // game_playing
+} // osl
+
+#endif /* OSL_SPECULATIVESEARCHPLAYER_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
