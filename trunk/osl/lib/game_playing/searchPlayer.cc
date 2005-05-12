@@ -242,14 +242,6 @@ SearchPlayer::pickUpBestMoves(const GameState& game_state, MoveVector& out) cons
   if (record->bestMove().getMove().isNormal())
     out.push_back(record->bestMove().getMove());
   out.unique();
-
-  // for temporarily
-  if (out.size() > 1)
-  {
-    const Move only_one_move = out[0];
-    out.clear();
-    out.push_back(only_one_move);
-  }
 }
 
 const osl::Move osl::game_playing::
