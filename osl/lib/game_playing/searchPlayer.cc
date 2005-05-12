@@ -197,8 +197,9 @@ SearchPlayer::selectBestMove(const GameState& state, int total_seconds)
     const progress::Effect5x3 progress(state.state());
     if (total_seconds >= 600)
     {
-      if ((progress.progress16(BLACK).value() == 15)
-	    || (progress.progress16(WHITE).value() == 15))
+      if ((progress.progress16().value() >= 15)
+         && ((progress.progress16(BLACK).value() >= 13)
+             || (progress.progress16(WHITE).value() >= 13)))
 	return searchWithSecondsForThisMove(state, 90);
     }
     return searchWithSecondsForThisMove(state, seconds_for_this_move);
