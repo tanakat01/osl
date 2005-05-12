@@ -1,0 +1,61 @@
+#ifndef _ADDITIONAL_EFFECT_H
+#define _ADDITIONAL_EFFECT_H
+#include "osl/state/numEffectState.h"
+namespace osl
+{
+  namespace container
+  {
+    class PieceVector;
+  }
+  namespace effect_util
+  {
+    using container::PieceVector;
+    /**
+     * 追加利きを求める
+     */
+    struct AdditionalEffect
+    {
+    private:
+      static void find(const NumEffectState&, Position target, 
+		       const PieceVector& direct_effects,
+		       PieceVector& black, PieceVector& white);
+      template <int count_max>
+      static int count(const NumEffectState&, Position target, 
+		       Player attack);
+    public:
+      /**
+       * target に attack の追加利きが一つでもあるか．
+       * 相手の追加利きが先にある場合は対象としない．
+       */
+      static bool hasEffect(const NumEffectState&, Position target, 
+			    Player attack);
+      /**
+       * target に attack の追加利きを二つまで数える.
+       * 相手の追加利きの駒以降は対象としない．
+       */
+      static int count2(const NumEffectState&, Position target, 
+			      Player attack);
+      /**
+       * target に対する追加利きのある Piece を black, white に求める.
+       * [*] +KI -HI +HI の場合，-HIも+HIもカウント.
+       */
+      static void find(const NumEffectState&, Position target, 
+		       PieceVector& black, PieceVector& white);
+      static void count(const NumEffectState&, Position target,
+			int& black, int& white);
+      static int count(const NumEffectState& state, Player pl, Position target)
+      {
+	int black, white;
+	count(state, target, black, white);
+	return (pl == BLACK) ? black : white;
+      }
+    };
+  } // namespace effect_util
+  using effect_util::AdditionalEffect;
+} // namespace osl
+
+#endif /* _INDIRECTEFFECT_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
