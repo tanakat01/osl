@@ -243,6 +243,17 @@ escapeFromOtherThanPawn(const NumEffectState& state, Move last_move,
     return;
   assert(targets[0].ptype() != KING);
 
+#if 1
+  escapeNormalPiece(state, targets[0], moves, 
+		    (last_move.ptype() != PAWN)
+		    && (eval::Ptype_Eval_Table.value(targets[0].ptype())
+			<= eval::Ptype_Eval_Table.value(KNIGHT)));
+  if (targets.size() > 1)
+    escapeNormalPiece(state, targets[1], moves, 
+		      (last_move.ptype() != PAWN)
+		      && (eval::Ptype_Eval_Table.value(targets[1].ptype())
+			  <= eval::Ptype_Eval_Table.value(KNIGHT)));
+#else
   using namespace move_action;
   MoveVector all_moves;
   Store store(all_moves);
@@ -273,6 +284,7 @@ escapeFromOtherThanPawn(const NumEffectState& state, Move last_move,
       moves.push_back(*p);
     }
   }
+#endif
 }
 
 template <osl::Player P>

@@ -24,6 +24,10 @@
 
 #define quiecence_assert(x,m) assert((x) || state.abort(m))
 
+#define QSEARCH_FINE_THREAT
+#define QSEARCH_DETECT_ESCAPE_THREAT
+#define QSEARCH_KING8
+
 #ifdef RICH_QSEARCH
 // 増減1割
 #  define QSEARCH_LAST_CHECK_PENALTY
@@ -469,6 +473,9 @@ currentValueWithLastThreat(eval_t ev, Piece last_move_piece)
 #ifndef QSEARCH_FINE_THREAT
   return static_value;
 #else
+  if (! (depthFromRoot() < QSearchPrivateTraits::EscapeFromLastMoveDepthFromRoot))
+    return static_value;
+
   assert(last_move_piece.isPiece());
   const Player P = last_move_piece.owner();
   PieceVector targets;
@@ -1079,7 +1086,8 @@ examineTakeBack2(const MoveVector& moves,
   }
   // まともな手が無かった場合
 #ifdef QSEARCH_DETECT_ESCAPE_THREAT
-  if (first_normal_move_only && EvalTraits<P>::betterThan(best_value, threat2))
+  if (first_normal_move_only && EvalTraits<P>::betterThan(best_value, threat2)
+      && (depthFromRoot() < QSearchPrivateTraits::EscapeFromLastMoveDepthFromRoot-1))
   {
     assert(state.lastMove().isPass());
     state.popPass();

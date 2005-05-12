@@ -419,7 +419,6 @@ attackKnightWithPawn(const NumEffectState& state, MoveVector& moves)
 }
 
 template <osl::Player P>
-inline
 void osl::search::QuiescenceGenerator<P>::
 escapeNormalPiece(const NumEffectState& state, 
 		  Piece escape, MoveVector& moves, bool add_support_only)
@@ -485,6 +484,8 @@ escapeNormalPiece(const NumEffectState& state,
   all_moves.clear();
   move_generator::GenerateAddEffect<>::generate<NumEffectState>
     (P, state, escape.position(), store);
+  const size_t escape_moves = moves.size();
+  MoveVector not_drop;
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
        ++p)
   {
@@ -516,6 +517,8 @@ escapeNormalPiece(const NumEffectState& state,
       }
     }
   }
+  if (escape_moves == moves.size()) // drop not found
+    moves.push_back(not_drop.begin(), not_drop.end());
 }
 
 template <osl::Player P>
