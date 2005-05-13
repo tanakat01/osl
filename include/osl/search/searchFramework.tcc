@@ -370,7 +370,6 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     const int beta = eval::min(P, FixedEval::winThreshold(P), 
 			       alpha_beta.second);
     quiescenceValue<P>(alpha, beta);
-    // quiescenceValue<P,Policy>(policy);
 #endif
   }
   // killer move ¤ò»î¤¹
