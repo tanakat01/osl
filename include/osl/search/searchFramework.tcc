@@ -24,6 +24,7 @@
 #include <iostream>
 
 #define search_assert(x, m) assert((x) || abort(m))
+#define GUIDE_BY_QSEARCH_LIMITED
 
 /* ------------------------------------------------------------------------- */
 /*	Constructors							     */
@@ -353,6 +354,25 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   {
     quiescenceValue<P>(base_t::winThreshold(alt(P)), base_t::winThreshold(P));
   }
+  else
+  {
+#if defined(GUIDE_BY_QSEARCH_FULL)
+    // full window
+    quiescenceValue<P>(base_t::winThreshold(alt(P)), base_t::winThreshold(P), 4);
+#elif defined(GUIDE_BY_QSEARCH_LIMITED)
+    // limited window
+    const int pawn_value2 = Eval::captureValue(newPtypeO(alt(P),PAWN));
+    const int current = policy.window().beta();
+    const std::pair<int,int> alpha_beta
+      = NullWindowToQWindow::halfPawn(current, pawn_value2*4);
+    const int alpha = eval::max(P, FixedEval::winThreshold(alt(P)), 
+				alpha_beta.first);
+    const int beta = eval::min(P, FixedEval::winThreshold(P), 
+			       alpha_beta.second);
+    quiescenceValue<P>(alpha, beta);
+    // quiescenceValue<P,Policy>(policy);
+#endif
+  }
   // killer move を試す
   if ((! record->is_king_in_check)	// TODO: はずす
       && (curLimit() >= Probabilities_t::KillerMove))
@@ -591,17 +611,21 @@ move_generation_failure:
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
 int osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
-quiescenceValue(int alpha, int beta)
+quiescenceValue(int alpha, int beta, int depth)
 {
   typedef QuiescenceSearch<eval_t> qsearcher_t;
   qsearcher_t qs(static_cast<SearchStateCore&>(*this), *base_t::table);
   Move last_move = lastMove();
   if (last_move.isInvalid())
     last_move = Move::PASS(alt(P));
+  int result;
 #ifndef DONT_USE_QSEARCH_PROBCUT
-  const int result = qs.template searchProbCut<P>(alpha, beta, eval, last_move);
+  if (depth >= 8)
+    result = qs.template searchProbCut<P>(alpha, beta, eval, last_move);
+  else
+    result = qs.template search<P>(alpha, beta, eval, last_move, depth);
 #else
-  const int result = qs.template search<P>(alpha, beta, eval, last_move);
+  result = qs.template search<P>(alpha, beta, eval, last_move, depth);
 #endif
   base_t::recorder.addQuiescenceCount(qs.nodeCount());
   return result;
