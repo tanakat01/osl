@@ -109,6 +109,8 @@ computeBestMoveIteratively(int limit, const int step,
 			   const int initial_limit, int node_limit, 
 			   const RealTime& timer)
 {
+  int last_iteration_consumed = 0;
+  int last_time_left = timer.getTimeLeftApprox();
   base_t::recorder.resetNodeCount();
   int limit_iterative=initial_limit;
   Move best_move = Move::INVALID();
@@ -125,10 +127,23 @@ computeBestMoveIteratively(int limit, const int step,
 	std::cerr << "selected " << record::csa::show(best_move) << "\n";
       if (best_move.isNormal())
       {
+	bool time_over = false;
+	if (! timer.isNegative())
+	{
+	  const int current_time_left = timer.getTimeLeftApprox();
+	  last_iteration_consumed = (last_time_left - current_time_left);
+	  last_time_left = current_time_left;
+	  if (current_time_left < last_iteration_consumed)
+	  {
+	    time_over = true;
+	    if (base_t::table->isVerbose())
+	      std::cerr << "time limit " << current_time_left 
+			<< " < " << last_iteration_consumed << "\n";
+	  }
+	}
 	// depth を 200 増やすと8倍くらいになるだろうという読み
 	// 終盤は20倍になることもある
-	if ((base_t::recorder.nodeCount() *8 > node_limit)
-	    || ((! timer.isNegative()) && timer.getTimeLeftApprox() <= 1))
+	if (time_over || (base_t::recorder.nodeCount() *8 > node_limit))
 	{
 	  if (base_t::table->isVerbose())
 	    std::cerr << "iteration stop\n";

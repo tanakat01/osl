@@ -40,6 +40,8 @@ computeBestMoveIteratively(int limit, const int step,
 			   const int initial_limit, int node_limit,
 			   const misc::RealTime& timer)
 {
+  int last_iteration_consumed = 0;
+  int last_time_left = timer.getTimeLeftApprox();
   if (! timer.isNegative())
   {
     this->timer = timer;
@@ -71,7 +73,16 @@ computeBestMoveIteratively(int limit, const int step,
 
       limit_iterative += step;
       last_best_move = search_move.getMove();
-      if (base_t::recorder.nodeCount() *8 > node_limit)
+      bool time_over = false;
+      if (! timer.isNegative())
+      {
+	const int current_time_left = timer.getTimeLeftApprox();
+	last_iteration_consumed = (last_time_left - current_time_left);
+	last_time_left = current_time_left;
+	if (current_time_left < last_iteration_consumed)
+	  time_over = true;
+      }
+      if (time_over || (base_t::recorder.nodeCount() *8 > node_limit))
       {
 	if (base_t::table->isVerbose())
 	  std::cerr << "iteration stop\n";
