@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <boost/static_assert.hpp>
 
-#ifdef __FreeBSD__
+#if ((defined __FreeBSD__) || (defined __CYGWIN32__))
 #  define __WORDSIZE 32
 #endif
 
