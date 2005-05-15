@@ -371,6 +371,15 @@ int main(int argc, char **argv)
       }
     } // x
   }
+  // 4,6段目の歩に抑え込みボーナス
+  for (int x=1; x<=9; ++x)
+  {
+    // 
+    const Position black_position(x,4);
+    const Position white_position(x,6);
+    addBonus(BLACK, *table, black_position, PAWN, black_position, PAWN, 100);
+    addBonus(WHITE, *table, white_position, PAWN, white_position, PAWN,-100);
+  }
   
   table->writeInBinaryFile(write_pairfilename);
 }
