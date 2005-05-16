@@ -14,7 +14,7 @@ class QuiescenceGeneratorTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testOpenCheck);
   CPPUNIT_TEST(testCheck);
   CPPUNIT_TEST(testEscape);
-  CPPUNIT_TEST(testEscapeFromPawn);
+  CPPUNIT_TEST(testEscapeFromLastMove);
   CPPUNIT_TEST(testEscapeFromLastMove);
   CPPUNIT_TEST(testPromote);
   CPPUNIT_TEST(testEscapeKing);
@@ -28,7 +28,6 @@ class QuiescenceGeneratorTest : public CppUnit::TestFixture
 public:
   void testPromote();
   void testEscape();
-  void testEscapeFromPawn();
   void testEscapeFromLastMove();
   void testEscapeKing();
   void testEscapeKingInTakeBack();
@@ -83,7 +82,7 @@ void QuiescenceGeneratorTest::testPromote()
   }
 }
 
-void QuiescenceGeneratorTest::testEscapeFromPawn()
+void QuiescenceGeneratorTest::testEscapeFromLastMove()
 {
   {
     NumEffectState state(CsaString(
@@ -101,14 +100,10 @@ void QuiescenceGeneratorTest::testEscapeFromPawn()
 			   "-\n").getInitialState());
     MoveVector moves;
     Move last_move(Position(8,7),PAWN,BLACK);
-    QuiescenceGenerator<WHITE>::escapeFromPawn(state, last_move, moves);
+    QuiescenceGenerator<WHITE>::escapeFromLastMove(state, last_move, moves);
     // ≥—∆®§≤§Ì
     CPPUNIT_ASSERT_EQUAL((size_t)6, moves.size());     
   }
-}
-
-void QuiescenceGeneratorTest::testEscapeFromLastMove()
-{
   {
     NumEffectState state(CsaString(
 			   "P1+TO *  *  *  * -OU * -KE-KY\n"
@@ -125,9 +120,29 @@ void QuiescenceGeneratorTest::testEscapeFromLastMove()
 			   "-\n").getInitialState());
     MoveVector moves;
     Move last_move(Position(8,6),LANCE,BLACK);
-    QuiescenceGenerator<WHITE>::escapeFromPawn(state, last_move, moves);
+    QuiescenceGenerator<WHITE>::escapeFromLastMove(state, last_move, moves);
     // »Ùº÷∆®§≤§Ì
     CPPUNIT_ASSERT_EQUAL((size_t)2, moves.size()); // 95,55
+  }
+  {
+    NumEffectState state(CsaString(
+           "P1-KY-KE * -HI * -OU *  * -KY\n"
+           "P2 *  *  *  * -KI-GI-KI *  * \n"
+           "P3-FU * -FU *  * -FU-KE-FU-FU\n"
+           "P4 * -FU *  * -HI *  *  *  * \n"
+           "P5 *  *  *  * +KA *  *  *  * \n"
+           "P6 *  * +FU+FU *  *  *  *  * \n"
+           "P7+FU+FU+GI+KI * +FU * +FU+FU\n"
+           "P8 *  * +KI *  * +GI *  *  * \n"
+           "P9+KY+KE *  * +OU *  * +KE+KY\n"
+           "P+00KA00GI00FU\n"
+           "P-00FU00FU00FU00FU\n"
+	   "+\n").getInitialState());
+    MoveVector moves;
+    const Move last_move(Position(5,4),ROOK,WHITE);
+    QuiescenceGenerator<BLACK>::escapeFromLastMove(state, last_move, moves);
+    const Move m56fu(Position(5,6),PAWN,BLACK);
+    CPPUNIT_ASSERT(moves.isMember(m56fu)); 
   }
 }
 

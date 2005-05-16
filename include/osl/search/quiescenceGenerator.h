@@ -67,12 +67,12 @@ namespace osl
 				    Piece escape, MoveVector& moves,
 				    bool add_support_only=false); 
       /**
-       * 直前に指手が歩の時のみ逃げる
+       * 直前に指手から逃げる
        */
-      static void escapeFromPawn(const NumEffectState& state, 
-				 Move last_move, MoveVector& moves); 
-      static void escapeFromOtherThanPawn(const NumEffectState& state, 
-					  Move last_move, MoveVector& moves); 
+      static void escapeFromLastMove(const NumEffectState& state, 
+				     Move last_move, MoveVector& moves); 
+      static void escapeFromLastMoveOtherThanPawn(const NumEffectState& state, 
+				     Move last_move, MoveVector& moves); 
       /**
        * @return 利きのない場所に移動可能
        */
@@ -421,106 +421,6 @@ attackKnightWithPawn(const NumEffectState& state, MoveVector& moves)
 template <osl::Player P>
 inline
 void osl::search::QuiescenceGenerator<P>::
-escapeNormalPiece(const NumEffectState& state, 
-		  Piece escape, MoveVector& moves, bool add_support_only)
-{
-  assert(escape.ptype() != KING);
-  using namespace move_action;
-  MoveVector all_moves;
-  Store store(all_moves);
-  const Piece attack_piece
-    = state.hasEffectPiece<PlayerTraits<P>::opponent>(escape.position());
-  const int attack_ptype_value 
-    = eval::Ptype_Eval_Table.value(unpromote(attack_piece.ptype()));
-  if (! add_support_only)
-  {
-    GenerateEscape<P>::generate(state, escape, store);
-    for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
-	 ++p)
-    {
-      const Position to = p->to();
-      if (p->isDrop())
-      {
-	if (! state.hasEffectBy<P>(to))
-	  continue;	// 中合
-#ifdef QSEARCH_EXPENSIVE_BLOCK
-	if (eval::Ptype_Eval_Table.value(p->ptype()) > attack_ptype_value)
-	  continue;
-#else
-	if (p->ptype() != PAWN)
-	  continue;
-#endif
-	moves.push_back(*p);
-      }
-      else
-      {
-	if (p->from() != escape.position())
-	{
-	  // 移動合
-	  if (! state.hasMultipleEffectBy(P, to))
-	    continue;
-	  if (eval::Ptype_Eval_Table.value(p->ptype()) > attack_ptype_value)
-	    continue;
-	}
-	// 取る手は重複
-	// TODO: KnightCaptureDepth
-	if ((p->capturePtype() == PTYPE_EMPTY)
-	    && !p->isPromote()
-	    && (! ShouldPromoteCut::canIgnoreMove<P>(*p)))
-	{
-	  moves.push_back(*p);
-	}
-      }
-    }
-  }
-  // 紐をつける
-  if (unpromote(attack_piece.ptype()) == PAWN)
-    return;
-  if ((eval::Ptype_Eval_Table.value(escape.ptype()) - attack_ptype_value)
-      >= (eval::PtypeEvalTraits<BISHOP>::val - eval::PtypeEvalTraits<KNIGHT>::val))
-    return;
-  if (state.hasEffectBy<P>(escape.position())
-      || (state.countEffect(alt(P), escape.position()) != 1))
-    return;
-  all_moves.clear();
-  move_generator::GenerateAddEffect<>::generate<NumEffectState>
-    (P, state, escape.position(), store);
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
-       ++p)
-  {
-    const Position to = p->to();
-    if (p->isDrop())
-    {
-      if (state.hasEffectBy<PlayerTraits<P>::opponent>(to)
-	  && (! state.hasEffectBy<P>(to)))
-	continue;
-      // 打つ手は歩か香車だけ
-      if ((p->ptype() != PAWN) && (p->ptype() != LANCE))
-	continue;
-      moves.push_back(*p);
-    }
-    else
-    {
-      // 移動
-      const int defense = state.countEffect(P,to);
-      const int offense = state.countEffect(alt(P),to);
-      if (offense >= defense)
-	continue;
-      // 取る手は重複
-      // TODO: KnightCaptureDepth
-      if ((p->capturePtype() == PTYPE_EMPTY)
-	  && !p->isPromote()
-	  && (! ShouldPromoteCut::canIgnoreMove<P>(*p)))
-      {
-	moves.push_back(*p);
-      }
-    }
-  }
-}
-
-template <osl::Player P>
-inline
-void osl::search::QuiescenceGenerator<P>::
 advanceBishop(const NumEffectState& state, MoveVector& moves) 
 {
   for (int i = PtypeTraits<BISHOP>::indexMin;
@@ -564,14 +464,13 @@ advanceBishop(const NumEffectState& state,
 template <osl::Player P>
 inline
 void osl::search::QuiescenceGenerator<P>::
-escapeFromPawn(const NumEffectState& state, Move last_move, MoveVector& moves)
+escapeFromLastMove(const NumEffectState& state, Move last_move, MoveVector& moves)
 {
   if (! last_move.isNormal())
     return;
   if (last_move.ptype() != PAWN)
   {
-    // FIXME
-    escapeFromOtherThanPawn(state, last_move, moves);
+    escapeFromLastMoveOtherThanPawn(state, last_move, moves);
     return;
   }
   const Position attack_from = last_move.to();

@@ -132,6 +132,109 @@ attackMajorPiece(const NumEffectState& state, MoveVector& moves)
 
 template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
+escapeNormalPiece(const NumEffectState& state, 
+		  Piece escape, MoveVector& moves, bool add_support_only)
+{
+  assert(escape.ptype() != KING);
+  using namespace move_action;
+  MoveVector all_moves;
+  Store store(all_moves);
+  const Piece attack_piece
+    = state.hasEffectPiece<PlayerTraits<P>::opponent>(escape.position());
+  const int attack_ptype_value 
+    = eval::Ptype_Eval_Table.value(unpromote(attack_piece.ptype()));
+  if (! add_support_only)
+  {
+    GenerateEscape<P>::generate(state, escape, store);
+    for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
+	 ++p)
+    {
+      const Position to = p->to();
+      if (p->isDrop())
+      {
+	if (! state.hasEffectBy<P>(to))
+	  continue;	// 中合
+#ifdef QSEARCH_EXPENSIVE_BLOCK
+	if (eval::Ptype_Eval_Table.value(p->ptype()) > attack_ptype_value)
+	  continue;
+#else
+	if (p->ptype() != PAWN)
+	  continue;
+#endif
+	moves.push_back(*p);
+      }
+      else
+      {
+	if (p->from() != escape.position())
+	{
+	  // 移動合
+	  if (! state.hasMultipleEffectBy(P, to))
+	    continue;
+	  if (eval::Ptype_Eval_Table.value(p->ptype()) > attack_ptype_value)
+	    continue;
+	}
+	// 取る手は重複
+	// TODO: KnightCaptureDepth
+	if ((p->capturePtype() == PTYPE_EMPTY)
+	    && !p->isPromote()
+	    && (! ShouldPromoteCut::canIgnoreMove<P>(*p)))
+	{
+	  moves.push_back(*p);
+	}
+      }
+    }
+  }
+  // 紐をつける
+  if (unpromote(attack_piece.ptype()) == PAWN)
+    return;
+  if ((eval::Ptype_Eval_Table.value(escape.ptype()) - attack_ptype_value)
+      >= (eval::PtypeEvalTraits<BISHOP>::val - eval::PtypeEvalTraits<KNIGHT>::val))
+    return;
+  if (state.hasEffectBy<P>(escape.position())
+      || (state.countEffect(alt(P), escape.position()) != 1))
+    return;
+  all_moves.clear();
+  move_generator::GenerateAddEffect<>::generate<NumEffectState>
+    (P, state, escape.position(), store);
+  const size_t escape_moves = moves.size();
+  MoveVector not_drop;
+  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
+       ++p)
+  {
+    const Position to = p->to();
+    if (p->isDrop())
+    {
+      if (state.hasEffectBy<PlayerTraits<P>::opponent>(to)
+	  && (! state.hasEffectBy<P>(to)))
+	continue;
+      // 打つ手は歩か香車だけ
+      if ((p->ptype() != PAWN) && (p->ptype() != LANCE))
+	continue;
+      moves.push_back(*p);
+    }
+    else
+    {
+      // 移動
+      const int defense = state.countEffect(P,to);
+      const int offense = state.countEffect(alt(P),to);
+      if (offense >= defense)
+	continue;
+      // 取る手は重複
+      // TODO: KnightCaptureDepth
+      if ((p->capturePtype() == PTYPE_EMPTY)
+	  && !p->isPromote()
+	  && (! ShouldPromoteCut::canIgnoreMove<P>(*p)))
+      {
+	moves.push_back(*p);
+      }
+    }
+  }
+  if (escape_moves == moves.size()) // drop not found
+    moves.push_back(not_drop.begin(), not_drop.end());
+}
+
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
 escapeAll(const NumEffectState& state, MoveVector& moves) 
 {
   assert(moves.empty());
@@ -227,8 +330,8 @@ finish:
 
 template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
-escapeFromOtherThanPawn(const NumEffectState& state, Move last_move, 
-			MoveVector& moves)
+escapeFromLastMoveOtherThanPawn(const NumEffectState& state, Move last_move, 
+				MoveVector& moves)
 {
   if (! last_move.isNormal())
     return;
@@ -243,36 +346,15 @@ escapeFromOtherThanPawn(const NumEffectState& state, Move last_move,
     return;
   assert(targets[0].ptype() != KING);
 
-  using namespace move_action;
-  MoveVector all_moves;
-  Store store(all_moves);
-  
-  GenerateEscape<P>::generate(state, targets[0], store);
+  escapeNormalPiece(state, targets[0], moves, 
+		    (last_move.ptype() != PAWN)
+		    && (eval::Ptype_Eval_Table.value(targets[0].ptype())
+			<= eval::Ptype_Eval_Table.value(KNIGHT)));
   if (targets.size() > 1)
-    GenerateEscape<P>::generate(state, targets[1], store);
-  // 指手の数を絞る?
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
-       ++p)
-  {
-    // 取る手は多分作ってるだろう
-    // TODO: KnightCaptureDepth
-    if (p->capturePtype() != PTYPE_EMPTY)
-      continue;
-    if (p->isDrop())
-      continue;
-    const Position to = p->to();
-    // 逃げる時には利きの充分なところへ
-    const int defense = state.countEffect(P, to);
-    const int offense = state.countEffect(alt(P), to);
-    if (offense > defense)
-      continue;
-
-    if ((! p->isPromote())
-	&& (! ShouldPromoteCut::canIgnoreMove<P>(*p)))
-    {
-      moves.push_back(*p);
-    }
-  }
+    escapeNormalPiece(state, targets[1], moves, 
+		      (last_move.ptype() != PAWN)
+		      && (eval::Ptype_Eval_Table.value(targets[1].ptype())
+			  <= eval::Ptype_Eval_Table.value(KNIGHT)));
 }
 
 template <osl::Player P>

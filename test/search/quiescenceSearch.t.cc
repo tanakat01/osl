@@ -451,7 +451,7 @@ void QuiescenceSearchTest::testCaptureCheck()
 		     "P6 *  *  *  *  *  *  *  *  * \n"
 		     "P7+FU+FU+FU+FU * +FU+FU+FU+FU\n"
 		     "P8 * +KA *  *  *  * +GI *  * \n"
-		     "P9+KY+KE+GI+KI+OU *  * +KE+KY\n"
+		     "P9+KY+KE+GI * +OU+KI * +KE+KY\n"
 		     "P-00AL\n"
 		     "-\n").getInitialState());
     SearchStateCore sstate(state1, checkmate_searcher);
@@ -484,7 +484,7 @@ void QuiescenceSearchTest::testCaptureCheck()
       std::cerr << ev.value() << "\n";
     const Move last_move = Move(Position(3,9),SILVER,WHITE);
     const int val2 = searcher2.search(BLACK, ev, last_move);
-    const int val2n = searcher2.search<BLACK>(-1101, -1099, ev, last_move);
+    const int val2n = searcher2.search<BLACK>(-1281, -1279, ev, last_move);
     CPPUNIT_ASSERT_EQUAL(val2, val2n);
   }
   {
@@ -777,8 +777,8 @@ void QuiescenceSearchTest::testTakeBack()
 		    "P5 *  *  *  *  * +FU+FU * -KA\n"
 		    "P6 *  *  *  *  *  *  *  *  * \n"
 		    "P7+FU+FU+FU+FU+FU-KE * +FU+FU\n"
-		    "P8 * +KA *  *  * +KI * +HI * \n"
-		    "P9+KY+KE+GI+KI+OU * +GI+KE+KY\n"
+		    "P8 * +KA *  *  * +GI * +HI * \n"
+		    "P9+KY+KE+GI+KI+OU+KI * +KE+KY\n"
 		    "+\n").getInitialState());
     SearchStateCore sstate(state, checkmate_searcher);
     SimpleHashTable table(0);
