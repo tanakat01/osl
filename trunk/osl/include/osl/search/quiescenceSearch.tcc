@@ -27,14 +27,8 @@
 #ifdef RICH_QSEARCH
 // 増減1割
 #  define QSEARCH_LAST_CHECK_PENALTY
-// 10%
-#  define QSEARCH_FINE_THREAT
-// 10-20%
-#  define QSEARCH_DETECT_ESCAPE_THREAT
 // 5-20%
 #  define QSEARCH_PESSIMISTIC_ESCAPE_THREAT
-// 3-20%
-#  define QSEARCH_KING8
 // 8%
 #  define QSEARCH_THREATMATE
 #endif
@@ -466,9 +460,9 @@ int osl::search::QuiescenceSearch<EvalT>::
 currentValueWithLastThreat(eval_t ev, Piece last_move_piece)
 {
   int static_value = ev.value();
-#ifndef QSEARCH_FINE_THREAT
-  return static_value;
-#else
+  if (! (depthFromRoot() < QSearchPrivateTraits::EscapeFromLastMoveDepthFromRoot))
+    return static_value;
+
   assert(last_move_piece.isPiece());
   const Player P = last_move_piece.owner();
   PieceVector targets;
@@ -501,7 +495,6 @@ currentValueWithLastThreat(eval_t ev, Piece last_move_piece)
     second_threat += eval_t::captureValue(last_move_piece.ptypeO());
   assert(eval::betterThan(P, second_threat, 0));
   return static_value + ((first_threat + second_threat) & (~0x1));
-#endif
 }
 
 template <class EvalT>
@@ -836,7 +829,7 @@ searchMain(QuiescenceRecord *record,
 	(record, QuiescenceFlags::ESCAPE_FROM_LAST_MOVE))
     {
       moves.clear();
-      QuiescenceGenerator<P>::escapeFromPawn(state.state(), last_move, moves);
+      QuiescenceGenerator<P>::escapeFromLastMove(state.state(), last_move, moves);
       recordGeneration<has_record>(record, QuiescenceFlags::ESCAPE_FROM_LAST_MOVE, moves);
       if (examineMoves<P,has_record,false,ESCAPE>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
@@ -874,7 +867,6 @@ searchMain(QuiescenceRecord *record,
 	return cur_val;
     }
   }
-#ifdef QSEARCH_KING8
   if ((depthFromRoot() < QSearchPrivateTraits::AttackKing8DepthFromRoot)
       || QSearchUtil<has_record>::moreMoves(record))
   {
@@ -889,7 +881,6 @@ searchMain(QuiescenceRecord *record,
 	return cur_val;
     }
   }
-#endif
   if ((depthFromRoot() < QSearchPrivateTraits::AttackGoldSilverDepthFromRoot)
       || QSearchUtil<has_record>::moreMoves(record))
   {
@@ -1077,9 +1068,9 @@ examineTakeBack2(const MoveVector& moves,
     if (first_normal_move_only)
       break;
   }
-  // まともな手が無かった場合
-#ifdef QSEARCH_DETECT_ESCAPE_THREAT
-  if (first_normal_move_only && EvalTraits<P>::betterThan(best_value, threat2))
+  // 取り返す手でcutしなかった場合
+  if (first_normal_move_only && EvalTraits<P>::betterThan(best_value, threat2)
+      && (depthFromRoot() < QSearchPrivateTraits::EscapeFromLastMoveDepthFromRoot-1))
   {
     assert(state.lastMove().isPass());
     state.popPass();
@@ -1089,7 +1080,7 @@ examineTakeBack2(const MoveVector& moves,
     const Position to = moves.begin()->to();
     const Piece target = state.state().getPieceOnBoard(to);
     bool tried_escape = false;
-#  ifdef QSEARCH_PESSIMISTIC_ESCAPE_THREAT
+#ifdef QSEARCH_PESSIMISTIC_ESCAPE_THREAT
     if (state.lastMove().isNormal())
     {
       // 直前の利きは逃げているはずなので，パスは pessimistic に
@@ -1099,7 +1090,7 @@ examineTakeBack2(const MoveVector& moves,
 	= Ptype_Table.getEffect(state.lastMove().ptypeO(),offset32);
       tried_escape = effect.hasEffect();
     }
-#  endif
+#endif
     if (! tried_escape)
     {
       const Player Opponent = PlayerTraits<P>::opponent;
@@ -1139,7 +1130,6 @@ examineTakeBack2(const MoveVector& moves,
     state.pushPass();
     return result;
   }
-#endif 
   return false;
 }
 
@@ -1274,7 +1264,6 @@ staticValueWithThreat(eval_t ev, int alpha)
   {
     if (generateAndExamineTakeBack2<O,PAWN>(moves, threat2, threat1, o_beta1, o_beta2, ev))
       goto finish;
-#ifdef QSEARCH_FINE_THREAT
     if (depthFromRoot() < QSearchPrivateTraits::AttackGoldSilverDepthFromRoot)
     {
       moves.clear();
@@ -1290,7 +1279,6 @@ staticValueWithThreat(eval_t ev, int alpha)
       if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
 	goto finish;
     }
-#endif
   }
 finish:
   state.popPass();
