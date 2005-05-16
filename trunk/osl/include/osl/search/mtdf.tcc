@@ -253,7 +253,10 @@ computeBestMoveOfPlayer(int limit)
   // 詰将棋を呼んでみる root では沢山呼んでも問題ない
   if (record_in_table)
   {
-    const int check_limit = (limit < 500) ? 800 : 3800;
+    const int check_limit 
+      = ((limit < 500) 
+	 ? 800 
+	 : ((limit < 700) ? 3800 : 4000));
     const int checkmate_max = checkmate::limitToCheckCount(check_limit);
     const int checkmate_node = record->checkmateNodesLeft(checkmate_max);
     if (checkmate_node > 0)
