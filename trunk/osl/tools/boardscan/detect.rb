@@ -10,7 +10,7 @@ end
 
 pnm = Pgm.create(ARGV[0])
 
-# look for about 600 pixel wide horizontal line
+# look for about 400 pixel wide horizontal line
 
 def is_black(pnm, x, y)
   if 0 <= x && x < pnm.width && 0 <= y && y < pnm.height then
@@ -52,7 +52,7 @@ lines = Array.new()
     end
     end_point = Point.new(x, y)
 
-    if end_point.y - start_point.y > 600 \
+    if end_point.y - start_point.y > 400 \
       && start_point.y != 0 && end_point.y != pnm.height then
       lines.push(Line.new(start_point, end_point))
     end
@@ -68,6 +68,8 @@ if lines.length > 10 then
     b = lines[i]
     if a.end_point == b.end_point then
       lines.delete_at(if a.start_point.y < b.start_point.y then i else i-1 end)
+    elsif a.end_point.y + 20 >= pnm.height then
+      lines.delete_at(i-1)
     else
       i += 1
     end
@@ -95,6 +97,22 @@ if lines.length != 10 then
     break if i >= lines.length
   end
 end
+
+0.upto(lines.length - 2) {|i|
+  a = lines[i]
+  b = lines[i+1]
+  if a.start_point.y >= b.start_point.y + 100 then
+    a.end_point.y = b.end_point.y
+  elsif a.start_point.y + 100 <= b.start_point.y then
+    b.start_point.y = a.start_point.y
+  end
+
+  if a.end_point.y >= b.end_point.y + 100 then
+    a.end_point.y = b.end_point.y
+  elsif a.end_point.y + 100 <= b.end_point.y then
+    b.end_point.y = a.end_point.y
+  end
+}
 
 width = (lines.last.start_point.x - lines[0].start_point.x) * 9 / 10
 new_y = lines[0].start_point.y
