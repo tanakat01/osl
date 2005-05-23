@@ -22,7 +22,6 @@ namespace osl
     protected:
       virtual void readAndProcessCommand()=0;
       virtual void processComputerMove(Move, int seconds)=0;
-      virtual void preComputeNextMove()=0;
     };
   } // namespace game_playing
 } // namespace osl

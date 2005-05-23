@@ -18,22 +18,10 @@ ComputerPlayer::isReasonableMove(const GameState&, Move, int)
   return true;
 }
 
-const osl::Move osl::game_playing::
-ComputerPlayer::opponentBestMove(const GameState&)
-{
-  return Move::INVALID();
-}
-
 void osl::game_playing::
 ComputerPlayer::allowSpeculativeSearch(bool value)
 {
   speculative_search_allowed = value;
-}
-
-bool osl::game_playing::
-ComputerPlayer::stopSearchNow()
-{
-  return true;
 }
 
 /* ------------------------------------------------------------------------- */

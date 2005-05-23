@@ -37,7 +37,6 @@ CuiClient::run()
       int seconds;
       const Move best_move = computeMove(seconds);
       processComputerMove(best_move, seconds);
-      preComputeNextMove();
     }
   }
   catch (EndGame&)

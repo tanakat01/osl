@@ -51,7 +51,7 @@ namespace osl
       /**
        * @param consumed 消費時間を返す
        */
-      virtual const Move computeMove(int& consumed);
+      const Move computeMove(int& consumed);
       int eval(Player turn, Move m);
     protected:
       const Sennichite pushMove(Move, int seconds);
