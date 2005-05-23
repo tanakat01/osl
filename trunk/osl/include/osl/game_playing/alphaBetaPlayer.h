@@ -38,6 +38,7 @@ namespace osl
       bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
     };
 
+#ifdef USE_EACH_PLAYER_PROGRESS_PLAYER
     /**
      * EachPlayerAttackDefense を使うもの
      */
@@ -51,6 +52,7 @@ namespace osl
       const Move searchWithSecondsForThisMove(const GameState&, int seconds);
       bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
     };
+#endif /* USE_EACH_PLAYER_PROGRESS_PLAYER */
   } // namespace game_playing
 } // namespace osl
 

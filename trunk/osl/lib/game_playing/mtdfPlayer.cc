@@ -91,6 +91,7 @@ ProgressMtdfPlayer::isReasonableMove(const GameState& gs,
 
 /* ------------------------------------------------------------------------- */
 
+#ifdef USE_EACH_PLAYER_PROGRESS_PLAYER
 osl::game_playing::
 EachPlayerProgressMtdfPlayer::EachPlayerProgressMtdfPlayer()
 {
@@ -128,7 +129,7 @@ EachPlayerProgressMtdfPlayer::isReasonableMove(const GameState& gs,
   mtdf_t searcher(gs.state(), *checkmate_ptr, *table_ptr, *recorder_ptr);  
   return SearchPlayer::isReasonableMove(searcher, move, pawn_sacrifice);
 }
-
+#endif /* USE_EACH_PLAYER_PROGRESS_PLAYER */
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
