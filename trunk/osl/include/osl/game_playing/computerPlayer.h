@@ -26,14 +26,12 @@ namespace osl
       virtual void pushMove(Move m)=0;
       virtual void popMove()=0;
       /** @return success to stop */
-      virtual bool stopSearchNow();
       virtual bool isReasonableMove(const GameState&,
 				    Move move, int pawn_sacrifice);
       /**
        * @param seconds 残り持ち時間
        */
       virtual const Move selectBestMove(const GameState&, int seconds)=0;
-      virtual const Move opponentBestMove(const GameState&);
 
       /**
        * 相手時間の探索を許可する (GameManager が操作)

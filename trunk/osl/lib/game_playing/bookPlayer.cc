@@ -51,22 +51,6 @@ BookPlayer::selectBestMove(const GameState& state, int seconds)
   return searcher->selectBestMove(state, seconds);
 }
 
-const osl::Move osl::game_playing::
-BookPlayer::opponentBestMove(const GameState& state)
-{
-  if (! book->isOutOfBook())
-    return Move::INVALID();
-  return searcher->opponentBestMove(state);
-}
-
-bool osl::game_playing::
-BookPlayer::stopSearchNow()
-{
-  if (! book->isOutOfBook())
-    return true;
-  return searcher->stopSearchNow();
-}
-
 void osl::game_playing::
 BookPlayer::allowSpeculativeSearch(bool value)
 {

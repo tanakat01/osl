@@ -1,55 +1,20 @@
 /* csaClient.cc
  */
-#include "osl/container/moveStack.h"
 #include "osl/game_playing/csaClient.h"
-#include "osl/game_playing/computerPlayer.h"
 #include "osl/game_playing/gnuShogiClient.h"
 #include "osl/game_playing/gameState.h"
 #include "osl/game_playing/csaLogger.h"
 #include "osl/game_playing/csaStopwatch.h"
-#include "osl/search/timeControl.h"
 #include "osl/record/csa.h"
 #include "osl/record/csaIOError.h"
 #include "osl/sennichite.h"
 
-#include <boost/shared_ptr.hpp>
 #include <iostream>
-#include <time.h>
-#include <unistd.h>
-
-struct osl::game_playing::CsaClient::NextMoveThread {
-public:
-  NextMoveThread(Move& nextMove, volatile bool *thread_finished,
-		 ComputerPlayer& player,
-		 GameState *state, Move predictedMove)
-  : nextMove(nextMove), thread_finished(thread_finished),
-    player(&player), state(state->clone()),
-    predictedMove(predictedMove) 
-  {
-  }
-  void operator() () {
-    *thread_finished = false;
-    state->pushMove(predictedMove);
-    player->pushMove(predictedMove);
-    nextMove = player->selectBestMove(*state, 6000); // FIXME infinity
-    *thread_finished = true;
-  }
-private:
-  Move& nextMove;
-  volatile bool *thread_finished;
-  ComputerPlayer *player;
-  boost::shared_ptr<GameState> state;
-  Move predictedMove;
-};
 
 osl::game_playing::
 CsaClient::CsaClient(ComputerPlayer *black, ComputerPlayer *white,
-		     CsaLogger *l, std::istream& is, std::ostream& os,
-		     bool use_opponent_time)
-  : CuiClient(black, white, l, is, os),
-    opponentBestMove(Move::INVALID()), nextMove(Move::INVALID()),
-    thread_finished(true), useOpponentTime(use_opponent_time)
-{
+		     CsaLogger *l, std::istream& is, std::ostream& os)
+  : CuiClient(black, white, l, is, os) {
   setComputerPlayer(WHITE, true);
 }
 
@@ -67,13 +32,11 @@ CsaClient::readAndProcessCommand()
   const long op_think_time = timer.read();
   if (! is)
   {
-    finishSearchThread();
     throw EndGame();
   }
   
   if (line == "%TORYO")
   {
-    finishSearchThread();
     logger->resign(state->state().getTurn());
     throw EndGame();
   }
@@ -125,12 +88,6 @@ CsaClient::processComputerMove(Move best_move, int my_think_time)
      << std::endl << std::flush;
 
   assert(isComputer(state->state().getTurn()));
-  if (useOpponentTime)
-  {
-    opponentBestMove
-      = player(state->state().getTurn())->opponentBestMove(*state.get());
-  }
-  assert(thread_finished);
 
   const Sennichite result = pushMove(best_move, my_think_time);
   if (! result.isNormal())
@@ -140,81 +97,10 @@ CsaClient::processComputerMove(Move best_move, int my_think_time)
   }
 }
 
-void osl::game_playing::
-CsaClient::preComputeNextMove()
-{
-  nextMove = Move::INVALID();
-  if (!opponentBestMove.isInvalid())
-  {
-    assert(isComputer(alt(state->state().getTurn())));
-    precompute_player.reset(player(alt(state->state().getTurn()))->clone());
-    NextMoveThread nextThread(nextMove, &thread_finished,
-			      *precompute_player,
-			      state.get(), opponentBestMove);
-    nextMoveThread.reset(new boost::thread(nextThread));
-  }
-}
-
-void osl::game_playing::
-CsaClient::finishSearchThread()
-{
-  if (!thread_finished)
-  {
-    assert(precompute_player.get());
-    precompute_player->stopSearchNow();
-    nextMoveThread->join();
-  }
-}
-
 const osl::Move osl::game_playing::
 CsaClient::computeMove(int& consumed)
 {
-  if (state->moveHistory().lastMove() == opponentBestMove)
-  {
-    if (!thread_finished)
-    {
-      assert(!opponentBestMove.isInvalid());
-      time_t start_time = time(0);
-      time_t stop_time = start_time
-	+ search::TimeControl::secondsForThisMove(time_keeper.timeLeft(state->state().getTurn()));
-      while (true)
-      {
-	if (thread_finished)
-	  break;
-
-	time_t now = time(0);
-	if (now >= stop_time)
-	{
-	  finishSearchThread();
-	  break;
-	}
-	timespec rq = { 1, 0 }, rm;
-	nanosleep(&rq, &rm);
-      }
-      consumed = time(0) - start_time;
-      if (consumed == 0)
-	consumed = 1;
-    }
-    else
-      consumed = 1;
-  }
-  finishSearchThread();
-  assert(thread_finished);
-#ifdef DEBUG_SPECULATIVE_EXECUTION
-  std::cerr << opponentBestMove
-	    << " " << state->moveHistory().lastMove()
-	    << " " << nextMove << std::endl;
-#endif
-  if (!opponentBestMove.isInvalid()
-      && opponentBestMove == state->moveHistory().lastMove())
-  {
-#ifdef DEBUG_SPECULATIVE_EXECUTION
-    std::cerr << "MATCHED" << std::endl;
-#endif
-    return nextMove;
-  }
-  else
-    return GameManager::computeMove(consumed);
+  return GameManager::computeMove(consumed);
 }
 
 /* ------------------------------------------------------------------------- */

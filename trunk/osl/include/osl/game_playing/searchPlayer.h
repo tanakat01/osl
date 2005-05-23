@@ -91,7 +91,6 @@ namespace osl
       bool isReasonableMove(Searcher&, Move move, int pawn_sacrifice);
     public:
       virtual const Move searchWithSecondsForThisMove(const GameState&, int)=0;
-      const Move opponentBestMove(const GameState&) const;
       /**
        * state で有力な手をいくつか選ぶ
        */

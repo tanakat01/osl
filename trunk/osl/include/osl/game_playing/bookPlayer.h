@@ -26,8 +26,6 @@ namespace osl
       void pushMove(Move m);
       void popMove();
       const Move selectBestMove(const GameState&, int seconds);
-      const Move opponentBestMove(const GameState&);
-      bool stopSearchNow();
 
       void allowSpeculativeSearch(bool value);
     };
