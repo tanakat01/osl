@@ -14,7 +14,6 @@ NtesukiSimulationSearcher(state_t& state,
 			  path,
 			  PdNtesukiTable& table_black,
 			  PdNtesukiTable& table_white,
-			  check_t& checkmate_searcher,
 			  bool verbose)
   : node_count(0),
     verbose(verbose),
@@ -24,8 +23,7 @@ NtesukiSimulationSearcher(state_t& state,
     gdm(gdm),
     path(path),
     table_black(table_black),
-    table_white(table_white),
-    checkmate_searcher(checkmate_searcher)
+    table_white(table_white)
 {
 }
 

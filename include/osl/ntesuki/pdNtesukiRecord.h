@@ -3,6 +3,7 @@
 #include "osl/ntesuki/pdNtesukiResult.h"
 #include "osl/ntesuki/ntesukiMove.h"
 #include "osl/ntesuki/ntesukiMoveList.h"
+#include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include "osl/ntesuki/ntesukiExceptions.h"
 #include "osl/checkmate/checkAssert.h"
 #include "osl/misc/carray.h"
@@ -81,8 +82,6 @@ namespace osl
       PathEncoding path;
       PdNtesukiRecord();
 
-    public:
-      Position lastTo;
     private:
       CArray<NtesukiMove, SIZE> best_move;
 
@@ -93,7 +92,7 @@ namespace osl
       
       NtesukiMoveList moves;
 
-      PdNtesukiRecord(const Position& last_to, signed short distance,
+      PdNtesukiRecord(signed short distance,
 		      const HashKey& key);
 
       void setPdNtesukiResult(int i, const PdNtesukiResult& r)
@@ -145,6 +144,23 @@ namespace osl
       {
 	return best_move[pass_left];
       }
+
+      NtesukiMove& getBestMove(int pass_left)
+      {
+	return best_move[pass_left];
+      }
+
+      template <osl::Player P> void
+      setUpAttackNode(const NumEffectState& state,
+		      NtesukiAttackMoveGenerator *gam,
+		      int pass_left);
+
+      template <Player P> void
+      setUpDefenseNode(const NumEffectState& state,
+		       NtesukiDefenseMoveGenerator *gdm,
+		       bool under_attack,
+		       const Position& last_to);
+
     };
   }
 }

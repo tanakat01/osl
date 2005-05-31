@@ -60,18 +60,15 @@ namespace osl
 	}
 
 	/**
-	 * @c key と @c last_to に対応する Record を Table から探す.
+	 * @c key に対応する Record を Table から探す.
 	 * もし登録されていなかったら新たに登録する.
 	 * @param key 局面の Hash値
-	 * @param last_to 相手の最後の手の to
 	 * @return 対応する PdNtesukiRecord へのポインタ.
 	 *         (外部から delete 等してはならない)
 	 */
-	PdNtesukiRecord *allocate(const HashKey& key, Position last_to,
+	PdNtesukiRecord *allocate(const HashKey& key,
 				  signed short distance)
 	{
-	  //last_to = Position::STAND();
-
 	  if (numEntry < capacity)
 	  {
 	    RecordList *record_list = &(ntesuki_hash_map::operator[](key));
@@ -86,14 +83,14 @@ namespace osl
 	    }
 
 	    ++numEntry;
-	    record_list->push_front(PdNtesukiRecord(last_to, distance, key));
+	    record_list->push_front(PdNtesukiRecord(distance, key));
 	    PdNtesukiRecord *result = &(record_list->front());
 
 	    return result;
 	  }
 
 	  // サイズを増やさないように探す
-	  PdNtesukiRecord *result = find(key, last_to);
+	  PdNtesukiRecord *result = find(key);
 
 	  if ((result == 0) && (numRecordAfterFull++ == 0) && capacity)
 	  {
@@ -127,7 +124,7 @@ namespace osl
 	 *   そうでなければ内部で確保した場所へのポインタ
 	 *   (間違っても delete しないこと)
 	 */
-	PdNtesukiRecord *find(const HashKey& key, Position)
+	PdNtesukiRecord *find(const HashKey& key)
 	{
 	  ntesuki_hash_map::iterator hit =
 	    ntesuki_hash_map::find(key);
@@ -196,20 +193,20 @@ namespace osl
 	return table->end();
       }
 
-      PdNtesukiRecord *allocate(const HashKey& key, const Position last_to,
+      PdNtesukiRecord *allocate(const HashKey& key,
 				signed short distance)
       {
-	return table->allocate(key, last_to, distance);
+	return table->allocate(key, distance);
       }
 
-      PdNtesukiRecord *find(const HashKey& key, const Position last_to)
+      PdNtesukiRecord *find(const HashKey& key)
       {
-	return table->find(key, last_to);
+	return table->find(key);
       }
 
-      const PdNtesukiRecord *find(const HashKey& key, const Position last_to) const
+      const PdNtesukiRecord *find(const HashKey& key) const
       {
-	return table->find(key, last_to);
+	return table->find(key);
       }
 
       /**

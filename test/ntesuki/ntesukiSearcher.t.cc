@@ -25,9 +25,15 @@ class dfpnNtesukiTest : public CppUnit::TestFixture {
   CPPUNIT_TEST(testRecognizeAttackBack0);
   CPPUNIT_TEST(testRecognizeAttackBack1);
 
+  CPPUNIT_TEST(test1tesukiTest13);
+  CPPUNIT_TEST(test1tesukiTest25);
+  CPPUNIT_TEST(test1tesukiTest29);
+  CPPUNIT_TEST(test1tesukiTest56);
+  CPPUNIT_TEST(test1tesukiTest76);
+  CPPUNIT_TEST(test1tesukiTest94);
+#if 0
   CPPUNIT_TEST(test1tesukiTest01);
   CPPUNIT_TEST(test1tesukiTest22);
-#if 0
   CPPUNIT_TEST(test2tesuki0);
   CPPUNIT_TEST(test2tesuki1);
   CPPUNIT_TEST(test3tesuki0);
@@ -46,6 +52,12 @@ public:
   void testRecognizeAttackBack1();
   void test1tesukiTest01();
   void test1tesukiTest22();
+  void test1tesukiTest13();
+  void test1tesukiTest25();
+  void test1tesukiTest29();
+  void test1tesukiTest56();
+  void test1tesukiTest76();
+  void test1tesukiTest94();
   void test3tesuki0();
   void test3tesuki1();
 };
@@ -54,7 +66,8 @@ CPPUNIT_TEST_SUITE_REGISTRATION(dfpnNtesukiTest);
 using namespace osl;
 using namespace osl::ntesuki;
 extern bool isShortTest;
-const size_t limit = 4000000;
+const size_t TABLE_LIMIT = 1000000;
+const size_t READ_LIMIT = 2000000;
 
 typedef  GetMultipleAttackMoves more_attack_t;
 typedef  NtesukiDefenseMoveGenerator no_defense_t;
@@ -83,7 +96,7 @@ void dfpnNtesukiTest::test0tesuki0()
   boost::scoped_ptr<osl::ntesuki::NtesukiDefenseMoveGenerator>
     gdm(new no_defense_t());
   NumEffectState nState(state);
-  NtesukiSearcher searcher(nState, gam.get(), gdm.get(), limit, &stop_flag, !isShortTest);
+  NtesukiSearcher searcher(nState, gam.get(), gdm.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn());
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
@@ -109,7 +122,7 @@ void dfpnNtesukiTest::test1tesuki0()
     gam(new attack_t());
   boost::scoped_ptr<osl::ntesuki::NtesukiDefenseMoveGenerator>
     gdm(new no_defense_t());
-  NtesukiSearcher searcher(nState, gam.get(), gdm.get(),  limit, &stop_flag, !isShortTest);
+  NtesukiSearcher searcher(nState, gam.get(), gdm.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn());
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
@@ -135,7 +148,7 @@ void dfpnNtesukiTest::test2tesuki0()
   boost::scoped_ptr<osl::ntesuki::NtesukiDefenseMoveGenerator>
     gdm(new no_defense_t());
   NumEffectState nState(state);
-  NtesukiSearcher searcher(nState, gam.get(), gdm.get(),  limit, &stop_flag, !isShortTest);
+  NtesukiSearcher searcher(nState, gam.get(), gdm.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn());
   CPPUNIT_ASSERT_EQUAL(2, ntesuki_num);
@@ -160,7 +173,7 @@ void dfpnNtesukiTest::test0tesuki1()
   boost::scoped_ptr<osl::ntesuki::NtesukiDefenseMoveGenerator>
     gdm(new no_defense_t());
   NumEffectState nState(state);
-  NtesukiSearcher searcher(nState, gam.get(), gdm.get(),  limit, &stop_flag,!isShortTest);
+  NtesukiSearcher searcher(nState, gam.get(), gdm.get(), TABLE_LIMIT, &stop_flag,!isShortTest);
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn());
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
@@ -185,7 +198,7 @@ void dfpnNtesukiTest::test1tesuki1()
   boost::scoped_ptr<osl::ntesuki::NtesukiDefenseMoveGenerator>
     gdm(new no_defense_t());
   NumEffectState nState(state);
-  NtesukiSearcher searcher(nState, gam.get(), gdm.get(),  limit, &stop_flag, !isShortTest);
+  NtesukiSearcher searcher(nState, gam.get(), gdm.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn());
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
@@ -211,7 +224,7 @@ void dfpnNtesukiTest::test2tesuki1()
   boost::scoped_ptr<osl::ntesuki::NtesukiDefenseMoveGenerator>
     gdm(new no_defense_t());
   NumEffectState nState(state);
-  NtesukiSearcher searcher(nState, gam.get(), gdm.get(),  limit, &stop_flag, !isShortTest);
+  NtesukiSearcher searcher(nState, gam.get(), gdm.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn());
   CPPUNIT_ASSERT_EQUAL(2, ntesuki_num);
@@ -237,7 +250,7 @@ void dfpnNtesukiTest::testRecognizeAttackBack0()
   boost::scoped_ptr<osl::ntesuki::NtesukiDefenseMoveGenerator>
     gdm(new no_defense_t());
   NumEffectState nState(state);
-  NtesukiSearcher searcher(nState, gam.get(), gdm.get(),  limit, &stop_flag, !isShortTest);
+  NtesukiSearcher searcher(nState, gam.get(), gdm.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn());
   CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
@@ -256,7 +269,7 @@ void dfpnNtesukiTest::testRecognizeAttackBack1()
     gam(new attack_t());
   boost::scoped_ptr<osl::ntesuki::NtesukiDefenseMoveGenerator>
     gdm(new defense_t());
-  NtesukiSearcher searcher(nState, gam.get(), gdm.get(),  limit, &stop_flag, !isShortTest);
+  NtesukiSearcher searcher(nState, gam.get(), gdm.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
 
   try
   {
@@ -267,7 +280,7 @@ void dfpnNtesukiTest::testRecognizeAttackBack1()
   {
   }
   const PdNtesukiTable& table = searcher.getTableSlow(BLACK);
-  const PdNtesukiRecord *record = table.find(key, Position(6, 2));
+  const PdNtesukiRecord *record = table.find(key);
   if (record)
   {
     CPPUNIT_ASSERT(!record->getPdNtesukiResult(1).isCheckmateSuccess());
@@ -291,8 +304,8 @@ test1tesukiTest01()
     gdm(new defense_t());
   NumEffectState nState(state);
 
-  NtesukiSearcher searcher(nState, gam.get(), gdm.get(),  limit, &stop_flag, !isShortTest);
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), 4000000);
+  NtesukiSearcher searcher(nState, gam.get(), gdm.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
+  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
 
@@ -309,10 +322,119 @@ test1tesukiTest22()
     gdm(new defense_t());
   NumEffectState nState(state);
 
-  NtesukiSearcher searcher(nState, gam.get(), gdm.get(),  limit, &stop_flag, !isShortTest);
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), 4000000);
+  NtesukiSearcher searcher(nState, gam.get(), gdm.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
+  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
+
+void dfpnNtesukiTest::
+test1tesukiTest13()
+{
+  if (isShortTest) return;
+  CsaFile file(OSL_DATADIR "grimbergen_testset/test13.csa");
+  SimpleState state = file.getInitialState ();
+  const osl::vector<Move> moves=file.getRecord().getMoves();
+  boost::scoped_ptr<osl::ntesuki::NtesukiAttackMoveGenerator>
+    gam(new attack_t());
+  boost::scoped_ptr<osl::ntesuki::NtesukiDefenseMoveGenerator>
+    gdm(new defense_t());
+  NumEffectState nState(state);
+
+  NtesukiSearcher searcher(nState, gam.get(), gdm.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
+  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
+}
+
+void dfpnNtesukiTest::
+test1tesukiTest25()
+{
+  if (isShortTest) return;
+  CsaFile file(OSL_DATADIR "grimbergen_testset/test25.csa");
+  SimpleState state = file.getInitialState ();
+  const osl::vector<Move> moves=file.getRecord().getMoves();
+  boost::scoped_ptr<osl::ntesuki::NtesukiAttackMoveGenerator>
+    gam(new attack_t());
+  boost::scoped_ptr<osl::ntesuki::NtesukiDefenseMoveGenerator>
+    gdm(new defense_t());
+  NumEffectState nState(state);
+
+  NtesukiSearcher searcher(nState, gam.get(), gdm.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
+  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
+}
+
+void dfpnNtesukiTest::
+test1tesukiTest29()
+{
+  if (isShortTest) return;
+  CsaFile file(OSL_DATADIR "grimbergen_testset/test29.csa");
+  SimpleState state = file.getInitialState ();
+  const osl::vector<Move> moves=file.getRecord().getMoves();
+  boost::scoped_ptr<osl::ntesuki::NtesukiAttackMoveGenerator>
+    gam(new attack_t());
+  boost::scoped_ptr<osl::ntesuki::NtesukiDefenseMoveGenerator>
+    gdm(new defense_t());
+  NumEffectState nState(state);
+
+  NtesukiSearcher searcher(nState, gam.get(), gdm.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
+  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
+}
+
+void dfpnNtesukiTest::
+test1tesukiTest56()
+{
+  if (isShortTest) return;
+  CsaFile file(OSL_DATADIR "grimbergen_testset/test56.csa");
+  SimpleState state = file.getInitialState ();
+  const osl::vector<Move> moves=file.getRecord().getMoves();
+  boost::scoped_ptr<osl::ntesuki::NtesukiAttackMoveGenerator>
+    gam(new attack_t());
+  boost::scoped_ptr<osl::ntesuki::NtesukiDefenseMoveGenerator>
+    gdm(new defense_t());
+  NumEffectState nState(state);
+
+  NtesukiSearcher searcher(nState, gam.get(), gdm.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
+  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
+}
+
+void dfpnNtesukiTest::
+test1tesukiTest76()
+{
+  if (isShortTest) return;
+  CsaFile file(OSL_DATADIR "grimbergen_testset/test76.csa");
+  SimpleState state = file.getInitialState ();
+  const osl::vector<Move> moves=file.getRecord().getMoves();
+  boost::scoped_ptr<osl::ntesuki::NtesukiAttackMoveGenerator>
+    gam(new attack_t());
+  boost::scoped_ptr<osl::ntesuki::NtesukiDefenseMoveGenerator>
+    gdm(new defense_t());
+  NumEffectState nState(state);
+
+  NtesukiSearcher searcher(nState, gam.get(), gdm.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
+  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
+}
+
+void dfpnNtesukiTest::
+test1tesukiTest94()
+{
+  if (isShortTest) return;
+  CsaFile file(OSL_DATADIR "grimbergen_testset/test94.csa");
+  SimpleState state = file.getInitialState ();
+  const osl::vector<Move> moves=file.getRecord().getMoves();
+  boost::scoped_ptr<osl::ntesuki::NtesukiAttackMoveGenerator>
+    gam(new attack_t());
+  boost::scoped_ptr<osl::ntesuki::NtesukiDefenseMoveGenerator>
+    gdm(new defense_t());
+  NumEffectState nState(state);
+
+  NtesukiSearcher searcher(nState, gam.get(), gdm.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
+  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
+}
+
 
 void dfpnNtesukiTest::test3tesuki0()
 {
@@ -334,9 +456,9 @@ void dfpnNtesukiTest::test3tesuki0()
   boost::scoped_ptr<osl::ntesuki::NtesukiDefenseMoveGenerator>
     gdm(new defense_t());
   NumEffectState nState(state);
-  NtesukiSearcher searcher(nState, gam.get(), gdm.get(),  limit, &stop_flag, !isShortTest);
+  NtesukiSearcher searcher(nState, gam.get(), gdm.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), 4000000);
+  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(3, ntesuki_num);
 }
 
@@ -358,7 +480,7 @@ void dfpnNtesukiTest::test3tesuki1()
   boost::scoped_ptr<osl::ntesuki::NtesukiDefenseMoveGenerator>
     gdm(new defense_t());
   NumEffectState nState(state);
-  NtesukiSearcher searcher(nState, gam.get(), gdm.get(),  limit, &stop_flag, !isShortTest);
+  NtesukiSearcher searcher(nState, gam.get(), gdm.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
 
   const int ntesuki_num =
     searcher.searchSlow(nState.getTurn());
