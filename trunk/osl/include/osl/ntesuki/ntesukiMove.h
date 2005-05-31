@@ -23,7 +23,25 @@ namespace osl
 	NONE = 0,
 	CHECK_FLAG = 1,			/** If this move is a check move. */
 	PAWN_DROP_CHECKMATE_FLAG = 2,	/** If this move is a pawn drop checkmate foul. */
+	ATTACK_BACK_FLAG = 4,		/** If this move is an attack back. */
+	//8, 16, 32, 64, 128 not used
+	IS_SUCCESS_SHIFT = 16,		/** This move leads to checkmate success. */
+	IS_SUCCESS_BASE = 1 << IS_SUCCESS_SHIFT,
+	IS_SUCCESS_MASK = 0xff * IS_SUCCESS_BASE,
+	IS_FAIL_SHIFT = 24,		/** This move leads to checkmate fail. */
+	IS_FAIL_BASE = 1 << IS_FAIL_SHIFT,
+	IS_FAIL_MASK = 0xff * IS_FAIL_BASE,
       };
+
+      int is_success_flag(int pass_left) const
+      {
+	return 1 << (IS_SUCCESS_SHIFT + pass_left);
+      }
+
+      int is_fail_flag(int pass_left) const
+      {
+	return 1 << (IS_FAIL_SHIFT + pass_left);
+      }
 
       PdNtesukiRecord *record;
       osl::Move move;
@@ -32,11 +50,12 @@ namespace osl
       
     public:
       NtesukiMove() : record(NULL), move(Move::INVALID()), flags(0) {};
-      NtesukiMove(osl::Move m, Flags f) : move(m), flags(f), h_proof(1), h_disproof(1) {};
-      NtesukiMove(osl::Move m) : move(m), flags(0), h_proof(1), h_disproof(1) {};
+      NtesukiMove(osl::Move m) : record(NULL), move(m), flags(0), h_proof(1), h_disproof(1) {};
+      NtesukiMove(osl::Move m, Flags f) : record(NULL), move(m), flags(f), h_proof(1), h_disproof(1) {};
 
-      /* static meathods */
+      /* static methods */
       static NtesukiMove INVALID() { return NtesukiMove(Move::INVALID()); }
+      static NtesukiMove ATTACK_BACK() { return NtesukiMove(Move::INVALID(), ATTACK_BACK_FLAG); }
 
       /* about the state of the node */
       void setCheck()
@@ -50,6 +69,30 @@ namespace osl
 	return 	(flags & CHECK_FLAG) == CHECK_FLAG;
       }
 
+      void setCheckmateSuccess(int pass_left)
+      {
+	ntesuki_assert(!(flags & is_success_flag(pass_left)));
+	ntesuki_assert(!(flags & is_fail_flag(pass_left)));
+	flags |= is_success_flag(pass_left);
+      };
+
+      bool isCheckmateSuccess(int pass_left) const
+      {
+	return 	(flags & is_success_flag(pass_left)) == is_success_flag(pass_left);
+      }
+
+      void setCheckmateFail(int pass_left)
+      {
+	ntesuki_assert(!(flags & is_fail_flag(pass_left)));
+	ntesuki_assert(!(flags & is_success_flag(pass_left)));
+	flags |= is_fail_flag(pass_left);
+      };
+
+      bool isCheckmateFail(int pass_left) const
+      {
+	return 	(flags & is_fail_flag(pass_left)) == is_fail_flag(pass_left);
+      }
+
       void setPawnDropCheckmate()
       {
 	ntesuki_assert(!(flags & PAWN_DROP_CHECKMATE_FLAG));
@@ -59,6 +102,11 @@ namespace osl
       bool isPawnDropCheckmate() const
       {
 	return 	(flags & PAWN_DROP_CHECKMATE_FLAG) == PAWN_DROP_CHECKMATE_FLAG;
+      }
+
+      bool isAttackBack() const
+      {
+	return 	(flags & ATTACK_BACK_FLAG) == ATTACK_BACK_FLAG;
       }
 
       void setHEstimates(unsigned short p, unsigned short d)
@@ -82,6 +130,11 @@ namespace osl
       }
 
       PdNtesukiRecord *getRecord()
+      {
+	return record;
+      }
+
+      const PdNtesukiRecord *getRecord() const
       {
 	return record;
       }

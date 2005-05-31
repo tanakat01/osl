@@ -54,7 +54,7 @@ print_node(const HashKey& hash_key,
   }
   printed_nodes.insert(hash_pos(hash_key, last_move.to()));
 
-  const PdNtesukiRecord *record = table.find(hash_key, last_move.to());
+  const PdNtesukiRecord *record = table.find(hash_key);
   assert(record);
   assert(record->getPdNtesukiResult(cur_ntesuki).isCheckmateSuccess() || verbose);
 
@@ -84,7 +84,7 @@ attack (int min_ntesuki,
   assert(key.isPlayerOfTurn(table.attacker));
   assert(cur_ntesuki >= 0); 
   if (check_update_visited(key, last_move)) return;
-  const PdNtesukiRecord *record = table.find(key, last_move.to());
+  const PdNtesukiRecord *record = table.find(key);
   assert(record);
   assert(record->getPdNtesukiResult(cur_ntesuki).isCheckmateSuccess() || verbose);
 
@@ -100,7 +100,7 @@ attack (int min_ntesuki,
     const HashKey child_key =
       key.newHashWithMove(best_move.getMove());
     const PdNtesukiRecord *record_child =
-      table.find(child_key, best_move.to());
+      table.find(child_key);
 
     if (!record_child)
     {
@@ -151,7 +151,7 @@ defense(int min_ntesuki,
 
   if (check_update_visited(key, last_move)) return;
 
-  const PdNtesukiRecord *record = table.find(key, last_move.to());
+  const PdNtesukiRecord *record = table.find(key);
   assert(record);
   assert(record->getPdNtesukiResult(cur_ntesuki).isCheckmateSuccess() || verbose);
 
@@ -180,7 +180,7 @@ defense(int min_ntesuki,
     const Player turn = key.turn();
     const HashKey pass_key = key.newHashWithMove(Move::PASS(turn));
     const PdNtesukiRecord *record_pass =
-      table.find(pass_key, Position::STAND());
+      table.find(pass_key);
 
     /* POSSIBLE_BUG a invalid stat was generated?
      *  If the state after pass exists and is not a checkmate success,
@@ -225,7 +225,7 @@ defense(int min_ntesuki,
     }
 
     const PdNtesukiRecord *record_child =
-      table.find(key_child, moves[i].to());
+      table.find(key_child);
     if (!record_child) continue;
 
     if (record_child->getPdNtesukiResult(cur_ntesuki).isCheckmateSuccess()
@@ -248,7 +248,7 @@ dump(int min_ntesuki, int depth,
      const HashKey key, bool start_from_attack)
 {
   os << "\n";
-  const PdNtesukiRecord *record = table.find(key, Position::STAND());
+  const PdNtesukiRecord *record = table.find(key);
   unsigned int cur_ntesuki;
   for (cur_ntesuki = 0;
        cur_ntesuki <  PdNtesukiRecord::SIZE;

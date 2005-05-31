@@ -7,9 +7,6 @@
 #include "osl/ntesuki/pdNtesukiRecord.h"
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 
-#include "osl/checkmate/dualCheckmateSearcher.h"
-#include "osl/checkmate/dominanceTable.h"
-
 #include "osl/ntesuki/ntesukiExceptions.h"
 #include "osl/container/moveVector.h"
 #include "osl/ntesuki/ntesukiSimulationSearcher.h"
@@ -57,7 +54,6 @@ namespace osl
       PathEncoding path;
       PdNtesukiResult result;
 
-      DualCheckmateSearcher<DominanceTable> checkmate_searcher;
       PdNtesukiTable table_black, table_white;
       NtesukiSimulationSearcher simulator;
       
@@ -95,15 +91,6 @@ namespace osl
       PdNtesukiTable& getTable();
 
       /**
-       * 初めて訪ずれた攻撃側のノードの設定
-       * @param record 設定をすべきノード
-       */
-      template <Player P>
-      void setUpAttackNode(PdNtesukiRecord *record,
-			   const HashKey& key,
-			   int pass_left);
-
-      /**
        * 攻撃側の処理
        */
       template <Player P>
@@ -111,20 +98,6 @@ namespace osl
 		  unsigned int proofLimit, unsigned int disproofLimit,
 		  const int pass_left, unsigned short distance,
 		  int non_checkmove_count);
-
-      /**
-       * 初めて訪ずれた防御側のノードの設定
-       * @param record 設定をすべきノード
-       */
-      template <Player P>
-      void setUpDefenseNode(PdNtesukiRecord *record,
-			    const Position& last_to);
-
-      template <Player P>
-      bool hasAttackBack (int pass_left,
-			  const HashKey& key,
-			  PdNtesukiRecord* record,
-			  int node_limit);
 
       /**
        * 防御に関する計算
@@ -154,11 +127,6 @@ namespace osl
       PdNtesukiTable& getTableSlow(Player P);
       int getNodeCount() const { return node_count; }
 
-      DualCheckmateSearcher<DominanceTable>&
-      getCheckmater()
-      {
-	return checkmate_searcher;
-      }
     };
   } //ntesuki
 } //osl
