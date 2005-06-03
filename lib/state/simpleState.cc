@@ -543,6 +543,51 @@ void osl::SimpleState::doCaptureMove(Position from, Position to, Piece target,in
   }
 }
 
+/**
+ * from で表現されたPieceをnew_ownerの持駒にした局面を作る.
+ */
+const osl::SimpleState 
+osl::SimpleState::emulateCapture(Piece from, Player new_owner) const {
+  osl::SimpleState newState;
+  for(int i=0;i<40;i++){
+    Piece p=getPieceOf(i);
+    if(p==from){
+      newState.setPiece(new_owner,Position::STAND(),unpromote(p.ptype()));
+    }
+    else{
+      newState.setPiece(p.owner(),p.position(),p.ptype());
+    }
+  }
+  return newState;
+}
+
+/**
+ * from からto に ptypeの持駒を一枚渡した局面を作る.
+ */
+const osl::SimpleState 
+osl::SimpleState::emulateHandPiece(Player from, Player to, Ptype ptype) const {
+  assert(hasPieceOnStand(from, ptype));
+  assert(from==alt(to));
+  osl::SimpleState newState;
+  bool done=false;
+  for(int i=0;i<40;i++){
+    Piece p=getPieceOf(i);
+    if(!done &&
+       p.owner()==from &&
+       !p.isOnBoard() &&
+       p.ptype()==ptype){
+      newState.setPiece(to,Position::STAND(),ptype);
+      done=true;
+    }
+    else{
+      newState.setPiece(p.owner(),p.position(),p.ptype());
+    }
+  }
+  assert(done);
+  return newState;
+}
+
+
 bool osl::state::operator==(const SimpleState& st1,const SimpleState& st2)
 {
   assert(st1.isConsistent(false));
