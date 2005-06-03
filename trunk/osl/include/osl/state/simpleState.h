@@ -341,10 +341,10 @@ namespace osl
 	  ;
 	if (p.isOnBoardByOwner<PlayerTraits<P>::opponent>() 
 	    && Ptype_Table.getEffect(p.ptypeO(),pos,kingPosition).hasEffect())
-	{
-	  if (setPieceP) attackPiece=p;
-	  return true;
-	}
+	  {
+	    if (setPieceP) attackPiece=p;
+	    return true;
+	  }
 	return false;
       }
 
@@ -380,12 +380,12 @@ namespace osl
 	const int first = PtypeTraits<T>::indexMin;
 	const int last  = PtypeTraits<T>::indexLimit;
 	for (int num=first; num<last; ++num)
-	{
-	  Piece p=getPieceOf(num);
-	  if (p.isOnBoardByOwner<P>()) {
-	    func(p);
+	  {
+	    Piece p=getPieceOf(num);
+	    if (p.isOnBoardByOwner<P>()) {
+	      func(p);
+	    }
 	  }
-	}
       }
       /**
        *
@@ -562,6 +562,15 @@ namespace osl
       void doSimpleMove(Position from, Position to, int promoteMask);
       void doDropMove(Position to,Ptype ptype);
       void doCaptureMove(Position from, Position to, Piece target,int promoteMask);
+      /**
+       * from で表現されたPieceをnew_ownerの持駒にした局面を作る.
+       */
+      const SimpleState emulateCapture(Piece from, Player new_owner) const;
+
+      /**
+       * from からto に ptypeの持駒を一枚渡した局面を作る.
+       */
+      const SimpleState emulateHandPiece(Player from, Player to, Ptype ptype) const;
     };  
   } // namespace state
   using state::SimpleState;
