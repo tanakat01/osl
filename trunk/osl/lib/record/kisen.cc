@@ -48,20 +48,24 @@ namespace record
       assert(1<=c0&&c0<=0x51);
       Position to=convertPosition(c0);
       Ptype ptype=PTYPE_EMPTY;
+      int piece_on_stand = c1;
       const Ptype ptypes[]={ROOK,BISHOP,GOLD,SILVER,KNIGHT,LANCE,PAWN};
       for(size_t i=0;i<sizeof(ptypes)/sizeof(Ptype);i++){
 	int count=state.countPiecesOnStand(state.getTurn(),ptypes[i]);
 	if(count>0){
-	  if(c1>0x64){
-	    c1-=count;
-	    if(c1<=0x64) ptype=ptypes[i];
+	  if(piece_on_stand>0x64){
+	    piece_on_stand-=count;
+	    if(piece_on_stand<=0x64) ptype=ptypes[i];
 	  }
 	}
       }
-      assert(ptype!=PTYPE_EMPTY);
+      assert(ptype!=PTYPE_EMPTY ||
+	     (std::cerr << state << to << " " << c1
+	      << " " << piece_on_stand << std::endl, false));
       move=Move(to,ptype,state.getTurn());
     }
-    assert(state.isValidMove(move,true));
+    assert(state.isValidMove(move,true) ||
+	   (std::cerr << state << move << std::endl, false));
     return move;
   }
 
