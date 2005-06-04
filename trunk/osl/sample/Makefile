@@ -58,6 +58,7 @@ DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc \
 	printPtypeO.cc
 OPENING_SRCS = convert.cc showOpening.cc opening-validator.cc
 CATEGORY_SRCS = generatorstat.cc make_move.cc 
+RECORD_SRCS = check-kisen.cc
 SRCS = 	checkstat.cc random_play.cc legal_moves.cc \
 	showRecord.cc showOpening.cc convent.cc show_repetition.cc \
 	progress/show-state.cc \
@@ -67,7 +68,8 @@ SRCS = 	checkstat.cc random_play.cc legal_moves.cc \
 	$(patsubst %.cc,eval/%.cc,$(EVAL_SRCS)) \
 	$(patsubst %.cc,eval/ppair/%.cc,$(PPAIR_SRCS)) \
 	$(patsubst %.cc,debug/%.cc,$(DEBUG_SRCS)) \
-	$(patsubst %.cc,opening/%.cc,$(OPENING_SRCS))
+	$(patsubst %.cc,opening/%.cc,$(OPENING_SRCS)) \
+	$(patsubst %.cc,record/%.cc,$(RECORD_SRCS))
 
 
 PROGRAMS = $(SRCS:.cc=) 
