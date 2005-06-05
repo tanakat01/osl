@@ -84,8 +84,6 @@ namespace record
   {
     assert(index<size());
     vector<Move> moves;
-    if (index == 172518) 	// 不良データ
-	return moves;
     //    std::cerr << "Game[" << index << "]" << std::endl;
     ifs.seekg(index*512,std::ios::beg);
     CArray<unsigned char, 512> cbuf;
@@ -121,8 +119,6 @@ namespace record
   {
     assert(index<size());
     vector<Move> moves;
-    if (index == 172518) 	// 不良データ
-	return std::string("");
     ifs.seekg(index*256,std::ios::beg);
     CArray<unsigned char, 256> cbuf;
     ifs.read(reinterpret_cast<char *>(&cbuf[0]),256);
@@ -137,8 +133,6 @@ namespace record
   {
     assert(index<size());
     vector<Move> moves;
-    if (index == 172518) 	// 不良データ
-      return 0;
     ifs.seekg(index*256,std::ios::beg);
     CArray<unsigned char, 256> cbuf;
     ifs.read(reinterpret_cast<char *>(&cbuf[0]),256);
@@ -150,8 +144,6 @@ namespace record
   {
     assert(index<size());
     vector<Move> moves;
-    if (index == 172518) 	// 不良データ
-	return std::string("");
     ifs.seekg(index*256,std::ios::beg);
     CArray<unsigned char, 256> cbuf;
     ifs.read(reinterpret_cast<char *>(&cbuf[0]),256);
@@ -185,8 +177,6 @@ namespace record
 			       vector<Move>& moves, vector<int>& times)
   {
     assert(index<size());
-    if (index == 172518) 	// 不良データ
-	return;
     //    std::cerr << "Game[" << index << "]" << std::endl;
     ifs.seekg(index*2048,std::ios::beg);
     CArray<unsigned char, 2048> cbuf;
