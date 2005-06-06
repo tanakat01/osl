@@ -94,10 +94,19 @@ computeBestMove(int limit, const RealTime& timer)
     this->timer = RealTime(6000); // INFTY
   }
   Move best_move;
-  if (memory_tester.state().getTurn()==BLACK)
-    best_move = computeBestMoveOfPlayer<BLACK>(limit);
-  else
-    best_move = computeBestMoveOfPlayer<WHITE>(limit);
+  try
+  {
+    if (memory_tester.state().getTurn()==BLACK)
+      best_move = computeBestMoveOfPlayer<BLACK>(limit);
+    else
+      best_move = computeBestMoveOfPlayer<WHITE>(limit);
+  }
+  catch(...)
+  {
+    if (! timer.isNegative())
+      memory_tester.resetTimeOut();
+    throw;
+  }
   if (! timer.isNegative())
     memory_tester.resetTimeOut();
   return best_move;
