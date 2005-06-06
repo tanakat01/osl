@@ -434,9 +434,12 @@ examine_moves:
     goto examine_moves;
   }
 
-  record->setProofPieces(ProofPieces::defense(record->moves, *state,
-					      record->stand(P)));
-  record->propagateCheckmate<P>(record->bestResultInSolved);
+  if (! record->proofDisproof().isCheckmateSuccess())
+  {
+    record->setProofPieces(ProofPieces::defense(record->moves, *state,
+						record->stand(P)));
+    record->propagateCheckmate<P>(record->bestResultInSolved);
+  }
   check_assert(record->proofDisproof().isCheckmateSuccess());
   check_assert(record->isConsistent());
   return;
