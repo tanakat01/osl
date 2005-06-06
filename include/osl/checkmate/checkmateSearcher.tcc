@@ -461,6 +461,7 @@ setUpDefenseNode(CheckHashRecord *record)
   CheckMoveGenerator<P>::generateEscape(*state, record->moves, 
 					record->parent->bestMove->move);
   if (record->moves.empty()) { // 逃げる手がない
+    assert(! record->proofDisproof().isFinal());
     record->setProofPieces(ProofPieces::leaf(*state, P, record->stand(P)));
     record->propagateCheckmate<P>(ProofDisproof::NoEscape());
     check_assert(record->isConsistent());
@@ -621,9 +622,13 @@ defense(unsigned int proof_limit, unsigned int disproof_limit,
       {
 	CheckmateRecorder::setLeaveReason("no unsolved moves");
 	check_assert(record->bestResultInSolved.proof() == 0);
-	record->setProofPieces(ProofPieces::defense(record->moves, *state,
-						    record->stand(P)));
-	record->propagateCheckmate<P>(record->bestResultInSolved);
+	if (! record->proofDisproof().isCheckmateSuccess())
+	{
+	  assert(! record->proofDisproof().isFinal());
+	  record->setProofPieces(ProofPieces::defense(record->moves, *state,
+						      record->stand(P)));
+	  record->propagateCheckmate<P>(record->bestResultInSolved);
+	}
 	return;
       }
       continue;
