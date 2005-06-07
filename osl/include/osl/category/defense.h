@@ -19,21 +19,22 @@ namespace osl
       static const char *getName() { return "AddSupport"; }
       struct Test;
       static std::pair<bool,size_t> 
-      getIndexIf(const CategoryEnv& env, Move move, int pieceValue);
+      getIndexIf(const CategoryEnv& env, Move move, int piece_value);
       template <Player P>
       static std::pair<bool,size_t> 
-      getIndexIfByPlayer(const CategoryEnv& env, Move move, int pieceValue);
+      getIndexIfByPlayer(const CategoryEnv& env, Move move, int piece_value);
     };
 
     /**
      * 空白などに利きをつけて守る手
      */
-    struct AddEffectToLastEffect : public StandardProbabilityCategory
+    struct AddEffectToLastEffect : public TableProbabilityCategory
     {
-      static Interpolator<PieceValueTable> probTable;
+      static Interpolator<PtypePtypeProbTable> probTable;
       static const char *getName() { return "AddEffectToLastEffect"; }
       struct CheckEffect;
-      static bool isInCategory(const CategoryEnv& env, Move move);
+      static std::pair<bool,size_t> 
+      getIndexIf(const CategoryEnv& env, Move move, int piece_value);
     };
 
     /**

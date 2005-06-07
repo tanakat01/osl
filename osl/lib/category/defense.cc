@@ -14,7 +14,7 @@ namespace osl
   {
 DEF_CATEGORY_TABLE_IP(PtypePtypeProbTable, AddSupport);
 DEF_CATEGORY_TABLE_IP(PieceValueTable, AntiPromotion);
-DEF_CATEGORY_TABLE_IP(PieceValueTable, AddEffectToLastEffect);
+DEF_CATEGORY_TABLE_IP(PtypePtypeProbTable, AddEffectToLastEffect);
   }
 }
 
@@ -22,12 +22,13 @@ struct osl::category::AddSupport::Test
 {
   const CategoryEnv::effect_state_t *state;
   Player turn;
+  Position except_for;
 
   Piece result;
   bool supported;
   int value;
-  Test(const CategoryEnv::effect_state_t *s, Player t)
-    : state(s), turn(t),
+  Test(const CategoryEnv::effect_state_t *s, Player t, Position e)
+    : state(s), turn(t), except_for(e),
       result(Piece::EMPTY()), supported(1), value(0)
   {
   }
@@ -36,6 +37,9 @@ struct osl::category::AddSupport::Test
    */
   void operator()(Position pos)
   {
+    if (pos == except_for)
+      return;
+    
     const Piece target = state->getPieceAt(pos);
     assert(target.isPiece());
     if ((target.owner() == turn)
@@ -70,11 +74,11 @@ struct osl::category::AddSupport::Test
  * fixme: open attack による守りもなんとかしないと
  */
 std::pair<bool,size_t> osl::category::
-AddSupport::getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
+AddSupport::getIndexIf(const CategoryEnv& env, Move move, int piece_value)
 {
   const Player turn = move.player();
   assert(env.state->getTurn() == turn);
-  Test selector(env.state, turn);
+  Test selector(env.state, turn, move.from());
   EffectUtil::forEachEffectPieceOfMove(*env.state, move, selector);
   if (! selector.result.isPiece())
     return std::make_pair(false,0u);
@@ -84,7 +88,7 @@ AddSupport::getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
 				selector.result.position());
   const size_t index
     = probTable.getIndex(selector.result.ptype(), selector.supported, 
-			 attacker.ptype(), pieceValue);
+			 attacker.ptype(), piece_value);
   return std::make_pair(true, index);
 }
 
@@ -109,19 +113,25 @@ struct osl::category::AddEffectToLastEffect::CheckEffect
       *result = true;
   }
 };
-bool osl::category::AddEffectToLastEffect::
-isInCategory(const CategoryEnv& env, Move move)
+std::pair<bool,size_t> 
+osl::category::AddEffectToLastEffect::
+getIndexIf(const CategoryEnv& env, Move move, int piece_value)
 {
   const Move last_move=env.history->lastMove();
   if (! last_move.isNormal()) 
-    return false;
-  const Position lastTo = last_move.to();
-  if (lastTo==move.to())
-    return false;		// TakeBack は除く
+    return std::make_pair(false,0u);
+  const Position last_to = last_move.to();
+  if (last_to==move.to())
+    return std::make_pair(false,0u); // TakeBack は除く
   bool result = false;
   CheckEffect action(&result, *env.state, move);
-  env.state->forEachEffectOfPiece(env.state->getPieceOnBoard(lastTo), action);
-  return result;
+  env.state->forEachEffectOfPiece(env.state->getPieceOnBoard(last_to), action);
+  if (! result)
+    return std::make_pair(false,0u);
+  const size_t index = 
+    probTable.getIndex(last_move.ptype(), /*any use?*/true, 
+		       move.ptype(), piece_value);
+  return std::make_pair(true, index);
 }
 
 struct osl::category::AntiPromotion::Test
