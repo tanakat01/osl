@@ -8,24 +8,28 @@
 #include <algorithm>
 #include <iostream>
 
-using namespace osl;
-using namespace osl::category;
+namespace osl
+{
+  namespace category
+  {
+    class CheckTest : public CppUnit::TestFixture 
+    {
+      CPPUNIT_TEST_SUITE(CheckTest);
+      CPPUNIT_TEST(testCount);
+      CPPUNIT_TEST_SUITE_END();
+      SimpleState state;
+    public:
+      void setUp();
+      void testCount();
+    };
+  }
+}
+
 extern bool isShortTest;
 
-class CheckTest : public CppUnit::TestFixture 
-{
-  CPPUNIT_TEST_SUITE(CheckTest);
-  CPPUNIT_TEST(testCount);
-  CPPUNIT_TEST_SUITE_END();
-  SimpleState state;
-public:
-  void setUp();
-  void testCount();
-};
+CPPUNIT_TEST_SUITE_REGISTRATION(osl::category::CheckTest);
 
-CPPUNIT_TEST_SUITE_REGISTRATION(CheckTest);
-
-void CheckTest::setUp(){
+void osl::category::CheckTest::setUp(){
   state=CsaString(
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
@@ -42,7 +46,7 @@ void CheckTest::setUp(){
 "+\n").getInitialState();
 }
 
-void CheckTest::testCount()
+void osl::category::CheckTest::testCount()
 {
   NumEffectState neState(state);
 
@@ -75,7 +79,7 @@ void CheckTest::testCount()
 }
 
 #if 0
-void CheckTest::testShow2()
+void osl::category::CheckTest::testShow2()
 {
   SimpleState bugState=CsaString(
 "P1-KY-KE * -KI *  *  * -KE-KY\n"
