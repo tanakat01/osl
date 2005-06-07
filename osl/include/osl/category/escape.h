@@ -43,7 +43,7 @@ namespace osl
       static Interpolator<PtypeValueTable> probTable;
       static const char *getName();
       static std::pair<bool,size_t> 
-      getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
+      getIndexIf(const CategoryEnv& env, Move move, int piece_value)
       {
 	const Position from = move.from();
 	const Player myself = move.player();
@@ -57,7 +57,7 @@ namespace osl
 	    EffectUtil::cheapestPiece(opponent, *env.state, from);
 	  const size_t index = probTable.getIndex(supported,
 						  attacker.ptype(),
-						  pieceValue);
+						  piece_value);
 	  return std::make_pair(true,index);
 	}
 	return std::make_pair(false,0u);
@@ -78,7 +78,7 @@ namespace osl
       static Interpolator<PtypePtypeProbTable> probTable;
       static const char *getName() { return "Escape!"; }
       static std::pair<bool,size_t> 
-      getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
+      getIndexIf(const CategoryEnv& env, Move move, int piece_value)
       {
 	const Move last_move=env.history->lastMove();
 	if (! last_move.isNormal()) 
@@ -92,7 +92,7 @@ namespace osl
 	    = env.state->hasEffectBy(env.state->getTurn(), last_move.to());
 	  const size_t index = 
 	    probTable.getIndex(move.ptype(), supported,
-			       last_move.ptype(), pieceValue);
+			       last_move.ptype(), piece_value);
 	  return std::make_pair(true,index);
 	}
 	return std::make_pair(false,0u);

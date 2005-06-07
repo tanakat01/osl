@@ -48,7 +48,6 @@ namespace osl
     {
       static BigramTable probTable;
       static const char *getName() { return "BigramPosition"; }
-      static const bool firstMatchOnly = false;
       static int minProb() { return 10; }
       static void generate(const CategoryEnv& env, MoveLogProbVector& out) {
 	probTable.generate(env, out, 1);
@@ -59,7 +58,6 @@ namespace osl
     {
       static BigramTable probTable;
       static const char *getName() { return "SamePlayerBigramPosition"; }
-      static const bool firstMatchOnly = false;
       static int minProb() { return 10; }
       static void generate(const CategoryEnv& env, MoveLogProbVector& out) {
 	probTable.generate(env, out, 2);
@@ -69,7 +67,6 @@ namespace osl
     struct CombinedBigramPosition : public SpecialProbabilityCategory
     {
       static const char *getName() { return "CombinedBigramPosition"; }
-      static const bool firstMatchOnly = false;
       static int minProb() { return 10; }
       static void generate(const CategoryEnv& env, MoveLogProbVector& out) {
 	MoveLogProbVector b, sb;
@@ -114,7 +111,6 @@ namespace osl
     {
       static BigramHistoryTable probTable;
       static const char *getName() { return "BigramHistory"; }
-      static const bool firstMatchOnly = false;
       static int minProb() { return 150; }
 
       static void setupTable(const SimpleState& state,
@@ -153,7 +149,6 @@ namespace osl
     {
       static KingNeighborBigramTable probTable;
       static const char *getName() { return "BigramAttack"; }
-      static const bool firstMatchOnly = false;
       static int minProb() { return 30; }
 
       static void generate(const CategoryEnv& env, MoveLogProbVector& out)
@@ -166,7 +161,6 @@ namespace osl
     {
       static KingNeighborBigramTable probTable;
       static const char *getName() { return "BigramDefense"; }
-      static const bool firstMatchOnly = false;
       static int minProb() { return 30; }
 
       static void generate(const CategoryEnv& env, MoveLogProbVector& out)

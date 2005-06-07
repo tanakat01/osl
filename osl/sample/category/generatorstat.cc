@@ -19,6 +19,7 @@
 #include <iostream>
 #include <string>
 #include <map>
+#include <unistd.h>
 using namespace osl;
 using namespace osl::category;
 using namespace osl::category::analyzer;
@@ -33,10 +34,11 @@ using namespace osl::category::analyzer;
 void usage(const char *prog)
 {
   using namespace std;
-  cerr << "Usage: " << prog << " [-va] [-l limit] [-O order-limit] [-f skip] csafiles\n"
+  cerr << "Usage: " << prog << " [-va] [-C name] [-l limit] [-O order-limit] [-f skip] csafiles\n"
        << "-v verbose output\n"
        << "-V very verbose output\n"
        << "-a analyze all legal moves\n"
+       << "-C show state if category of given name generates recorded move\n"
        << endl;
   exit(1);
 }
@@ -50,17 +52,18 @@ size_t firstSkip = 0;
 bool verbose = false;
 bool very_verbose = false;
 bool all_moves = false;
+std::string focused_category = "";
 
-stat::Average totalProbAverage, totalAllProbAverage,
-  totalOrderAverage, totalGeneratedAverage;
-const size_t phWidth = 200, phLength=8;
+stat::Average total_prob_average, total_all_prob_average,
+  total_order_average, total_generated_average;
+const size_t ph_width = 200, ph_length=8;
 /** 棋譜の指手の確率 */
-stat::Histogram totalProbHistogram(phWidth, phLength);
+stat::Histogram total_prob_histogram(ph_width, ph_length);
 /** 作成した全ての指手の確率 */
-stat::Histogram totalAllProbHistogram(phWidth, phLength);
-const size_t ohWidth = 10, ohLength=10;
-stat::Histogram totalOrderHistogram(ohWidth, ohLength);
-stat::Histogram totalGeneratedHistogram(ohWidth, ohLength);
+stat::Histogram total_all_prob_histogram(ph_width, ph_length);
+const size_t oh_width = 10, oh_length=10;
+stat::Histogram total_order_histogram(oh_width, oh_length);
+stat::Histogram total_generated_histogram(oh_width, oh_length);
 
 void testFile(const char *fileName);
 
@@ -81,16 +84,23 @@ struct CategoryRollBook : private OrderOfMove::Output
 private:
   typedef std::map<std::string, Data> map_t;
   map_t book;
-public:
   /** 一時データ本当は別のクラスに分けるべき */
-  Move analysisTarget;
+  Move analysis_target;
+  const CategoryEnv *current_env;
+public:
   /** OrderOfMove::Output としての働き やはり別のクラスに分けるべき */
   void generatorOfEachMove(const char *name, const MoveLogProb& move)
   {
-    if (analysisTarget == move.getMove())
+    if (analysis_target == move.getMove())
     {
       book[name].prob.add(move.getLogProb());
       book[name].order.add(order);
+      if (focused_category == name)
+      {
+	std::cerr << *current_env->state << move << "\n";
+	if (current_env->history->lastMove().isNormal())
+	  std::cerr << " " << current_env->history->lastMove() << "\n";
+      }
     }
     else
     {
@@ -105,11 +115,14 @@ public:
   {
     this->order = 0;
     this->generated = 0;
-    analysisTarget = target;
-    OrderOfMove orderAnalyzer(env, target, *this);
-    const MoveLogProb result = orderAnalyzer.generate(StandardMoveGenerator());
+    analysis_target = target;
+    current_env = &env;
+    OrderOfMove order_analyzer(env, target, *this);
+    const MoveLogProb result = order_analyzer.generate(StandardMoveGenerator());
     *order = this->order;
     *generated = this->generated;
+    if (! result.validMove())
+      return MoveLogProb(target, 2000);
     return result;
   }
   typedef std::multimap<int, std::pair<std::string, const Data*>, 
@@ -122,17 +135,25 @@ public:
       const int hit = p->first;
       const int red = p->second.second->redherring;
       const double ratio = 100.0*static_cast<double>(hit)/(hit+red);
+      const char *format = "%c%22s  % 8d  % 8d  %5.1f  % 6.1f  % 6.1f\n";
+      const char good_category 
+	= ((ratio >= 10.0) 
+	   ? '*' 
+	   : (ratio < 5.0) ? '-' : ' ');
 #ifndef BOOST_FORMAT_BUG
-      os << boost::format("%22s  % 8d  % 8d  %5.1f  % 6.1f  % 6.1f\n") 
+      os << boost::format(format)
+	% good_category
 	% p->second.first
 	% hit % red % ratio
 	% p->second.second->order.getAverage()
 	% p->second.second->prob.getAverage();
 #else
-      os << p->second.first
-	 << " " <<  hit << " " << red << " " << ratio
-	 << " " <<  p->second.second->order.getAverage()
-	 << " " <<  p->second.second->prob.getAverage() << "\n";
+      std::string line(800, ' ');
+      snprintf(&line[0], line.size(), format, good_category,
+	       p->second.first.c_str(),  hit, red, ratio,
+	       p->second.second->order.getAverage(),
+	       p->second.second->prob.getAverage());
+      os << line.c_str();
 #endif
     }
   }
@@ -161,11 +182,13 @@ int main(int argc, char **argv)
   extern int optind;
     
   char c;
-  while ((c = getopt(argc, argv, "al:f:O:sVvh")) != EOF)
+  while ((c = getopt(argc, argv, "aC:l:f:O:sVvh")) != EOF)
   {
     switch(c)
     {
     case 'a':	all_moves = true;
+      break;
+    case 'C':	focused_category = std::string(optarg);
       break;
     case 'l':	limit = atoi(optarg);
       break;
@@ -185,7 +208,8 @@ int main(int argc, char **argv)
 
   if (error_flag || (argc < 1))
     usage(program_name);
-
+  nice(20);
+  
   for (int i=0; i<argc; ++i)
   {
     if ((! verbose) && (i % 128 == 0))
@@ -194,14 +218,14 @@ int main(int argc, char **argv)
   }
 
   std::cout << "\n"
-	    << "average order " << totalOrderAverage.getAverage() << "\n";
-  totalOrderHistogram.show(std::cout);
-  std::cout << "average generated moves " << totalGeneratedAverage.getAverage() << "\n";
-  totalGeneratedHistogram.show(std::cout);
-  std::cout << "average probability of recorded moves " << totalProbAverage.getAverage() << "\n";
-  totalProbHistogram.show(std::cout);
-  std::cout << "average probability of all moves " << totalAllProbAverage.getAverage() << "\n";
-  totalAllProbHistogram.show(std::cout);
+	    << "average order " << total_order_average.getAverage() << "\n";
+  total_order_histogram.show(std::cout);
+  std::cout << "average generated moves " << total_generated_average.getAverage() << "\n";
+  total_generated_histogram.show(std::cout);
+  std::cout << "average probability of recorded moves " << total_prob_average.getAverage() << "\n";
+  total_prob_histogram.show(std::cout);
+  std::cout << "average probability of all moves " << total_all_prob_average.getAverage() << "\n";
+  total_all_prob_histogram.show(std::cout);
   book.show(std::cout);
 }
 
@@ -252,10 +276,10 @@ void testFile(const char *filename)
   MoveStack history;
   CategoryEnv env(&state, 2000, &history);
 
-  stat::Histogram probHistogram(phWidth,phLength);
-  stat::Histogram orderHistogram(ohWidth, ohLength);
-  stat::Histogram generatedHistogram(ohWidth, ohLength);
-  stat::Average orderAverage, generatedAverage, probAverage;
+  stat::Histogram prob_histogram(ph_width,ph_length);
+  stat::Histogram order_histogram(oh_width, oh_length);
+  stat::Histogram generated_histogram(oh_width, oh_length);
+  stat::Average order_average, generated_average, prob_average;
 
   for (size_t i=0; i<moves.size(); ++i)
   {
@@ -270,12 +294,12 @@ void testFile(const char *filename)
 
       assert(found.validMove() 
 	     || (std::cerr << state << move << " " << found << " " << filename << "\n",0));
-      orderHistogram.add(order);
-      orderAverage.add(order);
-      generatedHistogram.add(generated);
-      generatedAverage.add(generated);
-      probHistogram.add(found.getLogProb());
-      probAverage.add(found.getLogProb());
+      order_histogram.add(order);
+      order_average.add(order);
+      generated_histogram.add(generated);
+      generated_average.add(generated);
+      prob_histogram.add(found.getLogProb());
+      prob_average.add(found.getLogProb());
       if (verbose
 	  || (limit && (found.getLogProb() > limit))
 	  || (orderLimit && (order > orderLimit)))
@@ -293,8 +317,8 @@ void testFile(const char *filename)
       for (MoveLogProbSet::const_iterator p=allMoves.begin(); 
 	   p!=allMoves.end(); ++p)
       {
-	totalAllProbHistogram.add(p->getLogProb());
-	totalAllProbAverage.add(p->getLogProb());
+	total_all_prob_histogram.add(p->getLogProb());
+	total_all_prob_average.add(p->getLogProb());
       }
     }
     ApplyMoveOfTurn::doMove(state, move);
@@ -302,16 +326,16 @@ void testFile(const char *filename)
   }
   if (verbose)
   {
-    std::cout << "arevage order " << orderAverage.getAverage() << "\t";
-    std::cout << "arevage prob. " << probAverage.getAverage() << "\n";
+    std::cout << "arevage order " << order_average.getAverage() << "\t";
+    std::cout << "arevage prob. " << prob_average.getAverage() << "\n";
   }
   
-  totalOrderAverage.merge(orderAverage);
-  totalOrderHistogram.merge(orderHistogram);
-  totalGeneratedAverage.merge(generatedAverage);
-  totalGeneratedHistogram.merge(generatedHistogram);
-  totalProbAverage.merge(probAverage);
-  totalProbHistogram.merge(probHistogram);
+  total_order_average.merge(order_average);
+  total_order_histogram.merge(order_histogram);
+  total_generated_average.merge(generated_average);
+  total_generated_histogram.merge(generated_histogram);
+  total_prob_average.merge(prob_average);
+  total_prob_histogram.merge(prob_histogram);
 }
 
 

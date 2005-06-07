@@ -32,13 +32,13 @@ namespace osl
        *
        * 王手回避，詰将棋など．default は false
        */
-      static const bool isKingEscape = false;
+      static const bool IsKingEscape = false;
       /** 
        * 先に使うカテゴリに当てはまっていたら使わない
        *
        * PtypePosition のみ真
        */
-      static const bool firstMatchOnly = false;
+      static const bool FirstMatchOnly = false;
     };
     
     /** カテゴリの確率に関する種類 */
@@ -70,9 +70,9 @@ namespace osl
     struct StandardProbabilityCategory : public CategoryRoot
     {
       static const ProbabilityType probType = STANDARD_TABLE;
-      static int getIndex(const CategoryEnv&, Move, int pieceValue)
+      static int getIndex(const CategoryEnv&, Move, int piece_value)
       {
-	return PieceValueTable::getIndex(pieceValue);
+	return PieceValueTable::getIndex(piece_value);
       }
       static int indexMax() { return PieceValueTable::indexMax(); }
     };
@@ -80,7 +80,7 @@ namespace osl
     {
       static const ProbabilityType probType = TABLE;
       // 以下を子クラスで定義
-      // static int getIndex(const CategoryEnv&, Move, int pieceValue);
+      // static int getIndex(const CategoryEnv&, Move, int piece_value);
     };
     struct SpecialProbabilityCategory : public CategoryRoot
     {

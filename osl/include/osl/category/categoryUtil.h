@@ -33,21 +33,21 @@ namespace osl
 	return std::make_pair(false,0u);
       }
       static std::pair<bool,size_t> 
-      getIndexIf(const CategoryEnv& env, Move m, int pieceValue, 
+      getIndexIf(const CategoryEnv& env, Move m, int piece_value, 
 		Int2Type<STANDARD_TABLE>)
       {
 	if (Category::isInCategory(env, m))
-	  return std::make_pair(true, Category::getIndex(env,m,pieceValue));
+	  return std::make_pair(true, Category::getIndex(env,m,piece_value));
 	return std::make_pair(false, 0u);
       }
       static std::pair<bool,size_t> 
-      getIndexIf(const CategoryEnv& env, Move m, int pieceValue, 
+      getIndexIf(const CategoryEnv& env, Move m, int piece_value, 
 		Int2Type<TABLE>)
       {
-	return Category::getIndexIf(env, m, pieceValue);
+	return Category::getIndexIf(env, m, piece_value);
       }
       static std::pair<bool,size_t> 
-      getIndexIf(const CategoryEnv& env, Move m, int pieceValue, 
+      getIndexIf(const CategoryEnv& env, Move m, int piece_value, 
 		 Int2Type<SPECIAL>)
       {
 	doNotCompile();
@@ -60,30 +60,30 @@ namespace osl
        * 同時に調べるのは一部のカテゴリでの計算を効率化するため
        *
        * 分類型カテゴリに使用可能
-       * @param pieceValue 取り返し値
+       * @param piece_value 取り返し値
        */
       static std::pair<bool,size_t> getIndexIf(const CategoryEnv& env, 
-					    Move m, int pieceValue)
+					    Move m, int piece_value)
       {
-	return getIndexIf(env, m, pieceValue, Int2Type<Category::probType>());
+	return getIndexIf(env, m, piece_value, Int2Type<Category::probType>());
       }
     private:
       static std::pair<bool,int>
-      getProbIf(const CategoryEnv& env, Move m, int pieceValue,
+      getProbIf(const CategoryEnv& env, Move m, int piece_value,
 		Int2Type<false>) // FIXED, STANDARD_TABLE, TABLE
       {
 	const std::pair<bool,size_t> r = 
-	  getIndexIf(env, m, pieceValue);
+	  getIndexIf(env, m, piece_value);
 	if (r.first)
 	  return std::make_pair
 	    (true, Category::probTable[r.second]);
 	return std::make_pair(false,0);
       }
       static std::pair<bool,int> 
-      getProbIf(const CategoryEnv& env, Move m, int pieceValue, 
+      getProbIf(const CategoryEnv& env, Move m, int piece_value, 
 		Int2Type<true>)	// SPECIAL
       {
-	return Category::getProbIf(env, m, pieceValue);
+	return Category::getProbIf(env, m, piece_value);
       }
     public:
       /**
@@ -92,13 +92,13 @@ namespace osl
        * 同時に調べるのは一部のカテゴリでの計算を効率化するため
        *
        * 分類型カテゴリに使用可能
-       * @param pieceValue 取り返し値
+       * @param piece_value 取り返し値
        */
       static std::pair<bool,int> getProbIf(const CategoryEnv& env, 
 					   Move m,
-					   int pieceValue)
+					   int piece_value)
       {
-	return getProbIf(env, m, pieceValue, 
+	return getProbIf(env, m, piece_value, 
 			 Int2Type<Category::probType==SPECIAL>());
       }
     private:
@@ -129,7 +129,7 @@ namespace osl
 	  const size_t index = Category::getIndex(env, *p, diff);
 	  const int moveProb = Category::probTable[index];
 	  assert(p->isValid());
-	  if (! Category::isKingEscape)
+	  if (! Category::IsKingEscape)
 	  {
 	    if (moveProb <= limit) 
 	      out.push_back(*p, moveProb);

@@ -17,14 +17,14 @@ namespace osl
       static size_t getIndex(Ptype targetPtype,
 			     bool targetHasSupport,
 			     Ptype attackerPtype,
-			     int pieceValue)
+			     int piece_value)
       {
 	const size_t support = targetHasSupport*16*16*PieceValueTableLength;
 	const size_t ptypeIndex = static_cast<int>(targetPtype)*16
 	  + static_cast<int>(attackerPtype);
 	// ≥›ªª§ŒΩÁ»÷ —ππ? √¢§∑ interpolate §œ £ª®§À§ §Î
 	return ptypeIndex*PieceValueTable::indexMax() 
-	  + PieceValueTable::getIndex(pieceValue) + support;
+	  + PieceValueTable::getIndex(piece_value) + support;
       }
       void interpolate();
       void show();
@@ -41,14 +41,14 @@ namespace osl
 			     Ptype targetPtype1,
 			     const CArray<bool,2>& targetHasSupport,
 			     Ptype attackerPtype,
-			     int pieceValue)
+			     int piece_value)
       {
 	// ≥›ªª§ŒΩÁ»÷ —ππ? √¢§∑ interpolate §œ £ª®§À§ §Î
 	return ((((targetHasSupport[0] * 16 + targetPtype0)*2*16
 		  + (targetHasSupport[1] * 16 + targetPtype1))
 		 * 16 + attackerPtype)
 		*PieceValueTable::indexMax() 
-		+ PieceValueTable::getIndex(pieceValue));
+		+ PieceValueTable::getIndex(piece_value));
       }
       void interpolate();
     };
@@ -62,12 +62,12 @@ namespace osl
       PtypeValueTable(const char *h, const char *n);
       static size_t getIndex(bool hasSupport,
 			     Ptype attackerPtype,
-			     int pieceValue)
+			     int piece_value)
       {
 	const size_t support = hasSupport*PieceValueTableLength*16;
 	const size_t ptypeIndex = static_cast<int>(attackerPtype);
 	return ptypeIndex*PieceValueTableLength
-	  + PieceValueTable::getIndex(pieceValue) + support;
+	  + PieceValueTable::getIndex(piece_value) + support;
       }
       void interpolate();
     };
