@@ -33,11 +33,14 @@ namespace osl
       const search::SimpleHashRecord *record;
       // 繭綢及蕉今
       int depth;
+      // 傾昍及侄仄今
+      mutable bool quiet;
 
       CategoryEnv(const effect_state_t *s, int l, const MoveStack *h,
 		  const search::SimpleHashRecord *r=0,
 		  int depth=0)
-	: state(s), limit(l), history(h), record(r), depth(depth)
+	: state(s), limit(l), history(h), record(r), depth(depth),
+	  quiet(true)
       {
       }
     };

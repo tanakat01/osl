@@ -285,6 +285,7 @@ void testFile(const char *filename)
   {
     const Move move = moves[i];
     assert(state.isValidMove(move));
+    env.quiet = true;
     /** 定跡が終ってから */
     if (i >= firstSkip)
     {
@@ -312,10 +313,10 @@ void testFile(const char *filename)
 	  analyze_move(env, state, move);
       }
 
-      MoveLogProbSet allMoves;
-      CategoryListUtil::gatherAllMoves<StandardMoveGenerator>(env, allMoves);
-      for (MoveLogProbSet::const_iterator p=allMoves.begin(); 
-	   p!=allMoves.end(); ++p)
+      MoveLogProbSet all_moves;
+      CategoryListUtil::gatherAllMoves<StandardMoveGenerator>(env, all_moves);
+      for (MoveLogProbSet::const_iterator p=all_moves.begin(); 
+	   p!=all_moves.end(); ++p)
       {
 	total_all_prob_histogram.add(p->getLogProb());
 	total_all_prob_average.add(p->getLogProb());
