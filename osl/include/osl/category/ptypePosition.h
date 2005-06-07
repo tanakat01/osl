@@ -36,18 +36,12 @@ namespace osl
       static Interpolator<PtypePositionTable> probTable;
       static const char *getName() { return "PtypePosition"; }
       static const bool FirstMatchOnly = true;
-      static size_t getIndex(const CategoryEnv&, Move m)
-      {
-	return PtypePositionTable::getIndex(m);
-      }
       static std::pair<bool,size_t>
-      getIndexIf(const CategoryEnv& e, Move m, int /*piece_value*/)
+      getIndexIf(const CategoryEnv& env, Move m, int piece_value)
       {
-	return std::make_pair(true, getIndex(e,m));
-      }
-      static bool isInCategory(const CategoryEnv&, Move) 
-      {
-	return true;
+	if ((! env.quiet) || (piece_value != 0))
+	  return std::make_pair(false,0u);
+	return std::make_pair(true, PtypePositionTable::getIndex(m));
       }
     };
   } // namespace category

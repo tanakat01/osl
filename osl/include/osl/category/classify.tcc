@@ -24,12 +24,12 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
   {
     // TODO: ここで分類/確率を調べるコードを効率化したい
     // 例えば，drop moveではCaptureやPromoteはないなど
-    const int max = env.limit+1;
+    const int max = CategoryTraits::maxProb();
     const int diff = PieceEval::
       computeDiffAfterMoveForRP(*env.state, *p);
     const int prob = getMinProb(SubCategories(), env, *p, diff, max);
     assert(prob);
-    if (prob < max)
+    if (prob <= env.limit)
       out.push_back(*p, prob);
   }
 }
