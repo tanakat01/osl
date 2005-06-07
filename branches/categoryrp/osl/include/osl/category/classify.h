@@ -31,21 +31,21 @@ namespace osl
       /** 最初に該当したカテゴリの値を返す */
       template <class Head, class Tail>
       static int getProb(CategoryList<Head,Tail>, 
-			 const CategoryEnv& env, Move m, int pieceValue,
+			 const CategoryEnv& env, Move m, int piece_value,
 			 int cur);
       template <class Head>
       static int getProb(CategoryList<Head,NullCategory>, 
-			 const CategoryEnv& env, Move m, int pieceValue,
+			 const CategoryEnv& env, Move m, int piece_value,
 			 int cur);
       /** 全てのカテゴリの中の最小値を返す */
       template <class Head, class Tail>
       static int
       getMinProb(CategoryList<Head,Tail>,
-		 const CategoryEnv& env, Move m, int pieceValue, int cur);
+		 const CategoryEnv& env, Move m, int piece_value, int cur);
       template <class Head>
       static int
       getMinProb(CategoryList<Head,NullCategory>, 
-		 const CategoryEnv& env, Move m, int pieceValue, int cur);
+		 const CategoryEnv& env, Move m, int piece_value, int cur);
     };
   }
 }

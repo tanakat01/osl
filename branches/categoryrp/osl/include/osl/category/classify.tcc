@@ -38,28 +38,28 @@ template <class SubCategories>
 template <class Head, class Tail>
 int osl::category::Classify<SubCategories>::
 getProb(CategoryList<Head,Tail>, const CategoryEnv& env, Move m, 
-	int pieceValue, int cur)
+	int piece_value, int cur)
 {
   if (MinProb<Head>::minProb() < cur)
   {
-    const std::pair<bool,int> r = CategoryUtil<Head>::getProbIf(env,m,pieceValue);
+    const std::pair<bool,int> r = CategoryUtil<Head>::getProbIf(env,m,piece_value);
     if (r.first)
       return r.second;
     // fall thru
   }
-  return getProb(Tail(), env, m, pieceValue, cur);
+  return getProb(Tail(), env, m, piece_value, cur);
 }
 
 template <class SubCategories>
 template <class Head>
 int osl::category::Classify<SubCategories>::
 getProb(CategoryList<Head,NullCategory>, const CategoryEnv& env, Move m, 
-	int pieceValue, int cur)
+	int piece_value, int cur)
 {
   if (MinProb<Head>::minProb() < cur)
   {
     const std::pair<bool,int> 
-      r = CategoryUtil<Head>::getProbIf(env,m,pieceValue);
+      r = CategoryUtil<Head>::getProbIf(env,m,piece_value);
     if (r.first)
       return r.second;
   }
@@ -70,28 +70,28 @@ template <class SubCategories>
 template <class Head, class Tail>
 int osl::category::Classify<SubCategories>::
 getMinProb(CategoryList<Head,Tail>, const CategoryEnv& env, Move m, 
-	   int pieceValue, int cur)
+	   int piece_value, int cur)
 {
   if (MinProb<Head>::minProb() < cur)
   {
     const std::pair<bool,int> r
-      = CategoryUtil<Head>::getProbIf(env,m,pieceValue);
+      = CategoryUtil<Head>::getProbIf(env,m,piece_value);
     if (r.first)
-      return getMinProb(Tail(), env, m, pieceValue, std::min(cur,r.second));
+      return getMinProb(Tail(), env, m, piece_value, std::min(cur,r.second));
     // fall thru
   }
-  return getMinProb(Tail(), env, m, pieceValue, cur);
+  return getMinProb(Tail(), env, m, piece_value, cur);
 }
 
 template <class SubCategories>
 template <class Head>
 int osl::category::Classify<SubCategories>::
 getMinProb(CategoryList<Head,NullCategory>, 
-	   const CategoryEnv& env, Move m, int pieceValue, int cur)
+	   const CategoryEnv& env, Move m, int piece_value, int cur)
 {
   if (MinProb<Head>::minProb() < cur)
   {
-    const std::pair<bool,int> r = CategoryUtil<Head>::getProbIf(env,m,pieceValue);
+    const std::pair<bool,int> r = CategoryUtil<Head>::getProbIf(env,m,piece_value);
     if (r.first)
       return std::min(cur,r.second);
   }

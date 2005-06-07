@@ -99,7 +99,7 @@ void osl::category::analyzer::
 ProbOfEachCategory::analyze(CategoryList<Head, Tail>)
 {
   const bool match = analyze(Head());
-  if (Head::isKingEscape && match)
+  if (Head::IsKingEscape && match)
     return;		// 王手の時は逃げる手だけ
   analyze(Tail());
 }

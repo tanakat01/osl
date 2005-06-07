@@ -25,7 +25,7 @@ namespace osl
       static Interpolator<PtypePtype2ProbTable> probTable;
       static const char *getName() { return "AddEffect"; }
       static std::pair<bool,size_t> 
-      getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
+      getIndexIf(const CategoryEnv& env, Move move, int piece_value)
       {
 	const Player opponent = alt(env.state->getTurn());
 	CArray<Piece,2> highest; 
@@ -46,7 +46,7 @@ namespace osl
 	      env.state->hasEffectBy(opponent, highest[1].position());
 	  const size_t index = 
 	    probTable.getIndex(highest[0].ptype(),  highest[1].ptype(),
-			       supported, move.ptype(), pieceValue);
+			       supported, move.ptype(), piece_value);
 	    return std::make_pair(true,index);
 	}
 	return std::make_pair(false,0u);
@@ -68,12 +68,12 @@ namespace osl
       static Interpolator<PtypePtypeProbTable> probTable;
       static const char *getName();
       static const int minProb() { return 381; }
-      static const int pieceValueLimit;
+      static const int PieceValueLimit;
       static std::pair<bool,size_t> 
-      getIndexIf(const CategoryEnv& env, Move move, int pieceValue)
+      getIndexIf(const CategoryEnv& env, Move move, int piece_value)
       {
 	const Move last_move = env.history->lastMove();
-	if ((! last_move.isNormal()) || (pieceValue < pieceValueLimit))
+	if ((! last_move.isNormal()) || (piece_value < PieceValueLimit))
 	  return std::make_pair(false,0u);
 	if (env.state->hasEffectFromTo(move.ptypeO(),move.to(),
 				       env.history->lastMove().to()))
@@ -82,7 +82,7 @@ namespace osl
 	  const bool supported 
 	    = env.state->hasEffectBy(alt(last_move.player()),last_move.to());
 	  const size_t index 
-	    = probTable.getIndex(target, supported,move.ptype(), pieceValue);
+	    = probTable.getIndex(target, supported,move.ptype(), piece_value);
 	  return std::make_pair(true,index);
 	}
 	return std::make_pair(false,0u);
