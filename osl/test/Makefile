@@ -7,7 +7,7 @@ OSL_HOME = ..
 OSL_DATADIR = $(shell dirname `pwd`)/data/
 CSAFILES = $(OSL_DATADIR)kifdat/
 
-LOADLIBES += -losl -lcppunit -lm -lboost_thread
+LOADLIBES += -losl -lcppunit -lboost_thread
 
 ifeq ($(CXX),icc)
 PROF = -w1 -O0  -DDEBUG
@@ -120,47 +120,47 @@ SRCS = $(patsubst %.o,%.cc,$(OBJS))
 $(OSL_LIB_DIR)/libosl.a:
 	cd $(OSL_LIB_DIR); $(MAKE) libosl.a
 
-mt%.t: mt%.t.o $(OSL_LIB_DIR)/libosl.a testOne.o search/mtdfdebug.o search/problems.o
+mt%.t: mt%.t.o update-lib testOne.o search/mtdfdebug.o search/problems.o
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
-	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ testOne.o $< search/mtdfdebug.o search/problems.o $(LDFLAGS) $(LOADLIBES) 
-progressMt%.t: progressMt%.t.o $(OSL_LIB_DIR)/libosl.a testOne.o search/mtdfdebug.o search/problems.o
+	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ testOne.o $< search/mtdfdebug.o search/problems.o $(LDFLAGS) $(LOADLIBES) $(LDLIBS)
+progressMt%.t: progressMt%.t.o update-lib testOne.o search/mtdfdebug.o search/problems.o
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
-	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ testOne.o $< search/mtdfdebug.o search/problems.o $(LDFLAGS) $(LOADLIBES) 
-%.t: %.t.o $(OSL_LIB_DIR)/libosl.a testOne.o
+	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ testOne.o $< search/mtdfdebug.o search/problems.o $(LDFLAGS) $(LOADLIBES) $(LDLIBS)
+%.t: %.t.o update-lib testOne.o
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
-	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ testOne.o $< $(LDFLAGS) $(LOADLIBES) 
+	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ testOne.o $< $(LDFLAGS) $(LOADLIBES) $(LDLIBS)
 # make binary forcibly adding -O0 flags so that gdb can well trace the program
-mt%.t.gdb: mt%.t.o $(OSL_LIB_DIR)/libosl.a mtdfdebug.cc
+mt%.t.gdb: mt%.t.o update-lib mtdfdebug.cc
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
-	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ -O0 testOne.cc mtdfdebug.cc $< $(LDFLAGS) $(LOADLIBES) 
-%.t.gdb: %.t.cc %.t.o $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ -O0 testOne.cc mtdfdebug.cc $< $(LDFLAGS) $(LOADLIBES) $(LDLIBS)
+%.t.gdb: %.t.cc %.t.o update-lib
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
-	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ -O0 testOne.cc $< $(LDFLAGS) $(LOADLIBES) 
+	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ -O0 testOne.cc $< $(LDFLAGS) $(LOADLIBES) $(LDLIBS)
 
 -include $(patsubst %.cc,.deps/%.cc.d,$(SRCS))
 
-testAll: $(OBJS) $(OSL_LIB_DIR)/libosl.a
+testAll: $(OBJS) update-lib
 	mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
-	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $(OBJS) $(LOADLIBES) 
-testLong: testOne.o $(TEST_OBJS) $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $(OBJS) $(LOADLIBES) $(LDLIBS)
+testLong: testOne.o $(TEST_OBJS) update-lib
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
-	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ testOne.o $(TEST_OBJS) $(LOADLIBES) 
+	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ testOne.o $(TEST_OBJS) $(LOADLIBES) $(LDLIBS)
 
-testBoard: $(BOARD_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
+testBoard: $(BOARD_OBJS) testAll.o update-lib
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
-	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $(BOARD_OBJS) testAll.o  $(LOADLIBES) 
-testSearch: $(Q_SEARCH_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $(BOARD_OBJS) testAll.o  $(LOADLIBES) $(LDLIBS)
+testSearch: $(Q_SEARCH_OBJS) testAll.o update-lib
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
-	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $(Q_SEARCH_OBJS) testAll.o $(LOADLIBES) 
-testNtesuki: $(Q_NTESUKI_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $(Q_SEARCH_OBJS) testAll.o $(LOADLIBES) $(LDLIBS)
+testNtesuki: $(Q_NTESUKI_OBJS) testAll.o update-lib
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
-	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $(Q_NTESUKI_OBJS) testAll.o $(LOADLIBES) 
-testCategory: $(Q_CATEGORY_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $(Q_NTESUKI_OBJS) testAll.o $(LOADLIBES) $(LDLIBS)
+testCategory: $(Q_CATEGORY_OBJS) testAll.o update-lib
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
-	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $(Q_CATEGORY_OBJS) testAll.o $(LOADLIBES) 
-testOpening: $(Q_OPENING_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
+	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $(Q_CATEGORY_OBJS) testAll.o $(LOADLIBES) $(LDLIBS)
+testOpening: $(Q_OPENING_OBJS) testAll.o update-lib
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
-	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $(Q_OPENING_OBJS) testAll.o  $(LOADLIBES) 
+	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $(Q_OPENING_OBJS) testAll.o  $(LOADLIBES) $(LDLIBS)
 
 light-clean:
 	-rm -rf .deps 
