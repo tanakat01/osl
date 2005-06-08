@@ -47,27 +47,30 @@ namespace osl
     };
 
     /**
-     * 入玉
+     * 入玉. もしくは8近傍の歩を進める(逃げ道)
      */
     struct EnteringKing : public FixedProbabilityCategory
     {
       static FixedValueTable probTable; // 700;
       static const char *getName() { return "EnteringKing"; }
 
-      static bool isInCategory(const CategoryEnv& /*env*/, Move move)
+      static bool isInCategory(const CategoryEnv& env, Move move)
       {
-	return (move.ptype() == KING)
-	  && move.to().canPromote(move.player());
+	return ((move.ptype() == KING)
+		&& move.to().canPromote(move.player()))
+	  || ((move.ptype() == PAWN)
+	      && Neighboring8::isNeighboring8
+	      (move.to(), env.state->getKingPosition(env.state->getTurn())));
       }
     };
 
     /**
      * 動いた(drop含む)後の場所から動いた駒が自玉の8近傍に利く
-     * もしくは8近傍を固める
+     * もしくは8近傍を固める．
      */
     struct DirectDefenseToKing8 : public TableProbabilityCategory
     {
-      static Interpolator<PtypePtypeProbTable> probTable;
+      static Interpolator<PtypePtype2ProbTable> probTable;
       static const char *getName() { return "DirectDefenseToKing8"; }
     public:
       static bool isInCategory(const CategoryEnv& env, PtypeO ptypeo, 
@@ -83,8 +86,8 @@ namespace osl
       {
 	const PtypeO ptypeo = move.ptypeO();
 	const Position to = move.to();
-	const Position king_position =
-	  env.state->getKingPosition(env.state->getTurn());
+	const Player turn = env.state->getTurn();
+	const Position king_position = env.state->getKingPosition(turn);
 	if (! isInCategory(env, ptypeo, to, king_position))
 	  return std::make_pair(false,0u);
 
@@ -98,10 +101,15 @@ namespace osl
 	  attack_ptype = last_move.ptype();
 	  attack_back = env.state->hasEffectFromTo(ptypeo, to, last_move.to());
 	}
-	const size_t index = 
-	  probTable.getIndex(attack_ptype, attack_back, 
-			     move.ptype(), piece_value);
+	const CArray<bool,2> attributes = { attack_back, move.isDrop() };
+	const int defense_count = env.state->countEffect(turn, move.to());
+	const size_t index 
+	  = probTable.getIndex(static_cast<Ptype>(defense_count),
+			       move.ptype(), attributes,
+			       attack_ptype, piece_value);
 	return std::make_pair(true,index);
+
+
       }
     };
     

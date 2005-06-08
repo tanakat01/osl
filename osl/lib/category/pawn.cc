@@ -6,7 +6,7 @@ namespace osl
 {
   namespace category
   {
-    DEF_CATEGORY_TABLE(FixedValueTable, DanglingPawn);
+    DEF_CATEGORY_TABLE_IP(PtypePtypeProbTable, DanglingPawn);
     DEF_CATEGORY_TABLE(FixedValueTable, JoiningPawns);
     DEF_CATEGORY_TABLE(FixedValueTable, DropAfterOpposingPawn);
     DEF_CATEGORY_TABLE(FixedValueTable, ImmediateAntiPawnPromotion);

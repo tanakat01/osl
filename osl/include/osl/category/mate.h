@@ -5,6 +5,8 @@
 
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryTraits.h"
+#include "osl/category/ptypePtypeProbTable.h"
+#include "osl/container/moveStack.h"
 #include "osl/effect_util/neighboring8Direct.h"
 
 /**
@@ -20,19 +22,35 @@ namespace osl
     /**
      * 動いた(drop含む)後の場所から動いた駒が相手玉の8近傍に利く
      */
-    struct DirectAttackToKing8 : public StandardProbabilityCategory
+    struct DirectAttackToKing8 : public TableProbabilityCategory
     {
-      static Interpolator<PieceValueTable> probTable;
+      static Interpolator<PtypePtypeProbTable> probTable;
       static const char *getName() { return "DirectAttackToKing8"; }
     public:
-      static bool isInCategory(const CategoryEnv& env, Move move)
+      static std::pair<bool,size_t> 
+      getIndexIf(const CategoryEnv& env, Move move, int piece_value)
       {
 	const PtypeO ptypeo = move.ptypeO();
 	const Position to = move.to();
 	const Position op_king =
 	  env.state->getKingPosition(alt(env.state->getTurn()));
-	return Neighboring8Direct::hasEffect(*env.state, ptypeo, to, 
-					     op_king);
+	if (! Neighboring8Direct::hasEffect(*env.state, ptypeo, to, 
+					    op_king))
+	  return std::make_pair(false,0u);
+	// 連続攻撃
+	const Move last_attack = env.history->lastMove(2);
+	Ptype attack_ptype = PTYPE_EMPTY;
+	if (last_attack.isNormal() 
+	    && Neighboring8Direct::hasEffect(*env.state, last_attack.ptypeO(), 
+					     last_attack.to(), op_king))
+	  attack_ptype = last_attack.ptype();
+	const bool has_support 
+	  = ((env.state->countEffect(move.player(), to) + (move.isDrop() ? 1 : 0))
+	     >= 2);
+	const size_t index = 
+	  probTable.getIndex(move.ptype(), has_support, 
+			     attack_ptype, piece_value);
+	return std::make_pair(true, index);
       }
     };
 
