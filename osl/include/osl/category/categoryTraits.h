@@ -69,6 +69,7 @@ namespace osl
     };
     struct StandardProbabilityCategory : public CategoryRoot
     {
+      static const bool EffectiveOnly = false;
       static const ProbabilityType probType = STANDARD_TABLE;
       static int getIndex(const CategoryEnv&, Move, int piece_value)
       {

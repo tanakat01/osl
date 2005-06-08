@@ -16,11 +16,13 @@ namespace osl
   namespace category
   {
     /**
-     * 王手
+     * 王手.
+     * 駒損しないもののみ．(それ以外は DirectAttackToKing8 が拾う)
      */
     struct Check : public StandardProbabilityCategory
     {
       static Interpolator<PieceValueTable> probTable;
+      static const bool EffectiveOnly = true;
       static const char *getName() { return "Check"; }
       static void generate(const CategoryEnv& env, MoveVector& out)
       {
