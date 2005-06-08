@@ -5,26 +5,37 @@
 
 #include "osl/category/categoryTraits.h"
 #include "osl/category/categoryEnv.h"
+#include "osl/category/ptypePtypeProbTable.h"
 #include "osl/container/moveStack.h"
 #include "osl/container/moveVector.h"
 namespace osl
 {
   namespace category
   {
-    struct DanglingPawn : public FixedProbabilityCategory
+    /**
+     * 成れる場所に控える歩
+     */
+    struct DanglingPawn : public TableProbabilityCategory
     {
-      static FixedValueTable probTable;
+      static Interpolator<PtypePtypeProbTable> probTable;
       static const char *getName() { return "DanglingPawn"; }
-      static bool isInCategory(const CategoryEnv& env, Move move)
+      static std::pair<bool,size_t> 
+      getIndexIf(const CategoryEnv& env, Move move, int piece_value)
       {
-	if (! (move.isDrop() && (move.ptype() == PAWN)))
-	  return false;
+	if (move.ptype() != PAWN)
+	  return std::make_pair(false,0u);
 	const Player player = move.player();
 	const Position head
 	  = Board_Table.nextPosition(player, move.to() ,U);
-	return head.canPromote(player)
-	  && env.state->hasEffectBy<BLACK>(head) 
-	  && env.state->hasEffectBy<WHITE>(head);
+	if (! head.canPromote(player))
+	  return std::make_pair(false,0u);
+	const Ptype head_ptype = env.state->getPieceOnBoard(head).ptype();
+	const size_t index = 
+	  probTable.getIndex(head_ptype, 
+			     env.state->hasEffectBy(player, head), 
+			     (Ptype)env.state->hasEffectBy(alt(player), head),
+			     piece_value);
+	return std::make_pair(true, index);
       }
     };
     /**
@@ -123,7 +134,7 @@ namespace osl
      */
     struct SideAttackDrop : public FixedProbabilityCategory
     {
-      static FixedValueTable probTable; // { return 263; } //0.161904
+      static FixedValueTable probTable;
       static const char *getName() { return "SideAttackDrop"; }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
@@ -137,12 +148,12 @@ namespace osl
 	  const Position king = env.state->getKingPosition<WHITE>();
 	  if ((king.x() >= 8) && (king.y() <= 3))
 	  {
-	    return (move.to().x() == 9)
+	    return ((move.to().x() == 9) || (move.to().x() == 1))
 	      && (move.to().y() <= 4);
 	  }
 	  if ((king.x() <= 2) && (king.y() <= 3))
 	  {
-	    return (move.to().x() == 1)
+	    return ((move.to().x() == 9) || (move.to().x() == 1))
 	      && (move.to().y() <= 4);
 	  }
 	  return false;
@@ -153,12 +164,12 @@ namespace osl
 	  const Position king = env.state->getKingPosition<BLACK>();
 	  if ((king.x() >= 8) && (king.y() >= 7))
 	  {
-	    return (move.to().x() == 9)
+	    return ((move.to().x() == 9) || (move.to().x() == 1))
 	      && (move.to().y() >= 6);
 	  }
 	  if ((king.x() <= 2) && (king.y() >= 7))
 	  {
-	    return (move.to().x() == 1)
+	    return ((move.to().x() == 9) || (move.to().x() == 1))
 	      && (move.to().y() >= 6);
 	  }
 	  return false;
@@ -173,7 +184,7 @@ namespace osl
      */
     struct SideAttack : public FixedProbabilityCategory
     {
-      static FixedValueTable probTable; // { return 263; } //0.161904
+      static FixedValueTable probTable;
       static const char *getName() { return "SideAttack"; }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
