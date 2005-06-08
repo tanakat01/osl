@@ -72,31 +72,12 @@ namespace osl
      * FIXME: 
      * - isInCategory では逃げているかどうかはチェックしていない
      * - 本当は直前の攻撃が深刻かどうかを取り返し値を見て評価すべき
+     * - 損をしない指手のみ．(駒損のものは後でPTYPE毎のescapeで拾う)
      */
     struct ImmediateEscape : public TableProbabilityCategory
     {
       static Interpolator<PtypePtypeProbTable> probTable;
       static const char *getName() { return "Escape!"; }
-      static std::pair<bool,size_t> 
-      getIndexIf(const CategoryEnv& env, Move move, int piece_value)
-      {
-	const Move last_move=env.history->lastMove();
-	if (! last_move.isNormal()) 
-	  return std::make_pair(false,0u);
-	if (move.from()==Position::STAND()) 
-	  return std::make_pair(false,0u);
-	if (env.state->hasEffectTo
-	    (env.state->getPieceOnBoard(last_move.to()), move.from()))
-	{
-	  const bool supported 
-	    = env.state->hasEffectBy(env.state->getTurn(), last_move.to());
-	  const size_t index = 
-	    probTable.getIndex(move.ptype(), supported,
-			       last_move.ptype(), piece_value);
-	  return std::make_pair(true,index);
-	}
-	return std::make_pair(false,0u);
-      }
       struct PositionAction;
       static void generate(const CategoryEnv& env, MoveLogProbVector& out);
       static void generate(const CategoryEnv& env, MoveLogProbVector& out,
