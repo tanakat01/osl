@@ -12,9 +12,10 @@ namespace osl
 {
   namespace category
   {
-DEF_CATEGORY_TABLE_IP(PtypePtypeProbTable, AddSupport);
+DEF_CATEGORY_TABLE_IP(PtypePtype2ProbTable, AddSupport);
 DEF_CATEGORY_TABLE_IP(PieceValueTable, AntiPromotion);
 DEF_CATEGORY_TABLE_IP(PtypePtypeProbTable, AddEffectToLastEffect);
+DEF_CATEGORY_TABLE_IP(PieceValueTable, BlockLong);
   }
 }
 
@@ -25,11 +26,11 @@ struct osl::category::AddSupport::Test
   Position except_for;
 
   Piece result;
-  bool supported;
+  bool supported, attacked;
   int value;
   Test(const CategoryEnv::effect_state_t *s, Player t, Position e)
     : state(s), turn(t), except_for(e),
-      result(Piece::EMPTY()), supported(1), value(0)
+      result(Piece::EMPTY()), supported(1), attacked(0), value(0)
   {
   }
   /**
@@ -42,36 +43,44 @@ struct osl::category::AddSupport::Test
     
     const Piece target = state->getPieceAt(pos);
     assert(target.isPiece());
-    if ((target.owner() == turn)
-	&& state->hasEffectBy(alt(turn), pos))
+    if (target.owner() == turn)
     {
       update(pos, target);
     }
   }
+  /** 高いほど優先 */
+  static int importance(bool attacked, bool supported)
+  {
+    return attacked *2 + (1-supported);
+  }
   /**
    * 複数の駒に利きをつける場合の選択:
-   * - 自分の利きがない駒優先
+   * - 相手の利きがあって，自分の利きがない駒優先
    * - 価値が高い駒優先
    */
   void update(Position pos, Piece target)
   {
+    const bool attacked = state->hasEffectBy(alt(turn), pos);
     const bool supported = state->hasEffectBy(turn, pos);
-    if ((! this->supported) && supported)
+    if (importance(attacked, supported) 
+	< importance(this->attacked, this->supported))
       return;
-    const int targetVal = eval::Ptype_Eval_Table.value(target.ptype());
-    if (((! supported) && this->supported)
-	|| (targetVal > value))
+    const int target_value = eval::Ptype_Eval_Table.value(target.ptype());
+    if ((importance(attacked, supported) 
+	 > importance(this->attacked, this->supported))
+	|| (target_value > value))
     {
       result = target;
       this->supported = supported;
-      value = targetVal;
+      this->attacked = attacked;
+      value = target_value;
     }
   }
 };
 
 /**
- * move が，敵の利きのある味方の駒に利きをつける
- * fixme: open attack による守りもなんとかしないと
+ * move が，敵の利きのある味方の駒に利きをつける.
+ * fixme: open による守りもなんとかしないと
  */
 std::pair<bool,size_t> osl::category::
 AddSupport::getIndexIf(const CategoryEnv& env, Move move, int piece_value)
@@ -86,9 +95,11 @@ AddSupport::getIndexIf(const CategoryEnv& env, Move move, int piece_value)
   const Piece attacker 
     = EffectUtil::cheapestPiece(alt(turn), *env.state, 
 				selector.result.position());
-  const size_t index
-    = probTable.getIndex(selector.result.ptype(), selector.supported, 
+  const CArray<bool,2> attributes = { selector.attacked, selector.supported };
+  const size_t index 
+    = probTable.getIndex(selector.result.ptype(), move.ptype(), attributes,
 			 attacker.ptype(), piece_value);
+
   return std::make_pair(true, index);
 }
 
