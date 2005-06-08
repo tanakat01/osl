@@ -28,9 +28,11 @@ struct osl::category::EscapeCommon::Generator
   int limit;
   MoveLogProbVector *out;
   int *indices;
-  Generator(const CategoryEnv::effect_state_t *s, const PtypeValueTable *t,
+  const CategoryEnv& env;
+  Generator(const CategoryEnv& e,
+	    const CategoryEnv::effect_state_t *s, const PtypeValueTable *t,
 	    int l, MoveLogProbVector *o, int *io)
-    : state(s), table(t), limit(l), out(o), indices(io)
+    : state(s), table(t), limit(l), out(o), indices(io), env(e)
   {
   }
   /** @param p Æ¨¤²¤ë¶ð */
@@ -51,12 +53,16 @@ struct osl::category::EscapeCommon::Generator
       else
 	move_generator::Escape<WHITE,CategoryEnv::effect_state_t,move_action::Store>::
 	  generateMoves(*state, p, attacker, store);
+      const bool supported 
+	= state->hasEffectBy(myself, p.position());
+      if ((! supported) 
+	  || (eval::Ptype_Eval_Table.value(p.ptype()) 
+	      > eval::Ptype_Eval_Table.value(attacker.ptype())))
+	env.quiet = true;
       for (size_t i=0; i<moves.size(); ++i)
       {
 	const int diff = PieceEval::
 	  computeDiffAfterMoveForRP(*state, moves[i]);
-	const bool supported 
-	  = state->hasEffectBy(myself, p.position());
 	const size_t index = 
 	  table->getIndex(supported, attacker.ptype(), diff);
 	const int prob = (*table)[index];
@@ -84,7 +90,7 @@ template <osl::Ptype PTYPE>
 void osl::category::Escape<PTYPE>::
 generate(const CategoryEnv& env, MoveLogProbVector& out, int *indices)
 {
-  EscapeCommon::Generator gen(env.state, &probTable, env.limit, &out, indices);
+  EscapeCommon::Generator gen(env, env.state, &probTable, env.limit, &out, indices);
   if (env.state->getTurn() == BLACK)
     (*env.state).template forEachOnBoard<BLACK,PTYPE,EscapeCommon::Generator>
       (gen);
@@ -141,6 +147,8 @@ doAction(Piece attacker, Position pos)
     {
       const int diff = PieceEval::
 	computeDiffAfterMoveForRP(*state, moves[i]);
+      if (diff < 0)
+	continue;
       const bool supported 
 	= state->hasEffectBy(state->getTurn(), attackFrom);
       const size_t index = 
