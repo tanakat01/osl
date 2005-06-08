@@ -54,7 +54,6 @@ namespace osl
 	/**
 	 * @param 王の場合だけ特別扱いできる
 	 */
-#if 1
 	if(Type==KING){
 	  assert(p.owner()==P && p.ptype()==KING);
 	  Position from=p.position();
@@ -75,11 +74,9 @@ namespace osl
 	  }
 	}
 	else
-#endif
 	{
-	  typedef move_action::NoEffectFilter<P,State,Action> CheckAction;
-	  CheckAction checkAction(state,action,p.position());
-	  PieceOnBoardType<P,Type>::generate(state,p,checkAction);
+	  // 玉以外は敵の利きのあるところにも逃げる
+	  PieceOnBoardType<P,Type>::generate(state,p,action);
 	}
       }
 
