@@ -128,14 +128,10 @@ namespace osl
 	    computeDiffAfterMoveForRP(*env.state, *p);
 	  if (diff > 0)
 	  {
-#if 0
-	    if (env.quiet)
-	    {
-	      std::cerr << *env.state << *p << "\n";
-	    }
-#endif
 	    env.quiet = false;
 	  }
+	  if (Category::EffectiveOnly && (diff < 0))
+	    continue;
 	  const size_t index = Category::getIndex(env, *p, diff);
 	  const int moveProb = Category::probTable[index];
 	  assert(p->isValid());

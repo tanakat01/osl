@@ -34,11 +34,13 @@ namespace osl
     };
 
     /**
-     * 直前の直前の自分の指手を続けるもののうち駒をとるもの
+     * 直前の直前の自分の指手を続けるもののうち駒をとるもの.
+     * 駒損しないもののみ．(それ以外は後で普通のcaptureが拾う)
      */
     struct ContinueCapture : public StandardProbabilityCategory
     {
       static Interpolator<PieceValueTable> probTable;
+      static const bool EffectiveOnly = true;
       static const char *getName() { return "ContinueCapture"; }
       static bool isEffective(const CategoryEnv& env)
       {
