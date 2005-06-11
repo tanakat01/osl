@@ -73,7 +73,7 @@ void PawnTest::testFindDangling()
     const vector<osl::Move> moves=record.getMoves();
     for (unsigned int i=0;i<moves.size();i++)
     {
-      if (DanglingPawn::isInCategory(env, moves[i]))
+      if (DanglingPawn::getIndexIf(env, moves[i], 0).first)
       {
 #if 0
 	// testLong ¤Î¼ÙËâ
