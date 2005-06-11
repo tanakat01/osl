@@ -23,6 +23,8 @@ namespace osl
 	  return;
 	switch(s.at(0)){
 	case '\'': /* コメント行 */
+	  if (s.substr(1,2) == "* ")
+	    rv.getLastMove()->setComment(s.substr(3));
 	  return;
 	case '$': /* コメント行 */
 	  return;
