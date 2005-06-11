@@ -55,6 +55,7 @@ namespace osl
       int getNodeIndex() const;
       void setTime(int t);
       int getTime() const{ return time; }
+      void setComment(std::string com){ comment=com; }
       const std::string& getComment() const{ return comment; }
     };
   
