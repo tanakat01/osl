@@ -26,10 +26,14 @@ namespace osl
       opening_eval_t opening_eval;
       endgame_eval_t endgame_eval;
       progress_t current_progress;
+      int black_pawn;
+      int white_pawn;
     public:
       ProgressEval(const NumEffectState& state) 
 	: opening_eval(state), endgame_eval(state),
-	  current_progress(state)
+	  current_progress(state),
+	  black_pawn(state.countPiecesOnStand(BLACK, PAWN)),
+	  white_pawn(state.countPiecesOnStand(WHITE, PAWN))
       {
       }
 
@@ -45,7 +49,8 @@ namespace osl
       static int composeValue(int value_opening, int value_endgame, 
 			      Progress16 progress16,
 			      Progress16 black,
-			      Progress16 white)
+			      Progress16 white,
+			      int black_p, int white_p)
       {
 	assert(progress16.isValid());
 	assert(black.isValid());
@@ -62,15 +67,28 @@ namespace osl
 	  result += (bonus * 2 + Ptype_Eval_Table.value(newPtypeO(BLACK, PAWN))) * (white_progress - black_progress) * progress16.value() / 16;
 	  result &= ~1;
 	}
+	if (black_p > 1)
+	{
+	  result -= Ptype_Eval_Table.value(newPtypeO(BLACK, PAWN)) *
+	    (black_p - 1) * progress16.value() / 32;
+	}
+	if (white_p > 1)
+	{
+	  result -= Ptype_Eval_Table.value(newPtypeO(WHITE, PAWN)) *
+	    (white_p - 1) * progress16.value() / 32;
+	}
 	assert(result % 2 == 0);
 	return result;
       }
       const Progress16 progress16() const { return current_progress.progress16(); }
       int value() const
       {
+	assert(black_pawn >= 0);
+	assert(white_pawn >= 0);
 	return composeValue(opening_eval.value(), endgame_eval.value(), 
 			    progress16(), current_progress.progress16(BLACK),
-			    current_progress.progress16(WHITE));
+			    current_progress.progress16(WHITE),
+			    black_pawn, white_pawn);
       }
       static void setValues(const SimpleState&, Progress16 progress16,
 			    container::PieceValues&);
@@ -88,6 +106,15 @@ namespace osl
 	opening_eval.doDropMove(state,to,ptype);
 	endgame_eval.doDropMove(state,to,ptype);
 	current_progress.doDropMove(state,to,ptype);
+	if (ptype == PAWN)
+	{
+	  if (state.getTurn() == BLACK)
+	    black_pawn--;
+	  else
+	    white_pawn--;
+	  assert(black_pawn >= 0);
+	  assert(white_pawn >= 0);
+	}
       }
       void doCaptureMove(const NumEffectState& state,
 			 Position from, Position to, 
@@ -96,6 +123,15 @@ namespace osl
 	opening_eval.doCaptureMove(state,from,to,victim,promote_mask);
 	endgame_eval.doCaptureMove(state,from,to,victim,promote_mask);
 	current_progress.doCaptureMove(state,from,to,victim,promote_mask);
+	if (unpromote(victim.ptype()) == PAWN)
+	{
+	  if (state.getTurn() == BLACK)
+	    black_pawn++;
+	  else
+	    white_pawn++;
+	  assert(black_pawn >= 0);
+	  assert(white_pawn >= 0);
+	}
       }
     public:
       static int infty()
@@ -103,14 +139,15 @@ namespace osl
 	assert(endgame_eval_t::infty() <= opening_eval_t::infty());
 	// ½øÈ×¤ò»ÈÍÑ
 	return composeValue(opening_eval_t::infty(), 0, Progress16(0),
-			    Progress16(0), Progress16(0));
+			    Progress16(0), Progress16(0), 0, 0);
       }
 
       static int captureValue(PtypeO ptypeO)
       {
 	// ½øÈ×¤ò»ÈÍÑ
 	return composeValue(opening_eval_t::captureValue(ptypeO), 0, 
-			    Progress16(0), Progress16(0), Progress16(0));
+			    Progress16(0), Progress16(0), Progress16(0),
+			    0, 0);
       }
     };
 

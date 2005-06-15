@@ -17,7 +17,7 @@ ProgressEval::setValues(const SimpleState& state, Progress16 progress16,
   {
     out[i] = composeValue(opening[i] & (~1), endgame[i] & (~1), progress16,
 			  progress.progress16(BLACK),
-			  progress.progress16(WHITE));
+			  progress.progress16(WHITE), 0, 0);
   }
 }
 
