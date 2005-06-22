@@ -224,9 +224,7 @@ computeBestMoveOfPlayer(int limit)
       // µÍ¾­´ý¤Ç¾¡
       int table_value;
       if (record->template hasGreaterLowerBound<P>
-	  (limit, base_t::winThreshold(P), table_value)
-	  || (best_move_in_table.getLogProb() 
-	      >= SearchTable::CheckmateSpecialDepth))
+	  (limit, base_t::winThreshold(P), table_value))
 	return best_move_in_table.getMove();
     }
     if ((! best_move_in_table.getMove().isNormal())
