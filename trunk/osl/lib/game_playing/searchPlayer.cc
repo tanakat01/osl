@@ -53,15 +53,31 @@ SearchPlayer::SearchPlayer(const SearchPlayer& copy)
   : config(copy.config),
     recorder_ptr(new SearchRecorder("/dev/null")),
     bigram_ptr(new search::BigramKillerMove()),
-    table_stack_ptr(new TableStack(*copy.table_stack_ptr)),
+    table_stack_ptr(),
     search_result_ptr(new SearchResult()),
     stop_flag(0)
 {
+  if (copy.table_stack_ptr)
+    table_stack_ptr.reset(new TableStack(*copy.table_stack_ptr));
 }
 
 osl::game_playing::
 SearchPlayer::~SearchPlayer()
 {
+}
+
+void osl::game_playing::
+SearchPlayer::enableTableStack(bool enable)
+{
+  if (enable)
+  {
+    if (! table_stack_ptr)
+      table_stack_ptr.reset(new TableStack());
+  }
+  else
+  {
+    table_stack_ptr.reset();
+  }
 }
 
 void osl::game_playing::
@@ -115,7 +131,8 @@ SearchPlayer::setUpTable(const GameState& gs, int draw)
   else
     table_ptr->clear();
   table_ptr->setVerbose(config.verbose);
-  table_stack_ptr->migrate(*table_ptr);
+  if (table_stack_ptr)
+    table_stack_ptr->migrate(*table_ptr);
 
   HistoryToTable::adjustTable(gs, *table_ptr, black_win, draw, white_win);
 
@@ -162,19 +179,23 @@ SearchPlayer::setVerbose(bool v)
 void osl::game_playing::
 SearchPlayer::pushMove(Move move)
 {
-  if (table_ptr.get() && (move == search_result_ptr->best_move))
+  if (table_stack_ptr)
   {
-    table_stack_ptr->pushMove(move, search_result_ptr->root, *table_ptr);
-  }
-  else
-  {
-    table_stack_ptr->pushMove(move);
+    if (table_ptr.get() && (move == search_result_ptr->best_move))
+    {
+      table_stack_ptr->pushMove(move, search_result_ptr->root, *table_ptr);
+    }
+    else
+    {
+      table_stack_ptr->pushMove(move);
+    }
   }
 }
 void osl::game_playing::
 SearchPlayer::popMove()
 {
-  table_stack_ptr->popMove();
+  if (table_stack_ptr)
+    table_stack_ptr->popMove();
 }
 
 int osl::game_playing::
