@@ -61,6 +61,8 @@ namespace osl
       void setNodeLimit(int node_limit);
       void setTableLimit(int size, int record_limit);
       void setVerbose(bool verbose=true);
+
+      void enableTableStack(bool enable=true);
       /** 所有権移転 */
       void resetRecorder(search::SearchRecorder *new_recorder);
 
