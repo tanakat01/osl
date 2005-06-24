@@ -1,10 +1,11 @@
 /* alarm.cc
  */
 #include "osl/misc/alarm.h"
+#include <stdexcept>
+#include <iostream>
+#include <cassert>
 #include <signal.h>
 #include <unistd.h>
-#include <cassert>
-#include <iostream>
 
 volatile int *osl::misc::Alarm::notify = 0;
 
@@ -21,6 +22,9 @@ bool osl::misc::
 Alarm::set(int timeout, AlarmSwitch notify)
 {
   assert(notify.notify);
+  assert(timeout > 0);
+  if (timeout <= 0)
+    throw std::range_error("negative or zero seconds in Alarm::set");
   if (Alarm::notify)
   {
     *notify.notify = UNAVAILABLE;
