@@ -1,0 +1,225 @@
+/* quiescenceRecord.h
+ */
+#ifndef _QUIESCENCERECORD_H
+#define _QUIESCENCERECORD_H
+
+#include "osl/checkmate/oracleAges.h"
+#include "osl/ptype.h"
+#include "osl/move.h"
+#include "osl/container/moveVector.h"
+#include "osl/stl/vector.h"
+#include <iosfwd>
+namespace osl
+{
+  namespace search
+  {
+    struct QSearchTraits
+    {
+      enum { 
+	/** 通常探索の最大 */
+	MaxDepth = 8,
+	/** 即詰の深さ */
+	CheckmateSpecialDepth = 127,
+	/** 駒損ループの深さ */
+	HistorySpecialDepth = 126,
+      };
+      enum { FirstThreat = 6, SecondThreat = 2 };
+      enum MoveType { 
+	UNKNOWN, KING_ESCAPE, CAPTURE, PROMOTE, CHECK,
+	ESCAPE, ATTACK, OTHER, 
+      };
+    };
+
+    struct QuiescenceFlags
+    {
+      unsigned int data;
+      enum Flags { 
+	/** 
+	 * 取る指手と重ならないように，取る以外の指手は取れるPTYPEと
+	 * 重ならないように設定する必要がある
+	 */
+	KING_ESCAPE = KING, PROMOTE = PTYPE_EMPTY, CHECK = PTYPE_EDGE,
+	DROP = PTYPE_SIZE, ALL_ESCAPE, MAJOR_PIECE_ATTACK, KNIGHT_ATTACK,
+	GOLDSILVER_ATTACK,
+	ADVANCE_BISHOP, KING8_ATTACK, ESCAPE_FROM_LAST_MOVE,
+	PINNED_ATTACK,
+	//
+	LAST_FLAG,
+      };      
+      QuiescenceFlags() : data(0)
+      {
+      }
+    private:
+      bool isGenerated(int type) const
+      {
+	return data & (1u << type);
+      }
+      void recordGeneration(int type)
+      {
+	data |= (1u << type);
+      }
+    public:
+      bool isGenerated(Ptype ptype) const
+      {
+	return isGenerated(static_cast<int>(ptype));
+      }
+      void recordGeneration(Ptype ptype)
+      {
+	recordGeneration(static_cast<int>(ptype));
+      }
+      bool isGenerated(Flags f) const
+      {
+	return isGenerated(static_cast<int>(f));
+      }
+      void recordGeneration(Flags f)
+      {
+	recordGeneration(static_cast<int>(f));
+      }
+      void clear() 
+      {
+	data = 0;
+      }
+    };
+      
+    /**
+     * QuiescenceSearch で表に保存するデータ
+     */
+    class QuiescenceRecord
+    {
+    public:
+      enum StaticValueType { UNKOWN, UPPER_BOUND, EXACT };
+      static const char *toString(StaticValueType);
+    private:
+      int upper_bound, lower_bound;
+      vector<Move> move_cache;
+      QuiescenceFlags flags;
+      Move best_move;
+      int static_value;
+      /** upper_bound, lower_bound, static_value を探索した深さ */
+      char upper_depth, lower_depth, static_value_depth;
+      char static_value_type;
+      bool visited;
+    public:
+      /**  oracle を試した数 */
+      AttackOracleAges attack_oracle, threatmate_oracle;
+
+      /**
+       * 使えない深さ.
+       * CAVEAT: -1 だと王手延長で depth が-1になった時にはまる
+       */
+      enum { InitialDepth = -128, };
+      QuiescenceRecord () 
+	: best_move(Move::INVALID()), 
+	  upper_depth(InitialDepth), lower_depth(InitialDepth),
+	  static_value_depth(InitialDepth), 
+	  static_value_type(UNKOWN), visited(false)
+      {
+      }
+      void setVisited(bool value=true) { 
+	assert(! (visited && value));
+	visited = value;
+      }
+      bool isVisited() const { return visited; }
+      void clear()
+      {
+	move_cache.clear();
+	flags.clear();
+	upper_depth = lower_depth = static_value_depth = InitialDepth;
+      }
+      void setStaticValue(StaticValueType type, int value, int depth)
+      {
+	assert((depth <= QSearchTraits::MaxDepth)
+	       || (depth == QSearchTraits::CheckmateSpecialDepth));
+	static_value_type = type;
+	static_value = value;
+	static_value_depth = depth;
+      }
+      void setLowerBound(int depth, int bound, Move best_move)
+      {
+	assert((depth <= QSearchTraits::MaxDepth)
+	       || (depth == QSearchTraits::CheckmateSpecialDepth));
+	if (depth >= lower_depth)
+	{
+	  lower_depth = depth;
+	  lower_bound = bound;
+	  this->best_move = best_move;
+	}
+      }
+      void setUpperBound(int depth, int bound)
+      {
+	assert((depth <= QSearchTraits::MaxDepth)
+	       || (depth == QSearchTraits::CheckmateSpecialDepth));
+	if (depth >= upper_depth)
+	{
+	  upper_depth = depth;
+	  upper_bound = bound;
+	}
+      }
+      void setHistoryValue(int value)
+      {
+	lower_bound = upper_bound = value;
+	lower_depth = upper_depth = QSearchTraits::HistorySpecialDepth;
+      }
+      void setHistoryValue(Move best_move, int value)
+      {
+	this->best_move = best_move;
+	setHistoryValue(value);
+      }
+      void reserveMoves(size_t new_size)
+      {
+	move_cache.reserve(move_cache.size()+new_size);
+      }
+    private:
+      void addMovesReserved(const MoveVector& new_moves)
+      {
+	move_cache.insert(move_cache.end(), 
+			  new_moves.begin(), new_moves.end());
+      }
+      void addMoves(const MoveVector& new_moves)
+      {
+	reserveMoves(new_moves.size());
+	addMovesReserved(new_moves);
+      }
+    public:
+      void addKillerMoves(const MoveVector& new_moves)
+      {
+	addMoves(new_moves);
+      }
+      void addKillerMovesReserved(const MoveVector& new_moves)
+      {
+	assert(move_cache.capacity() >= move_cache.size() + new_moves.size());
+	addMovesReserved(new_moves);
+      }
+      template <class MOVE_TYPE>
+      void addMoves(MOVE_TYPE type, const MoveVector& new_moves)
+      {
+	assert(! flags.isGenerated(type));
+	flags.recordGeneration(type);
+	addMoves(new_moves);
+      }
+
+      StaticValueType staticValueType() const { 
+	return static_cast<StaticValueType>(static_value_type); 
+      }
+      bool hasStaticValue() const { return staticValueType() != UNKOWN; }
+      int staticValue() const { assert(hasStaticValue()); return static_value; }
+      int staticValueDepth() const { return static_value_depth; }
+      int upperDepth() const { return upper_depth; }
+      int lowerDepth() const { return lower_depth; }
+      int upperBound() const { return upper_bound; }
+      int lowerBound() const { return lower_bound; }
+      const Move bestMove() const { return best_move; }
+      const vector<Move>& moves() const { return move_cache; }
+      QuiescenceFlags cacheFlags() const { return flags; }
+
+      void dump(std::ostream&) const;
+    };
+    
+  } // namespace search
+} // namespace osl
+
+#endif /* _QUIESCENCERECORD_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

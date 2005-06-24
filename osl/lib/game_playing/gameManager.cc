@@ -1,0 +1,122 @@
+/* gameManager.cc
+ */
+#include "osl/game_playing/gameManager.h"
+#include "osl/game_playing/gameState.h"
+#include "osl/game_playing/computerPlayer.h"
+#include "osl/game_playing/csaLogger.h"
+#include "osl/game_playing/csaStopwatch.h"
+#include "osl/record/csaRecord.h"
+#include "osl/sennichite.h"
+#include <iostream>
+
+osl::game_playing::
+GameManager::GameManager(ComputerPlayer *black, ComputerPlayer *white,
+			 CsaLogger *l)
+  : state(new GameState(SimpleState(HIRATE))), logger(l)
+{
+  players[playerToIndex(BLACK)] = black;
+  players[playerToIndex(WHITE)] = white;
+  computers[playerToIndex(BLACK)] = false;
+  computers[playerToIndex(WHITE)] = false;
+}
+
+osl::game_playing::
+GameManager::~GameManager()
+{
+}
+
+void osl::game_playing::
+GameManager::setComputerPlayer(Player turn, bool is_computer)
+{
+  computers[playerToIndex(turn)] = is_computer;
+  if (players[playerToIndex(turn)])
+    players[playerToIndex(turn)]->allowSpeculativeSearch(is_computer);
+}
+
+void osl::game_playing::
+GameManager::resetLogger(CsaLogger *l)
+{
+  logger.reset(l);
+}
+
+void osl::game_playing::
+GameManager::setTimeLeft(int black_time, int white_time)
+{
+  time_keeper.reset(black_time, white_time);
+}
+
+void osl::game_playing::
+GameManager::load(const char *csa_filename, bool verbose)
+{
+  if (state->moves())
+  {
+    std::cerr << "GameManager: game already started, load failure\n";
+    return;
+  }
+  if (verbose)
+    std::cerr << "loading " << csa_filename << "\n";
+  CsaFile csa_file(csa_filename);
+  state.reset(new GameState(csa_file.getInitialState()));
+  vector<Move> moves;
+  vector<int> times;
+  csa_file.getRecord().getMoves(moves, times);
+  assert(moves.size() == times.size());
+  for (size_t i=0; i<moves.size(); ++i)
+  {
+    if (verbose)
+      std::cerr << record::csa::show(moves[i]) << "\n"
+		<< "T" << times[i] << "\n";
+    if ((! state->state().isValidMove(moves[i]))
+	|| (! pushMove(moves[i], times[i]).isNormal()))
+    {
+      std::cerr << "invalid move " << i << " " << moves[i] << "\n";
+      break;
+    }
+  }
+}
+
+const osl::Move osl::game_playing::
+GameManager::computeMove(int& consumed)
+{
+  const Player turn = state->state().getTurn();
+  const int time_left = time_keeper.timeLeft(turn);
+  CsaStopwatch timer;
+  const Move best_move
+    = player(turn)->selectBestMove(*state, time_left);
+  consumed = timer.read();
+  return best_move;
+}
+
+const osl::Sennichite osl::game_playing::
+GameManager::pushMove(Move move, int seconds)
+{
+  assert(state->state().isValidMove(move));
+  time_keeper.pushMove(move.player(), seconds);
+  logger->pushMove(move, seconds);
+  logger->showTimeLeft(time_keeper);
+  const Sennichite result = state->pushMove(move);
+  if (player(BLACK))
+    player(BLACK)->pushMove(move);
+  if (player(WHITE))
+    player(WHITE)->pushMove(move);
+  return result;
+}
+
+void osl::game_playing::
+GameManager::popMove()
+{
+  time_keeper.popMove();
+  logger->popMove();
+  logger->showTimeLeft(time_keeper);
+  state->popMove();
+  if (player(BLACK))
+    player(BLACK)->popMove();
+  if (player(WHITE))
+    player(WHITE)->popMove();
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
