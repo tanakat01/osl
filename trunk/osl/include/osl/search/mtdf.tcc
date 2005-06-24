@@ -125,12 +125,13 @@ computeBestMoveIteratively(int limit, const int step,
       best_move = computeBestMove(limit_iterative, timer);
       if (base_t::table->isVerbose())
 	std::cerr << "selected " << record::csa::show(best_move) << "\n";
+      memory_tester.testTimeOut();
       if (best_move.isNormal())
       {
 	bool time_over = false;
 	if (! timer.isNegative())
 	{
-	  const int current_time_left = timer.getTimeLeftApprox();
+	  const int current_time_left = timer.getTimeLeftInSeconds();
 	  last_iteration_consumed = (last_time_left - current_time_left);
 	  last_time_left = current_time_left;
 	  if (current_time_left < last_iteration_consumed)
@@ -160,6 +161,7 @@ computeBestMoveIteratively(int limit, const int step,
       best_move = computeBestMove(limit, timer);
       if (best_move.isNormal())
 	break;
+      memory_tester.testTimeOut();
 
       // ほっておくと投了
       if (limit >= 2000)

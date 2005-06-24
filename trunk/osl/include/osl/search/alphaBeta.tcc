@@ -70,6 +70,7 @@ computeBestMoveIteratively(int limit, const int step,
 	(base_t::checkmateSearcher().totalNodeCount());
       base_t::recorder.finishSearch(search_move.getMove(), consumed,
 				    base_t::table->isVerbose());
+      base_t::testTimeOut();
 
       limit_iterative += step;
       last_best_move = search_move.getMove();
