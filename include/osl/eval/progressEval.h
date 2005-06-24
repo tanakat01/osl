@@ -29,7 +29,6 @@ namespace osl
       int black_pawn;
       int white_pawn;
     public:
-
       ProgressEval(const NumEffectState& state) 
 	: opening_eval(state), endgame_eval(state),
 	  current_progress(state),
@@ -58,37 +57,16 @@ namespace osl
 	assert(white.isValid());
 	assert(value_opening % 2 == 0);
 	assert(value_endgame % 2 == 0);
-	//
-	const int progressTable[16][16] = {
-	  { 0, 1, 1, 3, 3, 4, 5, 5, 5, 5, 5, 5, 8, 9,10,10},
-	  {-1, 0, 1, 2, 3, 4, 5, 5, 5, 5, 5, 5, 7, 8, 9,10},
-	  {-1,-1, 0, 1, 2, 3, 2, 6, 5, 7, 8, 8, 7, 8, 8, 9},
-	  {-3,-2,-1, 0, 1, 2, 2, 3, 7, 6, 8, 8, 6, 8, 8, 8},
-	  {-3,-3,-2,-1, 0, 1, 2, 3, 4, 5, 4, 6, 6, 6, 8, 8},
-	  {-4,-4,-3,-3,-1, 0, 1, 3, 4, 3, 5, 5, 6, 6, 8, 8},
-	  {-5,-5,-2,-2,-2,-1, 0, 2, 3, 2, 3, 4, 6, 5, 8, 8},
-	  {-5,-5,-6,-3,-3,-3,-2, 0, 1, 3, 4, 4, 7, 5, 8, 8},
-	  {-5,-5,-5,-7,-4,-4,-3,-1, 0, 1, 3, 4, 5, 5, 7, 7},
-	  {-5,-5,-7,-6,-5,-3,-2,-3,-1, 0, 1, 2, 5, 5, 7, 7},
-	  {-5,-5,-8,-8,-4,-5,-3,-4,-3,-1, 0, 2, 4, 4, 6, 6},
-	  {-5,-5,-8,-8,-6,-5,-4,-4,-4,-2,-2, 0, 3, 4, 6, 6},
-	  {-8,-7,-7,-6,-6,-6,-6,-7,-5,-5,-4,-3, 0, 3, 5, 6},
-	  {-9,-8,-8,-8,-6,-6,-5,-5,-5,-5,-4,-4,-3, 0, 5, 6},
-	  {-10,-9,-8,-8,-8,-8,-8,-8,-7,-7,-6,-6,-5,-5, 0, 4},
-	  {-10,-10,-9,-8,-8,-8,-8,-8,-7,-7,-6,-6,-6,-6,-4, 0}
-	};
-	//
-        int result = value_opening*(16-progress16.value())
+	int result = value_opening*(16-progress16.value())
 	  + value_endgame*progress16.value();
 	const int black_progress = black.value();
 	const int white_progress = white.value();
 	if (black_progress != white_progress)
-	  {
-	    //const int bonus = Ptype_Eval_Table.value(newPtypeO(BLACK, BISHOP));
-	    //result += (bonus * 2 + Ptype_Eval_Table.value(newPtypeO(BLACK, PAWN))) * (white_progress - black_progress) * progress16.value() / 16;
-	    result +=  32 * Ptype_Eval_Table.value(newPtypeO(BLACK, PAWN)) * progressTable[black_progress][white_progress];
-	    result &= ~1;
-	  }
+	{
+	  const int bonus = Ptype_Eval_Table.value(newPtypeO(BLACK, BISHOP));
+	  result += (bonus * 2 + Ptype_Eval_Table.value(newPtypeO(BLACK, PAWN))) * (white_progress - black_progress) * progress16.value() / 16;
+	  result &= ~1;
+	}
 	if (black_p > 1)
 	{
 	  result -= Ptype_Eval_Table.value(newPtypeO(BLACK, PAWN)) *
