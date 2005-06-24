@@ -1,0 +1,165 @@
+/* searchBase.h
+ */
+#ifndef _SEARCHBASE_H
+#define _SEARCHBASE_H
+
+#include "osl/search/searchEvalBase.h"
+#include "osl/search/searchRecorder.h"
+#include "osl/search/searchTable.h"
+#include "osl/search/realizationProbability.h"
+#include "osl/search/simpleHashRecord.h"
+#include "osl/search/searchWindow.h"
+#include "osl/hash/hashCollision.h"
+#include "osl/hash/hashKey.h"
+#include "osl/state/numEffectState.h"
+#include <cassert>
+namespace osl
+{
+  namespace search
+  {
+    class SimpleHashTable;
+
+    /**
+     * MTDF と SearchFramework に共通の
+     * 小物のメソッド.
+     */
+    template<typename Eval, typename MoveGenerator, 
+	     typename Table, typename Recorder, typename Probabilities>
+    struct SearchBase :
+      protected SearchEvalBase<Eval>
+    {
+      // types
+      typedef Eval eval_t;
+      typedef SearchEvalBase<eval_t> base_t;
+    
+      typedef MoveGenerator MoveGenerator_t; // 名前のつけ方どうする?
+      typedef Probabilities Probabilities_t;
+    protected:
+      Recorder& recorder;
+      Table *table;		// acquaintance
+    public:
+      SearchBase(Recorder& r, Table *t) : recorder(r), table(t)
+      {
+	assert(table);
+      }
+      virtual ~SearchBase() {}
+      virtual bool abort(Move) const { return false; }
+      /** 
+       * テーブルの指手の正しさを確かめる
+       *
+       * ついでに実現確率のチェックもする
+       * HashKey のconflict があるとtable から牽いた move が不正であることがある
+       * conflict で turn の違いがあると isAlmostValidMove ではチェックできない
+       * ことに注意
+       */
+      bool validTableMove(const NumEffectState& state,
+			  const MoveLogProb& move, int limit) const
+      {
+	if ((limit < move.getLogProb()) || (! move.validMove()))
+	  return false;
+	if (move.getMove().isPass())
+	  return false;		// TODO: この条件分岐は取れそうな気がする
+	const bool valid
+	  = ((move.getMove().player() != state.getTurn())
+	     || state.isAlmostValidMove<false>(move.getMove()));
+	if (! valid)
+	{
+	  // 本来ここに来てはいけない
+	  recorder.recordInvalidMoveInTable(state, move, limit);
+	  throw hash::HashCollision();
+	}
+	return valid;
+      }
+
+      void recordLowerBound(Player P,
+			    SimpleHashRecord *record, int limit,
+			    const SearchMove& best_move, int val) const
+      {
+	assert(limit >= 0);
+	recorder.tableStoreLowerBound(P, best_move.moveLogProb(), val, limit);
+	if (best_move.validMove())
+	{
+	  // 局面表の再利用をしている場合，best_move.record は null の場合あり
+	  if (! (isWinValue(P, val) || isWinValue(alt(P), val)
+		 || (val == drawValue()) || best_move.getMove().isPass()))
+	  {
+	    if (! best_move.record)
+	      abort(best_move.getMove());
+	    assert(best_move.record || abort(best_move.getMove()));
+	  }
+	  MoveLogProb store_move = best_move.moveLogProb();
+	  store_move.setLogProbAtLeast(Probabilities::TableMove);
+	  record->setLowerBound(P, limit, 
+				SearchMove(store_move, best_move.record), val);
+	}
+	else
+	{
+	  record->setLowerBound(P, limit, best_move, val);
+	}
+      }
+      void recordUpperBound(Player P,
+			    SimpleHashRecord *record, int limit,
+			    const SearchMove& best_move, int val) const
+      {
+	assert(limit >= 0);
+	recorder.tableStoreUpperBound(P, best_move.moveLogProb(), val, limit);
+
+	if (best_move.validMove())
+	{
+	  if (! (isWinValue(P, val) || isWinValue(alt(P), val)
+		 || (val == drawValue()) || best_move.getMove().isPass()))
+	    assert(best_move.record || abort(best_move.getMove()));
+	  MoveLogProb store_move = best_move.moveLogProb();
+	  store_move.setLogProbAtLeast(Probabilities::TableMove);
+	  record->setUpperBound(P, limit, 
+				SearchMove(store_move, best_move.record), val);
+	}
+	else
+	{
+	  record->setUpperBound(P, limit, best_move, val);
+	}
+      }
+    private:
+      void recordCheckmateResult(Player P, SimpleHashRecord *record,
+				 int val, Move move) const
+      {
+	assert(isWinValue(P,val) || isWinValue(alt(P),val));
+	const int limit = SearchTable::CheckmateSpecialDepth;
+	const MoveLogProb best_move(move, 101);
+	recorder.tableStoreLowerBound(P, best_move, val, limit);
+	recorder.tableStoreUpperBound(P, best_move, val, limit);
+	record->setAbsoluteValue(best_move.getMove(), val,
+				 SearchTable::CheckmateSpecialDepth);
+      }
+    public:
+      /** 詰将棋の見つけた勝 */
+      void recordWinByCheckmate(Player P, SimpleHashRecord *record,
+				Move check_move) const
+      {
+	assert(record);
+	recordCheckmateResult(P, record, winByCheckmate(P), check_move);
+      }
+      /** 詰将棋の見つけた敗 */
+      void recordLoseByCheckmate(Player P, SimpleHashRecord *record) const
+      {
+	assert(record);
+	recordCheckmateResult(P, record, winByCheckmate(alt(P)), Move::INVALID());
+      }
+
+      using base_t::isWinValue;
+      using base_t::winByCheckmate;
+      using base_t::winByFoul;
+      using base_t::winByLoop;
+      using base_t::minusInfty;
+      using base_t::drawValue;
+    
+    };
+  } // namespace search
+} // namespace osl
+
+
+#endif /* _SEARCHBASE_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
