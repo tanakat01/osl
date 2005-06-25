@@ -124,7 +124,7 @@ CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
 	mate.o defense.o probTable.o kingEscape.o gold.o\
 	pawn.o silver.o fullWidth.o ptypePtypeProbTable.o categoryUtil.o \
-        attackDefenceAroundKing.o \
+        attackDefenceAroundKing.o majorPiece.o \
 	analyzer/probOfEachCategory.o analyzer/categoryMoveVector.o \
 	bigramPosition.o
 STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \

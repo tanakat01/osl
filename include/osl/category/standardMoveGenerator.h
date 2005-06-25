@@ -20,6 +20,7 @@
 #include "osl/category/classify.h"
 #include "osl/category/pass.h"
 #include "osl/category/gold.h"
+#include "osl/category/majorPiece.h"
 
 #define CL(x,y) CategoryList<x,y >
 namespace osl
@@ -139,9 +140,10 @@ namespace osl
 						       CL(Capture<KNIGHT>,
 							  CL(Capture<LANCE>,
 							     CL(AddEffectToLastMove,
-								CL(LegacyClassifier,
-								   NullCategory
-								  )))))))))))))))))))))
+								CL(SafeDropMajorPiece,
+								   CL(LegacyClassifier,
+								      NullCategory
+								     ))))))))))))))))))))))
       LegacyMoveGenerator;
 #ifdef USE_NEW_GENERATOR
     typedef NewMoveGenerator StandardMoveGenerator;
