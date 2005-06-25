@@ -83,12 +83,12 @@ namespace osl
       const Progress16 progress16() const { return current_progress.progress16(); }
       int value() const
       {
-	assert(pawn_on_stand[BLACK] >= 0);
-	assert(pawn_on_stand[WHITE] >= 0);
+	assert(pawn_on_stand[playerToIndex(BLACK)] >= 0);
+	assert(pawn_on_stand[playerToIndex(WHITE)] >= 0);
 	return composeValue(opening_eval.value(), endgame_eval.value(), 
 			    progress16(), current_progress.progress16(BLACK),
 			    current_progress.progress16(WHITE),
-			    pawn_on_stand[BLACK], pawn_on_stand[WHITE]);
+			    pawn_on_stand[playerToIndex(BLACK)], pawn_on_stand[playerToIndex(WHITE)]);
       }
       static void setValues(const SimpleState&, Progress16 progress16,
 			    container::PieceValues&);
@@ -109,8 +109,8 @@ namespace osl
 	if (ptype == PAWN)
 	{
 	  pawn_on_stand[playerToIndex(state.getTurn())]--;
-	  assert(pawn_on_stand[BLACK] >= 0);
-	  assert(pawn_on_stand[WHITE] >= 0);
+	  assert(pawn_on_stand[playerToIndex(BLACK)] >= 0);
+	  assert(pawn_on_stand[playerToIndex(WHITE)] >= 0);
 	}
       }
       void doCaptureMove(const NumEffectState& state,
@@ -123,8 +123,8 @@ namespace osl
 	if (unpromote(victim.ptype()) == PAWN)
 	{
 	  pawn_on_stand[playerToIndex(state.getTurn())]++;
-	  assert(pawn_on_stand[BLACK] >= 0);
-	  assert(pawn_on_stand[WHITE] >= 0);
+	  assert(pawn_on_stand[playerToIndex(BLACK)] >= 0);
+	  assert(pawn_on_stand[playerToIndex(WHITE)] >= 0);
 	}
       }
     public:
