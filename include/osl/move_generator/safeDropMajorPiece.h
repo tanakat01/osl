@@ -17,7 +17,7 @@ namespace osl
 	const bool has_bishop = state.template hasPieceOnStand<P,BISHOP>();
 	const bool has_rook = state.template hasPieceOnStand<P,ROOK>();
 
-	if (!(has_rook || has_bishop))
+	if (!has_rook && !has_bishop)
 	  return;
 
 	int start_y;
@@ -31,7 +31,7 @@ namespace osl
 	  {
 	    Position position(x, y);
 	    if (state.getPieceOnBoard(position).isEmpty()
-		&& state.countEffect(alt(P), position) == 0)
+		&& !state.hasEffectBy(alt(P), position))
 	    {
 	      if (has_rook)
 	      {
