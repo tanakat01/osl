@@ -137,6 +137,8 @@ namespace osl
       void setBestMove(const NtesukiMove& m, int pass_left)
       {
 	ntesuki_assert(best_move[pass_left].isInvalid());
+	ntesuki_assert(!m.isInvalid());
+	ntesuki_assert(m.getRecord());
 	best_move[pass_left] = m;
       }
 

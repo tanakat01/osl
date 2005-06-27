@@ -95,8 +95,10 @@ namespace osl
        */
       template <Player P>
       void attack(const HashKey& key,
-		  unsigned int proofLimit, unsigned int disproofLimit,
-		  const int pass_left, unsigned short distance,
+		  unsigned int proofLimit,
+		  unsigned int disproofLimit,
+		  int pass_left,
+		  unsigned short distance,
 		  int non_checkmove_count);
 
       /**
@@ -104,8 +106,10 @@ namespace osl
        */
       template <Player P>
       void defense(const HashKey& key,
-		   unsigned int proofLimit, unsigned int disproofLimit,
-		   int pass_left, Position last_to,
+		   unsigned int proofLimit,
+		   unsigned int disproofLimit,
+		   int pass_left,
+		   Position last_to,
 		   unsigned short distance,
 		   int non_checkmove_count);
 

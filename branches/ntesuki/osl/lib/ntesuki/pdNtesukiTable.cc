@@ -299,18 +299,26 @@ isConsistent(const HashKey& key, const NumEffectState& state) const
     }
   }
 
-  if (key.isPlayerOfTurn(attacker))
+  if (key.isPlayerOfTurn(attacker))//attacker
   {
     for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
     {
-      if (record->getBestMove(i).isNormal()
-	  && !(record->getPdNtesukiResult(i).isCheckmateSuccess())
-	  )
+      if (record->getBestMove(i).isNormal())
       {
-	std::cerr << "\nbest move set and not a checkmate\n"
-		  << state << "pass_left\t" << i
-		  << "\n" << record->getPdNtesukiResult(i) << "\n";
-	return false;
+	if (!(record->getPdNtesukiResult(i).isCheckmateSuccess()))
+	{
+	  std::cerr << "\nbest move set and not a checkmate\n"
+		    << state << "pass_left\t" << i
+		    << "\n" << record->getPdNtesukiResult(i) << "\n";
+	  return false;
+	}
+	if (!record->getBestMove(i).getRecord())
+	{
+	  std::cerr << "\nbest move set but record not set\n"
+		    << state << "pass_left\t" << i
+		    << "\n" << record->getPdNtesukiResult(i) << "\n";
+	  return false;
+	}
       }
     }
 
@@ -328,18 +336,55 @@ isConsistent(const HashKey& key, const NumEffectState& state) const
       }
     }
   }
-  else
+  else//defender
   {
+    const Position defense_king_position
+      = state.getKingPosition(state.getTurn());
+    const bool under_attack
+      = state.hasEffectBy(alt(state.getTurn()), defense_king_position);
+    
+    bool is_fail = true;
     for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
     {
-      if (!record->getBestMove(i).isInvalid()
-	  && !(record->getPdNtesukiResult(i).isCheckmateFail())
-	  )
+      if (!under_attack && 0 == i) continue;
+      if (record->getPdNtesukiResult(i).isCheckmateFail())
       {
-	std::cerr << "\nbest move set and not a checkmate-fail\n"
-		  << state << "pass_left\t" << i
-		  << "\n" << record->getPdNtesukiResult(i) << "\n";
-	return false;
+	if (!is_fail)
+	{
+	  std::cerr << "\nntesuki fail set for " << i
+		    << " although results for less pass_lefts not disproved\n"
+		    << state;
+
+	  for (size_t j = 0; j < PdNtesukiRecord::SIZE; ++j)
+	  {
+	    std::cerr << j << "\t" << record->getPdNtesukiResult(j) << "\n";
+	  }
+	  return false;
+	}
+      }
+      else
+      {
+	is_fail = false;
+      }
+    }
+    for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
+    {
+      if (!record->getBestMove(i).isInvalid())
+      {
+	if(!(record->getPdNtesukiResult(i).isCheckmateFail()))
+	{
+	  std::cerr << "\nbest move set and not a checkmate-fail\n"
+		    << state << "pass_left\t" << i
+		    << "\n" << record->getPdNtesukiResult(i) << "\n";
+	  return false;
+	}
+	if (!record->getBestMove(i).getRecord())
+	{
+	  std::cerr << "\nbest move set but record not set\n"
+		    << state << "pass_left\t" << i
+		    << "\n" << record->getPdNtesukiResult(i) << "\n";
+	  return false;
+	}
       }
     }
     for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
