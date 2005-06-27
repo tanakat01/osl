@@ -24,7 +24,8 @@ namespace osl
 	CHECK_FLAG = 1,			/** If this move is a check move. */
 	PAWN_DROP_CHECKMATE_FLAG = 2,	/** If this move is a pawn drop checkmate foul. */
 	ATTACK_BACK_FLAG = 4,		/** If this move is an attack back. */
-	//8, 16, 32, 64, 128 not used
+	IMMEDIATE_CHECKMATE = 8,	/** If this move is an immidiate checkmate. */
+	//16, 32, 64, 128 not used
 	IS_SUCCESS_SHIFT = 16,		/** This move leads to checkmate success. */
 	IS_SUCCESS_BASE = 1 << IS_SUCCESS_SHIFT,
 	IS_SUCCESS_MASK = 0xff * IS_SUCCESS_BASE,
@@ -68,6 +69,16 @@ namespace osl
       {
 	return 	(flags & CHECK_FLAG) == CHECK_FLAG;
       }
+
+      void setImmediateCheckmate()
+      {
+	flags |= (IS_SUCCESS_MASK | IMMEDIATE_CHECKMATE);
+      };
+
+      bool isImmediateCheckmate()const
+      {
+	return flags & IMMEDIATE_CHECKMATE;
+      };
 
       void setCheckmateSuccess(int pass_left)
       {

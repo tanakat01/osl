@@ -102,15 +102,15 @@ attackForProof(const HashKey& key,
 
   PdNtesukiRecord *record =
     getTable<attacker>().allocate(key, distance);
+  ntesuki_assert(record->getBestMove(pass_left).isInvalid());
+
   PdNtesukiRecord *record_orig =
     getTable<attacker>().find(key_orig);
-
   ntesuki_assert(record_orig);
   ntesuki_assert(record_orig->getPdNtesukiResult(pass_left).isCheckmateSuccess());
   /* record_orig->getBestMove(pass_left) != Move::INVALID()
    * might no hold, as we might have been proven for a less ntesuki
    */
-  ntesuki_assert(record->getBestMove(pass_left).isInvalid());
 
   if (record->isVisited())
   {
@@ -119,25 +119,32 @@ attackForProof(const HashKey& key,
   }
   ntesuki_assert(!record->getPdNtesukiResult(pass_left).isCheckmateSuccess());
 
-  /* See if we have immediate checkmate */
+  /* Immediate checkmate まわりのチェック
+   */
   Move check_move;
   if (ImmediateCheckmate::hasCheckmateDrop<P>(state, check_move))
   {
     NtesukiMove ntesuki_move(check_move);
     ntesuki_move.setCheck();
+    ntesuki_move.setImmediateCheckmate();
 
     record->moves.push_back(ntesuki_move);
-    result = ProofDisproof::Checkmate();
-    PdNtesukiRecord *record_child = getTable<attacker>().allocate(key.newHashWithMove(check_move),
-								  distance + 1);
-    
-    ntesuki_move.setRecord(record_child);
-    record->setPdNtesukiResult(pass_left, result);
-    TRY_DFPN;
-    record->setBestMove(ntesuki_move, pass_left);
-    CATCH_DFPN;
-    record_child->setPdNtesukiResult(pass_left, ProofDisproof::NoEscape());
 
+    result = ProofDisproof::Checkmate();
+    for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
+    {
+      record->setBestMove(ntesuki_move, i);
+      record->setPdNtesukiResult(i, result);
+    }
+
+    RETURN;
+  }
+
+  /* Simulation 元が immediate checkmate ならこの先は simulate できない */
+  NtesukiMove best_move = record_orig->getBestMove(pass_left);
+  if (best_move.isImmediateCheckmate())
+  {
+    result = ProofDisproof::NoCheckmate();
     RETURN;
   }
 
@@ -172,8 +179,6 @@ attackForProof(const HashKey& key,
     RETURN;
   }
   ntesuki_assert(record_orig->getBestMove(pass_left) != NtesukiMove::INVALID());
-
-  NtesukiMove best_move = record_orig->getBestMove(pass_left);
 
   /* invalid move となってしまった */
   if (!state.template isAlmostValidMove<false>(best_move.getMove()))
@@ -563,6 +568,13 @@ startFromAttackProof(const HashKey& key,
   if (!record_orig->getPdNtesukiResult(pass_left).isCheckmateSuccess())
   {
     ntesuki_assert(pass_left != 0);
+    PdNtesukiRecord *record = getTable<attacker>().find(key);
+    if (record &&
+	record->getPdNtesukiResult(pass_left - 1).isFinal())
+    {
+      return record->getPdNtesukiResult(pass_left - 1).isCheckmateSuccess();
+    }
+    
     return startFromAttackProof<P>(key, key_orig, pass_left - 1, distance);
   }
   ++proof_count;

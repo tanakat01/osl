@@ -1,6 +1,7 @@
 #include "osl/ntesuki/pdNtesukiRecord.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/checkmate/libertyEstimator.h"
+#include <iostream>
 #include <algorithm>
 
 osl::ntesuki::PdNtesukiRecord::
@@ -30,11 +31,11 @@ setUpAttackNode(const NumEffectState& state,
   {
     NtesukiMove ntesuki_move(check_move);
     ntesuki_move.setCheck();
-    ntesuki_move.setCheckmateSuccess(pass_left);
+    ntesuki_move.setImmediateCheckmate();
 
     moves.push_back(ntesuki_move);
-    setBestMove(ntesuki_move, pass_left);
-    setPdNtesukiResult(pass_left, ProofDisproof::Checkmate());
+    std::fill(best_move.begin(), best_move.end(), ntesuki_move);
+    std::fill(elements.begin(), elements.end(), ProofDisproof::Checkmate());
 
     return;
   }
@@ -114,5 +115,18 @@ namespace osl
 			    NtesukiDefenseMoveGenerator *gdm,
 			    bool under_attack,
 			    const Position& last_to);
+    std::ostream&
+    operator<<(std::ostream& os, const PdNtesukiRecord& record)
+    {
+      os << "visited:\t"  << record.isVisited() << "\n";
+      
+      for(size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
+      {
+	os << i << "\t"
+	   << record.getBestMove(i) << "\t"
+	   << record.getPdNtesukiResult(i) << "\n";
+      }
+      return os;
+    }
   }
 }

@@ -6,9 +6,14 @@
 #include <stdexcept>
 
 #ifndef NDEBUG
+#if 0
+#define ntesuki_assert(assertion)\
+assert(assertion)
+#else
 #define ntesuki_assert(assertion)\
 if (!(assertion))\
  throw DfpnError("assertion failed", __FILE__, __LINE__);
+#endif
 #else
 #define ntesuki_assert(assertion)
 #endif
@@ -22,8 +27,7 @@ try\
 }\
 catch (DfpnError err)\
 {\
-  std::cerr << state << pass_left << "\n";\
-  ntesuki_assert(false);\
+ ntesuki_assert(false);\
 }
 #else
 #define TRY_DFPN
