@@ -19,6 +19,12 @@ namespace osl
       unsigned int node_count;
       /** 経過をどこまで表示するか */
       bool verbose;
+
+      /** Simulation 結果の統計 */
+      unsigned int proof_count;
+      unsigned int proof_success_count;
+      unsigned int disproof_count;
+      unsigned int disproof_success_count;
     public:
       bool debug;
     private:
@@ -41,11 +47,11 @@ namespace osl
 
       /* Utilities
        */
-      bool find_move(const NtesukiMove& move, const NtesukiMoveList &moves)
+      const NtesukiMove* find_move(const NtesukiMove& move, const NtesukiMoveList &moves)
       {
 	for (size_t i = 0; i < moves.size(); ++i)
-	  if (move == moves[i]) return true;
-	return false;
+	  if (move == moves[i]) return &(moves[i]);
+	return NULL;
       }
 
       template<Player P>

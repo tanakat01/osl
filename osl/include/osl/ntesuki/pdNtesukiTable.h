@@ -44,7 +44,7 @@ namespace osl
       };
 
     private:
-      typedef hash_map<HashKey, RecordList> ntesuki_hash_map;
+      typedef hash_map<SignatureKey, RecordList> ntesuki_hash_map;
 
     public:
       class Table : public ntesuki_hash_map
@@ -71,11 +71,11 @@ namespace osl
 	{
 	  if (numEntry < capacity)
 	  {
-	    RecordList *record_list = &(ntesuki_hash_map::operator[](key));
+	    RecordList *record_list = &(ntesuki_hash_map::operator[](key.getSignatureKey()));
 	    for (RecordList::iterator p = record_list->begin();
 		 p != record_list->end(); ++p)
 	    {
-	      if (true)//ここに条件を書く
+	      if (p->key.getPieceStand() == key.getPieceStand())//ここに条件を書く
 	      {
 		++numCacheHit;
 		return &(*p);
@@ -110,7 +110,7 @@ namespace osl
 	RecordList *findState(const HashKey& key)
 	{
 	  ntesuki_hash_map::iterator hit =
-	    ntesuki_hash_map::find(key);
+	    ntesuki_hash_map::find(key.getSignatureKey());
 	  if (hit == ntesuki_hash_map::end())
 	  {
 	    return 0;
@@ -127,7 +127,7 @@ namespace osl
 	PdNtesukiRecord *find(const HashKey& key)
 	{
 	  ntesuki_hash_map::iterator hit =
-	    ntesuki_hash_map::find(key);
+	    ntesuki_hash_map::find(key.getSignatureKey());
 	  if (hit == ntesuki_hash_map::end())
 	  {
 	    return 0;
@@ -135,7 +135,7 @@ namespace osl
 	  for (RecordList::iterator p = hit->second.begin();
 	       p != hit->second.end(); ++p)
 	  {
-	    if (true)//ここに条件を書く
+	    if (p->key.getPieceStand() == key.getPieceStand())//ここに条件を書く
 	    {
 	      ++numCacheHit;
 	      return &(*p);

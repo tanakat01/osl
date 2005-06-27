@@ -200,7 +200,7 @@ void dfpnNtesukiTest::test1tesuki1()
   NumEffectState nState(state);
   NtesukiSearcher searcher(nState, gam.get(), gdm.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn());
+  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), 320000);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
 

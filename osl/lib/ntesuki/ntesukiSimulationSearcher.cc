@@ -17,6 +17,10 @@ NtesukiSimulationSearcher(state_t& state,
 			  bool verbose)
   : node_count(0),
     verbose(verbose),
+    proof_count(0),
+    proof_success_count(0),
+    disproof_count(0),
+    disproof_success_count(0),
     debug(false),
     state(state),
     gam(gam),
@@ -33,6 +37,8 @@ osl::ntesuki::NtesukiSimulationSearcher::
   if (verbose)
     std::cerr << "~NtesukiSimulationSeacher:\t("
 	      << node_count
+	      << ")\tproof(" << proof_success_count << "/" << proof_count
+	      << ")\tdisproof(" << disproof_success_count << "/" << disproof_count
 	      << ")" << std::endl;
 }
 
