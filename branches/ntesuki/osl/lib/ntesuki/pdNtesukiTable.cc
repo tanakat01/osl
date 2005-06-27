@@ -88,6 +88,14 @@ checkAttackProof(const osl::ntesuki::PdNtesukiTable* table,
 		 int pass_left)
 {
   const NtesukiMove m = record->getBestMove(pass_left);
+  if (m.isImmediateCheckmate()) return true;
+
+  if (m.isInvalid())
+  {
+    std::cerr << state << "\nan invalid move is best move\n"
+	      << m << "\n";
+    return false;
+  }
   const HashKey key_child = key.newHashWithMove(m.getMove());
   const PdNtesukiRecord* record_child = table->find(key_child);
   if (!record_child || 
@@ -312,7 +320,8 @@ isConsistent(const HashKey& key, const NumEffectState& state) const
 		    << "\n" << record->getPdNtesukiResult(i) << "\n";
 	  return false;
 	}
-	if (!record->getBestMove(i).getRecord())
+	if (!record->getBestMove(i).getRecord() &&
+	    !record->getBestMove(i).isImmediateCheckmate())
 	{
 	  std::cerr << "\nbest move set but record not set\n"
 		    << state << "pass_left\t" << i

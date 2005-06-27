@@ -78,12 +78,11 @@ namespace osl
        */
     private:
       CArray<PdNtesukiResult, SIZE> elements;
+      CArray<NtesukiMove, SIZE> best_move;
+
       bool visited;
       PathEncoding path;
       PdNtesukiRecord();
-
-    private:
-      CArray<NtesukiMove, SIZE> best_move;
 
     public:
       /** root 井日及瘉羶由旦及覃峊 */
@@ -95,12 +94,12 @@ namespace osl
       PdNtesukiRecord(signed short distance,
 		      const HashKey& key);
 
-      void setPdNtesukiResult(int i, const PdNtesukiResult& r)
+      inline void setPdNtesukiResult(int i, const PdNtesukiResult& r)
       {
 	elements[i] = r;
       }
 
-      const PdNtesukiResult getPdNtesukiResult(int i) const
+      inline const PdNtesukiResult getPdNtesukiResult(int i) const
       {
 	return elements[i];
       }
@@ -137,8 +136,8 @@ namespace osl
       void setBestMove(const NtesukiMove& m, int pass_left)
       {
 	ntesuki_assert(best_move[pass_left].isInvalid());
-	ntesuki_assert(!m.isInvalid());
-	ntesuki_assert(m.getRecord());
+	ntesuki_assert(!best_move[pass_left].isAttackBack());
+	ntesuki_assert(m.getRecord() || m.isImmediateCheckmate());
 	best_move[pass_left] = m;
       }
 
@@ -162,8 +161,8 @@ namespace osl
 		       NtesukiDefenseMoveGenerator *gdm,
 		       bool under_attack,
 		       const Position& last_to);
-
     };
+    std::ostream& operator<<(std::ostream&, const osl::ntesuki::PdNtesukiRecord&);
   }
 }
 
