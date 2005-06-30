@@ -148,8 +148,7 @@ attackForProof(const HashKey& key,
     RETURN;
   }
 
-  PdNtesukiRecord::VisitLock visitLock(record, __FILE__,
-				       __LINE__, state);
+  PdNtesukiRecord::VisitLock visitLock(record);
   /* n が少ないときの結果を参照 */
   if ((pass_left > 0) && 
       record_orig->getPdNtesukiResult(pass_left - 1).isCheckmateSuccess())
@@ -160,8 +159,7 @@ attackForProof(const HashKey& key,
     }
     else
     {
-      PdNtesukiRecord::UnVisitLock unVisitLock(record, __FILE__,
-					       __LINE__, state);
+      PdNtesukiRecord::UnVisitLock unVisitLock(record);
 
       TRY_DFPN;
       attackForProof<P>(key, key_orig, pass_left - 1, distance);
@@ -289,8 +287,7 @@ defenseForProof(const HashKey& key,
     result = ProofDisproof::LoopDetection();
     RETURN;
   }
-  PdNtesukiRecord::VisitLock visitLock(record, __FILE__,
-				       __LINE__, state);
+  PdNtesukiRecord::VisitLock visitLock(record);
 
   record->distance =
     (distance < record->distance) ? distance : record->distance;
@@ -329,8 +326,7 @@ defenseForProof(const HashKey& key,
     }
     else
     {
-      PdNtesukiRecord::UnVisitLock unVisitLock(record, __FILE__,
-					       __LINE__, state);
+      PdNtesukiRecord::UnVisitLock unVisitLock(record);
       defenseForProof<P>(key, key_orig,
 			 pass_left - 1, distance, last_to);
     }
