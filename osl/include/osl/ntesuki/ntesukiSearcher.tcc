@@ -430,12 +430,13 @@ attack(const HashKey& key,
 	      record_child->getPdNtesukiResult(pass_left).
 	      isPawnDropFoul(move.getMove()))
 	  {
-	    moves[i].setPawnDropCheckmate();
-	    moves[i].setCheckmateFail(pass_left);
+	    move.setPawnDropCheckmate();
+	    move.setCheckmateFail(pass_left);
 	    continue;
 	  }
 	  ntesuki_assert(disproof >= ProofDisproof::DISPROOF_LIMIT);
 	  result = ProofDisproof::Checkmate();
+	  move.setCheckmateSuccess(pass_left);
 	  record->setPdNtesukiResult(pass_left, result);
 	  TRY_DFPN;
 	  record->setBestMove(move, pass_left);
@@ -450,6 +451,16 @@ attack(const HashKey& key,
       {
       }
 
+      /* Proof Disproof の調整はここで
+       */
+      if (!move.isCheck())
+      {
+	//proof = addWithSaturation(ProofDisproof::PROOF_LIMIT, proof, 100);
+	proof += 15;//KOKO_CH
+      }
+
+      /* ここからこの手の Proof Disproof を利用して計算
+       */
       min_proof = std::min(proof, min_proof);
 
       if (!is_old)
@@ -465,9 +476,10 @@ attack(const HashKey& key,
 	min_old_child_age = std::min(record_child->distance, min_old_child_age);
        }
 
+
       if (proof < proof_child)
       {
-	best_move = &(record->moves[i]);
+	best_move = &move;
 	proof_child2 = proof_child;
 	proof_child = proof;
 	disproof_child = disproof;
@@ -560,6 +572,7 @@ attack(const HashKey& key,
     else if (result.isCheckmateSuccess())
     {
       result = ProofDisproof::Checkmate();
+      best_move->setCheckmateSuccess(pass_left);
       record->setPdNtesukiResult(pass_left, result);
       TRY_DFPN;
       ntesuki_assert(best_move->getRecord());
@@ -766,6 +779,7 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
 	  {
 	    /* ループ発見 */
 	    result = ProofDisproof::LoopDetection();
+	    move.setCheckmateFail(pass_left);
 	    record->setPdNtesukiResult(pass_left, result);
 	    TRY_DFPN;
 	    record->setBestMove(move, pass_left);
@@ -785,6 +799,7 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
 	  {
 	    ntesuki_assert(proof >= ProofDisproof::PROOF_LIMIT);
 	    result = record_child->getPdNtesukiResult(pass_left);
+	    move.setCheckmateFail(pass_left);
 	    record->setPdNtesukiResult(pass_left, result);
 	    TRY_DFPN;
 	    record->setBestMove(move, pass_left);
@@ -819,6 +834,7 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
 	  {
 	    ++blockByPass;
 	    result = ProofDisproof::LoopDetection();
+	    move.setCheckmateFail(pass_left);
 	    record->setPdNtesukiResult(pass_left, result);
 	    TRY_DFPN;
 	    record->setBestMove(move, pass_left);
@@ -838,6 +854,7 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
 	  {
 	    ntesuki_assert(proof >= ProofDisproof::PROOF_LIMIT);
 	    result = record_child->getPdNtesukiResult(pass_left - 1);
+	    move.setCheckmateFail(pass_left);
 	    record->setPdNtesukiResult(pass_left, result);
 	    TRY_DFPN;
 	    record->setBestMove(move, pass_left);
@@ -886,6 +903,7 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
 	    record->setPdNtesukiResult(pass_left, result);
 	    RETURN;
 	  }
+	  proof += 00;//KOKO_CH
 	}//has record
       }// attack back
       ntesuki_assert(disproof != 0);
@@ -1041,6 +1059,7 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
     if (result.isCheckmateFail())
     {
       record->setPdNtesukiResult(pass_left, result);
+      best_move->setCheckmateFail(pass_left);
       TRY_DFPN;
       record->setBestMove(*best_move, pass_left);
       CATCH_DFPN;

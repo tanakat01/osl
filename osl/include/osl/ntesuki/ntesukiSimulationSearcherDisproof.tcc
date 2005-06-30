@@ -103,6 +103,7 @@ attackForDisproof(const HashKey& key,
   
   PdNtesukiRecord *record =
     getTable<attacker>().allocate(key, distance);
+  ntesuki_assert(record->getBestMove(pass_left).isInvalid());
   PdNtesukiRecord *record_orig =
     getTable<attacker>().find(key_orig);
   ntesuki_assert(record_orig);
@@ -495,21 +496,24 @@ defenseForDisproof(const HashKey& key,
 
     const HashKey key_child =
       key.newHashWithMove(best_move.getMove());
-    const PdNtesukiRecord *record_child =
+    PdNtesukiRecord *record_child =
       getTable<attacker>().find(key_child);
-    if (record_child && record_child->getPdNtesukiResult(pass_left).isCheckmateFail())
+
+    if (record_child &&
+	record_child->isVisited())
     {
-      result = ProofDisproof::NoCheckmate();
+      result = ProofDisproof::LoopDetection();
+      
       record->setPdNtesukiResult(pass_left, result);
+      ntesuki_assert(!best_move.isInvalid());
       TRY_DFPN;
       record->setBestMove(best_move, pass_left);
       CATCH_DFPN;
       RETURN;
     }
-
+    
     const HashKey key_child_orig =
       key_orig.newHashWithMove(best_move.getMove());
-
     const PdNtesukiRecord *record_child_orig =
       getTable<attacker>().find(key_child_orig);
     ntesuki_assert (record_child_orig);
@@ -522,20 +526,32 @@ defenseForDisproof(const HashKey& key,
       result = ProofDisproof::Checkmate();
       RETURN;
     }
-    DefenseHelperDisproof<NtesukiSimulationSearcher, P> helper(this,
-							       key_child,
-							       key_child_orig,
-							       pass_left,
-							       distance + 1);
-    TRY_DFPN;
-    ApplyMoveWithPath<P>::doUndoMove(state, path, best_move.getMove(), helper);
-    CATCH_DFPN;
+
+    if (record_child &&
+	record_child->getPdNtesukiResult(pass_left).isFinal())
+    {
+      result = record_child->getPdNtesukiResult(pass_left);
+    }
+    else
+    {
+      DefenseHelperDisproof<NtesukiSimulationSearcher, P> helper(this,
+								 key_child,
+								 key_child_orig,
+								 pass_left,
+								 distance + 1);
+      TRY_DFPN;
+      ApplyMoveWithPath<P>::doUndoMove(state, path, best_move.getMove(), helper);
+      CATCH_DFPN;
+      record_child = getTable<attacker>().find(key_child);
+      ntesuki_assert(record_child);
+    }
 
     if (result.isCheckmateFail())
     {
       result = ProofDisproof::NoCheckmate();
       record->setPdNtesukiResult(pass_left, result);
       ntesuki_assert(!best_move.isInvalid());
+      best_move.setRecord(record_child);
       TRY_DFPN;
       record->setBestMove(best_move, pass_left);
       CATCH_DFPN;
