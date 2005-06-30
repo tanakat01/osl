@@ -20,11 +20,12 @@ public:
 
     for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
     {
-      CPPUNIT_ASSERT_EQUAL(ProofDisproof(1, 1), nr.getPdNtesukiResult(i));
+      CPPUNIT_ASSERT_EQUAL(ProofDisproof(1, 1), nr.getValue<BLACK>(i));
+      CPPUNIT_ASSERT_EQUAL(ProofDisproof(1, 1), nr.getValue<WHITE>(i));
     }
     CPPUNIT_ASSERT(!nr.isVisited());
     CPPUNIT_ASSERT(nr.needMoveGeneration());
-    nr.moves.push_back(Move(Position(5,5), KNIGHT, WHITE));
+    nr.moves.push_front(Move(Position(5,5), KNIGHT, WHITE));
     CPPUNIT_ASSERT(!nr.needMoveGeneration());
   }
 
@@ -33,11 +34,13 @@ public:
     PdNtesukiRecord nr(0, HashKey());
     const PdNtesukiRecord& nrc = nr;
 
-    nr.setPdNtesukiResult(0, ProofDisproof::NoCheckmate());
-    CPPUNIT_ASSERT_EQUAL(ProofDisproof::NoCheckmate(), nrc.getPdNtesukiResult(0));
+    nr.setResult<BLACK>(0, ProofDisproof::NoCheckmate(), NULL, false);
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof::NoCheckmate(),
+			 nrc.getValue<BLACK>(0));
 
-    nr.setPdNtesukiResult(1, ProofDisproof::Checkmate());
-    CPPUNIT_ASSERT_EQUAL(ProofDisproof::Checkmate(), nrc.getPdNtesukiResult(1));
+    nr.setResult<BLACK>(1, ProofDisproof::Checkmate(), NULL, false);
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof::Checkmate(),
+			 nrc.getValue<BLACK>(1));
   }
 
 };

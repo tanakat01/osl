@@ -69,31 +69,83 @@ namespace osl
        * ----------------------------------------------------------------------
        */
     private:
-      CArray<PdNtesukiResult, SIZE> elements;
-      CArray<NtesukiMove, SIZE> best_move;
+      typedef CArray<PdNtesukiResult, SIZE> values_t;
+      typedef CArray<NtesukiMove *, SIZE> moves_t;
+      values_t values_black, values_white;
+      moves_t best_move;
 
       bool visited;
-      PathEncoding path;
+      bool by_simulation;
       PdNtesukiRecord();
+
+
+      template <Player P> values_t& values()
+      {
+	if (P == BLACK)
+	  return values_black;
+	else
+	  return values_white;
+      }
+
+      template <Player P> const values_t& values() const
+      {
+	if (P == BLACK)
+	  return values_black;
+	else
+	  return values_white;
+      }
 
     public:
       /** root からの最短パスの距離 */
       unsigned short distance;
       HashKey key;
-      
       NtesukiMoveList moves;
 
       PdNtesukiRecord(signed short distance,
 		      const HashKey& key);
 
-      inline void setPdNtesukiResult(int i, const PdNtesukiResult& r)
+      /**
+       * 探索の結果を格納する
+       * @param m 
+       */
+      template <Player P> void
+      setResult(int i,
+		const PdNtesukiResult& r,
+		NtesukiMove *m,
+		bool by_simulation)
       {
-	elements[i] = r;
+	values<P>()[i] = r;
+	
+	if (m)
+	  {
+	    assert(r.isFinal());
+	    assert(!best_move[i]);
+	    best_move[i] = m;
+	  }
+
+	if (by_simulation)
+	  {
+	    assert(r.isFinal());
+	    by_simulation = by_simulation;
+	  }
       }
 
-      inline const PdNtesukiResult getPdNtesukiResult(int i) const
+      /**
+       * このノードの PdNtesukiResult の値を調べる
+       */
+      template <Player P> const PdNtesukiResult
+      getValue(int i) const
       {
-	return elements[i];
+	return  values<P>()[i];
+      }
+
+      const PdNtesukiResult
+      getValueSlow(Player player, int i) const
+      {
+	if (BLACK == player)
+	  return  values<BLACK>()[i];
+	else
+	  return  values<WHITE>()[i];
       }
 
       bool isVisited() const { return visited; }
@@ -115,32 +167,14 @@ namespace osl
 	return moves.empty();
       }
 
-      void setPath(const PathEncoding& p)
+      const NtesukiMove* getBestMove(int i) const
       {
-	path = p;
+	return best_move[i];
       }
 
-      PathEncoding getPath() const
+      NtesukiMove* getBestMove(int i)
       {
-	return path;
-      }
-
-      void setBestMove(const NtesukiMove& m, int pass_left)
-      {
-	ntesuki_assert(best_move[pass_left].isInvalid());
-	ntesuki_assert(!best_move[pass_left].isAttackBack());
-	ntesuki_assert(m.getRecord() || m.isImmediateCheckmate());
-	best_move[pass_left] = m;
-      }
-
-      NtesukiMove getBestMove(int pass_left) const
-      {
-	return best_move[pass_left];
-      }
-
-      NtesukiMove& getBestMove(int pass_left)
-      {
-	return best_move[pass_left];
+	return best_move[i];
       }
 
       template <osl::Player P> void
@@ -155,8 +189,9 @@ namespace osl
 		       const Position& last_to);
     };
     std::ostream& operator<<(std::ostream&, const osl::ntesuki::PdNtesukiRecord&);
-  }
-}
+
+  }//ntesuki
+}//osl
 
 #endif /* _NTESUKI_PD_NTESUKI_RECORD_H */
 // ;;; Local Variables:

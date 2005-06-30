@@ -320,7 +320,7 @@ NtesukiThread::operator()()
 	= searcher.getTableSlow(P);
       const osl::ntesuki::PdNtesukiRecord *record
 	= table.find(key);
-      next_move = record->getBestMove(ntesuki_num).getMove();
+      next_move = record->getBestMove(ntesuki_num)->getMove();
     }
   }
   catch (ntesuki::ReadNodeLimit& e)
