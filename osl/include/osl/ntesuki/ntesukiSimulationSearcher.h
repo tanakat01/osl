@@ -49,8 +49,11 @@ namespace osl
        */
       const NtesukiMove* find_move(const NtesukiMove& move, const NtesukiMoveList &moves)
       {
-	for (size_t i = 0; i < moves.size(); ++i)
-	  if (move == moves[i]) return &(moves[i]);
+	for (NtesukiMoveList::const_iterator move_it = moves.begin();
+	     move_it != moves.end(); move_it++)
+	{
+	  if (*move_it == move) return &(*move_it);
+	}
 	return NULL;
       }
 

@@ -9,7 +9,7 @@
 #include "osl/container/moveVector.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_classifier/check.h"
-#include "osl/stl/vector.h"
+#include "osl/stl/slist.h"
 #include <cassert>
 #include <algorithm>
 #include <iterator>
@@ -20,7 +20,7 @@ namespace osl
   namespace ntesuki
   {
     // TODO: 自作すべき
-    typedef vector<NtesukiMove> NtesukiMoveListBase;
+    typedef slist<NtesukiMove> NtesukiMoveListBase;
     /** 
      * 詰将棋で使う指手
      */
@@ -35,13 +35,12 @@ namespace osl
 		      const osl::MoveVector& mv)
       {
 	ntesuki_assert(empty());
-	reserve(mv.size());
 	for (size_t i = 0; i < mv.size(); ++i)
 	{
 	  NtesukiMove move(mv[i]);
 	  if (move_classifier::PlayerMoveAdaptor<move_classifier::Check>::isMember(state, mv[i]))
 	    move.setCheck();
-	  push_back(move);
+	  push_front(move);
 	}
       }
     };

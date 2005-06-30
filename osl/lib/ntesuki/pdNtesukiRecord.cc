@@ -7,12 +7,15 @@
 osl::ntesuki::PdNtesukiRecord::
 PdNtesukiRecord(signed short distance,
 		const HashKey& key)
-  : visited(false),
-    distance(distance), key(key)
+  : visited(false), by_simulation(false), distance(distance), key(key)
 {
-  std::fill(elements.begin(), elements.end(), ProofDisproof(1, 1));
-  //std::fill(best_move.begin(), best_move.end(), NtesukiMove());
-  std::fill(best_move.begin(), best_move.end(), Move::INVALID());
+  std::fill(values_black.begin(), values_black.end(), ProofDisproof(1, 1));
+  std::fill(values_white.begin(), values_white.end(), ProofDisproof(1, 1));
+  for (moves_t::iterator it = best_move.begin();
+       it != best_move.end(); it++)
+  {
+    *it = NULL;
+  }
 }
 
 /* - まず一手詰みがあるかどうか調べる
@@ -33,22 +36,26 @@ setUpAttackNode(const NumEffectState& state,
     ntesuki_move.setCheck();
     ntesuki_move.setImmediateCheckmate();
 
-    moves.push_back(ntesuki_move);
-    std::fill(best_move.begin(), best_move.end(), ntesuki_move);
-    std::fill(elements.begin(), elements.end(), ProofDisproof::Checkmate());
+    moves.push_front(ntesuki_move);
+    std::fill(best_move.begin(), best_move.end(), &moves.front());
+
+    const Player O = PlayerTraits<P>::opponent;
+    std::fill(values<P>().begin(), values<P>().end(), ProofDisproof::Checkmate());
+    std::fill(values<O>().begin(), values<O>().end(), ProofDisproof::NoCheckmate());
 
     return;
   }
 
   //generate moves
   gam->generateSlow(P, state, moves);
-  for (size_t i = 0; i < moves.size(); ++i)
+  for (NtesukiMoveList::iterator move_it = moves.begin();
+       move_it != moves.end(); move_it++)
   {
     unsigned int proof, disproof;
-    checkmate::LibertyEstimator::attackH(P, state, moves[i].getMove(),
+    checkmate::LibertyEstimator::attackH(P, state, move_it->getMove(),
 					 proof, disproof);
     
-    moves[i].setHEstimates(proof, disproof);
+    move_it->setHEstimates(proof, disproof);
   }
 }
 
@@ -63,26 +70,27 @@ setUpDefenseNode(const NumEffectState& state,
 {
   gdm->generateSlow(P, state, moves, last_to);
 
-  for (size_t i = 0; i < moves.size(); ++i)
+  for (NtesukiMoveList::iterator move_it = moves.begin();
+       move_it != moves.end(); move_it++)
   {
     unsigned int proof, disproof;
     checkmate::LibertyEstimator::defenseH(PlayerTraits<P>::opponent,
 					  state,
-					  moves[i].getMove(),
+					  move_it->getMove(),
 					  proof,
 					  disproof);
-    moves[i].setHEstimates(proof, disproof);
+    move_it->setHEstimates(proof, disproof);
   }
 
   if (!under_attack)
   {
     NtesukiMove pass = NtesukiMove(Move::PASS(P));
     pass.setHEstimates(1, 1);
-    moves.push_back(pass);
+    moves.push_front(pass);
 
     NtesukiMove attack_back = NtesukiMove::ATTACK_BACK();
     attack_back.setHEstimates(100, 100);
-    moves.push_back(attack_back);
+    moves.push_front(attack_back);
   }
 }
 
@@ -124,7 +132,8 @@ namespace osl
       {
 	os << i << "\t"
 	   << record.getBestMove(i) << "\t"
-	   << record.getPdNtesukiResult(i) << "\n";
+	   << record.getValue<BLACK>(i) << "\t"
+	   << record.getValue<WHITE>(i) << "\n";
       }
       return os;
     }

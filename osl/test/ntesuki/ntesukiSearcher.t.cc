@@ -283,7 +283,7 @@ void dfpnNtesukiTest::testRecognizeAttackBack1()
   const PdNtesukiRecord *record = table.find(key);
   if (record)
   {
-    CPPUNIT_ASSERT(!record->getPdNtesukiResult(1).isCheckmateSuccess());
+    CPPUNIT_ASSERT(!record->getValue<BLACK>(1).isCheckmateSuccess());
   }
   else
   {

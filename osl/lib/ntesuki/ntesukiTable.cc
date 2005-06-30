@@ -18,11 +18,11 @@ osl::ntesuki::NtesukiTable::
 ~NtesukiTable()
 {
   if (verbose)
-    {
-      std::cerr << "NtesukiTable size: " << size() 
-		<< ", cache hit " << table->numCacheHit
-		<< ", table full " << table->numRecordAfterFull << "\n";
-    }
+  {
+    std::cerr << "NtesukiTable size: " << size() 
+	      << ", cache hit " << table->numCacheHit
+	      << ", table full " << table->numRecordAfterFull << "\n";
+  }
 }
 
 bool osl::ntesuki::NtesukiTable::

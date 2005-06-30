@@ -51,7 +51,6 @@ print_node(const HashKey& parent,
 	   bool is_attack)
 {
   std::string edge_color = "";
-
   if (parent != HashKey())
   {
     if (last_move.isPass()) edge_color = "color=gray, ";
@@ -80,7 +79,9 @@ print_node(const HashKey& parent,
   {
     for (size_t i = 0; i < PdNtesukiRecord::SIZE; i++)
     {
-      os << i << "  " << record->getPdNtesukiResult(i) << "\\n";
+      os << i << "  "
+	 << record->getValueSlow(BLACK, i) << " "
+	 << record->getValueSlow(WHITE, i) << "\\n";
     }
   }
   else if (pass_left == 0)
@@ -105,6 +106,7 @@ attack (int min_ntesuki,
 	const NtesukiMove& last_move,
 	int depth_left)
 {
+  const Player attacker = key.turn();
   assert(pass_left >= 0); 
   assert(pass_left < (int)PdNtesukiRecord::SIZE); 
   assert(key.isPlayerOfTurn(table.attacker));
@@ -112,7 +114,7 @@ attack (int min_ntesuki,
 
   assert(record);
   assert(verbose ||
-	 record->getPdNtesukiResult(pass_left).isCheckmateSuccess());
+	 record->getValueSlow(attacker, pass_left).isCheckmateSuccess());
 
   if (0 == depth_left) return;
 
@@ -147,8 +149,8 @@ attack (int min_ntesuki,
 
     if (verbose &&
 	(!record_child ||
-	 (record_child->getPdNtesukiResult(child_ntesuki).proof() < large_proof_num ||
-	  record_child->getPdNtesukiResult(child_ntesuki).disproof() < large_proof_num)))
+	 (record_child->getValueSlow(attacker, child_ntesuki).proof() < large_proof_num ||
+	  record_child->getValueSlow(attacker, child_ntesuki).disproof() < large_proof_num)))
       continue;
     print_node(key, key_child, record_child, move, child_ntesuki, false);
     if (record_child)
@@ -171,6 +173,7 @@ defense(int min_ntesuki,
 	const NtesukiMove& last_move,
 	int depth_left)
 {
+  const Player attacker = alt(key.turn());
   assert(pass_left >= 0); 
   assert(pass_left < (int)PdNtesukiRecord::SIZE); 
   assert(key.isPlayerOfTurn(alt(table.attacker)));
@@ -179,11 +182,11 @@ defense(int min_ntesuki,
 
   assert(record);
   assert(verbose ||
-	 record->getPdNtesukiResult(pass_left).isCheckmateSuccess());
+	 record->getValueSlow(attacker, pass_left).isCheckmateSuccess());
 
 
   if (0 == depth_left) return;
-  if (record->getPdNtesukiResult(pass_left)
+  if (record->getValueSlow(attacker, pass_left)
       == ProofDisproof::NoEscape()) return;
 
   //defence moves
@@ -218,12 +221,12 @@ defense(int min_ntesuki,
 
     assert(verbose ||
 	   (record_child &&
-	    record_child->getPdNtesukiResult(child_ntesuki).isCheckmateSuccess()));
+	    record_child->getValueSlow(attacker, child_ntesuki).isCheckmateSuccess()));
 
     if (verbose &&
 	(!record_child ||
-	 (record_child->getPdNtesukiResult(child_ntesuki).proof() < large_proof_num ||
-	  record_child->getPdNtesukiResult(child_ntesuki).disproof() < large_proof_num)))
+	 (record_child->getValueSlow(attacker, child_ntesuki).proof() < large_proof_num ||
+	  record_child->getValueSlow(attacker, child_ntesuki).disproof() < large_proof_num)))
       continue;
     print_node(key, key_child, record_child, move, child_ntesuki, true);
     if (record_child)
@@ -241,6 +244,8 @@ void osl::ntesuki::DumpPdNtesukiTable::
 dump(int min_ntesuki, int depth,
      const HashKey key, bool start_from_attack)
 {
+  const Player attacker = start_from_attack ? key.turn() : alt(key.turn());
+
   os << "\n";
   const PdNtesukiRecord *record = table.find(key);
   unsigned int pass_left;
@@ -248,7 +253,7 @@ dump(int min_ntesuki, int depth,
        pass_left <  PdNtesukiRecord::SIZE;
        ++pass_left)
   {
-    if ((record->getPdNtesukiResult(pass_left)).isCheckmateSuccess()) break;
+    if ((record->getValueSlow(attacker, pass_left)).isCheckmateSuccess()) break;
   }
 
   if (PdNtesukiRecord::SIZE == pass_left)
