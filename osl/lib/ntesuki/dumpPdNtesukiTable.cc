@@ -9,19 +9,18 @@
 osl::ntesuki::DumpPdNtesukiTable::
 DumpPdNtesukiTable(std::ostream& os, PdNtesukiTable const& table,
 		   bool verbose, int lpn)
-  : os(os), table(table), verbose(verbose), LARGE_PDP_NUM(lpn)
+  : os(os), table(table), verbose(verbose), large_proof_num(lpn)
 {
 }
 
 bool osl::ntesuki::DumpPdNtesukiTable::
-check_update_visited(const HashKey& hash_key,
-		     const NtesukiMove& last_move)
+check_update_visited(const HashKey& key)
 {
-  if (visited_nodes.find(hash_pos(hash_key, last_move.to())) != visited_nodes.end())
+  if (visited_nodes.find(key) != visited_nodes.end())
   {
     return true;
   }
-  visited_nodes.insert(hash_pos(hash_key, last_move.to()));
+  visited_nodes.insert(key);
   
   return false;
 }
@@ -29,6 +28,7 @@ check_update_visited(const HashKey& hash_key,
 const char *
 osl::ntesuki::DumpPdNtesukiTable::colors[] = 
   {
+    "white",
     "red",
     "blue",
     "lightpink1",
@@ -43,30 +43,53 @@ osl::ntesuki::DumpPdNtesukiTable::colors[] =
 
 void
 osl::ntesuki::DumpPdNtesukiTable::
-print_node(const HashKey& hash_key,
+print_node(const HashKey& parent,
+	   const HashKey& key,
+	   const PdNtesukiRecord* record,
 	   const NtesukiMove &last_move,
-	   int cur_ntesuki,
+	   int pass_left,
 	   bool is_attack)
 {
-  if (printed_nodes.find(hash_pos(hash_key, last_move.to())) != visited_nodes.end())
+  std::string edge_color = "";
+
+  if (parent != HashKey())
+  {
+    if (last_move.isPass()) edge_color = "color=gray, ";
+    os << "\"" << parent
+       << "\" -> \"" << key
+       << "\"\t [" << edge_color
+       << "label=\"" << last_move
+       << "\"];\n";
+  }
+
+  if (printed_nodes.find(key) != visited_nodes.end())
   {
     return;
   }
-  printed_nodes.insert(hash_pos(hash_key, last_move.to()));
+  printed_nodes.insert(key);
 
-  const PdNtesukiRecord *record = table.find(hash_key);
-  assert(record);
-  assert(record->getPdNtesukiResult(cur_ntesuki).isCheckmateSuccess() || verbose);
+  int distance = record ? record->distance : -1;
 
-  os << "\"" <<hash_key
+
+  os << "\"" << key
      << "\"\t[label=\"(A, d="
-     << record->distance << ", n="
-     << cur_ntesuki
-     <<")\\n"
-     << record->getPdNtesukiResult(cur_ntesuki)
-     << "\""
+     << distance << ", n="
+     << pass_left
+     <<")\\n";
+  if (record)
+  {
+    for (size_t i = 0; i < PdNtesukiRecord::SIZE; i++)
+    {
+      os << i << "  " << record->getPdNtesukiResult(i) << "\\n";
+    }
+  }
+  else if (pass_left == 0)
+  {
+    os << ProofDisproof::NoEscape();
+  }
+  os     << "\""
      << ", color=\""
-     << colors[cur_ntesuki * 2+ (is_attack ?  0 : 1)]
+     << colors[pass_left * 2+ (is_attack ?  1 : 2)]
      << "\"];\n";
 }
 
@@ -76,61 +99,63 @@ print_node(const HashKey& hash_key,
 void
 osl::ntesuki::DumpPdNtesukiTable::
 attack (int min_ntesuki,
-	int cur_ntesuki,
+	int pass_left,
 	const HashKey& key,
+	const PdNtesukiRecord* record,
 	const NtesukiMove& last_move,
 	int depth_left)
 {
+  assert(pass_left >= 0); 
+  assert(pass_left < (int)PdNtesukiRecord::SIZE); 
   assert(key.isPlayerOfTurn(table.attacker));
-  assert(cur_ntesuki >= 0); 
-  if (check_update_visited(key, last_move)) return;
-  const PdNtesukiRecord *record = table.find(key);
+  if (check_update_visited(key)) return;
+
   assert(record);
-  assert(record->getPdNtesukiResult(cur_ntesuki).isCheckmateSuccess() || verbose);
+  assert(verbose ||
+	 record->getPdNtesukiResult(pass_left).isCheckmateSuccess());
 
-
-  print_node(key, last_move, cur_ntesuki, true);
   if (0 == depth_left) return;
 
-  for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
+  NtesukiMoveList moves = record->moves;
+  for (NtesukiMoveList::const_iterator move_it = moves.begin();
+       move_it != moves.end(); move_it++)
   {
-    NtesukiMove best_move = record->getBestMove(i);
-    if (best_move.isInvalid()) continue;
+    const NtesukiMove& move = *move_it;
+    if (move.isInvalid()) continue;
 
-    const HashKey child_key =
-      key.newHashWithMove(best_move.getMove());
-    const PdNtesukiRecord *record_child =
-      table.find(child_key);
-
-    if (!record_child)
+    size_t child_ntesuki = 0;
+    for (; child_ntesuki < PdNtesukiRecord::SIZE; child_ntesuki++)
     {
-      std::cerr << "child not found\n"
-		<< key << "\n --"
-		<< best_move << " -->\n"
-		<< child_key << "\n";
+      if (move.isCheckmateSuccess(child_ntesuki)) break;
+    }
+
+    if (child_ntesuki == PdNtesukiRecord::SIZE)
+    {
+      if (!verbose) continue;
+      child_ntesuki = PdNtesukiRecord::SIZE - 1;
+    }
+
+    const HashKey key_child = key.newHashWithMove(move.getMove());
+    const PdNtesukiRecord *record_child = move.getRecord();
+
+    if (move.isImmediateCheckmate())
+    {
+      print_node(key, key_child, record_child, move, 0, false);
       return;
     }
-    int child_ntesuki;
-    for (child_ntesuki = 0; child_ntesuki < cur_ntesuki; ++child_ntesuki)
+    assert(verbose || record_child);
+
+    if (verbose &&
+	(!record_child ||
+	 (record_child->getPdNtesukiResult(child_ntesuki).proof() < large_proof_num ||
+	  record_child->getPdNtesukiResult(child_ntesuki).disproof() < large_proof_num)))
+      continue;
+    print_node(key, key_child, record_child, move, child_ntesuki, false);
+    if (record_child)
     {
-      if (record_child->getPdNtesukiResult(child_ntesuki).isCheckmateSuccess())
-	break;
+      defense (min_ntesuki, child_ntesuki, key_child, record_child,
+	       move, depth_left - 1);
     }
-
-    if(!record_child->getPdNtesukiResult(child_ntesuki).isCheckmateSuccess())
-    {
-      std::cerr << best_move << "is corrupt in table\n";
-      return;
-    }
-
-    os << "\"" << key
-       << "\" -> \"" << child_key
-       << "\"\t [label=\"" << best_move
-       << "\"];\n";
-    print_node(child_key, best_move, child_ntesuki, false);
-
-    defense (min_ntesuki, child_ntesuki, child_key,
-	     best_move, depth_left - 1);
   }
 }
       
@@ -140,102 +165,71 @@ attack (int min_ntesuki,
 
 void osl::ntesuki::DumpPdNtesukiTable::
 defense(int min_ntesuki,
-	int cur_ntesuki,
+	int pass_left,
 	const HashKey& key,
+	const PdNtesukiRecord *record,
 	const NtesukiMove& last_move,
 	int depth_left)
 {
+  assert(pass_left >= 0); 
+  assert(pass_left < (int)PdNtesukiRecord::SIZE); 
   assert(key.isPlayerOfTurn(alt(table.attacker)));
-  assert (cur_ntesuki >= 0);
-  bool show = true;
 
-  if (check_update_visited(key, last_move)) return;
+  if (check_update_visited(key)) return;
 
-  const PdNtesukiRecord *record = table.find(key);
   assert(record);
-  assert(record->getPdNtesukiResult(cur_ntesuki).isCheckmateSuccess() || verbose);
+  assert(verbose ||
+	 record->getPdNtesukiResult(pass_left).isCheckmateSuccess());
 
 
-  int proof = record->getPdNtesukiResult(cur_ntesuki).proof();
-  int disproof = record->getPdNtesukiResult(cur_ntesuki).disproof();
-
-  //if ((proof == 0 || disproof ==0) && verbose) return;
-  if ((proof < LARGE_PDP_NUM && disproof < LARGE_PDP_NUM)
-      && verbose)
-  {
-    show = false;
-  }
-
-  assert(record->getPdNtesukiResult(cur_ntesuki).isCheckmateSuccess() || verbose);
-  if (show)
-  {
-    print_node(key, last_move, cur_ntesuki, false);
-  }
   if (0 == depth_left) return;
-  if (record->getPdNtesukiResult(cur_ntesuki) == ProofDisproof::NoEscape())
-    return;
-  //pass
-  if (0 != cur_ntesuki && cur_ntesuki != min_ntesuki)
-  {
-    const Player turn = key.turn();
-    const HashKey pass_key = key.newHashWithMove(Move::PASS(turn));
-    const PdNtesukiRecord *record_pass =
-      table.find(pass_key);
-
-    /* POSSIBLE_BUG a invalid stat was generated?
-     *  If the state after pass exists and is not a checkmate success,
-     *  it is highly likely to be a state where White is under check
-     *  and is Black's turn. Must have a way to know what it really is.
-     */
-    if(record_pass &&
-       record_pass->getPdNtesukiResult(cur_ntesuki - 1).isCheckmateSuccess())
-    {
-
-      assert (record_pass->getPdNtesukiResult(cur_ntesuki - 1).isCheckmateSuccess());
-      if (show)
-      {
-	os << "\"" << key
-	   << "\" -> \"" << pass_key
-	   << "\"\t[color=gray, label=\"PASS\"];\n";
-	print_node(pass_key, NtesukiMove(Move::PASS(turn)), cur_ntesuki - 1, true);
-	attack(min_ntesuki, cur_ntesuki - 1, pass_key,
-	       NtesukiMove(Move::PASS(turn)), depth_left - 1);
-      }
-    }
-    else
-    {
-      /* cannot pass (under attack)
-       *  TODO want to confirm it is a state under attack
-       */
-    }
-  }
+  if (record->getPdNtesukiResult(pass_left)
+      == ProofDisproof::NoEscape()) return;
 
   //defence moves
   NtesukiMoveList moves = record->moves;
-
-  for (unsigned int i = 0; i < moves.size(); ++i)
+  for (NtesukiMoveList::const_iterator move_it = moves.begin();
+       move_it != moves.end(); move_it++)
   {
-    const HashKey key_child = key.newHashWithMove(moves[i].getMove());
-    if (show)
+    const NtesukiMove& move = *move_it;
+    if (move.isAttackBack())
     {
-      os << "\"" << key
-	 << "\" -> \"" << key_child
-	 << "\"\t[label=\"" << moves[i]
-	 << "\"];\n";
+      /* We show nothing for attack-backs
+       */
+      continue;
+    }
+    assert (move.isPass() || move.isNormal());
+
+    size_t child_ntesuki = 0;
+    for (; child_ntesuki < PdNtesukiRecord::SIZE; child_ntesuki++)
+    {
+      if (move.isCheckmateSuccess(child_ntesuki)) break;
     }
 
-    const PdNtesukiRecord *record_child =
-      table.find(key_child);
-    if (!record_child) continue;
-
-    if (record_child->getPdNtesukiResult(cur_ntesuki).isCheckmateSuccess()
-	|| verbose)
+    if (move.isPass()) child_ntesuki--;
+    if (child_ntesuki == PdNtesukiRecord::SIZE)
     {
-      if (show)
-      {
-	print_node(key_child, moves[i], cur_ntesuki, true);
-      }
-      attack(min_ntesuki, cur_ntesuki, key_child, moves[i], depth_left - 1);
+      if (!verbose) continue;
+      child_ntesuki = PdNtesukiRecord::SIZE - 1;
+    }
+
+    const HashKey key_child = key.newHashWithMove(move.getMove());
+    const PdNtesukiRecord *record_child = move.getRecord();
+
+    assert(verbose ||
+	   (record_child &&
+	    record_child->getPdNtesukiResult(child_ntesuki).isCheckmateSuccess()));
+
+    if (verbose &&
+	(!record_child ||
+	 (record_child->getPdNtesukiResult(child_ntesuki).proof() < large_proof_num ||
+	  record_child->getPdNtesukiResult(child_ntesuki).disproof() < large_proof_num)))
+      continue;
+    print_node(key, key_child, record_child, move, child_ntesuki, true);
+    if (record_child)
+    {
+      attack(min_ntesuki, child_ntesuki, key_child, record_child,
+	     move, depth_left - 1);
     }
   }//for each moves
 }
@@ -249,31 +243,39 @@ dump(int min_ntesuki, int depth,
 {
   os << "\n";
   const PdNtesukiRecord *record = table.find(key);
-  unsigned int cur_ntesuki;
-  for (cur_ntesuki = 0;
-       cur_ntesuki <  PdNtesukiRecord::SIZE;
-       ++cur_ntesuki)
+  unsigned int pass_left;
+  for (pass_left = 0;
+       pass_left <  PdNtesukiRecord::SIZE;
+       ++pass_left)
   {
-    if ((record->getPdNtesukiResult(cur_ntesuki)).isCheckmateSuccess()) break;
+    if ((record->getPdNtesukiResult(pass_left)).isCheckmateSuccess()) break;
   }
 
-  if (PdNtesukiRecord::SIZE == cur_ntesuki)
+  if (PdNtesukiRecord::SIZE == pass_left)
   {
     //ntesuki がなかった
     if (!verbose)
       return;
     else
-      cur_ntesuki = PdNtesukiRecord::SIZE - 1;
+      pass_left = PdNtesukiRecord::SIZE - 1;
   }
   os << "digraph ntesuki {\n"
      << "	  node [color=lightblue2, style=filled];\n";
   const Player last_turn = alt(key.turn());
+  const NtesukiMove last_move = NtesukiMove(Move::PASS(last_turn));
+
   if (start_from_attack)
-    attack(min_ntesuki, cur_ntesuki,
-	   key, NtesukiMove(Move::PASS(last_turn)), depth);
+  {
+    print_node(HashKey(), key, record, last_move, pass_left, true);
+    attack(min_ntesuki, pass_left, key, record,
+	   last_move, depth);
+  }
   else
-    defense(min_ntesuki, cur_ntesuki,
-	    key, NtesukiMove(Move::PASS(last_turn)), depth);
+  {
+    print_node(HashKey(), key, record, last_move, pass_left, false);
+    defense(min_ntesuki, pass_left, key, record,
+	    last_move, depth);
+  }
 
   os << "}\n";
 }
