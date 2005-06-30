@@ -33,13 +33,9 @@ namespace osl
       class VisitLock
       {
 	PdNtesukiRecord* record;
-	const char *file;
-	int line;
-	NumEffectState const&state;
       public:
-	VisitLock(PdNtesukiRecord* record, const char *file = NULL, int line = 0,
-		  NumEffectState const& state)
-	  : record(record), file(file), line(line), state(state)
+	VisitLock(PdNtesukiRecord* record)
+	  : record(record)
 	{
 	  ntesuki_assert(!record->isVisited());
 	  record->setVisited();
@@ -54,13 +50,9 @@ namespace osl
       class UnVisitLock
       {
 	PdNtesukiRecord* record;
-	const char *file;
-	int line;
-	NumEffectState const&state;
       public:
-	UnVisitLock(PdNtesukiRecord* record, const char *file = NULL, int line = 0,
-		    NumEffectState const& state)
-	  : record(record), file(file), line(line), state(state)
+	UnVisitLock(PdNtesukiRecord* record)
+	  : record(record)
 	{
 	  ntesuki_assert(record->isVisited());
 	  record->resetVisited();

@@ -126,8 +126,7 @@ attackForDisproof(const HashKey& key,
     RETURN;
   }
 
-  PdNtesukiRecord::VisitLock visitLock(record, __FILE__,
-				       __LINE__, state);
+  PdNtesukiRecord::VisitLock visitLock(record);
 
   record->distance =
     (distance < record->distance) ? distance : record->distance;
@@ -158,8 +157,7 @@ attackForDisproof(const HashKey& key,
     }
     else
     {
-      PdNtesukiRecord::UnVisitLock unVisitLock(record, __FILE__,
-					       __LINE__, state);
+      PdNtesukiRecord::UnVisitLock unVisitLock(record);
       attackForDisproof<P>(key, key_orig, pass_left - 1, distance);
     }
     if (!result.isCheckmateFail())
@@ -307,8 +305,7 @@ defenseForDisproof(const HashKey& key,
     RETURN;
   }
 
-  PdNtesukiRecord::VisitLock visitLock(record, __FILE__,
-				       __LINE__, state);
+  PdNtesukiRecord::VisitLock visitLock(record);
 
   record->distance =
     (distance < record->distance) ? distance : record->distance;
@@ -339,8 +336,7 @@ defenseForDisproof(const HashKey& key,
     }
     else
     {
-      PdNtesukiRecord::UnVisitLock unVisitLock(record, __FILE__,
-					       __LINE__, state);
+      PdNtesukiRecord::UnVisitLock unVisitLock(record);
       TRY_DFPN;
       defenseForDisproof<P>(key, key_orig,
 			    pass_left - 1, distance, last_to);
