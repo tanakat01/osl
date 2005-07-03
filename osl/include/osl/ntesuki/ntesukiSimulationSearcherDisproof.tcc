@@ -348,6 +348,8 @@ defenseForDisproof(const HashKey& key,
     ntesuki_assert(record_orig->getValue<attacker>(pass_left)
 		   == ProofDisproof::AttackBack());
     ntesuki_assert(pass_left > 0);
+    PdNtesukiRecord *record_child_orig = best_move.getRecord();
+    ntesuki_assert(record_child_orig->getValue<defender>(pass_left - 1).isCheckmateSuccess());
 
     result = ProofDisproof();
     ntesuki_assert(!result.isFinal());

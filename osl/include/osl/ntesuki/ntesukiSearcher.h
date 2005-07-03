@@ -73,6 +73,7 @@ namespace osl
       ProofDisproof::PROOF_LIMIT - 1;
       static const unsigned int INITIAL_DISPROOF_LIMIT =
       ProofDisproof::DISPROOF_LIMIT - 1;
+      int attack_back_estimated_proof, attack_back_estimated_disproof;
 
     public:
       NtesukiSearcher(State& state,
@@ -122,8 +123,11 @@ namespace osl
 	NumEffectState state_orig;
 
 	static const int Ptype_Variance = 6; /** 考慮する Ptype の種類の数 */
+	typedef CArray<int,Ptype_Variance> hand_t;
+
+	vector<hand_t> success_hand_list;
 	static const Ptype ptype[Ptype_Variance];
-	int handed[Ptype_Variance], max_handed[Ptype_Variance];
+	hand_t handed, max_handed;
       public:
 	StateModifier(NumEffectState& state);
 	bool next(bool);
