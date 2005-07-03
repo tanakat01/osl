@@ -73,12 +73,12 @@ dump_error(const HashKey& key,
     {
       std::cerr << i << "\t"
 		<< BLACK << record->getValue<BLACK>(i)
-		<< "\t"
-		<< WHITE << record->getValue<WHITE>(i)
+		<< "->"
+		<< record_child->getValue<BLACK>(i)
 		<< "\t "
-		<< BLACK << record_child->getValue<BLACK>(i)
-		<< "\t"
-		<< WHITE << record_child->getValue<WHITE>(i);
+		<< WHITE << record->getValue<WHITE>(i)
+		<< "->"
+		<< record_child->getValue<WHITE>(i) << "\n";
 	}
   }
 }
@@ -316,6 +316,29 @@ isConsistent(const HashKey& key, const NumEffectState& state) const
 		  << record_child
 		  << "\n";
 	return false;
+      }
+    }
+    for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
+    {
+      if (key.isPlayerOfTurn(attacker))
+      {
+	if (m.isCheckmateSuccess(i) &&
+	    !(record->getValueSlow(attacker, i).isCheckmateSuccess()))
+	{
+	  std::cerr << *record << "\n"
+		    << m << " is a win move, but node is not CheckmateSuccess.\n";
+	  return false;
+	}
+      }
+      else
+      {
+	if (m.isCheckmateFail(i) &&
+	    !(record->getValueSlow(attacker, i).isCheckmateFail()))
+	{
+	  std::cerr << *record << "\n"
+		    << m << " is a lose move, but node is not NoCheckmateFail.\n";
+	  return false;
+	}
       }
     }
   }

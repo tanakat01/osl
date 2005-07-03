@@ -4,14 +4,15 @@
 #include "osl/ntesuki/ntesukiMove.h"
 #include "osl/ntesuki/ntesukiMoveList.h"
 #include "osl/ntesuki/ntesukiSimulationSearcher.h"
+#include "osl/ntesuki/attackBackOraclePool.h"
 #include "osl/apply_move/applyMoveWithPath.h"
 
 using namespace osl;
 using namespace osl::ntesuki;
 
+//#define NO_AB_SIMULATION
 //#define NO_SIMULATION
 #define USE_HESTIMATOR
-#define NTESUKI_DEBUG 0
 
 #ifndef NDEBUG
 #define RETURN \
@@ -116,12 +117,11 @@ public:
       (key, key_orig, pass_left, distance, p);
   }
 }; // Call Simulation Attack
-
-/* ===================
+ /* ===================
  *  Defense helper
  */
 template <class Search,Player P>
-class 
+class
 osl::ntesuki::NtesukiSearcher::
 DefenseHelper
 {
@@ -143,7 +143,7 @@ public:
       distance(distance), non_checkmove_count(non_checkmove_count)
   {
   }
-	
+
   void operator()(Position p)
   {
     (*searcher).template attack<PlayerTraits<P>::opponent>
@@ -249,14 +249,9 @@ attack(const HashKey& key,
        int non_checkmove_count)
 {
   const Player attacker = P;
-#if NTESUKI_DEBUG
-  std::cerr << "A<" << pass_left
-	    << "> "<< distance
-	    << "\t" << proof_limit
-	    << "/"  << disproof_limit
-	    << "\t" << key << "\n";
+#ifndef NDEBUG
+  const Player defender = PlayerTraits<P>::opponent;
 #endif
-
   ntesuki_assert(HashKey::calcHash(state) == key);
   ntesuki_assert(P == state.getTurn());
   ntesuki_assert(proof_limit < ProofDisproof::PROOF_LIMIT);
@@ -268,14 +263,13 @@ attack(const HashKey& key,
     throw ReadNodeLimit();
   }
 
-
   /* 敵玉に王手がかかっているか調べる
    */
 #ifndef NDEBUG
   const Position defense_king_position
-    = state.template getKingPosition<PlayerTraits<P>::opponent>();
+    = state.template getKingPosition<defender>();
   const bool is_check
-    = state.hasEffectBy(P, defense_king_position);
+    = state.hasEffectBy<attacker>(defense_king_position);
   ntesuki_assert (!is_check);
 #endif
   ntesuki_assert(pass_left >= 0);
@@ -299,7 +293,9 @@ attack(const HashKey& key,
   ntesuki_assert(proof_limit > 0);
   ntesuki_assert(disproof_limit > 0);
   result = ProofDisproof(proof_limit, disproof_limit);
+  TRY_DFPN;
   record->setResult<attacker>(pass_left, result, NULL, false);
+  CATCH_DFPN;
 
   /*
    * 攻め手の生成
@@ -339,12 +335,16 @@ attack(const HashKey& key,
 
     if (result.isCheckmateSuccess())
     {
+      TRY_DFPN;
       record->setResult<attacker>(pass_left, result, record->getBestMove(pass_left - 1), false);
+      CATCH_DFPN;
       RETURN;
     }
     else if (!result.isCheckmateFail())
     {
+      TRY_DFPN;
       record->setResult<attacker>(pass_left, result, NULL, false);
+      CATCH_DFPN;
       RETURN;
     }
   }
@@ -352,7 +352,9 @@ attack(const HashKey& key,
   if (moves.empty())
   {
     result = ProofDisproof::NoCheckmate();
+    TRY_DFPN;
     record->setResult<attacker>(pass_left, result, NULL, false);
+    CATCH_DFPN;
     RETURN;
   }
   ntesuki_assert(!moves.empty());
@@ -381,7 +383,6 @@ attack(const HashKey& key,
     {
       NtesukiMove& move = *move_it;
       if (move.isCheckmateFail(pass_left)) continue;
-
       if (!move.isCheck() && 0 == pass_left) continue;
 
       unsigned int proof = 1;
@@ -393,7 +394,9 @@ attack(const HashKey& key,
       if (!record_child)
       {
 	record_child = getTable<attacker>().find(key_child);
+	TRY_DFPN;
 	move.setRecord(record_child);
+	CATCH_DFPN;
       }
       else
       {
@@ -433,7 +436,9 @@ attack(const HashKey& key,
 	  ntesuki_assert(disproof >= ProofDisproof::DISPROOF_LIMIT);
 	  result = ProofDisproof::Checkmate();
 	  move.setCheckmateSuccess(pass_left);
+	  TRY_DFPN;
 	  record->setResult<attacker>(pass_left, result, &move, false);
+	  CATCH_DFPN;
 	  RETURN;
 	}
 
@@ -488,19 +493,25 @@ attack(const HashKey& key,
       if (depthlimit_cut) /* ちゃんと読んでいないノードがある */
       {
 	result = ProofDisproof::AttackBack(); /* TODO 専用の状態を作成 */
+	TRY_DFPN;
 	record->setResult<attacker>(pass_left, result, NULL, false);
+	CATCH_DFPN;
 	RETURN;
       }
       if (loop) /* ループがあった */
       {
 	result = ProofDisproof::LoopDetection();
+	TRY_DFPN;
 	record->setResult<attacker>(pass_left, result, NULL, false);
+	CATCH_DFPN;
 	RETURN;
       }
       else /* 全ての手が普通に反証された */
       {
 	result = ProofDisproof::NoCheckmate();
+	TRY_DFPN;
 	record->setResult<attacker>(pass_left, result, NULL, false);
+	CATCH_DFPN;
 	RETURN;
       }
     }
@@ -522,7 +533,9 @@ attack(const HashKey& key,
     {
       result = ProofDisproof(min_proof, sum_disproof);
       ntesuki_assert(!result.isFinal());
+      TRY_DFPN;
       record->setResult<attacker>(pass_left, result, NULL, false);
+      CATCH_DFPN;
       RETURN;
     }
 
@@ -552,7 +565,9 @@ attack(const HashKey& key,
     if (!record_child)
     {
       record_child = getTable<attacker>().find(key_child);
+      TRY_DFPN;
       best_move->setRecord(record_child);
+      CATCH_DFPN;
     }
 
     if (0 == pass_left &&
@@ -566,7 +581,9 @@ attack(const HashKey& key,
     {
       result = ProofDisproof::Checkmate();
       best_move->setCheckmateSuccess(pass_left);
+      TRY_DFPN;
       record->setResult<attacker>(pass_left, result, best_move, false);
+      CATCH_DFPN;
       RETURN;
     }
     else if (result.isCheckmateFail())
@@ -588,11 +605,17 @@ attack(const HashKey& key,
 	if (!record_child)
 	{
 	  record_child = getTable<attacker>().find(key_child);
+	  TRY_DFPN;
 	  move.setRecord(record_child);
+	  CATCH_DFPN;
 	}
 
 	if (record_child &&
 	    record_child->getValue<attacker>(pass_left).isFinal())
+	  continue;
+
+	if (record_child &&
+	    record_child->isVisited())
 	  continue;
 
 	bool simulation_result;
@@ -609,7 +632,9 @@ attack(const HashKey& key,
 	if (!record_child)
 	{
 	  record_child = getTable<attacker>().find(key_child);
+	  TRY_DFPN;
 	  move.setRecord(record_child);
+	  CATCH_DFPN;
 	}
 	ntesuki_assert(move.getRecord());
       }
@@ -629,14 +654,6 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
 {
   const Player attacker = PlayerTraits<P>::opponent;
   const Player defender = P;
-#if NTESUKI_DEBUG
-  std::cerr << "D<" << pass_left
-	    << "> " << distance
-	    << "\t" << proof_limit
-	    << "/"  << disproof_limit
-	    << "\t" << key
-	    << "\n";
-#endif
 
   ntesuki_assert(HashKey::calcHash(state) == key);
   ntesuki_assert(P == state.getTurn());
@@ -644,16 +661,16 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
   ntesuki_assert(disproof_limit < ProofDisproof::DISPROOF_LIMIT);
 
   const Position defense_king_position
-    = state.template getKingPosition<P>();
+    = state.template getKingPosition<defender>();
   const bool under_attack
-    = state.hasEffectBy(PlayerTraits<P>::opponent, defense_king_position);
+    = state.hasEffectBy<attacker>(defense_king_position);
   ntesuki_assert(under_attack || (pass_left > 0));
 
 #ifndef NDEBUG
   const Position attack_king_position
-    = state.template getKingPosition<PlayerTraits<P>::opponent>();
+    = state.template getKingPosition<attacker>();
   const bool invalid_state
-    = state.hasEffectBy(P, attack_king_position);
+    = state.hasEffectBy<defender>(attack_king_position);
   ntesuki_assert(!invalid_state);
 #endif
 
@@ -677,7 +694,9 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
     RETURN;
   }
   result = ProofDisproof(proof_limit, disproof_limit);
+  TRY_DFPN;
   record->setResult<attacker>(pass_left, result, NULL, false);
+  CATCH_DFPN;
 
   /* n が少ないときの結果を参照
    * - when n equals 0, this node is disproven unless is under attack
@@ -700,7 +719,9 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
 
     if (!result.isCheckmateFail())
     {
+      TRY_DFPN;
       record->setResult<attacker>(pass_left, result, NULL, false);
+      CATCH_DFPN;
       RETURN;
     }
   }
@@ -710,17 +731,115 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
   if (record->needMoveGeneration())
   {
     record->setUpDefenseNode<P>(state, gdm, under_attack, last_to);
+    if (record->moves.empty())
+    {
+      result = ProofDisproof::NoEscape();
+      TRY_DFPN;
+      record->setResult<attacker>(pass_left, result, NULL, false);
+      CATCH_DFPN;
+      RETURN;
+    }
+
+#ifndef NO_AB_SIMULATION
+    /* 反撃のシミュレーション
+     */
+    if (pass_left > 0)
+    {
+      PdNtesukiRecord *record_child = getTable<defender>().find(key);
+      NtesukiMove& move = record->moves.addMove(NtesukiMove::ATTACK_BACK());
+      result = ProofDisproof();
+
+      if (record_child)
+      {
+	move.setRecord(record_child);
+	if (record_child->isVisited())
+	{
+	  ++blockByAttackBack;
+	  result = ProofDisproof::LoopDetection();
+	  TRY_DFPN;
+	  record->setResult<attacker>(pass_left, result, NULL, false);
+	  CATCH_DFPN;
+	  RETURN;
+	}
+
+	result = record_child->getValue<defender>(pass_left - 1);
+	if (result.isCheckmateFail())
+	{
+	  move.setCheckmateSuccess(pass_left);
+	}
+	else if (result.isCheckmateSuccess())
+	{
+	  ++blockByAttackBack;
+	  result = ProofDisproof::AttackBack();
+	  move.setCheckmateFail(pass_left);
+	  TRY_DFPN;
+	  record->setResult<attacker>(pass_left, result, &move, false);
+	  CATCH_DFPN;
+	  RETURN;
+	}
+      }//has record
+      if (!result.isFinal())
+      {
+	/* TODO bring this out, and make `OraclePool::Age& age = record->age;' */
+	AttackBackOraclePool::Age age = 0;
+	HashKey key_orig;
+	while (attackBackOraclePool.getSuccess(pass_left - 1, age, key_orig))
+	{
+	  TRY_DFPN;
+	  bool simulation_result = simulator.template
+	    startFromAttackProof<defender>(key, key_orig, pass_left - 1, distance);
+	  if (!record_child) record_child = getTable<defender>().find(key);
+	  if (simulation_result)
+	  {
+	    ++blockByAttackBack;
+	    //if (verbose) std::cerr << "block " << key << " with " << key_orig << "\n";
+	    result = ProofDisproof::AttackBack();
+	    move.setRecord(record_child);
+	    move.setCheckmateFail(pass_left);
+	    record->setResult<attacker>(pass_left, result, &move, true);
+	    RETURN;
+	  }
+	  CATCH_DFPN;
+	}
+	age = 0;
+	while (attackBackOraclePool.getFail(pass_left - 1, age, key_orig))
+	{
+	  if (key.getSignature() == 666142784)
+	  {
+	    if (record_child) std::cerr << *record_child->getBestMove(pass_left - 1)
+					<< record_child->getValue<defender>(pass_left - 1);
+	  }
+	  TRY_DFPN;
+	  bool simulation_result = simulator.template
+	    startFromAttackDisproof<defender>(key, key_orig, pass_left - 1, distance);
+	  if (!record_child) record_child = getTable<defender>().find(key);
+	  if (simulation_result)
+	  {
+	    //if (verbose) std::cerr << "allow " << key << " with " << key_orig << "\n";
+	    if (!record_child) record_child = getTable<defender>().find(key);
+	    move.setRecord(record_child);
+	    move.setCheckmateSuccess(pass_left);
+	    break;
+	  }
+	  else if (record_child->getValue<defender>(pass_left - 1).isCheckmateSuccess())
+	  {
+	    ++blockByAttackBack;
+	    //if (verbose) std::cerr << "block " << key << " with " << key_orig << "\n";
+	    result = ProofDisproof::AttackBack();
+	    move.setRecord(record_child);
+	    move.setCheckmateFail(pass_left);
+	    record->setResult<attacker>(pass_left, result, &move, true);
+	    RETURN;
+	  }
+	  CATCH_DFPN;
+	}
+      }
+    }
+#endif
   }
   NtesukiMoveList& moves = record->moves;
-
-  if (moves.empty())
-  {
-    result = ProofDisproof::NoEscape();
-    record->setResult<attacker>(pass_left, result, NULL, false);
-    RETURN;
-  }
-
   ntesuki_assert(!moves.empty());
+  ntesuki_assert(!record->getValue<attacker>(pass_left).isFinal());
   /* 受ける手の実行
    */
   for (;;)
@@ -742,6 +861,7 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
     {
       NtesukiMove& move = *move_it;
       if (move.isCheckmateSuccess(pass_left)) continue;
+      ntesuki_assert(!move.isCheckmateFail(pass_left));
 
       unsigned int proof = move.getProof();
       unsigned int disproof = move.getDisproof();
@@ -757,7 +877,9 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
 	if (!record_child)
 	{
 	  record_child = getTable<attacker>().find(key_child);
+	  TRY_DFPN;
 	  move.setRecord(record_child);
+	  CATCH_DFPN;
 	}
 	if (record_child)
 	{
@@ -766,7 +888,9 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
 	    /* ループ発見 */
 	    result = ProofDisproof::LoopDetection();
 	    move.setCheckmateFail(pass_left);
+	    TRY_DFPN;
 	    record->setResult<attacker>(pass_left, result, &move, false);
+	    CATCH_DFPN;
 	    RETURN;
 	  }
 
@@ -783,7 +907,9 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
 	    ntesuki_assert(proof >= ProofDisproof::PROOF_LIMIT);
 	    result = record_child->getValue<attacker>(pass_left);
 	    move.setCheckmateFail(pass_left);
+	    TRY_DFPN;
 	    record->setResult<attacker>(pass_left, result, &move, false);
+	    CATCH_DFPN;
 	    RETURN;
 	  }
 	  ntesuki_assert(INITIAL_PROOF_LIMIT <= proof ^ disproof != 0);
@@ -801,7 +927,9 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
       	if (!record_child)
 	{
 	  record_child = getTable<attacker>().find(key_child);
+	  TRY_DFPN;
 	  move.setRecord(record_child);
+	  CATCH_DFPN;
 	}
 	if (record_child)
 	{
@@ -810,7 +938,9 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
 	    ++blockByPass;
 	    result = ProofDisproof::LoopDetection();
 	    move.setCheckmateFail(pass_left);
+	    TRY_DFPN;
 	    record->setResult<attacker>(pass_left, result, &move, pass_left);
+	    CATCH_DFPN;
 	    RETURN;
 	  }
 
@@ -827,7 +957,9 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
 	    ntesuki_assert(proof >= ProofDisproof::PROOF_LIMIT);
 	    result = record_child->getValue<attacker>(pass_left - 1);
 	    move.setCheckmateFail(pass_left);
+	    TRY_DFPN;
 	    record->setResult<attacker>(pass_left, result, &move, false);
+	    CATCH_DFPN;
 	    RETURN;
 	  }
 	}//has record
@@ -836,12 +968,14 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
       /* 反撃の手を調べる */
       else if (move.isAttackBack())
       {
-	ntesuki_assert(pass_left > 0);
+	if (pass_left == 0) continue;
 	record_child = move.getRecord();
 	if (!record_child)
 	{
 	  record_child = getTable<defender>().find(key);
+	  TRY_DFPN;
 	  move.setRecord(record_child);
+	  CATCH_DFPN;
 	}
 	if (record_child)
 	{
@@ -849,7 +983,9 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
 	  {
 	    ++blockByAttackBack;
 	    result = ProofDisproof::LoopDetection();
+	    TRY_DFPN;
 	    record->setResult<attacker>(pass_left, result, NULL, false);
+	    CATCH_DFPN;
 	    RETURN;
 	  }
 	  
@@ -864,12 +1000,16 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
 	  }
 	  else if (0 == disproof)//不詰み
 	  {
+	    ++blockByAttackBack;
 	    ntesuki_assert(proof >= ProofDisproof::PROOF_LIMIT);
 	    result = ProofDisproof::AttackBack();
+	    move.setCheckmateFail(pass_left);
+	    TRY_DFPN;
 	    record->setResult<attacker>(pass_left, result, &move, false);
+	    CATCH_DFPN;
 	    RETURN;
 	  }
-	  proof += 00;//KOKO_CH
+	  proof += 100;//KOKO_CH
 	}//has record
       }// attack back
       ntesuki_assert(disproof != 0);
@@ -906,7 +1046,9 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
     if (NULL == best_move)
     {
       result = ProofDisproof::Checkmate();
+      TRY_DFPN;
       record->setResult<attacker>(pass_left, result, NULL, false);
+      CATCH_DFPN;
       RETURN;
     }
     ntesuki_assert((disproof_child != 0)  ^
@@ -922,7 +1064,9 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
 	(proof_limit <= sum_proof))
     {
       result = ProofDisproof(sum_proof, disproof_child);
+      TRY_DFPN;
       record->setResult<attacker>(pass_left, result, NULL, false);
+      CATCH_DFPN;
       RETURN;
     }
 
@@ -952,7 +1096,9 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
       if (!record_child)
       {
 	record_child = getTable<attacker>().find(key_child);
+	TRY_DFPN;
 	best_move->setRecord(record_child);
+	CATCH_DFPN;
       }
     }
 
@@ -976,7 +1122,9 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
       if (!record_child)
       {
 	record_child = getTable<attacker>().find(key_child);
+	TRY_DFPN;
 	best_move->setRecord(record_child);
+	CATCH_DFPN;
       }
     }
     /* 反撃を試す */
@@ -993,11 +1141,14 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
       if (!record_child)
       {
 	record_child = getTable<defender>().find(key);
+	TRY_DFPN;
 	best_move->setRecord(record_child);
+	CATCH_DFPN;
       }
       if (result.isCheckmateSuccess())
       {
 	//attack back success
+	++blockByAttackBack;
 	result = ProofDisproof::AttackBack();
       }
       else
@@ -1018,7 +1169,9 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
     if (result.isCheckmateFail())
     {
       best_move->setCheckmateFail(pass_left);
+      TRY_DFPN;
       record->setResult<attacker>(pass_left, result, best_move, false);
+      CATCH_DFPN;
       RETURN;
     }
     else if (result.isCheckmateSuccess())
@@ -1043,7 +1196,9 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
 	  if (!record_child)
 	  {
 	    record_child = getTable<attacker>().find(key_child);
+	    TRY_DFPN;
 	    move.setRecord(record_child);
+	    CATCH_DFPN;
 	  }
 	  if (record_child)
 	  {
@@ -1069,7 +1224,9 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
 	  if (!record_child)
 	  {
 	    record_child = getTable<attacker>().find(key_child);
+	    TRY_DFPN;
 	    move.setRecord(record_child);
+	    CATCH_DFPN;
 	  }
 	  ntesuki_assert(move.getRecord());
 	}
@@ -1079,23 +1236,154 @@ defense(const HashKey& key, unsigned int proof_limit, unsigned int disproof_limi
   }
 }
 
-template <Player Attacker>
+template <Player P>
+const Ptype
+osl::ntesuki::NtesukiSearcher::StateModifier<P>::
+ptype[] = { PAWN, KNIGHT, SILVER, GOLD, BISHOP, ROOK };
+
+template <Player P>
+osl::ntesuki::NtesukiSearcher::StateModifier<P>::
+StateModifier(NumEffectState& state)
+  : state(state), state_orig(state)
+{
+  const Player attacker = P;
+
+  for (int i = 0; i < Ptype_Variance; i++)
+  {
+    max_handed[i] = std::min(2, state.countPiecesOnStand(attacker, ptype[i]));
+    handed[i] = 0;
+  }
+  std::cerr << "HANDING: ";
+}
+
+template <Player P>
+bool
+osl::ntesuki::NtesukiSearcher::StateModifier<P>::
+next(bool success)
+{
+  const Player attacker = P;
+  const Player defender = PlayerTraits<P>::opponent;
+
+  int i = 0;
+  if (success)
+  {
+    while (i < Ptype_Variance && handed[i] == 0)
+    {
+      i++;
+    }
+    if (i != Ptype_Variance)
+    {
+      handed[i] = 0;
+      ++i;
+    }
+  }
+  for (; i < Ptype_Variance; i++)
+  {
+    if (handed[i] == max_handed[i])
+    {
+      handed[i] = 0;
+    }
+    else
+    {
+      handed[i]++;
+      break;
+    }
+  }
+
+  state = state_orig;
+  if (i == Ptype_Variance)
+  {
+    return false;
+  }
+
+  std::cerr << "HANDING: ";
+  for (int j = 0; j < Ptype_Variance; j++)
+  {
+    for (int k = 0; k < handed[j]; k++)
+    {
+      std::cerr << ptype[j] << " ";
+      state = NumEffectState(state.emulateHandPiece(attacker, defender, ptype[j]));
+    }
+  }
+  return true;
+}
+
+template <Player P>
+void osl::ntesuki::NtesukiSearcher::
+populateAttackBackOraclePool(int pass_left)
+{
+  const Player attacker = P;
+  const Player defender = PlayerTraits<P>::opponent;
+  if (pass_left < 0) return;
+
+  const Position attack_king_position
+    = state.template getKingPosition<attacker>();
+  const bool under_attack
+    = state.hasEffectBy<defender>(attack_king_position);
+  if (under_attack) return;//we cannot pass
+
+  StateModifier<attacker> modifier(state);
+  bool success;
+  do
+  {
+    //TODO should doUndoMoveOrPass(PASS(P))
+    path.pushMove(Move::PASS(P));
+    state.changeTurn();
+    const HashKey key = HashKey::calcHash(state);  
+    PdNtesukiRecord *record_child = getTable<defender>().find(key);
+    if (record_child &&
+	record_child->getValue<defender>(pass_left).isFinal())
+    {
+      result = record_child->getValue<defender>(pass_left);
+    }
+    else
+    {
+      ntesuki_assert(state.getTurn() == defender);
+      attack<defender>(key, 1000, 1000,
+		       pass_left, 0, 0);
+    }
+    path.popMove(Move::PASS(P));
+
+    std::cerr << result << "\n";
+
+    success = result.isCheckmateSuccess();
+    if (success)
+    {
+      attackBackOraclePool.addSuccess(pass_left, key);
+    }
+    else if (result.isCheckmateFail())
+    {
+      attackBackOraclePool.addFail(pass_left, key);
+    }
+  }
+  while(modifier.next(success));
+  ntesuki_assert(state.getTurn() == attacker);
+}
+
+
+template <Player P>
 int  osl::ntesuki::NtesukiSearcher::
 search()
 {
-  const HashKey key = HashKey::calcHash(state);
-  result = ProofDisproof::Bottom();
+  const Player attacker = P;
+  const Player defender = PlayerTraits<P>::opponent;
+  const HashKey key = HashKey::calcHash(state);  
 
   for (passLimit = 0;
        !result.isCheckmateSuccess()
 	 && passLimit < maxPass;
        ++passLimit)
   {
+#ifndef NO_AB_SIMULATION
+    populateAttackBackOraclePool<P>(passLimit - 1);
+#endif
+    result = ProofDisproof::Bottom();
+
     if (verbose) std::cerr << "passlimit\t" << passLimit << "...";
 
-    if (Attacker == state.getTurn())
+    if (attacker == state.getTurn())
     {
-      attack<Attacker>(key, INITIAL_PROOF_LIMIT, INITIAL_DISPROOF_LIMIT,
+      attack<attacker>(key, INITIAL_PROOF_LIMIT, INITIAL_DISPROOF_LIMIT,
 		       passLimit, 0, 0);
     }
     else//P != attacker
@@ -1103,20 +1391,20 @@ search()
       if (0 == passLimit)
       {
 	const Position defense_king_position
-	  = state.template getKingPosition<PlayerTraits<Attacker>::opponent>();
+	  = state.template getKingPosition<defender>();
 	const bool under_attack
-	  = state.hasEffectBy(Attacker, defense_king_position);
+	  = state.hasEffectBy<attacker>(defense_king_position);
 	if (!under_attack)
 	{
 	  if (verbose) std::cerr << "No Check" << std::endl;
 	  continue;
 	}
       }
-      defense<PlayerTraits<Attacker>::opponent>(key, INITIAL_PROOF_LIMIT,
-						INITIAL_DISPROOF_LIMIT,
-						passLimit,
-						Position::STAND(),
-						0, 0);
+      defense<defender>(key, INITIAL_PROOF_LIMIT,
+			INITIAL_DISPROOF_LIMIT,
+			passLimit,
+			Position::STAND(),
+			0, 0);
     }
     ntesuki_assert(getTableSlow(state.getTurn()).isConsistent(key, state));
     if (verbose) std::cerr << result << std::endl;
@@ -1128,7 +1416,6 @@ search()
 
   return NtesukiNotFound;
 }
-
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

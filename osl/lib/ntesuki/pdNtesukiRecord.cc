@@ -4,6 +4,8 @@
 #include <iostream>
 #include <algorithm>
 
+/* constructor
+ */
 osl::ntesuki::PdNtesukiRecord::
 PdNtesukiRecord(signed short distance,
 		const HashKey& key)
@@ -60,7 +62,9 @@ setUpAttackNode(const NumEffectState& state,
 }
 
 
-
+/* ===================
+ *  Call Simulation Defense
+ */
 template <osl::Player P>
 void osl::ntesuki::PdNtesukiRecord::
 setUpDefenseNode(const NumEffectState& state,
@@ -94,6 +98,9 @@ setUpDefenseNode(const NumEffectState& state,
   }
 }
 
+/* =============================================================================
+ * explicit instantiation
+ */
 namespace osl
 {
   namespace ntesuki
@@ -131,7 +138,7 @@ namespace osl
       for(size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
       {
 	os << i << "\t"
-	   << record.getBestMove(i) << "\t"
+	   << *record.getBestMove(i) << "\t"
 	   << record.getValue<BLACK>(i) << "\t"
 	   << record.getValue<WHITE>(i) << "\n";
       }

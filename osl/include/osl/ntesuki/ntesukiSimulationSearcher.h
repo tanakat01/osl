@@ -64,6 +64,12 @@ namespace osl
 	return (P == BLACK) ? table_black : table_white;
       }
 
+      template<Player P>
+      bool
+      isSafeMove(const NtesukiMove& move,
+		 bool under_attack,
+		 PdNtesukiRecord* record,
+		 int pass_left);
       /**
        * Proof ¹¶·â¤Ë´Ø¤¹¤ë·×»»
        */
