@@ -25,6 +25,17 @@ namespace osl
     {
     public:
       static const unsigned int SIZE = 2;
+      class Age
+      {
+	unsigned int val;
+      public:
+	Age() : val(0) {}
+
+	unsigned int getAttackBackSuccess() const { return val & 0xff; }
+	void incAttackBackSuccess() { val += 1; }
+	unsigned int getAttackBackFail() const { return (val >> 8) & 0xff; }
+	void incAttackBackFail() { val += (1 << 8); }
+      };
 
       /* ----------------------------------------------------------------------
        * Visit Lock ´Ø·¸³«»Ï
@@ -78,7 +89,6 @@ namespace osl
       bool by_simulation;
       PdNtesukiRecord();
 
-
       template <Player P> values_t& values()
       {
 	if (P == BLACK)
@@ -103,6 +113,8 @@ namespace osl
 
       PdNtesukiRecord(signed short distance,
 		      const HashKey& key);
+
+      Age age;
 
       /**
        * Ãµº÷¤Î·ë²Ì¤ò³ÊÇ¼¤¹¤ë

@@ -17,7 +17,7 @@ namespace osl
       /*
        * 現在は \lambda 1 search までしか考えていないので．
        */
-      typedef unsigned int Age;
+      typedef PdNtesukiRecord::Age Age;
 
     public:
       /**
@@ -45,17 +45,17 @@ namespace osl
        */
       bool getSuccess(int pass_left, Age& age, HashKey& key) const
       {
-	if (age >= success_list[pass_left].size()) return false;
-	key = success_list[pass_left][age];
-	age++;
+	if (age.getAttackBackSuccess() >= success_list[pass_left].size()) return false;
+	key = success_list[pass_left][age.getAttackBackSuccess()];
+	age.incAttackBackSuccess();
 	return true;
       }
 
       bool getFail(int pass_left, Age& age, HashKey& key) const
       {
-	if (age >= fail_list[pass_left].size()) return false;
-	key = fail_list[pass_left][age];
-	age++;
+	if (age.getAttackBackFail() >= fail_list[pass_left].size()) return false;
+	key = fail_list[pass_left][age.getAttackBackFail()];
+	age.incAttackBackFail();
 	return true;
       }
     };
