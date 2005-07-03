@@ -112,22 +112,42 @@ namespace osl
       setResult(int i,
 		const PdNtesukiResult& r,
 		NtesukiMove *m,
-		bool by_simulation)
+		bool bs)
       {
-	values<P>()[i] = r;
-	
-	if (m)
-	  {
-	    assert(r.isFinal());
-	    assert(!best_move[i]);
-	    best_move[i] = m;
-	  }
+	ntesuki_assert(!values<P>()[i].isFinal());
+	ntesuki_assert(!best_move[i]);
 
+	values<P>()[i] = r;
+
+
+	best_move[i] = m;
+	by_simulation = bs;
+#ifndef NDEBUG
 	if (by_simulation)
+	{
+	  ntesuki_assert(r.isFinal());
+	}
+
+	if (m)
+	{
+	  ntesuki_assert(r.isFinal());
+	}
+
+	if (key.turn() == P)//attaker's turn
+	{
+	  if (values<P>()[i].isCheckmateSuccess())
 	  {
-	    assert(r.isFinal());
-	    by_simulation = by_simulation;
+	    ntesuki_assert(m);
 	  }
+	}
+	else//defender's turn
+	{
+	  if (values<P>()[i].isCheckmateFail())
+	  {
+	    ntesuki_assert(m);
+	  }
+	}
+#endif
       }
 
       /**
@@ -152,13 +172,13 @@ namespace osl
 
       void setVisited()
       {
-	check_assert (!visited);
+	ntesuki_assert (!visited);
 	visited = true;
       }
 
       void resetVisited()
       {
-	check_assert (visited);
+	ntesuki_assert (visited);
 	visited = false;
       }
 

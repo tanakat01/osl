@@ -6,6 +6,7 @@
 #include "osl/ntesuki/pdNtesukiRecord.h"
 #include "osl/container/moveVector.h"
 #include "osl/move_generator/escape.h"
+#include "osl/move_classifier/safeMove.h"
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/checkmate/immediateCheckmate.h"
 
@@ -89,6 +90,34 @@ public:
  *======================================================================
  */
 template <Player P>
+bool
+NtesukiSimulationSearcher::
+isSafeMove(const NtesukiMove& move,
+	   bool under_attack,
+	   PdNtesukiRecord* record,
+	   int pass_left)
+{
+  if (!state.template isValidMove(move.getMove(), false)) return false;
+  if (under_attack)
+  {
+    if (record->needMoveGeneration())
+    {
+      TRY_DFPN;
+      record->setUpAttackNode<P>(state, gam, pass_left);
+      CATCH_DFPN;
+    }
+    NtesukiMoveList& moves = record->moves;
+    return find_move(move, moves);
+  }
+  else
+  {
+    const Move m = move.getMove();
+    if (m.isDrop()) return true;
+    return move_classifier::SafeMove<P>::isMember(state, m.ptype(), m.from(), m.to());
+  }
+}
+
+template <Player P>
 void
 NtesukiSimulationSearcher::
 attackForProof(const HashKey& key,
@@ -125,15 +154,13 @@ attackForProof(const HashKey& key,
   if (ImmediateCheckmate::hasCheckmateDrop<P>(state, check_move))
   {
     NtesukiMove ntesuki_move(check_move);
-    ntesuki_move.setCheck();
-    ntesuki_move.setImmediateCheckmate();
-
-    record->moves.push_front(ntesuki_move);
-
+    NtesukiMove& move = record->moves.addMove(ntesuki_move);
+    move.setCheck();
+    move.setImmediateCheckmate();
     result = ProofDisproof::Checkmate();
     for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
     {
-      record->setResult<attacker>(i, result, &(record->moves.front()), true);
+      record->setResult<attacker>(i, result, &move, true);
     }
 
     RETURN;
@@ -177,12 +204,16 @@ attackForProof(const HashKey& key,
   }
   ntesuki_assert(record_orig->getBestMove(pass_left) != NULL);
 
+  /* 現在王手になっているかどうか */
+  const Position kingPosition 
+    = state.template getKingPosition<P>();
+  const bool under_attack
+    = state.hasEffectBy(PlayerTraits<P>::opponent, kingPosition);
+
   /* invalid move となってしまった */
-  if (!state.template isAlmostValidMove<false>(best_move.getMove()))
+  if (!isSafeMove<P>(best_move, under_attack, record, pass_left))
   {
     result = ProofDisproof::NoCheckmate();
-    if (debug) std::cerr << "\nnow invalid move"
-			 << best_move << "\n";
     RETURN;
   }
   else if(0 == pass_left &&
@@ -190,8 +221,6 @@ attackForProof(const HashKey& key,
 	  isMember(state, best_move.getMove()))
   {
     result = ProofDisproof::NoCheckmate();
-    if (debug) std::cerr << "\nnot a check any more"
-			 << best_move << "\n";
     RETURN;
   }
 
@@ -239,14 +268,13 @@ attackForProof(const HashKey& key,
   else if (result.isCheckmateSuccess())
   {
     result = ProofDisproof::Checkmate();
-    record->moves.push_front(best_move);
-    record->setResult<attacker>(pass_left, result, &(record->moves.front()), true);
+    NtesukiMove& move = record->moves.addMove(best_move);
+    move.setRecord(record_child);
+    move.setCheckmateSuccess(pass_left);
+    record->setResult<attacker>(pass_left, result, &move, true);
   }
   else
   {
-    if (debug) std::cerr << best_move
-			 <<"\n";
-    /* 少なくとも simulation は失敗した */
     ntesuki_assert(result.isCheckmateFail());
   }
   RETURN;
@@ -274,7 +302,6 @@ defenseForProof(const HashKey& key,
   if (!record_orig->getValue<attacker>(pass_left).isCheckmateSuccess())
   {
     result = ProofDisproof::NoCheckmate();
-    if (debug) std::cerr << "\n!!BUG!! original scenario corrupt\n";
     RETURN;
   }
 
@@ -289,21 +316,13 @@ defenseForProof(const HashKey& key,
     (distance < record->distance) ? distance : record->distance;
 
   /* 攻撃側に王手がかかっていないか調べる */
+#ifndef NDEBUG
   const Position attackKingPosition 
     = state.template getKingPosition<PlayerTraits<P>::opponent>();
   const bool invalidAttack
     = state.hasEffectBy(P, attackKingPosition);
-
-  if (invalidAttack)
-  {
-    /* Ignored a Check and Attacked
-     *  TODO detect before comming to this state
-     */
-    result =  ProofDisproof::AttackBack();/* as in ntesuki_num = -1 */
-    record->setResult<attacker>(pass_left, result, NULL, true);
-    if (debug) std::cerr << "\nnot a safe attack any more\n";
-    RETURN;
-  }
+  ntesuki_assert(!invalidAttack);
+#endif
 
   /* 現在王手になっているかどうか */
   const Position kingPosition 
@@ -353,6 +372,14 @@ defenseForProof(const HashKey& key,
   if (record->needMoveGeneration())
   {
     record->setUpDefenseNode<P>(state, gdm, under_attack, last_to);
+    if (record->moves.empty())
+    {
+      result = ProofDisproof::NoEscape();
+      TRY_DFPN;
+      record->setResult<attacker>(pass_left, result, NULL, false);
+      CATCH_DFPN;
+      RETURN;
+    }
   }
 
   moves = record->moves;
@@ -369,7 +396,6 @@ defenseForProof(const HashKey& key,
       if (!find_move(move, moves_orig))
       {
 	result = ProofDisproof::NoCheckmate();
-	if (debug) std::cerr << "\nmove " << move << " was not in original state\n";
 	RETURN;
       }
 
@@ -411,7 +437,6 @@ defenseForProof(const HashKey& key,
       
       if (result.isCheckmateFail())
       {
-	if (debug) std::cerr << move <<"\n";
 	RETURN;
       }
     }
@@ -475,7 +500,6 @@ defenseForProof(const HashKey& key,
       
       if (result.isCheckmateFail())
       {
-	if (debug) std::cerr << "(pass now blocks this attack)\n";
 	RETURN;
       }
       ntesuki_assert(result.isCheckmateSuccess());

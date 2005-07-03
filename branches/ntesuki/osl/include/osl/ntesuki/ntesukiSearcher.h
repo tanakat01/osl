@@ -10,6 +10,7 @@
 #include "osl/ntesuki/ntesukiExceptions.h"
 #include "osl/container/moveVector.h"
 #include "osl/ntesuki/ntesukiSimulationSearcher.h"
+#include "osl/ntesuki/attackBackOraclePool.h"
 
 #include <string>
 #include <iostream>
@@ -56,6 +57,7 @@ namespace osl
 
       PdNtesukiTable table_black, table_white;
       NtesukiSimulationSearcher simulator;
+      AttackBackOraclePool attackBackOraclePool;
       
       template<class Search,Player P> class AttackHelper;
       template<class Search,Player P> class DefenseHelper;
@@ -113,6 +115,23 @@ namespace osl
 		   unsigned short distance,
 		   int non_checkmove_count);
 
+      template <Player P>
+      class StateModifier
+      {
+	NumEffectState& state;
+	NumEffectState state_orig;
+
+	static const int Ptype_Variance = 6; /** 考慮する Ptype の種類の数 */
+	static const Ptype ptype[Ptype_Variance];
+	int handed[Ptype_Variance], max_handed[Ptype_Variance];
+      public:
+	StateModifier(NumEffectState& state);
+	bool next(bool);
+      };
+      /**
+       * 受け手の反撃に関する OraclePool を Populate する
+       */
+      template <Player P> void populateAttackBackOraclePool(int);
     public:
       /* ======================
        * 外から呼ばれる関数

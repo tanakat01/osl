@@ -149,7 +149,7 @@ attack (int min_ntesuki,
 
     if (verbose &&
 	(!record_child ||
-	 (record_child->getValueSlow(attacker, child_ntesuki).proof() < large_proof_num ||
+	 (record_child->getValueSlow(attacker, child_ntesuki).proof() < large_proof_num &&
 	  record_child->getValueSlow(attacker, child_ntesuki).disproof() < large_proof_num)))
       continue;
     print_node(key, key_child, record_child, move, child_ntesuki, false);
@@ -225,7 +225,7 @@ defense(int min_ntesuki,
 
     if (verbose &&
 	(!record_child ||
-	 (record_child->getValueSlow(attacker, child_ntesuki).proof() < large_proof_num ||
+	 (record_child->getValueSlow(attacker, child_ntesuki).proof() < large_proof_num &&
 	  record_child->getValueSlow(attacker, child_ntesuki).disproof() < large_proof_num)))
       continue;
     print_node(key, key_child, record_child, move, child_ntesuki, true);

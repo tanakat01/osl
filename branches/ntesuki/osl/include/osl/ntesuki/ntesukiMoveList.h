@@ -22,7 +22,7 @@ namespace osl
     // TODO: 自作すべき
     typedef slist<NtesukiMove> NtesukiMoveListBase;
     /** 
-     * 詰将棋で使う指手
+     * ntesuki 探索で使う指手のリスト
      */
     class NtesukiMoveList : public NtesukiMoveListBase
     {
@@ -42,6 +42,37 @@ namespace osl
 	    move.setCheck();
 	  push_front(move);
 	}
+      }
+
+      /**
+       * 重複をしないように手を追加するメソッド.
+       * @c move があるかどうか捜し，あった場合には
+       * 既にある move への参照を返す.
+       * なかった場合には @c move と同じ osl::Move を持つような
+       * NtesukiMove を追加する.
+       * 勝敗に関係する flags や record 等の情報は保持しないので注意.
+       * 通常の追加の場合には push_front を用いること.
+       */
+      NtesukiMove& addMove(const NtesukiMove& move)
+      {
+	for (iterator it = begin(); it != end(); it++)
+	{
+	  if(it->getMove() == move.getMove())
+	  {
+	    return *it;
+	  }
+	}
+	if (move.isAttackBack())
+	{
+	  push_front(NtesukiMove::ATTACK_BACK());
+	}
+	else
+	{
+	  push_front(NtesukiMove(move.getMove()));
+	  if (move.isCheck())
+	    front().setCheck();
+	}
+	return front();
       }
     };
 
