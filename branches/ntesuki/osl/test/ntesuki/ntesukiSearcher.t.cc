@@ -14,8 +14,8 @@
 
 #include <iostream>
 
-class dfpnNtesukiTest : public CppUnit::TestFixture {
-  CPPUNIT_TEST_SUITE(dfpnNtesukiTest);
+class NtesukiSearcherTest : public CppUnit::TestFixture {
+  CPPUNIT_TEST_SUITE(NtesukiSearcherTest);
   CPPUNIT_TEST(test0tesuki0);
   CPPUNIT_TEST(test1tesuki0);
 
@@ -61,7 +61,7 @@ public:
   void test3tesuki0();
   void test3tesuki1();
 };
-CPPUNIT_TEST_SUITE_REGISTRATION(dfpnNtesukiTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(NtesukiSearcherTest);
 
 using namespace osl;
 using namespace osl::ntesuki;
@@ -76,7 +76,7 @@ typedef  GetDefenseMoves defense_t;
 
 volatile bool stop_flag = false;
 
-void dfpnNtesukiTest::test0tesuki0()
+void NtesukiSearcherTest::test0tesuki0()
 {
   SimpleState state=CsaString(
     "P1 *  *  *  *  *  *  * -OU * \n"
@@ -102,7 +102,7 @@ void dfpnNtesukiTest::test0tesuki0()
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 }
 
-void dfpnNtesukiTest::test1tesuki0()
+void NtesukiSearcherTest::test1tesuki0()
 {
   SimpleState state=CsaString(
     "P1 *  *  *  *  *  *  * -OU * \n"
@@ -128,7 +128,7 @@ void dfpnNtesukiTest::test1tesuki0()
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
 
-void dfpnNtesukiTest::test2tesuki0()
+void NtesukiSearcherTest::test2tesuki0()
 {
   SimpleState state=CsaString(
     "P1 *  *  *  *  *  *  * -OU * \n"
@@ -154,7 +154,7 @@ void dfpnNtesukiTest::test2tesuki0()
   CPPUNIT_ASSERT_EQUAL(2, ntesuki_num);
 }
 
-void dfpnNtesukiTest::test0tesuki1()
+void NtesukiSearcherTest::test0tesuki1()
 {
   SimpleState state=CsaString(
     "P1-KY-KE-GI-KI-OU-KI+UM-KE-KY\n"
@@ -179,7 +179,7 @@ void dfpnNtesukiTest::test0tesuki1()
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 }
 
-void dfpnNtesukiTest::test1tesuki1()
+void NtesukiSearcherTest::test1tesuki1()
 {
   SimpleState state=CsaString(
     "P1-KY-KE-GI-KI-OU-KI+UM-KE-KY\n"
@@ -205,7 +205,7 @@ void dfpnNtesukiTest::test1tesuki1()
 }
 
 
-void dfpnNtesukiTest::test2tesuki1()
+void NtesukiSearcherTest::test2tesuki1()
 {
   SimpleState state=CsaString(
     "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
@@ -230,7 +230,7 @@ void dfpnNtesukiTest::test2tesuki1()
   CPPUNIT_ASSERT_EQUAL(2, ntesuki_num);
 }
 
-void dfpnNtesukiTest::testRecognizeAttackBack0()
+void NtesukiSearcherTest::testRecognizeAttackBack0()
 {
   SimpleState state=CsaString(
     "P1 *  *  *  *  *  *  * -OU * \n"
@@ -256,7 +256,7 @@ void dfpnNtesukiTest::testRecognizeAttackBack0()
   CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
 }
 
-void dfpnNtesukiTest::testRecognizeAttackBack1()
+void NtesukiSearcherTest::testRecognizeAttackBack1()
 {
   CsaFile file(OSL_DATADIR "grimbergen_testset/test12.csa");
   SimpleState state = file.getInitialState ();
@@ -279,7 +279,7 @@ void dfpnNtesukiTest::testRecognizeAttackBack1()
   catch (ReadNodeLimit err)
   {
   }
-  const PdNtesukiTable& table = searcher.getTableSlow(BLACK);
+  const PdNtesukiTable& table = searcher.getTable();
   const PdNtesukiRecord *record = table.find(key);
   if (record)
   {
@@ -291,7 +291,7 @@ void dfpnNtesukiTest::testRecognizeAttackBack1()
   }
 }
 
-void dfpnNtesukiTest::
+void NtesukiSearcherTest::
 test1tesukiTest01()
 {
   if (isShortTest) return;
@@ -309,7 +309,7 @@ test1tesukiTest01()
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
 
-void dfpnNtesukiTest::
+void NtesukiSearcherTest::
 test1tesukiTest22()
 {
   if (isShortTest) return;
@@ -327,7 +327,7 @@ test1tesukiTest22()
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
 
-void dfpnNtesukiTest::
+void NtesukiSearcherTest::
 test1tesukiTest13()
 {
   if (isShortTest) return;
@@ -345,7 +345,7 @@ test1tesukiTest13()
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
 
-void dfpnNtesukiTest::
+void NtesukiSearcherTest::
 test1tesukiTest25()
 {
   if (isShortTest) return;
@@ -363,7 +363,7 @@ test1tesukiTest25()
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
 
-void dfpnNtesukiTest::
+void NtesukiSearcherTest::
 test1tesukiTest29()
 {
   if (isShortTest) return;
@@ -381,7 +381,7 @@ test1tesukiTest29()
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
 
-void dfpnNtesukiTest::
+void NtesukiSearcherTest::
 test1tesukiTest56()
 {
   if (isShortTest) return;
@@ -399,7 +399,7 @@ test1tesukiTest56()
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
 
-void dfpnNtesukiTest::
+void NtesukiSearcherTest::
 test1tesukiTest76()
 {
   if (isShortTest) return;
@@ -417,7 +417,7 @@ test1tesukiTest76()
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
 
-void dfpnNtesukiTest::
+void NtesukiSearcherTest::
 test1tesukiTest94()
 {
   if (isShortTest) return;
@@ -436,7 +436,7 @@ test1tesukiTest94()
 }
 
 
-void dfpnNtesukiTest::test3tesuki0()
+void NtesukiSearcherTest::test3tesuki0()
 {
   SimpleState state=CsaString(
     "P1 *  *  *  *  *  *  * -OU * \n"
@@ -462,7 +462,7 @@ void dfpnNtesukiTest::test3tesuki0()
   CPPUNIT_ASSERT_EQUAL(3, ntesuki_num);
 }
 
-void dfpnNtesukiTest::test3tesuki1()
+void NtesukiSearcherTest::test3tesuki1()
 {
   SimpleState state=CsaString(
 			      "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
