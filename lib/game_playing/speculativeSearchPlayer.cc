@@ -68,7 +68,7 @@ struct osl::game_playing::SpeculativeSearchPlayer::SpeculativeThread
     thread.reset(new boost::thread(*this));
 #ifdef DEBUG_SPECULATIVE_EXECUTION
     time_t now = time(0);
-    std::cerr << "speculative searh for " << record::csa::show(predicted_move) 
+    std::cerr << "speculative search for " << record::csa::show(predicted_move) 
 	      << " " << ctime(&now);
 #endif
   }
