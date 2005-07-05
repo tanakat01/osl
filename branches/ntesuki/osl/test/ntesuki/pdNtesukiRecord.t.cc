@@ -24,9 +24,9 @@ public:
       CPPUNIT_ASSERT_EQUAL(ProofDisproof(1, 1), nr.getValue<WHITE>(i));
     }
     CPPUNIT_ASSERT(!nr.isVisited());
-    CPPUNIT_ASSERT(nr.needMoveGeneration());
-    nr.moves.push_front(Move(Position(5,5), KNIGHT, WHITE));
-    CPPUNIT_ASSERT(!nr.needMoveGeneration());
+    CPPUNIT_ASSERT(nr.needMoveGeneration<BLACK>());
+    nr.moves<BLACK>().push_front(Move(Position(5,5), KNIGHT, WHITE));
+    CPPUNIT_ASSERT(!nr.needMoveGeneration<BLACK>());
   }
 
   void testModify()
@@ -34,12 +34,12 @@ public:
     PdNtesukiRecord nr(0, HashKey());
     const PdNtesukiRecord& nrc = nr;
 
-    nr.setResult<BLACK>(0, ProofDisproof::NoCheckmate(), NULL, false);
-    CPPUNIT_ASSERT_EQUAL(ProofDisproof::NoCheckmate(),
+    nr.setResult<BLACK>(0, ProofDisproof(), NULL, false);
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof(),
 			 nrc.getValue<BLACK>(0));
 
-    nr.setResult<BLACK>(1, ProofDisproof::Checkmate(), NULL, false);
-    CPPUNIT_ASSERT_EQUAL(ProofDisproof::Checkmate(),
+    nr.setResult<BLACK>(1, ProofDisproof(), NULL, false);
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof(),
 			 nrc.getValue<BLACK>(1));
   }
 

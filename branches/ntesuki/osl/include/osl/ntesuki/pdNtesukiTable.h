@@ -39,10 +39,6 @@ namespace osl
      */
     class PdNtesukiTable
     {
-      class RecordList : public slist<PdNtesukiRecord>
-      {
-      };
-
     private:
       typedef hash_map<SignatureKey, RecordList> ntesuki_hash_map;
 
@@ -83,7 +79,7 @@ namespace osl
 	    }
 
 	    ++numEntry;
-	    record_list->push_front(PdNtesukiRecord(distance, key));
+	    record_list->push_front(PdNtesukiRecord(distance, key, record_list));
 	    PdNtesukiRecord *result = &(record_list->front());
 
 	    return result;
@@ -165,7 +161,6 @@ namespace osl
 	}
       };
       typedef hash_set<PathEncoding, HashPathEncoding> PathSet;
-      Player attacker;
       /**
        * Loop になったときの PATH をしまっておくための Set
        */
@@ -175,7 +170,6 @@ namespace osl
        * @param capacity 表に保持する最大局面
        */
       PdNtesukiTable(unsigned int capacity,
-		     const Player attacker,
 		     bool verbose=false);
       ~PdNtesukiTable();
 
@@ -232,6 +226,7 @@ namespace osl
 
       void loopSetPath(PathEncoding const& path, int passLeft);
       bool loopFindPath(PathEncoding const& path, int passLeft) const;
+      template <Player attacker>
       bool isConsistent(const HashKey& key, const NumEffectState& state) const;
     };
   } //ntesuki

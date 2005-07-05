@@ -34,8 +34,7 @@ namespace osl
       NtesukiAttackMoveGenerator *gam;
       NtesukiDefenseMoveGenerator *gdm;
       PathEncoding& path;
-      PdNtesukiTable& table_black;
-      PdNtesukiTable& table_white;
+      PdNtesukiTable& table;
 
       /*
        * helpers
@@ -55,13 +54,6 @@ namespace osl
 	  if (*move_it == move) return &(*move_it);
 	}
 	return NULL;
-      }
-
-      template<Player P>
-      PdNtesukiTable &
-      getTable()
-      {
-	return (P == BLACK) ? table_black : table_white;
       }
 
       template<Player P>
@@ -110,8 +102,7 @@ namespace osl
 				NtesukiAttackMoveGenerator *gam,
 				NtesukiDefenseMoveGenerator *gdm,
 				PathEncoding& path,
-				PdNtesukiTable& table_black,
-				PdNtesukiTable& table_white,
+				PdNtesukiTable& table,
 				bool verbose = false);
       ~NtesukiSimulationSearcher();
 

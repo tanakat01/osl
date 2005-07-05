@@ -55,7 +55,7 @@ namespace osl
       PathEncoding path;
       PdNtesukiResult result;
 
-      PdNtesukiTable table_black, table_white;
+      PdNtesukiTable table;
       NtesukiSimulationSearcher simulator;
       AttackBackOraclePool attackBackOraclePool;
       
@@ -86,13 +86,6 @@ namespace osl
       ~NtesukiSearcher();
 
     private:
-      /**
-       * 保持している二つの PdNtesukiTable のうち，@param P が
-       * 攻撃側である方のものを返す
-       */
-      template <Player P>
-      PdNtesukiTable& getTable();
-
       /**
        * 攻撃側の処理
        */
@@ -151,7 +144,7 @@ namespace osl
 	  return search<WHITE>();
       }
 
-      PdNtesukiTable& getTableSlow(Player P);
+      PdNtesukiTable& getTable();
       int getNodeCount() const { return node_count; }
 
     };

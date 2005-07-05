@@ -8,13 +8,20 @@
  */
 osl::ntesuki::PdNtesukiRecord::
 PdNtesukiRecord(signed short distance,
-		const HashKey& key)
-  : visited(false), by_simulation(false), distance(distance), key(key)
+		const HashKey& key,
+		RecordList* same_board_list)
+  : visited(false), by_simulation(false),
+    distance(distance), key(key), same_board_list(same_board_list)
 {
   std::fill(values_black.begin(), values_black.end(), ProofDisproof(1, 1));
   std::fill(values_white.begin(), values_white.end(), ProofDisproof(1, 1));
-  for (moves_t::iterator it = best_move.begin();
-       it != best_move.end(); it++)
+  for (moves_t::iterator it = best_move_black.begin();
+       it != best_move_black.end(); it++)
+  {
+    *it = NULL;
+  }
+  for (moves_t::iterator it = best_move_white.begin();
+       it != best_move_white.end(); it++)
   {
     *it = NULL;
   }
@@ -29,6 +36,9 @@ setUpAttackNode(const NumEffectState& state,
 		NtesukiAttackMoveGenerator *gam,
 		int pass_left)
 {
+  const Player attacker = P;
+
+  ntesuki_assert(moves<attacker>().empty());
   //first see if we have an immediate checmate
   Move check_move;
 
@@ -36,22 +46,22 @@ setUpAttackNode(const NumEffectState& state,
   {
     NtesukiMove ntesuki_move(check_move);
     ntesuki_move.setCheck();
-    ntesuki_move.setImmediateCheckmate();
+    ntesuki_move.setImmediateCheckmate<P>();
 
-    moves.push_front(ntesuki_move);
-    std::fill(best_move.begin(), best_move.end(), &moves.front());
+    moves<attacker>().push_front(ntesuki_move);
+    std::fill(best_move<P>().begin(), best_move<P>().end(), &moves<P>().front());
 
-    const Player O = PlayerTraits<P>::opponent;
+    //const Player O = PlayerTraits<P>::opponent;
     std::fill(values<P>().begin(), values<P>().end(), ProofDisproof::Checkmate());
-    std::fill(values<O>().begin(), values<O>().end(), ProofDisproof::NoCheckmate());
+    //std::fill(values<O>().begin(), values<O>().end(), ProofDisproof::NoCheckmate());
 
     return;
   }
 
   //generate moves
-  gam->generateSlow(P, state, moves);
-  for (NtesukiMoveList::iterator move_it = moves.begin();
-       move_it != moves.end(); move_it++)
+  gam->generateSlow(P, state, moves<attacker>());
+  for (NtesukiMoveList::iterator move_it = moves<attacker>().begin();
+       move_it != moves<attacker>().end(); move_it++)
   {
     unsigned int proof, disproof;
     checkmate::LibertyEstimator::attackH(P, state, move_it->getMove(),
@@ -72,13 +82,16 @@ setUpDefenseNode(const NumEffectState& state,
 		 bool under_attack,
 		 const Position& last_to)
 {
-  gdm->generateSlow(P, state, moves, last_to);
+  const Player attacker = PlayerTraits<P>::opponent;
 
-  for (NtesukiMoveList::iterator move_it = moves.begin();
-       move_it != moves.end(); move_it++)
+  ntesuki_assert(moves<attacker>().empty());
+  gdm->generateSlow(P, state, moves<attacker>(), last_to);
+
+  for (NtesukiMoveList::iterator move_it = moves<attacker>().begin();
+       move_it != moves<attacker>().end(); move_it++)
   {
     unsigned int proof, disproof;
-    checkmate::LibertyEstimator::defenseH(PlayerTraits<P>::opponent,
+    checkmate::LibertyEstimator::defenseH(attacker,
 					  state,
 					  move_it->getMove(),
 					  proof,
@@ -90,11 +103,10 @@ setUpDefenseNode(const NumEffectState& state,
   {
     NtesukiMove pass = NtesukiMove(Move::PASS(P));
     pass.setHEstimates(1, 1);
-    moves.push_front(pass);
-
+    moves<attacker>().push_front(pass);
     NtesukiMove attack_back = NtesukiMove::ATTACK_BACK();
     attack_back.setHEstimates(100, 100);
-    moves.push_front(attack_back);
+    moves<attacker>().push_front(attack_back);
   }
 }
 
@@ -137,9 +149,10 @@ namespace osl
       
       for(size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
       {
-	os << i << "\t"
-	   << *record.getBestMove(i) << "\t"
-	   << record.getValue<BLACK>(i) << "\t"
+	os << i << "\tmove("
+	   << record.getBestMove<BLACK>(i) << ")\t"
+	   << record.getValue<BLACK>(i) << "\tmove("
+	   << record.getBestMove<WHITE>(i) << ")\t"
 	   << record.getValue<WHITE>(i) << "\n";
       }
       return os;
