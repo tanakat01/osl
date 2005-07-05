@@ -109,7 +109,6 @@ attack (int min_ntesuki,
   const Player attacker = key.turn();
   assert(pass_left >= 0); 
   assert(pass_left < (int)PdNtesukiRecord::SIZE); 
-  assert(key.isPlayerOfTurn(table.attacker));
   if (check_update_visited(key)) return;
 
   assert(record);
@@ -118,7 +117,7 @@ attack (int min_ntesuki,
 
   if (0 == depth_left) return;
 
-  NtesukiMoveList moves = record->moves;
+  NtesukiMoveList moves = record->movesSlow(attacker);
   for (NtesukiMoveList::const_iterator move_it = moves.begin();
        move_it != moves.end(); move_it++)
   {
@@ -128,7 +127,7 @@ attack (int min_ntesuki,
     size_t child_ntesuki = 0;
     for (; child_ntesuki < PdNtesukiRecord::SIZE; child_ntesuki++)
     {
-      if (move.isCheckmateSuccess(child_ntesuki)) break;
+      if (move.isCheckmateSuccessSlow(attacker, child_ntesuki)) break;
     }
 
     if (child_ntesuki == PdNtesukiRecord::SIZE)
@@ -174,9 +173,9 @@ defense(int min_ntesuki,
 	int depth_left)
 {
   const Player attacker = alt(key.turn());
+  const Player defender = key.turn();
   assert(pass_left >= 0); 
   assert(pass_left < (int)PdNtesukiRecord::SIZE); 
-  assert(key.isPlayerOfTurn(alt(table.attacker)));
 
   if (check_update_visited(key)) return;
 
@@ -190,7 +189,7 @@ defense(int min_ntesuki,
       == ProofDisproof::NoEscape()) return;
 
   //defence moves
-  NtesukiMoveList moves = record->moves;
+  NtesukiMoveList moves = record->movesSlow(defender);
   for (NtesukiMoveList::const_iterator move_it = moves.begin();
        move_it != moves.end(); move_it++)
   {
@@ -206,7 +205,7 @@ defense(int min_ntesuki,
     size_t child_ntesuki = 0;
     for (; child_ntesuki < PdNtesukiRecord::SIZE; child_ntesuki++)
     {
-      if (move.isCheckmateSuccess(child_ntesuki)) break;
+      if (move.isCheckmateSuccessSlow(attacker, child_ntesuki)) break;
     }
 
     if (move.isPass()) child_ntesuki--;

@@ -317,10 +317,10 @@ NtesukiThread::operator()()
     if (-1 != ntesuki_num)
     {
       const osl::ntesuki::PdNtesukiTable& table
-	= searcher.getTableSlow(P);
+	= searcher.getTable();
       const osl::ntesuki::PdNtesukiRecord *record
 	= table.find(key);
-      next_move = record->getBestMove(ntesuki_num)->getMove();
+      next_move = record->getBestMoveSlow(P, ntesuki_num)->getMove();
     }
   }
   catch (ntesuki::ReadNodeLimit& e)

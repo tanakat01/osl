@@ -26,22 +26,43 @@ namespace osl
 	ATTACK_BACK_FLAG = 4,		/** If this move is an attack back. */
 	IMMEDIATE_CHECKMATE = 8,	/** If this move is an immidiate checkmate. */
 	//16, 32, 64, 128 not used
+	WHITE_SHIFT = 4,
 	IS_SUCCESS_SHIFT = 16,		/** This move leads to checkmate success. */
-	IS_SUCCESS_BASE = 1 << IS_SUCCESS_SHIFT,
-	IS_SUCCESS_MASK = 0xff * IS_SUCCESS_BASE,
+	IS_SUCCESS_BLACK_SHIFT = IS_SUCCESS_SHIFT,
+	IS_SUCCESS_WHITE_SHIFT = IS_SUCCESS_SHIFT + WHITE_SHIFT,
+	IS_SUCCESS_BLACK_BASE = 1 << IS_SUCCESS_BLACK_SHIFT,
+	IS_SUCCESS_WHITE_BASE = 1 << IS_SUCCESS_WHITE_SHIFT,
+	IS_SUCCESS_BLACK_MASK = 0xf * IS_SUCCESS_BLACK_BASE,
+	IS_SUCCESS_WHITE_MASK = 0xf * IS_SUCCESS_WHITE_BASE,
 	IS_FAIL_SHIFT = 24,		/** This move leads to checkmate fail. */
-	IS_FAIL_BASE = 1 << IS_FAIL_SHIFT,
-	IS_FAIL_MASK = 0xff * IS_FAIL_BASE,
+	IS_FAIL_BLACK_SHIFT = IS_FAIL_SHIFT,
+	IS_FAIL_WHITE_SHIFT = IS_FAIL_SHIFT + WHITE_SHIFT,
+	IS_FAIL_BLACK_BASE = 1 << IS_FAIL_SHIFT,
+	IS_FAIL_WHITE_BASE = 1 << (IS_FAIL_SHIFT + WHITE_SHIFT),
+	IS_FAIL_BLACK_MASK = 0xf * IS_FAIL_BLACK_BASE,
+	IS_FAIL_WHITE_MASK = 0xf * IS_FAIL_WHITE_BASE,
       };
 
+      template <Player P>
       int is_success_flag(int pass_left) const
       {
-	return 1 << (IS_SUCCESS_SHIFT + pass_left);
+	ntesuki_assert(pass_left >= 0 && 
+		       pass_left <= 3);
+	if (P == BLACK)
+	  return 1 << (IS_SUCCESS_BLACK_SHIFT + pass_left);
+	if (P == WHITE)
+	  return 1 << (IS_SUCCESS_WHITE_SHIFT + pass_left);
       }
 
+      template <Player P>
       int is_fail_flag(int pass_left) const
       {
-	return 1 << (IS_FAIL_SHIFT + pass_left);
+	ntesuki_assert(pass_left >= 0 && 
+		       pass_left <= 3);
+	if (P == BLACK)
+	  return 1 << (IS_FAIL_BLACK_SHIFT + pass_left);
+	else
+	  return 1 << (IS_FAIL_WHITE_SHIFT + pass_left);
       }
 
       PdNtesukiRecord *record;
@@ -70,9 +91,13 @@ namespace osl
 	return 	(flags & CHECK_FLAG) == CHECK_FLAG;
       }
 
+      template<Player P>
       void setImmediateCheckmate()
       {
-	flags |= (IS_SUCCESS_MASK | IMMEDIATE_CHECKMATE);
+	if (P == BLACK)
+	  flags |= (IS_SUCCESS_BLACK_MASK | IMMEDIATE_CHECKMATE);
+	else
+	  flags |= (IS_SUCCESS_WHITE_MASK | IMMEDIATE_CHECKMATE);
       };
 
       bool isImmediateCheckmate()const
@@ -80,28 +105,48 @@ namespace osl
 	return flags & IMMEDIATE_CHECKMATE;
       };
 
+      template<Player P>
       void setCheckmateSuccess(int pass_left)
       {
-	ntesuki_assert(!(flags & is_success_flag(pass_left)));
-	ntesuki_assert(!(flags & is_fail_flag(pass_left)));
-	flags |= is_success_flag(pass_left);
+	ntesuki_assert(!(flags & is_success_flag<P>(pass_left)));
+	ntesuki_assert(!(flags & is_fail_flag<P>(pass_left)));
+	flags |= is_success_flag<P>(pass_left);
       };
 
+      template<Player P>
       bool isCheckmateSuccess(int pass_left) const
       {
-	return 	(flags & is_success_flag(pass_left)) == is_success_flag(pass_left);
+	return 	(flags & is_success_flag<P>(pass_left)) == is_success_flag<P>(pass_left);
       }
 
+      bool isCheckmateSuccessSlow(Player P, int pass_left) const
+      {
+	if (P == BLACK)
+	  return isCheckmateSuccess<BLACK>(pass_left);
+	else
+	  return isCheckmateSuccess<WHITE>(pass_left);
+      }
+
+      template<Player P>
       void setCheckmateFail(int pass_left)
       {
-	ntesuki_assert(!(flags & is_fail_flag(pass_left)));
-	ntesuki_assert(!(flags & is_success_flag(pass_left)));
-	flags |= is_fail_flag(pass_left);
+	ntesuki_assert(!(flags & is_fail_flag<P>(pass_left)));
+	ntesuki_assert(!(flags & is_success_flag<P>(pass_left)));
+	flags |= is_fail_flag<P>(pass_left);
       };
 
+      template<Player P>
       bool isCheckmateFail(int pass_left) const
       {
-	return 	(flags & is_fail_flag(pass_left)) == is_fail_flag(pass_left);
+	return 	(flags & is_fail_flag<P>(pass_left)) == is_fail_flag<P>(pass_left);
+      }
+
+      bool isCheckmateFailSlow(Player P, int pass_left) const
+      {
+	if (P == BLACK)
+	  return isCheckmateFail<BLACK>(pass_left);
+	else
+	  return isCheckmateFail<WHITE>(pass_left);
       }
 
       void setPawnDropCheckmate()
@@ -167,9 +212,9 @@ namespace osl
       {
 	return move != rhs.move;
       };
+      friend std::ostream& operator<<(std::ostream& os, const NtesukiMove& move);
     };
 
-    std::ostream& operator<<(std::ostream& os, const NtesukiMove& move);
   }// ntesuki
 }// osl
 #endif /* _NTESUKIMOVE_H */

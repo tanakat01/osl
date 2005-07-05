@@ -12,8 +12,7 @@ NtesukiSimulationSearcher(state_t& state,
 			  NtesukiDefenseMoveGenerator *gdm,
 			  PathEncoding&
 			  path,
-			  PdNtesukiTable& table_black,
-			  PdNtesukiTable& table_white,
+			  PdNtesukiTable& table,
 			  bool verbose)
   : node_count(0),
     verbose(verbose),
@@ -26,8 +25,7 @@ NtesukiSimulationSearcher(state_t& state,
     gam(gam),
     gdm(gdm),
     path(path),
-    table_black(table_black),
-    table_white(table_white)
+    table(table)
 {
 }
 

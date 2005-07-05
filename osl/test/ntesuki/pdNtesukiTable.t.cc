@@ -24,18 +24,18 @@ public:
 
 void PdNtesukiTableTest::testCreation()
 {
-  PdNtesukiTable table(1,BLACK,false);
+  PdNtesukiTable table(1,false);
 }
 
 void PdNtesukiTableTest::testSize()
 {
-  PdNtesukiTable table(1,BLACK,false);
+  PdNtesukiTable table(1,false);
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
 }
 
 void PdNtesukiTableTest::testAllocate()
 {
-  PdNtesukiTable table(100,BLACK,false);
+  PdNtesukiTable table(100,false);
   HashKey k;
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
 
@@ -46,7 +46,7 @@ void PdNtesukiTableTest::testAllocate()
 
 void PdNtesukiTableTest::testFind()
 {
-  PdNtesukiTable table(100,BLACK,false);
+  PdNtesukiTable table(100,false);
   const HashKey k;
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
 

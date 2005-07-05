@@ -60,7 +60,7 @@ static void compare_simulation(SimpleState& sstate_orig,
   NumEffectState state(sstate);
 
   NtesukiSimulationSearcher simulator(state, gam.get(), gdm.get(), path,
-				      searcher.getTableSlow(BLACK), searcher.getTableSlow(WHITE),
+				      searcher.getTable(),
 				      !isShortTest);
   
   bool result = simulator.startFromAttackProof<BLACK>(HashKey::calcHash(state),
@@ -221,7 +221,7 @@ test1Tesuki0()
     NumEffectState state(sstate);
 
     NtesukiSimulationSearcher simulator(state, gam.get(), gdm.get(), path,
-					searcher.getTableSlow(BLACK), searcher.getTableSlow(WHITE),
+					searcher.getTable(),
 					!isShortTest);
   
     bool result = simulator.startFromAttackProof<BLACK>(HashKey::calcHash(state),
@@ -248,7 +248,7 @@ test1Tesuki0()
     NumEffectState state(sstate);
 
     NtesukiSimulationSearcher simulator(state, gam.get(), gdm.get(), path,
-					searcher.getTableSlow(BLACK), searcher.getTableSlow(WHITE),
+					searcher.getTable(),
 					!isShortTest);
   
     bool result = simulator.startFromAttackProof<BLACK>(HashKey::calcHash(state),
@@ -275,7 +275,7 @@ test1Tesuki0()
     NumEffectState state(sstate);
     
     NtesukiSimulationSearcher simulator(state, gam.get(), gdm.get(), path,
-					searcher.getTableSlow(BLACK), searcher.getTableSlow(WHITE),
+					searcher.getTable(),
 					!isShortTest);
     
     bool result = simulator.startFromAttackProof<BLACK>(HashKey::calcHash(state),
@@ -302,7 +302,7 @@ test1Tesuki0()
     NumEffectState state(sstate);
     
     NtesukiSimulationSearcher simulator(state, gam.get(), gdm.get(), path,
-					searcher.getTableSlow(BLACK), searcher.getTableSlow(WHITE),
+					searcher.getTable(),
 					!isShortTest);
     
     bool result = simulator.startFromAttackProof<BLACK>(HashKey::calcHash(state),
@@ -359,7 +359,7 @@ test1Tesuki1()
     NumEffectState state(sstate);
 
     NtesukiSimulationSearcher simulator(state, gam.get(), gdm.get(), path,
-					searcher.getTableSlow(BLACK), searcher.getTableSlow(WHITE),
+					searcher.getTable(),
 					!isShortTest);
   
     bool result = simulator.startFromAttackProof<BLACK>(HashKey::calcHash(state),
@@ -386,7 +386,7 @@ test1Tesuki1()
     NumEffectState state(sstate);
 
     NtesukiSimulationSearcher simulator(state, gam.get(), gdm.get(), path,
-					searcher.getTableSlow(BLACK), searcher.getTableSlow(WHITE),
+					searcher.getTable(),
 					!isShortTest);
   
     bool result = simulator.startFromAttackProof<BLACK>(HashKey::calcHash(state),
@@ -413,7 +413,7 @@ test1Tesuki1()
     NumEffectState state(sstate);
     
     NtesukiSimulationSearcher simulator(state, gam.get(), gdm.get(), path,
-					searcher.getTableSlow(BLACK), searcher.getTableSlow(WHITE),
+					searcher.getTable(),
 					!isShortTest);
     
     bool result = simulator.startFromAttackProof<BLACK>(HashKey::calcHash(state),
@@ -440,7 +440,7 @@ test1Tesuki1()
     NumEffectState state(sstate);
     
     NtesukiSimulationSearcher simulator(state, gam.get(), gdm.get(), path,
-					searcher.getTableSlow(BLACK), searcher.getTableSlow(WHITE),
+					searcher.getTable(),
 					!isShortTest);
     
     bool result = simulator.startFromAttackProof<BLACK>(HashKey::calcHash(state),
@@ -495,7 +495,7 @@ test1Tesuki0Fail()
     NumEffectState state(sstate);
 
     NtesukiSimulationSearcher simulator(state, gam.get(), gdm.get(), path,
-					searcher.getTableSlow(BLACK), searcher.getTableSlow(WHITE),
+					searcher.getTable(),
 					!isShortTest);
   
     bool result = simulator.startFromAttackDisproof<BLACK>(HashKey::calcHash(state),
@@ -522,7 +522,7 @@ test1Tesuki0Fail()
     NumEffectState state(sstate);
 
     NtesukiSimulationSearcher simulator(state, gam.get(), gdm.get(), path,
-					searcher.getTableSlow(BLACK), searcher.getTableSlow(WHITE),
+					searcher.getTable(),
 					!isShortTest);
   
     bool result = simulator.startFromAttackDisproof<BLACK>(HashKey::calcHash(state),

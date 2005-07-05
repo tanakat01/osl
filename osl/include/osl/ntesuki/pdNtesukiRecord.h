@@ -16,6 +16,8 @@ namespace osl
 {
   namespace ntesuki
   {
+    class PdNtesukiRecord;
+    class RecordList;
 
     /**
      * ある局面について，その局面を n手すきで探索した場合の
@@ -24,7 +26,15 @@ namespace osl
     class PdNtesukiRecord
     {
     public:
+      /**
+       * 各配列のサイズ. SIZE - 1 手すきまで調べられる.
+       */
       static const unsigned int SIZE = 2;
+
+      /**
+       * この Record に関してどの程度 simulation が済んでいるかを
+       * 格納するためのクラス.
+       */
       class Age
       {
 	unsigned int val;
@@ -83,7 +93,8 @@ namespace osl
       typedef CArray<PdNtesukiResult, SIZE> values_t;
       typedef CArray<NtesukiMove *, SIZE> moves_t;
       values_t values_black, values_white;
-      moves_t best_move;
+      moves_t best_move_black, best_move_white;
+      NtesukiMoveList moves_black, moves_white;
 
       bool visited;
       bool by_simulation;
@@ -105,17 +116,68 @@ namespace osl
 	  return values_white;
       }
 
+      template <Player P> moves_t& best_move()
+      {
+	if (P == BLACK)
+	  return best_move_black;
+	else
+	  return best_move_white;
+      }
+
+      template <Player P> const moves_t& best_move() const
+      {
+	if (P == BLACK)
+	  return best_move_black;
+	else
+	  return best_move_white;
+      }
+
     public:
       /** root からの最短パスの距離 */
       unsigned short distance;
       HashKey key;
-      NtesukiMoveList moves;
+      RecordList *same_board_list;
 
+      /**
+       * コンストラクタ.
+       */
       PdNtesukiRecord(signed short distance,
-		      const HashKey& key);
+		      const HashKey& key,
+		      RecordList* same_board_list);
 
       Age age;
 
+      /**
+       * この局面の手を返す
+       */
+      template<Player P>
+      NtesukiMoveList&
+      moves()
+      {
+	if (P == BLACK)
+	  return moves_black;
+	else
+	  return moves_white;
+      }
+
+      template<Player P>
+      const NtesukiMoveList&
+      moves() const
+      {
+	if (P == BLACK)
+	  return moves_black;
+	else
+	  return moves_white;
+      }
+
+      const NtesukiMoveList&
+      movesSlow(Player P) const
+      {
+	if (P == BLACK)
+	  return moves_black;
+	else
+	  return moves_white;
+      }
       /**
        * 探索の結果を格納する
        * @param m 
@@ -126,13 +188,20 @@ namespace osl
 		NtesukiMove *m,
 		bool bs)
       {
+	if (values<P>()[i].isFinal())
+	{
+	  std::cerr << "player: " << P << "\t" << i << "\n"
+		    << values<PlayerTraits<P>::opponent>()[i - 1] << "\n"
+		    << values<P>()[i] << "\n"
+		    << *m << "\n" << r << "\n";
+	}
 	ntesuki_assert(!values<P>()[i].isFinal());
-	ntesuki_assert(!best_move[i]);
+	ntesuki_assert(!best_move<P>()[i]);
 
 	values<P>()[i] = r;
 
 
-	best_move[i] = m;
+	best_move<P>()[i] = m;
 	by_simulation = bs;
 #ifndef NDEBUG
 	if (by_simulation)
@@ -143,6 +212,11 @@ namespace osl
 	if (m)
 	{
 	  ntesuki_assert(r.isFinal());
+
+	  if (m->isAttackBack())
+	  {
+	    ntesuki_assert(r == ProofDisproof::AttackBack());
+	  }
 	}
 
 	if (key.turn() == P)//attaker's turn
@@ -194,19 +268,38 @@ namespace osl
 	visited = false;
       }
 
+      template <Player P>
       bool needMoveGeneration() const
       {
-	return moves.empty();
+	return moves<P>().empty();
       }
 
+      template <Player P>
       const NtesukiMove* getBestMove(int i) const
       {
-	return best_move[i];
+	return best_move<P>()[i];
       }
 
+      const NtesukiMove* getBestMoveSlow(Player P, int i) const
+      {
+	if (BLACK == P)
+	  return getBestMove<BLACK>(i);
+	else
+	  return getBestMove<WHITE>(i);
+      }
+
+      template <Player P>
       NtesukiMove* getBestMove(int i)
       {
-	return best_move[i];
+	return best_move<P>()[i];
+      }
+
+      NtesukiMove* getBestMoveSlow(Player P, int i)
+      {
+	if (BLACK == P)
+	  return getBestMove<BLACK>(i);
+	else
+	  return getBestMove<WHITE>(i);
       }
 
       template <osl::Player P> void
@@ -222,6 +315,13 @@ namespace osl
     };
     std::ostream& operator<<(std::ostream&, const osl::ntesuki::PdNtesukiRecord&);
 
+    /**
+     * PdNtesukiRecord のリスト.
+     * - PdNtesukiTable で同じ局面を持つ
+     */
+    class RecordList : public slist<PdNtesukiRecord>
+    {
+    };
   }//ntesuki
 }//osl
 
