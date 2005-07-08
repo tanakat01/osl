@@ -13,7 +13,6 @@
 #include "osl/move_generator/addEffect.h"
 #include "osl/move_generator/addEffect.tcc"
 #include "osl/move_generator/addEffect8.h"
-#include "osl/move_generator/addEffect8Defense.h"
 #include "osl/move_generator/kingWalk.h"
 #include "osl/move_generator/drop.h"
 #include "osl/move_generator/dropAroundKing8.h"
@@ -187,13 +186,6 @@ namespace osl
 	}
       }
       
-      moves.reserve(check_candidates.size()
-		    + move_candidates.size()
-		    - deleted);
-      for (size_t i = 0; i < check_candidates.size(); ++i)
-      {
-	moves.push_back(NtesukiMove(check_candidates[i], NtesukiMove::CHECK_FLAG));
-      }
       for (size_t i = 0; i < move_candidates.size(); ++i)
       {
 	if (move_candidates[i] == Move::INVALID()) continue;
@@ -209,7 +201,11 @@ namespace osl
 			     0));
 	}
 
-	moves.push_back(NtesukiMove(move_candidates[i], NtesukiMove::NONE));
+	moves.push_front(NtesukiMove(move_candidates[i], NtesukiMove::NONE));
+      }
+      for (size_t i = 0; i < check_candidates.size(); ++i)
+      {
+	moves.push_front(NtesukiMove(check_candidates[i], NtesukiMove::CHECK_FLAG));
       }
       
 #else
