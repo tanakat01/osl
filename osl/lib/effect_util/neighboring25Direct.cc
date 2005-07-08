@@ -3,7 +3,7 @@
 #include "osl/effect_util/neighboring25Direct.h"
 
 bool osl::effect_util::
-Neighboring25Direct::hasEffectFromTo(const SimpleState& state,
+Neighboring25Direct::hasEffectFromTo(const NumEffectState& state,
 				     PtypeO ptypeo, Position from, 
 				     Position target, Offset offset)
 {
@@ -13,7 +13,7 @@ Neighboring25Direct::hasEffectFromTo(const SimpleState& state,
 }
 
 bool osl::effect_util::
-Neighboring25Direct::hasEffectNaive(const SimpleState& state,
+Neighboring25Direct::hasEffectNaive(const NumEffectState& state,
 				    PtypeO ptypeo, Position from, 
 				    Position target)
 {
