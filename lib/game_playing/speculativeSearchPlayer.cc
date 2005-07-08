@@ -65,12 +65,22 @@ struct osl::game_playing::SpeculativeSearchPlayer::SpeculativeThread
     assert(! thread.get());
     predicted_move = prediction;
     state = main_state.clone();
-    thread.reset(new boost::thread(*this));
+    try
+    {
+      thread.reset(new boost::thread(*this));
 #ifdef DEBUG_SPECULATIVE_EXECUTION
-    time_t now = time(0);
-    std::cerr << "speculative search for " << record::csa::show(predicted_move) 
-	      << " " << ctime(&now);
+      time_t now = time(0);
+      std::cerr << "speculative search for " << record::csa::show(predicted_move) 
+		<< " " << ctime(&now);
 #endif
+    }
+    catch (boost::thread_resource_error&)
+    {
+      time_t now = time(0);
+      std::cerr << "thread creation failure " << ctime(&now);
+      thread.reset();
+      predicted_move = Move::INVALID();
+    }
   }
   void join()
   {
