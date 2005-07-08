@@ -1,7 +1,7 @@
-/* kfend.h
+/* kfendPredictor.h
  */
-#ifndef _KFEND_H
-#define _KFEND_H
+#ifndef _KFENDPREDICTOR_H
+#define _KFENDPREDICTOR_H
 
 #include "osl/state/numEffectState.h"
 #include "osl/effect_util/neighboring8Direct.h"
@@ -31,7 +31,7 @@ namespace osl
   }
 } // namespace osl
 
-#endif /* _KFEND_H */
+#endif /* _KFENDPREDICTOR_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
