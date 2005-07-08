@@ -41,10 +41,10 @@ namespace osl
       public:
 	Age() : val(0) {}
 
-	unsigned int getAttackBackSuccess() const { return val & 0xff; }
-	void incAttackBackSuccess() { val += 1; }
-	unsigned int getAttackBackFail() const { return (val >> 8) & 0xff; }
-	void incAttackBackFail() { val += (1 << 8); }
+	unsigned int getAttackBackSuccess() const { return val & 0xffff; }
+	void incAttackBackSuccess() { val += 1; ntesuki_assert(val < 0xffff); }
+	unsigned int getAttackBackFail() const { return (val >> 16) & 0xffff; }
+	void incAttackBackFail() { val += (1 << 16); ntesuki_assert(val < 0xffff); }
       };
 
       /* ----------------------------------------------------------------------
@@ -92,8 +92,10 @@ namespace osl
     private:
       typedef CArray<PdNtesukiResult, SIZE> values_t;
       typedef CArray<NtesukiMove *, SIZE> moves_t;
+      typedef CArray<const PdNtesukiRecord *, SIZE> records_t;
       values_t values_black, values_white;
       moves_t best_move_black, best_move_white;
+      records_t dominator_black, dominator_white;
       NtesukiMoveList moves_black, moves_white;
 
       bool visited;
@@ -132,11 +134,31 @@ namespace osl
 	  return best_move_white;
       }
 
+      template <Player P> records_t& dominator()
+      {
+	if (P == BLACK)
+	  return dominator_black;
+	else
+	  return dominator_white;
+      }
+
+      template <Player P> const records_t& dominator() const
+      {
+	if (P == BLACK)
+	  return dominator_black;
+	else
+	  return dominator_white;
+      }
+
+      void lookup_same_board_list();
+      template <Player P>
+      bool isBetterFor(PdNtesukiRecord* record);
     public:
       /** root からの最短パスの距離 */
       unsigned short distance;
       HashKey key;
       RecordList *same_board_list;
+      Age age;
 
       /**
        * コンストラクタ.
@@ -145,7 +167,11 @@ namespace osl
 		      const HashKey& key,
 		      RecordList* same_board_list);
 
-      Age age;
+
+      const Player turn() const
+      {
+	return key.turn();
+      }
 
       /**
        * この局面の手を返す
@@ -178,6 +204,25 @@ namespace osl
 	else
 	  return moves_white;
       }
+
+      template<Player P>
+      const NtesukiMoveList&
+      movesForSimulation(int pass_left) const
+      {
+	const PdNtesukiRecord* have_dominator = dominator<P>()[pass_left];
+	if (have_dominator)
+	{
+	  return have_dominator->moves<P>();
+	}
+	else
+	{
+	  if (P == BLACK)
+	    return moves_black;
+	  else
+	    return moves_white;
+	}
+      }
+
       /**
        * 探索の結果を格納する
        * @param m 
@@ -186,22 +231,16 @@ namespace osl
       setResult(int i,
 		const PdNtesukiResult& r,
 		NtesukiMove *m,
+		const PdNtesukiRecord* d,
 		bool bs)
       {
-	if (values<P>()[i].isFinal())
-	{
-	  std::cerr << "player: " << P << "\t" << i << "\n"
-		    << values<PlayerTraits<P>::opponent>()[i - 1] << "\n"
-		    << values<P>()[i] << "\n"
-		    << *m << "\n" << r << "\n";
-	}
 	ntesuki_assert(!values<P>()[i].isFinal());
 	ntesuki_assert(!best_move<P>()[i]);
 
 	values<P>()[i] = r;
 
-
 	best_move<P>()[i] = m;
+	dominator<P>()[i] = d;
 	by_simulation = bs;
 #ifndef NDEBUG
 	if (by_simulation)
@@ -212,7 +251,7 @@ namespace osl
 	if (m)
 	{
 	  ntesuki_assert(r.isFinal());
-
+	  ntesuki_assert(m->getRecord());
 	  if (m->isAttackBack())
 	  {
 	    ntesuki_assert(r == ProofDisproof::AttackBack());
@@ -246,12 +285,18 @@ namespace osl
       }
 
       const PdNtesukiResult
-      getValueSlow(Player player, int i) const
+      getValueSlow(const Player player, int i) const
       {
 	if (BLACK == player)
 	  return  values<BLACK>()[i];
 	else
 	  return  values<WHITE>()[i];
+      }
+
+      const PdNtesukiResult
+      getValueOfTurn(int i) const
+      {
+	return getValueSlow(turn(), i);
       }
 
       bool isVisited() const { return visited; }
@@ -302,10 +347,25 @@ namespace osl
 	  return getBestMove<WHITE>(i);
       }
 
+      template <Player P>
+      const PdNtesukiRecord* getDominator(int i) const
+      {
+	return dominator<P>()[i];
+      }
+
+      const PdNtesukiRecord* getDominatorSlow(Player P, int i) const
+      {
+	if (P == BLACK)
+	  return getDominator<BLACK>(i);
+	else
+	  return getDominator<WHITE>(i);
+      }
+
       template <osl::Player P> void
       setUpAttackNode(const NumEffectState& state,
 		      NtesukiAttackMoveGenerator *gam,
-		      int pass_left);
+		      int pass_left,
+		      bool generate_move = true);
 
       template <Player P> void
       setUpDefenseNode(const NumEffectState& state,

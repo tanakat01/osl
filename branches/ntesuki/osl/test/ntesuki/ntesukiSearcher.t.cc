@@ -31,9 +31,9 @@ class NtesukiSearcherTest : public CppUnit::TestFixture {
   CPPUNIT_TEST(test1tesukiTest56);
   CPPUNIT_TEST(test1tesukiTest76);
   CPPUNIT_TEST(test1tesukiTest94);
-#if 0
   CPPUNIT_TEST(test1tesukiTest01);
   CPPUNIT_TEST(test1tesukiTest22);
+#if 0
   CPPUNIT_TEST(test2tesuki0);
   CPPUNIT_TEST(test2tesuki1);
   CPPUNIT_TEST(test3tesuki0);

@@ -73,7 +73,7 @@ namespace osl
       ProofDisproof::PROOF_LIMIT - 1;
       static const unsigned int INITIAL_DISPROOF_LIMIT =
       ProofDisproof::DISPROOF_LIMIT - 1;
-      int attack_back_estimated_proof, attack_back_estimated_disproof;
+      unsigned int attack_back_estimated_proof, attack_back_estimated_disproof;
 
     public:
       NtesukiSearcher(State& state,

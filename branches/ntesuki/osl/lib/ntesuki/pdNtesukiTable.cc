@@ -55,15 +55,15 @@ dump_error(const HashKey& key,
 {
   if (!record_child)
   {
-    std::cerr << "lost child\n"
-	      << pass_left << "\n"
+    std::cerr << "lost child while looking at all moves\n"
+	      << "pass left: " << pass_left << "\n"
 	      << key.getSignature()
 	      << "\n --" << m << "-->\n"
 	      << key_child.getSignature() << "\n";
   }
   else
   {
-    std::cerr << "corrupt table\n"
+    std::cerr << "the value of child not reflected to parent\n"
 	      << pass_left << "\n"
 	      << key.getSignature()
 	      << "\n --" << m << "-->\n"
@@ -372,11 +372,15 @@ isConsistent(const HashKey& key, const NumEffectState& state) const
       if (!best_move->isImmediateCheckmate())
       {
 	HashKey key_child = key.newHashWithMove(best_move->getMove());
-	const PdNtesukiRecord* record_child = find(key_child);
+	const PdNtesukiRecord* dominance = record->getDominatorSlow(player, i);
+	const PdNtesukiRecord* record_child = dominance ?
+	  dominance->getBestMoveSlow(player, i)->getRecord() :
+	  find(key_child);
 	
 	if (best_move->getRecord() != record_child)
 	{
-	  std::cerr << "best_move not set propery\n"
+	  std::cerr << "best move not set propery\n"
+		    << "dominance:" << dominance << "\n"
 		    << key.getSignature()
 		    << "\n --" << *best_move << "-->\n"
 		    << key_child.getSignature() << "\n"
@@ -405,11 +409,15 @@ isConsistent(const HashKey& key, const NumEffectState& state) const
       if (!best_move->isAttackBack())
       {
 	HashKey key_child = key.newHashWithMove(best_move->getMove());
-	const PdNtesukiRecord* record_child = find(key_child);
+	const PdNtesukiRecord* dominance = record->getDominatorSlow(player, i);
+	const PdNtesukiRecord* record_child = dominance ?
+	  dominance->getBestMoveSlow(player, i)->getRecord() :
+	  find(key_child);
 
 	if (best_move->getRecord() != record_child)
 	{
-	  std::cerr << "best_move not set propery\n"
+	  std::cerr << "best move not set propery\n"
+		    << "dominance:" << dominance << "\n"
 		    << key.getSignature()
 		    << "\n --" << *best_move << "-->\n"
 		    << key_child.getSignature() << "\n"
@@ -478,10 +486,9 @@ isConsistent(const HashKey& key, const NumEffectState& state) const
     }
     for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
     {
-      if ((record->getValue<attacker>(i).isCheckmateSuccess()) &&
-	  !checkDefenseProof<attacker>(this, state, key, record, i))
+      if ((record->getValue<attacker>(i).isCheckmateSuccess()))
       {
-	return false;
+	return checkDefenseProof<attacker>(this, state, key, record, i);
       }
       else if ((record->getValue<attacker>(i).isCheckmateFail()) &&
 	       !checkDefenseDisproof<attacker>(this, state, key, record, i))
