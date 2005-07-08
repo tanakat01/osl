@@ -1,6 +1,7 @@
 #ifndef _PD_NTESUKI_TABLE_H
 #define _PD_NTESUKI_TABLE_H
 #include "osl/ntesuki/pdNtesukiRecord.h"
+#include "osl/ntesuki/ntesukiMove.h"
 #include "osl/misc/carray.h"
 #include "osl/stl/hash_set.h"
 #include "osl/pathEncoding.h"
@@ -96,25 +97,6 @@ namespace osl
 	}
 
 	/**
-	 * 表をから局面に対応する RecordList を返す.
-	 * 主にデバッグ用. 通常の探索では find や allocate を使うべき.
-	 * @param key 局面の HashKey
-	 * @return 存在しなければ0
-	 *   そうでなければ内部で確保した場所へのポインタ
-	 *   (間違っても delete しないこと)
-	 */
-	RecordList *findState(const HashKey& key)
-	{
-	  ntesuki_hash_map::iterator hit =
-	    ntesuki_hash_map::find(key.getSignatureKey());
-	  if (hit == ntesuki_hash_map::end())
-	  {
-	    return 0;
-	  }
-	  return &(hit->second);
-	}
-
-	/**
 	 * 表を探す．新たに登録する事はない
 	 * @return 存在しなければ0
 	 *   そうでなければ内部で確保した場所へのポインタ
@@ -187,31 +169,50 @@ namespace osl
 	return table->end();
       }
 
+      /**
+       * テーブルをひく. もし要素が見つからなかった場合，
+       * テーブルの大きさを増やして良いのなら，
+       * 新しい要素を allocate する.
+       */
       PdNtesukiRecord *allocate(const HashKey& key,
 				signed short distance)
       {
 	return table->allocate(key, distance);
       }
 
+      PdNtesukiRecord *allocateWithMove(const HashKey& key,
+					signed short distance,
+					NtesukiMove& move)
+      {
+	if (!move.getRecord())
+	  move.setRecord(table->allocate(key, distance));
+	return move.getRecord();
+      }
+
+      /**
+       * テーブルの大きさを変化させずに find する.
+       */
       PdNtesukiRecord *find(const HashKey& key)
       {
 	return table->find(key);
       }
 
-      const PdNtesukiRecord *find(const HashKey& key) const
+      const PdNtesukiRecord *find(const HashKey& key)const
       {
 	return table->find(key);
       }
 
       /**
-       * A method to retrive the whole record list for a specific
-       * state. Mainly for debug.
+       * 与えられた @param move に格納されている手を返そうとする.
+       * なかったらテーブルから引く.
        */
-      RecordList *findState(const HashKey& key) const
+      PdNtesukiRecord *findWithMove(const HashKey& key,
+				    NtesukiMove& move)
       {
-	return table->findState(key);
+	if (!move.getRecord())
+	  move.setRecord(table->find(key));
+	return move.getRecord();
       }
-
       unsigned int size() const
       {
 	return table->numEntry;//not size()

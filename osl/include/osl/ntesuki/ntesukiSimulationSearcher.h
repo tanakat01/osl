@@ -67,7 +67,8 @@ namespace osl
        */
       template <Player P>
       void attackForProof(const HashKey& key,
-			  const HashKey& key_orig,
+			  PdNtesukiRecord* record,
+			  const PdNtesukiRecord* record_orig,
 			  const unsigned int passLeft,
 			  unsigned short distance);
       /**
@@ -75,7 +76,8 @@ namespace osl
        */
       template <Player P>
       void defenseForProof(const HashKey& key,
-			   const HashKey& key_orig,
+			   PdNtesukiRecord* record,
+			   const PdNtesukiRecord* record_orig,
 			   const unsigned int passLeft,
 			   unsigned short distance,
 			   Position last_to);
@@ -84,7 +86,8 @@ namespace osl
        */
       template <Player P>
       void attackForDisproof(const HashKey& key,
-			     const HashKey& key_orig,
+			     PdNtesukiRecord* record,
+			     const PdNtesukiRecord* record_orig,
 			     const unsigned int passLeft,
 			     unsigned short distance);
       /**
@@ -92,7 +95,8 @@ namespace osl
        */
       template <Player P>
       void defenseForDisproof(const HashKey& key,
-			      const HashKey& key_orig,
+			      PdNtesukiRecord* record,
+			      const PdNtesukiRecord* record_orig,
 			      const unsigned int passLeft,
 			      unsigned short distance,
 			      Position last_to);
@@ -113,7 +117,8 @@ namespace osl
       template <Player P>
       bool
       startFromAttackProof(const HashKey& key,
-			   const HashKey& key_orig,
+			   PdNtesukiRecord* record,
+			   const PdNtesukiRecord* record_orig,
 			   const unsigned int passLeft,
 			   unsigned short distance);
 
@@ -124,7 +129,8 @@ namespace osl
       template <Player P>
       bool
       startFromDefenseProof(const HashKey& key,
-			    const HashKey& key_orig,
+			    PdNtesukiRecord* record,
+			    const PdNtesukiRecord* record_orig,
 			    const unsigned int passLeft,
 			    unsigned short distance,
 			    const Position& last_to);
@@ -136,7 +142,8 @@ namespace osl
       template <Player P>
       bool
       startFromAttackDisproof(const HashKey& key,
-			      const HashKey& key_orig,
+			      PdNtesukiRecord* record,
+			      const PdNtesukiRecord* record_orig,
 			      const unsigned int passLeft,
 			      unsigned short distance);
 
@@ -147,7 +154,8 @@ namespace osl
       template <Player P>
       bool
       startFromDefenseDisproof(const HashKey& key,
-			       const HashKey& key_orig,
+			       PdNtesukiRecord* record,
+			       const PdNtesukiRecord* record_orig,
 			       const unsigned int passLeft,
 			       unsigned short distance,
 			       const Position& last_to);

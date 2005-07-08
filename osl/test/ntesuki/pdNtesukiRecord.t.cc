@@ -36,11 +36,11 @@ public:
     PdNtesukiRecord nr(0, HashKey(), &list);
     const PdNtesukiRecord& nrc = nr;
 
-    nr.setResult<BLACK>(0, ProofDisproof(), NULL, false);
+    nr.setResult<BLACK>(0, ProofDisproof(), NULL, NULL, false);
     CPPUNIT_ASSERT_EQUAL(ProofDisproof(),
 			 nrc.getValue<BLACK>(0));
 
-    nr.setResult<BLACK>(1, ProofDisproof(), NULL, false);
+    nr.setResult<BLACK>(1, ProofDisproof(), NULL, NULL, false);
     CPPUNIT_ASSERT_EQUAL(ProofDisproof(),
 			 nrc.getValue<BLACK>(1));
   }
