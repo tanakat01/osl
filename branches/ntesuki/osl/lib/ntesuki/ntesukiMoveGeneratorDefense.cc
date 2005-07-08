@@ -3,7 +3,6 @@
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include "osl/state/numEffectState.h"
 #include "osl/effect_util/neighboring8Direct.h"
-#include "osl/effect_util/neighboring25Direct.h"
 #include "osl/move_generator/escape.h"
 #include "osl/move_classifier/canAttackInNMoves.h"
 #include "osl/move_classifier/moveAdaptor.h"
