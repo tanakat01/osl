@@ -10,11 +10,11 @@ int main(int argc, char **argv)
   extern int optind;
   bool error_flag = false;
   char c;
-  while ((c = getopt(argc, argv, "q")) != EOF)
+  while ((c = getopt(argc, argv, "s")) != EOF)
   {
     switch (c)
     {
-    case 'q':	isShortTest = true;
+    case 's':	isShortTest = true;
       break;
     default:	error_flag = true;
     }
