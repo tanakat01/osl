@@ -98,7 +98,7 @@ void ProgressMtdfRpIDTest::testProblems3()
 {
   osl::SearchRecorder recorder("ProgressMtdfRpIDTest.testProblems1200");
   recorder.setLogMargin(100);
-  testProblems(recorder, problems1, numProblems1, 1200);
+  testProblems(recorder, problems1, numProblems1, 1000);
   recorder.setLogMargin(100);
   testProblems(recorder, problems3, numProblems3, 1200);
 }
