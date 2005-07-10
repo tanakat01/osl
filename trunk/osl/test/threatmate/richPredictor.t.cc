@@ -5,6 +5,7 @@
 #include <cppunit/extensions/HelperMacros.h>
 
 using namespace osl;
+using namespace osl::threatmate;
 
 class RichPredictorTest : public CppUnit::TestFixture 
 {
