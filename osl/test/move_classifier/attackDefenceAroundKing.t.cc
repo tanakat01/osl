@@ -14,7 +14,6 @@ using namespace osl::category;
 
 class AttackDefenceAroundKingTest : public CppUnit::TestFixture 
 {
-  SimpleState state;
   CPPUNIT_TEST_SUITE (AttackDefenceAroundKingTest);
   CPPUNIT_TEST (test25White);
   CPPUNIT_TEST (test25Black);
@@ -23,8 +22,11 @@ class AttackDefenceAroundKingTest : public CppUnit::TestFixture
   CPPUNIT_TEST (testDefenceBlackKing);
   CPPUNIT_TEST (testDefenceWhiteKing);
   CPPUNIT_TEST_SUITE_END ();
+
   void setup ();
 public:
+  AttackDefenceAroundKingTest(){}
+
   void test25White ();
   void test25Black ();
   void testAttackBlackKing ();
@@ -41,7 +43,7 @@ AttackDefenceAroundKingTest::setup ()
 void
 AttackDefenceAroundKingTest::test25White ()
 {
-  state=CsaString(
+  SimpleState sstate=CsaString(
 "P1+NY+RY *  *  * -FU-OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * -FU *  *  *  * -KI-FU-FU\n"
@@ -56,7 +58,7 @@ AttackDefenceAroundKingTest::test25White ()
 "P-00AL\n"
 "-\n"
 ).getInitialState();
-
+  NumEffectState state = NumEffectState(sstate);
   // Attack to Black King
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, PBISHOP),
@@ -131,7 +133,7 @@ AttackDefenceAroundKingTest::test25White ()
 void
 AttackDefenceAroundKingTest::test25Black ()
 {
-  state=CsaString(
+  SimpleState sstate=CsaString(
 "P1+NY+RY *  *  * -FU-OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * -FU *  *  *  * -KI-FU-FU\n"
@@ -145,7 +147,7 @@ AttackDefenceAroundKingTest::test25Black ()
 "P-00KI00KY00FU00FU\n"
 "+\n"
 ).getInitialState();
-
+  NumEffectState state = NumEffectState(sstate);
   // Attack to Black King
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, PBISHOP),
@@ -222,7 +224,7 @@ using namespace osl::move_classifier;
 void
 AttackDefenceAroundKingTest::testAttackBlackKing ()
 {
-  state=CsaString(
+  SimpleState sstate=CsaString(
 "P1+NY+RY *  *  * -FU-OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * -FU *  *  *  * -KI-FU-FU\n"
@@ -236,7 +238,7 @@ AttackDefenceAroundKingTest::testAttackBlackKing ()
 "P-00KI00KY00FU00FU\n"
 "-\n"
 ).getInitialState();
-
+  NumEffectState state = NumEffectState(sstate);
   Move move1 = Move (Position (6,7),Position (7,7),
 			PBISHOP, PTYPE_EMPTY, false, WHITE);
   CPPUNIT_ASSERT(AttackDefenceAroundKing<BLACK>::isMember(state, move1));
@@ -259,7 +261,7 @@ AttackDefenceAroundKingTest::testAttackBlackKing ()
 void
 AttackDefenceAroundKingTest::testAttackWhiteKing ()
 {
-  state=CsaString(
+  SimpleState sstate=CsaString(
 "P1+NY+RY *  *  * -FU-OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * -FU *  *  *  * -KI-FU-FU\n"
@@ -273,7 +275,7 @@ AttackDefenceAroundKingTest::testAttackWhiteKing ()
 "P-00KI00KY00FU00FU\n"
 "+\n"
 ).getInitialState();
-
+  NumEffectState state = NumEffectState(sstate);
   Move move1 = Move (Position (2,5),Position (2,4),
 			PAWN, PTYPE_EMPTY, false, BLACK);
   CPPUNIT_ASSERT(AttackDefenceAroundKing<WHITE>::isMember(state, move1));
@@ -297,7 +299,7 @@ AttackDefenceAroundKingTest::testAttackWhiteKing ()
 void
 AttackDefenceAroundKingTest::testDefenceBlackKing ()
 {
-  state=CsaString(
+  SimpleState sstate=CsaString(
 "P1+NY+RY *  *  * -FU-OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * -FU *  *  *  * -KI-FU-FU\n"
@@ -311,7 +313,7 @@ AttackDefenceAroundKingTest::testDefenceBlackKing ()
 "P-00KI00KY00FU00FU\n"
 "+\n"
 ).getInitialState();
-
+  NumEffectState state = NumEffectState(sstate);
   Move move1 = Move (Position (5,6),Position (6,7),
 			SILVER, PTYPE_EMPTY, false, BLACK);
   CPPUNIT_ASSERT(AttackDefenceAroundKing<BLACK>::isMember(state, move1));
@@ -333,7 +335,7 @@ AttackDefenceAroundKingTest::testDefenceBlackKing ()
 void
 AttackDefenceAroundKingTest::testDefenceWhiteKing ()
 {
-  state=CsaString(
+  SimpleState sstate=CsaString(
 "P1+NY+RY *  *  * -FU-OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * -FU *  *  *  * -KI-FU-FU\n"
@@ -347,7 +349,7 @@ AttackDefenceAroundKingTest::testDefenceWhiteKing ()
 "P-00KI00KY00FU00FU\n"
 "-\n"
 ).getInitialState();
-
+  NumEffectState state = NumEffectState(sstate);
   Move move1 = Move (Position (1,1),Position (1,2),
 			LANCE, PTYPE_EMPTY, false, WHITE);
   CPPUNIT_ASSERT(AttackDefenceAroundKing<WHITE>::isMember(state, move1));

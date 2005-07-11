@@ -64,8 +64,7 @@ static void compare_simulation(SimpleState& sstate_orig,
 				      searcher.getTable(),
 				      !isShortTest);
   
-  bool result = simulator.startFromAttackProof<BLACK>(HashKey::calcHash(state),
-						      searcher.getTable().
+  bool result = simulator.startFromAttackProof<BLACK>(searcher.getTable().
 						      allocate(HashKey::calcHash(state), 0),
 						      searcher.getTable().
 						      allocate(HashKey::calcHash(state_orig), 0),
@@ -228,8 +227,7 @@ test1Tesuki0()
 					searcher.getTable(),
 					!isShortTest);
   
-    bool result = simulator.startFromAttackProof<BLACK>(HashKey::calcHash(state),
-							searcher.getTable().
+    bool result = simulator.startFromAttackProof<BLACK>(searcher.getTable().
 							allocate(HashKey::calcHash(state), 0),
 							searcher.getTable().
 							allocate(HashKey::calcHash(state_orig), 0),
@@ -258,8 +256,7 @@ test1Tesuki0()
 					searcher.getTable(),
 					!isShortTest);
   
-    bool result = simulator.startFromAttackProof<BLACK>(HashKey::calcHash(state),
-							searcher.getTable().
+    bool result = simulator.startFromAttackProof<BLACK>(searcher.getTable().
 							allocate(HashKey::calcHash(state), 0),
 							searcher.getTable().
 							allocate(HashKey::calcHash(state_orig), 0),
@@ -288,8 +285,7 @@ test1Tesuki0()
 					searcher.getTable(),
 					!isShortTest);
     
-    bool result = simulator.startFromAttackProof<BLACK>(HashKey::calcHash(state),
-							searcher.getTable().
+    bool result = simulator.startFromAttackProof<BLACK>(searcher.getTable().
 							allocate(HashKey::calcHash(state), 0),
 							searcher.getTable().
 							allocate(HashKey::calcHash(state_orig), 0),
@@ -318,8 +314,7 @@ test1Tesuki0()
 					searcher.getTable(),
 					!isShortTest);
     
-    bool result = simulator.startFromAttackProof<BLACK>(HashKey::calcHash(state),
-							searcher.getTable().
+    bool result = simulator.startFromAttackProof<BLACK>(searcher.getTable().
 							allocate(HashKey::calcHash(state), 0),
 							searcher.getTable().
 							allocate(HashKey::calcHash(state_orig), 0),
@@ -378,8 +373,7 @@ test1Tesuki1()
 					searcher.getTable(),
 					!isShortTest);
   
-    bool result = simulator.startFromAttackProof<BLACK>(HashKey::calcHash(state),
-							searcher.getTable().
+    bool result = simulator.startFromAttackProof<BLACK>(searcher.getTable().
 							allocate(HashKey::calcHash(state), 0),
 							searcher.getTable().
 							allocate(HashKey::calcHash(state_orig), 0),
@@ -408,8 +402,7 @@ test1Tesuki1()
 					searcher.getTable(),
 					!isShortTest);
   
-    bool result = simulator.startFromAttackProof<BLACK>(HashKey::calcHash(state),
-							searcher.getTable().
+    bool result = simulator.startFromAttackProof<BLACK>(searcher.getTable().
 							allocate(HashKey::calcHash(state), 0),
 							searcher.getTable().
 							allocate(HashKey::calcHash(state_orig), 0),
@@ -438,8 +431,7 @@ test1Tesuki1()
 					searcher.getTable(),
 					!isShortTest);
     
-    bool result = simulator.startFromAttackProof<BLACK>(HashKey::calcHash(state),
-							searcher.getTable().
+    bool result = simulator.startFromAttackProof<BLACK>(searcher.getTable().
 							allocate(HashKey::calcHash(state), 0),
 							searcher.getTable().
 							allocate(HashKey::calcHash(state_orig), 0),
@@ -468,8 +460,7 @@ test1Tesuki1()
 					searcher.getTable(),
 					!isShortTest);
     
-    bool result = simulator.startFromAttackProof<BLACK>(HashKey::calcHash(state),
-							searcher.getTable().
+    bool result = simulator.startFromAttackProof<BLACK>(searcher.getTable().
 							allocate(HashKey::calcHash(state), 0),
 							searcher.getTable().
 							allocate(HashKey::calcHash(state_orig), 0),
@@ -526,8 +517,7 @@ test1Tesuki0Fail()
 					searcher.getTable(),
 					!isShortTest);
   
-    bool result = simulator.startFromAttackDisproof<BLACK>(HashKey::calcHash(state),
-							   searcher.getTable().
+    bool result = simulator.startFromAttackDisproof<BLACK>(searcher.getTable().
 							   allocate(HashKey::calcHash(state) ,0),
 							   searcher.getTable().
 							   allocate(HashKey::calcHash(state_orig), 0),
@@ -556,8 +546,7 @@ test1Tesuki0Fail()
 					searcher.getTable(),
 					!isShortTest);
   
-    bool result = simulator.startFromAttackDisproof<BLACK>(HashKey::calcHash(state),
-							   searcher.getTable().
+    bool result = simulator.startFromAttackDisproof<BLACK>(searcher.getTable().
 							   allocate(HashKey::calcHash(state), 0),
 							   searcher.getTable().
 							   allocate(HashKey::calcHash(state_orig), 0),

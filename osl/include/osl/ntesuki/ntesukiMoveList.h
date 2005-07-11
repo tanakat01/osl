@@ -55,6 +55,7 @@ namespace osl
        */
       NtesukiMove& addMove(const NtesukiMove& move)
       {
+	ntesuki_assert(!move.isAttackBack());
 	for (iterator it = begin(); it != end(); it++)
 	{
 	  if(it->getMove() == move.getMove())
@@ -62,16 +63,25 @@ namespace osl
 	    return *it;
 	  }
 	}
-	if (move.isAttackBack())
+
+	push_front(NtesukiMove(move.getMove()));
+	if (move.isCheck())
+	  front().setCheck();
+	return front();
+      }
+
+      NtesukiMove& addAttackBack(PdNtesukiRecord *record)
+      {
+	for (iterator it = begin(); it != end(); it++)
 	{
-	  push_front(NtesukiMove::ATTACK_BACK());
+	  if(it->isAttackBack())
+	  {
+	    return *it;
+	  }
 	}
-	else
-	{
-	  push_front(NtesukiMove(move.getMove()));
-	  if (move.isCheck())
-	    front().setCheck();
-	}
+
+	push_front(NtesukiMove::ATTACK_BACK());
+	front().setRecord(record);
 	return front();
       }
     };

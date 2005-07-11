@@ -5,6 +5,7 @@
 #include <iostream>
 #include <algorithm>
 
+#define USE_DOMINANCE
 
 /* constructor
  */
@@ -24,11 +25,110 @@ PdNtesukiRecord(signed short distance,
   std::generate(best_move_white.begin(), best_move_white.end(), gen_null_m);
   std::generate(dominator_black.begin(), dominator_black.end(), gen_null_d);
   std::generate(dominator_white.begin(), dominator_white.end(), gen_null_d);
-#if 0
+#ifdef USE_DOMINANCE
   lookup_same_board_list();
 #endif
 }
 
+/* set result
+ *  also propagte values to deeper threats if checkmate success
+ *  P is the attacker
+ */
+template <osl::Player P>
+void
+osl::ntesuki::PdNtesukiRecord::
+      setResult(int i,
+		const PdNtesukiResult& r,
+		NtesukiMove *m,
+		const PdNtesukiRecord* d,
+		bool bs)
+{
+  ntesuki_assert(!values<P>()[i].isFinal());
+  ntesuki_assert(!best_move<P>()[i]);
+
+  by_simulation = bs;
+
+  const Player O = PlayerTraits<P>::opponent;
+  if (r.isFinal())
+  {
+    value_before_final = values<P>()[i];//remember the last pdp for latter use
+  }
+  
+  if (r.isCheckmateSuccess())
+  {
+#ifdef USE_DOMINANCE
+    if (!d)
+    {
+      propagate_same_board_list<P>(i);
+    }
+#endif
+    for (unsigned int j = i; j < SIZE; j++)
+    {
+      values<P>   ()[j] = r;
+      best_move<P>()[j] = m;
+      dominator<P>()[j] = d;
+
+      if (!values<O>()[j].isCheckmateFail())
+      {
+	ntesuki_assert(!values<O>()[j].isCheckmateSuccess());
+
+	if (d)
+	{
+	  ntesuki_assert(d->getValue<O>(j).isCheckmateFail());
+	  values<O>   ()[j] = d->getValue<O>(j);
+	  dominator<O>()[j] = d;
+	  best_move<O>()[j] = const_cast<NtesukiMove*>(d->getBestMove<O>(j));
+	}
+	else
+	{
+	  values<O>   ()[j] = ProofDisproof::AttackBack();
+	  dominator<O>()[j] = NULL;
+	  NtesukiMove& move_ab = moves<O>().addAttackBack(this);
+	  move_ab.setCheckmateFail<O>(j);
+	  best_move<O>()[j] = &move_ab;
+	}
+      }
+    }
+  }
+  else
+  {
+    values<P>()[i] = r;
+    best_move<P>()[i] = m;
+    dominator<P>()[i] = d;
+  }
+
+#ifndef NDEBUG
+  if (by_simulation)
+  {
+    ntesuki_assert(r.isFinal());
+  }
+
+  if (m)
+  {
+    ntesuki_assert(r.isFinal());
+    ntesuki_assert(m->getRecord() || d);
+    if (m->isAttackBack())
+    {
+      ntesuki_assert(r == ProofDisproof::AttackBack());
+    }
+  }
+
+  if (key.turn() == P)//attaker's turn
+  {
+    if (values<P>()[i].isCheckmateSuccess())
+    {
+      ntesuki_assert(m);
+    }
+  }
+  else//defender's turn
+  {
+    if (values<P>()[i].isCheckmateFail())
+    {
+      ntesuki_assert(m);
+    }
+  }
+#endif
+}
 
 /* see if we can set values from sameboardlist
  */
@@ -55,33 +155,57 @@ lookup_same_board_list()
     {
       if (it->isBetterFor<BLACK>(this))
       {
-	if (it->getValue<WHITE>(pass_left).isCheckmateSuccess())
+	if (it->getValue<WHITE>(pass_left).isCheckmateSuccess() &&
+	    !it->getDominator<WHITE>(pass_left))
 	{
 	  setResult<WHITE>(pass_left, it->getValue<WHITE>(pass_left),
 			   it->getBestMove<WHITE>(pass_left), &(*it), false);
-	  break;
+	  return;
 	}
-	if (it->getValue<BLACK>(pass_left).isCheckmateFail())
+	if (it->getValue<BLACK>(pass_left).isCheckmateFail() &&
+	    !it->getDominator<BLACK>(pass_left))
 	{
 	  setResult<BLACK>(pass_left, it->getValue<BLACK>(pass_left),
 			   it->getBestMove<BLACK>(pass_left), &(*it), false);
 	  break;
 	}
       }
-      else if (isBetterFor<BLACK>(&*it))
+      else if (isBetterFor<BLACK>(&(*it)))
       {
-	if (it->getValue<BLACK>(pass_left).isCheckmateSuccess())
+	if (it->getValue<BLACK>(pass_left).isCheckmateSuccess() &&
+	    !it->getDominator<BLACK>(pass_left))
 	{
 	  setResult<BLACK>(pass_left, it->getValue<BLACK>(pass_left),
 			   it->getBestMove<BLACK>(pass_left), &(*it), false);
-	  break;
+	  return;
 	}
-	else if (it->getValue<WHITE>(pass_left).isCheckmateFail())
+	else if (it->getValue<WHITE>(pass_left).isCheckmateFail() &&
+		 !it->getDominator<WHITE>(pass_left))
 	{
 	  setResult<WHITE>(pass_left, it->getValue<WHITE>(pass_left),
 			   it->getBestMove<WHITE>(pass_left), &(*it), false);
 	  break;
 	}
+      }
+    }
+  }
+}
+
+template <osl::Player P>
+void
+osl::ntesuki::PdNtesukiRecord::
+propagate_same_board_list(int pass_left)
+{
+  for (RecordList::iterator it = same_board_list->begin();
+       it != same_board_list->end(); it++)
+  {
+    if (it->isBetterFor<P>(this))
+    {
+      if (!it->getValue<P>(pass_left).isFinal())
+      {
+	setResult<P>(pass_left, getValue<P>(pass_left),
+		     getBestMove<P>(pass_left), this, false);
+	return;
       }
     }
   }
@@ -111,11 +235,16 @@ setUpAttackNode(const NumEffectState& state,
     ntesuki_move.setImmediateCheckmate<P>();
 
     moves<attacker>().push_front(ntesuki_move);
+    //moves<P>().front().setCheckmateSuccess<O>();
     std::fill(best_move<P>().begin(), best_move<P>().end(), &moves<P>().front());
 
-    //const Player O = PlayerTraits<P>::opponent;
+    const Player O = PlayerTraits<P>::opponent;
     std::fill(values<P>().begin(), values<P>().end(), ProofDisproof::Checkmate());
-    //std::fill(values<O>().begin(), values<O>().end(), ProofDisproof::AttackBack());
+    std::fill(values<O>().begin(), values<O>().end(), ProofDisproof::AttackBack());
+
+    NtesukiMove& move_ab = moves<O>().addAttackBack(this);
+    //move_ab.setCheckmateFail<O>();
+    std::fill(best_move<O>().begin(), best_move<O>().end(), &move_ab);
 
     return;
   }
@@ -168,7 +297,8 @@ setUpDefenseNode(const NumEffectState& state,
     pass.setHEstimates(1, 1);
     moves<attacker>().push_front(pass);
     NtesukiMove attack_back = NtesukiMove::ATTACK_BACK();
-    attack_back.setHEstimates(100, 100);
+    attack_back.setRecord(this);
+    attack_back.setHEstimates(1, 1);
     moves<attacker>().push_front(attack_back);
   }
 }
@@ -180,6 +310,20 @@ namespace osl
 {
   namespace ntesuki
   {
+    template
+    void PdNtesukiRecord::
+    setResult<BLACK>(int i,
+		     const PdNtesukiResult& r,
+		     NtesukiMove *m,
+		     const PdNtesukiRecord* d,
+		     bool bs);
+    template
+    void PdNtesukiRecord::
+    setResult<WHITE>(int i,
+		     const PdNtesukiResult& r,
+		     NtesukiMove *m,
+		     const PdNtesukiRecord* d,
+		     bool bs);
     template
     void PdNtesukiRecord::
     setUpAttackNode<BLACK>(const NumEffectState& state,
@@ -211,15 +355,19 @@ namespace osl
     operator<<(std::ostream& os, const PdNtesukiRecord& record)
     {
       os << "player:\t"  << record.key.turn() << "\n"
-	 << "visited:\t"  << record.isVisited() << "\n";
+	 << "visited:\t"  << record.isVisited() << "\n"
+	 << record.key << "\n";
       
+      os << "\tMOVE_B\tVALUE_B\tD_B\tMOVE_W\tVALUE_W\tD_W\n";
       for(size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
       {
 	os << i << "\tmove("
 	   << record.getBestMove<BLACK>(i) << ")\t"
-	   << record.getValue<BLACK>(i) << "\tmove("
+	   << record.getValue<BLACK>(i) << "\t"
+	   << record.getDominator<BLACK>(i) << "\tmove("
 	   << record.getBestMove<WHITE>(i) << ")\t"
-	   << record.getValue<WHITE>(i) << "\n";
+	   << record.getValue<WHITE>(i) << "\t"
+	   << record.getDominator<WHITE>(i) << "\n";
       }
       return os;
     }

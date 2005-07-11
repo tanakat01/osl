@@ -90,7 +90,7 @@ namespace osl
        * 攻撃側の処理
        */
       template <Player P>
-      void attack(const HashKey& key,
+      void attack(PdNtesukiRecord* record,
 		  unsigned int proofLimit,
 		  unsigned int disproofLimit,
 		  int pass_left,
@@ -101,7 +101,7 @@ namespace osl
        * 防御に関する計算
        */
       template <Player P>
-      void defense(const HashKey& key,
+      void defense(PdNtesukiRecord* record,
 		   unsigned int proofLimit,
 		   unsigned int disproofLimit,
 		   int pass_left,
@@ -114,6 +114,7 @@ namespace osl
       {
 	NumEffectState& state;
 	NumEffectState state_orig;
+	bool verbose;
 
 	static const int Ptype_Variance = 6; /** 考慮する Ptype の種類の数 */
 	typedef CArray<int,Ptype_Variance> hand_t;
@@ -122,7 +123,7 @@ namespace osl
 	static const Ptype ptype[Ptype_Variance];
 	hand_t handed, max_handed;
       public:
-	StateModifier(NumEffectState& state);
+	StateModifier(NumEffectState& state, bool verbose);
 	bool next(bool);
       };
       /**
