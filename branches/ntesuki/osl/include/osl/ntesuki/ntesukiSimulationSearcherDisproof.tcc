@@ -15,7 +15,7 @@
 #define RETURN \
   TRY_DFPN;\
   ntesuki_assert(result.isFinal());\
-  ntesuki_assert(table.isConsistent<attacker>(key, state));\
+  ntesuki_assert(table.isConsistent<attacker>(record, state));\
   if (record->getValue<attacker>(pass_left).proof() == 0)\
     ntesuki_assert(record->getValue<attacker>(pass_left).disproof() > ProofDisproof::DISPROOF_LIMIT);\
   if (record->getValue<attacker>(pass_left).disproof() == 0)\
@@ -35,7 +35,6 @@ NtesukiSimulationSearcher::
 AttackHelperDisproof
 {
   Searcher* searcher;
-  HashKey key;
   PdNtesukiRecord* record;
   const PdNtesukiRecord* record_orig;
   unsigned int pass_left;
@@ -43,12 +42,11 @@ AttackHelperDisproof
 
 public:
   AttackHelperDisproof(Searcher* searcher,
-		       HashKey key,
 		       PdNtesukiRecord* record,
 		       const PdNtesukiRecord* record_orig,
 		       unsigned int pass_left,
 		       unsigned short distance)
-    : searcher(searcher), key(key),
+    : searcher(searcher),
       record(record), record_orig(record_orig),
       pass_left(pass_left), distance(distance)
   {}
@@ -56,7 +54,7 @@ public:
   void operator()(Position p)
   {
     (*searcher).template defenseForDisproof<PlayerTraits<P>::opponent>
-      (key, record, record_orig, pass_left, distance, p);
+      (record, record_orig, pass_left, distance, p);
   }
 };
       
@@ -65,7 +63,6 @@ class NtesukiSimulationSearcher::
 DefenseHelperDisproof
 {
   Searcher* searcher;
-  HashKey key;
   PdNtesukiRecord* record;
   const PdNtesukiRecord* record_orig;
   unsigned int pass_left;
@@ -73,12 +70,11 @@ DefenseHelperDisproof
 
 public:
   DefenseHelperDisproof(Searcher* searcher,
-			HashKey key,
 			PdNtesukiRecord* record,
 			const PdNtesukiRecord* record_orig,
 			unsigned int pass_left,
 			unsigned short distance)
-    : searcher(searcher), key(key),
+    : searcher(searcher),
       record(record), record_orig(record_orig),
       pass_left(pass_left), distance(distance)
   {}
@@ -87,7 +83,7 @@ public:
   void operator()(Position p)
   {
     (*searcher).template attackForDisproof<PlayerTraits<P>::opponent>
-      (key, record, record_orig, pass_left, distance);
+      (record, record_orig, pass_left, distance);
   }
 };
 
@@ -99,8 +95,7 @@ public:
 template <Player P>
 void
 NtesukiSimulationSearcher::
-attackForDisproof(const HashKey& key,
-		  PdNtesukiRecord* record,
+attackForDisproof(PdNtesukiRecord* record,
 		  const PdNtesukiRecord* record_orig,
 		  const unsigned int pass_left,
 		  unsigned short distance)
@@ -108,7 +103,6 @@ attackForDisproof(const HashKey& key,
   const Player attacker = P;
   ++node_count;
   ntesuki_assert(P == state.getTurn());
-  ntesuki_assert(HashKey::calcHash(state) == key);
   
   ntesuki_assert(record);
   ntesuki_assert(record->getBestMove<attacker>(pass_left) == NULL);
@@ -158,7 +152,7 @@ attackForDisproof(const HashKey& key,
     else
     {
       PdNtesukiRecord::UnVisitLock unVisitLock(record);
-      attackForDisproof<P>(key, record, record_orig, pass_left - 1, distance);
+      attackForDisproof<P>(record, record_orig, pass_left - 1, distance);
     }
     if (!result.isCheckmateFail())
     {
@@ -184,14 +178,7 @@ attackForDisproof(const HashKey& key,
       RETURN;
     }
 
-    const HashKey key_child =
-      key.newHashWithMove(move.getMove());
-    PdNtesukiRecord *record_child = move.getRecord();
-    if (!record_child)
-    {
-      record_child = table.allocate(key_child, distance + 1);
-      move.setRecord(record_child);
-    }
+    PdNtesukiRecord *record_child = table.allocateWithMove(record, distance + 1, move);
 
     if(record_child->isVisited())
     {
@@ -223,7 +210,6 @@ attackForDisproof(const HashKey& key,
       }
       
       AttackHelperDisproof<NtesukiSimulationSearcher, P> helper(this,
-								key_child,
 								record_child,
 								record_child_orig,
 								pass_left,
@@ -249,8 +235,7 @@ attackForDisproof(const HashKey& key,
 template <Player P>
 void
 NtesukiSimulationSearcher::
-defenseForDisproof(const HashKey& key,
-		   PdNtesukiRecord* record,
+defenseForDisproof(PdNtesukiRecord* record,
 		   const PdNtesukiRecord* record_orig,
 		   const unsigned int pass_left,
 		   unsigned short distance,
@@ -259,7 +244,6 @@ defenseForDisproof(const HashKey& key,
   const Player attacker = PlayerTraits<P>::opponent;
   const Player defender = P;
   ++node_count;
-  ntesuki_assert(HashKey::calcHash(state) == key);
   ntesuki_assert(P == state.getTurn());
 
   const Position defense_king_position
@@ -299,7 +283,7 @@ defenseForDisproof(const HashKey& key,
     {
       PdNtesukiRecord::UnVisitLock unVisitLock(record);
       TRY_DFPN;
-      defenseForDisproof<P>(key, record, record_orig,
+      defenseForDisproof<P>(record, record_orig,
 			    pass_left - 1, distance, last_to);
       CATCH_DFPN;
     }
@@ -333,33 +317,34 @@ defenseForDisproof(const HashKey& key,
    */
   if (best_move->isAttackBack())
   {
-    ntesuki_assert(pass_left > 0);
+    //ntesuki_assert(pass_left > 0);
     ntesuki_assert(record_orig->getValue<attacker>(pass_left)
 		   == ProofDisproof::AttackBack());
-    ntesuki_assert(record_child_orig->getValue<defender>(pass_left - 1).
+    //ntesuki_assert(record_child_orig->getValue<defender>(pass_left - 1).
+    //		   isCheckmateSuccess());
+    ntesuki_assert(record_child_orig->getValue<defender>(pass_left).
 		   isCheckmateSuccess());
 
     PdNtesukiRecord *record_child = record;
-    result = record_child->getValue<defender>(pass_left - 1);
+    //result = record_child->getValue<defender>(pass_left - 1);
+    result = record_child->getValue<defender>(pass_left);
 
     if (!result.isFinal())
     {
       TRY_DFPN;
       PdNtesukiRecord::UnVisitLock unVisitLock(record);
-      attackForProof<P>(key, record_child, record_child_orig, pass_left - 1, distance);
+      //attackForProof<P>(record_child, record_child_orig, pass_left - 1, distance);
+      attackForProof<P>(record_child, record_child_orig, pass_left, distance);
       CATCH_DFPN;
     }
 
     if (result.isCheckmateSuccess())
     {
-      TRY_DFPN;
       //attack back success
+      ntesuki_assert(record->getValue<attacker>(pass_left) == ProofDisproof::AttackBack());
       result = ProofDisproof::AttackBack();
-      NtesukiMove& move = record->moves<attacker>().addMove(*best_move);
-      move.setRecord(record_child);
-      move.setCheckmateFail<attacker>(pass_left);
-      record->setResult<attacker>(pass_left, result, &move, NULL, true);
-      CATCH_DFPN;
+      /* we have to return here, as values are all set around here
+       */
       RETURN;
     }
     else
@@ -374,9 +359,7 @@ defenseForDisproof(const HashKey& key,
   else if (best_move->isPass())
   {
     ntesuki_assert(pass_left > 0);
-
-    const HashKey key_child = key.newHashWithMove(best_move->getMove());
-    PdNtesukiRecord *record_child = table.allocate(key_child, distance + 1);
+    PdNtesukiRecord *record_child = table.allocateWithConstMove(record, distance + 1, *best_move);
       
     if (record_child->isVisited())
     {
@@ -404,7 +387,6 @@ defenseForDisproof(const HashKey& key,
     else
     {
       DefenseHelperDisproof<NtesukiSimulationSearcher, P> helper(this,
-								 key_child,
 								 record_child,
 								 record_child_orig,
 								 pass_left - 1,
@@ -439,9 +421,7 @@ defenseForDisproof(const HashKey& key,
       RETURN;
     }
 
-    const HashKey key_child =
-      key.newHashWithMove(best_move->getMove());
-    PdNtesukiRecord *record_child = table.allocate(key_child, distance + 1);
+    PdNtesukiRecord *record_child = table.allocateWithConstMove(record, distance + 1, *best_move);
 
     if (record_child->isVisited())
     {
@@ -470,7 +450,6 @@ defenseForDisproof(const HashKey& key,
     else
     {
       DefenseHelperDisproof<NtesukiSimulationSearcher, P> helper(this,
-								 key_child,
 								 record_child,
 								 record_child_orig,
 								 pass_left,
@@ -511,8 +490,7 @@ defenseForDisproof(const HashKey& key,
 template <Player P>
 bool
 NtesukiSimulationSearcher::
-startFromAttackDisproof(const HashKey& key,
-			PdNtesukiRecord *record,
+startFromAttackDisproof(PdNtesukiRecord *record,
 			const PdNtesukiRecord *record_orig,
 			const unsigned int pass_left,
 			unsigned short distance)
@@ -524,7 +502,7 @@ startFromAttackDisproof(const HashKey& key,
     return false;
 
   TRY_DFPN;
-  attackForDisproof<P>(key, record, record_orig, pass_left, distance);
+  attackForDisproof<P>(record, record_orig, pass_left, distance);
   CATCH_DFPN;
   if (result.isCheckmateFail())
   {
@@ -540,8 +518,7 @@ startFromAttackDisproof(const HashKey& key,
 template <Player P>
 bool
 NtesukiSimulationSearcher::
-startFromDefenseDisproof(const HashKey& key,
-			 PdNtesukiRecord *record,
+startFromDefenseDisproof(PdNtesukiRecord *record,
 			 const PdNtesukiRecord *record_orig,
 			 const unsigned int pass_left,
 			 unsigned short distance,
@@ -554,7 +531,7 @@ startFromDefenseDisproof(const HashKey& key,
     return false;
 
   TRY_DFPN;
-  defenseForDisproof<P>(key, record, record_orig, pass_left,
+  defenseForDisproof<P>(record, record_orig, pass_left,
 			distance, last_to);
   CATCH_DFPN;
   if (result.isCheckmateFail())

@@ -98,6 +98,8 @@ namespace osl
       records_t dominator_black, dominator_white;
       NtesukiMoveList moves_black, moves_white;
 
+      PdNtesukiResult value_before_final;/** setResult で final な値を設定される直前の result  */
+
       bool visited;
       bool by_simulation;
       PdNtesukiRecord();
@@ -151,6 +153,8 @@ namespace osl
       }
 
       void lookup_same_board_list();
+      template <Player P>
+      void propagate_same_board_list(int pass_left);
       template <Player P>
       bool isBetterFor(PdNtesukiRecord* record);
     public:
@@ -232,48 +236,7 @@ namespace osl
 		const PdNtesukiResult& r,
 		NtesukiMove *m,
 		const PdNtesukiRecord* d,
-		bool bs)
-      {
-	ntesuki_assert(!values<P>()[i].isFinal());
-	ntesuki_assert(!best_move<P>()[i]);
-
-	values<P>()[i] = r;
-
-	best_move<P>()[i] = m;
-	dominator<P>()[i] = d;
-	by_simulation = bs;
-#ifndef NDEBUG
-	if (by_simulation)
-	{
-	  ntesuki_assert(r.isFinal());
-	}
-
-	if (m)
-	{
-	  ntesuki_assert(r.isFinal());
-	  ntesuki_assert(m->getRecord());
-	  if (m->isAttackBack())
-	  {
-	    ntesuki_assert(r == ProofDisproof::AttackBack());
-	  }
-	}
-
-	if (key.turn() == P)//attaker's turn
-	{
-	  if (values<P>()[i].isCheckmateSuccess())
-	  {
-	    ntesuki_assert(m);
-	  }
-	}
-	else//defender's turn
-	{
-	  if (values<P>()[i].isCheckmateFail())
-	  {
-	    ntesuki_assert(m);
-	  }
-	}
-#endif
-      }
+		bool bs);
 
       /**
        * このノードの PdNtesukiResult の値を調べる
@@ -299,6 +262,14 @@ namespace osl
 	return getValueSlow(turn(), i);
       }
 
+      const PdNtesukiResult valueBeforeFinal() const
+      {
+	return value_before_final;
+      }
+
+      /**
+       * Loop になっているかチェック
+       */
       bool isVisited() const { return visited; }
 
       void setVisited()
@@ -313,12 +284,9 @@ namespace osl
 	visited = false;
       }
 
-      template <Player P>
-      bool needMoveGeneration() const
-      {
-	return moves<P>().empty();
-      }
-
+      /**
+       * 登録されてる手を返す
+       */
       template <Player P>
       const NtesukiMove* getBestMove(int i) const
       {
@@ -359,6 +327,15 @@ namespace osl
 	  return getDominator<BLACK>(i);
 	else
 	  return getDominator<WHITE>(i);
+      }
+
+      /**
+       * 最初に訪ずれたとき，手生成等を行う
+       */
+      template <Player P>
+      bool needMoveGeneration() const
+      {
+	return moves<P>().empty();
       }
 
       template <osl::Player P> void

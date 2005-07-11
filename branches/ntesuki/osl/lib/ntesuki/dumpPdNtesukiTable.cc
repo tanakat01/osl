@@ -117,47 +117,52 @@ attack (int min_ntesuki,
 
   if (0 == depth_left) return;
 
-  NtesukiMoveList moves = record->movesSlow(attacker);
-  for (NtesukiMoveList::const_iterator move_it = moves.begin();
-       move_it != moves.end(); move_it++)
+  Player player = attacker;
+  for (int i = 0; i < 2; i++)
   {
-    const NtesukiMove& move = *move_it;
-    if (move.isInvalid()) continue;
-
-    size_t child_ntesuki = 0;
-    for (; child_ntesuki < PdNtesukiRecord::SIZE; child_ntesuki++)
+    NtesukiMoveList moves = record->movesSlow(player);
+    for (NtesukiMoveList::const_iterator move_it = moves.begin();
+	 move_it != moves.end(); move_it++)
     {
-      if (move.isCheckmateSuccessSlow(attacker, child_ntesuki)) break;
-    }
+      const NtesukiMove& move = *move_it;
+      if (move.isInvalid()) continue;
 
-    if (child_ntesuki == PdNtesukiRecord::SIZE)
-    {
-      if (!verbose) continue;
-      child_ntesuki = PdNtesukiRecord::SIZE - 1;
-    }
+      size_t child_ntesuki = 0;
+      for (; child_ntesuki < PdNtesukiRecord::SIZE; child_ntesuki++)
+      {
+	if (move.isCheckmateSuccessSlow(attacker, child_ntesuki)) break;
+      }
 
-    const HashKey key_child = key.newHashWithMove(move.getMove());
-    const PdNtesukiRecord *record_child = move.getRecord();
+      if (child_ntesuki == PdNtesukiRecord::SIZE)
+      {
+	if (!verbose) continue;
+	child_ntesuki = PdNtesukiRecord::SIZE - 1;
+      }
 
-    if (move.isImmediateCheckmate())
-    {
-      print_node(key, key_child, record_child, move, 0, false);
-      return;
-    }
-    assert(verbose || record_child);
+      const HashKey key_child = key.newHashWithMove(move.getMove());
+      const PdNtesukiRecord *record_child = move.getRecord();
 
-    if (verbose &&
-	(!record_child ||
-	 (record_child->getValueSlow(attacker, child_ntesuki).proof() < large_proof_num &&
-	  record_child->getValueSlow(attacker, child_ntesuki).disproof() < large_proof_num)))
-      continue;
-    print_node(key, key_child, record_child, move, child_ntesuki, false);
-    if (record_child)
-    {
-      defense (min_ntesuki, child_ntesuki, key_child, record_child,
-	       move, depth_left - 1);
+      if (move.isImmediateCheckmate())
+      {
+	print_node(key, key_child, record_child, move, 0, false);
+	return;
+      }
+      assert(verbose || record_child);
+
+      if (verbose &&
+	  (!record_child ||
+	   (record_child->getValueSlow(attacker, child_ntesuki).proof() < large_proof_num &&
+	    record_child->getValueSlow(attacker, child_ntesuki).disproof() < large_proof_num)))
+	continue;
+      print_node(key, key_child, record_child, move, child_ntesuki, false);
+      if (record_child)
+      {
+	defense (min_ntesuki, child_ntesuki, key_child, record_child,
+		 move, depth_left - 1);
+      }
     }
-  }
+    player = alt(player);
+  }//for i = 0 to 1
 }
       
 /* =============================================================================

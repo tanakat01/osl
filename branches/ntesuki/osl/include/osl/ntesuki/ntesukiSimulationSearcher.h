@@ -66,8 +66,7 @@ namespace osl
        * Proof 攻撃に関する計算
        */
       template <Player P>
-      void attackForProof(const HashKey& key,
-			  PdNtesukiRecord* record,
+      void attackForProof(PdNtesukiRecord* record,
 			  const PdNtesukiRecord* record_orig,
 			  const unsigned int passLeft,
 			  unsigned short distance);
@@ -75,8 +74,7 @@ namespace osl
        * Disproof 防御に関する計算
        */
       template <Player P>
-      void defenseForProof(const HashKey& key,
-			   PdNtesukiRecord* record,
+      void defenseForProof(PdNtesukiRecord* record,
 			   const PdNtesukiRecord* record_orig,
 			   const unsigned int passLeft,
 			   unsigned short distance,
@@ -85,8 +83,7 @@ namespace osl
        * Disproof 攻撃に関する計算
        */
       template <Player P>
-      void attackForDisproof(const HashKey& key,
-			     PdNtesukiRecord* record,
+      void attackForDisproof(PdNtesukiRecord* record,
 			     const PdNtesukiRecord* record_orig,
 			     const unsigned int passLeft,
 			     unsigned short distance);
@@ -94,8 +91,7 @@ namespace osl
        * Disproof 防御に関する計算
        */
       template <Player P>
-      void defenseForDisproof(const HashKey& key,
-			      PdNtesukiRecord* record,
+      void defenseForDisproof(PdNtesukiRecord* record,
 			      const PdNtesukiRecord* record_orig,
 			      const unsigned int passLeft,
 			      unsigned short distance,
@@ -116,8 +112,7 @@ namespace osl
        */
       template <Player P>
       bool
-      startFromAttackProof(const HashKey& key,
-			   PdNtesukiRecord* record,
+      startFromAttackProof(PdNtesukiRecord* record,
 			   const PdNtesukiRecord* record_orig,
 			   const unsigned int passLeft,
 			   unsigned short distance);
@@ -128,8 +123,7 @@ namespace osl
        */
       template <Player P>
       bool
-      startFromDefenseProof(const HashKey& key,
-			    PdNtesukiRecord* record,
+      startFromDefenseProof(PdNtesukiRecord* record,
 			    const PdNtesukiRecord* record_orig,
 			    const unsigned int passLeft,
 			    unsigned short distance,
@@ -141,8 +135,7 @@ namespace osl
        */
       template <Player P>
       bool
-      startFromAttackDisproof(const HashKey& key,
-			      PdNtesukiRecord* record,
+      startFromAttackDisproof(PdNtesukiRecord* record,
 			      const PdNtesukiRecord* record_orig,
 			      const unsigned int passLeft,
 			      unsigned short distance);
@@ -153,8 +146,7 @@ namespace osl
        */
       template <Player P>
       bool
-      startFromDefenseDisproof(const HashKey& key,
-			       PdNtesukiRecord* record,
+      startFromDefenseDisproof(PdNtesukiRecord* record,
 			       const PdNtesukiRecord* record_orig,
 			       const unsigned int passLeft,
 			       unsigned short distance,

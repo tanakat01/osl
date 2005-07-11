@@ -180,13 +180,22 @@ namespace osl
 	return table->allocate(key, distance);
       }
 
-      PdNtesukiRecord *allocateWithMove(const HashKey& key,
+      PdNtesukiRecord *allocateWithMove(const PdNtesukiRecord* record,
 					signed short distance,
 					NtesukiMove& move)
       {
 	if (!move.getRecord())
-	  move.setRecord(table->allocate(key, distance));
+	  move.setRecord(table->allocate(record->key.newHashWithMove(move.getMove()),
+					 distance));
 	return move.getRecord();
+      }
+
+      PdNtesukiRecord *allocateWithConstMove(const PdNtesukiRecord* record,
+					     signed short distance,
+					     const NtesukiMove& move)
+      {
+	return table->allocate(record->key.newHashWithMove(move.getMove()),
+			       distance);
       }
 
       /**
@@ -197,7 +206,7 @@ namespace osl
 	return table->find(key);
       }
 
-      const PdNtesukiRecord *find(const HashKey& key)const
+      const PdNtesukiRecord *find(const HashKey& key) const
       {
 	return table->find(key);
       }
@@ -206,11 +215,11 @@ namespace osl
        * 与えられた @param move に格納されている手を返そうとする.
        * なかったらテーブルから引く.
        */
-      PdNtesukiRecord *findWithMove(const HashKey& key,
+      PdNtesukiRecord *findWithMove(PdNtesukiRecord *record,
 				    NtesukiMove& move)
       {
 	if (!move.getRecord())
-	  move.setRecord(table->find(key));
+	  move.setRecord(table->find(record->key.newHashWithMove(move.getMove())));
 	return move.getRecord();
       }
       unsigned int size() const
@@ -228,7 +237,7 @@ namespace osl
       void loopSetPath(PathEncoding const& path, int passLeft);
       bool loopFindPath(PathEncoding const& path, int passLeft) const;
       template <Player attacker>
-      bool isConsistent(const HashKey& key, const NumEffectState& state) const;
+      bool isConsistent(const PdNtesukiRecord *record, const NumEffectState& state) const;
     };
   } //ntesuki
 }// osl
