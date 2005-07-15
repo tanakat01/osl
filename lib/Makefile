@@ -55,6 +55,7 @@ OBJS = 	\
 	$(patsubst %.o,stat/%.o,$(STAT_OBJS)) \
 	$(patsubst %.o,effect_util/%.o,$(EFFECT_UTIL_OBJS)) \
 	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS)) \
+	$(patsubst %.o,brinkmate/%.o,$(BRINKMATE_OBJS)) \
 	stl/pool_allocator.o \
 	hash/boardKey.o hash/hashKey.o hash/hashKeyStack.o \
 	effect/numBitmapEffect.o \
@@ -139,6 +140,7 @@ GAME_PLAYING_OBJS = gameState.o computerPlayer.o csaLogger.o \
 	mtdfPlayer.o alphaBetaPlayer.o bookPlayer.o timeKeeper.o \
 	csaTime.o weightTracer.o historyToTable.o searchPlayer.o \
 	tableStack.o speculativeSearchPlayer.o
+BRINKMATE_OBJS = searcher.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 DEPS = $(patsubst %.cc,.deps/%.cc.d,$(SRCS))
