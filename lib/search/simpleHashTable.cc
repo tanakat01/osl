@@ -7,7 +7,7 @@
 
 namespace osl
 {
-  template class GeneralSimpleHashTable <SimpleHashRecord>;
+  template class container::GeneralSimpleHashTable <SimpleHashRecord>;
 } // namespace osl
   
 osl::search::SimpleHashTable::

@@ -1,49 +1,65 @@
 #ifndef BRINKMATE_SEARCHER_H
 #define BRINKMATE_SEARCHER_H
 
-#include "osl/state/hashEffectState.h"
-#include "osl/checkmate/proofDisproof.h"
+#include "osl/brinkmate/brinkmateTable.h"
+
 #include "osl/checkmate/dualCheckmateSearcher.h"
+#include "osl/state/hashEffectState.h"
 #include "osl/apply_move/doUndoMoveStack.h"
 namespace osl
 {
+  namespace checkmate
+  {
+    class ProofDisproof;
+  } // namespace checkmate
   namespace brinkmate
   {
-    using checkmate::ProofDisproof;
     /**
      * brinkmate searcher with iterative deepening
      */
     class Searcher
     {
+      BrinkmateTable table;
       HashEffectState *state;
-      /** n手必死まで探す */
-      int depth;
-      /** 詰めろの選別に使うノード数: 少ないと false negativeになる */
-      int threatmate_node;
-      /** 即詰に使うノード数: 少ないと false negativeになる */
-      int checkmate_node;
-      /** 受け側からの王手を読む数: 少ないと false positive になる */
-      int defense_checkmove_count;
-      /** 受け側からの即詰を読むノード数: 少ないと false positive になる */
-      int defense_checkmate_node;
-      DualCheckmateSearcher<> checkmator;
+      Configuration root_conf;
+      typedef DualCheckmateSearcher<> checkmate_t;
+      checkmate_t checkmator;
       DoUndoMoveStack<HashEffectState> move_stack;
-      bool verbose;
+      int count;
+      int verbose;
     public:
-      Searcher(Player attack, bool verbose);
+      Searcher(Player attack, int verbose);
       ~Searcher();
       
       /** iterative deepening, widening */
       bool search(HashEffectState&, int max_depth);
-      bool search(HashEffectState&,
-		  int depth, int tnode, int cnode,
-		  int dcm, int rnode);
+      BrinkmateResult search(HashEffectState&,
+			     int depth, int tnode, int cnode,
+			     int dcm, int rnode);
 
-      bool attack(int depth);
-      bool defense(int depth);
+      BrinkmateResult attack(int depth, int defense_check);
+      BrinkmateResult defense(int depth, int defense_check);
 
+      bool isEffectiveDefense(Move);
       bool isThreatmateState();
       bool isWinningState(int node);
+      const checkmate::ProofDisproof testThreatmateState();
+      const checkmate::ProofDisproof testWinningState(int node);
+
+      int depthLeft(int depth, int defense_check) const
+      {
+	return  root_conf.depth - depth + defense_check;
+      }
+      bool provedByRecord(int depth_left, const BrinkmateRecord&) const;
+      bool disprovedByRecord(int depth_left, const BrinkmateRecord&) const;
+
+    private:
+      /** @return cut できる */
+      bool attack(BrinkmateRecord *, Move, int depth, int defense_check);
+      /** @return cut できる */
+      bool defense(BrinkmateRecord *, Move, int depth, int defense_check);
+      void setUpAttack(int depth_left, BrinkmateRecord *record);
+      void setUpDefense(int depth_left, BrinkmateRecord *record);
     };
   } // namespace brinkmate
 } // namespace osl
