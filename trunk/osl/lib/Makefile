@@ -140,7 +140,7 @@ GAME_PLAYING_OBJS = gameState.o computerPlayer.o csaLogger.o \
 	mtdfPlayer.o alphaBetaPlayer.o bookPlayer.o timeKeeper.o \
 	csaTime.o weightTracer.o historyToTable.o searchPlayer.o \
 	tableStack.o speculativeSearchPlayer.o
-BRINKMATE_OBJS = searcher.o
+BRINKMATE_OBJS = searcher.o brinkmateTable.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 DEPS = $(patsubst %.cc,.deps/%.cc.d,$(SRCS))
