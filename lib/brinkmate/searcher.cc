@@ -116,11 +116,14 @@ Searcher::search(HashEffectState& state,
   root_conf.defense_checkmate_node = rnode;
 
   // test root threatmate by defender
-  const bool root_threatmate
-    = this->state.isThreatmateState(root_conf.threatmate_node);
-  if (verbose >= report_do_undo  && root_threatmate)
-    std::cerr << "root threatmate\n";
-
+  if (! EffectUtil::isKingInCheck(state.getTurn(), state))
+  {
+    const bool root_threatmate
+      = this->state.isThreatmateState(root_conf.threatmate_node);
+    if (verbose >= report_do_undo  && root_threatmate)
+      std::cerr << "root threatmate\n";
+  }
+  
   // attack
   const BrinkmateResult result = attack();
   assert(isSearchResult(result));
