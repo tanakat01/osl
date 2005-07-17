@@ -43,7 +43,7 @@ namespace osl
       bool provedByRecord(const BrinkmateRecord&) const;
       bool disprovedByRecord(const BrinkmateRecord&) const;
       void showBestMoves() const;
-      void showTree(const HashKey&, int depth=0) const;
+      void showTree(const HashKey&, int depth=1) const;
       int getCount() const { return count; }
     private:
       /** @return cut д╟днды */
