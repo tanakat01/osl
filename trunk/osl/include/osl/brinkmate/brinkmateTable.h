@@ -15,7 +15,7 @@ namespace osl
     public:
       const Player attacker;
 
-      explicit BrinkmateTable(Player);
+      explicit BrinkmateTable(Player, size_t);
       ~BrinkmateTable();
     };
     
