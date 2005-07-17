@@ -9,7 +9,9 @@ namespace osl
 } // namespace osl
 
 osl::brinkmate::
-BrinkmateTable::BrinkmateTable(Player a) : attacker(a)
+BrinkmateTable::BrinkmateTable(Player a, size_t capacity) 
+  : GeneralSimpleHashTable<BrinkmateRecord>(capacity),
+    attacker(a)
 {
 }
 
