@@ -89,7 +89,9 @@ const osl::checkmate::ProofDisproof osl::brinkmate::
 BrinkmateState::testThreatmateState(int node)
 {
   if ((depth() / 2) == 0)
-    node *= 4;
+    node *= 20;
+  else if ((depth() / 2) == 1)
+    node *= 2;
 
   m_state.changeTurn();
 
@@ -120,7 +122,9 @@ const osl::checkmate::ProofDisproof osl::brinkmate::
 BrinkmateState::testWinningState(int node)
 {
   if ((depth() / 2) == 0)
-    node *= 4;
+    node *= 8;
+  else if ((depth() / 2) == 1)
+    node *= 2;
   
   const HashKey& hash = m_state.getHash();
   

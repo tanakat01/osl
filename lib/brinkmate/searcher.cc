@@ -8,6 +8,7 @@
 #include "osl/container/moveVector.h"
 #include "osl/record/csa.h"
 #include "osl/centering3x3.h"
+#include "osl/neighboring8.h"
 #include <iostream>
 #include <string>
 
@@ -61,10 +62,7 @@ Searcher::search(HashEffectState& state, int depth)
 		      << " count " << count 
 		      << " / " << table.size()
 		      << ", result " << last_result << "\n";
-	    if (verbose >= report_do_undo)
-	      showTree(state.getHash());
-	    else
-	      showBestMoves();
+	    showBestMoves();
 	  }
 	  break;
 	}
@@ -90,7 +88,11 @@ Searcher::search(HashEffectState& state, int depth)
   catch(TableFull&)
   {
     if (verbose)
-      std::cerr << "table full\n";
+      std::cerr << "table full in brinkmate\n";
+  }
+  catch(std::bad_alloc&)
+  {
+    std::cerr << "bad alloc in brinkmate\n";
   }
   if (! isAttackSuccess(last_result))
     return Move::INVALID();
@@ -140,6 +142,19 @@ Searcher::setUpAttack(BrinkmateRecord *record)
   const int depth_left = depthLeft();
   const bool in_check
     = EffectUtil::isKingInCheck(state.turn(), state.state());
+  if ((record->conf.threatmate_node < root_conf.threatmate_node)
+      || (record->conf.checkmate_node < root_conf.checkmate_node)
+      || (record->conf.defense_checkmove_count 
+	  < root_conf.defense_checkmove_count)
+      || (record->conf.defense_checkmate_node 
+	  < root_conf.defense_checkmate_node))
+  {
+    record->conf.depth = depth_left; // may need to decrease
+  }
+  else
+  {
+    record->conf.depth = std::max(record->conf.depth, depth_left);
+  }
   if (record->conf.threatmate_node < root_conf.threatmate_node)
   {
     record->conf.threatmate_node = root_conf.threatmate_node;
@@ -147,6 +162,13 @@ Searcher::setUpAttack(BrinkmateRecord *record)
     
     MoveVector moves;
     LegalMoves::generate(state.state(), moves);
+    if (moves.empty())
+    {
+      record->result = NOT_BRINKMATE;
+      record->conf.threatmate_node = max_threshold;
+      record->conf.checkmate_node = max_threshold;
+    }
+
     const Position raw_king
       = state.state().getKingPosition(alt(state.turn()));
     const Position king = Centering3x3::adjustCenter(raw_king);
@@ -156,9 +178,11 @@ Searcher::setUpAttack(BrinkmateRecord *record)
 	  != record->moves.end())
 	continue;
       if ((state.depth() > 0) && (! in_check)
+	  && (! Neighboring8::isNeighboring8(p->to(), king))
 	  && (! Neighboring8Direct::hasEffect
 	      (state.state(), p->ptypeO(), p->to(), king))
-	  && (p->capturePtype() == PTYPE_EMPTY))
+	  && ((p->capturePtype() == PTYPE_EMPTY)
+	      || (unpromote(p->capturePtype()) == PAWN)))
 	continue;
       
       using namespace osl::move_classifier;
@@ -189,14 +213,9 @@ Searcher::setUpAttack(BrinkmateRecord *record)
       if (in_check)
 	record->result = INVERSE_CHECKMATE;
       else
-      {
 	record->result = NOT_BRINKMATE;
-	record->conf.threatmate_node = max_threshold;
-	record->conf.checkmate_node = max_threshold;
-      }
     }
   }
-  record->conf.depth = std::max(record->conf.depth, depth_left);
   record->conf.checkmate_node = std::max(record->conf.checkmate_node,
 					 root_conf.checkmate_node);
   record->conf.defense_checkmove_count
@@ -251,6 +270,7 @@ Searcher::attack()
     return NOT_BRINKMATE;
   BrinkmateRecord *record = table.allocate(state.state().getHash());
   assert(record);
+  record->visit_count++;
   if (record->is_visited)
     return LOOP_DETECTION;
   if (provedByRecord(*record))
@@ -276,6 +296,20 @@ Searcher::attack()
 void osl::brinkmate::
 Searcher::setUpDefense(BrinkmateRecord *record)
 {
+  const int depth_left = depthLeft();
+  if ((record->conf.threatmate_node < root_conf.threatmate_node)
+      || (record->conf.checkmate_node < root_conf.checkmate_node)
+      || (record->conf.defense_checkmove_count 
+	  < root_conf.defense_checkmove_count)
+      || (record->conf.defense_checkmate_node 
+	  < root_conf.defense_checkmate_node))
+  {
+    record->conf.depth = depth_left; // may need to decrease
+  }
+  else
+  {
+    record->conf.depth = std::max(record->conf.depth, depth_left);
+  }
   if (record->moves.empty())
   {
     MoveVector all_moves;
@@ -290,7 +324,6 @@ Searcher::setUpDefense(BrinkmateRecord *record)
     std::sort(record->moves.begin(), record->moves.end(), 
 	      move_order::CaptureEstimation(state.state()));
   }
-  record->conf.depth = std::max(record->conf.depth, depthLeft());
   record->conf.threatmate_node = std::max(record->conf.threatmate_node,
 					 root_conf.threatmate_node);
   record->conf.checkmate_node = std::max(record->conf.checkmate_node,
@@ -332,6 +365,7 @@ Searcher::defense(BrinkmateRecord *record, Move todo)
   {
     if (verbose >= report_do_undo)
       std::cerr << "defend\n";
+    record->best_move = todo;
     return true;
   }
   return false;
@@ -361,6 +395,8 @@ Searcher::defense()
   }
   
   BrinkmateRecord *record = table.allocate(state.state().getHash());
+  assert(record);
+  record->visit_count++;
   if (record->is_visited)
     return LOOP_DETECTION;
   if (provedByRecord(*record))
@@ -387,9 +423,6 @@ Searcher::defense()
   {
     if (verbose >= report_do_undo)
       std::cerr << "attack_back\n";
-    record->conf.depth = max_threshold;
-    record->conf.threatmate_node = max_threshold;
-    record->conf.checkmate_node = max_threshold;
     record->result = INVERSE_CHECKMATE;
     return record->result;
   }
@@ -420,6 +453,8 @@ bool osl::brinkmate::
 Searcher::disprovedByRecord(const BrinkmateRecord& record) const
 {
   if (record.result == INVERSE_CHECKMATE)
+    return true;
+  if (record.result == LOOP_DETECTION)
     return true;
   if (record.result != NOT_BRINKMATE)
     return false;
@@ -472,7 +507,8 @@ Searcher::showTree(const HashKey& key, int depth) const
     return;
   if (depth >= root_conf.depth)
     return;
-  std::cerr << record->result << "\n";
+  std::cerr << record->result << " t " << record->conf.threatmate_node 
+	    << " v " << record->visit_count << "\n";
   if (record->best_move.isNormal())
   {
     std::cerr << std::string(depth,'*') 

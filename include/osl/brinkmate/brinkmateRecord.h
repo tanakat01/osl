@@ -53,10 +53,10 @@ namespace osl
       Configuration conf;
       Move best_move;
       BrinkmateResult result;
-
+      int visit_count;
       bool is_visited;
 
-      BrinkmateRecord() : result(UNKNOWN), is_visited(false)
+      BrinkmateRecord() : result(UNKNOWN), visit_count(0), is_visited(false)
       {
       }
     };
