@@ -27,22 +27,9 @@ namespace osl
     class NtesukiMoveList : public NtesukiMoveListBase
     {
     public:
-      NtesukiMoveList()
-      {
-      }
-
+      NtesukiMoveList();
       NtesukiMoveList(const NumEffectState& state,
-		      const osl::MoveVector& mv)
-      {
-	ntesuki_assert(empty());
-	for (size_t i = 0; i < mv.size(); ++i)
-	{
-	  NtesukiMove move(mv[i]);
-	  if (move_classifier::PlayerMoveAdaptor<move_classifier::Check>::isMember(state, mv[i]))
-	    move.setCheck();
-	  push_front(move);
-	}
-      }
+		      const osl::MoveVector& mv);
 
       /**
        * 重複をしないように手を追加するメソッド.
@@ -53,39 +40,9 @@ namespace osl
        * 勝敗に関係する flags や record 等の情報は保持しないので注意.
        * 通常の追加の場合には push_front を用いること.
        */
-      NtesukiMove& addMove(const NtesukiMove& move)
-      {
-	ntesuki_assert(!move.isAttackBack());
-	for (iterator it = begin(); it != end(); it++)
-	{
-	  if(it->getMove() == move.getMove())
-	  {
-	    return *it;
-	  }
-	}
-
-	push_front(NtesukiMove(move.getMove()));
-	if (move.isCheck())
-	  front().setCheck();
-	return front();
-      }
-
-      NtesukiMove& addAttackBack(PdNtesukiRecord *record)
-      {
-	for (iterator it = begin(); it != end(); it++)
-	{
-	  if(it->isAttackBack())
-	  {
-	    return *it;
-	  }
-	}
-
-	push_front(NtesukiMove::ATTACK_BACK());
-	front().setRecord(record);
-	return front();
-      }
+      NtesukiMove& addMove(const NtesukiMove& move);
+      NtesukiMove& addAttackBack(PdNtesukiRecord *record);
     };
-
     std::ostream& operator<<(std::ostream&, const NtesukiMoveList&);
   } // namespace ntesukimate
 } // namespace osl
