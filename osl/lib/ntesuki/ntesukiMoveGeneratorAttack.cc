@@ -215,7 +215,7 @@ namespace osl
       
       const Position opKingPosition =
 	state.getKingPosition (alt(state.getTurn ()));
-      
+
       for (unsigned int i=0; i<all_moves.size(); ++i)
       {
 	const Move m = all_moves[i];
@@ -227,7 +227,7 @@ namespace osl
 	 *  - ¼è¤ë¼ê
 	 */
 	const Position from = m.from();
-      
+
 	if (Neighboring25Direct::hasEffect(state, m.ptypeO(), m.to(),
 					   opKingPosition))
 	{

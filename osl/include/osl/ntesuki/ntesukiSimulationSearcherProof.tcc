@@ -235,6 +235,12 @@ attackForProof(PdNtesukiRecord* record,
 							   distance + 1);
     TRY_DFPN;
     ApplyMoveWithPath<P>::doUndoMove(state, path, best_move->getMove(), helper);
+    if (record->getValue<attacker>(pass_left).isFinal())
+    {
+      result = record->getValue<attacker>(pass_left);
+      RETURN;
+    }
+
     CATCH_DFPN;
   }
 
@@ -242,6 +248,7 @@ attackForProof(PdNtesukiRecord* record,
       result.isPawnDropFoul(best_move->getMove()))
   {
     result = ProofDisproof::PawnCheckmate();
+    RETURN;
   }
   else if (result.isCheckmateSuccess())
   {
@@ -250,11 +257,10 @@ attackForProof(PdNtesukiRecord* record,
     move.setRecord(record_child);
     move.setCheckmateSuccess<attacker>(pass_left);
     record->setResult<attacker>(pass_left, result, &move, NULL, true);
+    RETURN;
   }
-  else
-  {
-    ntesuki_assert(result.isCheckmateFail());
-  }
+
+  ntesuki_assert(result.isCheckmateFail());
   RETURN;
 }
 
@@ -388,6 +394,11 @@ defenseForProof(PdNtesukiRecord* record,
 	TRY_DFPN;
 	ApplyMoveWithPath<P>::doUndoMove(state, path, move.getMove(), helper);
 	CATCH_DFPN;
+	if (record->getValue<attacker>(pass_left).isFinal())
+	{
+	  result = record->getValue<attacker>(pass_left);
+	  RETURN;
+	}
       }
 
       if (result.isCheckmateFail())
@@ -416,6 +427,11 @@ defenseForProof(PdNtesukiRecord* record,
 	TRY_DFPN;
 	ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path, move.getMove(), helper);
 	CATCH_DFPN;
+	if (record->getValue<attacker>(pass_left).isFinal())
+	{
+	  result = record->getValue<attacker>(pass_left);
+	  RETURN;
+	}
       }
       
       if (result.isCheckmateFail())

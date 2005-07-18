@@ -218,10 +218,16 @@ namespace osl
       PdNtesukiRecord *findWithMove(PdNtesukiRecord *record,
 				    NtesukiMove& move)
       {
-	if (!move.getRecord())
-	  move.setRecord(table->find(record->key.newHashWithMove(move.getMove())));
-	return move.getRecord();
+	PdNtesukiRecord* ret = move.getRecord();
+	if (ret)  return ret;//もし move に登録されているのならそのまま返す
+
+	/* テーブルを調べ，あったら move に登録しておく
+	 */
+	ret = table->find(record->key.newHashWithMove(move.getMove()));
+	if (ret) move.setRecord(ret);
+	return ret;
       }
+
       unsigned int size() const
       {
 	return table->numEntry;//not size()

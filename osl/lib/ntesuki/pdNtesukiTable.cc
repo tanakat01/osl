@@ -448,15 +448,17 @@ isConsistent(const PdNtesukiRecord* record,
     if (record->getBestMoveSlow(player, i))
     {
       const NtesukiMove *best_move = record->getBestMoveSlow(player, i);
-      if (best_move->isAttackBack())
+      if(best_move->isImmediateCheckmate())
+      {
+      }
+      else if (best_move->isAttackBack())
       {
 	const PdNtesukiRecord* dominance = record->getDominatorSlow(player, i);
 	const NtesukiMove *best_move_with_dominance = NULL;
 	while (dominance)
 	{
 	  best_move_with_dominance = dominance->getBestMoveSlow(player, i);
-	  dominance = dominance->getDominatorSlow(player, i);
-	  std::cerr << dominance << "\n";
+	  dominance = dominance->getDominatorSlow(player, i);	
 	}
 	const PdNtesukiRecord* record_child = best_move_with_dominance ?
 	  best_move_with_dominance->getRecord() : record;
@@ -471,9 +473,6 @@ isConsistent(const PdNtesukiRecord* record,
 		    << record << "\n";
 	  return false;
 	}
-      }
-      else if(best_move->isImmediateCheckmate())
-      {
       }
       else
       {
@@ -513,7 +512,10 @@ isConsistent(const PdNtesukiRecord* record,
     if (record->getBestMoveSlow(opponent, i))
     {
       const NtesukiMove *best_move = record->getBestMoveSlow(opponent, i);
-      if (best_move->isAttackBack())
+      if(best_move->isImmediateCheckmate())
+      {
+      }
+      else if (best_move->isAttackBack())
       {
 	const PdNtesukiRecord* dominance = record->getDominatorSlow(opponent, i);
 	const NtesukiMove *best_move_with_dominance = NULL;
@@ -535,9 +537,6 @@ isConsistent(const PdNtesukiRecord* record,
 		    << record << "\n";
 	  return false;
 	}
-      }
-      else if(best_move->isImmediateCheckmate())
-      {
       }
       else//best_move is normal
       {
@@ -603,6 +602,7 @@ isConsistent(const PdNtesukiRecord* record,
     for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
     {
       if (!under_attack && 0 == i) continue;
+#if 0
       if (record->getValue<attacker>(i).isCheckmateFail())
       {
 	if (!is_fail)
@@ -613,6 +613,7 @@ isConsistent(const PdNtesukiRecord* record,
 	  return false;
 	}
       }
+#endif
       else
       {
 	is_fail = false;
