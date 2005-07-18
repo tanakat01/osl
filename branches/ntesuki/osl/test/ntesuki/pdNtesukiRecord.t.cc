@@ -12,6 +12,9 @@ class PdNtesukiRecordTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE(PdNtesukiRecordTest);
   CPPUNIT_TEST(testGenerate);
   CPPUNIT_TEST(testModify);
+  CPPUNIT_TEST(testDominanceSetBlack);
+  CPPUNIT_TEST(testDominanceSetWhite);
+  CPPUNIT_TEST(testConfluence);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testGenerate()
@@ -45,6 +48,142 @@ public:
 			 nrc.getValue<BLACK>(1));
   }
 
+    /* P has an extra pawn for BLACK compared to Q
+     *
+     *  Before: both P and Q is unknown
+     *  - L_B^0(P) is success -> nothing
+     *  - L_B^0(P) is fail    -> L_B^0(Q) is fail
+     *  - L_W^0(P) is success -> L_W^0(Q) is success
+     *  - L_W^0(P) is fail    -> nothing
+     *  - L_B^1(P) is success -> nothing
+     *  - L_B^1(P) is fail    -> L_B^1(Q) is fail
+     *  - L_W^1(P) is success -> L_W^1(Q) is success
+     *  - L_W^1(P) is fail    -> nothing
+     *
+     *  - L_B^0(Q) is success -> L_B^0(P) is success
+     *  - L_B^0(Q) is fail    -> nothing
+     *  - L_W^0(Q) is success -> nothing
+     *  - L_W^0(Q) is fail    -> L_W^0(P) is fail
+     *  - L_B^1(Q) is success -> L_B^1(P) is success
+     *  - L_B^1(Q) is fail    -> nothing
+     *  - L_W^1(Q) is success -> nothing
+     *  - L_W^1(Q) is fail    -> L_W^1(P) is fail
+     */
+
+#define SUCC ProofDisproof::Checkmate()
+#define FAIL ProofDisproof::NoCheckmate()
+#define AB ProofDisproof::AttackBack()
+#define NONE ProofDisproof()
+
+  //for experiments with black
+#define TEST_DOMINANCE_BEFORE(I,PL,PV,BV, WV) \
+    {\
+      RecordList list;\
+      PdNtesukiRecord best_record(0, HashKey(), &list);\
+      NtesukiMove best_move;\
+      best_move.setRecord(&best_record);\
+\
+      list.push_front(PdNtesukiRecord(0, key_P, &list));\
+      PdNtesukiRecord& record_P = list.front();\
+      record_P.setResult<PL>(I, PV, &best_move, NULL, false);\
+\
+      list.push_front(PdNtesukiRecord(0, key_Q, &list));\
+      PdNtesukiRecord& record_Q = list.front();\
+\
+      CPPUNIT_ASSERT_EQUAL(BV, record_Q.getValue<BLACK>(I));\
+      CPPUNIT_ASSERT_EQUAL(WV, record_Q.getValue<WHITE>(I));\
+    }\
+
+#define TEST_DOMINANCE_AFTER(I,PL,PV,BV,WV) \
+    {\
+      RecordList list;\
+      PdNtesukiRecord best_record(0, HashKey(), &list);\
+      NtesukiMove best_move;\
+      best_move.setRecord(&best_record);\
+\
+      list.push_front(PdNtesukiRecord(0, key_P, &list));\
+      PdNtesukiRecord& record_P = list.front();\
+      list.push_front(PdNtesukiRecord(0, key_Q, &list));\
+      PdNtesukiRecord& record_Q = list.front();\
+      record_P.setResult<PL>(I, PV, &best_move, NULL, false);\
+\
+      CPPUNIT_ASSERT_EQUAL(BV, record_Q.getValue<BLACK>(I));\
+      CPPUNIT_ASSERT_EQUAL(WV, record_Q.getValue<WHITE>(I));\
+    }\
+
+    
+  void testDominanceSetBlack()
+  {
+    HashKey key_P, key_Q;
+    hash::Hash_Gen_Table.addHashKey(key_P,Position::STAND(),newPtypeO(BLACK,PAWN));
+    //this(key_Q) is better for WHITE than it(key_P)
+
+    //  - L_B^0(P) is success -> nothing
+    TEST_DOMINANCE_BEFORE(0, BLACK, SUCC, NONE, NONE);
+    TEST_DOMINANCE_AFTER(0, BLACK, SUCC, NONE, NONE);
+    //  - L_B^0(P) is fail    -> L_B^0(Q) is fail
+    TEST_DOMINANCE_BEFORE(0, BLACK, FAIL, FAIL, NONE);
+    TEST_DOMINANCE_AFTER(0, BLACK, FAIL, FAIL, NONE);
+    //  - L_B^1(P) is success -> nothing
+    TEST_DOMINANCE_BEFORE(1, BLACK, SUCC, NONE, NONE);
+    TEST_DOMINANCE_AFTER(1, BLACK, SUCC, NONE, NONE);
+    //  - L_B^1(P) is fail    -> L_B^1(Q) is fail
+    TEST_DOMINANCE_BEFORE(1, BLACK, FAIL, FAIL, NONE);
+    TEST_DOMINANCE_AFTER(1, BLACK, FAIL, FAIL, NONE);
+    //  - L_W^0(P) is success -> L_W^0(Q) is success
+    TEST_DOMINANCE_BEFORE(0, WHITE, SUCC, AB, SUCC);
+    TEST_DOMINANCE_AFTER(0, WHITE, SUCC, AB, SUCC);
+    //  - L_W^0(P) is fail    -> nothing
+    TEST_DOMINANCE_BEFORE(0, WHITE, FAIL, NONE, NONE);
+    TEST_DOMINANCE_AFTER(0, WHITE, FAIL, NONE, NONE);
+    //  - L_W^1(P) is success -> L_W^1(Q) is success
+    TEST_DOMINANCE_BEFORE(1, WHITE, SUCC, AB, SUCC);
+    TEST_DOMINANCE_AFTER(1, WHITE, SUCC, AB, SUCC);
+    //  - L_W^1(P) is fail    -> nothing
+    TEST_DOMINANCE_BEFORE(1, WHITE, FAIL, NONE, NONE);
+    TEST_DOMINANCE_AFTER(1, WHITE, FAIL, NONE, NONE);
+  }
+  void testDominanceSetWhite()
+  {
+    HashKey key_P, key_Q;
+    hash::Hash_Gen_Table.addHashKey(key_Q,Position::STAND(),newPtypeO(BLACK,PAWN));
+    //this(key_Q) is better for BLACK than it(key_P)
+
+    //  - L_B^0(Q) is success -> L_B^0(P) is success
+    TEST_DOMINANCE_BEFORE(0, BLACK, SUCC, SUCC, AB);
+    TEST_DOMINANCE_AFTER(0, BLACK, SUCC, SUCC, AB);
+    //  - L_B^0(Q) is fail    -> nothing
+    TEST_DOMINANCE_BEFORE(0, BLACK, FAIL, NONE, NONE);
+    TEST_DOMINANCE_AFTER(0, BLACK, FAIL, NONE, NONE);
+    //  - L_B^1(Q) is success -> L_B^1(P) is success
+    TEST_DOMINANCE_BEFORE(1, BLACK, SUCC, SUCC, AB);
+    TEST_DOMINANCE_AFTER(1, BLACK, SUCC, SUCC, AB);
+    //  - L_B^1(Q) is fail    -> nothing
+    TEST_DOMINANCE_BEFORE(1, BLACK, FAIL, NONE, NONE);
+    TEST_DOMINANCE_AFTER(1, BLACK, FAIL, NONE, NONE);
+    //  - L_W^0(Q) is success -> nothing
+    TEST_DOMINANCE_BEFORE(0, WHITE, SUCC, NONE, NONE);
+    TEST_DOMINANCE_AFTER(0, WHITE, SUCC, NONE, NONE);
+    //  - L_W^0(Q) is fail    -> L_W^0(P) is fail
+    TEST_DOMINANCE_BEFORE(0, WHITE, FAIL, NONE, FAIL);
+    TEST_DOMINANCE_AFTER(0, WHITE, FAIL, NONE, FAIL);
+    //  - L_W^1(Q) is success -> nothing
+    TEST_DOMINANCE_BEFORE(1, WHITE, SUCC, NONE, NONE);
+    TEST_DOMINANCE_AFTER(1, WHITE, SUCC, NONE, NONE);
+    //  - L_W^1(Q) is fail    -> L_W^1(P) is fail
+    TEST_DOMINANCE_BEFORE(1, WHITE, FAIL, NONE, FAIL);
+    TEST_DOMINANCE_AFTER(1, WHITE, FAIL, NONE, FAIL);
+  }
+
+#undef SUCC
+#undef FAIL
+#undef AB
+#undef NONE
+
+#undef TEST_DOMINANCE
+  void testConfluence()
+  {
+  }
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PdNtesukiRecordTest);
