@@ -12,6 +12,8 @@
 #include "osl/pathEncoding.h"
 #include <iostream>
 
+#define USE_DOMINANCE
+
 namespace osl
 {
   namespace ntesuki
@@ -47,48 +49,12 @@ namespace osl
 	void incAttackBackFail() { val += (1 << 16); ntesuki_assert(val < 0xffff); }
       };
 
-      /* ----------------------------------------------------------------------
-       * Visit Lock 関係開始
-       * ----------------------------------------------------------------------
-       */
-      class VisitLock
-      {
-	PdNtesukiRecord* record;
-      public:
-	VisitLock(PdNtesukiRecord* record)
-	  : record(record)
-	{
-	  ntesuki_assert(!record->isVisited());
-	  record->setVisited();
-	}
-	~VisitLock()
-	{
-	  ntesuki_assert(record->isVisited());
-	  record->resetVisited();
-	}
-      };
 
-      class UnVisitLock
-      {
-	PdNtesukiRecord* record;
-      public:
-	UnVisitLock(PdNtesukiRecord* record)
-	  : record(record)
-	{
-	  ntesuki_assert(record->isVisited());
-	  record->resetVisited();
-	}
-	~UnVisitLock()
-	{
-	  ntesuki_assert(!record->isVisited());
-	  record->setVisited();
-	}
-      };
-
-      /* ----------------------------------------------------------------------
-       * Visit Lock 関係終
-       * ----------------------------------------------------------------------
+      /* Visit Lock
        */
+      class VisitLock;
+      class UnVisitLock;
+
     private:
       typedef CArray<PdNtesukiResult, SIZE> values_t;
       typedef CArray<NtesukiMove *, SIZE> moves_t;
@@ -152,9 +118,20 @@ namespace osl
 	  return dominator_white;
       }
 
+      template <Player P> void
+      setFinal(int i,
+	       const PdNtesukiResult& r,
+	       NtesukiMove *m,
+	       const PdNtesukiRecord* d);
+
       void lookup_same_board_list();
+
       template <Player P>
-      void propagate_same_board_list(int pass_left);
+      void propagate_proof(int pass_left);
+
+      template <Player P>
+      void propagate_disproof(int pass_left);
+
       template <Player P>
       bool isBetterFor(PdNtesukiRecord* record);
     public:
@@ -163,6 +140,7 @@ namespace osl
       HashKey key;
       RecordList *same_board_list;
       Age age;
+      int ref_count;
 
       /**
        * コンストラクタ.
@@ -332,11 +310,12 @@ namespace osl
       /**
        * 最初に訪ずれたとき，手生成等を行う
        */
-      template <Player P>
+      template <osl::Player P>
       bool needMoveGeneration() const
       {
 	return moves<P>().empty();
       }
+
 
       template <osl::Player P> void
       setUpAttackNode(const NumEffectState& state,
@@ -349,9 +328,48 @@ namespace osl
 		       NtesukiDefenseMoveGenerator *gdm,
 		       bool under_attack,
 		       const Position& last_to);
+
+      bool operator==(const PdNtesukiRecord& record)
+      {
+	return key == record.key;
+      }
+      
     };
     std::ostream& operator<<(std::ostream&, const osl::ntesuki::PdNtesukiRecord&);
 
+    class PdNtesukiRecord::VisitLock
+    {
+      PdNtesukiRecord* record;
+    public:
+      VisitLock(PdNtesukiRecord* record)
+	: record(record)
+      {
+	ntesuki_assert(!record->isVisited());
+	record->setVisited();
+      }
+      ~VisitLock()
+      {
+	ntesuki_assert(record->isVisited());
+	record->resetVisited();
+      }
+    };
+
+    class PdNtesukiRecord::UnVisitLock
+    {
+      PdNtesukiRecord* record;
+    public:
+      UnVisitLock(PdNtesukiRecord* record)
+	: record(record)
+      {
+	ntesuki_assert(record->isVisited());
+	record->resetVisited();
+      }
+      ~UnVisitLock()
+      {
+	ntesuki_assert(!record->isVisited());
+	record->setVisited();
+      }
+    };
     /**
      * PdNtesukiRecord のリスト.
      * - PdNtesukiTable で同じ局面を持つ
