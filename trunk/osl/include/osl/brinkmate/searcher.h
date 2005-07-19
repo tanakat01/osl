@@ -3,6 +3,7 @@
 
 #include "osl/brinkmate/brinkmateTable.h"
 #include "osl/brinkmate/brinkmateState.h"
+#include "osl/brinkmate/threatmatePool.h"
 
 namespace osl
 {
@@ -23,6 +24,7 @@ namespace osl
       Configuration root_conf;
       int count;
       int verbose;
+      ThreatmatePool pool;
     public:
       Searcher(Player attack, size_t capacity, int verbose);
       ~Searcher();

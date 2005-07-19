@@ -37,7 +37,7 @@ Searcher::search(HashEffectState& state, int depth)
   int d = 0;
   int r = 100;
   BrinkmateResult last_result = UNKNOWN;
-  bool validation = false;
+  int solution_depth = -1;
   try
   {
     while (true)
@@ -47,29 +47,46 @@ Searcher::search(HashEffectState& state, int depth)
 		  << ", checkmate  " << c
 		  << ", defense check  " << d
 		  << ", checkmate-1 " << r << "\n";
-      for (int i=1; i<=depth; i+=2)
+      for (int i=1; i<=depth; i++)
       {
 	if (verbose)
 	  std::cerr << "depth " << i 
 		    << ", count " << count 
 		    << ", table " << table.size() << "\n";
 	last_result = search(state, i, t, c, d, r);
-	if (isAttackSuccess(last_result) != validation)
+	if (solution_depth <= i)
 	{
-	  if (verbose)
+	  showBestMoves();
+	  if (isAttackSuccess(last_result))
 	  {
-	    std::cerr << (isAttackSuccess(last_result) ? "success!": "failure!" )
-		      << " count " << count 
-		      << " / " << table.size()
-		      << ", result " << last_result << "\n";
-	    showBestMoves();
+	    solution_depth = i;
+	    if (verbose)
+	    {
+	      std::cerr << "success!" << " count " << count 
+			<< " / " << table.size()
+			<< ", result " << last_result << "\n";
+	    }
+	    break;
 	  }
-	  break;
+	  else
+	  {
+	    if (solution_depth >= 0)
+	    {
+	      solution_depth = -1;
+	      if (verbose)
+	      {
+		std::cerr << "escape found!" << " count " << count 
+			  << " / " << table.size()
+			  << ", result " << last_result << "\n";
+	      }
+	      // not break to go deeper
+	    }
+	  }
 	}
       }
       if (isAttackSuccess(last_result))
       {
-	validation = true;
+	assert(solution_depth >= 0);
 	r*=2;
 	d+=1;
 	if (r > max_threshold)
@@ -77,7 +94,7 @@ Searcher::search(HashEffectState& state, int depth)
       }
       else
       {
-	validation = false;
+	assert(solution_depth < 0);
 	t*=2;
 	c*=2;
 	if (t > max_threshold)
@@ -150,6 +167,8 @@ Searcher::setUpAttack(BrinkmateRecord *record)
 	  < root_conf.defense_checkmate_node))
   {
     record->conf.depth = depth_left; // may need to decrease
+    if (! record->moves.empty())
+      record->result = WORST_ATTACK; // more accurate?
   }
   else
   {
@@ -171,20 +190,15 @@ Searcher::setUpAttack(BrinkmateRecord *record)
 
     const Position raw_king
       = state.state().getKingPosition(alt(state.turn()));
+    const ThreatmatePool::vector_t& candidates = pool.find(raw_king);
+
     const Position king = Centering3x3::adjustCenter(raw_king);
     for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
     {
       if (std::find(record->moves.begin(), record->moves.end(), *p) 
 	  != record->moves.end())
 	continue;
-      if ((state.depth() > 0) && (! in_check)
-	  && (! Neighboring8::isNeighboring8(p->to(), king))
-	  && (! Neighboring8Direct::hasEffect
-	      (state.state(), p->ptypeO(), p->to(), king))
-	  && ((p->capturePtype() == PTYPE_EMPTY)
-	      || (unpromote(p->capturePtype()) == PAWN)))
-	continue;
-      
+
       using namespace osl::move_classifier;
       if (PlayerMoveAdaptor<Check>::isMember(state.state(), *p))
       {
@@ -193,15 +207,31 @@ Searcher::setUpAttack(BrinkmateRecord *record)
 	continue;
       }
 
+      if ((state.depth() > 0) && (! in_check)
+	  && (std::find(candidates.begin(), candidates.end(), *p)
+	      == candidates.end()) // consider threatmate move in other node
+	  && (state.lastMove().to() != p->to())	// allow takeback
+	  && (! Neighboring8::isNeighboring8(p->to(), king))
+	  && (! Neighboring8Direct::hasEffect
+	      (state.state(), p->ptypeO(), p->to(), king))
+	  && ((p->capturePtype() == PTYPE_EMPTY)
+	      || (unpromote(p->capturePtype()) == PAWN)))
+	continue;
+      
       // threat
       state.push(*p, false);
 
       const ProofDisproof threatmate
 	= state.testThreatmateState(root_conf.threatmate_node);
       if (threatmate.isCheckmateSuccess())
+      {
 	record->moves.push_back(*p);
+	pool.add(*p, raw_king);
+      }
       else if (threatmate.isUnknown())
+      {
 	record->result = NOT_BRINKMATE;
+      }
 
       state.pop();
     }
@@ -233,7 +263,11 @@ Searcher::attack(BrinkmateRecord *record, Move todo)
     std::cerr << std::string(state.depth(),'+') << todo << "\n";
 
   record->is_visited = true;
-  state.push(todo, false);
+  const bool take_back 
+    = state.lastMove().isNormal() && (state.lastMove().to() == todo.to()) 
+    && (! state.state().hasEffectBy(alt(todo.player()), todo.to()));
+  const bool in_check = EffectUtil::isKingInCheck(state.turn(), state.state());
+  state.push(todo, take_back || in_check);
   const BrinkmateResult result = defense();
   state.pop();
   record->is_visited = false;
@@ -305,6 +339,8 @@ Searcher::setUpDefense(BrinkmateRecord *record)
 	  < root_conf.defense_checkmate_node))
   {
     record->conf.depth = depth_left; // may need to decrease
+    if (! record->moves.empty())
+      record->result = WORST_DEFENSE;
   }
   else
   {
@@ -342,8 +378,16 @@ bool osl::brinkmate::
 Searcher::defense(BrinkmateRecord *record, Move todo)
 {
   using namespace move_classifier;
-  const bool is_check = PlayerMoveAdaptor<Check>::isMember(state.state(), todo);
-  if (is_check && 
+  const bool is_check
+    = PlayerMoveAdaptor<Check>::isMember(state.state(), todo);
+  const Piece last_piece = state.state().getPieceOnBoard(state.lastMove().to());
+  const Player defender = todo.player();
+  const bool is_sacrifice = 
+    (! state.state().hasEffectBy(defender, todo.to()))
+    && state.state().hasEffectBy(alt(defender), todo.to());
+
+  const bool is_check_or_similar = is_check || is_sacrifice;
+  if (is_check_or_similar && 
       (root_conf.defense_checkmove_count <= state.defenseCheckCount()))
   {
     record->result = betterForDefense(record->result, BRINKMATE);
@@ -353,7 +397,7 @@ Searcher::defense(BrinkmateRecord *record, Move todo)
   if (verbose >= report_do_undo)
     std::cerr << std::string(state.depth(),'+') << todo << "\n";
   record->is_visited = true;
-  state.push(todo, is_check);
+  state.push(todo, is_check_or_similar);
   const BrinkmateResult result = attack();
   state.pop();
   record->is_visited = false;
@@ -505,7 +549,7 @@ Searcher::showTree(const HashKey& key, int depth) const
   const BrinkmateRecord *record = table.find(key);
   if (! record)
     return;
-  if (depth >= root_conf.depth)
+  if (depth >= root_conf.depth + root_conf.defense_checkmove_count)
     return;
   std::cerr << record->result << " t " << record->conf.threatmate_node 
 	    << " v " << record->visit_count << "\n";
