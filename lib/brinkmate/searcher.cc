@@ -111,7 +111,7 @@ Searcher::search(HashEffectState& state, int depth)
   {
     std::cerr << "bad alloc in brinkmate\n";
   }
-  if (! isAttackSuccess(last_result))
+  if (solution_depth < 0)
     return Move::INVALID();
 
   const BrinkmateRecord *record = table.find(state.getHash());
