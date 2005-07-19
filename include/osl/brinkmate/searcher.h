@@ -22,13 +22,15 @@ namespace osl
       BrinkmateState state;
       BrinkmateState::checkmate_t checkmator;
       Configuration root_conf;
-      int count;
-      int verbose;
       ThreatmatePool pool;
+      volatile int *stop_flag;
+      int count;
+      int max_depth;
+      int verbose;
     public:
       Searcher(Player attack, size_t capacity, int verbose);
       ~Searcher();
-      
+
       /** iterative deepening, widening 
        * @return move to brinkmate if exists, Move::INVALID() otherwise.
        */
@@ -41,12 +43,21 @@ namespace osl
       BrinkmateResult attack();
       BrinkmateResult defense();
 
+      void setStopFlag(volatile int *flag)
+      {
+	stop_flag = flag;
+      }
+
       int depthLeft() const { return root_conf.depth - state.effectiveDepth(); }
       bool provedByRecord(const BrinkmateRecord&) const;
       bool disprovedByRecord(const BrinkmateRecord&) const;
       void showBestMoves() const;
       void showTree(const HashKey&, int depth=1) const;
       int getCount() const { return count; }
+
+      static bool threatmateCandidate(const BrinkmateState&, Move);
+      static bool threatmateCandidate(const BrinkmateState&, Move,
+				      Position centered_king);
     private:
       /** @return cut д╟днды */
       bool attack(BrinkmateRecord *, Move);

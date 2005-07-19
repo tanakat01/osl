@@ -7,6 +7,7 @@
 #include "osl/effect_util/neighboring8Direct.h"
 #include "osl/container/moveVector.h"
 #include "osl/record/csa.h"
+#include "osl/misc/alarm.h"
 #include "osl/centering3x3.h"
 #include "osl/neighboring8.h"
 #include <iostream>
@@ -19,7 +20,8 @@ osl::brinkmate::
 Searcher::Searcher(Player attack, size_t capacity, int verbose)
   : table(attack, capacity), 
     checkmator(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT*64),
-    count(0), verbose(verbose)
+    stop_flag(0),
+    count(0), max_depth(0), verbose(verbose)
 {
   state.init(checkmator);
 }
@@ -32,6 +34,7 @@ Searcher::~Searcher()
 const osl::Move osl::brinkmate::
 Searcher::search(HashEffectState& state, int depth)
 {
+  max_depth = depth;
   int t = 100;
   int c = 200;
   int d = 0;
@@ -153,6 +156,33 @@ Searcher::search(HashEffectState& state,
   return result;
 }
 
+bool osl::brinkmate::
+Searcher::threatmateCandidate(const BrinkmateState& state, Move move,
+			      Position king)
+{
+  const Move last_move = state.lastMove();
+  if (last_move.to() != move.to())	// allow takeback
+    return true;
+  if (Neighboring8::isNeighboring8(move.to(), king))
+    return true;
+  if (Neighboring8Direct::hasEffect
+      (state.state(), move.ptypeO(), move.to(), king))
+    return true;
+  if (last_move.isNormal()
+      && Ptype_Table.hasLongMove(last_move.ptype()))
+  {
+    const Piece last_piece = state.state().getPieceOnBoard(last_move.to());
+    if (state.state().hasEffectByPiece(last_piece, move.to()))
+      return true;
+  }
+  
+  // last entry
+  if ((move.capturePtype() == PTYPE_EMPTY)
+      || (unpromote(move.capturePtype()) == PAWN))
+    return false;
+  return true;
+}
+
 void osl::brinkmate::
 Searcher::setUpAttack(BrinkmateRecord *record)
 {
@@ -210,12 +240,7 @@ Searcher::setUpAttack(BrinkmateRecord *record)
       if ((state.depth() > 0) && (! in_check)
 	  && (std::find(candidates.begin(), candidates.end(), *p)
 	      == candidates.end()) // consider threatmate move in other node
-	  && (state.lastMove().to() != p->to())	// allow takeback
-	  && (! Neighboring8::isNeighboring8(p->to(), king))
-	  && (! Neighboring8Direct::hasEffect
-	      (state.state(), p->ptypeO(), p->to(), king))
-	  && ((p->capturePtype() == PTYPE_EMPTY)
-	      || (unpromote(p->capturePtype()) == PAWN)))
+	  && (! threatmateCandidate(state, *p, king)))
 	continue;
       
       // threat
@@ -290,6 +315,9 @@ Searcher::attack()
 {
   ++count;
   assert(state.turn() == table.attacker);
+  if (stop_flag && (*stop_flag == Alarm::TIMEOUT))
+    throw TableFull();
+  
   if (state.isWinningState(root_conf.checkmate_node))
   {
     BrinkmateRecord *record = table.allocate(state.state().getHash());
@@ -549,10 +577,13 @@ Searcher::showTree(const HashKey& key, int depth) const
   const BrinkmateRecord *record = table.find(key);
   if (! record)
     return;
-  if (depth >= root_conf.depth + root_conf.defense_checkmove_count)
+  if (depth >= max_depth + root_conf.defense_checkmove_count)
     return;
   std::cerr << record->result << " t " << record->conf.threatmate_node 
-	    << " v " << record->visit_count << "\n";
+	    << " v " << record->visit_count 
+	    << " d " << record->conf.depth 
+	    << " b " << record::csa::show(record->best_move)
+	    << "\n";
   if (record->best_move.isNormal())
   {
     std::cerr << std::string(depth,'*') 
