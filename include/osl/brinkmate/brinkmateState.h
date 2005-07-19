@@ -41,10 +41,11 @@ namespace osl
       int depth() const { return path.getDepth(); }
       int defenseCheckCount() const { return defense_check.top(); }
       int effectiveDepth() const { 
-	return path.getDepth() - defenseCheckCount(); 
+	return path.getDepth() - defenseCheckCount();
       }
       const HashEffectState& state() const { return m_state; }
       Player turn() const { return m_state.getTurn(); }
+      const Move lastMove() const { return moves.lastMove(); }
     };
   } // namespace brinkmate
 } // namespace osl
