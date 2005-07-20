@@ -5,11 +5,13 @@
 #include "osl/move_order/captureEstimation.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/effect_util/neighboring8Direct.h"
+#include "osl/effect_util/additionalEffect.h"
 #include "osl/container/moveVector.h"
 #include "osl/record/csa.h"
 #include "osl/misc/alarm.h"
 #include "osl/centering3x3.h"
 #include "osl/neighboring8.h"
+#include "osl/boardTable.h"
 #include <iostream>
 #include <string>
 
@@ -160,20 +162,38 @@ bool osl::brinkmate::
 Searcher::threatmateCandidate(const BrinkmateState& state, Move move,
 			      Position king)
 {
+  const Position to = move.to();
   const Move last_move = state.lastMove();
-  if (last_move.to() != move.to())	// allow takeback
+  if (last_move.to() != to)	// allow takeback
     return true;
-  if (Neighboring8::isNeighboring8(move.to(), king))
+  if (Neighboring8::isNeighboring8(to, king))
     return true;
   if (Neighboring8Direct::hasEffect
-      (state.state(), move.ptypeO(), move.to(), king))
+      (state.state(), move.ptypeO(), to, king))
     return true;
   if (last_move.isNormal()
       && Ptype_Table.hasLongMove(last_move.ptype()))
   {
     const Piece last_piece = state.state().getPieceOnBoard(last_move.to());
-    if (state.state().hasEffectByPiece(last_piece, move.to()))
+    if (state.state().hasEffectByPiece(last_piece, to))
       return true;
+  }
+  // lance as additional effect
+  if ((move.ptype() == LANCE)
+      && (abs(king.x() - to.x()) <= 1)
+      && (move.isDrop() || (move.capturePtype() != PTYPE_EMPTY)))
+  {
+    const Offset front = Board_Table.getOffset(move.player(), U);
+    Position rook_position = to + front;
+    Piece rook;
+    while ((rook = state.state().getPieceAt(rook_position)) == Piece::EMPTY())
+      rook_position += front;
+    if (rook.isPiece() && (unpromote(rook.ptype())==ROOK)
+	&& (rook.owner() == move.player())
+	&& ((to.y() - king.y())*front.dy() > 0))
+    {
+      return true;
+    }
   }
   
   // last entry
@@ -410,9 +430,25 @@ Searcher::defense(BrinkmateRecord *record, Move todo)
     = PlayerMoveAdaptor<Check>::isMember(state.state(), todo);
   const Piece last_piece = state.state().getPieceOnBoard(state.lastMove().to());
   const Player defender = todo.player();
-  const bool is_sacrifice = 
-    (! state.state().hasEffectBy(defender, todo.to()))
-    && state.state().hasEffectBy(alt(defender), todo.to());
+  bool is_sacrifice = false;
+  {
+    const int d = state.state().countEffect(defender, todo.to())
+      + (todo.isDrop() ? 1 : 0);
+    const int a = state.state().countEffect(alt(defender), todo.to());
+    if (d <= 1)
+    {
+      if (a - d >= 0)
+	is_sacrifice = true;
+    }
+    else if ((d == 2) && todo.isDrop())
+    {
+      const Position king = state.state().getKingPosition(defender);
+      if (Neighboring8::isNeighboring8(king, todo.to())
+	  && (a + AdditionalEffect::count2(state.state(), todo.to(), 
+					   alt(defender)) >= 2))
+	is_sacrifice = true;
+    }
+  }
 
   const bool is_check_or_similar = is_check || is_sacrifice;
   if (is_check_or_similar && 
