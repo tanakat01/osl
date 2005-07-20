@@ -115,6 +115,7 @@ Searcher::search(HashEffectState& state, int depth)
   catch(std::bad_alloc&)
   {
     std::cerr << "bad alloc in brinkmate\n";
+    this->state.setEmergency();
   }
   if (solution_depth < 0)
     return Move::INVALID();
@@ -132,7 +133,11 @@ Searcher::search(HashEffectState& state,
   assert(this->state.depth() == 0);
   assert(this->state.defenseCheckCount() == 0);
 
-  this->state.init(state);
+  if (this->state.state() != state)
+  {
+    this->state.init(state);
+    killer_moves.clear();
+  }
   root_conf.depth = depth;
   root_conf.threatmate_node = tnode;
   root_conf.checkmate_node = cnode;
@@ -306,10 +311,11 @@ Searcher::attack(BrinkmateRecord *record, Move todo)
 {
   if (verbose >= report_do_undo)
     std::cerr << std::string(state.depth(),'+') << todo << "\n";
-
+  const Move last_move = state.lastMove();
+  
   record->is_visited = true;
   const bool take_back 
-    = state.lastMove().isNormal() && (state.lastMove().to() == todo.to()) 
+    = state.lastMove().isNormal() && (last_move.to() == todo.to()) 
     && (! state.state().hasEffectBy(alt(todo.player()), todo.to()));
   const bool in_check = EffectUtil::isKingInCheck(state.turn(), state.state());
   state.push(todo, take_back || in_check);
@@ -325,6 +331,8 @@ Searcher::attack(BrinkmateRecord *record, Move todo)
     if (verbose >= report_do_undo)
       std::cerr << "threat\n";
     record->best_move = todo;
+    if (last_move.isNormal())
+      killer_moves.setMove(last_move, todo);
     return true;
   }
   return false;
@@ -363,10 +371,26 @@ Searcher::attack()
 
   if (record->best_move.isNormal() && attack(record, record->best_move))
     return record->result;
+  MoveVector killers;
+#ifdef BRINKMATE_BIGRAM_KILLERS
+  killer_moves.getMove(state.state(), state.lastMove(), killers);
+  for (MoveVector::const_iterator p=killers.begin(); p!=killers.end(); ++p)
+  {
+    if ((*p != record->best_move)
+	&& (std::find(record->moves.begin(), record->moves.end(), *p)
+	    != record->moves.end()))
+    {
+      if (attack(record, *p))
+	return record->result;
+    }
+  }
+#endif
   for (BrinkmateRecord::vector_t::const_iterator p=record->moves.begin(); 
        p!=record->moves.end(); ++p)
   {
     if (record->best_move == *p)
+      continue;
+    if (killers.isMember(*p))
       continue;
     if (attack(record, *p))
       return record->result;
@@ -428,7 +452,8 @@ Searcher::defense(BrinkmateRecord *record, Move todo)
   using namespace move_classifier;
   const bool is_check
     = PlayerMoveAdaptor<Check>::isMember(state.state(), todo);
-  const Piece last_piece = state.state().getPieceOnBoard(state.lastMove().to());
+  const Move last_move = state.lastMove();
+  const Piece last_piece = state.state().getPieceOnBoard(last_move.to());
   const Player defender = todo.player();
   bool is_sacrifice = false;
   {
@@ -473,6 +498,8 @@ Searcher::defense(BrinkmateRecord *record, Move todo)
   {
     if (verbose >= report_do_undo)
       std::cerr << "defend\n";
+    if (last_move.isNormal())
+      killer_moves.setMove(last_move, todo);
     record->best_move = todo;
     return true;
   }
@@ -516,10 +543,26 @@ Searcher::defense()
 
   if (record->best_move.isNormal() && defense(record, record->best_move))
     return record->result;
+  MoveVector killers;
+#ifdef BRINKMATE_BIGRAM_KILLERS
+  killer_moves.getMove(state.state(), state.lastMove(), killers);
+  for (MoveVector::const_iterator p=killers.begin(); p!=killers.end(); ++p)
+  {
+    if ((*p != record->best_move)
+	&& (std::find(record->moves.begin(), record->moves.end(), *p)
+	    != record->moves.end()))
+    {
+      if (defense(record, *p))
+	return record->result;
+    }
+  }
+#endif
   for (BrinkmateRecord::vector_t::const_iterator p=record->moves.begin(); 
        p!=record->moves.end(); ++p)
   {
     if (record->best_move == *p)
+      continue;
+    if (killers.isMember(*p))
       continue;
     if (defense(record, *p))
       return record->result;
