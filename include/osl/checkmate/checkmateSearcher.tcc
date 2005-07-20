@@ -572,7 +572,8 @@ defense(unsigned int proof_limit, unsigned int disproof_limit,
   check_assert(record->isConsistent());
   for (;;)
   {
-    check_assert(! record->findLoop(path, table.getTwinTable()));
+    if (record->findLoop(path, table.getTwinTable()))
+      return;
     unsigned int child_best_disproof_number, child_second_best_disproof_number;
     unsigned int current_proof_number, child_best_proof_number;
     ProofDisproof bestResultInSolved;
