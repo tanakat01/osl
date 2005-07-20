@@ -15,6 +15,7 @@ namespace osl
   class DoUndoMoveStack
   {
     stack<DoUndoMoveLock*> move_stack;
+    int memory_emergency;
   public:
     DoUndoMoveStack();
     ~DoUndoMoveStack();
@@ -34,18 +35,23 @@ namespace osl
       while (! move_stack.empty())
 	pop();
     }
-
+    void setEmergency()
+    {
+      memory_emergency = true;
+    }
     bool empty() const { return move_stack.empty(); }
   };
 
   template <class State>
   DoUndoMoveStack<State>::DoUndoMoveStack()
+    : memory_emergency(false)
   {
   } 
   template <class State>
   DoUndoMoveStack<State>::~DoUndoMoveStack()
   {
-    clear();
+    if (! memory_emergency)
+      clear();
   } 
 
   } // namespace apply_move

@@ -37,6 +37,7 @@ namespace osl
       bool isEffectiveDefense(Move);
       bool isThreatmateState(int node);
       bool isWinningState(int node);
+      void setEmergency() { move_stack.setEmergency(); }
 
       int depth() const { return path.getDepth(); }
       int defenseCheckCount() const { return defense_check.top(); }
