@@ -4,6 +4,7 @@
 #include "osl/brinkmate/brinkmateTable.h"
 #include "osl/brinkmate/brinkmateState.h"
 #include "osl/brinkmate/threatmatePool.h"
+#include "osl/search/bigramKillerMove.h"
 
 namespace osl
 {
@@ -23,6 +24,7 @@ namespace osl
       BrinkmateState::checkmate_t checkmator;
       Configuration root_conf;
       ThreatmatePool pool;
+      search::BigramKillerMove killer_moves;
       volatile int *stop_flag;
       int count;
       int max_depth;
