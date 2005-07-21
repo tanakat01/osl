@@ -2,20 +2,20 @@
  */
 #ifndef _CHECKMATE_FIXED_DEPTH_SERCHER_H
 #define _CHECKMATE_FIXED_DEPTH_SERCHER_H
+#include "osl/checkmate/proofDisproof.h"
 #include "osl/move.h"
 #include "osl/state/numEffectState.h"
-#include "osl/checkmate/proofDisproof.h"
 
 namespace osl
 {
   namespace checkmate{
     /**
-     * $B?<$58GDj$G!$$=$N?<$5$^$G(B depth first search$B$GFI$`5M>-4}(B
-     * $B?<$5(B0$B$G5M$_>uBV$+$I$&$+(B($B96$a<j$N<jHV$N>l9g(B)$B!$2&<j$r$+$1$k<j$,$J$$$+$rH=Dj2DG=(B
-     * $B?<$5(B1$B$GDL>o$N0l<j5M$_$rH=Dj(B($B96$a<j$N<jHV$N>l9g(B)
-     * $B;H$&$N$O?<$5(B3$B0L$^$G(B?
-     * $B967bB&$N<+;&<j$O(Bmove generation$B$O$7$F$7$^$&(B(safeFilter$B$O$+$1$J$$!K!%0l<j@h$G%A%'%C%/(B
-     * NumEffectState$B@lMQ(B
+     * ¿¼¤µ¸ÇÄê¤Ç¡¤¤½¤Î¿¼¤µ¤Þ¤Ç depth first search¤ÇÆÉ¤àµÍ¾­´ý.
+     * ¿¼¤µ0¤ÇµÍ¤ß¾õÂÖ¤«¤É¤¦¤«(¹¶¤á¼ê¤Î¼êÈÖ¤Î¾ì¹ç)¡¤²¦¼ê¤ò¤«¤±¤ë¼ê¤¬¤Ê¤¤¤«¤òÈ½Äê²ÄÇ½
+     * ¿¼¤µ1¤ÇÄÌ¾ï¤Î°ì¼êµÍ¤ß¤òÈ½Äê(¹¶¤á¼ê¤Î¼êÈÖ¤Î¾ì¹ç)
+     * »È¤¦¤Î¤Ï¿¼¤µ3°Ì¤Þ¤Ç?
+     * ¹¶·âÂ¦¤Î¼«»¦¼ê¤Ïmove generation¤Ï¤·¤Æ¤·¤Þ¤¦(safeFilter¤Ï¤«¤±¤Ê¤¤¡Ë¡¥°ì¼êÀè¤Ç¥Á¥§¥Ã¥¯
+     * NumEffectStateÀìÍÑ
      */
     class FixedDepthSearcher
     {
@@ -40,18 +40,18 @@ namespace osl
 	count=c;
       }
       /**
-       * state$B$,(BP$B$+$i5M$`6ILL$+$rJV$9(B.
-       * state$B$N<jHV$O(BP$B$H0lCW$7$F$$$k$H$$$&A0Ds(B
+       * state¤¬P¤«¤éµÍ¤à¶ÉÌÌ¤«¤òÊÖ¤¹.
+       * state¤Î¼êÈÖ¤ÏP¤È°ìÃ×¤·¤Æ¤¤¤ë¤È¤¤¤¦Á°Äó
        */
       template <Player P>
       ProofDisproof hasCheckmateMove(int depth,Move& best_move);
       /**
-       * state$B$,(BP$B$K$h$C$F5M$s$G$$$k6ILL$+$rJV$9(B
-       * $B:#$N$H$3$mBG$AJb5M$a$K$OBP1~$7$F$$$J$$(B
-       * $B2&<j$,$+$+$C$F$$$J$$;~$K$O8F$P$J$$(B
-       * state$B$N<jHV$O(Balt(P)$B$H0lCW$7$F$$$k$H$$$&A0Ds(B
-       * state$B$O(BP$B$K$h$C$F2&<j$,$+$+$C$F$$$k$H$$$&A0Ds(B
-       * @param lastMove $BBG$AJb5M$a$NH=Dj$KI,MW(B
+       * state¤¬P¤Ë¤è¤Ã¤ÆµÍ¤ó¤Ç¤¤¤ë¶ÉÌÌ¤«¤òÊÖ¤¹
+       * º£¤Î¤È¤³¤íÂÇ¤ÁÊâµÍ¤á¤Ë¤ÏÂÐ±þ¤·¤Æ¤¤¤Ê¤¤
+       * ²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤Ê¤¤»þ¤Ë¤Ï¸Æ¤Ð¤Ê¤¤
+       * state¤Î¼êÈÖ¤Ïalt(P)¤È°ìÃ×¤·¤Æ¤¤¤ë¤È¤¤¤¦Á°Äó
+       * state¤ÏP¤Ë¤è¤Ã¤Æ²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤ë¤È¤¤¤¦Á°Äó
+       * @param lastMove ÂÇ¤ÁÊâµÍ¤á¤ÎÈ½Äê¤ËÉ¬Í×
        */
       template <Player P>
       ProofDisproof hasEscapeMove(Move lastMove,int depth);
