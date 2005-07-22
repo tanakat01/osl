@@ -21,11 +21,13 @@ class CheckmateFixedDepthSearcherTest : public CppUnit::TestFixture
   // ここに(テストのための)メソッドを列挙する．
   CPPUNIT_TEST(testZero);
   CPPUNIT_TEST(testOne);
+  CPPUNIT_TEST(testThree);
   CPPUNIT_TEST(testSuicide);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testZero();
   void testOne();
+  void testThree();
   void testSuicide();
 };
 
@@ -157,6 +159,51 @@ void CheckmateFixedDepthSearcherTest::testOne()
     ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(1, best_move);
     CPPUNIT_ASSERT_EQUAL(ProofDisproof::PawnCheckmate(),pdp);
   }
+}
+
+void CheckmateFixedDepthSearcherTest::testThree()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE+GI *  *  *  *  * -KY\n"
+			   "P2-OU-KE-GI * -KI *  *  *  * \n"
+			   "P3 * -FU+GI *  *  * +TO * -FU\n"
+			   "P4+FU * -FU-GI-HI *  *  *  * \n"
+			   "P5 *  *  *  *  *  * -KA *  * \n"
+			   "P6 *  * +FU+FU-FU *  *  *  * \n"
+			   "P7+KE+FU+KA+KI *  *  *  * +FU\n"
+			   "P8 *  * +OU *  * +KI *  *  * \n"
+			   "P9+KY *  *  * +FU *  * +KE+KY\n"
+			   "P+00HI00FU00FU00FU00FU00FU\n"
+			   "P-00KI00FU00FU\n"
+			   "+\n").getInitialState());
+    FixedDepthSearcher searcher(state);
+    Move best_move;
+    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(3, best_move);
+    // 以下二つは嘘assert
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof::Checkmate(), pdp);
+    CPPUNIT_ASSERT_EQUAL(Move(Position(3,3),GOLD,BLACK), best_move);
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  * -OU *  * \n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  *  *  * +FU *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU *  *  *  *  *  * \n"
+			   "P+00KI00KI\n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
+    FixedDepthSearcher searcher(state);
+    Move best_move;
+    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(3, best_move);
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof::Checkmate(), pdp);
+    CPPUNIT_ASSERT_EQUAL(Move(Position(3,3),GOLD,BLACK), best_move);
+  }  
 }
 
 void CheckmateFixedDepthSearcherTest::testSuicide()
