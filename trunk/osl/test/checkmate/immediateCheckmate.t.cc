@@ -459,6 +459,26 @@ void ImmediateCheckmateTest::testMoveShort()
 {
   {
     SimpleState sstate=CsaString(
+				 "P1-KY-KE * -FU *  *  *  * -KY\n"
+				 "P2 *  *  *  *  *  * -GI *  * \n"
+				 "P3-FU-FU-FU *  *  * -GI * -FU\n"
+				 "P4 *  *  *  * -OU *  *  *  * \n"
+				 "P5 *  * +KE * -KA * +KI *  * \n"
+				 "P6 *  *  * +RY+KE-RY-FU *  * \n"
+				 "P7+FU+FU+OU *  *  * +FU * +FU\n"
+				 "P8 *  * +KI *  * -TO *  * +KA\n"
+				 "P9+KY *  *  *  *  *  * +KE+KY\n"
+				 "P+00KI00GI00FU00FU00FU00FU\n"
+				 "P-00KI00GI00FU00FU00FU\n"
+				 "+\n"
+				 ).getInitialState(); 
+    NumEffectState state(sstate);
+    Move bestMove;
+    // +6663RY¤Ï¼«»¦¼ê
+    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
+  }
+  {
+    SimpleState sstate=CsaString(
 				 "P1-KY *  * -KE *  *  *  * +RY\n"
 				 "P2 *  * -OU *  *  *  *  *  * \n"
 				 "P3 *  *  * -GI-KI * -KE-FU * \n"
