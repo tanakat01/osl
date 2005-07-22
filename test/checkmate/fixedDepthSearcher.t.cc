@@ -7,13 +7,16 @@
  * 現時点では削除の予定はないファイル
  */
 #include "osl/checkmate/fixedDepthSearcher.tcc"
+#include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
-
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+#include <iostream>
+#include <fstream>
 
 using namespace osl;
 using namespace osl::checkmate;
+extern bool isShortTest;
 
 class CheckmateFixedDepthSearcherTest : public CppUnit::TestFixture 
 {
@@ -23,12 +26,16 @@ class CheckmateFixedDepthSearcherTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testOne);
   CPPUNIT_TEST(testThree);
   CPPUNIT_TEST(testSuicide);
+  CPPUNIT_TEST(testCheckFiles);
+  CPPUNIT_TEST(testNoCheckFiles);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testZero();
   void testOne();
   void testThree();
   void testSuicide();
+  void testCheckFiles();
+  void testNoCheckFiles();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(CheckmateFixedDepthSearcherTest);
@@ -52,8 +59,7 @@ void CheckmateFixedDepthSearcherTest::testZero()
     FixedDepthSearcher searcher(state);
     Move best_move;
     ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(0, best_move);
-    CPPUNIT_ASSERT_EQUAL(ProofDisproof(1,3),pdp);
-    CPPUNIT_ASSERT_EQUAL(1,searcher.getCount());
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess() && !pdp.isCheckmateFail());
   }
   {
     NumEffectState state(CsaString(
@@ -73,8 +79,7 @@ void CheckmateFixedDepthSearcherTest::testZero()
     Move lastMove=Move(Position(2,4),Position(2,3),PPAWN,
 		       PTYPE_EMPTY,false,BLACK);
     ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,0);
-    CPPUNIT_ASSERT_EQUAL(ProofDisproof(2,1),pdp);
-    CPPUNIT_ASSERT_EQUAL(1,searcher.getCount());
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess() && !pdp.isCheckmateFail());
   }
   {
     NumEffectState state(CsaString(
@@ -116,8 +121,7 @@ void CheckmateFixedDepthSearcherTest::testOne()
     FixedDepthSearcher searcher(state);
     Move best_move;
     ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(1, best_move);
-    CPPUNIT_ASSERT_EQUAL(ProofDisproof(1,2),pdp);
-    CPPUNIT_ASSERT_EQUAL(4,searcher.getCount());
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess() && !pdp.isCheckmateFail());
   }
   {
     NumEffectState state(CsaString(
@@ -137,8 +141,7 @@ void CheckmateFixedDepthSearcherTest::testOne()
     Move lastMove=Move(Position(2,4),Position(3,3),PPAWN,
 		       PTYPE_EMPTY,false,BLACK);
     ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,1);
-    CPPUNIT_ASSERT_EQUAL(ProofDisproof(4,2),pdp);
-    CPPUNIT_ASSERT_EQUAL(5,searcher.getCount());
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess() && !pdp.isCheckmateFail());
   }
   {
     NumEffectState state(CsaString(
@@ -182,7 +185,8 @@ void CheckmateFixedDepthSearcherTest::testThree()
     ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(3, best_move);
     // 以下二つは嘘assert
     CPPUNIT_ASSERT_EQUAL(ProofDisproof::Checkmate(), pdp);
-    CPPUNIT_ASSERT_EQUAL(Move(Position(9,4),Position(9,3),PPAWN,PTYPE_EMPTY,true,BLACK), best_move);
+    CPPUNIT_ASSERT(best_move == Move(Position(9,4),Position(9,3),PPAWN,PTYPE_EMPTY,true,BLACK) ||
+		   best_move == Move(Position(7,1),Position(8,2),PSILVER,KNIGHT,true,BLACK));
   }
   {
     NumEffectState state(CsaString(
@@ -265,13 +269,9 @@ void CheckmateFixedDepthSearcherTest::testSuicide()
     FixedDepthSearcher searcher(state);
     Move best_move;
     ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(0, best_move);
-    // ProofDisproof(1,1)
-    // が正しいが，仕様により以下のようになるはず．
-    CPPUNIT_ASSERT_EQUAL(ProofDisproof(1,2),pdp);
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess() && !pdp.isCheckmateFail());
     pdp=searcher.hasCheckmateMove<BLACK>(1, best_move);
-    //    CPPUNIT_ASSERT_EQUAL(ProofDisproof(2,1),pdp);
-    // 最終レベルでは王が動くものしか調べない
-    CPPUNIT_ASSERT_EQUAL(ProofDisproof(1,1),pdp);
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess() && !pdp.isCheckmateFail());
   }
   {
     // 王が動く自殺手
@@ -290,14 +290,111 @@ void CheckmateFixedDepthSearcherTest::testSuicide()
     FixedDepthSearcher searcher(state);
     Move best_move;
     ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(0, best_move);
-    // ProofDisproof(1,2)
-    // が正しいが，仕様により以下のようになるはず．
-    CPPUNIT_ASSERT_EQUAL(ProofDisproof(1,6),pdp);
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess() && !pdp.isCheckmateFail());
     pdp=searcher.hasCheckmateMove<BLACK>(1, best_move);
-    //    CPPUNIT_ASSERT_EQUAL(ProofDisproof(4+7+7+7+1+1,2),pdp);
-    CPPUNIT_ASSERT_EQUAL(ProofDisproof(4,2),pdp);
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess() && !pdp.isCheckmateFail());
   }
 }
+int checkCount;
+int checkCounts[20];
+static void testCheckFile(std::string const& fileName)
+{
+  checkCount++;
+  Record rec=CsaFile(fileName).getRecord();
+  vector<osl::Move> dummy=rec.getMoves();
+  SimpleState sstate=rec.getInitialState();
+
+  NumEffectState state(sstate);
+  FixedDepthSearcher searcher(state);
+  Move best_move;
+  ProofDisproof pdp;
+  for(int i=0;i<=8;i++){
+    if(state.getTurn()==BLACK)
+      pdp=searcher.hasCheckmateMove<BLACK>(i, best_move);
+    else
+      pdp=searcher.hasCheckmateMove<WHITE>(i, best_move);
+    CPPUNIT_ASSERT(!pdp.isCheckmateFail() ||
+		   (std::cerr << std::endl << best_move << std::endl <<
+		    state << std::endl,0));
+    if(pdp.isCheckmateSuccess()){
+      checkCounts[i]++;
+    }
+  }
+}
+void CheckmateFixedDepthSearcherTest::testCheckFiles()
+{
+  std::ifstream ifs(OSL_DATADIR "kisenCheckProblems/FILES");
+  CPPUNIT_ASSERT(ifs);
+  int i=0;
+  int count=500;
+  if (isShortTest)
+    count=2;
+  std::string fileName;
+  while((ifs >> fileName) && (++i<count)) {
+    if(fileName == "") 
+      break;
+    if (! isShortTest)
+      std::cerr << "testCheckFile: " << fileName << " ";
+    testCheckFile(OSL_DATADIR "kisenCheckProblems/" + fileName);
+  }
+  if(!isShortTest){
+    std::cerr << std::endl << "checkCount=" << checkCount << std::endl;
+    for(i=0;i<=8;i++){
+      std::cerr  << "checkCounts[" << i << "]=" << checkCounts[i] << std::endl;
+    }
+  }
+}
+
+int noCheckCount;
+int noCheckCounts[20];
+static void testNoCheckFile(std::string const& fileName)
+{
+  noCheckCount++;
+  Record rec=CsaFile(fileName).getRecord();
+  vector<osl::Move> dummy=rec.getMoves();
+  SimpleState sstate=rec.getInitialState();
+
+  NumEffectState state(sstate);
+  FixedDepthSearcher searcher(state);
+  Move best_move;
+  ProofDisproof pdp;
+  for(int i=0;i<=8;i++){
+    if(state.getTurn()==BLACK)
+      pdp=searcher.hasCheckmateMove<BLACK>(i, best_move);
+    else
+      pdp=searcher.hasCheckmateMove<WHITE>(i, best_move);
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess() ||
+		   (std::cerr << std::endl << best_move << std::endl <<
+		    state << std::endl,0));
+    if(pdp.isCheckmateFail()){
+      noCheckCounts[i]++;
+    }
+  }
+}
+void CheckmateFixedDepthSearcherTest::testNoCheckFiles()
+{
+  std::ifstream ifs(OSL_DATADIR "kisenNoCheckProblems/FILES");
+  CPPUNIT_ASSERT(ifs);
+  int i=0;
+  int count=500;
+  if (isShortTest)
+    count=2;
+  std::string fileName;
+  while((ifs >> fileName) && (++i<count)) {
+    if(fileName == "") 
+      break;
+    if (! isShortTest)
+      std::cerr << "testNoCheckFile: " << fileName << " ";
+    testNoCheckFile(OSL_DATADIR "kisenNoCheckProblems/" + fileName);
+  }
+  if(!isShortTest){
+    std::cerr << std::endl << "noCheckCount=" << noCheckCount << std::endl;
+    for(i=0;i<=8;i++){
+      std::cerr  << "noCheckCounts[" << i << "]=" << noCheckCounts[i] << std::endl;
+    }
+  }
+}
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
