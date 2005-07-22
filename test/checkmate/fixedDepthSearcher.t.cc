@@ -182,7 +182,7 @@ void CheckmateFixedDepthSearcherTest::testThree()
     ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(3, best_move);
     // 以下二つは嘘assert
     CPPUNIT_ASSERT_EQUAL(ProofDisproof::Checkmate(), pdp);
-    CPPUNIT_ASSERT_EQUAL(Move(Position(3,3),GOLD,BLACK), best_move);
+    CPPUNIT_ASSERT_EQUAL(Move(Position(9,4),Position(9,3),PPAWN,PTYPE_EMPTY,true,BLACK), best_move);
   }
   {
     NumEffectState state(CsaString(

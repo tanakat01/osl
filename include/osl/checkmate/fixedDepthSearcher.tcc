@@ -141,17 +141,19 @@ hasEscapeMove(Move lastMove,int depth)
       //	    std::cerr << "(" << c << "," << "1)" << std::endl;
       return ProofDisproof(c,1);
     }
-    Piece p=state.getPieceAt(targetKing);
     Piece attackerPiece;
-    state.template lastMoveIsCheck<PlayerTraits<P>::opponent>(lastMove,attackerPiece);
+    state.template lastMoveIsCheck<PlayerTraits<P>::opponent>(lastMove,attackerPiece);  
+    // double attackなので，pawn dropではない
+    if(attackerPiece.isEmpty())
+      return ProofDisproof::NoEscape();
+    Piece p=state.getPieceAt(targetKing);
     move_action::Count moveCount;
-    Position attackFrom=attackerPiece.position();
     typedef move_action::NotKingOpenFilter<PlayerTraits<P>::opponent,NumEffectState,move_action::Count> safe_filter_t;
 
     safe_filter_t safe_action(state,moveCount);
     typedef move_generator::Escape<PlayerTraits<P>::opponent,NumEffectState,move_action::Count> escape_t;
+    Position attackFrom=attackerPiece.position();
     escape_t::generateCaptureKing( state,p, attackFrom, safe_action );
-
     escape_t::generateBlockingKing(state,p,attackFrom,moveCount,safe_action);
 
     if (moveCount.count==0){
