@@ -4,6 +4,7 @@
 #define _CHECKMATE_IMMEDIATE_CHECKMATE_TCC
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/checkmate/immediateCheckmateTable.h"
+#include "osl/move_classifier/kingOpenMove.h"
 #include "osl/directionTraits.h"
 #include "osl/pieceTable.h"
 #include "osl/misc/bitOp.h"
@@ -343,6 +344,8 @@ namespace osl
 	  }
 	} while (mask.any());
       }
+      // 自殺手でないことのチェックを入れる
+      if(move_classifier::KingOpenMove<P>::isMember(state,ptype,p.position(),pos)) return false;
       if(setBestMove){
 	bestMove=Move(p.position(),pos,ptype,
 		      state.getPieceAt(pos).ptype(),
