@@ -16,6 +16,7 @@ namespace osl
       CArray<PieceMask,0x10000u> dropMasks;
       CArray2d<unsigned char,0x100u,PTYPE_SIZE> ptypeDropMasks;
       CArray2d<unsigned char,PTYPE_SIZE,8> blockingMasks;
+      CArray2d<unsigned short,PTYPE_SIZE,8> noEffectMasks;
     public:
       ImmediateCheckmateTable();
 
@@ -31,6 +32,11 @@ namespace osl
       {
 	assert(static_cast<int>(dir)<8);
 	return blockingMasks(ptype,dir);
+      }
+      unsigned int noEffectMask(Ptype ptype,Direction dir) const
+      {
+	assert(static_cast<int>(dir)<8);
+	return noEffectMasks(ptype,dir);
       }
     };
     extern const ImmediateCheckmateTable Immediate_Checkmate_Table;
