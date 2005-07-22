@@ -3,6 +3,7 @@
 #ifndef _CHECKMATE_FIXED_DEPTH_SERCHER_TCC
 #define _CHECKMATE_FIXED_DEPTH_SERCHER_TCC
 #include "osl/checkmate/fixedDepthSearcher.h"
+#include "osl/checkmate/immediateCheckmate.h"
 #include "osl/state/numEffectState.h"
 #include "osl/container/moveVector.h"
 #include "osl/move_action/store.h"
@@ -64,15 +65,13 @@ osl::checkmate::FixedDepthSearcher::
 hasCheckmateMove(int depth,Move& best_move)
 {
   assert(state.getTurn() == P);
+  if(osl::checkmate::ImmediateCheckmate::hasCheckmateMove<P>(state,best_move))
+    return ProofDisproof::Checkmate();
   if (depth==0)
   {
     addCount();
-    const Position targetKing
-      = state.template getKingPosition<PlayerTraits<P>::opponent>();
-    move_action::Count moveCount;
-    move_generator::AddEffect<P,true>::generate
-      (state,targetKing,moveCount);
-    return ProofDisproof(1,moveCount.count);
+    // not count check moves
+    return ProofDisproof(1,1);
   }
   else
   {
