@@ -430,9 +430,9 @@ namespace osl
       // 相手からの王手がかかっていない
       unsigned int canMoveMask=calcCanMoveMask<P>(state,target);
       Move dummy;
+      if(hasCheckmateMove<P,false>(state,target,canMoveMask,dummy)) return true;
       if(hasCheckmateDrop<P,false>(state,target,canMoveMask,dummy)) return true;
-      if(hasCheckmateDropKnight<P,false,false>(state,target,canMoveMask,dummy)) return true;
-      return hasCheckmateMove<P,false>(state,target,canMoveMask,dummy);
+      return hasCheckmateDropKnight<P,false,false>(state,target,canMoveMask,dummy);
     }
 
     template<Player P>
@@ -444,9 +444,9 @@ namespace osl
       assert(target.isOnBoard());
       // 相手からの王手がかかっていない
       unsigned int canMoveMask=calcCanMoveMask<P>(state,target);
+      if(hasCheckmateMove<P,true>(state,target,canMoveMask,bestMove)) return true;
       if(hasCheckmateDrop<P,true>(state,target,canMoveMask,bestMove)) return true;
-      if(hasCheckmateDropKnight<P,false,true>(state,target,canMoveMask,bestMove)) return true;
-      return hasCheckmateMove<P,true>(state,target,canMoveMask,bestMove);
+      return hasCheckmateDropKnight<P,false,true>(state,target,canMoveMask,bestMove);
     }
   } // checkmate
 } // osl

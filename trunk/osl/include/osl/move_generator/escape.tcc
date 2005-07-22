@@ -45,6 +45,7 @@ namespace osl
     generateBlocking(const State& state,Piece p,Position from,Action &action)
     {
       Position to=p.position();
+      assert(from.isOnBoard());
       Offset offset=Board_Table.getShortOffset(Offset32(from,to));
       assert(!offset.zero());
       for(Position pos=to+offset;pos!=from;pos+=offset){
