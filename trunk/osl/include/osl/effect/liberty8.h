@@ -8,6 +8,7 @@
 #include "osl/piece.h"
 #include "osl/ptypeList.h"
 #include "osl/container/nearMask.h"
+#include <boost/type_traits.hpp>
 #include <iosfwd>
 namespace osl
 {
@@ -161,6 +162,7 @@ template<typename State>
 osl::effect::
 Liberty8<P>::Liberty8(State const& state, Position target)
 {
+  BOOST_STATIC_ASSERT(! boost::is_pointer<State>::value);
   /**
    * targetには必ず P 側の駒があるべき
    */

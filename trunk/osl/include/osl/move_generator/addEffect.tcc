@@ -4,6 +4,8 @@
 #include "osl/move_generator/addEffect.h"
 #include "osl/move_action/safeFilter.h"
 #include "osl/move_generator/open.h"
+#include <boost/type_traits.hpp>
+
 namespace osl
 {
   namespace move_generator
@@ -431,6 +433,7 @@ template <class State,class Action>
 void osl::move_generator::AddEffect<P,isAttackToKing>::
 generate(const State& state,Position target,Action& action)
 {
+  BOOST_STATIC_ASSERT(! boost::is_pointer<State>::value);
   NearMask nearMask=NearMask::make<State,P>(state,target);
   /* 各種類によるmove */
   AddEffectShort<P,PAWN,isAttackToKing>::generate(state,target,action,nearMask);
@@ -450,6 +453,7 @@ void osl::move_generator::GenerateAddEffect<isAttackToKing>::
 generate(Player player, const State& state, Position target, 
 	 move_action::Store& store)
 {
+  BOOST_STATIC_ASSERT(! boost::is_pointer<State>::value);
   using namespace osl::move_action;
   if(player==BLACK)
   {
