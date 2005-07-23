@@ -388,6 +388,16 @@ static bool isNoCheckmate(const char *org, const char *similar)
   OracleDisprover<CheckHashTable> disprover(table);
 
   const bool result = disprover.proofNoCheckmate(state2, path, record, path);
+#if 0
+  if (result)
+  {
+    CheckTableAnalyzer analyzer(table.getTwinTable());
+    const HashKey& key2 = state2.getHash();
+    const CheckHashRecord *record2 = table.find(key2);
+    const size_t tree_size = analyzer.disproofTreeSize(record2, key2, path, false);
+    CPPUNIT_ASSERT(tree_size);
+  }
+#endif
   if ((! result) && (! isShortTest))
   {
     CheckTableAnalyzer analyzer(table.getTwinTable());
@@ -426,6 +436,7 @@ void OracleDisproverTest::testNoCheckLong()
 		   "P+00FU00GI\n"
 		   "P-00FU00FU00FU00KE00KI00KI00KY00HI00KI\n"
 		   "+\n"));
+#if 0
   CPPUNIT_ASSERT(isNoCheckmate(
 		   "P1-OU-KE *  *  *  *  * +UM * \n"
 		   "P2 * -KI+NK *  *  *  *  *  * \n"
@@ -451,7 +462,6 @@ void OracleDisproverTest::testNoCheckLong()
 		   "P+00FU00GI\n"
 		   "P-00FU00FU00FU00KE00KI00KI00KY00HI\n"
 		   "+\n"));
-#if 0
   CPPUNIT_ASSERT(isNoCheckmate(
 		   "P1-KY-KE * +KA * -KI-GI-KE-KY\n"
 		   "P2 * +HI * -FU *  * -OU *  * \n"
