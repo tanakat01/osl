@@ -469,11 +469,11 @@ void QuiescenceSearchTest::testCaptureCheck()
 		     "P4 *  *  *  * +FU *  * -FU-FU\n"
 		     "P5 *  *  * +FU *  *  *  *  * \n"
 		     "P6 *  * +FU *  *  * +GI+FU+FU\n"
-		     "P7+FU *  *  *  *  * +KI *  * \n"
+		     "P7+FU *  *  * -GI * +KI *  * \n"
 		     "P8 *  *  *  *  * -RY+FU+OU * \n"
 		     "P9+KY+KE *  *  *  * -GI+KE+KY\n"
 		     "P+00FU00FU00KI00KA\n"
-		     "P-00FU00FU00FU00FU00KE00GI\n"
+		     "P-00FU00FU00FU00FU00KE\n"
 		     "+\n"
 		     ).getInitialState());
     // +2818OU -6354KI +2111RY で損なので後手は2手目でパス
@@ -484,7 +484,7 @@ void QuiescenceSearchTest::testCaptureCheck()
       std::cerr << ev.value() << "\n";
     const Move last_move = Move(Position(3,9),SILVER,WHITE);
     const int val2 = searcher2.search(BLACK, ev, last_move);
-    const int val2n = searcher2.search<BLACK>(-1281, -1279, ev, last_move);
+    const int val2n = searcher2.search<BLACK>(-899, -895, ev, last_move);
     CPPUNIT_ASSERT_EQUAL(val2, val2n);
   }
   {

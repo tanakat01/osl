@@ -381,7 +381,7 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
 	return record->staticValue();
     }
   }
-  if (checkmate::ImmediateCheckmate::hasCheckmateDrop<PlayerTraits<P>::opponent>
+  if (checkmate::ImmediateCheckmate::hasCheckmateMove<PlayerTraits<P>::opponent>
       (state.state()))
   {
     const int result = ev.value() + base_t::threatmatePenalty(P);
@@ -618,9 +618,9 @@ searchMain(QuiescenceRecord *record,
     return cur_val;
   }
   assert(! is_king_in_check);
-  if (checkmate::ImmediateCheckmate::hasCheckmateDrop<P>(state.state()))
+  if (checkmate::ImmediateCheckmate::hasCheckmateMove<P>(state.state()))
   {
-    // recordに記録するbest_moveがないけど大丈夫かな．．．
+    // recordにbest_moveを記録するべきか?
     return base_t::winByCheckmate(P);
   }
   if (depth() <= 0)

@@ -277,7 +277,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     Move checkmate_move=Move::INVALID();
     if ((!record->is_king_in_check)
 	&& record->checkmateNodesLeft(1)
-	&& (checkmate::ImmediateCheckmate::hasCheckmateDrop<P>
+	&& (checkmate::ImmediateCheckmate::hasCheckmateMove<P>
 	    (state(), checkmate_move)))
     {
       max_val= base_t::winByCheckmate(P);
