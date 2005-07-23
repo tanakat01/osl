@@ -229,7 +229,8 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
 	// loop detection は isPartialStack の時は確認できなくてもしょうがない
 	if (isPartialStack)
 	  continue; // 反証した時には p->record->isVisited だったと思われる
-	std::cerr << "not confirmed in loop" << p->move << "\n";
+	std::cerr << "not confirmed in loop " << p->move << "\n";
+	record->dump();
 	if (PawnCheckmateMoves::effectiveOnlyIfPawnCheckmate(p->move))
 	  continue;		// GHI + NoPromote と信じる
 	if (p->record)
