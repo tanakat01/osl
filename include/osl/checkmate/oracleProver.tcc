@@ -167,13 +167,15 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
   {
     Move check_move;
     if ((! EffectUtil::isKingInCheck(P, *state))
-	&& ImmediateCheckmate::hasCheckmateDrop<P>(*state, check_move))
+	&& ImmediateCheckmate::hasCheckmateMove<P>(*state, check_move))
     {
       CheckMove best_move(check_move);
+      best_move.flags.set(MoveFlags::ImmediateCheckmate);
       record->moves.push_back(best_move);
       record->bestMove = &*(record->moves.begin());
       PieceStand proof_pieces;
-      proof_pieces.add(check_move.ptype());
+      if (check_move.isDrop())
+	proof_pieces.add(check_move.ptype());
       record->setProofPieces(proof_pieces);
       record->propagateCheckmate<P>(ProofDisproof::Checkmate());
       return;
