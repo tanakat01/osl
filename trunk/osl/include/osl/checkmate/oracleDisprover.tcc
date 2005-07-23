@@ -593,6 +593,20 @@ defense(CheckHashRecord *record, const DisproofOracleDefense<P>& oracle)
 	if (record->proofDisproof().isFinal())
 	  return;
       }
+      else
+      {
+#ifdef CHECKMATE_DEBUG
+	CheckmateRecorder::DepthTracer::stream() << "oracle expand fail\n";
+	if (oracle.guide)
+	  oracle.guide->dump(CheckmateRecorder::DepthTracer::stream(),1);
+	else
+	  CheckmateRecorder::DepthTracer::stream() << "no guide\n";
+	if (oracle.next_guide)
+	  oracle.next_guide->dump(CheckmateRecorder::DepthTracer::stream(),1);
+	else
+	  CheckmateRecorder::DepthTracer::stream() << "no next guide\n";
+#endif
+      }
     }
     if (pdp.isCheckmateFail())
     {
