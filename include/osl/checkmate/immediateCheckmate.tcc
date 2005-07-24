@@ -5,11 +5,12 @@
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/checkmate/immediateCheckmateTable.h"
 #include "osl/move_classifier/kingOpenMove.h"
+#include "osl/effect_util/effectUtil.h"
+#include "osl/effect_util/additionalEffect.h"
 #include "osl/directionTraits.h"
 #include "osl/pieceTable.h"
 #include "osl/misc/bitOp.h"
 #include "osl/misc/mask.h"
-#include "osl/effect_util/additionalEffect.h"
 #include <iomanip>
 
 using osl::effect::NumSimpleEffectUtil;
@@ -252,6 +253,7 @@ namespace osl
     bool ImmediateCheckmate::
     hasCheckmateDrop(NumEffectState const& state)
     {
+      assert(! EffectUtil::isKingInCheck(P, state));
       const Player altP=PlayerTraits<P>::opponent;
       const Position target=state.getKingPosition(altP);
       assert(target.isOnBoard());
@@ -415,6 +417,7 @@ namespace osl
     bool ImmediateCheckmate::
     hasCheckmateMove(NumEffectState const& state, Position target,unsigned int canMoveMask,Move& bestMove)
     {
+      assert(! EffectUtil::isKingInCheck(P, state));
       typedef GeneralMask<unsigned int> mask_t;
       mask_t mask2=mask_t::makeDirect(canMoveMask>>24);
       while(mask2.any()){
@@ -444,8 +447,9 @@ namespace osl
     {
       const Player altP=PlayerTraits<P>::opponent;
       const Position target=state.getKingPosition(altP);
+      assert(! EffectUtil::isKingInCheck(P, state));
       assert(target.isOnBoard());
-      // 相手からの王手がかかっていない
+
       unsigned int canMoveMask=calcCanMoveMask<P>(state,target);
       if(hasCheckmateMove<P,true>(state,target,canMoveMask,bestMove)) return true;
       if(hasCheckmateDrop<P,true>(state,target,canMoveMask,bestMove)) return true;

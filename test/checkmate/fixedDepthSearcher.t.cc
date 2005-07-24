@@ -26,6 +26,7 @@ class CheckmateFixedDepthSearcherTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testOne);
   CPPUNIT_TEST(testThree);
   CPPUNIT_TEST(testSuicide);
+  CPPUNIT_TEST(testCheckInCheck);
   CPPUNIT_TEST(testCheckFiles);
   CPPUNIT_TEST(testNoCheckFiles);
   CPPUNIT_TEST_SUITE_END();
@@ -34,6 +35,7 @@ public:
   void testOne();
   void testThree();
   void testSuicide();
+  void testCheckInCheck();
   void testCheckFiles();
   void testNoCheckFiles();
 };
@@ -294,6 +296,34 @@ void CheckmateFixedDepthSearcherTest::testSuicide()
     CPPUNIT_ASSERT(!pdp.isCheckmateSuccess() && !pdp.isCheckmateFail());
   }
 }
+
+void CheckmateFixedDepthSearcherTest::testCheckInCheck()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  * -OU *  *  *  * \n"
+			   "P2 *  *  *  *  * +GI *  *  * \n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6-HI-HI-KA-KA *  *  *  * +KY\n"
+			   "P7-FU-GI * +GI *  *  *  * +KY\n"
+			   "P8 * -FU *  *  *  *  *  * +KY\n"
+			   "P9+OU * +FU+FU+FU+FU+FU * +KY\n"
+			   "P+00KI00KI00GI00FU00FU00FU00FU00FU00FU00FU00FU00FU00FU00FU\n"
+			   "P-00KI00KI00KE00KE00KE00KE\n"
+			   "-\n").getInitialState());
+    // 98金の一手詰ではあるけど
+    FixedDepthSearcher searcher(state);
+    Move best_move;
+    ProofDisproof pdp=searcher.hasCheckmateMove<WHITE>(0, best_move);
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess() && !pdp.isCheckmateFail());
+
+    pdp=searcher.hasCheckmateMove<WHITE>(1, best_move);
+    CPPUNIT_ASSERT(pdp.isCheckmateFail());
+  }
+}
+
 int checkCount;
 int checkCounts[20];
 static void testCheckFile(std::string const& fileName)

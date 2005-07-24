@@ -13,6 +13,7 @@
 #include "osl/move_generator/escape.tcc"
 #include "osl/move_generator/capture.tcc"
 #include "osl/move_generator/open.tcc"
+#include "osl/effect_util/effectUtil.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/effect/liberty8.h"
 
@@ -65,7 +66,8 @@ osl::checkmate::FixedDepthSearcher::
 hasCheckmateMove(int depth,Move& best_move)
 {
   assert(state.getTurn() == P);
-  if(osl::checkmate::ImmediateCheckmate::hasCheckmateMove<P>(state,best_move))
+  if((! EffectUtil::isKingInCheck(P, state))
+     && ImmediateCheckmate::hasCheckmateMove<P>(state,best_move))
     return ProofDisproof::Checkmate();
   if (depth==0)
   {
