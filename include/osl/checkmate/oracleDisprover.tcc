@@ -550,7 +550,7 @@ defense(CheckHashRecord *record, const DisproofOracleDefense<P>& oracle)
       record->setLoopDetection(path, *record->getBestMove(), 
 			       record->getBestMove()->record);
     }
-    CheckmateRecorder::setLeaveReason("loop confirmation");
+    CheckmateRecorder::setLeaveReason("loop confirmation (v)");
     return;
   }
   if (const TwinEntry *loop = record->getBestMove()->findLoop(path, table.getTwinTable()))
@@ -566,7 +566,7 @@ defense(CheckHashRecord *record, const DisproofOracleDefense<P>& oracle)
       record->setLoopDetectionTryMerge<P>
 	(path, *record->getBestMove(), loop->loopTo);
     }
-    CheckmateRecorder::setLeaveReason("loop confirmation");
+    CheckmateRecorder::setLeaveReason("loop confirmation (t)");
     return;
   }
   
