@@ -366,6 +366,7 @@ void CheckmateSearcherTest<Searcher>::testFile(const std::string& fileName)
   table_t& table = (attacker == BLACK) ? tableBlack : tableWhite;
   const PathEncoding path(state.getTurn());
   table.clear();
+  table.clearTwins();
   Searcher searcher(attacker,table,total_node_limit);
   if (isDefense)
     proofDisproof

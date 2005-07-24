@@ -102,10 +102,6 @@ void OracleDisproverTest::testDistance()
   const bool result = 
     disprover.proofNoCheckmate(state_similar, state_similar.getHash(),
 			       path_similar, oracle);
-#if 0
-  const CheckHashRecord *record_similar = table.find(state_similar.getHash());
-  record_similar->dump();
-#endif
   CPPUNIT_ASSERT_EQUAL(true, result);
 
   const CheckHashRecord *record_similar = table.find(state_similar.getHash());
@@ -363,15 +359,14 @@ void OracleDisproverTest::testNoCheck()
 
 static bool isNoCheckmate(const char *org, const char *similar)
 {
-  SimpleState sstate=CsaString(org).getInitialState();
-  HashEffectState state(sstate);
+  HashEffectState state(CsaString(org).getInitialState());
 
   const size_t limit = 100000;
   DualCheckmateSearcher<> checker(limit);
   checker.setVerbose(!isShortTest);
-  CheckHashTable& table = checker.getTable(sstate.getTurn());
+  CheckHashTable& table = checker.getTable(state.getTurn());
   Move check_move;
-  const PathEncoding path(sstate.getTurn());
+  const PathEncoding path(state.getTurn());
   AttackOracleAges oracle_age;
   const bool win = checker.isWinningState(limit, state, state.getHash(), path, check_move,
 					  oracle_age);
@@ -383,21 +378,21 @@ static bool isNoCheckmate(const char *org, const char *similar)
   CheckTableAnalyzer analyzer(table.getTwinTable());
   CPPUNIT_ASSERT(analyzer.disproofTreeSize(record, state.getHash(), path, false));
 
-  SimpleState sstate2=CsaString(similar).getInitialState();
-  HashEffectState state2(sstate2);
+  HashEffectState state2(CsaString(similar).getInitialState());
   OracleDisprover<CheckHashTable> disprover(table);
 
-  const bool result = disprover.proofNoCheckmate(state2, path, record, path);
-#if 0
+  PathEncoding path2(alt(state2.getTurn()));
+  path2.pushMove(Move(Position(5,5),PAWN,alt(state2.getTurn())));
+  CPPUNIT_ASSERT(path != path2);
+  
+  const bool result = disprover.proofNoCheckmate(state2, path2, record, path);
   if (result)
   {
-    CheckTableAnalyzer analyzer(table.getTwinTable());
     const HashKey& key2 = state2.getHash();
     const CheckHashRecord *record2 = table.find(key2);
-    const size_t tree_size = analyzer.disproofTreeSize(record2, key2, path, false);
+    const size_t tree_size = analyzer.disproofTreeSize(record2, key2, path2, false);
     CPPUNIT_ASSERT(tree_size);
   }
-#endif
   if ((! result) && (! isShortTest))
   {
     CheckTableAnalyzer analyzer(table.getTwinTable());
@@ -436,7 +431,6 @@ void OracleDisproverTest::testNoCheckLong()
 		   "P+00FU00GI\n"
 		   "P-00FU00FU00FU00KE00KI00KI00KY00HI00KI\n"
 		   "+\n"));
-#if 0
   CPPUNIT_ASSERT(isNoCheckmate(
 		   "P1-OU-KE *  *  *  *  * +UM * \n"
 		   "P2 * -KI+NK *  *  *  *  *  * \n"
@@ -487,7 +481,6 @@ void OracleDisproverTest::testNoCheckLong()
 		   "P-00FU00FU00FU00KE00GI\n"
 		   "P+00FU00GI00KI\n"
 		   "+\n"));
-#endif
   CPPUNIT_ASSERT(isNoCheckmate(
 		   "P1-KY-KE *  *  * +KA * -KE-KY\n"
 		   "P2 * -HI *  *  *  * -KI-OU * \n"
