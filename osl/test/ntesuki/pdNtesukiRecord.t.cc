@@ -1,4 +1,5 @@
 #include "osl/ntesuki/pdNtesukiRecord.h"
+#include "osl/ntesuki/ntesukiRecordPtr.h"
 #include "osl/move.h"
 
 #include <cppunit/TestCase.h>
@@ -14,7 +15,7 @@ class PdNtesukiRecordTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testModify);
   CPPUNIT_TEST(testDominanceSetBlack);
   CPPUNIT_TEST(testDominanceSetWhite);
-  CPPUNIT_TEST(testConfluence);
+  CPPUNIT_TEST(testSmartPtr);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testGenerate()
@@ -181,8 +182,23 @@ public:
 #undef NONE
 
 #undef TEST_DOMINANCE
-  void testConfluence()
+
+  void testSmartPtr()
   {
+    RecordList list;
+    PdNtesukiRecord nr(0u, HashKey(), &list);
+
+    {
+      NtesukiRecordPtr ptr(&nr);
+      CPPUNIT_ASSERT_EQUAL(nr.key, ptr->key);
+      CPPUNIT_ASSERT_EQUAL(nr.key, (*ptr).key);
+
+      NtesukiRecordPtr ptr2 = ptr;
+      CPPUNIT_ASSERT_EQUAL(2, nr.ref_count);
+      NtesukiRecordPtr ptr3(ptr);
+      CPPUNIT_ASSERT_EQUAL(3, nr.ref_count);
+    }
+    CPPUNIT_ASSERT_EQUAL(0, nr.ref_count);
   }
 };
 
