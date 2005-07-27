@@ -1,11 +1,12 @@
 /* twinList.h
  */
-#ifndef _TWINLIST_H
-#define _TWINLIST_H
+#ifndef CHECKMATE_TWINLIST_H
+#define CHECKMATE_TWINLIST_H
 
 #include "osl/checkmate/twinEntry.h"
 #include "osl/checkmate/checkAssert.h"
 #include "osl/stl/slist.h"
+#include <iosfwd>
 
 namespace osl
 {
@@ -50,12 +51,14 @@ namespace osl
 	++size_cache;
 	push_front(TwinEntry(path, move, loopTo));
       }
+
+      void dump(std::ostream&) const;
     };
   }
 }
 
 
-#endif /* _TWINLIST_H */
+#endif /* CHECKMATE_TWINLIST_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

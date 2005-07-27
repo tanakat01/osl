@@ -30,6 +30,8 @@ namespace osl
 	/** 深さの浅い子供へのリンク.
 	 * ループなどのもと．他の指手が全て詰/不詰の時だけ使用 */
 	Upward=16,
+	/** この手で一手詰. この先にrecordがあるとは限らない */
+	ImmediateCheckmate=32,
       };
       MoveFlags() : flags(0) {}
       MoveFlags& operator=(Constant flag)

@@ -64,7 +64,7 @@ ProofTreeTraverser::orNode(Move, const CheckHashRecord *record,
       writer.showMove(record, *p);
       if (! p->record)
       {
-	assert(p->move.isDrop()); // 現在 ImmediateCheckmate は検証不能
+	assert(p->flags.isSet(MoveFlags::ImmediateCheckmate)); 
 	return;
       }
       writer.incDepth();

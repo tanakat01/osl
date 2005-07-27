@@ -150,13 +150,15 @@ setUpAttackNode(CheckHashRecord *record)
 #endif  
   Move check_move;
   if ((! EffectUtil::isKingInCheck(P, *state))
-      && ImmediateCheckmate::hasCheckmateDrop<P>(*state, check_move))
+      && ImmediateCheckmate::hasCheckmateMove<P>(*state, check_move))
   {
     CheckMove best_move(check_move);
+    best_move.flags.set(MoveFlags::ImmediateCheckmate);
     record->moves.push_back(best_move);
     record->bestMove = &*(record->moves.begin());
-    PieceStand proof_pieces;
-    proof_pieces.add(check_move.ptype());
+    PieceStand proof_pieces;	// Note: ImmediateCheckmate が合駒が必要な王手を使わないことに依存
+    if (check_move.isDrop())
+      proof_pieces.add(check_move.ptype());
     record->setProofPieces(proof_pieces);
     record->propagateCheckmate<P>(ProofDisproof::Checkmate());
     return true;
@@ -572,7 +574,8 @@ defense(unsigned int proof_limit, unsigned int disproof_limit,
   check_assert(record->isConsistent());
   for (;;)
   {
-    check_assert(! record->findLoop(path, table.getTwinTable()));
+    if (record->findLoop(path, table.getTwinTable()))
+      return;
     unsigned int child_best_disproof_number, child_second_best_disproof_number;
     unsigned int current_proof_number, child_best_proof_number;
     ProofDisproof bestResultInSolved;

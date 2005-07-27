@@ -96,6 +96,31 @@ osl::checkmate::ImmediateCheckmateTable::ImmediateCheckmateTable()
       blockingMasks(ptype,dir)=mask;
     }
   }
+  // effectMaskの初期化
+  for(int k=PTYPE_PIECE_MIN;k<=PTYPE_MAX;k++){
+    Ptype ptype=static_cast<Ptype>(k);
+    for(int j=0;j<8;j++){
+      unsigned int mask=0x1ff;
+      Direction dir=static_cast<Direction>(j);
+      if(Ptype_Table.getMoveMask(ptype)&
+	 (dirToMask(dir) | dirToMask(shortToLong(dir)))){ // 王手をかけられる
+	mask=0;
+	int dx=Board_Table.getDxForBlack(dir);
+	int dy=Board_Table.getDyForBlack(dir);
+	for(int l=0;l<8;l++){
+	  Direction dir1=static_cast<Direction>(l);
+	  int dx1=Board_Table.getDxForBlack(dir1);
+	  int dy1=Board_Table.getDyForBlack(dir1);
+	  Offset32 o32(dx-dx1,dy-dy1);
+	  if(dir!= dir1 &&
+	     !Ptype_Table.getEffect(newPtypeO(BLACK,ptype),o32).hasEffect()){
+	    mask|=1<<l;
+	  }
+	}
+      }
+      noEffectMasks(ptype,dir)=mask;
+    }
+  }
 }
 
 
