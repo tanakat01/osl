@@ -21,6 +21,7 @@ namespace osl
       rusage start_time;
 #endif
     public:
+      unsigned long long cycles;
       void restart()
       {
 #ifdef HAVE_TSC
@@ -49,12 +50,13 @@ namespace osl
 	rusage end_time;
 	int ret=getrusage(RUSAGE_SELF,&end_time);
 	assert(ret==0);
-	return (end_time.ru_utime.tv_sec - start_time.ru_utime.tv_sec)*1000000
-	  +(end_time.ru_utime.tv_usec - start_time.ru_utime.tv_usec);
+	cycles=(end_time.ru_utime.tv_sec - start_time.ru_utime.tv_sec)*1000000
+	  +(end_time.ru_utime.tv_usec - start_time.ru_utime.tv_usec)
+	return cycles;
 #endif
       }
       void stop(const char *message,int loop){
-	const unsigned long long cycles=stop();
+	stop();
 	PerfMon::message(cycles, message, loop);
       }
       static void message(unsigned long long cycles,
