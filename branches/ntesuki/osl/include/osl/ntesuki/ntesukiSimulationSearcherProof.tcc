@@ -9,6 +9,7 @@
 #include "osl/move_classifier/safeMove.h"
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/checkmate/immediateCheckmate.h"
+#include "osl/effect_util/effectUtil.h"
 
 using namespace osl;
 using namespace osl::ntesuki;
@@ -103,24 +104,10 @@ template <Player P>
 bool
 NtesukiSimulationSearcher::
 isSafeMove(const NtesukiMove& move,
-	   bool under_attack,
 	   PdNtesukiRecord* record,
 	   int pass_left)
 {
   if (!state.template isValidMove(move.getMove(), false)) return false;
-#if 0
-  if (under_attack)
-  {
-    if (record->needMoveGeneration<P>())
-    {
-      TRY_DFPN;
-      record->setUpAttackNode<P>(state, gam, pass_left);
-      CATCH_DFPN;
-    }
-    NtesukiMoveList& moves = record->moves<P>();
-    return find_move(move, moves);
-  }
-#endif
   const Move m = move.getMove();
   if (m.isDrop()) return true;
   return move_classifier::SafeMove<P>::isMember(state, m.ptype(), m.from(), m.to());
@@ -154,7 +141,7 @@ attackForProof(PdNtesukiRecord* record,
   if (record->needMoveGeneration<attacker>())
   {
     TRY_DFPN;
-    record->setUpAttackNode<P>(state, gam, pass_left, false);
+    record->setUpAttackNode<P>(state, gam, false);
     CATCH_DFPN;
     if (record->getValue<attacker>(pass_left).isCheckmateSuccess())
     {
@@ -192,14 +179,8 @@ attackForProof(PdNtesukiRecord* record,
     RETURN;
   }
 
-  /* 現在王手になっているかどうか */
-  const Position kingPosition 
-    = state.template getKingPosition<P>();
-  const bool under_attack
-    = state.hasEffectBy(PlayerTraits<P>::opponent, kingPosition);
-
   /* invalid move となってしまった */
-  if (!isSafeMove<P>(*best_move, under_attack, record, pass_left))
+  if (!isSafeMove<P>(*best_move, record, pass_left))
   {
     result = ProofDisproof::NoCheckmate();
     RETURN;
@@ -253,7 +234,7 @@ attackForProof(PdNtesukiRecord* record,
   else if (result.isCheckmateSuccess())
   {
     result = ProofDisproof::Checkmate();
-    NtesukiMove& move = record->moves<attacker>().addMove(*best_move);
+    NtesukiMove& move = record->moves<attacker>().add(*best_move);
     move.setRecord(record_child);
     move.setCheckmateSuccess<attacker>(pass_left);
     record->setResult<attacker>(pass_left, result, &move, NULL, true);
@@ -293,25 +274,18 @@ defenseForProof(PdNtesukiRecord* record,
     (distance < record->distance) ? distance : record->distance;
 
   /* 攻撃側に王手がかかっていないか調べる */
-  const Position attackKingPosition 
-    = state.template getKingPosition<PlayerTraits<P>::opponent>();
-  const bool invalidAttack
-    = state.hasEffectBy(P, attackKingPosition);
-  if (invalidAttack)
+  if (EffectUtil::isKingInCheck(attacker, state))
   {
     result = ProofDisproof::AttackBack();
-    //NtesukiMove& move = record->moves<attacker>().addMove(NtesukiMove::ATTACK_BACK());
+    //NtesukiMove& move = record->moves<attacker>().add(NtesukiMove::ATTACK_BACK());
     NtesukiMove& move = record->moves<attacker>().addAttackBack(record);
     move.setCheckmateFail<attacker>(pass_left);
     record->setResult<attacker>(pass_left, result, &move, NULL, true);
   }
 
   /* 現在王手になっているかどうか */
-  const Position kingPosition 
-    = state.template getKingPosition<P>();
-  const bool under_attack
-    = state.hasEffectBy(PlayerTraits<P>::opponent, kingPosition);
-  ntesuki_assert (under_attack || (pass_left > 0));
+  ntesuki_assert (EffectUtil::isKingInCheck(P, state) ||
+		  (pass_left > 0));
 
   //n が少ないときの結果を参照
   if (pass_left > 0 &&
@@ -336,7 +310,7 @@ defenseForProof(PdNtesukiRecord* record,
    */
   if (record->needMoveGeneration<attacker>())
   {
-    record->setUpDefenseNode<P>(state, gdm, under_attack, last_to);
+    record->setUpDefenseNode<P>(state, gdm, last_to);
     if (record->moves<attacker>().empty())
     {
       result = ProofDisproof::NoEscape();
@@ -410,7 +384,7 @@ defenseForProof(PdNtesukiRecord* record,
     /* パスを調べる */
     else if (move.isPass())
     {
-      ntesuki_assert(!under_attack);
+      ntesuki_assert(!EffectUtil::isKingInCheck(P, state));
       ntesuki_assert (pass_left > 0);
 
       if (record_child->getValue<attacker>(pass_left - 1).isFinal())
@@ -443,7 +417,7 @@ defenseForProof(PdNtesukiRecord* record,
     /* 反撃の手を調べる */
     else if (move.isAttackBack())
     {
-      ntesuki_assert(!under_attack);
+      ntesuki_assert(!EffectUtil::isKingInCheck(P, state));
       ntesuki_assert(pass_left > 0);
 
       if (record_child->getValue<defender>(pass_left - 1).isFinal())

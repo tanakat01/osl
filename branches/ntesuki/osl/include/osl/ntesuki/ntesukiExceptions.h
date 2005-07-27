@@ -39,16 +39,6 @@ namespace osl
   namespace ntesuki
   {
     /**
-     * Throwed when the read node limit is reached.
-     */
-    struct ReadNodeLimit : std::runtime_error
-    {
-      ReadNodeLimit() : std::runtime_error("read node limit")
-      {
-      }
-    };
-
-    /**
      * Throwed when something wrong happend with the df-pn search.
      */
     struct DfpnError : std::runtime_error

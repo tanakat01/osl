@@ -1,8 +1,10 @@
 #include "pdNtesukiRecord.h"
-#include "osl/checkmate/immediateCheckmate.h"
+#include "osl/checkmate/fixedDepthSearcher.h"
+#include "osl/checkmate/fixedDepthSearcher.tcc"
 #include "osl/checkmate/libertyEstimator.h"
 #include "osl/threatmate/richPredictor.h"
 #include "osl/threatmate/kfendPredictor.h"
+#include "osl/effect_util/effectUtil.h"
 
 template <osl::Player P>
 void
@@ -49,18 +51,19 @@ propagate_disproof(int pass_left)
  */
 template <osl::Player P>
 void osl::ntesuki::PdNtesukiRecord::
-setUpAttackNode(const NumEffectState& state,
+setUpAttackNode(NumEffectState& state,
 		NtesukiAttackMoveGenerator *gam,
-		int pass_left,
 		bool generate_move)
 {
   const Player attacker = P;
 
   ntesuki_assert(moves<attacker>().empty());
+
   //first see if we have an immediate checmate
   Move check_move;
-
-  if (ImmediateCheckmate::hasCheckmateDrop<P>(state, check_move))
+  FixedDepthSearcher fixed_searcher(state);
+  if (EffectUtil::isKingInCheck(P, state) &&
+      fixed_searcher.hasCheckmateMove<attacker>(2 ,check_move).isCheckmateSuccess())
   {
     NtesukiMove ntesuki_move(check_move);
     ntesuki_move.setCheck();
@@ -96,6 +99,7 @@ setUpAttackNode(const NumEffectState& state,
     move_it->setThreatmateProb(threatmate::RichPredictor().predict(state, move_it->getMove()));
     //move_it->setThreatmateProb(KfendPredictor::predict(state, move_it->getMove()) ? 1.0 : 0.0);
   }
+  std::fill(isntesuki<P>().begin(), isntesuki<P>().end(), 100);
 }
 
 
@@ -103,7 +107,6 @@ template <osl::Player P>
 void osl::ntesuki::PdNtesukiRecord::
 setUpDefenseNode(const NumEffectState& state,
 		 NtesukiDefenseMoveGenerator *gdm,
-		 bool under_attack,
 		 const Position& last_to)
 {
   const Player attacker = PlayerTraits<P>::opponent;
@@ -123,7 +126,7 @@ setUpDefenseNode(const NumEffectState& state,
     move_it->setHEstimates(proof, disproof);
   }
 
-  if (!under_attack)
+  if (!EffectUtil::isKingInCheck(P, state))
   {
     NtesukiMove pass = NtesukiMove(Move::PASS(P));
     pass.setHEstimates(1, 1);
@@ -250,6 +253,7 @@ setResult(int i,
 	  const PdNtesukiRecord* d,
 	  bool bs)
 {
+  assert(r != ProofDisproof::Bottom());
   if(values<P>()[i].isFinal())
   {/* TODO something that should dissapear,
     * as this is a result of a loop losing pieces

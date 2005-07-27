@@ -130,7 +130,7 @@ attackForDisproof(PdNtesukiRecord* record,
   if (record->needMoveGeneration<attacker>())
   {
     TRY_DFPN;
-    record->setUpAttackNode<P>(state, gam, pass_left);
+    record->setUpAttackNode<P>(state, gam);
     CATCH_DFPN;
     if (record->getValue<attacker>(pass_left).isCheckmateSuccess())
     {
@@ -359,7 +359,7 @@ defenseForDisproof(PdNtesukiRecord* record,
     {
       TRY_DFPN;
       result = ProofDisproof::LoopDetection();
-      NtesukiMove& move = record->moves<attacker>().addMove(*best_move);
+      NtesukiMove& move = record->moves<attacker>().add(*best_move);
       move.setRecord(record_child);
       move.setCheckmateFail<attacker>(pass_left);
       record->setResult<attacker>(pass_left, result, &move, NULL, true);
@@ -401,7 +401,7 @@ defenseForDisproof(PdNtesukiRecord* record,
       TRY_DFPN;
       ntesuki_assert(record_child);
       result = ProofDisproof::NoCheckmate();
-      NtesukiMove& move = record->moves<attacker>().addMove(*best_move);
+      NtesukiMove& move = record->moves<attacker>().add(*best_move);
       move.setRecord(record_child);
       move.setCheckmateFail<attacker>(pass_left);
       record->setResult<attacker>(pass_left, result, &move, NULL, true);
@@ -426,7 +426,7 @@ defenseForDisproof(PdNtesukiRecord* record,
     {
       TRY_DFPN;
       result = ProofDisproof::LoopDetection();
-      NtesukiMove& move = record->moves<attacker>().addMove(*best_move);
+      NtesukiMove& move = record->moves<attacker>().add(*best_move);
       move.setRecord(record_child);
       move.setCheckmateFail<attacker>(pass_left);
       record->setResult<attacker>(pass_left, result, &move, NULL, true);
@@ -467,7 +467,7 @@ defenseForDisproof(PdNtesukiRecord* record,
     {
       TRY_DFPN;
       result = ProofDisproof::NoCheckmate();
-      NtesukiMove& move = record->moves<attacker>().addMove(*best_move);
+      NtesukiMove& move = record->moves<attacker>().add(*best_move);
       move.setRecord(record_child);
       move.setCheckmateFail<attacker>(pass_left);
       record->setResult<attacker>(pass_left, result, &move, NULL, true);

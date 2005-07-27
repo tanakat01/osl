@@ -44,9 +44,9 @@ namespace osl
 	Age() : val(0) {}
 
 	unsigned int getAttackBackSuccess() const { return val & 0xffff; }
-	void incAttackBackSuccess() { val += 1; ntesuki_assert(val < 0xffff); }
+	void incAttackBackSuccess() { val += 1; assert(val < 0xffff); }
 	unsigned int getAttackBackFail() const { return (val >> 16) & 0xffff; }
-	void incAttackBackFail() { val += (1 << 16); ntesuki_assert(val < 0xffff); }
+	void incAttackBackFail() { val += (1 << 16); assert(val < 0xffff); }
       };
 
 
@@ -59,9 +59,11 @@ namespace osl
       typedef CArray<PdNtesukiResult, SIZE> values_t;
       typedef CArray<NtesukiMove *, SIZE> moves_t;
       typedef CArray<const PdNtesukiRecord *, SIZE> records_t;
+      typedef CArray<int, SIZE> isntesuki_t;
       values_t values_black, values_white;
       moves_t best_move_black, best_move_white;
       records_t dominator_black, dominator_white;
+      isntesuki_t isntesuki_black, isntesuki_white;
       NtesukiMoveList moves_black, moves_white;
 
       PdNtesukiResult value_before_final;/** setResult で final な値を設定される直前の result  */
@@ -116,6 +118,22 @@ namespace osl
 	  return dominator_black;
 	else
 	  return dominator_white;
+      }
+
+      template <Player P> isntesuki_t& isntesuki()
+      {
+	if (P == BLACK)
+	  return isntesuki_black;
+	else
+	  return isntesuki_white;
+      }
+
+      template <Player P> const isntesuki_t& isntesuki() const
+      {
+	if (P == BLACK)
+	  return isntesuki_black;
+	else
+	  return isntesuki_white;
       }
 
       template <Player P> void
@@ -252,13 +270,13 @@ namespace osl
 
       void setVisited()
       {
-	ntesuki_assert (!visited);
+	assert (!visited);
 	visited = true;
       }
 
       void resetVisited()
       {
-	ntesuki_assert (visited);
+	assert (visited);
 	visited = false;
       }
 
@@ -308,6 +326,55 @@ namespace osl
       }
 
       /**
+       * 
+       */
+      template <osl::Player P>
+      bool shouldRead(int i, PdNtesukiRecord *parent)
+      {
+	if (isntesuki<P>()[i] == -1)
+	{
+	  return true;
+	}
+	else if (isntesuki<P>()[i] < parent->isntesuki<P>()[i])
+	{
+	  isntesuki<P>()[i] = parent->isntesuki<P>()[i];
+	  return true;
+	}
+	return false;
+      }
+      
+      template <osl::Player P>
+      int getNtesukiReadLimit(int i)
+      {
+	return isntesuki<P>()[i];
+      }
+
+      template <osl::Player P>
+      void nextNtesukiReadLimit(int i)
+      {
+	isntesuki<P>()[i] += 1;
+      }
+
+      template <osl::Player P>
+      void setNtesuki(int i)
+      {
+	assert(isntesuki<P>()[i] != -1);
+	isntesuki<P>()[i] = -1;
+      }
+
+      template <osl::Player P>
+      bool isNtesuki(int i) const
+      {
+	return isntesuki<P>()[i] == -1;
+      }
+
+      template <osl::Player P>
+      int getNtesuki(int i) const
+      {
+	return isntesuki<P>()[i];
+      }
+
+      /**
        * 最初に訪ずれたとき，手生成等を行う
        */
       template <osl::Player P>
@@ -318,15 +385,13 @@ namespace osl
 
 
       template <osl::Player P> void
-      setUpAttackNode(const NumEffectState& state,
+      setUpAttackNode(NumEffectState& state,
 		      NtesukiAttackMoveGenerator *gam,
-		      int pass_left,
 		      bool generate_move = true);
 
       template <Player P> void
       setUpDefenseNode(const NumEffectState& state,
 		       NtesukiDefenseMoveGenerator *gdm,
-		       bool under_attack,
 		       const Position& last_to);
 
       bool operator==(const PdNtesukiRecord& record)
@@ -344,12 +409,12 @@ namespace osl
       VisitLock(PdNtesukiRecord* record)
 	: record(record)
       {
-	ntesuki_assert(!record->isVisited());
+	assert(!record->isVisited());
 	record->setVisited();
       }
       ~VisitLock()
       {
-	ntesuki_assert(record->isVisited());
+	assert(record->isVisited());
 	record->resetVisited();
       }
     };
@@ -361,12 +426,12 @@ namespace osl
       UnVisitLock(PdNtesukiRecord* record)
 	: record(record)
       {
-	ntesuki_assert(record->isVisited());
+	assert(record->isVisited());
 	record->resetVisited();
       }
       ~UnVisitLock()
       {
-	ntesuki_assert(!record->isVisited());
+	assert(!record->isVisited());
 	record->setVisited();
       }
     };
