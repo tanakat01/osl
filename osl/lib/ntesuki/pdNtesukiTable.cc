@@ -135,7 +135,7 @@ checkAttackDisproof(const PdNtesukiTable* table,
     //set by dominance
     return true;
   }
-
+  
   if (record->getValue<attacker>(pass_left) == ProofDisproof::LoopDetection())
     return true;//TODO twin list
   else if (record->getValue<attacker>(pass_left) == ProofDisproof::AttackBack())
@@ -157,10 +157,10 @@ checkAttackDisproof(const PdNtesukiTable* table,
     {
       continue;
     }
-
+    
     const HashKey key_child = key.newHashWithMove(m.getMove());
     const PdNtesukiRecord* record_child = table->find(key_child);
-
+    
     if (m.isPawnDropCheckmate())
     {
       if (record_child->getValueSlow(attacker, pass_left) !=  ProofDisproof::NoEscape())
@@ -172,13 +172,26 @@ checkAttackDisproof(const PdNtesukiTable* table,
       continue;
     }
 
-    if (!record->getDominator<attacker>(pass_left) &&
-	(!record_child || 
-	 !(record_child->getValue<attacker>(pass_left).isCheckmateFail())))
+    if (record->getDominator<attacker>(pass_left))
+    {
+      continue;
+    }
+    else if(!record_child)
     {
       dump_error(key, record, key_child, record_child, m, pass_left);
       return false;
     }
+#if 0
+    else if (record_child->isNtesuki<attacker>(pass_left))
+    {
+      continue;
+    }
+    else if (!record_child->getValue<attacker>(pass_left).isCheckmateFail())
+    {
+      dump_error(key, record, key_child, record_child, m, pass_left);
+      return false;
+    }
+#endif
   }
   return true;
 }

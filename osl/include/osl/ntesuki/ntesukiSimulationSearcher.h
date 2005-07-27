@@ -59,7 +59,6 @@ namespace osl
       template<Player P>
       bool
       isSafeMove(const NtesukiMove& move,
-		 bool under_attack,
 		 PdNtesukiRecord* record,
 		 int pass_left);
       /**

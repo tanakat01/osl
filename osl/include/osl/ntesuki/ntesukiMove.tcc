@@ -44,8 +44,8 @@ void
 osl::ntesuki::NtesukiMove::
 setCheckmateSuccess(int pass_left)
 {
-  ntesuki_assert(!(flags & is_success_flag<P>(pass_left)));
-  ntesuki_assert(!(flags & is_fail_flag<P>(pass_left)));
+  assert(!(flags & is_success_flag<P>(pass_left)));
+  assert(!(flags & is_fail_flag<P>(pass_left)));
   flags |= is_success_flag<P>(pass_left);
 };
 

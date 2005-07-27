@@ -21,6 +21,8 @@ PdNtesukiRecord(signed short distance,
   std::fill(best_move_white.begin(), best_move_white.end(), (NtesukiMove*)NULL);
   std::fill(dominator_black.begin(), dominator_black.end(), (PdNtesukiRecord*)NULL);
   std::fill(dominator_white.begin(), dominator_white.end(), (PdNtesukiRecord*)NULL);
+  std::fill(isntesuki_black.begin(), isntesuki_black.end(), 0);
+  std::fill(isntesuki_white.begin(), isntesuki_white.end(), 0);
 #ifdef USE_DOMINANCE
   lookup_same_board_list();
 #endif
@@ -97,30 +99,26 @@ namespace osl
 
     template
     void PdNtesukiRecord::
-    setUpAttackNode<BLACK>(const NumEffectState& state,
+    setUpAttackNode<BLACK>(NumEffectState& state,
 			   NtesukiAttackMoveGenerator *gam,
-			   int pass_left,
 			   bool generate_move);
 
     template
     void PdNtesukiRecord::
-    setUpAttackNode<WHITE>(const NumEffectState& state,
+    setUpAttackNode<WHITE>(NumEffectState& state,
 			   NtesukiAttackMoveGenerator *gam,
-			   int pass_left,
 			   bool generate_move);
 
     template
     void PdNtesukiRecord::
     setUpDefenseNode<BLACK>(const NumEffectState& state,
 			    NtesukiDefenseMoveGenerator *gdm,
-			    bool under_attack,
 			    const Position& last_to);
     
     template
     void PdNtesukiRecord::
     setUpDefenseNode<WHITE>(const NumEffectState& state,
 			    NtesukiDefenseMoveGenerator *gdm,
-			    bool under_attack,
 			    const Position& last_to);
     std::ostream&
     operator<<(std::ostream& os, const PdNtesukiRecord& record)

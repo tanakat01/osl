@@ -1,9 +1,65 @@
 #include "osl/ntesuki/ntesukiSearcher.tcc"
 
-template int osl::ntesuki::NtesukiSearcher::search<BLACK>();
-template int osl::ntesuki::NtesukiSearcher::search<WHITE>();
+/* ===================
+ * Constructor / Destructor
+ */
+osl::ntesuki::NtesukiSearcher::
+NtesukiSearcher(State& state,
+		NtesukiAttackMoveGenerator *gam,
+		NtesukiDefenseMoveGenerator *gdm,
+		unsigned int table_limit,
+		volatile bool *stop_flag,
+		bool verbose,
+		int maxPass)
+  : state(state), gam(gam), gdm(gdm),
+    node_count(0),
+    maxPass(maxPass),  verbose(verbose), stop_flag(stop_flag),
+    path(state.getTurn()),
+    table(table_limit, verbose),
+    simulator(state, gam, gdm, path, table, verbose),
+    blockByAttackBack(0), blockByPass(0),
+    attack_back_estimated_proof(ProofDisproof::BigProofNumber),
+    attack_back_estimated_disproof(ProofDisproof::BigProofNumber),
+    pass_estimated_proof(1),
+    pass_estimated_disproof(1),
+    pass_proof(10),
+    pass_disproof(50)
+{
+  if (this->maxPass > (int)PdNtesukiRecord::SIZE)
+    this->maxPass = PdNtesukiRecord::SIZE;
+}
 
-template class osl::ntesuki::NtesukiSearcher::StateModifier<BLACK>;
-template class osl::ntesuki::NtesukiSearcher::StateModifier<WHITE>;
+osl::ntesuki::NtesukiSearcher::
+~NtesukiSearcher()
+{
+  if (verbose)
+  {
+    std::cerr << "~NtesukiSearcher "
+	      << table.size()
+	      << "/" << node_count
+	      << "/" << read_node_limit << "\n";
+  }
+}
+
+PdNtesukiTable& 
+osl::ntesuki::NtesukiSearcher::
+getTable()
+{
+  return table;
+}
+
+/* explicit instantiation
+ */
+namespace osl
+{
+  namespace ntesuki
+  {
+    template int NtesukiSearcher::search<BLACK>();
+    template int NtesukiSearcher::search<WHITE>();
+
+    template class NtesukiSearcher::StateModifier<BLACK>;
+    template class NtesukiSearcher::StateModifier<WHITE>;
+  }
+}
 
 

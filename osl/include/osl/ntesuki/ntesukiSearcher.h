@@ -75,6 +75,7 @@ namespace osl
       ProofDisproof::DISPROOF_LIMIT - 1;
       unsigned int attack_back_estimated_proof, attack_back_estimated_disproof;
       unsigned int pass_estimated_proof, pass_estimated_disproof;
+      unsigned int pass_proof, pass_disproof;
 
     public:
       NtesukiSearcher(State& state,
@@ -131,6 +132,11 @@ namespace osl
        * 受け手の反撃に関する OraclePool を Populate する
        */
       template <Player P> void populateAttackBackOraclePool(int);
+      template <Player P> bool verifyNtesuki(PdNtesukiRecord* record,
+					     unsigned short distance,
+					     unsigned int proof_limit,
+					     unsigned int disproof_limit,
+					     int pass_left);
     public:
       /* ======================
        * 外から呼ばれる関数
@@ -148,6 +154,7 @@ namespace osl
 
       PdNtesukiTable& getTable();
       int getNodeCount() const { return node_count; }
+      bool exceedReadNodeLimit() const {return node_count > read_node_limit;}
 
     };
   } //ntesuki

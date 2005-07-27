@@ -32,8 +32,23 @@ NtesukiMoveList(const NumEffectState& state,
  * 勝敗に関係する flags や record 等の情報は保持しないので注意.
  * 通常の追加の場合には push_front を用いること.
  */
+const osl::ntesuki::NtesukiMove& osl::ntesuki::NtesukiMoveList::
+find(const NtesukiMove& move) const
+{
+  const_iterator it;
+  for (it = begin(); it != end(); it++)
+  {
+    if(it->getMove() == move.getMove())
+    {
+      return *it;
+    }
+  }
+
+  return *it;
+}
+
 osl::ntesuki::NtesukiMove& osl::ntesuki::NtesukiMoveList::
-addMove(const NtesukiMove& move)
+add(const NtesukiMove& move)
 {
   ntesuki_assert(!move.isAttackBack());
   for (iterator it = begin(); it != end(); it++)

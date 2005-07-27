@@ -272,14 +272,12 @@ void NtesukiSearcherTest::testRecognizeAttackBack1()
     gdm(new defense_t());
   NtesukiSearcher searcher(nState, gam.get(), gdm.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
 
-  try
+  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), 640000);
+  if (!searcher.exceedReadNodeLimit())
   {
-    const int ntesuki_num = searcher.searchSlow(nState.getTurn());
     CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
   }
-  catch (ReadNodeLimit err)
-  {
-  }
+
   const PdNtesukiTable& table = searcher.getTable();
   const PdNtesukiRecord *record = table.find(key);
   if (record)
