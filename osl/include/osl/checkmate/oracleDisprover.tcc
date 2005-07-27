@@ -550,7 +550,7 @@ defense(CheckHashRecord *record, const DisproofOracleDefense<P>& oracle)
       record->setLoopDetection(path, *record->getBestMove(), 
 			       record->getBestMove()->record);
     }
-    CheckmateRecorder::setLeaveReason("loop confirmation");
+    CheckmateRecorder::setLeaveReason("loop confirmation (v)");
     return;
   }
   if (const TwinEntry *loop = record->getBestMove()->findLoop(path, table.getTwinTable()))
@@ -566,7 +566,7 @@ defense(CheckHashRecord *record, const DisproofOracleDefense<P>& oracle)
       record->setLoopDetectionTryMerge<P>
 	(path, *record->getBestMove(), loop->loopTo);
     }
-    CheckmateRecorder::setLeaveReason("loop confirmation");
+    CheckmateRecorder::setLeaveReason("loop confirmation (t)");
     return;
   }
   
@@ -592,6 +592,20 @@ defense(CheckHashRecord *record, const DisproofOracleDefense<P>& oracle)
 
 	if (record->proofDisproof().isFinal())
 	  return;
+      }
+      else
+      {
+#ifdef CHECKMATE_DEBUG
+	CheckmateRecorder::DepthTracer::stream() << "oracle expand fail\n";
+	if (oracle.guide)
+	  oracle.guide->dump(CheckmateRecorder::DepthTracer::stream(),1);
+	else
+	  CheckmateRecorder::DepthTracer::stream() << "no guide\n";
+	if (oracle.next_guide)
+	  oracle.next_guide->dump(CheckmateRecorder::DepthTracer::stream(),1);
+	else
+	  CheckmateRecorder::DepthTracer::stream() << "no next guide\n";
+#endif
       }
     }
     if (pdp.isCheckmateFail())

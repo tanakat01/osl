@@ -18,7 +18,8 @@ DisproofPieces::attack(const CheckMoveList& moves, const SimpleState& state,
       if (! p->record->proofDisproof().isCheckmateFail())
       {
 	// 打歩詰の場合
-	assert(p->record->proofDisproof() == ProofDisproof::NoEscape());
+	assert((p->record->proofDisproof() == ProofDisproof::NoEscape())
+	       || p->flags.isSet(MoveFlags::NoPromote));
 	continue;
       }
       check_assert(p->record->hasDisproofPieces()

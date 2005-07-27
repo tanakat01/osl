@@ -141,13 +141,15 @@ namespace osl
       DisproofOracleAttack(const CheckHashRecord *g, const PathEncoding& p)
 	: guide(g), path(p)
       {
-	if (guide && 
-	    (! (guide->proofDisproof().isCheckmateFail()
-		|| guide->findLoopInList(path))))
+	if (guide && (! guide->proofDisproof().isCheckmateFail())
+	    && (! guide->findLoopInList(path)))
 	{
+	  if (! guide->twins.empty())
+	    path = guide->twins.begin()->path;
+	  else
+	    guide = 0;
 	  // TODO: ここに来るのは LoopDetection に失敗した時だけなので
 	  // 事前に効率的に判定したい
-	  guide = 0;
 	}
 	check_assert((!guide) 
 		     || guide->proofDisproof().isCheckmateFail()
