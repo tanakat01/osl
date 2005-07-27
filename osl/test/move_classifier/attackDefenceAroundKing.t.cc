@@ -49,7 +49,7 @@ AttackDefenceAroundKingTest::test25White ()
 "P3 * -FU *  *  *  * -KI-FU-FU\n"
 "P4 * +FU * -FU *  *  *  *  *\n"
 "P5 *  * -KE * +FU *  * +FU *\n"
-"P6+KE * +FU * +GI *  *  * +FU\n"
+"P6+KE * -FU * +GI *  *  * +FU\n"
 "P7 *  * -UM *  *  *  *  *  *\n"
 "P8 *  * +FU *  *  *  *  *  * \n"
 "P9+OU *  * -GI * -KA *  * -NG\n"
