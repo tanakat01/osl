@@ -72,6 +72,7 @@ namespace osl
 void osl::checkmate::analyzer::
 DotWriter::showRecord(const CheckHashRecord *record)
 {
+  assert(record);
   if (! visited->insert(record).second)
     return;
   
@@ -129,7 +130,11 @@ DotWriter::showMove(const CheckHashRecord *from, const CheckMove& move)
     return;
   }
   const CheckHashRecord *record = move.record;
-
+  if (! record)
+  {
+    assert(move.flags.isSet(MoveFlags::ImmediateCheckmate));
+    return;
+  }
   showRecord(record);
   int weight = 1;
   if (move.flags.isSet(MoveFlags::Upward))
@@ -206,6 +211,7 @@ TreeStreamWriter::~TreeStreamWriter()
 void osl::checkmate::analyzer::
 TreeStreamWriter::showRecord(const CheckHashRecord *record)
 {
+  assert(record);
   (*os) << header() << ' ' << record->proofDisproof() << ' ' << record->filter;
   if (record->hasBestMove())
   {
