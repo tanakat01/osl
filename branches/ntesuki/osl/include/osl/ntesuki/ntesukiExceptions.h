@@ -27,6 +27,7 @@ try\
 }\
 catch (DfpnError err)\
 {\
+ std::cerr << *record;\
  ntesuki_assert(false);\
 }
 #else

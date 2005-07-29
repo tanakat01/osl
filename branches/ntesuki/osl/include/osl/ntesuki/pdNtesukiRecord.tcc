@@ -22,6 +22,7 @@ propagate_proof(int pass_left)
 			 getBestMove<P>(pass_left), this, false);
 	return;
       }
+      assert(it->getValue<P>(pass_left).isCheckmateSuccess());
     }
   }
 }
@@ -42,6 +43,7 @@ propagate_disproof(int pass_left)
 			 getBestMove<P>(pass_left), this, false);
 	return;
       }
+      assert(it->getValue<P>(pass_left).isCheckmateFail());
     }
   }
 }
@@ -56,29 +58,24 @@ setUpAttackNode(NumEffectState& state,
 		bool generate_move)
 {
   const Player attacker = P;
+  const Player O = PlayerTraits<P>::opponent;
 
   ntesuki_assert(moves<attacker>().empty());
 
   //first see if we have an immediate checmate
   Move check_move;
   FixedDepthSearcher fixed_searcher(state);
-  if (EffectUtil::isKingInCheck(P, state) &&
-      fixed_searcher.hasCheckmateMove<attacker>(2 ,check_move).isCheckmateSuccess())
+  if (!EffectUtil::isKingInCheck(P, state) &&
+      fixed_searcher.hasCheckmateMove<P>(2 ,check_move).isCheckmateSuccess())
   {
-    NtesukiMove ntesuki_move(check_move);
-    ntesuki_move.setCheck();
-    ntesuki_move.setImmediateCheckmate<P>();
+    NtesukiMove& best_move = moves<P>().add(check_move);
+    best_move.setCheck();
+    best_move.setImmediateCheckmate<P>();
 
-    moves<attacker>().push_front(ntesuki_move);
-    std::fill(best_move<P>().begin(), best_move<P>().end(), &moves<P>().front());
+    moves<O>().addAttackBack(this);
 
-    const Player O = PlayerTraits<P>::opponent;
-    std::fill(values<P>().begin(), values<P>().end(), ProofDisproof::Checkmate());
-    std::fill(values<O>().begin(), values<O>().end(), ProofDisproof::AttackBack());
-
-    NtesukiMove& move_ab = moves<O>().addAttackBack(this);
-    std::fill(best_move<O>().begin(), best_move<O>().end(), &move_ab);
-    std::fill(dominator<O>().begin(), dominator<O>().end(), (PdNtesukiRecord*)NULL);
+    setResult<P>(0, ProofDisproof::Checkmate(),
+		 &best_move, NULL, false);
 
     return;
   }
@@ -105,13 +102,32 @@ setUpAttackNode(NumEffectState& state,
 
 template <osl::Player P>
 void osl::ntesuki::PdNtesukiRecord::
-setUpDefenseNode(const NumEffectState& state,
+setUpDefenseNode(NumEffectState& state,
 		 NtesukiDefenseMoveGenerator *gdm,
 		 const Position& last_to)
 {
   const Player attacker = PlayerTraits<P>::opponent;
+  const Player O = PlayerTraits<P>::opponent;
 
   ntesuki_assert(moves<attacker>().empty());
+  //first see if we have an immediate checmate
+  Move check_move;
+  FixedDepthSearcher fixed_searcher(state);
+  if (!EffectUtil::isKingInCheck(P, state) &&
+      fixed_searcher.hasCheckmateMove<P>(2 ,check_move).isCheckmateSuccess())
+  {
+    NtesukiMove& best_move = moves<P>().add(check_move);
+    best_move.setCheck();
+    best_move.setImmediateCheckmate<P>();
+
+    moves<O>().addAttackBack(this);
+
+    setResult<P>(0, ProofDisproof::Checkmate(),
+		 &best_move, NULL, false);
+
+    return;
+  }
+
   gdm->generateSlow(P, state, moves<attacker>(), last_to);
 
   for (NtesukiMoveList::iterator move_it = moves<attacker>().begin();
@@ -253,7 +269,6 @@ setResult(int i,
 	  const PdNtesukiRecord* d,
 	  bool bs)
 {
-  assert(r != ProofDisproof::Bottom());
   if(values<P>()[i].isFinal())
   {/* TODO something that should dissapear,
     * as this is a result of a loop losing pieces
@@ -264,6 +279,7 @@ setResult(int i,
 
   ntesuki_assert(!values<P>()[i].isFinal());
   ntesuki_assert(!best_move<P>()[i]);
+  ntesuki_assert(!dominator<P>()[i]);
 
   by_simulation = bs;
 
@@ -285,7 +301,7 @@ setResult(int i,
   if (m)
   {
     ntesuki_assert(r.isFinal());
-    ntesuki_assert(m->getRecord() || d);
+    ntesuki_assert(m->getRecord() || m->isImmediateCheckmate() || d);
     if (m->isAttackBack()) ntesuki_assert(r == ProofDisproof::AttackBack());
   }
 
