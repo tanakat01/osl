@@ -56,6 +56,7 @@ OBJS = 	\
 	$(patsubst %.o,effect_util/%.o,$(EFFECT_UTIL_OBJS)) \
 	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS)) \
 	$(patsubst %.o,brinkmate/%.o,$(BRINKMATE_OBJS)) \
+	$(patsubst %.o,threatmate/%.o,$(THREATMATE_OBJS)) \
 	stl/pool_allocator.o \
 	hash/boardKey.o hash/hashKey.o hash/hashKeyStack.o \
 	effect/numBitmapEffect.o \
@@ -142,6 +143,7 @@ GAME_PLAYING_OBJS = gameState.o computerPlayer.o csaLogger.o \
 	tableStack.o speculativeSearchPlayer.o
 BRINKMATE_OBJS = searcher.o brinkmateTable.o brinkmateState.o \
 	threatmatePool.o
+THREATMATE_OBJS = kfendPredictor.o richPredictor.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 DEPS = $(patsubst %.cc,.deps/%.cc.d,$(SRCS))

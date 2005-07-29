@@ -75,7 +75,7 @@ namespace osl
        */
       static int brinkmatePenalty(Player P, int limit)
       {
-	return (winByFoul(alt(P))*3/4+eval::convert(alt(P), limit*16)) & (~1);
+	return 0; //(winByFoul(alt(P))*3/4+eval::convert(alt(P), limit*16)) & (~1);
       }
       /**
        * 末端で詰めろがかかっている場合のペナルティ.
@@ -83,7 +83,7 @@ namespace osl
        */
       static int threatmatePenalty(Player P)
       {
-	return winByFoul(alt(P))/2;
+	return 0; //winByFoul(alt(P))/2;
       }
       /**
        * 勝かどうか. loop勝も含める
