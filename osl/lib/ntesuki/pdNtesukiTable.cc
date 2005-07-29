@@ -103,7 +103,7 @@ checkAttackProof(const osl::ntesuki::PdNtesukiTable* table,
   if (m == NULL)
   {
     std::cerr << "best move is not set\n"
-	      << key.getSignature()
+	      << *record
 	      << "\n";
     return false;
   }
@@ -289,25 +289,6 @@ checkDefenseDisproof(const osl::ntesuki::PdNtesukiTable* table,
    *  - The attack back holds:
    *     i.e. table<opponent>.find(key).getValue<attacker>(pass_left - 1).isCheckmateSuccess()
    */
-#if 0
-  if (record->getValue<attacker>(pass_left) == ProofDisproof::AttackBack())
-  {
-    if (record->getBestMove<attacker>(pass_left)->isAttackBack())
-    {
-      std::cerr << "value is attack back, although best move is not\n"
-		<< *record;
-      return false;
-    }
-    if (pass_left > 0 &&
-	!record->getValue<defender>(pass_left - 1).isCheckmateSuccess())
-    {
-      std::cerr << "value is attack back, although attack back is not proved\n"
-		<< *record;
-      return false;
-    }
-    return true;
-  }
-#endif
 
   //TODO loop
   if (record->getValue<attacker>(pass_left) == ProofDisproof::LoopDetection())
@@ -320,7 +301,6 @@ checkDefenseDisproof(const osl::ntesuki::PdNtesukiTable* table,
 	      << attacker << "\n"
 	      << *record << "\n"
 	      << pass_left << "\n"
-	      << key.getSignature()
 	      << "\n --" << m << "-->\n";
     return false;
   }
@@ -335,8 +315,7 @@ checkDefenseDisproof(const osl::ntesuki::PdNtesukiTable* table,
     std::cerr << "best move is attack back, but result is not?\nattacker:"
 	      << attacker << "\n pass_left"
 	      << pass_left << "\n"
-	      << *record << "\n"
-	      << key.getSignature() << "\n";
+	      << *record << "\n";
     return false;
   }
 
@@ -450,6 +429,30 @@ isConsistent(const PdNtesukiRecord* record,
     }
   }
 #endif
+  /* see if dominatior is set properly
+   */
+  Player player = BLACK;
+  for (int pcount = 0; pcount < 2; pcount++)
+  {
+    for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
+    {
+      const PdNtesukiRecord* dominator = record->getDominatorSlow(player, i);
+      if (dominator)
+      {
+	if (record->getValueSlow(player, i) !=
+	    dominator->getValueSlow(player, i))
+	{
+	  std::cerr << "result differ from dominator\n"
+		    << player << "\t" << i << "\n"
+		    << *record
+		    << *dominator;
+	  return false;
+	}
+      }
+    }
+    player = alt(player);
+  }
+
   /* Check if best_move is sane
    *  - best move should have a record, which should be the record after the move
    *  - if the best move is set for the player in turn, the position should be a
@@ -507,13 +510,14 @@ isConsistent(const PdNtesukiRecord* record,
 		    << " != "
 		    << record_child
 		    << "\n";
+	  if (dominance)
+	    std::cerr << *dominance;
 	  return false;
 	}
       
 	if (!(record->getValueSlow(player, i).isCheckmateSuccess()))
 	{
 	  std::cerr << "best move set for " << player << " and not a checkmate\n"
-		    << key.getSignature() << "\n"
 		    << "pass_left\t" << i
 		    << "\n" << *record;
 	  return false;
@@ -571,6 +575,8 @@ isConsistent(const PdNtesukiRecord* record,
 		    << " != "
 		    << record_child
 		    << "\n";
+	  if (dominance)
+	    std::cerr << *dominance;
 	  return false;
 	}
       }
@@ -606,32 +612,6 @@ isConsistent(const PdNtesukiRecord* record,
   }
   else//defender
   {
-    const Position defense_king_position
-      = state.getKingPosition(state.getTurn());
-    const bool under_attack
-      = state.hasEffectBy(alt(state.getTurn()), defense_king_position);
-
-    bool is_fail = true;
-    for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
-    {
-      if (!under_attack && 0 == i) continue;
-#if 0
-      if (record->getValue<attacker>(i).isCheckmateFail())
-      {
-	if (!is_fail)
-	{
-	  std::cerr << "\nntesuki fail set for " << i
-		    << " although results for less pass_lefts not disproved\n"
-		    << *record;
-	  return false;
-	}
-      }
-#endif
-      else
-      {
-	is_fail = false;
-      }
-    }
     for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
     {
       if ((record->getValue<attacker>(i).isCheckmateSuccess()))

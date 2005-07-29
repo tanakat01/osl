@@ -23,6 +23,8 @@ PdNtesukiRecord(signed short distance,
   std::fill(dominator_white.begin(), dominator_white.end(), (PdNtesukiRecord*)NULL);
   std::fill(isntesuki_black.begin(), isntesuki_black.end(), 0);
   std::fill(isntesuki_white.begin(), isntesuki_white.end(), 0);
+  std::fill(nodesread_black.begin(), nodesread_black.end(), 0);
+  std::fill(nodesread_white.begin(), nodesread_white.end(), 0);
 #ifdef USE_DOMINANCE
   lookup_same_board_list();
 #endif
@@ -111,13 +113,13 @@ namespace osl
 
     template
     void PdNtesukiRecord::
-    setUpDefenseNode<BLACK>(const NumEffectState& state,
+    setUpDefenseNode<BLACK>(NumEffectState& state,
 			    NtesukiDefenseMoveGenerator *gdm,
 			    const Position& last_to);
     
     template
     void PdNtesukiRecord::
-    setUpDefenseNode<WHITE>(const NumEffectState& state,
+    setUpDefenseNode<WHITE>(NumEffectState& state,
 			    NtesukiDefenseMoveGenerator *gdm,
 			    const Position& last_to);
     std::ostream&

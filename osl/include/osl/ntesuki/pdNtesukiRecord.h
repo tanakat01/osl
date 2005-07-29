@@ -59,11 +59,13 @@ namespace osl
       typedef CArray<PdNtesukiResult, SIZE> values_t;
       typedef CArray<NtesukiMove *, SIZE> moves_t;
       typedef CArray<const PdNtesukiRecord *, SIZE> records_t;
-      typedef CArray<int, SIZE> isntesuki_t;
+      typedef CArray<char, SIZE> isntesuki_t;
+      typedef CArray<short, SIZE - 1> nodesread_t;
       values_t values_black, values_white;
       moves_t best_move_black, best_move_white;
       records_t dominator_black, dominator_white;
       isntesuki_t isntesuki_black, isntesuki_white;
+      nodesread_t nodesread_black,  nodesread_white;
       NtesukiMoveList moves_black, moves_white;
 
       PdNtesukiResult value_before_final;/** setResult で final な値を設定される直前の result  */
@@ -135,6 +137,23 @@ namespace osl
 	else
 	  return isntesuki_white;
       }
+
+      template <Player P> nodesread_t& nodesread()
+      {
+	if (P == BLACK)
+	  return nodesread_black;
+	else
+	  return nodesread_white;
+      }
+
+      template <Player P> const nodesread_t& nodesread() const
+      {
+	if (P == BLACK)
+	  return nodesread_black;
+	else
+	  return nodesread_white;
+      }
+
 
       template <Player P> void
       setFinal(int i,
@@ -326,7 +345,7 @@ namespace osl
       }
 
       /**
-       * 
+       * NTESUKI であるかをどこまで確認したか.
        */
       template <osl::Player P>
       bool shouldRead(int i, PdNtesukiRecord *parent)
@@ -352,7 +371,8 @@ namespace osl
       template <osl::Player P>
       void nextNtesukiReadLimit(int i)
       {
-	isntesuki<P>()[i] += 1;
+	if (isntesuki<P>()[i] < 8)
+	  isntesuki<P>()[i] += 1;
       }
 
       template <osl::Player P>
@@ -375,6 +395,22 @@ namespace osl
       }
 
       /**
+       * LESS_NTESUKI を調べるために，どこまで読まれたか
+       */
+      template <Player P>
+      const short getNodesRead(int pass_left) const
+      {
+	return nodesread<P>()[pass_left];
+      }
+
+      template <Player P>
+      void setNodesRead(int pass_left, int n)
+      {
+	if (n > SHRT_MAX) n = SHRT_MAX;
+	nodesread<P>()[pass_left] = n;
+      }
+
+      /**
        * 最初に訪ずれたとき，手生成等を行う
        */
       template <osl::Player P>
@@ -390,7 +426,7 @@ namespace osl
 		      bool generate_move = true);
 
       template <Player P> void
-      setUpDefenseNode(const NumEffectState& state,
+      setUpDefenseNode(NumEffectState& state,
 		       NtesukiDefenseMoveGenerator *gdm,
 		       const Position& last_to);
 

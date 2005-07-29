@@ -311,6 +311,13 @@ defenseForProof(PdNtesukiRecord* record,
   if (record->needMoveGeneration<attacker>())
   {
     record->setUpDefenseNode<P>(state, gdm, last_to);
+    if (record->getValue<attacker>(pass_left).isCheckmateFail())
+    {
+      /* Immediate Checkmate */
+      result = ProofDisproof::NoCheckmate();
+      RETURN;
+    }
+
     if (record->moves<attacker>().empty())
     {
       result = ProofDisproof::NoEscape();
