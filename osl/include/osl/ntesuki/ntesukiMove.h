@@ -26,6 +26,8 @@ namespace osl
 	ATTACK_BACK_FLAG = 4,		/** If this move is an attack back. */
 	IMMEDIATE_CHECKMATE = 8,	/** If this move is an immidiate checkmate. */
 	TO_OLDER_CHILD = 16,		/** If the distance of the parent is larger than the child */
+	NOPROMOTE = 32,			/** A promotable PAWN,ROOK,BISHOP move without promotion */
+	INTERPOSE = 64,			/** Aigoma */
 	//32, 64, 128 not used
 	WHITE_SHIFT = 4,
 	IS_SUCCESS_SHIFT = 16,		/** This move leads to checkmate success. */
@@ -72,6 +74,14 @@ namespace osl
       /* if it is a check move */
       void setCheck();
       bool isCheck() const;
+
+      /* interpose */
+      void setInterpose();
+      bool isInterpose() const;
+
+      /* nopromote */
+      void setNoPromote();
+      bool isNoPromote() const;
 
       /* if it is a move to an child with less depth */
       void setToOld();

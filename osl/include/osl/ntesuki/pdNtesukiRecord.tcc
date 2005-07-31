@@ -5,6 +5,10 @@
 #include "osl/threatmate/richPredictor.h"
 #include "osl/threatmate/kfendPredictor.h"
 #include "osl/effect_util/effectUtil.h"
+#include "osl/checkmate/pawnCheckmateMoves.h"
+
+#define PAWN_CHECKMATE_SENSITIVE
+#define DELAY_INTERPOSE
 
 template <osl::Player P>
 void
@@ -48,6 +52,53 @@ propagate_disproof(int pass_left)
   }
 }
 
+namespace osl
+{
+  namespace ntesuki
+  {
+    template <class NumEffectState>
+    Ptype getCheapestDrop(Player turn, const NumEffectState& state)
+    {
+      if (state.hasPieceOnStand(turn, PAWN))
+	return PAWN;
+      if (state.hasPieceOnStand(turn, LANCE))
+	return LANCE;
+      if (state.hasPieceOnStand(turn, KNIGHT))
+	return KNIGHT;
+      if (state.hasPieceOnStand(turn, SILVER))
+	return SILVER;
+      if (state.hasPieceOnStand(turn, GOLD))
+	return GOLD;
+      if (state.hasPieceOnStand(turn, BISHOP))
+	return BISHOP;
+      if (state.hasPieceOnStand(turn, ROOK))
+	return ROOK;
+      return PTYPE_EMPTY;
+    }
+    template <class NumEffectState>
+    Ptype getSecondCheapestDrop(Player turn, const NumEffectState& state,
+				Ptype cheapest)
+    {
+      if (cheapest == PAWN)
+      {
+	if (state.hasPieceOnStand(turn, LANCE))
+	  return LANCE;
+	if (state.hasPieceOnStand(turn, KNIGHT))
+	  return KNIGHT;
+	if (state.hasPieceOnStand(turn, SILVER))
+	  return SILVER;
+	if (state.hasPieceOnStand(turn, GOLD))
+	  return GOLD;
+	if (state.hasPieceOnStand(turn, BISHOP))
+	  return BISHOP;
+	if (state.hasPieceOnStand(turn, ROOK))
+	  return ROOK;
+      }
+      return PTYPE_EMPTY;
+    }
+  }
+}
+
 /* - まず一手詰みがあるかどうか調べる
  * - ない場合は手生成をして，各手に関してコスト予想関数を呼び出す
  */
@@ -87,14 +138,26 @@ setUpAttackNode(NumEffectState& state,
   for (NtesukiMoveList::iterator move_it = moves<attacker>().begin();
        move_it != moves<attacker>().end(); move_it++)
   {
+    const Move move = move_it->getMove();
+
     unsigned int proof, disproof;
     checkmate::LibertyEstimator::attackH(P, state, move_it->getMove(),
 					 proof, disproof);
     
     move_it->setHEstimates(proof, disproof);
-
     move_it->setThreatmateProb(threatmate::RichPredictor().predict(state, move_it->getMove()));
     //move_it->setThreatmateProb(KfendPredictor::predict(state, move_it->getMove()) ? 1.0 : 0.0);
+#ifdef PAWN_CHECKMATE_SENSITIVE
+    const Position from = move.from();
+    const Position to = move.to();
+    const Ptype ptype = move.ptype();
+
+    if (from.isOnBoard() &&
+	PawnCheckmateMoves::effectiveOnlyIfPawnCheckmate<P>(ptype, from, to))
+    {
+      move_it->setNoPromote();
+    }
+#endif
   }
   std::fill(isntesuki<P>().begin(), isntesuki<P>().end(), 100);
 }
@@ -129,10 +192,16 @@ setUpDefenseNode(NumEffectState& state,
   }
 
   gdm->generateSlow(P, state, moves<attacker>(), last_to);
+#ifdef DELAY_INTERPOSE
+  const Ptype cheapest = getCheapestDrop(P, state);
+  const Ptype secondCheapest = getSecondCheapestDrop(P, state, cheapest);
+#endif
 
   for (NtesukiMoveList::iterator move_it = moves<attacker>().begin();
        move_it != moves<attacker>().end(); move_it++)
   {
+    const Move move = move_it->getMove();
+
     unsigned int proof, disproof;
     checkmate::LibertyEstimator::defenseH(attacker,
 					  state,
@@ -140,6 +209,21 @@ setUpDefenseNode(NumEffectState& state,
 					  proof,
 					  disproof);
     move_it->setHEstimates(proof, disproof);
+#ifdef DELAY_INTERPOSE
+    const Position from = move.from();
+    const Position to = move.to();
+    const Ptype ptype = move.ptype();
+    if ((from.isPieceStand() &&
+	 ((ptype != cheapest)
+	  && (ptype != secondCheapest))
+	 || ((! state.hasEffectBy(P, to))	// 自分の利きがない
+	     && (! state.hasMultipleEffectBy(alt(P), to))))// 焦点でもない
+	||
+	((ptype != KING)
+	 && (move.capturePtype() == PTYPE_EMPTY)
+	 && (! state.hasMultipleEffectBy(P, to))))
+      move_it->setInterpose();
+#endif
   }
 
   if (!EffectUtil::isKingInCheck(P, state))
