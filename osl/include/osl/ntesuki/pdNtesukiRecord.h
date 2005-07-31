@@ -57,7 +57,7 @@ namespace osl
 
     private:
       typedef CArray<PdNtesukiResult, SIZE> values_t;
-      typedef CArray<NtesukiMove *, SIZE> moves_t;
+      typedef CArray<const NtesukiMove *, SIZE> moves_t;
       typedef CArray<const PdNtesukiRecord *, SIZE> records_t;
       typedef CArray<char, SIZE> isntesuki_t;
       typedef CArray<short, SIZE - 1> nodesread_t;
@@ -158,7 +158,7 @@ namespace osl
       template <Player P> void
       setFinal(int i,
 	       const PdNtesukiResult& r,
-	       NtesukiMove *m,
+	       const NtesukiMove *m,
 	       const PdNtesukiRecord* d);
 
       void lookup_same_board_list();
@@ -249,7 +249,7 @@ namespace osl
       template <Player P> void
       setResult(int i,
 		const PdNtesukiResult& r,
-		NtesukiMove *m,
+		const NtesukiMove *m,
 		const PdNtesukiRecord* d,
 		bool bs);
 
@@ -309,20 +309,6 @@ namespace osl
       }
 
       const NtesukiMove* getBestMoveSlow(Player P, int i) const
-      {
-	if (BLACK == P)
-	  return getBestMove<BLACK>(i);
-	else
-	  return getBestMove<WHITE>(i);
-      }
-
-      template <Player P>
-      NtesukiMove* getBestMove(int i)
-      {
-	return best_move<P>()[i];
-      }
-
-      NtesukiMove* getBestMoveSlow(Player P, int i)
       {
 	if (BLACK == P)
 	  return getBestMove<BLACK>(i);

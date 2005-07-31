@@ -328,7 +328,7 @@ defenseForDisproof(PdNtesukiRecord* record,
       TRY_DFPN;
       PdNtesukiRecord::UnVisitLock unVisitLock(record);
       //attackForProof<P>(record_child, record_child_orig, pass_left - 1, distance);
-      attackForProof<P>(record_child, record_child_orig, pass_left, distance);
+      startFromAttackProof<P>(record_child, record_child_orig, pass_left, distance);
       CATCH_DFPN;
     }
 
@@ -337,8 +337,6 @@ defenseForDisproof(PdNtesukiRecord* record,
       //attack back success
       ntesuki_assert(record->getValue<attacker>(pass_left) == ProofDisproof::AttackBack());
       result = ProofDisproof::AttackBack();
-      /* we have to return here, as values are all set around here
-       */
       RETURN;
     }
     else
