@@ -15,13 +15,13 @@ namespace osl
   {
     class PerfMon
     {
+      unsigned long long cycles;
 #ifdef HAVE_TSC
       unsigned long long start_time;
 #else
       rusage start_time;
 #endif
     public:
-      unsigned long long cycles;
       void restart()
       {
 #ifdef HAVE_TSC
@@ -45,7 +45,8 @@ namespace osl
 	const unsigned long long end_time
 	  = ((static_cast<unsigned long long>(dx)<<32)
 	     + static_cast<unsigned long long>(ax));
-	return (end_time - PerfMon::start_time);
+	cycles=end_time - PerfMon::start_time;
+	return cycles;
 #else
 	rusage end_time;
 	int ret=getrusage(RUSAGE_SELF,&end_time);
@@ -58,6 +59,9 @@ namespace osl
       void stop(const char *message,int loop){
 	stop();
 	PerfMon::message(cycles, message, loop);
+      }
+      unsigned long long getCycles() const {
+	return cycles;
       }
       static void message(unsigned long long cycles,
 			  const char *message,int loop);
