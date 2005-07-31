@@ -1,7 +1,7 @@
-/* dfpnnteskiSimulation.h
+/* simulationSearcherLight.h
  */
-#ifndef _NTESUKI_DFPN_NTESUKI_SIMULATION
-#define _NTESUKI_DFPN_NTESUKI_SIMULATION
+#ifndef _NTESUKI_SIMULATION_SEARCHER
+#define _NTESUKI_SIMULATION_SEARCHER
 #include "osl/ntesuki/pdNtesukiTable.h"
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include "ntesukiExceptions.h"
@@ -35,6 +35,7 @@ namespace osl
       NtesukiDefenseMoveGenerator *gdm;
       PathEncoding& path;
       PdNtesukiTable& table;
+      
 
       /*
        * helpers
@@ -58,23 +59,34 @@ namespace osl
 
       template<Player P>
       bool
-      isSafeMove(const NtesukiMove& move,
-		 PdNtesukiRecord* record,
+      isSafeMove(const Move& move,
 		 int pass_left);
+
+      template <Player P>
+      Move
+      adjustMove(Move candidate) const
+      {
+	assert(candidate.isValid());
+	if (! candidate.isDrop())
+	{
+	  const Ptype existing = state.getPieceOnBoard(candidate.to()).ptype();
+	  candidate.setCapturePtype(existing);
+	}
+	return candidate;
+      }
+
       /**
        * Proof 攻撃に関する計算
        */
       template <Player P>
-      void attackForProof(PdNtesukiRecord* record,
-			  const PdNtesukiRecord* record_orig,
-			  const unsigned int passLeft,
-			  unsigned short distance);
+      void attackForProof(const PdNtesukiRecord* record_orig,
+			       const unsigned int passLeft,
+			       unsigned short distance);
       /**
        * Disproof 防御に関する計算
        */
       template <Player P>
-      void defenseForProof(PdNtesukiRecord* record,
-			   const PdNtesukiRecord* record_orig,
+      void defenseForProof(const PdNtesukiRecord* record_orig,
 			   const unsigned int passLeft,
 			   unsigned short distance,
 			   Position last_to);
@@ -98,11 +110,11 @@ namespace osl
 
     public:
       NtesukiSimulationSearcher(state_t& state,
-				NtesukiAttackMoveGenerator *gam,
-				NtesukiDefenseMoveGenerator *gdm,
-				PathEncoding& path,
-				PdNtesukiTable& table,
-				bool verbose = false);
+			      NtesukiAttackMoveGenerator *gam,
+			      NtesukiDefenseMoveGenerator *gdm,
+			      PathEncoding& path,
+			      PdNtesukiTable& table,
+			      bool verbose = false);
       ~NtesukiSimulationSearcher();
 
       /**
@@ -155,7 +167,7 @@ namespace osl
     };
   } //ntesuki
 } //osl
-#endif /* _NTESUKI_DFPN_NTESUKI_SIMULATION */
+#endif /* _NTESUKI_SIMULATION_SEARCHER */
 
 // ;;; Local Variables:
 // ;;; mode:c++

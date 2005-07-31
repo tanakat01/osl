@@ -88,14 +88,14 @@ namespace osl
     void PdNtesukiRecord::
     setResult<BLACK>(int i,
 		     const PdNtesukiResult& r,
-		     NtesukiMove *m,
+		     const NtesukiMove *m,
 		     const PdNtesukiRecord* d,
 		     bool bs);
     template
     void PdNtesukiRecord::
     setResult<WHITE>(int i,
 		     const PdNtesukiResult& r,
-		     NtesukiMove *m,
+		     const NtesukiMove *m,
 		     const PdNtesukiRecord* d,
 		     bool bs);
 

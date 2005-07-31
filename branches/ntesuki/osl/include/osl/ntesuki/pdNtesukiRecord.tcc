@@ -173,7 +173,7 @@ void
 osl::ntesuki::PdNtesukiRecord::
 setFinal(int i,
 	 const PdNtesukiResult& r,
-	 NtesukiMove *m,
+	 const NtesukiMove *m,
 	 const PdNtesukiRecord* d)
 {
   const Player O = PlayerTraits<P>::opponent;
@@ -265,7 +265,7 @@ void
 osl::ntesuki::PdNtesukiRecord::
 setResult(int i,
 	  const PdNtesukiResult& r,
-	  NtesukiMove *m,
+	  const NtesukiMove *m,
 	  const PdNtesukiRecord* d,
 	  bool bs)
 {
