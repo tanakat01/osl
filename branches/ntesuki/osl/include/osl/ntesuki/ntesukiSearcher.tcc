@@ -303,9 +303,9 @@ attack(PdNtesukiRecord* record,
      */
     if (!result.isCheckmateFail() &&
 #ifdef LESS_NTESUKI_FIRST
-	true)
+       true)
 #else
-	record->getNodesRead<attacker>(pass_left - 1) < 1000)
+        record->getNodesRead<attacker>(pass_left - 1) < 1000)
 #endif 
     {
       TRY_DFPN;
@@ -333,6 +333,7 @@ attack(PdNtesukiRecord* record,
   /*
    * 攻める手の実行
    */
+  bool read_nopromote = false;
   for (;;)
   {
     assert(record->getValue<attacker>(pass_left).proof() != 0);
@@ -345,21 +346,28 @@ attack(PdNtesukiRecord* record,
     NtesukiMove *best_move = NULL;
 
     assert(table.isConsistent<attacker>(record, state));
+
     bool all_old = true;
     bool has_move_to_expand = false;
-
-    /* min_proof, sum_disproof, selectChild
-     */
     bool loop = false;
+    bool pawn_checkmate = false;
     bool depthlimit_cut = false;
     unsigned short min_old_child_age = SHRT_MAX;
 
+    /* select moves
+     */
     for (NtesukiMoveList::iterator move_it = moves.begin();
 	 move_it != moves.end(); ++move_it)
     {
       NtesukiMove& move = *move_it;
+      if (move.isPawnDropCheckmate())
+      {
+	pawn_checkmate = true;
+	continue;
+      }
       if (move.isCheckmateFail<attacker>(pass_left)) continue;
       if (!move.isCheck() && 0 == pass_left) continue;
+      if (!read_nopromote && move.isNoPromote()) continue;
 
       unsigned int proof = move.getProof(pass_left, pass_estimated_proof);
       unsigned int disproof = move.getDisproof(pass_left, pass_estimated_disproof);
@@ -395,6 +403,7 @@ attack(PdNtesukiRecord* record,
 	  {
 	    move.setPawnDropCheckmate();
 	    move.setCheckmateFail<attacker>(pass_left);
+	    pawn_checkmate = true;
 	    continue;
 	  }
 	  assert(disproof >= ProofDisproof::DISPROOF_LIMIT);
@@ -452,6 +461,21 @@ attack(PdNtesukiRecord* record,
 
     if (best_move == NULL)
     {
+#if 1
+      if (pawn_checkmate)
+      {
+	if (!read_nopromote)
+	{
+	  read_nopromote = true;
+	  continue;
+	}
+	result = ProofDisproof::PawnCheckmate();
+	TRY_DFPN;
+	record->setResult<attacker>(pass_left, result, NULL, NULL, false);
+	CATCH_DFPN;
+	RETURN;
+      }
+#endif
       if (has_move_to_expand)
       {
 	record->nextNtesukiReadLimit<attacker>(pass_left);

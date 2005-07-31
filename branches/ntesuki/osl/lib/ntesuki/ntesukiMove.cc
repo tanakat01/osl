@@ -81,6 +81,33 @@ isCheck() const
 }
 
 void osl::ntesuki::NtesukiMove::
+setInterpose()
+{
+  ntesuki_assert(!(flags & INTERPOSE));
+  flags |= INTERPOSE;
+};
+
+bool osl::ntesuki::NtesukiMove::
+isInterpose() const
+{
+  return 	(flags & INTERPOSE) == INTERPOSE;
+}
+
+void osl::ntesuki::NtesukiMove::
+setNoPromote()
+{
+  ntesuki_assert(!(flags & NOPROMOTE));
+  flags |= NOPROMOTE;
+};
+
+bool osl::ntesuki::NtesukiMove::
+isNoPromote() const
+{
+  return 	(flags & NOPROMOTE) == NOPROMOTE;
+}
+
+
+void osl::ntesuki::NtesukiMove::
 setToOld()
 {
   flags |= TO_OLDER_CHILD;

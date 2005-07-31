@@ -171,8 +171,12 @@ attackForDisproof(PdNtesukiRecord* record,
     if (move.isCheckmateFail<attacker>(pass_left)) continue;
     if (!move.isCheck() && 0 == pass_left) continue;
 
+    /* DANGEROUS  this time pawn checkmate might be avoidable */
+    if (move.isNoPromote()) continue; 
+
     const NtesukiMove *move_orig = find_move(move, moves_orig);
-    if (!move_orig || (move_orig->isCheck() ^ move.isCheck()))
+    if (!move_orig ||
+	(move_orig->isCheck() != move.isCheck()))
     {
       result = ProofDisproof::Checkmate();
       RETURN;
