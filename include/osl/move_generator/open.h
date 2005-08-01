@@ -63,7 +63,7 @@ namespace osl
 
       template<class Action,Ptype Type,Direction Dir>
       static void generateMoveNotDirSub(const SimpleState& state,Piece p,Action& action,Position to,Int2Type<true>){
-	if (p.position().canPromote<P>())
+	if (p.position().template canPromote<P>())
 	  generateMoveNotDir1<Action,Type,Dir,CanPromoteType>(state,p,action,to);
 	else{
 	  // Directionによってはcheck不要

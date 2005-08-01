@@ -167,7 +167,7 @@ namespace osl
 	void operator()(Piece p){
 	  if (!p.isPromotedNotKingGold() && 
 	     PtypePlayerTraits<T,P>::mayPromote(p.position())){
-	    if (p.position().canPromote<P>()){
+	    if (p.position().template canPromote<P>()){
 	      AlwaysPromote<P,T,noCapture>::generate(state,p,action);
 	    }
 	    else{

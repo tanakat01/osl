@@ -150,7 +150,7 @@ init(const char *filename)
     char turn[2];
     int from1, to1, from2, to2, value;
     int ret;
-    ret = fscanf(fp, "%1s %d %d %d %d %d\n", &turn,
+    ret = fscanf(fp, "%1s %d %d %d %d %d\n", &turn[0],
 		 &from1, &to1, &from2, &to2, &value);
     if (ret == EOF)
       break;
@@ -329,7 +329,7 @@ init(const char *filename)
     char turn[2];
     int king, from1, to1, from2, to2, value;
     int ret;
-    ret = fscanf(fp, "%1s %d %d %d %d %d %d\n", &turn,
+    ret = fscanf(fp, "%1s %d %d %d %d %d %d\n", &turn[0],
 		 &king, &from1, &to1, &from2, &to2, &value);
     if (ret == EOF)
       break;

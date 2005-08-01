@@ -8,14 +8,7 @@
 #include "osl/move_action/store.h"
 #include "osl/apply_move/applyMove.h"
 
-namespace osl
-{
-  namespace checkmate
-  {
-    template class OracleProverLight<BLACK>;
-    template class OracleProverLight<WHITE>;
-  }
-}
+
 
 namespace osl
 {
@@ -170,7 +163,14 @@ defense(ProofOracleDefense<Attacker> oracle)
   }
   return ProofDisproof::Checkmate();
 }
-
+namespace osl
+{
+  namespace checkmate
+  {
+    template class OracleProverLight<BLACK>;
+    template class OracleProverLight<WHITE>;
+  }
+}
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

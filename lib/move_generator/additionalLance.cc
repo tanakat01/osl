@@ -3,14 +3,6 @@
 #include "osl/move_generator/additionalLance.h"
 #include "osl/container/moveVector.h"
 
-namespace osl
-{
-  namespace move_generator
-  {
-    template class AdditionalLance<BLACK>;
-    template class AdditionalLance<WHITE>;
-  }
-}
 
 template <osl::Player P>
 void osl::move_generator::AdditionalLance<P>::
@@ -38,6 +30,14 @@ generateIfHasLance(const NumEffectState& state, Position pawn,
 {
   if (state.hasPieceOnStand<P,LANCE>())
     generate(state, pawn, out);
+}
+namespace osl
+{
+  namespace move_generator
+  {
+    template class AdditionalLance<BLACK>;
+    template class AdditionalLance<WHITE>;
+  }
 }
 
 /* ------------------------------------------------------------------------- */

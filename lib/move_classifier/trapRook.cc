@@ -2,14 +2,6 @@
  */
 #include "osl/move_classifier/trapRook.h"
 
-namespace osl
-{
-  namespace move_classifier
-  {
-    template class TrapRook<BLACK>;
-    template class TrapRook<WHITE>;
-  }
-} // namespace osl
 
 template <osl::Player P>
 template <osl::Direction Dir>
@@ -74,6 +66,14 @@ TrapRook<P>::isMember(const NumEffectState& state,
   }
   return true;
 }
+namespace osl
+{
+  namespace move_classifier
+  {
+    template class TrapRook<BLACK>;
+    template class TrapRook<WHITE>;
+  }
+} // namespace osl
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
