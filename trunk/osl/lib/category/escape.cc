@@ -10,15 +10,6 @@
 #include "osl/state/simpleState.tcc"
 #include <string>
 
-namespace osl
-{
-  namespace category
-  {
-    DEF_CATEGORY_TABLE_IP(PtypePtypeProbTable, ImmediateEscape);
-    template <Ptype PTYPE>
-    DEF_CATEGORY_TABLE_IP(PtypeValueTable, Escape<PTYPE>);
-  }
-}
 
 
 struct osl::category::EscapeCommon::Generator
@@ -71,13 +62,6 @@ struct osl::category::EscapeCommon::Generator
   }
 };
 
-template struct osl::category::Escape<osl::ROOK>;
-template struct osl::category::Escape<osl::BISHOP>;
-template struct osl::category::Escape<osl::GOLD>;
-template struct osl::category::Escape<osl::SILVER>;
-template struct osl::category::Escape<osl::KNIGHT>;
-template struct osl::category::Escape<osl::LANCE>;
-template struct osl::category::Escape<osl::PAWN>;
 
 
 template <osl::Ptype PTYPE>
@@ -176,6 +160,22 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
 {
   generate(env, out, 0);
 }
+namespace osl
+{
+  namespace category
+  {
+    DEF_CATEGORY_TABLE_IP(PtypePtypeProbTable, ImmediateEscape);
+    template <Ptype PTYPE>
+    DEF_CATEGORY_TABLE_IP(PtypeValueTable, Escape<PTYPE>);
+  }
+}
+template struct osl::category::Escape<osl::ROOK>;
+template struct osl::category::Escape<osl::BISHOP>;
+template struct osl::category::Escape<osl::GOLD>;
+template struct osl::category::Escape<osl::SILVER>;
+template struct osl::category::Escape<osl::KNIGHT>;
+template struct osl::category::Escape<osl::LANCE>;
+template struct osl::category::Escape<osl::PAWN>;
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
