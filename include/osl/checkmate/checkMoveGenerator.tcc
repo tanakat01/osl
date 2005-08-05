@@ -191,9 +191,8 @@ CheckMoveGenerator<P>::generateEscape(const NumEffectState& state, CheckMoveList
     }
     else 
     {  
-      if (! move_classifier::SafeMove<PlayerTraits<P>::opponent>
-	  ::isMember(state, ptype, from, to))
-	continue;
+      assert(move_classifier::SafeMove<PlayerTraits<P>::opponent>
+	     ::isMember(state, ptype, from, to));
 #ifdef DELAY_INTERPOSE
       if ((ptype != KING)
 	  && (m.capturePtype() == PTYPE_EMPTY)
