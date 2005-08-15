@@ -22,7 +22,9 @@ SameBoardList::confirmNoVisitedRecords() const
     if (q->isVisited)
     {
       ++visited;
+#ifdef CHECKMATE_EXTRA_DEBUG
       std::cerr << q->stand(BLACK) << " " << &*q << "\n";
+#endif
     }
   }
   return visited;

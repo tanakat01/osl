@@ -4,6 +4,7 @@
 #define _DOMINANCE_TABLE_H
 
 #include "osl/checkmate/twinTable.h"
+#include "osl/checkmate/visitedCounter.h"
 #include "osl/player.h"
 #include <boost/scoped_ptr.hpp>
 
@@ -22,7 +23,7 @@ namespace osl
      * 詰将棋用のテーブル.
      * ArrayCheckHashTable の簡易版
      */
-    class DominanceTable : public TwinTableHolder
+    class DominanceTable : public TwinTableHolder, public VisitedCounter
     {
       class Table;
       boost::scoped_ptr<Table> table;
