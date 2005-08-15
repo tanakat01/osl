@@ -41,7 +41,11 @@ CheckHistoryToTable::write(Table& table,
 
       CheckHashRecord *record = 0;
       CheckTableUtil::allocate(record, table, key, white_stand, path, root);
-      record->isVisited = true;
+      if (! record->isVisited)
+      {
+	record->isVisited = true;
+	table.incrementVisited();
+      }
       if (record->findLoop(path, table.getTwinTable()) == 0)
       {
 	record->setLoopDetection(path, record);
