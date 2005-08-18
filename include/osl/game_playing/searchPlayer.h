@@ -82,7 +82,7 @@ namespace osl
       /**
        * searchWithSecondsForThisMove を呼び出す
        */
-      const Move selectBestMove(const GameState&, int);
+      const Move selectBestMove(const GameState&, int, int);
     protected:
       template <class Searcher>
       ComputerPlayer* cloneIt(const Searcher&) const;
@@ -101,7 +101,7 @@ namespace osl
       const Config& getConfig() const { return config; }
 
       static int secondsForThisMove(const GameState& state,
-				    int total_seconds_left);
+				    int total_seconds_left, int byoyomi);
     };
 
   } // namespace game_playing

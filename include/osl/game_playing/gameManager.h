@@ -24,6 +24,8 @@ namespace osl
       boost::scoped_ptr<GameState> state;
       boost::scoped_ptr<CsaLogger> logger;
       TimeKeeper time_keeper;
+    private:
+      int byoyomi;
       
       ComputerPlayer *player(Player turn) const
       {
@@ -39,6 +41,7 @@ namespace osl
       virtual ~GameManager();
       void load(const char *csa_filename, bool verbose=false);
       void setTimeLeft(int black_time, int white_time);
+      void setByoyomi(int seconds) { byoyomi = seconds; }
 
       void resetLogger(CsaLogger *l);
       

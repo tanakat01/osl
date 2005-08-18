@@ -33,7 +33,7 @@ namespace osl
       void popMove();
       bool stopSearchNow();
 
-      const Move selectBestMove(const GameState&, int seconds);
+      const Move selectBestMove(const GameState&, int seconds, int byoyomi);
     };
   } // game_playing
 } // osl

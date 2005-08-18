@@ -31,7 +31,8 @@ namespace osl
       /**
        * @param seconds 残り持ち時間
        */
-      virtual const Move selectBestMove(const GameState&, int seconds)=0;
+      virtual const Move selectBestMove(const GameState&, int seconds,
+					int byoyomi)=0;
 
       /**
        * 相手時間の探索を許可する (GameManager が操作)
@@ -52,7 +53,7 @@ namespace osl
       }
       void pushMove(Move m);
       void popMove();
-      const Move selectBestMove(const GameState&, int);
+      const Move selectBestMove(const GameState&, int, int);
     };
 
     /**
@@ -68,7 +69,7 @@ namespace osl
       ~RandomPlayer();
       void pushMove(Move m);
       void popMove();
-      const Move selectBestMove(const GameState&, int);
+      const Move selectBestMove(const GameState&, int, int);
     };
 
   } // namespace game_playing

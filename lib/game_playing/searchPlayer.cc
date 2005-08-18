@@ -199,15 +199,22 @@ SearchPlayer::popMove()
 }
 
 int osl::game_playing::
-SearchPlayer::secondsForThisMove(const GameState& state, int total_seconds_left)
+SearchPlayer::secondsForThisMove(const GameState& state, int total_seconds_left,
+				 int byoyomi)
 {
-  if (total_seconds_left < 0)
+  if (byoyomi < 0)
     return -1; // 無限
 
-  // 330手指せるようにする
-  // http://www32.ocn.ne.jp/~yss/csa14rep.html
-  // 90秒から1秒将棋に入るので240で良い (330-90)
-  total_seconds_left -= (240 - static_cast<int>(state.moveHistory().size()));
+  if (total_seconds_left < byoyomi)
+    return byoyomi;
+
+  if (byoyomi == 0)
+  {
+    // 330手指せるようにする
+    // http://www32.ocn.ne.jp/~yss/csa14rep.html
+    // 90秒から1秒将棋に入るので240で良い (330-90)
+    total_seconds_left -= (240 - static_cast<int>(state.moveHistory().size()));
+  }
   const int seconds_for_this_move 
     = ((total_seconds_left <= 1) 
        ? 1
@@ -222,14 +229,15 @@ SearchPlayer::secondsForThisMove(const GameState& state, int total_seconds_left)
 	    || (progress.progress16(WHITE).value() >= 13)))
       return seconds_for_this_move*2;
   }
-  return seconds_for_this_move;
+  return std::max(byoyomi, seconds_for_this_move);
 }
 
 const osl::Move osl::game_playing::
-SearchPlayer::selectBestMove(const GameState& state, int total_seconds_left)
+SearchPlayer::selectBestMove(const GameState& state, int total_seconds_left,
+			     int byoyomi)
 {
   const int seconds_for_this_move
-    = secondsForThisMove(state, total_seconds_left);
+    = secondsForThisMove(state, total_seconds_left, byoyomi);
   return searchWithSecondsForThisMove(state, seconds_for_this_move);
 }
 
