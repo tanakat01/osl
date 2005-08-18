@@ -15,7 +15,7 @@ endif
 
 ifeq ($(CXX),icc)
 ifdef DEBUG
-CXXOPTFLAGS ?= -O -DCHECKMATE_DEBUG
+CXXOPTFLAGS ?= -O
 OTHERFLAGS = -w1 -DDEBUG
 else
 CXXOPTFLAGS ?= -O3 -ipo_c -ipo_obj -unroll8
@@ -28,7 +28,7 @@ WARNING_FLAGS += -Wall -Wwrite-strings -Werror
 # -W 反引分釐恟及煞屢互請月
 OTHERFLAGS = -pipe $(WARNING_FLAGS) $(DEBUGFLAGS) $(CPUOPTION)
 ifdef DEBUG
-CXXOPTFLAGS ?= -O0 -DDEBUG  -DCHECKMATE_DEBUG
+CXXOPTFLAGS ?= -O0 -DDEBUG 
 else
 CXXOPTFLAGS = -Winline $(RELEASE_CXX_OPTFLAGS) -DNDEBUG
 ifndef PROF
