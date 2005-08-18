@@ -1,3 +1,12 @@
+# gdb debug 中以外はおすすめ (testの実行が速い)
+CXXOPTFLAGS += -O
+
+# tcmalloc を使わない場合
+USE_GPL_POOL_ALLOCATOR = 1
+
+# 詰将棋デバッグ single thread only
+CXXOPTFLAGS += -DCHECKMATE_DEBUG
+
 # opteron (64bit linux) 用
 CXXOPTFLAGS += -O2 
 CPUOPTION = -march=k8 
@@ -8,9 +17,9 @@ LDFLAGS += -L/usr/local/lib64 -Wl,-rpath,/usr/local/lib64
 GXX = /usr/local/gcc-3.4/bin/g++
 CXX = /usr/local/gcc-3.4/bin/g++
 CXX_HOME = /usr/local/gcc-3.4
+
+# マシン次第
 CPUOPTION = -march=athlon-xp
-CXXOPTFLAGS += -O2
-USE_GPL_POOL_ALLOCATOR = 1
 
 # icc 用
 LDFLAGS +=  -L/opt/intel/compiler70/ia32/lib

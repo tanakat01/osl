@@ -10,7 +10,7 @@ endif
 
 ifeq ($(CXX),icc)
 ifdef DEBUG
-CXXOPTFLAGS ?= -O -DCHECKMATE_DEBUG
+CXXOPTFLAGS ?= -O
 OTHERFLAGS = -w1 -DDEBUG
 else
 CXXOPTFLAGS ?= -O3 -ipo_c -ipo_obj -unroll8
@@ -20,10 +20,10 @@ else
 ## gcc
 WARNING_FLAGS += -Wall -Wwrite-strings
 #WARNING_FLAGS += -Wall -W -Werror
-# -W $B$O$^$@BgNL$N7Y9p$,=P$k(B
+# -W ¤Ï¤Þ¤ÀÂçÎÌ¤Î·Ù¹ð¤¬½Ð¤ë
 OTHERFLAGS = -pipe $(WARNING_FLAGS) $(DEBUGFLAGS) $(CPUOPTION)
 ifdef DEBUG
-CXXOPTFLAGS ?= -O0 -DDEBUG  -DCHECKMATE_DEBUG
+CXXOPTFLAGS ?= -O0 -DDEBUG
 else
 CXXOPTFLAGS = -Winline $(RELEASE_CXX_OPTFLAGS) -DNDEBUG
 ifndef PROF
@@ -63,11 +63,11 @@ libtcmalloc.a : $(OBJS)
 	$(ARC) $@ $(patsubst %,.objs/%,$(subst /,-,$(OBJS)))
 	-$(RANLIB) $@
 
-### $B:#$^$G$"$C$?%U%!%$%k$,>C$($?;~$KI,MW(B ($B%U%!%$%kL>$NJQ99$J$I(B)
+### º£¤Þ¤Ç¤¢¤Ã¤¿¥Õ¥¡¥¤¥ë¤¬¾Ã¤¨¤¿»þ¤ËÉ¬Í× (¥Õ¥¡¥¤¥ëÌ¾¤ÎÊÑ¹¹¤Ê¤É)
 light-clean:
 	-rm -rf .deps .objs .gch 
 	-rm -f libosl.a
-### $B%P%$%J%j8_49@-$,$J$/$J$C$?;~$KI,MW(B (gcc $B$N%P!<%8%g%s%"%C%W$J$I(B)
+### ¥Ð¥¤¥Ê¥ê¸ß´¹À­¤¬¤Ê¤¯¤Ê¤Ã¤¿»þ¤ËÉ¬Í× (gcc ¤Î¥Ð¡¼¥¸¥ç¥ó¥¢¥Ã¥×¤Ê¤É)
 clean: light-clean
 	-rm $(OBJS)
 distclean: clean 
