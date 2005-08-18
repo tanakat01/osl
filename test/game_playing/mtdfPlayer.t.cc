@@ -42,7 +42,7 @@ void MtdfPlayerTest::testResign()
 			 "-\n").getInitialState());
   const GameState gs(state);
   PlainMtdfPlayer player;
-  const Move best_move = player.selectBestMove(gs, seconds);
+  const Move best_move = player.selectBestMove(gs, seconds, 0);
   CPPUNIT_ASSERT_EQUAL(Move::INVALID(), best_move);
 }
 
@@ -63,7 +63,7 @@ void MtdfPlayerTest::testWin()
 			 "+\n").getInitialState());
   const GameState gs(state);
   PlainMtdfPlayer player;
-  const Move best_move = player.selectBestMove(gs, seconds);
+  const Move best_move = player.selectBestMove(gs, seconds, 0);
   const Move expected(Position(5,2), GOLD, BLACK);
   CPPUNIT_ASSERT_EQUAL(expected, best_move);
 }
