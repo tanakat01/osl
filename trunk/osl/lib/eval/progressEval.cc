@@ -4,6 +4,10 @@
 #include "osl/container/pieceValues.h"
 #include "osl/state/numEffectState.h"
 
+BOOST_STATIC_ASSERT((osl::eval::ProgressEval::ROUND_UP 
+		     & (osl::eval::ProgressEval::ROUND_UP-1))
+		    == 0);
+
 void osl::eval::
 ProgressEval::setValues(const SimpleState& state, Progress16 progress16,
 			PieceValues& out)

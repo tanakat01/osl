@@ -38,7 +38,7 @@ namespace osl
 	}
       public:
 	/** roundup は 2^n であること */
-	static const int ROUND_UP = 64;
+	static const int ROUND_UP = 2;
 	static int roundUp(int v)
 	{
 	  return v & (~(ROUND_UP-1)); 
