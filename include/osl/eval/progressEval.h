@@ -45,6 +45,8 @@ namespace osl
 	return opening_eval_t::setUp(filename);
       }
 
+      /** roundup は 2^n であること */
+      static const int ROUND_UP = 64;
       static int composeValue(int value_opening, int value_endgame, 
 			      Progress16 progress16,
 			      Progress16 black,
@@ -76,7 +78,7 @@ namespace osl
 	  result -= Ptype_Eval_Table.value(newPtypeO(WHITE, PAWN)) *
 	    (white_pawn - 1) * progress16.value() / 32;
 	}
-	result &= ~1;
+	result &= ~(ROUND_UP-1);
 	assert(result % 2 == 0);
 	return result;
       }
