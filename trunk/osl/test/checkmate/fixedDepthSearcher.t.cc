@@ -1,12 +1,6 @@
 /* fixedDepthSearcher.t.cc
- * FixedDepthSearcherのテストのためのコード
- * まだ FixedDepthSearcher はgpshogi本体で使われていないので，
- * コンパイル時間を減らすために，lib以下では実体を宣言していない
- * そのため，テストのためにはtccをincludeする必要があるが，テストの
- * ためのコンパイル時間を減らすために，testAll等からは含まれていないが，
- * 現時点では削除の予定はないファイル
  */
-#include "osl/checkmate/fixedDepthSearcher.tcc"
+#include "osl/checkmate/fixedDepthSearcher.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
 #include <cppunit/TestCase.h>
@@ -25,6 +19,7 @@ class CheckmateFixedDepthSearcherTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testZero);
   CPPUNIT_TEST(testOne);
   CPPUNIT_TEST(testThree);
+  CPPUNIT_TEST(testProofPieces);
   CPPUNIT_TEST(testSuicide);
   CPPUNIT_TEST(testCheckInCheck);
   CPPUNIT_TEST(testCheckFiles);
@@ -34,6 +29,7 @@ public:
   void testZero();
   void testOne();
   void testThree();
+  void testProofPieces();
   void testSuicide();
   void testCheckInCheck();
   void testCheckFiles();
@@ -211,6 +207,78 @@ void CheckmateFixedDepthSearcherTest::testThree()
   }  
 }
 
+void CheckmateFixedDepthSearcherTest::testProofPieces()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  * -OU *  * \n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  *  *  * +FU *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU *  *  *  *  *  * \n"
+			   "P+00KI00KI\n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
+    FixedDepthSearcher searcher(state);
+    Move best_move;
+    PieceStand pieces;
+    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(3, best_move, pieces);
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof::Checkmate(), pdp);
+    CPPUNIT_ASSERT_EQUAL(Move(Position(3,3),GOLD,BLACK), best_move);
+    CPPUNIT_ASSERT_EQUAL(PieceStand(0,0,0,0,2,0,0,0), pieces);
+  }  
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  * -OU * \n"
+			   "P2 *  *  *  *  *  * -FU-FU-FU\n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  *  * +RY *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8+KI+KI+KI+KI *  *  *  *  * \n"
+			   "P9+HI * +OU *  *  *  *  *  * \n"
+			   "P-00FU\n"
+			   "P+00AL\n"
+			   "+\n").getInitialState());
+    FixedDepthSearcher searcher(state);
+    Move best_move;
+    PieceStand pieces;
+    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(2, best_move, pieces);
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof::Checkmate(), pdp);
+    CPPUNIT_ASSERT_EQUAL(Move(Position(4,4),Position(4,1),PROOK,PTYPE_EMPTY,
+			      false,BLACK), 
+			 best_move);
+    CPPUNIT_ASSERT_EQUAL(PieceStand(0,4,4,4,0,2,0,0), pieces);
+  }  
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  *  * -OU-GI\n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  *  *  * -FU-KE-FU\n"
+			   "P5 *  *  *  *  * +KE *  *  * \n"
+			   "P6+KA *  *  *  *  *  *  *  * \n"
+			   "P7+KA *  *  *  *  *  *  *  * \n"
+			   "P8+GI+GI+GI *  *  *  *  *  * \n"
+			   "P9+HI+OU *  *  *  *  *  *  * \n"
+			   "P-00FU\n"
+			   "P+00AL\n"
+			   "+\n").getInitialState());
+    FixedDepthSearcher searcher(state);
+    Move best_move;
+    PieceStand pieces;
+    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(3, best_move, pieces);
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof::Checkmate(), pdp);
+    CPPUNIT_ASSERT_EQUAL(Move(Position(3,3),GOLD,BLACK), best_move);
+    CPPUNIT_ASSERT_EQUAL(PieceStand(0,0,1,0,2,0,0,0), pieces);
+  }  
+}
+
 void CheckmateFixedDepthSearcherTest::testSuicide()
 {
   {
@@ -230,7 +298,7 @@ void CheckmateFixedDepthSearcherTest::testSuicide()
 			   "-\n").getInitialState());
     FixedDepthSearcher searcher(state);
     Move lastMove=Move(Position(2,1),GOLD,BLACK);
-    ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,0);
+    ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,/*0*/1);
     CPPUNIT_ASSERT_EQUAL(ProofDisproof::NoEscape(),pdp);
   }
   {

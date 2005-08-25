@@ -106,7 +106,7 @@ SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o \
 	analyzer/dotWriter.o analyzer/logWriter.o 
 CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	simpleCheckHashTable.o arrayCheckHashTable.o visitedCounter.o \
-	proofPieces.o disproofPieces.o \
+	proofPieces.o disproofPieces.o fixedDepthSearcher.o \
 	checkmateSearcher.o checkmateRecorder.o checkMove.o oracleDisprover.o \
 	checkHashRecord.o checkMoveGenerator.o \
 	oraclePool.o oraclePoolLastMove.o oracleProver.o oracleProverLight.o \

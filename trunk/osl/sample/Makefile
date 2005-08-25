@@ -59,7 +59,7 @@ DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc \
 OPENING_SRCS = convert.cc showOpening.cc opening-validator.cc
 CATEGORY_SRCS = generatorstat.cc make_move.cc 
 RECORD_SRCS = check-kisen.cc
-SRCS = 	checkstat.cc random_play.cc legal_moves.cc \
+SRCS = 	checkstat.cc fixed-checkmate.cc random_play.cc legal_moves.cc \
 	showRecord.cc showOpening.cc convent.cc show_repetition.cc \
 	progress/show-state.cc \
 	quiescence/quiescencestat.cc quiescence/range-vs-nodes.cc \
