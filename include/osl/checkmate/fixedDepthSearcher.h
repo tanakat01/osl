@@ -3,12 +3,19 @@
 #ifndef _CHECKMATE_FIXED_DEPTH_SERCHER_H
 #define _CHECKMATE_FIXED_DEPTH_SERCHER_H
 #include "osl/checkmate/proofDisproof.h"
-#include "osl/move.h"
 #include "osl/state/numEffectState.h"
+#include "osl/move.h"
+#include "osl/pieceStand.h"
 
 namespace osl
 {
-  namespace checkmate{
+  class PieceStand;
+  namespace container
+  {
+    class MoveVector;
+  }
+  namespace checkmate
+  {
     /**
      * 深さ固定で，その深さまで depth first searchで読む詰将棋.
      * 深さ0で詰み状態かどうか(攻め手の手番の場合)，王手をかける手がないかを判定可能
@@ -20,42 +27,126 @@ namespace osl
     class FixedDepthSearcher
     {
     private:
+      NumEffectState *state;
       int count;
-      NumEffectState& state;
     public:
-      explicit FixedDepthSearcher(NumEffectState& s)
-	:count(0),state(s)
+      FixedDepthSearcher() : state(0), count(0)
       {
       }
+      explicit FixedDepthSearcher(NumEffectState& s)
+	: state(&s), count(0)
+      {
+      }
+      void setState(NumEffectState& s)
+      {
+	state = &s;
+      }
+    private:
       void addCount()
       {
 	count++; 
       }
+    public:
       int getCount() const
       {
 	return count; 
       }
-      void setCount(int c)
+      const PieceStand stand(Player P) const
       {
-	count=c;
+	return PieceStand(P, *state);
       }
+    public:
+      // private: Note: helper の都合
+      template <Player P, bool SetPieces, bool HasGuide>
+      const ProofDisproof attack(int depth, Move& best_move, PieceStand& proof_pieces);
+      template <Player P, bool SetPieces>
+      const ProofDisproof defense(Move last_move,int depth,
+				  PieceStand& proof_pieces);
+    private:
+      /**
+       * move を作らずに ProofDisproof の予測を計算する
+       */
+      template <Player P, bool SetPieces>
+      const ProofDisproof defenseEstimation(Move last_move, PieceStand& proof_pieces,
+					    Piece attacker_piece,
+					    Position target_position) const;
+    public:      
       /**
        * stateがPから詰む局面かを返す.
        * stateの手番はPと一致しているという前提
        */
       template <Player P>
-      ProofDisproof hasCheckmateMove(int depth,Move& best_move);
+      const ProofDisproof hasCheckmateMove(int depth, Move& best_move,
+					   PieceStand& proof_pieces)
+      {
+	return attack<P,true,false>(depth, best_move, proof_pieces);
+      }
       /**
-       * stateがPによって詰んでいる局面かを返す
-       * 今のところ打ち歩詰めには対応していない
+       * guide を最初に試す．
+       * guide.isNormal() である必要はあるが，その局面でvalid でなくても良い
+       */
+      template <Player P>
+      const ProofDisproof hasCheckmateWithGuide(int depth, Move& guide,
+						PieceStand& proof_pieces);
+      template <Player P>
+      const ProofDisproof hasCheckmateMove(int depth,Move& best_move)
+      {
+	PieceStand proof_pieces;
+	return attack<P,false,false>(depth, best_move, proof_pieces);
+      }
+      template <Player P>
+      const ProofDisproof hasCheckmateMove(int depth)
+      {
+	Move checkmate_move;
+	return hasCheckmateMove<P>(depth, checkmate_move);
+      }
+      
+      /**
+       * stateがPによって詰んでいる局面かを返す.
        * 王手がかかっていない時には呼ばない
        * stateの手番はalt(P)と一致しているという前提
        * stateはPによって王手がかかっているという前提
-       * @param lastMove 打ち歩詰めの判定に必要
+       * @param last_move 打ち歩詰めの判定に必要
        */
       template <Player P>
-      ProofDisproof hasEscapeMove(Move lastMove,int depth);
+      const ProofDisproof hasEscapeMove(Move last_move,int depth,
+					PieceStand& proof_pieces)
+      {
+	return defense<P,true>(last_move, depth, proof_pieces);
+      }
+      template <Player P>
+      const ProofDisproof hasEscapeMove(Move last_move,int depth)
+      {
+	PieceStand proof_pieces;
+	return defense<P,false>(last_move, depth, proof_pieces);
+      }
+      /**
+       * next_move を指して逃げられるかどうかを調べる
+       * @param check_move 詰の場合の攻撃側の指手
+       */
+      template <Player P>
+      const ProofDisproof hasEscapeByMove(Move next_move, int depth,
+					  Move& check_move,
+					  PieceStand& proof_pieces);
 
+      const ProofDisproof hasCheckmateMoveOfTurn(int depth,Move& best_move);
+      const ProofDisproof hasCheckmateMoveOfTurn(int depth,Move& best_move,
+						 PieceStand& proof_pieces);
+      const ProofDisproof hasCheckmateWithGuideOfTurn(int depth, Move& guide,
+						      PieceStand& proof_pieces);
+      const ProofDisproof hasEscapeMoveOfTurn(Move last_move,int depth);
+      const ProofDisproof hasEscapeByMoveOfTurn(Move next_move, int depth,
+						Move& check_move,
+						PieceStand& proof_pieces);
+
+      /**
+       * 無駄合をなるべく生成しない，合駒生成
+       */
+      template <Player Defense>
+      void generateBlockingWhenLiberty0(Piece defense_king, Position attack_from,
+					container::MoveVector& moves) const;
+      template <Player Defense>
+      int blockEstimation(Position attack_from, Position defense_king) const;
     };
   } // namespace checkmate
 } // namespace osl
