@@ -5,7 +5,7 @@
 #include "osl/position.h"
 #include "osl/ptype.h"
 
-#include <iostream>
+#include <iosfwd>
 namespace osl
 {
   class Piece;

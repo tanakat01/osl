@@ -394,10 +394,7 @@ namespace osl
     hasCheckmateMoveDir(NumEffectState const& state, Position target,unsigned int canMoveMask,Direction d,Move& bestMove){
       Position pos=target-Board_Table.getOffset<P>(d);
       PieceMask pieceMask=state.getOnBoardMask(P)&state.getEffect(pos);
-      assert(pos.isOnBoard() ||
-	     (std::cerr << state << std::endl << target << std::endl <<
-	      std::setbase(16) << "0x" <<
-	      canMoveMask << std::endl << d << std::endl,0));
+      assert(pos.isOnBoard());
       assert(state.countEffect(P,pos)>=2 ||
 	     effect_util::AdditionalEffect::hasEffect(state,pos,P));
       // 玉で王手をかけない
