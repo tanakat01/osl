@@ -59,6 +59,8 @@ namespace osl
       // private: Note: helper の都合
       template <Player P, bool SetPieces, bool HasGuide>
       const ProofDisproof attack(int depth, Move& best_move, PieceStand& proof_pieces);
+      template <Player P, bool SetPieces, bool HasGuide>
+      const ProofDisproof attackMayUnsafe(int depth, Move& best_move, PieceStand& proof_pieces);
       template <Player P, bool SetPieces>
       const ProofDisproof defense(Move last_move,int depth,
 				  PieceStand& proof_pieces);
@@ -123,11 +125,14 @@ namespace osl
       /**
        * next_move を指して逃げられるかどうかを調べる
        * @param check_move 詰の場合の攻撃側の指手
+       * @param depth next_move を指した後からカウント
        */
       template <Player P>
       const ProofDisproof hasEscapeByMove(Move next_move, int depth,
 					  Move& check_move,
 					  PieceStand& proof_pieces);
+      template <Player P>
+      const ProofDisproof hasEscapeByMove(Move next_move, int depth);
 
       const ProofDisproof hasCheckmateMoveOfTurn(int depth,Move& best_move);
       const ProofDisproof hasCheckmateMoveOfTurn(int depth,Move& best_move,
@@ -138,6 +143,7 @@ namespace osl
       const ProofDisproof hasEscapeByMoveOfTurn(Move next_move, int depth,
 						Move& check_move,
 						PieceStand& proof_pieces);
+      const ProofDisproof hasEscapeByMoveOfTurn(Move next_move, int depth);
 
       /**
        * 無駄合をなるべく生成しない，合駒生成

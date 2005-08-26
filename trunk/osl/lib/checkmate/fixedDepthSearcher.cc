@@ -50,9 +50,19 @@ hasEscapeByMoveOfTurn(Move next_move, int depth,
 		      Move& check_move, PieceStand& proof_pieces)
 {
   if (state->getTurn() == BLACK)
-    return hasEscapeByMove<BLACK>(next_move, depth, check_move, proof_pieces);
-  else
     return hasEscapeByMove<WHITE>(next_move, depth, check_move, proof_pieces);
+  else
+    return hasEscapeByMove<BLACK>(next_move, depth, check_move, proof_pieces);
+}
+
+const osl::checkmate::ProofDisproof 
+osl::checkmate::FixedDepthSearcher::
+hasEscapeByMoveOfTurn(Move next_move, int depth)
+{
+  if (state->getTurn() == BLACK)
+    return hasEscapeByMove<WHITE>(next_move, depth);
+  else
+    return hasEscapeByMove<BLACK>(next_move, depth);
 }
 
 /* ------------------------------------------------------------------------- */
