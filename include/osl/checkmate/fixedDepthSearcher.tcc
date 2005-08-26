@@ -87,7 +87,7 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
     return ProofDisproof::Checkmate();
   }
   addCount();
-  if (depth==0) 
+  if (depth <= 0) 
   {
     // not count check moves
     return ProofDisproof(1,1);
@@ -251,7 +251,7 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
   assert(state->hasEffectBy<P>(target_position));
   Piece attacker_piece;
   state->template lastMoveIsCheck<Defense>(last_move,attacker_piece);
-  if (depth==0)
+  if (depth <= 0)
   {
     return defenseEstimation<P, SetPieces>
       (last_move, proof_pieces, attacker_piece, target_position);
