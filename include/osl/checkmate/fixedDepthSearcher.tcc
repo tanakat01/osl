@@ -44,7 +44,7 @@ namespace osl
    /**
     * P¤ÏÆ°¤«¤¹Â¦¤Ç¤Ï¤Ê¤¯¹¶·âÂ¦
     */
-    template<Player P, bool SetPieces>
+    template<Player P, bool SetPieces, bool MayUnsafe=false>
     struct FixedDefenseHelper{
       FixedDepthSearcher &searcher;
       int depth;
@@ -58,10 +58,26 @@ namespace osl
       }
       void operator()(Position)
       {
-	pdp=searcher.attack<P,SetPieces,false>(depth-1, best_move, pieces);
+	if (MayUnsafe)
+	  pdp=searcher.attackMayUnsafe<P,SetPieces,false>(depth-1, best_move, pieces);
+	else
+	  pdp=searcher.attack<P,SetPieces,false>(depth-1, best_move, pieces);
       }
     };
   }
+}
+
+template <osl::Player P, bool SetPieces, bool HasGuide>
+const osl::checkmate::ProofDisproof 
+osl::checkmate::FixedDepthSearcher::
+attackMayUnsafe(int depth, Move& best_move, PieceStand& proof_pieces)
+{
+  assert(state->getTurn() == P);
+  const Position target_king
+    = state->template getKingPosition<PlayerTraits<P>::opponent>();
+  if (state->hasEffectBy<P>(target_king))
+    return ProofDisproof::NoEscape();
+  return attack<P,SetPieces,HasGuide>(depth, best_move, proof_pieces);
 }
 
 template <osl::Player P, bool SetPieces, bool HasGuide>
@@ -75,6 +91,13 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
 	      && move_classifier::
 	      Check<P>::isMember(*state, best_move.ptype(), best_move.from(), 
 				 best_move.to())));
+#ifndef NDEBUG
+  {
+    const Position target_king
+      = state->template getKingPosition<PlayerTraits<P>::opponent>();
+    assert(! state->hasEffectBy<P>(target_king));
+  }
+#endif
   if ((! EffectUtil::isKingInCheck(P, *state))
       && ImmediateCheckmate::hasCheckmateMove<P>(*state, best_move))
   {
@@ -376,12 +399,25 @@ osl::checkmate::FixedDepthSearcher::
 hasEscapeByMove(Move next_move, int depth, Move& check_move,
 		PieceStand& proof_pieces)
 {
-  typedef FixedDefenseHelper<P,true> helper_t;
+  typedef FixedDefenseHelper<P,true,true> helper_t;
   proof_pieces = PieceStand();
   ProofDisproof pdp;
-  helper_t helper(*this, depth, pdp, proof_pieces);
+  helper_t helper(*this, depth+1, pdp, proof_pieces);
   ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(*state,next_move,helper);
   check_move = helper.best_move;
+  return pdp;
+}
+
+template <osl::Player P>
+const osl::checkmate::ProofDisproof 
+osl::checkmate::FixedDepthSearcher::
+hasEscapeByMove(Move next_move, int depth)
+{
+  typedef FixedDefenseHelper<P,false,false> helper_t;
+  PieceStand proof_pieces;
+  ProofDisproof pdp;
+  helper_t helper(*this, depth+1, pdp, proof_pieces);
+  ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(*state,next_move,helper);
   return pdp;
 }
 
