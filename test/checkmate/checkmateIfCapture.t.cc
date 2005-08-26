@@ -51,6 +51,24 @@ void osl::checkmate::CheckmateIfCaptureTest::testAttack()
   }
   {
     NumEffectState state(CsaString(
+		    "P1 *  *  *  *  *  * -OU *  * \n"
+		    "P2 * -HI *  *  *  *  *  *  * \n"
+		    "P3 *  *  *  *  * +TO+TO *  * \n"
+		    "P4 *  *  *  *  *  *  *  *  * \n"
+		    "P5 *  *  *  *  *  *  *  *  * \n"
+		    "P6 *  *  *  *  *  *  *  *  * \n"
+		    "P7 *  *  *  *  *  *  *  *  * \n"
+		    "P8 *  *  *  *  *  *  *  *  * \n"
+		    "P9 * +OU *  *  *  *  *  *  * \n"
+		    "P+00GI\n"
+		    "P-00AL\n"
+		    "+\n").getInitialState());
+    const Move m83(Position(8,3), SILVER, BLACK);
+    // 取ると王手
+    CPPUNIT_ASSERT(! CheckmateIfCapture::effectiveAttack(state, m83, 0));
+  }
+  {
+    NumEffectState state(CsaString(
 		    "P1 *  *  *  *  * -GI-OU-GI * \n"
 		    "P2 * -HI *  *  *  *  *  *  * \n"
 		    "P3 *  *  *  *  * +TO+TO *  * \n"
@@ -75,6 +93,23 @@ void osl::checkmate::CheckmateIfCaptureTest::testAttack()
     // 除きたい?
     const Move m84(Position(8,4), SILVER, BLACK);
     CPPUNIT_ASSERT(CheckmateIfCapture::effectiveAttack(state, m84, 2));
+  }
+  {
+    NumEffectState state(CsaString(
+		    "P1 *  *  *  *  *  *  * -KE-KY\n"
+		    "P2 *  *  *  *  *  *  * -OU * \n"
+		    "P3 *  *  *  *  * +TO-FU-FU * \n"
+		    "P4 *  *  *  *  *  *  *  * -FU\n"
+		    "P5 *  *  *  *  *  *  *  *  * \n"
+		    "P6 *  *  *  *  *  *  *  *  * \n"
+		    "P7 *  *  *  *  *  *  *  *  * \n"
+		    "P8 *  *  *  *  *  *  *  *  * \n"
+		    "P9 *  *  *  *  * +OU *  *  * \n"
+		    "P+00KA00KI\n"
+		    "P-00AL\n"
+		    "+\n").getInitialState());
+    const Move m31(Position(3,1), BISHOP, BLACK);
+    CPPUNIT_ASSERT(CheckmateIfCapture::effectiveAttack(state, m31, 0));
   }
 }
 
