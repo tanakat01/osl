@@ -111,6 +111,22 @@ void osl::checkmate::CheckmateIfCaptureTest::testAttack()
     const Move m31(Position(3,1), BISHOP, BLACK);
     CPPUNIT_ASSERT(CheckmateIfCapture::effectiveAttack(state, m31, 0));
   }
+  {
+    NumEffectState state(CsaString(
+		    "P1 *  *  *  *  *  *  *  *  * \n"
+		    "P2 *  *  *  *  *  *  *  *  * \n"
+		    "P3 *  *  *  *  *  *  *  *  * \n"
+		    "P4 *  *  *  *  *  *  *  *  * \n"
+		    "P5 *  *  *  *  *  *  *  *  * \n"
+		    "P6 *  *  *  *  * -OU *  *  * \n"
+		    "P7 *  *  *  *  *  *  *  *  * \n"
+		    "P8 *  *  *  *  * +OU *  *  * \n"
+		    "P9 *  *  *  *  *  *  *  *  * \n"
+		    "P-00AL\n"
+		    "+\n").getInitialState());
+    const Move m47(Position(4,8), Position(4,7), KING, PTYPE_EMPTY, false, BLACK);
+    CPPUNIT_ASSERT(! CheckmateIfCapture::effectiveAttack(state, m47, 0));
+  }
 }
 
 /* ------------------------------------------------------------------------- */
