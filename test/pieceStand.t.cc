@@ -9,6 +9,7 @@
 #include <cppunit/extensions/HelperMacros.h>
 
 #include <fstream>
+#include <iostream>
 
 using namespace osl;
 
