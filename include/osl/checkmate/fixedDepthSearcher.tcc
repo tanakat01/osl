@@ -413,7 +413,7 @@ const osl::checkmate::ProofDisproof
 osl::checkmate::FixedDepthSearcher::
 hasEscapeByMove(Move next_move, int depth)
 {
-  typedef FixedDefenseHelper<P,false,false> helper_t;
+  typedef FixedDefenseHelper<P,false,true> helper_t;
   PieceStand proof_pieces;
   ProofDisproof pdp;
   helper_t helper(*this, depth+1, pdp, proof_pieces);
