@@ -95,14 +95,25 @@ struct osl::game_playing::SpeculativeSearchPlayer::SpeculativeThread
   {
     if (! thread_finished)
     {
+#ifdef EXTRA_DEBUG_SPECULATIVE_EXECUTION
+      time_t now = time(0);
+      std::cerr << "need to call stopSearchNow " << ctime(&now);
+#endif
       while ((! thread_finished)
 	     && (! player->canStopSearch()))	// TODO:conditional wait
       {
-	timespec rq = { 0, 1000 }, rm;
-	nanosleep(&rq, &rm);
+	timespec rq = { 0, 20000000 }, rm;
+	while (nanosleep(&rq, &rm) == -1) 
+	{
+	  rq = rm;
+	}
       }
       if (! thread_finished)
       {
+#ifdef EXTRA_DEBUG_SPECULATIVE_EXECUTION
+	time_t now = time(0);
+	std::cerr << "calling stopSearchNow " << ctime(&now);
+#endif
 	const bool success
 	  = player->stopSearchNow();
 	if (! success)

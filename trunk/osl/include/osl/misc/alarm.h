@@ -21,7 +21,8 @@ namespace osl
     class Alarm
     {
       static void catchSignal(int signum);
-      static volatile int *notify;
+      // 値は書換わる, ポインタも書換わりうる
+      static volatile int * volatile notify;
     public:
       enum { 
 	/** 監視中 */
