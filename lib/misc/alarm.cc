@@ -7,7 +7,7 @@
 #include <signal.h>
 #include <unistd.h>
 
-volatile int *osl::misc::Alarm::notify = 0;
+volatile int * volatile osl::misc::Alarm::notify = 0;
 
 void osl::misc::
 Alarm::catchSignal(int signum)
