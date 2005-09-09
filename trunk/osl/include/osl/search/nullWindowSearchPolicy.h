@@ -61,6 +61,37 @@ namespace osl
 	  }
 	}
       };
+
+      /**
+       * searchWithMove から呼ばれる
+       * @param P move を指す手番
+       */
+      template <typename NullWindowSearch, Player P, bool best_move_extension>
+      struct DoUndoNullWindow
+      {
+	NullWindowSearch *searcher;
+	const SearchMove& moved;
+	int max_value;
+	int *result;
+	DoUndoNullWindow(NullWindowSearch *s, const SearchMove& md, int m)
+	  : searcher(s), moved(md), max_value(m)
+	{
+	  assert(P == md.getMove().player());
+	}
+	void setResultAddress(int *result)
+	{
+	  this->result = result;
+	}
+	void operator()(Position /*last_to*/)
+	{
+#ifndef NDEBUG
+	  const int cur_limit = searcher->curLimit();
+#endif
+	  *result = (*searcher).template 
+	    nullWindowSearchAfterMove<P,best_move_extension>(moved, max_value);
+	  assert(cur_limit == searcher->curLimit());
+	}
+      };
     } // namespace null_window
   } // namespace search
 } // namespace osl

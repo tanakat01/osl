@@ -100,7 +100,7 @@ SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o \
 	quiescenceGenerator.o timeControl.o categoryFlags.o \
 	searchMoveSet.o threatmateState.o recordStack.o searchState.o \
 	simpleHashRecord.o quiescenceRecord.o searchMoveVector.o \
-	mtdf.o alphaBeta.o nullWindowSearch.o \
+	mtdf.o alphaBeta.o nullWindowSearch.o plainNullWindowSearch.o \
 	analyzer/dotAnalyzer.o analyzer/tableAnalyzer.o analyzer/recordSet.o \
 	analyzer/dotAnalyzerAll.o analyzer/dotAnalyzerProof.o \
 	analyzer/dotWriter.o analyzer/logWriter.o 

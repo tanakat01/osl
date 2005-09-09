@@ -392,18 +392,51 @@ alphaBetaSearchAfterMove(const SearchMove& moved, AlphaBetaWindow w,
     return val;
 
   // ºÇÁ±¼ê¤ò¹¹¿·¤·¤¿¤éºÆÃµº÷
+
+  // Â¿½ÅÈ¿Éü¿¼²½
   base_t::recorder.retryMove(moved.moveLogProb(), w.alpha(), base_t::curLimit(), 1);
-  base_t::subLimit(Probabilities::ReSearch);
+  if (moved.getLogProb() 
+      > Probabilities::ReSearch*4 + framework_t::ReSearchLimitMargin) 
+  {
+    ab_policy_t policy(this, w.flipPlayer());
+    base_t::subLimit(Probabilities::ReSearch*4);
+    
+    val = framework_t::template searchAllMoves<Turn,ab_policy_t>
+      (moved.record, policy, best_move);
+
+    base_t::addLimit(Probabilities::ReSearch*4);
+    if (! eval::betterThan(P, val, w.alpha()))
+      goto last;
+  }
+  if (moved.getLogProb() 
+      > Probabilities::ReSearch*2 + framework_t::ReSearchLimitMargin) 
+  {
+    ab_policy_t policy(this, w.flipPlayer());
+    base_t::subLimit(Probabilities::ReSearch*2);
+    
+    val = framework_t::template searchAllMoves<Turn,ab_policy_t>
+      (moved.record, policy, best_move);
+
+    base_t::addLimit(Probabilities::ReSearch*2);
+    if (! eval::betterThan(P, val, w.alpha()))
+      goto last;
+  }
+  
+  {
+  const int final_limit 
+    = std::min(moved.getLogProb(), (int)Probabilities::ReSearch);
+  base_t::subLimit(final_limit);
 
   ab_policy_t abPolicy(this, w.flipPlayer());
   val = framework_t::template searchAllMoves<Turn,ab_policy_t>
     (moved.record, abPolicy, best_move);
 
-  base_t::addLimit(Probabilities::ReSearch);
+  base_t::addLimit(final_limit);
+  }
+last:
   base_t::recorder.recordValue(moved.moveLogProb(), val, 
 			       eval::betterThan(P, val, w.alpha()),
 			       base_t::curLimit());
-  
   return val;
 }
 
