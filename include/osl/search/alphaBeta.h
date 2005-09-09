@@ -4,7 +4,7 @@
 #define _ALPHA_BETA_H
 
 #include "osl/search/realizationProbability.h"
-#include "osl/search/nullWindowSearch.h"
+#include "osl/search/plainNullWindowSearch.h"
 #include "osl/search/searchBase.h"
 #include "osl/search/searchWindow.h"
 #include "osl/search/killerMoveTable.h"
@@ -32,13 +32,13 @@ namespace osl
 	     typename Recorder=CountRecorder, 
 	     typename Probabilities=RealizationProbability>
     class AlphaBeta
-      : public NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>
+      : public PlainNullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>
     {
       BOOST_CLASS_REQUIRE(Eval, osl::eval, Concept);
       typedef SearchFramework<Eval,MoveGenerator,Table,Recorder,
 			      Probabilities> framework_t;
-      typedef NullWindowSearch<Eval,MoveGenerator,Table,Recorder,
-			       Probabilities> base_t;
+      typedef PlainNullWindowSearch<Eval,MoveGenerator,Table,Recorder,
+				    Probabilities> base_t;
       misc::RealTime timer;
     public:
       typedef HashEffectState state_t;
