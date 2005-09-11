@@ -258,8 +258,10 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move, int limit)
   if (record_in_table)
   {
     int table_value;
-    if (AlphaBetaWindowUtil<P,base_t>::isOutOfWindow
-	(*record, limit, window, table_value, base_t::recorder))
+    if (! record_in_table->bestMove().getMove().isNormal())
+      record_in_table->resetValue();
+    else if (AlphaBetaWindowUtil<P,base_t>::isOutOfWindow
+	     (*record, limit, window, table_value, base_t::recorder))
     {
       best_move = record->bestMove().moveLogProb();
       return table_value;
