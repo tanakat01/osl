@@ -363,12 +363,17 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     // limited window
     const int pawn_value2 = Eval::captureValue(newPtypeO(alt(P),PAWN));
     const int current = policy.window().beta();
-    const std::pair<int,int> alpha_beta
-      = NullWindowToQWindow::halfPawn(current, pawn_value2*4);
-    const int alpha = eval::max(P, FixedEval::winThreshold(alt(P)), 
-				alpha_beta.first);
-    const int beta = eval::min(P, FixedEval::winThreshold(P), 
-			       alpha_beta.second);
+    int alpha = policy.window().alpha();
+    int beta = policy.window().beta();
+    if (EvalTraits<P>::notLessThan(alpha, beta))
+    {
+      const std::pair<int,int> alpha_beta
+	= NullWindowToQWindow::halfPawn(current, pawn_value2*4);
+      alpha = eval::max(P, FixedEval::winThreshold(alt(P)), 
+			alpha_beta.first);
+      beta = eval::min(P, FixedEval::winThreshold(P), 
+		       alpha_beta.second);
+    }
     quiescenceValue<P>(alpha, beta);
 #endif
   }

@@ -240,7 +240,8 @@ computeBestMoveOfPlayer(int limit)
   SearchMoveSet& move_set = record->moves();
   while (true)
   {
-    const category::CategoryEnv env(&memory_tester.state(), limit, &memory_tester.history());
+    const category::CategoryEnv env(&memory_tester.state(), limit, 
+				    &memory_tester.history(), record);
     CategoryListUtil::gatherAllMoves<MoveGenerator>(env, move_set);
     if ((move_set.size() > 1) || (limit > 2000))
       break;
