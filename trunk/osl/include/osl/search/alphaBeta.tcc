@@ -2,7 +2,12 @@
 #include "osl/search/nullWindowSearch.h"
 #include "osl/search/nullWindowSearchPolicy.h"
 #include "osl/search/simpleHashRecord.h"
+#include "osl/search/searchMoveVector.h"
+#include "osl/search/shouldPromoteCut.h"
+#include "osl/category/categoryListUtil.h"
 #include "osl/record/csa.h"
+#include "osl/move_classifier/pawnDropCheckmate.h"
+#include "osl/move_classifier/moveAdaptor.h"
 #include <iostream>
 
 #ifndef _ALPHABETA_TCC
@@ -95,14 +100,30 @@ computeBestMoveIteratively(int limit, const int step,
     }
     if (base_t::table->isVerbose())
       std::cerr << "go to final iteration\n";
-    base_t::recorder.startSearch(limit_iterative);
-    alphaBetaSearch(search_move, limit_iterative);
-    const double consumed = timer.getConsumedInDouble();
-    base_t::recorder.setCheckmateCount
-      (base_t::checkmateSearcher().totalNodeCount());
-    base_t::recorder.finishSearch(search_move.getMove(), consumed,
-				  base_t::table->isVerbose());
-    last_best_move = search_move.getMove();
+
+    while (true)
+    {
+      base_t::recorder.startSearch(limit);
+      alphaBetaSearch(search_move, limit);
+      const double consumed = timer.getConsumedInDouble();
+      base_t::recorder.setCheckmateCount
+	(base_t::checkmateSearcher().totalNodeCount());
+      base_t::recorder.finishSearch(search_move.getMove(), consumed,
+				    base_t::table->isVerbose());
+      last_best_move = search_move.getMove();
+
+      if (last_best_move.isNormal())
+	break;
+      base_t::testTimeOut();
+
+      // ほっておくと投了
+      if (limit >= 2000)
+	break;
+
+      limit += 200;
+      if (base_t::table->isVerbose())
+	std::cerr << "extend limit to " << limit << " before resign\n";
+    }
   }
   catch (std::exception& e)
   {
@@ -223,8 +244,18 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move, int limit)
   assert(base_t::curDepth() == 0);
 
   // まずテーブルを牽く
-  SimpleHashRecord *record = base_t::table->find(base_t::currentHash());
-  if (record)
+  SimpleHashRecord *record_in_table
+    = base_t::table->allocate(base_t::currentHash(), limit);
+  SimpleHashRecord *record = record_in_table;
+  boost::scoped_ptr<SimpleHashRecord> record_if_not_allocated;
+  if (! record)
+  {
+    record_if_not_allocated.reset(new SimpleHashRecord());
+    record = record_if_not_allocated.get();
+  }
+  assert(record);
+
+  if (record_in_table)
   {
     int table_value;
     if (AlphaBetaWindowUtil<P,base_t>::isOutOfWindow
@@ -236,81 +267,128 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move, int limit)
   }
 #ifndef DONT_USE_CHECKMATE
   // 詰将棋を呼んでみる root では沢山呼んでも問題ない
-  if (record)
+  const int check_limit 
+    = ((limit < 500) 
+       ? 800 
+       : ((limit < 700) ? 3800 : 4000));
+  const int checkmate_max = checkmate::limitToCheckCount(check_limit);
+  const int checkmate_node = record->checkmateNodesLeft(checkmate_max);
+  if (checkmate_node > 0)
   {
-    const int check_limit 
-      = ((limit < 500) 
-	 ? 800 
-	 : ((limit < 700) ? 3800 : 4000));
-    const int checkmate_max = checkmate::limitToCheckCount(check_limit);
-    const int checkmate_node = record->checkmateNodesLeft(checkmate_max);
-    if (checkmate_node > 0)
+    PathEncoding path(base_t::path());
+    assert(path.turn() == base_t::state().getTurn());
+    const bool my_king_in_check
+      = base_t::state().hasEffectBy(alt(P),base_t::state().getKingPosition(P));
+    if (my_king_in_check)
     {
-      PathEncoding path(base_t::path());
-      assert(path.turn() == base_t::state().getTurn());
-      const bool my_king_in_check
-	= base_t::state().hasEffectBy(alt(P),base_t::state().getKingPosition(P));
-      if (my_king_in_check)
+      // 相手から王手がかかっている
+      base_t::recorder.gotoCheckmateSearch(base_t::state(), checkmate_node);
+      const bool lose = base_t::template isLosingState<P>(checkmate_node);
+      base_t::recorder.backFromCheckmateSearch();
+      if (lose)
       {
-	// 相手から王手がかかっている
-	base_t::recorder.gotoCheckmateSearch(base_t::state(), checkmate_node);
-	const bool lose = base_t::template isLosingState<P>(checkmate_node);
-	base_t::recorder.backFromCheckmateSearch();
-	if (lose)
-	{
-	  best_move = MoveLogProb(Move::INVALID(),100);
-	  base_t::recordLoseByCheckmate(P, record);
-	  return base_t::winByCheckmate(alt(P));
-	}
+	best_move = MoveLogProb(Move::INVALID(),100);
+	base_t::recordLoseByCheckmate(P, record);
+	return base_t::winByCheckmate(alt(P));
       }
-      // 詰まされなければ，相手を詰ますことを考える 
-      {
-	Move checkmate_move;
-	base_t::recorder.gotoCheckmateSearch(base_t::state(), checkmate_node);
-	const bool win = base_t::template isWinningState<P>
-	  (checkmate_node, checkmate_move, record->qrecord.attack_oracle);
-	base_t::recorder.backFromCheckmateSearch();
-	if (win)
-	{
-	  best_move = MoveLogProb(checkmate_move,100);
-	  base_t::recordWinByCheckmate(P, record, checkmate_move);
-	  return base_t::winByCheckmate(P);
-	}
-      }
-      // 詰めろを考える
-      if ((! my_king_in_check)
-	  && (! (record->threatmate.isThreatmate())))
-      {
-	Move threatmate_move;
-	base_t::recorder.gotoCheckmateSearch(base_t::state(), checkmate_node);
-	const bool threatmate 
-	  = base_t::template isThreatmateState<P>
-	  (checkmate_node, threatmate_move, record->qrecord.threatmate_oracle);
-	base_t::recorder.backFromCheckmateSearch();
-	if (threatmate)
-	{
-	  if (record)
-	    record->threatmate.setThreatmate();
-	  if (base_t::table->isVerbose())
-	    std::cerr << "root threatmate " << threatmate_move << "\n";
-	}
-      }
-
     }
+    // 詰まされなければ，相手を詰ますことを考える 
+    {
+      Move checkmate_move;
+      base_t::recorder.gotoCheckmateSearch(base_t::state(), checkmate_node);
+      const bool win = base_t::template isWinningState<P>
+	(checkmate_node, checkmate_move, record->qrecord.attack_oracle);
+      base_t::recorder.backFromCheckmateSearch();
+      if (win)
+      {
+	best_move = MoveLogProb(checkmate_move,100);
+	base_t::recordWinByCheckmate(P, record, checkmate_move);
+	return base_t::winByCheckmate(P);
+      }
+    }
+    // 詰めろを考える
+    if ((! my_king_in_check)
+	&& (! (record->threatmate.isThreatmate())))
+    {
+      Move threatmate_move;
+      base_t::recorder.gotoCheckmateSearch(base_t::state(), checkmate_node);
+      const bool threatmate 
+	= base_t::template isThreatmateState<P>
+	(checkmate_node, threatmate_move, record->qrecord.threatmate_oracle);
+      base_t::recorder.backFromCheckmateSearch();
+      if (threatmate)
+      {
+	if (record)
+	  record->threatmate.setThreatmate();
+	if (base_t::table->isVerbose())
+	  std::cerr << "root threatmate " << threatmate_move << "\n";
+      }
+    }
+
   }
 #endif
   // 取り合いの最善手を求めておく
   base_t::template quiescenceValue<P>(base_t::winThreshold(alt(P)),
 				      base_t::winThreshold(P));
 
-  typedef alpha_beta::AlphaBetaSearchPolicy<AlphaBeta,P>
-    ab_policy_t;
-  ab_policy_t abPolicy(this, window);
-  SearchMove best_search_move;
-  base_t::record_stack.push(&record);
+  SearchMoveSet& move_set = record->moves();
+  if (record->qrecord.bestMove().isNormal())
+  {
+    const MoveLogProb quiescence_move(record->qrecord.bestMove(),
+				      Probabilities::KillerMove);
+    move_set.assignIfBetter(quiescence_move);
+  }
 
-  const int result = framework_t::template searchAllMoves<P,ab_policy_t>
-    (record, abPolicy, best_search_move);
+  SearchMove best_search_move;
+
+  while (true)
+  {
+    const category::CategoryEnv env(&base_t::state(), limit, &base_t::history(),
+				    record, base_t::curDepth());
+    CategoryListUtil::gatherAllMoves<MoveGenerator>(env, move_set);
+    if ((move_set.size() > 1) || (limit > 2000))
+      break;
+    limit += 100;
+  }
+  if (move_set.size() == 1)
+  {
+    best_move = move_set.begin()->moveLogProb();
+    return 0;
+  }
+  SearchMoveVector all_moves;
+  for (SearchMoveSet::iterator p=move_set.begin(); p!=move_set.end(); ++p)
+  {
+    if (move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
+	::isMember(base_t::state(), p->getMove()))
+      continue; // 打歩詰
+    if ((! p->getMove().isNormal())
+	|| ShouldPromoteCut::canIgnoreAndNotDrop(p->getMove()))
+      continue;
+    p->setLogProbAtMost(1000);	// 初手だけは漏れの無いように
+    if (p->getLogProb() <= base_t::curLimit())
+      all_moves.push_back(&*p);
+  }
+  all_moves.sortByValue<P>(window.alpha()
+			   + Eval::captureValue(newPtypeO(P,PAWN)));
+  base_t::recorder.newCategory("root", base_t::curLimit());
+  int result = base_t::winByCheckmate(alt(P));
+  base_t::record_stack.push(&record);
+  for (SearchMoveVector::const_iterator p=all_moves.begin(); 
+       p!=all_moves.end(); p++)
+  {
+    const int last_value = result;
+    const int cut = alphaBetaSearch<P>(**p, window, result, best_search_move);
+    if (base_t::table->isVerbose()
+	&& EvalTraits<P>::betterThan(result, last_value))
+      std::cerr << record::csa::show((*p)->getMove())
+		<< " " << (*p)->getLogProb() << " = " << result << "\n";
+    if (cut)
+    {
+      assert(! base_t::isWinValue(alt(P), result));
+      break;
+    }
+  }
+  record->setLowerBound(P, base_t::curLimit(), best_search_move, result);
 
   base_t::record_stack.pop();
   best_move = best_search_move.moveLogProb();
