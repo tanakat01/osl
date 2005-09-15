@@ -1057,7 +1057,7 @@ defense(PdNtesukiRecord* record,
 	best_move = &move;
 	disproof_child2 = disproof_child;
 	disproof_child = disproof;
-	proof_child = proof;
+ 	proof_child = proof;
       }
       else if (disproof < disproof_child2)
       {
@@ -1159,26 +1159,6 @@ defense(PdNtesukiRecord* record,
 	}
 	CATCH_DFPN;
       }
-#if 0//証明駒が入るまでは，過度な simulation は禁止
-      //#ifndef NO_DISPROOF_SIMULATION
-      while (!result.isFinal())
-      {
-	const PdNtesukiRecord *record_orig = 
-	  attackBackOraclePool.getFail(pass_left - 1, record->age);
-	if (!record_orig) break;
-	TRY_DFPN;
-	bool simulation_result = simulator.template
-	  startFromAttackDisproof<defender>(record, record_orig,
-					    pass_left - 1, distance);
-	result = record->getValue<defender>(pass_left - 1);
-	if (simulation_result)
-	{
-	  result = ProofDisproof::Checkmate();
-	  break;
-	}
-	CATCH_DFPN;
-      }
-#endif
 #endif
       if (!result.isFinal())
       {
@@ -1189,16 +1169,6 @@ defense(PdNtesukiRecord* record,
 		  pass_left - 1, distance, 0);
 	CATCH_DFPN;
 	RETURN_ON_STOP;
-
-#if 0//証明駒が入るまでは，過度な simulation は禁止
-	//#ifndef NO_AB_SIMULATION
-	if (result.isCheckmateSuccess())
-	{
-	  std::cerr << "ADDING: " << record->key.getPieceStand()
-		    << "\n";
-	  attackBackOraclePool.addSuccess(pass_left -  1, record);
-	}
-#endif
       }
       if (result.isCheckmateSuccess())
       {
