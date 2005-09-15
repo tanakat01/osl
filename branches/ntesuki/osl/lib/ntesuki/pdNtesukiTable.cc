@@ -163,7 +163,8 @@ checkAttackDisproof(const PdNtesukiTable* table,
     
     if (m.isPawnDropCheckmate())
     {
-      if (record_child->getValueSlow(attacker, pass_left) !=  ProofDisproof::NoEscape())
+      if (record_child->getValueSlow(attacker, pass_left) !=  ProofDisproof::NoEscape() &&
+	  record_child->getValueSlow(attacker, pass_left) !=  ProofDisproof::PawnCheckmate())
       {
 	std::cerr << "found invalid pawn drop checkmate move\n"
 		  << state << m << "\n";
@@ -178,6 +179,7 @@ checkAttackDisproof(const PdNtesukiTable* table,
     }
     else if(!record_child)
     {
+      if (m.isNoPromote()) continue;
       dump_error(key, record, key_child, record_child, m, pass_left);
       return false;
     }
