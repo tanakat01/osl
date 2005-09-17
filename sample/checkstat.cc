@@ -16,6 +16,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/state/hashEffectState.h"
 #include "osl/misc/perfmon.h"
+#include "osl/misc/realTime.h"
 
 #include <boost/scoped_ptr.hpp>
 #include <string>
@@ -204,6 +205,7 @@ void readCsaState(std::istream& is, SimpleState& state)
   state = rec.getInitialState();
 }
 
+double real_seconds = 0.0;
 
 template <Player P, class Searcher>
 void testWinOrLose(const char *curFilename,
@@ -217,10 +219,12 @@ void testWinOrLose(const char *curFilename,
       && state.hasEffectBy(alt(P),state.template getKingPosition<P>()))
   {
     // 相手から王手がかかっている
+    RealTime timer(0);
     misc::PerfMon clock;
     const bool lose
       = searcher.template isLosingState<P>(limit, state, state.getHash(), path);
     totalCycles += clock.stop();
+    real_seconds = timer.getConsumedInDouble();
 #if 0
     std::cerr << " done\n";
 #endif
@@ -286,11 +290,13 @@ void testWinOrLose(const char *curFilename,
   else
   {
     Move checkmateMove;
+    RealTime timer(0);
     PerfMon clock;
     AttackOracleAges age;
     const bool win = searcher.
       template isWinningState<P>(limit, state, state.getHash(), path, checkmateMove, age);
     totalCycles += clock.stop();
+    real_seconds = timer.getConsumedInDouble();
 #if 0
     std::cerr << " done\n";
 #endif
@@ -375,6 +381,7 @@ void search(const char *filename)
   PerfMon::message(totalCycles, "unique", 
 		   searcher.getTable(BLACK).size()
 		   + searcher.getTable(WHITE).size());
+  std::cerr << "real " << real_seconds << " sec.\n";
 }
 
 
