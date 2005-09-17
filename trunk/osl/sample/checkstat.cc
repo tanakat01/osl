@@ -164,6 +164,23 @@ int main(int argc, char **argv)
 void dumpTree(const CheckTableAnalyzer& analyzer,
 	      const CheckHashRecord *record)
 {
+  if (! record)
+    return;
+  Move debug_move;		// place the first move for debug here
+  for (CheckMoveList::const_iterator p=record->moves.begin(); p!=record->moves.end();
+       ++p)
+  {
+    if (p->move == debug_move)
+    {
+      if (p->record)
+      {
+	p->record->dump();
+	record = p->record;
+      }
+      break;
+    } 
+  }
+  
   if (showAllTreeDepth)
   {
     analyzer.showTree(record,*treeOut,showAllTreeDepth,true,false,logThreshold);
