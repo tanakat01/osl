@@ -288,7 +288,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     assert(record);
     // try simulation or simple checkmate search
     int additional_limit = 0;		// simulation only
-    if (parent && parent->threatmate.maybeThreatmate())
+    if (parent && parent->threatmate.mayHaveCheckmate())
     {
       additional_limit = record->checkmateNodesLeft(100);
     }
@@ -313,15 +313,46 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   }
 
   search_assert(policy.window().isConsistent(P), lastMove());
+
+#ifndef DONT_USE_CHECKMATE
+  // 詰めろを考える
+  if ((! record->is_king_in_check)
+      && (! (record && record->threatmate.isThreatmate()))
+      && tryThreatmate())
+  {
+    int threatmate_limit = std::max(4500-curDepth()*1000, 100);
+    if (record_memorize)
+    {
+      threatmate_limit = record->threatmateNodesLeft(threatmate_limit);
+    }
+    else
+    {
+      threatmate_limit /= 2;		// for safety against multiple calls
+    }
+    Move threatmate_move;
+    base_t::recorder.gotoCheckmateSearch(state(), threatmate_limit);
+    const bool threatmate
+      = isThreatmateState<P>(threatmate_limit, threatmate_move, 
+			     record->qrecord.threatmate_oracle);
+    base_t::recorder.backFromCheckmateSearch();
+    if (threatmate)
+    {
+      record->threatmate.setThreatmate();
+#ifndef NDEBUG
+      if (base_t::table->isVerbose() && curDepth() < 3)
+      {
+	std::cerr << "threatmate by " << record::csa::show(threatmate_move)
+		  << " ";
+	history().dump(curDepth());
+      }
+#endif
+    }
+  }
+#endif
+
   /** 詰将棋に渡す深さ root の下だけ大きめに．あまり深い時はoracle だけ */
   int checkmate_limit = 1;
   best_move = SearchMove();	// invalidate
-  if (curLimit() < 200)
-  {
-    // 手を生成できそうにないが，王手とテーブルのチェックだけはした
-    // シミュレーション済
-    goto move_generation_failure;
-  }
   // 探索前に ThreatmateState を設定
   if ((! record->threatmate.maybeThreatmate()) && parent)
   {
@@ -464,39 +495,6 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     }
   }
 checkmate_done:
-  // 詰めろを考える
-  if ((! record->is_king_in_check)
-      && (! (record && record->threatmate.isThreatmate()))
-      && tryThreatmate())
-  {
-    int threatmate_limit = std::max(4500-curDepth()*1000, 100);
-    if (record_memorize)
-    {
-      threatmate_limit = record->threatmateNodesLeft(threatmate_limit);
-    }
-    else
-    {
-      threatmate_limit /= 2;		// for safety against multiple calls
-    }
-    Move threatmate_move;
-    base_t::recorder.gotoCheckmateSearch(state(), threatmate_limit);
-    const bool threatmate
-      = isThreatmateState<P>(threatmate_limit, threatmate_move, 
-			     record->qrecord.threatmate_oracle);
-    base_t::recorder.backFromCheckmateSearch();
-    if (threatmate)
-    {
-      record->threatmate.setThreatmate();
-#ifndef NDEBUG
-      if (base_t::table->isVerbose() && curDepth() < 3)
-      {
-	std::cerr << "threatmate by " << record::csa::show(threatmate_move)
-		  << " ";
-	history().dump(curDepth());
-      }
-#endif
-    }
-  }
 #endif
   search_assert(policy.window().isConsistent(P), lastMove());
   if (curLimit() < 100)

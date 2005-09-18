@@ -22,9 +22,9 @@ const osl::Problem osl::problems1[] =
     { "%TORYO", }
   },
   {
-    "P1+KA+TO+TO+TO+TO * -KI-KE-OU\n"
-    "P2+KA+TO+TO+KY+FU * -KI-GI-KY\n"
-    "P3+HI+HI+FU+FU *  * -FU-FU-FU\n"
+    "P1+KA+TO+TO+HI * +TO-KI-KE-OU\n"
+    "P2+KA+TO+TO+KY+FU+TO-FU-FU-KY\n"
+    "P3+HI * +FU+FU *  * -KI-GI-FU\n"
     "P4+KE+KE+KY+KY *  *  *  *  * \n"
     "P5+FU+KE *  *  *  *  *  *  * \n"
     "P6 *  *  *  *  *  *  *  *  * \n"
