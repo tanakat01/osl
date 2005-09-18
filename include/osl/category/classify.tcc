@@ -5,6 +5,7 @@
       
 #include "osl/category/classify.h"
 #include "osl/category/categoryUtil.h"
+#include "osl/checkmate/checkmateIfCapture.h"
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
 #include "osl/move_classifier/moveAdaptor.h"
@@ -25,8 +26,24 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
     // TODO: ここで分類/確率を調べるコードを効率化したい
     // 例えば，drop moveではCaptureやPromoteはないなど
     const int max = env.limit+1;
-    const int diff = PieceEval::
-      computeDiffAfterMoveForRP(*env.state, *p);
+    int diff = PieceEval::computeDiffAfterMoveForRP(*env.state, *p);
+
+    // 取ると詰みを救済
+    if (diff < 0) // 適当
+    {
+      if (checkmate::CheckmateIfCapture::effectiveAttack
+	  (const_cast<NumEffectState&>(*env.state), *p, 0)) // XXX: evil cast
+      {
+	diff = eval::PtypeEvalTraits<PAWN>::val*2; // 適当2
+	if (p->capturePtype() != PTYPE_EMPTY)
+	{
+	  diff += eval::Ptype_Eval_Table.value(p->capturePtype())
+	    + eval::Ptype_Eval_Table.value(unpromote(p->capturePtype()));
+	}
+	if (p->isPromote())
+	  diff += abs(eval::Ptype_Eval_Table.promoteValue(p->ptypeO()));
+      }
+    }
     const int prob = getMinProb(SubCategories(), env, *p, diff, max);
     assert(prob);
     if (prob < max)
