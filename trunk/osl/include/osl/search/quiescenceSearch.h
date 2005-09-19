@@ -210,11 +210,13 @@ namespace osl
 				       int& threat1, int beta1, int beta2, eval_t ev);
 
       template <Player P>
-      int staticValueWithThreat(eval_t ev, int alpha);
+      int staticValueWithThreat(eval_t ev, int alpha, int& threat1, int& threat2);
       template <Player P>
       int staticValueWithThreat(eval_t ev)
       {
-	return staticValueWithThreat<P>(ev, base_t::winThreshold(alt(P)));
+	int t1, t2;
+	return staticValueWithThreat<P>(ev, base_t::winThreshold(alt(P)), 
+					t1, t2);
       }
       int staticValueWithThreat(eval_t ev)
       {

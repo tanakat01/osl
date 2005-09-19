@@ -46,8 +46,13 @@ QuiescenceRecord::dump(std::ostream& os) const
 {
   os << "QuiescenceRecord " << this << "\n";
   os << lower_bound << " (" << (int)lower_depth << ")"
-     << upper_bound << " (" << (int)upper_depth << ")"
-     << "\n";
+     << upper_bound << " (" << (int)upper_depth << ")";
+  if (hasStaticValue())
+  {
+    os << " s " << static_value << toString(staticValueType());
+    os << " t1 " << threat1 << " t2 " << threat2;
+  }
+  os << "\n";
   os << "best move " <<  record::csa::show(best_move) << "\n";
   os << "flags: ";
   const name_map_t& names = make_names();

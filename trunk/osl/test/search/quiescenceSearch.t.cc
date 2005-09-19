@@ -966,6 +966,8 @@ bool QuiescenceSearchTest::betterThan(const char *l, const char *r)
   {
     SearchStateCore sstate(state_l, checkmate_searcher);
     qsearch_t searcher(sstate, table);
+    sstate.pushPass();		// root ではない状態に
+    sstate.pushPass();
     PieceEval ev(state_l);
     value_l = searcher.staticValueWithThreat(ev);
   }
@@ -973,6 +975,8 @@ bool QuiescenceSearchTest::betterThan(const char *l, const char *r)
   {
     SearchStateCore sstate(state_r, checkmate_searcher);
     qsearch_t searcher(sstate, table);
+    sstate.pushPass();
+    sstate.pushPass();
     PieceEval ev(state_r);
     value_r = searcher.staticValueWithThreat(ev);
   }
