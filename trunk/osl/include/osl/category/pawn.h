@@ -1,7 +1,7 @@
 /* pawn.h
  */
-#ifndef _PAWN_H
-#define _PAWN_H
+#ifndef OSL_CATEGORY_PAWN_H
+#define OSL_CATEGORY_PAWN_H
 
 #include "osl/category/categoryTraits.h"
 #include "osl/category/categoryEnv.h"
@@ -11,20 +11,48 @@ namespace osl
 {
   namespace category
   {
+    struct PawnFrontOfRook : public FixedProbabilityCategory
+    {
+      static FixedValueTable probTable;
+      static const char *getName() { return "PawnFrontOfRook"; }
+      static bool isInCategory(const CategoryEnv& env, Move move)
+      {
+	if (! (move.ptype() == PAWN))
+	  return false;
+	if (move.isDrop())
+	  return false;
+	const Player player = move.player();
+	const Offset front = Board_Table.getOffset(player, U);
+	for (int i = PtypeTraits<ROOK>::indexMin;
+	     i < PtypeTraits<ROOK>::indexLimit; i++)
+	{
+	  const Piece rook = env.state->getPieceOf(i);
+	  if (! rook.isOnBoardByOwner(player))
+	    continue;
+	  const Offset32 diff(move.to(), rook.position());
+	  if (front == Board_Table.getShortOffset(diff))
+	    return true;
+	}
+	return false;
+      }
+    };
     struct DanglingPawn : public FixedProbabilityCategory
     {
       static FixedValueTable probTable;
       static const char *getName() { return "DanglingPawn"; }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
-	if (! (move.isDrop() && (move.ptype() == PAWN)))
+	if (! (move.ptype() == PAWN))
 	  return false;
 	const Player player = move.player();
 	const Position head
 	  = Board_Table.nextPosition(player, move.to() ,U);
-	return head.canPromote(player)
-	  && env.state->hasEffectBy<BLACK>(head) 
-	  && env.state->hasEffectBy<WHITE>(head);
+	if (! head.canPromote(player))
+	  return false;
+	if (move.isDrop())
+	  return env.state->hasEffectBy<BLACK>(head) 
+	    && env.state->hasEffectBy<WHITE>(head);
+	return true;		// move
       }
     };
     /**
@@ -34,7 +62,7 @@ namespace osl
      */
     struct JoiningPawns : public FixedProbabilityCategory
     {
-      static FixedValueTable probTable; // { return 263; } //0.161904
+      static FixedValueTable probTable;
       static const char *getName() { return "JoiningPawns"; }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
@@ -123,7 +151,7 @@ namespace osl
      */
     struct SideAttackDrop : public FixedProbabilityCategory
     {
-      static FixedValueTable probTable; // { return 263; } //0.161904
+      static FixedValueTable probTable;
       static const char *getName() { return "SideAttackDrop"; }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
@@ -173,7 +201,7 @@ namespace osl
      */
     struct SideAttack : public FixedProbabilityCategory
     {
-      static FixedValueTable probTable; // { return 263; } //0.161904
+      static FixedValueTable probTable;
       static const char *getName() { return "SideAttack"; }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
@@ -254,7 +282,7 @@ namespace osl
      */
     struct DropAfterOpposingPawn : public FixedProbabilityCategory
     {
-      static FixedValueTable probTable; // { return 385; } // 0.0692099
+      static FixedValueTable probTable;
       static const char *getName() { return "DropAfterOpposingPawn"; }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
@@ -264,29 +292,33 @@ namespace osl
 	const Player P = move.player();
 	return move.isDrop()
 	  && (move.ptype() == PAWN)
-	  && Board_Table.nextPosition(P,move.to(),U).canPromote(P)
+	  && (Board_Table.nextPosition(P,move.to(),U).canPromote(P)
+	      || (move.to() == last_move.from()))
 	  && (last_move.capturePtype() == PAWN)
 	  && (Board_Table.nextPosition(alt(P),last_move.from(),U)
-	      == last_move.to())
-	  && (move.to() == last_move.from());
+	      == last_move.to());
       }
       static void generate(const CategoryEnv& env, MoveVector& out)
       {
 	const Move last_move=env.history->lastMove();
-	if (! last_move.isNormal()) 
+	if (! (last_move.isNormal()
+	       && (last_move.capturePtype() == PAWN))) // 歩を取ったので二歩はない
 	  return;
 	const Player P = env.state->getTurn();
-	const Position to = last_move.from();
-	if ((last_move.capturePtype() == PAWN)
-	    && (Board_Table.nextPosition(alt(P),last_move.from(),U)
-		== last_move.to())
-	    && Board_Table.nextPosition(P, to, U).isOnBoard()
-	    && Board_Table.nextPosition(P, to, U).canPromote(P)
-	    && env.state->hasPieceOnStand(P, PAWN)
-	    && (env.state->getPieceOnBoard(to) == Piece::EMPTY())
-	    && (Ptype_Table.canDropTo(P, PAWN, to)))
+	if (! env.state->hasPieceOnStand(P, PAWN))
+	  return;
+	Position to = last_move.from();
+	if (! (Board_Table.nextPosition(alt(P),last_move.from(),U)
+		   == last_move.to()))
+	  return;
+	Position next = Board_Table.nextPosition(P, to, U);
+	while (next.isOnBoard() && next.canPromote(P)
+	       && (env.state->getPieceOnBoard(to) == Piece::EMPTY()))
 	{
+	  // 前方が OnBoard なら歩を打てる
 	  out.push_back(Move(to, PAWN, P));
+	  to = next;
+	  next = Board_Table.nextPosition(P, to, U);
 	}
       }
     };
@@ -344,7 +376,7 @@ namespace osl
   } // namespace category
 } // namespace osl
 
-#endif /* _PAWN_H */
+#endif /* OSL_CATEGORY_PAWN_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
