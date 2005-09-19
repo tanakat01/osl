@@ -62,6 +62,12 @@ QuiescenceRecord::dump(std::ostream& os) const
     }
   }
   os << "(" << flags.data << ")\n";
+  os << "sendoffs " << sendoffs.size();
+  for (size_t i=0; i<sendoffs.size(); ++i)
+  {
+    os << " " << record::csa::show(sendoffs[i]);
+  }
+  os << "\n";
   os << "moves " << moves().size();
   for (vector<Move>::const_iterator p=moves().begin(); p!=moves().end(); ++p)
   {

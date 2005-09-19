@@ -772,7 +772,13 @@ searchMain(QuiescenceRecord *record,
   if (! QSearchUtil<has_record>::isRecorded(record, QuiescenceFlags::CHECK))
   {
     moves.clear();
-    QuiescenceGenerator<P>::check(state.state(), moves);
+
+    if (has_record)
+      QuiescenceGenerator<P>::check(state.state(), 
+				    record->sendOffPosition<P>(state.state()), 
+				    moves);
+    else
+      QuiescenceGenerator<P>::check(state.state(), moves);
     recordGeneration<has_record>(record, QuiescenceFlags::CHECK, moves);
     if (examineMoves<P,has_record,false,CHECK>
 	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))

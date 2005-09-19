@@ -21,6 +21,9 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
   move_action::Store store(moves);
   move_generator::AllMoves<NumEffectState,move_action::Store>::
     generateMoves(env.state->getTurn(),*env.state, store);
+
+  Position8 sendoffs;
+  CategoryUtilBase::findSendOff(env, sendoffs);
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
     // TODO: ここで分類/確率を調べるコードを効率化したい
@@ -34,7 +37,7 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
       if (checkmate::CheckmateIfCapture::effectiveAttack
 	  (const_cast<NumEffectState&>(*env.state), *p, 0)) // XXX: evil cast
       {
-	diff = eval::PtypeEvalTraits<PAWN>::val*2; // 適当2
+	diff = CategoryUtilBase::CaptureIfCheckmateBonus; // 適当2
 	if (p->capturePtype() != PTYPE_EMPTY)
 	{
 	  diff += eval::Ptype_Eval_Table.value(p->capturePtype())
@@ -44,6 +47,11 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
 	  diff += abs(eval::Ptype_Eval_Table.promoteValue(p->ptypeO()));
       }
     }
+
+    // 送り金を救済
+    if (sendoffs.isMember(p->to()))
+      diff = std::max(diff, (const int)CategoryUtilBase::SendOffBonus);
+
     const int prob = getMinProb(SubCategories(), env, *p, diff, max);
     assert(prob);
     if (prob < max)
