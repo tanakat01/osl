@@ -4,14 +4,11 @@
 #define _SENDOFFPOSITION_H
 
 #include "osl/state/numEffectState.h"
-#include "osl/misc/fixedCapacityVector.h"
+#include "osl/container/position8.h"
 namespace osl
 {
   namespace effect_util
   {
-    struct Position8 : public FixedCapacityVector<Position,8>
-    {
-    };
     struct Offset8 : public FixedCapacityVector<Offset,8>
     {
     };
@@ -53,7 +50,6 @@ namespace osl
       }
     };
   } // namespace effect_util
-  using effect_util::Position8;
 } // namespace osl
 
 #endif /* _SENDOFFPOSITION_H */

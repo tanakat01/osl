@@ -74,7 +74,7 @@ namespace osl
 	MoveLogProbVector moves;
 	generate<Category>(env, moves);
       
-	const bool try_next = f.template operator()<Category::isKingEscape>
+	const bool try_next = f.template operator()<Category::IsKingEscape>
 	  (Category::getName(), moves);
 
 	return try_next;
@@ -95,7 +95,7 @@ namespace osl
       if (! try_next)
 	return true;
       // もし王手がかかっていたら他のカテゴリーは試してもしょうがない
-      if (Head::isKingEscape 
+      if (Head::IsKingEscape 
 	  && EffectUtil::isKingInCheck(env.state->getTurn(), *env.state))
 	return false;
       
@@ -117,7 +117,7 @@ namespace osl
       }
 
       // もし王手がかかっていたら他のカテゴリーは試してもしょうがない
-      if (Head::isKingEscape
+      if (Head::IsKingEscape
 	  && EffectUtil::isKingInCheck(env.state->getTurn(), *env.state))
 	return false;
 

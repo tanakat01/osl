@@ -361,6 +361,18 @@ template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
 check(const NumEffectState& state, MoveVector& moves)
 {
+  Position8 sendoffs;
+  const Position king_position = state.getKingPosition(alt(P));
+  effect_util::SendOffPosition::find<P>(state, king_position, sendoffs);
+  check(state, sendoffs, moves);
+}
+
+
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
+check(const NumEffectState& state, const Position8& sendoffs,
+      MoveVector& moves)
+{
   assert(moves.empty());
   using namespace move_action;
   MoveVector all_moves;
@@ -368,9 +380,6 @@ check(const NumEffectState& state, MoveVector& moves)
   const Position king_position = state.getKingPosition(alt(P));
   move_generator::GenerateAddEffect<true>::generate<NumEffectState>
     (P, state, king_position, store);
-
-  Position8 sendoffs;
-  effect_util::SendOffPosition::find<P>(state, king_position, sendoffs);
 
   MoveVector merginal_moves;
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();

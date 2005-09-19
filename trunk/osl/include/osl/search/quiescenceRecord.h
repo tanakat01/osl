@@ -4,6 +4,7 @@
 #define _QUIESCENCERECORD_H
 
 #include "osl/checkmate/oracleAges.h"
+#include "osl/effect_util/sendOffPosition.h"
 #include "osl/ptype.h"
 #include "osl/move.h"
 #include "osl/container/moveVector.h"
@@ -95,14 +96,16 @@ namespace osl
       QuiescenceFlags flags;
       Move best_move;
       int static_value;
+      mutable Position8 sendoffs;
       /** upper_bound, lower_bound, static_value を探索した深さ */
       char upper_depth, lower_depth, static_value_depth;
       char static_value_type;
+      mutable bool sendoffs_initialized;
       bool visited;
     public:
       /**  oracle を試した数 */
       AttackOracleAges attack_oracle, threatmate_oracle;
-
+      
       /**
        * 使えない深さ.
        * CAVEAT: -1 だと王手延長で depth が-1になった時にはまる
@@ -112,9 +115,32 @@ namespace osl
 	: best_move(Move::INVALID()), 
 	  upper_depth(InitialDepth), lower_depth(InitialDepth),
 	  static_value_depth(InitialDepth), 
-	  static_value_type(UNKOWN), visited(false)
+	  static_value_type(UNKOWN), sendoffs_initialized(false), visited(false)
       {
       }
+
+      template <Player Turn>
+      const Position8& sendOffPosition(const NumEffectState& state) const
+      {
+	assert(Turn == state.getTurn());
+	if (! sendoffs_initialized)
+	{
+	  const Position king_position = state.getKingPosition(alt(Turn));
+	  effect_util::SendOffPosition::find<Turn>(state, king_position, 
+						   sendoffs);
+	  sendoffs_initialized = true;
+	}
+	return sendoffs;
+      }
+      const Position8& 
+      sendOffPosition(Player turn, const NumEffectState& state) const
+      {
+	if (turn == BLACK)
+	  return sendOffPosition<BLACK>(state);
+	else
+	  return sendOffPosition<WHITE>(state);
+      }
+
       void setVisited(bool value=true) { 
 	assert(! (visited && value));
 	visited = value;

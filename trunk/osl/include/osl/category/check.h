@@ -22,6 +22,7 @@ namespace osl
     {
       static Interpolator<PieceValueTable> probTable;
       static const char *getName() { return "Check"; }
+      static const bool AdjustSendOff = true;
       static void generate(const CategoryEnv& env, MoveVector& out)
       {
 	assert((! EffectUtil::isKingInCheck(env.state->getTurn(), *env.state))

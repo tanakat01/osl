@@ -14,6 +14,7 @@
 #include "osl/move_action/store.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/state/numEffectState.h"
+#include "osl/container/position8.h"
 
 namespace osl
 {
@@ -41,6 +42,8 @@ namespace osl
       template <Ptype PTYPE>
       static void promote(const NumEffectState&, MoveVector& moves);
       static void check(const NumEffectState&, MoveVector& moves);
+      static void check(const NumEffectState&, const Position8& sendoffs,
+			MoveVector& moves);
       static void escapeKing(const NumEffectState& state, MoveVector& moves); 
       /**
        * @return existance of safe (in takeback) move

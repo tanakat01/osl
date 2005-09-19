@@ -21,7 +21,7 @@ namespace osl
     {
       static Interpolator<PieceValueTable> probTable;
       static const char *getName() { return "KingEscape"; }
-      static const bool isKingEscape = true;
+      static const bool IsKingEscape = true;
       static void generate(const CategoryEnv& env, MoveVector& out)
       {
 	const Player player = env.state->getTurn();
