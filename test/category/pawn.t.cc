@@ -9,7 +9,6 @@
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <algorithm>
-#include <iostream>
 #include <fstream>
 
 using namespace osl;
@@ -21,17 +20,21 @@ class PawnTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE(PawnTest);
   CPPUNIT_TEST(testCount);
   CPPUNIT_TEST(testFindDangling);
+  CPPUNIT_TEST(testDrop);
+  CPPUNIT_TEST(testFrontRook);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testCount();
   void testFindDangling();
+  void testDrop();
+  void testFrontRook();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PawnTest);
 
 void PawnTest::testCount()
 {
-  NumEffectState neState(CsaString("P1+NY+TO *  *  *  * -OU-KE-KY\n"
+  NumEffectState state(CsaString("P1+NY+TO *  *  *  * -OU-KE-KY\n"
 				   "P2 *  * -FU *  * -GI-KI *  *\n"
 				   "P3 * +RY *  * +UM * -KI-FU-FU\n"
 				   "P4 *  * +FU-FU *  *  *  *  *\n"
@@ -46,10 +49,10 @@ void PawnTest::testCount()
 				   "+\n").getInitialState());
 
   MoveLogProbVector moves;
-  CategoryEnv env(&neState, 1000, 0);
+  CategoryEnv env(&state, 1000, 0);
   CategoryUtil<PawnBeforePawn>::generate(env,moves);
   CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(3u), moves.size());
-  neState.changeTurn();
+  state.changeTurn();
   moves.clear();
   CategoryUtil<PawnBeforePawn>::generate(env,moves);
   CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(4u), moves.size());
@@ -83,6 +86,57 @@ void PawnTest::testFindDangling()
       ApplyMoveOfTurn::doMove(state, moves[i]);
     }
   }
+}
+
+void PawnTest::testDrop()
+{
+  NumEffectState state(CsaString(
+			   "P1-KY-KE * -KI-OU-KI *  * -KY\n"
+			   "P2 * -HI-GI *  *  *  *  *  * \n"
+			   "P3-FU * -FU-FU-FU-FU-GI * -FU\n"
+			   "P4 *  *  *  *  *  * -FU-FU * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  * +FU *  *  *  *  *  * \n"
+			   "P7+FU * +KA+FU+FU+FU+FU * +FU\n"
+			   "P8 * +GI+KI *  * +GI * +HI * \n"
+			   "P9+KY+KE *  * +OU+KI * +KE+KY\n"
+			   "P+00FU\n"
+			   "P-00KA00KE00FU00FU\n"
+			   "+\n").getInitialState());
+
+  MoveStack history;
+  history.push(Move(Position(2,3), Position(2,4), PAWN, PAWN, false, WHITE));
+  
+  MoveLogProbVector moves;
+  CategoryEnv env(&state, 1000, &history);
+  CategoryUtil<DropAfterOpposingPawn>::generate(env, moves);
+  CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(2u), moves.size()); // 23, 22
+}
+
+void PawnTest::testFrontRook()
+{
+  NumEffectState state(CsaString(
+			 "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+			 "P2 * -HI *  *  *  *  * -KA * \n"
+			 "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+			 "P4 *  *  *  *  *  *  *  *  * \n"
+			 "P5 *  *  *  *  *  *  *  *  * \n"
+			 "P6 *  *  *  *  *  *  *  *  * \n"
+			 "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+			 "P8 * +KA *  *  *  *  * +HI * \n"
+			 "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+			 "+\n").getInitialState());
+  const Move m26fu(Position(2,7), Position(2,6), PAWN, PTYPE_EMPTY, false, BLACK);
+  const Move m36fu(Position(3,7), Position(3,6), PAWN, PTYPE_EMPTY, false, BLACK);
+  CategoryEnv env(&state, 1000, 0);
+  CPPUNIT_ASSERT(PawnFrontOfRook::isInCategory(env, m26fu));
+  CPPUNIT_ASSERT(! PawnFrontOfRook::isInCategory(env, m36fu));
+
+  const Move m84fu(Position(8,3), Position(8,4), PAWN, PTYPE_EMPTY, false, WHITE);
+  const Move m74fu(Position(7,3), Position(7,4), PAWN, PTYPE_EMPTY, false, WHITE);
+  state.changeTurn();
+  CPPUNIT_ASSERT(PawnFrontOfRook::isInCategory(env, m84fu));
+  CPPUNIT_ASSERT(! PawnFrontOfRook::isInCategory(env, m74fu));
 }
 
 // ;;; Local Variables:

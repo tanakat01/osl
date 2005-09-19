@@ -109,10 +109,11 @@ namespace osl
 							    CL(Escape<LANCE>,
 							       CL(Escape<PAWN>,
 								  CL(AntiPromotion,
-								     CL(EnteringKing,
-									CL(PtypePosition,
-									   NullCategory
-									  )))))))))))))))))))))))>
+								     CL(PawnFrontOfRook,
+									CL(EnteringKing,
+									   CL(PtypePosition,
+									      NullCategory
+									     ))))))))))))))))))))))))>
     LegacyClassifier;
     /**
      * ³ÎÎ¨Ãµº÷¤Ç»È¤¦ MoveGenerator
