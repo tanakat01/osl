@@ -1087,7 +1087,8 @@ examineTakeBack2(const MoveVector& moves,
     bool result = false;
     const Position to = moves.begin()->to();
     const Piece target = state.state().getPieceOnBoard(to);
-    bool tried_escape = false;
+    bool tried_escape
+      = (depthFromRoot() < QSearchPrivateTraits::EscapeDepthFromRoot);
 #ifdef QSEARCH_PESSIMISTIC_ESCAPE_THREAT
     if (state.lastMove().isNormal())
     {
@@ -1207,7 +1208,10 @@ staticValueWithThreat(eval_t ev, int alpha, int& threat1, int& threat2)
     return static_value;
   const Player O = PlayerTraits<P>::opponent;
   const int FirstThreat = QSearchTraits::FirstThreat;
-  const int SecondThreat = QSearchTraits::SecondThreat;
+  const int SecondThreat
+    = (depthFromRoot() < QSearchPrivateTraits::EscapeDepthFromRoot)
+    ? 1
+    : QSearchTraits::SecondThreat;
 
   const int o_beta1
     = (EvalTraits<O>::min(base_t::winByCheckmate(O),
