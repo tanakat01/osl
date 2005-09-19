@@ -129,14 +129,14 @@ void PawnTest::testFrontRook()
   const Move m26fu(Position(2,7), Position(2,6), PAWN, PTYPE_EMPTY, false, BLACK);
   const Move m36fu(Position(3,7), Position(3,6), PAWN, PTYPE_EMPTY, false, BLACK);
   CategoryEnv env(&state, 1000, 0);
-  CPPUNIT_ASSERT(PawnFrontOfRook::isInCategory(env, m26fu));
-  CPPUNIT_ASSERT(! PawnFrontOfRook::isInCategory(env, m36fu));
+  CPPUNIT_ASSERT(ForwardPawnWithRookSupport::isInCategory(env, m26fu));
+  CPPUNIT_ASSERT(! ForwardPawnWithRookSupport::isInCategory(env, m36fu));
 
   const Move m84fu(Position(8,3), Position(8,4), PAWN, PTYPE_EMPTY, false, WHITE);
   const Move m74fu(Position(7,3), Position(7,4), PAWN, PTYPE_EMPTY, false, WHITE);
   state.changeTurn();
-  CPPUNIT_ASSERT(PawnFrontOfRook::isInCategory(env, m84fu));
-  CPPUNIT_ASSERT(! PawnFrontOfRook::isInCategory(env, m74fu));
+  CPPUNIT_ASSERT(ForwardPawnWithRookSupport::isInCategory(env, m84fu));
+  CPPUNIT_ASSERT(! ForwardPawnWithRookSupport::isInCategory(env, m74fu));
 }
 
 // ;;; Local Variables:
