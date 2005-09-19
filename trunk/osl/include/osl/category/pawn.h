@@ -50,8 +50,8 @@ namespace osl
 	if (! head.canPromote(player))
 	  return false;
 	if (move.isDrop())
-	  return env.state->hasEffectBy<BLACK>(head) 
-	    && env.state->hasEffectBy<WHITE>(head);
+	  return (! env.state->hasEffectBy(alt(player), head))
+	    || env.state->hasEffectBy(player, head);
 	return true;		// move
       }
     };
