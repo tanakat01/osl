@@ -11,10 +11,10 @@ namespace osl
 {
   namespace category
   {
-    struct PawnFrontOfRook : public FixedProbabilityCategory
+    struct ForwardPawnWithRookSupport : public FixedProbabilityCategory
     {
       static FixedValueTable probTable;
-      static const char *getName() { return "PawnFrontOfRook"; }
+      static const char *getName() { return "ForwardPawnWithRookSupport"; }
       static bool isInCategory(const CategoryEnv& env, Move move)
       {
 	if (! (move.ptype() == PAWN))

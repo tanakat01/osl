@@ -109,7 +109,7 @@ namespace osl
 							    CL(Escape<LANCE>,
 							       CL(Escape<PAWN>,
 								  CL(AntiPromotion,
-								     CL(PawnFrontOfRook,
+								     CL(ForwardPawnWithRookSupport,
 									CL(EnteringKing,
 									   CL(PtypePosition,
 									      NullCategory
