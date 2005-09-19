@@ -24,6 +24,7 @@ class QuiescenceGeneratorTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testAttackMajorPiece);
   CPPUNIT_TEST(testAttackGoldWithPawn);
   CPPUNIT_TEST(testAddLance);
+  CPPUNIT_TEST(testUtilizePromoted);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testPromote();
@@ -38,6 +39,7 @@ public:
   void testAttackMajorPiece();
   void testAttackGoldWithPawn();
   void testAddLance();
+  void testUtilizePromoted();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(QuiescenceGeneratorTest);
@@ -501,6 +503,67 @@ void QuiescenceGeneratorTest::testAddLance()
     // 33to
     // 35,36,37kyo
     CPPUNIT_ASSERT_EQUAL((size_t)4, moves.size());
+  }
+}
+
+void QuiescenceGeneratorTest::testUtilizePromoted()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE *  *  *  * -KI-KE-OU\n"
+			   "P2 *  *  *  * -HI *  * -GI-KY\n"
+			   "P3-FU * +NK-FU * -FU-KA-FU-FU\n"
+			   "P4 * -FU * -KI-FU * -FU *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6+FU * +HI+FU *  *  *  *  * \n"
+			   "P7 * +FU * +GI+FU+FU+FU+FU+FU\n"
+			   "P8 *  *  *  * +KI * +OU *  * \n"
+			   "P9+KY *  *  *  * +KI+GI+KE+KY\n"
+			   "P+00GI00FU00FU\n"
+			   "P-00KA\n"
+			   "+\n").getInitialState());
+    MoveVector moves;
+    const Piece target = state.getPieceOnBoard(Position(7,3));
+    QuiescenceGenerator<BLACK>::utilizePromoted(state, target, moves);
+    CPPUNIT_ASSERT_EQUAL((size_t)5, moves.size());
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE *  *  *  * -KI-KE-OU\n"
+			   "P2 *  *  *  * -HI *  * -GI-KY\n"
+			   "P3-FU * +NK-FU * -FU-KA-FU-FU\n"
+			   "P4 * -FU * -KI-FU * -FU *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6+FU+HI * +FU *  *  *  *  * \n"
+			   "P7 * +FU * +GI+FU+FU+FU+FU+FU\n"
+			   "P8 *  *  *  * +KI * +OU *  * \n"
+			   "P9+KY *  *  *  * +KI+GI+KE+KY\n"
+			   "P+00GI00FU00FU\n"
+			   "P-00KA\n"
+			   "+\n").getInitialState());
+    MoveVector moves;
+    const Piece target = state.getPieceOnBoard(Position(7,3));
+    QuiescenceGenerator<BLACK>::utilizePromoted(state, target, moves);
+    CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size());
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY *  *  *  *  * -KI-KE-OU\n"
+			   "P2 *  *  *  * -HI *  * -GI-KY\n"
+			   "P3-FU-KE+NK-FU * -FU-KA-FU-FU\n"
+			   "P4 * -FU * -KI-FU * -FU *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6+FU * +HI+FU *  *  *  *  * \n"
+			   "P7 * +FU * +GI+FU+FU+FU+FU+FU\n"
+			   "P8 *  *  *  * +KI * +OU *  * \n"
+			   "P9+KY *  *  *  * +KI+GI+KE+KY\n"
+			   "P+00GI00FU00FU\n"
+			   "P-00KA\n"
+			   "+\n").getInitialState());
+    MoveVector moves;
+    const Piece target = state.getPieceOnBoard(Position(7,3));
+    QuiescenceGenerator<BLACK>::utilizePromoted(state, target, moves);
+    CPPUNIT_ASSERT_EQUAL((size_t)2, moves.size());
   }
 }
 

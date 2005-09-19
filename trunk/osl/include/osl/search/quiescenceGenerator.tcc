@@ -629,6 +629,57 @@ attackToPinned(const NumEffectState& state, MoveVector& moves)
   }
 }
 
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
+utilizePromoted(const NumEffectState& state, Piece target,
+		MoveVector& moves)
+{
+  if (! target.isPromoted())
+    return;
+  if (/*isMajor*/
+      target.ptype() == ROOK
+      || target.ptype() == BISHOP)
+    return;
+
+  MoveVector all_moves;
+  move_action::Store store(all_moves);
+  move_generator::PieceOnBoard<P>::generate(state, target, store);
+
+  MoveVector others;
+  const Player Opponent = PlayerTraits<P>::opponent;
+  bool has_good_capture = false;
+  bool may_have_additional = false; // 飛車の前とか
+  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
+       ++p)
+  {
+    assert(p->from() == target.position());
+    if (p->capturePtype() != PTYPE_EMPTY)
+    {
+      if (p->capturePtype() != PAWN)
+	has_good_capture =true;
+      continue;
+    }
+    
+    const Position to = p->to();
+    int offense = state.countEffect(P, to);
+    const int defense = state.countEffect(Opponent, to);
+    const int additional = AdditionalEffect::count2(state, to, P);
+    if (defense >= offense)
+    {
+      offense += additional;
+      may_have_additional |= (additional > 0);
+    }
+    if (defense >= offense)
+    {
+      others.push_back(*p);
+      continue;
+    }
+    moves.push_back(*p);
+  }
+  if ((! has_good_capture) && may_have_additional)
+    moves.push_back(others.begin(), others.end());
+}
+
 #endif /* QUIESCENCEGENERATOR_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++
