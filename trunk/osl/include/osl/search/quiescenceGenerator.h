@@ -398,10 +398,12 @@ attackKnightWithPawn(const NumEffectState& state, MoveVector& moves)
     {
       const Position head = (Board_Table.nextPosition(P, p.position(), D));
       // ただの歩を許すかどうか...
-      if (state.getPieceAt(head).isEmpty()
-	  && state.countEffect(alt(P), head) <= state.countEffect(P, head))
+      if (state.getPieceAt(head).isEmpty())
       {
-	if (! head.canPromote<P>()) // 成りはすでに生成されているはず
+	const int defense = state.countEffect(alt(P), head);
+	const int offense = state.countEffect(P, head);
+	if ((defense <= offense)
+	    && (! head.canPromote<P>())) // 成りはすでに生成されているはず
 	{
 	  const Position origin = (Board_Table.nextPosition(P, head, D));
 	  const Piece candidate = state.getPieceAt(origin);
@@ -411,7 +413,8 @@ attackKnightWithPawn(const NumEffectState& state, MoveVector& moves)
 	    moves.push_back(move);
 	  }
 	}
-	if (has_pawn && !state.template isPawnMaskSet<P>(head.x()))
+	if (has_pawn && !state.template isPawnMaskSet<P>(head.x())
+	    && (defense <= offense+1))
 	{
 	  const Move move(head, PAWN, P);
 	  moves.push_back(move);
