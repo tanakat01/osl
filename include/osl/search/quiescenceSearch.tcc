@@ -46,6 +46,7 @@ namespace osl
     {
       enum { 
 	KnightCaptureDepth = 3, 
+	UtilizePromotedDepth = 5, 
 	AttackPinnedDepth = 6,
       };
       enum { 
@@ -918,6 +919,27 @@ searchMain(QuiescenceRecord *record,
 	return cur_val;
     }
   }
+  if ((depth() >= QSearchPrivateTraits::UtilizePromotedDepth)
+      || QSearchUtil<has_record>::moreMoves(record))
+  {
+    if (! QSearchUtil<has_record>::isRecorded
+	(record, QuiescenceFlags::UTILIZE_PROMOTED)
+	&& state.lastMove(2).isNormal())
+    {
+      const Piece last_piece = state.state().getPieceOnBoard(state.lastMove(2).to());
+      assert(last_piece.isPiece());
+      if (last_piece.owner() == P)
+      {
+	moves.clear();
+	QuiescenceGenerator<P>::utilizePromoted(state.state(), last_piece, moves);
+	recordGeneration<has_record>(record, QuiescenceFlags::UTILIZE_PROMOTED, moves);
+	if (examineMoves<P,has_record,true,OTHER>
+	    (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+	  return cur_val;
+      }
+    }
+  }
+  
   if ((depthFromRoot() < QSearchPrivateTraits::AdvanceBishopDepthFromRoot)
       || QSearchUtil<has_record>::moreMoves(record))
   {

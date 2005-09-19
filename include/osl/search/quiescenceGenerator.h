@@ -98,6 +98,10 @@ namespace osl
       static void attackKing8(const NumEffectState& state, MoveVector& moves); 
       static void attackToPinned(const NumEffectState& state, MoveVector& moves); 
 
+      static void utilizePromoted(const NumEffectState& state, 
+				  Piece target,
+				  MoveVector& moves); 
+
       struct CaptureGenerator
       {
 	const NumEffectState *state;
@@ -540,8 +544,7 @@ escapeByMoveOnly(const NumEffectState& state, Piece piece, MoveVector& moves)
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
        ++p)
   {
-    if (p->from() != piece.position())
-      continue;
+    assert(p->from() == piece.position());
     if (p->capturePtype() != PTYPE_EMPTY)
       continue;
     const Position to = p->to();
