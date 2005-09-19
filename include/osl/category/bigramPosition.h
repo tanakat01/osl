@@ -37,7 +37,7 @@ namespace osl
       BigramTable(const char *oslHome, const char *name);
       void init(const char *filename);
       void generate(const CategoryEnv& env, MoveLogProbVector& out,
-		    int back);
+		    int back) const;
 
     private:
       boost::scoped_ptr<map_t> table;
@@ -103,7 +103,7 @@ namespace osl
       void setupTable(const SimpleState& state,
 		      const CategoryEnv::effect_state_t& eState,
 		      const container::MoveStack& history);
-      void generate(const CategoryEnv& env, MoveLogProbVector& out);
+      void generate(const CategoryEnv& env, MoveLogProbVector& out) const;
     private:
       boost::scoped_ptr<map_t> table;
       static const int DECAY_VALUE = 150;
@@ -136,15 +136,15 @@ namespace osl
       KingNeighborBigramTable(const char *oslHome, const char *name);
       void init(const char *filename);
       void generate(const CategoryEnv& env, MoveLogProbVector& out,
-		    int back);
+		    int back) const;
 
     private:
       bool isIn5x5(const osl::Position kingPosition,
-		   const osl::Position targetPosition);
+		   const osl::Position targetPosition) const;
       bool isAttackByMajorPiece(const osl::category::CategoryEnv::effect_state_t&,
 				const osl::Position pos,
 				const osl::Ptype ptype,
-				const osl::Player turn);
+				const osl::Player turn) const;
       boost::scoped_ptr<map_t> table;
       int min;
     };
