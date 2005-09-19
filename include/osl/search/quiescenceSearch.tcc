@@ -391,13 +391,15 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
     return result;
   }
   const int eval_alpha = alpha;
-  const int result = staticValueWithThreat<P>(ev, eval_alpha);
+  int threat1, threat2;
+  const int result = staticValueWithThreat<P>(ev, eval_alpha, threat1, threat2);
   if (has_record)
   {
     record->setStaticValue(EvalTraits<P>::betterThan(eval_alpha, result) 
 			   ? QuiescenceRecord::UPPER_BOUND
 			   : QuiescenceRecord::EXACT,
-			   result, depth());
+			   result, depth(),
+			   threat1, threat2);
   }
   return result;
 }
@@ -1074,15 +1076,15 @@ examineTakeBack2(const MoveVector& moves,
     if (first_normal_move_only)
       break;
   }
-  // 取り返す手でcutしなかった場合
+  // 取り返す手でcutしなかった場合:
+  // 逃げられない脅威の評価 (Opponent が逃げる)
+  // 逃げられない場合はthreat1 だけでなくthreat2にもsetする
   if (first_normal_move_only && EvalTraits<P>::betterThan(best_value, threat2)
       && (depthFromRoot() < QSearchPrivateTraits::EscapeFromLastMoveDepthFromRoot-1))
   {
     assert(state.lastMove().isPass());
     state.popPass();
     bool result = false;
-    // 逃げられない脅威の評価: Opponent が逃げる
-    // threat1 だけでなくthreat2にもsetするところがポイント
     const Position to = moves.begin()->to();
     const Piece target = state.state().getPieceOnBoard(to);
     bool tried_escape = false;
@@ -1195,7 +1197,7 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
 template <class EvalT>
 template <osl::Player P>
 int osl::search::QuiescenceSearch<EvalT>::
-staticValueWithThreat(eval_t ev, int alpha)
+staticValueWithThreat(eval_t ev, int alpha, int& threat1, int& threat2)
 {
   // TODO: threat1 と threat2 の保存
   assert(alpha % 2);
@@ -1204,18 +1206,20 @@ staticValueWithThreat(eval_t ev, int alpha)
   if (EvalTraits<P>::notLessThan(alpha, static_value))
     return static_value;
   const Player O = PlayerTraits<P>::opponent;
+  const int FirstThreat = QSearchTraits::FirstThreat;
+  const int SecondThreat = QSearchTraits::SecondThreat;
 
   const int o_beta1
     = (EvalTraits<O>::min(base_t::winByCheckmate(O),
-			  static_value - QSearchTraits::FirstThreat*(static_value - alpha))
-       - EvalTraits<O>::delta);
+			  static_value - FirstThreat*(static_value - alpha))
+       - ((FirstThreat % 2) ? 0 : EvalTraits<O>::delta));
   const int o_beta2
     = (EvalTraits<O>::min(base_t::winByCheckmate(O),
-			  static_value - QSearchTraits::SecondThreat*(static_value - alpha))
-       - EvalTraits<O>::delta);
+			  static_value - SecondThreat*(static_value - alpha))
+       - ((SecondThreat % 2) ? 0 : EvalTraits<O>::delta));
 
-  int threat1 = static_value;
-  int threat2 = static_value;
+  threat1 = static_value;
+  threat2 = static_value;
   
   assert(state.state().getTurn() == P);
   state.pushPass();
@@ -1289,8 +1293,8 @@ staticValueWithThreat(eval_t ev, int alpha)
 finish:
   state.popPass();
 
-  const int result1 = (static_value - (static_value - threat1)/QSearchTraits::FirstThreat);
-  const int result2 = (static_value - (static_value - threat2)/QSearchTraits::SecondThreat);
+  const int result1 = (static_value - (static_value - threat1)/FirstThreat);
+  const int result2 = (static_value - (static_value - threat2)/SecondThreat);
 
   const int result = EvalTraits<O>::max(result1, result2) & (~0x1);
   return result;

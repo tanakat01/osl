@@ -96,6 +96,8 @@ namespace osl
       QuiescenceFlags flags;
       Move best_move;
       int static_value;
+      /** static_value ¤Ø¤Î¶¼°Ò */
+      int threat1, threat2;
       mutable Position8 sendoffs;
       /** upper_bound, lower_bound, static_value ¤òÃµº÷¤·¤¿¿¼¤µ */
       char upper_depth, lower_depth, static_value_depth;
@@ -152,13 +154,16 @@ namespace osl
 	flags.clear();
 	upper_depth = lower_depth = static_value_depth = InitialDepth;
       }
-      void setStaticValue(StaticValueType type, int value, int depth)
+      void setStaticValue(StaticValueType type, int value, int depth,
+			  int t1=0, int t2=0)
       {
 	assert((depth <= QSearchTraits::MaxDepth)
 	       || (depth == QSearchTraits::CheckmateSpecialDepth));
 	static_value_type = type;
 	static_value = value;
 	static_value_depth = depth;
+	threat1 = t1;
+	threat2 = t2;
       }
       void setLowerBound(int depth, int bound, Move best_move)
       {

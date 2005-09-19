@@ -69,6 +69,7 @@ namespace osl
 	const Move lastMove=env.history->lastMove();
 	return move.isDrop()
 	  && (move.ptype() == PAWN)
+	  && lastMove.isNormal()
 	  && (lastMove.capturePtype() == PAWN)
 	  && (Board_Table.nextPosition(move.player(), move.to() ,U)
 	      == lastMove.to());
