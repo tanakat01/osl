@@ -497,7 +497,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
 checkmate_done:
 #endif
   search_assert(policy.window().isConsistent(P), lastMove());
-  if (curLimit() < 100)
+  if (curLimit() < 200)
     goto move_generation_failure;
     
   // 既にテーブルに登録された手を試す
