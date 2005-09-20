@@ -40,6 +40,7 @@ class EffectTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testHasMultipleEffectBy);
   CPPUNIT_TEST(testHasEffectPiece);
   CPPUNIT_TEST(testHasEffectDir);
+  CPPUNIT_TEST(testHasEffectByPtype);
 
   CPPUNIT_TEST(testCountEffect2);
   CPPUNIT_TEST(testCountEffect);
@@ -68,6 +69,7 @@ public:
   void testHasMultipleEffectBy();
   void testHasEffectPiece();
   void testHasEffectDir();
+  void testHasEffectByPtype();
 
   void testCountEffect2();
   void testCountEffect();
@@ -355,6 +357,28 @@ void EffectTest::testHasEffectDir()
   CPPUNIT_ASSERT((! eState.hasEffectDir<LONG_UL,BLACK>(Position(4,8))));
 }
 
+void EffectTest::testHasEffectByPtype()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE * -KI * -OU * -KE-KY\n"
+			   "P2 * -HI *  *  *  * -KI *  * \n"
+			   "P3-FU *  * -FU-FU-FU * -FU-FU\n"
+			   "P4 *  * -FU * -GI * -FU-GI * \n"
+			   "P5 * -FU *  *  *  *  *  *  * \n"
+			   "P6 *  * +FU+FU *  *  *  *  * \n"
+			   "P7+FU+FU+KE *  * +FU+FU * +FU\n"
+			   "P8 *  * +KI+GI * +GI * +HI+KA\n"
+			   "P9+KY *  * +OU * +KI * +KE+KY\n"
+			   "P+00FU\n"
+			   "P-00KA00FU\n"
+			   "+\n").getInitialState());
+    CPPUNIT_ASSERT(state.hasEffectByPtype<BISHOP>(BLACK, Position(5,4)));
+    CPPUNIT_ASSERT(! state.hasEffectByPtype<BISHOP>(WHITE, Position(5,4)));
+    CPPUNIT_ASSERT(! state.hasEffectByPtype<BISHOP>(BLACK, Position(5,5)));
+    CPPUNIT_ASSERT(! state.hasEffectByPtype<BISHOP>(WHITE, Position(5,5)));
+  }
+}
 
 
 

@@ -318,12 +318,16 @@ attackGoldWithPawn(const NumEffectState& state, MoveVector& moves)
        i < PtypeTraits<GOLD>::indexLimit; ++i)
   {
     const Piece p = state.getPieceOf(i);
-    if (p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
+    if (! p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
+      continue;
+    const Position head = (Board_Table.nextPosition(P, p.position(), D));
+    if (state.getPieceAt(head).isEmpty())
     {
-      const Position head = (Board_Table.nextPosition(P, p.position(), D));
       // TODO: ただの歩は利きがはずれる時に許す
-      if (state.getPieceAt(head).isEmpty()
-	  && state.countEffect(alt(P), head) <= state.countEffect(P, head))
+      const int defense = state.countEffect(alt(P), head);
+      const int attack = state.countEffect(P, head)
+	+ state.hasEffectByPtype<BISHOP>(P, p.position());
+      if (defense <= attack)
       {
 	if (! head.canPromote<P>()) // 成りはすでに生成されているはず
 	{
@@ -358,13 +362,18 @@ attackSilverWithPawn(const NumEffectState& state, MoveVector& moves)
        i < PtypeTraits<SILVER>::indexLimit; ++i)
   {
     const Piece p = state.getPieceOf(i);
-    if (p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
+    if (! p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
+      continue;
+
+    const Position head = (Board_Table.nextPosition(P, p.position(), D));
+    if (state.getPieceAt(head).isEmpty())
     {
-      const Position head = (Board_Table.nextPosition(P, p.position(), D));
-      // TODO: ただの歩は利きがはずれる時に許す
-      if (state.getPieceAt(head).isEmpty()
-	  && state.countEffect(alt(P), head) <= state.countEffect(P, head))
+      const int defense = state.countEffect(alt(P), head);
+      const int attack = state.countEffect(P, head) 
+	+ state.hasEffectByPtype<BISHOP>(P, p.position());
+      if (defense <= attack)
       {
+	// TODO: ただの歩は利きがはずれる時に許す
 	if (! head.canPromote<P>()) // 成りはすでに生成されているはず
 	{
 	  const Position origin = (Board_Table.nextPosition(P, head, D));
