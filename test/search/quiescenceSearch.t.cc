@@ -964,23 +964,26 @@ bool QuiescenceSearchTest::betterThan(const char *l, const char *r)
   SimpleHashTable table(1000);
   int value_l, value_r;
   {
+    // root ではない状態にするため、手番を変更しておいてからパス
     SearchStateCore sstate(state_l, checkmate_searcher);
-    qsearch_t searcher(sstate, table);
-    sstate.pushPass();		// root ではない状態に
     sstate.pushPass();
+    qsearch_t searcher(sstate, table);
+    sstate.pushPass();
+
     PieceEval ev(state_l);
     value_l = searcher.staticValueWithThreat(ev);
   }
   table.clear();
   {
+    // root ではない状態にする
     SearchStateCore sstate(state_r, checkmate_searcher);
+    sstate.pushPass();
     qsearch_t searcher(sstate, table);
     sstate.pushPass();
-    sstate.pushPass();
+
     PieceEval ev(state_r);
     value_r = searcher.staticValueWithThreat(ev);
   }
-  // std::cerr << value_l << " > " << value_r << "\n";
   return eval::betterThan(state_l.getTurn(), value_l, value_r);
 }
 
@@ -1093,6 +1096,36 @@ void QuiescenceSearchTest::testCompare()
       "P+00FU\n"
       "+\n";
     CPPUNIT_ASSERT(betterThan(l, r));
+  }
+  {
+    // 逃げられない脅威
+    const char *l = 
+      "P1-KY-KE *  * -OU-KI * -KE-KA\n"
+      "P2 *  *  * -GI-KI * -GI *  * \n"
+      "P3-FU * -FU-FU * -FU * -FU-FU\n"
+      "P4 *  *  *  * -FU * -FU *  * \n"
+      "P5 *  *  *  *  *  *  *  *  * \n"
+      "P6 * -HI+FU+FU *  *  *  *  * \n"
+      "P7 * +KY * +KI+FU+FU+FU+FU+FU\n"
+      "P8+FU+GI+KI *  *  *  * +HI * \n"
+      "P9+KY+KE * +OU *  * +GI+KE+KY\n"
+      "P+00FU\n"
+      "P-00KA00FU\n"
+      "-\n";
+    const char *r = 
+      "P1-KY-KE *  * -OU-KI * -KE-KA\n"
+      "P2 *  *  * -GI-KI * -GI *  * \n"
+      "P3-FU * -FU-FU * -FU * -FU-FU\n"
+      "P4 *  *  *  * -FU * -FU *  * \n"
+      "P5 *  *  *  *  *  *  *  *  * \n"
+      "P6 * -HI+FU+FU *  *  *  *  * \n"
+      "P7+FU+KY * +KI+FU+FU+FU+FU+FU\n"
+      "P8 * +GI+KI *  *  *  * +HI * \n"
+      "P9+KY+KE * +OU *  * +GI+KE+KY\n"
+      "P+00FU\n"
+      "P-00KA00FU\n"
+      "-\n";
+    CPPUNIT_ASSERT(betterThan(l, r)); // 注: 後手番
   }
 }
 

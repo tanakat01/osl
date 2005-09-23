@@ -846,6 +846,9 @@ searchMain(QuiescenceRecord *record,
     }
   }
   if ((depthFromRoot() < QSearchPrivateTraits::AttackMajorPieceDepthFromRoot)
+      || ((depthFromRoot() < QSearchPrivateTraits::AttackMajorPieceDepthFromRoot+2)
+	  && ((state.lastMove(2).capturePtype()==KNIGHT)
+	      || (state.lastMove(2).capturePtype()==LANCE)))
       || QSearchUtil<has_record>::moreMoves(record))
   {
     if (! QSearchUtil<has_record>::isRecorded
@@ -1101,12 +1104,15 @@ examineTakeBack2(const MoveVector& moves,
   // 取り返す手でcutしなかった場合:
   // 逃げられない脅威の評価 (Opponent が逃げる)
   // 逃げられない場合はthreat1 だけでなくthreat2にもsetする
-  if (first_normal_move_only && EvalTraits<P>::betterThan(best_value, threat2)
-      && (depthFromRoot() < QSearchPrivateTraits::EscapeFromLastMoveDepthFromRoot-1))
+  assert(! moves.empty());
+  if ((first_normal_move_only && EvalTraits<P>::betterThan(best_value, threat2))
+      && ((depthFromRoot() < QSearchPrivateTraits::EscapeFromLastMoveDepthFromRoot)
+	  || (unpromote(moves[0].capturePtype()) == ROOK)
+	  || (unpromote(moves[0].capturePtype()) == BISHOP)))
   {
     assert(state.lastMove().isPass());
     state.popPass();
-    bool result = false;
+    bool cut_by_threat2 = false;
     const Position to = moves.begin()->to();
     const Piece target = state.state().getPieceOnBoard(to);
     bool tried_escape
@@ -1153,13 +1159,13 @@ examineTakeBack2(const MoveVector& moves,
       threat2 = best_value;
       if (EvalTraits<P>::betterThan(threat2, beta2))
       {
-	result = true;
+	cut_by_threat2 = true;
 	goto finish;
       }
     }
   finish:
     state.pushPass();
-    return result;
+    return cut_by_threat2;
   }
   return false;
 }
