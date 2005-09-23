@@ -537,33 +537,6 @@ escapeFromLastMove(const NumEffectState& state, Move last_move, MoveVector& move
   }
 }
 
-template <osl::Player P>
-inline
-bool osl::search::QuiescenceGenerator<P>::
-escapeByMoveOnly(const NumEffectState& state, Piece piece, MoveVector& moves)
-{
-  assert(piece.isOnBoardByOwner<P>());
-
-  using namespace move_action;
-  MoveVector all_moves;
-  Store store(all_moves);
-  move_generator::PieceOnBoard<P>::generate(state, piece, store);
-
-  const Player Opponent = PlayerTraits<P>::opponent;
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
-       ++p)
-  {
-    assert(p->from() == piece.position());
-    if (p->capturePtype() != PTYPE_EMPTY)
-      continue;
-    const Position to = p->to();
-    if (! state.hasEffectBy<Opponent>(to))
-      return true;
-    moves.push_back(*p);
-  }
-  return false;
-}
-
 #endif /* QUIESCENCEGENERATOR_H */
 // ;;; Local Variables:
 // ;;; mode:c++

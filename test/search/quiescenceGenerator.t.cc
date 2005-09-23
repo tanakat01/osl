@@ -15,7 +15,7 @@ class QuiescenceGeneratorTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testCheck);
   CPPUNIT_TEST(testEscape);
   CPPUNIT_TEST(testEscapeFromLastMove);
-  CPPUNIT_TEST(testEscapeFromLastMove);
+  CPPUNIT_TEST(testEscapeByMoveOnly);
   CPPUNIT_TEST(testPromote);
   CPPUNIT_TEST(testEscapeKing);
   CPPUNIT_TEST(testEscapeKingInTakeBack);
@@ -32,6 +32,7 @@ public:
   void testEscapeFromLastMove();
   void testEscapeKing();
   void testEscapeKingInTakeBack();
+  void testEscapeByMoveOnly();
   void testOpenCheck();
   void testCheck();
   void testAdvanceBishop();
@@ -566,6 +567,53 @@ void QuiescenceGeneratorTest::testUtilizePromoted()
     CPPUNIT_ASSERT_EQUAL((size_t)2, moves.size());
   }
 }
+
+void QuiescenceGeneratorTest::testEscapeByMoveOnly()
+{
+  {
+    NumEffectState state(CsaString(
+      "P1-KY-KE *  * -OU-KI * -KE-KA\n"
+      "P2 *  *  * -GI-KI * -GI *  * \n"
+      "P3-FU * -FU-FU * -FU * -FU-FU\n"
+      "P4 *  *  *  * -FU * -FU *  * \n"
+      "P5 *  *  *  *  *  *  *  *  * \n"
+      "P6 * -HI+FU+FU *  *  *  *  * \n"
+      "P7+FU+KY * +KI+FU+FU+FU+FU+FU\n"
+      "P8 * +GI+KI *  *  *  * +HI * \n"
+      "P9+KY+KE * +OU *  * +GI+KE+KY\n"
+      "P+00FU\n"
+      "P-00KA00FU\n"
+      "-\n").getInitialState());
+    MoveVector moves;
+    const Piece target = state.getPieceOnBoard(Position(8,6));
+    const bool has_safe_move
+      = QuiescenceGenerator<WHITE>::escapeByMoveOnly(state, target, moves);
+    // 後ろに下がっても取られる
+    CPPUNIT_ASSERT(! has_safe_move);
+  }
+  {
+    NumEffectState state(CsaString(
+      "P1-KY-KE *  * -OU-KI * -KE-KA\n"
+      "P2 *  *  * -GI-KI * -GI *  * \n"
+      "P3-FU * -FU-FU * -FU * -FU-FU\n"
+      "P4 *  *  *  * -FU * -FU *  * \n"
+      "P5 *  *  *  *  *  *  *  *  * \n"
+      "P6 * -HI+FU+FU *  *  *  *  * \n"
+      "P7+FU+FU * +KI+FU+FU+FU+FU+FU\n"
+      "P8 * +GI+KI *  *  *  * +HI * \n"
+      "P9+KY+KE * +OU *  * +GI+KE+KY\n"
+      "P+00KY\n"
+      "P-00KA00FU\n"
+      "-\n").getInitialState());
+    MoveVector moves;
+    const Piece target = state.getPieceOnBoard(Position(8,6));
+    const bool has_safe_move
+      = QuiescenceGenerator<WHITE>::escapeByMoveOnly(state, target, moves);
+    // 後ろに下がれる
+    CPPUNIT_ASSERT(has_safe_move);
+  }
+}
+
 
 // ;;; Local Variables:
 // ;;; mode:c++
