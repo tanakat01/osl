@@ -358,6 +358,47 @@ escapeFromLastMoveOtherThanPawn(const NumEffectState& state, Move last_move,
 }
 
 template <osl::Player P>
+bool osl::search::QuiescenceGenerator<P>::
+escapeByMoveOnly(const NumEffectState& state, Piece piece, MoveVector& moves)
+{
+  assert(piece.isOnBoardByOwner<P>());
+
+  using namespace move_action;
+  MoveVector all_moves;
+  Store store(all_moves);
+  move_generator::PieceOnBoard<P>::generate(state, piece, store);
+
+  const Player Opponent = PlayerTraits<P>::opponent;
+  const Position from = piece.position();
+  
+  const bool consider_shadowing
+    = state.hasEffectByPtype<LANCE>(Opponent, from)
+    || state.hasEffectByPtype<ROOK>(Opponent, from)
+    || state.hasEffectByPtype<BISHOP>(Opponent, from);
+
+  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
+       ++p)
+  {
+    assert(p->from() == piece.position());
+    if (p->capturePtype() != PTYPE_EMPTY)
+      continue;
+    const Position to = p->to();
+    if (consider_shadowing)
+    {
+      if (! state.hasEffectByWithRemove<Opponent>(to, from))
+	return true;
+    }
+    else
+    {
+      if (! state.hasEffectBy<Opponent>(to))
+	return true;
+    }
+    moves.push_back(*p);
+  }
+  return false;
+}
+
+template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
 check(const NumEffectState& state, MoveVector& moves)
 {
