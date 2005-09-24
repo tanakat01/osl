@@ -674,7 +674,7 @@ isReasonableMove(Move move, int pawn_sacrifice)
   const int current = (turn == BLACK) 
     ? quiescenceValue<BLACK>(alpha, beta)
     : quiescenceValue<WHITE>(alpha, beta);
-  const int pawn_value = Eval::captureValue(newPtypeO(turn, PAWN));
+  const int pawn_value = Eval::captureValue(newPtypeO(turn, PAWN))*pawn_sacrifice;
   
   const HashKey new_hash = currentHash().newHashWithMove(move);
   int result;
@@ -691,7 +691,7 @@ isReasonableMove(Move move, int pawn_sacrifice)
     doUndoMoveOrPass<WHITE>(new_hash, move, &record, helper);
     result = helper.result;
   }
-  return eval::betterThan(turn, result, current - pawn_value);
+  return eval::betterThan(turn, result, current + pawn_value);
 }
 
 /* ------------------------------------------------------------------------- */
