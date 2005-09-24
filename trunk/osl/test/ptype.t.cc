@@ -19,6 +19,7 @@ class PtypeTest : public CppUnit::TestFixture
   CPPUNIT_TEST( testShow );
   CPPUNIT_TEST( testTable );
   CPPUNIT_TEST( testInput );
+  CPPUNIT_TEST( testIsMajor );
   CPPUNIT_TEST_SUITE_END();
  public:
   void testCanDropTo();
@@ -31,6 +32,7 @@ class PtypeTest : public CppUnit::TestFixture
   void testShow();
   void testTable();
   void testInput();
+  void testIsMajor();
 };
 
 using namespace osl;
@@ -204,6 +206,23 @@ void PtypeTest::testTable(){
    CPPUNIT_ASSERT(! effect.hasUnblockableEffect());
  }
 }
+
+void PtypeTest::testIsMajor()
+{
+  for (int i=PTYPE_MIN; i<PTYPE_MAX; ++i)
+  {
+    const Ptype ptype = static_cast<Ptype>(i);
+    if (! isPiece(ptype))
+      continue;
+    CPPUNIT_ASSERT_EQUAL((unpromote(ptype) == ROOK || unpromote(ptype) == BISHOP),
+			 isMajor(ptype));
+    if (! isBasic(ptype))
+      continue;
+    CPPUNIT_ASSERT_EQUAL((ptype == ROOK || ptype == BISHOP),
+			 isMajorBasic(ptype));
+  }  
+}
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

@@ -16,10 +16,9 @@ namespace osl
       static bool isMember(Move last_move, Position king)
       {
 	const Ptype captured = last_move.capturePtype();
-	const Ptype basic_ptype = unpromote(last_move.ptype());
 	const Position to = last_move.to();
 	return ((captured != PTYPE_EMPTY)
-		|| ((basic_ptype == ROOK) || (basic_ptype == BISHOP))
+		|| (isMajor(last_move.ptype()))
 		|| (abs(to.x() - king.x()) + abs(to.y() - king.y()) < 8));
       }
     };
