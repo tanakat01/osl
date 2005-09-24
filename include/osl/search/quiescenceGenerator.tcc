@@ -102,12 +102,15 @@ attackMajorPiece(const NumEffectState& state, MoveVector& moves)
     if (p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
     {
       assert((unpromote(p.ptype()) == ROOK || unpromote(p.ptype()) == BISHOP));
-      if (state.hasEffectBy(alt(P), p.position()))
+      const bool unstable_rook = (p.ptype() == ROOK)
+	&& (state.getPieceAt(Board_Table.nextPosition(alt(P), p.position(), U))
+	    != Piece::EMPTY());	// 前に進めない
+      if (state.hasEffectBy(alt(P), p.position()) && (! unstable_rook))
       {
 	move_generator::GenerateAddEffect<false>::generate<NumEffectState>
 	  (P, state, p.position(), store_supported);
       }
-      else if (! state.hasEffectBy(P, p.position()))
+      else if (unstable_rook || (! state.hasEffectBy(P, p.position())))
       {
 	// ただで取れる時には利きをつけない
 	move_generator::GenerateAddEffect<false>::generate<NumEffectState>
