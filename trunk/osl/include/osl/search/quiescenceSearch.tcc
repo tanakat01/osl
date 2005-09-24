@@ -167,7 +167,9 @@ template <class EvalT>
 template <osl::Player P, osl::Ptype PTYPE> 
 inline
 bool osl::search::QuiescenceSearch<EvalT>::
-generateAndExamineTakeBack2(MoveVector& moves, int& threat2, int& threat1,
+generateAndExamineTakeBack2(MoveVector& moves, 
+			    QuiescenceThreat& threat2, 
+			    QuiescenceThreat& threat1,
 			    int beta1, int beta2, eval_t ev)
 {
   const int first = PtypeTraits<PTYPE>::indexMin;
@@ -364,6 +366,7 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
     {      
       const int result = ev.value() + base_t::threatmatePenalty(P);
       assert(checkmate_move.isValid());
+      record->threatmate.setThreatmate(checkmate_move);
       record->setStaticValue(QuiescenceRecord::EXACT, result,
 			     QSearchTraits::CheckmateSpecialDepth);
       return result;
@@ -392,7 +395,7 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
     return result;
   }
   const int eval_alpha = alpha;
-  int threat1, threat2;
+  QuiescenceThreat threat1, threat2;
   const int result = staticValueWithThreat<P>(ev, eval_alpha, threat1, threat2);
   if (has_record)
   {
@@ -1037,8 +1040,9 @@ examineTakeBack(const MoveVector& moves,
 template <class EvalT>
 template <osl::Player P, bool calm_move_only, bool first_normal_move_only>
 bool osl::search::QuiescenceSearch<EvalT>::
-examineTakeBack2(const MoveVector& moves,
-		 int& threat2, int& threat1, int beta1, int beta2, eval_t ev)
+examineTakeBack2(const MoveVector& moves, 
+		 QuiescenceThreat& threat2, QuiescenceThreat& threat1, 
+		 int beta1, int beta2, eval_t ev)
 {
   if (moves.empty())
     return false;
@@ -1047,12 +1051,12 @@ examineTakeBack2(const MoveVector& moves,
   using move_classifier::MoveAdaptor;
   assert(beta1 % 2);
   assert(beta2 % 2);
-  assert(EvalTraits<P>::notLessThan(threat1, threat2));	// threat1 >= threat2
-  assert(EvalTraits<P>::betterThan(beta1, threat1)); // beta1 > threat1
-  assert(EvalTraits<P>::betterThan(beta2, threat2)); // beta2 > threat2
+  assert(EvalTraits<P>::notLessThan(threat1.value, threat2.value));	// threat1 >= threat2
+  assert(EvalTraits<P>::betterThan(beta1, threat1.value)); // beta1 > threat1
+  assert(EvalTraits<P>::betterThan(beta2, threat2.value)); // beta2 > threat2
   assert(EvalTraits<P>::notLessThan(beta1, beta2)); // beta1 >= beta2
   assert(state.state().getTurn() == P);
-  int best_value = threat2;
+  int best_value = threat2.value;
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
     const Position to = p->to();
@@ -1068,10 +1072,11 @@ examineTakeBack2(const MoveVector& moves,
     if ((! EvalTraits<P>::betterThan(new_ev.value(), best_value))
 	&& (! MoveAdaptor<Check<P> >::isMember(state.state(), *p)))
       continue;
-    const int beta = EvalTraits<P>::notLessThan(threat1, beta2) ? beta2 : beta1;
+    const int beta = EvalTraits<P>::notLessThan(threat1.value, beta2) ? beta2 : beta1;
     int result;
     typedef QSearchNextTakeBack<QuiescenceSearch,P> helper_t;
-    helper_t helper(result, this, threat2+EvalTraits<P>::delta, beta, new_ev, *p);
+    helper_t helper(result, this, 
+		    threat2.value+EvalTraits<P>::delta, beta, new_ev, *p);
     state.doUndoMoveLight<P,helper_t>(*p, helper);
 
     // first_normal_move_only:安い順にsortしたので一直線に読む (王手回避はする)
@@ -1082,19 +1087,19 @@ examineTakeBack2(const MoveVector& moves,
     if (EvalTraits<P>::betterThan(result, best_value))
     {
       best_value = result;
-      if (EvalTraits<P>::notLessThan(best_value, threat1))
+      if (EvalTraits<P>::notLessThan(best_value, threat1.value))
       {
 	threat2 = threat1;
-	threat1 = best_value;
-       if (EvalTraits<P>::betterThan(threat1, beta1)
-           || EvalTraits<P>::betterThan(threat2, beta2))
+	threat1 = QuiescenceThreat(best_value, *p);
+       if (EvalTraits<P>::betterThan(threat1.value, beta1)
+           || EvalTraits<P>::betterThan(threat2.value, beta2))
          return true;
       } 
       else 
       {
-	assert(EvalTraits<P>::notLessThan(best_value, threat2));
-	threat2 = best_value;
-	if (EvalTraits<P>::betterThan(threat2, beta2))
+	assert(EvalTraits<P>::notLessThan(best_value, threat2.value));
+	threat2 = QuiescenceThreat(best_value, *p);
+	if (EvalTraits<P>::betterThan(threat2.value, beta2))
 	  return true;
       }
     }
@@ -1105,7 +1110,8 @@ examineTakeBack2(const MoveVector& moves,
   // 逃げられない脅威の評価 (Opponent が逃げる)
   // 逃げられない場合はthreat1 だけでなくthreat2にもsetする
   assert(! moves.empty());
-  if ((first_normal_move_only && EvalTraits<P>::betterThan(best_value, threat2))
+  if ((first_normal_move_only 
+       && EvalTraits<P>::betterThan(best_value, threat2.value))
       && ((depthFromRoot() < QSearchPrivateTraits::EscapeFromLastMoveDepthFromRoot)
 	  || (unpromote(moves[0].capturePtype()) == ROOK)
 	  || (unpromote(moves[0].capturePtype()) == BISHOP)))
@@ -1113,7 +1119,8 @@ examineTakeBack2(const MoveVector& moves,
     assert(state.lastMove().isPass());
     state.popPass();
     bool cut_by_threat2 = false;
-    const Position to = moves.begin()->to();
+    const Move threat_move = *moves.begin();
+    const Position to = threat_move.to();
     const Piece target = state.state().getPieceOnBoard(to);
     bool tried_escape
       = (depthFromRoot() < QSearchPrivateTraits::EscapeDepthFromRoot);
@@ -1144,20 +1151,20 @@ examineTakeBack2(const MoveVector& moves,
 	int result;
 	typedef QSearchNextTakeBack<QuiescenceSearch,Opponent> helper_t;
 	helper_t helper(result, this, best_value+EvalTraits<Opponent>::delta, 
-			threat2+EvalTraits<P>::delta, new_ev, *p);
+			threat2.value+EvalTraits<P>::delta, new_ev, *p);
 	state.doUndoMoveLight<Opponent,helper_t>(*p, helper);
 	if (EvalTraits<Opponent>::betterThan(result, best_value))
 	{
 	  best_value = result;
-	  if (EvalTraits<Opponent>::notLessThan(result, threat2))
+	  if (EvalTraits<Opponent>::notLessThan(result, threat2.value))
 	    break;
 	}
       }
     }
-    if (EvalTraits<P>::betterThan(best_value, threat2))
+    if (EvalTraits<P>::betterThan(best_value, threat2.value))
     {
-      threat2 = best_value;
-      if (EvalTraits<P>::betterThan(threat2, beta2))
+      threat2 = QuiescenceThreat(best_value, threat_move);
+      if (EvalTraits<P>::betterThan(threat2.value, beta2))
       {
 	cut_by_threat2 = true;
 	goto finish;
@@ -1226,7 +1233,8 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
 template <class EvalT>
 template <osl::Player P>
 int osl::search::QuiescenceSearch<EvalT>::
-staticValueWithThreat(eval_t ev, int alpha, int& threat1, int& threat2)
+staticValueWithThreat(eval_t ev, int alpha, 
+		      QuiescenceThreat& threat1, QuiescenceThreat& threat2)
 {
   // TODO: threat1 と threat2 の保存
   assert(alpha % 2);
@@ -1250,16 +1258,16 @@ staticValueWithThreat(eval_t ev, int alpha, int& threat1, int& threat2)
 			  static_value - SecondThreat*(static_value - alpha))
        - ((SecondThreat % 2) ? 0 : EvalTraits<O>::delta));
 
-  threat1 = static_value;
-  threat2 = static_value;
+  threat1.value = static_value;
+  threat2.value = static_value;
   
   assert(state.state().getTurn() == P);
   state.pushPass();
 
   assert(! EffectUtil::isKingInCheck(O, state.state()));
 
-  assert(EvalTraits<O>::betterThan(o_beta1, threat1));
-  assert(EvalTraits<O>::betterThan(o_beta2, threat1));
+  assert(EvalTraits<O>::betterThan(o_beta1, threat1.value));
+  assert(EvalTraits<O>::betterThan(o_beta2, threat1.value));
   assert(EvalTraits<O>::notLessThan(o_beta1, o_beta2));
   MoveVector moves;
   if (generateAndExamineTakeBack2<O,ROOK>(moves, threat2, threat1, o_beta1, o_beta2, ev))
@@ -1325,8 +1333,8 @@ staticValueWithThreat(eval_t ev, int alpha, int& threat1, int& threat2)
 finish:
   state.popPass();
 
-  const int result1 = (static_value - (static_value - threat1)/FirstThreat);
-  const int result2 = (static_value - (static_value - threat2)/SecondThreat);
+  const int result1 = (static_value - (static_value - threat1.value)/FirstThreat);
+  const int result2 = (static_value - (static_value - threat2.value)/SecondThreat);
 
   const int result = EvalTraits<O>::max(result1, result2) & (~0x1);
   return result;

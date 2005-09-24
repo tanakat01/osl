@@ -3,8 +3,12 @@
 #include "osl/search/quiescenceRecord.h"
 #include "osl/record/csa.h"
 #include "osl/ptypeTable.h"
+#include <boost/static_assert.hpp>
 #include <map>
 #include <iostream>
+
+BOOST_STATIC_ASSERT(osl::search::QuiescenceFlags::LAST_FLAG 
+		    < sizeof(osl::search::QuiescenceFlags)*8);
 
 namespace osl
 {
@@ -52,23 +56,33 @@ QuiescenceRecord::dump(std::ostream& os) const
   if (hasStaticValue())
   {
     os << " s " << static_value << toString(staticValueType());
-    os << " t1 " << threat1 << " t2 " << threat2;
+    os << " t1 " << threat1.value << " " << record::csa::show(threat1.move)
+       << " t2 " << threat2.value << " " << record::csa::show(threat2.move);
   }
   os << "\n";
   os << "best move " <<  record::csa::show(best_move) << "\n";
+  os << "threatmate " <<  threatmate << "\n";
   os << "flags: ";
   const name_map_t& names = make_names();
-  for (int i=0; i<QuiescenceFlags::LAST_FLAG; ++i)
   {
-    if (flags.data & (1 << (i)))  // isGenerated
+    int printed = 0;
+    for (int i=0; i<QuiescenceFlags::LAST_FLAG; ++i)
     {
-      const name_map_t::const_iterator p=names.find(i);
-      if (p != names.end())
-	os << p->second;
-      os << "(" << i << ") \n";
+      if (flags.data & (1 << (i)))  // isGenerated
+      {
+	++printed;
+	const name_map_t::const_iterator p=names.find(i);
+	if (p != names.end())
+	  os << p->second << " ";
+	else
+	  os << "(" << i << ") ";
+	if (printed % 4 == 0)
+	  os << "\n";
+      }
     }
+    if (printed % 4)
+      os << "\n";
   }
-  os << "(" << flags.data << ")\n";
   os << "sendoffs " << sendoffs.size();
   for (size_t i=0; i<sendoffs.size(); ++i)
   {

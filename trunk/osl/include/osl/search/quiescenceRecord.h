@@ -3,6 +3,7 @@
 #ifndef _QUIESCENCERECORD_H
 #define _QUIESCENCERECORD_H
 
+#include "osl/search/threatmateState.h"
 #include "osl/checkmate/oracleAges.h"
 #include "osl/effect_util/sendOffPosition.h"
 #include "osl/ptype.h"
@@ -81,6 +82,19 @@ namespace osl
 	data = 0;
       }
     };
+
+    /**
+     * QuiescenceSearch でパスした場合の相手の有力な指手
+     */
+    struct QuiescenceThreat
+    {
+      int value;
+      Move move;
+      explicit QuiescenceThreat(int v=0, Move m=Move::INVALID()) 
+	: value(v), move(m)
+      {
+      }
+    };    
       
     /**
      * QuiescenceSearch で表に保存するデータ
@@ -97,7 +111,7 @@ namespace osl
       Move best_move;
       int static_value;
       /** static_value への脅威 */
-      int threat1, threat2;
+      QuiescenceThreat threat1, threat2;
       mutable Position8 sendoffs;
       /** upper_bound, lower_bound, static_value を探索した深さ */
       char upper_depth, lower_depth, static_value_depth;
@@ -105,6 +119,7 @@ namespace osl
       mutable bool sendoffs_initialized;
       bool visited;
     public:
+      ThreatmateState threatmate;
       /**  oracle を試した数 */
       AttackOracleAges attack_oracle, threatmate_oracle;
       
@@ -155,7 +170,8 @@ namespace osl
 	upper_depth = lower_depth = static_value_depth = InitialDepth;
       }
       void setStaticValue(StaticValueType type, int value, int depth,
-			  int t1=0, int t2=0)
+			  const QuiescenceThreat& t1=QuiescenceThreat(),
+			  const QuiescenceThreat& t2=QuiescenceThreat())
       {
 	assert((depth <= QSearchTraits::MaxDepth)
 	       || (depth == QSearchTraits::CheckmateSpecialDepth));

@@ -292,7 +292,7 @@ computeBestMoveOfPlayer(int limit)
       }
       // 詰めろを考える
       if ((! my_king_in_check)
-	  && (! record->threatmate.isThreatmate()))
+	  && (! record->threatmate().isThreatmate()))
       {
 	Move threatmate_move;
 
@@ -303,7 +303,7 @@ computeBestMoveOfPlayer(int limit)
 	base_t::recorder.backFromCheckmateSearch();
 	if (threatmate)
 	{
-	  record->threatmate.setThreatmate();
+	  record->threatmate().setThreatmate(threatmate_move);
 	  if (base_t::table->isVerbose())
 	    std::cerr << "root threatmate " << threatmate_move << "\n";
 	}
