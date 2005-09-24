@@ -213,6 +213,12 @@ namespace osl
 				       QuiescenceThreat& threat1, 
 				       int beta1, int beta2, eval_t ev);
 
+      /**
+       * last_move が逃げる手で、逃げた先の取り返し、または追撃の価値を判定
+       */
+      template <Player P>
+      int takeBackOrChase(int alpha, int beta, eval_t ev, Move last_move);
+
       template <Player P>
       int staticValueWithThreat(eval_t ev, int alpha, 
 				QuiescenceThreat& threat1, 

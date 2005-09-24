@@ -611,18 +611,18 @@ void QuiescenceGeneratorTest::testEscapeByMoveOnly()
 {
   {
     NumEffectState state(CsaString(
-      "P1-KY-KE *  * -OU-KI * -KE-KA\n"
-      "P2 *  *  * -GI-KI * -GI *  * \n"
-      "P3-FU * -FU-FU * -FU * -FU-FU\n"
-      "P4 *  *  *  * -FU * -FU *  * \n"
-      "P5 *  *  *  *  *  *  *  *  * \n"
-      "P6 * -HI+FU+FU *  *  *  *  * \n"
-      "P7+FU+KY * +KI+FU+FU+FU+FU+FU\n"
-      "P8 * +GI+KI *  *  *  * +HI * \n"
-      "P9+KY+KE * +OU *  * +GI+KE+KY\n"
-      "P+00FU\n"
-      "P-00KA00FU\n"
-      "-\n").getInitialState());
+			   "P1-KY-KE *  * -OU-KI * -KE-KA\n"
+			   "P2 *  *  * -GI-KI * -GI *  * \n"
+			   "P3-FU * -FU-FU * -FU * -FU-FU\n"
+			   "P4 *  *  *  * -FU * -FU *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 * -HI+FU+FU *  *  *  *  * \n"
+			   "P7+FU+KY * +KI+FU+FU+FU+FU+FU\n"
+			   "P8 * +GI+KI *  *  *  * +HI * \n"
+			   "P9+KY+KE * +OU *  * +GI+KE+KY\n"
+			   "P+00FU\n"
+			   "P-00KA00FU\n"
+			   "-\n").getInitialState());
     MoveVector moves;
     const Piece target = state.getPieceOnBoard(Position(8,6));
     const bool has_safe_move
@@ -632,23 +632,65 @@ void QuiescenceGeneratorTest::testEscapeByMoveOnly()
   }
   {
     NumEffectState state(CsaString(
-      "P1-KY-KE *  * -OU-KI * -KE-KA\n"
-      "P2 *  *  * -GI-KI * -GI *  * \n"
-      "P3-FU * -FU-FU * -FU * -FU-FU\n"
-      "P4 *  *  *  * -FU * -FU *  * \n"
-      "P5 *  *  *  *  *  *  *  *  * \n"
-      "P6 * -HI+FU+FU *  *  *  *  * \n"
-      "P7+FU+FU * +KI+FU+FU+FU+FU+FU\n"
-      "P8 * +GI+KI *  *  *  * +HI * \n"
-      "P9+KY+KE * +OU *  * +GI+KE+KY\n"
-      "P+00KY\n"
-      "P-00KA00FU\n"
-      "-\n").getInitialState());
+			   "P1-KY-KE *  * -OU-KI * -KE-KA\n"
+			   "P2 *  *  * -GI-KI * -GI *  * \n"
+			   "P3-FU * -FU-FU * -FU * -FU-FU\n"
+			   "P4 *  *  *  * -FU * -FU *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 * -HI+FU+FU *  *  *  *  * \n"
+			   "P7+FU+FU * +KI+FU+FU+FU+FU+FU\n"
+			   "P8 * +GI+KI *  *  *  * +HI * \n"
+			   "P9+KY+KE * +OU *  * +GI+KE+KY\n"
+			   "P+00KY\n"
+			   "P-00KA00FU\n"
+			   "-\n").getInitialState());
     MoveVector moves;
     const Piece target = state.getPieceOnBoard(Position(8,6));
     const bool has_safe_move
       = QuiescenceGenerator<WHITE>::escapeByMoveOnly(state, target, moves);
     // 後ろに下がれる
+    CPPUNIT_ASSERT(has_safe_move);
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE * -KI *  * -KI-KE-OU\n"
+			   "P2 *  *  * -GI *  *  * -GI-KY\n"
+			   "P3-FU-HI-FU-FU-FU-FU-UM-FU-FU\n"
+			   "P4 * +FU *  *  *  * -FU *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  * +FU * +FU *  *  *  * \n"
+			   "P7+FU * +KE+FU * +FU+FU+FU+FU\n"
+			   "P8 * +HI * +GI+KI * +GI+OU * \n"
+			   "P9+KY *  *  *  * +KI * +KE+KY\n"
+			   "P+00FU\n"
+			   "P-00KA\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    const Piece target = state.getPieceOnBoard(Position(8,3));
+    const bool has_safe_move
+      = QuiescenceGenerator<WHITE>::escapeByMoveOnly(state, target, moves);
+    // 後ろに下がっても追撃される
+    CPPUNIT_ASSERT(! has_safe_move);
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE * -KI *  * -KI-KE-OU\n"
+			   "P2 *  *  * -GI *  *  * -GI-KY\n"
+			   "P3-FU-HI *  * -FU-FU-UM-FU-FU\n"
+			   "P4 * +FU-FU-FU *  * -FU *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  * +FU * +FU *  *  *  * \n"
+			   "P7+FU * +KE+FU * +FU+FU+FU+FU\n"
+			   "P8 * +HI * +GI+KI * +GI+OU * \n"
+			   "P9+KY *  *  *  * +KI * +KE+KY\n"
+			   "P+00FU\n"
+			   "P-00KA\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    const Piece target = state.getPieceOnBoard(Position(8,3));
+    const bool has_safe_move
+      = QuiescenceGenerator<WHITE>::escapeByMoveOnly(state, target, moves);
+    // 横に二歩逃げられる
     CPPUNIT_ASSERT(has_safe_move);
   }
 }
