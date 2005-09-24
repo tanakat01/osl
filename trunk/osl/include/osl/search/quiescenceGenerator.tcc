@@ -740,7 +740,7 @@ breakThreatmate(const NumEffectState& state,
   assert(threatmate.isNormal());
   const Position to = threatmate.to();
   
-  move_generator::GenerateAddEffect<true>::generate<NumEffectState>
+  move_generator::GenerateAddEffect<false>::generate<NumEffectState>
     (P, state, to, store);
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
   {
