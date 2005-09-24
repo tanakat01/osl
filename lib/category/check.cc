@@ -2,8 +2,6 @@
  */
 #include "osl/category/check.h"
 #include "osl/move_action/safeFilter.h"
-#include "osl/move_generator/addEffect.tcc"
-#include "osl/move_generator/open.tcc"
 
 namespace osl
 {

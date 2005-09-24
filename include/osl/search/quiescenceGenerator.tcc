@@ -470,9 +470,14 @@ check(const NumEffectState& state, const Position8& sendoffs,
 	    offense+=1;		// pin もしくは空いた場所に何か打てるかも
 	}
 	if (defense > offense)
-	  continue;		// 乱暴な王手は指さない
-	if (defense == offense)
-	    
+	{
+	  const bool side_attack
+	    = (king_position.x() == 1 || king_position.x() == 9)
+	    && p->ptype() == PAWN;
+	  if (! side_attack)
+	    continue;		// 乱暴な王手は指さない
+	}
+	else if (defense == offense)
 	{
 	  if (unpromote(p->ptype()) == PAWN)
 	    moves.push_back(*p);
