@@ -79,17 +79,25 @@ namespace osl
       };
     };
 
+    struct QSearchHelperBase
+    {
+      int& result;
+      int alpha, beta;
+      Move last_move;
+      QSearchHelperBase(int& r, int a, int b, Move l)
+	: result(r), alpha(a), beta(b), last_move(l)
+      {
+      }
+    };
+
     template <class QSearch,Player P>
-    struct QSearchNextMove
+    struct QSearchNextMove : public QSearchHelperBase
     {
       typedef typename QSearch::eval_t eval_t;
-      int& result;
       QSearch *searcher;
-      int alpha, beta;
       eval_t ev;
-      Move last_move;
       QSearchNextMove(int& r, QSearch *s, int a, int b, eval_t e, Move l)
-	: result(r), searcher(s), alpha(a), beta(b), ev(e), last_move(l)
+	: QSearchHelperBase(r, a, b, l), searcher(s), ev(e)
       {
       }
       void operator()(Position)
@@ -99,18 +107,15 @@ namespace osl
       }
     };
     template <class QSearch,Player P>
-    struct QSearchNextTakeBack
+    struct QSearchNextTakeBack : QSearchHelperBase
     {
       typedef typename QSearch::eval_t eval_t;
-      int& result;
       QSearch *searcher;
-      int alpha, beta;
       eval_t ev;
-      Move last_move;
       Piece king_attack_piece;
       QSearchNextTakeBack(int& r, QSearch *s, int a, int b, eval_t e, Move l,
 			  Piece k=Piece::EMPTY())
-	: result(r), searcher(s), alpha(a), beta(b), ev(e), last_move(l),
+	: QSearchHelperBase(r, a, b, l), searcher(s), ev(e),
 	  king_attack_piece(k)
       {
       }
@@ -118,6 +123,47 @@ namespace osl
       {
 	result = (*searcher).template takeBackValue<PlayerTraits<P>::opponent>
 	  (beta, alpha, ev, last_move, king_attack_piece);
+      }
+    };
+    template <class QSearch,Player P>
+    struct QSearchTakeBackOrChase : QSearchHelperBase
+    {
+      typedef typename QSearch::eval_t eval_t;
+      QSearch *searcher;
+      eval_t ev;
+      QSearchTakeBackOrChase(int& r, QSearch *s, int a, int b, eval_t e, Move l)
+	: QSearchHelperBase(r, a, b, l), searcher(s), ev(e)
+      {
+      }
+      void operator()(Position)
+      {
+	result = (*searcher).template takeBackOrChase<PlayerTraits<P>::opponent>
+	  (beta, alpha, ev, last_move);
+      }
+    };
+    template <Player P>
+    struct QSearchSafeEscape
+    {
+      const NumEffectState *state;
+      Piece target;
+      bool has_safe_escape;
+      bool is_invalid;
+      QSearchSafeEscape(const NumEffectState *s, Piece t)
+	: state(s), target(t), has_safe_escape(false), is_invalid(false)
+      {
+      }
+      void operator()(Position)
+      {
+	const Player Turn = PlayerTraits<P>::opponent;
+	assert(state->getTurn() == Turn);
+	if (EffectUtil::isKingInCheck(alt(Turn), *state))
+	{
+	  is_invalid = true;
+	  return;
+	}
+	MoveVector dummy;
+	has_safe_escape
+	  = QuiescenceGenerator<Turn>::escapeByMoveOnly(*state, target, dummy);
       }
     };
     template <bool has_record>
@@ -181,7 +227,7 @@ generateAndExamineTakeBack2(MoveVector& moves,
       continue;
 
     assert(moves.empty());
-    QuiescenceGenerator<P>::capture(currentState(), target, moves);
+    QuiescenceGenerator<P>::capture(currentState(), target.position(), moves);
     SortCaptureMoves::sortByMovingPiece(moves);
     const bool result
       = examineTakeBack2<P,false,true>(moves, threat2, threat1, 
@@ -742,7 +788,8 @@ searchMain(QuiescenceRecord *record,
       && (! last_to.isPieceStand()))
   {
     last_capture_piece = state.state().getPieceOnBoard(last_to);
-    QuiescenceGenerator<P>::capture(state.state(), last_capture_piece, moves);
+    QuiescenceGenerator<P>::capture(state.state(), 
+				    last_capture_piece.position(), moves);
     if (examineMoves<P,has_record,false,CAPTURE>
 	(record, cur_val, &*moves.begin(), &*moves.end(),alpha, beta, ev))
     {
@@ -870,6 +917,9 @@ searchMain(QuiescenceRecord *record,
     }
   }
   if ((depthFromRoot() < QSearchPrivateTraits::AttackMajorPieceDepthFromRoot)
+      || (isMajor(state.lastMove().ptype())
+	  && state.lastMove().capturePtype() != PTYPE_EMPTY
+	  && state.lastMove().to().template canPromote<P>())
       || ((depthFromRoot() < QSearchPrivateTraits::AttackMajorPieceDepthFromRoot+2)
 	  && ((state.lastMove(2).capturePtype()==KNIGHT)
 	      || (state.lastMove(2).capturePtype()==LANCE)))
@@ -1114,9 +1164,9 @@ examineTakeBack2(const MoveVector& moves,
       {
 	threat2 = threat1;
 	threat1 = QuiescenceThreat(best_value, *p);
-       if (EvalTraits<P>::betterThan(threat1.value, beta1)
-           || EvalTraits<P>::betterThan(threat2.value, beta2))
-         return true;
+	if (EvalTraits<P>::betterThan(threat1.value, beta1)
+	    || EvalTraits<P>::betterThan(threat2.value, beta2))
+	  return true;
       } 
       else 
       {
@@ -1172,10 +1222,20 @@ examineTakeBack2(const MoveVector& moves,
 	eval_t new_ev = ev;
 	ApplyMoveOfTurn::doMove(new_ev, state.state(), *p);
 	int result;
-	typedef QSearchNextTakeBack<QuiescenceSearch,Opponent> helper_t;
-	helper_t helper(result, this, best_value+EvalTraits<Opponent>::delta, 
-			threat2.value+EvalTraits<P>::delta, new_ev, *p);
-	state.doUndoMoveLight<Opponent,helper_t>(*p, helper);
+	if (isMajor(p->ptype()))
+	{
+	  typedef QSearchTakeBackOrChase<QuiescenceSearch,Opponent> helper_t;
+	  helper_t helper(result, this, best_value+EvalTraits<Opponent>::delta, 
+			  threat2.value+EvalTraits<P>::delta, new_ev, *p);
+	  state.doUndoMoveLight<Opponent,helper_t>(*p, helper);
+	}
+	else
+	{
+	  typedef QSearchNextTakeBack<QuiescenceSearch,Opponent> helper_t;
+	  helper_t helper(result, this, best_value+EvalTraits<Opponent>::delta, 
+			  threat2.value+EvalTraits<P>::delta, new_ev, *p);
+	  state.doUndoMoveLight<Opponent,helper_t>(*p, helper);
+	}
 	if (EvalTraits<Opponent>::betterThan(result, best_value))
 	{
 	  best_value = result;
@@ -1198,6 +1258,45 @@ examineTakeBack2(const MoveVector& moves,
     return cut_by_threat2;
   }
   return false;
+}
+
+template <class EvalT>
+template <osl::Player P>
+int osl::search::QuiescenceSearch<EvalT>::
+takeBackOrChase(int alpha, int beta, eval_t ev, Move last_move)
+{
+  assert(last_move.isNormal());
+  int best_value = takeBackValue<P>(alpha, beta, ev, last_move);
+  if (EvalTraits<P>::betterThan(best_value, beta))
+    return best_value;
+
+  MoveVector moves;
+  QuiescenceGenerator<P>::capture(state.state(), last_move.from(), moves);
+  if (moves.empty())
+    return best_value;
+  SortCaptureMoves::sortByMovingPiece(moves);
+  for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+  {
+    eval_t new_ev = ev;
+    ApplyMoveOfTurn::doMove(new_ev, state.state(), *p);
+
+    typedef QSearchSafeEscape<P> helper_t;
+    helper_t helper(&state.state(), 
+		    state.state().getPieceOnBoard(last_move.to()));
+    state.doUndoMoveLight<P,helper_t>(*p, helper);    
+    if (helper.is_invalid)
+      continue;
+
+    int result = new_ev.value();
+    if (! helper.has_safe_escape)
+      result += new_ev.captureValue(last_move.ptypeO());
+    if (state.state().template hasEffectByPtype<ROOK>(P, p->from()))
+      result += (new_ev.captureValue(newPtypeO(alt(P),PROOK))
+		 - new_ev.captureValue(newPtypeO(alt(P),ROOK)));
+    best_value = EvalTraits<P>::max(result, best_value);
+    break;			// ÄÉ·â¤Ï°ì¼ê¤À¤±»î¤¹
+  }
+  return best_value;
 }
 
 template <class EvalT>
@@ -1235,7 +1334,8 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
     cur_val = currentValueWithLastThreat(ev, last_move_piece);
     if (EvalTraits<P>::betterThan(cur_val, beta)) // generate ¤Î¾ÊÎ¬
       return cur_val;
-    QuiescenceGenerator<P>::capture(state.state(), last_move_piece, moves);
+    QuiescenceGenerator<P>::capture(state.state(), 
+				    last_move_piece.position(), moves);
     SortCaptureMoves::sortByMovingPiece(moves);
   }
   if (EvalTraits<P>::betterThan(cur_val, alpha))

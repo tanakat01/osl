@@ -33,11 +33,14 @@ namespace osl
       template <Ptype PTYPE, bool has_dont_capture>
       static void capture(const NumEffectState&,
 			  MoveVector& moves, Piece dont_capture);
+      static void captureAll(const NumEffectState&, MoveVector& moves);
+      static void captureAll(const NumEffectState&,
+			     MoveVector& moves, Piece dont_capture);
       /**
        * P が敵の target を取る手を生成する．
        */
       static void capture(const NumEffectState&,
-			  Piece target, MoveVector& moves);
+			  Position target, MoveVector& moves);
       static void promote(const NumEffectState&, MoveVector& moves);
       template <Ptype PTYPE>
       static void promote(const NumEffectState&, MoveVector& moves);
@@ -111,7 +114,7 @@ namespace osl
 	MoveVector& out;
 	void operator()(Piece target_piece)
 	{
-	  QuiescenceGenerator<P>::capture(*state, target_piece, out);
+	  QuiescenceGenerator<P>::capture(*state, target_piece.position(), out);
 	}
       };
       struct CaptureGeneratorWithCheck
@@ -122,7 +125,7 @@ namespace osl
 	void operator()(Piece target_piece)
 	{
 	  if (target_piece != dont_capture)
-	    QuiescenceGenerator<P>::capture(*state, target_piece, out);
+	    QuiescenceGenerator<P>::capture(*state, target_piece.position(), out);
 	}
       };
     };
@@ -135,57 +138,17 @@ namespace osl
 template <osl::Player P> 
 inline
 void osl::search::QuiescenceGenerator<P>::
-capture(const NumEffectState& state, Piece target, MoveVector& moves)
+capture(const NumEffectState& state, Position target, MoveVector& moves)
 {
   using namespace move_action;
   MoveVector all_moves;
   Store store(all_moves);
-  move_generator::Capture<P>::generate(state, target.position(), store);
+  move_generator::Capture<P>::generate(state, target, store);
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
   {
     if (ShouldPromoteCut::canIgnoreMove<P>(*p))
       continue;
     moves.push_back(*p);
-  }
-}
-
-template <osl::Player P> 
-template <osl::Ptype PTYPE, bool has_dont_capture> 
-inline
-void osl::search::QuiescenceGenerator<P>::
-capture(const NumEffectState& state, MoveVector& moves, Piece dont_capture)
-{
-  if (has_dont_capture && dont_capture.isPiece() && (dont_capture.ptype() == PTYPE))
-  {
-    typedef CaptureGeneratorWithCheck generator_t;
-    generator_t generator = {&state, moves, dont_capture};
-    state.template forEachOnBoard<PlayerTraits<P>::opponent,PTYPE,generator_t>
-      (generator);
-  }
-  else
-  {
-    typedef CaptureGenerator generator_t;
-    generator_t generator = {&state, moves};
-    state.template forEachOnBoard<PlayerTraits<P>::opponent,PTYPE,generator_t>
-      (generator);
-  }
-  if (((PTYPE == KNIGHT) || (PTYPE == BISHOP))
-      && state.hasPieceOnStand<P,LANCE>())
-  {
-    // 歩で駒を取る手がある場合は，追加利きをつける
-
-    // NOTE: MoveVector はpush_backしてもiteratorをinvalidate
-    // しないという仕様に依存
-    MoveVector::const_iterator original_end = moves.end();
-    for (MoveVector::const_iterator p=moves.begin(); p!=original_end; ++p)
-    {
-      const Position from = p->from();
-      if ((p->oldPtype() == PAWN)
-	  && (state.hasEffectBy<PlayerTraits<P>::opponent>(p->to())))
-      {
-	move_generator::AdditionalLance<P>::generate(state, from, moves);
-      }
-    }
   }
 }
 

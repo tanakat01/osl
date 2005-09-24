@@ -11,6 +11,72 @@
 #include "osl/move_generator/attackToPinned.h"
 #include "osl/neighboring8.h"
 
+template <osl::Player P> 
+void osl::search::QuiescenceGenerator<P>::
+captureAll(const NumEffectState& state, MoveVector& moves)
+{
+  capture<PAWN,  false>(state, moves, Piece::EMPTY());
+  capture<LANCE, false>(state, moves, Piece::EMPTY());
+  capture<KNIGHT,false>(state, moves, Piece::EMPTY());
+  capture<SILVER,false>(state, moves, Piece::EMPTY());
+  capture<GOLD,  false>(state, moves, Piece::EMPTY());
+  capture<BISHOP,false>(state, moves, Piece::EMPTY());
+  capture<ROOK,  false>(state, moves, Piece::EMPTY());
+}
+
+template <osl::Player P> 
+void osl::search::QuiescenceGenerator<P>::
+captureAll(const NumEffectState& state,
+	   MoveVector& moves, Piece dont_capture)
+{
+  capture<PAWN,  true>(state, moves, dont_capture);
+  capture<LANCE, true>(state, moves, dont_capture);
+  capture<KNIGHT,true>(state, moves, dont_capture);
+  capture<SILVER,true>(state, moves, dont_capture);
+  capture<GOLD,  true>(state, moves, dont_capture);
+  capture<BISHOP,true>(state, moves, dont_capture);
+  capture<ROOK,  true>(state, moves, dont_capture);
+}
+
+template <osl::Player P> 
+template <osl::Ptype PTYPE, bool has_dont_capture> 
+void osl::search::QuiescenceGenerator<P>::
+capture(const NumEffectState& state, MoveVector& moves, Piece dont_capture)
+{
+  if (has_dont_capture && dont_capture.isPiece() && (dont_capture.ptype() == PTYPE))
+  {
+    typedef CaptureGeneratorWithCheck generator_t;
+    generator_t generator = {&state, moves, dont_capture};
+    state.template forEachOnBoard<PlayerTraits<P>::opponent,PTYPE,generator_t>
+      (generator);
+  }
+  else
+  {
+    typedef CaptureGenerator generator_t;
+    generator_t generator = {&state, moves};
+    state.template forEachOnBoard<PlayerTraits<P>::opponent,PTYPE,generator_t>
+      (generator);
+  }
+  if (((PTYPE == KNIGHT) || (PTYPE == BISHOP))
+      && state.hasPieceOnStand<P,LANCE>())
+  {
+    // 歩で駒を取る手がある場合は，追加利きをつける
+
+    // NOTE: MoveVector はpush_backしてもiteratorをinvalidate
+    // しないという仕様に依存
+    MoveVector::const_iterator original_end = moves.end();
+    for (MoveVector::const_iterator p=moves.begin(); p!=original_end; ++p)
+    {
+      const Position from = p->from();
+      if ((p->oldPtype() == PAWN)
+	  && (state.hasEffectBy<PlayerTraits<P>::opponent>(p->to())))
+      {
+	move_generator::AdditionalLance<P>::generate(state, from, moves);
+      }
+    }
+  }
+}
+
 template <osl::Player P> inline
 void osl::search::QuiescenceGenerator<P>::
 attackMajorPieceFirstSelection(const NumEffectState& state,
@@ -379,7 +445,11 @@ escapeByMoveOnly(const NumEffectState& state, Piece piece, MoveVector& moves)
     = state.hasEffectByPtype<LANCE>(Opponent, from)
     || state.hasEffectByPtype<ROOK>(Opponent, from)
     || state.hasEffectByPtype<BISHOP>(Opponent, from);
-
+  const bool is_major = isMajor(piece.ptype());
+  const bool chase_danger
+    = (! state.hasEffectBy(P, from)
+       && (state.hasMultipleEffectBy(alt(P), from)
+	   || AdditionalEffect::hasEffect(state, from, alt(P))));
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
        ++p)
   {
@@ -387,15 +457,18 @@ escapeByMoveOnly(const NumEffectState& state, Piece piece, MoveVector& moves)
     if (p->capturePtype() != PTYPE_EMPTY)
       continue;
     const Position to = p->to();
-    if (consider_shadowing)
+    const bool safe_position
+      = (consider_shadowing
+	 ? (! state.hasEffectByWithRemove<Opponent>(to, from))
+	 : (! state.hasEffectBy<Opponent>(to)));
+    if (safe_position)
     {
-      if (! state.hasEffectByWithRemove<Opponent>(to, from))
+      if (! is_major || ! chase_danger)
 	return true;
-    }
-    else
-    {
-      if (! state.hasEffectBy<Opponent>(to))
-	return true;
+      if (! p->to().canPromote<PlayerTraits<P>::opponent>())
+	return true; // 自陣以外も対象にする場合は QuiescenceSearch も調整
+      if ((to - from) != Board_Table.getShortOffset(Offset32(to, from)))
+	return true;		// 二歩以上逃げられれば良し
     }
     moves.push_back(*p);
   }
