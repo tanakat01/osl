@@ -288,7 +288,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     assert(record);
     // try simulation or simple checkmate search
     int additional_limit = 0;		// simulation only
-    if (parent && parent->threatmate.mayHaveCheckmate())
+    if (parent && parent->threatmate().mayHaveCheckmate())
     {
       additional_limit = record->checkmateNodesLeft(100);
     }
@@ -317,7 +317,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
 #ifndef DONT_USE_CHECKMATE
   // 詰めろを考える
   if ((! record->is_king_in_check)
-      && (! (record && record->threatmate.isThreatmate()))
+      && (! (record && record->threatmate().isThreatmate()))
       && tryThreatmate())
   {
     int threatmate_limit = std::max(4500-curDepth()*1000, 100);
@@ -337,7 +337,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     base_t::recorder.backFromCheckmateSearch();
     if (threatmate)
     {
-      record->threatmate.setThreatmate();
+      record->threatmate().setThreatmate(threatmate_move);
 #ifndef NDEBUG
       if (base_t::table->isVerbose() && curDepth() < 3)
       {
@@ -354,11 +354,8 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   int checkmate_limit = 1;
   best_move = SearchMove();	// invalidate
   // 探索前に ThreatmateState を設定
-  if ((! record->threatmate.maybeThreatmate()) && parent)
-  {
-    const bool in_check = EffectUtil::isKingInCheck(P, state());
-    record->threatmate = parent->threatmate.newStatus(in_check);
-  }
+  record->threatmate().update((parent ? &(parent->threatmate()) : 0), 
+			      EffectUtil::isKingInCheck(P, state()));
 
   // テーブルにある手を試す
   if (base_t::validTableMove(state(), best_move_in_table.moveLogProb(), 
@@ -461,7 +458,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
       assert(static_cast<unsigned int>(curLimit()) < 4096);
       checkmate_limit = checkmate::limitToCheckCount(curLimit());
     }
-    if (record->threatmate.mayHaveCheckmate())
+    if (record->threatmate().mayHaveCheckmate())
       checkmate_limit += std::max(100, checkmate_limit);
     if (root_limit < 600)
       checkmate_limit /= 2;
@@ -592,7 +589,7 @@ register_table:
 move_generation_failure:
   // 手を生成できなかった
   // limit が 200 未満だった場合と，以上だったが move generator が limit 以下の手を生成できなかった場合ここに来る
-  if (record->threatmate.maybeThreatmate())
+  if (record->threatmate().maybeThreatmate())
   {
     // 詰めろがかかっているのに手生成失敗 -> 詰めろかなあ
     max_val = FixedEval::threatmatePenalty(P) + eval.value();

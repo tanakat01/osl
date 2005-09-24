@@ -201,20 +201,26 @@ namespace osl
        */
       template <Player P, bool calm_move_only, bool first_nolmal_move_only>
       bool examineTakeBack2(const MoveVector& moves,
-			    int& threat2, int& threat1, int beta, int beta2, eval_t ev);
+			    QuiescenceThreat& threat2, 
+			    QuiescenceThreat& threat1,
+			    int beta, int beta2, eval_t ev);
       /** 末端の取り返し用.
        * 各取れる駒毎に指手を生成して examineTakeBack2 を呼ぶ
        */
       template <Player P, Ptype PTYPE>
-      bool generateAndExamineTakeBack2(MoveVector& moves, int& threat2, 
-				       int& threat1, int beta1, int beta2, eval_t ev);
+      bool generateAndExamineTakeBack2(MoveVector& moves, 
+				       QuiescenceThreat& threat2, 
+				       QuiescenceThreat& threat1, 
+				       int beta1, int beta2, eval_t ev);
 
       template <Player P>
-      int staticValueWithThreat(eval_t ev, int alpha, int& threat1, int& threat2);
+      int staticValueWithThreat(eval_t ev, int alpha, 
+				QuiescenceThreat& threat1, 
+				QuiescenceThreat& threat2);
       template <Player P>
       int staticValueWithThreat(eval_t ev)
       {
-	int t1, t2;
+	QuiescenceThreat t1, t2;
 	return staticValueWithThreat<P>(ev, base_t::winThreshold(alt(P)), 
 					t1, t2);
       }

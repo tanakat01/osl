@@ -1,6 +1,7 @@
 /* threatmateState.cc
  */
 #include "osl/search/threatmateState.h"
+#include "osl/record/csa.h"
 
 const osl::CArray<osl::search::ThreatmateState::Status,5*2> 
 osl::search::ThreatmateState::transition = {{
@@ -16,7 +17,7 @@ std::ostream& osl::search::operator<<(std::ostream& os, ThreatmateState s)
   switch (s.status())
   {
   case ThreatmateState::THREATMATE:
-    return os << "THREATMATE";
+    return os << "THREATMATE " << record::csa::show(s.threatmateMove());
   case ThreatmateState::MAYBE_THREATMATE:
     return os << "maybe threatmate";
   case ThreatmateState::MAY_HAVE_CHECKMATE:

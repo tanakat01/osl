@@ -21,7 +21,7 @@ namespace osl
       static const char *getName() { return "Pass"; }
       static void generate(const CategoryEnv& env, MoveLogProbVector& out)
       {
-	if (env.record && env.record->threatmate.maybeThreatmate())
+	if (env.record && env.record->threatmate().maybeThreatmate())
 	  return;
 	const Player turn = env.state->getTurn();
 	const bool is_king_in_check

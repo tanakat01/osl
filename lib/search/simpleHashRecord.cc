@@ -12,8 +12,7 @@ SimpleHashRecord::dump(std::ostream& os) const
 	    << " " << best_move.getLogProb()
 	    << " " << best_move.record << "\t";
   os << "limit: l " << lower_limit << " u " << upper_limit << "\n";
-  os << "in_check " << is_king_in_check 
-     << ", threatmate " << threatmate << "\n";
+  os << "in_check " << is_king_in_check << "\n";
   os << "checkmate read " << checkmate_nodes << "\t"
      << "threatmate read " << threatmate_nodes << "\n";
   os << "tried oracle " << qrecord.attack_oracle.proof 
@@ -31,10 +30,7 @@ SimpleHashRecord::dump(std::ostream& os) const
   os << "\n";
   os << "moves " << limit_of_moves << " " << used_categories << "\n";
   moves().dump(os);
-  os << "q " << qrecord.lowerBound()
-     << " (" << qrecord.lowerDepth() << ")"
-     << " < " << qrecord.upperBound()
-     << " (" << qrecord.upperDepth() << ")" << "\n";
+  qrecord.dump(os);
 }
 
 void osl::search::

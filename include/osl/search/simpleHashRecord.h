@@ -7,7 +7,6 @@
 #include "osl/search/searchTable.h"
 #include "osl/search/searchMoveSet.h"
 #include "osl/search/searchMove.h"
-#include "osl/search/threatmateState.h"
 #include "osl/checkmate/oracleAges.h"
 #include "osl/eval/evalTraits.h"
 #include "osl/category/categoryFlags.h"
@@ -38,7 +37,6 @@ namespace osl
     public:
       /** 取り合いで使うデータ */
       QuiescenceRecord qrecord;
-      ThreatmateState threatmate;
       bool is_king_in_check;
 
       SimpleHashRecord() 
@@ -232,6 +230,9 @@ namespace osl
 	val = upperBound();
 	return true;
       }
+
+      const ThreatmateState& threatmate() const { return qrecord.threatmate; }
+      ThreatmateState& threatmate() { return qrecord.threatmate; }
 
       void dump(std::ostream&) const;
 
