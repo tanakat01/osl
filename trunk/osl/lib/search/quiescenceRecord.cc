@@ -40,6 +40,7 @@ namespace osl
 	  result[QuiescenceFlags::ESCAPE_FROM_LAST_MOVE] = "ESCAPE_FROM_LAST_MOVE";
 	  result[QuiescenceFlags::PINNED_ATTACK] = "PINNED_ATTACK";
 	  result[QuiescenceFlags::UTILIZE_PROMOTED] = "UTILIZE_PROMOTED";
+	  result[QuiescenceFlags::BREAK_THREATMATE] = "BREAK_THREATMATE";
 	}
 	return result;
       }
