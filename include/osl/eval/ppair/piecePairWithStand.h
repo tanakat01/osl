@@ -25,7 +25,8 @@ namespace osl
       public:
 	static int standBonus(PtypeO ptypeo)
 	{
-	  if (getPtype(ptypeo) == ROOK || getPtype(ptypeo) == BISHOP)
+	  assert(isBasic(getPtype(ptypeo)));
+	  if (isMajorBasic(getPtype(ptypeo)))
 	    return Ptype_Eval_Table.value(newPtypeO(getOwner(ptypeo), PAWN));
 	  return 0;
 	}

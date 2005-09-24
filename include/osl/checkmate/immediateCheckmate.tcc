@@ -380,7 +380,8 @@ namespace osl
 	    Immediate_Checkmate_Table.noEffectMask(pptype,d))==0){
 	  if(slowHasCheckmateMoveDirPiece<P,setBestMove>(state,target,canMoveMask,d,pos,p,pptype,bestMove)) return true;
 	}
-	if(ptype==PAWN || ptype==ROOK || ptype==BISHOP) return false;
+	if (ptype==PAWN || /*basic because canpromote*/isMajorBasic(ptype)) 
+	  return false;
       }
       if((((canMoveMask>>8)|0x100)&
 	  Immediate_Checkmate_Table.noEffectMask(ptype,d))==0){

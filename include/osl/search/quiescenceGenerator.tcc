@@ -101,7 +101,7 @@ attackMajorPiece(const NumEffectState& state, MoveVector& moves)
     const Piece p = state.getPieceOf(i);
     if (p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
     {
-      assert((unpromote(p.ptype()) == ROOK || unpromote(p.ptype()) == BISHOP));
+      assert(isMajor(p.ptype()));
       const bool unstable_rook = (p.ptype() == ROOK)
 	&& (state.getPieceAt(Board_Table.nextPosition(alt(P), p.position(), U))
 	    != Piece::EMPTY());	// 前に進めない
@@ -554,7 +554,6 @@ attackKing8(const NumEffectState& state, MoveVector& moves)
       continue;
 
     const Ptype ptype = p->ptype();
-    const Ptype basic_ptype = unpromote(ptype);
 
     const int defense = state.countEffect(alt(P),to);
     int offense = state.countEffect(P,to) + (p->isDrop() ? 1 : 0);
@@ -573,7 +572,7 @@ attackKing8(const NumEffectState& state, MoveVector& moves)
       if (ptype != PAWN)
 	continue;
     }
-    if ((basic_ptype == BISHOP) || (basic_ptype == ROOK))
+    if (isMajor(ptype))
     {
       if (defense == 0)
       {

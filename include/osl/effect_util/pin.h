@@ -5,6 +5,7 @@
 
 #include "osl/state/numEffectState.h"
 #include "osl/container/pieceMask.h"
+#include <boost/static_assert.hpp>
 namespace osl
 {
   namespace effect_util
@@ -84,7 +85,7 @@ namespace osl
       static void findPtype(const NumEffectState& state, Position target, 
 			    Player attack, Player defense, PieceMask& result)
       {
-	assert((PTYPE == ROOK) || (PTYPE == BISHOP));
+	BOOST_STATIC_ASSERT((PTYPE == ROOK) || (PTYPE == BISHOP));
 	const PtypeO attack_ptypeo = newPtypeO(attack, PTYPE);
 	for (int i=PtypeTraits<PTYPE>::indexMin; 
 	     i < PtypeTraits<PTYPE>::indexLimit; ++i)

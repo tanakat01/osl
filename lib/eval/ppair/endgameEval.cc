@@ -57,8 +57,8 @@ setUp(const char *filename) const
 	if (! isPiece(ptypeo))
 	  continue;
 	const unsigned int self_index = indexOf(position, ptypeo);
-	const Ptype basic_type = unpromote(getPtype(ptypeo));
-	if (basic_type == ROOK || basic_type == BISHOP || basic_type == KING)
+	const Ptype ptype = getPtype(ptypeo);
+	if (isMajor(ptype) || ptype == KING)
 	{
 	  // 玉と大駒は駒の点数を直接
 	  values[indexOf(self_index, self_index)]
