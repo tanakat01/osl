@@ -904,6 +904,8 @@ searchMain(QuiescenceRecord *record,
     }
   }
   if ((depthFromRoot() < QSearchPrivateTraits::AttackKing8DepthFromRoot)
+      || (state.lastMove().isNormal() && state.lastMove().ptype() == KING
+	  && state.lastMove().capturePtype() != PTYPE_EMPTY)
       || QSearchUtil<has_record>::moreMoves(record))
   {
     if (! QSearchUtil<has_record>::isRecorded

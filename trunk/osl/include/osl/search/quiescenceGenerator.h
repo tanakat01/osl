@@ -355,51 +355,6 @@ attackGoldWithPawn(const NumEffectState& state, MoveVector& moves)
 template <osl::Player P>
 inline
 void osl::search::QuiescenceGenerator<P>::
-attackSilverWithPawn(const NumEffectState& state, MoveVector& moves) 
-{
-  // assert(moves.empty());
-  using namespace move_action;
-
-  const bool has_pawn = state.hasPieceOnStand<P, PAWN>();
-  for (int i = PtypeTraits<SILVER>::indexMin;
-       i < PtypeTraits<SILVER>::indexLimit; ++i)
-  {
-    const Piece p = state.getPieceOf(i);
-    if (! p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
-      continue;
-
-    const Position head = (Board_Table.nextPosition(P, p.position(), D));
-    if (state.getPieceAt(head).isEmpty())
-    {
-      const int defense = state.countEffect(alt(P), head);
-      const int attack = state.countEffect(P, head) 
-	+ state.hasEffectByPtype<BISHOP>(P, p.position());
-      if (defense <= attack)
-      {
-	// TODO: ただの歩は利きがはずれる時に許す
-	if (! head.canPromote<P>()) // 成りはすでに生成されているはず
-	{
-	  const Position origin = (Board_Table.nextPosition(P, head, D));
-	  const Piece candidate = state.getPieceAt(origin);
-	  if (candidate.ptype() == PAWN && candidate.owner() == P)
-	  {
-	    const Move move(origin, head, PAWN, PTYPE_EMPTY, false, P);
-	    moves.push_back(move);
-	  }
-	}
-	if (has_pawn && !state.template isPawnMaskSet<P>(head.x()))
-	{
-	  const Move move(head, PAWN, P);
-	  moves.push_back(move);
-	}
-      }
-    }
-  }
-}
-
-template <osl::Player P>
-inline
-void osl::search::QuiescenceGenerator<P>::
 attackKnightWithPawn(const NumEffectState& state, MoveVector& moves) 
 {
   assert(moves.empty());
