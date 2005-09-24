@@ -385,13 +385,17 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
 	return record->staticValue();
     }
   }
+  Move threatmate_move;
   if (checkmate::ImmediateCheckmate::hasCheckmateMove<PlayerTraits<P>::opponent>
-      (state.state()))
+      (state.state(), threatmate_move))
   {
     const int result = ev.value() + base_t::threatmatePenalty(P);
     if (has_record)
+    {
+      record->threatmate.setThreatmate(threatmate_move);
       record->setStaticValue(QuiescenceRecord::EXACT, result,
 			     QSearchTraits::CheckmateSpecialDepth);
+    }
     return result;
   }
   const int eval_alpha = alpha;
@@ -731,7 +735,7 @@ searchMain(QuiescenceRecord *record,
       return cur_val;
     moves.clear();
   }
-  
+
   // TakeBack Í¥Àè
   assert(moves.empty());
   if (((! has_record) || record->moves().empty())
@@ -750,6 +754,23 @@ searchMain(QuiescenceRecord *record,
       return cur_val;
     }
   }
+
+  // µÍ¤á¤íËÉ»ß
+  if (has_record 
+      && record->threatmate.isThreatmate()
+      && (! QSearchUtil<has_record>::
+	  isRecorded(record, QuiescenceFlags::BREAK_THREATMATE)))
+  {
+    moves.clear();
+    QuiescenceGenerator<P>::breakThreatmate
+      (state.state(), record->threatmate.threatmateMove(), moves);
+    recordGeneration<has_record>(record, QuiescenceFlags::BREAK_THREATMATE, 
+				 moves);
+    if (examineMoves<P,has_record,false,KING_ESCAPE>
+	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+      return cur_val;
+  }
+
   // ¼è¤ë¼ê
   if (examineCapture<P,ROOK,has_record>
       (record, cur_val, moves, alpha, beta, ev, last_capture_piece))

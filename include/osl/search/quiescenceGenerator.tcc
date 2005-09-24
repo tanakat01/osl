@@ -721,6 +721,33 @@ utilizePromoted(const NumEffectState& state, Piece target,
     moves.push_back(others.begin(), others.end());
 }
 
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
+breakThreatmate(const NumEffectState& state, 
+		Move threatmate, MoveVector& moves)
+{
+  MoveVector all_moves;
+  move_action::Store store(all_moves);
+  assert(threatmate.isNormal());
+  const Position to = threatmate.to();
+  
+  move_generator::GenerateAddEffect<true>::generate<NumEffectState>
+    (P, state, to, store);
+  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
+  {
+    const int me = state.countEffect(P, to) + (p->isDrop() ? 1 : 0);
+    const int op = state.countEffect(alt(P), to);
+    if ((me >= 2) || (op == 0))
+      moves.push_back(*p);
+  }
+
+  if (threatmate.isDrop())
+  {
+    ;				// 場所を指定して、Drop を作る方法は?
+  }
+  // 長い利きのblock他
+}
+
 #endif /* QUIESCENCEGENERATOR_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++

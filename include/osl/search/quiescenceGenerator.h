@@ -102,6 +102,9 @@ namespace osl
 				  Piece target,
 				  MoveVector& moves); 
 
+      static void breakThreatmate(const NumEffectState& state, 
+				  Move threatmate, MoveVector& moves);
+
       struct CaptureGenerator
       {
 	const NumEffectState *state;
