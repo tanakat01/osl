@@ -889,6 +889,22 @@ attackSilverWithPawn(const NumEffectState& state, MoveVector& moves)
   }
 }
 
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
+kingWalk(const NumEffectState& state, MoveVector& moves)
+{
+  const Piece my_king = state.getKingPiece<P>();
+  MoveVector all_moves;
+  move_action::Store store(all_moves);
+  move_generator::PieceOnBoard<P>::generate(state, my_king, store);
+  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
+  {
+    if (state.hasEffectBy(alt(P), p->to()))
+      continue;
+    moves.push_back(*p);
+  }
+}
+
 #endif /* QUIESCENCEGENERATOR_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++
