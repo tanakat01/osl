@@ -804,10 +804,12 @@ searchMain(QuiescenceRecord *record,
   }
 
   // µÍ¤á¤íËÉ»ß
-  if (has_record 
+  const bool has_threatmate
+    = has_record 
       && record->threatmate.isThreatmate()
       && (! QSearchUtil<has_record>::
-	  isRecorded(record, QuiescenceFlags::BREAK_THREATMATE)))
+	  isRecorded(record, QuiescenceFlags::BREAK_THREATMATE));
+  if (has_threatmate)
   {
     moves.clear();
     QuiescenceGenerator<P>::breakThreatmate
@@ -1034,6 +1036,23 @@ searchMain(QuiescenceRecord *record,
       moves.clear();
       QuiescenceGenerator<P>::advanceBishop(state.state(), moves);
       recordGeneration<has_record>(record, QuiescenceFlags::ADVANCE_BISHOP, moves);
+      if (examineMoves<P,has_record,true,OTHER>
+	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+	return cur_val;
+    }
+  }
+
+  const Position my_king = state.state().template getKingPosition<P>();
+  if (has_threatmate
+      || (! my_king.template canPromote<PlayerTraits<P>::opponent>() //¼«¿Ø°Ê³°
+	  && last2_move.isNormal() && last2_move.ptype() == KING))
+  {				
+    if (! QSearchUtil<has_record>::isRecorded
+	(record, QuiescenceFlags::KING_WALK))
+    {
+      moves.clear();
+      QuiescenceGenerator<P>::kingWalk(state.state(), moves);
+      recordGeneration<has_record>(record, QuiescenceFlags::KING_WALK, moves);
       if (examineMoves<P,has_record,true,OTHER>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
 	return cur_val;

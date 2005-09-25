@@ -107,6 +107,8 @@ namespace osl
 
       static void breakThreatmate(const NumEffectState& state, 
 				  Move threatmate, MoveVector& moves);
+      static void kingWalk(const NumEffectState& state, 
+			   MoveVector& moves);
 
       struct CaptureGenerator
       {
