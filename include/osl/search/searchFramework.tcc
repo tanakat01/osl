@@ -612,6 +612,7 @@ template <osl::Player P>
 int osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 quiescenceValue(int alpha, int beta, int depth)
 {
+  testTimeOut();
   typedef QuiescenceSearch<eval_t> qsearcher_t;
   qsearcher_t qs(static_cast<SearchStateCore&>(*this), *base_t::table);
   Move last_move = lastMove();
