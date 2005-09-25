@@ -225,6 +225,7 @@ escapeNormalPiece(const NumEffectState& state,
     = state.hasEffectPiece<PlayerTraits<P>::opponent>(escape.position());
   const int attack_ptype_value 
     = eval::Ptype_Eval_Table.value(unpromote(attack_piece.ptype()));
+  const Position escape_from = escape.position();
   if (! add_support_only)
   {
     GenerateEscape<P>::generate(state, escape, store);
@@ -247,7 +248,7 @@ escapeNormalPiece(const NumEffectState& state,
       }
       else
       {
-	if (p->from() != escape.position())
+	if (p->from() != escape_from)
 	{
 	  // 移動合
 	  if (! state.hasMultipleEffectBy(P, to))
@@ -272,12 +273,12 @@ escapeNormalPiece(const NumEffectState& state,
   if ((eval::Ptype_Eval_Table.value(escape.ptype()) - attack_ptype_value)
       >= (eval::PtypeEvalTraits<BISHOP>::val - eval::PtypeEvalTraits<KNIGHT>::val))
     return;
-  if (state.hasEffectBy<P>(escape.position())
-      || (state.countEffect(alt(P), escape.position()) != 1))
+  if (state.hasEffectBy<P>(escape_from)
+      || (state.countEffect(alt(P), escape_from) != 1))
     return;
   all_moves.clear();
   move_generator::GenerateAddEffect<>::generate<NumEffectState>
-    (P, state, escape.position(), store);
+    (P, state, escape_from, store);
   const size_t escape_moves = moves.size();
   MoveVector not_drop;
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
@@ -311,6 +312,29 @@ escapeNormalPiece(const NumEffectState& state,
       }
     }
   }
+  // 合わせ角
+  if (state.hasEffectByPtype<BISHOP>(alt(P), escape_from)
+      && state.hasPieceOnStand<P,BISHOP>())
+  {
+    const Piece bishop
+      = state.hasEffectPiece<PlayerTraits<P>::opponent>(escape_from);
+    if (bishop.ptype() == BISHOP)
+    {
+      Position p = bishop.position();
+      const Offset offset = Board_Table.getShortOffset(Offset32(p,escape_from));
+      p += offset;
+      while (state.getPieceAt(p).isEmpty())
+      {
+	if (state.hasEffectBy<P>(p))
+	{
+	  moves.push_back(Move(p, BISHOP, P));
+	  break;
+	}
+	p += offset;
+      }
+    }
+  }
+  
   if (escape_moves == moves.size()) // drop not found
     moves.push_back(not_drop.begin(), not_drop.end());
 }

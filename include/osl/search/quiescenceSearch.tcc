@@ -924,6 +924,7 @@ searchMain(QuiescenceRecord *record,
     }
   }
   else if ((depthFromRoot() < QSearchPrivateTraits::EscapeFromLastMoveDepthFromRoot)
+	   || (last_move.isDrop() && isMajorBasic(last_move.ptype()))
 	   || QSearchUtil<has_record>::moreMoves(record))
   {
     if (! QSearchUtil<has_record>::isRecorded

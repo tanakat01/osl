@@ -147,6 +147,25 @@ void QuiescenceGeneratorTest::testEscapeFromLastMove()
     const Move m56fu(Position(5,6),PAWN,BLACK);
     CPPUNIT_ASSERT(moves.isMember(m56fu)); 
   }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE *  *  * -KI * -KE-KY\n"
+			   "P2 *  * -HI * -KI * -GI+KA * \n"
+			   "P3-FU *  * -FU * -FU *  *  * \n"
+			   "P4 *  *  *  * -FU * -FU-OU-FU\n"
+			   "P5 * -FU-GI+FU *  *  * -FU * \n"
+			   "P6 *  *  *  *  * +FU+FU * +FU\n"
+			   "P7+FU+FU+GI * +FU+KI+KE *  * \n"
+			   "P8 *  *  * +HI *  * +GI *  * \n"
+			   "P9+KY+KE *  *  * +KI+OU * +KY\n"
+			   "P-00KA00FU00FU00FU\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    const Move last_move(Position(2,2),BISHOP,BLACK);
+    QuiescenceGenerator<WHITE>::escapeFromLastMove(state, last_move, moves);
+    const Move m33ka(Position(3,3),BISHOP,WHITE);
+    CPPUNIT_ASSERT(moves.isMember(m33ka)); 
+  }
 }
 
 void QuiescenceGeneratorTest::testEscapeKingInTakeBack()
