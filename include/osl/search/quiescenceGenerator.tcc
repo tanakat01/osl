@@ -95,8 +95,20 @@ attackMajorPieceFirstSelection(const NumEffectState& state,
     {
       const int defense = state.countEffect(alt(P),to);
       const int offense = state.countEffect(P,to) + (p->isDrop() ? 1 : 0);
-      if (defense > offense)
-	continue;
+      if (p->ptype() != PAWN)
+      {
+	if (defense > offense)
+	  continue;
+      }
+      else
+      {
+	if (defense && (offense==1))
+	{
+	  if (! (state.hasEffectByPtype<ROOK>(alt(P),to)
+		 && state.hasEffectByPtype<BISHOP>(alt(P),to)))
+	    continue;
+	}
+      }
       const Ptype ptype = p->ptype();
       if ((defense == offense)
 	  && (unpromote(ptype) != PAWN)

@@ -37,6 +37,7 @@ class QuiescenceSearchTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testKnightAttack);
   CPPUNIT_TEST(testEquality);
   CPPUNIT_TEST(testCompare);
+  CPPUNIT_TEST(testFocalPawn);
   CPPUNIT_TEST_SUITE_END();
 public:
   void test050313();
@@ -58,6 +59,7 @@ public:
 
   bool betterThan(const char *l, const char *r);
   void testCompare();
+  void testFocalPawn();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(QuiescenceSearchTest);
@@ -1126,6 +1128,55 @@ void QuiescenceSearchTest::testCompare()
       "P-00KA00FU\n"
       "-\n";
     CPPUNIT_ASSERT(betterThan(l, r)); // 注: 後手番
+  }
+}
+
+void QuiescenceSearchTest::testFocalPawn()
+{
+  {
+    // -2324FU+3524GI-4334GI で後手歩得で有利 とか思っていると
+    // +0033FUで破滅
+    state_t state(CsaString(
+		    "P1-KY-KE * -KI *  *  * -KE * \n"
+		    "P2 * -OU-GI * -KI * -HI-KA-KY\n"
+		    "P3 * -FU-FU *  * -GI * -FU-FU\n"
+		    "P4-FU *  * -FU-FU-FU+FU+FU * \n"
+		    "P5 *  *  *  *  *  * +GI *  * \n"
+		    "P6+FU * +FU * +FU *  *  * +FU\n"
+		    "P7 * +FU * +FU * +FU *  *  * \n"
+		    "P8 * +KA+OU * +KI * +HI *  * \n"
+		    "P9+KY+KE+GI+KI *  *  * +KE+KY\n"
+		    "P-00FU\n"
+		    "-\n").getInitialState());
+    SearchStateCore sstate(state, checkmate_searcher);
+    SimpleHashTable table(10000,-6);
+    qsearch_t searcher(sstate, table);
+    PieceEval ev(state);
+    const Move m24fu(Position(2,5),Position(2,4),PAWN,PTYPE_EMPTY,false,BLACK);
+    const int val = searcher.search(WHITE, ev, m24fu);
+    CPPUNIT_ASSERT(val > 0);	// 先手有利!
+  }
+  {
+    // 角が引っ込んでいても同じ
+    state_t state(CsaString(
+		    "P1-KY-KE * -KI *  *  * -KE-KA\n"
+		    "P2 * -OU-GI * -KI * -HI * -KY\n"
+		    "P3 * -FU-FU * -FU-GI * -FU-FU\n"
+		    "P4-FU *  * -FU * -FU+FU+FU * \n"
+		    "P5 *  *  *  *  *  * +GI *  * \n"
+		    "P6+FU * +FU * +FU *  *  * +FU\n"
+		    "P7 * +FU * +FU * +FU *  *  * \n"
+		    "P8 * +KA+OU * +KI * +HI *  * \n"
+		    "P9+KY+KE+GI+KI *  *  * +KE+KY\n"
+		    "P-00FU\n"
+		    "-\n").getInitialState());
+    SearchStateCore sstate(state, checkmate_searcher);
+    SimpleHashTable table(10000,-6);
+    qsearch_t searcher(sstate, table);
+    PieceEval ev(state);
+    const Move m24fu(Position(2,5),Position(2,4),PAWN,PTYPE_EMPTY,false,BLACK);
+    const int val = searcher.search(WHITE, ev, m24fu);
+    CPPUNIT_ASSERT(val > 0);	// 先手有利!
   }
 }
 
