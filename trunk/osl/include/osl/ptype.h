@@ -106,8 +106,6 @@ namespace osl
 
   inline bool isMajorBasic(Ptype ptype)
   {
-    assert(isPiece(ptype));
-    assert(isBasic(ptype));
     return ptype >= 14;
   }
   inline bool isMajor(Ptype ptype)

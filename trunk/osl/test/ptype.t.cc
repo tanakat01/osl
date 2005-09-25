@@ -212,12 +212,12 @@ void PtypeTest::testIsMajor()
   for (int i=PTYPE_MIN; i<PTYPE_MAX; ++i)
   {
     const Ptype ptype = static_cast<Ptype>(i);
-    if (! isPiece(ptype))
-      continue;
-    CPPUNIT_ASSERT_EQUAL((unpromote(ptype) == ROOK || unpromote(ptype) == BISHOP),
-			 isMajor(ptype));
-    if (! isBasic(ptype))
-      continue;
+    if (isPiece(ptype))
+    {
+      CPPUNIT_ASSERT_EQUAL((unpromote(ptype) == ROOK 
+			    || unpromote(ptype) == BISHOP),
+			   isMajor(ptype));
+    }
     CPPUNIT_ASSERT_EQUAL((ptype == ROOK || ptype == BISHOP),
 			 isMajorBasic(ptype));
   }  
