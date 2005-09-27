@@ -146,11 +146,13 @@ namespace osl
       }
 
       template <Player P>
-      int searchInternal(int alpha, int beta, eval_t ev, Move last_move);
+      int searchInternal(int alpha, int beta, eval_t ev, Move last_move,
+			 int additional_depth=0);
     private:
       template <Player P, bool has_record> inline
       int searchMain(QuiescenceRecord *record, 
-		     int alpha, int beta, eval_t ev, Move last_move);
+		     int alpha, int beta, eval_t ev, Move last_move,
+		     int additional_depth);
       template <bool has_record, class TYPE> inline
       void recordGeneration(QuiescenceRecord *record, TYPE type, 
 			    const MoveVector& moves);
@@ -161,7 +163,8 @@ namespace osl
       template <Player P, Ptype PTYPE, bool has_record>
       bool examineCapture(QuiescenceRecord *record,
 			  int& curVal, MoveVector& working, int& alpha, 
-			  int beta, eval_t ev, Piece lastPiece);
+			  int beta, eval_t ev, Piece last_piece,
+			  int additional_depth);
       template <Player P, bool has_record>
       int staticValue(eval_t ev, int alpha, QuiescenceRecord *record);
       template <Player P>
@@ -177,6 +180,7 @@ namespace osl
       bool examineMoves(QuiescenceRecord *record, int& curVal, 
 			const Move *first, const Move *last, 
 			int& alpha, int beta, eval_t ev,
+			int additional_depth,
 			Position dont_capture=Position::STAND());
       /**
        * 単純な取り返しの探索.
