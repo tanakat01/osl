@@ -105,15 +105,16 @@ namespace osl
 						CL(LureGoldDiagonally,
 						   CL(TrapRook,
 						      CL(DanglingPawn,
-							 CL(Escape<KNIGHT>,
-							    CL(Escape<LANCE>,
-							       CL(Escape<PAWN>,
-								  CL(AntiPromotion,
-								     CL(ForwardPawnWithRookSupport,
-									CL(EnteringKing,
-									   CL(PtypePosition,
-									      NullCategory
-									     ))))))))))))))))))))))))>
+							 CL(GambitPawn,
+							    CL(Escape<KNIGHT>,
+							       CL(Escape<LANCE>,
+								  CL(Escape<PAWN>,
+								     CL(AntiPromotion,
+									CL(ForwardPawnWithRookSupport,
+									   CL(EnteringKing,
+									      CL(PtypePosition,
+										 NullCategory
+										)))))))))))))))))))))))))>
     LegacyClassifier;
     /**
      * ³ÎÎ¨Ãµº÷¤Ç»È¤¦ MoveGenerator

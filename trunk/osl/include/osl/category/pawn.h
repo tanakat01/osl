@@ -374,6 +374,30 @@ namespace osl
 	}
       }
     };
+    /**
+     * 歩を合わせてこじ開ける、銀で攻める
+     */
+    struct GambitPawn : public FixedProbabilityCategory
+    {
+      static FixedValueTable probTable;
+      static const char *getName() { return "GambitPawn"; }
+      static bool isInCategory(const CategoryEnv& env, Move move)
+      {
+	if (move.ptype() != PAWN) 
+	  return false;
+	const Player player = move.player();
+	const Position to = move.to();
+	if (env.state->hasEffectByPtype<SILVER>(player, to)
+	    && env.state->hasEffectByPtype<PAWN>(alt(player), to))
+	  return true;
+	if (! env.state->hasPieceOnStand(player, PAWN))
+	  return false;
+	const Position head
+	  = Board_Table.nextPosition(player, to ,U);
+	// Drop の時は、飛車と香車は外して数えたいかも
+	return env.state->hasEffectBy(player, head);
+      }
+    };
   } // namespace category
 } // namespace osl
 

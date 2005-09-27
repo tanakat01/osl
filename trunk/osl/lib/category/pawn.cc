@@ -8,6 +8,7 @@ namespace osl
   {
     DEF_CATEGORY_TABLE(FixedValueTable, ForwardPawnWithRookSupport);
     DEF_CATEGORY_TABLE(FixedValueTable, DanglingPawn);
+    DEF_CATEGORY_TABLE(FixedValueTable, GambitPawn);
     DEF_CATEGORY_TABLE(FixedValueTable, JoiningPawns);
     DEF_CATEGORY_TABLE(FixedValueTable, DropAfterOpposingPawn);
     DEF_CATEGORY_TABLE(FixedValueTable, ImmediateAntiPawnPromotion);
