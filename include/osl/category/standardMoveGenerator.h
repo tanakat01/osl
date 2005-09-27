@@ -103,18 +103,19 @@ namespace osl
 					  CL(SilverHeadOfKnight,
 					     CL(SlowApproach,
 						CL(LureGoldDiagonally,
-						   CL(TrapRook,
-						      CL(DanglingPawn,
-							 CL(GambitPawn,
-							    CL(Escape<KNIGHT>,
-							       CL(Escape<LANCE>,
-								  CL(Escape<PAWN>,
-								     CL(AntiPromotion,
-									CL(ForwardPawnWithRookSupport,
-									   CL(EnteringKing,
-									      CL(PtypePosition,
-										 NullCategory
-										)))))))))))))))))))))))))>
+						   CL(PrepareForkGold,
+						      CL(TrapRook,
+							 CL(DanglingPawn,
+							    CL(GambitPawn,
+							       CL(Escape<KNIGHT>,
+								  CL(Escape<LANCE>,
+								     CL(Escape<PAWN>,
+									CL(AntiPromotion,
+									   CL(ForwardPawnWithRookSupport,
+									      CL(EnteringKing,
+										 CL(PtypePosition,
+										    NullCategory
+										   ))))))))))))))))))))))))))>
     LegacyClassifier;
     /**
      * ³ÎÎ¨Ãµº÷¤Ç»È¤¦ MoveGenerator

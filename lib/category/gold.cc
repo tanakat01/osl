@@ -7,6 +7,7 @@ namespace osl
   namespace category
   {
     DEF_CATEGORY_TABLE(FixedValueTable, LureGoldDiagonally);
+    DEF_CATEGORY_TABLE(FixedValueTable, PrepareForkGold);
   }
 }
 
