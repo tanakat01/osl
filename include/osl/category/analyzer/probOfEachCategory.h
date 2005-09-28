@@ -69,16 +69,7 @@ namespace osl
 	  return true;
 	}
 	template <typename Head, typename Tail>
-	void analyzeClassify(CategoryList<Head,Tail>)
-	{
-	  const std::pair<bool,int> r = 
-	    CategoryUtil<Head>::getProbIf(env, target, classify_piece_value);
-	  if (r.first)
-	    function->found(Head::getName(), r.second);
-	  else
-	    function->notFound(Head::getName());
-	  return analyzeClassify(Tail());
-	}
+	void analyzeClassify(CategoryList<Head,Tail>);
 	void analyzeClassify(NullCategory);
       public:
 	struct Reporter : public ProbOfEachCategory::CallBack
@@ -102,6 +93,19 @@ ProbOfEachCategory::analyze(CategoryList<Head, Tail>)
   if (Head::IsKingEscape && match)
     return;		// 王手の時は逃げる手だけ
   analyze(Tail());
+}
+
+template <typename Head, typename Tail>
+void osl::category::analyzer::
+ProbOfEachCategory::analyzeClassify(CategoryList<Head,Tail>)
+{
+  const std::pair<bool,int> r = 
+    CategoryUtil<Head>::getProbIf(env, target, classify_piece_value);
+  if (r.first)
+    function->found(Head::getName(), r.second);
+  else
+    function->notFound(Head::getName());
+  return analyzeClassify(Tail());
 }
 
 #endif /* CATEGORY_PROBOFEACHCATEGORY_H */
