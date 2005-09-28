@@ -162,7 +162,7 @@ static void testFile(std::string const& fileName)
 	      << " average order " << orderAverage.getAverage() << "\n";
     stat.show(std::cout);
   }
-  CPPUNIT_ASSERT(orderAverage.getAverage() < 22);
+  CPPUNIT_ASSERT(orderAverage.getAverage() < 21);
 }
 
 void StandardMoveGeneratorTest::testCover()
