@@ -2,10 +2,10 @@
  */
 #include "osl/category/escape.h"
 #include "osl/category/probTable.tcc"
+#include "osl/category/moveEvaluation.h"
 #include "osl/move_action/store.h"
 #include "osl/move_generator/escape.h"
 #include "osl/move_classifier/moveAdaptor.h"
-#include "osl/eval/pieceEval.h"
 #include "osl/container/moveLogProbVector.h"
 #include "osl/state/simpleState.tcc"
 #include <string>
@@ -44,8 +44,7 @@ struct osl::category::EscapeCommon::Generator
 	  generateMoves(*state, p, attacker, store);
       for (size_t i=0; i<moves.size(); ++i)
       {
-	const int diff = PieceEval::
-	  computeDiffAfterMoveForRP(*state, moves[i]);
+	const int diff = MoveEvaluation::evalLight(*state, moves[i]);
 	const bool supported 
 	  = state->hasEffectBy(myself, p.position());
 	const size_t index = 
@@ -123,8 +122,7 @@ doAction(Piece attacker, Position pos)
       generateMoves(*state, p,state->getPieceAt(attackFrom), store);
     for (size_t i=0; i<moves.size(); ++i)
     {
-      const int diff = PieceEval::
-	computeDiffAfterMoveForRP(*state, moves[i]);
+      const int diff = MoveEvaluation::evalLight(*state, moves[i]);
       const bool supported 
 	= state->hasEffectBy(state->getTurn(), attackFrom);
       const size_t index = 
