@@ -1,7 +1,10 @@
 /* probOfEachCategory.cc
  */
 #include "osl/category/analyzer/probOfEachCategory.h"
+#include "osl/category/moveEvaluation.h"
+#include "osl/category/categoryUtil.h"
 #include "osl/eval/pieceEval.h"
+#include <iostream>
 
 osl::category::analyzer::ProbOfEachCategory::
 Reporter::Reporter(std::ostream& o, bool v) : os(o), verbose(v)
@@ -25,8 +28,9 @@ osl::category::analyzer::ProbOfEachCategory::
 ProbOfEachCategory(const CategoryEnv& e, Move t, CallBack *f)
   : env(e), target(t), function(f)
 {
-  piece_value = PieceEval::
-    computeDiffAfterMoveForRP(*env.state, t);
+  Position8 sendoffs;
+  CategoryUtilBase::findSendOff(e, sendoffs);
+  classify_piece_value = MoveEvaluation::evalDetailed(*env.state, t, sendoffs);
 }
 
 bool osl::category::analyzer::

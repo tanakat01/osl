@@ -5,10 +5,10 @@
 
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryTraits.h"
+#include "osl/category/moveEvaluation.h"
 
 #include "osl/search/simpleHashRecord.h"
 #include "osl/effect_util/sendOffPosition.h"
-#include "osl/eval/pieceEval.h"
 
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move.h"
@@ -159,8 +159,7 @@ namespace osl
 	const int limit = env.limit;
 	for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
 	{
-	  int diff = PieceEval::
-	    computeDiffAfterMoveForRP(*env.state, *p);
+	  int diff = MoveEvaluation::evalLight(*env.state, *p);
 	  if (Category::AdjustSendOff
 	      && sendoffs.isMember(p->to()))
 	    diff = std::max(diff, (const int)SendOffBonus);
@@ -225,8 +224,7 @@ namespace osl
 	Category::generate(env, moves);
 	for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
 	{
-	  const int diff = PieceEval::
-	    computeDiffAfterMoveForRP(*env.state, *p);
+	  const int diff = MoveEvaluation::evalLight(*env.state, *p);
 	  const size_t index = Category::getIndex(env, *p, diff);
 	  const int moveProb = Category::probTable[index];
 	  if (moveProb <= env.limit) 

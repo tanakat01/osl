@@ -66,7 +66,7 @@ OBJS = 	\
 	container/bitXmask.o container/pieceMask.o container/moveStack.o \
 	container/moveVector.o container/moveLogProbVector.o \
 	container/pieceVector.o container/ptypeOPositionVector.o \
-	container/nearMask.o container/pieceValues.o \
+	container/nearMask.o container/pieceValues.o container/position8.o \
 	eval/pieceEval.o eval/progressEval.o \
 	eval/eachPlayerPieceEval.o eval/eachPlayerAttackDefense.o \
 	eval/eachPlayerProgressEval.o \
@@ -127,7 +127,7 @@ CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
 	mate.o defense.o probTable.o kingEscape.o gold.o\
 	pawn.o silver.o fullWidth.o ptypePtypeProbTable.o categoryUtil.o \
-        attackDefenceAroundKing.o majorPiece.o \
+        attackDefenceAroundKing.o majorPiece.o moveEvaluation.o \
 	analyzer/probOfEachCategory.o analyzer/categoryMoveVector.o \
 	bigramPosition.o
 STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \

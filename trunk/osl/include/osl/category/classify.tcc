@@ -1,15 +1,13 @@
 /* classify.tcc
  */
-#ifndef _CLASSIFY_TCC
-#define _CLASSIFY_TCC
+#ifndef OSL_CATEGORY_CLASSIFY_TCC
+#define OSL_CATEGORY_CLASSIFY_TCC
       
 #include "osl/category/classify.h"
 #include "osl/category/categoryUtil.h"
-#include "osl/checkmate/checkmateIfCapture.h"
+#include "osl/category/moveEvaluation.h"
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
-#include "osl/move_classifier/moveAdaptor.h"
-#include "osl/eval/pieceEval.h"
 #include <algorithm>
 #include <cassert>
 
@@ -29,29 +27,8 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
     // TODO: ここで分類/確率を調べるコードを効率化したい
     // 例えば，drop moveではCaptureやPromoteはないなど
     const int max = env.limit+1;
-    int diff = PieceEval::computeDiffAfterMoveForRP(*env.state, *p);
-
-    // 取ると詰みを救済
-    if (diff < 0) // 適当
-    {
-      if (checkmate::CheckmateIfCapture::effectiveAttack
-	  (const_cast<NumEffectState&>(*env.state), *p, 0)) // XXX: evil cast
-      {
-	diff = CategoryUtilBase::CaptureIfCheckmateBonus; // 適当2
-	if (p->capturePtype() != PTYPE_EMPTY)
-	{
-	  diff += eval::Ptype_Eval_Table.value(p->capturePtype())
-	    + eval::Ptype_Eval_Table.value(unpromote(p->capturePtype()));
-	}
-	if (p->isPromote())
-	  diff += abs(eval::Ptype_Eval_Table.promoteValue(p->ptypeO()));
-      }
-    }
-
-    // 送り金を救済
-    if (sendoffs.isMember(p->to()))
-      diff = std::max(diff, (const int)CategoryUtilBase::SendOffBonus);
-
+    const int diff = MoveEvaluation::evalDetailed(*env.state, *p, sendoffs);
+    
     const int prob = getMinProb(SubCategories(), env, *p, diff, max);
     assert(prob);
     if (prob < max)
@@ -123,7 +100,7 @@ getMinProb(CategoryList<Head,NullCategory>,
   return cur;
 }
 
-#endif /* _CLASSIFY_TCC */
+#endif /* OSL_CATEGORY_CLASSIFY_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

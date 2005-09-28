@@ -32,7 +32,7 @@ namespace osl
 	const CategoryEnv& env;
 	Move target;
 	CallBack *function;
-	int piece_value;
+	int classify_piece_value;
       public:
 	ProbOfEachCategory(const CategoryEnv& e, Move t, CallBack *f);
 	template <typename Head, typename Tail>
@@ -72,7 +72,7 @@ namespace osl
 	void analyzeClassify(CategoryList<Head,Tail>)
 	{
 	  const std::pair<bool,int> r = 
-	    CategoryUtil<Head>::getProbIf(env,target,piece_value);
+	    CategoryUtil<Head>::getProbIf(env, target, classify_piece_value);
 	  if (r.first)
 	    function->found(Head::getName(), r.second);
 	  else
