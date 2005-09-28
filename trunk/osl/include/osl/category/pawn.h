@@ -50,8 +50,9 @@ namespace osl
 	if (! head.canPromote(player))
 	  return false;
 	if (move.isDrop())
-	  return (! env.state->hasEffectBy(alt(player), head))
-	    || env.state->hasEffectBy(player, head);
+	  return env.state->getPieceOnBoard(head).isEmpty()
+	    && ((! env.state->hasEffectBy(alt(player), head))
+		|| env.state->hasEffectBy(player, head));
 	return true;		// move
       }
     };
@@ -390,12 +391,52 @@ namespace osl
 	if (env.state->hasEffectByPtype<SILVER>(player, to)
 	    && env.state->hasEffectByPtype<PAWN>(alt(player), to))
 	  return true;
-	if (! env.state->hasPieceOnStand(player, PAWN))
+	int pawns = env.state->countPiecesOnStand(player, PAWN);
+	if (move.isDrop())
+	  --pawns;
+	if (pawns == 0)
 	  return false;
 	const Position head
 	  = Board_Table.nextPosition(player, to ,U);
+	if (! env.state->getPieceAt(head).isOnBoardByOwner(alt(player)))
+	  return false;
+	if (head.canPromote(player) && env.state->hasEffectBy(player, head))
+	  return true;
+	const Position head2
+	  = Board_Table.nextPosition(player, head ,U);
+	if (! env.state->getPieceAt(head2).isOnBoardByOwner(alt(player)))
+	  return false;
 	// Drop の時は、飛車と香車は外して数えたいかも
-	return env.state->hasEffectBy(player, head);
+	return ! env.state->hasEffectBy(alt(player), head)
+	  || env.state->hasEffectBy(player, head);
+      }
+    };
+    /**
+     * 底歩
+     */
+    struct AnchorPawn : public FixedProbabilityCategory
+    {
+      static FixedValueTable probTable;
+      static const char *getName() { return "AnchorPawn"; }
+      static bool isInCategory(const CategoryEnv& env, Move move)
+      {
+	if (move.ptype() != PAWN) 
+	  return false;
+	if (! move.isDrop())
+	  return false;
+	const Player player = move.player();
+	const Position to = move.to();
+	if (! env.state->hasEffectByPtype<GOLD>(player, to))
+	  return false;
+	if ((player == BLACK && to.y() != 9)
+	    || (player == WHITE && to.y() != 1))
+	  return false;
+	if (env.state->hasEffectByPtype<ROOK>(alt(player), to))
+	  return true;
+	const Position head
+	  = Board_Table.nextPosition(player, to ,U);
+	return env.state->getPieceOnBoard(head).isOnBoardByOwner(player)
+	  && env.state->hasEffectByPtype<ROOK>(alt(player), head);
       }
     };
   } // namespace category
