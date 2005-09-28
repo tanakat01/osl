@@ -7,6 +7,7 @@
 #include "osl/effect_util/unblockableEffect.h"
 #include "osl/effect_util/sendOffPosition.h"
 #include "osl/effect_util/additionalEffect.h"
+#include "osl/effect_util/shadowEffect.h"
 #include "osl/effect_util/neighboring8Direct.h"
 #include "osl/move_generator/attackToPinned.h"
 #include "osl/neighboring8.h"
@@ -571,6 +572,8 @@ check(const NumEffectState& state, const Position8& sendoffs,
 	  ++offense;
 	if (defense >= offense)
 	  offense += AdditionalEffect::count2(state, to, P);
+	if (defense >= offense)
+	  offense += ShadowEffect::count2(state, to, P);
 	if (p->ptype() == KNIGHT)
 	{
 	  const Position front_position
