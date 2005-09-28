@@ -1,40 +1,16 @@
 #include "osl/effect_util/additionalEffect.h"
+#include "osl/effect_util/additionalOrShadow.h"
 #include "osl/effect_util/effectUtil.h"
-#include "osl/container/pieceVector.h"
 
 template <int count_max>
 int osl::effect_util::
 AdditionalEffect::count(const NumEffectState& state, Position target, 
 			Player attack)
 {
-  int result=0;
   PieceVector direct_pieces;
   EffectUtil::findEffect(attack, state, target, direct_pieces);
-  for (PieceVector::const_iterator p=direct_pieces.begin();
-       p!=direct_pieces.end(); ++p)
-  {
-    const Position from = p->position();
-    const Offset32 diff32 = Offset32(from, target);
-    const Offset step = Board_Table.getShortOffsetNotKnight(diff32);
-    if (step.zero())
-      continue;
-    // 利きが8方向の場合
-    Piece candidate=state.nextPiece(from, step);
-    for (; candidate.isPiece() && (candidate.owner() == attack); 
-	 candidate=state.nextPiece(candidate.position(), step))
-    {
-
-      const Offset32 diff_reverse = Offset32(target,candidate.position());
-      const EffectContent effect 
-	= Ptype_Table.getEffect(candidate.ptypeO(), diff_reverse);
-      if (! effect.hasEffect())
-	break;
-      ++result;
-      if (result >= count_max)
-	return result;
-    }
-  }
-  return result;
+  return AdditionalOrShadow::count<count_max>
+    (direct_pieces, state, target, attack);
 }
 
 bool osl::effect_util::

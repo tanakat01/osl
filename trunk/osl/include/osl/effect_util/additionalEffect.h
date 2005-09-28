@@ -1,5 +1,5 @@
-#ifndef _ADDITIONAL_EFFECT_H
-#define _ADDITIONAL_EFFECT_H
+#ifndef OSL_ADDITIONAL_EFFECT_H
+#define OSL_ADDITIONAL_EFFECT_H
 #include "osl/state/numEffectState.h"
 namespace osl
 {
@@ -25,13 +25,13 @@ namespace osl
     public:
       /**
        * target に attack の追加利きが一つでもあるか．
-       * 相手の追加利きが先にある場合は対象としない．
+       * 相手の影利きが先にある場合は対象としない．
        */
       static bool hasEffect(const NumEffectState&, Position target, 
 			    Player attack);
       /**
        * target に attack の追加利きを二つまで数える.
-       * 相手の追加利きの駒以降は対象としない．
+       * 相手の影利きの駒以降は対象としない．
        */
       static int count2(const NumEffectState&, Position target, 
 			      Player attack);
@@ -54,7 +54,7 @@ namespace osl
   using effect_util::AdditionalEffect;
 } // namespace osl
 
-#endif /* _INDIRECTEFFECT_H */
+#endif /* OSL_ADDITIONAL_EFFECT_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
