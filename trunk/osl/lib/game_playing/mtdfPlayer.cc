@@ -33,7 +33,8 @@ PlainMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
   typedef MTDF<PieceEval,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
 
-  setUpTable(gs, 0);
+  const int consumed = setUpTable(gs, 0);
+  seconds = std::max(1, seconds-consumed);
   mtdf_t searcher(gs.state(), *checkmate_ptr, *table_ptr, *recorder_ptr);  
   return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
 }
@@ -73,7 +74,8 @@ ProgressMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int second
   typedef MTDF<eval::ProgressEval,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
 
-  setUpTable(gs, 0);
+  const int consumed = setUpTable(gs, 0);
+  seconds = std::max(1, seconds-consumed);
   mtdf_t searcher(gs.state(), *checkmate_ptr, *table_ptr, *recorder_ptr);
   return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
 }
@@ -114,7 +116,8 @@ EachPlayerProgressMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, 
   typedef MTDF<eval::EachPlayerAttackDefense,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
 
-  setUpTable(gs, 0);
+  const int consumed = setUpTable(gs, 0);
+  seconds = std::max(1, seconds-consumed);
   mtdf_t searcher(gs.state(), *checkmate_ptr, *table_ptr, *recorder_ptr);
   return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
 }
