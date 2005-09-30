@@ -14,6 +14,8 @@
 #include "osl/checkmate/checkmateSearcher.h"
 #include "osl/progress/effect5x3.h"
 #include "osl/container/moveStack.h"
+#include "osl/misc/realTime.h"
+#include <cmath>
 #include <ctime>
 #include <iostream>
 
@@ -116,9 +118,10 @@ SearchPlayer::resetRecorder(search::SearchRecorder *new_recorder)
   recorder_ptr.reset(new_recorder);
 }
 
-void osl::game_playing::
+int osl::game_playing::
 SearchPlayer::setUpTable(const GameState& gs, int draw)
 {
+  misc::RealTime timer(0);
   time_t t = time(0);
   if (table_ptr.get() && table_ptr->isVerbose())
     std::cerr << "setUpTable " << ctime(&t) << std::flush;
@@ -145,6 +148,7 @@ SearchPlayer::setUpTable(const GameState& gs, int draw)
     t = time(0);
     std::cerr << "setup done " << ctime(&t) << std::flush;
   }
+  return static_cast<int>(ceil(timer.getConsumedInDouble()));
 }
 
 void osl::game_playing::

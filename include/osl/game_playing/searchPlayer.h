@@ -86,7 +86,8 @@ namespace osl
     protected:
       template <class Searcher>
       ComputerPlayer* cloneIt(const Searcher&) const;
-      void setUpTable(const GameState&, int draw);
+      /** @return time consumed in seconds */
+      int setUpTable(const GameState&, int draw);
       template <class Searcher>
       const Move searchWithSecondsForThisMove(const GameState&, Searcher&, int);
       template <class Searcher>
