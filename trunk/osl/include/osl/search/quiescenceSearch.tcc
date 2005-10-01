@@ -423,7 +423,7 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
     {      
       const int result = ev.value() + base_t::threatmatePenalty(P);
       assert(checkmate_move.isValid());
-      record->threatmate.setThreatmate(checkmate_move);
+      record->threatmate.setThreatmate(P, checkmate_move);
       record->setStaticValue(QuiescenceRecord::EXACT, result,
 			     QSearchTraits::CheckmateSpecialDepth);
       return result;
@@ -449,7 +449,7 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
     const int result = ev.value() + base_t::threatmatePenalty(P);
     if (has_record)
     {
-      record->threatmate.setThreatmate(threatmate_move);
+      record->threatmate.setThreatmate(P, threatmate_move);
       record->setStaticValue(QuiescenceRecord::EXACT, result,
 			     QSearchTraits::CheckmateSpecialDepth);
     }
@@ -848,14 +848,14 @@ searchMain(QuiescenceRecord *record,
   // µÍ¤á¤íËÉ»ß
   const bool has_threatmate
     = has_record 
-      && record->threatmate.isThreatmate()
+      && record->threatmate.isThreatmate(P)
       && (! QSearchUtil<has_record>::
 	  isRecorded(record, QuiescenceFlags::BREAK_THREATMATE));
   if (has_threatmate)
   {
     moves.clear();
     QuiescenceGenerator<P>::breakThreatmate
-      (state.state(), record->threatmate.threatmateMove(), moves);
+      (state.state(), record->threatmate.threatmateMove(P), moves);
     recordGeneration<has_record>(record, QuiescenceFlags::BREAK_THREATMATE, 
 				 moves);
     if (examineMoves<P,has_record,false,KING_ESCAPE>
