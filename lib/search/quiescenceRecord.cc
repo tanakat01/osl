@@ -91,11 +91,15 @@ QuiescenceRecord::dump(std::ostream& os) const
   }
   os << "\n";
   os << "moves " << moves().size();
-  for (vector<Move>::const_iterator p=moves().begin(); p!=moves().end(); ++p)
+  size_t i=0;
+  for (vector<Move>::const_iterator p=moves().begin(); p!=moves().end(); ++p, ++i)
   {
     os << " " << record::csa::show(*p);
+    if (i % 8 == 0)
+      os << "\n";
   }
-  os << "\n";
+  if (i % 8)
+    os << "\n";
 }
 
 const char *osl::search::

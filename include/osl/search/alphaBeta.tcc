@@ -310,7 +310,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move, int limit)
     }
     // 詰めろを考える
     if ((! my_king_in_check)
-	&& (! (record->threatmate().isThreatmate())))
+	&& (! (record->threatmate().isThreatmate(P))))
     {
       Move threatmate_move;
       base_t::recorder.gotoCheckmateSearch(base_t::state(), checkmate_node);
@@ -321,7 +321,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move, int limit)
       if (threatmate)
       {
 	if (record)
-	  record->threatmate().setThreatmate(threatmate_move);
+	  record->threatmate().setThreatmate(P, threatmate_move);
 	if (base_t::table->isVerbose())
 	  std::cerr << "root threatmate " << threatmate_move << "\n";
       }

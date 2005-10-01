@@ -231,8 +231,8 @@ namespace osl
 	return true;
       }
 
-      const ThreatmateState& threatmate() const { return qrecord.threatmate; }
-      ThreatmateState& threatmate() { return qrecord.threatmate; }
+      const DualThreatmateState& threatmate() const { return qrecord.threatmate; }
+      DualThreatmateState& threatmate() { return qrecord.threatmate; }
 
       void dump(std::ostream&) const;
 

@@ -3,7 +3,7 @@
 #ifndef _QUIESCENCERECORD_H
 #define _QUIESCENCERECORD_H
 
-#include "osl/search/threatmateState.h"
+#include "osl/search/dualThreatmateState.h"
 #include "osl/checkmate/oracleAges.h"
 #include "osl/effect_util/sendOffPosition.h"
 #include "osl/ptype.h"
@@ -119,7 +119,7 @@ namespace osl
       mutable bool sendoffs_initialized;
       bool visited;
     public:
-      ThreatmateState threatmate;
+      DualThreatmateState threatmate;
       /**  oracle を試した数 */
       AttackOracleAges attack_oracle, threatmate_oracle;
       
