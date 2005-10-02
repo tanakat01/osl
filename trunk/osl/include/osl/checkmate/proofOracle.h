@@ -74,6 +74,22 @@ namespace osl
 	    return ProofOracleAttack<Attacker>(p->record);
 	  }
 	}
+	if (defense.isDrop())
+	{
+	  const Position to = defense.to();
+	  for (CheckMoveList::const_iterator p=moves.begin();
+	       p!=moves.end(); ++p)
+	  {
+	    // TODO: »÷¤¿¶ð¤«¤é..
+	    if (p->move.isDrop() && p->move.to() == to)
+	    {
+	      check_assert(p->record || (guide->dump(), 0));
+	      check_assert(p->record->proofDisproof().isCheckmateSuccess()
+			   || (guide->dump(), 0));
+	      return ProofOracleAttack<Attacker>(p->record);
+	    }
+	  }
+	}
 	return ProofOracleAttack<Attacker>(0);
       }
       bool isValid() const { return guide; }
