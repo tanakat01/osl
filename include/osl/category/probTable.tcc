@@ -9,6 +9,7 @@
 #include <string>
 #include <algorithm>
 #include <iostream>
+#include <stdexcept>
 #include <cstdio>
 
 template <int IndexMax>
@@ -105,6 +106,8 @@ error:
   {
     std::cerr << "read failure in PieceValueTable::init"
 	      << "\n" << filename << "\n";
+    throw std::runtime_error(std::string(filename)
+			     + " read failure in PieceValueTable::init");
   }
 close:
   if (fp)
