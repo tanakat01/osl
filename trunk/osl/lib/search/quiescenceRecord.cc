@@ -37,7 +37,7 @@ namespace osl
 	  result[QuiescenceFlags::GOLDSILVER_ATTACK] = "GOLDSILVER_ATTACK";
 	  result[QuiescenceFlags::ADVANCE_BISHOP] = "ADVANCE_BISHOP";
 	  result[QuiescenceFlags::KING8_ATTACK] = "KING8_ATTACK";
-	  result[QuiescenceFlags::ESCAPE_FROM_LAST_MOVE] = "ESCAPE_FROM_LAST_MOVE";
+	  result[QuiescenceFlags::ESCAPE_FROM_LAST_MOVE] = "ESCAPE!";
 	  result[QuiescenceFlags::PINNED_ATTACK] = "PINNED_ATTACK";
 	  result[QuiescenceFlags::UTILIZE_PROMOTED] = "UTILIZE_PROMOTED";
 	  result[QuiescenceFlags::BREAK_THREATMATE] = "BREAK_THREATMATE";
@@ -63,6 +63,8 @@ QuiescenceRecord::dump(std::ostream& os) const
   os << "\n";
   os << "best move " <<  record::csa::show(best_move) << "\n";
   os << "threatmate " <<  threatmate << "\n";
+  os << "oracle a " << attack_oracle.proof 
+     << " t " << threatmate_oracle.proof << "\n";
   os << "flags: ";
   const name_map_t& names = make_names();
   {
