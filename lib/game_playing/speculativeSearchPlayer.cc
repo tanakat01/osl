@@ -127,11 +127,12 @@ struct osl::game_playing::SpeculativeSearchPlayer::SpeculativeThread
 };
 
 osl::game_playing::SpeculativeSearchPlayer::
-SpeculativeSearchPlayer(Player my_turn, SearchPlayer *player)
+SpeculativeSearchPlayer(Player my_turn, SearchPlayer *player, int threads)
   : main_player(player), 
     speculative_thread0(new SpeculativeThread()),
     speculative_thread1(new SpeculativeThread()),
-    my_turn(my_turn)
+    my_turn(my_turn),
+    max_threads(threads)
 {
 }
 osl::game_playing::
@@ -159,9 +160,9 @@ pushMove(Move m)
       previous_state->pushMove(m);
       MoveVector moves;
       main_player->pickUpBestMoves(*previous_state, moves);
-      if (moves.size() > 0)
+      if (moves.size() > 0 && max_threads > 0)
 	speculative_thread0->run(moves[0], *previous_state, *main_player);
-      if (moves.size() > 1)
+      if (moves.size() > 1 && max_threads > 1)
 	speculative_thread1->run(moves[1], *previous_state, *main_player);
       previous_state.reset();
     }
