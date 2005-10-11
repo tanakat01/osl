@@ -149,6 +149,8 @@ namespace osl
 	    continue;
 
 	  const Position rook = rook_piece.position();
+	  if (rook == to)
+	    continue;
 	  const Offset o = Board_Table.getShortOffset(Offset32(rook, to));
 	  const Position center = to + o;
 	  if (center + o != rook) // o.zero() の場合もfalse
