@@ -47,7 +47,8 @@ computeBestMoveIteratively(int limit, const int step,
 {
   int last_iteration_consumed = 0;
   int last_time_left = timer.getTimeLeftApprox();
-  if (! timer.isNegative())
+  const bool use_timer = ! timer.isNegative();
+  if (use_timer)
   {
     this->timer = timer;
     base_t::setTimeOut(timer.getTimeLeftInSeconds());
@@ -80,7 +81,7 @@ computeBestMoveIteratively(int limit, const int step,
       limit_iterative += step;
       last_best_move = search_move.getMove();
       bool time_over = false;
-      if (! timer.isNegative())
+      if (use_timer)
       {
 	const int current_time_left = timer.getTimeLeftApprox();
 	last_iteration_consumed = (last_time_left - current_time_left);
@@ -134,7 +135,7 @@ computeBestMoveIteratively(int limit, const int step,
     std::cerr << "unkown exception\n";
   }
 finish:
-  if (! timer.isNegative())
+  if (use_timer)
     base_t::resetTimeOut();
   if (base_t::table->isVerbose())
     std::cerr << "selected " << record::csa::show(last_best_move) << "\n";

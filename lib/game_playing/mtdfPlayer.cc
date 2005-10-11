@@ -34,7 +34,8 @@ PlainMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
 
   const int consumed = setUpTable(gs, 0);
-  seconds = std::max(1, seconds-consumed);
+  if (seconds > 0)
+    seconds = std::max(1, seconds-consumed);
   mtdf_t searcher(gs.state(), *checkmate_ptr, *table_ptr, *recorder_ptr);  
   return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
 }
@@ -75,7 +76,8 @@ ProgressMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int second
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
 
   const int consumed = setUpTable(gs, 0);
-  seconds = std::max(1, seconds-consumed);
+  if (seconds > 0)
+    seconds = std::max(1, seconds-consumed);
   mtdf_t searcher(gs.state(), *checkmate_ptr, *table_ptr, *recorder_ptr);
   return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
 }
@@ -117,7 +119,8 @@ EachPlayerProgressMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, 
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
 
   const int consumed = setUpTable(gs, 0);
-  seconds = std::max(1, seconds-consumed);
+  if (seconds > 0)
+    seconds = std::max(1, seconds-consumed);
   mtdf_t searcher(gs.state(), *checkmate_ptr, *table_ptr, *recorder_ptr);
   return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
 }

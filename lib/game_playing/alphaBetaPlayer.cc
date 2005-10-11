@@ -34,7 +34,8 @@ PlainAlphaBetaPlayer::searchWithSecondsForThisMove(const GameState& gs, int seco
     SimpleHashTable,CountRecorder,RealizationProbability> searcher_t;
 
   const int consumed = setUpTable(gs, 0);
-  seconds = std::max(1, seconds-consumed);
+  if (seconds > 0)
+    seconds = std::max(1, seconds-consumed);
   searcher_t searcher(gs.state(), *checkmate_ptr, table_ptr.get(), 
 		      *recorder_ptr);  
   return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
@@ -75,7 +76,8 @@ ProgressAlphaBetaPlayer::searchWithSecondsForThisMove(const GameState& gs, int s
     SimpleHashTable,CountRecorder,RealizationProbability> searcher_t;
 
   const int consumed = setUpTable(gs, 0);
-  seconds = std::max(1, seconds-consumed);
+  if (seconds > 0)
+    seconds = std::max(1, seconds-consumed);
   searcher_t searcher(gs.state(), *checkmate_ptr, table_ptr.get(), 
 		      *recorder_ptr);  
   return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
@@ -118,7 +120,8 @@ EachPlayerProgressAlphaBetaPlayer::searchWithSecondsForThisMove(const GameState&
     SimpleHashTable,CountRecorder,RealizationProbability> searcher_t;
 
   const int consumed = setUpTable(gs, 0);
-  seconds = std::max(1, seconds-consumed);
+  if (seconds > 0)
+    seconds = std::max(1, seconds-consumed);
   searcher_t searcher(gs.state(), *checkmate_ptr, table_ptr.get(), 
 		      *recorder_ptr);  
   return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
