@@ -84,7 +84,8 @@ template <class Eval,typename MoveGenerator, typename Table, typename Recorder, 
 const osl::Move osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 computeBestMove(int limit, const RealTime& timer)
 {
-  if (! timer.isNegative())
+  const bool use_timer = ! timer.isNegative();
+  if (use_timer)
   {
     this->timer = timer;
     memory_tester.setTimeOut(timer.getTimeLeftInSeconds());
@@ -98,7 +99,7 @@ computeBestMove(int limit, const RealTime& timer)
     best_move = computeBestMoveOfPlayer<BLACK>(limit);
   else
     best_move = computeBestMoveOfPlayer<WHITE>(limit);
-  if (! timer.isNegative())
+  if (use_timer)
     memory_tester.resetTimeOut();
   return best_move;
 }

@@ -25,12 +25,14 @@ struct osl::game_playing::SpeculativeSearchPlayer::SpeculativeThread
   volatile bool thread_finished;
   Move predicted_move;
   Move next_move;
+  bool verbose;
   // これらはoperator()から書き込む
   Move *next_move_for_thread;
   volatile bool *thread_finished_for_thread;
 
   SpeculativeThread() : player(), parent_is_verbose(false),
 			thread_finished(true),
+			verbose(false),
 			next_move_for_thread(&next_move),
 			thread_finished_for_thread(&thread_finished)
   {
@@ -45,7 +47,7 @@ struct osl::game_playing::SpeculativeSearchPlayer::SpeculativeThread
     *thread_finished_for_thread = false;
     state->pushMove(predicted_move);
     player->pushMove(predicted_move);
-    player->setVerbose(false);
+    player->setVerbose(verbose);
     *next_move_for_thread = Move::INVALID();
     *next_move_for_thread = player->selectBestMove(*state, -1, -1); // infinity
     *thread_finished_for_thread = true;
@@ -58,13 +60,14 @@ struct osl::game_playing::SpeculativeSearchPlayer::SpeculativeThread
       player->recorder().reportCount(std::cerr);
   }
   void run(Move prediction, const GameState& main_state,
-	   const SearchPlayer& main_player)
+	   const SearchPlayer& main_player, bool verbose)
   {
     player.reset(dynamic_cast<SearchPlayer*>(main_player.clone()));
     parent_is_verbose = player->getConfig().verbose;
     assert(! thread.get());
     predicted_move = prediction;
     state = main_state.clone();
+    this->verbose = verbose;
     try
     {
       thread.reset(new boost::thread(*this));
@@ -160,10 +163,14 @@ pushMove(Move m)
       previous_state->pushMove(m);
       MoveVector moves;
       main_player->pickUpBestMoves(*previous_state, moves);
-      if (moves.size() > 0 && max_threads > 0)
-	speculative_thread0->run(moves[0], *previous_state, *main_player);
-      if (moves.size() > 1 && max_threads > 1)
-	speculative_thread1->run(moves[1], *previous_state, *main_player);
+      const bool run_thread0 = moves.size() > 0 && max_threads > 0;
+      const bool run_thread1 = moves.size() > 1 && max_threads > 1;
+      if (run_thread0)
+	speculative_thread0->run(moves[0], *previous_state, *main_player,
+				 (! run_thread1));
+      if (run_thread1)
+	speculative_thread1->run(moves[1], *previous_state, *main_player,
+				 false);
       previous_state.reset();
     }
   }
