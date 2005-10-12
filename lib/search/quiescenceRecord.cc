@@ -97,10 +97,10 @@ QuiescenceRecord::dump(std::ostream& os) const
   for (vector<Move>::const_iterator p=moves().begin(); p!=moves().end(); ++p, ++i)
   {
     os << " " << record::csa::show(*p);
-    if (i % 8 == 0)
+    if (i % 8 == 7)
       os << "\n";
   }
-  if (i % 8)
+  if (i % 8 != 7)
     os << "\n";
 }
 
