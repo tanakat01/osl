@@ -27,8 +27,9 @@ osl::HashKey osl::HashKey::
 calcHash(const SimpleState& state)
 {
   HashKey v;
-  for(int num=0;num<40;num++){
+  for(int num=0;num<Piece::SIZE;num++){
     Piece p=state.getPieceOf(num);
+    if(p.isEmpty()) continue;
     Hash_Gen_Table.addHashKey(v,p.position(),p.ptypeO());
   }
   v.setPlayer(state.getTurn());

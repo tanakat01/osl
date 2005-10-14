@@ -200,7 +200,7 @@ struct CheckOnBoard{
   void operator()(Position to){
     CPPUNIT_ASSERT(state.isConsistent());
     int count=0;
-    for(int num=0;num<40;num++)
+    for(int num=0;num<Piece::SIZE;num++)
       if(state.isOnBoard(num)) count++;
     ret=count;
   }

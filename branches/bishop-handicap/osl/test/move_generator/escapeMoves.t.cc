@@ -367,7 +367,7 @@ static void testMoveFile(const std::string& fileName){
       allMoves.unique();
       CPPUNIT_ASSERT_EQUAL(origSize,allMoves.size());
     }
-    for (int num=0;num<40;num++){
+    for (int num=0;num<Piece::SIZE;num++){
       Piece p=neState.getPieceOf(num);
       if (p.isOnBoard() && p.owner()==neState.getTurn()){
 	Position pos=p.position();

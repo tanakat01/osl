@@ -7,6 +7,7 @@ EachPlayerPieceEval::setValues(const SimpleState& state, PieceValues& out)
 {
   for (int i=0; i<Piece::SIZE; i++) {
     const Piece target = state.getPieceOf(i);
+    if(target.isEmpty()) continue;
     out[i] = Ptype_Eval_Table.value(target.ptypeO());
   }
 }
@@ -29,6 +30,7 @@ EachPlayerPieceEval::EachPlayerPieceEval(const SimpleState& state)
     else{
       assert(state.isOnBoard(num));
       const Piece p=state.getPieceOf(num);
+      if(p.isEmpty()) continue;
       if (p.owner() == BLACK)
 	black+=Ptype_Eval_Table.value(p.ptypeO());
       else

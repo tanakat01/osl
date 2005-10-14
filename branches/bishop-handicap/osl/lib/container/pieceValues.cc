@@ -44,6 +44,7 @@ PieceValues::showValues(std::ostream& os, const SimpleState& state) const
   for (int i=0; i<Piece::SIZE; ++i)
   {
     const Piece piece = state.getPieceOf(i);
+    if(piece.isEmpty()) continue;
     if ((piece.owner() == BLACK)
 	&& (piece.position().isPieceStand()))
       os << piece.ptype() << " " << (*this)[piece.number()] << " ";
@@ -53,6 +54,7 @@ PieceValues::showValues(std::ostream& os, const SimpleState& state) const
   for (int i=0; i<Piece::SIZE; ++i)
   {
     const Piece piece = state.getPieceOf(i);
+    if(piece.isEmpty()) continue;
     if ((piece.owner() == WHITE)
 	&& (piece.position().isPieceStand()))
       os << piece.ptype() << " " << (*this)[piece.number()] << " ";

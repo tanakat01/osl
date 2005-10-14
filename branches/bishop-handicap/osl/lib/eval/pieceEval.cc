@@ -40,6 +40,7 @@ osl::PieceEval::PieceEval(const SimpleState& state)
     else{
       assert(state.isOnBoard(num));
       Piece p=state.getPieceOf(num);
+      if(p.isEmpty()) continue;
       ret+=Ptype_Eval_Table.value(p.ptypeO());
     }
   }

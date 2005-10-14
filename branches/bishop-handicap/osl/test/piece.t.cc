@@ -112,7 +112,7 @@ void PieceTest::testPromote(){
 void PieceTest::testPieceMask(){
   PieceMask pm;
   // std::cerr << pm << std::endl;
-  for(int i=0;i<40;i++)
+  for(int i=0;i<Piece::SIZE;i++)
     pm.set(i);
   for(int i=5;i<30;i++)
     pm.reset(i);
@@ -127,7 +127,7 @@ void PieceTest::testPieceMask(){
     CPPUNIT_ASSERT(pm.test(i));
   for(int i=5;i<30;i++)
     CPPUNIT_ASSERT(!pm.test(i));
-  for(int i=30;i<40;i++)
+  for(int i=30;i<Piece::SIZE;i++)
     CPPUNIT_ASSERT(pm.test(i));
 }
 // ;;; Local Variables:

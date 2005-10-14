@@ -120,7 +120,7 @@ bool osl::hash::HashState<State>::isConsistent(bool showError) const
     return false;
   }
   PieceStand blackStand;
-  for (int num=0;num<40;num++)
+  for (int num=0;num<Piece::SIZE;num++)
   {
     if (State::standMask(BLACK).test(num))
       blackStand.add(Piece_Table.getPtypeOf(num));

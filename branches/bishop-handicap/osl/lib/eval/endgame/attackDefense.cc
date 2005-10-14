@@ -13,7 +13,8 @@ AttackDefense::setValues(const SimpleState& state, PieceValues& values)
   
   for (int i=0; i<Piece::SIZE; i++) {
     const Piece target = state.getPieceOf(i);
-    values[i] = valueOf(king_black, king_white, target);
+    if(!target.isEmpty()) 
+      values[i] = valueOf(king_black, king_white, target);
   }
 }
 
@@ -25,7 +26,8 @@ AttackDefense::AttackDefense(const SimpleState& state)
   const Piece king_white = state.getKingPiece(WHITE);
   for (int i=0; i<Piece::SIZE; i++) {
     const Piece target = state.getPieceOf(i);
-    addValue(king_black, king_white, target);
+    if(!target.isEmpty()) 
+      addValue(king_black, king_white, target);
   }
 }
 
@@ -47,6 +49,7 @@ AttackDefense::updateKingMove(const SimpleState& state,
 
   for (int i=0; i<Piece::SIZE; i++) {
     const Piece target = state.getPieceOf(i);
+    if(target.isEmpty()) continue;
     if (target == old_king)
       addValue(king_black, king_white, new_king);
     else
@@ -72,6 +75,7 @@ AttackDefense::updateKingMove(const SimpleState& state,
 
   for (int i=0; i<Piece::SIZE; i++) {
     const Piece target = state.getPieceOf(i);
+    if(target.isEmpty()) continue;
     if (target == old_king)
       addValue(king_black, king_white, new_king);
     else if (target == captured)
