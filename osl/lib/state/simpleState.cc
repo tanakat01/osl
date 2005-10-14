@@ -183,7 +183,7 @@ osl::SimpleState::~SimpleState() {}
 
 void osl::SimpleState::setPiece(Player player,Position pos,Ptype ptype) {
   int num;
-  for (num=0;num<40;num++) {
+  for (num=0;num<Piece::SIZE;num++) {
     if (!used_mask.test(num) && Piece_Table.getPtypeOf(num)==unpromote(ptype)
 	&& (ptype!=KING || 
 	    num==PtypeTraits<KING>::indexMin+playerToIndex(player))) {
@@ -205,7 +205,7 @@ void osl::SimpleState::setPiece(Player player,Position pos,Ptype ptype) {
 }
 
 void osl::SimpleState::setPieceAll(Player player) {
-  for (int num=0;num<40;num++) {
+  for (int num=0;num<Piece::SIZE;num++) {
     if (!used_mask.test(num)) {
       used_mask.set(num);
       stand_mask[playerToIndex(player)].set(num);
@@ -280,6 +280,8 @@ bool osl::SimpleState::isConsistent(bool show_error) const
     else
     {
       Piece p0=getPieceOf(num0);
+      // 駒落ちの時にはemptyもOK
+      if(p0.isEmpty()) continue;
       Ptype ptype=p0.ptype();
       if (p0.number()!=num0) {
 	if (show_error) 
@@ -549,7 +551,7 @@ void osl::SimpleState::doCaptureMove(Position from, Position to, Piece target,in
 const osl::SimpleState 
 osl::SimpleState::emulateCapture(Piece from, Player new_owner) const {
   osl::SimpleState newState;
-  for(int i=0;i<40;i++){
+  for(int i=0;i<Piece::SIZE;i++){
     Piece p=getPieceOf(i);
     if(p==from){
       newState.setPiece(new_owner,Position::STAND(),unpromote(p.ptype()));
@@ -570,7 +572,7 @@ osl::SimpleState::emulateHandPiece(Player from, Player to, Ptype ptype) const {
   assert(from==alt(to));
   osl::SimpleState newState;
   bool done=false;
-  for(int i=0;i<40;i++){
+  for(int i=0;i<Piece::SIZE;i++){
     Piece p=getPieceOf(i);
     if(!done &&
        p.owner()==from &&

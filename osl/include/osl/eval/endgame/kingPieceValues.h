@@ -35,6 +35,7 @@ KingPieceValues<Eval>::setValues(const SimpleState& state, PieceValues& values)
   
   for (int i=0; i<Piece::SIZE; i++) {
     const Piece target = state.getPieceOf(i);
+    if(target.isEmpty()) continue;
     values[i] = (Eval::valueOf(king_black, target) 
 		 + Eval::valueOf(king_white, target));
   }

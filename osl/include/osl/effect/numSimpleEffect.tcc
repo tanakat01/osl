@@ -108,7 +108,7 @@ void osl::effect::
 NumSimpleEffectTable<State>::init(const State& state)
 {
   std::fill(effects.begin(), effects.end(),NumBitmapEffect());
-  for(int num=0;num<40;num++){
+  for(int num=0;num<Piece::SIZE;num++){
     if (state.isOnBoard(num)){
       Piece p=state.getPieceOf(num);
       doEffect<NumBitmapEffect::Add>(state,p);
@@ -169,7 +169,7 @@ NumSimpleEffect<State>::NumSimpleEffect(const SimpleState& st)
 {
   onBoardMask[0].resetAll();
   onBoardMask[1].resetAll();
-  for(int num=0;num<40;num++){
+  for(int num=0;num<Piece::SIZE;num++){
     Piece p=State::getPieceOf(num);
     if (p.isOnBoard()){
       getOnBoardMask(p.owner()).set(num);

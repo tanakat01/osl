@@ -688,7 +688,7 @@ static bool mayNotGeneratedMove(NumEffectState& state,Move move){
 	return true;
       }
     }
-    for(int num=0;num<40;num++){
+    for(int num=0;num<Piece::SIZE;num++){
       Piece p=state.getPieceOf(num);
       if(p.ptype()==KING) continue;
       if(p.isOnBoardByOwner(pl) &&
@@ -752,7 +752,7 @@ static bool isAddEffect8Move(NumEffectState& state,Move move){
 	effect_util::AdditionalEffect::count2(state,pos,pl))){
       return true;
     }
-    for(int num=0;num<40;num++){
+    for(int num=0;num<Piece::SIZE;num++){
       Piece p=state.getPieceOf(num);
       if(p.ptype()==KING) continue;
       if(p.isOnBoardByOwner(pl) &&
@@ -843,7 +843,7 @@ static bool isAddEffect8Drop(NumEffectState& state,Move move){
     if(!pos.isOnBoard()) continue;
     if(effect_util::AdditionalEffect::count2(savedState,pos,pl)<
        effect_util::AdditionalEffect::count2(state,pos,pl)) return true;
-    for(int num=0;num<40;num++){
+    for(int num=0;num<Piece::SIZE;num++){
       Piece p=state.getPieceOf(num);
       if(p.ptype()==KING) continue;
       if(p.isOnBoardByOwner(pl) &&

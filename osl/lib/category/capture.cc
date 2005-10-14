@@ -29,6 +29,7 @@ generate(const CategoryEnv& env, MoveVector& out)
        i < PtypeTraits<PTYPE>::indexLimit; i++)
   {
     const Piece target = env.state->getPieceOf(i);
+    if(target.isEmpty()) continue;
     if (target.owner() == alt(env.state->getTurn()))
     {
       move_generator::GenerateCapture::generate

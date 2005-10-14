@@ -16,6 +16,7 @@ EachPlayerProgressEval::setValues(const SimpleState& state,
   additional_eval_t::setValues(state, out);
   for (int i=0; i<Piece::SIZE; ++i)
   {
+    if(state.getPieceOf(i).isEmpty()) continue;
     const Player owner = state.getPieceOf(i).owner();
     const Progress16 progress
       = (owner == BLACK) ? black_progress16 : white_progress16;

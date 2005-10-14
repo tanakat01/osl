@@ -17,6 +17,7 @@ EachPlayerAttackDefense::setValues(const SimpleState& state, PieceValues& values
   
   for (int i=0; i<Piece::SIZE; i++) {
     const Piece target = state.getPieceOf(i);
+    if(target.isEmpty()) continue;
     values[i] += valueOf(kings, dangers, target);
   }
 }
@@ -32,6 +33,7 @@ EachPlayerAttackDefense::EachPlayerAttackDefense(const NumEffectState& state)
 
   for (int i=0; i<Piece::SIZE; i++) {
     const Piece target = state.getPieceOf(i);
+    if(target.isEmpty()) continue;
     const int value = valueOf(kings, dangers, target);
     main_value += value;
   }
@@ -51,6 +53,7 @@ EachPlayerAttackDefense::updateAll(const SimpleState& state,
   assert(ptype != KING);
   for (int i=0; i<Piece::SIZE; i++) {
     const Piece target = state.getPieceOf(i);
+    if(target.isEmpty()) continue;
     addValue(kings, dangers, target);
   }
   const Player player = state.getTurn();
@@ -87,6 +90,7 @@ EachPlayerAttackDefense::updateAll(const SimpleState& state,
 
   for (int i=0; i<Piece::SIZE; i++) {
     const Piece target = state.getPieceOf(i);
+    if(target.isEmpty()) continue;
     addValue(kings, dangers, target);
   }
   main_value -= valueOf(kings, dangers, old_piece); // 足しすぎた
@@ -115,6 +119,7 @@ EachPlayerAttackDefense::updateAll(const SimpleState& state,
 
   for (int i=0; i<Piece::SIZE; i++) {
     const Piece target = state.getPieceOf(i);
+    if(target.isEmpty()) continue;
     if (target == old_piece)
       addValue(kings, dangers, new_piece);
     else if (target == captured)
