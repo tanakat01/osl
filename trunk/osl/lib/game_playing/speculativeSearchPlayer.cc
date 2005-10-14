@@ -236,7 +236,8 @@ selectBestMove(const GameState& state, int seconds, int byoyomi)
   {
     time_t start_time = time(0);
     time_t stop_time = start_time
-      + match->player->secondsForThisMove(state, seconds, byoyomi);
+      + std::max(1,
+		 match->player->secondsForThisMove(state, seconds, byoyomi)-1);
 #ifdef DEBUG_SPECULATIVE_EXECUTION
     std::cerr << "match " << ctime(&start_time);
     std::cerr << "wait for " << ctime(&stop_time);
