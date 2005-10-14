@@ -590,15 +590,7 @@ register_table:
 move_generation_failure:
   // 手を生成できなかった
   // limit が 200 未満だった場合と，以上だったが move generator が limit 以下の手を生成できなかった場合ここに来る
-  if (record->threatmate().maybeThreatmate(P))
-  {
-    // 詰めろがかかっているのに手生成失敗 -> 詰めろかなあ
-    max_val = FixedEval::threatmatePenalty(P) + eval.value();
-  }
-  else
-  {
-    max_val = quiescenceValue<P,Policy>(policy);
-  }
+  max_val = quiescenceValue<P,Policy>(policy);
   if (record_memorize)
   {
     // TODO: 取り合いの指手も登録しておくと次のiterationで得?
