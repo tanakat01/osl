@@ -41,6 +41,7 @@ namespace osl
 	  result[QuiescenceFlags::PINNED_ATTACK] = "PINNED_ATTACK";
 	  result[QuiescenceFlags::UTILIZE_PROMOTED] = "UTILIZE_PROMOTED";
 	  result[QuiescenceFlags::BREAK_THREATMATE] = "BREAK_THREATMATE";
+	  result[QuiescenceFlags::KING_WALK] = "KING_WALK";
 	}
 	return result;
       }

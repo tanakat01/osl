@@ -698,7 +698,7 @@ attackKing8(const NumEffectState& state, MoveVector& moves)
     } 
     if (Ptype_Table.getMoveMask(p->ptype()) == PtypeTraits<GOLD>::moveMask)
     {
-      const int y = p->to().y();
+      const int y = to.y();
       if (((P == BLACK) && (y == 1))
 	  || ((P == WHITE) && (y == 9)))
 	continue;		// 1段目の金類
@@ -849,12 +849,13 @@ breakThreatmate(const NumEffectState& state,
   MoveVector all_moves;
   move_action::Store store(all_moves);
   assert(threatmate.isNormal());
-  const Position to = threatmate.to();
+  const Position target = threatmate.to();
   
   move_generator::GenerateAddEffect<false>::generate<NumEffectState>
-    (P, state, to, store);
+    (P, state, target, store);
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
   {
+    const Position to = p->to();
     const int me = state.countEffect(P, to) + (p->isDrop() ? 1 : 0);
     const int op = state.countEffect(alt(P), to);
     if ((me >= 2) || (op == 0))
