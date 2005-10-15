@@ -25,6 +25,7 @@ class QuiescenceGeneratorTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testAttackGoldWithPawn);
   CPPUNIT_TEST(testAddLance);
   CPPUNIT_TEST(testUtilizePromoted);
+  CPPUNIT_TEST(testBreakThreatmate);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testPromote();
@@ -41,6 +42,7 @@ public:
   void testAttackGoldWithPawn();
   void testAddLance();
   void testUtilizePromoted();
+  void testBreakThreatmate();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(QuiescenceGeneratorTest);
@@ -711,6 +713,29 @@ void QuiescenceGeneratorTest::testEscapeByMoveOnly()
       = QuiescenceGenerator<WHITE>::escapeByMoveOnly(state, target, moves);
     // 横に二歩逃げられる
     CPPUNIT_ASSERT(has_safe_move);
+  }
+}
+
+void QuiescenceGeneratorTest::testBreakThreatmate()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-HI *  *  *  * -GI-OU-KY\n"
+			   "P2 *  *  *  * +FU *  *  *  * \n"
+			   "P3 *  *  *  * -KI *  * +KI * \n"
+			   "P4 * -FU-FU * -GI * +KE+UM * \n"
+			   "P5-FU *  * +FU-FU-KE * -FU-FU\n"
+			   "P6 *  * +FU *  *  *  *  *  * \n"
+			   "P7+FU+FU+KI * -TO *  *  *  * \n"
+			   "P8 * +OU+KI *  *  * +FU * +HI\n"
+			   "P9+KY+KE *  * -UM *  *  *  * \n"
+			   "P+00KE\n"
+			   "P-00GI00GI00KY00FU00FU00FU00FU00FU\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    const Move m33ke(Position(3,3), KNIGHT, BLACK);
+    QuiescenceGenerator<WHITE>::breakThreatmate(state, m33ke, moves);
+    CPPUNIT_ASSERT(! moves.empty());
   }
 }
 
