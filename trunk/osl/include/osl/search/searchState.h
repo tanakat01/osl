@@ -68,6 +68,14 @@ namespace osl
        */
       virtual void setState(const NumEffectState& s, SimpleHashRecord **parent_record=0);
       void setHistory(const MoveStack& h);
+      bool hasLastRecord(unsigned int n=0) const
+      {
+	return record_stack.hasLastRecord(n);
+      }
+      SimpleHashRecord** lastRecord(unsigned int n=0) 
+      {
+	return record_stack.lastRecordPtr(n); 
+      }
 
       // killer move
       void setKillerMove(Move best_move)
