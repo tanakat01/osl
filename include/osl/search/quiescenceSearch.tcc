@@ -389,12 +389,19 @@ namespace osl
   {
     inline QuiescenceRecord *qallocate(SimpleHashTable& table,
 				       const HashKey& key,
-				       int minusDepthFromRoot)
+				       int minusDepthFromRoot,
+				       SimpleHashRecord **record_ptr)
     {
       assert(minusDepthFromRoot <= 0);
       SimpleHashRecord *record 
 	= table.allocate(key, minusDepthFromRoot);
-      return record ? &record->qrecord : 0;
+      assert(record_ptr);
+      if (record)
+      {
+	*record_ptr = record;
+	return &record->qrecord;
+      }
+      return 0;
     }
   }
 }
@@ -492,7 +499,8 @@ searchInternal(int alpha, int beta, eval_t ev, Move last_move,
     return base_t::winByFoul(P);
 
   QuiescenceRecord *record
-    = qallocate(table, state.currentHash(), depth()-QSearchTraits::MaxDepth);
+    = qallocate(table, state.currentHash(), depth()-QSearchTraits::MaxDepth,
+		state.lastRecord());
   int result;
   if (record)
   {
@@ -715,7 +723,7 @@ searchMain(QuiescenceRecord *record,
     ? last_move.ptype() : PTYPE_EMPTY;
   const bool king_escape = (last_ptype == KING) && last_capture == PTYPE_EMPTY;
   if ((depth() + std::min(additional_depth,2) <= -2)
-      || (depth() <= 0 && additional_depth == 0) // TODO: これを外して対戦
+      || (depth() <= 0 && additional_depth == 0)
       || (! king_escape
 	  && ((depth() + additional_depth <= 0)
 	      || (depth() <= 0 && last_capture != PTYPE_EMPTY 
@@ -1016,20 +1024,27 @@ searchMain(QuiescenceRecord *record,
 	return cur_val;
     }
   }
-  if ((depthFromRoot() < QSearchPrivateTraits::AttackKing8DepthFromRoot)
-      || (last_move.isNormal() && last_move.ptype() == KING
-	  && last_move.capturePtype() != PTYPE_EMPTY)
-      || QSearchUtil<has_record>::moreMoves(record))
   {
-    if (! QSearchUtil<has_record>::isRecorded
-	(record, QuiescenceFlags::KING8_ATTACK))
+    const QuiescenceRecord *parent 
+      = (state.hasLastRecord(1) && *state.lastRecord(1)) 
+      ? &((*state.lastRecord(1))->qrecord) : 0;
+    if ((depthFromRoot() < QSearchPrivateTraits::AttackKing8DepthFromRoot)
+	|| (last_move.isNormal() && last_move.ptype() == KING
+	    && last_move.capturePtype() != PTYPE_EMPTY)
+	|| (parent && parent->threatmate.isThreatmate(alt(P))
+	    && depthFromRoot() < 2+QSearchPrivateTraits::AttackKing8DepthFromRoot)
+	|| QSearchUtil<has_record>::moreMoves(record))
     {
-      moves.clear();
-      QuiescenceGenerator<P>::attackKing8(state.state(), moves);
-      recordGeneration<has_record>(record, QuiescenceFlags::KING8_ATTACK, moves);
-      if (examineMoves<P,has_record,false,ATTACK>
-	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
-	return cur_val;
+      if (! QSearchUtil<has_record>::isRecorded
+	  (record, QuiescenceFlags::KING8_ATTACK))
+      {
+	moves.clear();
+	QuiescenceGenerator<P>::attackKing8(state.state(), moves);
+	recordGeneration<has_record>(record, QuiescenceFlags::KING8_ATTACK, moves);
+	if (examineMoves<P,has_record,false,ATTACK>
+	    (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
+	  return cur_val;
+      }
     }
   }
   if ((depthFromRoot() < QSearchPrivateTraits::AttackGoldSilverDepthFromRoot)
