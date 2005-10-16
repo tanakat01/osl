@@ -264,7 +264,8 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     record_if_unavailable.reset(new SimpleHashRecord());
     record = record_if_unavailable.get(); // memorize してはいけない
   }
-  const SimpleHashRecord *parent = record_stack.lastRecord(1);
+  assert(hasLastRecord(1));
+  const SimpleHashRecord *parent = lastRecord(1);
   SearchMove best_move_in_table;
   record->is_king_in_check = EffectUtil::isKingInCheck(P, state());
   // テーブルにある値を調べる

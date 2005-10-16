@@ -12,18 +12,18 @@ namespace osl
     class SimpleHashRecord;
     /**
      * SimpleHashRecord** のstack. 
-     * 先頭要素は常に0を指すポインタ
+     * 先頭要素はrootを意味する。
      */
     class RecordStack
     {
       static const int SEARCH_DEPTH_MAX = 128;
       FixedCapacityVector<SimpleHashRecord**, SEARCH_DEPTH_MAX> data;
-      static SimpleHashRecord *null_record;
+      SimpleHashRecord *root_record;
     public:
       RecordStack();
       void clear();
       void push(SimpleHashRecord **r) { assert(r); data.push_back(r); }
-      void pop() { data.pop_back(); }
+      void pop() { assert(size() > 1); data.pop_back(); }
 
       SimpleHashRecord** lastRecordPtr(unsigned int n=0)
       {

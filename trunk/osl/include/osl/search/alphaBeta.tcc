@@ -27,6 +27,7 @@ AlphaBeta(const HashEffectState& s, typename framework_t::checkmate_t& c,
 	  Table *t, Recorder& r)
   : base_t(s, c, t, r), timer(60)
 {
+  assert(base_t::hasLastRecord());
 }
   
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
@@ -255,6 +256,9 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move, int limit)
     record = record_if_not_allocated.get();
   }
   assert(record);
+  assert(base_t::hasLastRecord());
+  assert(base_t::rootRecord() == 0 || base_t::rootRecord() == record);
+  base_t::setRootRecord(record);
 
   if (record_in_table)
   {
@@ -375,7 +379,6 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move, int limit)
 			   + Eval::captureValue(newPtypeO(P,PAWN)));
   base_t::recorder.newCategory("root", base_t::curLimit());
   int result = base_t::winByCheckmate(alt(P));
-  base_t::record_stack.push(&record);
   for (SearchMoveVector::const_iterator p=all_moves.begin(); 
        p!=all_moves.end(); p++)
   {
@@ -393,7 +396,6 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move, int limit)
   }
   record->setLowerBound(P, base_t::curLimit(), best_search_move, result);
 
-  base_t::record_stack.pop();
   best_move = best_search_move.moveLogProb();
   return result;
 }
