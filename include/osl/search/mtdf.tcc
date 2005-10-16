@@ -214,8 +214,9 @@ computeBestMoveOfPlayer(int limit)
     record = record_if_not_allocated.get();
   }
   assert(record);
-  // 探索はこの関数を抜けた時には終わっているのでアドレスを渡しても平気
-  memory_tester.setState(memory_tester.state(), &record); 
+  assert(memory_tester.rootRecord() == 0
+	 || memory_tester.rootRecord() == record);
+  memory_tester.setRootRecord(record);
 
   // まずテーブルを牽く
   SearchMove best_move_in_table;
@@ -358,12 +359,24 @@ computeBestMoveOfPlayer(int limit)
     }
   }
   // 取り合いの最善手を登録
-  memory_tester.template quiescenceValue<P>(base_t::winThreshold(alt(P)),
-					    base_t::winThreshold(P));
+  const int qvalue
+    = memory_tester.template quiescenceValue<P>(base_t::winThreshold(alt(P)),
+						base_t::winThreshold(P));
+  if (higher_moves.empty())
+  {
+    const int safe_threshold 
+      = qvalue + Eval::captureValue(newPtypeO(P,PAWN))*2 - eval::delta(P);
+    if (EvalTraits<P>::betterThan(threshold, safe_threshold))
+    {
+      threshold = safe_threshold;
+      currentVal = base_t::minusInfty(P);
+      threshold = EvalTraits<P>::max(threshold, currentVal+eval::delta(P));
+    }
+  }
   if (record->qrecord.bestMove().isNormal())
   {
     const MoveLogProb quiescence_move(record->qrecord.bestMove(),
-				      Probabilities::KillerMove);
+				      Probabilities::KillerMove-1);
     move_set.assignIfBetter(quiescence_move);
   }
   // すべての手を試す

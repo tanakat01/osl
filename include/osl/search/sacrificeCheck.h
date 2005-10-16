@@ -21,6 +21,7 @@ namespace osl
 	while (history.hasLastMove(i+1) && (i+1 <= history_max))
 	{
 	  // ²¦¼ê²óÈò¤Ç¶ðÆÀ
+	  assert(record_stack.hasLastRecord(i));
 	  const SimpleHashRecord *last_record = record_stack.lastRecord(i);
 	  if ((! last_record) || (! last_record->is_king_in_check))
 	    break;

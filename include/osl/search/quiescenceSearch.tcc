@@ -330,8 +330,8 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
       typedef QSearchNextMove<QuiescenceSearch,P> helper_t;
       helper_t helper(result, this, alpha, beta, new_ev, move, 
 		      additional_depth);
-      SimpleHashRecord *dummy=0;	// TODO: 有効活用
-      state.doUndoMoveOrPass<P,helper_t>(new_hash, move, &dummy, helper);
+      SimpleHashRecord *next_record=0;
+      state.doUndoMoveOrPass<P,helper_t>(new_hash, move, &next_record, helper);
 
       // root だけ打歩詰を厳密に
       if (base_t::isWinValue(P, result) && (! move.isPass())
@@ -393,9 +393,11 @@ namespace osl
 				       SimpleHashRecord **record_ptr)
     {
       assert(minusDepthFromRoot <= 0);
+      assert(record_ptr);
+      if (*record_ptr)
+	return &(*record_ptr)->qrecord;
       SimpleHashRecord *record 
 	= table.allocate(key, minusDepthFromRoot);
-      assert(record_ptr);
       if (record)
       {
 	*record_ptr = record;
@@ -498,9 +500,10 @@ searchInternal(int alpha, int beta, eval_t ev, Move last_move,
   if (EffectUtil::isKingInCheck(alt(P), state.state()))
     return base_t::winByFoul(P);
 
+  assert(state.hasLastRecord());
   QuiescenceRecord *record
     = qallocate(table, state.currentHash(), depth()-QSearchTraits::MaxDepth,
-		state.lastRecord());
+		state.lastRecordPtr());
   int result;
   if (record)
   {
@@ -587,11 +590,11 @@ passValue(int alpha, int beta, eval_t ev)
   int result;
   typedef QSearchNextMove<QuiescenceSearch,P> helper_t;
   helper_t helper(result, this, alpha, beta, ev, pass, 0);
-  SimpleHashRecord *dummy=0;	// TODO: 有効活用
+  SimpleHashRecord *next_record=0;
   const HashKey new_hash = state.currentHash().newHashWithMove(pass);
 
   max_depth -= QSearchPrivateTraits::PassExtraDepth;
-  state.doUndoMoveOrPass<P,helper_t>(new_hash, pass, &dummy, helper);
+  state.doUndoMoveOrPass<P,helper_t>(new_hash, pass, &next_record, helper);
   max_depth += QSearchPrivateTraits::PassExtraDepth;
   
   return result;
@@ -1026,8 +1029,8 @@ searchMain(QuiescenceRecord *record,
   }
   {
     const QuiescenceRecord *parent 
-      = (state.hasLastRecord(1) && *state.lastRecord(1)) 
-      ? &((*state.lastRecord(1))->qrecord) : 0;
+      = (state.hasLastRecord(1) && state.lastRecord(1)) 
+      ? &(state.lastRecord(1)->qrecord) : 0;
     if ((depthFromRoot() < QSearchPrivateTraits::AttackKing8DepthFromRoot)
 	|| (last_move.isNormal() && last_move.ptype() == KING
 	    && last_move.capturePtype() != PTYPE_EMPTY)
@@ -1454,7 +1457,6 @@ int osl::search::QuiescenceSearch<EvalT>::
 staticValueWithThreat(eval_t ev, int alpha, 
 		      QuiescenceThreat& threat1, QuiescenceThreat& threat2)
 {
-  // TODO: threat1 と threat2 の保存
   assert(alpha % 2);
   assert(! EffectUtil::isKingInCheck(P, state.state()));
   const int static_value = ev.value();
