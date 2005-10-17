@@ -24,6 +24,50 @@ namespace osl
 	  move_generator::SafeDropMajorPiece<WHITE>::generate(*env.state, store);
       }
     };
+
+    struct PrepareRookPromotion : public FixedProbabilityCategory
+    {
+      static FixedValueTable probTable; // 300
+      static const char *getName() { return "PrepareRookPromotion"; }
+      static size_t getIndex(const CategoryEnv&, Move)
+      {
+	return 0;
+      }
+      static std::pair<bool,size_t>
+      getIndexIf(const CategoryEnv& e, Move m, int /*piece_value*/)
+      {
+	if (!isInCategory(e, m))
+	  return std::make_pair(false, 0u);
+	return std::make_pair(true, getIndex(e,m));
+      }
+
+      static bool isInCategory(const CategoryEnv& e, Move m)
+      {
+	Player p = e.state->getTurn();
+	if (m.ptype() == ROOK && !m.to().canPromote(p)
+	    && (m.from().y() == m.to().y() ||
+		isPiece(m.capturePtype()))
+	    && !e.state->hasEffectBy(alt(p), m.to()))
+	{
+	  for (Position pos = Board_Table.nextPosition(p, m.to(), U);
+	       pos.isOnBoard();
+	       pos = Board_Table.nextPosition(p, pos, U))
+	  {
+	    Piece piece = e.state->getPieceOnBoard(pos);
+	    if (!piece.isEmpty() && piece.owner() == p)
+	      return false;
+
+	    if (pos.canPromote(p) &&
+		! e.state->hasEffectBy(alt(p), pos))
+	      return true;
+
+	    if (!piece.isEmpty())
+	      return false;
+	  }
+	}
+	return false;
+      }
+    };
   }
 }
 

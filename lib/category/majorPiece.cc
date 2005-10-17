@@ -7,6 +7,7 @@ namespace osl
   namespace category
   {
     DEF_CATEGORY_TABLE(FixedValueTable, SafeDropMajorPiece);
+    DEF_CATEGORY_TABLE(FixedValueTable, PrepareRookPromotion);
   }
 }
 

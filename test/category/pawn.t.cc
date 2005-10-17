@@ -1,5 +1,7 @@
 #include "osl/category/pawn.h"
 #include "osl/category/categoryUtil.h"
+#include "osl/category/classify.h"
+#include "osl/category/classify.tcc"
 #include "osl/record/csaString.h"
 #include "osl/record/record.h"
 #include "osl/record/csaRecord.h"
