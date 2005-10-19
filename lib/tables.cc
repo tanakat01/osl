@@ -17,6 +17,7 @@
 #include "osl/effect_util/sendOffPosition.h"
 
 #include "osl/checkmate/immediateCheckmateTable.h"
+#include "osl/checkmate/proofNumberTable.h"
 
 #include "osl/eval/pieceEval.h"
 #include "osl/eval/ppair/piecePairRawEval.h"
@@ -120,7 +121,9 @@ namespace osl
   const Centering5x3::Table Centering5x3::table;
   const effect_util::Neighboring8Direct::Table Neighboring8Direct::table;
   const effect_util::SendOffPosition::Table effect_util::SendOffPosition::table;
+
   const checkmate::ImmediateCheckmateTable checkmate::Immediate_Checkmate_Table;
+  const checkmate::ProofNumberTable checkmate::Proof_Number_Table;
 
   const eval::ppair::PiecePairRawTable eval::ppair::PiecePairRawTable::Table;
   const eval::ppair::PiecePairPieceTable eval::ppair::PiecePairPieceTable::Table;

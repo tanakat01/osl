@@ -113,14 +113,15 @@ CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	oraclePool.o oraclePoolLastMove.o oracleProver.o oracleProverLight.o \
 	proofDisproof.o dominanceTable.o checkMoveList.o \
 	limitToCheckCount.o checkStack.o sameBoardList.o \
-	checkmateIfCapture.o \
+	checkmateIfCapture.o proofNumberTable.o \
+	immediateCheckmate.o immediateCheckmateTable.o \
 	analyzer/checkTableAnalyzer.o analyzer/showAllTree.o \
 	analyzer/treeWriter.o analyzer/recordSet.o analyzer/treeTraverser.o \
 	analyzer/proofTreeTraverser.o analyzer/disproofTreeTraverser.o \
 	analyzer/proofTreeDepth.o \
 	h_estimator/slowEval.o h_estimator/nearKing24.o h_estimator/nearKing24Squared.o h_estimator/effectKing24.o  \
 	h_seed/features.o h_seed/nearKing24.o h_seed/seedMap.o \
-	h_seed/effectKing24.o immediateCheckmate.o immediateCheckmateTable.o
+	h_seed/effectKing24.o
 NTESUKI_OBJS = pdNtesukiRecord.o pdNtesukiTable.o ntesukiMove.o ntesukiMoveList.o ntesukiMoveGenerator.o \
 	dumpPdNtesukiTable.o ntesukiSearcher.o ntesukiCheckmateReason.o ntesukiSimulationSearcher.o \
 	ntesukiMoveGeneratorAttack.o ntesukiMoveGeneratorDefense.o
