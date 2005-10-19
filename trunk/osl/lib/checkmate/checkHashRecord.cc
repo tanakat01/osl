@@ -508,6 +508,12 @@ namespace osl
 	    os << " " << p->record->proofDisproof()
 	       << " " << p->record << " parent " << p->record->parent;
 	  }
+	  else
+	  {
+	    os << " h " << p->h_proof << " " << p->h_disproof
+	       << " c " << p->cost_proof << " " << p->cost_disproof
+	       << "\n";
+	  }
 	  os << "\n";
 	}
       }

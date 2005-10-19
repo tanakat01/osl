@@ -1,13 +1,11 @@
 /* immediateCheckmateTable.cc
  */
-#include "osl/direction.h"
-#include "osl/ptype.h"
+#include "osl/checkmate/immediateCheckmateTable.h"
 #include "osl/boardTable.h"
 #include "osl/ptypeTable.h"
-#include "osl/checkmate/immediateCheckmateTable.h"
-using namespace osl;
 namespace
 {
+  using namespace osl;
   bool canCheckmate(Ptype ptype,Direction dir,unsigned int mask)
   {
     // 王はdropできない, 打ち歩詰め
