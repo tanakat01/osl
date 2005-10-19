@@ -11,7 +11,7 @@
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/quiescenceWindow.h"
 #include "osl/search/quiescenceWindow.tcc"
-#include "osl/checkmate/immediateCheckmate.tcc"
+#include "osl/checkmate/immediateCheckmate.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/category/categoryListUtil.h"

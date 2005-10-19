@@ -11,7 +11,6 @@
 #include "osl/pieceTable.h"
 #include "osl/misc/bitOp.h"
 #include "osl/misc/mask.h"
-#include <iomanip>
 
 using osl::effect::NumSimpleEffectUtil;
 using osl::misc::BitOp;
@@ -93,12 +92,13 @@ namespace osl
 	return false;
       }
       template<Player P>
-      bool blockingDiagonalAttack(NumEffectState const& state,Position pos,Position target,unsigned int canMoveMask)
+      bool blockingDiagonalAttack(NumEffectState const& state,Position pos,Position target,
+				  King8Info canMoveMask)
       {
 	const Player altP=PlayerTraits<P>::opponent;
 	// Uに相手の駒がある or 自分の利きが2つ以上
 	Position to=target-DirectionPlayerTraits<U,P>::offset();
-	if((canMoveMask&(0x10000<<U))==0) return false;
+	if((canMoveMask.value&(0x10000<<U))==0) return false;
 	NumBitmapEffect effect=state.getEffect(to);
 	mask_t mask=effect.getMask(1);  // longは常に1
 	mask&=(state.getOnBoardMask(P).getMask(1)<<8);
@@ -125,11 +125,12 @@ namespace osl
       // KNIGHT
       // KNIGHTのdropは利きを遮ることはない
       template<Player P,bool onlyDrop,bool setBestMove>
-      bool hasCheckmateDropKnight(NumEffectState const& state, Position target, unsigned int canMoveMask,Move& bestMove)
+      bool hasCheckmateDropKnight(NumEffectState const& state, Position target, 
+				  King8Info canMoveMask,Move& bestMove)
       {
 	const Player altP=PlayerTraits<P>::opponent;
 	// 8近傍に移動できる時は桂馬の一手詰めはない
-	if((canMoveMask&0xff00)!=0) return false;
+	if((canMoveMask.value&0xff00)!=0) return false;
 	if(!state.hasPieceOnStand<P,KNIGHT>()) return false;
 	Position pos=target-DirectionPlayerTraits<UUR,P>::offset();
 	Piece p=state.getPieceAt(pos);
@@ -155,7 +156,7 @@ namespace osl
     }
 
     template<Player P>
-    unsigned int ImmediateCheckmate::
+    const King8Info ImmediateCheckmate::
     calcCanMoveMask(NumEffectState const& state,Position target){
       unsigned int canMoveMask=hasEffectMask<P,UR>(state,target);
       canMoveMask|=hasEffectMask<P,R>(state,target);
@@ -165,7 +166,7 @@ namespace osl
       canMoveMask|=hasEffectMask<P,UL>(state,target);
       canMoveMask|=hasEffectMask<P,L>(state,target);
       canMoveMask|=hasEffectMask<P,DL>(state,target);
-      return canMoveMask;
+      return King8Info(canMoveMask);
     }
 
     /**
@@ -183,16 +184,17 @@ namespace osl
 
     template<Player P,bool setBestMove>
     bool slowCheckDrop(NumEffectState const& state,Position target,
-		       Ptype ptype,unsigned int canMoveMask,Move& bestMove)
+		       Ptype ptype,King8Info canMoveMask,Move& bestMove)
     {
-      unsigned int dropMask=(canMoveMask&0xff)&Immediate_Checkmate_Table.ptypeDropMask(ptype,canMoveMask);
+      unsigned int dropMask=(canMoveMask.value&0xff)
+	&Immediate_Checkmate_Table.ptypeDropMask(ptype,canMoveMask);
       // dropMaskが0ならここに来ない
       assert(dropMask!=0);
       while(dropMask!=0){
 	int i=BitOp::takeOneBit(dropMask);
 	Direction d=static_cast<Direction>(i);
 	unsigned int blockingMask=Immediate_Checkmate_Table.blockingMask(ptype,d) &
-	  (canMoveMask>>16);
+	  (canMoveMask.value>>16);
 	Position drop=target-Board_Table.getOffset<P>(d);
 	if(blockingMask!=0){
 	  NumBitmapEffect effect=state.getEffect(drop);
@@ -225,7 +227,8 @@ namespace osl
     // not KNIGHT
     template<Player P,bool setBestMove>
     bool ImmediateCheckmate::
-    hasCheckmateDrop(NumEffectState const& state, Position target,unsigned int canMoveMask,Move& bestMove)
+    hasCheckmateDrop(NumEffectState const& state, Position target,
+		     King8Info canMoveMask,Move& bestMove)
     {
       PieceMask standMask=state.standMask(P);
       PieceMask pieceMask=Immediate_Checkmate_Table.dropMask(canMoveMask)
@@ -258,7 +261,7 @@ namespace osl
       const Position target=state.getKingPosition(altP);
       assert(target.isOnBoard());
       // 相手からの王手がかかっていない
-      unsigned int canMoveMask=calcCanMoveMask<P>(state,target);
+      King8Info canMoveMask=calcCanMoveMask<P>(state,target);
       Move dummy;
       if(hasCheckmateDrop<P,false>(state,target,canMoveMask,dummy)) return true;
       return hasCheckmateDropKnight<P,true,false>(state,target,canMoveMask,dummy);
@@ -271,13 +274,14 @@ namespace osl
       const Player altP=PlayerTraits<P>::opponent;
       const Position target=state.getKingPosition(altP);
       assert(target.isOnBoard());
-      unsigned int canMoveMask=calcCanMoveMask<P>(state,target);
+      King8Info canMoveMask=calcCanMoveMask<P>(state,target);
       if(hasCheckmateDrop<P,true>(state,target,canMoveMask,bestMove)) return true;
       return hasCheckmateDropKnight<P,true,true>(state,target,canMoveMask,bestMove);
     }
     template<Player P,bool setBestMove>
     bool ImmediateCheckmate::
-    slowHasCheckmateMoveDirPiece(NumEffectState const& state, Position target,unsigned int canMoveMask,Direction d,Position pos,Piece p,Ptype ptype,Move& bestMove){
+    slowHasCheckmateMoveDirPiece(NumEffectState const& state, Position target,
+				 King8Info canMoveMask,Direction d,Position pos,Piece p,Ptype ptype,Move& bestMove){
       const Player altP=PlayerTraits<P>::opponent;
       // ptypeがPROOKの時は，更なるチェックが必要
       if(ptype==PROOK){
@@ -321,7 +325,7 @@ namespace osl
       //  * -OU B
       //  *  *  *
       // で金がAに移動して王手をかけると，Bの利きが2から0になる．
-      mask_t mask=mask_t::makeDirect((canMoveMask>>16)&Immediate_Checkmate_Table.noEffectMask(ptype,d));
+      mask_t mask=mask_t::makeDirect((canMoveMask.value>>16)&Immediate_Checkmate_Table.noEffectMask(ptype,d));
       if(mask.any()){
 	int num=p.number();
 	NumBitmapEffect effect2=state.getEffect(pos);
@@ -358,7 +362,8 @@ namespace osl
 
     template<Player P,bool setBestMove>
     bool ImmediateCheckmate::
-    hasCheckmateMoveDirPiece(NumEffectState const& state, Position target,unsigned int canMoveMask,Direction d,Position pos,Piece p,Move& bestMove){
+    hasCheckmateMoveDirPiece(NumEffectState const& state, Position target,
+			     King8Info canMoveMask,Direction d,Position pos,Piece p,Move& bestMove){
       const Player altP=PlayerTraits<P>::opponent;
       Position from=p.position();
       Ptype ptype=p.ptype();
@@ -376,14 +381,14 @@ namespace osl
       if(canPromote(ptype) &&
 	 (from.canPromote<P>() || pos.canPromote<P>())){
 	Ptype pptype=promote(ptype);
-	if((((canMoveMask>>8)|0x100)&
+	if((((canMoveMask.value>>8)|0x100)&
 	    Immediate_Checkmate_Table.noEffectMask(pptype,d))==0){
 	  if(slowHasCheckmateMoveDirPiece<P,setBestMove>(state,target,canMoveMask,d,pos,p,pptype,bestMove)) return true;
 	}
 	if (ptype==PAWN || /*basic because canpromote*/isMajorBasic(ptype)) 
 	  return false;
       }
-      if((((canMoveMask>>8)|0x100)&
+      if((((canMoveMask.value>>8)|0x100)&
 	  Immediate_Checkmate_Table.noEffectMask(ptype,d))==0){
 	if(slowHasCheckmateMoveDirPiece<P,setBestMove>(state,target,canMoveMask,d,pos,p,ptype,bestMove)) return true;
       }
@@ -392,7 +397,8 @@ namespace osl
 
     template<Player P,bool setBestMove>
     bool ImmediateCheckmate::
-    hasCheckmateMoveDir(NumEffectState const& state, Position target,unsigned int canMoveMask,Direction d,Move& bestMove){
+    hasCheckmateMoveDir(NumEffectState const& state, Position target,
+			King8Info canMoveMask,Direction d,Move& bestMove){
       Position pos=target-Board_Table.getOffset<P>(d);
       PieceMask pieceMask=state.getOnBoardMask(P)&state.getEffect(pos);
       assert(pos.isOnBoard());
@@ -413,11 +419,12 @@ namespace osl
     // not KNIGHT
     template<Player P,bool setBestMove>
     bool ImmediateCheckmate::
-    hasCheckmateMove(NumEffectState const& state, Position target,unsigned int canMoveMask,Move& bestMove)
+    hasCheckmateMove(NumEffectState const& state, Position target,
+		     King8Info canMoveMask,Move& bestMove)
     {
       assert(! EffectUtil::isKingInCheck(P, state));
       typedef GeneralMask<unsigned int> mask_t;
-      mask_t mask2=mask_t::makeDirect(canMoveMask>>24);
+      mask_t mask2=mask_t::makeDirect(canMoveMask.value>>24);
       while(mask2.any()){
 	Direction d=static_cast<Direction>(mask2.takeOneBit());
 	if(hasCheckmateMoveDir<P,setBestMove>(state,target,canMoveMask,d,bestMove)) return true;
@@ -432,7 +439,7 @@ namespace osl
       const Position target=state.getKingPosition(altP);
       assert(target.isOnBoard());
       // 相手からの王手がかかっていない
-      unsigned int canMoveMask=calcCanMoveMask<P>(state,target);
+      King8Info canMoveMask=calcCanMoveMask<P>(state,target);
       Move dummy;
       if(hasCheckmateMove<P,false>(state,target,canMoveMask,dummy)) return true;
       if(hasCheckmateDrop<P,false>(state,target,canMoveMask,dummy)) return true;
@@ -448,7 +455,7 @@ namespace osl
       assert(! EffectUtil::isKingInCheck(P, state));
       assert(target.isOnBoard());
 
-      unsigned int canMoveMask=calcCanMoveMask<P>(state,target);
+      King8Info canMoveMask=calcCanMoveMask<P>(state,target);
       if(hasCheckmateMove<P,true>(state,target,canMoveMask,bestMove)) return true;
       if(hasCheckmateDrop<P,true>(state,target,canMoveMask,bestMove)) return true;
       return hasCheckmateDropKnight<P,false,true>(state,target,canMoveMask,bestMove);
