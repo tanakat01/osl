@@ -502,7 +502,7 @@ escapeByMoveOnly(const NumEffectState& state, Piece piece, MoveVector& moves)
     {
       if (! is_major || ! chase_danger)
 	return true;
-      if (! p->to().canPromote<PlayerTraits<P>::opponent>())
+      if (! to.canPromote<Opponent>())
 	return true; // 自陣以外も対象にする場合は QuiescenceSearch も調整
       if ((to - from) != Board_Table.getShortOffset(Offset32(to, from)))
 	return true;		// 二歩以上逃げられれば良し
