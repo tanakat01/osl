@@ -18,6 +18,14 @@ namespace osl
   EffectUtil::safeCaptureNotByKing(Player, const NumEffectState&, Position);
   template void
   EffectUtil::findEffect(Player, const NumEffectState&, Position, PieceVector&);
+  template bool
+  EffectUtil::isOpenAttackMove<BLACK>(const SimpleState&, Position, Position, Position);
+  template bool
+  EffectUtil::isOpenAttackMove<WHITE>(const SimpleState&, Position, Position, Position);
+  template bool
+  EffectUtil::isAddEffectMove<BLACK>(const SimpleState&, Position, Move);
+  template bool
+  EffectUtil::isAddEffectMove<WHITE>(const SimpleState&, Position, Move);
 #ifdef __APPLE__
   template Piece 
   EffectUtil::safeCaptureNotByKing<BLACK, NumEffectState>(NumEffectState const&, Position, Piece);

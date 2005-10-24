@@ -18,6 +18,8 @@ class EffectUtilTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testCheapest);
   CPPUNIT_TEST(testPromotable);
   CPPUNIT_TEST(testSafeCaptureNotByKing);
+  CPPUNIT_TEST(testIsOpenAttackMove);
+  CPPUNIT_TEST(testIsAddEffectMove);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testMostValuableEffectOfMoveNotKing();
@@ -25,6 +27,8 @@ public:
   void testPromotable();
   void testForEachEffectOfMove();
   void testSafeCaptureNotByKing();
+  void testIsOpenAttackMove();
+  void testIsAddEffectMove();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(EffectUtilTest);
@@ -245,6 +249,55 @@ void EffectUtilTest::testSafeCaptureNotByKing()
   CPPUNIT_ASSERT_EQUAL(state_true.getPieceOnBoard(Position(8,1)), 
 		       EffectUtil::safeCaptureNotByKing
 		       (WHITE, state_true, target));
+}
+
+void EffectUtilTest::testIsOpenAttackMove()
+{
+  {
+    const char *state_string =
+      "P1-KY+HI * +KA *  *  * -KE-KY\n"
+      "P2 *  * -KI *  *  *  *  *  * \n"
+      "P3-KE-KI-OU * +UM-GI-FU+FU-FU\n"
+      "P4 * -GI *  * -FU *  * -FU * \n"
+      "P5-FU *  *  *  * +GI *  *  * \n"
+      "P6 * +FU-FU *  *  *  *  *  * \n"
+      "P7+FU *  *  *  *  * +FU * +FU\n"
+      "P8+KY+KI+KI *  *  *  *  *  * \n"
+      "P9+OU+KE *  *  *  *  * +KE+KY\n"
+      "P+00FU\n"
+      "P-00HI00GI00FU00FU00FU00FU00FU00FU\n"
+      "+\n";
+    const SimpleState state(CsaString(state_string).getInitialState());
+    CPPUNIT_ASSERT(EffectUtil::isOpenAttackMove<BLACK>(state,Position(2,1),Position(6,1),Position(7,2)));
+    // direct attack
+    CPPUNIT_ASSERT(!EffectUtil::isOpenAttackMove<BLACK>(state,Position(6,3),Position(6,1),Position(7,2)));
+    // not open
+    CPPUNIT_ASSERT(!EffectUtil::isOpenAttackMove<BLACK>(state,Position(9,5),Position(9,7),Position(9,6)));
+  }
+}
+
+void EffectUtilTest::testIsAddEffectMove()
+{
+  {
+    const char *state_string =
+      "P1-KY+HI * +KA *  *  * -KE-KY\n"
+      "P2 *  * -KI *  *  *  *  *  * \n"
+      "P3-KE-KI-OU * +UM-GI-FU+FU-FU\n"
+      "P4 * -GI *  * -FU *  * -FU * \n"
+      "P5-FU *  *  *  * +GI *  *  * \n"
+      "P6 * +FU-FU *  *  *  *  *  * \n"
+      "P7+FU *  *  *  *  * +FU * +FU\n"
+      "P8+KY+KI+KI *  *  *  *  *  * \n"
+      "P9+OU+KE *  *  *  *  * +KE+KY\n"
+      "P+00FU\n"
+      "P-00HI00GI00FU00FU00FU00FU00FU00FU\n"
+      "-\n";
+    const NumEffectState state(CsaString(state_string).getInitialState());
+    CPPUNIT_ASSERT(EffectUtil::isAddEffectMove<WHITE>(state,Position(6,1),Move(Position(7,2),Position(7,1),GOLD,PTYPE_EMPTY,false,WHITE)));
+    CPPUNIT_ASSERT(!EffectUtil::isAddEffectMove<WHITE>(state,Position(7,2),Move(Position(7,2),Position(6,3),GOLD,PTYPE_EMPTY,false,WHITE)));
+    // open
+    CPPUNIT_ASSERT(EffectUtil::isAddEffectMove<WHITE>(state,Position(9,4),Move(Position(9,3),Position(8,5),KNIGHT,PTYPE_EMPTY,false,WHITE)));
+  }
 }
 
 /* ------------------------------------------------------------------------- */

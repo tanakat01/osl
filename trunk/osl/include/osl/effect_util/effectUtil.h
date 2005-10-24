@@ -169,6 +169,27 @@ namespace osl
     template <class EffectState>
     static void findEffect(Player P, const EffectState& state, Position target,
 			   container::PieceVector& out);
+    /**
+     * fromからmoveへのmoveがある場所へのOpen Attackになっているか.
+     * @param P(template) - moveの主体であり，利きの主体であるプレイヤ.
+     * @param state - 動かす前の状態
+     * @param target - 調べたい盤上の場所
+     * @param from - 移動前の駒
+     * @param to - 移動後の駒
+     */
+    template<Player P>
+    static bool isOpenAttackMove(const SimpleState& state, Position target, Position from, Position to);
+    /**
+     * あるmoveがある場所への利きを増やすかどうか.
+     * @param P(template) - moveの主体であり，利きの主体であるプレイヤ.
+     * @param state - 動かす前の状態
+     * @param target - 調べたい盤上の場所
+     * @param move - state上でのPによる合法手
+     * 長い利きは自分が動く前の影に邪魔されて不正確に止まるが，
+     * その場合は元々利きがあった場合なので良しとする．
+     */
+    template<Player P>
+    static bool isAddEffectMove(const SimpleState& state, Position target,Move move);
 
     class SelectMostValuable;
     template <int N> class SelectMostValuableN;
