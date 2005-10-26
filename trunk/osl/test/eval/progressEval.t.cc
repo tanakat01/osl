@@ -35,10 +35,10 @@ void ProgressEvalTest::testBeginning()
 			       "P4 *  *  *  *  *  *  *  *  * \n"
 			       "P5 *  *  *  *  *  *  *  *  * \n"
 			       "P6 *  *  *  *  *  *  *  *  * \n"
-			       "P7+FU+FU+FU+FU+FU+FU+FU+FU * \n"
+			       "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
 			       "P8 * +KA *  *  *  *  * +HI * \n"
-			       "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
-			       "P-00FU\n" // 評価値を0にしない工夫
+			       "P9+KY+KE+GI+KI+OU+KI+GI+KE * \n"
+			       "P-00KY\n" // 評価値を0にしない工夫
 			       "+\n").getInitialState());
   ProgressEval eval(state);
   CPPUNIT_ASSERT_EQUAL(0, eval.progress16().value());
