@@ -90,11 +90,16 @@ namespace osl
        */
       template<Player P>
       static bool hasCheckmateMove(NumEffectState const& state,Move &bestMove);
+      template<Player P>
+      static bool hasCheckmateMove(NumEffectState const& state, 
+				   King8Info canMoveMask,
+				   Position king, Move& bestMove);
       /**
        *
        */
       static bool hasCheckmateMove(Player pl,NumEffectState const& state);
       static bool hasCheckmateMove(Player pl,NumEffectState const& state,Move& bestMove);
+
     };
   }
 }

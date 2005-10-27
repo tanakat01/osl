@@ -24,6 +24,11 @@ namespace osl
       explicit King8Info(unsigned int v) : value(v)
       {
       }
+      /** 0-7 bit 目を返す */
+      unsigned int dropCandidate() const
+      {
+	return value&0xff;
+      }
       /** 8-15 bit 目を 0-7bitにshiftして返す */
       unsigned int liberty() const
       {
@@ -32,6 +37,16 @@ namespace osl
       unsigned int libertyCount() const
       {
 	return misc::BitOp::countBit(liberty());
+      }
+      /** 0-15bit */
+      unsigned int libertyDropMask() const
+      {
+	return value&0xffff;
+      }
+      /** 24-31 bit 目を 0-7bitにshiftして返す */
+      unsigned int moveCandidate() const
+      {
+	return (value>>24)&0xff;
       }
     };
   } // namespace checkmate

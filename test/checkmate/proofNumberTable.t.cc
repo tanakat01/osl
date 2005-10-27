@@ -15,12 +15,16 @@ namespace osl
       CPPUNIT_TEST_SUITE(ProofNumberTableTest);
       CPPUNIT_TEST(testConstruction);
       CPPUNIT_TEST(testCountLiberty);
+      CPPUNIT_TEST(testLibertyAfterAllDrop);
+      CPPUNIT_TEST(testLibertyAfterAllMove);
       CPPUNIT_TEST_SUITE_END();
     public:
       void testConstruction() { 
 	ProofNumberTable table;
       }
       void testCountLiberty();
+      void testLibertyAfterAllDrop();
+      void testLibertyAfterAllMove();
     };
   }
 }
@@ -176,6 +180,205 @@ ProofNumberTableTest::testCountLiberty()
 
     CPPUNIT_ASSERT_EQUAL(8, table.countLiberty(state, m32ky));
     CPPUNIT_ASSERT_EQUAL(6, table.countLiberty(state, m32ny));
+  }
+  {
+    // 追加利き
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  * -OU *  *  *  * \n"
+			   "P3 *  *  *  * -FU *  *  *  * \n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  * +HI *  *  *  * \n"
+			   "P6 *  *  *  * +KY *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU *  *  *  *  *  * \n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
+    const Move m53ry(Position(5,5),Position(5,3),PROOK,PAWN,true,BLACK);
+
+    CPPUNIT_ASSERT_EQUAL(2, table.countLiberty(state, m53ry));
+  }
+}
+
+void osl::checkmate::
+ProofNumberTableTest::testLibertyAfterAllDrop()
+{
+  const ProofNumberTable& table = Proof_Number_Table;
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  * -OU *  *  *  * \n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  * +FU *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU *  *  *  *  *  * \n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
+    CPPUNIT_ASSERT_EQUAL(6, table.libertyAfterAllDrop(state));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  * -OU *  *  *  * \n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  * +FU *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU *  *  *  *  *  * \n"
+			   "P+00KI\n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
+    CPPUNIT_ASSERT_EQUAL(3, table.libertyAfterAllDrop(state));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  * -OU *  *  *  * \n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  * +FU *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU *  *  *  *  *  * \n"
+			   "P+00KI00GI\n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
+    CPPUNIT_ASSERT_EQUAL(3, table.libertyAfterAllDrop(state));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  * -OU *  *  *  * \n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  * +FU *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU *  *  *  *  *  * \n"
+			   "P+00GI\n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
+    CPPUNIT_ASSERT_EQUAL(5, table.libertyAfterAllDrop(state));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  * -OU *  *  *  * \n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  * +FU *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU *  *  *  *  *  * \n"
+			   "P+00HI\n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
+    CPPUNIT_ASSERT_EQUAL(4, table.libertyAfterAllDrop(state));
+  }
+}
+
+void osl::checkmate::
+ProofNumberTableTest::testLibertyAfterAllMove()
+{
+  const ProofNumberTable& table = Proof_Number_Table;
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  * -OU *  *  *  * \n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  * +FU *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU *  *  *  *  *  * \n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
+    CPPUNIT_ASSERT_EQUAL(6, table.libertyAfterAllMove(state));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  * -OU *  *  *  * \n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  * +FU *  *  *  * \n"
+			   "P5 *  *  * +KE *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU *  *  *  *  *  * \n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
+    CPPUNIT_ASSERT_EQUAL(3, table.libertyAfterAllMove(state));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  *  *  *  * \n"
+			   "P3 *  *  *  * -OU *  *  *  * \n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  * +FU *  *  *  * \n"
+			   "P6 *  *  * +KE *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU *  *  *  *  *  * \n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
+    CPPUNIT_ASSERT(3 < table.libertyAfterAllMove(state));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  *  *  *  * \n"
+			   "P3 *  *  *  * -OU *  *  *  * \n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  * +KI+FU *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU *  *  *  *  *  * \n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
+    CPPUNIT_ASSERT_EQUAL(3, table.libertyAfterAllMove(state));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  * -OU-FU *  * +HI *  * \n"
+			   "P3 * -FU * +FU *  *  *  *  * \n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU *  *  *  *  *  * \n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
+    CPPUNIT_ASSERT_EQUAL(1, table.libertyAfterAllMove(state));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  *  *  *  * \n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  * -OU-FU *  * +HI *  * \n"
+			   "P6 * -FU * +FU *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU *  *  *  *  *  * \n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
+    CPPUNIT_ASSERT_EQUAL(3, table.libertyAfterAllMove(state));
   }
 }
 

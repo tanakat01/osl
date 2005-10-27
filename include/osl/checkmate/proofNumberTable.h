@@ -3,6 +3,7 @@
 #ifndef OSL_CHECKMATE_PROOF_NUMBER_TABLE_H
 #define OSL_CHECKMATE_PROOF_NUMBER_TABLE_H
 #include "osl/checkmate/king8Info.h"
+#include "osl/checkmate/proofDisproof.h"
 #include "osl/state/numEffectState.h"
 #include "osl/effect_util/additionalEffect.h"
 #include "osl/boardTable.h"
@@ -20,10 +21,6 @@ namespace osl
     class ProofNumberTable
     {
     public:
-      struct ProofDisproofStore
-      {
-	uint8_t proof, disproof;
-      };
       struct Liberty
       {
 	/** 玉の自由度の予測値. 空王手の場合は 0 のことがある．*/
@@ -37,8 +34,21 @@ namespace osl
     private:
       struct Table
       {
-	/** long なdirection は1マスあけた王手を意味する */
+	/** 一つの王手 -> Liberty:
+	 * long なdirection は1マスあけた王手を意味する */
 	CArray2d<CArray<Liberty,DIRECTION_SIZE>,0x100u,PTYPE_SIZE> liberties;
+	/** 全ての有効drop -> 最小liberty.
+	 * liberty 8bit + 有効drop 8bit + 最小値 -> piece mask
+	 */
+	CArray2d<PieceMask,0x10000u,8> drop_liberty;
+	/** 龍や馬で王手をかけられる時のliberty: [liberty][move_mask] */
+	CArray2d<uint8_t,0x100u,0x100u> pmajor_liberty;
+	/** 王が1,2段目にいる時の移動王手によるliberty: [liberty][move_mask].
+	 * それ以外でUに金類が移動できる場合もこれで良いか．
+	 */
+	CArray2d<uint8_t,0x100u,0x100u> promote_liberty;
+	/** それ以外の移動liberty: [liberty][move_mask] */
+	CArray2d<uint8_t,0x100u,0x100u> other_move_liberty;
       };
       boost::scoped_ptr<Table> table;
     public:
@@ -144,6 +154,39 @@ namespace osl
       }
       /** テスト用 */
       int countLiberty(const NumEffectState& state, Move move) const;
+
+      /** drop のみ */
+      int libertyAfterAllDrop(const NumEffectState& state) const;
+      int libertyAfterAllDrop(const NumEffectState& state, Player attack,
+			      King8Info info, Position king) const
+      {
+	assert(state.getTurn() == attack);
+	int result = info.libertyCount()-1;
+	if (result < 2)
+	  return 1;
+	const unsigned int ld_mask = info.libertyDropMask();
+	const PieceMask stand_mask=state.standMask(attack);
+	for (; 
+	     result > 1
+	       && (stand_mask & table->drop_liberty[ld_mask][result-1]).any();
+	     --result)
+	{
+	}
+	return result;	
+      }
+      /** 移動 のみ */
+      int libertyAfterAllMove(const NumEffectState& state) const;
+      int libertyAfterAllMove(const NumEffectState& state, Player attack,
+			      King8Info info, Position king) const;
+      /** 全て */
+      int libertyAfterAllCheck(const NumEffectState& state) const;
+
+      int disproofAfterAllCheck(King8Info) const;
+      /** 全て */
+      const ProofDisproof attackEstimation(const NumEffectState& state) const;
+      const ProofDisproof attackEstimation(const NumEffectState& state,
+					   Player attack,
+					   King8Info info, Position king) const;
     };
     extern const ProofNumberTable Proof_Number_Table;
   }
