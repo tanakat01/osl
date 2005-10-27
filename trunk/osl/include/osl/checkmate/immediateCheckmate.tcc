@@ -448,17 +448,24 @@ namespace osl
 
     template<Player P>
     bool ImmediateCheckmate::
+    hasCheckmateMove(NumEffectState const& state, King8Info canMoveMask,
+		     Position target, Move& bestMove)
+    {
+      assert(! EffectUtil::isKingInCheck(P, state));
+      assert(target.isOnBoard());
+
+      if(hasCheckmateMove<P,true>(state,target,canMoveMask,bestMove)) return true;
+      if(hasCheckmateDrop<P,true>(state,target,canMoveMask,bestMove)) return true;
+      return hasCheckmateDropKnight<P,false,true>(state,target,canMoveMask,bestMove);
+    }
+    template<Player P>
+    bool ImmediateCheckmate::
     hasCheckmateMove(NumEffectState const& state,Move& bestMove)
     {
       const Player altP=PlayerTraits<P>::opponent;
       const Position target=state.getKingPosition(altP);
-      assert(! EffectUtil::isKingInCheck(P, state));
-      assert(target.isOnBoard());
-
       King8Info canMoveMask=calcCanMoveMask<P>(state,target);
-      if(hasCheckmateMove<P,true>(state,target,canMoveMask,bestMove)) return true;
-      if(hasCheckmateDrop<P,true>(state,target,canMoveMask,bestMove)) return true;
-      return hasCheckmateDropKnight<P,false,true>(state,target,canMoveMask,bestMove);
+      return hasCheckmateMove<P>(state, canMoveMask, target, bestMove);
     }
   } // checkmate
 } // osl
