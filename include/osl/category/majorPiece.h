@@ -68,6 +68,57 @@ namespace osl
 	return false;
       }
     };
+
+    // 歩だけじゃなくても良いかも
+    struct RookAddPawnSupport : public FixedProbabilityCategory
+    {
+      static FixedValueTable probTable; // 400
+      static const char *getName() { return "RookAddPawnSupport"; }
+      static size_t getIndex(const CategoryEnv&, Move)
+      {
+	return 0;
+      }
+      static std::pair<bool,size_t>
+      getIndexIf(const CategoryEnv& e, Move m, int /*piece_value*/)
+      {
+	if (!isInCategory(e, m))
+	  return std::make_pair(false, 0u);
+	return std::make_pair(true, getIndex(e,m));
+      }
+
+      static bool isInCategory(const CategoryEnv& e, Move m)
+      {
+	Player p = e.state->getTurn();
+	if (m.ptype() == ROOK
+	    && (m.from().y() == m.to().y() ||
+		isPiece(m.capturePtype()))
+	    && !e.state->hasEffectBy(alt(p), m.to())
+	    && e.state->isPawnMaskSet(p, m.to().x()))
+	{
+	  for (Position pos = Board_Table.nextPosition(p, m.to(), U);
+	       pos.isOnBoard();
+	       pos = Board_Table.nextPosition(p, pos, U))
+	  {
+	    Piece piece = e.state->getPieceOnBoard(pos);
+	    if (!piece.isEmpty())
+	    {
+	      if (piece.ptype() == PAWN && piece.owner() == p)
+	      {
+		const Position target = Board_Table.nextPosition(p, pos, U);
+		if (target.isOnBoard() && target.canPromote(p) &&
+		    e.state->countEffect(BLACK, target) ==
+		    e.state->countEffect(WHITE, target))
+		{
+		  return true;
+		}
+	      }
+	      return false;
+	    } 
+	  }
+	}
+	return false;
+      }
+    };
   }
 }
 
