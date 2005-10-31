@@ -1,6 +1,7 @@
 /* majorPiece.cc
  */
 #include "osl/category/majorPiece.h"
+#include "osl/category/probTableDefine.h"
 
 namespace osl
 {

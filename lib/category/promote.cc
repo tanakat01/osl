@@ -1,6 +1,7 @@
 /* promote.cc
  */
 #include "osl/category/promote.h"
+#include "osl/category/probTableDefine.h"
 
 namespace osl
 {

@@ -73,7 +73,7 @@ OBJS = 	\
 	eval/endgame/attackKing.o eval/endgame/defenseKing.o \
 	eval/endgame/kingPieceTable.o eval/endgame/attackDefense.o \
 	eval/ppair/piecePairRawTable.o eval/ppair/piecePairPieceTable.o \
-	eval/ppair/endgameEval.o eval/ppair/piecePairEvalBase.o \
+	eval/ppair/piecePairEvalBase.o \
 	state/pawnMaskState.o state/evalHashEffectState.o \
 	state/numEffectState.o state/hashEffectState.o state/simpleState.o \
 	progress/ptypeProgress.o progress/effect5x3.o \
@@ -83,7 +83,7 @@ OBJS = 	\
 	move.o direction.o  positionCompressor.o sennichite.o \
 	centering3x3.o centering5x3.o \
 	moveLogProb.o pieceStand.o pieceStandIO.o pathEncoding.o \
-	tables.o repetitionCounter.o \
+	tables.o repetitionCounter.o oslConfig.o \
 	misc/mask.o misc/trace.o misc/realTime.o misc/random.o misc/perfmon.o \
 	misc/alarm.o
 

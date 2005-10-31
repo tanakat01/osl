@@ -1,6 +1,7 @@
 /* takeBack.cc
  */
 #include "osl/category/takeBack.h"
+#include "osl/category/probTableDefine.h"
 
 namespace osl
 {

@@ -2,6 +2,7 @@
  */
 #include "osl/category/defense.h"
 #include "osl/category/categoryEnv.h"
+#include "osl/category/probTableDefine.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/effect_util/effectUtil.tcc"

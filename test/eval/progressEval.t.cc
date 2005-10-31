@@ -48,8 +48,7 @@ void ProgressEvalTest::testBeginning()
 
 void ProgressEvalTest::testLoad()
 {
-  const char *filename = PPAIRFILE;
-  CPPUNIT_ASSERT(ProgressEval::setUp(filename));
+  CPPUNIT_ASSERT(ProgressEval::setUp());
 }
 
 void ProgressEvalTest::testConsistent()

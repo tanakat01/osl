@@ -4,18 +4,17 @@
 #include "osl/category/bigramPosition.h"
 #include "osl/container/moveLogProbVector.h"
 #include "osl/effect_util/neighboring8Direct.h"
-#include <fstream>
+#include "osl/oslConfig.h"
 #include <iostream>
-#include <stdexcept>
 
 namespace osl
 {
   namespace category
   {
-    BigramTable BigramPosition::probTable(OSL_HOME, "prev");
-    BigramTable SamePlayerBigramPosition::probTable(OSL_HOME, "prev-prev");
-    KingNeighborBigramTable BigramAttack::probTable(OSL_HOME, "attack");
-    KingNeighborBigramTable BigramDefense::probTable(OSL_HOME, "defense");
+    BigramTable BigramPosition::probTable(OslConfig::home_c_str(), "prev");
+    BigramTable SamePlayerBigramPosition::probTable(OslConfig::home_c_str(), "prev-prev");
+    KingNeighborBigramTable BigramAttack::probTable(OslConfig::home_c_str(), "attack");
+    KingNeighborBigramTable BigramDefense::probTable(OslConfig::home_c_str(), "defense");
     BigramHistoryTable BigramHistory::probTable(1);
     static BigramHelper bigramHelper = BigramHelper();
   }
