@@ -1,7 +1,7 @@
 /* mate.cc
  */
 #include "osl/category/mate.h"
-
+#include "osl/category/probTableDefine.h"
 
 namespace osl
 {

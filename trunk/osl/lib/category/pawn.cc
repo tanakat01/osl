@@ -1,6 +1,7 @@
 /* pawn.cc
  */
 #include "osl/category/pawn.h"
+#include "osl/category/probTableDefine.h"
 
 namespace osl
 {

@@ -84,10 +84,7 @@ namespace osl
     };
     
   } // namespace category
-} // osl
-
-#define DEF_CATEGORY_TABLE(T,C) T C::probTable(OSL_HOME, C::getName())
-#define DEF_CATEGORY_TABLE_IP(T,C) Interpolator<T> C::probTable(OSL_HOME, C::getName())
+} // namespace osl
 
 #endif /* _PROBTABLE_H */
 // ;;; Local Variables:

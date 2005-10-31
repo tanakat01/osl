@@ -56,6 +56,10 @@ namespace osl
       {
 	return opening_eval_t::setUp(filename);
       }
+      static bool setUp()
+      {
+	return opening_eval_t::setUp();
+      }
 
       /** roundup は 2^n であること */
       static const int ROUND_UP = 64;

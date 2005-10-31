@@ -31,8 +31,7 @@ extern bool isShortTest;
 
 void PiecePairRawEvalTest::testLoad()
 {
-  const char *filename = PPAIRFILE;
-  CPPUNIT_ASSERT(PiecePairRawEval::setUp(filename));
+  CPPUNIT_ASSERT(PiecePairRawEval::setUp());
 }
 
 void PiecePairRawEvalTest::testEval()

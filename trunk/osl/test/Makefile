@@ -24,7 +24,7 @@ CXXOPTFLAGS =  -O2
 PROF = -Wall -Werror $(CXXOPTFLAGS) $(CPUOPTION) -finline-limit=1200 -DNDEBUG -pg
 endif
 endif
-CXXFLAGS = -DPPAIRFILE=\"$(OSL_DATADIR)sibling.pair\" -DCSAFILES=\"$(CSAFILES)\" \
+CXXFLAGS = -DCSAFILES=\"$(CSAFILES)\" \
 	-DOSL_DATADIR=\"$(OSL_DATADIR)\" $(PROF) $(GCH_INCLUDES) $(INCLUDES)
 
 all : 
