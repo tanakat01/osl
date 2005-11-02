@@ -623,7 +623,7 @@ promote(const NumEffectState& state, MoveVector& moves)
   MoveVector all_moves;
   Store store(all_moves);
   move_generator::Promote<P,NumEffectState,Store>::generateMoves(state, store);
-  
+
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
   {
     const Position to = p->to();
@@ -631,11 +631,42 @@ promote(const NumEffectState& state, MoveVector& moves)
     int offense = state.countEffect(P,to);
     if (defense >= offense)
       offense += AdditionalEffect::count2(state, to, P);
+    if (p->ptype() == PPAWN
+	&& defense && offense + 1 >= defense)
+    {
+      // 歩が成れる時は追加利きをつけてみる?
+      if (p->ptype() == PPAWN)
+      {
+	// 飛車が横に動く
+	for (int i = PtypeTraits<ROOK>::indexMin;
+	     i < PtypeTraits<ROOK>::indexLimit; ++i)
+	{
+	  const Piece rook = state.getPieceOf(i);
+	  if (! rook.isOnBoardByOwner<P>() || rook.ptype() == PROOK
+	      || rook.position().canPromote<P>())
+	    continue;
+	  const Position mid(p->from().x(), rook.position().y());
+	  if (state.getPieceOnBoard(mid).isEmpty()
+	      && state.isEmptyBetween(p->from(), mid)
+	      && state.isEmptyBetween(rook.position(), mid))
+	  {
+	    const Move m(rook.position(), mid, ROOK, PTYPE_EMPTY, false, P);
+	    moves.push_back(m);
+	  }
+	}
+	if (state.hasPieceOnStand<P,LANCE>())
+	  move_generator::AdditionalLance<P>::generate(state, p->from(), moves);
+	// あとは桂馬くらい?
+      }
+    }
     if (defense > offense)
+    {
       continue;     // 成りではあまり乱暴な手は指さない
+    }
     if ((defense == offense)
-	&& (unpromote(p->ptype()) != PAWN))
+	&& (p->ptype() != PPAWN))
       continue;
+
     moves.push_back(*p);
   }
 }
