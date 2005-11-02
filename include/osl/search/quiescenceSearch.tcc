@@ -1281,16 +1281,36 @@ examineTakeBack2(const MoveVector& moves,
   // 逃げられない脅威の評価 (Opponent が逃げる)
   // 逃げられない場合はthreat1 だけでなくthreat2にもsetする
   assert(! moves.empty());
-  if ((first_normal_move_only 
-       && EvalTraits<P>::betterThan(best_value, threat2.value))
-      && ((depthFromRoot() < QSearchPrivateTraits::EscapeFromLastMoveDepthFromRoot)
-	  || (unpromote(moves[0].capturePtype()) == ROOK)
-	  || (unpromote(moves[0].capturePtype()) == BISHOP)))
+  if (! EvalTraits<P>::betterThan(best_value, threat2.value))
+    return false;
+  const Move threat_move = *moves.begin();
+  if (! first_normal_move_only)
   {
     assert(state.lastMove().isPass());
     state.popPass();
     bool cut_by_threat2 = false;
-    const Move threat_move = *moves.begin();
+    // 成る手が防げるか? TODO: 長い利きを近くで止める
+    const Player Opponent = PlayerTraits<P>::opponent;
+    MoveVector moves;
+    move_action::Store store(moves);
+    move_generator::GenerateAddEffect<false>::generate<NumEffectState>
+      (Opponent, state.state(), threat_move.to(), store);
+    if (moves.empty())
+    {
+      threat2 = QuiescenceThreat(best_value, threat_move);
+      if (EvalTraits<P>::betterThan(threat2.value, beta2))
+	cut_by_threat2 = true;
+    }
+    state.pushPass();
+    return cut_by_threat2;
+  }
+  else if ((depthFromRoot() < QSearchPrivateTraits::EscapeFromLastMoveDepthFromRoot)
+	   || (unpromote(moves[0].capturePtype()) == ROOK)
+	   || (unpromote(moves[0].capturePtype()) == BISHOP))
+  {
+    assert(state.lastMove().isPass());
+    state.popPass();
+    bool cut_by_threat2 = false;
     const Position to = threat_move.to();
     const Piece target = state.state().getPieceOnBoard(to);
     bool tried_escape
